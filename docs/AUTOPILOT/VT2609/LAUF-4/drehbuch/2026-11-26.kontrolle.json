@@ -28607,7 +28607,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
    }
   },
   {
@@ -28685,7 +28685,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.erinnern#kontrolle"
@@ -28791,7 +28791,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.erinnern#kontrolle"
@@ -28943,7 +28943,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
    }
   },
   {
@@ -29019,7 +29019,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.markAlleGelesen#kontrolle"
@@ -29119,7 +29119,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.markAlleGelesen#kontrolle"
@@ -31636,7 +31636,7 @@
     "anker": [
      "projektierung-datei"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:718 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
    }
   },
   {
@@ -31750,7 +31750,7 @@
     "anker": [
      "projektierung-datei"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:718 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|projektierungRepository.speichern#kontrolle"
@@ -31899,7 +31899,7 @@
     "anker": [
      "projektierung-datei"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:718 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|projektierungRepository.speichern#kontrolle"
@@ -49482,7 +49482,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Belegverlust ist bereits zurückgenommen",
-      "quelle": "src/modules/kraftstoff/repository.js:2422"
+      "quelle": "src/modules/kraftstoff/repository.js:2423"
      },
      "gelesen": "une seule reprise : une seule marque zurueckgenommenAm, une seule cloche au Mitarbeiter, une seule ligne belegverlust_zurueckgenommen au Verlauf ; le second appel lit la marque"
     },
@@ -60055,7 +60055,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
    }
   },
   {
@@ -60220,7 +60220,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|ohne-grund|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle"
@@ -60304,7 +60304,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle"
@@ -60408,7 +60408,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle"
@@ -66598,7 +66598,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nur eine abgelehnte Anfrage wird wieder geöffnet (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:1698"
+      "quelle": "src/modules/kraftstoff/repository.js:1701"
      },
      "gelesen": "une seule réouverture : une seule ligne revisionen[], une seule cloche au Mitarbeiter, une seule ligne anfrage_wieder_geoeffnet ; le second appel lit le statut eingereicht"
     },
@@ -66778,7 +66778,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur eine abgelehnte Anfrage wird wieder geöffnet (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:1698",
+    "quelle": "src/modules/kraftstoff/repository.js:1701",
     "werte": [
      {
       "was": "collision du magasin",
@@ -66818,7 +66818,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur eine abgelehnte Anfrage wird wieder geöffnet (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:1698",
+     "quelle": "src/modules/kraftstoff/repository.js:1701",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",

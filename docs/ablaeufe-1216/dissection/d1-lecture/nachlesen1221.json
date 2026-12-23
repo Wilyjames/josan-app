@@ -202,7 +202,97 @@
     [
      1,
      63,
-     "Neuf, lu en entier le 23.12 : réunit Check-in et présence en un seul état du jour ; le Check-in l'emporte sur rien ou sur un « unterwegs » plus ancien ; retrouve une Absage encore ouverte ; ne garde en mémoire que la dernière présence du même compte ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : réunit Check-in et présence en un seul état du jour ; le Check-in l'emporte sur rien ou sur un « unterwegs » plus ancien ; retrouve une Absage encore ouverte ; ne garde en mémoire que la dernière présence du même compte ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/components/ErsatzSuchenLinks.jsx": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Neuf, lu en entier le 23.12 : sous une absence, un lien par Schicht encore tenue (sept au plus, puis « + n weitere ») vers le Wochenplan ; navigation seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/ersatzSchichten.js": {
+   "lignes": 13,
+   "tranches": [
+    [
+     1,
+     13,
+     "Neuf, lu en entier le 23.12 : les Schichten d'une personne absente encore au plan, d'aujourd'hui à la fin de l'absence, triées ; pur."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/OhneAntwort.jsx": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Neuf, lu en entier le 23.12 : la phrase « n Personen warten auf Antwort » et son filtre, rien si la liste est vide ; affichage seul."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/ohneAntwort.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 23.12 : clé komm:ohne_antwort_1223 (AUS) : depuis quand une personne attend, Notfall puis Problem puis le plus ancien, sept jours au plus, avis automatiques écartés ; Map en mémoire, aucune lecture ni écriture."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/ohneAntwortHook.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Neuf, lu en entier le 23.12 : ce que Team › Chats montre sous la même clé ; éteinte, les lignes telles quelles ; un fil archivé n'est pas compté."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/components/LageZuerst.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/lageZuerst.js": {
+   "lignes": 130,
+   "tranches": [
+    [
+     1,
+     130,
+     "Neuf, lu en entier le 23.12 : clé durchfuehrung:lage_zuerst_1223 (AUS) : range chaque Einsatz ouvert dans une seule cause, nomme la suite pour la paie sans rien calculer en euros ; un mois clos ne va jamais dans le geste en lot ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/kostenLuecken1223.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 23.12 : un poste de coût dont une partie manque perd son montant et gagne son motif ; un loyer de 0 saisi reste un vrai 0 ; une lecture pas finie n'est pas une saisie manquante ; pur."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/zwillingAbschluss1223.js": {
+   "lignes": 73,
+   "tranches": [
+    [
+     1,
+     73,
+     "Neuf, lu en entier le 23.12 : retrouve les Kästen du Zwilling par leurs numéros de jour quand les positions changent, et dit case par case ce qui a changé et si seule l'heure a bougé ; pur."
     ]
    ]
   },
@@ -213,6 +303,36 @@
      1,
      23,
      "Neuf, lu en entier le 23.12 : le bouton « Feierabend » sur Heute : seulement « Vor Ort » déjà dit, Schicht commencée, semaine lue, jamais en lecture seule ; le clic passe par praesenz (planGesten.js), la même porte que le Plan, un seul envoi à la fois ; déjà dit : l'heure, sans bouton."
+    ]
+   ]
+  },
+  "src/modules/ma-design/NichtGeladen.jsx": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Neuf, lu en entier le 23.12 : la phrase « nicht geladen » avec « Erneut laden » à la place d'un faux 0 ; affichage seul."
+    ]
+   ]
+  },
+  "src/modules/ma-design/infoSatz.js": {
+   "lignes": 97,
+   "tranches": [
+    [
+     1,
+     97,
+     "Neuf, lu en entier le 23.12 : une phrase sous chaque demande du Mitarbeiter : depuis quand, chez qui, ce qui vaut sans réponse ; un champ absent se dit ou se tait, aucun montant calculé ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/ma-design/nichtGeladenStand.js": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Neuf, lu en entier le 23.12 : quand « nicht geladen » vaut et avec quels mots ; les Lohnabrechnungen : null du serveur veut dire « je ne sais pas » ; lecture pure. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -236,133 +356,73 @@
     ]
    ]
   },
-  "src/modules/abwesenheit/components/ErsatzSuchenLinks.jsx": {
-   "lignes": 20,
-   "tranches": [
-    [
-     1,
-     20,
-     "Neuf, lu en entier le 23.12 : un lien par Schicht encore tenue par la personne absente, sept au plus puis « + n weitere » ; sans oeffneZiel ou sans Schicht : rien ; navigation seule."
-    ]
-   ]
-  },
-  "src/modules/abwesenheit/ersatzSchichten.js": {
-   "lignes": 13,
-   "tranches": [
-    [
-     1,
-     13,
-     "Neuf, lu en entier le 23.12 : les Schichten planifiées d'une absence, d'aujourd'hui à sa fin, retrouvées par le nom (gleicherName) ; triées par jour et heure ; pur."
-    ]
-   ]
-  },
-  "src/modules/dispoteam/komm/OhneAntwort.jsx": {
-   "lignes": 14,
-   "tranches": [
-    [
-     1,
-     14,
-     "Neuf, lu en entier le 23.12 : le bouton « n Personen warten auf Antwort » ; un clic filtre la liste, un second la remet ; liste vide : rien ; affichage seul."
-    ]
-   ]
-  },
-  "src/modules/dispoteam/komm/ohneAntwort.js": {
-   "lignes": 48,
-   "tranches": [
-    [
-     1,
-     48,
-     "Neuf, lu en entier le 23.12 : clé komm:ohne_antwort_1223 (AUS) : les fils où la personne attend, sept jours au plus, avis automatiques exclus, Notfall puis Problem puis le plus ancien, avec sa Schicht du jour ; seulement les thèmes permis ; pur."
-    ]
-   ]
-  },
-  "src/modules/dispoteam/komm/ohneAntwortHook.js": {
-   "lignes": 15,
-   "tranches": [
-    [
-     1,
-     15,
-     "Neuf, lu en entier le 23.12 : sous la même clé, garde les seuls fils présents et non archivés : le nombre dit est celui des lignes montrées ; éteinte, les lignes telles quelles ; aucune lecture en plus."
-    ]
-   ]
-  },
-  "src/modules/durchfuehrung/components/LageZuerst.jsx": {
-   "lignes": 30,
-   "tranches": [
-    [
-     1,
-     30,
-     "Neuf, lu en entier le 23.12 : montre en tête de la Durchführung la situation calculée par lageZuerst.js, cinq causes au plus ; les boutons appellent les gestes de l'écran hôte (Liste, « Alle als durchgeführt bestätigen », Anwesenheit), et sans droit d'écrire seule la Liste reste ; aucune écriture propre."
-    ]
-   ]
-  },
-  "src/modules/durchfuehrung/lageZuerst.js": {
-   "lignes": 124,
-   "tranches": [
-    [
-     1,
-     124,
-     "Neuf, lu en entier le 23.12 : clé durchfuehrung:lage_zuerst_1223 (AUS), lecture fermée en erreur ; range chaque Einsatz fini et non constaté dans une seule cause (krank, frei, Absage, ohne Zusage, Monat zu, rest) et dit la suite pour le Lohn ; aujourd'hui, qui est en service sans Anwesenheit ; rien n'est relu ; pur."
-    ]
-   ]
-  },
-  "src/modules/einsatzsteuerung/kostenLuecken1223.js": {
-   "lignes": 48,
-   "tranches": [
-    [
-     1,
-     48,
-     "Neuf, lu en entier le 23.12 : un poste de coût dont une partie manque (Satz, Miete, Entfernung) perd son montant et gagne son motif ; un loyer saisi à 0 reste un vrai 0 ; une lecture pas finie se dit « noch nicht gelesen » ; pur."
-    ]
-   ]
-  },
-  "src/modules/einsatzsteuerung/zwillingAbschluss1223.js": {
-   "lignes": 73,
-   "tranches": [
-    [
-     1,
-     73,
-     "Neuf, lu en entier le 23.12 : retrouve les Kästen d'un Zwilling par leurs sid quand les positions changent (null si tous effacés) et dit case par case ce qui a changé, l'heure seule à part ; un Zwilling armé avant le 23.12 reste tel quel ; pur, l'envoi est dans App.jsx."
-    ]
-   ]
-  },
-  "src/modules/ma-design/NichtGeladen.jsx": {
-   "lignes": 17,
-   "tranches": [
-    [
-     1,
-     17,
-     "Neuf, lu en entier le 23.12 : la phrase « nicht geladen » de l'app Mitarbeiter avec « Erneut laden » (relit, n'écrit pas) ; une pour les données, une pour le plan."
-    ]
-   ]
-  },
-  "src/modules/ma-design/infoSatz.js": {
-   "lignes": 93,
-   "tranches": [
-    [
-     1,
-     93,
-     "Neuf, lu en entier le 23.12 : une phrase par demande (Abwesenheit, Vorschuss, Tausch, Tanken) : seit wann, bei wem, was gilt ; un champ absent se dit ou tombe ; aucun montant calculé ; pur."
-    ]
-   ]
-  },
-  "src/modules/ma-design/nichtGeladenStand.js": {
-   "lignes": 26,
-   "tranches": [
-    [
-     1,
-     26,
-     "Neuf, lu en entier le 23.12 : les textes « nicht geladen » et quand ils valent ; Lohnabrechnungen : null du serveur = « fehlt », undefined = « lädt » ; Verfügbarkeit non lue : rien à toucher, pour ne pas perdre l'ancienne ; lecture seule."
-    ]
-   ]
-  },
   "src/modules/ma/infoSatz.js": {
    "lignes": 48,
    "tranches": [
     [
      1,
      48,
-     "Neuf, lu en entier le 23.12 : phrases de l'écran MA (Ist-Zeit, LN, PSA, Nachweis, Unterweisung, Bautagebuch) : seit wann, wer dran ist, sinon was ; une Nachtschicht finit le lendemain ; seuls des jours et l'écart au plan sont calculés ; pur."
+     "Neuf, lu en entier le 23.12 : phrases d'INFO-STANDARD pour les écrans du Mitarbeiter (Ist-Zeit fehlt, LN, PSA, Nachweis, Unterweisung, Meldung, Bautagebuch) ; dates en Europe/Berlin, une nuit finit le lendemain ; une valeur absente retire sa partie ; pur, aucune écriture, aucun montant."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/kommReiter1223.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Neuf, lu en entier le 23.12 : clé komm:reiter_sichtbar_1223 : pose une marque sur la page tant que Team est en plein écran, la bande des onglets revient au bureau ; ôtée en partant ; éteinte : rien ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/PanneSofort.jsx": {
+   "lignes": 13,
+   "tranches": [
+    [
+     1,
+     13,
+     "Neuf, lu en entier le 23.12 : ouvre la déclaration de panne une fois le véhicule lu ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/profilWarten.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Neuf, lu en entier le 23.12 : la file d'attente de l'appareil pour la photo et « Nicht stören » : le dernier choix remplace celui qui attend ; écrit par les gestes ma-profil.fotoAendern, fotoEntfernen et la technique nichtStoeren."
+    ]
+   ]
+  },
+  "src/modules/maHeute/zeitenNachSchicht1223.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "Neuf, lu en entier le 23.12 : clé ma:zeiten_nach_schicht_1223 ; pur."
+    ]
+   ]
+  },
+  "src/modules/maTeamB1/SchnellMelden.jsx": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Neuf, lu en entier le 23.12 : les annonces rapides à l'écran ; aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/maTeamB1/schnellMeldungen.js": {
+   "lignes": 8,
+   "tranches": [
+    [
+     1,
+     8,
+     "Neuf, lu en entier le 23.12 : la table des annonces rapides ; pur."
     ]
    ]
   }

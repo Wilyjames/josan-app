@@ -1,7 +1,7 @@
 // A3-PERSONAL · 23.12.2026 — INFO-STANDARD : la première vue du Personal. Règles pures, personnes inventées.
 import { describe, it, expect } from "vitest";
-import { nachweisLage, antragFaelle, abwesenheitLage, urlaubLage, stammLage, gruppeVon, ordnen, personalLageAn } from "../personalLage.js";
-import { nachweisZeilen, stammBefund } from "../../zwillingRegler/verhalten/personalZwilling.js";
+import { nachweisLage, antragFaelle, abwesenheitLage, urlaubLage, stammLage, schulungLage, psaLage, gruppeVon, ordnen, personalLageAn } from "../personalLage.js";
+import { nachweisZeilen, stammBefund, unterweisungBefund } from "../../zwillingRegler/verhalten/personalZwilling.js";
 import { abwesenheitsListe, heuteAbwesend, krankOhneAU } from "../../abwesenheit/logic.js";
 
 const H = "2026-12-23";
@@ -52,7 +52,7 @@ describe("Dokumente", () => {
   it("périmé sans Schicht : une seule ligne pour tous, jamais compté deux fois ; rien à faire = une phrase", () => {
     const bald = [{ status: "abgelaufen", mitarbeiterId: "id-Alba", typId: "sipo", maName: "Alba", typName: "Probe-Schein", ablaufAm: "2026-12-18" }, { status: "abgelaufen", mitarbeiterId: "id-C", typId: "eh", maName: "Cleo", typName: "Erste Hilfe", ablaufAm: "2026-12-03" }, { status: "laeuft_ab", mitarbeiterId: "id-D", typId: "eh", ablaufAm: "2027-01-03" }];
     const l = nachweisLage({ zeilen: [zeile()], schichten: [sch("Alba", H)], bald, heute: H }); ganz(l); expect(l.faelle).toHaveLength(2); expect(l.faelle[1].liste).toEqual(["Cleo · Erste Hilfe · abgelaufen 03.12."]);
-    expect(nachweisLage({ schichten: [sch("Alba", H)], heute: H })).toEqual({ satz: "Bei der einen eingeplanten Person der nächsten sechs Wochen sind die Nachweise in Ordnung.", faelle: [] });
+    expect(nachweisLage({ schichten: [sch("Alba", H)], heute: H })).toEqual({ satz: "Die eine eingeplante Person der nächsten sechs Wochen ist nicht wegen eines Nachweises gesperrt.", faelle: [] });
     expect(nachweisLage({ heute: H }).satz).toBe("In den nächsten sechs Wochen ist niemand eingeplant.");
   });
 });
@@ -116,5 +116,45 @@ describe("Urlaub, Stammdaten", () => {
     const sd = { mitarbeiter: [{ id: "id-N", name: "Neu", eintritt: "2026-12-20" }], austritte: {} }, schichten = [sch("Neu", "2026-12-28", { maId: "id-N" })];
     const b = stammBefund({ sd, weeks: [], schichten, heute: H }); const l = stammLage({ befundZeilen: b.zeilen, mitarbeiter: sd.mitarbeiter, schichten, heute: H }); ganz(l);
     const aus = stammLage({ befundZeilen: [{ key: "aus|1", art: "austritt", wer: "Weg", tag: "20.12.", schichten: [sch("Weg", H)] }], schichten: [], heute: H }); ganz(aus); expect(aus.faelle[0].was).toBe("Weg ist ausgetreten, steht aber noch im Plan");
+  });
+});
+
+describe("Schulungen", () => {
+  const ma = [{ id: "id-Alba", name: "Alba" }, { id: "id-Bruno", name: "Bruno" }, { id: "id-Cleo", name: "Cleo" }];
+  const schichten = [sch("Alba", H), sch("Alba", "2026-12-28"), sch("Bruno", "2026-12-28"), sch("Cleo", "2026-12-24")];
+  const lage = (schulungen) => { const l = schulungLage({ schulungen, unterweisung: unterweisungBefund({ mitarbeiter: ma, schulungen, schichten, heute: H }).zeilen, mitarbeiter: ma, schichten, heute: H, uhrzeit: "05:00" }); ganz(l); return l; };
+  it("eine Schicht in der Schulung : nur die der Person ; ohne Person : alle", () => {
+    const eine = lage([{ id: "s1", mitarbeiterId: "id-Alba", thema: "Probe-Kurs", von: "2026-12-28", bis: "2026-12-29" }]).faelle.find((f) => f.id === "schulung|s1");
+    expect(eine.anzahl).toBe(1); expect(eine.was).toContain("Alba ist in der Schulung"); expect(eine.gruppe).toBe("woche"); expect(eine.tun).toMatchObject({ art: "plan", datum: "2026-12-28" });
+    const alle = lage([{ id: "s2", mitarbeiterId: null, thema: "Probe-Kurs", datum: "2026-12-28" }]).faelle.find((f) => f.id === "schulung|s2");
+    expect(alle.anzahl).toBe(2); expect(alle.liste.join()).toContain("Bruno");
+  });
+  it("vorbei oder gelöscht zählt nicht ; ohne Eintrag : eine Zeile für alle", () => {
+    const l = lage([{ id: "s3", mitarbeiterId: "id-Alba", thema: "Alt", datum: "2026-12-01" }, { id: "s4", mitarbeiterId: "id-Bruno", thema: "Weg", datum: "2026-12-28", deletedAt: "x" }]);
+    expect(l.faelle.map((f) => f.id)).toEqual(["uw|ohne"]); expect(l.faelle[0].anzahl).toBe(2); expect(l.satz).toBe("Heute läuft keine Schulung, geplant ist keine weitere.");
+  });
+  it("dieselbe abgelaufene Unterweisung bei zwei Kollegen : EINE Zeile, und kein Wort von Sperre als Drohung", () => {
+    const l = lage([{ id: "s5", mitarbeiterId: null, thema: "Jahresunterweisung", datum: "2025-12-01", ablaufAm: "2026-12-24" }]);
+    const f = l.faelle.find((x) => x.id === "uw|Jahresunterweisung"); expect(f.anzahl).toBe(2); expect(f.folge).toContain("sperrt sie dafür nicht");
+  });
+});
+
+describe("PSA & Kleidung", () => {
+  const artikel = [{ id: "a1", name: "Probe-Helm", bestand: 0, mindest: 5 }, { id: "a2", name: "Probe-Weste", groesse: "L", bestand: 2, mindest: 10 }, { id: "a3", name: "Probe-Schuh", bestand: 9, mindest: 3 }, { id: "a4", name: "Weg", bestand: 0, mindest: 9, deletedAt: "x" }];
+  const lage = (bestellungen) => { const l = psaLage({ artikel, bestellungen, schichten: [sch("Alba", H)], heute: H, uhrzeit: "05:00" }); ganz(l); return l; };
+  it("nicht bestellt und bestellt sind zwei Ursachen ; geliefert zählt nicht als offen", () => {
+    const l = lage([{ id: "b1", artikelId: "a2", status: "bestellt", datum: "2026-12-10" }, { id: "b2", artikelId: "a1", status: "geliefert", datum: "2026-12-01" }]);
+    expect(l.satz).toBe("1 von 3 PSA-Artikeln ist ausreichend da."); expect(l.faelle.map((f) => [f.id, f.gruppe, f.anzahl])).toEqual([["psa|offen", "woche", 1], ["psa|bestellt", "spaeter", 1]]);
+    expect(l.faelle[0].liste).toEqual(["Probe-Helm · Bestand 0 von mindestens 5"]); expect(l.faelle[1].seit).toContain("10.12.");
+  });
+  it("nichts erfasst ist kein « alles da »", () => {
+    expect(psaLage({ heute: H }).satz).toContain("nicht bekannt"); expect(psaLage({ artikel: [{ id: "a", name: "X", bestand: 1 }], heute: H }).satz).toContain("soweit ein Mindestbestand eingetragen ist");
+  });
+  it("nur die Quittungen gerechnet : dieselben Zeilen wie mit allen Nachweisen", () => {
+    const typen = [{ id: "q", name: "Probe-Quittung", kategorie: "psa_quittung", pflicht: true }, { id: "s", name: "Probe-Schein", kategorie: "schein", pflicht: true }];
+    const docs = [{ id: "d1", typId: "q", mitarbeiterId: "id-Alba", ablaufAm: "2026-12-01", pruefung: "geprueft" }, { id: "d2", typId: "s", mitarbeiterId: "id-Alba", ablaufAm: "2026-12-01", pruefung: "geprueft" }];
+    const g = { art: "psa", mitarbeiter: [{ id: "id-Alba", name: "Alba" }], schichten: [sch("Alba", H)], heute: H };
+    const alle = nachweisZeilen({ ...g, maDokumente: docs, dokumentTypen: typen }); expect(alle).toHaveLength(1);
+    expect(nachweisZeilen({ ...g, maDokumente: docs.slice(0, 1), dokumentTypen: typen.slice(0, 1) })).toEqual(alle);
   });
 });

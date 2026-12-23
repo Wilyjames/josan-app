@@ -11,7 +11,7 @@
 //   · `sub` : ein kurzer Untertitel unter dem Wort (`.kpi-sub`, besteht).
 //  Klassen : nur bestehende (kpi, ka, kpi-row, kv, kl, kpi-sub, kic).
 // ============================================================
-import { tt } from "../i18n.js";
+import { zahlOderStrich } from "../lib/planUngelesen.js"; import { tt } from "../i18n.js";
 
 /** Die Zusatz-Eigenschaften einer öffnenden Kachel ; {} ohne Ziel. */
 function kpiKlick(onOpen, titel = "Öffnen") {
@@ -40,7 +40,7 @@ export default function KpiKachel({ l, v, c, ic = null, sub = null, onOpen = nul
           qui est précisément le repère de couleur de la tuile.
           ============================================================ */}
       <div className="ka" style={{ background: c || "var(--tinte)" }} />
-      <div className="kpi-row"><div className={"kv" + (String(v ?? "").length > 10 ? " long" : "")}>{v}</div>
+      <div className="kpi-row"><div className={"kv" + (String(v ?? "").length > 10 ? " long" : "")}>{zahlOderStrich(v)}</div>
         {ic ? <span className="kic" style={{ color: "var(--tx-muted)" }}>{ic}</span> : null}</div>
       <div className="kl">{tt(l)}</div>
       {sub ? <span className="kpi-sub">{tt(sub)}</span> : null}

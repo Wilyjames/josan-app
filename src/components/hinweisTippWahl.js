@@ -2,7 +2,7 @@
 // (HinweisTippHost.jsx). Seules les informations utiles au travail du plan : pas un
 // remplacement des 1 792 `title` de l'app. Banc : src/__tests__/mobil-b/hinweis-tipp.test.js.
 export const TIPP_HINWEIS_WAHL = [
-  ".wm-warn[title]",          // ⚠ « Hinweis: Zertifikat / Arbeitszeit prüfen »
+  ".wm-warn[title]", ".wm-conf[title]",   // ⚠ qui et quel Nachweis ; « 2/3 » : qui n'a pas dit oui
   ".wm-car.wm-sperre[title]", // ⛔ le motif de la porte (BÜP-Schein abgelaufen …)
   ".wm-car[title]",           // 🚗 « mit Fahrzeug »
   ".wm-uk[title]",            // l'Unterkunft (.wm-uk.warn : à prévoir)

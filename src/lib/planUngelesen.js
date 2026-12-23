@@ -12,7 +12,6 @@
 //  Eigener Stand, nicht lib/leseFehler.js : dort löscht die gelungene Lesung der
 //  KV-Kopie den Ausfall, auch wenn die Woche selbst weiter nicht kommt.
 // ============================================================
-// Kein React hier: die Regel des Wächters am Server liest diese Datei mit (ladeplan.js). Der Haken steht in planUngelesenHaken.js.
 import { zustandNeuLesen, leseFehlerFuer, leseFehlerListe, aufLeseFehler } from "./leseFehler.js";
 import { montagVonWeekTag, berlinTag, berlinTagPlus, isoWeek } from "./dates.js";
 
@@ -87,6 +86,16 @@ export const nichtAllesGeladen = (quelle = null) => (quelle ? !!leseFehlerFuer(q
 export const LUECKE_TEXT = "Gerade ist nicht alles geladen. Hier kann etwas fehlen.";
 /** Der Satz, wenn alles gelesen ist, sonst die Lücke. */
 export const oderLuecke = (satz, quelle = null) => (nichtAllesGeladen(quelle) ? LUECKE_TEXT : satz);
+/** MA-3 23.12 — EINE Regel für alle Schirme : solange etwas nicht gelesen ist, steht nirgends « 0 » oder « keine ».
+ *  Rein auf dem angezeigten Wert ; eine echte Zahl bleibt, wie sie ist, und ohne gefallene Lesung ändert sich nichts. */
+const NULL_WERT = /^[-−]?0([.,]0+)?(\s*(€|h|Std\.?|%))?$|^0:00(\s*h)?$/;
+export const zahlOderStrich = (v, quelle = null) => (NULL_WERT.test(String(v ?? "").replace(/\u00a0/g, " ").trim()) && nichtAllesGeladen(quelle) ? "–" : v);
+/** « Keine Einsätze … » → « Gerade ist nicht alles geladen … ». Ein Satz über die Suche oder die Rechte bleibt stehen. */
+const LEER_SATZ = /(^|[\s:—✓])(kein(e|en|er|em)?|nichts|niemand|alle|alles)(?=[\s.,]|$)/i, KEIN_LEER = /such|filter|gewählt(?!en)|auswähl|passt|sichtbar|Profil|(^|\s)(gelesen|geladen)/i;
+/** Dieselbe Regel für Bausteine mit Zahl und Wort daneben : « 0 Std. · kein Engpass » → « – · nicht gelesen ». */
+export const zahlenOhneNull = (zahlen) => (nichtAllesGeladen() ? (zahlen || []).map((z) => (z && zahlOderStrich(z.n) !== z.n ? { ...z, n: "–", ton: "info", text: LEER_SATZ.test(z.text || "") ? "nicht gelesen" : z.text } : z)) : zahlen);
+export const leerSatz = (t, quelle = null) => (typeof t === "string" && LEER_SATZ.test(t) && !KEIN_LEER.test(t) ? oderLuecke(t, quelle) : t);
+
 /** Anlegen : diese Woche steht vielleicht schon auf dem Server. Ist das Wochenverzeichnis gefallen, gilt das für jede. */
 export const wocheNichtGelesen = (tag) => OFFEN.has(tag) || !!leseFehlerFuer(["plan:index"]);
 export const WOCHE_NICHT_GELADEN_TEXT = "Diese Woche ist gerade nicht geladen. Sie kann schon Schichten haben und wird deshalb nicht neu angelegt. Bitte zuerst „Erneut laden“.";
@@ -114,8 +123,9 @@ function zuHeute() {
   heuteFehlte = false; setTimeout(() => { if (heuteZeigen) heuteZeigen(); }, 400);
 }
 
-export const abonnieren = (f) => { HOERER.add(f); const ab = aufLeseFehler(f); return () => { HOERER.delete(f); ab(); }; };
-export const lesen = () => stand + (leseFehlerFuer(["plan:index"]) ? 0.5 : 0) + (leseFehlerFuer(BESTAETIGUNG) ? 0.25 : 0);
+export const planUngelesenAbonnieren = (f) => { HOERER.add(f); const ab = aufLeseFehler(f); return () => { HOERER.delete(f); ab(); }; };
+export const planUngelesenLesen = () => stand + (leseFehlerFuer(["plan:index"]) ? 0.5 : 0) + (leseFehlerFuer(BESTAETIGUNG) ? 0.25 : 0);
+// Der Hook steht in planUngelesenHook.js : dieses Modul bleibt ohne React (t40 : der Graph der Lohnregel liest planung.js).
 
 /** Für die Bänke. */
 export function _planUngelesenVergessen() { if (uhr) clearTimeout(uhr); uhr = null; versuch = 0; heuteFehlte = false; OFFEN.clear(); sagen(); }

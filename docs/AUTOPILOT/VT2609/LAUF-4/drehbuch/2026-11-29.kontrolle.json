@@ -18929,7 +18929,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Keine offene Frage zu diesem Fall",
-      "quelle": "src/modules/lohn/klaerung.js:580"
+      "quelle": "src/modules/lohn/klaerung.js:582"
      },
      "gelesen": "une seule réponse, une seule ligne lohnklaerung_beantwortet et une seule cloche chez Lohn"
     },
@@ -19111,7 +19111,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine offene Frage zu diesem Fall",
-    "quelle": "src/modules/lohn/klaerung.js:580",
+    "quelle": "src/modules/lohn/klaerung.js:582",
     "werte": [
      {
       "was": "collision du magasin",
@@ -19151,7 +19151,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Keine offene Frage zu diesem Fall",
-     "quelle": "src/modules/lohn/klaerung.js:580",
+     "quelle": "src/modules/lohn/klaerung.js:582",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -19611,7 +19611,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Erst klären, dann freigeben",
-      "quelle": "src/modules/lohn/klaerung.js:629"
+      "quelle": "src/modules/lohn/klaerung.js:631"
      },
      "gelesen": "une seule libération, une seule ligne lohnklaerung_freigegeben et une seule cloche chez la GF (si le cas était le dernier du mois)"
     },
@@ -19791,7 +19791,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Erst klären, dann freigeben",
-    "quelle": "src/modules/lohn/klaerung.js:629",
+    "quelle": "src/modules/lohn/klaerung.js:631",
     "werte": [
      {
       "was": "collision du magasin",
@@ -19831,7 +19831,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Erst klären, dann freigeben",
-     "quelle": "src/modules/lohn/klaerung.js:629",
+     "quelle": "src/modules/lohn/klaerung.js:631",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -31672,7 +31672,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung",
-    "quelle": "src/modules/koordination/repository.js:1691"
+    "quelle": "src/modules/koordination/repository.js:1694"
    },
    "lesen": [
     {
@@ -31694,7 +31694,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung",
-     "quelle": "src/modules/koordination/repository.js:1691",
+     "quelle": "src/modules/koordination/repository.js:1694",
      "sieht": true,
      "garde": "eigen"
     }
@@ -32184,7 +32184,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nur ein bestätigter Lohnabzug wird storniert (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:2159"
+      "quelle": "src/modules/kraftstoff/repository.js:2162"
      },
      "gelesen": "une seule contre-écriture au konto, une seule paire de cloches, une seule ligne lohnabzug_storniert ; le second appel lit le statut storniert"
     },
@@ -32441,7 +32441,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur eine erledigte Rückzahlung wird wieder geöffnet (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:2462",
+    "quelle": "src/modules/kraftstoff/repository.js:2463",
     "werte": [
      {
       "was": "collision du magasin",
@@ -32481,7 +32481,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur eine erledigte Rückzahlung wird wieder geöffnet (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:2462",
+     "quelle": "src/modules/kraftstoff/repository.js:2463",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -34869,7 +34869,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/repository.js:341"
+    "quelle": "src/modules/ln/repository.js:344"
    },
    "lesen": [
     {
@@ -34891,7 +34891,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/repository.js:341"
+     "quelle": "src/modules/ln/repository.js:344"
     }
    ],
    "deckt": [
@@ -35272,7 +35272,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/klaerung.js:707"
+    "quelle": "src/modules/lohn/klaerung.js:709"
    },
    "lesen": [
     {
@@ -35294,7 +35294,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/klaerung.js:707"
+     "quelle": "src/modules/lohn/klaerung.js:709"
     }
    ],
    "deckt": [
@@ -35416,7 +35416,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Der Fall ist bereits verworfen",
-      "quelle": "src/modules/lohn/klaerung.js:711"
+      "quelle": "src/modules/lohn/klaerung.js:713"
      },
      "gelesen": "un seul écartement, une seule ligne lohnklaerung_verworfen et une seule cloche chez l'Einsatzleitung (id lohnklaerung-verworfen:{id})"
     },
@@ -35621,7 +35621,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Fall ist bereits verworfen",
-    "quelle": "src/modules/lohn/klaerung.js:711",
+    "quelle": "src/modules/lohn/klaerung.js:713",
     "werte": [
      {
       "was": "collision du magasin",
@@ -35661,7 +35661,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist bereits verworfen",
-     "quelle": "src/modules/lohn/klaerung.js:711",
+     "quelle": "src/modules/lohn/klaerung.js:713",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -35726,7 +35726,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/klaerung.js:649"
+    "quelle": "src/modules/lohn/klaerung.js:651"
    },
    "lesen": [
     {
@@ -35748,7 +35748,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/klaerung.js:649"
+     "quelle": "src/modules/lohn/klaerung.js:651"
     }
    ],
    "deckt": [
@@ -35860,7 +35860,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Der Fall ist nicht für Lohn freigegeben",
-      "quelle": "src/modules/lohn/klaerung.js:653"
+      "quelle": "src/modules/lohn/klaerung.js:655"
      },
      "gelesen": "une seule reprise, une seule ligne lohnklaerung_freigabe_zurueckgenommen et une seule cloche chez Lohn (id lohnklaerung-freigabe-zurueck:{id})"
     },
@@ -36052,7 +36052,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Fall ist nicht für Lohn freigegeben",
-    "quelle": "src/modules/lohn/klaerung.js:653",
+    "quelle": "src/modules/lohn/klaerung.js:655",
     "werte": [
      {
       "was": "collision du magasin",
@@ -36092,7 +36092,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist nicht für Lohn freigegeben",
-     "quelle": "src/modules/lohn/klaerung.js:653",
+     "quelle": "src/modules/lohn/klaerung.js:655",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -37103,7 +37103,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht — eine kassierte Miete verschwindet nie stumm.",
-    "quelle": "src/modules/unterkunft/repository.js:722"
+    "quelle": "src/modules/unterkunft/repository.js:723"
    },
    "lesen": [
     {
@@ -37125,7 +37125,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht — eine kassierte Miete verschwindet nie stumm.",
-     "quelle": "src/modules/unterkunft/repository.js:722"
+     "quelle": "src/modules/unterkunft/repository.js:723"
     }
    ],
    "deckt": [
@@ -39377,7 +39377,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/klaerung.js:747"
+    "quelle": "src/modules/lohn/klaerung.js:749"
    },
    "lesen": [
     {
@@ -39399,7 +39399,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/klaerung.js:747"
+     "quelle": "src/modules/lohn/klaerung.js:749"
     }
    ],
    "deckt": [
@@ -39511,7 +39511,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Der Fall ist nicht verworfen",
-      "quelle": "src/modules/lohn/klaerung.js:751"
+      "quelle": "src/modules/lohn/klaerung.js:753"
      },
      "gelesen": "une seule reprise et une seule ligne lohnklaerung_verwerfen_zurueckgenommen"
     },
@@ -39702,7 +39702,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Fall ist nicht verworfen",
-    "quelle": "src/modules/lohn/klaerung.js:751",
+    "quelle": "src/modules/lohn/klaerung.js:753",
     "werte": [
      {
       "was": "collision du magasin",
@@ -39742,7 +39742,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist nicht verworfen",
-     "quelle": "src/modules/lohn/klaerung.js:751",
+     "quelle": "src/modules/lohn/klaerung.js:753",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",

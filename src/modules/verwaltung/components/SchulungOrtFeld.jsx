@@ -19,14 +19,29 @@
 //  Banc : `sim5-schulung-avis-ort-und-datum.test.js`.
 // ============================================================
 import { tt } from "../../../i18n.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
+import { unterweisungStand } from "../../../lib/unterweisung-stand.js";
 
 export default function SchulungOrtFeld({ form, setForm }) {
   if (!form) return null;
-  return (
+  return (<>
     <label className="lbl" data-anker="verwaltung.schulung-ort">
       {tt("Ort (optional)")}
       <input className="inp" data-testid="schulung-ort" value={form.ort || ""}
         onChange={(e) => setForm({ ...form, ort: e.target.value })} />
     </label>
-  );
+    {/* 23.12.2026 (A3, entschieden) : bis wann die Unterweisung gilt. Freiwillig : ohne Datum bleibt alles wie bisher. */}
+    <label className="lbl" data-anker="verwaltung.schulung-gueltig">
+      {tt("Gültig bis (optional)")}
+      <DatumFeld className="inp" data-testid="schulung-gueltig" value={String(form.ablaufAm || "").slice(0, 10)}
+        onChange={(e) => setForm({ ...form, ablaufAm: e.target.value })} />
+    </label>
+  </>);
+}
+
+/** « gültig bis » neben dem Zeitraum in der Liste ; ohne Datum nichts. Nur eine Erinnerung, der Wochenplan sperrt dafür nicht. */
+export function SchulungGueltig({ s, tag }) {
+  const { stand } = unterweisungStand(s && s.ablaufAm);
+  if (stand === "ohne_ablauf") return null;
+  return <span className={stand === "gueltig" ? "kf-item-g" : "kf-chip orange"} data-testid="schulung-gueltig-liste"> · {tt(stand === "abgelaufen" ? "abgelaufen seit" : "gültig bis")} {tag(s.ablaufAm)}</span>;
 }

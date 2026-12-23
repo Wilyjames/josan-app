@@ -3,3 +3,5 @@
 #tk-liste>.mx-nichtgeladen,#mt-bei>.mx-nichtgeladen{padding:4px 16px 16px}
 .mx-card.mx-nichtgeladen{padding:16px}
 .mx-ng-blatt{padding:24px 20px 28px}
+/* Pille unter dem Monat : bricht um, statt unter den Knopf zu laufen (360 px) */
+.mx-mst[data-wert="ohne-datei"]{white-space:normal;display:inline-block}

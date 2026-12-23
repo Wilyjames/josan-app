@@ -5646,7 +5646,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht: warum wird die QM-Freigabe zurückgezogen?",
-    "quelle": "src/modules/projekte/qmFreigabe.js:175"
+    "quelle": "src/modules/projekte/qmFreigabe.js:177"
    },
    "lesen": [
     {
@@ -5668,7 +5668,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht: warum wird die QM-Freigabe zurückgezogen?",
-     "quelle": "src/modules/projekte/qmFreigabe.js:175"
+     "quelle": "src/modules/projekte/qmFreigabe.js:177"
     }
    ],
    "deckt": [

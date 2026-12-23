@@ -27,6 +27,8 @@ export const BAUSTELLE_SCHALTER = "ln:mail_baustelle_1204";
 export const VERLAUF_SCHALTER = "ln:mail_verlauf_1204";
 export const SPUR_SCHALTER = "ln:versand_spur_1204";
 export const SIGNATUR_PFLICHT_SCHALTER = "ln:mail_signatur_pflicht_1204";
+/** Décidé le 23.12.2026 : les LN en ordre partent, même si un autre de la même semaine n'a pas de numéro ou pas de signature. AUS : toute la semaine attend, comme hier. */
+export const EINZELN_SCHALTER = "ln:mail_einzeln_1223";
 export const REGELN_SCHALTER = "ln:mail_regeln_1204";   // M40-CB, décision M10 109 : D-C3-1, -2, -3, -4, -7
 
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -37,7 +39,7 @@ export function regeln1204(readFrom) {
   const v = readFrom && typeof readFrom === "object" ? readFrom : {};
   return { nummerPflicht: v[NUMMER_PFLICHT_SCHALTER] === "an", baustelle: v[BAUSTELLE_SCHALTER] === "an",
     verlauf: v[VERLAUF_SCHALTER] === "an", signaturPflicht: v[SIGNATUR_PFLICHT_SCHALTER] === "an",
-    mailRegeln: v[REGELN_SCHALTER] === "an" };
+    mailRegeln: v[REGELN_SCHALTER] === "an", ...(v[EINZELN_SCHALTER] === "an" ? { einzeln: true } : {}) };
 }
 
 /** D-C3-5 : les LN d'un envoi qui n'ont pas de numéro F/K/L/M-AAAA-NNNN. */
@@ -52,6 +54,9 @@ export function lnsOhneSignatur(lns, signiert, { pflicht = true } = {}) {
   const ok = new Set(Array.isArray(signiert) ? signiert.map(String) : []);
   return (Array.isArray(lns) ? lns : []).filter((l) => !ok.has(String(l && l.id)));
 }
+
+/** Un lot sans ses LN en défaut : { gut, halt } ; tous en défaut → `gut` vide, et l'envoi refuse comme hier. */
+export const einzelnTeilen = (lns, schlecht) => { const h = new Set((schlecht || []).map((l) => String(l && l.id))); return { gut: (lns || []).filter((l) => !h.has(String(l && l.id))), halt: [...h] }; };
 
 /** D-C3-6 : la Baustelle saisie par l'Einsatzleiter sur les LN de l'envoi (distinctes, dans l'ordre). */
 export function baustelleAusLns(lns) {

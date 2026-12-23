@@ -21,7 +21,7 @@
 // La MEME clef que le hook du Datencenter : son invalidation ciblee (hooks.js,
 // `useQuellenSynchron`) vaut donc aussi pour la veille, sans attendre le balayage.
 import { QUELLEN_QK } from "./hooks.js";
-import { useMemo } from "react";
+import { useSpaeter } from "../../lib/start1223/spaeter.js";
 import { useQuery } from "@tanstack/react-query";
 import { datencenterRepository } from "./repository.js";
 import { registerRepository } from "./registerRepository.js";
@@ -62,6 +62,6 @@ export function useDokumentAuffaelligkeiten(weeks = [], { aktiv = true } = {}) {
   const q = useQuery({ queryKey: QUELLEN_QK, queryFn: () => datencenterRepository.quellen(), enabled: !!aktiv });
   const r = useQuery({ queryKey: ["dokumentregister"], queryFn: () => registerRepository.liste(), enabled: !!aktiv });
   const z = useQuery({ queryKey: ["dokumentregister", "zeiger"], queryFn: () => registerRepository.zeiger(), enabled: !!aktiv });
-  return useMemo(() => auffaelligkeitenAusQuellen({ quellen: q.data, register: r.data, zeiger: z.data, weeks }),
-    [q.data, r.data, z.data, weeks]);
+  return useSpaeter(() => auffaelligkeitenAusQuellen({ quellen: q.data, register: r.data, zeiger: z.data, weeks }),
+    [q.data, r.data, z.data, weeks], { bereit: !!(weeks && weeks.length && q.data) });
 }

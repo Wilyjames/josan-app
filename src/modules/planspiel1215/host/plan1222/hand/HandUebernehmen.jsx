@@ -57,7 +57,7 @@ function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft, accord, onDatum
 }
 
 /** props : signature dans _vertrag.js ; `porten` et `eingebettet` : bancs et HandGesten. */
-export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simuliertAm = null, erwartetStunden = null, weg: gewaehlt = null, onNeuRechnen = null, onFertig = null, onZu = null, porten: gegeben = null, eingebettet = false, accordAn = villeFristenAn() }) {
+export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simuliertAm = null, erwartetStunden = null, weg: gewaehlt = null, onNeuRechnen = null, onFertig = null, onZu = null, porten: gegeben = null, eingebettet = false, zuWort = "Abbrechen", jaWort = "", accordAn = villeFristenAn() }) {
   const wegTitel = (gewaehlt && gewaehlt.titel) || "", wegGrund = (gewaehlt && gewaehlt.grund) || "";   // weg : { titel, grund } du chemin choisi, gardé au Verlauf
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
   const [liste, setListe] = useState(aktionen), [seit, setSeit] = useState(simuliertAm);
@@ -81,7 +81,7 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
   const tun = async (f) => { if (sperre.current) return; sperre.current = true; setLaeuft(true); try { await f(); } catch (e) { console.warn("[hand]", e); if (lebt.current) setFehler("Das hat nicht geklappt. Bitte den Stand neu lesen."); } finally { sperre.current = false; if (lebt.current) setLaeuft(false); } };
   const setzePas = (setter) => (s) => { if (lebt.current) setter((x) => (x ? { ...x, schritte: x.schritte.map((y) => (y.id === s.id ? s : y)) } : x)); };
   const ja = () => tun(async () => { const e = await handAusfuehren(plan, { ja: true, ohne: weg, zugestimmt, porten, accord: accordAn, onSchritt: setzePas(setPlan) }); if (e.neuerPlan) { if (lebt.current) { setPlan(e.neuerPlan); setZugestimmt([]); setGesehen(true); } return; } if (lebt.current) setErg(e); tagebuchNeu(e.schritte.map((s) => s.art)); if (onFertig) onFertig(e); });
-  const zurueck = (nur) => tun(async () => { const e = await handZurueck(erg, { nur, porten, accord: accordAn, onSchritt: setzePas(setErg) }); if (lebt.current) setErg(e); tagebuchNeu(e.schritte.map((s) => s.art)); if (onFertig) onFertig(e); });
+  const zurueck = (nur) => tun(async () => { const e = await handZurueck(erg, { nur, porten, onSchritt: setzePas(setErg) }); if (lebt.current) setErg(e); tagebuchNeu(e.schritte.map((s) => s.art)); if (onFertig) onFertig(e); });
 
   const da = erg || plan, geht = accordAn && plan && !erg ? wasGeht(plan.schritte, { ohne: weg, zugestimmt }) : null, nimmt = geht ? geht.ids.size : plan && !erg ? plan.schritte.filter((s) => s.stand === S.bereit && !weg.includes(s.id)).length : 0;
   const offen = erg ? erg.schritte.filter((s) => ![S.erledigt, S.wartet, S.teil, S.unklar, S.zurueck].includes(s.stand)) : [];
@@ -95,11 +95,11 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
   const fuss = da ? <Gesten>
     {!erg && plan.veraltet ? <Knopf art="haupt" onClick={() => (onNeuRechnen ? onNeuRechnen() : neuLesen())}>{onNeuRechnen ? "Neu rechnen" : "Mit dem Stand von jetzt prüfen"}</Knopf>
       : !erg && plan.basisFehlt && !gesehen ? <Knopf art="haupt" onClick={() => setGesehen(true)}>Liste geprüft</Knopf>
-        : !erg && (accordAn || nimmt || laeuft || weg.length) ? <Knopf art="haupt" gesperrt={jaZu} onClick={ja} data-hand-ja="">{laeuft ? "Läuft …" : accordAn && !nimmt ? "Ja, übernehmen" : `Ja, ${nimmt === 1 ? "diesen Schritt" : `diese ${nimmt} Schritte`} übernehmen`}</Knopf> : null}
+        : !erg && (accordAn || nimmt || laeuft || weg.length) ? <Knopf art="haupt" gesperrt={jaZu} onClick={ja} data-hand-ja="">{laeuft ? "Läuft …" : jaWort ? jaWort : accordAn && !nimmt ? "Ja, übernehmen" : `Ja, ${nimmt === 1 ? "diesen Schritt" : `diese ${nimmt} Schritte`} übernehmen`}</Knopf> : null}
     {!erg && neuSatz && onNeuRechnen ? <Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => onNeuRechnen()}>Probe neu rechnen</Knopf> : null}
     {erg && nochZurueck > 1 ? <Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => zurueck(null)}>Alles rückgängig</Knopf> : null}
     {erg && offen.length && erg.stand !== "zurueck" ? <Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => neuLesen(offen.map((s) => s.aktion))}>Offene Schritte neu prüfen</Knopf> : null}
-    {onZu ? <Knopf onClick={onZu}>{erg ? "Schließen" : "Abbrechen"}</Knopf> : null}
+    {onZu ? <Knopf onClick={onZu}>{erg ? "Schließen" : zuWort}</Knopf> : null}
   </Gesten> : null;
   return (
     <Blatt titel={titel} unter={seit && !erg ? `Probe von ${uhr(seit)}` : plan && !erg ? `Stand von ${uhr(plan.gelesenAm)}` : ""} onZu={onZu && !eingebettet ? onZu : undefined} eingebettet={eingebettet} fuss={fuss}>

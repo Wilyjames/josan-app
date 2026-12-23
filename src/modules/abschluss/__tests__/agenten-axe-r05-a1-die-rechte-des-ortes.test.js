@@ -71,7 +71,7 @@ describe("R05 A1 — qui ferme, qui rouvre, qui est refusé", () => {
     }
     for (const r of ["material", "einsatzleiter", "teamleiter", "projektmanager", "mitarbeiter"]) {
       await expect(abschlussRepository.schliessen({ monat: MONAT, rolle: r, akteur: "P" }))
-        .rejects.toThrow(/Nur .* schliessen einen Monat/);
+        .rejects.toThrow(/Nur .* schließen einen Monat/);
     }
   });
 
@@ -86,14 +86,14 @@ describe("R05 A1 — qui ferme, qui rouvre, qui est refusé", () => {
   it("ROUVRIR est gardé comme FERMER — le geste jumeau, le même refus", async () => {
     await abschlussRepository.schliessen({ monat: MONAT, rolle: "chefin", akteur: "Chefin" });
     await expect(abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur", rolle: "material", akteur: "Lager" }))
-      .rejects.toThrow(/Nur .* schliessen einen Monat/);
+      .rejects.toThrow(/Nur .* schließen einen Monat/);
     expect(await abschlussRepository.istGeschlossen(MONAT), "le mois est resté fermé").toBe(true);
   });
 
   it("la SURCHARGE de la matrice (§14.2) décide vraiment — retirer un profil le refuse", async () => {
     const sr = { abschluss: ["master", "chefin"] };
     await expect(abschlussRepository.schliessen({ monat: MONAT, rolle: "lohn", akteur: "Lohn", schreibRechte: sr }))
-      .rejects.toThrow(/Nur .* schliessen einen Monat/);
+      .rejects.toThrow(/Nur .* schließen einen Monat/);
     const rec = await abschlussRepository.schliessen({ monat: MONAT, rolle: "chefin", akteur: "Chefin", schreibRechte: sr });
     expect(rec.status).toBe("geschlossen");
   });

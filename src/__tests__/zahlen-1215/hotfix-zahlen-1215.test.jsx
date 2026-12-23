@@ -11,10 +11,10 @@
 //  Horloge figée (15.12.2026, 10:00 Berlin), UTC et Europe/Berlin. DONNÉES INVENTÉES. Aucun appel à Lexoffice (supabase
 //  simulé), aucune donnée de paie.
 // ============================================================
-import { kvlStilDamals } from "../c4-gardes-1223/_kvlStil.js";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { ohneKetteCss } from "./_cssKette1223.js";
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";
 
 vi.mock("../../supabase.js", () => ({ supabase: { from: () => ({ select: () => ({ order: () => ({ limit: async () => ({ data: [], error: null }) }) }) }), rpc: async () => ({ data: null, error: null }) } }));
@@ -55,8 +55,8 @@ describe("hotfix:zahlen_1215 ① AUS = la base 2de138471b (reprise/k8c-1215, san
   for (const w of AUS) {
     it(`clé ${JSON.stringify(w)} → chaque scène = son md5 de la base`, async () => {
       await karte(w === undefined ? {} : { [SCHALTER]: w });
-      const a = await S.alle();
-      for (const [n, v] of Object.entries(a)) expect({ md5: S.md5(kvlStilDamals(v)), laenge: kvlStilDamals(v).length }, `${n} ${String(w)}`).toEqual(BASIS.szenen[n]);
+      const a = await S.alle(); a.lage_seite = ohneKetteCss(a.lage_seite);   // la règle CSS du 23.12, nommée
+      for (const [n, v] of Object.entries(a)) expect({ md5: S.md5(v), laenge: v.length }, `${n} ${String(w)}`).toEqual(BASIS.szenen[n]);
     }, 120000);
   }
 });

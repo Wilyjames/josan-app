@@ -756,17 +756,17 @@
     [
      1,
      48,
-     "Kopf 'Profil einstellen' (Schlüssel zwilling:regler_eine_seite_1213) unter der Regler-Matrix, CSS zes-*. Nur Leitung (darf_regeln) stellt ein. · Nachgelesen 18.12 (Diff seit 5fc44831bd): FIX-PROFILS Lot 3 — Träger-Wahl gesperrt für Lohn, nur eigene Konten bei nur_eigene. Schreiben unverändert."
+     "Kopf 'Profil einstellen' (Schlüssel zwilling:regler_eine_seite_1213) unter der Regler-Matrix, CSS zes-*. Nur Leitung (darf_regeln) stellt ein. · Nachgelesen 18.12 (Diff seit 5fc44831bd): FIX-PROFILS Lot 3 — Träger-Wahl gesperrt für Lohn, nur eigene Konten bei nur_eigene. Schreiben unverändert. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      49,
      100,
-     "EineSeite: Zustand je Profil, liest Träger (tLesen), Schreibgesten traegerSpeichern → tSetzen (zwilling_profil_traeger_setzen), vertretungSpeichern → vSetzen (zwilling_vertretung_setzen), sollSpeichern → P.sollSetzen({objektiv 'ablauf_fristgerecht:<modell>', wert}) (zwilling_regler_soll_setzen); Rückmeldung über melden."
+     "EineSeite: Zustand je Profil, liest Träger (tLesen), Schreibgesten traegerSpeichern → tSetzen (zwilling_profil_traeger_setzen), vertretungSpeichern → vSetzen (zwilling_vertretung_setzen), sollSpeichern → P.sollSetzen({objektiv 'ablauf_fristgerecht:<modell>', wert}) (zwilling_regler_soll_setzen); Rückmeldung über melden. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      101,
      201,
-     "Rendering: Profil-Chips (abwesend), Träger wählen/aufheben, Vertretung wählen (alle anderen Profile), Ziele je Ablauf-Modell mit Ist-Quote/Soll und Eingabe, Stufen nur als Zusammenfassung 'Stufe n: Anzahl' mit Sprung zum Reiter autonomie — Stufe wird hier nicht gesetzt. · Nachgelesen 18.12 (Diff seit 5fc44831bd): FIX-PROFILS Lot 3 — Träger-Wahl gesperrt für Lohn, nur eigene Konten bei nur_eigene. Schreiben unverändert."
+     "Rendering: Profil-Chips (abwesend), Träger wählen/aufheben, Vertretung wählen (alle anderen Profile), Ziele je Ablauf-Modell mit Ist-Quote/Soll und Eingabe, Stufen nur als Zusammenfassung 'Stufe n: Anzahl' mit Sprung zum Reiter autonomie — Stufe wird hier nicht gesetzt. · Nachgelesen 18.12 (Diff seit 5fc44831bd): FIX-PROFILS Lot 3 — Träger-Wahl gesperrt für Lohn, nur eigene Konten bei nur_eigene. Schreiben unverändert. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -806,12 +806,12 @@
     [
      1,
      63,
-     "Kopf 'Soll je Regelkreis' (zwilling:regler_eine_seite_1213), CSS zsz-*, Zeile-Komponente mit Eingabe, Speichern und 'Zurück zum Startwert' nur bei darf."
+     "Kopf 'Soll je Regelkreis' (zwilling:regler_eine_seite_1213), CSS zsz-*, Zeile-Komponente mit Eingabe, Speichern und 'Zurück zum Startwert' nur bei darf. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      64,
      156,
-     "SollZiele: liest zwilling_profilziel_soll_lesen und zwilling_soll_lesen, darf aus darf_regeln; zielSetzen → profilSetzen (zwilling_profilziel_soll_setzen, zulässige offene Fälle), bedSetzen → bedingungSetzen (zwilling_leitstand_soll_setzen ziel bedingung:<key>, Stunden oder Fälle). Schreibgesten Leitung; Soll steuert nur Anzeige erreicht/abweichung, keinen Ablauf."
+     "SollZiele: liest zwilling_profilziel_soll_lesen und zwilling_soll_lesen, darf aus darf_regeln; zielSetzen → profilSetzen (zwilling_profilziel_soll_setzen, zulässige offene Fälle), bedSetzen → bedingungSetzen (zwilling_leitstand_soll_setzen ziel bedingung:<key>, Stunden oder Fälle). Schreibgesten Leitung; Soll steuert nur Anzeige erreicht/abweichung, keinen Ablauf. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -881,7 +881,7 @@
     [
      1,
      97,
-     "Kopf Impakt-Vorschau (zwilling:modul_band_1213, Erweiterungen raccord7, autopilot:plan_1214, impakt_mehr, n3:q2_reste_1213), CSS ziv-*, ZivFolgen (Bett/Einweisung/Material-Folgen), impaktSatz fasst Schichten/Stunden/Profile/öffnende/schließende Punkte zusammen. Nur Anzeige. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
+     "Kopf Impakt-Vorschau (zwilling:modul_band_1213, Erweiterungen raccord7, autopilot:plan_1214, impakt_mehr, n3:q2_reste_1213), CSS ziv-*, ZivFolgen (Bett/Einweisung/Material-Folgen), impaktSatz fasst Schichten/Stunden/Profile/öffnende/schließende Punkte zusammen. Nur Anzeige. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      98,

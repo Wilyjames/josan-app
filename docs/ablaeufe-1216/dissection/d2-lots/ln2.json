@@ -87,7 +87,7 @@
     [
      601,
      900,
-     "dateiWiederherstellen (l.606) ; boxNeuZuordnen (l.623, plan après la porte) ; gleicheBaustellenZuordnen coche ln/re sur toutes les semaines (même nom + A-Nummer) ; gleicheBaustellenLnRec propage le MÊME rec aux boxes sœurs en un dépôt groupé lnHochladenMehrere (l.711) sans haken (S67) ; lnAnfordern (garde double-tap anfordernWache, lnAnfrageRepository.anfordern l.745 avec clientRequestId) ; lnAusDatencenter (lnHochladen l.770 puis erledigen l.786 « aus_datencenter ») ; lnSelbstHochladen (vorabUrteil, frage de remplacement d'un LN geprüft, PDF, lnHochladen l.805, alsErhalten l.815 sous lnPapierErhaltenDarf, erledigen l.827 « hochgeladen » = fermeture AUTOMATIQUE de la réclamation) ; alsErhalten (l.844) ; reSetzen garde darfSchreiben('ln') + lnMonatVerriegeltFuer puis plan + Verlauf re_gesetzt (l.869) ; sakraAnschreiben garde darfSchreiben('ln'), Mitteilungen + Verlauf (l.884) ; début d'anmahnen."
+     "dateiWiederherstellen (l.606) ; boxNeuZuordnen (l.623, plan après la porte) ; gleicheBaustellenZuordnen coche ln/re sur toutes les semaines (même nom + A-Nummer) ; gleicheBaustellenLnRec propage le MÊME rec aux boxes sœurs en un dépôt groupé lnHochladenMehrere (l.711) sans haken (S67) ; lnAnfordern (garde double-tap anfordernWache, lnAnfrageRepository.anfordern l.745 avec clientRequestId) ; lnAusDatencenter (lnHochladen l.770 puis erledigen l.786 « aus_datencenter ») ; lnSelbstHochladen (vorabUrteil, frage de remplacement d'un LN geprüft, PDF, lnHochladen l.805, alsErhalten l.815 sous lnPapierErhaltenDarf, erledigen l.827 « hochgeladen » = fermeture AUTOMATIQUE de la réclamation) ; alsErhalten (l.844) ; reSetzen garde darfSchreiben('ln') + lnMonatVerriegeltFuer puis plan + Verlauf re_gesetzt (l.869) ; sakraAnschreiben garde darfSchreiben('ln'), Mitteilungen + Verlauf (l.884) ; début d'anmahnen. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      901,
@@ -212,7 +212,7 @@
     [
      1,
      76,
-     "Table pure des cinq Bereiche du LN-Management (Eingang & Prüfung, Zuordnung, Vorbereitung & Versand, Abrechnung & Belege, Qualität & Archiv) et de leurs 14 onglets, bereichZahlen (compteurs de travail ouvert), lnZielReiter (onglet visé par un lnZiel de la bande « Josan denkt mit »). Aucune écriture, aucun signal. · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
+     "Table pure des cinq Bereiche du LN-Management (Eingang & Prüfung, Zuordnung, Vorbereitung & Versand, Abrechnung & Belege, Qualität & Archiv) et de leurs 14 onglets, bereichZahlen (compteurs de travail ouvert), lnZielReiter (onglet visé par un lnZiel de la bande « Josan denkt mit »). Aucune écriture, aucun signal. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -362,7 +362,7 @@
     [
      1,
      272,
-     "Nouvelle structure LN sous ln:struktur_1203 (AUS) : cinq zones (Zu prüfen, Fehlend, Abrechnung, Woche, Archiv), correspondance des onglets d'hier (segAn, SEG_ZONE), kopfZahlen (pruefen, fehlend, abrechnung, woche), zuPruefenFile dédoublonnée par fichier/box/id (cartes eingereicht ou « Entscheidung fehlt », envois de MA de la semaine, Eingang du Postfach), nachBaustelle, ausDateien/ohneDateien, kopfSchritt (prochain pas : pruefen puis fehlend), erledigtWerWann, tankbelegeTeilen (offen / vorschlaege machine non libérés / erledigt). Pur : c'est la FILE que le jumeau pourrait lire comme événement « à décider »."
+     "Nouvelle structure LN sous ln:struktur_1203 (AUS) : cinq zones (Zu prüfen, Fehlend, Abrechnung, Woche, Archiv), correspondance des onglets d'hier (segAn, SEG_ZONE), kopfZahlen (pruefen, fehlend, abrechnung, woche), zuPruefenFile dédoublonnée par fichier/box/id (cartes eingereicht ou « Entscheidung fehlt », envois de MA de la semaine, Eingang du Postfach), nachBaustelle, ausDateien/ohneDateien, kopfSchritt (prochain pas : pruefen puis fehlend), erledigtWerWann, tankbelegeTeilen (offen / vorschlaege machine non libérés / erledigt). Pur : c'est la FILE que le jumeau pourrait lire comme événement « à décider ». · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -427,26 +427,31 @@
    ]
   },
   "src/modules/ln/management.js": {
-   "lignes": 1144,
+   "lignes": 1145,
    "tranches": [
     [
      1,
      300,
-     "Logique pure du LN-Management (imports statusWirkung/isSakraFn/maByName de src/lib/lohn.js et weekEinsaetze de src/lib/woche.js : paie, non ouverts) : ABLEHNUNG_GRUENDE (7 motifs) et grundLabel, parseAnsprechpartner, rangOf, lnManagementListe (un jour par Baustellen-Tag : rec propre ou couvrant, box confirmée plus récente que le rec l'emporte sauf refus, LN dérivé du plan 516, verdachtFalschZugeordnet si la Baustelle du rec diffère, needsLn/needsRe, nachweisPflichtig = tout sauf Storniert), dateienVonEintrag, ungeleseneDateien (décider exige d'avoir ouvert toutes les pièces). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Logique pure du LN-Management (imports statusWirkung/isSakraFn/maByName de src/lib/lohn.js et weekEinsaetze de src/lib/woche.js : paie, non ouverts) : ABLEHNUNG_GRUENDE (7 motifs) et grundLabel, parseAnsprechpartner, rangOf, lnManagementListe (un jour par Baustellen-Tag : rec propre ou couvrant, box confirmée plus récente que le rec l'emporte sauf refus, LN dérivé du plan 516, verdachtFalschZugeordnet si la Baustelle du rec diffère, needsLn/needsRe, nachweisPflichtig = tout sauf Storniert), dateienVonEintrag, ungeleseneDateien (décider exige d'avoir ouvert toutes les pièces). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     600,
-     "entscheidungGesperrt, sakraZiele (tous les Sakras/BÜP, sinon toute l'équipe), arbeitsliste, pruefliste, mgmtBilanz (zuPruefen, ohneLn, ohneRe, komplett), eskalierteLn (refus ≥ seuil sur tout state:ln, lu par le radar de la Koordination), boxKey, boxStatus (refus plus récent gagne, croix sans pièce acceptée = zu prüfen sous ln:planx_zu_pruefen_1130, LN dérivé), lnBaustellenboxen (Vorschlag de Zeitraum = span des jours zählend, équipe, Ansprechpartner, needsLn/needsRe, bestaetigt), boxenArbeitsliste, wochenTage, hakenTageZurueck. Pur : ce sont les DÉTECTEURS (eingereicht, ohne LN, ohne RE, Eskalation) que le jumeau peut lire."
+     301,
+     "Logique pure du LN-Management (imports statusWirkung/isSakraFn/maByName de src/lib/lohn.js et weekEinsaetze de src/lib/woche.js : paie, non ouverts) : ABLEHNUNG_GRUENDE (7 motifs) et grundLabel, parseAnsprechpartner, rangOf, lnManagementListe (un jour par Baustellen-Tag : rec propre ou couvrant, box confirmée plus récente que le rec l'emporte sauf refus, LN dérivé du plan 516, verdachtFalschZugeordnet si la Baustelle du rec diffère, needsLn/needsRe, nachweisPflichtig = tout sauf Storniert), dateienVonEintrag, ungeleseneDateien (décider exige d'avoir ouvert toutes les pièces). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
+     302,
      601,
-     900,
+     "entscheidungGesperrt, sakraZiele (tous les Sakras/BÜP, sinon toute l'équipe), arbeitsliste, pruefliste, mgmtBilanz (zuPruefen, ohneLn, ohneRe, komplett), eskalierteLn (refus ≥ seuil sur tout state:ln, lu par le radar de la Koordination), boxKey, boxStatus (refus plus récent gagne, croix sans pièce acceptée = zu prüfen sous ln:planx_zu_pruefen_1130, LN dérivé), lnBaustellenboxen (Vorschlag de Zeitraum = span des jours zählend, équipe, Ansprechpartner, needsLn/needsRe, bestaetigt), boxenArbeitsliste, wochenTage, hakenTageZurueck. Pur : ce sont les DÉTECTEURS (eingereicht, ohne LN, ohne RE, Eskalation) que le jumeau peut lire. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     602,
+     901,
      "tageImZeitraum, reTageDesBlocks (jours couverts par une facture, n°93), boxenImZeitraum, anrDerBoxen, boxenNachAnr, kaestenDerWoche (cibles des Tankbelege), kaestenImZeitraum, anrDerKaesten, kaestenNachAnr, tankbelegZiele, boxenBilanz, reZuordnungZiele, sakraQualitaet (taux de refus et de livraison par Sakra, base de la note de fiabilité, même liste que les écrans). Aucune écriture."
     ],
     [
-     901,
-     1144,
+     902,
+     1145,
      "tankbelegDateien (Belege avec fichier hors corbeille, Zuordnung, vorschlagOffen = proposition machine non libérée via istZuordnungFreigegeben du Kraftstoff, startAbweichung), tankbelegeProKasten, VERLAUF_LABEL/verlaufMeta (libellés allemands de chaque aktion ln), boxenGleicherBaustelle (même nom ET même A-Nummer, toutes semaines, période ISO), boxenNachWoche, verantwortlicheDerBox (destinataires de la réclamation, traegtLn), neuesteZuerst, hakenTageAkzeptanz. Pur, aucun signal."
     ]
    ]
@@ -3780,7 +3785,7 @@
    "ereignis": {
     "art": "db",
     "was": "state:ln rec st=hochgeladen (eingereicht) sur une clé de Schicht",
-    "erkannt": "src/modules/ln/management.js:320 (pruefliste) et cloche src/modules/ln/repository.js:401",
+    "erkannt": "src/modules/ln/management.js:321 (pruefliste) et cloche src/modules/ln/repository.js:401",
     "brancher": "lecteur serveur/Wächter sur le changement de state:ln"
    },
    "endSignal": {
@@ -3836,12 +3841,12 @@
     "erbt": "chaîne entière sous un seul curseur de domaine, jamais appliqué : aucun autopilotDarf('ln') côté client, aucun autopilot_darf/tx('ln') côté serveur (git grep 16.12)"
    },
    "trous": [
-    "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:544) mais rien ne l'accepte seul quand le LN est déjà geprüft."
+    "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:545) mais rien ne l'accepte seul quand le LN est déjà geprüft."
    ],
    "ereignis": {
     "art": "db",
     "was": "box avec LN eingereicht et Vorschlag de période",
-    "erkannt": "src/modules/ln/management.js:448 (lnBaustellenboxen)",
+    "erkannt": "src/modules/ln/management.js:449 (lnBaustellenboxen)",
     "brancher": "—"
    },
    "endSignal": {
@@ -3954,7 +3959,7 @@
    "ereignis": {
     "art": "frist",
     "was": "box needsLn après la Schicht",
-    "erkannt": "src/modules/ln/management.js:316 (arbeitsliste)",
+    "erkannt": "src/modules/ln/management.js:317 (arbeitsliste)",
     "brancher": "Frist par box"
    },
    "endSignal": {

@@ -3206,6 +3206,7 @@
    "id": "app.zwillingFertig",
    "titre_de": "Zwilling fertig — nur Geänderte benachrichtigen",
    "appels": [
+    "src/legacy/App.jsx:8909",
     "src/legacy/App.jsx:8910"
    ],
    "ecrit": [
@@ -3227,7 +3228,7 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/legacy/App.jsx:8910",
+     "ou": "src/legacy/App.jsx:8909",
      "quoi": "schichtAenderungNotif « neu bestätigen » nur an die Geänderten, deren Plan gesendet ist",
      "devrait": false
     }
@@ -3339,7 +3340,7 @@
      "cible": "updateWeek (case {block,tag,pi} via planErsatz.ersatzZelleUebernehmen)"
     }
    ],
-   "ecran": "PlanEdit › Ersatzkette-Fenster (src/legacy/App.jsx:12218 ; src/modules/ketten/components/ErsatzKetteHost.jsx:216)",
+   "ecran": "PlanEdit › Ersatzkette-Fenster (src/legacy/App.jsx:12218 ; src/modules/ketten/components/ErsatzKetteHost.jsx:214)",
    "bouton": null,
    "declencheur": "geste:ketten.ersatzBestaetigen",
    "suivants": [],
@@ -6855,7 +6856,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/einsatzsteuerung/nachweisSperre1213.js:86",
+     "ou": "src/modules/einsatzsteuerung/nachweisSperre1213.js:71",
      "quoi": "plan.nachweis_abgelaufen_freigegeben: Begründung der GF, eine Schicht nach Ablauf eines Nachweises zu senden (Schalter business:nachweis_abgelaufen_sperre_1213, AUS)",
      "devrait": false
     },
@@ -7152,7 +7153,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:737",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [
@@ -7292,8 +7293,8 @@
    "id": "einsatzsteuerung.vorschlagUebernehmen",
    "titre_de": "Planungsvorschlag übernehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:240",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:282"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:247",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:289"
    ],
    "ecrit": [
     {
@@ -7321,7 +7322,7 @@
    "id": "einsatzsteuerung.vorschlagZuruecknehmen",
    "titre_de": "Übernommenen Vorschlag zurücknehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:246"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:253"
    ],
    "ecrit": [
     {
@@ -7349,7 +7350,7 @@
    "id": "einsatzsteuerung.kastenAusSatzAnlegen",
    "titre_de": "Baustelle aus einem Satz anlegen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:297"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:317"
    ],
    "ecrit": [
     {
@@ -7368,7 +7369,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:322",
+     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
      "quoi": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
      "devrait": false
     }
@@ -7381,8 +7382,8 @@
    "id": "einsatzsteuerung.relaisSchicken",
    "titre_de": "Reparatur an den Verantwortlichen schicken",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:322",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:323"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343"
    ],
    "ecrit": [
     {
@@ -7414,7 +7415,7 @@
    "id": "einsatzsteuerung.assistentVorschlagUebernehmen",
    "titre_de": "Vorschlag des Tagesassistenten übernehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:221"
+    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:223"
    ],
    "ecrit": [
     {
@@ -7422,7 +7423,7 @@
      "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
     }
    ],
-   "ecran": "Wochenplan › Assistent des Tages (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:130, monté App.jsx:10489 ; onUebernehmen → vorschlagAnwenden)",
+   "ecran": "Wochenplan › Assistent des Tages (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:131, monté App.jsx:10489 ; onUebernehmen → vorschlagAnwenden)",
    "bouton": "Übernehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7448,7 +7449,7 @@
    "id": "einsatzsteuerung.kandidatEinplanen",
    "titre_de": "Kandidat direkt einplanen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:468"
+    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:476"
    ],
    "ecrit": [
     {
@@ -7456,7 +7457,7 @@
      "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
     }
    ],
-   "ecran": "Wochenplan › Assistent des Tages › Kandidaten (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:130 ; onEinplanen → App einplanen)",
+   "ecran": "Wochenplan › Assistent des Tages › Kandidaten (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:131 ; onEinplanen → App einplanen)",
    "bouton": "einplanen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -11400,7 +11401,7 @@
     "koordination.aufgabeEskalationMelden"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen, qm exclu) + src/modules/koordination/repository.js:270 (garde GF-03)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2301 (darfAufgabeZuweisen, qm exclu) + src/modules/koordination/repository.js:270 (garde GF-03)",
    "peutAussi": [
     "master",
     "chefin",
@@ -11680,7 +11681,7 @@
     "koordination.aufgabePruefungAufheben"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen : poseur ou chefin/master)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen : poseur ou chefin/master)",
    "peutAussi": [
     "master",
     "chefin"
@@ -11733,7 +11734,7 @@
     "koordination.aufgabeStatusSetzen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen)",
    "peutAussi": [
     "master",
     "chefin"
@@ -11781,7 +11782,7 @@
     "koordination.aufgabeStatusSetzen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2048 (darfPruefungAufheben : sonder.pruefung_aufheben teamleiter/master, koordination_ueber)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2049 (darfPruefungAufheben : sonder.pruefung_aufheben teamleiter/master, koordination_ueber)",
    "peutAussi": [
     "master",
     "chefin"
@@ -11885,7 +11886,7 @@
     "koordination.aufgabeErinnerungZurueckziehen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen, seulement si Schalter koordination:loeschen_nur_poseur src/modules/koordination/hooks.js:105)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen, seulement si Schalter koordination:loeschen_nur_poseur src/modules/koordination/hooks.js:105)",
    "peutAussi": [
     "master",
     "chefin",
@@ -11945,7 +11946,7 @@
     "koordination.organisationAkzeptieren"
    ],
    "profil": "fuhrpark",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2151 (darfAufgabeMelden, si rolle nommée)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2152 (darfAufgabeMelden, si rolle nommée)",
    "peutAussi": [
     "master",
     "chefin",
@@ -12054,7 +12055,7 @@
     "koordination.organisationVorschlagen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:1977 (darfOrganisationZuruecknehmen : zugewiesenVon ou chefin/master)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:1978 (darfOrganisationZuruecknehmen : zugewiesenVon ou chefin/master)",
    "peutAussi": [
     "master",
     "chefin"
@@ -12503,7 +12504,7 @@
     "koordination.aufgabeStatusSetzen"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2301 (darfAufgabeZuweisen)",
    "peutAussi": [
     "master",
     "chefin"
@@ -12979,7 +12980,7 @@
     "koordination.aufgabeStatusSetzen"
    ],
    "profil": "chefin",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2301 (darfAufgabeZuweisen)",
    "peutAussi": [
     "master"
    ],
@@ -16487,6 +16488,7 @@
    "id": "ma-profil.fotoAendern",
    "titre_de": "Profilfoto ändern",
    "appels": [
+    "src/modules/ma-profil/profilWarten.js:12",
     "src/modules/ma-profil/ProfilMaquette.jsx:332",
     "src/modules/ma-profil/ProfilMaquette.jsx:335"
    ],
@@ -16512,6 +16514,7 @@
    "id": "ma-profil.fotoEntfernen",
    "titre_de": "Profilfoto entfernen",
    "appels": [
+    "src/modules/ma-profil/profilWarten.js:12",
     "src/modules/ma-profil/ProfilMaquette.jsx:342"
    ],
    "ecrit": [
@@ -18712,7 +18715,7 @@
    "declencheur": "geste:koordination.aufgabeLoeschen",
    "suivants": [],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen, facultatif si rolle nommée)",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen, facultatif si rolle nommée)",
    "peutAussi": [],
    "signaux": [],
    "doutes": "trouvé à la relecture intégrale (lot koordination3) — écriture absente de la première dissection",
@@ -24157,6 +24160,7 @@
   {
    "id": "ma-profil.nichtStoeren",
    "appels": [
+    "src/modules/ma-profil/profilWarten.js:14",
     "src/modules/ma-profil/ProfilMaquette.jsx:375"
    ],
    "raison": "Präferenz « Nicht stören » (RPC nicht_stoeren_setzen) — Zustellungseinstellung, kein Geschäftsvorgang",
@@ -24548,6 +24552,14 @@
    ],
    "raison": "Cloche dérivée des gestes « Änderung beantragen » et « Änderung ablehnen » (abwesenheit:aenderung_glocke_1223, AUS) ; aucune donnée métier écrite",
    "teil": "abwma"
+  },
+  {
+   "id": "maDesign2.dochKommenGlocke",
+   "appels": [
+    "src/modules/maDesign2/plan/planGesten.js:47"
+   ],
+   "raison": "« Ich kann doch kommen » : retire la cloche de l'Absage devenue fausse ; le message lui-même part par setMsgs de l'hôte et maMeldungSenden (notifications.maMeldungSenden). Une panne laisse la cloche.",
+   "teil": "mab"
   },
   {
    "id": "maDesign2.dochKommenGlockeZurueck",
@@ -25104,15 +25116,8 @@
    "appels": [
     "src/modules/dispoteam/komm/ohneAntwort.js:36"
    ],
-   "raison": "Map.delete en mémoire : le bureau a répondu, le fil n'attend plus (rien n'est écrit).",
+   "raison": "Map.delete en mémoire : un fil auquel le bureau a répondu n'attend plus (komm:ohne_antwort_1223)",
    "teil": "dispoteam"
-  },
-  {
-   "appels": [
-    "src/legacy/App.jsx:8909"
-   ],
-   "raison": "Set.delete de la ref aendNotifiziert en mémoire : après « Zwilling fertig », ces cases peuvent de nouveau être signalées (rien n'est écrit).",
-   "teil": "app2"
   }
  ],
  "ecrans": [
@@ -26920,7 +26925,7 @@
   },
   {
    "lot": "koordination2",
-   "text": "src/modules/koordination/logic.js:2160 — darfAufgabeMelden rend true pour TOUT rôle quand la tâche n a pas de besitzerRolle (besitzerId seul) : n importe quel profil peut déclarer erledigt une tâche confiée à une personne."
+   "text": "src/modules/koordination/logic.js:2161 — darfAufgabeMelden rend true pour TOUT rôle quand la tâche n a pas de besitzerRolle (besitzerId seul) : n importe quel profil peut déclarer erledigt une tâche confiée à une personne."
   },
   {
    "lot": "koordination2",

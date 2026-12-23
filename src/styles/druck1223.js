@@ -15,6 +15,8 @@ export const DRUCK_CSS = `
 
  /* le Plan de la semaine : le titre d'abord, une seule sorte de page, chaque nom entier */
  .app-bg:has(.wm){page:wochenplan}
+ /* am Telefon hängte die Mindesthöhe des Bildschirms eine leere Seite an */
+ .app-bg:has(.wm),.app-bg:has(.wm) *{min-height:0!important}
  .shell .dispo-plan>.kf-liste,.shell .dispo-plan>[data-v2-tausch-verlauf],.wm .wm-linie-neu,.wm .wm-navi,.wm .wm-band-tun,.wm .wm-ztag{display:none!important}
  .shell .dispo-plan .print-title{order:-1}
  .wm .wm-linie{break-inside:avoid;margin:0 0 .5rem}
@@ -23,7 +25,7 @@ export const DRUCK_CSS = `
  .wm .wm-linien .wm-zelle,.wm .wm-linien .wm-card{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
  .wm .wm-linien .wm-crew{display:block!important;overflow:visible!important;flex:none!important;height:auto!important;min-height:0!important;max-height:none!important}
  .wm .wm-linien .wm-card{overflow:visible}
- .wm .wm-linien .wm-leer{min-height:1.5rem}
+ .wm .wm-linien .wm-leer{min-height:1.5rem!important}
  .wm .wm-linien .wm-k1 .wm-marke{overflow:visible;height:auto;font-size:var(--fs-3xs);background:none;color:${C.red}}
  /* ab Seite 2 steht der Kopf mit den Tagen nicht mehr da : jedes Fach sagt seinen Tag selbst */
 ${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((t, i) => ` .wm .wm-fach[data-tag="${i}"]::before{content:"${t}";font-size:var(--fs-3xs);font-weight:700;color:${C.slate}}`).join("\n")}

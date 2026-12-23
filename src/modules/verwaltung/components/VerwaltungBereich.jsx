@@ -10,7 +10,7 @@
 //    · kosten       — Kfz-/PSA-/Verpflegungs-/Ausbildungs-/Leasing-Kosten
 //    · medizinisch  — medizinische Unterlagen (Art. 9 DSGVO, accès loggé)
 // ============================================================
-import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
+import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
@@ -19,7 +19,7 @@ import { clean, euro, prozent } from "../../../lib/format.js"; import { urlaubZa
 import { prepFile, saveFile } from "../../../lib/files.js"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { sGetStand, ausstehendeSchreibungen } from "../../../lib/storage.js"; import { useIstFuerUrlaub } from "../../abwesenheit/useIstFuerUrlaub.js"; import { anspruchZumSpeichern, anspruchHinweis } from "../urlaubAnspruch.js"; import { urlaubSaisieFestAn, URLAUB_NICHT_ERFASST } from "../urlaubSaisieFest.js"; import { feiertageFuerKonto } from "../../abwesenheit/wirkung.js"; import { urlaubUnterMinimum, UNTER_MINIMUM_CHIP } from "../urlaubMinimum.js";   /* T45 : le Hinweis « sous le minimum legal », cle AUS — il DIT, il ne change rien */
 import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { kostenArchivAn, archivierteKostenZiele } from "../kostenArchiv.js"; import { istBaustelleArchiviert } from "../../../lib/baustellenArchiv.js";   // T09
-import { useVerwaltung } from "../hooks.js"; import PersonalLeseFehler from "./PersonalLeseFehler.jsx"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js"; import { schulungKonfliktSatz, schulungKonfliktMelden } from "../schulungPose.js";
+import { useVerwaltung } from "../hooks.js"; import PersonalLeseFehler from "./PersonalLeseFehler.jsx"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { SchulungGueltig } from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js"; import { schulungKonfliktSatz, schulungKonfliktMelden } from "../schulungPose.js";
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
@@ -31,7 +31,7 @@ import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY, verwaltun
 import { haltGrundSatz, ausstandStempel, neuZurueckgehalten } from "../../../lib/kollisionsText.js"; import { useDokumentAnfordernAuto } from "../autopilot/dokumentAnfordernAuto.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js"; import { useSchreibWache } from "./schreibWache.js"; import { zeigtSchulungsEuro, SCHULUNG_EURO_VERBORGEN } from "../schulungBetraege.js";
 import { ortMelden } from "../../../lib/navigation/ort.js"; import { pflegeErlaubt } from "../oeffnenPflege.js"; import { VerwaltungKostenZwilling } from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx"; import PersonalZwilling from "../../zwillingRegler/verhalten/PersonalZwilling.jsx"; import PersonalLage from "./PersonalLage.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
+import DatumFeld from "../../../components/DatumFeld.jsx"; import PersonalZwilling from "../../zwillingRegler/verhalten/PersonalZwilling.jsx"; import PersonalLage from "./PersonalLage.jsx"; import { nachweisSperrt, nachweisFarbe, ERINNERUNG_TEXT, HAUPT_AUS_TEXT } from "../nachweisSperrt1223.js"; import { plansperreHauptAn } from "../plansperreHaupt1223.js";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
 // 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
 // au clavier sont écrites UNE seule fois dans la maison (koordination/logic.js).
 import { klickbar } from "../../koordination/logic.js"; import { uebertragJahrVon } from "../uebertragJahr.js";   // AD-2 : la date de Verfall d'un report se lit sur SON année
@@ -148,8 +148,8 @@ const zurueckgehalten = (vorher) => {
 
 
 // Chip statut d'un document/Schulung (gültig/läuft ab/abgelaufen/unbefristet).
-function StatusChip({ status, tage }) {
-  const st = statusInfo(status);
+function StatusChip({ status, tage, sperrt = null }) {
+  const st = { ...statusInfo(status), farbe: nachweisFarbe(statusInfo(status).farbe, status, sperrt) };
   return (
     <span className={"kf-chip " + st.farbe}>
       {status === "laeuft_ab" && tage === 0 ? tt("läuft heute ab") : tt(st.label)}{status === "laeuft_ab" && tage != null && tage !== 0 ? ` · ${tage} ${tt(tage === 1 ? "Tag" : "Tage")}` : ""}
@@ -282,7 +282,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
   // ============================================================
   const [maId, setMaId] = useState(""); const [suchT, setSuchT] = useState(null); if (suchPerson && suchPerson.t !== suchT) { setSuchT(suchPerson.t); if (mitarbeiter.some((m) => m && m.id === suchPerson.id)) setMaId(suchPerson.id); }   // SUCHE-MODULE L1 : un résultat de recherche nomme UNE personne (clic explicite, comme la ligne de l'Übersicht) ; ajusté pendant le rendu, au changement de `t`
   const gesperrt = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now, einstellungen);
-  const baldAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, now);
+  const baldAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, now), sperrt = nachweisSperrt(gesperrt);   // A3 23.12 : ohne Sperre nur eine Erinnerung (orange)
 
   return (
     <div className="kf-lt">
@@ -302,7 +302,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                 PERDUE. Le mot ne change pas (meme clef tt) : il prend le cadre
                 pointille de la maison et son icone, pour qu on VOIE au premier
                 regard qu il n y a rien a lire ici. */}
-            {!gesperrt.length && <VwLeer ic="✅" text="Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen." />}
+            {!gesperrt.length && <VwLeer ic="✅" text="Alle Mitarbeiter sind planbar: Keine eingeschaltete Sperre greift." />}
             <div className="kf-liste">
               {/* 04.09.2026, ronde des audits · C-13 — LE GESTE EXISTAIT DÉJÀ
                   100 LIGNES PLUS BAS, DANS LE MÊME ÉCRAN. La table ÜBERSICHT
@@ -371,14 +371,14 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                   ouvrir un Unterlagenkasten vide serait une porte menteuse : la
                   ligne reste alors ce qu'elle est, une alerte à lire. */}
               {baldAb.map((d) => (
-                <div key={d.id} className={"kf-item " + statusInfo(d.status).farbe
+                <div key={d.id} className={"kf-item " + nachweisFarbe(statusInfo(d.status).farbe, d.status, sperrt(d))
                   + (d.mitarbeiterId && !d.maFehlt ? " klickbar" : "")}
                   title={d.mitarbeiterId && !d.maFehlt ? tt("Unterlagenkasten öffnen") : undefined}
                   {...(d.mitarbeiterId && !d.maFehlt ? klickbar(() => setMaId(d.mitarbeiterId)) : {})}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">{istMedizinisch(d.kategorie) ? "🔒 " : "📄 "}{d.typName}</b>
-                    <StatusChip status={d.status} tage={d.tage} />
-                  </div>
+                    <StatusChip status={d.status} tage={d.tage} sperrt={sperrt(d)} />
+                  </div>{d.status === "abgelaufen" && sperrt(d) === false && <div className="kf-item-g">{tt(ERINNERUNG_TEXT)}</div>}
                   <div className="kf-item-z"><span>👤 {d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</span><span>📅 {tt("bis")} {tag(d.ablaufAm)}</span></div>
                   {/* n°483 : le renouvellement se demande à l'homme depuis la
                       ligne de l'échéance. Un Mitarbeiter qui n'existe plus ne
@@ -561,7 +561,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellung
   // `Set` d'identifiants, donc une pastille « gesperrt » nue : le même défaut
   // que le radar juste au-dessus. Une `Map` garde l'entrée complète et
   // `sperrChipText` en fait la phrase — la même que le radar, mot pour mot.
-  const gesperrtJeMa = useMemo(() => new Map((gesperrt || []).map((m) => [m.id, m])), [gesperrt]);
+  const gesperrtJeMa = useMemo(() => new Map((gesperrt || []).map((m) => [m.id, m])), [gesperrt]), sperrt = useMemo(() => nachweisSperrt(gesperrt), [gesperrt]);
   const zeilen = useMemo(() => mitarbeiter.map((m) => {
     const docs = dokumenteVon(vw.maDokumente, vw.dokumentTypen, m.id, now);
     const jeTyp = new Map();
@@ -590,11 +590,11 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellung
 
   const zelle = (d) => {
     if (!d) return <span className="fns" title={tt("fehlt")}>—</span>;
-    const pruef = dokumentPruefung(d); const offen = pruef !== "geprueft" && d.status !== "abgelaufen"; const st = offen ? { farbe: pruef === "ungueltig" ? "rot" : "orange", label: PRUEF_LABEL[pruef] } : statusInfo(d.status);
+    const pruef = dokumentPruefung(d); const offen = pruef !== "geprueft" && d.status !== "abgelaufen"; const st = offen ? { farbe: pruef === "ungueltig" ? "rot" : "orange", label: PRUEF_LABEL[pruef] } : { ...statusInfo(d.status), farbe: nachweisFarbe(statusInfo(d.status).farbe, d.status, sperrt(d)) };
     const sym = d.status === "abgelaufen" || pruef === "ungueltig" ? "✗" : offen ? "?" : d.status === "laeuft_ab" ? "⚠" : "✓";
     return (
       <span className={"kf-chip " + st.farbe}
-        title={`${tt(st.label)}${d.ablaufAm ? " · " + tt("bis") + " " + tag(d.ablaufAm) : ""}`}>
+        title={`${tt(st.label)}${d.ablaufAm ? " · " + tt("bis") + " " + tag(d.ablaufAm) : ""}${d.status === "abgelaufen" && sperrt(d) === false ? " · " + tt(ERINNERUNG_TEXT) : ""}`}>
         {sym}{d.ablaufAm ? ` ${tag(d.ablaufAm)}` : ""}
       </span>);
   };
@@ -756,7 +756,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
         <div className="hint">{tt("Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier.")}{" "}
           {regel === "auch_fehlend"
             ? tt("PFLICHT = Voraussetzung: fehlt das Dokument oder ist es abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung).")
-            : tt("PFLICHT = Voraussetzung: ist das Dokument abgelaufen oder ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung). Ein FEHLENDES Dokument sperrt derzeit NICHT — das ist einstellbar.")}</div>
+            : tt("PFLICHT = Voraussetzung: ist das Dokument abgelaufen oder ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung). Ein FEHLENDES Dokument sperrt derzeit NICHT — das ist einstellbar.")}{!plansperreHauptAn() && <b> {tt(HAUPT_AUS_TEXT)}</b>}</div>
         {form && (
           <div className="kf-item blau" style={{ marginTop: 10 }}>
             <div className="fp-form">
@@ -1565,7 +1565,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
         {kommend > 0 && <span className="kf-chip blau" style={{ marginLeft: 8 }}>
           {kommend} {tt("kommend")}</span>}
         <span className="grow" />
-        {!form && !wacheFehler && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+        {!form && !wacheFehler && <button className="btn-ghost sm no-print" data-anker="schulung.neu" style={{ margin: "0 12px" }}
           onClick={() => { schulRufRef.current = null; setForm({ mitarbeiterId: "", thema: "", von: "", bis: "", stundenProTag: "", kosten: "", baustelle: "", bezahlt: "offen", notiz: "" }); }}>＋ {tt("Schulung")}</button>}
       </div>
       <div className="sec-b">{wacheFehler && <div className="hint orange" role="status" data-testid="verwaltung-schulungen-schreibwache-refus">🔒 {wacheFehler}</div>}
@@ -1670,7 +1670,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                   <td className="b" data-lbl={tt("Thema")}>🎓 {s.thema}{s.notiz ? <span className="kf-item-g"> · {s.notiz}</span> : ""}</td>
                   {/* n°218 : un id sans nom se dit — comme la Baustelle disparue. */}
                   <td data-lbl={tt("Mitarbeiter")}>{s.maName ? s.maName + (s.maFehlt ? " · " + tt("nicht mehr vorhanden") : "") : tt("alle")}</td>
-                  <td className="kos-datum" data-lbl={tt("Zeitraum (von – bis)")}>{tag(von)} – {tag(bis)}{s.ort ? <span className="kf-item-g"> · 📍 {s.ort}</span> : ""}</td>{/* 23.10 (lot C ④) : le lieu se lit DANS la cellule de la date — « la date, le lieu et l'intitule » voyagent ensemble dans l'avis, ils se lisent ensemble ici. Pas de huitieme colonne : la maison l'a deja tranche a la ligne du dessous. */}
+                  <td className="kos-datum" data-lbl={tt("Zeitraum (von – bis)")}>{tag(von)} – {tag(bis)}{s.ort ? <span className="kf-item-g"> · 📍 {s.ort}</span> : ""}<SchulungGueltig s={s} tag={tag} /></td>{/* 23.10 (lot C ④) : le lieu se lit DANS la cellule de la date — « la date, le lieu et l'intitule » voyagent ensemble dans l'avis, ils se lisent ensemble ici. Pas de huitieme colonne : la maison l'a deja tranche a la ligne du dessous. */}
                   <td data-lbl={tt("Status")}><span className={"kf-chip " + (phase === tt("läuft — MA nicht planbar") ? "orange" : "grau")}>{phase}</span></td>
                   {/* S23 — l'imputation se lit DANS la cellule d'argent : une
                       huitième colonne ne tiendrait pas dans 360 px. */}
@@ -2012,7 +2012,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                     }}>
                     ↻ {tt("erneut übernehmen")}</button>}
                 </div>}
-              {!meine.length && <div className="hint" style={{ marginTop: 6 }}>{tt("Noch kein Urlaubsantrag dieses Mitarbeiters.")}</div>}
+              {!meine.length && <div className="hint" style={{ marginTop: 6 }}>{tt(oderLuecke("Noch kein Urlaubsantrag dieses Mitarbeiters."))}</div>}
               {meine.map((a) => (
                 <div key={a.id} className="kf-item" style={{ marginTop: 6 }}>
                   <div className="kf-item-h">
@@ -2278,7 +2278,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
           <div className="kf-lt-b frei">
             <span className="lbl">{tt("Gesamt")}</span>
             <b className="tnum">{euro(summe)}</b>
-            <span className="fns">{rows.length} {tt("Einträge")}</span>
+            <span className="fns">{zahlOderStrich(rows.length)} {tt("Einträge")}</span>
           </div>
           {Object.entries(nachKat).map(([k, v]) => (
             <div key={k} className="kf-lt-b">
@@ -2414,9 +2414,9 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
                 total. Les trois cellules muettes restent muettes. */}
             <tfoot><tr className="kos-sum">
               <td className="b">{tt("Gesamt")}</td>
-              <td className="fns">{rows.length} {tt("Einträge")}</td>
+              <td className="fns">{zahlOderStrich(rows.length)} {tt("Einträge")}</td>
               <td /><td /><td />
-              <td className="r b tnum">{euro(summe)}</td>
+              <td className="r b tnum">{zahlOderStrich(euro(summe))}</td>
               <td className="no-print" />
             </tr></tfoot>
           </table>
@@ -2843,7 +2843,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
       {/* --- Bestellungen --- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🛒")}</span>
-          <span className="sec-t">{tt("BESTELLUNGEN")} ({bestellungen.length})</span>
+          <span className="sec-t" data-anker="psa.bestellungen">{tt("BESTELLUNGEN")} ({bestellungen.length})</span>
           <span className="grow" />
           {/* 17.09.2026 — L'ARTICLE NON PLUS NE SE CHOISIT PAS TOUT SEUL.
               Même leçon que le S21 du 05.09, deux écrans plus haut : le

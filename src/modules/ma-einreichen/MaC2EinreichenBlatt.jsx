@@ -12,8 +12,8 @@ import { ARBEITSUNFALL_SCHALTER } from "../arbeitsunfall/logic.js";
 import ArbeitsunfallMelden from "../arbeitsunfall/components/ArbeitsunfallMelden.jsx";   // T01 (12.11) : derrière read_from["ma:arbeitsunfall"]
 
 
-export default function MaC2EinreichenBlatt({ nurLesen = false, onWahl, onClose, plan = null }) {
-  const [ansicht, setAnsicht] = useState("menu"); const zu = useRueckTaste(true, onClose);   // PR-ma-f-03 : le Retour ferme la feuille
+export default function MaC2EinreichenBlatt({ nurLesen = false, onWahl, onClose, plan = null, start = "menu" }) {
+  const [ansicht, setAnsicht] = useState(start === "unfall" && !schalterAn(ARBEITSUNFALL_SCHALTER) ? "problem" : start); const zu = useRueckTaste(true, onClose);   // PR-ma-f-03 : le Retour ferme la feuille
   const unfallAn = !nurLesen && schalterAn(ARBEITSUNFALL_SCHALTER);
   const onAktion = ({ a, v }) => {
     if (a === "w-sheetx" || a === "hintergrund") { if (onClose) zu(); return; }

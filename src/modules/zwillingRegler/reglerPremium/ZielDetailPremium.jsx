@@ -9,7 +9,7 @@ import { tt } from "../../../i18n.js";
 import { refusText } from "../etape7/stand.js";
 import { Held, Teil, Kennzahl, Marke, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { prozent, signiert } from "../premium/zahlen.js";
-import { trendAus, besterHebel, fristVergleich, kwVon } from "./modell.js";
+import { trendAus, besterHebel, fristVergleich, kwVon } from "./modell.js"; import { tiefDarf, simulierenDarf } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../NurAnsehen.jsx";
 
 const wt = (n) => `${String(Math.round(Number(n) * 10) / 10).replace(".", ",")} ${Number(n) === 1 ? "Werktag" : "Werktage"}`;
 const HERKUNFT = Object.freeze({ leitung: "von der Leitung", verlauf: "aus dem Verlauf (beste Wochen)", ausgangswert: "Ausgangswert", abgeleitet: "aus dem Ablauf-Modell", vertrag: "aus dem Vertrag" });
@@ -70,6 +70,7 @@ export default function ZielDetailPremium({ modell, P, darf, melden, neu, zuruec
       } else melden(s, modus === "training" ? "Als Übung gespeichert — sie ändert nichts." : "Als Entwurf gespeichert.");
     } finally { setLaeuft(false); }
   };
+  const darfSoll = tiefDarf(darf), darfSim = simulierenDarf(darf);   // RECHTE-1223
   const sollSetzen = async (wert) => {
     setLaeuft(true);
     try { const r = await P.sollSetzen({ objektiv: z.objektiv, wert }); melden(r, wert == null ? "Soll wieder abgeleitet." : "Soll gespeichert."); if (!r.fehler) { setSoll(""); await holen(); } } finally { setLaeuft(false); }
@@ -96,7 +97,7 @@ export default function ZielDetailPremium({ modell, P, darf, melden, neu, zuruec
           <Wochen wochen={z.wochen} soll={sollWert} />
         </section>
       ) : null}
-      {darf ? (
+      {darfSoll ? (
         <section className="zpl-karte" aria-label={tt("Soll")}>
           <Teil auge="Soll" titel={tt("Das Soll dieses Ziels")} rechts={z.soll && z.soll.herkunft === "leitung" ? <Marke ton="gold">{tt("von der Leitung")}</Marke> : null} />
           <div className="zr-soll">
@@ -105,7 +106,7 @@ export default function ZielDetailPremium({ modell, P, darf, melden, neu, zuruec
             {z.soll && z.soll.herkunft === "leitung" ? <button type="button" className="zpl-knopf" disabled={laeuft} onClick={() => sollSetzen(null)}>{tt("Wieder ableiten")}</button> : null}
           </div>
         </section>
-      ) : null}
+      ) : <NurAnsehen />}
       <section className="zpl-karte" aria-label={tt("Stellschrauben")}>
         <Teil auge="Stellschrauben" titel={tt("Jede Frist mit ihrer Wirkung — nachgespielt auf den letzten 4 Wochen")} />
         {(z.parameter || []).length ? (
@@ -148,7 +149,7 @@ export default function ZielDetailPremium({ modell, P, darf, melden, neu, zuruec
           <div className="zpl-reihe" data-ende="">
             <button type="button" className="zpl-knopf" disabled={laeuft} data-geste="simulieren" onClick={simulieren} {...(sim ? {} : { "data-haupt": "" })}>{tt("Durchspielen")}</button>
             {sim ? <button type="button" className="zpl-knopf" disabled={laeuft} onClick={() => speichern("training", false)}>{tt("Als Übung speichern")}</button> : null}
-            {sim && darf ? <button type="button" className="zpl-knopf" data-haupt="" disabled={laeuft} data-geste="uebernehmen" onClick={() => speichern("entwurf", true)}>{tt("Übernehmen")}</button> : null}
+            {sim && darfSim ? <button type="button" className="zpl-knopf" data-haupt="" disabled={laeuft} data-geste="uebernehmen" onClick={() => speichern("entwurf", true)}>{tt("Übernehmen")}</button> : null}
           </div>
         </section>
       ) : null}

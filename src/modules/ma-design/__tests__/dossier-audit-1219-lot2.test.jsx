@@ -114,6 +114,11 @@ const MA_TELEFON_SENDEN = [
 ];
 // Changées APRÈS ce lot, sans lien avec lui (A5 et SRV1, 23.12.2026 : objet d'un fil neuf, cloches) : liste fermée, par le début exact de la ligne.
 const SPAETER = [
+  // f141f9e30a0 (23.12, noms pour le lecteur d'écran) :
+  "<button aria-label={tt(\"Bearbeiten\")} className=\"linkbtn\" data-ank",
+  "<button aria-label={tt(\"Löschen\")} className=\"linkbtn\" data-anker=",
+  "<button aria-label={tt(\"Anträge & Belege\")} className=\"linkbtn no-",
+  "<button aria-label={vollbild ? tt(\"Vollbild verlassen\") : tt(\"Voll",
   "import { UmfrageKarte, UmfrageErstellen } from \"./ChatUmfrage.jsx\"; im",
   "const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId ||",
   "const [objekte, setObjekte] = useState(0);   // A5 (23.12) : +1 après ",
@@ -152,13 +157,14 @@ const SPAETER = [
   "const absage = (absageZurueckAn() || erledigtSiebenAn()) && istAbsageN",
   "if (r.ok) { maNachrichtWeg([m]); problemGlockeWeg(m); }"
 ];
+const MEHR = {};   // lignes ajoutées : aucune, celles de TeamFil.jsx et de DispoFaden.jsx sont défaites par vorGewollt
 describe("④ AUS à l'octet · forme des fichiers touchés (lot 2)", () => {
   it("même nombre de lignes qu'à b1eebe51f3 ; chaque ligne changée porte la clé", () => {
     try { execFileSync("git", ["cat-file", "-e", BASIS], { cwd: WURZEL, stdio: "ignore" }); } catch { return; }
     for (const d of DATEIEN) {
       const alt = execFileSync("git", ["show", `${BASIS}:${d}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 64 << 20 }).split("\n");
       const neu = vorGewollt(d, fs.readFileSync(path.join(WURZEL, d), "utf8")).split("\n");
-      expect(neu.length, d).toBe(alt.length);
+      expect(neu.length, d).toBe(alt.length + (MEHR[d] || 0));
       const anders = neu.filter((z) => !alt.includes(z) && !MA_TELEFON.test(z));   // 23.12 : une ligne déplacée n'est pas une ligne changée
       expect(anders.length, d).toBeGreaterThan(0);
       for (const z of anders) expect(/dossierAudit|dossier_audit|gefallen|Gefallen/.test(z) || SRV1_TEAM_ZEILEN.includes(z) || MA3_FADEN_ZEILEN.includes(z) || MA_TELEFON_SENDEN.includes(z) || SPAETER.some((x) => z.trim().startsWith(x)), `${d} : ${z.slice(0, 120)}`).toBe(true);

@@ -50,8 +50,15 @@ export const entscheidungenLeerWort = (q) => (q && q.isError && q.data === undef
  *  étaient des clés internes). Une dépense saisie avec son propre mot (« Material », « Sonstiges ») n'est pas la catégorie du
  *  même nom : elle est nommée comme telle, sinon « Material » semblerait sans compte alors que le compte est réglé. */
 export function datevOhneKontoText(ohneKonto, tt = (s) => s) {
-  return (ohneKonto || []).map((o) => {
-    const k = o.kategorie, wort = k === "erloes" ? tt("Erlöse (Rechnungen)") : KAT_LABEL[k] ? tt(KAT_LABEL[k]) : k === "—" ? tt("ohne Kategorie") : `${tt("Ausgabe")} „${k}“`;
-    return `${wort} (${o.anzahl})`;
-  }).join(", ");
+  return (ohneKonto || []).map((o) => `${datevKategorieWort(o.kategorie, tt)} (${o.anzahl})`).join(", ");
+}
+export function datevKategorieWort(k, tt = (s) => s) {
+  return k === "erloes" ? tt("Erlöse (Rechnungen)") : KAT_LABEL[k] ? tt(KAT_LABEL[k]) : k === "—" ? tt("ohne Kategorie") : `${tt("Ausgabe")} „${k}“`;
+}
+/** « 7 Ausgaben ohne DATEV-Konto, nicht in der Datei » — la même phrase avant et après l'export ; "" quand tout a son compte. */
+export function datevOhneKontoSatz(ohneKonto, tt = (s) => s) {
+  const zahl = (nur) => (ohneKonto || []).filter((o) => (o.kategorie === "erloes") === nur).reduce((n, o) => n + o.anzahl, 0);
+  const r = zahl(true), a = zahl(false);
+  const teile = [r ? `${r} ${tt(r === 1 ? "Rechnung" : "Rechnungen")}` : "", a ? `${a} ${tt(a === 1 ? "Ausgabe" : "Ausgaben")}` : ""].filter(Boolean);
+  return teile.length ? `${teile.join(` ${tt("und")} `)} ${tt("ohne DATEV-Konto, nicht in der Datei")}` : "";
 }

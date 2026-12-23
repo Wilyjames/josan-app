@@ -22,6 +22,12 @@ export const A3_1223_STAMM_TEXT = [
     alt: "", anzahl: 1 },
   { neu: "<StammLage sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis} kontaktLesbar={maDarf} drole={drole}/>",
     alt: "", anzahl: 1 },
+  { neu: "mit eingeschalteter Sperre sperrt.",   // Ordre du Chef 23.12 : ohne Sperre kein Blockieren
+    alt: "sperrt.", anzahl: 2 },
+  { neu: "mit eingeschalteter Sperre (Standard)",
+    alt: "(Standard)", anzahl: 1 },
+  { neu: "onClick={()=>resetPw(a)}>{tt(\"Passwort zurücksetzen\")}</button>",   // 67484970c31 (23.12) : le mot allemand au lieu de « Reset »
+    alt: "onClick={()=>resetPw(a)}>Reset</button>", anzahl: 1 },
 ];
 /** L'écran sans ces corrections ; une correction absente ou double = erreur. */
 export function vorA3(s) {

@@ -43,7 +43,7 @@ export const BREIT_CSS = `
   .jab-haupt .ja-bloecke{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:var(--sp-4) var(--sp-6);align-items:start}
   .jab-haupt .ja-kopf{max-width:none}
   .jab-haupt .ja-block:has(> .ja-satz ~ .ja-satz ~ .ja-satz ~ .ja-satz){display:block;columns:2;column-gap:var(--sp-6)}
-  .jab-haupt .ja-block:has(> .ja-satz ~ .ja-satz ~ .ja-satz ~ .ja-satz) > *{break-inside:avoid;margin:0 0 var(--sp-2)}
+  .jab-haupt .ja-block:has(> .ja-satz ~ .ja-satz ~ .ja-satz ~ .ja-satz) > :where(.ja-block-t,.ja-karten,.ja-namen,.ja-satz,.ja-mehr,.ja-quelle){break-inside:avoid;margin:0 0 var(--sp-2)}
   .jab-haupt .ja-block > .ja-block-t{column-span:all}
   .jab-seite .ja-hinweis{max-width:none}
   .jab-seite .ja-gesten>.ja-btn{flex:1 1 calc(50% - var(--sp-2))}

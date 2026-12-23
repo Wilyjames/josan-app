@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ZpStil } from "../premium/Teile.jsx";
-import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_TEXT as T0, selbstBereiche, selbstText, vorschauSatz, selbstSchalterListe } from "./selbst.js"; import { stufe5An } from "../stufe5/stand.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz as katalogSatzHeute } from "../../../lib/lesbarZahlen1215.js"; import { chiffresReglerAn, katalogSatzKlar } from "../../../lib/hotfixChiffresRegler1215.js"; const katalogSatz = (v, a) => (chiffresReglerAn() ? katalogSatzKlar : katalogSatzHeute)(v, a);   // hotfix:chiffres_regler_1215 : « N Aktionen im Katalog » (AUS : la phrase d'aujourd'hui)
+import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_TEXT as T0, selbstBereiche, selbstText, vorschauSatz, selbstSchalterListe } from "./selbst.js"; import { stufe5An } from "../stufe5/stand.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz as katalogSatzHeute } from "../../../lib/lesbarZahlen1215.js"; import { chiffresReglerAn, katalogSatzKlar } from "../../../lib/hotfixChiffresRegler1215.js"; const katalogSatz = (v, a) => (chiffresReglerAn() ? katalogSatzKlar : katalogSatzHeute)(v, a); import { nurAnsehen, planspielRechteAn } from "../../../lib/planspielRecht1223.js";   // hotfix:chiffres_regler_1215 : « N Aktionen im Katalog » (AUS : la phrase d'aujourd'hui)
 // Les inscriptions des fenêtres (convention de l'interface AUTO-1214) : chaque fenêtre pose src/modules/<module>/autopilot*/selbst.js,
 // qui appelle selbstSchalterRegistrieren(...) à son chargement. Chargées ici une fois, avec la page (aucune autre lecture).
 import.meta.glob(["../../*/autopilot*/selbst.js", "!../../*[lL][oO][hH][nN]*/**", "!../../*[lL][oO][hH][nN]*"], { eager: true });
@@ -39,6 +39,7 @@ const CSS = `
 `;
 
 function Wahl({ wert, setzen, darf, laeuft, klein = false, folgt = null }) {
+  if (!darf && planspielRechteAn()) { const s = SELBST_STUFEN.find((x) => x.n === wert); return s ? <p className="zsw-leise" data-stufe={s.n}><b>{s.n}</b> · {tt(s.satz)}</p> : folgt != null ? <p className="zsw-leise"><b>{folgt}</b> · {tt(T0.wieGlobal)}</p> : null; }   // RECHTE-1223 : la valeur, pas de bouton mort
   return (
     <ul className={klein ? "zsw-klein" : "zsw-wahl"} aria-label={tt("Stufe")}>
       {folgt != null ? (
@@ -71,7 +72,7 @@ function Zusatz({ s, darf, sagen }) {
       <h4>{tt(s.titel)}</h4>
       {s.satz ? <span className="zsw-leise">{tt(s.satz)}</span> : null}
       <ul className="zsw-klein">
-        <li><button type="button" className="zsw-stufe" aria-pressed={an} disabled={!darf || laeuft} title={!darf ? tt(T0.nurGf) : ""} onClick={kippen}><b>{an ? "✓" : "–"}</b><span>{tt(an ? "Eingeschaltet" : "Ausgeschaltet")}</span></button></li>
+        {!darf && planspielRechteAn() ? <li className="zsw-leise">{tt(an ? "Eingeschaltet" : "Ausgeschaltet")}</li> : <li><button type="button" className="zsw-stufe" aria-pressed={an} disabled={!darf || laeuft} title={!darf ? tt(T0.nurGf) : ""} onClick={kippen}><b>{an ? "✓" : "–"}</b><span>{tt(an ? "Eingeschaltet" : "Ausgeschaltet")}</span></button></li>}
       </ul>
     </li>
   );
@@ -133,7 +134,7 @@ export default function SelbstWahl({ porten = null, start = null, nurLesen = fal
       {vorschau ? <p className="zsw-vorschau" data-anker="zwilling.selbststaendigkeit.vorschau">{tt(vorschauSatz(vorschau))}{lesbarAn() && katalogSatz(vorschau, heuteA) ? <><br /><small data-lesbar="katalog">{katalogSatz(vorschau, heuteA)}</small></> : null}{lesbarAn() ? <><br /><small data-lesbar="eingestellt">{tt(AUTONOMIE_WORT.hinweis)}</small></> : null}</p> : null}
       <div className="zsw-reihe">
         {darf ? <button type="button" className="zsw-ja" disabled={laeuft || gewaehlt === d.global} title={gewaehlt === d.global ? tt("Diese Stufe gilt schon.") : ""} onClick={ja}>{tt(T.ja)}</button>
-          : <span className="zsw-leise">{tt(T.nurGf)}</span>}
+          : <span className="zsw-leise">{tt(nurAnsehen(T.nurGf))}</span>}
         <span className="zsw-leise" data-anker="zwilling.selbststaendigkeit.lohn">{tt(T.lohn)}: {tt(T.lohnFest)}</span>
         {bereiche.length ? <button type="button" className="zsw-link" aria-expanded={offen} onClick={() => setOffen(!offen)}>{tt(offen ? T.bereichZu : T.bereich)}</button> : null}
       </div>

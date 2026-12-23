@@ -23,6 +23,7 @@ import { postfachAktionen } from "../../../modules/dispoteam/komm/postfachAktion
 import { koordinationRepository } from "../../../modules/koordination/repository.js";
 import { anforderungenRepository } from "../../../modules/anforderungen/anforderungen.js";
 import { grundVon, wer } from "../wer.js";
+import { aufgabePruefbar } from "./aufgabePruefbar1223.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => txt(v).split(",").map((x) => x.trim()).filter(Boolean);
@@ -64,7 +65,7 @@ const AUFGABE_NEU = (quelle) => paar((c) => ({ titel: txt(c.titel), besitzerRoll
   async (e, ctx) => { const t = await koordinationRepository.todoSpeichern({ ...e, quelle, zugewiesenVon: wer(ctx) }); return { id: txt(t && t.id) }; },
   async (e, ctx, ergebnis = {}) => { if (ergebnis.id) await koordinationRepository.todoLoeschen(ergebnis.id, RUECK); });
 const ARCHIV_KONV = drei((c) => ({ konvId: txt(c.konvId), drole: txt(c.drole) || null }),
-  async (e, ctx) => { await chatRepository.archivieren(e.konvId, { akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); return { konvId: e.konvId }; });
+  async (e, ctx) => { const r = await chatRepository.archivieren(e.konvId, { akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); if (r && r.fehler) throw new Error("Faden fehlt: nichts archiviert"); if (r && r.nurAnsicht) throw new Error("Diesen Faden darfst du nur ansehen: nichts archiviert"); return { konvId: e.konvId }; });
 const ALLE_ENTFERNEN = drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await teamServer.alleEntfernen(e.id, grundVon(ctx)); return { id: e.id }; });
 
 export const KOMM_REPRISE = Object.freeze({
@@ -101,7 +102,7 @@ export const KOMM_REPRISE = Object.freeze({
     async (e, ctx) => { await koordinationRepository.todoOrganisation({ id: e.id, organisationDeadline: e.organisationDeadline, wer: wer(ctx) }); return { id: e.id }; },
     async (e, ctx) => { await koordinationRepository.todoOrganisationZurueckziehen({ id: e.id, wer: wer(ctx), grund: RUECK }); }),
   "km.todo.aufgabeZuweisen.aufgabeZuweisen": AUFGABE_NEU("zugewiesen"),
-  "km.todo.aufgabePruefen.aufgabePruefen": { vierAugen: true, ...paar((c) => ({ id: txt(c.id) }),
+  "km.todo.aufgabePruefen.aufgabePruefen": { vierAugen: true, vorJa: aufgabePruefbar, ...paar((c) => ({ id: txt(c.id) }),
     async (e, ctx) => { await koordinationRepository.todoStatus({ id: e.id, status: "geprueft", wer: wer(ctx) }); return { id: e.id }; },
     async (e, ctx) => { await koordinationRepository.todoPruefungAufheben({ id: e.id, wer: wer(ctx), grund: RUECK }); }) },
   "km.todo.aufgabeWiederoeffnen.aufgabeWiederoeffnen": STATUS("offen"),

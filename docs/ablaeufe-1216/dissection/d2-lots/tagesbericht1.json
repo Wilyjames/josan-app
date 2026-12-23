@@ -142,7 +142,7 @@
     [
      1,
      115,
-     "Cockpit en LECTURE pour les profils Büro hors Leitung (clé netz:cockpit_alle_1204 + tagesbericht:netz) : cockpitTeilSicht met en mots netz_cockpit_teil (statut auto/fragt/ruht selon status.echt/automatisch — reflet du niveau du Netz, sans le régler), trois nombres, Läuft gerade, propositions « warten auf die Geschäftsführung » ; dépôt : une RPC netz_cockpit_teil l.108 (lecture, filtre serveur). · Lignes réancrées le 23.12 (diff depuis 1074f2b2032) ; le contenu du changement n'est pas relu ici."
+     "Cockpit en LECTURE pour les profils Büro hors Leitung (clé netz:cockpit_alle_1204 + tagesbericht:netz) : cockpitTeilSicht met en mots netz_cockpit_teil (statut auto/fragt/ruht selon status.echt/automatisch — reflet du niveau du Netz, sans le régler), trois nombres, Läuft gerade, propositions « warten auf die Geschäftsführung » ; dépôt : une RPC netz_cockpit_teil l.108 (lecture, filtre serveur). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -297,12 +297,12 @@
     [
      1,
      170,
-     "Partie « Eskalationskette » (zwilling:eskalation_1204, Leitung) : lit les chaînes (ketteRepository.lesen, zwillingEskalation.js) au montage, simule hors du fil (zwillingRechnen, alt/neu) les paliers en jours ouvrés après la Frist ; « Übernehmen » = repo.anwenden (netz_eskalation_anwenden, versionné, garde-fous au serveur) avec Grund 3–300 et seulement après simulation du MÊME réglage ; « Zurücksetzen » = repo.zurueck. Écritures dans zwillingEskalation.js (hors lot). Ce réglage AGIT : la chaîne est lue par le moteur (20261204200400_netz_schritt_ende.sql:632)."
+     "Partie « Eskalationskette » (zwilling:eskalation_1204, Leitung) : lit les chaînes (ketteRepository.lesen, zwillingEskalation.js) au montage, simule hors du fil (zwillingRechnen, alt/neu) les paliers en jours ouvrés après la Frist ; « Übernehmen » = repo.anwenden (netz_eskalation_anwenden, versionné, garde-fous au serveur) avec Grund 3–300 et seulement après simulation du MÊME réglage ; « Zurücksetzen » = repo.zurueck. Écritures dans zwillingEskalation.js (hors lot). Ce réglage AGIT : la chaîne est lue par le moteur (20261204200400_netz_schritt_ende.sql:632). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      171,
      298,
-     "Rendu : choix Ablauf / Schritt (ou ganzer Ablauf), « Gilt jetzt », paliers protégés (KETTE_SCHUTZ_ERLAUBT : « Hier nicht erlaubt »), case « Standard », Simulieren/Verwerfen, différences et charge par fonction, versions avec Zurücksetzen ; styles en jetons."
+     "Rendu : choix Ablauf / Schritt (ou ganzer Ablauf), « Gilt jetzt », paliers protégés (KETTE_SCHUTZ_ERLAUBT : « Hier nicht erlaubt »), case « Standard », Simulieren/Verwerfen, différences et charge par fonction, versions avec Zurücksetzen ; styles en jetons. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -312,7 +312,7 @@
     [
      1,
      265,
-     "Carte « Eskalation: Kette und verantwortliche Funktion » (zwilling:eskalation_verantwortung_1204) : à l'ouverture lit le verlauf 28 jours (verlaufRepo.verlauf l.59, lecture) et la liste blanche serveur ; simule hors du fil ; « Übernehmen » = verantwortungRepository.anwenden (netz_verantwortung_anwenden, versionné ; refusé si le moteur manque, motorFehlt) ; Zurücksetzen ; bascule vers EskalationKetteTeil. Écritures dans zwillingEskalationVerantwortung.js (hors lot) ; la fonction responsable est lue par netz_verantwortung_ziel (20261204201320_netz_verantwortung.sql:181)."
+     "Carte « Eskalation: Kette und verantwortliche Funktion » (zwilling:eskalation_verantwortung_1204) : à l'ouverture lit le verlauf 28 jours (verlaufRepo.verlauf l.59, lecture) et la liste blanche serveur ; simule hors du fil ; « Übernehmen » = verantwortungRepository.anwenden (netz_verantwortung_anwenden, versionné ; refusé si le moteur manque, motorFehlt) ; Zurücksetzen ; bascule vers EskalationKetteTeil. Écritures dans zwillingEskalationVerantwortung.js (hors lot) ; la fonction responsable est lue par netz_verantwortung_ziel (20261204201320_netz_verantwortung.sql:181). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -342,7 +342,7 @@
     [
      1,
      226,
-     "Carte « Funktion einstellen » (zwilling:funktion_regler_1204, Leitung) : lit la Höchstlast (funktionLastRepository.lesen) à l'ouverture, « Durchspielen » en mémoire (lit le verlauf 28 j l.97, lecture), « Übernehmen » = repo.anwenden (netz_funktion_last_anwenden, Grund 3–300, versionné), Zurücksetzen. Le texte T.motor_nicht le dit : « Die Höchstlast bremst das Netz heute nicht » — netz_funktion_last_wert (20261204200900_netz_funktion_last.sql:115) n'a AUCUN lecteur : Regler ohne Wirkung."
+     "Carte « Funktion einstellen » (zwilling:funktion_regler_1204, Leitung) : lit la Höchstlast (funktionLastRepository.lesen) à l'ouverture, « Durchspielen » en mémoire (lit le verlauf 28 j l.97, lecture), « Übernehmen » = repo.anwenden (netz_funktion_last_anwenden, Grund 3–300, versionné), Zurücksetzen. Le texte T.motor_nicht le dit : « Die Höchstlast bremst das Netz heute nicht » — netz_funktion_last_wert (20261204200900_netz_funktion_last.sql:115) n'a AUCUN lecteur : Regler ohne Wirkung. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -362,7 +362,7 @@
     [
      1,
      140,
-     "Carte « Heute » du Team-Cockpit (tagesbericht:design) : qui a rempli son Bericht du jour (teamTagErfasst) ou pas, compteur « n von m abgegeben », clic → lecture (onOeffnen) ; « geöffnet » = état de session, aucune trace serveur de la lecture par la GF. Lecture seule, aucune cloche pour ceux qui manquent (le cron d'Erinnerung le fait ailleurs)."
+     "Carte « Heute » du Team-Cockpit (tagesbericht:design) : qui a rempli son Bericht du jour (teamTagErfasst) ou pas, compteur « n von m abgegeben », clic → lecture (onOeffnen) ; « geöffnet » = état de session, aucune trace serveur de la lecture par la GF. Lecture seule, aucune cloche pour ceux qui manquent (le cron d'Erinnerung le fait ailleurs). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -467,17 +467,17 @@
    ]
   },
   "src/modules/tagesbericht/components/MeinTagesbericht.jsx": {
-   "lignes": 541,
+   "lignes": 544,
    "tranches": [
     [
      1,
      280,
-     "Écran « Mein Tagesbericht » : onglets Jahr/Monat/KW/Tag, vue gardée en localStorage (ansichtSchreiben l.150, préférence), annonce à la bande du Ressort, lecture useBericht ; drapeaux de clés (datenschutz, schnell, vorrat, ablauf, uebergabe, rueckgabe, vorschlagFuerKonto) ; textes « Wer liest meinen Bericht? » ; aucune écriture métier directe (TagEditor écrit)."
+     "Écran « Mein Tagesbericht » : onglets Jahr/Monat/KW/Tag, vue gardée en localStorage (ansichtSchreiben l.150, préférence), annonce à la bande du Ressort, lecture useBericht ; drapeaux de clés (datenschutz, schnell, vorrat, ablauf, uebergabe, rueckgabe, vorschlagFuerKonto) ; textes « Wer liest meinen Bericht? » ; aucune écriture métier directe (TagEditor écrit). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     280,
-     541,
-     "Lecture von−1 (ou −14 sous schnell), montage de TagEditor ou DialogTagRahmen, MeineVertretung (clé vertretung), AuftraegeBlock (clé auftrag), ZieleDesTages (zwilling:q2_konzept_1213), brouillons non envoyés de l'appareil (entwuerfeListe, nettoyage dans un effet), MeineAblaufSchritte sous tagesbericht:ablauf (l.447/512), MeineZiele, MeinZielgespraech, UebergabeNotiz ; charpente design deux colonnes. Écran porteur des Abläufe de la personne, sans écriture propre."
+     281,
+     544,
+     "Lecture von−1 (ou −14 sous schnell), montage de TagEditor ou DialogTagRahmen, MeineVertretung (clé vertretung), AuftraegeBlock (clé auftrag), ZieleDesTages (zwilling:q2_konzept_1213), brouillons non envoyés de l'appareil (entwuerfeListe, nettoyage dans un effet), MeineAblaufSchritte sous tagesbericht:ablauf (l.447/512), MeineZiele, MeinZielgespraech, UebergabeNotiz ; charpente design deux colonnes. Écran porteur des Abläufe de la personne, sans écriture propre. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -537,7 +537,7 @@
     [
      1,
      144,
-     "« Meine Ablauf-Schritte » (tagesbericht:ablauf) : lit gesten.meine (profils du compte sous ablauf_sicht), « Erledigt melden » / « … und an ‹Funktion› weitergeben » → gesten.weitergeben (l.73) ; messages : relais non inscrit au dossier (« trägt die Geschäftsführung nach »), parties encore ouvertes ; « Vom Profil erledigt » 7 jours sans nom ; Anlass et « Wo? » en texte ; monte NetzSchrittErledigt, NetzCockpitLesen ou NetzQvLesen selon les clés. Pas de cloche propre."
+     "« Meine Ablauf-Schritte » (tagesbericht:ablauf) : lit gesten.meine (profils du compte sous ablauf_sicht), « Erledigt melden » / « … und an ‹Funktion› weitergeben » → gesten.weitergeben (l.73) ; messages : relais non inscrit au dossier (« trägt die Geschäftsführung nach »), parties encore ouvertes ; « Vom Profil erledigt » 7 jours sans nom ; Anlass et « Wo? » en texte ; monte NetzSchrittErledigt, NetzCockpitLesen ou NetzQvLesen selon les clés. Pas de cloche propre. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -637,15 +637,15 @@
     [
      1,
      240,
-     "En-tête et état : Cockpit de la Leitung sous netz:cockpit_1202 ; « Was ist das hier? » mémorisé dans localStorage ; UNE lecture groupée (151-156 : vorschläge, leitung, echtStatus, versionen, einstufung, automatik ; 167 messung après coup) ; verrou synchrone nach() ; motor() = leitungRepo.entscheiden (217) ; ja() = annehmen pour une proposition, sinon motor ja ; « Alle vermerken » un par un, arrêt au premier refus."
+     "En-tête et état : Cockpit de la Leitung sous netz:cockpit_1202 ; « Was ist das hier? » mémorisé dans localStorage ; UNE lecture groupée (151-156 : vorschläge, leitung, echtStatus, versionen, einstufung, automatik ; 167 messung après coup) ; verrou synchrone nach() ; motor() = leitungRepo.entscheiden (217) ; ja() = annehmen pour une proposition, sinon motor ja ; « Alle vermerken » un par un, arrêt au premier refus. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     240,
+     241,
      479,
-     "Gestes : nein() = verwerfen ou motor nein ; problem() → gesten.leitungWeitergeben (249), Details ou « nicht mehr verfolgen » confirmé ; pausieren = steuerungRepo.zurueck(version pauseZiel) (267), 55000 → simulation exigée, renvoi à la Steuerung ; fortsetzen = netz_echt_fortsetzen (285, clé netz:echt_fortsetzen_1202), 42501 hors Leitung. Rendu : bannière, trois nombres, Wartet auf dich (Ja/Nein, Nachtragen), Läuft gerade (barre n/m), Probleme (un bouton), Steuern (⏸ ▶ Alles prüfen Expertenansicht)."
+     "Gestes : nein() = verwerfen ou motor nein ; problem() → gesten.leitungWeitergeben (249), Details ou « nicht mehr verfolgen » confirmé ; pausieren = steuerungRepo.zurueck(version pauseZiel) (267), 55000 → simulation exigée, renvoi à la Steuerung ; fortsetzen = netz_echt_fortsetzen (285, clé netz:echt_fortsetzen_1202), 42501 hors Leitung. Rendu : bannière, trois nombres, Wartet auf dich (Ja/Nein, Nachtragen), Läuft gerade (barre n/m), Probleme (un bouton), Steuern (⏸ ▶ Alles prüfen Expertenansicht). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     479,
+     480,
      716,
      "Niveaux en petit (STUFEN, Lohn dit une fois), MessungKarte, LernKarte, Was-wäre (au clic : lastRepo.lesen 583 = Höchstlast lue mais seulement pour la simulation, steuerungRepo.verlauf(28) 591), cartes expertes sous clés (Funktion, Entlastung, RegelTest, Fusion, Eskalation, Stufe 3, Kanal), confirmations Bestaetigen, HilfeBlatt, NetzPauseFragtKarte, CockpitFuenf, AutopilotKarte. Aucune cloche émise d'ici."
     ]
@@ -687,7 +687,7 @@
     [
      1,
      95,
-     "« La vraie pause » (netz:pause_fragt_1204) : repo.status() ; pausierbar → ⏸ (tout à « fragt vorher », réseau reste réel) via repo.setzen(), pausiert → ▶ repo.fortsetzen() (le plafond d'avant) ; confirmation, verrou, relecture puis onFertig. 42501/55000 → rien. RPC hors lignes d'extracteur."
+     "« La vraie pause » (netz:pause_fragt_1204) : repo.status() ; pausierbar → ⏸ (tout à « fragt vorher », réseau reste réel) via repo.setzen(), pausiert → ▶ repo.fortsetzen() (le plafond d'avant) ; confirmation, verrou, relecture puis onFertig. 42501/55000 → rien. RPC hors lignes d'extracteur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

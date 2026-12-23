@@ -425,7 +425,7 @@ describe("R14 · A15 — clauses 113 et 170, lues a la source et tenues par le c
     // ② l'absent : refuse AUSSI, et le refus dit OU completer (Wortlaut 170).
     await expect(fahrgemeinschaftRepository.anlegen({ ...base,
       fahrerId: "ma-nichts", fahrerName: "Niemand" }, "EL"))
-      .rejects.toThrow(/Im Fuhrpark ▸ Führerschein-Datenbank hinterlegen \(Wortlaut 170\)/);
+      .rejects.toThrow(/im Fuhrpark unter „Führerscheine“ eintragen/);
     // ③ LE PASSAGER SANS PERMIS RESTE LIBRE — un passager ne conduit pas.
     const f = await fahrgemeinschaftRepository.anlegen({ ...base,
       fahrerId: "ma-anna", fahrerName: "Anna" }, "EL");

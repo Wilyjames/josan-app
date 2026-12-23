@@ -1,0 +1,5 @@
+/* MA-3 23.12 — « Schnell melden » unter der Karte des Tages (SchnellMelden.jsx) : eine Zeile bei 360, bei großer Schrift zwei. */
+.maapp .mx-team .mx-schnell{display:flex;flex-direction:column;gap:var(--sp-2);margin:0;padding:var(--sp-3) var(--sp-4) var(--sp-1)}
+.maapp .mx-team .mx-schnell>b{font-size:var(--fs-sm);font-weight:650}
+.maapp .mx-team .mx-schnell>div{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
+.maapp .mx-team .mx-schnell button{flex:1 1 auto;min-height:var(--tap);padding:0 var(--sp-1);border:1px solid var(--linie);border-radius:999px;background:var(--flaeche);color:inherit;font:inherit;font-size:var(--fs-sm);font-weight:600;white-space:nowrap;text-align:center;justify-content:center;cursor:pointer}
