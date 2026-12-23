@@ -39,7 +39,7 @@ const haeuserTeil = (orte) => ({ name: 'welle-haeuser', braucht: ['Q', 'I', 'IQ'
   const lesen = await innenLeser(K), neu = {}
   await Promise.all(orte.map(async (k) => {
     const [domaene, ziel = null] = k.split('/'), t = Date.now()
-    try { const r = await lesen({ domaene, ziel }), a = r && r.modell; neu[k] = { art: r && r.art, ms: Date.now() - t, m: (a && a.modell1222) || null, alt: a ? { titel: a.titel, stand: a.stand, n: L(a.objekte).length, ng: a.nichtGelesen, ablaeufe: a.ablaeufe, signale: a.signale, links: a.links } : null } } catch (e) { throw new Error(k + ': ' + grundVon(e)) }
+    try { const r = await lesen({ domaene, ziel }), a = r && r.modell; neu[k] = { art: r && r.art, ms: Date.now() - t, m: (a && a.modell1222) || null, alt: a ? { titel: a.titel, stand: a.stand, n: L(a.objekte).length, ng: a.nichtGelesen, ablaeufe: a.ablaeufe, signale: a.signale, links: a.links } : null } } catch (e) { throw new Error(k + ': ' + grundVon(e), { cause: e }) }
   }))
   return { BAU: { ...alt.BAU, ...neu } }
 } })
