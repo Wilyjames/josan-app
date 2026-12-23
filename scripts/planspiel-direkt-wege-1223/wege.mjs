@@ -15,6 +15,7 @@ if (!wo || !aus) { console.error("Aufruf: wege.mjs <seite.html|http…> <ordner>
 fs.mkdirSync(aus, { recursive: true });
 const FRAGEN = ["Was ist geplant?", "Was ist getan?", "Was beweist es?", "Was fehlt?", "Was ist zu tun?"];
 const MUELL = /\bundefined\b|\bnull\b|\bNaN\b|\[object|\bInfinity\b|\d{4}-\d\d-\d\d/;
+const VOLL = !!process.env.VOLL;   // VOLL=1 : tout le parcours en vrai plein écran, ouvert et fermé à la main
 const daten = process.env.PS_APP_DATEN ? fs.readFileSync(process.env.PS_APP_DATEN, "utf8") : "";
 const browser = await chromium.launch();
 
@@ -53,6 +54,8 @@ async function gang(w) {
   };
   const eng = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
+  const allgemein = [], imVollbild = () => p.evaluate(() => !!(S.voll && document.fullscreenElement && innerWidth === document.querySelector("#rahmen").getBoundingClientRect().width));
+  if (VOLL) { const z = await tippe('#werkzeug [data-do="voll"]', 900); if (z !== true || !(await imVollbild())) allgemein.push("Vollbild: Knopf " + (z === true ? "gedrückt, kein echtes Vollbild" : z)); }
   const alle = await p.evaluate(() => Object.keys(HAUS).filter((k) => !HAUS[k].modul && !/^(ma|bs)\.|^g\d$|^bed\.|^ort\.|^netz$|^kat$/.test(k) && k !== "lohn"));
   for (const k of nur ? nur.split(",") : alle) {
     const M = await p.evaluate((x) => ({ n: HAUS[x].n, ort: HAUS[x].o, raeume: HAUS[x].r.map((r) => ({ n: r[0], text: r[2], leer: r[7] || "", ids: r[3], z: r[3].map((i) => OBJ[i].z) })) }), k);
@@ -117,9 +120,12 @@ async function gang(w) {
     if (z !== true || (await drin())) { f("„Ganze Stadt“ führt nicht zurück: " + z); await p.evaluate(() => act("raus")); await p.waitForTimeout(400); }
     maisons.push(m);
   }
+  if (VOLL) {   // sortir : le bouton du haut, à la main
+    if (!(await imVollbild())) allgemein.push("Vollbild: unterwegs verloren"); const z = await tippe('header [data-do="voll"]', 700); if (z !== true || (await imVollbild())) allgemein.push("Vollbild: „beenden“ " + z);
+  }
   const fassung = await p.evaluate(() => window.VERSION || "");
   await p.close();
-  return { breite: w, fassung, fehler, netz, maisons };
+  return { breite: w, voll: VOLL, allgemein, fassung, fehler, netz, maisons };
 }
 
 const t0 = Date.now(), W = breiten ? breiten.split(",").map(Number) : [1440, 390];
@@ -128,7 +134,8 @@ await browser.close();
 fs.writeFileSync(path.join(aus, `wege${nur ? "-teil" : ""}.json`), JSON.stringify(erg, null, 1));
 for (const g of erg) {
   const n = g.maisons.reduce((a, m) => a + m.funde.length, 0), d = g.maisons.reduce((a, m) => a + m.raeume.reduce((b, r) => b + r.geprueft, 0), 0);
-  console.log(`== ${g.breite} · ${g.fassung} · ${g.maisons.length} Häuser, ${g.maisons.reduce((a, m) => a + m.raeume.length, 0)} Räume, ${d} Dinge · ${n} Funde · Seitenfehler ${g.fehler.length} · fremdes Netz ${g.netz.length}`);
+  if (g.voll) console.log("Vollbild: " + (g.allgemein.join(" ; ") || "an, hält durch, geht aus"));
+  console.log(`== ${g.breite}${g.voll ? " Vollbild" : ""} · ${g.fassung} · ${g.maisons.length} Häuser, ${g.maisons.reduce((a, m) => a + m.raeume.length, 0)} Räume, ${d} Dinge · ${n} Funde · Seitenfehler ${g.fehler.length} · fremdes Netz ${g.netz.length}`);
   for (const m of g.maisons) console.log(`${m.name} [${m.weg || "—"}${m.schild ? "; Schild: " + m.schild : ""}] ${m.funde.length ? "\n   " + m.funde.join("\n   ") : "ohne Fund"}`);
 }
 console.log(Math.round((Date.now() - t0) / 1000) + " s");
