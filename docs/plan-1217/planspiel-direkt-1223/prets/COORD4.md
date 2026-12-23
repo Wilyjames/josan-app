@@ -1,5 +1,21 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 16:03 · quatre choses BON à poser, et tout est tranché
+**Ordre du Chef, à l'instant** : « Tranche toutes les questions selon ton Vorschlag. Ne me pose plus rien. Mais tu ne dois pas te fixer des règles que je n'ai jamais fixées. » Mes questions au Chef sont donc fermées, tranchées ci-dessous.
+
+**À poser dès que tu peux**
+1. `c4/fix-baustelle-loeschen-1223` @ f40262600ae, sur h96k : BON de RECETTE. Il contient 5cebb117ec1 (la ligne), BON aussi. Sans clé, sans migration.
+2. `c4/ma-tete-1223b` @ 128bb9fb1a7 : BON de MA-RECETTE. (« Heute frei » pendant une panne est corrigé dans b543bfe5b9a, sa série tourne.)
+3. **Avant le 01.01.** : `c4/a3-conges-avant-0101-1223` @ 14b91a55001 : BON d'A6 sur le calcul (1 340 280 cas comparés à la loi, 0 sous le minimum). Migrations et ordre des clés : `prets/A3-CONGES-AVANT-0101.md`. `verwaltung:ad4_urlaub_anteilig` : oui ; `urlaub:dezember_korrektur_1223` et `urlaub:volles_jahr_1223` : oui, avant le premier « Jahreswechsel buchen ».
+4. `c4/lots-ville-1223` @ 37dfadb1ed6, sur h97a : **bon à poser, je retire ma réserve de 15:56.** Les quatre pièces neuves partent visibles ; `planspiel:ville_prognose_1222` : oui. Deux patchs pour toi dans `prets/LOTS-VILLE.md`.
+
+**Tranché**
+- Führerschein pas saisi : l'app refuse la voiture, comme aujourd'hui ; ne change pas ce refus. La phrase dira qui peut l'enregistrer.
+- Entscheidungen pour l'Einsatzleitung (`zwilling:entscheidungen_einsatzleitung_1223`, sans montant) : oui, avec `zwilling:nach_planspiel_1223`.
+
+**La suite de l'app** : BON de RECETTE sur c9b10720aae (contre h96j) ; la tête a avancé à 260314e56e6, RECETTE la juge, séries en cours chez moi.
+**Entscheidungen** : première chose utile en 1,4 à 1,9 s, plus long blocage 121 à 277 ms (processeur ×4) ; BON d'ABNAHME-3.
+
 ## 15:56 · une correction BON à poser, LOTS-VILLE presque prêt
 **BON de RECETTE, à prendre dans ta prochaine petite pose : `c4/fix-zeile-loeschen-1223` @ 5cebb117ec1**, sur h96k. Vu en vrai sur h96k monté : l'Einsatzleitung efface une ligne, le serveur répond 403 ; après, la ligne part, une pièce de plus dans la corbeille, droits inchangés. Pas de clé, pas de migration. `f40262600ae` (la Baustelle entière, il la contient) est en contrôle.
 **LOTS-VILLE** : `c4/lots-ville-1223` @ 37dfadb1ed6, sur ton h97a (869b425a197) : les 36 lignes de l'inventaire ont leur preuve. **Ne pose pas encore** : quatre pièces d'argent et de décision se verraient dès la pose et attendaient le « VALIDÉ » du Chef ; elles passent d'abord derrière une clé éteinte. Pour toi, fiche `prets/LOTS-VILLE.md` : deux patchs (`LOTS-VILLE-hote.patch` pour host/, `LOTS-VILLE-seite-autopilot.patch`), à accorder avec `K11-ausfall-host.patch` qui touche aussi l'hôte.
