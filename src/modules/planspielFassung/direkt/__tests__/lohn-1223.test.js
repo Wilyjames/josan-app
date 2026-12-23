@@ -27,6 +27,7 @@ describe('Haus Lohn', () => {
     st.D = { ...D(false), antraege: [{ typ: 'urlaub', von: '2026-11-03', bis: '2026-11-04', status: 'beantragt', name: 'Mia Muster' }] }; const f = lohnForm((await teil.rechne(K('lohn'))).LOHN, werk)
     expect(JSON.stringify(f)).not.toMatch(/1250|12\.5/); expect(f.s.find((x) => x.id === 'abwesenheit').ge).toMatchObject({ v: null, vn: 'Schirm abwesenheiten' })
   })
+  it('ohne Stundensatz ist der Betrag nicht bekannt: keine 0,00', () => { const f = lohnForm({ am: 1, kette: { name: 'L', monat: '2026-11', bis: '2026-12-15', offen: 1, aktuell: null, schritte: [{ id: 'freigabe', name: 'F', stand: 'offen', wort: 'Offen', zahl: 2, dran: 'lohn', grund: [], blockiert: [], geste: null, personen: [{ name: 'A', text: 'ohne Stundensatz', betrag: 0 }, { name: 'B', text: 'bereit', betrag: 10 }] }] } }, werk); expect(f.s[0].p.map((x) => x[3])).toEqual([null, 1000]) })
   it('die Lesung fällt: „nicht gelesen“, nie leer', async () => { st.D = new Error('weg'); expect(lohnForm((await teil.rechne(K('lohn'))).LOHN, werk)).toEqual({ ng: 'nicht gelesen' }) })
   it('der Lohn-Monat wird nie abgelegt', () => { const o = { f: [1], lohn: { m: 'Lohn-Monat', s: [] }, z: 'x' }; expect(JSON.parse(ohneLohn(JSON.stringify(o)))).toEqual({ f: [1], z: 'x' }); const p = JSON.stringify({ m: { kosten: { lohn: 'x' } } }); expect(ohneLohn(p)).toBe(p) })
   it('die Geste: Reiter und Stelle des Lohn-Bereichs, ein fremdes Wort wird nicht verfolgt', () => {
