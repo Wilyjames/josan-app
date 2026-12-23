@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 00:16 · Une clé à laisser éteinte, trois cartes à allumer
+
+- **zwilling:lohn_kette_1223 : ne pas allumer** (je l'avais donnée à 00:04). RECETTE a trouvé un défaut : l'étape « Freigabe je Person » dit que 5 personnes sont gesperrt « weil Dokumente fehlen », c'est faux. Z4 corrige ; clé éteinte, rien ne change. Si elle est déjà allumée, éteins-la.
+- **Cartes « Was jetzt zählt » en bas, fermées sur une ligne** : c4/h98-karten-unten-1223 @ 3038fb6c6af (CSS-BUERO). Avec ce sha, tu peux allumer personal:lage_zuerst_1223, durchfuehrung:lage_zuerst_1223 et qm:lage_zuerst_1223 ; vues à 768, 1440 et 1906. Les six autres (tagesbericht, arbeitsunfall, ln, controlling, projekte, ressourcen) sont encore en haut : pas avant leur sha.
+- **Tour RECETTE sur 4494228e4d4** : 186 écrans, aucun défaut nouveau, aucun montant du Lohn changé.
+- Tête suivante en cours : M2 + M4, « Mein digitaler Zwilling » (les lignes lues se montrent tout de suite, un nombre ne bouge plus), ces cartes, les corrections de Z5, A1 et Z3.
+
 ## 00:11 · À POSER SEUL, MAINTENANT : c4/m2-medizin-1223 @ 459495a0c19 (Z0), sur h98f 0b56871027a
 
 Deux commits, aucune clé, aucune migration. Défaut en production : un Teamleiter qui ouvre l'app écrit dans la base commune 12 faux « Nachweis fehlt vor einer geplanten Schicht » et fait passer « nicht planbar » de 1 à 24.
