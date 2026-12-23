@@ -6,8 +6,8 @@ Le dépôt a 13 277 bancs. L'audit complet, en six parts, tourne sur 425c6f4b61d
 |---|---|---|
 | `eskalation-dokument-nennt-pglite` (QM) | à chercher : la réunion avec la tête A | A5 |
 | `hint-err-warn-paie` (2) et tout le Lohn | à chercher ; personne n'y touchait à cause de la condition sur la paie | A5 |
-| `chiffres-lage-1215` (4) | à chercher | A5 |
-| `k713-1215` (1) | rouge depuis la réunion de 3e990376b56 (d90ce8d8c9b) | A5 |
+| `chiffres-lage-1215` (4) | garde : trois longueurs de BilanzSchluss.jsx passées de px à rem (f991cd1fe5b), même dessin ; réparé, d5ae47d4faa | fait (S5) |
+| `k713-1215` (1) | la même cause ; réparé, d5ae47d4faa | fait (S5) |
 | `rueckkehr-1219` (1) | garde : MeinZwillingNeu.jsx importe le moteur Rückkehr | A5 |
 | `t34-app-branchement` (1) | texte figé : cherche « lage.tor » dans App.jsx, déplacé | A5 |
 | `kern-seite` (1) | 42 clés attendues, 38 trouvées | A5 |
