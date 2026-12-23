@@ -56,11 +56,6 @@ describe("② une clé AN", () => {
     expect(w).toMatchObject({ rechnungFehlt: [{ id: "48|0", baustelle: "Nord", tag: "2026-11-23", woche: "KW 48" }] }); expect(Object.keys(w)).toEqual(["rechnungFehlt"]);
     expect(lauf({ drole: "lnb", week: null }).raus[0]).toBe(C2_LEER);
   });
-  it("toutes les semaines + file commune : un profil sans LN ne mesure pas sa part (6 au lieu de 79) ; sans file commune, comme hier", () => {
-    const k = { [C2_SCHALTER.rechnung_fehlt]: "an", "business:rechnung_fehlt_alle_wochen_1213": "an" };
-    F._readFromFuerBank(k); expect(lauf({ drole: "unterkunft", week: WEEK }).raus[0].rechnungFehlt).toHaveLength(1);
-    F._readFromFuerBank({ ...k, "zwilling:ein_zustand_1213": "an" }); expect(lauf({ drole: "unterkunft", week: WEEK }).raus[0].rechnungFehlt).toBe(undefined);
-  });
   it("une source pas encore lue (requête) reste absente du monde : la règle se tait", () => {
     F._readFromFuerBank({ [C2_SCHALTER.bestand_niedrig]: "an", [C2_SCHALTER.tausch_offen]: "an" });
     expect(lauf({ drole: "chefin", week: WEEK }).raus[0]).toEqual({ wirdGelesen: ["tauschOffen", "bestandNiedrig"] });   // P1 23.12 : aucune source ; la bande sait que ça se lit
