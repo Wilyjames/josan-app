@@ -28,3 +28,20 @@ Deux touches jusqu'au formulaire, la cloche « kritisch » à l'Einsatzleitung t
 
 ## Essais
 1 924 fichiers voisins (tout ce qui lit App.jsx) : 16 rouges à moi, réparés et rejoués ; les autres rouges sont ceux de la base. Modules touchés : 1 489 verts à Berlin. La suite entière n'est pas jouée. Pas essayé : vraie base, vrai téléphone, push, une Fahrt saisie à la main (Handfahrt), la dernière étape chez le remplaçant.
+
+## Suite du 23.12., au soir (branches courtes sur h97b 3e990376b56)
+
+| Sujet | Branche @ sha | Clé, éteinte | État |
+|---|---|---|---|
+| Le remplaçant reçoit son plan, confirme, la chaîne le montre | `c4/fix-ersatz-erfaehrt-h97b-1223` @ afc784943b3 | `ketten:ersatz_plan_senden_1223` | BON d'ABNAHME-2 |
+| Le conducteur absent : la cloche revient à chaque accord ; « → offen » dit « Fahrer noch offen » | `c4/fix-fahrer-abwesend-h97b-1223` @ 974816fd340 | `fahrgemeinschaft:fahrer_abwesend_1223` | BON de MA-RECETTE |
+| « Neue Fahrt » arrive au téléphone (O3) | `c4/fix-neue-fahrt-h97b-1223` @ ae89ad025e8 | `fahrgemeinschaft:handfahrten_heute_1223` | BON |
+| Au bureau, cette Fahrt n'est plus « ohne Fahrt » | `c4/fix-fahrt-buero-h97b-1223` @ 7b577785837 | la même | à relire |
+| Le Wochenplan lit « Kann nicht » (O2) : nom rouge, ✋, « 2/3 », « 12/15 Leute », plus de fausse question | `c4/fix-absage-im-plan-1223` @ b47861db81b | `planung:absage_im_plan_1223` | oui de COORD4 |
+| Les cloches disent 24.12.2026 | `c4/fix-datum-glocken-1223` @ 0f3e1e43ad5 | sans clé | réuni par COORD4 |
+| Pareil pour la cloche écrite par le serveur | `c4/fix-glocke-datum-server-1223` @ 18d313b659c | migration 20261223673100, inverse incluse | pas posée |
+
+**Tout ensemble, sur h99 : `c4/krank-morgen-1223` @ 283e072bd92.**
+
+Reste vu, pas fait : après un refus remis à « offen », le passager garde « Der Fahrer fährt doch ». Une Fahrt effacée : « Heute » nomme encore le conducteur du Wochenplan. La Lage montre « bestätigt » pendant une Absage (S5).
+Pas essayé : vraie base, vrai téléphone, push. Dans l'app montée, j'ai envoyé moi-même le signal en direct ; en ligne, ce n'est pas vérifié.
