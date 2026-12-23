@@ -11,6 +11,7 @@ export const quellen = () => ({
     { konvId: "a_verw_2", abteilungId: "verwaltung", abteilung: "Verwaltung", wer: "Anna Musterfrau", maId: "m3", letzteTs: "2026-12-13T08:00:00.000Z", vomBuero: true },
     { konvId: "a_verw_3", abteilungId: "verwaltung", abteilung: "Verwaltung", wer: "GEHEIM Archiv", maId: "m4", letzteTs: "2026-12-01T08:00:00.000Z", vomBuero: false, archiviert: true },
   ] },
+  maVerfuegbar: { m3: { "2026-12-16": "nein", "2026-12-17": "ja", "2026-12-22": "nein" } },
   bestStand: { conf: {}, conf2: {
     "KW51_max muster": { schichten: { "b0:t2:p0": { st: "bestaetigt", v: "a", aktuelleVersion: "b", ts: "2026-12-12T08:00:00Z" }, "b1:t3:p1": { st: "bestaetigt", ts: "2026-12-12T08:00:00Z" } } },
     "KW51_beispiel ben": { schichten: { "b1:t0:p0": { st: "bestaetigt", v: "a", aktuelleVersion: "b" }, "b1:t4:p0": { st: "bestaetigt", v: "a", aktuelleVersion: "b" } } },

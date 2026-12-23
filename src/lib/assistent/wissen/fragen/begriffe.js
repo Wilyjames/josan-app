@@ -126,6 +126,7 @@ export const BEGRIFFE = Object.freeze({
   fahrgemeinschaft: "fahrgemeinschaft covoiturage carpool",
   fahrt: "=fahrt =fahrten fahrgemeinschaft trajet covoiturage =trip =trips carpool =ride =rides =sefer yolculuk przejazd dojazd =curs =cursa =calatori transport =journey =deplasare deplasarea =seferler =reise",
   genehmigt: "genehmigt bewilligt accepte approuve approved onayland zatwierdz aprobat",
+  mindest: "mindestbestand mindestmenge unter_mindest nachbestell nachkauf =nachschub stock_minimum stock_minimal seuil_minimum minimum_stock below_minimum reorder asgari_stok asgari_stog minimum_stok stanu_minimaln stan_minimaln minimalnego_stanu stoc_minim stocul_minim sub_minim =knapp_im_lager",
   krank: "=krank krankmeld krankschreib krankgeschrieb krankenschein =malade arret_maladie =sick =ill =hasta =hastayim hastalik =chory =chora chorob zwolnienie_lek =bolnav =bolnava",
   mitmir: "mit_mir avec_moi with_me =benimle ze_mna cu_mine =mit_wem in_welchem_auto in_welchem_fahrzeug",
   zupruefen: "zu_prufen prufen a_verifier a_revoir a_controler to_check to_review be_checked needs_checking kontrol_edil incelen do_sprawdzenia sprawdzic de_verificat trebuie_verific verificat",
@@ -239,6 +240,7 @@ export const MUSTER = Object.freeze({
   "lohn-f8": ["ueberstunden !meine", "wieviel ueberstunden", "ueberstunden baustelle"],
   "lohn-f9": ["unterschied buero", "unterschied buero lohn", "unterschied buero baustelle", "unterschied buero lohn baustelle"],
   // Material
+  "mat-f7": ["mindest !wiemache !bett", "material mindest !wiemache", "wenig material !schicht !fehlt !baustelle"],
   "mat-f1": ["hinaus heute", "hinaus material", "hinaus material heute"],
   "mat-f2": ["ueberfaellig zurueck", "ueberfaellig zurueck material", "zurueck material nicht", "zurueck material wer"],
   "mat-f3": ["fehlt material", "fehlt material schicht", "material komplett !nicht"],

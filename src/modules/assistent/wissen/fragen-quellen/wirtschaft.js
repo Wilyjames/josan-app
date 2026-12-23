@@ -23,7 +23,7 @@ export const QUELLEN = {
   async wirtschaftBilanz(ctx) {
     const { rechtOderStandard } = await import("../../../../lib/rechteSpeicher.js");
     const { bilanzRepository, BILANZ_PROFILE } = await import("../../../smart/bilanzRepository.js");
-    if (!rechtOderStandard("sonder.josan_bilanz", String((ctx && ctx.drole) || ""), BILANZ_PROFILE)) return { keinRecht: true };
+    if (!rechtOderStandard("sonder.josan_bilanz", String((ctx && ctx.drole) || ""), BILANZ_PROFILE)) return { keinRecht: true, wer: (await import("../../../../lib/roles.js")).ALLE_PROFILE.filter((p) => rechtOderStandard("sonder.josan_bilanz", p, BILANZ_PROFILE)) };
     const wochen = await bilanzRepository.wochen();
     return Array.isArray(wochen) ? { wochen } : null;
   },

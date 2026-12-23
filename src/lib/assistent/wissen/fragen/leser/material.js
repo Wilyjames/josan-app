@@ -1,6 +1,7 @@
-// JOSAN · Fragen des Katalogs : MATERIAL (mat-f1 … mat-f6). Les calculs sont ceux du module (materialVerlauf, materialEngpass, artikelStand, traegerAnteile, materialRueckgabeQuelle, offeneMeldungen).
+// JOSAN · Fragen des Katalogs : MATERIAL (mat-f1 … mat-f7). Les calculs sont ceux du module (materialVerlauf, materialEngpass, artikelStand, traegerAnteile, materialRueckgabeQuelle, offeneMeldungen).
 import { materialVerlauf, materialEngpass, artikelStand, traegerAnteile, keinMaterialAusgang } from "../../../../../modules/material/logic.js";
 import { mengeMitEinheit } from "../../../../../modules/material/lagerBedarf.js";
+import { materialBefund } from "../../../../../modules/zwillingRegler/verhalten/materialZwilling.js";
 import { offeneMeldungen } from "../../../../../modules/material/nichterhalten.js";
 import { materialRueckgabeQuelle } from "../../../../vorschau/material.js";
 import { gleicherName } from "../../../../format.js";
@@ -27,6 +28,15 @@ const einheitVon = (x, e) => txt((inventar(x).find((a) => (txt(e.artikelId) ? a.
 const nr = (l) => l.sort((a, b) => a.dateIso.localeCompare(b.dateIso));
 
 export const MATERIAL = {
+  "mat-f7": {   // le compte de l'écran Material : la même fonction (materialZwilling.js#materialBefund), « jetzt » seulement
+    titel: "Mindestbestand", quelle: "Lager (Bestand und Mindestbestand)", ansicht: "material", braucht: ["material"],
+    leser(x) {
+      const B = x.q.material.bewegungen, inv = inventar(x).filter((a) => istArtikel(x, artName(a))).map((a) => ({ ...a, name: artName(a), verfuegbar: artikelStand(a, B).imLager })), mit = inv.filter((a) => a.mindest != null && a.mindest !== "").length;
+      if (!mit) return satz("Im Lager ist für keinen Artikel ein Mindestbestand eingetragen. Ob etwas knapp ist, lässt sich so nicht sagen.", [], { ziel: MAT });
+      const l = materialBefund({ inventar: inv, bewegungen: B, heute: x.heute }).zeilen.filter((z) => z.tag === "jetzt"), wo = `Heute im ganzen Lager: ${l.length ? zahlWort(l.length, "Artikel liegt", "Artikel liegen") : "Kein Artikel liegt"} unter dem Mindestbestand`;
+      return satz(`${wo}.`, l.map((z) => ({ text: `${z.wer}: ${z.was}, ${z.grund}`, ziel: MAT })), { ziel: MAT, grenze: `Geprüft: ${zahlWort(mit, "Artikel", "Artikel")} mit eingetragenem Mindestbestand.` });
+    },
+  },
   "mat-f1": {
     titel: "Material-Ausgang", quelle: "Wochenplan (Material je Schicht) und Lager (Ausgaben)", braucht: ["plan", "material"],
     leser(x) {
