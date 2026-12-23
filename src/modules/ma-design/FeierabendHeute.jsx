@@ -9,7 +9,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../i18n.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
-import { eigeneStatusLesen, vorOrtBestaetigen } from "../antraege/checkinStatus.js";
+import { eigeneStatusLesen, statusMelden, vorOrtBestaetigen } from "../antraege/checkinStatus.js";
 import { tagesStand, anwesenZeile } from "../maHeute/tagesStand.js";
 import { praesenz as praesenzEcht, statusUhr } from "../maDesign2/plan/planGesten.js";
 
@@ -24,7 +24,7 @@ export default function FeierabendHeute({ me, schicht, phase, nurLesen = false, 
   if (stand && stand.st === "feierabend") return phase === "nach" ? <span className="mx-btn here" data-anker="heute.feierabend.ok" role="status">✓ {tt("Feierabend")} {statusUhr(stand.ts)}</span> : null;
   const week = (wochen || []).find((w) => w && w.tag === schicht.weekTag) || null;
   if (nurLesen || !stand || stand.st !== "vorort" || typeof mutiereAnwesen !== "function" || !week) return null;
-  const tun = async () => { setLaeuft(true); try { if (vomTeam) await bestaetigen({ ref: schicht.ref, am: stand.ts, startIso: schicht.startIso || null, baustelle: schicht.baustelle || null }); await praesenz({ e: schicht, s: "feierabend", week, me, name: me.name || "", mutiereAnwesen, toast: toast || (() => {}), anw: anw || stand }); } finally { setLaeuft(false); } };
+  const tun = async () => { const getippt = new Date().toISOString(); setLaeuft(true); try { if (vomTeam) { const b = await bestaetigen({ ref: schicht.ref, am: stand.ts }); if (!b || !b.ok) { if (toast) toast(tt((b && b.fehler) || "Status nicht gespeichert"), "warn"); return; } } await praesenz({ e: schicht, s: "feierabend", week, me, name: me.name || "", mutiereAnwesen, toast: toast || (() => {}), anw: anw || stand, statusMelden: (x) => statusMelden({ ...x, getippt }) }); } finally { setLaeuft(false); } };
   return <>
     {vomTeam ? <p style={{ flex: "1 1 100%", margin: 0 }} data-anker="heute.feierabend.team">{tt("Dein Team hat dich um")} {statusUhr(stand.ts)} {tt("vor Ort gemeldet. Mit „Feierabend“ bestätigst du das.")}</p> : null}
     <button type="button" className="mx-btn gold" style={{ flex: "1 1 100%", marginBottom: "var(--sp-2)" }} data-anker="heute.feierabend" disabled={laeuft} onClick={tun}>{tt("Feierabend")}</button></>;

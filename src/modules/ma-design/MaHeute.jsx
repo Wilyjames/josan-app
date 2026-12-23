@@ -32,7 +32,7 @@ import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { zeitB
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
 import { puenktlichkeitInfo, checkinTagFehler } from "../antraege/logic.js";
-import { checkinAusfuehren } from "../maHeute/checkin.js"; import { tagesStand, anwesenZeile, anwesenMerken } from "../maHeute/tagesStand.js"; import FeierabendHeute from "./FeierabendHeute.jsx"; import { vorOrtZuFrueh } from "../maHeute/vorOrtAb.js"; import { PlanFehlt } from "./PlanFehlt.jsx"; import { useLetzterPlan } from "./letzterPlan.js"; import { useFreiUngewiss } from "./nichtGeladenStand.js";   // MA-1 23.12
+import { checkinAusfuehren } from "../maHeute/checkin.js"; import { tagesStand, anwesenZeile, anwesenMerken } from "../maHeute/tagesStand.js"; import FeierabendHeute from "./FeierabendHeute.jsx"; import { vorOrtZuFrueh } from "../maHeute/vorOrtAb.js"; import { AntwortenFehlen, PlanFehlt } from "./PlanFehlt.jsx"; import { antwortenUngelesen } from "../../lib/antwortenUngelesen.js"; import { useLetzterPlan } from "./letzterPlan.js"; import { useFreiUngewiss } from "./nichtGeladenStand.js";   // MA-1 23.12
 import { anschlaegeRepository, ANSCHLAEGE_QK, LESUNGEN_QK } from "../anschlaege/repository.js";
 import { aushaengeZuBestaetigen, alleAnschlaege } from "../anschlaege/logic.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
@@ -453,7 +453,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const quellen = { basis, me: q && q.me, name, sd: daten ? daten.stammdaten || null : null, zusatzFuer, verf: q && q.verf, psaq: q && q.psaq, anwesen: q && q.anwesen, heute, mappe: q && q.mappe, istSakra: q && q.istSakra,
     jetzt: zeit, onTab: q && q.onTab, onSchicht: q && q.onSchicht, onProfil: q && q.onProfil, onAushaenge, onTeamGruppe: (q && q.onTeamGruppe) || null, basisGelesen, nurLesen: !!(q && q.nurLesen) };
   const A = useHeuteAufgaben(quellen);
-  const { liste: alle, erledigt, gelesen } = V.aufgaben || A;
+  const { liste: roh, erledigt, gelesen } = V.aufgaben || A, alle = Array.isArray(roh) && !V.aufgaben && antwortenUngelesen() ? roh.filter((z) => !(z && (z.id === "bestaetigen" || z.id === "weitere"))) : roh;
   // Jour libre (heute-frei.png, « Für dich » : 3 lignes) : ce qui a déjà SA carte sur l'écran n'est pas répété dans la
   // liste — les documents à signer (Zur Unterschrift) et les Aushänge à confirmer (Aushänge zu bestätigen). Un jour de
   // Schicht, la palette les garde dans « Dringend » (heute-vor.png) : ils pressent avant le début.
@@ -492,7 +492,7 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
       onUnterschrift={zuZeigen} onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} fgText={fgText} anr={ms && ms.einsatz ? ms.einsatz.anr : ""} />
     : ungewiss && !V.heute ? <PlanFehlt meId={meId} jetzt={zeit} /> : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}
       fristHeute={fristHeuteZahl({ aufgaben: liste, fuerDich: null, gelesen, jetzt: zeit })} />;
-  const held = v2TerrainHeld(stand ? <>{heldKern}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen, antraege: antraegeH, bestaetigung: MA_BESTAETIGUNG });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même
+  const antwortFehlt = !!s0 && !V.heute && antwortenUngelesen(), held = antwortFehlt ? <>{heldKern}<AntwortenFehlen />{stand}</> : v2TerrainHeld(stand ? <>{heldKern}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen, antraege: antraegeH, bestaetigung: MA_BESTAETIGUNG });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même
   const aushaenge = aushaengeListe ? <AushaengeKarte offen={aushaengeListe} onLesen={onAushaenge} /> : null;
   // Für dich / Vor deiner Schicht ne compte qu'une fois TOUT lu : les sources de la liste (gelesen) et la liste des
   // Aushänge, qui retire la ligne « Unterweisung » (null tant qu'elle n'est pas lue).

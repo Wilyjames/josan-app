@@ -17,7 +17,7 @@ import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { mq2StilEinsetzen } from "../stil.js";
-import { PlanFehlt } from "../../ma-design/PlanFehlt.jsx"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planZeitraumUngelesen } from "../../../lib/planUngelesen.js"; import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
+import { AntwortenFehlen, PlanFehlt } from "../../ma-design/PlanFehlt.jsx"; import { antwortenUngelesen } from "../../../lib/antwortenUngelesen.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planZeitraumUngelesen } from "../../../lib/planUngelesen.js"; import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
 import { fmtH } from "../../../lib/format.js";   // n°38 : gleicherName passe par stundenNachFiche.js
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
 import { monatsBereich, wochenRaster, wocheFuer } from "./monate.js"; import { ablehnGrund, gemeldeteZeit, hatBegonnen, istAbgelehnt, istStand, meldungNetto } from "./gemeldet.js";
@@ -150,6 +150,7 @@ function WeekChart({ ws, sollMin }) {
   </>);
 }
 
+const KEIN_MONAT = Object.freeze({});
 export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null, nurLesen = false, onMeldung = null, lesungAnfang = null }) {   // lesungAnfang : bancs (rendu SSR sans effet) — { antraege: true } = lecture tombée
   mq2StilEinsetzen();
   const breit = useBreit();
@@ -193,7 +194,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const monate = useMemo(() => monatsBereich(mkNow, [...teil.geleistet, ...teil.geplant].map((e) => monthKey(e.date))), [teil, mkNow]);   // 2c (Proprietaire 09.11) : précédent ET suivant, toujours (stunden/monate.js)
   const [mon, setMon] = useState(mkNow);
   const datenMonate = useMemo(() => [...new Set([mkNow, ...teil.imZeitraum.map((e) => monthKey(e.date))])], [teil, mkNow]);
-  const zu = useGeschlosseneMonate(datenMonate);   // une requête par mois : seulement ceux qui ont des heures (comme avant), pas toute la suite
+  const abschlussFehlt = !!useLeseFehler("state:monatsabschluss"), zuRoh = useGeschlosseneMonate(datenMonate, abschlussFehlt), zu = abschlussFehlt ? KEIN_MONAT : zuRoh;   // MA-RECETTE D23 : clôture pas lue → jamais « abgeschlossen » ; une requête par mois : seulement ceux qui ont des heures (comme avant), pas toute la suite
   const mi = monate.indexOf(mon);
 
   const boden = maTagesBoden(rows.filter((r) => !r.geplant && r.src !== "konstat"), { name, sd, offeneTage: rows.filter((r) => r.geplant).map((r) => r.e.date) }); const done = rows.filter((r) => !r.geplant && monthKey(r.e.date) === mon).map((r) => ({ ...r, boden: boden.get(r.id) || 0 }));   // rmh0 : le MÊME juge que la paie
@@ -242,7 +243,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const sk = stundenkontoSoll(sd, ma, teil.konto, ziel);
   const gs = stundenkontoGutschrift(sd, ma, teil.konto, abwesenheitsTage({ ma, antraege: antraegeU, feiertage: feiertageZeitraum(sd, isoDay(zr.von), isoDay(zr.kontoBis)) }), zr.kontoBis, ziel);
   const saldo = kontoNet + gs.minuten - sk.sollMin;
-  usePlanUngelesen(); const planFehlt = planZeitraumUngelesen(data && data.weeks, zr.von, zr.bis), monFehlt = planZeitraumUngelesen(data && data.weeks, new Date(+mon.slice(0, 4), +mon.slice(5, 7) - 1, 1), new Date(+mon.slice(0, 4), +mon.slice(5, 7), 0));   // MA-3 (23.12) : semaine pas lue → pas de somme, pas « alles erfasst »
+  usePlanUngelesen(); const antwortFehlt = antwortenUngelesen(), planFehlt = antwortFehlt || planZeitraumUngelesen(data && data.weeks, zr.von, zr.bis), monFehlt = antwortFehlt || planZeitraumUngelesen(data && data.weeks, new Date(+mon.slice(0, 4), +mon.slice(5, 7) - 1, 1), new Date(+mon.slice(0, 4), +mon.slice(5, 7), 0));   // MA-3 (23.12) : semaine pas lue → pas de somme, pas « alles erfasst »
   const nichtGelesen = !!(uFehlt.antraege || uFehlt.buero || planFehlt); const NG = tt("Nicht gelesen"); const saldoTx = nichtGelesen ? NG : `${saldo >= 0 ? "+" : "−"}${fmtH(Math.abs(saldo))} h`;   // Z1 audit-fix 13.12 : Anträge/Büro non lus → ni Rest, ni Genommen, ni Gutschrift, ni Saldo inventés
   const vertrag = sk.fehlt ? `${ziel} h/Woche` : `${String(sk.von).replace(".", ",")}${sk.bis !== sk.von ? "–" + String(sk.bis).replace(".", ",") : ""} h/Woche`;
   const sollWoche = (sk.fehlt ? ziel : (+sk.von || ziel)) * 60;
@@ -281,7 +282,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
 
   // Blöcke der Seite ; am Bureau in zwei Spalten wie dk-stunden.png (links Held + Verlauf,
   // rechts Kacheln + Balken + Urlaub), am Telefon in der Reihenfolge der Konvertierung.
-  const planKarte = planFehlt || monFehlt ? <PlanFehlt meId={(ma && ma.id) || ""} /> : null;
+  const planKarte = antwortFehlt ? <AntwortenFehlen /> : planFehlt || monFehlt ? <PlanFehlt meId={(ma && ma.id) || ""} /> : null;
   const held = (<>
         <section className="mx-hero mx-sh2">
           <div className="mx-mnav">
