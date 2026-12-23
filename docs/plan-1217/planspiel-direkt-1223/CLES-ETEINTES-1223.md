@@ -102,7 +102,7 @@ Démarrage, `c4/app-start-tete-1223`, `c4/app-srv-schnell2-lage-1223` et `c4/fix
 
 | Clé | Ce que le Chef verrait | Oui déjà donné ? |
 |---|---|---|
-| `perf:start_lesen_1223`, `perf:start_motoren_1223` | L'app s'ouvre plus vite. Rien d'autre ne change. | la fiche dit oui |
+| `perf:start_lesen_1223`, `perf:start_motoren_1223` | L'app s'ouvre plus vite. Rien d'autre ne change. | oui, mais `perf:start_lesen_1223` SEULEMENT avec 4bf461eb08b (appareil partagé : réponses de la personne d'avant pendant 15 s) |
 | `perf:app_start_spaeter_1223` | L'écran d'abord, les chiffres du menu juste après. | oui, après un essai sur un vrai téléphone |
 | `josan:oeffnung_buendel_1223` | L'ouverture part en une demande au lieu d'environ 60. Après les deux clés du Zwilling ci-dessous. Migration 20261223632000. | la fiche dit oui |
 | `fix:sitzung_haengt_1223` | L'écran « Die Sitzung ließ sich noch nicht laden » ne reste plus bloqué. | la fiche dit oui, après un essai en staging |
