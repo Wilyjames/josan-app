@@ -89,7 +89,7 @@ const lies3 = (T) => T.js(() => {
     per: g ? g.per.map(q => q.stand) : null, stufe: g ? g.ist.length : 0, uebern: !!g, zeile: (t.match(/(\d+) von (\d+) Abhängigkeiten (?:ist|sind) geregelt, (\d+) (?:ist|sind) offen/) || []).slice(1).map(Number),
     einVorgang: /Es bleibt ein Vorgang: Alles hier gehört zu diesem einen Ereignis/.test(t), nichts: /Noch ist nichts übernommen: Alles hier ist gerechnet/.test(t), uebT: /ist übernommen: /.test(t), andere: /Übernommen ist Weg [A-F], nicht dieser Weg: Alles hier ist nur gerechnet/.test(t), vergleich: !!document.querySelector('#tafelR [data-vergleich]'), chipUeb: [...document.querySelectorAll('#tafelR .chips button')].filter(b => /übernommen/.test(b.textContent)).length, titel: !!fall.ti && t.includes(fall.ti), fo: fo.length, foEin: new Set(fo.map(q => q[0] + '|' + q[1])).size === fo.length,
     kette: /bekommen keinen Leistungsnachweis/.test(t) && /fehlen auf der Rechnung/.test(t), bahn: (document.querySelector('#tafelR [data-bahn]') || { innerText: '' }).innerText,
-    geldArt: gd ? gd.dataset.geld : '', geldEuro: /\d[\d.]*(,\d\d)?\s?€/.test(gt), geldNurGf: /Den Betrag sieht nur die Geschäftsführung/.test(gt), geldStimmt: e && e.minMit ? gt.includes(KOSTEN.zahlE(e.eur)) : null, geldStd: o ? gt.includes(stdM(o.x.ger) + ' mehr als ohne Handeln') : /Rechnung: /.test(gt) && gt.includes(stdM(st)), euroInTafel: /\d\s?€/.test(t), s: { ger: o ? stdM(o.x.ger) : stdM(st) } };
+    geldArt: gd ? gd.dataset.geld : '', geldEuro: /\d[\d.]*(,\d\d)?\s?€/.test(gt), geldNurGf: /Den Betrag (sieht|sehen) nur [^.]*Geschäftsführung/.test(gt), geldStimmt: e && e.minMit ? gt.includes(KOSTEN.zahlE(e.eur)) : null, geldStd: o ? gt.includes(stdM(o.x.ger) + ' mehr als ohne Handeln') : /Rechnung: /.test(gt) && gt.includes(stdM(st)), euroInTafel: /\d\s?€/.test(t), s: { ger: o ? stdM(o.x.ger) : stdM(st) } };
 });
 
 /* ---------- Motor 1 · vom Ziel her ---------- */
@@ -153,7 +153,7 @@ await probe('test-09', process.argv[2], async (T) => {
     T.pruefe('M4 · Die Grenze der Suche ist gesagt', B.t.includes(B.kn + ' Kombinationen geprüft') && (B.voll ? /Kombinationen geprüft, alle/ : /Die Suche wurde begrenzt/).test(B.t), B.kn + ' Kombinationen, ' + (B.voll ? 'alle' : 'begrenzt'));
     await zu(T, 'Baustelle für Baustelle entschieden'); await T.bild('m4-bester-plan');
     // --- je Weg eines Falls: was er der ganzen Woche nimmt
-    await rechne(T, 'fallId:abgesagt-offenbach'); await T.tu('modus:2'); await rechne(T, 'sim:0'); const G = await lies40(T);
+    await rechne(T, 'fallId:~abgesagt'); await T.tu('modus:2'); await rechne(T, 'sim:0'); const G = await lies40(T);
     T.pruefe('M4 · Jeder Weg eines Falls sagt, was er der ganzen Woche nimmt und welche Baustelle dadurch offen bliebe', !!G && G.n >= 2 && G.karten.every(k => k.ok), G ? G.karten.filter(k => k.nimmt).length + ' von ' + G.n + ' Wegen nehmen der Woche etwas' : 'nicht gelesen');
     await zu(T, 'Passt zum besten Plan der Woche'); await T.bild('m4-wege-und-woche');
   });
@@ -192,7 +192,7 @@ await probe('test-09', process.argv[2], async (T) => {
 
   // ===================== Motor 3 · Was folgt? =====================
   await teil('M3', async () => {
-    await T.tu('profil:gf'); await rechne(T, 'fallId:abgesagt-offenbach'); await T.tu('mfolgen'); await rechne(T, 'fv:-1'); const O = await lies3(T);
+    await T.tu('profil:gf'); await rechne(T, 'fallId:~abgesagt'); await T.tu('mfolgen'); await rechne(T, 'fv:-1'); const O = await lies3(T);
     T.pruefe('M3 · Ohne Handeln bleibt jede Abhängigkeit offen (Posten, Fahrt, Leistungsnachweis, Rechnung)', !!O && O.fv === -1 && O.nIst === 4 && O.gleich && Object.values(O.ist).every(z => z === 'offen'), O ? O.nIst + ' Abhängigkeiten, alle offen' : 'nicht gelesen');
     T.pruefe('M3 · Es bleibt ein einziger Vorgang: ein Ereignis, eine Kette ohne doppelten Eintrag', O.einVorgang && O.titel && O.fo > 0 && O.foEin, O.fo + ' Glieder der Kette');
     T.pruefe('M3 · Ohne Handeln reicht die Kette bis zum Leistungsnachweis und zur Rechnung, mit dem Betrag aus dem Vertrag', O.kette && O.geldArt === 'ohne' && O.geldStd && O.geldEuro, O.s.ger + ' fehlen auf der Rechnung');
@@ -200,14 +200,14 @@ await probe('test-09', process.argv[2], async (T) => {
     await rechne(T, 'fv:0'); const W1 = await lies3(T);
     T.pruefe('M3 · Mit einem gewählten Weg ist nichts „geregelt“, was erst noch geschehen muss: Posten, Fahrt, Fahrzeug, Material sind nur „gerechnet“', W1.fv === 0 && W1.gleich && W1.nichts && W1.ist.Posten === 'gerechnet' && W1.ist.Fahrt === (W1.fahrten ? 'gerechnet' : 'geregelt') && !['Posten', 'Leistungsnachweis', 'Rechnung'].some(n => W1.ist[n] === 'geregelt'), Object.values(W1.ist).filter(z => z === 'gerechnet').length + ' gerechnet, ' + Object.values(W1.ist).filter(z => z === 'offen').length + ' offen');
     T.pruefe('M3 · Mit einem gewählten Weg bleiben offen: Leistungsnachweis, Rechnung und ein nötiges Bett, das niemand vergeben hat', W1.ist.Leistungsnachweis === 'offen' && W1.ist.Rechnung === 'offen' && W1.ist.Unterkunft === (W1.naechte ? 'offen' : 'geregelt') && W1.zeile.length === 3 && W1.zeile[2] === Object.values(W1.ist).filter(z => z === 'offen').length, W1.zeile.join(' / ') + ' (geregelt / alle / offen) · Nächte ohne Bett: ' + W1.naechte);
-    T.pruefe('M3 · Was der Weg auf der Rechnung hält: die Stunden gegen „Ohne Handeln“ und der Betrag aus dem Vertrag (Geschäftsführung)', W1.geldArt === 'weg' && W1.geldStd && W1.geldStimmt === true && /Gemessen am Plan/.test(W1.bahn), W1.s.ger + ' mehr als ohne Handeln');
+    T.pruefe('M3 · Was der Weg auf der Rechnung hält: die Stunden gegen „Ohne Handeln“ und der Betrag aus dem Vertrag (Geschäftsführung)', W1.geldArt === 'weg' && W1.geldStd && W1.geldStimmt === true && /Gemessen an „Ohne Handeln“/.test(W1.bahn), W1.s.ger + ' mehr als ohne Handeln');
     await zu(T, 'Was dieser Weg wirklich regelt'); await T.bild('m3-weg-gerechnet');
     // --- die Einsatzleitung sieht dieselbe Kette, aber keinen Betrag
     await T.tu('profil:el'); await T.rechnet(LANG); await T.tu('mfolgen'); await rechne(T, 'fv:0'); const EL = await lies3(T);
     T.pruefe('M3 · Einsatzleitung: dieselbe Kette bis zur Rechnung, aber kein Betrag (den sieht nur die Geschäftsführung)', EL.profil === 'el' && EL.fv === 0 && EL.geldArt === 'weg' && EL.geldStd && EL.geldNurGf && !EL.geldEuro && !EL.euroInTafel, EL.s.ger + ' mehr als ohne Handeln, ohne Betrag');
     await zu(T, 'Durch die sieben Bahnhöfe'); await T.bild('m3-einsatzleitung-ohne-betrag');
     // --- übernehmen, zusagen, ausführen: Stufe für Stufe schließt sich nur, was wirklich erledigt ist
-    await T.tu('profil:gf'); await rechne(T, 'fallId:abgesagt-offenbach'); await T.tu('modus:2'); await T.tu('sim:0'); await rechne(T, 'opt:0');
+    await T.tu('profil:gf'); await rechne(T, 'fallId:~abgesagt'); await T.tu('modus:2'); await T.tu('sim:0'); await rechne(T, 'opt:0');
     await T.tu('nehmen', 700); const fen = await T.js(() => /Das passiert nach deinem Ja/.test((document.getElementById('fenster') || { innerText: '' }).innerText)); await T.tu('ja', 700); await T.rechnet(LANG);
     const gi = await T.js(() => AN.genommen.findIndex(g => g.fall === 'abgesagt-offenbach' && !g.verfallen));
     await rechne(T, 'mfolgen'); const U0 = await lies3(T);
@@ -301,7 +301,7 @@ await probe('test-09', process.argv[2], async (T) => {
       T.pruefe('M1 · Unmöglich heißt: Kein Schritt wird angeboten, und „Übernehmen“ ist gesperrt', V2.schritte === 0 && V2.ki === 0 && V2.gesperrt);
       await zu(T, 'Gegenüber dem Ausgangsplan'); await T.bild('m1-unmoeglich-kleinste-lockerung');
       // --- Gegenprobe für Motor 4: Unter dieser Annahme darf kein Weg so aussehen, als nähme er der Woche eine Schicht, die schon vorbei ist
-      await rechne(T, 'fallId:abgesagt-offenbach'); await T.tu('modus:2'); await rechne(T, 'sim:0'); const G2 = await lies40(T);
+      await rechne(T, 'fallId:~abgesagt'); await T.tu('modus:2'); await rechne(T, 'sim:0'); const G2 = await lies40(T);
       T.pruefe('M4 · Gegenprobe unter der Annahme „Fahrzeuge fallen aus“: Jede Karte stimmt mit der neu gerechneten Woche, und kein Weg nimmt ihr etwas, das er nicht berührt', !!G2 && G2.an === wagen.n && G2.n >= 1 && G2.karten.every(k => k.ok) && G2.karten.every(k => !k.nimmt && k.bau === 0), G2 ? G2.karten.filter(k => k.nimmt).length + ' von ' + G2.n + ' Wegen nehmen der Woche etwas' : 'nicht gelesen');
       await zu(T, 'Passt zum besten Plan der Woche'); await T.bild('m4-gegenprobe-fahrzeuge');
     }
