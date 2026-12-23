@@ -379,7 +379,7 @@ export default function Lage({
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
   dossiers = null, onDossiers = null, heute = null, erledigen = null,
   radarLaden = radarLageLesen, relaisLaden = relaisLageLesen, warnungen = null,
-  vorausblick = null,   // Z1 étape 6 (13.12) : les sources de l'hôte pour le Vorausblick (clé zwilling:ablauf_kontrolle_1213 ; absent : rien)
+  ohneTag = false, vorausblick = null,   // Z1 étape 6 (13.12) : les sources de l'hôte pour le Vorausblick (clé zwilling:ablauf_kontrolle_1213 ; absent : rien)
 }) {
   const radar = useRadarLage(drole, { laden: radarLaden });
   const relais = useRelaisLage({ laden: relaisLaden });
@@ -428,7 +428,7 @@ export default function Lage({
           ) : <p className="sx-satz">{tt("Hier siehst du, was heute ist und was jetzt zu tun ist.")}</p>}
         </div>
         <p className="sx-stand" data-anker="start.stand"><span className="sx-live" aria-hidden="true" />{tt("Aktualisiert")} {startStand(zeit)}</p>
-      </header></>}{l.profilWelt ? <ProfilTag drole={drole} lage={l} plan={vorausblick} radar={radar} jetzt={zeit} onGehZu={onGehZu} /> : null}
+      </header></>}{l.profilWelt && !ohneTag ? <ProfilTag drole={drole} lage={l} plan={vorausblick} radar={radar} jetzt={zeit} onGehZu={onGehZu} /> : null}
       {heuteBueroDazu(drole, (drole === "chefin" || drole === "master") && leitstandAn() ? <Leitstand faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf drole={drole} onGehZu={onGehZu} /> : stundenKetteAn() && (drole === "chefin" || drole === "master") ? <StundenKette faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf onGehZu={onGehZu} /> : null)}{/* Z1 étape 3 (13.12) : clé zwilling:stundenkette_1213 — la chaîne de l'heure en tête du Leitstand (AUS : rien) ; zwilling:leitstand_voll_1213 AN : le Leitstand complet à sa place */}
       {/* 06.11.2026, hotfix Proprietaire : pas de rappel des notifications sur l'accueil de la Dispo (ni invitation, ni QR « aufs Handy ») */}
       {null}

@@ -18,7 +18,8 @@ import { V2_MA_OPTIONEN, maOptionenAn } from "../schalter.js";
 import { maOptionen, maOptionenDazu, MaOptionenKarte, ANTRAG_TAB, MAO_CSS } from "../MaOptionen.jsx";
 import { V2_ECRAN_TERRAIN } from "../../terrain/schalter.js";
 import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";
-import { vorParcours, PARCOURS_KOMPLEMENTE } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js"; import { ohneReiterEmoji, reiterKomplementListe, HAND_APP } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
+import { PARCOURS_KOMPLEMENTE } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js"; import { ohneReiterEmoji, reiterKomplementListe, HAND_APP } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
+import { LAGE_APP, LAGE_APP_LOT2 } from "../../../../../__tests__/smart-lage-1223/_komplemente.js";
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -166,7 +167,10 @@ describe("concept 10.5 · ④ gardes", () => {
     // complétée par 432967d09ab : `wocheFertig` en plus). Un seul mot hors de ces listes → l'écart reste, ou l'aide lève : NON PROUVÉ.
     const HAND_ERST = HAND_APP.auf.replace("wocheFertig:props.wocheFertig,", "");
     const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = git("show", `${rev}:${A}`).replace(HAND_ERST, () => HAND_APP.auf);
-      return ohneReiterEmoji(t.includes(PARCOURS_KOMPLEMENTE[A][0][0]) ? vorParcours(A, t) : t, A); };
+      // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : un commit d'avant n'a pas ses paires ; 440648f453c en a la première écriture. Exactes, elles aussi.
+      const p = PARCOURS_KOMPLEMENTE[A], lage = t.includes(LAGE_APP[0][0]) ? LAGE_APP : t.includes(LAGE_APP_LOT2[0][0]) ? LAGE_APP_LOT2 : [];
+      const ohne = [...(t.includes(p[0][0]) ? p.filter((x) => !LAGE_APP.some((y) => y[0] === x[0])) : []), ...lage].reduce((q, [neu, alt]) => { const x = q.split(neu); if (x.length !== 2) throw new Error("NON PROUVÉ"); return x.join(alt); }, t);
+      return ohneReiterEmoji(ohne, A); };
     // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.
     const MA_OFFEN = [[" offen={{ liste, gelesen }} /> : null;", " /> : null;"],
       [" ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN", ""]];
