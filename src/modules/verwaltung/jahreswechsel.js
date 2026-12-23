@@ -24,6 +24,8 @@
 //  Fichier NEUF : `logic.js` et `repository.js` sont cités par numéro de ligne.
 // ============================================================
 
+import { urlaubAnspruchStandardFest } from "./urlaubSaisieFest.js"; import { volleMonate } from "./urlaubAnteilig.js"; import { ohneMonatZuFest } from "./urlaubMonatZu.js"; import { urlaubGenommenEffektiv, urlaubRest } from "./logic.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // C2 23.12 : das Recht JEDES Jahres, wenn die Person bekannt ist
+
 export const UEBERTRAG_HINWEIS_AB = 2027;
 const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -31,11 +33,11 @@ const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/;
  *  `urlaubRest` de logic.js (passé en paramètre : pas d'import circulaire).
  *  Rend `{ konto, uebernommen, vonJahr, gewechselt }`. Sans poche et sans
  *  changement d'année, `konto` est l'objet reçu, inchangé. */
-export function jahresUebergangRechnen(konto, jahr, { standard = null, belegtDurch = null } = {}, restAm) {
+export function jahresUebergangRechnen(konto, jahr, { standard = null, belegtDurch = null, ma = null } = {}, restAm) {
   const k = konto || {};
   const ziel = +jahr || +k.jahr || new Date().getFullYear();
   const vonJahr = +k.jahr || null;
-  if (vonJahr && ziel > vonJahr) return vorwaerts(k, vonJahr, ziel, standard, belegtDurch, restAm);
+  if (vonJahr && ziel > vonJahr) return vorwaerts(k, vonJahr, ziel, standard, belegtDurch, restAm, ma);
   const poche = { ...(k.genommenJahre || {}) };
   const uebernommen = +poche[String(ziel)] || 0;
   const hist = { ...(k.uebertragJahre || {}) };
@@ -52,6 +54,8 @@ export function jahresUebergangRechnen(konto, jahr, { standard = null, belegtDur
   // siens et, si le passage l'avait rangé, son report d'origine (de son année).
   poche[String(vonJahr)] = (+poche[String(vonJahr)] || 0) + (+k.genommen || 0);
   const neu = { ...k, jahr: ziel, genommen: uebernommen, genommenJahre: poche };
+  const altesRecht = (k.anspruchJahre || {})[String(ziel)];   // das getippte Recht des unvollständigen Jahres kommt mit zurück
+  if (altesRecht != null) { neu.anspruch = altesRecht; neu.anspruchJahre = { ...k.anspruchJahre }; delete neu.anspruchJahre[String(ziel)]; }
   if (uebertragFrueher != null) {
     delete hist[String(ziel)];
     neu.uebertrag = +uebertragFrueher || 0;
@@ -63,24 +67,29 @@ export function jahresUebergangRechnen(konto, jahr, { standard = null, belegtDur
 
 /** Le passage EN AVANT, une année après l'autre : un compte resté deux ans en
  *  arrière passe par l'année intermédiaire, avec son propre report. */
-function vorwaerts(k, vonJahr, ziel, standard, belegtDurch, restAm) {
+function vorwaerts(k, vonJahr, ziel, standard, belegtDurch, restAm, ma) {
   const poche = { ...(k.genommenJahre || {}) };
   const hist = { ...(k.uebertragJahre || {}) };
   let cur = { ...k };
   let restVorjahr = 0;
+  const rechte = { ...(k.anspruchJahre || {}) }, verdraengt = { ...(k.verdraengtJahre || {}) };
   let uebernommen = 0;
   for (let y = vonJahr; y < ziel; y++) {
     // le reste de l'année y au 31.12 : un report d'une année antérieure y est
     // déjà jugé sur SON année (AD-2) et sa part consommée (R5).
-    restVorjahr = restAm({ ...cur, jahr: y }, new Date(`${y}-12-31T12:00:00`), standard, y === vonJahr ? belegtDurch : null);
+    restVorjahr = restAm({ ...cur, jahr: y }, new Date(`${y}-12-31T12:00:00`), rechtImJahr(ma, y, standard), y === vonJahr ? belegtDurch : null);
+    if (leer(cur.anspruch) && rechtImJahr(ma, y, standard) == null) restVorjahr = Math.max(0, restVorjahr);   // kein Recht erfasst : ein Minus wäre erfunden
     poche[String(y)] = (+poche[String(y)] || 0) + (+cur.genommen || 0);
     hist[String(y)] = +cur.uebertrag || 0;
     const neu = +poche[String(y + 1)] || 0;
     if (String(y + 1) in poche) poche[String(y + 1)] = 0;
     if (y + 1 === ziel) uebernommen = neu;
-    cur = { ...cur, jahr: y + 1, genommen: neu, uebertrag: Math.max(0, restVorjahr), uebertragJahr: null };
+    // Ein Minus geht mit (Entscheid vom 30.11. und 23.12.2026 : « ein im Voraus genommener Urlaub wird übertragen »).
+    cur = { ...cur, jahr: y + 1, genommen: neu, uebertrag: restVorjahr, uebertragJahr: null };
+    if (belegtDurch && y === vonJahr) verdraengt[String(y)] = verdraengtImJahr(k, belegtDurch, y);
+    if (eintrittsjahrGekuerzt(cur.anspruch, ma, y)) { rechte[String(y)] = cur.anspruch; cur.anspruch = ""; }
   }
-  return { konto: { ...cur, genommenJahre: poche, uebertragJahre: hist }, uebernommen, vonJahr,
+  return { konto: { ...cur, genommenJahre: poche, uebertragJahre: hist, ...(Object.keys(rechte).length ? { anspruchJahre: rechte } : {}), ...(Object.keys(verdraengt).length ? { verdraengtJahre: verdraengt } : {}) }, uebernommen, vonJahr,
     gewechselt: true, uebertragAlt: +k.uebertrag || 0, uebertragNeu: cur.uebertrag, restVorjahr };
 }
 
@@ -134,4 +143,66 @@ export function uebertragHinweisSetzen(bisher, jahr, am) {
  *  Une lecture échouée rend `false` : aucun report ne s'écrit sur des faits absents. */
 export function faktenSperre(lesungen) {
   return Promise.all(lesungen || []).then(() => true, () => false);
+}
+
+// ============================================================
+//  C2-JAHRESWECHSEL (23.12.2026) — entschieden (DECISIONS-1223) :
+//   · das Jahr nach einem unvollständigen Jahr beginnt mit dem GANZEN Jahresurlaub ;
+//   · ein Dezember-Urlaub, der im Januar gebucht, gekürzt oder storniert wird, ändert auch den Übertrag ;
+//   · ein negativer Übertrag bleibt möglich und zählt.
+//  Bank : src/__tests__/jahreswechsel-1223/urlaub-ueber-neujahr.test.js
+// ============================================================
+const leer = (v) => v == null || String(v).trim() === "";
+/** Das Recht des Jahres `jahr` : aus der Person, wenn sie bekannt ist, sonst der übergebene Standard. */
+export function rechtImJahr(ma, jahr, standard = null) { return ma ? urlaubAnspruchStandardFest(ma, jahr) : standard; }
+/** Ein GETIPPTES Recht, das nur für das Eintrittsjahr galt : Eintritt mitten im Jahr, und weniger als das Recht des Folgejahres.
+ *  Ohne bekanntes ganzes Recht bleibt die getippte Zahl stehen — nichts wird erfunden. */
+function eintrittsjahrGekuerzt(anspruch, ma, jahr) {
+  if (leer(anspruch) || !ma) return false;
+  const monate = volleMonate(ma.eintritt, null, jahr), ganz = rechtImJahr(ma, jahr + 1);
+  return monate != null && monate < 12 && ganz != null && +anspruch < +ganz;
+}
+/** Buchung oder Storno im Jahr VOR dem Kontojahr : wie viel der Übertrag sich ändert (negativ = weniger Übertrag). Nur wenn der
+ *  Wechsel dieses Jahres hier gebucht wurde (`uebertragJahre`) ; sonst ist der Übertrag von Hand gesetzt und bleibt. */
+export function uebertragNachtrag(vorher, nachher, restAm, ma = null) {
+  const j = +(nachher && nachher.jahr) - 1, k = String(j);
+  if (!(j > 0) || (nachher.uebertragJahre || {})[k] == null) return 0;
+  const recht = (vorher.anspruchJahre || {})[k] ?? vorher.anspruch;
+  if (leer(recht) && ma && rechtImJahr(ma, j) == null) return 0;   // kein Recht bekannt : ein Minus wäre erfunden
+  const damals = (x) => ({ jahr: j, anspruch: 0, uebertrag: +(x.uebertragJahre || {})[k] || 0, genommen: +(x.genommenJahre || {})[k] || 0, gebuchteAntraege: x.gebuchteAntraege });
+  const am = new Date(`${k}-12-31T12:00:00`);
+  return Math.round((restAm(damals(nachher), am) - restAm(damals(vorher), am)) * 1e6) / 1e6;
+}
+/** Wie viele gebuchte Tage des Jahres `jahr` ein stärkerer Fakt (Krank, Feiertag, Arbeit) zurückgegeben hat. */
+function verdraengtImJahr(konto, belegtDurch, jahr) {
+  const k = konto || {}, genommen = +k.jahr === jahr ? k.genommen : (k.genommenJahre || {})[String(jahr)];
+  return ohneMonatZuFest(() => urlaubGenommenEffektiv({ jahr, genommen, gebuchteAntraege: k.gebuchteAntraege }, belegtDurch).verdraengt);
+}
+/** Eine Krankmeldung, die im Januar für einen Dezember-Urlaub kommt, gibt die Tage in den Übertrag zurück (§9 BUrlG) :
+ *  der Unterschied zum Stand, der beim Jahreswechsel schon gerechnet war. Nur Lesen ; ohne diesen Stand 0. */
+export function uebertragNachgereicht(konto, belegtDurch) {
+  const k = konto || {}, j = +k.jahr - 1, damals = (k.verdraengtJahre || {})[String(j)];
+  if (!belegtDurch || damals == null || (k.uebertragJahre || {})[String(j)] == null) return 0;
+  return verdraengtImJahr(k, belegtDurch, j) - (+damals || 0);
+}
+/** Buchung/Storno : das Feld `uebertrag` mit dem Nachtrag des Vorjahres, oder {} wenn nichts zu ändern ist. */
+export function uebertragDazu(vorher, nachher, ma = null) {
+  const plus = luAn(LU_SCHALTER.JAHRESWECHSEL) ? uebertragNachtrag(vorher, nachher, urlaubRest, ma) : 0;
+  return plus ? { uebertrag: Math.round(((+vorher.uebertrag || 0) + plus) * 1e6) / 1e6 } : {};
+}
+/** Verlauf : alter und neuer Übertrag, nur wenn er sich bewegt hat. */
+export function uebertragSpur(vorher, nachher) {
+  const a = +(vorher && vorher.uebertrag) || 0, b = +(nachher && nachher.uebertrag) || 0;
+  return a === b ? {} : { uebertragAlt: a, uebertragNeu: b };
+}
+/** Formular : der Übertrag darf unter null gehen, die Differenz zur Basis gilt wie bei den anderen Feldern. */
+export function uebertragFeld(konto, frisch) {
+  const z = (v) => (v == null || v === "" ? null : +v);
+  const neu = z(konto.uebertrag), alt = konto.basis ? z(konto.basis.uebertrag) : null;
+  if (neu == null) return 0;
+  return alt == null ? neu : (+frisch || 0) + (neu - alt);
+}
+/** Formular beim Jahreswechsel : wer das getippte Recht des Eintrittsjahres nicht angefasst hat, bekommt das ganze Jahr. */
+export function anspruchFrei(ueb, bisher, konto) {
+  return !!(ueb && ueb.gewechselt && ueb.konto.anspruch === "" && !leer(bisher && bisher.anspruch) && konto.basis && +konto.anspruch === +konto.basis.anspruch);
 }

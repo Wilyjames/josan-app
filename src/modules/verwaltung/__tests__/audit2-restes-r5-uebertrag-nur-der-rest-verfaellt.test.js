@@ -113,12 +113,15 @@ describe("R5 — là où l'on ne sait pas quand les jours ont été pris : comme
   });
 
   it("⑪ sans report, ou report nul / invalide : rien ne change", () => {
-    for (const u of [undefined, null, 0, "", -3, "abc"]) {
+    for (const u of [undefined, null, 0, "", "abc"]) {
       const k = { jahr: 2026, anspruch: 24, genommen: 5, uebertrag: u, gebuchteAntraege: { a: { tage: 5, tageListe: ["2026-02-02", "2026-02-03", "2026-02-04", "2026-02-05", "2026-02-06"] } } };
       expect(uebertragWirksam(k, AM("2026-04-01")), String(u)).toBe(0);
       expect(urlaubRest(k, AM("2026-04-01")), String(u)).toBe(19);
       expect(urlaubRest(k, AM("2026-03-31")), String(u)).toBe(19);
     }
+    // C2 23.12.2026 (décision du 30.11 : le négatif reste permis) : un congé pris en avance compte, et n'expire pas au 01.04.
+    const minus = { jahr: 2026, anspruch: 24, genommen: 5, uebertrag: -3 };
+    expect([uebertragWirksam(minus, AM("2026-04-01")), urlaubRest(minus, AM("2026-04-01"))]).toEqual([-3, 16]);
   });
 });
 
@@ -139,8 +142,8 @@ describe("R5 — avec la décision du Nachweis (n°235) et à l'écran", () => {
 
   it("⑭ les deux écrans montrent le report qui COMPTE : Anspruch + Übertrag − Genommen = Rest sur la même ligne", () => {
     const vw = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
-    expect(vw).toContain("const uebWirk = uebertragWirksam(k, now, belegt); const uebTot = (+k.uebertrag > 0 ? +k.uebertrag : 0) - uebWirk;");
-    expect(vw).toContain('data-anker="urlaub-uebertrag">{(+k.uebertrag > 0 && !uebGueltig) ? uebWirk : (+k.uebertrag || 0)}');
+    expect(vw).toContain("const uebWirk = uebertragWirksam(k, now, belegt); const uebTot = Math.max(0, (+k.uebertrag > 0 ? +k.uebertrag : 0) - uebWirk);");
+    expect(vw).toContain('data-anker="urlaub-uebertrag">{uebWirk}');
     expect(vw).toContain('{uebGueltig ? tt("gültig") : uebTot ? tt("verfallen") : tt("verbraucht")}');
     expect(vw).toContain('{(uebTot > 0 && !uebGueltig) && <div className="fns" data-testid="urlaub-uebertrag-verfallen">');
     const st = readFileSync(new URL("../../maDesign2/stunden/Stunden.jsx", import.meta.url), "utf8");

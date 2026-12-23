@@ -9,15 +9,15 @@
 //  Source : fix/k1-urlaub-jahreswechsel @b621430c68 (MaStunden : belegtU avant l'affichage, année = konto.jahr).
 // ============================================================
 import { urlaubKontoAnzeige } from "./logic.js";
-import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";
+import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js"; import { rechtImJahr } from "./jahreswechsel.js";
 
 /** { anzJ, konto, yr } pour l'écran du Mitarbeiter. `belegt` = belegteTageAusFakten(…), calculé AVANT. */
-export function urlaubMaKonto(kontoRoh, now = new Date(), { standard = null, belegt = null } = {}) {
+export function urlaubMaKonto(kontoRoh, now = new Date(), { standard = null, belegt = null, ma = null } = {}) {
   const roh = kontoRoh || {};
   const d = now instanceof Date ? now : new Date(now);
   const an = luAn(LU_SCHALTER.JAHRESWECHSEL);
-  const anzJ = an ? urlaubKontoAnzeige(roh, d, { standard, belegtDurch: belegt }) : urlaubKontoAnzeige(roh, d);
+  const anzJ = an ? urlaubKontoAnzeige(roh, d, { standard, belegtDurch: belegt, ma }) : urlaubKontoAnzeige(roh, d);
   const konto = anzJ.konto;
   const yr = an ? (+konto.jahr || d.getFullYear()) : (anzJ.uebernommen ? d.getFullYear() : (roh.jahr || d.getFullYear()));
-  return { anzJ, konto, yr };
+  return { anzJ, konto, yr, std: ma && +konto.jahr !== +roh.jahr ? rechtImJahr(ma, +konto.jahr) : standard };   // C2 23.12 : das Recht des Jahres, das der Schirm zeigt
 }

@@ -239,18 +239,18 @@ describe("Q22 · les congés du salarié : quatre lignes, un seul compte", () =>
     // C'est la condition de la poche : `urlaubRestAnzeige` la replie
     // lui-meme, mais seulement si on lui donne le compte tel qu'il est ecrit.
     expect(bloc()).toContain("const kontoRoh=(vwMa.urlaubKonto||{})[ma&&ma.id]||{};");
-    expect(bloc()).toContain("const restA=urlaubRestAnzeige(konto,now,std,belegtU);");
+    expect(bloc()).toContain("const restA=urlaubRestAnzeige(konto,now,stdJ,belegtU);");
   });
 
   it("la poche est repliée UNE fois, en lecture, et tout le bloc lit ce compte-là", () => {
     // T41 VW-18 : le repli passe par l'aide urlaubMaKonto (verwaltung/urlaubMaAnzeige.js), UNE fois ; AUS = urlaubKontoAnzeige(kontoRoh, now) dedans.
-    expect(bloc()).toContain("const {konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});");
+    expect(bloc()).toContain("const {konto,yr,std:stdJ}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU,ma});");
     expect(HILFE).toContain("urlaubKontoAnzeige(roh, d)");
     // Le « Genommen » affiche ne peut plus venir d'un autre compte que le
     // « Rest » juste dessous : c'est la contradiction que le tableau de la
     // Verwaltung vient de perdre.
     expect(bloc()).toContain("const genU=urlaubGenommenEffektiv(konto,belegtU);");
-    expect(bloc()).toContain("const anz=urlaubAnspruchAnzeige(konto,std);");
+    expect(bloc()).toContain("const anz=urlaubAnspruchAnzeige(konto,stdJ);");
     expect(bloc(), "aucune ligne ne relit le compte brut a cote").not.toMatch(/urlaub\w+\(kontoRoh,\s*now,\s*std/);
   });
 

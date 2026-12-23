@@ -90,8 +90,8 @@ describe("P1 P37 · AN", () => {
       expect(u.konto.uebertragJahre[2026]).toBe(3);
       expect(urlaubRest(u.konto, FEB_2027)).toBe(24);
     });
-    it("un solde négatif ne fait pas un report négatif", () => {
-      expect(jahresUebergang({ jahr: 2026, anspruch: 24, genommen: 27 }, 2027).konto.uebertrag).toBe(0);
+    it("un congé pris en avance se reporte (décisions du 30.11 et du 23.12 : le report négatif reste possible)", () => {
+      expect(jahresUebergang({ jahr: 2026, anspruch: 24, genommen: 27 }, 2027).konto.uebertrag).toBe(-3);
     });
     it("sans saisie, le droit du contrat vaut aussi pour le reste de l'an passé", () => {
       const k = { jahr: 2026, genommen: 5 };
