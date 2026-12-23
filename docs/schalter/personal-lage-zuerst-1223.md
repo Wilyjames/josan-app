@@ -9,6 +9,8 @@
 |---|---|
 | Dokumente & Befähigungen | un Nachweis périmé, manquant ou non contrôlé avant une Schicht ; les périmés sans Schicht touchée |
 | Medizinische Unterlagen | pareil, dit « Vorsorge », sans le nom de la pièce, seulement pour qui lit la santé |
+| Schulungen | des Schichten posées pendant une Schulung ; une Unterweisung qui ne vaut plus, une ligne par thème ; les personnes du plan sans aucun enregistrement |
+| PSA & Kleidung | une Quittung périmée ou absente avant une Schicht ; les articles sous le minimum, commandés ou non |
 | Urlaub | une demande sans réponse et ses Schichten ; les comptes sans droit inscrit |
 | Abwesenheiten | un absent encore dans le plan ; une demande sans réponse ; les Krankmeldungen sans AU |
 | Stammdaten | un départ encore dans le plan ; une Aufnahme pas finie ; un chantier du plan sans adresse ; une personne du plan sans e-mail |

@@ -1565,7 +1565,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
         {kommend > 0 && <span className="kf-chip blau" style={{ marginLeft: 8 }}>
           {kommend} {tt("kommend")}</span>}
         <span className="grow" />
-        {!form && !wacheFehler && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+        {!form && !wacheFehler && <button className="btn-ghost sm no-print" data-anker="schulung.neu" style={{ margin: "0 12px" }}
           onClick={() => { schulRufRef.current = null; setForm({ mitarbeiterId: "", thema: "", von: "", bis: "", stundenProTag: "", kosten: "", baustelle: "", bezahlt: "offen", notiz: "" }); }}>＋ {tt("Schulung")}</button>}
       </div>
       <div className="sec-b">{wacheFehler && <div className="hint orange" role="status" data-testid="verwaltung-schulungen-schreibwache-refus">🔒 {wacheFehler}</div>}
@@ -2841,7 +2841,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
       </section>
 
       {/* --- Bestellungen --- */}
-      <section className="sec">
+      <section className="sec" data-anker="psa.bestellungen">
         <div className="sec-h"><span className="sec-n">{secIkone("🛒")}</span>
           <span className="sec-t">{tt("BESTELLUNGEN")} ({bestellungen.length})</span>
           <span className="grow" />
