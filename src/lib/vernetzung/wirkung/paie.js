@@ -11,8 +11,10 @@
 //  gardes du serveur, ce que l'écran ouvert montre, et ce que seul un Mitarbeiter ou l'Einsatzleitung fait.
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
+import { ausloeserRegistrieren } from "../lauf.js";
 import { zeilenGesten } from "./zeilen.js";
 import { LOHN_REPRISE } from "./paieReprise.js";
+import { darfLohn, LOHN_AUSLOESER } from "./paieMonat1223.js";
 
 export const D = "lohn";
 const RECHNEN = "Rechnet der Lohnmotor selbst (Lohn, Abzüge, AZK, Ausgleich): läuft schon, die Berechnung bleibt unverändert";
@@ -204,10 +206,12 @@ const ZEILEN = [
 
 // LOHN_REPRISE : exécuteur et plafond nommé ; une porte d'objet (OBJEKT) sans exécuteur : Vorschlag (2) ; le reste : signal (1)
 export const LOHN_GESTEN = Object.freeze(zeilenGesten("lo", ZEILEN, LOHN_REPRISE, "")
+  .map((g) => (g.ausfuehren && !/\.buero/.test(g.schritt) ? { ...g, darf: darfLohn } : g))   // was den Lohn ändert, führt nur aus, wer den Lohn-Bereich hat ; Büro-Stunden prüfen auch Einsatzleitung und QM, dort urteilt die Tür
   .map((g) => (!g.ausfuehren && g.deckelGrund === OBJEKT ? Object.freeze({ ...g, deckel: 2 }) : g)));
-export const LOHN_AUSLOESER = Object.freeze([]);
+export { LOHN_AUSLOESER };   // Z4 (23.12.) : bis dahin leer, der Lohn startete nie von selbst
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
 export function registrieren() {
   for (const g of LOHN_GESTEN) gesteRegistrieren(g);
+  for (const a of LOHN_AUSLOESER) { const g = LOHN_GESTEN.find((x) => x.id === a.geste); ausloeserRegistrieren({ ...a, domaene: D, ablauf: g.ablauf, schritt: g.schritt }); }
 }

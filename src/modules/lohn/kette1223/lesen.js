@@ -3,13 +3,13 @@
 //  personne seulement pour qui les lit déjà (siehtLohnJePerson). Une source tombée rend null ici, et « nicht gelesen » dans kette.js — jamais 0.
 import { sGet } from "../../../lib/storage.js";
 import { leseFehlerFuer } from "../../../lib/leseFehler.js";
-import { ansichtenVon, siehtLohnJePerson } from "../../../lib/roles.js";
+import { siehtLohnJePerson } from "../../../lib/roles.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
 import { monatDran, vorigerMonat } from "./kette.js";
 
-/** Le droit de l'écran Lohn, rien d'autre : qui n'a que le suivi Büro (Einsatzleitung, QM) n'ouvre pas la chaîne. */
-export const darfLohnKette = (profil, ansichten = ansichtenVon) => { const a = ansichten(profil) || []; return a.includes("lohnauto") && !["einsatzleiter", "qm"].includes(profil); };
+export { darfLohnKette };
 
 /** Une valeur, ou null si une de ses clés n'a pas pu être lue. */
 const sicher = (keys, wert) => (leseFehlerFuer(keys) ? null : wert);
