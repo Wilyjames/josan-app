@@ -1,4 +1,4 @@
-PRÊT · **c2/rattrapage-1223 @ b3124010c52** · base 3ad4ba9ac80 (h96d) · 5 commits · aucune migration · rien dans `public/`
+PRÊT · **c2/rattrapage-1223 @ b70c3732464** · base 3ad4ba9ac80 (h96d) · 6 commits · aucune migration · rien dans `public/`
 
 # C2-REGISTRE : ce qui avait vraiment été oublié
 
@@ -8,6 +8,7 @@ PRÊT · **c2/rattrapage-1223 @ b3124010c52** · base 3ad4ba9ac80 (h96d) · 5 co
 | 6b097bb1845 | Téléphone du Sakra : la phrase du Sakra-Kanal dit aussi BÜPs, Geschäftsführung, Administrator et Teamleitung | aucune, texte seul |
 | ccd724c11ad, bed7a81c2cd | Mitarbeiter dont le compte n'a pas d'Akte : l'app dit de prévenir la Disposition, et il peut changer son mot de passe | `ma:profil_ohne_akte_1223` |
 | b3124010c52 | Planspiel direct : après une grande panne du serveur, la page redemande jusqu'au dernier Teil au lieu d'attendre une minute (compte 4, a7be761a7ae, sorti sans le Stopp) | aucune |
+| b70c3732464 | Écrans V2 du bureau (Lage, Wochenplan, Zwilling, Datencenter) : les petits titres ne sont plus en majuscules espacées ; l'ancienne ville n'est pas touchée | `css:v2_ueberschriften_1222` |
 
 **Tests joués** (UTC et Berlin) : `v2/ansicht/zwilling` et `c2-cles-2bis` ; `ma-profil`, `maTeamB2`, `rappels-1114`, et tous les bancs qui lisent ProfilMaquette, profilHilfen ou maSakraAnsicht (415 verts, 0 rouge, 6 sautés) ; `planspielFassung/direkt/__tests__` 810/810. ESLint : aucune erreur nouvelle ; ReelModi.jsx en garde 2 anciennes.
 **Pas joué** : suite entière, app montée, téléphone. Un seul banc changé pour laisser passer le lot : `titel-normal-ma-1222` reçoit deux compléments exacts dans sa liste fermée.
