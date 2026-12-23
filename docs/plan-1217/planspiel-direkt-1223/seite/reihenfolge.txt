@@ -7,6 +7,7 @@ figuren.js
 haus.js
 wege.js
 umlaute.js
+stau.js
 echt.js
 klar.js
 teile/a1-grund.js
