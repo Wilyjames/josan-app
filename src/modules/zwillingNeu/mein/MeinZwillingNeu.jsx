@@ -64,11 +64,13 @@ function Getan({ getan, laeuft, meldung, onRueck }) {
 
 /** Les cartes du haut. Pendant que des cas arrivent encore, leur place est tenue : rien ne saute sous les yeux (C4 : 0,22 à 768). */
 const VORN = 5, GRENZE = 80;
-export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, dossier = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null, vorne = null /* QM : ses cas à la place de « Was jetzt bei dir liegt » */ }) {
+export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, dossier = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null, lohn = null /* { z, profil, Karte, Blatt } : le mois de paie, chez qui il est au travail */, vorne = null /* QM : ses cas à la place de « Was jetzt bei dir liegt » */ }) {
   const wurzel = useRef(null), zurueck = useRef(null), [kam] = useState(gemerkt), [alle, setAlle] = useState(!!(kam && kam.alle));
   // un autre écran s'ouvre par le haut ; « Zurück » revient à la carte touchée (rueckkehr.js) ; refusé : rien n'est noté
   const merke = (x) => merken({ id: x && (x.id || x.regel), ids: x && x.id ? L(x.ids).slice(0, 8) : [], alle }), hin = (z, x, ort) => { merke(x); const grund = obenDanach(wurzel.current, () => onZiel(z, x, ort)); if (grund) vergessen(); return grund; };
   useEffect(() => { if (!kam) return undefined; vergessen(); return zurKarte(wurzel.current, kam); }, [kam]);
+  // le menu garde la hauteur de l'écran quitté : la page s'ouvrirait en son milieu
+  useLayoutEffect(() => { if (!kam) hoeheSetzen(flaecheVon(wurzel.current), 0); }, [kam]);
   const [einzeln, setEinzeln] = useState(null), [entAuf, setEntAuf] = useState(false);
   // une étape d'un Ablauf s'ouvre ici même, dans son Ablauf ; tout le reste à son endroit dans l'app
   const hinein = (art, id, e) => { merke(e); const f = flaecheVon(wurzel.current); zurueck.current = f ? f.scrollTop : 0; setEinzeln({ art, id, karte: { id: e && (e.id || e.regel), ids: L(e && e.ids) } }); };
@@ -95,8 +97,9 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
   const eiligVorn = eilig.length > 0 && !wartet && zeig.some((e) => e.meins === false), eiligListe = <><ul className="zn-liste">{mitAntwort("eilig", eilig.slice(0, 5), (e, i) => <ZnEintrag key={e.id} eintrag={e} oeffnen={(z, x) => oeffnen(z, x, wo("eilig", e.id, i))} />, meldung)}</ul>{eilig.length > 5 ? <Hinweis>{zahl(eilig.length - 5, "weiterer Fall", "weitere Fälle")}</Hinweis> : null}</>;
   return (
     <div ref={wurzel} className="zn-wurzel">
-    {einzeln ? <div data-anker={einzeln.art === "dossier" ? "zn.dossier" : "zn.ablauf"}>{(einzeln.art === "dossier" ? dossier.zeigen : ablauf)(einzeln.id, () => setEinzeln(null))}</div> : null}
+    {einzeln ? <div data-anker={einzeln.art === "dossier" ? "zn.dossier" : "zn.ablauf"}>{(einzeln.art === "dossier" ? dossier.zeigen : einzeln.art === "lohn" ? (_, zu) => (lohn ? <lohn.Blatt z={lohn.z} profil={lohn.profil} onZurueck={zu} /> : null) : ablauf)(einzeln.id, () => setEinzeln(null))}</div> : null}
     <Zn data-schirm="mein" data-anker="mein-zwilling-neu" hidden={!!einzeln}>
+      {lohn ? <lohn.Karte z={lohn.z} onOeffnen={() => hinein("lohn", "monat", null)} /> : null}
       {vorne ? <>{vorne}{unklar && unklar.zeilen.length ? <Unklar unklar={unklar} meldung={meldung} laeuft={laeuft} onKlaeren={onKlaeren} onZiel={hin} /> : null}</> : <div className="zn-abschnitt zn-tafel" data-anker="zn.jetzt">
         <header className="zn-tafel-kopf"><ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>{ganz && eintraege.length ? <p className="zn-tafel-zahl"><span><b>{eintraege.length}</b> {tt("offen")}</span>{rot ? <span data-ton="rot"><b>{rot}</b> {tt("dringend")}</span> : null}</p> : null}</header>
         <div className="zn-rolle" role="region" tabIndex={0} aria-label={tt("Was jetzt bei dir liegt")}>
@@ -110,7 +113,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
         </div>
         {!alle && !wartet && liste ? <ZnNeue neue={liste.neue} zeigen={liste.neueZeigen} /> : null}
       </div>}
-      {vorne && eilig.length && !eiligVorn ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={eilig.length}>{eiligListe}</ZnAbschnitt> : null}
+      {vorne && eilig.length ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={eilig.length}>{eiligListe}</ZnAbschnitt> : null}
       <div className="zn-fach">
       <Zu data-anker="zn.getan" bild="check" titel={tt("Was der Zwilling heute getan hat")} zahl={getan === undefined ? "" : getan === null ? tt(NICHT) : getan.zeilen.length ? zahl(getan.zeilen.length, "Schritt", "Schritte") : tt("noch nichts")}>
         <Hinweis>{neben}</Hinweis>

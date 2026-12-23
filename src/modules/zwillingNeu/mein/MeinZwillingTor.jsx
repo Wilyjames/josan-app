@@ -24,6 +24,8 @@ import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { EntscheidungenNeu } from "../entscheidung/tor.jsx";
 import { hatRecht } from "../../../lib/rechte.js";
 import { auftraegeGruppieren, dokumentWorte, fuerAlle, getanAusServer, getanHeute, gestopptAus, gruppenAusServer, inhaltVon, LESE_GRENZE, mitStopp, OFFEN, PARTENT, unklareVon, zahl } from "./auftraege.js";
+import { lohnBeiDir } from "../ablaeufe/lohnSchalter.js";
+import { useLohnMonat } from "../ablaeufe/lohnSicht.js";
 import { qmInfoAn } from "../../audit/qmInfo.js";
 import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
 
@@ -31,6 +33,8 @@ const QmTafel = faul(() => import("../../audit/components/QmTafel.jsx"));   // A
 
 // le détail d'un Ablauf (Z4) apporte le catalogue : seulement au clic
 const AblaufEinzeln = faul(() => import("../ablaeufe/AblaeufeHost.jsx").then((m) => ({ default: m.AblaufEinzelnHost })));
+// le mois de paie (Z4, zwilling:lohn_kette_1223) : seulement chez qui il est au travail
+const LohnKarte = faul(() => import("../ablaeufe/LohnMonat.jsx").then((m) => ({ default: m.LohnKarte }))), LohnBlatt = faul(() => import("../ablaeufe/LohnMonat.jsx").then((m) => ({ default: m.LohnBlatt })));
 // le dossier d'une décision (Z3) : seulement au clic, et seulement si l'app sait inscrire le choix
 const dossierLaden = () => import("./DossierEinzeln.jsx"), DossierEinzeln = faul(dossierLaden);
 async function rpc(name, args) {
@@ -155,7 +159,8 @@ export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
   const alt = gelesenAm && porten.jetzt() - Date.parse(gelesenAm) > ALT_MS ? berlinJetzt(Date.parse(gelesenAm)) : null;
   const dossier = useMemo(() => (porten.dossier && porten.dossier.an() ? { hat: (e) => porten.dossier.hat(e, profil), zeigen: (id, zu) => porten.dossier.zeigen(id, profil, zu) } : null), [porten, profil]);
   const zeigen = porten.entscheidung ? porten.entscheidung(profil) : null;   // droit vérifié là-bas ; null : rien
-  return <MeinZwillingNeu {...A} vorne={profil === "qm" && qmInfoAn() ? <QmTafel /> : null} liste={liste} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />;
+  const lohnAn = lohnBeiDir(profil), lohnZ = useLohnMonat(profil, { an: lohnAn, bereit: !!liste }), lohn = lohnAn ? { z: lohnZ, profil, Karte: LohnKarte, Blatt: LohnBlatt } : null;
+  return <MeinZwillingNeu {...A} lohn={lohn} vorne={profil === "qm" && qmInfoAn() ? <QmTafel /> : null} liste={liste} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />;
 }
 /** Dans la Lage : la Lage montre déjà ce qui attend. La carte ne dit que ce que le Zwilling a fait, combien d'ordres attendent, et ouvre la page. */
 export function MeinZwillingKarteLive({ profil, porten = PORTEN }) {

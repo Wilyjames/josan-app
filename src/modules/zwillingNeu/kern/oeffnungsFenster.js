@@ -13,9 +13,12 @@
 import { FENSTER_MS, SCHREIBT_NUR_AUFTRAG, leseSchluessel } from "../../planspielFassung/direkt/leseFenster.js";
 import { aufFrischEreignis } from "../../../lib/frische.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { AUS_SCHALTER, buendelNeu } from "../../planspielFassung/direkt/arbeiter/buendel.js";
 import { FENSTER as VORAB_FENSTER, BUENDEL, BUENDEL_SCHALTER, buendelRufe, vorabNehmen } from "../../../lib/oeffnungVorab.js";
 
 export const OEFFNEN_MS = 20000;
+/** So lange wartet beim Öffnen eine kleine Lesung auf die nächsten (die Seite ruft sie im Abstand von 10 bis 20 ms). */
+export const SAMMEL_MS = 25;
 /** Namen, die nicht nach Lesen klingen und doch nur lesen (der Test liest es im SQL nach). */
 export const NUR_LESEN = Object.freeze(["tagesbericht_vorrat_ruhe", "audit_probe_lage", "verlauf_nutzung", "verlauf_seite_brut", "planspiel_fassung_fakten_meine_1223", "zwilling_glocke_ziele", "planbar_medizinisch", "n3_traeger_ohne_recht", "planspiel_fassung_fakten"]);
 /** Schreiben, aber nie in den Speicher der App oder in den Plan : die vier Türen bleiben richtig, alles andere wird vergessen. */
@@ -82,7 +85,8 @@ const antwortAus = (a) => new Response([204, 205, 304].includes(a.status) ? null
 /** Legt sich auf den Client der App. → { zu(), stand() } */
 export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schreibtNie = false } = {}) {
   const rest = sb && sb.rest; if (!rest || typeof rest.fetch !== "function") return { zu() {}, leihgabe: () => null, nehmen() {}, stand: () => ({ netz: 0, geteilt: 0 }) };
-  const echt = rest.fetch, merk = new Map(), z = { netz: 0, geteilt: 0 }, vergessen = () => merk.clear(); let zu = false;
+  // K7 (23.12.2026) : die kleinen Lesungen, die fast gleichzeitig hinausgehen, in einer Anfrage (20261222180710). Der Client des Workers tut das schon selbst.
+  const vorher = rest.fetch, echt = schreibtNie ? vorher : buendelNeu({ hole: (u, o) => vorher.call(rest, u, o), an: () => !schalterAn(AUS_SCHALTER), sammelMs: SAMMEL_MS }).fetch, merk = new Map(), z = { netz: 0, geteilt: 0 }, vergessen = () => merk.clear(); let zu = false;
   // Geliehen : [Name, gelesen um, Wert]. Was schon da und jünger ist, bleibt.
   const nehmen = (l) => { for (const [n, seit, w] of l || []) { const e = merk.get(n); if (!zu && (!e || e.seit < seit)) merk.set(n, { seit, fertig: { w }, p: Promise.resolve(n.startsWith("= ") ? w : new Map([[schluesselAus(n), w]])) }); } };
   const leihgabe = () => { const l = []; for (const [n, e] of merk) { if (!e.fertig || jetzt() - e.seit > FENSTER_MS) continue; const w = "w" in e.fertig ? e.fertig.w : n.startsWith("= ") ? e.fertig.a : e.fertig.m.get(schluesselAus(n)); if (w !== undefined) l.push([n, e.seit, w]); } return l; };
@@ -171,7 +175,7 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
   let wer, abKonto = null;
   try { const { data } = sb.auth.onAuthStateChange((_e, s) => { const id = (s && s.user && s.user.id) || null; if (wer !== undefined && id !== wer) vergessen(); wer = id; }); abKonto = () => data.subscription.unsubscribe(); } catch { /* ein Client ohne Anmeldung (Bank) */ }
   const stumm = aufFrischEreignis(vergessen); rest.fetch = lesen; nehmen(vorrat);
-  return { stand: () => ({ ...z }), leihgabe: () => (zu ? null : leihgabe()), nehmen, zu() { if (zu) return; zu = true; stumm(); if (abKonto) abKonto(); merk.clear(); if (rest.fetch === lesen) rest.fetch = echt; } };
+  return { stand: () => ({ ...z }), leihgabe: () => (zu ? null : leihgabe()), nehmen, zu() { if (zu) return; zu = true; stumm(); if (abKonto) abKonto(); merk.clear(); if (rest.fetch === lesen) rest.fetch = vorher; } };
 }
 
 /** Nur im Worker : die Liste der Konten (Edge-Funktion, geht nicht durch die Tür der Tabellen) fragen beim ersten Lauf vier Leser. Dieselbe Frage derselben Sitzung geht einmal

@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 576, via une aide : 1204, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 576, via une aide : 1207, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -1256,9 +1256,11 @@ src/__tests__/srv2-schnell-1223/lesbar-plan-behalten-pglite.test.js
 src/__tests__/srv2-schnell-1223/rollen-einmal-pglite.test.js
 src/__tests__/srv2-schnell-1223/schutz-faecher-pglite.test.js
 src/__tests__/srv2-schnell-1223/verlauf-hp-plan-pglite.test.js
+src/__tests__/srv2-schnell-1223/verlauf-seite-brut.test.js
 src/__tests__/srv2-schnell2-1223/cockpit-ohne-403.test.js
 src/__tests__/srv2-schnell2-1223/kenntnis-genommen.test.js
 src/__tests__/srv2-schnell2-1223/oeffnung-buendel.test.js
+src/__tests__/srv2-schnell2-1223/planbar-medizin.test.js
 src/__tests__/srv2-schnell2-1223/verlauf-gezielt.test.js
 src/__tests__/srv3-grund-1223/dok-ablauf-schnell-pglite.test.js
 src/__tests__/srv3-grund-1223/sicherung-kv-pglite.test.js
@@ -1429,6 +1431,7 @@ src/__tests__/zwei-tabs-c1/ausfuehrung-zwei-tabs.test.js
 src/__tests__/zwei-tabs-c1/dossier-r6-zwei-tabs-pglite.test.js
 src/__tests__/zwei-tabs-c1/selbst-stopp-zwei-tabs.test.js
 src/__tests__/zwilling-medizin-filter-1223/filter-pglite.test.js
+src/__tests__/zwilling-medizin-filter-1223/typ-name-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-direkt-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-einmal-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-schirm-1223-pglite.test.js

@@ -17,7 +17,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Ic } from "./kommTeile.jsx";
-import { BUREAU, VERLANGT } from "./vollbildWunsch.js"; import { useKommReiter } from "./kommReiter1223.js";
+import { BUREAU, VERLANGT } from "./vollbildWunsch.js";
 const ATTR = "data-komm-voll";
 // Ce qu'Échap doit fermer AVANT de quitter le plein écran.
 const OFFEN = '#komm-maquette :is([role=menu],[role=dialog],[role=listbox],.km-pop,.km-menu,.menu,.emo,.pop):not([hidden]), .modal-bg [role=dialog]';
@@ -68,7 +68,7 @@ function useKommVollbild() {
   // KOMM-12 (Proprietaire, 09.11 : « enlève dans la version mobile l'entête… la version mobile doit être par défaut en
   // vollmodus ») : le plein écran vaut AUSSI au téléphone. La barre « ⤡ Zurück » reste un geste de bureau ; au
   // téléphone la barre du bas (Team · Unterkunft · Mehr) reste visible et sert de sortie.
-  const an = voll; useKommReiter(an);   // A5 (23.12, clé komm:reiter_sichtbar_1223) : au bureau, les onglets restent
+  const an = voll;
   useLayoutEffect(() => {
     if (!an || typeof document === "undefined") return undefined;
     document.documentElement.setAttribute(ATTR, "");

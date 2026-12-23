@@ -2,7 +2,7 @@
 //  FENÊTRE P · perf:planspiel_ouverture_1219 — la ville (planspiel.gen.js) démarrée dans Chromium, 1280 et 390 :
 //   ① clé AUS : l'image de la ville (canvas .pl-stadt), le SVG .pl-svg et tout le conteneur ont l'EMPREINTE relevée sur la
 //      base 0dcde1d995 (hotfix-planspiel-1219) (fixtures/ouverture-1219-aus.json, écrit par CE fichier avec OUV_DUMP=1 sur le planspiel.gen.js de
-//      la base) : AUS = la ville d'hier, à l'octet, image comprise ; (empreinte refaite le 21.12.2026 par OUV_DUMP=1 sur c2/planspiel-vivant-1221 : le Kreislauf n'est plus caché dans l'app)
+//      la base) : AUS = la ville d'hier, à l'octet, image comprise ; (empreinte refaite le 21.12.2026 par OUV_DUMP=1 sur c2/planspiel-vivant-1221 : le Kreislauf n'est plus caché dans l'app ; refaite le 23.12.2026 : seul « ganz » change, « Leitwerk » à la place de « Planspiel », 7920a623274, prouvé sur la page d'avant)
 //   ② clé AN : la ville SVG est affichée AVANT l'image de toute la ville (la marque pl-stadt-gemalt-1219 vient après le
 //      premier cadre où .pl-svg est là) ; une fois le repos passé, l'image, le SVG et le conteneur ont la MÊME empreinte
 //      que AUS (même cache, même rendu : seul l'ordre change) ;
@@ -35,6 +35,9 @@ beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = awa
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 
 const sha = (t) => createHash("sha256").update(t).digest("hex");
+// 7920a623274 (ordre du Chef, 23.12.2026) : « Leitwerk » remplace « Planspiel » dans ce qui se lit. Liste fermée, remise au mot de la base AVANT l'empreinte : le reste se compare toujours à l'octet.
+const NAME_1223 = [['Mein Zwilling · Leitwerk</small>', 'Mein Zwilling · Planspiel</small>'], ['</i>Leitwerk', '</i>Planspiel'], ['Das Leitwerk', 'Der Planspiel']];
+const wieBasis = (t) => NAME_1223.reduce((x, [neu, alt]) => x.replace(neu, alt), t);
 async function stadt(breite, an) {
   const ctx = await c.browser.newContext({ viewport: { width: breite, height: 900 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
   const anfragen = [];
@@ -54,7 +57,7 @@ async function stadt(breite, an) {
     return { bild: cv ? cv.toDataURL("image/png") : "", svg: (h.querySelector(".pl-svg") || {}).outerHTML || "", ganz: h.innerHTML, svgBild: window.__svgBild, gemalt: m ? m.startTime : null };
   });
   await ctx.close();
-  return { abdruck: { bild: sha(r.bild), svg: sha(r.svg), ganz: sha(r.ganz) }, bildLeer: r.bild.length < 100, svgBild: r.svgBild, gemalt: r.gemalt, fehler, anfragen };
+  return { abdruck: { bild: sha(r.bild), svg: sha(r.svg), ganz: sha(wieBasis(r.ganz)) }, bildLeer: r.bild.length < 100, svgBild: r.svgBild, gemalt: r.gemalt, fehler, anfragen };
 }
 
 const ERGEBNIS = {};

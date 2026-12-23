@@ -21,7 +21,7 @@
 //  est « nicht bewertet ») et la nuit — une question sans réponse ne refuse
 //  pas une écriture, elle reste un avertissement du plan.
 // ============================================================
-import { arbzgMessung, arbzgPruefung, arbzgAusnahme, ruheLueckenAmTag, ARBZG_URTEIL, ARBZG_MINUTEN, ARBZG_NACHT } from "./arbzg.js";
+import { arbzgVerstossText } from "./arbzgWorte.js"; import { arbzgMessung, arbzgPruefung, arbzgAusnahme, ruheLueckenAmTag, ARBZG_URTEIL, ARBZG_MINUTEN, ARBZG_NACHT } from "./arbzg.js";
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
 import { namensSchluessel } from "./format.js"; import { dayDate } from "./dates.js";   // HOTFIX GF (13.11) : le jour daté d'un constat
 
@@ -152,7 +152,7 @@ export async function arbzgSchreibTor({ tag: wochenTag = null, alt = null, neu =
     genommen.push({ v, a, ausnahme: r.ausnahme });
   } if (gf && genommen.length && arbzgAusnahmeFolgeZuLangFuer(genommen.map((x) => x.v), neu)) return `${ARBZG_SCHREIB_TEXT.verweigert} — ${ARBZG_SCHREIB_TEXT.vier_tage}`;   // HOTFIX GF : au plus 4 jours de suite (enregistrés + ceux de ce geste), sinon rien n'est écrit ni enregistré
   if (offen.length) {
-    const t = offen.map((v) => `${v.name} (Tag ${v.tag + 1}: ${v.regeln.join(", ")})`).join("; ");
+    const t = arbzgVerstossText(offen);
     return `${ARBZG_SCHREIB_TEXT.verweigert} — ${t}`;
   }
   const log = protokoll || (await import("./verlauf.js")).logEreignis;
