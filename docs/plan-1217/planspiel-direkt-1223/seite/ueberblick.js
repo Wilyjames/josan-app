@@ -179,6 +179,7 @@ const UEBER = (() => {
   /* frisch = gerade geöffnet, steht oben: Was darunter liegt, rechnet der Browser später. Ist jemand schon weiter unten, wird alles gleich gerechnet, sonst springt die Seite beim nächsten Zeichnen. */
   let frisch = true, ganz = false; const oeffne = () => { frisch = true; ganz = false; };
   function tafel() {
+    if (!document.querySelector('#tafelR .uebers')) { frisch = true; ganz = false; }   /* aus einer anderen Ansicht: steht oben. Die Lage nicht lesen, das kostet am Telefon eine ganze Rechnung */
     if (!frisch && ($('seite').scrollTop > 2 || scrollY > 2)) ganz = true; frisch = false;
     if (kurz === 1 && !UNGELESEN.has('faelle') && faelle().length > 6) { kurz = 2; const rest = () => { if (kurz !== 2) return; kurz = 0; if (S.ueb && S.modus === 0 && !S.haus && document.querySelector('#tafelR .uebers')) tafelR(); }; const wartF = () => (window.FERTIG ? setTimeout(rest, 120) : setTimeout(wartF, 40)); wartF(); const l = faelleVon(S.profil), F = KLAR.leitung(S.profil) ? l : l.filter(f => f.werc === S.profil); return '<div class="uebers" aria-busy="true">' + kopfT(l) + `<div class="uebnav"><div class="bascule"><button data-do="uebHin:f">Fälle <b>${l.length}</b></button><button data-do="uebHin:b">Betrieb</button><button data-do="uebHin:w">Woche</button><button data-do="uebHin:n">Neu</button></div></div>` + ZUERST.teil() + teil('<div class="split"><h2 class="uebh">Das brennt</h2></div>' + (o => stufeT(o, o.length ? o[0].st : 0, '', 'm', 4))(ordne(F.length ? F : l)), 'eng uebt" id="ueb-f') + '</div>'; }
     kurz = 0;
