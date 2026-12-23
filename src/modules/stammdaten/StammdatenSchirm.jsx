@@ -7,7 +7,7 @@
 // cycle ESM sain, rien n’est lu à l’évaluation du module. App.jsx les exporte par une liste sur la l.6933,
 // importe cet écran (l.14) et le réexporte (l.6933) ; ses imports devenus muets restent (même ordre d’évaluation).
 // ============================================================
-import { planWochenFehlen } from "../../lib/planUngelesen.js"; import { werHatRecht } from "../../lib/werDarf.js"; import { klartextBreit } from "../../lib/klartextBreit.js"; import { AUSTRITT_PLAN_GRUND, austrittOffeneZusagen, austrittSchichten, austrittZelleLeeren } from "../einsatzsteuerung/logic.js";
+import { werHatRecht } from "../../lib/werDarf.js"; import { klartextBreit } from "../../lib/klartextBreit.js"; import { AUSTRITT_PLAN_GRUND, austrittOffeneZusagen, austrittSchichten, austrittZelleLeeren } from "../einsatzsteuerung/logic.js";
 import BearbeitetGerade from "../dispoteam/components/BearbeitetGerade.jsx";
 import { C } from "../../styles.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel } from "../verwaltung/logic.js";
@@ -779,7 +779,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           <span className="fns" style={{color:kvFarbe(C.amber),alignSelf:"center"}}>· {tt("Einsatzplanung entfernen: nur mit Schreibrecht für die Einsatztabelle.")}</span>}
         </div>
       {(sd.imports||[]).length>0&&<div className="import-log">
-        <div className="lbl" style={{marginBottom:6}}>📥 {tt("Importierte Dateien")} ({(sd.imports||[]).length}) — <GeleseneZahl n={!data.weeks.length&&planWochenFehlen([])?tt("Wochen nicht gelesen"):<>{data.weeks.length} wochen={data.weeks}/> {tt("Wochen")} {tt("insgesamt")}</>}:</div>
+        <div className="lbl" style={{marginBottom:6}}>📥 {tt("Importierte Dateien")} ({(sd.imports||[]).length}) — <GeleseneZahl n={data.weeks.length} wochen={data.weeks}/> {tt("Wochen")} {tt("insgesamt")}:</div>
         {sd.imports.slice().sort((a,b)=>String(a.ts).localeCompare(String(b.ts))).map((im,i)=>(
           <div key={i} className="import-log-item"><span>📄 <b>{im.name}</b></span>
             <span className="fns">{im.n} {tt("Wochen")} · {(()=>{try{return new Date(im.ts).toLocaleDateString(activeLocale())}catch{return"";}})()}</span></div>))}
