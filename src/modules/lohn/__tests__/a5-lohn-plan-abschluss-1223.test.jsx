@@ -34,5 +34,5 @@ it("mois clos : « geschlossen » reste, la phrase s'ajoute ; tout lu : rien de 
 });
 it("tant qu'une lecture manque, ni écart au Vormonat, ni « verändert seit dem Abschluss », ni « Unverändert »", () => {
   const L = readFileSync("src/modules/lohn/components/LohnBereich.jsx", "utf8"), M = readFileSync("src/modules/abschluss/components/MonatsAbschluss.jsx", "utf8");
-  expect(L).toContain("vormonatBrutto={planLuecke ? null : vormonatBrutto}"); expect(L).toContain("const abwZu = (!planLuecke && "); expect(L).toContain("if (planLuecke && abzugGesperrt()) return;"); expect(M).toContain("ab.schnappschuss && !abzugSperre "); expect(M).toContain("lohn-abschluss-nicht-vergleichbar");
+  expect(L).toContain("vormonatBrutto={planUnvoll ? null : vormonatBrutto}"); expect(L).toContain("const abwZu = (!planUnvoll && "); expect(L).toContain("if (planUnvoll && abzugGesperrt()) return;"); expect(M).toContain("ab.schnappschuss && !abzugSperre "); expect(M).toContain("lohn-abschluss-nicht-vergleichbar");
 });

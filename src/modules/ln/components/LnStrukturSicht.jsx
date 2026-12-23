@@ -75,7 +75,7 @@ export default function LnStrukturSicht({
   seg, wocheTag = "", file, liste = [], arbeit = [], boxArbeit = [], boxen = [], boxBilanz = {}, karte, boxKarte, fokusKey = "",
   anfragen = null, zurueck = null, zurueckDossiers = null, postfachGelesen = true, postfachFehler = "", onSeg = null,
   klaerungen = null /* { n, knoten } */, pruefHilfe = null, postfach = null,
-  andereWochen = null, planLuecken = null, menage = null, onAnmahnen = null, anmahnenGesperrt = false,
+  andereWochen = null, planUnvolln = null, menage = null, onAnmahnen = null, anmahnenGesperrt = false,
 }) {
   const f = file || LEER;
   // les fichiers déjà dans la file (cartes, envois de MA, retours signés) : l'Eingang du Postfach ne les remontre pas
@@ -158,7 +158,7 @@ export default function LnStrukturSicht({
         {rest.length > 0 && <FehlTage tage={rest} karte={karte} />}
       </LnSec>
       {andereWochen}
-      {planLuecken}
+      {planUnvolln}
       {menage && <Aufklapp titel="Aufräumen" anker="ln.struktur.menage">{() => menage}</Aufklapp>}
       {erledigt.length > 0 &&
         <ErledigtHuelle n={erledigt.length} anker="ln.struktur.erledigt-fehlend">

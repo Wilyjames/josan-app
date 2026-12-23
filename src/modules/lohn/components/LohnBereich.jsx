@@ -509,7 +509,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     () => mitAbzuegen(res, abzuegeJeMitarbeiter({
       antraege: ((vorQ.data || {}).antraege) || [], kraftstoff: az.liste || [], monat: mk, fuhrpark: fpAbzListe || [], sd })),   // lohn:gruppe_maid_1122 (M3.w12b) : `sd` — sous AN, les retenues d'un nom partagé suivent la fiche ; AUS : sans effet
     [res, vorQ.data, az.liste, mk, fpAbzListe, sd]
-  ); const quelleGefallen = useLeseFehler(LOHN_QUELLEN); usePlanUngelesen(); const planFehlt = planZeitraumUngelesen(alleWochen, new Date(+mk.slice(0, 4), +mk.slice(5, 7) - 1, 1, 12), new Date(+mk.slice(0, 4), +mk.slice(5, 7), 0, 12)); const planFrueher = planZeitraumUngelesen(alleWochen, new Date(2000, 0, 1, 12), new Date(+mk.slice(0, 4), +mk.slice(5, 7) - 1, 0, 12)); const planLuecke = planFehlt || planFrueher; const abzugSperre = lohnSperreVon({ abzug: abzugSperreVon([vorQ, { isError: !!az.fehler, error: az.fehler, isLoading: !!az.laedt }, fpAbzugAn ? fpAbzQ : null]), leseFehler: quelleGefallen, azk: azkSperre, planFehlt, planFrueher }); const abzugGesperrt = () => { if (!abzugSperre) return false; toast && toast(tt(abzugSperre.text) + (abzugSperre.detail ? ` (${abzugSperre.detail})` : ""), abzugSperre.art === "fehler" ? "err" : undefined); return true; };   // M3 08.12 (audit Lohn n°10/11) : une lecture de retenues qui court ou est tombée → `resA` sans retenues : ni export ni clôture (modèle azkSperre ; rien n'est calculé ici)
+  ); const quelleGefallen = useLeseFehler(LOHN_QUELLEN); usePlanUngelesen(); const planFehlt = planZeitraumUngelesen(alleWochen, new Date(+mk.slice(0, 4), +mk.slice(5, 7) - 1, 1, 12), new Date(+mk.slice(0, 4), +mk.slice(5, 7), 0, 12)); const planFrueher = planZeitraumUngelesen(alleWochen, new Date(2000, 0, 1, 12), new Date(+mk.slice(0, 4), +mk.slice(5, 7) - 1, 0, 12)); const planUnvoll = planFehlt || planFrueher; const abzugSperre = lohnSperreVon({ abzug: abzugSperreVon([vorQ, { isError: !!az.fehler, error: az.fehler, isLoading: !!az.laedt }, fpAbzugAn ? fpAbzQ : null]), leseFehler: quelleGefallen, azk: azkSperre, planFehlt, planFrueher }); const abzugGesperrt = () => { if (!abzugSperre) return false; toast && toast(tt(abzugSperre.text) + (abzugSperre.detail ? ` (${abzugSperre.detail})` : ""), abzugSperre.art === "fehler" ? "err" : undefined); return true; };   // M3 08.12 (audit Lohn n°10/11) : une lecture de retenues qui court ou est tombée → `resA` sans retenues : ni export ni clôture (modèle azkSperre ; rien n'est calculé ici)
   // Les anomalies GRAVES + les vacations payées zéro euro : c'est cela qui
   // doit empêcher de fermer un mois. Mêmes lignes que le panneau §8.2.
   // Le 3ᵉ argument est la date du jour : c'est ici qu'on connaît le calendrier,
@@ -704,7 +704,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   });
   const abschlussSatz = abschlussQ.data || null;
   // 04.11.2026 · AUD-D16-G5-001 — staging : octobre « geschlossen am 08.10.2026 (erzwungen) », photo 9.897,60 €, tableau 35.203,92 € ; l'écart ne se disait que sous le tableau. Règle tenue (UEBERGABE §7 (1) : après un Nachtrag, le chiffre nouveau ET « ⚠ Der Monat hat sich seit dem Abschluss verändert ») : le tableau reste vivant (décision 40, le Nachtrag s'y voit), la PHOTO est nommée comme référence au-dessus, et un export de ce mois demande d'abord (le fichier porte déjà photo et écart, VERMERK_SPALTEN).
-  const abwZu = (!planLuecke && abschlussSatz && abschlussSatz.status === "geschlossen" && abschlussSatz.schnappschuss) ? abweichungZumSchnappschuss(abschlussSatz.schnappschuss, resA) : null;
+  const abwZu = (!planUnvoll && abschlussSatz && abschlussSatz.status === "geschlossen" && abschlussSatz.schnappschuss) ? abweichungZumSchnappschuss(abschlussSatz.schnappschuss, resA) : null;
   const abwZuSichtbar = !!(abwZu && ((abwZu.damals != null && Math.abs(abwZu.differenz) >= 1) || (abwZu.auszahlungDifferenz != null && Math.abs(abwZu.auszahlungDifferenz) >= 1)));
   const abweichungFreigeben = async () => !abwZuSichtbar || !!(await frage({ titel: tt("Der Monat hat sich seit dem Abschluss verändert"), text: `${tt("Abschluss-Stand")}: ${euro(abwZu.damals)} · ${tt("aktuell")}: ${euro(abwZu.jetzt)} (${abwZu.differenz > 0 ? "+" : ""}${euro(abwZu.differenz)})`, details: tt("Die Datei zeigt den aktuellen Stand; Abschluss-Brutto und Abweichung stehen in den letzten Spalten."), okLabel: tt("Datei jetzt erstellen"), gefahr: false }));
 
@@ -784,7 +784,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // service reste le dernier recours quand aucune personne n'est nommée.
   const freigabeAkteur = () => akteurPerson(verlaufAkteur()) || tt("Lohnbuchhaltung");
   const [freigabeWartet, setFreigabeWartet] = useState({}); const [gesteZustand] = useState(() => ({})); const wartKey = (name, A = null) => (schalterAn(FIX_GROS1) ? maIdVon(name, A) : name);   /* gros-1 n°16/18 */ const freigeben = async (name, auszahlung = null, A = null) => {
-    { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "freigeben", () => freigeben(name, auszahlung, A)); if (g) return g; } if (planLuecke && abzugGesperrt()) return;   // gros-1 n°18 : un geste à la fois
+    { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "freigeben", () => freigeben(name, auszahlung, A)); if (g) return g; } if (planUnvoll && abzugGesperrt()) return;   // gros-1 n°18 : un geste à la fois
     // 05.09.2026 · S24 — LE CADENAS PARLE AVANT LA QUESTION. La porte refuse
     // de toute façon (`lohnRepository.dokumentSperre`, seule autorité) ; on ne
     // pose pas une question dont la réponse « oui » ne peut que se cogner.
@@ -1047,7 +1047,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           on déroule le tableau ensuite. C'est l'ordre du travail réel. */}
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
         vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
-        vormonatBrutto={planLuecke ? null : vormonatBrutto} auszahlungBisher={resA.summe.auszahlung} onZiel={onZiel} vormonate={planLuecke ? null : vormonate}
+        vormonatBrutto={planUnvoll ? null : vormonatBrutto} auszahlungBisher={resA.summe.auszahlung} onZiel={onZiel} vormonate={planUnvoll ? null : vormonate}
         kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} abschluss={abschlussSatz} sperre={abzugSperre} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenWelt} profil={drole} onGehZu={onZiel || null} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>
