@@ -99,6 +99,8 @@ export const MA3_PROFIL = Object.freeze([
   Object.freeze(["{tt(\"Adresse\")}", "📍"]),
   Object.freeze(["{tt(\"Kontakt\")}", "☎"]),
   Object.freeze(["{tt(\"Baustelle\")}", "🏗"]),
+  Object.freeze(["fgMeine.length || nurLesen ? ", ""]),
+  Object.freeze([" : \"Mit wem du fährst, wann und wo ihr euch trefft. Du kannst nicht mitfahren? Schreib der Disposition im Team.\"", ""]),
   Object.freeze(["Diese Seite erklären", "Ersteinrichtung ansehen (erste Anmeldung)"]),
 ]);
 // C2-SPERRE lot 1 (65c634ae928, ordre du Chef 23.12 : « sans la Sperre il ne doit y avoir aucun blocage », sans clé) : le Wochenplan dit « Nachweis abgelaufen »

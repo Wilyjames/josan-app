@@ -59,13 +59,13 @@ export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = n
 }
 
 /** Le héros « Heute » : la Schicht du jour, les points ouverts de Für dich, et « Ich bin da » (D2). */
-import { tagesStand, anwesenDerSchicht, anwesenGemerkt } from "../maHeute/tagesStand.js";
+import { tagesStand, anwesenDerSchicht } from "../maHeute/tagesStand.js"; import { useAnwesen } from "../maHeute/useAnwesen.js"; import { vorOrtZuFrueh } from "../maHeute/vorOrtAb.js";
 import { heldOhneEinsatz, naechsteSchicht, laufendeSchicht, schichtZeit } from "./heldImmer.js";
 
 export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null, eigeneLesung = true }) {
   const alleSchichten = useMaSchichten(data, name);
   const baustellen = useMaBaustellen(data, name);
-  const sa = useSonstigeAntraege();
+  const sa = useSonstigeAntraege(); const anwesen = useAnwesen((me && me.id) || "");
   const [offen, setOffen] = useState({ n: 0, ue: 0 });
   const [busy, setBusy] = useState(false);
   const s = useMemo(() => laufendeSchicht(alleSchichten, new Date(), { tagFehler: checkinTagFehler, findetStatt: schichtFindetStatt, heutige: heutigeSchicht }), [alleSchichten]);   // rev-mateam X3
@@ -79,7 +79,7 @@ export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null, 
   // le fil Bau du jour : celui qui réunit ce Kasten (maBaustellen groupe par Baustelle, n°485)
   const bau = s ? baustellen.find((b) => b.weekTag === s.weekTag && Array.isArray(b.blocks) && b.blocks.includes(s.block)) : null;
   const ref = s && me ? checkinRef({ tag: s.weekTag }, { block: s.block, tag: s.tag }, me.id) : null;
-  const stPlan = s && me ? tagesStand({ anw: anwesenDerSchicht(anwesenGemerkt(me.id), { weekTag: s.weekTag, block: s.block, tag: s.tag, name }) }) : null;   // MA-1 (23.12) : « Vor Ort » dit au Plan
+  const stPlan = s && me ? tagesStand({ anw: anwesenDerSchicht(anwesen, { weekTag: s.weekTag, block: s.block, tag: s.tag, name }) }) : null;   // MA-1 (23.12) : « Vor Ort » dit au Plan
   const da = ref ? schonEingecheckt(sa.checkins, ref) || !!(stPlan && stPlan.st !== "unterwegs") : false;
   const checkin = useCallback(async () => {
     if (nurLesen || !ref || busy || !s) return;
@@ -90,10 +90,10 @@ export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null, 
     } finally { setBusy(false); }
   }, [nurLesen, ref, busy, s, sa, me, toast]);
   // FIX-TEAM 09.11 (ordre de Proprietaire) : la carte verte TOUJOURS — sans Einsatz aujourd'hui, la variante « Heute kein Einsatz »
-  const held = s ? { konvId: bau ? bau.id : null, zeit: s.uhrzeit || "", titel: String(s.baustelle || ""), ort: String(s.funktion || ""), offen: offen.n, ueberfaellig: offen.ue, da, busy }
+  const held = s ? { konvId: bau ? bau.id : null, zeit: s.uhrzeit || "", titel: String(s.baustelle || ""), ort: String(s.funktion || ""), offen: offen.n, ueberfaellig: offen.ue, da, busy, frueh: da ? null : vorOrtZuFrueh(schichtStartIso(s.datum, s.uhrzeit)) }
     : { ...heldOhneEinsatz(naechsteSchicht(alleSchichten)), offen: offen.n, ueberfaellig: offen.ue, da: false, busy: false };
   // B1-r5 : monde palette → le héros de team.png (texte et compte de l'image) ; le geste « Ich bin da » reste le vrai (da, busy)
   const pal = usePaletteTeam();
-  const heldOut = pal ? { ...pal.held, konvId: held ? held.konvId : pal.held.konvId, da, busy } : held;
+  const heldOut = pal ? { ...pal.held, konvId: held ? held.konvId : pal.held.konvId, da, busy, frueh: held.frueh || null } : held;
   return { held: heldOut, checkin, offen: pal ? { n: pal.held.offen, ue: pal.held.ueberfaellig } : offen };
 }

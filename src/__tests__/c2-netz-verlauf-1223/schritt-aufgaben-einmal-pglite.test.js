@@ -1,5 +1,5 @@
 // ============================================================
-//  SRV2-SCHNELL (23.12.2026, compte 4) · 20261223630000_schritt_aufgaben_einmal_1223 (PGlite, arbre entier, monde de banc).
+//  C2-VITESSE-SERVEUR, d'après SRV2-SCHNELL (23.12.2026) · 20261223643000_schritt_aufgaben_einmal_1223 (PGlite, arbre entier, monde de banc).
 //   ① mêmes lignes pour chaque Ablauf et chaque durée, sur des tâches de toute forme (statuts, dates étranges, sans id, pas un objet, « _ » joker) ;
 //      liste vide, absente, cassée, pas un tableau, ligne absente ;
 //   ② la copie suit la donnée : dans UNE instruction qui écrit la liste, l'efface, et annule une écriture, même suite de réponses ;
@@ -13,7 +13,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltBauen, KONTEN } from "../../../scripts/r33/boot-bank/welt.mjs";
 
 const lies = (f) => __anwenden(() => fs.readFileSync(path.join(process.cwd(), f), "utf8"));
-const MIG = lies("supabase/migrations/20261223630000_schritt_aufgaben_einmal_1223.sql"); const INV = lies("supabase/rollback/20261223630000_schritt_aufgaben_einmal_1223_inverse.sql");
+const MIG = lies("supabase/migrations/20261223643000_schritt_aufgaben_einmal_1223.sql"); const INV = lies("supabase/rollback/20261223643000_schritt_aufgaben_einmal_1223_inverse.sql");
 const KATALOG = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/ablaeufe-prod-20261207-nach-v1.json"), "utf8")).ablaeufe;   // sans aucun nom de personne
 const PROD = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/guten-tag-1215/fixtures/carte-prod-entlasten-aus-plus5.json"), "utf8"));
 const IDS = [...KATALOG.map((a) => a.id), "a_b", "aXb", "gibt_es_nicht", "", null];
@@ -56,8 +56,10 @@ beforeAll(async () => {
 }, 300000);
 afterAll(async () => { await db?.close(); });
 
-describe("20261223630000 : les tâches des Abläufe décodées une fois", () => {
-  it("①②③④", async () => {
+describe("20261223643000 : les tâches des Abläufe décodées une fois", () => {
+  it.each([["1 à 40, comme en production", true, "c6908a8daa4358a5a37c8cc6872b2fc1"], ["1 à 8", false, "9ec022351b05f3f2b2eed76a551c9f4f"]])("①②③④ étapes %s", async (_, an, md5) => {
+    await db.exec(INV); await q("update public.app_config set value = value || '{\"concept:jumeau_ablaeufe_1216\":\"an\"}' where key = 'read_from'"); await q("select public.jumeau_nr_filter_setzen($1)", [an]);
+    expect((await q("select md5(replace(prosrc, E'\\r', '')) m from pg_proc where proname = 'zwilling_schritt_aufgaben'"))[0].m).toBe(md5);   // le corps lu en production le 23.12.
     const a = await aufnahme(); const ff = await alle();
     await db.exec(MIG); const b = await aufnahme();
     for (const k of Object.keys(a)) expect(b[k], k).toEqual(a[k]);
@@ -66,7 +68,8 @@ describe("20261223630000 : les tâches des Abläufe décodées une fois", () => 
     expect(a.datum).toMatch(/^fehler 22/); expect(a.datumAndere).toEqual([]); expect(a["regler/chefin"], String(a["regler/chefin"])).toBeTypeOf("object"); expect(a["regler/chefin"].ziele.some((z) => z.ist.anzahl > 0)).toBe(true); expect(a["regler/mitarbeiter"]).toMatch(/^fehler/);
     const einmal = await alle(); await db.exec(MIG); expect(await alle()).toBe(einmal);
     for (let r = 0; r < 2; r++) { await db.exec(INV); expect(await alle()).toBe(ff); }
+    const echt = (await q("select pg_get_functiondef('public.zwilling_schritt_aufgaben(text,integer)'::regprocedure) d"))[0].d;
     await db.exec("create or replace function public.zwilling_schritt_aufgaben(p_modell text, p_tage int) returns table(nr int, erstellt timestamptz, erledigt timestamptz, storniert boolean) language plpgsql stable security definer set search_path = '' as $$ begin return; end $$");
-    await db.exec(MIG); expect((await q("select prosrc from pg_proc where proname = 'zwilling_schritt_aufgaben'"))[0].prosrc).toBe(" begin return; end ");
+    await db.exec(MIG); expect((await q("select prosrc from pg_proc where proname = 'zwilling_schritt_aufgaben'"))[0].prosrc).toBe(" begin return; end "); await db.exec(echt); expect(await alle()).toBe(ff);
   }, 300000);
 });

@@ -57,7 +57,7 @@ describe("Vertrag", () => {
 describe("Schalter", () => {
   it("AUS: kein Ohr ; an: nur seines", () => {
     expect(fassungAntwortAn(() => "an")).toBe(false); expect(fassungAntwortAn(() => { throw new Error("x"); })).toBe(false);
-    const n = (...an) => { const e = handFensterMelden({ a: 1 }, (k) => an.includes(k)); return e ? e.props.children.length ?? 1 : 0; };
+    const n = (...an) => { const e = handFensterMelden({ a: 1 }, (k) => an.includes(k), () => "master"); return e ? e.props.children.length ?? 1 : 0; };
     expect(n()).toBe(0); expect(n(FASSUNG_ANTWORT_SCHALTER)).toBe(1); handFensterMelden(null, () => false);
   });
 });
