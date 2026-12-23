@@ -16,6 +16,9 @@
 //  damit die Bank sieht, was sie nicht kann.
 // ============================================================
 
+/** Une colonne `date` sort de PostgREST en « 2026-12-28 », jamais en horodatage (PGlite en ferait un Date, donc « …T00:00:00.000Z »). 1082 = date. */
+const WIE_POSTGREST = { parsers: { 1082: (w) => w } };
+
 const ident = (s) => {
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(s)) throw new Error("Bezeichner: " + s);
   return '"' + s + '"';
@@ -191,7 +194,7 @@ export class PgRest {
     const werte = namen.map((k) => { const v = args[k]; const typ = (art.typen || [])[(art.namen || []).indexOf(k)]; return v !== null && typeof v === "object" ? (Array.isArray(v) && (typ ? typ.endsWith("[]") : v.every((x) => typeof x === "string")) ? v : json(v)) : v; });   // P063-H2 : un tableau part en tableau quand le PARAMÈTRE en est un (bigint[] : « malformed array literal "[1]" »), en JSON sinon — comme PostgREST
     const aufruf = `public.${ident(name)}(${namen.map((k, i) => `${ident(k)} => $${i + 1}`).join(", ")})`;
     const satz = art.proretset || art.typtype === "c" ? `select * from ${aufruf}` : `select ${aufruf} as v`;
-    const r = await this.alsKonto(sub, (tx) => tx.query(satz, werte));
+    const r = await this.alsKonto(sub, (tx) => tx.query(satz, werte, WIE_POSTGREST));
     let aus;
     if (art.proretset) aus = r.rows;
     else if (art.typtype === "c") aus = r.rows[0] || null;
@@ -241,7 +244,7 @@ export class PgRest {
     } else if (method === "DELETE") {
       satz = `delete from ${t}${filterSql(p, werte)} returning ${selectSql(sel)}`;
     } else throw new Error("Methode nicht unterstützt: " + method);
-    const r = await this.alsKonto(sub, (tx) => tx.query(satz, werte));
+    const r = await this.alsKonto(sub, (tx) => tx.query(satz, werte, WIE_POSTGREST));
     const rows = r.rows;
     const status = method === "POST" ? 201 : 200;
     const kopf = {};
