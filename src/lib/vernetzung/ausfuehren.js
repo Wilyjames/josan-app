@@ -85,7 +85,7 @@ export const EINMAL_SCHALTER = "fix:vernetzung_einmal_1223";
 const einmalAn = () => { try { return schalterAn(EINMAL_SCHALTER) === true; } catch { return false; } };
 const NICHT_DRAN = Object.freeze(["laeuft", "schon", "stopp"]);   // une autre session l'a, il est déjà fait, ou le Bereich est arrêté : rien d'écrit, pas une erreur
 /**
- * Z2 (23.12.2026, ordre du Chef : « visible immediate stop ») — UN STOPP RETIENT AUSSI L'ORDRE DÉJÀ PRÉPARÉ (clé zwilling:nach_planspiel_1223, AUS : hier).
+ * Z2 (23.12.2026) — UN STOPP RETIENT AUSSI L'ORDRE DÉJÀ PRÉPARÉ (clé zwilling:nach_planspiel_1223, AUS : hier).
  * La réservation du serveur (20261223205000) relit le Stopp dans la même transaction et ne laisse passer qu'une session : elle est donc toujours
  * demandée sous cette clé. Fonction absente du serveur : le Stopp est relu ici. Retenu = rien d'écrit, l'ordre reste « faellig » et repart au passage
  * suivant après « Wieder starten ». Stopp illisible = pas exécuté, et dit.
