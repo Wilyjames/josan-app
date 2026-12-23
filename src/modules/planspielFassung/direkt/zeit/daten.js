@@ -43,11 +43,12 @@ export function datenAus(q, { berlinTag, heute }) {
   quelle('Abweichungen', 'abweichungen', (l) => L(l).forEach((n) => setz(`abweichung:${n.id}`, NIE, NIE, f(n.createdAt, 'in der App angelegt'), n.frist ? { z: 'da', t: `bis ${tx(n.frist)}`, was: 'Frist zur Behebung' } : NIE)))
   quelle('Rechnungen', 'rechnungen', (l) => L(l).forEach((r) => r.nr && setz(`rechnung:${r.nr}`, spanne(r.von, r.bis, 'Leistung'), NIE, r.datum ? { z: 'da', t: tx(String(r.datum).slice(0, 10)), was: 'Rechnungsdatum' } : { z: 'leer', was: 'Rechnungsdatum' }, r.faellig ? { z: 'da', t: `zahlbar bis ${tx(String(r.faellig).slice(0, 10))}`, was: 'fällig' } : { z: 'leer', was: 'fällig' })))
   // Schichten et Leistungsnachweise de la semaine : le jour vient du plan, le reste des constats
+  const abW = q.seit ? ` seit ${de(q.seit)}` : ''   // der Verlauf ist erst ab diesem Tag gelesen (nachfrage.js)
   quelle('Wochenplan', 'schichten', (l) => L(l).forEach((s) => {
     const v = (k) => (q[k] ? q[k](s) : undefined), konst = v('konstat'), nachweis = v('nachweis'), zuerst = v('ersterEintrag')
     const passiert = { z: 'da', t: `${de(s.tag)}${s.uhrzeit ? `, ${s.uhrzeit} Uhr` : ''}`, was: s.ende == null ? '' : s.ende > s.jetzt ? 'steht noch bevor oder läuft' : 'vorbei' }
     const nichtDa = (n) => ({ z: 'ng', was: n })
-    setz(`schicht:${s.b}-${s.d}`, passiert, konst === undefined ? nichtDa('Durchführung') : konst ? f(konst, 'Durchführung eingetragen') : { z: 'leer', was: 'Durchführung' }, zuerst === undefined ? nichtDa('Verlauf') : zuerst ? f(zuerst, 'erster Eintrag im Verlauf') : { z: 'leer', was: 'kein Eintrag im gelesenen Verlauf' }, { z: 'da', t: de(s.tag), was: 'nur an diesem Tag' })
+    setz(`schicht:${s.b}-${s.d}`, passiert, konst === undefined ? nichtDa('Durchführung') : konst ? f(konst, 'Durchführung eingetragen') : { z: 'leer', was: 'Durchführung' }, zuerst === undefined ? nichtDa('Verlauf') : zuerst ? f(zuerst, 'erster Eintrag im Verlauf' + abW) : { z: 'leer', was: 'kein Eintrag im gelesenen Verlauf' + abW }, { z: 'da', t: de(s.tag), was: 'nur an diesem Tag' })
     setz(`ln:${s.montag}:${s.b}-${s.d}`, passiert, nachweis === undefined ? nichtDa('Leistungsnachweise') : f(nachweis && nachweis.ts, 'eingereicht'), { z: 'nie', was: 'die Einreichung ist zugleich der Eintrag' }, NIE, [['Geprüft', da(nachweis && nachweis.geprueftAm)]])
   }))
   return { d, ng }

@@ -50,7 +50,7 @@ describe("la personne et la Schicht", () => {
   it("Nachweise : jugés au jour de la Schicht, pas à aujourd'hui", () => {
     expect(g(verbundenEins({ art: "schicht", sid: "s1" }, VOLL, { darf: alles }), "nachweise").eintraege[0].ton).toBe("ok");
     const s2 = g(verbundenEins(OBJ.schicht, VOLL, { darf: alles }), "nachweise").eintraege;
-    expect(s2.find((e) => e.haupt === "Anna Muster")).toMatchObject({ text: "abgelaufen", ton: "rot" });
+    expect(s2.find((e) => e.haupt === "Anna Muster")).toMatchObject({ text: "dann abgelaufen", ton: "rot" });   // MA-1 : valable aujourd’hui, le dernier jour ; plus à la Schicht
     expect(s2.find((e) => e.haupt === "Ben Probe")).toMatchObject({ text: "keine Sperre", ton: "ok" });   // la règle de la maison : une pièce absente ne sperrt que si elle le dit
   });
   it("la demande porte sa clé d'arrivée", () => { expect(g(verbundenEins(OBJ.person, VOLL, { darf: alles }), "antraege").eintraege[0].ziel).toEqual({ view: "abwesenheiten", such: "abw:urlaub:a1" }); });

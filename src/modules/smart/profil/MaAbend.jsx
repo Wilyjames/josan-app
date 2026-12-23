@@ -2,7 +2,7 @@
 import { useInsertionEffect } from "react";
 import { tt } from "../../../i18n.js";
 import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";
-import { maAbend, maGeaendert } from "./maAbend.js";
+import { maGeaendert } from "./maAbend.js";
 import { profilTagStil } from "./stil.js";
 import { tagKurz } from "./tagWorte.js";
 
@@ -39,8 +39,9 @@ export function MaGeaendertAnsicht({ l, onPlan = null }) {
     </section>
   );
 }
-export default function MaAbend({ lage, data, person, jetzt, onPlan }) {
+export default function MaAbend({ data, person, jetzt, onPlan }) {
   if (!zwillingEinsAn()) return null;
   const zeit = jetzt instanceof Date ? jetzt : new Date();
-  return <><MaGeaendertAnsicht l={maGeaendert({ data, person, jetzt: zeit })} onPlan={onPlan} /><MaAbendAnsicht a={maAbend({ lage, data, person, jetzt: zeit })} onPlan={onPlan} /></>;
+  // MA-1 23.12 : la carte « Morgen » attend sa place sous la Schicht (elle poussait « Feierabend » vers le bas)
+  return <MaGeaendertAnsicht l={maGeaendert({ data, person, jetzt: zeit })} onPlan={onPlan} />;
 }
