@@ -54,4 +54,10 @@ describe('les cas et le calcul sont ceux de la page', () => {
     for (const [i, t] of l) { const m = erfahrungSatz(B.ged, +i); if (m) expect([i, t.toLowerCase().startsWith(m.toLowerCase())]).toEqual([i, true]); else expect([i, t]).toEqual([i, expect.stringMatching(/nicht geantwortet|Keine Antworten/)]) }
   })
   it('les heures s’écrivent comme dans la page', () => { expect([std(40.45), std(7.9), std(1148.6), std(96)]).toEqual(['40,5 Std.', '7,9 Std.', '1.148,6 Std.', '96 Std.']) })
+  it('fehlt und abgelehnt : zwei Wörter, eine Summe ; ohne Ablehnung oder ungelesen bleibt der Satz', () => {
+    const haus = (n, k) => ({ D1: { def: {}, h: { berichte: { r: [{ n: 'Nachweis einholen', d: Array(n).fill(0) }, ...(k == null ? [] : [{ n: 'Korrektur', d: Array(k).fill(0) }])] } } } }), l = (n, k) => { const r = FRAGEN.ln_fehlen.lies(haus(n, k)); return [r.zahl, r.satz] }
+    expect(l(2, 1)).toEqual([2, '2 Leistungsnachweise fehlen diese Woche für beendete Schichten, dazu 1 abgelehnt: zusammen 3 offen.'])
+    expect(l(0, 1)).toEqual([0, 'Diese Woche fehlt kein Leistungsnachweis, aber 1 ist abgelehnt und noch offen.'])
+    for (const k of [0, null]) expect(l(2, k)).toEqual([2, '2 Leistungsnachweise fehlen diese Woche für beendete Schichten.'])
+  })
 })
