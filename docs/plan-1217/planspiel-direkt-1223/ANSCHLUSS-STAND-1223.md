@@ -99,7 +99,7 @@
 Le Showroom (fil d'échange de la Disposition) n'était pas dans le premier compte. Il n'est pas lu : ce sont des textes de messages.
 
 ## L'app et la ville donnent-elles le même nombre ?
-Le script `seite/abnahme/abgleich-76.mjs` ouvre chaque écran et compare. Dans le banc, avec la vraie page et des données inventées : identiques : 39 · nicht veridentiques :bar 31 · différents : 3 · vides dans l’app : 7. Les écarts :
+Le script `seite/abnahme/abgleich-76.mjs` ouvre chaque écran et compare. Dans le banc, avec la vraie page et des données inventées : 39 lignes identiques, 3 différentes, 7 vides dans l’app, 31 pas comparables (certains écrans donnent deux lignes). Les écarts :
 - **Ziele** : 1 dans l'app, 2 dans la ville, qui montre aussi le but d'hier.
 - **Kosten-Zuordnung** : 6 et 7, la ville ajoute une carte « Kosten ohne Baustelle ».
 - **WhatsApp** : 1 et 2, l'écran compte seulement les personnes qu'il peut relancer.
