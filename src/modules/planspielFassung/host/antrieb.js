@@ -15,9 +15,10 @@ import { ALLES } from './horchen.js'
  * @param o.kontext    (alt) => K                             (kontext.js, avec le client et le profil)
  * @param o.gib        ({ gelesen, werte, nichtGelesen, lesung }) => void      à la fin de chaque passage
  * @param o.gibDran    ({ dran, faelle }) => void
+ * @param o.gibWege    (WEGE) => void
  * @param o.arbeitet   (bool) => void
  */
-export function antriebNeu({ teile, kontext, gib, gibDran = () => {}, arbeitet = () => {}, ...dauer }) {
+export function antriebNeu({ teile, kontext, gib, gibDran = () => {}, gibWege = () => {}, arbeitet = () => {}, ...dauer }) {
   let lebt = true, D = null, holt = null, T = [], jetzt = null, stand = null
   const gut = new Map(), zustand = new Map(), wann = new Map()   // gut : nom → dernière bonne valeur ; zustand : Teil → dernier état ; wann : Teil → dernière vraie lecture
   const ruf = (f, x) => { try { f(x) } catch (e) { console.error(e) } }
@@ -26,6 +27,7 @@ export function antriebNeu({ teile, kontext, gib, gibDran = () => {}, arbeitet =
     zustand.set(e.name, e); if (e.zustand !== 'fertig') return
     wann.set(e.name, jetzt.jetzt); for (const w of t.liefert) gut.set(w, jetzt.werte.get(w))
     if (t.liefert.includes('DRAN')) ruf(gibDran, { dran: gut.get('DRAN'), faelle: gut.get('FAELLE') || null })
+    if (t.liefert.includes('WEGE')) ruf(gibWege, gut.get('WEGE'))
   }
   const fertig = (s) => {
     if (!lebt) return

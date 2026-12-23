@@ -8,6 +8,7 @@
 import { nachricht, vonSeite, startFehlt, bloeckeVon, iso, SEITE, BLOECKE } from './protokoll.js'
 import { fuerProfil, siehtBetraege } from '../direkt/ohneBetraege.js'
 import { dranSeite } from '../direkt/dranSeite.js'
+import { wegeSeite } from '../direkt/teile/wege.js'
 
 export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000
 
@@ -39,6 +40,7 @@ export function buehneNeu({ antrieb, horcher, letzteHolen = async () => null, ur
       senden(jetzt)
     },
     gibDran: ({ dran: d, faelle }) => dranSenden(dranSeite({ dran: d, faelle })),
+    gibWege: (w) => { const s = wegeSeite(w); if (s) post('wege', { wege: s }) },   // un changement passe une fois dans la ville, avant la nouvelle lecture ; jamais répété
     arbeitet: (an) => { liest = an; puls(); if (!an && !jetzt && !letzte && bild.phase === 'laden') setz({ phase: 'fehler', grund: 'daten' }) },   // le premier passage est fini et il manque de quoi dessiner : dit, et relu tout seul
   })
   const lesen = () => { if (erstT === null) return; abbrechen(erstT); erstT = null; if (lebt) A.wecken() }

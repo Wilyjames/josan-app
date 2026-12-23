@@ -22,6 +22,7 @@ describe('protokoll', () => {
     for (const e of [{ origin: 'https://b.de', source: f, data: d }, { origin: 'https://a.de', source: {}, data: d }, { origin: 'https://a.de', source: f, data: { ...d, von: 'josan-app' } }, { origin: 'https://a.de', source: f, data: { ...d, art: 'stand' } }, { origin: 'https://a.de', source: f, data: 'bereit' }]) expect(vonSeite(e, o)).toBe(null)
     expect(vonSeite({ origin: 'https://a.de', source: undefined, data: d }, { ursprung: 'https://a.de', fenster: undefined })).toBe(null)
   })
+  it('Entscheidungen reisen in d3, wenn sie gelesen sind', () => { expect(bloeckeVon(new Map([['ENTSCHIEDEN', { a: 1 }]])).d3).toEqual({ entschieden: { a: 1 } }); expect(bloeckeVon(new Map([['ENTSCHIEDEN', null]])).d3).toEqual({}) })
   it('gibt nur die Blöcke der Seite weiter', () => { expect(bloeckeVon(new Map([['BAU', { geheim: 1 }], ['D1', { a: 1 }], ['D2', 2], ['Z_kern', { k: 1 }], ['Z_kom', { m: 1 }]]))).toEqual({ d1: { a: 1 }, d2: 2, d3: { kern: { k: 1 }, kom: { m: 1 } } }) })
 })
 describe('sagen', () => {
@@ -117,6 +118,11 @@ describe('bühne', () => {
   })
   it('wieder geöffnet: sofort der letzte Stand dieser Sitzung, aber nie der eines anderen Kontos', async () => {
     const W = welt(); await W.B.los(); W.pass(voll(), 42000); W.B.stop(); const X = welt(); await X.B.los(); X.von('bereit'); expect(X.art('stand')[0]).toMatchObject({ quelle: 'letzte', gelesen: '1970-01-01T00:00:42.000Z' }); expect(X.A.wecken).not.toHaveBeenCalled(); X.von('gezeigt'); expect(X.A.wecken).toHaveBeenCalledTimes(1); X.B.stop(); const Y = welt({ wer: 'konto-2' }); await Y.B.los(); Y.von('bereit'); expect(Y.art('stand')).toEqual([]); Y.B.stop()
+  })
+  it('ein Weg geht einmal zur Seite: nichts bei „kein Wechsel“ oder „nicht gelesen“, und nach dem Neuladen kein zweites Mal', async () => {
+    const W = welt(), l = [{ id: 'fuhrpark:1', von: 'fuhrpark', name: 'x', bruecken: ['fahrzeug'], orte: [], text: 'x', art: 'zu' }]; await W.B.los(); W.von('bereit')
+    W.G.gibWege({ um: 'a', l: [], basis: {}, nichtGelesen: null }); W.G.gibWege({ um: 'b', l, basis: {}, nichtGelesen: 'nicht gelesen' }); W.G.gibWege(null); expect(W.art('wege')).toHaveLength(0)
+    W.G.gibWege({ um: 'c', l, basis: { geheim: 1 }, nichtGelesen: null }); expect(W.art('wege').map((x) => x.wege)).toEqual([{ um: 'c', l }]); W.von('bereit'); expect(W.art('wege')).toHaveLength(1)
   })
   it('Übergabe: einmal mit Bewegung, nach einem Neuladen nur noch, wo sie liegt', async () => {
     const W = welt(), d = { gelesen: 'x', nichtGelesen: [], hand: [{ id: 'v', von: 'a', nach: 'b' }] }; await W.B.los(); W.von('bereit'); W.G.gibDran({ dran: d, faelle: [] }); expect(W.art('dran').at(-1).dran.h).toHaveLength(1); W.von('bereit'); W.pass(voll(), 9); expect(W.art('dran').at(-1).dran.h).toEqual([]); W.G.gibDran({ dran: { ...d, nichtGelesen: ['Aufgaben'] }, faelle: [] }); expect(W.art('dran').at(-1).dran.h).toEqual([]); W.B.stop()
