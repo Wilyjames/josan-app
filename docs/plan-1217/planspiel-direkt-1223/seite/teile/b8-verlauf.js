@@ -56,8 +56,8 @@ const VERLAUFK = (() => {
 })();
 window.VERLAUFK = VERLAUFK;
 function pVerlauf() {
-  const V = VERLAUFK, de0 = n => n.toLocaleString('de-DE'), tabs = `<div class="vkt vkt2" role="tablist">${[[0, 'Was ist passiert?'], [2, 'Was die App gelernt hat']].map(([i, n]) => `<button role="tab" aria-selected="${(S.verl === 2) === (i === 2)}" class="${(S.verl === 2) === (i === 2) ? 'an' : ''}" data-do="verl:${i}">${n}</button>`).join('')}</div>`;
-  if (S.verl === 2) return GED.tafel(tabs);   /* Gelernt: Überblick, Entscheidungen, Antworten, Vorhersage (gelernt.js) */
+  const V = VERLAUFK, de0 = n => n.toLocaleString('de-DE'), tabs = funktionen('Alles im Verlauf', [['verl:0', 'Was ist passiert?', S.verl !== 2, 'clock'], ['verl:2', 'Was die App gelernt hat', S.verl === 2, 'memo'], ['live', 'Noch einmal abspielen', false, 'play', 'Die letzten echten Einträge laufen noch einmal durch die Stadt'], ...(typeof WOCHE !== 'undefined' && WOCHE.da() ? [['woche:0', 'Wochen davor', false, 'cal', 'Vergangene Wochen, jede Baustelle mit ihrem Stand']] : [])]);
+  if (S.verl === 2) return GED.tafel('');   /* Gelernt: Überblick, Entscheidungen, Antworten, Vorhersage (gelernt.js) */
   if (!NE) return teil(chip('Aufgezeichnet', C.blau) + `<h2>Was ist passiert?</h2><p>${FAKT[0].l}</p>` + tabs) + `<div class="tun">${kn('modus:0', 'Zurück zu Jetzt', 'live')}</div>`;
   const wahl = `<div class="vtage" role="group" aria-label="Tag wählen">${TAGL.map((q, i) => `<button class="${!S.verl && i === S.tag ? 'an' : ''}" data-do="tag:${i}">${V.tagW(q.t).replace(/^(\w\w \d\d\.)\d\d\.$/, '$1')}</button>`).reverse().join('')}<button class="${S.verl === 1 ? 'an' : ''}" data-do="verl:1" title="Die letzten 24 Stunden">24 Std.</button><!--davor--></div>`;
   let d = S.verl === 1 ? V.tag24() : V.vonTag(S.tag), g = V.gruppen(d), wann = S.verl === 1 ? 'In den letzten 24 Stunden' : V.tagW(TAGL[S.tag].t).replace(/^(\w\w \d\d\.\d\d\.)$/, 'Am $1'), vor = '';
