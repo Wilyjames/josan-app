@@ -1,8 +1,8 @@
 // ============================================================
 //  A3-PERSONAL (23.12.2026) — LE VERLAUF ET LES DONNÉES D'UNE PERSONNE (20261223520300).
 //  Vraies sessions contre PGlite, droits copiés de la production, les trois portes de lecture.
-//   ⓪ AVANT : einsatzleiter et verwaltung lisent anniversaire, adresse, téléphone, e-mail sans avoir l'écran ;
-//   ① posée, clé AUS : identique ; ② clé AN : « — » pour eux, la ligne reste ; les profils avec l'écran : identique ;
+//   ⓪ AVANT : six profils lisent anniversaire, adresse, téléphone, e-mail d'avant et d'après ;
+//   ① posée, clé AUS : identique ; ② clé AN : « Telefon geändert » pour TOUS, la ligne reste, la lecture directe ne la rend plus ;
 //   ③ rejouée : inchangée ; INVERSE : les deux masques reviennent à l'octet.
 //  Monde inventé. AUCUN navigateur.
 // ============================================================
@@ -18,7 +18,7 @@ import { ALLE_PROFILE } from "../../lib/roles.js";
 
 vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.js")).supabaseModul());
 
-const MIG = "20261223520300_verlauf_personendaten_wie_schirm_1223.sql";
+const MIG = "20261223520300_verlauf_personendaten_ohne_wert_1223.sql";
 const PROFILE = ["master", ...ALLE_PROFILE.filter((p) => p !== "master")];
 const uid = (i) => `00000000-0000-4000-8000-0000117100${String(i).padStart(2, "0")}`;
 const KONTEN = Object.fromEntries(PROFILE.map((d, i) => [d, uid(i + 1)]));
@@ -45,9 +45,10 @@ const zeilen = [...FELDER.map((f) => ["mitarbeiter_geaendert", `m-${f}`, { feld:
 const lesen = async () => { const r = {}; for (const d of PROFILE) r[d] = {
   seite: await als(d, "select * from public.verlauf_seite() where domaene = 'stammdaten' order by server_id"),
   refs: await als(d, "select * from public.verlauf_zu_refs($1) order by server_id", [zeilen.map((z) => z[1])]),
-  richtig: await als(d, "select * from public.verlauf_richtigstellungen() order by server_id") }; return r; };
-const defs = async () => JSON.stringify(await roh("select proname, pg_get_functiondef(oid) d, proacl::text from pg_proc where proname in ('verlauf_wert_maske','verlauf_details_maske') order by 1"));
-const schalter = (w) => karte("verlauf:personendaten_wie_schirm_1223", w);
+  richtig: await als(d, "select * from public.verlauf_richtigstellungen() order by server_id"),
+  direkt: await als(d, "select id as server_id, aktion, akteur_name as akteur, ref_text as ref, vorher, nachher, payload from public.event_log where domaene = 'stammdaten' order by id") }; return r; };
+const defs = async () => JSON.stringify(await roh("select proname, pg_get_functiondef(oid) d, proacl::text from pg_proc where proname in ('verlauf_wert_maske','verlauf_details_maske','verlauf_direkt_verdeckt') order by 1"));
+const schalter = (w) => karte("verlauf:personendaten_ohne_wert_1223", w);
 
 let S, VORHER, DEF0;
 beforeAll(async () => {
@@ -95,18 +96,22 @@ afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G.schlie
 const geheim = (x) => JSON.stringify(x).includes("GEHEIM");
 const nurAndere = (zz) => zz.filter((z) => !["m-eintritt", "m-funk"].includes(z.ref));
 describe("Verlauf : les données d'une personne (20261223520300)", () => {
-  it("⓪ AVANT : einsatzleiter et verwaltung lisent les quatre données sans avoir l'écran", () => {
-    for (const d of OHNE_SCHIRM) expect(nurAndere(VORHER[d].seite).filter(geheim)).toHaveLength(5);
+  it("⓪ AVANT : les six profils lisent les quatre données", () => {
+    for (const d of [...MIT_SCHIRM, ...OHNE_SCHIRM]) expect(nurAndere(VORHER[d].seite).filter(geheim)).toHaveLength(5);
+    for (const d of MIT_SCHIRM) expect(nurAndere(VORHER[d].direkt).filter(geheim)).toHaveLength(5);
   });
-  it("② clé AN : « — » pour qui n'a pas l'écran, par les trois portes ; la ligne et les autres champs restent ; avec l'écran, identique", async () => {
+  it("② clé AN : plus aucune valeur, pour personne, par les trois portes ni en lecture directe ; la trace et les autres champs restent", async () => {
     const N = await lesen();
-    for (const d of MIT_SCHIRM) { expect(N[d], d).toEqual(VORHER[d]); expect(nurAndere(N[d].seite).filter(geheim)).toHaveLength(5); }
-    for (const d of PROFILE.filter((p) => !MIT_SCHIRM.includes(p))) for (const p of ["seite", "refs", "richtig"]) {
+    for (const d of PROFILE) for (const p of ["seite", "refs", "richtig"]) {
       expect(geheim(nurAndere(N[d][p])), `${d} · ${p}`).toBe(false);
       expect(N[d][p].map((z) => [z.server_id, z.aktion, z.akteur, z.ref]), `${d} · ${p}`).toEqual(VORHER[d][p].map((z) => [z.server_id, z.aktion, z.akteur, z.ref]));
       expect(N[d][p].filter((z) => ["m-eintritt", "m-funk"].includes(z.ref)), d).toEqual(VORHER[d][p].filter((z) => ["m-eintritt", "m-funk"].includes(z.ref)));
     }
-    for (const d of OHNE_SCHIRM) { expect(N[d].seite).toHaveLength(zeilen.length); expect(N[d].seite[0]).toMatchObject({ vorher: "—", nachher: "—", details: { feld: "geburtstag", name: "Emil Beispiel" } }); }
+    for (const d of [...MIT_SCHIRM, ...OHNE_SCHIRM]) {
+      expect(N[d].seite.slice(0, 4).map((z) => [z.vorher, z.nachher])).toEqual(["Geburtstag", "Adresse", "Telefon", "E-Mail"].map((w) => [null, `${w} geändert`]));
+      expect(N[d].seite[0].details).toEqual({ feld: "geburtstag", name: "Emil Beispiel" });
+    }
+    for (const d of PROFILE) { expect(geheim(nurAndere(N[d].direkt)), d).toBe(false); expect(N[d].direkt).toEqual(VORHER[d].direkt.filter((z) => ["m-eintritt", "m-funk"].includes(z.ref))); }
   });
   it("① clé AUS : identique à hier, tous les profils", async () => {
     for (const w of [null, "ein"]) { await schalter(w); expect(await lesen()).toEqual(VORHER); }
@@ -118,5 +123,13 @@ describe("Verlauf : les données d'une personne (20261223520300)", () => {
     const inv = fs.readFileSync(path.join(process.cwd(), "supabase/rollback", MIG.replace(".sql", "_inverse.sql")), "utf8");
     await G.db.exec(inv); expect(await defs()).toBe(DEF0); await G.db.exec(inv); expect(await lesen()).toEqual(VORHER);
     await spielen(G.db, MIG); expect(await defs()).toBe(d1);
+  });
+  it("④ posée après la migration de vitesse 20261223624000 : même effet, et son inverse aussi", async () => {
+    const inv = fs.readFileSync(path.join(process.cwd(), "supabase/rollback", MIG.replace(".sql", "_inverse.sql")), "utf8");
+    await G.db.exec(inv); await spielen(G.db, "20261223624000_verlauf_hp_plan_behalten_1223.sql");
+    const d0 = await defs(); expect(d0).toContain("SRV2 20261223624000"); expect(await lesen()).toEqual(VORHER);
+    await spielen(G.db, MIG); const N = await lesen();
+    for (const d of PROFILE) for (const p of Object.keys(N[d])) expect(geheim(nurAndere(N[d][p])), `${d} · ${p}`).toBe(false);
+    await G.db.exec(inv); expect(await defs()).toBe(d0);
   });
 });
