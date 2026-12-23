@@ -550,3 +550,12 @@ Non fait : Nachrichten (l'adresse ouvre un autre écran), Finanzen.
 
 Bon : 69 boutons à chaque largeur, 1 rouge (n° 2), 2 pas jugés dans la série (le n° 3 rejoué à part ; « Woche öffnen » chez Unterkunft). Liste, ouvertures des Entscheidungen, rien qui déborde chez Direction, Teamleiter, QM.
 Non fait : clé éteinte contre la production ; temps avec appareil ralenti.
+
+### h98, dernière tête ddf6e4d22f1 (code de l'app identique à b718e821fd3, le sha monté)
+
+- Unterkunft : « Woche öffnen » bon, 360 et 1440. « Fehlende Rechnungen » y dit 6 s'il ouvre le premier, 79 après un autre profil (Z0).
+- Einsatzleiter « Antrag öffnen » : rouge aussi en 1440.
+- Par le menu, 360 et 1440 : Entscheidungen bon chez Direction, Administrator, QM ; Abläufe bon chez Direction, Administrator. Les autres profils n'ont pas ces écrans : question à COORD4.
+- Processeur ×4, 360, première carte : 0,5 à 0,8 s ; **Teamleiter 3,8 s et Lohn 3,7 s à la première session**, 0,6 et 0,9 s ensuite. Premier appui : 0,3 à 0,6 s chez cinq profils ; Lohn 1,2 à 1,4 s ; Direction vers Finanzen 1,7 s (blocage 1,5 s). Entscheidungen 1,5 s (Direction), 2,6 s (QM) ; Abläufe 4,8 s.
+- Clé éteinte contre h97f (945511fcb26), 93 vues : rien du nouveau Zwilling, aucune erreur ; mais les 93 textes changent (« Leitwerk », « Bitte prüfen … Quellen zeigen », cartes d'Entscheidungen, Fahrgemeinschaft du Mitarbeiter). À confirmer par COORD2. « Quellen zeigen » : pas essayé.
+- c4/zwilling-neu-socle-1223 @ 846e57c7400, compte à deux profils : bon (Verwaltung + Fuhrpark, Lohn + QM) ; sur h98, « Nicht gelesen: Offene Fälle ».
