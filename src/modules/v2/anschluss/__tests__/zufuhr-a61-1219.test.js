@@ -55,7 +55,11 @@ describe("A61 (C) · QuellenBand / V2Krise par la porte", () => {
     const neu = lies("src/lib/v2Zufuhr.js");
     const n = neu.slice(neu.indexOf("  const werkzeuge = Promise.all("), neu.indexOf("    .catch(() => null);\n}\n") + "    .catch(() => null);\n".length);
     const absolut = (t, dir) => t.replace(/import\("([^"]+)"\)/g, (_, q) => `import("${resolve(WURZEL, dir, q).slice(WURZEL.length + 1)}")`);
-    expect(absolut(n, "src/lib")).toBe(absolut(a, "src/modules/v2/anschluss"));
+    // 23.12.2026 (C2-PROFILE13) : une seule chose en plus, le oui / non du serveur pour les pièces médicales ; hors du moteur du Planspiel il manque toujours
+    const MED = "(medizinRichterSetzen((...a) => (mz.medizinVerdeckt() && mz.medizinServerUrteil() ? mz.maPlanbarVerdeckt(...a) : null)), ";
+    expect(n.split(MED)).toHaveLength(2);
+    const ohne = n.replace(MED, "").replace("!mz.medizinVerdeckt() || mz.medizinServerUrteil() })))", "!mz.medizinVerdeckt() }))").replace(/, sauf si le oui \/ non du serveur est là[^\n]*/, "");
+    expect(absolut(ohne, "src/lib")).toBe(absolut(a, "src/modules/v2/anschluss"));
     expect(a.length).toBeGreaterThan(500);
     expect(neu).toMatch(/^import \{ v2WerkzeugeSetzen \} from "\.\.\/modules\/v2\/anschluss\/werkzeugTor\.js";$/m);
     expect(neu).toMatch(/^import \{ v2ZusatzMelden \} from "\.\.\/modules\/v2\/anschluss\/zusatz\.js";$/m);

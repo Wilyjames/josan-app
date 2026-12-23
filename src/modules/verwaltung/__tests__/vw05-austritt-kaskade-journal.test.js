@@ -185,7 +185,7 @@ describe("③b JOUÉ : une LECTURE pas sûre est une branche NON FAITE, pas une 
 
 describe("④ la moitié qui n'est pas à moi, nommée et mesurée", () => {
   it("la reprise ne s'arme que pour les chantiers — le retrait attend son appairage", () => {
-    expect(LEISTE, "l'arme existante").toContain("baustelleKaskadeWiederaufnehmen");
+    expect(LEISTE, "l'arme existante : relire les faits (23.12.2026)").toContain("loeschResteKlaeren");
     expect(LEISTE, "et rien pour le retrait : c'est la moitié à appairer")
       .not.toContain("verwaltungKaskadenWiederaufnehmen");
     expect(LEISTE, "et ce fichier n'a pas été touché").not.toContain("mitarbeiter_entfernt");

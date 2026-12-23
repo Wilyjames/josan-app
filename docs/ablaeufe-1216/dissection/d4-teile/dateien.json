@@ -7,17 +7,17 @@
     [
      1,
      63,
-     "Écran Speicher sorti d'App.jsx : lnState/antraege/lohn/qualis en props ; vollzugriff = istAdmin (roles.js:832, master/chefin). messen() lit state:fileindex (sGet l.55) et getFile de chaque id pour sommer les tailles — lecture seule, aucune écriture."
+     "Écran Speicher sorti d'App.jsx : lnState/antraege/lohn/qualis en props ; vollzugriff = istAdmin (roles.js:832, master/chefin). messen() lit state:fileindex (sGet l.55) et getFile de chaque id pour sommer les tailles — lecture seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      64,
      105,
-     "Trois gestes d'écriture : freigebenWoche (l.64) supprime les binaires LN d'une semaine via lnWocheFreigeben/dateiEntfernen (lib/files.js:195 → sSet file:<id> null + state:fileindex) puis marque freigegeben dans state:ln par setLnState (App.jsx:1988 spiegelSchreiben) ; freigebenAU (l.77) efface les AU et pose freigegeben dans state:antraege ; freigebenLohn (l.83) idem sur state:lohn (paie) ; freigebenAlle (l.90) fait les trois via alleUploadsFreigeben. Aucune garde darfSchreiben : seul l'accès à la vue (roles.js:356 lnb, 222/223) et istAdmin pour AU/Lohn. Aucun Verlauf ni cloche."
+     "Trois gestes d'écriture : freigebenWoche (l.64) supprime les binaires LN d'une semaine via lnWocheFreigeben/dateiEntfernen (lib/files.js:195 → sSet file:<id> null + state:fileindex) puis marque freigegeben dans state:ln par setLnState (App.jsx:1988 spiegelSchreiben) ; freigebenAU (l.77) efface les AU et pose freigegeben dans state:antraege ; freigebenLohn (l.83) idem sur state:lohn (paie) ; freigebenAlle (l.90) fait les trois via alleUploadsFreigeben. Aucune garde darfSchreiben : seul l'accès à la vue (roles.js:356 lnb, 222/223) et istAdmin pour AU/Lohn. Aucun Verlauf ni cloche. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
      164,
-     "clearCache (l.107) efface localStorage hors clés d'appareil (wirdVomCacheGeleert) puis location.reload — technique, la base n'est pas touchée. Rendu : KPI, liste des semaines LN avec « Dateien freigeben » (l.143), blocs AU/Lohn réservés à vollzugriff (l.147), boutons « Alle empfangenen Uploads löschen » (l.160) et « App-Cache leeren » (l.161)."
+     "clearCache (l.107) efface localStorage hors clés d'appareil (wirdVomCacheGeleert) puis location.reload — technique, la base n'est pas touchée. Rendu : KPI, liste des semaines LN avec « Dateien freigeben » (l.143), blocs AU/Lohn réservés à vollzugriff (l.147), boutons « Alle empfangenen Uploads löschen » (l.160) et « App-Cache leeren » (l.161). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -247,7 +247,7 @@
     [
      1,
      300,
-     "En-tête : écran du document F4 (aperçu = même texte que le PDF), gestes tous câblés par l'HÔTE (onExport, onRueckgabe, onZustand, onNeueVersion, onArchivieren, onHerunterladen, onTeilen, onAppSenden, onUnterschreiben, onKorrigieren, onZurueckAnManager, onFreigeben, onKorrekturAnfordern, kundenDirekt) — l'écran n'écrit rien lui-même ; couleurs des dimensions DIM_FARBE. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "En-tête : écran du document F4 (aperçu = même texte que le PDF), gestes tous câblés par l'HÔTE (onExport, onRueckgabe, onZustand, onNeueVersion, onArchivieren, onHerunterladen, onTeilen, onAppSenden, onUnterschreiben, onKorrigieren, onZurueckAnManager, onFreigeben, onKorrekturAnfordern, kundenDirekt) — l'écran n'écrit rien lui-même ; couleurs des dimensions DIM_FARBE. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -267,7 +267,7 @@
     [
      651,
      950,
-     "Gestes : umschalten (Set en mémoire, l.657), exportieren → onExport (l.676), drucken (l.686), ansehen (lecture), unterschriftSpeichern → onUnterschreiben (l.722), Bauüberwacher : kundenDirekt.oeffnen/unterschreiben (l.748/767), zurueckAnManager (l.792), freigeben (l.824), korrekturAnfordern (Grund exigé, l.843), herunterladen (l.851), teilen (l.864), appSenden (l.899), Rückgabe (prepFile puis onRueckgabe l.917), zustandSetzen (Grund exigé pour abgelehnt, l.956), archivieren (Grund exigé, l.973), neueVersion (l.988). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Gestes : umschalten (Set en mémoire, l.657), exportieren → onExport (l.676), drucken (l.686), ansehen (lecture), unterschriftSpeichern → onUnterschreiben (l.722), Bauüberwacher : kundenDirekt.oeffnen/unterschreiben (l.748/767), zurueckAnManager (l.792), freigeben (l.824), korrekturAnfordern (Grund exigé, l.843), herunterladen (l.851), teilen (l.864), appSenden (l.899), Rückgabe (prepFile puis onRueckgabe l.917), zustandSetzen (Grund exigé pour abgelehnt, l.956), archivieren (Grund exigé, l.973), neueVersion (l.988). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      951,

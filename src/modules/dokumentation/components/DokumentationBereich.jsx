@@ -213,8 +213,8 @@ export default function DokumentationBereich({ drole = "", akteur = "",
       });
       // L'envoi est parti : le suivant, s'il est voulu, est un NOUVEL envoi —
       // il reçoit sa propre clef (deux envois délibérés restent deux envois).
-      setVorschau((v) => (v ? { ...v, sendeRuf: neuerSendeRuf() } : v));
-      sagen(`Dokumentation an ${res.an.label} gesendet`);
+      if (!res.meldungFehler) setVorschau((v) => (v ? { ...v, sendeRuf: neuerSendeRuf() } : v));   // Meldung nicht raus : derselbe Ruf, der zweite Versuch bleibt EIN Envoi
+      if (res.meldungFehler) sagen(`${tt("Die Dokumentation ist abgelegt, aber ohne Meldung. Bitte noch einmal senden an")} ${res.an.label}.`, "warn"); else sagen(`Dokumentation an ${res.an.label} gesendet`);
       // S118-1 : l'envoi a eu lieu, mais le registre a peut-etre refuse la
       // piece. Elle est alors partie SANS numero : ca se dit, ca ne se tait
       // pas derriere un « gesendet » (n°158).

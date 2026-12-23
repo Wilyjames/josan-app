@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-23T16:15:48.652Z",
+ "erzeugtAm": "2026-12-23T17:12:27.617Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -187313,16 +187313,16 @@
     "src/modules/verwaltung/mitarbeiterAnlegen.js:58"
    ],
    "parCeQuElleAppelle": [
+    "anker.closest",
+    "el.focus",
+    "el.select",
     "ereignisEinmal",
     "ficheEreignis",
     "frei",
     "logEreignis",
     "n3Emittieren",
     "neueMitarbeiterFiche",
-    "sperre.halten",
-    "sperre.laeuft",
-    "spur",
-    "standardFunktion"
+    "sperre.halten"
    ],
    "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },

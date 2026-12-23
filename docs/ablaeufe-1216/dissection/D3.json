@@ -3600,7 +3600,7 @@
     "src/modules/kraftstoff/components/VerbrauchWoche.jsx:255",
     "src/modules/kraftstoff/components/VerbrauchWoche.jsx:257"
    ],
-   "zweifel": "Destinataires KS_SCHAETZ_EMPFAENGER = [kraftstoff] (src/modules/kraftstoff/verbrauchSchaetzung.js:465).",
+   "zweifel": "Destinataires KS_SCHAETZ_EMPFAENGER = [kraftstoff] (src/modules/kraftstoff/verbrauchSchaetzung.js:468).",
    "modul": "kraftstoff",
    "quelle": null
   },
@@ -4808,7 +4808,7 @@
    ],
    "zweifel": "Le rattrapage tourne dans la session de celui qui lit (en pratique le MA qui avait déposé la Rückgabe hors réseau).",
    "modul": "material",
-   "definition_note": "src/modules/material/rueckgabeTuer.js:79 (ausstehendeSenden) + src/modules/material/rueckgabeTuer.js:250 (rueckgabenNachholenBeimOeffnen)",
+   "definition_note": "src/modules/material/rueckgabeTuer.js:79 (ausstehendeSenden) + src/modules/material/rueckgabeTuer.js:254 (rueckgabenNachholenBeimOeffnen)",
    "quelle": null
   },
   {

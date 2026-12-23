@@ -59,16 +59,32 @@ export function QuellenUnten({ band }) {
   const wurzel = ort ? ort.host : null;
   useEffect(() => {
     if (!wurzel) return undefined;
-    const neu = () => setZ((alt) => { const n = zaehlen(wurzel); return n.gelesen === alt.gelesen && n.nicht === alt.nicht && n.erlaubtNicht === alt.erlaubtNicht ? alt : n; });
+    const neu = () => setZ((alt) => { const n = zaehlen(wurzel); return n.gelesen === alt.gelesen && n.nicht === alt.nicht && n.erlaubtNicht === alt.erlaubtNicht && String(n.pruefen || "") === String(alt.pruefen || "") ? alt : n; });
     neu();
     const mo = typeof MutationObserver === "function" ? new MutationObserver(neu) : null;
     if (mo) mo.observe(wurzel, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-gelesen"] });
     return () => { if (mo) mo.disconnect(); };
   }, [wurzel]);
-  const zeile = z.nicht > 0 ? <p className="v2e-leise" data-v2-quellen-nicht="">{z.nicht} {tt("Quellen nicht gelesen")}</p> : null;
+  // 23.12. : la ligne dit quoi faire. Le bouton ouvre le pli en bas de page (les sources nommées, « Neu lesen »).
+  const zeigen = () => {
+    const d = wurzel && wurzel.querySelector("details[data-v2-quellen-falte]");
+    if (!d) return;
+    d.setAttribute("open", "");
+    const ziel = d.querySelector("[data-v2-neu-lesen]") || d.querySelector("summary");
+    if (d.scrollIntoView) d.scrollIntoView({ block: "center" });
+    if (ziel) ziel.focus({ preventScroll: true });
+  };
+  const pruefen = z.pruefen || [];
+  const zeile = z.nicht > 0 || pruefen.length ? (
+    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" }}>
+      {z.nicht > 0 ? <p className="v2e-leise" data-v2-quellen-nicht="">{z.nicht} {tt(z.nicht === 1 ? "Quelle nicht gelesen" : "Quellen nicht gelesen")}</p> : null}
+      {pruefen.length ? <p className="v2e-leise" data-v2-quellen-pruefen="">{tt("Bitte prüfen")}: {pruefen.map(([q, w]) => `${tt(q)} (${tt(w)})`).join(", ")}</p> : null}
+      <button type="button" className="v2e-knopf" data-v2-quellen-zeigen="" onClick={zeigen}>{tt("Quellen zeigen")}</button>
+    </div>
+  ) : null;
   const falte = (
     <details className="v2e-karte" data-v2-quellen-falte="">
-      <summary style={{ cursor: "pointer", fontWeight: 600 }}>{tt("Quellen")}: {z.gelesen} {tt("gelesen")} · {z.nicht} {tt("nicht gelesen")}{z.erlaubtNicht ? ` · ${z.erlaubtNicht} ${tt("nicht erlaubt")}` : ""}</summary>
+      <summary style={{ cursor: "pointer", fontWeight: 600 }}>{tt("Quellen")}: {z.gelesen} {tt("gelesen")} · {z.nicht} {tt("nicht gelesen")}{pruefen.length ? ` · ${pruefen.length} ${tt("zu prüfen")}` : ""}{z.erlaubtNicht ? ` · ${z.erlaubtNicht} ${tt("nicht erlaubt")}` : ""}</summary>
       {band}
     </details>
   );

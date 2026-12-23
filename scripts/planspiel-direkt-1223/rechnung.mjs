@@ -1,10 +1,10 @@
 // C2-PLAN-BILD · 23.12.2026 — WO DIE ERSTE ÖFFNUNG IHRE ZEIT LÄSST: Lesen, Warten, Rechnen, Zeichnen. Der Motor läuft hier auf dem Faden des Bildschirms (kein Worker), damit EIN Profil
 // alles sieht; seine Rechenzeit ist dieselbe. Am besten mit einem lesbaren Bau (host-bank.mjs --bauen <dist> --lesbar). Erfundene Welt.
-//   BANK_TMP=<d> node scripts/planspiel-direkt-1223/rechnung.mjs --dist <dist> --karte <CLES.tsv> [--bremse 1] [--roh <profil.json>] [--zeilen 60]
-import fs from "node:fs"; import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
+//   BANK_TMP=<d> node scripts/planspiel-direkt-1223/rechnung.mjs --dist <dist> --karte <CLES.tsv> [--bremse 1] [--roh <profil.json>] [--zeilen 60] [--eintraege 20000]
+import fs from "node:fs"; import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs"; import { vieleEintraege } from "./viele-eintraege.mjs";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, warte = (ms) => new Promise((r) => setTimeout(r, ms));
 const bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223", "planspiel:innen_modell_1222", "fix:v2_fahrzeug_kette_1223"], dist: arg("dist") }), K = '[data-geste="planspiel-reiter-planspiel"]';
-await bank.db.query("delete from public.planspiel_fassung"); const s = await bank.sitzung({ drole: arg("drole", "chefin"), planspiel: false, breite: 1440 }), p = s.page;
+await vieleEintraege(bank.db, +arg("eintraege", 0)); await bank.db.query("delete from public.planspiel_fassung"); const s = await bank.sitzung({ drole: arg("drole", "chefin"), planspiel: false, breite: 1440 }), p = s.page;
 await s.geh("/mein_zwilling"); await p.waitForSelector(K, { timeout: 60000 }); await s.ruhig(8000); await warte(4000);
 await p.evaluate(() => { window.Worker = function () { throw new Error("Messung: kein Worker"); }; });
 const c = await s.ctx.newCDPSession(p); if (+arg("bremse", 1) > 1) await c.send("Emulation.setCPUThrottlingRate", { rate: +arg("bremse") }); await c.send("Profiler.enable"); await c.send("Profiler.setSamplingInterval", { interval: 1000 });

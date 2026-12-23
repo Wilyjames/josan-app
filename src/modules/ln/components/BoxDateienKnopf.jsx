@@ -3,6 +3,7 @@ import { tt } from "../../../i18n.js";
 import LnIkon from "./LnIkon.jsx";
 
 export default function BoxDateienKnopf({ stand, id }) {
+  if (stand && stand.zu) return <span className="fns" data-anker="lnb-box-alle-abgelehnt">{stand.zu.alle ? tt("Alle abgelehnt, neuer Leistungsnachweis fehlt") : `${stand.zu.abgelehnt} ${tt("abgelehnt, neuer Leistungsnachweis fehlt")}`}</span>;
   if (!stand || !stand.offen.length) return null;
   const n = stand.alle, gelesen = n - stand.offen.length;
   return (
