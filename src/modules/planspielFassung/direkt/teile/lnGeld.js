@@ -5,7 +5,7 @@ const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null)
 
 export const teil = {
   name: 'lnGeld', braucht: ['Q'], liefert: ['LNGELD'],
-  tabellen: ['app_state', 'kv_zeilen', 'ln_kv_nachweise', 'rechnung_kv_eintraege', 'dokumentregister', 'plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen'],
+  tabellen: ['app_state', 'kv_zeilen', 'ln_kv_nachweise', 'rechnung_kv_eintraege', 'dokumentregister', 'plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'uhr'],
   async rechne(K) {
     const [{ sGet }, { leseFehlerFuer }, { queryClient }, { dokumenteListeAbfrage }, { dayDate, isoDay }] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/leseFehler.js'), import('../../../../data/queryClient.js'), import('../../../../lib/dokument/listenLeser.js'), import('../../../../lib/dates.js')])
     const kv = async (k) => { try { const w = await sGet(k, null); return leseFehlerFuer(k) ? null : w } catch { return null } }
@@ -14,7 +14,7 @@ export const teil = {
     const woche = wochen.find((w) => w && w.monday && isoDay(dayDate(w.monday, 0)) === K.montag)
     if (!woche) return { LNGELD: { montag: K.montag, ohneWoche: true, schichten: [], nachgewiesen: null, berechnet: null, rechnungen: null, nichtGelesen: [] } }
     const [stamm, dokumente, rechnreg, zuordnung, fin] = await Promise.all([kv('app:stammdaten'), queryClient.fetchQuery(dokumenteListeAbfrage()).catch(() => null), kv('state:rechnreg'), kv('state:rechnungzuordnung'), kv('state:finanzen')])
-    const q = { lnState: obj(L.lnState), stamm: obj(stamm), dokumente: Array.isArray(dokumente) ? dokumente : null, rechnreg: obj(rechnreg), zuordnung: obj(zuordnung), fin: obj(fin), heute: K.heute }
+    const q = { lnState: obj(L.lnState), stamm: obj(stamm), dokumente: Array.isArray(dokumente) ? dokumente : null, rechnreg: obj(rechnreg), zuordnung: obj(zuordnung), fin: obj(fin), heute: K.heute, uhr: K.uhr }
     return { LNGELD: { ...lnGeldWoche(woche, q), rechnungen: rechnungenZaehlen(q.rechnreg, q.zuordnung, K.heute) } }
   },
 }

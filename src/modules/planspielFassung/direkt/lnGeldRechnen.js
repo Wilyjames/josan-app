@@ -8,7 +8,7 @@ import { bezahltVon } from '../../ln/rechnungKreis1213.js'
 import { bezahltNachNr, nrSchluessel } from '../../ln/rechnungBezahlt.js'
 import { weekEinsaetze, geplanteSchicht } from '../../../lib/woche.js'
 import { dayDate, isoDay } from '../../../lib/dates.js'
-import { offenPruefer } from '../../../lib/einFenster1222.js'
+import { einFensterAn, endeText } from '../../../lib/einFenster1222.js'
 import { istKeinName } from '../../../lib/dispo/wocheErsetzenPlan.js'
 
 const istObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -27,21 +27,22 @@ function zahlung(reg, idx, heute) {
 }
 
 /**
- * Une semaine. `lnState`, `rechnreg`, `zuordnung` null = pas lus. `heute` : AAAA-MM-JJ.
+ * Une semaine. `lnState`, `rechnreg`, `zuordnung` null = pas lus. `heute` et `uhr` : l'instant du passage (AAAA-MM-JJ, HH:MM), jamais l'horloge.
  * → { montag, schichten: [{ id, tag, datum, vorbei, stunden, ln, lnText, belegt, gedeckt, rechnung, rechnungText, nr, zahlung }], nachgewiesen, berechnet, nichtGelesen }
  */
-export function lnGeldWoche(woche, { lnState = null, stamm = null, dokumente = null, rechnreg = null, zuordnung = null, fin = null, heute = '' } = {}) {
+export function lnGeldWoche(woche, { lnState = null, stamm = null, dokumente = null, rechnreg = null, zuordnung = null, fin = null, heute = '', uhr = '24:00' } = {}) {
   if (!istObj(woche) || !Array.isArray(woche.blocks)) return null
   const lnDa = istObj(lnState), reDa = istObj(rechnreg) && Array.isArray(rechnreg.rows) && istObj(zuordnung)
   const nichtGelesen = [!lnDa && 'Leistungsnachweise', dokumente == null && 'Dokumente', !reDa && 'Rechnungsausgang'].filter(Boolean)
   const ln = new Map((lnManagementListe(woche, lnState || {}, stamm, dokumente)).map((e) => [`${e.bi}-${e.d}`, e]))
   const re = new Map(reDa ? rechnungAbgleich(woche, rechnreg, zuordnung, null, fin).eintraege.map((e) => [e.bi, e]) : []), idx = reDa ? bezahltNachNr(zuordnung) : null
   // les heures : celles que la chaîne compte (confirmées, avec un nom), jamais une place vide ; finies = la fenêtre de la chaîne
-  const std = new Map(), noch = offenPruefer(heute)
+  const std = new Map(), an = einFensterAn(), jetzt = `${heute} ${uhr}`
+  const noch = (d, von, bis) => { if (!an) return false; const e = endeText(d, von, bis); return e == null ? d >= heute : e > jetzt }
   for (const e of weekEinsaetze(woche)) {
     const h = (Number(e.net) || 0) / 60; if (h <= 0 || istKeinName(e.name) || !geplanteSchicht(e) || e.unbestaetigt) continue
     const k = `${e.block}-${e.tag}`, d = isoDay(dayDate(woche.monday, e.tag)), s = std.get(k) || { alle: 0, vorbei: 0 }
-    s.alle += h; if (d <= heute && !(noch && noch(d, e.von, e.bis))) s.vorbei += h; std.set(k, s)
+    s.alle += h; if (d <= heute && !noch(d, e.von, e.bis)) s.vorbei += h; std.set(k, s)
   }
   const schichten = [...ln.values()].map((e) => {
     const k = `${e.bi}-${e.d}`, s = std.get(k) || { alle: 0, vorbei: 0 }, r = re.get(e.bi) || null, rec = r && r.reg, z = r && r.klasse === 'zugeordnet' ? zahlung(rec, idx, heute) : null

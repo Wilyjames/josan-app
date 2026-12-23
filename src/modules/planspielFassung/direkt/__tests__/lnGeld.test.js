@@ -16,7 +16,7 @@ function woche(kreuze = {}) {
     for (const d of [0, 1, 2]) { b.titles[d] = name; Object.assign(b.days[d], { uhrzeit: '07:00-15:00', anr: `A-${bi}`, kunde: 'Kunde', status: 'Erfolgreich', ln: kreuze[`${bi}|${d}`] || '' }); z.perDay[d] = { ...z.perDay[d], funktion: '150 SA', gemeldet: `Person ${bi}` } }
     return b
   })
-  return { tag: TAG, monday: '2026-01-04T23:00:00.000Z', blocks }
+  return { tag: TAG, monday: '2026-01-05T11:00:00.000Z', blocks }
 }
 const k = (bi, d) => `${TAG}|${bi}|${d}`
 const REG = (mehr = {}) => ({ rows: [{ nr: 'UE-1', anr: 'A-0', status: 'offen', faellig: '2026-01-02', netto: 1, eingNetto: 0, ...mehr }] })
@@ -32,6 +32,11 @@ describe('planspielFassung · direkt · lnGeld', () => {
     const g = lnGeldWoche(woche(), { lnState: ln, dokumente: [], rechnreg: REG(), zuordnung: {}, heute: HEUTE }), s = Object.fromEntries(g.schichten.map((x) => [x.id, x.ln]))
     expect(s).toEqual({ 'schicht:0-0': 'akzeptiert', 'schicht:0-1': 'eingereicht', 'schicht:0-2': 'angefordert', 'schicht:1-0': 'abgelehnt', 'schicht:1-1': 'angefordert', 'schicht:1-2': 'angefordert' })
     expect(g.nachgewiesen.schichten).toBe(1); expect(g.nachgewiesen.stunden).toBeGreaterThan(0); expect(g.nichtGelesen).toEqual([])
+  })
+
+  it('zählt nach der Uhrzeit des Durchlaufs, nie nach der Uhr des Geräts', () => {
+    _readFromFuerBank({ 'fix:ein_fenster_1222': 'an' }); const vorbei = (heute, uhr) => lnGeldWoche(woche(), { lnState: { [k(0, 0)]: { st: 'geprueft' } }, dokumente: [], heute, uhr }).nachgewiesen.stundenVorbei
+    expect(vorbei('2026-01-05', '08:00')).toBe(0); expect(vorbei('2026-01-05', '15:01')).toBeGreaterThan(0); expect(vorbei('2026-01-06', '00:30')).toBe(vorbei('2026-01-05', '15:01'))
   })
 
   it('nicht gelesen ist nie 0', () => {
