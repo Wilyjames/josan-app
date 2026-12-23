@@ -7,7 +7,8 @@ const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), bank
 let rot = 0, zahl = 0; const ok = (n, w, d = "") => { zahl++; if (!w) rot++; console.log(`${w ? "GRÜN" : "ROT "} ${breite} ${n}${d ? " · " + d : ""}`); return w; };
 const hol = async (k) => { const v = (await db.query("select value from app_state where key=$1", [k])).rows[0].value; return typeof v === "string" ? JSON.parse(v) : v; };
 const setz = async (k, v) => { await db.query("update app_state set value=$2, version=version+1 where key=$1", [k, JSON.stringify(v)]); await db.query("select public.kv_spiegel_angleichen($1, true)", [k.replace("state:", "")]).catch(() => {}); };
-const s = await bank.sitzung({ drole: "chefin", breite, planspiel: false, skala: arg("bilder") ? 2 : 1 }), p = s.page;
+/* 04:40 in Berlin (Winterzeit): sonst nimmt der Bauer nach 05:40 die Schicht von morgen, mit drei Personen */
+const s = await bank.sitzung({ drole: "chefin", breite, planspiel: false, uhr: new Date(`${new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" })}T04:40:00+01:00`), skala: arg("bilder") ? 2 : 1 }), p = s.page;
 const bis = async (f, max) => { const t = Date.now(); while (Date.now() - t < max) { const x = await f().catch(() => null); if (x) return x; await warte(100); } return null; };
 const stadt = async () => { for (const f of p.frames()) if (/\/stadt\.html/.test(f.url())) try { if (await f.evaluate(() => window.FERTIG === 1 && window.frameElement.className === "")) return f; } catch { /* sie wechselt */ } return null; };
 const min = (u) => +u.slice(0, 2) * 60 + +u.slice(3, 5);

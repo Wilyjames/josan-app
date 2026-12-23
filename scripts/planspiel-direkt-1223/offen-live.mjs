@@ -18,8 +18,8 @@ const haus = async (fn) => { let u = (await db.query("select value from app_stat
 const wechsel = async (fn, soll) => { await (await stadt()).evaluate(() => act("bezugEnde")); await haus(fn); const t0 = Date.now(); s.klingel("state:unterkunft"); const da = await bis(async () => { const f = await stadt(); return f && (await f.evaluate((soll) => ZUSATZ.bew && ZUSATZ.bew.abfahrt.offen === soll, soll)); }, 90000), ms = Date.now() - t0; await warte(2500); return { da, ms, x: await lies() }; };
 try {
   await s.geh("/mein_zwilling"); const K = '[data-geste="planspiel-reiter-planspiel"]'; await p.waitForSelector(K, { timeout: 60000 }); await s.ruhig(6000); await p.mouse.click(2, 2); await warte(3000); await p.click(K);
-  if (!(await bis(stadt, 90000))) throw new Error("Stadt nicht da"); await s.ruhig(20000); await warte(4000);
-  let x = await lies(); if (!x) throw new Error("keine Bezugsminute");
+  if (!(await bis(stadt, 90000))) throw new Error("Stadt nicht da"); const tS = Date.now(), daB = await bis(async () => (await stadt()).evaluate(() => !!(ZUSATZ.bew && ZUSATZ.bew.schicht && BEZUG.da)), 120000); console.log(`     Besuch da: ${daB ? Date.now() - tS + " ms nach der Stadt" : "nie"}`); await s.ruhig(20000); await warte(4000);
+  let x = await lies(); if (!x) throw new Error("keine Bezugsminute: " + JSON.stringify(await (await stadt()).evaluate(() => ({ bew: ZUSATZ.bew, da: BEZUG.da, ng: REST.ng }))).slice(0, 900) + s.konsole.slice(-12).join(" | "));
   ok("alles da: die App gibt die Abfahrt frei, das Bett ist vergeben", x.u.offen && !x.u.gruende.length && x.bett.kandidat && x.bett.vergeben && x.wer[0] === VOLL.ersatz.name, JSON.stringify({ u: x.u, stand: x.bett.stand, vergeben: x.bett.vergeben }).slice(0, 500));
   ok("vor der Zusage fährt niemand, keine Stunde ist gewonnen", !x.t[30].los && !x.t[35].los && x.t[30].ged === x.nach && x.t[35].ged === x.nach);
   const N = x.u.fahrt && x.u.fahrt.minuten, an = min(x.los) + N; ok("nach der Zusage: Abfahrt, Ankunft = Zusage + Fahrt", x.t[47].machbar && x.t[47].los && x.t[47].ank === an, `${x.los} + ${N} → ${x.t[47].ank}/${an}`);
