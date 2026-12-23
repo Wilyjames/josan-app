@@ -96,6 +96,9 @@ import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART C
 import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js"; import { rueckbauAn } from "../modules/zwillingRegler/etape8/schalter.js";   // Z1 étape 8 : zwilling:alt_rueckbau_1213 (AUS = l'étape 1)   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
 import { zustandAn, zustandFehltNoch, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
 export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
+/** C2-ROLLEN16 (23.12.2026) : une règle `werKann` ne va qu'aux profils qui portent un de ces droits, donc à qui peut agir. AUS : la file d'hier. */
+export const WER_KANN_SCHALTER = "fix:aufgabe_wer_kann_1223";
+const werKannAn = () => { try { return schalterAn(WER_KANN_SCHALTER) === true; } catch { return false; } };
 const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
 
 const text = (v) => String(v == null ? "" : v).trim();
@@ -1354,6 +1357,7 @@ export function zielFuer(regel, profil) {
 /** P030-3 — ce profil porte-t-il le droit que la règle exige ? Sans `nurRecht`,
  *  ou Schalter AUS : oui, comme avant. */
 function regelDarf(r, p, ein) {
+  if (r && r.werKann && werKannAn()) return r.werKann.some((x) => rechtOderStandard(x, p, r.werKannFuer));   // C2-ROLLEN16
   if (!ein || !r || !r.nurRecht) return true;
   return rechtOderStandard(r.nurRecht, p, r.nurFuer);
 }
@@ -1721,7 +1725,7 @@ export const C2_REGELN = Object.freeze([
     text: "Fahrzeug benötigt", abschluss: "Für alle Tage ist ein passendes Fahrzeug zugeordnet, oder der Auto-Bedarf ist entfernt.",
     ursache: "Für einen Einsatz mit Auto-Bedarf im Plan ist kein passendes Fahrzeug zugeordnet." }),
   c2({ regel: "rechnung_fehlt", schalter: C2_SCHALTER.rechnung_fehlt, quellen: ["rechnungFehlt"], auchSchalter: "business:rechnung_fehlt_alle_wochen_1213", pastilleSchalter: "business:rechnung_fehlt_alle_wochen_1213",   // Z1 N3 HAUT 6 : la clé N3 allume la règle (toutes les semaines à LN accepté) ET la compte au menu
-    schwere: "orange", ic: "🧾", impakt: "geld", schicht: "plan", ziel: "plan", besitzer: "lnb",
+    schwere: "orange", ic: "🧾", impakt: "geld", schicht: "plan", ziel: "plan", besitzer: "lnb", werKann: ["schreiben.ln", "schreiben.erloes_zuordnung"], werKannFuer: ["master", "chefin", "einsatzleiter", "lnb", "statistiker"],
     text: "Rechnung fehlt", abschluss: "Die Baustelle trägt eine Rechnungs-Nr. oder den RE-Haken.",
     ursache: "Eine aktive Baustelle dieser Woche hat weder Rechnungs-Nr. noch RE-Haken." }),
 ]);
