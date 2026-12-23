@@ -257,7 +257,7 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 .maapp.maapp .jd-zeile-knopf{flex-wrap:wrap}
 .maapp.maapp.maapp .jd-zeile-knopf>.jd-zeile-text{flex:1 1 calc(100% - var(--sp-7) * 1.5)}
 [data-theme=dark] .maapp .kf-saldo:not(.neg) .kf-saldo-v{color:var(--st-ok)}
-@media (max-height:27rem) and (max-width:1023px){html[data-maapp] .nc-filter button{font-size:var(--fs-sm)}html[data-maapp] .nc-close{min-width:var(--tap);min-height:var(--tap)}.maapp .zwma-karte summary{padding-block:var(--sp-3)}.maapp .tut-kopf,.tut-karte .tut-kopf{font-size:var(--fs-sm)}}
+@media (max-height:27rem) and (max-width:1023px){html[data-maapp] .nc-filter button{font-size:var(--fs-sm)}html[data-maapp] .nc-close{min-width:var(--tap);min-height:var(--tap)}.maapp .zwma-karte summary{padding-block:var(--sp-3)}.maapp.maapp .tut-kopf,.maapp.maapp .tut-karte .tut-kopf,html[data-maapp] .tut-karte .tut-kopf{font-size:var(--fs-sm)}.maapp.maapp details>summary{min-height:var(--tap);align-content:center}}
 /* Plan : « KW 1 : 4 Schichten warten … » et « Nur unbestätigte zeigen » sont deux vraies lignes, à gauche, hautes de 44 (elles étaient à droite, loin l'une de l'autre) */
 .maapp.maapp .mx-nub{justify-content:flex-start;margin:calc(var(--sp-2) * -1) 0}
 .maapp.maapp .mx-nub>.mx-lnk{min-height:var(--mx-ziel);margin-block:0;text-align:start}
@@ -272,10 +272,15 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 .maapp.maapp .kfs-recap .kf-row{display:flex;gap:var(--sp-3)}
 .maapp.maapp .kfs-recap .kf-k{flex:none}
 .maapp.maapp .kfs-recap .kf-v{flex:1 1 0;min-width:0}
-.maapp.maapp .mx-kv{grid-template-columns:auto minmax(0,1fr)}
+.maapp.maapp .mx-kv{grid-template-columns:minmax(0,auto) minmax(max-content,1fr)}
+.maapp.maapp .mx-kv:has(>b:not(.mx-plak)){grid-template-columns:fit-content(50%) minmax(0,1fr)}
 .maapp.maapp .mx-kv b{hyphens:manual;overflow-wrap:break-word}
 /* Verlust melden : « Artikel wählen » et sa flèche étaient collés aux bords du champ */
 .maapp .jw.inp>.jw-knopf{padding-inline:var(--sp-3)}
+/* Arbeitsunfall : « Ja » et « Nein » (réponses obligatoires) étaient du texte nu de 15 sur 20 ; de vrais boutons, le choix se voit */
+.maapp.maapp .rowbtns>.chip-pick{justify-content:center;min-width:calc(var(--mx-ziel) * 1.5);min-height:var(--mx-ziel);padding:0 var(--sp-4);border:1px solid var(--linie-stark);border-radius:var(--sp-3);background:var(--flaeche);color:var(--tinte)}
+.maapp.maapp .rowbtns>.chip-pick:is(.on,[aria-pressed=true]){border-color:var(--mx-nacht);background:var(--mx-nacht);color:var(--mx-auf-nacht)}
+[data-theme=dark] .maapp.maapp .rowbtns>.chip-pick:is(.on,[aria-pressed=true]){border-color:var(--mx-gold);background:var(--mx-gold);color:var(--mx-nacht)}
 /* petits téléphones (moins de 384, puis 320 à 352) : deux colonnes au lieu de quatre, mots entiers */
 @media (max-width: 24rem) {
   html[data-tel-premium] .maapp.maapp .mx-tkst:has(> span:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--tp-s2); }
