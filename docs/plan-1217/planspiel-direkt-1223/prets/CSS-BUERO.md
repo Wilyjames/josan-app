@@ -15,9 +15,12 @@ Une seule pièce, `src/modules/gemeinsam/GanzUnten.jsx` : la carte est après to
 | `ressourcen:` | la version riche de chaque carte du Zwilling, l'état des voitures, la liste par personne sans Unterkunft | les cartes du Zwilling, les cartes des voitures, les listes |
 
 **Reste sur place** : avec `projekte:`, une phrase d'aide dans la fiche d'un Leistungsnachweis sans heures (« Dieser Nachweis nennt keine Stunden … »). Ce n'est pas une carte de la page.
-**Vu à l'écran**, clés allumées : à 1440 toutes ces cartes, sauf Zeiterfassung (même pièce que Durchführung) ; à 768 et 1906 Durchführung, Abwesenheiten, QM-Übersicht, Personal et System-Health ; à 390 Durchführung, Projekte et Unterkunft. Le sombre n'a pas été vu : mon essai était resté en clair.
+**Vu à l'écran**, clés allumées : à 1440 toutes ces cartes, sauf Zeiterfassung (même pièce que Durchführung) ; à 768 et 1906 Durchführung, Abwesenheiten, QM-Übersicht, Personal et System-Health ; à 390 Durchführung, Projekte et Unterkunft. En sombre, cartes ouvertes : Durchführung, QM-Übersicht, Projekte, Leistungsnachweise, Fahrzeugliste et Rentabilität à 1440 ; Durchführung, QM-Übersicht, Projekte, Fahrzeugliste et Unterkunft à 390.
 **Tests** : 761 fichiers, 10 572 verts, 4 rouges, les mêmes sur 9b38214723a : `gesten-und-lesungen` (A7), `regles-ecran-app-1219`, `train11`, `band-handeln-1213`. **Pas joué** : la suite entière, `scripts/planspiel-direkt-1223/qm-gesten.mjs` (il doit maintenant ouvrir la carte d'abord).
 Images : `bilder-css-buero/karten-unten-1.jpg`, `karten-unten-2.jpg` (monde inventé).
+
+## Suite du lot 22 : `c4/app-css-buero-1223` @ 314434fb246
+Repart de `c4/css-spruenge-tel-1223` @ 99ea0224679 (CSS-TELEFON, qui contient b9c19b9046b). En plus, deux bancs que ma branche avait rougis sont verts : `design.schrift-einheitlich` (un 21 px hors de l'échelle, maintenant `--fs-2xl`) et `v10.ein-wort-bricht-nicht` (les noms de la liste WhatsApp ne peuvent plus être coupés au milieu d'un mot ; ils se lisent en entier à 768 et 1050).
 
 ## PRÊT, lot 22 (ce qui saute encore au chargement) : `c4/app-css-buero-1223` @ b9c19b9046b (contient les lots 1 à 21)
 Base : `c4/next-tout-1223` @ f21b0020aca. Aucune clé de plus, aucune migration, aucun calcul touché. Tous les écrans du bureau de la Geschäftsführung mesurés (66), scène pleine, à 768, 1440 et 1906, `css:info_unten_1223` éteinte.
