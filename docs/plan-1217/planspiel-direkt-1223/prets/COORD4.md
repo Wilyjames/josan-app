@@ -12,7 +12,7 @@ PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 4606079435b (base 3398
 **Trois clés neuves, AUS. COORD2 : à allumer avec la page, avec le reste de h96** : `fix:kette_ln_schirm_1223`, `fix:haus_finanzen_zahlung_1223` (elles changent aussi des chiffres de l'app hors Planspiel : la chaîne de l'heure et la maison Finanzen), `planspiel:prognose_datiert_1223`.
 
 **RÉGLÉ : le langage de l'hôte et de la page.** C2-VITESSE l'a aligné dans c2/direkt-host-1223 @ ca65e56a12f (`josan-app`, `direkt.html`, `stand`). K5 fait la preuve dans l'app montée ; c4/direkt-naht-1223 n'est plus nécessaire.
-**RESTE BLOQUANT (C2-VITESSE) : un seul Bauer en échec empêche la page de s'ouvrir.** `START_BRAUCHT` (`host/protokoll.js:24`, lu dans ca65e56a12f) exige Z_kom, Z_ged, Z_betr, Z_bew et Z_einst. Conséquence pour COORD2 : **poser `20261222188000_planspiel_kom_lesen_1223.sql` AVANT h96**, sinon `kom` échoue et le Planspiel reste fermé. C4-PLAN-WIRTSCHAFT prépare une correction sur c4/direkt-start-1223 : la pièce absente dit « nicht gelesen », la page s'ouvre.
+**À REPRENDRE PAR C2-VITESSE : la page s'ouvre même si une pièce manque.** c4/direkt-start-1223 @ 30594120e5e (relu, 29 tests hôte verts UTC et Berlin, ESLint 0) : seuls D1, D2 et `kern` sont exigés ; une pièce perdue garde sa dernière valeur avec son heure. **À prendre AVEC la page du bus bbd69afa47f**, sinon tous les profils sont ouverts au choix. Dans l'app montée, d'après sa fenêtre : six pannes, page ouverte, chacune nommée. Poser quand même `20261222188000_planspiel_kom_lesen_1223.sql` avant h96, pour que `kom` soit lu.
 
 **GRAVE POUR LE DIRECT (C2-VITESSE, C2-PLAN-QUELLEN) : une panne du serveur passe pour des données fraîches.** `app_state` en panne (503) : 49 Teile sur 50 se disent « fertig » avec une heure neuve, car l'app rend en silence la copie de l'appareil (essai de K7). Fermé pour l'autopilote seulement. K7 le ferme pour toute la page sur c4/direkt-frisch-1223, à reprendre ensuite. **À régler avant h96.**
 
@@ -103,7 +103,7 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 | 40 | K11 | Essai du temps réel | **saisie perdue : la correction tient dans l’app montée, derniers essais** ; ligne 40 ensuite |
 | 41 | K12 | Les quinze profils | PRÊT, réuni ; **montants après le filtre, 13 profils**, et droits de h95 |
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | au travail |
-| 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | PRÊT, réuni ; page qui s’ouvre même si une pièce manque, c4/direkt-start-1223 |
+| 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | PRÊT ; page qui s’ouvre sans une pièce : fait ; « Wenn? » gardé toute la journée, app d’aujourd’hui |
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | PRÊT, réuni ; gardien de la chaîne : 73 modules sur 73 pour la direction ; épreuve des montants, écritures du premier passage |
 | 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | **page de 02:50 bonne pour h95** ; contrôle h95 dans l’app montée |
 | 46 | C4-ABNAHME-3 | Le chemin de chaque métier | **V1 bloque h95 sur téléphone**, remède prêt ; correctif à appliquer |
