@@ -15,7 +15,7 @@ Chef, 23.12., 19:40 : « Tout ça ne doit pas encombrer la page. Les trucs infor
 | Speicher | l'état de la mémoire et ses gestes | les deux cartes du Zwilling |
 | Lohn (automatisch) | le Prüfassistent, dans 24rem, il défile ; puis le mois | rien |
 | Lohn-Monat | la liste des Mitarbeiter | « Lohnkosten für die Statistik » |
-| Stundenlöhne | les taux par Mitarbeiter | Funktionszusatz, Vertragsvolumen, Wochenstunden |
+| Stundenlöhne | l'ordre ne change pas (ses textes disent « oben » et « unten ») ; un lien mène aux taux par Mitarbeiter | rien |
 | Stammdaten | les fiches | « Arbeitszeitregelung an / aus » |
 | WhatsApp | les gestes et la liste | la carte « jetzt erinnern » (elle arrive en retard et poussait la liste) |
 

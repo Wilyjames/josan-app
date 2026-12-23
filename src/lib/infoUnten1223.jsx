@@ -4,8 +4,9 @@
 //  Le travail d'abord, l'information après lui : Wochenplan (le tableau suit la barre, « Plan senden » et le filtre), Rentabilität
 //  (le tableau des Baustellen, ses notes après lui), Wirtschaft, Kosten & Erlöse, Baustellen-Postfach (la carte du Zwilling passe après l'écran).
 //  La carte du Zwilling (aussi « jetzt erinnern » de WhatsApp) dès 768 : elle arrivait en retard et poussait l'écran ; elle passe après.
-//  Lohn & Gehalt, Verwaltung & System, dès 1024 : Lohn-Monat, Stundenlöhne je Mitarbeiter, Stammdaten et Speicher d'abord, le réglage ou le
-//  bilan après ; dans Lohn (automatisch) le Prüfassistent garde sa place et défile dans 24rem, le mois commence dessous. Aucun calcul touché.
+//  Lohn & Gehalt, Verwaltung & System, dès 1024 : Lohn-Monat, Stammdaten et Speicher d'abord, le réglage ou le
+//  bilan après ; dans Lohn (automatisch) le Prüfassistent garde sa place et défile dans 24rem, le mois commence dessous. Stundenlöhne garde son ordre (ses textes disent « oben »,
+//  « unten ») : seulement le lien. Aucun calcul touché.
 //  Méthode de css:neu_unten_1221 : CSS `order` seulement, DOM, lecture, clavier et impression inchangés ; rien n'est retiré ni caché.
 //  Une ligne « Weiter unten » au-dessus du tableau mène à ce qui est descendu : un clic, rien ne se perd.
 //  Reste en haut : le Planungsassistent (c'est du travail ; ordre du Chef), en une ligne fermée, « Öffnen » le montre à sa place et
@@ -45,8 +46,6 @@ ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anke
 .content:has(>[data-anker="lohnmonat"])>[data-anker="lohn.lohnkosten-ablage"]{order:1;margin-block:var(--sp-4)}
 .content:has(>.stamm-schirm){display:flex;flex-direction:column}
 .content:has(>.stamm-schirm)>[data-anker="stammdaten.arbzg_regelung"]{order:1;margin-top:var(--sp-4)}
-.content>div:has(>[data-anker="lohn-zustaendig-loehne"]){display:flex;flex-direction:column}
-.content>div>[data-anker="lohn-zustaendig-loehne"]~:is(.sec,.block-platzhalter):not(:has(+.hint)){order:1}
 .rf-lohn-monat>.lohn-pruef>.sec-b{max-height:24rem;overflow-y:auto;scrollbar-gutter:stable}}
 @media screen and (min-width:768px){.content :is(${KARTE}){display:flex;flex-direction:column}
 .content :is(${KARTE})>${Z}{order:1;margin-top:var(--sp-4)}}
@@ -56,13 +55,15 @@ ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anke
 .iu-zeile>button{min-height:2.75rem;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--tinte);cursor:pointer}
 .iu-zeile>button:hover{text-decoration:underline}`;
 
-/** Les deux écrans dont le travail est loin sous l'information : [devant quoi la ligne se pose, ce qui est descendu]. */
+/** Les écrans dont le travail est loin sous l'information : [devant quoi la ligne se pose, ce qui est descendu]. */
 export const ORTE = [
   [".content>.dispo-plan>.fsearch", [
     ["Planungsqualität", ".dispo-plan>.geld-banner.reihe:has(+#geo-lauf)"],
     ["Kosten", ".dispo-plan>.geld-banner:not(.reihe)"], ["Frage an Josan", ".dispo-plan>.card.ja"]]],
   [`.content>${S}+${S},.content>${S}+.iu-ort+${S}`, [
     ["Alarme", `.content>${S} .sec:has([data-anker="statistiker-alarme"])`], ["Baustellen-Pilotage", `.content>${S} .sec:has([data-baustelle])`], ["Hinweise", `.content>${S}+.iu-ort+${S}>.sec>.sec-b>.st-period~.hint`]]],
+  ['.content>div>[data-anker="lohn-zustaendig-loehne"]+.sec,.content>div>[data-anker="lohn-zustaendig-loehne"]+.iu-ort+.sec', [
+    ["Stundenlöhne je Mitarbeiter", '.content>div>[data-anker="lohn-zustaendig-loehne"]~.sec:has(+.hint)']]],
 ];
 const finde = (wo) => { for (const [vor, ziele] of ORTE) { const e = wo.querySelector(vor); if (e) return { e, ziele: ziele.filter(([, z]) => wo.querySelector(z)) }; } return null; };
 const hin = (sel) => { const e = document.querySelector(sel); if (!e) return; e.scrollIntoView({ block: "center" }); const f = e.querySelector(".ja-inp") || e;   // la question à Josan : son champ (la carte se réveille au focus et le garde)
