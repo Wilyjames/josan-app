@@ -3,10 +3,10 @@
 // reprennent MaterialMaBereich.jsx (mêmes fonctions de logic.js / rueckgabeTuer.js, mêmes gardes).
 // Feuilles mtUeb / mtFoto / mtArt / mtScan : pas encore convertibles (option de l'outil commun en attente) —
 // en attendant, elles ouvrent l'écran existant MaterialMaBereich (Übergabe, Foto, Rückgabe, QR-Scan).
-import { useMemo, useState } from "react";
+import { heldSatz } from "../material/heldSatz.js"; import { useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
-import { useMaterial } from "../material/hooks.js";
+import { useMaterial } from "../material/hooks.js"; import VerlustMaMelden from "../material/components/VerlustMaMelden.jsx";
 import { kartenPuces } from "../material/maKartenPuces.js";
 import { artOeffnenId } from "./materialZiel.js";
 import { meinMaterialOhneUnterwegs, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";
@@ -93,7 +93,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           <h2>
             {"Alles im Blick."}
             <br />
-            {"Alles sauber zurück."}
+            {heldSatz({ gelesen: mat.gelesen, bei: mein.length, unterwegs: uebergaben.length, pruefung: pruefung.length })}
           </h2>
           <p className="mx-hp">
             {"Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist."}
@@ -254,6 +254,8 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             <h3>
               {"Noch bei mir (" + mein.length + ")"}
             </h3>
+            {/* MA-2 (23.12.2026) : « Verlust melden » war in Prod an (material.ma_verlust_melden), stand aber nur im alten Schirm. Schlüssel aus oder Nur-Ansicht : nichts. */}
+            <VerlustMaMelden maName={maName} maId={maId} weeks={weeks} toast={toast} nurLesen={nurLesen} />
           </div>
           {/* 09.11 MA-DESIGN-2c (Proprietaire en prod : « carte creuse ») : rien chez le MA → un état vide soigné, pas une carte creuse. */}
           {!mein.length ? (
@@ -417,7 +419,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               // (une autre Übergabe attend : la carte Übergabe ; sinon « bei mir », où l'article vient d'arriver).
               onFertig={() => setTimeout(() => springe(uebergaben.length > 1 ? "mt-ueb" : "mt-bei"), 60)} />) : null; })()}
         </Blatt>
-      )}{scan && !nurLesen && <MaterialScan inventar={inventar} toast={toast} onClose={scanZu} onErkannt={(id, einheit) => { setScan(false); setAlt({ id, einheit }); }} onBaustelle={(token) => { setScan(false); setAlt({ id: "bs." + token }); }} />}
+      )}{scan && !nurLesen && <MaterialScan einfach inventar={inventar} toast={toast} onClose={scanZu} onErkannt={(id, einheit) => { setScan(false); setAlt({ id, einheit }); }} onBaustelle={(token) => { setScan(false); setAlt({ id: "bs." + token }); }} />}
     </div>
   );
 }

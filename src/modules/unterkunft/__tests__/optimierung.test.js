@@ -57,6 +57,12 @@ describe("§4.4 — le regroupement : l'exemple du concept", () => {
     expect(nachB.text).toContain("6 km");
     expect(nachB.text).toContain("passen in Unterkunft B");
   });
+  it("A4 23.12 : deux chantiers différents → la proposition le dit ; le même, ou aucun nommé → texte inchangé", () => {
+    const mit = (a, b) => unterkunftZusammenlegung([{ ...A, baustelle: a }, { ...B, baustelle: b }], ZZ, { datum: HEUTE, dist, monat: "2026-08" }).find((x) => x.nachId === "b").text;
+    expect(mit("Bau Nord", "Bau Süd")).toContain("6 km · verschiedene Baustellen: Bau Nord, Bau Süd — 7 Mitarbeiter");
+    expect(mit("Bau Nord", "Bau Nord")).not.toContain("verschiedene Baustellen");
+    expect(mit("", "Bau Süd")).not.toContain("verschiedene Baustellen");
+  });
   it("trop loin : aucune proposition — un déménagement ne se devine pas", () => {
     expect(unterkunftZusammenlegung([A, B], ZZ,
       { datum: HEUTE, dist: () => 80, maxKm: 25 })).toEqual([]);

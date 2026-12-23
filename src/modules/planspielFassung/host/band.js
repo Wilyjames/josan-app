@@ -9,9 +9,15 @@ export function bandUnten(el, w = window) {
   for (const r of l.sort((a, b) => a.top - b.top)) if (r.top <= u + 1) u = Math.max(u, r.bottom)
   return u
 }
-/** Tient la place libre tant que le cadre `el` est ouvert ; rend l'arrêt. */
+/** Dans ces changements, une barre est-elle venue, partie, ou a-t-elle changé ? */
+const barreDrin = (l) => l.some((m) => { const e = m.target.nodeType === 1 ? m.target : m.target.parentElement; return (e && e.closest('.off-leiste')) || [...m.addedNodes, ...m.removedNodes].some((n) => n.nodeType === 1 && (n.matches('.off-leiste') || n.querySelector('.off-leiste'))) })
+/** Tient la place libre tant que le cadre `el` est ouvert ; rend l'arrêt. Une barre qui vient, part ou change de texte est mesurée avant la prochaine image :
+ *  elle prend sa place et pousse la page, elle ne la couvre jamais. L'horloge reste pour ce qui bouge sans toucher au document (styles, fenêtre). */
 export function bandFolgen(el, w = window, alle = 1000) {
   let alt = null
   const messen = () => { const u = bandUnten(el, w); if (u === alt) return; alt = u; const wurzel = u ? parseFloat(w.getComputedStyle(w.document.documentElement).fontSize) || 16 : 16; if (u) { el.style.setProperty('--pfh-oben', `${u / wurzel}rem`); el.dataset.band = '1' } else { el.style.removeProperty('--pfh-oben'); delete el.dataset.band } }
-  messen(); const t = w.setInterval(messen, alle); return () => w.clearInterval(t)
+  messen(); const t = w.setInterval(messen, alle), auge = w.MutationObserver ? new w.MutationObserver((l) => { if (barreDrin(l)) messen() }) : null
+  if (auge) auge.observe(w.document.body, { childList: true, subtree: true, characterData: true })
+  if (w.addEventListener) w.addEventListener('resize', messen)
+  return () => { w.clearInterval(t); if (auge) auge.disconnect(); if (w.removeEventListener) w.removeEventListener('resize', messen) }
 }

@@ -246,7 +246,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     };
     // Attribution Rechnung au Kasten + haken RE sur les jours zählenden du bloc
     // (« le RE se coche sur le chantier ») — même écriture que FinanzenView/LNView v1.
-    const setRechnung = (e, nr, reOn) => { if (reOn) lnAbrechenbarErledigt([e.key, e.gedecktVon, ...(e.tage || []).map((d) => `${week.tag}|${e.bi}|${d}`)]);   // L3 v2 (3)
+    const setRechnung = (e, nr, reOn) => { if (reOn) lnAbrechenbarErledigt([e.key, e.gedecktVon, ...[0, 1, 2, 3, 4, 5, 6].map((d) => `${week.tag}|${e.bi}|${d}`)]);   // L3 v2 (3)
       const { updateWeek: uw, wi: w } = ref.current;
       if (!uw) return;
       uw(w, (ww) => {

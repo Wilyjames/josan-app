@@ -12,12 +12,12 @@
    ]
   },
   "src/modules/ln/abrechenbarGlocke.js": {
-   "lignes": 53,
+   "lignes": 86,
    "tranches": [
     [
      1,
-     53,
-     "Cloche ln_abrechenbar (prioritaet wichtig) vers dispo:lnb, id stable ln-abrechenbar:<key>, sous la clé ln:abrechenbar_glocke_1130 : lnAbrechenbarMelden envoie via notificationsRepository.sende (l.43) quand une LN sans RE est acceptée ; lnAbrechenbarErledigt retire via zurueckziehen (l.51) quand la RE est posée/refus/reprise. Mécanisme partagé : le geste est chez l'appelant (hooks.js akzeptieren)."
+     86,
+     "Cloche ln_abrechenbar (prioritaet wichtig) vers dispo:lnb, id stable ln-abrechenbar:<key>, sous la clé ln:abrechenbar_glocke_1130 : lnAbrechenbarMelden envoie via notificationsRepository.sende (l.43) quand une LN sans RE est acceptée ; lnAbrechenbarErledigt retire via zurueckziehen (l.51) quand la RE est posée/refus/reprise. Mécanisme partagé : le geste est chez l'appelant (hooks.js akzeptieren). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -32,12 +32,12 @@
    ]
   },
   "src/modules/ln/anforderungSchliessen.js": {
-   "lignes": 35,
+   "lignes": 82,
    "tranches": [
     [
      1,
-     35,
-     "Sous read_from ln:anforderung_schliessen='ein' (AUS par défaut), après un dépôt réussi du Mitarbeiter, ferme la plus ancienne Anforderung 'ln_anfordern' ouverte en répondant {beleg:fileId} via anforderungenRepository.antworten (import dynamique, l.32 — non vu par l'extracteur). Geste du Mitarbeiter sur lui-même, best-effort."
+     82,
+     "Sous read_from ln:anforderung_schliessen='ein' (AUS par défaut), après un dépôt réussi du Mitarbeiter, ferme la plus ancienne Anforderung 'ln_anfordern' ouverte en répondant {beleg:fileId} via anforderungenRepository.antworten (import dynamique, l.32 — non vu par l'extracteur). Geste du Mitarbeiter sur lui-même, best-effort. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -367,17 +367,17 @@
     [
      1,
      300,
-     "LN-Postfach (Wortlaut 266) : trois lectures Zu tun / Nach Zeitraum / Deckung (+ Eingang, Projekte sous ln:postfach_design_1212) ; droits geste par geste postfachRechte (postfachFile.js:383, domaine dateien, + ln sous ln:ordre_entscheid) et archivRecht (ln:audit_fix_1208) ; lectures dokumenteListeAbfrage, lnPostfachRepository.list/stand (l.175-176), registerRepository.zeiger (l.177) ; postfachRechnen ; useAssistentMelden('ln_postfach_radar') l.235 annonce au Zwilling les prestations confirmées sans LN (événement détecté, sous zwilling:ein_zustand_1213) ; filtres, postfachAufgaben (file unique, priorités), tri par période, deck de la vue."
+     "LN-Postfach (Wortlaut 266) : trois lectures Zu tun / Nach Zeitraum / Deckung (+ Eingang, Projekte sous ln:postfach_design_1212) ; droits geste par geste postfachRechte (postfachFile.js:383, domaine dateien, + ln sous ln:ordre_entscheid) et archivRecht (ln:audit_fix_1208) ; lectures dokumenteListeAbfrage, lnPostfachRepository.list/stand (l.175-176), registerRepository.zeiger (l.177) ; postfachRechnen ; useAssistentMelden('ln_postfach_radar') l.235 annonce au Zwilling les prestations confirmées sans LN (événement détecté, sous zwilling:ein_zustand_1213) ; filtres, postfachAufgaben (file unique, priorités), tri par période, deck de la vue. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      600,
-     "abschlussDeck sur la semaine ISO entière (S155-5/6) et kwSchliessbar ; aperçu de la pièce (getFile) ; mitPorte (un geste à la fois, refus de la porte affiché) ; zuordnenSenden → dokumentAblage.zuordnen (période complète exigée) ; papierAnlegen → QR de retour (ln:projekt_buero_1203) ou dokumentAblage.papierLnAnlegen ; kwSchliessen → lnPostfachRepository.kwSchliessen l.445 ; erwartungBestaetigen/Zuruecknehmen, ausnahmeSetzen/Zuruecknehmen, kwOeffnen (l.478-490), prioritaetSetzen l.494 ; archivieren via archivGeste, annahmeZuruecknehmen et archivierenMitGrund (frage + motif) ; anfrageVon prépare le texte ; bandKontextSetzen pour la bande du Zwilling (zwilling:band_handeln_1213) ; barre des comptes."
+     "abschlussDeck sur la semaine ISO entière (S155-5/6) et kwSchliessbar ; aperçu de la pièce (getFile) ; mitPorte (un geste à la fois, refus de la porte affiché) ; zuordnenSenden → dokumentAblage.zuordnen (période complète exigée) ; papierAnlegen → QR de retour (ln:projekt_buero_1203) ou dokumentAblage.papierLnAnlegen ; kwSchliessen → lnPostfachRepository.kwSchliessen l.445 ; erwartungBestaetigen/Zuruecknehmen, ausnahmeSetzen/Zuruecknehmen, kwOeffnen (l.478-490), prioritaetSetzen l.494 ; archivieren via archivGeste, annahmeZuruecknehmen et archivierenMitGrund (frage + motif) ; anfrageVon prépare le texte ; bandKontextSetzen pour la bande du Zwilling (zwilling:band_handeln_1213) ; barre des comptes. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      601,
      900,
-     "Ligne d'un dossier : signatures par zone, tâche et « Priorität ändern » (formulaire avec Grund) ; boutons Öffnen, Zuordnen, Freigeben (dokumentAblage.freigeben + zurUnterschriftMelden → cloche aux destinataires), Annehmen (LnPruefDialog si points ouverts, dokumentAblage.akzeptieren), Korrektur anfordern (dokumentAblage.korrekturAnfordern avec grundCode, liste de motifs réglable), Annahme zurücknehmen, Nummer ziehen (lnNummerZiehen), Archivieren (proposition seulement) ; formulaire de Zuordnung (Baustelle, von/bis, Vorlage, Grund) ; korrekturGrund déduit ; VorschlagListe (Übernehmen ne confirme rien) ; Referenz d'une pièce à cheval ; onglets et filtres."
+     "Ligne d'un dossier : signatures par zone, tâche et « Priorität ändern » (formulaire avec Grund) ; boutons Öffnen, Zuordnen, Freigeben (dokumentAblage.freigeben + zurUnterschriftMelden → cloche aux destinataires), Annehmen (LnPruefDialog si points ouverts, dokumentAblage.akzeptieren), Korrektur anfordern (dokumentAblage.korrekturAnfordern avec grundCode, liste de motifs réglable), Annahme zurücknehmen, Nummer ziehen (lnNummerZiehen), Archivieren (proposition seulement) ; formulaire de Zuordnung (Baustelle, von/bis, Vorlage, Grund) ; korrekturGrund déduit ; VorschlagListe (Übernehmen ne confirme rien) ; Referenz d'une pièce à cheval ; onglets et filtres. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      901,
@@ -587,22 +587,22 @@
    ]
   },
   "src/modules/ln/components/SakraLnBereich.jsx": {
-   "lignes": 281,
+   "lignes": 284,
    "tranches": [
     [
      1,
-     281,
-     "Bereich LN du Konto Sakra (profil mitarbeiter, Schichten où il est Sakra) : useSakraLn (hooks.js) donne eintraege, nichtMoeglich, bilanz, einreichen, entfernen ; eingabeBeginnt bloque la bascule de build pendant un dépôt ; toast récapitulatif à l'ouverture (abgelehnt / angefordert) ; dateiWaehlen : photos→PDF (ln:foto_pdf), nurPdfPruefen, einreichen(ziel, pdfs, Zeitraum) avec avertissement mois de paie clos (lnLohnWirkungText) ; zuruecknehmen : frage danger + mot LÖSCHEN + Grund → entfernen ; nurLesen (vue MA) bloque tout ; rendu groupé par période ou SakraLnSuivi (ui:ma_ln_suivi_v2). Écritures dans hooks.js (autre lot)."
+     284,
+     "Bereich LN du Konto Sakra (profil mitarbeiter, Schichten où il est Sakra) : useSakraLn (hooks.js) donne eintraege, nichtMoeglich, bilanz, einreichen, entfernen ; eingabeBeginnt bloque la bascule de build pendant un dépôt ; toast récapitulatif à l'ouverture (abgelehnt / angefordert) ; dateiWaehlen : photos→PDF (ln:foto_pdf), nurPdfPruefen, einreichen(ziel, pdfs, Zeitraum) avec avertissement mois de paie clos (lnLohnWirkungText) ; zuruecknehmen : frage danger + mot LÖSCHEN + Grund → entfernen ; nurLesen (vue MA) bloque tout ; rendu groupé par période ou SakraLnSuivi (ui:ma_ln_suivi_v2). Écritures dans hooks.js (autre lot). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/ln/components/SakraLnSuivi.jsx": {
-   "lignes": 128,
+   "lignes": 131,
    "tranches": [
     [
      1,
-     128,
-     "Suivi v2 des LN du Mitarbeiter (ui:ma_ln_suivi_v2) : hero avec tuiles (zu tun, in Prüfung, akzeptiert, nicht möglich), cartes par statut avec Zeitraum modifiable, hochladen / neu hochladen / entfernen (callbacks de SakraLnBereich), listes erledigt et nicht möglich, règles. Pur affichage, aucune écriture neuve."
+     131,
+     "Suivi v2 des LN du Mitarbeiter (ui:ma_ln_suivi_v2) : hero avec tuiles (zu tun, in Prüfung, akzeptiert, nicht möglich), cartes par statut avec Zeitraum modifiable, hochladen / neu hochladen / entfernen (callbacks de SakraLnBereich), listes erledigt et nicht möglich, règles. Pur affichage, aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -773,6 +773,26 @@
      1,
      33,
      "Neu, lu 23.12 : PUR : zeitbefundFaelle complète les cas de lnZeitbefundOffenQuelle par la première Schicht en attente (semaine, LN, nombre) ; undefined et null restent « pas lu » et « refusé » ; fallStand : offen, frei ou nicht_gelesen. Le statut seul, aucune heure."
+    ]
+   ]
+  },
+  "src/modules/ln/freigabeVersand1223.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     95,
+     "Neuf, lu en entier le 23.12 : la question avant la Freigabe d'un LN Büro : quoi, à qui, quand ; réglages illisibles = « nicht gelesen » ; sans oui en base, dit que rien ne part seul ; freigabeSperre refuse un document non lu, une Pflichtangabe ouverte ou l'absence de signature du bureau. Lit les réglages, n'écrit rien."
+    ]
+   ]
+  },
+  "src/modules/ln/lnFrischNachUrteil.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Neuf, lu en entier le 23.12 : après une décision sur un LN, clé fix:ln_frisch_nach_urteil_1222 : AN, l'écran relit state:ln au lieu d'y reposer sa copie d'avant ; relecture tombée ou vide : rien n'est posé ; AUS : comme hier."
     ]
    ]
   }
@@ -2225,8 +2245,8 @@
   {
    "id": "ln.tech.abrechenbarGlocke",
    "appels": [
-    "src/modules/ln/abrechenbarGlocke.js:43",
-    "src/modules/ln/abrechenbarGlocke.js:51"
+    "src/modules/ln/abrechenbarGlocke.js:46",
+    "src/modules/ln/abrechenbarGlocke.js:54"
    ],
    "raison": "Cloche ln_abrechenbar à dispo:lnb après acceptation (hooks.js:350, :478) et son retrait quand la Rechnung est posée ou l'acceptation reprise (hooks.js:249, :371, :416) ; mécanisme partagé des gestes akzeptieren/setRechnung (hooks.js, autre lot)"
   },
@@ -2288,6 +2308,12 @@
     "src/modules/ln/dossierRepository.js:123"
    ],
    "raison": "abschlussRepository.istGeschlossen : serrure du mois avant pose/retrait d'une phase"
+  },
+  {
+   "appels": [
+    "src/modules/ln/abrechenbarGlocke.js:79"
+   ],
+   "raison": "rechnungRepository.list : lecture de la facturation avant de sonner « abrechenbar » (la cloche elle-même : ln.tech.abrechenbarGlocke)"
   }
  ],
  "ablaeufe": [

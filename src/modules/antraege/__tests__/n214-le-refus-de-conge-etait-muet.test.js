@@ -82,7 +82,9 @@ describe("n214 — UNIT : le refus d Antrag passe par un motif obligatoire", () 
   it("le demandeur est prevenu, motif compris", () => {
     const corps = corpsDe(SRC, "setStatus");
     expect(corps).toMatch(/Dein Antrag wurde abgelehnt/);
-    expect(corps).toMatch(/grund\s*\?\s*`?:?\s*\$\{grund\}/);
+    // 23.12.2026 (décision) : le motif part dans la cloche de la personne ; le chat, lu par tout le bureau, dit seulement où il est.
+    expect(corps).toMatch(/Grund steht im Antrag/);
+    expect(corps).toMatch(/text:grund\?msgA\.text\.replace\([^)]*\)=>`: \$\{grund\}`\)/);
   });
 });
 

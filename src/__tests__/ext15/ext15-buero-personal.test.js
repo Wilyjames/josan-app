@@ -152,7 +152,8 @@ describe("② Büro-Personal fehlt in den Baustellen-Abläufen — bestehende Ei
     expect(app).toContain("const maNames=baustellenPersonal(data.stammdaten.mitarbeiter)");
     expect(app).toContain("const ersatz=dd?baustellenPersonal(data.stammdaten.mitarbeiter||[])");
     // 04.11.2026 · AUD-D16-G5-012 : la carte des catégories de la sous-vue Lohn-Monat vient du module (une seule porte).
-    expect(src("../../modules/lohn/lohnMonatQuelle.js")).toContain("for (const ma of baustellenPersonal((sd && sd.mitarbeiter) || []))");
+    expect(src("../../modules/lohn/lohnMonatQuelle.js")).toContain("for (const ma of monatsPersonal(sd, monat, einsaetze))");   // P7-LOHN (23.12.2026) : le même filtre, dans monatsPersonal
+    expect(src("../../modules/lohn/ausgetretenePersonal.js")).toContain("export const monatsPersonal = (sd, monat, einsaetze) => [...baustellenPersonal((sd && sd.mitarbeiter) || []),");
     expect(src("../../lib/planungsAssistent.js")).toContain("baustellenPersonal(sd.mitarbeiter || [])");
     expect(src("../../lib/assistent/faktenraum.js")).toContain("!istBuero(m)");
     const fg = src("../../modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx");

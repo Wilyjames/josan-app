@@ -86,6 +86,25 @@ export const nachtragTerrainRepository = {
     return m;
   },
 
+  /** P3 (23.12) — le retour du pas 2 : la Mehrleistung reliée à CE Nachtrag redevient « gemeldet » (rien d'autre ne change). @rueckweg mehrleistungUebernehmen */
+  async mehrleistungWiederOeffnen(id, { nachtragId } = {}, akteur) {
+    pruefen(wacheVoll, "mehrleistungWiederOeffnen");
+    let m = null;
+    await sSeriell(MEHRLEISTUNG_KEY, async () => {
+      const alle = await sGet(MEHRLEISTUNG_KEY, []);
+      const i = (alle || []).findIndex((x) => x && x.id === id);
+      if (i < 0 || !clean(nachtragId) || alle[i].nachtragId !== clean(nachtragId)) return;   // déjà rouverte, ou reliée à un autre Nachtrag : rien
+      m = { ...alle[i], status: "gemeldet", wiederOffen: (+alle[i].wiederOffen || 0) + 1 };
+      for (const k of ["nachtragId", "nachtragNr", "uebernommenVon", "uebernommenTs"]) delete m[k];
+      const kopie = [...alle]; kopie[i] = m;
+      await sSet(MEHRLEISTUNG_KEY, kopie);
+    });
+    if (!m) return null;
+    await logEreignis({ domaene: "projekte", aktion: "mehrleistung_wieder_offen", akteur, ref: { mehrleistungId: id, nachtragId: clean(nachtragId), projektId: m.projektId } });
+    await invalidiere();
+    return m;
+  },
+
   /** Pas 3a — joindre LN, Einsätze, pièces : l'union avec ce qui est déjà là. */
   async nachtragNachweisErgaenzen({ id, dateien = [], einsaetze = [], lnIds = [] } = {}, akteur) {
     pruefen(wacheTerrain, "nachtragNachweisErgaenzen");

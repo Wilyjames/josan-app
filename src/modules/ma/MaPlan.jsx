@@ -50,7 +50,7 @@ import { Plan } from "../maDesign2/plan/Plan.jsx";
 // M3 08.12 : useLnDigitalAn retiré (« digital erfasst ✓ » n'existe plus)
 import * as MaCab from "../maHeute/cablage.js";
 import { maMeldungSenden } from "../notifications/maMeldung.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { pushGrundText } from "../ma-profil/profilTexte1223.js";
 import { SchichtUnterkunft } from "../unterkunft/components/MaUnterkunftKommend.jsx";
 import { antraegeMaTeil } from "../zeitbefund/adapter.js";
 import { MA_IST_NICHT_ERFASST } from "../zeitbefund/maIstAnzeige.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
@@ -340,7 +340,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
   // et `✱ Passwort ändern`, absentes sous `viewAs`) — la permission demandée
   // serait celle du navigateur du VISITEUR, pas celle du salarié.
   const askNotif=async()=>{if(nurLesen)return sperrHinweis();
-    if(notif==="aktiv"){const m=await import("../notifications/push.js");const r=await m.pushProbeSenden({titel:"Josan",text:tt("Benachrichtigungen sind aktiv ✓")}).catch(e=>({ok:false,grund:String((e&&e.message)||e)}));if(r&&r.ok)toast(tt("Testnachricht gesendet — sie kommt gleich aufs Handy."));else{setNotif("inaktiv");toast(tt("Push nicht erreichbar")+(r&&r.grund?" ("+r.grund+")":"")+" — "+tt("bitte erneut einschalten."),"warn");}return;}   /* 09.11 Proprietaire : aktiv → le bouton prouve (notification de test) */
+    if(notif==="aktiv"){const m=await import("../notifications/push.js");const r=await m.pushProbeSenden({titel:"Josan",text:tt("Benachrichtigungen sind aktiv ✓")}).catch(e=>({ok:false,grund:String((e&&e.message)||e)}));if(r&&r.ok)toast(tt("Testnachricht gesendet — sie kommt gleich aufs Handy."));else{setNotif("inaktiv");toast(tt("Push nicht erreichbar — bitte erneut einschalten."),"warn");}return;}   /* 09.11 Proprietaire : aktiv → le bouton prouve (notification de test) */
     if(notif==="verweigert"){toast(tt("Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben."),"warn");return;}
     // Clause 460 : dire à quoi elle sert AVANT de la demander.
     const a=await frage({titel:tt("Benachrichtigungen aktivieren"),gefahr:false,   /* Vidéo n°28 : allumer les avis n est pas une suppression — « ? » et bouton primaire */
@@ -350,7 +350,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
     const m=await import("../notifications/push.js");
     const r=await m.subscribeToPush().catch(e=>({ok:false,grund:String((e&&e.message)||e)}));
     if(r.ok){setNotif("aktiv");toast(tt("Benachrichtigungen aktiviert ✓ — eine Testnachricht kommt gleich."));m.pushProbeSenden({titel:"Josan",text:tt("Benachrichtigungen sind aktiv ✓")}).catch(()=>{});}   /* 09.11 Proprietaire (« ça redemande ») : l'état suit, la preuve arrive */
-    else{if(r.grund==="verweigert")setNotif("verweigert");toast(tt(r.grund==="verweigert"?"Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben.":"Aktivierung fehlgeschlagen")+(r.grund&&r.grund!=="verweigert"?" ("+r.grund+")":""),"warn");}
+    else{if(r.grund==="verweigert")setNotif("verweigert");toast(tt(pushGrundText(r.grund)),"warn");}
     m.getPushStatus().then(setNotif,()=>{});};
   return(MQ2.plan?<Plan k={{onChat,onProfil,data,name,me,verf,week,wi,abs,toast,nurLesen,wocheFreigegeben,hinweise,schichtZiel,eins,all,best,bstBusy,nurUnbest,setNurUnbest,karten:week?maSichtbareKarten(eins,best,nurUnbest,week,name):[],antworte,wocheOk,total,notif,askNotif,zuWoche:(dl)=>{const n=Math.max(0,Math.min(data.weeks.length-1,wi+dl));if(n<=1||n>=data.weeks.length-2)archivAbrufen();setWi(n);},ist,saveIst,anwesen,mutiereAnwesen,psaq,setPsaq,lnState,setLnState,lnForm,setLnForm,lnFileRef,upLn,lnMonatZu,prob,setProb,ptxt,setPtxt,sendProblem,msgs,setMsgs,lnZeile,josanZeile,sakraTeil:sakraHeute?<div className="uk-karte no-print" data-anker="ma-sakra-zeit" {...zeTeamDesktopAttribute()}><Zeiterfassung week={week} sicht="sakra" heute={sakraHeute.tag} data={data} setMsgs={setMsgs} eigenesTeam={sakraHeute.baustelle} drole="mitarbeiter" schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} anwesen={anwesen!=null?anwesen:null} ist={ist!=null?ist:null} durchfuehrung={durchfuehrung!=null?durchfuehrung:null} antraege={antraege!=null?antraegeMaTeil(antraege,{maId:me&&me.id,name}):null} conf={conf2!=null?conf2:null} klaerungen={zbKlaerungen} toast={toast}/></div>:null,slots:{fahrgemeinschaft:(e,iso)=><MaCab.SchichtFahrgemeinschaft me={me} name={name} toast={toast} nurLesen={nurLesen} baustelle={e.baustelle} datum={iso}/>,unterkunft:(e,iso)=><SchichtUnterkunft maId={me?.id||""} name={name} datum={iso} palette/>,richtigstellung:()=>null}}}/>:(<>   {/* MA-DESIGN-2b (jeton A) : MQ2.plan an = Plan der Palette (modules/maDesign2/plan/Plan.jsx), aus = dieser Schirm, unverändert */}
     <div data-anker="ma-plan" className="ma-week"><WeekPicker data={data} wi={wi} setWi={setWi}/>

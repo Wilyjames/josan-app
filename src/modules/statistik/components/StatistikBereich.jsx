@@ -52,7 +52,7 @@ import {
   wirkungFuer, wirkungMeta, kostenmodell,
   // n°88 : le CSV se fabrique dans le moteur, testable, et se télécharge par
   // le même chemin que le DATEV (BOM UTF-8).
-  rentabilitaetCsv, seauExportZeilen, rentabilitaetExportSicht,   // GF-10
+  rentabilitaetCsv, seauExportZeilen, sonstigeMitSeauen, rentabilitaetExportSicht,   // GF-10
   kostenQuelleLabel,
   // 03.09.2026 · K-1677 (vague de rejeu) — le mot du régime a UN domicile :
   // le moteur. Cet écran ne le recopie plus, il le lit (et le re-exporte
@@ -418,8 +418,8 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
     kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, allEinsaetze(data)), decisions: st.zuordnungen,   // R34 S3 : la même position que la Rentabilität
     einstellungen: st.einstellungen, baustellen,
   }), [st.alleKosten, st.zuordnungen, st.einstellungen, baustellen, data]);
-  const offen = liste.filter((x) => x.status === "vorschlag");
-  const erledigt = liste.filter((x) => x.status !== "vorschlag"); const rueckbar = zuruecksetzbar(erledigt);   // mod-statistik 20
+  const offen = liste.filter((x) => x.status === "vorschlag" && !x.nichtUmlegen);   // A6 (23.12.) : Gemeinkosten legt das Kostenmodell nie um ; dieselbe Zahl wie der Zwilling daneben
+  const erledigt = liste.filter((x) => x.status !== "vorschlag" || x.nichtUmlegen); const rueckbar = zuruecksetzbar(erledigt);   // mod-statistik 20
 
   const [busy, setBusy] = useState(false);
   /* 04.09.2026, ronde ABC — LA SÉLECTION PARTIELLE (liste B, bloc « Argent »).
@@ -669,7 +669,7 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
   // son motif. Meme famille que la Materialausgabe du lot 523.
   const [bs, setBs] = useState(kp.zielBaustelle || "");
   const bsGueltig = !!bs && namen.includes(bs);
-  const chip = zuordnungStatusInfo(kp.status);
+  const gemein = kp.status === "vorschlag" && !!kp.nichtUmlegen; const chip = zuordnungStatusInfo(gemein ? "gemeinkosten" : kp.status);
   // n°414 : la source se lit sur le coût (Fuhrpark, Kraftstoff, Material…),
   // jamais un booléen qui ne connaît que deux Abteilungen.
   const quelleLabel = tt(kostenQuelleLabel(kp));
@@ -706,12 +706,12 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
       )}
       {!manuell && darf && (
         <div className="st-actions">
-          {kp.status !== "bestaetigt" &&
+          {kp.status !== "bestaetigt" && !gemein &&
             <button data-anker="statistiker-vorschlag-entscheiden" className="btn ok" onClick={() => onEntscheide(kp, "bestaetigt")}>{tt("Vorschlag annehmen")}</button>}
           <button className="btn" onClick={() => setManuell(true)}>{tt("Manuell zuordnen")}</button>
-          {kp.status !== "abgelehnt" &&
+          {kp.status !== "abgelehnt" && !gemein &&
             <button className="btn warn" onClick={() => onEntscheide(kp, "abgelehnt")}>{tt("Ablehnen → pauschal")}</button>}
-          {erledigt &&
+          {erledigt && !gemein &&
             <button className="btn ghost" onClick={() => onEntscheide(kp, "vorschlag")}>{tt("Zurücksetzen")}</button>}
         </div>
       )}
@@ -1136,7 +1136,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
               prozent(r.marge)]),
             summe: [tt("Summe"), "", exEuro(summeRow.erloes), exU(summeRow.lohn),
               exEuro(summeRow.kraftstoff), exEuro(summeRow.material),
-              exEuro(summeRow.unterkunft || 0), exEuro(summeRow.sonstige), exEuro(summeRow.pauschalUmlage),
+              exEuro(summeRow.unterkunft || 0), exEuro(sonstigeMitSeauen(summeRow)), exEuro(summeRow.pauschalUmlage),
               exU(summeRow.kosten), exU(summeRow.gewinn),
               prozent(summeRow.marge)],
           }),
@@ -1165,7 +1165,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
           zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
             r.material, r.unterkunft || 0, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn, r.marge ?? null]),
           summe: [tt("Summe"), "", summeRow.erloes, summeRow.lohn, summeRow.kraftstoff,
-            summeRow.material, summeRow.unterkunft || 0, summeRow.sonstige, summeRow.pauschalUmlage,
+            summeRow.material, summeRow.unterkunft || 0, sonstigeMitSeauen(summeRow), summeRow.pauschalUmlage,
             summeRow.kosten, summeRow.gewinn, summeRow.marge ?? null],
         }],
       });
@@ -1406,7 +1406,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                       sont plus les siennes. */}
                   <td className="r tnum" data-lbl={tt("Material")}>{eur(res.summe.material)}</td>
                   <td className="r tnum" data-lbl={tt("Unterkunft")}>{eur(res.summe.unterkunft || 0)}</td>
-                  <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(res.summe.sonstige)}</td>
+                  <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(sonstigeMitSeauen(res.summe))}</td>
                   <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(res.summe.pauschalUmlage)}</td>
                   <td className="r tnum" data-lbl={tt("Kosten")}><b>{eur(res.summe.kosten)}{lohnUnbekannt ? " *" : ""}</b></td>
                   <td data-lbl={tt("Gewinn")} className={"r tnum " + (res.summe.gewinn < 0 ? "st-rot" : "st-gruen")}>

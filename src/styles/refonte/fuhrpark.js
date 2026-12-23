@@ -202,4 +202,12 @@ ${k(".kf-lt-betraege>.kf-lt-b:first-child")}{border-left:0}
 .shell .rf-fuhrpark .sec-h>.lbl:has(>input[type=checkbox]){flex-direction:row;align-items:center;gap:8px;margin:0 0 0 14px;min-width:0}
 .shell .rf-fuhrpark .sec-h>.sec-t:first-child{padding-left:18px}
 .shell .rf-fuhrpark .kf-lt-form>.lbl:has(>.datum-feld){display:flex;align-items:center;gap:var(--sp-2)}}
+/* 23.12 · CSS-BUERO lot 6, tablette : le tableau va jusqu'au bord de sa carte (il s'arrêtait 36 avant) et « Zuordnen » y tient. */
+@media(min-width:641px) and (max-width:820px){
+.shell .rf-fuhrpark .sec>.sec-b>.table-scroll{max-width:calc(100% + 36px)}
+.shell .rf-fuhrpark .sec>.sec-b>.table-scroll .tbl :is(td,th):not(:first-child):not(:last-child){padding-left:7px;padding-right:7px}}
+/* 23.12 · CSS-BUERO lot 8. L'icône d'un bouton d'or prend l'encre du bouton (or sur or, invisible en sombre) ; le vide du milieu
+   d'une ligne ne garde plus 18 lettres : la date du TÜV reste sur la ligne. */
+.shell .rf-fuhrpark .btn-prim>.linien-icon.zeile-ic{color:inherit}
+@media(min-width:641px){.shell .rf-fuhrpark .kf-item-h>.grow:empty{min-width:0}}
 `;

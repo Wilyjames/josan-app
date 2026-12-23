@@ -13,7 +13,7 @@ const tagDe = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s(iso)); retu
 
 export const FAMILIEN = Object.freeze([
   ["urlaub", "Urlaub (genehmigt)"], ["krank", "Krank (bestätigt)"],
-  ["abwesend", "Abwesend (ohne Grund)"], ["nichtVerfuegbar", "Nicht verfügbar"],
+  ["abwesend", "Abwesend (Grund nicht sichtbar)"], ["nichtVerfuegbar", "Nicht verfügbar"],
 ]);
 
 /** La clé d'une ligne de l'Übersicht — la même dans l'écran et dans la recherche. */

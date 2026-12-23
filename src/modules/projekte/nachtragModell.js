@@ -28,7 +28,7 @@
 // ============================================================
 import { STATUS, LN_STATUS, MOIS, statusVon, tagNr, isoVonTag, edate, kachelText, balken } from "./tracker.js";
 import { beantragtAmVon, verlaufTs, mengeGenehmigtVon } from "./trackerStatus.js";
-import { HANDLUNG, handlungsbedarf } from "./alarmZentrale.js";
+import { HANDLUNG, handlungsbedarf } from "./handlungsbedarf.js";
 import { trackerProjekt, trackerParam } from "./trackerDaten.js"; import { rechnungMehrereLnAn, budgetBestelltAn } from "./trackerSchalter1204.js";   // M10-C5 pt 33 / pt 34 (AUS)
 import { trackerParameter as w6Parameter } from "./trackerEinstellungen.js";
 import { verlaufEhrlichAn, PROJEKT_MINDEST_LN, projektVerlaufText } from "../../lib/zwilling/verlaufEhrlich.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : hier)
@@ -316,7 +316,7 @@ export function modellMonate(lose, { param = {}, heute = "" } = {}) {
     const naechster = tagNr(edate(P.beginn, m + 1)), von = tagNr(edate(P.beginn, m));
     const jeLos = lose.map((x) => {
       // D14 : budget connu à la fin du mois = LV + NT genehmigt jusque-là (date inconnue : compté depuis toujours).
-      const budgetCt = x.kpi.lvNettoCt + x.register.filter((r) => r.status === MODELL_STATUS.GENEHMIGT && (tagNr(r.genehmigtAm) === null || tagNr(r.genehmigtAm) < naechster))
+      const budgetCt = (budgetBestelltAn() && x.kpi.budgetDbCt !== null ? x.kpi.budgetDbCt : x.kpi.lvNettoCt) + x.register.filter((r) => r.status === MODELL_STATUS.GENEHMIGT && (tagNr(r.genehmigtAm) === null || tagNr(r.genehmigtAm) < naechster))
         .reduce((s, r) => s + r.betragGenehmigtCt, 0);
       const bez = x.ln.filter((l) => l.status === LN_STATUS.BEZAHLT && tagNr(l.bezahltAm) !== null);
       // revue M3 (M1) : comme le classeur (§2.9), factures brutes payées ÷ (1 + MwSt), au mois du paiement.

@@ -819,8 +819,8 @@
     "src/modules/tagesbericht/uebergabe.js:121"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:160",
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:172"
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:161",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:173"
    ],
    "ecrit": [
     {
@@ -828,7 +828,7 @@
      "cible": "tagesbericht_uebergabe_schreiben → tagesbericht_uebergaben (versionnée, PT409 ; archivage / schwärzen par la même RPC)"
     }
    ],
-   "ecran": "UebergabeNotiz dans « Mein Tagesbericht » src/modules/tagesbericht/components/UebergabeNotiz.jsx:158",
+   "ecran": "UebergabeNotiz dans « Mein Tagesbericht » src/modules/tagesbericht/components/UebergabeNotiz.jsx:159",
    "bouton": "« Speichern » / « Archivieren »",
    "declencheur": "clic",
    "suivants": [
@@ -892,7 +892,7 @@
     "src/modules/tagesbericht/uebergabeQuittung.js:139"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:47"
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:48"
    ],
    "ecrit": [
     {
@@ -900,7 +900,7 @@
      "cible": "tagesbericht_uebergabe_quittieren → tagesbericht_uebergabe_quittungen (uebergabe_id, profil_id, notiz_version)"
     }
    ],
-   "ecran": "UebergabeNotiz, bloc « Für dich » src/modules/tagesbericht/components/UebergabeNotiz.jsx:46",
+   "ecran": "UebergabeNotiz, bloc « Für dich » src/modules/tagesbericht/components/UebergabeNotiz.jsx:47",
    "bouton": "« Gelesen und übernommen »",
    "declencheur": "clic",
    "suivants": [
@@ -979,8 +979,8 @@
     "src/modules/tagesbericht/uebergabeQuittung.js:146"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:84",
-    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:90"
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:85",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:91"
    ],
    "ecrit": [
     {
@@ -988,7 +988,7 @@
      "cible": "tagesbericht_rueckgabe_schreiben → tagesbericht_rueckgaben (versionnée ; archivage / schwärzen par la même RPC)"
     }
    ],
-   "ecran": "UebergabeNotiz, Rückgabe src/modules/tagesbericht/components/UebergabeNotiz.jsx:83",
+   "ecran": "UebergabeNotiz, Rückgabe src/modules/tagesbericht/components/UebergabeNotiz.jsx:84",
    "bouton": "« Speichern »",
    "declencheur": "clic",
    "suivants": [],
