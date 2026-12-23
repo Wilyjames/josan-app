@@ -73,6 +73,7 @@ teile/d2-befehl.js
 teile/d3-act.js
 wer.js
 teile/d4-eingabe.js
+tasten.js
 uebergabe.js
 entschieden.js
 direkt-kern.js
