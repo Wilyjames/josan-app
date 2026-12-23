@@ -51,6 +51,8 @@ export async function probe(test, datei, lauf) {
   for (const [w, h] of GROESSEN) {
     const p0 = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: w < 700, hasTouch: w < 700 }), fehler = [], ok = []; let nn = 0;
     p0.on('pageerror', e => fehler.push('Seite: ' + String(e.message).slice(0, 200))); p0.on('console', m => { if (m.type() === 'error') fehler.push('Konsole: ' + m.text().slice(0, 200)); });
+    /* Am Telefon liegt, was nur informiert, in geschlossenen Gruppen (kurz.js) ; innerText wäre dort leer. Die Proben lesen alles, deshalb hier offen. Geschlossen, wie es die Person sieht, prüfen test-53, test-56 und test-58 */
+    if (!/^test-(53-schmal|56|58)/.test(test)) await p0.addInitScript(() => { window.KURZ_OFFEN = 1; });
     const p = await oeffne(p0, html); await p.waitForFunction(alsFn('window.FERTIG===1'), null, { timeout: 90000 }); await p.waitForTimeout(400);
     const fassung = await p.evaluate('window.VERSION||""');
     const T = {
