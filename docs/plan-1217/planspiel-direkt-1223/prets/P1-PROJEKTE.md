@@ -1,17 +1,17 @@
 # P1-PROJEKTE
 
-**LOTS 1, 2 ET 3 PRÊTS, à poser par COORD2** · branche `c4/app-projekte-1223` @ **7cb642455fb** (contient le lot 1, 2b729b2862a, et le lot 2, e720581ab23) · base c8df5beecde · aucune migration.
+**LOTS 1, 2 ET 3 PRÊTS, à poser par COORD2** · branche `c4/app-projekte-1223` @ **f792368cbf8** (contient le lot 1, 2b729b2862a, et le lot 2, e720581ab23) · base c8df5beecde · aucune migration.
 
 **Ce qui change pour les gens**
 - Lot 1 : la page d'un projet redevient lisible (453 cartes rangées en quelques lignes), les phrases et les nombres sont justes, la vue mensuelle et le cockpit disent le même budget.
 - Lot 2 : une panne de lecture se dit au lieu de ressembler à « rien » ou « OK » ; la zone de signature de la Dokumentation ne disparaît plus ; l'app répond juste après un refus ; le Baustellen-Register montre la période dans le bon sens ; un Nachtrag sans prix dit « Betrag fehlt ».
-- Lot 3 : les heures sans prix se disent à côté du « Verbraucht » (avant, le total avait l'air complet) ; sans prix, les PDF n'écrivent plus « 0,00 € » ; nombres à l'allemande au NT-Antrag et à l'import du LV.
+- Lot 3 : **« 1.250 » saisi comme montant de facture ou Menge vaut 1250, plus 1,25** ; les heures sans prix se disent à côté du « Verbraucht » (avant, le total avait l'air complet) ; sans prix, les PDF n'écrivent plus « 0,00 € » ; nombres à l'allemande au NT-Antrag et à l'import du LV.
 
 **Clé** : `projekte:stammdaten_bearbeiten_1223`, livrée éteinte, fiche `docs/schalter/projekte-stammdaten-bearbeiten-1223.md`, Empfehlung: an. Éteinte : pas de bouton. Les autres corrections sont sans clé.
 
-| Tests, sur 7cb642455fb | Résultat |
+| Tests, sur f792368cbf8 | Résultat |
 |---|---|
-| Module Projekte, Europe/Berlin et UTC | 1 292 sur 1 292 dans chaque fuseau |
+| Module Projekte, Europe/Berlin et UTC | 1 295 sur 1 295 dans chaque fuseau |
 | Autres dossiers qui touchent à Projekte (158 fichiers), Berlin | 3 179 sur 3 179 |
 | App montée | projektmanager à 1440 et 390 ; chefin, statistiker, qm, lnb, teamleiter à 1440, page ouverte |
 | **Pas joué** | suite entière du dépôt ; 16 bancs PGlite (exclus de la suite par `vite.config.js`) ; Excel |
