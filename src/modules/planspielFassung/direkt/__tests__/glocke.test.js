@@ -1,0 +1,45 @@
+import { describe, it, expect } from "vitest";
+import { teil as bau } from "../teile/bau.js";
+import { teil, bauMit } from "../teile/glocke.js";
+import { kontextNeu } from "../kontext.js";
+import { laufen, alleTeile, betroffen, trifft } from "../lauf.js";
+
+// eine Stadt aus Papier: nur Fuhrpark zeigt, wie viele Meldungen da sind; jede Lesung wird gezählt
+const stadt = () => {
+  const L = { n: 0, meldungen: [{ id: "a" }], fz: "in Ordnung" };
+  const innenLesen = async (ref, o) => { L.n++; const m = o.quellen.meldungen, z = ref.domaene === "fuhrpark" ? (m ? m.length : "nicht gelesen") : null;
+    return { art: "innen", modell: { titel: ref.domaene, stand: { kw: "2026-W53", gelesenAm: { x: L.n } }, objekte: [], nichtGelesen: [], ablaeufe: [], signale: z, links: [], modell1222: { titel: ref.domaene, zustand: L.fz, objekte: [], signale: z } } }; };
+  const K = (alt) => { const k = kontextNeu({ jetzt: Date.UTC(2026, 11, 30, 9), profil: "chefin", alt }); if (!alt) { k.werte.set("I", { innenLesen }); k.werte.set("Q", {}); k.werte.set("IQ", { weeks: [] }); }
+    k.einmal("quellenMitMeldungen", async () => (L.meldungen ? { ...k.IQ, meldungen: L.meldungen } : k.IQ)); k.einmal("leseMerk", async () => null); return k; };
+  const haus = { name: "haus", braucht: ["BAU"], gern: ["GLOCKE"], liefert: ["ZAHL"], tabellen: [], rechne: async (k) => ({ ZAHL: bauMit(k).fuhrpark.m.signale }) }, fall = { name: "fall", braucht: ["BAU"], liefert: ["FALL"], tabellen: [], rechne: async (k) => ({ FALL: k.BAU.fuhrpark.m.zustand }) };
+  return { L, K, teile: [{ ...bau, braucht: [] }, { ...teil, braucht: ["BAU"] }, haus, fall] };
+};
+const G = ["app_state#state:notifv2"], lief = (r) => r.bericht.filter((e) => e.zustand === "fertig").map((e) => e.name).sort();
+
+describe("planspielFassung · direkt · glocke", () => {
+  it("eine neue Meldung ändert nur ihre Zähler: bau und was an ihm hängt laufen nicht noch einmal", async () => {
+    const W = stadt(), a = W.K(null); await laufen(a, W.teile, { zeuge: null }); expect(a.ZAHL).toBe(1); expect(a.GLOCKE).toEqual({});
+    W.L.meldungen = [{ id: "a" }, { id: "b" }]; const b = W.K(a), r = await laufen(b, W.teile, { tabellen: G, zeuge: null });
+    expect(lief(r)).toEqual(["glocke", "haus"]); expect(Object.keys(b.GLOCKE)).toEqual(["fuhrpark"]); expect(b.ZAHL).toBe(2); expect(b.BAU).toBe(a.BAU);
+  });
+  it("die Glocke klingelt ohne neue Meldung: kein Haus wird gelesen", async () => {
+    const W = stadt(), a = W.K(null); await laufen(a, W.teile, { zeuge: null }); const n = W.L.n, r = await laufen(W.K(a), W.teile, { tabellen: G, zeuge: null }); expect(lief(r)).toEqual(["glocke"]); expect(W.L.n).toBe(n);
+  });
+  it("nicht mehr lesbare Meldungen heißen „nicht gelesen“, nie die Zahl von vorhin; danach zählt es wieder", async () => {
+    const W = stadt(), a = W.K(null); await laufen(a, W.teile, { zeuge: null });
+    W.L.meldungen = null; const b = W.K(a); await laufen(b, W.teile, { tabellen: G, zeuge: null }); expect(b.ZAHL).toBe("nicht gelesen");
+    W.L.meldungen = [{ id: "a" }]; const c = W.K(b); await laufen(c, W.teile, { tabellen: G, zeuge: null }); expect(c.ZAHL).toBe(1); expect(c.GLOCKE).toEqual({});
+  });
+  it("bau liest neu: seine Meldungen gelten, die alte Auflage ist weg", async () => {
+    const W = stadt(), a = W.K(null); await laufen(a, W.teile, { zeuge: null }); W.L.meldungen = [{ id: "a" }, { id: "b" }]; const b = W.K(a); await laufen(b, W.teile, { tabellen: G, zeuge: null });
+    W.L.fz = "steht"; const c = W.K(b); await laufen(c, W.teile, { tabellen: ["schichten"], zeuge: null }); expect(c.GLOCKE).toEqual({}); expect(c.ZAHL).toBe(2); expect(c.FALL).toBe("steht");
+  });
+  it("dieselbe Stadt noch einmal gelesen (nur Uhrzeit und Dauer anders) ist keine Änderung", async () => {
+    const W = stadt(), a = W.K(null); await laufen(a, W.teile, { zeuge: null }); const r = await laufen(W.K(a), W.teile, { tabellen: ["schichten"], zeuge: null });
+    expect(r.bericht.find((e) => e.name === "bau").gleich).toBe(true); expect(lief(r)).toEqual(["bau"]);
+  });
+  it("die Klingel der Glocke weckt nur, wer sie nennt; jede andere weckt weiter, wer den ganzen Speicher sagt", async () => {
+    expect(trifft("app_state", "app_state#state:notifv2")).toBe(false); expect(trifft("app_state", "app_state#state:notifstatus")).toBe(false); expect(trifft("app_state", "app_state#state:ist")).toBe(true); expect(trifft("app_state#state:notifv2", "app_state")).toBe(true);
+    const { teile } = await alleTeile(), w = betroffen(teile, G); for (const n of ["glocke", "haeuser", "profil"]) expect(w).toContain(n); for (const n of ["bau", "einzel", "faelle", "kosten", "wirtschaft", "szenen", "profilstand", "sakra"]) expect(w).not.toContain(n);
+  }, 60000);
+});

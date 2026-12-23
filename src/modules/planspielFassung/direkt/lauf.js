@@ -60,10 +60,13 @@ export function ordnen(teile) {
  * Une table déclarée par un Teil et une table changée se touchent-elles ? Le magasin clé/valeur se nomme aussi clé par clé :
  * « app_state#state:conf2 » (une clé), « app_state#state:dt_* » (une famille), « app_state » (toutes). Le changement dit de même ce qu'il sait.
  */
+/** La cloche sonne après presque chaque geste. Elle ne réveille que qui la nomme (Teil « glocke ») : aucun Teil qui dit tout `app_state` ne la lit. */
+export const GLOCKE = Object.freeze(['state:notifv2', 'state:notifstatus'])
 export function trifft(erklaert, geaendert) {
   if (erklaert === geaendert) return true
   const [t1, k1] = String(erklaert).split(/#(.*)/s), [t2, k2] = String(geaendert).split(/#(.*)/s)
   if (t1 !== t2) return false
+  if (k1 === undefined && GLOCKE.includes(k2)) return false
   if (k1 === undefined || k2 === undefined) return true
   return k1.endsWith('*') ? k2.startsWith(k1.slice(0, -1)) : k1 === k2
 }
