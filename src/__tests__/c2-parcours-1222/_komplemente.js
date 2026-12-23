@@ -43,6 +43,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
+  Object.freeze(["warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from \"../modules/einsatzsteuerung/karteGruende1223.js\"; import { ", ""]),
   Object.freeze(["import { useVorausNachholen } from \"../modules/zwillingRegler/q2/vorausNachholen1223.js\"; import { prognoseArt } from \"../modules/zwillingRegler/q2/bandPrognose.js\"; ", ""]),
   Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
   Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
@@ -56,6 +57,10 @@ export const A1_APP = Object.freeze([
   Object.freeze(["${tt(\"bestätigt\")} · ${SZ.geplant} ${tt(\"geplant\")}`} v={SZ.bestaetigt", "(${tt(\"zählend\")})`} v={S?S.schichten:0"]),
   Object.freeze(["${tt(\"bestätigt\")} · ${fmtH(SZ.nettoGeplant)} ${tt(\"geplant\")}`} v={fmtH(SZ.nettoBestaetigt)", "(${tt(\"zählend\")})`} v={S?fmtH(S.net):\"0:00\""]),
   Object.freeze(["filter(m=>m&&(+(m.tag??0))===d).map(m=>m.name)].map(x=>clean(x)).join(\" \").toLowerCase();   // A1 23.12 : le matériel du JOUR, comme la carte le montre", "map(m=>m.name)].map(x=>clean(x)).join(\" \").toLowerCase();"]),
+  Object.freeze(["warnGruende(team,dd,d,{qualis,arbzg}", "team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||arbzgHinweise(arbzg,t.nm,d).length)"]),
+  Object.freeze(["lueckenWort(c.luecken,tt).zahl}<small>{lueckenWort(c.luecken,tt).wort", "c.luecken.length}<small>{tt(\"fehlt\")"]),
+  Object.freeze([".length>0&&<span className=\"wm-warn\" title={warnTitel(c.warn,tt)}>⚠<small>{\" \"}{tt(warnWort(c.warn))}</small>", "&&<span className=\"wm-warn\" title={tt(\"Hinweis: Zertifikat / Arbeitszeit prüfen\")}>⚠"]),
+  Object.freeze(["confTitel(c.team,tt", "tt(\"bestätigt\""]),
   Object.freeze([" role=\"status\">{nurLuecken&&!hasFilter?tt(\"Keine unvollständige Schicht in dieser Woche.\"):tt(\"Keine Schicht dieser Woche passt zu Suche und Filter.\")}", ">—"]),
   Object.freeze(["useBogenEscape([[\"wochenplan.soll-bogen\",sollBogen,setSollBogen],[\"wochenplan.schichten-bogen\",spurBogen,setSpurBogen],[\"kasten.uebertragen-bogen\",uebBogen,setUebBogen],[\"wochenplan.duplizieren-bogen\",dupBogen,setDupBogen]]); ", ""]),
   Object.freeze(["useBogenEscape([[\"kette.fenster\",ersatzKette,setErsatzKette],[\"plan.schicht-detail\",zDetail,setZDetail]]);", ""]),
