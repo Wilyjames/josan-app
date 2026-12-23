@@ -1412,8 +1412,7 @@ const _fahrgemeinschaften = {
       await logEreignis({ domaene: "fahrgemeinschaft",
         aktion: b.wirkung === "aufloesen" ? "storno_aufgeloest" : "storno_zu_pruefen",
         akteur: akteur || "System", grund, ref: fg.id,
-        vorher: fg.status, nachher: b.wirkung === "aufloesen" ? "Beendet" : "Problem",
-        details: { datum: fg.datum, baustelle: fg.baustelle } });
+        vorher: fg.status, nachher: b.wirkung === "aufloesen" ? "Beendet" : "Problem", details: { datum: fg.datum, baustelle: fg.baustelle } });
       // Une FG dissoute n'appelle personne : ses membres ont déjà « Baustelle
       // storniert ». Celle qui SURVIT en partie, si — quelqu'un doit la reprendre.
       if (b.wirkung === "pruefen") { await stornoBesatzungMelden(b); // 27.10.2026 · audit FG n°3

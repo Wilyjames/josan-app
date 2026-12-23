@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { verlaufForm } from '../teile/verlauf.js'
-import { istKlartext, sachenAus } from '../verlaufWorte.js'
+import { istKlartext, NUR_TECHNIK, sachenAus } from '../verlaufWorte.js'
 import { aktionWort, berlinZeit } from '../../../planspiel1215/lesen/fil.js'
 import { AKTION_LABEL } from '../../../verlauf/aktionen.js'
 import { ketteName } from '../../../tagesbericht/zwillingKetteFusion.js'
@@ -18,13 +18,17 @@ describe('Klare Sätze: jede Sorte des Verlaufs', () => {
   it('kein Satz ohne Sache, kein Code, keine Zahl von Einträgen, nichts Geschlossenes', async () => {
     expect(alle.length).toBeGreaterThan(800); const rot = []
     for (const a of alle) for (const voll of [true, false]) {
-      const t = text(zeile(a, voll)); if (t === undefined) { if (!/^(dokumentregister_saat|client_fehler)$/.test(a)) rot.push(a + ' fehlt'); continue }
+      const t = text(zeile(a, voll)); if (t === undefined) { if (!NUR_TECHNIK.test(a)) rot.push(a + ' fehlt'); continue }
       if (!/: \S|, der Inhalt bleibt geschlossen| plant jetzt /.test(t)) rot.push(`${a}: ohne Sache: ${t}`)
       if (/\b\d{3} [A-ZÄÖÜ]{2,}|_|undefined|null|NaN|\[object|\bnr-7f3|Kasten|EL-Marke|Saat|Zeiger auf|KV\b|\d+ Eintr(ag|äge)|Empfänger der/.test(t)) rot.push(`${a}: Maschinenwort: ${t}`)
       if (/Geheim/.test(t)) rot.push(`${a}: Geschlossenes: ${t}`)
     }
     if (process.env.KS_LISTE) (await import('node:fs')).writeFileSync(process.env.KS_LISTE, alle.map((a) => a + ' | ' + text(zeile(a, true))).join('\n'))
     expect(rot).toEqual([])
+  })
+  it('Arbeit des Servers steht nicht da; was eine Person am Register tut, bleibt; jede Sorte hat ein deutsches Wort (Liste S5)', () => {
+    for (const a of ['dokumentregister_saat', 'dokumentregister_angelegt', 'dokumentregister_ergaenzt', 'dokumentregister_zeiger_gesetzt', 'dokumentregister_zeiger_ergaenzt', 'dokumentregister_vorschlaege', 'akten_register_gesetzt', 'projektierung_index_neu_aufgebaut', 'chatindex_repariert', 'legacy_migriert', 'zf06_spiegel_luecke', 'client_fehler', 'verlauf_archiv_grenze_ueberschritten', 'kaskade_foto_unlesbar', 'vorschlaege_berechnet', 'aufbewahrung_purge', 'notifications_gelesen_purge', 'v2_lesejournal_purge', 'antraege_umbenannt', 'sonstige_antraege_umbenannt']) { expect(text(zeile(a, true)), a).toBeUndefined(); expect(AKTION_LABEL[a], a).toBeTruthy() }
+    for (const a of ['dokumentregister_zeiger_bestaetigt', 'dokumentregister_zeiger_geschlossen', 'abwesenheit_erfasst', 'konto_verknuepft', 'ln_mail_versendet', 'profile_ausgetreten', 'sicherheitsrisiko_gemeldet', 'zwilling_autonomie']) { expect(AKTION_LABEL[a], a).toBeTruthy(); expect(text(zeile(a, false)), a).toMatch(/^[A-ZÄÖÜ][^_]+: \S/) }
   })
   it('die Sorten aus der Liste des Chefs', () => {
     const E = (domaene, aktion, x = {}) => ({ ts: '2026-12-22T09:00:00Z', domaene, aktion, rolle: 'einsatzleiter', akteur: 'Max Muster', ref: null, details: {}, ...x })
