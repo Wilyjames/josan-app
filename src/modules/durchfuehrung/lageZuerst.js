@@ -69,9 +69,10 @@ export function durchfuehrungLage({ liste = [], abwesend = () => null, statusVon
     faelle.push({ id, gruppe: "woche", anzahl: zeilen.length, einheit: zeilen.length === 1 ? "Einsatz" : "Einsätze", minuten, eintraege: zeilen.map(zeilenId), posten: zeilen.map((z) => ({ id: zeilenId(z), text: postenText(z) })), bis: "zum Monatsabschluss",
       wen: `${namenText(zeilen)} · ${ortText(zeilen)}`, seit: enden.length ? zeitText(enden[0]) : "", ...x(minuten) });
   };
-  fall("krank", topf.krank, (m) => ({ was: `${einsaetze(topf.krank.length)} trotz Krankmeldung noch offen`,
+  const zugesagt = topf.krank.filter((z) => !z.unbestaetigt), zugesagtMin = zugesagt.reduce((n, z) => n + (Number.isFinite(+z.net) ? +z.net : 0), 0);
+  fall("krank", topf.krank, () => ({ was: `${einsaetze(topf.krank.length)} trotz Krankmeldung noch offen`,
     warum: "Krankmeldung angenommen, die Schicht steht noch im Plan",
-    folge: topf.krank.every((z) => !z.unbestaetigt) ? `Der Lohn rechnet Krank und Schicht für denselben Tag (${stundenText(m)}), der Monat lässt sich nicht abschließen` : "Die Schicht bleibt ohne Feststellung",
+    folge: zugesagt.length ? `${zugesagt.length < topf.krank.length ? `Bei ${zugesagt.length} von ${topf.krank.length} rechnet der Lohn` : "Der Lohn rechnet"} Krank und Schicht für denselben Tag (${stundenText(zugesagtMin)}), der Monat lässt sich nicht abschließen` : "Die Schicht bleibt ohne Feststellung",
     tun: { art: "liste", text: "Öffnen und „Nicht durchgeführt“ wählen", dran: "Einsatzleitung" }, woher: "aus den genehmigten Anträgen" }));
   fall("frei", topf.frei, () => ({ was: `${einsaetze(topf.frei.length)} trotz genehmigtem Frei noch offen`,
     warum: "Urlaub oder Abwesenheit genehmigt, die Schicht steht noch im Plan",
@@ -108,7 +109,7 @@ export function durchfuehrungLage({ liste = [], abwesend = () => null, statusVon
   const fertig = liste.length - offen.length;
   const satz = !liste.length ? "Diese Woche ist noch keine Schicht beendet."
     : !offen.length ? `Alle ${einsaetze(liste.length)} dieser Woche, die beendet sind, sind festgestellt.`
-      : `${fertig} von ${liste.length} beendeten Einsätzen dieser Woche sind festgestellt, ${offen.length} fehlen noch.`;
+      : `${fertig} von ${liste.length} beendeten Einsätzen dieser Woche ${fertig === 1 ? "ist" : "sind"} festgestellt, ${offen.length} ${offen.length === 1 ? "fehlt" : "fehlen"} noch.`;
   return { satz, faelle, offen: offen.length, gesamt: liste.length };
 }
 

@@ -15,6 +15,7 @@ import ZwillingModulBand from "../../zwillingRegler/etape5/ZwillingModulBand.jsx
 import { qmInfoAn, QM_INFO_SCHALTER } from "../qmInfo.js";
 import { qmLeitwerk } from "../qmLeitwerk.js";
 import { qmLage } from "../qmLage.js";
+import { rechnungFehltQuelle } from "../../../lib/c2Quellen.js";
 import { nachfassBlatt, nachfassVon, vorlageVon, zeilenVon, zeileVon } from "../qmTafel.js";
 
 const fehlt = vi.hoisted(() => ({ noch: false }));
@@ -55,6 +56,13 @@ it("à moitié lu : un « Nein » trouvé se dit déjà, avec « noch gelesen »
 
 it("un délai passé ne « läuft » plus « ab »", () => {
   const t = (frist) => zeileVon(qmLeitwerk([f("t", "fahrzeug_tuev_laeuft_ab", { frist, objekt: "XX-UE 101" })], { heute: HEUTE }).teile[0].faelle[0], HEUTE).was; expect(t("2026-12-17")).toBe("TÜV ist abgelaufen"); expect(t("2026-12-30")).toBe("TÜV läuft ab");
+});
+
+it("« Rechnung fehlt » de plusieurs semaines le dit dans la ligne ; une seule semaine garde sa date ; la semaine d'avant s'écrit avec une virgule", () => {
+  const r = rechnungFehltQuelle(["2026-11-03", "2026-11-10", "2026-11-17", "2026-12-22"].map((t, i) => ({ key: `w${i}|1`, baustelle: "Modellingen Hbf", datum: new Date(`${t}T12:00:00`) })), HEUTE).map((x) => f(x.id, "rechnung_fehlt", { baustelle: x.baustelle, tag: x.tag, ursache: x.satz, anzahl: x.zaehlt || 1 }));
+  const t = qmLeitwerk(r, { heute: HEUTE }).teile.find((x) => x.teil === 2); expect(zeilenVon(t.faelle, HEUTE, "qm", null).map((x) => x.wo).sort()).toEqual(["Modellingen Hbf", "Modellingen Hbf, 3 ältere Wochen"]);
+  const z = { teil: 7, name: "Diese Woche in Zahlen", gelesen: true, zahlen: [{ name: "Stunden", wert: 12.5, einheit: "Stunden", vorwoche: 247.5 }] };
+  const html = renderToStaticMarkup(h(QmTafelSicht, { leitwerk: qmLeitwerk([], { heute: HEUTE, abweichungen: [] }), spaeter: { laedt: false, teile: [z] }, heute: HEUTE, oeffnen: () => "" })); expect(html).toContain("letzte Woche 247,5"); expect(html).not.toContain("247.5");
 });
 
 it("deux cas que rien ne distingue : « 1 von 2 », « 2 von 2 » ; les autres sans numéro", () => {

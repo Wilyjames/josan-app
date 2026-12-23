@@ -157,7 +157,7 @@ describe("① le mois d'une semaine à cheval — deux réponses pour un seul fa
       .toContain("if(dd&&monthKey(dd)===mk");
     expect(APP_SRC, "l.8044 — l'agrégat mensuel aussi").toContain("const k=monthKey(e.date);");
     expect(APP_SRC, "…et c'est bien un budget mensuel qui lit la première")
-      .toContain("const budget=+sd.fuelBudget||0;");
+      .toContain("const budgetStd=+sd.fuelBudget?0:budgetStandard(monthSum,selM),budget=+sd.fuelBudget||budgetStd;"); // 359d3961dff (W8, clé standardwerte:rechnen_1223, AUS : budgetStandard rend 0 = la ligne d'hier)
   });
 
   it("ce n'est pas un cas de laboratoire : 2026 porte cinq de ces semaines", () => {
