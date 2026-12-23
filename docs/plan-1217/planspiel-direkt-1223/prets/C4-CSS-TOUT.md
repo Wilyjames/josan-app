@@ -32,3 +32,15 @@ Image, avant à gauche, après à droite : `inventaire/css-1223/css-tout-lot-1.j
 - 768 et 1440 : mesurés, pas encore regardés écran par écran.
 - Pages qui sautent au chargement (carte du Zwilling), 43 écrans mesurés au-dessus de 0,1.
 - Fenêtres ouvertes avec des textes longs.
+
+## Lot 2 : longs noms au tableau (768) et au bureau (1440)
+
+Branche `c4/css-tout-1223` @ 5ed679b3262 (dedans : h98 @ d585120c16f et app-gesamt @ 725577be7f3). Image : `inventaire/css-1223/css-tout-lot-2.jpg`.
+72 écrans regardés à 768 et 72 à 1440, thème clair, avec de longs noms inventés.
+
+Corrigé : noms entiers (Stundenlöhne, Stammdaten, Wochenbilanz, Lohn-Monat, Auto ↔ Mitarbeiter au bureau) ; pastilles longues sans coins ovales et statut entier (Rentabilität) ; titres du Material comme partout ; éléments qui se touchaient (Kosten & Erlöse, Kraftstoff, Schulungen, Speicher, Fahrgemeinschaft) ; liste « Ersatz » alignée à gauche ; « Tag zurücknehmen » sur une ligne ; phrase rouge du Plan (Mitarbeiter) à gauche ; boutons `.ja-btn` / `.ja-chip` à 44. Trois `!important` en moins : le plafond de 99 est tenu de nouveau.
+Aucune règle sur le menu.
+
+Tests : 2789 verts, 6 rouges. Les 6 mêmes sont rouges sur app-gesamt @ 725577be7f3 sans ce lot.
+
+Reste : Datencenter (à 1440, la colonne « Von » est en partie sous les actions fixes ; il faut faire défiler) ; pages qui sautent au chargement (43 écrans) ; fenêtres ouvertes avec longs textes ; sombre et 390 à regarder pour le reste.
