@@ -310,6 +310,10 @@ export const LN_APP = Object.freeze([
   Object.freeze([" import { lnSchichtBeendet } from \"../modules/ln/logic.js\";", ""]),
   Object.freeze(["if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;", ""]),
 ]);
+// Z3 (23.12, c4/h98-nachweis-zeile-1223) : SANS clé, Kraftstoff › Adressen — un plan non lu n'est pas « Noch keine Baustellen » ; banc kraftstoff-plan-1223.
+export const Z3_KRAFT_APP = Object.freeze([
+  Object.freeze(['tt(planWochenFehlen(data.weeks)?keineWocheText():"Noch keine Baustellen — zuerst einen Einsatzplan importieren.")', 'tt("Noch keine Baustellen — zuerst einen Einsatzplan importieren.")']),
+]);
 // Z4 (23.12, c4/fix-ma-heute-6h-1223) : SANS clé, la carte « Heute » part de minuit — une Schicht commencée depuis plus de 6 h reste celle d'aujourd'hui ; banc ma-heute-6h-1223.
 export const Z4_HEUTE_APP = Object.freeze([
   Object.freeze(["zeilen:nextShifts(data,name,new Date(new Date().setHours(0,0,0,0))).slice(0,15)", "zeilen:nextShifts(data,name).slice(0,15)"]),
@@ -556,7 +560,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);
