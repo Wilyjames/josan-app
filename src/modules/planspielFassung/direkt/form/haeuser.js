@@ -5,11 +5,12 @@ import { ding, linkId } from './ding.js'
 import { HAUS_LISTE } from './hausListe.js'
 import { mitRecht, trennen } from '../rechteHaus.js'
 import { standSatz } from '../hilfe/luecke.js'
+import { mitPlus } from './raeumePlus.js'
 import { baustellenSetzen, personenSetzen } from './plaetze.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 const NICHT = 'Nicht gelesen.', BALD = 'Wird gelesen.', ZU = 'Für dein Profil nicht sichtbar.'
 const PROFIL = { einsatzleitung: 'profil/einsatzleiter', projektmanager: 'profil/projektmanager', statistiker: 'profil/statistiker', chefin: 'profil/chefin', administrator: 'profil/master', teamleiter: 'profil/teamleiter' }
-const MOEBEL = { tafel: 'tafel', telefon: 'telefon', regal: 'regal', hof: 'schluessel', gleis: 'gleis', buero: 'buero', akten: 'akten', bank: 'bank', schalter: 'schalter', parkplatz: 'parkplatz', schreibtisch: 'buero', pult: 'pult', tresor: 'tresor', postfach: 'postfach', besprechung: 'runde', runde: 'runde', fach: 'postfach', betten: 'bett' }
+const MOEBEL = { radar: 'radar', tafel: 'tafel', telefon: 'telefon', regal: 'regal', hof: 'schluessel', gleis: 'gleis', buero: 'buero', akten: 'akten', bank: 'bank', schalter: 'schalter', parkplatz: 'parkplatz', schreibtisch: 'buero', pult: 'pult', tresor: 'tresor', postfach: 'postfach', besprechung: 'runde', runde: 'runde', fach: 'postfach', betten: 'bett' }
 const FENSTER = { Fzliste: 'Fahrzeuge', Fzzuord: 'Fahrzeug zuordnen', Fzprotokoll: 'Übergabe-Protokoll', Fzpostfach: 'Fuhrpark-Postfach', Fzfuehrerschein: 'Führerscheine', Fzadac: 'ADAC', Fzwartung: 'Wartung', Fzereignis: 'Panne und Schaden', Fzfahrten: 'Fahrten', Fzversicherung: 'Kfz-Versicherung', Fzkosten: 'Fahrzeugkosten', Matverfolgung: 'Material-Verfolgung', Wa: 'Nachrichten senden', Unbest: 'Offene Bestätigungen', Durchfuehrung: 'Durchführung', Qmcockpit: 'QM-Cockpit', Gfcockpit: 'GF-Cockpit', Berichte: 'Berichte', Cockpit: 'Cockpit', Koord: 'Koordination', Todosall: 'Alle Aufgaben', Ziele: 'Ziele', Ueberwachung: 'Überwachung', Speicher: 'Speicher', Verlauf: 'Verlauf', Urlaubverw: 'Urlaubsverwaltung', Bestaetigungen: 'Bestätigungen', Kosten: 'Kosten', Psakleidung: 'PSA und Kleidung', Medizinisch: 'Medizinische Nachweise', Notation: 'Notation', Auditmappe: 'Audit-Mappe', Lohnauto: 'Lohn (bleibt außen)', Lohn: 'Lohn (bleibt außen)', Lohnmonat: 'Lohn (bleibt außen)', Loehne: 'Lohn (bleibt außen)' }
 const BEDINGUNGEN = ['person', 'einweisung', 'fahrzeug', 'fahrt', 'unterkunft', 'material', 'kraftstoff', 'system']
 const RZ = { blockiert: 0, offen: 1, ok: 2, ohne: 3 }, rang = (o) => (RZ[o.zustand] ?? 2) + (o.frist ? 0 : 0.5)
@@ -26,8 +27,8 @@ const eindeutig = (l) => [...new Set(l)]
  *   Ein gehaltenes Haus (BAU[x].fehlt/seit, EINZEL.luecke, sakraSeit) zeigt seinen letzten guten Stand, sagt was fehlt und nennt die Uhr DIESER Lesung.
  * @returns {{ D1: object, KENN: object, DINGE: object[][] }}  KENN: Kennung der App → [[Haus, Raum, Ding], …] ; DINGE[i]: die Objekte der App hinter dem Ding i, je Haus (für die Handgriffe: gesten/form.js)
  */
-export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, sakraSeit = null, sakraFehlt = null, heute, verdeckt = () => false }) {
-  const modell = (h) => { const m = h === 'sakra' ? SAKRA && SAKRA.sakra : h === 'unterkunft' ? SAKRA && SAKRA.unterkunft : (BAU[PROFIL[h] || h] || {}).m; return m && m.achse ? m : null }
+export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, PLUS = null, sakraSeit = null, sakraFehlt = null, heute, verdeckt = () => false }) {
+  const modell = (h) => { const m = h === 'sakra' ? SAKRA && SAKRA.sakra : h === 'unterkunft' ? SAKRA && SAKRA.unterkunft : (BAU[PROFIL[h] || h] || {}).m; return m && m.achse ? mitPlus(m, PLUS && PLUS[h]) : null }
   // refus ≠ panne (C2-KONZEPT-RECHTE) : l'app n'ouvre pas ce bâtiment à ce profil. Il reste debout, fermé, et le dit ; il n'est jamais « nicht gelesen ».
   const zu = (h) => { const b = BAU[PROFIL[h] || h] || BAU[h]; return !modell(h) && !!b && b.art === 'verweigert' }
   // Les gares et les ponts sont à tous : l'Einsatzleitung fermée à ce profil, LEIT porte les Schichten de la semaine lues avec SES droits (teile/wochenkette.js).
@@ -77,7 +78,7 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
     const nie = (t) => verdeckt(t, h), selbst = L(m.nichtGelesen).map((x) => txt(x) || s(x && x.name)).filter(Boolean), fehlt = trennen(eindeutig([...lu.fehlt, ...selbst, ...L(lu.ohne).filter((w) => ![...selbst, ...L(m.hinweise).map(s)].some((x) => x.startsWith(w)))]), nie)   // refus ≠ panne, aussi pour une seule pièce de la maison
     const r = zimmer(m, h).map((x) => ({ ...x, l: mitRecht(x.l, nie) })), mehr = [fehlt.satz, ohneRaum(m)].filter(Boolean)
     H[h] = { r, q: s(m.frage), a: (haltSatz(lu, h) + (txt(m.antwort) || (r.every((x) => !x.d.length) && fehlt.satz) || '')).trim(), kw: s(m.kw), x: [...mehr, ...L(m.hinweise).map((x) => mitRecht(s(x), nie)).slice(0, 6)], ng: fehlt.ng }
-    def[h] = { ...a, r: st.length === a.r.length ? a.r : st.map((q) => [s((q.raum && q.raum.name) || q.name), MOEBEL[(q.raum && q.raum.moebel) || q.moebel] || 'buero']) }
+    const neu = PLUS && PLUS[h] ? PLUS[h].stufen.length : 0, eigen = st.length - neu, raumVon = (q) => [s((q.raum && q.raum.name) || q.name), MOEBEL[(q.raum && q.raum.moebel) || q.moebel] || 'buero']; def[h] = { ...a, r: eigen === a.r.length ? [...a.r, ...st.slice(eigen).map(raumVon)] : st.map(raumVon) }
   }
 
   const luB = (EINZEL.luecke || {}).bs, luM = (EINZEL.luecke || {}).ma
