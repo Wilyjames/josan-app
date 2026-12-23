@@ -3,7 +3,7 @@
    Haken: zband() und werte() (Funktionen, werden hier umhüllt) · ACT.dstand, ACT.dneu, ACT.dnimm, ACT.dwas · BUEHNE (direkt-bauen.py setzt sie an den Anfang).
    Neues in S braucht nichts: sicht() nimmt alles mit, was sich als Text schreiben lässt. Wer eine STELLE in einer Liste merkt (Person, Baustelle, Ding), trägt sie in STELLEN ein. */
 if (typeof BUEHNE !== 'undefined' && BUEHNE) {
-  const K = DIREKTKERN, ICH = window; let M = BUEHNE.meta(ICH), NEUES = null, WAS = null, FEHL = null, tasten = 0, hellBis = 0, hellZahl = [];
+  const K = DIREKTKERN, ICH = window; let M = BUEHNE.meta(ICH), VOR = null, NEUES = null, WAS = null, FEHL = null, tasten = 0, hellBis = 0, hellZahl = [];
   /* ---------- Stellen in den Listen: über den Namen wiederfinden ---------- */
   const SL = { ma: K.schluessel(MA, m => m.n), bs: K.schluessel(BS, b => b.n), obj: K.schluessel(OBJ, o => o.a + '|' + o.n + '|' + o.u), fakt: K.schluessel(FAKT, f => f.tag + '|' + f.z + '|' + f.l) };
   const WO = {}; for (const k in SL) WO[k] = new Map(SL[k].map((q, i) => [q, i]));
@@ -56,24 +56,38 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
       g.innerHTML = orte.slice(0, 40).map(i => { const o = O[i], r = Math.max(14, o.aa * 1.35) * k; return `<g transform="translate(${o.x} ${o.y})"><ellipse class="dg1" rx="${f3(r)}" ry="${f3(r * .5)}"/><ellipse class="dg2" rx="${f3(r)}" ry="${f3(r * .5)}"/></g>`; }).join(''); document.querySelector('#welt svg').appendChild(g); }
     clearTimeout(leuchten.t); leuchten.t = setTimeout(() => { const g = $('dglanz'); if (g) g.remove(); hellZahl = []; document.querySelectorAll('#werte .dneu').forEach(w => w.classList.remove('dneu')); }, 4200);
   }
-  const werteAlt = werte; werte = function () { werteAlt(); if (hellZahl.length && Date.now() < hellBis) document.querySelectorAll('#werte .wert').forEach(w => { if (hellZahl.includes(w.querySelector('small').textContent)) w.classList.add('dneu'); }); };
+  const werteAlt = werte; werte = function () { werteAlt(); if (hellZahl.length && Date.now() < hellBis) document.querySelectorAll('#werte .wert').forEach(w => { if (hellZahl.includes(w.querySelector('small').textContent)) w.classList.add('dneu'); });
+    if (!S.live && (S.modus === 3 || S.modus === 0 && S.profil !== 'gf') && nachHier()) document.querySelectorAll('#werte .wert').forEach(w => { w.classList.add('dalt'); w.title = 'Wird nachgerechnet. Du siehst noch die Zahl von vorher.'; if (!w.querySelector('em')) w.insertAdjacentHTML('beforeend', '<em>' + K.NACH + '</em>'); }); };
   /* ---------- Ist gerade frei? '' = ja · 'hand' = gleich wieder · 'probe' = erst, wenn du es sagst ---------- */
   ['pointerdown', 'pointermove', 'wheel', 'keydown', 'input', 'touchmove', 'scroll'].forEach(n => ICH.addEventListener(n, e => { if (n !== 'pointermove' || e.buttons) tasten = performance.now(); }, { capture: true, passive: true }));
   const probe = () => S.modus === 2 || AN.zahl() + AN.geldZahl() > 0 || S.live || S.tour || S.bezug || S.auto || (typeof AUTO !== 'undefined' && AUTO.st && AUTO.st.lauf > 0) || Object.values(S.ein || {}).some(e => Object.keys(e).length) || (typeof EINST !== 'undefined' && EINST.P && (Object.keys(EINST.P.w).length || Object.keys(EINST.P.ausf).length || EINST.P.fest.length));
   function frei() { if (probe()) return 'probe'; const a = document.activeElement; return $('fenster').open || FING.size || performance.now() - tasten < 1200 || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.id !== 'zug') || $('welt').classList.contains('flug') ? 'hand' : ''; }
+  /* ---------- Wird nachgerechnet (zwei Wellen): Die alte Zahl bleibt stehen, und an ihrer Stelle steht, dass sie noch kommt ---------- */
+  const HAUSWORT = { zwilling: ['Motoren', 'Antworten und Entscheidungen', 'Regler'], sakra: ['Einsätze der Sakra'], unterkunft: ['Einsätze der Sakra'], finanzen: ['Kosten'], statistiker: ['Kosten'] };
+  function nachHier() {
+    const l = K.nach(M.ng); if (!l.length) return null; const da = w => l.find(q => w.includes(q.was)) || null;
+    if (S.einst) return da(['Regler', 'Einstellungen']); if (S.auto) return da(['Motoren']); if (S.live) return null;
+    if (S.haus) { const h = S.haus; if (/^bs\./.test(h)) return da(['Baustellen und Personen einzeln', 'frühere Wochen der Baustellen']); if (/^ma\./.test(h)) return da(['Baustellen und Personen einzeln']); if (/^(g\d|bed\.)/.test(h)) return null;
+      const z = DATEN.def[h] ? l.find(q => q.was === 'Zahlen der Häuser' && !(q.ausser || []).includes(h)) : null; return z || da(HAUSWORT[h] || (DATEN.def[h] ? [] : ['Abläufe', 'Motoren', 'Signale'])); }
+    if (S.modus === 3) return da(['Motoren']); if (S.modus === 2) return da(['Ausgangslage der Probe', 'Kosten']); if (S.modus === 1) return da(['Verlauf', 'Zeitreise']);
+    return da(S.profil === 'gf' ? ['Fälle'] : ['Aufgaben der Profile', 'Fälle']);
+  }
+  const tafelAlt = tafelR; tafelR = function (oben) { tafelAlt(oben); const q = nachHier(); if (q) $('tafelR').insertAdjacentHTML('afterbegin', `<p class="dnach" role="status"><i></i><span><b>${q.was}: ${K.NACH}</b>${q.stand ? ' Du siehst noch den Stand von ' + K.stand(q.stand) + ' Uhr.' : ''}</span></p>`); };
   /* ---------- Das Band ---------- */
   const zbandAlt = zband; zband = function () {
     const b = $('zband'); if (!b) return; if (S.live && S.live.aus) { b._h = ''; return zbandAlt(); }   // die Probe „Verbindung trennen“ behält ihr eigenes Band
-    const l = K.lage(M), z = zustand(), n = M.ng.length, da = NEUES && probe(), w = WAS && WAS.l.length;
+    const l = K.lage(M), z = zustand(), ng = K.ohneNach(M.ng), n = ng.length, nr = K.nach(M.ng).length, da = NEUES && probe(), w = WAS && WAS.l.length;
     const h = `<button class="zb1" data-do="dstand" title="${l.x}"><i class="dpkt"></i><b>${l.n}</b><span>${l.s}</span></button>`
-      + (n ? `<button class="dng" data-do="dstand">${ico('warn')}${n === 1 ? M.ng[0].was + ': nicht gelesen' : n + ' Teile nicht gelesen'}</button>` : '')
+      + (n ? `<button class="dng" data-do="dstand">${ico('warn')}${n === 1 ? ng[0].was + ': nicht gelesen' : n + ' Teile nicht gelesen'}</button>` : '')
+      + (nr ? `<button class="dnb" data-do="dstand"><i></i>Rest wird nachgerechnet</button>` : '')
       + (FEHL ? `<span class="dng">${ico('warn')}Stand ${K.stand(FEHL)} konnte nicht gezeigt werden</span>` : '')
       + (da ? `<span class="dda">${ico('bell')}<b>Neue Daten sind da</b><button class="zbk" data-do="dneu">Jetzt zeigen</button></span>` : w ? `<button class="dwas" data-do="dwas">${zahl(w, 'Änderung', 'Änderungen')} ansehen</button>` : '')
       + `<button class="zb3" data-do="zstand" title="Welche Zeit sehe ich?"><small>Du siehst</small>${zchip(z.k, z.t)}</button>`;
     if (b._h !== h) { b.innerHTML = h; b._h = h; } b.className = 'direkt d-' + l.k + (da ? ' dwartet' : '');
   };
   ACT.dstand = () => { const l = K.lage(M), z = zustand(); return fenster('Woher kommen die Daten?', `<div class="dzeile d-${l.k}"><i class="dpkt"></i><span><b>${l.n}</b><small>${M.quelle === 'direkt' || l.k === 'aus' ? 'Gelesen am ' : 'Zuletzt gelesen am '}${K.tag(M.gelesen)}, ${K.uhr(M.gelesen)} Uhr</small></span></div><p>${l.x}</p>`
-    + (M.ng.length ? `<h3 class="grp">Nicht gelesen</h3>${M.ng.map(q => `<div class="dzeile d-alt"><i class="dpkt"></i><span><b>${q.was}</b><small>${[q.grund && q.grund.replace(/\.?$/, '.'), q.stand ? 'Du siehst dort den Stand von ' + K.stand(q.stand) + ' Uhr.' : 'Dort steht „nicht gelesen“.'].filter(Boolean).join(' ')}</small></span></div>`).join('')}` : '<p>Alle Teile sind gelesen.</p>')
+    + (K.nach(M.ng).length ? `<h3 class="grp">Wird nachgerechnet</h3><p>Eine Änderung ist gerade angekommen. Diese Teile zeigen noch die Zahlen von vorher, bis sie fertig gerechnet sind:</p><p>${K.nach(M.ng).map(q => q.was).join(' · ')}</p>` : '')
+    + (K.ohneNach(M.ng).length ? `<h3 class="grp">Nicht gelesen</h3>${K.ohneNach(M.ng).map(q => `<div class="dzeile d-alt"><i class="dpkt"></i><span><b>${q.was}</b><small>${[q.grund && q.grund.replace(/\.?$/, '.'), q.stand ? 'Du siehst dort den Stand von ' + K.stand(q.stand) + ' Uhr.' : 'Dort steht „nicht gelesen“.'].filter(Boolean).join(' ')}</small></span></div>`).join('')}` : K.nach(M.ng).length ? '' : '<p>Alle Teile sind gelesen.</p>')
     + `<p class="hinw">${ico('info')}<span>Hier wird nur gelesen. Eine Probe rechnet mit diesem Stand und ändert in der App nichts. Gerade siehst du: ${ZST[z.k]}, ${z.t}.</span></p><div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`); };
   ACT.dneu = () => { const l = []; if (AN.genommen.length) l.push(AN.genommen.length === 1 ? 'Dein übernommener Weg wird gelöst: Er war mit dem alten Stand geprüft.' : AN.genommen.length + ' übernommene Wege werden gelöst: Sie waren mit dem alten Stand geprüft.'); if (typeof AUTO !== 'undefined' && AUTO.st && AUTO.st.lauf > 0) l.push('Die Probe des Autopiloten beginnt von vorn.'); if (S.live) l.push('Die Wiedergabe endet.'); if (S.tour || S.bezug) l.push('Die Führung endet.');
     if (!l.length) return ACT.dnimm(); return fenster('Neue Daten zeigen?', `<p>Die App hat einen neueren Stand${NEUES ? ' von ' + K.stand(NEUES.gelesen) + ' Uhr' : ''}.</p>${l.map(t => `<p>${t}</p>`).join('')}${Object.keys(AN.ab).length + Object.keys(AN.aus).length + Object.keys(AN.fz).length ? '<p>Deine Annahmen bleiben und werden neu gerechnet.</p>' : ''}<div class="paar" style="margin-top:14px">${kn('zu', 'Bei meiner Probe bleiben', '', 'neben')}${kn('dnimm', 'Neue Daten zeigen', 'check')}</div>`); };
@@ -84,10 +98,11 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
     const f = () => { if (!ICH.parent) return D.removeEventListener('fullscreenchange', f); document.dispatchEvent(new Event('fullscreenchange')); }; ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => { D.addEventListener(n, f); ICH.addEventListener('pagehide', () => D.removeEventListener(n, f)); }); }
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('#zurApp'); if (a) { e.preventDefault(); BUEHNE.anApp({ art: 'zurueck' }); } }, true);
   const API = {
-    alterSetzen: () => alterSetzen(), frei, sicht, abdruck,
-    lage: (m, neues) => { M = m; NEUES = neues; if (window.FERTIG) zband(); },
+    /* Nach der zweiten Welle vergleicht „Was sich geändert hat“ mit dem Stand VOR der Änderung ; leuchten soll nur, was jetzt neu ist (neu). */
+    alterSetzen: () => alterSetzen(), frei, sicht, abdruck: () => { const a = abdruck(); return VOR && K.nach(M.ng).length ? { ...VOR, neu: a } : a; },
+    lage: (m, neues) => { const vor = K.nach(M.ng).length; M = m; NEUES = neues; if (!window.FERTIG) return; zband(); if (vor !== K.nach(m.ng).length) { werte(); tafelR(); } },
     zeig: (v, war) => { M = BUEHNE.meta(ICH); let hin = ''; if (v) { hin = stelle(v); if (typeof VOLL !== 'undefined' && VOLL.echt()) VOLL.war = true;   /* Escape führt auch nach dem Tausch hinaus */ kopf(); malen({ alles: true });
-      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war) { const u = K.unterschied(war, abdruck()); WAS = u; if (u.hell.length || u.zahl.length) leuchten(u); } zband(); if (hin) toast(hin); wecken(); },
+      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war) { const { neu, ...alt } = war, n = abdruck(), u = K.unterschied(alt, n), h = neu ? K.unterschied(neu, n) : u; VOR = alt; WAS = u; if (h.hell.length || h.zahl.length) leuchten(h); } zband(); if (hin) toast(hin); wecken(); },
     fokus: q => { const x = q && document.querySelector(q); if (x) x.focus({ preventScroll: true }); },
     gescheitert: g => { FEHL = g; zband(); }, nachricht: d => {
       if (d.art === 'autopilot' && typeof AUTO !== 'undefined' && AUTO.lesung) { AUTO.fragen = () => { BUEHNE.anApp({ art: 'lesen' }); }; if (d.mensch) AUTO.mensch(d.mensch); if (d.lesung) AUTO.lesung(d.lesung); return; }
