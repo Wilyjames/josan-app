@@ -1,7 +1,7 @@
 // C4-PROGNOSE · 23.12.2026 — RÉSERVE R1 : la chaîne ENTIÈRE du direct sur des mondes INVENTÉS extrêmes (semaine courante, nuit du Nouvel An, semaine sans plan,
 // aucun véhicule, base sans aucune donnée). Pour chaque monde : l'état de chaque Teil, les valeurs malades (NaN, « undefined », « Invalid Date », « [object Object] »)
 // et, table par table, la preuve que le passage n'écrit rien. Pas une épreuve d'égalité.
-//   BANK_TMP=<dossier> node scripts/planspiel-direkt-1223/r1-welten-prognose.mjs <CLES….tsv du bus> <huelle.mjs du bus> [monde,monde]
+//   BANK_TMP=<dossier> node scripts/planspiel-direkt-1223/r1-schreibprobe.mjs <CLES….tsv du bus> <huelle.mjs du bus> [monde,monde]
 import { skriptBank } from "./skript-bank.mjs";
 const [karte, huelle, nur] = process.argv.slice(2), B = await skriptBank({ karte, huelle, an: ["planspiel:plan_konzept_1222", "planspiel:innen_modell_1222"] }), q = async (s, p) => (await B.db.query(s, p)).rows;
 const chef = (await q("select id, name from public.profiles where drole = 'chefin' limit 1"))[0]; (await B.lade("/src/lib/verlauf.js")).setVerlaufAkteur({ id: chef.id, name: chef.name || "Bank", rolle: "disposition", drole: "chefin", droles: ["chefin"] }); await (await B.lade("/src/lib/rechte.js")).rechteLaden(B.sb);

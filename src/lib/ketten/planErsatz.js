@@ -226,6 +226,9 @@ export function ersatzZelleUebernehmen(w, wo, { block, tag, pi } = {}, nachher =
   const quelle = wo ? zelleVon(wo, { block, tag, pi }) : null;
   const ziel = w ? zelleVon(w, { block, tag, pi }) : null;
   if (!quelle || !ziel) return false;
+  // 22.12.2026 (AU-8.2) : un Kasten ou une ligne ajoutés par un collègue décalent les rangs de la réponse. La case du même
+  // rang est alors celle d'une AUTRE Schicht : rien ne se recopie ici, la semaine suit par `wocheNachgezogen` (par identité).
+  if (txt(sidVon(w, { block, tag })) !== txt(sidVon(wo, { block, tag })) || txt(quelle.gemeldet) !== txt(ziel.gemeldet)) return false;
   const felder = nachher && typeof nachher === "object" && Object.keys(nachher).length ? Object.keys(nachher) : Object.keys({ ...ziel, ...quelle });
   for (const k of felder) {
     if (quelle[k] === undefined) delete ziel[k];

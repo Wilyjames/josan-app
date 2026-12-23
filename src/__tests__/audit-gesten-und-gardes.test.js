@@ -207,6 +207,9 @@ const SERVEUR_SQL = new Map([
   // … '{}'), que `zwilling_szenario_vorschau` renvoie sous `heute` et `simuliert` ; lu par leitstand/simulator.js,
   // reglerPremium/modell.js et lib/assistent/wissen/szenario.js. Le repli {} côté client ne sert qu'à la forme d'un refus.
   ["je_profil",       ["supabase/migrations/20261213090000_zwilling_regler.sql", 571]],
+  // 22.12.2026 · « Rechte je Baustelle » : v2_baustelle_rechte_lesen_1222 rend `immer_offen` (jsonb_agg des comptes, coalesce … '[]'),
+  // lu par rechte/baustellenJeKonto.js.
+  ["immer_offen",     ["supabase/migrations/20261222150000_rechte_je_baustelle_1222.sql", 80]],
 ]);
 function preuveServeur(champ) {
   const p = SERVEUR_SQL.get(champ);

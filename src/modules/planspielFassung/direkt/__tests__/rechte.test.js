@@ -58,9 +58,16 @@ describe('der Bestand', () => {
     const teile = ['a', 'b', 'c'].map((n) => T(n, n === 'c' ? ['A'] : [], [n.toUpperCase()], [])), z = R.berichtMitRechten([{ name: 'a', zustand: 'gesperrt', grund: 'Konten des Büros: verweigert' }, { name: 'b', zustand: 'gesperrt', grund: 'permission denied for table zwilling_fakten' }, { name: 'c', zustand: 'ausgelassen' }], teile, null)
     expect(z.map((e) => [e.zustand, e.text, e.tuer || false])).toEqual([['verborgen', R.NICHT_SICHTBAR, false], ['fehler', R.NICHT_GELESEN, true], ['verborgen', R.NICHT_SICHTBAR, false]])
   })
+  it('die abgelegte Summe je Baustelle wird nur mit dem Recht auf Beträge gelesen', async () => {
+    const { teil } = await import('../teile/wirtschaft.js'), gefragt = async (profil) => { const k = []; await teil.rechne({ profil, heute: '2026-12-23', einmal: async (name) => { k.push(name); return null } }); return k }
+    for (const p of ['chefin', 'master']) expect(await gefragt(p), p).toEqual(['wirtschaft:true'])
+    for (const p of ['einsatzleiter', 'teamleiter', 'fuhrpark', 'mitarbeiter', '', null]) expect(await gefragt(p), String(p)).toEqual(['wirtschaft:false'])
+  })
   it('kein Teil und kein Bauer hängt an einer Tabelle der Paie oder importiert sie', async () => {
     const PAIE = /^(lohn|loehne|gehalt|sozial)|lohn(satz|saetze|konfig|sonderfall|abrechnung)/i, { teile } = await alleTeile()
-    for (const t of teile) for (const x of [...t.tabellen.map((n) => n.replace(/^app_state#/, '')), ...(t.schluessel || [])]) expect(!/^(state:lohnkosten|lohnkosten_kv_perioden)$/.test(x) && PAIE.test(x.replace(/^state:/, '')), `${t.name}: ${x}`).toBe(false)   // la somme déposée par Baustelle, sans personne, est admise
+    // Entschieden (COORD2, 23.12.2026) : die je Baustelle abgelegte Summe ist keine Paie einer Person. Nur sie, nur in diesen Teilen, und ohne Recht auf Beträge wird sie nicht gelesen (Prüfung darunter).
+    const SUMME = { bau: ['lohnkosten_kv_perioden', 'state:lohnkosten'], kosten: ['lohnkosten_kv_perioden'], wirtschaft: ['lohnkosten_kv_perioden'] }, ort = (x) => x.replace(/^app_state#/, '')
+    for (const t of teile) for (const x of [...t.tabellen, ...(t.schluessel || [])].map(ort)) if (!(SUMME[t.name] || []).includes(x)) expect(PAIE.test(x.replace(/^state:/, '')), `${t.name}: ${x}`).toBe(false)
     expect(R.SCHLUESSEL.filter((k) => /lohn/i.test(k))).toEqual([])
     const W = path.resolve('src/modules/planspielFassung/direkt'), dateien = fs.readdirSync(W, { recursive: true }).filter((f) => /\.jsx?$/.test(f) && !f.includes('__tests__'))
     // lib/lohn.js : seule la fonction pure « ce statut compte-t-il ? » est admise (Teil stunde), aucune lecture de taux

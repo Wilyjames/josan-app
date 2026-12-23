@@ -10,6 +10,7 @@
 //  RÈGLES : une source absente = « nicht gelesen », jamais 0 ; aucun motif d'absence, aucun montant, aucune adresse ;
 //  les noms par namenRegel (_innen.js). Aucune écriture : un geste est l'adresse du vrai écran.
 // ============================================================
+import { schichtZeit } from "./schichtZeit1223.js";
 import { txt, liste, istObj, isoTag, namenRegel, baustellenIndex } from "../_innen.js";
 import { kwGrenzen, kwVon } from "../kw.js";
 import { lnStand } from "./lnStand.js";
@@ -51,7 +52,7 @@ const LN_BELEGT = new Set(["akzeptiert", "unterschrieben", "abgeleitet"]);
  *             sperren, fahrzeuge, zuordnungen, fahrgemeinschaften, vorschlaege, unterkuenfte, tankanfragen, material }  (absent = non lu)
  * @returns le modèle, ou null si la semaine n'est pas lisible du tout (la vue le dit).
  */
-export function einsatzModell(q0 = {}, { profil = null, heute: h0 = null, kw = null, rechte = null, selbst = null } = {}) {
+export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = null, kw = null, rechte = null, selbst = null } = {}) {
   const q = istObj(q0) ? q0 : {};
   const heute = isoTag(h0) || null;
   const g = kwGrenzen(kw || (heute ? kwVon(heute) : null));
@@ -141,11 +142,12 @@ export function einsatzModell(q0 = {}, { profil = null, heute: h0 = null, kw = n
       const m = /^(\d{1,2})[:.](\d{2})(?:\s*[-–]\s*(\d{1,2})[:.](\d{2}))?/.exec(txt(day.uhrzeit));
       const von = m ? `${m[1].padStart(2, "0")}:${m[2]}` : null, bis = m && m[3] ? `${m[3].padStart(2, "0")}:${m[4]}` : null;
       const netto = istObj(q.nettoJeSchicht) && q.nettoJeSchicht[`${bi}-${d}`] > 0 ? r1(q.nettoJeSchicht[`${bi}-${d}`] / 60) : null;
-      const leute = [];
+      const leute = [], zeit = schichtZeit({ datum, von, bis, heute, uhr });
       for (const e of E) { const p = person(wer(e.maId, e.name), e.name); if (!leute.some((x) => x.id === p.id)) leute.push({ id: p.id, maId: p.maId, bestaetigt: e.bestaetigt, durch: e.durch, frei: typeof e.frei === "boolean" ? e.frei : null, abwesend: !!p.maId && abwesend.has(`${p.maId}|${datum}`), funktion: txt(e.funktion) || null }); }
       const soll = istObj(q.soll) && Number(q.soll[`${bi}-${d}`]) > 0 ? Number(q.soll[`${bi}-${d}`]) : null;
+      const fl = istObj(q.fehlen) && Array.isArray(q.fehlen[`${bi}-${d}`]) ? q.fehlen[`${bi}-${d}`] : null, fehlt = fl ? fl.reduce((a, x) => a + x.fehlt, 0) : Math.max(0, (soll || 0) - leute.length), fehltWas = fl && fl.length ? fl.map((x) => `${x.fehlt} × ${x.funktion}`).join(", ") : null;
       const s = { id, art: "schicht", titel: name, kasten: bi, tag: d, datum, baustelle: voie.id, spur, von, bis, nacht: spur ? spur === "Nacht" : !!(von && (von >= "18:00" || von < "04:00")),
-        netto, status, storniert, vergangen: !!heute && datum < heute, istHeute: datum === heute, leute, soll, fahrzeuge: [], haeuser: [], fahrt: [], auftrag: !!txt(day.anr), pfad: planPfad(bi) };
+        netto, status, storniert, vergangen: zeit.vorbei, istHeute: zeit.imGang, leute, soll, fehlt, fehltWas, fahrzeuge: [], haeuser: [], fahrt: [], auftrag: !!txt(day.anr), pfad: planPfad(bi) };
       const rec = LN ? LN[`${txt(woche.tag)}|${bi}|${d}`] : null;
       s.ln = !LN ? NG : lnStand(rec) || ((E.length > 0 && E.every((e) => e.lnHaken)) ? "akzeptiert" : null);
       s.abruf = istObj(q.abruf) ? q.abruf[`${bi}-${d}`] || (E.length ? "ohne" : null) : null;
@@ -192,8 +194,8 @@ export function einsatzModell(q0 = {}, { profil = null, heute: h0 = null, kw = n
     if (!n) {
       if (s.vergangen) befund(s, "unbesetzt", "offen", "Niemand war eingeteilt", "Im Wochenplan steht für diesen Tag keine Person.", "einsatzleiter", s.datum, null, std(s, s.soll || 1), [kasten("Schicht im Plan klären")]);
       else befund(s, "luecke", "blockiert", "Niemand eingeteilt", "Im Wochenplan steht für diesen Tag keine Person.", "einsatzleiter", s.datum, s.von, std(s, s.soll || 1), [kasten("Schicht besetzen")]);
-    } else if (s.soll && n < s.soll && !s.vergangen) {
-      befund(s, "unterbesetzt", "blockiert", `${zahlWort(s.soll - n, "Person fehlt", "Personen fehlen")}`, `Verlangt sind ${s.soll}, eingeteilt ${n === 1 ? "ist" : "sind"} ${n}.`, "einsatzleiter", s.datum, s.von, std(s, s.soll - n), [kasten("Fehlende Person einteilen")]);
+    } else if (s.fehlt && !s.vergangen) {
+      befund(s, "unterbesetzt", "blockiert", `${zahlWort(s.fehlt, "Person fehlt", "Personen fehlen")}`, s.fehltWas ? `Es fehlt ${s.fehltWas}, eingeteilt ${n === 1 ? "ist" : "sind"} ${n}.` : `Verlangt sind ${s.soll}, eingeteilt ${n === 1 ? "ist" : "sind"} ${n}.`, "einsatzleiter", s.datum, s.von, std(s, s.fehlt), [kasten("Fehlende Person einteilen")]);
     }
     const weg = s.leute.filter((l) => l.abwesend);
     if (weg.length && !s.vergangen) befund(s, "abwesend", "blockiert", weg.length === 1 ? `${nameVon(weg[0].id)} ist abwesend` : `${weg.length} Personen sind abwesend`, "Eingeteilt, aber für diesen Tag als abwesend eingetragen.", "einsatzleiter", s.datum, s.von, std(s, weg.length), [kasten("Ersatz einteilen")]);
@@ -264,7 +266,7 @@ export function einsatzModell(q0 = {}, { profil = null, heute: h0 = null, kw = n
     const dNg = L.length > 0 && L.some((l) => l.durch === NG);
     const text = [
       s.auftrag ? ["ja", "Auftragsnummer eingetragen"] : ["offen", "keine Auftragsnummer eingetragen"],
-      n ? (s.soll && n < s.soll ? ["offen", `${n} von ${s.soll} eingeteilt`] : ["ja", `${zahlWort(n, "Person", "Personen")} eingeteilt`]) : ["nein", "niemand eingeteilt"],
+      n ? (s.fehlt ? ["offen", s.fehltWas ? `${zahlWort(n, "Person", "Personen")} eingeteilt, es fehlt ${s.fehltWas}` : `${n} von ${s.soll} eingeteilt`] : ["ja", `${zahlWort(n, "Person", "Personen")} eingeteilt`]) : ["nein", "niemand eingeteilt"],
       !n ? ["offen", "noch niemand zu fragen"] : L.some((l) => l.bestaetigt === false) ? ["offen", `${ja} von ${n} zugesagt`] : bestNg ? (q.bestaetigungGelesen ? ["ja", "keine Zusage nötig"] : ["ng", NG]) : ["ja", "alle haben zugesagt"],
       !n ? ["offen", "noch nicht"] : L.some((l) => l.durch === "nein") ? ["nein", "nicht durchgeführt"] : alle("ja", (l) => l.durch) ? ["ja", "durchgeführt"] : !s.vergangen ? ["offen", s.istHeute ? "heute" : "steht noch aus"] : dNg ? ["ng", NG] : ["offen", "nicht eingetragen"],
       s.ln === NG ? ["ng", NG] : LN_BELEGT.has(s.ln) ? ["ja", LN_TEXT[s.ln]] : s.ln === "abgelehnt" ? ["nein", "abgelehnt"] : ["offen", LN_TEXT[s.ln] || (s.vergangen ? "kein Leistungsnachweis" : "steht noch aus")],
@@ -302,11 +304,11 @@ export function einsatzModell(q0 = {}, { profil = null, heute: h0 = null, kw = n
   const dauerDa = zaehlt.length > ohneDauer;
   const kette = GLIEDER.map((x) => {
     const w = !woche || !dauerDa ? null
-      : x.nr === 1 ? summe((s) => Math.max(s.soll || 0, s.leute.length, 1))
+      : x.nr === 1 ? summe((s) => Math.max(s.soll || 0, s.leute.length + s.fehlt, 1))
         : x.nr === 2 ? summe((s) => s.leute.length)
           : x.nr === 3 ? (bestLesbar ? summe((s) => s.leute.filter((l) => l.bestaetigt !== false).length) : null)
-            : x.nr === 4 ? (q.durchfuehrungGelesen ? summe((s) => s.leute.filter((l) => l.durch === "ja").length) : null)
-              : x.nr === 5 ? (LN ? summe((s) => (LN_BELEGT.has(s.ln) ? s.leute.length : 0)) : null) : null;
+            : x.nr === 4 ? (q.durchfuehrungGelesen ? summe((s) => (s.vergangen ? s.leute.filter((l) => l.durch === "ja").length : 0)) : null)   // comme l'écran : les seuls Einsätze finis, sinon le surplus d'une nuit en cours cache un manque
+              : x.nr === 5 ? (LN ? summe((s) => (s.vergangen && LN_BELEGT.has(s.ln) ? s.leute.length : 0)) : null) : null;
     return { ...x, profil: PROFIL[x.profil], stunden: w, text: w == null ? NG : stundenText(w) };
   });
   // chaque maillon face à ce qui lui est dû : le plan, puis (4 et 5) les seules Schichten déjà passées ; le plus grand manque = « größte Lücke »
@@ -314,7 +316,7 @@ export function einsatzModell(q0 = {}, { profil = null, heute: h0 = null, kw = n
   for (const x of kette) {
     const von = x.nr === 2 ? kette[0].stunden : x.nr === 3 ? kette[1].stunden : x.nr === 4 || x.nr === 5 ? faellig : null;
     x.luecke = x.stunden == null || von == null ? null : Math.max(0, r1(von - x.stunden));
-    if (x.luecke != null && von > 0) { x.text = `${x.stunden.toLocaleString("de-DE")} von ${stundenText(von)}`; x.zusatz = x.nr >= 4 ? "bis gestern fällig" : null; }
+    if (x.luecke != null && von > 0) { x.text = `${x.stunden.toLocaleString("de-DE")} von ${stundenText(von)}`; x.zusatz = x.nr >= 4 ? uhr ? "bis jetzt fällig" : "bis gestern fällig" : null; }
     x.zustand = x.stunden == null ? "ng" : x.nr === 1 || (von > 0 && !x.luecke) ? "ja" : von > 0 ? "offen" : "kein";
     if (x.nr >= 4 && von === 0) x.text = "noch nichts fällig";
   }

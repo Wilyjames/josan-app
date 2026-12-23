@@ -205,3 +205,17 @@ export const V2_PILOT_PULT_SCHALTER = "planspiel:v2_pilot_pult_1221";
 export function v2PilotPultAn(an = schalterAn) {
   try { return an(V2_PILOT_PULT_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  23.12.2026 · planspiel:fassung_1223 — LA NOUVELLE FASSUNG DU PLANSPIEL (ordre du Chef, 23.12.).
+//  Clé AN ET profil de la Leitung (chefin, master) : l'écran « Mein Zwilling | Planspiel » montre le bouton
+//  « Neue Fassung des Planspiels öffnen », qui ouvre la page statique /planspiel-fassung/ (public/planspiel-fassung/).
+//  Les données de cette page ne sont PAS dans les fichiers publics : table public.planspiel_fassung, Leitung seule (RLS),
+//  lues par le passage /planspiel-fassung-laden (modules/planspielFassung). Clé absente, illisible ou ≠ "an" = AUS : aucun
+//  bouton, l'écran d'avant à l'octet. Fiche : docs/schalter/planspiel-fassung-1223.md.
+// ============================================================
+export const FASSUNG_SCHALTER = "planspiel:fassung_1223";
+/** La clé, lue comme toutes les autres (read_from). Seul « an » allume. */
+export function fassungAn(an = schalterAn) {
+  try { return an(FASSUNG_SCHALTER) === true; } catch { return false; }
+}
