@@ -6945,7 +6945,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   conf2=null,zeitbefunde=null,
   // Wortlaut 474 : la bande « Josan denkt mit » que la coque descend dans la
   // rangee des depliants au telephone (null au bureau : elle reste en tete).
-  josanBand=null,josanBandZahl=null,account=null}){
+  josanBand=null,josanBandZahl=null,account=null}){const regBez=useRechnregEineQuelle(rechnreg);
   // Wortlaut 474 : au telephone en portrait, l ordre des blocs change (une
   // seule source : lib/planung/dispoReihenfolge.js). Pose en tete, comme
   // tout hook, avant le retour anticipe « Noch keine Woche vorhanden ».
@@ -11197,7 +11197,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const lohnS=wochenLohnSchaetzung(data.stammdaten,EV,(x)=>dayDate(week.monday,x.tag),(x)=>befundKarteHier.istFuer(x));   // P1 P54 (a) : l'ÜZ estimée comme la paie (lohn:uez_je_tag ; AUS = l'expression d'avant) — lib/lohnWocheSchaetzung.js
         /* AUD-D04-G2-006 : une estimation, pas la paie — la porte D2 n'y joue pas */
       const anrs=new Set(EV.map(x=>clean(x.anr)).filter(Boolean));
-      const rech=wochenEinnahmen({fin:normFin(fin),rechnreg,anrs,montag:revDate(week.monday)});
+      const rech=wochenEinnahmen({fin:normFin(fin),rechnreg:regBez,anrs,montag:revDate(week.monday)});
       const fu=(fuelwk&&fuelwk[week.tag])?fuelwk[week.tag].eur:0;
       // 03.09.2026 — Q23 (finition) : le chiffre reste celui de la SEMAINE —
       // ce bandeau est un résumé de semaine, pas de mois — mais depuis « chaque
@@ -17005,13 +17005,13 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuell
       <button className="linkbtn" onClick={add}>{tt("speichern ✓")}</button>
       <button className="linkbtn" style={{color:kvFarbe(C.slate)}} onClick={()=>setOpenM(false)}>{tt("abbrechen")}</button></span>}
   </div>);}
-function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,befund=null,toast,updateWeek,abschluss,drole,goto}){const regZ=useRechnregEineQuelle(rechnreg);/* 23.12.2026 : Zahlungseingang aus dem LN-Management zählt auch hier */const kannStatistik=!!goto&&ansichtenVon(drole).includes("rentab");   /* 27.10.2026 · liste des modules n°6 (« Statistik seule ») : Gewinn, Marge et coûts complets se lisent dans la Statistik (useFirmenErgebnisse) ; l’argent par personne vit au Lohn — la table par personne et sa ligne CSV sont parties avec le dernier Gewinn propre à cet écran */
+function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,befund=null,toast,updateWeek,abschluss,drole,goto}){const kannStatistik=!!goto&&ansichtenVon(drole).includes("rentab");   /* 27.10.2026 · liste des modules n°6 (« Statistik seule ») : Gewinn, Marge et coûts complets se lisent dans la Statistik (useFirmenErgebnisse) ; l’argent par personne vit au Lohn — la table par personne et sa ligne CSV sont parties avec le dernier Gewinn propre à cet écran */
   const sd=data.stammdaten;
   const F=normFin(fin);
   const[tab,setTab]=useState("baustellen");
   const[mode,setMode]=useState("monat");
   const[scen,setScen]=useState("");const[bstSuche,setBstSuche]=useState("");   // audit 10.11 Écrans m9 : la liste des Baustellen se cherche
-  const lohnZaehlt=useLohnPforte(data);const ezQ=useQuery({queryKey:ERLOES_SCHICHT_QK,queryFn:()=>erloesSchichtRepository.list()});const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ,ist,befund,lohnZaehlt,fuelPreis:scen!==""?+scen:null,schichtRechnung:schichtRechnungKarte(ezQ.data)}),[data,fin,fuelwk,regZ,ist,befund,lohnZaehlt,scen,ezQ.data]);const stK=useStatistik();const fuE=useMemo(()=>kraftstoffJeEinsatz(G,stK),[G,stK.abgeleiteteKosten,stK.echterKraftstoff]);   /* K08 (06.11.2026) : « payé, sinon estimation », comme la Statistik */   // QCM A1 (K1-ERLOES) : la carte Kosten & Erlöse lit le même euro que la Statistik
+  const regZ=useRechnregEineQuelle(rechnreg);/* 23.12.2026 : Zahlungseingang aus dem LN-Management zählt auch hier */const lohnZaehlt=useLohnPforte(data);const ezQ=useQuery({queryKey:ERLOES_SCHICHT_QK,queryFn:()=>erloesSchichtRepository.list()});const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ,ist,befund,lohnZaehlt,fuelPreis:scen!==""?+scen:null,schichtRechnung:schichtRechnungKarte(ezQ.data)}),[data,fin,fuelwk,regZ,ist,befund,lohnZaehlt,scen,ezQ.data]);const stK=useStatistik();const fuE=useMemo(()=>kraftstoffJeEinsatz(G,stK),[G,stK.abgeleiteteKosten,stK.echterKraftstoff]);   /* K08 (06.11.2026) : « payé, sinon estimation », comme la Statistik */   // QCM A1 (K1-ERLOES) : la carte Kosten & Erlöse lit le même euro que la Statistik
   const months=useMemo(()=>[...new Set(G.valid.map(e=>monthKey(e.date)))].sort(),[G]);
   const weekTags=data.weeks.map(w=>w.tag);
   const[selM,setSelM]=useState(()=>{const c=monthKey(new Date());return months.includes(c)?c:(months[months.length-1]||c);});
@@ -17403,7 +17403,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         {rowsB.length>0&&<FilterSuche label={tt("Baustelle suchen")} platzhalter={tt("Baustelle, Kunde, A-Nr. …")} wert={bstSuche} setzen={setBstSuche}/>}<div className="fin-bst-liste">{rowsB.filter(bstTrifft).map(r=>{const kastenNr=clean((data.weeks[r.wi].blocks[r.bi]||{}).rechnr||"");
           const reg=kastenNr?regByNr[kastenNr]:null;
           const anrArr=[...r.anrs];
-          const vorschlaege=!kastenNr?regRows.filter(x=>(x.anr&&anrArr.includes(FIX4()?clean(x.anr):x.anr))||(F.reglinks[x.nr]===r.title)):[];
+          const vorschlaege=!kastenNr?regRows.filter(x=>!istGutschrift(x)).filter(x=>(x.anr&&anrArr.includes(FIX4()?clean(x.anr):x.anr))||(F.reglinks[x.nr]===r.title)):[];
           const manuelle=F.rechnungen.filter(x=>(x.baustelle===r.title)||(x.anr&&anrArr.includes(clean(x.anr))));
           const kastenStorno=kastenNr?stornoNr(kastenNr):null;
           // n°274 : la meme facture posee sur un AUTRE chantier. La carte annonce
@@ -17473,7 +17473,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                 onClick={()=>{if(!setKasten(r,v0.nr))return;
                   const n=propagateNr(v0.nr,v0.anr,v0.von,v0.bis,r.title,{ausser:{wi:r.wi,bi:r.bi}});
                   toast(`Rechnung ${v0.nr} zugeordnet${n>0?` — auf ${n+1} Kasten übertragen`:""}`);}}>
-                {tt("Vorschlag: Nr.")} {v0.nr} ({euro(v0.eingNetto)}{tt(") übernehmen")}</button>))}
+                {tt("Vorschlag: Nr.")} {v0.nr} ({+v0.eingNetto>0?euro(v0.eingNetto):`${euro(v0.netto)} ${tt("netto, offen")}`}{tt(") übernehmen")}</button>))}
             </div>
             <BstManuell r={r} anrArr={anrArr} F={F} setFin={setFin} toast={toast} propagateNr={propagateNr} stornoNr={stornoNr}
               reSync={reSync} reQuellen={reQuellen} kastenNr={kastenNr} auditManuell={auditManuell}/>

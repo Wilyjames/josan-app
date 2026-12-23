@@ -39,7 +39,7 @@ function standardWoche(weeks) {
   return i >= 0 ? i : Math.max(0, (weeks || []).length - 1);
 }
 
-export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fin: finProp, drole = "", toast = null, schreibRechte = null }) {
+import { useRechnregEineQuelle } from "../useRechnregEineQuelle1213.js"; export default function ErloesSchirm({ data, week: weekProp = null, rechnreg: regRoh, fin: finProp, drole = "", toast = null, schreibRechte = null }) { const rechnreg = useRechnregEineQuelle(regRoh);
   const weeks = (data && data.weeks) || [];
   const [wi, setWi] = useState(() => standardWoche(weeks));
   const week = weekProp || weeks[wi] || null;
