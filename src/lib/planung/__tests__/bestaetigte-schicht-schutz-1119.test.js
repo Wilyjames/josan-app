@@ -146,3 +146,23 @@ describe("côté Mitarbeiter", () => {
     expect(entzogeneSchichten({ week: weg, conf2: null, name: "Testa Eins", heute: HEUTE })).toEqual([]);
   });
 });
+
+describe("23.12.2026 — retenue n'est pas retirée", () => {
+  const heute = HEUTE;
+  it("la personne est encore dans le plan, sa case n'est pas partie : « zurückgehalten », jamais « nicht mehr eingeplant »", async () => {
+    const { weltFuerMa } = await import("../../../modules/einsatzsteuerung/planSenden.js");
+    const w = woche([zelle("Testa Eins", "t-ma-1")]);
+    const sicht = weltFuerMa({ weeks: [w] }, "Testa Eins", {}, "2026-11-16", "t-ma-1").weeks[0];
+    expect(sicht.blocks[0].pers[0].perDay[2]).toEqual({});
+    const l = entzogeneSchichten({ week: sicht, conf2: conf2(), name: "Testa Eins", maId: "t-ma-1", heute });
+    expect(l).toHaveLength(1);
+    expect(entzugZeile(l[0])).toContain("Schicht am Mittwoch 18.11.: zurzeit zurückgehalten – du stehst weiter im Plan.");
+    expect(entzugZeile(l[0])).not.toContain("nicht mehr");
+  });
+  it("vraiment retirée : la phrase d'hier", async () => {
+    const { weltFuerMa } = await import("../../../modules/einsatzsteuerung/planSenden.js");
+    const sicht = weltFuerMa({ weeks: [woche([zelle("Testo Zwei", "t-ma-2")])] }, "Testa Eins", {}, "2026-11-16", "t-ma-1").weeks[0];
+    const l = entzogeneSchichten({ week: sicht, conf2: conf2(), name: "Testa Eins", maId: "t-ma-1", heute });
+    expect(entzugZeile(l[0])).toContain("nicht mehr für dich eingeplant");
+  });
+});
