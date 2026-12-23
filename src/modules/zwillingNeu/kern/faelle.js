@@ -33,18 +33,19 @@ const DOK = { da: () => typeof document === "undefined" || !document.hidden, hoe
 /**
  * @param o.wer      compte + profil : ce que l'un a lu ne sert jamais à l'autre
  * @param o.lauf     ({ teile, stueck, fertig }) => { start, geaendert, halt }   le moteur
+ * @param o.weg      () => void : ranger ce que `laden` a ouvert (le Worker), même si rien n'a encore couru
  * @param o.horcher  ({ tabellen, wecken }) => { stop }                         les sonnettes ; null : pas de direct
  * @param o.ablage   { holen: () => { FAELLE, DRAN, gelesen } | null, ablegen: (x) => void }
  * @param o.gilt     () => bool : c'est encore ce compte ; sinon rien n'est montré, gardé ni rangé
  * @param o.sicht    { da: () => bool, hoeren: (f) => stop }     l'écran est visible
  * @param o.ruhe     (f) => stop      attend que l'écran soit dessiné et le navigateur libre
  */
-export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, ablage = null, ruhe = nachDemBild, jetzt = Date.now, gilt = () => true, sicht = DOK }) {
+export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, weg = null, ablage = null, ruhe = nachDemBild, jetzt = Date.now, gilt = () => true, sicht = DOK }) {
   const da = MERK.wer === wer && MERK.wert;
   let lebt = true, D = null, H = null, abRuhe = null, abSicht = null, uhr = null, S = da ? { ...da.stand, frisch: false, rechnet: true } : { ...LEER, rechnet: true };
   let wach = true, offen = null, gelaufen = false, ganz = da ? da.ganz : false;   // `offen` : ce qui a changé et attend un regard ; `ganz` : rien ne manquait au dernier résultat
   const hoerer = new Set(), setz = (neu) => { if (!lebt) return; S = { ...S, ...neu }; if (S.gelesen != null) MERK = { wer, wert: { ganz, stand: { FAELLE: S.FAELLE, DRAN: S.DRAN, gelesen: S.gelesen } } }; for (const f of [...hoerer]) { try { f(); } catch (e) { console.error(e); } } };
-  const halt = () => { lebt = false; hoerer.clear(); clearTimeout(uhr); for (const f of [abRuhe, abSicht]) if (typeof f === "function") f(); if (H) H.stop(); if (D) D.halt(); };
+  const halt = () => { lebt = false; hoerer.clear(); clearTimeout(uhr); for (const f of [abRuhe, abSicht]) if (typeof f === "function") f(); if (H) H.stop(); if (D) D.halt(); if (weg) weg(); };
   const fertig = (r) => {
     if (!lebt) return; if (!gilt()) { halt(); return; } if (S.roh || S.leer) setz({ roh: null, leer: false });
     const w = r.K ? r.K.werte : new Map(), F = w.get("FAELLE") || null, d = w.get("DRAN") || null;
@@ -62,7 +63,7 @@ export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, ab
     if (!lebt || !D || !offen || !wach || !sicht.da()) return; if (!gilt()) { halt(); return; }
     const o = offen; offen = null; clearTimeout(uhr);
     if (gelaufen && !o.has("*")) { D.geaendert(o); return; }
-    gelaufen = true; setz({ rechnet: true }); Promise.resolve(D.start()).catch(gefallen);
+    gelaufen = true; setz({ rechnet: true }); Promise.resolve(D.start(S.gelesen != null)).catch(gefallen);
   };
   const noetig = (tab) => { offen = new Set([...(offen || []), ...tab]); weiter(); };
   const geholt = ablage && S.gelesen == null ? Promise.race([Promise.resolve().then(() => ablage.holen()), new Promise((ok) => setTimeout(ok, HOLEN_MS))])
