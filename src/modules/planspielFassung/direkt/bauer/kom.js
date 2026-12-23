@@ -99,7 +99,7 @@ export const teil = {
     const nichtGelesen = {}, still = (was, p) => p.catch((e) => { nichtGelesen[was] = NICHT_GELESEN + ': ' + String((e && e.message) || e).slice(0, 120); return null })
     const lesen = async () => { const { data, error } = await K.sb.rpc('planspiel_kom_lesen'); if (error || !data) throw new Error('planspiel_kom_lesen: ' + ((error && (error.message || error.code)) || NICHT_GELESEN)); return data }
     const [r, n3, dat] = await Promise.all([lesen(),
-      still('n3', K.alle('n3_prognose_ist', 'iso_jahr,kw,art,genommen_am,montag,werte', (q) => q.order('montag').order('art').order('genommen_am'))),
+      still('n3', K.alle(   /* `ordnung` : cette table n'a pas de colonne « id », la règle par défaut des pages */ 'n3_prognose_ist', 'iso_jahr,kw,art,genommen_am,montag,werte', (q) => q.order('montag').order('art').order('genommen_am'), { ordnung: 'genommen_am' })),
       datiertAn() ? still('dat', datiertLesen(K.sb).then(datiertAuswerten)) : null])
     if (!r.leitung) nichtGelesen.warn = nichtGelesen.meld = NICHT_SICHTBAR
     return { Z_kom: {
