@@ -550,7 +550,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       {/* Digest matinal (bonus) */}
       <section className="sec" data-anker={D4_ANKER.digest}>
         <div className="sec-h"><span className="sec-n">{secIkone("🌅")}</span>
-          <span className="sec-t">{tt("MORGEN-DIGEST")} ({digest.fakten.length + digest.ausserhalb.length})</span></div>
+          <span className="sec-t">{tt("MORGEN-DIGEST")} ({zahlOderStrich(digest.fakten.length + digest.ausserhalb.length)})</span></div>
         <div className="sec-b">
           {(() => {
             const jetzt = new Date();
@@ -690,13 +690,13 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       {/* Dashboard par Mitarbeiter */}
       <section className="sec" data-anker="gf.ma-dashboard">
         <div className="sec-h"><span className="sec-n">{secIkone("👥")}</span>
-          <span className="sec-t">{tt("MITARBEITER-DASHBOARD")} ({dash.length})</span></div>
+          <span className="sec-t">{tt("MITARBEITER-DASHBOARD")} ({zahlOderStrich(dash.length)})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Netto-Arbeitsstunden je Mitarbeiter (aus dem Einsatzplan) und Leistungsnote — nur für die Direktion sichtbar, nie für den Mitarbeiter.")}</div>
           {!dash.length &&
             <div className="empty">
               <span className="empty-ic" aria-hidden="true">👥</span>
-              {tt("Noch keine Einsatzdaten.")}
+              {tt(oderLuecke("Noch keine Einsatzdaten."))}
             </div>}
           {/* 05.09.2026 — SOUS 620 px, LE TABLEAU DEVIENT DES CARTES NOMMÉES
               (langue de design premium, §9.2) : quatre colonnes sur 360 px

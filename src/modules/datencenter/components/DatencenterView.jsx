@@ -465,7 +465,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               « DATENCENTER (17) » au-dessus de trois lignes — et les puces de
               catégorie, elles, comptaient juste. Le compteur suit désormais la
               portée réellement affichée. */}
-          <span className="sec-t">{tt("DATENCENTER")} ({dz.meine.length})</span>
+          <span className="sec-t">{tt("DATENCENTER")} ({zahlOderStrich(dz.meine.length)})</span>
           <span className="grow" />
           {/* 05.09.2026, premium — DEUX BASCULES QUI NE DISAIENT PAS QU ELLES
               ETAIENT ENFONCEES. `.fp-typ-on` n'est peint dans la feuille que
@@ -502,7 +502,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 par son nom écrit, jamais par un gabarit. */}
             <BlickTab b="dokumente" anker="datencenter.blick.dokumente" blick={blick} waehlen={blickWaehlen} />
             <BlickTab b="dossiers" anker="datencenter.blick.dossiers" blick={blick} waehlen={blickWaehlen}
-              zahl={dossiers.gruppen.length} />
+              zahl={zahlOderStrich(dossiers.gruppen.length)} />
             <BlickTab b="situationen" anker="datencenter.blick.situationen" blick={blick} waehlen={blickWaehlen}
               zahl={situationen.anzahl > 0 ? situationen.anzahl : null} />
           </div>
@@ -518,16 +518,16 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               „Eingang", der hier aufgegangen ist. */}
           <div className="kpis vw-abstand dz-kpis">
             <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-info)" : C.blue }} />
-              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.neu}</div></div>
+              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : zahlOderStrich(dz.bilanz.neu)}</div></div>
               <div className="kl">{tt("Neu")}</div></div>
             <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-warn)" : C.amber }} />
-              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.in_bearbeitung}</div></div>
+              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : zahlOderStrich(dz.bilanz.in_bearbeitung)}</div></div>
               <div className="kl">{tt("In Bearbeitung")}</div></div>
             <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-ok)" : C.green }} />
-              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.bearbeitet}</div></div>
+              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : zahlOderStrich(dz.bilanz.bearbeitet)}</div></div>
               <div className="kl">{tt("Bearbeitet")}</div></div>
             <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-neutral)" : C.slate }} />
-              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.archiviert}</div></div>
+              <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : zahlOderStrich(dz.bilanz.archiviert)}</div></div>
               <div className="kl">{tt("Archiviert")}</div></div>
           </div>
 
@@ -623,7 +623,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
           <div className="kf-lt-akt dz-leiste no-print" ref={ueberlauf}>
             <button className={"btn-ghost sm" + (dz.kategorie ? "" : " fp-typ-on")}
               aria-pressed={!dz.kategorie}
-              onClick={() => dz.setKategorie(null)}>{tt("Alle")} ({dz.meine.length})</button>
+              onClick={() => dz.setKategorie(null)}>{tt("Alle")} ({zahlOderStrich(dz.meine.length)})</button>
             {reihenfolge.filter((id) => dz.zaehler[id] || dz.kategorie === id).map((id) => (
               <button key={id} className={"btn-ghost sm" + (dz.kategorie === id ? " fp-typ-on" : "")}
                 aria-pressed={dz.kategorie === id}

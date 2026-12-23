@@ -30,7 +30,7 @@
 //  qu'ils appartiennent à l'un de ses six espaces, et les règles qu'aucun
 //  espace ne range. Un rangement qui cache son reste est un rangement qui ment.
 // ============================================================
-import { oderLuecke } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState, useSyncExternalStore } from "react"; import { zustandAbonnieren, zustandVersion } from "../../zwillingZustand/zustand.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
+import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState, useSyncExternalStore } from "react"; import { zustandAbonnieren, zustandVersion } from "../../zwillingZustand/zustand.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
 import { tt } from "../../../i18n.js";
 import { regelVon } from "../../../lib/entscheidungen.js";
 import { qmLage } from "../qmLage.js"; import { qmInfoAn } from "../qmInfo.js"; import QmTafel from "./QmTafel.jsx"; import { QmRisikoPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
@@ -347,7 +347,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
         </h3>
         {lage && !neu
           ? <div className="qmu-summe" data-anker="qm.summe">
-            <span className="qmu-z" data-anker="qm.summe.offen">{lage.offen}</span>
+            <span className="qmu-z" data-anker="qm.summe.offen">{zahlOderStrich(lage.offen)}</span>
             <span>{tt("offen")}</span>
             <span className="qmu-z qmu-z-stumm" data-anker="qm.summe.stumm">{lage.stumm}</span>
             <span>{tt("nicht gemessen")}</span>
@@ -391,7 +391,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                   <div className="qmu-phase-kopf">
                     <span className="qmu-phase-n" aria-hidden="true">{i + 1}</span>
                     <b className="qmu-phase-t">{tt(p.wort)}</b>
-                    <span className="qmu-z" data-anker="qm.phase.offen">{p.offen}</span>
+                    <span className="qmu-z" data-anker="qm.phase.offen">{zahlOderStrich(p.offen)}</span>
                   </div>
                   <p className="qmu-phase-s">{tt(p.satz)}</p>
                   {p.dringend
@@ -405,7 +405,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                       {p.raeume.map((r) => (
                         <span key={r.code} className="qmu-phase-raum" data-raum={r.code}>
                           {tt(r.wort)}
-                          <span className="qmu-z qmu-z-ruhig">{r.offen}</span>
+                          <span className="qmu-z qmu-z-ruhig">{zahlOderStrich(r.offen)}</span>
                         </span>
                       ))}
                     </div>
@@ -432,7 +432,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                 <li key={r.code} className="qmu-raum" data-anker="qm.raum" data-raum={r.code}>
                   <div className="qmu-raum-kopf">
                     <b className="qmu-raum-t">{tt(r.wort)}</b>
-                    <span className="qmu-z" data-anker="qm.raum.offen">{r.offen}</span>
+                    <span className="qmu-z" data-anker="qm.raum.offen">{zahlOderStrich(r.offen)}</span>
                     {/* 01.10.2026 · QM3 — LA PASTILLE POINTILLÉE EST CELLE DE
                         L'ESPACE. Elle portait la silence de la maison entière
                         (et donc zéro partout sauf dans un espace) ; elle porte

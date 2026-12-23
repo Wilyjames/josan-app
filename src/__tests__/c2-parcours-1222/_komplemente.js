@@ -87,6 +87,10 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["zu(); standAuf(); }}", "zu(); setStandBlatt(true); }}"],
   ].map((p) => Object.freeze(p))),
   "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": Object.freeze([
+    // A3 (23.12) : la source tombée se dit, la phrase d'avant sinon
+    Object.freeze([' import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";', ""]),
+    Object.freeze(['tt(leerSatz("Noch keine beauftragte Stunde gemessen.", QUELLE.plan))', 'tt("Noch keine beauftragte Stunde gemessen.")']),
+    Object.freeze(['tt(leerSatz("Noch kein Verlust zu verteilen."))', 'tt("Noch kein Verlust zu verteilen.")']),
     // Z4 23.12 : les Fälle pas encore lus ne se disent plus « keine » / « alle in Ordnung »
     Object.freeze([`titel={tt(faelle == null ? "Die Fälle sind nicht gelesen — keine Ausnahme wird geschätzt." : "Keine Ausnahme mit Handlung offen")}`, `titel={tt("Keine Ausnahme mit Handlung offen")}`]),
     Object.freeze([`tt(faelle == null ? "nicht gelesen" : "Alle in Ordnung")`, `tt("Alle in Ordnung")`]),
@@ -432,6 +436,20 @@ export const A2_APP = Object.freeze([
 ]);
 // A3-PERSONAL (23.12, c4/app-a3-personal-1223) : corrections SANS clé des comptes d'accès (état non lu, délai dépassé), d'une saisie refusée et du motif dans la
 // cloche d'une demande ; prouvées par a3-konten-1223, a3-abwesenheit-1223 et motiv-nur-berechtigt-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
+export const RESTES_APP = Object.freeze([
+  // LOTS-RESTES (23.12) : une source pas lue dit « – » ou « nicht gelesen », jamais 0 (A3, 5fc134cab03 ; sans clé)
+  Object.freeze(["\"; import { antwortenUngelesen } from \"../lib/antwortenUngelesen.js\"; import { fehlerKlartext } from \"../lib/fehlerKlartext.js\"; import { LeerOderFehler, LeseFehlerHinweis } from \"../components/LeseFehler.jsx\"; import { leseFehlerRelesenSetzen } from \"../lib/leseFehler.js\"; import PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, titelOhneNull, oderLuecke", "\"; import { fehlerKlartext } from \"../lib/fehlerKlartext.js\"; import { LeerOderFehler, LeseFehlerHinweis } from \"../components/LeseFehler.jsx\"; import { leseFehlerRelesenSetzen } from \"../lib/leseFehler.js\"; import PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, oderLuecke"]),
+  Object.freeze(["t\">{ttSatz(titelOhneNull(t))}</span>", "t\">{ttSatz(t)}</span>"]),
+  Object.freeze(["me=\"kl\">{tt(titelOhneNull(l,q))}</div></di", "me=\"kl\">{tt(l)}</div></di"]),
+  Object.freeze(["     {week&&!antwortenUngelesen()&&<Ring pct={c", "     {week&&<Ring pct={c"]),
+  Object.freeze(["unden\")}>✓ {antwortenUngelesen()?tt(\"Antworten nicht gelesen\"):<>{best.bilanz.gruen}/{best.bilanz.gesamt} {tt(\"Leute bestätigt\")} · {fmtH(best.bilanz.minuten)} h</>}</div>", "unden\")}>✓ {best.bilanz.gruen}/{best.bilanz.gesamt} {tt(\"Leute bestätigt\")} · {fmtH(best.bilanz.minuten)} h</div>"]),
+  Object.freeze(["`} zahl={`${zahlOderStrich(gemessen)} / ${zeilen", "`} zahl={`${gemessen} / ${zeilen"]),
+  Object.freeze(["        {`${zahlOderStrich(gemessen)} / ${zeilen", "        {`${gemessen} / ${zeilen"]),
+  Object.freeze(["        {tt(leerSatz(\"keine Ist-Zeiten erfasst\"))}</span>}", "        {tt(\"keine Ist-Zeiten erfasst\")}</span>}"]),
+  Object.freeze(["        {`${zahlOderStrich(bil.vergleichbareAchsen)} / ${ACHSEN", "        {`${bil.vergleichbareAchsen} / ${ACHSEN"]),
+  Object.freeze([" sent\"/><b>{zahlOderStrich(nSent)}</b>/{names", " sent\"/><b>{nSent}</b>/{names"]),
+  Object.freeze(["pd ok\"/><b>{antwortenUngelesen()?\"–\":nOk}</b>/{na", "pd ok\"/><b>{nOk}</b>/{na"]),
+]);
 export const A3_APP = Object.freeze([
   Object.freeze(["import { adminMitFrist, passwortUnsicher, kontoFristText, kontenMitStand } from \"../modules/verwaltung/einladung.js\";", "import { adminMitFrist } from \"../modules/verwaltung/einladung.js\";"]),
   Object.freeze(["adminMitFrist(supabase.functions.invoke(\"admin-accounts\",{body}),undefined,kontoFristText(body.action));", "adminMitFrist(supabase.functions.invoke(\"admin-accounts\",{body}));"]),
@@ -715,6 +733,7 @@ const MA3_QUELLE = Object.freeze({
 });
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of RESTES_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // d'abord les plus récentes : elles récrivent des lignes d'import que d'autres paires citent
   quelle = (MA3_QUELLE[pfad] || []).reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);
   for (const [neu, alt] of Z5_NEUER_MA[pfad] || []) {
     const n = quelle.split(neu).length - 1;
@@ -759,6 +778,8 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
 // CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([
+  // QM (49817e2dcfc) : la liste de choix d'une Abweichung n'a plus deux cadres ; `.jw` seul, le champ d'avant ne bouge pas
+  Object.freeze([".nk-inp:focus-visible{outline:none;box-shadow:var(--ring)}.nk-inp.jw{border:0;padding:0;background:none;min-height:0}", ".nk-inp:focus-visible{outline:none;box-shadow:var(--ring)}"]),
   // le champ de Josan ne passe plus sous la barre du bas du téléphone (431 à 620 px)
   Object.freeze([".mobbar-platz{display:none}@media screen and (min-width:431px) and (max-width:620px){.mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))} body:has(.mobbar) .ja-gross .ja-eingabe{bottom:calc(64px + var(--sicher-unten))} html[data-komm-voll] .mobbar-platz{display:none}}", ".mobbar-platz{display:none}@media screen and (min-width:431px) and (max-width:620px){.mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))} html[data-komm-voll] .mobbar-platz{display:none}}"]),
   // A6 (b08e77a6d01) : le Lohn-Monat s'imprime en paysage ; Tutoriel : le compte se lit sans transparence
