@@ -79,6 +79,9 @@ export function meineOffenenAusgaben(zeilen, maId) {
     .map(ausgabeZeile);
 }
 
+const PSA_NETZ = /failed to fetch|networkerror|load failed|fetch failed|network request failed/i;
+/** MA-TELEFON 23.12 — une LECTURE tombée n'est pas un enregistrement manqué. */
+export function ausgabeLeseText(e) { return PSA_NETZ.test(String((e && e.message) || e || "")) ? "PSA-Ausgabe: ohne Netz nicht geladen." : "PSA-Ausgabe: nicht geladen."; }
 /** Le refus du serveur, dit en clair. */
 export function ausgabeFehlerText(e) {
   const m = String((e && e.message) || e || "");
@@ -86,6 +89,7 @@ export function ausgabeFehlerText(e) {
   if (/schon unterschrieben/.test(m)) return "Schon unterschrieben."; if (/storniert/.test(m)) return "Diese Ausgabe wurde vom Büro storniert — nichts zu unterschreiben.";   // M9 (30.11) : le verrou trg_10_storniert_sperre (hier : « Nicht gespeichert: … »)
   if (/nicht deine/.test(m)) return "Diese Ausgabe gehört nicht zu dir.";
   if (/keine Berechtigung/.test(m)) return "Keine Berechtigung für die PSA-Ausgabe.";
+  if (PSA_NETZ.test(m)) return "Keine Verbindung — nicht gespeichert. Bitte mit Netz noch einmal.";   // MA-TELEFON 23.12 : « Nicht gespeichert: TypeError: Failed to fetch »
   return m ? "Nicht gespeichert: " + m.replace(/^PSA-Ausgabe:\s*/, "") : "Nicht gespeichert.";
 }
 

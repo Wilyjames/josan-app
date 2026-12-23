@@ -1,7 +1,8 @@
 // ============================================================
 //  MA-TELEFON (23.12.2026, compte 4) — LISTE FERMÉE des cinq compléments de legacy/App.jsx, mot pour mot [aujourd'hui, avant], sur des
 //  lignes existantes (aucune ligne ajoutée). Lue par ohneLesejournal (c2-konzept-rechte-1222), que composent les gardes des autres
-//  lots : elles comparent le texte SANS eux à leur base. Les cinq ou aucun ; un mot changé → l'aide lève et la garde tombe.
+//  lots : elles comparent le texte SANS eux à leur base. Chacun au plus UNE fois (les gardes relisent aussi chaque commit du lot, où une
+//  partie seulement est là) ; répété → l'aide lève ; un mot changé reste dans le texte → la garde tombe.
 // ============================================================
 export const MA_TELEFON_APP = Object.freeze([
   ['import WartetAufNetz from "../components/WartetAufNetz.jsx"; import { zeitraumZusatz } from "../modules/abwesenheit/zeitraumZusatz.js"; ', ""],
@@ -15,7 +16,6 @@ export function ohneMaTelefon(text, pfad) {
   const t = String(text);
   if (!String(pfad || "").replace(/\\/g, "/").endsWith("src/legacy/App.jsx")) return t;
   const n = MA_TELEFON_APP.map(([neu]) => t.split(neu).length - 1);
-  if (n.every((x) => x === 0)) return t;
-  if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de MA-TELEFON (${n.join(", ")})`);
+  if (n.some((x) => x > 1)) throw new Error(`${pfad} : complément répété de MA-TELEFON (${n.join(", ")})`);
   return MA_TELEFON_APP.reduce((a, [neu, alt]) => a.replace(neu, () => alt), t);
 }
