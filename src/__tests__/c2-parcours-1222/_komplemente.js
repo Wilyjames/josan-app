@@ -403,7 +403,9 @@ export const A3_APP = Object.freeze([
 // A4-RESSOURCEN (23.12, clé ressourcen:platz_1223, AUS) : Material, les Baustellen de la semaine en lignes au téléphone, permis par COORD4 ; prouvé par
 // material/__tests__/a4-woche-zeile-1223. Même règle que A1.
 export const A4_APP = Object.freeze([
-  Object.freeze([" import { Kurz } from \"../modules/gemeinsam/Platz1223.jsx\"; import { blockZeile, wochenTitel } from \"../modules/material/wocheZeile1223.js\";   /* ressourcen:platz_1223 */", ""]),
+  Object.freeze(["{b.mat.length>0?<Spalten><div className=\"table-scroll\"><table className=\"tbl\">", "{b.mat.length>0?<div className=\"table-scroll\"><table className=\"tbl\">"]),   // lot 15 : la table en fiches
+  Object.freeze(["</datalist></div></Spalten>:<Empty>{tt(\"Kein Material erfasst.\")}</Empty>}", "</datalist></div>:<Empty>{tt(\"Kein Material erfasst.\")}</Empty>}"]),   // lot 15 : la table en fiches
+  Object.freeze([" import { Kurz, Spalten } from \"../modules/gemeinsam/Platz1223.jsx\"; import { blockZeile, wochenTitel } from \"../modules/material/wocheZeile1223.js\";   /* ressourcen:platz_1223 */", ""]),
   Object.freeze(["<Kurz {...wochenTitel(planBloecke,engpass,{week,tt})}>{planBloecke.map(", "{planBloecke.map("]),
   Object.freeze(["return(<Kurz key={bi} {...blockZeile(b,title,engpass,{week,tt})}><Sec anker=\"mat.baustelle\"", "return(<Sec key={bi} anker=\"mat.baustelle\""]),
   Object.freeze(["le droit Material) */}\n      </Sec></Kurz>);})}</Kurz>", "le droit Material) */}\n      </Sec>);})}"]),

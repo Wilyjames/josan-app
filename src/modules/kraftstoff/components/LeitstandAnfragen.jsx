@@ -782,7 +782,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
         </div>}
       {/* §4.3 — la prévision du mois. Une extrapolation, jamais une facture. */}
       {prognose.hochrechnung != null && (prognose.bisher > 0 || prognose.vorab > 0) &&
-        <div className="sec-b">
+        <Kurz was={tt("Kosten diesen Monat")} wert={`${euro(prognose.bisher)} · ${tt("geschätzt")} ${euro(prognose.hochrechnung)}`} art="bereich" unten><div className="sec-b">
           <div className="kf-zahlen">
             <div className="kf-zahl"><b className="tnum">{euro(prognose.bisher)}</b>
               <span>{tt("bisher diesen Monat")}</span></div>
@@ -799,10 +799,10 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
                 <span>{tt("teuerstes Fahrzeug")} · {euro(prognose.teuersteFahrzeuge[0].betrag)}</span></div>}
           </div>
           <div className="hint">{tt("Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung.")}</div>
-        </div>}
+        </div></Kurz>}
       {/* §4.3 — le traitement groupé : plusieurs demandes qui vont ensemble. */}
       {gruppen.length > 0 &&
-        <div className="sec-b">
+        <Kurz was={tt("Zusammen bearbeiten")} wert={String(gruppen.length)} art="bereich" unten><div className="sec-b">
           <div className="lbl">{tt("Zusammen bearbeiten")}</div>
           <div className="kf-liste">
             {gruppen.map((g, i) => (
@@ -816,7 +816,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
                   {g.anfragen.map((a) => a.name || a.maId).join(" · ")}</span></div>
               </div>))}
           </div>
-        </div>}
+        </div></Kurz>}
       {/* 05.09.2026, vague PREMIUM — TROIS GESTES DE FORME, aucun de fond :
           ① la file, l etat vide et le mot de bas de page vivaient DIRECTEMENT
              dans la carte, sans `sec-b` : ils touchaient le bord pendant que
