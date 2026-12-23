@@ -25,12 +25,15 @@ import DatevPnrUebernahme from "./DatevPnrUebernahme.jsx";
 
 const zahl = (x) => String(x).replace(".", ",");
 const datum = (iso) => (iso ? iso.split("-").reverse().join(".") : "");
+/** A6 23.12 : am Telefon ist jede Zeile eine Karte (24 Personen = 11 000 px vor den Stundenlöhnen). Dort zuerst fünf, oder nur die oben gewählte Person ; ein Tipp zeigt alle. */
+const TELEFON_ZEILEN = 5, amTelefon = () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 640px)").matches === true;
 const obenFehlt = (maId, s, ab) => { const n = Number(String(s).replace(",", ".")); return !maId ? "Mitarbeiter wählen" : !(n > 0) || n > 168 ? (String(s).trim() === "" ? "Stunden pro Woche eintragen" : "Stunden pro Woche zwischen 0 und 168") : !ab ? "„gültig ab“ angeben" : ""; };   // hf-vws-zeile-1120 : ce qui manque à la saisie du haut (mêmes conditions que le bouton)
 export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = false, journal = null, standard }) {
   const mitarbeiter = (sd && sd.mitarbeiter) || [];
   const [maId, setMaId] = useState("");
   const [stunden, setStunden] = useState("");
-  const [ab, setAb] = useState(heuteIso());
+  const [ab, setAb] = useState(heuteIso()); const [alleZeigen, setAlleZeigen] = useState(() => !amTelefon());
+  const gezeigt = alleZeigen ? mitarbeiter : maId ? mitarbeiter.filter((m) => m.id === maId) : mitarbeiter.slice(0, TELEFON_ZEILEN);
   const heute = heuteIso(); const vwsAn = vwsZeileAn(); const obenMa = mitarbeiter.find((m) => m.id === maId); const fehltOben = obenFehlt(maId, stunden, ab);   // n°114 : aucune lecture de plus sous AUS ne change le rendu
   const setzen = (id, tag, h) => {
     if (gesperrt) return;
@@ -73,7 +76,7 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
           <th>{tt("Quelle")}</th>
           <th>{tt("Verlauf (gültig ab)")}</th>{vwsAn && !gesperrt && <th className="no-print">{tt("Neu eintragen")}</th>}
         </tr></thead>
-        <tbody>{mitarbeiter.map((m) => {
+        <tbody>{gezeigt.map((m) => {
           const jetzt = vertragsWochenstunden(sd, m, heute, standard);
           const liste = wochenstundenEintraege(sd, m.id);
           return (
@@ -93,7 +96,7 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
             </tr>
           );
         })}</tbody>
-      </table></div>
+      </table></div>{gezeigt.length < mitarbeiter.length && <button className="btn sm no-print" data-testid="vws-alle" onClick={() => setAlleZeigen(true)}>{tt("Alle Mitarbeiter zeigen")} ({mitarbeiter.length})</button>}
       <DatevPnrUebernahme sd={sd} setStammdaten={setStammdaten} gesperrt={gesperrt} journal={journal} />
     </div>
   );
