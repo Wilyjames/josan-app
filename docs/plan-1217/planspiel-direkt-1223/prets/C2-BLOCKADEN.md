@@ -1,4 +1,4 @@
-**Épreuve à lancer avant la pose** : `npx vitest run --config src/__tests__/c2-blockaden-1223/epreuve.config.js` (19 essais, environ 30 s ; une fois avec `TZ=UTC`, une fois avec `TZ=Europe/Berlin`)
+**Épreuve à lancer avant la pose** : `npx vitest run --config src/__tests__/c2-blockaden-1223/epreuve.config.js` (21 essais, environ 30 s ; une fois avec `TZ=UTC`, une fois avec `TZ=Europe/Berlin`)
 
 # C2-BLOCKADEN — « An 263 Stellen geht es nicht weiter » (23.12.2026)
 
@@ -32,7 +32,7 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 **Limite** : elle est dans la liste d'exclusion PGlite, comme tous les bancs PGlite du dépôt. Elle ne tourne donc PAS seule dans la suite ; COORD2 la lance à part avant la pose (accord du 23.12., 14:31).
 
 ## Joué
-- L'épreuve PGlite : 19/19 en UTC et à Berlin (jouée avant d'entrer dans la liste d'exclusion), inverses et nouvel aller compris.
+- L’épreuve PGlite : 21/21 en UTC et à Berlin, inverses et nouvel aller compris.
 - Dossiers touchés, à Berlin et en UTC : `lib/vernetzung`, `zwillingRegler`, `planspielFassung/direkt`, `modell1222/domaenen`, `tagesbericht` ; à Berlin seulement : `notifications`, `plan1222/ablaeufe`.
 - Gardes de textes, de gestes, de migrations et de la liste PGlite ; build ; lint (aucune erreur nouvelle).
 - Quelques essais dépassent 20 s quand plusieurs suites tournent ensemble ici ; rejoués seuls, ils sont verts.
@@ -62,3 +62,8 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 - Leur page « Zwilling-Steuerung » doit monter `<WarumStau />` ; leur « Mein Zwilling » doit offrir les mêmes boutons.
 - Si `ProjektAuftraege` et `auftraegeDazu` sont montés ensemble, les ordres des projets se voient deux fois : n'en garder qu'un.
 - Je n'ai touché ni `vernetzung_tick`, ni `zwilling_auftrag_nein`, ni `zwilling_bereich_stopp_aufheben`, ni `netz_motor_stufe`.
+
+## Ajouté le 23.12., après 16:29
+- La preuve pour le Chef, cause par cause, et la requête unique qui la vérifie : `C2-BLOCKADEN-NACHWEIS.md`.
+- Le premier passage des ordres échus à l'ouverture de l'app : `bb5d0aeea23`.
+- « Zuordnungsvorschläge suchen » au serveur : pas construit, un nombre est à lire d'abord : `C2-ZUORDNUNG-SUCHEN.md`.
