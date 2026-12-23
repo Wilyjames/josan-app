@@ -4,7 +4,7 @@
 //  Verlauf. Avant d'écrire, la valeur en vigueur est RELUE : si elle a changé depuis l'affichage, rien ne part.
 //  « Rückgängig » remet la valeur d'avant (jamais le vide), et refuse si quelqu'un a réglé autre chose entre-temps.
 // ============================================================
-import { TEXT } from "./_vertrag.js";
+import { TEXT } from "./_vertrag.js"; import { nurAnsehen } from "../../../../../lib/planspielRecht1223.js";
 import { reglerLesen, reglerRechte, REGLER_LESER } from "./lesen.js";
 import { reglerKatalog, reglerNach } from "./katalog.js";
 import * as soll from "../../../gesten/soll.js";
@@ -21,7 +21,7 @@ import { stufe5Porten, refus5Text } from "../../../../zwillingRegler/stufe5/stan
 import { pultPorten } from "../../../../zwillingRegler/vernetzung/pultPorten.js";
 import { globalSetzen, leererEntwurf } from "../../../../tagesbericht/netzSteuerung.js";
 import { werteVon } from "../../../../../lib/zwilling/reglerSimulation.js";
-import { pultFehler } from "../../pupitre/regeln.js";
+import { PULT_FEHLER } from "../../pupitre/regeln.js";
 
 /** Les portes réelles ; les bancs en remplacent autant qu'ils veulent (`porten`). */
 export const PORTEN = Object.freeze({
@@ -86,7 +86,7 @@ const TUN = {
   },
 };
 const NEIN = { soll: soll.neinText, frist: fristen.neinText, vertretung: vertretung.neinText, selbst: selbst.neinText, autonomie: autonomie.neinText, netz: netz.neinText,
-  traeger: verteilungNein, verteilung: verteilungNein, profilziel: reglerNein, schwelle: refus5Text, ablauf: (r) => pultFehler(r && r.code) || TEXT.nichtGespeichert };
+  traeger: verteilungNein, verteilung: verteilungNein, profilziel: reglerNein, schwelle: refus5Text, ablauf: (r) => (r && r.code === "42501" ? nurAnsehen(PULT_FEHLER["42501"]) : PULT_FEHLER[r && r.code]) || TEXT.nichtGespeichert };
 const BED_NEIN = "Für diese Bedingung gibt es noch keine Messung. Ohne Messung gibt es kein Ziel.";
 const neinText = (art, r) => { try { return (r && r.lokal && r.text) || NEIN[art](r) || TEXT.nichtGespeichert; } catch { return TEXT.nichtGespeichert; } };
 

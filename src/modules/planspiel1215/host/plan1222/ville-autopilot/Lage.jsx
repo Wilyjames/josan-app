@@ -2,7 +2,6 @@
 // nombres (zahlen.js). Aucun mouvement ; un geste n'écrit qu'au clic, par la porte existante, Geschäftsführung seule.
 import { useState } from "react";
 import { tt } from "../../../../../i18n.js";
-import { nurAnsehen } from "../../../../../lib/planspielRecht1223.js";
 import { linkAdresse } from "../../../../../lib/navigation/adresse.js";
 
 const ZEIGE = 6, SELBST = linkAdresse("/mein_zwilling");
@@ -12,10 +11,10 @@ export function Wache({ m, laeuft, onNeu, onStopp, onStart }) {
     <h4>{tt("Darf er weitermachen?")}</h4>
     {m.gut ? <p>{tt("Ja. Der Motor läuft, kein Bereich ist angehalten, und kein Schritt ist mehrmals hintereinander gescheitert.")}</p> : null}
     {m.gestoppt.map((x) => <div key={x.bereich} className="vw-karte" data-art="gestoppt" data-bereich={x.bereich}><b>{`${x.name}: ${tt("angehalten")}`}</b><p>{tt("Er schlägt hier nur noch vor und macht nichts mehr selbst. Was schon gesendet ist, bleibt sichtbar. Fällige Schritte macht ihr selbst.")}</p>
-      <p className="vw-gesten"><a className="va-knopf" href={SELBST}>{tt("Selbst weitermachen")}</a>{m.darf ? <button type="button" className="va-knopf" data-geste="autopilot-start" disabled={laeuft} onClick={() => onStart(x)}>{tt("Wieder starten, wie für alle Bereiche")}</button> : <small>{tt(nurAnsehen("Wieder starten kann nur die Geschäftsführung."))}</small>}</p></div>)}
+      <p className="vw-gesten"><a className="va-knopf" href={SELBST}>{tt("Selbst weitermachen")}</a>{m.darf ? <button type="button" className="va-knopf" data-geste="autopilot-start" disabled={laeuft} onClick={() => onStart(x)}>{tt("Wieder starten, wie für alle Bereiche")}</button> : <small>{tt("Wieder starten kann nur die Geschäftsführung.")}</small>}</p></div>)}
     {m.karten.map((k) => <div key={k.id} className="vw-karte" data-art={k.art}><b>{k.titel}</b><p>{k.was}</p><p>{k.folge}</p><p>{k.tun}</p>
       <p className="vw-gesten">{k.neu ? <button type="button" className="va-knopf" onClick={onNeu}>{tt("Neu lesen")}</button> : <a className="va-knopf" href={SELBST}>{tt("Selbst weitermachen")}</a>}
-        {stoppen(k.bereich) ? <button type="button" className="va-knopf" data-geste="autopilot-stopp" disabled={laeuft || m.alt} title={m.alt ? tt("Diese Zahlen sind alt. Erst „Neu lesen“ antippen.") : undefined} onClick={() => onStopp(k.bereich)}>{tt("Bereich anhalten")}</button> : k.bereich && !m.darf ? <small>{tt(nurAnsehen("Anhalten kann nur die Geschäftsführung."))}</small> : null}</p></div>)}
+        {stoppen(k.bereich) ? <button type="button" className="va-knopf" data-geste="autopilot-stopp" disabled={laeuft || m.alt} title={m.alt ? tt("Diese Zahlen sind alt. Erst „Neu lesen“ antippen.") : undefined} onClick={() => onStopp(k.bereich)}>{tt("Bereich anhalten")}</button> : k.bereich && !m.darf ? <small>{tt("Anhalten kann nur die Geschäftsführung.")}</small> : null}</p></div>)}
     {!m.gut && !m.karten.length && !m.gestoppt.length ? <p>{tt("Das ist hier nicht vollständig zu beurteilen.")}</p> : null}
     {m.unklar.length ? <p className="va-leise">{`${tt("Nicht gelesen")}: ${m.unklar.join(", ")}.`}</p> : null}
   </section>;

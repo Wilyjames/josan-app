@@ -14,6 +14,7 @@
 //   · profilNamen : DROLE_LABEL (lib/roles.js) — lecture locale
 //  Les lecteurs purs (lesen/*.js, lots O1–O4) reçoivent cet objet tel quel.
 // ============================================================
+import { lesenDarf } from "../../../lib/planspielRecht1223.js";
 import { sollLesen } from "../../zwillingRegler/stundenKetteLaden.js";
 import { reglerPorten } from "../../zwillingRegler/etape7/stand.js";
 import { selbstPorten } from "../../zwillingRegler/selbst/selbst.js";
@@ -24,7 +25,6 @@ import { PLANSPIEL_LEITUNG } from "./schalter.js"; import { rechtOderListe1219 }
 import { ablaufGesten, ablaufRepository } from "../../tagesbericht/ablaufRepository.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { lesenDarf, tiefDarf } from "../../../lib/planspielRecht1223.js";
 import { ABLAEUFE_SCHLUESSEL } from "../lesen/ablaeufe.js";
 import { LESER_PLUS, readFromKarte } from "./quellenLeser.js"; import { haltendeLeser } from "./plan1222/quellen/halten.js"; import { warumNull } from "./plan1222/quellen/warum.js";   // C2-PLAN-QUELLEN 1222 (fix:planspiel_quellen_halten_1222, AUS : chaque lecture telle quelle)
 
@@ -83,7 +83,7 @@ export function rechteAus(quellen = {}, profil = null) {
     reglerRegeln: !!(q.regler && q.regler.darf_regeln === true),
     selbstDarf: !!(q.selbst && q.selbst.darf === true),
     autonomieDarf: !!(q.autonomie && q.autonomie.darf_autonomie === true),   // zwilling_autonomie_lesen : Geschäftsführung seule
-    netzLeitung: tiefDarf(rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG)),
+    netzLeitung: rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG),
   };
 }
 

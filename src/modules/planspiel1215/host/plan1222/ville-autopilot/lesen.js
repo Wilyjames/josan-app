@@ -10,7 +10,6 @@
 import { reglerPorten } from "../../../../zwillingRegler/etape7/stand.js";
 import { faellePorten } from "../../../../v2/ansicht/selbst/porten.js";
 import { rechtOderListe1219 } from "../../../../../lib/rollenRecht1219.js";
-import { lesenDarf } from "../../../../../lib/planspielRecht1223.js";
 import { PLANSPIEL_LEITUNG } from "../../schalter.js";
 import { ja, neinText } from "../../../gesten/autonomie.js";
 import { selbstPorten } from "../../../../zwillingRegler/selbst/selbst.js";
@@ -26,7 +25,7 @@ async function rpc(name, args) {
 export const AUTOPILOT_LESER = Object.freeze({ faelle: () => faellePorten(rpc).faelle(TAGE), regler: () => reglerPorten().lesen(), seite: () => selbstPorten().lesen() });
 const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || r.fehler ? null : r), () => null);
 
-export async function autopilotLesen({ profil = "", schon = null, leser = AUTOPILOT_LESER, leitung = lesenDarf(rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG)) } = {}) {
+export async function autopilotLesen({ profil = "", schon = null, leser = AUTOPILOT_LESER, leitung = rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) } = {}) {
   if (!leitung) return { faelle: null, regler: null, seite: null };
   const [faelle, regler, seite] = await Promise.all([sicher(leser.faelle), (schon && schon.regler) || sicher(leser.regler), sicher(leser.seite)]);
   return { faelle, regler, seite };

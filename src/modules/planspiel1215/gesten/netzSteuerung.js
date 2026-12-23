@@ -14,7 +14,6 @@ import { istFehler } from "../../tagesbericht/repository.js";
 import { entwurfAuswerten, entwurfSchluessel, ergebnisKurz, steuerungFehler, GRUND_MIN, GRUND_MAX, STEUERUNG_TEXT } from "../../tagesbericht/netzSteuerung.js";
 import { simuliereEinstellung } from "../../../lib/zwilling/reglerSimulation.js";
 import { darfRegeln, lokalNein } from "./rechte.js";
-import { nurAnsehen } from "../../../lib/planspielRecht1223.js";
 
 export const ID = "netz";
 export const RECHT = "netzLeitung";
@@ -58,7 +57,7 @@ export function probe(eingabe = {}, quellen = {}) {
  * → la réponse de anwenden ({ version, … }) ou { fehler, code, schritt: "simulieren" | "uebernehmen", text }
  */
 export async function ja(eingabe = {}, { profil, rechte, verlauf = null, probe: p = null, repo = steuerungRepository } = {}) {
-  if (!darf(profil, rechte)) return lokalNein("42501", nurAnsehen(STEUERUNG_TEXT.kein_recht));
+  if (!darf(profil, rechte)) return lokalNein("42501", STEUERUNG_TEXT.kein_recht);
   const nein = pruefen(eingabe, verlauf);
   if (nein) return lokalNein("22023", nein);
   const auswertung = entwurfAuswerten(verlauf, eingabe.entwurf);

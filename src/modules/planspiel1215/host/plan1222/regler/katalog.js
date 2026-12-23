@@ -7,7 +7,7 @@
 // ============================================================
 import { ARTEN, HERKUNFT_TEXT, STUFEN_TEXT, TEXT } from "./_vertrag.js";
 import { BED_NAME, FRIST, fristName, GLIED, dauerText, einheitText, prozentText } from "./namen.js";
-import { reglerRechte } from "./lesen.js"; import { NUR_ANSEHEN, planspielRechteAn } from "../../../../../lib/planspielRecht1223.js";
+import { reglerRechte } from "./lesen.js";
 import { gemessenAus } from "../../../gesten/soll.js";
 import { sollQuellen, AUTOPILOT_BEREICH } from "../../gestenBruecke.js";
 import { sollJeGliederVoll, anteileAusHistorie } from "../../../../zwillingRegler/leitstand/kette.js";
@@ -33,7 +33,6 @@ export const profilName = (p) => DROLE_LABEL[p] || "Unbekanntes Profil";
 // ---------- les droits : le profil d'abord (la phrase la plus utile), puis ce que le serveur a dit ----------
 function darfVon(k, recht, nurGf = false) {
   const gelesenJa = k.rechte[recht] === true;
-  if (planspielRechteAn()) return gelesenJa ? { ja: true, warum: "" } : { ja: false, warum: NUR_ANSEHEN };   // RECHTE-1223 : le serveur a déjà jugé ce compte
   if (nurGf && k.profil !== "chefin") return { ja: false, warum: "Das stellt nur die Geschäftsführung ein." };
   if (!LEITUNG.includes(k.profil)) return { ja: false, warum: "Das stellen nur die Geschäftsführung und der Administrator ein." };
   return gelesenJa ? { ja: true, warum: "" } : { ja: false, warum: "Dafür fehlt dir das Recht in der App." };
