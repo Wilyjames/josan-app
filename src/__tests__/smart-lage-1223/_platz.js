@@ -1,4 +1,5 @@
 // S5-LAGE · 23.12.2026 — la Lage dans l'ordre du Chef (19:40) : ses mots exacts dans App.jsx, à retirer AVANT ceux de LAGE_APP. Clé josan:zwilling_eins_1223 AUS : `lageAlt()` = l'écran d'hier.
+import { LAGE_JSX_WAHR } from "./_wahr.js";
 export const LAGE_APP_PLATZ = Object.freeze([
   Object.freeze([";const lageAlt=(teil=null)=><div data-anker={teil===\"rest\"?\"lage.tor-rest\":\"lage.tor\"}><LageSchirm ohneTag={lageNeu} teil={teil} drole={drole", ";const lageAlt=()=><div data-anker=\"lage.tor\"><LageSchirm ohneTag={lageNeu} drole={drole"]),
   Object.freeze(["):null}/>{teil!==\"oben\"&&<CockpitMetier drole={", "):null}/><CockpitMetier drole={"]),
@@ -15,7 +16,7 @@ export const LEITSTAND_PLATZ = Object.freeze([
   Object.freeze(["null}</EntlastenFalte>}</Huelle>", "null}</EntlastenFalte></Huelle>"]),
   Object.freeze(["/premium/kachelHf1214.jsx\"; import { kachelGeste } from \"./kachelGeste1223.js\"; import {", "/premium/kachelHf1214.jsx\"; import {"]),
 ]);
-export const LAGE_JSX_S5 = Object.freeze([
+export const LAGE_JSX_S5 = Object.freeze([...LAGE_JSX_WAHR,
   Object.freeze([" ohneTag = false, teil = null, vorausblick = ", " ohneTag = false, vorausblick = "]),
   Object.freeze(["radar = useRadarLage(teil === \"oben\" ? null : drole, { laden", "radar = useRadarLage(drole, { laden"]),
   Object.freeze(["{ laden: relaisLaden, karte: teil === \"oben\" ? {} : null });", "{ laden: relaisLaden });"]),
