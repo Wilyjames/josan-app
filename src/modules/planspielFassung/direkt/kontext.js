@@ -59,7 +59,7 @@ export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', w
     /** Par nom livré : les mots de ce qui manque, quand sa valeur est celle d'avant (`behaelt`, lauf.js) ; son heure est dans `zeiten`. */
     gehalten,
     /** Par nom livré : les clés, quand il ne manque que parce que leur lecture n'a donné que la copie de l'appareil. */
-    nurKopie,
+    nurKopie: nurKopie,
     atmen: durchatmen, inScheiben,
     /** Un calcul partagé par plusieurs Teile, fait une seule fois par passage. Un échec n'est pas gardé : le suivant réessaie. */
     einmal(name, fn) { if (merk.has(name)) { if (K.ohr) K.ohr.geerbt(merkAb.get(name)) } else { merkAb.set(name, K.ohr ? K.ohr.marke() : 0); const p = Promise.resolve().then(fn); merk.set(name, p); p.catch(() => { if (merk.get(name) === p) merk.delete(name) }) } return merk.get(name) },

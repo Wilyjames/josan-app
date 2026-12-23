@@ -114,6 +114,9 @@ const MA_TELEFON_SENDEN = [
 ];
 // Changées APRÈS ce lot, sans lien avec lui (A5 et SRV1, 23.12.2026 : objet d'un fil neuf, cloches) : liste fermée, par le début exact de la ligne.
 const SPAETER = [
+  // 23.12 (h97b, ui:tastatur_1223) : quatre boutons de MaChatSchichten.jsx ont un nom pour le lecteur d'écran, rien d'autre
+  '<button aria-label={tt("Bearbeiten")} className="linkbtn" data-anker={"ma-chat.nachricht-bearbeiten."', '<button aria-label={tt("Löschen")} className="linkbtn" data-anker={"ma-chat.nachricht-zurueckziehen."',
+  '<button aria-label={tt("Anträge & Belege")} className="linkbtn no-print" data-anker="ma-chat.antraege"', '<button aria-label={vollbild ? tt("Vollbild verlassen") : tt("Vollbild")} className="linkbtn no-print" data-anker="ma-chat.vollbild"',
   "import { UmfrageKarte, UmfrageErstellen } from \"./ChatUmfrage.jsx\"; im",
   "const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId ||",
   "const [objekte, setObjekte] = useState(0);   // A5 (23.12) : +1 après ",

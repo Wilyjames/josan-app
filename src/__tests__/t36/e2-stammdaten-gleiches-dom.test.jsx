@@ -36,7 +36,9 @@ const FAELLE = [
 ];
 
 // C2-ROLLEN16 (23.12) : la phrase 💶 nomme qui a le droit — ce seul ajout, retiré avant de comparer à la base.
-const ohneWer = (html) => html.replace(/\)\. <!-- -->Ändern können: [^<]*\.<\/div>/, ")</div>");
+const ohneWer = (html) => html.replace(/\)\. <!-- -->Ändern können: [^<]*\.<\/div>/, ")</div>")
+  // C2-WORTE (23.12) : deux mots de chantier ôtés de l'écran (« Bloc 12 », « Inhaber 27.10.2026 »), remis avant de comparer.
+  .replace('<div class="sec-sub">Geringfügig 36 h (SAKRA)', '<div class="sec-sub">Bloc 12: Geringfügig 36 h (SAKRA)').replace('<div class="sec-sub">Das Stundenkonto folgt dem Vertrag JE', '<div class="sec-sub">Inhaber 27.10.2026: das Stundenkonto folgt dem Vertrag JE');
 
 describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => {
   let h, renderToString;

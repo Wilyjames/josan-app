@@ -8,12 +8,12 @@ import { euro as euroApp } from "../../../../../lib/format.js";
 
 const CSS = `
 .ww{display:grid;gap:.5rem;margin-top:1.25rem;container-type:inline-size}
-.ww h3,.ww p{margin:0}.ww h3{font-size:1rem}.ww p{font-size:.8125rem;line-height:1.45;color:var(--tx-body,#B9CEDC)}
-.ww table{width:100%;border-collapse:collapse;font-size:.8125rem;line-height:1.4}
+.ww h3,.ww p{margin:0}.ww h3{font-size:var(--fs-lg)}.ww p{font-size:var(--fs-md);line-height:1.45;color:var(--tx-body,#B9CEDC)}
+.ww table{width:100%;border-collapse:collapse;font-size:var(--fs-md);line-height:1.4}
 .ww th,.ww td{padding:.625rem .75rem .625rem 0;border-top:1px solid var(--ps-rand,#1D3549);text-align:left;vertical-align:top;font-weight:400;overflow-wrap:anywhere}
 .ww thead th{border-top:0;color:var(--tx-body,#B9CEDC)}
-.ww b{display:block;font-size:.875rem;font-variant-numeric:tabular-nums}.ww small{display:block;font-size:.75rem;color:var(--tx-body,#B9CEDC)}
-.ww button{justify-self:start;min-height:2.75rem;padding:0 1rem;border:1px solid var(--akzent,#5BC0EB);border-radius:62.5rem;background:transparent;color:inherit;font:inherit;font-size:.8125rem;cursor:pointer}
+.ww b{display:block;font-size:var(--fs-md);font-variant-numeric:tabular-nums}.ww small{display:block;font-size:var(--fs-sm);color:var(--tx-body,#B9CEDC)}
+.ww button{justify-self:start;min-height:2.75rem;padding:0 1rem;border:1px solid var(--akzent,#5BC0EB);border-radius:62.5rem;background:transparent;color:inherit;font:inherit;font-size:var(--fs-md);cursor:pointer}
 @container (max-width:36rem){.ww table,.ww tbody{display:block}.ww thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ww tr{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:.375rem .75rem;padding:.75rem 0;border-top:1px solid var(--ps-rand,#1D3549)}.ww th,.ww td{border:0;padding:0}
 .ww tbody th{grid-column:1/-1}.ww td{display:contents}.ww td::before{content:attr(data-wort);color:var(--tx-body,#B9CEDC)}}
