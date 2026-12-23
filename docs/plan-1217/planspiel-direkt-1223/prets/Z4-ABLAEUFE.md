@@ -1,6 +1,16 @@
 # Z4-ABLAEUFE (ordre 1, partie 4)
 
-**PRÊT, lot 5 (remplace le sha du lot 4)** · `c4/zwilling-neu-ablaeufe-1223` @ 211d0af15d8eb18fb1d0626f0a9627f5ff01523f · base 3ad4ba9ac80 + Z0 + Z5 (d9e0bf87425) · même clé, éteinte
+**PRÊT, lot 6 (remplace le sha du lot 5)** · `c4/zwilling-neu-ablaeufe-1223` @ f0024149cc99fa52ef9ef04c810d6490704157e1 · base 3ad4ba9ac80 + Z0 + Z5 (eda835ec775) · même clé, éteinte
+
+- **À poser avec** : les migrations de Z5, 20261223210000 comprise. Sans elles, l'écran garde les lectures d'aujourd'hui.
+- **Deux lectures au lieu de cinq** : `zwilling_schirm_ablaeufe_lesen`, puis `tagesbericht_ablaeufe_lesen` (les modèles) après l'affichage. Pas encore une seule.
+- **« Heute erledigt »** : essayé dans l'app montée, un Ablauf inventé fini aujourd'hui y apparaît. Le « nicht gelesen » du lot 4 a disparu.
+- **Essayé** : Geschäftsführung, 412 de large, avec le oui d'une chaîne et son « Rückgängig » rejoués. Les autres largeurs et profils : pas rejoués depuis le lot 5.
+- **Mesuré**, page calme, processeur ×4 : 0,6 à 1,0 s, un blocage de 207 ms, les autres sous 200. Parcours complet : 1,5 s, un blocage de 282 ms. Juste après l'arrivée : pas remesuré, voir le lot 5.
+- **Tests joués** : écran, socle, chaînes, planspielFassung et Tagesbericht (Abläufe, TagesberichteTeam) : 2647 verts, 1 sauté, 0 rouge. Reste du dépôt non joué.
+
+## Lot 5
+**Lot 5 (remplaçait le sha du lot 4)** · `c4/zwilling-neu-ablaeufe-1223` @ 211d0af15d8eb18fb1d0626f0a9627f5ff01523f · base 3ad4ba9ac80 + Z0 + Z5 (d9e0bf87425) · même clé, éteinte
 
 - **Le oui d'une chaîne se donne ici** (`KetteJa.jsx`) : bouton « Ja geben » sur la carte, puis ce qui va se passer, le Ja, le résultat et « Rückgängig ». C'est la main du Planspiel (`plan1222/hand`), rien n'est réécrit.
 - **Droits d'aujourd'hui** (`handRecht.js`, les règles de `kettePorten.js`) : sans droit sur ce pas, le bouton dit « Freigabe ansehen » et ouvre « Lage ». À l'écriture, la porte de l'app juge de nouveau.
