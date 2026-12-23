@@ -83,6 +83,9 @@ export const COMMITS_APP_1223 = Object.freeze([
   "440648f453c995d3c7dc1f2ceef52312b83bf3e5",   // Lage neuve sur la liste commune, bande et bouton J au même chiffre (clé josan:zwilling_eins_1223, éteinte)
   "5471929df07358f6fa468646edec07a87e4db3ff",   // Zwilling-Steuerung refaite : ce qu'il a le droit de faire seul, l'effet sur la semaine avant d'enregistrer, l'
   "0cc52854c69407f4f1baa5bbf5487af3a6487366",   // feat(v2): vier Wege verlängert (Konzept 4.2), concept:v2_parcours_1222 AUS (volle Garden laufen noch)
+  // COORD2, réunion h98c (23.12. au soir)
+  "80909030e0e1a04f28aaf6fef54e11a7aca047a7",   // Lage : l'ordre du Chef (19:40), la Lage connue en haut, « Bei dir » en une ligne
+  "127e0e8d7196328c91378a72383e6f450e3c0d12",   // Ersatzkette : le remplaçant reçoit son plan, puis il peut confirmer
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
@@ -114,7 +117,4 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "7848fa796e7cc6026fc88864c35af397350f0c1f",   // Réunion Z2 : tête commune, Zwilling-Steuerung lot 3 ; ses trois ajouts dans App.jsx nommés mot pour mot (zwill
   "86660b5a6fbc96bc490dc6861bbfa639a8bb8381",   // Réunion : smart-josan-lage @ b4229ef3425, lignes d'import unies avec la Steuerung
   "4baeb4c39395e510f38bc08f3487e1d172f079c7",   // Fusion de h94 dans C2-LUECKEN-A P2 (concept:v2_parcours_1222) : listes fermées des deux lots composées
-  // COORD2, réunion h98c (23.12. au soir)
-  "80909030e0e1a04f28aaf6fef54e11a7aca047a7",   // Lage : l'ordre du Chef (19:40), la Lage connue en haut, « Bei dir » en une ligne
-  "127e0e8d7196328c91378a72383e6f450e3c0d12",   // Ersatzkette : le remplaçant reçoit son plan, puis il peut confirmer
 ]);

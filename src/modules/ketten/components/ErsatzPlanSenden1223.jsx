@@ -12,6 +12,7 @@ export default function ErsatzPlanSenden({ lage, senden, laeuft = false, onGesen
     catch (e) { if (senden && typeof senden.toast === "function") senden.toast(e && e.message ? e.message : String(e), "err"); }
     finally { setLos(false); }
   };
+  if (!lage) return null;
   return (
     <div className="kf-item orange" data-anker="kette.ersatz-plan-senden">
       <div className="kf-item-h"><b className="kf-item-t">{tt("Als Nächstes")}: {tt("Plan senden an")} {lage.name}</b></div>
