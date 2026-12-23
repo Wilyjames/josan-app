@@ -27,6 +27,12 @@ requête, l'écran « Die Sitzung ließ sich noch nicht laden » reste, même se
 
 Aucune déconnexion dans aucun essai. Rejoué sur h96e ; à deux onglets, cinq passages de plus avec l'origine de chaque envoi notée : jamais plus d'une demande ouverte. Attente la plus longue après le retour : une échéance entière, donc jusqu'à environ une minute après une longue panne.
 
+**Ajouté le 23.12., même clé — le jeton expire pendant la coupure.** Réseau coupé 75 s, jeton expiré : au retour, l'app fermait la session et repartait sur
+l'écran de connexion puis la page d'accueil (vu à 1440, sur h96g : 7 à 9 s après le retour, 2 passages sur 2 ; pas à 390, 1 passage). Cause : un renouvellement
+tombé faute de réseau comptait comme « renouvelé sans effet », et le 401 suivant déconnectait (`src/lib/sitzung-tot.js`). Sous « an », il ne compte plus ; le 401 suivant redemande un
+renouvellement, un seul par 5 s. Un refus du serveur, ou un renouvellement réussi suivi d'un 401, ferme toujours la session. Essayé sur h96k : 1440 et 390, un passage
+chacun, l'écran ouvert reste et relit 6 s après le retour. Conséquence voulue : tant que le serveur de connexion lui-même est en panne, personne n'est déconnecté.
+
 **Pas essayé** : vrai serveur Supabase, vrai téléphone, Safari, onglet réellement gelé par le navigateur (tests seulement), deux onglets à 390.
 
 **Gardée sur l'appareil** comme `start_wache_netz_tot` (`v2:schalter_gemerkt`) : la session se renouvelle avant toute carte. Un appareil ne connaît la clé qu'après une
