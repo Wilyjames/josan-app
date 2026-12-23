@@ -7,7 +7,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
-import { kontrolleAn } from "../kontrolle.js"; import { medizinVorab } from "../../../verwaltung/medizinUrteil.js"; import { nichtLesbar, gross } from "../../../../lib/nichtLesbar1223.js"; import { dossierGelesen } from "../../../verwaltung/dossierGelesen.js"; import { vorausblickSicht } from "../../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS 16.12 G2 (fix:profile_sicht_1216 ; AUS : le même objet)
+import { kontrolleAn } from "../kontrolle.js"; import { medizinVorab } from "../../../verwaltung/medizinUrteil.js"; import { nichtLesbar, gross } from "../../../../lib/nichtLesbar1223.js"; import { quellenEhrlich, lvEhrlich } from "../quellenEhrlich1223.js"; import { usePlanUngelesen } from "../../../../lib/planUngelesenHook.js"; import { dossierGelesen } from "../../../verwaltung/dossierGelesen.js"; import { vorausblickSicht } from "../../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS 16.12 G2 (fix:profile_sicht_1216 ; AUS : le même objet)
 import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx";   // Z1 D1 (13.12)
 import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
 import { schalterAn } from "../../../../data/backendFlag.js";
@@ -94,7 +94,7 @@ async function echteFabriken() {
     import("../../../projekte/lvCockpit.js"), import("../../../projekte/alarmZentrale.js"), import("../../../projekte/lvLose.js"),
     import("../../../projekte/trackerEinstellungen.js"), import("../../../../lib/weekEinsaetzeCache.js")]);
   let lvDaten = null;
-  try { lvDaten = await lvCockpitLesen(); } catch { lvDaten = null; }
+  try { lvDaten = lvEhrlich(await lvCockpitLesen()); } catch { lvDaten = null; }
   let tracker = false;
   try { tracker = trackerAn() === true; } catch { tracker = false; }
   return { prognose: bedarfsprognose, vorschau: ablaufVorschau, lvDaten, lvTracker: tracker ? lvAlarmeTracker : lvAlarme, zaehlen: (w) => weekEinsaetzeGemerkt(w).length };
@@ -111,13 +111,13 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = f
   // ne suit PAS ses changements — une fois après le premier dessin, puis toutes les 5 minutes.
   const quelleRef = useRef(quellen);
   quelleRef.current = quellen;
-  const hatQuelle = !!quellen;
+  const hatQuelle = !!quellen, gelesen = usePlanUngelesen();
   useEffect(() => {
     if (!an || !hatQuelle || start) return undefined;
     let lebt = true, spaeter = 0; const nochmal = (ms) => { clearTimeout(spaeter); if (lebt) spaeter = setTimeout(() => (dossierDa(((quelleRef.current && quelleRef.current()) || {}).vw) ? rechne() : nochmal(1500)), ms); };   // 23.12 : le dossier pas encore lu → on refait dès qu'il est là, sans attendre 5 minutes
     const rechne = async () => {
       try {
-        const f = await fabriken(); const q0 = quelleRef.current; if (!q0) return; let qv = null; const q = () => (qv = q0());   // Z1 fusion : `qv` garde la lecture pour N3
+        const f = await fabriken(); const q0 = quelleRef.current; if (!q0) return; let qv = null; const q = () => (qv = quellenEhrlich(q0()));   // Z1 fusion : `qv` garde la lecture pour N3
         const r = await medizinVorab(() => vorausblickRechnen(q(), f)); { if (lebt) setD(r); if (q2An()) vorausblickMelden(r); if (nochOffen(r)) nochmal(dossierDa((qv || {}).vw) ? 30000 : 1500); }   // Q2 ligne 83 (t2) : le résultat déposé pour la bande
         if (piAn) {   // N3 point 4 : la photographie du jour (au mieux) puis la comparaison — un échec ne touche jamais le Vorausblick
           try { const { prognoseIstNachziehen } = await import("../../q2rest/prognoseIstLaden.js"); const v = await prognoseIstNachziehen({ q: qv, f, d: r, ...(prognoseIstPorte || {}) }); if (lebt) setVg(v || { fehler: true }); }
@@ -129,7 +129,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = f
     const t = setTimeout(rechne, 0);
     const iv = setInterval(rechne, NEU_MS);
     return () => { lebt = false; clearTimeout(t); clearTimeout(spaeter); clearInterval(iv); };
-  }, [an, hatQuelle, start, fabriken, piAn, prognoseIstPorte]);
+  }, [an, hatQuelle, start, fabriken, piAn, prognoseIstPorte, gelesen]);
   if (!an || (!quellen && !start)) return null;
   const mitIst = (karte) => (piAn ? <>{karte}<PrognoseIstKarte v={vg} />{prognoseBasenAn() ? <PrognoseBasenKarte v={vg} /> : null}</> : karte);   // N3 point 4 : AUS → la carte d'hier, seule
   const mitVergleich = (karte) => (datiertAn() ? <>{mitIst(karte)}<PrognoseDatiertKarte /></> : mitIst(karte));   // C4 23.12 : planspiel:prognose_datiert_1223 — AUS : la ligne d'au-dessus, seule

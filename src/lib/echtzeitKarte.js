@@ -72,7 +72,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:azk_journal_berlintag_1117": [["antraege"],["nachweis"]],
   "lohn:azk_kette_befund_1117": [["antraege"],["nachweis"]],
   "lohn:azk_lesefehler_sperre": [["abschluss"],["antraege"],["nachweis"],["verwaltung"]],
-  "lohn:bestaetigt_ein_richter": [["abschluss"],["alle-profil"],["anschlaege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["kraftstoff"],["lehren"],["ln"],["ln-abruf-dokumente"],["lohn"],["nachweis"],["nichtkonformitaeten"],["planungsfaelle"],["projekte"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"],["unterweisung"],["verwaltung"],["zb-ln-1214"],["zeitbefund"],["zwilling-ma"]],
+  "lohn:bestaetigt_ein_richter": [["abschluss"],["alle-profil"],["anschlaege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["kraftstoff"],["lehren"],["ln"],["ln-abruf-dokumente"],["lohn"],["nachweis"],["nichtkonformitaeten"],["planungsfaelle"],["projekte"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"],["unterweisung"],["verwaltung"],["zb-ln-1214"],["zeitbefund"],["zwilling-ma"]],
   "lohn:buero_arbeit_vor_urlaub_1117": [["lohnkosten"],["projekte"],["verwaltung"]],
   "lohn:buero_einsatz_rueckfrage_1114": [["antraege"],["lohn"],["nachweis"]],
   "lohn:buero_fixgehalt_unbezahlt": [["abschluss"],["antraege"],["erloeszuordnung"],["ln"],["lohn"],["nachweis"]],

@@ -46,7 +46,7 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
   const [code, setCode] = useState("200");
   const laeuft = useRef(false);
   const typen = useMemo(() => (Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : []), [vw.dokumentTypen]);
-  const regel = dokumentRegel(einstellungen);
+  const regel = dokumentRegel(einstellungen), typenFehlen = !!useLeseFehler(VERWALTUNG_KEY) && !typen.length;
 
   const zaehler = useMemo(() => Object.fromEntries(FUNKTIONS_KATALOG.map((f) => {
     const st = typen.map((t) => stufeVon(t, f.code));
@@ -105,6 +105,7 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
           {regel === "auch_fehlend"
             ? tt("Hausregel: fehlende UND abgelaufene Nachweise sperren.")
             : tt("Hausregel: nur abgelaufene Nachweise sperren — „sperrt auch wenn fehlt“ verschärft das für eine Funktion.")}</div>
+        {typenFehlen ? <LeseFehlerHinweis quelle={VERWALTUNG_KEY} className="hint" /> : <>{/* C4 23.12 : ohne gelesene Typen weder « 0 » noch « läuft durch keinen Filter » */}
         {/* M40-BV2 (04.12, porte visuelle) : le sélecteur des Funktionen est une rangée de puces de filtre du Planungsassistant
             (.fp-typ / .fp-typ-on, jetons --sp-*) — plus de bouton actif en 700 à bordure double ; graisses de la carte : 400/600. */}
         <div className="reihe fp-typ" style={{ flexWrap: "wrap", marginTop: "var(--sp-2)" }} role="tablist">
@@ -148,7 +149,9 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
             {!typen.length && <tr><td colSpan={2} className="fns">{tt("Noch kein Dokumenttyp — mit ＋ Typ anlegen.")}</td></tr>}
           </tbody></table>
         </div>
+        </>}
       </div>
     </section>
   );
 }
+import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
