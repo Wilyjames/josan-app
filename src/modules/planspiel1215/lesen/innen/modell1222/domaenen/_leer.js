@@ -1,6 +1,6 @@
 // C2-PS-INNEN-W3 · 22.12.2026 — CE QUE DIT UNE PIÈCE VIDE des bâtiments de W3 (AU-4.1) : la phrase vraie si ses sources sont lues, sinon ce qui
-// n'a pas été lu. PUR. { domaine: { pièce: [phrase, ...sources dont elle dépend] } } ; les sources sont celles de `k.lies` (_w3.js#WORT).
-import { WORT, quelle } from "./_w3.js";
+// n'a pas été lu. PUR. { domaine: { pièce: [phrase, ...sources dont elle dépend] } } ; les sources sont celles de `k.lies` (_quelle.js#WORT).
+import { WORT, quelle } from "./_quelle.js";
 
 // « Hier » : la phrase parle de la pièce, pas de l'entreprise ; ce que le bâtiment ne montre pas (demandes de paie, types inconnus) n'est pas nié.
 export const LEER = Object.freeze({
