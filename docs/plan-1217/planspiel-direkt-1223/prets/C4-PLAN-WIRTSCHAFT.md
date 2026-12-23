@@ -1,3 +1,30 @@
+PRÊT, attend l'accord du Chef · « Wenn? » ne garde plus son bilan toute la journée · c4/wirtschaft-frisch-1223 @ 808d9a8a658 (partie de c4/wirtschaft-fix1-1222) · clé `planspiel:wenn_geld_frisch_1223` AUS
+
+## « Wenn? » relit ses coûts (l'app d'aujourd'hui, ordre de COORD4 du 23.12.)
+Avec la clé : relu à l'ouverture de « Wenn? » ; puis, écran ouvert, quand une donnée utilisée change (ici ou sur un autre poste), après 2 s de calme et au plus toutes les 30 s ; jamais à cause d'un clic. Seule la partie touchée est relue. Aucun canal neuf. Onglet caché : au retour. Temps réel coupé : toutes les 5 minutes.
+Si un prix change pendant qu'on regarde, « empfohlen » se déplace mais la personne affichée reste : « Übernehmen » ne change pas de personne en silence.
+Clé AUS : la lecture d'hier, vérifié dans le vrai écran.
+Tests : 186 verts (UTC et Berlin) sur « Wenn? » et la Wirtschaft, dont l'écran dans Chromium ; suite du Planspiel 1550 verts. Un fichier rouge, `ecrans-172-1217.test.jsx` : il importe deux fois `ohneReiterEmoji`, déjà ainsi dans la base, pas touché.
+Limites : les tables Kraftstoff et les sommes calculées par le serveur ne sonnent pas, elles sont relues à l'ouverture suivante. Pas essayé dans l'app entière montée, seulement l'écran seul.
+**Pour la réunion** : sur reprise/c2-h96-direkt-1223, ce commit passe seul, sauf deux fichiers générés à refaire (`node scripts/zwilling-fichen-index.mjs`, `node scripts/messung-schalter-manifest.mjs`). Mais c4/wirtschaft-fix1-1222 n'y est pas, et il y a deux conflits : `Mehrkosten.jsx` et `domaenen/finanzen.js` (C2-PS-INNEN-W3).
+
+PRÊT · une pièce absente ne ferme plus la page · hôte : c4/direkt-start-1223 @ 30594120e5e (partie de ca65e56a12f, à prendre par C2-VITESSE) · page : bbd69afa47f sur ce bus
+
+## Une pièce manque (ordre de COORD4, 23.12. 01:55Z)
+**La page de 02:50, pièces retirées une par une.** Elle s'ouvrait et se parcourait sans kom, ged, betr, bew, einst (et sans dok, vorab, daten, gesten, woche). Sans `profil` elle plantait. Elle mentait à trois endroits : sans ged « 0 Antworten, 0 Absagen » ; sans einst « 1.095 Einstellungen » au lieu de 4.165 ; sans betr la règle du lit comme si elle était lue. Corrigé : « nicht gelesen » à chaque place.
+**L'hôte** (`stuecke.js`) : seuls D1, D2 et `kern` sont exigés. Une pièce jamais lue est nommée. Une pièce perdue garde sa dernière valeur avec l'heure de SA lecture (même compte, même profil). Retirée si le droit est refusé. `ged` et `bew` citent les personnes et les chantiers par leur rang : si ces listes ont changé, la vieille valeur est retirée, sinon la réponse d'une personne irait à une autre. L'hôte pose aussi `profil.ich` : personne ne le faisait, et sans lui la page ouvre toutes les vues.
+**Essai dans l'app montée** (réunion d'essai sans einstieg, innen-w3, rechte, stunde, uebernehmen, tempo, en conflit ; pannes provoquées ; chefin et master ; 1440 et 390) :
+1. les six pièces en panne à l'ouverture : page ouverte (14 à 17 s), « 6 Teile nicht gelesen », chacune nommée ;
+2. pannes finies : elles arrivent seules, 9 s après, sans rien toucher ;
+3. deux pièces perdues ensuite : « keine Antwort vom Server. Du siehst dort den Stand von 03:23:41 Uhr. » ;
+4. page fermée puis rouverte, panne toujours là : même valeur, même heure.
+0 erreur, aucun débordement. Le master ne peut pas passer à la vue Geschäftsführung, même sans `profil`. C'est cet essai qui a montré que `ungelesen.js` effaçait `ich` : corrigé.
+Tests : 29 tests de l'hôte verts, UTC et Berlin. Deux rouges dans `direkt/__tests__` viennent de la base ca65e56a12f (`rechte-pglite`, `rechte.test`), réglés sur c2/direkt-rechte-1223.
+**Pas essayé** : Einsatzleiter dans l'app (l'onglet n'est ouvert qu'à la direction) ; la Bezugsminute avec un `bew` à la nouvelle forme ; un refus de droit en cours de session à l'écran (testé seulement).
+**Fichiers d'autres fenêtres que j'ai touchés** : ungelesen.js, gelernt.js, teile/b11-einst.js, teile/c5-tour.js, teile/e1-direkt.js.
+**Pour C4-PROGNOSE** (vu avec mes données, plus anciennes que la page) : « Regel: undefined » (7, 30 et 90 jours) et « Für KW NaN war keine Vorhersage ».
+**Pour C2-VITESSE** : `antrieb.js` garde la dernière valeur d'un bloc même après un refus de droit ; réglé ici pour les six pièces, pas pour les autres blocs.
+
 PRÊT · Teil `kosten` (livre KOSTENWELT) · c4/direkt-wirtschaft-1223 @ 7661a792f2c · égalité 3/3 (km, vertrag, huellen, contre welt-bauen.py, monde inventé) · 0,3 s (premier passage 4,1 s dans Node, chargement des modules compris)
 PRÊT · page `seite/kosten.js` (sur ce bus) · avec les anciennes données : 35 feuilles sur 35 au même texte qu'avant ; avec les nouvelles : 0 erreur, 1440 et 390
 

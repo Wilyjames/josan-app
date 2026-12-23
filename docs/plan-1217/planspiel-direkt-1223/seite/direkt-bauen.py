@@ -26,7 +26,7 @@ tausch('holen(PAKET[i])', "(t=>t.trim()[0]==='{'?JSON.parse(t):holen(t.trim()))(
 # (2) Uhr, Tag, Woche aus der Lesung
 m = re.search(r"const UM='\d\d:\d\d'(?:,DATUM='[\d.]*',KWH=\d+)?;", prog)   # die Seite trägt Uhr, Tag und Woche selbst aus der Lesung ein
 if not m: sys.exit('ABBRUCH: Die Uhr (UM) ist nicht gefunden')
-tausch(m.group(0), "const UM=KERN.berlinTeile(ZUSATZ.kern.jetzt).uhr,TAGH=ZUSATZ.kern.heute,TAGD=TAGH.slice(8,10)+'.'+TAGH.slice(5,7)+'.'+TAGH.slice(0,4),DATUM=TAGD,KWH=(d=>{d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5+1)/7)})(new Date(TAGH+'T12:00:00Z'));", 'Uhr')
+tausch(m.group(0), "if(!ZUSATZ.kern){const j=Math.floor(Date.parse(BUEHNE.meta(window).gelesen)/6e4);ZUSATZ.kern={ohne:1,jetzt:j,heute:KERN.berlinTeile(j).tag}}/* Welt des Rechenkerns nicht gelesen: Die Uhr ist die der Lesung */const UM=KERN.berlinTeile(ZUSATZ.kern.jetzt).uhr,TAGH=ZUSATZ.kern.heute,TAGD=TAGH.slice(8,10)+'.'+TAGH.slice(5,7)+'.'+TAGH.slice(0,4),DATUM=TAGD,KWH=(d=>{d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5+1)/7)})(new Date(TAGH+'T12:00:00Z'));", 'Uhr')
 WEICH = [  # (Muster, Ersatz) ; die Seite trägt Uhr, Tag, Woche und Summen selbst ein, hier bleibt nur, was im Text „Kopie vom“ heißt
  (r"Kopie (?:der App )?vom ' \+ DATUM \+", "Stand ' + DATUM +"),
  (r"Date\.UTC\(2026, 11, 22,", "Date.UTC(+TAGH.slice(0, 4), +TAGH.slice(5, 7) - 1, +TAGH.slice(8, 10),"),

@@ -10,7 +10,7 @@
 const EINST_HALT = () => (typeof R !== 'undefined' ? R.basis({ art: 'halt' }) : null);   /* hier draußen ist R der Rechner; in EINST ist R die Liste der Einstellungen */
 const EINST = (() => {
   const Z = (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.einst) || null;
-  if (!Z) return { da: false, tafel: () => teil('<h2>Alle Einstellungen</h2><p>nicht gelesen</p>'), zahlen: () => null, bild: () => null, stufeGlobal: () => null };
+  if (!Z) return { da: false, tafel: () => teil('<h2>Alle Einstellungen</h2><p>' + (['gf', 'ad'].includes(S.profil) ? 'nicht gelesen' : 'Für dein Profil nicht sichtbar. Die Einstellungen deiner Häuser findest du in den Häusern.') + '</p>'), zahlen: () => null, bild: () => null, stufeGlobal: () => null };
   const R = Z.r, K = Z.kat, ZU = Z.zust, HKL = Z.hkl, n0 = v => Number(v || 0).toLocaleString('de-DE'), esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const idx = new Map(R.map((r, i) => [r[0], i])), rid = id => R[idx.get(id)];
   const st = { tab: 0, fil: 'alle', such: '', mehr: 40, offen: '', haus: '', ber: -1, kl: '', von: '', fam: -1, mitStd: true };   /* mitStd: Was in der App leer ist, füllt der Entwurf mit dem Standard */
@@ -136,7 +136,7 @@ const EINST = (() => {
   }
   const LUECKEN = () => { const l = [], G = typeof AN !== 'undefined' && AN.geld ? AN.geld : {}; const hl = EINST_HALT(), uk = (hl && hl.uk) || null;
     l.push(['Preis für eine Nacht in der Unterkunft', G.bett != null ? `In der Probe angenommen: ${komma(G.bett)} € je Nacht. In der App steht kein Preis.` : 'In der App steht kein Preis. Kosten mit Übernachtung bleiben deshalb „unvollständig“. In der Simulation „Geld“ kannst du einen Wert annehmen.', G.bett != null ? 'lila' : 'gelb']);
-    l.push(['Fahrzeit', 'Die App kennt Kilometer, aber keine Fahrzeit. Die Abfahrt rechnet der Zwilling mit einer angenommenen Geschwindigkeit, als Annahme gekennzeichnet.', 'gelb']);
+    l.push(['Fahrzeit', 'Eine Fahrzeit ist nie gemessen. Der Zwilling schätzt sie aus den gelesenen Kilometern (' + KOSTEN.tempoT() + ').', 'gelb']);
     l.push(['Entfernung zur Baustelle', 'Nur für einen Teil der Paare aus Person und Baustelle ist eine eigene Entfernung hinterlegt. Sonst gilt die Schätzung nach den Fahrten der Kollegen, als „geschätzt“ gekennzeichnet.', 'gelb']);
     l.push(['Unterkünfte', uk && uk.gelesen ? `${n0(uk.n)} Unterkünfte mit Belegung gelesen.${uk.n ? '' : ' Ob ein Bett frei ist, lässt sich deshalb nicht prüfen.'}` : hl ? 'nicht gelesen' : 'wird gerade gelesen …', uk && uk.n ? 'mint' : 'gelb']);
     l.push(['Arbeitskosten', 'Lohn ist geschlossen: Der Zwilling liest keinen einzelnen Lohn. Mehrkosten zeigt er deshalb „ohne Lohn“.', 'soft']);
