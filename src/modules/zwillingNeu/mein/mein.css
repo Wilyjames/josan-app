@@ -13,3 +13,9 @@
 /* Le bouton « Bisherige Ansicht » (la ville d'hier, einstieg/Direkt.jsx) passe sous l'écran : la première chose utile vient avant. Rien n'est retiré. */
 .ps1215-tor:has(>.zn[data-schirm=mein]){display:flex;flex-direction:column}
 .ps1215-tor:has(>.zn[data-schirm=mein])>[data-anker="planspiel-1215.fassung"]{order:9;margin:1rem 0 0!important}
+/* Un groupe d'ordres : sa ligne, la question avant le geste commun, puis les ordres un par un. */
+.zn-ordnung{display:flex;flex-direction:column;gap:.375rem;min-width:0}
+.zn-ordnung .zn-gruppe>b>small{display:block;font-size:.6875rem;font-weight:600;color:var(--zn-leise)}
+.zn-frage{display:flex;flex-direction:column;gap:.5rem;padding:.75rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche)}
+.zn-frage p{margin:0;font-size:.875rem;line-height:1.4}
+.zn-link{align-self:flex-start;min-height:2.75rem;padding:0;border:0;background:none;font:inherit;font-size:.875rem;font-weight:600;color:var(--zn-blau);cursor:pointer}

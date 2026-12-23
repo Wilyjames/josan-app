@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { auftraegeGruppieren, getanHeute, gruppeAusfuehren, LESE_GRENZE } from "../auftraege.js";
+import { auftraegeGruppieren, fuerAlle, getanAusServer, getanHeute, gruppenAusServer, LESE_GRENZE } from "../auftraege.js";
 const f = () => {}, G = { rueck: { text: "Aufgabe anlegen", ausfuehren: f, rueckgaengig: f }, fest: { text: "Unterlage anfordern", ausfuehren: f } }, von = (id) => G[id] || null;
 const A = (id, geste, status, mehr = {}) => ({ id, geste, status, ...mehr });
 
@@ -17,17 +17,25 @@ describe("Aufträge des Zwillings, nach Thema (Z1)", () => {
     const { gruppen } = auftraegeGruppieren([A("1", "rueck", "vorschlag"), A("2", "rueck", "wartet_ja"), A("3", "rueck", "einspruch_frist", { einspruch_bis: "2026-12-24T08:00:00Z" }), A("4", "rueck", "ausgefuehrt")], von);
     expect(gruppen.map((g) => g.status)).toEqual(["einspruch_frist", "wartet_ja", "vorschlag"]);
   });
-  it("geste commun : seulement après Ja et seulement si cela se défait", () => {
+  it("geste commun : exécuter seulement après Ja et si cela se défait ; une proposition se rejette, elle ne s'exécute jamais", () => {
     const s = Object.fromEntries(auftraegeGruppieren([A("1", "rueck", "wartet_ja"), A("2", "fest", "wartet_ja"), A("3", "rueck", "vorschlag"), A("4", "fremd", "wartet_ja")], von).gruppen.map((g) => [g.id, g.sammel]));
-    expect(s).toEqual({ "wartet_ja:rueck": true, "wartet_ja:fest": false, "vorschlag:rueck": false, "wartet_ja:fremd": false });
+    expect(s).toEqual({ "wartet_ja:rueck": "ja", "wartet_ja:fest": null, "vorschlag:rueck": "nein", "wartet_ja:fremd": null });
   });
   it("aujourd'hui = le jour de Berlin, pas celui d'UTC", () => {
     const l = [A("gestern", "rueck", "ausgefuehrt", { ausgefuehrt_am: "2026-12-22T22:30:00Z" }), A("nacht", "rueck", "ausgefuehrt", { ausgefuehrt_am: "2026-12-22T23:30:00Z" }), A("frueh", "fest", "ausgefuehrt", { ausgefuehrt_am: "2026-12-23T07:10:00Z" })];
     expect(getanHeute(l, "2026-12-23", von).map((x) => [x.id, x.um, x.rueck])).toEqual([["frueh", "08:10", false], ["nacht", "00:30", true]]);
   });
-  it("le geste commun s'arrête au premier échec et le dit", async () => {
-    const g = { sammel: true, auftraege: [A("1"), A("2"), A("3")] }, ja = vi.fn(async (a) => ({ lief: a.id !== "2" }));
-    expect(await gruppeAusfuehren(g, ja)).toEqual({ fertig: 1, offen: 2, gestoppt: true }); expect(ja).toHaveBeenCalledTimes(2);
-    const nie = vi.fn(); await gruppeAusfuehren({ ...g, sammel: false }, nie); expect(nie).not.toHaveBeenCalled();
+  it("le geste commun s'arrête au premier échec et le dit ; l'avancement est compté", async () => {
+    const f = vi.fn(async (x) => ({ lief: x !== 2 })), w = []; expect(await fuerAlle([1, 2, 3], f, { weiter: (n) => w.push(n) })).toEqual({ fertig: 1, offen: 2, gestoppt: true }); expect(f).toHaveBeenCalledTimes(2); expect(w).toEqual([1, 1]);
+    expect(await fuerAlle([1, 2, 3, 4, 5], async (x) => { if (x === 2) throw new Error("Netz"); return { lief: true }; }, { gleichzeitig: 4 })).toEqual({ fertig: 3, offen: 2, gestoppt: true });
+    expect(await fuerAlle([1, 3], f)).toEqual({ fertig: 2, offen: 0, gestoppt: false });
+  });
+  it("lecture de Z5 : le vrai nombre, à moi ou à d'autres ; jamais lu reste null", () => {
+    const teil = { offen: 331, gruppen: [{ geste: "rueck", status: "vorschlag", anzahl: 300, ids: ["1"], ablaeufe: [{ ablauf: "A", anzahl: 300, profile: ["fuhrpark"] }] }, { geste: "fest", status: "wartet_ja", anzahl: 31, ids: ["2"], ablaeufe: [{ ablauf: "B", anzahl: 31, profile: null }] }] };
+    const g = gruppenAusServer(teil, von, { profil: "fuhrpark" }); expect(g.mindestens).toBe(false); expect(g.gruppen.map((x) => [x.anzahl, x.meins, x.auftraege])).toEqual([[31, false, null], [300, true, null]]);
+    expect(gruppenAusServer(teil, von, { profil: "chefin", leitung: true }).gruppen.every((x) => x.meins)).toBe(true); expect(gruppenAusServer(null, von)).toBeNull();
+    const z = (id, profile, status = "ausgefuehrt") => A(id, "rueck", status, { ausgefuehrt_am: "2026-12-23T07:10:00Z", profile });
+    const r = getanAusServer({ anzahl: 60, rueckgaengig: 1, zeilen: [z("a", ["fuhrpark"]), z("b", null), z("c", ["fuhrpark"], "rueckgaengig")] }, "2026-12-23", von, { profil: "fuhrpark" });
+    expect([r.zeilen.map((x) => x.id), r.andere.map((x) => x.id), r.mehr]).toEqual([["a"], ["b"], 58]); expect(getanAusServer(null, "2026-12-23", von)).toBeNull();
   });
 });

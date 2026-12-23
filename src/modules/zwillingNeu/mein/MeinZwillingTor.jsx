@@ -13,65 +13,76 @@ import { wirkungLaden } from "../../../lib/vernetzung/lauf.js";
 import { gesteOeffnen } from "../../planspielFassung/direkt/gesten/anschluss.js";
 import { BUERO_PROFILE } from "../../zwillingRegler/stand.js";
 import { zwillingNeuAn } from "../kern/schalter.js";
-import { listeAusApp } from "../kern/teile.js";
+import { useListe } from "../kern/useListe.js";
+import { schirmLesen, spiegelnDanach, WEIL_TEXT } from "../server/schirm.js";
 import { zustandStand, zustandAbonnieren } from "../../zwillingZustand/zustand.js";
 import { zustandNeuLesen } from "../../zwillingZustand/laden.js";
 import { berlinJetzt, deTag } from "../kern/zeit.js";
-import { auftraegeGruppieren, getanHeute, LESE_GRENZE, OFFEN } from "./auftraege.js";
+import { auftraegeGruppieren, fuerAlle, getanAusServer, getanHeute, gruppenAusServer, LESE_GRENZE, OFFEN } from "./auftraege.js";
 import MeinZwillingNeu from "./MeinZwillingNeu.jsx";
 
-const sbHolen = () => import("../../../supabase.js").then((m) => m.supabase);
 const PORTEN = {
-  dran: async (o) => { const [{ dranLesen }, sb] = await Promise.all([import("./lesen.js"), sbHolen()]); return dranLesen({ ...o, sb }); },
-  stand: zustandStand, abonnieren: zustandAbonnieren, standLesen: () => zustandNeuLesen({ an: () => true }),
-  horchen: async (wecken) => {
-    const [{ horchen }, { TABELLEN }, { zwillingEchtzeit }] = await Promise.all([import("../../planspielFassung/host/horchen.js"), import("./lesen.js"), import("../../zwillingZustand/echtzeit.js")]);
-    return horchen({ tabellen: TABELLEN, wecken, speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }).stop;
-  },
+  useListe, stand: zustandStand, abonnieren: zustandAbonnieren, standLesen: () => zustandNeuLesen({ an: () => true }),
+  schirm: () => schirmLesen("mein"), spiegeln: () => spiegelnDanach(),
   auftraege: AUFTRAG_PORTEN, gestenLaden: wirkungLaden, oeffnen: (pfad) => gesteOeffnen({ pfad }, window), jetzt: () => Date.now(),
 };
 /** Une file plus vieille que cela dit son heure. */
 const ALT_MS = 6 * 60 * 1000;
 const GRUND = { nicht_offen: "Dieser Bildschirm ist für dein Profil nicht offen.", schon_da: "Du bist schon auf diesem Bildschirm." };
+const KOMMT = new Set(["Laufende Abläufe", "Aufgaben", "Berechnete Fälle der Woche"]);
+
+const OHNE = new Set(["PGRST202", "42883", "55000"]);
+/** Les ordres : la lecture unique de Z5 ; pas encore posée ou éteinte : les deux lectures d'aujourd'hui, à la même forme. */
+async function auftraegeHolen(porten, ohne) {
+  const [r] = await Promise.all([ohne.current ? { fehler: true } : porten.schirm(), porten.gestenLaden()]);
+  if (OHNE.has(r.code)) ohne.current = true;   // la fonction n'est pas là ou éteinte : cet écran ne la redemande pas
+  if (!r.fehler) return { server: true, auftraege: r.teile.auftraege || null, getan: r.teile.getan || null, ich: r.ich || {}, weil: Object.fromEntries(r.nichtGelesen.filter((x) => x.weil !== "fehler").map((x) => [x.teil, WEIL_TEXT[x.weil]])) };
+  const [offen, getan] = await Promise.all([porten.auftraege.lesen({ p_status: [...OFFEN] }), porten.auftraege.lesen({ p_status: ["ausgefuehrt"] })]);
+  return { server: false, auftraege: Array.isArray(offen) ? offen : null, getan: Array.isArray(getan) ? getan : null, weil: null };
+}
 
 export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
-  const stand = useSyncExternalStore(porten.abonnieren, porten.stand, porten.stand);   // la file que la coque relit toutes les 2 minutes
-  const [dran, setDran] = useState(undefined), [standFehlt, setStandFehlt] = useState(false), [auf, setAuf] = useState(undefined), [zeit, setZeit] = useState(() => porten.jetzt());
-  const [laeuft, setLaeuft] = useState(false), [meldung, setMeldung] = useState(null), lauf = useRef(Promise.resolve());
-  // une lecture à la fois ; tombée : null, et la liste nomme ce qui manque
+  const useL = porten.useListe, roh = useL(profil), stand = useSyncExternalStore(porten.abonnieren, porten.stand, porten.stand), gelesenAm = (stand && stand.gelesenAm) || null;
+  const [standFehlt, setStandFehlt] = useState(false), [auf, setAuf] = useState(undefined), [laeuft, setLaeuft] = useState(false), [meldung, setMeldung] = useState(null);
+  const lauf = useRef(Promise.resolve()), da = useRef(true), gespiegelt = useRef(false), ohne = useRef(false), vorher = useRef(gelesenAm);
+  // une lecture à la fois ; tombée : null, et l'écran le nomme. Après la première image seulement : le miroir de la file, sans l'attendre.
   const lesen = useCallback(() => (lauf.current = lauf.current.then(async () => {
-    try { setDran(await porten.dran({ profil, jetzt: porten.jetzt() })); } catch { setDran(null); }
-    setZeit(porten.jetzt());
-  })), [profil, porten]);
-  const auftraegeLesen = useCallback(async () => {
-    try {
-      await porten.gestenLaden();
-      const [offen, getan] = await Promise.all([porten.auftraege.lesen({ p_status: [...OFFEN] }), porten.auftraege.lesen({ p_status: ["ausgefuehrt"] })]);
-      setAuf({ offen: Array.isArray(offen) ? offen : null, getan: Array.isArray(getan) ? getan : null });
-    } catch { setAuf({ offen: null, getan: null }); }
-  }, [porten]);
+    let x; try { x = await auftraegeHolen(porten, ohne); } catch { x = { server: false, auftraege: null, getan: null, weil: null }; }
+    if (!da.current) return;
+    setAuf(x);
+    if (x.server && !gespiegelt.current) { gespiegelt.current = true; porten.spiegeln(); }
+  })), [porten]);
   useEffect(() => {
-    let da = true, halt = null;
-    Promise.resolve().then(() => { if (da) { lesen(); auftraegeLesen(); } if (!porten.stand()) return porten.standLesen(); return true; }).then((x) => { if (da && !x) setStandFehlt(true); }, () => { if (da) setStandFehlt(true); });
-    Promise.resolve(porten.horchen(() => { if (da) lesen(); })).then((f) => { if (da) halt = f; else if (f) f(); }, () => {});
-    return () => { da = false; if (halt) halt(); };
-  }, [lesen, auftraegeLesen, porten]);
-  // tant que la file n'est ni lue ni tombée : « wird gelesen », jamais « nichts offen ». Les Abläufe s'ajoutent quand ils sont lus ; d'ici là, ils ne sont pas dits « nicht gelesen ».
+    da.current = true;
+    Promise.resolve().then(() => { if (!da.current) return true; lesen(); return porten.stand() ? true : porten.standLesen(); }).then((x) => { if (da.current && !x) setStandFehlt(true); }, () => { if (da.current) setStandFehlt(true); });
+    return () => { da.current = false; };
+  }, [lesen, porten]);
+  // la coque relit la file au signal du serveur (canal « zwilling ») et toutes les 2 minutes : les ordres suivent, sans deuxième abonnement
+  useEffect(() => { const alt = vorher.current; vorher.current = gelesenAm; if (alt && gelesenAm && alt !== gelesenAm) lesen(); }, [gelesenAm, lesen]);
+  // tant que la file n'est ni lue ni tombée : « wird gelesen », jamais « nichts offen ». Ce qui se calcule encore n'est pas dit « nicht gelesen ».
   const liste = useMemo(() => {
-    if (!stand && !standFehlt) return null;
-    const l = listeAusApp(profil, { jetzt: zeit, stand, ...(porten.speicher !== undefined ? { speicher: porten.speicher } : {}), dazu: { ...(dran ? { DRAN: dran } : {}), ...(porten.FAELLE ? { FAELLE: porten.FAELLE } : {}) } });
-    return dran === undefined ? { ...l, nichtGelesen: l.nichtGelesen.filter((w) => w !== "Laufende Abläufe" && w !== "Aufgaben"), kommtNoch: true } : l;
-  }, [stand, standFehlt, dran, profil, zeit, porten]);
-  const alter = stand && stand.gelesenAm ? zeit - Date.parse(stand.gelesenAm) : 0;
-  const vorschlaege = useMemo(() => (auf ? auftraegeGruppieren(auf.offen, gesteVon) : undefined), [auf]);
-  const getan = useMemo(() => (auf ? getanHeute(auf.getan, berlinJetzt(zeit).tag, gesteVon) : undefined), [auf, zeit]);
+    if (!stand && !standFehlt && !roh.eintraege.length) return null;
+    return roh.stand && roh.stand.rechnet && roh.stand.gelesen == null ? { ...roh, kommtNoch: true, nichtGelesen: roh.nichtGelesen.filter((w) => !KOMMT.has(w)) } : roh;
+  }, [stand, standFehlt, roh]);
+  const jetzt = porten.jetzt(), heute = berlinJetzt(jetzt).tag, alt = gelesenAm && jetzt - Date.parse(gelesenAm) > ALT_MS ? berlinJetzt(Date.parse(gelesenAm)) : null, leitung = !!(auf && auf.ich && auf.ich.leitung);
+  const vorschlaege = useMemo(() => (!auf ? undefined : auf.server ? gruppenAusServer(auf.auftraege, gesteVon, { profil, leitung }) : auftraegeGruppieren(auf.auftraege, gesteVon)), [auf, profil, leitung]);
+  const getan = useMemo(() => {
+    if (!auf) return undefined; if (auf.server) return getanAusServer(auf.getan, heute, gesteVon, { profil, leitung });
+    const zeilen = getanHeute(auf.getan, heute, gesteVon); return zeilen && { zeilen, andere: null, mehr: 0, luecke: auf.getan.length >= LESE_GRENZE };
+  }, [auf, heute, profil, leitung]);
   const tun = async (f, gut) => {
     setLaeuft(true);
-    try { const r = await f(); setMeldung(r && r.lief ? { text: gut } : { fehler: true, text: (r && r.text) || "Nicht ausgeführt. Bitte noch einmal versuchen." }); await auftraegeLesen(); } finally { setLaeuft(false); }
+    try { const r = await f(); setMeldung(r && r.lief ? { text: r.text || gut } : { fehler: true, text: (r && r.text) || "Nicht ausgeführt. Bitte noch einmal versuchen." }); await lesen(); } finally { setLaeuft(false); }
   };
+  const einer = (art, a) => (art === "ja" ? jaSagen(a, {}, porten.auftraege) : neinSagen(a, "", porten.auftraege));
+  const gruppeLaden = async (g) => { try { const l = await porten.auftraege.lesen({ p_status: [g.status] }); return Array.isArray(l) ? l.filter((a) => a.geste === g.geste) : null; } catch { return null; } };
+  const alle = (g, l, weiter) => tun(async () => {
+    const r = await fuerAlle(l, (a) => einer(g.sammel === "ja" ? "ja" : "nein", a), { gleichzeitig: g.sammel === "ja" ? 1 : 4, weiter });
+    return r.gestoppt ? { lief: false, text: `${r.fertig} erledigt, dann angehalten. ${r.offen} noch offen.` } : { lief: true, text: `${r.fertig} ${g.sammel === "ja" ? "ausgeführt" : g.sammel === "nein" ? "verworfen" : "gestoppt"}.` };
+  });
   const oeffnen = (ziel) => { const g = porten.oeffnen(ziel && ziel.pfad); setMeldung(g ? { fehler: true, text: GRUND[g] || "Der Bildschirm ließ sich nicht öffnen." } : null); };
-  return <MeinZwillingNeu liste={liste} von={alter > ALT_MS ? `${deTag(berlinJetzt(Date.parse(stand.gelesenAm)).tag)}, ${berlinJetzt(Date.parse(stand.gelesenAm)).uhr}` : null} vorschlaege={vorschlaege} getan={getan} getanLuecke={!!(auf && auf.getan && auf.getan.length >= LESE_GRENZE)} laeuft={laeuft} meldung={meldung} onZiel={oeffnen}
-    onJa={(a) => tun(() => jaSagen(a, {}, porten.auftraege), "Ausgeführt.")} onNein={(a) => tun(() => neinSagen(a, "", porten.auftraege), a.status === "einspruch_frist" ? "Einspruch eingelegt." : "Verworfen.")}
+  return <MeinZwillingNeu liste={liste} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} vorschlaege={vorschlaege} getan={getan} weil={auf && auf.weil} jeProfil={!!(auf && auf.server)} leitung={leitung} laeuft={laeuft} meldung={meldung} onZiel={oeffnen}
+    onEiner={(art, a) => tun(() => einer(art, a), art === "ja" ? "Ausgeführt." : a.status === "einspruch_frist" ? "Einspruch eingelegt." : "Verworfen.")} onAlle={alle} gruppeLaden={gruppeLaden}
     onRueck={(a) => tun(() => rueckgaengigMachen(a, {}, porten.auftraege), "Rückgängig gemacht.")} weiteres={Alt ? () => <Alt {...props} /> : null} />;
 }
 

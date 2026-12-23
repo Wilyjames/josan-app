@@ -7,7 +7,8 @@ import { wasLiegtBei } from "../../kern/liste.js";
 import { BEISPIEL_JETZT, BEISPIEL_TEILE } from "../../kern/beispiel.js";
 const nichts = () => {};
 const LISTE = wasLiegtBei({ profil: "einsatzleiter", teile: BEISPIEL_TEILE, jetzt: BEISPIEL_JETZT });
-const bild = (p) => renderToStaticMarkup(<MeinZwillingNeu liste={LISTE} vorschlaege={{ gruppen: [], mindestens: false }} getan={[]} onZiel={nichts} onRueck={nichts} onJa={nichts} onNein={nichts} {...p} />);
+const GETAN = { zeilen: [], andere: null, mehr: 0 };
+const bild = (p) => renderToStaticMarkup(<MeinZwillingNeu liste={LISTE} vorschlaege={{ gruppen: [], mindestens: false }} getan={GETAN} onZiel={nichts} onRueck={nichts} onEiner={nichts} onAlle={nichts} gruppeLaden={nichts} {...p} />);
 const zahl = (h, re) => (h.match(re) || []).length;
 
 describe("Mein digitaler Zwilling, neu (Z1)", () => {
@@ -28,8 +29,16 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("sagt, dass die Aufträge die des ganzen Büros sind, und dass 200 nicht alle sind", () => {
     expect(bild()).toContain("im ganzen Büro"); expect(bild()).not.toContain("für dich getan");
-    expect(bild({ getanLuecke: true })).toContain("Heute nichts gefunden, soweit gelesen.");
-    expect(bild({ vorschlaege: { mindestens: true, gruppen: [{ id: "g", thema: "Thema", status: "vorschlag", anzahl: 200, bis: null, auftraege: [] }] } })).toContain("mindestens 200");
+    expect(bild({ getan: { ...GETAN, luecke: true } })).toContain("Heute nichts gefunden, soweit gelesen.");
+    expect(bild({ vorschlaege: { mindestens: true, gruppen: [{ id: "g", thema: "Thema", status: "vorschlag", sammel: "nein", meins: true, anzahl: 200, ids: [], bis: null, auftraege: [] }] } })).toMatch(/mindestens <\/small>200/);
+  });
+  it("mit der Lesung von Z5: für dich, die anderen eingeklappt, der Grund wird genannt", () => {
+    const h = bild({ jeProfil: true, getan: { zeilen: [], andere: [{ id: "x", um: "08:10", was: "Aufgabe" }], mehr: 3 }, vorschlaege: null, weil: { auftraege: "für dein Profil nicht sichtbar" } });
+    expect(h).toContain("für dich"); expect(h).not.toContain("im ganzen Büro"); expect(h).toContain("Für dich heute noch nichts."); expect(h).toContain("Für andere im Büro"); expect(h).toContain("3 weitere von heute"); expect(h).toContain("für dein Profil nicht sichtbar");
+  });
+  it("rechnet noch: kein « nichts liegt bei dir »; Vertretung und « Eilig bei anderen » werden gezeigt", () => {
+    const l = { ...LISTE, eintraege: [], vorn: [], nichtGelesen: [], kommtNoch: true, hinweis: "Heute vertritt dich Büro.", andere: LISTE.vorn.slice(0, 1) }, h = bild({ liste: l });
+    expect(h).toContain("Weitere Fälle werden noch gelesen"); expect(h).not.toContain("Gerade liegt nichts bei dir."); expect(h).toContain("Heute vertritt dich Büro."); expect(h).toContain("Eilig bei anderen");
   });
   it("Schlüssel AUS, in der Lage, ohne Büroprofil: genau der Schirm von gestern, nichts wird gelesen", () => {
     const Alt = (p) => <i>{JSON.stringify(p)}</i>, porten = new Proxy({}, { get: () => { throw new Error("gelesen"); } });
@@ -39,7 +48,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     expect(mal(true, "chefin", { eingebettet: true })).toBe(renderToStaticMarkup(<Alt eingebettet />));
   });
   it("Schlüssel AN: der alte Schirm wird erst auf Wunsch gebaut", () => {
-    const Alt = vi.fn(() => <i>alt</i>), W = mitZwillingNeu(Alt, { an: () => true, akteur: () => ({ drole: "chefin" }), porten: { jetzt: () => BEISPIEL_JETZT, stand: () => null, abonnieren: () => () => {} } });
+    const Alt = vi.fn(() => <i>alt</i>), W = mitZwillingNeu(Alt, { an: () => true, akteur: () => ({ drole: "chefin" }), porten: { jetzt: () => BEISPIEL_JETZT, useListe: () => LISTE, stand: () => null, abonnieren: () => () => {} } });
     const h = renderToStaticMarkup(<W />); expect(h).toContain("mein-zwilling-neu"); expect(h).toContain("Alle Funktionen und Abläufe"); expect(Alt).not.toHaveBeenCalled();
   });
   it("Stil: keine px außer 1px, keine Farbe im Klartext", () => {
