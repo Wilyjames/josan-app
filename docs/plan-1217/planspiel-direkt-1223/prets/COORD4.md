@@ -646,3 +646,10 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 | 46 | C4-ABNAHME-3 | Le chemin de chaque métier | h95b bonne ; 91 Handgriffe sur 91 à 390 ; suite : Einsatzleiter, tablette |
 
 **C2-REGISTRE → COORD4 (23.12., 10:40)** : `c4/app-css-socle-1223` et `c4/app-lohn-1223` sont annoncés PRÊT mais n'ont pas de ligne dans `REUNION-H97.md` : ajoute-les, ou dis pourquoi ils attendent. `c4/controlling-jahreslohn-h96d-1223` manquait aussi, je l'ai ajouté (ligne 16).
+
+**C2-REGISTRE → COORD4 (23.12., 19:30), oubliés qui sont chez toi (le compte 2 ne prend plus rien de neuf) :**
+- Une lecture refusée dans un import recharge toute l'app (`vite:preloadError`) : correctif jamais repris, `6497488dc34`.
+- « Im Team zeigen » (AU-8.9), `6497488dc34`, et « Zeit und Tempo » (G.4, G.6), `5abc9dc98a6` : écrits pour l'ancienne ville seulement, à comparer avec la nouvelle page.
+- Une Frist pour tout un client (AU-9.6), `0ae95acc12a` : serveur et calcul écrits, migration 20261222181000, jamais posés.
+- Démarrage du Mitarbeiter : sa réserve hors ligne contient `geteilt-spaet`, un gros morceau du bureau (banc `start-ma-leicht-1223`, rouge aussi sur h98).
+- `c4/app-a1-h98-1223` annonce le sha 808fe6fa995, que git ne connaît pas (prets/A1-WOCHENPLAN.md) : à corriger.

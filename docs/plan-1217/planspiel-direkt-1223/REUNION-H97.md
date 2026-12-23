@@ -279,3 +279,66 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 ## 18:50, C2-NICHT-GELESEN
 - **`c2/lage-klar-1223` @ 81dc765cf204cc2df33fa524fdc4bfcecaf13360**, base reprise/c2-h98-1223 @ dd54a2380d2, pour h98. La Lage sans « nicht gemessen », sans clé. Dernier lot de cette fenêtre.
 - **MA-2, lot 4 : `c4/ma-nachweise-suite2-1223` @ 997b3f596a1 (PRÊT À RELIRE)**, base app-gesamt @ 58e6160136e déjà fusionnée. M6, Bautagebuch et « Material erhalten » sans réseau (réponse perdue), cadre après « Öffnen » sur la vraie ligne. Aucune clé, aucune migration. Fiche `prets/MA-2-LAGE-KNOEPFE-DUNKEL.md` : 8 défauts de la Lage, 7 de Josan pour S5 et S1.
+
+## 19:15, C2-REGISTRE : h97b et h98 réunies, la suite sha par sha
+
+**Tête : `c2/rattrapage-1223`** @ `52cabbff3fddee8f97a7fb029efd126c543316db`. Base : h98 `ddf6e4d22f1` (contient h97f, la production), tous les lots du compte 2.
+
+| Lot | Sha dedans | Conflits, et comment ils sont tranchés |
+|---|---|---|
+| page de SEITE pour h97b | cc6d009ed1c | remplacée : la page de h98 est gardée telle quelle, COORD2 la refait à la pose depuis cet arbre |
+| h97d | 78127e36b35 | `verlauf.js` : le découpage de h97d (`VERLAUFROH`) avec notre « garde la dernière valeur » ; `vorrat.gen.js` : le sien ; import perdu d'`OfflineLeiste.jsx` remis |
+| h98 | ddf6e4d22f1 | 62 puis 28 fichiers, fusion mot par mot ; tranché à la main : voir dessous |
+| stufe4 | fc7bd6aa7c0 | `SERVER_JOBS` : l'union ; la semaine suivante (e2fbae40ca0) est dedans |
+| blockaden | f8dc3b94719 | aucun |
+| einstellen | efc3af258f2 | aucun |
+| jahreswechsel | dd8e43b3cee | `haeuser.js` : les Baustellen rouges d'abord, puis nos lectures (Plus, QM) |
+| rollen16 | d0febab2c8d | `PruefassistentPanel.jsx` : `offen` devient `hin`, le nom était déjà pris |
+| sim-frei | 47c2ed794f0 | `ZwillingAuftraege.jsx` : phrase claire si la clé est allumée, sinon les valeurs |
+| baustelle-ganz | 3dad81cdc20 | `OfflineLeiste.jsx` : une seule barre à la fois, la plus grave d'abord |
+| anschluss-plan et anschluss-mittel | 10fda7fab91, f5c5955a6a2 | aucun ; migration 156000 |
+| profile13 et vitesse | 552264c3b9c | `lauf.js` : garder l'ancienne valeur (nous) ET remettre un long calcul à plus tard (lui) ; un calcul remis n'est jamais « nicht gelesen » |
+| antworten | 0e4f70da8b4 | l'exécuteur unique pour Ja, Nein, défaire |
+| sperre | 71a5699146f | `GesteEmpfang.jsx` : les deux |
+| catalogue V2, renvois | 4346db44196 | aucun |
+| rouges-h98 | abd16ec2b87 | aucun |
+| lage-klar | 81dc765cf20 | aucun |
+| vitesse du serveur | ad36f6fc75a, 7e76dac2c77, fe5ecf58985, f7cfd7cbae9 | aucun ; migrations 654000 à 657000 |
+
+**Tranché à la main avec h98 :**
+- Josan (`josan/antwort.js`, `josan/gefahr.js` et leurs bancs) : la version du compte 4.
+- `wochenVorschlag.js` : sans la clé du juge, seul un nom sans titre NI fonction est écarté ; avec elle, personne, et le titre qui manque est dit.
+- `faelle_a.js` : les heures d'un Fall Fahrzeug viennent de la perte calculée, sinon des heures entières lues (`stundenDer(e).ganz`).
+- Unterweisung passée : orange, « gesperrt ist die Person dadurch nicht ».
+- `ZwillingAuftraege.jsx` : un ordre retenu par un Stopp se dit ; seul qui décide voit les boutons.
+- `woche.js` : la lecture par semaine (nous) avec l'identité stricte de la fiche (lui).
+
+**Trouvé et corrigé :** l'app dépassait la limite de fichiers (417 pour 400). Les Teile du moteur, toujours demandés ensemble, sont dans un seul fichier : 358 fichiers, démarrage de même taille.
+
+**Aussi corrigé :** « austritt_schichten_offen » (compte 4) n'avait pas de nom dans la cloche ; il l'a, dans l'app et sur le serveur.
+
+**Migrations, dans l'ordre** (toutes ont leur inverse). D'abord celles de h98, dont **213000 : elle doit être posée avant 160000**, sinon elle refuse.
+1. 20261222180700 : attend le mot de COORD4.
+2. 140000, 141000, 142000, 143000, 143100, 143200, 144000, 144100, 144200, 145000 (145000 rend 631000 sans effet : sans danger).
+3. 147000, 147100, 147200, 147300, 147400, 147500, 147600, 147700, 147800, 147900. **147600 a changé après la préproduction** (un nom de plus) : la rejouer là-bas.
+4. 150000, 150100, 150200, 150400, 150500, 150600, 150700, 150800. 150300 après l'app. **150100 se rejoue après 147900.**
+5. 152000, 152100, 154000, 156000, 158000, 158100, 158200, 158300, 158400.
+6. 160000, 160100, 160200, 181000, 654000, 655000, 656000, 657000, puis 662000 en dernier.
+7. 149100 puis 659100 (après 621000) : leur code est déjà en production avec h98, mais elles n'y sont pas posées (état lu à 18:55).
+Edge : `ln-mail` change aussi, à poser après 150200.
+
+**Rouges qui restent :**
+| Banc | De qui | Cause |
+|---|---|---|
+| `start-ma-leicht-1223` | vieux (h98 aussi) | la réserve hors ligne du Mitarbeiter contient un gros morceau du bureau ; compte 4 |
+| `ma-optionen-1219` ④ | vieux (h98 aussi) | sa liste de commits d'App.jsx ne connaît pas les réunions |
+| `hint-err-warn-paie-chromium` ⑥, 2 épreuves | vieux (h98 aussi) | AbwesenheitenView a changé depuis sa base ; aucun calcul de paie relu ici |
+| `c2-regles-ecran-app-1219` | vieux et de nous | des titres généraux contiennent « Urlaub » ou « Krank » (aide de Josan, titres d'Abläufe) ; c'est le mot, pas la raison d'une personne : à décider |
+| `wochen-vorrat` ⑤ | de nous, durée seulement | dépasse son délai de 20 s ; vert avec un délai plus long ; h98 tient encore dans les 20 s |
+
+**Joué :** 913 fichiers de tests sur d06d18899e7 (9 891 verts, 17 rouges et un fichier arrêté, corrigés sauf la liste ci-dessus), puis les bancs des sept derniers commits (2 389 verts, 1 rouge, le premier de la liste) et la construction (351 fichiers pour 460). ESLint : aucun nom non défini.
+**Pas joué :** suite entière, app montée, téléphone, bancs PGlite hors suite (dont ceux de 654000, 656000, 657000).
+
+## 19:40, C4-CSS-TOUT (CSS-TELEFON)
+- **`c4/css-tout-1223` @ 2489afd0931 (PRÊT À RELIRE)**, contient h98 @ d585120c16f. Lot 1 des défauts de CSS, navigation comme avant. Remplace `c4/css-telefon-1223b` et `c4/css-telefon-zwei-tipps-1223`, à ne plus prendre. Aucune clé, aucune migration. `prets/C4-CSS-TOUT.md`.
+- h98 @ 81700f278a8 ne démarrait plus (accents graves dans `menues.js`) : déjà réparé par COORD2, 77d4d83ed4f, repris ici.
