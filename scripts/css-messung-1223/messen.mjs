@@ -6,7 +6,7 @@
 import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { spawn } from "node:child_process";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : (process.argv[i + 1] ?? "").startsWith("--") || process.argv[i + 1] === undefined ? "ja" : process.argv[i + 1]; };
 const liste = (s) => String(s || "").split(",").map((x) => x.trim()).filter(Boolean);
-export const ARTEN = { seite_breit: "page plus large que l'écran", text_abgeschnitten: "texte coupé", text_ausserhalb: "texte hors de l'écran", uebereinander: "deux textes l'un sur l'autre", von_leiste_verdeckt: "barre fixe qui cache le contenu", schrift_klein: "texte < 12 au téléphone", ziel_klein: "bouton < 44 au téléphone", kontrast: "contraste < 4,5 (grand texte : 3)", kontrast_verlauf: "contraste faible à un bout d'un dégradé : regarder l'image", fenster_ohne_scroll: "fenêtre qu'on ne peut pas défiler", fenster_ohne_schliessen: "fenêtre sans fermeture atteignable", feld_unter_tastatur: "champ caché par le clavier", hundert_vh: "100vh au téléphone", wort_ragt_heraus: "mot qui dépasse sa boîte", tabelle_breit: "tableau plus large que sa place", springt: "la page saute au chargement (CLS > 0,1)", nicht_erreicht: "écran non atteint", fehler: "erreur de la page" };
+export const ARTEN = { seite_breit: "page plus large que l'écran", text_abgeschnitten: "texte coupé", text_ausserhalb: "texte hors de l'écran", uebereinander: "deux textes l'un sur l'autre", von_leiste_verdeckt: "barre fixe qui cache le contenu", schrift_klein: "texte < 12 au téléphone", ziel_klein: "bouton < 44 au téléphone", kontrast: "contraste < 4,5 (grand texte : 3)", kontrast_verlauf: "contraste faible à un bout d'un dégradé : regarder l'image", fenster_ohne_scroll: "fenêtre qu'on ne peut pas défiler", fenster_ohne_schliessen: "fenêtre sans fermeture atteignable", feld_unter_tastatur: "champ caché par le clavier", hundert_vh: "100vh au téléphone", wort_ragt_heraus: "mot qui dépasse sa boîte", tabelle_breit: "tableau plus large que sa place", knopf_zu_hoch: "bouton plus haut que son texte et deux lignes", knopftext_unsichtbar: "texte d'un bouton hors de vue", buchstabenweise: "mot écrit lettre par lettre (< 3 signes par ligne)", name_schmal: "colonne d'un nom sous 10 signes", josan_deckt_knopf: "le rond « J » couvre un bouton", springt: "la page saute au chargement (CLS > 0,1)", nicht_erreicht: "écran non atteint", fehler: "erreur de la page" };
 const AUS = path.resolve(arg("aus", "/tmp/css-messung")), BREITEN = liste(arg("breiten", "360,390,768,1024,1440,1906")).map(Number), THEMEN = liste(arg("thema", "hell,dunkel")), TEIL = arg("teil");
 const PROFILE = ["chefin", "master", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm", "mitarbeiter"];
 const KLASSEN = [["tel", (b) => b <= 414], ["pc", (b) => b > 414]].map(([n, f]) => [n, BREITEN.filter(f)]).filter(([, b]) => b.length);
@@ -35,7 +35,7 @@ if (!TEIL) {   // ── le chef d'orchestre : construit une fois, lance N parts
   console.log(md.slice(0, 26).join("\n")); console.log(`\n${zeilen.length} vues en ${Math.round((Date.now() - t0) / 1000)} s → ${AUS}/TABELLE.md, URSACHEN.md, ergebnis.jsonl, bilder/`); process.exit(codes.some(Boolean) ? 1 : 0);
 }
 
-const [NR, VON] = TEIL.split("/").map(Number); const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"); const { pruefen, verdeckt } = await import("./pruefen.js");
+const [NR, VON] = TEIL.split("/").map(Number); const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"); const { pruefen, verdeckt, rundKnopf } = await import("./pruefen.js");
 const { DISPO_ALLOW, DROLE_START } = await import("../../src/lib/roles.js");
 const wunsch = arg("profile", "einmal"), nurSeiten = liste(arg("seiten")); const alleProfile = wunsch === "alle", gewaehlt = alleProfile || wunsch === "einmal" ? PROFILE : liste(wunsch);
 // « einmal » : chaque écran une fois, chez le profil dont c'est le métier, sinon la Geschäftsführung ; et l'accueil de chaque profil.
@@ -69,6 +69,7 @@ for (const { k, br, p, seiten } of meine) {
           if (/ganz/.test(BILD)) await foto("ganz", { fullPage: true, clip: { x: 0, y: 0, width: breite, height: Math.min(r.mass.hoehe, 6000) } });
           if (t === THEMEN[0]) extra.push(...(await page.evaluate(verdeckt, "oben")));
           await ansEnde(); if (/ende/.test(BILD) && r.mass.bildschirme > 1.05) await foto("ende"); if (t === THEMEN[0]) extra.push(...(await page.evaluate(verdeckt, "ende")));
+          if (t === THEMEN[0]) extra.push(...(await page.evaluate(rundKnopf)));
           if (tel && t === THEMEN[0]) extra.push(...(await tastatur(page, breite)));
           strom.write(JSON.stringify({ profil: p, seite: name, breite, thema: t, bild, mass: r.mass, befunde: [...kopf, ...r.befunde, ...extra] }) + "\n"); kopf = [];
         }
