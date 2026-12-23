@@ -18,7 +18,7 @@ export const START_FENSTER_MS = 20_000;
 
 // Des lectures du démarrage dont le nom ne suit pas la règle « _lesen » : sans cette liste, la fenêtre les prend pour des
 // écritures et oublie tout. Chacune est STABLE en base ; le banc le vérifie (start-lesen-1223-pglite.test.js).
-export const START_LESER = Object.freeze(["audit_probe_lage", "n3_engpass_traeger", "n3_traeger_ohne_recht", "netz_schritt_ende_meine", "planbar_medizinisch",
+export const START_LESER = Object.freeze(["audit_probe_lage", "chat_faden_bilanz", "n3_engpass_traeger", "n3_traeger_ohne_recht", "netz_schritt_ende_meine", "planbar_medizinisch",
   "smart_relais_lage", "tagesbericht_vorrat_ruhe", "verlauf_nutzung", "verlauf_seite_brut", "zwilling_ablauf_kontrolle", "zwilling_glocke_ziele",
   "zwilling_meine_ablaeufe", "zwilling_messung_ln_stufen"]);
 // Ce que les moteurs écrivent au démarrage : seulement dans les tables du Zwilling. Le magasin, le plan et les documents déjà
