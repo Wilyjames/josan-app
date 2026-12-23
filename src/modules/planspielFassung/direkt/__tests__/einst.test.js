@@ -30,6 +30,10 @@ describe('direkt · alle Einstellungen', () => {
     expect((await lauf(sb({ error: { code: '42501' } }))).Z.nichtGelesen.some((x) => x.text.endsWith('für dein Profil nicht sichtbar'))).toBe(true)
   })
   it('das Steuerpult nicht gelesen: der Teil sagt es, Z_einst wird ausgelassen', async () => { const { r, Z } = await lauf(sb({ data: ZAHLEN }), (q) => ({ ...q, pult: null })); expect(Z).toBeUndefined(); expect(r.bericht.find((e) => e.name === 'einst_pult').grund).toMatch(/nicht gelesen/) })
+  it('ohne Recht auf das Steuerpult: der Block ist da und leer, sonst käme die ganze Stadt nie an; die Leitung bekommt einen Fehler, kein leeres Blatt', async () => {
+    const f = (profil) => einst.rechne({ ...kontextNeu({ sb: sb({ data: ZAHLEN }), profil }), werte: new Map(), profil })
+    expect(await f('fuhrpark')).toEqual({ Z_einst: null }); await expect(f('chefin')).rejects.toThrow('nicht gelesen')
+  })
   it('Haus einer Einstellung ; Datum und Uhrzeit in Berliner Zeit', () => {
     const abl = new Map([['D4.fuhrpark.x', { dom: 'res' }], ['q.unbekannt.y', { dom: 'geld' }]]); expect(['prof.lnb', 'bed.fahrt', 'g4', 'abl.D4.fuhrpark.x', 'abl.q.unbekannt.y', 'soll', 'kat.a', 'zz'].map((o) => hausVon([o], abl))).toEqual(['berichte', 'fahrgemeinschaft', 'baustelle', 'fuhrpark', 'finanzen', 'chefin', 'zwilling', ''])
     expect(datum('2026-12-31T23:30:00Z')).toBe('01.01.2027'); expect(datum(null)).toBe(0); expect(zeit('2026-07-01T10:00:00Z')).toBe('01.07.2026, 12:00'); expect(zeit(null)).toBe('')

@@ -15,7 +15,7 @@ import { logEreignis } from "../../../../../lib/verlauf.js";
 import { idFuerName } from "../../../../einsatzsteuerung/logic.js";
 
 const hilfe = { logEreignis, istGeschlossen: (mk) => abschlussRepository.istGeschlossen(mk), sende: (n) => notificationsRepository.sende(n) };
-export const schreiben = (h) => planSchreibenTuer({ ...hilfe, ...h });
+export const planSchreiben = (h) => planSchreibenTuer({ ...hilfe, ...h });
 export const zurueck = (h) => planZuruecknehmenTuer({ ...hilfe, ...h });
 export const bestaetigung = (fertig) => planBestaetigungTuer({ fertig, ausstehend: ausstehendeSchreibungen, text: schreibFehlerText });
 export const schonDa = (woche, o, name) => !!schonEingeplantAmTag(woche, o, name);

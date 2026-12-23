@@ -7,8 +7,7 @@ export const RESS_HAEUSER = Object.freeze(['fuhrpark', 'fahrgemeinschaft', 'unte
 export const teil = {
   name: 'ressourcen', braucht: ['Q', 'I', 'IQ'], liefert: ['RESS'], tabellen: RESSOURCEN_TABELLEN,
   async rechne(K) {
-    const lesen = await innenLeser(K)   // les sources d'un lieu : une fois par passage
-    const eins = async (k) => {
+    const lesen = await innenLeser(K), eins = async (k) => {
       const t = Date.now(), [domaene, ziel = null] = k.split('/')
       try {
         const r = await lesen({ domaene, ziel }), a = r && r.modell

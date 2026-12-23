@@ -78,6 +78,22 @@ describe('Bauer kom · Z_kom', () => {
     await leeren(); await rein('n3_prognose_ist', zeilen); const { z } = await bauen('chefin', jetzt)
     expect(z.nichtGelesen).toEqual({}); expect(z.n3.n).toBe(1205); expect(new Set(z.n3.reihen.flatMap((r) => r[4].map((x) => r[0] + r[2] + x[0]))).size).toBe(1205)
   })
+  it('② c ein leeres oder ungültiges Datum: nur diese Zeile ist „nicht gelesen“, der Rest von kom lebt', async () => {
+    const jetzt = Date.UTC(2026, 11, 22, 13, 3); await welt(jetzt, 5, 60); const gut = (await bauen('chefin', jetzt)).z
+    // aus der echten Datenbank: „infinity“ ist dort ein erlaubtes Datum
+    await q("update public.zwilling_fakten set erste_am = 'infinity' where id = 'netz:erfunden:1'"); await q("update public.zwilling_fakten set frist = 'infinity' where id = 'netz:erfunden:2'")
+    let { b, z } = await bauen('chefin', jetzt); expect(b.zustand).toBe('fertig'); expect(z.warn.n).toBe(gut.warn.n - 2); expect(z.warn.seit).toMatch(/^2026-12-/)
+    expect(z.nichtGelesen).toEqual({ warn: 'nicht gelesen: 2 Zeilen mit leerem oder ungültigem Datum' }); for (const k of ['kette', 'erst', 'korr', 'fest', 'lernen', 'n3', 'meld']) expect(z[k]).toEqual(gut[k])
+    // jede Art von Zeile, jede schlechte Form ; auch als Zeitpunkt gelieferte Tage (so lieferte eine Bank die Spalte `date`)
+    await welt(jetzt, 5, 60)
+    for (const schlecht of [null, '', 'infinity', '2026-02-31', '2026-12-28T00:00:00.000Z', 'morgen']) {
+      const C = client('chefin'), sb = { rpc: async (n) => { const a = await C.rpc(n), d = structuredClone(a.data); d.kette[0][0] = schlecht; d.korr[0][0] = schlecht; d.fest[0][0] = schlecht; d.fakten[0][5] = schlecht === '2026-12-28T00:00:00.000Z' ? null : schlecht; d.meldungen.alle.von = schlecht === '2026-12-28T00:00:00.000Z' ? null : schlecht; return { data: d, error: null } },
+        from: (t) => { const x = C.from(t), alt = x.range; x.range = async (...w) => { const a = await alt(...w); return a.data && a.data.length ? { ...a, data: a.data.map((y, i) => (i ? y : { ...y, montag: schlecht })) } : a }; return x } }
+      const K = kontextNeu({ sb, jetzt, profil: 'chefin' }), { bericht } = await laufen(K, [teil]), k = K.werte.get('Z_kom'); expect(bericht[0].grund, String(schlecht)).toBeUndefined()
+      const eine = 'nicht gelesen: 1 Zeile mit leerem oder ungültigem Datum'; expect(k.nichtGelesen).toEqual({ kette: eine, korr: eine, fest: eine, n3: eine, warn: eine, meld: 'nicht gelesen: Zeitraum der Mitteilungen' })
+      expect([k.kette.length, k.korr.length, k.fest.length, k.n3.n, k.warn.n]).toEqual([gut.kette.length - 1, gut.korr.length - 1, gut.fest.length - 1, gut.n3.n - 1, gut.warn.n - 1]); expect(k.meld).toEqual({ ...gut.meld, von: null }); expect(J(k)).not.toMatch(/1970|infinity|NaN/)
+    }
+  })
   it('③ Rechte: das Büro sieht die Kette, nur die Leitung die Zähler; keine Namen, Texte oder Lohnzeilen; nichts wird geschrieben', async () => {
     const jetzt = Date.UTC(2026, 11, 22, 13, 3); await welt(jetzt, 5, 60)
     const stand = async () => J(await Promise.all(TAB.map((t) => q(`select count(*)::int n, md5(string_agg(x::text, '|' order by x::text)) h from public.${t} x`)))), vorher = await stand()

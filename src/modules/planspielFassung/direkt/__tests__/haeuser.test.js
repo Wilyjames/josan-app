@@ -21,6 +21,10 @@ function welt(nBs = 3) {
 }
 
 describe('planspielFassung · direkt · haeuser', () => {
+  it('kein Recht auf eine Quelle eines offenen Hauses: ein Satz im Haus, nicht « nicht gelesen »', () => {
+    const w = welt(); w.BAU.verwaltung.m.nichtGelesen = ['Dokumente der Mitarbeiter', 'Schulungen']; w.BAU.verwaltung.m.hinweise = ['Hinweis.']
+    const { D1 } = haeuserForm({ ...w, verdeckt: (t) => /^Dokumente/.test(t) }); expect(D1.h.verwaltung.ng).toEqual(['Schulungen']); expect(D1.h.verwaltung.x).toEqual(['Dokumente der Mitarbeiter: für dein Profil nicht sichtbar.', 'Hinweis.'])
+  })
   it('hat die Form von muster/d1, und jede Verbindung zeigt auf etwas, das es gibt', () => {
     const { D1, KENN } = haeuserForm(welt())
     expect(Object.keys(D1)).toEqual(['bauStand', 'o', 'n', 'h', 'def', 'bs', 'ma', 'fz', 'achseBs', 'achseMa', 'bahn', 'bruecke']); expect(Object.keys(D1.h)).toEqual(Object.keys(HAUS_LISTE))
@@ -28,6 +32,10 @@ describe('planspielFassung · direkt · haeuser', () => {
     for (const d of D1.o) for (const l of d.l) expect(typeof l === 'number' ? D1.o[l] : D1[l.slice(0, 2)][+l.slice(3)]).toBeTruthy()
     expect(D1.bahn).toHaveLength(7); for (const r of D1.bahn) expect(r.flat()).toHaveLength(2); expect(Object.keys(D1.bruecke)).toHaveLength(8); expect(D1.bruecke.person_regel.x).toBe(1)
     expect(KENN['schicht:0-2']).toEqual(KENN['schicht:2026-03-02:0-2'])
+  })
+  it('eine stornierte Schicht steht an keinem Bahnhof', () => {
+    const w = welt(); w.BAU['profil/einsatzleiter'].m.objekte.push({ ...schicht(7, 'Bau 0', []), weg: [{ zustand: 'entfaellt' }] })
+    for (const r of haeuserForm(w).D1.bahn) expect(r.flat()).toHaveLength(2)
   })
   it('stellt, wer heute arbeitet, auf seine Baustelle, auch wer nur im Wochenplan steht; an einem anderen Tag niemanden', () => {
     const { D1 } = haeuserForm(welt()); expect(D1.ma.map((m) => [m.n, m.h, m.b])).toEqual([['Ada Muster', 1, 0], ['Ben Beispiel', 0, undefined], ['Cleo Fremd', 1, 1]])
@@ -50,14 +58,14 @@ describe('planspielFassung · direkt · haeuser', () => {
   it('läuft im Kontext, mit und ohne Sakra und frühere Wochen', async () => {
     const w = welt(), K = kontextNeu({ jetzt: Date.UTC(2026, 2, 4, 9) }); for (const n of ['BAU', 'EINZEL', 'STAMM']) K.werte.set(n, w[n]); const r = await teil.rechne(K); expect(r.D1.ng.map((x) => x[0])).toEqual(['sakra', 'unterkunft']); K.werte.set('SAKRA', w.SAKRA); K.werte.set('BSALT', w.BSALT); expect((await teil.rechne(K)).D1).toEqual(haeuserForm(w).D1)
   })
-  it('für ein Profil ohne Einsatzleitung: verweigert ist nicht „nicht gelesen“, die Bahnhöfe kommen aus dem Wochenplan, die Brücken sind zu', () => {
+  it('für ein Profil ohne Einsatzleitung: verweigert ist nicht „nicht gelesen“, Bahnhöfe und Brücken bleiben, eine Brücke ohne lesbare Quelle ist zu', () => {
     const W = welt(), S = W.BAU['profil/einsatzleiter'].m.objekte, voll = haeuserForm(welt()).D1
     for (const k of ['profil/einsatzleiter', 'profil/chefin', 'finanzen']) W.BAU[k] = { art: 'verweigert', m: null, alt: null }
-    W.BAU.wochenplan.m.objekte = S; W.BAU.qm = { fehler: 'timeout' }
+    W.LEIT = { schichten: S.map((o) => ({ ...o, bedingungen: o.bedingungen.map((b) => (b.id === 'system' ? { ...b, zu: true } : b)) })) }; W.BAU.qm = { fehler: 'timeout' }
     const { D1 } = haeuserForm(W), zahl = (b) => b.map((r) => r.map((x) => x.length))
     expect(zahl(D1.bahn)).toEqual(zahl(voll.bahn)); expect(Object.keys(D1.h).filter((h) => D1.h[h].zu).sort()).toEqual(['chefin', 'einsatzleitung', 'finanzen'])
     expect(D1.h.finanzen).toMatchObject({ a: 'Für dein Profil nicht sichtbar.', zu: 1, fehlt: 1, ng: [] }); expect(D1.h.qm.a).toBe('Nicht gelesen.'); expect(D1.h.qm.zu).toBe(undefined); expect((D1.ng || []).map((x) => x[0])).toEqual(['qm'])
-    for (const b of Object.values(D1.bruecke)) expect(b).toEqual({ r: [[], [], []], x: 0, zu: 1 })
+    expect(zahl([D1.bruecke.person_regel.r])).toEqual(zahl([voll.bruecke.person_regel.r])); expect(D1.bruecke.person_regel.x).toBe(voll.bruecke.person_regel.x); expect(D1.bruecke.system).toEqual({ r: [[], [], []], x: 0, zu: 1 })
   })
-  it('Einsatzleitung zu und Wochenplan nicht gelesen: ein Fehler, keine leeren Bahnhöfe', () => { const W = welt(); W.BAU['profil/einsatzleiter'] = { art: 'verweigert', m: null }; W.BAU.wochenplan = { fehler: 'timeout' }; expect(() => haeuserForm(W)).toThrow('Wochenplan: nicht gelesen') })
+  it('Einsatzleitung zu und Wochenplan nicht gelesen: ein Fehler, keine leeren Bahnhöfe', () => { const W = welt(); W.BAU['profil/einsatzleiter'] = { art: 'verweigert', m: null }; expect(() => haeuserForm(W)).toThrow('Wochenplan: nicht gelesen') })
 })

@@ -410,9 +410,9 @@ export async function lohnkostenLaden(monate = [], { rpc = null, an = lohnkosten
   const liste = (monate || []).filter((m) => /^\d{4}-(0[1-9]|1[0-2])$/.test(String(m || "")));
   if (!an || !liste.length) return basis;
   const rufe = rpc || (async (name, args) => (await import("../../supabase.js")).supabase.rpc(name, args));
-  const out = { ...basis };
-  for (const m of liste) {
-    const { data, error } = await rufe("lohnkosten_je_baustelle", { p_monat: m, p_demo: !!istGlobalDemo() });
+  const out = { ...basis }, antworten = await Promise.all(liste.map((m) => rufe("lohnkosten_je_baustelle", { p_monat: m, p_demo: !!istGlobalDemo() })));   // les mois ensemble (23.12.2026) : l'un derrière l'autre, six mois attendaient six fois le réseau
+  for (const [i, m] of liste.entries()) {
+    const { data, error } = antworten[i];
     if (error) throw new Error("lohnkosten_je_baustelle: " + (error.message || String(error)));
     const ag = serverZeilenAgregat(data);
     if (ag) out[m] = ag; else delete out[m];   // « ? » : pas d'agrégat déposé qui parlerait à la place du serveur
