@@ -21,11 +21,13 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import ProjektDokumentation from "../components/ProjektDokumentation.jsx";
 import { PROJEKT_DOKU_QK } from "../projektDokuRepository.js";
+import { lvJsonLesen } from "../lvDb.js";
 import LvDbPanel from "../components/LvDbPanel.jsx";
 import NachtragModellPanel from "../components/NachtragModellPanel.jsx";
 import MehrleistungenListe from "../components/MehrleistungenListe.jsx";
 import { MEHRLEISTUNG_QK } from "../nachtragTerrain.js";
 import { zoneDazu, zonenNorm } from "../projektDoku1214.js";
+import { preisLueckeText } from "../preisLuecke.js";
 import { mengeDe } from "../trackerDaten.js";
 
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); });
@@ -187,4 +189,16 @@ describe("PDF : sans prix, pas de « 0,00 € »", () => {
     const d = (ohnePreis) => nr(projektDokument({ projekt: { titel: "P" }, ist, budget: { gesamt: 100, verbraucht: 0, rest: 100, ohnePreis } }));
     expect(d(true)).not.toContain("0,00 €\"]"); expect(d(false)).toContain("0,00 €");
   });
+});
+
+it("LV-Import : une somme fausse se lit à l'allemande", () => {
+  const doc = { gNummer: "G016123456", projekt: "Übung", titel: [{ oz: "01.01", bez: "P", positionen: [{ oz: "01.01.0010", kurztext: "x", einheit: "h", menge: "1.250,5", ep: "12,34", gb: "999,99" }] }] };
+  expect(lvJsonLesen(doc).fehler.join().replace(/\u00a0/g, " ")).toContain("15.431,17 € ≠ GB 999,99 €");
+});
+
+it("une partie des heures sans prix se dit, à l'écran comme au PDF ; tout ou rien : pas cette phrase", () => {
+  expect(preisLueckeText({ ohnePreisStunden: 2655, ohnePreis: false })).toMatch(/^2\.655 Std\. ohne Preis/);
+  expect(preisLueckeText({ ohnePreisStunden: 0, ohnePreis: false })).toBe(null); expect(preisLueckeText({ ohnePreisStunden: 8, ohnePreis: true })).toBe(null); expect(preisLueckeText(null)).toBe(null);
+  const pdf = JSON.stringify(projektDokument({ projekt: { titel: "P" }, ist: { perioden: { kw: [] } }, budget: { gesamt: 1, verbraucht: 1, rest: 0, ohnePreisStunden: 4.5, ohnePreis: false } }));
+  expect(pdf).toContain("4,5 Std. ohne Preis");
 });
