@@ -60,7 +60,11 @@ async function meldeZuordnung({ key, nr, betrag, baustelle, akteur }) {
   const num = clean(nr);
   if (!num) return;
   const ort = clean(baustelle);
-  const text = `Rechnung ${num}${betrag == null ? "" : " · " + euro(betrag)}${ort ? " · " + ort : ""}`;
+  // 23.12.2026 : `betrag` est l'argent REÇU ; une facture ouverte de 870 € sonnait « 0,00 € ». Le netto du registre d'abord, et jamais un 0.
+  let netto = null;
+  try { const z = (((await sGet("state:rechnreg", null)) || {}).rows || []).find((r) => r && clean(r.nr) === num); if (z && z.netto != null && Number.isFinite(+z.netto)) netto = +z.netto; } catch { /* registre illisible : le montant reçu, s'il y en a un */ }
+  const summe = netto != null ? ` · ${euro(netto)} netto` : +betrag ? ` · ${euro(betrag)}` : "";
+  const text = `Rechnung ${num}${summe}${ort ? " · " + ort : ""}`;
   for (const drole of RECHNUNG_GLOCKE_EMPFAENGER) {
     try {
       await notificationsRepository.sende({
