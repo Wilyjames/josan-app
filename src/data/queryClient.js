@@ -22,6 +22,7 @@ export const queryClient = new QueryClient({
       // « Ich bin vor Ort » restait à cliquer, et la personne recommençait. « offlineFirst » : la lecture part une fois ;
       // la file et le miroir (lib/storage.js) répondent ; une lecture qui a besoin du serveur attend, sans erreur,
       // et repart au retour du réseau. En ligne, rien ne change. Banc : __tests__/ma-telefon-offline-lesen-1223.test.js
+      // Ce que le téléphone a rendu pendant la coupure est relu au retour : data/spiegelLesung.js (branché dans main.jsx).
       networkMode: "offlineFirst",
     },
     mutations: {
