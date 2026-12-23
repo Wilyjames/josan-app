@@ -1,0 +1,44 @@
+# P5-MAIL-LN · envoi des LN par e-mail et retours signés
+
+## PRÊT, lot 1 : `c4/app-mail-ln-1223` @ 2aa2a2ba731 (base `reprise/c2-h96-tete-1223` @ c8df5beecde)
+
+**Pourquoi 0 mail est parti.** « gelaufen » veut dire « le lundi a été regardé », pas « envoyé ». Le passage pose cette marque avant de savoir s'il y a un LN à envoyer. Sans LN « freigegeben », il n'envoie rien et ne le dit nulle part. Rejoué dans le banc : trois lundis, trois « gelaufen », 0 envoi.
+Les 12 passages collent avec 3 semaines × 4 projets. **C'est une déduction** (code et nombres de l'ordre) : je n'ai pas lu la production. La requête plus bas le confirme.
+À savoir : le mail ne prend que les LN **digitaux** (`state:dokumente`). Les LN de `state:ln` (photo, upload, WhatsApp) ne partent jamais par mail. La libération elle-même est chez P4.
+
+**Ce qui change**
+1. En tête de « LN-Versand » : ce qui est parti, le résultat du dernier passage, puis pour chaque projet ce qui manque et où le régler (bouton vers le bon onglet).
+2. **Rien ne part tout seul avant le oui d'une personne**, projet par projet. Elle ouvre la liste (LN et destinataires), puis confirme. Refusé si la liste a changé ou si un réglage manque. Le oui n'envoie rien sur-le-champ : départ au Termin suivant (environ 10 minutes si le projet est réglé sur « sofort »).
+3. « Jetzt versenden » reste possible à la main, sans ce oui.
+4. Une cloche dit que des LN attendent ce oui. La cloche « noch nicht freigegeben » ne dit plus « versendet » quand rien n'est parti.
+5. Retours : deux pièces du même nom dans un message ne se perdent plus ; une réponse sans PDF lisible sonne ; un refus de lecture par Microsoft se voit à l'écran.
+
+**Sans clé, exprès** : le oui est une protection. Derrière une clé éteinte, les mails pourraient partir sans lui.
+
+## À poser par COORD2, dans cet ordre
+1. Migration `20261223440000_ln_mail_ja_und_ergebnis_1223.sql` (inverse dans `supabase/rollback/`).
+2. Fonction Edge `ln-mail` : `npx supabase functions deploy ln-mail --project-ref <REF> --no-verify-jwt --use-api`
+3. L'app.
+
+Edge sans migration : rien ne part tout seul. App sans la nouvelle Edge : l'écran dit que les LN n'ont pas pu être lus et montre seulement les réglages.
+**Tant que l'Edge n'est pas posée, l'ancienne règle vaut** : un LN libéré, dans un projet bien réglé, partirait seul au prochain Termin (lundi 28.12. à 08:00 avec le réglage par défaut). À poser avant, ou avant que P4 ne débloque la libération.
+Retour en arrière : remettre l'ancienne Edge remet aussi l'envoi sans oui. Éteindre d'abord `ln:mail_ms_1203`.
+
+## Requête de contrôle (lecture seule, nombres seulement)
+```sql
+select freigegeben, projekt is not null as mit_projekt, nummer is not null as mit_nummer, count(*)
+  from public.ln_mail_lns(current_date - 70, current_date) group by 1, 2, 3;
+select periode_schluessel, art, count(*) from public.ln_mail_termin_lauf group by 1, 2 order by 1;
+select status, count(*) from public.ln_mail_versand group by 1;
+```
+Attendu si la cause est la bonne : aucune ligne `freigegeben = true`, et rien dans `ln_mail_versand`.
+
+## Tests
+- Joués, verts : tous les bancs de `lnVersand/__tests__` (PGlite compris), le nouveau banc de bout en bout (13, Edge livrée et faux Microsoft), l'écran dans Chromium à 390 et 1440, le banc d'écran voisin (31, avant la dernière retouche de mise en page), of3-einladung, circuit Offenbach PGlite (5 échecs déjà attendus par ce banc), gardes des migrations, eslint des fichiers du lot, build avec adresses factices.
+- Trois anciens bancs comparent l'écran à l'octet : ils mettent la nouvelle carte à part, leurs empreintes ne sont pas réécrites. Le décor commun part de projets déjà confirmés. Un test attendait la phrase fausse de la cloche : il attend la vraie.
+- **Pas joués** : la suite entière, `offenbach-circuit-1204-browser` (lancé, résultat non relevé), le vrai Microsoft, staging, la vérification de types Deno, une mesure de durée de « lage » sur de vraies données.
+
+Images : `compte4/captures/p5-mail-ln/`.
+
+## Compte du soir
+Trouvés 9, corrigés 7, restants 2 : voir `inventaire/P5-MAIL-LN.md`.
