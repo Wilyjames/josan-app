@@ -3,7 +3,7 @@
 import { s, zc } from './worte.js'
 import { ding, linkId } from './ding.js'
 import { HAUS_LISTE } from './hausListe.js'
-import { mitRecht } from './recht.js'
+import { mitRecht, trennen } from '../rechteHaus.js'
 import { baustellenSetzen, personenSetzen } from './plaetze.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 const NICHT = 'Nicht gelesen.', ZU = 'Für dein Profil nicht sichtbar.'
@@ -24,7 +24,7 @@ const eindeutig = (l) => [...new Set(l)]
  * @param {object} e  BAU, EINZEL, STAMM (Pflicht) ; SAKRA, BSALT (oder null = nicht gelesen) ; heute = JJJJ-MM-TT
  * @returns {{ D1: object, KENN: object, DINGE: object[][] }}  KENN: Kennung der App → [[Haus, Raum, Ding], …] ; DINGE[i]: die Objekte der App hinter dem Ding i, je Haus (für die Handgriffe: gesten/form.js)
  */
-export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, verdeckt = () => new Set(), heute }) {
+export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, heute, verdeckt = () => false }) {
   const modell = (h) => { const m = h === 'sakra' ? SAKRA && SAKRA.sakra : h === 'unterkunft' ? SAKRA && SAKRA.unterkunft : (BAU[PROFIL[h] || h] || {}).m; return m && m.achse ? m : null }
   // refus ≠ panne (C2-KONZEPT-RECHTE) : l'app n'ouvre pas ce bâtiment à ce profil. Il reste debout, fermé, et le dit ; il n'est jamais « nicht gelesen ».
   const zu = (h) => { const b = BAU[PROFIL[h] || h] || BAU[h]; return !modell(h) && !!b && b.art === 'verweigert' }
@@ -66,9 +66,9 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
     const a = HAUS_LISTE[h], m = modell(h), st = m ? L(m.achse.stufen) : []
     if (!m && zu(h)) { H[h] = { r: a.r.map(([n]) => ({ n, t: '', l: ZU, d: [], i: null })), q: '', a: ZU, kw: '', x: [], ng: [], fehlt: 1, zu: 1 }; def[h] = { ...a }; continue }
     if (!m) { ng.push([h, `${a.n}: nicht gelesen`]); H[h] = { r: a.r.map(([n]) => ({ n, t: '', l: NICHT, d: [], i: null })), q: '', a: NICHT, kw: '', x: [], ng: [`${a.n}: nicht gelesen`], fehlt: 1 }; def[h] = { ...a }; continue }
-    const nie = verdeckt(h), worte = L(m.nichtGelesen).map((x) => txt(x) || s(x && x.name)).filter(Boolean), zuWorte = worte.filter((w) => nie.has(w)), r = zimmer(m, h).map((x) => ({ ...x, l: mitRecht(x.l, nie) }))
-    const zuSatz = zuWorte.length ? `${zuWorte.join(', ')}: für dein Profil nicht sichtbar.` : '', mehr = [zuSatz, ohneRaum(m)].filter(Boolean)
-    H[h] = { r, q: s(m.frage), a: txt(m.antwort) || (r.every((x) => !x.d.length) ? zuSatz : ''), kw: s(m.kw), x: [...mehr, ...L(m.hinweise).map((x) => mitRecht(s(x), nie)).slice(0, 6)], ng: worte.filter((w) => !nie.has(w)) }
+    const nie = (t) => verdeckt(t, h), fehlt = trennen(L(m.nichtGelesen).map((x) => txt(x) || s(x && x.name)).filter(Boolean), nie)   // refus ≠ panne, aussi pour une seule pièce de la maison
+    const r = zimmer(m, h).map((x) => ({ ...x, l: mitRecht(x.l, nie) })), mehr = [fehlt.satz, ohneRaum(m)].filter(Boolean)
+    H[h] = { r, q: s(m.frage), a: txt(m.antwort) || (r.every((x) => !x.d.length) && fehlt.satz) || '', kw: s(m.kw), x: [...mehr, ...L(m.hinweise).map((x) => mitRecht(s(x), nie)).slice(0, 6)], ng: fehlt.ng }
     def[h] = { ...a, r: st.length === a.r.length ? a.r : st.map((q) => [s((q.raum && q.raum.name) || q.name), MOEBEL[(q.raum && q.raum.moebel) || q.moebel] || 'buero']) }
   }
 

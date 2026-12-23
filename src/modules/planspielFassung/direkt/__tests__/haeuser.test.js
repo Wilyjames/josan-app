@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { haeuserForm } from '../form/haeuser.js'
 import { baustellenSetzen, personenSetzen } from '../form/plaetze.js'
 import { HAUS_LISTE } from '../form/hausListe.js'
-import { verdeckteWorte } from '../keinRecht.js'
+import { verdecktLesen } from '../rechteHaus.js'
 import { ansichtenVon } from '../../../../lib/roles.js'
 import { teil } from '../bauer/haeuser.js'
 import { kontextNeu } from '../kontext.js'
@@ -23,6 +23,10 @@ function welt(nBs = 3) {
 }
 
 describe('planspielFassung · direkt · haeuser', () => {
+  it('kein Recht auf eine Quelle eines offenen Hauses: ein Satz im Haus, nicht « nicht gelesen »', () => {
+    const w = welt(); w.BAU.verwaltung.m.nichtGelesen = ['Dokumente der Mitarbeiter', 'Schulungen']; w.BAU.verwaltung.m.hinweise = ['Hinweis.']
+    const { D1 } = haeuserForm({ ...w, verdeckt: (t) => /^Dokumente/.test(t) }); expect(D1.h.verwaltung.ng).toEqual(['Schulungen']); expect(D1.h.verwaltung.x).toEqual(['Dokumente der Mitarbeiter: für dein Profil nicht sichtbar.', 'Hinweis.'])
+  })
   it('hat die Form von muster/d1, und jede Verbindung zeigt auf etwas, das es gibt', () => {
     const { D1, KENN } = haeuserForm(welt())
     expect(Object.keys(D1)).toEqual(['bauStand', 'o', 'n', 'h', 'def', 'bs', 'ma', 'fz', 'achseBs', 'achseMa', 'bahn', 'bruecke']); expect(Object.keys(D1.h)).toEqual(Object.keys(HAUS_LISTE))
@@ -72,13 +76,14 @@ describe('planspielFassung · direkt · haeuser', () => {
   })
   it('ohne Recht heißt „für dein Profil nicht sichtbar“, eine gefallene Lesung bleibt „nicht gelesen“', () => {
     const w = welt(); w.BAU.verwaltung.m = { ...w.BAU.verwaltung.m, antwort: null, nichtGelesen: ['Dokumente der Mitarbeiter', 'Eintritt und Austritt'], hinweise: ['Signale: nicht gelesen.'], achse: { stufen: stufen(HAUS_LISTE.verwaltung.r.length).map((q, i) => ({ ...q, leer: i ? 'Dokumente der Mitarbeiter, Eintritt und Austritt: nicht gelesen.' : 'Eintritt und Austritt: nicht gelesen.' })) } }
-    const V = haeuserForm({ ...w, verdeckt: (h) => new Set(h === 'verwaltung' ? ['Dokumente der Mitarbeiter'] : []) }).D1.h.verwaltung, zu = 'Dokumente der Mitarbeiter: für dein Profil nicht sichtbar.'
+    const V = haeuserForm({ ...w, verdeckt: (t, h) => h === 'verwaltung' && t === 'Dokumente der Mitarbeiter' }).D1.h.verwaltung, zu = 'Dokumente der Mitarbeiter: für dein Profil nicht sichtbar.'
     expect(V.ng).toEqual(['Eintritt und Austritt']); expect(V.x).toEqual([zu, 'Signale: nicht gelesen.']); expect(V.a).toBe(zu); expect(V.r[0].l).toBe('Eintritt und Austritt: nicht gelesen.'); expect(V.r[1].l).toBe('Eintritt und Austritt: nicht gelesen. ' + zu)
     expect(haeuserForm(w).D1.h.verwaltung.ng).toEqual(['Dokumente der Mitarbeiter', 'Eintritt und Austritt'])
   })
-  it('die verdeckten Wörter folgen den Rechten der App: die Leitung sieht alles, und ein Wort gilt nur in seinem Haus', () => {
-    const l = verdeckteWorte('chefin'), e = verdeckteWorte('einsatzleiter'); for (const h of Object.keys(HAUS_LISTE)) expect([...l(h)], h).toEqual([])
-    expect([...e('verwaltung')]).toEqual(expect.arrayContaining(['Dokumente der Mitarbeiter', 'Nachweise der Mitarbeiter'])); expect(e('verwaltung').has('Eintritt und Austritt')).toBe(ansichtenVon('einsatzleiter').every((v) => v !== 'stamm' && v !== 'dokumente'))
-    expect(e('zwilling').has('Verlauf des Motors')).toBe(true); expect(e('fuhrpark').size).toBe(0)
+  it('die verdeckten Wörter folgen den Rechten der App, und ein Wort gilt nur in einem Haus, das diese Quelle liest', async () => {
+    const l = await verdecktLesen('chefin'), e = await verdecktLesen('einsatzleiter'), D = 'Dokumente der Mitarbeiter'
+    for (const h of Object.keys(HAUS_LISTE)) expect(l(D, h), h).toBe(false)
+    expect([e(D, 'verwaltung'), e('Nachweise der Mitarbeiter', 'verwaltung'), e(D, 'fuhrpark'), e(D), e('Verlauf des Motors', 'zwilling'), e('Etwas Neues', 'verwaltung')]).toEqual([true, true, false, true, true, false])
+    expect(e('Eintritt und Austritt', 'verwaltung')).toBe(ansichtenVon('einsatzleiter').every((v) => v !== 'stamm' && v !== 'dokumente'))
   })
 })
