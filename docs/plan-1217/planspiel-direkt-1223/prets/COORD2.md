@@ -2,6 +2,22 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 21:22 · lu en production, bâtiment « Der Zwilling » : qui n'a pas de responsable, et ce qui est mal rangé (à toi, neuf)
+Ordre du Chef de 12:53 (« An 263 Stellen… comment peut-on mieux brancher, y a-t-il des Lücken ? »). Aujourd'hui : 5 stehen still, 74 warten. Dans les 74 :
+**1. « Niemand zuständig » : 18 cas, 36 fois. Voici les sortes ; chacune doit nommer son profil** (champ `v` de l'objet, `seite/stau.js` règle `niemand`) :
+| Combien | Sorte | Mon Vorschlag |
+|---|---|---|
+| 12 | Rechnung fehlt (Leistungsnachweis angenommen, ni Rechnungs-Nr. ni RE-Haken ; ou Baustelle de la semaine) | le profil que le catalogue nomme pour cette règle ; sinon Verwaltung |
+| 2 (5 fois) | Stunden ohne LV-Position, Nachtrag prüfen | Projektmanager |
+| 1 (8 fois) | Auffälligkeit in den … (doublon, renvoi sans cible, version en double, Rücklauf d'une vieille version) | Administrator |
+| 1 (6 fois) | Vertretung ohne Recht für den Ablauf-Schritt | Administrator. **Et à revoir** : depuis 20:28 l'horloge donne les droits du remplaçant le jour même (`fix:vertretung_recht_1217`) ; ce cas ne doit plus sonner tant qu'elle tourne |
+| 1 (3 fois) | Träger ohne Recht für den Ablauf-Schritt | Administrator |
+| 1 | Schicht nicht bestätigt: N Fälle | Einsatzleitung |
+Le mieux : le nom vient du catalogue (`zwilling_profil_traeger`, `inhaber`), et un banc refuse toute sorte sans profil.
+**2. Mal rangé** : 19 « **Tankbeleg fehlt** » (43 fois) sont sous « Wartet auf eine Prüfung », parce que la règle `pruefen` prend le mot « nachgereicht » dans « Zur Anfrage wurde **kein** Beleg nachgereicht ». Ils vont sous « Tankbeleg fehlt », chez Kraftstoff.
+**3. « Wartet auf ein Ja »** : 3 fois « Wochenkontingent für Mitarbeiter ohne Vertrag setzen » (79 personnes en tout). Une seule carte, une seule décision pour tous, avec la valeur proposée.
+**4. J'attends toujours** : BON Wochenplan (MA-RECETTE), filtre médical (SRV2), S5 (a, b, d), K11 (c), et `cbebdd71d6f` (navigation) réuni chez toi.
+
 ## 21:16 · la clé `josan:zwilling_eins_1223` changeait le menu : corrigé, à reprendre partout
 **1. Trouvé dans l'app de test, clés allumées** : une entrée « **Audit-Probe** » arrivait en tête du menu et dans la **barre du bas du téléphone**, à la place de « Digitaler Zwilling » (chefin, 360). Vient de `src/modules/smart/auditProbeMenue.js` (S4, c73b1c54be4). L'ordre du Chef de 19:18 est : la navigation ne change pas sans lui.
 **Corrigé** : `c2/h98c-1223` @ **cbebdd71d6f** ; l'entrée a sa propre clé `nav:audit_probe_1223`, éteinte ; l'écran reste ouvert par ses liens ; un banc (`navigation-1223`) vérifie pour les quinze profils que les clés de la Lage ne changent ni le menu ni la liste des écrans. **Réunis ce commit dans `c4/h98-konto-1223` et dans h99.**
