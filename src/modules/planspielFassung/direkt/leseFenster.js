@@ -20,7 +20,7 @@ export const FENSTER_MS = 15_000
 // Des lectures dont le nom ne suit pas la règle de la maison (« _lesen »). Chacune est STABLE en base, sauf les deux dernières : VOLATILE
 // pour un cache de transaction (set_config), aucune ligne écrite. Le banc le vérifie. Un nom inconnu compte comme une écriture.
 export const FENSTER_LESER = Object.freeze(["client_fehler_uebersicht", "dokumente_koepfe_stand_seit", "lohnkosten_je_baustelle", "netz_messung", "netz_signal_regler_waechter_tage",
-  "push_erreichbarkeit", "tagesbericht_konten_namen", "tagesbericht_stand", "tagesbericht_team", "tagesbericht_vertretungsplan", "v2_selbst_faelle", "v2_sichtbare_baustellen_1220", "verlauf_gezielt",
+  "push_erreichbarkeit", "tagesbericht_konten_namen", "tagesbericht_stand", "tagesbericht_team", "tagesbericht_vertretungsplan", "v2_erinnerungen_zurueckgezogen", "v2_selbst_faelle", "v2_sichtbare_baustellen_1220", "verlauf_gezielt",
   "zwilling_ersatz_offene", "zwilling_frist_wirkung", "zwilling_fristen_wirksam", "zwilling_hebel_rejeu", "zwilling_katalog_stand", "zwilling_kette_woche_spanne", "zwilling_regler_ziel",
   "zwilling_vorausblick_fakten", "kv_tabellen_lesen_versioniert", "netz_zwilling_verlauf"])
 const LESER = new Set(FENSTER_LESER), liest = (name) => istLeseRpc(name) || LESER.has(name)
@@ -57,7 +57,9 @@ export function leseFensterAuf(sb, { jetzt = Date.now } = {}) {
   if (!f) {
     const echt = rest.fetch, merk = new Map(), z = { netz: 0, geteilt: 0 }
     const vergessen = () => merk.clear()
+    let geschlossen = false
     const lesen = (u, o) => {
+      if (geschlossen) return echt(u, o)   // un autre (dispoteam/teamBuendel.js) s'est posé PAR-DESSUS pendant le passage : on ne peut plus se retirer, on se tait
       const k = leseSchluessel(u, o)
       if (k == null) {
         z.netz++; if (istLesend(u, o)) return echt(u, o)
@@ -80,12 +82,12 @@ export function leseFensterAuf(sb, { jetzt = Date.now } = {}) {
       if (!s) return antwort
       return new Promise((ja, nein) => { const ab = () => nein(s.reason || new DOMException("Aborted", "AbortError")); if (s.aborted) return ab(); s.addEventListener("abort", ab, { once: true }); antwort.then(ja, nein).finally(() => s.removeEventListener("abort", ab)) })
     }
-    f = { n: 0, echt, lesen, vergessen, z, merk, stumm: aufFrischEreignis(vergessen) }; offen.set(rest, f); rest.fetch = lesen
+    f = { n: 0, echt, lesen, vergessen, z, merk, schliessen: () => { geschlossen = true; merk.clear() }, stumm: aufFrischEreignis(vergessen) }; offen.set(rest, f); rest.fetch = lesen
   }
   f.n++; let auf = true
   return {
     vergessen: f.vergessen, stand: () => ({ ...f.z }),
-    zu() { if (!auf) return; auf = false; if (--f.n > 0) return; f.stumm(); f.merk.clear(); offen.delete(rest); if (rest.fetch === f.lesen) rest.fetch = f.echt },
+    zu() { if (!auf) return; auf = false; if (--f.n > 0) return; f.stumm(); f.schliessen(); offen.delete(rest); if (rest.fetch === f.lesen) rest.fetch = f.echt },
   }
 }
 

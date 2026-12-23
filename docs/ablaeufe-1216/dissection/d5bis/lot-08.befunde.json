@@ -225,7 +225,7 @@
      "schutz": null,
      "geste": "verhalten.ersatzVorschlagen",
      "titel_de": "Ersatzkandidaten (Client) und drei Servervorschläge nach Wochenlast zeigen",
-     "beleg": "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js:36",
+     "beleg": "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js:37",
      "schreibt": "nichts (RPC zwilling_ersatz_optionen nur lesend)",
      "profil": "einsatzleiter (Panel), Büro (Server 42501)",
      "rechtZeile": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:91",
@@ -1243,7 +1243,7 @@
    "marke": "Lohn — D-LOHN"
   },
   {
-   "beleg": "src/modules/zwillingRegler/stundenKetteLaden.js:103",
+   "beleg": "src/modules/zwillingRegler/stundenKetteLaden.js:104",
    "text_de": "Liest state:monatsabschluss (auf Status reduziert) für die Kette der Stunde",
    "marke": "Lohn — D-LOHN"
   },
@@ -1431,10 +1431,10 @@
   },
   {
    "id": "regler.sollSetzen",
-   "beleg": "src/modules/zwillingRegler/stundenKetteLaden.js:35",
+   "beleg": "src/modules/zwillingRegler/stundenKetteLaden.js:36",
    "schreibt": "RPC zwilling_soll_setzen + Journal zwilling_soll",
    "profil": "Geschäftsführung/Administrator (42501)",
-   "rechtZeile": "src/modules/zwillingRegler/stundenKetteLaden.js:14"
+   "rechtZeile": "src/modules/zwillingRegler/stundenKetteLaden.js:15"
   },
   {
    "id": "regler.traegerSetzen",
@@ -1448,7 +1448,7 @@
    "beleg": "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:67",
    "schreibt": "P.speichern + P.annehmen (Fristen der Ablaufschritte)",
    "profil": "Leitung (darf_regeln)",
-   "rechtZeile": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx:71"
+   "rechtZeile": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx:76"
   },
   {
    "id": "glocke.katalogUmleiten",

@@ -9,7 +9,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : process.argv[i + 1] }, WURZEL = fileURLToPath(new URL('../../', import.meta.url))
 const { bankStarten } = await import('../planspiel-abnahme-1222/bank.mjs')
-const bank = await bankStarten({ karte: arg('karte'), an: ['planspiel:fassung_direkt_1223', ...String(arg('an', '')).split(',').filter(Boolean)], dist: arg('dist') }), breite = Number(arg('breite', 1440))
+const bank = await bankStarten({ karte: arg('karte'), an: ['planspiel:fassung_1223', ...String(arg('an', '')).split(',').filter(Boolean)], dist: arg('dist') }), breite = Number(arg('breite', 1440))
 let rot = 0; const pruefe = (n, gut, mehr = '') => { if (!gut) rot++; console.log(`${gut ? 'ok  ' : 'ROT '} ${n} · ${mehr}`) }
 /** Les en-têtes de Cloudflare : chaque règle qui couvre le chemin, dans l'ordre ; « ! » retire. */
 const KOPF = (pfad) => { const h = {}; let da = false; for (const z of fs.readFileSync(path.join(WURZEL, 'public/_headers'), 'utf8').split('\n')) { if (!z.trim() || z.startsWith('#')) continue; if (!/^\s/.test(z)) { const m = z.trim(); da = m.endsWith('*') ? pfad.startsWith(m.slice(0, -1)) : pfad === m; continue } if (!da) continue; const t = z.trim(); if (t.startsWith('!')) { delete h[t.slice(1).trim().toLowerCase()]; continue } const i = t.indexOf(':'); h[t.slice(0, i).trim().toLowerCase()] = t.slice(i + 1).trim() } return h }
@@ -32,6 +32,7 @@ const stadt = async () => { for (const f of p.frames()) if (/\/stadt(\.html)?/.t
 const warte = async (f, ms) => { const bis = Date.now() + ms; for (;;) { try { const x = await f(); if (x) return x } catch { /* le cadre change */ } if (Date.now() > bis) return null; await p.waitForTimeout(100) } }
 const meta = async () => { const f = await stadt(); return f ? f.evaluate(() => window.parent.PSBUEHNE.meta(window)) : null }, lies = async () => { const f = await stadt(); return f ? f.evaluate(() => ['d1', 'd2', 'd3'].map((k) => window.parent.PSBUEHNE.block(window, k)).join('\n')) : null }
 const m = await warte(async () => { const x = await meta(); return x && x.quelle === 'direkt' ? x : null }, 180000), text = await (await warte(stadt, 5000)).evaluate(() => document.body.innerText)
+const zeiten = await p.evaluate(() => performance.getEntriesByType('measure').filter((e) => e.name.startsWith('psf:')).map((e) => [e.name.slice(4), Math.round(e.startTime), Math.round(e.duration)])); { const l = zeiten.slice().sort((a, b) => b[2] - a[2]).slice(0, 14); console.log('     längste Teile (ms):', l.map(([n, , d]) => `${n} ${d}`).join(' · '), '· Teile', zeiten.length) }
 pruefe('sagt « Direkt » mit der Uhrzeit', !!m && /Direkt/.test(text), `${(text.match(/[^\n]*Direkt[^\n]*(\n[^\n]*){0,2}/) || [''])[0].replace(/\n/g, ' ')} · nicht gelesen: ${m ? m.ng.map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(', ') || 'nichts' : '?'}`)
 await A.ruhig(20000); await p.waitForTimeout(2000); await bild(p, 'direkt')
 

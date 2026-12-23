@@ -527,7 +527,7 @@
    ]
   },
   "src/modules/dokumentation/repository.js": {
-   "lignes": 1646,
+   "lignes": 1650,
    "tranches": [
     [
      1,
@@ -541,22 +541,22 @@
     ],
     [
      561,
-     840,
-     "verlaufFuer (journal vif + archive, dédoublonné, ausArchiv), dateiNamenFuer, DOKU_REGELN_KEY, wochenLesen (planungRepository.listWeeks/readWeek l.604/616, lectures), chatsZaehlen (nombres seulement), LESER qualitaet/einsatzleitung (lit aussi bautagebuch eintraegeFuerDoku)/kraftstoff/material/fuhrpark ; stammdatenNorm et lohnMonateLesen (l.713-742 : appels vers la paie lohn/logic, lohnMonatRezept, fuhrparkAbzug, kraftstoff.lohnabzuege — non ouverts, lectures) ; LESER lohn/verwaltung/ln/unterkunft/fahrgemeinschaft/statistik (lohnkostenRepository.liste l.799 — paie-statistique, lecture)/projekte/koordination ; ohneEuro ; début BUECHER. Aucune écriture."
+     844,
+     "verlaufFuer (journal vif + archive, dédoublonné, ausArchiv), dateiNamenFuer, DOKU_REGELN_KEY, wochenLesen (planungRepository.listWeeks/readWeek l.604/616, lectures), chatsZaehlen (nombres seulement), LESER qualitaet/einsatzleitung (lit aussi bautagebuch eintraegeFuerDoku)/kraftstoff/material/fuhrpark ; stammdatenNorm et lohnMonateLesen (l.713-742 : appels vers la paie lohn/logic, lohnMonatRezept, fuhrparkAbzug, kraftstoff.lohnabzuege — non ouverts, lectures) ; LESER lohn/verwaltung/ln/unterkunft/fahrgemeinschaft/statistik (lohnkostenRepository.liste l.799 — paie-statistique, lecture)/projekte/koordination ; ohneEuro ; début BUECHER. Aucune écriture. · Relu 23.12 (diff depuis 4709fdffb8d) : LESER.statistik reçoit ohnePaie et lohnSumme : AN, ni taux, ni Konfig, ni Sonderfälle ne sont lus, seule la somme déposée par Baustelle entre, et une Baustelle avec Schichten sans somme est marquée lohnkostenFehlen ; sans l'option, la lecture d'hier. Aucune écriture nouvelle."
     ],
     [
-     841,
-     1110,
+     845,
+     1114,
      "BUECHER (bauen, domaines, varianten kunde/ohneBetraege, zusammengesetzt) ; standVon (endgültig si chaque mois est geschlossen au Monatsabschluss) ; fachdatenBuch ; BILD_MAX ; bilderBlockFuer ; regelnLesen ; regelnSpeichern (droit sonder.doku_schwellen l.962, sSeriell l.972 + sSet l.978 state:dokumentation_regeln, Verlauf dokumentation_regeln_geaendert) ; zusammenstellen (dokuFehler, lecture sans écriture, livres composés Unternehmensbuch/Mitarbeiter-Chronik avec Abteilungen tombées nommées, fassung ohneBetraege, variante kunde avec photos libérées du Bautagebuch)."
     ],
     [
-     1111,
-     1380,
+     1115,
+     1384,
      "Fin de zusammenstellen (lecture tombée pendant la fabrication → refus nommé) ; fuerEmpfaenger (Teamleiter = fassung sans montants) ; archivieren (numéro serveur, PDF redessiné numéroté, garde avant dépôt, saveFile doku-<uid> l.1186, écriture du carnet dans sSeriell l.1223 + sSet l.1225, Verlauf dokumentation_archiviert) ; archivListe ; monatArchivieren (appelé par le Monatsabschluss abschluss/repository.js:290 : livre de chaque Abteilung archivé endgültig + fassung sans montants, Verlauf dokumentation_monat_archiviert) ; erstellen (archive principale + variante kunde, Verlauf dokumentation_erstellt) ; début senden (dokuFehler, empfaengerVon, dokuGeldSperre)."
     ],
     [
-     1381,
-     1646,
+     1385,
+     1650,
      "senden : idempotence par clientRequestId (meldungenVomTyp l.1384, lecture), archivage vorläufig, saveFile de la pièce, cloche « Dokumentation … » typ dokumentation info à dispo:chefin|teamleiter|master avec la pièce, ziel datencenter (notificationsRepository.sende l.1440), Verlauf dokumentation_gesendet ; archivMitBelegen (ZIP PDF + Belege + inventaire, Verlauf dokumentation_mit_belegen) ; postfachArchiv (ZIP du Postfach, Verlauf postfach_heruntergeladen) ; nacheinander (même clé en série) ; mitWache torWache('dokumentation') avec lectures nurLesen ; wochenMerk. Aucun envoi planifié : seul le Monatsabschluss déclenche des pièces seules."
     ]
    ]
@@ -1191,6 +1191,16 @@
     ]
    ]
   },
+  "src/modules/ln/components/ZeitbefundZumLn.jsx": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Neu, lu 23.12 : Ligne « Vor dem Versand freigeben » du LN-Management (concept:v2_parcours_1222 ET concept:zeitbefund_ln_1214, AUS : null) : ouvre la semaine et la Präsenz du cas, puis le chemin de retour vers le même LN ; « Zeitbefund nicht gelesen » si la lecture manque. État local seulement, aucune écriture."
+    ]
+   ]
+  },
   "src/modules/ln/digitalOhneDokument.js": {
    "lignes": 56,
    "tranches": [
@@ -1438,6 +1448,16 @@
      1,
      109,
      "Garde de la cascade de suppression de Kasten (R3.3) : lnUmnummerierung liste les LN/Checklisten de state:dokumente qui seraient renumérotés, lnUmnummerierungText rédige l'abandon « Löschen abgebrochen … », duplikatZiel place une copie de Kasten en fin de semaine pour ne rien décaler, kastenDuplikatZiel lit state:dokumente. Lecture seule ; c'est un garde-fou (schutz), pas un geste."
+    ]
+   ]
+  },
+  "src/modules/ln/ketteLnSchirm1223.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Neu, lu 23.12 : fix:kette_ln_schirm_1223 (AUS) : wochenMitLnSchirm pose ou retire la croix LN de chaque jour d'après lnManagementListe, sur une COPIE des semaines ; une semaine illisible reste telle quelle. PUR, rien n'est écrit."
     ]
    ]
   },
@@ -2196,6 +2216,16 @@
     ]
    ]
   },
+  "src/modules/ln/zeitbefundZumLn1222.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Neu, lu 23.12 : PUR : zeitbefundFaelle complète les cas de lnZeitbefundOffenQuelle par la première Schicht en attente (semaine, LN, nombre) ; undefined et null restent « pas lu » et « refusé » ; fallStand : offen, frei ou nicht_gelesen. Le statut seul, aucune heure."
+    ]
+   ]
+  },
   "src/modules/ln/zurUnterschrift.js": {
    "lignes": 85,
    "tranches": [
@@ -2442,12 +2472,22 @@
    ]
   },
   "src/modules/projekte/components/EinsatzProjektChip.jsx": {
-   "lignes": 29,
+   "lignes": 39,
    "tranches": [
     [
      1,
-     29,
-     "Pastille Projekt·Los du Kasten du Wochenplan (clé projekte:nachtrag_tracker + droit de vue projekte) : navigation seule vers projekte/Nachträge (zuSchirm) ; sous projekte:nachtrag_terrain_1208 monte aussi MehrleistungMelden. Aucune écriture."
+     39,
+     "Pastille Projekt·Los du Kasten du Wochenplan (clé projekte:nachtrag_tracker + droit de vue projekte) : navigation seule vers projekte/Nachträge (zuSchirm) ; sous projekte:nachtrag_terrain_1208 monte aussi MehrleistungMelden. Aucune écriture. · Relu 23.12 (diff depuis 4709fdffb8d) : concept:v2_identitaet_1222 : AN, une Schicht copiée montre son origine (HerkunftKopie) et un projet ambigu ses candidats (ProjektUnklar) ; la pastille d'hier est devenue la fonction Pastille ; AUS : rien d'autre. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/HerkunftKopie.jsx": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Neu, lu 23.12 : concept:v2_identitaet_1222 : « Kopie von … » (date et Baustelle d'origine), ou « Original nicht gelesen », ou « nicht in den gelesenen Wochen ». Lecture seule."
     ]
    ]
   },
@@ -2601,6 +2641,16 @@
     ]
    ]
   },
+  "src/modules/projekte/components/NichtZugeordnet.jsx": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Neu, lu 23.12 : concept:v2_identitaet_1222 : nombre de Schichten et d'heures de la semaine sans projet certain, et combien sans Uhrzeit ; rien à zéro. Lecture seule."
+    ]
+   ]
+  },
   "src/modules/projekte/components/ProjektDokuModul.jsx": {
    "lignes": 37,
    "tranches": [
@@ -2627,12 +2677,12 @@
    ]
   },
   "src/modules/projekte/components/ProjektFacette.jsx": {
-   "lignes": 25,
+   "lignes": 28,
    "tranches": [
     [
      1,
-     25,
-     "Facette « Projekt/Los » du Wochenplan (clé projekte:nachtrag_tracker, vue projekte) : pose filters.projekt (état d'écran via setFilters), aucune écriture persistante."
+     28,
+     "Facette « Projekt/Los » du Wochenplan (clé projekte:nachtrag_tracker, vue projekte) : pose filters.projekt (état d'écran via setFilters), aucune écriture persistante. · Relu 23.12 (diff depuis 4709fdffb8d) : identitaetAn : sous le choix du projet, la ligne « nicht zugeordnet » (NichtZugeordnet) ; AUS, le choix seul. Lecture seule."
     ]
    ]
   },
@@ -2643,6 +2693,16 @@
      1,
      94,
      "Réglage LN d'un projet (clé ln:projekt_buero_1203) par la Leitung (sonder.vollzugriff, darf de l'appelant ; serveur trg_18d) : ln_modus (Standard / infrago_buero), unterschrift_vor_freigabe, et ProjektLnBuchstabe (lettre A–Z unique, proposée par buchstabeVorschlag, refus 23505 dit sous ln:audit_fix_1208). Écrit par setzen = sollSetzen de ProjekteBereich (projekteRepository.aendern). Le réglage de projet change le circuit LN (lot ln)."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/ProjektUnklar.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neu, lu 23.12 : concept:v2_identitaet_1222 : projet ambigu, les candidats (bouton vers la fiche du projet, zuSchirm), ce qui manque, qui tranche (Projektmanager). Navigation seulement, aucune écriture."
     ]
    ]
   },
@@ -2868,6 +2928,16 @@
      1,
      40,
      "Garde d'écriture concurrente : fokusMerken/feldGeaendert n'écrivent au blur que si la valeur a changé depuis le focus (évite d'écraser la saisie d'un collègue), nurGeaendert pour « Bearbeiten » d'un Nachtrag ; zahlWort accorde le mot. Technique, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/identitaet1222.js": {
+   "lignes": 76,
+   "tranches": [
+    [
+     1,
+     76,
+     "Neu, lu 23.12 : PUR : projektUnklar et projektFuer (deux projets réclament la Schicht : aucun, sauf si sa Projekt-Nr. désigne un seul Los ; AUS : le premier, comme hier), nichtZugeordnet (Schichten et heures ambiguës), herkunftVon (origine d'une copie par sidIndex : gefunden, nicht_gelesen, nicht_gefunden). Aucune écriture."
     ]
    ]
   },
@@ -3142,12 +3212,12 @@
    ]
   },
   "src/modules/projekte/lvWaechterSinn1214.js": {
-   "lignes": 57,
+   "lignes": 102,
    "tranches": [
     [
      1,
-     57,
-     "Sens « lv_waechter » du jumeau (concept:lv_waechter_1214, AUS = null) : relit les cloches lv-alarm calculées (lvAlarme ou lvAlarmeTracker), en fait un constat par Los/étape (id los:<hash>:<stufe>, katalog_id 639043d34e, frist +7 j, schwere orange si kritisch, inhaber projektmanager/chefin). Remonté par useSinnMelden dans LvWaechter.jsx:31. Pas d'écriture directe ici (l'écriture du constat est dans zwillingZustand/assistenten)."
+     102,
+     "Sens « lv_waechter » du jumeau (concept:lv_waechter_1214, AUS = null) : relit les cloches lv-alarm calculées (lvAlarme ou lvAlarmeTracker), en fait un constat par Los/étape (id los:<hash>:<stufe>, katalog_id 639043d34e, frist +7 j, schwere orange si kritisch, inhaber projektmanager/chefin). Remonté par useSinnMelden dans LvWaechter.jsx:31. Pas d'écriture directe ici (l'écriture du constat est dans zwillingZustand/assistenten). · Relu 23.12 (diff depuis 4709fdffb8d) : concept:v2_lv_ursache_reichweite_1222 : lvUrsacheKonstate réunit les alarmes d'une même cause (un Los, ou le total s'il sonne seul) en UN constat, avec le nombre d'alarmes et la portée ; schwere orange ou info, frist = Heute + FRIST_TAGE ; appelé par lvWaechterAusCockpit clé AN seulement. PUR, aucune écriture."
     ]
    ]
   },

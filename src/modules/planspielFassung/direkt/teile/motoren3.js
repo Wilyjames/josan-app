@@ -37,7 +37,7 @@ export const teil = {
     // ohne das Modell des Motors: die acht anderen bleiben, dieser hat kein Ergebnis (die Seite sagt dann „nicht gelesen“)
     if (!MOTM) return zusammen(kopfVon(K)('selbst', null))
     // les niveaux et le Verlauf du moteur ne vont qu'à la direction (motor/lesen.js) : le reste demeure, et cette partie dit pourquoi, sans « rien fait en 28 jours »
-    if (!liste(MOTM.autonomie.zeilen).length && !MOTM.autonomie.jeStufe) return zusammen(selbstOhneStufen(K, MOTM, rechtOderListe1219('sonder.vollzugriff', K.profil, LEITUNG) ? NICHT_GELESEN : NICHT_SICHTBAR))
+    if (!MOTM.autonomie || !liste(MOTM.autonomie.zeilen).length && !MOTM.autonomie.jeStufe) return zusammen(selbstOhneStufen(K, MOTM, rechtOderListe1219('sonder.vollzugriff', K.profil, LEITUNG) ? NICHT_GELESEN : NICHT_SICHTBAR))
     const la = MOTM.lauf, le = la.letzter, na = la.naechster, AU = MOTM.autonomie, z = liste(AU.zeilen)
     const stufen = Object.fromEntries(liste(AU.jeStufe).map((s) => [s.n, s])), jeOrt = {}, vor = {}
     for (const x of z) { const e = jeOrt[x.ort || 'ohne'] ||= { aktionen: 0, machtSelbst: 0, schlaegtVor: 0, meldet: 0 }; e.aktionen++; if (x.stufe >= 4) e.machtSelbst++; else if (x.stufe >= 2) e.schlaegtVor++; else e.meldet++ }
