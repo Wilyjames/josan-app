@@ -3597,3 +3597,6 @@ function serverGewonnenNeuLesen(key){
   console.info("[storage]",key,"— Server hat gewonnen: das Schirm liest den gespeicherten Stand neu");
   return true;
 }
+/** K11 23.12.2026 (fix:plan_funkloch_1223) : ce que `schreibungVormerken` avait déposé pendant que la page était cachée est arrivé
+ *  par l'écriture elle-même → le dépôt s'efface, SEULEMENT s'il porte encore cette valeur. Sinon « 1 wartet auf dein OK » resterait à tort. */
+export function vormerkungErledigt(rohKey,val){if(DEMO||!istTeamModus())return;try{ausstandErledigt(echteKey(rohKey),JSON.stringify(val));}catch(e){console.warn("[storage] Vormerkung",e);}}
