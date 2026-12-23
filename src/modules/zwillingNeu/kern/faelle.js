@@ -24,6 +24,8 @@ export const FRISCH_MS = 5 * 60000;
 const HOLEN_MS = 3000;
 /** Ce que cette session a déjà : compte + profil → { FAELLE, DRAN, gelesen }. En mémoire seulement, jamais sur l'appareil. */
 let MERK = { wer: null, wert: null };
+/** Ce que cette session a déjà pour ce compte et ce profil, sans attendre : à la réouverture, la première image est la bonne. */
+export const gemerkt = (wer) => (MERK.wer === wer && MERK.wert ? { ...MERK.wert.stand, frisch: false, rechnet: true } : null);
 export const vergessen = () => { MERK = { wer: null, wert: null }; for (const g of GETEILT.values()) g.aus(); };
 const LEER = Object.freeze({ FAELLE: null, DRAN: null, gelesen: null, frisch: false, rechnet: false });
 
