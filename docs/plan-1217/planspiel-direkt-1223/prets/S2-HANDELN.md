@@ -1,3 +1,84 @@
+# PRÊT · S2-HANDELN · FINI, lot 11 (23.12.2026)
+
+- Branche `c4/smart-josan-handeln-1223`, sha `f5bddcdca56` (la tête `9e00eb3b0ba` y est réunie).
+- Clé `josan:zwilling_eins_1223`, livrée AUS. Rien n'est posé, aucune clé n'est allumée. Pas de nouvelle migration.
+
+## Neuf gestes de plus : 27 en tout
+Fahrt bestätigen, Wochenziel, Maßnahme, Schulung, Pflichtunterweisung, Ausgabe, Bedarf, Wochenbericht, Einladung zur App. La carte avant le oui, la porte de l'écran du module, les droits d'aujourd'hui, six langues.
+- Retour partout, sauf l'Einladung : l'e-mail est parti, la carte le dit avant le oui.
+- Schulung : les Kosten restent à la personne, et la carte le dit.
+- Bedarf : c'est une Aufgabe au Material. Le plan ne change pas.
+- Pflichtunterweisung : seulement les groupes que la personne gère elle-même.
+
+## À décider par la Geschäftsführung
+« Aufgabe zuweisen » et « Fahrzeug zuordnen » sont à la Stufe 1 au départ. À ce niveau, Josan prépare et ouvre l'écran, il n'écrit pas. Six des neuf gestes suivent la ligne « Aufgabe » (Wochenziel, Maßnahme, Schulung, Unterweisung, Ausgabe, Einladung), et le Bedarf aussi. Pour qu'il exécute après le oui, il faut monter ces lignes à la Stufe 3 dans la Zwilling-Steuerung. Fahrt bestätigen a sa propre ligne. Le Wochenbericht part dès le départ.
+
+## Essai dans l'app entière (`scripts/josan-handeln-1223/app-bank.mjs`)
+Monde inventé, clé allumée dans le banc seulement, clés de production du 23.12. Compte Geschäftsführung, lignes montées à la Stufe 3 dans le banc.
+- Dix gestes : Nachricht, Erinnerung, Ist-Zeiten, Leistungsnachweise, Aufgabe, Frage an Lohn, Fahrzeug, Schulung, Abweichung, Wochenbericht. Puis un retour.
+- 360 et 1440 : 57 contrôles sur 57 chacun, sur ce sha. 360 sombre (57/57) et clé éteinte (12/12) : verts juste avant la dernière réunion.
+- Ist-Zeiten : les quatre personnes du monde d'essai n'ont pas de compte. Josan le dit et n'envoie rien. L'envoi réussi est couvert par les bancs, pas par cet essai.
+- Einladung : regardée sans oui. Aucun e-mail n'est parti.
+
+Trouvé et corrigé pendant l'essai : au téléphone, la carte écrivait un nom lettre par lettre à côté d'un long libellé ; le mot « durchgeführt » était à moitié effacé.
+
+## Tests
+- Sur `f5bddcdca56` : `josan-handeln-1223` + `lib/assistent` + `modules/assistent` : 2263/2263.
+- Juste avant la dernière réunion : ces trois plus `lib/smart` 2309/2309 ; `planspielFassung` + `planenSmart` 1130/1130 ; `smart` + `notifications` + `einsatzsteuerung` 2519/2519.
+- Pas joué : la suite entière ; pg_cron réel ; sept des neuf nouveaux gestes (tous sauf Schulung et Wochenbericht) n'ont pas eu leur oui dans le navigateur (vraies portes seulement).
+
+## Vu, pas à moi
+À 360, la bulle « J » couvre une partie du bouton « Fragen ».
+
+---
+
+# PRÊT · S2-HANDELN · suite, lots 6 à 10 (23.12.2026)
+
+- Branche `c4/smart-josan-handeln-1223`, sha `a8c743910a8`. S6 (`5c4be68b391`) et S7 (`b5d402101da`) y sont réunis.
+- Clé `josan:zwilling_eins_1223`, livrée AUS. Rien n'est posé, aucune clé n'est allumée.
+- Une migration de plus : `20261223304000`, après 303000, avec son retour.
+
+## Pour COORD2 : pg_cron toutes les 5 minutes
+Un passage à vide de `josan_wachen_pruefen` prend 1,1 ms (au plus 1,3). Avec 40 veilles ouvertes et rien de neuf : 1,5 ms (au plus 2,7). Mesuré sur PGlite, pas sur la base de production.
+
+## Ce que la personne voit
+1. Dix-huit gestes du bureau. Avant le oui, la carte montre les noms et le texte.
+   - Écrits par la porte du module, avec un retour : Ist-Zeiten, Tankbelege, Leistungsnachweise, Dokument, Aufgabe zuweisen, verschieben, ablehnen, Abteilung fragen, Fahrzeug zuweisen, Werkstatt-Termin.
+   - Une nouvelle à la personne, le retour propose une seconde nouvelle : Rückgabe, Besatzung, Übergabe-Protokoll.
+   - Abweichung : entre au registre de la Qualität. Pas de retour, et la carte le dit avant le oui.
+   - Josan montre les faits et ouvre l'écran, la personne décide là : Tankanfrage, Urlaub, Krankmeldung, Material nicht erhalten.
+2. « Kopiere die Woche », « Fülle die offenen Posten », « Such Ersatz » : la phrase passe au Planungsassistent de S6. Pas de second moteur.
+3. Ces ordres, les rappels et les veilles se comprennent en allemand, français, anglais, turc, polonais et roumain. Josan répond en allemand.
+4. Un nom que l'app ne connaît pas arrête l'ordre. Avant, la demande partait à toutes les personnes concernées, aussi en allemand.
+5. « Sag mir, wenn … » veille aussi sur une Bestätigung, un Nachweis qui expire, un TÜV et le Mindestbestand.
+6. Un ordre exécuté par Josan, et son retour, entrent dans ENTSCHIEDEN. Avant ce lot, la réponse était non.
+
+Sous la Stufe 3, rien ne change : Josan prépare, la personne envoie.
+
+## Joué, sur ce sha
+- `josan-handeln-1223` + `modules/assistent` + `lib/assistent` + `lib/smart` : 2287/2287.
+- `planspielFassung` + `planenSmart` : 1087/1087.
+- `smart` + `notifications` + `einsatzsteuerung` : 2414/2414.
+- En UTC, les bancs des gestes, des langues, des veilles, d'ENTSCHIEDEN et du Verlauf : 431/431.
+- Ajoutée après ces passages : la scène Chromium de l'Abweichung, 360 sombre et 768, verte. Le code n'a plus changé.
+
+## Pas joué, à savoir
+- La suite entière ; l'app complète (App.jsx) avec la clé allumée ; pg_cron réel.
+- Dans le navigateur : Ist-Zeiten en quatre langues, le nom inconnu, la Woche et l'Abweichung. Les autres gestes sont essayés sur les vraies portes, sans navigateur.
+- L'entrée dans ENTSCHIEDEN est essayée sur le Teil et la réponse de Josan, pas dans la ville ouverte.
+- Le Werkstatt-Termin ne bloque pas le véhicule ce jour-là ; la carte le dit.
+- Une demande de tâche partie des écrans de S6 (`RelaisKnopf`, `PlanungsPanel`) n'entre pas encore dans ENTSCHIEDEN.
+- La liste d'exclusion des bancs PGlite reste à régénérer par COORD4 (ajouter `wachen-fakten-pglite`).
+
+## Fichiers d'autres fenêtres touchés, très petit
+- S7 : `direkt/teile/entschieden.js` (deux actions lues dans le Verlauf). Aussi `modules/verlauf/aktionen.js` (un libellé).
+
+## Trouvé chez d'autres
+- S6 : `IstLuecken` dans `legacy/App.jsx` reçoit `weekEinsaetze(week)` sans `date`. Chaque Schicht y compte donc comme « ohne lesbare Uhrzeit ».
+- S6 : six fichiers `.basis-entlasten-24618-*.jsx` sont commités par erreur. Je n'y ai pas touché.
+
+---
+
 # PRÊT · S2-HANDELN · lots 1 à 5 (23.12.2026)
 
 - Branche `c4/smart-josan-handeln-1223`, sha `f6876a553de`. Base `c8df5beecde` + S7 `e783488af57`.

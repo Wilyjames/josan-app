@@ -32,17 +32,18 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   await bild('warnungen-und-folgen', '#tafelR .teil.fuell');
 
   /* ---------- B · eine gespielte Antwort ändert die Erfahrung und die nächste Empfehlung ---------- */
+  await T.p.waitForFunction(() => GED.wirkung().every((q) => !q.rechnet), null, { timeout: 240000 });   // erst wenn alle Fälle gerechnet sind, steht fest, wer wo empfohlen ist
   const K = await T.js(() => {
     const W = GED.wirkung(true).filter((q) => !q.rechnet && q.mit >= 0), nr = (id) => FALL.findIndex((f) => f.id === id);
     for (const x of W) { const a = x.liste[x.mit]; if (a.pers.length !== 1) continue; const p = a.pers[0], y = W.find((q) => q.fall !== x.fall && q.liste[q.mit].pers.length === 1 && q.liste[q.mit].pers[0] === p); if (!y) continue;
       return { x: x.fall, xi: nr(x.fall), xWeg: x.mit, xWege: x.liste.length, person: p, y: y.fall, yi: nr(y.fall), yWeg: y.mit, vor: GED.erfahrung(p), basisNeu: W.filter((q) => q.neu).length, draht: GED.verdrahtet() }; }
     return null;
   });
-  T.pruefe('B1 Es gibt zwei Fälle, in denen dieselbe Person im empfohlenen Weg steht ; am Anfang ist keine Empfehlung geändert', !!K && K.basisNeu === 0, K ? `Fall ${K.xi} und Fall ${K.yi}, Person mit Index ${K.person}` : '');
+  T.pruefe('B1 Es gibt zwei Fälle, in denen dieselbe Person im empfohlenen Vorschlag steht ; am Anfang ist keine Empfehlung geändert', !!K && K.basisNeu === 0, K ? `Fall ${K.xi} und Fall ${K.yi}, Person mit Index ${K.person}` : '');
   if (K) {
     const a0 = K.vor ? K.vor.abzug : 0, b0 = K.vor ? K.vor.ab : 0, n0 = K.vor ? K.vor.n : 0;
     const L1 = await T.js((k) => { const r = NEHMEN.los(k.x, k.xWeg, { wer: 'du' }), g = r.ok ? AN.genommen[r.index] : null; return { ok: r.ok, grund: r.grund || '', gi: r.index, per: g ? g.per.map((q) => q.p) : [], arten: PROT.l.map((e) => e.art) }; }, K);
-    T.pruefe('B2 Der empfohlene Weg wird übernommen: Wahl, Prüfung und Anfrage stehen im Protokoll', L1.ok && ['vorschlag', 'pruefung', 'anfrage'].every((a) => L1.arten.includes(a)) && L1.per.includes(K.person), L1.ok ? L1.arten.join(', ') : L1.grund);
+    T.pruefe('B2 Der empfohlene Vorschlag wird übernommen: Wahl, Prüfung und Anfrage stehen im Protokoll', L1.ok && ['vorschlag', 'pruefung', 'anfrage'].every((a) => L1.arten.includes(a)) && L1.per.includes(K.person), L1.ok ? L1.arten.join(', ') : L1.grund);
     const N = await T.js((k) => { const g = AN.genommen[k.gi], pi = g.per.findIndex((q) => q.p === k.person); NEHMEN.antwort(k.gi, pi, false); act('zu'); const ab = PROT.l.filter((e) => e.art === 'absage').pop(); return { e: GED.erfahrung(k.person), um: ab.um.slice(0, 5), wer: GED.personen(ab), anAb: !!AN.ab[k.person], gilt: GED.antworten().some((x) => x.nr === ab.nr), verfallen: g.verfallen }; }, { ...K, gi: L1.gi });
     T.pruefe('B3 Die gespielte Absage ändert GED.erfahrung sofort', N.e.abzug === a0 + 3 && N.e.ab === b0 + 1 && N.e.n === n0 + 1, `Abzug ${a0} → ${N.e.abzug}, Absagen ${b0} → ${N.e.ab}, Antworten ${n0} → ${N.e.n}`);
     T.pruefe('B4 Der Satz nennt die Probe und die Uhrzeit ; das Gedächtnis weiß aus dem geteilten Stand, wer abgesagt hat', N.e.satz.includes(`in dieser Probe um ${N.um} Uhr abgesagt`) && N.e.letzte === `in dieser Probe um ${N.um} Uhr` && N.wer.length === 1 && N.wer[0] === K.person && N.anAb && N.gilt && N.verfallen);
@@ -50,10 +51,10 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
     const Y = await T.js((k) => { const e = GED.empfehlung(k.y, true); return { neu: e.neu, vorher: e.vorher ? e.vorher.pers : [], jetzt: e.mit >= 0 ? e.liste[e.mit].pers : null, arten: e.gruende.map((g) => g.art), probe: e.gruende.some((g) => /in dieser Probe um \d\d:\d\d Uhr abgesagt/.test(g.text)), mit: e.mit }; }, K);
     T.pruefe('B5 Im anderen Fall ist die Empfehlung neu gerechnet: ohne diese Person, mit dem Grund aus der Probe', Y.neu && Y.vorher.includes(K.person) && !!Y.jetzt && !Y.jetzt.includes(K.person) && Y.arten[0] === 'absage' && Y.probe, `Fall ${K.yi}: vorher mit Person ${K.person}, jetzt mit ${Y.jetzt && Y.jetzt.length ? 'Person ' + Y.jetzt.join(' und ') : 'niemandem'}`);
     await T.tu('gedFall:' + K.y);
-    await T.p.waitForFunction(() => /Empfohlen · (Passt|Nimmt|Wirkung auf die Woche nicht gelesen)/.test(document.getElementById('tafelR').innerText), null, { timeout: 180000 });
+    await T.p.waitForFunction(() => { const q = document.getElementById('tafelR').innerText; return /Empfohlen · \S/.test(q) && !/wird noch gerechnet/.test(q); }, null, { timeout: 180000 });
     const SIM = await T.js((k) => { const t = document.getElementById('tafelR'), karten = [...t.querySelectorAll('button.wahl[data-do^="opt:"]')], i = karten.findIndex((b) => /Empfohlen · /.test(b.innerText)), e = GED.empfehlung(k.y, true), txt = t.innerText.replace(/\n/g, ' '), n = MA[k.person].n;
-      return { i, mit: e.mit, ohneP: i >= 0 && !karten[i].innerText.includes(n), faelltWeg: /des Ausgangsplans .* fällt weg/.test(txt) && txt.includes(n + ' springt nicht ein'), band: /Probe mit \d+ Annahme/.test(txt), vorl: e.vorlaeufig }; }, K);
-    T.pruefe('B6 Die Simulation zeigt dasselbe: derselbe empfohlene Weg, ohne diese Person ; der alte Weg „fällt weg“', SIM.i >= 0 && SIM.i === SIM.mit && SIM.ohneP && SIM.faelltWeg && SIM.band && !SIM.vorl, `empfohlen in der Simulation: Weg ${SIM.i}, im Gedächtnis: Weg ${SIM.mit}`);
+      return { i, mit: e.mit, ohneP: i >= 0 && !karten[i].innerText.includes(n), faelltWeg: /Vorschlag [A-F] von vorhin .* fällt weg/.test(txt) && txt.includes(n + ' springt nicht ein'), band: /Probe mit \d+ Annahme/.test(txt), vorl: e.vorlaeufig }; }, K);
+    T.pruefe('B6 Die Simulation zeigt dasselbe: derselbe empfohlene Vorschlag, ohne diese Person ; der alte Weg „fällt weg“', SIM.i >= 0 && SIM.i === SIM.mit && SIM.ohneP && SIM.faelltWeg && SIM.band && !SIM.vorl, `empfohlen in der Simulation: Weg ${SIM.i}, im Gedächtnis: Weg ${SIM.mit}`);
     await bild('simulation-neu-gerechnet-nach-absage', '#tafelR p.ro', 'center', 'fällt weg');
     await T.tu('mgelernt:0');
     await T.p.waitForFunction(() => GED.wirkung().every((q) => !q.rechnet && !q.vorlaeufig), null, { timeout: 240000 });
@@ -63,14 +64,14 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
     await bild('gelernt-erfahrung-aendert-empfehlung', '#tafelR .ged-w');
     await T.tu('ged:' + K.person);
     const tf = (await T.text('#fenster')).replace(/\n/g, ' ');
-    T.pruefe('B8 Der Grund ist nachzulesen: diese Probe und die früheren Fälle der Kopie', /In dieser Probe/.test(tf) && new RegExp(`${N.um}\\s*abgesagt`).test(tf) && /Frühere Fälle aus der (Kopie|App)/.test(tf) && /3\s*Hat in dieser Probe um/.test(tf) && /Punkte? Abzug/.test(tf) && /in keinem Weg mehr vor/.test(tf) && /davon 1 in dieser Probe/.test(tf));
+    T.pruefe('B8 Der Grund ist nachzulesen: diese Probe und die früheren Fälle der Kopie', /In dieser Probe/.test(tf) && new RegExp(`${N.um}\\s*abgesagt`).test(tf) && /Frühere Fälle aus der (Kopie|App)/.test(tf) && /3\s*Hat in dieser Probe um/.test(tf) && /Punkte? Abzug/.test(tf) && /in keinem Vorschlag mehr vor/.test(tf) && /davon 1 in dieser Probe/.test(tf));
     T.pruefe('B9 Der Wortlaut einer echten Absage wird nie gezeigt: Es steht da, was gelesen ist', /Nicht gelesen: der Grund einer Absage|Vom Grund einer Absage steht hier nur die Art, nie der Wortlaut/.test(tf));
     await T.p.waitForTimeout(200); const f1 = await T.bild('erfahrung-mit-grund'); T.pruefe('Bild „erfahrung-mit-grund“ ist geschrieben', !!f1);
     await T.tu('zu');
 
     /* ---------- C · eine Wahl und ihr Grund lassen sich wiederfinden ---------- */
-    const E1 = await T.js((k) => { const r = GED.entscheidungen().find((q) => q.fall === k.x); return r ? { wahl: /^Gewählt: Weg [A-F] · /.test(r.wahl ? r.wahl.titel : ''), grund: (r.grund || '').length, alt: r.alt.length, pruef: !!r.pruef, anfr: r.anfragen.length, antw: r.antworten.map((a) => a.art), pers: r.pers, weg: r.bei.weg, std: r.bei.std, verfallen: !!(r.g && r.g.verfallen), lehre: r.lehre.length } : null; }, K);
-    T.pruefe('C1 Die Wahl ist wiederzufinden: welcher Weg, warum, welche anderen Wege es gab', !!E1 && E1.wahl && E1.grund > 3 && E1.alt === K.xWege - 1 && E1.weg === K.xWeg && E1.pers.includes(K.person) && E1.std > 0, E1 ? `Weg ${E1.weg}, ${E1.alt} andere Wege, ${E1.std} Std. vorhergesagt` : '');
+    const E1 = await T.js((k) => { const r = GED.entscheidungen().find((q) => q.fall === k.x); return r ? { wahl: /^Gewählt: Vorschlag [A-F] · /.test(r.wahl ? r.wahl.titel : ''), grund: (r.grund || '').length, alt: r.alt.length, pruef: !!r.pruef, anfr: r.anfragen.length, antw: r.antworten.map((a) => a.art), pers: r.pers, weg: r.bei.weg, std: r.bei.std, verfallen: !!(r.g && r.g.verfallen), lehre: r.lehre.length } : null; }, K);
+    T.pruefe('C1 Die Wahl ist wiederzufinden: welcher Vorschlag, warum, welche anderen Vorschläge es gab', !!E1 && E1.wahl && E1.grund > 3 && E1.alt === K.xWege - 1 && E1.weg === K.xWeg && E1.pers.includes(K.person) && E1.std > 0, E1 ? `Weg ${E1.weg}, ${E1.alt} andere Vorschläge, ${E1.std} Std. vorhergesagt` : '');
     T.pruefe('C2 Dazu Prüfung, Anfrage, Antwort und Lehre: Der gescheiterte Versuch bleibt sichtbar', !!E1 && E1.pruef && E1.anfr >= 1 && E1.antw.join() === 'absage' && E1.verfallen && E1.lehre >= 1);
     const Z1 = await T.js((k) => {
       const e = GED.empfehlung(k.y, true), r = NEHMEN.los(k.y, e.mit, { wer: 'du' }); if (!r.ok) return { ok: false, grund: r.grund };
@@ -83,7 +84,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
     T.pruefe('C4 Abfahrt, Ankunft, Stunden, Nachweis und Rechnung sind gespielt: Die Vorhersage steht neben dem Ergebnis', Z1.ok && Z1.antw.every((a) => a === 'antwort') && Z1.stufen === 5 && Z1.lehre && Z1.std > 0 && Z1.sicher > 0, Z1.ok ? `${Z1.std} Std. vorhergesagt, ${Math.round(Z1.sicher / 6) / 10} Std. zugesagt, 30 Min. zu spät angekommen` : '');
     await T.p.waitForFunction((id) => !!R.fall(id), K.x, { timeout: 240000 });
     const X2 = await T.js((k) => {
-      const e = GED.empfehlung(k.x, true); if (e.mit < 0) return { ok: false, grund: 'kein Weg mehr: ' + e.sackgasse };
+      const e = GED.empfehlung(k.x, true); if (e.mit < 0) return { ok: false, grund: 'kein Vorschlag mehr: ' + e.sackgasse };
       const r = NEHMEN.los(k.x, e.mit, { wer: 'du' }); if (!r.ok) return { ok: false, grund: r.grund };
       const g = AN.genommen[r.index], p2 = g.per[0].p; NEHMEN.antwort(r.index, 0, false); act('zu');
       const recs = GED.entscheidungen().filter((q) => q.fall === k.x), w = GED.erfahrung(p2);
@@ -92,7 +93,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
     T.pruefe('C5 Ein zweiter Versuch für denselben Fall wird auch abgesagt: Die mehrfach abgelehnte Lösung ist sichtbar', X2.ok && X2.abF === 2 && X2.versuche.join() === '1,2' && X2.anders && X2.abzug >= 3, X2.ok ? `Fall ${K.xi}: 2 Versuche, 2 Absagen (Person ${K.person}, dann Person ${X2.p2})` : X2.grund);
     await T.tu('mgelernt:1');
     const te = await tafel();
-    T.pruefe('C6 Die Tafel „Entscheidungen“ zeigt Wahl, Grund, andere Wege, Prüfung, Anfrage, Antwort, Vorhersage, Ergebnis und Lehre', ['Gewählt', 'Grund', 'Andere Wege', 'Geprüft', 'Angefragt', 'Antwort', 'Vorhersage', 'Eingetroffen', 'Ergebnis', 'Lehre'].every((w) => te.includes(w)) && /hat zugesagt/.test(te) && /hat abgesagt/.test(te) && /So stand es im Vorschlag/.test(te) && /Vorhersage gegen Ergebnis: (Abweichung zur Probe|Keine Abweichung)/.test(te));
+    T.pruefe('C6 Die Tafel „Entscheidungen“ zeigt Wahl, Grund, andere Vorschläge, Prüfung, Anfrage, Antwort, Vorhersage, Ergebnis und Lehre', ['Gewählt', 'Grund', 'Andere Vorschläge', 'Geprüft', 'Angefragt', 'Antwort', 'Vorhersage', 'Eingetroffen', 'Ergebnis', 'Lehre'].every((w) => te.includes(w)) && /hat zugesagt/.test(te) && /hat abgesagt/.test(te) && /So stand es im Vorschlag/.test(te) && /Vorhersage gegen Ergebnis: (Abweichung zur Probe|Keine Abweichung)/.test(te));
     T.pruefe('C7 Auch die gescheiterten Versuche stehen da: verfallen, 2. Versuch', /verfallen/.test(te) && /2\. Versuch für diesen Fall in dieser Probe/.test(te) && /Alle Fälle sind sofort ohne .* neu gerechnet/.test(te));
     T.pruefe('C8 Echte Entscheidungen der Kopie bleiben, wie sie sind (auch die zurückgenommenen)', /Unterkunft: Bedarf bestätigt/.test(te) && /wieder zurückgenommen/.test(te) && /Keine gemeinsame Entscheidung ist gespeichert/.test(te));
     await bild('entscheidung-wahl-und-grund', '#tafelR .ged-ent');
@@ -157,7 +158,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   const getanVor = s.getan, ausgVor = await T.js(() => PROT.l.filter((e) => /^Autopilot hat ausgeführt/.test(e.titel || '')).length);
   await T.tu('apLauf'); s = await st(); t0 = await tafel();
   T.pruefe(`D10 Durchgang ${NV} (${UM_(NV)}): Daten ${ALT(NV)} Min. alt, er unterbricht sich selbst`, G(s.uhr, UM_(NV)) && G(s.alter, ALT(NV)) && s.frische === 'veraltet' && s.z === 2 && s.selbst === 'veraltet' && !s.hand, `${s.wort}: ${s.selbst}`);
-  T.pruefe('D11 Er erklärt warum, und wer wieder freigeben darf', /Unterbrochen: Daten veraltet/.test(t0) && new RegExp(`Die Daten waren ${RX(NV)} Min\\. alt\\. Erlaubt sind weniger als 60 Min\\.`).test(t0) && (direktDa ? /Unterbrochen vom Autopiloten selbst um \d\d:\d\d Uhr/.test(t0) && /Wieder freigeben darf nur, wer den Zwilling einstellen darf, sobald neuere Daten da sind/.test(t0) && /bis neuere Daten da sind und eine berechtigte Person ihn wieder freigibt/.test(t0) : t0.includes(`Unterbrochen vom Autopiloten selbst um ${UM_(NV)} Uhr`) && /Wieder freigeben darf das Büro, sobald eine neuere Kopie da ist/.test(t0) && /bis eine neuere Kopie da ist und eine berechtigte Person ihn wieder freigibt/.test(t0)));
+  T.pruefe('D11 Er erklärt warum, und wer wieder freigeben darf', /Unterbrochen: Daten veraltet/.test(t0) && new RegExp(`Die Daten waren ${RX(NV)} Min\\. alt\\. Erlaubt sind weniger als 60 Min\\.`).test(t0) && (direktDa ? /Unterbrochen vom Autopiloten selbst um \d\d:\d\d Uhr/.test(t0) && /Wieder freigeben darf nur, wer den Zwilling einstellen darf, sobald neuere Daten da sind/.test(t0) && /bis neuere Daten da sind und eine berechtigte Person ihn wieder freigibt/.test(t0) : t0.includes(`Unterbrochen vom Autopiloten selbst um ${UM_(NV)} Uhr`) && /Wieder freigeben darf das Büro, sobald eine neuere Kopie da ist/.test(t0) && /bis eine neuere Kopie da ist und eine berechtigte Person ihn wieder freigibt/.test(t0)), direktDa ? [['Zustand', /Unterbrochen: Daten veraltet/], ['Alter', new RegExp(`Die Daten waren ${RX(NV)} Min\\. alt\\. Erlaubt sind weniger als 60 Min\\.`)], ['von wem', /Unterbrochen vom Autopiloten selbst um \d\d:\d\d Uhr/], ['wer darf', /Wieder freigeben darf nur, wer den Zwilling einstellen darf, sobald neuere Daten da sind/], ['bis wann', /bis neuere Daten da sind und eine berechtigte Person ihn wieder freigibt/]].filter((q) => !q[1].test(t0)).map((q) => 'es fehlt: ' + q[0]).join(', ') : '');
   T.pruefe('D12 Die bereite Aktion wurde nicht ausgeführt', s.aktionen[wartet[0]].s === 'bereit' && s.getan === getanVor);
   await bild('autopilot-unterbrochen-daten-veraltet');
   await T.tu('apLauf'); s = await st();
@@ -218,7 +219,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   await T.p.waitForFunction((ids) => ids.every((id) => !GERECHNET(id) || !!R.fall(id)), nim.map((k) => s.aktionen[k].fall), { timeout: 240000 });
   s = await st(); await T.tu('apT:1');
   const KT = await T.js((ks) => ks.map((k) => { const e = document.querySelector(`#tafelR .ap-a[data-k="${k}"]`); return e ? e.innerText.replace(/\n/g, ' ') : ''; }), nim);
-  T.pruefe('D29a Ist der Schritt das Übernehmen eines Weges, steht der Weg schon vorher da ; gibt es gerade keinen, steht auch das da', nim.length >= 1 && nim.every((k, i) => (s.aktionen[k].weg >= 0 ? /Danach übernimmt er in der Probe: Weg [A-H] · /.test(KT[i]) : /Im Moment gibt es dafür keinen gerechneten Weg/.test(KT[i]) && /entscheidet ein Mensch/.test(KT[i]))), `${nim.length} Aktionen, davon ${nim.filter((k) => s.aktionen[k].weg < 0).length} ohne Weg`);
+  T.pruefe('D29a Ist der Schritt das Übernehmen eines Weges, steht der Weg schon vorher da ; gibt es gerade keinen, steht auch das da', nim.length >= 1 && nim.every((k, i) => (s.aktionen[k].weg >= 0 ? /Danach übernimmt er in der Probe: Vorschlag [A-H] · /.test(KT[i]) : /Im Moment gibt es dafür keinen gerechneten Vorschlag/.test(KT[i]) && /entscheidet ein Mensch/.test(KT[i]))), `${nim.length} Aktionen, davon ${nim.filter((k) => s.aktionen[k].weg < 0).length} ohne Weg`);
   await T.tu('apNein:' + fr2[0]); s = await st();
   T.pruefe('D30 Ein Einspruch von Hand: Diese Aktion führt er nicht aus', fr2.length > 0 && s.aktionen[fr2[0]].s === 'nein' && s.protokoll.some((e) => e.art === 'mensch' && /^Einspruch: /.test(e.text)));
   await T.tu('apTag'); await T.tu('apLauf'); s = await st();
@@ -226,14 +227,14 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   await neuLesen(); await T.tu('apFrei'); s = await st();
   T.pruefe('D31a Neu lesen genügt nicht: Die Kopie bleibt über einen Tag alt, die Freigabe wird abgelehnt', s.z === 2 && s.alter > 1440 && s.frische === 'veraltet');
   await neuere(); await T.tu('apFrei'); await T.tu('apLauf'); s = await st();
-  const NI = await T.js((ks) => ks.map((k) => { const a = AUTO.stand().aktionen[k]; return { k, s: a.s, nimmt: a.nimmt, weg: a.weg, wahl: PROT.l.some((e) => e.art === 'vorschlag' && e.wer === 'autopilot' && e.fall === a.fall && /^Gewählt: Weg [A-H] · /.test(e.titel)) }; }), fr2.slice(1));
+  const NI = await T.js((ks) => ks.map((k) => { const a = AUTO.stand().aktionen[k]; return { k, s: a.s, nimmt: a.nimmt, weg: a.weg, wahl: PROT.l.some((e) => e.art === 'vorschlag' && e.wer === 'autopilot' && e.fall === a.fall && /^Gewählt: Vorschlag [A-H] · /.test(e.titel)) }; }), fr2.slice(1));
   T.pruefe('D32 Nach neuerer Kopie (Probe) und Freigabe: Was nicht widersprochen wurde, führt er aus ; der Einspruch bleibt', s.z === 1 && fr2.length > 0 && s.aktionen[fr2[0]].s === 'nein' && NI.length >= 1 && NI.every((a) => a.s === 'getan' || (a.nimmt && a.s === 'vorschlag')) && NI.some((a) => a.s === 'getan') && s.getan > g3, `${s.getan - g3} ausgeführt`);
   const NW = NI.filter((a) => a.nimmt);
   T.pruefe('D33 Ist der Schritt das Übernehmen eines Weges: Mit Weg steht die Wahl des Autopiloten im Protokoll, ohne Weg entscheidet ein Mensch', NW.length >= 1 && NW.every((a) => (a.s === 'getan' && a.wahl) || (a.s === 'vorschlag' && !a.wahl)), NW.map((a) => `Aktion ${a.k}: ${a.s}`).join(', '));
   const k18 = (NW.find((a) => a.s === 'getan') || NI.find((a) => a.s === 'getan') || { k: -1 }).k;
   await T.tu('apT:1'); await T.tu('apF:getan');
   const K18 = await T.js((ks) => ks.map((k) => { const e = document.querySelector(`#tafelR .ap-a[data-k="${k}"]`); return e ? e.innerText.replace(/\n/g, ' ') : ''; }), NW.filter((a) => a.s === 'getan').map((a) => a.k));
-  T.pruefe('D33a Die Karte der ausgeführten Aktion nennt den übernommenen Weg', K18.length >= 1 && K18.every((t) => /In der Probe übernommen: Weg [A-H] · /.test(t)), `${K18.length} ${K18.length === 1 ? 'Karte' : 'Karten'}`);
+  T.pruefe('D33a Die Karte der ausgeführten Aktion nennt den übernommenen Vorschlag', K18.length >= 1 && K18.every((t) => /In der Probe übernommen: Vorschlag [A-H] · /.test(t)), `${K18.length} ${K18.length === 1 ? 'Karte' : 'Karten'}`);
   await bild('autopilot-nach-einspruchsfrist', `#tafelR .ap-a[data-k="${k18}"]`, 'center'); await T.tu('apF:');
   await T.tu('mgelernt:1');
   T.pruefe('D34 Im Gedächtnis steht die Wahl des Autopiloten als Entscheidung dieser Probe', /vom Autopilot/.test(await tafel()));

@@ -1,3 +1,29 @@
+PRÊT · socle 8b · c4/zwilling-neu-socle-1223 @ 0c4715e627c · remplace le 7b ci-dessous, qu'il contient · clé éteinte
+
+- **8b** : `ln_fehlt` dit « Offene Leistungsnachweise der Woche » (S5, demande de COORD4). `fichenIndex.json` et `schalterManifest.json` régénérés avec ma clé ; le premier rendait f2b-leitstand-1213 rouge. Deux branches qui ajoutent une clé se heurtent sur ces deux fichiers : après la réunion, relancer `scripts/zwilling-fichen-index.mjs` et `scripts/messung-schalter-manifest.mjs`.
+- **Une Schicht vide, une ligne** (trouvé et prouvé par S5) : l'événement du serveur porte l'empreinte de sa Schicht, le cas calculé connaît les siennes ; la liste compare les deux. Même jour mais autre Baustelle : deux lignes, comme il faut. Le compte reste celui de la Lage. La direction voit maintenant le lieu sur l'événement, et la même Schicht ne revient pas sous « Eilig bei anderen ».
+- **Tailles de police** : 13 tailles passent sur l'échelle de l'app (`var(--fs-*)`). Le test q9-textes-garde-1213 était rouge depuis mon premier socle, il est vert.
+- **« Sonst »** ne répète plus le lieu et l'heure déjà écrits.
+- Vu dans l'app construite à 360 (Einsatzleitung) : rien ne déborde.
+**Tests** : kern 64/64 en UTC et à Berlin. Suite complète sur le socle 7 : parts 1 à 4 sur 12 finies, 33 771 verts, 6 rouges ; détail à la fin de la série.
+
+---
+
+PRÊT · socle 7b · c4/zwilling-neu-socle-1223 @ 757f5d41314 · remplace le 6b ci-dessous, qu'il contient · clé éteinte
+
+**Les deux textes signalés par S3**
+- « Eine Frist läuft bald ab » : un préavis du serveur est l'ombre d'une autre chose, qu'il nomme (`quelle_fakt`, `quelle_regel`). La liste prend maintenant les mots, le lieu, le responsable et le bouton de cette chose, et l'échéance : « Die Rechnung für diese Woche fehlt · … · Bis: heute ». Si la chose est déjà dans la liste : une seule ligne, les deux restent comptés, donc le même nombre que la Lage.
+- « Gemeldet im gemeinsamen Zustand » : n'apparaît plus dans `warum`. À la place, la raison de la règle, sinon rien.
+- Seulement dans la liste du socle. La phrase vient de `zwillingZustand/zustand.js`, que je n'ai pas changé : un écran qui lit la file sans passer par `wasLiegtBei` la montre encore.
+
+**7b** : textes seulement. Repris de Z1 : LV-Wächter en phrase simple, et « zuerst: Baustelle, bis Tag » sur une carte qui en réunit plusieurs. Une panne dit sa conséquence et « Fahrzeug öffnen ». Un jour déjà écrit sous le titre n'y est plus répété.
+
+**Demandes du premier calcul** : 12 maisons lues au lieu de 18 (`HAEUSER` dans `kern/anschluss.js` ; `teile/bau.js` accepte une liste, le Planspiel ne change pas). Mêmes FAELLE pour la direction et l'Einsatzleitung, heures du banc mises à part. Direction 89 → 76 à 83, Einsatzleitung 60 à 66 → 60, Fuhrpark 54 → 48.
+Le reste, ce sont les lectures de l'app elle-même (clés `app_state`, tables versionnées, réglages du Zwilling) : la lecture unique de Z5 ne peut pas les remplacer sans changer les lecteurs du moteur. Ce qui compte pour la personne : avec le rangement de Z5, une réouverture dans les 5 minutes fait 1 demande.
+**Tests** : kern 63/63 en UTC et à Berlin sur 7b ; bau vert sur 7. Suite complète : en cours sur le socle 7 (5a7623acc2b), compter plusieurs heures.
+
+---
+
 PRÊT · socle 6b · c4/zwilling-neu-socle-1223 @ f93accf3e61 · contient h96d @ 3ad4ba9ac80 · clé éteinte
 Et un correctif à part, à poser APRÈS la branche de C2-PLAN-BILD (c2/direkt-oeffnen-1223) : `prets/Z0-eingang-worker.patch`.
 

@@ -1,0 +1,12 @@
+/* ---- Was alle vier Ansichten teilen (lädt nach stil-w0 bis stil-w3) ---- */
+@media(max-width:740px){
+/* Knöpfe am Telefon: Der wichtigste (.haupt) bleibt unten stehen, damit man ihn immer sieht ; die anderen folgen an ihrem Platz in der Tafel */
+#tafelR .tun,#tafelR .tun.vtun,#tafelR .tun.simtun,#tafelR .tun.simend{display:contents}
+#tafelR .tun>*{position:static;width:auto;min-height:48px;margin:8px 14px 0;box-shadow:none}
+#tafelR .tun>p{min-height:0;margin:14px 14px 0}
+#tafelR .tun>.paar{margin:8px 14px 0}
+#tafelR .tun>.haupt{position:sticky;bottom:10px;z-index:7;width:calc(100% - 24px);margin:10px 12px 6px;box-shadow:0 0 0 11px #0b1927,0 -20px 18px 2px #0b1927}
+#tafelR .tun>:last-child:not(:first-child){margin-bottom:22px}
+#tafelR .t-tun>*{order:3}
+#rahmen.voll #tafelR .tun>.haupt{bottom:0}
+}
