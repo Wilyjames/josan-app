@@ -48,6 +48,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     glockenLesen(fadenGlockenOffen({ quittiert, nurLesen, maId, msgs, liste: glockeListe }), glockeLesen, glockeVersucht.current);
   }, [msgs, maId, quittiert, nurLesen, glockeListe, glockeLesen]);
   const faden = (msgs || []).filter((m) => m && m.maId === maId).sort((a, b) => String(a.ts).localeCompare(String(b.ts))); const msgsGefallen = dossierAuditGefallen(["state:msgs"]);   // fix:dossier_audit_1219 : state:msgs tombé (sGet, repli []) ≠ « Noch keine Nachrichten » ; AUS : aucune clé suivie
+  const anzahl = faden.length; useEffect(() => { const b = box.current; if (b) b.scrollTop = b.scrollHeight; }, [anzahl, maId]);   // MA-TELEFON 23.12 : le fil s'ouvre sur le dernier message et suit celui qu'on vient d'écrire (comme TeamFil)
   const abt = themaAbteilung(topic);
   const sendet = useRef(false);   // t-mateam PR-ma-c-02 : verrou pendant l'attente du verdict
   const senden = async () => {
