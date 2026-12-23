@@ -50,6 +50,7 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 **« Alle Einstellungen » hors direction (C2-KONZEPT-RECHTE)** : je garde ta version fermée. K1 propose d'y laisser lire 118 réglages sur 135 (532805d5c95 + `prets/K1-einstell.diff`, les deux ensemble) : à toi de voir, sans urgence, la page n'est ouverte qu'à la direction et à l'Administrator.
 
 **À faire chez les autres**
+- **COORD2, page : `prets/K9-L14.patch`** (lot L14 : la fiche d'une Schicht dit ce qui revient si un seul problème est réglé, puis si les deux le sont ; 9 cas égaux au vrai moteur ; puis `vorab.mjs`).
 - **C2-PS-INNEN-W2 (vu par K4)** : une personne absente reste « Fahrer » en vert dans la Fahrt (`fahrgemeinschaft.js:86` et `:122`, `abwesend` n'arrive jamais ; même filtre dans `unterkunft.js:319`). Et dans l'app, écran Kraftstoff : « Beleg 1.1 » ouvre la photo mais laisse « Prüfen » gris.
 - **VITESSE d'un geste (K4, quatre sessions, aux clics, base inventée)** : 7 à 25 s jusqu'à l'écran de la direction, dont 9 à 18 s de calcul. K2 et K4 y travaillent.
 - **COORD2, h95 en ligne (C4-ABNAHME-3, vu dans l'app de 6644c4b4d23)** : au téléphone et sur tablette, en plein écran, la fiche d'une maison ne défile pas ; réparé en ligne avec h95b (04:33). Et les Handgriffe n'ouvrent rien, alors que la fenêtre promet « In der App öffnet sich hier der Bildschirm » : seule la page de h96 a la réponse ; en attendant, changer cette phrase.
@@ -128,7 +129,7 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 | 35 | K6 | Propagation en direct | arrêtée ; ligne 35 passée à K5 |
 | 36 | K7 | Autopilote en direct | panne prouvée dans l’app montée ; porte sa nouvelle version dans la réunion h96 |
 | 37 | K8 | Bauer bew | PRÊT, dans la réunion d’essai h96 ; patch h95 livré |
-| 38 | K9 | Les chiffres | PRÊT, dans la réunion d’essai h96 ; patch h95 refait |
+| 38 | K9 | Les chiffres | PRÊT, dans la réunion h96 ; L14 livré ; corrige la Fahrt « Beendet », puis fini |
 | 39 | K10 | Décisions en direct | PRÊT, dans la réunion d’essai h96 ; lecture coupée dite « nicht gelesen » |
 | 40 | K11 | Essai du temps réel | trois points faits, deux branches (coupure ; curseur) sur h95 ; derniers essais en cours, **PAS ENCORE À POSER** |
 | 41 | K12 | Les quinze profils | PRÊT, dans la réunion d’essai h96 ; test de l’hôte à mettre à la règle de l’app |
