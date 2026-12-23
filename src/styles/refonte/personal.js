@@ -174,7 +174,7 @@ ${R} .datum-feld .datum-anzeige{right:28px}
    champ « Genommen »), « nicht erfasst » se lit en entier. */
 @media(min-width:641px){
 .shell .vw-tbl>tbody>tr:has(>td>.w-menge)>td{vertical-align:top}
-.shell .vw-tbl td>.w-menge+.hint{display:block;margin:4px 0 0;padding:0;border:0;background:none;max-width:none;font-size:var(--t-klein);line-height:1.35}
+.shell .vw-tbl td>.w-menge+.hint:not(.rot,.red,[role=alert]){display:block;margin:4px 0 0;padding:0;border:0;background:none;max-width:none;font-size:var(--t-klein);line-height:1.35}
 .shell .vw-tbl td[data-lbl="Anspruch"]>.inp.w-menge{width:8.5em;max-width:none}
 .shell .vw-tbl td>.w-menge~.datum-feld{margin-top:6px}}
 @media(min-width:641px) and (max-width:1024px){
