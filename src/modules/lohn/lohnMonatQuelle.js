@@ -41,7 +41,7 @@ import { azkAuszahlungBauer } from "./azkAuszahlungMonat.js";
 import { netMinutes, mitPausenregelAb } from "../../lib/lohn.js";
 import { bereitsAusgezahltAltMonate, sdOhneAbgleich } from "../../lib/lnAbgleich.js";
 import { useLohnKonfig, useLohnSonderfaelle } from "./hooks.js";
-import { useAzkAuszahlung } from "./useAzkAuszahlung.js";
+import { useAzkAuszahlung } from "./useAzkAuszahlung.js"; import { kategorienPlatz } from "./lohnGeteilt1223.js"; import { useMonatVorab } from "./monatVorab1223.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
 
@@ -191,8 +191,8 @@ export function useLohnMonatQuellen({ data, ist = {}, befund = null }) {
   const { statusMap } = useLohnStatusMap(data, konfig); const einsaetze = useMemo(() => (kf.laedt ? einsaetzeRoh : lohnZaehltMarkiert(einsaetzeRoh, konfig, statusMap)), [einsaetzeRoh, kf.laedt, konfig, statusMap]);   // audit 10.11 Lohn M1
   const antraegeQ = useQuery({ queryKey: LOHN_ANTRAEGE_QK, queryFn: () => sGet("state:antraege", []) });
   const vwQ = useQuery({ queryKey: LOHN_VERWALTUNG_QK, queryFn: () => verwaltungRepository.uebersicht() });
-  const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: antraegeQ.data, verwaltung: vwQ.data, sd, einsaetze, ist, befund }),
+  const kategorienJeMaFuer = useMemo(() => kategorienPlatz([antraegeQ.data, vwQ.data, sd, einsaetze, ist, befund], () => kategorienJeMaBauer({ antraege: antraegeQ.data, verwaltung: vwQ.data, sd, einsaetze, ist, befund })),
     [antraegeQ.data, vwQ.data, sd, einsaetze, ist, befund]);
-  const { fuer: azkAuszahlungFuer } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer, ist, befund });
+  const { fuer, einstQ, ketteQ } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer, ist, befund }), azkAuszahlungFuer = useMonatVorab(fuer, einsaetze, !kf.laedt && ![antraegeQ, vwQ, einstQ, ketteQ].some((q) => q.isLoading));   // 23.12 (perf:app_tempo_1223) : le mois en étapes, une fois les sources lues
   return { einsaetze, konfig, statusMap, sonderfaelle: sfall.karte ?? undefined, kategorienJeMaFuer, azkAuszahlungFuer, laedt: !!kf.laedt };
 }
