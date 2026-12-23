@@ -92,16 +92,21 @@ const NEHMEN = (() => {
     /* 5 · Fahrzeuge, die wechseln: Übergabe oder neues Fahrzeug. Fällt eines nach der Übernahme aus, sperrt das. */
     const wagen = new Map(); for (const s of W) if (s.fz) { const e = wagen.get(s.fz.f) || { f: s.fz.f, S: [], art: new Set(), unsicher: 0, text: new Set() }; e.S.push(s); e.art.add(s.fz.art); if (s.fz.art !== 'bleibt' && !s.fz.sicher) e.unsicher++; if (s.fz.art !== 'bleibt' && s.fz.text) e.text.add(s.fz.text); wagen.set(s.fz.f, e); }
     let fzN = 0;
-    for (const e of wagen.values()) { const aus = e.f >= 0 && spaeter('fz', e.f), wechselt = [...e.art].some(a => a !== 'bleibt'); if (!aus && !wechselt) continue; fzN++; const ueb = e.art.has('uebergabe');
+    for (const e of wagen.values()) { const aus = e.f >= 0 && spaeter('fz', e.f), wechselt = [...e.art].some(a => a !== 'bleibt'), st = (e.f >= 0 && RECHNER.fzStand(e.f)) || {}, tot = st.status === 'stillgelegt' ? 'stillgelegt' : st.sperre ? 'gesperrt' : '', werk = st.status === 'werkstatt'; if (!aus && !wechselt && !tot && !werk) continue; fzN++;
+      /* Der Stand im Fuhrpark, auch wenn das Fahrzeug beim Team bleibt: stillgelegt oder gesperrt fährt nicht, das hebt keine Annahme auf. In der Werkstatt darf es zugeordnet sein, die Abfahrt wartet aber, bis es zurück ist. */
+      if (!aus && (tot || werk)) { dazu({ key: 'fz:' + e.f, name: 'Fahrzeug und Plätze', wer: 'Fahrzeug ' + FZN(e.f), f: e.f, z: tot ? 'x' : 'w', ids: e.S.map(s => s.id), sig: 'stand:' + (tot || 'werkstatt'), hebel: ['fz', e.f], grund: tot ? 'Fahrzeug ' + tot : 'Fahrzeug in der Werkstatt', ja: 'Fahrzeug ist zurück (Probe)', nein: tot ? 'Schichten freigeben (Probe)' : 'Fahrzeug fällt aus (Probe)', los: 'Annahme lösen', kurz: tot || 'in der Werkstatt',
+        text: (tot === 'stillgelegt' ? 'Das Fahrzeug ist stillgelegt. Damit fährt niemand.' : tot ? 'Das Fahrzeug ist gesperrt: ' + st.sperre + '.' : 'Das Fahrzeug ist in der Werkstatt. Offen, bis es zurück ist.') + ' · ' + zahl(e.S.length, 'Schicht', 'Schichten'), probeText: 'In der Werkstatt. Angenommen (Probe): Das Fahrzeug ist zurück und fahrbereit.' }); continue; }
+      const ueb = e.art.has('uebergabe');
       dazu({ key: 'fz:' + e.f, name: 'Fahrzeug und Plätze', wer: e.f >= 0 ? 'Fahrzeug ' + FZN(e.f) : 'Fahrzeug nicht gelesen', f: e.f, z: aus ? 'x' : e.unsicher ? 'w' : 'ok', ids: e.S.map(s => s.id), sig: [...e.art].sort().join(',') + ':' + e.unsicher, hebel: e.f >= 0 ? ['fz', e.f] : null, grund: 'Fahrzeug fällt aus',
         ja: ueb ? 'Übergabe bestätigt (Probe)' : 'Fahrzeug bestätigt (Probe)', nein: aus ? 'Schichten freigeben (Probe)' : 'Fahrzeug fällt aus (Probe)', los: 'Annahme lösen', kurz: aus ? 'fällt aus' : e.unsicher ? (ueb ? 'Übergabe offen' : 'noch zu bestätigen') : '',
         text: aus ? 'Das Fahrzeug fällt aus: Diese Annahme kam nach der Übernahme. Der übernommene Weg rechnet noch mit ihm.' : ([...e.text].slice(0, 2).join(' · ') || (e.unsicher ? 'Noch zu bestätigen.' : 'Das Fahrzeug steht bereit.')) + ' · ' + zahl(e.S.length, 'Schicht', 'Schichten'),
         probeText: ueb ? 'Angenommen (Probe): Die Übergabe ist bestätigt.' : 'Angenommen (Probe): Das Fahrzeug ist bestätigt.' }); }
     if (!fzN && !grp.size) dazu({ key: 'fz', name: 'Fahrzeug und Plätze', wer: '', z: 'ok', ids: [], sig: '', text: 'Kein Fahrzeug wechselt.' });
     /* 6 · Material */
-    const md = B('material').d, MT = { gut: 'in Ordnung', achtung: 'noch zu bestätigen', rot: 'blockiert' };
-    dazu({ key: 'material', name: 'Material', wer: '', z: md === 'rot' ? 'f' : md === 'achtung' ? 'w' : 'ok', ids: alle, sig: String(md), grund: 'Material fehlt', ja: 'Material ist da (Probe)', nein: 'Material fehlt (Probe)', los: 'Annahme lösen', kurz: md === 'rot' ? 'blockiert' : md === 'achtung' ? 'zu bestätigen' : '',
-      text: md ? 'Material für diese Schichten: ' + MT[md] + '.' : 'Für diese Schichten ist kein Material eingetragen.', probeText: 'Angenommen (Probe): Das Material ist da.' });
+    /* Es zählt nur das Material DIESER Schichten (s.mat aus dem Rechner). B('material').d ist der schlechteste Stand der ganzen Woche und null, wenn nichts gelesen ist. */
+    const mw = B('material').d, mk = s => (mw == null ? null : s.mat === undefined ? (mw === 'gut' ? 'gut' : 'woche') : s.mat), MR = ['rot', 'woche', 'achtung', 'gut'], mat = W.map(s => [s.id, mk(s)]), ng = mw == null || mat.some(q => q[1] === null), md = MR.find(k => mat.some(q => q[1] === k)) || 'ohne', MT = { gut: 'in Ordnung', achtung: 'noch zu bestätigen', rot: 'blockiert' };
+    dazu({ key: 'material', name: 'Material', wer: '', z: md === 'rot' ? 'f' : ng || md === 'woche' || md === 'achtung' ? 'w' : 'ok', ids: alle, sig: ng && md !== 'rot' ? 'ng' : md, grund: 'Material fehlt', ja: 'Material ist da (Probe)', nein: 'Material fehlt (Probe)', los: 'Annahme lösen', kurz: md === 'rot' ? 'blockiert' : ng || md === 'woche' ? 'nicht gelesen' : md === 'achtung' ? 'zu bestätigen' : '',
+      text: md === 'rot' ? 'Material für diese Schichten: ' + MT.rot + '.' : ng ? 'Material nicht gelesen: Ob für diese Schichten alles da ist, lässt sich nicht prüfen.' : md === 'woche' ? 'Material für diese Schichten nicht einzeln gelesen. In der Woche fehlt etwas oder ist noch zu bestätigen.' : MT[md] ? 'Material für diese Schichten: ' + MT[md] + '.' : 'Für diese Schichten ist kein Material eingetragen.', probeText: (ng ? 'Material nicht gelesen. ' : '') + 'Angenommen (Probe): Das Material ist da.' });
     l.sort((a, c) => FOLGE.indexOf(a.name) - FOLGE.indexOf(c.name));
     return Object.assign(l, { reise });
   }
@@ -157,7 +162,7 @@ const NEHMEN = (() => {
   const bleibt = g => g.o.x.wahl.filter(s => !g.weg.includes(s.id));
   /* Die Lage eines übernommenen Weges: Bedingungen, was offen ist, welche Schichten zugesagt und welche gesichert (zugesagt UND machbar) sind.
      Gemerkt wird sie nur, solange sich nichts geändert hat, wovon sie abhängt (Annahmen, Entfernungen, Tempo, Bett-Regel, Antworten, deine Annahmen zu Bedingungen). */
-  const MEMO = new WeakMap(), stempel = g => [Object.keys(AN.ab), Object.keys(AN.aus), Object.keys(AN.fz), AN.kmh, JSON.stringify(AN.geld.km), JSON.stringify(KOSTEN.bettRegel()), g.weg.length, JSON.stringify(g.hyp), g.per.map(q => q.stand).join(), g.verfallen].join('§');
+  const MEMO = new WeakMap(), stempel = g => [R.datenStand, Object.keys(AN.ab), Object.keys(AN.aus), Object.keys(AN.fz), AN.kmh, JSON.stringify(AN.geld.km), JSON.stringify(KOSTEN.bettRegel()), g.weg.length, JSON.stringify(g.hyp), g.per.map(q => q.stand).join(), g.verfallen].join('§');
   function lage(g) {
     const k = stempel(g), m = MEMO.get(g); if (m && m.k === k) return m.L;
     const B = g.verfallen ? Object.assign([], { reise: [] }) : bedingungen(g.o, g), offen = B.filter(c => c.z !== 'ok').sort((a, c) => RANG[c.z] - RANG[a.z]), sperr = new Set(offen.flatMap(c => c.ids)), spaet = new Map();

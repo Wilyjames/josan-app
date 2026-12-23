@@ -50,3 +50,14 @@ export async function probe(test, datei, lauf) {
   for (const r of alles) console.log(test, r.breite, r.fassung, r.erfuellt + '/' + r.proben, r.fehler.length ? 'FEHLER ' + JSON.stringify(r.fehler.slice(0, 6)) : 'in Ordnung');
   return alles.every(r => !r.fehler.length);
 }
+/** Die Uhr der Proben: Sie geht vom Stand der Daten aus (Tag und Uhrzeit in ZUSATZ.kern). Keine Uhrzeit steht fest im Skript, also gilt dieselbe Probe für jede Kopie.
+    zeit(Minuten seit Mitternacht am Tag der Kopie) → „14:30“, an einem anderen Tag „23.12.2026, 00:15“ (so schreibt es auch die Seite). rx() macht aus einem Text einen Ausdruck. */
+export async function probeUhr(T) {
+  const [datum, um] = await T.js(() => [ZUSATZ.kern.heute.split('-').reverse().join('.'), KERN.berlinTeile(ZUSATZ.kern.jetzt).uhr]), pad = n => String(n).padStart(2, '0'), min = u => +u.slice(0, 2) * 60 + +u.slice(3, 5), t0 = min(um);
+  const tag = n => { const d = new Date(Date.UTC(+datum.slice(6), +datum.slice(3, 5) - 1, +datum.slice(0, 2) + n)); return pad(d.getUTCDate()) + '.' + pad(d.getUTCMonth() + 1) + '.' + d.getUTCFullYear(); };
+  const zeit = m => { const t = Math.floor(m / 1440), r = m - t * 1440; return (t ? tag(t) + ', ' : '') + pad(Math.floor(r / 60)) + ':' + pad(r % 60); };
+  const abs = z => { const m = /(\d\d:\d\d)$/.exec(z)[1]; return min(m) + (z.includes(',') ? 1440 : 0); }, rx = (s, f = '') => new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), f);
+  /* der Autopilot: erster Durchgang wie in der Kopie, danach alle 15 Minuten ; ab 60 Minuten gelten die Daten als veraltet */
+  const plan = naechster => { const p1 = abs(naechster), um2 = n => p1 + 15 * (n - 1), alt = n => um2(n) - t0; let nv = 1; while (alt(nv) < 60) nv++; return { um: um2, alt, nv, frische: a => (a <= 5 ? 'frisch' : a < 60 ? 'alternd' : 'veraltet') }; };
+  return { datum, um, t0, tag, zeit, min, abs, rx, plan };
+}

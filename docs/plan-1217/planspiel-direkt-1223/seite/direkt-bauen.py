@@ -36,9 +36,9 @@ WEICH = [  # (Muster, Ersatz) ; die Seite trägt Uhr, Tag, Woche und Summen selb
 WORTE = [
  (r"zu alt für den Entwurf\. Bitte öffne die Datei in einem", "zu alt für das Planspiel. Bitte öffne es in einem"), (r"und die Kopie belegt: Diese Wochen", "und die App belegt: Diese Wochen"),
  (r"Der Entwurf speichert nichts", "Das Planspiel speichert hier nichts"), (r"Schätzung des Entwurfs", "Schätzung des Planspiels"), (r"Wochenplan der Kopie:", "Wochenplan der App:"),
- (r"Der Entwurf ist nicht verbunden: Kopie vom (\$\{KOPIE\(\)\})\. In der App steht hier „Live“ nur, wenn die letzte Synchronisierung geprüft ist\.", r"Gelesen aus der App: \1. Neueres erscheint von selbst, sobald du die Wiedergabe beendest."),
- (r"Der Entwurf ist nicht verbunden\.", "Es passiert nichts Neues."),
- (r"Dieser Entwurf ist <b>nicht verbunden</b>\. Er zeigt eine Kopie der App vom <b>(\$\{KOPIE\(\)\})</b>\.", r"Das Planspiel zeigt die Daten der App, gelesen am <b>\1</b>."),
+ (r"(?:Der Entwurf|Diese Seite) ist nicht verbunden: Kopie vom (\$\{KOPIE\(\)\})\. In der App steht hier „Live“ nur, wenn die letzte Synchronisierung geprüft ist\.", r"Gelesen aus der App: \1. Neueres erscheint von selbst, sobald du die Wiedergabe beendest."),
+ (r"(?:Der Entwurf|Diese Seite) ist nicht verbunden\.", "Es passiert nichts Neues."),
+ (r"(?:Dieser Entwurf|Diese Seite) ist <b>nicht verbunden</b>\. (?:Er|Sie) zeigt eine Kopie der App vom <b>(\$\{KOPIE\(\)\})</b>\.", r"Das Planspiel zeigt die Daten der App, gelesen am <b>\1</b>."),
  (r"Die Uhr des Entwurfs steht: Er ist nicht verbunden und zeigt die Kopie von", "Das Planspiel zeigt die Einstellungen von"),
  (r"„Nicht verbunden“, Datum der Kopie", "Verbindung, Stand der Lesung"),
  (r"Das Menü gehört zur App\. Dieser Entwurf zeigt nur das Planspiel\.", "Zum Menü kommst du über „JOSAN“ oben links."),

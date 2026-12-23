@@ -10,7 +10,7 @@ const gut = await probe('test-10', process.argv[2], async (T) => {
   // A · Überblick (Standard zuerst: Was in der App leer ist, füllt der Entwurf mit dem Standard)
   T.pruefe('Alle Einstellungen: Katalog und Aufgaben zusammen', D.z.n === D.regler + 2 * D.kat && D.t.includes(de(D.z.n) + ' Einstellungen'), de(D.z.n));
   T.pruefe('Von allein + von der Leitung + in der App leer = alle', D.z.auto + D.z.hand + D.z.fehlt0 === D.z.n && D.z.fehlt0 === D.fehlt, `${D.z.auto} + ${D.z.hand} + ${D.z.fehlt0}`);
-  T.pruefe('Standard zuerst: Der Entwurf füllt die leeren Werte der App mit dem Standard und sagt es', D.z.fehlt === 0 && D.z.gefuellt === D.fehlt && D.z.stdN === D.fehlt && D.t.includes('Alle haben einen Wert') && D.t.includes(`${D.fehlt} davon füllt der Entwurf mit dem Standard`) && D.t.includes('In der App sind sie noch leer') && (D.t.match(/in der App noch leer/g) || []).length >= D.fehlt, D.fehlt + ' mit dem Standard gefüllt');
+  T.pruefe('Standard zuerst: Der Entwurf füllt die leeren Werte der App mit dem Standard und sagt es', D.z.fehlt === 0 && D.z.gefuellt === D.fehlt && D.z.stdN === D.fehlt && D.t.includes('Alle haben einen Wert') && D.t.includes(`${D.fehlt} davon füllt das Planspiel mit dem Standard`) && D.t.includes('In der App sind sie noch leer') && (D.t.match(/in der App noch leer/g) || []).length >= D.fehlt, D.fehlt + ' mit dem Standard gefüllt');
   T.pruefe('Jeder fehlende Wert hat einen Vorschlag für den Standard', await T.js(() => EINST.Z.fehlt.every(f => f[3] && f[4] && f[5])));
   const L = Object.fromEntries(D.laeuft);
   T.pruefe('Die Stufen: dieselben Zahlen wie das Pult der App', D.b.allein === L['Handelt allein, mit Einspruchsfrist und Rückgängig'] && D.b.ja === L['Bereitet vor und wartet auf Ja'] && D.b.vorschlag === L['Bereitet einen Vorschlag vor'] && D.b.signal === L['Signal: ein Mensch handelt'] && D.b.aus + D.b.lohn === L['Ausführer für diesen Bereich aus: nur Signal'], JSON.stringify(D.b));
@@ -33,14 +33,14 @@ const gut = await probe('test-10', process.argv[2], async (T) => {
   T.pruefe('Beides steht im Protokoll der Probe', E.prot === prot0 + 2);
   const fi = await T.js(() => EINST.Z.r.findIndex(r => r[0] === EINST.Z.fehlt[1][0]));
   await T.tu('eAuf:r' + fi, 400);
-  T.pruefe('Die Zeile erklärt: in der App leer, im Entwurf der Standard, mit Grund', await T.hat('#tafelR', 'Im Entwurf') && await T.hat('#tafelR', 'In der App steht kein Wert') && await T.hat('#tafelR', 'Vorschlag für den Standard'));
+  T.pruefe('Die Zeile erklärt: in der App leer, im Entwurf der Standard, mit Grund', await T.hat('#tafelR', 'Im Planspiel') && await T.hat('#tafelR', 'In der App steht kein Wert') && await T.hat('#tafelR', 'Vorschlag für den Standard'));
   await T.hin('#tafelR .ez.auf', 'start'); await T.bild('standard-gefuellt');
   await T.tu(`eDreh:${fi}:1`, 400);
   T.pruefe('Ein eigener Wert in der Probe steht neben dem, was vorher galt', await T.hat('#tafelR', 'In der Probe') && await T.hat('#tafelR', 'statt ohne Frist') && await T.js(() => Object.keys(EINST.P.w).length === 1));
   await T.tu('eJa', 500);
   T.pruefe('Vor dem Übernehmen: Liste der Änderungen und ihre Wirkung', await T.hat('#fenster', 'Diese Einstellungen übernehmen?') && await T.hat('#fenster', 'ändert das nichts') && await T.hat('#fenster', 'Grund'));
   await T.bild('vor-dem-uebernehmen'); await T.tu('eFertig', 500);
-  T.pruefe('Übernommen heißt im Entwurf: nichts gespeichert, zurücknehmbar', await T.hat('#toast', 'Im Entwurf übernommen') && await T.hat('#toast', 'Zurücknehmen') && await T.js(() => EINST.P.fest.length === 1));
+  T.pruefe('Übernommen heißt im Entwurf: nichts gespeichert, zurücknehmbar', await T.hat('#toast', 'Im Planspiel übernommen') && await T.hat('#toast', 'Zurücknehmen') && await T.js(() => EINST.P.fest.length === 1));
   await T.tu('eRueck', 500);
   const Fz = await T.js(() => ({ z: EINST.zahlen(), w: Object.keys(EINST.P.w).length, fest: EINST.P.fest.length }));
   T.pruefe('Nach „Zurücknehmen“ gilt wieder der Entwurf: kein eigener Wert, nichts fehlt', Fz.z.fehlt === 0 && Fz.z.stdN === D.fehlt && Fz.w === 0 && Fz.fest === 0, Fz.z.stdN + ' mit dem Standard');
