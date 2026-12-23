@@ -1,5 +1,5 @@
 # Z2-STEUERUNG · Zwilling-Steuerung
-EN COURS · lot 3 · c4/zwilling-neu-steuerung-1223 @ 7848fa796e7 (= `c4/zwilling-smart-tete-1223`) · base 3ad4ba9ac80 (production), avec Z0 (socle), Z5 (serveur) et le Stopp de K7 (a8aa3b917ed) fusionnés · clé `zwilling:nach_planspiel_1223`, éteinte = la page d'hier
+EN COURS · lot 3 · c4/zwilling-neu-steuerung-1223 @ 6548cc5a87f (= `c4/zwilling-smart-tete-1223`) · base 3ad4ba9ac80 (production), avec Z0 (socle), Z5 (serveur) et le Stopp de K7 (a8aa3b917ed) fusionnés · clé `zwilling:nach_planspiel_1223`, éteinte = la page d'hier
 
 ## Ce qui a changé depuis le lot 2
 - **La phrase d'un Bereich est vraie.** Elle compte ce que le Zwilling commence lui-même : « Macht 2 von 22 allein, fragt dich bei 1, schlägt 3 vor ». Un niveau 4 ne suffit pas : sans rien qui lance l'Ablauf, l'écran dit « Beginnt er nicht selbst ».
