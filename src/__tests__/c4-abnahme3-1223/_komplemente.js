@@ -24,10 +24,6 @@ export const AUTOMATIK_KOMPLEMENTE = Object.freeze({
       "font-size:9px;color:#76828F}@media print{body{padding:0}"
     ],
     [
-      "line-height:1.5}@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{padding:0}",
-      "line-height:1.5}@media print{body{padding:0}"
-    ],
-    [
       "AutomatikTor, useAutomatikDarf } from \"../lib/automatikTor.js\"; import { ",
       ""
     ],

@@ -16183,7 +16183,7 @@ import { ft3Lesen, maEindeutig, maVonId, einsatzGehoert, gewaehlteFiche, lohnAbZ
     +"td{padding:7px 8px;border-bottom:1px solid #EEF1F5;font-size:11px;vertical-align:top}tr{break-inside:avoid}td.b{font-weight:900}tr.tot td{border-top:2px solid #B99A56;background:#F6EFDD;font-weight:900;font-size:12px;padding:9px 8px}"
     +".sum{margin:20px 0 0 auto;width:320px;border:1px solid #E3E7ED;border-radius:12px;overflow:hidden;break-inside:avoid}.srow{display:flex;justify-content:space-between;padding:8px 14px;font-size:12px;border-bottom:1px solid #EEF1F5}"
     +".srow.h{background:#0C1826;color:#D4BC85;font-weight:900;text-transform:uppercase;letter-spacing:.5px;font-size:10.5px}.srow.big{background:#F6EFDD;font-weight:900;font-size:15px;color:#12253D;border-bottom:none}"
-    +".foot{margin-top:24px;padding-top:12px;border-top:1px solid #E3E7ED;font-size:9px;color:#76828F;line-height:1.5}@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{padding:0}@page{margin:13mm}}"
+    +".foot{margin-top:24px;padding-top:12px;border-top:1px solid #E3E7ED;font-size:9px;color:#76828F;line-height:1.5}@media print{body{padding:0}@page{margin:13mm}}"
     +"</style></head><body>"
     +"<div class=head><div class=bl><img class=logo src=\""+LOGO+"\"><div class=brand>JOSAN<small>BAHNBETRIEB</small></div></div><div class=doc><h1>Lohnabrechnung</h1><div>"+monthLabel(mk)+"</div></div></div>"
     +"<div class=meta><div><span>Mitarbeiter</span><b>"+esc(name)+"</b></div><div><span>Zeitraum</span><b>"+monthLabel(mk)+"</b></div><div><span>Einsätze</span><b>"+all.length+"</b></div><div><span>Netto-Stunden</span><b>"+hF(neth)+" h</b></div></div>"
