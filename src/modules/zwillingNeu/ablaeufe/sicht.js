@@ -33,7 +33,7 @@ function ordnen(liste) {
   return liste.map((e, i) => [e, i]).sort(([a, i], [b, j]) => g(a) - g(b) || (seit(a) < seit(b) ? -1 : seit(a) > seit(b) ? 1 : i - j)).map(([e]) => e);
 }
 
-function eintrag(p, kontext, heute, drole) {
+function eintrag(p, kontext, heute, drole, hand) {
   const i = p.schritt.position - 1, schritte = p.schritte.map((s, k) => ({ nr: s.nr, titel: ablaufName(s.titel), wer: wer(s),
     stand: s.stand === "erledigt" ? "fertig" : k === i ? "jetzt" : s.stand === "storniert" ? "storniert" : "offen", fertigAm: s.stand === "erledigt" ? de(s.erledigt) : null, frist: de(s.frist) }));
   const katalog = p.heute && p.heute.id ? katalogLesbar(katalogHeute()).je.get(p.heute.id) : null;
@@ -41,22 +41,23 @@ function eintrag(p, kontext, heute, drole) {
     id: p.id, name: ablaufName(p.name), anlass: kontext, zustand: p.zustand, zustandText: ZUSTAND[p.zustand], beiMir: p.duBistDran,
     jetzt: ablaufName(p.schritt.titel), nr: p.schritt.nr, schritt: p.schritt.position, von: p.schritt.von, wer: p.traeger.name, niemand: p.traeger.besetzt === false,
     seit: seitWann(p.schritte, i, heute), frist: p.frist.tag && !p.motive.some((m) => m.text === p.frist.text) ? p.frist.text : null, haengt: p.motive.map((m) => satz(m.text)), endet: p.schritt.ende && p.schritt.ende.text ? p.schritt.ende.text : null,
-    wartet: p.schritt.stand === "wartet", stand: p.schritt.stand, kette: !!p.kettenCode, lohn: !!p.lohn, funktion: p.schritt.funktion, profile: p.schritt.profile, fertig: schritte.filter((s) => s.stand === "fertig").length, schritte, danach: katalog ? katalog.folgt.map((x) => katalogLesbar(katalogHeute()).je.get(x)).filter((a) => a && !a.lohn).map((a) => ({ id: a.id, name: a.name })) : [],
+    wartet: p.schritt.stand === "wartet", stand: p.schritt.stand, kette: !!p.kettenCode, hand: p.kettenCode && !p.lohn ? { id: p.id, schritt: (p.schritte[i] || {}).code || "", recht: hand ? hand(p.kettenCode, p.schritte[i], p.schritt.stand) : false } : null, lohn: !!p.lohn, funktion: p.schritt.funktion, profile: p.schritt.profile, fertig: schritte.filter((s) => s.stand === "fertig").length, schritte, danach: katalog ? katalog.folgt.map((x) => katalogLesbar(katalogHeute()).je.get(x)).filter((a) => a && !a.lohn).map((a) => ({ id: a.id, name: a.name })) : [],
   };
   // la raison écrite par la personne qui a bloqué : le texte de la tâche, déjà ouvert à la Leitung dans « Alle Aufgaben » ; jamais pour une étape de la paie
   if (p.blockGrund && e.stand === "blockiert" && !e.lohn) e.haengt = [satz(`Blockiert: ${p.blockGrund}`), ...e.haengt.slice(1)];
-  return { ...e, geste: e.beiMir || e.zustand !== "gruen" ? gesteFuer(e, drole) : null };
+  return { ...e, geste: e.beiMir || e.zustand !== "gruen" ? gesteFuer(e, drole, !!hand) : null };
 }
 
-/** → { gelesen, zahl, eintraege, haengt, laeuft, beiMir, nichtGelesen } ; `gelesen` faux : aucun nombre (null), jamais 0. */
-export function ablaeufeSicht(quellen, { heute, profil = null, darf = false } = {}) {
+/** @param hand (kettenCode, schritt, stand) → ce profil peut-il donner son oui à ce pas ? (handRecht.js) ; null : pas de oui d'ici.
+ *  → { gelesen, zahl, eintraege, haengt, laeuft, beiMir, nichtGelesen } ; `gelesen` faux : aucun nombre (null), jamais 0. */
+export function ablaeufeSicht(quellen, { heute, profil = null, darf = false, hand = null } = {}) {
   const A = ablaeufeLesen(quellen || {}, null, { heute, profil, freitext: darf });
   const kontext = new Map(L(quellen && quellen.dossiers && quellen.dossiers.ketten).map((e) => [String(e.kette.id), anlassText(e.kette)]));
   for (const k of L(quellen && quellen.kettenDossiers)) kontext.set(String(k.id), String((k.kontext && k.kontext.baustelle) || ""));
   // seulement ce que CETTE lecture devait rendre ; la Besetzung, lue après, manque sans rien fausser et se dit au détail
   const nichtGelesen = A.nichtGelesen.filter((n) => ["Laufende Abläufe", "Ketten"].includes(n.quelle)).map((n) => n.text);
   if (!A.punkte) return { gelesen: false, zahl: null, eintraege: [], haengt: null, laeuft: null, beiMir: null, nichtGelesen, fertig: null };
-  const eintraege = ordnen(A.punkte.map((p) => eintrag(p, kontext.get(p.id) || "", heute, darf ? profil : null))), n = (f) => eintraege.filter(f).length;
+  const eintraege = ordnen(A.punkte.map((p) => eintrag(p, kontext.get(p.id) || "", heute, darf ? profil : null, hand))), n = (f) => eintraege.filter(f).length;
   return { gelesen: true, zahl: eintraege.length, eintraege, haengt: n((e) => e.zustand !== "gruen"), laeuft: n((e) => e.zustand === "gruen"), beiMir: n((e) => e.beiMir), nichtGelesen, fertig: fertigHeute(quellen, heute) };
 }
 

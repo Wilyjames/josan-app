@@ -19,6 +19,7 @@ import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZe
 // celle de Josan, et elle le porte.
 import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
+import { planenSmartAn } from "../../planenSmart/schalter.js"; import { PruefVorschau, PruefFrage, PruefGeste, PruefOrte } from "../../planenSmart/pruefung/PruefSmart.jsx"; import { gedaechtnisOrte, vergangeneMonate } from "../../planenSmart/pruefung/pruefung.js";   // S6-PLANEN (V5 §7.5), clé josan:zwilling_eins_1223 ; AUS : rien de rendu
 import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
@@ -39,8 +40,10 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, vormonate = null,
   // Clause 419 ④ : les semaines payees au-dela du seuil sur leur estimation
   // (`verbrauchPruefPunkte`), deja sous la forme d une anomalie « mittel ».
-  kraftstoffVerbrauch = [], konstatOffen = 0, bstStand = null, abschluss = null }) {   // R35 W2′ : le mois clos (abschlussRepository.fuerMonat)
+  kraftstoffVerbrauch = [], konstatOffen = 0, bstStand = null, abschluss = null,
+  profil = "", relais = null, darf = false }) {   // R35 W2′ : le mois clos (abschlussRepository.fuerMonat)
   const [erklaertFuer, setErklaertFuer] = useState(null);
+  const [smart] = useState(planenSmartAn), [heute] = useState(heuteIso);   // S6 : lue une fois au montage
   // §7.5.3 — « au choix d'un onglet » : par cause, ou par personne.
   const [nach, setNach] = useState("ursache");
 
@@ -112,6 +115,12 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     }));
     return pruefGedaechtnis([{ monat, anomalien }, ...vergangen]);
   }, [vormonate, monat, anomalien, statusMap, sd]);
+  // S6 (V5 §7.5.4 à §7.5.6) : le champ de question et la mémoire des chantiers lisent les mêmes lignes et les mêmes points que ce panneau.
+  const welt = useMemo(() => {
+    if (!smart) return null;
+    const vergangen = vergangeneMonate({ vormonate, statusMap, sd, heute });
+    return { zeilen, punkte, kopf, res, monat, sd, heute, vergangen, orte: gedaechtnisOrte([{ monat, zeilen, res }, ...vergangen]) };
+  }, [smart, vormonate, statusMap, sd, heute, zeilen, punkte, kopf, res, monat]);
   const bereit = blocker.gesamt === 0;
 
   return (
@@ -145,6 +154,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                 </span>))}
             </span>}
         </div>
+        {smart ? <><PruefVorschau monat={monat} heute={heute} punkte={punkte} zeilen={zeilen} abschluss={abschluss} /><PruefFrage welt={welt} onZiel={onZiel} darf={darf} /></> : null}
         <div className="hint">{tt("Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist.")}</div>
 
         {/* La simulation AVANT clôture : la masse, ce qui reste ouvert, et
@@ -215,7 +225,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                     <span className="pa-label">{tt("Zuständig")}:</span>
                     {g.verantwortlich.map((r) => <span key={r} className="kf-chip grau">{tt(verantwortlichWort(r))}</span>)}
                   </div>
-                  <div className="fns">{g.personen.join(", ")}</div>
+                  <div className="fns">{g.personen.join(", ")}</div>{smart ? <PruefGeste gruppe={g} zeilen={zeilen} monat={monat} profil={profil} relais={relais} darf={darf} onZiel={onZiel} /> : null}
                 </div>);
             })}
           </div>}
@@ -330,6 +340,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                   </div>))}
               </div>
               : <div className="fns">{tt("Nichts wiederholt sich in den gelesenen Monaten.")}</div>}
+          {smart && welt ? <PruefOrte orte={welt.orte} /> : null}
           {gedaechtnis.gemessen
             ? <div className="fns">{tt("Vorschüsse und Kraftstoff-Abzüge der Vormonate werden hier nicht nachgelesen.")}</div>
             : null}

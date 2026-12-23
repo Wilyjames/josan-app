@@ -1,7 +1,8 @@
 // ZWILLING NACH PLANSPIEL 1223 · Z4-ABLAEUFE : le geste qui débloque une étape, son bouton et où il mène. PUR : rien n'est ouvert ni écrit ici.
 //  art : « weitergeben » (écrit, sur le clic, avec les droits d'aujourd'hui) · « vertretung » (l'onglet) · « schirm » (l'écran où ce travail se fait) · « detail ».
 //  Suit gesteFuer du Planspiel (plan1222/ablaeufe/gesten.js) et les lieux de WO_FUNKTION / WO_PROFIL (tagesbericht/ablaufSicht.js), avec la vue exacte.
-//  Une chaîne se règle depuis « Lage › Ketten » : le bouton dit « ansehen », il ne promet pas le oui lui-même.
+//  Une chaîne : son oui se donne ici (KetteJa.jsx) quand la main de l'app est là et que le profil a le droit de ce pas (`e.hand.recht`) ; sinon « Lage », où le
+//  bouton dit « ansehen » : il ne promet pas un oui que la personne ne peut pas donner.
 //  La paie n'est jamais ouverte d'ici ; un écran sans droit non plus : il reste le détail de l'étape.
 import { DISPO_ALLOW } from "../../../lib/roles.js";
 
@@ -24,10 +25,11 @@ export function schirmFuer({ jetzt = "", name = "", funktion = null, profile = [
 }
 
 /** @param e l'entrée de sicht.js ; @param drole le profil courant (null : aucun filtre, la coque juge) → { art, text, schirm?, ort? } */
-export function gesteFuer(e, drole = null) {
+export function gesteFuer(e, drole = null, hand = false) {
   const darf = (v) => !!v && (!drole || (DISPO_ALLOW[drole] || []).includes(v));
   const oder = (text, schirm) => (darf(schirm) ? { art: "schirm", text, schirm, ort: SCHIRM_NAME[schirm] } : { art: "detail", text: "Schritt ansehen" });
   if (e.lohn) return { art: "detail", text: "Schritt ansehen" };
+  if (e.kette && hand && e.hand && e.hand.recht) return { art: "ja", text: e.stand === "fehlgeschlagen" ? "Schritt wiederholen" : "Ja geben" };
   if (e.kette) return oder(e.stand === "zu_genehmigen" ? "Freigabe ansehen" : e.stand === "fehlgeschlagen" ? "Fehler ansehen" : e.stand === "blockiert" ? "Vorbedingung ansehen" : "Ablauf öffnen", "lage");
   if (e.niemand) return { art: "vertretung", text: "Vertretung bestimmen" };
   if (e.wartet) return { art: "weitergeben", text: `Weitergeben an ${e.wer}` };

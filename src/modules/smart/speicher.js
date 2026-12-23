@@ -35,6 +35,8 @@ export function auftragsbuchServerAn(karte = null) {
 
 let KONTO = null; let KONTO_LOKAL = null; let LETZTES_LADEN = 0;
 const LADE_ABSTAND_MS = 60 * 1000;
+/** S5 (23.12) : clé josan:zwilling_eins_1223 AN et dernier passage réussi : on relit après 10 min, ou au retour sur l'app. */
+const LADE_RUHE_MS = 10 * 60 * 1000;
 
 async function rpc(name, args) {
   const supabase = await sbLaden();
@@ -93,13 +95,13 @@ function gedNachholen() {
 export function geraeteSpeicher({ karte = null, jetzt = Date.now() } = {}) {
   const unter = ch3Speicher({ karte, jetzt });
   if (!unter || !gedaechtnisServerAn(karte)) return unter;
-  if (!GED || GED_UNTER !== unter) { GED = gedaechtnisSpeicher({ lokal: unter, rpc, konto: kontoId, melden }); GED_UNTER = unter; GED_LADEN = 0; }
-  if (jetzt - GED_LADEN >= LADE_ABSTAND_MS) {
+  if (!GED || GED_UNTER !== unter) { GED = gedaechtnisSpeicher({ lokal: unter, rpc: tuer, konto: kontoId, melden }); GED_UNTER = unter; GED_LADEN = 0; }
+  if (jetzt - GED_LADEN >= abstand(GED_GUT, karte)) {
     // N1 (13.12) : josan_gedaechtnis_lesen comptait des coupures (« netz », 78 en 9 jours) : la lecture partait aussi
     //  hors ligne ou onglet caché. Alors on n'envoie rien et on reprend UNE fois au retour du réseau ou de l'onglet ;
     //  la copie de l'appareil reste ce qu'elle est (rien d'effacé, aucun message technique).
     if (!netzBereit()) { gedNachholen(); return GED; }
-    GED_LADEN = jetzt; const warBereit = GED.bereit; GED.laden().then(() => { if (!warBereit && GED && GED.bereit) melden(); }, () => {});
+    GED_LADEN = jetzt; GED_GUT = false; const warBereit = GED.bereit; const g = GED; GED.laden().then((ok) => { if (GED === g) GED_GUT = ok === true; if (!warBereit && GED && GED.bereit) melden(); }, () => {});
   }
   return GED;
 }
@@ -107,8 +109,8 @@ export function geraeteSpeicher({ karte = null, jetzt = Date.now() } = {}) {
 function ch3Speicher({ karte = null, jetzt = Date.now() } = {}) {
   const lokal = lokalSpeicher();
   if (!lokal || !auftragsbuchServerAn(karte)) return lokal;
-  if (!KONTO || KONTO_LOKAL !== lokal) { KONTO = kontoSpeicher({ lokal, rpc, konto: kontoId, melden }); KONTO_LOKAL = lokal; LETZTES_LADEN = 0; }
-  if (jetzt - LETZTES_LADEN >= LADE_ABSTAND_MS) { LETZTES_LADEN = jetzt; const warBereit = KONTO.bereit; const k = KONTO; KONTO.laden().then(() => { if (!warBereit && KONTO && KONTO.bereit) melden(); }, () => {}); kontoId().then((id) => { if (KONTO === k && id) KONTO_GELADEN_FUER = id; }, () => {}); } else kontoPruefen();   // AUDIT2-1113 A2-outils-03 (voir la fin du fichier)
+  if (!KONTO || KONTO_LOKAL !== lokal) { KONTO = kontoSpeicher({ lokal, rpc: tuer, konto: kontoId, melden }); KONTO_LOKAL = lokal; LETZTES_LADEN = 0; }
+  if (jetzt - LETZTES_LADEN >= abstand(KONTO_GUT, karte)) { LETZTES_LADEN = jetzt; KONTO_GUT = false; const warBereit = KONTO.bereit; const k = KONTO; KONTO.laden().then((ok) => { if (KONTO === k) KONTO_GUT = ok === true; if (!warBereit && KONTO && KONTO.bereit) melden(); }, () => {}); kontoId().then((id) => { if (KONTO === k && id) KONTO_GELADEN_FUER = id; }, () => {}); } else kontoPruefen();   // AUDIT2-1113 A2-outils-03 (voir la fin du fichier)
   return KONTO;
 }
 
@@ -131,4 +133,33 @@ function kontoPruefen() {
     KONTO_GELADEN_FUER = id;
     k.laden().then(() => melden(), () => {});
   }, () => {});
+}
+
+// ============================================================
+//  S5-LAGE · 23.12.2026 — UNE LECTURE, PUIS LE CALME (clé josan:zwilling_eins_1223 ; éteinte : tout ce qui précède).
+//  Les cinq listes viennent d'une seule réponse (`kontoEinmal.js`). Après un passage réussi, on ne relit plus chaque
+//  minute : au retour sur l'app (onglet, téléphone rallumé) si la dernière lecture a plus d'une minute, sinon après
+//  dix minutes. Un passage raté se reprend après une minute, comme hier. Une écriture en conflit relit toujours.
+// ============================================================
+import { kontoEinmal } from "./kontoEinmal.js";
+import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
+import { ZWILLING_EINS_SCHALTER } from "../planspielFassung/josan/schalter.js";
+let KONTO_GUT = false; let GED_GUT = false; let HOERT = false;
+const einsAn = (karte = null) => (karte ? karte[ZWILLING_EINS_SCHALTER] === "an" : zwillingEinsAn());
+const tuer = kontoEinmal({ rpc, konto: kontoId, an: () => einsAn() });
+function abstand(gut, karte) {
+  if (!einsAn(karte)) return LADE_ABSTAND_MS;
+  zurueckHoeren();
+  return gut ? LADE_RUHE_MS : LADE_ABSTAND_MS;
+}
+function zurueckHoeren() {
+  if (HOERT || typeof document === "undefined" || typeof document.addEventListener !== "function") return;
+  HOERT = true;
+  document.addEventListener("visibilitychange", () => {
+    if (!einsAn() || !netzBereit()) return;
+    const jetzt = Date.now();
+    if (jetzt - Math.max(LETZTES_LADEN, GED_LADEN) < LADE_ABSTAND_MS) return;
+    KONTO_GUT = false; GED_GUT = false;
+    geraeteSpeicher({ jetzt });
+  });
 }

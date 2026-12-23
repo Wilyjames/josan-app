@@ -4,7 +4,7 @@
 //  Tout ce que montrait l'onglet d'hier (propositions, modèles, réglages) reste un clic plus loin : `weiteres`, monté seulement s'il est ouvert.
 //  Écrire : seulement « weitergeben » et « abbrechen », les gestes d'aujourd'hui (ablaufGesten), sur un clic, avec les droits d'aujourd'hui.
 // ============================================================
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { Zn, ZnAbschnitt, ZnKnopf, ZnStand } from "../kern/Karten.jsx";
@@ -14,6 +14,7 @@ import { zuerst as ZUERST, danach as DANACH, hoeren as HOEREN } from "./laden.js
 import { gemerkt, merken } from "./gemerkt.js";
 import "./ablaeufe.css";
 
+const KetteJa = lazy(() => import("./KetteJa.jsx"));
 const SEITE = 20;
 const uhrzeit = (ms) => new Date(ms).toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
 /** Le début de l'écran sous l'en-tête. Seulement la surface qui défile vraiment : scrollIntoView décalerait aussi la coque de l'app (bande blanche en haut). */
@@ -44,7 +45,7 @@ function Karte({ e, erste, laeuft, alt, onOeffnen, onGeste }) {
         <p className="abn-satz"><b>{tt("Bei")}:</b> {e.wer}{e.seit ? `, ${tt("seit")} ${e.seit.text}` : ""}</p>
         {e.haengt.length ? <p className="abn-satz"><b>{tt("Es hängt")}:</b> {e.haengt[0]}</p> : null}
       </div>
-      {e.geste ? <GesteKnopf e={e} haupt={erste} laeuft={laeuft || (alt && e.geste.art === "weitergeben")} onGeste={onGeste} /> : null}
+      {e.geste ? <GesteKnopf e={e} haupt={erste} laeuft={laeuft || (alt && ["weitergeben", "ja"].includes(e.geste.art))} onGeste={onGeste} /> : null}
     </li>
   );
 }
@@ -64,7 +65,7 @@ function Schritte({ schritte, wartet = false }) {
   );
 }
 
-function Detail({ e, mein, zurueck, onErledigt, laeuft, darf, onZurueck, onGeste, onAbbrechen, onKatalog }) {
+function Detail({ e, ja, mein, zurueck, onErledigt, laeuft, darf, onZurueck, onGeste, onAbbrechen, onKatalog }) {
   const [frage, setFrage] = useState(false), [grund, setGrund] = useState("");
   return (
     <>
@@ -79,9 +80,10 @@ function Detail({ e, mein, zurueck, onErledigt, laeuft, darf, onZurueck, onGeste
           {e.frist ? <p className="abn-satz"><b>{tt("Frist")}:</b> {e.frist}</p> : null}
           {e.haengt.length ? <div className="abn-satz"><b>{tt("Es hängt")}:</b> {e.haengt.join(" ")}</div> : null}
           {e.endet ? <p className="abn-satz"><b>{tt("Fertig, wenn")}:</b> {e.endet}</p> : null}
-          {e.geste && e.geste.art !== "detail" && (darf || e.geste.art === "schirm") ? <GesteKnopf e={e} haupt={!mein} laeuft={laeuft} onGeste={onGeste} /> : null}
+          {ja ? null : e.geste && e.geste.art !== "detail" && (darf || ["schirm", "ja"].includes(e.geste.art)) ? <GesteKnopf e={e} haupt={!mein} laeuft={laeuft} onGeste={onGeste} /> : null}
           {mein && mein.weiter ? <Knopf art="prim" data-geste="abn-erledigt-weiter" disabled={laeuft} onClick={() => onErledigt(mein, true)}>{tt(mein.weiter)}</Knopf> : null}
           {mein ? <Knopf art={mein.weiter ? null : "prim"} data-geste="abn-erledigt" disabled={laeuft} onClick={() => onErledigt(mein, false)}>{tt("Erledigt melden")}</Knopf> : null}
+          {ja}
         </section>
         <section className="abn-kasten" data-anker="abn.schritte"><h3>{tt("Alle Schritte")}</h3><Schritte schritte={e.schritte} wartet={e.wartet} /></section>
       </div>
@@ -125,10 +127,11 @@ function Katalog({ einer, setEiner }) {
  * @param weiteres   () => l'écran d'hier (propositions, modèles, réglages), rendu seulement une fois ouvert
  * @param onVertretung () => l'onglet « Vertretung » ; `oeffneSchirm(vue)` : la porte de navigation de l'app
  * @param neuer      () => le formulaire « Neuer Ablauf » d'aujourd'hui, à un clic
+ * @param hand       handRecht(profil) : le oui d'une chaîne peut se donner ici ; `handPorten` : bancs
  * @param einzeln    un seul Ablauf : son détail, sans liste (autres écrans du Zwilling : AblaufEinzelnHost) ; `onSchliessen` : le retour
  * @param quellen    bancs : les lectures déjà faites (aucune lecture)
  */
-export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ich = {}, darf = false, weiteres = null, quellen = null, lesen = ZUERST, nachlesen = DANACH, hoeren = HOEREN, gesten = null, onVertretung = null, oeffneSchirm = schirmOeffnen, neuer = null, einzeln = null, onSchliessen = null }) {
+export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ich = {}, darf = false, weiteres = null, quellen = null, lesen = ZUERST, nachlesen = DANACH, hoeren = HOEREN, gesten = null, onVertretung = null, oeffneSchirm = schirmOeffnen, neuer = null, hand = null, handPorten = null, einzeln = null, onSchliessen = null }) {
   const [q, setQ] = useState(quellen), [ansicht, setAnsicht] = useState("laufend"), [filter, setFilter] = useState("alle"), [offen, setOffen] = useState(einzeln), [einer, setEiner] = useState(null);
   const [mehr, setMehr] = useState(SEITE), [meldung, setMeldung] = useState(null), [laeuft, setLaeuft] = useState(false), sperre = useRef(false), wurzel = useRef(null);
   const [uhr] = useState(() => berlinTag(new Date())), heute = heuteVorgabe || uhr;
@@ -142,13 +145,14 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
     const weg = hoeren(() => { if (lebt) holen(); });
     return () => { lebt = false; ruhe(); weg(); };
   }, [quellen, holen, nachlesen, hoeren, heute]);
-  const frisch = useMemo(() => (q ? ablaeufeSicht(q, { heute, profil, darf }) : null), [q, heute, profil, darf]);
+  const frisch = useMemo(() => (q ? ablaeufeSicht(q, { heute, profil, darf, hand }) : null), [q, heute, profil, darf, hand]);
   // rien de lu encore, ou lecture tombée : le dernier résultat gardé, avec son heure ; lire et ouvrir, jamais écrire dessus
   const alt = !!frueher && !(frisch && frisch.gelesen), s = alt ? frueher.sicht : frisch;
   useEffect(() => { if (quellen || !frisch || !frisch.gelesen || (q && q.alt)) return undefined; const t = setTimeout(() => merken({ sicht: frisch, ich, profil, heute }), 300); return () => clearTimeout(t); }, [quellen, frisch, q, ich, profil, heute]);
-  const e = offen && s ? s.eintraege.find((x) => x.id === offen) || null : null;
+  // après un oui, la chaîne avance ou se termine : les étapes suivent, la carte du oui reste avec son résultat et son « Rückgängig » jusqu'à ce qu'on la ferme
+  const [ja, setJa] = useState(null), e = (offen && s ? s.eintraege.find((x) => x.id === offen) || null : null) || ja;
   const nachOben = () => zumAnfang(wurzel.current);
-  const oeffnen = (id) => { setOffen(id); setMeldung(null); nachOben(); };
+  const oeffnen = (id) => { setJa(null); setOffen(id); setMeldung(null); nachOben(); };
   const tun = async (fn, ok) => {
     if (sperre.current) return;
     sperre.current = true; setLaeuft(true); setMeldung(null);
@@ -160,6 +164,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
   };
   const geste = (x) => { const a = x.geste.art;
     if (a === "weitergeben") return alt ? undefined : tun((g) => g.leitungWeitergeben({ ketteId: x.id, nr: x.nr, ich }), "Weitergegeben.");
+    if (a === "ja") { if (!alt) { setMeldung(null); setOffen(x.id); setJa(x); nachOben(); } return undefined; }
     if (a === "vertretung" && onVertretung) return onVertretung();
     if (a === "schirm") return oeffneSchirm(x.geste.schirm);
     return oeffnen(x.id); };
@@ -167,7 +172,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
   const liste = s ? s.eintraege.filter(FILTER.find((f) => f[0] === filter)[3]) : [];
   const sicht = liste.slice(0, mehr);
   const nicht = s ? [...(frisch || s).nichtGelesen, ...(q && q.alt ? ["Die letzte Aktualisierung hat nicht geklappt. Du siehst den Stand davor."] : [])] : [];
-  const wechsel = (a) => { setAnsicht(a); setOffen(null); setEiner(null); };
+  const wechsel = (a) => { setJa(null); setAnsicht(a); setOffen(null); setEiner(null); };
   return (
     <div ref={wurzel} className="abn-rahmen"><Zn className="zn abn" aria-label={tt("Abläufe")} data-anker="abn">
       {!e && !einer && !einzeln ? <nav className="abn-wahl" aria-label={tt("Ansicht")}>
@@ -175,7 +180,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
       </nav> : null}
       {meldung ? <p className="abn-meldung" data-fehler={meldung.fehler ? "" : undefined} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       {ansicht === "katalog" ? <Katalog einer={einer} setEiner={(id) => { setEiner(id); nachOben(); }} /> : ansicht === "mehr" || ansicht === "neu" ? null : e
-        ? <Detail key={e.id} e={e} mein={meinSchritt(q, e.id, e.nr, ich)} onErledigt={(m, weiter) => tun((g) => g.weitergeben({ aufgabeId: m.aufgabeId, ich, heute, mitWeitergabe: weiter }), (r) => (weiter && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet."))} laeuft={laeuft || alt} darf={darf} zurueck={einzeln ? "Zurück" : "Alle laufenden Abläufe"} onZurueck={() => (einzeln && onSchliessen ? onSchliessen() : setOffen(null))} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
+        ? <Detail key={e.id} e={e} ja={ja ? <Suspense fallback={<p className="abn-klein" role="status">{tt("Wird gelesen …")}</p>}><KetteJa kette={ja.hand} porten={handPorten} onFertig={() => { holen(); }} onZu={() => setJa(null)} /></Suspense> : null} mein={meinSchritt(q, e.id, e.nr, ich)} onErledigt={(m, weiter) => tun((g) => g.weitergeben({ aufgabeId: m.aufgabeId, ich, heute, mitWeitergabe: weiter }), (r) => (weiter && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet."))} laeuft={laeuft || alt} darf={darf} zurueck={einzeln ? "Zurück" : "Alle laufenden Abläufe"} onZurueck={() => { setJa(null); return einzeln && onSchliessen ? onSchliessen() : setOffen(null); }} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
           onGeste={geste} onAbbrechen={(x, grund) => tun((g) => g.abbrechen({ ketteId: x.id, grund, ich }), "Ablauf abgebrochen.")} />
         : einzeln ? <><Knopf art="text" data-geste="abn-zurueck" onClick={() => (onSchliessen ? onSchliessen() : undefined)}>‹ {tt("Zurück")}</Knopf><p className="abn-kasten" role="status">{tt(!s ? "Wird gelesen …" : s.gelesen ? "Dieser Ablauf läuft nicht mehr." : "Dieser Ablauf ist nicht gelesen.")}</p></>
         : <>
