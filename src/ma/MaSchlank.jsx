@@ -68,6 +68,7 @@ const S = {
 // MSK.A — le jour d'aujourd'hui, calculé ici : ce fichier n'importe rien de `src/` (F4). Même calcul que
 // `lib/dates.js#isoDay`, sur l'horloge du téléphone (MSP.2 : les téléphones sont à l'heure allemande).
 const heuteIso = (d = new Date()) => { const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+const jetztUhr = (d = new Date()) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const tagKurz = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? `${WT[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)).getUTCDay()]} ${m[3]}.${m[2]}.` : ""; };
 
@@ -116,7 +117,7 @@ export default function MaSchlank(props) {
 
   // Z4 (perf:ma_heute_sofort_1223, AUS : rien de ceci) — aucune carte de CE compte pour AUJOURD'HUI sur ce téléphone, ou une carte sans Schicht
   // aujourd'hui (l'app y oublie, 6 h après son début, une Schicht du jour) : on la demande au serveur ; pas de réponse → « nicht gelesen ».
-  const [sofort, setSofort] = useState(() => (schale && heuteBlockAn() && heuteSofortAn() && !(heuteKarteLesen({ konto: account && account.id, heute: heuteIso() }) || {}).heute ? { laeuft: true } : null));
+  const [sofort, setSofort] = useState(() => (schale && heuteBlockAn() && heuteSofortAn() && !(heuteKarteLesen({ konto: account && account.id, heute: heuteIso(), uhr: jetztUhr() }) || {}).heute ? { laeuft: true } : null));
   const fragt = !!(sofort && sofort.laeuft), kontoId = account && account.id, maId = account && account.mitarbeiter_id;
   useEffect(() => {
     if (!fragt) return undefined;
@@ -144,7 +145,7 @@ export default function MaSchlank(props) {
   const jetzt = gewaehlt || (typeof window !== "undefined" && /^\/ma\/([a-z]+)/.exec(window.location.pathname || "")?.[1]) || MA_START_REITER;
   const name = (account && (account.name || account.anzeigename)) || "";
   // MSK.A : clé AUS → null, la coque d'hier à l'octet ; AN → la carte de CE compte pour AUJOURD'HUI (téléphone partagé).
-  const gemerkt = heuteBlockAn() ? heuteKarteLesen({ konto: account && account.id, heute: heuteIso() }) : null;
+  const gemerkt = heuteBlockAn() ? heuteKarteLesen({ konto: account && account.id, heute: heuteIso(), uhr: jetztUhr() }) : null;
   const heuteBlock = heuteBlockAn() && !fragt ? <HeuteBlock karte={(sofort && sofort.karte) || (sofort && gemerkt ? { ...gemerkt, unklar: true } : gemerkt)} /> : null;   // fragt : « Wird geladen … » steht darunter, noch kein Urteil
   const schirm = (
     <div className="ma-schlank" data-anker="ma-schlank" ref={schaleRef} style={voll ? S.davor : undefined}>

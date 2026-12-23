@@ -3,7 +3,7 @@
 //  ⑤ nachApp attend l'écran ; ⑥ AUS : la coque d'hier.
 import { describe, expect, it, vi } from "vitest";
 vi.mock("../../supabase.js", () => ({ supabase: null }));
-import { karteAusAntwort, heuteSofortLesen, wochenTagsAb, WOCHEN } from "../../ma/heuteSofort.js";
+import { karteAusAntwort, heuteSofortLesen, wochenTagsAb, wocheVorher, WOCHEN } from "../../ma/heuteSofort.js";
 import { appHatEtwas, heuteSofortAn, MA_HEUTE_SOFORT_SCHALTER, SCHALTER_GEMERKT_KEY } from "../../ma/maSchale.js";
 import { schirmDa } from "../../legacy/nachApp.js";
 import { GEMERKTE_SCHALTER } from "../../data/backendFlag.js";
@@ -50,6 +50,22 @@ describe("② ce qui n'est pas lu ne se dit pas", () => {
   });
   it("un trou dans les semaines : la suivante d'après le trou ne se dit pas", () => {
     expect(karte(antwort([w, null, woche(new Date(2027, 0, 4, 12), { 0: "07:00-15:00" })])).naechste).toBeNull();
+  });
+});
+describe("②b l'équipe de nuit (même règle que la carte de l'app)", () => {
+  const um = (d, h, m = 0) => new Date(2026, 11, d, h, m);
+  it("mercredi 01:00 : la Schicht de mardi soir ; 06:00 : celle d'aujourd'hui", () => {
+    const r = antwort([woche(MO, { 1: "22:00-06:00", 2: "22:00-06:00" })]);
+    expect(karte(r, 0, { jetzt: um(23, 1) })).toMatchObject({ heute: { zeit: "22:00-06:00" }, naechste: { tag: "2026-12-23", zeit: "22:00-06:00" } });
+    expect(karte(r, 0, { jetzt: um(23, 6) })).toMatchObject({ heute: { zeit: "22:00-06:00" }, naechste: null });
+  });
+  it("lundi 01:00 : la semaine d'avant est demandée ; pas lue, la coque ne dit rien", async () => {
+    const VOR = new Date(2026, 11, 14, 12), r = antwort([woche(MO, { 2: "07:00-15:00" })]), v = woche(VOR, { 6: "22:00-06:00" });
+    expect(wocheVorher(um(21, 1))).toBe(weekTagFor(VOR)); expect(wocheVorher(um(21, 12))).toBe(null); expect(wocheVorher(um(22, 1))).toBe(null);
+    expect(karte(r, 0, { jetzt: um(21, 1) })).toBeNull();
+    r["plan:week:" + weekTagFor(VOR)] = { ...r["plan:week:" + weekTagFor(MO)], value: JSON.stringify(v) };
+    expect(karte(r, 0, { jetzt: um(21, 1) })).toMatchObject({ heute: { zeit: "22:00-06:00" }, naechste: { tag: "2026-12-23" } });
+    const rufe = []; await heuteSofortLesen({ konto: KONTO, maId: ID, jetzt: um(21, 1), client: { rpc: (_n, a) => { rufe.push(a.p_keys); return Promise.resolve({ data: r, error: null }); } } }); expect(rufe[0]).toContain("plan:week:" + weekTagFor(VOR));
   });
 });
 describe("③ la demande", () => {
