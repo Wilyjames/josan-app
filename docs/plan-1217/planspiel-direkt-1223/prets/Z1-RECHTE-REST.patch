@@ -1,0 +1,153 @@
+diff --git a/src/modules/planspiel1215/host/plan1222/ville-autopilot/Lage.jsx b/src/modules/planspiel1215/host/plan1222/ville-autopilot/Lage.jsx
+index 00fc0bebd16..a428635025d 100644
+--- a/src/modules/planspiel1215/host/plan1222/ville-autopilot/Lage.jsx
++++ b/src/modules/planspiel1215/host/plan1222/ville-autopilot/Lage.jsx
+@@ -2,6 +2,7 @@
+ // nombres (zahlen.js). Aucun mouvement ; un geste n'écrit qu'au clic, par la porte existante, Geschäftsführung seule.
+ import { useState } from "react";
+ import { tt } from "../../../../../i18n.js";
++import { nurAnsehen } from "../../../../../lib/planspielRecht1223.js";
+ import { linkAdresse } from "../../../../../lib/navigation/adresse.js";
+ 
+ const ZEIGE = 6, SELBST = linkAdresse("/mein_zwilling");
+@@ -11,11 +12,11 @@ export function Wache({ m, laeuft, onNeu, onStopp, onStart, onWeiter }) {
+     <h4>{tt("Darf er weitermachen?")}</h4>
+     {m.gut ? <p>{tt("Ja. Der Motor läuft, kein Bereich ist angehalten, und kein Schritt ist mehrmals hintereinander gescheitert.")}</p> : null}
+     {m.gestoppt.map((x) => <div key={x.bereich} className="vw-karte" data-art="gestoppt" data-bereich={x.bereich}><b>{`${x.name}: ${tt("angehalten")}`}</b><p>{tt("Er schlägt hier nur noch vor und macht nichts mehr selbst. Was schon gesendet ist, bleibt sichtbar. Fällige Schritte macht ihr selbst.")}</p>
+-      <p className="vw-gesten"><a className="va-knopf" href={SELBST}>{tt("Selbst weitermachen")}</a>{m.darf ? <button type="button" className="va-knopf" data-geste="autopilot-start" disabled={laeuft} onClick={() => onStart(x)}>{tt("Wieder starten, wie für alle Bereiche")}</button> : <small>{tt("Wieder starten kann nur die Geschäftsführung.")}</small>}</p></div>)}
++      <p className="vw-gesten"><a className="va-knopf" href={SELBST}>{tt("Selbst weitermachen")}</a>{m.darf ? <button type="button" className="va-knopf" data-geste="autopilot-start" disabled={laeuft} onClick={() => onStart(x)}>{tt("Wieder starten, wie für alle Bereiche")}</button> : <small>{tt(nurAnsehen("Wieder starten kann nur die Geschäftsführung."))}</small>}</p></div>)}
+     {m.karten.map((k) => <div key={k.id} className="vw-karte" data-art={k.art}><b>{k.titel}</b><p>{k.was}</p><p>{k.folge}</p><p>{k.tun}</p>
+       <p className="vw-gesten">{k.neu ? <button type="button" className="va-knopf" onClick={onNeu}>{tt("Neu lesen")}</button> : <a className="va-knopf" href={SELBST}>{tt("Selbst weitermachen")}</a>}
+-        {k.weiter ? k.weiter.darf ? <button type="button" className="va-knopf" data-geste="autopilot-weiter" disabled={laeuft || m.alt} onClick={() => onWeiter(k.weiter)}>{tt("Wieder selbst machen lassen")}</button> : <small>{tt("Das kann nur die Geschäftsführung.")}</small> : null}
+-        {stoppen(k.bereich) ? <button type="button" className="va-knopf" data-geste="autopilot-stopp" disabled={laeuft || m.alt} title={m.alt ? tt("Diese Zahlen sind alt. Erst „Neu lesen“ antippen.") : undefined} onClick={() => onStopp(k.bereich)}>{tt("Bereich anhalten")}</button> : k.bereich && !m.darf ? <small>{tt("Anhalten kann nur die Geschäftsführung.")}</small> : null}</p></div>)}
++        {k.weiter ? k.weiter.darf ? <button type="button" className="va-knopf" data-geste="autopilot-weiter" disabled={laeuft || m.alt} onClick={() => onWeiter(k.weiter)}>{tt("Wieder selbst machen lassen")}</button> : <small>{tt(nurAnsehen("Das kann nur die Geschäftsführung."))}</small> : null}
++        {stoppen(k.bereich) ? <button type="button" className="va-knopf" data-geste="autopilot-stopp" disabled={laeuft || m.alt} title={m.alt ? tt("Diese Zahlen sind alt. Erst „Neu lesen“ antippen.") : undefined} onClick={() => onStopp(k.bereich)}>{tt("Bereich anhalten")}</button> : k.bereich && !m.darf ? <small>{tt(nurAnsehen("Anhalten kann nur die Geschäftsführung."))}</small> : null}</p></div>)}
+     {!m.gut && !m.karten.length && !m.gestoppt.length ? <p>{tt("Das ist hier nicht vollständig zu beurteilen.")}</p> : null}
+     {m.unklar.length ? <p className="va-leise">{`${tt("Nicht gelesen")}: ${m.unklar.join(", ")}.`}</p> : null}
+   </section>;
+diff --git a/src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx b/src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx
+index 0b80b3dc6eb..3dd8d56d088 100644
+--- a/src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx
++++ b/src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx
+@@ -23,6 +23,7 @@ import { Treppe } from "./Treppe.jsx";
+ import { treppeModell } from "./treppe.js";
+ import { strasseModell } from "./strasse.js";
+ import { autopilotOrt, villeAutopilotBildAn } from "./schalter.js";
++import { nurAnsehen } from "../../../../../lib/planspielRecht1223.js";
+ import { AUTOPILOT_CSS } from "./stil.js";
+ 
+ function Durchgang({ l, onNeu }) {
+@@ -67,7 +68,7 @@ export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = n
+   };
+   const ficheZusatz = (F) => {
+     const x = F.aufstieg; if (!x || (x.art !== "hoch" && x.art !== "runter")) return null;
+-    if (!m.aufstieg.darf) return <p className="el-wer">{tt("Die Stufe stellt nur die Geschäftsführung ein.")}</p>;
++    if (!m.aufstieg.darf) return <p className="el-wer">{tt(nurAnsehen("Die Stufe stellt nur die Geschäftsführung ein."))}</p>;
+     return <button type="button" className="el-geste" data-geste="autopilot-stufe" disabled={laeuft || m.wache.alt} title={m.wache.alt ? tt("Diese Zahlen sind alt. Erst „Neu lesen“ antippen.") : undefined} onClick={() => stelle({ id: x.id, titel: x.titel, von: x.stufe, nach: x.ziel, eigen: x.gesetzt, grund: `Verlauf: ${verlaufText(x.verlauf)}` })}>{`${tt("Übernehmen")}: ${tt("Stufe")} ${x.ziel}`}</button>;
+   };
+   return (
+diff --git a/src/modules/planspiel1215/host/plan1222/ville-autopilot/__tests__/ville-autopilot-chromium.test.js b/src/modules/planspiel1215/host/plan1222/ville-autopilot/__tests__/ville-autopilot-chromium.test.js
+index e4d73bd8e3b..2cc265ae2c6 100644
+--- a/src/modules/planspiel1215/host/plan1222/ville-autopilot/__tests__/ville-autopilot-chromium.test.js
++++ b/src/modules/planspiel1215/host/plan1222/ville-autopilot/__tests__/ville-autopilot-chromium.test.js
+@@ -51,7 +51,7 @@ describe("K7 · l'autopilote dans Chromium", () => {
+     expect(fehler).toEqual([]); await p.close();
+   }, 60000);
+   it("sans le droit : pas de bouton ; un refus du serveur se dit ; la sortie mène au Gedächtnis", async () => {
+-    const a = await seite(1440, { OHNE: true }); await a.p.evaluate(() => document.querySelector('[data-oid="stufe:k_hoch"]').click()); expect(await a.p.textContent(".el-fiche")).toMatch(/nur die Geschäftsführung/); expect(await a.p.locator('[data-geste="autopilot-stufe"]').count()).toBe(0); await a.p.close();
++    const a = await seite(1440, { OHNE: true }); await a.p.evaluate(() => document.querySelector('[data-oid="stufe:k_hoch"]').click()); expect(await a.p.textContent(".el-fiche")).toMatch(/Nur ansehen\. Freigeben kann der Administrator\./); expect(await a.p.locator('[data-geste="autopilot-stufe"]').count()).toBe(0); await a.p.close();
+     const { p } = await seite(1440, { NEIN: "Noch zu wenig Verlauf." }); await p.evaluate(() => document.querySelector('[data-oid="stufe:k_hoch"]').click()); await p.click('[data-geste="autopilot-stufe"]'); await p.waitForSelector(".va-meldung[data-fehler]"); expect(await p.textContent(".va-meldung")).toMatch(/Noch zu wenig Verlauf/); expect(await p.locator('[data-geste="autopilot-zurueck"]').count()).toBe(0);
+     await p.evaluate(() => document.querySelector(".gb-tor[data-aus]").click()); expect(await p.evaluate(() => window.ziele)).toEqual(["org.gedaechtnis"]); await p.close();
+   }, 60000);
+diff --git a/src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js b/src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js
+index 70702f14467..ad9c26c7793 100644
+--- a/src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js
++++ b/src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js
+@@ -16,6 +16,7 @@ import { PLANSPIEL_LEITUNG } from "../../schalter.js";
+ import { ja, neinText } from "../../../gesten/autonomie.js";
+ import { selbstPorten } from "../../../../zwillingRegler/selbst/selbst.js";
+ import { ja as selbstJa, neinText as selbstNein } from "../../../gesten/selbst.js";
++import { lesenDarf, nurAnsehen, planspielRechteAn } from "../../../../../lib/planspielRecht1223.js";
+ import { TAGE } from "./spuren.js";
+ import { ganz } from "../motor/_form.js";
+ 
+@@ -31,7 +32,7 @@ export const AUTOPILOT_LESER = Object.freeze({ faelle: () => faellePorten(rpc).f
+   seit: () => rpc("zwilling_autonomie_seit_lesen").catch((e) => { if (fehltNoch(e)) return { fehlt: true }; throw e; }) });
+ const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || r.fehler ? null : r), () => null);
+ 
+-export async function autopilotLesen({ profil = "", schon = null, leser = AUTOPILOT_LESER, leitung = rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) } = {}) {
++export async function autopilotLesen({ profil = "", schon = null, leser = AUTOPILOT_LESER, leitung = lesenDarf(rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG)) } = {}) {
+   if (!leitung) return { faelle: null, regler: null, seite: null, seit: null };
+   const [faelle, regler, seite, seit] = await Promise.all([sicher(leser.faelle), (schon && schon.regler) || sicher(leser.regler), sicher(leser.seite), sicher(leser.seit)]);
+   return { faelle, regler, seite, seit };
+@@ -45,17 +46,17 @@ async function spur(id, r, grund) {
+ export async function stufeSetzen({ id, stufe, grund }, { profil, darf, porten = null } = {}) {
+   const P = porten || reglerPorten();
+   if (stufe === null) {
+-    if (darf !== true) return { ok: false, text: "Die Stufe stellt nur die Geschäftsführung ein." };
++    if (darf !== true) return { ok: false, text: nurAnsehen("Die Stufe stellt nur die Geschäftsführung ein.") };
+     try { const r = await (porten ? porten.folgtBereich({ id, grund }) : rpc("zwilling_autonomie_folgt_bereich", { p_id: id, p_grund: grund || null })); if (!porten) await spur(id, r, grund); return { ok: true, vorher: r.vorher, stufe: ganz(r.stufe) }; }
+     catch (e) { return { ok: false, text: fehltNoch(e) ? "Der Server kann das noch nicht. Die Stufe bleibt einzeln eingestellt." : neinText(e) }; }
+   }
+-  const r = await ja({ id, stufe }, { profil, rechte: { autonomieDarf: darf === true }, porten: { autonomieSetzen: (e) => P.autonomieSetzen({ ...e, grund }) } });
++  const r = await ja({ id, stufe }, { profil, rechte: { autonomieDarf: darf === true, serverUrteil1223: planspielRechteAn() }, porten: { autonomieSetzen: (e) => P.autonomieSetzen({ ...e, grund }) } });
+   return r && !r.fehler ? { ok: true, vorher: r.vorher } : { ok: false, text: neinText(r) };
+ }
+ 
+ /** Arrêter ou rendre un Bereich ; stufe 1 = angehalten, null = comme partout. Lohn et Geld : jamais d'ici. */
+ export async function bereichSetzen({ bereich, stufe }, { profil, darf, porten = null } = {}) {
+   if (bereich === "geld" || bereich === "lohn") return { ok: false, text: "Diese Stufen bleiben, wie sie sind." };
+-  const r = await selbstJa({ bereich, stufe }, { profil, rechte: { selbstDarf: darf === true }, porten: porten || selbstPorten() });
++  const r = await selbstJa({ bereich, stufe }, { profil, rechte: { selbstDarf: darf === true, serverUrteil1223: planspielRechteAn() }, porten: porten || selbstPorten() });
+   return r && !r.fehler ? { ok: true, vorher: Number.isInteger(r.vorher) ? r.vorher : null } : { ok: false, text: selbstNein(r) };
+ }
+diff --git a/src/modules/planspielFassung/stopp/StoppEmpfang.jsx b/src/modules/planspielFassung/stopp/StoppEmpfang.jsx
+index 4a44e6355f8..01262691c13 100644
+--- a/src/modules/planspielFassung/stopp/StoppEmpfang.jsx
++++ b/src/modules/planspielFassung/stopp/StoppEmpfang.jsx
+@@ -15,6 +15,7 @@ import { pultPorten } from "../../zwillingRegler/vernetzung/pultPorten.js";
+ import { KANAL, vonDerSeite, antwort } from "../geste/vertrag.js";
+ import { AN_MARKE, LESEN_WARUM, bereichName, stoppWahl, standNachricht } from "./vertrag.js";
+ import { lesen, stoppTun } from "./tun.js";
++import { nurAnsehen, tiefDarf } from "../../../lib/planspielRecht1223.js";
+ 
+ const CSS = `${PLAN_DESIGN_CSS.slice(0, PLAN_DESIGN_CSS.length - ALTBAU_CSS.length)}
+ .pfs-dialog{border:0;padding:0;margin:auto;background:transparent;color:inherit;width:min(34rem,calc(100vw - 1.5rem));max-width:none;max-height:calc(100dvh - 1.5rem);overflow:visible}
+@@ -35,7 +36,7 @@ export function StoppBlatt({ wahl, porten, onEnde, onZu }) {
+   const F = FRAGE[wahl.tun], name = bereichName(wahl.bereich), ref = useRef(null), [roh, setRoh] = useState(null), [grund, setGrund] = useState(""), [laeuft, setLaeuft] = useState(false), [aus, setAus] = useState(null), [nr, setNr] = useState(0);
+   useEffect(() => { const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } return () => { if (d && d.open && d.close) d.close(); }; }, []);
+   useEffect(() => { let lebt = true; lesen(porten).then((r) => { if (lebt) setRoh(r); }); return () => { lebt = false; }; }, [porten, nr]);
+-  const s = roh && stoppAus(roh), ist = !!s && s.gestoppt.has(wahl.bereich), offen = !!s && s.gelesen && s.darf && !aus && ist !== (wahl.tun === "stopp");
++  const s0 = roh && stoppAus(roh), s = s0 && wahl.tun === "start" ? { ...s0, darf: tiefDarf(s0.darf) } : s0, ist = !!s && s.gestoppt.has(wahl.bereich), offen = !!s && s.gelesen && s.darf && !aus && ist !== (wahl.tun === "stopp");
+   const zu = () => { if (!laeuft) onZu(); };   // pendant l'écriture : le résultat serait perdu
+   const ja = async () => { if (laeuft) return; setLaeuft(true); const r = await stoppTun(porten, wahl, grund); setLaeuft(false); setAus(r); onEnde(r); };
+   return createPortal(
+@@ -46,7 +47,7 @@ export function StoppBlatt({ wahl, porten, onEnde, onZu }) {
+           {!roh ? <Laden>Der Stand wird gelesen …</Laden>
+             : aus ? (aus.stand === "ganz" ? <p role="status">{aus.satz}</p> : <Fehler titel={aus.satz} />)
+               : !s.gelesen ? <Fehler titel={`Der Stand ist nicht gelesen. ${LESEN_WARUM[roh.code] || ""}`.trim()}><Gesten><Knopf onClick={() => { setRoh(null); setNr((n) => n + 1); }}>Neu lesen</Knopf></Gesten></Fehler>
+-                : !s.darf ? <p role="status">Stoppen und wieder starten darf nur die Geschäftsführung.</p>
++                : !s.darf ? <p role="status">{nurAnsehen("Stoppen und wieder starten darf nur die Geschäftsführung.")}</p>
+                   : !offen ? <p role="status">{`${name} ${F.schon}${ist && seitText(s.seit[wahl.bereich]) ? `, ${seitText(s.seit[wahl.bereich])}` : ""}.`}</p>
+                     : <><p><strong>{`${name}: ${F.frage}`}</strong></p><p>{F.was(wahl.bereich)}</p>
+                       <label className="pfs-grund">Grund (freiwillig)<input type="text" maxLength={260} value={grund} disabled={laeuft} autoComplete="off" onChange={(e) => setGrund(e.target.value)} /></label>
+diff --git a/src/modules/planspielFassung/stopp/tun.js b/src/modules/planspielFassung/stopp/tun.js
+index a39495ac084..e4508ff1c74 100644
+--- a/src/modules/planspielFassung/stopp/tun.js
++++ b/src/modules/planspielFassung/stopp/tun.js
+@@ -2,13 +2,14 @@
+ //  C'est la relecture qui dit le résultat : une réponse perdue en route a pu écrire quand même.
+ import { stoppAus, stoppGrund } from "../../planspiel1215/host/pupitre/stopp.js";
+ import { WARUM, bereichName } from "./vertrag.js";
++import { nurAnsehen } from "../../../lib/planspielRecht1223.js";
+ 
+ export const lesen = async (P) => { try { return (await P.stoppLesen()) || { fehler: true, code: "" }; } catch { return { fehler: true, code: "" }; } };
+ /** → { stand: "ganz" | "nichts" | "unklar", satz, roh } ; roh = la relecture, pour la page. */
+ export async function stoppTun(P, { bereich, tun }, grund = "") {
+   const name = bereichName(bereich), soll = tun === "stopp", fertig = soll ? "gestoppt" : "wieder gestartet, genau wie vorher";
+   let r; try { r = await (soll ? P.stoppSetzen : P.stoppAufheben)({ bereich, grund: stoppGrund(tun, name, grund) }); } catch { r = null; }
+-  const roh = await lesen(P), s = stoppAus(roh), weist = r && r.fehler && WARUM[r.code];
++  const roh = await lesen(P), s = stoppAus(roh), weist = r && r.fehler && (r.code === "42501" ? nurAnsehen(WARUM[r.code]) : WARUM[r.code]);
+   if (s.gelesen && s.gestoppt.has(bereich) === soll) return { stand: "ganz", satz: r && r.neu === false ? `${name}: war schon ${soll ? "gestoppt" : "in Betrieb"}.` : `${name}: ${fertig}.`, roh };
+   if (weist) return { stand: "nichts", satz: `${weist} Es ist nichts geändert.`, roh };
+   if (s.gelesen) return { stand: "nichts", satz: `${name}: nicht gespeichert. Bitte versuche es noch einmal.`, roh };
