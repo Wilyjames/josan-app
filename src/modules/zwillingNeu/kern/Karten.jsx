@@ -8,7 +8,7 @@ export const Zn = ({ children, ...p }) => <section className="zn" {...p}>{childr
 export const ZnTitel = ({ children }) => <h2 className="zn-titel">{children}</h2>;
 export const ZnAbschnitt = ({ titel, neben = null, children, ...p }) => <div className="zn-abschnitt" {...p}><h3>{titel}{neben ? <small>{neben}</small> : null}</h3>{children}</div>;
 export const ZnStand = ({ ton = "ruhig", children }) => <span className="zn-stand" data-ton={ton}>{children}</span>;
-export const ZnKnopf = ({ haupt = false, children, ...p }) => <button type="button" className="zn-knopf" data-art={haupt ? "haupt" : undefined} {...p}>{children}</button>;
+export const ZnKnopf = ({ haupt = false, children, onClick, ...p }) => <button type="button" className="zn-knopf" data-art={haupt ? "haupt" : undefined} onClick={onClick} {...p}>{children}</button>;
 
 /** Une chose à faire. `erste` : son bouton est le bouton principal de l'écran. */
 export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
@@ -20,7 +20,8 @@ export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
         <strong>{tt(e.was)}</strong>
         {ort ? <p className="zn-ort">{ort}</p> : null}
         {e.folge ? <p className="zn-satz"><b>{tt("Sonst:")}</b> {tt(e.folge)}</p> : null}
-        <p className="zn-satz">{e.bis ? <><b>{tt("Bis:")}</b> {e.bis}. </> : null}{tt(e.warumDu)}</p>
+        {e.bis ? <p className="zn-satz"><b>{tt("Bis:")}</b> {e.bis}</p> : null}
+        <p className="zn-satz">{tt(e.warumDu)}</p>
       </div>
       <ZnKnopf haupt={erste} onClick={() => oeffnen(e.ziel, e)}>{tt(e.geste)}</ZnKnopf>
     </li>

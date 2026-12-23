@@ -63,12 +63,24 @@ export const WORTE = Object.freeze({
   lohn_abrechnung_ungesehen: w("Lohn", "Im Lohn ist etwas anzusehen", null, "Öffnen"),
   lohn_pruefung: w("Lohn", "Im Lohn ist etwas zu prüfen", null, "Lohn öffnen"),
   monat_nicht_abschliessbar: w("Monatsabschluss", "Der Monat lässt sich noch nicht abschließen", "Der Abschluss des Monats verschiebt sich.", "Monat öffnen"),
+  // les événements que le serveur écrit lui-même (zwilling_ereignis_titel) : leur titre finit par une date ou un renvoi, la carte dit déjà le jour
+  ausfall: w("Schichten ohne Besetzung", "Eine Schicht hat keine Besetzung", "Zum Beginn der Schicht fehlt jemand.", "Schicht besetzen"),
+  panne: w("Pannen", "Ein Fahrzeug hat eine Panne", "Ohne Ersatz kommt das Team nicht zur Baustelle.", "Fahrzeug öffnen"),
+  neuer_auftrag: w("Neue Aufträge", "Ein neuer Auftrag ist da", "Die Baustelle ist zum Start nicht vorbereitet.", "Auftrag öffnen"),
+  baustellenende: w("Baustellen am Ende", "Eine Baustelle geht zu Ende", "Der Abschluss bleibt liegen.", "Abschluss öffnen"),
+  aufnahme: w("Neue Mitarbeiter", "Ein neuer Mitarbeiter fängt an", "Der Einstieg ist nicht vorbereitet.", "Einstieg öffnen"),
+  nachweis_ablauf: w("Nachweise zu erneuern", "Ein Nachweis läuft bald ab", "Ab dann darf die Person nicht arbeiten.", "Nachweis öffnen"),
+  sperrpause: w("Entfallene Sperrpausen", "Eine Sperrpause entfällt", "Einsatz, Fahrt und Unterkunft bleiben umsonst geplant.", "Einsatz prüfen"),
+  chat_problem: w("Probleme aus dem Chat", "Im Baustellen-Chat steht ein Problem", "Die Meldung bleibt ohne Antwort.", "Meldung lesen"),
+  arbeitsunfall: w("Arbeitsunfälle", "Ein Arbeitsunfall ist gemeldet", "Die gesetzliche Frist von drei Tagen läuft ab.", "Unfall öffnen"),
+  sicherheitsrisiko: w("Sicherheitsrisiken", "Ein Sicherheitsrisiko ist gemeldet", "Die Gefahr bleibt offen.", "Meldung öffnen"),
+  auftrag_offen: w("Aufträge aus dem Tagesbericht", "Ein Auftrag aus dem Tagesbericht wartet auf dich", "Niemand hat ihn übernommen.", "Auftrag öffnen"),
   anforderung_ueberfaellig_bestaetigung: ANFORDERUNG, anforderung_ueberfaellig_ln: ANFORDERUNG, anforderung_ueberfaellig_kraftstoff: ANFORDERUNG,
   anforderung_ueberfaellig_verfuegbarkeit: ANFORDERUNG, anforderung_ueberfaellig_anschlaege: ANFORDERUNG, anforderung_ueberfaellig_checkliste: ANFORDERUNG,
 });
 const LEER = w("Weitere Hinweise", null, null, "Öffnen");
-/** Ces règles n'ont pas de phrase à elles : le titre du fait dit déjà de quoi il s'agit (l'étape, l'échéance). */
-export const EIGENER_TEXT = new Set(["kette_schritt_wartet", "frist_droht"]);
+/** Ces règles n'ont pas de phrase à elles : le titre du fait dit déjà de quoi il s'agit (l'étape, l'échéance, l'ordre donné). */
+export const EIGENER_TEXT = new Set(["kette_schritt_wartet", "frist_droht", "auftrag_offen"]);
 /** Un titre de l'app, lisible : la partie après « — » et les points de liaison partent au deuxième niveau (`warum`). */
 export const kurzText = (t) => String(t || "").split(/\s+—\s+/)[0].replace(/\s+·\s+/g, ", ").trim();
 export const wortVon = (regel) => (Object.prototype.hasOwnProperty.call(WORTE, regel) ? WORTE[regel] : LEER);
