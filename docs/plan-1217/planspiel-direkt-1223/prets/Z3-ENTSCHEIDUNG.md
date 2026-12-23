@@ -109,3 +109,10 @@ Reste : LN-Management, Lage, « 0 % der offenen Punkte » avec le plan coupé ; 
 - Chaque décision : ce qui s'est passé, la proposition, l'effet, un bouton qui ouvre l'écran. Rien n'est écrit, aucun calcul de paie en plus.
 - Droits : l'écran Lohn-Monat d'aujourd'hui (`ansichtenVon` contient `lohnmonat`, sans les profils du seul Suivi). Sinon rien, pas même un nombre.
 - Banc : 15 tests. Pas essayé : l'app, le téléphone, le sombre.
+
+## Entscheidungen du Lohn, montées (23.12., 23:43)
+`c4/h98-lohn-entscheidungen-1223` @ a445c2afeb8, sur la page Entscheidungen, bloc « Entscheidungen im Lohn », lu au toucher (le calcul du mois bloque un téléphone lent 0,4 à 0,7 s ; Z4 le découpe). Vu dans l'app : chefin 360 et 1440, QM ne voit rien. Vus : Freigabe, Vorschuss demandé, Stundensatz manquant, Abschluss bloqué ; le reste au banc.
+M3 (ABNAHME-3) : « Name nicht gelesen » quand les Stammdaten ne sont pas lues ; la cloche du bureau attend (banc).
+
+## Anciens lots « Zwilling, Netz, Leitwerk, Josan »
+`c4/anciens-zwilling-1223` @ f7750e6c5cd : 13 branches jugées dans `registre/ANCIENS-LOTS-1223.tsv`. 2 reprises (srv2-leitwerk, luecken-statistik en partie), 11 remplacées par du code plus neuf.
