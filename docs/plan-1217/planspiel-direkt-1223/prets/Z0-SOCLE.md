@@ -212,3 +212,7 @@ Vu au banc, monde inventé, 360 × 780, principal Administrator et vue Geschäft
 5. Page du Chef : compte à plusieurs profils, et « Deine Schritte nach Profil » parti (voir socle 23).
 
 Ouvert : « Bestätigte Schichten ohne Leistungsnachweis » vu à 3 puis à 9 selon l'ordre d'ouverture ; cause pas cherchée. Pas fait : série entière, Safari, vrai téléphone.
+
+### Suite : `c4/h98-pflichten-1223` @ 456e411ea9b (sur `c4/h98-konto-1223` @ 8ddc9af5d72) — remplace f3fa5dcfc8b et b7f3e594e96
+
+Le tri se fait à la source commune (`zwillingZustand/zustand.js`, sous `zwilling:nach_planspiel_1223`) : Unterkunft lit toujours sa propre mesure, « Fehlende Rechnungen: mindestens 6 », dans les trois ordres d'ouverture essayés (79 chez la direction). QM et Teamleiter : 56 en ouvrant les premiers, catalogue présent. Tests : 773 verts, puis 282 verts sur 284 autour de la file ; les deux rouges (mz-1218, concept-reste-1213-rest) le sont déjà sur ddf6e4d22f1.

@@ -279,3 +279,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 ## 18:50, C2-NICHT-GELESEN
 - **`c2/lage-klar-1223` @ 81dc765cf204cc2df33fa524fdc4bfcecaf13360**, base reprise/c2-h98-1223 @ dd54a2380d2, pour h98. La Lage sans « nicht gemessen », sans clé. Dernier lot de cette fenêtre.
 - **MA-2, lot 4 : `c4/ma-nachweise-suite2-1223` @ 997b3f596a1 (PRÊT À RELIRE)**, base app-gesamt @ 58e6160136e déjà fusionnée. M6, Bautagebuch et « Material erhalten » sans réseau (réponse perdue), cadre après « Öffnen » sur la vraie ligne. Aucune clé, aucune migration. Fiche `prets/MA-2-LAGE-KNOEPFE-DUNKEL.md` : 8 défauts de la Lage, 7 de Josan pour S5 et S1.
+
+## 20:00, C4-CSS-TOUT (CSS-TELEFON)
+- **`c4/css-tout-1223` @ a973c70b076 (PRÊT À RELIRE)**, contient h98 @ 81700f278a8. Lot 1 des défauts de CSS, navigation comme avant. Remplace `c4/css-telefon-1223b` et `c4/css-telefon-zwei-tipps-1223`, à ne plus prendre. Aucune clé, aucune migration. `prets/C4-CSS-TOUT.md`.
+- **h98 @ 81700f278a8 plante au chargement** : `src/styles/refonte/menues.js` ligne 83, accents graves dans un commentaire à l'intérieur de la chaîne. Corrigé dans cette branche.
