@@ -8,7 +8,7 @@ const nameOder = (n) => { const s = String(n || '').trim(); return s && !s.inclu
 export const teil = {
   name: 'funk', braucht: [], liefert: ['FUNK', 'PROFILKONTEN'],
   // `state:antraege` : le serveur la lit (une absence au bureau change la Vertretung), l'app non : aucune copie de l'appareil n'est en jeu
-  tabellen: ['app_state#state:antraege', 'profiles', 'zwilling_profil_traeger', 'zwilling_vertretung', 'zwilling_katalog', 'tagesbericht_fenster', 'tagesbericht_zuordnung', 'tagesbericht_funktionen'],
+  tabellen: ['app_state#state:antraege', 'profiles', 'zwilling_profil_traeger', 'zwilling_vertretung', 'zwilling_katalog', 'tagesbericht_fenster', 'tagesbericht_zuordnungen', 'tagesbericht_funktionen'],
   kopieSelbst: ['state:antraege'],
   async rechne(K) {
     const { funktionenLesen } = await import('../../../planspiel1215/host/plan1222/profile/quellen1222.js')
