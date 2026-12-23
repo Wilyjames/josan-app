@@ -23,11 +23,11 @@ const ZEICHEN = { blockiert: "!", offen: "○", ohne: "?", ok: "✓" };
 const std = (h) => `${h.toLocaleString("de-DE")} Std.`;
 
 /** La fiche d'une pièce : ce qui s'y fait, ce qui s'y trouve, ce qui bloque. */
-function raumFiche(r, alle) {
+function raumFiche(r, alle, W = ZUSTAND_WORT) {
   const z = (w) => r.objekte.filter((o) => o.zustand === w);
   return { id: r.id, titel: r.name, unter: `Raum ${r.nr} von ${alle}`, raum: true, zustand: r.zu ? "blockiert" : z("offen").length ? "offen" : "ok", punkte: [], bedingungen: [], gesten: [], weg: null, innen: null,
     fragen: [...(r.text ? [{ frage: "Was passiert hier?", antwort: [r.text] }] : []), { frage: "Was steht hier?", antwort: [r.objekte.length ? inhaltText(r) : r.leerSatz || inhaltText(r)] },
-      { frage: "Wie weit ist es?", antwort: r.objekte.length ? ["blockiert", "offen", "ohne", "ok"].filter((w) => z(w).length).map((w) => `${z(w).length} ${ZUSTAND_WORT[w]}`) : ["hier wartet nichts"] },
+      { frage: "Wie weit ist es?", antwort: r.objekte.length ? ["blockiert", "offen", "ohne", "ok"].filter((w) => z(w).length).map((w) => `${z(w).length} ${W[w]}`) : ["hier wartet nichts"] },
       ...(r.stunden != null ? [{ frage: "Wie viele Stunden?", antwort: [std(r.stunden)] }] : []), ...((r.zurueck || []).length ? [{ frage: "Wann geht es zurück?", antwort: r.zurueck }] : [])], inhalte: r.inhalte || [], links: r.objekte.map((o) => o.id) };
 }
 
@@ -77,7 +77,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
     }
     return { ids, linien };
   }, [wahl, je, raeume, orte, plan, M]);
-  const F = useMemo(() => { const r = raeume.find((x) => x.id === wahl); return r ? raumFiche(r, raeume.length) : je.get(wahl) || null; }, [wahl, raeume, je]);
+  const F = useMemo(() => { const r = raeume.find((x) => x.id === wahl); return r ? raumFiche(r, raeume.length, M.worte) : je.get(wahl) || null; }, [wahl, raeume, je, M.worte]);
 
   const finde = (id) => (huelle.current ? [...huelle.current.querySelectorAll("[data-oid]")].find((e) => e.getAttribute("data-oid") === id) || null : null);
   /** Amène un point du plan au milieu du cadre visible (au téléphone : au-dessus de la fiche basse). */
@@ -198,7 +198,7 @@ export default function Ansicht1222({ innen, pfad, onZiel, onZurueck, thema, nac
                   {plan.raeume.map((r) => <div key={r.id} role="group" aria-label={`Raum ${r.nr}: ${r.name}`} style={{ display: "contents" }}>
                     <button type="button" className="gb-raum" data-hoch={raeume.length > 8 && r.nr % 2 === 0 ? "" : undefined} style={setz(r.x0 + 0.15, 0, WAND)} data-z={r.zu ? "blockiert" : undefined} {...oid(r.id)} onClick={() => (wahl === r.id ? schliessen() : waehle(r.id))}><i>{r.nr}</i><b>{r.name}</b><span>{zeileText(r)}</span></button>
                     {[...r.sichtbar].sort((a, b) => a.x - b.x).map(({ o, x, y }) => <button key={o.id} type="button" className="gb-schild" style={setz(x, y)} data-z={o.zustand} data-kurz={zeigtVoll(o) ? undefined : ""} {...oid(o.id)} onClick={() => (wahl === o.id ? schliessen() : waehle(o.id))}>
-                      <b>{o.schild || o.name}</b><span><i aria-hidden="true">{ZEICHEN[o.zustand]}</i>{o.kurz || o.grund || ZUSTAND_WORT[o.zustand]}</span><em className="el-sr">{`${ARTEN[o.art][0]}, ${ZUSTAND_WORT[o.zustand]}`}</em></button>)}
+                      <b>{o.schild || o.name}</b><span><i aria-hidden="true">{ZEICHEN[o.zustand]}</i>{o.kurz || o.grund || (M.worte || ZUSTAND_WORT)[o.zustand]}</span><em className="el-sr">{`${ARTEN[o.art][0]}, ${(M.worte || ZUSTAND_WORT)[o.zustand]}`}</em></button>)}
                     {r.gruppe && <button type="button" className="gb-schild gb-gruppe" style={setz(r.gruppe.x, r.gruppe.y)} {...oid(`gruppe:${r.id}`)} onClick={() => (offen === r.id ? waehle(r.id) : raumOeffnen(r.id))}><b>{`+ ${r.gruppe.objekte.length} weitere`}</b><span>{offen === r.id ? "alle in der Liste" : "Raum ganz öffnen"}</span></button>}
                   </div>)}
                   {ort.nach && <Tor n={ort.nach} aus style={setz(plan.X + 2.7, PFAD_Y, 0)} hin={hin}><small>Ausgang, weiter zu</small>{ort.nach.titel}</Tor>}

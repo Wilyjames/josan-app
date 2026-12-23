@@ -11,6 +11,11 @@ import { BEREICH } from "../../../../v2/autonomie/zulaessigkeit.js";
 export const VILLE_AUTOPILOT_SCHALTER = "planspiel:ville_autopilot_1222";
 export function villeAutopilotAn(an = schalterAn) { try { return an(VILLE_AUTOPILOT_SCHALTER) === true; } catch { return false; } }
 
+/** Les deux dessins (la rue des autopilotes, l'escalier des niveaux) : clé à part, livrée AUS ; ils attendent l'accord du Chef sur l'image.
+ *  AUS : pas de rue ; les cinq niveaux en boutons plats, comme les quatre nombres, avec la même explication. */
+export const VILLE_AUTOPILOT_BILD_SCHALTER = "planspiel:ville_autopilot_bild_1222";
+export function villeAutopilotBildAn(an = schalterAn) { try { return an(VILLE_AUTOPILOT_BILD_SCHALTER) === true; } catch { return false; } }
+
 const ALLE = Object.freeze(["org.haende", "zw.tuerme", "regler.autonomie", "ring.stell"]);
 /** Le lieu → { ort, bereich (null = tous), titel, eigen (le bâtiment est celui de l'Autopilot) } ; null = pas un lieu d'ici. */
 export function autopilotOrt(id) {

@@ -132,7 +132,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
     try {
       const r = (await mitFrist(Promise.resolve().then(() => t.rechne(K, { signal: steuer.signal, geaendert, alt, gefallen, luecke })), t.maxMs || maxMs, steuer)) || {}
       if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
-      // une clé que le Teil n'a pas traitée lui-même (`luecke`) ; accessoire et rien d'avant à montrer : il se livre, la source est nommée (gefallen.js#NEBENSACHE)
+      // une clé que le Teil n'a pas traitée lui-même (`luecke`) ; accessoire et rien d'avant à montrer : il se livre, la source est nommée ; sinon sa dernière valeur du jour vaut mieux (gefallen.js#NEBENSACHE)
       const kopie = gefallen(), offeneK = kopie.filter((k) => k === '*' || !behandelt.has(k)), neben = offeneK.length > 0 && nurNebensache(t, offeneK) && !L(t.liefert).every((w) => !luecken.has(w) && (K.werte.has(w) || K.letzte.has(w)))
       if (offeneK.length && !neben) { stauen(); const h = halten(t, kopie, Date.now() - t1, m.stau); if (h === true) return; throw Object.assign(kopieFehler(kopie), { behalten: h === 'teils' ? L(t.behaelt) : [] }) }
       const eigen = Z && Z.selbst ? Z.selbst(t) : []   // il l'a dit lui-même : lu, mais à relire

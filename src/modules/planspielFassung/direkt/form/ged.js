@@ -54,16 +54,22 @@ function antwortTeil({ conf2, conf, wa, uk, platz, bsI, montag }) {
 }
 
 const zahlObj = (o) => (o && typeof o === 'object' ? o : {})
+/** Eine Einspruchsfrist, deren Ende erreicht ist, läuft nicht mehr (dieselbe Regel wie plan1222/motor/lauf.js): eigener Stand « einspruch_vorbei », bis der Zwilling ausführt. */
+export function fristGenau(A, jetzt) {
+  const vorbei = A && jetzt != null ? (A.einspruch || []).filter((x) => x[4] != null && ms(x[4]) <= jetzt) : []; if (!vorbei.length) return A
+  const n = zahlObj(A.status); return { ...A, einspruch: A.einspruch.filter((x) => !vorbei.includes(x)), vorbei, status: { ...n, einspruch_frist: Math.max(0, (n.einspruch_frist || 0) - vorbei.length), einspruch_vorbei: vorbei.length } }
+}
 /** Der Autopilot: Schalter, Stufen, Uhr, Motor, Aufträge und je Fall das Recht seines Ablaufs. */
-function autoTeil({ zahlen: Z, schalter, faelle, versuche, titelVon, regel }) {
-  const M = Z.motor || {}, A = Z.auftraege, R = Z.regler, U = Z.uhr || {}, b28 = {}, AB = new Map(Object.entries(zahlObj(Z.ablaeufe)).map(([k, v]) => [normId(k), v]))   // la base écrit « D1.app.ersatzKette », la page « d1_app_ersatz_kette » : même Ablauf
+function autoTeil({ jetzt = null, zahlen: Z, schalter, faelle, versuche, titelVon, regel }) {
+  const M = Z.motor || {}, A = fristGenau(Z.auftraege, jetzt), R = Z.regler, U = Z.uhr || {}, b28 = {}, AB = new Map(Object.entries(zahlObj(Z.ablaeufe)).map(([k, v]) => [normId(k), v]))   // la base écrit « D1.app.ersatzKette », la page « d1_app_ersatz_kette » : même Ablauf
   for (const b of new Set([...Object.keys(versuche || {}), ...Object.keys(zahlObj(Z.messung)), ...Object.keys(schalter.bereich)])) { const m = zahlObj(Z.messung)[b] || [0, 0, 0], v = (versuche || {})[b]; b28[b] = [...m, v ? v.versuche ?? null : null, v ? v.beantwortet ?? null : null] }   // eine Messung je Ausführung: keine Zeile heißt keine Ausführung
   const fall = {}; for (const x of faelle || []) { const a = x.ablauf || {}, sch = (a.schritte || []).find((q) => q.stand === 'jetzt') || (a.schritte || [])[0] || {}, r = (a.id && AB.get(normId(a.id))) || []; fall[x.id] = a.id ? [a.id, a.art, a.schritt, a.von, sch.stufe ?? null, r[0] ?? null, r[1] ?? null, r[2] ?? null, x.zustaendig, a.gemessen ? 1 : 0] : [null, null, null, null, null, null, null, null, x.zustaendig, 0] }
   const profile = {}; for (const p of new Set([...Object.keys(zahlObj(Z.vertretung)), ...Object.keys(zahlObj(Z.traeger))])) profile[p] = [zahlObj(Z.traeger)[p] ?? 0, null, null, zahlObj(Z.vertretung)[p] || null]
   const seite = {}; for (const [k, [n, t]] of Object.entries(zahlObj(Z.seite))) seite[k] = [n, am(t)]
+  const zeileE = ([a, d, n, t, b]) => { const e = berlin(ms(b)); return [s(titelVon(a)), d, n, amUhr(t), amUhr(b), `${e.tag}T${e.uhr}`] }
   return { schalter, seite: { global: [null, 'nicht gelesen'], ...seite }, uhr: { anSeit: amUhr(U.anSeit) || 'nicht gelesen', letzterLauf: amUhr(U.letzterLauf) || 'nicht gelesen', zaehler: { nachgezogen: 'nicht gelesen', glocken_erloschen: 'nicht gelesen', nachgezogen_bleibt: 'nicht gelesen', nicht_mehr_verfolgt: 'nicht gelesen', ...zahlObj(U.zaehler) } },
     motor: { version: M.version ?? null, seit: am(M.seit), stufeMax: M.stufe_max ?? null, testmodus: M.testmodus !== false, einspruchStd: M.einspruch_stunden ?? null, maxAktionen: M.max_aktionen_pro_lauf ?? null, maxGlocken: M.max_glocken_pro_lauf ?? null, maxGlockenTag: M.max_glocken_pro_empfaenger_tag ?? null, leitung: M.leitung_funktion || null, aenderungen: M.aenderungen ?? null },
-    auftraege: { n: A.n, status: A.status, stufe: A.stufe, ausgefuehrt: A.ausgefuehrt, entschieden: A.entschieden, rueck: A.rueck, jaUngueltig: A.jaUngueltig, ergebnis: A.ergebnis, von: amUhr(A.von), bis: amUhr(A.bis), einspruch: A.einspruch.map(([a, d, n, t, b]) => { const e = berlin(ms(b)); return [s(titelVon(a)), d, n, amUhr(t), amUhr(b), `${e.tag}T${e.uhr}`] }), ablauf: A.ablauf.map(([a, d, n]) => [s(titelVon(a)), d, n]) },
+    auftraege: { n: A.n, status: A.status, stufe: A.stufe, ausgefuehrt: A.ausgefuehrt, entschieden: A.entschieden, rueck: A.rueck, jaUngueltig: A.jaUngueltig, ergebnis: A.ergebnis, von: amUhr(A.von), bis: amUhr(A.bis), einspruch: A.einspruch.map(zeileE), ...(A.vorbei ? { vorbei: A.vorbei.map(zeileE) } : {}), ablauf: A.ablauf.map(([a, d, n]) => [s(titelVon(a)), d, n]) },
     regler: { n: R.n, tag: am(R.letzte), art: R.art, wechsel: R.wechsel.map(([v, w, n]) => [v == null ? null : +v, w == null ? null : +w, n]), voreinstellung: R.ohnePerson }, spur: (Z.spur || []).map(([t, a, n]) => [amUhr(t), a, n]), bereich28: b28, profile, fall, regel }
 }
 
@@ -71,7 +77,7 @@ function autoTeil({ zahlen: Z, schalter, faelle, versuche, titelVon, regel }) {
  * Alles zusammen. `namen`: Namensschlüssel → Platz in D1.ma; `ids`: Kennung → Platz. `zahlen`: planspiel_gedaechtnis_zahlen(); `uk`: Entscheidungen der Unterkunft.
  * → { stand, hinweis, p, g, ent, fakten, vor, auto [, ng] }
  */
-export function gedForm({ D1, namen, ids, schluesselVon, montag, heute, conf2 = null, conf = null, wa = null, uk = null, zahlen = null, schalter, faelle = null, versuche = null, titelVon = (a) => a, regel, gruende = {} }) {
+export function gedForm({ D1, namen, ids, schluesselVon, montag, heute, conf2 = null, conf = null, wa = null, uk = null, zahlen = null, schalter, faelle = null, versuche = null, titelVon = (a) => a, regel, gruende = {}, jetzt = null }) {
   const ng = [], fehlt = (n, k) => { ng.push([n, gruende[k] || 'nicht gelesen']); return null }, bsN = new Map(D1.bs.map((b, i) => [b.n.toLowerCase(), i])), bsI = (n) => (n == null ? -1 : bsN.get(s(n).toLowerCase()) ?? -1)
   const platz = (rest, name) => ids.get(rest) ?? namen.get(rest) ?? (name ? namen.get(schluesselVon(name)) : undefined) ?? -1
   const U = uk && uk.map((e) => ({ p: platz(String(e.mitarbeiterId || ''), e.mitarbeiterName), b: bsI(e.baustelle), zurueck: !!e.zurueckgenommen, schritt: e.schritt || e.wahl || 'ohne', ts: ms(e.ts), prognose: !!e.prognose })), ut = (U || []).map((e) => e.ts).filter((x) => x != null).sort((a, b) => a - b)
@@ -81,7 +87,7 @@ export function gedForm({ D1, namen, ids, schluesselVon, montag, heute, conf2 = 
   const Zd = { stand: tagDe(heute), hinweis: 'Nur Zähler, Daten und Zustände. Personen nur über ihren Index in MA.', p: a.p, g: a.g,
     ent: { unterkunft: U ? { n: U.length, zurueck: U.filter((e) => e.zurueck).length, schritt: jeSchritt, von: ut.length ? am(new Date(ut[0]).toISOString()) : null, bis: ut.length ? am(new Date(ut[ut.length - 1]).toISOString()) : null, prognose: U.filter((e) => e.prognose).length, bs: [...gruppe(U.filter((e) => e.b >= 0), (e) => e.b)].map(([b, q]) => [b, q.length, q.filter((e) => e.zurueck).length]).sort((x, y) => y[1] - x[1] || x[0] - y[0]).slice(0, 8) } : fehlt('unterkunft', 'uk'), leer: zahlen ? Object.entries(zahlObj(zahlen.entscheidungen)).filter(([, n]) => !n).map(([k]) => k) : null, voll: zahlen ? Object.entries(zahlObj(zahlen.entscheidungen)).filter(([, n]) => n) : null },
     fakten: F ? { ...F, seit: am(F.seit) } : null, vor: V ? { prognose: V.prognose.map(([m, g, st, t]) => [tagDe(m), g, st == null ? null : +st, amUhr(t)]), ist: V.ist.map(([m, g]) => [tagDe(m), [1, 2, 3, 4, 5, 6, 7].map((n) => (g[n] == null ? null : +g[n]))]), korrekturen: V.korrekturen } : null,
-    auto: zahlen ? autoTeil({ zahlen, schalter, faelle, versuche, titelVon, regel }) : null }
+    auto: zahlen ? autoTeil({ jetzt, zahlen, schalter, faelle, versuche, titelVon, regel }) : null }
   if (ng.length) Zd.ng = ng
   return Zd
 }

@@ -17,7 +17,7 @@ export default function Bahnhof({ nr, historie = null, heute: heuteIn = "" }) {
           <li key={h.key} data-horizont={h.key}><b>{h.titel}{h.wert == null ? "" : `: ${z(h.wert)}`}</b><br />{h.satz}
             {h.spanne && !h.spanne.geprueft ? " Die Spanne zeigt nur die kleinste und die größte gelesene Woche." : ""}
             {h.besser == null ? "" : h.besser ? ` Besser als „wie in der Vorwoche“ (${z(h.fehlerEinfach)} daneben).` : ` „Wie in der Vorwoche“ war genauer (${z(h.fehlerEinfach)} daneben).`}</li>))}</ul>
-        {g.wochen ? <small>Regel: {r.regel}, nachgerechnet nur mit dem, was davor bekannt war.</small> : null}
+        {g.wochen ? <small>Regel: {r.regel}, {g.eingang ? "nachgerechnet nur mit dem, was davor eingetragen war" : "nachgerechnet; wann die Wochen eingetragen wurden, ist nicht gelesen"}.{g.nachgetragen ? ` ${g.nachgetragen} ${g.nachgetragen === 1 ? "Woche wurde" : "Wochen wurden"} erst später eingetragen und ${g.nachgetragen === 1 ? "zählt" : "zählen"} dafür nicht mit.` : ""}</small> : null}
       </>}
     </div>
   );
