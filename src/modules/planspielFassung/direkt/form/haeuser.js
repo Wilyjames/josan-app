@@ -1,5 +1,6 @@
 // D1, die Häuser der Stadt: Dinge, Namen, 24 Häuser, jede Baustelle, jede Person, Bahnhöfe, Brücken, Plätze (Werkstatt: bauer/bauen.mjs). Rein.
 // Ein Haus ohne Lesung bleibt stehen und sagt es: seine Räume heißen „Nicht gelesen.“, nie „hier wartet nichts“.
+import { buendeln } from './buendeln.js'
 import { s, zc } from './worte.js'
 import { ding, linkId } from './ding.js'
 import { HAUS_LISTE } from './hausListe.js'
@@ -46,14 +47,14 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
     if (o.art === 'schicht') { const z = bsNam.get(d.n.toLowerCase()); if (z) { d.l = d.l.filter((x) => !/^baustelle:/.test(x)); if (!d.l.includes(z)) d.l.unshift(z) } }
     const k = JSON.stringify(d); let i = OM.get(k); if (i == null) { i = O.length; O.push(d); OM.set(k, i); DINGE.push([]) }
     if (!DINGE[i].some((x) => x.o === o)) DINGE[i].push({ o, h })
-    if (o.id && !NUM.has(o.id)) NUM.set(o.id, i)
+    for (const id of o.auch || [o.id]) if (id && !NUM.has(id)) NUM.set(id, i)
     return i
   }
   const N = [], NM = new Map(), nam = (t) => { t = s(t); let i = NM.get(t); if (i == null) { i = N.length; N.push(t); NM.set(t, i) } return i }
   const zimmer = (m, h, nurObj) => {
-    const ob = L(m && m.objekte), inh = L(m && m.inhalte)
+    const ob = nurObj ? L(m && m.objekte) : buendeln(m && m.objekte, h), inh = L(m && m.inhalte)
     return L(m && m.achse && m.achse.stufen).map((q, ri) => {
-      const d = ob.filter((o) => o.stufe === q.id).sort((a, b) => rang(a) - rang(b)).map((o) => { const i = nimm(o, h); if (!nurObj) merke(o.id, h, ri, i); return i })
+      const d = ob.filter((o) => o.stufe === q.id).sort((a, b) => rang(a) - rang(b)).map((o) => { const i = nimm(o, h); if (!nurObj) for (const id of o.auch || [o.id]) merke(id, h, ri, i); return i })
       const w = (a) => eindeutig(inh.filter((x) => x.stufe === q.id && x.art === a).map((x) => nam(x.name)))
       return { n: s(q.name), t: s(q.text), l: s(q.leer), d, i: nurObj ? null : [w('ablauf'), w('signal'), w('geste'), w('schirm'), w('haus')] }
     })

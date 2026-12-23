@@ -1,0 +1,34 @@
+// Eine Ursache = eine Zeile (COORD2, 23.12.2026, Punkt A ; ANSCHLUSS-1223.md, A8). PUR.
+//  80 Kosten mit demselben Vorschlag, 1 340 Meldungen ohne Frist : dieselbe Sache steht einmal da, mit ihrer Zahl und der ganzen Liste (`mitglieder`).
+//  Nur die Anzeige der Häuser « Statistiker » und « Signale » : die Objekte der App (BAU) und ihre Kennungen bleiben, wie sie sind (`auch` führt jede zur Zeile).
+import { L } from '../faelle/hilfe.js'
+
+const BETRAG = /[-+]?\d[\d.]*(?:,\d+)?\s*(?:€|Euro|EUR)|Betrag fehlt/g, RANG = { blockiert: 0, offen: 1, ohne: 2, ok: 3 }
+const vorn = (n) => { const i = String(n || '').lastIndexOf(' – '); return i < 0 ? String(n || '') : String(n).slice(0, i) }
+const hinten = (n) => { const i = String(n || '').lastIndexOf(' – '); return i < 0 ? '' : String(n).slice(i + 3) }
+const ohneBetrag = (t) => String(t || '').replace(BETRAG, '').replace(/^[\s·,;.–-]+|[\s·,;–-]+$/g, '').trim()
+const iso = (d) => { const m = /^(\d\d)\.(\d\d)\.(\d{4})$/.exec(d || ''); return m ? `${m[3]}-${m[2]}-${m[1]}` : null }
+const geste = (o) => L(o.gesten).map((g) => g.name).join('|')
+/** Warum eine Meldung keine Frist hat. */
+const OHNE_FRIST = 'Für diese Art Meldung ist keine Frist festgelegt', OHNE_DATUM = 'Das Eingangsdatum fehlt, darum gibt es keine Frist'
+const ART = {
+  statistiker: { von: (o) => /^kosten:/.test(o.id), ursache: (o) => ohneBetrag(o.grund), name: (n) => `${n} Kosten ohne Baustelle`, grund: (l) => ohneBetrag(l[0].grund), zeile: (o) => [o.name, o.grund] },
+  signale: { von: (o) => /^signal:/.test(o.id), ursache: (o) => vorn(o.name), name: (n, l) => `${n} × ${vorn(l[0].name)}`, zeile: (o) => [hinten(o.name) || o.name, o.grund],
+    grund: (l) => { const seit = l.map((o) => +((/seit (\d+) Tag/.exec(o.grund || '') || [])[1] || 0)), m = Math.max(...seit); return m ? `Die älteste ist seit ${m === 1 ? '1 Tag' : `${m} Tagen`} ${l[0].stufe === 'ueberfaellig' ? 'überfällig' : 'offen'}` : l[0].grund } },
+}
+/** Ohne Frist : der Satz, der sagt warum. */
+const mitFristGrund = (o) => (o.stufe !== 'ohne_frist' || o.frist || !/^signal:/.test(o.id) ? o : { ...o, grund: [o.grund, /Ohne Datum/.test(o.grund || '') ? OHNE_DATUM : OHNE_FRIST].filter(Boolean).join('. ') + '.' })
+
+/** @returns die Objekte des Hauses ; gleiche Ursache in derselben Stufe zu einer Zeile mit `auch: [id]` und `mitglieder: [[Name, Grund, Frist, Kennung]]` */
+export function buendeln(objekte, haus) {
+  const A = ART[haus], alle = L(objekte); if (!A) return alle
+  const je = new Map()
+  for (const o of alle) { const k = A.von(o) ? [o.stufe, o.zustand, A.ursache(o), geste(o)].join('||') : `id:${o.id}`; if (!je.has(k)) je.set(k, []); je.get(k).push(o) }
+  return [...je.values()].map((l) => {
+    if (l.length === 1) return mitFristGrund(l[0])
+    const [o] = l, wer = [...new Set(l.map((x) => x.verantwortlich).filter(Boolean))], fristen = l.map((x) => x.frist).filter(Boolean).sort((a, b) => String(iso(a)).localeCompare(String(iso(b)))), bed = new Map()
+    for (const x of l) for (const b of L(x.bedingungen)) { const alt = bed.get(b.id); if (!alt || RANG[b.zustand] < RANG[alt.zustand]) bed.set(b.id, b) }
+    return mitFristGrund({ ...o, name: A.name(l.length, l), titel: null, unter: null, grund: A.grund(l), verantwortlich: wer.length > 1 ? `${wer.slice(0, 2).join(', ')}${wer.length > 2 ? ` und ${wer.length - 2} weitere` : ''}` : wer[0] || null, frist: fristen[0] || null,
+      links: [...new Set(l.flatMap((x) => L(x.links)))], bedingungen: [...bed.values()], fuenf: { ...(o.fuenf || {}), getan: null, beweise: null }, auch: l.map((x) => x.id), mitglieder: l.map((x) => [...A.zeile(x), x.frist || null, x.id]) })
+  })
+}
