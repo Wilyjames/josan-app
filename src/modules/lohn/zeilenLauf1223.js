@@ -10,9 +10,11 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 //  `zeilenLauf`, `nachweisMonat` calcule comme avant.
 // ============================================================
 let ZEILEN_LAUF = null;
-export function zeilenLauf(fn) {
+export const neuerZeilenLauf = () => ({ zeilen: new Map(), listen: new Map() });
+/** `lauf` (neuerZeilenLauf) : un calcul fait en plusieurs étapes garde ses lignes d'une étape à l'autre. */
+export function zeilenLauf(fn, lauf = neuerZeilenLauf()) {
   if (ZEILEN_LAUF) return fn();
-  ZEILEN_LAUF = { zeilen: new Map(), listen: new Map() };
+  ZEILEN_LAUF = lauf;
   try { return fn(); } finally { ZEILEN_LAUF = null; }
 }
 /** Une valeur tirée d'une liste (objet), une fois par `zeilenLauf` ; hors calcul groupé, `rechne()` tout court. */

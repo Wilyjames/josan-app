@@ -21,7 +21,7 @@ const {useState}=React;
 export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qualis,toast,drole}){
   const vollzugriff=istAdmin(drole||"");
   const[sizes,setSizes]=useState(null);
-  const[busy,setBusy]=useState(false);
+  const[busy,setBusy]=useState(false);const[mitLN,setMitLN]=useState(false);/* A3 23.12 (entschieden) : die Leistungsnachweise sind nie vorausgewählt */
   const wochenLN={};
   Object.entries(lnState).forEach(([k,rec])=>{if(!rec||!rec.fileId||rec.freigegeben)return;
     const tag=k.split("|")[0];(wochenLN[tag]=wochenLN[tag]||[]).push({k,rec});});
@@ -69,7 +69,7 @@ export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLo
     // Les fichiers partent pour de bon : mot exigé.
     if(!await frage({titel:tt("LN-Dateien endgültig löschen?"),
       text:`${list.length} ${tt("Datei(en) der Woche")} ${tag}`,
-      details:tt("Status & Namen bleiben erhalten."),wort:tt("LÖSCHEN")}))return;
+      details:tt("Leistungsnachweise sind die Beweise für die Abrechnung. Das Löschen ist endgültig, es gibt keinen Weg zurück.")+"\n"+tt("Status & Namen bleiben erhalten."),wort:tt("LÖSCHEN")}))return;
     const ns={};const ts=new Date().toISOString();
     const {lnFrei,fehler}=await lnWocheFreigeben({garde:lnFreigabeDateien(lnState,list.map(x=>x.k)),list,entfernen:dateiEntfernen});   /* doku-d123 D-1 : un binaire partagé (perf-0311) par un autre LN reste — AUDIT-FIX modB 08.12 (B06) : seul ce qui est VRAIMENT parti est marqué */
     for(const x of list)if(lnFrei.includes(x.k))ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:ts};
@@ -87,13 +87,13 @@ export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLo
     try{for(const l of lohnD){await dateiEntfernen(l.fileId);wegL.add(l.id);}}catch(e){fehlerL=e;}
     setLohn(p=>(p||[]).map(l=>wegL.has(l.id)?{...l,fileId:null,freigegeben:true}:l));if(fehlerL)toast(tt("Nicht gespeichert")+": "+((fehlerL&&fehlerL.message)||String(fehlerL)),"err");else toast(tt("Lohn-Dateien freigegeben"));};
   // Tout supprimer d'un coup (uploads reçus visibles pour ce rôle)
-  const freigebenAlle=async()=>{const lnAll=Object.values(wochenLN).flat();
+  const freigebenAlle=async()=>{const lnAll=mitLN?Object.values(wochenLN).flat():[];
     const n=lnAll.length+(vollzugriff?auAlt.length+lohnD.length:0);
-    if(!n)return toast(tt("Keine Dateien zum Löschen"),"warn");
-    if(!await frage({titel:tt("ALLE empfangenen Upload-Dateien endgültig löschen?"),text:`${n} ${tt("Datei(en)")}`,
+    if(!n)return toast(tt(!mitLN&&Object.keys(wochenLN).length?"Nichts ausgewählt: Die Leistungsnachweise werden nur gelöscht, wenn du sie ankreuzt.":"Keine Dateien zum Löschen"),"warn");
+    if(!await frage({titel:tt(mitLN?"ALLE empfangenen Upload-Dateien endgültig löschen?":"Empfangene Upload-Dateien ohne Leistungsnachweise endgültig löschen?"),text:`${n} ${tt("Datei(en)")}${lnAll.length?` · ${tt("davon Leistungsnachweise")}: ${lnAll.length}`:""}`,
       // 04.09.2026, règle (1) : son frère `freigebenWoche` disait « endgültig »,
       // le geste de MASSE ne le disait pas. L'incohérence est levée.
-      details:tt("Status, Namen & Nachweise bleiben erhalten.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
+      details:(lnAll.length?tt("Leistungsnachweise sind die Beweise für die Abrechnung. Das Löschen ist endgültig, es gibt keinen Weg zurück.")+"\n":"")+tt(lnAll.length?"Status & Namen bleiben erhalten.":"Status, Namen & Nachweise bleiben erhalten.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
     // AUDIT3 A3-app-T6-03 : comme ses frères, on note ce qui est VRAIMENT parti (doku-d123 D-1 : un binaire partagé reste) ;
     //  au premier échec on s'arrête, on ne marque que ce qui est parti, et l'écran le DIT. Mises à jour fonctionnelles.
     const garde=lnFreigabeDateien(lnState,lnAll.map(x=>x.k));/* doku-d123 D-1 */
@@ -102,7 +102,7 @@ export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLo
     setLnState(p=>({...(p||{}),...ns}));
     if(auFrei.size)setAntraege(p=>(p||[]).map(a=>auFrei.has(a.id)?{...a,freigegeben:true,freiTs:ts}:a));
     if(lohnFrei.size)setLohn(p=>(p||[]).map(l=>lohnFrei.has(l.id)?{...l,fileId:null,freigegeben:true}:l));
-    setSizes(null);if(fehler)toast(tt("Nicht gespeichert")+": "+((fehler&&fehler.message)||String(fehler)),"err");else toast(tt("Alle Upload-Dateien gelöscht"));};
+    setSizes(null);setMitLN(false);if(fehler)toast(tt("Nicht gespeichert")+": "+((fehler&&fehler.message)||String(fehler)),"err");else toast(tt(mitLN?"Alle Upload-Dateien gelöscht":"Upload-Dateien gelöscht, die Leistungsnachweise bleiben"));};
   // Vider le cache local + recharger (les données de la base restent intactes)
   const clearCache=async()=>{if(!await frage({titel:tt("App-Cache leeren und neu laden?"),gefahr:false,
     text:tt("Deine Daten in der Datenbank bleiben erhalten."),okLabel:tt("Leeren & neu laden")}))return;
@@ -155,9 +155,9 @@ export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLo
         <span className="fns">{qualisD===null?tt(QUALIS_UNGELESEN_TEXT):<>{qualisD.length} {tt("Datei(en) — bleiben (laufende Gültigkeit)")}</>}</span></div></>}
     </Sec>
     <Sec n="🧹" t="WARTUNG · CACHE & UPLOADS"
-      sub="Alle empfangenen Dateien (Krankmeldungen, Leistungsnachweise, Lohn) auf einmal löschen, oder den lokalen App-Cache leeren. Plan, Namen und Status in der Datenbank bleiben immer erhalten.">
-      <div className="rowbtns rf-verwaltung-speicher-wartung">
-        <button className="btn-ghost" style={{color:kvFarbe(C.red)}} onClick={freigebenAlle}>🗑 {tt("Alle empfangenen Uploads löschen")}</button>
+      sub="Empfangene Dateien (Krankmeldungen und Lohn, Leistungsnachweise nur auf Wunsch) auf einmal löschen, oder den lokalen App-Cache leeren. Plan, Namen und Status in der Datenbank bleiben immer erhalten.">
+      {Object.keys(wochenLN).length>0&&<label className="chk"><input type="checkbox" data-testid="speicher-mit-ln" checked={mitLN} onChange={e=>setMitLN(e.target.checked)}/>{tt("Auch die Dateien der Leistungsnachweise löschen")} ({Object.values(wochenLN).flat().length})</label>}<div className="rowbtns rf-verwaltung-speicher-wartung">
+        <button className="btn-ghost" style={{color:kvFarbe(C.red)}} onClick={freigebenAlle}>🗑 {tt(mitLN?"Alle empfangenen Uploads löschen":"Empfangene Uploads löschen")}</button>
         <button className="btn-ghost" onClick={clearCache}>↻ {tt("App-Cache leeren & neu laden")}</button></div>
     </Sec>
   </div>);

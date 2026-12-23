@@ -2,9 +2,10 @@
 // et de la file des décisions (lib/entscheidungen.js). « Zu viele » n'a pas de seuil dans la maison : la réponse range, elle ne juge pas.
 import { meinArbeitstag, istUeberfaellig, massgeblicheFrist, todosSortiert, ueberwachung, zieleDerPeriode, zielFortschritt, zielStatusInfo, zielAdresseLabel } from "../../../../../modules/koordination/logic.js";
 import { meineTodos, istOffeneAufgabe } from "../../../../../modules/todo/logic.js";
-import { entscheidungenFuer } from "../../../../entscheidungen.js";
+import { entscheidungenFuer, regelnVerdeckt } from "../../../../entscheidungen.js";
 import { DROLE_LABEL } from "../../../../roles.js";
-import { satz, zahlWort, datum, txt, liste, lebt, plusTage, wocheWort, tagVon, nichtGelesen, zeitraum } from "../werkzeug.js";
+import { satz, zahlWort, datum, txt, liste, lebt, plusTage, wocheWort, tagVon, nichtGelesen, zeitraum, sehenKann, siehtNicht } from "../werkzeug.js";
+import { BUERO_PROFILE } from "../../szenario.js";
 import { gleicherName } from "../../../../format.js";
 import { CHAT_ABTEILUNGEN } from "../../../../../modules/chat/logic.js";
 
@@ -61,12 +62,19 @@ export const KOORDINATION = {
   "koo-f4": {
     titel: "Wartet auf die Geschäftsführung", quelle: "Entscheidungsliste, soweit auf diesem Gerät gemessen", braucht: ["file"],
     leser(x) {
-      const ziel = { view: "entscheidungen" }, L = liste(entscheidungenFuer(x.drole, x.q.file)).filter((e) => e.besitzer === "chefin"), l = L.filter((e) => !e.nichtGemessen), stumm = L.length - l.length;
+      // Une seule file, un seul nombre : celle de l'écran « Entscheidungen » de ce profil (Entscheidungsfeld, « Alle »), avec qui décide sur chaque ligne.
+      const ziel = { view: "entscheidungen" }, L = liste(entscheidungenFuer(x.drole, x.q.file)), alle = L.filter((e) => !e.nichtGemessen), gf = alle.filter((e) => e.besitzer === "chefin"); const chef = x.drole === "chefin" || x.drole === "master";
+      const stumm = L.filter((e) => e.nichtGemessen && (chef || e.besitzer === "chefin")).length, l = chef ? [...gf, ...alle.filter((e) => e.besitzer !== "chefin")] : gf, andere = alle.length - gf.length;
+      const zeile = (e) => ({ text: `${txt(e.text)}${e.anzahl > 1 ? ` (${e.anzahl})` : ""}${e.baustelle ? `, ${e.baustelle}` : ""}${datum(e.tag) ? `, ${datum(e.tag)}` : ""}${e.schwere === "rot" ? ", kritisch" : ""}${datum(e.frist) && datum(e.frist) !== datum(e.tag) ? `, Frist ${datum(e.frist)}` : ""}${e.besitzer && e.besitzer !== "chefin" ? `, zuständig: ${rolleWort(e.besitzer)}` : ""}${txt(e.ursache) && !/^Gemeldet im gemeinsamen Zustand/.test(txt(e.ursache)) ? `. ${txt(e.ursache).replace(/\s*—\s*/g, ", ").replace(/\.$/, "")}` : ""}`, ziel: e.ziel ? { view: e.ziel, ...(e.anker ? { anker: e.anker } : {}) } : ziel });
       if (!l.length && stumm) return nichtGelesen(this.titel, `${zahlWort(stumm, "Prüfung ist", "Prüfungen sind")} auf diesem Gerät noch nicht gemessen. Das ist keine Null.`, ziel);
-      const grenze = stumm ? `${zahlWort(stumm, "Prüfung ist", "Prüfungen sind")} auf diesem Gerät nicht gemessen.` : undefined;
-      if (!l.length) return satz("In der Entscheidungsliste wartet nichts auf die Geschäftsführung.", [], { ziel, grenze: ["Offene Anträge stehen in den Anträgen, nicht in dieser Liste.", grenze].filter(Boolean).join(" ") });
-      return satz(`${zahlWort(l.length, "Entscheidung wartet", "Entscheidungen warten")} auf die Geschäftsführung.`,
-        l.map((e) => ({ text: `${txt(e.text)}${e.anzahl > 1 ? ` (${e.anzahl})` : ""}${e.baustelle ? `, ${e.baustelle}` : ""}${datum(e.tag) ? `, ${datum(e.tag)}` : ""}`, ziel: e.ziel ? { view: e.ziel, ...(e.anker ? { anker: e.anker } : {}) } : ziel })), { ziel, grenze });
+      // Ce profil ne reçoit pas toutes les décisions de la direction : « nichts » serait un faux zéro.
+      const zu = regelnVerdeckt(x.drole, "chefin").length, wer = zu ? sehenKann(BUERO_PROFILE.filter((p) => !regelnVerdeckt(p, "chefin").length), x.drole) : "";
+      const bei = andere && !chef ? `In deiner eigenen Liste ${andere === 1 ? "steht 1 Entscheidung" : `stehen ${andere} Entscheidungen`} für andere.` : "", nm = stumm ? `${zahlWort(stumm, "Prüfung ist", "Prüfungen sind")} auf diesem Gerät nicht gemessen.` : "";
+      if (!l.length && zu) return siehtNicht("Was auf die Geschäftsführung wartet,", ["In dem Teil, den du siehst, wartet nichts auf sie.", wer, bei, nm].filter(Boolean).join(" "), ziel);
+      if (!l.length) return satz("In der Entscheidungsliste wartet nichts auf die Geschäftsführung.", alle.map(zeile), { ziel, grenze: [bei, "Offene Anträge stehen in den Anträgen, nicht in dieser Liste.", nm].filter(Boolean).join(" ") });
+      const rot = l.filter((e) => e.schwere === "rot").length;
+      return satz(`${zahlWort(l.length, "Entscheidung wartet", "Entscheidungen warten")} ${chef ? "in deiner Liste" : "auf die Geschäftsführung"}${rot ? `, ${rot === l.length ? (rot === 1 ? "sie ist kritisch" : "alle sind kritisch") : `davon ${rot} kritisch`}` : ""}.`, l.map(zeile),
+        { ziel, grenze: [bei, zu ? `Du siehst nicht alles, was dort wartet. ${wer}` : "", nm].filter(Boolean).join(" ") || undefined });
     },
   },
   "koo-f5": {

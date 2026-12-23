@@ -98,7 +98,7 @@ import { clean, namensSchluessel } from "./format.js";
 import { funktionsCode, funktionsKuerzel, normFunktion } from "./funktionen.js";
 import { FUNKTION_SCHEIN, qualifikationFuer } from "./planungsAssistent.js";
 import { vorschauHorizont } from "./vorschauAblauf.js";
-import { maPlanbar } from "../modules/verwaltung/logic.js"; import { medizinLage } from "../modules/verwaltung/medizinUrteil.js"; import { ohneFunktionUndTitel } from "../modules/verwaltung/sperreFrage1223.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "./hotfixAbdeckung1214.js"; import { paarAn, tageGemeinsam } from "./zwilling/paar1215.js";
+import { maPlanbar } from "../modules/verwaltung/logic.js"; import { medizinLage } from "../modules/verwaltung/medizinUrteil.js"; import { ohneFunktionUndTitel } from "../modules/verwaltung/sperreFrage1223.js"; import { verwaltungLesestand } from "../modules/verwaltung/leseFehlerUrteil.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "./hotfixAbdeckung1214.js"; import { paarAn, tageGemeinsam } from "./zwilling/paar1215.js";
 import { abwesenheitAm, schulungAm } from "../modules/einsatzsteuerung/logic.js";
 import { gehoertZuProjekt } from "../modules/projekte/logic.js";
 
@@ -458,7 +458,7 @@ export function bedarfsprognose({
   // La prévision ne porte aucune trace du Datencenter aujourd'hui : il sert à
   // la Vorschau d'une échéance (la réception d'une pièce), pas au comptage
   // d'une capacité. On le dit plutôt que de laisser croire qu'il a été lu.
-  if (ungeprueft) stand.medizin = medizinLage();   // R8 (23.12.2026) : ce profil ne lit pas (ou pas encore) les Nachweise — « pas lu » n'est pas « manquant »
+  if (verwaltungLesestand()) stand.medizin = verwaltungLesestand(); else if (ungeprueft) stand.medizin = medizinLage();   // R8 (23.12.2026) : ce profil ne lit pas (ou pas encore) les Nachweise — « pas lu » n'est pas « manquant »
   stand.datencenterGelesen = Array.isArray(dokumente) ? true : false;
   return { zeilen, stand, horizont };
 }

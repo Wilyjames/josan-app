@@ -24,7 +24,7 @@ import { profilName } from "../components/VerteilungRegler.jsx";
 import { reglerPorten, refusText, STUFEN, rejeuText, reglerAn } from "./stand.js";
 import ReglerMatrixZiele from "../conceptReste/ReglerMatrixZiele.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { Titulare, DossierWahl, ReglerBreit } from "../conceptReste/ReglerReste.jsx";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 import KettenZiele from "./KettenZiele.jsx";   // Z1 (13.12) : les objectifs de la chaîne de l'heure (étape 3) ; sa clé éteinte : null
-import { Wahl, ZielePremium, SzenarienPremium, AutonomiePremium, UebersichtPremium, VerlaufPremium, GliederPremium, FristenPremium, VergleichPremium, LadenPremium, LadenHeute, FehlerPremium, FehlerHeute } from "../reglerPremium/index.jsx";   // HOTFIX 3 (13.12) : zwilling:regler_premium_1213 (AUS : les onglets d'aujourd'hui)
+import { Wahl, ZielePremium, SzenarienPremium, AutonomiePremium, UebersichtPremium, VerlaufPremium, GliederPremium, FristenPremium, VergleichPremium, LadenPremium, LadenHeute, FehlerPremium, FehlerHeute } from "../reglerPremium/index.jsx"; import { tiefDarf, simulierenDarf } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../NurAnsehen.jsx";   // HOTFIX 3 (13.12) : zwilling:regler_premium_1213 (AUS : les onglets d'aujourd'hui)
 
 export const RG_TITEL = "Regler & Simulation";
 export const RG_SATZ = "Ein Ziel, alle Stellschrauben — vorher auf den letzten vier Wochen durchgespielt.";
@@ -174,7 +174,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
   }, [schliessen, seite]);
   const ok = daten && !daten.fehler;
   const melden = (r, gutText) => setMeldung(r && r.fehler ? { fehler: true, text: tt(refusText(r)) } : { fehler: false, text: tt(gutText) });
-  const TABS = [["ziele", "Ziele"], ...(leitstandAn() ? [["glieder", "Glieder"]] : []), ...(fristenWirkenAn() ? [["fristen", "Fristen"]] : []), ["szenarien", "Szenarien"], ...(leitstandAn() ? [["vergleich", "Vergleich"]] : []), ["autonomie", "Selbstständigkeit"], ["uebersicht", "Übersicht"], ["verlauf", conceptResteAn() ? "Dossier" : "Verlauf"], ...(q6An() ? [["einstellen", "Einstellen"]] : []), ...(schwellenAn() ? [["schwellen", "Schwellen"]] : []), ...(vuesAn() ? [["planspiel", "Planspiel"]] : [])];   // Q6 (13.12) : « Einstellen » sous zwilling:q6_konzept_1213   // Z1 (13.12) : Glieder et Vergleich sous zwilling:leitstand_voll_1213, Fristen sous zwilling:fristen_wirken_1213 (AUS : les cinq onglets d'hier)
+  const TABS = [["ziele", "Ziele"], ...(leitstandAn() ? [["glieder", "Glieder"]] : []), ...(fristenWirkenAn() ? [["fristen", "Fristen"]] : []), ["szenarien", "Szenarien"], ...(leitstandAn() ? [["vergleich", "Vergleich"]] : []), ["autonomie", "Selbstständigkeit"], ["uebersicht", "Übersicht"], ["verlauf", conceptResteAn() ? "Dossier" : "Verlauf"], ...(q6An() ? [["einstellen", "Einstellen"]] : []), ...(schwellenAn() ? [["schwellen", "Schwellen"]] : []), ...(vuesAn() ? [["planspiel", "Leitwerk"]] : [])];   // Q6 (13.12) : « Einstellen » sous zwilling:q6_konzept_1213   // Z1 (13.12) : Glieder et Vergleich sous zwilling:leitstand_voll_1213, Fristen sous zwilling:fristen_wirken_1213 (AUS : les cinq onglets d'hier)
   return (
     <div className="tb-modul zrg-ueber" data-design="ja" data-anker="zwilling.regler" {...(seite ? { "data-seite": "" } : {})} onMouseDown={(e) => { if (!seite && e.target === e.currentTarget) schliessen(); }}>{conceptResteAn() ? <ReglerBreit /> : null}
       <style>{CSS}</style>
@@ -238,6 +238,7 @@ function Ziele({ daten, P, melden, neu, zielStart, kette = null }) {
 }
 
 function Ziel({ modell, P, darf, melden, neu, zurueck, start }) {
+  const darfSoll = tiefDarf(darf), darfSim = simulierenDarf(darf);   // RECHTE-1223
   const [z, setZ] = useState(start);
   const [wahl, setWahl] = useState({});
   const [sim, setSim] = useState(null);
@@ -286,14 +287,14 @@ function Ziel({ modell, P, darf, melden, neu, zurueck, start }) {
             style={{ height: `${Math.round(6 + Math.max(0, (Number(w.quote) - lo) / Math.max(1, 100 - lo)) * 56)}px` }} />)}
         </div>
       ) : null}
-      {darf ? (
+      {darfSoll ? (
         <div className="zrg-soll">
           <span className="zrg-meta">{tt("Soll setzen (%)")}</span>
           <input className="zrg-eingabe" type="text" inputMode="decimal" value={soll} onChange={(e) => setSoll(e.target.value.replace(/[^\d,.]/g, ""))} aria-label={tt("Soll in Prozent")} placeholder={zahl(sollWert)} />
           <button type="button" className="zrg-knopf" disabled={laeuft || soll === "" || !(Number(soll.replace(",", ".")) >= 0 && Number(soll.replace(",", ".")) <= 100)} title={!laeuft && soll !== "" && !(Number(soll.replace(",", ".")) >= 0 && Number(soll.replace(",", ".")) <= 100) ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined} onClick={() => sollSetzen(Number(soll.replace(",", ".")))}>{tt("Speichern")}</button>
           {z.soll && z.soll.herkunft === "leitung" ? <button type="button" className="zrg-knopf" disabled={laeuft} onClick={() => sollSetzen(null)}>{tt("Wieder ableiten")}</button> : null}
         </div>
-      ) : null}
+      ) : <NurAnsehen klasse="zrg-hinweis" />}
       {(z.parameter || []).map((p) => (
         <section key={p.element} className="zrg-block" data-parameter={p.element}>
           <div className="zrg-block-kopf"><h3>{tt("Schritt")} {p.nr}{p.titel ? ` · ${p.titel}` : ""}</h3>
@@ -322,7 +323,7 @@ function Ziel({ modell, P, darf, melden, neu, zurueck, start }) {
           <div className="zrg-reihe">
             <button type="button" className="zrg-knopf" disabled={laeuft} data-geste="simulieren" onClick={simulieren}>{tt("Durchspielen")}</button>
             {sim ? <button type="button" className="zrg-knopf" disabled={laeuft} onClick={() => speichern("training", false)}>{tt("Als Übung speichern")}</button> : null}
-            {sim && darf ? <button type="button" className="zrg-knopf" data-haupt="" disabled={laeuft} data-geste="uebernehmen" onClick={() => speichern("entwurf", true)}>{tt("Übernehmen")}</button> : null}
+            {sim && darfSim ? <button type="button" className="zrg-knopf" data-haupt="" disabled={laeuft} data-geste="uebernehmen" onClick={() => speichern("entwurf", true)}>{tt("Übernehmen")}</button> : null}
           </div>
         </section>
       ) : null}
@@ -331,7 +332,7 @@ function Ziel({ modell, P, darf, melden, neu, zurueck, start }) {
 }
 
 function Szenarien({ daten, P, melden, neu }) {
-  const darf = daten.darf_regeln === true;
+  const darf = simulierenDarf(daten.darf_regeln === true);
   const [abw, setAbw] = useState([]);
   const [vt, setVt] = useState({});
   const [offen, setOffen] = useState(null);
@@ -432,6 +433,7 @@ function Autonomie({ P, melden, start }) {
   return (
     <>
       <p className="zrg-hinweis">{tt("Jede Zeile des Katalogs hat eine Stufe. Alles beginnt bei 1 oder 2; höher erst nach gemessenem Verlauf. Lohn bleibt bei 1. Nichts läuft von allein ohne diese Einstellung.")}</p>
+      <NurAnsehen darf={darf} klasse="zrg-hinweis" />
       {schutzReglerAn() ? <SchutzRegler /> : null}
       {ketteAn() ? <KettenRegler /> : null}
       <ul className="zrg-chips" aria-label={tt("Stufen")}>

@@ -1,4 +1,4 @@
-// La lecture des documents pour « LN freigegeben sans Abruf » : la fiche du projet (AbrufVorschlaege) et la tafel (ProjekteLage) partagent la même requête.
+// La lecture des documents pour « LN freigegeben sans Abruf » : la fiche du projet (les propositions d'Abruf) et la tafel (ProjekteLage) partagent la même requête.
 import { sGetStand } from "../../lib/storage.js";
 
 /** 07.12.2026 · M3 (W-C) : la lecture qui dit si elle est tombée (F27, `sGetStand`) — tombée sans rien, c'est une erreur,

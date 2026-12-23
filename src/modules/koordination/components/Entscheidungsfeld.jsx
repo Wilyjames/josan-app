@@ -45,7 +45,7 @@ import { useCallback, useInsertionEffect, useMemo, useState } from "react"; impo
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { faktZeichen } from "../faktZeichen.js";
 import { tt } from "../../../i18n.js";
 import { quellenSchweigenText, quellenRohText, QUELLE_LABEL_SCHALTER } from "../quelleLabel.js";   /* BA07-F6 ; P24 : derrière le Schalter entscheidungen:quelle_label (Standard AUS) */ import { schalterAn } from "../../../data/backendFlag.js";
-import { clean } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js"; import { folgeVon, fristWorte, regelFuerKarte, titelJetzt, woherWorte } from "../../../lib/entscheidungKlar.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js";
 import { logEreignis } from "../../../lib/verlauf.js";
@@ -56,7 +56,7 @@ import { faktFadenEroeffnung } from "../../chat/faktFaden.js";
 import { KOORD_UEBER } from "../logic.js";
 import {
   entscheidungenFuer, zaehlerUnvollstaendig, uebernahmeAufgabe,
-  NICHT_GEMESSEN,
+  NICHT_GEMESSEN, regelVon,
 } from "../../../lib/entscheidungen.js";
 
 // R3.3 — la clef d'un Vorgang et la tâche OUVERTE d'un fait : voir sichten.js.
@@ -241,7 +241,7 @@ function Zeile({
   e, erreichbar, aufgabe, rollen, busy, offenBox, setOffenBox,
   onOeffnen, onUebernehmen, onDelegieren, onSchliessen, onDossier,
 }) {
-  const chip = SCHWERE_CHIP[e.schwere] || SCHWERE_CHIP.info;
+  const chip = e.schwere === "info" && !e.nichtGemessen ? { ...SCHWERE_CHIP.info, label: "Zur Info" } : SCHWERE_CHIP[e.schwere] || SCHWERE_CHIP.info;
   const box = offenBox === e.id ? "schliessen" : offenBox === `d:${e.id}` ? "delegieren" : "";
   const kannGehen = !e.nichtGemessen && erreichbar;
   const schonUebernommen = !!aufgabe;
@@ -259,7 +259,7 @@ function Zeile({
           traduit pas. */}
       <div className="ef-e-kopf">
         <span className="ef-ic" aria-hidden="true">{faktZeichen(e.ic)}</span>{/* Z1 N3 (13.12) : un fait du serveur porte le NOM de son pictogramme (zwillingZustand/zustand.js#faktAlsEintrag) — jamais « blitz » en clair */}
-        <b className="ef-e-t">{tt(e.text)}</b>
+        <b className="ef-e-t">{tt(titelJetzt(e))}</b>
         {e.anzahl > 1
           ? <span className="ef-zahl" title={tt("Betroffene Fälle")}>{e.anzahl}</span>
           : null}
@@ -315,16 +315,16 @@ function Zeile({
         : null}
 
       <dl className="ef-gitter">
-        <Paar dt="Baustelle"><Wert wert={e.baustelle} /></Paar>
-        <Paar dt="Schicht">
+        {e.baustelle ? <Paar dt="Baustelle"><Wert wert={e.baustelle} /></Paar> : null}{/* 23.12 : un véhicule n'a ni chantier ni Schicht « zu ergänzen » */}
+        {!e.sid && !schichtTag(e) ? null : <Paar dt="Schicht">
           {e.sid
             ? <span className="ef-mono">{e.sid}{schichtTag(e) ? ` · ${schichtTag(e)}` : ""}</span>
             : <Wert wert={schichtTag(e)} />}
-        </Paar>
-        <Paar dt="Frist"><Wert wert={e.frist ? tagText(e.frist) : ""} /></Paar>
+        </Paar>}
+        <Paar dt="Frist">{e.frist ? <Wert wert={[tagText(e.frist), (fristWorte(e.frist) || {}).worte].filter(Boolean).join(" · ")} /> : <span className="ef-offen">{tt("kein Datum hinterlegt")}</span>}</Paar>
         <Paar dt="Verantwortlich">
           <span className="ef-w">
-            {e.besitzer ? `${DROLE_IC[e.besitzer] || ""} ${tt(DROLE_LABEL[e.besitzer] || e.besitzer)}`.trim() : tt("noch niemand")}{/* Z1 N3 (13.12) : un fait du serveur n'a pas encore de Verantwortlich — jamais « null » */}
+            {werIstDran(e) ? `${DROLE_IC[werIstDran(e)] || ""} ${tt(DROLE_LABEL[werIstDran(e)] || werIstDran(e))}`.trim() : tt("noch niemand")}{/* Z1 N3 (13.12) : un fait du serveur n'a pas encore de Verantwortlich — jamais « null » */}
           </span>
         </Paar>
         <Paar dt="Nachweis">
@@ -337,10 +337,10 @@ function Zeile({
                 {e.beleg.zeit ? <span> · {tagText(e.beleg.zeit)}</span> : null}
               </span>
             )
-            : <Wert wert="" />}
+            : <Wert wert={woherText(e)} />}
         </Paar>
         <Paar dt="Auswirkung">
-          <span className="ef-w">{tt(IMPAKT_LABEL[e.impakt] || e.impakt)}</span>
+          <span className="ef-w">{wirkungText(e)}</span>
         </Paar>
       </dl>
 
@@ -734,6 +734,8 @@ export default function Entscheidungsfeld({
           <div className={`ef-leer${filter !== "stumm" && zaehler.stumm > 0 ? " ef-warn" : ""}`}>
             {filter === "stumm"
               ? tt("Alle Quellen haben geantwortet.")
+              : filter !== "alle" && zaehler.alle > 0
+                ? `${tt("Hier steht nichts. Unter „Alle“:")} ${zaehler.alle}`
               : zaehler.stumm > 0
                 ? tt("Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.")
                 : tt("Nichts wartet auf eine Entscheidung — und jede Quelle hat geantwortet.")}
@@ -768,3 +770,15 @@ export default function Entscheidungsfeld({
     </div>
   );
 }
+
+/** 23.12.2026 — QUI EST DRAN, ET CE QUI SE PASSE SINON. Un fait servi par le serveur arrive sans responsable ni impact :
+ *  la règle qui l'a produit les connaît. Un fait sans règle reste « noch niemand ». */
+const regelDerKarte = (e) => regelVon(regelFuerKarte(e)) || null;
+const werIstDran = (e) => e.besitzer || (regelDerKarte(e) || {}).besitzer || "";
+function wirkungText(e) {
+  const impakt = e.impakt || (regelDerKarte(e) || {}).impakt;
+  const folge = folgeVon(e);
+  return [impakt ? tt(IMPAKT_LABEL[impakt] || impakt) : "", folge ? tt(folge) : ""].filter(Boolean).join(" · ") || tt("nicht bekannt");
+}
+/** « Vom Zwilling gemessen · seit 21.12.26 » ; rien de connu : vide, et la carte écrit « zu ergänzen ». */
+function woherText(e) { const w = woherWorte(e); return w ? [tt(w.wort), w.zeit ? `${tt("seit")} ${tagText(w.zeit)}` : ""].filter(Boolean).join(" · ") : ""; }

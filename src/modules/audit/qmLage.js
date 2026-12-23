@@ -26,8 +26,9 @@
 //  tel et il ne compte pas comme une tâche ouverte : il compte comme une
 //  source qui n'a pas répondu, et l'espace le dit avec ses mots.
 // ============================================================
-import { entscheidungenFuer, ENTSCHEIDUNG_REGELN, zielFuer, regelVon, regelkreisLesen } from "../../lib/entscheidungen.js";
+import { entscheidungenFuer, entscheidungenFuerOhneVeroeffentlichung, ENTSCHEIDUNG_REGELN, zielFuer, regelVon, regelkreisLesen } from "../../lib/entscheidungen.js";
 import { ansichtenVon } from "../../lib/roles.js";
+import { zustandFehltNoch } from "../zwillingZustand/zustand.js";
 
 /** Les six espaces fonctionnels du §8 du concept, dans son ordre, avec les
  *  Aufgaben du §2 qu'ils servent. Les libellés sont ceux du concept. */
@@ -185,7 +186,12 @@ export function phaseVonRegel(regel) {
 export function qmLage(welt, { profil = "qm" } = {}) {
   if (!welt || typeof welt !== "object") return null;
   const prof = text(profil) || "qm";
-  const alle = entscheidungenFuer(prof, welt);
+  const file = entscheidungenFuer(prof, welt);
+  // A2-TERRAIN 1223 — MESURÉ ICI, PAS ENCORE REVENU DU SERVEUR. Sous la file unique, l'écran écrivait « Gelesen: … nichts offen »
+  //  avec une Abweichung à évaluer dans les données. Une règle que la file ne porte pas encore prend les faits mesurés par ce
+  //  navigateur, le temps de l'aller-retour (`zustandFehltNoch`) ; une règle déjà servie n'est jamais complétée ni doublée.
+  const schonDa = new Set(file.map((e) => e.regel));
+  const alle = [...file, ...entscheidungenFuerOhneVeroeffentlichung(prof, welt).filter((e) => !e.nichtGemessen && !schonDa.has(e.regel) && zustandFehltNoch([e.id]))];
   // La MEME source de verite que la file : la vue d'arrivee de la regle pour
   // ce profil, et la liste de vues que la matrice lui donne. Rien n'est
   // recopie ici.
@@ -206,7 +212,8 @@ export function qmLage(welt, { profil = "qm" } = {}) {
   //  (Nachweis, Einweisung …) à d'autres profils ; la file de la QM ne les porte plus, et l'écran écrivait « Gelesen:
   //  … nichts offen » avec un Schein expiré planifié. `regelkreisLesen` dit par règle : à ce profil ? mesurée ? combien ?
   const lesung = regelkreisLesen(prof, QM_RAEUME.flatMap((r) => r.regeln), welt);
-  const beiAnderen = (regeln) => regeln.reduce((n, g) => n + (lesung[g] && !lesung[g].gibt && lesung[g].faelle ? lesung[g].faelle : 0), 0);
+  const hier = new Set(alle.map((e) => e.regel));   // la file la lui montre : elle n'est plus « chez un autre »
+  const beiAnderen = (regeln) => regeln.reduce((n, g) => n + (!hier.has(g) && lesung[g] && !lesung[g].gibt && lesung[g].faelle ? lesung[g].faelle : 0), 0);
 
   const raeume = QM_RAEUME.map((r) => {
     const fakten = parRaum.get(r.code) || [];

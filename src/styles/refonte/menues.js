@@ -7,7 +7,7 @@
 //   · mouvement 180 ms, rien avec « Bewegung reduzieren ».
 // Les jetons de la maison donnent le clair et le sombre ; --me-* n'existe que pour ne pas répéter les mesures.
 const F = ".modal-bg>.modal";
-const BAND = '.shell .content .zentrale:not([data-rf-bande-pleine]):not([data-kompakt]):not([data-anker^="zentrale.tagesbericht"])';
+const BAND = '.shell .content>.zentrale:not([data-rf-bande-pleine]):not([data-kompakt]):not([data-anker^="zentrale.tagesbericht"])';
 export const REFONTE_MENUES_CSS = `
 :root{--me-rund:18px;--me-wahl:var(--flaeche-tief);--me-schatten:0 1px 2px color-mix(in srgb,black 8%,transparent),0 24px 64px -12px color-mix(in srgb,black 34%,transparent);--me-ruhig:.18s cubic-bezier(.2,.8,.2,1)}
 [data-theme=dark]{--me-wahl:var(--flaeche-hoch);--me-schatten:0 0 0 1px color-mix(in srgb,black 40%,transparent),0 24px 64px -8px color-mix(in srgb,black 70%,transparent)}
@@ -84,7 +84,19 @@ ${BAND} .zentrale-glied.an::after{content:"";position:absolute;left:12px;right:1
 .side .side-nav.side-nav .side-grp-items>button,.side .side-nav.side-nav .nav-fav-zeile>button:first-child{border-radius:12px;transition:background-color var(--me-ruhig),color var(--me-ruhig)}
 .side .side-nav.side-nav .side-grp-items>button:not(.on):hover{background:color-mix(in srgb,var(--nacht-elfenbein) 6%,transparent)}
 .side .side-suche.side-suche{height:44px;border-radius:12px}
+.side .side-nav.side-nav .side-grp.nav-fav>.side-grp-h.nav-fav-kopf{opacity:.92}
+.side .side-nav.side-nav .nav-fav-zeile>button:first-child>span:last-child{white-space:normal;line-height:1.25}
+/* ── 9 · dans une fenêtre : un bouton long passe à la ligne entier, une date se met sous son libellé comme les autres champs ── */
+.frage-box>.m-actions{flex-wrap:wrap}
+/* les deux grandes fenêtres du Zwilling : le voile prenait la couleur du texte, donc clair en sombre (leurs sources sont figées par des tests) */
+:is(.zvr-ueber,.zrg-ueber).tb-modul.tb-modul[data-design]:not([data-seite]){background:color-mix(in srgb,black 45%,transparent)}
+.zvr-ueber .zvr-chip.zvr-chip small{opacity:.9}
+.frage-box>.m-actions>button{flex:0 1 auto}
+.modal-bg>.modal label.lbl>.datum-feld{display:flex;width:100%;margin-top:4px}
 .side .side-foot.side-foot :is(.lang-sel,.side-out).lang-sel,.side .side-foot.side-foot .side-out.side-out{border-radius:12px}
+/* ── 10 · ce qui ferme la page (bande du Zwilling, pilotage, Josan) attend qu'elle soit posée, puis paraît : avant, il se montrait en haut et se faisait pousser ── */
+.shell .content>:is([data-anker="zwilling.modul-band"],[data-anker="josan-band-ende"],[data-anker^="t45-"]){animation:me-spaet .2s ease-out .7s backwards}
 }
+@keyframes me-spaet{from{visibility:hidden;opacity:0}}
 @media (prefers-reduced-motion:reduce){.jw-blatt.jw-blatt,.nbell-panel.nbell-panel[data-gl2]{animation:none}}
 `;

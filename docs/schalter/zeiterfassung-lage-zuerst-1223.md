@@ -7,3 +7,5 @@
 - Le panneau « Zeitbefund » du Zwilling et la grille restent en dessous. La vue de terrain du Sakra et du Teamleiter ne change pas.
 
 **Retour** : `aus`. **Banc** : `src/modules/zeitbefund/__tests__/a2-terrain-1223-zeit-lage.test.js`.
+
+**Qui libère une Ist-Zeit** (lot 26) : la ligne nomme la Lohnbuchhaltung ou le LN-Management, comme la règle de l'app ; à un profil qui n'a pas ce droit, elle propose seulement « Öffnen und ansehen ».

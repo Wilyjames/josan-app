@@ -17,7 +17,7 @@
 //  (le verlauf ne rend la paie qu'en compte ; ce nombre est redit tel quel).
 // ============================================================
 import { rejoue, berlinTag, tagPlus, werteVon, PALIER_NAMEN, AKTIONEN, elementSchutz, stufeVon, verlaufAbdeckung } from "../../lib/zwilling/reglerSimulation.js";
-import { netzAbdeckungText, nachgespieltText } from "../../lib/zwilling/verlaufEhrlichText.js";   // Z1 V394 (13.12) : mots purs, aucune clé lue ici
+import { netzAbdeckungText, nachgespieltText } from "../../lib/zwilling/verlaufEhrlichText.js"; import { nurAnsehen } from "../../lib/planspielRecht1223.js";   // Z1 V394 (13.12) : mots purs, aucune clé lue ici
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
@@ -520,7 +520,7 @@ export function lastZeilen(r, { funktionen = [] } = {}) {
 /** La réponse d'erreur d'un dépôt ({ fehler, code }) en mots ; { text, gesperrt, neuLaden }. PT409 arrive en 40001 (fehlerAus). */
 export function reglageFehler(r) {
   const code = txt(r && r.code); const f = txt(r && r.fehler);
-  if (code === "42501") return { text: REJEU_TEXT.kein_recht, gesperrt: true, neuLaden: false };
+  if (code === "42501") return { text: nurAnsehen(REJEU_TEXT.kein_recht), gesperrt: true, neuLaden: false };
   if (code === "PT409" || code === "40001") return { text: REJEU_TEXT.konflikt, gesperrt: false, neuLaden: true };
   if (code === "55000" && (r.simulation === true || /Simulation|Probelauf/.test(f))) return { text: "Ohne aktuelle Simulation keine Übernahme — bitte erneut „Simulieren“.", gesperrt: false, neuLaden: false };
   if (code === "55000") return { text: REJEU_TEXT.aus, gesperrt: true, neuLaden: false };

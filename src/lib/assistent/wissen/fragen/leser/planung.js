@@ -14,7 +14,7 @@ import { aktionLabel } from "../../../../../modules/verlauf/aktionen.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
 import { stadtZeigen } from "../../../../../modules/planspielFassung/josan/oeffnen.js";
 import { BUERO_PROFILE } from "../../szenario.js";
-import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, wochenUm, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, uhr, txt, liste, lebt, einmal, zahl, zeitpunkt, tagVon, plusTage, rueckfrage, aktive, nichtGelesen, sehenKann } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, wochenUm, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, uhr, txt, liste, lebt, einmal, zahl, zeitpunkt, tagVon, plusTage, rueckfrage, aktive, nichtGelesen, sehenKann, zeitraumDavor, bewegung } from "../werkzeug.js";
 
 const PLAN = { view: "plan" };
 const nachTag = (a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von));
@@ -130,14 +130,14 @@ export const PLANUNG = {
     titel: "Nächte", quelle: "Wochenplan (mehr als zwei Stunden zwischen 23 und 6 Uhr)", braucht: ["plan"],
     leser(x) {
       const z = zeitraum(x.f, "monat");
-      const nacht = schichtenIn(x, z).filter((e) => {
+      const naechteIn = (zeit) => schichtenIn(x, zeit).filter((e) => {
         const a = parseHM(e.von || ""), b = parseHM(e.bis || ""); if (a == null || b == null) return false;
         const s = e.tag * 1440 + a, en = e.tag * 1440 + b + (b <= a ? 1440 : 0);
         return nachtMinutenImDienst(e.week.monday, e.tag, s, en) > ARBZG_NACHT_MINUTEN.nachtarbeit;
-      }).filter((e) => istOrt(x, e.baustelle)).sort(nachTag);
+      }).filter((e) => istOrt(x, e.baustelle)).sort(nachTag), nacht = naechteIn(z);
       if (x.f.person) {
-        const l = nacht.filter((e) => istPerson(x, e.name, e.maId)), n = einmal(l.map((e) => e.iso)).length;
-        return satz(`${x.f.person} hat im Zeitraum ${z.wort} ${n ? zahlWort(n, "Nacht", "Nächte") : "keine Nacht"} im Plan.`, l.map((e) => ({ text: `${tagWort(e.iso)}: ${uhr(e)}, ${e.baustelle}`, ziel: PLAN })), { ziel: PLAN });
+        const l = nacht.filter((e) => istPerson(x, e.name, e.maId)), n = einmal(l.map((e) => e.iso)).length, d = zeitraumDavor(x, z), alt = d ? einmal(naechteIn(d).filter((e) => istPerson(x, e.name, e.maId)).map((e) => e.iso)).length : 0;
+        return satz(`${x.f.person} hat im Zeitraum ${z.wort} ${n ? zahlWort(n, "Nacht", "Nächte") : "keine Nacht"} im Plan${bewegung(d, n, alt)}.`, l.map((e) => ({ text: `${tagWort(e.iso)}: ${uhr(e)}, ${e.baustelle}`, ziel: PLAN })), { ziel: PLAN });
       }
       const je = new Map(); for (const e of nacht) { if (!je.has(e.name)) je.set(e.name, new Set()); je.get(e.name).add(e.iso); }
       const l = [...je].map(([name, t]) => [name, t.size]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
@@ -150,11 +150,12 @@ export const PLANUNG = {
       const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
       const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)), wort = `${z.wort}${ortWort(x)}`;
       const je = new Map(); for (const e of l) { const k = txt(e.baustelle) || "ohne Baustelle"; if (!je.has(k)) je.set(k, { net: 0, wer: [] }); const g = je.get(k); g.net += e.net || 0; g.wer.push(e.name); }
-      if (/gefahr|gefähr|risiko|danger|risk|zagro|tehlike|pericol/i.test(x.f.text || "")) return nichtGelesen("Stunden in Gefahr", `Das ist keine Null: Diese Zahl rechnet nur das Planspiel. ${sehenKann(BUERO_PROFILE.filter((p) => stadtZeigen(p)), x.drole)}`, PLAN);
+      if (/gefahr|gefähr|risiko|danger|risk|zagro|tehlike|pericol/i.test(x.f.text || "")) return nichtGelesen("Stunden in Gefahr", `Das ist keine Null: Diese Zahl rechnet nur das Leitwerk. ${sehenKann(BUERO_PROFILE.filter((p) => stadtZeigen(p)), x.drole)}`, PLAN);
       const std = (min) => `${zahl(min / 60, Number.isInteger(min / 60) ? 0 : 1)} Std.`, net = l.reduce((s, e) => s + (e.net || 0), 0);
       const zeilen = [...je].sort((a, b) => b[1].net - a[1].net || a[0].localeCompare(b[0])).map(([k, g]) => ({ text: `${k}: ${std(g.net)}, ${zahlWort(einmal(g.wer).length, "Person", "Personen")}`, ziel: PLAN }));
       if (!l.length) return satz(`${wort}: Es ist keine Schicht geplant.`, [], { ziel: PLAN });
-      return satz(/stunde|std|heure|hour|saat|godzin|\bore/i.test(x.f.text || "") ? `${wort}: ${std(net)} sind geplant.` : `${wort}: ${zahlWort(je.size, "Baustelle ist", "Baustellen sind")} im Plan.`, zeilen, { ziel: PLAN, max: 12 });
+      const d = zeitraumDavor(x, z), alt = d ? schichtenIn(x, d).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)) : [], netAlt = alt.reduce((s, e) => s + (e.net || 0), 0), orteAlt = new Set(alt.map((e) => txt(e.baustelle) || "ohne Baustelle")).size;
+      return satz(/stunde|std|heure|hour|saat|godzin|\bore/i.test(x.f.text || "") ? `${wort}: ${std(net)} sind geplant${bewegung(d, net, netAlt, std)}.` : `${wort}: ${zahlWort(je.size, "Baustelle ist", "Baustellen sind")} im Plan${bewegung(d, je.size, orteAlt)}.`, zeilen, { ziel: PLAN, max: 12 });
     },
   },
   "plan-f10": {

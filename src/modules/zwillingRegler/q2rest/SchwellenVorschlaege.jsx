@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Held, Teil, Marke, Leer, Skelett, Aufklapper } from "../premium/leitstandBausteine.jsx";
 import { ReglerHuelle } from "../reglerPremium/ZielePremium.jsx";
-import { schwellenVorschlaege, vorschlagUebernehmen, verworfenLesen, verworfenMerken, ZIEL_ANTEIL, MIN_STICHPROBE } from "./schwellenVorschlag.js";
+import { schwellenVorschlaege, vorschlagUebernehmen, verworfenLesen, verworfenMerken, ZIEL_ANTEIL, MIN_STICHPROBE } from "./schwellenVorschlag.js"; import { nurAnsehen, tiefDarf } from "../../../lib/planspielRecht1223.js";
 
 const ZIELE_MAX = 12;
 const zahl = (x) => String(Math.round(Number(x) * 10) / 10).replace(".", ",");
@@ -64,7 +64,7 @@ function VorschlagKarte({ v, darf, laeuft, uebernehmen, verwerfen }) {
 
 /** `details` : bancs et scène (sinon lu par P.ziel) ; `speicher` : bancs (sinon localStorage). */
 export default function SchwellenVorschlaege({ daten, P, melden = () => {}, neu = async () => {}, details: detailsStart = null, speicher = null }) {
-  const darf = !!(daten && daten.darf_regeln === true);
+  const darf = !!(daten && daten.darf_regeln === true), darfFuer = (v) => (v.art === "soll" ? tiefDarf(darf) : darf);   // RECHTE-1223 : une Frist selon einstellen, un Soll à l'Administrator
   const modelle = useMemo(() => (daten && Array.isArray(daten.ziele) ? daten.ziele.map((z) => z && z.modell).filter(Boolean).slice(0, ZIELE_MAX) : []), [daten]);
   const [details, setDetails] = useState(detailsStart);
   const [verworfen, setVerworfen] = useState(() => verworfenLesen(speicher));
@@ -104,13 +104,13 @@ export default function SchwellenVorschlaege({ daten, P, melden = () => {}, neu 
         <Teil auge="Lernen" titel={tt("Vorgeschlagene Schwellen")} rechts={darf ? null : <Marke ton="leer">{tt("Nur ansehen")}</Marke>} />
         {!details ? <Skelett zeilen={3} /> : null}
         {details && offen.length ? (
-          <ul className="zsv-liste">{offen.map((v) => <VorschlagKarte key={v.id} v={v} darf={darf} laeuft={laeuft} uebernehmen={uebernehmen} verwerfen={verwerfen} />)}</ul>
+          <ul className="zsv-liste">{offen.map((v) => <VorschlagKarte key={v.id} v={v} darf={darfFuer(v)} laeuft={laeuft} uebernehmen={uebernehmen} verwerfen={verwerfen} />)}</ul>
         ) : null}
         {details && !offen.length ? (
           <Leer ikon="ziel" titel={tt(vorschlaege.length ? "Alle Vorschläge verworfen" : "Die Schwellen passen zum gemessenen Verlauf")}
             text={tt(ohne.length ? "Wo zu wenig gemessen ist, schlägt der Zwilling nichts vor — er rät nie." : "Noch kein Ablauf mit gemessenen Schritten.")} />
         ) : null}
-        {!darf ? <p className="zpl-leise">{tt("Nur die Geschäftsführung übernimmt eine Schwelle — du siehst die Vorschläge.")}</p> : null}
+        {!darf ? <p className="zpl-leise">{tt(nurAnsehen("Nur die Geschäftsführung übernimmt eine Schwelle — du siehst die Vorschläge."))}</p> : null}
       </section>
       {details && ohne.length ? (
         <section className="zpl-karte" aria-label={tt("Ohne Vorschlag")} data-anker="zwilling.regler.schwellen.ohne">

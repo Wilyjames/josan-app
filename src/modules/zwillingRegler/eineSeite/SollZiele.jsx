@@ -11,7 +11,7 @@ import { profilName } from "../components/VerteilungRegler.jsx";
 import { PROFIL_REGELKREISE } from "../etape4/profilRegelkreis.js";
 import { BEDINGUNGEN } from "../stundenKette.js";
 import { GETRENNT } from "../leitstand/ziele.js";
-import { BEDINGUNG_OHNE_STUNDEN, profilzielWirktAn, sollHerkunftText, istStandard, sollZielePorten, profilSollKarte, bedingungSollKarte, faelleLesen, stundenLesen, profilSollNeu } from "./sollZiele.js"; import { duSatz, glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216, hotfix:glossar_1216) ; AUS : tel quel */ import { chiffresC1217An, deZahl } from "../../../lib/hotfixChiffresC1217.js";
+import { BEDINGUNG_OHNE_STUNDEN, profilzielWirktAn, sollHerkunftText, istStandard, sollZielePorten, profilSollKarte, bedingungSollKarte, faelleLesen, stundenLesen, profilSollNeu } from "./sollZiele.js"; import { duSatz, glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216, hotfix:glossar_1216) ; AUS : tel quel */ import { chiffresC1217An, deZahl } from "../../../lib/hotfixChiffresC1217.js"; import { nurAnsehen, planspielRechteAn } from "../../../lib/planspielRecht1223.js";
 
 const zahl = (x) => String(Math.round(Number(x) * 10) / 10).replace(".", ",");
 const faelleText = (n) => (Number(n) === 0 ? tt("kein offener Fall") : `${n} ${tt(Number(n) === 1 ? "offener Fall" : "offene Fälle")}`);
@@ -83,7 +83,7 @@ export default function SollZiele({ daten, melden = () => {}, porten = null, sta
     return () => { lebt = false; };
   }, [P, start]);
 
-  const darf = (!!daten && daten.darf_regeln === true) || (!!lesung && lesung.darf_regeln === true);
+  const darf = (!planspielRechteAn() && !!daten && daten.darf_regeln === true) || (!!lesung && lesung.darf_regeln === true);
   const pSoll = profilSollKarte(lesung);
   const bSoll = bedingungSollKarte(bLesung);
   const def = PROFIL_REGELKREISE[profil];
@@ -112,7 +112,7 @@ export default function SollZiele({ daten, melden = () => {}, porten = null, sta
         <h3 id="zsz-titel">{tt(glossarWort("Soll je Regelkreis"))}</h3>
         <p className="zsz-satz">{tt(darf
           ? "Das Soll jedes Profilziels und jeder Bedingung — auf dieser Seite. Ohne Eingabe gilt der Startwert: kein offener Fall, keine blockierte Stunde."
-          : "Das Soll jedes Profilziels und jeder Bedingung. Einstellen kann nur die Leitung — du siehst den Stand.")}</p>
+          : `Das Soll jedes Profilziels und jeder Bedingung. ${nurAnsehen("Einstellen kann nur die Leitung — du siehst den Stand.")}`)}</p>
       </div>
       <div className="zsz-raster">
         <div className="zsz-teil" data-sz-teil="profilziele">

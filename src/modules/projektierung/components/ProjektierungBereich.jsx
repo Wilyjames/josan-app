@@ -640,7 +640,9 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   // Le cas « Lf » (clé lf_abschnitt1, lfAbschnitt1.js) : le plan « Auf- und Abbau Lf-Signale » lui-même ne demande aucune Projektierung.
   const lfAn = lfAbschnitt1An();
   const lfOhne = Boolean(dossier && plan && !faNur && lfAn && istLfAufAbbau(m));
-  const zusatz = !plan ? {} : {
+  // A6 (23.12.) : l'import crée un dossier neuf, il ne demande donc aucun plan ouvert (sinon : pas de premier dossier par fichier).
+  const austausch = () => <AustauschAbschnitt {...gemeinsam} akteur={akteur} vorhandeneIds={liste.map((e) => e.id)} onImport={dossierUebernehmen} />;
+  const zusatz = !plan ? { austausch } : {
     ...(lfOhne ? { lf_ohne: () => <LfOhneProjektierung nummer={dossier.nummer} /> } : {}),
     ...(faNur === FA_FALL.AUF_ABBAU ? { fa_ohne: () => <FaOhneProjektierung nummer={dossier.nummer} bezug={planBezug(liste, dossier.id)} onPlanOeffnen={oeffnen} /> } : {}),
     pruefliste: () => <PrueflisteAbschnitt {...eingabe} planKmAbsteigend={optionen.planKmAbsteigend === true} akteur={akteur ? akteur.name : undefined} />,
@@ -665,7 +667,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     pdf: () => <DossierPdfKnopf dossier={dossier} plan={plan} modell={m} datei={datei} firma={firma} haus={haus} toast={toast} onPdf={pdfAblegen}
       zusatzTeile={zusatzTeile} bedarf={bedarf || undefined} lf={ersteLf ? { plan: ersteLf.plan } : undefined} />,
     ...(vorgaengerDossier ? { versionen: () => <VersionVergleich alt={vorgaengerDossier} neu={dossier} haus={haus} /> } : {}),
-    austausch: () => <AustauschAbschnitt {...gemeinsam} akteur={akteur} vorhandeneIds={liste.map((e) => e.id)} onImport={dossierUebernehmen} />,
+    austausch,
     ...(unterschriftenAn() ? { unterschrift: () => <UnterschriftenAbschnitt dossier={dossier} blatt={blattOptionen(dossier, { firma: firma || "", haus })} heute={heute} onUnterschrift={unterschrift} onZiel={setReiter} /> } : {}),
   };
   const fest = { uebersicht: true, funktionen: true, abgleich: true, personal: Boolean(plan) && Boolean(dossier), tabelle: Boolean(plan), lffrei: true, hausregeln: true, dossier: Boolean(dossier), angaben: Boolean(dossier) && Boolean(plan) && hinweisBearbeitenAn(), regeln: Boolean(plan), system: mitSystem, weitere: Boolean(plan), lageplan: Boolean(plan) && plan.blaetter.length > 0 };
@@ -800,7 +802,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       {((aktiv === "uebersicht" && !dossier && liste.length > 0) || aktiv === "abgleich") && <BesetzungAbgleich weeks={weeks} eintraege={liste} qualis={qualis} heute={heute} oeffneZiel={oeffneZiel} onOeffnen={oeffnen} data={data} verf={verf} antraege={antraege} updateWeek={updateWeek} drole={drole} toast={toast} onErgebnis={heuteZuTunAn() ? abgleichErgebnisSetzen : undefined} />}
       {aktiv === "uebersicht" && !dossier && wochenplanTafel}
 
-      {modus === "sipla" && dossier && zusatz[aktiv] && zusatz[aktiv]()}
+      {modus === "sipla" && (dossier || aktiv === "austausch") && zusatz[aktiv] && zusatz[aktiv]()}
 
       {aktiv === "hausregeln" && <RegelwerkEditor haus={haus} darfAendern={Boolean(akteur)}
         onSpeichern={async (neu, grund) => {

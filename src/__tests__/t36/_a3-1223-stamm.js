@@ -26,6 +26,8 @@ export const A3_1223_STAMM_TEXT = [
     alt: "sperrt.", anzahl: 2 },
   { neu: "mit eingeschalteter Sperre (Standard)",
     alt: "(Standard)", anzahl: 1 },
+  { neu: "onClick={()=>resetPw(a)}>{tt(\"Passwort zurücksetzen\")}</button>",   // 67484970c31 (23.12) : le mot allemand au lieu de « Reset »
+    alt: "onClick={()=>resetPw(a)}>Reset</button>", anzahl: 1 },
 ];
 /** L'écran sans ces corrections ; une correction absente ou double = erreur. */
 export function vorA3(s) {

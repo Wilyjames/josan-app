@@ -12,6 +12,7 @@ import { vorausblickRechnen } from "../../modules/zwillingRegler/etape6/componen
 import VorausblickPremium from "../../modules/zwillingRegler/premium/VorausblickPremium.jsx";
 import { bandPrognose } from "../../modules/zwillingRegler/q2/bandPrognose.js";
 import { schnappschuss } from "../../modules/zwillingRegler/q2rest/prognoseIst.js";
+import { lesestandMelden } from "../../modules/verwaltung/leseFehlerUrteil.js";
 import { medizinProfilSetzen, medizinRpcSetzen, medizinZuruecksetzen, medizinVorab } from "../../modules/verwaltung/medizinUrteil.js";
 import { leereZeile } from "../../modules/einsatzsteuerung/logic.js";
 
@@ -80,5 +81,13 @@ describe("chaque écran de la même source se tait et dit pourquoi", () => {
     const f = { prognose: bedarfsprognose, vorschau: () => null, jetzt: JETZT, o2: { pruefen: () => { geprueft += 1; return { gelesen: true, posten: 9, luecken: 9 }; }, basis: null, prognose: null } };
     const r = await medizinVorab(() => vorausblickRechnen(Q(), f));
     expect(r.o2.machbarkeit).toEqual({ stand: "nicht_gemessen", grund: "gesperrt", wochen: [] }); expect(geprueft).toBe(0);
+  });
+  it("le dossier du personnel n'est pas encore lu : « wird geladen », jamais « 32 von 35 » ; puis le nombre juste", () => {
+    lesestandMelden("laedt");
+    expect(rechnen()).toMatchObject({ stand: "nicht_gemessen", grund: "laedt", wochen: [] });
+    lesestandMelden("fehler");
+    expect(rechnen()).toMatchObject({ grund: "fehler", wochen: [] });
+    lesestandMelden(null);
+    expect(rechnen().wochen.map((w) => w.bedarf)).toEqual([5]);
   });
 });

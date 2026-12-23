@@ -292,7 +292,7 @@ export function ablaufAnsicht(dossier, akteur, haus) {
 const jetzt = () => new Date().toISOString();
 /** Le champ d'un élément non repris : libellé d'une saisie de voie, d'un paramètre ou d'un réglage. */
 const FORMULAR_WORT = { kopf: "Kopf des Sicherungsplans", abschnitte1: "Abschnitt 1", texte: "Texte 2.10 bis 2.16" };
-const uebernahmeFeldWort = (feld) => FORMULAR_WORT[feld] || (FELD_WORT.find(([f]) => f === feld) || [])[1] || PARAMETER_WORT[feld] || ANGABE_WORT[feld] || feld;
+export const uebernahmeFeldWort = (feld) => FORMULAR_WORT[feld] || (FELD_WORT.find(([f]) => f === feld) || [])[1] || PARAMETER_WORT[feld] || ANGABE_WORT[feld] || feld;
 /** La cible d'une alerte, la voie dite en clair plutôt que par sa clé. */
 function bezugText(h) {
   const g = h.gleis ? gleisName(h.gleis) : null;

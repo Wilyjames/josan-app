@@ -25,7 +25,7 @@ describe("R3.3 Statistik — CSV: die Töpfe ohne Baustelle stehen als Zeilen", 
     expect(res.summe.lohn).toBe(430);
     const zeilen = rentabilitaetCsv(res).replace(/^\uFEFF/, "").trim().split("\r\n").map((z) => z.split(";"));
     const kopf = zeilen[0];
-    const iK = kopf.indexOf("Kosten"), iL = kopf.indexOf("Lohn"), iG = kopf.indexOf("Gewinn");
+    const iK = kopf.indexOf("Kosten"), iL = kopf.indexOf("Lohn"), iG = kopf.indexOf("Gewinn mit Plan");
     const summe = zeilen.find((z) => z[0] === "Summe");
     const daten = zeilen.slice(1).filter((z) => z[0] !== "Summe");
     const sum = (i) => Math.round(daten.reduce((s, z) => s + zahl(z[i]), 0) * 100) / 100;
