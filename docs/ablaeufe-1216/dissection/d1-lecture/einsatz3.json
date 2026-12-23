@@ -2,12 +2,12 @@
  "lot": "einsatz3",
  "fichiers": {
   "src/modules/einsatzsteuerung/maHeuteKarte.js": {
-   "lignes": 109,
+   "lignes": 116,
    "tranches": [
     [
      1,
-     109,
-     "MSK.A, côté écriture de la carte « Heute » du MA (importée seulement par App.jsx). Définit MA_HEUTE_KEY='josan:ma:heute', heuteKarteBauen (pure : konto+tag obligatoires, ligne du jour + prochaine), les interrupteurs ma:heute_karte et ma:heute_karte_lesung (heuteKarteSchalterLesen exige les deux à true), heuteKarteAn. ÉCRITURE l.107 : localStorage.setItem('josan:ma:heute', JSON) par heuteKarteSchreiben, seulement si schalter===true ; profil mitarbeiter (appareil), aucune garde de droit (donnée locale). Pas de signal. Pas de bug ; la ligne citée dans D1 est la 106 (garde) et non la 107 (setItem), décalage d'une ligne."
+     116,
+     "MSK.A, côté écriture de la carte « Heute » du MA (importée seulement par App.jsx). Définit MA_HEUTE_KEY='josan:ma:heute', heuteKarteBauen (pure : konto+tag obligatoires, ligne du jour + prochaine), les interrupteurs ma:heute_karte et ma:heute_karte_lesung (heuteKarteSchalterLesen exige les deux à true), heuteKarteAn. ÉCRITURE l.107 : localStorage.setItem('josan:ma:heute', JSON) par heuteKarteSchreiben, seulement si schalter===true ; profil mitarbeiter (appareil), aucune garde de droit (donnée locale). Pas de signal. Pas de bug ; la ligne citée dans D1 est la 106 (garde) et non la 107 (setItem), décalage d'une ligne. · Nachgelesen 23.12 (Diff seit 8264e5fe3b5): la Karte porte aussi « nacht » : la Schicht commencée la veille et pas finie, avec l'heure où elle se termine ; « naechste » garde ses trois champs. Pur, aucune écriture."
     ]
    ]
   },
@@ -184,12 +184,12 @@
  },
  "manques": [
   {
-   "ort": "src/modules/einsatzsteuerung/maHeuteKarte.js:107",
+   "ort": "src/modules/einsatzsteuerung/maHeuteKarte.js:114",
    "ecrit": "localStorage:josan:ma:heute",
    "ecran": "App (session du Mitarbeiter, après calcul de nextShifts) → lue par la coque légère MaSchlank",
    "bouton": null,
    "profil": "mitarbeiter",
-   "droit": "src/modules/einsatzsteuerung/maHeuteKarte.js:105 (interrupteur ma:heute_karte + ma:heute_karte_lesung, aucun droit : donnée locale de l appareil)",
+   "droit": "src/modules/einsatzsteuerung/maHeuteKarte.js:112 (interrupteur ma:heute_karte + ma:heute_karte_lesung, aucun droit : donnée locale de l appareil)",
    "proposition": {
     "id": "einsatzsteuerung.heuteKarteSchreiben",
     "titre_de": "Heute-Karte auf dem Gerät ablegen",

@@ -8,6 +8,7 @@
 
 **Ce que fait la clé** :
 - la carte de la semaine : nom en rouge, ✋ (les mots au survol), « 2/3 » au lieu de « ✓ 3/3 · Alle haben bestätigt » ;
+- « 12/15 Leute bestätigt » et ses heures, en haut du Wochenplan et au Cockpit, comptent comme la case ;
 - la case ouverte montre « kann nicht 06:24 » ;
 - une confirmation dépassée par une Absage ne retient plus le remplacement ; les autres confirmations demandent toujours ;
 - « Ich kann doch kommen », ou une confirmation plus récente, retire la marque.

@@ -365,7 +365,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:484"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:487"
      },
      {
       "was": "état final",
@@ -402,7 +402,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister_zeiger",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:484"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:487"
      },
      "endzustand": "la porte relit les Zeiger après la collision et confirme le second : les deux Zeiger sont confirmés, rien de perdu"
     }
@@ -739,7 +739,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:404"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:407"
      },
      {
       "was": "état final",
@@ -765,7 +765,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister_zeiger",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:404"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:407"
      },
      "endzustand": "le Zeiger est clos une seule fois, avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà clos"
     }
@@ -1090,7 +1090,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:377"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:380"
      },
      {
       "was": "état final",
@@ -1127,7 +1127,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister_zeiger",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:377"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:380"
      },
      "endzustand": "la porte relit les Zeiger après la collision et ajoute le second : deux Zeiger proposés, deux cloches distinctes, rien de perdu"
     }
@@ -6123,7 +6123,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:152 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:154 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -6313,7 +6313,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -19774,7 +19774,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:127 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -23343,7 +23343,7 @@
     "anker": [
      "projektierung-regelwerk-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkSpeichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › Rechenregeln speichern (src/modules/projektierung/components/ProjektierungBereich.jsx:709) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkSpeichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › Rechenregeln speichern (src/modules/projektierung/components/ProjektierungBereich.jsx:709) »"
    }
   },
   {
@@ -24931,7 +24931,7 @@
     "anker": [
      "unterkunft-entscheidung.parameter.bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1412 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRegelnRepository.parameterSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1419 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRegelnRepository.parameterSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen »"
    }
   },
   {
@@ -24999,7 +24999,7 @@
     "anker": [
      "unterkunft-entscheidung.kandidat-neu.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1523 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
    }
   },
   {
@@ -31540,7 +31540,7 @@
     "anker": [
      "projektierung-regelwerk-alles-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkZuruecksetzen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › bouton du retour au standard (src/modules/projektierung/components/ProjektierungBereich.jsx:714) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:175 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkZuruecksetzen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › bouton du retour au standard (src/modules/projektierung/components/ProjektierungBereich.jsx:714) »"
    }
   },
   {
@@ -33781,7 +33781,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_grund",
-    "quelle": "src/modules/datencenter/registerRepository.js:500"
+    "quelle": "src/modules/datencenter/registerRepository.js:503"
    },
    "lesen": [
     {
@@ -33803,7 +33803,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
-     "quelle": "src/modules/datencenter/registerRepository.js:500"
+     "quelle": "src/modules/datencenter/registerRepository.js:503"
     }
    ],
    "deckt": [
@@ -34525,7 +34525,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:438"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:441"
      },
      {
       "was": "état final",
@@ -34549,7 +34549,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister_zeiger",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:438"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:441"
      },
      "endzustand": "le Zeiger est rouvert une seule fois, avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà ouvert et ne change rien"
     }
@@ -36057,7 +36057,7 @@
     "anker": [
      "lohn-abschluss-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:441 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:442 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -36139,7 +36139,7 @@
     "anker": [
      "lohn-abschluss-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:334 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:335 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
    },
    "funktion": [
     "BE|lohn|lohn-abschluss-schliessen",

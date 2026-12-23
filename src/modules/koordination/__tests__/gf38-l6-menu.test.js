@@ -84,7 +84,7 @@ describe("gf38 L6 · menu GF", () => {
   it("GfCockpit : l'enveloppe rend le cockpit d'aujourd'hui hors onglets (même élément AUS)", () => {
     const src = readFileSync(new URL("../components/GfCockpit.jsx", import.meta.url), "utf8");
     // Z3 (23.12.) : sous zwilling:nach_planspiel_1223, la seule vue « entscheidungen » passe devant ; AUS : la suite de la ligne, inchangée (tor.test.jsx)
-    expect(src).toContain('export default function GfCockpit(p) { if (entscheidungenNeuAn(p.view)) return <EntscheidungenNeu key={p.akteur} profil={p.akteur ?? "chefin"} weiteres={() => <GfCockpitInnen {...p} />} />; return gfReiterAktiv(p.view, p.akteur ?? "chefin", undefined, p.gfReiter === true) ? <GfReiter Innen={GfCockpitInnen} p={p} /> : <GfCockpitInnen {...p} />; }');
+    expect(src).toContain('export default function GfCockpit(p) { if (entscheidungenNeuAn(p.view)) return <EntscheidungenNeu key={p.akteur} profil={p.akteur ?? "chefin"} goto={p.goto} weiteres={() => <GfCockpitInnen {...p} />} />; return gfReiterAktiv(p.view, p.akteur ?? "chefin", undefined, p.gfReiter === true) ? <GfReiter Innen={GfCockpitInnen} p={p} /> : <GfCockpitInnen {...p} />; }');
     expect(src).toContain('function GfCockpitInnen({ view, toast, akteur = "chefin", benutzerVorname = "",');
   });
 

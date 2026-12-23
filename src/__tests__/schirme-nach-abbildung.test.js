@@ -83,7 +83,9 @@ const quelle = (rel) => {
 const ANKER_ATTRIBUTE = ["data-anker", "data-testid", "data-geste", "id", "anker"];
 
 const literalDa = (src, anker) =>
-  ANKER_ATTRIBUTE.some((attr) => src.includes(`${attr}="${anker}"`));
+  ANKER_ATTRIBUTE.some((attr) => src.includes(`${attr}="${anker}"`)
+    // 23.12.2026 (S5-LAGE) : un même bloc rendu en deux parts, attr={part==="rest"?"lage.tor-rest":"lage.tor"} — l'ancre entière, en littéral, dans une des deux branches
+    || [...src.matchAll(new RegExp(`${attr}=\\{[^{}?]*\\?"([^"{}]*)":"([^"{}]*)"\\}`, "g"))].some((m) => m[1] === anker || m[2] === anker));
 
 /** 23.12.2026 (80909030e0e : la Lage en deux morceaux, `data-anker={teil==="rest"?"lage.tor-rest":"lage.tor"}`) · UNE ANCRE CHOISIE ENTRE DEUX MOTS ÉCRITS
  *  EN ENTIER est posée. Seule cette forme compte : une comparaison à un mot, puis deux littéraux ; tout le reste reste une absence. */
