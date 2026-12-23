@@ -56,10 +56,13 @@ export function antriebImArbeiter(o, { profil, sitzung, aufSitzung = () => () =>
     schick({ art: 'start', profil, sitzung: ohneErneuern(s), karte: karteNeu() || {}, akteur: akteur(), geliehen: geliehen(), huelle })
     ab = aufSitzung((n) => schick({ art: 'sitzung', sitzung: ohneErneuern(n) }))
   }
-  const start = anfang()
+  // le Worker (plusieurs Mo de code) ne part qu'au premier réveil : la ville gardée passe devant, seule
+  let start = null; const los = () => (start = start || anfang())
   return {
-    async wecken(t) { if (E) return E.wecken(t); if (!bereit) wach.push(t); await start; if (E || !lebt) return; const k = karteNeu(); if (k) schick({ art: 'karte', karte: k }); const l = geliehen(); if (l) schick({ art: 'geliehen', geliehen: l }); schick({ art: 'wecken', tabellen: t ? [...t] : null }) },
-    tabellen: () => (E ? E.tabellen() : new Promise((ok, nein) => { tab = { ok, nein }; start.then(() => { if (!E) schick({ art: 'tabellen' }) }) })),
+    /** Le Worker démarre maintenant, sans rien lire encore. */
+    vorbereiten: () => los(),
+    async wecken(t) { if (E) return E.wecken(t); if (!bereit) wach.push(t); await los(); if (E || !lebt) return; const k = karteNeu(); if (k) schick({ art: 'karte', karte: k }); const l = geliehen(); if (l) schick({ art: 'geliehen', geliehen: l }); schick({ art: 'wecken', tabellen: t ? [...t] : null }) },
+    tabellen: () => (E ? E.tabellen() : new Promise((ok, nein) => { tab = { ok, nein }; los().then(() => { if (!E) schick({ art: 'tabellen' }) }) })),
     stand: () => (E ? E.stand() : stand),
     /** La page fermée, il peut rester (halten.js) : dans son Worker il ne gêne personne ; sur le fil de l'écran, si. */
     kannWarten: () => lebt && !E && !!W,

@@ -22,6 +22,7 @@ export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000, HOLT_MS = 
  *  Quiconque d'autre ouvre la ville l'efface : elle ne reste pas en mémoire sous un autre compte. */
 let SITZUNG = null
 export const sitzungVergessen = () => { SITZUNG = null }
+export const sitzungDa = (wer) => !!(SITZUNG && wer && SITZUNG.wer.startsWith(wer + '|'))
 
 /** @param o.ich  { k, darf } (direkt/ich.js) : le profil connecté dans la langue de la page
  *  @param o.werJetzt  () => le compte connecté MAINTENANT : une lecture finie sous un autre compte (changé dans un autre onglet) n'est ni montrée ni gardée */
