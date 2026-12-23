@@ -1,0 +1,57 @@
+// ============================================================
+//  JOSAN UND ZWILLING, EIN KOPF · DIE LESUNG (S7-EINS, 23.12.2026) — Josan lit la ville avec ses propres Teile (../direkt/), jamais à côté.
+//  Seulement ce que les réponses demandent : D1 (maisons), D2 (cas, semaine, profils), Z_kern (le monde du moteur). Même session, mêmes droits, même filtre
+//  des montants que la page (ohneBetraege.js). Rien n'est écrit, ni en base ni sur l'appareil.
+//  Une lecture dure : la dernière de CETTE session part tout de suite, avec SON heure ; la neuve la remplace. Un autre compte n'en voit rien.
+// ============================================================
+export const FRISCH_MS = 60000
+/** Ce que Josan demande ; pour D2, seulement ce que ses réponses montrent (les neuf moteurs, les réglages, les 705 Abläufe restent à la ville). */
+export const WILL = Object.freeze(['D1', 'D2', 'Z_kern', 'Z_profil']), DAZU = Object.freeze({ D2: ['BAU', 'FAELLE', 'DRAN', 'STUNDEOUT', 'PROFILE'] })
+
+/** Les Teile nécessaires, besoins compris. Pour Z_kern, tout ce qu'il prend volontiers (les distances et les coûts changent un trajet, donc le plan). */
+export function teileFuer(teile, will = WILL, dazu = DAZU) {
+  const von = new Map(teile.flatMap((t) => t.liefert.map((w) => [w, t]))), da = new Set()
+  const geh = (w) => { const t = von.get(w); if (!t || da.has(t)) return; da.add(t); for (const b of t.braucht || []) geh(b) }
+  for (const w of will) { geh(w); const t = von.get(w); if (t) for (const g of dazu[w] || t.gern || []) geh(g) }
+  return teile.filter((t) => da.has(t))
+}
+/** Les blocs d'un passage → ce que les réponses lisent. `was` : les mots de ce qui manque. */
+export function bloeckeAus(werte, { gelesen, nichtGelesen = [], ich, filter }) {
+  const b = filter({ d1: werte.get('D1') || null, d2: werte.get('D2') || null, d3: { kern: werte.get('Z_kern') || null, profil: werte.get('Z_profil') || null } }, ich.k)
+  return { D1: b.d1, D2: b.d2, kern: b.d3.kern, liste: (b.d3.profil && b.d3.profil.liste) || [], k: ich.k, gelesen, nichtGelesen, quelle: 'direkt' }
+}
+
+const PORTEN = {
+  wer: () => { try { return window.storage.kontoId() || null } catch { return null } },
+  jetzt: () => Date.now(),
+  /** La dernière lecture rangée par la ville (host/letzte.js) : seulement celle du même code de page, et pour ce compte (règles de la table). */
+  async gelegt(profil) {
+    const [H, I, O, S] = await Promise.all([import('../host/letzte.js'), import('../direkt/ich.js'), import('../direkt/ohneBetraege.js'), import('../../../supabase.js')])
+    const l = await H.letzteNeu(S.supabase).holen(); if (!l) return null
+    const auf = async (t) => (typeof t === 'string' ? JSON.parse(/^\s*\{/.test(t) ? t : await H.entpacken(t)) : t), [D1, D2, d3] = await Promise.all([auf(l.d1), auf(l.d2), auf(l.d3)])
+    return bloeckeAus(new Map([['D1', D1], ['D2', D2], ['Z_kern', d3.kern], ['Z_profil', d3.profil]]), { gelesen: Date.parse(l.gelesen) || +l.gelesen || null, ich: I.ichVon(profil), filter: O.fuerProfil })
+  },
+  async lesen(profil) {
+    const [L, C, I, O, N, S] = await Promise.all([import('../direkt/lauf.js'), import('../direkt/kontext.js'), import('../direkt/ich.js'), import('../direkt/ohneBetraege.js'), import('../direkt/nichtGelesen.js'), import('../../../supabase.js')])
+    const ich = I.ichVon(profil), { teile } = await L.alleTeile(), meine = teileFuer(teile), K = C.kontextNeu({ sb: S.supabase, profil }), r = await L.laufen(K, meine, { gleichzeitig: 4 })
+    return bloeckeAus(K.werte, { gelesen: K.jetzt, nichtGelesen: N.nichtGelesenListe(r.bericht, meine, new Map()), ich, filter: O.fuerProfil })
+  },
+}
+/** @returns { holen(profil, zeig) } ; `zeig(bloecke)` : d'abord la dernière lecture (quelle: 'letzte'), puis la promesse rend la neuve. */
+export function lesungNeu(porten = PORTEN) {
+  let letzte = null, laeuft = null
+  const wer = (profil) => { const k = porten.wer(); return k ? k + '|' + profil : null }
+  return {
+    async holen(profil, zeig = () => {}) {
+      const w = wer(profil); if (letzte && letzte.wer !== w) letzte = null
+      if (letzte && porten.jetzt() - letzte.b.gelesen < FRISCH_MS) return letzte.b
+      let da = false; const alt = (b) => { if (!da && b && b.D1 && wer(profil) === w) zeig({ ...b, quelle: 'letzte' }) }
+      if (letzte) alt(letzte.b); else if (w && porten.gelegt) porten.gelegt(profil).then(alt, () => {})   // sans lecture de cette session : celle que la ville a rangée
+      if (!laeuft || laeuft.wer !== w) { const p = porten.lesen(profil), l = { wer: w, p }; laeuft = l; p.then(() => { if (laeuft === l) laeuft = null }, () => { if (laeuft === l) laeuft = null }) }
+      const b = await laeuft.p; da = true; if (wer(profil) !== w) throw new Error('Das Konto hat gewechselt.')   // la ville de l'un ne répond pas à l'autre
+      if (w && b.D1) letzte = { wer: w, b }
+      return b
+    },
+    vergessen() { letzte = null; laeuft = null },
+  }
+}

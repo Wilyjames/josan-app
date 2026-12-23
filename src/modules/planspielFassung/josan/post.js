@@ -1,0 +1,27 @@
+// ============================================================
+//  JOSAN UND ZWILLING, EIN KOPF · DIE POST ZWISCHEN BEIDEN (S7-EINS, 23.12.2026) — en mémoire, une fois, peu de temps. Aucun stockage.
+//   · ville → Josan : le cas ouvert quand la personne a touché « Frage an Josan » (josan-frage porte `fall`) ;
+//   · Josan → ville : ce que la ville doit ouvrir. anschluss.js l'envoie quand la page est là.
+// ============================================================
+export const FALL_FRIST_MS = 10 * 60000, ZIEL_FRIST_MS = 90000, ZIEL_ART = 'josan-ziel', ZIEL_DA = 'josan-ziel-da'
+const T = (x, n) => (typeof x === 'string' && x.trim() && x.length <= n ? x.trim() : null)
+let fall = null, ziel = null
+
+/** Un cas nommé par la page : { id, titel }, ou null (jamais autre chose que deux textes courts). */
+export function fallAus(d) { const f = d && d.fall, id = f && typeof f === 'object' && typeof f.id === 'string' && /^[a-z0-9][a-z0-9._:-]{0,119}$/i.test(f.id) ? f.id : null; return id ? { id, titel: T(f.titel, 200) || '' } : null }
+export function fallLegen(f, jetzt = Date.now()) { fall = f ? { f, seit: jetzt, neu: true } : null }
+/** Le cas apporté ; il reste pour la conversation qui suit, dix minutes au plus. */
+export function fallNehmen(jetzt = Date.now()) { if (fall && jetzt - fall.seit > FALL_FRIST_MS) fall = null; return fall ? fall.f : null }
+/** Le cas apporté, pour la première question seulement : la réponse en parle une fois, pas à chaque phrase qui suit. */
+export function fallZeigen(jetzt = Date.now()) { const f = fallNehmen(jetzt); if (!f || !fall.neu) return null; fall.neu = false; return f }
+
+/** Ce que la ville sait ouvrir : { fall } | { ausfall: { wie, name } } | { haus, raum? }. Autre chose : null. */
+export function zielRein(z) {
+  if (!z || typeof z !== 'object') return null
+  const f = fallAus({ fall: { id: z.fall } }); if (f) return { fall: f.id }
+  if (z.ausfall && ['person', 'fahrzeug'].includes(z.ausfall.wie) && T(z.ausfall.name, 200)) return { ausfall: { wie: z.ausfall.wie, name: T(z.ausfall.name, 200) } }
+  return typeof z.haus === 'string' && /^[a-z0-9._]{1,40}$/i.test(z.haus) ? { haus: z.haus, ...(T(z.raum, 80) ? { raum: T(z.raum, 80) } : {}) } : null
+}
+export function zielLegen(z, jetzt = Date.now()) { const r = zielRein(z); ziel = r ? { z: r, seit: jetzt } : null; return !!r }
+export function zielSehen(jetzt = Date.now()) { if (ziel && jetzt - ziel.seit > ZIEL_FRIST_MS) ziel = null; return ziel ? ziel.z : null }
+export function zielErledigt() { ziel = null }

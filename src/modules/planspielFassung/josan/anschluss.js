@@ -7,9 +7,14 @@
 //  L'hôte (ligne 2) appelle `josanAnschliessen({ rahmen: () => iframe.contentWindow })` quand il monte la page, et la fonction rendue quand il la quitte.
 //  Aller  : { art: 'josan-frage', nr, text }          (page → app)
 //  Retour : { art: 'josan-antwort', nr, ok, grund? }  (app → page, pour que la page dise ce qui s'est passé)
+//  EIN KOPF (S7-EINS, clé josan:zwilling_eins_1223 ; AUS : rien de ceci) :
+//   · la question porte aussi le cas ouvert, `fall: { id, titel }` : la réponse en parle (./post.js, ./kopf.js) ;
+//   · Josan ouvre UN cas : après chaque 'gezeigt' de la page, { von: 'josan-app', art: 'josan-ziel', ziel } jusqu'à ce qu'elle réponde { art: 'josan-ziel-da' }.
 // ============================================================
 import { startFrageLegen } from "../../assistent/startFrage.js";
 import { adresseBauen } from "../../../lib/navigation/adresse.js";
+import { zwillingEinsAn } from "./schalter.js";
+import { fallAus, fallLegen, zielSehen, zielErledigt, ZIEL_ART, ZIEL_DA } from "./post.js";
 
 export const JOSAN_FRAGE = "josan-frage";
 export const JOSAN_ANTWORT = "josan-antwort";
@@ -33,11 +38,18 @@ export function assistentOeffnen(text, fenster) {
 }
 
 /** Écoute la page. Seuls comptent un message de NOTRE origine et venu de NOTRE iframe. Rend la fonction qui arrête l'écoute. */
-export function josanAnschliessen({ rahmen, fenster = window, oeffnen = assistentOeffnen }) {
+export function josanAnschliessen({ rahmen, fenster = window, oeffnen = assistentOeffnen, einsAn = zwillingEinsAn }) {
+  const zielHoeren = (e) => {
+    const d = e.data, seite = rahmen(); if (!seite || e.source !== seite) return;
+    if (d.art === ZIEL_DA) return zielErledigt();
+    const ziel = d.von === "josan-planspiel" && d.art === "gezeigt" ? zielSehen() : null; if (!ziel) return;
+    try { seite.postMessage({ von: "josan-app", art: ZIEL_ART, ziel }, fenster.location.origin); } catch { /* la page est déjà partie */ }
+  };
   const hoeren = (e) => {
+    if (e.origin === fenster.location.origin && e.data && (e.data.art === ZIEL_DA || e.data.art === "gezeigt")) { if (einsAn()) zielHoeren(e); return; }
     if (e.origin !== fenster.location.origin || !e.data || e.data.art !== JOSAN_FRAGE) return;
     const seite = rahmen(); if (!seite || e.source !== seite) return;
-    const text = frageAus(e.data), ok = !!text && oeffnen(text, fenster) === true;
+    const text = frageAus(e.data), ok = !!text && oeffnen(text, fenster) === true; if (ok && einsAn()) fallLegen(fallAus(e.data));
     try { seite.postMessage({ art: JOSAN_ANTWORT, nr: e.data.nr, ok, ...(ok ? {} : { grund: text ? "nicht_geoeffnet" : "frage_ungueltig" }) }, fenster.location.origin); } catch { /* la page est déjà partie */ }
   };
   fenster.addEventListener("message", hoeren);

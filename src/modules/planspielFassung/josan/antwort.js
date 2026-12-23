@@ -1,0 +1,142 @@
+// ============================================================
+//  JOSAN UND ZWILLING, EIN KOPF · DIE ANTWORT (S7-EINS, 23.12.2026). PUR (le moteur est donné par `rechne`).
+//  « Was brennt heute? », « Wer kann einspringen? », « Was passiert, wenn … ausfällt? », et les questions à un chiffre.
+//  Les cas, leur ordre et leurs Wege sont ceux de la page : D2.f par stadt.js#faelleVon, le calcul par le fichier de la ville (rechenwerk.js).
+//  Un cas que le moteur ne calcule pas garde les Handgriffe de l'app (D2.f[…].opt), comme dans la page. Rien n'est écrit : « Gerechnet, nicht ausgeführt. »
+//  null : la ville ne sait pas répondre à cela (nom inconnu, autre semaine) ; Josan répond alors comme hier. Pas lu : dit, jamais 0.
+// ============================================================
+import { faelleVon, fallVon, fallZurSchicht } from './stadt.js'
+import { finde, imSatz, tagAus, andereWoche, plusTage } from './frage.js'
+import { zahlAntwort } from './zahlen.js'
+
+const L = (x) => (Array.isArray(x) ? x : []), ein = (l) => [...new Set(l.filter(Boolean))], T = (iso) => { const [j, m, t] = iso.split('-'); return `${t}.${m}.${j}` }
+export const std = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE') + ' Std.'
+const stdM = (m) => std(m / 60), ABC = 'ABC', zahl = (n, e, v) => `${n.toLocaleString('de-DE')} ${n === 1 ? e : v}`
+const satz = (text, block) => ({ text, ...(block ? { block } : { kopf: true }) }), grenze = (text) => ({ text, grenze: true })
+const ende = (t) => String(t || '').trim().replace(/[.\s]+$/, '') + '.'
+const viele = (l, n = 3) => (l.length > n ? `${l.slice(0, n).join(', ')} und ${l.length - n} weitere` : l.join(', '))
+const MAT = { achtung: 'noch nicht sicher', rot: 'fehlt' }
+export const NUR_GERECHNET = 'Gerechnet, nicht ausgeführt. Du entscheidest.'
+
+const offnen = (ziel, text) => ({ id: 'zwilling', art: 'zwilling', ziel, text })
+const fallKnopf = (f) => offnen({ fall: f.id }, `Im Planspiel öffnen: ${f.ti}`)
+const fertig = (saetze, gesten = [], mehr = {}) => ({ sprache: 'de', art: 'antwort', saetze, gesten, ...mehr })
+
+/** Le nom d'un Weg, comme la page l'écrit (seite/teile/a2-szene.js#titelO) : des personnes et des véhicules différents. */
+export function wegTitel(o) {
+  const nf = L(o.wahl).filter((s) => s.fz && s.fz.art !== 'bleibt').length, p = L(o.p).length, f = L(o.f).length
+  return [p ? (p === 1 ? '1 Person springt ein' : p + ' Personen springen ein') : '', f ? (f === 1 ? '1 Fahrzeug wechselt' : f + ' Fahrzeuge wechseln') + (nf > f ? ` (in ${nf} Schichten)` : '') : ''].filter(Boolean).join(', ') || o.titel
+}
+/** Un Weg du moteur en une carte : heures, personne, véhicule, trajet, lit, Nachweis, matériel. */
+export function wegKarte(o, i, D1) {
+  const W = L(o.wahl), bes = W.flatMap((w) => L(w.bes)), NM = (p) => (L(D1.ma)[p] || {}).n || 'Name nicht gelesen', FZ = (f) => (L(D1.o)[f] || {}).n || 'Fahrzeug', fz = W.filter((w) => w.fz && w.fz.art !== 'bleibt')
+  const p = ein(bes.map((b) => (b.p >= 0 ? `${NM(b.p)} (${b.fn})` : ''))), gr = ein(bes.flatMap((b) => L(b.gr))), mat = ein(W.map((w) => MAT[w.mat])), ohneWort = (t) => String(t || '').replace(/^Fahrt nicht/, 'nicht')
+  return { name: `Weg ${ABC[i]}: ${wegTitel(o)}`, pastille: stdM(o.ger), zeile: [
+    ende(o.satz),
+    p.length ? `Wer: ${viele(p)}.` : '',
+    fz.length ? `Fahrzeug: ${viele(ein(fz.map((w) => (w.fz.f >= 0 ? `${FZ(w.fz.f)}, ${w.fz.text}` : w.fz.text))))}.` : 'Fahrzeug: kein Wechsel nötig.',
+    bes.length ? `Fahrt: ${viele(ein(bes.map((b) => ohneWort(b.fahrt && b.fahrt.text)))) || 'nicht gelesen'}.` : '',
+    bes.length ? `Bett: ${viele(ein(bes.map((b) => b.uk && b.uk.text))) || 'nicht gelesen'}.` : '',
+    gr.length ? `Nachweis: ${ende(gr.slice(0, 2).join(' · '))}` : bes.length ? 'Nachweis: nichts offen.' : '',
+    mat.length ? `Material: ${mat.join(', ')}.` : '',
+  ].filter(Boolean).join(' ') }
+}
+/** Un Weg que l'app nomme sans le calculer. */
+const handgriff = (o, i) => ({ name: `Weg ${ABC[i]}: ${o.n}`, pastille: o.std ? std(o.std) : '', zeile: [o.t ? ende(o.t) : '', L(o.p).length ? `Wer: ${viele(o.p)}.` : '', L(o.f).length ? `Fahrzeug: ${viele(o.f)}.` : ''].filter(Boolean).join(' ') })
+const karten = (l, block) => l.map((k) => ({ text: '', block, karte: k }))
+/** Ce qui manque au cas (D2.f[…].bed) : véhicule, trajet, lit, Nachweis. */
+const fehlt = (f) => L(f.bed).filter((b) => b[2] === 'x' || b[2] === 'w').map((b) => (b[1] ? `${b[0]}: ${b[1]}` : b[0]))
+
+/** Les Wege d'un cas : { wege: [carte], grund } ; le moteur quand il sait, sinon ceux de l'app. */
+async function wegeVon(f, b, rechne, max) {
+  if (b.kern && b.kern.faelle && b.kern.faelle[f.id]) {
+    const r = await rechne({ art: 'fall', id: f.id }); if (!r.gelesen) return { wege: [], grund: `Die Wege sind gerade nicht gerechnet: ${r.grund}` }
+    return { wege: r.opt.slice(0, max).map((o, i) => wegKarte(o, i, b.D1)), grund: r.opt.length ? '' : (r.ohne && r.ohne.text) || 'Kein Weg gefunden.' }
+  }
+  const l = L(f.opt).slice(0, max); return { wege: l.map(handgriff), grund: l.length ? '' : L(f.oo).join(' ') || 'Für diesen Fall ist kein Weg gerechnet.' }
+}
+/** Un cas en une carte ; `mit` : son premier Weg dans la même carte. */
+function fallKarte(f, w, mit) {
+  const m = fehlt(f), k = mit && w.wege[0]
+  return { name: f.ti, pastille: f.z === 'x' ? 'blockiert' : 'wartet', zeile: [ende(f.x), f.st ? `Es geht um ${std(f.st)}` : '', f.bis ? `Frist: ${f.bis}.` : '', m.length ? `Es fehlt: ${m.join('; ')}.` : '', k ? `${k.name}. ${k.zeile}` : '', w.grund ? ende(w.grund) : ''].filter(Boolean).join(' ') }
+}
+
+async function brennt(b, rechne) {
+  const l = faelleVon(b.D2, b.k, b.liste); if (!l) return fertig([satz('Die Fälle sind gerade nicht gelesen. Ich kann nicht sagen, was heute brennt.')])
+  if (!l.length) return fertig([satz('Bei dir ist heute kein Fall offen.')])
+  const rot = l.filter((f) => f.z === 'x'), zeig = (rot.length ? rot : l).slice(0, 3), s = []
+  for (const f of zeig) s.push(fallKarte(f, await wegeVon(f, b, rechne, 1), true))
+  const rest = l.length - zeig.length
+  return fertig([satz(rot.length ? `${zahl(rot.length, 'Fall ist', 'Fälle sind')} blockiert, ${l.length} sind insgesamt offen. Zuerst: ${ende(zeig[0].ti)}` : `Nichts ist blockiert. ${zahl(l.length, 'Fall wartet', 'Fälle warten')}. Zuerst: ${ende(zeig[0].ti)}`), ...karten(s, 'zwilling_faelle'), ...(rest > 0 ? [grenze(`${zahl(rest, 'weiterer Fall steht', 'weitere Fälle stehen')} im Planspiel.`)] : []), grenze(NUR_GERECHNET)], zeig.map(fallKnopf))
+}
+
+const WEGE = 'zwilling_wege'
+const EINSATZ = /^(Niemand eingeteilt|Stelle unbesetzt|Zusage abgelehnt|Zusage fehlt|Pflicht vor dem Einsatz|Nachweis abgelaufen)$/
+async function einspringen(q, b, rechne, { heute, fallOffen }) {
+  if (andereWoche(q.text)) return null
+  if (!b.D1 || !b.D2 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann keinen Ersatz rechnen.')])
+  const tag = tagAus(q.text, heute), sonntag = plusTage(heute, (7 - new Date(heute + 'T12:00:00Z').getUTCDay()) % 7); if (tag && (tag < heute || tag > sonntag)) return null   // le moteur joue d'aujourd'hui à dimanche
+  const l = faelleVon(b.D2, b.k, b.liste) || [], o = b.D1.o, bi = imSatz(q.text, L(b.D1.bs).map((x) => x.n)), bn = bi < 0 ? '' : b.D1.bs[bi].n, passt = (i) => { const x = o[i]; return !!x && x.a === 'schicht' && (!bn || x.n === bn) && (!tag || x.f === T(tag)) }
+  const wo = [bn ? `auf ${bn}` : '', tag ? `am ${T(tag)}` : ''].filter(Boolean).join(' ')
+  let f = null
+  if (!bn && !tag) f = (fallOffen && b.kern.faelle[fallOffen.id] && fallVon(b.D2, fallOffen.id)) || l.find((x) => b.kern.faelle[x.id] && EINSATZ.test(x.n)) || null
+  const offen = L(L(b.D1.bahn)[1])[1], ids = Object.keys(b.kern.eo || {}).filter((id) => L(offen).includes(b.kern.eo[id]) && passt(b.kern.eo[id]))
+  if (!f && ids.length) f = fallZurSchicht(l, b.kern, ids[0])
+  if (!f && (bn || tag)) f = l.find((x) => b.kern.faelle[x.id] && EINSATZ.test(x.n) && L(x.ob).some(passt)) || null
+  if (f) {
+    const w = await wegeVon(f, b, rechne, 3)
+    return fertig([satz(`${f.ti}: ${w.wege.length ? `Es gibt ${zahl(w.wege.length, 'Weg', 'Wege')}.` : ende(w.grund)}`), ...karten(w.wege, WEGE), ...karten([fallKarte(f, { wege: [], grund: '' })], 'zwilling_fall'), grenze(NUR_GERECHNET)], [fallKnopf(f)])
+  }
+  if (!ids.length) return fertig([satz(`${wo ? wo[0].toUpperCase() + wo.slice(1) + ' ist' : 'Diese Woche ist'} keine Schicht ohne Person.`), grenze('Fällt jemand aus, frag mich: Was passiert, wenn … ausfällt?')])
+  const r = await rechne({ art: 'fall', id: 'josan-schicht', ids }); if (!r.gelesen) return fertig([satz(`Den Ersatz ${wo} kann ich gerade nicht rechnen: ${ende(r.grund)}`)])
+  return fertig([satz(r.opt.length ? `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es diese Wege.` : `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`), ...karten(r.opt.slice(0, 3).map((x, i) => wegKarte(x, i, b.D1)), WEGE), grenze(NUR_GERECHNET)], [offnen({ haus: 'g2', raum: 'Hier hakt es' }, 'Im Planspiel öffnen: Besetzt')])
+}
+
+async function wenn(q, b, rechne, { heute }) {
+  if (andereWoche(q.wer)) return null
+  if (!b.D1 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann den Ausfall nicht spielen.')])
+  const wagen = b.D1.o.flatMap((x, i) => (x && x.a === 'wagen' && L(b.kern.f).includes(i) ? [i] : [])), p = finde(q.wer, b.D1.ma.map((m) => m.n)), w = p ? null : finde(q.wer, wagen.map((i) => b.D1.o[i].n)), g = p || w; if (!g) return null
+  const name = (i) => (p ? b.D1.ma[i].n : b.D1.o[wagen[i]].n)
+  if (g.mehrere) return { sprache: 'de', art: 'praezisierung', saetze: [satz(`${g.mehrere.length} ${p ? 'Personen' : 'Fahrzeuge'} passen zu „${q.wer}“.`), { text: 'Wen meinst du?' }], gesten: [], vorschlaege: ein(g.mehrere.map(name)).slice(0, 6).map((n) => ({ text: n, frage: `Was passiert, wenn ${n} ausfällt?` })) }
+  const wie = p ? 'person' : 'fahrzeug', i = p ? g.i : wagen[g.i], n = name(g.i), sonntag = plusTage(heute, (7 - new Date(heute + 'T12:00:00Z').getUTCDay()) % 7), r = await rechne({ art: 'punkt', wie, i })
+  if (!r.gelesen) return fertig([satz(`Den Ausfall von ${n} kann ich gerade nicht rechnen: ${ende(r.grund)}`)])
+  const zeit = heute === sonntag ? `heute, ${T(heute)}` : `von heute bis Sonntag, ${T(sonntag)}`, knopf = [offnen({ ausfall: { wie, name: n } }, `Im Planspiel öffnen: ${n} fällt aus`)], S = L(r.schichten), o = r.opt[0]
+  if (!S.length) return fertig([satz(`Fällt ${n} aus (${zeit}), wird dadurch keine Schicht offen.`), grenze(NUR_GERECHNET)], knopf)
+  const rueck = o && o.p.length ? r.rueck : o && o.f.length ? r.rueckFz : null
+  return fertig([
+    satz(`Fällt ${n} aus (${zeit}), reißt das ${stdM(r.summe)} auf, in ${zahl(S.length, 'Schicht', 'Schichten')}. ${o ? `Mit dem besten Ersatz bleiben in der ganzen Woche ${stdM(o.off)} offen.` : `Dafür gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`}`),
+    { text: '', block: 'zwilling_schichten', liste: S.map((s) => `${s.bn}, ${s.wann}`) },
+    ...karten(r.opt.slice(0, 3).map((x, k) => wegKarte(x, k, b.D1)), WEGE),
+    ...(rueck ? [grenze(rueck.opt ? `Sagt auch der Ersatz ab: ${wegTitel(rueck.opt)}, ${stdM(rueck.opt.off)} bleiben offen.` : `Sagt auch der Ersatz ab, gibt es keinen zweiten: ${stdM(rueck.off)} bleiben offen.`)] : []),
+    ...(L(r.ng).length ? [grenze(`Nicht gelesen: ${r.ng.join(', ')}.`)] : []), grenze(NUR_GERECHNET)], knopf)
+}
+
+function zahlF(q, b) {
+  const r = zahlAntwort(q.id, b); if (!r) return null
+  const knopf = r.fall ? [offnen({ fall: r.fall }, 'Im Planspiel öffnen')] : r.haus ? [offnen({ haus: r.haus, ...(r.raum ? { raum: r.raum } : {}) }, 'Im Planspiel öffnen')] : []
+  if (r.zahl == null) return fertig([satz(`Diese Zahl ist gerade ${/^(nicht|für)/.test(r.grund) ? r.grund : 'nicht gelesen'}.`)], knopf)
+  return fertig([satz(r.satz), ...r.dinge.map((d) => ({ text: '', block: 'fakten', karte: { name: d.n, pastille: '', zeile: d.k } })), ...(r.mehr ? [grenze(`${zahl(r.mehr, 'weiterer Eintrag steht', 'weitere Einträge stehen')} im Planspiel.`)] : []), ...(r.fehlt ? [grenze(`Nicht gelesen: ${r.fehlt.join(', ')}. Die Zahl kann höher sein.`)] : [])], knopf)
+}
+
+/**
+ * @param q ce que frage.js#frageLesen a lu ; `b` : lesung.js#bloeckeAus ; `rechne` : (question) => Promise<résultat du moteur>
+ * @param o.heute « JJJJ-MM-TT » (Berlin) ; `o.fallOffen` : { id, titel } apporté par la page, ou null
+ * @returns la forme que l'assistant affiche ({ art, saetze, gesten }), ou null (Josan répond comme hier)
+ */
+export async function antwortAus(q, b, rechne, { heute, fallOffen = null }) {
+  const f = q.art === 'brennt' ? await brennt(b, rechne) : q.art === 'einspringen' ? await einspringen(q, b, rechne, { heute, fallOffen }) : q.art === 'wenn' ? await wenn(q, b, rechne, { heute }) : zahlF(q, b)
+  return f && L(b.nichtGelesen).length && !b.D1 ? { ...f, saetze: [...f.saetze, grenze('Die Stadt ist gerade nicht vollständig gelesen.')] } : f
+}
+/** Le cas ouvert dans la ville, à la fin d'une réponse : Josan en parle, et un doigt y ramène. Déjà dit par la réponse : rien de plus. */
+export async function mitFall(f, fallOffen, b, rechne) {
+  if (!f || !fallOffen || L(f.gesten).some((g) => g.ziel && g.ziel.fall === fallOffen.id)) return f
+  const c = fallVon(b.D2, fallOffen.id), knopf = fallKnopf(c || { id: fallOffen.id, ti: fallOffen.titel || 'der offene Fall' }), sicht = c && (faelleVon(b.D2, b.k, b.liste) || []).includes(c)
+  const s = sicht ? karten([fallKarte(c, await wegeVon(c, b, rechne, 1), true)], 'zwilling_offen') : [satz(b.D2 ? `„${fallOffen.titel || 'Der offene Fall'}“ steht nicht mehr in der Liste der offenen Fälle.` : 'Der offene Fall ist gerade nicht gelesen.', 'zwilling_offen')]
+  return { ...f, saetze: [...f.saetze, ...s], gesten: [...L(f.gesten), ...(sicht ? [knopf] : [])] }
+}
+/** L'heure de la lecture, toujours dite : une ancienne se nomme ancienne. */
+export function mitStand(f, b) {
+  if (!f || !b.gelesen) return f
+  const t = new Date(b.gelesen).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', '')
+  return { ...f, saetze: [...f.saetze, grenze(b.quelle === 'letzte' ? `Stand ${t} Uhr. Ich lese gerade neu.` : `Gelesen ${t} Uhr.`)] }
+}
