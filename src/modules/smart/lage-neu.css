@@ -1,0 +1,30 @@
+/* S5-LAGE · la feuille unique de la Lage neuve. Couleurs et cartes : zwillingNeu/kern/stil.css (jetons --zn-*). Pas de px sauf 1px. */
+.lgn{gap:1rem}
+.lgn-gruss{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.125rem .75rem}
+.lgn-gruss h2{margin:0;font-size:1.25rem;line-height:1.25;font-weight:680;color:var(--zn-tinte)}
+.lgn-gruss p{margin:0;font-size:.8125rem;color:var(--zn-leise)}
+.lgn-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start}
+.lgn-spalte{display:flex;flex-direction:column;gap:1.25rem;min-width:0}
+.lgn-reihen,.lgn-dims{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;min-width:0;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);overflow:hidden}
+.lgn-reihen>li+li,.lgn-dims>li+li{border-top:1px solid var(--zn-linie)}
+.lgn-reihe{--t:var(--zn-blau);display:grid;grid-template-columns:.5rem minmax(0,1fr) auto;gap:.625rem;align-items:center;width:100%;min-height:2.75rem;padding:.5rem .75rem;border:0;background:none;color:var(--zn-tinte);font:inherit;text-align:left;cursor:pointer}
+.lgn-reihe::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--t)}
+.lgn-reihe[data-ton=rot]{--t:var(--zn-rot)}.lgn-reihe[data-ton=rot]::before{border-radius:.125rem}.lgn-reihe[data-ton=gelb]{--t:var(--zn-gelb)}.lgn-reihe[data-ton=gelb]::before{border-radius:.125rem;transform:rotate(45deg)}
+.lgn-reihe b,.lgn-auftrag b{display:block;font-size:.875rem;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.lgn-reihe small,.lgn-auftrag small{display:block;font-size:.8125rem;color:var(--zn-leise);overflow-wrap:anywhere}
+.lgn-reihe i{font-style:normal;color:var(--zn-leise)}
+.lgn-reihe:hover{background:var(--zn-kasten)}
+.lgn-reiter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;padding:.25rem;border-radius:.75rem;background:var(--zn-kasten)}
+.lgn-reiter button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.125rem .375rem;min-height:2.75rem;padding:.25rem;border:0;border-radius:.5625rem;background:none;color:var(--zn-leise);font:inherit;font-size:.8125rem;font-weight:600;line-height:1.15;cursor:pointer}
+.lgn-reiter button[aria-selected=true]{background:var(--zn-flaeche);color:var(--zn-tinte);box-shadow:var(--zn-schatten)}
+.lgn-dims summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:2.75rem;padding:.5rem .75rem;font-size:.875rem;cursor:pointer;list-style:none}
+.lgn-dims summary::-webkit-details-marker{display:none}
+.lgn-dims summary b{font-weight:600}
+.lgn-dims summary span{color:var(--zn-tinte);font-weight:700}
+.lgn-dims [data-gelesen=nein] summary span{color:var(--zn-leise);font-size:.8125rem;font-weight:500}
+.lgn-dims details[open]{display:flex;flex-direction:column;gap:.5rem;padding:0 .75rem .75rem}
+.lgn-dims details[open]>summary{margin:0 -.75rem}
+.lgn-auftrag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .75rem;padding:.625rem .75rem}
+.lgn-auftrag b{flex:1 1 12rem}.lgn-auftrag small{flex-basis:100%}
+.lgn-alt{display:flex;justify-content:center}
+@container zn (min-width:56rem){.lgn-raster{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1.5rem}}

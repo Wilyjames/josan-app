@@ -65,14 +65,14 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
         {s.ic ? <span className="jd-ic" aria-hidden="true">{s.ic}</span> : null}
         <b className="jd-text">{tt(s.text)}</b>
         {s.anzahl != null ? <span className="sm-chip" data-anker="josan-satz-anzahl">{s.anzahl}</span> : null}
-        {namen.length ? <span className="jd-namen">{namen.join(" · ")}</span> : null}
+        {namen.length ? <span className="jd-namen">{namen.join(" · ")}</span> : null}{s.bis ? <span className="jd-namen" data-anker="josan-bis">{tt("Bis:")} {s.bis}</span> : null}{/* S5-LAGE : la liste commune dit jusqu'à quand */}
       </div>
       <div className="jd-gesten">
         <button type="button" className="jd-g" data-anker="josan-warum" aria-expanded={offen}
           onClick={() => onWarum(offen ? null : s.id)}>{tt("Warum?")}</button>
         {onGehZu && s.aktion && s.aktion.view
           ? <button type="button" className="jd-g jd-g-tun" data-anker="josan-erledigen"
-            onClick={() => onGehZu(s.aktion, s)}>{tt("Erledigen")}</button>
+            onClick={() => onGehZu(s.aktion, s)}>{tt(s.geste || "Erledigen")}</button>
           : null}
         {onSpaeter
           ? <button type="button" className="jd-g" data-anker="josan-spaeter"
@@ -83,6 +83,7 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
         ? <div className="jd-warum" data-anker="josan-warum-text">
           {warumErstesAn() ? <BandWarumKette s={s} /> : s.ursache ? <p>{tt(s.ursache)}</p> : null}
           {d ? <p className="jd-warum-dim">{tt(d.satz)}</p> : null}
+          {s.warumDu ? <p>{tt(s.warumDu)}</p> : null}
           {s.verantwortlichLabel
             ? <p><span className="jd-k">{tt("Verantwortlich")}:</span> {tt(s.verantwortlichLabel)}</p> : null}
           {s.frist && !(warumErstesAn() && /^\d{4}-\d{2}-\d{2}/.test(s.frist)) ? <p><span className="jd-k">{tt("Frist")}:</span> <span className="jd-wert">{anzeigeTag(s.frist)}</span></p> : null}
@@ -130,13 +131,13 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
     );
   }
   if (kompakt && (!b.gelesen || (b.saetze && b.saetze.length))) {
-    const s0 = b.gelesen ? b.saetze[0] : null; const mehr = s0 ? b.saetze.length - 1 + (b.weitere || 0) : 0;
+    const s0 = b.gelesen ? b.saetze[0] : null; const mehr = s0 ? (s0.anderswo ? (b.anderswo || 1) - 1 : b.saetze.length - 1 + (b.weitere || 0)) : 0;   // S5-LAGE : rien ici, la chose la plus urgente d'ailleurs, et combien d'autres
     const text = s0 ? String(tt(s0.text)).trim().replace(/[\s.…]+$/u, "") : tt("Josan hat die Warteschlange noch nicht gelesen.");
     const arten = s0 && s0.namen && s0.namen.length ? s0.namen.map((n) => anzeigeTag(n)) : [];
     return (
       <section className={"jd-band jd-band-zeile no-print" + (s0 ? "" : " jd-band-stumm")} data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
         <button type="button" className="jd-zeile-knopf" data-anker="josan-band-zeile" aria-expanded="false" onClick={() => setAuf(true)}>
-          <JosanMarke /><span className="jd-zeile-text" data-anker={s0 ? undefined : "josan-nicht-gelesen"}>{text}</span>
+          <JosanMarke /><span className="jd-zeile-text" data-anker={s0 ? undefined : "josan-nicht-gelesen"}>{s0 && s0.anderswo ? `${tt("Am dringendsten")}: ` : ""}{text}</span>
           {arten.length ? <span className="jd-zeile-art" data-anker="josan-band-art">{arten[0]}</span> : null}
           {mehr > 0 ? <span className="sm-chip" data-anker="josan-band-weitere">+{mehr}</span> : null}
           <span className="warn-zeile-pfeil" aria-hidden="true">›</span>

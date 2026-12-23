@@ -21,7 +21,7 @@ for (const drole of profile.split(",")) {
       await s.ruhig(15000, 900);
       const m = await s.page.evaluate(() => {
         const box = (sel) => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return { oben: Math.round(r.top + scrollY), hoch: Math.round(r.height), text: e.innerText.replace(/\s+/g, " ").slice(0, 700) }; };
-        return { ort: location.pathname, band: box('[data-anker="josan-band"]'), liste: box('[data-anker="lage.liegt"]'), lage: box('[data-anker="lage.schirm"]'), knopf: box('[data-anker="josan-knopf"]'), mess: box('[data-anker="lage.messung"]'), seite: document.documentElement.scrollHeight, quer: document.documentElement.scrollWidth - innerWidth };
+        return { ort: location.pathname, band: box('[data-anker="josan-band"]'), liste: box('[data-anker="lage.liegt"]'), lage: box('[data-anker="lage.neu"],[data-anker="lage.schirm"]'), knopf: box('[data-anker="josan-knopf"]'), mess: box('[data-anker="lage.messung"]'), seite: document.documentElement.scrollHeight, quer: document.documentElement.scrollWidth - innerWidth };
       });
       await s.bild(path.join(aus, `${drole}-${v}-${B}.jpg`));
       await s.bild(path.join(aus, `${drole}-${v}-${B}-ganz.jpg`), { fullPage: true });
