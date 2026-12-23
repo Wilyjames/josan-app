@@ -299,3 +299,21 @@
 #tafelR.modi .zreg-t>b{font-size:14px;line-height:20px;color:var(--txt)}#tafelR.modi .zreg-t>span,#tafelR.modi .zheute span{font-size:14px;line-height:20px;color:var(--txt2)}#tafelR.modi .zheute b{font-size:14px;line-height:20px;font-weight:600;color:var(--txt)}
 #tafelR.modi .zab{border-left:0}#tafelR.modi .zab .split b{font-size:14px}#tafelR.modi .zabS{font-size:12.5px;font-weight:500}
 #tafelR.modi .ged-v{border-top:1px solid var(--haar);padding:10px 0;font-size:14px;line-height:20px}#tafelR.modi .ged-v b{font-size:14px;font-weight:600;color:var(--txt)}#tafelR.modi .ged-k{font-size:12.5px;line-height:18px;color:var(--gelb)}
+#tafelR.modi .log.lauf{width:calc(100% + 2*var(--rand));margin:0 calc(-1*var(--rand));padding:var(--a3) var(--rand)}#tafelR.modi .log.lauf small{display:inline}
+#tafelR.modi .log.lauf:is(.an,.neu){background:var(--p3);box-shadow:inset 2px 0 var(--mode)}
+#tafelR.modi .balken{padding:3px 0}#tafelR.modi .balken.bfn{grid-template-columns:minmax(0,1fr) 48px 116px}#tafelR.modi button.balken{grid-template-columns:minmax(0,1fr) 60px 94px}
+#tafelR.modi [data-logistik]>.split>:not(b){margin-left:0}
+#tafelR.modi .teil>.fragen:first-child,#tafelR.modi .teil>.vkt:first-child{margin-top:0}
+#tafelR.modi .fragen+.wahl,#tafelR.modi .vkt+p{margin-top:var(--a4)}
+#tafelR.modi .teil .neben>.ico{display:none}#tafelR.modi .teil .edreh .neben>.ico{display:block}
+#tafelR.modi .teil>button.mini{text-align:left;justify-content:space-between}#tafelR.modi .teil>button.mini:not(:has(>.ico:first-child)){max-width:100%}
+#tafelR.modi>.teil:first-child .ge{color:var(--txt)}
+#tafelR.modi .ged-v:first-of-type,#tafelR.modi .split+.ged-v{margin-top:var(--a2)}
+#tafelR.modi .wahl .ged-v:has(+*){border-bottom:0}
+#tafelR.modi dl.zdl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--a2) var(--a4);font-size:14px;line-height:20px}#tafelR.modi dl.zdl dt{font-size:12.5px;line-height:20px;font-weight:400;color:var(--txt3)}#tafelR.modi dl.zdl dd{color:var(--txt2)}
+#tafelR.modi .zeile{min-height:44px;padding:var(--a2) 0;border-radius:0;border-top:1px solid var(--haar);gap:var(--a3)}#tafelR.modi .liste{margin:var(--a2) 0 0}#tafelR.modi .zeile strong{font-size:14px;line-height:20px;font-weight:500;color:var(--txt)}#tafelR.modi .zeile .st{font-size:12.5px;line-height:18px;font-weight:500}
+#tafelR.modi .kz4:has(>.kz:nth-child(3):last-child):not(.drei){grid-template-columns:repeat(3,minmax(0,1fr))}#tafelR.modi .kz4:has(>.kz:nth-child(3):last-child):not(.drei) .kz{border-top:0;padding-top:var(--a3)}#tafelR.modi .kz4:has(>.kz:nth-child(3):last-child):not(.drei) .kz+.kz{border-left:1px solid var(--haar);padding-left:var(--a3)}
+#tafelR.modi .ap-kz .mini:not(:first-child) .ico{display:none}#tafelR.modi .ap-kz .mini:nth-child(even):last-child{grid-column:1/-1}
+#tafelR.modi .neben.zprobeK{border:1px solid var(--haar);background:none;color:var(--txt)}
+/* 23 · Finger: alles, was man antippt, ist 44 hoch */
+@media(max-width:950px){#tafelR.modi :is(.bahn,.vkt,.ged-nav,.ap-z,.fragen) button,#tafelR.modi .mini,#tafelR.modi .simh .mini,#tafelR.modi .efam .balken,#tafelR.modi .haken,#tafelR.modi .anx{min-height:44px}#tafelR.modi .tab button{min-height:44px;margin:-10px 0}#tafelR.modi .simh{min-height:44px;margin:-12px 0 0}#tafelR.modi>.teil:first-child:has(>.mini:first-child,>.split:first-child>.mini){padding-top:var(--a2)}}
