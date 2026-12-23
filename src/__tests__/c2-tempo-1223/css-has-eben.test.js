@@ -25,7 +25,7 @@ describe("css has eben", () => {
     for (const f of [...dateien("src"), "index.html"]) {
       const s = fs.readFileSync(f, "utf8"); if (!s.includes(":has(")) continue;
       for (const m of s.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}`;]*:has\([^{}`;]*)\{/g)) {
-        const k = m[1].trim(); if (/^\s*\/\//.test(k.split("\n").at(-1))) continue;
+        const k = m[1].trim(); if (/^\s*\/\//.test(k.split("\n").at(-1)) || k === "@supports selector(:has(*))") continue;   // une question au navigateur, pas une règle
         if (hasTeuer(hasEben(k)) && !BEKANNT.includes(k)) neu.push(`${f} : ${k.slice(0, 200)}`);
       }
     }
