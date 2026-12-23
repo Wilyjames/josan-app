@@ -91,7 +91,7 @@ vi.mock("@tanstack/react-query", () => {
     refetchQueries: async () => {}, removeQueries: () => {}, cancelQueries: async () => {},
     getQueryState: () => undefined,   // 08.11.2026 (décision B) : HeuteFreiQuellen lit l'état d'une requête
   });
-  class QueryClient {}
+  class QueryClient { getQueryCache() { return { subscribe: () => () => {} }; } }
   const QueryClientProvider = ({ children }) => children;
   // 30.09.2026 — E2 (KonditionenGueltigAb) écrit par useMutation : le double
   // rend un objet inerte, comme useQueryClient ; l'audit ne mesure que le rendu.
@@ -104,7 +104,8 @@ vi.mock("@tanstack/react-query", () => {
   const useQueries = (a) => ((a && a.queries) || (Array.isArray(a) ? a : [])).map((o) => lesen(o));
   // 11.11.2026 (fix31) : PapierkorbAnsicht garde la page précédente pendant la lecture plus profonde ; la vraie lib exporte keepPreviousData (query-core), le double rend l'identité.
   const keepPreviousData = (prev) => prev;
-  return { useQuery, useQueries, useMutation, useQueryClient, QueryClient, QueryClientProvider, keepPreviousData };
+  const onlineManager = { isOnline: () => true, subscribe: () => () => {} };   // 23.12 : data/queryClient.js les lit au chargement (reprise après une coupure)
+  return { onlineManager, useQuery, useQueries, useMutation, useQueryClient, QueryClient, QueryClientProvider, keepPreviousData };
 });
 
 // ------------------------------------------------------------
