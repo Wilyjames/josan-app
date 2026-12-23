@@ -71,7 +71,7 @@ export default function ImpaktPremium({ i, lektionen }) {
             <ZpListe>{lehren.map((l) => <ZpZeile key={"l" + l.id} titel={lektionKurz(l.text, 140)} meta={l.baustelle || ""} rechts={<ZpStatus stand={l.stand === "treffen" ? "info" : "warn"}>{tt(l.stand === "treffen" ? "gilt hier" : "vielleicht einschlägig")}</ZpStatus>} />)}</ZpListe>
           </ZpAbschnitt>
         ) : null}
-        <ZpFuss>{tt("Nur eine Vorschau — gespeichert wird erst mit dem Knopf oben. Stunden laut Plan, ohne Pause.")}</ZpFuss>
+        <ZpFuss>{tt("Nur eine Vorschau — gespeichert wird erst mit dem Knopf oben. Stunden laut Plan, Pause mitgezählt.")}</ZpFuss>
       </div>
     </details>
   );

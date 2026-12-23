@@ -3,7 +3,7 @@
 // Pflicht sind D1 (die Plätze der Dinge), KENN (Kennung → Platz) und die Stammdatei; jeder andere Teil darf fehlen: Dann steht hier sein letzter Wert von heute
 // (die Liste „Nicht gelesen“ nennt ihn mit seiner Uhrzeit, host/sagen.js), und ohne einen solchen steht er in D2.ng. Nach Mitternacht gilt kein Wert von gestern.
 import { berlin } from '../kontext.js'
-const GERN = ['BAU', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN', 'KOMMTBAU', 'SZENBAU', 'DRAN']
+const GERN = ['BAU', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN', 'KOMMTBAU', 'SZENBAU', 'DRAN', 'FRISTWERK']
 export const teil = {
   name: 'rest', braucht: ['D1', 'KENN', 'IQ'], gern: GERN, liefert: ['D2'], tabellen: ['uhr'],   // Tag und Woche; alles andere kommt durch die Teile
  

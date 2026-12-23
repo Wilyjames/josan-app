@@ -27,16 +27,21 @@
    ]
   },
   "src/modules/tagesbericht/ablaufRepository.js": {
-   "lignes": 323,
+   "lignes": 326,
    "tranches": [
     [
      1,
      300,
-     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine."
+     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     300,
-     323,
+     301,
+     303,
+     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     304,
+     326,
      "Fin de meine() : sous netz:profil_empfang_1206, ajoute imProfilErledigt des 7 derniers jours (berlinTagPlus(heute,-7)) relus par ketten.holen, sans nom ; export istFehler. Lecture seule dans cette tranche."
     ]
    ]
@@ -512,12 +517,12 @@
     [
      1,
      190,
-     "Fokus (zwilling:mein_fokus_1208) : feuille CSS tb-mzf, tuiles Offen/Überfällig/Heute/Woche qui comptent ce qui est listé ; lit les étapes du moteur (meineNetzSchritte, netz_schritt_ende_meine) et les ferme par netzErledigt → schrittErledigt (netz_schritt_erledigt, zwillingSchrittEnde.js hors lot ; refus 55000 « das Netz führt gerade nichts aus », 42501, 22023) ; fokusEintraege fusionne Schritte, Netz, Aufträge, catalogue. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fokus (zwilling:mein_fokus_1208) : feuille CSS tb-mzf, tuiles Offen/Überfällig/Heute/Woche qui comptent ce qui est listé ; lit les étapes du moteur (meineNetzSchritte, netz_schritt_ende_meine) et les ferme par netzErledigt → schrittErledigt (netz_schritt_erledigt, zwillingSchrittEnde.js hors lot ; refus 55000 « das Netz führt gerade nichts aus », 42501, 22023) ; fokusEintraege fusionne Schritte, Netz, Aufträge, catalogue. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      191,
      375,
-     "Gestes par carte : katalog « Erledigt » si zwilling:schliessen_katalog_1213 sinon « Zur Kenntnis », Auftrag « Übernehmen », étape « Erledigt » et menu « … weitergeben » ; blocs Vertretung/Signale ; état vide qui distingue « nicht gelesen » de « Alles erledigt » (N1) ; premium FokusStufen ; katalogAllein sous zwilling:alt_rueckbau_1213. Écritures déléguées (melden, quittieren, schrittErledigt). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Gestes par carte : katalog « Erledigt » si zwilling:schliessen_katalog_1213 sinon « Zur Kenntnis », Auftrag « Übernehmen », étape « Erledigt » et menu « … weitergeben » ; blocs Vertretung/Signale ; état vide qui distingue « nicht gelesen » de « Alles erledigt » (N1) ; premium FokusStufen ; katalogAllein sous zwilling:alt_rueckbau_1213. Écritures déléguées (melden, quittieren, schrittErledigt). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -682,12 +687,12 @@
    ]
   },
   "src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx": {
-   "lignes": 95,
+   "lignes": 96,
    "tranches": [
     [
      1,
-     95,
-     "« La vraie pause » (netz:pause_fragt_1204) : repo.status() ; pausierbar → ⏸ (tout à « fragt vorher », réseau reste réel) via repo.setzen(), pausiert → ▶ repo.fortsetzen() (le plafond d'avant) ; confirmation, verrou, relecture puis onFertig. 42501/55000 → rien. RPC hors lignes d'extracteur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     96,
+     "« La vraie pause » (netz:pause_fragt_1204) : repo.status() ; pausierbar → ⏸ (tout à « fragt vorher », réseau reste réel) via repo.setzen(), pausiert → ▶ repo.fortsetzen() (le plafond d'avant) ; confirmation, verrou, relecture puis onFertig. 42501/55000 → rien. RPC hors lignes d'extracteur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -726,9 +731,9 @@
   {
    "id": "tagesbericht.ablaufVorlageSpeichern",
    "titre_de": "Ablaufvorlage speichern oder archivieren",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:82",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:85",
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:82"
+    "src/modules/tagesbericht/ablaufRepository.js:85"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:151",
@@ -793,15 +798,15 @@
   {
    "id": "tagesbericht.ablaufStarten",
    "titre_de": "Ablauf mit Anlass starten",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:127",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:130",
    "appels": [
     "src/modules/tagesbericht/ablaufKette.js:155",
     "src/modules/tagesbericht/ablaufKette.js:181"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/ablaufRepository.js:137",
     "src/modules/tagesbericht/ablaufRepository.js:140",
-    "src/modules/tagesbericht/ablaufRepository.js:142",
+    "src/modules/tagesbericht/ablaufRepository.js:143",
+    "src/modules/tagesbericht/ablaufRepository.js:145",
     "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:156",
     "src/modules/tagesbericht/netzVorschlaege.js:332"
    ],
@@ -967,15 +972,15 @@
   {
    "id": "tagesbericht.ablaufSchrittWeitergeben",
    "titre_de": "Erledigt melden und an ‹Funktion› weitergeben",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:151",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:154",
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:208",
-    "src/modules/tagesbericht/ablaufRepository.js:91"
+    "src/modules/tagesbericht/ablaufRepository.js:211",
+    "src/modules/tagesbericht/ablaufRepository.js:94"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/ablaufRepository.js:193",
-    "src/modules/tagesbericht/ablaufRepository.js:197",
-    "src/modules/tagesbericht/ablaufRepository.js:201",
+    "src/modules/tagesbericht/ablaufRepository.js:196",
+    "src/modules/tagesbericht/ablaufRepository.js:200",
+    "src/modules/tagesbericht/ablaufRepository.js:204",
     "src/modules/tagesbericht/components/MeineAblaufSchritte.jsx:73",
     "src/modules/tagesbericht/components/MeinZwilling.jsx:114"
    ],
@@ -1078,17 +1083,17 @@
   {
    "id": "tagesbericht.ablaufDossierLeitung",
    "titre_de": "Wartenden Schritt weitergeben, Weitergaben eintragen oder Ablauf abbrechen",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:218",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:221",
    "appels": [
     "src/modules/tagesbericht/ablaufKette.js:155",
     "src/modules/tagesbericht/ablaufKette.js:181"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/ablaufRepository.js:223",
-    "src/modules/tagesbericht/ablaufRepository.js:225",
-    "src/modules/tagesbericht/ablaufRepository.js:244",
-    "src/modules/tagesbericht/ablaufRepository.js:246",
-    "src/modules/tagesbericht/ablaufRepository.js:257",
+    "src/modules/tagesbericht/ablaufRepository.js:226",
+    "src/modules/tagesbericht/ablaufRepository.js:228",
+    "src/modules/tagesbericht/ablaufRepository.js:247",
+    "src/modules/tagesbericht/ablaufRepository.js:249",
+    "src/modules/tagesbericht/ablaufRepository.js:260",
     "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:317",
     "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:328",
     "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:336"
@@ -1179,9 +1184,9 @@
   {
    "id": "tagesbericht.qeAnlegen",
    "titre_de": "Q-E-Fiche anlegen",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:103",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:106",
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:104"
+    "src/modules/tagesbericht/ablaufRepository.js:107"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/QeAnlegen.jsx:28"
@@ -1863,25 +1868,25 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:78"
+    "src/modules/tagesbericht/ablaufRepository.js:81"
    ],
    "raison": "RPC tagesbericht_ablaeufe_lesen : lecture des modèles"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:86"
+    "src/modules/tagesbericht/ablaufRepository.js:89"
    ],
    "raison": "RPC tagesbericht_ablauf_empfaenger : lecture du porteur du jour"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:97"
+    "src/modules/tagesbericht/ablaufRepository.js:100"
    ],
    "raison": "RPC netz_profil_empfang : nombre de membres actifs d'un profil (lecture)"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:101"
+    "src/modules/tagesbericht/ablaufRepository.js:104"
    ],
    "raison": "RPC netz_dossier_profil_lesen : lecture du modèle à jour d'un dossier"
   },
@@ -2061,7 +2066,7 @@
    },
    "endSignal": {
     "was": "étape suivante « offen » chez son porteur, ou dossier fertig à la dernière étape",
-    "beleg": "src/modules/tagesbericht/ablaufRepository.js:208"
+    "beleg": "src/modules/tagesbericht/ablaufRepository.js:211"
    },
    "weiter": [
     "D2.tagesbericht.ablaufEinrichten",

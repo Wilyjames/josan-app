@@ -3,7 +3,7 @@ import { teil, DOMAENEN, PROFILE, KOSTEN_HAEUSER } from "../teile/bau.js";
 import { INNEN_SCHALTER } from "../../../planspiel1215/host/innen.js";
 import { SAKRA_DOMAENE } from "../../../planspiel1215/host/innenW1Modell1222.js";
 import { PROFIL_INNEN } from "../../../planspiel1215/lesen/innen/profil/index.js";
-import { buendel, jeMerken, mitMeldungen, tankZeuge } from "../hilfe/innenLauf.js";
+import { buendel, jeMerken, mitMeldungen, tankZeuge, tankSelbst } from "../hilfe/innenLauf.js";
 import { kontextNeu } from "../kontext.js";
 import { betroffen } from "../lauf.js";
 import { zeugeNeu } from "../frisch.js";
@@ -29,11 +29,11 @@ describe("planspielFassung · direkt · bau", () => {
   it("nur die Tankanfragen fallen aus: die Häuser bleiben, wer Kosten zählt, sagt „nicht gelesen“ ; prüfen die Leser nicht selbst, scheitert der ganze Teil", async () => {
     const K = { jetzt: 1000 }, mit = (an, am) => { const f = tankZeuge(K, { an: () => an, zeuge: (o) => zeugeNeu({ ...o, auf: () => null, liste: () => (am ? [{ key: "state:fuelreq", am }] : []), sitzung: () => 0 }) }); return f(); };
     expect(await mit(true, 2000)).toBe(true); expect(await mit(true, 500)).toBe(false); expect(await mit(false, 0)).toBe(false); await expect(mit(false, 2000)).rejects.toMatchObject({ kopie: ["state:fuelreq"] });
-    expect(teil.kopieSelbst).toEqual(["state:fuelreq"]); expect(KOSTEN_HAEUSER.every((h) => [...DOMAENEN, ...PROFILE.map((p) => "profil/" + p)].includes(h))).toBe(true);
+    expect(await tankSelbst(["state:fuelreq"], { an: () => true })).toBe(true); expect(await tankSelbst(["state:fuelreq", "state:conf"], { an: () => true })).toBe(false); expect(await tankSelbst(["state:fuelreq"], { an: () => false })).toBe(false); expect(await tankSelbst([], { an: () => true })).toBe(false); expect(KOSTEN_HAEUSER.every((h) => [...DOMAENEN, ...PROFILE.map((p) => "profil/" + p)].includes(h))).toBe(true);
     _leseFehlerVergessen(); schalterLeserSetzen(() => ({ "fix:planspiel_innen_quellen_1220": "an" }));
     try {
-      const { BAU } = await teil.rechne(mitK(async (ref) => { if (ref.domaene === "kraftstoff") leseFehlerMelden("state:fuelreq", { status: 503 }); return modell(ref.domaene); }, Date.UTC(2026, 0, 5, 9)));
-      expect(Object.keys(BAU).filter((h) => BAU[h].fehler)).toEqual(KOSTEN_HAEUSER.filter((h) => !h.includes("/")).concat(PROFILE.map((p) => "profil/" + p).filter((h) => KOSTEN_HAEUSER.includes(h)))); expect(BAU.finanzen).toEqual({ fehler: "Tankanfragen: nicht gelesen" }); expect(BAU.fuhrpark.m).toBeTruthy();
+      const { BAU } = await teil.rechne(mitK(async (ref) => { if (ref.domaene === "kraftstoff") leseFehlerMelden("state:fuelreq", { status: 503 }); return modell(ref.domaene); }, Date.UTC(2026, 0, 5, 9)), { gefallen: () => ["state:fuelreq"] });
+      expect(Object.keys(BAU).filter((h) => BAU[h].fehler)).toEqual(KOSTEN_HAEUSER.filter((h) => !h.includes("/")).concat(PROFILE.map((p) => "profil/" + p).filter((h) => KOSTEN_HAEUSER.includes(h)))); expect(BAU.finanzen).toMatchObject({ m: null, fehler: "Kraftstoff-Anfragen: nicht gelesen" }); expect(BAU.fuhrpark.m).toBeTruthy();
     } finally { schalterLeserSetzen(null); _leseFehlerVergessen(); }
   });
   it("ein Ort, der nicht lesbar ist, sagt es; die anderen bleiben", async () => {

@@ -122,7 +122,7 @@ export function sakraWeg({ schicht, ln, offen } = {}) {
   const halte = H.map((h) => ({ ...h, ort: ORT_VON[h.id] }));
   const bereit = !naechste && halte.every((h) => ERLEDIGT.has(h.stand) || h.stand === "kommt");
   return { rolle: "sakra", tag, bereit, naechste, halte, titel: bereit ? (schicht.vorbei ? `Alles erledigt für ${tag}` : `Bereit für ${tag}`) : `Stand für ${tag}`,
-    felder: [["Schicht", wann], ...(offen === undefined ? [["Offene Nachweise", NICHT_GELESEN]] : offen ? [["Offene Nachweise", String(offen)]] : [])] };
+    felder: [["Schicht", wann], ...(ln && ln.status === "abgelehnt" && txt(ln.note) ? [["Notiz vom Büro", txt(ln.note)]] : []), ...(offen === undefined ? [["Offene Nachweise", NICHT_GELESEN]] : offen ? [["Offene Nachweise", String(offen)]] : [])] };
 }
 
 /** Le chemin en une phrase, pour le lecteur d'écran. */

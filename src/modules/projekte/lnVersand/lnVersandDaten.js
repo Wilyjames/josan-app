@@ -5,6 +5,8 @@
 // ============================================================
 import { schalterAn } from "../../../data/backendFlag.js";
 import { VORSCHAU_VOLL_SCHALTER } from "./lnVersandAnhaenge.js";
+import { heuteSetzen } from "./lnMailErsatz.js";
+import { REGELN_SCHALTER } from "./lnMailRegeln1204.js";
 
 export const LN_MAIL_SCHALTER = "ln:mail_ms_1203";
 let ERZWUNGEN;
@@ -36,6 +38,16 @@ export function vorschauVollAn() {
   try { return schalterAn(VORSCHAU_VOLL_SCHALTER) === true; } catch { return false; }
 }
 
+/** C2-EINSTELLEN W10 (23.12) : la clé ln:mail_ersatz_lnb_1223 (responsable absent → LN-Management), jugée aussi par le serveur — AUS par défaut. */
+export const ERSATZ_SCHALTER = "ln:mail_ersatz_lnb_1223";
+const an = (k) => { try { return schalterAn(k) === true; } catch { return false; } };
+export const ersatzAn = () => an(ERSATZ_SCHALTER);
+/** Zuständig / Vertretung tels que l'envoi les lit : ceux du projet, sinon ceux du Standard (clé ln:mail_regeln_1204). */
+export function wirksam(einstellungen, aktuell) {
+  const g = an(REGELN_SCHALTER) ? (einstellungen || []).find((e) => e.projekt_key === "*") || {} : {};
+  return { zustaendig: (aktuell && aktuell.zustaendig) || g.zustaendig || null, vertretung: (aktuell && aktuell.vertretung) || g.vertretung || null };
+}
+
 let sbLaden = null;
 async function sb() {
   if (!sbLaden) sbLaden = import("../../../supabase.js").then((m) => m.supabase, (e) => { sbLaden = null; throw e; });
@@ -48,7 +60,7 @@ export function lnMailLadenErsetzen(fn) { LADEN_ERSATZ = typeof fn === "function
 export async function lnMailLaden() {
   if (LADEN_ERSATZ) return LADEN_ERSATZ();
   const s = await sb();
-  const [absender, einstellungen, versand, versandLn, eingang, verlauf, perioden] = await Promise.all([
+  const [absender, einstellungen, versand, versandLn, eingang, verlauf, perioden, heute] = await Promise.all([
     s.from("ln_mail_absender").select("id,adresse,testmail_status,testmail_am,testmail_fehler,abwesend,aktiv").order("adresse"),
     s.from("ln_mail_einstellungen").select("*"),
     s.from("ln_mail_versand").select("id,projekt_key,periode_schluessel,periode_von,periode_bis,art,grund,absender,empfaenger_anzahl,status,fehler,angelegt_am,gesendet_am,versuche,internet_message_id").order("id", { ascending: false }).limit(100),
@@ -56,8 +68,9 @@ export async function lnMailLaden() {
     s.from("ln_mail_eingang").select("id,postfach,anhang_name,dok_id,nummern,via,status,empfangen_am,versand_id,absender_unbekannt").order("id", { ascending: false }).limit(100),
     s.from("ln_mail_einstellungen_verlauf").select("id,tabelle,schluessel,am").order("id", { ascending: false }).limit(30),
     s.from("ln_mail_termin_lauf").select("projekt_key,periode_schluessel,art,am").eq("art", "verpasst"),
+    ersatzAn() ? s.rpc("ln_mail_absender_heute_1223") : { data: null },   // C2-EINSTELLEN W10 ; un échec ne ferme pas l'écran : la liste reste celle d'hier
   ]);
-  return { absender: pruefen(absender) || [], einstellungen: pruefen(einstellungen) || [], versand: pruefen(versand) || [],
+  return { absender: heuteSetzen(pruefen(absender) || [], heute.data), einstellungen: pruefen(einstellungen) || [], versand: pruefen(versand) || [],
     versandLn: pruefen(versandLn) || [], eingang: pruefen(eingang) || [], verlauf: pruefen(verlauf) || [],
     verpasst: pruefen(perioden) || [] };
 }

@@ -17,10 +17,10 @@
 //  un refus se lit avec son motif, jamais un clic muet.
 // ============================================================
 import { useState } from "react";
-import { tt } from "../../../i18n.js"; import { schalterAn as schalterAnKarte } from "../../../lib/schalterKarte.js";   // n°606 d3-22
+import { deckungFehltText, quellenNamen } from "../quellenNamen.js"; import { tt } from "../../../i18n.js"; import { schalterAn as schalterAnKarte } from "../../../lib/schalterKarte.js";   // n°606 d3-22
 import { frage } from "../../../lib/frage.js";
 import { registerRepository } from "../registerRepository.js";
-import { vorschlaegeErzeugen } from "../vorschlagLauf.js"; import { vorschlagLaufMeldung } from "../meldungen.js";
+import { vorschlaegeSuchen } from "../vorschlagLauf.js"; import { vorschlagLaufMeldung } from "../meldungen.js";
 import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL, zielWort } from "../blicke.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { planFuerVorschlag, planFuerFehlendeDeckung } from "../../../lib/dokument/aktionsplan.js";
@@ -95,7 +95,7 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
   const suchen = async () => {
     setLaeuft("suche");
     try {
-      const r = await vorschlaegeErzeugen({ weeks: weeks || [], von: akteur });
+      const r = await vorschlaegeSuchen({ weeks: weeks || [], von: akteur });
       const m = vorschlagLaufMeldung(r);
       toast && toast(m.text, m.ton);
     } catch (e) {
@@ -114,7 +114,7 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
             ? tt("Dokumentregister nicht lesbar — die Vorschläge sind nicht gemessen.")
             : s.fehlendeQuellen === null
               ? tt("Nicht gemessen: die Quellen des Datencenters sind noch nicht gelesen.")
-              : `${tt("Nicht gelesene Quellen")}: ${s.fehlendeQuellen.join(", ")}`}
+              : `${tt("Nicht gelesene Quellen")}: ${quellenNamen(s.fehlendeQuellen)}`}
         </div>}
 
       {darfSchreiben && zuordnen &&
@@ -176,7 +176,7 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
           <span className="dc-zahl">{s.deckung ? s.deckung.length : "—"}</span>
         </div>
         {s.deckung === null
-          ? <div className="empty vw-leer">{tt("Nicht gemessen: Plan, Personal oder Verwaltung sind nicht gelesen.")}</div>
+          ? <div className="empty vw-leer">{deckungFehltText(s.deckungFehlt) || tt("Nicht gemessen: Plan, Personal oder Verwaltung sind nicht gelesen.")}</div>
           : !s.deckung.length
             ? <div className="empty vw-leer">{tt("Für die geplanten Einsätze ist keine Pflicht offen.")}</div>
             : <ul className="dc-liste">

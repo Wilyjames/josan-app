@@ -100,12 +100,12 @@ export function wegStand(w, l, grund = null) {
  * @param gelesen  { wegId: [stueck] | null }
  * @param geste    (weg) => { id, name, ziel } | null : l'écran où on décide, si le profil l'ouvre
  */
-export function belegeModell({ wege, gelesen = {}, heute = null, geste = () => null, titel = null, keinRecht = [], ohneListe = [] }) {
-  const objekte = [], nicht = [], ohneZahl = [], warum = new Map([...ohneListe.map((x) => [x.name, x.grund]), ...keinRecht.map((n) => [n, "dein Profil öffnet diesen Bildschirm nicht"])]);
+export function belegeModell({ wege, gelesen = {}, heute = null, geste = () => null, titel = null, keinRecht = [], ohneListe = [], nichtFrei = [] }) {
+  const objekte = [], nicht = [], ohneZahl = [], warum = new Map([...ohneListe.map((x) => [x.name, x.grund]), ...keinRecht.map((n) => [n, "dein Profil öffnet diesen Bildschirm nicht"]), ...nichtFrei.map((n) => [n, "nicht freigegeben für dein Profil"])]);
   let wartet = 0, abgelehnt = 0, gesamt = 0, gelesenZahl = 0, neu = 0; const jeWeg = {};
   for (const w of wege) {
     const l = gelesen[w.id];
-    if (!w.bleibt) continue;
+    if (!w.bleibt || nichtFrei.includes(w.name)) continue;
     if (l === undefined) { ohneZahl.push({ name: w.name, grund: warum.get(w.name) || "die App führt darüber keine Liste" }); continue; }
     if (l === null) { nicht.push(w.name); continue; }
     gelesenZahl += 1; jeWeg[w.id] = new Map(l.map((s) => [s.id, lageVon(w, s)]));
@@ -120,8 +120,8 @@ export function belegeModell({ wege, gelesen = {}, heute = null, geste = () => n
   });
   const b = (n) => (n === 1 ? "1 Beleg" : `${zahl(n)} Belege`);
   const teile = [abgelehnt && `${zahl(abgelehnt)} abgelehnt`, wartet && `${b(wartet)} ${wartet === 1 ? "wartet" : "warten"}`].filter(Boolean);
-  const antwort = !gelesenZahl ? (nicht.length ? "Die Belege sind nicht gelesen" : "Diese Belege sind hier nicht zählbar") : teile.length ? teile.join(", ") : gesamt ? "Kein Beleg wartet" : nicht.length || ohneListe.length || keinRecht.length ? "Hier liegt kein Beleg, nicht alles ist gezählt" : "Noch kein Beleg erfasst";
-  return { frage: "Wo sind die Belege?", antwort, detail: gelesenZahl && gesamt ? `${b(gesamt)} gesamt${neu ? `, heute ${zahl(neu)} neu` : ""}` : null, titel, achse: { art: "fluss", stufen }, objekte, nichtGelesen: nicht, ohneZahl: [...ohneZahl, ...ohneListe.filter((x) => !ohneZahl.some((y) => y.name === x.name))], zahlen: { gesamt, wartet, abgelehnt, neu }, jeWeg };
+  const antwort = !gelesenZahl ? (nicht.length ? "Die Belege sind nicht gelesen" : "Diese Belege sind hier nicht zählbar") : teile.length ? teile.join(", ") : gesamt ? "Kein Beleg wartet" : nicht.length || ohneListe.length || keinRecht.length || nichtFrei.length ? "Hier liegt kein Beleg, nicht alles ist gezählt" : "Noch kein Beleg erfasst";
+  return { frage: "Wo sind die Belege?", antwort, detail: gelesenZahl && gesamt ? `${b(gesamt)} gesamt${neu ? `, heute ${zahl(neu)} neu` : ""}` : null, titel, achse: { art: "fluss", stufen }, objekte, nichtGelesen: nicht, nichtFrei, ohneZahl: [...ohneZahl, ...ohneListe.filter((x) => !ohneZahl.some((y) => y.name === x.name))], zahlen: { gesamt, wartet, abgelehnt, neu }, jeWeg };
 }
 
 /**

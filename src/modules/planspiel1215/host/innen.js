@@ -20,6 +20,7 @@ import { bildQuellenAn, PROFIL_DOMAENEN, profilBild1221 } from "../../../lib/fix
 import ZUORDNUNG from "../lesen/innen/zuordnung.gen.json";
 import { schalterAn } from "../../../lib/schalterKarte.js"; import { innenKwAn } from "../lesen/innen/_kw.js"; import { kwGrenzen, kwVon } from "../lesen/innen/kw.js";   // C2-NICHT-GELESEN P1 (fix:planspiel_innen_kw_1221 AUS : rien)
 import { ansichtenVon, DROLE_LABEL } from "../../../lib/roles.js";
+import { leseAnsichten } from "./serverSicht1223.js";
 import { adressSchluessel } from "../../../lib/baustellen-adresse.js";
 import { sGet } from "../../../lib/storage.js";
 import { PLANSPIEL_PROFILE, katalog1217An } from "./schalter.js";   import { namenNachRecht } from "./namenRecht.js";   // A39 · fix:planspiel_namen_recht_1219 (AUS : la liste d'avant)
@@ -249,7 +250,7 @@ async function innenLesenRoh(ref, { profil = null, heute = null, q = null, kw = 
   try { mod = e.domaene === SAKRA_DOMAENE ? { sakraInnen } : await module[e.domaene](); } catch { mod = null; }
   const f = !mod ? null : e.domaene === "profil" ? (istObj(mod.PROFIL_INNEN) ? mod.PROFIL_INNEN[e.ziel] : null) : mod[e.leser || Object.keys(mod).find((k) => /^lesenInnen/.test(k))];
   if (typeof f !== "function") return { art: "fehler", domaene: e.domaene };
-  let rechte = null; try { rechte = ansichtenVon(profil) || []; } catch { rechte = []; }
+  let rechte = null; try { rechte = leseAnsichten(ansichtenVon(profil) || [], quellen); } catch { rechte = []; }
   const opt = { profil, heute, rechte, namen: namenNachRecht(profil, { an }) ?? PLANSPIEL_PROFILE.includes(profil), ziel: e.ziel, kw, selbst: null };
   if (e.domaene === "mitarbeiter") { opt.ma = e.ziel; delete opt.ziel; }
   let modell = null;

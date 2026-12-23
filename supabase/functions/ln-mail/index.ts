@@ -73,7 +73,8 @@ async function kontext(sb: SB) {
   const { data: absender } = await sb.from("ln_mail_absender").select("adresse,testmail_status,abwesend,aktiv,konto");
   const global = (einst || []).find((e: Obj) => e.projekt_key === "*") || {};
   const proEinst = new Map((einst || []).filter((e: Obj) => e.projekt_key !== "*").map((e: Obj) => [e.projekt_key, e]));
-  const abs = (absender || []).map((a: Obj) => ({ ...a, testmail_ok: a.testmail_status === "ok" }));
+  const { data: heute } = await sb.rpc("ln_mail_absender_heute_1223");   // C2-EINSTELLEN W10 : qui est absent, qui est LN-Management ; clé AUS ou fonction absente = rien = hier
+  const abs: Obj[] = K.heuteSetzen((absender || []).map((a: Obj) => ({ ...a, testmail_ok: a.testmail_status === "ok" })), heute);
   const buero = (Array.isArray(projekte) ? projekte : []).filter((p) => p && !p.archiviert && p.ln_modus === "infrago_buero");
   return { buero, global, proEinst, abs };
 }
@@ -208,6 +209,9 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
     return { ok: false, grund: "nicht_freigegeben", versand_id: b.id };
   }
   await fertig(r.ok, r);
+  if (r.ok && a.absender_grund === "ln_management") await sb.rpc("ln_mail_glocke", { p_art: "erinnerung", p_schluessel: `ersatz|${b.id}`, p_titel: "LN-Versand in Vertretung",   // W10 : l'app le dit
+    p_text: `${ctx.projekt.name} · ${ctx.periode.zeitraum}: Die zuständige Adresse ist abwesend, darum ging der Versand vom LN-Management raus. Antworten kommen in dieses Postfach.`,
+    p_daten: { versand_id: b.id, projekt: ctx.projekt.key, periode: ctx.periode.schluessel } });
   if (r.ok) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: String(b.id) });
   const wartet: [string, string, string[]][] = [["ohne_nummer", nrSchluessel, v.ohneNummer || []], ["ohne_signatur", `signatur|${ctx.projekt.key}:${ctx.periode.schluessel}`.replace(/[^A-Za-z0-9_.:|-]/g, "_").slice(0, 200), v.ohneSignatur || []]];
   if (r.ok) for (const [grund, s, ids] of wartet) if (ids.length) await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: s, p_titel: grund === "ohne_nummer" ? "LN ohne Nummer — wartet noch" : "LN ohne Unterschrift — wartet noch",   // clé ln:mail_einzeln_1223

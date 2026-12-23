@@ -1,21 +1,21 @@
 {
  "fichiers": {
   "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx": {
-   "lignes": 246,
+   "lignes": 247,
    "tranches": [
     [
      1,
      95,
-     "Kopfkommentar (Schlüssel zwilling:was_waere_ueberall_1213), Importe, ECHT-Quellen: plan() liest Wochenplan über conceptReste/laden.js, netz() liest ablaufRepository.lesen/stammLesen/ablaufGesten.liste, vorschau() ruft reglerPorten().vorschau (RPC zwilling_szenario_vorschau); CSS des Panels. Nur Lesen, kein Schreiben."
+     "Kopfkommentar (Schlüssel zwilling:was_waere_ueberall_1213), Importe, ECHT-Quellen: plan() liest Wochenplan über conceptReste/laden.js, netz() liest ablaufRepository.lesen/stammLesen/ablaufGesten.liste, vorschau() ruft reglerPorten().vorschau (RPC zwilling_szenario_vorschau); CSS des Panels. Nur Lesen, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      96,
-     150,
-     "WasWaereVergleich zeigt heute/simuliert/Delta je Messgröße (Einheit Std. unter hotfix chiffres_einsatz); Pas/Chips UI-Bausteine; WasWaerePanel-State: Art, Woche, Wahl, weeks/netz/vt. Kein Ereignis, keine Stufe, kein Regler."
+     151,
+     "WasWaereVergleich zeigt heute/simuliert/Delta je Messgröße (Einheit Std. unter hotfix chiffres_einsatz); Pas/Chips UI-Bausteine; WasWaerePanel-State: Art, Woche, Wahl, weeks/netz/vt. Kein Ereignis, keine Stufe, kein Regler. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     151,
-     246,
+     152,
+     247,
      "Effekte lesen Plan bzw. Netz einmalig beim Klick; simulieren() läuft auf KOPIE der Woche/des Netzes, Vertretung über vertretungRechnen(Q.vorschau). Leere Zustände 'nicht gelesen' statt Null. Bei schutz lohn werden Betroffene ausgeblendet. Rein simulativ, schreibt nichts, keine Autonomiestufe wirkt hier."
     ]
    ]
@@ -186,12 +186,12 @@
     [
      1,
      60,
-     "Vorausblick-Karte in der Lage (Schlüssel zwilling:ablauf_kontrolle_1213, Zusatz zwilling:alle_sinne_1213): Importe Prognose-Ist (n3:q2_reste_1213), Q2-Abwesenheitsprognose, Q3-O2; NEU_MS 5 Minuten, QUELLE_TEXT, CSS. Keine Schreibgeste. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Vorausblick-Karte in der Lage (Schlüssel zwilling:ablauf_kontrolle_1213, Zusatz zwilling:alle_sinne_1213): Importe Prognose-Ist (n3:q2_reste_1213), Q2-Abwesenheitsprognose, Q3-O2; NEU_MS 5 Minuten, QUELLE_TEXT, CSS. Keine Schreibgeste. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      61,
      102,
-     "vorausblickRechnen: bedarfsprognose und ablaufVorschau auf Host-Daten, abdeckung4Wochen, ablaufGegenPlan, optional LV bis Ende, Abwesenheiten (q2An), O2 Machbarkeit/Kraftstoff (q3An), ungewoehnlich. echteFabriken importiert u.a. lib/woche.js (weekEinsaetze) — Lohn-geschützte Datei, nur importiert, nicht gelesen (Lohn — D-LOHN). · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "vorausblickRechnen: bedarfsprognose und ablaufVorschau auf Host-Daten, abdeckung4Wochen, ablaufGegenPlan, optional LV bis Ende, Abwesenheiten (q2An), O2 Machbarkeit/Kraftstoff (q3An), ungewoehnlich. echteFabriken importiert u.a. lib/woche.js (weekEinsaetze) — Lohn-geschützte Datei, nur importiert, nicht gelesen (Lohn — D-LOHN). · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      103,
@@ -211,7 +211,7 @@
     [
      1,
      97,
-     "Reine Beobachter-Funktionen: abdeckung4Wochen (Bedarf/Kapazität/Defizit je KW, hotfix abdeckung_1214), ablaufGegenPlan (Nachweise vor geplanter Schicht), lvBisEnde (LV-Alarme je Projekt), ungewoehnlich (reiheMessen nur ab MINDEST_PUNKTE), lvMitSchaetzung, kwVon, planReihe (Schichten je Woche über übergebenes zaehlen). Erkennt, schreibt nichts, keine Stufe. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Reine Beobachter-Funktionen: abdeckung4Wochen (Bedarf/Kapazität/Defizit je KW, hotfix abdeckung_1214), ablaufGegenPlan (Nachweise vor geplanter Schicht), lvBisEnde (LV-Alarme je Projekt), ungewoehnlich (reiheMessen nur ab MINDEST_PUNKTE), lvMitSchaetzung, kwVon, planReihe (Schichten je Woche über übergebenes zaehlen). Erkennt, schreibt nichts, keine Stufe. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -261,7 +261,7 @@
     [
      476,
      526,
-     "Übersicht (Matrix Profil/Konten/Vertretung/Fristen/Zeilen/Stufen), Verlauf der Einstellungen (wer, wann, vorher/nachher), ReglerAnsicht nur unter reglerAn mit simAbsichtNehmen; Importe am Dateiende (leitstand, planspiel1215 vues, q6, eineSeite, selbst, schwellen, stufe5). Kein eigenes Schreiben. · Nachgelesen 18.12 (Diff seit 68ca6ae63c): V2-Schirme (V2Krise, V2Selbst, V2Vergleich, je Schlüssel); nach autonomieSetzen (bestehend) autopilotNachReglung (Neulesen); SchutzRegler/KettenRegler (VERNETZUNG V3/V4) nur bei Schlüssel AN; Marke zeileWirksamText. Kein neuer Schreibweg hier."
+     "Übersicht (Matrix Profil/Konten/Vertretung/Fristen/Zeilen/Stufen), Verlauf der Einstellungen (wer, wann, vorher/nachher), ReglerAnsicht nur unter reglerAn mit simAbsichtNehmen; Importe am Dateiende (leitstand, planspiel1215 vues, q6, eineSeite, selbst, schwellen, stufe5). Kein eigenes Schreiben. · Nachgelesen 18.12 (Diff seit 68ca6ae63c): V2-Schirme (V2Krise, V2Selbst, V2Vergleich, je Schlüssel); nach autonomieSetzen (bestehend) autopilotNachReglung (Neulesen); SchutzRegler/KettenRegler (VERNETZUNG V3/V4) nur bei Schlüssel AN; Marke zeileWirksamText. Kein neuer Schreibweg hier. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -526,17 +526,17 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx": {
-   "lignes": 218,
+   "lignes": 219,
    "tranches": [
     [
      1,
-     103,
-     "Mein Regelkreis voll (zwilling:leitstand_voll_1213): Importe, STAND-Texte, schwelleText, CSS; ProfilZieleVollAnsicht: Klick auf erste Aktion ruft P.autonomieMelden(anker, id, 'ausgefuehrt') nur wenn lesbarAn() AUS (gleicher stiller Wegfall der Autonomie-Messung wie im Leitstand), danach Navigation; MessungGesten unter Messung-Schlüssel. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     104,
+     "Mein Regelkreis voll (zwilling:leitstand_voll_1213): Importe, STAND-Texte, schwelleText, CSS; ProfilZieleVollAnsicht: Klick auf erste Aktion ruft P.autonomieMelden(anker, id, 'ausgefuehrt') nur wenn lesbarAn() AUS (gleicher stiller Wegfall der Autonomie-Messung wie im Leitstand), danach Navigation; MessungGesten unter Messung-Schlüssel. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     104,
-     218,
-     "Darstellung Ziele des Profils mit Stand, Frist (Schwelle), im Takt, Hebel aus Katalog ('Kein Hebel — nicht geregelt'), Jetzt zuerst nach freigegebenen Stunden (≤3 Aktionen, Navigation), Hebel; ProfilZieleVoll rechnet Kette, Soll, Bedingungen, Gewicht, katalogGibt; profilBedingungen. Informieren/Vorschlagen ohne Ausführung. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     105,
+     219,
+     "Darstellung Ziele des Profils mit Stand, Frist (Schwelle), im Takt, Hebel aus Katalog ('Kein Hebel — nicht geregelt'), Jetzt zuerst nach freigegebenen Stunden (≤3 Aktionen, Navigation), Hebel; ProfilZieleVoll rechnet Kette, Soll, Bedingungen, Gewicht, katalogGibt; profilBedingungen. Informieren/Vorschlagen ohne Ausführung. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -616,7 +616,7 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/fristenWirken.js": {
-   "lignes": 228,
+   "lignes": 236,
    "tranches": [
     [
      1,
@@ -625,8 +625,8 @@
     ],
     [
      79,
-     228,
-     "fristOrt (zwilling:fristen_portee_1213) liefert Projekt/Profil nur unter Schlüssel, sonst nur Firma-Reichweite; FRISTEN_KATALOG (11 Fristen, u.a. vorschuss_2t Ziel Lohn), F2B_FRISTEN (Relancen Netz/Bestätigung, TÜV/Führerschein-Stufen) unter zwilling:f2b_fristen_1213, Q1_FRISTEN; fristenKatalog, q1FristWirkt, q1Portee, BEDINGUNG_FRISTEN, bedingungVorlauf 1–90 Tage. Lesende Wirkung der Frist-Regler. · Nachgelesen 18.12 (Diff seit b94fbf8651): VERNETZUNG V6.netz.3 (vernetzung:frist_einheit_1217) — fristWirkt rechnet exakt um (Tage ↔ Std.), Werktage nie; fristEinheitenFuer/fristEinheitZumSpeichern: Einheit des Katalogs. Rein. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     236,
+     "fristOrt (zwilling:fristen_portee_1213) liefert Projekt/Profil nur unter Schlüssel, sonst nur Firma-Reichweite; FRISTEN_KATALOG (11 Fristen, u.a. vorschuss_2t Ziel Lohn), F2B_FRISTEN (Relancen Netz/Bestätigung, TÜV/Führerschein-Stufen) unter zwilling:f2b_fristen_1213, Q1_FRISTEN; fristenKatalog, q1FristWirkt, q1Portee, BEDINGUNG_FRISTEN, bedingungVorlauf 1–90 Tage. Lesende Wirkung der Frist-Regler. · Nachgelesen 18.12 (Diff seit b94fbf8651): VERNETZUNG V6.netz.3 (vernetzung:frist_einheit_1217) — fristWirkt rechnet exakt um (Tage ↔ Std.), Werktage nie; fristEinheitenFuer/fristEinheitZumSpeichern: Einheit des Katalogs. Rein. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

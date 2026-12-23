@@ -2,8 +2,9 @@
 //   RKAT, RQ : le catalogue et ses lectures · PULT : les Abläufe, l'horloge, les Aufträge · app_config : les clés de l'app.
 // Une part pas lue vaut null, et `nichtGelesen` dit laquelle ; jamais zéro à sa place.
 import { berlin } from '../kontext.js'
-import { LEITUNG } from '../rechte.js'
+import { LEITUNG, NICHT_SICHTBAR } from '../rechte.js'
 import { klar } from '../einst/klar.js'
+import { regelVon } from '../einst/regelZeile.js'
 import { STELL_ZAHLEN } from '../einst/stellZahlen.gen.js'
 import { HERKUNFT, GRUPPEN, ARTEN, STUFEN, PROFIL_HAUS, BEDINGUNG_HAUS, GLIED_HAUS, DOMAENE_HAUS, MODUL_HAUS, BEREICH_HAUS, BEREICH_NAME, KATALOG_HAUS, FAMILIEN, FAMILIE_REGELN } from '../einst/tabellen.js'
 
@@ -33,6 +34,7 @@ export function hausVon(orte, ablaeufe) {
 }
 function zustand(r) {
   if (r.fest) return 'zu'
+  if (r.heute.nichtGelesen) return 'messung'   // pas lu n'est pas absent : sinon la page dirait « In der App steht kein Wert »
   if (r.heute.wert == null && r.art !== 'schwelle') return 'fehlt'
   if (!r.darf.ja && String(r.darf.warum || '').includes('nicht gemessen')) return 'messung'
   return r.heute.herkunft && r.heute.herkunft.key === 'leitung' ? 'hand' : 'auto'
@@ -70,22 +72,31 @@ function auftraegeBauen(A, ablaeufe) {
     entschieden: A.entschieden, ausgefuehrt: A.ausgefuehrt, einspruchBis: zeit(A.einspruch && A.einspruch.bis) }
 }
 const AUTOPILOT = new Set(['zwilling:autopilot_1214', 'netz:motor_1201', 'netz:stufen_1201', 'netz:stufe3_vorschlag_1204', 'vernetzung:ausfuehrer_1217', 'concept:v2_ein_ausfuehrer_1219'])
-function schluesselBauen(rf) {
+/* Die Schalter hinter den sieben Verbindungen des Zwillings (Konzept 1213, Kapitel 7). Fehlt einer, ist er null: nicht gesetzt. */
+const ANSCHLUSS = ['zwilling:ein_zustand_1213', 'zwilling:alle_sinne_1213', 'zwilling:raccord_36_1213', 'zwilling:regler_1213', 'concept:v2_ein_ausfuehrer_1219', 'josan:wissen_voll_1213', 'josan:voll_handeln_1213']
+export function schluesselBauen(rf) {
   if (!rf) return null
   const w = Object.values(rf), an = (x) => x === 'an' || x === 'ein', aus = Object.keys(rf).filter((k) => rf[k] === 'aus').sort()
-  return { n: w.length, an: w.filter(an).length, aus: aus.length, andere: w.filter((x) => !an(x) && x !== 'aus').length, ausListe: aus, autopilot: Object.keys(rf).filter((k) => k.startsWith('autopilot:') || AUTOPILOT.has(k)).sort().map((k) => [k, rf[k]]) }
+  return { n: w.length, an: w.filter(an).length, aus: aus.length, andere: w.filter((x) => !an(x) && x !== 'aus').length, ausListe: aus, autopilot: Object.keys(rf).filter((k) => k.startsWith('autopilot:') || AUTOPILOT.has(k)).sort().map((k) => [k, rf[k]]), anschluss: ANSCHLUSS.map((k) => [k, rf[k] ?? null]) }
+}
+
+/** Ce que l'app ne lit que pour la direction (regler/lesen.js, quellen.js) : pour un autre profil ce n'est pas une panne. */
+const NUR_LEITUNG = new Set(['autonomie', 'katalog', 'modelle', 'netzVerlauf', 'traeger', 'stufe5', 'dossier'])
+/** Les lectures absentes, chacune une fois : refusée à ce profil, ou tombée. Le pupitre est dit par PULT. */
+export function fehlendes(rkat, pult, profil) {
+  const zu = !LEITUNG.includes(profil), eigen = pult.some((x) => x.quelle === 'pult')
+  return [...rkat.filter((x) => !(eigen && x.quelle === 'pult')).map((x) => (zu && NUR_LEITUNG.has(x.quelle) ? { ...x, text: x.text.replace(/nicht gelesen$/, NICHT_SICHTBAR), verborgen: true } : x)), ...pult]
 }
 
 export const teil = {
   name: 'einst', braucht: ['RKAT', 'RQ'], gern: ['PULT'], liefert: ['Z_einst'], tabellen: ['app_config'],
   async rechne(K) {
-    // le Steuerpult est à la direction : aux autres profils, « Alle Einstellungen » reste fermé (null), et la ville s'ouvre quand même (l'hôte attend ce bloc) ; leurs réglages restent dans leurs maisons (D2)
-    if (!K.werte.has('PULT')) { if (LEITUNG.includes(K.profil)) throw new Error('Das Steuerpult der Abläufe ist nicht gelesen'); return { Z_einst: null } }
-    const G = await import('../../../planspiel1215/host/plan1222/regler/index.js'), P = K.PULT, regler = K.RKAT.regler, nichtGelesen = [...(K.RKAT.nichtGelesen || []), ...(P.nichtGelesen || [])]
+    if (!K.werte.has('PULT')) throw new Error('Das Steuerpult der Abläufe ist nicht gelesen')
+    const G = await import('../../../planspiel1215/host/plan1222/regler/index.js'), P = K.PULT, regler = K.RKAT.regler, nichtGelesen = fehlendes(K.RKAT.nichtGelesen || [], P.nichtGelesen || [], K.profil), domaenen = P.domaenen || [], verborgen = new Set(nichtGelesen.filter((x) => x.verborgen).map((x) => x.text.split(':')[0]))
     let rf; try { rf = ((await K.alle('app_config', 'key,value', (q) => q.eq('key', 'read_from')))[0] || {}).value || null } catch { rf = null }
     if (!rf) nichtGelesen.push({ quelle: 'schluessel', text: 'Schalter der App: nicht gelesen' })
-    const SZ = tabelle(), OPT = tabelle(), EIN = tabelle(), LAEUFT = tabelle(), GRUND = tabelle(), PROFN = tabelle(), AUSL = tabelle(), DOML = P.domaenen.map((g) => g.id)
-    const ablaeufe = new Map(P.domaenen.flatMap((g) => g.ablaeufe.map((a) => [a.id, { dom: g.id, a }])))
+    const SZ = tabelle(), OPT = tabelle(), EIN = tabelle(), LAEUFT = tabelle(), GRUND = tabelle(), PROFN = tabelle(), AUSL = tabelle(), DOML = domaenen.map((g) => g.id)
+    const ablaeufe = new Map(domaenen.flatMap((g) => g.ablaeufe.map((a) => [a.id, { dom: g.id, a }])))
     const erste = regler.filter((r) => r.id.startsWith('frist.schritt.') && r.id.endsWith('#1') && r.heute.wert != null), einTag = erste.filter((r) => r.heute.wert === 1).length
     const vorschlag = (r) => (r.id === 'soll.gesamt' ? [(r.empfohlen || {}).wert ?? 95, (r.empfohlen || {}).text ?? '95 %', 'Das ist der Startwert der App. Daraus leitet der Zwilling das Ziel jeder Stufe ab.', 'Empfehlung der App']
       : r.id.startsWith('frist.schritt.') ? [1, '1 Werktag', `Kürzeste Frist, die die App kennt. ${einTag} von ${erste.length} ersten Schritten anderer Abläufe haben sie schon.`, 'Vorschlag für den Standard'] : null)
@@ -94,18 +105,19 @@ export const teil = {
       const h = r.heute, g = r.grenzen || {}, z = zustand(r), x = r.art === 'ablauf' ? ablaeufe.get(r.id.slice(7)) : null, a = x && x.a, e = r.empfohlen, v = z === 'fehlt' ? vorschlag(r) : null, name = klar(r.name)
       const satz = SZ(r.satz), extra = a ? [a.deckel, a.wirksam ?? -1, a.amMaximum ? 1 : 0, LAEUFT(a.laeuft), DOML.indexOf(x.dom), (a.schritte || []).length, a.ereignis ? 1 : 0, QUELLE.indexOf(a.quelle)] : 0
       if (v) fehlt.push([r.id, name, ...v])
-      return [r.id, r.art, GRUPPEN.findIndex((y) => y[0] === r.gruppe), name, satz, r.form, ['personen', 'profile'].includes(r.form) && Array.isArray(h.wert) ? h.wert.length : h.wert ?? null, h.text || '', hkNr(h), datum(h.seit), EIN(g.einheitText || ''), g.min ?? null, g.max ?? null, g.schritt ?? null,
+      return [r.id, r.art, GRUPPEN.findIndex((y) => y[0] === r.gruppe), name, satz, r.form, ['personen', 'profile'].includes(r.form) && Array.isArray(h.wert) ? h.wert.length : h.wert ?? null, (h.nichtGelesen && verborgen.has(h.nichtGelesen) ? NICHT_SICHTBAR : h.text) || '', hkNr(h), datum(h.seit), EIN(g.einheitText || ''), g.min ?? null, g.max ?? null, g.schritt ?? null,
         g.optionen && g.optionen.length ? OPT(JSON.stringify(g.optionen.slice(0, 24).map((o) => [o.wert ?? null, o.text ?? null, ...(o.gesperrt ? [1] : [])]))) : -1, r.darf.ja ? 1 : 0, SZ(r.darf.warum || ''), ZUSTAND.indexOf(z), hausVon(r.orte, ablaeufe), e ? [e.wert, e.text, e.warum] : 0, extra, SZ((r.zurueck || {}).text || '')]
     })
     // chaque tâche du catalogue : qui la reçoit, et combien le Zwilling en fait seul
     const kat = (await K.inScheiben((K.RQ.katalog && K.RQ.katalog.zeilen) || [], (z) => {
       const v = G.reglerNach(K.RKAT, `verteilung.${z.id}`), a = G.reglerNach(K.RKAT, `autonomie.${z.id}`); if (!v || !a) return null
-      return [z.id, klar(z.e), BEREICHE.indexOf(z.d), ARTK.indexOf(z.art), a.heute.wert ?? null, (a.grenzen || {}).max ?? null, hkNr(a.heute), String(v.heute.text || '').split(',').map((t) => t.trim()).filter(Boolean).map(PROFN), hkNr(v.heute), a.darf.ja ? 1 : 0, AUSL(z.a || ''), KATALOG_HAUS[z.m || ''] || BEREICH_HAUS[z.d] || '']
+      const haus = KATALOG_HAUS[z.m || ''] || BEREICH_HAUS[z.d] || ''
+      return [z.id, klar(z.e), BEREICHE.indexOf(z.d), ARTK.indexOf(z.art), a.heute.wert ?? null, (a.grenzen || {}).max ?? null, hkNr(a.heute), String(v.heute.text || '').split(',').map((t) => t.trim()).filter(Boolean).map(PROFN), hkNr(v.heute), a.darf.ja ? 1 : 0, AUSL(z.a || ''), haus, (Array.isArray(v.heute.wert) ? v.heute.wert : []).map((p) => regelVon(p, haus, z.e))]   // 12 : la règle de chaque profil, dans l'ordre de la colonne 7
     })).filter(Boolean)
-    const alle = [...ablaeufe.values()].map((x) => x.a), { pult, jeFam } = pultBauen(P, alle, GRUND, LAEUFT); for (const l of Object.values(pult.schritte)) for (const q of l) if (q[0]) q[0] = klar(q[0])
+    const alle = [...ablaeufe.values()].map((x) => x.a), { pult, jeFam } = P.domaenen ? pultBauen(P, alle, GRUND, LAEUFT) : { pult: null, jeFam: [] }; for (const l of Object.values(pult ? pult.schritte : {})) for (const q of l) if (q[0]) q[0] = klar(q[0])
     return { Z_einst: {
       stand: zeit(K.jetzt), gelesen: zeit(K.jetzt), hk: HERKUNFT, hkl: HKL, gr: GRUPPEN, art: ARTEN, stufen: STUFEN, zust: ZUSTAND, sz: SZ.l.map(klar), opt: OPT.l.map((x) => JSON.parse(x)), ein: EIN.l, r: zeilen, fehlt,
-      kat, prof: PROFN.l, ausl: AUSL.l.map(klar), kart: ARTK, ber: BEREICHE.map((k) => [k, BEREICH_NAME[k]]), doml: P.domaenen.map((g) => [g.id, g.name]), laeuft: LAEUFT.l, grund: GRUND.l.map(klar), grundFam: jeFam,
+      kat, prof: PROFN.l, ausl: AUSL.l.map(klar), kart: ARTK, ber: BEREICHE.map((k) => [k, BEREICH_NAME[k]]), doml: domaenen.map((g) => [g.id, g.name]), laeuft: LAEUFT.l, grund: GRUND.l.map(klar), grundFam: jeFam,
       pult, netz: netzBauen(P.netz), selbst: P.selbst && P.selbst.map((x) => [x.bereich, x.stufe, x.grund, zeit(x.am)]), uhr: P.uhr && { anSeit: zeit(P.uhr.an_seit), letzterLauf: zeit(P.uhr.letzter_lauf), zaehler: P.uhr.letzte_zaehler ?? null },
       auf: auftraegeBauen(P.auftraege, ablaeufe), key: schluesselBauen(rf), stell: STELL_ZAHLEN, nichtGelesen,
     } }

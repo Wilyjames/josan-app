@@ -2797,7 +2797,7 @@
    "raison": "adresse URL du Kasten ouvert (navigation)"
   }
  ],
- "nonEcritures": [
+ "nonEcritures": [{"appels": ["src/legacy/App.jsx:8215"], "raison": "Map.delete sur les marques « geändert » en mémoire de l'écran"},
   {
    "appels": [
     "src/legacy/App.jsx:8725",

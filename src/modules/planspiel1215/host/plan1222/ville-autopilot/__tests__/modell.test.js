@@ -3,7 +3,7 @@ import { probe, JETZT, vor } from "./_probe.js";
 import { autopilotModell, RAEUME } from "../modell.js";
 import { spurenVon, jeTag, signalName, TAGE } from "../spuren.js";
 import { aufstiegModell, aufstiegVon } from "../aufstieg.js";
-import { autopilotOrt, villeAutopilotAn } from "../schalter.js";
+import { autopilotOrt, villeAutopilotAn, villeAutopilotBildAn } from "../schalter.js";
 import { vertragFehler } from "../../../../lesen/innen/modell1222/_vertrag.js";
 
 const NETZ = autopilotOrt("ap.netz"), ALLE = autopilotOrt("org.haende"), PLAN = autopilotOrt("ap.plan");
@@ -11,6 +11,7 @@ const bau = (ort, q = probe(), o = {}) => autopilotModell(q, { jetzt: JETZT, ort
 const raum = (m, r) => m.haus.objekte.filter((o) => o.stufe === r);
 
 describe("K7 · clé et lieux", () => {
+  it("les dessins : clé à part, exactement « an »", () => { expect(villeAutopilotBildAn((k) => k === "planspiel:ville_autopilot_bild_1222")).toBe(true); expect(villeAutopilotBildAn(() => "an")).toBe(false); expect(villeAutopilotBildAn((k) => k === "planspiel:ville_autopilot_1222")).toBe(false); });
   it("exactement « an » ; les huit bâtiments ap.* et les lieux communs, rien d'autre", () => {
     expect(villeAutopilotAn(() => false)).toBe(false); expect(villeAutopilotAn(() => { throw new Error("x"); })).toBe(false);
     expect(["netz", "plan", "terrain", "ln", "geld", "res", "verw", "komm"].map((d) => autopilotOrt(`ap.${d}`).bereich)).toEqual(["ablaeufe", "planung", "terrain", "leistung", "geld", "ressourcen", "konformitaet", "kommunikation"]);

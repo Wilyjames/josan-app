@@ -122,8 +122,8 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
       if (url.startsWith(APP) || url.startsWith("data:") || url.startsWith("blob:")) return route.continue();
       if (!url.startsWith(FAKE)) { s.fremd.push(new URL(url).host); return route.abort(); }
       const pfad = new URL(url).pathname; offen++; letzte = performance.now(); const t = performance.now(); let a;
-      // stoerung(chemin, méthode) → vrai : cette requête tombe en 503 (panne inventée ; s.stoerung se change en route)
-      if (s.stoerung && s.stoerung(pfad, r.method())) a = { status: 503, body: '{"message":"Störung (Bank)"}' }; else try { a = (fremdRest && await fremdRest({ method: r.method(), url, pfad, headers: r.headers(), body: r.postData() }, rest)) || await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
+      // stoerung(chemin, méthode, adresse entière et corps) → vrai : cette requête tombe en 503 (panne inventée ; s.stoerung se change en route)
+      if (s.stoerung && s.stoerung(pfad, r.method(), decodeURIComponent(url) + (r.postData() || ""))) a = { status: 503, body: '{"message":"Störung (Bank)"}' }; else try { a = (fremdRest && await fremdRest({ method: r.method(), url, pfad, headers: r.headers(), body: r.postData() }, rest)) || await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
       if (nachSchreiben && a.status < 400 && !["GET", "HEAD"].includes(r.method()) && !/\/auth\//.test(pfad)) await nachSchreiben(s, pfad).catch((e) => log("nachSchreiben " + e.message));
       s.rufe.push([r.method(), pfad, Math.round(performance.now() - t)]);
       if (!["GET", "HEAD"].includes(r.method()) && !/\/rpc\/([a-z0-9_]*_lesen|zwilling_verteilung_stempel)$|\/auth\//.test(pfad)) s.schreiben.push({ wann: Date.now(), methode: r.method(), pfad, body: String(r.postData() || "").slice(0, 400) });

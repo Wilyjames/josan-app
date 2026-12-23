@@ -14,7 +14,7 @@ import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de l
 import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { rechteSetzen, rollenMitRecht, katalogZusammen } from "../../lib/rechte.js";
 import { FESTE_ANSICHTEN } from "../../lib/rechteModule.js";
-import { ohneServerpruefung, c15ScharfeTuerenLesen, rechtImSchirm } from "../../lib/rechteKatalog.js"; import { matrixSicherAn } from "./matrixSicher1122.js";   // matrixSicherAn : M8 E2 22.11, rechte:matrix_sicher_1122 (AUS) ; rechtImSchirm : HOTFIX 19.11 (Planung nach Vertrag), un droit derrière un interrupteur AUS ne se montre pas
+import { ohneServerpruefung, c15ScharfeTuerenLesen, rechtImSchirm, nurAdministrator } from "../../lib/rechteKatalog.js"; import { matrixSicherAn } from "./matrixSicher1122.js";   // matrixSicherAn : M8 E2 22.11, rechte:matrix_sicher_1122 (AUS) ; rechtImSchirm : HOTFIX 19.11 (Planung nach Vertrag), un droit derrière un interrupteur AUS ne se montre pas
 
 // Les 16 rôles du serveur (enum `rolle`) : master = administrator, + mitarbeiter.
 // eslint-disable-next-line react-refresh/only-export-components -- la liste des 16 rôles, lue par le banc w4-rechte-matrix-16-rollen
@@ -114,7 +114,7 @@ export function RechteMatrixRollen({ supabase, toast = () => {}, tt = (s) => s, 
               return (
                 <li key={e.recht} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
                   <input type="checkbox" data-anker={"recht." + e.recht + "." + rolle} checked={an} aria-label={sicher ? tt(e.label) : undefined}
-                    disabled={!darf || (sicher ? laeuftAlle.includes(e.recht) : laeuft === e.recht) || (an && gesperrt(e)) || e.recht === "rechte.write" || (!an && maSpalteGesperrt(rolle, e.recht, e))}
+                    disabled={!darf || (sicher ? laeuftAlle.includes(e.recht) : laeuft === e.recht) || (an && gesperrt(e)) || nurAdministrator(e.recht) || (!an && rolle === "mitarbeiter" && e.recht.startsWith("planspiel.")) || (!an && maSpalteGesperrt(rolle, e.recht, e))}
                     onChange={(ev) => umschalten(e, ev.target.checked)} style={{ marginTop: 3 }} />
                   <div style={{ minWidth: 0 }}>
                     <div><b>{tt(e.label)}</b> <code className="muted" style={{ fontSize: "0.8em" }}>{e.recht}</code></div>

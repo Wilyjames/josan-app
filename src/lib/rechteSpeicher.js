@@ -95,6 +95,17 @@ export function rechtOderStandard(recht, drole, standardListe) {
   return live ? live.includes(d) : (standardListe || []).includes(d);
 }
 
+/** C2-ROLLEN16 · 23.12.2026 — le serveur dira-t-il non ? Vrai seulement si la table est lue et qu'AUCUN des `profile` ne porte
+ *  un des `rechte` (ceux que la porte du serveur juge). Table pas lue ou droit inconnu : faux — on ne devine pas, le serveur juge. */
+export function serverSagtNein(rechte, profile) {
+  if (!TABELLE) return false;
+  return rechte.every((r) => { const l = liveRollen(r); return !!l && !profile.some((p) => l.includes(String(p))); });
+}
+/** Les domaines de paie dont CHAQUE clé est écrite au serveur sous `lohn.write` (app_state_ist_lohn) : `schreiben.<bereich>` seul n'y
+ *  suffit pas. Un profil qui n'a que lui (Teamleiter en production) voyait des boutons que le serveur refuse tous. */
+export const PAIE_BEREICHE = Object.freeze(["lohn", "buero", "lohn_export"]);
+export const paieGesperrt = (bereich, profile) => PAIE_BEREICHE.includes(bereich) && serverSagtNein(["lohn.write"], profile);
+
 export function rechteAbonnieren(fn) { HOERER.add(fn); return () => HOERER.delete(fn); }
 /** K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-H1) : un numéro qui change à
  *  chaque pose de la table ou du catalogue — l'instantané de

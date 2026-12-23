@@ -522,7 +522,7 @@
    ]
   },
   "src/modules/stammdaten/BaustellenAdressenPanel.jsx": {
-   "lignes": 122,
+   "lignes": 123,
    "tranches": [
     [
      1,
@@ -532,12 +532,12 @@
     [
      63,
      92,
-     "Droits : darfBaustellenAdresseBearbeiten (baustellen.adresse_bearbeiten OU Bereich de stamm), darfArchiv = darfSchreiben plan|verwaltung ; archivUmschalten l.72 : frage → mutiereStammdaten(mit/ohneBaustelleArchiviert) + n3Emittieren(baustelleEreignis) à l'archivage + offre Rückgängig ; schreiben l.74-81 : mutiereStammdaten(mitBaustellenAdresse) avec brouillon gardé si refus ; beimVerlassen l.84-91 écrit une fois par ligne si le texte change (l.90)."
+     "Droits : darfBaustellenAdresseBearbeiten (baustellen.adresse_bearbeiten OU Bereich de stamm), darfArchiv = darfSchreiben plan|verwaltung ; archivUmschalten l.72 : frage → mutiereStammdaten(mit/ohneBaustelleArchiviert) + n3Emittieren(baustelleEreignis) à l'archivage + offre Rückgängig ; schreiben l.74-81 : mutiereStammdaten(mitBaustellenAdresse) avec brouillon gardé si refus ; beimVerlassen l.84-91 écrit une fois par ligne si le texte change (l.90). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      93,
-     122,
-     "Rendu : compte des adresses, Rückgängig, mention nur-lesen / Freigabe je Konto, bouton archives ; tableau avec champs (onBlur), colonne Bundesland sous lohn:feiertag_arbeitsort (l.112 mutiereStammdaten(mitBaustellenBundesland)), prüfen, Einsätze, Archivieren. Imports en bas (jeKontoFreigabe, feiertageLand, n3Emittenten1213)."
+     123,
+     "Rendu : compte des adresses, Rückgängig, mention nur-lesen / Freigabe je Konto, bouton archives ; tableau avec champs (onBlur), colonne Bundesland sous lohn:feiertag_arbeitsort (l.112 mutiereStammdaten(mitBaustellenBundesland)), prüfen, Einsätze, Archivieren. Imports en bas (jeKontoFreigabe, feiertageLand, n3Emittenten1213). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -877,7 +877,7 @@
     [
      1,
      72,
-     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      73,
@@ -927,7 +927,7 @@
     [
      754,
      821,
-     "Rendu : StammKopf, StammZwilling ; DEMO-MODUS (setDemoMode, isAdmin) ; Excel Export/Import (props onExport/onImport, garde importDarf) et « Einsatzplanung entfernen » (clearWeeks d'App, garde darfSchreiben plan) ; PARAMETER : Kraftstoff en lecture, chefTel l.796, zielStunden l.798 ; Soziale Medien l.802-806 ; PAUSENREGEL l.807-821 dans un fieldset TOUJOURS disabled : ses setStammdaten/setPausenregel ne partent jamais (code mort). · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Rendu : StammKopf, StammZwilling ; DEMO-MODUS (setDemoMode, isAdmin) ; Excel Export/Import (props onExport/onImport, garde importDarf) et « Einsatzplanung entfernen » (clearWeeks d'App, garde darfSchreiben plan) ; PARAMETER : Kraftstoff en lecture, chefTel l.796, zielStunden l.798 ; Soziale Medien l.802-806 ; PAUSENREGEL l.807-821 dans un fieldset TOUJOURS disabled : ses setStammdaten/setPausenregel ne partent jamais (code mort). · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      822,
@@ -962,7 +962,7 @@
     [
      1234,
      1341,
-     "Mitarbeiter nach Funktion einordnen : FunktionsListe, onUebernehmen l.1273 (funktionenBestaetigen) / onZuruecknehmen l.1275 puis nachKlassierung ; Dispositions-Zugänge (renvoi Mein Konto) ; ZertPflege (App) ; Stundenlöhne en lecture (fieldset disabled, LohnSaetze d'App, non lu) ; PSA & Sicherheit l.1320-1339 : set l.1323 au blur des textarea l.1335/1337 (setStammdaten.psa)."
+     "Mitarbeiter nach Funktion einordnen : FunktionsListe, onUebernehmen l.1273 (funktionenBestaetigen) / onZuruecknehmen l.1275 puis nachKlassierung ; Dispositions-Zugänge (renvoi Mein Konto) ; ZertPflege (App) ; Stundenlöhne en lecture (fieldset disabled, LohnSaetze d'App, non lu) ; PSA & Sicherheit l.1320-1339 : set l.1323 au blur des textarea l.1335/1337 (setStammdaten.psa). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }

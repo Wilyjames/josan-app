@@ -16,7 +16,7 @@ export function antwort({ status = 200, typ = "text/html", koerper = "" } = {}) 
   return r;
 }
 
-export function coquille(netz) {
+export function coquille(netz, quelle = SW) {
   const lager = new Map();
   const aufrufe = [];
   const oeffne = (n) => {
@@ -43,7 +43,7 @@ export function coquille(netz) {
   const hoerer = new Map();
   const selbst = { location: { origin: HERKUNFT }, addEventListener: (n, f) => { hoerer.set(n, f); },
     registration: { active: null }, skipWaiting: async () => {}, clients: { claim: async () => {}, matchAll: async () => [] } };
-  new Function("self", "caches", "fetch", SW)(selbst, cachesFeint, fetchFeint);
+  new Function("self", "caches", "fetch", quelle)(selbst, cachesFeint, fetchFeint);
   const warte = [];
   const holen = (anfrage) => {
     let p;

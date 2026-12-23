@@ -182,7 +182,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/planspiel1215/gesten/soll.js:162",
-    "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:99",
+    "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:102",
     "src/modules/zwillingRegler/eineSeite/sollZiele.js:28",
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx:171",
     "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:124",
@@ -237,7 +237,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:93",
+    "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:96",
     "src/modules/zwillingRegler/eineSeite/sollZiele.js:26"
    ]
   },
@@ -751,7 +751,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx:178",
-    "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:100",
+    "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:101",
     "src/modules/zwillingRegler/leitstand/laden.js:57",
     "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:119",
     "src/modules/zwillingRegler/premium/LeitstandPremium.jsx:62"
@@ -1824,7 +1824,7 @@
    "folge": [],
    "signale": [],
    "fuer": null,
-   "notiz": "src/modules/autopilotPlanung/tauschAuto.js:21 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
+   "notiz": "src/modules/autopilotPlanung/tauschAuto.js:23 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
    "aktiv": false,
    "wo": [
     "src/modules/autopilotPlanung/tauschAuto.js:44",
@@ -3062,7 +3062,7 @@
    "ecran": "projekte/lnVersand/lnVersandDaten.js + cron ln-mail",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "lnb",
-   "recht": "supabase/functions/ln-mail/index.ts:134",
+   "recht": "supabase/functions/ln-mail/index.ts:159",
    "peutAussi": [
     "master",
     "chefin"
@@ -3160,7 +3160,7 @@
    "ecran": "Planspiel › Einstellen",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:130",
+   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:142",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3168,10 +3168,10 @@
    "notiz": "Der Server urteilt ; die Seite liest den Wert vorher neu.",
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:66",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:73",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:76",
-    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:77"
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:78",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:85",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:88",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:89"
    ]
   },
   {
@@ -3237,11 +3237,11 @@
   {
    "id": "plan1222.autopilot_stufe",
    "titel": "Autopilot-Stufe in der Stadt setzen",
-   "schreibt": "RPC zwilling_autonomie_setzen über reglerPorten().autonomieSetzen",
+   "schreibt": "RPC zwilling_autonomie_setzen über reglerPorten().autonomieSetzen ; Verlauf de l'app (logEreignis)",
    "ecran": "Planspiel › Stadt › Autopilot",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:37",
+   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3249,8 +3249,9 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:57",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:37"
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:58",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:42",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52"
    ]
   }
  ],
@@ -4544,7 +4545,7 @@
    "titel": "localStorage planspiel:ville_modi_besuch_1222 (ville-modi/stadt.jsx)",
    "grund": "Abdruck « seit deinem letzten Besuch » dieses Geräts, ohne fachliche Wirkung",
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx:28"
+    "src/modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx:31"
    ]
   },
   {

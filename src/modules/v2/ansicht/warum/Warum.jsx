@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { warumAn } from "./schalter.js";
 import { warumBaum, fallLink, fallOeffnen, ZUSTAND_TEXT } from "./modell.js";
+import { stadtFallAn, inDieStadt } from "../../../planspiel1215/host/plan1222/ville-modi/fallZiel.js";   // planspiel:ville_modi_netz_1223 : ce cas dans la ville (AUS : rien)
 import { fallAusAdresse, fallUrl, fallAdresseVergessen } from "./adresse.js";
 import { kennungText, kennungTitel } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l'octet) */ import { merken, zurueckholen, anwenden, offenVerlassen, wiederOffen, stelleHier, verlassenVergessen } from "./ruecksprung.js";
 
@@ -102,6 +103,7 @@ export function Warum({ v }) {
           <p className="v2w-link" data-fall-link={link}>{tt("Link zu diesem Fall")}: {tt("Baustelle")} {baum.kopf.baustelle}{baum.kopf.schicht ? ` · ${baum.kopf.schicht}` : ""}</p>
           <div className="v2e-reihe">
             <button type="button" className="v2w-knopf" data-geste="v2-warum-link" onClick={kopieren}>{tt(kopiert ? "Link kopiert" : "Link kopieren")}</button>
+            {link && stadtFallAn() ? <button type="button" className="v2w-knopf" data-geste="v2-warum-stadt" onClick={() => inDieStadt(link)}>{tt("In der Stadt zeigen")}</button> : null}
             <button type="button" className="v2w-knopf" data-haupt="" data-geste="v2-warum-zurueck" onClick={zu}>{tt("Zurück zum Verdikt")}</button>
           </div>
         </section>

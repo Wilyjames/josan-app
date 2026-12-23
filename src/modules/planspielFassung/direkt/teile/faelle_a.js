@@ -5,6 +5,7 @@
 // `rechnung` = ce que le Bauer du Rechenkern doit rejouer : ids (Schichten), ev (événements), kand (Schicht des candidats), wenn (supposition).
 import { kernMerk } from '../kern/merk.js'
 import { atem } from '../kern/atem.js'
+import { gehtUm } from '../klareSaetze.js'
 import { offeneSchichten, abwesendeSchichten, gemeldeteAbsagen, eiligZuerst, jeBaustelle, kennung, tageText, zahlwort, gross, zahl, de, plusTage, wochentag, zusagenOffen, absagen, tuevAbgelaufen, sonntagVon } from '../faelle/regeln.js'
 import { berlin, kwVon } from '../kontext.js'
 import { arbzgArbeitsMinuten } from '../../../../lib/pauseRegel.js'
@@ -26,10 +27,12 @@ export function faelleSchritte({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT,
   const naechste = (g) => g.find((x) => x.von > min) || g[0], weitere = (alle, i) => (i === 0 && alle.length > 1 ? `${alle.length - 1} weitere ${alle.length === 2 ? 'Baustelle' : 'Baustellen'} dieser Art` : null)
   const nichtGelesen = [], schritte = [], fall = (sorte, fn) => schritte.push(function* () { try { const g = fn(); if (g && g.next) yield* g } catch (x) { nichtGelesen.push({ sorte, grund: String((x && x.message) || x) }) } })   // une sorte illisible se dit, elle n'emporte pas les autres
   // 1 · niemand eingeteilt
+  // une personne retirée un jour, puis « Änderung übertragen » sur les autres jours du même bloc : la cause vaut pour ces jours aussi, l'historique ne la note qu'au premier
+  const uebertragen = (x, name, objekte) => /schicht_entfernt/.test(x.art || '') && x.baustelle === name && objekte.some((o) => String(o).split('-')[0] === String(x.objekt || '').split('-')[0]) && VERLAUF.ereignisse.some((y) => /aenderung_uebertragen/.test(y.art || '') && y.baustelle === name && y.kw === x.kw && y.t >= x.t)
   const gn = jeBaustelle(offen.niemand)
   fall('Niemand eingeteilt', () => gn.slice(0, JE_SORTE).forEach((g, i) => {
     const ids = g.map((x) => x.id), objekte = ids.map(bauId), o = elObj(objekte[0]), p = punkt(o, 'luecke'), je = ids.map((id) => ganz(id)), st = summe(je, (x) => x)
-    const k = kombi(ids), set = new Set(objekte), e = vl((x) => set.has(x.objekt)), b = beginn(g[0]), name = g[0].baustelle, tage = tageText(g.map((x) => x.tag)), gleich = je.every((x) => x === je[0])
+    const k = kombi(ids), name = g[0].baustelle, e = vl((x) => objekte.some((o) => gehtUm(x, o)) || uebertragen(x, name, objekte)), b = beginn(g[0]), tage = tageText(g.map((x) => x.tag)), gleich = je.every((x) => x === je[0])
     aus.push({ id: 'niemand-' + kennung(name), sorteId: 'niemand', sorte: 'Niemand eingeteilt', titel: `${name}: niemand eingeteilt`, was: g.length === 1 ? `Die Schicht am ${tage} hat keine Person.` : `${gross(zahlwort(g.length))} Schichten ${/ bis /.test(tage) ? 'von' : 'am'} ${tage} haben keine Person.`,
       ursache: p ? p.ursache : 'Im Wochenplan steht für diesen Tag keine Person.', ort: 'einsatzleitung', objekt: objekte[0], objekte, baustelle: name, person: null, stunden: st, stundenText: g.length === 1 ? null : gleich ? `${g.length} Schichten zu ${zahl(je[0])} Std.` : `${g.length} Schichten, zusammen ${zahl(st)} Std.`,
       frist: b.text, fristIso: b.iso, zustaendig: 'einsatzleiter', seit: e.length ? e[e.length - 1].t : null, zustand: 'blockiert', signal: sig, weitere: weitere(gn, i),
@@ -42,7 +45,7 @@ export function faelleSchritte({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT,
     const nein = new Set(); try { const h = absagen(BAU.mitarbeiter.m.objekte, WK, eng, ZT.tagVon, min).find((x) => FW.maMap.has(String(x.o.id).replace(/^mitarbeiter:/, ''))); if (h) h.ids.forEach((i) => nein.add(i)) } catch { /* la maison Mitarbeiter n'est pas lue : le cas 3 le dit */ }
     const ga = jeBaustelle(abwesendeSchichten(WO.welt, WK, min, ZT.tagVon).filter((x) => !nein.has(x.id))).sort(eiligZuerst(min, (g) => g.map((x) => x.von)))
     ga.slice(0, JE_SORTE).forEach((g, i) => {
-      const x = naechste(g), id = x.id, oid = bauId(id), o = elObj(oid), n = x.fehlt.reduce((s, f) => s + f.soll - f.ist, 0), je = o && o.stunden != null ? Math.round((o.stunden / x.da) * 10) / 10 : dauer(id), st = Math.round(je * n * 10) / 10, voll = Math.max(ganz(id, n), st), k = kombi([id]), e = vl((q) => q.objekt === oid), b = beginn(x), name = x.baustelle, f1 = x.fehlt[0], fn = FUNKNAME(f1.funktion), wo = x.tag === heute ? 'heute' : 'am ' + de(x.tag), eine = n === 1
+      const x = naechste(g), id = x.id, oid = bauId(id), o = elObj(oid), n = x.fehlt.reduce((s, f) => s + f.soll - f.ist, 0), je = o && o.stunden != null ? Math.round((o.stunden / x.da) * 10) / 10 : dauer(id), st = Math.round(je * n * 10) / 10, voll = Math.max(ganz(id, n), st), k = kombi([id]), e = vl((q) => gehtUm(q, oid)), b = beginn(x), name = x.baustelle, f1 = x.fehlt[0], fn = FUNKNAME(f1.funktion), wo = x.tag === heute ? 'heute' : 'am ' + de(x.tag), eine = n === 1
       aus.push({ id: 'abwesend-' + kennung(name), sorteId: 'abwesend', sorte: 'Stelle unbesetzt', titel: x.fehlt.length === 1 ? `${name}: ${eine ? 'eine' : zahlwort(n)} ${fn} ${eine ? 'fällt' : 'fallen'} ${wo} aus` : `${name}: ${zahlwort(n)} Stellen fallen ${wo} aus`,
         was: x.fehlt.length === 1 ? `Verlangt ${f1.soll === 1 ? 'ist eine' : 'sind ' + zahlwort(f1.soll)} ${fn}, ${eine ? (f1.soll === 1 ? 'die eingeteilte Person ist' : 'eine eingeteilte Person ist') : zahlwort(n) + ' eingeteilte Personen sind'} abwesend.` : `Abwesend: ${x.fehlt.map((f) => `${f.soll - f.ist} × ${FUNKNAME(f.funktion)}`).join(', ')}.`,
         ursache: eine ? 'Die eingeteilte Person ist an diesem Tag als abwesend eingetragen.' : 'Die eingeteilten Personen sind an diesem Tag als abwesend eingetragen.', ort: 'einsatzleitung', objekt: oid, objekte: [oid], baustelle: name, person: null,
@@ -65,14 +68,14 @@ export function faelleSchritte({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT,
       ursache: 'Die Meldung kam als Nachricht an die Einsatzleitung. Der Plan ändert sich erst, wenn die Einsatzleitung handelt.', ort: 'einsatzleitung', objekt: oid, objekte: [oid], personObjekt: 'mitarbeiter:' + x.p, baustelle: name, person: FW.maName(x.p) || null, personId: x.p, stunden: voll, stundenText: davon(voll, st, 'dieser Person'),
       frist: b.text, fristIso: b.iso, zustaendig: 'einsatzleiter', seit: x.ts, zustand: 'offen', signal: 'Absage gemeldet, noch nicht im Plan', weitere: l.length > 1 ? `${l.length - 1} weitere ${l.length === 2 ? 'Absage ist' : 'Absagen sind'} gemeldet` : null,
       ablauf: abl && { ...abl, name: 'Absage: Ersatz und Folgen' }, bedingungen: bed(o), folgen: FW.folgenVon(r, FW.startF('wochenplan', 'Der Plan ist noch der alte. Die Einsatzleitung entscheidet.', null, 'wartet')), wennKeineAntwort: wenn, ersatz: kandidaten(id), optionen: FW.optVon(r), ohneOption: FW.ohneO(r),
-      gesten: [{ name: 'Schicht öffnen', ziel: '/?ort=' + encodeURIComponent(kastenPfad(x.tag, id)) }], ereignisse: [...vl((q) => q.objekt === oid).slice(-8), ...(am ? [{ t: x.ts, text: 'Absage gemeldet, als Nachricht', wer: null }] : [])].sort((p, q) => String(p.t).localeCompare(String(q.t))), rechnung: { ev, kand: id, wenn } })
+      gesten: [{ name: 'Schicht öffnen', ziel: '/?ort=' + encodeURIComponent(kastenPfad(x.tag, id)) }], ereignisse: [...vl((q) => gehtUm(q, oid)).slice(-8), ...(am ? [{ t: x.ts, text: 'Absage gemeldet, als Nachricht', wer: null }] : [])].sort((p, q) => String(p.t).localeCompare(String(q.t))), rechnung: { ev, kand: id, wenn } })
   })
   // 2 · une place n'est pas occupée (une Schicht par chantier : la plus proche)
   const gp = jeBaustelle(offen.posten)
   fall('Stelle unbesetzt', () => gp.slice(0, JE_SORTE).forEach((g, i) => {
     const x = naechste(g), id = x.id, oid = bauId(id), o = elObj(oid), p = punkt(o, 'unterbesetzt'), n = x.fehlt.reduce((s, f) => s + f.soll - f.ist, 0), je = p && p.stunden != null ? p.stunden / n : o && o.stunden != null && x.da ? Math.round((o.stunden / x.da) * 10) / 10 : dauer(id), st = Math.round(je * n * 10) / 10, voll = Math.max(ganz(id, n), st)
-    const k = kombi([id]), e = vl((q) => q.objekt === oid), b = beginn(x), name = x.baustelle, f1 = x.fehlt[0], fn = FUNKNAME(f1.funktion), wo = x.tag === heute ? 'heute' : 'am ' + de(x.tag)
-    const weg = VERLAUF.ereignisse.filter((q) => q.objekt === oid && /schicht_entfernt/.test(q.art || '')).slice(-1)[0] || null, wb = weg && berlin(Date.parse(weg.t))
+    const k = kombi([id]), e = vl((q) => gehtUm(q, oid)), b = beginn(x), name = x.baustelle, f1 = x.fehlt[0], fn = FUNKNAME(f1.funktion), wo = x.tag === heute ? 'heute' : 'am ' + de(x.tag)
+    const weg = VERLAUF.ereignisse.filter((q) => gehtUm(q, oid) && /schicht_entfernt/.test(q.art || '') && !/ neu besetzt mit /.test(q.platz || '')).slice(-1)[0] || null, wb = weg && berlin(Date.parse(weg.t))
     aus.push({ id: 'posten-' + kennung(name), sorteId: 'posten', sorte: 'Stelle unbesetzt', titel: x.fehlt.length === 1 ? `${name}: ${n === 1 ? 'eine' : zahlwort(n)} ${fn} ${n === 1 ? 'fehlt' : 'fehlen'} ${wo}` : `${name}: ${zahlwort(n)} Stellen fehlen ${wo}`,
       was: x.fehlt.length === 1 ? `Verlangt ${f1.soll === 1 ? 'ist' : 'sind'} ${zahlwort(f1.soll)} ${fn}, eingeteilt ${f1.ist === 0 ? 'ist niemand' : f1.ist === 1 ? 'ist eine Person' : `sind ${zahlwort(f1.ist)} Personen`}.` : `Es fehlen: ${x.fehlt.map((f) => `${f.soll - f.ist} × ${FUNKNAME(f.funktion)}`).join(', ')}.`,
       ursache: weg ? `Eine Person wurde ${wb.tag === heute ? 'heute' : 'am ' + de(wb.tag)} um ${wb.uhr} Uhr aus der Schicht entfernt.` : p ? p.ursache : 'Im Wochenplan steht für diese Stelle keine Person.', ort: 'einsatzleitung', objekt: oid, objekte: [oid], baustelle: name, person: null,
@@ -86,6 +89,27 @@ export function faelleSchritte({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT,
 }
 /** Tout d'un trait. */
 export function faelleA(o) { const s = faelleSchritte(o); for (const f of s.schritte) { const g = f(); while (!g.next().done); } return s.ergebnis }
+
+/** Pourquoi CE véhicule ne roule pas, avec les mêmes faits que simkern/lage.js#fahrzeugAus. */
+function wagenAus(F, id, sg) {
+  const f = F.fahrzeuge.find((x) => x.id === id), g = (f && f.eigenschaften) || {}
+  if (!f) return 'steht nicht mehr im Fuhrpark'
+  if (g.status === 'werkstatt') return 'steht in der Werkstatt'
+  if (g.status === 'stillgelegt') return 'ist stillgelegt'
+  if (g.sperre) return /TÜV/.test(String(g.sperre)) ? 'hat keinen gültigen TÜV' : 'ist für Fahrten gesperrt'
+  return F.belegt.some((b) => b.rolle === 'ausfall' && b.ressourceId === id && b.segment.von < sg.bis && sg.von < b.segment.bis) ? 'fällt in dieser Zeit aus' : 'ist nicht nutzbar'
+}
+
+/** Le véhicule ou le conducteur ? Dit seulement quand le monde du calcul le montre ; sinon null, et la phrase du calcul reste. */
+export function fahrzeugGrund({ welt, e, team, LAGE }) {
+  const F = welt && welt.fahrzeug; if (!F || !Array.isArray(F.belegt) || !Array.isArray(F.fahrzeuge) || !team.size) return null
+  const w = LAGE.wagenVon(welt, e, team); if (!w.length) return 'Dem Team ist für diese Zeit kein Fahrzeug zugeordnet.'
+  if (LAGE.fahrzeugAus && w.every((id) => LAGE.fahrzeugAus(F, id, e.segment))) {
+    const g = [...new Set(w.map((id) => wagenAus(F, id, e.segment)))], eins = w.length === 1
+    return eins ? `Das Fahrzeug des Teams ${g[0]}.` : g.length === 1 ? `Kein Fahrzeug des Teams kann fahren. Jedes davon ${g[0]}.` : `Kein Fahrzeug des Teams kann fahren: Eines ${g.join(', eines ')}.`
+  }
+  const f = (e.fahrzeug && e.fahrzeug.fahrer) || []; return f.length && f.every((x) => x.fuehrerschein === 'ungueltig') ? 'Ein Fahrzeug ist da. Im Team hat niemand einen gültigen Führerschein.' : null
+}
 
 const zustandTuev = (o) => (o.bedingungen || []).map((b) => ({ titel: b.name, zustand: b.zustand })), nurWort = (n, e, m) => (n === 1 ? e : `${zahlwort(n)} ${m}`)
 /** Cas 3 à 6 (f3.js) : Zusage abgelehnt, Zusage fehlt, TÜV abgelaufen, kein passendes Fahrzeug. Un cas par sorte, le plus lourd ; sorte absente = aucun cas. */
@@ -136,10 +160,10 @@ function ausDrei({ aus, fall, FW, WO, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, heute,
   const schritte = (((VORSCHLAG || {}).optionen || [])[0] || { schritte: [] }).schritte.filter((s) => s.fahrzeugId), rot = ((HEUTEROT || {}).punkte || []).filter((x) => /^SCHICHT\|/.test(x.id) && (x.gruende || []).some((g) => /^FAHRZEUG/.test(g.code || '')) && eng.has(x.id.slice(8)))
   const h = rot.sort((a, b) => (b.minuten || 0) - (a.minuten || 0) || a.id.localeCompare(b.id))[0] || null, id6 = h ? h.id.slice(8) : schritte.map((s) => s.schichtId).filter((x) => eng.has(x)).sort((a, b) => eng.get(a).segment.von - eng.get(b).segment.von)[0]
   if (id6) {
-    const e = eng.get(id6), oid = bauId(id6), k = kombi([id6]), st = stundenDer(e).ganz, b = beginn(e.segment)
-    aus.push({ id: 'fahrzeug-' + kennung(e.baustelle), sorteId: 'fahrzeug', sorte: 'Kein passendes Fahrzeug', titel: `${e.baustelle}: kein nutzbares Fahrzeug im Team`, was: h ? h.text : 'Kein nutzbares Fahrzeug oder kein zulässiger Fahrer im Team.', ursache: h ? h.gruende.map((g) => g.text).join(', ') : 'Kein nutzbares Fahrzeug oder kein zulässiger Fahrer im Team', ort: 'fuhrpark', objekt: oid, objekte: [oid], baustelle: e.baustelle, person: null, stunden: st, frist: b.text, fristIso: b.iso, zustaendig: 'fuhrpark', seit: null, seitText: 'nicht gelesen (berechnet aus Plan und Fuhrpark)', zustand: 'blockiert', signal: 'Fahrzeug fehlt im Wochenplan',
+    const e = eng.get(id6), oid = bauId(id6), offenH = !h || (h.gruende || []).some((g) => g.code === 'FAHRZEUG_OFFEN'), welches = offenH && fahrzeugGrund({ welt: WO.welt, e, team: teamVon.get(id6) || new Set(), LAGE }), k = kombi([id6]), wagenOpt = k.optionen.filter((q) => q.schritte.some((y) => (y.fahrzeug && y.fahrzeug.neu !== false) || (y.personen || []).length)), st = stundenDer(e).ganz, b = beginn(e.segment)
+    aus.push({ id: 'fahrzeug-' + kennung(e.baustelle), sorteId: 'fahrzeug', sorte: 'Kein passendes Fahrzeug', titel: `${e.baustelle}: kein nutzbares Fahrzeug im Team`, was: h && !(welches && / oder /.test(h.text)) ? h.text : welches || ('Kein nutzbares Fahrzeug oder kein zulässiger Fahrer im Team.'), ursache: welches || (h ? h.gruende.map((g) => g.text).join(', ') : 'Kein nutzbares Fahrzeug oder kein zulässiger Fahrer im Team'), ort: 'fuhrpark', objekt: oid, objekte: [oid], baustelle: e.baustelle, person: null, stunden: st, frist: b.text, fristIso: b.iso, zustaendig: 'fuhrpark', seit: null, seitText: 'nicht gelesen (berechnet aus Plan und Fuhrpark)', zustand: 'blockiert', signal: 'Fahrzeug fehlt im Wochenplan',
       weitere: schritte.length ? `${schritte.length === 1 ? '1 Schicht' : schritte.length + ' Schichten'} der Woche ${schritte.length === 1 ? 'braucht' : 'brauchen'} dafür ein anderes Fahrzeug` : null, ablauf: ablaufMod('fahrzeug_nehmen', 1, 'sofort'), folgen: [start('fuhrpark', 'Kein Fahrzeug im Team ist nutzbar oder kein Fahrer darf es fahren.', null, 'blockiert'), { ort: 'einsatzleitung', was: `${e.baustelle}, ${wann(e.segment)}`, stunden: st, zustand: 'offen', objekt: oid }, { ort: 'fahrgemeinschaft', was: 'Prüft Fahrer und Mitfahrer.', stunden: null, zustand: 'betroffen' }, { ort: 'berichte', was: 'Ohne Schicht kein Leistungsnachweis.', stunden: st, zustand: 'betroffen' }],
-      optionen: k.optionen, ohneOption: k.kein, gesten: [{ name: 'Fahrzeug zuordnen', ziel: '/?ort=%2Ffzzuord' }], ereignisse: vl((x) => x.objekt === oid).slice(-6), rechnung: { ids: [id6] } })
+      optionen: wagenOpt, ohneOption: wagenOpt.length ? null : k.kein || ['Kein anderes Fahrzeug passt für diese Zeit.'], gesten: [{ name: 'Fahrzeug zuordnen', ziel: '/?ort=%2Ffzzuord' }], ereignisse: vl((x) => gehtUm(x, oid)).slice(-6), rechnung: { ids: [id6] } })
   }
   })
 }

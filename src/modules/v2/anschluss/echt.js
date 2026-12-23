@@ -63,7 +63,7 @@ export function echtLesen(stand, opt = {}) {
 // une nouvelle version = un nouvel objet) + le jour. Petit cache (4 entrées) : rien ne s'accumule.
 const CACHE = [];
 let zaehler = 0;
-const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen", "vertretungsplan", "fuehrerscheine"];   // + parts du relais (LOT 4b, 4c, 4f)
+const FELDER = ["weeks", "sd", "verf", "antraege", "qualis", "fuhrpark", "material", "unterkuenfte", "katalog", "schulungen", "maDokumente", "dokumentTypen", "vertretungsplan", "fuehrerscheine", "bestaetigungen"];   // + parts du relais (LOT 4b, 4c, 4f)
 /** La lecture ET le calcul de la semaine, mémorisés : → { a, von, bis, gelesen, r, g, pruef, woche, buero, v1, welt }.
  *  LOT 4f : lu et calculé sur J−1 … J+1 (les Schichten au bord de la semaine comptent pour le repos, les doublons, le stock) ;
  *  `woche` = les Schichten de la semaine montrée (les seules affichées). `g` = gesamtPruefen (tous domaines), `r` = g.personal. */
@@ -97,7 +97,7 @@ export function laufVorbereiten(stand, { heute = "", merken = false } = {}) {
   const W = v2Werkzeuge();
   const a = anschlussLesen({ weeks: s.weeks ?? null, sd: s.sd ?? null, verf: s.verf ?? null, antraege: s.antraege ?? null, qualis: s.qualis ?? null,
     fuhrpark: s.fuhrpark ?? null, material: s.material ?? null, unterkuenfte: s.unterkuenfte ?? null, katalog: s.katalog ?? null, schulungen: s.schulungen ?? null,
-    maDokumente: s.maDokumente ?? null, dokumentTypen: s.dokumentTypen ?? null, vertretungsplan: s.vertretungsplan ?? null, fuehrerscheine: fahrerEchtAn() ? s.fuehrerscheine ?? null : null },
+    maDokumente: s.maDokumente ?? null, dokumentTypen: s.dokumentTypen ?? null, vertretungsplan: s.vertretungsplan ?? null, fuehrerscheine: fahrerEchtAn() ? s.fuehrerscheine ?? null : null, bestaetigungen: s.bestaetigungen ?? null },
   { von: von ? plusTage(von, -1) : "", bis: bis ? plusTage(bis, 1) : "", richter: RICHTER_OHNE_LOHN, abdeckungAn, serverSperreAn: serverSperreAn(), werkzeuge: W });   // LOT 4b juges sans paie ; 4d couverture ; 4f J−1/J+1 + outils
   const { welt: w0, pruef } = weltAusLesung(a, s, { werkzeuge: W, fahrerEcht: fahrerEchtAn(), ...(rueckkehrEcranAn() ? { stichtag: String(heute || "") } : {}) });   // LOT 4f : tous les domaines sur le même calendrier (= gesamtRechnen)
   const welt = v2ModellAn() ? { ...w0, modell: modellLesung({ von, bis }) } : w0;   // F : clé concept:v2_modell_1218
@@ -188,6 +188,7 @@ export function anzeigeEcht(v, a, bedarf = null, l = null) {
     // « Quelle nicht gelesen: … » : les pastilles de sources le disent déjà, une fois
     gruende: m.gruende.filter((g) => g.code !== "QUELLE_NICHT_GELESEN").map((g) => grundOhneId(g, a.eingabe.bedarfe, segmentText)), fehlend: m.fehlend.map((f) => `${f.anzahl} × ${f.funktion}`), quellen: { ...m.quellen },
     tag: segmentText(v.segment), team: b ? `Team ${b.posten.map((p0) => funktionR2(p0.funktion)).join(" + ")}` : "",   /* R2 (COORD) : « Team 300 RV + 100 SI », l'écriture officielle */ zeile: zustandZeile(m),
+    ...(a.bestaetigt && a.bestaetigt[v.engagementId] ? { bestaetigt: { ...a.bestaetigt[v.engagementId] } } : {}),
     ...(p ? { domaenen: { ...vg.domaenen }, v1: v1Zeile(l.v1, v.engagementId) } : {}), ...(v.detail && Array.isArray(v.detail.teams) ? { planTeams: v.detail.teams.map((t) => ({ posten: (Array.isArray(t && t.posten) ? t.posten : []).map((x) => ({ fest: !!(x && x.fest === true) })) })) } : {}),   // R2 R-6 : le plan de la Schicht pour la Lage (drapeaux « tenu par le plan » seulement, aucun nom)
   };
 }

@@ -20,7 +20,7 @@ import { mq2StilEinsetzen } from "../stil.js";
 import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
 import { fmtH } from "../../../lib/format.js";   // n°38 : gleicherName passe par stundenNachFiche.js
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
-import { monatsBereich, wochenRaster, wocheFuer } from "./monate.js"; import { fehltTage, istFehltSatz, istPruefSatz } from "../../ma/infoSatz.js"; import { ablehnGrund, gemeldetSeit, gemeldeteZeit, hatBegonnen, istAbgelehnt, istStand, meldungNetto } from "./gemeldet.js";
+import { monatsBereich, wochenRaster, wocheFuer, wocheLaeuft } from "./monate.js"; import { fehltTage, istFehltSatz, istPruefSatz } from "../../ma/infoSatz.js"; import { ablehnGrund, gemeldetSeit, gemeldeteZeit, hatBegonnen, istAbgelehnt, istStand, meldungNetto } from "./gemeldet.js";
 import { sGet, sGetStand } from "../../../lib/storage.js";   // Z1 audit-fix 13.12 : sGetStand dit si la lecture est tombée (« Nicht gelesen » au lieu d'une fausse valeur)
 import { PAUSENREGEL, konstatOffen } from "../../../lib/lohn.js";   // n°38 : maByName passe par stundenFiche (aide locale du composant)
 import { funktionKurz } from "../../../lib/funktionen.js";
@@ -272,7 +272,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
     </>)
     : seg === "woche"
       ? (proWoche.length ? proWoche.slice().reverse().map((w) => (
-        <div key={w.key} className="mx-srow st"><span className="mx-tx"><b>KW {w.kw}{ws.some((x) => x.cur && x.kw === w.kw) ? " · " + tt("diese Woche") : ""}</b><small>{w.plan && !w.v ? tt("geplant") : `${tt("geleistet")} · ${w.n} ${tt("Einsätze")}${dazuBoden((r) => (data.weeks[r.e.wi] || {}).tag === w.key)}`}</small></span><b className="mx-hh">{fmtH(w.v || w.plan)}</b></div>
+        <div key={w.key} className="mx-srow st"><span className="mx-tx"><b>KW {w.kw}{wocheLaeuft(ws, w.monday) ? " · " + tt("diese Woche") : ""}</b><small>{w.plan && !w.v ? tt("geplant") : `${tt("geleistet")} · ${w.n} ${tt("Einsätze")}${dazuBoden((r) => (data.weeks[r.e.wi] || {}).tag === w.key)}`}</small></span><b className="mx-hh">{fmtH(w.v || w.plan)}</b></div>
       )) : leer("Noch keine Wochen geplant."))
       : (proMonat.length ? proMonat.map((r) => (
         <div key={r.mk} className="mx-srow st"><span className="mx-tx"><b>{monthLabel(r.mk)}</b><small>{r.n} {tt("Einsätze")}{dazuBoden((x) => monthKey(x.e.date) === r.mk)}{zu[r.mk] ? " · " + tt("abgeschlossen") : ""}</small></span><b className="mx-hh">{fmtH(r.net)}</b></div>

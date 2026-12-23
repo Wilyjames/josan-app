@@ -1,0 +1,19 @@
+{
+  "lies": "Welche Einstellung ist tief (nur der Administrator) und welche einfach (planspiel.einstellen) ? Es zählt der erste Teil der Kennung, zum Beispiel „frist“ in frist.objektiv.ln_3t. Gelesen von der App (tiefe.js) und von der Seite. Ein unbekannter Anfang gilt als tief. Dieselbe Teilung prüft der Server (20261223661000).",
+  "saetze": {
+    "tief": "Soll, Abläufe und Motoren stellt nur der Administrator ein.",
+    "einfach": "Nur ansehen. Freigeben kann der Administrator."
+  },
+  "arten": {
+    "soll": "tief",
+    "selbst": "tief",
+    "autonomie": "tief",
+    "ablauf": "tief",
+    "schwelle": "tief",
+    "netz": "tief",
+    "frist": "einfach",
+    "vertretung": "einfach",
+    "traeger": "einfach",
+    "verteilung": "einfach"
+  }
+}

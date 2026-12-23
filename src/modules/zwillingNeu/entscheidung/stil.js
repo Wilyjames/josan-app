@@ -6,13 +6,13 @@ export const ZNE_CSS = `
 .zne-teil{display:flex;flex-direction:column;gap:.625rem;min-width:0}
 .zne-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 .75rem;min-width:0}
 .zne-kopf h2{font-size:var(--fs-2xl);font-weight:750;line-height:1.2;letter-spacing:-.01em}
-.zne-kopf span{flex:none;font-size:var(--fs-sm);color:var(--tx-muted)}
+.zne-kopf span{flex:0 1 auto;min-width:0;font-size:var(--fs-sm);color:var(--tx-muted)}
 .zne-liste{display:flex;flex-direction:column;gap:.625rem;min-width:0}
 .zne-fall{min-width:0;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche);overflow-wrap:anywhere}
 .zne-fall[data-dringend]{border-color:color-mix(in srgb,var(--st-gefahr) 45%,var(--linie))}
 .zne-zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem .75rem;align-items:center;width:100%;min-height:2.75rem;padding:.75rem .875rem;border:0;border-radius:.875rem;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer}
 .zne-zeile>*{grid-column:1}
-.zne-zeile>.zne-pfeil{grid-column:2;grid-row:1/span 3;width:.625rem;height:.625rem;border:solid var(--tx-muted);border-width:0 .125rem .125rem 0;transform:rotate(45deg)}
+.zne-zeile>.zne-pfeil{grid-column:2;grid-row:1/span 4;width:.625rem;height:.625rem;border:solid var(--tx-muted);border-width:0 .125rem .125rem 0;transform:rotate(45deg)}
 .zne-zeile[aria-expanded=true]>.zne-pfeil{transform:rotate(225deg)}
 .zne-oben{display:flex;flex-wrap:wrap;gap:.125rem .75rem;font-size:var(--fs-sm);color:var(--tx-muted)}
 .zne-bis{display:inline-flex;align-items:center;gap:.375rem;font-weight:700;color:var(--tinte)}

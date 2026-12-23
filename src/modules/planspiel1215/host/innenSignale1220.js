@@ -20,7 +20,7 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { signalVon, neuVon } from "../../signale1216/signalPlan.js";
-import { istPaie } from "../lesen/innen/signale.js";
+import { istPaie, erledigt } from "../lesen/innen/signale.js";
 import { isoTag, baustellenIndex } from "../lesen/innen/_innen.js";
 
 export const INNEN_SIGNALE_1220_SCHALTER = "fix:planspiel_innen_signale_1220";
@@ -76,7 +76,7 @@ export function signaleAusMeldungen(meldungen, { baustellen = null } = {}) {
     if (!istObj(m) || !txt(m.id)) continue;
     const s = planTyp(m.typ);
     if (!s) continue;
-    if (m.bestaetigt_am) continue;
+    if (erledigt(m)) continue;   // comme la cloche de l'app (C2-BLOCKADEN 23.12)
     if (ABWESEND.test(s.typ) || ABWESEND.test(txt(m.typ))) continue;   // jamais reliée, jamais montrée hors de l'intérieur Signale
     // les codes sous lesquels un lecteur peut connaître ce message : le type V2, le typ de la Glocke, les sources d'avant du type
     //  (« glocke:<x> », « regel:<x> » → x) — un lecteur qui nomme l'ancien code (ex. unterkunft_fehlt) le retrouve

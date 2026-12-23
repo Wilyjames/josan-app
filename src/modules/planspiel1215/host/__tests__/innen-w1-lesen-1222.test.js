@@ -37,6 +37,8 @@ describe("aplatir, sans rien inventer", () => {
     expect(lnStaendeFlach(WEEKS, roh, o)).toEqual([{ montag: MO, bi: 0, d: 0, st: "abgelehnt", von: "2026-12-14", bis: "2026-12-15", am: "2026-12-15", motivZu: true }]);   // la raison existe peut-être, elle n'est pas pour ce profil
     expect(lnStaendeFlach(WEEKS, roh, { ...o, mitMotiv: true })[0].motiv).toBe("unleserlich"); expect(lnStaendeFlach(WEEKS, roh, { ...o, mitMotiv: true })[0].motivZu).toBeUndefined();
     expect(JSON.stringify(lnStaendeFlach(WEEKS, roh, { mitMotiv: true }))).not.toMatch(/Bert|geheim/);
+    const D = lnStaendeFlach(WEEKS, { "w51|0|0": { st: "akzeptiert", wer: "Bert Beispiel", fname: "nachweis.pdf", ts: "2026-12-15T10:00:00Z", pruefer: "Carla Probe", pruefTs: "2026-12-16T10:00:00Z" } }, { ...o, mitDatei: true })[0];
+    expect(D).toMatchObject({ datei: "nachweis.pdf", eingereichtAm: "2026-12-15", pruefer: "Carla Probe", prueftAm: "2026-12-16" }); expect(JSON.stringify(D)).not.toMatch(/Bert/);
   });
   it("lnDigital : signé ou à signer, par la Schicht que la pièce porte", () => {
     const dok = [{ id: "d1", vorlage: "LNW-1", zustand: "unterschrieben", sids: ["S0"], unterschriften: [{}] }, { id: "d2", vorlage: "LNW-1", zustand: "entwurf", sids: ["S1"] }];
@@ -47,7 +49,7 @@ describe("aplatir, sans rien inventer", () => {
 
 describe("innenW1Quellen", () => {
   const basis = { weeks: WEEKS, mitarbeiter: [{ id: "m1", name: "Anna Muster" }] };
-  const spione = () => Object.fromEntries(["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "nachweise", "kontoMa", "projektStunden", "fotos", "rechnungsdateien", "unterschriftsdokumente"].map((n) => [n, vi.fn(async () => [])]));
+  const spione = () => Object.fromEntries(["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "nachweise", "kontoMa", "projektStunden", "fotos", "rechnungsdateien", "unterschriftsdokumente", "personal", "rueckmeldungen", "lnAnfragen", "wege"].map((n) => [n, vi.fn(async () => [])]));
   const darf = async (p) => Object.fromEntries(BEREICHE.map((b) => [b, darfSchreiben(b, p, null)]));
   it("clé AUS, autre domaine ou aucun écran : le même objet, aucune lecture", async () => {
     for (const [d, o] of [["wochenplan", { an: () => false, rechte: ["plan"] }], ["finanzen", { an, rechte: ["plan"] }], ["wochenplan", { an, rechte: ["home"] }], ["wochenplan", { an: () => { throw new Error("x"); }, rechte: ["plan"] }]]) {

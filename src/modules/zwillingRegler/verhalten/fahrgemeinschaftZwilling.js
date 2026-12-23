@@ -22,6 +22,24 @@ const norm = (s) => String(s || "").trim().toLowerCase();
 const nameVon = (p) => (p && (p.name || p.maId)) || ""; const nameZeigen = (p) => (ohneIdAn() && p && !p.name && p.maId ? "eine Person" : nameVon(p));   // E2 : l'appariement garde nameVon, l'affichage jamais une maId (clé AN)
 const km = (n) => `${Math.round(+n || 0)} km`;
 
+const NIEMAND = /^(storniert|ausfallschicht)/i;
+/** Les Baustellen des prochains jours : 2 personnes ou plus, et aucune Fahrgemeinschaft confirmée ce jour-là. Une ligne par Baustelle. */
+export function baustellenOhneFahrt({ weeks = [], fahrgemeinschaften = [], planAm = null, heute = "", tage = HORIZONT } = {}) {
+  const plan = planAm || ((t) => planEintraegeAm(weeks, t));
+  const hat = new Set((Array.isArray(fahrgemeinschaften) ? fahrgemeinschaften : []).filter((f) => f && ["Bestätigt", "Beendet", "Problem", "Änderung erforderlich"].includes(f.status)).map((f) => `${f.datum}|${norm(f.baustelle)}`));
+  const je = new Map();
+  for (let i = 0; i < tage; i++) {
+    const t = plus(heute, i), bst = new Map();
+    for (const e of plan(t) || []) if (e.baustelle && !NIEMAND.test(e.status)) { const k = norm(e.baustelle); if (!bst.has(k)) bst.set(k, { name: e.baustelle, leute: new Set() }); bst.get(k).leute.add(norm(e.maId || e.name)); }
+    for (const [k, b] of bst) {
+      if (b.leute.size < 2 || hat.has(`${t}|${k}`)) continue;
+      if (!je.has(k)) je.set(k, { baustelle: b.name, tage: [], personen: 0 });
+      const o = je.get(k); o.tage.push(t); o.personen = Math.max(o.personen, b.leute.size);
+    }
+  }
+  return [...je.values()].sort((a, b) => a.tage[0].localeCompare(b.tage[0]) || b.personen - a.personen);
+}
+
 /** Le Befund. `weeks` : le plan ; `fahrgemeinschaften` : les groupes confirmés ; `vorschlaege` : les propositions. */
 export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vorschlaege = [], heute = "", zuVorschlaegen = null, probleme = null, zuSeg = null, fahrzeuge = undefined } = {}) {
   const bis = plus(heute, HORIZONT - 1);
@@ -81,6 +99,12 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
       grund: `spart ${km(v.kmErsparnis)} gegenüber Einzelfahrten`, warum: [`${km(v.kmReferenz)} einzeln, ${km(v.kmFahrgemeinschaft)} gemeinsam`], ton: "info", rang: 2,
     });
   }
+  // 23.12.2026 — « ruhig » alors qu'une équipe n'avait aucune Fahrt : chaque Baustelle avec 2 personnes ou plus un jour
+  // sans Fahrgemeinschaft est nommée, une ligne par Baustelle. Un simple hinweis (info), jamais avant un groupe à refaire.
+  const ohne = baustellenOhneFahrt({ weeks, fahrgemeinschaften, planAm, heute, tage: HORIZONT });
+  for (const o of ohne.slice(0, 5)) zeilen.push({
+    key: `ohne|${o.baustelle}`, tag: kurz(o.tage[0]), klein: "ohne Fahrt", wer: o.baustelle, was: `${o.tage.length} ${o.tage.length === 1 ? "Tag" : "Tage"}, bis zu ${o.personen} Personen`,
+    grund: "Noch keine Fahrgemeinschaft bestätigt", warum: [`Betroffen: ${o.tage.map(kurz).join(", ")}`], ton: "info", rang: 3 });
   zeilen.sort((a, b) => a.rang - b.rang);
   return fahrgemeinschaftInfo({
     titel: neu ? `${neu} ${neu === 1 ? "Fahrgemeinschaft muss" : "Fahrgemeinschaften müssen"} neu zusammengesetzt werden` : problem ? `${problem} ${problem === 1 ? "Fahrgemeinschaft hat ein offenes Problem" : "Fahrgemeinschaften haben ein offenes Problem"}` : offen.length ? `${km(kmSumme)} sparbar mit ${offen.length} ${offen.length === 1 ? "offenen Vorschlag" : "offenen Vorschlägen"}` : "Alle Fahrgemeinschaften passen zum Plan",
@@ -96,5 +120,6 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
     zeilen,
     listeLabel: "Fahrgemeinschaften nach Dringlichkeit",
     aktion: zeilen.length && typeof zuVorschlaegen === "function" ? { text: "Zu den Vorschlägen", anker: "zwilling.fg-vorschlaege", los: zuVorschlaegen } : null,
+    ...(ohne.length && zeilen.length === Math.min(5, ohne.length) ? { titel: `${ohne.length} ${ohne.length === 1 ? "Baustelle hat" : "Baustellen haben"} Tage ohne Fahrgemeinschaft` } : {}),   // nur wenn nichts Dringenderes da ist
   }, { fahrgemeinschaften, probleme, vorschlaege, heute, bis, zuSeg });
 }

@@ -101,7 +101,7 @@ describe("SIGNALE v2 serveur", () => {
     expect((await q("select public.signale_v2_digest_zustellen() n"))[0].n).toBe(0);
     const s = await q("select text from public.notifications where typ = 'signal_sammlung' and empfaenger_id = $1", [sub("einsatzleiter")]);
     expect(s.length).toBe(1);
-    expect(s[0].text).toMatch(/2 × zuweisung_status/);
+    expect(s[0].text).toMatch(/2 × Antworten auf den Wochenplan/);   // 147300 (23.12.2026) : le nom, plus le code
   });
 
   it("④ les tâches fondues : appliquées, puis remises exactement", async () => {

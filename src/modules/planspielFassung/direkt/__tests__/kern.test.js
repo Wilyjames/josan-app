@@ -49,7 +49,8 @@ describe('planspielFassung · direkt · die Kosten im Kern', () => {
 describe('planspielFassung · direkt · was der Kern je Fall rechnet', () => {
   it('ein leerer Platz: genau diese Schichten; geprüft wird die nächste, die noch nicht läuft', () => { expect(faelle([{ id: 'x', sorte: 'Niemand eingeteilt', objekt: 'schicht:0-2', objekte: ['schicht:0-4', 'schicht:0-3', 'schicht:9-9'] }]).x).toEqual({ ids: ['W|0|2', 'W|0|3', 'W|0|4'], kand: 'W|0|3' }) })
   it('jemand kann nicht: ab der ersten Schicht, die noch nicht begonnen hat, bis Sonntag; eine Absage nur für ihre Schichten', () => {
-    expect(faelle([{ id: 'x', sorte: 'Nachweis abgelaufen', personId: A }]).x).toMatchObject({ ev: [{ art: 'ausfall', personId: A, von: '2026-03-05', bis: SO }] }); expect(faelle([{ id: 'x', sorte: 'Nachweis abgelaufen', personId: A }]).x.wenn).toMatch(/^Gerechnet für den Fall/)
+    expect(faelle([{ id: 'x', sorte: 'Nachweis abgelaufen', zustand: 'blockiert', personId: A }]).x).toMatchObject({ ev: [{ art: 'ausfall', personId: A, von: '2026-03-05', bis: SO }] }); expect(faelle([{ id: 'x', sorte: 'Nachweis abgelaufen', zustand: 'blockiert', personId: A }]).x.wenn).toMatch(/^Gerechnet für den Fall/)
+    expect(faelle([{ id: 'x', sorte: 'Nachweis abgelaufen', zustand: 'offen', personId: A }]).x).toBeUndefined()   // sans Sperre activée la personne travaille : rien à calculer
     expect(faelle([{ id: 'x', sorte: 'Zusage abgelehnt', personId: A, objekt: 'schicht:0-3' }]).x).toEqual({ ev: [{ art: 'ausfall', personId: A, von: '2026-03-05', bis: '2026-03-05' }], kand: 'W|0|3' })
   })
   it('Fahrzeug, Material und Leistungsnachweis werden zu ihrem Ereignis', () => {

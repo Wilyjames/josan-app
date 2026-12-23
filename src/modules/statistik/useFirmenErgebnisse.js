@@ -15,11 +15,11 @@ import { useStatistik } from "./hooks.js";
 import { useFirmenQuellen } from "./firmenQuellen.js";
 import { LOHNKOSTEN_QK, lohnkostenRepository, lohnkostenServerAn, lohnkostenLaden, serverMonate } from "./lohnkosten.js";   // ST-12 (41)
 import { useLohnPforte } from "./lohnPforte.js";   // LAUF 4 · R2 : la porte de la paie
-import { firmenErgebnisse, firmenErgebnisseSchritte, ohneLohnKeinGewinn } from "./firmenkosten.js"; import { buildGeld } from "../../lib/geld.js"; import { geldPlatz, reihePlatz, useInSchritten } from "./geldGeteilt1223.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../ln/erloesSchichtRepository.js";   // QCM A1 (K1-ERLOES)
+import { firmenErgebnisse, firmenErgebnisseSchritte, ohneLohnKeinGewinn } from "./firmenkosten.js"; import { buildGeld } from "../../lib/geld.js"; import { geldPlatz, reihePlatz, useInSchritten } from "./geldGeteilt1223.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../ln/erloesSchicht.js"; import { useRechnregEineQuelle } from "../ln/useRechnregEineQuelle1213.js"; import { erloesSchichtRepository } from "../ln/erloesSchichtRepository.js";   // QCM A1 (K1-ERLOES)
 
 const ankerText = (a) => (a instanceof Date ? a.toISOString() : String(a || ""));
 
-export function useFirmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, perioden = [], befund = null }) {   // LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte l'a
+export function useFirmenErgebnisse({ data, fin, fuelwk, rechnreg: regRoh, ist, perioden = [], befund = null }) { const rechnreg = useRechnregEineQuelle(regRoh);   // LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte l'a
   const st = useStatistik(); const lohnZaehlt = useLohnPforte(data);
   const fkQ = useFirmenQuellen();
   const lkServer = lohnkostenServerAn(); const lkMonate = lkServer ? serverMonate(perioden) : []; const lkQ = useQuery(lkServer ? { queryKey: [...LOHNKOSTEN_QK, "server", lkMonate.join(",")], queryFn: () => lohnkostenLaden(lkMonate, { an: true }) } : { queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() });   // ST-12 (41) : EIN → les mois regardés viennent de la fonction serveur (clé à part, sous LOHNKOSTEN_QK) ; AUS → comme avant

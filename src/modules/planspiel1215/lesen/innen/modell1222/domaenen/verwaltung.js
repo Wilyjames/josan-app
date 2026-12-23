@@ -3,6 +3,7 @@
 // Sources : verwaltung { typen, dokumente } (sans Personalakte, sans type médical), personen [{ id, name, eintritt, austritt }] (dates seules).
 import { txt, liste, isoTag, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen, schichtenVon, stundenSumme } from "./_w3.js";
 import { belegObjekte } from "./_belege.js";
+import { funktionsCode, funktionsName } from "../../../../../../lib/funktionen.js";
 
 /** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
@@ -21,6 +22,20 @@ const GESPERRT = /medizin|gesundheit|krank|arzt|befund|\bau\b|attest|impf|lohn|g
 const WARN_TAGE = 30;
 export const Q_DOK = "dok-q-";   // = lib/befaehigungen.js#Q_DOK_PRAEFIX (comparé au banc)
 
+const code = (f) => funktionsCode(f) || txt(f).toUpperCase(), zahl = (n) => (n === 1 ? "1 Schicht" : `${n} Schichten`);
+/** Pour qui ce papier est demandé, combien de Schichten de la semaine il touche, et si son absence arrête quelqu'un (les cases « Plansperre — je Funktion »
+ *  et l'interrupteur général). Rien n'est supposé : une Schicht sans fonction est comptée à part. */
+export function verlangtWort(k, typ, S) {
+  const fuer = [...new Set(liste(typ.verlangtFuer).map(code))], hin = [...new Set(liste(typ.hinweisFuer).map(code))].filter((c) => !fuer.includes(c)), namen = (l) => l.map((c) => funktionsName(c) || c).join(", ");
+  if (!typ.pflicht && !fuer.length && !hin.length) return "Freiwilliger Nachweis, für keine Funktion verlangt";
+  const alle = [...fuer, ...hin], trifft = S && S.filter((s) => typ.pflicht || liste(s.funktionen).some((f) => alle.includes(code(f)))), ohne = S && !typ.pflicht ? S.filter((s) => !liste(s.funktionen).length).length : 0;
+  const wen = typ.pflicht ? "Verlangt für alle Funktionen" : `Verlangt für ${namen(alle)}`;
+  const n = !S ? "Wochenplan nicht gelesen" : `${trifft.length ? `betrifft ${zahl(trifft.length)} dieser Woche` : "diese Woche keine Schicht damit"}${ohne ? `, bei ${zahl(ohne)} fehlt die Funktion` : ""}`;
+  return `${wen}, ${n}. ${k.sperreAus ? "Die Sperre ist aus: nichts wird aufgehalten" : !typ.pflicht && !fuer.length ? "Nur ein Hinweis: nichts wird aufgehalten" : "Die Sperre ist an: ein abgelaufener Nachweis hält die Schicht auf"}`;
+}
+/** La Sperre ferme-t-elle CETTE Schicht pour ce type ? `undefined` : les cases ne sont pas connues ici (la règle d'avant). */
+const sperrt = (k, typ, s) => (k.sperreAus ? false : typ.pflicht ? true : typ.verlangtFuer ? !liste(s.funktionen).length || liste(s.funktionen).some((f) => typ.verlangtFuer.map(code).includes(code(f))) : typ.hinweisFuer ? false : undefined);
+
 function dokument(k, d, typ) {
   const ablauf = isoTag(d.ablaufAm) || null, n = tageBis(k.tag, ablauf), wer = k.wer(d.mitarbeiterId);
   const ungueltig = d.status === "ungueltig", unklar = d.status !== "geprueft";
@@ -29,23 +44,23 @@ function dokument(k, d, typ) {
   const S = schichtenVon(k, d.mitarbeiterId, { ab: aus || ungueltig || !ablauf ? k.tag : null });
   // les Schichten que l'échéance touche : celles d'après le dernier jour valable
   const betroffen = S && stufe !== "gueltig" && stufe !== "ungeprueft" ? S.filter((s) => aus || ungueltig || s.datum > ablauf) : null;
-  // un document échu n'arrête une Schicht que si l'app l'exige pour elle (sa porte de planification) ; pas su : la règle d'avant, prudente
+  // 23.12. (ordre du Chef : ohne Sperre kein Blockieren) : un document échu n'arrête une Schicht que si la porte de planification la refuse ; porte pas lue : rien n'est dit bloqué, et la raison le dit
   const G = Array.isArray(k.gesperrt) ? new Set(k.gesperrt.filter((x) => txt(x.dok) === txt(d.id)).map((x) => `${txt(x.ma)}|${isoTag(x.datum)}|${x.kasten}`)) : null;
-  const alle = betroffen, betr = alle && G ? alle.filter((s) => G.has(`${txt(d.mitarbeiterId)}|${s.datum}|${s.kasten}`)) : alle, unnoetig = !!(G && alle && alle.length && !betr.length);
+  const alle = betroffen, betr = alle && k.sperreAus ? [] : alle && G ? alle.filter((s) => G.has(`${txt(d.mitarbeiterId)}|${s.datum}|${s.kasten}`)) : alle && alle.filter((s) => sperrt(k, typ, s) === true), ungelesen = !G && !k.sperreAus && !!alle && alle.some((s) => sperrt(k, typ, s) === undefined), unnoetig = !!((G || k.sperreAus) && alle && alle.length && !betr.length);
   const im = betr && betr.length ? betr.length : 0, erste = im ? betr.map((s) => s.datum).sort()[0] : null;
   const g = (id, name) => k.geste(id, name, "dokumente", { bereich: "verwaltung" });
   return objekt({
     id: `dokument:${txt(d.id)}`, art: "dokument", name: [txt(typ.name) || "Dokument", wer].filter(Boolean).join(" – "), stufe,
-    zustand: stufe === "gueltig" ? "ok" : (aus || ungueltig) && (typ.pflicht || im) ? "blockiert" : "offen",
+    zustand: stufe === "gueltig" ? "ok" : (aus || ungueltig) && im ? "blockiert" : "offen",
     grund: stufe === "gueltig" ? (ablauf ? `Gültig bis ${deDatum(ablauf)}` : "Geprüft, ohne Ablaufdatum")
       : [ungueltig ? "Bei der Prüfung als ungültig markiert" : ablauf ? (n === 0 ? "Läuft heute ab" : aus ? `Abgelaufen, ${fristWort(k.tag, ablauf)}` : `Läuft ${fristWort(k.tag, ablauf)} ab`) : d.status === "unklar" ? "Prüfung unklar" : "Noch nicht geprüft",
-        im > 0 && `${im === 1 ? "1 Schicht" : `${im} Schichten`} dieser Woche betroffen`, unnoetig && "für die Schichten dieser Woche nicht verlangt"],
+        im > 0 && `${im === 1 ? "1 Schicht" : `${im} Schichten`} dieser Woche betroffen`, unnoetig && (k.sperreAus ? "die Sperre ist aus, keine Schicht wird aufgehalten" : "für die Schichten dieser Woche kein Sperrgrund"), ungelesen && "ob das eine Schicht sperrt: nicht gelesen"],
     verantwortlich: stufe === "gueltig" ? null : "Verwaltung", frist: stufe === "gueltig" ? null : erste && (!ablauf || erste < ablauf || aus) ? erste : ablauf,
     stunden: im ? stundenSumme(betr.map((s) => s.stunden)) : null,
     links: [txt(d.mitarbeiterId) && `mitarbeiter:${txt(d.mitarbeiterId)}`, ...liste(im ? betr : []).map((s) => s.baustelle && `baustelle:${s.baustelle}`)],
-    bedingungen: [bedingung("geprueft", "Geprüft", ungueltig ? "blockiert" : d.status === "geprueft"), bedingung("gueltig", "Heute gültig", !k.tag || (!ablauf && unklar) ? null : aus || ungueltig ? "blockiert" : true),
-      bedingung("woche", "Gültig für alle Schichten der Woche", S == null ? null : im ? "blockiert" : true)],
-    fuenf: { geplant: typ.pflicht ? "Pflichtdokument" : "Freiwilliger Nachweis", getan: deDatum(d.ausgestelltAm) ? `Ausgestellt am ${deDatum(d.ausgestelltAm)}` : null,
+    bedingungen: [bedingung("geprueft", "Geprüft", ungueltig ? "blockiert" : d.status === "geprueft"), bedingung("gueltig", "Heute gültig", !k.tag || (!ablauf && unklar) ? null : aus || ungueltig ? (im ? "blockiert" : false) : true),
+      bedingung("woche", "Gültig für alle Schichten der Woche", S == null || ungelesen ? null : im ? "blockiert" : true)],
+    fuenf: { geplant: verlangtWort(k, typ, schichtenVon(k, d.mitarbeiterId, { ab: k.tag })), getan: deDatum(d.ausgestelltAm) ? `Ausgestellt am ${deDatum(d.ausgestelltAm)}` : "Ausstellungsdatum nicht eingetragen",
       beweise: d.status === "geprueft" ? "Dokument geprüft" : "Dokument liegt vor", fehlt: stufe === "gueltig" ? "Nichts" : aus || ungueltig || ablauf ? "Neuer Nachweis" : "Prüfung" },
     gesten: stufe === "gueltig" ? [] : [(aus || ungueltig || woche || stufe === "bald") && g("erneuern", "Neuen Nachweis hinterlegen"), unklar && !ungueltig && g("pruefen", "Dokument prüfen")],
   });
@@ -69,7 +84,7 @@ function person(k, p, feld, wort) {
 export function modell(ein = {}) {
   const k = kontext(ein);
   const V = k.lies("verwaltung", "objekt"), P = k.lies("personen");
-  k.lies("schichten"); k.gesperrt = V && V.gesperrt;
+  k.lies("schichten"); k.gesperrt = V && V.gesperrt; k.sperreAus = !!V && V.sperreAus === true;
   const typen = new Map(liste(V && V.typen).filter((t) => t && txt(t.id) && !t.medizinisch && !GESPERRT.test(txt(t.name))).map((t) => [txt(t.id), t]));
   if (V && !Array.isArray(V.dokumente)) k.fehlt("Dokumente der Mitarbeiter");
   // un document au type inconnu ne se montre pas (il pourrait être médical) ; le dernier de chaque personne et de chaque type compte

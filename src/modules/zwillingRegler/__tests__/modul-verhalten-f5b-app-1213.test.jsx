@@ -109,7 +109,7 @@ describe("② antr — Tausch : Qualifikation, Einweisung, Wirkung ; Vorschuss :
     expect(z.ok.ton).toBe("ok"); expect(z.ok.grund).toBe("Qualifikation, Einweisung und Nachweise passen");
     expect(z.ok.warum.join(" ")).toMatch(/1 Schicht auf dieser Baustelle/); expect(z.ok.warum.join(" ")).toMatch(/Wirkung: 8 Std\. wechseln den Träger/);
     expect(z.fn.ton).toBe("rot"); expect(z.fn.grund).toBe("Dora Test hat die Funktion 100 SiPo nicht");
-    expect(z.nw.ton).toBe("rot"); expect(z.nw.grund).toBe("Nachweis am 15.12.: Prüfungsschein SiPo abgelaufen 01.12.");
+    expect(z.nw.ton).toBe("rot"); expect(z.nw.grund).toBe("Nachweis am 15.12.: Prüfungsschein SiPo abgelaufen 01.12.2026");
     expect(z.ew.ton).toBe("rot"); expect(z.ew.grund).toBe("Einweisung vor Ort noch offen");
     expect(z.erst).toBe(undefined);   // genehmigt : n'attend plus la décision
     expect(b.zeilen[0].ton).toBe("rot");

@@ -9,10 +9,10 @@ import { trifft } from "../lauf.js";
 const kv = (text) => text.split(" ").map((x) => "app_state#" + (/^(app|plan):/.test(x) ? x : "state:" + x));
 const STAMM = "app:stammdaten", BERICHT = ["tagesbericht_tage", "tagesbericht_zuordnungen"], WER = [...BERICHT, "tagesbericht_einstellungen", "tagesbericht_personen"], OFFEN = [...BERICHT, "tagesbericht_erinnerungen", "tagesbericht_funktionen"];
 const SCHICHT = kv("antraege conf conf2 durchfuehrung ln wa wa_ohne"), KOPF = ["dokumente_kopf_stand", "dokumente_kopf_weg", "dokumente_kopf_zeile", ...kv("dokumente")], ABLAGE = kv("dateien_status datencenter baustellenfotos rechnungzuordnung");
-const FUHRPARK = [...kv("fuelreq fuhrpark verwaltung"), "netz_signal_regler", "fahrzeuge"], FAHRT = kv("fahrgemeinschaft fahrgemeinschaft_probleme fahrgemeinschaft_vorschlaege fahrgemeinschaften fuhrpark verwaltung"), HAUS = kv("unterkunft unterkunft_probleme unterkunft_vertraege unterkunft_zuordnungen");
-const MATERIAL = kv("material verwaltung"), TANK = kv("fuelreq fuhrpark"), QM = [...kv("auditmappen nichtkonformitaeten verwaltung"), "arbeitsunfaelle"], ANTRAG = kv(STAMM + " antraege sonstige_antraege qualis verwaltung"), PROJEKT = kv("projekte nachtraege kundenkataloge");
+const FUHRPARK = [...kv("fuelreq fuhrpark verwaltung"), "netz_signal_regler", "fahrzeuge"], FAHRT = kv("distanzmatrix fuelreq fahrgemeinschaft fahrgemeinschaft_probleme fahrgemeinschaft_vorschlaege fahrgemeinschaften fuhrpark verwaltung"), HAUS = kv("unterkunft unterkunft_probleme unterkunft_vertraege unterkunft_zuordnungen");
+const MATERIAL = kv("material verwaltung"), TANK = [...kv("fuelreq fuhrpark"), "kraftstoff_lexoffice_belege"], QM = [...kv("auditmappen nichtkonformitaeten verwaltung"), "arbeitsunfaelle"], ANTRAG = kv(STAMM + " antraege sonstige_antraege qualis verwaltung"), PROJEKT = kv("projekte nachtraege kundenkataloge");
 const GELD = [...kv(STAMM + " erloeszuordnung finanzen fuelreq fuelwk fuhrpark ist lohnkosten material personalakte rechnreg rechnungzuordnung statistik statistik_entscheidungen statistik_wirtschaftregeln tankbelegzuordnung unterkunft unterkunft_vertraege unterkunft_zahlungen unterkunft_zuordnungen verwaltung conf conf2 durchfuehrung"), ...PROJEKT];
-const MITARBEITER = [...SCHICHT, ...KOPF, ...WER, ...kv(STAMM + " fahrgemeinschaft fuelreq msgs sonstige_antraege unterkunft fuhrpark verwaltung")], NACHWEIS = [...kv("conf conf2 durchfuehrung ln"), ...KOPF, ...OFFEN];
+const MITARBEITER = [...SCHICHT, ...KOPF, ...WER, ...kv(STAMM + " fahrgemeinschaft fuelreq msgs sonstige_antraege unterkunft fuhrpark verwaltung psaq buero warueck")], NACHWEIS = [...kv("conf conf2 durchfuehrung ln lnanfragen"), ...KOPF, ...OFFEN];
 
 /** Lieu → les tables et les clés dont SA réponse dépend, en plus du plan. Un lieu absent d'ici est toujours relu. */
 export const HAENGT_AN = {
@@ -20,11 +20,11 @@ export const HAENGT_AN = {
   mitarbeiter: MITARBEITER,
   baustelle: [...SCHICHT, ...KOPF, ...ABLAGE, ...WER, ...kv("fuhrpark unterkunft unterkunft_zuordnungen verwaltung"), "fahrzeuge", "netz_signal_regler"],
   fuhrpark: FUHRPARK, fahrgemeinschaft: FAHRT, unterkunft: HAUS, material: MATERIAL, kraftstoff: TANK,
-  projekte: [...SCHICHT, ...KOPF, ...PROJEKT],
+  projekte: [...SCHICHT, ...KOPF, ...PROJEKT, ...kv("verwaltung")],   // verwaltung : les Nachweise qui empêchent une Schicht (« 3 von 8 können so nicht stattfinden »)
   berichte: NACHWEIS,
   finanzen: [...GELD, ...ABLAGE, "netz_signal_regler"],
   verwaltung: [...kv(STAMM + " qualis verwaltung"), ...ABLAGE],
-  qm: [...QM, ...ABLAGE, ...KOPF, ...kv("dokumentationen")],
+  qm: [...QM, ...ABLAGE, ...KOPF, ...kv("dokumentationen notation")],
   antraege: [...ANTRAG, ...ABLAGE],
   kommunikation: [...ANTRAG, ...ABLAGE, ...kv("anschlaege conf conf2 dispomsgs msgs wa")],
   signale: [], sakra: [],
@@ -38,7 +38,7 @@ export const HAENGT_AN = {
   "profil/teamleiter": kv("antraege dispomsgs"),
   "profil/lnb": NACHWEIS,
   "profil/verwaltung": [...ANTRAG, ...ABLAGE],
-  "profil/qm": [...QM, ...ABLAGE, ...KOPF, ...kv("dokumentationen")],
+  "profil/qm": [...QM, ...ABLAGE, ...KOPF, ...kv("dokumentationen notation")],
   "profil/fuhrpark": FUHRPARK, "profil/unterkunft": HAUS, "profil/fahrgemeinschaft": FAHRT, "profil/material": MATERIAL, "profil/kraftstoff": TANK,
   "profil/mitarbeiter": MITARBEITER,
   "profil/lohn": [...OFFEN, ...kv("sonstige_antraege")],

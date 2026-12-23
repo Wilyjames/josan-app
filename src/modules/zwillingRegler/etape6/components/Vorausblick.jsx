@@ -7,7 +7,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
-import { kontrolleAn } from "../kontrolle.js"; import { medizinVorab } from "../../../verwaltung/medizinUrteil.js"; import { nichtLesbar, gross } from "../../../../lib/nichtLesbar1223.js"; import { vorausblickSicht } from "../../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS 16.12 G2 (fix:profile_sicht_1216 ; AUS : le même objet)
+import { kontrolleAn } from "../kontrolle.js"; import { medizinVorab } from "../../../verwaltung/medizinUrteil.js"; import { nichtLesbar, gross } from "../../../../lib/nichtLesbar1223.js"; import { dossierGelesen } from "../../../verwaltung/dossierGelesen.js"; import { vorausblickSicht } from "../../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS 16.12 G2 (fix:profile_sicht_1216 ; AUS : le même objet)
 import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx";   // Z1 D1 (13.12)
 import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
 import { schalterAn } from "../../../../data/backendFlag.js";
@@ -69,7 +69,7 @@ export function vorausblickRechnen(q, f) {   // Q3 · O2 : `f` gardé entier (f.
       maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, qualis: q && Array.isArray(q.qualis) ? q.qualis : null, projekte: null, jetzt });
   } catch { bedarf = null; }
   try {
-    abl = vorschau({ weeks: q && Array.isArray(q.weeks) ? q.weeks : null, sd: (q && q.sd) || null, maDokumente: vw.maDokumente,
+    abl = q && q.vw && !dossierGelesen(vw) ? null : vorschau({ weeks: q && Array.isArray(q.weeks) ? q.weeks : null, sd: (q && q.sd) || null, maDokumente: vw.maDokumente,
       dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen, qualis: q && Array.isArray(q.qualis) ? q.qualis : null, jetzt });
   } catch { abl = null; }
   const raus = { abdeckung: vw.laedt === true ? { stand: NICHT_GEMESSEN, grund: "laedt", wochen: [] } : abdeckung4Wochen(bedarf), ablauf: ablaufGegenPlan(abl) }; const { grund } = raus.abdeckung;   // R8 (23.12.2026) : la Machbarkeit juge les mêmes Nachweise — sans eux, elle se tait aussi

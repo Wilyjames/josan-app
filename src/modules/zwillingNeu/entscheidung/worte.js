@@ -13,6 +13,9 @@ export const fkt = (t) => txt(t).replace(CODE, (_m, v, c) => v + FN[c]).replace(
 const BERUF = new RegExp(`\\beine (${Object.values(FN).map((t) => t.replace(/[/.]/g, "\\$&")).join("|")})(?![A-Za-zÄÖÜäöüß])`, "g");
 /** Une phrase : « eine Helfer » → « eine Person als Helfer ». */
 export const satz = (t) => fkt(t).replace(BERUF, "eine Person als $1");
+/** Le titre d'une carte : « eine 200 HELFER fällt aus » → « ein Helfer fällt aus » ; ailleurs dans la phrase : comme `satz`. Jamais un code ni son numéro. */
+const EINER = new RegExp(`\\beine Person als (${Object.values(FN).map((t) => t.replace(/[/.]/g, "\\$&")).join("|")}) (?=fällt |fehlt)`, "g");
+export const kurzSatz = (t) => satz(t).replace(EINER, "ein $1 ");
 
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], plus = (t, n) => new Date(Date.parse(`${t}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10), deTag = (t) => t.split("-").reverse().join(".");
 const gross = (t) => t.charAt(0).toUpperCase() + t.slice(1), zahl = (n) => String(Math.round(n * 10) / 10).replace(".", ","), und = (l) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} und ${l[l.length - 1]}` : l[0] || "");

@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
-import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { dossierAuditAn } from "../../../lib/dossierAudit1219.js";
+import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { dossierAuditAn } from "../../../lib/dossierAudit1219.js"; import { ohneFolgen } from "./ohneFolgen.js"; import { PlanWirkungStill } from "./PlanWirkungStill.jsx";
 import { planWirkungJetzt, planWirkungAbonnieren, planWirkungSchliessen, planWirkungRueckgaengig, nochAktuell } from "../../../lib/planung/planWirkung.js";
 import { wirkungRechnen, stundenText } from "./wirkungRechnen.js";
 
@@ -97,7 +97,7 @@ export function PlanWirkungInhalt({ stand, projekte }) {
     return () => document.removeEventListener("keydown", esc);
   }, [stand]);
   if (!stand || !w) return null;
-  const aktuell = nochAktuell(stand);
+  const aktuell = nochAktuell(stand); if (ohneFolgen({ stand, w, projekte, nichtGelesen: projekte === PROJEKTE_NICHT_GELESEN })) return <PlanWirkungStill css={CSS} aktuell={aktuell && !weg} geaendert={!aktuell} zurueck={() => { setWeg(true); planWirkungRueckgaengig(stand); }} />;
   const rot = w.arbzg.neu.length > 0 || w.abdeckung.some((a) => a.fehltNach > a.fehltVor) || w.lv.zeilen.some((z) => !z.imLv && z.deltaMin > 0);
   const gut = !rot && (w.arbzg.behoben.length > 0 || w.abdeckung.some((a) => a.fehltNach < a.fehltVor));
   const titel = stand.rueckgaengig ? tt("Änderung zurückgenommen") : rot ? tt("Diese Änderung hat Folgen") : tt("Diese Änderung im Überblick");

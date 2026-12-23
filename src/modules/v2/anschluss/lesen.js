@@ -49,7 +49,7 @@ function materialTeilen(app) {
 
 /**
  * @param app  l'état DÉJÀ chargé : { weeks, sd, qualis, antraege, schulungen, maDokumente, dokumentTypen, verf,
- *             fuhrpark | (fahrzeuge, fahrzeugZuordnungen), fuehrerscheine, unterkuenfte, material | (inventar, bewegungen),
+ *             bestaetigungen, fuhrpark | (fahrzeuge, fahrzeugZuordnungen), fuehrerscheine, unterkuenfte, material | (inventar, bewegungen),
  *             vertretungsplan, katalog, versionen?: { [Quelle]: version } } — null/absent = non lu
  * @param opt  { von, bis : « AAAA-MM-JJ » (l'horizon), richter, werkzeuge, abdeckungAn, domaenen?,
  *             nurAppSperre (LOT 4g, défaut true : n'exclut que ce que l'app dit gesperrt), serverSperreAn (plan.sperre_serveur) }
@@ -68,7 +68,7 @@ export function anschlussLesen(app = {}, { von = "", bis = "", richter = {}, wer
     antraege: liste(a.antraege) ? a.antraege : null, schulungen: liste(a.schulungen) ? a.schulungen : null,
     maDokumente: liste(a.maDokumente) ? a.maDokumente : null, dokumentTypen: liste(a.dokumentTypen) ? a.dokumentTypen : null,
     verf: objekt(a.verf) ? a.verf : null, von, bis, richter: r, abdeckungAn: abdeckungAn === true,
-    nurAppSperre: nurAppSperre !== false, serverSperreAn: serverSperreAn === true,
+    nurAppSperre: nurAppSperre !== false, serverSperreAn: serverSperreAn === true, bestaetigungen: objekt(a.bestaetigungen) ? a.bestaetigungen : null,
   });
 
   // ② Fuhrpark (R-C) : contrôle TÜV à la fin de l'horizon (jamais l'horloge du navigateur)
@@ -141,6 +141,7 @@ export function anschlussLesen(app = {}, { von = "", bis = "", richter = {}, wer
       material: { artikel: mat ? mat.artikel : null, reservierungen: mat ? mat.reservierungen : [], quellen: pick(["Material", "Material-Bewegungen"]) },
       buero: { plan: quellen.Vertretungsplan === "gelesen" ? a.vertretungsplan : null, quellen: pick(["Vertretungsplan"]) },
     },
+    ...(pe.bestaetigt ? { bestaetigt: pe.bestaetigt } : {}),   // { ja, soll } je Schicht (Glied 3 der Kette)
     katalog: { zeilen: daten["Zwilling-Katalog"], quellen: pick(["Zwilling-Katalog"]) },
     stand, quellen, pflichtQuellen: pflicht,
     fehlend: pflicht.filter((n) => quellen[n] !== "gelesen"),

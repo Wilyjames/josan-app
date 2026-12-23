@@ -80,7 +80,7 @@ export const ersatz = {
     const r = neinWenn(await m.ketten.schrittAusfuehren({ ketteId: id, schritt: "plan_ersetzen", von, drole, woche, darfEingeplant: (x) => eingeplantUrteil(p.fenster() || f, x, w.weekTag).ok }));
     if (r.art === "fehlgeschlagen") throw new HandNein(r.fehler && r.fehler.text);
     if (r.woche) await wocheNachziehen(p, f, w, r, w.ersatz);
-    return { merk: { ketteId: id }, hinweis: "Die weiteren Schritte (Bescheid, Fahrt, Unterkunft) stehen in der Kette « Ersatz » und brauchen je ein eigenes Ja." };
+    return { merk: { ketteId: id }, hinweis: "Die weiteren Schritte (Bescheid, Fahrt, Unterkunft) stehen in der Kette „Ersatz“ und brauchen je ein eigenes Ja." };
   },
   async rueck(w, merk, p) {
     const wer = p.wer(), m = await p.plan(), woche = await p.woche(w.weekTag);

@@ -122,6 +122,12 @@ const MA_DOKUMENTE = [
     pruefung: { status: "geprueft" }, createdAt: "2026-09-01" },
 ];
 
+// 23.12.2026 (ohne Sperre kein Blockieren) : dans la prévision, l'échu Sakra-Schein de A. Muster ne le ferme que par cette Sperre activée.
+const MIT_SPERRE_SA = {
+  dokumentTypen: [...DOKUMENT_TYPEN, { id: "t-sa", name: "Sakra-Schein", kategorie: "schein", voraussetzungFuerFunktionen: ["150 SA"] }],
+  maDokumente: [...MA_DOKUMENTE, { id: "d-a", mitarbeiterId: "m-a", typId: "t-sa", ablaufAm: ABLAUF, pruefung: { status: "geprueft" }, createdAt: "2026-09-01" }],
+};
+
 const SD = { mitarbeiter: MITARBEITER };
 
 /** La semaine 42 : douze vacations SA et dix-huit BÜP, comme le tableau du §2.
@@ -455,7 +461,7 @@ describe("⑥ `qualifikationFuer` rend les mêmes quatre mots qu'avant `scheineF
 describe("⑦ par KW et par fonction : besoin, capacité, déficit", () => {
   const p = bedarfsprognose({
     weeks: [wocheKW42()], sd: SD, verf: VERF, antraege: ANTRAEGE, schulungen: [],
-    maDokumente: MA_DOKUMENTE, dokumentTypen: DOKUMENT_TYPEN, qualis: QUALIS,
+    ...MIT_SPERRE_SA, qualis: QUALIS,
     projekte: [], jetzt: JETZT, horizontKW: 4,
   });
   const sa = () => p.zeilen.find((z) => z.kw === 42 && z.funktion === "150");
@@ -463,6 +469,12 @@ describe("⑦ par KW et par fonction : besoin, capacité, déficit", () => {
 
   it("douze SA demandés, dix mobilisables, déficit deux", () => {
     expect(sa()).toMatchObject({ bedarf: 12, kapazitaet: 10, defizit: 2, funktionKurz: "SA" });
+  });
+
+  it("23.12.2026 — le même titre échu, SANS Sperre : A. Muster compte, aucun manque inventé", () => {
+    const z = bedarfsprognose({ weeks: [wocheKW42()], sd: SD, verf: VERF, antraege: ANTRAEGE, schulungen: [],
+      maDokumente: MA_DOKUMENTE, dokumentTypen: DOKUMENT_TYPEN, qualis: QUALIS, projekte: [], jetzt: JETZT }).zeilen.find((x) => x.kw === 42 && x.funktion === "150");
+    expect(z).toMatchObject({ bedarf: 12, kapazitaet: 15, defizit: 0 });
   });
 
   it("dix-huit BÜP, douze mobilisables, déficit six", () => {
@@ -473,12 +485,12 @@ describe("⑦ par KW et par fonction : besoin, capacité, déficit", () => {
     const z = sa();
     const parPerson = new Map(z.detail.ausgenommen.map((x) => [x.name, x]));
     // Le titre échu de A. Muster : cinq journées, un seul motif, une seule ligne.
-    expect(parPerson.get("A. Muster").grund).toBe(AUSNAHME.SCHEIN_ABGELAUFEN);
+    expect(parPerson.get("A. Muster").grund).toBe(AUSNAHME.NACHWEIS);
     expect(parPerson.get("A. Muster").tage).toHaveLength(5);
     // Ceux qui n'ont aucun titre SA sont nommés, et pas effacés.
     expect(parPerson.get("E. Muster").grund).toBe(AUSNAHME.SCHEIN_FEHLT);
     // Le compte par motif permet à l'écran de résumer sans recompter.
-    expect(z.detail.nachGrund[AUSNAHME.SCHEIN_ABGELAUFEN]).toBe(5);
+    expect(z.detail.nachGrund[AUSNAHME.NACHWEIS]).toBe(5);
     // Et le document périmé ferme la fonction qu'il conditionne, à SA date.
     const b = buep();
     const parPersonB = new Map(b.detail.ausgenommen.map((x) => [x.name, x]));
@@ -501,7 +513,7 @@ describe("⑦ par KW et par fonction : besoin, capacité, déficit", () => {
     const mit = bedarfsprognose({
       weeks: [wocheKW42()], sd: SD, verf: VERF, antraege: ANTRAEGE,
       schulungen: [{ thema: "Sakra-Ausbildung", von: "2026-10-19", bis: "2026-10-23" }],
-      maDokumente: MA_DOKUMENTE, dokumentTypen: DOKUMENT_TYPEN, qualis: QUALIS, jetzt: JETZT,
+      ...MIT_SPERRE_SA, qualis: QUALIS, jetzt: JETZT,
     });
     const z = mit.zeilen.find((x) => x.funktion === "150");
     expect(z.schulung).toMatchObject({ bis: "2026-10-23", funktionBekannt: true });
@@ -512,7 +524,7 @@ describe("⑦ par KW et par fonction : besoin, capacité, déficit", () => {
     const vage = bedarfsprognose({
       weeks: [wocheKW42()], sd: SD, verf: VERF, antraege: ANTRAEGE,
       schulungen: [{ thema: "Allgemeine Unterweisung", von: "2026-10-19", bis: "2026-10-23" }],
-      maDokumente: MA_DOKUMENTE, dokumentTypen: DOKUMENT_TYPEN, qualis: QUALIS, jetzt: JETZT,
+      ...MIT_SPERRE_SA, qualis: QUALIS, jetzt: JETZT,
     });
     expect(vage.zeilen.find((x) => x.funktion === "150").schulung.funktionBekannt).toBe(false);
   });
@@ -529,7 +541,7 @@ describe("⑦ par KW et par fonction : besoin, capacité, déficit", () => {
     expect(sa().projekte).toEqual([]);          // lus, aucun ne porte ce chantier
     const ohne = bedarfsprognose({
       weeks: [wocheKW42()], sd: SD, verf: VERF, antraege: ANTRAEGE, schulungen: [],
-      maDokumente: MA_DOKUMENTE, dokumentTypen: DOKUMENT_TYPEN, qualis: QUALIS, jetzt: JETZT,
+      ...MIT_SPERRE_SA, qualis: QUALIS, jetzt: JETZT,
     });
     expect(ohne.zeilen[0].projekte, "projets non lus ≠ aucun projet").toBe(null);
   });
@@ -549,7 +561,7 @@ describe("⑧ une disponibilité non lue ne compte ni dans la capacité, ni dans
   it("non DÉCLARÉE : la personne va dans `unsicher`, avec son nom", () => {
     const z = bedarfsprognose({
       weeks: [wocheKW42()], sd: SD, verf: VERF, antraege: ANTRAEGE, schulungen: [],
-      maDokumente: MA_DOKUMENTE, dokumentTypen: DOKUMENT_TYPEN, qualis: QUALIS, jetzt: JETZT,
+      ...MIT_SPERRE_SA, qualis: QUALIS, jetzt: JETZT,
     }).zeilen.find((x) => x.funktion === "150");
     const noms = z.detail.unsicher.map((x) => x.name).sort();
     expect(noms).toEqual(["C. Muster", "D. Beispiel"]);
@@ -563,7 +575,7 @@ describe("⑧ une disponibilité non lue ne compte ni dans la capacité, ni dans
   it("source NON LUE : le motif change de nom, et la capacité ne gonfle pas", () => {
     const z = bedarfsprognose({
       weeks: [wocheKW42()], sd: SD, verf: null, antraege: ANTRAEGE, schulungen: [],
-      maDokumente: MA_DOKUMENTE, dokumentTypen: DOKUMENT_TYPEN, qualis: QUALIS, jetzt: JETZT,
+      ...MIT_SPERRE_SA, qualis: QUALIS, jetzt: JETZT,
     }).zeilen.find((x) => x.funktion === "150");
     expect(z.detail.unsicher.every((x) => x.grund === UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN)).toBe(true);
     // D. Beispiel n'est plus mobilisable sur ses trois jours : la capacité

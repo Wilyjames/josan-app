@@ -220,7 +220,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
       const fahrer = v.fahrerKandidaten[0];
       if (!fahrer) { toast && toast(tt("Kein Fahrer mit Auto — Fahrzeug unten von Hand wählen."), "warn"); return; }
       const neu = await fahrgemeinschaftRepository.anlegen({ datum: v.datum,
-        baustelle: v.baustellen[0], abfahrtZeit: v.uhrzeit,
+        baustelle: v.baustellen[0], abfahrtZeit: "",   // 23.12.2026 : der Schichtbeginn ist keine Abfahrt
+       
         fahrerId: fahrer.maId, fahrerName: fahrer.name,
         fahrzeugId: fahrer.fahrzeugId, privatAuto: fahrer.art === "privat",
         plaetze: fahrer.art === "privat" ? sitzplaetze({ typ: "auto" })

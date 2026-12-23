@@ -6,6 +6,7 @@
 //  Aucune requête de distance neuve, aucune adresse rendue. Une lecture tombée → source nommée dans `fehlt`, son prix reste inconnu.
 //  PAIE : aucune clé de paie n'est demandée ; des Stammdaten ne sortent que prix, Verbrauch et, pour mesurer, les adresses.
 // ============================================================
+import { fahrtMitStandard } from "../../../../standardwerte/katalog.js"; import { standardLaden } from "../../../../standardwerte/repository.js";   // C2-EINSTELLEN W8 (clé éteinte : null, hier)
 import { schluesselLesen, oder } from "../../../../statistik/baustellenKosten1222.js";
 import { regelMitKraftstoff } from "../../../../unterkunft/entscheidung.js";
 import { UNTERKUNFT_ENTSCHEIDUNG_KEY, unterkunftEntscheidungRegelnRepository } from "../../../../unterkunft/repository.js";
@@ -17,7 +18,7 @@ import { baustellenAdresse } from "../../../../../lib/baustellen-adresse.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY } from "../../../../projekte/logic.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../../../ln/rechnungRepository.js";
 
-export const TUEREN = Object.freeze({ kv: schluesselLesen, regeln: () => unterkunftEntscheidungRegelnRepository.lesen() });
+export const TUEREN = Object.freeze({ kv: schluesselLesen, regeln: () => unterkunftEntscheidungRegelnRepository.lesen(), standard: () => standardLaden() });
 const plus = (v) => (Number(v) > 0 ? Number(v) : null);
 const liste = (x) => (Array.isArray(x) ? x : []);
 
@@ -27,10 +28,11 @@ export async function preiseLesen({ tueren = TUEREN } = {}) {
     kv(PROJEKTE_KEY, []), kv(KATALOG_KEY, {}), kv(NACHTRAG_KEY, []), kv("state:rechnreg", { rows: [] }), kv(RECHNUNG_ZUORDNUNG_KEY, {})]);
   const einst = (fp && fp.einstellungen) || {}, S = sd || {}, adressen = S.baustellenAdr || {};
   const R = regeln ? regelMitKraftstoff(regeln, { verbrauchL100: plus(einst.verbrauchAuto) ?? plus(S.verbrauch), preisEurL: plus(S.preis) }) : null;
+  const standard = T.standard ? await oder(() => T.standard()) : null;
   const person = new Map(liste(S.mitarbeiter).map((m) => [String(m.id), { name: m.name, start: m.start }]));
   const anfragen = tank ? liste(tank.anfragen) : null, entscheidungen = uk ? liste(uk.entscheidungen) : null, eintraege = (matrix && matrix.eintraege) || null;
   return {
-    regeln: R, projekte: Array.isArray(projekte) ? projekte : null, kataloge, lvDaten: rechnreg && Array.isArray(rechnreg.rows) && zuordnung ? { reg: rechnreg.rows, zuordnung, nachtraege: liste(nachtraege) } : null,
+    regeln: fahrtMitStandard(R, standard), standard, projekte: Array.isArray(projekte) ? projekte : null, kataloge, lvDaten: rechnreg && Array.isArray(rechnreg.rows) && zuordnung ? { reg: rechnreg.rows, zuordnung, nachtraege: liste(nachtraege) } : null,
     /** La distance simple déjà connue de l'app : la matrice relevée, sinon la dernière Kraftstoffanfrage. */
     km(rid, ort) {
       const p = person.get(String(rid)); if (!p) return null;

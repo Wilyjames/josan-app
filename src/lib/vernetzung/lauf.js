@@ -14,7 +14,7 @@ import { stufeHandeln, AUFTRAG_PORTEN } from "./ausfuehren.js";
 import { stufeFuer } from "./stufe.js";
 import { ABLAUF_DOMAENE } from "./domaenen.gen.js";
 import { autopilotStufe, AUTOPILOT_DOMAENEN } from "../autopilot/autopilot.js";
-import { DOMAENE as WIRKUNG_DOMAENE } from "./wirkung/index.js";
+import { DOMAENE as WIRKUNG_DOMAENE } from "./wirkung/index.js"; import { gesehenMelden } from "./pflege1223.js"; import { ausloeserLeserSetzen, HEBUNGEN, wartendeHeben } from "./plafonds1223.js";   // C2-BLOCKADEN, C2-PLAFONDS 23.12. (AUS : rien)
 
 export const WIRKUNG_DOMAENEN = Object.freeze(["verw", "plan", "terrain", "ln", "projekte", "res", "komm", "netz", "geld", "notation", "lohn"]);   // LOT 54 (18.12) : + lohn, sous sa propre clé (AUS : comme avant)
 export const wirkungSchalter = (domaene) => `vernetzung:wirkung_${domaene}_1217`;
@@ -71,7 +71,7 @@ export function ausloeserRegistrieren(a) {
   ausloeser.set(f.id, f);
   return f;
 }
-export const ausloeserAlle = () => [...ausloeser.values()];
+export const ausloeserAlle = () => [...ausloeser.values()]; ausloeserLeserSetzen(ausloeserAlle);
 
 let laeuft = null; let fertigAm = 0;
 /** L'heure de fin du dernier passage de cette session (0 : aucun). « Mein Zwilling » n'en refait pas un juste après. */
@@ -112,12 +112,15 @@ export function vernetzungLauf(porten = AUFTRAG_PORTEN) {
     }
     const da = await bekannteOrdres(alle, porten);
     const tueren = { ...porten, anlegen: (x) => { const z = da.get(txt(x && x.p_schluessel)); if (z) return Promise.resolve({ ...z, neu: false }); out.neu = (out.neu || 0) + 1; return porten.anlegen(x); } };
+    const heben = [];
     for (const { a, f } of alle) {
       out.faelle += 1;
       const r = await stufeHandeln({ geste: a.geste, ablauf: a.ablauf, schritt: a.schritt, schluessel: f.schluessel, ctx: f.ctx || {} }, quellen, tueren);
+      if (r.stufe === 4 && r.auftrag && r.auftrag.status === "wartet_ja" && Object.hasOwn(HEBUNGEN, a.geste)) heben.push(f.schluessel);
       const k = r.lief ? r.effekt : `nicht:${r.grund}`;
       out.ergebnisse[k] = (out.ergebnisse[k] || 0) + 1;
     }
+    await gesehenMelden(alle.map((x) => x.schluessel), porten); if (heben.length) await wartendeHeben(heben, porten);
     return out;
   })();
   return laeuft.finally(() => { laeuft = null; fertigAm = Date.now(); });

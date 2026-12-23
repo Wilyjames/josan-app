@@ -25,6 +25,11 @@ describe("la ligne de la carte sous les yeux", () => {
     expect(sucheVon({ art: "aufgabe", was: "Einweisung vorbereiten", wo: null })).toEqual(["Einweisung vorbereiten"]);
     expect(sucheVon({ was: "Bus 5 Panne: gemeldet" })).toEqual(["Bus 5"]); expect(sucheVon({ was: "XX-UE 107: TÜV läuft ab" })).toEqual(["XX-UE 107"]);
   });
+  it("le mot dans la bande de Josan au bas de la page ne compte pas : la vraie ligne, sinon rien", async () => {
+    const r = await p.evaluate(() => { const id = (e) => e && (e.id || e.tagName), band = '<section data-anker="josan-band"><button><span id="band">Projekt Zwei · Los 2</span></button></section>', mote = ["Projekt Zwei · Los 2", "Projekt Zwei"];
+      oeffne(`<div id="echt">Projekt Zwei</div>${band}`); const a = id(zeileMit(document.body, mote)); oeffne(band); return [a, id(zeileMit(document.body, mote))]; });
+    expect(r).toEqual(["echt", null]);
+  });
   it("mot entier, ligne de liste avant un titre, jamais le menu ni une ligne cachée", async () => {
     const r = await p.evaluate(() => { const id = (e) => e && (e.id || e.tagName); oeffne(`<h2>Bus 1 und andere</h2><table>${zeilen(1, 14)}</table>`); const a = [id(zeileMit(document.body, ["Bus 1"])), id(zeileMit(document.body, ["Bus 99"]))];
       oeffne('<div style="position:fixed;bottom:0"><li>Bus 1</li></div><ul style="visibility:hidden"><li>Bus 1</li></ul><ul><li id="x" style="display:none">Bus 1</li><li id="y">bus  1</li></ul>'); return [...a, id(zeileMit(document.body, ["Bus 1"]))]; });
@@ -45,6 +50,13 @@ describe("la ligne de la carte sous les yeux", () => {
     await p.evaluate(() => { zeigen(["Bus 1"]); oeffne(`<div id="v"></div><table>${zeilen(1, 80)}</table>`); }); await warte(300);
     await p.evaluate(() => { document.documentElement.style.overflowAnchor = "none"; document.getElementById("v").style.height = "3000px"; }); await warte(400);
     const o = await oben("b"); expect(o).toBeGreaterThanOrEqual(0); expect(o).toBeLessThan(780);
+    await warte(1700); await p.evaluate(() => scrollTo(0, 0)); await warte(400); expect(await y()).toBe(0);
+  });
+  it("le mot le plus précis gagne, même s'il arrive après : la personne d'en bas ne garde pas la page (Teamleiter, « Nachweis öffnen »)", async () => {
+    await p.evaluate(() => { zeigen(["Probe Hof", "P-Nora"]); oeffne('<div id="v"></div><div style="height:3000px"></div><span id="n">P-Nora</span><div style="height:900px"></div>'); });
+    await warte(300); expect(await y()).toBe(0); await warte(700); expect(await oben("n")).toBeLessThan(780);   // rien de plus précis : la personne
+    await p.evaluate(() => { document.getElementById("v").innerHTML = '<div style="height:1500px"></div><b id="h">Probe Hof</b>'; }); await warte(400);
+    const o = await oben("h"); expect(o).toBeGreaterThan(0); expect(o).toBeLessThan(780); expect(await p.evaluate(() => document.getElementById("h").dataset.suchziel)).toBe("an");
     await warte(1700); await p.evaluate(() => scrollTo(0, 0)); await warte(400); expect(await y()).toBe(0);
   });
   it("la personne touche : plus rien ne bouge ; rien de trouvé : la page reste en haut ; un ancrage de l'app : on ne remonte pas", async () => {

@@ -19,3 +19,8 @@ chaque lien du journal encore inchangé remis à vide ; fonctions retirées ; le
 
 **Mode d'emploi** : appliquer `20261217200400`, lire `select public.buero_fiche_vorschlag();`, allumer la clé, appeler une
 fois `select public.buero_fiche_vorschlag_anwenden();`. Banc : `src/__tests__/fix-profils-1216/5-abwesenheit-pglite.test.js`.
+
+## Complément du 23.12.2026 (C2-EINSTELLEN C7, migration `20261223150000`)
+Sous la même clé, `zwilling_abwesenheit_zeitraeume()` lit aussi la fiche UNIQUE possible d'un compte du bureau non relié (même courriel, sinon même
+nom), même si cette fiche porte déjà un compte Mitarbeiter. Rien n'est relié ni écrit ; deux fiches possibles : rien n'est deviné. Clé éteinte : hier.
+Banc : `src/__tests__/c2-einstellen-1223/buero-abwesenheit-pglite.test.js`.

@@ -25,7 +25,7 @@ import { clean } from "../../lib/format.js";
 import { LV_ALARM_PRAEFIX, LV_ALARM_TYP, LV_ALARM_EMPFAENGER } from "./lvLose.js";
 import { STATUS as T_STATUS, statusVon } from "./tracker.js";
 import { trackerStand } from "./trackerDaten.js";
-import { trackerParameter } from "./trackerEinstellungen.js";
+import { trackerParameter } from "./trackerEinstellungen.js"; import { rechnungenOhneLv, stornierteNr } from "./rechnungOhneLv.js";   // 23.12.2026 : ein leeres LV ist nicht « bezahlt »
 import { schalterAn } from "../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt, modellStand } from "./nachtragModell.js";   // M10-C5 D3 : un projet du Nachtrag-Modell sonne depuis le modèle
 
 export { TRACKER_SCHALTER, trackerAn } from "./trackerEinstellungen.js";
@@ -98,7 +98,8 @@ export function alarmZentrale(projekt, ctx = {}) {
   if (!lose.length) return [];
   const par = azParameter(projekt);
   const st = trackerStand(projekt, { reg: ctx.reg || [], zuordnung: ctx.zuordnung || {}, nachtraege: ctx.nachtraege || [] }, { heute: tag(ctx.heute) || "" });
-  return lose.map((l, i) => block(st.lose[i], l, par, ctx.nachtraege || []));
+  const ohneLv = rechnungenOhneLv(projekt, ctx.reg), weg = stornierteNr(ctx.reg);
+  return lose.map((l, i) => ({ ...block(st.lose[i], l, par, ctx.nachtraege || []), ...(ohneLv.length ? { ohneLv } : {}), ...(weg.size ? { storniert: weg } : {}) }));
 }
 
 /** L'Alarm-Zentrale d'UN Los (calculée sur tout le projet : le doublon de Rechnungs-Nr. se cherche sur tous les Lose, E1). */

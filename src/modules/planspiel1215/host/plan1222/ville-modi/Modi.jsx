@@ -39,7 +39,7 @@ function Womit({ d, s }) {
 }
 
 /** Le volet de décision (10.2) ; les gestes ouvrent l'écran existant, avec ses droits. */
-function Fall({ d, s, t }) {
+function Fall({ d, s, t, plan = null }) {
   return <section className="vm-fall" data-vm-fall={d.id} aria-label="Ausgewählte Entscheidung">
     <div className="vm-reihe"><h4 style={{ margin: 0, flex: 1 }}>{d.baustelle}</h4><Marke stufe={d.stufe} /></div>
     <p>{d.tag} · {d.plage} · {stdText(d.stunden)}</p>
@@ -50,6 +50,7 @@ function Fall({ d, s, t }) {
       {d.gesten.filter((g) => t.darf(g.ansicht)).map((g, i) => <Wahl key={g.ansicht} haupt={i === 0 && g.offen} data-vm-ansicht={g.ansicht} onClick={() => t.ansicht(g.ansicht)}>{g.verb}</Wahl>)}
       {d.stufe !== "bereit" && !d.vorbei ? <Wahl data-vm-varianten="" onClick={() => t.modus("szenarien")}>Möglichkeiten durchspielen</Wahl> : null}
       {d.bau ? <Wahl onClick={() => t.innen(d.bau)}>Baustelle öffnen</Wahl> : null}
+      {plan === d.id ? <Wahl haupt data-vm-zum-plan="" onClick={t.zumPlan}>Zurück zum Wochenplan</Wahl> : null}
       <Wahl data-vm-link="" onClick={() => t.link(d)}>Link kopieren</Wahl>
       <Wahl onClick={() => t.wahl({ auswahl: null })}>Schließen</Wahl>
     </div>
@@ -67,11 +68,12 @@ function Lage({ s, z, t }) {
     <div className="vm-reihe"><Wahl onClick={() => t.oeffne("g3")}>Ursache prüfen</Wahl><Wahl onClick={() => t.modus("szenarien")}>Möglichkeiten vergleichen</Wahl>{b.quellen.offen.length || s.liest ? <Wahl disabled={s.liest} data-vm-neu="" onClick={t.neu}>{s.liest ? "Wird gelesen …" : "Neu lesen"}</Wahl> : null}</div>
     {b.fries.length ? <div className="vm-fries" role="group" aria-label="Zeitraum">{b.fries.map((f) => <Wahl key={f.key} data-vm-horizont={f.key} an={z.horizont === f.key} onClick={() => t.wahl({ horizont: f.key, auswahl: null, liste: false })}>{f.wort}<small>{f.gelesen ? anzahlText(f.anzahl, "Dienst", "Dienste") : NICHT_GELESEN}</small></Wahl>)}</div> : null}
     {b.fries.filter((f) => f.key === z.horizont && f.hinweis).map((f) => <p key={f.key} className="vm-leise">{f.wort}: {f.hinweis}</p>)}
-    {b.gewaehlt ? <Fall d={b.gewaehlt} s={s} t={t} /> : null}
+    {b.gewaehlt ? <Fall d={b.gewaehlt} s={s} t={t} plan={z.plan} /> : null}
     <section><h4>Einsatzzusagen · {b.gesamt}</h4>
       <div className="vm-reihe" role="group" aria-label="Zustand">{stufen.map(([key, n]) => <Wahl key={key} data-vm-stufe={key} an={z.stufe === key} onClick={() => t.wahl({ stufe: z.stufe === key ? null : key, liste: false })}>{STUFEN[key].zeichen} {n} {STUFEN[key].wort}</Wahl>)}
         <Wahl data-vm-stufe="pruefen" an={z.stufe === "pruefen"} onClick={() => t.wahl({ stufe: z.stufe === "pruefen" ? null : "pruefen", liste: false })}>? {k.pruefen} zu prüfen</Wahl></div>
       <Dienste liste={b.dienste} mehr={z.liste} t={t} leer={z.stufe ? "Kein Dienst in diesem Zustand." : "Kein Dienst im Plan in diesem Zeitraum."} /></section>
+    <Teilweise r={s.teil} z={z} t={t} />
   </>;
 }
 
@@ -83,7 +85,7 @@ function Unternehmen({ s, z, x, t }) {
   if (!b.gelesen) return <NichtGelesen grund={b.grund} t={t} />;
   const u = x && x.unternehmen, f = x && x.fristen, neu = seitBesuch(s.vorher, b.alle);
   return <>
-    {b.gewaehlt ? <Fall d={b.gewaehlt} s={s} t={t} /> : null}
+    {b.gewaehlt ? <Fall d={b.gewaehlt} s={s} t={t} plan={z.plan} /> : null}
     <section data-vm-dienste=""><h4>{s.bezug.jetzt ? "Dienste in den nächsten 24 Std." : `Dienste · ${s.bezug.text}`} · {b.gesamt}</h4><Dienste liste={b.dienste} mehr={z.liste} t={t} leer="Kein Dienst im Plan in diesem Zeitraum." /></section>
     <section data-vm-einzelpunkte=""><h4>Einzelne Ausfallpunkte</h4>
       {!x ? <Warte /> : !u || !u.gelesen ? <><p className="vm-leise">{u ? u.grund : `${NICHT_GELESEN}.`}</p>{t.darf("plan") ? <Wahl onClick={() => t.ansicht("plan")}>Wochenplan öffnen</Wahl> : null}</> : u.verweigert ? <p className="vm-leise">{u.text}</p>
@@ -137,9 +139,31 @@ function Szenarien({ s, t }) {
     <div>{FRAGEN.map((f) => <button key={f.id} type="button" className="vm-zeile" data-vm-frage={f.id} onClick={() => t.weg(f)}><span><b>{f.frage}</b><small>{f.wo}</small></span><span aria-hidden="true">›</span></button>)}</div></>;
 }
 
+/** AU-3.9 : « Was hängt woran? » — un service, et tout ce qui tient à lui ; toucher une ligne ouvre son bâtiment. */
+function Netz({ s, z, t, b }) {
+  const alle = b.gelesen ? ordnen(s.bezug.jetzt ? imHorizont(b.alle, "t7", s.jetzt) : b.alle) : [], n = s.netz;
+  if (!b.gelesen) return <NichtGelesen grund={b.grund} t={t} />;
+  if (!b.gewaehlt) return <section data-vm-netz-wahl=""><h4>Welcher Dienst?</h4><Dienste liste={alle} mehr={z.liste} t={t} leer="Kein Dienst im Plan in diesem Zeitraum." /></section>;
+  return <section className="vm-fall" data-vm-netz={z.auswahl}><div className="vm-reihe"><h4 style={{ margin: 0, flex: 1 }}>{b.gewaehlt.baustelle}</h4><Marke stufe={b.gewaehlt.stufe} /></div><p>{b.gewaehlt.tag} · {b.gewaehlt.plage}</p>
+    {n === undefined ? <Warte /> : !n ? <p className="vm-leise">Die Verbindungen dieses Dienstes sind {NICHT_GELESEN}.</p> : n.gruppen.map((g) => <div key={g.wort} data-vm-gruppe={g.wort}><h4>{g.wort}</h4>{g.satz ? <p className="vm-leise">{g.satz}</p> : null}
+      {g.zeilen.map((x, i) => { const inhalt = <><span>{x.text}</span>{x.wort ? <span className={`vm-marke ${x.ton}`}>{x.wort}</span> : null}</>; return x.ort ? <button key={i} type="button" className="vm-zeile" onClick={() => t.oeffne(x.ort)}>{inhalt}</button> : <div key={i} className="vm-zeile">{inhalt}</div>; })}</div>)}
+    <div className="vm-reihe"><Wahl data-vm-anderer="" onClick={() => t.wahl({ auswahl: null })}>Anderer Dienst</Wahl></div></section>;
+}
+/** 10.7 : ce qui n'a abouti qu'en partie. Rien ne repart d'ici : la reprise est dans le bâtiment du responsable. */
+export function Teilweise({ r, z, t }) {
+  if (!r) return null; const l = [...(r.entscheidungen || []), ...(r.dossiers || [])], fehlt = [r.entscheidungen ? null : "Entscheidungen", r.dossiers ? null : "Abläufe"].filter(Boolean);
+  const Teil = ({ wort, ton, zeilen }) => (zeilen.length ? <div><h4><span className={`vm-marke ${ton}`}>{wort} · {zeilen.length}</span></h4>{zeilen.map((x, i) => <p key={i}>{x.text}{x.grund ? <small className="vm-leise"> · {x.grund}</small> : null}</p>)}</div> : null);
+  return <section data-vm-teil=""><h4>Nur zum Teil erledigt{fehlt.length === 2 ? "" : ` · ${l.length}`}</h4>
+    {fehlt.length ? <p className="vm-leise">{fehlt.join(" und ")}: {NICHT_GELESEN}.</p> : null}{!l.length && !fehlt.length ? <p className="vm-leise">Keine Entscheidung und kein Ablauf ist auf halbem Weg stehen geblieben.</p> : null}
+    {l.slice(0, z.liste ? l.length : 4).map((x) => { const auf = z.teil === x.id; return <div key={x.id} className={auf ? "vm-fall" : undefined}><button type="button" className="vm-zeile" data-vm-teil-zeile={x.id} aria-expanded={auf} onClick={() => t.wahl({ teil: auf ? null : x.id })}><span><b>{x.titel}</b><small>{x.fertig.length} erledigt · {x.haengt.length} nicht gelungen · {x.offen.length} offen</small></span></button>
+      {auf ? <>{[["Erledigt", "ok", x.fertig], ["Nicht gelungen", "rot", x.haengt], ["Noch offen", "gold", x.offen]].map(([wort, ton, zeilen]) => <Teil key={wort} wort={wort} ton={ton} zeilen={zeilen} />)}<Wahl haupt data-vm-teil-weiter="" onClick={() => t.oeffne(x.ort)}>{x.ort === "org.gedaechtnis" ? "Entscheidung ansehen" : "Dort weitermachen"}</Wahl></> : null}</div>; })}</section>;
+}
+
 function Organisation({ s, z, t }) {
-  const b = lageBild(s, {}), l = organisationBild(b.gelesen && s.bezug.jetzt ? imHorizont(b.alle, "t7", s.jetzt) : b.alle || [], s.profile, s);
-  return <>
+  const b = lageBild(s, { auswahl: z.auswahl }), l = organisationBild(b.gelesen && s.bezug.jetzt ? imHorizont(b.alle, "t7", s.jetzt) : b.alle || [], s.profile, s);
+  const schalter = <div className="vm-reihe" role="group" aria-label="Ansicht"><Wahl an={!z.netz} data-vm-netz-aus="" onClick={() => t.wahl({ netz: false })}>Wer trägt was?</Wahl><Wahl an={z.netz} data-vm-netz-an="" onClick={() => t.wahl({ netz: true })}>Was hängt woran?</Wahl></div>;
+  if (s.mehr && z.netz) return <>{schalter}<Netz s={s} z={z} t={t} b={b} /></>;
+  return <>{s.mehr ? schalter : null}
     <div className="vm-reihe">{ORGANISATION.filter((o) => !o.ansicht || t.darf(o.ansicht)).map((o) => <Wahl key={o.id} data-vm-org={o.id} onClick={() => (o.ort ? t.oeffne(o.ort) : t.ansicht(o.ansicht))}>{o.wort}</Wahl>)}</div>
     <section data-vm-profile=""><h4>Wer hält was · nächste 7 Tage</h4>{b.gelesen ? null : <p className="vm-leise">{b.grund}</p>}
       {(z.liste ? l : l.slice(0, 6)).map((p) => <button key={p.profil} type="button" className="vm-zeile" data-vm-profil={p.profil} onClick={() => t.oeffne(`prof.${p.profil}`)}><span><b>{p.name}</b><small>{p.vertretung ? `Vertretung (Vorschlag): ${p.vertretung}` : "keine Vertretung vorgeschlagen"}</small></span>

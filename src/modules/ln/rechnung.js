@@ -302,7 +302,7 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fi
         abgelehntAm: zrec.abgelehnt_am || zrec.ts || null,
         abgelehntVon: zrec.abgelehnt_von || zrec.von || null,
         vorschlag: kand
-          ? { nr: clean(kand.nr), betrag: kand.eingNetto, brutto: kand.brutto,
+          ? { nr: clean(kand.nr), betrag: kand.eingNetto, netto: kand.netto ?? null, brutto: kand.brutto,
               kunde: kand.kunde, status: kand.status, datum: kand.datum,
               konfidenz: rowAnrs(kand).some((a) => o.anrs.includes(a)) ? "hoch" : "mittel" }
           : (zrec.nr ? { nr: clean(zrec.nr), betrag: zrec.betrag } : null) };
@@ -317,7 +317,7 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fi
       const r = valide[0];
       const anrTreffer = rowAnrs(r).some((a) => o.anrs.includes(a));
       return { ...base, klasse: "vorschlag",
-        vorschlag: { nr: clean(r.nr), betrag: r.eingNetto, brutto: r.brutto,
+        vorschlag: { nr: clean(r.nr), betrag: r.eingNetto, netto: r.netto ?? null, brutto: r.brutto,
           kunde: r.kunde, status: r.status, datum: r.datum,
           konfidenz: anrTreffer ? "hoch" : "mittel" } };
     }
@@ -460,6 +460,25 @@ export function ausgangNummern(rechnreg) {
     .filter((r) => r && r.nr != null && String(r.nr).trim() !== "" && !istStorno(r))
     .slice()
     .sort((a, b) => String(b.nr).localeCompare(String(a.nr), undefined, { numeric: true }));
+}
+
+/** 23.12.2026 — LE MONTANT D'UNE FACTURE, pas l'argent reçu : une facture ouverte de 870 € se lisait « 0,00 € » dans les
+ *  listes et les propositions. Le netto du Rechnungsausgang ; s'il manque, l'argent reçu, nommé comme tel. */
+export function rechnungBetragText(r) {
+  const zahl = (v) => v != null && v !== "" && Number.isFinite(+v);
+  if (r && zahl(r.netto)) return `${euro(+r.netto)} netto`;
+  const ein = r ? (r.eingNetto ?? r.betrag) : null;
+  return zahl(ein) ? `${euro(+ein)} eingegangen` : "Betrag fehlt";
+}
+
+/** 23.12.2026 — LE CHANTIER D'UNE FACTURE, quand il est certain : déjà attribuée à UN Kasten, ou candidate d'UN seul.
+ *  Sinon null, et la personne choisit. (Avant : la première facture et le premier chantier de la semaine étaient
+ *  choisis d'avance, sans rapport entre eux.) */
+export function baustelleZurRechnung(eintraege, nr) {
+  const n = clean(nr); if (!n) return null;
+  const hat = (eintraege || []).filter((e) => clean(e.rechnr) === n);
+  const passt = hat.length ? hat : (eintraege || []).filter((e) => (e.vorschlag && clean(e.vorschlag.nr) === n) || (e.kandidaten || []).some((r) => clean(r && r.nr) === n));
+  return passt.length === 1 ? passt[0].bi : null;
 }
 
 /** R3.3 — Le sélecteur « Rechnung zuordnen … » d'une Baustelle : d'abord ses

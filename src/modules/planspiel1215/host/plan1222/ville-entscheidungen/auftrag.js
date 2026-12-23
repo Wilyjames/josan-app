@@ -23,15 +23,15 @@ export const tagText = (iso) => { const [y, m, d] = iso.split("-"); return `${WT
 const NEU = "neuer-auftrag";
 
 /**
- * Le monde de la semaine sans les personnes dont le titre n'est pas enregistré (7.4 : une donnée absente n'est pas un oui) ;
- * qui tient déjà un poste au plan le garde.
+ * Le monde de la semaine sans les personnes qui n'ont ni titre ni cette fonction inscrite (7.4 : une donnée absente n'est pas un oui) ;
+ * qui tient déjà un poste au plan le garde. 23.12. (ohne Sperre kein Blockieren) : un titre échu, ou absent chez qui exerce la fonction, n'écarte plus.
  */
 export function weltMitNachweis(welt) {
   const p = welt.personal || {}, haelt = new Set(liste(p.zuteilungen).map((z) => `${z.ressourceId}|${z.rolle}`));
   return { ...welt, personal: { ...p, ressourcen: liste(p.ressourcen).map((r) => {
     const f = r && r.eigenschaften && r.eigenschaften.funktionen; if (!f || Array.isArray(f)) return r;
     return { ...r, eigenschaften: { ...r.eigenschaften, funktionen: Object.fromEntries(Object.entries(f).map(([k, q]) => {
-      const ohne = haelt.has(`${r.id}|${k}`) ? [] : [...liste(q.fehlt), ...liste(q.abgelaufen)];
+      const ohne = haelt.has(`${r.id}|${k}`) || q.mitFunktion ? [] : liste(q.fehlt);
       return [k, ohne.length ? { ...q, offen: liste(q.offen).filter((s) => !ohne.some((x) => x.von === s.von && x.bis === s.bis)) } : q]; })) } };
   }) } };
 }

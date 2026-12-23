@@ -126,7 +126,7 @@ describe("les lectures W3", () => {
     expect(p.objekte.map((o) => o.id).sort()).toEqual(["nachtrag:n1", "projekt:p1"]);
     expect(gesten(von(p, "nachtrag:n1"))).toEqual([]);   // la Projektleitung ne décide pas son propre Nachtrag
     const v = vertrag(verwaltung(await lies("verwaltung", "verwaltung")));
-    expect(von(v, "dokument:d1")).toMatchObject({ zustand: "blockiert", stunden: 15 });
+    expect(von(v, "dokument:d1")).toMatchObject({ zustand: "blockiert", stunden: 15 });   // Pflichtdokument, Sperre an (Standard) : die Schichten dieser Woche sind betroffen
     expect(von(v, "austritt:m2").zustand).toBe("ok");
     const k = vertrag(kommunikation(await lies("kommunikation")));
     expect(k.objekte.map((o) => [o.name, o.stufe])).toEqual(expect.arrayContaining([["Anna Muster an Geschäftsführung", "ungelesen"], ["Problem gemeldet von Bernd Beispiel", "ungelesen"], ["Frage von Bernd Beispiel", "frage"], ["Abwesenheit – Anna Muster", "frage"], ["Schichttausch – Anna Muster", "frage"]]));

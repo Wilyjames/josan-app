@@ -7,6 +7,7 @@
 
 import { direktAn } from "../schalterDirekt.js";
 import { zeugeNeu, kopieFehler } from "../frisch.js";
+import { leseAnsichten } from "../../../planspiel1215/host/serverSicht1223.js";
 
 /** Combien d'intérieurs à la fois : au-delà de 8 le gain est faible (mesuré), et l'app doit garder des requêtes pour ses propres écrans. */
 export const GLEICHZEITIG = 8;
@@ -50,7 +51,7 @@ export const glockeLesen = (K, modul = () => import("../../../planspiel1215/host
  */
 export const vorlesen = (K) => K.einmal("vorlesen", async () => {
   const [{ innenModellAn }, { W1_QUELLEN }, { planStandAn, PLAN_STAND_ORTE }, { ansichtenVon }, listen, listeBs, merk] = await Promise.all([import("../../../../lib/planspielInnenModell1222.js"), import("../../../planspiel1215/host/innenW1Lesen1222.js"), import("../../../planspiel1215/host/planStand1222.js"), import("../../../../lib/roles.js"), import("../../../planspiel1215/host/innenListen1220.js"), import("../../../planspiel1215/host/innenListenBaustelle1220.js"), merkVon(K)]);
-  const { IQ, profil } = K, rechte = ansichtenVon(profil) || [], still = (p) => { Promise.resolve(p).catch(() => {}); };
+  const { IQ, profil } = K, rechte = leseAnsichten(ansichtenVon(profil) || [], IQ), still = (p) => { Promise.resolve(p).catch(() => {}); };
   if (!IQ || !Array.isArray(IQ.weeks) || !["plan", "ln", "berichte", "projekte"].some((v) => rechte.includes(v))) return;
   // les listes que l'hôte ajoute ensuite, par ses propres fonctions : la fenêtre de lecture du passage ne renvoie pas la même requête une seconde fois
   still(listen.innenListenQuellen("mitarbeiter", IQ, { rechte, an: direktAn })); still(listeBs.innenListenBaustelle("baustelle", IQ, { rechte, an: direktAn }));
@@ -65,13 +66,17 @@ export const vorlesen = (K) => K.einmal("vorlesen", async () => {
  * UN objet pour tout le passage (`quellenVon`), sinon `jeMerken` et `leseMerk` ne reconnaîtraient plus leurs sources. Clé éteinte ou lecture
  * tombée : `quellen` lui-même (« nicht gelesen », jamais « 0 Signale »).
  */
-export async function mitMeldungen(K, quellen, { modul = () => import("../../../planspiel1215/host/innenMeldungen1220.js") } = {}) {
+export async function mitMeldungen(K, quellen, { modul = () => import("../../../planspiel1215/host/innenMeldungen1220.js"), tot = glockeTot } = {}) {
   if (!quellen || typeof quellen !== "object" || Array.isArray(quellen) || quellen.meldungen !== undefined) return quellen;
   try {
     const m = await glockeLesen(K, modul);
+    // la lecture est tombée et l'app rend sa copie : « Signale: nicht gelesen », jamais les messages d'hier
+    if ((await tot()).length) return quellen;
     return Array.isArray(m) ? { ...quellen, meldungen: m } : quellen;
   } catch { return quellen; }
 }
+/** Les clés de la cloche dont la dernière lecture est tombée. */
+export const glockeTot = async () => { const [{ leseFehlerListe }, { istGlocke }] = await Promise.all([import("../../../../lib/leseFehler.js"), import("./luecke.js")]); return leseFehlerListe().map((f) => String(f.key)).filter(istGlocke); };
 /** IQ avec la cloche, une fois par passage pour tous les Teile. */
 export const quellenVon = (K) => { const { IQ } = K; return K.einmal("quellenMitMeldungen", () => mitMeldungen(K, IQ)); };
 
@@ -106,3 +111,5 @@ export function tankZeuge(K, { zeuge = zeugeNeu, an = null } = {}) {
 }
 /** Un échec, en clair et court (jamais une pile, jamais une valeur). */
 export const grundVon = (e) => String((e && e.message) || e || "nicht gelesen").slice(0, 150);
+/** Rien que les Tankanfragen sont tombées, et les lecteurs des maisons le demandent eux-mêmes (leur clé est allumée) : sans lecture d'avant, ce qu'ils viennent de lire se montre, avec ce trou dit. */
+export const tankSelbst = async (keys, { an = null } = {}) => keys.length > 0 && keys.every((k) => k === TANK) && (an || (await import("../../../planspiel1215/host/innenQuellen1220.js")).quellen1220An)();

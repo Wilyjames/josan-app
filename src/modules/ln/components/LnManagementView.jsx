@@ -43,7 +43,7 @@ import {
   kaestenDerWoche, kaestenImZeitraum, kaestenNachAnr, anrDerKaesten,
   tankbelegeProKasten,
   dateienVonEintrag, ungeleseneDateien, entscheidungGesperrt,
-} from "../management.js";
+} from "../management.js"; import { reOhneLnText } from "../rechnungLnPflicht.js";
 // Cahier §3/§4 (Bloc 4.3) : le fil de clarification rattaché à la Schicht.
 import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK, anhangAusDatencenter } from "../klaerung.js";
 // 04.09.2026 — qui reprend une décision LN : la MÊME liste que la porte.
@@ -179,7 +179,7 @@ export default function LnManagementView(props) {
   // box DIT « Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung ».
   const boxMonate = (b) => [b && b.von, b && b.bis].map((d) => (d ? monthKey(d) : null));
   const boxMonatZu = useGeschlosseneMonate(boxen.flatMap(boxMonate));
-  const boxZuGrund = (b) => lnLohnWirkungText(ersterZuMonat(boxMonate(b), boxMonatZu)); const reMonat = (e) => (e && e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : lnMonatAusKey(e && e.key)); const reMonatZu = useGeschlosseneMonate((mgmt.liste || []).filter((e) => e && e.needsRe).map(reMonat)); const reZuText = (e) => { const m = reMonat(e); return m && reMonatZu[m] ? `${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : ""; };   // M1.ba-03b : « RE setzen » dit le refus de la porte (hooks.js reSetzen → lnMonatVerriegeltFuer) AVANT le clic
+  const boxZuGrund = (b) => lnLohnWirkungText(ersterZuMonat(boxMonate(b), boxMonatZu)); const reMonat = (e) => (e && e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : lnMonatAusKey(e && e.key)); const reMonatZu = useGeschlosseneMonate((mgmt.liste || []).filter((e) => e && e.needsRe).map(reMonat)); const reZuText = (e) => { const m = reMonat(e); return m && reMonatZu[m] ? `${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : tt(reOhneLnText(e) || ""); };   // M1.ba-03b : « RE setzen » dit le refus de la porte (hooks.js reSetzen → lnMonatVerriegeltFuer) AVANT le clic
   // HOTFIX 21.11 (propriétaire : « le sakra canal est maintenant dans Team ») : l'onglet renvoie au fil Sakra du Team bureau (KommTeam, même règle sakraImTeam).
   const sakraTeamDa = sakraImTeam({ drole: drole || "", schreibRechte: (data && data.stammdaten && data.stammdaten.schreibrechte) || null });   const lnPapierAn = lnPapierDarf(drole || null); const [p3Dialog, setP3Dialog] = useState(null);   /* HOTFIX LN-PAPIER phase 3 : le dialogue du Leistungszeitraum */ const [lnArtKarte, setLnArtKarte] = useState(null); const [lnLeseFehler, setLnLeseFehler] = useState(false); useEffect(() => { if (!lnPapierAn) return; let weg = false; sGet("state:ln", {}).then((s) => { if (!weg) { setLnArtKarte(lnArtKarteAus(s)); setLnLeseFehler(false); } }).catch(() => { if (!weg && lnAuditFixAn()) setLnLeseFehler(true); });   /* M3 GROS-3 n°23 (clé) : l'échec de lecture se dit */ return () => { weg = true; }; }, [lnPapierAn, week && week.tag]);   // HOTFIX LN-PAPIER 12.11 (AN) : le choix du LN par Schicht (écran 07)
 
@@ -409,7 +409,7 @@ export default function LnManagementView(props) {
       titel: tt("Nachweis akzeptieren?"),
       text: lnGegenstand(e),
       details: [
-        tt("Der Haken wird auf der Baustelle gesetzt und der Sakra benachrichtigt."),
+        tt("Der Haken wird auf der Baustelle gesetzt. Wer den Nachweis geschickt hat, wird benachrichtigt."),
         tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."),
       ].join("\n"),
       gefahr: true,
@@ -438,12 +438,12 @@ export default function LnManagementView(props) {
       details: [
         `${tt("Ablehnungsgrund")}: ${tt(grundLabel(grundId))}`,
         schon ? `${tt("Notiz")}: „${schon}“` : "",
-        tt("Der Sakra wird benachrichtigt und kann den Nachweis korrigiert neu hochladen."),
+        tt("Wer den Nachweis geschickt hat, wird benachrichtigt und kann ihn korrigiert neu hochladen."),
       ].filter(Boolean).join("\n"),
       gefahr: true,
       okLabel: tt("Ja, ablehnen"),
       ...(schon ? {} : { eingabe: {
-        label: tt("Notiz an den Sakra (was genau korrigieren?)"), pflicht: true, mehrzeilig: true } }),
+        label: tt("Notiz an die Person (was genau korrigieren?)"), pflicht: true, mehrzeilig: true } }),
     });
     // Sans `eingabe`, `frage` rend un BOOLÉEN ; avec, un `{ok,text}`. Lire la
     // mauvaise forme rendrait un refus muet « accepté » (lib/frage.js l. 43).

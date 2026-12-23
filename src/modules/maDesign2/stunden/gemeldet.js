@@ -29,3 +29,5 @@ export function gemeldeteZeit(befund, e) {
   const von = m.von || roh.von || "", bis = m.bis || roh.bis || "";
   return von && bis ? { von, bis } : null;
 }
+/** 23.12.2026 — Le motif du refus d'un LN AVEC la note du bureau (« ce qu'il faut corriger ») : la carte ne montrait que le motif. */
+export const lnAblehnText = (rec) => { const t = [rec && rec.motiv, rec && rec.note].map((x) => String(x || "").trim()).filter(Boolean).join(" — "); return t ? ": " + t : ""; };

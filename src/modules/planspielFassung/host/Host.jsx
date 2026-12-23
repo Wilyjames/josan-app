@@ -7,8 +7,10 @@ import { useEffect, useRef, useState } from 'react'
 import { tt } from '../../../i18n.js'
 import { ichVon } from '../direkt/ich.js'
 import { josanAnschliessen } from '../josan/anschluss.js'
+import { josanStadtAnschliessen } from '../josanStadt/anschluss.js'
 import { gestenAnschliessen } from '../direkt/gesten/anschluss.js'
 import { buehneNeu } from './buehne.js'
+import { rechteAnschliessen, planspielRechte } from '../rechte/planspielRechte.js'
 import { bandFolgen } from './band.js'
 import { updateBegleiten } from '../../pwa/rueckkehr.js'
 import { durch } from '../../../lib/appRuht.js'
@@ -49,13 +51,15 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
   useEffect(() => updateBegleiten(), [])   // eine neue Fassung der App: nie mitten in einer Simulation, und danach wieder hier
   useEffect(() => {
     const ruhig = { schluessel: konto ? `${konto}|${profil}` : null, antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher }, M = porten.halten ? porten.halten(ruhig) : ruhig
-    const X = B.current = buehneNeu({ antrieb: M.antrieb, horcher: M.horcher, letzte: porten.letzte(konto, profil), lebt: porten.lebt, wer: konto, werJetzt: porten.wer, ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: (x) => { durch(); setB(x) }, schliessen: () => { durch(); if (zu.current) zu.current() } })
+    const X = B.current = buehneNeu({ antrieb: M.antrieb, horcher: M.horcher, letzte: porten.letzte(konto, profil), lebt: porten.lebt, wer: konto, werJetzt: porten.wer, ich: ichVon(profil), rechte: () => planspielRechte(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: (x) => { durch(); setB(x) }, schliessen: () => { durch(); if (zu.current) zu.current() } })
     if (ref.current) X.rahmenSetzen(ref.current)
     const josanAb = josanAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })
+    const josanHierAb = josanStadtAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow, stand: () => X.stand(), profil, k: ichVon(profil).k })   // la question reçoit sa réponse dans la ville ; ce qu'elle ne sait pas va à l'assistant
     const gestenAb = gestenAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })   // ein Handgriff der Stadt öffnet seinen Bildschirm
+    const rechteAb = rechteAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow, profil })   // RECHTE.planspiel, aussi quand l'Administrator le change
     window.addEventListener('message', X.nachricht); window.addEventListener('online', X.netzWieder); X.los()
     const h = document.documentElement, alt = h.style.overflow; h.style.overflow = 'hidden'
-    return () => { window.removeEventListener('message', X.nachricht); window.removeEventListener('online', X.netzWieder); josanAb(); gestenAb(); X.stop(); h.style.overflow = alt }
+    return () => { window.removeEventListener('message', X.nachricht); window.removeEventListener('online', X.netzWieder); josanAb(); josanHierAb(); gestenAb(); rechteAb(); X.stop(); h.style.overflow = alt }
   }, [profil, konto, porten])
   useEffect(() => (b.phase === 'seite' && porten.ruhe && porten.ruhe() ? ruheHalten() : undefined), [b.phase, porten])   // die Stadt deckt alles: die App dahinter zeichnet sich nicht neu
   const rahmen = (el) => { ref.current = el; if (el && B.current) B.current.rahmenSetzen(el) }   // la page parle avant la fin de son chargement

@@ -24,6 +24,7 @@ import { adresseBauen, linkAdresse } from "../../../../../../lib/navigation/adre
 import { sollAbgleich, sollNormalisieren } from "../../../../../../lib/sollBesetzung.js";
 import { funktionsCode, normFunktion } from "../../../../../../lib/funktionen.js";
 import { isX, splitUhrzeit } from "../../../../../../lib/format.js";
+import { namenWorte, planAuskunft } from "../../../../../../lib/planAuskunft1223.js";   // C2-ANSCHLUSS-PLAN : Treffpunkt, Ansprechpartner, notes, travail, numéros
 import { arbzgArbeitsMinuten } from "../../../../../../lib/pauseRegel.js";
 import { schichtZeit, uhrVon } from "../schichtZeit1223.js";
 import { gebaeude, haltepunkt, kurzVon, raumNach, wegVon } from "./_raeume.js";
@@ -197,7 +198,7 @@ export function kaestenVon(K, bauId) {
 }
 function schichtenNeu(K, passt) {
   if (!Array.isArray(K.q.weeks)) return null;
-  const aus = [];
+  const aus = [], worte = namenWorte(K.q.mitarbeiter);
   for (const w of K.q.weeks) {
     const g = istObj(w) ? kwGrenzen(isoTag(w.monday)) : null;
     if (!g || !passt(g)) continue;
@@ -212,6 +213,8 @@ function schichtenNeu(K, passt) {
           von: von || (/^\d{1,2}:\d{2}/.exec(txt(day.uhrzeit)) || [null])[0], bis: bis || null, lang: dauer(von, bis), je: netto(dauer(von, bis)), anr: txt(day.anr), pnr: txt(day.pnr),
           storniert: storniert(day), ausfall: ausfall(day), problem: /^problem$/i.test(txt(day.status)), planLn: isX(day.ln), spur: { F: "Früh", T: "Tag", S: "Spät", N: "Nacht" }[txt(b.spur).toUpperCase()] || null };
         Object.assign(s, schichtZeit({ datum: s.datum, von: s.von, bis: s.bis, heute: K.heute, uhr: K.uhr }));   // finie = passée (l'écran Durchführung), pas « datée d'hier »
+        const zumPlan = geste(K, "oeffnen", "", { view: "plan", montag: g.von, objekt: { art: "kasten", bi } });
+        s.auskunft = planAuskunft(b, d, { profil: K.profil, namen: worte, ziel: zumPlan && zumPlan.ziel, vorbei: s.vorbei || s.storniert || s.ausfall });
         const personen = [];
         liste(b.pers).forEach((r, pi) => {
           const p = istObj(r) && istObj(liste(r.perDay)[d]) ? r.perDay[d] : null;
@@ -379,7 +382,7 @@ export function schichtObjekt(K, s, { stufe = null, name = null } = {}) {
   for (const p of s.personen) if (p.maId && K.sieht(p.maId)) links.push(`mitarbeiter:${p.maId}`);
   const zeit = `${s.von || "Uhrzeit fehlt"}${s.bis ? `–${s.bis}` : ""}`, tot = s.storniert || s.ausfall;
   const leer = s.sollFehlt.reduce((n, f) => n + f.fehlt, 0) || (s.personen.length ? 0 : 1);
-  return { id: s.id, art: "schicht", name: name || s.baustelle, stufe: stufe || schichtRaum(K, s, u.bedingungen), ...u, links, unter: `${datum(s.datum)}, ${zeit}${s.spur ? `, ${s.spur}` : ""}`, kurz: `${tagKurz(s)} · ${tot ? (s.storniert ? "storniert" : "Ausfall") : kurzVon(u.bedingungen, u.zustand, { vorbei: s.vorbei, sonst: s.von || "Zeit fehlt" })}`,
+  return { id: s.id, art: "schicht", name: name || s.baustelle, stufe: stufe || schichtRaum(K, s, u.bedingungen), ...u, links, ...(s.auskunft.length ? { auskunft: s.auskunft } : {}), unter: `${datum(s.datum)}, ${zeit}${s.spur ? `, ${s.spur}` : ""}`, kurz: `${tagKurz(s)} · ${tot ? (s.storniert ? "storniert" : "Ausfall") : kurzVon(u.bedingungen, u.zustand, { vorbei: s.vorbei, sonst: s.von || "Zeit fehlt" })}`,
     bild: { nacht: nachts(s), steht: tot, leute: [...s.personen.map((p) => (p.abwesend || p.doppelt || (p.nachweisZu === "ungueltig" && !s.vorbei) || p.bestaetigt === "abgelehnt" ? "weg" : p.bestaetigt === "bestaetigt" ? "da" : "offen")), ...Array.from({ length: Math.min(4, leer) }, () => "leer")] }, weg: wegVon(u.bedingungen, { tot }) };
 }
 

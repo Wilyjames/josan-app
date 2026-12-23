@@ -281,7 +281,7 @@ describe("lectures de la source (AUS = expression d'hier)", () => {
     const i18n = readFileSync(path.join(process.cwd(), "src", "i18n.js"), "utf8");
     // 22.12 (css:v2_titel_normal_1222, AUS) : tt passe par normalTitel, qui rend `str` tel quel hors de sa table de titres
     // en MAJUSCULES et, clé AUS, toujours. L'identité se vérifie donc par le comportement (clé AUS : aucune carte posée ici).
-    expect(i18n).toMatch(/function tt\(str\) \{ return (str|normalTitel\(str\)); \}/);
+    expect(i18n).toMatch(/function tt\(str\) \{ return (str|normalTitel\((str|klartext\(str\))\)); \}/);
     expect(tt("Menü schließen")).toBe("Menü schließen");
     for (const t of TITEL_V2.keys()) expect(tt(t)).toBe(t);
   });

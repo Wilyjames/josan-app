@@ -1,8 +1,10 @@
 // Der Verlauf der App in der Form der Stadt: je Eintrag wann, woher, wohin, was, wer (Skript der Werkstatt: ausfuhr/f/verlauf.js).
 // Gelesen wird durch die Tür der App (verlaufRoh.js, lib/verlaufTabelle.js#tabelleLesen → verlauf_seite): ihre Leserechte, ihre Betragsmaske, kein Audit-Satz.
 // Lohn bleibt geschlossen: Es steht nur, dass ein Vorgang war. Ausgeschalteter oder abgeschnittener Verlauf wird gesagt, nie als „0 Einträge“ gezeigt.
+import { ohneAdresse } from '../ohneAdresse.js'
 import { berlin, kwVon } from '../kontext.js'
 import { korrekturAus } from '../korrektur.js'
+import { echteEreignisse, istEinteilung } from '../klareSaetze.js'
 export const NACH = { bestaetigung: 'einsatzleitung', plan: 'wochenplan', planung: 'wochenplan', durchfuehrung: 'baustelle', ln: 'berichte', kraftstoff: 'kraftstoff', koordination: 'signale', stammdaten: 'mitarbeiter', antraege: 'antraege', notation: 'mitarbeiter', zeitbefund: 'lohn', notifications: 'signale', chat: 'kommunikation', app: 'kommunikation', zugaenge: 'administrator', dateien: 'verwaltung', unterkunft: 'unterkunft', statistik: 'lohn', system: 'administrator', smart: 'zwilling', dossier: 'zwilling' }
 const GLEIS = { bestaetigung: 'g3', plan: 'g2', planung: 'g2', durchfuehrung: 'g4', ln: 'g5', zeitbefund: 'g6' }
 const VON = { mitarbeiter: 'mitarbeiter', einsatzleiter: 'einsatzleitung', administrator: 'administrator', kraftstoff: 'kraftstoff', ln_manager: 'berichte', projektmanager: 'projektmanager', chefin: 'chefin', material: 'material', verwaltung: 'verwaltung', fuhrpark: 'fuhrpark' }
@@ -18,11 +20,11 @@ const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).to
 export function montagAusTag(t) { const m = /^(\d\d)\.(\d\d)-(\d\d)\.(\d\d)\.(\d\d)$/.exec(t || ''); return m ? `${2000 + +m[5] - (m[2] === '12' && m[4] === '01' ? 1 : 0)}-${m[2]}-${m[1]}` : null }
 
 /** Rein: die Einträge (aufsteigend) → { ereignisse, tage, zaehl … }. `welt`: wochen (Leitstand), mitarbeiter, montag; `mod`: aktionWort, berlinZeit, kwVon. */
-export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag }, { aktionWort, berlinZeit, kwVon }) {
+export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, heute, zusage }, { aktionWort, berlinZeit, kwVon }) {
   const WO = new Map(wochen.map((w) => [w.tag, w])), MA = new Map(mitarbeiter.map((m) => [String(m.id), m.name || m.n])), nach = new Map([...MA].map(([i, n]) => [klein(n), i])), idVon = (n) => nach.get(klein(n)) || null
   const kw = (t) => { const m = montagAusTag(t); return m ? 'KW ' + kwVon(m) : t }
   const bsVon = (t, b) => { const k = (((WO.get(t) || {}).blocks) || [])[b], n = k && (Array.isArray(k.titles) ? k.titles.find(Boolean) : k.titles); return n ? String(typeof n === 'object' ? n.name || n.t || '' : n).trim() : null }
-  const aus = [], tage = {}, zaehl = { art: {}, nach: {}, profil: {} }, plus1 = (o, k) => { o[k] = (o[k] || 0) + 1 }
+  const zeilen = [], tage = {}, zaehl = { art: {}, nach: {}, profil: {} }, plus1 = (o, k) => { o[k] = (o[k] || 0) + 1 }, neuW = new Map()
   for (const z of eintraege) {
     if (!z.aktion) continue
     const ref = z.ref, r = ref && typeof ref === 'object' ? ref : {}, d = z.details && typeof z.details === 'object' ? z.details : {}, t = new Date(z.ts).toISOString(), dom = z.domaene || '', akt = z.aktion
@@ -36,7 +38,7 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag }
       const sk = /^b(\d+):t(\d+)/.exec(r.schichtKey || ''), zu = /^([\d.-]+):(\d+):(\d+):/.exec(r.zuweisungRef || ''), sch = /^([\d.-]+)_(\d+)_(\d+)/.exec(d.schicht || '')
       if (sk) { b = +sk[1]; ti = +sk[2] } if (zu) { b = +zu[2]; ti = +zu[3] } if (sch) { b = +sch[2]; ti = +sch[3] }
       const woche = (zu && zu[1]) || (sch && sch[1]) || wt, m = woche ? montagAusTag(woche) : null
-      let wo = d.baustelle || r.baustelle || (typeof d.kasten === 'string' ? d.kasten : null) || (b != null && woche ? bsVon(woche, b) : null); if (wo && typeof wo !== 'string') wo = null
+      const ohne = (x) => (typeof x === 'string' && /^[\s—–-]*$/.test(x) ? null : x); let wo = ohne(d.baustelle) || ohne(r.baustelle) || (typeof d.kasten === 'string' ? d.kasten : null) || (b != null && woche ? bsVon(woche, b) : null); if (wo && typeof wo !== 'string') wo = null
       const tag = r.schichtDatum && /^\d{4}/.test(r.schichtDatum) ? r.schichtDatum.slice(0, 10) : m && ti != null && ti >= 0 && ti < 7 ? plus(m, ti) : null
       let wann = tag ? `${TAGN[(new Date(tag + 'T12:00:00Z').getUTCDay() + 6) % 7]} ${de(tag)}` : woche ? kw(woche) : null
       let pid = d.maId || d.mitarbeiterId || (typeof d.mitarbeiter === 'string' ? (MA.has(d.mitarbeiter) ? d.mitarbeiter : idVon(d.mitarbeiter)) : null) || (dom === 'stammdaten' && typeof ref === 'string' ? ref : null) || idVon(d.person) || null
@@ -44,7 +46,6 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag }
       if (akt === 'checkin_gebucht') { e.nach = 'baustelle'; e.gleis = 'g4' }
       if (akt === 'notenvorschlag_erstellt' || /^vertrag_kontingent/.test(akt)) { pid = null; e.geschuetzt = true }
       if (d.anzahl) extra = akt === 'aufgabe_erinnert' ? zahl(d.anzahl, 'Aufgabe', 'Aufgaben') : akt === 'woche_bestaetigt' ? zahl(d.anzahl, 'Schicht', 'Schichten') : akt === 'notifications_gesendet' ? `${d.anzahl} Meldungen` : ''
-      if (akt === 'schicht_zugewiesen' || akt === 'schicht_entfernt') extra = d.funktion || ''
       if (akt === 'aenderung_uebertragen' && Array.isArray(d.nach)) extra = 'auf ' + zahl(d.nach.length, 'Tag', 'Tage')
       if (akt === 'unterkunft_entscheidung_festgehalten' && d.von) wann = d.bis ? `${de(d.von)} bis ${de(d.bis)}` : `ab ${de(d.von)}`
       if (akt === 'client_fehler') wort = wort || 'Fehler im Browser'
@@ -52,23 +53,34 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag }
       const person = pid ? MA.get(String(pid)) || null : null
       if (person && akt !== 'mitarbeiter_geaendert') e.person = person
       if (pid) e.personId = pid
-      e.wer = glocke ? null : z.akteur; if (glocke) e.geschuetzt = true
+      e.wer = glocke ? null : ohneAdresse(z.akteur); e.text = ohneAdresse(e.text); if (glocke) e.geschuetzt = true
       if (wo) e.baustelle = wo; if (tag) e.tag = tag; if (woche) e.kw = kw(woche)
       if (b != null && ti != null && m && m === montag && ti < 7) e.objekt = `schicht:${b}-${ti}`
       else if (dom === 'kraftstoff' && typeof ref === 'string' && /^[0-9a-f-]{36}$/.test(ref)) e.objekt = `anfrage:${ref}`
       else if (dom === 'unterkunft' && wo) e.objekt = `unterkunft:${wo}`
+      if (istEinteilung(dom, akt)) e.roh = { z, d, woche, b, ti }
+      if (akt === 'plan_woche_ersetzt' && e.kw) neuW.set(e.kw, t)
     }
     const kor = lohn ? null : korrekturAus(z, { tag: e.tag || null, am: berlinZeit(t).datum }); if (kor) e.korrektur = kor
-    const dt = berlinZeit(t).datum, g = tage[dt] ||= { n: 0, je: {} }; g.n++; plus1(g.je, e.nach); plus1(zaehl.art, e.art); plus1(zaehl.nach, e.nach); plus1(zaehl.profil, e.profil); aus.push(e)
+    zeilen.push(e)
   }
+  const aus = echteEreignisse(zeilen, { jahr: (heute || montag || '').slice(0, 4), heute, nameVon: (id) => MA.get(String(id)) || null, idVon, zusage, ersetzt: (k, t) => (neuW.get(k) || '') > t })
+  for (const e of aus) { const dt = berlinZeit(e.t).datum, g = tage[dt] ||= { n: 0, je: {} }; g.n++; plus1(g.je, e.nach); plus1(zaehl.art, e.art); plus1(zaehl.nach, e.nach); plus1(zaehl.profil, e.profil) }
   return { von: aus.length ? aus[0].t : null, bis: aus.length ? aus[aus.length - 1].t : null, anzahl: aus.length, tage, zaehl, ereignisse: aus }
 }
 
+/** L'état d'aujourd'hui : cette personne a-t-elle confirmé cette Schicht ? Le même juge que toute l'app (lib/woche.js) ; null : elle n'y est plus, ou rien n'est lu. */
+async function zusagen(wochen, montag) {
+  const W = await import('../../../../lib/woche.js'), w = (wochen || []).find((x) => montagAusTag(x.tag) === montag); if (!w || typeof W.bestaetigungsTorLesen !== 'function' || !W.bestaetigungsTorLesen()) return undefined
+  let l; try { l = W.weekEinsaetze(w) } catch { return undefined }
+  return (tag, b, ti, p) => { const e = tag === w.tag && l.find((x) => x.block === b && x.tag === ti && (p.id && x.maId ? String(x.maId) === String(p.id) : klein(x.name) === klein(p.n))); return e ? W.bestaetigungsStand({ ...e, monday: w.monday }) : null }
+}
+
 export const teil = {
-  name: 'verlauf', braucht: ['VERLAUFROH', 'Q', 'ST', 'IQ'], liefert: ['VERLAUF'], tabellen: [], egal: ['VERLAUF.stand'],   // die Einträge kommen durch VERLAUFROH, Plan und Stammdatei durch Q und ST ; nur eine andere Uhrzeit ist kein neuer Verlauf
+  name: 'verlauf', behaelt: true, braucht: ['VERLAUFROH', 'Q', 'ST', 'IQ'], gern: ['WOCHE'], liefert: ['VERLAUF'], tabellen: [], egal: ['VERLAUF.stand'],   // die Einträge kommen durch VERLAUFROH, Plan und Stammdatei durch Q und ST ; nur eine andere Uhrzeit ist kein neuer Verlauf
   async rechne(K) {
     const { aktionWort } = await import('../../../planspiel1215/lesen/fil.js'), { liste, abgeschnitten } = K.VERLAUFROH, berlinZeit = (t) => ({ datum: berlin(t).tag })   // dieselbe Uhr wie fil.js#berlinZeit, einmal je Minute gefragt
-    const l = (K.Q.leitstand || {}).weeks
-    return { VERLAUF: { stand: new Date(K.jetzt).toISOString(), quelle: 'Verlauf der App', abgeschnitten: !!abgeschnitten, ...verlaufForm([...liste].reverse(), { wochen: l || [], mitarbeiter: K.IQ.stammdatenMitarbeiter || K.ST.mitarbeiter || [], montag: K.montag }, { aktionWort, berlinZeit, kwVon }) } }
+    const l = (K.Q.leitstand || {}).weeks, zusage = K.werte.has('WOCHE') ? await zusagen(l, K.montag) : undefined   // WOCHE : la porte des confirmations de la semaine est posée
+    return { VERLAUF: { stand: new Date(K.jetzt).toISOString(), quelle: 'Verlauf der App', abgeschnitten: !!abgeschnitten, ...verlaufForm([...liste].reverse(), { wochen: l || [], mitarbeiter: K.IQ.stammdatenMitarbeiter || K.ST.mitarbeiter || [], montag: K.montag, heute: K.heute, zusage }, { aktionWort, berlinZeit, kwVon }) } }
   },
 }

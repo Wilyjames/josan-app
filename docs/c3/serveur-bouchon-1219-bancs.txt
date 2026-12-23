@@ -1,4 +1,4 @@
-# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 254, B : 3, C : 79, D : 48 (dont assemblage natif : 45) ; http neutre : 2 ; P (serveur possible, lancement non suivi) : 44
+# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 255, B : 3, C : 79, D : 48 (dont assemblage natif : 45) ; http neutre : 2 ; P (serveur possible, lancement non suivi) : 44
 # A = vite + config du dépôt (paieBouchonVite) ; B = configFile:false / config hors dépôt (NON PROUVÉ) ; C = processus fils (K-WACHE-FILS, noms) ; D = http(s) qui sert src/ ou dist/ (NON PROUVÉ) ; Dnatif = ceux de D qui assemblent aussi en natif (K-NATIF-GARDE, noms) ; P = lancement de processus non suivi (K-REVUE-4 D1)
 # À LA FUSION DANS UN TRAIN : régénérer (--graphe, puis sans argument) — l'arbre du train diffère de cette branche (ex. c2-langsam-c1-1219/langsam-c1-1219-chromium, absent ici)
 # LIMITES (décision C3, K-REVUE-4 00:13Z) : après L1 et L2, une NOUVELLE forme de lancement de la même famille va en réserve R (ici), sans bloquer, SAUF si un VRAI banc du dépôt s'échappe.

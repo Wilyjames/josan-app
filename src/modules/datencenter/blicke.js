@@ -224,7 +224,9 @@ export function situationenAus({ eintraege = [], zeiger = null, lage = null, sta
     && !(Array.isArray(e.zeiger) && e.zeiger.some(offen)));
   const fehlendeQuellen = stand && Array.isArray(stand.fehlendeQuellen) ? stand.fehlendeQuellen.slice() : null;
   const anzahl = (vorschlaege ? vorschlaege.length : 0) + (deckung ? deckung.length : 0) + ohneZeiger.length;
-  return { vorschlaege, deckung, ohneZeiger, fehlendeQuellen, anzahl };
+  // C2-ROLLEN16 (23.12) : pourquoi la Deckung n'est pas mesurée (les domaines que ce profil n'a pas lus)
+  const deckungFehlt = lage && lage.stand && Array.isArray(lage.stand.fehlendeQuellen) ? lage.stand.fehlendeQuellen.slice() : null;
+  return { vorschlaege, deckung, ohneZeiger, fehlendeQuellen, anzahl, deckungFehlt };
 }
 
 // ------------------------------------------------------------

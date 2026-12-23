@@ -3,10 +3,10 @@
 //  erreur répétée → expliquée → « Bereich anhalten » écrit au serveur → rendu ; moteur arrêté → dit ; nombres vieillis → gestes retenus.
 //  node scripts/planspiel-ville-autopilot-1222/lage.mjs --karte <CLES….tsv> --fehler [--dist <build>] [--aus <captures>]
 // ============================================================
-import { bank, KEY, AUS, arg, q, soll, kat, stufe, hinein, rot, rotPlus } from "./saat.mjs";
+import { bank, KEY, BILD, AUS, arg, q, soll, kat, stufe, hinein, rot, rotPlus } from "./saat.mjs";
 const netz = async () => { const r = (await q("select stufe from public.zwilling_selbststaendigkeit where bereich = 'ablaeufe' order by version desc limit 1"))[0]; return r ? r.stufe : null; };
 try {
-  await bank.kartePosen([KEY], []);
+  await bank.kartePosen([KEY, BILD], ["planspiel:fassung_1223"]);
   for (const breite of [1440, 390]) {
     const s = await bank.sitzung({ drole: "chefin", breite, skala: breite === 390 ? 2 : 1 }), p = s.page, wie = await hinein(s, "org.haende"); await p.waitForSelector('[data-haus="ap.netz"]', { timeout: 20000 }); await s.ruhig(8000);
     soll(`${breite} : les Hände ouvertes`, /^clic/.test(wie), wie); await p.click('[data-haus="ap.netz"]'); await p.waitForTimeout(400);

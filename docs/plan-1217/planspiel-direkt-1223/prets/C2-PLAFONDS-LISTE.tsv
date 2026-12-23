@@ -1,0 +1,452 @@
+klasse	ablauf	titel	schritte	grund
+a	D1.abwesenheit.auNachreichen	Mitarbeiter reicht die AU nach	abwesenheit.auNachreichen=a	Handlung des Mitarbeiters selbst
+a	D1.abwesenheit.entscheiden	Büro entscheidet über eine Abwesenheit — Folgen	abwesenheit.entscheidTor=a abwesenheit.urlaubVerbuchen=selbst abwesenheit.entscheidMaBenachrichtigen=selbst	Die Tür schreibt nie allein: der Schreiber ist der Zustand des offenen Fensters (App.jsx) | Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+a	D1.abwesenheit.gespraechBestaetigen	Mitarbeiter bestätigt den Gesprächstermin	abwesenheit.gespraechTerminBestaetigen=a	Handlung des Mitarbeiters selbst
+a	D1.abwesenheit.krankAusDurchfuehrung	Krank gemeldet in der Durchführung — Krankmeldung zu klären	abwesenheit.krankAusDurchfuehrungAnlegen=a abwesenheit.krankAusDurchfuehrungZuruecknehmen=a	Krankmeldungen sind Gesundheitsdaten (Art. 9 DSGVO): nur von Hand
+a	D1.abwesenheit.maAntragZurueckziehen	Mitarbeiter zieht seinen offenen Antrag zurück	abwesenheit.antragZurueckziehen=a	Handlung des Mitarbeiters selbst
+a	D1.abwesenheit.maUrlaubAenderung	Mitarbeiter beantragt eine Änderung seines genehmigten Urlaubs	abwesenheit.urlaubAenderungBeantragen=a	Handlung des Mitarbeiters selbst
+a	D1.abwesenheit.urlaubAenderungEntscheiden	Verwaltung entscheidet die Urlaubsänderung	abwesenheit.urlaubAenderungAnnehmen=a	Die Tür schreibt nie allein: der Schreiber ist der Zustand des offenen Fensters (App.jsx)
+a	D1.app.abwesenheitAbgleich	Abwesenheiten beim Öffnen des Plans abgleichen	app.abwesenheitAbgleichen=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.abwesenheitTelefon	Telefonisch gemeldete Abwesenheit erfassen	app.abwesenheitTelefonischErfassen=a	Die Antwort kam per Telefon oder WhatsApp zu einem Menschen: der Zwilling hat diesen Kanal nicht
+a	D1.app.aenderungUebertragen	Änderungen auf andere Tage übertragen	app.schichtFeldSetzen=a app.aenderungUebertragen=a app.duplizierenRueckgaengig=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.arbzgAusnahme	ArbZG-Ausnahme setzen und Schicht eintragen	app.arbzgAusnahmeSetzen=a app.schichtZelleSetzen=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb | Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.assistentMeldung	Meldung über den Josan-Assistenten senden	app.assistentMeldungSenden=a	Die Türen des Assistenten werden im offenen Fenster gebaut (Wochen, updateWeek): kein Schreibweg außerhalb
+a	D1.app.baustelleLoeschen	Baustelle / Zeile löschen	app.baustellenZeileLoeschen=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.baustellenAdressen	Baustellen-Adressen für die km-Berechnung pflegen	app.baustellenAdresseSetzen=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+a	D1.app.demoLadenModule	Demo laden — Module säen	app.demoLadenModule=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.einsatzplanungEntfernen	Gesamte Einsatzplanung entfernen	app.einsatzplanungEntfernen=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+a	D1.app.erloesZuordnen	Erlös einer Baustelle zuordnen	app.rechnungsNrAmKastenSetzen=a app.rechnungsVorschlagUebernehmen=a app.leistungszeitraumSetzen=a app.leistungszeitraumZuruecksetzen=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+a	D1.app.ersatzKette	Ersatz über die Ersatzkette einplanen	app.ersatzSchichtUebernehmen=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.ersterStart	Erster Start ohne Daten	app.leerStarten=a app.planFolgenAbleiten=selbst	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb | Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+a	D1.app.excelImport	Wochenplan aus Excel / SharePoint importieren	app.sharepointImportieren=a app.excelImportieren=a app.planFolgenAbleiten=selbst	Die Datei des Imports liegt nur in der Vorschau des offenen Fensters | Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+a	D1.app.istZeitEntscheiden	Gemeldete Ist-Zeiten entscheiden	app.istZeitBestaetigen=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+a	D1.app.josanHandeln	Josan im Plan handeln lassen	app.josanTuerHandeln=a	Die Türen des Assistenten werden im offenen Fenster gebaut (Wochen, updateWeek): kein Schreibweg außerhalb
+a	D1.app.kastenAusstatten	Baustellenkasten ausstatten	app.kastenHinweisSetzen=a app.schichtenAnlegen=a app.sollbesetzungSpeichern=a app.schichtZusatzSetzen=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.kastenDuplizieren	Baustellenkasten duplizieren	app.kastenDuplizieren=a app.baustellenNameSetzen=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.kontingentFreigabe	Vertrags-Kontingent beim Eintragen freigeben	app.schichtZelleSetzen=a app.kontingentFreigeben=a app.schichtZelleSetzen=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie | Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+a	D1.app.kostenmodell	Kostenmodell und Marge-Ziel pflegen	app.pauschaleAnlegen=a app.pauschaleEntfernen=a app.margeZielSetzen=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+a	D1.app.kraftstoffAuswertung	Kraftstoff auswerten und Tankbelege zuordnen	app.kraftstoffParameterSetzen=a app.kraftstoffWocheBerechnen=a app.tankbelegZuordnen=a app.tankbelegZuordnungAufheben=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb | Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.kraftstoffWoche	Kraftstoff der Wochen nachrechnen	app.kraftstoffWochenBerechnen=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.krankmeldung	Krankmeldung bestätigen	app.krankmeldungBestaetigen=a	Krankmeldungen sind Gesundheitsdaten (Art. 9 DSGVO): nur von Hand
+a	D1.app.maAntragSonstige	Gespräch, Vorschuss, Tausch oder sonstiger Antrag (Formular)	app.gespraechAnfragen=a app.sonstigenAntragStellen=a app.vorschussBeantragen=a app.schichttauschAnfragen=a	Handlung des Mitarbeiters selbst
+a	D1.app.maDispoChat	Mit der Disposition schreiben	app.dispoMitteilungenGelesen=a app.dispoNachrichtSenden=a app.dispoNachrichtBearbeiten=a app.dispoNachrichtLoeschen=a	Handlung des Mitarbeiters selbst
+a	D1.app.maErsteinrichtung	Erste Anmeldung des Mitarbeiters	app.ersteinrichtungAbschliessen=a app.ersteinrichtungUeberspringen=a	Handlung des Mitarbeiters selbst
+a	D1.app.maFahrgemeinschaft	Fahrgemeinschaft zusagen, absagen, Problem melden	app.fgEmpfangBestaetigen=a app.fgZusageZurueckziehen=a app.fgMitfahrtAbsagen=a app.fgProblemMelden=a	Handlung des Mitarbeiters selbst
+a	D1.app.maFahrzeug	Panne melden / Fahrzeug anfragen	app.panneMelden=a app.fahrzeugAnfragen=a	Handlung des Mitarbeiters selbst
+a	D1.app.maKrank	Krankmeldung (Mitarbeiter)	app.krankMelden=a	Handlung des Mitarbeiters selbst
+a	D1.app.maMaterialNichtErhalten	Material nicht erhalten melden	app.materialNichtErhaltenMelden=a	Handlung des Mitarbeiters selbst
+a	D1.app.maNachweise	Eigene Nachweise hinterlegen	app.nachweisHinterlegen=a app.eigenenNachweisEntfernen=a	Handlung des Mitarbeiters selbst
+a	D1.app.maProfilPflegen	Eigenes Profil pflegen (Mitarbeiter)	app.startpunktAendern=a app.telefonAendern=a app.geburtstagSetzen=a app.notfallkontaktSetzen=a app.maProfilfotoAendern=a app.maProfilfotoEntfernen=a app.maPasswortAendern=a	Handlung des Mitarbeiters selbst
+a	D1.app.maSchichtAntwort	Schicht aus der Glocke beantworten	app.schichtBestaetigenAusGlocke=a app.schichtAblehnenAusGlocke=a	Handlung des Mitarbeiters selbst
+a	D1.app.maUnterkunftProblem	Unterkunft-Problem melden	app.unterkunftProblemMelden=a	Handlung des Mitarbeiters selbst
+a	D1.app.maUrlaub	Urlaub beantragen (Mitarbeiter)	app.urlaubBeantragen=a	Handlung des Mitarbeiters selbst
+a	D1.app.maVerfuegbarkeit	Verfügbarkeit melden	app.verfuegbarkeitUmschalten=a	Handlung des Mitarbeiters selbst
+a	D1.app.maZeitMeldung	Tag nachmelden / Stunden reklamieren	app.zeitMeldungEinreichen=a	Handlung des Mitarbeiters selbst
+a	D1.app.manuelleRechnung	Manuell erfasste Rechnung pflegen	app.manuelleRechnungBezahltUmschalten=a app.manuelleRechnungEntfernen=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+a	D1.app.materialLager	Lager-Inventar und Verbrauch führen	app.inventarArtikelSpeichern=a app.verbrauchsartSetzen=a app.materialVerbrauchBuchen=a app.materialVerbrauchZuruecknehmen=a app.stornoMaterialPositionEntfernen=a	Ein Fakt vor Ort (Anwesenheit, Durchführung): nur wer dort war, stellt ihn fest | Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.materialPlanen	Material im Wochenplan planen	app.materialPositionHinzufuegen=a app.materialPositionSetzen=a app.materialPositionLoeschen=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.materialWoche	Material der Woche planen	app.materialPositionHinzufuegen=a app.materialPositionAendern=a app.materialPositionLoeschen=a app.materialTagesNachrichtSenden=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie | Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState)
+a	D1.app.meinZugang	Eigenen Zugang pflegen (Disposition)	app.kontoInfoSpeichern=a app.dispoProfilfotoHochladen=a app.dispoProfilfotoEntfernen=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb | Die Datei wählt ein Mensch auf seinem Gerät
+a	D1.app.mitAutoPlanen	Spalte « mit Auto » pflegen	app.mitAutoSetzen=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.mitarbeiterUmbenennen	Mitarbeiter umbenennen	app.mitarbeiterUmbenennen=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+a	D1.app.nachweisVerwaltung	Nachweis eines Mitarbeiters löschen	app.nachweisLoeschen=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+a	D1.app.optimierung	Optimierungs-Vorschläge prüfen	app.optimierungAblehnen=a	Ein Vorschlag des Zwillings wird von einem Menschen abgelehnt: der Zwilling lehnt sich nicht selbst ab
+a	D1.app.passwortAendern	Eigenes Passwort ändern	app.passwortAendern=a	Ein Passwort darf der Zwilling weder kennen noch vergeben
+a	D1.app.personEntfernen	Mitarbeiter aus Schicht entfernen	app.zelleLeeren=a einsatzsteuerung.planAnAlleSenden=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie | Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState)
+a	D1.app.planVersand	Wochenplan an die Mitarbeiter senden	app.waPlanAnAlleSenden=a app.waSendezeitSetzen=a	Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState) | Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+a	D1.app.rechnungManuell	Rechnung manuell für einen Einsatzzeitraum erfassen	app.rechnungManuellErfassen=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+a	D1.app.rechnungRegister	Rechnungsausgang laden oder entfernen	app.rechnungsausgangImportieren=a app.rechnungsausgangEntfernen=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+a	D1.app.schichtLoeschen	Schicht löschen	app.schichtLoeschen=a app.duplizierenRueckgaengig=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.schichtStornieren	Schicht-Status setzen / stornieren	app.schichtStatusSetzen=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.schichttausch	Genehmigten Schichttausch im Plan eintragen	app.schichttauschEintragen=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.app.tagDuplizieren	Tag duplizieren	app.tagDuplizieren=a app.duplizierenRueckgaengig=a einsatzsteuerung.planAnAlleSenden=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie | Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState)
+a	D1.app.wocheAbrechnen	Woche abrechnen	app.wocheAbrechnen=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+a	D1.app.wocheAnlegen	Woche anlegen und Ableitungen nachführen	app.wocheAnlegen=a app.planFolgenAbleiten=selbst	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie | Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+a	D1.app.wocheKopieren	Woche in die Folgewoche kopieren	app.wocheKopieren=a app.planFolgenAbleiten=selbst einsatzsteuerung.planAnAlleSenden=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie | Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an | Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState)
+a	D1.app.wochenplanAufbauen	Wochenplan aufbauen und besetzen	app.wocheAnlegen=a app.kastenAnlegen=a app.baustellenNameSetzen=a app.baustellenAdresseSetzen=a app.tagAktivieren=a app.schichtFeldSetzen=a app.kundeMerken=a app.personenZeileHinzufuegen=a app.schichtZelleSetzen=a einsatzsteuerung.planAnAlleSenden=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie | Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState)
+a	D1.app.zwilling	Zwilling durchspielen und übernehmen	app.zwillingUebernehmen=a app.zwillingFertig=a einsatzsteuerung.planAnAlleSenden=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb | Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie | Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState)
+a	D1.befehle.durchfuehrung	Durchführung feststellen	befehle.durchfuehrungAbschliessen=a	Ein Fakt vor Ort (Anwesenheit, Durchführung): nur wer dort war, stellt ihn fest
+a	D1.befehle.materialAusgabe	Material ausgeben (ohne Aufrufer)	befehle.materialAusgeben=a	Ein Fakt vor Ort (Anwesenheit, Durchführung): nur wer dort war, stellt ihn fest
+a	D1.befehle.schichtAendern	Einsatztabelle per Befehl ändern (ohne Aufrufer)	befehle.schichtAendern=a	Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+a	D1.befehle.tankAnfrage	Kraftstoff-Anfrage einreichen (ohne Aufrufer)	befehle.tankAnfrageEinreichen=a	Handlung des Mitarbeiters selbst
+a	D1.bestaetigung.ablehnungKorrigieren	Abgelehnte Schicht nachträglich bestätigen	bestaetigung.ablehnungKorrigieren=a	Die Antwort kam per Telefon oder WhatsApp zu einem Menschen: der Zwilling hat diesen Kanal nicht
+a	D1.bestaetigung.erinnern	Unbestätigte erinnern	bestaetigung.alleErinnern=a	Die Tür erhöht nur die Mahnstufe; die Erinnerung selbst geht über WhatsApp und die Mitteilungen der Ansicht
+a	D1.bestaetigung.maAntwortet	Mitarbeiter beantwortet seine Schichten	bestaetigung.schichtBeantworten=a	Handlung des Mitarbeiters selbst
+a	D1.bestaetigung.wocheBestaetigen	Wochenplan als Ganzes bestätigen	bestaetigung.wocheBestaetigen=a bestaetigung.wochenprojektionNachWoche=selbst	Handlung des Mitarbeiters selbst | Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+a	D1.dispoteam.checkinKorrektur	Check-in-Korrektur vorschlagen	dispoteam.checkinKorrigieren=a	Ein Fakt vor Ort (Check-in, Ankunft): nur wer dort war, stellt ihn fest
+a	D1.dispoteam.checkinPruefung	Check-in-Korrektur prüfen (anderer Prüfer)	dispoteam.checkinKorrekturUebernehmen=a dispoteam.checkinKorrekturVerwerfen=a	Ein Fakt vor Ort (Check-in, Ankunft): nur wer dort war, stellt ihn fest
+a	D1.dispoteam.namenVerwalten	Namen der Disposition verwalten	dispoteam.anzeigenameFuerAndere=a	Eine persönliche Angabe (Status, Name, Stimme, Zusage, Bestätigung) gibt nur die Person selbst
+a	D1.dispoteam.profil	Eigenes Team-Profil und Gerät	dispoteam.statusSetzen=a dispoteam.anzeigenameSetzen=a dispoteam.pushAktivieren=a dispoteam.pushDeaktivieren=a	Eine persönliche Angabe (Status, Name, Stimme, Zusage, Bestätigung) gibt nur die Person selbst | Push erlaubt nur das Gerät des Menschen (Berechtigung des Browsers)
+a	D1.durchfuehrung.praesenzKontrolle	Präsenz-Kontrolle: korrigieren, bestätigen, abschließen	durchfuehrung.anwesenheitSetzen=a durchfuehrung.situationBestaetigen=a durchfuehrung.kontrolleAbschliessen=a durchfuehrung.kontrolleWiederOeffnen=a	Ein Fakt vor Ort (Anwesenheit, Durchführung): nur wer dort war, stellt ihn fest
+a	D1.durchfuehrung.sakraMeldung	Sakra meldet das Team vom Handy	durchfuehrung.sakraMelden=a	Handlung des Mitarbeiters selbst
+a	D1.einsatzsteuerung.planPerWhatsapp	Plan per WhatsApp senden und Sendezeit setzen	einsatzsteuerung.planPerWhatsappGesendetMarkieren=a	Ob die WhatsApp-Nachricht wirklich ging, weiß nur, wer sie geschickt hat
+a	D1.einsatzsteuerung.schichtDetailPflegen	Schicht-Detail und Nachweis vorbereiten	einsatzsteuerung.kastenEigentumSetzen=a einsatzsteuerung.kastenKundeSetzen=a einsatzsteuerung.schichtKontaktPflegen=a einsatzsteuerung.materialStatusSetzen=a einsatzsteuerung.planAnAlleSenden=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie | Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState)
+a	D1.einsatzsteuerung.wochePlanenUndSenden	Woche planen und an alle senden	einsatzsteuerung.importBestaetigen=a einsatzsteuerung.kastenAusSatzAnlegen=a einsatzsteuerung.zelleNameWaehlen=a einsatzsteuerung.planAnAlleSenden=a	Die Datei des Imports liegt nur in der Vorschau des offenen Fensters | Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie | Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState)
+a	D1.koordination.befundWiederkehr	Wiederkehrender Fakt wird zur Aufgabe	koordination.faktenGesehen=a	Gelesen oder gesehen hat es nur, wer es gelesen hat
+a	D1.koordination.berichtHochmelden	Abteilung meldet ihren Bericht hoch	koordination.berichtSpeichern=a	Handlung der Abteilung selbst: der Zwilling schreibt nicht in ihrem Namen
+a	D1.koordination.leserBreiteMerken	D1.koordination.leserBreiteMerken	koordination.leserBreiteMerken=a	Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie
+a	D1.koordination.zielRueckmelden	Abteilung meldet ihr Ziel als erledigt	koordination.zielRueckmelden=a	Handlung der Abteilung selbst: der Zwilling schreibt nicht in ihrem Namen
+a	D1.ma-einreichen.antragEinreichen	Mitarbeiter reicht einen Antrag ein	ma-einreichen.antragEinreichen=a abwesenheit.antragErfassenTor=a	Handlung des Mitarbeiters selbst
+a	D1.ma-profil.fahrgemeinschaft	Mitarbeiter antwortet auf seine Fahrgemeinschaft	ma-profil.fgEmpfangBestaetigen=a	Handlung des Mitarbeiters selbst
+a	D1.ma-profil.fahrzeug	Mitarbeiter meldet Panne oder fragt ein Fahrzeug an	ma-profil.panneMelden=a	Handlung des Mitarbeiters selbst
+a	D1.ma-profil.meineDaten	Mitarbeiter pflegt seine Daten	ma-profil.startpunktAendern=a	Handlung des Mitarbeiters selbst
+a	D1.ma-profil.nachweise	Mitarbeiter hinterlegt Nachweise	ma-profil.nachweisHinzufuegen=a ma-profil.nachweisDateiNachreichen=a ma-profil.nachweisEntfernen=a	Handlung des Mitarbeiters selbst
+a	D1.ma-profil.unterkunft	Mitarbeiter meldet ein Problem in der Unterkunft	ma-profil.unterkunftProblemMelden=a	Handlung des Mitarbeiters selbst
+a	D1.ma.istZeit	Mitarbeiter meldet seine Ist-Zeit	ma.istZeitMelden=a	Handlung des Mitarbeiters selbst
+a	D1.ma.leistungsnachweis	Mitarbeiter lädt den Leistungsnachweis hoch	ma.lnHochladen=a ma.lnEntfernen=a	Handlung des Mitarbeiters selbst
+a	D1.ma.psaAusgabe	Mitarbeiter unterschreibt den PSA-Erhalt	ma.psaAusgabeUnterschreiben=a	Eine Unterschrift oder ein Abzeichnen wird nie vertreten
+a	D1.ma.schichtTag	Mitarbeiter am Schichttag (vor Ort, PSA, Team)	ma-design.checkinMelden=a ma.fahrtStatusMelden=a ma.psaBestaetigen=a ma.sakraTeamMelden=a ma-design.materialNichtErhalten=a	Handlung des Mitarbeiters selbst
+a	D1.ma.wocheBestaetigen	Mitarbeiter beantwortet seine Woche	ma.schichtBeantworten=a	Handlung des Mitarbeiters selbst
+a	D1.maB3.materialUebergabe	Material-Übergabe am Einsatzort bestätigen	maB3.materialUebergabeAnnehmen=a	Handlung des Mitarbeiters selbst
+a	D1.maB3.tankAnfrage	Kraftstoff anfragen	maB3.tankAnfrageStellen=a maB3.tankAnfrageKorrigieren=a	Handlung des Mitarbeiters selbst
+a	D1.maB3.tankNotfall	Notfall-Tankung nachträglich melden	maB3.tankNotfallEinreichen=a	Handlung des Mitarbeiters selbst
+a	D1.maDesign2.kannNicht	Schicht absagen (Kann nicht)	maDesign2.kannNicht=a	Handlung des Mitarbeiters selbst
+a	D1.maDesign2.planAntworten	Wochenplan beantworten	maDesign2.schichtUnsicher=a maDesign2.schichtBestaetigen=a	Handlung des Mitarbeiters selbst
+a	D1.maDesign2.zeitMeldung	Zeiten nachmelden oder reklamieren	maDesign2.tagNachmelden=a	Handlung des Mitarbeiters selbst
+a	D1.maHeute.autopilotEinspruch	Automatischen Schritt stoppen	maHeute.autopilotEinspruch=a	Handlung des Mitarbeiters selbst
+a	D1.maHeute.fahrgemeinschaft	Fahrgemeinschaft beantworten	maDesign2.fgIchKomme=a	Handlung des Mitarbeiters selbst
+a	D1.maHeute.schichtDurchfuehren	Schichttag durchführen	maDesign2.psaBestaetigen=a maHeute.ichBinVorOrt=a maDesign2.praesenzMelden=a maDesign2.istZeitErfassen=a maDesign2.lnHochladen=a	Handlung des Mitarbeiters selbst
+a	D1.maTeamB1.dispoFaden	Mit der Disposition schreiben	maTeamB1.dispoNachrichtSenden=a maTeamB1.dispoNachrichtBearbeiten=a	Handlung des Mitarbeiters selbst
+a	D1.maTeamB1.fuerDich	Offene Punkte « Für dich » erledigen	maTeamB1.checklisteSenden=a	Handlung des Mitarbeiters selbst
+a	D1.maTeamB1.pushProbeSenden	Testbenachrichtigung nach dem Einschalten senden	maTeamB1.pushProbeSenden=a	Handlung des Mitarbeiters selbst
+a	D1.maTeamB1.teamChat	Im Team-Chat schreiben	maTeamB1.privatChatOeffnen=a maTeamB1.nachrichtSenden=a	Handlung des Mitarbeiters selbst
+a	D1.maTeamB2.gruppe	In der Gruppe lesen, bestätigen, schreiben	maTeamB2.unterweisungBestaetigen=a maTeamB2.gruppeNachrichtSenden=a	Handlung des Mitarbeiters selbst
+a	D1.maTeamB2.sakraKanal	Im Sakra-Kanal schreiben	maTeamB2.sakraKanalSenden=a	Handlung des Mitarbeiters selbst
+a	D1.maTeamB2.schwarzesBrett	Aushänge lesen und bestätigen	maTeamB2.aushangBestaetigen=a maTeamB2.aushangBestaetigungZuruecknehmen=a	Handlung des Mitarbeiters selbst
+a	D2.anschlaege.erinnern	An unbestätigten Aushang erinnern	anschlaege.erinnern=a	Die Erinnerung baut der Hook der offenen Ansicht (Lesestand der Liste): kein Schreiber außerhalb davon
+a	D2.anschlaege.lesebestaetigung	Aushang lesen und bestätigen	anschlaege.aushangGelesen=a	Handlung des Mitarbeiters selbst
+a	D2.bautagebuch.eintrag	Bautagebuch-Eintrag der Schicht schreiben	bautagebuch.eintragSpeichern=a	Handlung des Mitarbeiters selbst
+a	D2.dokumentation.schwellen	Schwellen der Dokumentation festlegen	dokumentation.schwellenSpeichern=a
+a	D2.ln.einreichung	Leistungsnachweis einreichen (Mitarbeiter/Sakra)	ln.lnEinreichen=a ln.lnEinreichungEntfernen=a	Handlung des Mitarbeiters selbst
+a	D2.ln.korrekturGrundListe	Korrektur-Gründe als Auswahlliste einstellen	ln.korrekturGrundListeSetzen=a
+a	D2.ln.zahlungseingang	Zahlungseingang einer Rechnung erfassen	ln.zahlungseingangSetzen=a	Ob Geld eingegangen ist, ist ein Fakt des Kontos: nur wer es sieht, trägt es ein
+a	D2.notation.barem	Bewertungsschema einstellen	notation.regelnSpeichern=a
+a	D2.notation.durchfuehrungMalus	Nicht durchgeführte Schicht senkt die Note (Kaskade)	notation.bewertungEinmalig=a notation.bewertungZuruecknehmen=a notation.puenktlichkeitStornieren=a
+a	D2.notation.objektivePunkte	Objektive Notenpunkte von Hand buchen und zurücknehmen	notation.bewertungHinzufuegen=a notation.bewertungLoeschen=a
+a	D2.notation.puenktlichkeitVorschlag	Check-in erzeugt Pünktlichkeits-Notenvorschlag	notation.puenktlichkeitVorschlagen=a
+a	D2.notation.stellungnahmeBeantworten	Mitarbeiter beantwortet die Stellungnahme	notation.stellungnahmeAntworten=a
+a	D2.projektierung.dossierAblegen	Geprüftes Projektierungs-Dossier als PDF im Dokumentenregister ablegen	projektierung.pdfAblegen=a	Das PDF oder die Datei entsteht in der offenen Ansicht (Druckmotor, Gerät): ohne sie nichts abzulegen oder zu senden
+a	D2.tagesbericht.ablaufEinrichten	Ablauf anlegen und starten	tagesbericht.ablaufVorlageSpeichern=a tagesbericht.qeAnlegen=a tagesbericht.ablaufStarten=a tagesbericht.folgeSchrittAusfuehren=a
+a	D2.tagesbericht.ablaufFuehren	Abläufe führen: Dossier steuern und Netz-Motor entscheiden	tagesbericht.ablaufDossierLeitung=a tagesbericht.netzMotorEntscheiden=a tagesbericht.netzPausieren=a tagesbericht.netzFortsetzen=a	Steuert, was der Zwilling allein darf (Dauerauftrag, Lernen, Netz-Motor, Regler des Netzes): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr
+a	D2.tagesbericht.ablaufSchritt	Ablauf-Schritt erledigen und weitergeben	tagesbericht.anhangHochladen=a tagesbericht.anhangEntfernen=a tagesbericht.ablaufSchrittWeitergeben=a
+a	D2.tagesbericht.auftragAbteilung	Abteilung eines Auftrags festlegen	tagesbericht.auftragAbteilungSetzen=a
+a	D2.tagesbericht.auftragAnnehmen	Auftrag quittieren oder in die eigenen Aufgaben übernehmen	tagesbericht.auftragQuittieren=a tagesbericht.meinZwillingAuftragUebernehmen=a
+a	D2.tagesbericht.auftragGeben	Auftrag an eine Person senden	tagesbericht.auftragSenden=a
+a	D2.tagesbericht.datenschutzSelbst	Eigene Einträge schwärzen (Verlauf, Stufen)	tagesbericht.verlaufSchwaerzen=a tagesbericht.stufenSchwaerzen=a
+a	D2.tagesbericht.dialogAntworten	Auf eine Rückmeldung antworten oder Stellung nehmen	tagesbericht.rueckmeldungAntworten=a tagesbericht.rueckmeldungKorrigieren=a
+a	D2.tagesbericht.dialogGF	Rückmeldung der Geschäftsführung und Punkte schließen	tagesbericht.rueckmeldungSchreiben=a tagesbericht.gfPunktErledigen=a tagesbericht.leitungSchwaerzen=a
+a	D2.tagesbericht.erinnerungNachziehen	Fehlenden Tagesbericht von Hand anmahnen (QM)	tagesbericht.erinnerungSenden=a
+a	D2.tagesbericht.fristErledigen	Frist erledigen	tagesbericht.fristErledigen=a
+a	D2.tagesbericht.fristenPflegen	Fristen pflegen (auch aus Lernen-Vorschlägen)	tagesbericht.fristSchreiben=a tagesbericht.lernenAnnehmen=a tagesbericht.lernenAblehnen=a tagesbericht.fristUmziehen=a
+a	D2.tagesbericht.hinweisBestaetigen	Hinweis bestätigen	tagesbericht.hinweisBestaetigen=a
+a	D2.tagesbericht.hinweisPflegen	Hinweis-Angaben ändern (Leitung)	tagesbericht.hinweisAngabenSchreiben=a
+a	D2.tagesbericht.netzEskalationEinstellen	Netz einstellen: Eskalation, verantwortliche Funktion, Höchstlast	tagesbericht.eskalationUebernehmen=a tagesbericht.eskalationZuruecksetzen=a tagesbericht.verantwortungUebernehmen=a tagesbericht.verantwortungZuruecksetzen=a tagesbericht.funktionLastUebernehmen=a tagesbericht.funktionLastZuruecksetzen=a	Steuert, was der Zwilling allein darf (Dauerauftrag, Lernen, Netz-Motor, Regler des Netzes): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr
+a	D2.tagesbericht.netzLernen	Das Netz lernt: Vorschläge aus der Messung als Entwurf öffnen	tagesbericht.eskalationUebernehmen=a tagesbericht.schrittSteuerungUebernehmen=a tagesbericht.netzSteuerungUebernehmen=a
+a	D2.tagesbericht.netzPauseFragt	Automatik pausieren und fortsetzen (Netz fragt vorher)	tagesbericht.netzPauseFragtSetzen=a tagesbericht.netzPauseFragtFortsetzen=a
+a	D2.tagesbericht.netzSchrittErledigen	Netz-Schritt als erledigt melden	tagesbericht.netzSchrittErledigt=a
+a	D2.tagesbericht.netzSteuern	Netz steuern: Steuerung, Reglage, Schritte, Schutz, Signale einstellen	tagesbericht.netzSteuerungUebernehmen=a tagesbericht.netzSteuerungZuruecksetzen=a tagesbericht.netzReglageUebernehmen=a tagesbericht.netzReglageZuruecksetzen=a tagesbericht.schrittSteuerungUebernehmen=a tagesbericht.schrittSteuerungZuruecksetzen=a tagesbericht.netzSchutzEinstufen=a tagesbericht.netzVerbindungEntscheiden=a tagesbericht.signalKanalUebernehmen=a tagesbericht.signalReglerUebernehmen=a tagesbericht.signalSchwelleUebernehmen=a tagesbericht.stufe3VorschlagUebernehmen=a tagesbericht.stufe3VorschlagZuruecksetzen=a tagesbericht.profilVerteilungUebernehmen=a
+a	D2.tagesbericht.netzStufenEinstellen	Stufen des Netzes einstellen: Schritt steuern, Alles auf Stufe 3 außer Lohn und Geld	tagesbericht.stufe3VorschlagUebernehmen=a tagesbericht.stufe3VorschlagZuruecksetzen=a tagesbericht.schrittSteuerungUebernehmen=a tagesbericht.schrittSteuerungZuruecksetzen=a
+a	D2.tagesbericht.netzVorschlagEntscheiden	Netz-Vorschlag annehmen oder verwerfen	tagesbericht.netzVorschlagAnnehmen=a tagesbericht.netzVorschlagVerwerfen=a
+a	D2.tagesbericht.signalWegEinstellen	Signalweg einstellen: Kanal, Schwellen in Tagen, Wartezeit	tagesbericht.signalKanalUebernehmen=a tagesbericht.signalReglerUebernehmen=a tagesbericht.signalSchwelleUebernehmen=a
+a	D2.tagesbericht.stammPflegen	Funktionen, Aufgaben, Zuordnungen und Signale pflegen	tagesbericht.stammSpeichern=a tagesbericht.signalZuordnungSpeichern=a
+a	D2.tagesbericht.tagesberichtSchreiben	Tagesbericht schreiben (mit Vorschlag, Zielbezug, Wochenvorrat, Punkt für die GF)	tagesbericht.tagSpeichern=a tagesbericht.vorschlagHerkunftSetzen=a tagesbericht.vorschlagAbschalten=a tagesbericht.zielbezugSetzen=a tagesbericht.vorratAlsAufgabe=a tagesbericht.gfPunktSetzen=a tagesbericht.gfPunktZurueckziehen=a
+a	D2.tagesbericht.uebergabe	Übergabe-Notiz schreiben, quittieren, Rückgabe schreiben	tagesbericht.uebergabeNotizSchreiben=a tagesbericht.uebergabeQuittieren=a tagesbericht.rueckgabeSchreiben=a
+a	D2.tagesbericht.uebergabeAbwesenheit	Übergabe bei Abwesenheit: Notiz schreiben	tagesbericht.uebergabeNotizSchreiben=a
+a	D2.tagesbericht.uebergabeUebernehmen	Vertretung: Übergabe lesen, bestätigen, Rückgabe schreiben	tagesbericht.uebergabeQuittieren=a tagesbericht.rueckgabeSchreiben=a
+a	D2.tagesbericht.verteilungAlt	Verteilung übernehmen (alte Karte, ohne Aufrufer)	tagesbericht.verteilungUebernehmen=a tagesbericht.verteilungZuruecksetzen=a
+a	D2.tagesbericht.vertretungAbsagen	Vertretung absagen	tagesbericht.vertretungAbsagen=a
+a	D2.tagesbericht.vertretungRangPflegen	Rang der Vertretung / geteilte Funktion setzen	tagesbericht.vertretungRangSetzen=a
+a	D2.tagesbericht.vertretungRegeln	Abwesenheit eintragen und Vertretung sicherstellen (Leitung)	tagesbericht.vertretungHeuteEintragen=a
+a	D2.tagesbericht.weitergabe	Aufgabe für einen Tag weitergeben, entscheiden oder zurückziehen	tagesbericht.weitergabeAnbieten=a tagesbericht.weitergabeZurueckziehen=a tagesbericht.weitergabeEntscheiden=a
+a	D2.tagesbericht.zielStandMelden	Zielstand melden	tagesbericht.zielStandMelden=a
+a	D2.tagesbericht.zieleFuehren	Funktionsziele anlegen, fortschreiben und abschließen	tagesbericht.zielAnlegen=a tagesbericht.zielFortschreiben=a tagesbericht.zielAbschliessen=a
+a	D2.tagesbericht.zielgespraech	Zielgespräch planen, Termin vorschlagen, Protokoll abschließen	tagesbericht.zielgespraechPlanen=a tagesbericht.zielgespraechTerminSenden=a tagesbericht.zielgespraechVerschieben=a tagesbericht.zielgespraechProtokollAbschliessen=a
+a	D2.tagesbericht.zielgespraechPerson	Zielgespräch: vorbereiten, freigeben, Protokoll bestätigen	tagesbericht.zielgespraechVorbereiten=a tagesbericht.zielgespraechBestaetigen=a
+a	D4.anforderungen.fuerDichBeantworten	Anforderung im „Für dich“ beantworten	anforderungen.anforderungBeantworten=a	Handlung des Mitarbeiters selbst
+a	D4.antraege.checkin	Check-in und Status am Schichttag	antraege.checkinBuchen=a antraege.statusMelden=a	Handlung des Mitarbeiters selbst
+a	D4.antraege.checkinKorrigieren	Check-in korrigieren	antraege.checkinKorrigieren=a	Ein Fakt vor Ort (Anwesenheit, Durchführung): nur wer dort war, stellt ihn fest
+a	D4.antraege.tauschBeantragen	Schichttausch beantragen	antraege.antragStellen=a antraege.tauschZurueckziehen=a	Handlung des Mitarbeiters selbst
+a	D4.antraege.tauschEntscheiden	Schichttausch entscheiden und im Plan eintragen	antraege.tauschEntscheiden=a antraege.tauschUmsetzen=a	Den Tausch entscheidet ein Mensch (automatischer Tausch von der Eigentümerin nicht freigegeben)
+a	D4.antraege.tauschKollegeZusage	Schichttausch: Zusage des Kollegen	antraege.tauschKollegeAntwort=a	Handlung des Mitarbeiters selbst
+a	D4.assistent.auftragMitJa	Josan-Auftrag: Entwurf, Ja, Ausführung, Rückgängig	assistent.entwurfVorbereiten=a assistent.auftragAusfuehren=a assistent.auftragZuruecknehmen=a	Der Assistent ist die Tür, durch die ein Mensch fragt und Ja sagt: der Zwilling ruft sich nicht selbst auf und sagt nicht selbst Ja
+a	D4.assistent.auftragsliste	Aufträge-Liste: annehmen oder verwerfen	assistent.auftragAnnehmen=a	Der Assistent ist die Tür, durch die ein Mensch fragt und Ja sagt: der Zwilling ruft sich nicht selbst auf und sagt nicht selbst Ja
+a	D4.assistent.dauerauftragGeraet	Dauerauftrag auf dem Gerät: anlegen, vorbereiten, verbuchen	assistent.dauerauftragAnlegen=a assistent.dauerauftragGetan=a	Steuert, was der Zwilling allein darf (Dauerauftrag, Lernen, Netz-Motor, Regler des Netzes): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr | Der Assistent ist die Tür, durch die ein Mensch fragt und Ja sagt: der Zwilling ruft sich nicht selbst auf und sagt nicht selbst Ja
+a	D4.assistent.geste	Vorgeschlagene Geste aus einer Antwort ausführen	assistent.gesteAusfuehren=a	Der Assistent ist die Tür, durch die ein Mensch fragt und Ja sagt: der Zwilling ruft sich nicht selbst auf und sagt nicht selbst Ja
+a	D4.assistent.lernen	Josan lernt aus Rückmeldungen	assistent.rueckmeldungGeben=a assistent.lernenZuruecksetzen=a	Steuert, was der Zwilling allein darf (Dauerauftrag, Lernen, Netz-Motor, Regler des Netzes): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr
+a	D4.assistent.relais	Frage an das zuständige Profil weitergeben	assistent.relaisSenden=a	Der Assistent ist die Tür, durch die ein Mensch fragt und Ja sagt: der Zwilling ruft sich nicht selbst auf und sagt nicht selbst Ja
+a	D4.assistent.szenario	Antwort als Szenario im Regler speichern	assistent.szenarioSpeichern=a	Der Assistent ist die Tür, durch die ein Mensch fragt und Ja sagt: der Zwilling ruft sich nicht selbst auf und sagt nicht selbst Ja
+a	D4.audit.nkErklaerungMa	Erklärung zur Abweichung abgeben (Mitarbeiter)	audit.nkErklaerungAbgeben=a	Die Erklärung ist die Aussage des Mitarbeiters
+a	D4.audit.nkMeldungMitarbeiter	Abweichung vom Mitarbeiter gemeldet	audit.nkMelden=a	Eine Meldung ist ein Akt des Mitarbeiters
+a	D4.chat.alleKanal	Kanal „Alle Mitarbeiter“: lesen, schreiben, gratulieren	chat.alleGelesen=a chat.alleSenden=a	Handlung des Mitarbeiters selbst
+a	D4.chat.gruppeBestaetigung	Mitarbeiter bestätigt Unterweisung (Nachweis im Profil)	chat.gruppeBestaetigen=a	Handlung des Mitarbeiters selbst
+a	D4.chat.maEingang	Empfangsbestätigung eines eingereichten Antrags	chat.eingangMelden=a	Handlung des Mitarbeiters selbst
+a	D4.chat.maImFaden	Mitarbeiter beteiligt sich im Faden (Reaktion, Umfrage, Termin, Status)	chat.alsGelesen=a chat.reaktionSetzen=a chat.statusSetzen=a	Handlung des Mitarbeiters selbst
+a	D4.chat.maKorrigiert	Mitarbeiter korrigiert oder zieht eigene Nachricht zurück	chat.nachrichtBearbeiten=a chat.nachrichtZuruecknehmen=a chat.lesungZuruecknehmen=a	Handlung des Mitarbeiters selbst
+a	D4.chat.maSchreibt	Mitarbeiter schreibt im Faden (Baustelle, privat, Abteilung)	chat.direktOeffnen=a chat.maSenden=a chat.fadenAutoReaktivieren=selbst	Handlung des Mitarbeiters selbst | Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+a	D4.chat.maTeamHeute	Team-Startseite: Ich bin da, offene Punkte beantworten	chat.teamHeldCheckin=a chat.anforderungAntworten=a	Handlung des Mitarbeiters selbst
+a	D4.dateien.auFreigeben	AU-Dateien freigeben	dateien.auDateienFreigeben=a	AU-Bescheinigungen sind Gesundheitsdaten (Art. 9 DSGVO): nur von Hand
+a	D4.dateien.baustelleArchiv	Dokumente einer gelöschten Baustelle archivieren	dateien.baustelleArchivieren=a
+a	D4.dateien.datencenterStatus	Bearbeitungsstatus der Dateien führen	dateien.statusSetzen=selbst dateien.statusEntfernen=a	Der Stand folgt schon der Quelle (ein angenommener LN kommt „bearbeitet“) | Die Liste aller Dateien wird hier nicht gelesen
+a	D4.dateien.dokumentSakra	Leistungsnachweis auf der Baustelle unterschreiben und zurückgeben	dateien.dokUnterschreiben=a dateien.dokBauueberwacherUnterschrift=a dateien.dokZurueckAnManager=a	Eine Unterschrift leistet nur ein Mensch | Braucht die Vorlage des Dokuments, die nur das offene Dokument lädt
+a	D4.dateien.lnDigitalManager	Digitalen Leistungsnachweis korrigieren und freigeben	dateien.dokKorrigieren=a dateien.dokFreigeben=a	Braucht die Vorlage des Dokuments, die nur das offene Dokument lädt
+a	D4.dateien.lnPostfachAblage	LN und Rechnung im Baustellen-Postfach ablegen	dateien.lnHochladen=a dateien.rechnungZuordnen=a	Keine Eingangsliste: ein LN kommt nur über das Hochladen | Die Zuordnung lebt im Wochenplan des offenen Fensters
+a	D4.dateien.lnRueckbau	LN und Rechnungs-Zuordnung im Postfach zurücknehmen	dateien.lnEntfernen=a dateien.rechnungZuordnungEntfernen=a	Ein abgelehnter LN wird korrigiert und neu gesendet | Geld und ohne Rückweg: die Zuordnung lebt im Wochenplan des offenen Fensters
+a	D4.datencenter.dokumentBearbeitung	Eingegangenes Dokument bearbeiten (Stand führen)	datencenter.standSetzen=selbst datencenter.suiviWiederherstellen=a	Der Stand folgt schon der Quelle (startStatus) | Ob eine Quelle wieder offen ist, wird nicht festgehalten
+a	D4.datencenter.nachweisPaket	Nachweis-Paket für einen Kasten und Zeitraum vorbereiten	datencenter.nachweisPaketVorbereiten=a	Ein Paket entsteht erst beim Herunterladen
+a	D4.datencenter.zeigerWiederOeffnen	Zuordnung wieder öffnen (Rückweg)	datencenter.zeigerWiederOeffnen=a	Kein Einspruch gegen ein Schließen wird erfasst
+a	D4.datencenter.zielZuordnen	Dokument einem Ziel zuordnen	datencenter.zielZuordnen=a	Die Kandidaten liest nur die Zuordnungs-Ansicht
+a	D4.demo.globaleDemo	Globale Demo ein- und ausschalten	demo.globaleDemoEinschalten=a demo.globaleDemoAusschalten=a	Kein Vorführtermin ist gespeichert
+a	D4.demo.werksReset	Werksreset ausführen	demo.werksReset=a	Die Inbetriebnahme entscheidet nur ein Mensch
+a	D4.mitteilungen.anAlle	Mitteilung an alle Mitarbeiter	mitteilungen.anAlleSenden=a	Die Mitteilungen leben im Zustand des offenen Fensters (setMsgs, App.jsx): kein Schreibweg außerhalb
+a	D4.mitteilungen.maNachrichtBeantworten	Mitteilung eines Mitarbeiters lesen und beantworten	mitteilungen.gelesenQuittieren=a mitteilungen.nachrichtAnMaSenden=a mitteilungen.nachrichtBearbeiten=a	„Gelesen“ ist ein Fakt: nur wer gelesen hat, meldet es | Die Mitteilungen leben im Zustand des offenen Fensters (setMsgs, App.jsx): kein Schreibweg außerhalb
+a	D4.notifications.demoSeed	Demo-Glocke befüllen	notifications.demoNotificationsSeeden=a	Kein Vorführtermin ist gespeichert: Demodaten legt der Zwilling nicht ungefragt an
+a	D4.notifications.glockeMaQuittieren	Glocke lesen und quittieren (Mitarbeiter)	notifications.alsGelesenMarkieren=a notifications.alleGelesen=a notifications.zurKenntnisBestaetigen=a notifications.ablehnen=a notifications.erinnern=a	Handlung des Mitarbeiters selbst
+a	D4.notifications.meldungAnDispo	Meldung eines Mitarbeiters an die Disposition	notifications.maMeldungSenden=a notifications.absageGlockeZurueckziehen=a ma.problemMelden=a maDesign2.problemMelden=a	Handlung des Mitarbeiters selbst
+a	D4.notifications.pushEinrichten	Push auf dem Gerät einrichten	notifications.pushAktivieren=a notifications.pushTestSenden=a notifications.nichtStoerenSetzen=a notifications.pushDeaktivieren=a	Handlung des Mitarbeiters selbst
+a	D4.notifications.quittungKorrigieren	Quittung oder Lesemarkierung korrigieren	notifications.alsUngelesenMarkieren=a notifications.quittungZuruecknehmen=a notifications.lesemarkierungZuruecknehmen=a notifications.ablehnungGrundKorrigieren=a	Handlung des Mitarbeiters selbst
+a	D4.notifications.schichtAvisEntscheiden	Schichtavis in der Glocke entscheiden	notifications.schichtAusGlockeEntscheiden=a notifications.schichtGlockenErledigen=a	Handlung des Mitarbeiters selbst
+a	D4.notifications.sitzungZustellung	Zustellung bei An- und Abmeldung sichern	notifications.pushAbgleich=selbst notifications.glockenNachholen=selbst notifications.pushAbmelden=a	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an | Handlung des Mitarbeiters selbst
+a	D4.papierkorb.zurueckholen	Gelöschtes aus dem Papierkorb zurückholen	papierkorb.wiederherstellen=a	Ob ein Löschen ein Irrtum war, erkennt nur ein Mensch
+a	D4.pflichten.deckung	Pflichten-Deckung eines Mitarbeiters melden	pflichten.deckungMelden=a	Die Deckung rechnet nur die geöffnete Mitarbeiter-Akte
+a	D4.phasec.checklistePruefen	Checkliste abzeichnen	phasec.punktAbzeichnen=a	Eine Unterschrift oder ein Abzeichnen wird nie vertreten
+a	D4.phasec.dokumentVersand	Dokument senden, teilen und unterschreiben	phasec.dokumentInAppSenden=a phasec.dokumentUnterschreiben=a phasec.lnZurueckAnManager=a	Das Dokument geht mit seiner Vorlage (Gabarit) aus der Ansicht hinaus: kein Versand ohne sie | Eine Unterschrift oder ein Abzeichnen wird nie vertreten
+a	D4.rueckgaengig.archivRueckgaengig	Baustellen-Archivierung zurücknehmen	rueckgaengig.angebotAnnehmen=a	Rückgängig ist eine menschliche Wahl
+a	D4.rueckgaengig.schichtAvis	Schicht-Löschung zurücknehmen: Hinweise nachziehen	rueckgaengig.avisWiederherstellen=a
+a	D4.smart.kiSchalter	KI-Modell für Josan ein- oder ausschalten (Chefin)	smart.kiSetzen=a	Steuert den Zwilling selbst (KI-Schalter, Relais des Assistenten): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr
+a	D4.smart.radarAblage	Audit-Probe einer Baustelle im Radar ablegen	smart.radarAblegen=a	Eine Audit-Probe ist ein Fakt vor Ort: nur wer sie genommen hat, legt sie ab
+a	D4.smart.relaisAntwort	Weitergegebene Frage beantworten	smart.relaisBeantworten=a	Die Frage ist an einen Menschen gestellt: seine Antwort gibt nur er
+a	D4.smart.relaisFrage	Frage an ein anderes Profil weitergeben (Staffelstab)	smart.relaisStellen=a	Steuert den Zwilling selbst (KI-Schalter, Relais des Assistenten): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr
+a	D4.stammdaten.funktionsKatalog	Funktionskatalog, Doppelfunktionen und Kombinationen pflegen	stammdaten.funktionKatalogPflegen=a	Braucht den Wochenplan, der nur im offenen Fenster liegt
+a	D4.stammdaten.kontenPflegen	Konten der Mitarbeiter verwalten (Umhängen, Aktivieren, Reset, Löschen)	stammdaten.kontoUmhaengen=a	Konten liest nur die Konten-Prüfung mit Admin-Zugang
+a	D4.stammdaten.kontenPruefen	Konten prüfen: verwaiste Konten verknüpfen, Zweitkonten deaktivieren	stammdaten.kontoAkteVerknuepfen=a	Konten liest nur die Konten-Prüfung mit Admin-Zugang
+a	D4.stammdaten.parameter	Parameter, Social-Media-Links und PSA je Funktion pflegen	stammdaten.parameterSetzen=a	Wird in der Stammdaten-Fiche des offenen Fensters gespeichert (setStammdaten, App.jsx): kein Schreibweg außerhalb
+a	D4.stammdaten.sperrregel	Sperrregel für Nachweise umstellen	stammdaten.sperrregelWechseln=a	Wird in der Stammdaten-Fiche des offenen Fensters gespeichert (setStammdaten, App.jsx): kein Schreibweg außerhalb
+a	D4.stammdaten.vorschauHorizont	Horizont der Nachweis-Vorschau einstellen	stammdaten.vorschauHorizontSetzen=a	Wird in der Stammdaten-Fiche des offenen Fensters gespeichert (setStammdaten, App.jsx): kein Schreibweg außerhalb
+a	D4.todo.berichtAnDieLeitung	Bericht an die Leitung senden	todo.berichtSenden=a	Handlung der Abteilung selbst: der Zwilling schreibt nicht in ihrem Namen
+a	D4.todo.fristErinnerung	Fristerinnerung an den Träger	todo.erinnerungenSenden=a
+a	D4.verlauf.richtigstellen	Falschen Verlauf-Eintrag richtigstellen	verlauf.richtigstellen=a	Den richtigen Wert einer Richtigstellung kennt nur ein Mensch
+a	D4.verwaltung.austrittDokumente	Austritt: Dokumente und Urlaubsfreigaben nachträglich archivieren	verwaltung.austrittDokumenteNachholen=a	Teil der menschlichen Geste „Entfernen“
+a	D4.verwaltung.dokumentAblauf	Ablauf eines Nachweises: Melden, Anfordern, Erneuern, Kontrollieren	verwaltung.dokumentAblaufMelden=selbst verwaltung.dokumentAnfordern=c verwaltung.nachweisUebernehmen=a verwaltung.dokumentPruefen=c app.dokumentAblaufMelden=selbst	Läuft schon selbst (Datenpflege); der Zwilling stellt hier nichts zusätzlich an | Wie im Ablauf „Nachweis-Ablauf“ (ein Fall, ein Vorgang) | Die Daten eines Dokuments trägt nur ein Mensch ein
+a	D4.verwaltung.kosten	Kostenpositionen und Verpflegung erfassen	verwaltung.kostenSpeichern=a verwaltung.verpflegungSpeichern=a verwaltung.kostenLoeschen=a verwaltung.kostenWiederherstellen=a	Ein Betrag wird nur von einem Menschen erfasst | Braucht einen Grund von einem Menschen
+a	D4.verwaltung.kundenStamm	Kundenstammdaten für den Leistungsnachweis regeln	verwaltung.kundenStammSetzen=a	Ein nicht eingestellter Kunde wird nie vermutet
+a	D4.verwaltung.medizinisch	Medizinische Unterlagen verwalten (Art. 9 DSGVO)	verwaltung.medDokumentSpeichern=a verwaltung.medizinischOeffnen=a verwaltung.medDokumentLoeschen=a	Gesundheitsdaten (Art. 9 DSGVO): nur von Hand
+a	D4.verwaltung.psaAusgabeUnterschrift	PSA-Erhalt unterschreiben	verwaltung.psaAusgabeUnterschreiben=a	Eine Unterschrift wird nie vertreten
+a	D4.verwaltung.uebertragVerfall	Verfall des Urlaubsübertrags am 01.04	verwaltung.uebertragVerfallBuchen=selbst verwaltung.uebertragVerfallAufheben=a	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an | Eine schriftliche Vereinbarung kennt nur ein Mensch
+a	D4.zeitMeldung.nachmelden	Nicht geplanten Arbeitstag nachmelden	zeitMeldung.nachmelden=a	Handlung des Mitarbeiters selbst
+a	D4.zeitMeldung.reklamieren	Stunden reklamieren	zeitMeldung.reklamieren=a
+a	D4.zeitbefund.abwesenheitZeitraum	Abwesenheit über einen Zeitraum eintragen	zeitbefund.abwesenheitEintragen=a zeitbefund.ruecknahmeAbwesenheit=a	Eine Abwesenheit über einen Zeitraum ist ein Fakt; Krankheit sind Gesundheitsdaten (Art. 9 DSGVO): nur von Hand
+a	D4.zeitbefund.blick	Abweichende Abrechnung als gesehen markieren	zeitbefund.korrekturGesehen=a
+a	D4.zeitbefund.durchfuehrungBefund	Durchführung befunden (Zeile oder Kasten)	zeitbefund.durchfuehrungSetzen=a	Ein Fakt vor Ort (Anwesenheit, Ist-Zeit, Durchführung, Kontrolle): nur wer dort war, stellt ihn fest
+a	D4.zeitbefund.istErfassung	Ist-Zeiten erfassen (Zeile oder Kasten nach Plan)	zeitbefund.istSetzen=a zeitbefund.ruecknahmeNachPlan=a	Ein Fakt vor Ort (Anwesenheit, Ist-Zeit, Durchführung, Kontrolle): nur wer dort war, stellt ihn fest
+a	D4.zeitbefund.korrektur	Korrektur mit Kategorie und Text	zeitbefund.korrigieren=a	Ein Fakt vor Ort (Anwesenheit, Ist-Zeit, Durchführung, Kontrolle): nur wer dort war, stellt ihn fest
+a	D4.zeitbefund.nachtrag	Nachtrag nach Monatsabschluss	zeitbefund.abrechnungNachtragen=a
+a	D4.zeitbefund.praesenzQualifizieren	Einsatzleitung qualifiziert die Präsenz	zeitbefund.praesenzQualifizieren=a zeitbefund.ruecknahmeQualifizierung=a	Ein Fakt vor Ort (Anwesenheit, Ist-Zeit, Durchführung, Kontrolle): nur wer dort war, stellt ihn fest
+a	D4.zeitbefund.sakraMeldung	Sakra meldet Präsenz und Ist-Zeit seines Teams	zeitbefund.praesenzMelden=a zeitbefund.istSakraMelden=a	Handlung des Mitarbeiters selbst
+a	D5.antraege.tauschPruefen	Tausch- und Vorschussantrag vor der Entscheidung prüfen	antraege.antrBefund=a
+a	D5.assistent.dauerauftragVorbereiten	Dauerauftrag des Assistenten: Server bereitet zur Fälligkeit vor, wartet auf Ja	assistent.dauerauftragSetzen=a assistent.vorbereiten=selbst assistent.vorbereitungAntworten=a assistent.dauerauftraegeSichern=a	Steuert, was der Zwilling allein darf (Dauerauftrag, Lernen, Netz-Motor, Regler des Netzes): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr | Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+a	D5.diagnose.meldungenOhneEmpfaengerZurueckziehen	Selbstpruefung findet Glocken ohne Empfaenger; Administrator zieht sie nach Rueckfrage zurueck	diagnose.meldungenZurueckziehen=a
+a	D5.diagnose.vorhersageFesthalten	Wochenvorhersage festhalten und später gegen Ist legen	diagnose.vorhersageFesthalten=a
+a	D5.erfahrung.lehreFesthalten	Lehre festhalten, schliessen, wieder oeffnen	erfahrung.lehreSchreiben=a erfahrung.lehreSchliessen=a erfahrung.lehreWiederoeffnen=a
+a	D5.ketten.auditProbe	Audit-Probe vorbereiten (vier Aufgaben)	ketten.probe_ziehen=a ketten.luecken_schliessen=a ketten.nachweis_paket_erstellen=a ketten.meldung_vorbereiten=a ketten.vorbereiten=a
+a	D5.ketten.aufnahme	Aufnahme einer neuen Person (fuenf Aufgaben)	ketten.stammdaten_anlegen=a ketten.pflichtdokumente_einholen=a ketten.unterweisungen_zuweisen=a ketten.konto_einladen=a ketten.planbar_pruefen=a ketten.vorbereiten=a
+a	D5.ketten.baustellenende	Baustellenende vorbereiten (fuenf Aufgaben + Lektionen)	ketten.ln_abschliessen=a ketten.material_zuruecknehmen=a ketten.unterkunft_beenden=a ketten.unterlagen_nachfordern=a ketten.abschluss_vorbereiten=a ketten.lektion_beachten=a ketten.vorbereiten=a ketten.freigeben=a ketten.lektionBeachten=a
+a	D5.ketten.ersatzAbgelehnt	Ersatz hat abgelehnt - naechster Ersatz	ketten.ersatzAbgelehntWeiter=a
+a	D5.ketten.ersatzVorbereiten	Ersatz vorbereiten (Abwesenheit, sechs Schritte)	ketten.plan_ersetzen=a ketten.bestaetigung_anfordern=a ketten.informationen=a ketten.dokumente_pruefen=a ketten.unterkunft_fahrt=a ketten.kundeninformation=a ketten.vorbereiten=a ketten.starten=a ketten.freigeben=a ketten.schrittAusfuehren=a ketten.schrittZurueckziehen=a ketten.ersatzAbgelehntWeiter=a ketten.abbrechen=a ketten.schrittWiederholen=a
+a	D5.ketten.neuerAuftrag	Neue Baustelle aus Auftrag (sechs Aufgaben)	ketten.baustelle_anlegen=a ketten.machbarkeit_entscheiden=a ketten.posten_eroeffnen=a ketten.material_planen=a ketten.unterkunft_pruefen=a ketten.einweisung_vorbereiten=a ketten.vorbereiten=a
+a	D5.koordination.anfrageAlsAufgabe	Offene Mitarbeiter-Anfrage wird Aufgabe an ihrer Schicht	koordination.todoSpeichern=a
+a	D5.notation.faktVorschlag	Erfasster Fakt (abgelaufener Nachweis, fehlender Tankbeleg) -> Notenpunkt vorschlagen -> in Notation entscheiden	notation.faktVorschlagen=a
+a	D5.notify.glockeZustellen	Glocke an Empfänger routen, speichern und als Push zustellen	notify.senden=a push.dispatch=selbst
+a	D5.q2.abwesenheitErsatz	Urlaub oder Ausfall ohne Grund -> Ersatzleute nach Wirkung zeigen	planung.ersatzRangliste=a
+a	D5.regler.szenarioUebernehmen	Szenario durchspielen, als Entwurf speichern, nach Ja der Leitung übernehmen	regler.szenarioSpeichern=a regler.szenarioAnnehmen=a
+a	D5.tagesbericht.naturAlleBestaetigen	Gebündelte Netz-Entscheidungen 'Alle bestätigen' (Entscheidungen & Abläufe)	tagesbericht.naturAlleTun=a
+a	D5.tagesbericht.vorbelegen	Tagesbericht mit dem Gemessenen des Tages vorbelegen	tagesbericht.uebernehmen=a
+a	D5.zustand.aufnahme	Mitarbeiter-Akte angelegt → Ereignis aufnahme	zustand.ereignisMelden=a
+a	D5.zustand.baustellenende	Baustelle archiviert → Ereignis baustellenende	zustand.ereignisMelden=a
+a	D5.zustand.lnPlanUpload	LN aus dem Mitarbeiter-Plan hochgeladen → Glocke ln_eingereicht und Anforderung schliessen	ln.meldeEingereicht=a ln.anforderungSchliessen=a
+a	D5.zustand.neuerAuftrag	Projekt angelegt → Ereignis neuer_auftrag	zustand.ereignisMelden=a
+a	D5.zwilling.machbarkeitPruefen	Machbarkeit eines Auftrags pruefen (Simulation)	zwilling.machbarkeit=a
+a	D5.zwillingRegler.ausfallVertretungRegeln	Was wäre wenn „Funktion fällt aus“: Entscheidung festhalten und zum Reiter Vertretung	q6.ausfallUebernehmen=a
+a	D5.zwillingRegler.fgSzenarioUebernehmen	Fahrgemeinschaft-Szenario A–D als Vorschläge übernehmen	q6.fgFragen=a fahrgemeinschaft.vorschlaegeSpeichern=a
+a	D5.zwillingRegler.katalogVerteilungSofort	Katalogzeile oder Vertretung geändert — alle Arbeitsplätze verteilen sofort neu	zwillingRegler.zeileSetzen=a zwillingRegler.vertretungSetzen=a zwillingRegler.verteilungNeuLesen=selbst
+a	D5.zwillingRegler.monatsSollLernen	Monatsschleife: Prognose gegen Ist, korrigierte Schwelle, Vorschlag neues Gesamt-Soll	leitstand.gesamtSollSetzen=a
+a	D5.zwillingRegler.planGesendetNachziehen	Plan gesendet: Module neu lesen, Mitgezogen-Karte und LV-Glocke an den Projektmanager	q3.vorschlaegeNachziehen=a q5t7.planLvMelden=a zustand.planAenderungMelden=a
+a	D5.zwillingRegler.prognoseFotoMerken	Tägliches Prognosefoto (Deckung, Abwesenheit) speichern und mit Ist vergleichen	n3.prognoseIstMerken=a
+a	D5.zwillingRegler.schwellenLernen	Schwellen lernen: Frist- und Soll-Vorschläge aus dem gemessenen Verlauf	regler.schwelleUebernehmen=a
+a	D5.zwillingRegler.stoerungMelden	Störung melden (Sperrpause entfällt, Panne, Sicherheitsrisiko) aus der Zwilling-Bande	zwillingRegler.stoerungMelden=a verwaltung.sicherheitsrisikoMelden=a
+a	D5.zwillingRegler.szenarioImPlanUebernehmen	Szenario Personal-/Baustellen-Ausfall durchspielen, als Entwurf speichern, nach Rückfrage im Wochenplan anwenden	regler.szenarioSpeichern=a regler.szenarioUebernehmen=a q6.aktionenAnwenden=a regler.szenarioAngewendet=a
+a	fahrgemeinschaft.ablauf.fahrerAusfall	Fahrer ausgefallen (Durchführung) und zurück	fahrgemeinschaft.fahrgemeinschaft.fahrerAusgefallen=a fahrgemeinschaft.fahrgemeinschaft.fahrerZurueck=a	Ein Fakt vor Ort (Schaden, Panne, Ausgabe, Verbrauch, Rückgabe, Schlüssel, Führerschein, TÜV): nur wer dort war, stellt ihn fest
+a	fahrgemeinschaft.ablauf.maAntwort	Mitarbeiter antwortet: Ich komme / Nicht mitfahren / Problem	fahrgemeinschaft.empfangBestaetigen=a	Handlung des Mitarbeiters selbst
+a	fahrgemeinschaft.ablauf.start	Demo-Start	fahrgemeinschaft.demoSaeen=a	Kein Vorführtermin ist gespeichert: Demodaten legt der Zwilling nicht ungefragt an
+a	fuhrpark.ablauf.maFahrzeug	Mein Fahrzeug: anfragen, übernehmen, melden, zurückgeben	fuhrpark.fahrzeugAnfrageStellen=a fuhrpark.protokollAnlegen=a fuhrpark.schadenMelden=a fuhrpark.protokollAnlegen=a	Handlung des Mitarbeiters selbst
+a	fuhrpark.ablauf.reparaturAbschluss	Reparatur erledigt	fuhrpark.panneStatusSetzen=a	Ein Fakt vor Ort (Schaden, Panne, Ausgabe, Verbrauch, Rückgabe, Schlüssel, Führerschein, TÜV): nur wer dort war, stellt ihn fest
+a	fuhrpark.ablauf.start	Demo-Start	fuhrpark.demoSaeen=a	Kein Vorführtermin ist gespeichert: Demodaten legt der Zwilling nicht ungefragt an
+a	kraftstoff.ablauf.maAnfrage	Kraftstoff anfragen (Mitarbeiter)	kraftstoff.einreichen=a kraftstoff.kraftstoffKorrektur.anfrageKorrigieren=a	Handlung des Mitarbeiters selbst
+a	kraftstoff.ablauf.maBeleg	Tankbeleg einreichen (Mitarbeiter)	kraftstoff.belegEinreichen=a kraftstoff.belegErgaenzen=a	Handlung des Mitarbeiters selbst
+a	kraftstoff.ablauf.system	Automatische Abläufe (System)	kraftstoff.demoSeeden=a kraftstoff.belegMahnungenSenden=selbst kraftstoff.verbrauchAlarmSenden=selbst kraftstoff.geldAutopilotVormerken=selbst	Kein Vorführtermin ist gespeichert: Demodaten legt der Zwilling nicht ungefragt an | Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+a	material.ablauf.ma_rueckgabe	Material zurückgeben und Verlust melden (MA)	material.rueckgabeEinreichen=a	Handlung des Mitarbeiters selbst
+a	material.ablauf.ma_selbstbedienung	QR scannen und mitnehmen (MA)	material.mitnehmen=a	Handlung des Mitarbeiters selbst
+a	material.ablauf.ma_uebernahme	Übergabe beantworten (MA)	material.uebergabeBestaetigen=a	Handlung des Mitarbeiters selbst
+a	material.ablauf.rueckgabe_pruefung	Rückgabe prüfen (Lager)	material.rueckgabeEntscheiden=a material.rueckgabeNeuEntscheiden=a material.defektErledigen=a	Ein Fakt vor Ort (Schaden, Panne, Ausgabe, Verbrauch, Rückgabe, Schlüssel, Führerschein, TÜV): nur wer dort war, stellt ihn fest
+a	material.ablauf.system	Automatismen (Start, Wächter, QR-Ergänzung)	material.demoSaeen=a material.bsQrErgaenzen=selbst material.waechterGlocken=selbst	Kein Vorführtermin ist gespeichert: Demodaten legt der Zwilling nicht ungefragt an | Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+a	material.ablauf.uebergabe_nachsorge	Übergabe nachbearbeiten (Lager)	material.annahmeKorrigieren=a	Ein Fakt vor Ort (Schaden, Panne, Ausgabe, Verbrauch, Rückgabe, Schlüssel, Führerschein, TÜV): nur wer dort war, stellt ihn fest
+a	projekte.ablauf.akteAnlegen	Akte für die Baustelle anlegen (AKTE-Nummer)	ln.lnwAkteAnlegen=a
+a	projekte.ablauf.akteWaehlen	Akte wählen, wenn mehrere Akten berührt sind	projekte.aktenRegisterSetzen=a
+a	projekte.ablauf.checkliste	Baustellen-Checkliste abzeichnen	projekte.checklistePunktAbzeichnen=a
+a	projekte.ablauf.kontrolleErfassen	Kontrolle erfassen: Mängel → Nichtkonformitäten, Audit-Probe	projekte.kontrolleErfassungSpeichern=a projekte.auditProbeAblegen=a
+a	projekte.ablauf.kontrolleVorbereiten	Kontrollbogen vorbereiten und dem Plan nachführen	projekte.kontrolleNachfuehrenAuto=a
+a	projekte.ablauf.lnVersand	LN per E-Mail an den Auftraggeber senden und Rücklauf zuordnen	projekte.lnVersandSenden=a projekte.lnVersandRuecklaufErledigen=a
+a	projekte.ablauf.lnVersandEinrichten	LN-Versand einrichten (Absender, Empfänger, Nachricht, Zeitplan)	projekte.lnVersandAbsenderAnlegen=a projekte.lnVersandTestmail=a projekte.lnVersandAbsenderAendern=a projekte.lnVersandEinstellungenSpeichern=a
+a	projekte.ablauf.lvLoseFuehren	LV und Lose führen: Import, LN/Abrufe, Tracker-Parameter, Budget-Alarm	projekte.lvImportieren=a projekte.lvDbStammdatenSetzen=a projekte.losLnErfassen=a projekte.trackerLnFeldKorrigieren=a projekte.trackerParameterSpeichern=a projekte.trackerLvZelleSetzen=a projekte.nmProjektAendern=a projekte.lvAlarmGlocke=a
+a	projekte.ablauf.lvVerbrauchAlarm	LV-Verbrauch überwachen: Glocke bei Rest ≤ Schwelle (geleistet + LN + offene RE)	projekte.lvVerbrauchGlocke=a projekte.lvAlarmGlocke=selbst
+a	projekte.ablauf.machbarkeitAnnehmen	Auftrag unter Bedingungen annehmen (Variante wählen)	projekte.machbarkeitVarianteAnnehmen=a
+a	projekte.ablauf.mehrleistungBestaetigen	Mehrleistung auf dem Nachtrag bestätigen	projekte.mehrleistungBestaetigen=a
+a	projekte.ablauf.mehrleistungMelden	Mehrleistung auf der Baustelle melden	projekte.mehrleistungMelden=a
+a	projekte.ablauf.mehrleistungTerrain	Mehrleistung auf der Baustelle melden und bestätigen	projekte.mehrleistungMelden=a projekte.mehrleistungBestaetigen=a
+a	projekte.ablauf.nachtragAbrechnen	Genehmigten Nachtrag abrechnen und Zahlung erfassen	projekte.nachtragZahlungErfassen=a
+a	projekte.ablauf.nachtragBeantragen	Nachtrag erfassen, belegen und beim Auftraggeber einreichen	projekte.nachtragAusLosBeantragen=a projekte.ntAntragTracker=a projekte.ntAntragDatumFestschreiben=a projekte.nmNtAntragUebernehmen=a projekte.nachtragAusLvErfassen=a projekte.nachtragKandidatErfassen=a projekte.mehrleistungAlsNachtrag=a projekte.nachtragFreiErfassen=a projekte.nachtragAendern=a projekte.nachtragNachweisSetzen=a projekte.nachtragStatusSetzen=a projekte.nmNachtragSchritt=a
+a	projekte.ablauf.nachtragEntscheiden	Kundenentscheid zum Nachtrag eintragen (genehmigt / abgelehnt)	projekte.nachtragEntscheiden=a projekte.nmNachtragEntscheiden=a
+a	projekte.ablauf.nachtragEntscheidungGF	Geschäftsführung entscheidet den Nachtrag (genehmigt / abgelehnt)	projekte.nachtragEntscheiden=a
+a	projekte.ablauf.nachtragNachweisTerrain	LN / Nachweis zum Nachtrag beifügen (LN-Management)	projekte.nachtragNachweisErgaenzen=a
+a	projekte.ablauf.projektAbschluss	Projekt archivieren oder löschen	projekte.projektArchivieren=a projekte.projektLoeschen=a
+a	projekte.ablauf.projektAnlegenMachbarkeit	Projekt anlegen, Preise setzen, Machbarkeit als Variante festhalten	projekte.projektAnlegen=a projekte.katalogPreisSetzen=a projekte.machbarkeitVarianteSpeichern=a projekte.machbarkeitVarianteVerwerfen=a
+a	projekte.ablauf.projektAufsetzen	Projekt aufsetzen: anlegen, Baustellen zuordnen, Soll, Preise, Machbarkeit	projekte.projektAnlegen=a projekte.baustelleZuordnen=a projekte.katalogPreisSetzen=a projekte.sollSetzen=a projekte.machbarkeitVarianteSpeichern=a projekte.machbarkeitVarianteVerwerfen=a
+a	projekte.ablauf.projektDoku	Projekt-Dokumentation erzeugen	projekte.projektDokuSpeichern=a
+a	projekte.ablauf.projektDokuUnterschrift	Projekt-Dokumentation unterschreiben (Baustellenkoordination)	projekte.projektDokuUnterschreiben=a
+a	projekte.ablauf.projektLoeschen	Projekt löschen (Papierkorb, Nachträge archivieren)	projekte.projektLoeschen=a
+a	projekte.ablauf.projektModusSetzen	Leitung: Nachtrag-Modell und LN-Modus des Projekts einstellen	projekte.nachtragModellEinschalten=a projekte.projektLnModusSetzen=a
+a	projekte.ablauf.qmFreigabe	QM-Freigabe der Kontrollbogen-Vorlage erteilen / zurückziehen	projekte.qmFreigabeErteilen=a projekte.qmFreigabeZurueckziehen=a
+a	unterkunft.ablauf.demo	Demo-Start	unterkunft.demoSeeden=a	Kein Vorführtermin ist gespeichert: Demodaten legt der Zwilling nicht ungefragt an
+a	unterkunft.ablauf.kautionSchluessel	Kaution, Schlüssel, Protokoll	unterkunft.kautionBuchen=a unterkunft.schluesselAusgeben=a unterkunft.protokollAnlegen=a unterkunft.schluesselZurueck=a unterkunft.kautionBuchen=a	Ob Geld eingegangen oder gezahlt ist, ist ein Fakt des Kontos: nur wer es sieht, trägt es ein | Ein Fakt vor Ort (Schaden, Panne, Ausgabe, Verbrauch, Rückgabe, Schlüssel, Führerschein, TÜV): nur wer dort war, stellt ihn fest
+a	unterkunft.ablauf.problemMa	Problem melden (Mitarbeiter)	unterkunft.problemMelden=a	Handlung des Mitarbeiters selbst
+auto_app	D5.autopilotPlanung.tauschImPlanEintragen	Genehmigter Schichttausch traegt sich ohne zweiten Klick in den Wochenplan ein	planung.tauschUmsetzen=auto_app autopilot.planungMelden=auto_app
+auto_app	D5.band.bandHandeln	Beste Aktion der Bande läuft selbst (Fähigkeit 9 Handeln)	band.handeln=auto_app
+auto_app	D5.bestaetigung.erinnerungUndRisiko	Unbestätigte Schichten: Risiko und richtiger Erinnerungszeitpunkt	bestaetigung.erinnerungsPlan=auto_app
+auto_app	D5.bilanz.nachtragNoetig	Projekt verbraucht Stunden schneller als der Auftrag erlaubt -> 'Nachtrag noetig' anzeigen	leitstand.bilanzAnzeigen=auto_app
+auto_app	D5.chat.problemGemeldet	Mitarbeiter meldet Problem im Chat -> Fall problem_gemeldet an seiner Schicht	chat.problemAlsFall=auto_app
+auto_app	D5.datencenter.anfrageErledigen	Eingegangenes Dokument schließt die offene Dokument-Anfrage	datencenter.anfrageErledigen=auto_app
+auto_app	D5.diagnose.clientFehlerMelden	Browser-Fehler erfassen, bereinigen und ans Ereignisjournal melden	diagnose.fehlerJournal=auto_app diagnose.clientFehlerServer=auto_app
+auto_app	D5.durchfuehrung.gesammeltFeststellen	Plan gegen Ist: übereinstimmende Schichten gesammelt feststellen	durchfuehrung.alleDurchgefuehrt=auto_app
+auto_app	D5.fahrgemeinschaft.neuZusammensetzen	Absage oder Planänderung: Fahrgemeinschaft neu zusammensetzen	fahrgemeinschaft.befund=auto_app
+auto_app	D5.fuhrpark.fahrzeugVorschlagUebernehmen	Schaden/TÜV/Führerschein vor der Fahrt: freies Fahrzeug vorschlagen und zuordnen	fuhrpark.zuordnenPeriode=auto_app
+auto_app	D5.ketten.erneuerungFuehrerschein	Fuehrerschein erneuern	ketten.fuehrerschein_erneuern=auto_app ketten.fuehrerschein_einsaetze_sichern=auto_app
+auto_app	D5.ketten.erneuerungMaterial	Materialrueckgabe ueberfaellig	ketten.materialrueckgabe_erneuern=auto_app ketten.materialrueckgabe_einsaetze_sichern=auto_app
+auto_app	D5.ketten.erneuerungNachweis	Nachweis erneuern	ketten.nachweis_erneuern=auto_app ketten.nachweis_einsaetze_sichern=auto_app ketten.vorbereiten=auto_app
+auto_app	D5.ketten.erneuerungTuev	TUEV erneuern	ketten.tuev_erneuern=auto_app ketten.tuev_einsaetze_sichern=auto_app
+auto_app	D5.ketten.ersatzSchichten	Ersatz fuer betroffene Schichten	ketten.ersatz_schichten_suchen=auto_app ketten.ersatz_nachweis_pruefen=auto_app
+auto_app	D5.leitstand.ausnahmeOption	Ausnahme nach Stunden: Optionen vorschlagen, Wahl der Leitung als Autonomie-Verlauf melden	leitstand.ausnahmeOptionWaehlen=auto_app
+auto_app	D5.leitstand.engpassRegelschleife	Regelkreis schliesst die Luecke: Engpass-Glied unter Soll -> Hebel vorschlagen -> nachmessen -> naechster Hebel	leitstand.hebelVorschlagen=auto_app leitstand.hebelStarten=auto_app leitstand.nachmessen=selbst
+auto_app	D5.leitstand.vorwarnungMelden	Vorwarnung vor einer Fristabweichung (heute/morgen)	leitstand.vorwarnungMelden=auto_app
+auto_app	D5.leitstand.wocheSichernUndLernen	Wochenabschluss: Vorwoche in die Historie, Prognose der nächsten Woche, fünfte Schleife schlägt ein Gesamt-Soll vor	leitstand.vorwocheSichern=auto_app leitstand.prognoseSichern=auto_app leitstand.gesamtSollAusLernen=auto_app
+auto_app	D5.ln.ruecklaufSignal	Unterschriebener LN-Ruecklauf: Glocke bei Eingang, Fakt bei Bestaetigung	ln.eingangAblegen=selbst ln.ruecklaufGlocke=selbst ln.eingangErledigen=auto_app ln.ruecklaufBestaetigtFakt=selbst
+auto_app	D5.messung.stundenAbgleich	Plan oder Faktenliste aendert sich -> Stunden je Fakt automatisch an den Server melden	messung.stundenSetzen=auto_app
+auto_app	D5.psa.ausgabeUnterschrift	PSA ausgegeben, nicht unterschrieben — Erinnerung J+7; Storno durch das Büro	psa.unterschriftErinnern=selbst psa.ausgabeStornieren=auto_app
+auto_app	D5.q1.kontoFehlt	Eingeplante Person ohne App-Konto -> Fall konto_fehlt fuer den Administrator	master.kontoAnlegenOeffnen=auto_app
+auto_app	D5.q2.aushangRisiko	Aushang nicht gelesen + geplante Schicht in 14 Tagen -> Risiko sichtbar machen	aushang.risikoZeigen=auto_app
+auto_app	D5.regler.stufe5Schwellen	Stufe 5: Zwilling passt eigene Schwellen innerhalb der Grenzen an	regler.stufe5Grenzen=auto_app
+auto_app	D5.system.sicherungTaeglich	Taegliche schlanke Sicherung mit Rotation	system.sicherungSchreiben=selbst system.sicherungRotieren=selbst system.wiederherstellen=auto_app
+auto_app	D5.terrain.anforderungSchliessen	Tote Anforderung nicht mehr verfolgen (Ankuendigung, Einspruch 24 Std., Rueckzug)	terrain.anforderungSchliessenAnkuendigen=selbst terrain.einspruch=auto_app terrain.anforderungZurueckziehen=selbst
+auto_app	D5.verhalten.abwesenheitErsatz	Abwesenheit macht Schichten frei: Ersatz vorschlagen mit Wirkung	verhalten.ersatzVorschlagen=auto_app
+auto_app	D5.verhalten.arbeitsunfallAnGf	Arbeitsunfall gemeldet: Geschäftsführung sieht Tag und Baustelle	verhalten.unfallAnzeigen=auto_app
+auto_app	D5.verlauf.archivKopieTaeglich	Tägliche md5-Kopie der Journal-Tagesscheiben; Auslagern nur von Hand	verlauf.archivieren=selbst verlauf.auslagern=auto_app
+auto_app	D5.verlauf.rueckweg	Löschung oder Entscheidung im Verlauf rückgängig machen	verlauf.rueckweg=auto_app
+auto_app	D5.verwaltung.anforderungErfuellt	Dokument gespeichert -> offene Anforderung (Glocke) automatisch schliessen und im Verlauf verknuepfen	verwaltung.anforderungSchliessen=auto_app verwaltung.anforderungVerlauf=auto_app
+auto_app	D5.vorausblick.nachweisVorEinsatz	Nachweis laeuft vor geplantem Einsatz ab -> Vorausblick und Band-Prognose	vorausblick.anzeigen=auto_app
+auto_app	D5.zustand.ausfallSchichtOffen	Genehmigte Abwesenheit trifft bestätigte Schicht → Ausfall-Fakt an die Einsatzleitung	zustand.ausfallMelden=auto_app
+auto_app	D5.zustand.lnAbgelehnt	LN abgelehnt → Ereignis ln_abgelehnt	zustand.ereignisMelden=auto_app
+auto_app	D5.zustand.nachweisAblauf	Nachweis läuft ab → Ereignis nachweis_ablauf	zustand.ereignisMelden=auto_app
+auto_app	D5.zustand.sinneFaktenMelden	Sinne und Kompass melden gemessene Fakten in die gemeinsame Warteschlange	zustand.faktenMelden=auto_app
+auto_app	D5.zwillingMa.kettenbruchErkennen	Kettenbrüche eines Mitarbeiters erkennen (Konto, Homonym, Schritt ohne Empfänger, Monat zu, LN ohne Dokument, >14 Tage)	zwillingMa.bruecheZeigen=auto_app
+auto_app	D5.zwillingRegler.ablaufKontrolle	Ablauf-Kontrolle: Schritt in Verzug, übersprungen, Träger abwesend ohne Vertretung	zwillingRegler.ablaufKontrolleZeigen=auto_app
+auto_app	D5.zwillingRegler.ereignisStartAnzeige	Vom Ereignis gestartet: Ereignis legt Ablauf-Vorschlag an, Netz startet je nach Stufe oder wartet auf Ja	n3.ereignisStartsLesen=auto_app
+auto_app	D5.zwillingRegler.vertretungVorschlag	Profil ohne Vertretung — der Zwilling schlägt die Vertretung vor	zwillingRegler.vertretungSetzen=auto_app
+b	D1.app.antragEntscheidung	Urlaubs- und sonstige Anträge entscheiden	app.antragInPruefung=b app.antragGenehmigen=a app.antragStornieren=a	Die Tür schreibt nie allein: der Schreiber ist der Zustand des offenen Fensters (App.jsx)
+b	D1.app.assistentPlan	Einplanung über den Josan-Assistenten	app.assistentPlanSchreiben=b app.assistentPlanZuruecknehmen=a	Die Türen des Assistenten werden im offenen Fenster gebaut (Wochen, updateWeek): kein Schreibweg außerhalb
+b	D1.app.lnKlassisch	Leistungsnachweise klassisch prüfen (Lesemodus)	app.lnSakraAnschreiben=b app.lnGeprueft=a app.lnAkzeptanzZuruecknehmen=a app.lnHakenSetzen=a	Der Versand braucht den Nachrichten- und WhatsApp-Zustand des offenen Fensters (setMsgs, setWaState) | Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb
+b	D4.chat.faedenVerschieben	Chatfäden folgen der Kasten-Duplizierung	chat.faedenVerschieben=b	Folgt dem Plan des offenen Fensters (PlanEdit, App.jsx): kein Schreibweg außerhalb
+b	D4.datencenter.dokumentSchicht	Dokument im Datencenter umbenennen, umklassieren oder in den Papierkorb legen	datencenter.dokumentBearbeiten=b datencenter.dokumentWiederherstellen=a	Die Dublettenliste baut nur die Datencenter-Ansicht | Keine sichere Regel: nur auf Wunsch
+b	D4.datencenter.vorschlaegeSuchen	Zuordnungsvorschläge von Hand suchen	datencenter.vorschlaegeSuchen=b	Der Wochenplan liegt nur im offenen Fenster
+b	D4.mitteilungen.fadenArchivieren	Abteilungsfaden aus der Anfragen-Schlange archivieren	mitteilungen.fadenArchivieren=b	Die Mitteilungen leben im Zustand des offenen Fensters (setMsgs, App.jsx): kein Schreibweg außerhalb
+b	D4.phasec.akteUndCheckliste	Akte anlegen und Baustellen-Checkliste führen	phasec.akteAnlegen=a phasec.checklisteMitAkteErzeugen=b phasec.checklisteEntwurfLegen=b phasec.checklisteNachfuehren=b	Rechnet auf dem Plan und den Kästen des offenen Fensters (PhaseCSchirme): kein Schreibweg ohne sie
+b	D4.phasec.akteWaehlen	Mehrdeutige Akte entscheiden	phasec.akteWaehlen=b	Rechnet auf dem Plan und den Kästen des offenen Fensters (PhaseCSchirme): kein Schreibweg ohne sie
+b	D4.stammdaten.baustelleArchivieren	Baustelle archivieren (Baustellenende)	stammdaten.baustelleArchivieren=b	Braucht den Wochenplan, der nur im offenen Fenster liegt
+b	D4.stammdaten.baustellenAdressen	Baustellen-Adresse eintragen und prüfen	stammdaten.baustelleAdresseSchreiben=a stammdaten.baustelleKoordinatenPruefen=b stammdaten.baustelleBundeslandSetzen=a	Braucht den Wochenplan, der nur im offenen Fenster liegt | Die Prüfung der Adresse läuft nur aus der Ansicht | Wird in der Stammdaten-Fiche des offenen Fensters gespeichert (setStammdaten, App.jsx): kein Schreibweg außerhalb
+b	kraftstoff.ablauf.nachfassen	Offene Anfrage nachfassen (QM)	kraftstoff.nachfassen=b	Braucht den Dialog und die Repositories der offenen Ansicht: kein Schreibweg außerhalb
+c	D1.stammdaten.wochenkontingentSetzen	Wochenkontingent ohne Vertrag erfassen	stammdaten.wochenkontingentSetzen=c	Wirkt schon im Ablauf „Planung nach Vertrag“ (ein Fall, ein Vorgang): hier nur das Signal
+c	D4.verwaltung.austritt	Austritt: Mitarbeiter entfernen und Kaskade	verwaltung.mitarbeiterEntfernt=c	Wie im Ablauf „Austritt“ der Stammdaten (ein Fall, ein Vorgang)
+selbst	D1.abwesenheit.auMahnung	Fehlende AU wird angemahnt	abwesenheit.auMahnungenSenden=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D1.app.laufendeWoche	Laufende Woche beim Start ergänzen	app.laufendeWocheAnlegen=selbst app.planFolgenAbleiten=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D1.bestaetigung.erinnerungMitteilungenAblegen	Erinnerungs-Mitteilungen ablegen (Glocke-Variante)	bestaetigung.erinnerungMitteilungenAblegen=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D1.bestaetigung.planUmbau	Bestätigungen folgen dem Umbau des Plans	bestaetigung.bloeckeVerschieben=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D1.bestaetigung.umbenennen	Bestätigungen beim Umbenennen mitnehmen	bestaetigung.namenUmhaengen=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D1.bestaetigung.wochenprojektionSetzen	Wochen-Projektion (v1) nach Antwort setzen oder entfernen	bestaetigung.wochenprojektionSetzen=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D1.durchfuehrung.fahrerAusfallKaskade	Fahrer der Fahrgemeinschaft als ausgefallen markieren (Folge eines negativen Befunds)	durchfuehrung.fahrerAusfallKaskade=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D1.einsatzsteuerung.mitarbeiterUmbenannt	Sendeliste bei Umbenennung nachziehen	einsatzsteuerung.waOhneUmbenennen=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D1.koordination.aufgabeEskalation	Überfällige Aufgabe eskaliert automatisch	koordination.aufgabeEskalationMelden=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D1.projekte.planLvGlockeSenden	Geplante Stunden gegen Rest-LV an den Projektmanager melden	projekte.planLvGlockeSenden=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D2.projektierung.erinnerungen	Erinnerungen der Projektierung (Prüfung, Ablauf, Besetzung) als Glocke	projektierung.erinnerungenGlocke=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D4.antraege.entfallenKaskade	Anträge entfallen automatisch (Storno, Austritt, Kasten getauscht)	antraege.antraegeEntfallen=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D4.notifications.austrittGlocken	Glocken beim Austritt eines Mitarbeiters entfernen	notifications.mitarbeiterEntferntGlocken=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D4.papierkorb.endgueltig	Papierkorb-Eintrag endgültig löschen und Frist-Purge	papierkorb.endgueltigLoeschen=selbst	Nach 30 Tagen räumt schon der tägliche Lauf des Servers
+selbst	D4.smart.bilanzWochenbild	Wochenbild der Josan-Bilanz festhalten	smart.bilanzWochenbild=selbst app.wochenbildVormerken=selbst	Rechnet das offene Cockpit selbst (Momentaufnahme, Alarme): kein Schreibweg außerhalb | Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D4.smart.dossierAbgleich	Dossiers mit der Warteschlange abgleichen	smart.dossierAbgleichen=selbst app.dossierAbgleichen=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D4.verwaltung.sicherheitsrisiko	Sicherheitsrisiko direkt an die Geschäftsführung melden	verwaltung.sicherheitsrisikoMelden=selbst	Die Alarmierung nach §12 läuft immer, unabhängig von jeder Stufe
+selbst	D4.verwaltung.urlaubAntragWirkung	Genehmigter Urlaub: buchen, Einsatz-Freigabe anfordern, Storno	verwaltung.urlaubVerbuchen=selbst verwaltung.einsatzFreigabeAnfordern=selbst verwaltung.urlaubStornieren=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D4.zeitMeldung.folge	Folge einer genehmigten Nachmeldung bis zur Ist-Zeit	zeitMeldung.folgeAufgabe=selbst zeitMeldung.folgeErledigen=selbst	Läuft schon selbst (Folge einer genehmigten Nachmeldung, zeitMeldung/folge.js); der Zwilling stellt hier nichts zusätzlich an
+selbst	D4.zeitbefund.namenUmhaengen	Zeitbefunde nach Umbenennung umhängen	zeitbefund.namenUmhaengen=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	D5.abwesenheit.auFehlt	Krankmeldung ohne AU — Server-Erinnerungen 3/7/14 Tage	abwesenheit.auFehltGlocke=selbst
+selbst	D5.aufbewahrung.s2Purge	Aufbewahrung 6 Monate: event_log, notifications, Sicherungen löschen, Kette versiegeln	aufbewahrung.purgen=selbst papierkorb.fristLeeren=selbst system.aufbewahrungPurgen=selbst tagesbericht.anhangLoeschen=selbst
+selbst	D5.bestaetigung.wochenplanBestaetigungErinnern	Wochenplan gesendet, Schicht unbestätigt — Erinnerung an MA und Einsatzplanung	bestaetigung.maErinnern=selbst bestaetigung.einsatzplanungErinnern=selbst
+selbst	D5.dispo.wiedervorlageZurMinute	Geplante Dispo-Erinnerung (sichtbar_ab) und Push-Zustellung	push.zustellen=selbst
+selbst	D5.dokumente.ablaufPruefen	Dokument läuft ab — Warnung, Erinnerung, Planbarkeit neu berechnet	dokumente.ablaufWarnen=selbst dokumente.planbarSetzen=selbst erinnerungen.eskalieren=selbst mitarbeiter.planbarSperren=selbst
+selbst	D5.fuhrpark.adacFrist	ADAC-Schutz laeuft ab: Glocke an Tagestraeger und Netz-Fakt	fuhrpark.adacGlocke=selbst fuhrpark.netzFakten=selbst
+selbst	D5.fuhrpark.fuehrerscheinFrist	Führerschein läuft ab — Serverglocken 30/7/abgelaufen	fuhrpark.fuehrerscheinGlocke=selbst fuhrpark.fs60Glocke=selbst fuhrpark.fsFristGlocke=selbst
+selbst	D5.fuhrpark.panneLeitungErinnerung	Pannenrechnung wartet auf Entscheidung der Leitung	fuhrpark.panneErinnerung=selbst
+selbst	D5.fuhrpark.tuevFrist	TÜV-Frist — Serverglocken 30/7/0/abgelaufen jeden Morgen	fuhrpark.tuevGlocke=selbst fuhrpark.bedarfAufraeumen=selbst fuhrpark.tuev60Glocke=selbst fuhrpark.tuevSortie=selbst
+selbst	D5.fuhrpark.versicherungFrist	Versicherungsende eines Fahrzeugs: Morgenglocke	fuhrpark.versicherungGlocke=selbst
+selbst	D5.hygiene.aufbewahrungInventar	Monatliches Inventar der Sicherungen (ohne Löschung)	hygiene.inventarisieren=selbst
+selbst	D5.komm.uebergabeOffen	Uebergabe offen: Quittung und Rueckgabe-Notiz erinnern	komm.uebergabeGlocke=selbst
+selbst	D5.komm.vertretungGlocke	Vertretung meldet sich von allein (Traeger bzw. Leitung bei ungedeckter Funktion)	komm.vertretungGlocke=selbst
+selbst	D5.komm.weitergabeEntscheiden	Weitergabe einer Tagesbericht-Aufgabe ohne Antwort: erinnern, ablehnen, uebernehmen	komm.weitergabeErinnern=selbst komm.weitergabeEntscheiden=selbst komm.weitergabeGlockeErloeschen=selbst
+selbst	D5.kraftstoff.schaetzAlarm	Kraftstoff über Schätzung — Glocke einmal je Überschreitung	kraftstoff.schaetzGlocke=selbst
+selbst	D5.kraftstoff.schaetzWaechter	Kraftstoff über der Wochenschätzung → Glocke vom Server	kraftstoff.schaetzGlockeFuehren=selbst
+selbst	D5.kv.spiegelFehlerAlarm	Fehler der KV-Spiegel — stündlicher Sammelalarm an die Chefin	kv.spiegelFehlerMelden=selbst
+selbst	D5.ln.klaerungFrist	LN-Klärung überfällig — Einsatzleitung bzw. LN-Büro	ln.klaerungErinnern=selbst
+selbst	D5.ln.kwFehlt	Wochennetz: LN der abgelaufenen KW noch nicht erzeugt (Buero und alle Modi)	ln.kwFehltBuero=selbst ln.kwFehltAlle=selbst
+selbst	D5.ln.lnMailVersand	Freigegebene Leistungsnachweise zum Termin per E-Mail versenden, Rückläufe lesen, erinnern	ln.mailVersenden=selbst ln.versandNachholenGlocke=selbst ln.unterschriftErinnern=selbst ln.eingangAblegen=selbst ln.mailTicken=selbst ln.versandBeginnen=selbst ln.freigabePruefen=selbst ln.mailGlocke=selbst
+selbst	D5.material.bestandNiedrig	Mindestbestand unterschritten: stuendliche Glocke am Server	material.bestandGlocke=selbst
+selbst	D5.material.mieteEnde	Mietmaterial: Rueckgabe an Vermieter faellig/ueberfaellig	material.mieteEndeGlocke=selbst material.mieteGlocke=selbst
+selbst	D5.material.rueckgabeFaellig	Material-Rückgabe fällig — Träger und Materialverwaltung	material.rueckgabeGlocke=selbst
+selbst	D5.mitarbeiter.fristenGlockenTakt	Täglicher Takt der MA-Fristen-Glocken (Dokument, Unterweisung, LN-Unterschrift)	mitarbeiter.fristenTakt=selbst
+selbst	D5.netz.motorTick	Netz-Motor: Abläufe beobachten, starten, weitergeben, erinnern, schließen (Kettenmotor)	netz.starten=selbst netz.schliessen=selbst netz.weitergeben=selbst netz.erinnern=selbst
+selbst	D5.notation.stellungnahmeErinnern	Stellungnahme ohne Antwort — MA nach 3 Tagen, Dispo nach 7 Tagen	notation.stellungnahmeMaErinnern=selbst notation.stellungnahmeDispoMelden=selbst
+selbst	D5.notify.autoTaeglich	Tägliche Auto-Erinnerung: Unterweisung, LN zur Unterschrift, Todo fällig, Dokumentablauf	notify.taeglichErinnern=selbst
+selbst	D5.plan.abgelehntOhneErsatz	Abgelehnte Schicht ohne Ersatz — Einsatzplanung, am Vortag Eskalation Teamleitung	plan.ohneErsatzMelden=selbst plan.ohneErsatzEskalieren=selbst
+selbst	D5.plan.planungsfallErinnerung	Offener Planungsfall: taegliche Erinnerung an die Einsatzleitung (Autopilot Plan)	plan.planungsfallGlocke=selbst plan.planungsfallErinnern=selbst
+selbst	D5.plan.zuweisungBestaetigung	Neue/geänderte Schicht-Zuweisung: MA informieren, Bestätigung einfordern, eskalieren	plan.zuweisungMelden=selbst plan.antwortMelden=selbst erinnerung.eskalieren=selbst
+selbst	D5.push.aboFehltErinnern	Konto ohne Push-Gerät — wöchentliche stille Glocke	push.aboFehltGlocke=selbst
+selbst	D5.qualitaet.stellungnahmeBewertung	Verursacher einer Stellungnahme: Zuverlässigkeitsnote automatisch senken	bewertung.verursacherDelta=selbst
+selbst	D5.system.dateiWaisen	Verwaiste Dateien markieren (Vorfilter)	system.waisenBerechnen=selbst app_state.waisenBerechnen=selbst
+selbst	D5.tagesbericht.autoErinnerung	Tagesbericht nicht ausgefüllt — Erinnerung 16:00 und 08:30	tagesbericht.erinnern=selbst
+selbst	D5.terrain.anforderungAbsender	Anforderung 24 Std. nach Frist offen: Absender informieren	terrain.anforderungAbsenderGlocke=selbst
+selbst	D5.terrain.anforderungFristErinnerung	Team-Anforderung: Erinnerung an Mitarbeiter vor/nach Frist und Autopilot-Takt	terrain.anforderungMaErinnern=selbst team.anforderungErinnern=selbst
+selbst	D5.unterkunft.fristenGlocken	Unterkunft: Glocken Miete fällig/überfällig und Vertragsablauf/Kündigungsfrist täglich serverseitig	unterkunft.fristenGlocke=selbst unterkunft.fristGlocke=selbst
+selbst	D5.verwaltung.bgUnfallanzeigeFrist	BG-Unfallanzeige binnen 3 Tagen	verwaltung.bgFristGlocke=selbst
+selbst	D5.zugaenge.austrittKontoDeaktivieren	Fiche ausgetreten — Mitarbeiter-Konto wird deaktiviert	zugaenge.profilDeaktivieren=selbst
+selbst	D5.zwilling.fuehrerscheinD2	Fuehrerschein laeuft ab (Server) -> Kontrolle	netz.vorschlag=selbst
+selbst	D5.zwilling.ketteWocheMahnen	Kettenwoche nicht gesichert: Mahnung an Leitung	zwilling.ketteWocheGlocke=selbst
+selbst	D5.zwilling.lnRuecklaufRechnung	LN-Ruecklauf bestaetigt -> Einsatz zur Rechnung	netz.vorschlag=selbst
+selbst	D5.zwilling.netzVorschlagRechnen	Netz-Durchlauf: Fakten (Glocken, Kalender, Dossiers, D2-Ereignisse, T2-Ketten/Regeln) zu Ablauf-Vorschlaegen verdrahten	netz.vorschlagZeileSchreiben=selbst netz.vorschlaegeSchreiben=selbst
+selbst	D5.zwilling.nkRelance	Nichtkonformitaet: Frist ueberschritten / Wirksamkeit offen	netz.vorschlag=selbst
+selbst	D5.zwilling.planSignaleServer	Plan-Signale vom Server (Problem, Fahrzeug, Unterkunft, Fahrt, Material)	netz.vorschlag=selbst
+selbst	D5.zwilling.psaBestellung	PSA unter Mindestbestand -> Materialbestellung	netz.vorschlag=selbst
+selbst	fahrgemeinschaft.ablauf.aktualitaet	Aktualität beim Öffnen prüfen	fahrgemeinschaft.aktualitaetPruefen=selbst fahrgemeinschaft.kraftstoffKonfliktMelden=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	fahrgemeinschaft.ablauf.austritt	Austritt: Fahrten und Fahrgemeinschaften bereinigen	fahrgemeinschaft.fahrgemeinschaft.mitarbeiterEntfernt=selbst fahrgemeinschaft.fahrgemeinschaften.mitarbeiterEntfernt=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	fahrgemeinschaft.ablauf.autopilot	Autopilot: Analyse für morgen	autopilotRessourcen.fgAnalyseAutomatisch=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	fuhrpark.ablauf.austritt	Austritt eines Mitarbeiters (Fahrzeuge freigeben)	fuhrpark.mitarbeiterEntfernt=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	fuhrpark.ablauf.lesen	Lesetüren der Fahrzeugliste (von anderen Modulen gelesen)	fuhrpark.liste=selbst fuhrpark.einstellungen=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	fuhrpark.ablauf.waechter	Wächter-Glocken (TÜV, Führerschein, Fahrzeugbedarf)	fuhrpark.tuevGlockeSenden=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	material.ablauf.austritt	Austritt: offene Ausgaben markieren	material.mitarbeiterEntfernt=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	material.ablauf.fehlschlag_automatisch	Unbeantwortete Übergabe nach 14 Tagen	material.fehlschlagAutomatisch=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	material.ablauf.rueckgabe_nachsenden	Wartende Rückgaben nachsenden	material.rueckgabenNachsenden=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	unterkunft.ablauf.austritt	Austritt eines Mitarbeiters (Kaskade)	unterkunft.mitarbeiterEntfernt=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an
+selbst	unterkunft.ablauf.waechter	Wächter und Sentinelle der Unterkunft	unterkunft.pruefungAbgleichen=selbst unterkunft.leerstandBedarfMelden=selbst unterkunft.freigabeMelden=selbst unterkunft.uebersichtMelden=selbst	Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an

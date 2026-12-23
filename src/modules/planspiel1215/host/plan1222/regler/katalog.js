@@ -12,13 +12,13 @@ import { gemessenAus } from "../../../gesten/soll.js";
 import { sollQuellen, AUTOPILOT_BEREICH } from "../../gestenBruecke.js";
 import { sollJeGliederVoll, anteileAusHistorie } from "../../../../zwillingRegler/leitstand/kette.js";
 import { STARTWERTE, BEDINGUNGEN } from "../../../../zwillingRegler/stundenKette.js";
-import { bedingungSollKarte } from "../../../../zwillingRegler/eineSeite/sollZieleRein.js";
+import { bedingungSollKarte, istStandard, profilzielWirktAn, BEDINGUNG_OHNE_STUNDEN } from "../../../../zwillingRegler/eineSeite/sollZieleRein.js";
 import { PROFIL_REGELKREISE } from "../../../../zwillingRegler/etape4/profilRegelkreis.js";
 import { GETRENNT, OHNE_QUELLE } from "../../../../zwillingRegler/leitstand/ziele.js";
 import { VERTRETUNG_VORSCHLAG } from "../../../../zwillingRegler/vertretungVorschlag.js";
 import { SELBST_BEREICHE } from "../../../../zwillingRegler/selbst/selbst.js";
 import { reglerDeckel } from "../../../lesen/pupitre.js";
-import { DROLE_LABEL } from "../../../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../../../lib/roles.js"; import { TIEFE_SATZ } from "../../../../planspielFassung/regeln/tiefe.js";
 
 const LOHN_RE = /lohn|paie|vorschuss/i;
 const LEITUNG = ["chefin", "master"];
@@ -26,13 +26,21 @@ const R1 = (x) => Math.round(x * 10) / 10;
 const txt = (v) => (v == null ? "" : String(v).replace(/\s+/g, " ").trim());
 const liste = (x) => (Array.isArray(x) ? x : []);
 const her = (key, text = HERKUNFT_TEXT[key]) => ({ key, text });
+const herSoll = (s) => (istStandard(s) ? her("start", "Standardwert") : her("leitung"));   // C2-EINSTELLEN W9 : posé par la migration, pas encore choisi par une personne
 const gelesen = (wert, text, herkunft, seit = null) => ({ wert, text, herkunft, seit });
 const nicht = (quelle) => ({ wert: null, text: TEXT.nichtGelesen, herkunft: null, seit: null, nichtGelesen: quelle });
-export const profilName = (p) => DROLE_LABEL[p] || "Unbekanntes Profil";
+/** Trois destinataires du catalogue ne sont pas des profils du bureau (zwilling_zeile_profile, 20261213030000) : la personne concernée, le Sakra de la Schicht, tout le bureau. */
+const EMPFAENGER = Object.freeze({ mitarbeiter: "Mitarbeiter", sakra: "Sakra", cockpit: "Alle Büroprofile" });
+export const profilName = (p) => DROLE_LABEL[p] || EMPFAENGER[p] || "Unbekanntes Profil";
 
 // ---------- les droits : le profil d'abord (la phrase la plus utile), puis ce que le serveur a dit ----------
 function darfVon(k, recht, nurGf = false) {
   const gelesenJa = k.rechte[recht] === true;
+  if (k.rechte.serverUrteil1223 === true) {   // RECHTE-1223 : le serveur a jugé ; la phrase nomme celui qui peut
+    const einfach = ["reglerRegeln", "traegerRegeln", "verteilungRegeln"].includes(recht);
+    if (nurGf && einfach && k.profil !== "chefin") return { ja: false, warum: "Das hat die Geschäftsführung entschieden. Ändern kann es nur sie." };
+    return gelesenJa ? { ja: true, warum: "" } : { ja: false, warum: TIEFE_SATZ[einfach ? "einfach" : "tief"] };
+  }
   if (nurGf && k.profil !== "chefin") return { ja: false, warum: "Das stellt nur die Geschäftsführung ein." };
   if (!LEITUNG.includes(k.profil)) return { ja: false, warum: "Das stellen nur die Geschäftsführung und der Administrator ein." };
   return gelesenJa ? { ja: true, warum: "" } : { ja: false, warum: "Dafür fehlt dir das Recht in der App." };
@@ -57,7 +65,7 @@ function sollRegler(k) {
   const g = zeilen && zeilen.find((z) => z.ziel === "gesamt" && z.einheit === "anteil"), start = STARTWERTE[7];
   aus.push(bauen({ id: "soll.gesamt", art: "soll", name: "Gesamtziel des Betriebs", form: "zahl", grenzen, darf, rang: 1,
     satz: "Dieser Teil der beauftragten Stunden soll bis zur Bilanz kommen. Alle anderen Ziele leiten sich davon ab.",
-    heute: !zeilen ? nicht("Ziele der Stunden") : g ? gelesen(R1(g.wert * 100), prozentText(Number(g.wert)), her("leitung"), g.stand || null) : gelesen(null, "noch nicht festgelegt", her("start")),
+    heute: !zeilen ? nicht("Ziele der Stunden") : g ? gelesen(R1(g.wert * 100), prozentText(Number(g.wert)), herSoll(g), g.stand || null) : gelesen(null, "noch nicht festgelegt", her("start")),
     empfohlen: zeilen && !g ? { wert: R1(start * 100), text: prozentText(start), warum: "Das ist der Startwert. Danach leitet der Zwilling die Ziele jeder Stufe selbst ab." } : null,
     zurueck: g || !zeilen ? JA_ZURUECK : { moeglich: false, text: "Das erste Gesamtziel lässt sich ändern, aber nicht löschen." },
     wirktAuf: ["g2", "g3", "g4", "g5", "g7"], orte: ["soll", "prof.chefin"] }));
@@ -93,7 +101,8 @@ function bedingungRegler(k) {
       grenzen: { min: 0, max: 999, schritt: 1, einheit: inFaellen ? "faelle" : "stunden", einheitText: inFaellen ? "offene Fälle" : "Std.", optionen: null },
       heute: !da ? nicht("Ziele der Stunden") : s ? gelesen(s.wert, text(s.wert), her("leitung"), s.stand) : gelesen(0, text(0), her("start")),
       empfohlen: s && s.wert > 0 ? { wert: 0, text: text(0), warum: "So steht es im Konzept: Alle Bedingungen sind in Ordnung." } : null,
-      zurueck: { moeglich: true, text: s ? "Der Wert von vorher kommt zurück." : "Danach gilt wieder der Startwert." }, wirktAuf: [`bed.${b.key}`], orte: [`bed.${b.key}`, `prof.${b.profil}`] });
+      zurueck: { moeglich: true, text: s ? "Der Wert von vorher kommt zurück." : "Danach gilt wieder der Startwert." }, wirktAuf: [`bed.${b.key}`], orte: [`bed.${b.key}`, `prof.${b.profil}`],
+      ...(inFaellen && profilzielWirktAn() ? { fest: { satz: BEDINGUNG_OHNE_STUNDEN } } : {}) });
   });
 }
 
@@ -110,7 +119,7 @@ function profilzielRegler(k) {
       const text = (n) => (n === 0 ? "kein offener Fall" : n === 1 ? "höchstens 1 offener Fall" : `höchstens ${n} offene Fälle`);
       aus.push(bauen({ id: `soll.profil.${p}.${z.id}`, art: "profilziel", name: ZIEL_NAME[`${p}:${z.id}`] || z.text, satz: `Wie viele offene Fälle sind für ${profilName(p)} noch in Ordnung?`, form: "zahl",
         grenzen: { min: 0, max: 999, schritt: 1, einheit: "faelle", einheitText: "offene Fälle", optionen: null }, darf: darfVon(k, "profilzielRegeln"), rang: 30 + (i += 1),
-        heute: !l ? nicht("Ziele der Profile") : s ? gelesen(Number(s.wert), text(Number(s.wert)), her("leitung"), s.stand || null) : gelesen(0, text(0), her("start")),
+        heute: !l ? nicht("Ziele der Profile") : s ? gelesen(Number(s.wert), text(Number(s.wert)), herSoll(s), s.stand || null) : gelesen(0, text(0), her("start")),
         empfohlen: l && s && Number(s.wert) > 0 ? { wert: 0, text: text(0), warum: "So steht es im Konzept: kein Fall bleibt liegen." } : null,
         ...(p === "lohn" ? { fest: { satz: TEXT.lohn } } : ohne ? { fest: { satz: ohne } } : {}),
         zurueck: { moeglich: true, text: s ? "Der Wert von vorher kommt zurück." : "Danach gilt wieder der Startwert." }, wirktAuf: PROFIL_ORT[p] || [], orte: [`prof.${p}`] }));
@@ -212,7 +221,7 @@ function ablaufRegler(k) {
       grenzen: { min: 0, max, schritt: 1, einheit: null, einheitText: "", optionen: stufenOptionen(max || 0, { von: 0 }) },
       heute: !Number.isInteger(a.stufe) ? nicht("Selbstständigkeit der Abläufe") : gelesen(a.stufe, STUFEN_TEXT[a.stufe], a.eigen && a.eigen.quelle === "eigen" ? her("leitung") : her("bereich")),
       empfohlen: Number.isInteger(a.stufe) && max > a.stufe && g.id !== "projekte" ? { wert: max, text: STUFEN_TEXT[max], warum: max === 4 ? VIER.warum : "Mehr geht hier nicht: ein Schritt braucht dich." } : null,
-      wirktAuf: BEREICH_ORT[b] || [], orte: [`abl.${a.id}`], bereich: g.id, ...(lohn ? { fest: { satz: TEXT.lohn } } : {}) }));
+      wirktAuf: BEREICH_ORT[b] || [], orte: [`abl.${a.id}`], bereich: g.id, ...(a.eigen && a.eigen.quelle === "kette" ? { ausKette: a.eigen.stufe } : {}), ...(lohn ? { fest: { satz: TEXT.lohn } } : {}) }));
   }
   return aus;
 }

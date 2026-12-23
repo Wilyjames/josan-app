@@ -6,6 +6,7 @@ import { kontext, schichtenLesen, schichtUrteil, lnFaellig, nichtGelesenVon, ist
 import { RAEUME } from "./_raeume.js";
 import { lesenInnenProjekte } from "../../projekte.js";
 import { ueberlapptKw } from "../../kw.js";
+import { freiText } from "./_hilfeW2.js";
 
 export const DOMAENE = "projekte";
 export const FRAGE = "Welche Aufträge laufen, und wo arbeiten wir ohne Auftrag?";
@@ -29,6 +30,16 @@ export function gehoertZu(projekt, s) {
 const zahlDe = (v) => { if (typeof v === "number") return Number.isFinite(v) ? v : null; const t = txt(v); if (!t) return null; const n = Number(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t); return Number.isFinite(n) ? n : null; };
 /** Les heures du contrat (toutes fonctions) ; null si aucune n'est saisie. */
 const vertragsStunden = (p) => summe(Object.values(istObj(p.sollStunden) ? p.sollStunden : {}).map(zahlDe));
+/** Le contrat écrit au projet (projekte/lvImport.js) : donneur d'ordre, numéro d'attribution, Maßnahme, Lose. Ni son adresse, ni un prix. Ces lignes informent. */
+export function vertragZeilen(p) {
+  const v = istObj(p.vertrag) ? p.vertrag : {}, L = liste(p.lose).filter(istObj), ag = [txt(v.auftraggeber), txt(v.auftraggeberStelle)].filter(Boolean).join(", "), nr = txt(v.vergabeNr), was = freiText(v.massnahme), lv = freiText(v.lvBezeichnung);
+  return [
+    { id: "auftraggeber", name: ag ? `Auftraggeber: ${ag}` : "Auftraggeber: nicht eingetragen", zustand: "ohne" },
+    { id: "vergabe", name: nr || was ? `${nr ? `Vergabe ${nr}${txt(v.vergabeart) ? ` (${txt(v.vergabeart)})` : ""}` : "Vergabe-Nummer nicht eingetragen"}, ${was ? `Maßnahme ${was}` : "Maßnahme nicht eingetragen"}` : "Vergabe-Nummer und Maßnahme: nicht eingetragen", zustand: "ohne" },
+    ...(lv ? [{ id: "lv", name: `Leistungsverzeichnis: ${lv}`, zustand: "ohne" }] : []),
+    ...L.map((l, i) => ({ id: `los${i}`, name: `Los ${txt(l.projektNr) || i + 1}${freiText(l.titel) ? `: ${freiText(l.titel)}` : ""}, ${txt(l.bestellNr) ? `Bestellung ${txt(l.bestellNr)}` : "Bestellnummer nicht eingetragen"}, ${zahlWort(liste(l.positionen).length, "Position", "Positionen")}, ${zahlWort(liste(l.abrufe).length, "Abruf", "Abrufe")}`, zustand: "ohne" })),
+  ];
+}
 const stundenVon = (s) => (s.je == null ? null : rund(s.je * s.personen.length));
 
 export function modell(opt = {}) {
@@ -58,6 +69,7 @@ export function modell(opt = {}) {
       ...(woche.length ? [{ id: "schichten", name: rot.length ? `Schichten: ${rot.length} von ${woche.length} können so nicht stattfinden` : `Schichten diese Woche: ${woche.length}, keine blockiert`, zustand: rot.length ? "blockiert" : "ok" }] : []),
       ...(faellig.length ? [{ id: "belegt", name: unklar === faellig.length ? `Leistungsnachweise: ${NG}` : `Leistungsnachweise: ${belegt} von ${faellig.length} angenommen`, zustand: belegt === faellig.length ? "ok" : unklar === faellig.length ? "ohne" : "offen" }] : []),
       { id: "nachtraege", name: nts ? (nts.length ? `Offene Nachträge: ${nts.length}` : "Offene Nachträge: keine") : `Nachträge: ${NG}`, zustand: !nts ? "ohne" : nts.length ? "offen" : "ok" },
+      ...vertragZeilen(p),
     ];
     const w = ["blockiert", "offen", "ohne"].map((x) => B.find((b) => b.zustand === x)).find(Boolean), zu = (id, name, bereich) => geste(K, id, name, { view: "projekte", bereich });
     const z0 = new Map(B.map((b) => [b.id, b.zustand])), gesten = nurEchte([

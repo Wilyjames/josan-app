@@ -25,7 +25,7 @@
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
 import { revDate, dayDate, isoDay, berlinTeile, berlinInstant, monthKey, monthLabel } from "../../lib/dates.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { artikelPreis } from "../standardwerte/katalog.js"; import { standardJetzt } from "../standardwerte/jetzt.js";   // C2-EINSTELLEN W8 (standardwerte:rechnen_1223)
 import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
@@ -609,7 +609,7 @@ export function lagerInventar(inventar, verlauf, { bewegungen = null, verbrauch 
   const stand = Array.isArray(bewegungen)
     ? Object.fromEntries((inventar || []).map((a) => [String(a.id), artikelStand(a, teilVon(a.id), { verbrauch })]))
     : null;
-  const draussen = stand ? null : mengeDraussen(verlauf);
+  const draussen = stand ? null : mengeDraussen(verlauf), satz = standardJetzt();   // W8 : null = clé éteinte
   return (inventar || [])
     .map((a) => {
       const bestand = +a.bestand || 0;
@@ -635,7 +635,8 @@ export function lagerInventar(inventar, verlauf, { bewegungen = null, verbrauch 
         : Math.round(Math.max(0, bestand - d - defekt) * 100) / 100;
       const mindest = a.mindest == null || a.mindest === "" ? null : +a.mindest;
       const preis = +a.preis || 0;
-      const unterMindest = mindest != null && verfuegbar < mindest;
+      const P = artikelPreis(a, satz), M = mindest == null && satz ? satz.mindest.wert : null;   // W8 : ce qui sert au calcul ; `preis` et `mindest` restent ce que l'on a saisi
+      const unterMindest = mindest != null ? verfuegbar < mindest : M != null && verfuegbar < M;
       // 01.10.2026 · DÉCISION 38 — `bestand` reste la valeur SAISIE (celle que
       // l'édition rapide de la table réécrit) ; ce qu'un consommable a perdu
       // par Verbrauch confirmé se lit à côté, nommé, et la valeur du stock se
@@ -646,8 +647,8 @@ export function lagerInventar(inventar, verlauf, { bewegungen = null, verbrauch 
       return {
         ...a, bestand, mindest, preis, draussen: d, defekt, verfuegbar, unterMindest,
         verbrauchsart: verbrauchsartVon(a), verbrauchAusgebucht: ausgebucht, bestandNachVerbrauch,
-        wertBestand: Math.round(bestandNachVerbrauch * preis * 100) / 100,
-        wertVerfuegbar: Math.round(Math.max(0, verfuegbar) * preis * 100) / 100,
+        wertBestand: Math.round(bestandNachVerbrauch * P.preis * 100) / 100,
+        wertVerfuegbar: Math.round(Math.max(0, verfuegbar) * P.preis * 100) / 100, ...(P.standard ? { preisStandard: P.preis } : null), ...(M != null ? { mindestStandard: M } : null),
       };
     })
     .sort((a, b) => (b.unterMindest ? 1 : 0) - (a.unterMindest ? 1 : 0)
@@ -659,7 +660,7 @@ export function lagerInventar(inventar, verlauf, { bewegungen = null, verbrauch 
 export function inventarRadar(inventarAngereichert) {
   return (inventarAngereichert || [])
     .filter((a) => a.unterMindest)
-    .map((a) => ({ ...a, fehlt: Math.round((a.mindest - a.verfuegbar) * 100) / 100 }))
+    .map((a) => ({ ...a, ...(a.mindest == null && a.mindestStandard != null ? { mindest: a.mindestStandard } : null), fehlt: Math.round(((a.mindest ?? a.mindestStandard) - a.verfuegbar) * 100) / 100 }))
     .sort((a, b) => b.fehlt - a.fehlt);
 }
 

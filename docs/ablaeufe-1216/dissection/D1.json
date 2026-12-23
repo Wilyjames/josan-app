@@ -4151,7 +4151,7 @@
     "app.lnGeprueft"
    ],
    "profil": "lnb",
-   "droit": "src/lib/roles.js:1159 (ln) ; torWache(\"ln\") src/modules/ln/managementRepository.js:1294",
+   "droit": "src/lib/roles.js:1159 (ln) ; torWache(\"ln\") src/modules/ln/managementRepository.js:1296",
    "peutAussi": [
     "master",
     "chefin"
@@ -4159,13 +4159,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:401",
+     "ou": "src/modules/ln/managementRepository.js:403",
      "quoi": "ln_akzeptanz_zurueckgenommen",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/ln/managementRepository.js:408",
+     "ou": "src/modules/ln/managementRepository.js:410",
      "quoi": "ln_akzeptanz_zurueck → ma:<id>",
      "devrait": false
     }
@@ -4450,7 +4450,7 @@
    "ecrit": [
     {
      "art": "kv",
-     "cible": "state:fuelwk (calcFuelWeek → setFuelwk, src/lib/geld.js:626)"
+     "cible": "state:fuelwk (calcFuelWeek → setFuelwk, src/lib/geld.js:627)"
     }
    ],
    "ecran": "KraftstoffView › Verlauf & Bericht (src/legacy/App.jsx:15291)",
@@ -4499,7 +4499,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1213",
+     "ou": "src/modules/ln/managementRepository.js:1215",
      "quoi": "tankbeleg_zugeordnet",
      "devrait": false
     }
@@ -4539,7 +4539,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1265",
+     "ou": "src/modules/ln/managementRepository.js:1267",
      "quoi": "tankbeleg_aufgehoben + grund",
      "devrait": false
     }
@@ -4964,13 +4964,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/ln/rechnungRepository.js:66",
+     "ou": "src/modules/ln/rechnungRepository.js:70",
      "quoi": "« Rechnung einer Baustelle zugeordnet » an dispo:chefin, dispo:projektmanager",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/rechnungRepository.js:224",
+     "ou": "src/modules/ln/rechnungRepository.js:228",
      "quoi": "logEreignis rechnung_zuordnung (bestaetigen) / aufgehoben",
      "devrait": false
     }
@@ -5009,7 +5009,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/ln/rechnungRepository.js:66",
+     "ou": "src/modules/ln/rechnungRepository.js:70",
      "quoi": "Rechnung zugeordnet an chefin/projektmanager, une par Kasten",
      "devrait": false
     }
@@ -7642,7 +7642,7 @@
    "bouton": "Für diese Woche freigeben",
    "declencheur": "clic",
    "profil": "einsatzleiter",
-   "droit": "src/lib/rechteKatalog.js:240 (sonder.vertrag_kontingent_freigabe : master, chefin, einsatzleiter) ; garde KontingentPanel.jsx:56 hatRecht ; serveur supabase/migrations/20261119142000_hf_vertrag_kontingent_freigabe_recht.sql:39 et 20261120094200_hf_vertrag_kontingent_durchgehend.sql",
+   "droit": "src/lib/rechteKatalog.js:241 (sonder.vertrag_kontingent_freigabe : master, chefin, einsatzleiter) ; garde KontingentPanel.jsx:56 hatRecht ; serveur supabase/migrations/20261119142000_hf_vertrag_kontingent_freigabe_recht.sql:39 et 20261120094200_hf_vertrag_kontingent_durchgehend.sql",
    "teil": "einsatz"
   },
   {
@@ -7669,7 +7669,7 @@
    "bouton": "Freigabe zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
-   "droit": "src/lib/rechteKatalog.js:240 (sonder.vertrag_kontingent_freigabe) ; serveur supabase/migrations/20261120094200_hf_vertrag_kontingent_durchgehend.sql",
+   "droit": "src/lib/rechteKatalog.js:241 (sonder.vertrag_kontingent_freigabe) ; serveur supabase/migrations/20261120094200_hf_vertrag_kontingent_durchgehend.sql",
    "teil": "einsatz"
   },
   {
@@ -13913,7 +13913,7 @@
      "cible": "state:conf (projiziere, depuis le board Unbestätigt seulement)"
     }
    ],
-   "ecran": "AblehnungKorrigieren src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216 (monté dans UnbestaetigtBoard.jsx:795 et DurchfuehrungBoard.jsx:538)",
+   "ecran": "AblehnungKorrigieren src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:34 (monté dans UnbestaetigtBoard.jsx:795 et DurchfuehrungBoard.jsx:538)",
    "bouton": "↺ Ablehnung korrigieren → ✓ Doch bestätigen",
    "declencheur": "clic",
    "suivants": [
@@ -17231,7 +17231,7 @@
      "cible": "maNachtraeglichRepository.anfrageKorrigieren (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:217",
+   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
    "bouton": "Korrigieren",
    "declencheur": "clic",
    "suivants": [
@@ -17264,7 +17264,7 @@
      "cible": "maNachtraeglichRepository.anfrageZurueckziehen (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:217",
+   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
    "bouton": "Zurückziehen",
    "declencheur": "clic",
    "suivants": [],
@@ -17295,7 +17295,7 @@
      "cible": "maNachtraeglichRepository.belegVerlustMelden (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:217",
+   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
    "bouton": "Beleg verloren",
    "declencheur": "clic",
    "suivants": [
@@ -22062,7 +22062,7 @@
      "geste": "bestaetigung.alleErinnern",
      "profil": "einsatzleiter",
      "ecran": "UnbestaetigtBoard",
-     "frist": "Deadline 24 h nach Planversand (src/modules/bestaetigung/rueck.js:95) ; Eskalation nach Reststunden (src/modules/bestaetigung/versionierung.js:396)",
+     "frist": "Deadline 24 h nach Planversand (src/modules/bestaetigung/rueck.js:95) ; Eskalation nach Reststunden (src/modules/bestaetigung/versionierung.js:115)",
      "teile": [
       [
        "bestaetigung.alleErinnern"
@@ -24079,7 +24079,7 @@
   {
    "id": "bestaetigung.uhrzeitMarkeQuittieren",
    "appels": [
-    "src/modules/bestaetigung/logic.js:496",
+    "src/modules/bestaetigung/logic.js:497",
     "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
    ],
    "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage",
@@ -24232,7 +24232,7 @@
   {
    "id": "maHeute.teamGruppenCacheInvalidieren",
    "appels": [
-    "src/modules/maHeute/aufgabenQuellen.js:85"
+    "src/modules/maHeute/aufgabenQuellen.js:88"
    ],
    "raison": "invalidation de cache react-query",
    "teil": "mab"
@@ -24572,6 +24572,12 @@
   }
  ],
  "nonEcritures": [
+  {
+   "appels": [
+    "src/legacy/App.jsx:8215"
+   ],
+   "raison": "Map.delete sur les marques « geändert » en mémoire de l'écran"
+  },
   {
    "appels": [
     "src/legacy/App.jsx:1501",
@@ -24937,8 +24943,8 @@
    "appels": [
     "src/modules/koordination/components/GfCockpit.jsx:218",
     "src/modules/koordination/components/TeamleiterBereich.jsx:1588",
-    "src/modules/koordination/sichten.js:259",
-    "src/modules/koordination/sichten.js:338",
+    "src/modules/koordination/sichten.js:262",
+    "src/modules/koordination/sichten.js:341",
     "src/modules/koordination/gfKontrolle.js:81",
     "src/modules/koordination/logic.js:326",
     "src/modules/koordination/logic.js:785"
@@ -25922,7 +25928,7 @@
   },
   {
    "ecran": "GfCockpit › gfkontrolle / gfsteuerung (GfKontrolle, GfLeitlinien)",
-   "ou": "src/modules/koordination/components/GfKontrolle.jsx:21",
+   "ou": "src/modules/koordination/components/GfKontrolle.jsx:22",
    "profils_vue": [
     "chefin"
    ],
@@ -26027,7 +26033,7 @@
   },
   {
    "ecran": "AblehnungKorrigieren",
-   "ou": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216",
+   "ou": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:34",
    "profils_vue": [
     "master",
     "chefin",
@@ -26610,7 +26616,7 @@
   },
   {
    "lot": "bestdurch1",
-   "text": "docs/ablaeufe-1216/dissection/D1.json — cite src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216 alors que le fichier n'a que 103 lignes (référence morte ; l'écriture réelle est l.63)."
+   "text": "docs/ablaeufe-1216/dissection/D1.json — cite src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:34 alors que le fichier n'a que 103 lignes (référence morte ; l'écriture réelle est l.63)."
   },
   {
    "lot": "bestdurch1",
@@ -26638,7 +26644,7 @@
   },
   {
    "lot": "bestdurch1",
-   "text": "src/modules/bestaetigung/logic.js:458 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste."
+   "text": "src/modules/bestaetigung/logic.js:459 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste."
   },
   {
    "lot": "bestdurch1",
@@ -26646,7 +26652,7 @@
   },
   {
    "lot": "bestdurch1",
-   "text": "src/modules/bestaetigung/logic.js:197 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
+   "text": "src/modules/bestaetigung/logic.js:198 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
   },
   {
    "lot": "bestdurch3",
@@ -26786,7 +26792,7 @@
   },
   {
    "lot": "einsatz1",
-   "text": "src/modules/einsatzsteuerung/components/GeoLauf.jsx:248 — le bouton « Matrix füllen » lance des écritures distanzRepository.setzenViele (l.213) sans aucun contrôle darfSchreiben('plan', …), alors que la correction manuelle du même magasin (l.58) l'exige ; la trace porte l'acteur 'geo' et non la personne qui a lancé la course."
+   "text": "src/modules/einsatzsteuerung/components/GeoLauf.jsx:250 — le bouton « Matrix füllen » lance des écritures distanzRepository.setzenViele (l.213) sans aucun contrôle darfSchreiben('plan', …), alors que la correction manuelle du même magasin (l.58) l'exige ; la trace porte l'acteur 'geo' et non la personne qui a lancé la course."
   },
   {
    "lot": "einsatz2",
@@ -27010,7 +27016,7 @@
   },
   {
    "lot": "koordination3",
-   "text": "src/modules/koordination/sichten.js:382 — vorgangsSchluessel compte toutes les tâches du fait, y compris supprimées par todoLoeschen ; après une suppression, le n retombe et une clé déjà utilisée (<id>#n) peut renvoyer l idempotence clientRequestId sur une tâche disparue (doute)."
+   "text": "src/modules/koordination/sichten.js:385 — vorgangsSchluessel compte toutes les tâches du fait, y compris supprimées par todoLoeschen ; après une suppression, le n retombe et une clé déjà utilisée (<id>#n) peut renvoyer l idempotence clientRequestId sur une tâche disparue (doute)."
   },
   {
    "lot": "koordination3",

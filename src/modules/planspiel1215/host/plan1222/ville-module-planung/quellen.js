@@ -26,6 +26,9 @@ export function teilen({ jetzt = () => Date.now(), ms = HALTEN_MS } = {}) {
   return { lesen, vergessen: () => m.clear() };
 }
 
+/** Les seules clés dont l'absence est un état normal : une saisie facultative que l'app n'écrit qu'à son premier usage. */
+export const KANN_FEHLEN = Object.freeze(["state:conf", "state:erinner", "state:verf", "state:anwesen"]);
+const LISTE = [], KARTE = {};   // seulement la FORME attendue ; jamais un repli pour une lecture manquante
 const obj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 const WORT = {
   "app:stammdaten": "Stammdaten", "state:conf": "Bestätigungen", "state:conf2": "Antworten der Mitarbeiter", "state:wa": "Planversand", "state:erinner": "Erinnerungen",
@@ -54,26 +57,28 @@ export function portenBauen({ stand = null, module = {} } = {}) {
     if (!gut(v)) throw new NichtGelesen(name);
     return v;
   });
-  /** Une clé du magasin. Lue et vide → `leer` ; tombée → lève. */
-  const kv = (key, leer) => t.lesen(key, async () => {
+  /** Une clé du magasin. Tombée, ou absente → lève : le magasin rend « absente » aussi quand la ligne est refusée à ce profil, et « lue et vide »
+   *  est une vraie liste vide. Seulement pour KANN_FEHLEN, absente veut dire « personne ne l'a encore remplie » : rien. */
+  const kv = (key, form) => t.lesen(key, async () => {
     const lies = stand || (await M.storage()).sGetStand;
     let r; try { r = await lies(key, null); } catch { throw new NichtGelesen(WORT[key] || key); }
     if (!r || r.gefallen) throw new NichtGelesen(WORT[key] || key);
-    const v = r.wert == null ? leer : r.wert;
-    if (Array.isArray(leer) !== Array.isArray(v) || (!Array.isArray(leer) && !obj(v))) throw new NichtGelesen(WORT[key] || key);
+    if (r.wert == null && !KANN_FEHLEN.includes(key)) throw new NichtGelesen(WORT[key] || key);
+    const v = r.wert == null ? {} : r.wert;
+    if (Array.isArray(form) !== Array.isArray(v) || (!Array.isArray(form) && !obj(v))) throw new NichtGelesen(WORT[key] || key);
     return v;
   });
   return {
     vergessen: t.vergessen,
     /** Le plan : huit semaines derrière (les habitudes), cinq devant. */
     wochen: (heute) => g("Wochenplan", async () => { const mo = montagVon(heute); const [w, tor] = await Promise.all([wochenImFenster(plus(mo, -56), plus(mo, 35)), M.woche().then((x) => torAbwarten({ lesen: x.bestaetigungsTorLesen }))]); return tor ? w : null; }, Array.isArray),
-    stammdaten: () => kv("app:stammdaten", {}),
-    conf: () => kv("state:conf", {}), conf2: () => kv("state:conf2", {}), wa: () => kv("state:wa", {}), erinner: () => kv("state:erinner", {}),
-    durchfuehrung: () => kv("state:durchfuehrung", {}), ist: () => kv("state:ist", {}), anwesen: () => kv("state:anwesen", {}),
-    antraege: () => kv("state:antraege", []), ln: () => kv("state:ln", {}), msgs: () => kv("state:msgs", []), qualis: () => kv("state:qualis", []), verf: () => kv("state:verf", {}),
+    stammdaten: () => kv("app:stammdaten", KARTE),
+    conf: () => kv("state:conf", KARTE), conf2: () => kv("state:conf2", KARTE), wa: () => kv("state:wa", KARTE), erinner: () => kv("state:erinner", KARTE),
+    durchfuehrung: () => kv("state:durchfuehrung", KARTE), ist: () => kv("state:ist", KARTE), anwesen: () => kv("state:anwesen", KARTE),
+    antraege: () => kv("state:antraege", LISTE), ln: () => kv("state:ln", KARTE), msgs: () => kv("state:msgs", LISTE), qualis: () => kv("state:qualis", LISTE), verf: () => kv("state:verf", KARTE),
     // state:sonstige_antraege lue telle quelle : uebersicht() du dépôt fait un Schicht-Abgleich qui peut écrire
-    sonstige: () => kv("state:sonstige_antraege", {}),
-    verwaltung: () => kv("state:verwaltung", {}),
+    sonstige: () => kv("state:sonstige_antraege", KARTE),
+    verwaltung: () => kv("state:verwaltung", KARTE),
     freigaben: () => g("Freigaben", async () => (await M.verwaltung()).verwaltungRepository.einsatzFreigaben(), Array.isArray),
     fahrgemeinschaften: () => g("Fahrgemeinschaften", async () => (await M.fahrgemeinschaft()).fahrgemeinschaftenRepository.liste(), Array.isArray),
     fgVorschlaege: () => g("Fahrgemeinschaft-Vorschläge", async () => (await M.fahrgemeinschaft()).fgVorschlagRepository.liste(), Array.isArray),

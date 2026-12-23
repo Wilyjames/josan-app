@@ -36,7 +36,7 @@ const corps = async () => (await q("select md5(prosrc) h, proacl::text a, procon
 let vorher; let corpsVorher; let aus;
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: [MIG, "20261223145000_cockpit_teil_ohne_funktion_leer_1223.sql"] });
   await q("insert into public.tagesbericht_funktionen (id, name, position) values ('disposition_el', 'Disposition', 1), ('fuhrpark_pruefen', 'Fuhrpark', 2)");
   await q("insert into public.tagesbericht_funktion_abteilungen (funktion_id, rolle) values ('disposition_el', 'einsatzleiter'), ('fuhrpark_pruefen', 'fuhrpark')");
   await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an", "netz:leitstand_1201": "an", "netz:cockpit_alle_1204": "an" });

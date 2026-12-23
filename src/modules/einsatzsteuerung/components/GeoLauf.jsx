@@ -34,7 +34,7 @@ import {
 } from "../logic.js";
 import { distanzRepository } from "../repository.js";
 import { holenMitQuelle } from "../strecke-holen.js";
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { werSchreibt } from "../../../lib/werDarf.js";
 import { C } from "../../../styles.js";
 import DistanzKorrektur from "./DistanzKorrektur.jsx";
 import { lesbar } from "../../../lib/farbeLesbar.js";
@@ -244,8 +244,11 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
       <span className="grow" />
       {!laeuft && onErfassen && ohneNamen.length > 0 && (
         <button className="linkbtn" onClick={onErfassen}>{tt("Adressen erfassen")}</button>)}
-      {!laeuft && s.offen > 0 && (
-        <button className="linkbtn" onClick={starten}>{tt("Matrix füllen")}</button>)}
+      {/* C2-ROLLEN16 (23.12) : le dépôt juge `plan`. Un profil qui lit seulement (LN-Management) lançait la course, interrogeait le
+          service public, puis lisait « Geo-Lauf abgebrochen » : pas de bouton, et l'écran dit qui peut. */}
+      {!laeuft && s.offen > 0 && (!drole || darfKorrigieren
+        ? <button className="linkbtn" onClick={starten}>{tt("Matrix füllen")}</button>
+        : <span className="fns" data-anker="geo-lauf-wer">{werSchreibt("plan", schreibRechte)}</span>)}
       {laeuft && (
         <button className="linkbtn" onClick={() => { weiter.current = false; }}>
           {tt("Stopp")}</button>)}

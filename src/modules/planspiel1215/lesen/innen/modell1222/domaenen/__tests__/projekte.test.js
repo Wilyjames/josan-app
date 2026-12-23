@@ -20,4 +20,10 @@ describe("Projekte : ce qui court, et le travail sans Auftrag", () => {
   it("lectures tombées", () => {
     ohneQuelle(modell, ["weeks", "nachtraege", "lnStaende", "bestaetigungen"]); expect(bed(obj(modell(opt({ gelesen: ohne("nachtraege") })), "projekt:p1"), "nachtraege").zustand).toBe("ohne");
   });
+  it("le contrat : donneur d'ordre, Vergabe, Maßnahme, Lose ; vide dans l'app : « nicht eingetragen » ; jamais l'adresse ni un prix", () => {
+    const G = opt().gelesen, projekte = G.projekte.map((p) => (p.id === "p1" ? { ...p, vertrag: { auftraggeber: "Probe AG", auftraggeberStelle: "Stelle Nord", auftraggeberAdresse: "Geheimweg 1", vergabeNr: "V-12", vergabeart: "", massnahme: "Gleis 7 erneuern" }, lose: [{ projektNr: "L-1", bestellNr: "", titel: "Sicherung", positionen: [{ preis: 777 }], abrufe: [] }] } : p));
+    const m = modell(opt({ gelesen: { ...G, projekte } })), o = obj(m, "projekt:p1"); vertragPruefen(m);
+    expect(bed(o, "auftraggeber").name).toBe("Auftraggeber: Probe AG, Stelle Nord"); expect(bed(o, "vergabe").name).toBe("Vergabe V-12, Maßnahme Gleis 7 erneuern"); expect(bed(o, "los0").name).toBe("Los L-1: Sicherung, Bestellnummer nicht eingetragen, 1 Position, 0 Abrufe");
+    expect(bed(obj(m, "projekt:p2"), "auftraggeber").name).toBe("Auftraggeber: nicht eingetragen"); expect(JSON.stringify(m)).not.toMatch(/Geheimweg|777/);
+  });
 });

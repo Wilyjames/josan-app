@@ -29,11 +29,12 @@ describe("C-13 · les deux radars ouvrent l'Unterlagenkasten", () => {
 
   it("② radar « WER IST NICHT PLANBAR » : la ligne mène au dossier de la personne", () => {
     expect(src).toMatch(/className="kf-item rot klickbar" title=\{tt\("Unterlagenkasten öffnen"\)\}/);
-    expect(src).toMatch(/klickbar\(\(\) => setMaId\(m\.id\)\)/);
+    expect(src).toMatch(/klickbar\(\(\) => kastenOeffnen\(m\.id\)\)/);   // C2 23.12 : wählt die Person UND holt den Kasten ins Bild
+    expect(src).toContain('const kastenOeffnen = useKastenZeigen(setMaId, suchPerson);');
   });
 
   it("③ radar « LÄUFT DEMNÄCHST AB » : la ligne mène au dossier du porteur", () => {
-    expect(src).toMatch(/klickbar\(\(\) => setMaId\(d\.mitarbeiterId\)\)/);
+    expect(src).toMatch(/klickbar\(\(\) => kastenOeffnen\(d\.mitarbeiterId\)\)/);
   });
 
   it("④ une porte qui ne mène nulle part n'est pas posée (`maFehlt`)", () => {

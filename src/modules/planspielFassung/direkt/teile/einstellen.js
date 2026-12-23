@@ -34,7 +34,7 @@ function zeile(G, r, w) {
 }
 
 export const teil = {
-  name: 'einstellen', braucht: ['RKAT', 'EAUS', 'EWIRK'], liefert: ['EINSTELLEN'], tabellen: [],
+  name: 'einstellen', behaelt: true, braucht: ['RKAT', 'EAUS', 'EWIRK'], liefert: ['EINSTELLEN'], tabellen: [],
   async rechne(K) {
     const G = await import('../../../planspiel1215/host/plan1222/regler/index.js'), alle = K.RKAT.regler, gebaeude = {}, w = (r) => K.EWIRK[r.id] || []
     const platz = (r, i) => (w(r).some((x) => x.berechenbar) ? 0 : 20) + (RANG[r.art] ?? 15) + (GEMEIN.has(r.id) ? 6 : 0) + i / 100

@@ -181,7 +181,7 @@ export function v1Machbarkeit(stand, week, w = {}) {
   let r;
   try {
     r = w.wochePruefen({ week, weeks: Array.isArray(stand.weeks) ? stand.weeks : [week], sd: stand.sd || null, verf: stand.verf || null, antraege: stand.antraege || null,
-      dokumente: { maDokumente: stand.maDokumente || null, dokumentTypen: stand.dokumentTypen || null, qualis: stand.qualis || null, schulungen: stand.schulungen || null }, jetzt: null });
+      dokumente: { maDokumente: stand.maDokumente || null, dokumentTypen: stand.dokumentTypen || null, qualis: stand.qualis || null, schulungen: stand.schulungen || null, maFunktionen: stand.maFunktionen || null }, jetzt: null });
   } catch { r = null; }
   if (!r || !r.gelesen) return { gelesen: false, text: "V1 (Machbarkeit): nicht gelesen", jeSchicht: {} };
   const tag = txt((wocheEntpacken(week) || week).tag);

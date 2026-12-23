@@ -14,7 +14,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js"; import { chiffresEinsatzAn, STD } from "../../../lib/hotfixChiffresEinsatz1215.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL, istAdmin } from "../../../lib/roles.js"; import { kontoProfile } from "../../../lib/lohnKontoProfile.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { SIM_ARTEN, simulieren, delta } from "../leitstand/simulator.js";
@@ -139,7 +139,8 @@ export default function WasWaerePanel({ view, drole = "", s = null, go = null, j
   const eintrag = wasWaereFuer(view, { grenzen: grenzenL7An() });   // L7 (13.12) : Notation, Verlauf, Papierkorb ; AUS : hier
   const Q = { ...ECHT, ...(quellen || {}) };
   const heute = berlinTag(jetzt ? new Date(jetzt) : new Date());
-  const arten = eintrag ? eintrag.arten : [];
+  // C2-ROLLEN16 23.12. : die Abläufe liest am Server nur die Leitung (tagesbericht_ablauf_konto) — den anderen wird diese Sorte nicht angeboten
+  const arten = eintrag ? eintrag.arten.filter((a) => a !== AA || !drole || !!(quellen && quellen.netz) || kontoProfile(drole).some(istAdmin)) : [];
   const st = (quellen && quellen.start) || {};
   const [art, setArt] = useState(st.art && arten.includes(st.art) ? st.art : arten[0] || null);
   const [woche, setWoche] = useState(st.woche || (eintrag && eintrag.woche) || "naechste");

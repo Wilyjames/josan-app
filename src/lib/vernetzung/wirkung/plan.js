@@ -343,6 +343,8 @@ export const PLAN_GESTEN = Object.freeze(ZEILEN.map(([ablauf, schritt, text, gru
   const basis = r && r.ausfuehren && r.deckel == null ? { id, ablauf: voll, schritt, text } : { id, ablauf: voll, schritt, text, deckel: 1, deckelGrund: grund };
   return Object.freeze({ entwurf: () => ({}), ...basis, ...(r || {}), ...(SONDER[id] || {}) });
 }));
+/** Depuis combien de jours la Frist est passée (Berlin), ou undefined si elle ne se lit pas (C2-PLAFONDS 23.12. : au-delà de sept, une personne décide). */
+const seitTagen = (frist, jetzt) => { const d = new Date(frist || NaN); return Number.isNaN(d.getTime()) ? undefined : Math.round((Date.parse(berlinTag(jetzt)) - Date.parse(berlinTag(d))) / 86400000); };
 export const PLAN_AUSLOESER = Object.freeze([
   { id: ERINNERN, geste: ERINNERN, async finden(cache, jetzt = new Date()) {
     if (!cache.has("plan:anforderungen")) cache.set("plan:anforderungen", anforderungenRepository.lesen().catch(() => null));
@@ -351,7 +353,7 @@ export const PLAN_AUSLOESER = Object.freeze([
     const tag = berlinTag(jetzt);
     return l.filter((a) => a && txt(a.id)).map((a) => ({ a, z: anforderungZeile(a) })).filter(({ z }) => z.status === "ueberfaellig")
       .map(({ a }) => ({ schluessel: `pl.anforderungErinnern:${txt(a.id)}:${tag}`,
-        ctx: { anforderung: txt(a.id), offen: String(Math.max(0, (Number(a.gesamt) || 0) - (Number(a.erledigt) || 0))) } }));
+        ctx: { anforderung: txt(a.id), seitTage: seitTagen(a.frist, jetzt), offen: String(Math.max(0, (Number(a.gesamt) || 0) - (Number(a.erledigt) || 0))) } }));
   } },
 ]);
 

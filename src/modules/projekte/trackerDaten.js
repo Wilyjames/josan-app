@@ -18,7 +18,7 @@
 import { clean } from "../../lib/format.js";
 import { projektTracker } from "./tracker.js";
 import { trackerParameter as w6Parameter } from "./trackerEinstellungen.js";
-import { bestaetigteRechnungsNr } from "./lvLose.js"; import { rechnungBezahltAn, bezahltNachNr } from "../ln/rechnungBezahlt.js";   // L3 v2 (C12) : rechnung:bezahlt_1130 (AUS)
+import { bestaetigteRechnungsNr } from "./lvLose.js"; import { stornierteNr } from "./rechnungOhneLv.js"; import { rechnungBezahltAn, bezahltNachNr } from "../ln/rechnungBezahlt.js";   // L3 v2 (C12) : rechnung:bezahlt_1130 (AUS)
 import { trackerStatus, mengeGenehmigtVon } from "./trackerStatus.js"; import { lnZeileKorrigierenAn } from "./trackerSchalter1204.js";   // M10-C5 C4-D6a (AUS)
 
 const nrKey = (x) => clean(x).replace(/\.+$/, "");
@@ -39,6 +39,9 @@ export function registerAusNachtraegen(nachtraege = [], projektId = null) {
     const m = /^lv:(.+)$/.exec(clean(n.ref)); if (!m) continue;
     const t = trackerStatus(clean(n.status)); if (!t || t.zeigen === false) continue;
     const status = WIRKUNG_TABLEUR[t.wirkung]; if (!status) continue;
+    // 23.12.2026 : un Nachtrag libre (sans Position) genehmigt a un montant, pas de Menge — il monte le budget du Los comme il
+    // monte l'Auftragswert du projet (18.984 € en haut, 18.700 € au LV : deux nombres pour la même commande).
+    if (status === "genehmigt" && !(n.positionen || []).some((p) => p && nrKey(p.nr)) && +n.betrag) out.push({ losId: m[1], ntNr: clean(n.nr) || clean(n.id), nr: "", status, mengeBeantragt: 0, mengeGenehmigt: 0, betragFrei: +n.betrag });
     for (const p of n.positionen || []) {
       if (!p || !nrKey(p.nr)) continue;
       // E4 (trackerStatus.mengeGenehmigtVon) : clé absente = Menge demandée ; vide (null) = 0, comme la cellule vide du tableur.
@@ -54,7 +57,7 @@ const rechnungsNetto = (reg = []) => new Map((reg || []).filter((r) => r && clea
 
 /** Le projet sous la forme de tracker.js. */
 export function trackerProjekt(projekt, { reg = [], zuordnung = {} } = {}, param = trackerParam(projekt)) {
-  const re = rechnungsNetto(reg);
+  const re = rechnungsNetto(reg), weg = stornierteNr(reg);   // 23.12.2026 : une facture stornierte n'est ni payée ni ouverte, même si sa Zuordnung porte encore un Zahlungseingang
   const validiert = new Set([...bestaetigteRechnungsNr(zuordnung)].map((n) => n.toLowerCase())); const zahlung = rechnungBezahltAn() ? bezahltNachNr(zuordnung) : null;   // L3 v2 : AN → le paiement se LIT dans la Zuordnung, une seule vérité
   return {
     ...projekt,
@@ -66,6 +69,7 @@ export function trackerProjekt(projekt, { reg = [], zuordnung = {} } = {}, param
         if (!a) return a;
         const mengen = Object.fromEntries(Object.entries(a.mengen || {}).map(([k, v]) => [nrKey(k), v]));
         const k = clean(a.rechnungNr).toLowerCase();
+        if (k && weg.has(k)) return { ...a, mengen, rechnungBrutto: null, validiert: false, bezahltAm: "" };
         const brutto = gesetzt(a.rechnungBrutto) ? +a.rechnungBrutto : (k && re.has(k) ? Math.round(re.get(k) * (1 + param.mwst) * 100) / 100 : null);
         return { ...a, mengen, rechnungBrutto: brutto, validiert: !!k && validiert.has(k), ...(zahlung ? { bezahltAm: (k && zahlung.get(k)) || "" } : {}) };
       }),

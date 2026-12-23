@@ -6,9 +6,9 @@ import { tt } from "../../../i18n.js";
 import { antworten, gruppieren, ordnen, suchen, VIELE } from "./info.js";
 import "./info.css";
 
-/** Les réponses seules, pour une carte qui a déjà son titre et son bouton. `ohne` : ce que la carte montre déjà. */
-export function InfoAntworten({ punkt: p, oeffnen = null, ohne = [], ...rest }) {
-  return <dl className="iz-antworten" {...rest}>{antworten(p).antworten.filter((x) => !ohne.includes(x.k)).map((x) => <div key={x.k}><dt>{tt(x.frage)}</dt><dd data-fehlt={x.da ? undefined : ""}>{tt(x.text)}{x.ergaenzen && x.ergaenzen.ziel && oeffnen ? <button type="button" className="iz-link" onClick={() => oeffnen(x.ergaenzen.ziel, p)}>{tt(x.ergaenzen.text || "Eintragen")}</button> : null}</dd></div>)}</dl>;
+/** Les réponses seules, pour une carte qui a déjà son titre et son bouton. `ohne` : ce que la carte montre déjà ; `nur` : des réponses déjà choisies. */
+export function InfoAntworten({ punkt: p, oeffnen = null, ohne = [], nur = null, ...rest }) {
+  return <dl className="iz-antworten" {...rest}>{(nur || antworten(p).antworten).filter((x) => !ohne.includes(x.k)).map((x) => <div key={x.k}><dt>{tt(x.frage)}</dt><dd data-fehlt={x.da ? undefined : ""}>{tt(x.text)}{x.ergaenzen && x.ergaenzen.ziel && oeffnen ? <button type="button" className="iz-link" onClick={() => oeffnen(x.ergaenzen.ziel, p)}>{tt(x.ergaenzen.text || "Eintragen")}</button> : null}</dd></div>)}</dl>;
 }
 
 export function InfoZeile({ punkt: p, oeffnen = null, offen: start = false }) {

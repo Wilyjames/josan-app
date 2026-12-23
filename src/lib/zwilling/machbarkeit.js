@@ -78,7 +78,7 @@ import { funktionsCode, funktionsKuerzel } from "../funktionen.js";
 import { netMinutes, statusWirkung } from "../lohn.js";
 import { arbzgMap, qualifikationFuer } from "../planungsAssistent.js";
 import { AUSNAHME, UNSICHER } from "../bedarfsprognose.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "../hotfixAbdeckung1214.js"; import { paarAn, materialGruppieren, unterkunftNaechte, materialGrund1215, buchungDeckt } from "./paar1215.js"; import { ruheWochengrenzeAn, ruhePruefen, nachbarwocheFehlt, RUHE_WOCHENGRENZE_TEXT } from "../hotfixRuheWochengrenze1215.js";   // hotfix:ruhe_wochengrenze_1215 (correction 15, R04, R05)
-import { maPlanbar } from "../../modules/verwaltung/logic.js";
+import { maPlanbar } from "../../modules/verwaltung/logic.js"; import { ohneFunktionUndTitel } from "../../modules/verwaltung/sperreFrage1223.js";
 import { abwesenheitAm, schulungAm } from "../../modules/einsatzsteuerung/logic.js";
 import { preisVon } from "../../modules/projekte/logic.js";
 import { materialVerlauf, artikelStand, normName, mengeZahl } from "../../modules/material/logic.js";
@@ -346,7 +346,7 @@ export function machbarkeit({
   const D = dokumente && typeof dokumente === "object" ? dokumente : null;
   const maDokumente = D && Array.isArray(D.maDokumente) ? D.maDokumente : null;
   const dokumentTypen = D && Array.isArray(D.dokumentTypen) ? D.dokumentTypen : null;
-  const qualis = D && Array.isArray(D.qualis) ? D.qualis : null;
+  const qualis = D && Array.isArray(D.qualis) ? D.qualis : null; const maFunktionen = (D && D.maFunktionen) || null;
   const schulungen = D && Array.isArray(D.schulungen) ? D.schulungen : null;
   const mitarbeiter = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter.filter(Boolean) : null;
   const fehlendeQuellen = [];
@@ -463,8 +463,8 @@ export function machbarkeit({
     if (maDokumente && dokumentTypen && !planbarAm(maId, code, nacht)) return { ok: false, grund: AUSNAHME.NACHWEIS };
     if (qualis) {
       const s = hfAbdeckungAn() ? scheinLage(qualis, ma, maId, code, nacht.datum, nacht.iso, docsJePerson.get(maId) || [], dokumentTypen) : qualifikationFuer(qualis, ma.name, code, nacht.datum, maId);   // hotfix:abdeckung_1214 : la Prüfung au dossier vaut le Schein ; « offen » n'exclut pas
-      if (s === "abgelaufen") return { ok: false, grund: AUSNAHME.SCHEIN_ABGELAUFEN };
-      if (s === "fehlt") return { ok: false, grund: AUSNAHME.SCHEIN_FEHLT };
+      // 23.12.2026, ordre du Chef : la porte (ligne du dessus) dit seule si une Sperre ferme ; un titre échu, ou absent chez qui exerce la fonction, n'écarte plus
+      if (s === "fehlt" && ohneFunktionUndTitel(s, ma, maFunktionen, code)) return { ok: false, grund: AUSNAHME.SCHEIN_FEHLT };
     }
     // Déjà sur CET Auftrag, pour cette fonction : le plan est un fait plus fort
     // qu'une déclaration absente.
@@ -476,7 +476,7 @@ export function machbarkeit({
     if (register && ((alle && alle.length) || ruheJePerson(ma, code, nacht, true) === true)) return { ok: true, sicher: false, grund: ZUORDNUNG_UNKLAR };
     if (v === null) return { ok: true, sicher: false, grund: UNSICHER.VERFUEGBARKEIT_NICHT_GELESEN };
     if (v === "") return { ok: true, sicher: false, grund: UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT };
-    return hfAbdeckungAn() && maDokumente && dokumentTypen && planbarAm(maId, code, nacht) === UNSICHER.NACHWEIS_OFFEN ? { ok: true, sicher: false, grund: UNSICHER.NACHWEIS_OFFEN } : hfAbdeckungAn() && qualis && scheinLage(qualis, ma, maId, code, nacht.datum, nacht.iso, docsJePerson.get(maId) || [], dokumentTypen) === "offen" ? { ok: true, sicher: false, grund: UNSICHER.SCHEIN_OFFEN } : { ok: true, sicher: true };   // hotfix:abdeckung_1214
+    return hfAbdeckungAn() && maDokumente && dokumentTypen && planbarAm(maId, code, nacht) === UNSICHER.NACHWEIS_OFFEN ? { ok: true, sicher: false, grund: UNSICHER.NACHWEIS_OFFEN } : hfAbdeckungAn() && qualis && ohneFunktionUndTitel(scheinLage(qualis, ma, maId, code, nacht.datum, nacht.iso, docsJePerson.get(maId) || [], dokumentTypen), ma, maFunktionen, code) ? { ok: true, sicher: false, grund: UNSICHER.SCHEIN_OFFEN } : { ok: true, sicher: true };   // hotfix:abdeckung_1214
   };
 
   const personKey = (ma) => text(ma.id) || `name:${namensSchluessel(ma.name)}`;

@@ -40,6 +40,14 @@ export function zahl(v) {
 }
 export const zahlDe = (n) => String(Math.round(n * 100) / 100).replace(".", ",");
 export const mehr = (n, eins, viele) => `${zahlDe(n)} ${n === 1 ? eins : viele}`;
+/** Des kilomètres lisibles : « 84.200 ». */
+export const kmDe = (n) => { const [ganz, rest] = zahlDe(n).split(","); return ganz.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (rest ? `,${rest}` : ""); };   // sans « regard en arrière » : un vieil iPhone ne lirait plus la page (alte-iphones-1222)
+const KONTAKT = /[^\s@]+@[^\s@]+|(?:\+|\b0(?!\d\.\d{1,2}\.\d{2}))[\d][\d\s/().-]{5,}\d/g;
+/** Un texte écrit à la main, d'une ligne, sans point final ; un téléphone ou un e-mail n'en sort pas. null si vide. */
+export function freiText(v, max = 160) {
+  const t = txt(v).replace(/\d{4}-\d{2}-\d{2}(T\S*)?/g, (d) => datumDe(d) || "").replace(KONTAKT, "(Kontakt ausgelassen)").replace(/\s+/g, " ").replace(/\.{2,}/g, ",").replace(/\s+\./g, ".").replace(/[\s.;,]+$/, "").trim();
+  return !t ? null : t.length > max ? `${t.slice(0, max).trim()} (gekürzt)` : t;
+}
 /** « A, B und C ». */
 export const reihe = (l) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} und ${l[l.length - 1]}`);
 export const gleich = (a, b) => txt(a).toLowerCase().replace(/\s+/g, " ") === txt(b).toLowerCase().replace(/\s+/g, " ");

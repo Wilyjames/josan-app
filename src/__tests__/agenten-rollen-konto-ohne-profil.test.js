@@ -74,7 +74,7 @@ describe("ROLLEN · garde-fou du banc — la porte est bien celle-là", () => {
     // lignes d'avant restent citées en négatif — dans les DEUX fichiers.
     expect(LIB).toContain("const start = liste.includes(kontoDrole) ? kontoDrole : (liste[0] || keinProfil);");
     expect(LIB).toContain('return { ziel: "dispo", drole: start };');
-    expect(APP).toContain("const ein=profilEinstieg({droleList,akte:eigeneFiche,gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});");
+    expect(APP).toContain("const ein=profilEinstieg({droleList:droleListEigen,akte:eigeneFiche,gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});");   // K3 (23.12.2026) : les profils du COMPTE (droleListe), sans le remplacement du jour
     expect(APP).toContain('setSession({role:"dispo",drole:ein.drole});');
     expect(APP).not.toContain('let start=account.drole||droleList[0]||"master";');
     expect(APP).not.toContain('if(!droleList.includes(start))start=droleList[0]||"master";');

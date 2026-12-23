@@ -612,16 +612,16 @@
    ]
   },
   "src/modules/smart/radarRepository.js": {
-   "lignes": 97,
+   "lignes": 103,
    "tranches": [
     [
      1,
-     60,
-     "Interrupteur smart.radar_lage, droit sonder.smart_radar (six profils) ; radarAblegen l.50 → ÉCRITURE rpc audit_probe_ablegen (migration 20261112420200:128) appelée automatiquement par AkteAnsicht.jsx:262 à chaque probe calculée ; l.36 supabase.rpc commun."
+     61,
+     "Interrupteur smart.radar_lage, droit sonder.smart_radar (six profils) ; radarAblegen l.50 → ÉCRITURE rpc audit_probe_ablegen (migration 20261112420200:128) appelée automatiquement par AkteAnsicht.jsx:262 à chaque probe calculée ; l.36 supabase.rpc commun. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     61,
-     97,
+     62,
+     103,
      "radarLageLesen (rpc audit_probe_lage, lecture), radarZusammenfassung (score = points couverts / examinés), useRadarLage. Lecture."
     ]
    ]
@@ -842,7 +842,7 @@
    ]
   },
   "src/modules/smart/bandSieben.js": {
-   "lignes": 217,
+   "lignes": 219,
    "tranches": [
     [
      1,
@@ -856,12 +856,12 @@
     ],
     [
      108,
-     203,
-     "bandSiebenSaetze(profil, view, welt) : lit kompass, ketten (pas en attente offen/zu_genehmigen du profil porteur), auftraege, varianten, lektionen de la welt reçue ; rend au plus une phrase par dimension, triée par gravité ; fonction pure, aucune écriture ni appel repository. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     205,
+     "bandSiebenSaetze(profil, view, welt) : lit kompass, ketten (pas en attente offen/zu_genehmigen du profil porteur), auftraege, varianten, lektionen de la welt reçue ; rend au plus une phrase par dimension, triée par gravité ; fonction pure, aucune écriture ni appel repository. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     204,
-     217,
+     206,
+     219,
      "bandSiebenMischen : ajoute les phrases sept-dimensions au beifahrer existant seulement si an, sans doublon de dimension ; pur, rend un nouvel objet, ne touche à aucun magasin."
     ]
    ]
@@ -947,7 +947,7 @@
     [
      115,
      170,
-     "Begruessung, liste « à faire » : Schicht bestätigen (porte onPlan), autres Schichten de la semaine, documents à signer (ZU_ART.UNTERSCHREIBEN), Leistungsnachweis manquant, points Kompass, Nachweise à renouveler ; tous des renvois, la confirmation ou la signature se font ailleurs."
+     "Begruessung, liste « à faire » : Schicht bestätigen (porte onPlan), autres Schichten de la semaine, documents à signer (ZU_ART.UNTERSCHREIBEN), Leistungsnachweis manquant, points Kompass, Nachweise à renouveler ; tous des renvois, la confirmation ou la signature se font ailleurs. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      171,
@@ -2614,7 +2614,7 @@
      "soll": false
     }
    ],
-   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1663)",
+   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1667)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -2673,7 +2673,7 @@
     "ou": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "erkennung": {
-    "heute": "src/lib/entscheidungen.js:1663 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
+    "heute": "src/lib/entscheidungen.js:1667 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
     "brancher": "allumer qm:nk_bewertung_offen par défaut et faire lire la règle par un moteur qui lance l'évaluation proposée"
    },
    "signal_aus": [
@@ -2706,7 +2706,7 @@
    "domaene": "terrain",
    "regler": {
     "wo": [
-     "src/lib/entscheidungen.js:1635 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
+     "src/lib/entscheidungen.js:1639 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
      "src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)"
     ],
     "granularite": "aucun"
@@ -2766,7 +2766,7 @@
       "akteur": "autopilot",
       "daten": "herkunft, ziel et dossiers du même chantier (nkFuerBaustellen, src/lib/audit/nichtkonformitaeten.js:1175)",
       "schwelle": "proposer schwere/wesentlich ; l'acte reste humain au-delà du niveau 3",
-      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1663) + Verlauf",
+      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1667) + Verlauf",
       "zurueck": "fehlt (une nouvelle évaluation réécrit, aucun retour daté)"
      },
      "stufen": {
@@ -2777,7 +2777,7 @@
       "5": "apprendre la gravité à partir des évaluations passées"
      },
      "ausfuehrung": {
-      "1": "src/lib/entscheidungen.js:1663 (règle nk_bewertung_offen, sous clé)",
+      "1": "src/lib/entscheidungen.js:1667 (règle nk_bewertung_offen, sous clé)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -2828,7 +2828,7 @@
     "ou": "src/lib/audit/nichtkonformitaeten.js:604"
    },
    "erkennung": {
-    "heute": "src/lib/entscheidungen.js:826 (règle nk_frist_ueberschritten — mais besitzer qm)",
+    "heute": "src/lib/entscheidungen.js:829 (règle nk_frist_ueberschritten — mais besitzer qm)",
     "brancher": "une règle de file pour l'Einsatzleitung (besitzer einsatzleiter) « Sofortmaßnahme fehlt » et « Maßnahme fällig » sur nkOffeneSchritte (nichtkonformitaeten.js:311)"
    },
    "signal_aus": [
@@ -2851,7 +2851,7 @@
      "soll": false
     }
    ],
-   "endSignal": "massnahme.gemeldetAm écrit (korrekturMelden src/lib/audit/nichtkonformitaeten.js:799) → règle nk_wirksamkeit_offen (src/lib/entscheidungen.js:818)",
+   "endSignal": "massnahme.gemeldetAm écrit (korrekturMelden src/lib/audit/nichtkonformitaeten.js:799) → règle nk_wirksamkeit_offen (src/lib/entscheidungen.js:821)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -2912,7 +2912,7 @@
        "audit.nkMassnahmeZurueckziehen"
       ]
      ],
-     "frist": "Frist de la mesure (massnahme.frist), surveillée par nk_frist_ueberschritten (src/lib/entscheidungen.js:826)",
+     "frist": "Frist de la mesure (massnahme.frist), surveillée par nk_frist_ueberschritten (src/lib/entscheidungen.js:829)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -2956,7 +2956,7 @@
       "5": "apprendre les délais réels"
      },
      "ausfuehrung": {
-      "1": "src/lib/entscheidungen.js:826 (nk_frist_ueberschritten — affiché au QM seulement)",
+      "1": "src/lib/entscheidungen.js:829 (nk_frist_ueberschritten — affiché au QM seulement)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -2974,7 +2974,7 @@
     "ou": "src/lib/audit/nichtkonformitaeten.js:799"
    },
    "erkennung": {
-    "heute": "src/lib/entscheidungen.js:818 (règle nk_wirksamkeit_offen)",
+    "heute": "src/lib/entscheidungen.js:821 (règle nk_wirksamkeit_offen)",
     "brancher": "un moteur qui lit la règle et propose la vérification avec la preuve terrain"
    },
    "signal_aus": [
@@ -3030,7 +3030,7 @@
       "5": "apprendre quelles mesures tiennent"
      },
      "ausfuehrung": {
-      "1": "src/lib/entscheidungen.js:818 (règle nk_wirksamkeit_offen)",
+      "1": "src/lib/entscheidungen.js:821 (règle nk_wirksamkeit_offen)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",

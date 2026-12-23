@@ -372,10 +372,11 @@ export function lesenGeschichten(quellen, { profil = null, heute = null } = {}) 
     }
     const k = katalogZeileDatei(id); return k ? bueroDerZeile(k.v) : undefined;
   };
-  const nurRechtEin = karte ? an(karte, "entscheidungen:nur_recht") : false;
+  const nurRechtEin = karte ? an(karte, "entscheidungen:nur_recht") : false, werKannEin = karte ? an(karte, "fix:aufgabe_wer_kann_1223") : false;
   /** entscheidungen.js#regelDarf : sans nurRecht ou clé AUS → oui ; null = le droit ne peut pas être jugé. */
   const darf = (regel, p) => {
     const r = fn(q.regelVon) ? q.regelVon(regel) : null;
+    if (werKannEin && r && r.werKann) return fn(q.rechtOderStandard) ? r.werKann.some((x) => q.rechtOderStandard(x, p, r.werKannFuer) === true) : null;   // C2-ROLLEN16
     if (!nurRechtEin || !r || !r.nurRecht) return true;
     if (!fn(q.rechtOderStandard)) return null;
     return q.rechtOderStandard(r.nurRecht, p, r.nurFuer) === true;

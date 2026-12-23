@@ -83,8 +83,9 @@ export default function NetzPauseFragtKarte({ onFertig = null, repo = pauseFragt
       <div style={S.kopf}><span style={S.ic} aria-hidden="true"><LinienIcon name="pause" size={20} /></span><h3 style={S.h}>{tt(T.titel)}</h3></div>
       {!sicht ? <p className="tb-hinweis" role="status">{tt(T.nicht_gelesen)}</p> : null}
       {sicht && sicht.satz ? <p style={S.status} role="status">{tt(sicht.satz)}{sicht.seit ? <span style={S.seit}>{` (${tt(sicht.seit)})`}</span> : ""}</p> : null}
-      {sicht && sicht.art === "pausierbar" ? knopf(T.pause, "pause", false) : null}
-      {sicht && sicht.art === "pausiert" ? tiefZu() ? <NurAnsehen klasse="tb-hinweis" /> : knopf(T.weiter, "weiter", true) : null}
+      {sicht && sicht.zu ? <p className="tb-hinweis" style={S.unter} role="status" data-pause-fragt-zu="">{tt(sicht.zu)}</p> : null}
+      {sicht && !sicht.zu && sicht.art === "pausierbar" ? knopf(T.pause, "pause", false) : null}
+      {sicht && !sicht.zu && sicht.art === "pausiert" ? tiefZu() ? <NurAnsehen klasse="tb-hinweis" /> : knopf(T.weiter, "weiter", true) : null}
       {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"} data-pause-fragt-meldung="">{tt(meldung.text)}</p> : null}
       {frage === "pause" ? <Bestaetigen titel={tt(T.frage_pause_titel)} text={tt(T.frage_pause_text)} okLabel={tt(T.frage_pause_ok)} gefahr={false} ic={netzIc("⏸️", netzLinienAn())}
         onOk={() => geste("pause")} onAbbrechen={() => setFrage(null)} /> : null}

@@ -60,7 +60,11 @@ async function meldeZuordnung({ key, nr, betrag, baustelle, akteur }) {
   const num = clean(nr);
   if (!num) return;
   const ort = clean(baustelle);
-  const text = `Rechnung ${num}${betrag == null ? "" : " · " + euro(betrag)}${ort ? " · " + ort : ""}`;
+  // 23.12.2026 : `betrag` est l'argent REÇU ; une facture ouverte de 870 € sonnait « 0,00 € ». Le netto du registre d'abord, et jamais un 0.
+  let netto = null;
+  try { const z = (((await sGet("state:rechnreg", null)) || {}).rows || []).find((r) => r && clean(r.nr) === num); if (z && z.netto != null && Number.isFinite(+z.netto)) netto = +z.netto; } catch { /* registre illisible : le montant reçu, s'il y en a un */ }
+  const summe = netto != null ? ` · ${euro(netto)} netto` : +betrag ? ` · ${euro(betrag)}` : "";
+  const text = `Rechnung ${num}${summe}${ort ? " · " + ort : ""}`;
   for (const drole of RECHNUNG_GLOCKE_EMPFAENGER) {
     try {
       await notificationsRepository.sende({
@@ -172,7 +176,7 @@ function invalidate() {
 }
 
 /** M3 AUDIT C7 : les documents (LN numérique / Büro / papier) pour R9 — lus seulement sous db:pflichten (rechnungLnPflicht.js). */
-const dokLesenR9 = async () => (await import("../../lib/dokument/ablage.js")).dokumentAblage.liste();
+export const dokLesenR9 = async () => (await import("../../lib/dokument/ablage.js")).dokumentAblage.liste();
 const _rechnungRepositoryRoh = {
   /** Map d'audit des Zuordnungen confirmées. */
   async list() { return sGet(RECHNUNG_ZUORDNUNG_KEY, {}); },
@@ -210,7 +214,7 @@ const _rechnungRepositoryRoh = {
       && String(altBest.betrag) === String(betrag) && (!(zrVon || zrBis) || (String(altBest.zr_von ?? "") === String(zrVon || "") && String(altBest.zr_bis ?? "") === String(zrBis || "")))) return { zuordnung: z, rec: altBest };   // M10-B2 (04.12) : une période passée et corrigée EST un changement (comme zeitraumZuordnen, MOD-LN 1111 · 14) ; sans période passée : comme hier
     // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
     // Der Vorschlag 1:1 trägt keinen Zeitraum : der Kasten nennt den Monat.
-    await rechnungLnPflichtPruefen([key], async () => (await import("./repository.js")).lnRepository.list(), dokLesenR9);   // M3 AUDIT C7 : un LN de la Dokumentenablage accepté au Postfach couvre son Kasten   // T38 · R9 : interrupteur AUS = rien ne change
+    await rechnungLnPflichtPruefen([key], async () => (await import("./repository.js")).lnRepository.list(), dokLesenR9, [baustelle]);   // M3 AUDIT C7 : un LN de la Dokumentenablage accepté au Postfach couvre son Kasten   // T38 · R9 : interrupteur AUS = rien ne change
     const zuBest = await geschlosseneMonate(...monateZwischen(zrVon, zrBis), ...tageDesKastens(key, tage));
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
@@ -268,7 +272,7 @@ const _rechnungRepositoryRoh = {
       const namen = ohneLn.map((k) => kastenLesbar(k, baustellen[keys.indexOf(k)]));
       if (ohneLn.length && ohneLn.length === keys.length) throw Object.assign(new Error(`${R9_TEXT}: ${namen.join(" · ")}`), { code: "R9_OHNE_LN", kaesten: ohneLn });
       if (ohneLn.length) { const raus = new Set(ohneLn); baustellen = baustellen.filter((_, i) => !raus.has(keys[i])); keys = keys.filter((k) => !raus.has(k)); }
-    } else await rechnungLnPflichtPruefen(keys, async () => (await import("./repository.js")).lnRepository.list(), dokLesenR9);   // T38 · R9 : le lot entier, ou rien
+    } else await rechnungLnPflichtPruefen(keys, async () => (await import("./repository.js")).lnRepository.list(), dokLesenR9, baustellen);   // T38 · R9 : le lot entier, ou rien
     const zuZeitraum = await geschlosseneMonate(...(von || bis ? monateZwischen(von, bis) : keys.map((k) => tagVonKey(k))));
     const neu = { ...(z || {}) };
     const ts = new Date().toISOString();

@@ -21,7 +21,7 @@ import { sGet } from "../../../lib/storage.js"; import { leseFehlerFuer } from "
 import { frage } from "../../../lib/frage.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { darfSchreiben } from "../../../lib/roles.js";
-import { ausgangNummern } from "../rechnung.js";
+import { ausgangNummern, rechnungBetragText } from "../rechnung.js";
 import { sgetGefallen } from "../../../lib/sgetEhrlich1219.js"; import { ERLOES_SCHICHT_KEY, ERLOES_SCHICHT_QK, ERLOES_BEREICH, schichtenDerWoche, geldeingangJeBaustelle } from "../erloesSchicht.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
 import { erloesSchichtRepository } from "../erloesSchichtRepository.js"; import { registerV5An } from "../registerV5.js"; import ErloesMehrfach from "./ErloesMehrfach.jsx";   // HOTFIX 13.11 (propriétaire) : plusieurs factures par Schicht / Baustelle, numéro tapé + fiche (interrupteur rechnung.register_v5)
 
@@ -39,7 +39,7 @@ function standardWoche(weeks) {
   return i >= 0 ? i : Math.max(0, (weeks || []).length - 1);
 }
 
-export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fin: finProp, drole = "", toast = null, schreibRechte = null }) {
+import { useRechnregEineQuelle } from "../useRechnregEineQuelle1213.js"; export default function ErloesSchirm({ data, week: weekProp = null, rechnreg: regRoh, fin: finProp, drole = "", toast = null, schreibRechte = null }) { const rechnreg = useRechnregEineQuelle(regRoh);
   const weeks = (data && data.weeks) || [];
   const [wi, setWi] = useState(() => standardWoche(weeks));
   const week = weekProp || weeks[wi] || null;
@@ -100,7 +100,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
                 {schichten.map((s) => {
                   const nr = clean((zuordnung[s.key] && zuordnung[s.key].nr) || "");
                   return <tr key={s.key} data-anker={"erloes-schicht-" + s.key}>
-                    <td data-lbl={tt("Tag")}>{`${DAYS_S[s.d] || ""} ${s.datum}`}</td>
+                    <td data-lbl={tt("Tag")}>{`${DAYS_S[s.d] || ""} ${anzeigeTag(s.datum)}`}</td>
                     <td data-lbl={tt("Baustelle")}>{s.baustelle || "—"}</td>
                     <td data-lbl={tt("A-Nr.")}>{s.anr || "—"}</td>
                     <td data-lbl={tt("Rechnung (Kasten)")}>{s.kastenNr || "—"}</td>
@@ -109,7 +109,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
                           <option value="">{tt("— keine —")}</option>
                           {nr && !ausgang.some((r) => clean(r.nr) === nr) && <option value={nr}>{nr}</option>}
                           {ausgang.map((r) => <option key={r.nr} value={clean(r.nr)}>
-                            {`Nr. ${r.nr} · ${eur(r.eingNetto)}${r.baustelle ? " · " + r.baustelle : ""}`}</option>)}
+                            {`Nr. ${r.nr} · ${rechnungBetragText(r)}${r.baustelle ? " · " + r.baustelle : ""}`}</option>)}
                         </JosanWahl>
                       : (nr || "—")}</td>
                   </tr>;

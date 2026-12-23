@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
 import { AKTION_LABEL, AKTION_PRAEFIX, AKTION_HISTORISCH, aktionLabel, aktionRepli }
   from "../aktionen.js";
-import { aktionenBalayen } from "./aktionen-balayage.js";
+import { aktionenBalayen, fremdeSpur } from "./aktionen-balayage.js";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(HIER, "../../..");
@@ -34,6 +34,16 @@ describe("K-1676 · chaque action du journal a un libellé, et il est traduisibl
       "faeden_verschoben", "lohnabzug_bestaetigt"]) {
       expect(BALAYAGE.codes, `« ${c} » est émis par le dépôt`).toContain(c);
     }
+  });
+
+  it("①b l'homonyme de la page Planspiel n'est écarté que tant qu'il n'écrit pas au journal", () => {
+    const p = "modules/planspielFassung/direkt/autopilotWache.js";
+    const lokal = "const spur = (w, e) => ({ ...w, spur: [] })\n";
+    expect(fremdeSpur(p, "spur", lokal)).toBe(true);
+    expect(fremdeSpur(p, "spur", 'import { spur } from "x";\n')).toBe(false);
+    expect(fremdeSpur(p, "spur", `${lokal}logEreignis({})`)).toBe(false);
+    expect(fremdeSpur(p, "journal", lokal)).toBe(false);
+    expect(fremdeSpur("modules/lohn/x.js", "spur", lokal)).toBe(false);
   });
 
   it("② CHAQUE code émis par le dépôt a son libellé allemand", () => {

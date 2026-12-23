@@ -304,7 +304,7 @@
    7
   ],
   "fichiers": 268,
-  "lignes": 54152
+  "lignes": 54062
  },
  "gestes": [
   {
@@ -1942,7 +1942,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/statistik/lohnkosten.js:481"
+    "src/modules/statistik/lohnkosten.js:484"
    ]
   },
   {
@@ -2609,7 +2609,7 @@
    "ecran": "src/modules/lohn/components/LohnBereich.jsx:813",
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/rechte.js:26",
+   "recht": "src/modules/lohn/rechte.js:27",
    "peutAussi": [
     "chefin",
     "master"
@@ -2935,7 +2935,7 @@
    "notiz": "D5bis, DL.lohn.lohnRechnen",
    "aktiv": true,
    "wo": [
-    "src/lib/woche.js:782"
+    "src/lib/woche.js:787"
    ]
   },
   {
@@ -3110,10 +3110,10 @@
    "id": "lohn.anomalienErkennen",
    "titel": "Zeilen aus dem Lohnergebnis bauen und zwölf Regeln anwenden (Zukunft, 0 h, Überschneidung, ohne Durchführung, unbestätigt, doppelt, >14 h, abwesend, Zuschlag, AZK, Vorschuss, Kraftstoff, Vertrag, Zulage)",
    "schreibt": "nichts (reine Berechnung)",
-   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:104",
+   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/rechte.js:26",
+   "recht": "src/modules/lohn/rechte.js:27",
    "peutAussi": [
     "chefin",
     "master"
@@ -3131,10 +3131,10 @@
    "id": "lohn.beifahrerKopf",
    "titel": "Kopfsatz ‚Monat abschließbar?‘ mit blockierenden Ursachen",
    "schreibt": "nichts (Anzeige)",
-   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:104",
+   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/rechte.js:91",
+   "recht": "src/modules/lohn/rechte.js:92",
    "peutAussi": [
     "einsatzleiter",
     "qm"
@@ -3152,7 +3152,7 @@
    "id": "lohn.pruefungMelden",
    "titel": "Ursachen-Typen und Rollen in die Zwillings-Warteschlange",
    "schreibt": "Zwillings-Zustand (Sinn lohn_pruefung, geschützt)",
-   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:130",
+   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:132",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "src/modules/zwillingZustand/zustand.js:19",
@@ -3163,7 +3163,7 @@
    "notiz": "D5bis, DL.lohn.pruefAnomalien",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/PruefassistentPanel.jsx:104"
+    "src/modules/lohn/components/PruefassistentPanel.jsx:106"
    ]
   },
   {
@@ -3471,7 +3471,7 @@
    "id": "statistik.lohnkostenLesen",
    "titel": "Summe je Baustelle (Cent) lesen, keine Person, kein Satz",
    "schreibt": "nichts (Lesen)",
-   "ecran": "src/modules/statistik/lohnkosten.js:415",
+   "ecran": "src/modules/statistik/lohnkosten.js:418",
    "ausloeser": "lecture",
    "profil": "statistiker",
    "recht": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:57",
@@ -6143,7 +6143,7 @@
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/rechte.js:26",
+     "rechtZeile": "src/modules/lohn/rechte.js:27",
      "stufen": {
       "1": "Indirekt: der Prüfassistent-Sinn meldet blockierende Ursachen (ohne_stundensatz, Klärung nicht) des Monats; die Freigabe-Sperren selbst werden nicht gemeldet.",
       "2": "Regler ohne Wirkung: die Sammel-Vorschau sammelPruefen (src/modules/lohn/sammelfreigabe.js:151) könnte als Vorschlag ‚diese N sind frei‘ dienen, wird aber nur vom Schirm gerufen.",
@@ -8487,7 +8487,7 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Einsätze der Woche ableiten (Name, Netto, Wirkung, Tor, Durchführung)",
-     "beleg": "src/lib/woche.js:782",
+     "beleg": "src/lib/woche.js:787",
      "schreibt": "nichts (Rechnung im Speicher)",
      "auch": [],
      "rechtZeile": "src/lib/lohnsaetze.js:153",
@@ -8508,7 +8508,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/woche.js:782"
+      "beleg": "src/lib/woche.js:787"
      },
      "schutz": "garde.bestaetigungsTor"
     },
@@ -9201,7 +9201,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:104"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:106"
    },
    "erkennung": {
     "heute": "src/modules/lohn/pruefassistent.js:200 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:192 (lohnBlocker)",
@@ -9219,7 +9219,7 @@
     {
      "geste": "lohn.anomalienErkennen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:104",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
      "nr": 1,
      "titel_de": "Zeilen aus dem Lohnergebnis bauen und zwölf Regeln anwenden (Zukunft, 0 h, Überschneidung, ohne Durchführung, unbestätigt, doppelt, >14 h, abwesend, Zuschlag, AZK, Vorschuss, Kraftstoff, Vertrag, Zulage)",
      "beleg": "src/modules/lohn/pruefassistent.js:200",
@@ -9228,7 +9228,7 @@
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/rechte.js:26",
+     "rechtZeile": "src/modules/lohn/rechte.js:27",
      "stufen": {
       "1": "Der Zwilling meldet jeden Ursachencode mit den verantwortlichen Rollen (PRUEF_URSACHE) als Fakt in die geschützte Warteschlange – ohne Beträge, Namen oder maId.",
       "2": "Regler ohne Wirkung: kein Vorschlag je Anomalie (z. B. ‚Klärungsfall anlegen‘ oder ‚Vorschuss abziehen‘); anzuschließen an pruefGruppen(ziel) in src/modules/lohn/pruefassistent.js:560.",
@@ -9253,7 +9253,7 @@
     {
      "geste": "lohn.beifahrerKopf",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:104",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
      "nr": 2,
      "titel_de": "Kopfsatz ‚Monat abschließbar?‘ mit blockierenden Ursachen",
      "beleg": "src/modules/lohn/pruefassistent.js:590",
@@ -9262,7 +9262,7 @@
       "einsatzleiter",
       "qm"
      ],
-     "rechtZeile": "src/modules/lohn/rechte.js:91",
+     "rechtZeile": "src/modules/lohn/rechte.js:92",
      "stufen": {
       "1": "Regler ohne Wirkung: der Kopfsatz wird nur am Schirm gezeigt; der Zwilling meldet ‚abschließbar‘ nicht als eigenen Fakt (Regel monat_nicht_abschliessbar ist serverseitig vorgesehen, hier nicht gesendet).",
       "2": "Regler ohne Wirkung: kein Vorschlag ‚Monat jetzt schließen‘, wenn beifahrerKopf.abschliessbar true wird.",
@@ -9287,10 +9287,10 @@
     {
      "geste": "lohn.pruefungMelden",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:130",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:132",
      "nr": 3,
      "titel_de": "Ursachen-Typen und Rollen in die Zwillings-Warteschlange",
-     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:104",
+     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
      "schreibt": "Zwillings-Zustand (Sinn lohn_pruefung, geschützt)",
      "auch": [],
      "rechtZeile": "src/modules/zwillingZustand/zustand.js:19",
@@ -9302,7 +9302,7 @@
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
-      "1": "src/modules/lohn/components/PruefassistentPanel.jsx:104",
+      "1": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
       "2": null,
       "3": null,
       "4": null,
@@ -11562,7 +11562,7 @@
     "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/lohnkosten.js:472",
+    "heute": "src/modules/statistik/lohnkosten.js:475",
     "fehlt_de": null
    },
    "signal": {
@@ -11580,7 +11580,7 @@
      "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
      "nr": 1,
      "titel_de": "Rentabilität rechnen, Aggregat bilden, über lohnkostenAblegen Monat und Jahr ablegen",
-     "beleg": "src/modules/statistik/lohnkosten.js:481",
+     "beleg": "src/modules/statistik/lohnkosten.js:484",
      "schreibt": "KV state:lohnkosten + Verlauf",
      "auch": [
       "chefin",
@@ -11598,13 +11598,13 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/modules/statistik/lohnkosten.js:481",
+      "4": "src/modules/statistik/lohnkosten.js:484",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/statistik/lohnkosten.js:473"
+      "beleg": "src/modules/statistik/lohnkosten.js:476"
      },
      "schutz": "S-lohnkosten-geste"
     }
@@ -11638,7 +11638,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Statistik-Schirm fragt fuer einen Monat die Lohnkosten je Baustelle ab (Foto state:lohnkosten wurde vorher beim Abschluss/Oeffnen abgelegt)",
-    "beleg": "src/modules/statistik/lohnkosten.js:415"
+    "beleg": "src/modules/statistik/lohnkosten.js:418"
    },
    "erkennung": {
     "heute": "RPC lohnkosten_je_baustelle supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:35 hinter Schalter statistik:lohnkosten_server supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:48",
@@ -11656,7 +11656,7 @@
     {
      "geste": "statistik.lohnkostenLesen",
      "profil": "statistiker",
-     "ecran": "src/modules/statistik/lohnkosten.js:415",
+     "ecran": "src/modules/statistik/lohnkosten.js:418",
      "nr": 1,
      "titel_de": "Summe je Baustelle (Cent) lesen, keine Person, kein Satz",
      "beleg": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:79",
@@ -12718,7 +12718,7 @@
    "ablauf": "DL.lohn.pruefAnomalien",
    "art": "app_eingabe",
    "text_de": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-   "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:104",
+   "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:106",
    "erkennung": {
     "heute": "src/modules/lohn/pruefassistent.js:200 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:192 (lohnBlocker)",
     "fehlt_de": "Keine serverseitige oder zeitgesteuerte Erkennung: ohne geöffneten Schirm entsteht kein Befund. Anzuschließen wäre ein frist_cron vor Monatsende, der lohnZeilenAus/lohnAnomalien auf dem berechneten Monat fährt."
@@ -12986,7 +12986,7 @@
    "text_de": "Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS).",
    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
    "erkennung": {
-    "heute": "src/modules/statistik/lohnkosten.js:472",
+    "heute": "src/modules/statistik/lohnkosten.js:475",
     "fehlt_de": null
    },
    "signal": {
@@ -12998,7 +12998,7 @@
    "ablauf": "DL.statistik.lohnkostenJeBaustelle",
    "art": "app_eingabe",
    "text_de": "Statistik-Schirm fragt fuer einen Monat die Lohnkosten je Baustelle ab (Foto state:lohnkosten wurde vorher beim Abschluss/Oeffnen abgelegt)",
-   "beleg": "src/modules/statistik/lohnkosten.js:415",
+   "beleg": "src/modules/statistik/lohnkosten.js:418",
    "erkennung": {
     "heute": "RPC lohnkosten_je_baustelle supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:35 hinter Schalter statistik:lohnkosten_server supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:48",
     "fehlt_de": "Kein Ereignis 'Foto abgelegt'; ein Zwilling koennte nach Monatsabschluss die Baustellen-Kosten melden"
@@ -14149,28 +14149,28 @@
    "quelle": "D5bis",
    "eintrag": "ks-schaetz-waechter/serverQuellen.js:21 Import unpackWeek aus lib/woche.js",
    "ablauf": "DL.lohn.lohnRechnen",
-   "beleg": "src/lib/woche.js:546",
+   "beleg": "src/lib/woche.js:551",
    "lot": 1
   },
   {
    "quelle": "D5bis",
    "eintrag": "Zwilling-/Regler-Module importieren weekEinsaetze/geplanteSchicht aus lib/woche.js (machbarkeit, quellen, conceptReste, kettePremium, leitstand, q2, q3, r36, raccord7, stundenKette, verhalten/*)",
    "ablauf": "DL.lohn.lohnRechnen",
-   "beleg": "src/lib/woche.js:782",
+   "beleg": "src/lib/woche.js:787",
    "lot": 1
   },
   {
    "quelle": "D5bis",
    "eintrag": "GeldZwilling.jsx:9 / FuhrparkGeldZwilling.jsx:9 Import allEinsaetze aus lib/woche.js",
    "ablauf": "DL.lohn.lohnRechnen",
-   "beleg": "src/lib/woche.js:881",
+   "beleg": "src/lib/woche.js:886",
    "lot": 1
   },
   {
    "quelle": "D5bis",
    "eintrag": "erfahrung/lesen.js:32 Import zusatzNormalisieren; lageQuellen.js:31 blockHatEinsatz; AppZwilling.jsx:12 weekIndexForDate; MaZwilling.jsx:18 nextShifts (lib/woche.js)",
    "ablauf": "DL.lohn.lohnRechnen",
-   "beleg": "src/lib/woche.js:336",
+   "beleg": "src/lib/woche.js:341",
    "lot": 1
   },
   {
@@ -14415,21 +14415,21 @@
    "quelle": "D4",
    "eintrag": "lohnkostenBeimAbschluss (Foto der Lohnkosten unter abschluss:lohnkosten_beim_abschluss), MonatsAbschluss.jsx:208",
    "ablauf": "DL.statistik.lohnkostenBeimAbschluss",
-   "beleg": "src/modules/statistik/lohnkosten.js:472",
+   "beleg": "src/modules/statistik/lohnkosten.js:475",
    "lot": 5
   },
   {
    "quelle": "D4",
    "eintrag": "D4.abschluss.monatSchliessen → lohnkostenBeimAbschluss (auto, Kette der Schließung)",
    "ablauf": "DL.statistik.lohnkostenBeimAbschluss",
-   "beleg": "src/modules/statistik/lohnkosten.js:481",
+   "beleg": "src/modules/statistik/lohnkosten.js:484",
    "lot": 5
   },
   {
    "quelle": "D4",
    "eintrag": "antraege.vorschussAbziehen: Recht darfLohn('lohn_abzuege') aus lohn/rechte.js",
    "ablauf": "DL.lohn.pruefAnomalien",
-   "beleg": "src/modules/lohn/rechte.js:41",
+   "beleg": "src/modules/lohn/rechte.js:42",
    "lot": 5
   },
   {

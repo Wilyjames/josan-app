@@ -135,6 +135,29 @@ async function schaleDateienDa(c, res) {
   } catch { return false; }
 }
 
+// 23.12.2026 · MA-TELEFON (vu par MA-RECETTE) — LA COQUILLE NEUVE ATTEND AUSSI LA RÉSERVE DU MITARBEITER. `schaleDateienDa` ne regarde que les
+// fichiers nommés dans la page ; l'app elle-même (App, MaSchlank …) est importée plus tard. Réseau tombé dans les secondes après l'activation :
+// coquille neuve, app absente, « dieser Bereich wird geladen » sans fin, alors que l'ancienne version, complète, était encore sur l'appareil.
+// Elle reste donc jusqu'à la fin de `maVorratLaden`, puis `schaleNachholen` pose la neuve. `install` n'attend rien de plus.
+async function vorratDa(c, liste = MA_VORRAT) {
+  for (const u of liste) if (!(await c.match(u))) return false;
+  return true;
+}
+async function schaleNachholen() {
+  try {
+    const c = await caches.open(CACHE); const fest = new Set(BUILD_ASSETS);
+    for (const u of SCHALE_URLS) {
+      const res = await fetch(u, { cache: "no-cache" });
+      if (!res || !res.ok) return false;
+      const namen = [...(await res.clone().text()).matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)].map((m) => m[1]);
+      if (!namen.length || namen.some((f) => !fest.has(f))) return false;   // le serveur porte déjà une autre version : son propre worker la posera
+      if (!(await schaleDateienDa(c, res)) || !(await vorratDa(c))) return false;
+      await c.put(u, await sauber(res));
+    }
+    return true;
+  } catch { return false; }   // réseau tombé entre-temps : l'ancienne reste, entière
+}
+
 async function kernVorladen() {
   const fehlt = [];
   try {
@@ -142,7 +165,7 @@ async function kernVorladen() {
     for (const u of KERN) {
       try {
         const res = await fetch(u);
-        if (res && res.ok && SCHALE_URLS.has(u) && await c.match(u) && !(await schaleDateienDa(c, res))) fehlt.push(u + " (alte Schale bleibt)");   // 11.11.2026 PR-off-f-04
+        if (res && res.ok && SCHALE_URLS.has(u) && await c.match(u) && !(await schaleDateienDa(c, res) && await vorratDa(c))) fehlt.push(u + " (alte Schale bleibt)");   // 11.11.2026 PR-off-f-04
         else if (res && res.ok) await c.put(u, await sauber(res));   // AUD-D20-G5-004 : jamais une copie redirigée
         else fehlt.push(u + " (" + (res && res.status) + ")");
       } catch { fehlt.push(u + " (Netz)"); }
@@ -225,7 +248,7 @@ function vorratAnstossen(e, { nav = self.navigator, laden = maVorratLaden, verzu
   if (vorratFertig || vorratLauf || !MA_VORRAT.length || uhr() < vorratNaechster || !vorratErlaubt(nav)) return null;
   vorratLauf = new Promise((r) => setTimeout(r, verzugMs))
     .then(() => laden(MA_VORRAT, nav))
-    .then((r) => { if (r && !r.fehlt.length) vorratFertig = true; else vorratNaechster = uhr() + VORRAT_PAUSE_MS; })
+    .then((r) => { if (r && !r.fehlt.length) { vorratFertig = true; return schaleNachholen(); } vorratNaechster = uhr() + VORRAT_PAUSE_MS; })
     .catch(() => { vorratNaechster = uhr() + VORRAT_PAUSE_MS; })   // m-1 : un vorrat qui lève ne fait jamais tomber le worker
     .finally(() => { vorratLauf = null; });
   try { e.waitUntil(vorratLauf); } catch { /* événement déjà fini : le passage court quand même */ }

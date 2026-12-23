@@ -67,7 +67,7 @@
     [
      1,
      82,
-     "« Diese Woche prüfen » (SMART CH9) : bouton 🧪 qui monte WochePruefenLauf (useVerwaltung + useMemo wochePruefen sur week/weeks/sd/verf/antraege/dokumente/qualis), rendu WochePruefenErgebnis (postes ouverts, lacunes, statut gedeckt/zu bestätigen/Lücke, WocheKonflikt1215), fermeture ✕ ; monté seulement si zwillingWocheAn. Simulation, aucune écriture. Défaut l.33 : tt(e.posten === 1 ? \"Posten offen\" : \"Posten offen\") — branches identiques, le singulier/pluriel n'existe pas. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "« Diese Woche prüfen » (SMART CH9) : bouton 🧪 qui monte WochePruefenLauf (useVerwaltung + useMemo wochePruefen sur week/weeks/sd/verf/antraege/dokumente/qualis), rendu WochePruefenErgebnis (postes ouverts, lacunes, statut gedeckt/zu bestätigen/Lücke, WocheKonflikt1215), fermeture ✕ ; monté seulement si zwillingWocheAn. Simulation, aucune écriture. Défaut l.33 : tt(e.posten === 1 ? \"Posten offen\" : \"Posten offen\") — branches identiques, le singulier/pluriel n'existe pas. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -114,4 +114,10 @@ describe("K4 · der Schnitt der Morceaux (rolldown, Gruppen aus vite.config.js)"
     expect(() => g.generateBundle.call(ctx, {}, bundle(max + 1))).toThrow(/MAX_ASSETS/);
     expect(() => assetGrenze(3).generateBundle.call(ctx, {}, { "index.html": {}, ...bundle(3) })).not.toThrow();
   });
+
+  it("⑤ h97b : les Teile du Planspiel, demandés tous ensemble, font un seul fichier ; celui qu'un autre écran charge garde le sien", async () => {
+    const { stadtTeile } = await import("../../scripts/lib/chunk-plan.mjs"), D = "/r/src/modules/planspielFassung/direkt/";
+    const wer = { [D + "teile/a.js"]: [D + "lauf.js"], [D + "bauer/b.js"]: [D + "lauf.js"], [D + "teile/kosten.js"]: [D + "lauf.js", "/r/src/modules/x/laden.js"], [D + "kontext.js"]: [] };
+    expect([...stadtTeile(Object.keys(wer), (id) => ({ dynamicImporters: wer[id] }))]).toEqual([D + "teile/a.js", D + "bauer/b.js"]);
+  });
 });

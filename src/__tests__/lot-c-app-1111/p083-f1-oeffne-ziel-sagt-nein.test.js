@@ -10,7 +10,7 @@ function oeffneZiel(z, erlaubt = ["kraftstoff", "plan"]) {
   const offen = [];
   const fn = ausfuehren(`${code}\nreturn oeffneZiel;`, { go: (v) => { if (!erlaubt.includes(v)) return false; offen.push(v); return true; }, dispoTeamOeffnen: () => offen.push("team"),
     data: { weeks: [] }, wocheZuKonvId: () => -1, setWi: () => {}, setPlanZiel: () => {}, setLnZiel: () => {}, setChatZiel: () => {}, setSatzZiel: () => {}, setTabZiel: () => {},
-    tabZielFuer: () => null, allow: erlaubt, setDossierStapel: () => {}, setSmartDossier: () => {}, setAkteZiel: () => {}, setUkZiel: () => {}, setFgZiel: () => {}, useEffect: () => {} });   // S4-VERBUNDEN a posé son effet au bout de la même ligne
+    tabZielFuer: () => null, allow: erlaubt, setDossierStapel: () => {}, setSmartDossier: () => {}, setAkteZiel: () => {}, setUkZiel: () => {}, setFgZiel: () => {}, drole: null, useEffect: () => {} });   // S4-VERBUNDEN a posé son effet au bout de la même ligne
   return { r: fn(z), offen };
 }
 describe("LOT C · P083-F1 — la porte de l'hôte ouvre `{ ziel }` et rend son refus", () => {

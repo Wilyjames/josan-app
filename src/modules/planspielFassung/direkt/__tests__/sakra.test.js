@@ -41,6 +41,19 @@ describe('planspielFassung · direkt · sakra (Unterkunft)', () => {
     const h = bau({ entscheidungen: [e('b', '2026-03-12', '2026-03-13')], kandidaten: [k('a', '2026-03-12', '2026-03-13'), k('b', '2026-03-12', '2026-03-13'), k('c', '2026-03-12', '2026-03-13', { entfernt: true }), k('d', '2026-03-01', '2026-03-02')] })
     expect(h.objekte.filter((o) => /^kandidat/.test(o.id)).map((o) => o.id)).toEqual(['kandidat:a'])
   })
+  it('der Kandidat sagt, woher er kommt; die berechnete Begründung ohne Betrag, ein freier Text nie', () => {
+    const k = (id, daten) => ({ ...e(id, '2026-03-12', '2026-03-13', {}, daten), wahl: undefined }), h = bau({ kandidaten: [k('a', { quelle: 'automatisch', angelegtAm: '2026-03-10', grund: '120 km ≥ 100 km (einfache Fahrt) · Ersparnis 987,00 € (12 %)' }), k('h', { quelle: 'hand', angelegtAm: '2026-03-09', angelegtVon: 'Test Büro', grund: 'GEHEIM' })] })
+    const n = (id) => h.objekte.find((x) => x.id === 'kandidat:' + id).bedingungen.slice(1).map((b) => b.name)
+    expect(n('a')).toEqual(['Von der App vorgeschlagen am 10.03.2026', 'Warum: 120 km über 100 km (einfache Fahrt)']); expect(n('h')).toEqual(['Von Hand eingetragen am 09.03.2026 von Test Büro', 'Grund eingetragen, zu lesen im Modul Unterkunft']); expect(JSON.stringify(h)).not.toMatch(/GEHEIM|987/)
+  })
+  it('kein Haus in der App: eine Karte sagt, was einzutragen ist; nicht gelesen oder verdeckt: keine', () => {
+    const da = (o) => bau(o).objekte.find((x) => x.id === 'erfassen:haus'), o = da({ entscheidungen: [e('a', '2026-03-10', '2026-03-12')] })
+    expect(o.grund).toBe('1 Person ist heute untergebracht, das Haus dazu fehlt in der App.'); expect(o.gesten[0].name).toBe('Neue Unterkunft anlegen (mit Vertrag)'); for (const x of [{ haeuser: null }, { verdeckt: true }, { haeuser: [{ id: 'h' }] }]) expect(da(x)).toBeUndefined()
+  })
+  it('der Bedarf nennt den Weg zur Baustelle, seine Herkunft oder was fehlt', () => {
+    const b = { summe: { offen: 1, pruefen: 0 }, personen: [person('A', 'offen', [HEUTE])] }, z = (o) => bau({ bedarf: b, ...o }).objekte.find((x) => /^bedarf:/.test(x.id)).bedingungen.map((x) => x.name).pop()
+    expect(z({ wege: [{ ma: 'm-A', wege: [{ ort: 'feld a', km: 210.04, art: 'matrix' }] }] })).toBe('Weg zur Baustelle: 210 km einfach, in der App gemessen'); expect(z({ wege: [] })).toBe('Weg zur Baustelle: Entfernung noch nicht berechnet'); expect(z({})).toBe('Weg zur Baustelle nicht gelesen'); expect(z({ verdeckt: true })).toBe('Bett eingetragen: nein')
+  })
   it('nicht gelesen ist nicht leer', () => {
     const h = unterkunftHaus({ heute: HEUTE }); expect(h.antwort).toMatch(/nicht vollständig gelesen/); expect(h.nichtGelesen).toHaveLength(5); expect(h.hinweise).toEqual([]); expect(h.achse.stufen.map((x) => x.id)).toEqual(STUFEN.map((x) => x.id)); for (const x of h.achse.stufen) expect(x.leer, x.id).toMatch(/Häuser und Betten.*nicht gelesen\.$/)
     const v = unterkunftHaus({ heute: HEUTE, entscheidungen: [], kandidaten: [], haeuser: [{ id: 'u', belegungen: [{ maId: 'm1', von: HEUTE }] }], bedarf: { personen: [] }, verdeckt: true })
@@ -48,7 +61,13 @@ describe('planspielFassung · direkt · sakra (Unterkunft)', () => {
     expect(unterkunftHaus({ heute: HEUTE, entscheidungen: [], kandidaten: [], haus: { objekte: [] }, haeuser: [], bedarf: { personen: [] } }).achse.stufen[0].leer).toBe('Hier wartet nichts.')
   })
   it('kein Betrag, keine Adresse und kein Angebotsname verlassen den Teil', () => {
-    const h = bau({ entscheidungen: [e('a', '2026-03-10', '2026-03-12', {}, { kostenEuro: 987654, angebotName: 'Geheimhof', notiz: 'privat', lien: 'http://x' })] }); expect(JSON.stringify(h)).not.toMatch(/987654|Geheimhof|privat|http/)
+    const h = bau({ entscheidungen: [e('a', '2026-03-10', '2026-03-12', {}, { kostenEuro: 987654, angebotName: 'Geheimhof', notiz: 'weiter Weg, Tel. 0151 2345678', lien: 'http://x' })] }); expect(JSON.stringify(h)).not.toMatch(/987654|Geheimhof|2345678|http/)
+  })
+  it('die Karte sagt nur, ob ein Grund eingetragen ist ; der Text bleibt für alle zu', () => {
+    const namen = (h, id) => h.objekte.find((x) => x.id === id).bedingungen.map((b) => b.name), l = [e('a', '2026-03-10', '2026-03-12', {}, { notiz: 'weiter Weg' }), e('b', '2026-03-10', '2026-03-12'), e('z', '2026-03-01', '2026-03-05', { zurueckgenommen: true }, { notiz: 'Nachtschicht', ruecknahmeGrund: 'fährt nach Hause', ruecknahmeAm: '2026-03-02T08:00:00Z', ruecknahmeVon: 'Test Büro' }), e('f', '2026-03-10', '2026-03-12', { wahl: 'fahrt' }, { notiz: 'wohnt nah' })]
+    const h = bau({ entscheidungen: l }); expect(namen(h, 'unterkunft:a')).toContain('Grund für das Bett eingetragen, zu lesen im Modul Unterkunft'); expect(namen(h, 'unterkunft:b')).toContain('Grund für das Bett nicht eingetragen')
+    expect(namen(h, 'unterkunft:z')).toEqual(expect.arrayContaining(['Grund für das Bett eingetragen, zu lesen im Modul Unterkunft', 'Zurückgenommen am 02.03.2026 von Test Büro, Grund eingetragen'])); expect(namen(h, 'bestand:unterkunftgrund')).toEqual(['Test f, Feld f ab 10.03.2026: Fahrt statt Bett, Grund eingetragen']); expect(JSON.stringify(h)).not.toMatch(/weiter Weg|fährt nach Hause|wohnt nah|"Nachtschicht"/)
+    const zu = bau({ entscheidungen: l, haus: null, verdeckt: true }); expect(JSON.stringify(zu)).not.toMatch(/weiter Weg|fährt nach Hause|wohnt nah/); expect(namen(zu, 'unterkunft:a')).toContain('Grund für das Bett: für dein Profil nicht freigegeben')
   })
   it('ohne Sakra-Modell ist der Teil gescheitert, nicht leer', async () => {
     const K = kontextNeu({ jetzt: Date.UTC(2026, 2, 11, 9) }), I = { innenLesen: async () => ({ art: 'fehler' }) }

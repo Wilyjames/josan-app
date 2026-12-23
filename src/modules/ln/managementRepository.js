@@ -272,11 +272,13 @@ const lohnVermerk = (m, rueck = false) => (m ? { nachAbschluss: m, vermerk: ruec
 // ============================================================
 export const LN_ABLEHNUNG_EMPFAENGER = ["einsatzleiter", "projektmanager"];
 
+/** 23.12.2026 : « 2026-12-22 » se lit « 22.12.2026 » ; tout autre texte reste. */
+const datumText = (d) => sauber(d).replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1");
 export async function lnAblehnungEskalieren({
   key, baustelle = "", wer = "", motiv = "", anzahl = 1, akteur = null, datum = null,
 } = {}) {
   if (!key) return null;
-  const ort = [sauber(baustelle), sauber(datum)].filter(Boolean).join(" · ") || "Baustelle";
+  const ort = [sauber(baustelle), datumText(datum)].filter(Boolean).join(" · ") || "Baustelle";
   const titel = `LN abgelehnt: ${ort}`;
   // LAUF 4 ln-l123 L-3 — LE TOUR DANS LE TEXTE : un second refus au même motif
   // écrivait la même cloche à l'identique, qui gardait son « lu » ; l'Einsatzleitung

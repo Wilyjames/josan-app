@@ -17,7 +17,7 @@
 //  ROUGE ATTENDU sur 8b2c35a640 avec le seul neuf greffé et le branchement de
 //  `vertrag.js` NON posé : tout ce qui demande à la règle de parler.
 // ============================================================
-import { afterEach, describe, it, expect } from "vitest";
+import { afterAll, afterEach, describe, it, expect, vi } from "vitest";
 import { schalterLeserSetzen } from "../schalterKarte.js";
 import { lohnEinstellungenAnwenden } from "../lohnEinstellungenWirkung.js";
 import { urlaubsAnspruchStandard, vertragsAnspruch, urlaubStandardTage, vertragsArtFuerUrlaub, istMinijob } from "../vertrag.js";
@@ -34,6 +34,7 @@ import { URLAUB_SAISIE_FEST_SCHALTER, urlaubSaisieFestAn, urlaubAnspruchStandard
 import { urlaubstageListe } from "../../modules/verwaltung/logic.js";
 import { resturlaubJeName } from "../../modules/abwesenheit/resturlaub.js";
 import { anspruchQuelle, anspruchHinweis } from "../../modules/verwaltung/urlaubAnspruch.js";
+vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-10T10:00:00+01:00") }); afterAll(() => vi.useRealTimers());   // C2-JAHRESWECHSEL 23.12 : les dates de ce banc sont de 2026 — l'horloge aussi, sinon il devient rouge au 01.01.2027
 
 const vollzeit = (urlaubTage = null) => ({ vertrag: "vollzeit_168", urlaubTage });
 const teilzeit = (urlaubTage = null) => ({ vertrag: "teilzeit_80", urlaubTage });

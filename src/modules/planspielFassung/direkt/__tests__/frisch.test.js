@@ -3,7 +3,7 @@ import { laufen } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
 import { dauerlaufNeu } from '../dauerlauf.js'
 import { deckt, schluesselVon, zeugeNeu } from '../frisch.js'
-import { leseFehlerMelden, leseFehlerFrei, _leseFehlerVergessen } from '../../../../lib/leseFehler.js'
+import { leseFehlerMelden, leseFehlerFrei, leseFehlerListe, _leseFehlerVergessen } from '../../../../lib/leseFehler.js'
 
 const J = Date.UTC(2026, 0, 5, 9), M = 60000, warte = (ms) => new Promise((r) => setTimeout(r, ms)), je = (b) => Object.fromEntries(b.map((e) => [e.name, e]))
 // Das Lager der App im Kleinen: fällt eine Lesung, kommt still die Kopie, und nur das Register weiß es (lib/storage.js#sGet)
@@ -109,6 +109,15 @@ describe('Kopie des Geräts im Dauerlauf', () => {
     netz.aus = () => false; da = true; await warte(150); expect(st.at(-1).nichtGelesen).toEqual([]); expect(st.at(-1).K.werte.get('D1')).toBe('a'); const n = gefragt; await warte(80); expect(gefragt).toBe(n); d.halt()
     // nur die erste Zeit fällt, die zweite liest schon wieder
     _leseFehlerVergessen(); let n2 = 0; netz.aus = () => ++n2 <= 3; const e = bau({ teile: t, wiederMs: [40], inZweiZeiten: () => true, lebt, lebtMs: 30 }); await e.d.start(); await warte(250); expect(e.st.at(-1).nichtGelesen).toEqual([]); e.d.halt()
+  })
+  it('ein alter Fehler, den der eigene Leser eines Teils nicht löscht: Die App liest den Schlüssel einmal nach, dann heilt der Teil ; danach ist Ruhe', async () => {
+    // „Dokumente“: eine eigene Liste, die gelingt, ohne den Fehler zu löschen ; das Haus fragt das Register und sagt „nicht gelesen“
+    const dok = T('dok', [], ['DOK'], ['app_state#state:dokumente'], async () => ({ DOK: leseFehlerListe().some((f) => f.key === 'state:dokumente') ? 'nicht gelesen' : 'Liste' })), alle = [...teile(), dok], gelesen = []
+    const { d, st } = bau({ teile: alle, wiederMs: [40], nachlesen: async (k) => { gelesen.push(...k); for (const x of k) await lies(x) } }); leseFehlerMelden('state:dokumente', { status: 503 }); await warte(3)
+    await d.start(); expect(st[0].K.DOK).toBe('nicht gelesen'); await warte(150); expect(st.at(-1).K.DOK).toBe('Liste'); expect(gelesen).toEqual(['state:dokumente']); const n = st.length; await warte(120); expect(st.length).toBe(n); d.halt()
+  })
+  it('… einen Schlüssel, den hier niemand nennt, liest er nicht nach', async () => {
+    const gelesen = [], { d, st } = bau({ wiederMs: [20], nachlesen: async (k) => { gelesen.push(...k) } }); leseFehlerMelden('state:fremd', { status: 503 }); await warte(3); await d.start(); await warte(80); expect([gelesen, st.length]).toEqual([[], 1]); d.halt()
   })
   it('nach dem Ende hört niemand mehr zu', async () => { const { d, st } = bau(); netz.aus = () => true; await d.start(); d.halt(); netz.aus = () => false; for (const k of Object.keys(netz.wert)) await lies(k); await warte(30); expect(st).toHaveLength(1) })
   it('ohne Ausfall liest der Durchgang genau so oft wie vorher', async () => { const { d } = bau(); await d.start(); expect(netz.rufe).toBe(3); d.halt() })

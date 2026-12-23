@@ -1,7 +1,7 @@
 {
  "regel": "n°52 + D4/D5 (COORD3 23:10Z) — NON PROUVÉ (serveur : bouchon, scan natif de vite) : TOUS les bancs à serveur hors suite par défaut, sauf exceptions prouvées (AUSNAHMEN)",
  "quelle": "docs/c3/serveur-bouchon-1219-bancs.txt",
- "anzahl": 430,
+ "anzahl": 431,
  "pfade": [
   "scripts/m3-css/sticky-peinture.test.js",
   "scripts/v10/kampagne/__tests__/j0-lauf3.test.mjs",

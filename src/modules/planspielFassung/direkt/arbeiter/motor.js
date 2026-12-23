@@ -35,7 +35,7 @@ export async function motorStarten({ profil, karte, akteur, geliehen, rechte: sc
   // ce que le moteur demande toujours part maintenant, d'un coup ; les Teile le trouvent en route ou déjà là (vorrat.js)
   VORRAT.an = () => !schalterAn(AUS_SCHALTER); const V = VORRAT.dieser, basis = String(supabase.rest.url).replace(/\/rest\/v1\/?$/, '')
   // nur für die Rollen, bei denen die Liste aufgenommen wurde: eine andere fragt, was sie braucht, der Reihe nach wie bisher
-  if (VORAB_ROLLEN.includes(lesesicht(profil))) V.vorholen({ rufe: nurOffene(RUFE, schalterAn), heute: berlin(Date.now()).tag, profil: lesesicht(profil), schicken: (pfad, init) => supabase.rest.fetch(basis + pfad, init) }).catch((e) => console.error(e))
+  if (V && VORAB_ROLLEN.includes(lesesicht(profil))) V.vorholen({ rufe: nurOffene(RUFE, schalterAn), heute: berlin(Date.now()).tag, profil: lesesicht(profil), schicken: (pfad, init) => supabase.rest.fetch(basis + pfad, init) }).catch((e) => console.error(e))
   // les écouteurs de l'app (mémoires d'un écran) entendent ce que l'hôte transmet, comme sur le fil de l'écran
   const hoerer = new Set(); if (globalThis.window && window.storage) window.storage.subscribe = (f) => { hoerer.add(f); return () => hoerer.delete(f) }
   // les droits des profils : prêtés par l'app au départ, sinon lus ici ; relus à chaque réveil complet et quand ils changent. Pas lus : les Teile le disent, comme à l'écran

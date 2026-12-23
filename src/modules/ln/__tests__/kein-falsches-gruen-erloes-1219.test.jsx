@@ -70,7 +70,7 @@ describe("② clé AUS = 42dc6dfa54 ; AN et lu = 42dc6dfa54", () => {
   });
 });
 
-const SGET = [['import { sgetGefallen } from "../../../lib/sgetEhrlich1219.js"; ', ""], ["import { ERLOES_SCHICHT_KEY, ERLOES_SCHICHT_QK", "import { ERLOES_SCHICHT_QK"], ["(kfg && !zuordnungQ.isSuccess) || (!!zuordnungQ.isSuccess && sgetGefallen(ERLOES_SCHICHT_KEY))", "kfg && !zuordnungQ.isSuccess"], ["zuordnungQ.isError || zuordnungQ.isSuccess ?", "zuordnungQ.isError ?"]]; describe("③ ligne à ligne contre 42dc6dfa54", () => {
+const SGET = [['import { useRechnregEineQuelle } from "../useRechnregEineQuelle1213.js"; export default', "export default"], ["rechnreg: regRoh, fin: finProp", "rechnreg, fin: finProp"], [" const rechnreg = useRechnregEineQuelle(regRoh);", ""], ["import { ausgangNummern, rechnungBetragText }", "import { ausgangNummern }"], ["${DAYS_S[s.d] || \"\"} ${anzeigeTag(s.datum)}", "${DAYS_S[s.d] || \"\"} ${s.datum}"], ["${rechnungBetragText(r)}", "${eur(r.eingNetto)}"], ['import { sgetGefallen } from "../../../lib/sgetEhrlich1219.js"; ', ""], ["import { ERLOES_SCHICHT_KEY, ERLOES_SCHICHT_QK", "import { ERLOES_SCHICHT_QK"], ["(kfg && !zuordnungQ.isSuccess) || (!!zuordnungQ.isSuccess && sgetGefallen(ERLOES_SCHICHT_KEY))", "kfg && !zuordnungQ.isSuccess"], ["zuordnungQ.isError || zuordnungQ.isSuccess ?", "zuordnungQ.isError ?"]]; describe("③ ligne à ligne contre 42dc6dfa54", () => {
   it(DATEI, () => {
     const a = ausProd().split("\n"), n = fs.readFileSync(path.join(WURZEL, DATEI), "utf8").split("\n").map((l) => SGET.reduce((x, [f, t]) => x.split(f).join(t), l));   // borné à CE lot : fragments du voisin fix:sget_ehrlich_1219 retirés
     expect(n.length).toBe(a.length);

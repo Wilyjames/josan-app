@@ -50,7 +50,7 @@ const de = (iso) => { const s = String(iso || "").slice(0, 10); return /^\d{4}-\
 /** « SiPo abgelaufen am 15.12.2026 » · « SiPo fehlt ». */
 export function nachweisWort(g) {
   const name = (g && (g.typName || g.name)) || "Nachweis";
-  if (g && g.fehlt) return `${name} fehlt`;
+  if (g && g.fehlt) return `${name} fehlt`; if (g && g.pruef) return `${name} liegt vor, ${g.pruef === "ungeprueft" ? "noch nicht geprüft" : `Prüfung: ${g.pruef === "ungueltig" ? "ungültig" : g.pruef}`}`;
   const am = de(g && (g.ablaufAm || g.ablauf));
   return am ? `${name} abgelaufen am ${am}` : `${name} abgelaufen`;
 }

@@ -4,7 +4,7 @@
 -- SCHALTER : app_config.read_from["planspiel:alles_lesen_1223"] = 'an'. Fehlt er : alles urteilt wie gestern.
 -- NUR IM PLANSPIEL : die Anfrage muss sich als sein Rechner ausweisen (Kopfzeile x-client-info, direkt/arbeiter/klient.js). Kein Bildschirm der App zeigt dadurch mehr.
 --   Die Kopfzeile ist KEIN Schutz (jeder kann sie schicken), sie grenzt nur ein. Der Schutz ist das Recht, und was unten zu bleibt.
--- DAS RECHT : planspiel_darf_fuer(…, 'planspiel.lesen') aus 20261223160000. Fehlt diese Funktion : zu.
+-- DAS RECHT : planspiel_darf_fuer(…, 'planspiel.lesen') aus 20261223661000. Fehlt diese Funktion : zu.
 -- KEINE gemeinsame Wache wird weiter (tagesbericht_konto, netz_motor_leitung, zwilling_regler_garde … : durch sie gehen auch Schreibwege) ;
 --   die Bedingung steht in der lesenden Funktion selbst, und nur in einer, die nichts schreibt (STABLE, oder ihr Text enthält kein insert, update, delete).
 -- WEITER ZU, wie gestern : Lohn und Kosten je Person, Lohnsumme je Baustelle (lohnkosten_je_baustelle), die Messung des Lohns, Verbandbuch, medizinische Dokumente,

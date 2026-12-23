@@ -10,7 +10,8 @@
 import { PROFIL_REGELKREISE, gliedText, profilRegelkreis } from "../etape4/profilRegelkreis.js";
 import { quelleVon } from "./frische.js";
 import { TOTZEIT_SCHLEIFEN } from "./totzeit.js";
-import { profilZielStand } from "../eineSeite/sollZieleRein.js";   // HF1 ligne 13
+import { GETRENNT } from "../leitstand/ziele.js";
+import { profilZielStand, istStandard, profilzielWirktAn } from "../eineSeite/sollZieleRein.js";   // HF1 ligne 13
 
 /**
  * @param profil   le code du profil
@@ -23,7 +24,9 @@ export function reglerZielZeile(profil, { totzeit = null, kompass = null, soll =
   const r = profilRegelkreis(profil, kompass || { gelesen: false });
   const stand = new Map(r.ziele.map((z) => [z.id, z.stand]));
   const faelleJe = new Map(r.ziele.map((z) => [z.id, z.faelle]));
-  const ziele = def.ziele.map((z) => ({ id: z.id, text: z.text, messbar: z.regeln.length > 0,
+  // fix:profilziel_wirkt_1223 : les deux moitiés d'un objectif séparé (ziele.js, GETRENNT) portent chacune LEUR Soll ; AUS : l'objectif fusionné d'hier, dont le Soll réglé ne se trouvait pas
+  const liste = profilzielWirktAn() ? def.ziele.flatMap((z) => GETRENNT[`${profil}:${z.id}`] || [z]) : def.ziele;
+  const ziele = liste.map((z) => ({ id: z.id, text: z.text, messbar: z.regeln.length > 0,
     quellen: [...new Set(z.regeln.map(quelleVon).filter(Boolean))], herkunft: "Startwert Kap. 11", stand: kompass ? stand.get(z.id) : null }))
     // HF1 ligne 13 (zwilling:regler_eine_seite_1213) : `soll` = Map « profil:ziel » → { wert } réglée par la Leitung. L'objectif
     // prend ce Soll (offene Fälle admis) ; mesuré, il est « erreicht » tant que ses cas restent dans ce Soll. Sans Soll : d'hier.
@@ -31,7 +34,7 @@ export function reglerZielZeile(profil, { totzeit = null, kompass = null, soll =
       const s = soll instanceof Map ? soll.get(`${profil}:${z.id}`) : null;
       if (!s) return soll instanceof Map ? { ...z, soll: 0 } : z;
       const faelle = kompass ? (faelleJe.get(z.id) ?? null) : null;
-      return { ...z, herkunft: "Leitung", soll: s.wert, ...(faelle != null ? { stand: profilZielStand(faelle, s) } : null) };
+      return { ...z, herkunft: istStandard(s) ? "Standardwert" : "Leitung", soll: s.wert, ...(faelle != null ? { stand: profilZielStand(faelle, s) } : null) };
     });
   const schleifen = TOTZEIT_SCHLEIFEN.filter((b) => b.profil === profil).map((b) => b.key);
   const tz = Array.isArray(totzeit) ? totzeit.filter((t) => schleifen.includes(t.key)) : [];

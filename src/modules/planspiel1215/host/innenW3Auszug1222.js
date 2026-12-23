@@ -27,7 +27,7 @@ export function schichtenAuszug(weeks, { einsaetze, tagVon, baustelleId, idVonNa
       if (!e || !(e.unbestaetigt || (e.wirk && e.wirk.zaehlt))) continue;   // storniert, Ausfall : pas une Schicht à faire
       const datum = tagVon(w.monday, e.tag), name = txt(e.baustelle);
       if (!datum || !name || name === "—") continue;
-      aus.push({ baustelle: baustelleId(name) || null, baustelleName: name, datum, von: uhr(e.von), bis: uhr(e.bis), kasten: e.block, ma: txt(e.maId) || idVonName(e.name) || null, abwesend: null });
+      aus.push({ baustelle: baustelleId(name) || null, baustelleName: name, datum, von: uhr(e.von), bis: uhr(e.bis), kasten: e.block, ma: txt(e.maId) || idVonName(e.name) || null, abwesend: null, ...(txt(e.funktion) ? { funktionen: [txt(e.funktion), txt(e.zweitfunktion)].filter(Boolean) } : {}) });
     }
   }
   return aus;

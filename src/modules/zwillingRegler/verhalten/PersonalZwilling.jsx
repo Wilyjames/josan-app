@@ -59,7 +59,7 @@ function Nachweise({ v, vw, mitarbeiter, weeks, einstellungen, heute, person }) 
     art: v === "psakleidung" ? "psa" : v === "medizinisch" ? "medizinisch" : "dokumente",
     mitarbeiter, maDokumente: vw.maDokumente || [], dokumentTypen: vw.dokumentTypen || [], maFunktionen: vw.maFunktionen || {},
     einstellungen, schichten: planEinsaetze(weeks), heute, psaArtikel: vw.psaArtikel || [], psaBestellungen: vw.psaBestellungen || [],
-    oeffnen: v === "dokumente" && typeof person === "function" ? (id) => person({ id, t: Date.now() }) : null,
+    oeffnen: v === "dokumente" && typeof person === "function" ? (id) => person({ id, t: Date.now(), kasten: true }) : null,
   }), [v, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, vw.psaArtikel, vw.psaBestellungen, mitarbeiter, weeks, einstellungen, heute, person]);
   return <ZwillingBefund an rechne={v === "psakleidung" ? psaBefund : nachweisBefund} daten={daten} ueber={ANSICHT[v].ueber} anker={ANSICHT[v].anker} bereit={!vw.laedt && !vw.lesefehler} />;
 }

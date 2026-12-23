@@ -148,7 +148,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   if (hMonat && hMonat.nachweise && hMonat.nachweise.gelesen && hMonat.nachweise.liste.length) {
     const l = hMonat.nachweise.liste;
     const d0 = l[0] && l[0].stueck ? l[0].stueck : {};
-    tun.push({ id: "nachweise", ic: "dokument", ton: "rot", verb: l.length === 1 ? "Nachweis erneuern" : "Nachweise erneuern", zahl: l.length > 1 ? l.length : null,
+    tun.push({ id: "nachweise", ic: "dokument", ton: l.some((d) => d && d.stueck && d.stueck.quelle === "maDokument") ? "rot" : "gelb", verb: l.length === 1 ? "Nachweis erneuern" : "Nachweise erneuern", zahl: l.length > 1 ? l.length : null,
       sub: [d0.name, d0.gueltigBis ? `${tt("gültig bis")} ${anzeigeTag(d0.gueltigBis)}` : null].filter(Boolean).join(" · "),
       tuer: typeof onDimension === "function" ? () => onDimension("vorschau") : null });
   }

@@ -7,7 +7,7 @@ describe("Sakra : de la désignation à la preuve acceptée", () => {
     vertragPruefen(M);
     expect(obj(M, `sakra:${MO}:0-2-0`)).toMatchObject({ art: "person", stufe: "heute", name: "Anna Muster", titel: "Anna Muster, Gleis Nord, 16.12.2026", zustand: "offen" }); expect(obj(M, `sakra:${MO}:3-5-0`)).toMatchObject({ stufe: "bereit", zustand: "ok" });
     expect(obj(M, `ln:${MO}:0-0`).stufe).toBe("pruefung"); expect(obj(M, `ln:${MO}:0-1`).stufe).toBe("nachweis");
-    expect(M.antwort).toBe("2 kommende Schichten ohne Sakra, 1 Nachweis offen.");
+    expect(M.antwort).toBe("2 kommende Schichten ohne Sakra, 1 Leistungsnachweis fehlt oder gilt nicht.");
   });
   it("une Schicht sans Sakra : la geste est d'en désigner un", () => {
     const o = obj(M, `ohne-sakra:${MO}:2-3`); expect(o).toMatchObject({ art: "schicht", stufe: "ohne_sakra", zustand: "blockiert" }); expect(bed(o, "sakra").zustand).toBe("offen"); expect(gesten(o)).toEqual(["sakra_einteilen", "ersatz"]);

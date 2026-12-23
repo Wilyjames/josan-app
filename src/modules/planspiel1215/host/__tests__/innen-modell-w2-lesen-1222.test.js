@@ -5,6 +5,7 @@ import path from "node:path";
 import { innenQuellenJe, INNEN_QUELLEN_SCHALTER } from "../innenQuellenJe.js";
 import { INNEN_MODELL_SCHALTER, innenModellAn } from "../../../../lib/planspielInnenModell1222.js";
 import { jeModellW2, jeModellW2Bauen, registerLesen, scheineLesen, autosAusWeeks, JE_MODELL_W2 } from "../innenModellW2Lesen1222.js";
+import { buchungLesen } from "../innenBuchung1223.js";
 import { FS_TYP_ID } from "../../../../lib/befaehigungen.js";
 import { modell as unterkunft } from "../../lesen/innen/modell1222/domaenen/unterkunft.js";
 import { modell as fahrgemeinschaft } from "../../lesen/innen/modell1222/domaenen/fahrgemeinschaft.js";
@@ -16,7 +17,7 @@ const REG = {
   "state:fahrgemeinschaft": [{ id: "f1", datum: "2026-12-23", baustelle: "BS Nord", fahrerId: "m1", fahrerName: "Anna Muster", fahrzeugId: "a", plaetze: 3, abfahrtZeit: "06:00", abfahrtOrt: "GEHEIM Weg 1", zielOrt: "GEHEIM", mehrfahrzeugGrund: "GEHEIM", mitfahrer: [{ maId: "m2", name: "Bert Beispiel", telefon: "GEHEIM" }] }],
   "state:fuhrpark": [{ id: "a", kennzeichen: "X-YZ 1", status: "werkstatt", tuevBis: "2027-05-01", notiz: "GEHEIM", kaufpreis: 98765 }],
 };
-const bau = (gelesen, an = () => true) => jeModellW2Bauen({ an, scheine: async () => ({ m1: { nummer: "GEHEIM", klasse: "B", gueltigBis: "2027-01-01", geprueftVon: "GEHEIM" }, m2: { nummer: "" } }), lesen: async (k) => { gelesen.push(k); return REG[k] ?? null; } });
+const bau = (gelesen, an = () => true) => jeModellW2Bauen({ wege: async () => [], an, scheine: async () => ({ m1: { nummer: "GEHEIM", klasse: "B", gueltigBis: "2027-01-01", geprueftVon: "GEHEIM" }, m2: { nummer: "" } }), lesen: async (k) => { gelesen.push(k); return REG[k] ?? null; } });
 const an = (...k) => (x) => k.includes(x);
 const beide = an(INNEN_MODELL_SCHALTER, INNEN_QUELLEN_SCHALTER);
 const o = (d, x = {}) => ({ an: beide, mod: { ANSICHTEN: [d] }, rechte: [d], je: {}, jeNeu: {}, jeQm: {}, je1220: {}, jetzt: () => "J", ...x });
@@ -32,7 +33,7 @@ describe("planspiel:innen_modell_1222 — les lectures de Unterkunft, Fahrgemein
   });
   it("AN : les sources arrivent sous leur nom, sans montant, sans adresse, sans texte libre ; le modèle dit la même chose que sur le registre brut", async () => {
     const g = [], je = bau(g), u = await innenQuellenJe("unterkunft", basis, o("unterkunft", { jeW2: je })), f = await innenQuellenJe("fahrgemeinschaft", basis, o("fahrgemeinschaft", { jeW2: je }));
-    expect(Object.keys(u.quellenAm)).toEqual(["zuordnungen", "vertraege", "probleme"]); expect(Object.keys(f.quellenAm)).toEqual(["fahrten", "fahrzeuge", "scheine", "fzZuordnungen", "autos"]);
+    expect(Object.keys(u.quellenAm)).toEqual(["zuordnungen", "vertraege", "probleme"]); expect(Object.keys(f.quellenAm)).toEqual(["fahrten", "fahrzeuge", "scheine", "fzZuordnungen", "wege", "autos"]);
     expect(JSON.stringify([u, f])).not.toMatch(/GEHEIM|98765/);
     const opt = { heute: "2026-12-22", profil: "chefin", rechte: ["unterkunft", "fahrgemeinschaft"] }, haeuser = [{ id: "u1", name: "Haus Eins", plaetze: 2, belegungen: [] }];
     const roh = (...k) => ({ ...basis, ...Object.fromEntries(k.map(([n, s]) => [n, REG[s]])) });
@@ -71,11 +72,18 @@ describe("planspiel:innen_modell_1222 — les lectures de Unterkunft, Fahrgemein
     expect(await scheineLesen({ ports: ports(S, "state:verwaltung") })).toBe(null); expect(await scheineLesen({ ports: ports(S, "state:fuhrpark") })).toBe(null);
   });
   it("le Ziel d'une Fahrt sort seulement s'il est le nom d'une Baustelle du Wochenplan ; une adresse, ou un plan pas lu : rien", async () => {
-    const lesen = async () => ["bs  süd", "GEHEIM Weg 1", ""].map((zielOrt, i) => ({ id: `f${i}`, datum: "2026-12-23", baustelle: "BS Nord", zielOrt, fahrerId: "m1", mitfahrer: [] })), f = jeModellW2Bauen({ lesen }).fahrgemeinschaft.fahrten, x = (weeks) => f({ rechte: ["fahrgemeinschaft"], basis: { weeks } }).then((l) => l.map((y) => y.zielOrt));
+    const lesen = async () => ["bs  süd", "GEHEIM Weg 1", ""].map((zielOrt, i) => ({ id: `f${i}`, datum: "2026-12-23", baustelle: "BS Nord", zielOrt, fahrerId: "m1", mitfahrer: [] })), f = jeModellW2Bauen({ wege: async () => [], lesen }).fahrgemeinschaft.fahrten, x = (weeks) => f({ rechte: ["fahrgemeinschaft"], basis: { weeks } }).then((l) => l.map((y) => y.zielOrt));
     expect(await x([{ monday: "2026-12-21", blocks: [{ titles: ["BS Nord", "BS Süd"], days: [] }] }])).toEqual(["bs  süd", undefined, undefined]); expect(await x(null)).toEqual([undefined, undefined, undefined]);
   });
   it("aucune écriture, aucun rpc, aucune paie dans le fichier", () => {
     const code = fs.readFileSync(path.resolve(process.cwd(), "src/modules/planspiel1215/host/innenModellW2Lesen1222.js"), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
     expect(code).not.toMatch(/sSet|\.rpc\(|lohn|setInterval|repository/i);
+  });
+  it("la comptabilité des Tankbelege : sans le droit on ne demande pas ; un échec n'est pas une liste vide ; ni montant ni numéro", async () => {
+    let n = 0; const zeile = { beleg_id: "b1", status: "gesendet", gesendet_am: "2026-12-22T08:00:00Z", betrag_gesendet: 98765, lexoffice_voucher_id: "GEHEIM" }, holen = (r) => () => { n++; return Promise.resolve(r); };
+    expect(await buchungLesen({ profil: "x", recht: () => false, holen: holen({ data: [zeile] }) })).toEqual({ zu: true }); expect(n).toBe(0);
+    for (const recht of ["kraftstoff.bearbeiten", "lohn.select"]) { const r = await buchungLesen({ profil: "x", recht: (y) => y === recht, holen: holen({ data: [zeile] }) }); expect(r).toMatchObject({ ganz: true, zeilen: [{ beleg: "b1", status: "gesendet", versucht: true }] }); expect(JSON.stringify(r)).not.toMatch(/GEHEIM|98765/); }
+    expect(await buchungLesen({ recht: () => true, holen: holen({ data: null, error: { code: "x" } }) })).toBe(null);
+    expect((await buchungLesen({ recht: () => true, holen: holen({ data: Array(1000).fill(zeile) }) })).ganz).toBe(false);
   });
 });

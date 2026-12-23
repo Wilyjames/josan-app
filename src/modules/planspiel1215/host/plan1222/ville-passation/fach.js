@@ -14,10 +14,10 @@ import { datumText } from "./modell.js";
 const txt = (v) => (v == null ? "" : String(v)).trim(), liste = (v) => (Array.isArray(v) ? v : []);
 /** `nie` : les marches qu'aucune source ne donne aujourd'hui : « nicht gelesen », jamais 0. */
 export const FACH = Object.freeze({
-  tausch: { titel: "Schichttausch", stufen: ["Zugesagt", "Im Plan", "Bestätigt", "Geleistet"], nie: [2, 3] },
+  tausch: { titel: "Schichttausch", stufen: ["Zugesagt", "Im Plan", "Bestätigt", "Geleistet"], nie: [2, 3], warum: "„Bestätigt“ und „Geleistet“ fehlen hier: die App hält beim Tausch nicht fest, ob beide den neuen Plan gesehen haben und ob die getauschte Schicht gearbeitet wurde." },
   fahrt: { titel: "Fahrgemeinschaft", stufen: ["Berechnet", "Vorschlag", "Bestätigt", "Gefahren"], nie: [] },
-  ln: { titel: "Leistungsnachweis", stufen: ["Eingegangen", "Zugeordnet", "Freigegeben", "Abgedeckt"], nie: [3] },
-  tank: { titel: "Tankbeleg", stufen: ["Beleg da", "Freigegeben", "Gesendet", "Abgeglichen"], nie: [3] },
+  ln: { titel: "Leistungsnachweis", stufen: ["Eingegangen", "Zugeordnet", "Freigegeben", "Abgedeckt"], nie: [3], warum: "„Abgedeckt“ fehlt hier: auf dem Nachweis ist nicht gespeichert, welche einzelnen Schichten er abdeckt." },
+  tank: { titel: "Tankbeleg", stufen: ["Beleg da", "Freigegeben", "Gesendet", "Abgeglichen"], nie: [3], warum: "„Abgeglichen“ fehlt hier: Lexoffice meldet der App nicht zurück, ob der Beleg dort verbucht ist." },
 });
 /** Le métier d'un bâtiment, et qui peut lire sa source (les mêmes profils que les écrans existants). */
 export const FACH_JE_PROFIL = Object.freeze({

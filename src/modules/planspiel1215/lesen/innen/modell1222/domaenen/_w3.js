@@ -130,7 +130,7 @@ const fristIso = (o) => (o.frist ? o.frist.split(".").reverse().join("-") : "999
 /** Un objet bloqué est arrêté devant la porte de la pièce suivante, avec la raison ; dans la dernière pièce, devant la sortie. */
 function mitTuer(o, stufen, ausgang) {
   if (o.zustand !== "blockiert") return { ...o, tuer: null };
-  const n = stufen[stufen.findIndex((s) => s.id === o.stufe) + 1] || null;
+  const n = stufen.slice(stufen.findIndex((s) => s.id === o.stufe) + 1).find((s) => !s.neben) || null;   // `neben` : une pièce à côté du chemin
   return { ...o, tuer: { nach: n ? n.id : null, name: n ? `Tür zu ${n.raum.name}` : `Ausgang zu ${ausgang.name}`, grund: o.grund } };
 }
 

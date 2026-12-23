@@ -20,7 +20,7 @@ export const teil = {
     if (woche) { const m = new Map(); for (const e of W.weekEinsaetze(woche)) { const k = `${e.block}-${e.tag}`; if (!m.has(k)) m.set(k, []); m.get(k).push(e) }
       const plus = (n) => new Date(Date.parse(K.montag + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10)
       schichten = [...m.values()].map((l) => { const e = l[0], tag = plus(e.tag); let ende; try { ende = ZT.berlinMinuten(e.bis > e.von ? tag : plus(e.tag + 1), e.bis) } catch { ende = null } return { b: e.block, d: e.tag, tag, uhrzeit: e.von && e.bis ? `${e.von}–${e.bis}` : null, ende, jetzt: K.jetzt / 60000, montag: K.montag, wtag: e.weekTag, leute: l } }) }
-    const VL = K.werte.get('VERLAUF'), erst = VL && new Map(); if (VL) for (const e of VL.ereignisse) if (e.objekt && !erst.has(e.objekt)) erst.set(e.objekt, e.t)
+    const VL = K.werte.get('VERLAUF'), erst = VL && new Map(); if (VL) for (const e of VL.ereignisse) for (const o of e.objekte || [e.objekt]) if (o && !erst.has(o)) erst.set(o, e.t)
     const frueh = (l) => l.filter(Boolean).sort()[0] || null
     const medTyp = new Set(L((r.verwaltung && r.verwaltung.wert || {}).dokumentTypen).filter((t) => serverTyp(t) || t.medizinisch === true).map((t) => t.id))
     return { FAKTDATEN: { stand: K.jetzt, ...datenAus({

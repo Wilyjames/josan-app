@@ -60,7 +60,8 @@ export function projektVorlageAusProbe(p) {
   if (!tage || !personen) return false;
   let bis = "";
   if (von) { const b = new Date(`${von}T00:00:00Z`); b.setUTCDate(b.getUTCDate() + tage - 1); bis = iso(b); }
-  return setzen(PROJEKT_KEY, { von, bis, personen, tage, stundenJeTag: Number(p.stundenJeTag) || 0, schichten: personen * tage, funktion: "" });
+  return setzen(PROJEKT_KEY, { von, bis, personen, tage, stundenJeTag: Number(p.stundenJeTag) || 0, schichten: personen * tage, funktion: "",
+    ...(p.titel ? { titel: String(p.titel).slice(0, 60) } : {}), ...(p.bedarf ? { bedarf: String(p.bedarf).slice(0, 300) } : {}) });   // L6 (planspiel:fassung_projekt_1223) : le lieu et l'équipe dits par « Was wäre wenn? » ; sans eux, la Vorlage d'hier
 }
 /** Lue une fois, à l'ouverture de Projekte ; AUS ou illisible : null. */
 export function projektVorlageNehmen() {
@@ -68,7 +69,8 @@ export function projektVorlageNehmen() {
   const v = nehmen(PROJEKT_KEY);
   if (!v || typeof v !== "object") return null;
   return { von: ISO.test(v.von) ? v.von : "", bis: ISO.test(v.bis) ? v.bis : "", personen: Number(v.personen) || 0, tage: Number(v.tage) || 0,
-    stundenJeTag: Number(v.stundenJeTag) || 0, schichten: Number(v.schichten) || 0, funktion: typeof v.funktion === "string" ? v.funktion.slice(0, 40) : "" };
+    stundenJeTag: Number(v.stundenJeTag) || 0, schichten: Number(v.schichten) || 0, funktion: typeof v.funktion === "string" ? v.funktion.slice(0, 40) : "",
+    ...(typeof v.titel === "string" && v.titel ? { titel: v.titel.slice(0, 60) } : {}), ...(typeof v.bedarf === "string" && v.bedarf ? { bedarf: v.bedarf.slice(0, 300) } : {}) };
 }
 
 /** ② : l'onglet « Vertretung » du Netz, ouvert une fois. */

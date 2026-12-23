@@ -25,7 +25,7 @@ export const zusatzLaden = (K) => K.einmal('appZusatz', async () => {
   return weg.flat()
 })
 export const teil = {
-  name: 'appstand', braucht: [], liefert: ['AS', 'APPSTAND'],
+  name: 'appstand', behaelt: ['APPSTAND'], braucht: [], liefert: ['AS', 'APPSTAND'],
   tabellen: ['plan_wochen', 'plan_bloecke', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'tagesbericht_zuordnungen', 'tagesbericht_absagen', 'tagesbericht_funktionen',
     ...['plan:*', 'app:stammdaten', 'state:verf', 'state:antraege', 'state:qualis', 'state:conf', 'state:conf2', 'state:wa', ...Object.keys(ZUSATZ)].map((k) => 'app_state#' + k)],
   spur: (K) => K.torSpur,   // qui lit AS lit peut-être aussi la porte de confirmation, posée ici : une réponse de plus le concerne

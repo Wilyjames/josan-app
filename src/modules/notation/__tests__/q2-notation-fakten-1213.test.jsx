@@ -50,7 +50,7 @@ describe("① le calcul : seulement des faits enregistrés", () => {
   it("Tankbeleg manquant depuis ≥ 7 jours (règle du module, clé = l'Anfrage), Nachweis échu non renouvelé — rien d'autre", () => {
     const l = f();
     expect(l.map((x) => x.key).sort()).toEqual(["dokument_verspaetung|d1", "tankbeleg_fehlt|a7"]);
-    expect(l.find((x) => x.quelle === "dokument_verspaetung")).toMatchObject({ mitarbeiterId: "m1", delta: -2, notiz: "Staplerschein abgelaufen, nicht erneuert", seit: "2026-11-30" });
+    expect(l.find((x) => x.quelle === "dokument_verspaetung")).toMatchObject({ mitarbeiterId: "m1", delta: -2, notiz: "Staplerschein abgelaufen, nicht erneuert — Punktabzug nach dem Bewertungsschema, kein Sperrgrund im Plan", seit: "2026-11-30" });
     expect(l.find((x) => x.quelle === "tankbeleg_fehlt")).toMatchObject({ mitarbeiterId: "m3", delta: -2, refTabelle: "fuelreq", refId: "a7", notiz: "Tankbeleg fehlt seit 11 Tagen", seit: "2026-12-09" });
     expect(JSON.stringify(l)).not.toMatch(/G25|€|80,00/);
   });
@@ -66,7 +66,7 @@ describe("② la porte : proposer n'est pas poser", () => {
   beforeEach(() => { setDemo(false); for (const k of Object.keys(MEM)) delete MEM[k]; setVerlaufAkteur({ name: "Bank", rolle: "einsatzleiter", drole: "einsatzleiter" }); });
   afterEach(() => setVerlaufAkteur(null));
   it("une proposition « vorgeschlagen », aucun point ; une seule par fait ; la décision pose le point de SA source", async () => {
-    const a = { mitarbeiterId: "m1", quelle: "dokument_verspaetung", refTabelle: "ma_dokumente", refId: "d1", notiz: "Staplerschein abgelaufen, nicht erneuert", seit: "2026-11-30" };
+    const a = { mitarbeiterId: "m1", quelle: "dokument_verspaetung", refTabelle: "ma_dokumente", refId: "d1", notiz: "Staplerschein abgelaufen, nicht erneuert — Punktabzug nach dem Bewertungsschema, kein Sperrgrund im Plan", seit: "2026-11-30" };
     const v = await notationRepository.faktVorschlagen(a);
     expect(v).toMatchObject({ status: "vorgeschlagen", quelle: "dokument_verspaetung", delta: -2, refId: "d1" });
     expect((await notationRepository.faktVorschlagen(a)).id).toBe(v.id);
@@ -108,7 +108,7 @@ describe("③ l'écran Notation", async () => {
     expect(an.replace(block, "")).toBe(gestern);
     expect(block).toContain("Aus erfassten Fakten");
     expect(block).toContain("Person A (erfunden)");
-    expect(block).toContain("Staplerschein abgelaufen, nicht erneuert");
+    expect(block).toContain("Staplerschein abgelaufen, nicht erneuert — Punktabzug nach dem Bewertungsschema, kein Sperrgrund im Plan");
     expect(block).toContain("Vorschlagen");
     expect(block).toContain("wird pro Person nicht erfasst");
     expect(block).not.toMatch(/G25|€|<select|type="date"/);

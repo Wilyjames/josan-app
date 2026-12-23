@@ -10,7 +10,7 @@
 //  jeton « pt_… », de « starten:… » ou de « :S31 » est retirée avant l'affichage (ohneTechnik).
 //  Aucune horloge : `heute` (jour de Berlin) est donné par l'appelant.
 // ============================================================
-import { berlinTag } from "../../lib/dates.js";
+import { berlinTag, anzeigeTag } from "../../lib/dates.js";
 import { vorschlagText } from "./netzVorschlaege.js"; import { wahrerSatz } from "../../lib/kohaerenz1216.js";   // C22 : FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) dit ici, à la source, la phrase sur la Unterschrift (NetzCockpit.jsx reste à l'octet)
 import { hfTexteAn } from "../../lib/hotfixTexte1214.js"; import { chiffresReglerAn, wartenEinspruch } from "../../lib/hotfixChiffresRegler1215.js";   // hotfix 14.12 ; REPRISE 15.12 hotfix:chiffres_regler_1215 (AUS : rien)
 
@@ -246,7 +246,7 @@ export function problemKarten({ laufend = [], leitung = null, modelle = [], heut
           satz: `${gross(name)}: „${ohneTechnik(z.titel)}“ wartet auf die Weitergabe.`, knopf: `An ${an} weitergeben` });
       } else if (z.stand === "offen" && z.aufgabe && /^\d{4}-\d{2}-\d{2}$/.test(txt(z.aufgabe.deadline)) && heute && txt(z.aufgabe.deadline) < heute) {
         raus.push({ key: `u:${kette.id}#${z.nr}`, art: "details", ic: "⏰", ketteId: kette.id,
-          satz: `${gross(name)}: „${ohneTechnik(z.titel)}“ ist überfällig (seit ${tagKurz(z.aufgabe.deadline)}).`, knopf: "Details ansehen" });
+          satz: `${gross(name)}: „${ohneTechnik(z.titel)}“ ist überfällig (seit ${anzeigeTag(txt(z.aufgabe.deadline).slice(0, 10))}).`, knopf: "Details ansehen" });
       }
     }
   }

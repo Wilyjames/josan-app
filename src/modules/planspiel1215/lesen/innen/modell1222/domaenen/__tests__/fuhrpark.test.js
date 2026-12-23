@@ -25,11 +25,11 @@ describe("Fuhrpark — l'état réel de chaque véhicule", () => {
     expect(lage).toEqual({ 1: ["vergeben", "ok"], 2: ["frei", "ok"], 3: ["werkstatt", "blockiert"], 4: ["pruefen", "blockiert"], 5: ["pruefen", "offen"], 6: ["stillgelegt", "ohne"] });
     const n = (id) => finde(r, `fahrzeug:${id}`).gesten.map((x) => x.name);
     expect(n(1)).toEqual(["Zeitraum mit Fahrer planen", "Fahrer vom Fahrzeug nehmen"]);
-    expect(n(2)).toEqual(["Fahrer zuordnen", "Zeitraum mit Fahrer planen"]);
-    expect(n(3)).toEqual(["Fahrzeug und Status ändern", "Fahrer vom Fahrzeug nehmen"]);
-    expect(n(4)).toEqual(["Neues TÜV-Datum eintragen"]);
+    expect(n(2)).toEqual(["Fahrer zuordnen", "Zeitraum mit Fahrer planen", "Versicherung eintragen"]);   // aucune police écrite : le geste qui la complète
+    expect(n(3)).toEqual(["Fahrzeug und Status ändern", "Fahrer vom Fahrzeug nehmen", "Versicherung eintragen"]);
+    expect(n(4)).toEqual(["Neues TÜV-Datum eintragen", "Versicherung eintragen"]);
     expect(n(6)).toEqual(["Fahrzeug und Status ändern"]);
-    expect(JSON.stringify(r)).not.toMatch(/GEHEIM|987/);
+    expect(JSON.stringify(r)).not.toMatch(/GEHEIM/); expect(JSON.stringify(r).match(/987/g)).toHaveLength(1);   // le Beitrag de la police, dit avec l'écran Versicherung ; jamais les kfzKosten
   });
   it("la semaine du véhicule ; les heures : seulement ce qui reste à faire", () => {
     const r = m();
@@ -87,5 +87,44 @@ describe("Fuhrpark — l'état réel de chaque véhicule", () => {
     expect(JSON.stringify(m({}, {}, { profil: null }))).not.toMatch(/Anna M|Bert B/);
     const ich = m({}, {}, { profil: "mitarbeiter", selbst: "m1" });
     expect(ich.objekte.map((o) => o.id)).toEqual(["fahrzeug:1", "bestand:fahrzeug", "bestand:kfzkosten"]); expect(ich.objekte[0].gesten).toEqual([]);
+  });
+  it("la remise signée et la police sont sur la carte ; un champ vide se nomme", () => {
+    const p = { id: "p1", art: "uebernahme", fahrzeugId: "1", maId: "m1", ts: "2026-11-01T08:00:00Z", km: 84200, tank: "3/4", maengel: "Delle an der Tür, Tel. 0151 2345678.", formular: { schluesselAnzahl: 2, zustand: { karosserie: "mangel", reifen: "ok", scheiben: "nicht_geprueft" } } };
+    const v = { id: "v", fahrzeugId: "1", von: "2026-01-01", bis: "2027-06-30", versicherungsnummer: "PROBE-7", beitrag: 480, status: "aktiv" };
+    const b = (x, o) => Object.fromEntries(finde(m(x, {}, o), "fahrzeug:1").bedingungen.map((y) => [y.id, y.name]));
+    expect(b({ protokolle: [p], versicherungen: [v] })).toMatchObject({
+      km: "84.200 km bei der Übergabe am 01.11.2026, Tank 3/4", maengel: "Mangel notiert am 01.11.2026: Delle an der Tür, Tel. (Kontakt ausgelassen)",
+      schluessel: "Übergeben mit 2 Schlüsseln, Zustand Mangel bei Karosserie, nicht geprüft: Scheiben", police: "Versichert bis 30.06.2027, Vertrag PROBE-7", beitrag: expect.stringMatching(/480,00/) });
+    expect(b({ protokolle: [{ ...p, km: null, maengel: null, formular: null, tank: null }], versicherungen: [{ ...v, versicherungsnummer: "", beitrag: 0 }] })).toMatchObject({
+      km: "Km-Stand bei der Übergabe am 01.11.2026 nicht eingetragen", maengel: "Bei der Übergabe am 01.11.2026 kein Mangel notiert", schluessel: "Übergeben (Zahl der Schlüssel nicht eingetragen), Zustand nicht eingetragen",
+      police: "Versichert bis 30.06.2027, Vertragsnummer nicht eingetragen", beitrag: "Beitrag der Versicherung nicht eingetragen" });
+    expect(b({ protokolle: [{ ...p, km: 0 }] }).km).toMatch(/^0 km/);   // un vrai 0 écrit reste 0
+  });
+  it("sans l'écran Versicherung : ni contrat ni Beitrag, et la carte le dit", () => {
+    const r = m({ versicherungen: [{ id: "v", fahrzeugId: "1", bis: "2027-06-30", versicherungsnummer: "GEHEIM", beitrag: 987 }] }, {}, { rechte: ["fzliste"] });
+    expect(JSON.stringify(r)).not.toMatch(/GEHEIM|987/); expect(finde(r, "fahrzeug:1").bedingungen.find((x) => x.id === "police").name).toMatch(/nicht freigegeben/);
+  });
+  describe("les écrans que la carte taisait (C2-ANSCHLUSS-MITTEL)", () => {
+    const ALLE = { rechte: [...O.rechte, "fzadac", "fzkosten", "fzpostfach", "fzfahrten"] }, text = (r, id = "1") => finde(r, `fahrzeug:${id}`).bedingungen.map((x) => x.name);
+    const fahrten = { tank: true, wagen: [{ id: "1", fahrten: [{ tag: "2026-11-30", wer: "Anna Muster", ort: "Feld A", km: 10, tank: true }, { tag: "2026-12-20", wer: "Anna Muster", ort: "Feld B", km: 1210.5, tank: true }, { tag: "2026-12-23", wer: "Anna Muster", ort: "Feld C", km: null, tank: false }] }] };
+    const X = { fahrzeuge: [f("1", { mitarbeiterId: "m1", adac: true, adacBis: "2026-12-31", adacNummer: "GEHEIM" }), f("2")], kfzKosten: [{ fahrzeugId: "1", art: "reparatur", betrag: 200, datum: "2026-12-01", bezeichnung: "GEHEIM" }, { fahrzeugId: "1", art: "kfz_steuer", betrag: 100.5, datum: "2026-02-01" }, { fahrzeugId: "1", art: "leasing", betrag: 987, datum: "2025-02-01" }],
+      ereignisse: [{ id: "e1", fahrzeugId: "1", typ: "unfall", datum: "2026-10-03", beschreibung: "GEHEIM" }, { id: "e2", fahrzeugId: "1", typ: "bussgeld", datum: "2026-11-03", beschreibung: "GEHEIM" }], dokumente: [{ id: "d1", fahrzeugId: "1", art: "tuev", titel: "GEHEIM", ts: "2026-08-01T08:00:00Z" }] };
+    it("trajets, ADAC, coûts, événements, papiers : nombre, jour, personne", () => {
+      const r = m(X, { fahrten }, ALLE), t = text(r);
+      expect(t).toEqual(expect.arrayContaining(["2 Fahrten im Dezember 2026, 1.210,5 km bei 1 davon", "Letzte Fahrt: 20.12.2026, Anna Muster nach Feld B", "Nächste Fahrt: 23.12.2026, Anna Muster nach Feld C", "ADAC-Schutz bis 31.12.2026", "1 Ereignis, zuletzt Unfall am 03.10.2026", "1 Dokument im Fahrzeugpostfach, zuletzt TÜV-Bericht am 01.08.2026"]));
+      expect(t.find((x) => x.startsWith("Kosten 2026"))).toMatch(/^Kosten 2026: 300,50\s€ in 2 Einträgen, zuletzt Reparatur am 01\.12\.2026$/);
+      expect(JSON.stringify(finde(r, "fahrzeug:1").bedingungen)).not.toMatch(/GEHEIM|Bußgeld/);
+    });
+    it("un écran tout vide : une carte dit quoi saisir, où, et ce que cela change ; jamais sans le droit ni sans lecture", () => {
+      const o = finde(m({ kfzKosten: [], dokumente: [] }, {}, ALLE), "erfassen:akte"); expect(o.name).toBe("Noch leer: ADAC-Schutz, Kfz-Kosten, Dokumente, Ereignisse"); expect(o.zustand).toBe("ohne");
+      expect(o.gesten.map((x) => x.name)).toEqual(["ADAC-Schutz eintragen", "Kfz-Kosten eintragen", "Dokument zum Fahrzeug hochladen", "Ereignis eintragen"]);
+      expect(finde(m(X, {}, ALLE), "erfassen:akte")).toBeUndefined(); expect(finde(m({ dokumente: undefined }, {}, ALLE), "erfassen:akte").name).toBe("Noch leer: ADAC-Schutz, Ereignisse"); expect(finde(m({ kfzKosten: [], dokumente: [] }), "erfassen:akte").name).toBe("Noch leer: Ereignisse");
+    });
+    it("rien d'écrit, pas lu et pas le droit ne se confondent pas", () => {
+      expect(text(m(X, { fahrten }, ALLE), "2")).toEqual(expect.arrayContaining(["Im Dezember 2026 keine Fahrt eingetragen", "Noch nicht eingetragen: ADAC-Schutz, Kosten 2026, Ereignisse, Dokumente im Fahrzeugpostfach"]));
+      expect(text(m({ ...X, dokumente: undefined }, {}, ALLE), "2")).toEqual(expect.arrayContaining(["Fahrten nicht gelesen", "Nicht gelesen: Dokumente im Fahrzeugpostfach"]));
+      expect(text(m(X, { fahrten: { ...fahrten, tank: false } }, ALLE))).toContain("2 Fahrten im Dezember 2026, Kilometer nicht gelesen");
+      const zu = text(m(X, { fahrten: { zu: true } })); expect(zu).toEqual(expect.arrayContaining(["Fahrten: für dein Profil nicht freigegeben", "ADAC-Schutz, Kosten 2026, Dokumente im Fahrzeugpostfach: für dein Profil nicht freigegeben"])); expect(zu.join()).not.toMatch(/300,50|ADAC-Schutz bis/);
+    });
   });
 });

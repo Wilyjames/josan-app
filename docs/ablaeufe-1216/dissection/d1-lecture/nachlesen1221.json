@@ -485,6 +485,36 @@
      "Neuf, lu en entier le 23.12 : les phrases de la Kette et ses boutons « Öffnen » / « Wochenplan öffnen » : ils changent de page (onGehZu), aucune écriture."
     ]
    ]
+  },
+  "src/modules/einsatzsteuerung/planWirkung/PlanWirkungStill.jsx": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Neuf, lu en entier le 23.12 : la Wirkung sans effet en une ligne ; « Rückgängig » passe par planWirkung.js, comme le grand bandeau."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planWirkung/ohneFolgen.js": {
+   "lignes": 6,
+   "tranches": [
+    [
+     1,
+     6,
+     "Neuf, lu en entier le 23.12 : rien ne bouge et tout est lu ? ; pur."
+    ]
+   ]
+  },
+  "src/modules/maHeute/ohneAbwesenheit.js": {
+   "lignes": 4,
+   "tranches": [
+    [
+     1,
+     4,
+     "Neuf, lu en entier le 23.12 : retire de la liste les jours où la personne est absente ; pur."
+    ]
+   ]
   }
  },
  "manques": [],

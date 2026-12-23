@@ -36,7 +36,7 @@ export const ketteSchritt = {
     return w.schritt === PLAN && (!f || typeof f.updateWeek !== "function") ? { schirm: "Der Wochenplan ist hier nicht geladen." } : "";
   },
   // un pas « zugewiesen » donne une TÂCHE au profil ; il ne fait pas la chose elle-même
-  satz: (w, l, p) => (!l || !l.titel ? "Ein Schritt der Kette wird gemacht." : l.profil && l.stand !== "fehlgeschlagen" ? `Kette « ${l.name} »${l.ort ? `, ${l.ort}` : ""}: ${p.profilName(l.profil)} bekommt die Aufgabe « ${l.titel} ».` : `Kette « ${l.name} »${l.ort ? `, ${l.ort}` : ""}: der Schritt « ${l.titel} » wird ${l.stand === "fehlgeschlagen" ? "noch einmal versucht" : "jetzt gemacht"}.`),
+  satz: (w, l, p) => (!l || !l.titel ? "Ein Schritt der Kette wird gemacht." : l.profil && l.stand !== "fehlgeschlagen" ? `Kette „${l.name}“${l.ort ? `, ${l.ort}` : ""}: ${p.profilName(l.profil)} bekommt die Aufgabe „${l.titel}“.` : `Kette „${l.name}“${l.ort ? `, ${l.ort}` : ""}: der Schritt „${l.titel}“ wird ${l.stand === "fehlgeschlagen" ? "noch einmal versucht" : "jetzt gemacht"}.`),
   betroffen: (w, l, p) => [l && l.person, l && l.profil && p.profilName(l.profil)],
   zurueck: (w, l) => (l && l.rueck ? { moeglich: true, satz: l.rueck } : { moeglich: false, satz: "Nicht rückgängig: was verschickt ist, bleibt verschickt." }),
   async tun(w, l, p) {
@@ -68,7 +68,7 @@ export const ketteAbbrechen = {
     return k ? { name: m.ketteName(k), ort: txt((k.kontext || {}).baustelle), zu: k.abgebrochen ? "ja" : "", geht: m.abbrechbar(k) ? "ja" : "", fertig: k.schritte.filter((s) => s.stand === "erledigt").length, recht: m.steuern(p.wer().drole) ? "ja" : "" } : { name: "" };
   },
   pruefen: (w, l) => (!l.name ? "Diese Kette gibt es nicht mehr." : l.zu ? "Diese Kette ist schon abgebrochen." : !l.recht ? { ohneRecht: "Dein Profil darf diese Kette nicht abbrechen." } : !l.geht ? "Abbrechen geht erst, wenn die Kette begonnen hat, und nicht mehr, wenn sie fertig ist." : ""),
-  satz: (w, l) => `Die Kette « ${(l && l.name) || "ohne Namen"} »${l && l.ort ? `, ${l.ort},` : ""} wird abgebrochen. ${l && l.fertig ? "Was schon gemacht ist, bleibt." : "Es passiert nichts weiter."}`,
+  satz: (w, l) => `Die Kette „${(l && l.name) || "ohne Namen"}“${l && l.ort ? `, ${l.ort},` : ""} wird abgebrochen. ${l && l.fertig ? "Was schon gemacht ist, bleibt." : "Es passiert nichts weiter."}`,
   betroffen: () => [],
   zurueck: { moeglich: false, satz: "Nicht rückgängig: eine abgebrochene Kette läuft nicht weiter." },
   async tun(w, l, p) { const wer = p.wer(); sicher(await (await p.ketten()).repo.abbrechen({ ketteId: w.ketteId, grund: w.grund, von: wer.name, drole: wer.drole })); return {}; },

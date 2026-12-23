@@ -62,13 +62,13 @@ describe("① Nachweise gegen den künftigen Plan (règle paramétrée : dokumen
     const b = nachweisBefund({ ...daten, art: "dokumente", maDokumente: doks.filter((d) => d.id !== "d6") });
     expect(b.zeilen).toHaveLength(1);
     expect(b.zeilen[0]).toMatchObject({ wer: "Anna Beispiel", was: "Typ t-schein", ton: "rot", klein: "2 Schichten" });
-    expect(b.zeilen[0].grund).toBe("läuft ab am 20.12. — Schicht Di 22.12.");
+    expect(b.zeilen[0].grund).toBe("läuft ab am 20.12.2026 — Schicht Di 22.12.");
     expect(b.zahlen[0].n).toBe(2);
     expect(JSON.stringify(b)).not.toMatch(/Untersuchung/);
   });
   it("medizinisch : seulement « Vorsorge fällig am … » contre la Schicht — jamais le nom du type", () => {
     const b = nachweisBefund({ ...daten, art: "medizinisch" });
-    expect(b.zeilen[0].grund).toBe("Vorsorge fällig am 18.12. — Schicht Di 22.12.");
+    expect(b.zeilen[0].grund).toBe("Vorsorge fällig am 18.12.2026 — Schicht Di 22.12.");
     expect(b.zeilen[0].was).toBe("Vorsorge");
     expect(JSON.stringify(b)).not.toMatch(/Untersuchung|t-med/);
   });
@@ -93,7 +93,8 @@ describe("② Unterweisungen : validité enregistrée contre la date de la Schic
     const b = unterweisungBefund({ mitarbeiter: [A, B, C], heute: HEUTE,
       schulungen: [{ id: "u1", mitarbeiterId: "m1", thema: "Sicherheitsunterweisung (erfunden)", datum: "2025-12-19", ablaufAm: "2026-12-19" }, { id: "u2", mitarbeiterId: "m2", thema: "Sicherheitsunterweisung (erfunden)", datum: "2026-06-01", ablaufAm: "2027-06-01" }],
       schichten: [s(A, "2026-12-15"), s(A, "2026-12-21"), s(B, "2026-12-16"), s(C, "2026-12-17")] });
-    expect(b.zeilen[0]).toMatchObject({ wer: "Anna Beispiel", ton: "orange", grund: "gilt nur bis 19.12. — Schicht Mo 21.12." });
+    expect(b.zeilen[0]).toMatchObject({ wer: "Anna Beispiel", ton: "orange", grund: "gilt nur bis 19.12.2026 — Schicht Mo 21.12." });
+    expect(b.zeilen[0].warum[0]).toContain("Gesperrt ist die Person dadurch nicht");
     expect(b.zeilen[1]).toMatchObject({ wer: "Clara Probe", ton: "orange" });
     expect(b.zahlen.map((z) => z.n)).toEqual([1, 1, 1]);
     expect(b.sub).toMatch(/nicht gemessen/);

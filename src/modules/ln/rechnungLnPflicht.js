@@ -29,6 +29,10 @@ export function reOhneLnGrund(tag, karte) {
   return tag && tag.ln ? null : "Rechnungsfreigabe erst mit Leistungsnachweis (LN) des Tages.";
 }
 
+/** C2-ROLLEN16 (23.12.2026) — le même motif pour une ligne du LN-Management (`planX` : la case LN du jour ; `dokument` : la
+ *  pièce de la Dokumentenablage, que le serveur juge). L'écran offrait « RE setzen ✓ », disait « RE gesetzt ✓ », et le serveur refusait. */
+export const reOhneLnText = (e, karte) => (e && !e.dokument ? reOhneLnGrund({ ln: e.planX }, karte) : null);
+
 /** M3 AUDIT C7 (08.12.2026) — LE LN NUMÉRIQUE OU BÜRO ACCEPTÉ AU POSTFACH COUVRE SON KASTEN.
  *  R9 ne lisait que state:ln (dépôt de fichier accepté) : un LN de la Dokumentenablage (numérique, Büro, papier
  *  rattaché) accepté au Postfach (`dokumentAblage.akzeptieren`, décision « angenommen ») ne couvrait rien, et la
@@ -66,11 +70,11 @@ export const R9_TEXT = "Keine Rechnung ohne akzeptierten Leistungsnachweis (R9)"
  *  `lnLesen` rend la carte state:ln (injecté : le repository LN, lu à l'appel) ; `dokLesen` (M3 AUDIT C7, facultatif)
  *  la liste des documents (dokumentAblage.liste) — illisible : on juge sur state:ln seul, comme avant.
  *  Interrupteur AUS : ne lit rien. */
-export async function rechnungLnPflichtPruefen(keys, lnLesen, dokLesen = null) {
+export async function rechnungLnPflichtPruefen(keys, lnLesen, dokLesen = null, titel = null) {
   if (!dbPflichtenAn()) return;   // « ein » seulement ; carte illisible = AUS (dbPflichtenAn)
   const ohne = await rechnungLnPflichtOhne(keys, lnLesen, dokLesen);
   if (ohne.length) {
-    throw Object.assign(new Error(`Keine Rechnung ohne akzeptierten Leistungsnachweis (R9) : ${ohne.join(", ")}`),
+    throw Object.assign(new Error(`${R9_TEXT}: ${ohne.map((k) => kastenLesbar(k, titel && titel[(keys || []).indexOf(k)])).join(", ")}`),
       { code: "R9_OHNE_LN", kaesten: ohne });
   }
 }

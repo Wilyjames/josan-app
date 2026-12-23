@@ -7,7 +7,7 @@ import { merkVon } from '../hilfe/innenLauf.js'
 
 const SCHLUESSEL = ['app:stammdaten', 'plan:*', 'state:conf', 'state:conf2', 'state:wa', 'state:fuhrpark', 'state:unterkunft_entscheidung_regeln', 'state:distanzmatrix', 'state:nachtraege', 'state:kundenkataloge', 'state:statistik_entscheidungen', 'state:statistik_wirtschaftregeln', 'state:unterkunft_entscheidungen', 'state:projekte', 'state:fuelreq', 'state:rechnreg', 'state:rechnungzuordnung', 'state:verwaltung', 'state:material', 'state:finanzen', 'state:erloeszuordnung', 'state:statistik', 'state:tankbelegzuordnung', 'state:unterkunft', 'state:unterkunft_zuordnungen', 'state:unterkunft_vertraege', 'state:unterkunft_zahlungen', 'state:ist', 'state:fuelwk', 'state:personalakte']
 export const teil = {
-  name: 'kosten', braucht: [], gern: ['Q'], liefert: ['KOSTENWELT'],   // `quellen` pose la Durchführung et la porte des confirmations (lib/woche.js) : calculés avant lui, les coûts sont faux
+  name: 'kosten', behaelt: true, braucht: [], gern: ['Q'], liefert: ['KOSTENWELT'],   // `quellen` pose la Durchführung et la porte des confirmations (lib/woche.js) : calculés avant lui, les coûts sont faux
   tabellen: [...magasin(SCHLUESSEL), 'app_config', 'mitarbeiter', 'kraftstoff_kv_eintraege', 'fuhrpark_kv_eintraege', 'fahrzeuge', 'planung_kv_eintraege', 'unterkunft_kv_eintraege', 'unterkunft_entscheidungen', 'unterkunft_kandidaten',
     'statistik_kv_eintraege', 'rechnung_kv_eintraege', 'rest_kv_eintraege', 'kraftstoff_wochen', 'ist_zeiten', 'lohnkosten_kv_perioden', 'bestaetigung_kv_eintraege', 'schicht_bestaetigungen', 'plan_wochen', 'schichten', 'schicht_zeilen'],
   // les clés qu'il lit vraiment, relevées sur le monde inventé (gleich.mjs) et dans le code : une autre clé tombée ne le touche pas.
@@ -26,21 +26,31 @@ export const teil = {
     const [regeln, sd, fp, tank, uk, matrix, projekte, wirt] = await Promise.all([oder(() => UR.unterkunftEntscheidungRegelnRepository.lesen()), kv('app:stammdaten', null), kv('state:fuhrpark', {}), kv('state:fuelreq', {}),
       kv(UR.UNTERKUNFT_ENTSCHEIDUNG_KEY, {}), kv(ER.DISTANZ_KEY, {}), kv(PL.PROJEKTE_KEY, []), K.einmal(`wirtschaft:${sicht}`, () => oder(async () => WL.wirtschaftLesen({ heute: K.heute, gleich: (await merkVon(K)).gleich, kosten: sicht })))])
     const S = sd || {}, einst = (fp && fp.einstellungen) || {}, adressen = S.baustellenAdr || {}, eintraege = (matrix && matrix.eintraege) || null
-    const R = regeln ? E.regelMitKraftstoff(regeln, { verbrauchL100: Number(einst.verbrauchAuto) > 0 ? einst.verbrauchAuto : S.verbrauch, preisEurL: S.preis }) : null
+    const satz = await oder(async () => (await import('../../../standardwerte/repository.js')).standardLaden())
+    const gelesen = regeln ? E.regelMitKraftstoff(regeln, { verbrauchL100: Number(einst.verbrauchAuto) > 0 ? einst.verbrauchAuto : S.verbrauch, preisEurL: S.preis }) : null, R = satz ? (await import('../../../standardwerte/katalog.js')).fahrtMitStandard(gelesen, satz) : gelesen
     const anfragen = tank ? FR.leitstandAus(FR.norm(tank)).anfragen : null, entscheidungen = uk ? liste(uk.entscheidungen) : null
     const orte = [...new Set([...Object.keys(adressen), ...liste(projekte).flatMap((p) => liste(p && p.baustellen))].map((x) => String(x).trim()).filter(Boolean))]
     const km = W.kmAusAnfragen(anfragen), tarif = W.tarifAus(R, { toleranzGelesen: !!tank }), vertrag = W.vertraegeAus(projekte, wirt && wirt.bild)
-    const messen = (von, ort) => { for (const nach of [BA.baustellenAdresse(adressen, ort), ort]) { const d = nach ? ES.planungsDistanz(eintraege, { art: ES.MATRIX_ART.MA_BAU, von, nach }) : null; if (d && d.rankfaehig) return d } return null }
+    // les lieux que l'app a déjà placés sur la carte (geo:, route:) : une route mesurée compte comme la matrice ; une simple estimation n'entre pas dans le calcul
+    const gemessen = kmMatrixVon(S, orte, km, eintraege, W, ES, BA), auf = await oder(async () => { const G = await import('../../../planspiel1215/host/innenWege1223.js'), karte = await G.karteLesen(), ziele = G.zieleAus(((K.Q || {}).leitstand || {}).weeks, adressen, orte); return karte ? G.wegeAufKarte({ personen: S.mitarbeiter, orte: [...ziele.keys()], ziele, karte }) : null })
+    const da = new Set([...km, ...gemessen].map(([p, b]) => JSON.stringify([p, b.toLowerCase()]))), kmMatrix = [...gemessen, ...liste(auf).filter((x) => x.art === 'karte' && !da.has(JSON.stringify([x.id, x.ort.toLowerCase()]))).map((x) => [x.id, x.ort, x.km])]
     // aucune semaine rendue : la lecture de l'index dit si elle est tombée (elle lève) ou s'il n'y a encore rien
     const ohnePlan = !!(wirt && wirt.bild && wirt.bild.quellen && wirt.bild.quellen.Wochenplan === false)
     const plan = ohnePlan && await oder(async () => { const P = await import('../../../../data/repositories/planung.js'), tags = await P.planungRepository.listWeeks(); return tags == null && !P.kvPanneFuer('plan:index') ? 'leer' : null }) || ''
     const welt = {
-      sicht: true, kmLuecken: W.kmLuecken({ gelesen: tank && sd && matrix, personen: S.mitarbeiter, orte: [...new Set([...orte, ...liste(S.baustellen).map((b) => String((b && typeof b === 'object' ? b.name || b.id : b) || '').trim()).filter(Boolean)])], adresse: (o) => BA.baustellenAdresse(adressen, o) }), km, kmMatrix: eintraege ? W.kmAusMatrix({ personen: S.mitarbeiter, orte, km, messen }) : [], tarif, vertrag, huellen: W.huellenAus(vertrag),
+      sicht: true, kmLuecken: W.kmLuecken({ gelesen: tank && sd && matrix, personen: S.mitarbeiter, orte: [...new Set([...orte, ...liste(S.baustellen).map((b) => String((b && typeof b === 'object' ? b.name || b.id : b) || '').trim()).filter(Boolean)])], adresse: (o) => BA.baustellenAdresse(adressen, o) }), km, kmMatrix, tarif, vertrag, huellen: W.huellenAus(vertrag),
       nacht: entscheidungen ? orte.map((ort) => { const u = UE.bekannteUnterkuenfte({ entscheidungen, baustelle: ort, baustellenAdr: adressen }).find((x) => x.preisProNacht != null); return u ? [ort, u.preisProNacht, UE.NAEHE_TEXT[u.naehe] || '', u.preisVom || null] : null }).filter(Boolean) : [],
       vergleich: { fahrt: W.vergleichFahrt(anfragen, { genehmigt: KL.istGenehmigt, ortVon: TG.tankBaustelle }), nacht: W.vergleichNacht(entscheidungen) },
-      fehlt: [...[[tank, 'Tankanfragen'], [sd, 'Stammdaten'], [fp, 'Fuhrpark'], [matrix, 'Gemessene Strecken'], [uk, 'Entscheidungen zur Unterkunft'], [projekte, 'Projekte'], [wirt, 'Kosten der Projekte']].filter(([x]) => x == null).map(([, w]) => `${w}: nicht gelesen`), ...W.wirtschaftFehlt(wirt && wirt.bild, { sicht, plan }), ...tarif.fehlt],
+      fehlt: [...[[tank, 'Tankanfragen'], [sd, 'Stammdaten'], [fp, 'Fuhrpark'], [matrix, 'Gemessene Strecken'], [auf, 'Entfernungen aus der Karte'], [uk, 'Entscheidungen zur Unterkunft'], [projekte, 'Projekte'], [wirt, 'Kosten der Projekte']].filter(([x]) => x == null).map(([, w]) => `${w}: nicht gelesen`), ...W.wirtschaftFehlt(wirt && wirt.bild, { sicht, plan }), ...tarif.fehlt],
     }
-    return { KOSTENWELT: sicht ? welt : W.ohneBetraege(welt) }
+    // C2-EINSTELLEN W8 : prix standard d'une nuit et d'un véhicule, à part (jamais mêlés à `nacht`, les prix payés) ; clé éteinte : rien de plus
+    return { KOSTENWELT: !sicht ? W.ohneBetraege(welt) : satz ? { ...welt, standard: { nacht: satz.nacht.wert, fahrzeug: satz.fahrzeug.wert } } : welt }
   },
 }
 const liste = (x) => (Array.isArray(x) ? x : [])
+/** La matrice du Wochenplan, là où aucune Tankanfrage n'existe. */
+function kmMatrixVon(S, orte, km, eintraege, W, ES, BA) {
+  if (!eintraege) return []
+  const adressen = S.baustellenAdr || {}, messen = (von, ort) => { for (const nach of [BA.baustellenAdresse(adressen, ort), ort]) { const d = nach ? ES.planungsDistanz(eintraege, { art: ES.MATRIX_ART.MA_BAU, von, nach }) : null; if (d && d.rankfaehig) return d } return null }
+  return W.kmAusMatrix({ personen: S.mitarbeiter, orte, km, messen })
+}

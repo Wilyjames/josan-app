@@ -1,0 +1,12 @@
+/* Geschichte, Zwilling und Versuch unter jeder Karte (faden.js): drei ruhige Zeilen, keine Kästen */
+.fad{display:grid;margin:var(--a3) -8px 0;border-top:1px solid var(--haar)}
+.fad>button,.fad>p{display:flex;align-items:center;justify-content:space-between;gap:var(--a3);width:100%;min-height:44px;margin:0;padding:7px 8px;border:0;border-radius:var(--r2);background:none;color:var(--txt);text-align:left}
+.fad>button{cursor:pointer}.fad>button:hover{background:#ffffff0b}.fad>button:focus-visible{outline:2px solid var(--mode)}
+.fad>p{display:block}.fad span{min-width:0}.fad small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}
+.fad b{display:block;font-size:14px;line-height:20px;font-weight:500;overflow-wrap:anywhere}.fad i{display:block;font-style:normal;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}
+.fad .ico{flex:none;width:16px;height:16px;color:var(--txt2)}
+#fenster .fadz{width:100%;text-align:left}#fenster .fadz .pkt{color:var(--t);background:var(--t)}
+
+.fadl{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:0 12px;width:calc(100% + 16px);min-height:44px;margin:0 -8px;padding:6px 8px;border:0;border-radius:var(--r2);background:none;color:var(--txt);text-align:left;cursor:pointer}
+.fadl:hover{background:#ffffff0b}.fadl:focus-visible{outline:2px solid var(--mode)}.fadl .pkt{width:8px;height:8px;border-radius:50%;background:var(--t);box-shadow:none}
+.fadl b{display:block;font-size:14px;line-height:20px;font-weight:500}.fadl small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}.fadl .fadr{max-width:132px;text-align:right;overflow-wrap:anywhere}

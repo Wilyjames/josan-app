@@ -2,9 +2,11 @@
 // Placement : avant l'Einsatz (Einweisung, Schulung), puis le chemin d'une Abweichung jusqu'à sa clôture.
 // Sources de l'hôte : abweichungen [{ id, titel, baustelle, status, fehlt[], schwere, erfasstAm, geschlossenAm, alleGemeldet, massnahmen:[{ id, wer, frist, gemeldetAm }] }]
 // (une Abweichung qui vise une personne arrive sans titre) ; einweisungen [{ id, baustelle, datum, von, bis, stunden, leute, status, montag, kasten }] ;
-// schulungen, unfaelle (jour et Baustelle seuls), auditmappen.
+// schulungen, unfaelle (jour et Baustelle seuls), auditmappen, noten (host/innenRueck1223.js#notenAus : note, postes, Stellungnahmen ; jamais le
+// texte d'une réponse ni le motif d'une décision).
 import { txt, liste, isoTag, deDatum, tageBis, tageWort, fristWort, kontext, objekt, bedingung, modellBauen, schichtenVon, stundenSumme, stundenZwischen, ziel } from "./_w3.js";
 import { belegObjekte } from "./_belege.js";
+import { freiText } from "./_hilfeW2.js";
 
 /** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
 export const STUFEN = Object.freeze([
@@ -78,10 +80,11 @@ function schulung(k, s) {
   if (n == null || n > 30) return null;
   const S = schichtenVon(k, s.mitarbeiterId), im = S ? S.filter((x) => x.datum > ab && x.datum >= k.tag) : null, c = im ? im.length : 0;
   return objekt({
-    id: `schulung:${txt(s.id)}`, art: "dokument", name: ["Schulung", wer].filter(Boolean).join(" – "), stufe: "vorher", zustand: n < 0 && c ? "blockiert" : "offen",
+    id: `schulung:${txt(s.id)}`, art: "dokument", name: ["Schulung", wer].filter(Boolean).join(" – "), stufe: "vorher", zustand: "offen",   // 23.12. : une Schulung échue ne ferme aucune Schicht dans l'app ; un rappel
+   
     grund: [n === 0 ? "Läuft heute ab" : n < 0 ? `Abgelaufen, ${fristWort(k.tag, ab)}` : `Läuft ${fristWort(k.tag, ab)} ab`, c > 0 && `${c === 1 ? "1 Schicht" : `${c} Schichten`} betroffen`], verantwortlich: "Verwaltung", frist: ab,
     stunden: c ? stundenSumme(im.map((x) => x.stunden)) : null, links: [txt(s.mitarbeiterId) && `mitarbeiter:${txt(s.mitarbeiterId)}`],
-    bedingungen: [bedingung("gueltig", "Schulung gültig", n >= 0 ? true : "blockiert"), bedingung("woche", "Gültig für alle Schichten der Woche", im ? (c ? "blockiert" : true) : null)],
+    bedingungen: [bedingung("gueltig", "Schulung gültig", n >= 0), bedingung("woche", "Gültig für alle Schichten der Woche", im ? !c : null)],
     fuenf: { geplant: `Wiederholung bis ${deDatum(ab)}`, getan: deDatum(s.datum) ? `Geschult am ${deDatum(s.datum)}` : null, beweise: "Eintrag in den Schulungen", fehlt: "Neue Schulung" },
     gesten: [k.geste("schulung", "Schulung eintragen", "schulungen", { bereich: "verwaltung" })],
   });
@@ -99,9 +102,40 @@ const mappe = (k, m) => objekt({
   gesten: [k.geste("mappe", "Audit-Mappe vorbereiten", "auditmappe", { bereich: "audit_mappe" })],
 });
 
+const punkteWort = (n) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${String(Math.abs(n)).replace(".", ",")} ${Math.abs(n) === 1 ? "Punkt" : "Punkte"}`;
+const STUFE_WORT = Object.freeze({ gut: "gut", mittel: "mittel", schwach: "schwach" }), SCHULD_WORT = Object.freeze({ offen: "Schuldfrage offen", verschuldet: "Verschulden festgestellt", kein_verschulden: "kein Verschulden" });   // notation/logic.js
+/** « Note {n}, Stellungnahme {liegt vor / fehlt} » : une carte par affaire, une par personne notée, une par point proposé et pas encore décidé. */
+function noten(k, N) {
+  const note = new Map(liste(N.personen).map((p) => [txt(p.ma), p])), wer = (ma) => k.wer(ma) || "eine Person", von = (ma) => `mitarbeiter:${txt(ma)}`, sieht = (ma) => txt(ma) && k.sieht(txt(ma));
+  const nz = N.noteZu === true, az = N.antwortZu === true, ZU = "für dein Profil nicht freigegeben";   // le serveur ne les donne pas à cette personne : dit, jamais « noch keine Note » ni « fehlt »
+  const noteWort = (ma) => { const p = note.get(txt(ma)); return p && p.note != null ? `Note ${String(p.note).replace(".", ",")} von 100` : "noch keine Note"; };
+  const faelle = liste(N.faelle).filter((f) => txt(f.id)).map((f) => {
+    const P = liste(f.personen).filter((p) => sieht(p.ma)), zu = f.status === "erledigt", ohne = az ? [] : P.filter((p) => !p.antwort), schuld = P.filter((p) => p.schuld === "offen");
+    return objekt({
+      id: `stellungnahme:${txt(f.id)}`, art: "pruefung", name: ["Stellungnahme", txt(f.baustelle)].filter(Boolean).join(" – "), stufe: zu ? "geschlossen" : ohne.length ? "festgestellt" : "bewertet", zustand: zu ? "ok" : "offen",
+      grund: zu ? "Erledigt" : [az ? `Stellungnahmen: ${ZU}` : ohne.length ? `Es ${ohne.length === 1 ? "fehlt 1 Stellungnahme" : `fehlen ${ohne.length} Stellungnahmen`}` : P.length ? "Alle Stellungnahmen liegen vor" : liste(f.personen).length ? "Die benannten Personen sind für dein Profil nicht sichtbar" : "Keine Person benannt", schuld.length > 0 && "Schuldfrage offen"], verantwortlich: zu ? null : "Einsatzleitung",
+      links: [txt(f.baustelle) && k.bau(f.baustelle), ...P.map((p) => von(p.ma))],
+      bedingungen: [bedingung("betreff", freiText(f.betreff) ? `Worum es geht: ${freiText(f.betreff)}` : "Betreff nicht eingetragen", null), ...P.map((p) => bedingung(`p:${txt(p.ma)}`, `${wer(p.ma)}: ${nz ? "" : `${noteWort(p.ma)}, `}${az ? "" : `Stellungnahme ${p.antwort ? "liegt vor" : "fehlt"}, `}${SCHULD_WORT[p.schuld] || SCHULD_WORT.offen}${nz && az ? `. Note und Stellungnahme: ${ZU}` : nz ? `. Note: ${ZU}` : az ? `. Stellungnahme: ${ZU}` : ""}`, zu || az ? null : p.antwort && p.schuld !== "offen"))],
+      fuenf: { geplant: "Jede benannte Person nimmt Stellung, danach wird entschieden", getan: deDatum(f.am) ? `Angelegt am ${deDatum(f.am)}` : "Angelegt", beweise: az ? `Stellungnahmen: ${ZU}` : P.some((p) => p.antwort) ? "Die eingetragenen Stellungnahmen" : "Noch keine Stellungnahme", ...(zu ? { fehlt: "Nichts" } : {}) },
+      gesten: [k.geste("stellungnahme", zu ? "Fall ansehen" : "Stellungnahme und Schuldfrage bearbeiten", "notation")],
+    });
+  });
+  const personen = [...note.values()].filter((p) => sieht(p.ma)).map((p) => objekt({
+    id: `note:${txt(p.ma)}`, art: "person", name: `Bewertung – ${wer(p.ma)}`, stufe: "geschlossen", zustand: "ohne", grund: `${noteWort(p.ma)}${STUFE_WORT[p.stufe] ? `, ${STUFE_WORT[p.stufe]}` : ""}`, links: [von(p.ma)],
+    bedingungen: liste(p.posten).map((x, i) => bedingung(`posten${i}`, `${punkteWort(x.punkte)}: ${txt(x.wort)}${deDatum(x.am) ? ` am ${deDatum(x.am)}` : ""}`, null)),
+    fuenf: { geplant: "Jede Person beginnt mit 100 Punkten", getan: `${liste(p.posten).length === 1 ? "1 Eintrag" : `${liste(p.posten).length} Einträge`}`, beweise: "Die eingetragenen Punkte", fehlt: "Nichts" }, gesten: [k.geste("note", "Bewertung ansehen", "notation")],
+  }));
+  const offen = liste(N.offen).filter((v) => sieht(v.ma)).map((v) => objekt({
+    id: `notenpunkt:${txt(v.id)}`, art: "pruefung", name: `Vorschlag zur Bewertung – ${wer(v.ma)}`, stufe: "bewertet", zustand: "offen", grund: `${punkteWort(v.punkte)}: ${txt(v.wort)}, noch nicht entschieden`, verantwortlich: "Einsatzleitung", links: [von(v.ma)],
+    bedingungen: [bedingung("entschieden", "Von einem Menschen entschieden", false)], fuenf: { geplant: "Ein Punkt zählt erst nach einer Entscheidung", getan: deDatum(v.am) ? `Vorgeschlagen am ${deDatum(v.am)}` : "Vorgeschlagen", beweise: "Der gemessene Check-in", fehlt: "Die Entscheidung" }, gesten: [k.geste("notenpunkt", "Vorschlag entscheiden", "notation")],
+  }));
+  const verdeckt = nz ? [objekt({ id: "note:zu", art: "pruefung", name: "Bewertung der Personen", stufe: "geschlossen", zustand: "ohne", grund: `Noten und Punkte: ${ZU}`, links: [], bedingungen: [], fuenf: {}, gesten: [] })] : [];
+  return [...offen, ...faelle, ...personen, ...verdeckt];
+}
+
 export function modell(ein = {}) {
   const k = kontext(ein);
-  const N = k.lies("abweichungen"), E = k.lies("einweisungen"), S = k.lies("schulungen"), U = k.lies("unfaelle"), A = k.lies("auditmappen");
+  const N = k.lies("abweichungen"), E = k.lies("einweisungen"), S = k.lies("schulungen"), U = k.lies("unfaelle"), A = k.lies("auditmappen"), N1 = k.lies("noten", "objekt");
   const inWoche = (d) => { const t = isoTag(d); return !!t && !!k.woche && t >= k.woche.von && t <= k.woche.bis; };
   // la dernière Schulung de chaque personne seulement : une ancienne, déjà renouvelée, n'est plus un défaut
   const letzte = new Map();
@@ -110,6 +144,7 @@ export function modell(ein = {}) {
     ...liste(N).filter((n) => txt(n.id)).map((n) => ({ n, o: abweichung(k, n) })).filter(({ n, o }) => o && (o.zustand !== "ok" || inWoche(n.geschlossenAm))).map(({ o }) => o),
     ...liste(E).filter((e) => txt(e.id)).map((e) => einweisung(k, e)), ...[...letzte.values()].map((s) => schulung(k, s)),
     ...liste(U).filter((u) => txt(u.id) && (u.status !== "abgeschlossen" || inWoche(u.datum))).map((u) => unfall(k, u)), ...liste(A).filter((m) => txt(m.id)).map((m) => mappe(k, m)),
+    ...(N1 ? noten(k, N1) : []),
     ...belegObjekte(k, { neu: "festgestellt", pruefung: "wirksamkeit", fertig: "geschlossen" }),
   ].filter(Boolean);
   return modellBauen(k, { frage: "Wird richtig gearbeitet, und ist jede Abweichung behoben?", stufen: STUFEN, leer: "qm", ausgang: AUSGANG, orte: INHALT_ORT, objekte });

@@ -66,6 +66,9 @@ describe("les autres rouges du jour", () => {
     const wer = person("s", ["SI"]); wer.eigenschaften.funktionen.SI = f(MO, "12:00");
     expect(P(heuteRot(welt([D], [wer], { D: [["s", "SI"]] }), opt), "NACHWEIS")[0]).toMatchObject({ rotText: "12:00 Uhr", engagementIds: ["D"], minuten: 450 });
     expect(P(heuteRot(welt([D], [wer], {}), opt), "NACHWEIS")).toEqual([]);
+    // 23.12. (ohne Sperre kein Blockieren) : après l'échéance la porte reste ouverte (`offen`) → pas de rouge
+    const offen = { ...wer, eigenschaften: { ...wer.eigenschaften, funktionen: { SI: { ...wer.eigenschaften.funktionen.SI, offen: [D.segment] } } } };
+    expect(P(heuteRot(welt([D], [offen], { D: [["s", "SI"]] }), opt), "NACHWEIS")).toEqual([]);
     expect(P(heuteRot(welt([N], [wer], { N: [["s", "SI"]] }), opt), "SCHICHT")).toHaveLength(1);   // le titre ne couvre pas toute la Schicht
   });
   it("échéances : aujourd'hui, dépassée ; pas demain ni faite ; l'ordre est celui de l'urgence", () => {

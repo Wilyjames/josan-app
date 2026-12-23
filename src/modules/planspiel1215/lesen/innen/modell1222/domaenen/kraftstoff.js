@@ -4,14 +4,16 @@
 //  demande au dossier clos ; une Anfrage est UN objet, posé au pas où elle se trouve.
 //  SOURCES (`gelesen`) : leitstand = kraftstoffRepository.leitstand() sans la paie (anfragen avec transaktion et beleg, rueckzahlungen,
 //  belegverluste, tankbelegPapierkorb), fahrzeuge, schichten, mitarbeiter, baustellen.
-//  JAMAIS LUS : lohnabzuege, konten, bewegungen, chats, adresses, textes libres (notiz, grund). La retenue sur salaire n'est pas un geste d'ici.
+//  C2-ANSCHLUSS-MITTEL 23.12.2026 : la station, ce qui est écrit sur le Beleg, le détour et sa raison, le passage à la comptabilité (`buchung`,
+//  host/innenModellW2Lesen1222.js) sont dits sur la carte ; un dossier clos des semaines passées les garde dans son groupe.
+//  JAMAIS LUS : lohnabzuege, konten, bewegungen, chats, adresses (celle d'un détour non plus), notes et motif d'un refus. La retenue sur salaire n'est pas un geste d'ici.
 //  LES GESTES suivent l'état, comme LeitstandAnfragen/LeitstandBelege/LeitstandRueckzahlungen ; le Beleg est en retard par la règle
 //  de logic.js#belegFehlt (pas avant le jour de la Schicht, pas pour 0 €, pas après Verlust, fehlendes Geld ou Rückzahlung).
 // ============================================================
 import { doppelBelege, gelesen as lesbar } from "../../../../../kraftstoff/doppelbeleg.js";
 import {
   txt, liste, istObj, tagAus, datumDe, plusTage, tageBis, zahl, zahlDe, mehr, euro, gleich, woche, leser, personen,
-  schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex,
+  schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex, freiText, kmDe,
 } from "./_hilfeW2.js";
 import { mitBestand } from "./_bestandW2.js";
 import { gebaeude, raum } from "./_gebaeudeW2.js";
@@ -76,6 +78,52 @@ function belegAuffaellig(b, { alle, a, schicht, auto, gezahlt, wer }) {
   return out;
 }
 
+/** Au plus tant de dossiers clos nommés un à un dans leur groupe. */
+const FRUEHER_MAX = 80;
+const MOTIV = Object.freeze({ materialabholung: "Materialabholung", werkstatt: "Werkstatt", buero: "Fahrt für das Büro", sonstiges: "Sonstiges" });   // kraftstoff/verbrauchSchaetzung.js#FAHRT_MOTIVE
+/** Le trajet : la raison d'une Sonderfahrt choisie dans la liste, chaque détour avec ses kilomètres. Un Grund écrit à la main reste fermé à tous : la carte dit seulement s'il est inscrit. */
+function fahrtZeilen(a) {
+  const wort = MOTIV[txt(a.motiv)], da = (v) => (txt(v) ? "Grund eingetragen" : "Grund nicht eingetragen");
+  const km = zahl(a.kmEinfach);
+  return [
+    bed("strecke", km > 0 ? `Strecke: ${kmDe(km)} km einfach${a.hinRueck === false ? ", nur eine Richtung" : a.hinRueck === true ? ", hin und zurück" : ""}` : "Strecke nicht eingetragen", null),
+    a.besonderheit && bed("sonderfahrt", `Sonderfahrt, ${wort ? `Grund: ${wort}` : da(a.besonderheitGrund)}`, null),
+    ...liste(a.umwege).filter(istObj).map((u, i) => bed(`umweg${i || ""}`, `${zahl(u.km) == null ? "Umweg, Kilometer nicht eingetragen" : `${kmDe(zahl(u.km))} km Umweg`}, ${da(u.grund)}`, null)),
+  ];
+}
+/** Qui a libéré l'argent, et quand ; un e-mail n'est pas un nom. */
+function entschieden(a) {
+  const wer = freiText(a.bearbeiter, 60), am = datumDe(a.bearbeitetAm), name = wer && !/Kontakt ausgelassen/.test(wer) ? wer : null;
+  return name || am ? `Freigegeben${am ? ` am ${am}` : ""}${name ? ` von ${name}` : ", Name nicht eingetragen"}` : "Wer freigegeben hat, ist nicht eingetragen";
+}
+const sicher = (t, k) => (lesbar(t, k) ? t[k] : null);
+/** Le Beleg reçu : station et jour, ce qui y est écrit ticket par ticket, le compteur. Ce que l'OCR n'a pas lu sûrement n'est pas donné comme un fait. */
+function belegZeilen(b) {
+  const T = liste(b.ocrTickets).filter(istObj), station = freiText(b.tankstelle) || freiText(T.map((t) => sicher(t, "station")).find(Boolean)), am = datumDe(b.getanktAm) || datumDe(T.map((t) => sicher(t, "datum")).find(Boolean)), stand = zahl(b.kmStand);
+  const zeile = (t) => { const m = zahl(sicher(t, "menge")), art = freiText(sicher(t, "kraftstoff")); return art || m != null ? `${art || "Artikel nicht sicher gelesen"}, ${m == null ? "Menge nicht sicher gelesen" : mehr(m, "Liter", "Liter")}` : null; };
+  const z = T.map(zeile).filter(Boolean);
+  return [
+    bed("tankstelle", station ? `Getankt bei ${station}${am ? ` am ${am}` : ", Tag nicht eingetragen"}` : `Tankstelle nicht eingetragen${am ? `, getankt am ${am}` : ""}`, null),
+    ...(z.length ? z.map((x, i) => bed(`artikel${i || ""}`, `Auf dem Beleg: ${x}`, null)) : [bed("artikel", "Artikel und Menge vom Beleg nicht eingetragen", null)]),
+    stand != null && bed("kmstand", `${kmDe(stand)} km auf dem Tacho beim Tanken`, null),
+  ];
+}
+/** Où en est le Beleg geprüft dans la comptabilité (Lexoffice), avec les états de kraftstoff/lexofficeStatus.js#lexofficeAnzeige, sans montant. */
+function buchungWort(z) {
+  const st = txt(z.status), am = datumDe(z.gesendetAm);
+  if (z.vorgefunden) return "lag schon in der Buchhaltung, bitte dort prüfen";
+  if (z.zurueckgezogen || st === "verworfen") return z.versucht ? "nicht mehr angenommen, bitte in der Buchhaltung prüfen" : "nicht mehr angenommen, geht nicht an die Buchhaltung";
+  return { gesendet: `an die Buchhaltung übergeben${am ? ` am ${am}` : ""}`, wartet_freigabe: "wartet auf die Freigabe für die Buchhaltung", wartet: "freigegeben, wird an die Buchhaltung gesendet",
+    fehler: "Fehler bei der Übergabe an die Buchhaltung, wird wiederholt", aufgegeben: "Übergabe an die Buchhaltung gescheitert, bitte prüfen", trocken: "nur ein Testlauf, nicht an die Buchhaltung gesendet" }[st] || "Stand in der Buchhaltung unbekannt";
+}
+function buchungZeile(B, belegId) {
+  if (!istObj(B)) return bed("buchung", "Übergabe an die Buchhaltung: nicht gelesen", null);
+  if (B.zu) return bed("buchung", "Übergabe an die Buchhaltung: für dein Profil nicht freigegeben", null);
+  const z = liste(B.zeilen).filter((x) => txt(x.beleg) === belegId);
+  if (!z.length) return bed("buchung", B.ganz ? "Beleg noch nicht an die Buchhaltung übergeben" : "Übergabe an die Buchhaltung: nicht gelesen", null);
+  return bed("buchung", `Beleg: ${[...new Set(z.map(buchungWort))].join(" und ")}`, null);
+}
+
 export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null, alt = null } = {}) {
   if (!darfDomaene(rechte, ANSICHTEN)) return ohneRecht(DOMAENE, FRAGE);
   const L = leser(gelesen), tag = tagAus(heute), g = woche(kw, heute);
@@ -88,7 +136,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   const P = personen(profil, selbst, L.q.mitarbeiter), geste = gestenMacher(rechte), bauId = baustellenIndex(L.q.baustellen);
   const fz = new Map(liste(FZ).map((f) => [txt(f.id), f]));
   const inWoche = (t) => !!(g && t && t >= g.von && t <= g.bis);
-  const objekte = [];
+  const objekte = [], frueher = new Map();
   let ohneStunden = false;
 
   for (const a of liste(A)) {
@@ -141,8 +189,12 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       grund = `${abgelehnt ? "Der letzte Beleg wurde abgelehnt, ein neuer fehlt" : "Der Tankbeleg fehlt"}${offenTage > 0 ? ` seit ${mehr(offenTage, "Tag", "Tagen")}` : ""}.`;
       gesten = [G.erinnern, G.stellvertretend, G.verlust, G.korrigieren];
     }
-    // un dossier clos ne reste au tableau que la semaine où il a bougé
-    if (stufe === "fertig" && ![schicht, tagAus(a.updatedAt), tagAus(a.bearbeitetAm), tagAus(b && b.geprueftAm)].some(inWoche)) continue;
+    const daBeleg = b && !["fehlt", "abgelehnt"].includes(bst), dazu = [...fahrtZeilen(a), ...(daBeleg ? belegZeilen(b) : []), daBeleg && bst === "geprueft" && P.team && buchungZeile(L.q.buchung, txt(b.id))].filter(Boolean);
+    // un dossier clos ne reste au tableau que la semaine où il a bougé ; ce que l'app en sait reste lisible dans son groupe (« frühere Anfragen »)
+    if (stufe === "fertig" && ![schicht, tagAus(a.updatedAt), tagAus(a.bearbeitetAm), tagAus(b && b.geprueftAm)].some(inWoche)) {
+      if (dazu.length) frueher.set(`anfrage:${aid}`, { tag: schicht || gestellt || "", zeile: bed(`frueher:${aid}`, `${wer}${schicht ? `, Fahrt am ${datumDe(schicht)}` : ""}: ${dazu.map((x) => x.name).join(" · ")}`, null) });
+      continue;
+    }
     const h = stundenSumme(plan);
     if (plan && plan.length && h == null) ohneStunden = true;
     const frei = !["eingereicht", "abgelehnt"].includes(st);
@@ -158,6 +210,9 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         frei && b && !["fehlt", "abgelehnt"].includes(bst) && bed("zugeordnet", schicht ? `Beleg zugeordnet: Fahrt am ${datumDe(schicht)}` : "Beleg zugeordnet: diese Anfrage", "ok"),
         frei && bst !== "fehlt" && bed("geprueft", bst === "geprueft" ? "Beleg geprüft" : "Beleg nicht geprüft", bst === "geprueft"),
         stufe === "pruefung" && bed("passt", auffaellig.length ? auffaellig.length > 1 ? `${auffaellig.length} Auffälligkeiten zu klären` : "Auffälligkeit zu klären" : "Keine Auffälligkeit gefunden", !auffaellig.length),
+        auto && bed("wagen", `Fahrzeug: ${[txt(auto.kennzeichen) || "ohne Kennzeichen", txt(auto.name)].filter(Boolean).join(", ")}`, null),
+        frei && bed("entscheider", entschieden(a), null),
+        ...dazu,
       ],
       geplant: [schicht ? `Fahrt am ${datumDe(schicht)}` : "Fahrt ohne Datum", zahl(a.kmBerechnet) != null && `${zahlDe(zahl(a.kmBerechnet))} km`, euro(a.betragVorschlag) && `Vorschlag ${euro(a.betragVorschlag)}`].filter(Boolean).join(", ") + ".",
       getan: st === "eingereicht" ? `Angefragt${gestellt ? ` am ${datumDe(gestellt)}` : ""}.` : st === "abgelehnt" ? "Abgelehnt." : `Freigegeben${gezahlt != null ? `: ${euro(gezahlt)}` : ""}${tx && tagAus(tx.gesendetAm) ? `, gesendet am ${datumDe(tx.gesendetAm)}` : ""}.`,
@@ -176,5 +231,9 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   }
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
   const heutig = alt || lesenInnenKraftstoff(L.q, { profil, heute, kw, rechte, selbst });
-  return gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: (id) => id.replace(/^beleg:/, "anfrage:") }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
+  const alle = mitBestand(ordnen(objekte), heutig, { raeume: RAEUME, gleich: (id) => id.replace(/^beleg:/, "anfrage:") }).map((o) => {
+    const l = liste(o.enthaelt).map((id) => (o.id === id ? null : frueher.get(id))).filter(Boolean).sort((x, y) => y.tag.localeCompare(x.tag)); if (!l.length) return o;
+    return { ...o, bedingungen: [...o.bedingungen, ...l.slice(0, FRUEHER_MAX).map((x) => x.zeile), l.length > FRUEHER_MAX && bed("frueher", `${l.length - FRUEHER_MAX} ältere Anfragen stehen hier nicht einzeln`, null)].filter(Boolean) };
+  });
+  return gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: alle, nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
 }

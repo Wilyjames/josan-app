@@ -210,7 +210,12 @@ describe("NETZ · T11 A — netz_cockpit_teil : le cockpit en lecture, filtré a
   });
 
   it("A⑧ Mitarbeiter, inactif, Büro sans fonction, sans profil, anon : 42501", async () => {
+    // 20261223145000 (C2-ROLLEN16) : le même refus, en réponse au lieu d'un 403 ; rien d'autre ne sort, l'app cache la carte comme avant
+    for (const k of ["ma", "inaktiv", "statistiker", "lohn", "ohne"]) expect(await teil(k), k).toEqual({ fehler: expect.any(String), code: "42501" });
+    await db.exec(lies("rollback", "20261223145000_cockpit_teil_ohne_funktion_leer_1223_inverse.sql"));
     for (const k of ["ma", "inaktiv", "statistiker", "lohn", "ohne"]) expect(await teil(k), k).toMatch(/^42501 /);
+    await db.exec(lies("migrations", "20261223145000_cockpit_teil_ohne_funktion_leer_1223.sql"));
+    expect(await teil("lohn")).toMatchObject({ code: "42501" });
     expect(await teil("anon")).toMatch(/^42501 permission denied/);
   });
 

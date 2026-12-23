@@ -66,6 +66,12 @@ describe("chaque fait une seule fois", () => {
     expect(s.laeuft).toHaveLength(1); expect(s.laeuft[0]).toMatchObject({ titel: "Panne, Schaden", schritt: "Schritt 2 von 2: Ersatz planen", wann: "heute", verantwortlich: ["Fuhrpark"] }); expect(JSON.stringify(s)).not.toMatch(/GEHEIM/); expect(s.nichtGelesen).toEqual([]);
     expect(S([], { innen: leer() }).nichtGelesen.map((x) => x.id)).toEqual(["dossiers"]);
   });
+  it("les écarts d'heures : une seule ligne pour la Lohnbuchhaltung, avec les mois et le nombre, sans nom ; un seul reste tel quel ; mois inconnu : pas de mois inventé", () => {
+    const f = (i, tag) => ({ id: `kompass:lohn_ist_abweichung:x${i}`, quelle: "kompass", herkunft: "wortlaut-268", regel: "lohn_ist_abweichung", titel: `Mehr Ist-Stunden · GEHEIM ${i}`, objekt_art: "schicht", objekt_ref: `s${i}`, daten: { tag, stunden: 2 }, schwere: "orange", inhaber: ["lohn"], erste_am: vor(60 + i) });
+    const viele = Array.from({ length: 234 }, (_, i) => f(i, i < 137 ? "2026-10-05" : "2026-11-05")), s = S(viele, { innen: leer(), profilNamen: { lohn: "Lohnbuchhaltung" } });
+    expect(s.da).toHaveLength(1); expect(s.da[0]).toMatchObject({ titel: "Ist-Stunden Oktober und November prüfen: 234 Fälle", verantwortlich: ["Lohnbuchhaltung"], stunden: null, platz: { id: "g6" } }); expect(JSON.stringify(s)).not.toMatch(/GEHEIM/);
+    expect(S([f(1, "2026-10-05"), f(2, "")], { innen: leer() }).da[0].titel).toBe("Ist-Stunden prüfen: 2 Fälle"); expect(S([f(1, "2026-10-05")], { innen: leer() }).da[0].id).toBe("kompass:lohn_ist_abweichung:x1");
+  });
   it("une règle sans objet dit son titre et son nombre ; une longue liste de lecteurs n'est pas un responsable", () => {
     const f = { id: "k", quelle: "kompass", herkunft: "ln_fehlt", regel: "ln_fehlt", titel: "LN fehlt", daten: { text: "LN fehlt", anzahl: 18, ursache: "Kein Nachweis." }, schwere: "rot", inhaber: ["chefin", "lnb", "master", "qm"], erste_am: vor(9) };
     expect(S([f], { profilNamen: { lnb: "LN-Management", master: "Administrator" } }).da[0]).toMatchObject({ titel: "LN fehlt: 18 Fälle", verantwortlich: ["LN-Management"], ursache: "Kein Nachweis." });

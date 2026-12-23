@@ -120,7 +120,7 @@ export function mehrleistungGlocke(m) {
 export function bestaetigtGlocke(n) {
   return { an: "dispo:projektmanager", typ: "mehrleistung_bestaetigt", prioritaet: "info",
     id: "ml-best:" + n.id, titel: `Mehrleistung bestätigt: Nachtrag ${n.nr || n.id}`,
-    text: clean(n.betreff), ziel: { view: "projekte" } };
+    text: clean(n.betreff), ziel: { view: "projekte", ...(n.projektId ? { projektId: n.projektId } : {}) } };
 }
 
 const schluessel = (x) => (x && typeof x === "object" ? String(x.dateiId || x.name || "") : String(x == null ? "" : x).trim());

@@ -4,10 +4,11 @@
 //  Seulement des lectures que l'app fait déjà (sGetStand, la liste des documents, la liste des comptes) ; AUCUNE écriture, aucune minuterie :
 //   · bestaetigungen  state:conf + state:conf2 → le statut de bestaetigung/logic.js#wochenStatus (la règle de l'écran, mot pour mot) ;
 //   · durchfuehrung   state:durchfuehrung → l'état seul ; le motif (« krank »…) n'est JAMAIS repris ;
-//   · lnStaende       state:ln → état, période, date ; la raison d'un refus seulement avec l'écran LN ; ni nom de déposant, ni fichier ;
+//   · lnStaende       state:ln → état, période, date ; la raison d'un refus seulement avec l'écran LN ; ni nom de déposant ; le fichier et le contrôleur seulement avec l'écran LN (C2-ANSCHLUSS-MITTEL) ;
 //   · lnDigital       la liste des documents → les Leistungsnachweise nés du plan (lib/dokument/abgeleitet.js), signés ou à signer ;
 //   · sperren         state:antraege par host/innenSperrenLesen1220.js (personne et jour, jamais le motif) ;
 //   · kontoMa         Berichte : compte → fiche (kontoZuMa), pour écrire un nom au lieu de « Konto n » ; vues « berichte » ET « stamm » ;
+//   · personal        les heures du contrat, le reste de congé, la PSA confirmée (./innenPersonal1223.js), avec les droits de l'app ;
 //   · darf            { domaine: bool } : les droits d'écrire du profil (roles.js#darfSchreiben, la surcharge des Stammdaten comprise).
 //  Une lecture tombée, refusée ou illisible → la source n'est pas posée → le modèle dit « nicht gelesen ».
 // ============================================================
@@ -23,7 +24,7 @@ export { INNEN_MODELL_SCHALTER, innenModellAn };
 
 const SCHICHT = ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "sperren", "nachweise"];   // nachweise (23.12.) : ./nachweisGilt1223.js, la porte de planification de l'app
 /** Ce que chaque domaine reçoit en plus. */
-export const W1_QUELLEN = Object.freeze({ baustelle: [...SCHICHT, "fotos", "rechnungsdateien", "unterschriftsdokumente"], baustellen: SCHICHT, wochenplan: SCHICHT, mitarbeiter: SCHICHT, sakra: SCHICHT, projekte: [...SCHICHT, "projektStunden"], berichte: ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "kontoMa"] });
+export const W1_QUELLEN = Object.freeze({ baustelle: [...SCHICHT, "fotos", "rechnungsdateien", "unterschriftsdokumente"], baustellen: SCHICHT, wochenplan: SCHICHT, mitarbeiter: [...SCHICHT, "personal", "rueckmeldungen", "wege"], sakra: SCHICHT, projekte: [...SCHICHT, "projektStunden"], berichte: ["bestaetigungen", "durchfuehrung", "lnStaende", "lnDigital", "kontoMa", "lnAnfragen"] });
 /** Les droits d'écrire que les gestes des domaines demandent. */
 export const BEREICHE = Object.freeze(["plan", "bestaetigung", "durchfuehrung", "ln", "ln_anforderung", "material", "unterkunft", "fahrgemeinschaft", "antraege", "kraftstoff", "sakra", "projekte", "nachtrag", "nachtrag_entscheiden", "dateien"]);
 
@@ -64,14 +65,14 @@ export function durchfuehrungFlach(weeks, roh) {
 
 /** PUR : state:ln ({ « tag|bi|d »: rec }) → [{ montag, bi, d, st, von, bis, am, motiv? }] ; la clé « …|box » (Zeitraum de la Disposition) n'est pas un jour.
  *  Un « digital » sans document ne compte pas (`zaehltNicht` = la règle de l'écran LN, injectée). */
-export function lnStaendeFlach(weeks, roh, { mitMotiv = false, zaehltNicht = () => false } = {}) {
+export function lnStaendeFlach(weeks, roh, { mitMotiv = false, mitDatei = false, zaehltNicht = () => false } = {}) {
   if (!Array.isArray(weeks) || !istObj(roh)) return null;
   const montage = new Map(weeks.map((w) => [t(w && w.tag), montagVon(w)]).filter(([k, m]) => k && m)), aus = [];
   for (const [key, rec] of Object.entries(roh)) {
     const m = /^(.*)\|(\d+)\|([0-6])$/.exec(key), montag = m ? montage.get(m[1]) : null;
     if (!montag || !istObj(rec) || !t(rec.st) || zaehltNicht(rec)) continue;
     const z = istObj(rec.zeitraum) ? rec.zeitraum : {}, abgelehnt = t(rec.st) === "abgelehnt", motiv = mitMotiv && abgelehnt ? t(rec.motiv) : "";
-    aus.push({ montag, bi: +m[2], d: +m[3], st: t(rec.st), von: isoTag(z.von) || null, bis: isoTag(z.bis) || null, am: isoTag(rec.pruefTs || rec.ts) || null, ...(motiv ? { motiv } : {}), ...(abgelehnt && !mitMotiv ? { motivZu: true } : {}) });   // motivZu : la raison n'est pas pour ce profil, ce n'est pas « ohne Begründung »
+    aus.push({ montag, bi: +m[2], d: +m[3], st: t(rec.st), von: isoTag(z.von) || null, bis: isoTag(z.bis) || null, am: isoTag(rec.pruefTs || rec.ts) || null, ...(motiv ? { motiv } : {}), ...(mitDatei ? { datei: t(rec.fname) || t((liste(rec.dateien)[0] || {}).fname) || null, dateien: liste(rec.dateien).length || (t(rec.fileId) ? 1 : 0), eingereichtAm: isoTag(rec.ts) || null, pruefer: t(rec.pruefer) || null, prueftAm: isoTag(rec.pruefTs) || null } : {}), ...(abgelehnt && !mitMotiv ? { motivZu: true } : {}) });   // motivZu : la raison n'est pas pour ce profil, ce n'est pas « ohne Begründung »
   }
   return aus;
 }
@@ -96,7 +97,7 @@ const stuecke = (name) => async (b, rechte, profil, laden = null) => {
   if (!rechte.includes("datencenter")) return null;
   if (!einmal.has(b)) einmal.set(b, (async () => (laden || (await import("./innenW3Belege1222.js")).belegeLaden)(Object.values(STUECK), { profil, weeks: b.weeks }))());
   const r = await einmal.get(b);
-  return !r || r.fehlt.includes(STUECK[name]) ? null : r.zeilen.filter((z) => z.kategorie === STUECK[name] && z.montag).map((z) => ({ id: z.id, montag: z.montag, bi: z.bi, titel: name === "fotos" ? null : z.titel, am: z.am, datei: z.datei || z.freigegeben, stand: z.stand, urteil: z.urteil, wartet: z.wartet || null }));
+  return !r || r.fehlt.includes(STUECK[name]) ? null : r.zeilen.filter((z) => z.kategorie === STUECK[name] && z.montag).map((z) => ({ id: z.id, montag: z.montag, bi: z.bi, titel: name === "fotos" ? null : z.titel, am: z.am, datei: z.datei || z.freigegeben, ...(z.dateiname ? { dateiname: z.dateiname } : {}), stand: z.stand, urteil: z.urteil, wartet: z.wartet || null }));
 };
 
 /** Les lectures, par source : (basis, rechte) → la valeur ou null. Injectables (les bancs ne touchent jamais la base). */
@@ -108,7 +109,7 @@ export const W1_LESEN = Object.freeze({
   durchfuehrung: async (b) => durchfuehrungFlach(b.weeks, await kv("state:durchfuehrung", {})),
   lnStaende: async (b, rechte) => {
     const [D, roh] = await Promise.all([import("../../ln/digitalOhneDokument.js").catch(() => null), kv("state:ln", {})]);
-    return lnStaendeFlach(b.weeks, roh, { mitMotiv: rechte.includes("ln"), zaehltNicht: D && typeof D.lnRecZaehltNicht === "function" ? D.lnRecZaehltNicht : () => false });
+    return lnStaendeFlach(b.weeks, roh, { mitMotiv: rechte.includes("ln"), mitDatei: rechte.includes("ln"), zaehltNicht: D && typeof D.lnRecZaehltNicht === "function" ? D.lnRecZaehltNicht : () => false });
   },
   lnDigital: async (b) => {
     const [L, A, Q] = await Promise.all([import("../../../lib/dokument/listenLeser.js"), import("../../../lib/dokument/abgeleitet.js"), import("../../../data/queryClient.js")]);
@@ -124,6 +125,10 @@ export const W1_LESEN = Object.freeze({
   fotos: stuecke("fotos"), rechnungsdateien: stuecke("rechnungsdateien"), unterschriftsdokumente: stuecke("unterschriftsdokumente"),
   sperren: async (b) => sperrenNurLesen(() => import("../../../lib/storage.js").then((m) => m.sGetStand(SPERREN_KEY, null)), { weeks: b.weeks, mitarbeiter: b.mitarbeiter }),
   nachweise: async (b) => (await import("./nachweisGilt1223.js")).nachweisLesen({ weeks: b.weeks, mitarbeiter: b.mitarbeiter }),
+  personal: async (b, rechte, profil) => (await import("./innenPersonal1223.js")).personalLesen(b, rechte, profil),   // C2-ANSCHLUSS-MITTEL 23.12. : Vertragsstunden, Urlaub, PSA, chacun avec son droit
+  rueckmeldungen: async (b, rechte) => (await import("./innenRueck1223.js")).rueckLesen(b, rechte),   // les retours WhatsApp et téléphone de chaque personne ; jamais leur motif
+  wege: async (b, rechte) => (await import("./innenWege1223.js")).wegeLesen(b, rechte),   // les kilomètres déjà connus de l'app ; jamais une adresse
+  lnAnfragen: async (b, rechte) => (await import("./innenRueck1223.js")).lnAnfragenLesen(b.weeks, rechte),
   kontoMa: async (b, rechte) => {
     if (!rechte.includes("berichte") || !rechte.includes("stamm") || !Array.isArray(b.mitarbeiter)) return null;
     const { supabase } = await import("../../../supabase.js");

@@ -7,7 +7,7 @@
 // cycle ESM sain, rien n’est lu à l’évaluation du module. App.jsx les exporte par une liste sur la l.6933,
 // importe cet écran (l.14) et le réexporte (l.6933) ; ses imports devenus muets restent (même ordre d’évaluation).
 // ============================================================
-import { klartextBreit } from "../../lib/klartextBreit.js"; import { AUSTRITT_PLAN_GRUND, austrittOffeneZusagen, austrittSchichten, austrittZelleLeeren } from "../einsatzsteuerung/logic.js";
+import { werHatRecht } from "../../lib/werDarf.js"; import { klartextBreit } from "../../lib/klartextBreit.js"; import { AUSTRITT_PLAN_GRUND, austrittOffeneZusagen, austrittSchichten, austrittZelleLeeren } from "../einsatzsteuerung/logic.js";
 import BearbeitetGerade from "../dispoteam/components/BearbeitetGerade.jsx";
 import { C } from "../../styles.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel } from "../verwaltung/logic.js";
@@ -25,7 +25,7 @@ import { NUR_SUIVI_ROLLEN } from "../lohn/rechte.js";
 import { PSA, PSA_BASE, SAFE, SAFE_BASE } from "../../lib/psa.js";
 import React from "react";
 import RechteMatrix from "../rechte/RechteMatrix.jsx";
-import { STAMM_ORDNUNG, zielStundenNormal } from "./stammSchirm.js";
+import { STAMM_ORDNUNG, zielStundenNormal } from "./stammSchirm.js"; import { faul } from "../../components/FaulerBildschirm.jsx"; import { wasFehltAn } from "../standardwerte/wasFehltRein.js"; import { darfListe, listeEinlesenAn } from "./listeEinlesen/schalter.js";
 import StammFaulBlock from "./StammFaulBlock.jsx"; import StammMaZeile from "./StammMaZeile.jsx"; import { stammMaZeileSofort } from "./stammMaZeilenSchalter.js";   // 18.11 LENTEUR : perf:stamm_ma_zeilen (AUS) — les lignes Mitarbeiter loin de l'écran attendent
 import StammKopf from "./StammKopf.jsx"; import { andererWeg, einladungSatz, serienWache, versandTon } from "./mailNichtRaus1223.js";   // P6 23.12 : le mail de connexion pas parti
 import { StundensatzAbweichungen } from "../lohn/components/StundensatzMatrix.jsx";
@@ -68,7 +68,7 @@ import { useVerwaltung } from "../verwaltung/hooks.js"; import { StammLage } fro
 import { vertragsAnspruch } from "../../lib/vertrag.js";
 import { zahlUrteil, zahlWert } from "../../lib/eingabeUrteil.js";
 import { BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug, rechteGesten } from "../../legacy/App.jsx";   // T36 : déclarations restées dans App.jsx (exportées sur leur ligne) — import en cycle, lues seulement au rendu
-const {useEffect,useMemo,useState}=React;
+const {useEffect,useMemo,useState}=React; const ListeEinlesen=faul(()=>import("./listeEinlesen/ListeEinlesen.jsx")); const WasFehlt=faul(()=>import("../standardwerte/WasFehlt.jsx"));   // C2-EINSTELLEN 8
 
 export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drole,onZiel=null,startSuche="",toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,mitarbeiterUmbenennen}){
   const sd=data.stammdaten;
@@ -785,7 +785,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
             <span className="fns">{im.n} {tt("Wochen")} · {(()=>{try{return new Date(im.ts).toLocaleDateString(activeLocale())}catch{return"";}})()}</span></div>))}
       </div>}
       <div className="hint" style={{marginTop:10}}>{tt("Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste.")}</div></Sec>
-    <Sec n="€" t="PARAMETER"><fieldset disabled={!stammDarf} className="nur-lesen param-grid">
+    {/* C2-EINSTELLEN 8 (einstellungen:was_fehlt_1223 ; AUS : rien) */wasFehltAn()&&<Sec n="🧩" t="EINSTELLUNGEN: WAS FEHLT" anker="stammdaten.was_fehlt_abschnitt" sub="Was leer ist oder weit vom Standard liegt, was das bewirkt, und der Knopf dafür."><WasFehlt sd={sd} setStammdaten={setStammdaten} weeks={data.weeks} darf={stammDarf} drole={drole} onZiel={onZiel} toast={toast}/></Sec>}{/* stammdaten:liste_einlesen_1223 ; AUS : rien */listeEinlesenAn()&&darfListe(drole)&&<Sec n="📥" t="AUSGEFÜLLTE LISTE EINLESEN" anker="stammdaten.liste_einlesen_abschnitt" sub="Die Excel-Liste „Fehlende Daten“ zurück in die App bringen."><ListeEinlesen sd={sd} drole={drole} mutiereStammdaten={mutiereStammdaten} onZiel={onZiel} toast={toast}/></Sec>}<Sec n="€" t="PARAMETER"><fieldset disabled={!stammDarf} className="nur-lesen param-grid">
       <label className="lbl">{tt("Verbrauch l/100 km")}<ZahlFeld className="inp" nachkomma={2} value={sd.verbrauch} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
         />{/* 27.10.2026 · ORDRE DE PROPRIETAIRE (« rien ne doit être redondant », choix « module Carburant ») : ces trois valeurs ne se modifient plus qu'au module Kraftstoff ; ici on les LIT */}</label>
       <label className="lbl">{tt("Verbrauch Bus l/100 km")}<ZahlFeld className="inp" nachkomma={2} value={sd.verbrauchBus??12} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
@@ -1316,7 +1316,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         ============================================================ */}{ansichtenVon(drole).includes("loehne")&&<div className="hint" role="note" data-testid="stamm-saetze-nur-lesen" style={{marginTop:10}}>🔒 {tt("Nur lesen — Stundensätze werden unter „Stundenlöhne“ geändert, mit „gültig ab“.")}{onZiel&&<button type="button" className="btn-ghost sm" style={{marginLeft:8}} data-testid="stamm-saetze-zum-editor" onClick={()=>onZiel({view:"loehne"})}>{tt("Zu den Stundenlöhnen")}</button>}</div>}{ansichtenVon(drole).includes("loehne")&&<StammFaulBlock hoehe={1}><StundensatzAbweichungen sd={sd}/></StammFaulBlock>}<fieldset disabled className="nur-lesen" data-testid="stamm-saetze-feld">
     {ansichtenVon(drole).includes("loehne")
       ? <LohnSaetze data={data} setStammdaten={setStammdaten}/>
-      : <div className="hint" style={{marginTop:10}}>💶 {tt("Diese Ansicht ist für dein Profil nicht freigegeben")} ({tt(DROLE_LABEL[drole]||drole)})</div>}</fieldset>
+      : <div className="hint" style={{marginTop:10}}>💶 {tt("Diese Ansicht ist für dein Profil nicht freigegeben")} ({tt(DROLE_LABEL[drole]||drole)}). {werHatRecht("ansicht.loehne")}</div>}</fieldset>
     <Sec n="🦺" t="PSA & SICHERHEIT JE FUNKTION"
       sub="Eine Angabe pro Zeile. Links: Kleidung & Ausrüstung (PSA) · Rechts: Sicherheits-Hinweise. Leer lassen = Standardliste. Erscheint beim Mitarbeiter im Plan, in der Nächste-Schicht-Karte und im Kalender-Wecker — je nach Funktion.">
       {FUNKTIONEN.map(f=>{const c=(sd.psa||{})[f]||{};

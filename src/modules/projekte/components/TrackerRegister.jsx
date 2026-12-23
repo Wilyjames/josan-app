@@ -52,13 +52,13 @@ export default function TrackerRegister({ projekt, nachtraege = [], an = true })
       <div className="pj-reg-teil"><div className="pj-reg-u">{tt("Übersicht je Los")}</div>
       <div className="tbl-wrap">
         <table className="tbl" data-tracker="uebersicht"><thead><tr>
-          {kopf("Los", "Los")}{kopf("Offen", "beantragt offen (Anz.)")}{kopf("Genehmigt", "genehmigt (Anz.)")}{kopf("Abgelehnt", "abgelehnt (Anz.)")}
-          {kopf("Offen netto", "Beantragt offen netto")}{kopf("Genehmigt netto", "Genehmigt netto")}{mitBrutto && kopf("Genehmigt brutto", "Genehmigt brutto")}{kopf("NT · Pos.", "Nachträge · Positionen")}
+          {kopf("Los", "Los")}{kopf("Beantragt", "beantragt offen (Anz.)")}{kopf("Genehmigt", "genehmigt (Anz.)")}{kopf("Abgelehnt", "abgelehnt (Anz.)")}
+          {kopf("Beantragt netto", "Beantragt offen netto")}{kopf("Genehmigt netto", "Genehmigt netto")}{mitBrutto && kopf("Genehmigt brutto", "Genehmigt brutto")}{kopf("NT · Pos.", "Nachträge · Positionen")}
         </tr></thead><tbody>
           {uebersicht.map((g) => (
             <tr key={g.losId || "__ohne"} data-los={g.losId || "__ohne"}>
-              <td data-lbl={tt("Los")}>{g.los}</td><td data-lbl={tt("beantragt offen (Anz.)")} data-k={tt("offen")}>{g.beantragtOffen}</td><td data-lbl={tt("genehmigt (Anz.)")} data-k={tt("gen.")}>{g.genehmigt}</td><td data-lbl={tt("abgelehnt (Anz.)")} data-k={tt("abgel.")}>{g.abgelehnt}</td>
-              <td data-lbl={tt("Beantragt offen netto")} data-k={tt("offen")}>{eur(g.beantragtOffenNetto)}</td><td data-lbl={tt("Genehmigt netto")} data-k={tt("genehmigt")}>{eur(g.genehmigtNetto)}</td>{mitBrutto && <td data-lbl={tt("Genehmigt brutto")} data-k={tt("brutto")}>{eur(g.genehmigtBrutto)}</td>}
+              <td data-lbl={tt("Los")}>{g.los}</td><td data-lbl={tt("beantragt offen (Anz.)")} data-k={tt("beantragt")}>{g.beantragtOffen}</td><td data-lbl={tt("genehmigt (Anz.)")} data-k={tt("gen.")}>{g.genehmigt}</td><td data-lbl={tt("abgelehnt (Anz.)")} data-k={tt("abgel.")}>{g.abgelehnt}</td>
+              <td data-lbl={tt("Beantragt offen netto")} data-k={tt("beantragt")}>{eur(g.beantragtOffenNetto)}</td><td data-lbl={tt("Genehmigt netto")} data-k={tt("genehmigt")}>{eur(g.genehmigtNetto)}</td>{mitBrutto && <td data-lbl={tt("Genehmigt brutto")} data-k={tt("brutto")}>{eur(g.genehmigtBrutto)}</td>}
               <td data-lbl={tt("Nachträge · Positionen")} data-k={tt("NT · Pos.")}>{g.nachtraege} · {g.positionen}</td>
             </tr>))}
         </tbody></table>

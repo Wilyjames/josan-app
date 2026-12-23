@@ -46,7 +46,8 @@ function naechteVon(g, eid, rid) {
  * @param annahme { nacht, km, verstaerkung, fahrzeug } — le texte saisi à l'écran, ou rien
  */
 export function optionKosten(b, r, preise, annahme = {}) {
-  const P = preise || {}, g = r.roh.g, A = Object.fromEntries(Object.keys(ANNAHMEN).map((k) => [k, zahl(annahme[k])]));
+  const P = preise || {}, S0 = P.standard || null, g = r.roh.g,   // C2-EINSTELLEN W8 : prix payé, puis l'hypothèse saisie, puis le Standardwert (clé éteinte : null)
+    A = Object.fromEntries(Object.keys(ANNAHMEN).map((k) => [k, zahl(annahme[k])]));
   const sicht = new Map([...b.gezeigt, ...r.roh.k.neu].map((x) => [x.engagementId, x]));
   const posten = [], dazu = (p) => posten.push({ betrag: null, formel: null, quelle: null, annahme: false, fehlt: null, ...p });
   // ---- ① chaque personne nouvelle : son trajet et ses nuits, par chantier ----
@@ -68,17 +69,17 @@ export function optionKosten(b, r, preise, annahme = {}) {
     const weit = !da.size && km != null && P.regeln && km >= Number(P.regeln.kandidatAbKm);
     const suchen = weit ? [...new Set(z.einsaetze.map((x) => x.tag))] : [...da.values()].filter((n) => n.art === "fehlt").map((n) => n.iso);
     const eigene = [...da.values()].filter((n) => n.art === "kapazitaet").length, fahrten = da.size || weit ? laeufe(weit ? suchen : [...da.keys()]) : S;
-    const f = fahrtKosten({ distanzKm: km, fahrten, regeln: P.regeln });
-    dazu({ id: `fahrt:${z.rid}:${z.ort}`, art: "fahrt", was: `Fahrt ${vor}`, betrag: f.betrag, formel: f.betrag != null ? `${mal(fahrten, "Hin- und Rückfahrt", "Hin- und Rückfahrten")}: ${f.formel}` : null, quelle: bekannt ? bekannt.quelle : km != null ? "deine Annahme" : null, annahme: !bekannt && km != null,
+    const f = fahrtKosten({ distanzKm: km, fahrten, regeln: P.regeln }), stdKm = !!(S0 && f.betrag != null && P.regeln && P.regeln.regelQuelle === "standard");
+    dazu({ id: `fahrt:${z.rid}:${z.ort}`, art: "fahrt", was: `Fahrt ${vor}`, betrag: f.betrag, formel: f.betrag != null ? `${mal(fahrten, "Hin- und Rückfahrt", "Hin- und Rückfahrten")}: ${f.formel}` : null, quelle: [bekannt ? bekannt.quelle : km != null ? "deine Annahme" : null, stdKm ? S0.kilometer.quelle : null].filter(Boolean).join(" · ") || null, annahme: !bekannt && km != null, ...(stdKm ? { standard: true } : null),
       fehlt: f.betrag != null ? null : f.grund === "entfernung_unbekannt" ? "Strecke" : liste(f.fehlt).map((x) => FEHLT_FAHRT[x] || x).join(" und ") || "Regel für Fahrtkosten", eingabe: f.grund === "entfernung_unbekannt" ? "km" : null });
     if (!da.size && km == null) dazu({ id: `bett:${z.rid}:${z.ort}`, art: "unterkunft", was: `Unterkunft ${vor}`, fehlt: "Übernachtung nötig?", eingabe: "km" });
     if (eigene) dazu({ id: `haus:${z.rid}:${z.ort}`, art: "frei", was: `Unterkunft ${vor}`, betrag: 0, formel: `${mal(eigene, "Nacht", "Nächte")} im eigenen Haus, Miete läuft schon`, quelle: "freies Bett der Unterkunft" });
     if (suchen.length) nacht(`bett:${z.rid}:${z.ort}`, `Unterkunft ${vor}`, z.ort, suchen);
   }
   function nacht(id, was, ort, tage) {
-    const n = new Set(tage).size, preis = (P.nacht && P.nacht(ort)) || (A.nacht ? { betrag: A.nacht, quelle: "deine Annahme", annahme: true } : null);
+    const n = new Set(tage).size, preis = (P.nacht && P.nacht(ort)) || (A.nacht ? { betrag: A.nacht, quelle: "deine Annahme", annahme: true } : S0 ? { betrag: S0.nacht.wert, quelle: S0.nacht.quelle, standard: true } : null);
     const u = unterkunftKosten({ naechte: n, preisProNachtEuro: preis ? preis.betrag : null, regeln: P.regeln });
-    dazu({ id, art: "unterkunft", was, betrag: u.betrag, formel: u.betrag != null ? `${mal(n, "Nacht", "Nächte")}: ${u.formel}` : null, quelle: preis ? preis.quelle : null, annahme: !!(preis && preis.annahme), fehlt: u.betrag != null ? null : `Preis der Unterkunft (${mal(n, "Nacht", "Nächte")})`, eingabe: u.betrag != null ? null : "nacht" });
+    dazu({ id, art: "unterkunft", was, betrag: u.betrag, formel: u.betrag != null ? `${mal(n, "Nacht", "Nächte")}: ${u.formel}` : null, quelle: preis ? preis.quelle : null, annahme: !!(preis && preis.annahme), ...(preis && preis.standard ? { standard: true } : null), fehlt: u.betrag != null ? null : `Preis der Unterkunft (${mal(n, "Nacht", "Nächte")})`, eingabe: u.betrag != null && !(preis && preis.standard) ? null : "nacht" });
   }
   for (const [f, v] of verstaerkung) {
     const std = v.min / 60, betrag = A.verstaerkung ? ct(std * A.verstaerkung) / 100 : null;
@@ -92,8 +93,8 @@ export function optionKosten(b, r, preise, annahme = {}) {
   for (const [eid, x] of r.roh.je) {
     const s = sicht.get(eid), e = jeVon(g, eid); if (!s || !e || r.roh.k.weg.has(eid)) continue;
     const alt = jeVon(vorher, eid), hat = (l, d) => !!l && liste(l.luecken).some((y) => y.domaene === d), wo = `${s.baustelle}, ${tagText(berlinTeile(s.segment.von).tag)}`;
-    if (hat(e, "fahrzeug") && !hat(alt, "fahrzeug")) dazu({ id: `fahrzeug:${eid}`, art: "fahrzeug", was: `Ersatzfahrzeug für ${wo}`, ...(A.fahrzeug ? { betrag: A.fahrzeug, formel: euro(A.fahrzeug), quelle: "deine Annahme", annahme: true } : { fehlt: "Preis des Ersatzfahrzeugs", eingabe: "fahrzeug" }) });
-    if (hat(e, "material") && !hat(alt, "material")) dazu({ id: `material:${eid}`, art: "material", was: `Material für ${wo}`, fehlt: "Preis des Materials" });
+    if (hat(e, "fahrzeug") && !hat(alt, "fahrzeug")) dazu({ id: `fahrzeug:${eid}`, art: "fahrzeug", was: `Ersatzfahrzeug für ${wo}`, ...(A.fahrzeug ? { betrag: A.fahrzeug, formel: euro(A.fahrzeug), quelle: "deine Annahme", annahme: true } : S0 ? { betrag: S0.fahrzeug.wert, formel: euro(S0.fahrzeug.wert), quelle: S0.fahrzeug.quelle, standard: true, eingabe: "fahrzeug" } : { fehlt: "Preis des Ersatzfahrzeugs", eingabe: "fahrzeug" }) });
+    if (hat(e, "material") && !hat(alt, "material")) dazu({ id: `material:${eid}`, art: "material", was: `Material für ${wo}`, ...(S0 ? { betrag: S0.material.wert, formel: `1 Stück × ${euro(S0.material.wert)}`, quelle: S0.material.quelle, standard: true } : { fehlt: "Preis des Materials" }) });
     const neu = new Set(liste(x.ersatz).map(String)), plan = new Set(liste(g.personal && g.personal.zuteilungen).filter((z) => z.engagementId === eid && z.fest).map((z) => String(z.ressourceId)));
     const ohne = (G) => new Set(liste(((G && G.betten && liste(G.betten.verdikte).find((y) => y.engagementId === eid)) || {}).naechte).flatMap((z) => liste(z.personen).filter((p) => p.art === "fehlt" || p.art === "doppelt").map((p) => `${p.person}§${z.iso}`)));
     const da = ohne(vorher);
@@ -102,14 +103,14 @@ export function optionKosten(b, r, preise, annahme = {}) {
   for (const [o, tage] of bett) { const [rid, ort] = o.split("§"); nacht(`bett2:${o}`, `Unterkunft ${nameVon(b, rid)} → ${ort}`, ort, tage); }
   const einmal = [...new Map(posten.map((p) => [p.id, p])).values()];   // la même personne, la même nuit, deux Schichten : une fois
   const fehlt = [...new Set(einmal.filter((p) => p.fehlt).map((p) => p.fehlt))], bekannt = einmal.reduce((s, p) => s + (p.betrag == null ? 0 : ct(p.betrag)), 0) / 100;
-  return { posten: einmal, bekannt, summe: fehlt.length ? null : bekannt, vollstaendig: !fehlt.length, fehlt, annahme: einmal.some((p) => p.annahme), eingaben: [...new Set(einmal.map((p) => p.eingabe).filter(Boolean))] };
+  return { posten: einmal, bekannt, summe: fehlt.length ? null : bekannt, vollstaendig: !fehlt.length, fehlt, annahme: einmal.some((p) => p.annahme), ...(einmal.some((p) => p.standard) ? { standard: true } : null), eingaben: [...new Set(einmal.map((p) => p.eingabe).filter(Boolean))] };
 }
 
 const fest = (n) => euro(n).replace(/ /g, "\u00a0");   // le nombre et son € ne se séparent pas (390)
 /** Les mots d'une carte : { zahl, text, stand }. Incomplet se dit ; « 0 € » seulement si chaque poste est connu. */
 export function kostenWort(k) {
   if (!k) return { zahl: "unbekannt", text: "Mehrkosten", stand: "unbekannt" };
-  if (k.vollstaendig) return k.bekannt || k.posten.length ? { zahl: fest(k.bekannt), text: k.annahme ? "Mehrkosten, mit deiner Annahme" : "Mehrkosten", stand: "voll" } : { zahl: "keine", text: "Mehrkosten", stand: "voll" };
+  if (k.vollstaendig) return k.bekannt || k.posten.length ? { zahl: fest(k.bekannt), text: k.annahme ? "Mehrkosten, mit deiner Annahme" : k.standard ? "Mehrkosten, mit Standardwerten geschätzt" : "Mehrkosten", stand: "voll" } : { zahl: "keine", text: "Mehrkosten", stand: "voll" };
   return { zahl: k.bekannt ? `ab ${fest(k.bekannt)}` : "unbekannt", text: `Mehrkosten unvollständig. Es fehlt: ${k.fehlt.join(", ")}`, stand: "teil" };
 }
 

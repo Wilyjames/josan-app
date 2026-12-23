@@ -22,7 +22,7 @@ import { maPlanbar, funktionsSchluessel, funktionenVon, psaUnterMindest, PRUEF_L
 import { antragWartetAufEntscheidung } from "../../antraege/logic.js";
 import { austrittSchichten } from "../../einsatzsteuerung/logic.js";
 import { onboardingListe } from "../../stammdaten/onboardingCheckliste.js";
-import { namensSchluessel } from "../../../lib/format.js";
+import { namensSchluessel } from "../../../lib/format.js"; import { anzeigeTag } from "../../../lib/dates.js";
 
 export const PLAN_HORIZONT = 42;       // six semaines de plan devant soi
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -98,7 +98,7 @@ export function nachweisZeilen({ art = "dokumente", mitarbeiter = [], maDokument
     else if (g.ablaufAm) {
       art2 = "ablauf"; ton = "rot";
       const vorbei = iso10(g.ablaufAm) < heute;
-      grund = med ? `Vorsorge fällig ${vorbei ? "seit" : "am"} ${kurz(g.ablaufAm)} — ${sch}` : `${vorbei ? "abgelaufen seit" : "läuft ab am"} ${kurz(g.ablaufAm)} — ${sch}`;
+      grund = med ? `Vorsorge fällig ${vorbei ? "seit" : "am"} ${anzeigeTag(iso10(g.ablaufAm))} — ${sch}` : `${vorbei ? "abgelaufen seit" : "läuft ab am"} ${anzeigeTag(iso10(g.ablaufAm))} — ${sch}`;
     } else { art2 = "pruef"; ton = "orange"; grund = med ? `Vorsorge-Nachweis nicht kontrolliert — ${sch}` : `${PRUEF_LABEL[g.pruef] || "nicht kontrolliert"} — ${sch}`; }
     zeilen.push({
       key: med ? `nw|${x.m.id}|vorsorge|${zeilen.length}` : `nw|${k}`, tag: tagKurz(erste.datum), klein: n1(x.schichten.length, "Schicht", "Schichten"),
@@ -219,22 +219,22 @@ export function unterweisungBefund({ mitarbeiter = [], schulungen = [], schichte
       const nach = sch.filter((s) => s.datum > bis);
       if (!nach.length) continue;
       zeilen.push({ key: `uw|${m.id}|${thema}`, tag: tagKurz(nach[0].datum), klein: n1(nach.length, "Schicht", "Schichten"), wer: m.name || "Person", was: thema, ton: "orange", art: "ablauf", datum: nach[0].datum, anzahl: nach.length, maId: m.id,
-        grund: `${bis < heute ? "abgelaufen seit" : "gilt nur bis"} ${kurz(bis)} — Schicht ${tagKurz(nach[0].datum)}`,
+        grund: `${bis < heute ? "abgelaufen seit" : "gilt nur bis"} ${anzeigeTag(iso10(bis))} — Schicht ${tagKurz(nach[0].datum)}`,
         warum: ["Die Unterweisung ist vor dieser Schicht zu erneuern. Gesperrt ist die Person dadurch nicht.", `${nach[0].funktion ? `Funktion ${nach[0].funktion}` : "Ohne Funktion im Plan"}${nach[0].baustelle ? ` · ${nach[0].baustelle}` : ""}`, nach.length > 1 ? `Danach ${n1(nach.length - 1, "weitere Schicht", "weitere Schichten")}` : ""].filter(Boolean) });
     }
   }
   zeilen.sort((a, b) => (a.art === b.art ? 0 : a.art === "ablauf" ? -1 : 1) || (a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : 0));
-  const rot = zeilen.filter((z) => z.art === "ablauf");   // 23.12 : aucune Sperre ne tient à une Unterweisung ; à renouveler, donc orange, jamais rouge
-  const gefaehrdet = rot.reduce((s, z) => s + z.anzahl, 0);
+  const abl = zeilen.filter((z) => z.art === "ablauf");   // 23.12 : aucune Sperre ne tient à une Unterweisung ; à renouveler, donc orange, jamais rouge
+  const gefaehrdet = abl.reduce((s, z) => s + z.anzahl, 0);
   return {
-    titel: rot.length ? `${n1(gefaehrdet, "Schicht", "Schichten")} nach dem Ende einer Unterweisung geplant` : ohne ? `${n1(ohne, "Person", "Personen")} im Plan ohne erfasste Unterweisung` : "Jede Unterweisung gilt bis zu den geplanten Schichten",
+    titel: abl.length ? `${n1(gefaehrdet, "Schicht", "Schichten")} nach dem Ende einer Unterweisung geplant` : ohne ? `${n1(ohne, "Person", "Personen")} im Plan ohne erfasste Unterweisung` : "Jede Unterweisung gilt bis zu den geplanten Schichten",
     ruhig: !zeilen.length,
     ruhigText: `Jede erfasste Unterweisung gilt bis zu den geplanten Schichten (${horizont} Tage)`,
     ruhigSub: "Ein Katalog der Pflicht-Unterweisungen ist nicht hinterlegt — fehlende Themen werden nicht gemessen.",
     sub: "Erfasste Unterweisungen gegen den Tag der Schicht. Ein Katalog der Pflicht-Unterweisungen ist nicht hinterlegt — welches Thema fehlt, wird nicht gemessen.",
     zahlen: [
       { n: gefaehrdet, text: "Schichten danach geplant", ton: gefaehrdet ? "orange" : "ok" },
-      { n: new Set(rot.map((z) => z.maId)).size, text: new Set(rot.map((z) => z.maId)).size === 1 ? "Person betroffen" : "Personen betroffen", ton: rot.length ? "orange" : "ok" },
+      { n: new Set(abl.map((z) => z.maId)).size, text: new Set(abl.map((z) => z.maId)).size === 1 ? "Person betroffen" : "Personen betroffen", ton: abl.length ? "orange" : "ok" },
       { n: ohne, text: "ohne Eintrag", ton: ohne ? "orange" : "ok" },
     ],
     zeilen,

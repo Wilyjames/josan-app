@@ -502,7 +502,10 @@ describe("règle « erledigt » (propriétaire 03.12) : réglé → sort du « �
 
   it("Abrechnung › Rechnungen et Tankbelege : la section « fait » d'hier descend dans « ✓ Erledigt » sous AN ; AUS : telle quelle", () => {
     const ra = lies("src/modules/ln/components/RechnungAbgleich.jsx");
-    expect(ra).toContain('<ErledigtHuelle n={zugeordnet.length} anker="ln.struktur.erledigt-rechnung"><Sec n="✓" t={`Zugeordnet (${zugeordnet.length})`}');
+    expect(ra).toContain('<ErledigtHuelle n={fertig.length} anker="ln.struktur.erledigt-rechnung"><Sec n="✓" t={`Zugeordnet (${fertig.length})`}');
+    // 23.12.2026 : une facture dont un jour attend son RE reste au-dessus, hors d'« Erledigt » (sous AN seulement)
+    expect(ra).toContain("const reOffene = lnStrukturAn() ? zugeordnet.filter((e) => !e.reGesetzt) : [], fertig = reOffene.length ? zugeordnet.filter((e) => e.reGesetzt) : zugeordnet;");
+    expect(ra.indexOf("{reOffene.length > 0 && <Sec")).toBeLessThan(ra.indexOf("<ErledigtHuelle n={fertig.length}"));
     expect(ra).toContain("</Sec></ErledigtHuelle>");
     const v = lies(VUE);
     expect(v).toContain('<ErledigtHuelle n={tankbelege.length - offen.length - vorschlaegeOffen.length} anker="ln.struktur.erledigt-tankbelege"><Sec n="🛠" t={`Tankbelege pro Baustellenkasten (${proKasten.length})`}');

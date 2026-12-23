@@ -17,8 +17,11 @@ import { realZustand } from "../../v2/ziel/lesen/realZustand.js";
 import { TAGE_STANDARD } from "../../v2/ziel/angespannt.js";
 import { TITEL } from "../../v2/ziel/varianten.js";
 import { plusTage, ueberlappt } from "../../v2/kern/index.js";
+import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 
 export const NICHT_GELESEN = "nicht gelesen";
+/** Le métier écrit en toutes lettres : « 275 » ne dit rien à personne. Un code inconnu reste tel quel. */
+export const berufName = (c) => (FUNKTIONS_KATALOG.find((k) => k.code === String(c)) || {}).name || String(c == null ? "" : c);
 export const BAND = "Nur durchgespielt: nichts wird im Einsatzplan geändert, nichts gebucht, nichts gesendet.";
 export const ZUSTAND_WORT = Object.freeze({ bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" });
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -61,7 +64,7 @@ export function kriseDurchspielen(stand, { heute, rolle = null, ziel = zielEcht,
     text: `Engste Nacht der Woche: ${a.datum}, ${a.schichten} ${a.schichten === 1 ? "Schicht" : "Schichten"}${baustellen.length ? ` (${baustellen.join(", ")})` : ""}.`,
   } : { datum: null, text: txt(n.text) || `${NICHT_GELESEN}: keine Nachtschicht in dieser Woche.` };
   const verstehen = a ? liste(a.funktionen).map((f) => ({ funktion: f.funktion, bedarf: f.bedarf, offen: f.offen, reserve: f.reserve, spielraum: f.spielraum,
-    text: `${f.funktion}: ${f.bedarf} gebraucht, ${f.offen} offen, ${f.reserve} frei in Reserve → Spielraum ${f.spielraum}.` })) : [];
+    text: `${berufName(f.funktion)}: ${f.bedarf} gebraucht, ${f.offen} offen, ${f.reserve} frei in Reserve → Spielraum ${f.spielraum}.` })) : [];
   const hinweise = liste(z.hinweise).map(ohneNullEuro).filter(Boolean);
   const da = new Map(liste(z.varianten).map((v) => [v.key, v]));
   //  Toujours TROIS cases (concept 9.3) : la variante que le moteur ne rend pas est dite, avec SA raison (ses hinweise), jamais remplie.
@@ -79,7 +82,7 @@ export function kriseDurchspielen(stand, { heute, rolle = null, ziel = zielEcht,
   return Object.freeze({
     gelesen: true, schreibt: false, kopie: true,
     ausgang, verstehen,
-    goulot: a && a.engpass ? `Engpass: ${a.engpass}. Fehlt dort eine Person, kann das ganze Team der Schicht nicht arbeiten.` : null,
+    goulot: a && a.engpass ? `Engpass: ${berufName(a.engpass)}. Fehlt dort eine Person, kann das ganze Team der Schicht nicht arbeiten.` : null,
     stoerung: n.stoerung ? txt(n.stoerung.text) : null,
     plaene, satz: ohneNullEuro(z.satz), hinweise,
     betraegeVerborgen: !!z.betraegeVerborgen,

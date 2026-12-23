@@ -7,7 +7,8 @@ import { seitenweit, seitenweiteRegeln } from "../../../scripts/lib/css-seitenwe
 // La liste fermée : le dernier bloc de l'écran sans marge basse. Aucun nom à donner (n'importe quel module) ; ne compte que lorsqu'un bloc
 // entre DIRECTEMENT dans `.content` / `.macontent`. Une règle de plus ici se justifie comme celle-ci.
 const BEKANNT = [".content>:last-child>:last-child", ".content>:last-child>:last-child>:last-child", ".content>:last-child>:nth-last-child(1 of :not(.print-title))",
-  ".content>:last-child>:nth-last-child(1 of :not(.print-title))>:last-child", ".macontent>:last-child>:last-child"];
+  ".content>:last-child>:nth-last-child(1 of :not(.print-title))>:last-child", ".macontent>:last-child>:last-child",
+  ".app-bg:has(.wm) *"];   // druck1223.js, dans « @media print » seulement : ne coûte rien à l'écran
 const dateien = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.name === "__tests__" ? [] : e.isDirectory() ? dateien(path.join(d, e.name)) : /\.(jsx?|css)$/.test(e.name) ? [path.join(d, e.name)] : []));
 
 describe("CSS : aucune règle ne vise toute la page", () => {

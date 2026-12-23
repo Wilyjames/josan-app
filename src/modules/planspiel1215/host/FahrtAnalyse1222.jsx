@@ -10,7 +10,7 @@ import { heuteIso } from "../../../lib/dates.js";
 import { appStand, appStandAbonnieren, appStandVersion } from "../../v2/anschluss/appStand.js";
 import { zeitDe } from "../../v2/ansicht/fahrgemeinschaft/fgEcht.js";
 import { fahrtErlaubt } from "./fahrtAnalyseOrt1222.js";
-import { fahrtRechnen, fahrtTage } from "./fahrtAnalyse1222.js";
+import { fahrtRechnen, fahrtSatz, fahrtTage } from "./fahrtAnalyse1222.js";
 import { fahrtLesen } from "./fahrtAnalyseLesen1222.js";
 import { tagText } from "./wennEinsModell1222.js";
 import { appOeffnen } from "./resteLesen1222.js";
@@ -46,8 +46,7 @@ export function FahrtOrtKarte({ d, tag, ort, gerechnet, start = [] }) {
   const r = useMemo(() => (ohne.length ? fahrtRechnen(d, tag, ort, { regeln: d.regeln, ohneFahrer: ohne }) : basis), [d, tag, ort, ohne, basis]);
   const fahrer = [...new Map([...basis.neu, ...r.neu].filter((a) => a.fahrer.id).map((a) => [a.fahrer.id, a.fahrer])).values()];
   const offen = basis.alt.length + r.neu.length > 0;
-  const satz = basis.stand === "nie" && basis.versorgt ? "Alle haben an diesem Tag schon eine Fahrt." : basis.stand === "anders" && !basis.neu.length ? `Der gespeicherte Vorschlag passt nicht mehr: ${basis.versorgt ? "Alle haben schon eine Fahrt" : "Zurzeit ergibt sich keine gemeinsame Fahrt"}.`
-    : basis.stand === "anders" && !basis.alt.length ? "Seit der letzten Analyse ist eine gemeinsame Fahrt möglich geworden." : basis.stand === "nie" ? "Für diesen Tag wurde noch nichts gerechnet." : basis.stand === "gleich" ? "Der gespeicherte Vorschlag passt noch." : `Der gespeicherte Vorschlag passt nicht mehr: ${basis.anders.join(" und ")} ${basis.anders.length === 1 && basis.anders[0] === "Fahrzeug" ? "hat" : "haben"} sich geändert.`;
+  const satz = fahrtSatz(basis);
   return (
     <div className="fa-ort" data-fahrt-ort={ort} data-stand={basis.stand}>
       <h3>{ort}</h3>

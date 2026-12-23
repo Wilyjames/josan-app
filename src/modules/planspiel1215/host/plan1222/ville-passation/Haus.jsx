@@ -30,10 +30,11 @@ export function ErgebnisRaum({ x, letzte = false }) {
 }
 const Zeile = ({ t, children, eng }) => <div><dt>{t}</dt><dd data-eng={eng ? "" : undefined}>{children}</dd></div>;
 
-function Zimmer({ d, x, name, ich, regler, springen, geaendert, zeigen }) {
+function Zimmer({ d, x, name, ich, regler, vertritt, springen, geaendert, zeigen }) {
   const [frage, setFrage] = useState(false), [antwort, setAntwort] = useState(null), [laeuft, setLaeuft] = useState(false);
-  const titel = (id) => { const r = d.raeume.find((y) => y.id === id); return r ? r.titel : id; }, w = d.wieder, darf = wiederPruefen(x, { ich, regler }), v = x.vertreter;
-  const tun = async () => { setLaeuft(true); const r = await wiederAufnehmen(x, { ich, regler }); setLaeuft(false); setFrage(false); setAntwort(r); if (r.ok && geaendert) geaendert(); };
+  const titel = (id) => { const r = d.raeume.find((y) => y.id === id); return r ? r.titel : id; }, w = d.wieder, darf = wiederPruefen(x, { ich, regler, vertritt }), v = x.vertreter;
+  const sperre = useRef(false);   // deux clics dans le même instant : un seul départ
+  const tun = async () => { if (sperre.current) return; sperre.current = true; setLaeuft(true); const r = await wiederAufnehmen(x, { ich, regler, vertritt }); sperre.current = false; setLaeuft(false); setFrage(false); setAntwort(r); if (r.ok && geaendert) geaendert(); };
   return (
     <aside className="vp-zimmer" aria-label={`Raum ${x.id}: ${x.titel}`} data-vp-zimmer={x.id}>
       <h4>{x.titel}</h4>
@@ -62,14 +63,14 @@ function Zimmer({ d, x, name, ich, regler, springen, geaendert, zeigen }) {
 }
 
 /** `dossiers` : dossiersFuer (null = pas lus). */
-export default function Haus({ dossiers, profil, ich = null, regler = null, name, springen, zeigen, geaendert, start = null }) {
+export default function Haus({ dossiers, profil, ich = null, regler = null, vertritt = null, name, springen, zeigen, geaendert, start = null }) {
   const ort = useRef(null), [wahl, setWahl] = useState(start && start.dossier), [raum, setRaum] = useState(start && start.raum);
   if (dossiers == null) return <p className="vp-leise">Dossiers: {NG}.</p>;
   if (!dossiers.length) return <p className="vp-leise">In diesem Haus liegt gerade kein offenes Dossier.</p>;
   const d = dossiers.find((x) => x.id === wahl) || dossiers[0];
   const x = d.raeume.find((r) => r.id === raum) || d.jetzt.find((r) => r.profil === profil) || d.jetzt[0] || d.raeume[0];
   return (
-    <div className="vp-dossier">
+    <div className="vp-doss">
       <div className="vp-tueren" role="group" aria-label="Dossiers in diesem Haus">
         {dossiers.map((o) => <button type="button" key={o.id} aria-pressed={o.id === d.id} data-eng={o.eng ? "" : undefined} data-vp-dossier={o.id} onClick={() => { setWahl(o.id); setRaum(null); }}>
           <b>{o.name}</b><span>{o.anlass ? `${o.anlass.replace(/_/g, " ")} · ` : ""}{ROLLE[o.rolle]}</span><span className="vp-punkte" aria-hidden="true">{o.raeume.map((r) => <i key={r.id} style={{ background: FARBE[r.stand] }} />)}</span></button>)}
@@ -80,7 +81,7 @@ export default function Haus({ dossiers, profil, ich = null, regler = null, name
           {d.raeume.map((r, i) => <li key={r.id} data-stand={r.stand} data-neben={i > 0 && d.raeume[i - 1].nr === r.nr ? "" : undefined}>
             <button type="button" aria-pressed={r.id === x.id} data-vp-raum={r.id} onClick={() => { setRaum(r.id); if (window.innerWidth < 800) requestAnimationFrame(() => { if (ort.current) ort.current.scrollIntoView({ block: "center", behavior: "smooth" }); }); }}><ErgebnisRaum x={r} letzte={i === d.raeume.length - 1} /><b>{wer(r, name)}</b><span>{wort(r)}</span></button></li>)}
         </ol>
-        <div ref={ort}><Zimmer key={`${d.id}#${x.id}`} d={d} x={x} name={name} ich={ich} regler={regler} springen={springen} geaendert={geaendert} zeigen={zeigen} /></div>
+        <div ref={ort}><Zimmer key={`${d.id}#${x.id}`} d={d} x={x} name={name} ich={ich} regler={regler} vertritt={vertritt} springen={springen} geaendert={geaendert} zeigen={zeigen} /></div>
       </div>
     </div>
   );

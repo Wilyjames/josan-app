@@ -1,0 +1,58 @@
+diff --git a/src/modules/zwillingNeu/ablaeufe/Ablaeufe.jsx b/src/modules/zwillingNeu/ablaeufe/Ablaeufe.jsx
+index 37e34d0..593511f 100644
+--- a/src/modules/zwillingNeu/ablaeufe/Ablaeufe.jsx
++++ b/src/modules/zwillingNeu/ablaeufe/Ablaeufe.jsx
+@@ -9,6 +9,8 @@ import { tt } from "../../../i18n.js";
+ import { berlinTag } from "../../../lib/dates.js";
+ import { Zn, ZnAbschnitt, ZnKnopf, ZnStand } from "../kern/Karten.jsx";
+ import { ablaeufeSicht, GRUPPEN, gruppeVon, katalogSicht, katalogSuchen, katalogEiner, meinSchritt, vorbereiten } from "./sicht.js";
++import { schirmFuer, SCHIRM_NAME } from "./gesten.js";
++import { DISPO_ALLOW } from "../../../lib/roles.js";
+ import { schirmOeffnen } from "../../planspiel1215/host/plan1222/ablaeufe/gesten.js";
+ import { zuerst as ZUERST, danach as DANACH, hoeren as HOEREN } from "./laden.js";
+ import { gemerkt, merken } from "./gemerkt.js";
+@@ -53,13 +55,13 @@ const GesteKnopf = ({ e, haupt, laeuft, onGeste }) => (
+   <Knopf art={haupt ? "prim" : null} data-geste={e.geste.art === "weitergeben" ? "abn-weitergeben" : `abn-${e.geste.art}`} data-schirm={e.geste.schirm} disabled={laeuft} onClick={() => onGeste(e)}>
+     <span>{tt(e.geste.text)}{e.geste.ort && !e.geste.text.startsWith(e.geste.ort) ? <small>{tt("unter")} „{tt(e.geste.ort)}“</small> : null}</span></Knopf>);
+ 
+-function Schritte({ schritte, wartet = false }) {
++function Schritte({ schritte, wartet = false, onSchirm = null }) {
+   return (
+     <ol className="abn-schritte">
+       {schritte.map((s) => (
+         <li key={s.nr} className="abn-schritt" data-s={s.stand}>
+           <span className="abn-nr" aria-hidden="true">{s.stand === "fertig" ? "✓" : s.nr}</span>
+-          <div><b>{s.titel}</b><p className="abn-klein">{[s.stand === "jetzt" ? tt(wartet ? "noch nicht weitergegeben" : "jetzt in Arbeit") : s.stand === "storniert" ? tt("storniert") : null, s.wer, s.fertigAm ? `${tt("fertig am")} ${s.fertigAm}` : s.frist ? `${tt("Frist")} ${s.frist}` : null].filter(Boolean).join(" · ")}</p></div>
++          <div><b>{s.titel}</b><p className="abn-klein">{[s.stand === "jetzt" ? tt(wartet ? "noch nicht weitergegeben" : "jetzt in Arbeit") : s.stand === "storniert" ? tt("storniert") : null, s.wer, s.fertigAm ? `${tt("fertig am")} ${s.fertigAm}` : s.frist ? `${tt("Frist")} ${s.frist}` : null].filter(Boolean).join(" · ")}</p>{onSchirm && s.schirm ? <Knopf art="text" data-geste="abn-schritt-schirm" data-schirm={s.schirm} onClick={() => onSchirm(s.schirm)}>{tt(SCHIRM_NAME[s.schirm])} {tt("öffnen")}</Knopf> : null}</div>
+         </li>))}
+     </ol>
+   );
+@@ -96,7 +98,9 @@ function Detail({ e, ja, mein, zurueck, onErledigt, laeuft, darf, onZurueck, onG
+   );
+ }
+ 
+-function Katalog({ einer, setEiner }) {
++function Katalog({ einer, setEiner, profil = null, oeffneSchirm = schirmOeffnen }) {
++  // « Das macht: … » et, si le profil courant a cet écran, le bouton qui y mène
++  const schirm = (s, a) => { const v = s.macht ? schirmFuer({ jetzt: s.titel, name: a.name, profile: [s.macht] }) : ""; return v && (!profil || (DISPO_ALLOW[profil] || []).includes(v)) ? v : null; };
+   const [wort, setWort] = useState(""), [bereich, setBereich] = useState(null), [mehr, setMehr] = useState(SEITE);
+   const bereiche = useMemo(() => katalogSicht(), []), treffer = useMemo(() => katalogSuchen(wort), [wort]);
+   const a = einer ? katalogEiner(einer) : null;
+@@ -104,7 +108,7 @@ function Katalog({ einer, setEiner }) {
+     <>
+       <Knopf art="text" onClick={() => setEiner(null)}>‹ {tt("Zum Katalog")}</Knopf>
+       <div><h2>{a.name}</h2><p className="abn-klein">{a.bereichName}</p></div>
+-      <section className="abn-kasten"><Schritte schritte={a.schritte.map((s) => ({ nr: s.nr, titel: s.titel, wer: s.funktionName, stand: "offen" }))} /></section>
++      <section className="abn-kasten"><Schritte schritte={a.schritte.map((s) => ({ nr: s.nr, titel: s.titel, wer: s.machtText ? `${tt("Das macht")}: ${s.machtText}` : s.funktionName, schirm: schirm(s, a), stand: "offen" }))} onSchirm={oeffneSchirm} /></section>
+       {a.folgt.map(katalogEiner).filter((x) => x && !x.lohn).length ? <section className="abn-kasten"><h3>{tt("Danach startet")}</h3><div className="abn-reihe">{a.folgt.map(katalogEiner).filter((x) => x && !x.lohn).map((x) => <Knopf key={x.id} onClick={() => setEiner(x.id)}>{x.name}</Knopf>)}</div></section> : null}
+     </>);
+   const b = bereich && bereiche.find((x) => x.id === bereich), liste = treffer || (b ? b.ablaeufe : null);
+@@ -179,7 +183,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
+         {[["laufend", s && s.gelesen ? `${tt("Laufend")} (${s.zahl})` : tt("Laufend")], ["katalog", tt("Katalog")], ...(weiteres ? [["mehr", tt("Vorschläge")]] : []), ...(neuer ? [["neu", "+ " + tt("Neu")]] : [])].map(([k, t]) => <button key={k} type="button" aria-label={k === "neu" ? tt("Neuer Ablauf") : undefined} aria-pressed={ansicht === k} data-ansicht={k} onClick={() => wechsel(k)}>{t}</button>)}
+       </nav> : null}
+       {meldung ? <p className="abn-meldung" data-fehler={meldung.fehler ? "" : undefined} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
+-      {ansicht === "katalog" ? <Katalog einer={einer} setEiner={(id) => { setEiner(id); nachOben(); }} /> : ansicht === "mehr" || ansicht === "neu" ? null : e
++      {ansicht === "katalog" ? <Katalog profil={profil} oeffneSchirm={oeffneSchirm} einer={einer} setEiner={(id) => { setEiner(id); nachOben(); }} /> : ansicht === "mehr" || ansicht === "neu" ? null : e
+         ? <Detail key={e.id} e={e} ja={ja ? <Suspense fallback={<p className="abn-klein" role="status">{tt("Wird gelesen …")}</p>}><KetteJa kette={ja.hand} porten={handPorten} onFertig={() => { holen(); }} onZu={() => setJa(null)} /></Suspense> : null} mein={meinSchritt(q, e.id, e.nr, ich)} onErledigt={(m, weiter) => tun((g) => g.weitergeben({ aufgabeId: m.aufgabeId, ich, heute, mitWeitergabe: weiter }), (r) => (weiter && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet."))} laeuft={laeuft || alt} darf={darf} zurueck={einzeln ? "Zurück" : "Alle laufenden Abläufe"} onZurueck={() => { setJa(null); return einzeln && onSchliessen ? onSchliessen() : setOffen(null); }} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
+           onGeste={geste} onAbbrechen={(x, grund) => tun((g) => g.abbrechen({ ketteId: x.id, grund, ich }), "Ablauf abgebrochen.")} />
+         : einzeln ? <><Knopf art="text" data-geste="abn-zurueck" onClick={() => (onSchliessen ? onSchliessen() : undefined)}>‹ {tt("Zurück")}</Knopf><p className="abn-kasten" role="status">{tt(!s ? "Wird gelesen …" : s.gelesen ? "Dieser Ablauf läuft nicht mehr." : "Dieser Ablauf ist nicht gelesen.")}</p></>

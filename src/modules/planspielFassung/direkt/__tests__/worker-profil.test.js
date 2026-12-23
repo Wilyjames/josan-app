@@ -2,7 +2,7 @@
 // médicales (Einsatzleitung, Teamleiter, QM …) passait pour complet, et « Nachweis noch nicht geprüft » disparaissait. Vrai motor.js ; seuls le client et l'antrieb sont faux.
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 const gesehen = vi.hoisted(() => [])
-vi.mock('../../../../supabase.js', () => { const leer = { data: [], error: null }, q = new Proxy(function () {}, { get: (_t, k) => (k === 'then' ? (ok) => ok(leer) : k === 'url' ? 'https://bank.test/rest/v1' : q), apply: () => q }); return { supabase: q } })
+vi.mock('../../../../supabase.js', () => { const leer = { data: [], error: null }, q = new Proxy(function () {}, { get: (_t, k) => (k === 'then' ? (ok) => ok(leer) : k === 'url' ? 'https://bank.test/rest/v1' : k === 'rest' ? { url: 'http://banc/rest/v1', fetch: async () => new Response('[]') } : q), apply: () => q }); return { supabase: q } })
 vi.mock('../../host/antrieb.js', async () => { const M = await import('../../../verwaltung/medizinUrteil.js'); return { antriebNeu: () => { gesehen.push([M.medizinProfil(), M.medizinVerdeckt()]); return { tabellen: async () => [], wecken: async () => {} } } } })
 import { motorStarten } from '../arbeiter/motor.js'
 import { VORRAT } from '../arbeiter/klient.js'   // le client réel du Worker pose cette réserve ; ici il est faux, elle ne lit rien

@@ -79,6 +79,11 @@ describe("③ les hôtes contre h90", () => {
   //  · ma:profil_ohne_akte_1223 (23.12., registre) dans ProfilMaquette.jsx : l'import et la garde devant « Profil nicht gefunden. ».
   const FREMD = {
     "src/modules/ma-profil/ProfilMaquette.jsx": [
+      // A4 (263dfa23bef, 23.12) : « Fahrzeug gesperrt » et sa raison sur la carte du trajet, même règle que le bureau
+      [" import { wagenDerFahrt } from \"../fahrgemeinschaft/wagenDerFahrt1223.js\";", "", 1],
+      [", wagen = lebt && fp && fp.geladen && !fp.lesefehler ? wagenDerFahrt({ bestand: fp, fg: f, fahrer: f.fahrer ? { id: f.fahrer.maId, name: f.fahrer.name } : null, datum: f.datum }) : null, zuFz = wagen && wagen.grund ? wagen : null;   // A4 23.12 : TÜV, atelier — la règle du bureau", ";", 1],
+      ["zuFz ? [\"r\", tt(\"Fahrzeug gesperrt\")] : ", "", 1],
+      ["\n            {zuFz && <small data-anker=\"ma-profil-fg-gesperrt\">{`⚠ ${zuFz.kennzeichen ? `${zuFz.kennzeichen}: ` : \"\"}${tt(zuFz.kurz)}. ${tt(\"So kann die Fahrt nicht stattfinden.\")}`}</small>}", "", 1],
       [', ohneAkteHilfeAn } from "../../ma/profilHilfen.js"; import { ProfilOhneAkte } from "./ProfilOhneAkte.jsx";', ' } from "../../ma/profilHilfen.js";', 1],
       ['if (!me && ohneAkteHilfeAn()) { kontoOhneAkteMelden("ma-profil", meId); return <ProfilOhneAkte toast={toast} nurLesen={!!viewAs} />; } /* ma:profil_ohne_akte_1223 */ ', "", 1],
     // MA-TELEFON (23.12.2026) : sans réseau, « gespeichert » et « gesendet » deviennent « Noch nicht gesendet » (wortOderWartet)

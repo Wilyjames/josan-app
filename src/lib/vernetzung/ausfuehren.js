@@ -10,7 +10,7 @@
 // ============================================================
 import { stufeFuer } from "./stufe.js"; import { sicherNichtBuero } from "./bueroTor1222.js";   /* fix:auftrag_nur_buero_1222 (AUS : rien) */
 import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
-import { gesteVon, gesteDeckel } from "./gesten.js"; import { ich } from "./ich.js"; import { alsZwilling } from "./pontHoerer.js";   // LOT 56
+import { gesteVon, gesteDeckel } from "./gesten.js"; import { ich } from "./ich.js"; import { alsZwilling } from "./pontHoerer.js"; import { hebungHalt } from "./plafonds1223.js";   // LOT 56
 import { stufe5An, stufe5Pruefen, stufe5Messen, STUFE5_TEXT } from "./stufe5.js";   // concept:v2_stufe5_messung_1220 (AUS : rien)
 import { jaVeraltetAn, entwurfGleich, JA_VERALTET_TEXT, OHNE_MIGRATION } from "./jaVeraltet1220.js";   // fix:v2_ja_veraltet_1220 (AUS : rien)
 import { schalterAn } from "../schalterKarte.js"; import { ABLAUF_DOMAENE } from "./domaenen.gen.js";   // fix:vernetzung_einmal_1223 · Stopp (Z2, 23.12)
@@ -30,6 +30,11 @@ export const AUFTRAG_PORTEN = Object.freeze({
   lesen: (a = {}) => (sicherNichtBuero() ? Promise.resolve({ fehler: true, code: "FREIGABE" }) : rpc("zwilling_auftraege_lesen", a)),
   bekannt: (a) => (sicherNichtBuero() ? Promise.resolve([]) : rpc("zwilling_auftraege_schluessel_lesen", a)),   // 23.12. : quels ordres existent déjà, en une fois (lauf.js)
   ja: (a) => rpc("zwilling_auftrag_ja", a),
+  gesehen: (a) => (sicherNichtBuero() ? Promise.resolve({ fehler: true, code: "FREIGABE" }) : rpc("zwilling_auftraege_gesehen", a)),   // C2-BLOCKADEN 23.12. (pflege1223.js) : appelées seulement clé AN
+  heben: (a) => rpc("zwilling_auftraege_heben", a),   // C2-PLAFONDS 23.12. (plafonds1223.js) : appelée seulement clé AN
+  hebungHalt: (a) => rpc("zwilling_auftrag_hebung_halt", a),
+  vorschlagJa: (a) => rpc("zwilling_auftrag_vorschlag_ja", a),
+  fehlerKlaeren: (a) => rpc("zwilling_auftrag_fehler_klaeren", a),
   nein: (a) => rpc("zwilling_auftrag_nein", a),
   erledigt: (a) => rpc("zwilling_auftrag_erledigt", a),
   rueckgaengig: (a) => rpc("zwilling_auftrag_rueckgaengig", a),
@@ -121,7 +126,7 @@ function vierAugenHalt(g, ctx) {
 }
 /** Exécute un ordre « faellig » par le geste enregistré, puis le marque. → { lief, status, grund? } */
 export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
-  if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  if (!ausfuehrerAn()) return { lief: false, grund: "aus" }; const halt1223 = await hebungHalt(auftrag, { porten }); if (halt1223) return halt1223;   // C2-PLAFONDS : fait relu, droit de la session ; seulement les sept pas relevés
   if (!auftrag || auftrag.status !== "faellig") return { lief: false, grund: "nicht_faellig" };
   const g = gesteVon(auftrag.geste);
   if (g && g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : l'ordre reste « faellig » pour une session qui a le droit ; AVANT de réserver
@@ -160,9 +165,15 @@ async function vorJaFragen(auftrag, ctx) {
   if (r && r.ja === true) return null;
   return { lief: false, grund: (r && r.grund) || "nicht_gelesen", text: (r && r.text) || "Nicht gelesen, was freigegeben würde: nichts ausgeführt." };
 }
+/** zwilling:ja_nur_zustaendige_1223 (Server, 662000) : die gelesene Zeile sagt, ob diese Person entscheiden darf, und sonst wer. Schalter AUS : die Felder fehlen → null. */
+export function nichtZustaendig(auftrag) {
+  if (!auftrag || auftrag.darf_entscheiden !== false) return null;
+  return { lief: false, grund: "nicht_zustaendig", text: auftrag.entscheidet || "Dein Profil entscheidet das nicht." };
+}
 /** « Ja » sur un ordre de niveau 3 : le serveur le rend « faellig », puis le geste s'exécute. */
 export async function jaSagen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  const zu = nichtZustaendig(auftrag); if (zu) return zu;
   const g = auftrag && gesteVon(auftrag.geste); if (g && g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : le Ja reste ouvert
   ctx = { ...ctx, mensch: true };   // la trace nomme cette personne (wer.js)
   const ohne = vierAugenHalt(g, ctx); if (ohne) return ohne;   // le Ja reste ouvert pour quelqu'un dont on sait le nom
@@ -192,9 +203,25 @@ async function jaFaellt(auftrag, entwurf, porten, { stufe, deckel, grund }) {
   }
   return { lief: true, stufe, effekt: EFFEKT[stufe], auftrag, deckel, grund, veraltet: { text: JA_VERALTET_TEXT, gespeichert } };
 }
+/** C2-BLOCKADEN 23.12. (clé zwilling:vorschlag_ja_1223) : une personne prend un Vorschlag ; le serveur le rend « faellig », puis le geste s'exécute. */
+export async function vorschlagAnnehmen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
+  if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  const zu = nichtZustaendig(auftrag); if (zu) return zu;
+  const r = await porten.vorschlagJa({ p_id: auftrag && auftrag.id });
+  return !r || r.fehler ? { lief: false, grund: "server", code: r ? r.code : "" } : auftragAusfuehren(r, ctx, porten);
+}
+/** Un ordre en erreur : « noch_einmal » l'exécute de nouveau, « verwerfen » le ferme. */
+export async function fehlerKlaeren(auftrag, wie, ctx = {}, porten = AUFTRAG_PORTEN) {
+  if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  const zu = nichtZustaendig(auftrag); if (zu) return zu;
+  const r = await porten.fehlerKlaeren({ p_id: auftrag && auftrag.id, p_wie: wie });
+  if (!r || r.fehler) return { lief: false, grund: "server", code: r ? r.code : "" };
+  return wie === "noch_einmal" ? auftragAusfuehren(r, ctx, porten) : { lief: true, status: r.status };
+}
 /** « Nein » / Einspruch / verwerfen (selon l'état, jugé au serveur). Aucune écriture métier. */
 export async function neinSagen(auftrag, grund = "", porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  const zu = String((auftrag && auftrag.schluessel) || "").startsWith("v2dossier:") ? null : nichtZustaendig(auftrag); if (zu) return zu;   // un dossier retire son propre ordre : le serveur juge
   const r = await porten.nein({ p_id: auftrag && auftrag.id, p_grund: grund || null });
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", code: r ? r.code : "" };
 }

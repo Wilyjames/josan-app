@@ -3,7 +3,7 @@ import { ART } from "../_vertrag.js";
 import { HandNein } from "../form.js";
 
 /** Une Stufe se dit par ce qu'elle fait, jamais par son seul numéro. */
-const STUFE = { 0: "« Aus » (Stufe 0)", 1: "« Er zeigt es nur » (Stufe 1)", 2: "« Er schlägt vor » (Stufe 2)", 3: "« Er fragt dich » (Stufe 3)", 4: "« Er macht es, du kannst widersprechen » (Stufe 4)", 5: "« Er macht es allein » (Stufe 5)" };
+const STUFE = { 0: "„Aus“ (Stufe 0)", 1: "„Er zeigt es nur“ (Stufe 1)", 2: "„Er schlägt vor“ (Stufe 2)", 3: "„Er fragt dich“ (Stufe 3)", 4: "„Er macht es, du kannst widersprechen“ (Stufe 4)", 5: "„Er macht es allein“ (Stufe 5)" };
 const OFFEN = "noch nicht festgelegt";   // la source est lue, la ligne n'existe pas : pas « nicht gelesen »
 const wort = (sorte, v, p) => (v === undefined ? "noch nicht festgelegt" : v === null || v === "" || v === "keine" ? "keine" : sorte === "vertretung" ? p.profilName(v) : sorte === "soll" ? `${String(v).replace(".", ",")} %` : sorte === "frist" ? `${v}` : STUFE[Number(v)] || `Stufe ${v}`);
 function regler(art, sorte, titel, keyVon, name) {

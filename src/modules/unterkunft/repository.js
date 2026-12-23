@@ -2366,7 +2366,7 @@ const _entscheidungen = {
   },
 };
 export const unterkunftEntscheidungRepository =
-  seriellesRepository(UNTERKUNFT_ENTSCHEIDUNG_KEY, _entscheidungen, { nurLesen: ["liste", "kandidatenListe"],
+  seriellesRepository(UNTERKUNFT_ENTSCHEIDUNG_KEY, _entscheidungen, { nurLesen: ["liste", "kandidatenListe", "beides"],
   wache: torWache("unterkunft"),
 });
 

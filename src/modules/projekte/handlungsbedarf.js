@@ -4,7 +4,7 @@
 //  pour mot ; alarmZentrale.js le réexporte, ses lecteurs ne changent pas. PUR.
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
-import { LN_STATUS } from "./tracker.js";
+import { LN_STATUS } from "./tracker.js"; import { rechnungHinweis } from "./rechnungOhneLv.js";
 
 /** Sans nom saisi, « Auftraggeber » est masculin ; un nom de société garde « der » (P1, 23.12). */ export const firmaMit = (fall, f) => (clean(f) && clean(f) !== "Auftraggeber" ? `${fall === "vom" ? "von der" : "der"} ${clean(f)}` : fall === "vom" ? "vom Auftraggeber" : "des Auftraggebers"); export const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 export const tag = (x) => { const s = String(x || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : null; };
@@ -28,7 +28,7 @@ export function handlungsbedarf(lz) {
     : [{ zeile1: "Keine kritischen Positionen", badge: "OK", zeile2: lz.prognoseVerlauf ? "Alle Positionen über der Warn-Schwelle · keine Prognose: noch zu wenig Verlauf" : "Alle Positionen über der Warn-Schwelle, Prognose gedeckt" }];   // Z1 V394 : « Prognose gedeckt » serait faux sans prognose (AN seulement)
   // 4e ligne : la PREMIÈRE facture « RE offen » (statut LN de tracker.js, E2) dans l'ordre de saisie.
   const offen = (lz.ln || []).filter((x) => x.status === LN_STATUS.RE_OFFEN);
-  let rechnung;
+  const hin = rechnungHinweis(lz); let rechnung = offen.length && !(hin && hin.badge === "RE fehlt") ? null : hin; if (rechnung) return { positionen, rechnung };   // 23.12.2026 : ein leeres LV ist nicht « bezahlt »
   if (offen.length) {
     const x = offen[0];
     const teile = [x.rechnungBrutto > 0 ? `${euro(R2(x.rechnungBrutto))} brutto` : null, tag(x.datum) ? `LN vom ${deDatum(tag(x.datum))}` : null,

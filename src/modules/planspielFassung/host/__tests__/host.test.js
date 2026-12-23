@@ -117,10 +117,10 @@ describe('antrieb', () => {
     const ng = gibAusfall.mock.calls[0][0].nichtGelesen; expect(ng).toContainEqual({ was: 'Fälle', grund: 'wird gelesen' }); expect(ng.filter((x) => x.was === 'Zahlen der Stadt')).toMatchObject([{ grund: 'keine Antwort vom Server' }])
     expect(letzte().erst).toBeUndefined(); expect(JSON.stringify(letzte().nichtGelesen)).not.toMatch(/wird gelesen/); a.stop()
   })
-  it('der Server fällt MITTEN im Durchgang aus: sofort gesagt, nicht erst am Ende ; ein einzelner Schlüssel heißt nicht „Server weg“', async () => {
+  it('der Server fällt MITTEN im Durchgang aus: sofort gesagt, nicht erst am Ende ; schon ein einzelner Schlüssel lässt nachfragen, ob der Server antwortet (buehne.js)', async () => {
     let keys = ['state:a'], tor = null; const gibAusfall = vi.fn(), kaputt = (k) => { throw Object.assign(new Error('Failed to fetch: nur die Kopie des Geräts'), { kopie: k }) }
     const { a, letzte, wach } = bau([T('zahlen', [], ['ZAHLEN'], ['ta'], async () => (tor ? kaputt(keys) : { ZAHLEN: 1 })), T('d1', ['ZAHLEN'], ['D1'], [], async () => ({ D1: 1 })), T('langsam', [], ['L'], ['ta'], async () => { if (tor) await tor; return { L: 1 } })], { gibAusfall })
-    await a.wecken(); expect(gibAusfall).not.toHaveBeenCalled(); expect(letzte().weg).toBe(false); let auf; tor = new Promise((r) => { auf = r }); await wach('ta'); await ruhe(); expect(gibAusfall.mock.calls.at(-1)[0]).toMatchObject({ weg: false, nichtGelesen: [{ was: 'Zahlen der Stadt', grund: 'keine Antwort vom Server' }] }); auf(); await ruhe(); await ruhe()
+    await a.wecken(); expect(gibAusfall).not.toHaveBeenCalled(); expect(letzte().weg).toBe(false); let auf; tor = new Promise((r) => { auf = r }); await wach('ta'); await ruhe(); expect(gibAusfall.mock.calls.at(-1)[0]).toMatchObject({ weg: true, nichtGelesen: [{ was: 'Zahlen der Stadt', grund: 'keine Antwort vom Server' }] }); auf(); await ruhe(); await ruhe()
     keys = ['a', 'b', 'c', 'd', 'e']; tor = Promise.resolve(); await wach('ta'); await ruhe(); await ruhe(); expect(gibAusfall.mock.calls.at(-1)[0].weg).toBe(true); expect(letzte().weg).toBe(true); tor = null; await wach('ta'); await ruhe(); await ruhe(); expect(letzte()).toMatchObject({ weg: false, nichtGelesen: [] }); a.stop()
   })
   it('die Bausteine laden nicht: gesagt, ohne Uhrzeit zu erfinden ; der nächste Versuch gelingt', async () => {
@@ -131,13 +131,17 @@ describe('antrieb', () => {
 
 describe('bühne', () => {
   const voll = (x = 1) => new Map([...START_BRAUCHT, ...STUECKE.map((k) => 'Z_' + k)].map((n) => [n, { n }]).concat([ ['D1', { x, t: '1.250,50 € offen' }], ['BAU', { geheim: 1 }]]))
-  function welt({ letzte = null, wer = 'konto-1', k = 'gf', werJetzt, lebt, netzDa } = {}) {
+  function welt({ letzte = null, wer = 'konto-1', k = 'gf', werJetzt, lebt, netzDa, rechte } = {}) {
     const W = { bilder: [], post: [], G: null, zu: vi.fn(), holen: vi.fn(async () => letzte), ablegen: vi.fn(async () => null) }, A = W.A = { wecken: vi.fn(async () => {}), tabellen: async () => ['schichten'], stop: vi.fn() }; W.H = { zustand: () => ({ netz: W.netz || 'live' }), stop: vi.fn() }
-    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzte: { holen: W.holen, ablegen: W.ablegen }, ursprung: 'https://a.de', wer, ...(werJetzt ? { werJetzt } : {}), ...(lebt ? { lebt } : {}), ...(netzDa ? { netzDa } : {}), ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
+    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzte: { holen: W.holen, ablegen: W.ablegen }, ursprung: 'https://a.de', wer, ...(werJetzt ? { werJetzt } : {}), ...(lebt ? { lebt } : {}), ...(netzDa ? { netzDa } : {}), ...(rechte ? { rechte } : {}), ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
     W.fenster = { PSBUEHNE: {}, postMessage: (d, o) => { expect(o).toBe('https://a.de'); W.post.push(d) } }; W.el = { contentWindow: W.fenster }; W.B.rahmenSetzen(W.el)
     W.von = (art, x) => W.B.nachricht({ origin: 'https://a.de', source: W.fenster, data: { ...x, von: 'josan-planspiel', art } }); W.b = () => W.bilder.at(-1); W.art = (a) => W.post.filter((d) => d.art === a); W.pass = (werte, gelesen, ng = []) => { W.G.arbeitet(true); W.G.gib({ gelesen, werte, nichtGelesen: ng, lesung: { gelesen, fehlt: [] } }); W.G.arbeitet(false) }; return W
   }
   const L3 = (k, geld = true, tank = geld) => JSON.stringify({ x: 1, profil: { liste: [], ich: { k, darf: [k], geld, tank } } }), L = { d1: 'a', d2: 'b', d3: L3('gf'), gelesen: 11000 }
+  it('wer was darf, reist mit den Daten: schon in der Stadt von vorher, und immer nach dem Stand von jetzt', async () => {
+    let R = { lesen: true, simulieren: true }; const W = welt({ letzte: L, rechte: () => R }), r = () => JSON.parse(W.art('stand').at(-1).d3).planspielRechte; await W.B.los(); W.von('bereit'); expect(r()).toEqual(R); R = { lesen: true, simulieren: false }; W.pass(voll(), 50000); expect(r()).toEqual(R); W.B.stop()
+    const O = welt({ letzte: L }); await O.B.los(); O.von('bereit'); expect(JSON.parse(O.art('stand').at(-1).d3)).not.toHaveProperty('planspielRechte'); O.B.stop()
+  })
   it('gelesen wird sofort, wenn nichts da ist ; eine Stadt von vorher steht zuerst, höchstens 5 Sekunden lang', async () => {
     const leer = welt(); await leer.B.los(); expect(leer.A.wecken).toHaveBeenCalledTimes(1); leer.B.stop()
     const W = welt({ letzte: L }); await W.B.los(); W.von('bereit'); expect(W.A.wecken).not.toHaveBeenCalled(); vi.advanceTimersByTime(4999); expect(W.A.wecken).not.toHaveBeenCalled(); vi.advanceTimersByTime(1); expect(W.A.wecken).toHaveBeenCalledTimes(1); W.B.stop()
@@ -177,6 +181,11 @@ describe('bühne', () => {
     vi.advanceTimersByTime(FRAGE_MS); W.G.gibAusfall(aus); await ruhe(); expect(lebt).toHaveBeenCalledTimes(2); vi.advanceTimersByTime(FRAGE_MS); expect(P()).toMatchObject({ verbunden: false, netz: 'weg' }); antwort(true); await ruhe(); expect(P().verbunden).toBe(true)
     vi.advanceTimersByTime(FRAGE_MS); W.G.gibAusfall(aus); await ruhe(); antwort(false); await ruhe(); expect(P().verbunden).toBe(false); W.pass(voll(2), 60000); expect(P().verbunden).toBe(true)
     W.G.gibAusfall(aus); await ruhe(); W.B.stop(); expect(vi.getTimerCount()).toBe(0)
+  })
+  it('einmal unterbrochen, dann bleibt nur ein Schlüssel gefallen: antwortet der Server wieder, sagt die Seite es, auch wenn der Durchgang noch etwas Gefallenes nennt', async () => {
+    let da = false; const lebt = vi.fn(async () => da), W = welt({ lebt }), P = () => W.art('puls').at(-1), aus = { nichtGelesen: [{ was: 'Kosten' }], weg: true }
+    await W.B.los(); W.von('bereit'); W.pass(voll(), 50000); W.G.gibAusfall(aus); await ruhe(); expect(P().verbunden).toBe(false); W.G.gibAusfall(aus); await ruhe(); expect(P().verbunden).toBe(false)
+    da = true; W.G.gibAusfall(aus); await ruhe(); expect(P().verbunden).toBe(true); expect(W.art('stand').at(-1).nichtGelesen).toEqual([{ was: 'Kosten' }]); W.B.stop()
   })
   it('erste Öffnung in zwei Schritten: die Stadt steht, aber nur die ganze Lesung wird aufbewahrt', async () => {
     const W = welt(); await W.B.los(); expect(W.G.inZweiZeiten()).toBe(true); W.von('bereit'); const erst = { gelesen: 5, werte: new Map([['D1', {}], ['D2', { wird: 1 }], ['Z_kern', {}]]), nichtGelesen: [{ was: 'Fälle', grund: 'wird gelesen' }], lesung: null, erst: true }; W.G.gib(erst)

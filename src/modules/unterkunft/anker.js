@@ -85,6 +85,7 @@ export const UNTERKUNFT_ENTSCHEIDUNG_ANKER = Object.freeze([
   "unterkunft-entscheidung.fall.suche.fiche",
   "unterkunft-entscheidung.fall.tankgeld",
   "unterkunft-entscheidung.fall.unterkunft",
+  "unterkunft-entscheidung.fall.standardwert",
   "unterkunft-entscheidung.fall.verbund",
   "unterkunft-entscheidung.fall.zuordnen",
   "unterkunft-entscheidung.fall.zuruecknehmen",

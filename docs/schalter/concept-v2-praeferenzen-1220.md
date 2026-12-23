@@ -69,3 +69,9 @@ véhicule, matériel, bureau, projet sans effet, mauvaise portée, jamais une co
 
 ## Standardwerte
 Aucune valeur à régler. Préférences non pondérées (chaque préférence tenue compte 1) ; lecture au plus toutes les 5 min.
+
+## Dans la page du Planspiel aussi (L12, 23.12.2026)
+Avec `fix:planspiel_l14_ecrans_v2_1221`, la même clé allume `src/modules/planspielFassung/vorlieben/VorliebenEmpfang.jsx`. Dans la page : « Simulation » › « Der beste Plan » ›
+« Vorlieben (nur bei Gleichstand) ». Une préférence (véhicule ou personne, partout ou pour une Baustelle) s'essaie d'abord dans la Probe, sans rien écrire. « In der App speichern » et
+« In der App löschen » (demandé deux fois) appellent `v2_praeferenz_setzen` et `v2_praeferenz_loeschen` ; les préférences enregistrées s'appliquent d'elles-mêmes au calcul de la page
+(`plan1222/optimum`, dernier critère seulement). Material et Projekt : comptés, sans effet. Lecture à l'ouverture de la page (`v2_praeferenzen_lesen`). Banc : `planspielFassung/vorlieben/__tests__/vorlieben-seite-1223.test.js`.

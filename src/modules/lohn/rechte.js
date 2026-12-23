@@ -20,6 +20,7 @@
 // ============================================================
 import { schreibRollen, SCHREIB_BEREICHE, DROLE_LABEL } from "../../lib/roles.js";
 import { tt } from "../../i18n.js";
+import { paieGesperrt } from "../../lib/rechteSpeicher.js"; import { kontoProfile } from "../../lib/lohnKontoProfile.js";
 
 /** La liste de la maison pour la paie — celle que la décision C5 nomme, et
  *  celle que `abschluss` / `buero` portent déjà dans la matrice. */
@@ -28,7 +29,7 @@ export const LOHN_STANDARD = ["master", "chefin", "lohn"];
 /** Les profils qui écrivent dans un domaine de paie : la matrice si elle
  *  connaît le domaine (surcharge comprise), la liste de la maison sinon. */
 export function lohnSchreibRollen(bereich, schreibRechte) {
-  if (SCHREIB_BEREICHE[bereich]) return schreibRollen(bereich, schreibRechte);
+  if (SCHREIB_BEREICHE[bereich]) return schreibRollen(bereich, schreibRechte).filter((r) => !paieGesperrt(bereich, [r]));   // C2-ROLLEN16 23.12. : sans `lohn.write`, le serveur refuse — ni offert, ni nommé comme « darf »
   const roh = schreibRechte && schreibRechte[bereich];
   if (Array.isArray(roh) && roh.length) {
     const g = roh.filter((r) => typeof r === "string" && r);
@@ -39,7 +40,7 @@ export function lohnSchreibRollen(bereich, schreibRechte) {
 
 /** Ce profil peut-il écrire dans ce domaine de paie ? */
 export const darfLohn = (bereich, drole, schreibRechte) =>
-  lohnSchreibRollen(bereich, schreibRechte).includes(drole);
+  kontoProfile(drole).some((d) => lohnSchreibRollen(bereich, schreibRechte).includes(d));   // l'union des profils du compte, comme le serveur
 
 // ============================================================
 //  05.09.2026 · S19 — LE REFUS NOMME LE DROIT, PAS LE MÉTIER.

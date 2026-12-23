@@ -16,6 +16,7 @@ import { PROJEKTE_QK } from "../../repository.js";
 import { lnProjektBueroSetzen } from "../../../ln/projektBuero.js";
 import { lnMailSetzen, lnMailLadenErsetzen, lnMailAufrufErsetzen } from "../../lnVersand/lnVersandDaten.js";
 import { phaseCStand } from "../../../../lib/phasec.js";
+import { heuteSetzen } from "../../lnVersand/lnMailErsatz.js";
 import FIX from "./lnVersandFixtur.json";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import ProjekteBereich from "../../components/ProjekteBereich.jsx";
@@ -24,10 +25,13 @@ import { schriftAnwenden } from "../../../../lib/ui-schrift.js";   // comme appl
 const NAV = [["PROJEKTMANAGEMENT", [["projekte", "Projekte & Nachträge", null]]]];   // l'entrée de App (NAVG) pour la vue
 
 setDemo(true);
+// ?ersatz=1 (C2-EINSTELLEN W10) : la zuständige Adresse est en congé, la Vertretung absente, une adresse du LN-Management est prête
+const ERSATZ = new URLSearchParams(location.search).get("ersatz") === "1";
+const HEUTE = ["leitung.a", "leitung.b", "leitung.c", "ln.management"].map((x) => ({ adresse: x + "@example.com", weg_heute: x === "leitung.a", ln_management: x === "ln.management" }));
 lnProjektBueroSetzen(true); lnMailSetzen(true);
 lnMailLadenErsetzen(new URLSearchParams(location.search).get("fehler") === "1"
   ? async () => { throw Object.assign(new Error("JWT expired"), { code: "PGRST301" }); }   // ?fehler=1 : le chargement échoue (boîte d'erreur, revue M3 #23)
-  : async () => ({ absender: FIX.ln_mail_absender, einstellungen: FIX.ln_mail_einstellungen, versand: FIX.ln_mail_versand,
+  : async () => ({ absender: ERSATZ ? heuteSetzen([...FIX.ln_mail_absender, { id: 4, adresse: "ln.management@example.com", testmail_status: "ok", abwesend: false, aktiv: true }], HEUTE) : FIX.ln_mail_absender, einstellungen: FIX.ln_mail_einstellungen, versand: FIX.ln_mail_versand,
   versandLn: FIX.ln_mail_versand_ln, eingang: FIX.ln_mail_eingang, verlauf: FIX.ln_mail_einstellungen_verlauf, verpasst: FIX.ln_mail_termin_lauf }));
 // l'edge ln-mail simulée (aucun réseau) : « vorschau » rend un aperçu inventé ; tout envoi est refusé (boîte d'erreur)
 // P5 23.12 : « lage » inventée, de la forme rendue par l'edge ; ?lage=netz : la fonction de bord ne répond pas ; ?lage=recht : 403
@@ -48,7 +52,7 @@ lnMailAufrufErsetzen(async (aktion, werte) => (window.__rufe.push({ aktion, ...w
   ? { ok: true, vorschau: { betreff: "Leistungsnachweis Projekt Muster [LN K-2026-0001]", text: "Guten Tag,\nanbei der Leistungsnachweis (erfunden)." }, abgewiesen: [] }
   : { ok: false, meldung: "Keine Berechtigung." });
 _readFromFuerBank({ "ln:mail_ms_1203": "an", "ln:projekt_buero_1203": "an", "auth:einladung_ms_1203": "an",
-  "ui:entete_modell_1123": "an", "ui:entete_alle_1123": "an", "ln:struktur_1203": "an", "ui:zentrale_kopf": "an" });
+  "ui:entete_modell_1123": "an", "ui:entete_alle_1123": "an", "ln:struktur_1203": "an", "ui:zentrale_kopf": "an", ...(ERSATZ ? { "ln:mail_ersatz_lnb_1223": "an", "ln:mail_regeln_1204": "an" } : {}) });
 const q = new URLSearchParams(location.search);
 if (q.get("theme") === "system") delete document.documentElement.dataset.theme;   // ?theme=system : le thème suit prefers-color-scheme (revue train16 R3)
 else document.documentElement.dataset.theme = q.get("theme") === "dark" ? "dark" : "light";

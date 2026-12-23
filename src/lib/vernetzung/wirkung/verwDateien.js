@@ -43,7 +43,7 @@ export function wocheEnde(tag) {
   const m = t.match(/^\d{2}\.\d{2}-(\d{2})\.(\d{2})\.(\d{2})$/);
   return m ? `20${m[3]}-${m[2]}-${m[1]}` : null;
 }
-const monateZurueck = (tag, n) => { const d = new Date(`${tag}T12:00:00Z`); d.setUTCMonth(d.getUTCMonth() - n); return d.toISOString().slice(0, 10); };
+const monateZurueck = (tag, n) => { const d = new Date(`${tag}T12:00:00Z`); const j = d.getUTCDate(); d.setUTCMonth(d.getUTCMonth() - n); if (d.getUTCDate() !== j) d.setUTCDate(0); return d.toISOString().slice(0, 10); };
 const A = { ablage: "D4.dateien.lnPostfachAblage", rueck: "D4.dateien.lnRueckbau", tank: "D4.dateien.tankbelegPostfach", foto: "D4.dateien.fotoDossier",
   status: "D4.dateien.datencenterStatus", speicher: "D4.dateien.speicherFreigeben", au: "D4.dateien.auFreigeben" };
 const nur = (id, ablauf, schritt, text, grund) => ({ id, ablauf, schritt, text, entwurf: () => ({}), deckel: 1, deckelGrund: grund });

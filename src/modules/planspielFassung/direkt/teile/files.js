@@ -19,9 +19,9 @@ export const teil = {
     const da = ZU.zustandStand(), alter = da && da.gelesenAm ? K.jetzt - Date.parse(da.gelesenAm) : Infinity
     const [stand, buero, katalog] = await Promise.all([alter < JUNG_MS ? da : LA.zustandLesen({ an: () => true }), rpc(K, 'zwilling_buero_offen_lesen').then((r) => r, () => null), K.einmal('zwilling_katalog_lesen', () => rpc(K, 'zwilling_katalog_lesen'))])
     if (!stand) throw new Error('Offene Fälle: nicht gelesen')
-    const nurRecht = SK.schalterAn(EN.NUR_RECHT_SCHALTER) === true, memo = new Map()
+    const nurRecht = SK.schalterAn(EN.NUR_RECHT_SCHALTER) === true, werKann = SK.schalterAn(EN.WER_KANN_SCHALTER) === true, memo = new Map()
     // les profils qui reçoivent une règle : ceux qui atteignent son écran (la règle avec laquelle l'app publie)
-    const inhaberVon = (regel) => { if (!memo.has(regel)) { const r = EN.regelVon(regel); memo.set(regel, r ? D.PROFILE.filter((q) => (RL.ansichtenVon(q) || []).includes(EN.zielFuer(regel, q)) && (!nurRecht || !r.nurRecht || RS.rechtOderStandard(r.nurRecht, q, r.nurFuer))) : []) } return memo.get(regel) }
+    const inhaberVon = (regel) => { if (!memo.has(regel)) { const r = EN.regelVon(regel); memo.set(regel, r ? D.PROFILE.filter((q) => (RL.ansichtenVon(q) || []).includes(EN.zielFuer(regel, q)) && (werKann && r.werKann ? r.werKann.some((x) => RS.rechtOderStandard(x, q, r.werKannFuer)) : !nurRecht || !r.nurRecht || RS.rechtOderStandard(r.nurRecht, q, r.nurFuer))) : []) } return memo.get(regel) }
     const { je, ohneInhalt, ungeprueft } = listenJeProfil({ profile: D.PROFILE, ich: stand.ich, eigen: stand.fakten, buero: buero ? buero.offen : [], katalog: { ...katalog, zeilen: (katalog.zeilen || []).map((z) => ({ id: z.id, v: ST.profileDerZeile(z.v) })) }, inhaberVon, geschuetzt: ZU.GESCHUETZT })
     const FILES = {}, leitung = Q2.istLeitung(K.profil)
     for (const p of D.PROFILE) {

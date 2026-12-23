@@ -5,6 +5,7 @@
 //  celle que la ville a déjà lue (app._q.meinZwilling) ; les verdicts passent par la porte filtrée (anschluss/lageTor.js).
 //  Seule lecture en plus : les objectifs du jour, par la porte de l'écran d'aujourd'hui (tagesbericht/zieleQuelle.js).
 // ============================================================
+import { modiNetzAn } from "./tor.js";
 import { KNOTEN, NICHT_GELESEN, stdText } from "./modell.js";
 
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -19,6 +20,8 @@ export function betroffen(d) {
   return `${stdText(d.stunden)} betroffen${d.offen.length > 1 ? ", weitere Bedingung offen" : d.ungeprueft.length ? ", weitere Bedingung nicht geprüft" : ""}`;
 }
 
+/** AU-5.15 : l'urgence critique, puis les heures en jeu, puis l'échéance (l'ordre reçu). */
+const nachWert = (l) => { const std = (x) => (x.dienst && x.gewinn ? x.dienst.stunden || 0 : 0), rang = (x) => (x.art === "alarm" && x.dringend ? 2 : x.dringend ? 1 : 0); return l.map((x, i) => [x, i]).sort(([a, i], [b, j]) => rang(b) - rang(a) || std(b) - std(a) || i - j).map(([x]) => x); };
 /**
  * Le bloc « Mein Platz ». `mz` : mzModell ; `schirm` : ersterSchirm (+ alertes) ; `ziel` : tagesziel ; `daten` : la part de la personne.
  * Les actions gardent leur ordre ; la liste entière reste consultable ; un zéro dit son périmètre ; une lecture incomplète n'est jamais un zéro.
@@ -29,7 +32,7 @@ export function platzBild({ mz, schirm, ziel, daten = null, dienste = [], profil
     return { key: x.key, titel: a ? `${a.verb} · ${a.baustelle}` : x.titel, was: a ? a.was : null, frist: x.fristText, rest: a ? a.restText : null, ergebnis: x.ergebnis, dringend: !!x.dringend,
       verb: x.verb, fuer: x.funktion && a ? x.funktion : null, fall: a, bau: d ? d.bau : null, dienst: d, gewinn: betroffen(d), unsicher: a ? a.unsicher : null, ort: a ? ortDer(a) : `prof.${profil}`, art: x.art }; };
   // trois actions au plus ; seule une alerte obligatoire urgente passe outre (10.4). Le reste, urgent compris, suit dans « Alle anzeigen »
-  const kopf = schirm.prioritaer.map(mit), oben = kopf.filter((x, i) => i < 3 || (x.art === "alarm" && x.dringend)), schon = new Set(kopf.map((x) => x.key));
+  const alleKopf = schirm.prioritaer.map(mit), kopf = modiNetzAn() ? nachWert(alleKopf) : alleKopf, oben = kopf.filter((x, i) => i < 3 || (x.art === "alarm" && x.dringend)), schon = new Set(kopf.map((x) => x.key));
   const rest = [...kopf.filter((x) => !oben.includes(x)), ...[...v2.entries()].filter(([k]) => !schon.has(k)).map(([key, a]) => mit({ key, fristText: a.fristText, ergebnis: a.ergebnis, dringend: a.dringend, verb: a.verb, funktion: a.fuer, art: "v2" }))];
   const fremd = Math.max(0, schirm.eigene - oben.length - rest.length);
   const gelesen = !!daten && !daten.fehler, offen = !schirm.vollstaendig || !!mz.unvollstaendig || schirm.pflichtGelesen === false;

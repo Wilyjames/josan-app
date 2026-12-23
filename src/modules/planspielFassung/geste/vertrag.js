@@ -19,6 +19,8 @@ export const KANAL = "josan-planspiel", VERSION = 1, ABLAGE = "josan-planspiel-g
 export const PROFILE = Object.freeze(["einsatzleiter", "teamleiter", "projektmanager", "fuhrpark", "fahrgemeinschaft", "material", "lnb", "verwaltung", "qm", "unterkunft", "kraftstoff", "statistiker", "chefin"]);   // jamais la paie
 const MAX = 60, MAX_OFFEN = 300, SPERRT = ["unterkunft", "fuhrpark", "fahrgemeinschaft"], TAG = /^\d{4}-\d{2}-\d{2}$/;
 const text = (v, n = 200) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "");
+/** Trop long : coupé entre deux mots, et on le voit (« … » ; avant : « Mitarbei »). */
+export const ganzeWorte = (t, n) => (t.length <= n ? t : `${t.slice(0, n - 2).replace(/[\s,;:(]*\S*$/, "")} …`);
 const liste = (v, n = MAX) => (Array.isArray(v) ? v.slice(0, n) : []);
 const nein = (grund) => ({ ok: false, grund });
 
@@ -50,7 +52,7 @@ export function wahlLesen(roh) {
     return { profil: x.profil, text: text(x.text, 500), z, hand, name: text(x.name, 60), titel: text(x.titel, 160), ids: Array.isArray(x.ids) ? x.ids.filter((i) => ort(i)) : null, sperrt: z === "x" || (z === "f" && SPERRT.includes(x.profil)) };
   });
   if (!schichten.length && !offen.length) return nein("Dieser Vorschlag hat keinen Schritt, den die App machen kann.");
-  return { ok: true, wahl: { ruf, titel: text(roh.titel, 120) || "Vorschlag aus dem Leitwerk", grund: text(roh.grund, 400), stand: text(roh.stand, 60), schichten, faelltAus, offen } };
+  return { ok: true, wahl: { ruf, titel: text(roh.titel, 120) || "Vorschlag aus dem Leitwerk", grund: ganzeWorte(text(roh.grund, 2000), 400), stand: text(roh.stand, 60), schichten, faelltAus, offen } };
 }
 /** Le message d'une page pleine, gardé dans sessionStorage : pris UNE fois, et seulement s'il est récent (dix minutes). Le trouver dit toujours ce qu'il en est. */
 export function ablageNehmen(sp, jetzt = Date.now()) {
@@ -67,3 +69,12 @@ export function vonDerSeite(e, w = window) {
   try { return !!r && /^\/planspiel-fassung(\/|$)/.test(r.contentWindow.location.pathname); } catch { return false; }
 }
 export const antwort = (ruf, stand, satz = "") => ({ kanal: KANAL, v: VERSION, art: "stand", ruf: text(ruf, 80), stand, satz });
+/** Les phrases entières au début d'un texte ; « Std. » n'en finit pas une. Sans regard en arrière (lookbehind) : un iPhone d'avant iOS 16.4 ne lirait plus ce fichier du tout. */
+const ganzeSaetze = (t) => { const e = [...t.matchAll(/\.(?=\s+[A-ZÄÖÜ])/g)].map((m) => m.index).filter((i) => t.slice(Math.max(0, i - 3), i) !== "Std"); return e.length ? t.slice(0, e[e.length - 1] + 1) : ""; };
+/** Le chemin choisi et sa raison pour le journal des décisions (Verlauf) : les phrases avant la première énumération (« Davon … : Anna …, Ben … »), et le nom d'aucune personne. */
+export function wegFuerVerlauf(wahl) {
+  const namen = [...new Set([...wahl.schichten.flatMap((s) => [...s.personen.map((p) => p.name), ...(s.fahrzeug ? [s.fahrzeug.fahrer] : [])]), ...wahl.faelltAus.map((x) => x.name)])].filter((n) => n.length > 2).sort((a, b) => b.length - a.length);
+  const rein = (t) => namen.reduce((s, n) => s.split(n).join("die Person"), t);
+  const g = wahl.grund, k = g.indexOf(":"), kopf = k < 0 ? g : ganzeSaetze(g.slice(0, k));
+  return { titel: rein(wahl.titel), grund: rein(kopf) };
+}

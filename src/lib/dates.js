@@ -779,3 +779,10 @@ function minutenSeitBasisBerlin(b, t, m) {
 export const wochenImJahr=(jahr)=>isoWeek(new Date(jahr,11,28,12));
 /** La KW existe-t-elle dans cette année ? Sans année, on ne tranche pas. */
 export const kwGibtEs=(kw,jahr)=>!(kw==null||jahr==null)&&kw>=1&&kw<=wochenImJahr(jahr);
+// C2-JAHRESWECHSEL (23.12.2026) — der Wochenschlüssel « 28.12-03.01.27 » sortiert sich nicht als Text : « 04.01 » stünde vor « 28.12 ».
+/** Vergleicher für `sort` : Wochenschlüssel in Zeitfolge ; ein unlesbarer Schlüssel steht am Ende (untereinander als Text). */
+export function nachWoche(a,b){const A=montagVonWeekTag(a),B=montagVonWeekTag(b);return A&&B?A-B:A?-1:B?1:String(a==null?"":a).localeCompare(String(b==null?"":b));}
+/** Das Jahr eines Tags « TT.MM. » ohne Jahreszahl : das, das `bezug` (Montag der Woche, « heute ») am nächsten liegt.
+ *  In der KW 53/2026 gehört « 02.01. » zu 2027. Kein Kalendertag oder kein Bezug : null. */
+export function jahrOhneAngabe(tag,monat,bezug){const b=berlinTag(revDate(bezug));if(!b)return null;const p=(n)=>String(n).padStart(2,"0"),t0=Date.parse(b),j0=Number(b.slice(0,4));
+  let best=null,dist=Infinity;for(const j of[j0,j0-1,j0+1]){const s=`${j}-${p(monat)}-${p(tag)}`;if(!istTagesDatum(s))continue;const d=Math.abs(Date.parse(s)-t0);if(d<dist){best=j;dist=d;}}return best;}

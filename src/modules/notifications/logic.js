@@ -14,9 +14,11 @@
 import { tt } from "../../i18n.js";
 import { DISPO_ALLOW, ansichtenVon, startAnsicht } from "../../lib/roles.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
+import { einNameAn, glockeOffen } from "../signale1216/einName1223.js";   // clé signale:ein_name_1223
 import { stichtagAccuseKnopfAn } from "./stichtag.js";   // P100 b3-2 : l'accusé fabriqué par le compteur du 01.11
 import { schichtZiele } from "./schichtGruppe.js";   // K11 ziel partiel (22.11) : les Schichten que l'hôte recevra, une par une
 import { schalterAn } from "../../data/backendFlag.js";   // P100 m-S3b : l'interrupteur glocke:erinnerung_homonym_refus ; et ⑥ sim5-postfach (41) : l'interrupteur du repli sous nurAnsicht (POSTFACH_OHNE_ZIEL_SCHALTER, plus bas)
+import { projektDerGlocke } from "../projekte/projektZiel1223.js";
 
 export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
 
@@ -148,7 +150,10 @@ export function passtZuWho(n, who) {
 export const BRETT_ZIEL = "brett";
 //  Et deux vues que leur destinataire n'a pas au menu : · dokumente (« Pflichtdokument geprüft — Planbarkeit neu bewertet », à Einsatzleitung et Lohn) : le Plan ;
 //  · diagnose (alarme KV-Spiegel, 20261113433230, à la Geschäftsführung) : « Verlauf », comme ses autres incidents de données (lib/backup.js). Le menu est lu, jamais changé.
-const ZIEL_ERSATZ = Object.freeze({ kraftstoff: ["fuel"], notifications: ["todos"], dokumente: ["plan"], diagnose: ["verlauf"] });
+//  · dispo (« Check-in fehlt », 20261214140100, à l'Einsatzleitung) : la Durchführung, où se lit qui est « vor Ort » (C2-EINSTELLEN K2).
+const ZIEL_ERSATZ = Object.freeze({ kraftstoff: ["fuel"], notifications: ["todos"], dokumente: ["plan"], diagnose: ["verlauf"], dispo: ["durchfuehrung"] });
+/** L'écran voisin d'une vue que le menu n'a pas, ou null. */
+export const zielErsatz = (view, menu) => (ZIEL_ERSATZ[view] || []).find((v) => menu.includes(v)) || null;
 const ZIEL_FALLBACK = ["finanzen", "monat", "bilanz", "quartal", "plan", "cockpit"];
 
 /** La vue cible d'une notification est-elle ouvrable par ce destinataire ?
@@ -213,6 +218,7 @@ export function sicheresZiel(n, who) {
   const z = (n && n.ziel) || null;
   if (!z || !who || who.art !== "dispo") return z;
   if (!z.view) return z;
+  if (z.view === "projekte" && !z.projektId) { const p = projektDerGlocke(n); if (p) return sicheresZiel({ ...n, ziel: { ...z, projektId: p } }, who); }   // 23.12.2026 : une cloche LV ouvre SON projet
   // Q21 (03.09) : un avis personnel qui envoie chez soi ne se replie JAMAIS
   // ailleurs. Sans cette ligne, un compte au profil inconnu (allow = []) verrait
   // « Recht geändert » le renvoyer sur un écran sans rapport — l'app lui cacherait
@@ -226,7 +232,7 @@ export function sicheresZiel(n, who) {
   const allow = Array.isArray(who.menu) && who.menu.length ? who.menu : ansichtenVon(who.drole);   // W4 · 27.10.2026
   // A5 : un avis du Schwarzes Brett nomme le Brett (KommTeam, fokusKonvId) ; avant : la liste des non-lus de Team.
   if (allow.includes(z.view)) return z.view === "msgs" && !z.konvId && /^anschlag(_|$)/.test(String(n.typ || "")) ? { ...z, konvId: BRETT_ZIEL } : z;
-  const ersatz = (ZIEL_ERSATZ[z.view] || []).find((v) => allow.includes(v));
+  const ersatz = zielErsatz(z.view, allow);
   if (ersatz) return { ...z, view: ersatz };
   // n°156 : dernier recours = l'accueil DÉCLARÉ du profil (startAnsicht), plus
   // la première entrée d'une liste. STATS_BASE rend ce recours quasi théorique ;
@@ -239,7 +245,7 @@ export function sicheresZiel(n, who) {
  *  wichtig tant que non lue. Les 'info' ne bloquent jamais. */
 export function istOffen(n) {
   if (!n) return false;
-  const p = prioNorm(n.prioritaet); // n°344 : `hoch` est entendu comme `wichtig`
+  const p = prioNorm(n.prioritaet); if (einNameAn()) return glockeOffen(n, p); // n°344 : `hoch` est entendu comme `wichtig` · clé signale:ein_name_1223 : réglé = réglé dans les données
   if (p === "kritisch") return !n.bestaetigt_am;
   if (p === "wichtig") return !n.gelesen_am;
   return false;

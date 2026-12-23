@@ -48,8 +48,8 @@ describe("planspielFassung · direkt · glocke", () => {
   it("Tankanfragen nicht gelesen, dann kommt nur eine Meldung: die Kostenhäuser sagen weiter „nicht gelesen“, die Meldung zählt, und das Nachlesen holt sie zurück", async () => {
     _leseFehlerVergessen(); schalterLeserSetzen(() => ({ "fix:planspiel_innen_quellen_1220": "an" })); try { const W = stadt(Date.UTC(2026, 0, 5, 9)), a = W.K(null), I = a.werte.get("I"), roh = I.innenLesen; let aus = true;
     a.werte.set("I", { innenLesen: async (ref, o) => { if (aus && ref.domaene === "kraftstoff") leseFehlerMelden("state:fuelreq", { status: 503 }); const r = await roh(ref, o); if (["finanzen", "fuhrpark"].includes(ref.domaene)) r.modell.modell1222.signale = (o.quellen.meldungen || []).length; return r; } });
-    const r1 = await laufen(a, W.teile), nicht = { fehler: "Tankanfragen: nicht gelesen" }; expect(a.BAU.finanzen).toEqual(nicht); expect(r1.bericht.find((e) => e.name === "bau").luecke).toEqual(["state:fuelreq"]);
-    W.L.meldungen = [{ id: "a" }, { id: "b" }]; const b = W.K(a), r2 = await laufen(b, W.teile, { tabellen: G }); expect(lief(r2)).toEqual(["glocke", "haus"]); expect(bauMit(b).finanzen).toEqual(nicht); expect(b.ZAHL).toBe(2);
+    const r1 = await laufen(a, W.teile), nicht = { m: null, fehler: "Kraftstoff-Anfragen: nicht gelesen" }; expect(a.BAU.finanzen).toMatchObject(nicht); expect(r1.bericht.find((e) => e.name === "bau").kopie).toEqual(["state:fuelreq"]);
+    W.L.meldungen = [{ id: "a" }, { id: "b" }]; const b = W.K(a), r2 = await laufen(b, W.teile, { tabellen: G }); expect(lief(r2)).toEqual(["glocke", "haus"]); expect(bauMit(b).finanzen).toMatchObject(nicht); expect(b.ZAHL).toBe(2);
     aus = false; _leseFehlerVergessen(); const c = W.K(b); await laufen(c, W.teile, { tabellen: ["app_state#state:fuelreq"] }); expect(bauMit(c).finanzen.m.signale).toBe(2); } finally { schalterLeserSetzen(null); _leseFehlerVergessen(); }
   });
   it("die Klingel der Glocke weckt nur, wer sie nennt; kein Teil nennt den ganzen Speicher, sonst weckte ihn jeder Schlüssel", async () => {

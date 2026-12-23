@@ -1,6 +1,7 @@
 // SJE, SJEF, APPS, PSTAND, PM : l'état et le modèle de chacun des 15 profils (scripts d'origine : f/p4.js et le recalcul en tête de f/profil.js, réunis : PM n'est livré qu'une fois).
 import { glocke } from '../schluessel.js'
 import { innenLeser } from '../hilfe/innenLauf.js'
+import { nachmessen } from '../hilfe/nachmessen.js'
 import { wochenTag } from '../profile/woche.js'
 export const teil = {
   name: 'profilstand', braucht: ['Q', 'I', 'IQ', 'APP', 'CONF2', 'WA', 'GRAPH', 'FUNK', 'PROFILKONTEN', 'FILES'], liefert: ['SJE', 'SJEF', 'APPS', 'PSTAND', 'PM'],
@@ -21,8 +22,9 @@ export const teil = {
     const tor = W.bestaetigungsTorLesen() != null, PSTAND = {}, PM = {}
     // seule la file des cas change d'un profil à l'autre : les mesures de la semaine sont faites une fois, et oubliées avec ce calcul
     const merk = new Map(), gemerkt = (name, fn) => { if (!merk.has(name)) merk.set(name, fn()); return merk.get(name) }
+    const dazu = await nachmessen(K)
     for (const p of D.PROFILE) {
-      const f = FILES[p]
+      const f = dazu(FILES[p], p)
       // l'heure figée ne tient que le temps d'un calcul synchrone : l'app ouverte à côté ne la voit jamais
       EF._uhrSetzen(() => jetzt)
       try {

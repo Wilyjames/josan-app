@@ -19,7 +19,7 @@
 //  le compte, l'état) ; sa liste et la liste des dossiers ont leur borne en
 //  hauteur d'écran et défilent à l'intérieur.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { quellenNamen } from "../quellenNamen.js"; import { tt } from "../../../i18n.js";
 import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL } from "../blicke.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { katMeta } from "../logic.js"; import { leerText, NICHT_GELESEN } from "../../../lib/dossierAudit3_1219.js";   // fix:dossier_audit_3_1219
@@ -44,7 +44,7 @@ export default function DatencenterDossiers({ dossiers, onFiche, nichtGelesen = 
       {!d.deckungGemessen &&
         <div className="hint dc-quellen">
           {d.fehlendeQuellen && d.fehlendeQuellen.length
-            ? `${tt("Deckung nicht gemessen — nicht gelesen")}: ${d.fehlendeQuellen.join(", ")}`
+            ? `${tt("Deckung nicht gemessen — nicht gelesen")}: ${quellenNamen(d.fehlendeQuellen)}`
             : tt("Deckung nicht gemessen: Plan, Personal oder Verwaltung sind nicht gelesen.")}
         </div>}
 

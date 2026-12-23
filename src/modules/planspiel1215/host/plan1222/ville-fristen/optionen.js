@@ -130,10 +130,10 @@ function ausNachweisen(s) {
     const T = tageNach(s, { maId: n.maId, person: n.person, nach: n.ablauf >= heute ? n.ablauf : plusTage(heute, -1) }).filter((d) => minute(d.iso, d.von) == null || minute(d.iso, d.von) > s.jetzt);
     if (!T.length || T[0].iso > plusTage(heute, HORIZONT_TAGE)) continue;
     const vorbei = n.ablauf < heute, d = T[0], f = vorbei ? dienstFrist(d, s) : null, wer = s.namen && txt(n.person) ? txt(n.person) : "eine eingeplante Person";
-    out.push(zeile({ id: `nachweis|${n.id}`, art: ART.nachweis, titel: vorbei ? `Nachweis erneuern oder Ersatz für ${d.baustelle}` : "Nachweis erneuern", baustelle: d.baustelle, iso: d.iso, wer: n.fuhrpark ? "fuhrpark" : "verwaltung",
-      bis: vorbei ? (f.lm ? f.lm.entscheidungBis : null) : tagesende(n.ablauf), ganzerTag: !vorbei, losgehen: vorbei && f.lm ? f.lm.spaetesterStart : null, abfahrt: vorbei && f.lm ? f.lm.abfahrt : null,
+    out.push(zeile({ id: `nachweis|${n.id}`, art: ART.nachweis, titel: vorbei && n.fuhrpark ? `Nachweis erneuern oder Ersatz für ${d.baustelle}` : "Nachweis erneuern", baustelle: d.baustelle, iso: d.iso, wer: n.fuhrpark ? "fuhrpark" : "verwaltung",
+      bis: vorbei ? (f.lm && n.fuhrpark ? f.lm.entscheidungBis : null) : tagesende(n.ablauf), ganzerTag: !vorbei, losgehen: vorbei && n.fuhrpark && f.lm ? f.lm.spaetesterStart : null, abfahrt: vorbei && n.fuhrpark && f.lm ? f.lm.abfahrt : null,
       warum: `${n.fuhrpark ? "Der Führerschein" : "Ein Nachweis"} von ${wer} ${vorbei ? "ist seit" : "läuft am"} ${datumDe(n.ablauf)} ${vorbei ? "abgelaufen" : "ab"}. Danach ${T.length === 1 ? "ist ein Dienst" : `sind ${T.length} Dienste`} geplant`,
-      danach: "Danach darf die Person den Dienst nicht machen.", dienst: { id: d.id, text: dienstWort(d, s.jetzt), beginn: minute(d.iso, d.von) }, betroffen: [txt(n.maId || n.person), n.ablauf], objekte: [], gerechnet: vorbei ? f.saetze : ["Ablaufdatum aus dem Nachweis"], dienstStunden: null,
+      danach: n.fuhrpark ? "Danach darf die Person nicht fahren." : "Der Dienst bleibt geplant: eine Erinnerung, kein Sperrgrund.", dienst: { id: d.id, text: dienstWort(d, s.jetzt), beginn: minute(d.iso, d.von) }, betroffen: [txt(n.maId || n.person), n.ablauf], objekte: [], gerechnet: vorbei ? f.saetze : ["Ablaufdatum aus dem Nachweis"], dienstStunden: null,
       ansicht: { view: n.fuhrpark ? "fuhrpark" : "verwaltung" }, ansichtWort: n.fuhrpark ? "Fuhrpark" : "Verwaltung" }, s.jetzt));
   }
   return out;

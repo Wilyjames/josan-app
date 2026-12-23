@@ -16,7 +16,9 @@ function archivierenAusQuelle({ projekt, frage }) {
   expect(i, "projektArchivieren introuvable").toBeGreaterThan(0);
   const j = src.indexOf("if (!a) return;", i);
   const koerper = src.slice(i, j) + "return a; };";
-  return new Function("projekt", "frage", "tt", `${koerper}\nreturn projektArchivieren;`)(projekt, frage, (x) => x);
+  // 23.12.2026 : la question nomme aussi ce qui reste ouvert (projektAbschlussOffen.js) ; les noms du module, fournis ici.
+  return new Function("projekt", "frage", "tt", "abschlussOffen", "weeks", "nachtraege", "lvDatenLaden", "berlinTag", `${koerper}\nreturn projektArchivieren;`)(projekt, frage, (x) => x,
+    () => ["1 Tag noch geplant"], [], [], async () => null, () => "2026-12-23");
 }
 const html = (o) => renderToStaticMarkup(<Bestaetigen titel={o.titel} text={o.text} okLabel={o.okLabel}
   gefahr={o.gefahr !== false} onOk={() => {}} onAbbrechen={() => {}} />);
@@ -28,11 +30,13 @@ describe("P039-1 · « aus dem Archiv holen » n'est pas une suppression", () =>
     expect(gestellt).toHaveLength(1);
     expect(gestellt[0].titel).toBe("Projekt aus dem Archiv holen?");
     expect(html(gestellt[0])).not.toContain("🗑");
+    expect(gestellt[0].details).not.toContain("Noch offen");
   });
   it("témoin : archiver garde la question d'alerte", async () => {
     const gestellt = [];
     await archivierenAusQuelle({ projekt: { id: "p1", titel: "Probe-Maßnahme" }, frage: async (o) => { gestellt.push(o); return false; } })();
     expect(gestellt[0].titel).toBe("Projekt archivieren?");
     expect(gestellt[0].gefahr).not.toBe(false);
+    expect(gestellt[0].details).toContain("Noch offen:\n· 1 Tag noch geplant");
   });
 });

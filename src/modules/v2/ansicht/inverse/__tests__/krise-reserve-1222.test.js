@@ -29,9 +29,12 @@ describe("clé AN : la réserve vient des vraies sources", () => {
     expect(reserve(zweiPosten([1, 2], [quali(1, "SIPO"), quali(2, "SIPO")]))).toEqual({ 100: 2, 150: 0 });
     expect(reserve(zweiPosten([1], []))).toEqual({ 100: 0, 150: 0 });
   });
-  it("titre périmé : non ; fonction tenue au plan sans titre saisi : oui, à confirmer (jamais « bereit »)", () => {
+  it("titre périmé sans Sperre activée : oui (ordre du Chef, 23.12.) ; fonction tenue au plan sans titre saisi : oui, à confirmer (jamais « bereit »)", () => {
     karte(true);
-    expect(reserve(tenue([quali(2, "SIPO", "2026-12-01")]))).toEqual({ 100: 0 }); expect(reserve(tenue([]))).toEqual({ 100: 1 });
+    expect(reserve(tenue([quali(2, "SIPO", "2026-12-01")]))).toEqual({ 100: 1 }); expect(reserve(tenue([]))).toEqual({ 100: 1 });
+    // Sperre activée pour cette fonction, pièce échue : non
+    const zu = { dokumentTypen: [{ id: "T1", name: "Schein", kategorie: "schein", voraussetzungFuerFunktionen: ["100"] }], maDokumente: [{ id: "d1", mitarbeiterId: "e02", typId: "T1", createdAt: "2026-01-10T08:00:00Z", pruefung: { status: "geprueft" }, ablaufAm: "2026-12-01" }] };
+    expect(reserve(tenue([quali(2, "SIPO", "2026-12-01")], zu))).toEqual({ 100: 0 });
     expect(JSON.stringify(zielEcht(tenue([]), { heute: H, rolle: "chefin" }).varianten)).not.toMatch(/"bereit"/);
   });
   it("une pièce contrôlée du dossier vaut le titre ; la pièce d'un autre, non", () => {

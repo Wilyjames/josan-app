@@ -1,6 +1,7 @@
 // C2-PS-INNEN-W3 · 22.12.2026 — H.4 : une pièce reçue, dans la pièce du bâtiment où elle arrive, avec ses étapes : erhalten → zugeordnet → geprüft →
 // angenommen (CONTRAT-INNEN-1222). PUR. Source : belege { zeilen, fehlt, statusFehlt } (host/innenW3Belege1222.js).
 import { txt, liste, isoTag, deDatum, tageBis, objekt, bedingung } from "./_w3.js";
+import { freiText } from "./_hilfeW2.js";
 
 /** Le mot de chaque catégorie : une, plusieurs. */
 const WORT = Object.freeze({ au: ["Nachweis zur Abwesenheit", "Nachweise zur Abwesenheit"], ma_dokument: ["Nachweis", "Nachweise der Mitarbeiter"], rechnung: ["Rechnungsdatei", "Rechnungsdateien"], ausgangsdokument: ["Dokument zur Unterschrift", "Dokumente zur Unterschrift"],
@@ -26,7 +27,7 @@ export function belegObjekt(k, z, raeume) {
     zustand: z.aushang || (zu && !ohneDatei) ? "ok" : !ohneDatei && z.stand == null && z.urteil == null ? "ohne" : "offen",
     grund: [stand, z.freigegeben && "Datei im Speicher freigegeben", !zu && !z.aushang && seit > 0 && `seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}`], verantwortlich: zu || z.aushang ? null : WER[z.kategorie], frist: z.aushang ? z.frist : null,
     links: [z.person && `mitarbeiter:${z.person}`, z.baustelle && k.bau(z.baustelle), z.bezug],
-    bedingungen: [bedingung("erhalten", "Datei erhalten", !ohneDatei), ...(z.aushang ? [] : [z.zugeordnet == null ? null : bedingung("zugeordnet", "Zugeordnet", z.zugeordnet), bedingung("geprueft", "Geprüft", geprueft), angenommen])],
+    bedingungen: [bedingung("erhalten", k.buero && freiText(z.dateiname) ? `Datei erhalten: ${freiText(z.dateiname)}` : "Datei erhalten", !ohneDatei), ...(z.aushang ? [] : [z.zugeordnet == null ? null : bedingung("zugeordnet", "Zugeordnet", z.zugeordnet), bedingung("geprueft", "Geprüft", geprueft), angenommen])],
     fuenf: { geplant: z.aushang && deDatum(z.frist) ? `Gültig bis ${deDatum(z.frist)}` : wort, getan: deDatum(z.am) ? `Erhalten am ${deDatum(z.am)}${von ? ` von ${von}` : ""}` : null, beweise: z.freigegeben ? "Datei lag vor" : z.datei ? "Datei liegt vor" : null,
       fehlt: z.luecke ? "Eintrag im Rechnungsausgang" : ohneDatei ? "Datei" : zu || z.aushang ? "Nichts" : z.zugeordnet === false ? "Zuordnung" : z.wartet === "unterschrift" ? "Unterschrift" : geprueft ? "Annahme" : z.stand == null && z.urteil == null ? null : "Prüfung" },
     gesten: zu || z.aushang ? [ansehen] : [g || ansehen],

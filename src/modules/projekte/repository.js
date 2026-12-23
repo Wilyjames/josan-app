@@ -21,7 +21,7 @@ import { uid, clean, euro, zahlAusDe } from "../../lib/format.js"; import { heut
 import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js";   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
-import { notificationsRepository } from "../notifications/repository.js"; import { nachtragAutorStempel, nachtragAutorGlocke } from "./nachtragAutor.js";   // NUIT 30.11 · L3 (C18) : la décision revient à l'auteur, sous projekte:nachtrag_autor_glocke_1130 (AUS)
+import { notificationsRepository } from "../notifications/repository.js"; import { nachtragGlocke1223 } from "./projektZiel1223.js"; import { nachtragAutorStempel, nachtragAutorGlocke } from "./nachtragAutor.js";   // NUIT 30.11 · L3 (C18) : la décision revient à l'auteur, sous projekte:nachtrag_autor_glocke_1130 (AUS)
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, NACHTRAG_G24_SCHALTER } from "./logic.js"; import { nachtragNrVergeben, nachtragAnfrage } from "./nachtragNummer.js";; import { lvDbAn } from "./lvDb.js";   // LOT G 3 (11.11.2026) · M3 LV DB (08.12) : lvDbAn
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, normAktenRegister } from "../../lib/akte.js"; import { akteKonsolidierenMitServer } from "../../lib/akteNummer.js";   // LOT G 3, suite (11.11.2026)
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js"; import { betreffAnzeige } from "./kandidatenGruppen.js"; import { refsVon } from "./nachtragGruppe1223.js";   // P1 23.12 : « 13.07.2026 » dans la cloche ; le Betreff enregistré ne change pas
@@ -570,7 +570,7 @@ const _projekteRepositoryRoh = {
     melde({ an: "dispo:teamleiter", typ: "machbarkeit_angenommen", prioritaet: "wichtig",
       id: "mb-ann:" + v.id, titel: "Auftrag unter Bedingungen angenommen — Wochenplan noch nicht geändert",
       text: [titel, ...v.bedingungen].join(" · "),
-      ziel: { view: "projekte" } });
+      ziel: { view: "projekte", projektId } });
     await invalidiere();
     return v;
   },
@@ -726,7 +726,7 @@ const _projekteRepositoryRoh = {
     // AUD-D14-010 (04.11.2026) : les cloches d'un pas partent en UN lot (`sendeAlle`) —
     // une `sende` par destinataire faisait 2× glocke_unveraendert_lesen + 2× glocke_senden.
     const glocken = [];
-    const melde = (g) => glocken.push(g);
+    const melde = (g) => glocken.push(nachtragGlocke1223(g, n));   // 23.12.2026 : elle ouvre SON projet, et sonne à chaque nouvelle Einreichung (projektZiel1223.js)
     if (status === "eingereicht")
       for (const drole of NACHTRAG_EINGEREICHT_EMPFAENGER)
         melde({ an: "dispo:" + drole, typ: "nachtrag_eingereicht", prioritaet: "wichtig",

@@ -29,7 +29,7 @@ const LESER = new Set(FENSTER_LESER), liest = (name) => istLeseRpc(name) || LESE
 
 // L'app prépare ses Aufträge en arrière-plan, un par un (39 au démarrage sur le banc) : cette écriture-là ne touche que la table zwilling_auftraege.
 // Le magasin, les semaines et les documents déjà lus restent justes ; tout le reste est oublié. Prouvé sur le corps des fonctions (banc PGlite).
-export const SCHREIBT_NUR_AUFTRAG = Object.freeze(["zwilling_auftrag_anlegen"])
+export const SCHREIBT_NUR_AUFTRAG = Object.freeze(["zwilling_auftrag_anlegen", "zwilling_auftraege_gesehen"])
 export const OHNE_AUFTRAG = Object.freeze(["kv_tabellen_lesen", "kv_tabellen_lesen_versioniert", "app_state_eigen_lesen", "app_state_eigen_viele_lesen", "plan_wochen_lesen", "dokumente_koepfe_stand_seit", "tagesbericht_team", "lohnkosten_je_baustelle"])
 const bleibt = new RegExp(`/rest/v1/(app_state|plan_wochen|rpc/(${OHNE_AUFTRAG.join("|")}))(\\?| |$)`), nurAuftrag = (u, eigene) => { const m = /\/rest\/v1\/rpc\/([A-Za-z0-9_]+)/.exec(String(u || "")); return !!m && (SCHREIBT_NUR_AUFTRAG.includes(m[1]) || (!!eigene && eigene.includes(m[1]))) }
 

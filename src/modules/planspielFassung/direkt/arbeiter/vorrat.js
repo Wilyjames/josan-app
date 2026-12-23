@@ -10,7 +10,7 @@
 // ============================================================
 import { einsetzen } from './vorratDatum.js'
 
-export const AUS_SCHALTER = 'planspiel:direkt_vorrat_aus_1223', SAMMEL_MS = 4, ZEILEN_MAX = 40, KV_MAX = 12, SPUREN = 20, ALT_MS = 120000
+export const AUS_SCHALTER = 'planspiel:direkt_vorrat_aus_1223', SAMMEL_MS = 4, ZEILEN_MAX = 40, KV_MAX = 15, SPUREN = 20, ALT_MS = 120000
 const SPALTEN = ['key', 'value', 'version', 'updated_at'], JSON_KOPF = { 'content-type': 'application/json; charset=utf-8' }
 const nenne = (k) => (/^[\w:.\-/#]+$/.test(k) ? k : `"${k.replace(/(["\\])/g, '\\$1')}"`)
 const liste = (t) => { const m = /^\((.*)\)$/s.exec(t); if (!m) return null; const aus = []; for (const x of m[1].matchAll(/"((?:[^"\\]|\\.)*)"|([^,]+)/g)) aus.push(x[1] !== undefined ? x[1].replace(/\\(.)/g, '$1') : x[2]); return aus }

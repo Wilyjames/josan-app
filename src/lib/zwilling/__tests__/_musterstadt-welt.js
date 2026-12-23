@@ -94,7 +94,9 @@ export function welt() {
     sd: { mitarbeiter: MA.map((m) => ({ ...m })) },
     verf,
     antraege,
-    dokumente: { maDokumente: [], dokumentTypen: [], qualis, schulungen: [] },
+    // 23.12.2026 (ohne Sperre kein Blockieren) : le Schein échu de Gustav ne le ferme que parce que la Sperre « 325 BÜP » est ACTIVÉE.
+    dokumente: { maDokumente: [{ id: "d-gustav", mitarbeiterId: "ma-gustav", typId: "t-buep", ablaufAm: "2026-09-30", pruefung: { status: "geprueft" } }],
+      dokumentTypen: [{ id: "t-buep", name: "BÜP-Schein", kategorie: "schein", voraussetzungFuerFunktionen: ["325"] }], qualis, schulungen: [] },
     material: { inventar: [{ id: "art-funk", name: "Funkgerät", bestand: 2 }], bewegungen: [] },
     unterkuenfte: {
       entscheidungen: [{ id: "e-1", baustelle: "Musterstadt", wahl: "unterkunft",

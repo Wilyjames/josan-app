@@ -4,7 +4,7 @@
 -- CONSTAT : la clé concept:v2_unterkunft_storno_1220 est « an » en production ; « Meine Signale » (Unterkunft, Verwaltung)
 --   appelle v2_unterkunft_storno_rest_lesen, qui n'existe pas : 404. Son SQL (compte 3, lot 11, 20.12.) est resté dans
 --   docs/plan-1217/compte3/besoins/concept_v2_unterkunft_storno_1220.sql.
--- CE QUE CE FICHIER POSE : ce SQL, sans un mot changé sous cette ligne. Décision du Chef (20.12., 21:22Z) : les frais restants
+-- CE QUE CE FICHIER POSE : ce SQL, sans un mot changé à partir de « create table » ; juste avant, la classe de la table (garde ①). Décision du Chef (20.12., 21:22Z) : les frais restants
 --   s'affichent seulement s'ils ont été saisis à la main par le bureau ; sinon « Preis nicht festgelegt ». Rien n'est calculé.
 --   Une table neuve et vide, fermée ; lire : ansicht.unterkunft ; saisir : schreiben.unterkunft ; clé éteinte : 55000.
 -- À SAVOIR : aucun écran ne saisit encore ces frais. À l'écran rien ne change donc aujourd'hui ; seul le 404 disparaît.
@@ -12,6 +12,11 @@
 -- INVERSE : supabase/rollback/20261223635000_unterkunft_storno_rest_1223_inverse.sql (s'arrête si des frais ont été saisis).
 -- BANC : src/__tests__/srv2-schnell2-1223/unterkunft-storno-rest.test.js
 -- =============================================================================
+
+-- Garde ① (23.12) : une table neuve dit sa classe dans la migration qui la crée ; des frais saisis à la main par le bureau = « betrieb ».
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+  ('v2_unterkunft_storno_rest', 'betrieb', 'SRV2 20261223635000 : Restkosten einer stornierten Unterkunft, von Hand erfasst. Erfassung des Betriebs, wird mit ihm geleert.', null, 0)
+on conflict (tabelle) do nothing;
 
 create table if not exists public.v2_unterkunft_storno_rest (
   vertrag_id   text primary key check (btrim(vertrag_id) <> '' and char_length(vertrag_id) <= 200),

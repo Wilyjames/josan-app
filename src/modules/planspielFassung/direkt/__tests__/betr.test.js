@@ -5,7 +5,7 @@ import { kontextNeu } from '../kontext.js'
 // Monde inventé : aucune vraie personne, aucun vrai montant.
 const CFG = { deadline_bestaetigung_h: 24, ln_eskalation_ablehnungen: 2, ln_eskalation_rolle: 'teamleiter', kraftstoff_verbrauch_auto_l100: 8, kraftstoff_verbrauch_bus_l100: 12, kraftstoff_preis_eur_l: 2, tankbeleg_erinnerung_tage: 14, erinnerung_stufen_intervall_h: 12, pausenregeln: [{ ab_h: 5, pause_min: 30 }, { ab_h: 9, pause_min: 45 }, { ab_h: 10, pause_min: 60 }], arbzg: { ruhezeit_h: 11, max_stunden_tag: 10, ziel_stunden_woche: 40 }, urlaub_uebertrag_verfall: '03-31', zuverlaessigkeit_start: 100, bewertung_delta_stellungnahme: -5, marge_ziel: 20 }
 const cfgMap = (mehr = {}) => new Map(Object.entries({ ...CFG, ...mehr }).map(([k, value]) => [k, { key: k, value, geaendert_am: '2026-03-01T10:00:00Z' }]))
-const q = (mehr = {}) => ({ stand: '23.12.2026, 02:07', uk: {}, sd: { preis: 2, verbrauch: 8 }, fin: {}, not: {}, fuel: {}, haus: { mitPreis: 0 }, cfg: cfgMap(), cfgKeys: [...Object.keys(CFG), 'read_from', 'zuschlaege', 'fremd_x'], rechte: { ansicht_rechte: 66 }, personen: ['m1', 'm2'], baustellen: ['Musterort'], ...mehr })
+const q = (mehr = {}) => ({ stand: '23.12.2026, 02:07', uk: {}, sd: { preis: 2, verbrauch: 8 }, fin: {}, not: {}, fuel: {}, haus: { mitPreis: 0 }, cfg: cfgMap(), cfgKeys: [...Object.keys(CFG), 'read_from', 'zuschlaege', 'fremd_x'], rechte: { ansicht_rechte: 66 }, personen: ['m1', 'm2'], ...mehr })
 const w = (r, id) => r.w.find((x) => x[0] === id)
 describe('planspielFassung · direkt · betr', () => {
   it('hat die Form des Vertrags', () => { expect(teilFehler(teil)).toEqual([]); expect(teil.liefert).toEqual(['Z_betr']); expect(teil.tabellen).toContain('app_config') })
@@ -18,10 +18,10 @@ describe('planspielFassung · direkt · betr', () => {
     const r = betrBauen(q()); expect(r.n).toBe(55); expect(r.je).toEqual([47, 0, 4, 0, 0, 3, 1]); expect(r.zust).toEqual(ZUST); expect(r.technik).toBe(1); expect(r.unbekannt).toBe(1)
     expect(w(r, 'geld.kostenmodell').slice(3, 6)).toEqual(['leer', 'leer', 2]); expect(w(r, 'probe.bett')[3]).toBe('fehlt'); expect(w(r, 'lohn.zuschlaege').slice(3, 6)).toEqual(['im Lohnbereich', '', 5])
   })
-  it('auffällige Schwellen: ihre Folge aus den bekannten Entfernungen', () => {
+  it('auffällige Schwellen: ihre Folge aus den bekannten Entfernungen, auch wenn die Baustelle nicht im Adressbuch steht ; eine unbekannte Person zählt nicht', () => {
     const a = (maId, km, b = 'Musterort') => ({ maId, kmEinfach: km, baustellen: [{ baustelle: b }] })
     const r = betrBauen(q({ uk: { kandidatAbKm: 1500, kandidatAbMinuten: 18000, auswahlGruende: { kosten: false, strecke: false, ruhezeit: false, schaetzung: false } }, fuel: { anfragen: [a('m1', 100), a('m1', 110), a('m2', 450, ' MUSTERORT '), a('m9', 900), a('m2', 700, 'Fremd'), a('m2', 0)] } }))
-    expect(r.km).toEqual({ n: 2, max: 450, abStd: 1, abApp: 0 }); expect(w(r, 'uk.kandidatAbKm')[5]).toBe(3); expect(w(r, 'uk.kandidatAbKm')[6]).toMatch(/450,0 km \(2 bekannte Entfernungen\)\. Ab 1\.500 km .* niemand Kandidat\. .* wäre es 1 Fahrt\./)
+    expect(r.km).toEqual({ n: 3, max: 700, abStd: 2, abApp: 0 }); expect(w(r, 'uk.kandidatAbKm')[5]).toBe(3); expect(w(r, 'uk.kandidatAbKm')[6]).toMatch(/700,0 km \(3 bekannte Entfernungen\)\. Ab 1\.500 km .* niemand Kandidat\. .* wären es 2 Fahrten\./)
     expect(w(r, 'uk.kandidatAbKm')[8]).toEqual({ k: 'bettKm', app: 1500, std: 400, e: 'km' }); expect(r.gr[1][3]).toMatch(/unerreichbar/); expect(w(r, 'uk.kandidatAbMinuten')[3]).toBe('18.000 Min. (300 Std.)')
   })
   it('zwei Stellen, zwei Werte; 0 ist ein gewählter Wert; eigene Toleranz wird gelesen', () => {
@@ -35,7 +35,7 @@ describe('planspielFassung · direkt · betr', () => {
     expect(r.rechte).toEqual([]); expect(r.rechteOffen).toHaveLength(RECHTE.length); expect(r.je.reduce((a, b) => a + b, 0)).toBe(r.n)
     const u = betrBauen(q({ uk: null, fuel: null })); expect(w(u, 'uk.kandidatAbKm')[8]).toEqual({ k: 'bettKm', app: null, std: 400, e: 'km' }); expect(u.km).toEqual({ n: null, max: null, abStd: null, abApp: null }); expect(u.gr[1][3]).toMatch(/nicht gelesen/)
   })
-  it('die mittlere Entfernung je Person und Baustelle', () => { const a = (km) => ({ maId: 'm1', kmEinfach: km, baustellen: ['x'] }); expect(entfernungen([a(10), a(20.26), a(30)], ['m1'], ['X'])).toEqual([20.3]); expect(entfernungen(null, [], [])).toEqual([]) })
+  it('die mittlere Entfernung je Person und Baustelle', () => { const a = (km) => ({ maId: 'm1', kmEinfach: km, baustellen: ['x'] }); expect(entfernungen([a(10), a(20.26), a(30)], ['m1'])).toEqual([20.3]); expect(entfernungen(null, [])).toEqual([]) })
   describe('die Lesung', () => {
     const welt = ({ lesbar = {}, cfg = [...cfgMap().values()], fehler = [] } = {}) => {
       const gefragt = [], frage = (t) => { let zeilen = t === 'app_config' ? cfg : t === 'app_state' ? [{ key: SCHLUESSEL.uk, updated_at: '2026-10-05T08:00:00Z' }] : [], kopf = false

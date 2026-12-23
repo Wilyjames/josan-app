@@ -1,4 +1,4 @@
-import { matArtikelCode } from "../material/logic.js";
+import { matArtikelCode } from "../material/logic.js"; import { berlinDatum } from "../../lib/dates.js";
 
 const kurzTag = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit" }) : ""; };
 // AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
@@ -57,7 +57,7 @@ export default function MaterialBlattBs({ mein = [], artikelVon = () => null, on
                       {m.name + " · " + m.menge + " " + ((a && a.einheit) || m.einheit || "Stück")}
                     </b>
                     <small>
-                      {(a ? matArtikelCode(a) : m.artikelId) + (m.seit ? " · seit " + kurzTag(m.seit) : "") + (m.rueckgabeBis ? " · zurück bis " + kurzTag(m.rueckgabeBis) : "")}
+                      {(a ? matArtikelCode(a) : m.artikelId) + (m.seit ? " · seit " + kurzTag(m.seit) : "") + (m.rueckgabeBis ? " · zurück bis " + berlinDatum(m.rueckgabeBis) : "")}
                     </small>
                   </span>
                   <svg className="mx-i mx-chev" viewBox="0 0 24 24" aria-hidden="true">

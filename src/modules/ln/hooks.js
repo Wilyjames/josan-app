@@ -40,8 +40,8 @@ import { sakraKanalMitglieder, istKanalRolle,
   // R3.3 : elle porte maintenant aussi les epingles et le badge.
   kanalSichtFuerLeser } from "./kanal.js";
 import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js"; import { zuruecknehmenAn, darfZuruecknehmen } from "./kanalRepository.js";   // T49
-import { subscribeBroadcast } from "../../data/broadcast.js";
-import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, rechnungImPlanSetzen, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
+import { subscribeBroadcast } from "../../data/broadcast.js"; import { reOhneLnGrund, reOhneLnText } from "./rechnungLnPflicht.js";
+import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, rechnungImPlanSetzen, lnSetzenMitRe, reTageJeZiel, reOffenText, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
 
 /** Ce qui reste à faire en LN pour CE salarié — le même compte que la
  *  bilan de son écran Anträge (lnOffenFuerMa). `null` tant que rien n'est lu. */
@@ -234,7 +234,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const sync = (ln) => { lnNachUrteil(ref.current.setLnState, ln, () => sGet("state:ln", null)); };   // AU-10.C8 : la carte d'aujourd'hui, jamais celle d'avant les sonneries
     const setHaken = (e, feld, on) => {
       const { updateWeek: uw, wi: w } = ref.current;
-      if (uw) uw(w, (ww) => { ww.blocks[e.bi].days[e.d][feld] = on ? "X" : ""; });
+      if (uw) uw(w, (ww) => { if (feld === "ln") lnSetzenMitRe(ww, e.bi, [e.d], on, rechnreg); else ww.blocks[e.bi].days[e.d][feld] = on ? "X" : ""; });   // 23.12.2026 : LN et RE d'un Kasten facturé marchent ensemble
     };
     // R3.3 — eine zurückgenommene/abgelehnte Entscheidung nimmt den Haken auf
     // ALLEN Tagen zurück, die `akzeptieren` über den Zeitraum gesetzt hat.
@@ -441,10 +441,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const { updateWeek: uw, wi: w } = ref.current;
       if (!uw) return;
       uw(w, (ww) => {
-        const b = ww.blocks[bi];
-        if (!b) return;
-        cochen.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; });
-        loeschen.forEach((d) => { if (b.days[d]) b.days[d].ln = ""; });
+        lnSetzenMitRe(ww, bi, cochen, true, rechnreg);
+        lnSetzenMitRe(ww, bi, loeschen, false);
       });
     };
     // Audit 23.07 : toISOString() bascule en UTC — une date locale à minuit
@@ -564,9 +562,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       }
       if (uw) uw(w, (ww) => {
         covered.forEach((box) => {
-          const b = ww.blocks[box.bi];
-          if (!b) return;
-          box.gedeckteTage.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; });
+          lnSetzenMitRe(ww, box.bi, box.gedeckteTage, true, rechnreg);
         });
       });
       sync(r.ln);
@@ -627,9 +623,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
       });
       const { updateWeek: uw, wi: w } = ref.current;
       if (uw) uw(w, (ww) => {
-        const bs = ww.blocks[box.bi], bz = ww.blocks[zielBox.bi];
-        (box.zaehlendTage || []).forEach((d) => { if (bs && bs.days[d]) bs.days[d].ln = ""; });
-        (zielBox.zaehlendTage || []).forEach((d) => { if (bz && bz.days[d]) bz.days[d].ln = "X"; });
+        lnSetzenMitRe(ww, box.bi, box.zaehlendTage, false);
+        lnSetzenMitRe(ww, zielBox.bi, zielBox.zaehlendTage, true, rechnreg);
       });
       sync(r.ln);
       verlaufQ.refetch();
@@ -655,7 +650,11 @@ export function useLnManagement(data, week, wi, opts = {}) {
           boxes.forEach((box) => {
             const b = ww.blocks[box.bi];
             if (!b) return;
-            box.gedeckteTage.forEach((d) => { if (b.days[d]) b.days[d][feld] = "X"; });
+            box.gedeckteTage.forEach((d) => {
+              const D = b.days[d]; if (!D) return;
+              if (feld === "re" && !clean(D.re) && reOhneLnGrund(D)) return;   // 23.12.2026 : ein Tag ohne LN wartet, sonst lehnt der Server (trg_05, R9) die ganze Woche ab
+              D[feld] = "X";
+            });
           });
         });
         tage += boxes.reduce((n, b) => n + b.gedeckteTage.length, 0);
@@ -863,7 +862,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         toast && toast(tt("Keine Berechtigung"), "err");
         return null;
       }
-      const zu = await lnMonatVerriegeltFuer(e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null, e.key);
+      const zu = await lnMonatVerriegeltFuer(e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null, e.key) || (on ? tt(reOhneLnText(e) || "") : "");
       if (zu) { toast && toast(zu, "err"); return null; }
       setHaken(e, "re", on); if (on) lnAbrechenbarErledigt([e.key, e.gedecktVon]);   // L3 v2 (3) : la RE posée éteint « abrechenbar »
       await logEreignis({ aktion: "re_gesetzt", akteur: ref.current.akteur, ref: e.key, details: { baustelle: e.title, on } });
@@ -1116,8 +1115,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // refuse plus un mois de paie clos — elle accepte et le note au Verlauf
       // (« nach Abschluss zugeordnet ») ; elle peut encore refuser (droits).
       // R34 · R1 — la Zuordnung ET le plan, attendus (rechnungInsPlan.js).
+      let reOffen;
       try {
-        wocheUebernehmen(e, (await rechnungZuordnenMitPlan({ e, nr, betrag: e.vorschlag.betrag, akteur: ref.current.akteur, manuell: false })).woche);
+        const r = await rechnungZuordnenMitPlan({ e, nr, betrag: e.vorschlag.betrag, akteur: ref.current.akteur, manuell: false });
+        wocheUebernehmen(e, r.woche); reOffen = reOffenText(r.ohneLn);
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         zuordnungQ.refetch();
@@ -1127,8 +1128,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
       verlaufQ.refetch();
       const g = reAufGleicheBaustellen(e);
       toast && toast(g.boxen.length > 1
-        ? `${tt("Rechnung bestätigt")} ${nr} → ${g.boxen.length} ${tt("Baustellen")} ✓`
-        : `${tt("Rechnung bestätigt")} ${nr} — ${tt("RE auf der Baustelle gesetzt ✓")}`);
+        ? `${tt("Rechnung bestätigt")} ${nr} → ${g.boxen.length} ${tt("Baustellen")} ✓${reOffen ? " · " + reOffen : ""}`
+        : `${tt("Rechnung bestätigt")} ${nr} — ${reOffen || tt("RE auf der Baustelle gesetzt ✓")}`);
     };
     // Audit 10.11.2026 (baustelle-ln M5) — « Zugeordnet · RE fehlt — Hier nachsetzen » n'avait AUCUN geste : il fallait
     // défaire la Zuordnung et la refaire. Ici la même écriture que « Bestätigen & RE setzen » (la porte de la Zuordnung,
@@ -1137,9 +1138,11 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const nr = clean(e && e.rechnr);
       if (!nr) return;
       const z = (e && e.zrec) || null;
+      let reOffen;
       try {
-        wocheUebernehmen(e, (await rechnungZuordnenMitPlan({ e, nr, betrag: z && z.betrag != null ? z.betrag : null,
-          akteur: ref.current.akteur, manuell: z ? !!z.manuell : true })).woche);
+        const r = await rechnungZuordnenMitPlan({ e, nr, betrag: z && z.betrag != null ? z.betrag : null,
+          akteur: ref.current.akteur, manuell: z ? !!z.manuell : true });
+        wocheUebernehmen(e, r.woche); reOffen = reOffenText(r.ohneLn);
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         zuordnungQ.refetch();
@@ -1147,7 +1150,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       }
       zuordnungQ.refetch();
       verlaufQ.refetch();
-      toast && toast(`${tt("RE gesetzt ✓")} — ${tt("Rechnung")} ${nr}`);
+      toast && toast(reOffen ? `${tt("Rechnung")} ${nr} · ${reOffen}` : `${tt("RE gesetzt ✓")} — ${tt("Rechnung")} ${nr}`, reOffen ? "warn" : "ok");
     };
     // Refuser un Vorschlag auto (Wortlaut : « le ln manager doit pouvoir
     // refuser »). N'attribue rien (pas de rechnr / RE) : marque abgelehnt + audit.
@@ -1187,8 +1190,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
       if (!nr) { toast && toast(tt("Bitte eine Rechnung wählen"), "warn"); return; }
       // BUGS-947 S158-4 : la porte d'abord, le plan ensuite.
       // R34 · R1 — un clic : la Zuordnung ET le plan, attendus tous les deux.
+      let reOffen;
       try {
-        wocheUebernehmen(e, (await rechnungZuordnenMitPlan({ e, nr, betrag, akteur: ref.current.akteur, manuell: true })).woche);
+        const r = await rechnungZuordnenMitPlan({ e, nr, betrag, akteur: ref.current.akteur, manuell: true });
+        wocheUebernehmen(e, r.woche); reOffen = reOffenText(r.ohneLn);
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         zuordnungQ.refetch();
@@ -1198,8 +1203,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
       verlaufQ.refetch();
       const gm = reAufGleicheBaustellen(e);
       toast && toast(gm.boxen.length > 1
-        ? `${tt("Rechnung manuell zugeordnet")} ${nr} → ${gm.boxen.length} ${tt("Baustellen")} ✓`
-        : `${tt("Rechnung manuell zugeordnet")} ${nr} ✓`);
+        ? `${tt("Rechnung manuell zugeordnet")} ${nr} → ${gm.boxen.length} ${tt("Baustellen")} ✓${reOffen ? " · " + reOffen : ""}`
+        : `${tt("Rechnung manuell zugeordnet")} ${nr} ✓${reOffen ? " · " + reOffen : ""}`);
     };
     // Retirer une Zuordnung (rechnr + RE) — corrige un rapprochement erroné.
     // 04.09.2026 — MÊME RAISON, MÊME PLACE (§ E point 1 : A1-31 + A2-12).
@@ -1255,18 +1260,18 @@ export function useLnManagement(data, week, wi, opts = {}) {
         toast && toast(String((err && err.message) || err), "err");
         return 0;
       }
-      const ohneTitel = ziele.filter((o) => ohneLn.has(o.key)).map((o) => o.title); ziele = ziele.filter((o) => !ohneLn.has(o.key)); if (uw) uw(w, (ww) => {
+      const ohneTitel = ziele.filter((o) => ohneLn.has(o.key)).map((o) => o.title); ziele = ziele.filter((o) => !ohneLn.has(o.key)); const reJe = await reTageJeZiel(week, ziele), reWarten = ziele.filter((o) => (reJe.get(o.bi) || { ohne: [] }).ohne.length).map((o) => `${o.title}: ${reOffenText(reJe.get(o.bi).ohne)}`); if (uw) uw(w, (ww) => {
         ziele.forEach((o) => {
           const b = ww.blocks[o.bi];
           if (!b) return;
           b.rechnr = nr;
           // R3.3 — nur die Tage IM gewählten Zeitraum (wie der A-Nr-Modus unten).
-          (o.gedeckteTage || []).forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
+          (reJe.get(o.bi) || { mit: [] }).mit.forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });   // un jour sans LN reste sans RE : le serveur refuserait toute la semaine
         });
       });
       zuordnungQ.refetch();
       verlaufQ.refetch();
-      toast && (ohneTitel.length ? (m) => toast(m, "warn") : (m) => toast(m))(`${tt("Rechnung")} ${nr} → ${ziele.length} ${tt("Baustellen (Zeitraum) ✓")}${ohneTitel.length ? ` · ${tt("ohne akzeptierten LN, nicht zugeordnet")}: ${ohneTitel.join(", ")}` : ""}`);
+      toast && (ohneTitel.length || reWarten.length ? (m) => toast(m, "warn") : (m) => toast(m))(`${tt("Rechnung")} ${nr} → ${ziele.length} ${tt("Baustellen (Zeitraum) ✓")}${ohneTitel.length ? ` · ${tt("ohne akzeptierten LN, nicht zugeordnet")}: ${ohneTitel.join(", ")}` : ""}${reWarten.length ? " · " + reWarten.join(" · ") : ""}`);
       return ziele.length;
     };
     // Rechnung par A-NUMMER (Wortlaut §139 : « chaque zuordnung rechnung … doit
@@ -1296,17 +1301,17 @@ export function useLnManagement(data, week, wi, opts = {}) {
         toast && toast(String((err && err.message) || err), "err");
         return 0;
       }
-      const ohneTitel = ziele.filter((o) => ohneLn.has(o.key)).map((o) => o.title); ziele = ziele.filter((o) => !ohneLn.has(o.key)); if (uw) uw(w, (ww) => {
+      const ohneTitel = ziele.filter((o) => ohneLn.has(o.key)).map((o) => o.title); ziele = ziele.filter((o) => !ohneLn.has(o.key)); const reJe = await reTageJeZiel(week, ziele), reWarten = ziele.filter((o) => (reJe.get(o.bi) || { ohne: [] }).ohne.length).map((o) => `${o.title}: ${reOffenText(reJe.get(o.bi).ohne)}`); if (uw) uw(w, (ww) => {
         ziele.forEach((o) => {
           const b = ww.blocks[o.bi];
           if (!b) return;
           b.rechnr = nr;
-          (o.gedeckteTage || []).forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
+          (reJe.get(o.bi) || { mit: [] }).mit.forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });   // un jour sans LN reste sans RE : le serveur refuserait toute la semaine
         });
       });
       zuordnungQ.refetch();
       verlaufQ.refetch();
-      toast && (ohneTitel.length ? (m) => toast(m, "warn") : (m) => toast(m))(`${tt("Rechnung")} ${nr} · A-Nr. ${String(anr).trim()} → ${ziele.length} ${tt("Baustellen")} ✓${ohneTitel.length ? ` · ${tt("ohne akzeptierten LN, nicht zugeordnet")}: ${ohneTitel.join(", ")}` : ""}`);
+      toast && (ohneTitel.length || reWarten.length ? (m) => toast(m, "warn") : (m) => toast(m))(`${tt("Rechnung")} ${nr} · A-Nr. ${String(anr).trim()} → ${ziele.length} ${tt("Baustellen")} ✓${ohneTitel.length ? ` · ${tt("ohne akzeptierten LN, nicht zugeordnet")}: ${ohneTitel.join(", ")}` : ""}${reWarten.length ? " · " + reWarten.join(" · ") : ""}`);
       return ziele.length;
     };
 

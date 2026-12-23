@@ -72,7 +72,7 @@ export function lesenInnenVerwaltung(quellen = {}, { profil = null, heute = null
       const st = txt(d.status);
       objekte.push({ id, art: "dokument", titel: txt(t.name) || "Dokument", zustand: faellig ? (ablauf < tag ? "abgelaufen" : "laeuft_ab") : st || "vorhanden",
         zustandText: faellig ? (ablauf < tag ? "abgelaufen" : "läuft diese Woche ab") : STATUS_TEXT[st] || st || "vorhanden",
-        stand: aus || NICHT_GELESEN, werte: { typ: txt(t.name) || NICHT_GELESEN, pflicht: t.pflicht === true, ablaufAm: ablauf || "unbefristet" }, innen: null });
+        stand: aus || NICHT_GELESEN, werte: { typ: txt(t.name) || NICHT_GELESEN, pflicht: t.pflicht === true, ablaufAm: ablauf || "unbefristet", ...(d.sperrt === true ? { sperrt: true } : {}) }, innen: null });
       if (txt(d.mitarbeiterId)) { links.push({ von: id, nach: `mitarbeiter:${txt(d.mitarbeiterId)}`, art: "von" }); N.add(txt(d.mitarbeiterId), ""); }
       if (faellig) ab.nachweis.push(id);
     }

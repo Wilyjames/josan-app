@@ -5,7 +5,8 @@
 //  `plaetze` (une case par siège : fahrer, zugesagt, wartet, frei, zuviel).
 //  SOURCES (`gelesen`) : fahrgemeinschaften, vorschlaege, probleme, fahrten (écrites à la main), fahrzeuge, scheine (permis : inscrit ou non, jour de fin), autos (la case
 //  « Auto » du Wochenplan), fzZuordnungen (qui tient quelle voiture), schichten, mitarbeiter, baustellen.
-//  JAMAIS LUS : l'adresse et le texte du Treffpunkt (seulement « eingetragen » ou non), ablehnGrund, le texte d'un problème, km et euros.
+//  JAMAIS LUS : l'adresse et le texte du Treffpunkt (seulement « eingetragen » ou non), ablehnGrund, le texte d'un problème, euros.
+//  C2-ANSCHLUSS-MITTEL 23.12.2026 : `wege` (host/innenWege1223.js) dit pour chaque personne sans Fahrt combien de kilomètres elle a, avec l'origine du nombre.
 //  LES GESTES suivent le statut, comme FgVorschlaege.jsx : confirmer un Vorschlag ; « durchgeführt » seulement un trajet confirmé dont le
 //  jour est venu ; rendre une confirmation, un refus, un trajet terminé, chacun par sa porte.
 // ============================================================
@@ -17,6 +18,7 @@ import { mitBestand } from "./_bestandW2.js";
 import { gebaeude, raum } from "./_gebaeudeW2.js";
 import { lesenInnenFahrgemeinschaft } from "../../fahrgemeinschaft.js";
 import { schichtZeit, uhrVon } from "../schichtZeit1223.js";
+import { wegWort } from "./_weg1223.js";
 import { fahrtRegel, FG_ZAEHLT, ohneDoppel } from "../fahrtRegel1223.js";
 
 export const DOMAENE = "fahrgemeinschaft";
@@ -208,6 +210,8 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   // Qui est prévu sur une Baustelle sans être dans aucun trajet. La case « Auto » du Wochenplan dit qui vient avec une voiture : cette personne
   // n'attend aucune Fahrt. Les autres : rien ne dit comment elles viennent, et on nomme la voiture déjà prévue sur leur Schicht.
   // Une Schicht (un Kasten, un jour) = un objet : la même règle et le même compte que l'Einsatzleitung (fahrtRegel1223.js).
+  const wege = Array.isArray(L.q.wege) ? new Map(L.q.wege.filter(istObj).map((w) => [txt(w.ma), w])) : null;
+  const weit = (m, ort) => { const w = wege && wege.get(m); return w && !w.zu ? `, ${wegWort(w.wege, ort)}` : ""; };
   const fahrtVon = fahrtRegel({ fahrgemeinschaften: FG, fahrten: FT, autos: AU, plan: liste(S).map((s) => ({ ma: s.ma, datum: s.datum, baustelle: s.baustelleName || s.baustelle })) });
   const wagenVon = (ma, t) => { const z = liste(AZ).find((x) => txt(x.mitarbeiterId) === ma && tagAus(x.von) && tagAus(x.von) <= t && (!tagAus(x.bis) || t <= tagAus(x.bis))); return z ? fz.get(txt(z.fahrzeugId)) || null : null; };
   if (P.team && S && FG && FT && tage.length) for (const t of tage) {
@@ -247,12 +251,18 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       objekte.push({ ...objekt({
         id: `ohnefahrt:${t}:${wo}${eigen}`, art: "schicht", name: `${name}: ${mehr(ohne.length, "Person", "Personen")} ohne eingetragene Fahrt`, stufe: "bedarf", zustand: da.length ? "offen" : "ohne",
         grund: da.length ? `${reihe(da.map(wer))} ${da.length === 1 ? "fährt" : "fahren"} mit Auto zur selben Schicht, eine Mitfahrt ist nicht eingetragen.` : AU ? "Kein Auto eingeplant und keine Fahrt eingetragen. Ob sie anders anreisen, ist nicht eingetragen." : "Ob sie selbst anreisen, wurde nicht gelesen.",
-        verantwortlich: "Fahrgemeinschaft", frist: t, stunden: stunden(ohne), links: [bid && `baustelle:${bid}`, ...ohne.map(P.link)], bedingungen: ohne.map((m) => bed(`ma-${m}`, `${P.name(m) || "Person"}: keine Fahrt eingetragen`, null)),
+        verantwortlich: "Fahrgemeinschaft", frist: t, stunden: stunden(ohne), links: [bid && `baustelle:${bid}`, ...ohne.map(P.link)], bedingungen: [...ohne.map((m) => bed(`ma-${m}`, `${P.name(m) || "Person"}: keine Fahrt eingetragen${weit(m, txt(sch[0].baustelleName) || wo)}`, null)), !wege && istObj(L.q.quellenAm) && bed("wege", "Entfernung zur Baustelle nicht gelesen", null)],
         geplant: `${mehr(alle.length, "Person", "Personen")} auf ${name}.`, getan: `${alle.length - offen.length} davon mit eingetragener Fahrt${AU ? `, ${selbstFahrt.length} mit eigenem Auto` : ""}.`, beweise: "Der Wochenplan und die eingetragenen Fahrten.",
         fehlt: `Die Fahrt von ${reihe(ohne.map((m) => P.name(m) || "einer Person"))}.`, gesten: geste(G.analyse, G.anlegen),
       }), tag: t });
     }
   }
+  // l'écran entièrement vide : ce qu'on y saisit, et ce que cela change
+  if (P.team && FG && VS && FTalle && !FG.length && !VS.length && !FTalle.length) objekte.push({ ...objekt({
+    id: "erfassen:fahrten", art: "dokument", name: "Noch keine Fahrt eingetragen", stufe: "vorschlag", zustand: "ohne", grund: "In der App gibt es noch keine Fahrgemeinschaft und keinen Vorschlag.", verantwortlich: "Fahrgemeinschaft",
+    bedingungen: [bed("vorschlag", "Mit „Vorschläge neu berechnen“ sucht die App, wer zusammen fahren kann. Dafür braucht sie die Adressen der Personen und Baustellen", null), bed("anlegen", "Mit „Fahrt anlegen“ trägst du Fahrer, Mitfahrer, Treffpunkt und Abfahrt selbst ein", null), bed("danach", "Danach steht jede Person mit Fahrt nicht mehr im Raum „Ohne Fahrt“, und du siehst, wer noch zusagen muss", null)],
+    geplant: "Jede eingeplante Person kommt zur Baustelle.", getan: "Noch nichts.", beweise: "Kein Eintrag in der App.", fehlt: "Die erste Fahrt.", gesten: geste(G.analyse, G.anlegen),
+  }), tag: tag && tage.includes(tag) ? tag : tage[0] || null });
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
   const heutig = alt || lesenInnenFahrgemeinschaft(L.q, { profil, heute, kw, rechte, selbst });
   return gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });

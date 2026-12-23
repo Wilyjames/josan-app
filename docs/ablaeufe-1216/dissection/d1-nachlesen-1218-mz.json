@@ -748,16 +748,16 @@
    ]
   },
   "src/modules/bestaetigung/zellnameFiche.js": {
-   "lignes": 130,
+   "lignes": 136,
    "tranches": [
     [
      1,
-     54,
-     "CONF2-2 (clé bestaetigung:zellname_fiche_1121, AUS) : cellule au maId dont le nom diffère de la fiche → écriture sous wKey(tag, nom de la fiche) ; l'en-tête cite un nom d'exemple dans un commentaire ; ficheSchluessel. · Nachgelesen 23.12 (Diff seit 3ad4ba9ac80): TEMPO 1223 : pendant un passage (ficheLauf, posé par weekEinsaetze, code d'un seul tenant), ficheKeys relève une seule fois par carte les clés zelleFiche, dans le même ordre ; hors passage, Object.keys comme avant ; sans aucune clé, mitFicheEintrag rend la base. Lecture seule."
+     60,
+     "CONF2-2 (clé bestaetigung:zellname_fiche_1121, AUS) : cellule au maId dont le nom diffère de la fiche → écriture sous wKey(tag, nom de la fiche) ; l'en-tête cite un nom d'exemple dans un commentaire ; ficheSchluessel. · Nachgelesen 23.12 (Diff seit 3ad4ba9ac80): TEMPO 1223 : pendant un passage (ficheLauf, posé par weekEinsaetze, code d'un seul tenant), ficheKeys relève une seule fois par carte les clés zelleFiche, dans le même ordre ; hors passage, Object.keys comme avant ; sans aucune clé, mitFicheEintrag rend la base. Lecture seule. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     55,
-     130,
+     61,
+     136,
      "ficheNameVon (compte qui répond pour lui, sinon app:stammdaten), ficheFelder, zellEintrag et mitFicheEintrag (fusion cellule + fiche, Schicht par Schicht la réponse la plus récente, à égalité la cellule). Lecture seule, ne lève jamais. · Nachgelesen 23.12 (Diff seit 3ad4ba9ac80): TEMPO 1223 : pendant un passage (ficheLauf, posé par weekEinsaetze, code d'un seul tenant), ficheKeys relève une seule fois par carte les clés zelleFiche, dans le même ordre ; hors passage, Object.keys comme avant ; sans aucune clé, mitFicheEintrag rend la base. Lecture seule. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -868,7 +868,7 @@
     [
      331,
      500,
-     "Klärung vers l'Einsatzleitung (LN-Management), trace Verlauf, rendu des cartes par Schicht (personnes, statut, prévu/réel, contradictions check-in), droit de geste (darf, pas de mois clos, pas d'avenir). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Klärung vers l'Einsatzleitung (LN-Management), trace Verlauf, rendu des cartes par Schicht (personnes, statut, prévu/réel, contradictions check-in), droit de geste (darf, pas de mois clos, pas d'avenir). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      501,

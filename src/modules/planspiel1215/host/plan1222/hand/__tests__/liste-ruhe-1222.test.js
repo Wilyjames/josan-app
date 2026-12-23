@@ -9,7 +9,7 @@ async function liste(objekt, feldK, ruhe) {
   return { l: await f.laden(x.p, g.werte), ruf };
 }
 describe("repos dans la liste", () => {
-  it("moins de 11 h : écrit à la place de « passt », encore possible, après les personnes reposées", async () => {
+  it("moins de 11 h : écrit à la place de „passt“, encore possible, après les personnes reposées", async () => {
     const { l, ruf } = await liste(zelle, "name", (n) => (n === "Anton Beispiel" ? "Achtung" : ""));
     expect(l.map((x) => [x.name, x.neben, x.zu])).toEqual([["Berta Muster", "passt", false], ["Anton Beispiel", "weniger als 11 Stunden Ruhe", false], ["Carl Probe", "darf hier nicht: Führerschein", true]]);
     expect(ruf[0]).toMatchObject({ block: 0, tag: 1, pi: 0, feld: "gemeldet" });

@@ -5,7 +5,7 @@
 //   · la dernière bonne valeur de ce qui n'est plus lu reste, nommée et AVEC son heure (sagen.js) ;
 //   · deux exceptions : une passation (Teil « dran ») et le chemin d'un changement (Teil « wege ») partent dès qu'ils sont lus ;
 //   · une lecture qui ne donne plus que la copie de l'appareil (direkt/frisch.js) est dite TOUT DE SUITE, sans attendre la fin : un passage dans un serveur
-//     tombé dure une demi-minute. `weg` : assez de clés différentes sont tombées pour dire que c'est le serveur, pas une seule donnée ;
+//     tombé dure une demi-minute. `weg` : une lecture est tombée ; la bühne demande au serveur s'il répond avant de dire que la liaison est coupée ;
 // ============================================================
 import { dauerlaufNeu } from '../direkt/dauerlauf.js'
 import { mitEilweg } from '../direkt/eilweg.js'
@@ -29,8 +29,11 @@ import { iso } from './protokoll.js'
  * @param o.inZweiZeiten () => bool | 'wieder' (ou promesse)  rien à l'écran : la ville d'abord, le reste ensuite ; 'wieder' : la dernière lecture y est, les maisons d'abord (direkt/oeffnen.js)
  * @param o.fortschritt (fertig, von) => void                 pendant le premier passage
  */
-/** Tant de clés différentes tombées dans un passage : le serveur ne répond plus. */
-export const WEG_AB = 5
+/**
+ * Tant de lectures tombées dans un passage : la bühne DEMANDE au serveur s'il répond (serverFragen) ; elle ne dit « unterbrochen » que s'il se tait.
+ * C'était cinq : une coupure à la fin d'un passage n'en fait tomber que deux, et la page disait « Live » pendant toute la panne.
+ */
+export const WEG_AB = 1
 /** Ce que la page prend pour dessiner la première vague ; la deuxième commence après. */
 export const BILD_MS = 900
 export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran = () => {}, gibWege = () => {}, leseFehler = { liste: () => [] }, arbeitet = () => {}, fortschritt = () => {}, inZweiZeiten = () => false, messung = (name, start, end, detail) => performance.measure(name, { start, end, detail }), ...dauer }) {
@@ -44,8 +47,8 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
   const melde = (e, t) => {
     messen(e)
     if (!lebt || e.zustand === 'abgebrochen' || (e.zustand === 'behalten' && zustand.has(e.name))) return
-    for (const k of e.kopie || []) kopie.add(k)
-    zustand.set(e.name, e); if (e.kopie) ruf(gibAusfall, { nichtGelesen: nennen(), weg: weg() }); if (!stand) fortschritt(zustand.size, T.length)
+    const tot = [...(e.kopie || []), ...(e.quellen || [])]; for (const k of tot) kopie.add(k)
+    zustand.set(e.name, e); if (tot.length) ruf(gibAusfall, { nichtGelesen: nennen(), weg: weg() }); if (!stand) fortschritt(zustand.size, T.length)
     if (e.zustand === 'fehler') console.warn(`[planspiel-fassung] Teil ${e.name}: ${String(e.grund || '').slice(0, 300)}`)   // la page dit « nicht gelesen » ; la cause exacte reste dans la console
     if (e.zustand !== 'fertig') return
     wann.set(e.name, jetzt.jetzt); for (const w of t.liefert) gut.set(w, jetzt.werte.get(w))
@@ -63,7 +66,7 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
     const ng = nennen(); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })
     if (s.offen) for (const x of nachgerechnet(s.offen, T, s.K)) if (!ng.some((y) => y.was === x.was)) ng.push({ was: x.was, grund: x.grund, ...(x.ausser ? { ausser: x.ausser } : {}), ...(x.gelesen != null ? { stand: iso(x.gelesen) } : {}) })   // la deuxième vague les apporte
     const L = lesung ? lesung(s.K || null) : null
-    for (const w of (L && L.fehlt) || []) if (!Object.values(AUTOPILOT_BRAUCHT).includes(w) && !ng.some((x) => x.was === w)) ng.push({ was: w, grund: 'keine Antwort vom Server' })
+    for (const w of (L && L.fehlt) || []) if (!Object.values(AUTOPILOT_BRAUCHT).includes(w) && !ng.some((x) => x.was === w || String(x.grund || '').includes(w))) ng.push({ was: w, grund: 'keine Antwort vom Server' })
     // pour qui cherche la cause (console) : chaque racine une fois, tant qu'elle ne change pas
     const w = [...zustand.values()].filter((e) => e.zustand === 'fehler' || e.zustand === 'gesperrt').map((e) => `${e.name}: ${e.grund}`).join(' | '); if (w !== gesagt) { gesagt = w; if (w) console.warn('[planspiel-fassung] nicht gelesen: ' + w) }
     // un passage qui n'a rien lu n'a pas d'heure à lui : celle d'avant reste

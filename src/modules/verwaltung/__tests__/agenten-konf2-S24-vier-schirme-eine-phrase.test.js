@@ -88,7 +88,7 @@ describe("① S24 · LA PHRASE DU MOTIF — une seule autorité, quatre lecteurs
     expect(sperrGrundText({ typName: T_BAHN.name, fehlt: true }))
       .toBe("Bahnarzt-Untersuchung (fehlt)");
     expect(sperrGrundText({ typName: T_BAHN.name, pruef: "ungeprueft" }))
-      .toBe(`Bahnarzt-Untersuchung (${PRUEF_LABEL.ungeprueft})`);
+      .toBe("Bahnarzt-Untersuchung (liegt vor, noch nicht geprüft)");   // 23.12. : la pièce est là, la phrase le dit
     const ung = sperrGrundText({ typName: T_BAHN.name, pruef: "ungueltig" });
     expect(ung).toBe("Bahnarzt-Untersuchung (ungültig)");
     expect(ung).not.toMatch(/ungueltig/);

@@ -1,6 +1,6 @@
 // K4 1222 — les lectures : du magasin de l'app aux pièces, droits, pannes, doubles. Données inventées.
 import { beforeEach, describe, expect, it } from "vitest";
-import { belegeHausLesen, belegeVergessen, QUELLEN } from "../lesen.js";
+import { belegeFuerEinsatz, belegeHausLesen, belegeVergessen, istVerboten, QUELLEN } from "../lesen.js";
 import { LESER, OHNE_LISTE } from "../stuecke.js";
 import { BELEG_WEGE } from "../../belege/wege.js";
 import { ANSICHT_IDS } from "./_ansichten.js";
@@ -45,6 +45,16 @@ describe("belegeHausLesen", () => {
     await lies("kraftstoff", { leser: l }); expect(mal).toBe(2);
     belegeVergessen(); const gerufen = []; const spur = Object.fromEntries(Object.keys(QUELLEN).map((k) => [k, async () => { gerufen.push(k); return null; }]));
     const m = await lies("kraftstoff", { leser: spur, rechte: [] }); expect(gerufen).toEqual([]); expect(m.objekte).toEqual([]); expect(m.ohneZahl.length).toBe(6); expect(m.antwort).toContain("nicht zählbar");
+  });
+  it("AU-5.7 : droit refusé pendant la lecture : « nicht freigegeben » sur cette pièce seule, le reste lu, pas redemandé dans la minute", async () => {
+    let rufe = 0; const l = leser(WELT, { bautagebuch: async () => { rufe += 1; throw Object.assign(new Error("Nicht freigegeben."), { code: "42501" }); } });
+    const m = await lies("berichte", { leser: l }), ganz = (belegeVergessen(), await lies("berichte"));
+    expect(m.nichtFrei).toEqual(["Foto im Bautagebuch"]); expect(m.nichtGelesen).toEqual([]); expect(m.ohneZahl.map((x) => x.name)).not.toContain("Foto im Bautagebuch");
+    expect(m.zahlen).toEqual(ganz.zahlen); expect(ganz.nichtFrei).toEqual([]);
+    belegeVergessen(); rufe = 0; await lies("berichte", { leser: l }); await lies("berichte", { leser: l }); expect(rufe).toBe(1); belegeVergessen();
+    const e = await belegeFuerEinsatz({ heute: "2026-12-22", rechte: ANSICHT_IDS, leser: leser(WELT, { ln: async () => { throw Object.assign(new Error("x"), { code: "42501" }); } }) });
+    const ln = BELEG_WEGE.find((w) => w.id === "ln-mitarbeiter").name; expect(e.keinRecht).toContain(ln); expect(e.nichtGelesen).not.toContain(ln);   // un Tankbeleg n'a pas d'étape « angenommen » : il n'est pas dans cette liste
+    expect([new Error("Netz"), new TypeError("Failed to fetch"), null].map(istVerboten)).toEqual([false, false, false]); expect(istVerboten(new Error("Keine Berechtigung — das Verbandbuch lesen nur Verwaltung und Lohn"))).toBe(true);
   });
   it("chaque chemin gardé a sa lecture ou sa raison ; magasins vides : 0 pièce sans erreur ; écrans réels ; rien de la paie", async () => {
     const leer = { tankbelegzuordnung: {}, dokumente: [], antraege: [], qualis: [], nachtraege: [], mehrleistungen: [], dispomsgs: [], abweichungen: [], verbandbuch: [], bautagebuch: [], lnMail: [] };

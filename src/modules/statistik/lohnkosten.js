@@ -60,8 +60,8 @@
 //  taire reste préférable à afficher zéro.
 // ============================================================
 import { sGet, sSet, DEMO, istTeamModus, istVerweigert, istGlobalDemo } from "../../lib/storage.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-12 (41)
-import { rechteGeladen, rechteAbonnieren, liveRollen } from "../../lib/rechteSpeicher.js";
-import { torWache, mitWache } from "../../lib/torwache.js";
+import { rechteGeladen, rechteAbonnieren, liveRollen, serverSagtNein } from "../../lib/rechteSpeicher.js";
+import { torWache, mitWache } from "../../lib/torwache.js"; import { tt } from "../../i18n.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { sortiereRentabilitaet, periodenKey } from "./logic.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004 · ST-12 (41) : periodenKey, voir fin de fichier
 
@@ -409,6 +409,9 @@ export async function lohnkostenLaden(monate = [], { rpc = null, an = lohnkosten
   const basis = await lohnkostenRepository.liste();
   const liste = (monate || []).filter((m) => /^\d{4}-(0[1-9]|1[0-2])$/.test(String(m || "")));
   if (!an || !liste.length) return basis;
+  // C2-ROLLEN16 23.12. : sans personalkosten.select ni lohn.select le serveur répond 403, un appel par mois. Même refus, sans l'appel.
+  const ich = verlaufAkteur(), profile = ich ? [ich.drole, ...(Array.isArray(ich.droles) ? ich.droles : [])].filter(Boolean) : [];
+  if (profile.length && serverSagtNein(["personalkosten.select", "lohn.select"], profile)) throw new Error("lohnkosten_je_baustelle: " + tt("Keine Berechtigung"));
   const rufe = rpc || (async (name, args) => (await import("../../supabase.js")).supabase.rpc(name, args));
   const out = { ...basis }, antworten = await Promise.all(liste.map((m) => rufe("lohnkosten_je_baustelle", { p_monat: m, p_demo: !!istGlobalDemo() })));   // les mois ensemble (23.12.2026) : l'un derrière l'autre, six mois attendaient six fois le réseau
   for (const [i, m] of liste.entries()) {

@@ -6,7 +6,7 @@
 //  Enveloppe tb-modul[data-design] : les jetons du design, clair et sombre.
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { lageSichtErlaubt } from "../../smart/lageTuer.js";   // C2-ROLLEN16 (23.12)
 import { premiumUeberallAn } from "../premium/schalter.js"; import RegelkreisPremium from "../premium/RegelkreisPremium.jsx";   // Z1 D1 (13.12)
 import { profilRegelkreis, gliedText } from "./profilRegelkreis.js"; import RegelkreisFrische from "../conceptReste/RegelkreisFrische.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { std } from "../premium/zahlen.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
@@ -65,7 +65,7 @@ export default function ProfilRegelkreis({ drole = "", kompass = null, lesen = n
   const r = profilRegelkreis(drole, kompass, lesen);
   if (!r) return null;
   const offen = r.ziele.filter((x) => x.stand === "abweichung").length;
-  const geh = (a) => (onGehZu && a.aktion && a.aktion.view ? () => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : undefined);
+  const geh = (a) => (onGehZu && a.aktion && a.aktion.view && a.aktion.view !== "lage" && lageSichtErlaubt(drole, a.aktion.view) ? () => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : undefined);
   if (premiumUeberallAn()) return <RegelkreisPremium r={r} drole={drole} geh={geh} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
   return (
     <div className="tb-modul zpr" data-design="ja" data-anker="zwilling.regelkreis" data-profil={drole}>

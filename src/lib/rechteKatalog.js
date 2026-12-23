@@ -181,6 +181,7 @@ export const SERVER_GEPRUEFT = Object.freeze([
   "baustellen.adresse_bearbeiten", "sonder.baustelle_ueberall_loeschen", "sonder.werksreset",   // S1 (20261103180000 ③ + 180290 EIN) : app_state_schreibmatrix_ergaenzung (kaskade_journal, admin_reset_audit, backup:*)
   "sonder.smart_radar", "sonder.doku_schwellen", "sonder.josan_bilanz", "sonder.josan_ki",   // KV-DROITS A10/A11 (20261108100200) : app_state_teilrecht (dokumentation_regeln, smart-bilanz) ; SMART CH6 (20261112420200) : audit_probe_ablegen/lage refusent sans le droit
   "sonder.aufgabe_geben",   // 07.11.2026 (Proprietaire 8ost, 2) : dispo_nachricht_senden refuse une « aufgabe » sans le droit (20261108210000)
+  "planspiel.lesen", "planspiel.simulieren", "planspiel.einstellen", "planspiel.tief",   // RECHTE-1223 : planspiel_darf_fuer (20261223661000)
   "sonder.betriebsregeln",   // 09.11.2026 (KOMM-12, 20261109100000) : dispo_gruppe_profil_setzen refuse sans le droit (nom/photo du groupe Dispo)
 ]);
 
@@ -242,8 +243,15 @@ export const SONDERRECHTE_HINTER_SCHALTER = Object.freeze([
   ["sonder.tagesbericht_stand", "Qualität", "Tagesbericht-Stand sehen und erinnern", "Sieht je Büro-Person, welche Tage im Tagesbericht offen sind (nur Daten, nie Text, Status oder Uhrzeit), und erinnert die Person über das Dispo-Team. Wirkt erst mit den Schaltern tagesbericht:modul und tagesbericht:erinnerung.", ["master", "chefin", "qm"], "tagesbericht:erinnerung"],   // Tagesbericht lot 5 (A12, ordre direct du propriétaire 24.11.2026) : lecteur modules/tagesbericht/schalter.js (darfTagesberichtStand, rechtOderStandard) ; saat 20261124230000 (geschaeftsfuehrung, qualitaetsmanagement, administrator — décision écrite du propriétaire 25.11 « gf qm admin », TB.2) ; AUS = écran des droits d'hier ; droit neuf soumis à M3
   ["sonder.tagesbericht_lernen_entscheiden", "Qualität", "Tagesbericht-Lernvorschläge entscheiden", "Entscheidet über die Vorschläge des Tagesberichts (ein Text, der in einer Funktion wiederkehrt): als feste Aufgabe übernehmen oder mit Grund ablehnen. Nur zusammen mit dem Vollzugriff der Leitung. Wirkt erst mit den Schaltern tagesbericht:modul und tagesbericht:lernen.", ["master", "chefin"], "tagesbericht:lernen"],   // Tagesbericht G3 (Lernen, concept v7 §4 G) : jugé par le serveur seul (tagesbericht_lernen_konto, hat_recht_fuer ; le client suit darf_entscheiden) ; saat 20261125230000 (geschaeftsfuehrung, administrator) ; remplace le nom de rôle en dur (Rechte-Regel ③, M8 12:05Z §5) ; AUS = écran des droits d'hier
   ["sonder.ln_mail_senden", "Leistungsnachweise", "LN per E-Mail versenden", "Versendet freigegebene Leistungsnachweise per E-Mail (Microsoft) und ordnet unterschriebene Rückläufer zu. Nur freigegebene LN gehen raus. Wirkt erst mit dem Schalter ln:mail_ms_1203.", ["lnb", "chefin", "master"], "ln:mail_ms_1203"],   // M12 (03.12) OF-2 : 20261203001200
+  // RECHTE-1223 (Vertrag RECHTE-PLANSPIEL-1223.md) : vom Server geprüft (planspiel_darf_fuer) ; saat 20261223661000
+  ["planspiel.lesen", "Leitwerk", "Leitwerk ansehen", "Sieht das ganze Leitwerk: Häuser, Räume, Motoren, Kosten und Ergebnisse. Nur ansehen.", ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "unterkunft", "fahrgemeinschaft", "projektmanager", "qm"], "planspiel:rechte_1223"],
+  ["planspiel.simulieren", "Leitwerk", "Leitwerk: simulieren und übernehmen", "Probiert im Leitwerk alles frei aus, übernimmt ein Ergebnis und beantwortet Vorschläge. Was dabei in der App geschieht, braucht weiter das eigene Recht dafür.", ["master", "chefin", "einsatzleiter"], "planspiel:rechte_1223"],
+  ["planspiel.einstellen", "Leitwerk", "Leitwerk einstellen", "Stellt das Leitwerk ein: Fristen, Vertretungen, Zuständigkeiten. Soll, Abläufe und Motoren gehören nicht dazu.", ["master", "chefin", "einsatzleiter"], "planspiel:rechte_1223"],
+  ["planspiel.tief", "Leitwerk", "Leitwerk: Soll, Abläufe und Motoren einstellen", "Stellt Soll, Abläufe und Motoren ein. Das hat nur der Administrator, es lässt sich niemandem sonst geben.", ["master"], "planspiel:rechte_1223"],
 ].map(([recht, gruppe, label, erklaerung, standard, schalter]) => Object.freeze({ recht, gruppe, label, erklaerung, standard, schalter })));
 export const RECHT_HINTER_SCHALTER = Object.freeze(Object.fromEntries(SONDERRECHTE_HINTER_SCHALTER.map((s) => [s.recht, s.schalter])));
+/** RECHTE-1223 · ein Recht, das nur der Administrator hat und niemand sonst bekommt (der Server lehnt es ab). */
+export const nurAdministrator = (recht) => recht === "rechte.write" || recht === "planspiel.tief";
 export function rechtImSchirm(recht) {
   const k = RECHT_HINTER_SCHALTER[recht];
   if (!k) return true;

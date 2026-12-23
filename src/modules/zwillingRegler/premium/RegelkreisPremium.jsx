@@ -7,7 +7,7 @@
 //   · les objectifs : statut par FORME et couleur (carré = écart, rond coché = atteint, pointillé = non mesuré) ;
 //   · l'action principale évidente (« Jetzt zuerst »), les deux suivantes dessous ; « Alles erledigt » seulement si vrai.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { werErledigt } from "../../../lib/werErledigt.js";   // C2-ROLLEN16 (23.12)
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { gliedText, GLIEDER } from "../etape4/profilRegelkreis.js";
 import { Zp, ZpKarte, ZpKopf, ZpKette, ZpStatus, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpAbschnitt, ZpLeer, ZpFuss, ZpChips, ZpChip } from "./Teile.jsx";
@@ -37,7 +37,7 @@ export default function RegelkreisPremium({ r, drole, geh }) {
         {erst ? (
           <ZpErst titel={`${tt(erst.text)}${erst.anzahl > 1 ? ` (${erst.anzahl})` : ""}`} anker="zwilling.regelkreis.zuerst"
             grund={erst.stunden != null ? `${erst.geschaetzt ? "≈ " : ""}${zpStunden(erst.stunden)} ${STD} ${tt("werden frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}`}
-            knopf={<ZpAktion data-geste="regelkreis-aktion" data-regel={erst.regel} onClick={geh(erst)} disabled={!geh(erst)} title={!geh(erst) ? tt("Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.") : undefined}>{tt("Jetzt öffnen")}</ZpAktion>} />
+            knopf={erst.aktion && erst.aktion.view && !geh(erst) ? <span className="zp-zeile-meta" data-wer="">{werErledigt(erst.regel)}</span> : <ZpAktion data-geste="regelkreis-aktion" data-regel={erst.regel} onClick={geh(erst)} disabled={!geh(erst)} title={!geh(erst) ? tt("Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.") : undefined}>{tt("Jetzt öffnen")}</ZpAktion>} />
         ) : r.alleWahr ? <ZpLeer titel={tt("Alles erledigt — dein Glied hält.")} anker="zwilling.regelkreis.ruhe" />
           : <ZpLeer neutral titel={tt(r.gelesen ? "Keine Aktion offen." : "Deine Liste wird gelesen …")} text={r.gelesen ? tt("Einige Ziele sind noch nicht gemessen.") : ""} />}
         <div className="zp-raster">
@@ -55,7 +55,7 @@ export default function RegelkreisPremium({ r, drole, geh }) {
                 {weiter.map((a, i) => (
                   <ZpZeile key={a.id} rang={i + 2} titel={`${tt(a.text)}${a.anzahl > 1 ? ` (${a.anzahl})` : ""}`}
                     meta={a.stunden != null ? `${a.geschaetzt ? "≈ " : ""}${zpStunden(a.stunden)} ${STD} ${tt("frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${a.anzahl} ${tt(a.anzahl === 1 ? "Fall" : "Fälle")}`}
-                    rechts={<ZpAktion art="leise" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a)} disabled={!geh(a)}>{tt("Öffnen")}</ZpAktion>} />
+                    rechts={a.aktion && a.aktion.view && !geh(a) ? <span className="zp-zeile-meta" data-wer="">{werErledigt(a.regel)}</span> : <ZpAktion art="leise" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a)} disabled={!geh(a)}>{tt("Öffnen")}</ZpAktion>} />
                 ))}
               </ZpListe>
             </ZpAbschnitt>

@@ -35,6 +35,9 @@ const FAELLE = [
   ["master-ziel", { data: voll, drole: "master", onZiel: { abschnitt: "mitarbeiter" } }],
 ];
 
+// C2-ROLLEN16 (23.12) : la phrase 💶 nomme qui a le droit — ce seul ajout, retiré avant de comparer à la base.
+const ohneWer = (html) => html.replace(/\)\. <!-- -->Ändern können: [^<]*\.<\/div>/, ")</div>");
+
 describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => {
   let h, renderToString;
   beforeAll(async () => {
@@ -78,7 +81,7 @@ describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => 
 
   for (const [name, props] of FAELLE) {
     it(`${name} : le HTML est celui de la base`, async () => {
-      const html = a2StammHtml(designStamm5Html(await rendern(props)));   // design-stamm-5 : les 3 champs Kraftstoff (ZahlFeld) ramenés à leur balise d'avant, le reste octet pour octet (t36/_design-stamm-5.js)
+      const html = ohneWer(a2StammHtml(designStamm5Html(await rendern(props))));   // design-stamm-5 : les 3 champs Kraftstoff (ZahlFeld) ramenés à leur balise d'avant, le reste octet pour octet (t36/_design-stamm-5.js)
       // A8 (train 41, L-REFUS-10 H3, décision M4 14.11) : « Führerscheine pflegen » a pour standard master + fuhrpark + chefin (rechteKatalog.js:105) ; la vue master le dit.
       // GF-11 (train 41, 433297) : « Reparatur freigeben » est au catalogue du client ; la vue master le montre.
       // P94 et P48 (train 42) : « Sakra: Leistungsnachweis … ändern » (433490) et « Kürzung des Urlaubsanspruchs entscheiden » (433310) sont au catalogue du client.

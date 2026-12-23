@@ -21,7 +21,7 @@
 //    funktionsKatalog  funktionKatalogPflegen ≤ 1 (les sigles inconnus viennent des imports de plan)
 //    arbzgRegelung / parameter / planungNachVertrag.kontingentRegelungSetzen ≤ 1 (réglages humains)
 //    baustellenAdressen  adresse, Koordinaten ≤ 1 (le plan et le géocodeur sont à l'écran) · bundeslandSetzen ≤ 1 (paie : V11)
-//    baustelleArchivieren ≤ 1 (les Einsätze par Baustelle viennent du plan)
+//    baustelleArchivieren ≤ 1 dans l'app (la question vient du serveur, clé zwilling:fenster_server_1223)
 //    planungNachVertrag  wochenkontingentSetzen ≤ 2 (actif sans contrat ni Wochenkontingent) · kontingentFreigeben ≤ 1 (plan)
 // ============================================================
 import { sGet } from "../../storage.js";
@@ -30,6 +30,7 @@ import { maOhneVertrag } from "../../planung/vertragsKontingent.js";
 import { verwaltungRepository } from "../../../modules/verwaltung/repository.js";
 import { berlinTag } from "../../dates.js";
 import { rechteSetzen, jeKontoGeben, jeKontoBeenden } from "../../rechte.js";   // V6.reprise
+import { fensterZurueck, baustellenArchivieren } from "../fensterServer1223.js";   // C2-PLAFONDS lot 4
 import { frischLesen as pnvLesen, regelungSetzen as pnvSetzen } from "../../../modules/stammdaten/planungNachVertragQuellen.js";   // V6.reprise
 
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -113,7 +114,9 @@ export const VERW_STAMM_GESTEN = Object.freeze([
   nur("st.adresse", S("baustellenAdressen"), "stammdaten.baustelleAdresseSchreiben", "Adresse einer Baustelle eintragen", PLAN),
   nur("st.koordinaten", S("baustellenAdressen"), "stammdaten.baustelleKoordinatenPruefen", "Adresse einer Baustelle prüfen (Koordinaten)", "Die Prüfung der Adresse läuft nur aus der Ansicht"),
   nur("st.bundesland", S("baustellenAdressen"), "stammdaten.baustelleBundeslandSetzen", "Bundesland einer Baustelle setzen", FENSTER),
-  nur("st.baustelleArchiv", S("baustelleArchivieren"), "stammdaten.baustelleArchivieren", "Baustelle ohne künftige Einsätze archivieren", PLAN),
+  { id: "st.baustelleArchiv", ablauf: S("baustelleArchivieren"), schritt: "stammdaten.baustelleArchivieren", text: "Baustellen ohne Einsatz seit 60 Tagen archivieren",   // C2-PLAFONDS lot 4 : la question vient du serveur, l'app exécute après le Ja
+    entwurf: (c) => ({ anzahl: c.anzahl }), deckel: 1, deckelGrund: "Die Frage stellt der Server, sobald 60 Tage lang nichts geplant ist",
+    ausfuehren: baustellenArchivieren, rueckgaengig: async (e, ctx, ergebnis) => { await fensterZurueck(ergebnis && ergebnis.auftrag); } },
   REGELUNG,
   { id: "st.wochenkontingent", ablauf: S("planungNachVertrag"), schritt: "stammdaten.wochenkontingentSetzen", text: "Wochenkontingent für Mitarbeiter ohne Vertrag setzen",
     entwurf: (c) => ({ ma: c.ma }), deckel: 2, deckelGrund: "Den Wert kennt nur ein Mensch" },

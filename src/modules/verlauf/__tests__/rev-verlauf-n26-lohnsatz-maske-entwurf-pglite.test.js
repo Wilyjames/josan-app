@@ -19,8 +19,8 @@ import { ROLLE_ZU_DROLE } from "../../../lib/rechteSpeicher.js";
 // Les quatre migrations numérotées par le coordinateur (11.11.2026), dans l'ordre de la chaîne.
 const N26 = ["20261111304000_rev_verlauf_h1_lohnsatz_maske_helfer.sql", "20261111304100_rev_verlauf_h2_korrektur_medizin.sql",
   "20261111304200_rev_verlauf_h5_direkt_lesen.sql", "20261111304300_rev_verlauf_seite_maske.sql"];
-// A3 23.12 : 20261223520300 und 520400 bauen auf den vier Migrationen auf (verlauf_korrigierte_aktion) ; ohne sie können sie nicht gespielt werden.
-const NACH_N26 = ["20261223520300_verlauf_personendaten_ohne_wert_1223.sql", "20261223520400_verlauf_lohnsaetze_1223.sql"];
+// A3 23.12 : 20261223520300 baut auf den vier Migrationen auf (verlauf_korrigierte_aktion) ; ohne sie kann sie nicht gespielt werden.
+const NACH_N26 = ["20261223520300_verlauf_personendaten_ohne_wert_1223.sql"];
 const ENTWURF = N26.map((f) => fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations", f), "utf8")).join("\n");
 const ROLLEN = ["teamleiter", "lohn", "administrator"];
 const uid = (i) => `00000000-0000-4000-8000-0000000e26${String(i).padStart(2, "0")}`;

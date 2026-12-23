@@ -52,7 +52,7 @@ describe("« Posten offen » = l'écran Wochenplan", () => {
 describe("ce qui est passé ne « peut » plus « nicht stattfinden »", () => {
   it("un LN refusé d'hier se dit à part, et la Baustelle travaille", () => {
     const g = gelesen(woche(), { lnStaende: [{ montag: "2026-12-21", bi: 0, d: 0, st: "geprueft" }, { montag: "2026-12-21", bi: 0, d: 1, st: "abgelehnt" }] });
-    expect(wochenplan(o(g)).antwort).toBe("Noch nicht: 1 vergangene Schicht hat noch ein Problem."); expect(baustellen(o(g)).antwort).toBe("Keine, 1 hat noch offene Punkte.");
+    expect(wochenplan(o(g)).antwort).toBe("Noch nicht: 1 vergangene Schicht ist nicht abgeschlossen (Leistungsnachweis: abgelehnt)."); expect(baustellen(o(g)).antwort).toBe("Keine. Bei 1 Baustelle ist noch etwas zu tun, Probeort (22.12.2026: Leistungsnachweis: abgelehnt).");
   });
 });
 describe("Bestätigungen et Durchführung = leurs écrans", () => {

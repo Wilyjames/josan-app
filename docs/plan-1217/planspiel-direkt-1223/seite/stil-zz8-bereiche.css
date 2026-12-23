@@ -1,0 +1,9 @@
+/* „Wer trägt was?“ (bereiche.js) */
+#fenster .aufl{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;width:100%;min-height:48px;margin:0;padding:8px 0 10px;border:0;background:none;color:var(--txt);text-align:left;cursor:pointer}
+.aufl b,.aufl small{display:block}.aufl b{font-size:14px;line-height:20px;font-weight:500}.aufl small{font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}.aufl strong{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.aufl i{position:absolute;left:0;bottom:0;width:100%;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--t) var(--p),#ffffff12 var(--p))}
+.aufl:focus-visible{outline:2px solid var(--mode);outline-offset:2px;border-radius:var(--r1)}.aufl:hover b{text-decoration:underline;text-underline-offset:3px}
+.aufz{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--a3);margin:var(--a3) 0}.aufz small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}.aufz b{font-size:20px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.auff{font-size:14px;line-height:22px;color:var(--txt)}
+#fenster .fadl{width:100%;margin:0;padding:6px 0}#fenster .fadl[disabled]{cursor:default;opacity:1}
+.fadl.aufv{grid-template-columns:36px minmax(0,1fr) auto}.aufv svg{width:36px;height:8px;color:var(--t)}

@@ -65,9 +65,10 @@ describe("concept 20 — références vérifiables", () => {
   // l'extrait n'est plus qu'en partie là (« Auszug teilweise »), le document le déclare. Toutes les autres : vorhanden.
   // K-CORR-PREEX-B (20.12) : N08 (kette.js L311-L326) n'est plus qu'en partie là — f05f4bc6e6 (K-Q6, Q6 corrigé dans le Regler,
   // fix:v2_q6_korrelation_1219) a réécrit L309-L322, exprès ; 5/11 Ankerzeilen. Document régénéré par scripts/referenzen-20/referenzen.mjs.
-  it("concept 20.6 — N01–N31 : extraits retrouvés (ligne approximative), N08 (f05f4bc6e6) et N16 (0fec36947a) en partie", () => {
+  // C2-ROUGES (23.12) : N05 (VorausO2.jsx L52-L54) de même — c54c1ca01eb y dit « nicht gelesen » au lieu d'un faux « −33 » ; 1/3 Ankerzeilen.
+  it("concept 20.6 — N01–N31 : extraits retrouvés (ligne approximative), N05 (c54c1ca01eb), N08 (f05f4bc6e6) et N16 (0fec36947a) en partie", () => {
     const rs = pruefeSektion("20.6", 31);
-    expect(rs.filter((r) => r.status !== "vorhanden").map((r) => [r.id, r.status])).toEqual([["N08", "Auszug teilweise"], ["N16", "Auszug teilweise"]]);
+    expect(rs.filter((r) => r.status !== "vorhanden").map((r) => [r.id, r.status])).toEqual([["N05", "Auszug teilweise"], ["N08", "Auszug teilweise"], ["N16", "Auszug teilweise"]]);
     if (!io.flach) for (const r of rs.filter((x) => x.von && x.status === "vorhanden")) expect(r.hinweis).toMatch(/Ankerzeilen|kein eindeutiger Anker/);
   });
 

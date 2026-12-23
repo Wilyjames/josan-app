@@ -27,7 +27,7 @@ import { adresseZerlegen } from "../../lib/baustellen-adresse.js";
 import { kwAus, kwVon, kwSchluessel, kwVerschieben, kwLabel, zahlDe, datumDe, einheitFuer } from "../gemeinsam/modulNavigation.js";
 import { planImKw, kwTage, einsatzAdresse } from "./kwBelegung.js";
 import { maHausStatus, maUnterkunftAm, koepfeAm, belegungAm, hausKonfliktSatz, bettKonfliktSatz } from "./logic.js";
-import { tt } from "../../i18n.js"; import { heuteIso } from "../../lib/dates.js"; import { abHeute } from "../../lib/abHeute1223.js";
+import { tt } from "../../i18n.js"; import { naechteVollAn, MAX_TAGE_LISTE, MAX_TAGE_GESTERN } from "../../lib/naechteVoll1222.js"; import { heuteIso } from "../../lib/dates.js"; import { abHeute } from "../../lib/abHeute1223.js";
 
 export const BEDARF_STATUS = Object.freeze({
   offen: "Offen — braucht ein Bett",
@@ -186,11 +186,12 @@ export function neueAnfragen({ ab, wochen = 4, ...rest } = {}) {
   return alle.sort((a, b) => a.baustelle.localeCompare(b.baustelle, "de") || a.kw.localeCompare(b.kw) || a.name.localeCompare(b.name, "de"));
 }
 
-/** Die Kalendertage von `von` bis `bis` (offen → nur `von`), höchstens 62. */
+/** Die Kalendertage von `von` bis `bis` (offen → nur `von`), höchstens 62 ; fix:naechte_voll_1222 AN : zehn Jahre. */
 function tageVonBis(von, bis) {
   const out = []; if (!von) return out;
   let t = von; const ende = bis || von;
-  while (t <= ende && out.length < 62) { out.push(t); const d = new Date(`${t}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 1); t = d.toISOString().slice(0, 10); }
+  const max = naechteVollAn() ? MAX_TAGE_LISTE : MAX_TAGE_GESTERN;
+  while (t <= ende && out.length < max) { out.push(t); const d = new Date(`${t}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 1); t = d.toISOString().slice(0, 10); }
   return out;
 }
 

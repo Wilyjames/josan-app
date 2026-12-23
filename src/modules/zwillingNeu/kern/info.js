@@ -1,6 +1,7 @@
 // ZWILLING NEU — un eintrag de la liste (./liste.js) → les sept réponses d'INFO-STANDARD, pour la ligne commune (modules/gemeinsam/info). PUR.
 // Rien n'est deviné : ce que la liste ne porte pas reste vide, et la ligne écrit « Grund nicht eingetragen ». Un sujet protégé (absence, paie) ne donne ni nom ni raison : la liste les a déjà ôtés.
 import { DROLE_LABEL } from "../../../lib/roles.js";
+import { antworten } from "../../gemeinsam/info/info.js";
 import { sachen } from "./liste.js";
 import { berlinJetzt, deTag, tagePlus } from "./zeit.js";
 
@@ -15,4 +16,10 @@ export function punktVon(e, jetzt = Date.now()) {
   const wen = [sachen(e) > 1 ? `${sachen(e)} Fälle` : "", s(e.person) || leute, s(e.wo) === s(e.person) ? "" : s(e.wo)].filter(Boolean).join(" · ");
   return { id: e.id, gruppe: la.jetzt ? "jetzt" : gruppeVon(e, heute), was: e.was, wen: la.wen || wen, seit: la.seit || (e.seit ? deTag(e.seit) : ""), ueberfaellig: !la.seit && !!e.seit && e.seit === e.tag, bis: la.bis || s(e.bis), warum: la.warum || s(e.warum), folge: la.folge || [s(e.folge).replace(/\.$/, ""), s(f.stundenText)].filter(Boolean).join(" · "),
     tun: { text: e.geste, dran: wer ? DROLE_LABEL[wer] || wer : "", ziel: e.ziel }, woher: la.quelle || (quelle ? `${quelle}${seitUm ? `, zuerst gemeldet am ${seitUm}` : ""}` : ""), anzahl: sachen(e), stunden: Number.isFinite(f.stunden) ? f.stunden : undefined };
+}
+
+/** « Mehr dazu » chez le Mitarbeiter (`e.nurBekannt`) : seulement ce que l'app sait et que la carte ne dit pas déjà ; la Frist de la ligne s'y relit. Rien de plus : [] et pas de bouton. */
+export function mehrBekannt(e) {
+  const p = punktVon(e), wann = /^seit /.test(s(e.wann)) ? "" : s(e.wann), da = antworten(p).antworten.filter((a) => a.da && (a.k === "warum" || a.k === "woher"));
+  return p.seit ? [{ k: "zeit", frage: "Seit wann, bis wann", text: [`seit ${p.seit}`, wann].filter(Boolean).join(", "), da: true }, ...da] : da;
 }

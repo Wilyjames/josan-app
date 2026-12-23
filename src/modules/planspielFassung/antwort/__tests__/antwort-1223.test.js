@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { handFensterMelden } from "../../../planspiel1215/host/plan1222/hand/fenster.js";
 import ZUSTAENDIG from "../../../zwillingNeu/mein/zustaendig.gen.json";
 import { fassungAntwortAn, FASSUNG_ANTWORT_SCHALTER } from "../schalter.js";
-import { antwortWahl, fragenAus, moeglich, standNachricht, werVon } from "../vertrag.js";
+import { antwortWahl, fragenAus, moeglich, gekappt, standNachricht, werVon } from "../vertrag.js";
 import { lesen, antwortTun, zurueck } from "../tun.js";
 import { worteNeu } from "../worte.js";
 
@@ -26,12 +26,12 @@ const DREI = [A("1", ANF, "wartet_ja"), A("2", ANF, "wartet_ja"), A("3", ANF, "w
 
 describe("Vertrag", () => {
   it("nur unsere Nachricht, nur eine bekannte Frage, nur eine Antwort, die passt", () => {
-    for (const m of [null, {}, M({ kanal: "x" }), M({ art: "antwort-lesen" }), M({ v: 2 }), M({ ruf: " " }), M({ gruppe: null }), M({ gruppe: "ausgefuehrt:x" }), M({ gruppe: "wartet_ja:<b>" }), M({ gruppe: "constructor:x" }), M({ tun: "weg" }), M({ tun: "einspruch" }), M({ gruppe: `vorschlag:${KON}` }), M({ gruppe: `einspruch_frist:${ANF}`, tun: "nein" })]) expect(antwortWahl(m).ok).toBe(false);
+    for (const m of [null, {}, M({ kanal: "x" }), M({ art: "antwort-lesen" }), M({ v: 2 }), M({ ruf: " " }), M({ gruppe: null }), M({ gruppe: "ausgefuehrt:x" }), M({ gruppe: "wartet_ja:<b>" }), M({ gruppe: "constructor:x" }), M({ tun: "weg" }), M({ tun: "einspruch" }), M({ gruppe: `vorschlag:${KON}`, tun: "einspruch" }), M({ gruppe: `einspruch_frist:${ANF}`, tun: "nein" })]) expect(antwortWahl(m).ok).toBe(false);
     expect(antwortWahl(M({ boese: 1 }))).toEqual({ ok: true, wahl: { ruf: "r1", gruppe: `wartet_ja:${ANF}`, status: "wartet_ja", geste: ANF, tun: "ja" } });
     expect(antwortWahl(M({ gruppe: `einspruch_frist:${TYP}`, tun: "einspruch" })).ok).toBe(true); expect(antwortWahl(M({ gruppe: `vorschlag:${KON}`, tun: "nein" })).ok).toBe(true);
   });
   it("ein Ja nur, wo die App den Schritt ausführen kann", () => {
-    expect(moeglich("wartet_ja", G[ANF])).toEqual(["ja", "nein"]); expect(moeglich("wartet_ja", {})).toEqual(["nein"]); expect(moeglich("vorschlag", G[ANF])).toEqual(["nein"]); expect(moeglich("einspruch_frist", G[TYP])).toEqual(["einspruch"]); expect(moeglich("ausgefuehrt")).toEqual([]);
+    expect(moeglich("wartet_ja", G[ANF])).toEqual(["ja", "nein"]); expect(moeglich("wartet_ja", {})).toEqual(["nein"]); expect(moeglich("vorschlag", G[ANF])).toEqual(["nein"]); expect(moeglich("vorschlag", G[ANF], "vorschlag_ja")).toEqual(["ja", "nein"]); expect(moeglich("vorschlag", G[KON], "stammdaten")).toEqual(["nein"]); expect([199, 200, 201, 999, 1000].map(gekappt)).toEqual([false, true, false, false, true]); expect(moeglich("einspruch_frist", G[TYP])).toEqual(["einspruch"]); expect(moeglich("ausgefuehrt")).toEqual([]);
   });
   it("gleiches Thema, gleicher Zustand: eine Frage ; Lohn wird nur gezählt ; wer zuständig ist, steht dabei", () => {
     const { gruppen, lohn } = fragenAus({ wartet_ja: [...DREI, A("4", TYP, "wartet_ja", { erstellt_am: "2026-12-20T07:00:00Z" }), A("5", "x.lohn", "wartet_ja", { ablauf: "D1.lohn.pruefen" })], vorschlag: [A("6", KON, "vorschlag")], einspruch_frist: [] }, { gesteVon: (id) => G[id] || null, zustaendig: ZUSTAENDIG });
@@ -47,6 +47,12 @@ describe("Vertrag", () => {
   it("nicht gelesen bleibt nicht gelesen, nie „nichts offen“", async () => {
     for (const [o, satz] of [[{ fehler: "42501" }, "nicht offen"], [{ fehler: "55000" }, "am Server aus"], [{ aus: true }, "ausgeschaltet"]]) { const n = standNachricht(await lesen(welt(DREI, o).P), "r", UM); expect(n.gelesen).toBe(false); expect(n.gruppen).toBe(undefined); expect(n.satz).toContain(satz); }
     expect((await lesen({ ...welt(DREI).P, gestenLaden: async () => { throw new Error("x"); } })).gelesen).toBe(false);
+  });
+  it("ein einfacher Vorschlag: Ja nur, wenn die App es erlaubt (zwilling:vorschlag_ja_1223), und über ihren eigenen Weg", async () => {
+    const w = welt([A("1", TYP, "vorschlag"), A("2", KON, "vorschlag")]); expect((await lesen(w.P)).gruppen.map((x) => x.darf)).toEqual([["nein"], ["nein"]]);
+    w.P.zusatz = (a) => (a.geste === TYP ? "vorschlag_ja" : "stammdaten"); w.P.vorschlagAnnehmen = async (a) => { w.rufe.push(["vorschlagJa", a.id]); return { lief: true }; };
+    const r = await lesen(w.P); expect(r.gruppen.map((x) => [x.geste, x.darf])).toEqual([[TYP, ["ja", "nein"]], [KON, ["nein"]]]); expect(standNachricht(r, "r", UM).gruppen.map((x) => x.grenze !== "")).toEqual([false, true]);
+    expect(await antwortTun(w.P, [{ ...w.l[0] }], "ja")).toMatchObject({ stand: "ganz", fertig: ["1"] }); expect(w.rufe).toEqual([["vorschlagJa", "1"]]);
   });
   it("200 je Zustand ist die Grenze des Servers: die Zahl heißt dann „mindestens“, die andere bleibt genau", async () => {
     const w = welt([...Array.from({ length: 230 }, (_, i) => A(`k${i}`, KON, "vorschlag")), ...DREI]), r = await lesen(w.P);

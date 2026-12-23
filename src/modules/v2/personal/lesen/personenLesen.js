@@ -82,6 +82,7 @@ export function personenLesen({
         let lage = q === "ja" || q === "unbekannt" ? "gueltig" : q === "abgelaufen" ? "abgelaufen" : q === "ungelesen" || q === "offen" ? "offen" : "fehlt";
         if (nurAppSperre) {
           if (!e.fehlt) e.fehlt = [];
+          if (lage === "fehlt" && fn(r.traegtFunktion) && r.traegtFunktion(ma, c)) e.mitFunktion = true;   // 23.12. : la fonction est inscrite, seul le papier manque
           if (lage === "abgelaufen" || lage === "fehlt") { e[lage].push({ ...s }); lage = "offen"; }
           else if (q === "offen" && docsLesbar && fn(r.nichtsErfasst) && r.nichtsErfasst(docs, dokumentTypen, c)) e.fehlt.push({ ...s });   // couverture « offen » sans aucune pièce : la remarque dit le fait (clé lue par le juge)
           if (serverSperreAn && fn(r.serverGesperrt) && r.serverGesperrt(ma, c)) lage = "gesperrt";

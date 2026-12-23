@@ -176,7 +176,7 @@ describe("S24 · la phrase du refus, mot pour mot", () => {
     expect(lohnSperrGrundText({ typName: TYP_NAME, pruef: "ungueltig" }),
       "« ungueltig » est un CODE, jamais une phrase d'écran").toBe(`${TYP_NAME} (ungültig)`);
     expect(lohnSperrGrundText({ typName: TYP_NAME, pruef: "ungeprueft" }))
-      .toBe(`${TYP_NAME} (noch nicht kontrolliert)`);
+      .toBe(`${TYP_NAME} (liegt vor, noch nicht geprüft)`);
     expect(lohnSperrGrundText({ typName: TYP_NAME })).toBe(`${TYP_NAME} (abgelaufen)`);
   });
 

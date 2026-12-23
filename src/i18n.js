@@ -7,14 +7,14 @@
 // bouger ; ils sont désormais de simples identités. Les données en base (champs
 // « sprache » des profils) ne sont PAS touchées : l'interface les ignore.
 
-import { normalTitel } from "./lib/titelV2_1222.js"; const LANG = "de";
+import { normalTitel } from "./lib/titelV2_1222.js"; import { klartext } from "./lib/klartext1223.js"; const LANG = "de";
 const LANGS = [["de", "Deutsch"]];
 
 /** Les dates et les nombres se lisent toujours en de-DE. */
 function activeLocale() { return "de-DE"; }
 
 /** Le texte allemand EST la clé : rien à chercher, rien à remplacer. */
-function tt(str) { return normalTitel(str); }   // css:v2_titel_normal_1222 (AUS : str tel quel ; lib/titelV2_1222.js)
+function tt(str) { return normalTitel(klartext(str)); }   // fix:klartext_1223 (AUS : str tel quel) puis css:v2_titel_normal_1222 (AUS : str tel quel ; lib/titelV2_1222.js)
 
 /** Même chose pour « une langue nommée » : on écrit toujours en allemand. */
 function ttFor(lang, str) { return str; }
@@ -22,7 +22,7 @@ function ttFor(lang, str) { return str; }
 export { LANG, LANGS, tt, ttFor, activeLocale };
 
 /** Un texte composé par la logique : déjà allemand, rien à traduire. */
-export function ttSatz(str) { return normalTitel(str); }   // idem (Sec de legacy/App.jsx passe par ttSatz)
+export function ttSatz(str) { return normalTitel(klartext(str)); }   // idem (Sec de legacy/App.jsx passe par ttSatz)
 
 export function ttSatzFor(lang, str) { return str; }
 

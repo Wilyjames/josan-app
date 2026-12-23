@@ -64,7 +64,7 @@ describe("A.2/LL1811 — ce qu'une semaine a VRAIMENT encaisse", () => {
   const MO2 = "2026-10-12";                // le lundi suivant
 
   it("le bandeau appelle la regle, il ne refait plus la somme", () => {
-    expect(APP).toContain("const rech=wochenEinnahmen({fin:normFin(fin),rechnreg,anrs,montag:revDate(week.monday)});");
+    expect(APP).toContain("const rech=wochenEinnahmen({fin:normFin(fin),rechnreg:regBez,anrs,montag:revDate(week.monday)});");
     expect(APP).not.toContain("(normFin(fin).rechnungen||[]).filter(r=>r.anr&&anrs.has(clean(r.anr))");
   });
 

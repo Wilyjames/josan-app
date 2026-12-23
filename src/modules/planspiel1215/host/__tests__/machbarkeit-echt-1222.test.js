@@ -15,13 +15,15 @@ async function stadt(holen, echt = true) {
 }
 const status = (m) => m.fuer(H, "A").baustelle.zeilen.map((z) => z.status);
 
+/** 23.12.2026 (ohne Sperre kein Blockieren) : la Sperre « 100 SI » activée, le papier de e01 échu le 01.12. */
+const SPERRE_SI = { dokumentTypen: [{ id: "t-si", name: "SiPo", kategorie: "schein", voraussetzungFuerFunktionen: ["100"] }], maDokumente: [{ id: "d", mitarbeiterId: "e01", typId: "t-si", ablaufAm: "2026-12-01", pruefung: { status: "geprueft" } }], schulungen: [] };
 describe("clé AN", () => {
   it("D8 · toutes les sources lues, une personne qualifiée et libre : gedeckt (comme « Diese Woche prüfen »)", async () => {
     const s = offen(1, [quali(1, "SIPO")]), m = await stadt(() => s); expect(status(m)).toEqual(["gedeckt"]); expect(m.fuer(H).kurz).toMatchObject({ luecken: 0, fehlen: 0, unklar: 0 });
     const w = wochePruefen({ week: s.weeks[0], weeks: s.weeks, sd: s.sd, verf: s.verf, antraege: s.antraege, dokumente: { ...DOSSIER, qualis: s.qualis }, jetzt: "2026-12-10T09:00:00.000Z" }); expect(w.zeilen.map((z) => z.status)).toEqual(["gedeckt"]);
   });
-  it("R50 · titre expiré : Lücke ; dossier non lu : nicht beurteilbar, et la ville ne dit pas « alle deckbar »", async () => {
-    expect(status(await stadt(() => offen(1, [quali(1, "SIPO", "2026-12-01")])))).toEqual(["luecke"]);
+  it("R50 · titre expiré : Lücke si la Sperre est activée, sinon gedeckt ; dossier non lu : nicht beurteilbar, et la ville ne dit pas « alle deckbar »", async () => {
+    expect(status(await stadt(() => offen(1, [quali(1, "SIPO", "2026-12-01")], SPERRE_SI)))).toEqual(["luecke"]); expect(status(await stadt(() => offen(1, [quali(1, "SIPO", "2026-12-01")])))).toEqual(["gedeckt"]);
     const m = await stadt(() => offen(1, [quali(1, "SIPO")], {})); expect(status(m)).toEqual(["nicht_beurteilbar"]); expect(m.fuer(H).kurz.unklar).toBe(1); expect(m.fuer(H, "A").baustelle.unklar).toBe(1);
   });
   it("D13 · trois postes, une personne : deux manquent", async () => {

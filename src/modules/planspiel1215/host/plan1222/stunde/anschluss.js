@@ -60,6 +60,9 @@ const abdruck = (l) => (Array.isArray(l) ? l.map((f) => [f.id, f.regel, f.anzahl
 /** Prévenir la scène (bild/host.jsx écoute l'écriture de app.lesen) et repeindre la ville. */
 function allesMalen(app) { const l = app.lesen; if (l !== undefined) app.lesen = l; neuMalen(); }
 
+/** Ce que les réponses changent : l'état de chaque Schicht. Le même (la porte seulement reposée) : rien à repeindre. */
+const wegDruck = (w) => (w && Array.isArray(w.schichten) ? w.schichten.map((s) => `${s.id}${Object.values(s.stufen || {}).join("")}`).join("|") : "");
+
 /** Pose app.stunde. `bauen`, `malen`, `jetzt`, `an`, `lebt` : les portes des bancs. */
 export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen = allesMalen, jetzt = () => new Date(), versand = typeof document === "undefined" ? null : versandLesen, tor = torDa, torLaden = typeof document === "undefined" ? null : torHolen, welt = einsatzWeltStand,
   spaeter = (f, ms) => { const t = setTimeout(f, ms); return () => clearTimeout(t); },
@@ -88,9 +91,9 @@ export function stundeAnlegen(app, { an = schalterAn, bauen = standBauen, malen 
     if (daten && versand && Z.versandFuer !== daten) versandHolen(daten);
     if (Z.wert && !Z.alt && Z.daten === daten && Z.file === a && Z.heute === heute && Z.zeitraum === zeitraum && j.getTime() - Z.t < ALTER_MS) return Z.wert;
     let w; try { w = bauen({ daten, faelle: f.faelle, faelleAm: f.am, regelStand: f.regelStand, bestaetigungen: da, wirdGelesen, heute, jetzt: j, zeitraum, ...(Z.versand || {}) }); zieleAnhaengen(w, { profil: app._profil, daten, faelle: f.faelle, heute, jetzt: j }); } catch (e) { console.error(e); w = bauen({ daten: null }); }
-    // les réponses ont changé entre deux lectures du plan : la carte déjà peinte montrerait l'ancien nombre à côté du nouveau
+    // un lecteur (fiche, question) refait l'état avant le signal : « melden » ne verrait plus de changement et la carte garderait l'ancien nombre à côté du nouveau
     const bild = JSON.stringify([da, welt()]);
-    if (Z.wert && Z.daten === daten && Z.torBild !== bild && !Z.meldet && !Z.torMalt) { Z.torMalt = true; Promise.resolve().then(() => { Z.torMalt = false; if (app._stunde !== Z) return; for (const h of [...Z.hoerer]) { try { h(Z.wert); } catch (e) { console.error(e); } } malen(app); }); }
+    if (Z.wert && !Z.meldet && !Z.torMalt && ((Z.daten === daten && Z.torBild !== bild) || wegDruck(Z.wert) !== wegDruck(w))) { Z.torMalt = true; Promise.resolve().then(() => { Z.torMalt = false; if (app._stunde !== Z) return; for (const h of [...Z.hoerer]) { try { h(Z.wert); } catch (e) { console.error(e); } } malen(app); }); }
     Object.assign(Z, { alt: false, wert: w, daten, torBild: bild, file: a, heute, zeitraum, t: j.getTime() });
     return w;
   };

@@ -98,7 +98,7 @@ import { clean, namensSchluessel } from "./format.js";
 import { funktionsCode, funktionsKuerzel, normFunktion } from "./funktionen.js";
 import { FUNKTION_SCHEIN, qualifikationFuer } from "./planungsAssistent.js";
 import { vorschauHorizont } from "./vorschauAblauf.js";
-import { maPlanbar } from "../modules/verwaltung/logic.js"; import { medizinLage } from "../modules/verwaltung/medizinUrteil.js"; import { verwaltungLesestand } from "../modules/verwaltung/leseFehlerUrteil.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "./hotfixAbdeckung1214.js"; import { paarAn, tageGemeinsam } from "./zwilling/paar1215.js";
+import { maPlanbar } from "../modules/verwaltung/logic.js"; import { medizinLage } from "../modules/verwaltung/medizinUrteil.js"; import { ohneFunktionUndTitel } from "../modules/verwaltung/sperreFrage1223.js"; import { verwaltungLesestand } from "../modules/verwaltung/leseFehlerUrteil.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "./hotfixAbdeckung1214.js"; import { paarAn, tageGemeinsam } from "./zwilling/paar1215.js";
 import { abwesenheitAm, schulungAm } from "../modules/einsatzsteuerung/logic.js";
 import { gehoertZuProjekt } from "../modules/projekte/logic.js";
 
@@ -262,7 +262,7 @@ function naechsteSchulung(schulungen, code, letzterTagIso) {
 export function bedarfsprognose({
   weeks = null, projekte = null, sd = null, verf = null, antraege = null,
   schulungen = null, maDokumente = null, dokumentTypen = null, qualis = null,
-  dokumente = null, horizontKW = null, jetzt = null,
+  dokumente = null, horizontKW = null, jetzt = null, maFunktionen = null,
 } = {}) {
   const wochen = horizontKWVon(sd, horizontKW);
   const d0 = revDate(jetzt);
@@ -381,9 +381,10 @@ export function bedarfsprognose({
             merken(ausgenommen, AUSNAHME.NACHWEIS); continue;
           }
           if (Array.isArray(qualis)) {
+            // 23.12.2026, ordre du Chef (« sans la Sperre il ne doit y avoir aucun blocage ») : la porte a répondu juste
+            // au-dessus. Un titre échu, ou absent chez qui exerce la fonction, n'exclut plus personne (sperreFrage1223.js).
             const schein = hfAb ? schein1214(ma, maId, nk, code, t) : qualifikationFuer(qualis, ma.name, code, t.datum, maId);   // hotfix:abdeckung_1214 : la Prüfung au dossier vaut le Schein ; « offen » ne l'exclut pas
-            if (schein === "abgelaufen") { merken(ausgenommen, AUSNAHME.SCHEIN_ABGELAUFEN); continue; }
-            if (schein === "fehlt") { merken(ausgenommen, AUSNAHME.SCHEIN_FEHLT); continue; }
+            if (schein === "fehlt" && ohneFunktionUndTitel(schein, ma, maFunktionen, code)) { merken(ausgenommen, AUSNAHME.SCHEIN_FEHLT); continue; }
             // `unbekannt` = la fonction n'a pas d'exigence répertoriée. Ce n'est
             // pas un manque de la personne : elle reste candidate.
           }
@@ -404,7 +405,7 @@ export function bedarfsprognose({
               unsicher++; merken(unsicherListe, UNSICHER.VERFUEGBARKEIT_NICHT_ERKLAERT); continue;
             }
           }
-          if (hfAb && (!Array.isArray(maDokumente) || !Array.isArray(dokumentTypen) || planbarAm(maId, code, t.datum, t.iso) === UNSICHER.NACHWEIS_OFFEN)) { unsicher++; merken(unsicherListe, UNSICHER.NACHWEIS_OFFEN); continue; } if (hfAb && Array.isArray(qualis) && schein1214(ma, maId, nk, code, t) === "offen") { unsicher++; merken(unsicherListe, UNSICHER.SCHEIN_OFFEN); continue; } kapazitaet++;   // hotfix:abdeckung_1214 : pièce non vérifiée ou dossier non lu → unsicher, jamais 0 ni einsetzbar
+          if (hfAb && (!Array.isArray(maDokumente) || !Array.isArray(dokumentTypen) || planbarAm(maId, code, t.datum, t.iso) === UNSICHER.NACHWEIS_OFFEN)) { unsicher++; merken(unsicherListe, UNSICHER.NACHWEIS_OFFEN); continue; } if (hfAb && Array.isArray(qualis) && ohneFunktionUndTitel(schein1214(ma, maId, nk, code, t), ma, maFunktionen, code)) { unsicher++; merken(unsicherListe, UNSICHER.SCHEIN_OFFEN); continue; } kapazitaet++;   // hotfix:abdeckung_1214 : pièce non vérifiée ou dossier non lu → unsicher, jamais 0 ni einsetzbar
           const k = maId || `name:${nk}`;
           const m = mobil.get(k) || { name: clean(ma.name), maId: maId || null, tage: [] };
           m.tage.push(t.iso);

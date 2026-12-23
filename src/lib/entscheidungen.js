@@ -82,7 +82,7 @@
 //  (`roles.js`, jamais une seconde) et les trois couches de vérité
 //  (`herkunft.js`, F2).
 // ============================================================
-import { ansichtenVon, istProfil } from "./roles.js"; import { vorStichtag } from "../modules/notifications/stichtag.js";   // 04.11. : die Menü-Pastillen zählen erst ab dem 01.11.2026
+import { einNameAn, lageText } from "../modules/signale1216/einName1223.js"; import { ansichtenVon, istProfil } from "./roles.js"; import { vorStichtag } from "../modules/notifications/stichtag.js";   // 04.11. : die Menü-Pastillen zählen erst ab dem 01.11.2026
 import { HERKUNFT_SCHICHTEN } from "./herkunft.js";
 // Les sept jours ne se réécrivent pas ici : `DAYS` est leur seule table, et
 // les sept mots sont au dictionnaire dans les cinq langues.
@@ -96,6 +96,9 @@ import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART C
 import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js"; import { rueckbauAn } from "../modules/zwillingRegler/etape8/schalter.js";   // Z1 étape 8 : zwilling:alt_rueckbau_1213 (AUS = l'étape 1)   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
 import { zustandAn, zustandFehltNoch, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
 export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
+/** C2-ROLLEN16 (23.12.2026) : une règle `werKann` ne va qu'aux profils qui portent un de ces droits, donc à qui peut agir. AUS : la file d'hier. */
+export const WER_KANN_SCHALTER = "fix:aufgabe_wer_kann_1223";
+const werKannAn = () => { try { return schalterAn(WER_KANN_SCHALTER) === true; } catch { return false; } };
 const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
 
 const text = (v) => String(v == null ? "" : v).trim();
@@ -313,7 +316,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     schwere: "rot", ic: "⛔", impakt: "sicherheit", schicht: "beleg",
     ziel: "dokumente", zielJeProfil: SPERRE_ZIEL, besitzer: "verwaltung",
     text: "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
-    ursache: "Ein Nachweis fehlt, ist abgelaufen oder wurde nicht kontrolliert.",
+    ursache: "Für diesen Nachweis ist die Sperre eingeschaltet (Verwaltung › Dokumente › Plansperre — je Funktion), und er ist abgelaufen, noch nicht geprüft oder fehlt.",
   },
   {
     regel: "aufgabe_ueberfaellig", herkunft: "eskalationen",
@@ -705,7 +708,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
       unbekannt: {
         text: "Gültigkeit eines Nachweises ist unbekannt — geplante Schichten betroffen",
         ursache: "Ob der Nachweis die geplanten Schichten deckt, ist nicht bekannt: die Quelle, die Person oder das Ablaufdatum wurde nicht gelesen.",
-      },
+      }, fehlt: { text: "Nachweis fehlt vor einer geplanten Schicht — Erinnerung", ursache: "Der Nachweis liegt nicht vor. Kein Sperrgrund: für diesen Nachweis und diese Funktion ist keine Sperre eingeschaltet." },   // 23.12.2026
     },
   },
   // ------------------------------------------------------------
@@ -1205,7 +1208,7 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
     // séparateur « — » que `tt()` sait déjà couper.
     text: nichtGemessen
       ? `${r.text} — ${NICHT_GEMESSEN}`
-      : (variante ? variante.text : r.text),
+      : (einNameAn() ? lageText(r.regel, variante ? variante.text : r.text, !!variante) : variante ? variante.text : r.text),   // clé signale:ein_name_1223 : le nom du signal d'abord
     ursache: nichtGemessen
       ? "Die Quelle dieser Regel hat in diesem Durchlauf nicht geantwortet."
       : (variante ? variante.ursache : r.ursache),
@@ -1363,6 +1366,7 @@ export function zielFuer(regel, profil) {
 /** P030-3 — ce profil porte-t-il le droit que la règle exige ? Sans `nurRecht`,
  *  ou Schalter AUS : oui, comme avant. */
 function regelDarf(r, p, ein) {
+  if (r && r.werKann && werKannAn()) return r.werKann.some((x) => rechtOderStandard(x, p, r.werKannFuer));   // C2-ROLLEN16
   if (!ein || !r || !r.nurRecht) return true;
   return rechtOderStandard(r.nurRecht, p, r.nurFuer);
 }
@@ -1739,9 +1743,9 @@ export const C2_REGELN = Object.freeze([
     text: "Fahrzeug benötigt", abschluss: "Für alle Tage ist ein passendes Fahrzeug zugeordnet, oder der Auto-Bedarf ist entfernt.",
     ursache: "Für einen Einsatz mit Auto-Bedarf im Plan ist kein passendes Fahrzeug zugeordnet." }),
   c2({ regel: "rechnung_fehlt", schalter: C2_SCHALTER.rechnung_fehlt, quellen: ["rechnungFehlt"], auchSchalter: "business:rechnung_fehlt_alle_wochen_1213", pastilleSchalter: "business:rechnung_fehlt_alle_wochen_1213",   // Z1 N3 HAUT 6 : la clé N3 allume la règle (toutes les semaines à LN accepté) ET la compte au menu
-    schwere: "orange", ic: "🧾", impakt: "geld", schicht: "plan", ziel: "plan", besitzer: "lnb",
+    schwere: "orange", ic: "🧾", impakt: "geld", schicht: "plan", ziel: "plan", besitzer: "lnb", werKann: ["schreiben.ln", "schreiben.erloes_zuordnung"], werKannFuer: ["master", "chefin", "einsatzleiter", "lnb", "statistiker"],
     text: "Rechnung fehlt", abschluss: "Die Baustelle trägt eine Rechnungs-Nr. oder den RE-Haken.",
-    ursache: "Eine aktive Baustelle dieser Woche hat weder Rechnungs-Nr. noch RE-Haken." }),
+    ursache: "Der Leistungsnachweis ist angenommen, aber die Baustelle hat weder Rechnungs-Nr. noch RE-Haken." }),
 ]);
 /** Compte au menu ? Une règle `pastille: false` (TB C2) jamais. */
 function mitPastille(e) { const r = e && regelVon(e.regel); if (r && r.pastille === false && r.pastilleSchalter) { try { if ((readFromKarte() || {})[r.pastilleSchalter] === "an") return true; } catch { /* carte illisible : AUS */ } } return !r || r.pastille !== false; }   // Z1 N3 (13.12) : `pastilleSchalter` AN → la règle compte au menu

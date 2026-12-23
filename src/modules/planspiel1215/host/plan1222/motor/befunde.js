@@ -21,7 +21,7 @@ const VORAUS_TAGE = 30;
 const REGELN = Object.freeze({
   wochenplan: (o, h) => (o.art === "schicht" && o.zustand === "luecke" && tag(o.werte.tag) >= h ? { titel: "Schicht, für die niemand eingeteilt ist", schwere: "rot", frist: tag(o.werte.tag), ursache: "Im Wochenplan steht für diesen Tag keine Person.", ziel: "plan" } : null),
   verwaltung: (o, h) => { const d = o.art === "dokument" ? tag(o.werte.ablaufAm) : null; return !d || !["abgelaufen", "laeuft_ab"].includes(o.zustand) ? null
-    : { titel: `Nachweis ${d < h ? "abgelaufen" : "läuft ab"}: ${o.titel}`, schwere: d < h ? "rot" : "orange", frist: d, seit: d < h ? d : null, ursache: "Der Nachweis wurde nicht erneuert.", regel: "nachweis_laeuft_ab", ziel: "dokumente" }; },
+    : { titel: `Nachweis ${d < h ? "abgelaufen" : "läuft ab"}: ${o.titel}`, schwere: d < h && o.werte.sperrt === true ? "rot" : "orange", frist: d, seit: d < h ? d : null, ursache: d < h && o.werte.sperrt === true ? "Gesperrt, weil die Sperre für diesen Nachweis eingeschaltet ist." : "Der Nachweis wurde nicht erneuert. Erinnerung, kein Sperrgrund.", regel: "nachweis_laeuft_ab", ziel: "dokumente" }; },
   qm: (o) => (o.art === "einweisung" && o.zustand === "fehlt" ? { titel: "Einweisung fehlt", schwere: "rot", ursache: "Die Einweisung vor dem Einsatz ist nicht erledigt.", regel: "einweisung_fehlt", ziel: "qmcockpit" }
     : o.art === "nichtkonformitaet" && !["geschlossen", NICHT_GELESEN].includes(o.zustand) ? { platz: null, titel: "Nichtkonformität offen", schwere: "orange", ursache: `${o.zustandText.replace(/^./, (c) => c.toUpperCase())}, noch nicht geschlossen.`, wer: "qm", ziel: "qmcockpit" } : null),
   fuhrpark: (o, h) => {

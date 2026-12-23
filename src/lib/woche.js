@@ -1,6 +1,6 @@
 import { clean, gleicherName, namensSchluessel, isX, splitUhrzeit, parseHM, slug } from "./format.js"; import { abwesenheitInKraft } from "../modules/abwesenheit/regeln.js";
 import { effektiveZelle, schnappschuss, weekEinsaetzeKern, fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint } from "./schichtKern.js"; export { effektiveZelle, schnappschuss, fingerprint, normZeit, normOrt, normFeld, gleicherFingerprint };   // L9 SCHICHT-KERN (21.12) : module neutre, réexport à l'identique
-import { revDate, dayDate, isoDay, berlinTag, berlinTagPlus, tagStart } from "./dates.js"; import { zellEintrag, zellnameFicheAn, mitFicheEintrag, ficheLauf } from "../modules/bestaetigung/zellnameFiche.js";
+import { revDate, dayDate, isoDay, berlinTag, berlinTagPlus, tagStart } from "./dates.js"; import { zellEintrag, zellnameFicheAn, mitFicheEintrag, ficheLauf, laufMerk } from "../modules/bestaetigung/zellnameFiche.js";
 import { netMinutes, statusWirkung, maByName, isSakraFn } from "./lohn.js";
 import { psaFor, safeFor } from "./psa.js";
 // F1 (28.09.2026) : l'identité d'une Schicht, et update 15 : les Box d'un ATWS.
@@ -96,6 +96,13 @@ export const BESTAETIGT_EIN_RICHTER_SCHALTER="lohn:bestaetigt_ein_richter"; var 
   if(!TOR)return false;
   const dd=monday?dayDate(monday,e.tag):null;
   return !!dd&&isoDay(dd)<(TOR.ab||BESTAETIGUNG_PFLICHT_AB);}
+// L'entrée tri-état (conf2) et l'ancienne (conf) de la personne pour cette semaine : ne dépend que de la semaine, du nom et de la fiche.
+function torEintraege(weekTag,e){
+  const a22=a22LesenAn();
+  const wk=a22?mitFicheEintrag(wochenEintragFusion(TOR.conf2||{},weekTag,e.name,e.maId,true),TOR.conf2||{},weekTag,e.name,e.maId,true):zellnameFicheAn()?zellEintrag(TOR.conf2||{},weekTag,e.name,e.maId):(TOR.conf2||{})[`${weekTag}_${namensSchluessel(e.name)}`]; // CONF2-2 (21.11) : AUS = la clé d'aujourd'hui ; AN : + l'entrée sous la fiche (bestaetigung:zellname_fiche_1121) · HF 19.11 (A22 AN) : maId d'abord, avant CONF2-2
+  const legacyVal=a22?wochenEintrag(TOR.conf||{},weekTag,e.name,e.maId,true):(TOR.conf||{})[`${weekTag}_${namensSchluessel(e.name)}`];
+  return {wk,legacyVal};
+}
 function torBestaetigt(weekTag,e,monday,tagPflichtig){   // l-woche 3 : `tagPflichtig===true` = l'appelant (weekEinsaetze) a déjà jugé la date du jour — on ne la relit pas pour chaque personne
   if(!TOR)return true;
   if(tagPflichtig!==true){const dd=monday?dayDate(monday,e.tag):null;
@@ -107,11 +114,9 @@ function torBestaetigt(weekTag,e,monday,tagPflichtig){   // l-woche 3 : `tagPfli
   // produit de l'argent.
   // HF 19.11 (homonym-lesen) : sous A22 (ma:homonym_kein_namensrueckfall), l'entrée neuve vit sous
   // « <tag>_<maId> » — la porte la lit maId d'abord (lib/wochenEintrag.js). AUS : la clé par le nom, seule.
-  const a22=a22LesenAn();
-  const wk=a22?mitFicheEintrag(wochenEintragFusion(TOR.conf2||{},weekTag,e.name,e.maId,true),TOR.conf2||{},weekTag,e.name,e.maId,true):zellnameFicheAn()?zellEintrag(TOR.conf2||{},weekTag,e.name,e.maId):(TOR.conf2||{})[`${weekTag}_${namensSchluessel(e.name)}`]; // CONF2-2 (21.11) : AUS = la clé d'aujourd'hui ; AN : + l'entrée sous la fiche (bestaetigung:zellname_fiche_1121) · HF 19.11 (A22 AN) : maId d'abord, avant CONF2-2
+  const {wk,legacyVal}=laufMerk(`${weekTag}\u0000${e.name}\u0000${e.maId}`,()=>torEintraege(weekTag,e));   // C2-TEMPO 1223 : l'entrée de la personne, lue une fois par semaine et non une fois par Schicht
   const proSchicht=(wk&&wk.schichten)||{};
   const per=proSchicht[`b${e.block}:t${e.tag}:p${e.pi}`]||proSchicht[`b${e.block}:t${e.tag}`]||null;
-  const legacyVal=a22?wochenEintrag(TOR.conf||{},weekTag,e.name,e.maId,true):(TOR.conf||{})[`${weekTag}_${namensSchluessel(e.name)}`];
   const legacyTs=typeof legacyVal==="string"&&legacyVal?legacyVal.split("|")[0]:"";
   let E=per;
   // Cahier §2 : « Une ancienne confirmation ne doit jamais confirmer

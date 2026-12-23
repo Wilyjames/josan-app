@@ -4,11 +4,13 @@
 //  handZurueck défait, le dernier d'abord. Aucune écriture directe : chaque pas est un geste existant de l'app (katalog.js).
 // ============================================================
 import { ART, STAND, pflichtVon } from "./_vertrag.js";
+import { villePrognoseAn } from "../ville-prognose/schalter.js";
 import { handgriff } from "./katalog.js";
 import { echtePorten } from "./porten.js";
-import { txt, isoVon, HandNein } from "./form.js";
+import { txt, datum, isoVon, HandNein } from "./form.js";
 import { messungJetzt, wegMerken } from "./tagebuch.js";
 import { villeFristenAn } from "../ville-fristen/schalter.js"; import { aenderungenVon, accordVon, wasGeht, lageErgaenzen } from "../ville-fristen/accord.js"; import { planFrisch } from "../ville-fristen/planFrisch.js";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la relecture d'avant, à l'identique) — §14.3, §16.8
+import { villePassationAn } from "../ville-passation/schalter.js"; import { fallVon } from "../ville-passation/fall.js";   // K5 22.12 (planspiel:ville_passation_1222 ; AUS : la ligne du Verlauf d'avant)
 
 export { handAn, handFensterMelden } from "./fenster.js";
 export { ART, STAND, WERTE, PLAN_KONZEPT_SCHALTER } from "./_vertrag.js";
@@ -47,7 +49,7 @@ async function pasBauen(aktion, i, p0) {
   const setzen = (stand, grund) => { pas.stand = stand; pas.grund = grund; return pas; };
   if (fehlt.length) { pas.satz = h.titel; pas.schirm = { ziel: h.ziel(w, null), name: h.zielName }; pas.fehlt = fehlt; return setzen(STAND.fehlt, "Es fehlt noch eine Angabe."); }
   const bereich = h.bereichVon ? h.bereichVon(w) : h.bereich;
-  if (bereich && !p.darf(bereich, p.wer().drole)) { satzSetzen(null); return setzen(STAND.ohneRecht, `Dein Profil darf « ${p.bereichName(bereich)} » nicht ändern.`); }
+  if (bereich && !p.darf(bereich, p.wer().drole)) { satzSetzen(null); return setzen(STAND.ohneRecht, `Dein Profil darf „${p.bereichName(bereich)}“ nicht ändern.`); }
   const lage = await lesenSicher(h, w, p);
   satzSetzen(lage, lage && h.vorschau ? await h.vorschau(w, lage, p).catch(() => null) : null); pas.lage = lage;
   if (!lage) return setzen(STAND.nichtGelesen, "Der Stand ist nicht gelesen. Ohne ihn wird nichts geändert.");
@@ -115,7 +117,7 @@ export async function handAusfuehren(plan, { ja = false, ohne: ohne0 = [], zuges
   const ohne = geht ? (plan.schritte || []).filter((s) => s.stand === STAND.bereit && !geht.ids.has(s.id)).map((s) => s.id) : ohne0;
   const weg = new Set(ohne), aus = (plan.schritte || []).map((s) => ({ ...s, ergebnis: null }));
   const dran = aus.filter((s) => s.stand === STAND.bereit && !weg.has(s.id));
-  for (const s of aus) if (weg.has(s.id)) { s.stand = STAND.ausgelassen; s.grund = geht && geht.wartet.has(s.id) ? `Wartet auf « ${geht.wartet.get(s.id)} ».` : geht && !ohne0.includes(s.id) ? "Ohne dein neues Ja nicht gemacht." : "Von dir weggelassen."; }
+  for (const s of aus) if (weg.has(s.id)) { s.stand = STAND.ausgelassen; s.grund = geht && geht.wartet.has(s.id) ? `Wartet auf „${geht.wartet.get(s.id)}“.` : geht && !ohne0.includes(s.id) ? "Ohne dein neues Ja nicht gemacht." : "Von dir weggelassen."; }
   if (ja !== true || !dran.length || aus.some((s) => s.stand === STAND.veraltet)) return ergebnisVon(plan, aus);
   if (VERBRAUCHT.has(plan.id)) return ergebnisVon(plan, aus.map((s) => (s.stand === STAND.bereit ? { ...s, stand: STAND.ausgelassen, grund: "Diese Liste wurde schon ausgeführt." } : s)));
   VERBRAUCHT.add(plan.id);
@@ -154,31 +156,49 @@ export async function handAusfuehren(plan, { ja = false, ohne: ohne0 = [], zuges
   return erg;
 }
 
+/** C4-PROGNOSE (clé planspiel:ville_prognose_1222) : la case du plan touchée (« weekTag|block|tag|pi »), jamais une personne : après la Schicht,
+ *  le résultat se compare ainsi à la promesse (ville-prognose/promise.js). Clé AUS : la ligne du Verlauf reste celle d'hier. */
+export function postenVon(s) { const w = (s && s.aktion && s.aktion.werte) || {}; return [ART.ersatz, ART.besetzen, ART.bestaetigen].includes(s && s.art) && txt(w.weekTag) && [w.block, w.tag, w.pi].every((x) => Number.isInteger(Number(x)) && x !== "" && x != null) ? [w.weekTag, w.block, w.tag, w.pi].join("|") : null; }
 /** Une ligne au Verlauf par « Übernehmen » (chaque geste de l'app a déjà la sienne) : ni nom de personne touchée, ni montant. */
 async function spur(p, aktion, plan, erg) {
   const wer = p.wer(), weg = plan.weg ? wegMerken(plan.weg, erg.schritte) : null;
-  try { await p.verlauf({ domaene: "system", aktion, akteur: wer.name, rolle: p.profilName(wer.drole), ref: plan.planId || plan.id, vorher: null, nachher: erg.stand, ...(weg && weg.grund && !/zurueck/.test(aktion) ? { grund: weg.grund } : null), details: { ...(weg && weg.titel ? { weg: weg.titel } : null), simuliertAm: plan.simuliertAm || null, ...(plan.titel ? { titel: plan.titel.slice(0, 120) } : null), ...(Number.isFinite(plan.erwartetStunden) ? { erwartetStunden: plan.erwartetStunden } : null), ...(plan.messung ? { messung: plan.messung } : null), schritte: erg.schritte.map((s) => ({ art: s.art, stand: s.stand })) } }); }
+  try { await p.verlauf({ domaene: "system", aktion, akteur: wer.name, rolle: p.profilName(wer.drole), ref: plan.planId || plan.id, vorher: null, nachher: erg.stand, ...(weg && weg.grund && !/zurueck/.test(aktion) ? { grund: weg.grund } : null), details: { ...(weg && weg.titel ? { weg: weg.titel } : null), simuliertAm: plan.simuliertAm || null, ...(plan.titel ? { titel: plan.titel.slice(0, 120) } : null), ...(Number.isFinite(plan.erwartetStunden) ? { erwartetStunden: plan.erwartetStunden } : null), ...(plan.messung ? { messung: plan.messung } : null), schritte: erg.schritte.map((s) => { const fall = villePassationAn() ? fallVon(s.aktion) : null; return { art: s.art, stand: s.stand, ...(villePrognoseAn() && postenVon(s) ? { posten: postenVon(s) } : null), ...(fall ? { fall } : null) }; }) } }); }
   catch (e) { console.warn("[hand] Verlauf", e && e.message); }
 }
 
 export const kannZurueck = (s) => !!(s && s.stand === STAND.erledigt && s.zurueck && s.zurueck.moeglich && s.ergebnis && s.ergebnis.merk);
-/** Défait les pas réversibles, le dernier d'abord ; s'arrête au premier refus (une Aufgabe qui reste n'empêche pas de rendre le plan : elle ne tient à rien). `nur` : les ids choisis (absent : tous). */
+/** Les Schichten que ce résultat a données à la personne du lit, encore au plan, et que ce lit couvre : tant qu'il en reste, le lit reste (AU-8.6). */
+function schichtenZumBett(bett, alle) {
+  const w = bett.aktion.werte, gleich = (x) => (txt(x.maId) && txt(w.maId) ? txt(x.maId) === txt(w.maId) : !!txt(x.name) && txt(x.name).toLowerCase() === txt(w.name).toLowerCase());
+  const deckt = (tag) => !tag || !txt(w.von) || (tag >= txt(w.von) && (!txt(w.bis) || tag <= tagDanach(w.bis)));   // la nuit du `bis` finit le lendemain ; date pas lue : on garde le lit
+  return alle.filter((s) => [STAND.erledigt, STAND.wartet, STAND.teil, STAND.unklar].includes(s.stand) && (s.art === ART.besetzen ? gleich(s.aktion.werte) : s.art === ART.ersatz && gleich({ maId: s.aktion.werte.ersatzMaId, name: s.aktion.werte.ersatz })) && deckt(txt((s.lage || {}).datum)));
+}
+const tagDanach = (iso) => { const d = new Date(`${txt(iso)}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
+/** Défait les pas réversibles, le dernier d'abord, les lits après les Schichten ; s'arrête au premier refus. `nur` : les ids choisis (absent : tous). */
 export async function handZurueck(ergebnis, { nur = null, onSchritt = null, porten = echtePorten() } = {}) {
   const aus = ergebnis.schritte.map((s) => ({ ...s })), wahl = nur ? new Set(nur) : null;
-  const dran = aus.filter((s) => kannZurueck(s) && (!wahl || wahl.has(s.id))).reverse();
-  let ok = 0, schlecht = 0, halt = false;
+  const reihe = aus.filter((s) => kannZurueck(s) && (!wahl || wahl.has(s.id))).reverse(), istBett = (s) => s.art === ART.belegen, dran = [...reihe.filter((s) => !istBett(s)), ...reihe.filter(istBett)];
+  let ok = 0, schlecht = 0, bett = 0, halt = false;
   for (const s of dran) {
-    if (halt) break;
+    const noch = istBett(s) ? schichtenZumBett(s, aus) : [];
+    if (noch.length) {
+      const tage = [...new Set(noch.map((x) => txt((x.lage || {}).datum)).filter(Boolean))].sort().map(datum);
+      bett += 1; s.grund = `Das Bett bleibt: ${txt(s.aktion.werte.name) || "die Person"} steht noch im Plan${tage.length ? ` (${tage.join(", ")})` : ""}. Erst die Schicht zurücknehmen.`;
+      if (onSchritt) onSchritt({ ...s });
+      continue;
+    }
+    if (halt) continue;
     const h = handgriff(s.art);
     try { await planFrisch(s.art, s.aktion.werte, porten); await h.rueck(s.aktion.werte, s.ergebnis.merk, mitHilfe(porten, s.ruf)); s.stand = STAND.zurueck; s.grund = "Zurückgenommen."; ok += 1; try { await porten.neuLesen(h.neu || []); } catch { /* l'écran relira */ } }
     catch (e) { schlecht += 1; halt = s.art !== ART.aufgabe; s.grund = `Rückgängig ging nicht: ${fehlerText(e)}`; }
     if (onSchritt) onSchritt({ ...s });
   }
-  const rest = aus.filter((s) => [STAND.erledigt, STAND.wartet, STAND.teil].includes(s.stand)).length;
+  const rest = aus.filter((s) => [STAND.erledigt, STAND.wartet, STAND.teil].includes(s.stand)).length, zurueck = aus.filter((s) => s.stand === STAND.zurueck).length;   // tous les pas revenus, pas seulement ceux de ce clic
+  const bleibt = bett ? " Das Bett bleibt, solange die Person noch im Plan steht." : "";
   //  l'ancien plan est déjà parti : sans un nouvel envoi, la personne retirée croit toujours travailler
   const nochmal = ok && aus.some((s) => s.art === ART.planSenden && s.stand === STAND.erledigt) && aus.some((s) => (s.art === ART.besetzen || s.art === ART.ersatz) && s.stand === STAND.zurueck) ? " Der Plan mit der Änderung ist aber schon gesendet. Bitte den Plan noch einmal senden, damit alle den richtigen Stand haben." : "";
   const erg = { ...ergebnis, id: kennung("erg"), schritte: aus, stand: ok && !rest ? "zurueck" : ok ? "teilweise" : ergebnis.stand,
-    satz: ok && !rest ? "Alles ist zurückgenommen." : ok ? `Nur teilweise zurückgenommen: ${ok} zurück, ${n1(rest, "bleibt", "bleiben")}.${nochmal}` : schlecht ? "Rückgängig ging nicht." : "Hier lässt sich nichts zurücknehmen." };
+    satz: ok && !rest ? "Alles ist zurückgenommen." : ok ? `Nur teilweise zurückgenommen: ${zurueck} zurück, ${n1(rest, "bleibt", "bleiben")}.${bleibt}${nochmal}` : schlecht ? `Rückgängig ging nicht.${bleibt}` : bett ? `Noch nichts zurückgenommen.${bleibt}` : "Hier lässt sich nichts zurücknehmen." };
   if (ok) await spur(porten, ergebnis.simuliertAm ? "szenario_zurueckgenommen" : "planspiel_geste_zurueck", ergebnis, erg);
   return erg;
 }

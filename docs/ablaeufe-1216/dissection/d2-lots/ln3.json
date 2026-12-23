@@ -182,7 +182,7 @@
    ]
   },
   "src/modules/ln/rechnung.js": {
-   "lignes": 596,
+   "lignes": 615,
    "tranches": [
     [
      1,
@@ -191,8 +191,13 @@
     ],
     [
      300,
-     596,
-     "Fin de rechnungAbgleich (abgelehnt garde la facture refusée, mehr_anr, vorschlag avec konfidenz hoch/mittel) ; vorschlaegeAndereWochen nomme les Vorschläge en attente dans les autres semaines (S66) ; baustellenImZeitraum / anrDerWoche / baustellenNachAnr / ausgangNummern / rechnungAuswahl (Storno et Gutschrift exclus du sélecteur) / rechnungZeitraum / zeitraumAlsTage ; listes par classe ; RECHNUNG_VERLAUF ; verlaufVermerk (« nach Abschluss … Lohnmonat geschlossen ») ; zeileZeitraum borne le RE aux jours de la semaine (R3.3). Pur, aucune écriture."
+     599,
+     "Fin de rechnungAbgleich (abgelehnt garde la facture refusée, mehr_anr, vorschlag avec konfidenz hoch/mittel) ; vorschlaegeAndereWochen nomme les Vorschläge en attente dans les autres semaines (S66) ; baustellenImZeitraum / anrDerWoche / baustellenNachAnr / ausgangNummern / rechnungAuswahl (Storno et Gutschrift exclus du sélecteur) / rechnungZeitraum / zeitraumAlsTage ; listes par classe ; RECHNUNG_VERLAUF ; verlaufVermerk (« nach Abschluss … Lohnmonat geschlossen ») ; zeileZeitraum borne le RE aux jours de la semaine (R3.3). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     600,
+     615,
+     "Fin de rechnungAbgleich (abgelehnt garde la facture refusée, mehr_anr, vorschlag avec konfidenz hoch/mittel) ; vorschlaegeAndereWochen nomme les Vorschläge en attente dans les autres semaines (S66) ; baustellenImZeitraum / anrDerWoche / baustellenNachAnr / ausgangNummern / rechnungAuswahl (Storno et Gutschrift exclus du sélecteur) / rechnungZeitraum / zeitraumAlsTage ; listes par classe ; RECHNUNG_VERLAUF ; verlaufVermerk (« nach Abschluss … Lohnmonat geschlossen ») ; zeileZeitraum borne le RE aux jours de la semaine (R3.3). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -207,47 +212,47 @@
    ]
   },
   "src/modules/ln/rechnungInsPlan.js": {
-   "lignes": 83,
+   "lignes": 170,
    "tranches": [
     [
      1,
-     83,
-     "R34 · R1 : un clic = la Zuordnung ET le plan, attendus. rechnungImPlanSetzen relit la semaine du magasin (planungRepository.readWeek l.27, lecture), pose rechnr et RE, écrit par writeWeekZusammengefuehrt (l.34) et vérifie le retour. rechnungZuordnenMitPlan : lit l'état d'avant (list l.47), appelle rechnungRepository.bestaetigen (l.48) puis le plan ; si le plan refuse, retour automatique à l'état d'avant (aufheben l.54, ablehnen l.55 si c'était un refus, sinon zuruecksetzen sous ln:rechnung_rueckweg) et l'erreur remonte. schonZugeordnetAuf dit avant le geste les autres chantiers qui portent déjà la facture. Appelé par hooks.js:1120, 1141, 1191 (RechnungAbgleich, profil lnb)."
+     170,
+     "R34 · R1 : un clic = la Zuordnung ET le plan, attendus. rechnungImPlanSetzen relit la semaine du magasin (planungRepository.readWeek l.27, lecture), pose rechnr et RE, écrit par writeWeekZusammengefuehrt (l.34) et vérifie le retour. rechnungZuordnenMitPlan : lit l'état d'avant (list l.47), appelle rechnungRepository.bestaetigen (l.48) puis le plan ; si le plan refuse, retour automatique à l'état d'avant (aufheben l.54, ablehnen l.55 si c'était un refus, sinon zuruecksetzen sous ln:rechnung_rueckweg) et l'erreur remonte. schonZugeordnetAuf dit avant le geste les autres chantiers qui portent déjà la facture. Appelé par hooks.js:1120, 1141, 1191 (RechnungAbgleich, profil lnb). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/ln/rechnungKreis1213.js": {
-   "lignes": 113,
+   "lignes": 120,
    "tranches": [
     [
      1,
-     113,
-     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier."
+     120,
+     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/ln/rechnungLnPflicht.js": {
-   "lignes": 84,
+   "lignes": 88,
    "tranches": [
     [
      1,
-     84,
-     "T38 · R9 (12.11) derrière read_from[\"db:pflichten\"] = \"ein\" (AUS par défaut) : aucune facture ne se rattache à un Kasten sans LN accepté (state:ln geprueft/whatsapp/excel ou, M3 AUDIT C7, document accepté au Postfach). reOhneLnGrund grise le bouton RE ; rechnungLnPflichtPruefen lève R9_OHNE_LN ; rechnungLnPflichtOhne nomme les Kästen refusés. Miroir du déclencheur serveur trg_05_db_pflichten_re_ln (supabase/migrations/20261112431100_m2_t38_r9_re_nur_mit_ln.sql:13). Garde-fou pur, aucune écriture."
+     88,
+     "T38 · R9 (12.11) derrière read_from[\"db:pflichten\"] = \"ein\" (AUS par défaut) : aucune facture ne se rattache à un Kasten sans LN accepté (state:ln geprueft/whatsapp/excel ou, M3 AUDIT C7, document accepté au Postfach). reOhneLnGrund grise le bouton RE ; rechnungLnPflichtPruefen lève R9_OHNE_LN ; rechnungLnPflichtOhne nomme les Kästen refusés. Miroir du déclencheur serveur trg_05_db_pflichten_re_ln (supabase/migrations/20261112431100_m2_t38_r9_re_nur_mit_ln.sql:13). Garde-fou pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/ln/rechnungRepository.js": {
-   "lignes": 458,
+   "lignes": 462,
    "tranches": [
     [
      1,
-     230,
-     "Sidecar d'audit state:rechnungzuordnung. meldeZuordnung (S16) : cloche info rechnung_zugeordnet à dispo:chefin et dispo:projektmanager, id déterministe (l.66). Décision du propriétaire 28.10 « erlauben, aber verfolgen » : geschlosseneMonate interroge abschlussRepository.istGeschlossen (l.114, lecture du verrou de paie, sans le modifier) et note « nach Abschluss » au Verlauf. bestaetigen : idempotence avant le verrou (n°465), R9 (lnRepository.list l.213 lecture), écrit le rec (sSet l.223) + logEreignis rechnung_zugeordnet/manuell (l.224) puis la cloche."
+     234,
+     "Sidecar d'audit state:rechnungzuordnung. meldeZuordnung (S16) : cloche info rechnung_zugeordnet à dispo:chefin et dispo:projektmanager, id déterministe (l.66). Décision du propriétaire 28.10 « erlauben, aber verfolgen » : geschlosseneMonate interroge abschlussRepository.istGeschlossen (l.114, lecture du verrou de paie, sans le modifier) et note « nach Abschluss » au Verlauf. bestaetigen : idempotence avant le verrou (n°465), R9 (lnRepository.list l.213 lecture), écrit le rec (sSet l.223) + logEreignis rechnung_zugeordnet/manuell (l.224) puis la cloche. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     230,
-     458,
-     "zeitraumZuordnen (Leistungszeitraum ou A-Nummer, sSet l.282 + Verlauf l.283 + une cloche pour le lot ; sous ln:audit_fix_1208 les Kästen sans LN sont exclus et nommés, lectures l.267/271) ; ablehnen (motif obligatoire, sSet l.331 + Verlauf l.332, aucune cloche « mesuré ») ; vorschlagWiederherstellen (l.358/359) ; aufheben (motif obligatoire, l.383/384, nomme le Zahlungseingang perdu sous audit_fix) ; zuruecksetzen (retour arrière exact sous ln:rechnung_rueckweg, l.411/412) ; bezahltSetzen sur une ligne (l.416). seriellesRepository + torWache('ln') avec zeitraumZuordnen/aufheben sous 'dateien' (l.422-429). Doute H3 noté au Verlauf. Aucun niveau d'autonomie lu."
+     235,
+     462,
+     "zeitraumZuordnen (Leistungszeitraum ou A-Nummer, sSet l.282 + Verlauf l.283 + une cloche pour le lot ; sous ln:audit_fix_1208 les Kästen sans LN sont exclus et nommés, lectures l.267/271) ; ablehnen (motif obligatoire, sSet l.331 + Verlauf l.332, aucune cloche « mesuré ») ; vorschlagWiederherstellen (l.358/359) ; aufheben (motif obligatoire, l.383/384, nomme le Zahlungseingang perdu sous audit_fix) ; zuruecksetzen (retour arrière exact sous ln:rechnung_rueckweg, l.411/412) ; bezahltSetzen sur une ligne (l.416). seriellesRepository + torWache('ln') avec zeitraumZuordnen/aufheben sous 'dateien' (l.422-429). Doute H3 noté au Verlauf. Aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -372,12 +377,12 @@
    ]
   },
   "src/modules/ln/useRechnregEineQuelle1213.js": {
-   "lignes": 22,
+   "lignes": 39,
    "tranches": [
     [
      1,
-     22,
-     "Z1 N3 : sous fix:rechnung_bezahlt_eine_quelle_1213 + rechnung:bezahlt_1130, la Statistik lit le registre enrichi des paiements de la Zuordnung (rechnungRepository.list l.20, lecture ; rechnregMitZahlung). Aucune écriture."
+     39,
+     "Z1 N3 : sous fix:rechnung_bezahlt_eine_quelle_1213 + rechnung:bezahlt_1130, la Statistik lit le registre enrichi des paiements de la Zuordnung (rechnungRepository.list l.20, lecture ; rechnregMitZahlung). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -416,18 +421,18 @@
   {
    "id": "ln.rechnungBestaetigenMitPlan",
    "titre_de": "Rechnung bestätigen & RE setzen (Zuordnung und Plan)",
-   "fichier_ligne": "src/modules/ln/rechnungInsPlan.js:46",
+   "fichier_ligne": "src/modules/ln/rechnungInsPlan.js:132",
    "appels": [
-    "src/modules/ln/rechnungInsPlan.js:48",
-    "src/modules/ln/rechnungInsPlan.js:34",
-    "src/modules/ln/rechnungRepository.js:223",
-    "src/modules/ln/rechnungRepository.js:224",
-    "src/modules/ln/rechnungRepository.js:66"
+    "src/modules/ln/rechnungInsPlan.js:134",
+    "src/modules/ln/rechnungInsPlan.js:120",
+    "src/modules/ln/rechnungRepository.js:227",
+    "src/modules/ln/rechnungRepository.js:228",
+    "src/modules/ln/rechnungRepository.js:70"
    ],
    "autres_lieux": [
     "src/modules/ln/hooks.js:1120 (rechnungBestaetigen)",
-    "src/modules/ln/hooks.js:1141 (rechnungReNachsetzen)",
-    "src/modules/ln/hooks.js:1191 (rechnungManuellZuordnen)"
+    "src/modules/ln/hooks.js:1143 (rechnungReNachsetzen)",
+    "src/modules/ln/hooks.js:1195 (rechnungManuellZuordnen)"
    ],
    "ecrit": [
     {
@@ -443,7 +448,7 @@
      "cible": "dispo:chefin + dispo:projektmanager rechnung_zugeordnet (rechnungRepository.js:66)"
     }
    ],
-   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:377 (LnManagementView)",
+   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:410 (LnManagementView)",
    "bouton": "« ✓ Bestätigen & RE setzen » (Vorschlag 1:1), « ✓ RE setzen » (RechnungAbgleich.jsx:492), Zuordnung manuelle (RechnungAbgleich.jsx:151, 170)",
    "declencheur": "clic",
    "suivants": [
@@ -451,7 +456,7 @@
     "ln.rechnungAufheben"
    ],
    "profil": "lnb",
-   "droit": "src/modules/ln/rechnungRepository.js:425 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran RechnungAbgleich.jsx:48 darfSchreiben",
+   "droit": "src/modules/ln/rechnungRepository.js:429 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran RechnungAbgleich.jsx:48 darfSchreiben",
    "peutAussi": [
     "master",
     "chefin"
@@ -459,19 +464,19 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/ln/rechnungRepository.js:66",
+     "ou": "src/modules/ln/rechnungRepository.js:70",
      "quoi": "« Rechnung einer Baustelle zugeordnet » an dispo:chefin und dispo:projektmanager (info, feste id)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/rechnungRepository.js:224",
+     "ou": "src/modules/ln/rechnungRepository.js:228",
      "quoi": "rechnung_zugeordnet / rechnung_manuell_zugeordnet (+ vermerk nach Abschluss)",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1129",
+     "ou": "src/modules/ln/hooks.js:1130",
      "quoi": "« Rechnung bestätigt … RE auf der Baustelle gesetzt ✓ »",
      "devrait": false
     }
@@ -483,14 +488,14 @@
     "erkannt": "src/modules/ln/rechnung.js:316 (classe vorschlag, calculée à l'affichage seulement)",
     "brancher": "un Wächter à l'import du registre (ou cron quotidien) qui calcule rechnungAbgleich sur toutes les semaines (vorschlaegeAndereWochen rechnung.js:382) et pousse les Vorschläge à confirmer"
    },
-   "signal_aus": "cloche rechnung_zugeordnet à chefin + projektmanager (src/modules/ln/rechnungRepository.js:66) + Verlauf (rechnungRepository.js:224) + plan rechnr/RE (rechnungInsPlan.js:34)",
+   "signal_aus": "cloche rechnung_zugeordnet à chefin + projektmanager (src/modules/ln/rechnungRepository.js:70) + Verlauf (rechnungRepository.js:224) + plan rechnr/RE (rechnungInsPlan.js:34)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "autopilot",
      "liest": [
       "src/modules/ln/rechnung.js:316-322 (Vorschlag 1:1, konfidenz hoch si A-Nummer)",
-      "src/modules/ln/rechnungLnPflicht.js:43 (LN accepté sur le Kasten)",
+      "src/modules/ln/rechnungLnPflicht.js:47 (LN accepté sur le Kasten)",
       "src/modules/ln/rechnung.js:260 (ni Storno, ni Gutschrift, ni Sammel, dans la période)"
      ],
      "schwelle": "Vorschlag unique valide, konfidenz « hoch » (A-Nummer identique), Kasten avec LN accepté (R9), aucun refus antérieur (zrec.abgelehnt absent)",
@@ -502,7 +507,7 @@
    "stufen": {
     "1": {
      "tut": "Le Vorschlag s'affiche dans RechnungAbgleich ; après le geste humain, la cloche part à chefin/projektmanager",
-     "pfad": "src/modules/ln/rechnungRepository.js:66"
+     "pfad": "src/modules/ln/rechnungRepository.js:70"
     },
     "2": {
      "tut": "Proposer le Vorschlag 1:1 dans Mein Zwilling",
@@ -527,12 +532,12 @@
   {
    "id": "ln.rechnungZuordnungZuruecksetzen",
    "titre_de": "Rechnungs-Zuordnung zurücksetzen, wenn der Plan sie nicht übernimmt",
-   "fichier_ligne": "src/modules/ln/rechnungInsPlan.js:51",
+   "fichier_ligne": "src/modules/ln/rechnungInsPlan.js:138",
    "appels": [
-    "src/modules/ln/rechnungInsPlan.js:54",
-    "src/modules/ln/rechnungInsPlan.js:55",
-    "src/modules/ln/rechnungRepository.js:411",
-    "src/modules/ln/rechnungRepository.js:412"
+    "src/modules/ln/rechnungInsPlan.js:141",
+    "src/modules/ln/rechnungInsPlan.js:142",
+    "src/modules/ln/rechnungRepository.js:415",
+    "src/modules/ln/rechnungRepository.js:416"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -541,11 +546,11 @@
      "cible": "state:rechnungzuordnung[key] rendu à l'état d'avant (aufheben si rien, ablehnen si refus, zuruecksetzen sous ln:rechnung_rueckweg sinon ré-bestaetigen)"
     }
    ],
-   "ecran": "aucun (dans rechnungZuordnenMitPlan, src/modules/ln/rechnungInsPlan.js:46)",
+   "ecran": "aucun (dans rechnungZuordnenMitPlan, src/modules/ln/rechnungInsPlan.js:132)",
    "declencheur": "geste:ln.rechnungBestaetigenMitPlan (écriture du plan refusée)",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/ln/rechnungRepository.js:425 torWache('ln') (aufheben sous 'dateien' l.426) → src/lib/roles.js:1159",
+   "droit": "src/modules/ln/rechnungRepository.js:429 torWache('ln') (aufheben sous 'dateien' l.426) → src/lib/roles.js:1159",
    "peutAussi": [
     "master",
     "chefin"
@@ -553,13 +558,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/rechnungRepository.js:412",
+     "ou": "src/modules/ln/rechnungRepository.js:416",
      "quoi": "rechnung_zuordnung_zurueckgesetzt (ou aufgehoben / vorschlag_abgelehnt) avec motif « Plan nicht gespeichert: … »",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/rechnungInsPlan.js:58",
+     "ou": "src/modules/ln/rechnungInsPlan.js:145",
      "quoi": "« Rechnung nicht zugeordnet — der Plan wurde nicht gespeichert »",
      "devrait": false
     },
@@ -574,18 +579,18 @@
    "ereignis": {
     "art": "signal",
     "was": "refus d'écriture du plan (writeWeekZusammengefuehrt ne porte pas la Nr.) pendant rechnungZuordnenMitPlan",
-    "erkannt": "src/modules/ln/rechnungInsPlan.js:37-38 (contrôle du retour) et :51 (catch)",
+    "erkannt": "src/modules/ln/rechnungInsPlan.js:123-38 (contrôle du retour) et :51 (catch)",
     "brancher": ""
    },
-   "signal_aus": "Verlauf rechnung_zuordnung_zurueckgesetzt (src/modules/ln/rechnungRepository.js:412) + erreur affichée",
+   "signal_aus": "Verlauf rechnung_zuordnung_zurueckgesetzt (src/modules/ln/rechnungRepository.js:416) + erreur affichée",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/ln/rechnungInsPlan.js:51-56 (catch du plan refusé → retour à l'état d'avant sans geste humain)"
+    "beleg": "src/modules/ln/rechnungInsPlan.js:138-56 (catch du plan refusé → retour à l'état d'avant sans geste humain)"
    },
    "stufen": {
     "1": {
      "tut": "Retour automatique à l'état d'avant et message d'erreur",
-     "pfad": "src/modules/ln/rechnungInsPlan.js:51-56"
+     "pfad": "src/modules/ln/rechnungInsPlan.js:138-56"
     },
     "ref": "keiner",
     "regler": "aucun (garde-fou de cohérence, toujours actif)"
@@ -747,7 +752,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1169 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1172 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.rechnungVorschlagWiederherstellen"
@@ -759,7 +764,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1175",
+     "ou": "src/modules/ln/hooks.js:1178",
      "quoi": "« Vorschlag abgelehnt — nichts zugeordnet »",
      "devrait": false
     }
@@ -769,10 +774,10 @@
    "declencheur": "clic",
    "id": "ln.rechnungVorschlagAblehnen",
    "titre_de": "Rechnungs-Vorschlag ablehnen (mit Grund)",
-   "fichier_ligne": "src/modules/ln/hooks.js:1169",
+   "fichier_ligne": "src/modules/ln/hooks.js:1172",
    "appels": [
-    "src/modules/ln/rechnungRepository.js:331",
-    "src/modules/ln/rechnungRepository.js:332"
+    "src/modules/ln/rechnungRepository.js:335",
+    "src/modules/ln/rechnungRepository.js:336"
    ],
    "ecrit": [
     {
@@ -780,9 +785,9 @@
      "cible": "state:rechnungzuordnung abgelehnt via rechnungRepository.ablehnen (lot ln3)"
     }
    ],
-   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:379",
+   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:412",
    "bouton": "« Vorschlag ablehnen » + Grund",
-   "droit": "src/modules/ln/hooks.js:1158 vorabUrteil('ln','ablehnen') → src/lib/roles.js:1159",
+   "droit": "src/modules/ln/hooks.js:1161 vorabUrteil('ln','ablehnen') → src/lib/roles.js:1159",
    "ereignis": {
     "art": "db",
     "was": "Vorschlag 1:1 du rapprochement (rechnungAbgleich, hooks.js:213)",
@@ -806,7 +811,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1169"
+     "pfad": "src/modules/ln/hooks.js:1172"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -814,7 +819,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1179 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1182 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.rechnungZeitraumZuordnen"
@@ -826,7 +831,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1183",
+     "ou": "src/modules/ln/hooks.js:1186",
      "quoi": "« Vorschlag wiederhergestellt »",
      "devrait": false
     }
@@ -836,10 +841,10 @@
    "declencheur": "clic",
    "id": "ln.rechnungVorschlagWiederherstellen",
    "titre_de": "Abgelehnten Rechnungs-Vorschlag wiederherstellen",
-   "fichier_ligne": "src/modules/ln/hooks.js:1179",
+   "fichier_ligne": "src/modules/ln/hooks.js:1182",
    "appels": [
-    "src/modules/ln/rechnungRepository.js:358",
-    "src/modules/ln/rechnungRepository.js:359"
+    "src/modules/ln/rechnungRepository.js:362",
+    "src/modules/ln/rechnungRepository.js:363"
    ],
    "ecrit": [
     {
@@ -847,7 +852,7 @@
      "cible": "state:rechnungzuordnung trace retirée (lot ln3)"
     }
    ],
-   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:431",
+   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:464",
    "bouton": "« Vorschlag wiederherstellen »",
    "droit": "rechnungRepository (lot ln3) ; écran darfSchreiben RechnungAbgleich.jsx:431 → src/lib/roles.js:1159",
    "ereignis": {
@@ -862,7 +867,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/hooks.js:1179"
+      "src/modules/ln/hooks.js:1182"
      ],
      "schwelle": "aucune règle seule : correction humaine, proposition si refusé < 24 h",
      "sichtbar": "Mein Zwilling",
@@ -873,7 +878,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1179"
+     "pfad": "src/modules/ln/hooks.js:1182"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -881,8 +886,8 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1231 (rechnungImPlanSetzen : plan, lot ln3)",
-    "src/modules/ln/hooks.js:1226 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1236 (rechnungImPlanSetzen : plan, lot ln3)",
+    "src/modules/ln/hooks.js:1231 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.rechnungZeitraumZuordnen"
@@ -900,7 +905,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1234",
+     "ou": "src/modules/ln/hooks.js:1239",
      "quoi": "« Rechnungs-Zuordnung aufgehoben » (+ Zahlungseingang entfernt)",
      "devrait": false
     },
@@ -916,10 +921,10 @@
    "declencheur": "clic",
    "id": "ln.rechnungAufheben",
    "titre_de": "Rechnungs-Zuordnung aufheben (mit Grund)",
-   "fichier_ligne": "src/modules/ln/hooks.js:1226",
+   "fichier_ligne": "src/modules/ln/hooks.js:1231",
    "appels": [
-    "src/modules/ln/rechnungRepository.js:383",
-    "src/modules/ln/rechnungRepository.js:384"
+    "src/modules/ln/rechnungRepository.js:387",
+    "src/modules/ln/rechnungRepository.js:388"
    ],
    "ecrit": [
     {
@@ -931,9 +936,9 @@
      "cible": "rechnr + RE retirés (rechnungImPlanSetzen)"
     }
    ],
-   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:456",
+   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:489",
    "bouton": "« Zuordnung aufheben » + Grund",
-   "droit": "src/modules/ln/hooks.js:1211 vorabUrteil('dateien','aufheben') → src/lib/roles.js:1338",
+   "droit": "src/modules/ln/hooks.js:1216 vorabUrteil('dateien','aufheben') → src/lib/roles.js:1338",
    "ereignis": {
     "art": "eingabe",
     "was": "rapprochement erroné",
@@ -946,7 +951,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/hooks.js:1226"
+      "src/modules/ln/hooks.js:1231"
      ],
      "schwelle": "Storno de la Rechnung reçu dans le registre",
      "sichtbar": "Verlauf + cloche lnb",
@@ -957,7 +962,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1226"
+     "pfad": "src/modules/ln/hooks.js:1231"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -965,10 +970,10 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1258 (plan rechnr/RE)",
-    "src/modules/ln/hooks.js:1299 (plan rechnr/RE)",
-    "src/modules/ln/hooks.js:1248 (appelant, lot ln2)",
-    "src/modules/ln/hooks.js:1289 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1263 (plan rechnr/RE)",
+    "src/modules/ln/hooks.js:1304 (plan rechnr/RE)",
+    "src/modules/ln/hooks.js:1253 (appelant, lot ln2)",
+    "src/modules/ln/hooks.js:1294 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.zahlungseingangSetzen",
@@ -981,7 +986,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1269",
+     "ou": "src/modules/ln/hooks.js:1274",
      "quoi": "« Rechnung … → n Baustellen » + Kästen ohne angenommenen LN ausgeschlossen",
      "devrait": false
     }
@@ -991,10 +996,10 @@
    "declencheur": "clic",
    "id": "ln.rechnungZeitraumZuordnen",
    "titre_de": "Rechnung per Leistungszeitraum oder A-Nummer zuordnen",
-   "fichier_ligne": "src/modules/ln/hooks.js:1248",
+   "fichier_ligne": "src/modules/ln/hooks.js:1253",
    "appels": [
-    "src/modules/ln/rechnungRepository.js:282",
-    "src/modules/ln/rechnungRepository.js:283"
+    "src/modules/ln/rechnungRepository.js:286",
+    "src/modules/ln/rechnungRepository.js:287"
    ],
    "ecrit": [
     {
@@ -1006,7 +1011,7 @@
      "cible": "b.rechnr + days[d].re"
     }
    ],
-   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:162 (Zeitraum) et :180 (A-Nummer)",
+   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:164 (Zeitraum) et :180 (A-Nummer)",
    "bouton": "« Zuordnen » (Rechnung aus dem Ausgang)",
    "droit": "rechnungRepository (lot ln3) ; écran darfSchreiben RechnungAbgleich.jsx → src/lib/roles.js:1159",
    "ereignis": {
@@ -1022,7 +1027,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/ln/hooks.js:213 (rechnungAbgleich)",
-      "src/modules/ln/hooks.js:1241 (baustellenImZeitraum)"
+      "src/modules/ln/hooks.js:1246 (baustellenImZeitraum)"
      ],
      "schwelle": "Rechnung portant A-Nummer et période, toutes les Baustellen avec LN accepté",
      "sichtbar": "Verlauf + toast",
@@ -1033,7 +1038,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1248"
+     "pfad": "src/modules/ln/hooks.js:1253"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -1738,7 +1743,7 @@
    "titre_de": "Zahlungseingang einer Rechnung erfassen",
    "fichier_ligne": "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
    "appels": [
-    "src/modules/ln/rechnungRepository.js:416"
+    "src/modules/ln/rechnungRepository.js:420"
    ],
    "autres_lieux": [
     "src/modules/ln/components/ZahlungseingangFeld.jsx:21 (appelant, lot ln1)"
@@ -1749,12 +1754,12 @@
      "cible": "state:rechnungzuordnung (bezahltAm) via rechnungRepository.bezahltSetzen"
     }
    ],
-   "ecran": "ZahlungseingangFeld dans RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:493 (onglet Rechnungen)",
+   "ecran": "ZahlungseingangFeld dans RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:503 (onglet Rechnungen)",
    "bouton": "« 💶 Zahlungseingang » (ou ↩ pour retirer)",
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/ln/rechnungRepository.js:425 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran darfSchreiben passé par LnManagementView.jsx:810",
+   "droit": "src/modules/ln/rechnungRepository.js:429 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran darfSchreiben passé par LnManagementView.jsx:810",
    "peutAussi": [
     "master",
     "chefin"
@@ -1786,8 +1791,8 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/components/RechnungAbgleich.jsx:473 (e.reg.offen)",
-      "src/modules/ln/components/ErloesMehrfach.jsx:72 (statut du registre)"
+      "src/modules/ln/components/RechnungAbgleich.jsx:503 (e.reg.offen)",
+      "src/modules/ln/components/ErloesMehrfach.jsx:73 (statut du registre)"
      ],
      "schwelle": "Rechnung confirmée et registre offen ≤ 0,005 € avec date d'encaissement connue",
      "sichtbar": "pastille « bezahlt <date> » + cloche groupée à chefin/lnb",
@@ -1853,27 +1858,27 @@
   },
   {
    "appels": [
-    "src/modules/ln/rechnungInsPlan.js:27"
+    "src/modules/ln/rechnungInsPlan.js:107"
    ],
    "raison": "planungRepository.readWeek : relit la semaine du magasin avant d'écrire."
   },
   {
    "appels": [
-    "src/modules/ln/rechnungInsPlan.js:47"
+    "src/modules/ln/rechnungInsPlan.js:133"
    ],
    "raison": "rechnungRepository.list() : état d'avant pour le retour arrière."
   },
   {
    "appels": [
-    "src/modules/ln/rechnungRepository.js:114"
+    "src/modules/ln/rechnungRepository.js:118"
    ],
    "raison": "abschlussRepository.istGeschlossen : lecture du verrou du mois (vermerk « nach Abschluss »), aucune écriture."
   },
   {
    "appels": [
-    "src/modules/ln/rechnungRepository.js:213",
-    "src/modules/ln/rechnungRepository.js:267",
-    "src/modules/ln/rechnungRepository.js:271"
+    "src/modules/ln/rechnungRepository.js:217",
+    "src/modules/ln/rechnungRepository.js:271",
+    "src/modules/ln/rechnungRepository.js:275"
    ],
    "raison": "lnRepository.list() injecté comme lecteur de state:ln pour la garde R9."
   },
@@ -1899,7 +1904,8 @@
   },
   {
    "appels": [
-    "src/modules/ln/useRechnregEineQuelle1213.js:20"
+    "src/modules/ln/useRechnregEineQuelle1213.js:31",
+    "src/modules/ln/useRechnregEineQuelle1213.js:38"
    ],
    "raison": "rechnungRepository.list() : lecture du sidecar de Zuordnung (paiements)."
   }
@@ -1950,12 +1956,12 @@
    "ereignis": {
     "art": "db",
     "was": "Rechnungsausgang importé (state:rechnreg, nouvelles lignes neuNr — registerV5.js:234) qui crée un Vorschlag 1:1 ou un Kasten à LN accepté sans RE (rechnungFehltAlleWochen)",
-    "erkannt": "src/modules/ln/rechnungKreis1213.js:81 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
+    "erkannt": "src/modules/ln/rechnungKreis1213.js:96 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
     "brancher": "après l'import du registre (FinanzenView#upReg, App.jsx), calculer vorschlaegeAndereWochen + rechnungFehltAlleWochen et pousser une cloche à lnb"
    },
    "endSignal": {
     "was": "Glocke « Rechnung einer Baustelle zugeordnet » an chefin und projektmanager, RE im Plan gesetzt",
-    "beleg": "src/modules/ln/rechnungRepository.js:66",
+    "beleg": "src/modules/ln/rechnungRepository.js:70",
     "soll": ""
    },
    "stufe_kette": {
@@ -2013,7 +2019,7 @@
   "src/modules/ln/postfachLage.js:33 et src/modules/ln/zeitbefundLn1214.js:16 importent src/lib/woche.js (fichier interdit, non ouvert)."
  ],
  "bugs": [
-  "src/modules/ln/rechnungInsPlan.js:55-56 — quand le plan refuse, le retour d'état (aufheben / ablehnen / zuruecksetzen) ne retire pas la cloche rechnung-zugeordnet:<drole>:<key>:<nr> déjà envoyée à chefin et projektmanager par bestaetigen (rechnungRepository.js:66) : elle annonce une Zuordnung qui n'existe plus ; sous ln:rechnung_rueckweg AUS, le ré-bestaetigen de l'ancienne facture en envoie une seconde."
+  "src/modules/ln/rechnungInsPlan.js:142-56 — quand le plan refuse, le retour d'état (aufheben / ablehnen / zuruecksetzen) ne retire pas la cloche rechnung-zugeordnet:<drole>:<key>:<nr> déjà envoyée à chefin et projektmanager par bestaetigen (rechnungRepository.js:66) : elle annonce une Zuordnung qui n'existe plus ; sous ln:rechnung_rueckweg AUS, le ré-bestaetigen de l'ancienne facture en envoie une seconde."
  ],
  "regler_ohne_wirkung": [
   {
@@ -2052,7 +2058,7 @@
   },
   {
    "was": "R9 « Keine Rechnung ohne akzeptierten Leistungsnachweis » (client, interrupteur db:pflichten) et trigger serveur trg_05_db_pflichten_re_ln",
-   "beleg": "src/modules/ln/rechnungLnPflicht.js:69-76 ; supabase/migrations/20261112431100_m2_t38_r9_re_nur_mit_ln.sql:13"
+   "beleg": "src/modules/ln/rechnungLnPflicht.js:73-76 ; supabase/migrations/20261112431100_m2_t38_r9_re_nur_mit_ln.sql:13"
   },
   {
    "was": "Un LN déjà accepté ne se remplace ni ne se retire ; un dépôt sans fichier ou non-PDF est refusé",
@@ -2060,11 +2066,11 @@
   },
   {
    "was": "Refus, retrait et retour arrière d'une Rechnungs-Zuordnung exigent un motif",
-   "beleg": "src/modules/ln/rechnungRepository.js:306, 372, 405"
+   "beleg": "src/modules/ln/rechnungRepository.js:310, 372, 405"
   },
   {
    "was": "Mois de paie clos : la Zuordnung passe mais se note au Verlauf (« erlauben, aber verfolgen »)",
-   "beleg": "src/modules/ln/rechnungRepository.js:110-121"
+   "beleg": "src/modules/ln/rechnungRepository.js:114-121"
   },
   {
    "was": "Action de bande du jumeau : jamais paie/absence/santé/accident, jamais sans inverse sûr, une fois par fait, garde anti double-envoi",
@@ -2074,7 +2080,7 @@
  "stufen_befunde": [
   "La clôture documentaire d'une KW est déclarée « AUCUN AUTOMATISME … un humain ferme, un humain rouvre » (src/modules/ln/postfachRepository.js:13-14) et kwNachpruefung « ne ROUVRE rien » (src/modules/ln/postfachRadar.js:250-251) : aucun niveau du bereich « leistung » n'est lu dans ces portes ; les niveaux 2–4 y sont Regler ohne Wirkung (nicht gelesen).",
   "Le domaine ln A un exécuteur réel, au niveau ZEILE et non au bereich « leistung » : l'action de bande « Unterschrift anfordern » (catalogue ebf8ef5cfe) part seule quand sa ligne est ≥ 3 (src/modules/zwillingRegler/verhalten/bandHandeln.js:43, 132-135 → src/modules/zwillingRegler/verhalten/bandHandlungLn.js:60), de même « LN anfordern » (ba5bb34441, bandHandlungLn.js:94-107 → mgmt.lnAnfordern) ; conditions : clé zwilling:band_handeln_1213 AN, écran LN ouvert, hors Übung. La référence (« Regler ohne Wirkung » aux niveaux 2–4) est donc à corriger pour ces deux pas : 3 et 4 = exécution seule avec Rückgängig.",
-  "La Rechnungs-Zuordnung (Vorschlag 1:1) n'est lue par aucun niveau : ni leistung, ni geld (RESTE HUMAIN, supabase/migrations/20261214160100_geld_autopilot_lot2.sql:36) ; le seul automatisme réel est le retour arrière quand le plan refuse (src/modules/ln/rechnungInsPlan.js:51-56).",
+  "La Rechnungs-Zuordnung (Vorschlag 1:1) n'est lue par aucun niveau : ni leistung, ni geld (RESTE HUMAIN, supabase/migrations/20261214160100_geld_autopilot_lot2.sql:36) ; le seul automatisme réel est le retour arrière quand le plan refuse (src/modules/ln/rechnungInsPlan.js:138-56).",
   "La cloche « zur Unterschrift » suit toujours la libération, sans niveau (src/modules/ln/zurUnterschrift.js:71-80)."
  ],
  "gestes_hors_extracteur": []

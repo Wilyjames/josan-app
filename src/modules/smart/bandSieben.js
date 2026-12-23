@@ -127,14 +127,16 @@ export function bandSiebenSaetze(profil, view, welt, opt = {}) {
     const weg = k.aufgaben.filter((a) => a && dimensionVonRegel(a.regel).id === dim
       && !(a.aktion && txt(a.aktion.view) === v));
     if (!weg.length) continue;
-    const erst = weg[0];
+    // C2-ROLLEN16 (23.12) : « Erledigen » n'ouvre qu'un écran du menu (Material allait à « TÜV & Wartung », fermé pour lui).
+    const offenFuer = (a) => !!(a.aktion && a.aktion.view && (!erlaubt.length || erlaubt.includes(txt(a.aktion.view))));
+    const erst = weg.find(offenFuer) || weg[0];
     // 23.12 : la ligne dit LE fait le plus urgent (qui, quoi, depuis quand), plus « Fristen laufen ab » sans nom ;
     // « Später » vaut pour ce fait-là : un autre fait en tête fait revenir la phrase.
     const wer = namenMitZeit(erst, o.jetzt ? new Date(o.jetzt) : new Date());
     const satzDazu = satz(dim, {
       anzahl: weg.length,
       namen: [...wer, weg.length > 1 ? `und ${weg.length - 1} weitere` : ""],
-      aktion: erst.aktion && erst.aktion.view ? erst.aktion : ziel(dim),
+      aktion: offenFuer(erst) ? erst.aktion : ziel(dim),
       schwere: weg.some((a) => a.schwere === "rot") ? "rot" : (weg.some((a) => a.schwere === "orange") ? "orange" : "info"),
     });
     aus.push({ ...satzDazu, anzahl: null, kurz: wer.length > 3 ? [...wer.slice(0, 2), wer[wer.length - 1]] : wer, stand: txt(erst.id) || "offen", text: titelJetzt(erst, o.jetzt ? new Date(o.jetzt) : new Date()) || satzDazu.text,

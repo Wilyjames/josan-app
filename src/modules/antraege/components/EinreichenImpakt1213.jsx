@@ -110,7 +110,7 @@ export function EinreichenImpaktKarte({ i, folgenImVolet = false }) {
           <ul className="eim-l">{i.folgen.map((f, n) => <Punkt key={n} ton={f.ton} art={f.art}>{tt(f.text)}</Punkt>)}</ul>
         </div>
       ) : null}
-      <p className="eim-fuss">{tt("Nur berechnet — der Plan ändert sich erst, wenn der Tausch eingetragen wird. Stunden laut Plan, ohne Pause.")}</p>
+      <p className="eim-fuss">{tt("Nur berechnet — der Plan ändert sich erst, wenn der Tausch eingetragen wird. Stunden laut Plan, Pause mitgezählt.")}</p>
     </section>
   );
 }

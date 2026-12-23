@@ -111,3 +111,11 @@ describe("dans la ville", () => {
   });
   it("rien de lu : rien n'est ajouté ; clé AUS : rien n'est chargé", async () => { expect(modellBauen({ stand: null, jetzt: 0 })).toBe(null); expect(await montieren({})).toBe(false); });
 });
+
+describe("« aus den Schichten gezählt » : en route n'est pas prouvé", () => {
+  it("LN lu, aucun là : 0 Std. qui attendent, jamais 75 Std. « nachgewiesen » ; LN pas lu : la valeur d'hier reste", () => {
+    const st = probeStand(), x = s("a", { datum: "2026-12-21", gezaehlt: true, faellig: true, stufen: { 1: "ja", 2: "ja", 3: "ja", 4: "ja", 5: "offen" } }); st.schichten = [x]; st.fenster = { ...st.fenster, vorschau: false };
+    const g = { nr: 5, name: "Nachgewiesen", wert: 8, nenner: 8, anteil: 100, art: "gezaehlt", wer: "LN-Büro", satz: "Nachgewiesen: 8 Std. · 100 %." }, an = (lnState) => engagementMitFristen({ glieder: [g] }, modellBauen({ stand: st, daten: { weeks: [], lnState }, jetzt: T("2026-12-22", "11:00") }), { std, datumVon: () => "24.12.2026" }).glieder[0];
+    expect(an({})).toMatchObject({ wert: 0, anteil: 0, art: "wartet", offen: 8, ueberfaellig: 0, farbe: "gelb" }); expect(an({}).satz).toContain("Nachgewiesen: 0 Std."); expect(an(null)).toMatchObject({ wert: 8, art: "gezaehlt" });
+  });
+});

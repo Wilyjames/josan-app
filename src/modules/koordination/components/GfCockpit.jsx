@@ -53,10 +53,10 @@ import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
 import { materialKachel, offeneRueckgaben } from "../../material/logic.js";
 // 01.10.2026 · S2 (Wortlaut 274) — la lecture pure de la Vorschau d'une
 // échéance. Ce cockpit l'APPELLE ; il ne juge aucune validité lui-même.
-import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js";
+import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { dossierGelesen } from "../../verwaltung/dossierGelesen.js";
 // K2 et K3 (01.10.2026) : la file de decision recoit ENFIN un producteur pour
 // `pflicht_vor_einsatz`, et la veille des incoherences du Datencenter.
-import { pflichtVorEinsatzFuerSchale } from "../../datencenter/deckungLage.js";   // AUD-D19-G1-014 : le même bâtisseur que la coque
+import { pflichtVorEinsatzFuerSchale, mitNachweisErinnerungen } from "../../datencenter/deckungLage.js";   // AUD-D19-G1-014 : le même bâtisseur que la coque
 import { useDokumentAuffaelligkeiten } from "../../datencenter/veilleQuelle.js";
 // 03.09.2026 (17 h) · K-1677 — LE DOMICILE UNIQUE DU MOT DU RÉGIME CARBURANT.
 // `statistik/logic.js` est du calcul pur : ni écran, ni PDF, ni Excel, ni DATEV
@@ -172,7 +172,7 @@ export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
 }
 
 // ---------- Agrégation entreprise (source unique : buildGeld) ----------
-export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg = undefined, ist = undefined, befund = null, periode = "jahr", anker = null, ohneJahr = false }) {   // fix:gf_cockpit_schnell_1220 : `ohneJahr` = la vue ne montre pas l'année (AN seulement) · LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte le donne
+import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; /* 23.12.2026 : ein Zahlungseingang aus dem LN-Management zählt auch hier */ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null, rechnreg: regRoh = undefined, ist = undefined, befund = null, periode = "jahr", anker = null, ohneJahr = false }) { const rechnreg = useRechnregEineQuelle(regRoh);   // fix:gf_cockpit_schnell_1220 : `ohneJahr` = la vue ne montre pas l'année (AN seulement) · LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte le donne
   const fp = useFuhrpark();
   const vw = useVerwaltung();
   const mat = useMaterial();
@@ -334,7 +334,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
       bestaetigungOffen: (week && !ub.laedt) ? ub.badge : undefined,
       belegeFehlen,
       kraftstoffOffen,
-      maNichtPlanbar: npl.map((x) => ({ title: x.name, person: x.name, id: x.id })),   // 066-F3 : la liste NOMMÉE (la file en tire les noms) ; le Digest garde le compte
+      maNichtPlanbar: !dossierGelesen(vw) ? undefined : npl.map((x) => ({ title: x.name, person: x.name, id: x.id })),   // 066-F3 : la liste NOMMÉE (la file en tire les noms) ; le Digest garde le compte
       lnFehlt: lnFehltNamen,
       lnAbgelehnt2x: eskalierteLn(lnState || {}, LN_ESKALATION_SCHWELLE),
       problemSchichten: week ? problemSchichten(week) : undefined,
@@ -342,8 +342,8 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
       // (sinon la lecture est incomplete, et un fait incomplet n est pas un
       // fait). `vorschauQuelle` rend `undefined` de lui-meme quand rien n a ete
       // lu : les deux gardes disent la meme chose, et aucune ne ment.
-      nachweisLaeuftAb: Array.isArray(qualis) ? vorschauQuelle(vorschau) : undefined,
-      pflichtVorEinsatz: pflichtVorEinsatzFuerSchale({ verwaltung: vw, mitarbeiter, weeks: data && data.weeks, stammdaten: (data && data.stammdaten) || null, jetzt: new Date() }),
+      nachweisLaeuftAb: Array.isArray(qualis) && dossierGelesen(vw) ? mitNachweisErinnerungen(vorschauQuelle(vorschau), { verwaltung: vw, mitarbeiter, weeks: data && data.weeks, stammdaten: (data && data.stammdaten) || null, jetzt: new Date() }) : undefined,
+      pflichtVorEinsatz: !dossierGelesen(vw) ? undefined : pflichtVorEinsatzFuerSchale({ verwaltung: vw, mitarbeiter, weeks: data && data.weeks, stammdaten: (data && data.stammdaten) || null, jetzt: new Date() }),
       dokumentAuffaelligkeiten: dokVeille,
     });
 

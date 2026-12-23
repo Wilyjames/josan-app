@@ -11,7 +11,7 @@ import { useState, useContext } from "react"; import { AktIcon, ErinnernGruppe }
 import "./glockeCibles.css"; import { tt } from "../../../i18n.js";   // W10-glocke (M3, 12.11) : la feuille des cibles s'importe SUR CETTE LIGNE — plusieurs bancs citent NotificationCenter.jsx par numero de ligne (254, 291, 384)
 import { istMaMeldung } from "../maMeldung.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // Z1 audit-fix 13.12
 import { anrufZiel } from "../anrufMa.js"; import { AnrufStammdaten } from "../anrufKontext.js";   // 06.11.2026 · anrufen-glocke (B)
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { einNameAn, signalZeile } from "../../signale1216/einName1223.js";
 import { filterePeriode, ergaenzeOffene, relZeit, relFrist, istOffen, aktionenFuer,
   schichtVergangen, hinweisMitBaustelle } from "../logic.js"; import { gruppiereMitArchiv, istHochzuholen, hochHinweis } from "../alter.js";   import { buendelAn, buendelnAbschnitte, istBuendel } from "../tagesBuendel1213.js"; import BuendelZeile from "./glockeBuendel1213.jsx";   /* N3 Q2 (13.12) point 1 : une ligne par sujet et par jour (n3:q2_reste_1213) */ /* QCM 30.10.2026 · E3 — « Archiver les infos après 30 jours, faire remonter les alertes critiques après 7 jours » */
 // Konzept Optimierung 08.08 §11.1 : regrouper, prioriser, dire quoi faire.
@@ -255,7 +255,7 @@ export function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
         {/* 05.09.2026 · S17 — un message livré en MORCEAUX se traduit morceau
             par morceau (n°163 ②) ; un message plat garde exactement la porte
             qu'il avait, `tt(n.text)`, et le banc n°355 ③ la surveille. */}
-        {n.textTeile && <div className="nc-x">{textAusTeilen(n.textTeile, tt)}</div>}
+        {signalZeile(n) && <div className="nc-x" data-anker="glocke.signal-name">{tt(signalZeile(n))}</div>}{n.textTeile && <div className="nc-x">{textAusTeilen(n.textTeile, tt)}</div>}
         {!n.textTeile && n.text && <div className="nc-x">{tt(n.text)}</div>}<GlockeReich n={n} now={now} />
         {vergangen && <div className="nc-x nc-vergangen">⌛ {tt("Schicht liegt in der Vergangenheit — nur der Einsatzleiter kann noch nachtragen")}</div>}{istHochzuholen(n, now) && <div className="nc-x nc-vergangen" data-testid="glocke.hochgeholt">⚠ {tt(hochHinweis(n, now))}</div>}{/* E3 ② : eine kritische Glocke sagt selbst, wie lange sie schon auf ihre Quittung wartet */}
         <div className="nc-meta">
@@ -531,7 +531,7 @@ export default function NotificationCenter({ list, laedt, nichtGelesen = false, 
             <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
               onKorrigieren={onKorrigieren} />
           ))}
-        {infos.length > 0 && <div className="nc-sec">{tt("Infos")}<i>{zeilenIn.length}</i></div>}
+        {infos.length > 0 && <div className="nc-sec">{einNameAn() ? tt("Nur zur Kenntnis") : tt("Infos")}<i>{zeilenIn.length}</i></div>}
         {/* 08.10.2026 · Wortlaut 477 (clause 442, listes bornées) — la section
             « Infos » rendait TOUT l'historique sous « Alle » : des centaines de
             lignes montées d'un coup dans un panneau qui n'en montre que huit.

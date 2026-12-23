@@ -43,16 +43,16 @@ describe("Person einplanen", () => {
     expect(x.ruf[0][1]).toMatchObject({ was: "plane", person: "Berta Muster", ort: "Halle", zeit: { iso: "2026-12-22" }, von: "Dora Leitung" });
     expect((await handZurueck(erg, { porten: x.p })).stand).toBe("zurueck"); expect(x.namen()).toEqual(["planSchreiben", "planZuruecknehmen"]);
   });
-  it("der Server lehnt ab : nicht « erledigt », und der alte Name steht wieder da", async () => {
+  it("der Server lehnt ab : nicht „erledigt“, und der alte Name steht wieder da", async () => {
     const x = welt({ serverNein: true }), { erg } = await los(x, statt);
     expect(erg.stand).toBe("nichts"); expect(erg.schritte[0].grund).toContain("nichts wurde gespeichert"); expect(x.welt.zelle.abwesender).toBe("Anton Beispiel");
   });
-  it("keine Antwort : weder « erledigt » noch « nichts geändert »", async () => {
+  it("keine Antwort : weder „erledigt“ noch „nichts geändert“", async () => {
     const x = welt({ stumm: true }), { erg } = await los(x, statt);
     expect(erg.schritte[0].stand).toBe("nicht_bestaetigt"); expect(erg.stand).toBe("teilweise"); expect(erg.satz).toContain("Bitte prüfen");
     const y = welt({}, { abwesender: "" }), frei = ohneStatt(); y.welt.stumm = true; expect((await los(y, frei)).erg.schritte[0].stand).toBe("nicht_bestaetigt");
   });
-  it("la base de « Wenn? » (abwesender) : même personne → bereit ; une autre → geändert", async () => {
+  it("la base de „Wenn?“ (abwesender) : même personne → bereit ; une autre → geändert", async () => {
     const x = welt(), a = { id: "1", art: "plan.besetzen", werte: statt }, st = async (basis) => (await handPlan([{ ...a, basis }], { porten: x.p, simuliertAm: "2026-12-22T07:00:00Z" })).schritte[0].stand;
     expect(await st({ abwesender: "Anton Beispiel" })).toBe("bereit"); expect(await st({ person: "Anton Beispiel" })).toBe("bereit"); expect(await st({ abwesender: "Wer Anders" })).toBe("veraltet");
   });
@@ -88,7 +88,7 @@ describe("Vorgang weitergeben", () => {
   const w = { ketteId: "v1", nr: 2 };
   it("wartet → die Leitung gibt weiter ; nicht rückgängig, und das steht vorher da", async () => {
     const x = falscheWelt(), { plan, erg } = await los(x, w, "ablauf.weitergeben");
-    expect(plan.schritte[0]).toMatchObject({ satz: "« Krankmeldung »: der Schritt « Ersatz suchen » geht an Einsatzleitung.", zurueck: { moeglich: false } }); expect(erg.stand).toBe("ganz"); expect(x.namen()).toEqual(["leitungWeitergeben"]);
+    expect(plan.schritte[0]).toMatchObject({ satz: "„Krankmeldung“: der Schritt „Ersatz suchen“ geht an Einsatzleitung.", zurueck: { moeglich: false } }); expect(erg.stand).toBe("ganz"); expect(x.namen()).toEqual(["leitungWeitergeben"]);
   });
   it("ohne Leitung : der wartende Schritt bleibt liegen, der Grund steht da, nichts wird gerufen ; mein eigener geht", async () => {
     const x = falscheWelt({ drole: "einsatzleiter" }), { plan } = await los(x, w, "ablauf.weitergeben");
@@ -118,7 +118,7 @@ describe("Gedächtnis", () => {
     expect(letzteMessung(L[0], L, { kw: "KW 53", verlust: 5 })).toMatchObject({ verlust: 30 });
     expect(lehreAus([L[0]], ["plan.ersatz"], null).satz).toContain("nicht gemessen");
   });
-  it("das Tagebuch zeigt nur Gemachtes, und « x von n »", () => {
+  it("das Tagebuch zeigt nur Gemachtes, und „x von n“", () => {
     const z = tagebuchAus([e("a", "2026-12-21T08:00:00Z", 40, { schritte: [{ art: "plan.ersatz", stand: "erledigt" }, { art: "rechnung.lexoffice", stand: "nur_bildschirm" }] })], null)[0];
     expect(z.schritte).toBe("Ersatz einsetzen"); expect(z.offen).toBe("1 von 2 Schritten gemacht. Offen: Rechnung an Lexoffice.");
   });

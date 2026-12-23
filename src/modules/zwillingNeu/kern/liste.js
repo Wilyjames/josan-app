@@ -39,6 +39,7 @@ import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/direkt/profile/zaehlen.js";
 import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung.js";
 import { ablaufWort, EIGENER_TEXT, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon, wortZu } from "./worte.js";
+import { kurzSatz } from "../entscheidung/worte.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
 import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, wannText } from "./zeit.js";
 
@@ -186,6 +187,13 @@ function fremdesZusammen(liste) {
   return aus;
 }
 
+export const TEILWEISE_SATZ = "Dein Profil sieht hier nicht alles. Es können mehr sein.";
+/** `file.teilweise` (teilweise.js) : « … : 2 » devient « … : mindestens 2 » sur les cartes et les thèmes de ces règles. */
+export function teilweiseSagen(regeln, karten, gruppen) {
+  const r = new Set(regeln || []); if (!r.size) return;
+  for (const e of karten) if (e.art === "meldung" && r.has(e.regel)) { e.was = e.was.replace(/: (\d+)$/, ": mindestens $1"); e.warumDu = `${e.warumDu} ${TEILWEISE_SATZ}`; }
+  for (const g of gruppen) if (r.has(g.regel)) g.einheit = `${g.einheit}, mindestens`;
+}
 const MA = "mitarbeiter";
 export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const p = s(profil), T = teile && typeof teile === "object" ? teile : {}, ms = jetzt instanceof Date ? jetzt.getTime() : Number.isFinite(jetzt) ? jetzt : Date.parse(jetzt);
@@ -198,6 +206,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   else if (file.ungeprueft) nicht.push(`${file.ungeprueft === 1 ? "1 weiterer Fall" : `${file.ungeprueft} weitere Fälle`}: Stand nicht gelesen`);
   // la file du serveur ne contient que ce qu'un poste a comparé au plan ; tant que celui-ci ne l'a pas fait, elle peut être courte sans être complète
   if (alle && file.abgeglichen === false) { nicht.push(ABGLEICH); if (T.START === true || file.abgleicht) laedt.push(ABGLEICH); }
+  for (const r of L(file && file.offen)) { const w = wortVon(r).thema || r; nicht.push(w); laedt.push(w); }   // ce profil ne l'a pas encore mesurée lui-même (teilweise.js)
   // une règle que personne n'a mesurée n'est pas un zéro : elle est nommée
   for (const f of alle || []) if (f.nichtGemessen) nicht.push(wortVon(f.regel).thema || s(f.text));
   const D = T.DRAN || null, F = T.FAELLE ? (Array.isArray(T.FAELLE) ? { faelle: T.FAELLE, nichtGelesen: [] } : T.FAELLE) : null, vertretung = (D && D.vertretung) || null;
@@ -256,11 +265,12 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     const z = (F ? L(F.faelle) : []).filter((x) => x && x.zustand !== "geschlossen" && (SORTE[x.sorte] || [])[0] === e.regel && s(x.baustelle)).sort((a, b) => s(a.fristIso || "9").localeCompare(s(b.fristIso || "9")))[0];
     if (z) e.wo = `zuerst: ${[s(z.baustelle), isoTag(z.fristIso) ? `bis ${tagWort(isoTag(z.fristIso))}` : ""].filter(Boolean).join(", ")}`;
   }
-  for (const e of [...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])]) { Object.assign(e, offenesZiel(e, p, vertretung)); e.ziel = { ...e.ziel, text: e.geste }; }
+  for (const e of new Set([...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])])) { ohneCode(e); Object.assign(e, offenesZiel(e, p, vertretung)); e.ziel = { ...e.ziel, text: e.geste }; }
   for (const g of gruppen) Object.assign(g, offenesZiel(g, p, vertretung, false));
   const alles = [...faelle, ...jede.filter((f) => !weg.has(f)), ...vorgaenge].sort(nachRang);
   const eintraege = alles.filter((e) => !spaeter(e, heute)), danach = alles.filter((e) => spaeter(e, heute)).sort((a, b) => a.tag.localeCompare(b.tag) || nachRang(a, b));
   const lohn = lohnF.length, karten = fremdesZusammen(eintraege);
+  teilweiseSagen(file && file.teilweise, karten, gruppen);
   return {
     eintraege, karten, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), danach, vertagt: vertagt.sort(nachRang),
     zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },
@@ -300,6 +310,9 @@ function gruppenVon(offen, jede, profil) {
   for (const e of g.values()) e.einheit = einheitVon(e.anzahl);
   return [...g.values()].sort((a, b) => b.anzahl - a.anzahl || a.thema.localeCompare(b.thema));
 }
+
+/** « 200 HELFER » est un code de l'app : une carte dit « Helfer ». Ce qui est vide reste vide. */
+const ohneCode = (e) => { for (const k of ["was", "wo", "folge", "warum"]) if (e[k]) e[k] = kurzSatz(e[k]); if (e.lage) for (const k of ["wen", "warum", "folge", "versucht"]) if (e.lage[k]) e.lage[k] = kurzSatz(e.lage[k]); };
 
 /** Les sept réponses que le Planspiel donne déjà avec le cas (`lage`, C2-INFO-FAELLE). Ce qu'il dit ne pas avoir (`fehlt`) reste vide ici : jamais une valeur. Pas de `lage` : null, la carte garde les siennes. */
 function lageAus(l) {

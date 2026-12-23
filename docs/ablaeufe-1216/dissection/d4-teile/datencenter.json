@@ -112,31 +112,31 @@
    ]
   },
   "src/modules/datencenter/registerRepository.js": {
-   "lignes": 592,
+   "lignes": 595,
    "tranches": [
     [
      1,
-     98,
-     "En-tête registre des documents : deux clés state:dokumentregister (fiches) et state:dokumentregister_zeiger, une file par clé, identités calculées ; lecteurs liesFichen/liesZeiger, setzeFiche/setzeZeiger purs."
+     101,
+     "En-tête registre des documents : deux clés state:dokumentregister (fiches) et state:dokumentregister_zeiger, une file par clé, identités calculées ; lecteurs liesFichen/liesZeiger, setzeFiche/setzeZeiger purs. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     99,
-     200,
+     102,
+     203,
      "Cloches : vorschlagGlocke (sende l.138, an dispo:verwaltung, typ dokumentregister_vorschlag, id déterministe), vorschlagGlockeZurueck (zurueckziehen l.150), zeigerGlocke (retire le contraire l.169 puis sende l.171 typ dokumentregister_zeiger, wichtig, seulement si bestaetigt) ; saatSpur = une ligne Verlauf dokumentregister_saat par passage."
     ],
     [
-     200,
-     331,
+     204,
+     334,
      "Fiches : ablegen (sSet REGISTER_KEY l.247 + Verlauf angelegt/ergaenzt, no-op si inchangé), ficheZuruecknehmen (motif obligatoire, refus si un Zeiger existe, sSet l.283 avec entfernen), ablegenViele (une écriture l.326 si la liste change, saatSpur)."
     ],
     [
-     332,
-     470,
+     335,
+     473,
      "Zeiger : zeigerSetzen (refus rôle/nature/fiche absente, sSet l.377, Verlauf, cloche vorschlag si non confirmé), zeigerSchliessen (sSet l.404, Verlauf geschlossen, retire la question, cloche zeiger si confirmé), zeigerWiederOeffnen (motif obligatoire, sSet l.438, cloche geoeffnet, repose la question si non confirmé)."
     ],
     [
-     471,
-     592,
+     474,
+     595,
      "vorschlagBestaetigen (sSet l.484, Verlauf bestaetigt, retire la question), vorschlagVerwerfen = zeigerSchliessen avec motif obligatoire ; zeigerSetzenViele (sSet l.531) ; deux seriellesRepository gardés torWache(\"dateien\") ; stand() lecture ; façade registerRepository."
     ]
    ]
@@ -222,22 +222,22 @@
     [
      1,
      66,
-     "Regard « Zu klären » : porte() traduit refus/erreur en toast ; état laeuft/plan/planErledigt, b5An = interrupteur datencenter:plan_erledigt_bleibt ; clé datencenter:zeiger_zeile_1123 pour data-zeiger."
+     "Regard « Zu klären » : porte() traduit refus/erreur en toast ; état laeuft/plan/planErledigt, b5An = interrupteur datencenter:plan_erledigt_bleibt ; clé datencenter:zeiger_zeile_1123 pour data-zeiger. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      67,
      106,
-     "bestaetigen → registerRepository.vorschlagBestaetigen l.69 ; verwerfen : frage avec motif obligatoire puis vorschlagVerwerfen l.83 ; planOeffnen relit planErledigtAnfang ; planSchritt → planSchrittAusfuehren puis planErledigtMerken (localStorage) si B5 ; suchen → vorschlaegeErzeugen à la main + vorschlagLaufMeldung."
+     "bestaetigen → registerRepository.vorschlagBestaetigen l.69 ; verwerfen : frage avec motif obligatoire puis vorschlagVerwerfen l.83 ; planOeffnen relit planErledigtAnfang ; planSchritt → planSchrittAusfuehren puis planErledigtMerken (localStorage) si B5 ; suchen → vorschlaegeErzeugen à la main + vorschlagLaufMeldung. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      107,
      171,
-     "Rendu : avis de sources non lues, DatencenterZuordnen et DatencenterPlan si darfSchreiben ; file ① « Zuordnungen zu bestätigen » avec boutons « Vorschläge suchen », « Bestätigen », « Verwerfen », « Plan ansehen » (tous gardés darfSchreiben = darfDateien de la vue)."
+     "Rendu : avis de sources non lues, DatencenterZuordnen et DatencenterPlan si darfSchreiben ; file ① « Zuordnungen zu bestätigen » avec boutons « Vorschläge suchen », « Bestätigen », « Verwerfen », « Plan ansehen » (tous gardés darfSchreiben = darfDateien de la vue). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      172,
      230,
-     "② Pflicht nicht gedeckt vor dem Einsatz (lecture de situationen.deckung, bouton Plan ansehen → planFuerFehlendeDeckung) ; ③ pièces du registre sans Zeiger avec « Ziel zuordnen » ; ④ DatencenterAuffaelligkeiten (veille)."
+     "② Pflicht nicht gedeckt vor dem Einsatz (lecture de situationen.deckung, bouton Plan ansehen → planFuerFehlendeDeckung) ; ③ pièces du registre sans Zeiger avec « Ziel zuordnen » ; ④ DatencenterAuffaelligkeiten (veille). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -297,17 +297,17 @@
    ]
   },
   "src/modules/datencenter/vorschlagLauf.js": {
-   "lignes": 86,
+   "lignes": 103,
    "tranches": [
     [
      1,
-     54,
-     "einsaetzeAusWochen tire les vacations planifiées (nom, maId, tag, baustelleKey) du plan ; pur."
+     55,
+     "einsaetzeAusWochen tire les vacations planifiées (nom, maId, tag, baustelleKey) du plan ; pur. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     55,
-     86,
-     "vorschlaegeErzeugen : coupé si !VORSCHLAEGE_AKTIV ; lit quellen, registre, Zeiger ; calcule vorschlaegeFuer pour les fiches persistantes sans Zeiger ouvert ; pose chacune par registerRepository.zeigerSetzen herkunft vorschlag l.73 (cloche dokumentregister_vorschlag) ; Verlauf dokumentregister_vorschlaege si au moins une posée."
+     56,
+     103,
+     "vorschlaegeErzeugen : coupé si !VORSCHLAEGE_AKTIV ; lit quellen, registre, Zeiger ; calcule vorschlaegeFuer pour les fiches persistantes sans Zeiger ouvert ; pose chacune par registerRepository.zeigerSetzen herkunft vorschlag l.73 (cloche dokumentregister_vorschlag) ; Verlauf dokumentregister_vorschlaege si au moins une posée. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -392,32 +392,32 @@
    ]
   },
   "src/modules/datencenter/meldungen.js": {
-   "lignes": 25,
+   "lignes": 29,
    "tranches": [
     [
      1,
-     25,
-     "vorschlagLaufMeldung : phrase du compte-rendu d'une recherche de propositions (aus / gesetzt / geprüft / abgelehnt) et son ton ; pur."
+     29,
+     "vorschlagLaufMeldung : phrase du compte-rendu d'une recherche de propositions (aus / gesetzt / geprüft / abgelehnt) et son ton ; pur. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/datencenter/registerNachfuehrung.js": {
-   "lignes": 107,
+   "lignes": 159,
    "tranches": [
     [
      1,
-     63,
-     "Nachführung : écoute de sSet ; chargement paresseux de registerSaat et vorschlagLauf ; rapport par domaine (nachfuehrungsBericht)."
+     64,
+     "Nachführung : écoute de sSet ; chargement paresseux de registerSaat et vorschlagLauf ; rapport par domaine (nachfuehrungsBericht). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     64,
-     98,
+     65,
+     99,
      "lauf(d) : retire de geplant (Map.delete l.65, en mémoire), lance registerSaen dry:false sur les modules du domaine, puis vorschlaegeErzeugen si des fiches neuves ; laufend.delete l.92 en mémoire ; plane() regroupe par setTimeout warteMs."
     ],
     [
-     99,
-     107,
-     "aufSchreiben l.99 : abonnement qui planifie le semis pour chaque domaine allumé dont la clé vient d'être écrite ; rend la fonction de retrait. Lancé par src/main.jsx:190 avec weeksLesen: () => [] et von null."
+     100,
+     159,
+     "aufSchreiben l.99 : abonnement qui planifie le semis pour chaque domaine allumé dont la clé vient d'être écrite ; rend la fonction de retrait. Lancé par src/main.jsx:190 avec weeksLesen: () => [] et von null. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -537,12 +537,12 @@
    ]
   },
   "src/modules/datencenter/deckungLage.js": {
-   "lignes": 341,
+   "lignes": 382,
    "tranches": [
     [
      1,
      105,
-     "Déclencheur pur de la règle pflicht_vor_einsatz : OEFFNET_VOR_EINSATZ (fehlt, abgelaufen, abgelehnt, konflikt), fensterVon (aujourd'hui → horizon Vorschau 30 j), einsaetzeImFenster (vacations planifiées dans la fenêtre) ; aucune I/O. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
+     "Déclencheur pur de la règle pflicht_vor_einsatz : OEFFNET_VOR_EINSATZ (fehlt, abgelaufen, abgelehnt, konflikt), fensterVon (aujourd'hui → horizon Vorschau 30 j), einsaetzeImFenster (vacations planifiées dans la fenêtre) ; aucune I/O. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
@@ -551,13 +551,13 @@
     ],
     [
      146,
-     265,
-     "personenDeckungsLage : sources manquantes → faelle null ; katalogAusHaus, leseDatencenter, deckungAusLesung par vacation à sa date ; agrège un cas par (personne, code) avec pflichtId, première vacation, frist la plus proche, blockierend OU ; pièces non contrôlées à part (pruefungOffen → ma_nicht_planbar) ; aucune écriture."
+     267,
+     "personenDeckungsLage : sources manquantes → faelle null ; katalogAusHaus, leseDatencenter, deckungAusLesung par vacation à sa date ; agrège un cas par (personne, code) avec pflichtId, première vacation, frist la plus proche, blockierend OU ; pièces non contrôlées à part (pruefungOffen → ma_nicht_planbar) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     266,
-     341,
-     "pflichtVorEinsatzAusLage met les cas à la forme de la file (frist = première vacation, abgelaufenAm à part) ; pflichtVorEinsatzFuerSchale (un seul bâtisseur pour GfCockpit et la coque) ; radarAusLage compte les hommes bloqués aujourd'hui ; pur."
+     268,
+     382,
+     "pflichtVorEinsatzAusLage met les cas à la forme de la file (frist = première vacation, abgelaufenAm à part) ; pflichtVorEinsatzFuerSchale (un seul bâtisseur pour GfCockpit et la coque) ; radarAusLage compte les hommes bloqués aujourd'hui ; pur. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -597,7 +597,7 @@
    ]
   },
   "src/modules/datencenter/blicke.js": {
-   "lignes": 389,
+   "lignes": 391,
    "tranches": [
     [
      1,
@@ -606,17 +606,17 @@
     ],
     [
      106,
-     229,
-     "dossiersAus : un dossier par objet visé par un Zeiger ouvert, propositions comptées à part, lacunes de la lage et pruefungOffen rattachées aux personnes ; situationenAus : trois files (vorschlaege non confirmés, deckung de la lage, pièces persistantes sans Zeiger) ; pur."
+     231,
+     "dossiersAus : un dossier par objet visé par un Zeiger ouvert, propositions comptées à part, lacunes de la lage et pruefungOffen rattachées aux personnes ; situationenAus : trois files (vorschlaege non confirmés, deckung de la lage, pièces persistantes sans Zeiger) ; pur. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     230,
-     336,
+     232,
+     338,
      "suchTrefferZeilen (pont entrée→lignes), textStandAnzeige, eintragZurZeile, abgedeckteAnforderungen (deckungAusLesung par personne visée par un Zeiger confirmé), ficheAus (versions, verwendetVon, liens clos) ; aucune écriture."
     ],
     [
-     337,
-     389,
+     339,
+     391,
      "zeigerUnterSchleier retire les Zeiger de pièces voilées ; mitPlanEintraegen ajoute au calcul les pièces sans fichier ; zielWort dit une Baustelle en mots ; pur."
     ]
    ]
@@ -777,7 +777,7 @@
     [
      1,
      128,
-     "Regard « Dossiers » : un <details> par objet avec compte, propositions, état de couverture (nicht gemessen / Pflicht offen / Prüfung offen / gedeckt), lacunes, lignes ⓘ Details ; rubriques « Ohne Zuordnung » et « Vom System erzeugt » ; lecture seule."
+     "Regard « Dossiers » : un <details> par objet avec compte, propositions, état de couverture (nicht gemessen / Pflicht offen / Prüfung offen / gedeckt), lacunes, lignes ⓘ Details ; rubriques « Ohne Zuordnung » et « Vom System erzeugt » ; lecture seule. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1169,7 +1169,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/datencenter/registerRepository.js:191",
+     "ou": "src/modules/datencenter/registerRepository.js:194",
      "quoi": "dateien/dokumentregister_saat (compte du passage)",
      "devrait": false
     }
@@ -1181,16 +1181,16 @@
    "id": "datencenter.registerNachfuehren",
    "titre_de": "Dokumentregister nach Kraftstoff-Schreibvorgang nachführen",
    "appels": [
-    "src/modules/datencenter/registerNachfuehrung.js:99",
-    "src/modules/datencenter/registerNachfuehrung.js:64",
-    "src/modules/datencenter/registerNachfuehrung.js:73",
+    "src/modules/datencenter/registerNachfuehrung.js:100",
+    "src/modules/datencenter/registerNachfuehrung.js:65",
+    "src/modules/datencenter/registerNachfuehrung.js:74",
     "src/modules/datencenter/registerSaat.js:130",
     "src/modules/datencenter/registerSaat.js:195",
     "src/modules/datencenter/registerSaat.js:202",
-    "src/modules/datencenter/registerRepository.js:303",
-    "src/modules/datencenter/registerRepository.js:326",
-    "src/modules/datencenter/registerRepository.js:509",
-    "src/modules/datencenter/registerRepository.js:531",
+    "src/modules/datencenter/registerRepository.js:306",
+    "src/modules/datencenter/registerRepository.js:329",
+    "src/modules/datencenter/registerRepository.js:512",
+    "src/modules/datencenter/registerRepository.js:534",
     "src/main.jsx:190"
    ],
    "ecrit": [
@@ -1206,7 +1206,7 @@
    "ecran": "aucun écran : écouteur posé au démarrage (src/main.jsx:190)",
    "declencheur": "événement:sSet(state:fuelreq) dans ce navigateur (domaenen.js:35, nachfuehren true)",
    "profil": "kraftstoff",
-   "droit": "src/modules/datencenter/domaenen.js:40 (autorité kraftstoff) ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:551 ; src/lib/roles.js:1339 (dateien.standard contient kraftstoff) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:417",
+   "droit": "src/modules/datencenter/domaenen.js:40 (autorité kraftstoff) ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:554 ; src/lib/roles.js:1339 (dateien.standard contient kraftstoff) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:417",
    "doutes": "Tourne dans le navigateur de QUI a écrit state:fuelreq (Mitarbeiter compris : torWache se tait devant « mitarbeiter », torwache.js:77) ; si le serveur refuse la clé pour ce profil, l'inscription échoue en silence (rapport en mémoire seulement). von=null au démarrage : Verlauf sans acteur."
   },
   {
@@ -1218,19 +1218,19 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/datencenter/registerRepository.js:138",
+     "ou": "src/modules/datencenter/registerRepository.js:141",
      "quoi": "dokumentregister_vorschlag → dispo:verwaltung",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/datencenter/vorschlagLauf.js:81",
+     "ou": "src/modules/datencenter/vorschlagLauf.js:82",
      "quoi": "dateien/dokumentregister_vorschlaege",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/datencenter/registerRepository.js:380",
+     "ou": "src/modules/datencenter/registerRepository.js:383",
      "quoi": "dokumentregister_zeiger_gesetzt",
      "devrait": false
     }
@@ -1243,12 +1243,12 @@
    "id": "datencenter.vorschlaegeAuto",
    "titre_de": "Zuordnungsvorschläge nach neuer Registerfiche erzeugen",
    "appels": [
-    "src/modules/datencenter/registerNachfuehrung.js:80",
-    "src/modules/datencenter/registerNachfuehrung.js:83",
-    "src/modules/datencenter/vorschlagLauf.js:55",
-    "src/modules/datencenter/vorschlagLauf.js:73",
-    "src/modules/datencenter/registerRepository.js:354",
-    "src/modules/datencenter/registerRepository.js:377"
+    "src/modules/datencenter/registerNachfuehrung.js:81",
+    "src/modules/datencenter/registerNachfuehrung.js:84",
+    "src/modules/datencenter/vorschlagLauf.js:56",
+    "src/modules/datencenter/vorschlagLauf.js:74",
+    "src/modules/datencenter/registerRepository.js:357",
+    "src/modules/datencenter/registerRepository.js:380"
    ],
    "ecrit": [
     {
@@ -1257,9 +1257,10 @@
     }
    ],
    "ecran": "aucun écran (suite de la Nachführung)",
+   "ecrans_weitere": ["src/modules/datencenter/components/DatencenterSituationen.jsx:98"],
    "declencheur": "geste:datencenter.registerNachfuehren (dokumente.neu > 0)",
    "profil": "kraftstoff",
-   "droit": "porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; src/lib/roles.js:1339 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
+   "droit": "porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; src/lib/roles.js:1339 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
    "doutes": "weeksLesen rend [] (src/main.jsx:190) : sans plan, les indices Kasten/Einsatz manquent, seules les propositions par personne restent possibles."
   },
   {
@@ -1276,13 +1277,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/datencenter/registerRepository.js:138",
+     "ou": "src/modules/datencenter/registerRepository.js:141",
      "quoi": "dokumentregister_vorschlag",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/datencenter/vorschlagLauf.js:81",
+     "ou": "src/modules/datencenter/vorschlagLauf.js:82",
      "quoi": "dokumentregister_vorschlaege",
      "devrait": false
     }
@@ -1298,8 +1299,8 @@
     "src/modules/datencenter/components/DatencenterSituationen.jsx:134",
     "src/modules/datencenter/components/DatencenterSituationen.jsx:95",
     "src/modules/datencenter/components/DatencenterSituationen.jsx:98",
-    "src/modules/datencenter/vorschlagLauf.js:73",
-    "src/modules/datencenter/registerRepository.js:377"
+    "src/modules/datencenter/vorschlagLauf.js:74",
+    "src/modules/datencenter/registerRepository.js:380"
    ],
    "ecrit": [
     {
@@ -1310,7 +1311,7 @@
    "ecran": "DatencenterView › Zu klären › Zuordnungen zu bestätigen (src/modules/datencenter/components/DatencenterSituationen.jsx:134)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
   },
   {
    "peutAussi": [
@@ -1326,13 +1327,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/datencenter/registerRepository.js:487",
+     "ou": "src/modules/datencenter/registerRepository.js:490",
      "quoi": "dokumentregister_zeiger_bestaetigt",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/datencenter/registerRepository.js:150",
+     "ou": "src/modules/datencenter/registerRepository.js:153",
      "quoi": "retrait de la question dokumentregister_vorschlag:<id>",
      "devrait": false
     }
@@ -1347,8 +1348,8 @@
     "src/modules/datencenter/components/DatencenterSituationen.jsx:69",
     "src/modules/datencenter/planAusfuehrung.js:46",
     "src/modules/datencenter/planAusfuehrung.js:49",
-    "src/modules/datencenter/registerRepository.js:477",
-    "src/modules/datencenter/registerRepository.js:484"
+    "src/modules/datencenter/registerRepository.js:480",
+    "src/modules/datencenter/registerRepository.js:487"
    ],
    "ecrit": [
     {
@@ -1359,7 +1360,7 @@
    "ecran": "DatencenterView › Zu klären (src/modules/datencenter/components/DatencenterSituationen.jsx:157)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
   },
   {
    "peutAussi": [
@@ -1375,13 +1376,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/datencenter/registerRepository.js:407",
+     "ou": "src/modules/datencenter/registerRepository.js:410",
      "quoi": "dokumentregister_zeiger_geschlossen",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/datencenter/registerRepository.js:413",
+     "ou": "src/modules/datencenter/registerRepository.js:416",
      "quoi": "retrait de la question",
      "devrait": false
     }
@@ -1394,8 +1395,8 @@
     "src/modules/datencenter/components/DatencenterSituationen.jsx:159",
     "src/modules/datencenter/components/DatencenterSituationen.jsx:73",
     "src/modules/datencenter/components/DatencenterSituationen.jsx:83",
-    "src/modules/datencenter/registerRepository.js:499",
-    "src/modules/datencenter/registerRepository.js:501"
+    "src/modules/datencenter/registerRepository.js:502",
+    "src/modules/datencenter/registerRepository.js:504"
    ],
    "ecrit": [
     {
@@ -1406,7 +1407,7 @@
    "ecran": "DatencenterView › Zu klären (src/modules/datencenter/components/DatencenterSituationen.jsx:159)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
   },
   {
    "peutAussi": [
@@ -1422,7 +1423,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/datencenter/registerRepository.js:381",
+     "ou": "src/modules/datencenter/registerRepository.js:384",
      "quoi": "dokumentregister_zeiger_gesetzt",
      "devrait": false
     }
@@ -1444,8 +1445,8 @@
     "src/modules/datencenter/planSchritt.js:45",
     "src/modules/datencenter/planSchritt.js:67",
     "src/modules/datencenter/planAusfuehrung.js:62",
-    "src/modules/datencenter/registerRepository.js:354",
-    "src/modules/datencenter/registerRepository.js:377"
+    "src/modules/datencenter/registerRepository.js:357",
+    "src/modules/datencenter/registerRepository.js:380"
    ],
    "ecrit": [
     {
@@ -1456,7 +1457,7 @@
    "ecran": "Zu klären › Ziel zuordnen › Plan (src/modules/datencenter/components/DatencenterZuordnen.jsx:32) ; fiche (DokumentFiche.jsx:60)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
    "doutes": "Trois clics : Ziel+Bedeutung, Plan ansehen, puis « Ja, diesen Schritt » (planSchritt.js:52). Un mois clos est seulement signalé (zielWahl.js:54)."
   },
   {
@@ -1473,19 +1474,19 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/datencenter/registerRepository.js:407",
+     "ou": "src/modules/datencenter/registerRepository.js:410",
      "quoi": "dokumentregister_zeiger_geschlossen",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/datencenter/registerRepository.js:169",
+     "ou": "src/modules/datencenter/registerRepository.js:172",
      "quoi": "retrait de dokumentregister_zeiger:geoeffnet:<id>",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/datencenter/registerRepository.js:171",
+     "ou": "src/modules/datencenter/registerRepository.js:174",
      "quoi": "dokumentregister_zeiger:geschlossen (si le lien était confirmé) → dispo:verwaltung",
      "devrait": false
     }
@@ -1501,8 +1502,8 @@
     "src/modules/datencenter/planAusfuehrung.js:58",
     "src/modules/datencenter/planSchritt.js:51",
     "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:96",
-    "src/modules/datencenter/registerRepository.js:398",
-    "src/modules/datencenter/registerRepository.js:404"
+    "src/modules/datencenter/registerRepository.js:401",
+    "src/modules/datencenter/registerRepository.js:407"
    ],
    "ecrit": [
     {
@@ -1513,7 +1514,7 @@
    "ecran": "Zu klären › Auffälligkeiten › Plan ansehen (src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:96)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
   },
   {
    "peutAussi": [
@@ -1529,19 +1530,19 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/datencenter/registerRepository.js:441",
+     "ou": "src/modules/datencenter/registerRepository.js:444",
      "quoi": "dokumentregister_zeiger_wieder_geoeffnet",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/datencenter/registerRepository.js:448",
+     "ou": "src/modules/datencenter/registerRepository.js:451",
      "quoi": "dokumentregister_zeiger:geoeffnet (lien confirmé)",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/datencenter/registerRepository.js:467",
+     "ou": "src/modules/datencenter/registerRepository.js:470",
      "quoi": "question dokumentregister_vorschlag reposée (proposition)",
      "devrait": false
     }
@@ -1557,8 +1558,8 @@
     "src/modules/datencenter/components/DatencenterView.jsx:175",
     "src/modules/datencenter/planSchritt.js:87",
     "src/modules/datencenter/planSchritt.js:99",
-    "src/modules/datencenter/registerRepository.js:431",
-    "src/modules/datencenter/registerRepository.js:438"
+    "src/modules/datencenter/registerRepository.js:434",
+    "src/modules/datencenter/registerRepository.js:441"
    ],
    "ecrit": [
     {
@@ -1569,7 +1570,7 @@
    "ecran": "Aperçu › fiche › Geschlossene Zuordnungen (src/modules/datencenter/components/DokumentFiche.jsx:82)",
    "declencheur": "clic",
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
   },
   {
    "peutAussi": [
@@ -1726,27 +1727,27 @@
    "ereignis": {
     "art": "db",
     "quoi": "app_state state:fuelreq écrit (sSet) dans ce navigateur : dépôt/retrait/ajout de Tankbeleg ou d'Anfrage",
-    "ou": "src/modules/datencenter/registerNachfuehrung.js:99"
+    "ou": "src/modules/datencenter/registerNachfuehrung.js:100"
    },
    "erkennung": {
-    "heute": "src/modules/datencenter/registerNachfuehrung.js:99 (aufSchreiben, écritures LOCALES seulement ; posé par src/main.jsx:190)",
+    "heute": "src/modules/datencenter/registerNachfuehrung.js:100 (aufSchreiben, écritures LOCALES seulement ; posé par src/main.jsx:190)",
     "brancher": "un déclencheur serveur (trigger app_state state:fuelreq ou cron) pour inscrire aussi ce que les autres navigateurs écrivent, et allumer les autres domaines de domaenen.js"
    },
    "signal_aus": [
     {
      "art": "verlauf",
      "typ": "dokumentregister_saat",
-     "ou": "src/modules/datencenter/registerRepository.js:191",
+     "ou": "src/modules/datencenter/registerRepository.js:194",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "dokumentregister_vorschlag",
-     "ou": "src/modules/datencenter/registerRepository.js:138",
+     "ou": "src/modules/datencenter/registerRepository.js:141",
      "soll": false
     }
    ],
-   "endSignal": "cloche dokumentregister_vorschlag à dispo:verwaltung (src/modules/datencenter/registerRepository.js:138) qui lance la file « Zuordnungen zu bestätigen »",
+   "endSignal": "cloche dokumentregister_vorschlag à dispo:verwaltung (src/modules/datencenter/registerRepository.js:141) qui lance la file « Zuordnungen zu bestätigen »",
    "domaene": "verw",
    "regler": {
     "wo": [
@@ -1764,7 +1765,7 @@
      "quoi": "la paie n'entre jamais au registre par la Nachführung"
     },
     {
-     "ou": "src/modules/datencenter/registerRepository.js:551",
+     "ou": "src/modules/datencenter/registerRepository.js:554",
      "plafond": "droit dateien",
      "quoi": "torWache sur les fiches"
     }
@@ -1788,7 +1789,7 @@
      "ecran": "aucun écran (src/main.jsx:190)",
      "frist": "1,5 s Ruhe nach dem letzten Tippen (warteMs, registerNachfuehrung.js:61)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/datencenter/registerNachfuehrung.js:99 (aufSchreiben → plane → registerSaen dry:false, registerNachfuehrung.js:73)",
+     "auto_beleg": "src/modules/datencenter/registerNachfuehrung.js:100 (aufSchreiben → plane → registerSaen dry:false, registerNachfuehrung.js:73)",
      "stufen": {
       "1": "dire seulement « une pièce neuve attend son inscription » (Verlauf/cloche)",
       "2": "semis à blanc (registerSaat.js:183) et rapport proposé à la Verwaltung",
@@ -1800,7 +1801,7 @@
       "1": "Regler ohne Wirkung (nicht gelesen) — aucun lecteur de niveau, l'inscription part toujours",
       "2": "Regler ohne Wirkung (nicht gelesen) — le semis à blanc registerSaat.js:183 n'a aucun appelant d'app",
       "3": "Regler ohne Wirkung (nicht gelesen) — aucune question posée",
-      "4": "src/modules/datencenter/registerNachfuehrung.js:99 → registerSaat.js:195 (toujours, quel que soit le niveau)",
+      "4": "src/modules/datencenter/registerNachfuehrung.js:100 → registerSaat.js:195 (toujours, quel que soit le niveau)",
       "5": "Regler ohne Wirkung (nicht gelesen) — rien n'apprend"
      }
     },
@@ -1809,7 +1810,7 @@
      "profil": "kraftstoff",
      "ecran": "aucun écran",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/datencenter/registerNachfuehrung.js:80 (dokumente.neu > 0 → vorschlaegeErzeugen, l.83)",
+     "auto_beleg": "src/modules/datencenter/registerNachfuehrung.js:81 (dokumente.neu > 0 → vorschlaegeErzeugen, l.83)",
      "stufen": {
       "1": "signaler la pièce sans Zeiger (liste « Im Register, ohne Zuordnung »)",
       "2": "poser une proposition non confirmée + cloche (ce que fait le code)",
@@ -1819,7 +1820,7 @@
      },
      "ausfuehrung": {
       "1": "src/modules/datencenter/components/DatencenterSituationen.jsx:204 (liste ohne Zeiger, lecture)",
-      "2": "src/modules/datencenter/registerNachfuehrung.js:83 → vorschlagLauf.js:73 → registerRepository.js:138 (toujours, sans lire de niveau)",
+      "2": "src/modules/datencenter/registerNachfuehrung.js:84 → vorschlagLauf.js:73 → registerRepository.js:138 (toujours, sans lire de niveau)",
       "3": "Regler ohne Wirkung (nicht gelesen) — aucun Ja demandé pour poser une proposition",
       "4": "Regler ohne Wirkung (nicht gelesen) — une proposition n'est jamais confirmée seule (registerRepository.js:362)",
       "5": "Regler ohne Wirkung (nicht gelesen) — les rejets ne nourrissent pas vorschlaegeFuer"
@@ -1833,7 +1834,7 @@
    "ereignis": {
     "art": "signal",
     "quoi": "cloche dokumentregister_vorschlag (Zeiger proposé non confirmé)",
-    "ou": "src/modules/datencenter/registerRepository.js:138"
+    "ou": "src/modules/datencenter/registerRepository.js:141"
    },
    "erkennung": {
     "heute": "src/modules/datencenter/components/DatencenterSituationen.jsx:143 (file « Zuordnungen zu bestätigen », situationenAus blicke.js:217)",
@@ -1843,23 +1844,23 @@
     {
      "art": "verlauf",
      "typ": "dokumentregister_zeiger_bestaetigt",
-     "ou": "src/modules/datencenter/registerRepository.js:487",
+     "ou": "src/modules/datencenter/registerRepository.js:490",
      "soll": false
     },
     {
      "art": "verlauf",
      "typ": "dokumentregister_zeiger_geschlossen",
-     "ou": "src/modules/datencenter/registerRepository.js:407",
+     "ou": "src/modules/datencenter/registerRepository.js:410",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "retrait dokumentregister_vorschlag",
-     "ou": "src/modules/datencenter/registerRepository.js:150",
+     "ou": "src/modules/datencenter/registerRepository.js:153",
      "soll": false
     }
    ],
-   "endSignal": "retrait de la question (src/modules/datencenter/registerRepository.js:150) ; un Zeiger confirmé compte dans la couverture (dossiers/situationen)",
+   "endSignal": "retrait de la question (src/modules/datencenter/registerRepository.js:153) ; un Zeiger confirmé compte dans la couverture (dossiers/situationen)",
    "domaene": "verw",
    "regler": {
     "wo": [
@@ -1870,12 +1871,12 @@
    "kette": "propre : rien ne la démarre en niveau, elle attend la Verwaltung ; la suite (couverture, Nachweis-Paket) lit le Zeiger sans niveau",
    "schutz": [
     {
-     "ou": "src/modules/datencenter/registerRepository.js:500",
+     "ou": "src/modules/datencenter/registerRepository.js:503",
      "plafond": "motif obligatoire",
      "quoi": "écarter exige un grund"
     },
     {
-     "ou": "src/modules/datencenter/registerRepository.js:362",
+     "ou": "src/modules/datencenter/registerRepository.js:365",
      "plafond": "garde-fou : proposition jamais confirmée d'office",
      "quoi": "herkunft vorschlag → bestaetigt false"
     }
@@ -1904,10 +1905,10 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Zeiger proposé et ses indizien (src/modules/datencenter/vorschlagLauf.js:73-74 ; lib/dokument/vorschlaege.js)",
+      "daten": "Zeiger proposé et ses indizien (src/modules/datencenter/vorschlagLauf.js:74-74 ; lib/dokument/vorschlaege.js)",
       "schwelle": "confirmer seul si au moins deux indices indépendants concordent (personne lue dans le texte ET vacation du plan) et qu'aucun autre Zeiger ouvert ne vise la même pièce ; sinon laisser la question",
       "sichtbar": "Verlauf dokumentregister_zeiger_bestaetigt (registerRepository.js:487), retrait de la cloche, marque « automatisch » comme akteur",
-      "zurueck": "zeigerSchliessen avec motif (src/modules/datencenter/registerRepository.js:398), puis zeigerWiederOeffnen (l.431)"
+      "zurueck": "zeigerSchliessen avec motif (src/modules/datencenter/registerRepository.js:401), puis zeigerWiederOeffnen (l.431)"
      },
      "stufen": {
       "1": "la cloche dokumentregister_vorschlag à dispo:verwaltung",
@@ -1917,7 +1918,7 @@
       "5": "ajuster le seuil d'après les confirmations et rejets passés (Verlauf)"
      },
      "ausfuehrung": {
-      "1": "src/modules/datencenter/registerRepository.js:138",
+      "1": "src/modules/datencenter/registerRepository.js:141",
       "2": "src/modules/datencenter/components/DatencenterSituationen.jsx:143 (file) et :162 (planFuerVorschlag)",
       "3": "src/modules/datencenter/components/DatencenterSituationen.jsx:69 ; plan : planAusfuehrung.js:49",
       "4": "Regler ohne Wirkung (nicht gelesen) — aucun acteur ne confirme seul",
@@ -1942,17 +1943,17 @@
     {
      "art": "glocke",
      "typ": "dokumentregister_vorschlag",
-     "ou": "src/modules/datencenter/registerRepository.js:138",
+     "ou": "src/modules/datencenter/registerRepository.js:141",
      "soll": false
     },
     {
      "art": "verlauf",
      "typ": "dokumentregister_vorschlaege",
-     "ou": "src/modules/datencenter/vorschlagLauf.js:81",
+     "ou": "src/modules/datencenter/vorschlagLauf.js:82",
      "soll": false
     }
    ],
-   "endSignal": "cloche dokumentregister_vorschlag (src/modules/datencenter/registerRepository.js:138)",
+   "endSignal": "cloche dokumentregister_vorschlag (src/modules/datencenter/registerRepository.js:141)",
    "domaene": "verw",
    "regler": {
     "wo": [
@@ -1964,7 +1965,7 @@
    "kette": "la suite vorschlagKlaeren part de la cloche, sans niveau",
    "schutz": [
     {
-     "ou": "src/modules/datencenter/vorschlagLauf.js:56",
+     "ou": "src/modules/datencenter/vorschlagLauf.js:57",
      "plafond": "interrupteur de code",
      "quoi": "VORSCHLAEGE_AKTIV coupe le passage"
     }
@@ -1983,10 +1984,10 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "cron",
-      "daten": "registre et Zeiger (src/modules/datencenter/vorschlagLauf.js:57-64), plan (einsaetzeAusWochen l.34)",
+      "daten": "registre et Zeiger (src/modules/datencenter/vorschlagLauf.js:58-64), plan (einsaetzeAusWochen l.34)",
       "schwelle": "toute fiche persistante sans Zeiger ouvert",
       "sichtbar": "cloche dokumentregister_vorschlag + Verlauf dokumentregister_vorschlaege (vorschlagLauf.js:81)",
-      "zurueck": "vorschlagVerwerfen avec motif (src/modules/datencenter/registerRepository.js:499)"
+      "zurueck": "vorschlagVerwerfen avec motif (src/modules/datencenter/registerRepository.js:502)"
      },
      "stufen": {
       "1": "liste des pièces sans Zuordnung",
@@ -1997,7 +1998,7 @@
      },
      "ausfuehrung": {
       "1": "src/modules/datencenter/components/DatencenterSituationen.jsx:204",
-      "2": "src/modules/datencenter/vorschlagLauf.js:73 (toute proposition est posée non confirmée)",
+      "2": "src/modules/datencenter/vorschlagLauf.js:74 (toute proposition est posée non confirmée)",
       "3": "src/modules/datencenter/components/DatencenterSituationen.jsx:98 (clic)",
       "4": "Regler ohne Wirkung (nicht gelesen) — seulement après une Nachführung tankbelege (registerNachfuehrung.js:83), pas de passage planifié",
       "5": "Regler ohne Wirkung (nicht gelesen) — aucun apprentissage"
@@ -2021,17 +2022,17 @@
     {
      "art": "verlauf",
      "typ": "dokumentregister_zeiger_gesetzt",
-     "ou": "src/modules/datencenter/registerRepository.js:381",
+     "ou": "src/modules/datencenter/registerRepository.js:384",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "aucune cloche pour un rattachement humain",
-     "ou": "src/modules/datencenter/registerRepository.js:389",
+     "ou": "src/modules/datencenter/registerRepository.js:392",
      "soll": true
     }
    ],
-   "endSignal": "Verlauf dokumentregister_zeiger_gesetzt (src/modules/datencenter/registerRepository.js:381) ; la pièce sort de « ohne Zuordnung »",
+   "endSignal": "Verlauf dokumentregister_zeiger_gesetzt (src/modules/datencenter/registerRepository.js:384) ; la pièce sort de « ohne Zuordnung »",
    "domaene": "verw",
    "regler": {
     "wo": [
@@ -2069,7 +2070,7 @@
       "daten": "zielKandidaten (src/modules/datencenter/zielWahl.js:37) et indices de vorschlaegeFuer",
       "schwelle": "une seule cible candidate pour la personne/le Kasten lus sur la pièce",
       "sichtbar": "Verlauf dokumentregister_zeiger_gesetzt (registerRepository.js:381)",
-      "zurueck": "zeigerSchliessen avec motif (src/modules/datencenter/registerRepository.js:398)"
+      "zurueck": "zeigerSchliessen avec motif (src/modules/datencenter/registerRepository.js:401)"
      },
      "stufen": {
       "1": "montrer la pièce sans Zuordnung",
@@ -2097,14 +2098,14 @@
     "ou": "src/modules/datencenter/veilleQuelle.js:56"
    },
    "erkennung": {
-    "heute": "src/modules/datencenter/veilleQuelle.js:61 (useDokumentAuffaelligkeiten → règle dokument_auffaelligkeit src/lib/entscheidungen.js:855, lue par src/modules/koordination/components/GfCockpit.jsx:181)",
+    "heute": "src/modules/datencenter/veilleQuelle.js:61 (useDokumentAuffaelligkeiten → règle dokument_auffaelligkeit src/lib/entscheidungen.js:858, lue par src/modules/koordination/components/GfCockpit.jsx:181)",
     "brancher": "calcul serveur de la veille pour que la file existe sans ouvrir un cockpit"
    },
    "signal_aus": [
     {
      "art": "verlauf",
      "typ": "dokumentregister_zeiger_geschlossen",
-     "ou": "src/modules/datencenter/registerRepository.js:407",
+     "ou": "src/modules/datencenter/registerRepository.js:410",
      "soll": false
     },
     {
@@ -2143,7 +2144,7 @@
    "alt": [],
    "weiter": [],
    "weiter_extern": [
-    "file de décision dokument_auffaelligkeit (src/lib/entscheidungen.js:855)"
+    "file de décision dokument_auffaelligkeit (src/lib/entscheidungen.js:858)"
    ],
    "schritte": [
     {
@@ -2167,7 +2168,7 @@
       "daten": "anomalie de la veille (src/modules/datencenter/veilleQuelle.js:56) et son plan planFuerAuffaelligkeit (DatencenterAuffaelligkeiten.jsx:51)",
       "schwelle": "Zeiger vers un objet inexistant dans un index lu EN ENTIER (personnes, véhicules) depuis plus de 7 jours",
       "sichtbar": "Verlauf dokumentregister_zeiger_geschlossen avec motif automatique + cloche dokumentregister_zeiger si le lien était confirmé",
-      "zurueck": "zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:431)"
+      "zurueck": "zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:434)"
      },
      "stufen": {
       "1": "la ligne dans « Auffälligkeiten der Veille » et la file dokument_auffaelligkeit",
@@ -2229,17 +2230,17 @@
     {
      "art": "glocke",
      "typ": "dokumentregister_zeiger:geoeffnet",
-     "ou": "src/modules/datencenter/registerRepository.js:448",
+     "ou": "src/modules/datencenter/registerRepository.js:451",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "dokumentregister_vorschlag (question reposée)",
-     "ou": "src/modules/datencenter/registerRepository.js:467",
+     "ou": "src/modules/datencenter/registerRepository.js:470",
      "soll": false
     }
    ],
-   "endSignal": "cloche geoeffnet au poseur (src/modules/datencenter/registerRepository.js:448) ou question reposée (l.467) → D4.datencenter.vorschlagKlaeren",
+   "endSignal": "cloche geoeffnet au poseur (src/modules/datencenter/registerRepository.js:451) ou question reposée (l.467) → D4.datencenter.vorschlagKlaeren",
    "domaene": "verw",
    "regler": {
     "wo": [
@@ -2250,7 +2251,7 @@
    "kette": "la question reposée relance vorschlagKlaeren, sans niveau",
    "schutz": [
     {
-     "ou": "src/modules/datencenter/registerRepository.js:436",
+     "ou": "src/modules/datencenter/registerRepository.js:439",
      "plafond": "motif obligatoire",
      "quoi": "rouvrir exige un grund"
     }
@@ -2269,10 +2270,10 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Zeiger clos et son motif (src/modules/datencenter/registerRepository.js:431-436)",
+      "daten": "Zeiger clos et son motif (src/modules/datencenter/registerRepository.js:434-436)",
       "schwelle": "clôture automatique contestée par le poseur dans les 7 jours",
       "sichtbar": "Verlauf dokumentregister_zeiger_wieder_geoeffnet + cloche geoeffnet",
-      "zurueck": "zeigerSchliessen (src/modules/datencenter/registerRepository.js:398)"
+      "zurueck": "zeigerSchliessen (src/modules/datencenter/registerRepository.js:401)"
      },
      "stufen": {
       "1": "montrer les liens clos",
@@ -2300,7 +2301,7 @@
     "ou": "src/modules/datencenter/deckungLage.js:157"
    },
    "erkennung": {
-    "heute": "src/modules/datencenter/deckungLage.js:311 (pflichtVorEinsatzFuerSchale, lu par src/modules/koordination/components/GfCockpit.jsx:346 → règle pflicht_vor_einsatz src/lib/entscheidungen.js:611) ; regard « Pflicht nicht gedeckt » src/modules/datencenter/lesungHook.js:80",
+    "heute": "src/modules/datencenter/deckungLage.js:323 (pflichtVorEinsatzFuerSchale, lu par src/modules/koordination/components/GfCockpit.jsx:346 → règle pflicht_vor_einsatz src/lib/entscheidungen.js:614) ; regard « Pflicht nicht gedeckt » src/modules/datencenter/lesungHook.js:80",
     "brancher": "un cron serveur quotidien qui calcule la lage sans écran ouvert"
    },
    "signal_aus": [
@@ -2359,7 +2360,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "cas pflicht_vor_einsatz (src/modules/datencenter/deckungLage.js:270) et pièce du porteur (logic.js:194 traegerVon)",
+      "daten": "cas pflicht_vor_einsatz (src/modules/datencenter/deckungLage.js:281) et pièce du porteur (logic.js:194 traegerVon)",
       "schwelle": "pièce échue ou manquante et vacation dans ≤ 30 jours, porteur connu, aucune demande identique posée",
       "sichtbar": "cloche wichtig au Mitarbeiter + Verlauf unterlage_angefordert (repository.js:351) + Stand in_bearbeitung",
       "zurueck": "fehlt : aucune porte ne retire la cloche unterlage_angefordert (pas de zurueckziehen dans repository.js)"
@@ -2372,7 +2373,7 @@
       "5": "avancer la demande selon le délai réel de dépôt observé"
      },
      "ausfuehrung": {
-      "1": "src/lib/entscheidungen.js:611",
+      "1": "src/lib/entscheidungen.js:614",
       "2": "src/modules/datencenter/components/DatencenterSituationen.jsx:196",
       "3": "src/modules/datencenter/components/DokumentPruefDialog.jsx:100 ; plan : planAusfuehrung.js:72",
       "4": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:74 (porte VOISINE verwaltungRepository.dokumentAnfordern ; la porte du Datencenter n'est jamais appelée seule)",
@@ -2769,7 +2770,7 @@
    "id": "datencenter.registerAblegen",
    "titre_de": "Registerfiche ablegen (geteilte Porte)",
    "appels": [
-    "src/modules/datencenter/registerRepository.js:247"
+    "src/modules/datencenter/registerRepository.js:250"
    ],
    "raison": "porte partagée du registre ; son seul appelant d'app est hors lot (src/modules/projektierung/ablage.js:264)"
   },
@@ -2777,10 +2778,10 @@
    "id": "datencenter.registerGlocken",
    "titre_de": "Glocken des Registers (Frage stellen/zurückziehen)",
    "appels": [
-    "src/modules/datencenter/registerRepository.js:138",
-    "src/modules/datencenter/registerRepository.js:150",
-    "src/modules/datencenter/registerRepository.js:169",
-    "src/modules/datencenter/registerRepository.js:171"
+    "src/modules/datencenter/registerRepository.js:141",
+    "src/modules/datencenter/registerRepository.js:153",
+    "src/modules/datencenter/registerRepository.js:172",
+    "src/modules/datencenter/registerRepository.js:174"
    ],
    "raison": "mécanisme partagé de cloches appelé par les gestes zeigerSetzen/Schliessen/WiederOeffnen/vorschlagBestaetigen"
   },
@@ -2836,14 +2837,14 @@
   },
   {
    "appels": [
-    "src/modules/datencenter/registerNachfuehrung.js:65",
-    "src/modules/datencenter/registerNachfuehrung.js:92"
+    "src/modules/datencenter/registerNachfuehrung.js:66",
+    "src/modules/datencenter/registerNachfuehrung.js:93"
    ],
    "raison": "Map/Set.delete en mémoire (planification du passage)"
   },
   {
    "appels": [
-    "src/modules/datencenter/registerRepository.js:283"
+    "src/modules/datencenter/registerRepository.js:286"
    ],
    "raison": "définition sans appel : ficheZuruecknehmen n'a aucun appelant dans src (porte de retour sans écran)"
   }
@@ -2893,7 +2894,7 @@
    "raison": "onAnfordern (rappel) — cloche non vue"
   },
   {
-   "ort": "src/modules/datencenter/registerNachfuehrung.js:73",
+   "ort": "src/modules/datencenter/registerNachfuehrung.js:74",
    "raison": "registerSaen dry:false — écriture du registre non vue"
   },
   {
@@ -3187,12 +3188,12 @@
    "quoi": "torWache sur state:datencenter"
   },
   {
-   "ou": "src/modules/datencenter/registerRepository.js:551",
+   "ou": "src/modules/datencenter/registerRepository.js:554",
    "plafond": "droit dateien",
    "quoi": "torWache sur state:dokumentregister"
   },
   {
-   "ou": "src/modules/datencenter/registerRepository.js:556",
+   "ou": "src/modules/datencenter/registerRepository.js:559",
    "plafond": "droit dateien",
    "quoi": "torWache sur state:dokumentregister_zeiger"
   },

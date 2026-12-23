@@ -34,7 +34,7 @@ function raumFiche(r, alle) {
 }
 
 /** Le dessin seul, d'un modèle déjà fait (les bancs l'appellent sans lecture). */
-export function WegBild({ modell: M, name }) {
+export function WegBild({ modell: M, name, art = "Belege", tor = ["Kommt an", "vom Handy und aus dem Büro"] }) {   // `art`, `tor`, `zeile` d'une pièce : un autre chemin dans le même bâtiment (plan1222/wirtschaft) ; absents = les Belege, comme avant
   const raeume = useMemo(() => raeumeVon(M), [M]), je = useMemo(() => new Map(M.objekte.map((o) => [o.id, o])), [M]);
   const [wahl, setWahl] = useState(null), [offen, setOffen] = useState(null), [k, setK] = useState(null), [weite, setWeite] = useState(0);
   const rahmen = useRef(null), kopf = useRef(null), sprung = useRef(false), huelle = useRef(null);
@@ -63,9 +63,9 @@ export function WegBild({ modell: M, name }) {
         <div className="gb-rahmen" ref={rahmen} tabIndex={-1}>
           <div className="gb-plan" style={{ width: `${plan.breite * faktor}px`, height: `${plan.hoehe * faktor}px`, "--gb-b": `${(2 * PAS * U * faktor - 6).toFixed(0)}px` }}>
             <Gebaeude plan={plan} wahl={wahl} verbunden={verbunden} linien={[]} k={faktor} onObjekt={waehle} onRaum={(id, auf) => (auf ? raumAuf(id) : waehle(id))} />
-            <span className="gb-tor" data-nur="" style={setz(0, PFAD_Y, WAND)}><small>Kommt an</small>vom Handy und aus dem Büro</span>
+            <span className="gb-tor" data-nur="" style={setz(0, PFAD_Y, WAND)}><small>{tor[0]}</small>{tor[1]}</span>
             {plan.raeume.map((r) => <div key={r.id} role="group" aria-label={`Raum ${r.nr}: ${r.name}`} style={{ display: "contents" }}>
-              <button type="button" className="gb-raum" style={setz(r.x0 + 0.15, 0, WAND)} data-z={r.zu ? "blockiert" : undefined} {...oid(r.id)} onClick={() => (wahl === r.id ? zu() : waehle(r.id))}><i>{r.nr}</i><b>{r.name}</b><span>{zeileText({ ...r, objekte: { length: r.objekte.reduce((s, o) => s + o.anzahl, 0) } })}</span></button>
+              <button type="button" className="gb-raum" style={setz(r.x0 + 0.15, 0, WAND)} data-z={r.zu ? "blockiert" : undefined} {...oid(r.id)} onClick={() => (wahl === r.id ? zu() : waehle(r.id))}><i>{r.nr}</i><b>{r.name}</b><span>{r.zeile || zeileText({ ...r, objekte: { length: r.objekte.reduce((s, o) => s + o.anzahl, 0) } })}</span></button>
               {[...r.sichtbar].sort((a, b) => a.x - b.x).map(({ o, x, y }) => <button key={o.id} type="button" className="gb-schild" style={setz(x, y)} data-z={o.zustand} {...oid(o.id)} onClick={() => (wahl === o.id ? zu() : waehle(o.id))} title={o.name}>
                 <b>{o.schild}</b><span><i aria-hidden="true">{ZEICHEN[o.zustand]}</i>{o.kurz}</span><em className="el-sr">{`${ARTEN[o.art][0]}, ${ZUSTAND_WORT[o.zustand]}`}</em></button>)}
               {r.gruppe && <button type="button" className="gb-schild gb-gruppe" style={setz(r.gruppe.x, r.gruppe.y)} {...oid(`gruppe:${r.id}`)} onClick={() => raumAuf(r.id)}><b>{`+ ${r.gruppe.objekte.reduce((s, o) => s + o.anzahl, 0).toLocaleString("de-DE")} weitere`}</b><span>Raum ganz öffnen</span></button>}
@@ -77,30 +77,38 @@ export function WegBild({ modell: M, name }) {
       </div>
       <div className="el-fuss">
         {M.nichtGelesen.length > 0 && <p>{`Nicht gelesen: ${M.nichtGelesen.join(", ")}.`}</p>}
+        {(M.nichtFrei || []).length > 0 && <p>{`Nicht freigegeben für dein Profil: ${M.nichtFrei.join(", ")}.`}</p>}
         {M.ohneZahl.length > 0 && <details className="gb-mehr"><summary>{`Hier nicht gezählt (${M.ohneZahl.length})`}</summary><ul className="gb-inhalte">{M.ohneZahl.map((x) => <li key={x.name}><b>{x.name}</b><span>{x.grund}</span></li>)}</ul></details>}
       </div>
-      <span className="el-sr">{`Gebäude der Belege: ${name}`}</span>
+      <span className="el-sr">{`Gebäude der ${art}: ${name}`}</span>
     </div>
   );
 }
 
+const uhrzeit = (d) => new Date(d).toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
+/** Ce qui vient de bouger, avec l'heure de cette lecture (heure allemande). */
+const gesagt = (alt, m, ort) => { const H = haus(ort), t = H && neuAngekommen(alt, m, H.wege); return t ? `${uhrzeit(Date.now())} Uhr · ${t}` : null; };
+
 /** Le pied : lit les pièces du bâtiment à l'ouverture, les dessine, et les relit quand une d'elles arrive (hoeren.js), sans vider l'écran. */
 export default function Weg({ ort, bauId = null, appBaustellen = null, weeks = null, profil = null, heute = null, stand = 0, lesen = belegeHausLesen, hoeren = belegeHoeren }) {
-  const [gelesen, setGelesen] = useState(null), [runde, setRunde] = useState(0), H = haus(ort), baustelle = bauId ? bauName(bauId, appBaustellen) : null, stempel = `${ort}|${baustelle}|${profil}|${heute}|${Array.isArray(weeks) ? weeks.length : 0}`;
+  const versuch = useRef(0), [gelesen, setGelesen] = useState(null), [runde, setRunde] = useState(0), H = haus(ort), baustelle = bauId ? bauName(bauId, appBaustellen) : null, stempel = `${ort}|${baustelle}|${profil}|${heute}|${Array.isArray(weeks) ? weeks.length : 0}`;
   const da = gelesen && gelesen.fuer === stempel ? gelesen : null, M = da ? da.modell : null;
   useEffect(() => {
     let lebt = true;
-    const setzen = (m) => { if (lebt) setGelesen((alt) => { const vor = alt && alt.fuer === stempel ? alt : null; return { fuer: stempel, modell: m || false, neu: (haus(ort) && neuAngekommen(vor && vor.modell, m, haus(ort).wege)) || (vor && vor.neu) || null }; }); };
+    const setzen = (m) => { if (lebt) setGelesen((alt) => { const vor = alt && alt.fuer === stempel ? alt : null; return { fuer: stempel, modell: m || false, neu: gesagt(vor && vor.modell, m, ort) || (vor && vor.neu) || null }; }); };
     Promise.resolve().then(() => lesen(ort, { profil, heute, baustelle, weeks })).then(setzen, () => setzen(null));
     return () => { lebt = false; };
   }, [stempel, stand, runde]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => hoeren(() => setRunde((n) => n + 1)), [hoeren]);
+  // une source trop lente : l'image d'avant reste, et on relit (cinq fois au plus de suite)
+  useEffect(() => { if (!M || !M.spaet) { versuch.current = 0; return undefined; } if (versuch.current >= 5) return undefined; versuch.current += 1; const t = setTimeout(() => setRunde((n) => n + 1), 5000); return () => clearTimeout(t); }, [M]);
   if (!H || (bauId && !baustelle)) return null;
   return (
     <section className="vu" data-ville-uploads={ort} aria-label={`Belege, Fotos und Dokumente: ${H.name}`}>
       <style>{BAU_CSS}{CSS}</style>
       <div className="el"><header className="el-kopf"><p><b>Belege, Fotos und Dokumente</b> · vom Handy bis zur Ablage</p></header>
-        <p className="vu-neu" role="status">{M === null ? "Belege werden gelesen …" : M === false ? "Die Belege sind nicht gelesen. Schließe das Gebäude und öffne es noch einmal." : da.neu}</p></div>
+        <p className="vu-neu" role="status">{M === null ? "Belege werden gelesen …" : M === false ? "Die Belege sind nicht gelesen. Schließe das Gebäude und öffne es noch einmal." : da.neu}</p>
+        {M && M.spaet && <p role="status">{M.stand ? `Stand ${uhrzeit(M.stand)} Uhr. Neuere Belege werden noch gelesen.` : "Manches wird noch gelesen."}</p>}</div>
       {M && <WegBild modell={M} name={H.name} />}
     </section>
   );

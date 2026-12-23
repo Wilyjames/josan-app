@@ -197,7 +197,7 @@ export function MachbarkeitSimulation({ lauf, projekt, weeks, sd, verf, antraege
     antraege: Array.isArray(antraege) ? antraege : null,
     dokumente: {
       maDokumente: vw.laedt ? null : vw.maDokumente, dokumentTypen: vw.laedt ? null : vw.dokumentTypen,
-      schulungen: vw.laedt ? null : vw.schulungen, qualis: Array.isArray(qualis) ? qualis : null,
+      schulungen: vw.laedt ? null : vw.schulungen, qualis: Array.isArray(qualis) ? qualis : null, maFunktionen: vw.laedt ? null : vw.maFunktionen,
     },
     material: mat.laedt ? null : { inventar: mat.inventar, bewegungen: mat.bewegungen },
     unterkuenfte: {

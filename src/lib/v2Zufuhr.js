@@ -103,6 +103,32 @@ export function v2BestaetigungLaden(weekTag) {
     .catch(() => false);
 }
 
+/** Übung C2 (23.12.2026) — WER HAT ZUGESAGT, je Schicht : ce que la porte de confirmation de l'app répond déjà
+ *  (woche.js `bestaetigungsStand`, rien n'est recalculé), rendu en RÉSULTAT PUR pour la V2 : sans lui, la Lage disait
+ *  « Verfügbarkeit nicht erklärt » d'une personne qui venait de confirmer cette Schicht. Une Schicht sans promesse due
+ *  n'y est pas. Porte pas chargée ou erreur → null (« nicht gelesen », jamais « niemand »). Aucune écriture.
+ *  @returns Promise<null | { ["<weekTag>|<block>|<tag>"]: { von, bis, ja: [{ maId, name }] } }> */
+export function v2BestaetigteLaden({ weeks = null } = {}) {
+  if (!Array.isArray(weeks)) return Promise.resolve(null);
+  return Promise.all([import("./woche.js"), import("./format.js")])
+    .then(([wo, fo]) => {
+      if (wo.bestaetigungsTorLesen() == null) return null;
+      const out = {};
+      for (const w of weeks) {
+        if (!w || !w.tag || !Array.isArray(w.blocks)) continue;
+        for (const e of wo.weekEinsaetze(w)) {
+          const stand = e && e.name ? wo.bestaetigungsStand({ ...e, monday: w.monday, weekTag: w.tag }) : null;
+          if (stand == null) continue;
+          const [von, bis] = fo.splitUhrzeit(e.uhrzeit);
+          const x = (out[`${w.tag}|${e.block}|${e.tag}`] ||= { von: von || "", bis: bis || "", ja: [] });
+          if (stand === true) x.ja.push({ maId: e.maId || "", name: e.name });
+        }
+      }
+      return out;
+    })
+    .catch(() => null);
+}
+
 /** C2-NICHT-GELESEN P6 (22.12.2026, compte 2) — fix:v2_zeit_liste_versand_1221 (clé lue par la V2, pas ici) : L'ÉTAT D'ENVOI DU PLAN
  *  (« Plan senden »), lu par le chemin de l'app et rendu en RÉSULTAT PUR (aucun import de la V2 ici, aucune écriture) :
  *  `state:wa` (heures d'envoi) + `state:wa_ohne` (cases qu'un envoi n'a pas touchées), jugés par einsatzsteuerung/planSenden.js :

@@ -19,8 +19,8 @@ export const AUSGANG = Object.freeze({ name: "Einsatzleitung", domaene: "profil/
 /** La pièce des contenus d'aujourd'hui (Abläufe, gestes, signaux, objets d'avant) : la première règle qui convient, sinon la dernière. */
 export const INHALT_ORT = Object.freeze([[/rechnung|zahlung|defizit|finanz|kosten|erl[öo]s|nachtrag|rentab|statistik/i, "geld"], [/qualit|abweichung|nichtkonform|audit|einweis|schulung|unfall|\bqm\b|^qm/i, "qualitaet"], [/signal|meldung|nachricht|austausch|schirm/i, "signal"], [/./, "entscheidung"]]);
 export function modell(ein = {}) {
-  // les pièces reçues (H.4) sont dans leurs bâtiments, pas dans le Chefbüro : la source n'est ni lue ni dite « nicht gelesen » ici
-  const k = kontext(ein), hier = { ...ein, gelesen: { ...(istObj(ein.gelesen) ? ein.gelesen : {}), belege: { zeilen: [] } } }, an = (m, stufe, nimm) => ({ objekte: m.objekte.filter(nimm).map((o) => ({ ...o, stufe })), nichtGelesen: m.nichtGelesen });
+  // les pièces reçues (H.4) et les notes sont dans leurs bâtiments, pas dans le Chefbüro : la source n'est ni lue ni dite « nicht gelesen » ici
+  const k = kontext(ein), hier = { ...ein, gelesen: { ...(istObj(ein.gelesen) ? ein.gelesen : {}), belege: { zeilen: [] }, noten: { personen: [], faelle: [], offen: [] } } }, an = (m, stufe, nimm) => ({ objekte: m.objekte.filter(nimm).map((o) => ({ ...o, stufe })), nichtGelesen: m.nichtGelesen });
   const N = k.lies("nachtraege");
   const teile = [
     an(antraege(hier), "entscheidung", (o) => o.stufe === "pruefung" || o.stufe === "gestellt"),

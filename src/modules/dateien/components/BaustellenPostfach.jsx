@@ -624,7 +624,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
                 <option value="">{tt("Rechnungs-Nr. aus Ausgangstabelle wählen…")}</option>
                 {nummern.map((r) => (
                   <option key={r.nr} value={r.nr}>
-                    {`Nr. ${r.nr}`}{r.eingNetto != null ? ` · ${eurG(r.eingNetto)}` : ""}{r.kunde ? ` · ${r.kunde}` : ""}
+                    {`Nr. ${r.nr}`}{+r.eingNetto > 0 ? ` · ${eurG(r.eingNetto)}` : r.netto != null ? ` · ${eurG(r.netto)}` : ""}{r.kunde ? ` · ${r.kunde}` : ""}
                   </option>
                 ))}
               </JosanWahl>

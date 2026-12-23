@@ -103,3 +103,10 @@ describe("Intérieur Signale", () => {
     expect(regelPaie(d, src)).toEqual([]);
   });
 });
+describe("C2-BLOCKADEN (23.12.2026) : un message lu ne reste pas en attente, sauf kritisch", () => {
+  it("la règle de la cloche de l'app, dans la file dérivée aussi", async () => {
+    const { signaleAusMeldungen } = await import("../../../host/innenSignale1220.js");
+    const m = (id, prioritaet, mehr = {}) => ({ id, typ: "zuweisung_status", prioritaet, created_at: "2026-12-20T08:00:00Z", ...mehr }), gelesen = { gelesen_am: "2026-12-21T08:00:00Z" };
+    expect(signaleAusMeldungen([m("neu", "wichtig"), m("gelesen", "wichtig", gelesen), m("krit", "kritisch", gelesen), m("zu", "kritisch", { ...gelesen, bestaetigt_am: "2026-12-21T09:00:00Z" })]).map((x) => x.id)).toEqual(["meldung:krit", "meldung:neu"]);
+  });
+});

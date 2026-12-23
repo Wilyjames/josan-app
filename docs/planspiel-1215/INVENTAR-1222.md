@@ -9,13 +9,13 @@ Fichier généré par `scripts/planspiel-inventar-1222/inventar.mjs` (ne pas éd
 - **73 dossiers** de `src/modules/` ont été lus pour le concept le 13.12 (58 avec des lignes du catalogue, 15 techniques).
 - **72 écrans** de l'app sont reliés au Zwilling dans `modulKarte.js`. Un dossier peut avoir plusieurs écrans (Fuhrpark), un seul, ou aucun (technique, app du Mitarbeiter).
 - Le 13.12 il y avait 75 dossiers : les 2 non comptés sont `zwillingMa` et `zwillingRegler`.
-- Aujourd'hui il y en a **86** : 11 nouveaux (`autopilotPlanung`, `autopilotRessourcen`, `planenSmart`, `planspiel1215`, `planspielFassung`, `signale1216`, `telPremium`, `v2`, `wochenplan`, `zwillingNeu`, `zwillingZustand`), aucun retiré, aucun renommé.
+- Aujourd'hui il y en a **88** : 13 nouveaux (`autopilotPlanung`, `autopilotRessourcen`, `planenSmart`, `planspiel1215`, `planspielFassung`, `signale1216`, `standardwerte`, `telPremium`, `v2`, `vertretung`, `wochenplan`, `zwillingNeu`, `zwillingZustand`), aucun retiré, aucun renommé.
 
 ## Les nombres de la version livrée
 
 | Chose | Aujourd'hui | Concept |
 |---|---:|---:|
-| Dossiers de modules | 86 | 73 |
+| Dossiers de modules | 88 | 73 |
 | Écrans reliés | 72 | 72 |
 | Profils | 15 | 15 |
 | Fonctions | 17 | 17 |
@@ -104,6 +104,7 @@ Chaînes : `abwesenheit`, `baustellenende`, `neuer_auftrag`, `aufnahme`, `audit_
 | `signale1216` | Signale | neu seit dem 13.12. |  | 0 |  |
 | `smart` | Smart | im Konzept | `lage` | 14 |  |
 | `stammdaten` | Stammdaten | im Konzept | `stamm` | 22 | K3 (stammdaten) |
+| `standardwerte` |  | neu seit dem 13.12. |  | 0 |  |
 | `statistik` | Statistik | im Konzept | `finanzen` | 19 |  |
 | `suche` | Suche | im Konzept, technique |  | 0 |  |
 | `tagesbericht` | Tagesberichte und Netz | im Konzept | `tagesberichte_team` | 74 | K2 (tagesbericht) |
@@ -114,6 +115,7 @@ Chaînes : `abwesenheit`, `baustellenende`, `neuer_auftrag`, `aufnahme`, `audit_
 | `unterkunft` | Unterkunft | im Konzept | `unterkunft` | 41 | K3 (unterkunft) |
 | `v2` | Fähigkeiten des Zwillings | neu seit dem 13.12. |  | 0 |  |
 | `verlauf` | Verlauf | im Konzept | `verlauf` | 2 | K3 (verlauf) |
+| `vertretung` |  | neu seit dem 13.12. |  | 0 |  |
 | `verwaltung` | Verwaltung | im Konzept | `stamm` | 51 |  |
 | `wochenplan` | Wochenplan | neu seit dem 13.12. | `plan` | 0 | K1 (einsatzsteuerung) |
 | `zeitbefund` | Zeitbefund | im Konzept | `durchfuehrung` | 25 | K1 (zeitbefund) |

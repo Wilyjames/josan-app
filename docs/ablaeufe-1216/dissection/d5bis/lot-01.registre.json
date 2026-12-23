@@ -501,7 +501,7 @@
     [
      1,
      152,
-     "Machbarkeit pruefen (rein, schreibt nichts): ruft vorhandene Richter (abwesenheitAm, schulungAm, maPlanbar, qualifikationFuer, arbzgMap, Material-, Unterkunft-, Wirtschafts-Funktionen, preisVon). Importiert netMinutes/statusWirkung aus ../lohn.js (Lohn-Sperrdatei - Lohn — D-LOHN, nicht gelesen) und weekEinsaetze/geplanteSchicht/emptyBlock aus ../woche.js; Hotfix-Module hotfixAbdeckung1214, paar1215, hotfixRuheWochengrenze1215. ZEILEN_STAND gedeckt/zu_bestaetigen/luecke/nicht_beurteilbar; MACHBARKEIT_TEXT deutsch. Ausgeloest durch Knopf Machbarkeit pruefen (App-Eingabe), keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "Machbarkeit pruefen (rein, schreibt nichts): ruft vorhandene Richter (abwesenheitAm, schulungAm, maPlanbar, qualifikationFuer, arbzgMap, Material-, Unterkunft-, Wirtschafts-Funktionen, preisVon). Importiert netMinutes/statusWirkung aus ../lohn.js (Lohn-Sperrdatei - Lohn — D-LOHN, nicht gelesen) und weekEinsaetze/geplanteSchicht/emptyBlock aus ../woche.js; Hotfix-Module hotfixAbdeckung1214, paar1215, hotfixRuheWochengrenze1215. ZEILEN_STAND gedeckt/zu_bestaetigen/luecke/nicht_beurteilbar; MACHBARKEIT_TEXT deutsch. Ausgeloest durch Knopf Machbarkeit pruefen (App-Eingabe), keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      153,
@@ -511,12 +511,12 @@
     [
      336,
      408,
-     "machbarkeit Beginn: fehlendeQuellen und fehlendeRichter (ohne Richter kein gedeckt), Grenzen (ArbZG-Woche je Schalter hotfix:ruhe_wochengrenze_1215, Uhrzeit, Kuerzung), stand mit regeln-Liste, leere Antwort schreibt:false wenn Auftrag/Plan/Stamm fehlen; planIndex, Nachbarwoche-Hinweis, Dokumente je Person, planbarCache Beginn. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "machbarkeit Beginn: fehlendeQuellen und fehlendeRichter (ohne Richter kein gedeckt), Grenzen (ArbZG-Woche je Schalter hotfix:ruhe_wochengrenze_1215, Uhrzeit, Kuerzung), stand mit regeln-Liste, leere Antwort schreibt:false wenn Auftrag/Plan/Stamm fehlen; planIndex, Nachbarwoche-Hinweis, Dokumente je Person, planbarCache Beginn. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      409,
      566,
-     "planbarAm (maPlanbar, Hotfix hotfix:abdeckung_1214 nicht geprueft = NACHWEIS_OFFEN), ruheVerletzt (arbzgMap mit simuliertem Block, Schalter ruhe_wochengrenze), verfAm (state:verf nein/leer/null). pruefen je Person/Funktion/Nacht: abwesend, Schulung, Nachweis, Schein, schon hier, anderweitig eingeplant, Ruhe, Verfuegbarkeit. Je Nacht Kopplung sicher dann alle; Funktionszeilen mit luecke/nicht_beurteilbar/zu_bestaetigen/gedeckt, Personen, ausgeschlossen mit Grund (Namen nur im Ergebnis fuer die Einsatzleitung). Danach Material-, Unterkunft-, Optionen-, Wirtschaftszeile; schreibt nichts. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "planbarAm (maPlanbar, Hotfix hotfix:abdeckung_1214 nicht geprueft = NACHWEIS_OFFEN), ruheVerletzt (arbzgMap mit simuliertem Block, Schalter ruhe_wochengrenze), verfAm (state:verf nein/leer/null). pruefen je Person/Funktion/Nacht: abwesend, Schulung, Nachweis, Schein, schon hier, anderweitig eingeplant, Ruhe, Verfuegbarkeit. Je Nacht Kopplung sicher dann alle; Funktionszeilen mit luecke/nicht_beurteilbar/zu_bestaetigen/gedeckt, Personen, ausgeschlossen mit Grund (Namen nur im Ergebnis fuer die Einsatzleitung). Danach Material-, Unterkunft-, Optionen-, Wirtschaftszeile; schreibt nichts. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      567,

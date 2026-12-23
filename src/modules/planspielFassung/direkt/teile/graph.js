@@ -6,6 +6,7 @@
 //    par la même porte (v2ZusatzLaden) ; sinon GRAPH dirait « nicht gelesen » pour les trois ;
 //  . la file des cas est relue elle aussi (dans l'app, le Kompass la tient ; sans lui elle vaudrait « nicht gelesen »).
 // Une lecture tombée vaut null : l'app rend dans ce cas son miroir de l'appareil, qui n'est pas une lecture fraîche.
+import { nachmessen } from '../hilfe/nachmessen.js'
 const P1222 = {
   dinge: () => import('../../../planspiel1215/host/plan1222/dinge/laden.js'),
   anschluss: () => import('../../../planspiel1215/host/plan1222/stunde/anschluss.js'),
@@ -23,7 +24,7 @@ export const wochenTag = (weeks, montag, montagVon) => { const w = (Array.isArra
 
 export const teil = {
   name: 'graph', braucht: ['Q', 'AS'], liefert: ['APP', 'CONF2', 'GRAPH', 'HEUTE', 'JETZT', 'MONTAG', 'STUNDE', 'WA'],
-  tabellen: ['app_state#state:conf', 'app_state#state:conf2', 'app_state#state:wa', 'app_state#state:ketten', 'app_state#state:nachtraege', 'app_state#state:fuhrpark', 'app_state#state:material', 'app_state#state:unterkunft', 'app_state#state:verwaltung',
+  tabellen: ['app_state#state:conf', 'app_state#state:conf2', 'app_state#state:wa', 'app_state#state:ketten', 'app_state#state:nachtraege', 'app_state#state:fuhrpark', 'app_state#state:material', 'app_state#state:unterkunft', 'app_state#state:verwaltung', 'app_state#state:fahrgemeinschaften', 'app_state#app:stammdaten',
     'bestaetigung_kv_eintraege', 'schicht_bestaetigungen', 'wochenplan_versand', 'planung_kv_eintraege', 'statistik_kv_eintraege', 'fahrzeuge', 'fuhrpark_kv_eintraege', 'material_inventar', 'unterkunft_kv_eintraege', 'zwilling_fakten', 'zwilling_katalog'],
   // `welle` (wellen.js, première vague) : l'état de la semaine seul ; le graphe garde sa réponse jusqu'au passage entier, qui suit
   async rechne(K, { alt = null, welle = false } = {}) {
@@ -40,7 +41,7 @@ export const teil = {
     const abgelegt = S.appStand() || S.appStandSelbst(), appStand = () => (abgelegt && zusatz.length ? { ...abgelegt, ...Object.fromEntries(zusatz.map((k) => [k, null])) } : abgelegt)
     // la file des cas : une réponse, ou « nicht gelesen » (jamais la file d'avant à la place)
     const datei = await Promise.resolve(Z.zustandNeuLesen()).catch(() => null)
-    const f = datei ? A.faelleDesProfils(K.profil, datei, { jetzt: JETZT }) : { faelle: null, regelStand: {}, am: null }
+    const f = datei ? (await nachmessen(K))(A.faelleDesProfils(K.profil, datei, { jetzt: JETZT }), K.profil) : { faelle: null, regelStand: {}, am: null }
     const STUNDE = B.standBauen({ daten: ld, faelle: f.faelle, faelleAm: f.am, regelStand: f.regelStand, bestaetigungen: tor, wirdGelesen: [], heute: HEUTE, jetzt: JETZT, zeitraum: null, conf2: CONF2, wa: WA })
     const APP = { _q: K.Q, _heute: HEUTE, _profil: K.profil }
     // le calcul de la semaine passe par le Worker de l'app (dingeLaden) : l'écran ne se fige pas

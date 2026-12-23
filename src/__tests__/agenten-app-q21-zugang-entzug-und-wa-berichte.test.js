@@ -201,7 +201,7 @@ describe("les rapports WhatsApp partent dans la langue de qui les lit", () => {
   it("le rapport de mois aussi — la Summe, le budget, la comparaison", () => {
     // AUD-D17-007 (04.11.2026) : mêmes décimales, virgule allemande.
     expect(APP).toContain('t+=`\\n*${tt("Summe")}: ${String(s.km.toFixed(1)).replace(".",",")} km · ${String(s.l.toFixed(1)).replace(".",",")} l · ${euro(s.eur)}*`;');
-    expect(APP).toContain('if(budget)t+=`\\n${tt("Budget")} ${euro(budget)}: ${Math.round(s.eur/budget*100)} % ${tt("verbraucht")}`;');
+    expect(APP).toContain('if(budget)t+=`\\n${tt("Budget")}${budgetStd?` (${tt("Standardwert")})`:""} ${euro(budget)}: ${Math.round(s.eur/budget*100)} % ${tt("verbraucht")}`;');
     expect(APP).toContain('if(cmp!=null)t+=`\\n${tt("Vergleich Vormonat")}: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`;');
   });
 

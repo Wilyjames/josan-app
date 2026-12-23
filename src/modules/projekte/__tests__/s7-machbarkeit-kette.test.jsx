@@ -40,7 +40,7 @@ const projektVon = (w) => ({ id: "p-muster-42", titel: "Auftrag A-MUSTER-42", ku
 
 function cache(w) {
   queryClient.clear();
-  queryClient.setQueryData(["verwaltung", "uebersicht"], { maDokumente: [], dokumentTypen: [], schulungen: [] });
+  queryClient.setQueryData(["verwaltung", "uebersicht"], { maDokumente: w.dokumente.maDokumente, dokumentTypen: w.dokumente.dokumentTypen, schulungen: [] });   // 23.12 : la Sperre de la Musterstadt
   queryClient.setQueryData(["material", "inventar"], { ...w.material });
   queryClient.setQueryData(["unterkunft", "entscheidungen"], w.unterkuenfte.entscheidungen);
   queryClient.setQueryData(["unterkunft", "entscheidung-regeln"], {});

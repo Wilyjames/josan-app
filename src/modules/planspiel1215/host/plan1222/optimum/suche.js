@@ -10,8 +10,8 @@
 // ============================================================
 import { durchsuchen } from "../../../../v2/ziel/loeser.js";
 
-export const V = Object.freeze({ GESCH: 0, VERLOREN: 1, UMPLAN: 2, BEDINGT: 3, BETT_SUCHEN: 4, BETT_FREI: 5, FZ: 6, WEG_UNGELESEN: 7, WEG: 8 });
-export const NULL_V = Object.freeze(Array(9).fill(0));
+export const V = Object.freeze({ GESCH: 0, VERLOREN: 1, UMPLAN: 2, BEDINGT: 3, BETT_SUCHEN: 4, BETT_FREI: 5, FZ: 6, WEG_UNGELESEN: 7, WEG: 8, VORLIEBE: 9 });
+export const NULL_V = Object.freeze(Array(10).fill(0));
 export const plus = (a, b) => a.map((x, i) => x + b[i]);
 /** < 0 : a est meilleur. */
 export const vergleich = (a, b) => { for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
@@ -46,7 +46,7 @@ export function besteK(einheiten, o) {
   const postenV = (p, c) => {
     const v = [...NULL_V];
     if (c.zweit) return v;
-    v[V.UMPLAN] = c.umplan || 0; v[V.WEG_UNGELESEN] = c.wegUngelesen ? 1 : 0; v[V.WEG] = c.weg || 0;
+    v[V.UMPLAN] = c.umplan || 0; v[V.WEG_UNGELESEN] = c.wegUngelesen ? 1 : 0; v[V.WEG] = c.weg || 0; v[V.VORLIEBE] = c.vorliebe || 0;   // la dernière place : seulement à égalité (kombination.js, `vorlieben`)
     if (c.bett === "braucht") v[V.BETT_FREI] = 1;                       // borne optimiste : un lit libre existe
     return v;
   };

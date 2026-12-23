@@ -11,7 +11,7 @@
 import { reglerPorten, refusText } from "../../zwillingRegler/etape7/stand.js";
 import { fristGefunden } from "../../zwillingRegler/leitstand/fristenWirken.js";
 import { zielOhneHebelGrund } from "../../zwillingRegler/leitstand/ziele.js";
-import { darfRegeln, lokalNein } from "./rechte.js";
+import { darfRegeln, lokalNein, neinSatz } from "./rechte.js";
 
 export const ID = "fristen";
 export const RECHT = "reglerRegeln";
@@ -67,7 +67,7 @@ export function probe(eingabe = {}, quellen = {}) {
 
 /** Ja : reglerPorten().fristSetzen, avec les arguments de FristenTab.setzen. */
 export async function ja(eingabe = {}, { profil, rechte, porten = null } = {}) {
-  if (!darf(profil, rechte)) return lokalNein("42501", "Nur die Leitung stellt Fristen ein.");
+  if (!darf(profil, rechte)) return lokalNein("42501", neinSatz(rechte, "Nur die Leitung stellt Fristen ein.", "einfach"));
   const nein = pruefen(eingabe);
   if (nein) return lokalNein("22023", nein);
   const e = norm(eingabe);

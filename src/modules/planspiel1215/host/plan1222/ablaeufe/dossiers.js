@@ -77,13 +77,13 @@ function punkt(d, umfeld) {
     orange.push(motiv(MOTIV.verspaetet, frist.text));
     if (!rot.length) orange.push(ende.art === "fakt" ? motiv(MOTIV.fakt, `Es fehlt: ${ende.text}.`) : motiv(MOTIV.mensch, `Es fehlt die Meldung „erledigt“ von ${tr.name}.`));
   }
-  const motive = [...rot, ...orange];
+  const motive = [...rot, ...orange], bezug = bezugVon(d.kontext, stand);
   return {
     id: d.id, name: d.name, ablauf: d.ablauf, kettenCode: d.kettenCode || null, modell: { ...zu, name: modell ? modell.name : null }, heute: d.kettenCode ? null : heuteVon(d.ablauf, s), ort,
     schritt: { nr: s.nr, position: i + 1, von: schritte.length, titel: s.titel, funktion, profile, ende, stand: s.stand },
     traeger: { ...tr, text: traegerText(tr) }, frist, zustand: rot.length ? "rot" : orange.length ? "orange" : "gruen", motive,
     fertig: schritte.filter((x) => DURCH.has(x.stand)).length, seit: s.seit, alarm: ALARM.includes(zu.ablauf), lohn,
-    stunden: stundenAmOrt(ort, bezugVon(d.kontext, stand)), vergleich: dossierVergleich(schritte, heute, i),
+    stunden: stundenAmOrt(ort, bezug), wo: bezug.name || [...new Set(liste(bezug.schichten).map((x) => txt(x.baustelle)).filter(Boolean))].join(', ') || null, vergleich: dossierVergleich(schritte, heute, i),
     duBistDran: !!profil && profile.includes(profil), schritte,
     ...(umfeld.freitext && s.blockGrund ? { blockGrund: s.blockGrund } : {}),
   };

@@ -18,7 +18,7 @@ export const STUFEN = Object.freeze([
 ]);
 const STUFE_DES_PUNKTS = { luecke: "bedarf", unbesetzt: "bedarf", unterbesetzt: "besetzung", abwesend: "besetzung", gilt: "besetzung", problem: "besetzung", unbestaetigt: "bestaetigung", tuev: "bereitstellung", werkstatt: "bereitstellung", fahrt: "bereitstellung", material: "bereitstellung", durchfuehrung: "durchfuehrung", ln: "nachweis" };
 /** L'étiquette dit la raison en deux mots ; la phrase entière est dans la fiche. */
-const KURZ = { abwesend: "Person abwesend", gilt: "Nachweis gilt nicht", material: "Material fehlt", tuev: "Fahrzeug ohne TÜV", werkstatt: "Fahrzeug steht", durchfuehrung: "nicht eingetragen", ln: "Nachweis offen", fahrt: "Fahrt offen", projekt: "Projekt unklar" };
+const KURZ = { abwesend: "Person abwesend", gilt: "Nachweis gilt nicht", material: "Material fehlt", tuev: "Fahrzeug ohne TÜV", werkstatt: "Fahrzeug steht", durchfuehrung: "nicht eingetragen", ln: "Nachweis offen", fahrt: "Fahrt fehlt", projekt: "Projekt unklar" };
 const REIHE = STUFEN.map((s) => s.id);
 
 /** La pièce d'une Schicht : la première étape qui l'arrête ; rien ne l'arrête → elle travaille, puis sort. */
@@ -46,7 +46,7 @@ export function einsatzleitungModell(M) {
   };
   const objekte = [
     ...M.schichten.map((s) => { const t = M.tage[s.tag].kurz, h = s.befunde.find((b) => b.schwere === "blockiert") || s.befunde[0];
-      return obj(s, "schicht", stufeVon(s), { stunden: s.netto == null || s.storniert ? null : Math.round(s.netto * Math.max(1, s.leute.length) * 10) / 10, kurz: `${t} · ${h ? KURZ[h.art] || h.titel : s.storniert ? s.zustandText : s.zustand === "ng" ? "Nachweis nicht gelesen" : s.vergangen ? "erledigt" : s.von ? `${s.von} bereit` : "bereit"}`, links: [...ficheVon(M, s.id).links.map((l) => l.id), s.baustelle],
+      return obj(s, "schicht", stufeVon(s), { stunden: s.netto == null || s.storniert ? null : Math.round(s.netto * Math.max(1, s.leute.length) * 10) / 10, kurz: `${t} · ${h ? KURZ[h.art] || h.titel : s.storniert ? s.zustandText : s.zustand === "ng" ? "Nachweis nicht gelesen" : s.vergangen ? "erledigt" : s.von ? `${s.von} bereit` : "bereit"}`, links: [...ficheVon(M, s.id).links.map((l) => l.id), s.baustelle], ...(s.auskunft.length ? { auskunft: s.auskunft } : {}),
         bild: { nacht: s.nacht, steht: s.storniert, leute: s.leute.length ? [...s.leute.map((l) => (l.abwesend || (l.gilt === "ungueltig" && !s.vergangen) ? "weg" : l.bestaetigt === false ? "offen" : "da")), ...Array.from({ length: Math.max(0, (s.soll || 0) - s.leute.length) }, () => "leer")] : Array.from({ length: Math.min(4, s.soll || 2) }, () => "leer") } }); }),
     ...M.personen.map((p) => obj(p, "person", p.schichten.length ? null : "besetzung", p.schichten.length ? {} : { zustand: p.abwesend.length ? "ohne" : "ok", grund: p.abwesend.length ? "abwesend" : null, kurz: p.abwesend.length ? `abwesend: ${p.abwesend.map((i) => M.tage[i].kurz).join(", ")}` : "frei", bild: { art: p.abwesend.length ? "weg" : "da" } })),
     ...(M.fahrzeuge || []).map((f) => obj(f, "fahrzeug", "bereitstellung", { kurz: f.befunde.length ? (f.tuevVorbei ? "TÜV abgelaufen" : f.tuevBald ? "TÜV läuft bald ab" : "steht nicht bereit") : f.schichten.length ? "im Einsatz" : "frei" })),

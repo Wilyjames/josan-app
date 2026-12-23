@@ -1,0 +1,289 @@
+profil	lohn	art	ablauf	geste	titel	quelle	warum
+chefin		peut partir seul (niveau 4)	D1.app.zugangEntziehen	app.zugangAktivUmschalten	Zugang deaktivieren oder löschen	katalog	
+chefin		peut partir seul (niveau 4)	D1.app.zugangVergeben	app.rollenSpeichern	Dispositions-Zugang einladen und Rollen vergeben	katalog	
+chefin		peut partir seul (niveau 4)	D1.koordination.entscheidungKorrigieren	koordination.entscheidungVertagen	Entscheidung vertagen, ablehnen oder zurücknehmen	katalog	
+chefin		peut partir seul (niveau 4)	D1.koordination.entscheidungsfeld	koordination.entscheidungUebernehmen	Geschäftsführung bearbeitet die Entscheidungs-Warteschlange	katalog	
+chefin		peut partir seul (niveau 4)	D1.maHeute.terrainEskalation	maHeute.terrainEskalationGfSetzen	Eskalation an die GF einstellen	katalog	
+chefin		peut partir seul (niveau 4)	D4.rechte.jeKonto	rechte.jeKontoGeben	Recht nur für eine Person geben und beenden	katalog	
+chefin		peut partir seul (niveau 4)	D4.rechte.rollenRechte	rechte.moduleJeProfilSpeichern	Rechte einer Rolle einstellen	katalog	
+chefin		peut partir seul (niveau 4)	D4.stammdaten.arbzgRegelung	stammdaten.arbzgRegelungSchalten	Arbeitszeitregelung ein- oder ausschalten	katalog	
+chefin		peut partir seul (niveau 4)	D4.stammdaten.schreibrechte	stammdaten.schreibrechteSetzen	Schreibrechte je Bereich ändern	katalog	
+chefin		le serveur le fait	D5.fuhrpark.panneLeitungErinnerung	fuhrpark.panneErinnerung	Pannenrechnung wartet auf Entscheidung der Leitung	beruf	entscheidet über die Pannenrechnung
+chefin		le serveur le fait	D5.leitstand.engpassRegelschleife	leitstand.nachmessen	Regelkreis schliesst die Luecke: Engpass-Glied unter Soll -> Hebel vorschlagen -> nachmessen -> naechster Hebel	beruf	Ziele des Betriebs
+einsatzleiter		peut partir seul (niveau 4)	D1.app.planMitAssistent	app.baremStrategieWaehlen	Mit dem Assistenten planen	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D1.bestaetigung.einsatzleitungNimmtAuf	bestaetigung.rueckmeldungValidieren	Antwort per WhatsApp/Telefon erfassen, validieren, ggf. zurücknehmen	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D1.dispoteam.alleMitarbeiter	dispoteam.alleGratulieren	Fil « Alle Mitarbeiter »	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D1.dispoteam.alleMitarbeiter	dispoteam.alleReagieren	Fil « Alle Mitarbeiter »	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D1.dispoteam.alleMitarbeiter	dispoteam.alleSenden	Fil « Alle Mitarbeiter »	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D1.dispoteam.chatOrdnen	dispoteam.chatArchivieren	Chats ordnen (persönlich)	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D1.dispoteam.chatOrdnen	dispoteam.chatMerken	Chats ordnen (persönlich)	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D1.dispoteam.chatOrdnen	dispoteam.dmStummSchalten	Chats ordnen (persönlich)	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D1.dispoteam.chatOrdnen	dispoteam.nachrichtMarkieren	Chats ordnen (persönlich)	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D1.dispoteam.direktnachrichtEmpfangen	dispoteam.empfehlungAlsAufgabe	Direktnachricht empfangen, lesen, beantworten	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D1.dispoteam.teamGruppe	dispoteam.teamGruppeSenden	Team-Gruppe anlegen und nutzen	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D1.einsatzsteuerung.planungsregelnEinstellen	einsatzsteuerung.strategieWaehlen	Planungsstrategie und Gewichtung einstellen	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D2.notation.schuldfrage	notation.stellungnahmeErledigen	Schuldfrage entscheiden und Stellungnahme abschließen	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D2.notation.stellungnahmeAnfordern	notation.stellungnahmeErfassen	Stellungnahme erfassen und beim Mitarbeiter anfordern	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D2.projektierung.pflege	projektierung.hausregelnAendern	Dossiers und Hausregeln pflegen (löschen, Regelwerk ändern)	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D2.projektierung.planErneuern	projektierung.dossierSpeichern	Ablaufender oder überholter Sicherungsplan: neue Fassung lesen und Schichten nachziehen	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D2.projektierung.planLesen	projektierung.dossierSpeichern	Sicherungsplan lesen, Dossier bearbeiten und zur Prüfung geben	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D2.projektierung.pruefung	projektierung.dossierSpeichern	Projektierung prüfen (Vier-Augen), unterschreiben und PDF ablegen	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D2.projektierung.tafelAufgaben	projektierung.dossierSpeichern	Wochenplan-Tafel abarbeiten: Sicherungsplan ohne Dossier lesen, Entwurf projektieren, Prüfung anstoßen	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D4.anforderungen.anforderungStellen	anforderungen.anforderungStellen	Anforderung an Mitarbeiter stellen und nachhalten	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D4.audit.nkMassnahmeEinsatz	audit.nkMassnahmeHinzufuegen	Sofortmaßnahme und Korrektur auf der Baustelle (Einsatzleitung)	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D4.chat.gruppeUnterweisung	chat.gruppeSenden	Team-Gruppe anlegen und Unterweisung mit Lesebestätigung senden	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D4.chat.gruppeUnterweisung	chat.gruppeVerwalten	Team-Gruppe anlegen und Unterweisung mit Lesebestätigung senden	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D4.smart.dossierFall	app.dossierEntscheiden	Dossier zu einer Entscheidung führen (Einsatzleitung)	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D4.smart.dossierFall	smart.dossierAufschieben	Dossier zu einer Entscheidung führen (Einsatzleitung)	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D4.smart.dossierFall	smart.dossierEntscheiden	Dossier zu einer Entscheidung führen (Einsatzleitung)	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D4.smart.dossierFall	smart.dossierLoesungBestaetigen	Dossier zu einer Entscheidung führen (Einsatzleitung)	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D4.stammdaten.planungNachVertrag	stammdaten.kontingentRegelungSetzen	Planung nach Vertrag: Regelung, Wochenkontingent und Freigaben	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D4.todo.selbstAufgabe	todo.selbstAufgabeAnlegen	Eigene Aufgabe anlegen und erledigen	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D4.todo.vorschlagUebernehmen	todo.vorschlagUebernehmen	System-Vorschlag übernehmen und abarbeiten	katalog	
+einsatzleiter		peut partir seul (niveau 4)	D4.todo.zugewieseneAufgabeBearbeiten	todo.organisationVorschlagen	Zugewiesene Aufgabe bearbeiten und zurückmelden	katalog	
+einsatzleiter		tout profil peut le faire	D5.antraege.tauschPruefen	antraege.antrBefund	Tausch- und Vorschussantrag vor der Entscheidung prüfen	beruf	der Tausch ändert den Wochenplan
+einsatzleiter		tout profil peut le faire	D5.assistent.dauerauftragVorbereiten	assistent.dauerauftragSetzen	Dauerauftrag des Assistenten: Server bereitet zur Fälligkeit vor, wartet auf Ja	beruf	der Dauerauftrag bereitet Schritte der Einsatzleitung vor
+einsatzleiter		le serveur le fait	D5.assistent.dauerauftragVorbereiten	assistent.vorbereiten	Dauerauftrag des Assistenten: Server bereitet zur Fälligkeit vor, wartet auf Ja	beruf	der Dauerauftrag bereitet Schritte der Einsatzleitung vor
+einsatzleiter		tout profil peut le faire	D5.assistent.dauerauftragVorbereiten	assistent.vorbereitungAntworten	Dauerauftrag des Assistenten: Server bereitet zur Fälligkeit vor, wartet auf Ja	beruf	der Dauerauftrag bereitet Schritte der Einsatzleitung vor
+einsatzleiter		tout profil peut le faire	D5.autopilotPlanung.tauschImPlanEintragen	autopilot.planungMelden	Genehmigter Schichttausch traegt sich ohne zweiten Klick in den Wochenplan ein	beruf	liest, was die App eingetragen hat
+einsatzleiter		tout profil peut le faire	D5.autopilotPlanung.tauschImPlanEintragen	planung.tauschUmsetzen	Genehmigter Schichttausch traegt sich ohne zweiten Klick in den Wochenplan ein	beruf	der Wochenplan ist seine Arbeit
+einsatzleiter		tout profil peut le faire	D5.bestaetigung.erinnerungUndRisiko	bestaetigung.erinnerungsPlan	Unbestätigte Schichten: Risiko und richtiger Erinnerungszeitpunkt	beruf	die Zusagen zum Wochenplan
+einsatzleiter		le serveur le fait	D5.bestaetigung.wochenplanBestaetigungErinnern	bestaetigung.einsatzplanungErinnern	Wochenplan gesendet, Schicht unbestätigt — Erinnerung an MA und Einsatzplanung	beruf	die Zusagen zum Wochenplan
+einsatzleiter		le serveur le fait	D5.bestaetigung.wochenplanBestaetigungErinnern	bestaetigung.maErinnern	Wochenplan gesendet, Schicht unbestätigt — Erinnerung an MA und Einsatzplanung	beruf	die Zusagen zum Wochenplan
+einsatzleiter		tout profil peut le faire	D5.durchfuehrung.gesammeltFeststellen	durchfuehrung.alleDurchgefuehrt	Plan gegen Ist: übereinstimmende Schichten gesammelt feststellen	beruf	stellt die Durchführung fest
+einsatzleiter		tout profil peut le faire	D5.ketten.baustellenende	ketten.freigeben	Baustellenende vorbereiten (fuenf Aufgaben + Lektionen)	beruf	beendet die Baustelle im Plan
+einsatzleiter		tout profil peut le faire	D5.ketten.baustellenende	ketten.lektionBeachten	Baustellenende vorbereiten (fuenf Aufgaben + Lektionen)	beruf	beendet die Baustelle im Plan
+einsatzleiter		tout profil peut le faire	D5.ketten.baustellenende	ketten.vorbereiten	Baustellenende vorbereiten (fuenf Aufgaben + Lektionen)	beruf	beendet die Baustelle im Plan
+einsatzleiter		tout profil peut le faire	D5.ketten.ersatzVorbereiten	ketten.abbrechen	Ersatz vorbereiten (Abwesenheit, sechs Schritte)	beruf	Ersatz im Wochenplan
+einsatzleiter		tout profil peut le faire	D5.ketten.ersatzVorbereiten	ketten.ersatzAbgelehntWeiter	Ersatz vorbereiten (Abwesenheit, sechs Schritte)	beruf	Ersatz im Wochenplan
+einsatzleiter		tout profil peut le faire	D5.ketten.ersatzVorbereiten	ketten.freigeben	Ersatz vorbereiten (Abwesenheit, sechs Schritte)	beruf	Ersatz im Wochenplan
+einsatzleiter		tout profil peut le faire	D5.ketten.ersatzVorbereiten	ketten.schrittAusfuehren	Ersatz vorbereiten (Abwesenheit, sechs Schritte)	beruf	Ersatz im Wochenplan
+einsatzleiter		tout profil peut le faire	D5.ketten.ersatzVorbereiten	ketten.schrittWiederholen	Ersatz vorbereiten (Abwesenheit, sechs Schritte)	beruf	Ersatz im Wochenplan
+einsatzleiter		tout profil peut le faire	D5.ketten.ersatzVorbereiten	ketten.schrittZurueckziehen	Ersatz vorbereiten (Abwesenheit, sechs Schritte)	beruf	Ersatz im Wochenplan
+einsatzleiter		tout profil peut le faire	D5.ketten.ersatzVorbereiten	ketten.starten	Ersatz vorbereiten (Abwesenheit, sechs Schritte)	beruf	Ersatz im Wochenplan
+einsatzleiter		tout profil peut le faire	D5.ketten.ersatzVorbereiten	ketten.vorbereiten	Ersatz vorbereiten (Abwesenheit, sechs Schritte)	beruf	Ersatz im Wochenplan
+einsatzleiter		tout profil peut le faire	D5.koordination.anfrageAlsAufgabe	koordination.todoSpeichern	Offene Mitarbeiter-Anfrage wird Aufgabe an ihrer Schicht	beruf	die Anfrage hängt an einer Schicht
+einsatzleiter		le serveur le fait	D5.notation.stellungnahmeErinnern	notation.stellungnahmeDispoMelden	Stellungnahme ohne Antwort — MA nach 3 Tagen, Dispo nach 7 Tagen	beruf	hat die Stellungnahme angefordert
+einsatzleiter		le serveur le fait	D5.notation.stellungnahmeErinnern	notation.stellungnahmeMaErinnern	Stellungnahme ohne Antwort — MA nach 3 Tagen, Dispo nach 7 Tagen	beruf	hat die Stellungnahme angefordert
+einsatzleiter		le serveur le fait	D5.plan.abgelehntOhneErsatz	plan.ohneErsatzMelden	Abgelehnte Schicht ohne Ersatz — Einsatzplanung, am Vortag Eskalation Teamleitung	beruf	Ersatz im Wochenplan
+einsatzleiter		le serveur le fait	D5.plan.planungsfallErinnerung	plan.planungsfallErinnern	Offener Planungsfall: taegliche Erinnerung an die Einsatzleitung (Autopilot Plan)	beruf	Wochenplan
+einsatzleiter		le serveur le fait	D5.plan.planungsfallErinnerung	plan.planungsfallGlocke	Offener Planungsfall: taegliche Erinnerung an die Einsatzleitung (Autopilot Plan)	beruf	Wochenplan
+einsatzleiter		le serveur le fait	D5.plan.zuweisungBestaetigung	erinnerung.eskalieren	Neue/geänderte Schicht-Zuweisung: MA informieren, Bestätigung einfordern, eskalieren	beruf	Wochenplan
+einsatzleiter		le serveur le fait	D5.plan.zuweisungBestaetigung	plan.antwortMelden	Neue/geänderte Schicht-Zuweisung: MA informieren, Bestätigung einfordern, eskalieren	beruf	Wochenplan
+einsatzleiter		le serveur le fait	D5.plan.zuweisungBestaetigung	plan.zuweisungMelden	Neue/geänderte Schicht-Zuweisung: MA informieren, Bestätigung einfordern, eskalieren	beruf	Wochenplan
+einsatzleiter		le serveur le fait	D5.qualitaet.stellungnahmeBewertung	bewertung.verursacherDelta	Verursacher einer Stellungnahme: Zuverlässigkeitsnote automatisch senken	beruf	schließt die Stellungnahme ab
+einsatzleiter		le serveur le fait	D5.terrain.anforderungAbsender	terrain.anforderungAbsenderGlocke	Anforderung 24 Std. nach Frist offen: Absender informieren	beruf	stellt die Anforderung
+einsatzleiter		le serveur le fait	D5.terrain.anforderungFristErinnerung	team.anforderungErinnern	Team-Anforderung: Erinnerung an Mitarbeiter vor/nach Frist und Autopilot-Takt	beruf	stellt die Anforderung
+einsatzleiter		le serveur le fait	D5.terrain.anforderungFristErinnerung	terrain.anforderungMaErinnern	Team-Anforderung: Erinnerung an Mitarbeiter vor/nach Frist und Autopilot-Takt	beruf	stellt die Anforderung
+einsatzleiter		le serveur le fait	D5.terrain.anforderungSchliessen	terrain.anforderungSchliessenAnkuendigen	Tote Anforderung nicht mehr verfolgen (Ankuendigung, Einspruch 24 Std., Rueckzug)	beruf	stellt die Anforderung
+einsatzleiter		le serveur le fait	D5.terrain.anforderungSchliessen	terrain.anforderungZurueckziehen	Tote Anforderung nicht mehr verfolgen (Ankuendigung, Einspruch 24 Std., Rueckzug)	beruf	stellt die Anforderung
+einsatzleiter		tout profil peut le faire	D5.terrain.anforderungSchliessen	terrain.einspruch	Tote Anforderung nicht mehr verfolgen (Ankuendigung, Einspruch 24 Std., Rueckzug)	beruf	stellt die Anforderung
+einsatzleiter		le serveur le fait	D5.zwilling.planSignaleServer	netz.vorschlag	Plan-Signale vom Server (Problem, Fahrzeug, Unterkunft, Fahrt, Material)	beruf	Wochenplan
+einsatzleiter		tout profil peut le faire	D5.zwillingRegler.stoerungMelden	zwillingRegler.stoerungMelden	Störung melden (Sperrpause entfällt, Panne, Sicherheitsrisiko) aus der Zwilling-Bande	beruf	Störung im Einsatz
+fahrgemeinschaft		le serveur le fait	fahrgemeinschaft.ablauf.aktualitaet	fahrgemeinschaft.aktualitaetPruefen	Aktualität beim Öffnen prüfen	beruf	Fahrten
+fahrgemeinschaft		le serveur le fait	fahrgemeinschaft.ablauf.aktualitaet	fahrgemeinschaft.kraftstoffKonfliktMelden	Aktualität beim Öffnen prüfen	beruf	Fahrten
+fahrgemeinschaft		le serveur le fait	fahrgemeinschaft.ablauf.autopilot	autopilotRessourcen.fgAnalyseAutomatisch	Autopilot: Analyse für morgen	beruf	Fahrten
+fahrgemeinschaft		peut partir seul (niveau 4)	fahrgemeinschaft.ablauf.fahrten	fahrgemeinschaft.anlegen	Fahrten von Hand (Fahrten-Reiter)	katalog	
+fahrgemeinschaft		peut partir seul (niveau 4)	fahrgemeinschaft.ablauf.fahrten	fahrgemeinschaft.aussteigen	Fahrten von Hand (Fahrten-Reiter)	katalog	
+fahrgemeinschaft		peut partir seul (niveau 4)	fahrgemeinschaft.ablauf.fahrten	fahrgemeinschaft.einsteigen	Fahrten von Hand (Fahrten-Reiter)	katalog	
+fahrgemeinschaft		peut partir seul (niveau 4)	fahrgemeinschaft.ablauf.fahrten	fahrgemeinschaft.loeschen	Fahrten von Hand (Fahrten-Reiter)	katalog	
+fahrgemeinschaft		peut partir seul (niveau 4)	fahrgemeinschaft.ablauf.fahrten	fahrgemeinschaft.wiederherstellen	Fahrten von Hand (Fahrten-Reiter)	katalog	
+fahrgemeinschaft		peut partir seul (niveau 4)	fahrgemeinschaft.ablauf.probleme	fahrgemeinschaft.geklaert	Problem gemeldet → geklärt → wieder offen	katalog	
+fahrgemeinschaft		peut partir seul (niveau 4)	fahrgemeinschaft.ablauf.probleme	fahrgemeinschaft.wiederOeffnen	Problem gemeldet → geklärt → wieder offen	katalog	
+fuhrpark		peut partir seul (niveau 4)	D1.koordination.organisationVorschlagen	koordination.organisationVorschlagen	Abteilung schlägt Organisation (Frist) vor	katalog	
+fuhrpark		le serveur le fait	D5.fuhrpark.adacFrist	fuhrpark.adacGlocke	ADAC-Schutz laeuft ab: Glocke an Tagestraeger und Netz-Fakt	beruf	Fahrzeugakte
+fuhrpark		le serveur le fait	D5.fuhrpark.adacFrist	fuhrpark.netzFakten	ADAC-Schutz laeuft ab: Glocke an Tagestraeger und Netz-Fakt	beruf	Fahrzeugakte
+fuhrpark		le serveur le fait	D5.fuhrpark.fuehrerscheinFrist	fuhrpark.fs60Glocke	Führerschein läuft ab — Serverglocken 30/7/abgelaufen	beruf	Führerscheinkontrolle
+fuhrpark		le serveur le fait	D5.fuhrpark.fuehrerscheinFrist	fuhrpark.fsFristGlocke	Führerschein läuft ab — Serverglocken 30/7/abgelaufen	beruf	Führerscheinkontrolle
+fuhrpark		le serveur le fait	D5.fuhrpark.fuehrerscheinFrist	fuhrpark.fuehrerscheinGlocke	Führerschein läuft ab — Serverglocken 30/7/abgelaufen	beruf	Führerscheinkontrolle
+fuhrpark		le serveur le fait	D5.fuhrpark.tuevFrist	fuhrpark.bedarfAufraeumen	TÜV-Frist — Serverglocken 30/7/0/abgelaufen jeden Morgen	beruf	Fahrzeugakte
+fuhrpark		le serveur le fait	D5.fuhrpark.tuevFrist	fuhrpark.tuev60Glocke	TÜV-Frist — Serverglocken 30/7/0/abgelaufen jeden Morgen	beruf	Fahrzeugakte
+fuhrpark		le serveur le fait	D5.fuhrpark.tuevFrist	fuhrpark.tuevGlocke	TÜV-Frist — Serverglocken 30/7/0/abgelaufen jeden Morgen	beruf	Fahrzeugakte
+fuhrpark		le serveur le fait	D5.fuhrpark.tuevFrist	fuhrpark.tuevSortie	TÜV-Frist — Serverglocken 30/7/0/abgelaufen jeden Morgen	beruf	Fahrzeugakte
+fuhrpark		le serveur le fait	D5.fuhrpark.versicherungFrist	fuhrpark.versicherungGlocke	Versicherungsende eines Fahrzeugs: Morgenglocke	beruf	Fahrzeugakte
+fuhrpark		le serveur le fait	D5.zwilling.fuehrerscheinD2	netz.vorschlag	Fuehrerschein laeuft ab (Server) -> Kontrolle	beruf	Führerscheinkontrolle
+fuhrpark		peut partir seul (niveau 4)	fuhrpark.ablauf.einstellungen	fuhrpark.einstellungenSpeichern	Einstellungen Fuhrpark	katalog	
+fuhrpark		le serveur le fait	fuhrpark.ablauf.lesen	fuhrpark.einstellungen	Lesetüren der Fahrzeugliste (von anderen Modulen gelesen)	beruf	Fahrzeugliste
+fuhrpark		le serveur le fait	fuhrpark.ablauf.lesen	fuhrpark.liste	Lesetüren der Fahrzeugliste (von anderen Modulen gelesen)	beruf	Fahrzeugliste
+fuhrpark		peut partir seul (niveau 4)	fuhrpark.ablauf.schaden	fuhrpark.abzugVorschlagen	Panne / Schaden bearbeiten, Lohnabzug vorschlagen	katalog	
+fuhrpark		le serveur le fait	fuhrpark.ablauf.waechter	fuhrpark.tuevGlockeSenden	Wächter-Glocken (TÜV, Führerschein, Fahrzeugbedarf)	beruf	Fristen der Fahrzeuge
+kraftstoff	Lohn	le serveur le fait	D5.geld.lexofficeFreigabe	geld.lexofficeBereitGlocke	Gepruefte Tankbelege zur Lexoffice-Freigabe vorschlagen	beruf	Tankbelege
+kraftstoff		le serveur le fait	D5.kraftstoff.schaetzAlarm	kraftstoff.schaetzGlocke	Kraftstoff über Schätzung — Glocke einmal je Überschreitung	beruf	Verbrauch
+kraftstoff		le serveur le fait	D5.kraftstoff.schaetzWaechter	kraftstoff.schaetzGlockeFuehren	Kraftstoff über der Wochenschätzung → Glocke vom Server	beruf	Verbrauch
+kraftstoff	Lohn	le serveur le fait	D5.kraftstoff.tankbelegLexoffice	kraftstoff.lexofficeAbgleich	Geprüfter Tankbeleg wird als Beleg (Voucher) an Lexware Office übertragen	beruf	Tankbelege
+kraftstoff	Lohn	le serveur le fait	D5.kraftstoff.tankbelegLexoffice	kraftstoff.lexofficeTicken	Geprüfter Tankbeleg wird als Beleg (Voucher) an Lexware Office übertragen	beruf	Tankbelege
+kraftstoff	Lohn	le serveur le fait	D5.kraftstoff.tankbelegLexoffice	kraftstoff.lexofficeVoucherSenden	Geprüfter Tankbeleg wird als Beleg (Voucher) an Lexware Office übertragen	beruf	Tankbelege
+kraftstoff		peut partir seul (niveau 4)	kraftstoff.ablauf.leitstandEntscheidung	kraftstoff.aufrechnungFreischalten	Anfrage entscheiden (Leitstand)	katalog	
+kraftstoff		peut partir seul (niveau 4)	kraftstoff.ablauf.leitstandPruefung	kraftstoff.belegPruefen	Tankbeleg prüfen (Leitstand)	katalog	
+kraftstoff		peut partir seul (niveau 4)	kraftstoff.ablauf.papierkorb	kraftstoff.tankbelegWiederherstellen	Tankbeleg aus dem Papierkorb (Leitstand)	katalog	
+kraftstoff		le serveur le fait	kraftstoff.ablauf.system	kraftstoff.belegMahnungenSenden	Automatische Abläufe (System)	beruf	Tankbelege und Verbrauch
+kraftstoff		le serveur le fait	kraftstoff.ablauf.system	kraftstoff.geldAutopilotVormerken	Automatische Abläufe (System)	beruf	Tankbelege und Verbrauch
+kraftstoff		le serveur le fait	kraftstoff.ablauf.system	kraftstoff.verbrauchAlarmSenden	Automatische Abläufe (System)	beruf	Tankbelege und Verbrauch
+lnb		peut partir seul (niveau 4)	D1.app.lnDossier	app.lnDossierPhaseSetzen	LN-Dossier durch die Phasen führen	katalog	
+lnb		peut partir seul (niveau 4)	D2.ln.dossierPhase	ln.phaseSetzen	Dossier-Phase setzen und zurücknehmen	katalog	
+lnb		peut partir seul (niveau 4)	D2.ln.erloes	ln.erloesZuordnen	Erlös je Schicht: Rechnungsnummer zuordnen oder entfernen	katalog	
+lnb		peut partir seul (niveau 4)	D2.ln.kanal	ln.kanalPinnen	Sakra-Kanal: Nachrichten senden, anpinnen, zurücknehmen	katalog	
+lnb		peut partir seul (niveau 4)	D2.ln.kanal	ln.kanalSenden	Sakra-Kanal: Nachrichten senden, anpinnen, zurücknehmen	katalog	
+lnb		peut partir seul (niveau 4)	D2.ln.postfachWoche	ln.postfachAusnahmeSetzen	Postfach-Woche führen: Erwartungen bestätigen, Ausnahmen, Priorität, KW schließen	katalog	
+lnb		peut partir seul (niveau 4)	D2.ln.postfachWoche	ln.postfachAusnahmeZuruecknehmen	Postfach-Woche führen: Erwartungen bestätigen, Ausnahmen, Priorität, KW schließen	katalog	
+lnb		peut partir seul (niveau 4)	D2.ln.postfachWoche	ln.postfachErwartungBestaetigen	Postfach-Woche führen: Erwartungen bestätigen, Ausnahmen, Priorität, KW schließen	katalog	
+lnb		peut partir seul (niveau 4)	D2.ln.postfachWoche	ln.postfachKwSchliessen	Postfach-Woche führen: Erwartungen bestätigen, Ausnahmen, Priorität, KW schließen	katalog	
+lnb		peut partir seul (niveau 4)	D2.ln.pruefung	ln.dateiLoeschen	Eingereichten LN prüfen: akzeptieren, ablehnen, erhalten, neu zuordnen	katalog	
+lnb		peut partir seul (niveau 4)	D2.ln.pruefung	ln.dateiWiederherstellen	Eingereichten LN prüfen: akzeptieren, ablehnen, erhalten, neu zuordnen	katalog	
+lnb		peut partir seul (niveau 4)	D2.ln.pruefung	ln.lnAkzeptanzZuruecknehmen	Eingereichten LN prüfen: akzeptieren, ablehnen, erhalten, neu zuordnen	katalog	
+lnb		peut partir seul (niveau 4)	D2.ln.pruefung	ln.lnAkzeptieren	Eingereichten LN prüfen: akzeptieren, ablehnen, erhalten, neu zuordnen	katalog	
+lnb		peut partir seul (niveau 4)	D2.ln.rechnungBestaetigen	ln.rechnungBestaetigenMitPlan	Rechnung einer Baustelle zuordnen: Vorschlag bestätigen, ablehnen oder per Zeitraum zuordnen, mit RE im Plan	katalog	
+lnb		peut partir seul (niveau 4)	D2.ln.zeitraum	ln.boxAkzeptieren	Leistungszeitraum der Baustellenbox zuordnen	katalog	
+lnb		le serveur le fait	D5.ln.klaerungFrist	ln.klaerungErinnern	LN-Klärung überfällig — Einsatzleitung bzw. LN-Büro	beruf	Leistungsnachweise
+lnb		le serveur le fait	D5.ln.kwFehlt	ln.kwFehltAlle	Wochennetz: LN der abgelaufenen KW noch nicht erzeugt (Buero und alle Modi)	beruf	Leistungsnachweise
+lnb		le serveur le fait	D5.ln.kwFehlt	ln.kwFehltBuero	Wochennetz: LN der abgelaufenen KW noch nicht erzeugt (Buero und alle Modi)	beruf	Leistungsnachweise
+lnb		le serveur le fait	D5.ln.lnMailVersand	ln.eingangAblegen	Freigegebene Leistungsnachweise zum Termin per E-Mail versenden, Rückläufe lesen, erinnern	beruf	Leistungsnachweise
+lnb		le serveur le fait	D5.ln.lnMailVersand	ln.freigabePruefen	Freigegebene Leistungsnachweise zum Termin per E-Mail versenden, Rückläufe lesen, erinnern	beruf	Leistungsnachweise
+lnb		le serveur le fait	D5.ln.lnMailVersand	ln.mailGlocke	Freigegebene Leistungsnachweise zum Termin per E-Mail versenden, Rückläufe lesen, erinnern	beruf	Leistungsnachweise
+lnb		le serveur le fait	D5.ln.lnMailVersand	ln.mailTicken	Freigegebene Leistungsnachweise zum Termin per E-Mail versenden, Rückläufe lesen, erinnern	beruf	Leistungsnachweise
+lnb		le serveur le fait	D5.ln.lnMailVersand	ln.mailVersenden	Freigegebene Leistungsnachweise zum Termin per E-Mail versenden, Rückläufe lesen, erinnern	beruf	Leistungsnachweise
+lnb		le serveur le fait	D5.ln.lnMailVersand	ln.unterschriftErinnern	Freigegebene Leistungsnachweise zum Termin per E-Mail versenden, Rückläufe lesen, erinnern	beruf	Leistungsnachweise
+lnb		le serveur le fait	D5.ln.lnMailVersand	ln.versandBeginnen	Freigegebene Leistungsnachweise zum Termin per E-Mail versenden, Rückläufe lesen, erinnern	beruf	Leistungsnachweise
+lnb		le serveur le fait	D5.ln.lnMailVersand	ln.versandNachholenGlocke	Freigegebene Leistungsnachweise zum Termin per E-Mail versenden, Rückläufe lesen, erinnern	beruf	Leistungsnachweise
+lnb		le serveur le fait	D5.ln.ruecklaufSignal	ln.eingangAblegen	Unterschriebener LN-Ruecklauf: Glocke bei Eingang, Fakt bei Bestaetigung	beruf	Leistungsnachweise
+lnb		le serveur le fait	D5.ln.ruecklaufSignal	ln.ruecklaufBestaetigtFakt	Unterschriebener LN-Ruecklauf: Glocke bei Eingang, Fakt bei Bestaetigung	beruf	Leistungsnachweise
+lnb		le serveur le fait	D5.ln.ruecklaufSignal	ln.ruecklaufGlocke	Unterschriebener LN-Ruecklauf: Glocke bei Eingang, Fakt bei Bestaetigung	beruf	Leistungsnachweise
+lnb		le serveur le fait	D5.zwilling.lnRuecklaufRechnung	netz.vorschlag	LN-Ruecklauf bestaetigt -> Einsatz zur Rechnung	beruf	Leistungsnachweis und Rechnung
+lnb	Lohn	peut partir seul (niveau 4)	kraftstoff.ablauf.postfachTankbeleg	kraftstoff.tankbelegDirektLoeschen	Tankbeleg im Baustellen-Postfach (LN-Management)	katalog	
+lohn	Lohn	le serveur le fait	DL.lohn.abrechnungAblegen	lohn.abgerechnetHaken	Lohnabrechnung ablegen, abhaken und vom Mitarbeiter lesen	beruf	Lohn
+lohn	Lohn	le serveur le fait	DL.lohn.azkMonatsentscheid	lohn.azkSchlussauszahlung	AZK-Monatsentscheid: Regel-Vorschlag gegen Entscheid des Lohnmanagers	beruf	Lohn
+lohn	Lohn	le serveur le fait	DL.lohn.azkMonatsentscheid	lohn.azkVorschlagAnwenden	AZK-Monatsentscheid: Regel-Vorschlag gegen Entscheid des Lohnmanagers	beruf	Lohn
+lohn	Lohn	peut partir seul (niveau 4)	DL.lohn.freigabe	lohn.freigabeSperrenPruefen	Lohn eines Mitarbeiters für einen Monat freigeben (fünf Sperren, Verlauf, Glocke)	katalog	
+lohn	Lohn	le serveur le fait	DL.lohn.freigabe	lohn.freigabeSpiegeln	Lohn eines Mitarbeiters für einen Monat freigeben (fünf Sperren, Verlauf, Glocke)	beruf	Lohn
+lohn	Lohn	le serveur le fait	DL.lohn.klaerungFall	lohn.klaerungSpiegeln	Lohn-Klärungsfall: Kandidat erkennen, Fall anlegen, Einsatzleitung fragen, entscheiden, für Lohn freigeben	beruf	Lohn
+lohn	Lohn	le serveur le fait	DL.lohn.konditionDatiertWirken	lohn.konditionenAnwenden	Datierte Kondition / Lohnkonfig geändert: Lohnmotor nachziehen, geschlossene Monate schützen	beruf	Lohn
+lohn	Lohn	le serveur le fait	DL.lohn.lohnRechnen	lohn.lohnVoll	Lohn neu rechnen, wenn Plan, Ist, Durchführung, Bestätigung oder Konditionen sich ändern	beruf	Lohn
+lohn	Lohn	le serveur le fait	DL.lohn.lohnRechnen	woche.weekEinsaetze	Lohn neu rechnen, wenn Plan, Ist, Durchführung, Bestätigung oder Konditionen sich ändern	beruf	Lohn
+lohn	Lohn	le serveur le fait	DL.lohn.monatAbschluss	lohn.monatsabschlussOhnePersonen	Lohn-Monat prüfen und abschließen (Prüfassistent, Abschlussprüfung, MonatsAbschluss)	beruf	Lohn
+lohn	Lohn	le serveur le fait	DL.lohn.monatAbschluss	lohn.monatsabschlussSpiegeln	Lohn-Monat prüfen und abschließen (Prüfassistent, Abschlussprüfung, MonatsAbschluss)	beruf	Lohn
+lohn	Lohn	le serveur le fait	DL.lohn.monatAbschluss	lohn.monatsabschlussSpur	Lohn-Monat prüfen und abschließen (Prüfassistent, Abschlussprüfung, MonatsAbschluss)	beruf	Lohn
+lohn	Lohn	le serveur le fait	DL.lohn.monatsabschlussOeffnen	lohn.monatSchluesselZuerst	Geschlossenen Lohnmonat wieder oeffnen	beruf	Lohn
+lohn	Lohn	le serveur le fait	DL.lohn.vorschussEntscheiden	lohn.vorschussAbzugMonatPruefen	Vorschuss entscheiden und vom Lohn abziehen	beruf	Lohn
+lohn	Lohn	le serveur le fait	DL.lohnmonat.schreibversuchGeschlossen	lohnmonat.sperreAuswerten	Schreibversuch in einen geschlossenen Lohnmonat (Bestaetigung, Durchfuehrung, Zuweisung, Abwesenheit)	beruf	Lohn
+lohn	Lohn	le serveur le fait	DL.lohnsaetze.stundensaetzeSpeichern	lohn.satzSpiegeln	Stundensätze, Zuschläge, Funktionszusätze und VMA speichern	beruf	Lohn
+lohn	Lohn	le serveur le fait	DL.lohnsaetze.stundensaetzeSpeichern	lohn.zuschlaegeSpiegeln	Stundensätze, Zuschläge, Funktionszusätze und VMA speichern	beruf	Lohn
+master		peut partir seul (niveau 4)	D1.app.schreibrechte	app.schreibrechtUmschalten	Schreibrechte je Bereich festlegen	katalog	
+master		le serveur le fait	D5.aufbewahrung.s2Purge	aufbewahrung.purgen	Aufbewahrung 6 Monate: event_log, notifications, Sicherungen löschen, Kette versiegeln	beruf	Löschfristen der App
+master		le serveur le fait	D5.aufbewahrung.s2Purge	papierkorb.fristLeeren	Aufbewahrung 6 Monate: event_log, notifications, Sicherungen löschen, Kette versiegeln	beruf	Löschfristen der App
+master		le serveur le fait	D5.aufbewahrung.s2Purge	system.aufbewahrungPurgen	Aufbewahrung 6 Monate: event_log, notifications, Sicherungen löschen, Kette versiegeln	beruf	Löschfristen der App
+master		le serveur le fait	D5.aufbewahrung.s2Purge	tagesbericht.anhangLoeschen	Aufbewahrung 6 Monate: event_log, notifications, Sicherungen löschen, Kette versiegeln	beruf	Löschfristen der App
+master		tout profil peut le faire	D5.diagnose.clientFehlerMelden	diagnose.clientFehlerServer	Browser-Fehler erfassen, bereinigen und ans Ereignisjournal melden	beruf	Fehler der App
+master		tout profil peut le faire	D5.diagnose.clientFehlerMelden	diagnose.fehlerJournal	Browser-Fehler erfassen, bereinigen und ans Ereignisjournal melden	beruf	Fehler der App
+master		le serveur le fait	D5.dispo.wiedervorlageZurMinute	push.zustellen	Geplante Dispo-Erinnerung (sichtbar_ab) und Push-Zustellung	beruf	Zustellung der Meldungen
+master		le serveur le fait	D5.hygiene.aufbewahrungInventar	hygiene.inventarisieren	Monatliches Inventar der Sicherungen (ohne Löschung)	beruf	Sicherungen der App
+master		le serveur le fait	D5.kv.spiegelFehlerAlarm	kv.spiegelFehlerMelden	Fehler der KV-Spiegel — stündlicher Sammelalarm an die Chefin	beruf	Technik der App
+master		le serveur le fait	D5.netz.motorTick	netz.erinnern	Netz-Motor: Abläufe beobachten, starten, weitergeben, erinnern, schließen (Kettenmotor)	beruf	Takt der Abläufe
+master		le serveur le fait	D5.netz.motorTick	netz.schliessen	Netz-Motor: Abläufe beobachten, starten, weitergeben, erinnern, schließen (Kettenmotor)	beruf	Takt der Abläufe
+master		le serveur le fait	D5.netz.motorTick	netz.starten	Netz-Motor: Abläufe beobachten, starten, weitergeben, erinnern, schließen (Kettenmotor)	beruf	Takt der Abläufe
+master		le serveur le fait	D5.netz.motorTick	netz.weitergeben	Netz-Motor: Abläufe beobachten, starten, weitergeben, erinnern, schließen (Kettenmotor)	beruf	Takt der Abläufe
+master		tout profil peut le faire	D5.notify.glockeZustellen	notify.senden	Glocke an Empfänger routen, speichern und als Push zustellen	beruf	Zustellung der Meldungen
+master		le serveur le fait	D5.notify.glockeZustellen	push.dispatch	Glocke an Empfänger routen, speichern und als Push zustellen	beruf	Zustellung der Meldungen
+master		le serveur le fait	D5.push.aboFehltErinnern	push.aboFehltGlocke	Konto ohne Push-Gerät — wöchentliche stille Glocke	beruf	Geräte und Konten
+master		le serveur le fait	D5.system.dateiWaisen	app_state.waisenBerechnen	Verwaiste Dateien markieren (Vorfilter)	beruf	Dateien der App
+master		le serveur le fait	D5.system.dateiWaisen	system.waisenBerechnen	Verwaiste Dateien markieren (Vorfilter)	beruf	Dateien der App
+master		le serveur le fait	D5.system.sicherungTaeglich	system.sicherungRotieren	Taegliche schlanke Sicherung mit Rotation	beruf	Sicherungen der App
+master		le serveur le fait	D5.system.sicherungTaeglich	system.sicherungSchreiben	Taegliche schlanke Sicherung mit Rotation	beruf	Sicherungen der App
+master		tout profil peut le faire	D5.system.sicherungTaeglich	system.wiederherstellen	Taegliche schlanke Sicherung mit Rotation	beruf	Sicherungen der App
+master		le serveur le fait	D5.verlauf.archivKopieTaeglich	verlauf.archivieren	Tägliche md5-Kopie der Journal-Tagesscheiben; Auslagern nur von Hand	beruf	Verlauf der App
+master		tout profil peut le faire	D5.verlauf.archivKopieTaeglich	verlauf.auslagern	Tägliche md5-Kopie der Journal-Tagesscheiben; Auslagern nur von Hand	beruf	Verlauf der App
+master		tout profil peut le faire	D5.verlauf.rueckweg	verlauf.rueckweg	Löschung oder Entscheidung im Verlauf rückgängig machen	beruf	Verlauf der App
+master		le serveur le fait	D5.zwilling.netzVorschlagRechnen	netz.vorschlaegeSchreiben	Netz-Durchlauf: Fakten (Glocken, Kalender, Dossiers, D2-Ereignisse, T2-Ketten/Regeln) zu Ablauf-Vorschlaegen verdrahten	beruf	Takt der Abläufe
+master		le serveur le fait	D5.zwilling.netzVorschlagRechnen	netz.vorschlagZeileSchreiben	Netz-Durchlauf: Fakten (Glocken, Kalender, Dossiers, D2-Ereignisse, T2-Ketten/Regeln) zu Ablauf-Vorschlaegen verdrahten	beruf	Takt der Abläufe
+master		le serveur le fait	D5.zwillingRegler.katalogVerteilungSofort	zwillingRegler.verteilungNeuLesen	Katalogzeile oder Vertretung geändert — alle Arbeitsplätze verteilen sofort neu	beruf	Verteilung der Abläufe
+master		le serveur le fait	fahrgemeinschaft.ablauf.start	fahrgemeinschaft.demoSaeen	Demo-Start	beruf	Übungsdaten
+master		le serveur le fait	fuhrpark.ablauf.start	fuhrpark.demoSaeen	Demo-Start	beruf	Übungsdaten
+master		le serveur le fait	kraftstoff.ablauf.system	kraftstoff.demoSeeden	Automatische Abläufe (System)	beruf	Übungsdaten
+master		le serveur le fait	material.ablauf.system	material.demoSaeen	Automatismen (Start, Wächter, QR-Ergänzung)	beruf	Übungsdaten
+master		le serveur le fait	unterkunft.ablauf.demo	unterkunft.demoSeeden	Demo-Start	beruf	Übungsdaten
+material		le serveur le fait	D5.material.bestandNiedrig	material.bestandGlocke	Mindestbestand unterschritten: stuendliche Glocke am Server	beruf	Lager
+material		le serveur le fait	D5.material.mieteEnde	material.mieteEndeGlocke	Mietmaterial: Rueckgabe an Vermieter faellig/ueberfaellig	beruf	Mietmaterial
+material		le serveur le fait	D5.material.mieteEnde	material.mieteGlocke	Mietmaterial: Rueckgabe an Vermieter faellig/ueberfaellig	beruf	Mietmaterial
+material		le serveur le fait	D5.material.rueckgabeFaellig	material.rueckgabeGlocke	Material-Rückgabe fällig — Träger und Materialverwaltung	beruf	Lager
+material		le serveur le fait	material.ablauf.fehlschlag_automatisch	material.fehlschlagAutomatisch	Unbeantwortete Übergabe nach 14 Tagen	beruf	Übergaben
+material		peut partir seul (niveau 4)	material.ablauf.miete	material.mieteArchivieren	Mietmaterial: erfassen, zurückgeben, Kaution	katalog	
+material		peut partir seul (niveau 4)	material.ablauf.miete	material.mieteSpeichern	Mietmaterial: erfassen, zurückgeben, Kaution	katalog	
+material		peut partir seul (niveau 4)	material.ablauf.miete	material.mieteWiederherstellen	Mietmaterial: erfassen, zurückgeben, Kaution	katalog	
+material		le serveur le fait	material.ablauf.rueckgabe_nachsenden	material.rueckgabenNachsenden	Wartende Rückgaben nachsenden	beruf	Rückgaben
+material		le serveur le fait	material.ablauf.system	material.bsQrErgaenzen	Automatismen (Start, Wächter, QR-Ergänzung)	beruf	Lager
+material		le serveur le fait	material.ablauf.system	material.waechterGlocken	Automatismen (Start, Wächter, QR-Ergänzung)	beruf	Lager
+projektmanager		tout profil peut le faire	D5.ketten.neuerAuftrag	ketten.vorbereiten	Neue Baustelle aus Auftrag (sechs Aufgaben)	beruf	Auftrag und neue Baustelle
+projektmanager		le serveur le fait	projekte.ablauf.lvVerbrauchAlarm	projekte.lvAlarmGlocke	LV-Verbrauch überwachen: Glocke bei Rest ≤ Schwelle (geleistet + LN + offene RE)	beruf	Leistungsverzeichnis
+qm		peut partir seul (niveau 4)	D4.phasec.kontrolle	phasec.qmFreigabeErteilen	Baustellenkontrolle freigeben, vorbereiten und erfassen	katalog	
+qm		tout profil peut le faire	D5.ketten.auditProbe	ketten.vorbereiten	Audit-Probe vorbereiten (vier Aufgaben)	beruf	Audit
+qm		tout profil peut le faire	D5.q2.aushangRisiko	aushang.risikoZeigen	Aushang nicht gelesen + geplante Schicht in 14 Tagen -> Risiko sichtbar machen	beruf	gelesene Aushänge und Unterweisung
+qm		le serveur le fait	D5.zwilling.nkRelance	netz.vorschlag	Nichtkonformitaet: Frist ueberschritten / Wirksamkeit offen	beruf	Abweichungen
+qm		tout profil peut le faire	D5.zwillingRegler.stoerungMelden	verwaltung.sicherheitsrisikoMelden	Störung melden (Sperrpause entfällt, Panne, Sicherheitsrisiko) aus der Zwilling-Bande	beruf	Sicherheitsrisiko
+statistiker		peut partir seul (niveau 4)	D4.statistik.befund	statistik.befundAbschliessen	Befund anlegen, Aufgabe verknüpfen und mit Vorher/Nachher abschließen	katalog	
+statistiker		peut partir seul (niveau 4)	D4.statistik.befund	statistik.befundAufgabeVerknuepfen	Befund anlegen, Aufgabe verknüpfen und mit Vorher/Nachher abschließen	katalog	
+statistiker		peut partir seul (niveau 4)	D4.statistik.eigeneKosten	statistik.eigeneKostenLoeschen	Eigene Kosten erfassen, korrigieren, löschen und wiederherstellen	katalog	
+statistiker		peut partir seul (niveau 4)	D4.statistik.kostenZuordnung	befehle.kostenZuordnen	Kosten-Zuordnung: Kostenmodell einstellen und Vorschläge entscheiden	katalog	
+statistiker		peut partir seul (niveau 4)	D4.statistik.kostenZuordnung	statistik.kostenZuordnen	Kosten-Zuordnung: Kostenmodell einstellen und Vorschläge entscheiden	katalog	
+statistiker		peut partir seul (niveau 4)	D4.statistik.kostenZuordnung	statistik.kostenmodellSetzen	Kosten-Zuordnung: Kostenmodell einstellen und Vorschläge entscheiden	katalog	
+statistiker		peut partir seul (niveau 4)	D4.statistik.kostenmodell	statistik.kostenmodellSetzen	Kostenmodell je Kategorie einstellen oder zurücksetzen	katalog	
+statistiker		peut partir seul (niveau 4)	D4.statistik.leistungszeitraum	statistik.rechnungZeitraumSetzen	Leistungszeitraum einer Rechnung übernehmen oder zurücksetzen	katalog	
+statistiker		peut partir seul (niveau 4)	D4.statistik.leistungszeitraum	statistik.rechnungZeitraumUebernehmen	Leistungszeitraum einer Rechnung übernehmen oder zurücksetzen	katalog	
+statistiker		peut partir seul (niveau 4)	D4.statistik.wirtschaftsAlarme	statistik.wirtschaftRegelnSetzen	Wirtschafts-Regeln einstellen und Wirtschafts-Alarme melden	katalog	
+statistiker		tout profil peut le faire	D5.diagnose.vorhersageFesthalten	diagnose.vorhersageFesthalten	Wochenvorhersage festhalten und später gegen Ist legen	beruf	Vorhersage gegen Ist
+statistiker	Lohn	le serveur le fait	D5.geld.lexofficeAbgleich	geld.abgleichAufrufen	Taeglicher Lexoffice-Abgleich ohne Klick	beruf	Rechnungen und Kosten
+statistiker		tout profil peut le faire	D5.messung.stundenAbgleich	messung.stundenSetzen	Plan oder Faktenliste aendert sich -> Stunden je Fakt automatisch an den Server melden	beruf	Messung der Stunden
+teamleiter		peut partir seul (niveau 4)	D1.dispoteam.anheften	dispoteam.nachrichtAnheften	Nachricht anheften	katalog	
+teamleiter		peut partir seul (niveau 4)	D1.koordination.aufgabePflegen	koordination.aufgabeUnteraufgabeSetzen	Aufgabe pflegen (Unteraufgaben, Anhang, Status, Blockade, Löschen)	katalog	
+teamleiter		peut partir seul (niveau 4)	D1.koordination.aufgabeZuweisenUndPruefen	koordination.aufgabePruefen	Aufgabe zuweisen, überwachen und abnehmen (Teamleiter)	katalog	
+teamleiter		peut partir seul (niveau 4)	D1.koordination.aufgabeZuweisenUndPruefen	koordination.aufgabePruefungAufheben	Aufgabe zuweisen, überwachen und abnehmen (Teamleiter)	katalog	
+teamleiter		peut partir seul (niveau 4)	D1.koordination.aufgabeZuweisenUndPruefen	koordination.aufgabeZuweisen	Aufgabe zuweisen, überwachen und abnehmen (Teamleiter)	katalog	
+teamleiter		peut partir seul (niveau 4)	D1.koordination.berichtLesenUndBearbeiten	koordination.berichtArchivieren	Teamleiter liest, ordnet und archiviert Berichte	katalog	
+teamleiter		peut partir seul (niveau 4)	D1.koordination.berichtLesenUndBearbeiten	koordination.berichtWiederherstellen	Teamleiter liest, ordnet und archiviert Berichte	katalog	
+teamleiter		peut partir seul (niveau 4)	D1.koordination.organisationAkzeptieren	koordination.organisationAkzeptieren	Teamleiter akzeptiert oder nimmt die Organisation zurück	katalog	
+teamleiter		peut partir seul (niveau 4)	D1.koordination.zielSetzenUndPruefen	koordination.zielAnlegen	Ziel setzen und nach Rückmeldung prüfen (Teamleiter)	katalog	
+teamleiter		peut partir seul (niveau 4)	D4.audit.nkAbschlussTl	audit.nkSchliessen	Abweichung schließen oder wieder öffnen (Teamleitung)	katalog	
+teamleiter		peut partir seul (niveau 4)	D4.chat.alleProfil	chat.alleProfilSetzen	Name und Bild des Kanals „Alle Mitarbeiter“ pflegen	katalog	
+teamleiter		peut partir seul (niveau 4)	D4.chat.alleProfil	dispoteam.alleProfilSetzen	Name und Bild des Kanals „Alle Mitarbeiter“ pflegen	katalog	
+teamleiter		peut partir seul (niveau 4)	D4.todo.aufgabePruefen	todo.aufgabePruefen	Erledigte Aufgabe prüfen oder zurückgeben	katalog	
+teamleiter		peut partir seul (niveau 4)	D4.todo.aufgabeZuweisen	todo.aufgabeZuweisen	Aufgabe einer Abteilung zuweisen	katalog	
+teamleiter		le serveur le fait	D5.komm.uebergabeOffen	komm.uebergabeGlocke	Uebergabe offen: Quittung und Rueckgabe-Notiz erinnern	beruf	Übergaben im Team
+teamleiter		le serveur le fait	D5.komm.vertretungGlocke	komm.vertretungGlocke	Vertretung meldet sich von allein (Traeger bzw. Leitung bei ungedeckter Funktion)	beruf	Vertretungen im Team
+teamleiter		le serveur le fait	D5.komm.weitergabeEntscheiden	komm.weitergabeEntscheiden	Weitergabe einer Tagesbericht-Aufgabe ohne Antwort: erinnern, ablehnen, uebernehmen	beruf	verteilt die Aufgaben
+teamleiter		le serveur le fait	D5.komm.weitergabeEntscheiden	komm.weitergabeErinnern	Weitergabe einer Tagesbericht-Aufgabe ohne Antwort: erinnern, ablehnen, uebernehmen	beruf	verteilt die Aufgaben
+teamleiter		le serveur le fait	D5.komm.weitergabeEntscheiden	komm.weitergabeGlockeErloeschen	Weitergabe einer Tagesbericht-Aufgabe ohne Antwort: erinnern, ablehnen, uebernehmen	beruf	verteilt die Aufgaben
+teamleiter		le serveur le fait	D5.plan.abgelehntOhneErsatz	plan.ohneErsatzEskalieren	Abgelehnte Schicht ohne Ersatz — Einsatzplanung, am Vortag Eskalation Teamleitung	beruf	bekommt es am Vortag
+teamleiter		le serveur le fait	D5.tagesbericht.autoErinnerung	tagesbericht.erinnern	Tagesbericht nicht ausgefüllt — Erinnerung 16:00 und 08:30	beruf	Tagesberichte der Profile
+teamleiter		tout profil peut le faire	D5.tagesbericht.vorbelegen	tagesbericht.uebernehmen	Tagesbericht mit dem Gemessenen des Tages vorbelegen	beruf	Tagesberichte der Profile
+teamleiter		le serveur le fait	D5.zwilling.ketteWocheMahnen	zwilling.ketteWocheGlocke	Kettenwoche nicht gesichert: Mahnung an Leitung	beruf	Abschluss der Woche
+teamleiter		tout profil peut le faire	D5.zwillingMa.kettenbruchErkennen	zwillingMa.bruecheZeigen	Kettenbrüche eines Mitarbeiters erkennen (Konto, Homonym, Schritt ohne Empfänger, Monat zu, LN ohne Dokument, >14 Tage)	beruf	Abläufe eines Mitarbeiters
+unterkunft		le serveur le fait	D5.unterkunft.fristenGlocken	unterkunft.fristGlocke	Unterkunft: Glocken Miete fällig/überfällig und Vertragsablauf/Kündigungsfrist täglich serverseitig	beruf	Miete und Verträge
+unterkunft		le serveur le fait	D5.unterkunft.fristenGlocken	unterkunft.fristenGlocke	Unterkunft: Glocken Miete fällig/überfällig und Vertragsablauf/Kündigungsfrist täglich serverseitig	beruf	Miete und Verträge
+unterkunft		le serveur le fait	unterkunft.ablauf.waechter	unterkunft.freigabeMelden	Wächter und Sentinelle der Unterkunft	beruf	Betten
+unterkunft		le serveur le fait	unterkunft.ablauf.waechter	unterkunft.leerstandBedarfMelden	Wächter und Sentinelle der Unterkunft	beruf	Betten
+unterkunft		le serveur le fait	unterkunft.ablauf.waechter	unterkunft.pruefungAbgleichen	Wächter und Sentinelle der Unterkunft	beruf	Betten
+unterkunft		le serveur le fait	unterkunft.ablauf.waechter	unterkunft.uebersichtMelden	Wächter und Sentinelle der Unterkunft	beruf	Betten
+unterkunft		peut partir seul (niveau 4)	unterkunft.ablauf.zuordnung	unterkunft.unterkunftZuordnung.beenden	Zuordnung Baustelle ↔ Unterkunft	katalog	
+verwaltung		peut partir seul (niveau 4)	D1.dispoteam.schulung	dispoteam.schulungZuweisen	Schulung zuweisen und archivieren	katalog	
+verwaltung		peut partir seul (niveau 4)	D4.datencenter.auffaelligkeitBehandeln	datencenter.auffaelligkeitZurueckholen	Auffälligkeit der Dokument-Veille behandeln	katalog	
+verwaltung		peut partir seul (niveau 4)	D4.datencenter.pflichtDeckung	datencenter.pruefungSpeichern	Pflichtdokument vor dem Einsatz anfordern und nachverfolgen	katalog	
+verwaltung		peut partir seul (niveau 4)	D4.datencenter.vorschlagKlaeren	datencenter.vorschlagBestaetigen	Zuordnungsvorschlag klären (bestätigen oder verwerfen)	katalog	
+verwaltung		peut partir seul (niveau 4)	D4.verwaltung.dokumentRegister	verwaltung.dokumentTypPflichtUmschalten	Dokumenttypen-Register und Plansperre pflegen	katalog	
+verwaltung		peut partir seul (niveau 4)	D4.verwaltung.dokumentTypen	verwaltung.dokumentTypPflichtUmschalten	Dokumenttypen und Sperrregel pflegen	katalog	
+verwaltung		peut partir seul (niveau 4)	D4.verwaltung.funktionenZuordnen	verwaltung.funktionenSetzen	Funktionen eines Mitarbeiters einordnen	katalog	
+verwaltung		peut partir seul (niveau 4)	D4.verwaltung.neueinstellung	verwaltung.funktionenSetzen	Neueinstellung: Fiche, Funktionen, Nachweise	katalog	
+verwaltung		peut partir seul (niveau 4)	D4.verwaltung.psaBestand	verwaltung.psaBestellungSpeichern	PSA-Bestand und Bestellungen	katalog	
+verwaltung		peut partir seul (niveau 4)	D4.verwaltung.schulung	verwaltung.schulungSpeichern	Schulung anlegen, bezahlen, entfernen	katalog	
+verwaltung		le serveur le fait	D5.abwesenheit.auFehlt	abwesenheit.auFehltGlocke	Krankmeldung ohne AU — Server-Erinnerungen 3/7/14 Tage	beruf	die AU gehört in die Personalakte
+verwaltung		tout profil peut le faire	D5.datencenter.anfrageErledigen	datencenter.anfrageErledigen	Eingegangenes Dokument schließt die offene Dokument-Anfrage	beruf	sie hat das Dokument angefragt
+verwaltung		le serveur le fait	D5.dokumente.ablaufPruefen	dokumente.ablaufWarnen	Dokument läuft ab — Warnung, Erinnerung, Planbarkeit neu berechnet	beruf	Nachweise der Personalakte
+verwaltung		le serveur le fait	D5.dokumente.ablaufPruefen	dokumente.planbarSetzen	Dokument läuft ab — Warnung, Erinnerung, Planbarkeit neu berechnet	beruf	Nachweise der Personalakte
+verwaltung		le serveur le fait	D5.dokumente.ablaufPruefen	erinnerungen.eskalieren	Dokument läuft ab — Warnung, Erinnerung, Planbarkeit neu berechnet	beruf	Nachweise der Personalakte
+verwaltung		le serveur le fait	D5.dokumente.ablaufPruefen	mitarbeiter.planbarSperren	Dokument läuft ab — Warnung, Erinnerung, Planbarkeit neu berechnet	beruf	Nachweise der Personalakte
+verwaltung		tout profil peut le faire	D5.ketten.aufnahme	ketten.vorbereiten	Aufnahme einer neuen Person (fuenf Aufgaben)	beruf	Neueinstellung
+verwaltung		le serveur le fait	D5.mitarbeiter.fristenGlockenTakt	mitarbeiter.fristenTakt	Täglicher Takt der MA-Fristen-Glocken (Dokument, Unterweisung, LN-Unterschrift)	beruf	Fristen der Personalakte
+verwaltung		le serveur le fait	D5.notify.autoTaeglich	notify.taeglichErinnern	Tägliche Auto-Erinnerung: Unterweisung, LN zur Unterschrift, Todo fällig, Dokumentablauf	beruf	Unterweisung und Dokumente
+verwaltung		tout profil peut le faire	D5.psa.ausgabeUnterschrift	psa.ausgabeStornieren	PSA ausgegeben, nicht unterschrieben — Erinnerung J+7; Storno durch das Büro	beruf	PSA-Ausgabe
+verwaltung		le serveur le fait	D5.psa.ausgabeUnterschrift	psa.unterschriftErinnern	PSA ausgegeben, nicht unterschrieben — Erinnerung J+7; Storno durch das Büro	beruf	PSA-Ausgabe
+verwaltung		le serveur le fait	D5.verwaltung.bgUnfallanzeigeFrist	verwaltung.bgFristGlocke	BG-Unfallanzeige binnen 3 Tagen	beruf	Anzeige an die Berufsgenossenschaft
+verwaltung		tout profil peut le faire	D5.vorausblick.nachweisVorEinsatz	vorausblick.anzeigen	Nachweis laeuft vor geplantem Einsatz ab -> Vorausblick und Band-Prognose	beruf	Nachweise der Personalakte
+verwaltung		le serveur le fait	D5.zugaenge.austrittKontoDeaktivieren	zugaenge.profilDeaktivieren	Fiche ausgetreten — Mitarbeiter-Konto wird deaktiviert	beruf	Austritt
+verwaltung		le serveur le fait	D5.zwilling.psaBestellung	netz.vorschlag	PSA unter Mindestbestand -> Materialbestellung	beruf	PSA-Bestand

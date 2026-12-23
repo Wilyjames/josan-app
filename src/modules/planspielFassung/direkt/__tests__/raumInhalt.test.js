@@ -35,7 +35,23 @@ describe('planspielFassung · direkt · raumInhalt', () => {
   })
   it('die Antwort nennt Dinge statt Stellen, jedes einmal ; eine sprechende Antwort und der Zwilling bleiben', () => {
     const l = [o('fahrzeug:1', 'a', 'blockiert'), o('fahrzeug:1', 'b', 'blockiert'), o('schein:1', 'a', 'offen')]
-    expect(antwortMitDingen('An 2 Stellen geht es nicht weiter, 1 Sache ist noch offen', l, 'fuhrpark')).toBe('Geht nicht weiter: 1 Fahrzeug. Noch offen: 1 Führerschein.')
+    expect(antwortMitDingen('An 2 Stellen geht es nicht weiter, 1 Sache ist noch offen', l, 'fuhrpark')).toBe('Geht nicht weiter: 1 Fahrzeug. Noch nicht erledigt: 1 Führerschein.')
     expect(antwortMitDingen('', l, 'fuhrpark')).toMatch(/^Geht nicht weiter/); expect(antwortMitDingen('', [], 'qm')).toBe(''); expect(antwortMitDingen('', l, 'zwilling')).toBe(''); expect(antwortMitDingen('Alles läuft', l, 'fuhrpark')).toBe('Alles läuft')
+  })
+  it('INFO-STANDARD: das Dringendste mit Ursache, Zuständigem, Handgriff und Frist ; der Rest nach dem nächsten Handgriff', () => {
+    const d = (id, zustand, mehr) => ({ ...o(id, 'a', zustand), ...mehr }), g = (name) => ({ gesten: [{ name }] })
+    const l = [d('fahrzeug:1', 'blockiert', { name: 'XX-UE 2', grund: 'Motor defekt' }), d('fahrzeug:2', 'blockiert', { name: 'XX-UE 1', grund: 'Der TÜV ist abgelaufen.', verantwortlich: 'Fuhrpark', frist: '2026-12-21', ...g('Neues TÜV-Datum eintragen') }),
+      d('fahrzeug:3', 'offen', g('Übernahme-Protokoll aufnehmen')), d('fahrzeug:4', 'offen', g('Übernahme-Protokoll aufnehmen')), d('schein:1', 'offen', g('Führerschein eintragen')), d('fahrzeug:5', 'offen')]
+    expect(antwortMitDingen('', l, 'fuhrpark')).toBe('Geht nicht weiter: 2 Fahrzeuge. Zuerst XX-UE 1: Der TÜV ist abgelaufen. Dran: Fuhrpark. Nächster Schritt: Neues TÜV-Datum eintragen. Frist: 21.12.2026. Noch zu tun: Übernahme-Protokoll aufnehmen (2 Fahrzeuge) und Führerschein eintragen (1 Führerschein). Außerdem noch nicht erledigt: 1 Fahrzeug.')
+    expect(antwortMitDingen('', [d('fahrzeug:2', 'blockiert', { name: 'XX-UE 1', grund: 'XX-UE 1: TÜV abgelaufen', frist: '21.12.2026', ...g('Prüfen lassen') })], 'fuhrpark')).toBe('Geht nicht weiter: 1 Fahrzeug. XX-UE 1: TÜV abgelaufen. Nächster Schritt: Prüfen lassen. Frist: 21.12.2026.')
+    // eine Ursache, eine Zeile ; eine sprechende Antwort behält ihren Satz und nennt das Dringendste
+    const ab = (id, tag) => d(id, 'blockiert', { name: 'Musterort Bf', grund: 'Eine Person ist abwesend', frist: tag })
+    expect(antwortMitDingen('2 von 9 Schichten kommen nicht weiter', [ab('schicht:2', '2026-12-24'), ab('schicht:1', '2026-12-23')], 'einsatzleitung')).toBe('2 von 9 Schichten kommen nicht weiter. Zuerst Musterort Bf: Eine Person ist abwesend (betrifft 2 Schichten). Frist: 23.12.2026.')
+  })
+  it('« ablehnen » steht nie allein als nächster Schritt', () => {
+    const o = (gesten) => [{ id: 'anfrage:1', name: 'A', grund: 'Der TÜV endet vorher.', zustand: 'blockiert', verantwortlich: 'Kraftstoff', gesten: gesten.map((name) => ({ name })) }]
+    expect(antwortMitDingen('', o(['Anfrage ablehnen', 'Neue Anfrage']), 'kraftstoff')).toContain('Nächster Schritt: Anfrage ablehnen oder Neue Anfrage.')
+    expect(antwortMitDingen('', o(['Anfrage ablehnen']), 'kraftstoff')).toContain('Nächster Schritt: Anfrage ablehnen oder den Grund beheben.')
+    expect(antwortMitDingen('', o(['Annehmen', 'Anfrage ablehnen']), 'kraftstoff')).toContain('Nächster Schritt: Annehmen.')
   })
 })

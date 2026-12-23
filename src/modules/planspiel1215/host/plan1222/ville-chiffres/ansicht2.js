@@ -4,6 +4,7 @@
 import { std, wannDe, schichtName, datumDe } from "./zeit.js";
 import { esc, marke, klapp, zeile, h4, satz, hinweis, schichtListe, schichtZeile, schichten, uhr } from "./ansicht.js";
 import { fensterTage } from "./vergleich.js";
+import { schrittSatz } from "./lage.js";
 
 // ---------- 6.6 ----------
 const tage = (x) => { const t = fensterTage(x.fenster); return t.von === t.bis ? datumDe(t.von) : `${datumDe(t.von)} bis ${datumDe(t.bis)}`; };
@@ -52,7 +53,7 @@ function knoten(x, M, offen, pre) {
 const ast = (titel, l, M, offen, pre) => h4(titel) + `<ol class="vc-baum">${l.map((x) => knoten(x, M, offen, pre)).join("")}</ol>`;
 export function warumSchichtInnen(W, M, offen, kaputt = false) {
   const z = W.zaehler, pre = "wa";
-  return zurueck + h4("Warum?") + `<div class="pl-liste">${zeile(schichtName(W.s), `${std(W.s.stunden * 60)} · ${z.geprueft} geprüft, ${z.offen} offen, ${z.unbekannt} nicht gelesen`, z.rot ? marke("rot", `${z.rot} ${z.rot === 1 ? "fehlt" : "fehlen"}`) : z.offen || z.unbekannt ? marke("warten", "offen") : marke("gut", "alles geprüft"))}</div>`
+  return zurueck + h4("Warum?") + `<div class="pl-liste">${zeile(schichtName(W.s), `${std(W.s.stunden * 60)} · ${z.geprueft} geprüft, ${z.offen} offen, ${z.unbekannt} nicht gelesen`, z.rot ? marke("rot", `${z.rot} ${z.rot === 1 ? "fehlt" : "fehlen"}`) : z.offen || z.unbekannt ? marke("warten", "offen") : marke("gut", "alles geprüft"))}</div>` + satz(schrittSatz(M.schritt(W.s)))
     + (W.ungelesenGraph ? hinweis(kaputt ? "Fahrzeuge, Betten und Material: nicht gelesen." : "Fahrzeuge, Betten und Material werden noch gelesen.") : "")
     + ast("Woher sie kommt", W.stamm, M, offen, pre) + ast("Was sie braucht, alles davon", W.braucht, M, offen, pre) + (W.ersatz ? ast("Wenn jemand fehlt", [W.ersatz], M, offen, pre) : "") + ast("Was daraus wird", W.danach, M, offen, pre)
     + (W.naechste && W.naechste.length ? h4("Wartet danach auf dasselbe") + `<div class="pl-liste">${W.naechste.map((x) => zeile(x.ding.name, `teilt: ${[...new Set(x.wege)].join(", ")}`, "", x.einsatz ? `data-vc-schicht="${esc(x.einsatz)}"` : "")).join("")}</div>` : "");
@@ -69,4 +70,4 @@ export const STIL2 = `.vc .pl-bau-n small.vc-heisst{margin-top:.125rem;font-styl
 .vc .vc-wahl button[aria-pressed="true"]{border-color:var(--akzent);font-weight:650;box-shadow:inset 0 0 0 1px var(--akzent)}.vc .vc-wahl button:disabled{opacity:.45;cursor:default}.vc .vc-zur{margin:.5rem 0}
 .vc .vc-baum{list-style:none;margin:0;padding:0 0 0 1.25rem}.vc .vc-kn{position:relative;padding:0 0 .25rem}.vc .vc-kn::before{content:"";position:absolute;left:-1.25rem;top:0;bottom:0;border-left:.125rem solid var(--linie)}.vc .vc-kn:last-child::before{bottom:auto;height:1.375rem}
 .vc .vc-kn::after{content:"";position:absolute;left:-1.5rem;top:1.0625rem;width:.625rem;height:.625rem;border-radius:50%;background:var(--tx-muted)}.vc .vc-kn.gut::after{background:var(--st-ok)}.vc .vc-kn.rot::after{background:var(--st-gefahr)}.vc .vc-kn.warten::after{background:var(--st-warn)}
-.vc .vc-kn .vc-k{border-top:0}.vc .vc-kn>.pl-hinweis{margin:0 0 .25rem}.vc .vc-kn:only-child::before{display:none}.vc [data-vc-schicht][aria-current]{outline:.125rem solid var(--akzent);outline-offset:-.125rem}.vc :is(.vc-wahl button,.vc-zur,button.pl-z):focus-visible{outline:.125rem solid var(--akzent);outline-offset:.125rem}`;
+.vc .vc-kn .vc-k{border-top:0}.vc .vc-kn>.pl-hinweis{margin:0 0 .25rem}.vc .vc-kn:only-child::before{display:none}.vc [data-vc-schicht][aria-current]{outline:.125rem solid var(--akzent);outline-offset:.125rem;border-radius:.5rem}.vc :is(.vc-wahl button,.vc-zur,button.pl-z):focus-visible{outline:.125rem solid var(--akzent);outline-offset:.125rem}`;

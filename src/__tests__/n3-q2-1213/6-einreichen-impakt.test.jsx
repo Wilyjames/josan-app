@@ -70,7 +70,7 @@ describe("③ la règle — heures, couverture", () => {
   it("sans collègue : la case se vide, le Soll n'est plus tenu → gefahr", () => {
     const i = einreichenImpakt({ antrag: T, week: woche(), unterkuenfte: [] });
     expect(i.schichten[0]).toMatchObject({ datum: "2026-12-16", baustelle: "Bf Talheim", stunden: 8, funktion: "300 SAS" });
-    expect(i.stundenSatz).toBe("8 Std. laut Plan (ohne Pause)");
+    expect(i.stundenSatz).toBe("8 Std. laut Plan (mit Pause)");
     expect(i.deckung).toMatchObject({ ton: "gefahr", sinkt: true, text: "Nach Genehmigung unter Bedarf: es fehlt 1 × 300 SAS (Soll 2 × 300 SAS)." });
   });
   it("collègue nommé : la couverture tient", () => {

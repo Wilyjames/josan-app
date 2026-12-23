@@ -37,7 +37,7 @@ export function ablaeufeBauen({ KH, ABL, stufen, deckel, folgen, fahrzeuge, prof
   const A = KH.ablaeufe, ix = new Map(A.map((a, i) => [a.id, i])), bereiche = {}
   for (const a of A) (bereiche[a.bereich] ||= { name: a.bereichName, zahl: 0 }).zahl++
   const katalog = A.map((a, i) => {
-    const o = { i, id: a.id, n: wort(a.name), b: a.bereich, s: a.schritte.map((s) => [wort(s.titel), s.funktion]) }, f = L(a.folgt).map((x) => ix.get(x)).filter((x) => x != null)
+    const o = { i, id: a.id, n: wort(a.name), b: a.bereich, s: a.schritte.map((s) => (s.macht && s.macht !== s.funktion ? [wort(s.titel), s.funktion, s.macht] : [wort(s.titel), s.funktion])) }, f = L(a.folgt).map((x) => ix.get(x)).filter((x) => x != null)
     if (f.length) o.f = f; if (a.lohn) o.l = 1; if (stufen && stufen[a.id] != null) o.st = stufen[a.id]; if (deckel && deckel[a.id] != null) o.dk = deckel[a.id]
     return o
   })
@@ -57,7 +57,7 @@ export function ablaeufeBauen({ KH, ABL, stufen, deckel, folgen, fahrzeuge, prof
   }
   const ABLAEUFE = { stand: new Date(jetzt).toISOString(), heute, kw: `KW ${kw}`,
     zahlen: { katalog: A.length, bereiche: Object.keys(bereiche).length, schritte: A.reduce((n, a) => n + a.schritte.length, 0), modelle: modelle.length, laufend: laufend ? laufend.length : null, links: links.length, folgen: folgen.length },
-    felder: { katalog: { i: 'Nummer', id: 'Schlüssel der App', n: 'Name', b: 'Bereich', s: 'Schritte [Titel, Profil]', f: 'löst aus (Nummern)', l: 'Lohn, geschlossen', st: 'eingestellte Stufe', dk: 'Obergrenze der Stufe' }, folgen: '[von, nach, Text des Signals, Lücke]' },
+    felder: { katalog: { i: 'Nummer', id: 'Schlüssel der App', n: 'Name', b: 'Bereich', s: 'Schritte [Titel, Profil, wer es macht, wenn dort System oder Jedes Profil steht]', f: 'löst aus (Nummern)', l: 'Lohn, geschlossen', st: 'eingestellte Stufe', dk: 'Obergrenze der Stufe' }, folgen: '[von, nach, Text des Signals, Lücke]' },
     profilOrt: Object.fromEntries([...Object.keys(PROFIL_ORT), 'system', 'jedes'].map((f) => [f, { name: f === 'system' ? 'Zwilling / System' : f === 'jedes' ? 'Jedes Profil' : f === 'mitarbeiter' ? 'Mitarbeiter' : profilName(f), ort: ortVon(f) }])),
     bereiche, laufend, modelle, links, folgenJeWeg: [...kant.values()].sort((a, b) => b.zahl - a.zahl), folgen: einzeln, katalog, ...(nichtGelesen.length ? { nichtGelesen } : {}) }
   return { ABLAEUFE, KHN: new Map(A.map((a, i) => [normId(a.id), i])) }

@@ -16,8 +16,12 @@ import { tt } from "../../i18n.js";
 // ============================================================
 export const vorschlagLaufMeldung = (r) => {
   if (r && r.aus) return { text: tt("Vorschläge sind ausgeschaltet."), ton: "warn" };
+  if (r && r.nichtGelesen) return { text: tt("Nicht gesucht: Plan oder Tankbelege sind nicht gelesen."), ton: "warn" };
   const abgelehnt = ((r && r.abgelehnt) || []).length;
   const kopf = `${tt("Neue Vorschläge")}: ${r.gesetzt} · ${tt("geprüfte Dokumente")}: ${r.geprueft}`;
+  // C2-BLOCKADEN 23.12 : la recherche au serveur dit aussi pourquoi elle n'a rien trouvé (les deux raisons les plus fréquentes)
+  const ohne = ((r && r.ohne) || []).slice(0, 2).map((o) => `${o.anzahl} × ${tt(o.grund)}`).join(", ");
+  if (ohne) return { text: `${kopf} · ${tt("kein Treffer")}: ${ohne}`, ton: r.gesetzt ? "ok" : "info" };
   return {
     text: abgelehnt ? `${kopf} · ${abgelehnt} ${tt("abgelehnt")}` : kopf,
     ton: abgelehnt ? "warn" : (r.gesetzt ? "ok" : "info"),

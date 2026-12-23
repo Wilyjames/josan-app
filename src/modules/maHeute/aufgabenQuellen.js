@@ -18,11 +18,14 @@ import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
 import { psaFuer } from "../../lib/psa.js";
 import { belegFehltSeitTagen } from "../kraftstoff/logic.js";
 import { gruppenServer } from "../chat/gruppen.js"; import { lesbarAn } from "../../lib/lesbarErledigt1215.js";
-import { lnRepository } from "../ln/repository.js";
+import { lnRepository } from "../ln/repository.js"; import { zeigen } from "../zwillingNeu/kern/zeigen.js";
 import { zeitenAufgaben, zeitenNachSchichtAn } from "./zeitenNachSchicht1223.js"; import { usePaletteSaatBereit } from "../ma-design/paletteSaat.js"; import { einStandAn } from "../zwillingMa/beiDir1222.js"; import { useEinStand } from "../zwillingMa/EinStand1222.jsx";
 
 /** Le contact d'Einweisung du Zusatz → le mot de la ligne (« Einweisung SAS »). */
 const EINWEISUNG_ART = { einweisung_sas: "SAS", einweisung_flapo: "FLAPO" };
+
+/** Le Profil grandit après l'ouverture : la section demandée reste sous les yeux jusqu'au calme, ou jusqu'au premier toucher. */
+const insProfil = (onProfil, anker) => { onProfil(anker); zeigen([], { stelle: anker }); };
 
 /** « Di., 10.11. » : le jour court de la palette (jamais l'ISO). */
 export function tagKurz(iso) {
@@ -149,7 +152,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     // comme FgVorschlaege qui préremplit abfahrtZeit par abfahrtEmpfohlen ; FIX-HEUTE A 18:02Z).
     if (fg.length) L.push({ id: "fg", g: 1, ic: "auto", ton: "gelb", verb: "Fahrgemeinschaft: Ich komme?", zahl: fg.length > 1 ? fg.length : null,
       sub: [tagKurz(fg[0].datum), fg[0].fahrer && fg[0].fahrer.name ? `${fg[0].fahrer.name} ${tt("fährt")}` : null, (fg[0].abfahrtZeit || fg[0].abfahrtEmpfohlen) ? `${tt("Abfahrt")} ${fg[0].abfahrtZeit || fg[0].abfahrtEmpfohlen}` : null].filter(Boolean).join(" · "),
-      ...(String(fg[0].datum || "").slice(0, 10) > berlinTagPlus(isoDay(zeit), 1) ? { due: `${tt("bis")} ${tagKurz(berlinTagPlus(String(fg[0].datum).slice(0, 10), -1))}`, heute: false } : { due: fgFrist(fg[0], zeit), heute: true }), tuer: onProfil ? () => onProfil("mitarbeiter-fahrgemeinschaft") : null });
+      ...(String(fg[0].datum || "").slice(0, 10) > berlinTagPlus(isoDay(zeit), 1) ? { due: `${tt("bis")} ${tagKurz(berlinTagPlus(String(fg[0].datum).slice(0, 10), -1))}`, heute: false } : { due: fgFrist(fg[0], zeit), heute: true }), tuer: onProfil ? () => insProfil(onProfil, "mitarbeiter-fahrgemeinschaft") : null });
     L.push(...hinten.filter((z) => (z.g ?? 1) === 0));
     const tank = tankUebersicht({ anfragen: kf.anfragen, jetzt: zeit });
     if (tank.fehlt.length) {
@@ -168,12 +171,12 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     L.push(...hinten.filter((z) => (z.g ?? 1) !== 0));
     // DÉCIDÉ A 08:54Z (prod aussi) : un jour sans Schicht, c'est le jour pour la pflegen → HEUTE & MORGEN ; sinon SPÄTER.
     if (verfuegbarkeitOffen(verf, me && me.id, zeit)) L.push({ id: "verfuegbarkeit", g: Array.isArray(heute) && heute.length ? 2 : 1, ic: "inbox", ton: "info", verb: "Verfügbarkeit pflegen",
-      sub: tt("Nächste 3 Wochen · im Profil"), due: "kein Termin", tuer: onProfil ? () => onProfil("ma-verfuegbarkeit") : null });
+      sub: tt("Nächste 3 Wochen · im Profil"), due: "kein Termin", tuer: onProfil ? () => insProfil(onProfil, "ma-verfuegbarkeit") : null });
     return { liste: aeltesteZuerst(L), erledigt: done };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [basis, basisErledigt, kf.anfragen, fgQ.data, gruppenQ.data, nurLesen, verf, psaq, anwesen, heute, mappe, aushaengeOffen, name, me, sd, zusatzFuer, ist]);
   // PLAN 22.12 (AU-4.2c, planspiel:plan_konzept_1222) : « bei dir » se compte UNE fois, pour Heute et pour « Mein digitaler Zwilling ». AUS : ein = null.
-  const ein = useEinStand({ an: einStandAn() && !nurLesen, aufgaben: liste, gelesen, person: (me && me.id) || "", zeit, tueren: { chat: onTab ? () => onTab("chat") : null, profil: onProfil } });
+  const ein = useEinStand({ an: einStandAn() && !nurLesen, aufgaben: liste, gelesen, person: (me && me.id) || "", zeit, tueren: { chat: onTab ? () => onTab("chat") : null, profil: onProfil ? (anker) => insProfil(onProfil, anker) : null } });
   if (ein) return { liste: ein.zeilen.map((z) => ({ ...z, id: `${z.id}-ein` })), erledigt, gelesen: gelesen && ein.bereit };   // « -ein » : la carte du même sujet reste à côté, la ligne aussi, sinon les deux nombres divergent
   return { liste, erledigt, gelesen };
 }

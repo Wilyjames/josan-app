@@ -77,6 +77,11 @@ describe("fix:planspiel_innen_grund_1222", () => {
     expect(m.nichtGelesen.map((x) => x.text)).toEqual(["Einweisungen: noch nicht in der App. Dafür gibt es noch keine eigene Liste.", "Unfälle: nicht gelesen. Keine Antwort, oder dein Profil darf diese Daten nicht lesen."]);
     for (const v of Object.values(OHNE_QUELLE)) expect(v.reparatur.length).toBeGreaterThan(20);
   });
+  it("I.5 (23.12) : le modèle 1222 lit les Einweisungen dans le Wochenplan ; s'il manque, c'est lui qui est dit, avec son motif", async () => {
+    banc({ stadt: () => [{ quelle: "leitstand", zustand: "nicht_gelesen", grund: "offline" }] });
+    const an = (k) => AN(k) || k === "planspiel:innen_modell_1222", q = await innenHalten("qm", async () => ({}), o({ an }));
+    expect(innenGrundDazu("qm", { nichtGelesen: [ng("einweisungen")] }, q, { an }).nichtGelesen[0].text).toBe("Einweisungen: nicht gelesen. Keine Verbindung.");
+  });
   it("un profil : ses écrans arrivent (la fonction manquait) ; ses domaines pas lus ne sont plus « 0 Einträge »", async () => {
     banc();
     const q = await innenHalten("profil", async () => ({}), o());

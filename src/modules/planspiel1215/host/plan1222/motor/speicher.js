@@ -8,11 +8,14 @@ import { motorModell } from "./modell.js";
 
 const schonGelesen = (app) => { try { return (app && app._q) || null; } catch { return null; } };
 export function motorSpeicher({ laden = () => import("./lesen.js"), uhr = Date.now, versteckt = () => typeof document !== "undefined" && document.hidden } = {}) {
-  let q = null, gelesen = null, modell = null, wer = { profil: "", namen: false, app: null }, zahl = 0, ab = null, uhrwerk = null, lauf = 0, tief = 0, schirme = undefined, werte = null;
+  let q = null, gelesen = null, modell = null, wer = { profil: "", namen: false, app: null }, zahl = 0, ab = null, uhrwerk = null, fristwerk = null, lauf = 0, tief = 0, schirme = undefined, werte = null;
   const hoerer = new Set();
   const rechnen = () => { modell = q ? motorModell({ ...q, innen: schirme ? schirme.innen : null, schichten: schirme ? schirme.schichten : null, schirmeLaden: schirme === undefined, folgen: (wer.app && wer.app.folgen) || null, werte }, { jetzt: uhr(), profil: wer.profil, namen: wer.namen }) : null; stellen(); for (const f of [...hoerer]) f(); };
   function stellen() {
-    clearTimeout(uhrwerk); uhrwerk = null;
+    clearTimeout(uhrwerk); uhrwerk = null; clearTimeout(fristwerk); fristwerk = null;
+    // une Frist se termine pendant qu'on regarde : recompté une fois, à cet instant, sans rien relire
+    const f = zahl && modell && modell.lauf.einspruch && modell.lauf.einspruch.length ? modell.lauf.einspruch[0].bis : null;
+    if (f != null && f - uhr() < 86400000) fristwerk = setTimeout(rechnen, Math.max(0, f - uhr()));
     const n = zahl && modell && modell.lauf.naechster ? modell.lauf.naechster.zeit : null; if (n == null) return;
     const los = () => { uhrwerk = setTimeout(() => { if (versteckt()) los(); else neu(); }, Math.max(60000, n + 60000 - uhr())); };
     los();
@@ -41,7 +44,7 @@ export function motorSpeicher({ laden = () => import("./lesen.js"), uhr = Date.n
       const anders = profil !== wer.profil, mehrNamen = !anders && namen && !wer.namen; wer = { profil, namen: namen || (!anders && wer.namen), app: app || wer.app }; zahl += 1; if (mit) tief += 1;
       if (zahl === 1 || anders) { if (anders) { q = null; modell = null; schirme = undefined; werte = null; } lesen(false); } else if (mit && schirme === undefined && q) lesenSchirme(); if (mehrNamen && q) rechnen();
       let da = true;
-      return () => { if (!da) return; da = false; zahl -= 1; if (mit) tief -= 1; if (!zahl) { lauf += 1; clearTimeout(uhrwerk); if (ab) ab(); ab = null; } };
+      return () => { if (!da) return; da = false; zahl -= 1; if (mit) tief -= 1; if (!zahl) { lauf += 1; clearTimeout(uhrwerk); clearTimeout(fristwerk); if (ab) ab(); ab = null; } };
     },
   };
 }

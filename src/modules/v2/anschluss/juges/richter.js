@@ -14,7 +14,7 @@
 //  · Jours en « AAAA-MM-JJ » (Berlin, déjà calculés par l'appelant) : aucune Date, aucun fuseau ici.
 //  `RICHTER_OHNE_LOHN` : les deux juges à la forme injectée de personal/lesen (personenLesen), pour anschlussLesen.
 // ============================================================
-import { funktionsCode } from "../../../../lib/funktionen.js";
+import { funktionsCode, mitStandardFunktion } from "../../../../lib/funktionen.js";
 import { scheinTitelPasst } from "../../../../lib/pflichten/scheinTitel.js";
 import { voraussetzungAuchVon } from "../../../verwaltung/sipo425.js";
 import { abwesenheitInKraft } from "../../../abwesenheit/regeln.js";
@@ -128,6 +128,7 @@ export const RICHTER_OHNE_LOHN = Object.freeze({
     const antraege = Array.isArray(quelle) ? quelle : quelle && quelle.antraege;
     return abwesendAm(ma, antraege, iso) === true ? Object.freeze({ abwesend: true }) : null;   // l'objet ne porte pas le motif
   },
+  traegtFunktion: (ma, code) => { const c = funktionsCode(code); return !!c && mitStandardFunktion((ma && ma.funktionen) || []).some((f) => funktionsCode(f) === c); },   // 23.12. : inscrite sur la fiche (pas de papier ici)
   nichtsErfasst, serverGesperrt,   // LOT 4g : lu seulement sous plan.sperre_serveur
   maPlanbar: maPlanbarOhneLohn,   // LOT 4c : le dossier personnel (juges/dokumente.js)
   // LOT 4d : hotfix:abdeckung_1214 — utilisés par personal/lesen SEULEMENT quand abdeckungAn (clé lue par echt.js)

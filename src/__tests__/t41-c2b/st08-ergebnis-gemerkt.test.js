@@ -24,6 +24,8 @@ vi.mock("../../lib/geld.js", () => ({ buildGeld: (...a) => geldBau(...a) }));
 vi.mock("../../modules/ln/erloesSchicht.js", () => ({ ERLOES_SCHICHT_QK: ["ez"], schichtRechnungKarte: () => null }));
 vi.mock("../../modules/ln/erloesSchichtRepository.js", () => ({ erloesSchichtRepository: { list: async () => [] } }));
 
+vi.mock("../../modules/ln/useRechnregEineQuelle1213.js", () => ({ useRechnregEineQuelle: (r) => r }));   // 23.12.2026 : identité stable prouvée dans statistik/__tests__/c2-offen-netto-1223
+
 const STAT = { laedt: false }; const QUELLEN = { data: {}, isLoading: false };
 const DATA = { weeks: [{ tag: "09.11-15.11.26", monday: "2026-11-09T00:00:00.000Z", blocks: [] }], stammdaten: { mitarbeiter: [] } };
 const ENTREES = { data: DATA, fin: {}, fuelwk: {}, rechnreg: {}, ist: {}, perioden: [{ periode: "woche", anker: "2026-11-09" }], befund: null };

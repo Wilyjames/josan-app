@@ -22,6 +22,7 @@ import { wirkungGemessen } from "../../../../zwillingRegler/q6/wirkung.js";
 import { globalSetzen, leererEntwurf } from "../../../../tagesbericht/netzSteuerung.js";
 import { werteVon } from "../../../../../lib/zwilling/reglerSimulation.js";
 import { schalterAn } from "../../../../../lib/schalterKarte.js";
+import { profilzielWirktAn } from "../../../../zwillingRegler/eineSeite/sollZieleRein.js";
 import { vorabRpc, REGEL } from "../../../../../lib/refusVorab1218.js";
 
 export const FRIST_WIRKUNG_SCHALTER = "planspiel:plan_konzept_1222";   // la même que dans 20261222170000
@@ -94,9 +95,10 @@ function soll(r, wert, { quellen, stand }) {
 function profilziel(r, wert, { stand }) {
   const [, , profil, ziel] = r.id.split("."), p = liste(stand && stand.profile).find((x) => x.key === profil), z = liste(p && p.ziele).find((x) => x.id === ziel);
   if (!z || zahl(z.faelle) == null) return nichts("Die offenen Fälle dieses Profils sind hier nicht gelesen.");
-  const vorher = zahl(r.heute.wert), ok = z.faelle <= wert;
-  return gut({ satz: `Heute offen: ${faelle(z.faelle)}. Mit diesem Wert ist das Ziel ${ok ? "erreicht" : "nicht erreicht"}.`,
-    saetze: [vorher != null && (z.faelle <= vorher) !== ok ? `Mit dem heutigen Wert ist es ${ok ? "nicht erreicht" : "erreicht"}.` : "Am Ergebnis ändert sich heute nichts.", "Wirkung in Stunden: nicht berechenbar."] });
+  // fix:profilziel_wirkt_1223 : ce qui compte contre le Soll, ce sont les cas en retard (ziele.js), comme sur « Meine Ziele » ; AUS : tous les cas ouverts, d'hier
+  const an = profilzielWirktAn() && zahl(z.spaet) != null, n = an ? z.spaet : z.faelle, vorher = zahl(r.heute.wert), ok = n <= wert;
+  return gut({ satz: `Heute ${an ? "zu spät" : "offen"}: ${faelle(n)}. Mit diesem Wert ist das Ziel ${ok ? "erreicht" : "nicht erreicht"}.`,
+    saetze: [vorher != null && (n <= vorher) !== ok ? `Mit dem heutigen Wert ist es ${ok ? "nicht erreicht" : "erreicht"}.` : "Am Ergebnis ändert sich heute nichts.", "Wirkung in Stunden: nicht berechenbar."] });
 }
 
 // ---------- FRISTEN ----------

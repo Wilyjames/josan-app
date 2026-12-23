@@ -13,7 +13,7 @@ import { leitstandPorten, refusText } from "../../zwillingRegler/leitstand/laden
 import { sollJeGliederVoll, anteileAusHistorie } from "../../zwillingRegler/leitstand/kette.js";
 import { BEDINGUNGEN } from "../../zwillingRegler/stundenKette.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { darfRegeln, lokalNein, NUR_LESEN } from "./rechte.js";
+import { darfRegeln, lokalNein, neinSatz, NUR_LESEN } from "./rechte.js";
 
 export const ID = "soll";
 export const RECHT = "sollRegeln";
@@ -172,7 +172,7 @@ async function alleJa({ geste, liste }, porten) {
  * @param o        { profil, rechte, porten } — porten : comme les écrans (porten || leitstandPorten())
  */
 export async function ja(eingabe = {}, { profil, rechte, porten = null } = {}) {
-  if (!darf(profil, rechte)) return lokalNein("42501", NUR_LESEN);
+  if (!darf(profil, rechte)) return lokalNein("42501", neinSatz(rechte, NUR_LESEN));
   const nein = pruefen(eingabe);
   if (nein) return lokalNein("22023", nein);
   if (eingabe.ziel === ALLE) return alleJa(eingabe, porten);

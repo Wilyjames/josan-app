@@ -16,7 +16,7 @@ describe('planspielFassung · direkt · verlauf', () => {
     const w = { baustelle: 'Musterstadt Gbf', tag: '2026-12-23', kw: 'KW 52', objekt: 'schicht:0-2' }
     expect(eins('bestaetigung', 'schicht_bestaetigt', { ref: { weekTag: WOCHE, schichtKey: 'b0:t2:p1' }, details: { maId: 'erika-beispiel' } })).toMatchObject({ ...w, person: 'Erika Beispiel', nach: 'einsatzleitung', gleis: 'g3', text: 'Schicht bestätigt: Musterstadt Gbf, Mi 23.12.2026' })
     expect(eins('bestaetigung', 'schicht_abgelehnt', { ref: { zuweisungRef: WOCHE + ':0:2:0' } })).toMatchObject(w)
-    expect(eins('plan', 'schicht_entfernt', { details: { schicht: WOCHE + '_0_2', funktion: 'Büp' } })).toMatchObject({ ...w, text: expect.stringMatching(/Büp$/) })
+    expect(eins('plan', 'schicht_entfernt', { details: { schicht: WOCHE + '_0_2', funktion: 'Büp' } })).toMatchObject({ ...w, text: 'Eine Person aus der Schicht genommen: Musterstadt Gbf, Mi 23.12. (Bahnübergangsposten). Der Platz ist offen.' })
     expect(eins('plan', 'schicht_entfernt', { details: { woche: '14.12-20.12.26', block: 0, tag: 2 } }).objekt).toBeUndefined()   // andere Woche: kein Ding dieser Woche
   })
   it('Lohn bleibt zu: kein Name, kein Wer, kein Inhalt, auch bei Bereichen, die nur roh so heißen', () => {

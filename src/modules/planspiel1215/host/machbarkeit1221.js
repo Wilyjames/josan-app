@@ -22,7 +22,7 @@ export const machbarkeitEchtAn = (an = schalterAn) => { try { return an(MACHBARK
 const TEILE = ["maDokumente", "dokumentTypen", "schulungen", "qualis"];
 const feld = (v) => (Array.isArray(v) ? v : null);
 /** Le dossier de l'état ; une part non lue = null (le calcul la dit « nicht gelesen »). Rien lu du tout : null. */
-export const dokumenteAus = (st) => (TEILE.some((k) => feld(st && st[k])) ? Object.fromEntries(TEILE.map((k) => [k, feld(st[k])])) : null);
+export const dokumenteAus = (st) => (TEILE.some((k) => feld(st && st[k])) ? { ...Object.fromEntries(TEILE.map((k) => [k, feld(st[k])])), ...(st.maFunktionen ? { maFunktionen: st.maFunktionen } : {}) } : null);
 /** Les postes qui manquent sur ces lignes : somme des `fehlt` des Lücken ; un nombre inconnu → null, jamais 0. */
 const fehlenVon = (zeilen, stand) => { const L = zeilen.filter((x) => x.status === stand.LUECKE).map((x) => x.fehlt); return L.every((n) => Number.isFinite(n)) ? L.reduce((a, b) => a + b, 0) : null; };
 /** Les lignes que le calcul n'a pas pu juger : jamais « alle deckbar » tant qu'il en reste. */

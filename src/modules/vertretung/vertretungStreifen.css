@@ -1,0 +1,4 @@
+/* C2-EINSTELLEN K3 — n'existe que clé rollen:vertretung_menue_1223 AN et un remplacement aujourd'hui. */
+.vt-streifen { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: .5rem 1rem 0; padding: .5rem .75rem; border: 1px solid var(--linie); border-left: .25rem solid var(--st-warn); border-radius: .5rem; background: var(--flaeche); color: var(--tinte); font-size: var(--fs-sm, .875rem); }
+.vt-streifen > span { flex: 1 1 14rem; }
+.vt-streifen .btn-ghost { width: auto; min-height: 2.75rem; }

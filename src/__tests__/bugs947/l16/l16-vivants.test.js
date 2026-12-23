@@ -361,7 +361,8 @@ describe("L16 · II — reparations gardees dans legacy/App.jsx et AuthGate.jsx"
   });
 
   it("A#35 — l'historique LN est trie par le lundi derriere le tag", () => {
-    expect(APP).toContain("verlauf.slice().sort((a,b)=>String(montagVonWeekTag(b.tag)||b.tag).localeCompare(String(montagVonWeekTag(a.tag)||a.tag)))");
+    // C2 23.12.2026 : String(Date) triait par « Mon Dec… » — l'ordre se lit maintenant sur la date (nachWoche, banc jahreswechsel-1223)
+    expect(APP).toContain("verlauf.slice().sort((a,b)=>nachWoche(b.tag,a.tag))");
     expect(APP).not.toContain("verlauf.sort((a,b)=>b.tag.localeCompare(a.tag))");
   });
 
@@ -411,7 +412,7 @@ describe("L16 · II — reparations gardees dans legacy/App.jsx et AuthGate.jsx"
   });
 
   it("A#53 — le bandeau Geld passe par wochenEinnahmen, avec le lundi", () => {
-    expect(APP).toContain("const rech=wochenEinnahmen({fin:normFin(fin),rechnreg,anrs,montag:revDate(week.monday)});");
+    expect(APP).toContain("const rech=wochenEinnahmen({fin:normFin(fin),rechnreg:regBez,anrs,montag:revDate(week.monday)});");
     expect(APP).not.toContain("const rech=(normFin(fin).rechnungen||[]).filter(r=>r.anr&&anrs.has(clean(r.anr))).reduce((s,r)=>s+(+r.betrag||0),0);");
   });
 

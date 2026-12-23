@@ -18,9 +18,9 @@ describe("K7 · la rue des autopilotes", () => {
   });
   it("rien lu : « nicht gelesen » ; le Netz sans son Verlauf : « nur zum Teil gelesen »", () => {
     const l = strasseModell({}, { jetzt: JETZT }); expect(l.ohneHaus).toBe(null); for (const h of l.haeuser) { expect(h.getan).toBe(null); expect(h.zeilen).toEqual(["nicht gelesen"]); }
-    const t = strasseModell({ ...probe(), netzVerlauf: null }, { jetzt: JETZT }); expect(t.haeuser[0].zeilen).toEqual(["nicht gelesen"]); expect(t.haeuser[0].getan).toBe(null); expect(t.haeuser[1].teil).toBe(false);
-    const o = autopilotModell({ ...probe(), netzVerlauf: null }, { jetzt: JETZT, ort: autopilotOrt("ap.netz") }); expect(o.haus.antwort).toMatch(/^Nicht gelesen, was er getan hat/); expect(o.teil).toBe(true); expect(o.haus.antwort).not.toMatch(/nichts ausgeführt|0 /);
-    const a = autopilotModell({ ...probe(), netzVerlauf: null }, { jetzt: JETZT, ort: autopilotOrt("org.haende") }); expect(a.haus.antwort).toMatch(/^Nur zum Teil gelesen: mindestens 1 Aktion in 28 Tagen/); expect(autopilotModell(probe(), { jetzt: JETZT, ort: autopilotOrt("org.haende") }).teil).toBe(false);
+    const t = strasseModell({ ...probe(), netzVerlauf: null, leitung: null }, { jetzt: JETZT }); expect(t.haeuser[0].zeilen).toEqual(["nicht gelesen"]); expect(t.haeuser[0].getan).toBe(null); expect(t.haeuser[1].teil).toBe(false);
+    const o = autopilotModell({ ...probe(), netzVerlauf: null, leitung: null }, { jetzt: JETZT, ort: autopilotOrt("ap.netz") }); expect(o.haus.antwort).toMatch(/^Nicht gelesen, was er getan hat/); expect(o.teil).toBe(true); expect(o.haus.antwort).not.toMatch(/nichts ausgeführt|0 /);
+    const a = autopilotModell({ ...probe(), netzVerlauf: null, leitung: null }, { jetzt: JETZT, ort: autopilotOrt("org.haende") }); expect(a.haus.antwort).toMatch(/^Nur zum Teil gelesen: mindestens 1 Aktion in 28 Tagen/); expect(autopilotModell(probe(), { jetzt: JETZT, ort: autopilotOrt("org.haende") }).teil).toBe(false);
   });
   it("les huit maisons sont les bâtiments ap.* de la ville, chacune son domaine", () => { const b = HAEUSER.map((id) => autopilotOrt(id).bereich); expect(new Set(b).size).toBe(8); for (const id of HAEUSER) expect(BEREICH[id.slice(3)]).toBeTruthy(); });
 });

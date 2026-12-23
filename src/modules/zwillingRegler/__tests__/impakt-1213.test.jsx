@@ -157,7 +157,7 @@ describe("⑤ Plan senden", () => {
     expect(i.oeffnet.some((e) => e.regel === "schicht_unbestaetigt")).toBe(true);
     expect(planSendenImpakt({ lage: { zuSenden: [], einsaetze: [] } })).toBeNull();
     expect(i.rot).toBe(0);   // « nicht bestätigt » est orange : rien ne passe au rouge par l'envoi lui-même
-    expect(impaktSatz(i)).toBe("2 Schichten · 16 Std. laut Plan · 5 Profile betroffen · 1 Punkt öffnet sich");
+    expect(impaktSatz(i)).toBe("2 Schichten · 16 Std. laut Plan mit Pause · 5 Profile betroffen · 1 Punkt öffnet sich");
   });
 });
 
@@ -202,7 +202,7 @@ describe("⑧ le rendu", () => {
     KARTE.an = new Set([MODUL_BAND_SCHALTER]);
     const html = r(h(ImpaktVorschau, { geste: "freigabe", f: FREIGABE, welt: {}, profil: "einsatzleiter", lektionen: [] }));
     expect(html).toContain('data-anker="zwilling.impakt"');
-    expect(html).toContain("2 Schichten · 16,5 Std. laut Plan · 4 Profile betroffen");
+    expect(html).toContain("2 Schichten · 16,5 Std. laut Plan mit Pause · 4 Profile betroffen");
     expect(html).toContain("nach Wirkung geordnet");
     expect(html).toContain("16,5 Std. ohne Besetzung");
     expect(html).not.toMatch(/<select|type="date"|undefined|null|NaN|_[a-z]+_/);
