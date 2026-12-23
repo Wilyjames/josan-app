@@ -60,7 +60,8 @@ const FAELLE = [
   ["konditionen-teamleiter", { drole: "teamleiter", tabZiel: { tab: "konditionen", t: 5 } }],
 ];
 // Empreinte mesurée sur la base b27562e58a (mêmes fichiers de banc, fichiers d'écran d'origine), TZ UTC et Europe/Berlin.
-const ECRAN_MD5_AUS = "ad4a853bd3fc277189bd5947e0f9563c";
+// A6, 23.12.2026 : ad4a853b… → a6a484db… : une seule différence, la phrase de tête du Lohn-Monat nomme aussi « 5 Leistungsnachweise fehlen », que la clôture du même écran comptait déjà.
+const ECRAN_MD5_AUS = "a6a484dbb9293b0fec8a4924b616ef9f";
 
 describe("AUS · l'écran rendu est celui d'avant, octet pour octet", () => {
   it("md5 des six rendus = la base", () => {

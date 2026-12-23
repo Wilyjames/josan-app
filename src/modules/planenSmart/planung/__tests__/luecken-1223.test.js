@@ -1,4 +1,5 @@
 // S6-PLANEN lot 2 — à qui est le vide, et la demande qui le comble. Données inventées.
+import { befundKarte } from "../../../zeitbefund/leser.js";
 import { describe, it, expect } from "vitest";
 import { unklarGruppen, istLuecken } from "../luecken.js";
 import { bittenBauen, bittenSenden, fristVorschlag, schichtVorbei } from "../../gemeinsam/bitte.js";
@@ -21,6 +22,13 @@ describe("Plan / Ist : à qui est le vide", () => {
       ist: { c: { von: "08:00", bis: "15:00" } }, maIdVon: (n) => (n === "Adel Muster" ? "ma1" : null), jetztMs: JETZT });
     expect(l).toMatchObject({ gelesen: true, gemessen: 1, kommt: 1, ohneUhr: 1, fehlt: 3 });
     expect(l.personen.map((p) => [p.name, p.maId, p.schichten.length])).toEqual([["Adel Muster", "ma1", 2], ["Ion Muster", null, 1]]);
+  });
+  it("A6 · weekEinsaetze ne porte pas de date : le lundi la donne ; storniert, malade ou absent ne doit pas d'heures", () => {
+    const w = (id, name, tag, o = {}) => ({ id, name, tag, von: "08:00", bis: "15:00", baustelle: "Nord", ...o }), montag = "2026-12-20T23:00:00.000Z";
+    const alle = [w("a", "Adel Muster", 0), w("s", "Adel Muster", 1, { status: "Storniert" }), w("k", "Dario Muster", 1), w("n", "Ion Muster", 1)];
+    expect(istLuecken({ einsaetze: alle, ist: {}, jetztMs: JETZT }).ohneUhr).toBe(3);                       // hier : « ohne lesbare Uhrzeit », et « alles da » à l'écran
+    const l = istLuecken({ einsaetze: alle, ist: {}, jetztMs: JETZT, montag, befund: befundKarte({ ist: {}, antraege: [{ id: "x", typ: "krank", name: "Dario Muster", von: "2026-12-22", bis: "2026-12-26", status: "genehmigt" }], durchfuehrung: {}, anwesen: { n: { st: "abwesend", grund: "krank" } } }) });
+    expect(l.ohneUhr).toBe(0); expect(l.personen.map((p) => [p.name, p.schichten[0].datum])).toEqual([["Adel Muster", "2026-12-21"]]);
   });
   it("Ist non lus : jamais « tout manque »", () => expect(istLuecken({ einsaetze: [e("a", "Adel Muster", 21)], ist: null, jetztMs: JETZT })).toMatchObject({ gelesen: false, fehlt: 0 }));
   it("une nuit finit le lendemain, à l'heure de Berlin", () => {
