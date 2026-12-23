@@ -80,6 +80,6 @@ describe("FLUX 21.12 · host/fluss1221.js", () => {
     expect(p3).toContain('if (!FL_AN.has(e.art)) g.classList.add("fluss-leise");');   // en sourdine, pas cachée
     expect(p3).toContain('localStorage.setItem(FL_SPEICHER, JSON.stringify([...FL_AN]))');
     expect(p3).not.toMatch(/<select/);
-    expect(sp).toContain("export const appDatenLaden = (app, ...r) => passationNach(app, datenLaden0(engagementAnlegen(flussAnlegen(app)), ...r));");   // la ligne entière : engagementAnlegen (planspiel:konzept_engagement_1221) autour du flux, passationNach (planspiel:ville_passation_1222 ; AUS : la promesse telle quelle) autour de la lecture
+    expect(sp).toContain("export const appDatenLaden = (app, ...r) => datenLaden0(engagementAnlegen(flussAnlegen(app)), ...r);");   // la ligne entière : engagementAnlegen (planspiel:konzept_engagement_1221) autour du flux ; la passation (planspiel:ville_passation_1222) se pose par plan1222/compte4/lots, plus ici
   });
 });
