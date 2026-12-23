@@ -2,8 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { FOLGEN, wasJetzt } from "../folgen.js";
 import { LESER } from "../leser/index.js";
-import { ALLE_FRAGEN, frageAntworten, darfFrage } from "../index.js";
-import { erkennen } from "../erkennen.js";
+import { darfFrage } from "../index.js";
 import { formulieren } from "../../../formulierung.js";
 import { gliedern } from "../../../lesart.js";
 import { DROLE_LABEL } from "../../../../roles.js";

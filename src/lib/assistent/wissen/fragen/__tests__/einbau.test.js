@@ -39,7 +39,9 @@ describe("S1-FRAGEN · Einbau", () => {
     expect([e.frage, e.antwort.datum, e.antwort.gemessen]).toEqual(["tageslage", "2026-12-16", true]);
     expect(frageStellen("Wer arbeitet nächste Woche?", chefin, welt()).antwort.kopf).toBe("KW 52 (21.12.2026 bis 27.12.2026): 1 Person arbeitet.");
     expect(frageStellen("Wer ist morgen auf Gleis Beispiel?", chefin, welt()).antwort.kopf).toBe("Donnerstag, 17.12.2026 auf Gleis Beispiel: 2 Personen arbeiten.");
-    expect(frageStellen("Wer ist nächste Woche frei?", chefin, welt()).antwort.zeilen.map((z) => z.text)).toEqual(["Max Muster"]);
+    // 23.12.2026 : Max ist am 22. krank gemeldet, also nicht frei ; dieselbe Antwort, wenn der Server nur « abwesend » schickt.
+    for (const typ of ["krank", "abwesend"]) { const w = welt(); w.antraege = w.antraege.map((x) => (x.typ === "krank" ? { ...x, typ } : x)); expect(frageStellen("Wer ist nächste Woche frei?", chefin, w).antwort.zeilen).toEqual([]); }
+    { const w = welt(); w.antraege = w.antraege.filter((x) => x.typ === "urlaub"); expect(frageStellen("Wer ist nächste Woche frei?", chefin, w).antwort.zeilen.map((z) => z.text)).toEqual(["Max Muster"]); }
     expect(frageStellen("Wer arbeitet morgen?", { drole: "ohne" }, welt()).refus).toBeTruthy();
   });
   it("AN: erst lesen, dann antworten, nur einmal je Quelle; dann die Fortsetzung", async () => {
