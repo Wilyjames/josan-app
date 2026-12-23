@@ -1,4 +1,6 @@
 // S1-FRAGEN · Koordination : une vraie réponse par question, les cases dites respectées, les refus dits. Noms inventés.
+import { entscheidungenFuer } from "../../../../entscheidungen.js";
+import * as F from "../../../../../data/backendFlag.js";
 import { describe, it, expect } from "vitest";
 import { fragenStellen, frageAntworten } from "../index.js";
 import { welt } from "./welt.js";
@@ -28,7 +30,20 @@ describe("S1-FRAGEN · Koordination", () => {
   it("koo-f4: nicht gemessen ist keine Null; ein gemessener Fall steht da", () => {
     const f = "Welche Entscheidung wartet auf die Geschäftsführung?"; expect(frag(f).antwort.gemessen).toBe(false); expect(frag(f).antwort.grenze).toContain("keine Null");
     const w = welt(); w.file = { berichtKritisch: [{ id: "b1", titel: "Muster" }], lohnAbrechnungUngesehen: 0 };
-    const e = frag(f, chefin, w); expect(e.antwort).toMatchObject({ gemessen: true, kopf: "1 Entscheidung wartet auf die Geschäftsführung." }); expect(text(e)).toContain("Kritischer Bericht");
+    const e = frag(f, chefin, w); expect(e.antwort).toMatchObject({ gemessen: true, kopf: "1 Entscheidung wartet in deiner Liste, sie ist kritisch." }); expect(text(e)).toContain("Kritischer Bericht");
+  });
+  it("koo-f4: wer nicht alles sehen darf, liest nie « nichts », und wer es sieht, steht da", () => {
+    const vor = { ...F.readFromKarte() }; F._readFromFuerBank({ ...vor, "entscheidungen:nur_recht": "an" });   // so steht es im Betrieb
+    const f = "Welche Entscheidung wartet auf die Geschäftsführung?", w = welt(); w.file = { berichtKritisch: [], lohnAbrechnungUngesehen: 0 };
+    const leer = frag(f, { drole: "qm", person: null }, w).antwort; expect(leer.gemessen).toBe(false); expect(leer.kopf).toBe("Was auf die Geschäftsführung wartet, siehst du mit deinem Profil nicht vollständig."); expect(leer.grenze).toContain("Sehen können es: Geschäftsführung");
+    w.file = { berichtKritisch: [{ id: "b1", titel: "Muster" }], lohnAbrechnungUngesehen: 0 };
+    const voll = frag(f, { drole: "qm", person: null }, w).antwort; expect(voll.kopf).toBe("1 Entscheidung wartet auf die Geschäftsführung, sie ist kritisch."); expect(voll.grenze).toContain("Du siehst nicht alles");
+    w.file = { berichtKritisch: [], lohnAbrechnungUngesehen: [] }; const gf = frag(f, chefin, w).antwort; expect(JSON.stringify(gf)).not.toMatch(/siehst du/); F._readFromFuerBank(vor);
+  });
+  it("koo-f4: die Geschäftsführung liest dieselbe Zahl wie ihr Schirm « Entscheidungen », mit wer zuständig ist", () => {
+    const w = welt(); w.file = { berichtKritisch: [{ id: "b1", titel: "Muster" }], lohnAbrechnungUngesehen: 0, todosBlockiert: [{ id: "a1", titel: "Muster" }] };
+    const n = entscheidungenFuer("chefin", w.file).filter((e) => !e.nichtGemessen).length, a = frag("Welche Entscheidung wartet auf die Geschäftsführung?", chefin, w).antwort;
+    expect(n).toBeGreaterThan(1); expect(a.zeilen).toHaveLength(n); expect(a.kopf).toBe(`${n} Entscheidungen warten in deiner Liste, davon 1 kritisch.`); expect(JSON.stringify(a.zeilen)).toContain("zuständig: ");
   });
   it("koo-f5: ordnet, erfindet keine Grenze", () => {
     const e = frag("Wer hat zu viele Aufgaben?"); expect(e.antwort.kopf).toBe("Am meisten hat Geschäftsführung: 3 offene Aufgaben, 1 überfällig."); expect(e.antwort.grenze).toContain("Eine feste Grenze");

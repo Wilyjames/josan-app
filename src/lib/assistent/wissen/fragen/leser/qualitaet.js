@@ -36,7 +36,9 @@ function eigene(x, a, id) {
 const passt = (x) => (k) => istOrt(x, k.ort) && (!x.f.auftrag || klein(k.ort).includes(klein(x.f.auftrag)));
 const ungelesen = (titel) => nichtGelesen(titel, "Das Register der Abweichungen konnte gerade nicht gelesen werden. Das ist keine Null.", ABW);
 const wo = (x) => (x.f.baustelle || x.f.auftrag ? ` auf ${x.f.baustelle || x.f.auftrag}` : "");
-const karte = (k, mitOrt = true) => ({ text: `${k.titel || "Ohne Titel"}: ${[mitOrt ? k.ort : "", NK_STATUS_WORT[k.stand] || k.stand, k.schwere ? `Schwere ${klein(NK_SCHWERE_WORT[k.schwere] || k.schwere)}` : "noch nicht bewertet", datum(k.erfasstAm) ? `erfasst am ${datum(k.erfasstAm)}` : ""].filter(Boolean).join(", ")}`, ziel: ABW });
+const karte = (k, mitOrt = true, dazu = "") => ({ text: `${k.titel || "Ohne Titel"}: ${[mitOrt ? k.ort : "", NK_STATUS_WORT[k.stand] || k.stand, k.schwere ? `Schwere ${klein(NK_SCHWERE_WORT[k.schwere] || k.schwere)}` : "noch nicht bewertet", datum(k.erfasstAm) ? `erfasst am ${datum(k.erfasstAm)}` : "", dazu].filter(Boolean).join(", ")}`, ziel: ABW });
+/** Warum sie noch offen ist : eine Maßnahme über der Frist, die Wirksamkeit, sonst die fehlende Ursache. */
+const stehtWarum = (x, a, k) => { const n = liste(x.welt.abweichungen).find((y) => txt(y.id) === k.id) || {}; return a.ueberfaellig.some((m) => m.id === k.id) ? "eine Maßnahme ist über der Frist" : a.wirksamkeitOffen.some((m) => m.id === k.id) ? "die Wirksamkeit ist noch nicht geprüft" : !n.ursache ? "die Ursache ist noch nicht eingetragen" : ""; };
 const nachSchwere = (a, b) => rang(a) - rang(b) || txt(a.erfasstAm).localeCompare(txt(b.erfasstAm));
 
 // ---------- Nachweise ----------
@@ -64,7 +66,7 @@ export const QUALITAET = {
       const z = x.f.zeit.genannt ? zeitraum(x.f) : null, l = a.offen.filter(passt(x)).filter((k) => !z || inZeit(k.erfasstAm, z)).sort(nachSchwere), hoch = l.filter((k) => k.schwere === "hoch").length;
       const wann = z ? `${z.wort}: ` : "";
       if (!l.length) return satz(`${wann}Es ist keine Abweichung offen${wo(x)}.`, [], { ziel: ABW });
-      return satz(`${wann}${zahlWort(l.length, "Abweichung ist", "Abweichungen sind")} offen${wo(x)}${hoch ? `, ${hoch} davon mit hoher Schwere` : ""}.`, l.map((k) => karte(k, !x.f.baustelle)), { ziel: ABW });
+      return satz(`${wann}${zahlWort(l.length, "Abweichung ist", "Abweichungen sind")} offen${wo(x)}${hoch ? `, ${hoch} davon mit hoher Schwere` : ""}.`, l.map((k) => karte(k, !x.f.baustelle, stehtWarum(x, a, k))), { ziel: ABW });
     },
   },
   "qm-f2": {

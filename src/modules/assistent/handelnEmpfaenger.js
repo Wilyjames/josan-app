@@ -153,7 +153,7 @@ function planBefehl(befehl, satz, welt, jetzt) {
   const namen = personen.map((p) => p.name); const args = { was, personen: namen, iso, person: namen.join(" und "), ort: null, zeit: { datum: { jahr: Number(iso.slice(0, 4)), monat: Number(iso.slice(5, 7)), tag: Number(iso.slice(8, 10)) } }, funktion: null };
   const r = tauschPlaetze({ weeks: wochenVon(welt), args, stammdaten: sd });
   const wohin = r.ok ? [[r.a.name, r.pb], [r.b.name, r.pa]].map(([n, p]) => `${n}: ${p.baustelle} (${txt(p.z.funktion) || "ohne Funktion"})`) : [];
-  return { ...befehl, titel, gruppe: { art: GRUPPE.TAUSCH, args }, wartetAufJa: true, blockiert: true, entwurf: { art: "schicht", zeilen: [["Person", namen.join(" und ")], ["Wann", anzeigeTag(iso)]] }, pruefungen: [{ art: "tausch", stand: "offen", text: "Der Tausch wird geprüft …" }],
+  return { ...befehl, titel, gruppe: { art: GRUPPE.TAUSCH, args }, wartetAufJa: true, blockiert: true, entwurf: { art: "schicht", zeilen: [["Person", namen.join(" und ")], ["Wann", anzeigeTag(iso)]] }, pruefungen: [{ art: "tausch", stand: "offen", laeuft: true, text: "Der Tausch wird geprüft …" }],
     auftrag: { ...befehl.auftrag, titel, schritte: [{ ...s0, args, text: `${namen.join(" und ")} am ${anzeigeTag(iso)} im Plan tauschen` }],
     vorschau: [...wohin, "Beide Zeilen im Wochenplan in einem Schritt schreiben", "Den Vorgang im Verlauf eintragen"] } };
 }
@@ -171,7 +171,7 @@ export function empfaengerBefehl(befehl, satz, { welt = null, jetzt = new Date()
   const text = nachrichtText(satz);
   return { ...befehl, gruppe: { art, satz: txt(satz), text }, wartetAufJa: true, blockiert: true,
     ...(ANSICHT[art] && art !== GRUPPE.TEAM ? { schirm: ANSICHT[art] } : null),
-    entwurf: { art: "nachfassen", zeilen: text ? [["Text", text]] : [] }, pruefungen: [offen("Empfänger werden gelesen …")] };
+    entwurf: { art: "nachfassen", zeilen: text ? [["Text", text]] : [] }, pruefungen: [{ ...offen("Empfänger werden gelesen …"), laeuft: true }] };
 }
 
 /**

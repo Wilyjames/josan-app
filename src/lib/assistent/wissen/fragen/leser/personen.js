@@ -3,11 +3,12 @@
 import { laeuftAbListe, nichtPlanbar, sperrGrundText, schulungenAngereichert, psaBestellungenSumme, istMedizinisch } from "../../../../../modules/verwaltung/logic.js";
 import { resturlaubJeName } from "../../../../../modules/abwesenheit/resturlaub.js";
 import { abwesenheitUnentschieden } from "../../../../../modules/abwesenheit/logic.js";
-import { antraegeFuer, antragWartetAufEntscheidung, typInfo } from "../../../../../modules/antraege/logic.js";
+import { antraegeFuer, antragWartetAufEntscheidung, typInfo, sichtbarTyp, ANTRAG_TYP } from "../../../../../modules/antraege/logic.js";
 import { einweisungFehltListe } from "../../../../smart/qmQuellen.js";
 import { unterweisungStand } from "../../../../unterweisung-stand.js";
 import { funktionsLabel } from "../../../../funktionen.js";
-import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit } from "../werkzeug.js";
+import { BUERO_PROFILE } from "../../szenario.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { gleicherName } from "../../../../format.js";
 
@@ -96,17 +97,21 @@ export const PERSONEN = {
     },
   },
   "pers-f6": {
-    titel: "Offene Anträge", quelle: "Anträge (Abwesenheit, Schicht-Tausch und andere)", braucht: ["antraege", "sonstige"],
+    titel: "Offene Anträge", quelle: "Anträge (Abwesenheit, Schicht-Tausch und andere)", braucht: ["antraege", "sonstige"], gern: ["plan"],
     leser(x) {
       const ziel = { view: "antr" }, alle = antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && antragWartetAufEntscheidung(a.status) && istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
       // Une avance est de la paie : comptée à part, sans nom (la règle du Planspiel : direkt/profile/zaehlen.js, « Lohn » à part).
       const vorn = alle.filter((a) => a.typ !== "vorschuss"), lohn = alle.length - vorn.length;
       const abw = x.q.antraege.filter((a) => lebt(a) && abwesenheitUnentschieden(a.status) && istPerson(x, a.name, a.maId || a.mitarbeiterId));
-      const andere = vorn, grenze = ["Beträge und Gründe nenne ich hier nicht.", lohn ? `Dazu ${zahlWort(lohn, "Antrag", "Anträge")} aus dem Lohn, hier nicht gezählt.` : ""].filter(Boolean).join(" ");
+      const verdeckt = (p) => ANTRAG_TYP.some((t) => !sichtbarTyp(p, t)), zu = verdeckt(x.drole) ? `Andere Anträge, zum Beispiel Schicht-Tausch, siehst du nicht. ${sehenKann(BUERO_PROFILE.filter((p) => !verdeckt(p)), x.drole, "pers-f6")}` : "";
+      const andere = vorn, grenze = ["Beträge und Gründe nenne ich hier nicht.", zu, lohn ? `Dazu ${zahlWort(lohn, "Antrag", "Anträge")} aus dem Lohn, hier nicht gezählt.` : ""].filter(Boolean).join(" ");
       const wort = (a) => (["urlaub", "krank", "abwesend"].includes(a.typ) ? "Abwesenheit" : a.typ === "zeit" || a.typ === "zeitmeldung" ? "Zeitmeldung" : "Antrag");
-      const zeilen = [...abw.map((a) => ({ seit: txt(a.createdAt || a.ts), text: `${txt(a.name) || "ohne Namen"}: ${wort(a)}${a.von ? ` ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}` : ""}` })),
+      // Pourquoi ça presse : la personne est encore au plan ces jours-là.
+      const imPlan = (a) => { const von = txt(a.von).slice(0, 10), bis = txt(a.bis || a.von).slice(0, 10); if (!von) return ""; const n = einmal(schichtenIn(x, { von, bis }).filter((e) => (txt(e.maId) && txt(a.maId || a.mitarbeiterId) ? txt(e.maId) === txt(a.maId || a.mitarbeiterId) : gleicherName(e.name, a.name))).map((e) => e.iso)).length; return n ? `, steht an ${zahlWort(n, "Tag", "Tagen")} noch im Wochenplan` : ""; };
+      const zeilen = [...abw.map((a) => ({ seit: txt(a.createdAt || a.ts), text: `${txt(a.name) || "ohne Namen"}: ${wort(a)}${a.von ? ` ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}` : ""}${imPlan(a)}` })),
         ...andere.map((a) => ({ seit: txt(a.createdAt || a.ts), text: `${txt(a.name || a.maName) || nameVon(x, a.mitarbeiterId || a.maId)}: ${typInfo(a.typ).label}` }))]
-        .sort((a, b) => a.seit.localeCompare(b.seit)).map((l) => ({ text: `${l.text}${l.seit ? `, eingegangen ${zeitpunkt(l.seit)}` : ""}`, ziel }));
+        .sort((a, b) => a.seit.localeCompare(b.seit)).map((l) => ({ text: `${l.text}${l.seit ? `, eingegangen ${zeitpunkt(l.seit)}${wartetSeit(x, l.seit) ? `, ${wartetSeit(x, l.seit)}` : ""}` : ""}`, ziel }));
+      if (!zeilen.length && zu) return siehtNicht("Die offenen Anträge", `Zu Abwesenheiten wartet keiner. ${zu}`, ziel);
       if (!zeilen.length) return satz("Kein Antrag wartet auf eine Entscheidung.", [], { ziel, ...(lohn ? { grenze } : {}) });
       return satz(`${zahlWort(zeilen.length, "Antrag wartet", "Anträge warten")} auf eine Entscheidung.`, zeilen, { ziel, grenze });
     },

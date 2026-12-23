@@ -2,7 +2,7 @@
 // Le compte d'une personne n'est jamais dit : ni solde, ni montant dû, ni retenue. La source ne les rend même pas.
 import { belegFehlt, belegFehltSeitTagen, betragDerAnfrage, anfrageZeitpunkt, kraftstoffProBaustelle, baustellenkaesten, rueckzahlungsFaelle, istGenehmigt } from "../../../../../modules/kraftstoff/logic.js";
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT } from "../../../../../modules/kraftstoff/plausibilitaet.js";
-import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagVon, txt, liste, lebt, einmal, euro, nameVon } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagVon, txt, liste, lebt, einmal, euro, nameVon, wartetSeit } from "../werkzeug.js";
 
 const FUEL = { view: "fuel" };
 const tag = (a) => { const t = anfrageZeitpunkt(a); return t ? (/T12:00:00$/.test(t) ? t.slice(0, 10) : tagVon(t)) : ""; };
@@ -21,7 +21,7 @@ export const KRAFTSTOFF = {
     leser(x) {
       const { l, wo } = auswahl(x), offen = l.filter((a) => a.status === "eingereicht").sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
       return satz(offen.length ? `${wo}${zahlWort(offen.length, "Tankanfrage wartet", "Tankanfragen warten")} auf eine Entscheidung.` : `${wo}Keine Tankanfrage ist offen.`,
-        offen.map((a) => ({ text: `${wer(x, a)}: ${[wofuer(a), betragDerAnfrage(a) ? "" : "ohne Betrag", datum(tagVon(a.createdAt)) && `eingereicht am ${datum(tagVon(a.createdAt))}`].filter(Boolean).join(", ")}`, ziel: FUEL })), { ziel: FUEL, grenze: "Beträge nenne ich hier nicht." });
+        offen.map((a) => ({ text: `${wer(x, a)}: ${[wofuer(a), betragDerAnfrage(a) ? "" : "ohne Betrag", datum(tagVon(a.createdAt)) && `eingereicht am ${datum(tagVon(a.createdAt))}`, wartetSeit(x, a.createdAt)].filter(Boolean).join(", ")}`, ziel: FUEL })), { ziel: FUEL, grenze: "Beträge nenne ich hier nicht." });
     },
   },
   "fuel-f2": {

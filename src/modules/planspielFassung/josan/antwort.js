@@ -29,10 +29,12 @@ export function wegTitel(o) {
   const nf = L(o.wahl).filter((s) => s.fz && s.fz.art !== 'bleibt').length, p = L(o.p).length, f = L(o.f).length
   return [p ? (p === 1 ? '1 Person springt ein' : p + ' Personen springen ein') : '', f ? (f === 1 ? '1 Fahrzeug wechselt' : f + ' Fahrzeuge wechseln') + (nf > f ? ` (in ${nf} Schichten)` : '') : ''].filter(Boolean).join(', ') || o.titel
 }
+/** « für 200 zulässig, noch zu bestätigen: kein Nachweis … » se contredit : la raison seule, jamais « zulässig » (COORD4, 23.12 ; la même règle que wochenVorschlag.js). */
+const ohneUrteil = (t) => String(t || '').replace(/^für [^,;]+ zulässig, noch zu bestätigen: /u, '').replace(/^(für [^,;]+) zulässig, /u, '$1 ').replace(/^zulässig, aber die Schicht/u, 'Die Schicht')
 /** Un Weg du moteur en une carte : heures, personne, véhicule, trajet, lit, Nachweis, matériel. */
 export function wegKarte(o, i, { D1, ged = null }) {
   const W = L(o.wahl), bes = W.flatMap((w) => L(w.bes)), NM = (p) => (L(D1.ma)[p] || {}).n || 'Name nicht gelesen', FZ = (f) => (L(D1.o)[f] || {}).n || 'Fahrzeug', fz = W.filter((w) => w.fz && w.fz.art !== 'bleibt')
-  const p = ein(bes.map((b) => (b.p >= 0 ? `${NM(b.p)} (${b.fn})` : ''))), gr0 = ein(bes.flatMap((b) => L(b.gr))), ohneN = gr0.filter((t) => /kein Nachweis für|Nachweis für .* abgelaufen/.test(t)), gr = [...ohneN, ...gr0.filter((t) => !ohneN.includes(t))], mat = ein(W.map((w) => MAT[w.mat])), erf = ein(W.flatMap((w) => L(w.bes).map((b) => { const t = b.p >= 0 ? erfahrungSatz(ged, b.p, w.b) : null; return t && `${NM(b.p)} ${t}` }))), ohneWort = (t) => String(t || '').replace(/^Fahrt nicht/, 'nicht')
+  const p = ein(bes.map((b) => (b.p >= 0 ? `${NM(b.p)} (${b.fn})` : ''))), gr0 = ein(bes.flatMap((b) => L(b.gr)).map(ohneUrteil)), ohneN = gr0.filter((t) => /kein Nachweis für|Nachweis für .* abgelaufen/.test(t)), gr = [...ohneN, ...gr0.filter((t) => !ohneN.includes(t))], mat = ein(W.map((w) => MAT[w.mat])), erf = ein(W.flatMap((w) => L(w.bes).map((b) => { const t = b.p >= 0 ? erfahrungSatz(ged, b.p, w.b) : null; return t && `${NM(b.p)} ${t}` }))), ohneWort = (t) => String(t || '').replace(/^Fahrt nicht/, 'nicht')
   return { name: `Weg ${ABC[i]}: ${wegTitel(o)}`, pastille: stdM(o.ger), zeile: [
     ende(o.satz),
     p.length ? `Wer: ${viele(p)}.` : '',
