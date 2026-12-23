@@ -135,7 +135,7 @@ Téléphone neuf (mémoire vidée), un Sakra en Schicht à 10:00, 360 px, onze s
 | Fahrgemeinschaft, Unterkunft | la ligne disparaît sans un mot | « Fahrgemeinschaft: nicht geladen » | FAIT |
 | Team (points ouverts), Anträge | « Offene Punkte nicht geladen » | inchangé | déjà juste |
 | Stammdaten | « Deine Daten konnten nicht geladen werden » | inchangé | déjà juste |
-| ma_checkin_status, Termine, Dokumente (coupés ensemble) | Dokumente « noch nicht bekannt » ; la bande « Unterwegs » annonce « Kein Netz » alors que le réseau est là | inchangé | MANQUE : le mot « Kein Netz » |
+| ma_checkin_status, Termine, Dokumente (coupés ensemble) | Dokumente « noch nicht bekannt » ; la bande « Unterwegs » annonce « Kein Netz » alors que le réseau est là | « Die Dokumente lassen sich gerade nicht lesen, und auf diesem Gerät liegt keine Mappe von heute. » (f94a818cffb) | FAIT à 360 ; Dokumente coupés seuls |
 | gros paquet du départ, Aushänge, chats, Ist, cloche | aucun texte faux vu ; le bandeau « Nicht alles geladen » | inchangé | rien à faire vu |
 
 D20 depuis Plan et D22 (« Schichten warten », « Wochenplan bestätigen », compte d'Einsätze) : FAIT, MA-RECETTE BON sur 1d5b303d759.

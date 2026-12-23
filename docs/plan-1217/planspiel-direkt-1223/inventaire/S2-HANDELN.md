@@ -48,3 +48,10 @@ Clé du lot : `josan:zwilling_eins_1223` (AUS = hier). Base lue : `c8df5beecde`.
 | Sans compte : dit avant le oui | migration 20261223306000, `ohne-konto-pglite.test.js`, `vor-dem-ja.mjs` |
 | Carte « wird geprüft », plus de « zulässig » | `AuftragKarte.jsx`, `planspielFassung/josan/antwort.js`, `worte-1223.test.jsx` |
 | « wenn … ausfällt » : une durée, une liste (a133db0f257) | `wissen/szenario.js`, `josan/kopf.js`, `ausfall-alle-1223.test.js`, `ausfall-alle.mjs` |
+| « 5 ou 104 décisions » : l'écran suit la file du serveur, Josan dit « Bisher » (88bf39e3946) | `Entscheidungsfeld.jsx`, `fileUnterwegs` (`lib/entscheidungen.js`), `datei-vom-server-1223.test.jsx`, `liste-gleich.mjs` |
+| Josan en sombre, à 768 et à 600 | `app-bank.mjs`, `styles.js` (barre du bas) |
+| Diagnose connaît la page du Leitwerk | `diagnose/sammler.js`, `praefix-seite-1223.test.js` |
+| L'Einsatzleitung règle depuis le Leitwerk (a73f82831e2) | `regler/lesen.js`, `form/rest.js`, `einsatz-uebernehmen-live.mjs` |
+| Les 36 réglages lus (e41cb997c77) | `heute-lesen.sql`, `heute-lesen-pglite.test.js` |
+| « Nächste Woche » dans la simulation (patch de `seite/`) | `S2-HANDELN-naechste-woche-seite.diff`, `test-54`, `test-54b` |
+| Année, semaine et date dans le calendrier de la page | `c4/s2-kalender-1223`, `test-55-kalender` |

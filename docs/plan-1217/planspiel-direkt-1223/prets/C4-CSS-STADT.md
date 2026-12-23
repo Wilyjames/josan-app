@@ -1,5 +1,15 @@
 # CSS de la page de la ville (CSS-BUERO, compte 4)
 
+## PRÊT, lot 3 : `prets/C4-CSS-STADT-3.patch` (un seul fichier, `klar.js`)
+« eine Helfer fällt aus » devient « ein Helfer fällt aus », la même règle que dans « Mein digitaler Zwilling ». Vu dans la Simulation. Épreuves 28, 52-name et 53 vertes ; 07 (5 points) et 50 (52/53) rouges pareil sans mon lot.
+
+## Regardé, rien à corriger
+**Visite guidée** : parcourue en entier dans la page directe, huit stations, à 360 × 740 et 1440 × 900. Chaque texte se lit, rien n'est couvert, la vue d'avant revient, aucune erreur.
+
+## Vitesse au doigt
+Mesuré ici à 390, processeur ralenti 4 fois : Verlauf, Simulation, Vorschau, Suche sous 150 ms ; maison 155 à 190, Legende 135 à 210, Vollbild 170 à 230. La machine varie de 30 %.
+Essayé, **sans gain prouvé, donc pas livré** : écrire autrement 29 règles que le navigateur essaie sur chaque élément (rendu identique, prouvé sur 80 000 éléments, mais pas plus rapide). Ne pas refaire. Le reste vient du programme, qui redessine 5 à 15 fois par geste : c'est là qu'il faut chercher, pas dans les feuilles.
+
 ## PRÊT, lot 2 : `prets/C4-CSS-STADT-2.patch` (après le lot 1)
 Des feuilles de style seulement. Regardé : dix maisons, neuf sortes de cartes, les fenêtres, à 360, 768 et 1440.
 
@@ -30,8 +40,7 @@ Se pose sur `seite/` du bus avec `git apply` (essayé sur l'état du 23.12., 19:
 **Pas joué** : la série entière, un vrai téléphone, les vraies données.
 
 ## Vu, pas du CSS
-- « eine Helfer fällt am … aus » : « ein Helfer ». Pour S5 (phrases claires).
 - « Die App hat nicht geantwortet. Es ist nichts passiert. » porte une coche verte.
 
 ## Suite
-Doigt sous 150 ms ; règles du téléphone à nettoyer ; visite guidée en entier.
+Retirer les vieilles règles remplacées ; les fenêtres rares ; les textes longs à 768.

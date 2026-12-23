@@ -216,3 +216,5 @@ Ouvert : « Bestätigte Schichten ohne Leistungsnachweis » vu à 3 puis à 9 se
 ### Suite : `c4/h98-pflichten-1223` @ 456e411ea9b (sur `c4/h98-konto-1223` @ 8ddc9af5d72) — remplace f3fa5dcfc8b et b7f3e594e96
 
 Le tri se fait à la source commune (`zwillingZustand/zustand.js`, sous `zwilling:nach_planspiel_1223`) : Unterkunft lit toujours sa propre mesure, « Fehlende Rechnungen: mindestens 6 », dans les trois ordres d'ouverture essayés (79 chez la direction). QM et Teamleiter : 56 en ouvrant les premiers, catalogue présent. Tests : 773 verts, puis 282 verts sur 284 autour de la file ; les deux rouges (mz-1218, concept-reste-1213-rest) le sont déjà sur ddf6e4d22f1.
+
+**`c4/h98-pflichten-1223` @ 5153e2e0069** (remplace 456e411ea9b) : « Bestätigte Schichten ohne Leistungsnachweis » 3 ou 9. L'Einsatzleiter et Unterkunft publient un total de repli (6), les autres les Schichten nommées (3) ; la file additionnait. La liste précise l'emporte. Vu : 3 chez Direction, QM, LN-Management après l'Einsatzleiter. Les compteurs calculés au serveur (cloche, SQL) lisent encore les deux faits : pas touchés, pas vérifiés.
