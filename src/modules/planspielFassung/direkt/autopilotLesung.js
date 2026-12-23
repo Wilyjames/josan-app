@@ -7,6 +7,14 @@ import { ordnen } from './lauf.js'
 /** Worauf er steht. Fälle und Abläufe sind eigens genannt: Der Bauer „rest“ liefert D2 auch ohne sie (`gern`), dann fehlt dem Autopiloten trotzdem der Boden. */
 export const AUTOPILOT_BRAUCHT = Object.freeze({ FAELLE: 'Fälle', ABLAEUFE: 'Abläufe', D2: 'Stand der Seite', Z_kern: 'Rechenkern', Z_ged: 'Rechte und Regeln' })
 
+/**
+ * Geliefert heißt nicht vollständig: `Z_ged` kommt auch ohne den Teil des Autopiloten (kein Recht, Funktion fehlt), `Z_kern` auch ohne Woche.
+ * Ohne gelesene Stufe, Obergrenze und Einspruchsfrist weiß er nicht, was er darf.
+ */
+export const AUTOPILOT_GUT = Object.freeze({
+  Z_ged: (v) => { const a = v && v.auto, m = a && a.motor, g = a && a.seite && a.seite.global; return !!(m && typeof m.stufeMax === 'number' && typeof m.einspruchStd === 'number' && Array.isArray(g) && typeof g[0] === 'number') },
+  Z_kern: (v) => !!(v && v.welt && Array.isArray(v.welt.engagements)),
+})
 /** Älteste Lesung (ms) hinter einem gelieferten Namen ; null, sobald etwas aus `braucht` nicht gelesen ist. Was ein Bauer nur `gern` nimmt, zählt mit seinem Alter mit, wenn es da ist. */
 export function wahreLesung(K, teile, name, { von } = ordnen(teile)) {
   const gesehen = new Set(); let alt = Infinity, luecke = false
@@ -18,10 +26,53 @@ export function wahreLesung(K, teile, name, { von } = ordnen(teile)) {
   }
   geh(name, true); return luecke || alt === Infinity ? null : alt
 }
-/** Was die Seite bekommt, NACHDEM sie die neuen Daten zeigt: AUTO.lesung(lesungFuerAutopilot(K, teile)). Nur Zeiten und Wörter, keine Daten. */
-export function lesungFuerAutopilot(K, teile, braucht = AUTOPILOT_BRAUCHT) {
+/**
+ * Fällt eine Lesung (Netz, 5xx), nimmt die App still die Kopie des Geräts: Der Bauer ist „fertig“ und trägt eine frische Uhr. Nur `lib/leseFehler.js` weiß davon.
+ * Hier stehen die Schlüssel, ohne die der Autopilot nicht handeln darf, mit dem Wort für den Schirm.
+ */
+export const AUTOPILOT_LESUNGEN = Object.freeze([
+  [/^plan:/, 'Wochenplan'], [/^state:conf2?$/, 'Bestätigungen'], [/^state:(anwesen|durchfuehrung|ist)$/, 'Anwesenheit'],
+  [/^app:stammdaten$/, 'Mitarbeiter und Baustellen'], [/^state:(antraege|verf)$/, 'Abwesenheiten'], [/^state:qualis$/, 'Nachweise'], [/^state:fuhrpark$/, 'Fahrzeuge'],
+])
+const wort = (key) => (AUTOPILOT_LESUNGEN.find(([re]) => re.test(key)) || [])[1]
+/** Quellen, ohne die er nicht weiß, was gilt. Eine andere fehlende Quelle (kein Recht, nicht nötig) hält ihn nicht an. */
+const QUELLEN_NOETIG = Object.freeze(['leitstand', 'regler', 'autonomie', 'selbst', 'durchfuehrung', 'bestaetigung'])
+/** Aus QSTAND (Teil `quellen`): eine gehaltene Quelle zählt mit der Uhr ihrer eigenen Lesung, ohne Uhr ist sie eine Lücke. */
+function quellenStand(liste) {
+  let alt = Infinity; const fehlt = []
+  for (const q of Array.isArray(liste) ? liste : []) {
+    const noetig = QUELLEN_NOETIG.includes(q.quelle)
+    if (q.zustand !== 'gehalten' && q.zustand !== 'teilweise') { if (noetig) fehlt.push(q.name); continue }
+    for (const t of q.teile && q.teile.length ? q.teile : [q]) { const z = Date.parse(t.gelesenAm || ''); if (Number.isFinite(z)) alt = Math.min(alt, z); else if (noetig) fehlt.push(t.name || q.name) }
+  }
+  return { alt, fehlt }
+}
+/**
+ * Was die Seite bekommt, NACHDEM sie die neuen Daten zeigt: AUTO.lesung(lesungFuerAutopilot(K, teile, …)). Nur Zeiten und Wörter, keine Daten.
+ * `gefallen`: Name → Wörter der Lesungen, die beim Rechnen dieses Namens gefallen waren. `autopilotLesungNeu` führt sie über die Durchgänge.
+ */
+export function lesungFuerAutopilot(K, teile, { braucht = AUTOPILOT_BRAUCHT, gutVon = AUTOPILOT_GUT, gefallen = new Map() } = {}) {
   if (!K) return { gelesen: null, fehlt: Object.values(braucht) }
-  const o = ordnen(teile), fehlt = []; let alt = Infinity
-  for (const [name, wort] of Object.entries(braucht)) { const z = wahreLesung(K, teile, name, o); if (z == null) fehlt.push(wort); else alt = Math.min(alt, z) }
-  return { gelesen: alt === Infinity ? null : alt, fehlt }
+  const o = ordnen(teile), fehlt = new Set(), q = quellenStand(K.werte.get('QSTAND')); let alt = q.alt
+  for (const [name, w] of Object.entries(braucht)) { const z = wahreLesung(K, teile, name, o), gut = gutVon[name]; if (z == null || (gut && !gut(K.werte.get(name)))) fehlt.add(w); else alt = Math.min(alt, z) }
+  for (const w of q.fehlt) fehlt.add(w)
+  const gesehen = new Set(), geh = (n) => { if (gesehen.has(n)) return; gesehen.add(n); for (const w of gefallen.get(n) || []) fehlt.add(w); const t = o.von.get(n); if (t) [...(t.braucht || []), ...(t.gern || [])].forEach(geh) }
+  Object.keys(braucht).forEach(geh)
+  return { gelesen: alt === Infinity ? null : alt, fehlt: [...fehlt] }
+}
+/**
+ * Ein Buch je Dauerlauf, mit der Fehlerliste der App: `const lesung = autopilotLesungNeu(teile, { liste: leseFehlerListe, auf: aufLeseFehler })`, dann nach JEDEM Durchgang `AUTO.lesung(lesung(K))`.
+ * Es merkt sich je Name, welche Lesungen beim Rechnen gefallen waren. Ein behaltener Bauer behält diese Lücke, auch wenn das Netz inzwischen wieder da ist: Er steht noch auf der Kopie.
+ * `auf` hört mit: Die App liest einen Fehler nach 15 Sekunden selbst nach und löscht ihn, ein langer Durchgang sähe ihn am Ende nicht mehr.
+ */
+export function autopilotLesungNeu(teile, { liste, auf = null, ...wahl }) {
+  let gefallen = new Map(); const seither = new Map()
+  if (auf) auf((l) => { for (const f of l || []) seither.set(String(f.key), Number(f.am) || 0) })   // die Meldung nennt auch alte, noch offene Fehler: Ihre Zeit entscheidet
+  return (K) => {
+    if (!K) return lesungFuerAutopilot(K, teile, wahl)
+    const offen = (liste() || []).map((f) => String(f.key)), waehrend = [...seither].filter(([, am]) => am >= K.jetzt).map(([k]) => k); seither.clear()
+    const jetzt = [...new Set([...offen, ...waehrend].map(wort).filter(Boolean))], neu = new Map()
+    for (const n of K.werte.keys()) { const w = K.zeiten.get(n) === K.jetzt ? jetzt : gefallen.get(n); if (w && w.length) neu.set(n, w) }
+    gefallen = neu; return lesungFuerAutopilot(K, teile, { ...wahl, gefallen })
+  }
 }
