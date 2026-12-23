@@ -17,4 +17,6 @@ Les 15 verdicts sont dans `registre/ANCIENS-LOTS-1223.tsv` : 3 branches REPRIS e
   « Organisatorisches Problem klären: LV-Wächter ». Éteint : rien n'est écrit. Les deux premiers jours ont été posés à la main dans la base d'essai.
 
 **Essais** : modules koordination et projekte verts ; 347 fichiers voisins : 6 rouges, les mêmes 6 sur 568046df360 sans ce lot.
-**Non fait** : le Nachtrag dans un projet au « modèle » (ligne montée sous « … », pas vue), le mode sombre, la suite entière.
+**Non fait** : le Nachtrag dans un projet au « modèle » (ligne montée sous « … », pas vue), la suite entière.
+
+**Mode sombre** (24.12.) : les lignes des deux clés `projekte:` vues en 1440 et 360, lisibles, rien ne déborde. Thème posé sur la page, pas choisi dans les réglages.
