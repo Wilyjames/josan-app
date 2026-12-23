@@ -5,8 +5,8 @@ Joué dans l'app montée, base inventée, horloge posée au 24.12. à 05:15. Un 
 | Sujet | Pour la production (h97a, 029389d24a4) | App réunie (branche `c4/krank-morgen-1223`, base 983aae57d0f) | Clé, éteinte |
 |---|---|---|---|
 | 1. Le conducteur est absent, ses passagers l'apprennent | `c4/fix-fahrer-abwesend-1223` @ a3c2c1ebe2a | d6e7cb50a02 | `fahrgemeinschaft:fahrer_abwesend_1223` |
-| 2. Ce qui a besoin d'Ersatz est en haut des Anträge | – | ba267be5000 | `antraege:ersatz_oben_1223` |
-| 3. « Heute » dit « Krank gemeldet » | – | 2dfc403a1ba | `ma:krank_heute_1223` |
+| 2. Ce qui a besoin d'Ersatz est en haut des Anträge | – | 6ec12354964 | `antraege:ersatz_oben_1223` |
+| 3. « Heute » dit « Krank gemeldet » | – | e9c12c3fde2 | `ma:krank_heute_1223` |
 
 Aucune migration, aucun droit changé, aucun calcul de paie. Personne n'est remplacé tout seul.
 
