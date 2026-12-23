@@ -88,6 +88,8 @@ export const LEERE_URSACHE = /^(Gemeldet im gemeinsamen Zustand|Ereignis — bet
 export const EIGENER_TEXT = new Set(["kette_schritt_wartet", "frist_droht", "auftrag_offen"]);
 /** Un titre de l'app, lisible : la partie après « — » et les points de liaison partent au deuxième niveau (`warum`). */
 export const kurzText = (t) => String(t || "").split(/\s+—\s+/)[0].replace(/\s+·\s+/g, ", ").trim();
+/** « … fällt am 24.12.2026 aus » : la carte écrit déjà ce jour en dessous ; un autre jour reste dans la phrase. */
+export const ohneTag = (titel, tag) => (tag ? String(titel).replace(` am ${tag}`, "") : String(titel));
 /** L'alarme du LV-Wächter porte dans son titre « Projekt · Los N: LV fast verbraucht (…) — Nachtrag prüfen » : le lieu d'un côté, une phrase simple de l'autre. Autre forme : null. */
 export function lvSatz(titel) {
   const m = /^LV-Wächter\s*·\s*(.+?):\s*(.+)$/.exec(String(titel || "").trim()); if (!m) return null;
@@ -102,7 +104,7 @@ export const SORTE = Object.freeze({
   "Tankbeleg fehlt": ["beleg_fehlt", true], "Tankanfrage offen": ["kraftstoff_offen", true], "Antrag offen": ["abwesenheit_offen", true], "Dokument-Auffälligkeit": ["dokument_auffaelligkeit", true],
   "Schicht nicht beendet": ["schicht_offen", true], Planänderung: ["planaenderung", true], "Rolle ohne Recht": ["traeger_ohne_recht", true], Lohn: ["lohn_ist_abweichung", true],
   "TÜV abgelaufen": ["fahrzeug_tuev_laeuft_ab", false], "Fahrzeug benötigt": ["fahrzeug_bedarf", false], "Pflicht vor dem Einsatz": ["pflicht_vor_einsatz", false], "Nachweis abgelaufen": ["nachweis_laeuft_ab", false],
-  "Material nicht bereit": ["material_nicht_bereit", false], Unterkunft: ["unterkunft_fehlt", false], "Stunden ohne LV-Position": ["stunden_ohne_lv", false], "Aufgabe überfällig": ["aufgabe_ueberfaellig", false],
+  "Material nicht bereit": ["material_nicht_bereit", false], Unterkunft: ["unterkunft_fehlt", false], "Stunden ohne LV-Position": ["stunden_ohne_lv", false], "Aufgabe überfällig": ["aufgabe_ueberfaellig", false], "Panne oder Schaden": ["panne", false],
 });
 
 /** Une sorte du Planspiel qui n'est pas lue ne manque qu'à qui la porte : le Fuhrpark n'attend pas les Tankanfragen. Sans ligne ici : dite à tous. */
