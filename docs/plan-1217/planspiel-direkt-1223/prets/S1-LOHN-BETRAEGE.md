@@ -1,6 +1,6 @@
 # S1 : le Lohn avec les montants, puis clients, offres et réclamations
 
-Branche `c4/smart-josan-fragen-1223` @ 7b0b7f07743 (contient bbe71d523f1, ade0b118d46, d1a047a8b8a, 0f5b99e2fc1). Base `reprise/c2-h96-tete-1223` @ c8df5beecde. Aucune migration, aucune clé neuve : sous `josan:zwilling_eins_1223`. Ordre : `CHEF-2243-LOHN-UND-ALLES.md`.
+Branche `c4/smart-josan-fragen-1223` @ d72d4200a8b (contient 7b0b7f07743, bbe71d523f1, ade0b118d46, d1a047a8b8a, 0f5b99e2fc1). Base `reprise/c2-h96-tete-1223` @ c8df5beecde. Aucune migration, aucune clé neuve : sous `josan:zwilling_eins_1223`. Ordre : `CHEF-2243-LOHN-UND-ALLES.md`.
 
 ## Le Lohn
 | Question | Réponse |
@@ -32,3 +32,11 @@ Branche `c4/smart-josan-fragen-1223` @ 7b0b7f07743 (contient bbe71d523f1, ade0b1
 Verts en UTC et à Berlin : 2558 (assistant, catalogue), puis 4442 (Lohn, livres, et tout test qui les utilise) après le dernier changement. planspielFassung joué avant les dernières corrections : seul rouge, `kern-seite.test.js` (42 attendu, 38), rouge avant ce travail. Questions posées dans l'app montée à 360 pour chefin, lohn, projektmanager, qm. Les réponses des nouvelles questions sur Reklamationen, Angebote et Projektanfragen y étaient vides : les cas remplis ne sont vus qu'en test. À la première question du Lohn, l'écran se figeait jusqu'à 219 ms (limite : 200). Une pause entre les deux mois a été ajoutée dans `dokumentation/repository.js` ; trois mesures après : 168, 132 et 130 ms, mêmes montants. 768 et 1440 pas vus, série entière pas jouée.
 
 Images : `compte4/captures/zwilling-1223/s1-lohn-warum-360.jpg`, `s1-lohn-ohne-satz-360-dunkel.jpg`, `s1-kunde-auftraege-360.jpg`.
+
+## À côté de Z4 et de MA-1 (code lu, pas joué ensemble)
+Z4 : `c4/zwilling-lohn-1223` @ 481224229d1. MA-1 : `c4/h98-ma-lohn-1223` @ 314be967fb3. Leurs branches ne sont pas dans la mienne.
+- **Pareil :** la recette de l'écran, la règle de la Freigabe, les contrôles de l'Abschluss. Les montants par personne vont exactement aux profils de `siehtLohnJePerson` (un test le vérifie pour chaque profil).
+- **Mois sans mois dit :** les deux prennent le mois d'avant tant qu'il est ouvert. Une fois clos, Z4 et mes questions sur l'Abschluss passent au mois en cours ; mes montants, Freigaben et Stundensätze restent sur le dernier mois fini, et la réponse nomme le mois.
+- **DATEV :** Z4 dit si le fichier existe ; Josan ajoute s'il a vieilli.
+- **Mitarbeiter :** mots alignés sur MA-1 (« noch nicht da. Sobald sie da ist, steht sie in deinem Profil. »).
+À la fusion, un essai commun reste à faire : même mois, mêmes nombres dans la chaîne et chez Josan.
