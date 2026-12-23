@@ -49,28 +49,9 @@ export function inhaltSchluessel(projektKey, periodeSchluessel, lns) {
   return `${txt(projektKey)}|${txt(periodeSchluessel)}|${teile.join(",")}`;
 }
 
-// ---------------------------------------------------------------- Absender
-/** absender : [{ adresse, testmail_ok, abwesend, aktiv }] ; einst : { zustaendig, vertretung } ;
- *  ich : adresse de la personne connectée (envoi manuel) ou null (cron).
- *  → { ok: true, adresse, grund } ou { ok: false, grund: "kein_absender" }. */
-export function absenderWaehlen(absender, einst, ich = null) {
-  const liste = (Array.isArray(absender) ? absender : []).filter((a) => a && a.aktiv !== false && emailGueltig(a.adresse));
-  const finde = (x) => liste.find((a) => a.adresse.toLowerCase() === txt(x).toLowerCase());
-  const bereit = (a) => a && a.testmail_ok === true && a.abwesend !== true;
-  if (ich) { const a = finde(ich); if (bereit(a)) return { ok: true, adresse: a.adresse.toLowerCase(), grund: "ich" }; }
-  const z = finde(einst && einst.zustaendig);
-  if (bereit(z)) return { ok: true, adresse: z.adresse.toLowerCase(), grund: "zustaendig" };
-  const v = finde(einst && einst.vertretung);
-  if (bereit(v)) return { ok: true, adresse: v.adresse.toLowerCase(), grund: "vertretung" };
-  return { ok: false, grund: "kein_absender" };
-}
-/** Les destinataires : réglage du projet s'il a au moins un To, sinon le défaut global. */
-export function empfaengerWaehlen(projekt, global) {
-  const lies = (o) => ({ an: adressenLesen(o && o.an).liste, cc: adressenLesen(o && o.cc).liste, bcc: adressenLesen(o && o.bcc).liste });
-  const p = lies(projekt);
-  return p.an.length ? { ...p, quelle: "projekt" } : { ...lies(global), quelle: "global" };
-}
-
+// ---------------------------------------------------------------- Absender, Empfänger, Lage (P5 23.12 : src/…/lnMailLage.js, lus aussi par l'écran)
+import { absenderWaehlen, empfaengerWaehlen, projektLage, laufErgebnis, gleicheListe, darfAlleine, eindeutigeNamen } from "../../../src/modules/projekte/lnVersand/lnMailLage.js";
+export { absenderWaehlen, empfaengerWaehlen, projektLage, laufErgebnis, gleicheListe, darfAlleine, eindeutigeNamen };
 
 /** Les parties d'un envoi : pièces dans l'ordre, ≤ TEIL_MAX_B64 de base64 par partie. Une pièce seule trop grande → null. */
 export function anhangTeile(anhaenge, max = TEIL_MAX_B64) {
@@ -197,7 +178,7 @@ export function pdfAnhaengeAuswahl(anhaenge, { max = EINGANG_MAX_BYTES, anzahl =
     if (behalten.length >= anzahl) { abgelehnt.zu_viele += 1; continue; }
     behalten.push(a);
   }
-  return { behalten, abgelehnt };
+  return { behalten: eindeutigeNamen(behalten), abgelehnt };   // P5 23.12 : deux « scan.pdf » dans un message = deux retours
 }
 export function pdfAnhaengeFiltern(anhaenge, max = EINGANG_MAX_BYTES) { return pdfAnhaengeAuswahl(anhaenge, { max }).behalten; }
 

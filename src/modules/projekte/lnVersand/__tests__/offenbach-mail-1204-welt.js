@@ -51,7 +51,7 @@ export const W51 = "2026-12-14";   // « tag » d'un envoi manuel de la semaine 
 /** g.token : "ok" | 401 | "netz" ; g.senden[adresse|"*"] : "ok" | statut | "netz" | "verloren" (parti, réponse perdue),
  *  ou une FILE de ces valeurs (une par appel) ; g.suche : "ok" | statut ; g.beiToken : crochet joué à la demande du jeton. */
 export function graphSim() {
-  const g = { anrufe: [], postfach: [], token: "ok", senden: {}, suche: "ok", beiToken: null, n: 0 };
+  const g = { anrufe: [], postfach: [], token: "ok", senden: {}, suche: "ok", beiToken: null, n: 0, eingang: [], lesen: "ok" };
   const antwort = (status, body) => new Response(body == null ? null : JSON.stringify(body), { status });
   const code = { 401: "InvalidAuthenticationToken", 403: "ErrorAccessDenied", 404: "ErrorInvalidUser", 429: "TooManyRequests", 503: "ServiceUnavailable" };
   g.fetch = async (url, init = {}) => {
@@ -84,7 +84,14 @@ export function graphSim() {
       const t = g.postfach.filter((x) => x.absender === adresse && (imid ? x.internetMessageId === imid : x.marke === marke));
       return antwort(200, { value: t.slice(0, 1).map((x) => ({ id: x.id, conversationId: x.conversationId, internetMessageId: x.internetMessageId })) });
     }
-    if (m === "GET" && rest === "mailFolders/inbox/messages") return antwort(200, { value: [] });
+    if (m === "GET" && rest === "mailFolders/inbox/messages") {   // P5 23.12 : g.eingang = [{ postfach, id, subject, conversationId, receivedDateTime, von, anhaenge }]
+      if (g.lesen !== "ok") return antwort(g.lesen, { error: { code: code[g.lesen] || "Fehler" } });
+      const seit = Date.parse((/receivedDateTime ge (\S+)/.exec(u.searchParams.get("$filter") || "") || [])[1]);
+      return antwort(200, { value: g.eingang.filter((x) => x.postfach === adresse && Date.parse(x.receivedDateTime) >= seit)
+        .map((x) => ({ id: x.id, subject: x.subject, conversationId: x.conversationId, receivedDateTime: x.receivedDateTime, from: { emailAddress: { address: x.von } } })) });
+    }
+    const am = /^messages\/([^/]+)\/attachments$/.exec(rest);
+    if (m === "GET" && am) return antwort(200, { value: (g.eingang.find((x) => x.id === am[1]) || { anhaenge: [] }).anhaenge });
     throw new Error("banc : appel Graph non simulé → " + m + " " + rest);
   };
   g.gesendet = () => g.anrufe.filter((a) => a.m === "POST" && a.pfad.endsWith("/sendMail"));
@@ -168,9 +175,10 @@ export async function weltAufbauen() {
   for (const d of DOKS) if (d.entscheidungen.length) await setzen(`file:dokp-${d.id}`, { name: "ln.pdf", type: "application/pdf", data: `data:application/pdf;base64,${PDF_B64}` });
   await q(`insert into public.ln_mail_absender (adresse, testmail_status) values ('z1@example.com', 'ok'), ('z2@example.com', 'ok'), ('z3@example.com', 'ungeprueft')`);
   await q(`update public.ln_mail_einstellungen set an = array['standard@example.com'] where projekt_key = '*'`);
-  await q(`insert into public.ln_mail_einstellungen (projekt_key, aktiv, zustaendig, vertretung, an, cc, bcc) values
-    ($1, true, 'z1@example.com', 'z2@example.com', array['bauueberwachung@example.com'], array['kopie@example.com'], array['archiv@example.com']),
-    ($2, true, 'z1@example.com', null, '{}', '{}', '{}'), ($3, true, 'z1@example.com', null, '{}', '{}', '{}')`, [PF.id, PK.id, PM.id]);
+  await q(`insert into public.ln_mail_einstellungen (projekt_key, aktiv, zustaendig, vertretung, an, cc, bcc, bestaetigt_am) values   -- P5 23.12 : dans ce décor une personne a déjà dit oui ; sans ce oui : p5-mail-ln-1223-pglite.test.js
+    ($1, true, 'z1@example.com', 'z2@example.com', array['bauueberwachung@example.com'], array['kopie@example.com'], array['archiv@example.com'], now()),
+    ($2, true, 'z1@example.com', null, '{}', '{}', '{}', now()), ($3, true, 'z1@example.com', null, '{}', '{}', '{}', now())`, [PF.id, PK.id, PM.id]);
+
 
   const quelle = await edgeQuelle(fs.readFileSync(path.join(process.cwd(), "supabase/functions/ln-mail/index.ts"), "utf8"));
   let edge = { quelle, K };   // M40-CB : la fonction de bord jouée (par défaut celle du dépôt) ; welt.edgeSetzen la remplace (banc AUS contre la prod nue)
