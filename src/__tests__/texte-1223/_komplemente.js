@@ -10,4 +10,4 @@ export const TEXTE_APP = Object.freeze([
   Object.freeze(["„+ Baustelle“.\")", "„+ Baustelle\\\".\")"]),   // l.12197
 ]);
 /** Mes commits qui touchent App.jsx, nommés un par un (garde de ma-optionen) ; l'état final est prouvé à l'octet par la liste. */
-export const TEXTE_COMMITS_APP = Object.freeze(["158147a3dd9bf302094f05e28aa9e2ad8c1d987f", "67484970c31187db5a9ee63da181c27f304414ea"]);
+export const TEXTE_COMMITS_APP = Object.freeze(["7f3f3c9b3131b4068059c687695a9d104038e9c8", "158147a3dd9bf302094f05e28aa9e2ad8c1d987f", "67484970c31187db5a9ee63da181c27f304414ea"]);
