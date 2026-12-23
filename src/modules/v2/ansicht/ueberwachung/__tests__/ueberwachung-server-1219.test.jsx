@@ -60,10 +60,10 @@ const FAELLE = [ROH, null, { fehler: true, text: "Nur die Geschäftsführung sie
 // le code d'avant, posé à côté le temps du banc (mêmes imports relatifs), puis retiré
 const TMP = [];
 const basisSetzen = () => {
-  const m = path.join(WURZEL, DIR, "_basis_k8_modell.js");
-  const v = path.join(WURZEL, DIR, "_basis_k8_V2Ueberwachung.jsx");
+  const m = path.join(WURZEL, DIR, ".basis_k8_modell.js");
+  const v = path.join(WURZEL, DIR, ".basis_k8_V2Ueberwachung.jsx");
   fs.writeFileSync(m, amBasis(`${DIR}/modell.js`));
-  fs.writeFileSync(v, amBasis(`${DIR}/V2Ueberwachung.jsx`).replace('from "./modell.js"', 'from "./_basis_k8_modell.js"'));
+  fs.writeFileSync(v, amBasis(`${DIR}/V2Ueberwachung.jsx`).replace('from "./modell.js"', 'from "./.basis_k8_modell.js"'));
   TMP.push(m, v);
   return v;
 };
