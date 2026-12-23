@@ -49,17 +49,18 @@ describe("20261223147600", () => {
     expect(await eins()).toBe(profile.length); expect(await lauf()).toBe(profile.length); expect((await q("select distinct split_part(quelle_id, ':', 2) i from public.notifications where zurueckgezogen_am is null")).map((x) => x.i)).toEqual(["auf"]);
     for (const leer of ["[]", "{kaputt"]) { await q("update public.notifications set zurueckgezogen_am = null"); await kv("state:antraege", leer); expect(await lauf(), leer).toBe(0); }
   });
-  it("147700 : un Notfall passé, vu par un collègue ou suivi d'un mot du bureau, se ferme ; un envoi automatique ne compte pas ; les mois anciens de la statistique", async () => {
+  it("147700 : un Notfall passé, lu par un collègue, se ferme ; un mot du bureau à la même personne ne prouve rien : non lu, il reste (147900) ; les mois anciens de la statistique", async () => {
     await karte({ [KEY]: "an" }); const am = "2026-12-10T08:00:00Z", d = (id, maId, mehr) => ({ id, maId, from: "dispo", von: "Muster B", topic: "problem", ts: "2026-12-10T09:00:00Z", ...mehr });
     await kv("state:msgs", [...["a", "b", "c", "e"].map((i) => ({ id: "m" + i, maId: "p" + i, from: "ma", ts: am })), d("1", "pb"), d("2", "pc", { topic: "ln" }), d("3", "pe", { ts: "2026-12-20T09:00:00Z" })]);
     for (const i of ["a", "b", "c", "e"]) await glocke(`ma-meldung:m${i}:dispo:chefin`, "ma_notfall", { am }); await glocke("ma-meldung:ma:dispo:einsatzleiter", "ma_notfall", { am, an: "dispo:einsatzleiter", gelesen: am });
     for (const k of ["2026-10", "2026-11", "2026-12", "2025-W51"]) { await glocke("s:" + k, "statistik_daten_unvollstaendig"); await q("update public.notifications set text = $1 where quelle_id = $2", [`[${k}] Banc: Datenqualität 40 % — 5 Schichten nicht bestätigt — Lohn vorläufig.`, "s:" + k]); }
-    await lauf(); expect(Object.keys(await zu()).sort()).toEqual(["ma-meldung:ma:dispo:chefin", "ma-meldung:ma:dispo:einsatzleiter", "ma-meldung:mb:dispo:chefin", "s:2026-10"]);
+    await lauf(); expect(Object.keys(await zu()).sort()).toEqual(["ma-meldung:ma:dispo:chefin", "ma-meldung:ma:dispo:einsatzleiter", "s:2026-10"]);
   });
   it("147700 : l'inverse rend 147400 et 147600, la reprise revient", async () => {
     const def = async () => (await q("select string_agg(prosrc, '|' order by proname) s from pg_proc where proname like 'signale_faelle_zu%'"))[0].s, lade = (p) => W.exec(__anwenden(() => fs.readFileSync(p, "utf8"))), V = "20261223147700_signale_faelle_genau_1223", neu = await def();
+    const V9 = "20261223147900_notfall_nur_gelesen_1223"; await lade(`supabase/rollback/${V9}_inverse.sql`); expect(await def()).toContain("3 days"); await lade(`supabase/migrations/${V9}.sql`); expect(await def()).toBe(neu); await lade(`supabase/rollback/${V9}_inverse.sql`);
     const V8 = "20261223147800_signal_antrag_alter_name_1223", sache = async () => (await q("select public.signal_antrag_sache('antrag:x:chefin') s"))[0].s; expect(await sache()).toBe("antrag:x"); await lade(`supabase/rollback/${V8}_inverse.sql`); expect(await sache()).toBe("antrag:x:chefin");
-    await lade(`supabase/rollback/${V}_inverse.sql`); expect(await def()).not.toContain("signal_antrag_sache"); await lade(`supabase/migrations/${V}.sql`); await lade(`supabase/migrations/${V8}.sql`); expect(await def()).toBe(neu);
+    await lade(`supabase/rollback/${V}_inverse.sql`); expect(await def()).not.toContain("signal_antrag_sache"); await lade(`supabase/migrations/${V}.sql`); await lade(`supabase/migrations/${V8}.sql`); await lade(`supabase/migrations/${V9}.sql`); expect(await def()).toBe(neu);
     for (const f of ["signale_faelle_zu_1223(timestamptz)", "signale_faelle_zu_2_1223(timestamptz)", "signal_antrag_sache(text)"]) for (const r of ["anon", "authenticated"]) expect((await q(`select has_function_privilege('${r}', 'public.${f}', 'execute') x`))[0].x).toBe(false);
   });
   it("la liste = signalErledigt.js ; personne ne l'appelle depuis l'app ; l'inverse, puis la reprise", async () => {

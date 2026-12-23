@@ -50,6 +50,9 @@ export function freieMeldung(m) {
 const fahrzeugWort = (m) => { if (!/^(fz_tuev|fahrzeug_tuev|fz_adac)$/.test(txt(m.typ))) return ""; const t = txt(m.text).split(" — "); return t.length > 1 && t[0].length <= 40 ? t[0] : ""; };
 /** Absage et Notfall : chacun est un cas, devant, avec la Schicht touchée. */
 const NOT = /^ma_(absage|kann_nicht|notfall)$/, absageWort = (m) => { const a = absageVon(m); return a ? `${a.baustelle}, ${deDatum(a.tag)}` : ""; };
+/** De quel Antrag parle la Meldung : le mot que l'app met dans son titre (« Neu: Urlaubsantrag »). Liste fermée ; un autre titre : « Antrag ohne Angabe der Art ». Ni nom, ni motif. */
+const ANTRAG_ART = [[/urlaub/i, "Urlaub"], [/krank/i, "Krankmeldung"], [/tausch/i, "Schichttausch"], [/gespräch/i, "Mitarbeitergespräch"], [/nachmeldung/i, "Tag nachmelden"], [/sonstig/i, "Sonstiges"]];
+const antragWort = (m) => (txt(m.typ) !== "antrag_neu" ? "" : (ANTRAG_ART.find(([re]) => re.test(txt(m.titel))) || [])[1] || "");
 /** Le nom du signal ; « abgelaufen » a le sien (signalAblauf.js). */
 const nameVon = (m, s, tag) => { const a = ablaufStand(m, tag); return a && a.vorbei ? meldungName(m, tag) : NAME[s.typ] || txt(s.name); };
 const wochentag = (iso) => new Date(`${iso}T12:00:00Z`).getUTCDay();
@@ -104,7 +107,7 @@ export function modell(ein = {}) {
     const ort = idx ? txt((liste(k.q.baustellen).find((b) => `baustelle:${txt(b && b.id)}` === idx) || {}).name) : "", an = /^dispo:(.+)$/.exec(txt(m.an));
     const wem = (an && PROFIL_WORT[an[1]]) || PROFIL_WORT[liste(s.an).find((p) => BUERO.includes(p))] || (maId ? wer || "Mitarbeiter" : HAUS_WEM[s.haus] || "wer die Meldung bekommen hat"), seit = tageBis(m.created_at, k.tag);
     return { auch: ids.map((x) => `signal:${x}`), ...(/nachricht$/.test(txt(m.typ)) ? { eingang: txt(m.created_at) } : null), ...(weg || NOT.test(txt(m.typ)) ? { vorn: true } : null), ...(NOT.test(txt(m.typ)) ? { einsatz: (absageVon(m) || {}).tag || isoTag(m.created_at) } : null), ...objekt({
-      id: `signal:${txt(m.id)}`, art: "signal", name: [U ? "Schichten nicht bestätigt" : nameVon(m, s, k.tag), [U && U.baustelle || absageWort(m) || ort || wer || fahrzeugWort(m), A && A.bis && `${weg ? "seit" : "bis"} ${deDatum(A.bis)}`].filter(Boolean).join(", ")].filter(Boolean).join(" – "), stufe, zustand: auskunft ? "ohne" : stufe === "ueberfaellig" ? "blockiert" : "offen",
+      id: `signal:${txt(m.id)}`, art: "signal", name: [U ? "Schichten nicht bestätigt" : nameVon(m, s, k.tag), [U && U.baustelle || absageWort(m) || antragWort(m) || ort || wer || fahrzeugWort(m), A && A.bis && `${weg ? "seit" : "bis"} ${deDatum(A.bis)}`].filter(Boolean).join(", ")].filter(Boolean).join(" – "), stufe, zustand: auskunft ? "ohne" : stufe === "ueberfaellig" ? "blockiert" : "offen",
       grund: [auskunft ? NUR_WISSEN : U ? `${U.zahl === 1 ? "1 Schicht wartet" : `${U.zahl} Schichten warten`} auf eine Bestätigung` : weg ? (A.bis ? `Abgelaufen seit ${deDatum(A.bis)}` : "Schon abgelaufen") : A && A.bis ? `Gilt noch bis ${deDatum(A.bis)}` : stufe === "ueberfaellig" ? spaetWort(rest) : stufe === "heute" ? `Heute fällig${E.mass.uhr ? ` bis ${E.mass.uhr}:00 Uhr` : E.klasse === "sofort" ? ", sofort" : ""}` : seit > 0 ? `Offen seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}` : isoTag(m.created_at) ? "Heute eingegangen" : "Ohne Datum", n > 1 && `${n} Meldungen dazu`],
       verantwortlich: U ? "Einsatzleitung" : wem, frist: faellig, links: [idx, wer && `mitarbeiter:${maId}`, fz && `fahrzeug:${fz}`],
       bedingungen: [bedingung("gelesen", "Gelesen", neu === 0), !auskunft && bedingung("erledigt", "Erledigt", stufe === "ueberfaellig" ? "blockiert" : false)],
