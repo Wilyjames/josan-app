@@ -27,7 +27,7 @@ export async function stadtOeffnen(s, ms = 45000) {
   if (!(await stadtFinden(p, 500))) {
     await s.geh("/mein_zwilling"); weg.push("Mein digitaler Zwilling");
     const reiter = p.locator('button, a, [role="tab"]').filter({ hasText: /^\s*Planspiel\s*$/ }).first();
-    if (await reiter.waitFor({ timeout: 30000 }).then(() => true, () => false)) { await reiter.click().catch(() => {}); weg.push("Planspiel"); } else return { f: null, weg, grund: "Eingang „Planspiel“ nicht gefunden" };
+    if (await reiter.waitFor({ timeout: 30000 }).then(() => true, () => false)) { await s.ruhig(6000); await reiter.click().catch(() => {}); weg.push("Planspiel"); } else return { f: null, weg, grund: "Eingang „Planspiel“ nicht gefunden" };
   }
   const f = await stadtFinden(p, ms); if (f) return { f, weg };
   const wirt = await p.evaluate(() => { const h = document.querySelector('[role="dialog"][data-phase]'); return h ? `Rahmen da, Phase ${h.dataset.phase}, ${h.querySelector("iframe") ? "Seite " + h.querySelector("iframe").getAttribute("src") : "keine Seite"}, es steht: ${[...h.querySelectorAll("p, button")].map((e) => e.innerText).join(" / ")}` : ""; }).catch(() => ""); if (wirt) return { f: null, weg, grund: wirt };
