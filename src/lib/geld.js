@@ -5,7 +5,7 @@ import { clean, euro } from "./format.js";
 import { revDate, dayDate, isoDay, tagStart, tagEnde } from "./dates.js";
 import { lohnVoll, maByName, vmaRegelAm, vmaTagesSatz, mitUezTagesVorlauf, istEinsatz, konstatOffen } from "./lohn.js"; import { vmaVertragErlaubt } from "./vertrag.js";
 import { allEinsaetze, weekEinsaetze, allEinsaetzeGemerkt } from "./woche.js"; import { weekEinsaetzeGemerkt } from "./weekEinsaetzeCache.js";   /* 23.12 : `planGemerkt` (geldGeteilt1223.js) : les semaines inchangées ne se redéplient pas */ import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js";   // D1 (13.11) : lohn:uez_je_tag, AUS par défaut
-import { distanceKm } from "./geo.js";
+import { distanceKm } from "./geo.js"; import { durchziehen } from "./inSchritten1223.js";
 // R08 (02.09.2026, agents) : la SEULE porte autorisée vers une adresse de
 // chantier — elle rend "" quand l'adresse manque, jamais le nom du chantier.
 import { baustellenAdresse } from "./baustellen-adresse.js"; import { normFunktion } from "./funktionen.js"; import { fuelVerbrauch, fuelZielMitTreffpunkt, FLOTTE_FUELWK_SCHALTER } from "./fuelwkTreffpunkt.js"; import { schalterAn as fuelwkSchalterAn } from "./schalterKarte.js";   // KS-12 · F-01/F-02 (AUS flotte:fuelwk_treffpunkt) ; lecteur pur T40 B, pas backendFlag
@@ -276,12 +276,12 @@ export function kaestenFuerZeitraum(data,valid,{anr,von,bis,titel}={}){
       if(!b||clean(b.rechnr||""))return;   // seul un Kasten ENCORE vide reçoit le numero
       ziele.push({wi,bi,wtag:wk.tag,title:((b.titles||[]).find(Boolean))||tit||("Baustelle "+(bi+1))});});});
   return ziele;}
-export function buildGeld(data,fin,opts){
+export function buildGeld(data,fin,opts){return durchziehen(buildGeldSchritte(data,fin,opts));} export function* buildGeldSchritte(data,fin,opts){   // 23.12 : le même calcul, étape par étape (statistik/geldGeteilt1223.js)
   const sd=data.stammdaten;const F=normFin(fin);
   const O=opts||{};
   const fuelwk=O.fuelwk||{};const istMap=O.ist||{};
   const reg=(O.rechnreg&&O.rechnreg.rows)||[];
-  const all=(O.planGemerkt?allEinsaetzeGemerkt:allEinsaetze)(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date);
+  const all=(O.planGemerkt?allEinsaetzeGemerkt:allEinsaetze)(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date);yield;
   const valid=all.filter(e=>e.wirk.zaehlt&&e.net>0);
   const rnProp={};
   data.weeks.forEach((w)=>{let we=null;w.blocks.forEach((b,bi)=>{const rn=clean(b.rechnr||"");if(!rn)return;   // statistik P1 (10.11.2026) : les Einsätze de la semaine se déplient UNE fois, plus une fois par Kasten numéroté
@@ -544,12 +544,12 @@ export function buildGeld(data,fin,opts){
   const istVon=(O.befund&&typeof O.befund.istFuer==="function")?(e)=>O.befund.istFuer(e):(e)=>istMap[e.id];
   const lohnZaehlt=typeof O.lohnZaehlt==="function"?O.lohnZaehlt:null;
   //  (aligné sur L-M7, coord/paie-reelle : une Schicht non comptée n'a ni minutes ni taux → pas de plancher 8 h)
-  const uezV=new Map();if(O.uezJeTag!=null?O.uezJeTag===true:lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG))mitUezTagesVorlauf(all.filter(e=>e&&e.id!=null&&!(lohnZaehlt&&!lohnZaehlt(e,istVon(e)))&&!konstatOffen(e,istVon(e),e.date)),e=>istEinsatz(e,istVon(e),e.date).e.net).forEach(x=>{if(x&&x.uezVorlaufMin>0)uezV.set(x.id,x.uezVorlaufMin);}); /* m6 (07.11, coord/lohn-mineurs ; D1 13.11 : sous lohn:uez_je_tag seulement) : l'ÜZ se juge PAR JOUR, comme la paie — le Vorlauf des Einsätze payés du même jour. */ all.forEach(e=>{const istRec=istVon(e);if(lohnZaehlt&&!lohnZaehlt(e,istRec)){lohnNicht.add(e.id);lohnBy[e.id]=0;zuBy[e.id]=0;netBy[e.id]=0;lohnTeileBy[e.id]={grund:0,zu:[],vma:0,vmaLohnart:null};return;}
+  yield;const uezV=new Map();if(O.uezJeTag!=null?O.uezJeTag===true:lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG))mitUezTagesVorlauf(all.filter(e=>e&&e.id!=null&&!(lohnZaehlt&&!lohnZaehlt(e,istVon(e)))&&!konstatOffen(e,istVon(e),e.date)),e=>istEinsatz(e,istVon(e),e.date).e.net).forEach(x=>{if(x&&x.uezVorlaufMin>0)uezV.set(x.id,x.uezVorlaufMin);}); /* m6 (07.11, coord/lohn-mineurs ; D1 13.11 : sous lohn:uez_je_tag seulement) : l'ÜZ se juge PAR JOUR, comme la paie — le Vorlauf des Einsätze payés du même jour. */ yield;let nr50=0;for(const e of all){if(++nr50%50===0)yield;const istRec=istVon(e);if(lohnZaehlt&&!lohnZaehlt(e,istRec)){lohnNicht.add(e.id);lohnBy[e.id]=0;zuBy[e.id]=0;netBy[e.id]=0;lohnTeileBy[e.id]={grund:0,zu:[],vma:0,vmaLohnart:null};continue;}
     const L=lohnVoll(sd,uezV.has(e.id)?{...e,uezVorlaufMin:uezV.get(e.id)}:e,e.date,istRec);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
     const vmaR=vmaRegelAm(sd,e.date);
     const vmaEur=(vmaR.modus==="auszahlung"&&L.wirk&&L.wirk.lohn&&vmaVertragErlaubt(maByName(sd,e.name),sd,e.date))?vmaTagesSatz(L.net,vmaR):0;   // LN-KONFORMITÄT : VMA nur Vollzeit / Werkstudent
     lohnTeileBy[e.id]={grund:L.grund,zu:((L.zu&&L.zu.list)||[]).map(z=>({lohnart:z.lohnart,name:z.name,eur:z.eur})),
-      vma:vmaEur,vmaLohnart:vmaR.lohnart};});
+      vma:vmaEur,vmaLohnart:vmaR.lohnart};}yield;
   const regAnrs=new Set(reg.filter(r=>!isRegStorno(r.status)).map(r=>r.anr).filter(Boolean));
   F.rechnungen.forEach(r=>{if(r.anr)regAnrs.add(clean(r.anr));});
   const anrOffen=(()=>{const m={};valid.forEach(e=>{if(e.anr&&!regAnrs.has(e.anr)){

@@ -8,6 +8,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import crypto from "node:crypto";
 import * as SK from "../../../../lib/schalterKarte.js";
+vi.mock("../../lesen/ablaeufeV2_1216.gen.json", async (orig) => (await import("./_katalogHier1223.js")).katalogHier(await orig()));   // les gestes nés depuis la référence, nommés
 
 const STAMM = { mitarbeiter: [{ id: "m1", name: "Testperson 1" }, { id: "m2", name: "Testperson 2" }], baustellenAdr: { "BS Nord": { strasse: "x" } } };
 vi.mock("../../../../lib/storage.js", async (orig) => {

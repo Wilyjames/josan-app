@@ -23,6 +23,6 @@ describe("E — le mois précédent se calcule une fois", () => {
     expect(BLOC.match(/monat: vormonat\b/g) || []).toHaveLength(1);
     expect(BLOC).toMatch(/const vormonatRes = useMemo\(/);
     expect(BLOC).toMatch(/const vormonatBrutto = vormonatRes \? vormonatRes\.summe\.brutto : null;/);
-    expect(BLOC).toMatch(/res: m === vormonat && vormonatRes \? vormonatRes : berechneLohnMonat\(/);
+    expect(BLOC).toMatch(/res: m === vormonat && vormonatRes \? vormonatRes : monatPlatz\(\[m, [^\]]*\], \(\) => berechneLohnMonat\(/);
   });
 });

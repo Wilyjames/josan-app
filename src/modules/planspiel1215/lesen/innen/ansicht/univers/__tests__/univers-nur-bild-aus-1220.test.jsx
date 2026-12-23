@@ -18,16 +18,15 @@ import { ALLE, PROJEKTE } from "./_nurBildFaelle.js";
 // Le CATALOGUE est une donnée générée : un geste de plus inscrit à la dissection change les comptes, pas le rendu. LISTE FERMÉE des gestes inscrits
 // depuis la référence, retirés ici un par un (chacun doit exister, une fois) ; tout autre écart reste rouge.
 //  · projekte.vertragsdatenSpeichern (Konzept-Daten 1222, « Art des Auftrags und Vertragspriorität setzen », inscrit à D2 le 23.12.2026)
-//  · tagesbericht/ablaufRepository.js, schreiben (l'état d'un Ablauf, h97b, trouvé par le relevé du code le 23.12.2026) : un Ablauf d'un seul geste, absent du catalogue 1217
-const GESTEN_SEIT = vi.hoisted(() => ({ ohne: async (laden, katalog = false) => {
+const GESTEN_SEIT = vi.hoisted(() => ({ ohne: async (laden) => {
   const m = await laden(), j = JSON.parse(JSON.stringify(m.default));
-  for (const g of ["projekte.vertragsdatenSpeichern", "tagesbericht/ablaufRepository.js"]) {
-    const a = j.ablaeufe.filter((x) => x.schritte.some((s) => s.gesteId === g || s.gesteId.startsWith(`scan.src/modules/${g}:`))); if (!a.length && katalog && g.endsWith(".js")) continue; if (a.length !== 1) throw new Error(`${g} : ${a.length} Ablauf`);
-    a[0].schritte = a[0].schritte.filter((s) => s.gesteId !== g && !s.gesteId.startsWith(`scan.src/modules/${g}:`)); if (!a[0].schritte.length) j.ablaeufe.splice(j.ablaeufe.indexOf(a[0]), 1);
+  for (const g of ["projekte.vertragsdatenSpeichern"]) {
+    const a = j.ablaeufe.filter((x) => x.schritte.some((s) => s.gesteId === g)); if (a.length !== 1) throw new Error(`${g} : ${a.length} Ablauf`);
+    a[0].schritte = a[0].schritte.filter((s) => s.gesteId !== g);
   }
   return { default: j };
 } }));
-vi.mock("../../../../ablaeufeV2_1216.gen.json", (laden) => GESTEN_SEIT.ohne(laden)); vi.mock("../../../../ablaeufeKatalog1217.gen.json", (laden) => GESTEN_SEIT.ohne(laden, true));
+vi.mock("../../../../ablaeufeV2_1216.gen.json", (laden) => GESTEN_SEIT.ohne(laden)); vi.mock("../../../../ablaeufeKatalog1217.gen.json", (laden) => GESTEN_SEIT.ohne(laden));
 
 const REF = path.join(__dirname, "_nurBildRef.json");
 const SCHREIBEN = process.env.NUR_BILD_REF === "schreiben";

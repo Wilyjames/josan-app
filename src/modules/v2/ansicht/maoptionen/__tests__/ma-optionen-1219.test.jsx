@@ -246,6 +246,15 @@ describe("concept 10.5 · ④ gardes", () => {
         if (konfl.length && FUSIONEN_APP_1223.includes(c) && konfl.every((z) => z.trim() === "src/legacy/App.jsx") && eltern.every((e) => maOhne(e) === maOhne(c))) continue;   // nommée, MaHeute.jsx intact
         if (konfl.length) throw new Error(`NON PROUVÉ : la fusion ${c} est en CONFLIT sur ${konfl.join(", ")} : résolution à la main, inattribuable`);
         expect(/^[0-9a-f]{40,64}$/.test(baum), `arbre de fusion automatique de ${c} (${konflikt ? "conflit ailleurs" : "sans conflit"})`).toBe(true);
+        // 23.12 (réunion de h98, fusion 3697a800bd0) : les deux parents avaient ajouté la même déclaration de SZ, la fusion automatique la posait
+        // deux fois (l'app ne se lisait plus) ; la fusion retire la seconde. NOMMÉE, mot pour mot : l'arbre automatique sans elle = la fusion, à l'octet.
+        if (c.startsWith("3697a800bd0")) {
+          const A = "src/legacy/App.jsx", DOPPELT = ",SZ=useMemo(()=>schichtZahlen(week,abwP),[week,abwP]);", teile = git("show", `${baum}:${A}`).split(`&&!abwP(e)),[week,abwP])${DOPPELT}`);
+          expect(teile.length, "la seconde déclaration de SZ, une fois").toBe(2);
+          expect(teile.join("&&!abwP(e)),[week,abwP]);") === git("show", `${c}:${A}`), "3697a800bd0 : rien d'autre n'est écrit dans App.jsx").toBe(true);
+          expect(git("diff", "--name-only", baum, c, "--", ...EPINGLES.filter((x) => x !== A)).trim(), "3697a800bd0 : MaHeute.jsx").toBe("");
+          continue;
+        }
         expect(git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim(), `NON PROUVÉ : la fusion ${c} écrit des lignes dans MaHeute.jsx / App.jsx qui ne viennent pas de ses parents`).toBe("");
       }
     }

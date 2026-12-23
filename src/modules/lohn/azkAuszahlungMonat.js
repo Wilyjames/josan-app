@@ -14,7 +14,7 @@
 //  Zeilennummern zitiert werden (sim5-stundenprotag ⑩) : dort wird ersetzt,
 //  nie eingefügt.
 // ============================================================
-import { nachweisMonat, nachweisAufteilung, ohneEigenenSollFuer, azkVormonatAuto, azkJournalFuer, istBueroKategorie, kategorienAusDaten, azkVormonatAufbauFuer } from "./nachweis.js"; import { zeilenLauf, jeLauf, neuerZeilenLauf } from "./zeilenLauf1223.js"; import { durchziehen } from "../../lib/inSchritten1223.js";   // 23.12 : les lignes d'un mois, une fois par calcul
+import { nachweisMonat, nachweisAufteilung, ohneEigenenSollFuer, azkVormonatAuto, azkJournalFuer, istBueroKategorie, kategorienAusDaten, azkVormonatAufbauFuer } from "./nachweis.js"; import { zeilenLauf, jeLauf, neuerZeilenLauf } from "./zeilenLauf1223.js"; import { imLauf } from "./lohnGeteilt1223.js"; import { durchziehen } from "../../lib/inSchritten1223.js";   // 23.12 : les lignes d'un mois, une fois par calcul
 import { azkEinstellungenFuer } from "./azkEinstellungenRegel.js";
 import { azkAuszahlungGilt, azkAuszahlungEinstellungen, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js";
 import { namensSchluessel } from "../../lib/format.js"; import { ausgeschiedenerStamm } from "../../lib/stammdaten.js"; import { lohnFicheSchluessel, lohnGruppeResolver } from "./lohnGruppeMaId.js"; import { nachweisFicheSicht } from "./nachweisFiche.js";   /* lohn:gruppe_maid_1122 (T3) */
@@ -83,7 +83,7 @@ export function einsaetzeJeName(einsaetze) {
  *  `kategorienJeMaFuer(monat)` : die Karte des Schirms je Monat (Schlüssel →
  *  Kategorien) ; `merk` (state:nachweis) und `azkKorrekturen` (alle) für die
  *  Kette ; `personal` : die Mitarbeiter des Schirms (ohne Angabe alle). */
-export const azkAuszahlungJeMa = (q) => zeilenLauf(() => azkAuszahlungJeMaRechnen(q)); function azkAuszahlungJeMaRechnen({ monat, sd, einsaetze = [], kategorienJeMaFuer = () => new Map(), ist = {}, befund = null,
+export const azkAuszahlungJeMa = (q) => zeilenLauf(() => durchziehen(azkAuszahlungJeMaSchritte(q))); export function* azkAuszahlungJeMaSchritte({ monat, sd, einsaetze = [], kategorienJeMaFuer = () => new Map(), ist = {}, befund = null,
   azkEinstellungen = null, azkKorrekturen = null, merk = {}, personal = null } = {}) {   // B-13 Folge-3 : `bueroSollVon` entfällt mit dem Büro-Teil (niemand reichte es)
   const out = new Map();
   // LN-ABGLEICH 04.11.2026 : ab `sd.azkFolgemonatAb` (Standard 01.09.2026) rechnet das AZK nach den Lohnnachweisen
@@ -102,7 +102,7 @@ export const azkAuszahlungJeMa = (q) => zeilenLauf(() => azkAuszahlungJeMaRechne
     .map(([id, e]) => ({ id, name: e.name, vertrag: e.vertrag || "", ausgeschieden: true }));
   for (const ma of ausgetretenesPersonal({ sd, abMonat: monat, einsaetze })) if (!ausgetreten.some((x) => x.id === ma.id)) ausgetreten.push(ma);   // lohn:austritt_abwesenheit_1223 : fiche retirée APRÈS ce mois — sa retenue AZK du mois reste ; AUS = []
   for (const ma of [...(personal || (sd && sd.mitarbeiter) || []), ...ausgetreten]) {
-    if (!ma || !ma.name) continue;
+    yield; if (!ma || !ma.name) continue;
     const key = G ? lohnFicheSchluessel(sd, ma) : namensSchluessel(ma.name);   // lohn:gruppe_maid_1122 (T3) — AUS : G null, le nom ; AN, « #id » pour un homonyme
     const gk = G && key[0] === "#" ? G.name(key) : null, sdM = gk ? gk.sd : sd;   // AN, homonyme : la vue de CETTE fiche (son taux, son contrat) et ses seuls Einsätze
     const einsaetze = gk ? (jeName.get(namensSchluessel(ma.name)) || []).filter((e) => G.einsatz(e).key === gk.key) : (jeName.get(key) || []);   // dieselbe Auswahl wie `gleicherName(e.name, ma.name)` in nachweisMonat / azkStartMonat / azkJournalFuer — in derselben Reihenfolge
@@ -149,12 +149,12 @@ export const azkAuszahlungJeMa = (q) => zeilenLauf(() => azkAuszahlungJeMaRechne
  *  gerechnet. Für den Lohn-Monat : nur das Baustellen-Personal (EXT-15). */
 export function azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist = {}, befund = null, azkEinstellungen = [], azkKorrekturen = [], merk = {} }) {
   const jeMonat = new Map(), lauf = neuerZeilenLauf();   // 23.12 : la chaîne d'un mois repasse par les mois d'avant — leurs lignes restent, aussi longtemps que ce `fuer` et ses mois faits
-  const fuer = (monat) => {
-    if (!jeMonat.has(monat)) jeMonat.set(monat, zeilenLauf(() => azkAuszahlungJeMa({ monat, sd, einsaetze, kategorienJeMaFuer, ist, befund,
-      azkEinstellungen, azkKorrekturen, merk, personal: baustellenPersonal((sd && sd.mitarbeiter) || []) }), lauf));
+  const frage = (monat) => ({ monat, sd, einsaetze, kategorienJeMaFuer, ist, befund, azkEinstellungen, azkKorrekturen, merk, personal: baustellenPersonal((sd && sd.mitarbeiter) || []) }), fuer = (monat) => {
+    if (!jeMonat.has(monat)) jeMonat.set(monat, zeilenLauf(() => azkAuszahlungJeMa(frage(monat)), lauf));
+    // 23.12 : `fuer.schritte(m)` — le même mois, un Mitarbeiter par étape (components/MonatRuhig1223.jsx)
     return jeMonat.get(monat);
   };
-  fuer.quellen = { azkEinstellungen, azkKorrekturen, merk };   // LN-ABGLEICH : dieselben Lesungen für die Rechnung « alte Regel » (lohnMonatQuelle.js#lohnMonatAltRechner)
+  fuer.schritte = function* (monat) { if (!jeMonat.has(monat)) { const k = yield* imLauf(azkAuszahlungJeMaSchritte(frage(monat)), lauf); if (!jeMonat.has(monat)) jeMonat.set(monat, k); } }; fuer.quellen = { azkEinstellungen, azkKorrekturen, merk };   // LN-ABGLEICH : dieselben Lesungen für die Rechnung « alte Regel » (lohnMonatQuelle.js#lohnMonatAltRechner)
   return fuer;
 }
 
@@ -212,14 +212,14 @@ export const azkAuszahlungStatistik = (q) => durchziehen(azkAuszahlungStatistikS
  *  die Rechnung MIT Entscheid und der Vorschlag der Regeln (dieselbe Kette ohne die Entscheide des Monats),
  *  dazu der Entscheid über den Aufbau DIESES Monats (Wirkung im Folgemonat). Dieselbe Rechnung wie
  *  Nachweis, Lohn-Monat und DATEV (`nachweisMonat`), keine zweite Arithmetik. */
-export const azkEntscheidUebersicht = (q) => zeilenLauf(() => azkEntscheidUebersichtRechnen(q)); function azkEntscheidUebersichtRechnen({ monat, sd, einsaetze = [], kategorienJeMaFuer = () => new Map(), ist = {}, befund = null,
+export const azkEntscheidUebersicht = (q) => zeilenLauf(() => durchziehen(azkEntscheidSchritte(q))); export const azkEntscheidImLauf = (q) => imLauf(azkEntscheidSchritte(q), neuerZeilenLauf()); export function* azkEntscheidSchritte({ monat, sd, einsaetze = [], kategorienJeMaFuer = () => new Map(), ist = {}, befund = null,
   azkEinstellungen = [], azkKorrekturen = [], merk = {}, personal = null } = {}) {
   const out = [];
   if (!monat || !lnAbgleichGilt(sd, "azkFolgemonatAb", monat) || !azkAuszahlungEinstellungen(sd).abbauBezahlt) return out;
   const folgemonat = monatVerschieben(monat, 1), jeName = jeLauf(einsaetze, () => einsaetzeJeName(einsaetze)); const G = lohnGruppeResolver(sd);   // lohn:gruppe_maid_1122 (T3) : AUS = null   // 11.11.2026 · PR-lohn-l-02 / Z7 : comme D19-G1, la chaîne ne reçoit que les Einsätze DU Mitarbeiter (sortie identique)
   const katsVon = (m, key) => { const k = kategorienJeMaFuer(m); return (k instanceof Map ? k.get(key) : null) || []; };
   for (const ma of personal || baustellenPersonal((sd && sd.mitarbeiter) || [])) {
-    if (!ma || !ma.name) continue;
+    yield; if (!ma || !ma.name) continue;
     const key = G ? lohnFicheSchluessel(sd, ma) : namensSchluessel(ma.name), gk = G && key[0] === "#" ? G.name(key) : null, sdM = gk ? gk.sd : sd, einsaetze = gk ? (jeName.get(namensSchluessel(ma.name)) || []).filter((e) => G.einsatz(e).key === gk.key) : (jeName.get(key) || []);   // T3 : AN, homonyme → la vue et les Einsätze de CETTE fiche
     const auf = nachweisAufteilung({ monat, name: ma.name, kategorien: katsVon(monat, key), einsaetze });
     if (auf.nurBuero) continue;
@@ -239,7 +239,7 @@ export const azkEntscheidUebersicht = (q) => zeilenLauf(() => azkEntscheidUebers
         azkVormonatAufbau: k.vormonatAufbau, azkBezahlbar: k.bezahlbar, ist, befund, azkKorrekturen: kor, azkEinstellungen: ein, ohneEigenenSoll: false });
     };
     const n = rechne(einAlle);
-    const v = hatEntscheid ? rechne(ohneEntscheideDesMonats(einAlle, monat)) : n;
+    yield; const v = hatEntscheid ? rechne(ohneEntscheideDesMonats(einAlle, monat)) : n;
     const a = n.azk || {}, b = v.azk || {};
     if (!a.folgemonat) continue;
     const geld = (x) => (x && x.auszahlung && x.auszahlung.art === "folgemonat" ? x.auszahlung : { betrag: 0, aufbauEuro: 0, abbauEuro: 0, vormonatEuro: 0 });

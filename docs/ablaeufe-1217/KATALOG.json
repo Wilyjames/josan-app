@@ -656,7 +656,7 @@
    "titel_de": "Einplanung über den Josan-Assistenten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:94",
+    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:101",
     "beleg": "src/legacy/App.jsx:5989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -675,7 +675,7 @@
     }
    ],
    "endSignal": {
-    "was": "cloche schicht-entfernt:… au Mitarbeiter (src/lib/assistent/planZurueck.js:143)",
+    "was": "cloche schicht-entfernt:… au Mitarbeiter (src/lib/assistent/planZurueck.js:144)",
     "beleg": "src/legacy/App.jsx:5995",
     "abgeleitet": "signal du dernier geste"
    },
@@ -1335,7 +1335,7 @@
    ],
    "endSignal": {
     "was": "verlauf tankbeleg_aufgehoben + grund",
-    "beleg": "src/modules/ln/managementRepository.js:1265",
+    "beleg": "src/modules/ln/managementRepository.js:1267",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -5272,7 +5272,7 @@
    "titel_de": "Sakra meldet das Team vom Handy",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « ⭐ Team melden (Sakra) » — MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:131 — hors part",
+    "was": "clic · « ⭐ Team melden (Sakra) » — MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:135 — hors part",
     "beleg": "src/modules/durchfuehrung/repository.js:218",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -7027,7 +7027,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « ✓ Ich komme » — Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:500",
-    "beleg": "src/modules/maDesign2/plan/planGesten.js:163",
+    "beleg": "src/modules/maDesign2/plan/planGesten.js:167",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7035,7 +7035,7 @@
      "geste": "maDesign2.fgIchKomme",
      "profil": "mitarbeiter",
      "ecran": "Plan · Meine Fahrgemeinschaft",
-     "beleg": "src/modules/maDesign2/plan/planGesten.js:163"
+     "beleg": "src/modules/maDesign2/plan/planGesten.js:167"
     }
    ],
    "endSignal": {
@@ -8113,7 +8113,7 @@
    ],
    "endSignal": {
     "was": "Mitteilung envoyée + Verlauf sakra_angeschrieben",
-    "beleg": "src/modules/ln/hooks.js:884"
+    "beleg": "src/modules/ln/hooks.js:883"
    },
    "weiter": [
     "D2.ln.einreichung"
@@ -8283,7 +8283,7 @@
    ],
    "endSignal": {
     "was": "rec geprueft/whatsapp (akzeptiert) ou abgelehnt + Verlauf ln_akzeptiert / ln_abgelehnt ; haken LN au plan",
-    "beleg": "src/modules/ln/managementRepository.js:344"
+    "beleg": "src/modules/ln/managementRepository.js:346"
    },
    "weiter": [
     "D2.ln.einreichung",
@@ -8292,7 +8292,7 @@
    ],
    "suite_hors": [],
    "trous": [
-    "L'escalade du refus ouvre une entrée Koordination pour l'einsatzleiter (src/modules/ln/managementRepository.js:301) : changement de profil sans Ablauf de suite dans ce lot (module koordination).",
+    "L'escalade du refus ouvre une entrée Koordination pour l'einsatzleiter (src/modules/ln/managementRepository.js:303) : changement de profil sans Ablauf de suite dans ce lot (module koordination).",
     "Aucune règle n'accepte seule un LN conforme : la cloche ln-eingereicht attend un clic.",
     "ln.lnNeuZuordnen et ln.lnEntkoppeln ne préviennent pas l'Einsatzleitung ni la facturation."
    ],
@@ -8336,7 +8336,7 @@
    ],
    "endSignal": {
     "was": "rechnr + RE au plan + Verlauf re_gesetzt / rechnung_*",
-    "beleg": "src/modules/ln/hooks.js:869"
+    "beleg": "src/modules/ln/hooks.js:868"
    },
    "weiter": [
     "D2.ln.zahlungseingang"
@@ -8362,7 +8362,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Rechnungsausgang importé (state:rechnreg, nouvelles lignes neuNr — registerV5.js:234) qui crée un Vorschlag 1:1 ou un Kasten à LN accepté sans RE (rechnungFehltAlleWochen)",
-    "beleg": "src/modules/ln/rechnungKreis1213.js:81"
+    "beleg": "src/modules/ln/rechnungKreis1213.js:96"
    },
    "schritte": [
     {
@@ -8386,7 +8386,7 @@
    ],
    "endSignal": {
     "was": "Glocke « Rechnung einer Baustelle zugeordnet » an chefin und projektmanager, RE im Plan gesetzt",
-    "beleg": "src/modules/ln/rechnungRepository.js:66"
+    "beleg": "src/modules/ln/rechnungRepository.js:70"
    },
    "weiter": [
     "D2.ln.zahlungseingang"
@@ -8434,7 +8434,7 @@
    ],
    "endSignal": {
     "was": "rec hochgeladen quelle ln_manager + Verlauf ln_hochgeladen ; réclamation fermée",
-    "beleg": "src/modules/ln/managementRepository.js:913"
+    "beleg": "src/modules/ln/managementRepository.js:915"
    },
    "weiter": [
     "D2.ln.zeitraum",
@@ -8442,7 +8442,7 @@
    ],
    "suite_hors": [],
    "trous": [
-    "Les boxes sœurs refusées (uebersprungen, src/modules/ln/managementRepository.js:1645) ne sont dites à personne."
+    "Les boxes sœurs refusées (uebersprungen, src/modules/ln/managementRepository.js:1647) ne sont dites à personne."
    ],
    "niveau": {
     "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
@@ -8488,7 +8488,7 @@
    ],
    "endSignal": {
     "was": "Zuordnung freigegeben + cloche tankbeleg-frei à dispo:kraftstoff",
-    "beleg": "src/modules/ln/managementRepository.js:1142"
+    "beleg": "src/modules/ln/managementRepository.js:1144"
    },
    "weiter": [],
    "suite_hors": [],
@@ -8527,7 +8527,7 @@
    ],
    "endSignal": {
     "was": "cloches ln_unterschrift_angefordert chez les destinataires ; rappels J+2/J+4 et retrait à la signature par le serveur (ma-fristen-glocken)",
-    "beleg": "src/modules/ln/zurUnterschrift.js:79"
+    "beleg": "src/modules/ln/zurUnterschrift.js:80"
    },
    "weiter": [
     "D5.zwilling.netzVorschlagRechnen"
@@ -8582,7 +8582,7 @@
    ],
    "endSignal": {
     "was": "bezahltAm posé",
-    "beleg": "src/modules/ln/rechnungRepository.js:416"
+    "beleg": "src/modules/ln/rechnungRepository.js:420"
    },
    "weiter": [],
    "suite_hors": [],
@@ -8630,7 +8630,7 @@
    ],
    "endSignal": {
     "was": "box rec bestaetigt + Verlauf ln_zeitraum_akzeptiert/manuell + haken sur la période",
-    "beleg": "src/modules/ln/managementRepository.js:689"
+    "beleg": "src/modules/ln/managementRepository.js:691"
    },
    "weiter": [
     "D2.ln.rechnung"
@@ -9223,7 +9223,7 @@
    ],
    "endSignal": {
     "was": "dossier geprueft puis document au registre",
-    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:562"
+    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:572"
    },
    "weiter": [
     "D2.projektierung.wochenplan"
@@ -9516,7 +9516,7 @@
    ],
    "endSignal": {
     "was": "étape suivante « offen » chez son porteur, ou dossier fertig à la dernière étape",
-    "beleg": "src/modules/tagesbericht/ablaufRepository.js:208"
+    "beleg": "src/modules/tagesbericht/ablaufRepository.js:211"
    },
    "weiter": [
     "D2.tagesbericht.ablaufEinrichten",
@@ -10118,7 +10118,7 @@
    ],
    "endSignal": {
     "was": "plafond des niveaux à 1 puis retour au plafond d'avant",
-    "beleg": "src/modules/tagesbericht/pauseFragt.js:99"
+    "beleg": "src/modules/tagesbericht/pauseFragt.js:100"
    },
    "weiter": [
     "D2.tagesbericht.ablaufFuehren"
@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Josan, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:471"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:478"
    },
    "schritte": [
     {
@@ -11559,8 +11559,8 @@
     }
    ],
    "endSignal": {
-    "was": "livre des ordres ERLEDIGT/GESCHEITERT (src/lib/assistent/auftragLauf.js:245)",
-    "beleg": "src/lib/assistent/auftragLauf.js:245"
+    "was": "livre des ordres ERLEDIGT/GESCHEITERT (src/lib/assistent/auftragLauf.js:246)",
+    "beleg": "src/lib/assistent/auftragLauf.js:246"
    },
    "weiter": [
     "D4.assistent.szenario"
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:851"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:888"
    },
    "schritte": [
     {
@@ -11729,7 +11729,7 @@
     "Le niveau 5 « Lernt selbst » n'est relié ni aux avis ni à jaMessen : brancher josan_rueckmeldung + zwilling_autonomie_messung vers une proposition de niveau"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/assistent/lernenRepository.js:22 (josan.lernen)\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/modules/assistent/lernenRepository.js:23 (josan.lernen)\"],\"granularite\":\"aucun\"}",
     "kette": "rien : l'apprentissage ne change que l'ordre des exemples, jamais un niveau d'autonomie"
    },
    "paie": false,
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Josan",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:617"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:654"
    },
    "schritte": [
     {
@@ -11970,7 +11970,7 @@
     "bewerten n'émet aucune cloche : l'Einsatzleitung n'apprend pas qu'un écart « wesentlich » attend sa Sofortmaßnahme — brancher une cloche nk-bewertet à NK_MELDEN_AN."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/entscheidungen.js:1626 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)\",\"src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)\"],\"granularit…",
+    "regler": "{\"wo\":[\"src/lib/entscheidungen.js:1639 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)\",\"src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)\"],\"granularit…",
     "kette": "rien ne démarre l'Einsatzleitung en niveau : seule la cloche nk-massnahme (nichtkonformitaeten.js:732) arrive quand une mesure est posée"
    },
    "paie": false,
@@ -12045,7 +12045,7 @@
     }
    ],
    "endSignal": {
-    "was": "massnahme.gemeldetAm écrit (korrekturMelden src/lib/audit/nichtkonformitaeten.js:799) → règle nk_wirksamkeit_offen (src/lib/entscheidungen.js:818)",
+    "was": "massnahme.gemeldetAm écrit (korrekturMelden src/lib/audit/nichtkonformitaeten.js:799) → règle nk_wirksamkeit_offen (src/lib/entscheidungen.js:821)",
     "beleg": "src/lib/audit/nichtkonformitaeten.js:799"
    },
    "weiter": [
@@ -12084,7 +12084,7 @@
     }
    ],
    "endSignal": {
-    "was": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1654)",
+    "was": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1667)",
     "beleg": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "weiter": [],
@@ -13402,7 +13402,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "file de décision dokument_auffaelligkeit (src/lib/entscheidungen.js:855)"
+    "file de décision dokument_auffaelligkeit (src/lib/entscheidungen.js:858)"
    ],
    "trous": [
     "Le retour d'un report à sa date ne sonne pas (zurueckstellung.js:84 ne fait que réafficher) — brancher une cloche au retour.",
@@ -13579,7 +13579,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "app_state state:fuelreq écrit (sSet) dans ce navigateur : dépôt/retrait/ajout de Tankbeleg ou d'Anfrage",
-    "beleg": "src/modules/datencenter/registerNachfuehrung.js:99"
+    "beleg": "src/modules/datencenter/registerNachfuehrung.js:100"
    },
    "schritte": [
     {
@@ -13596,8 +13596,8 @@
     }
    ],
    "endSignal": {
-    "was": "cloche dokumentregister_vorschlag à dispo:verwaltung (src/modules/datencenter/registerRepository.js:138) qui lance la file « Zuordnungen zu bestätigen »",
-    "beleg": "src/modules/datencenter/registerRepository.js:138"
+    "was": "cloche dokumentregister_vorschlag à dispo:verwaltung (src/modules/datencenter/registerRepository.js:141) qui lance la file « Zuordnungen zu bestätigen »",
+    "beleg": "src/modules/datencenter/registerRepository.js:141"
    },
    "weiter": [
     "D4.datencenter.vorschlagKlaeren"
@@ -13633,8 +13633,8 @@
     }
    ],
    "endSignal": {
-    "was": "cloche dokumentregister_vorschlag (src/modules/datencenter/registerRepository.js:138)",
-    "beleg": "src/modules/datencenter/registerRepository.js:138"
+    "was": "cloche dokumentregister_vorschlag (src/modules/datencenter/registerRepository.js:141)",
+    "beleg": "src/modules/datencenter/registerRepository.js:141"
    },
    "weiter": [
     "D4.datencenter.vorschlagKlaeren"
@@ -13655,7 +13655,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche dokumentregister_vorschlag (Zeiger proposé non confirmé)",
-    "beleg": "src/modules/datencenter/registerRepository.js:138"
+    "beleg": "src/modules/datencenter/registerRepository.js:141"
    },
    "schritte": [
     {
@@ -13666,8 +13666,8 @@
     }
    ],
    "endSignal": {
-    "was": "retrait de la question (src/modules/datencenter/registerRepository.js:150) ; un Zeiger confirmé compte dans la couverture (dossiers/situationen)",
-    "beleg": "src/modules/datencenter/registerRepository.js:150"
+    "was": "retrait de la question (src/modules/datencenter/registerRepository.js:153) ; un Zeiger confirmé compte dans la couverture (dossiers/situationen)",
+    "beleg": "src/modules/datencenter/registerRepository.js:153"
    },
    "weiter": [],
    "suite_hors": [
@@ -13705,8 +13705,8 @@
     }
    ],
    "endSignal": {
-    "was": "cloche geoeffnet au poseur (src/modules/datencenter/registerRepository.js:448) ou question reposée (l.467) → D4.datencenter.vorschlagKlaeren",
-    "beleg": "src/modules/datencenter/registerRepository.js:448"
+    "was": "cloche geoeffnet au poseur (src/modules/datencenter/registerRepository.js:451) ou question reposée (l.467) → D4.datencenter.vorschlagKlaeren",
+    "beleg": "src/modules/datencenter/registerRepository.js:451"
    },
    "weiter": [
     "D4.datencenter.vorschlagKlaeren"
@@ -13738,8 +13738,8 @@
     }
    ],
    "endSignal": {
-    "was": "Verlauf dokumentregister_zeiger_gesetzt (src/modules/datencenter/registerRepository.js:381) ; la pièce sort de « ohne Zuordnung »",
-    "beleg": "src/modules/datencenter/registerRepository.js:381"
+    "was": "Verlauf dokumentregister_zeiger_gesetzt (src/modules/datencenter/registerRepository.js:384) ; la pièce sort de « ohne Zuordnung »",
+    "beleg": "src/modules/datencenter/registerRepository.js:384"
    },
    "weiter": [],
    "suite_hors": [],
@@ -14063,14 +14063,14 @@
    },
    "weiter": [],
    "suite_hors": [
-    "smart : relaisBeantworten ferme la ligne de la Lage (src/modules/notifications/components/NotificationBell.jsx:226)"
+    "smart : relaisBeantworten ferme la ligne de la Lage (src/modules/notifications/components/NotificationBell.jsx:233)"
    ],
    "trous": [
     "« Erledigte aufräumen » est manuel (bouton NotificationCenter.jsx:453) alors que le fait clos est déjà calculé (aufraeumen.js:214) : brancher un passage automatique sous autopilotDarf(\"komm\", 4).",
     "Sentinelles seulement navigateur ouvert (waechterUhr.js, uebernommen vide)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
     "kette": "propre (domaine komm, non lu)"
    },
    "paie": false,
@@ -14130,7 +14130,7 @@
     "Escalade E3 d'un avis kritisch après 7 jours : affichage seul (alter.js), aucun autre destinataire."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
     "kette": "rien ne le démarre : l'émetteur n'est pas relancé par la quittung (pas de weiter)"
    },
    "paie": false,
@@ -14187,7 +14187,7 @@
     "absageGlockeZurueck derrière la clé AUS glocke:absage_zurueckziehen_1124 : la cloche d'Absage reste après la réponse."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
     "kette": "la cloche Dispo démarre (rien ne règle son niveau)"
    },
    "paie": false,
@@ -14266,7 +14266,7 @@
     "Aucune suite : un appareil inscrit ne déclenche ni test ni signal à la Dispo ; brancher un pushProbe automatique après inscription."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -14279,7 +14279,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "menu de correction de la cloche",
-    "beleg": "src/modules/notifications/components/NotificationBell.jsx:241"
+    "beleg": "src/modules/notifications/components/NotificationBell.jsx:248"
    },
    "schritte": [
     {
@@ -14317,7 +14317,7 @@
     "Une quittung retirée ne prévient pas l'émetteur qui l'a peut-être déjà exploitée : brancher un signal komm vers l'émetteur."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -14358,7 +14358,7 @@
     "Confirmation de la Schicht → paie en aval (A12, schichtGruppe.js) : Lohn — à disséquer après décision de la Chefin."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
     "kette": "propre (domaine plan côté bestaetigung) ; la cloche hérite de rien"
    },
    "paie": false,
@@ -14403,7 +14403,7 @@
     "Rejeu hors torWache (rpc direct repository.js:51) ; sans navigateur ouvert, la file locale attend."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
+    "regler": "{\"wo\":[\"src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)\",\"src/modules/zwillingRegler/ueberall.js:194 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l…",
     "kette": "rien ne le démarre au-delà de la session"
    },
    "paie": false,
@@ -15097,7 +15097,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "« Dossier öffnen » sur une phrase de Josan (bande ou Lage)",
-    "beleg": "src/modules/smart/components/JosanBand.jsx:96"
+    "beleg": "src/modules/smart/components/JosanBand.jsx:97"
    },
    "schritte": [
     {
@@ -15240,8 +15240,8 @@
     }
    ],
    "endSignal": {
-    "was": "dernière probe par chantier (src/modules/smart/radarRepository.js:54), lue par RadarKarte (Lage.jsx:106)",
-    "beleg": "src/modules/smart/radarRepository.js:54"
+    "was": "dernière probe par chantier (src/modules/smart/radarRepository.js:58), lue par RadarKarte (Lage.jsx:106)",
+    "beleg": "src/modules/smart/radarRepository.js:58"
    },
    "weiter": [
     "D4.audit.auditMappeVorbereiten"
@@ -15266,7 +15266,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche de relais reçue",
-    "beleg": "src/modules/notifications/components/NotificationBell.jsx:226"
+    "beleg": "src/modules/notifications/components/NotificationBell.jsx:233"
    },
    "schritte": [
     {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:638"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:675"
    },
    "schritte": [
     {
@@ -18899,19 +18899,19 @@
    "ereignis": {
     "art": "signal",
     "was": "Ein Fakt der Warteschlange steht als beste Aktion in der Modul-Bande und hat eine Modul-Schreibung mit Rückweg.",
-    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:52"
+    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:53"
    },
    "schritte": [
     {
      "geste": "band.handeln",
      "profil": "einsatzleiter",
      "ecran": "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx:null",
-     "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47"
+     "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48"
     }
    ],
    "endSignal": {
     "was": "Verlauf band_handeln gehandelt",
-    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:28"
+    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:29"
    },
    "weiter": [
     "D2.ln.anfordern",
@@ -19021,13 +19021,13 @@
     {
      "geste": "leitstand.bilanzAnzeigen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:37",
-     "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45"
+     "ecran": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:44",
+     "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (aucun signal de fin)",
-    "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
+    "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -19399,19 +19399,19 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Absage 'kann nicht mitfahren' oder Person nicht mehr eingeplant in bestätigter Gruppe (14 Tage)",
-    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:36"
+    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:54"
    },
    "schritte": [
     {
      "geste": "fahrgemeinschaft.befund",
      "profil": "fahrgemeinschaft",
      "ecran": null,
-     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:67"
+     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:85"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (aucun signal de fin)",
-    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:67",
+    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:85",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -20862,7 +20862,7 @@
     {
      "geste": "leitstand.vorwarnungMelden",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:188",
+     "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:189",
      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:190"
     }
    ],
@@ -21011,32 +21011,32 @@
    "ereignis": {
     "art": "frist",
     "was": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-    "beleg": "supabase/functions/ln-mail/index.ts:423"
+    "beleg": "supabase/functions/ln-mail/index.ts:521"
    },
    "schritte": [
     {
      "geste": "ln.mailVersenden",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:270"
+     "beleg": "supabase/functions/ln-mail/index.ts:348"
     },
     {
      "geste": "ln.versandNachholenGlocke",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:264"
+     "beleg": "supabase/functions/ln-mail/index.ts:338"
     },
     {
      "geste": "ln.unterschriftErinnern",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:305"
+     "beleg": "supabase/functions/ln-mail/index.ts:392"
     },
     {
      "geste": "ln.eingangAblegen",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:316"
+     "beleg": "supabase/functions/ln-mail/index.ts:403"
     },
     {
      "geste": "ln.mailTicken",
@@ -21065,7 +21065,7 @@
    ],
    "endSignal": {
     "was": "ln_mail_versand.status gesendet / ln_mail_eingang",
-    "beleg": "supabase/functions/ln-mail/index.ts:163"
+    "beleg": "supabase/functions/ln-mail/index.ts:187"
    },
    "weiter": [
     "D5.ln.ruecklaufSignal"
@@ -25321,7 +25321,7 @@
      "geste": "woche.weekEinsaetze",
      "profil": "system",
      "ecran": null,
-     "beleg": "src/lib/woche.js:782"
+     "beleg": "src/lib/woche.js:787"
     },
     {
      "geste": "lohn.lohnVoll",
@@ -25447,7 +25447,7 @@
     "DL.lohn.freigabe — Nach Schliessen Lohnfreigaben des Monats als abgeschlossen markieren/pruefen.",
     "DL.lohn.abrechnungAblegen — Lohnabrechnungen des Monats zur Ablage anstossen (Stufe 1: Lohnbuero erinnern).",
     "D4.abschluss.monatSchliessen — Cron zum Monatsersten mit Glocke 'Monat schliessbar' (Einstieg D4).",
-    "Aucune détection de « mois clôturable » : ni cron ni signal ; brancher un cron mensuel sur abschlussPruefung (pur, src/modules/abschluss/logic.js:118) qui sonne dispo:lohn.",
+    "Aucune détection de « mois clôturable » : ni cron ni signal ; brancher un cron mensuel sur abschlussPruefung (pur, src/modules/abschluss/logic.js:123) qui sonne dispo:lohn.",
     "Monatsbücher archivés sans réglage de niveau (src/modules/abschluss/repository.js:290) : Regler ohne Wirkung."
    ],
    "niveau": {
@@ -25459,7 +25459,7 @@
     {
      "art": "frist",
      "was": "fin du mois calendaire (abschliessbarAb = 1er du mois suivant) + points de abschlussPruefung à zéro",
-     "beleg": "src/modules/abschluss/logic.js:621",
+     "beleg": "src/modules/abschluss/logic.js:623",
      "von": "D4.abschluss.monatSchliessen"
     }
    ],
@@ -25624,26 +25624,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:104"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108"
    },
    "schritte": [
     {
      "geste": "lohn.anomalienErkennen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:104",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
      "beleg": "src/modules/lohn/pruefassistent.js:200"
     },
     {
      "geste": "lohn.beifahrerKopf",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:104",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
      "beleg": "src/modules/lohn/pruefassistent.js:590"
     },
     {
      "geste": "lohn.pruefungMelden",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:130",
-     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:104"
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:136",
+     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108"
     }
    ],
    "endSignal": {
@@ -26466,7 +26466,7 @@
      "geste": "statistik.lohnkostenBeimAbschluss",
      "profil": "lohn",
      "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
-     "beleg": "src/modules/statistik/lohnkosten.js:481"
+     "beleg": "src/modules/statistik/lohnkosten.js:484"
     }
    ],
    "endSignal": {
@@ -26494,13 +26494,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Statistik-Schirm fragt fuer einen Monat die Lohnkosten je Baustelle ab (Foto state:lohnkosten wurde vorher beim Abschluss/Oeffnen abgelegt)",
-    "beleg": "src/modules/statistik/lohnkosten.js:415"
+    "beleg": "src/modules/statistik/lohnkosten.js:418"
    },
    "schritte": [
     {
      "geste": "statistik.lohnkostenLesen",
      "profil": "statistiker",
-     "ecran": "src/modules/statistik/lohnkosten.js:415",
+     "ecran": "src/modules/statistik/lohnkosten.js:418",
      "beleg": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:79"
     }
    ],
@@ -26876,7 +26876,7 @@
    "titel_de": "Fahrten von Hand (Fahrten-Reiter)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Anlegen » — src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:258",
+    "was": "klick · « Anlegen » — src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:259",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:116",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -26979,7 +26979,7 @@
    "titel_de": "Bestätigte Fahrgemeinschaft pflegen",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « ✏ ändern » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:592",
+    "was": "klick · « ✏ ändern » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:593",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:874",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -27025,7 +27025,7 @@
    "titel_de": "Problem gemeldet → geklärt → wieder offen",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « ⚠ Problem melden » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:612",
+    "was": "klick · « ⚠ Problem melden » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:613",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:1585",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -29224,7 +29224,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "projet Büro nouveau ou adresse nouvelle",
-    "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86"
+    "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:87"
    },
    "schritte": [
     {
@@ -29894,7 +29894,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Nachtrag sans Nachweis (nachtragNachweis.anzahl = 0) ou abrechenbar",
-    "beleg": "src/modules/projekte/export.js:181"
+    "beleg": "src/modules/projekte/export.js:182"
    },
    "schritte": [
     {
@@ -29989,7 +29989,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "numéros du plan sans projet / Anfrage client",
-    "beleg": "src/modules/projekte/logic.js:639"
+    "beleg": "src/modules/projekte/logic.js:644"
    },
    "schritte": [
     {
@@ -30043,7 +30043,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "numéros (Pnr / A-Nr.) du plan sans projet",
-    "beleg": "src/modules/projekte/logic.js:639"
+    "beleg": "src/modules/projekte/logic.js:644"
    },
    "schritte": [
     {
@@ -30498,7 +30498,7 @@
    "titel_de": "Kandidat → Entscheidung → Schritte → Zuordnung → Rückblick",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Kandidat eintragen » — src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1239",
+    "was": "klick · « Kandidat eintragen » — src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1246",
     "beleg": "src/modules/unterkunft/repository.js:2099",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },

@@ -4,329 +4,149 @@
     {
       "id": "app.wocheAnlegen",
       "titre_de": "Woche anlegen",
-      "appels": [
-        "src/legacy/App.jsx:2598",
-        "src/legacy/App.jsx:2601",
-        "src/legacy/App.jsx:2614",
-        "src/legacy/App.jsx:2286",
-        "src/legacy/App.jsx:2289",
-        "src/legacy/App.jsx:2293",
-        "src/legacy/App.jsx:5732"
-      ],
+      "appels": ["src/legacy/App.jsx:2598", "src/legacy/App.jsx:2601", "src/legacy/App.jsx:2614", "src/legacy/App.jsx:2286", "src/legacy/App.jsx:2289", "src/legacy/App.jsx:2293", "src/legacy/App.jsx:5732"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "planungRepository.writeIndex (plan:index, vereinigen)"
-        },
-        {
-          "art": "repository",
-          "cible": "planungRepository.writeWeek (plan:week:<tag>)"
-        },
-        {
-          "art": "kv",
-          "cible": "app:stammdaten (stammdatenSchreiben, seulement si aucune Stammdaten chargée)"
-        }
+        {"art": "repository", "cible": "planungRepository.writeIndex (plan:index, vereinigen)"},
+        {"art": "repository", "cible": "planungRepository.writeWeek (plan:week:<tag>)"},
+        {"art": "kv", "cible": "app:stammdaten (stammdatenSchreiben, seulement si aucune Stammdaten chargée)"}
       ],
       "ecran": "PlanEdit src/legacy/App.jsx:6934 (bouton l.11154-11159) ; QuartalView src/legacy/App.jsx:12736 (via anlegen, App.jsx:5732)",
       "bouton": "+ Woche",
       "declencheur": "clic",
-      "suivants": [
-        "app.planFolgenAbleiten",
-        "einsatz.baustelleAnlegen"
-      ],
+      "suivants": ["app.planFolgenAbleiten", "einsatz.baustelleAnlegen"],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:922 (plan — DISPO_PLAN_SCHREIBT ; garde d'affichage darfSchreiben(\"plan\") App.jsx:5732, nurLesen dans PlanEdit ; porte serveur de writeWeek src/data/repositories/planung.js:847)",
-      "peutAussi": [
-        "master",
-        "chefin"
-      ],
+      "peutAussi": ["master", "chefin"],
       "signaux": [],
       "doutes": "Aucune entrée Verlauf pour une semaine créée à la main (copyWeek et laufendeWocheAnlegen en écrivent une). Garde « plus de 12 mois » (plan:woche_jahr_garde) : question « Ja, Woche anlegen » l.2601, pas un droit. QuartalView : bouton « Woche anlegen & öffnen »."
     },
     {
       "id": "app.leerStarten",
       "titre_de": "Direkt in der App starten (erste Woche anlegen)",
-      "appels": [
-        "src/legacy/App.jsx:2622",
-        "src/legacy/App.jsx:2627",
-        "src/legacy/App.jsx:3090",
-        "src/legacy/App.jsx:2286",
-        "src/legacy/App.jsx:2289",
-        "src/legacy/App.jsx:2293"
-      ],
+      "appels": ["src/legacy/App.jsx:2622", "src/legacy/App.jsx:2627", "src/legacy/App.jsx:3090", "src/legacy/App.jsx:2286", "src/legacy/App.jsx:2289", "src/legacy/App.jsx:2293"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "planungRepository.writeIndex"
-        },
-        {
-          "art": "repository",
-          "cible": "planungRepository.writeWeek"
-        },
-        {
-          "art": "kv",
-          "cible": "app:stammdaten (stammdatenSchreiben, persistAll complet)"
-        }
+        {"art": "repository", "cible": "planungRepository.writeIndex"},
+        {"art": "repository", "cible": "planungRepository.writeWeek"},
+        {"art": "kv", "cible": "app:stammdaten (stammdatenSchreiben, persistAll complet)"}
       ],
       "ecran": "Écran « Noch keine Daten » src/legacy/App.jsx:3078",
       "bouton": "➕ Direkt in der App starten",
       "declencheur": "clic",
-      "suivants": [
-        "app.planFolgenAbleiten",
-        "app.wocheAnlegen"
-      ],
+      "suivants": ["app.planFolgenAbleiten", "app.wocheAnlegen"],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:922 (plan — porte serveur de writeWeek ; côté écran seule garde : account.role===\"disposition\" App.jsx:3087)",
-      "peutAussi": [
-        "master",
-        "chefin"
-      ],
+      "peutAussi": ["master", "chefin"],
       "signaux": [],
       "doutes": "L'écran n'a AUCUNE garde de profil (tout compte disposition voit le bouton) : un profil sans droit plan reçoit le refus du serveur après coup. persistAll(nd) sans `nur` réécrit aussi les Stammdaten relues."
     },
     {
       "id": "app.wocheKopieren",
       "titre_de": "Woche kopieren → +7 Tage",
-      "appels": [
-        "src/legacy/App.jsx:2666",
-        "src/legacy/App.jsx:2706",
-        "src/legacy/App.jsx:2713",
-        "src/legacy/App.jsx:2286",
-        "src/legacy/App.jsx:2289"
-      ],
+      "appels": ["src/legacy/App.jsx:2666", "src/legacy/App.jsx:2706", "src/legacy/App.jsx:2713", "src/legacy/App.jsx:2286", "src/legacy/App.jsx:2289"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "planungRepository.writeIndex (vereinigen)"
-        },
-        {
-          "art": "repository",
-          "cible": "planungRepository.writeWeek (semaine cible, + semaine source si ids de ligne attribués)"
-        }
+        {"art": "repository", "cible": "planungRepository.writeIndex (vereinigen)"},
+        {"art": "repository", "cible": "planungRepository.writeWeek (semaine cible, + semaine source si ids de ligne attribués)"}
       ],
       "ecran": "PlanEdit src/legacy/App.jsx:6934 (bouton l.11144)",
       "bouton": "Woche kopieren → +7 Tage",
       "declencheur": "clic",
-      "suivants": [
-        "app.planFolgenAbleiten",
-        "einsatz.planSenden"
-      ],
+      "suivants": ["app.planFolgenAbleiten", "einsatz.planSenden"],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:922 (plan — bouton masqué si nurLesen dans PlanEdit ; porte de qualification tuerFuerNamen l.2687-2692 ; kontingentWocheSperre l.2706)",
-      "peutAussi": [
-        "master",
-        "chefin"
-      ],
+      "peutAussi": ["master", "chefin"],
       "signaux": [
-        {
-          "type": "verlauf",
-          "ou": "src/legacy/App.jsx:2715",
-          "quoi": "logEreignis plan/woche_kopiert (quelle, ziel, kaesten, abgewiesen)",
-          "devrait": false
-        }
+        {"type": "verlauf", "ou": "src/legacy/App.jsx:2715", "quoi": "logEreignis plan/woche_kopiert (quelle, ziel, kaesten, abgewiesen)", "devrait": false}
       ],
       "doutes": "Les statuts, LN/LO/RE, shareId et rechnr sont vidés (l.2683) ; les personnes refusées par la porte restent listées dans le toast. Aucune cloche aux Mitarbeiter recopiés : l'annonce passe par l'envoi du plan (autre geste)."
     },
     {
       "id": "app.laufendeWocheAnlegen",
       "titre_de": "Laufende Woche automatisch anlegen",
-      "appels": [
-        "src/legacy/App.jsx:1562",
-        "src/legacy/App.jsx:1568",
-        "src/lib/laufendeWoche.js:90",
-        "src/lib/laufendeWoche.js:91"
-      ],
+      "appels": ["src/legacy/App.jsx:1562", "src/legacy/App.jsx:1568", "src/lib/laufendeWoche.js:90", "src/lib/laufendeWoche.js:91"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "planungRepository.writeWeek"
-        },
-        {
-          "art": "repository",
-          "cible": "planungRepository.writeIndex"
-        }
+        {"art": "repository", "cible": "planungRepository.writeWeek"},
+        {"art": "repository", "cible": "planungRepository.writeIndex"}
       ],
       "ecran": "App (chargement) src/legacy/App.jsx:1498",
       "bouton": null,
       "declencheur": "chargement",
-      "suivants": [
-        "app.planFolgenAbleiten"
-      ],
+      "suivants": ["app.planFolgenAbleiten"],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:922 (plan — aucune garde côté client au chargement, seule la porte serveur juge)",
-      "peutAussi": [
-        "master",
-        "chefin"
-      ],
+      "peutAussi": ["master", "chefin"],
       "signaux": [
-        {
-          "type": "verlauf",
-          "ou": "src/lib/laufendeWoche.js:97",
-          "quoi": "logEreignis plan/woche_angelegt (quelle: laufende_woche_fehlte)",
-          "devrait": false
-        }
+        {"type": "verlauf", "ou": "src/lib/laufendeWoche.js:97", "quoi": "logEreignis plan/woche_angelegt (quelle: laufende_woche_fehlte)", "devrait": false}
       ],
       "doutes": "Se déclenche pour TOUT compte qui charge l'app sans la semaine courante (y compris un profil sans droit plan ou un MA) : l'écriture est alors refusée et seulement journalisée en console."
     },
     {
       "id": "app.excelImportieren",
       "titre_de": "Excel importieren",
-      "appels": [
-        "src/legacy/App.jsx:2722",
-        "src/legacy/App.jsx:2797",
-        "src/legacy/App.jsx:2800",
-        "src/legacy/App.jsx:2804",
-        "src/legacy/App.jsx:2286",
-        "src/legacy/App.jsx:2289",
-        "src/legacy/App.jsx:2293",
-        "src/legacy/App.jsx:3095",
-        "src/legacy/App.jsx:3296"
-      ],
+      "appels": ["src/legacy/App.jsx:2722", "src/legacy/App.jsx:2797", "src/legacy/App.jsx:2800", "src/legacy/App.jsx:2804", "src/legacy/App.jsx:2286", "src/legacy/App.jsx:2289", "src/legacy/App.jsx:2293", "src/legacy/App.jsx:3095", "src/legacy/App.jsx:3296"],
       "ecrit": [
-        {
-          "art": "kv",
-          "cible": "backup:excel-import:latest (EXCEL_IMPORT_BACKUP_KEY, photo avant écrasement)"
-        },
-        {
-          "art": "repository",
-          "cible": "planungRepository.writeIndex / planungRepository.writeWeek (toutes les semaines)"
-        },
-        {
-          "art": "kv",
-          "cible": "app:stammdaten (stammdatenSchreiben, fusion des Mitarbeiter ; e-mail gardée sauf verwaltung)"
-        }
+        {"art": "kv", "cible": "backup:excel-import:latest (EXCEL_IMPORT_BACKUP_KEY, photo avant écrasement)"},
+        {"art": "repository", "cible": "planungRepository.writeIndex / planungRepository.writeWeek (toutes les semaines)"},
+        {"art": "kv", "cible": "app:stammdaten (stammdatenSchreiben, fusion des Mitarbeiter ; e-mail gardée sauf verwaltung)"}
       ],
       "ecran": "Login src/legacy/App.jsx:3342 ; « Noch keine Daten » App.jsx:3091 ; bandeau import App.jsx:5718 ; Stammdaten src/modules/stammdaten/StammdatenSchirm.jsx:765",
       "bouton": "Excel importieren",
       "declencheur": "clic",
-      "suivants": [
-        "app.dispoImportUebernehmen",
-        "app.planFolgenAbleiten"
-      ],
+      "suivants": ["app.dispoImportUebernehmen", "app.planFolgenAbleiten"],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:922 (plan — porte serveur des semaines ; bouton Stammdaten : importDarf = plan || verwaltung || stammdaten_import, StammdatenSchirm.jsx:214)",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "verwaltung"
-      ],
+      "peutAussi": ["master", "chefin", "verwaltung"],
       "signaux": [
-        {
-          "type": "verlauf",
-          "ou": "src/legacy/App.jsx:2820",
-          "quoi": "logEreignis stammdaten/excel_importiert (wochen, ersetzt, neu, backup)",
-          "devrait": false
-        }
+        {"type": "verlauf", "ou": "src/legacy/App.jsx:2820", "quoi": "logEreignis stammdaten/excel_importiert (wochen, ersetzt, neu, backup)", "devrait": false}
       ],
       "doutes": "Si le classeur est un fichier « Dispo » (dispoErkennen, l.2745), ce geste n'écrit rien : il ouvre l'Import-Vorschau et le geste suivant (app.dispoImportUebernehmen) écrit. Verwaltung peut lancer l'import depuis les Stammdaten mais les semaines seront refusées par la porte plan. Les boutons de Login/landing ne portent aucune garde."
     },
     {
       "id": "app.sharepointImportieren",
       "titre_de": "SharePoint-Datei importieren",
-      "appels": [
-        "src/legacy/App.jsx:2937",
-        "src/legacy/App.jsx:2946",
-        "src/legacy/App.jsx:2947"
-      ],
+      "appels": ["src/legacy/App.jsx:2937", "src/legacy/App.jsx:2946", "src/legacy/App.jsx:2947"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "via app.excelImportieren (loadFile) : planungRepository.writeWeek/writeIndex, app:stammdaten, backup:excel-import:latest"
-        }
+        {"art": "repository", "cible": "via app.excelImportieren (loadFile) : planungRepository.writeWeek/writeIndex, app:stammdaten, backup:excel-import:latest"}
       ],
       "ecran": "Login src/legacy/App.jsx:3392 ; Stammdaten src/modules/stammdaten/StammdatenSchirm.jsx:766",
       "bouton": "☁ SharePoint importieren",
       "declencheur": "clic",
-      "suivants": [
-        "app.excelImportieren"
-      ],
+      "suivants": ["app.excelImportieren"],
       "profil": "einsatzleiter",
       "droit": "src/modules/stammdaten/StammdatenSchirm.jsx:214 (importDarf : plan || verwaltung || stammdaten_import) ; écriture des semaines : src/lib/roles.js:922 (plan)",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "verwaltung"
-      ],
+      "peutAussi": ["master", "chefin", "verwaltung"],
       "signaux": [],
       "doutes": "Question « SharePoint-Import », bouton de confirmation « Laden » (l.2940-2942). Le geste ne fait que télécharger puis passe au même chemin que l'import Excel."
     },
     {
       "id": "app.dispoImportUebernehmen",
       "titre_de": "Dispo-Import bestätigen",
-      "appels": [
-        "src/legacy/App.jsx:2853",
-        "src/legacy/App.jsx:2906",
-        "src/legacy/App.jsx:2920",
-        "src/legacy/App.jsx:3233",
-        "src/legacy/App.jsx:2286",
-        "src/legacy/App.jsx:2289"
-      ],
+      "appels": ["src/legacy/App.jsx:2853", "src/legacy/App.jsx:2906", "src/legacy/App.jsx:2920", "src/legacy/App.jsx:3233", "src/legacy/App.jsx:2286", "src/legacy/App.jsx:2289"],
       "ecrit": [
-        {
-          "art": "kv",
-          "cible": "backup:excel-import:latest"
-        },
-        {
-          "art": "repository",
-          "cible": "planungRepository.writeIndex / planungRepository.writeWeek (semaines ersetzt + neu)"
-        }
+        {"art": "kv", "cible": "backup:excel-import:latest"},
+        {"art": "repository", "cible": "planungRepository.writeIndex / planungRepository.writeWeek (semaines ersetzt + neu)"}
       ],
       "ecran": "ImportVorschau src/modules/einsatzsteuerung/components/ImportVorschau.jsx:106 (monté App.jsx:3207)",
       "bouton": "Import bestätigen",
       "declencheur": "clic",
-      "suivants": [
-        "app.planFolgenAbleiten"
-      ],
+      "suivants": ["app.planFolgenAbleiten"],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:922 (plan — porte serveur des semaines ; aucune garde de profil sur l'aperçu)",
-      "peutAussi": [
-        "master",
-        "chefin"
-      ],
+      "peutAussi": ["master", "chefin"],
       "signaux": [
-        {
-          "type": "verlauf",
-          "ou": "src/legacy/App.jsx:2922",
-          "quoi": "logEreignis stammdaten/excel_importiert (quelle: dispo, entscheidungen, zellen_*)",
-          "devrait": false
-        }
+        {"type": "verlauf", "ou": "src/legacy/App.jsx:2922", "quoi": "logEreignis stammdaten/excel_importiert (quelle: dispo, entscheidungen, zellen_*)", "devrait": false}
       ],
       "doutes": "Chaque cellule reçoit une destination choisie (Kontakt, Hinweis, Bemerkung, Textfeld, ignorieren) l.2865-2902 ; les Stammdaten ne sont pas réécrites (tranche1Fix : stammdaten:false)."
     },
     {
       "id": "app.einsatzplanungEntfernen",
       "titre_de": "Gesamte Einsatzplanung entfernen",
-      "appels": [
-        "src/legacy/App.jsx:2949",
-        "src/legacy/App.jsx:2962",
-        "src/legacy/App.jsx:2965",
-        "src/legacy/App.jsx:2966",
-        "src/legacy/App.jsx:2967",
-        "src/legacy/App.jsx:2286",
-        "src/legacy/App.jsx:2289",
-        "src/legacy/App.jsx:2293"
-      ],
+      "appels": ["src/legacy/App.jsx:2949", "src/legacy/App.jsx:2962", "src/legacy/App.jsx:2965", "src/legacy/App.jsx:2966", "src/legacy/App.jsx:2967", "src/legacy/App.jsx:2286", "src/legacy/App.jsx:2289", "src/legacy/App.jsx:2293"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "baustelleSidecarsLoeschen (src/lib/baustelleCascade.js:1109 — Material/QR, Rückgaben, Prüfungen, Verpflegung/Kosten, Dateien, Benachrichtigungen)"
-        },
-        {
-          "art": "repository",
-          "cible": "planungRepository.writeWeek (chaque semaine vidée de ses blocks)"
-        },
-        {
-          "art": "repository",
-          "cible": "planungRepository.writeIndex (index vide)"
-        },
-        {
-          "art": "kv",
-          "cible": "app:stammdaten (imports:[])"
-        },
-        {
-          "art": "kv",
-          "cible": "state:hinweise, state:ln, state:finanzen (réécriture de la relecture, branche sans tranche1Fix l.2967)"
-        }
+        {"art": "repository", "cible": "baustelleSidecarsLoeschen (src/lib/baustelleCascade.js:1109 — Material/QR, Rückgaben, Prüfungen, Verpflegung/Kosten, Dateien, Benachrichtigungen)"},
+        {"art": "repository", "cible": "planungRepository.writeWeek (chaque semaine vidée de ses blocks)"},
+        {"art": "repository", "cible": "planungRepository.writeIndex (index vide)"},
+        {"art": "kv", "cible": "app:stammdaten (imports:[])"},
+        {"art": "kv", "cible": "state:hinweise, state:ln, state:finanzen (réécriture de la relecture, branche sans tranche1Fix l.2967)"}
       ],
       "ecran": "Stammdaten src/modules/stammdaten/StammdatenSchirm.jsx:777",
       "bouton": "🗑 Einsatzplanung entfernen",
@@ -334,47 +154,21 @@
       "suivants": [],
       "profil": "einsatzleiter",
       "droit": "src/modules/stammdaten/StammdatenSchirm.jsx:777 (darfSchreiben(\"plan\")) ; src/lib/roles.js:922 (plan)",
-      "peutAussi": [
-        "master",
-        "chefin"
-      ],
+      "peutAussi": ["master", "chefin"],
       "signaux": [
-        {
-          "type": "notification",
-          "ou": null,
-          "quoi": "Die Mitarbeiter, deren Schichten alle wegfallen, werden nicht benachrichtigt (die Kaskade löscht im Gegenteil ihre Benachrichtigungen)",
-          "devrait": true
-        }
+        {"type": "notification", "ou": null, "quoi": "Die Mitarbeiter, deren Schichten alle wegfallen, werden nicht benachrichtigt (die Kaskade löscht im Gegenteil ihre Benachrichtigungen)", "devrait": true}
       ],
       "doutes": "Mot à saisir « LÖSCHEN », bouton « OK, löschen » (l.2951-2959). Aucun logEreignis dans App.jsx pour ce geste destructeur (la cascade reçoit wer/grund ; journal éventuel côté baustelleCascade non vérifié)."
     },
     {
       "id": "app.mitarbeiterUmbenennen",
       "titre_de": "Mitarbeiter umbenennen",
-      "appels": [
-        "src/legacy/App.jsx:3050",
-        "src/legacy/App.jsx:2410",
-        "src/legacy/App.jsx:1963",
-        "src/legacy/App.jsx:1964",
-        "src/legacy/App.jsx:1950"
-      ],
+      "appels": ["src/legacy/App.jsx:3050", "src/legacy/App.jsx:2410", "src/legacy/App.jsx:1963", "src/legacy/App.jsx:1964", "src/legacy/App.jsx:1950"],
       "ecrit": [
-        {
-          "art": "rpc",
-          "cible": "mitarbeiter_umbenennen (serveur d'abord, src/lib/bugs947/umbenennenServer.js:39)"
-        },
-        {
-          "art": "repository",
-          "cible": "repli client : updateWeek/planungRepository.writeWeekZusammengefuehrt (wocheUmbenennen)"
-        },
-        {
-          "art": "kv",
-          "cible": "repli client : state:conf, state:wa (+ state:wa_ohne via waOhneUmhaengen), state:durchfuehrung, state:antraege"
-        },
-        {
-          "art": "repository",
-          "cible": "repli client : bestaetigungNamenRepository.umhaengen, zeitbefundNamenRepository.umhaengen, sonderfallNamenRepository.umhaengen (paie)"
-        }
+        {"art": "rpc", "cible": "mitarbeiter_umbenennen (serveur d'abord, src/lib/bugs947/umbenennenServer.js:39)"},
+        {"art": "repository", "cible": "repli client : updateWeek/planungRepository.writeWeekZusammengefuehrt (wocheUmbenennen)"},
+        {"art": "kv", "cible": "repli client : state:conf, state:wa (+ state:wa_ohne via waOhneUmhaengen), state:durchfuehrung, state:antraege"},
+        {"art": "repository", "cible": "repli client : bestaetigungNamenRepository.umhaengen, zeitbefundNamenRepository.umhaengen, sonderfallNamenRepository.umhaengen (paie)"}
       ],
       "ecran": "Stammdaten src/modules/stammdaten/StammdatenSchirm.jsx:345 (champ Name)",
       "bouton": null,
@@ -382,33 +176,17 @@
       "suivants": [],
       "profil": "verwaltung",
       "droit": "supabase/migrations/20261128250000_lohn_umbenennen_mois_clos_empreinte.sql:25 (mitarbeiter_umbenennen refusé sans schreiben.verwaltung) ; src/lib/roles.js:1746 (verwaltung)",
-      "peutAussi": [
-        "master",
-        "chefin"
-      ],
+      "peutAussi": ["master", "chefin"],
       "signaux": [],
       "doutes": "Le repli client (démo, hors ligne, RPC absente) écrit avec les setters de l'hôte, donc sous les droits plan/bestaetigung/zeitbefund/lohn de CHAQUE magasin : un Verwaltung y serait refusé sur les semaines. Aucun Verlauf ni cloche émis par App.jsx (le serveur peut en écrire : non vérifié). Le volet sonderfallNamenRepository touche la paie (non disséqué)."
     },
     {
       "id": "app.schichttauschEintragen",
       "titre_de": "Tausch jetzt im Plan eintragen",
-      "appels": [
-        "src/legacy/App.jsx:5049",
-        "src/legacy/App.jsx:5172",
-        "src/legacy/App.jsx:5207",
-        "src/legacy/App.jsx:5208",
-        "src/legacy/App.jsx:5833",
-        "src/legacy/App.jsx:2410"
-      ],
+      "appels": ["src/legacy/App.jsx:5049", "src/legacy/App.jsx:5172", "src/legacy/App.jsx:5207", "src/legacy/App.jsx:5208", "src/legacy/App.jsx:5833", "src/legacy/App.jsx:2410"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "updateWeek → planungRepository.writeWeekZusammengefuehrt (tauschImPlan : gemeldet/maId de la case)"
-        },
-        {
-          "art": "repository",
-          "cible": "bestaetigungRepository.antwort (state:conf2, status bestaetigt, quelle tausch, stellvertretend)"
-        }
+        {"art": "repository", "cible": "updateWeek → planungRepository.writeWeekZusammengefuehrt (tauschImPlan : gemeldet/maId de la case)"},
+        {"art": "repository", "cible": "bestaetigungRepository.antwort (state:conf2, status bestaetigt, quelle tausch, stellvertretend)"}
       ],
       "ecran": "SonstigeAntraegeBereich src/modules/antraege/components/SonstigeAntraegeBereich.jsx:309 (monté App.jsx:5832)",
       "bouton": "🔄 Tausch jetzt im Plan eintragen",
@@ -416,34 +194,18 @@
       "suivants": [],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:1101 (bestaetigung — tauschAntwortFehler App.jsx:3734) ; src/lib/roles.js:922 (plan, updateWeek) ; src/lib/roles.js:1540 (antraege, kannBearbeiten)",
-      "peutAussi": [
-        "master",
-        "chefin"
-      ],
+      "peutAussi": ["master", "chefin"],
       "signaux": [
-        {
-          "type": "notification",
-          "ou": null,
-          "quoi": "Weder Antragsteller noch Übernehmer erhalten durch diese Geste eine Glocke « Tausch im Plan eingetragen » (das Modul antraege nimmt nur die Glocke einsatzleiter zurück)",
-          "devrait": true
-        }
+        {"type": "notification", "ou": null, "quoi": "Weder Antragsteller noch Übernehmer erhalten durch diese Geste eine Glocke « Tausch im Plan eingetragen » (das Modul antraege nimmt nur die Glocke einsatzleiter zurück)", "devrait": true}
       ],
       "doutes": "Appelé par antraege.tauschUmsetzen (src/modules/antraege/repository.js:679) qui marque ensuite l'Antrag « umgesetzt » ; aussi en automatique par useTauschAutoUmsetzen (SonstigeAntraegeBereich.jsx:99). Mois clos : zentralerMonatsStopp l.5054 refuse. Retour arrière du plan si la Bestätigung échoue (planZurueck)."
     },
     {
       "id": "app.passwortAendern",
       "titre_de": "Passwort ändern",
-      "appels": [
-        "src/legacy/App.jsx:3602",
-        "src/legacy/App.jsx:3605",
-        "src/legacy/App.jsx:5413",
-        "src/legacy/App.jsx:5586"
-      ],
+      "appels": ["src/legacy/App.jsx:3602", "src/legacy/App.jsx:3605", "src/legacy/App.jsx:5413", "src/legacy/App.jsx:5586"],
       "ecrit": [
-        {
-          "art": "auth",
-          "cible": "supabase.auth.updateUser({password})"
-        }
+        {"art": "auth", "cible": "supabase.auth.updateUser({password})"}
       ],
       "ecran": "PasswordModal src/legacy/App.jsx:3599 (ouverte depuis le pied du menu Dispo l.5413, la barre l.5586, et KontoView App.jsx:18127)",
       "bouton": "Passwort speichern",
@@ -451,93 +213,36 @@
       "suivants": [],
       "profil": "einsatzleiter",
       "droit": "src/legacy/App.jsx:3605 (auth — compte connecté lui-même, aucun domaine SCHREIB_BEREICHE)",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "teamleiter",
-        "statistiker",
-        "kraftstoff",
-        "fuhrpark",
-        "verwaltung",
-        "lohn",
-        "material",
-        "lnb",
-        "projektmanager",
-        "unterkunft",
-        "fahrgemeinschaft",
-        "qm"
-      ],
+      "peutAussi": ["master", "chefin", "teamleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"],
       "signaux": [],
       "doutes": "Geste de tout profil Dispo pour son propre compte ; le profil einsatzleiter est retenu par convention. En démo, aucun appel (toast seul)."
     },
     {
       "id": "app.dokumentAblaufMelden",
       "titre_de": "Ablaufende Dokumente melden (beim Start)",
-      "appels": [
-        "src/legacy/App.jsx:1424",
-        "src/legacy/App.jsx:1427",
-        "src/legacy/App.jsx:3717",
-        "src/legacy/App.jsx:3718"
-      ],
+      "appels": ["src/legacy/App.jsx:1424", "src/legacy/App.jsx:1427", "src/legacy/App.jsx:3717", "src/legacy/App.jsx:3718"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "verwaltungRepository.dokumentAblaufMelden"
-        }
+        {"art": "repository", "cible": "verwaltungRepository.dokumentAblaufMelden"}
       ],
       "ecran": "App (chargement, session Dispo) src/legacy/App.jsx:1424",
       "bouton": null,
       "declencheur": "chargement",
-      "suivants": [
-        "verwaltung.dokumentErneuern"
-      ],
+      "suivants": ["verwaltung.dokumentErneuern"],
       "profil": "verwaltung",
       "droit": "src/modules/verwaltung/ablaufBestand.js:111 (meldungen — ablaufBootErlaubt) ; src/lib/roles.js:1748 (meldungen, ALLE_PROFILE)",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "teamleiter",
-        "einsatzleiter",
-        "statistiker",
-        "kraftstoff",
-        "fuhrpark",
-        "lohn",
-        "material",
-        "lnb",
-        "projektmanager",
-        "unterkunft",
-        "fahrgemeinschaft",
-        "qm"
-      ],
+      "peutAussi": ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "lohn", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"],
       "signaux": [
-        {
-          "type": "cloche",
-          "ou": "src/legacy/App.jsx:3718",
-          "quoi": "dokument_ablauf « Dokument läuft ab / ABGELAUFEN » à dispo:verwaltung (+ au Mitarbeiter), en lot (src/modules/verwaltung/repository.js:2665)",
-          "devrait": false
-        },
-        {
-          "type": "cloche",
-          "ou": "src/modules/verwaltung/repository.js:2644",
-          "quoi": "zurueckziehenAlle des alertes devenues caduques",
-          "devrait": false
-        }
+        {"type": "cloche", "ou": "src/legacy/App.jsx:3718", "quoi": "dokument_ablauf « Dokument läuft ab / ABGELAUFEN » à dispo:verwaltung (+ au Mitarbeiter), en lot (src/modules/verwaltung/repository.js:2665)", "devrait": false},
+        {"type": "cloche", "ou": "src/modules/verwaltung/repository.js:2644", "quoi": "zurueckziehenAlle des alertes devenues caduques", "devrait": false}
       ],
       "doutes": "Une fois par session (ablaufGemeldetRef) ; tout profil Dispo ayant meldungen le déclenche, pas seulement la Verwaltung."
     },
     {
       "id": "app.planFolgenAbleiten",
       "titre_de": "Aus dem Wochenplan abgeleitete Dokumente nachführen",
-      "appels": [
-        "src/legacy/App.jsx:1373",
-        "src/legacy/App.jsx:1379",
-        "src/legacy/App.jsx:1381"
-      ],
+      "appels": ["src/legacy/App.jsx:1373", "src/legacy/App.jsx:1379", "src/legacy/App.jsx:1381"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "planFolgenAufGeraet → dokumentAblage (state:dokumente : Grappen, LN, Checkliste)"
-        }
+        {"art": "repository", "cible": "planFolgenAufGeraet → dokumentAblage (state:dokumente : Grappen, LN, Checkliste)"}
       ],
       "ecran": "Dispo (arrière-plan, au repos du navigateur) src/legacy/App.jsx:1373",
       "bouton": null,
@@ -545,76 +250,33 @@
       "suivants": [],
       "profil": "einsatzleiter",
       "droit": "src/lib/dokument/planFolger.js:423 (darfPlanFolgen → dateien) ; src/lib/roles.js:1338 (dateien)",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "teamleiter",
-        "lnb",
-        "kraftstoff",
-        "fuhrpark",
-        "verwaltung",
-        "lohn"
-      ],
+      "peutAussi": ["master", "chefin", "teamleiter", "lnb", "kraftstoff", "fuhrpark", "verwaltung", "lohn"],
       "signaux": [],
       "doutes": "Écriture automatique sans clic, toast « Aus dem Wochenplan abgeleitet » seulement. Tourne pour tout profil Dispo ayant dateien, pas seulement l'auteur du plan."
     },
     {
       "id": "app.dossierAnlegen",
       "titre_de": "Entscheidungs-Dossier anlegen",
-      "appels": [
-        "src/legacy/App.jsx:4891",
-        "src/legacy/App.jsx:4902",
-        "src/modules/smart/dossierRepository.js:117"
-      ],
+      "appels": ["src/legacy/App.jsx:4891", "src/legacy/App.jsx:4902", "src/modules/smart/dossierRepository.js:117"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "dossierRepository.anlegen (state:dossiers)"
-        }
+        {"art": "repository", "cible": "dossierRepository.anlegen (state:dossiers)"}
       ],
       "ecran": "Dossier-Tiroir src/legacy/App.jsx:5652 (ouvert depuis Lage, Suche, Josan-Band, cloche)",
       "bouton": null,
       "declencheur": "evenement:Dossier eines Fakts geöffnet",
-      "suivants": [
-        "app.dossierEntscheiden",
-        "app.dossierAufschieben",
-        "app.dossierLoesungBestaetigen",
-        "app.dossierWeitergeben",
-        "app.dossierKetteVermerken"
-      ],
+      "suivants": ["app.dossierEntscheiden", "app.dossierAufschieben", "app.dossierLoesungBestaetigen", "app.dossierWeitergeben", "app.dossierKetteVermerken"],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:1695 (dossier) ; src/modules/smart/dossierRepository.js:297 (torWache(\"dossier\"))",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "teamleiter",
-        "verwaltung",
-        "lohn",
-        "lnb",
-        "kraftstoff",
-        "fuhrpark",
-        "statistiker",
-        "projektmanager",
-        "unterkunft",
-        "fahrgemeinschaft",
-        "material"
-      ],
+      "peutAussi": ["master", "chefin", "teamleiter", "verwaltung", "lohn", "lnb", "kraftstoff", "fuhrpark", "statistiker", "projektmanager", "unterkunft", "fahrgemeinschaft", "material"],
       "signaux": [],
       "doutes": "Pas de clic : ouvrir un fait sans dossier en crée un. Profil retenu par convention (la liste dossier couvre presque tous les métiers)."
     },
     {
       "id": "app.dossierAbgleichen",
       "titre_de": "Dossiers mit der Lage abgleichen",
-      "appels": [
-        "src/legacy/App.jsx:4908",
-        "src/legacy/App.jsx:4915",
-        "src/modules/smart/dossierRepository.js:132"
-      ],
+      "appels": ["src/legacy/App.jsx:4908", "src/legacy/App.jsx:4915", "src/modules/smart/dossierRepository.js:132"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "dossierRepository.abgleichen (state:dossiers)"
-        }
+        {"art": "repository", "cible": "dossierRepository.abgleichen (state:dossiers)"}
       ],
       "ecran": "Dispo (arrière-plan) src/legacy/App.jsx:4908",
       "bouton": null,
@@ -622,37 +284,16 @@
       "suivants": [],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:1695 (dossier) ; src/modules/smart/dossierRepository.js:297",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "teamleiter",
-        "verwaltung",
-        "lohn",
-        "lnb",
-        "kraftstoff",
-        "fuhrpark",
-        "statistiker",
-        "projektmanager",
-        "unterkunft",
-        "fahrgemeinschaft",
-        "material"
-      ],
+      "peutAussi": ["master", "chefin", "teamleiter", "verwaltung", "lohn", "lnb", "kraftstoff", "fuhrpark", "statistiker", "projektmanager", "unterkunft", "fahrgemeinschaft", "material"],
       "signaux": [],
       "doutes": "Écriture silencieuse (still: [\"abgleichen\"]) dès qu'une sonde pure (dossiersAbgleichen) voit un changement."
     },
     {
       "id": "app.dossierEntscheiden",
       "titre_de": "Entscheidung im Dossier festhalten",
-      "appels": [
-        "src/legacy/App.jsx:4930",
-        "src/legacy/App.jsx:4933",
-        "src/modules/smart/dossierRepository.js:190"
-      ],
+      "appels": ["src/legacy/App.jsx:4930", "src/legacy/App.jsx:4933", "src/modules/smart/dossierRepository.js:190"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "dossierRepository.entscheiden (state:dossiers)"
-        }
+        {"art": "repository", "cible": "dossierRepository.entscheiden (state:dossiers)"}
       ],
       "ecran": "DossierSchirm src/modules/smart/components/DossierSchirm.jsx:182 (Gesten)",
       "bouton": "Ja, Entscheidung festhalten",
@@ -660,75 +301,33 @@
       "suivants": [],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:1695 (dossier)",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "teamleiter",
-        "verwaltung",
-        "lohn",
-        "lnb",
-        "kraftstoff",
-        "fuhrpark",
-        "statistiker",
-        "projektmanager",
-        "unterkunft",
-        "fahrgemeinschaft",
-        "material"
-      ],
+      "peutAussi": ["master", "chefin", "teamleiter", "verwaltung", "lohn", "lnb", "kraftstoff", "fuhrpark", "statistiker", "projektmanager", "unterkunft", "fahrgemeinschaft", "material"],
       "signaux": [],
       "doutes": "Invalide aussi la Koordination (hooks.js) : l'entscheidung peut fermer une Akte de Koordination."
     },
     {
       "id": "app.dossierAufschieben",
       "titre_de": "Dossier aufschieben",
-      "appels": [
-        "src/legacy/App.jsx:4934",
-        "src/modules/smart/dossierRepository.js:164"
-      ],
+      "appels": ["src/legacy/App.jsx:4934", "src/modules/smart/dossierRepository.js:164"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "dossierRepository.aufschieben (state:dossiers, bis + grund)"
-        }
+        {"art": "repository", "cible": "dossierRepository.aufschieben (state:dossiers, bis + grund)"}
       ],
       "ecran": "DossierSchirm src/modules/smart/components/DossierSchirm.jsx:182",
       "bouton": "Ja, aufschieben",
       "declencheur": "clic",
-      "suivants": [
-        "app.dossierEntscheiden"
-      ],
+      "suivants": ["app.dossierEntscheiden"],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:1695 (dossier)",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "teamleiter",
-        "verwaltung",
-        "lohn",
-        "lnb",
-        "kraftstoff",
-        "fuhrpark",
-        "statistiker",
-        "projektmanager",
-        "unterkunft",
-        "fahrgemeinschaft",
-        "material"
-      ],
+      "peutAussi": ["master", "chefin", "teamleiter", "verwaltung", "lohn", "lnb", "kraftstoff", "fuhrpark", "statistiker", "projektmanager", "unterkunft", "fahrgemeinschaft", "material"],
       "signaux": [],
       "doutes": "Frist : le dossier revient au jour « bis » (dossierAufschubBis, DossierSchirm.jsx:160)."
     },
     {
       "id": "app.dossierLoesungBestaetigen",
       "titre_de": "Lösung im Dossier bestätigen",
-      "appels": [
-        "src/legacy/App.jsx:4935",
-        "src/modules/smart/dossierRepository.js:208"
-      ],
+      "appels": ["src/legacy/App.jsx:4935", "src/modules/smart/dossierRepository.js:208"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "dossierRepository.loesungBestaetigen (state:dossiers → erledigt)"
-        }
+        {"art": "repository", "cible": "dossierRepository.loesungBestaetigen (state:dossiers → erledigt)"}
       ],
       "ecran": "DossierSchirm src/modules/smart/components/DossierSchirm.jsx:182",
       "bouton": "Ja, Lösung bestätigen",
@@ -736,126 +335,51 @@
       "suivants": [],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:1695 (dossier)",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "teamleiter",
-        "verwaltung",
-        "lohn",
-        "lnb",
-        "kraftstoff",
-        "fuhrpark",
-        "statistiker",
-        "projektmanager",
-        "unterkunft",
-        "fahrgemeinschaft",
-        "material"
-      ],
+      "peutAussi": ["master", "chefin", "teamleiter", "verwaltung", "lohn", "lnb", "kraftstoff", "fuhrpark", "statistiker", "projektmanager", "unterkunft", "fahrgemeinschaft", "material"],
       "signaux": []
     },
     {
       "id": "app.dossierWiederOeffnen",
       "titre_de": "Dossier wieder öffnen",
-      "appels": [
-        "src/legacy/App.jsx:4936",
-        "src/modules/smart/dossierRepository.js:252"
-      ],
+      "appels": ["src/legacy/App.jsx:4936", "src/modules/smart/dossierRepository.js:252"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "dossierRepository.wiederOeffnen (state:dossiers)"
-        }
+        {"art": "repository", "cible": "dossierRepository.wiederOeffnen (state:dossiers)"}
       ],
       "ecran": "DossierSchirm src/modules/smart/components/DossierSchirm.jsx:182",
       "bouton": "Ja, wieder öffnen",
       "declencheur": "clic",
-      "suivants": [
-        "app.dossierEntscheiden"
-      ],
+      "suivants": ["app.dossierEntscheiden"],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:1695 (dossier)",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "teamleiter",
-        "verwaltung",
-        "lohn",
-        "lnb",
-        "kraftstoff",
-        "fuhrpark",
-        "statistiker",
-        "projektmanager",
-        "unterkunft",
-        "fahrgemeinschaft",
-        "material"
-      ],
+      "peutAussi": ["master", "chefin", "teamleiter", "verwaltung", "lohn", "lnb", "kraftstoff", "fuhrpark", "statistiker", "projektmanager", "unterkunft", "fahrgemeinschaft", "material"],
       "signaux": [
-        {
-          "type": "cloche",
-          "ou": "src/modules/smart/dossierRepository.js:245",
-          "quoi": "dossier-wieder:<id>:v<n> aux porteurs du dossier",
-          "devrait": false
-        }
+        {"type": "cloche", "ou": "src/modules/smart/dossierRepository.js:245", "quoi": "dossier-wieder:<id>:v<n> aux porteurs du dossier", "devrait": false}
       ]
     },
     {
       "id": "app.dossierWeitergeben",
       "titre_de": "Dossier weitergeben",
-      "appels": [
-        "src/legacy/App.jsx:4937",
-        "src/modules/smart/dossierRepository.js:273"
-      ],
+      "appels": ["src/legacy/App.jsx:4937", "src/modules/smart/dossierRepository.js:273"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "dossierRepository.weitergeben (state:dossiers, an + notiz)"
-        }
+        {"art": "repository", "cible": "dossierRepository.weitergeben (state:dossiers, an + notiz)"}
       ],
       "ecran": "DossierSchirm src/modules/smart/components/DossierSchirm.jsx:182",
       "bouton": "Ja, weitergeben",
       "declencheur": "clic",
-      "suivants": [
-        "app.dossierEntscheiden"
-      ],
+      "suivants": ["app.dossierEntscheiden"],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:1695 (dossier)",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "teamleiter",
-        "verwaltung",
-        "lohn",
-        "lnb",
-        "kraftstoff",
-        "fuhrpark",
-        "statistiker",
-        "projektmanager",
-        "unterkunft",
-        "fahrgemeinschaft",
-        "material"
-      ],
+      "peutAussi": ["master", "chefin", "teamleiter", "verwaltung", "lohn", "lnb", "kraftstoff", "fuhrpark", "statistiker", "projektmanager", "unterkunft", "fahrgemeinschaft", "material"],
       "signaux": [
-        {
-          "type": "cloche",
-          "ou": "src/modules/smart/dossierRepository.js:267",
-          "quoi": "dossier-relais:<id>:v<n> à la Stelle destinataire (traegerFuer, App.jsx:4927)",
-          "devrait": false
-        }
+        {"type": "cloche", "ou": "src/modules/smart/dossierRepository.js:267", "quoi": "dossier-relais:<id>:v<n> à la Stelle destinataire (traegerFuer, App.jsx:4927)", "devrait": false}
       ]
     },
     {
       "id": "app.dossierKetteVermerken",
       "titre_de": "Dossier zur Handlungskette führen",
-      "appels": [
-        "src/legacy/App.jsx:4938",
-        "src/legacy/App.jsx:4939",
-        "src/modules/smart/dossierRepository.js:289"
-      ],
+      "appels": ["src/legacy/App.jsx:4938", "src/legacy/App.jsx:4939", "src/modules/smart/dossierRepository.js:289"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "dossierRepository.ketteVermerken (state:dossiers)"
-        }
+        {"art": "repository", "cible": "dossierRepository.ketteVermerken (state:dossiers)"}
       ],
       "ecran": "DossierSchirm src/modules/smart/components/DossierSchirm.jsx:182",
       "bouton": "Ja, zur Kette",
@@ -863,27 +387,16 @@
       "suivants": [],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:1695 (dossier) ; la Kette elle-même : src/lib/roles.js:1721 (kette)",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "teamleiter"
-      ],
+      "peutAussi": ["master", "chefin", "teamleiter"],
       "signaux": [],
       "doutes": "Après l'écriture, navigation vers l'écran du fait (go(f.ziel)) : la suite (étape de Kette) est un autre geste, hors App.jsx."
     },
     {
       "id": "app.wochenbildVormerken",
       "titre_de": "Wochenbild der Bilanz vormerken",
-      "appels": [
-        "src/legacy/App.jsx:4609",
-        "src/legacy/App.jsx:4616",
-        "src/modules/smart/bilanzRepository.js:57"
-      ],
+      "appels": ["src/legacy/App.jsx:4609", "src/legacy/App.jsx:4616", "src/modules/smart/bilanzRepository.js:57"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "bilanzRepository (useBilanzWochen.vormerken) → state:smart-bilanz"
-        }
+        {"art": "repository", "cible": "bilanzRepository (useBilanzWochen.vormerken) → state:smart-bilanz"}
       ],
       "ecran": "Lage (BilanzWoche) src/legacy/App.jsx:5688",
       "bouton": null,
@@ -891,101 +404,54 @@
       "suivants": [],
       "profil": "teamleiter",
       "droit": "src/modules/smart/bilanzRepository.js:36 (sonder.josan_bilanz, BILANZ_PROFILE l.30)",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "qm"
-      ],
+      "peutAussi": ["master", "chefin", "qm"],
       "signaux": [],
       "doutes": "Écriture automatique, une fois par semaine et par session (bilanzGefragt)."
     },
     {
       "id": "app.assistentPlanSchreiben",
       "titre_de": "Josan-Assistent: Person auf Schicht einplanen",
-      "appels": [
-        "src/legacy/App.jsx:5989",
-        "src/legacy/App.jsx:5990",
-        "src/legacy/App.jsx:2410"
-      ],
+      "appels": ["src/legacy/App.jsx:5989", "src/legacy/App.jsx:5990", "src/legacy/App.jsx:2410"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
-        }
+        {"art": "repository", "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"}
       ],
-      "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:94",
+      "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:101",
       "bouton": "Ja, ausführen",
       "declencheur": "clic",
-      "suivants": [
-        "app.assistentPlanZuruecknehmen",
-        "bestdurch.schichtBestaetigen"
-      ],
+      "suivants": ["app.assistentPlanZuruecknehmen", "bestdurch.schichtBestaetigen"],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:922 (plan — DISPO_PLAN_SCHREIBT, juge aussi de l'assistant) ; porte de qualification planTuerDarf App.jsx:4505",
-      "peutAussi": [
-        "master",
-        "chefin"
-      ],
+      "peutAussi": ["master", "chefin"],
       "signaux": [
-        {
-          "type": "cloche",
-          "ou": "src/legacy/App.jsx:5990",
-          "quoi": "schichtZuweisungNotif au Mitarbeiter planifié (src/lib/assistent/planTuer.js:313)",
-          "devrait": false
-        },
-        {
-          "type": "verlauf",
-          "ou": "src/lib/assistent/auftragLauf.js:255",
-          "quoi": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat",
-          "devrait": false
-        }
+        {"type": "cloche", "ou": "src/legacy/App.jsx:5990", "quoi": "schichtZuweisungNotif au Mitarbeiter planifié (src/lib/assistent/planTuer.js:314)", "devrait": false},
+        {"type": "verlauf", "ou": "src/lib/assistent/auftragLauf.js:256", "quoi": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat", "devrait": false}
       ],
       "doutes": "Mois clos : abschlussRepository.istGeschlossen refuse. L'id du geste de confirmation côté MA (bestdurch.schichtBestaetigen) est deviné."
     },
     {
       "id": "app.assistentPlanZuruecknehmen",
       "titre_de": "Josan-Assistent: Einplanung zurücknehmen",
-      "appels": [
-        "src/legacy/App.jsx:5994",
-        "src/legacy/App.jsx:5995",
-        "src/legacy/App.jsx:2410"
-      ],
+      "appels": ["src/legacy/App.jsx:5994", "src/legacy/App.jsx:5995", "src/legacy/App.jsx:2410"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
-        }
+        {"art": "repository", "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"}
       ],
-      "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:116",
+      "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:123",
       "bouton": "Ja, rückgängig machen",
       "declencheur": "clic",
       "suivants": [],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:922 (plan)",
-      "peutAussi": [
-        "master",
-        "chefin"
-      ],
+      "peutAussi": ["master", "chefin"],
       "signaux": [
-        {
-          "type": "cloche",
-          "ou": "src/legacy/App.jsx:5995",
-          "quoi": "schicht-entfernt:… au Mitarbeiter (src/lib/assistent/planZurueck.js:143)",
-          "devrait": false
-        }
+        {"type": "cloche", "ou": "src/legacy/App.jsx:5995", "quoi": "schicht-entfernt:… au Mitarbeiter (src/lib/assistent/planZurueck.js:144)", "devrait": false}
       ]
     },
     {
       "id": "app.assistentMeldungSenden",
       "titre_de": "Josan-Assistent: Meldung senden",
-      "appels": [
-        "src/legacy/App.jsx:5977"
-      ],
+      "appels": ["src/legacy/App.jsx:5977"],
       "ecrit": [
-        {
-          "art": "repository",
-          "cible": "notificationsRepository.sende (via mitArbzgTor / src/lib/assistent/geste.js:74)"
-        }
+        {"art": "repository", "cible": "notificationsRepository.sende (via mitArbzgTor / src/lib/assistent/geste.js:74)"}
       ],
       "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; src/modules/assistent/components/RueckmeldungLeiste.jsx:38",
       "bouton": "Ja",
@@ -993,860 +459,158 @@
       "suivants": [],
       "profil": "einsatzleiter",
       "droit": "src/lib/roles.js:1748 (meldungen, ALLE_PROFILE — torWache(\"meldungen\"))",
-      "peutAussi": [
-        "master",
-        "chefin",
-        "teamleiter",
-        "statistiker",
-        "kraftstoff",
-        "fuhrpark",
-        "verwaltung",
-        "lohn",
-        "material",
-        "lnb",
-        "projektmanager",
-        "unterkunft",
-        "fahrgemeinschaft",
-        "qm"
-      ],
+      "peutAussi": ["master", "chefin", "teamleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"],
       "signaux": [
-        {
-          "type": "cloche",
-          "ou": "src/legacy/App.jsx:5977",
-          "quoi": "notification au destinataire (empfaengerMaAdresse), aperçu ArbZG avant le oui",
-          "devrait": false
-        },
-        {
-          "type": "verlauf",
-          "ou": "src/lib/assistent/geste.js:87",
-          "quoi": "trace du geste (logEreignis)",
-          "devrait": false
-        }
+        {"type": "cloche", "ou": "src/legacy/App.jsx:5977", "quoi": "notification au destinataire (empfaengerMaAdresse), aperçu ArbZG avant le oui", "devrait": false},
+        {"type": "verlauf", "ou": "src/lib/assistent/geste.js:87", "quoi": "trace du geste (logEreignis)", "devrait": false}
       ],
       "doutes": "Le bouton exact dépend de la carte de l'assistant (RueckmeldungLeiste « Ja ») ; profil retenu par convention."
     }
   ],
   "ablaeufe": [
-    {
-      "id": "D1.app.wocheAnlegen",
-      "titre_de": "Woche anlegen und Ableitungen nachführen",
-      "schritte": [
-        {
-          "geste": "app.wocheAnlegen",
-          "profil": "einsatzleiter",
-          "ecran": "PlanEdit src/legacy/App.jsx:6934"
-        },
-        {
-          "geste": "app.planFolgenAbleiten",
-          "profil": "einsatzleiter",
-          "ecran": "Dispo (arrière-plan) src/legacy/App.jsx:1373"
-        }
-      ],
-      "weiter": [
-        "D1.einsatz.planBearbeiten"
-      ]
-    },
-    {
-      "id": "D1.app.ersterStart",
-      "titre_de": "Erster Start ohne Daten",
-      "schritte": [
-        {
-          "geste": "app.leerStarten",
-          "profil": "einsatzleiter",
-          "ecran": "Noch keine Daten src/legacy/App.jsx:3078"
-        },
-        {
-          "geste": "app.planFolgenAbleiten",
-          "profil": "einsatzleiter",
-          "ecran": "Dispo (arrière-plan)"
-        }
-      ],
-      "weiter": [
-        "D1.app.wocheAnlegen",
-        "D1.einsatz.planBearbeiten"
-      ]
-    },
-    {
-      "id": "D1.app.wocheKopieren",
-      "titre_de": "Woche in die Folgewoche kopieren",
-      "schritte": [
-        {
-          "geste": "app.wocheKopieren",
-          "profil": "einsatzleiter",
-          "ecran": "PlanEdit src/legacy/App.jsx:6934"
-        },
-        {
-          "geste": "app.planFolgenAbleiten",
-          "profil": "einsatzleiter",
-          "ecran": "Dispo (arrière-plan)"
-        }
-      ],
-      "weiter": [
-        "D1.einsatz.planSenden"
-      ]
-    },
-    {
-      "id": "D1.app.laufendeWoche",
-      "titre_de": "Laufende Woche beim Start ergänzen",
-      "schritte": [
-        {
-          "geste": "app.laufendeWocheAnlegen",
-          "profil": "einsatzleiter",
-          "ecran": "App (chargement) src/legacy/App.jsx:1498"
-        },
-        {
-          "geste": "app.planFolgenAbleiten",
-          "profil": "einsatzleiter",
-          "ecran": "Dispo (arrière-plan)"
-        }
-      ],
-      "weiter": []
-    },
-    {
-      "id": "D1.app.excelImport",
-      "titre_de": "Wochenplan aus Excel / SharePoint importieren",
-      "schritte": [
-        {
-          "geste": "app.sharepointImportieren",
-          "profil": "einsatzleiter",
-          "ecran": "Login / Stammdaten"
-        },
-        {
-          "geste": "app.excelImportieren",
-          "profil": "einsatzleiter",
-          "ecran": "Login / Stammdaten / Noch keine Daten",
-          "teile": [
-            [
-              "app.excelImportieren"
-            ],
-            [
-              "app.dispoImportUebernehmen"
-            ]
-          ]
-        },
-        {
-          "geste": "app.planFolgenAbleiten",
-          "profil": "einsatzleiter",
-          "ecran": "Dispo (arrière-plan)"
-        }
-      ],
-      "weiter": [
-        "D1.einsatz.planBearbeiten"
-      ]
-    },
-    {
-      "id": "D1.app.einsatzplanungEntfernen",
-      "titre_de": "Gesamte Einsatzplanung entfernen",
-      "schritte": [
-        {
-          "geste": "app.einsatzplanungEntfernen",
-          "profil": "einsatzleiter",
-          "ecran": "Stammdaten src/modules/stammdaten/StammdatenSchirm.jsx:777"
-        }
-      ],
-      "weiter": []
-    },
-    {
-      "id": "D1.app.mitarbeiterUmbenennen",
-      "titre_de": "Mitarbeiter umbenennen",
-      "schritte": [
-        {
-          "geste": "app.mitarbeiterUmbenennen",
-          "profil": "verwaltung",
-          "ecran": "Stammdaten src/modules/stammdaten/StammdatenSchirm.jsx:345"
-        }
-      ],
-      "weiter": []
-    },
-    {
-      "id": "D1.app.schichttausch",
-      "titre_de": "Genehmigten Schichttausch im Plan eintragen",
-      "schritte": [
-        {
-          "geste": "app.schichttauschEintragen",
-          "profil": "einsatzleiter",
-          "ecran": "SonstigeAntraegeBereich src/modules/antraege/components/SonstigeAntraegeBereich.jsx:309",
-          "frist": "Monat nicht abgeschlossen (zentralerMonatsStopp, src/legacy/App.jsx:5054)"
-        }
-      ],
-      "weiter": []
-    },
-    {
-      "id": "D1.app.passwortAendern",
-      "titre_de": "Eigenes Passwort ändern",
-      "schritte": [
-        {
-          "geste": "app.passwortAendern",
-          "profil": "einsatzleiter",
-          "ecran": "PasswordModal src/legacy/App.jsx:3599"
-        }
-      ],
-      "weiter": []
-    },
-    {
-      "id": "D1.app.dokumentAblauf",
-      "titre_de": "Ablaufende Dokumente beim Start melden",
-      "schritte": [
-        {
-          "geste": "app.dokumentAblaufMelden",
-          "profil": "verwaltung",
-          "ecran": "App (chargement) src/legacy/App.jsx:1424"
-        }
-      ],
-      "weiter": [
-        "D1.verwaltung.dokumentErneuern"
-      ]
-    },
-    {
-      "id": "D1.app.dossier",
-      "titre_de": "Entscheidungs-Dossier bearbeiten",
-      "schritte": [
-        {
-          "geste": "app.dossierAnlegen",
-          "profil": "einsatzleiter",
-          "ecran": "Dossier-Tiroir src/legacy/App.jsx:5652"
-        },
-        {
-          "geste": "app.dossierEntscheiden",
-          "profil": "einsatzleiter",
-          "ecran": "DossierSchirm src/modules/smart/components/DossierSchirm.jsx:182",
-          "teile": [
-            [
-              "app.dossierEntscheiden"
-            ],
-            [
-              "app.dossierAufschieben",
-              "app.dossierWiederOeffnen"
-            ],
-            [
-              "app.dossierLoesungBestaetigen"
-            ],
-            [
-              "app.dossierWeitergeben"
-            ],
-            [
-              "app.dossierKetteVermerken"
-            ]
-          ],
-          "frist": "Aufschub bis zum gewählten Tag (src/modules/smart/components/DossierSchirm.jsx:160)"
-        }
-      ],
-      "weiter": [
-        "D1.app.dossierUebernahme"
-      ]
-    },
-    {
-      "id": "D1.app.dossierUebernahme",
-      "titre_de": "Weitergegebenes Dossier bei der zuständigen Stelle",
-      "schritte": [
-        {
-          "geste": "app.dossierEntscheiden",
-          "profil": "teamleiter",
-          "ecran": "DossierSchirm src/modules/smart/components/DossierSchirm.jsx:182"
-        }
-      ],
-      "weiter": []
-    },
-    {
-      "id": "D1.app.dossierAbgleich",
-      "titre_de": "Dossiers automatisch abgleichen",
-      "schritte": [
-        {
-          "geste": "app.dossierAbgleichen",
-          "profil": "einsatzleiter",
-          "ecran": "Dispo (arrière-plan) src/legacy/App.jsx:4908"
-        }
-      ],
-      "weiter": []
-    },
-    {
-      "id": "D1.app.wochenbild",
-      "titre_de": "Wochenbild der Bilanz festhalten",
-      "schritte": [
-        {
-          "geste": "app.wochenbildVormerken",
-          "profil": "teamleiter",
-          "ecran": "Lage src/legacy/App.jsx:5688"
-        }
-      ],
-      "weiter": []
-    },
-    {
-      "id": "D1.app.assistentPlan",
-      "titre_de": "Einplanung über den Josan-Assistenten",
-      "schritte": [
-        {
-          "geste": "app.assistentPlanSchreiben",
-          "profil": "einsatzleiter",
-          "ecran": "AssistentFrage src/legacy/App.jsx:5969"
-        },
-        {
-          "geste": "app.assistentPlanZuruecknehmen",
-          "profil": "einsatzleiter",
-          "ecran": "AssistentFrage src/legacy/App.jsx:5969"
-        }
-      ],
-      "weiter": [
-        "D1.bestdurch.schichtBestaetigen"
-      ]
-    },
-    {
-      "id": "D1.app.assistentMeldung",
-      "titre_de": "Meldung über den Josan-Assistenten senden",
-      "schritte": [
-        {
-          "geste": "app.assistentMeldungSenden",
-          "profil": "einsatzleiter",
-          "ecran": "AssistentFrage src/legacy/App.jsx:5969"
-        }
-      ],
-      "weiter": []
-    }
+    {"id": "D1.app.wocheAnlegen", "titre_de": "Woche anlegen und Ableitungen nachführen",
+     "schritte": [
+       {"geste": "app.wocheAnlegen", "profil": "einsatzleiter", "ecran": "PlanEdit src/legacy/App.jsx:6934"},
+       {"geste": "app.planFolgenAbleiten", "profil": "einsatzleiter", "ecran": "Dispo (arrière-plan) src/legacy/App.jsx:1373"}],
+     "weiter": ["D1.einsatz.planBearbeiten"]},
+    {"id": "D1.app.ersterStart", "titre_de": "Erster Start ohne Daten",
+     "schritte": [
+       {"geste": "app.leerStarten", "profil": "einsatzleiter", "ecran": "Noch keine Daten src/legacy/App.jsx:3078"},
+       {"geste": "app.planFolgenAbleiten", "profil": "einsatzleiter", "ecran": "Dispo (arrière-plan)"}],
+     "weiter": ["D1.app.wocheAnlegen", "D1.einsatz.planBearbeiten"]},
+    {"id": "D1.app.wocheKopieren", "titre_de": "Woche in die Folgewoche kopieren",
+     "schritte": [
+       {"geste": "app.wocheKopieren", "profil": "einsatzleiter", "ecran": "PlanEdit src/legacy/App.jsx:6934"},
+       {"geste": "app.planFolgenAbleiten", "profil": "einsatzleiter", "ecran": "Dispo (arrière-plan)"}],
+     "weiter": ["D1.einsatz.planSenden"]},
+    {"id": "D1.app.laufendeWoche", "titre_de": "Laufende Woche beim Start ergänzen",
+     "schritte": [
+       {"geste": "app.laufendeWocheAnlegen", "profil": "einsatzleiter", "ecran": "App (chargement) src/legacy/App.jsx:1498"},
+       {"geste": "app.planFolgenAbleiten", "profil": "einsatzleiter", "ecran": "Dispo (arrière-plan)"}],
+     "weiter": []},
+    {"id": "D1.app.excelImport", "titre_de": "Wochenplan aus Excel / SharePoint importieren",
+     "schritte": [
+       {"geste": "app.sharepointImportieren", "profil": "einsatzleiter", "ecran": "Login / Stammdaten"},
+       {"geste": "app.excelImportieren", "profil": "einsatzleiter", "ecran": "Login / Stammdaten / Noch keine Daten",
+        "teile": [["app.excelImportieren"], ["app.dispoImportUebernehmen"]]},
+       {"geste": "app.planFolgenAbleiten", "profil": "einsatzleiter", "ecran": "Dispo (arrière-plan)"}],
+     "weiter": ["D1.einsatz.planBearbeiten"]},
+    {"id": "D1.app.einsatzplanungEntfernen", "titre_de": "Gesamte Einsatzplanung entfernen",
+     "schritte": [
+       {"geste": "app.einsatzplanungEntfernen", "profil": "einsatzleiter", "ecran": "Stammdaten src/modules/stammdaten/StammdatenSchirm.jsx:777"}],
+     "weiter": []},
+    {"id": "D1.app.mitarbeiterUmbenennen", "titre_de": "Mitarbeiter umbenennen",
+     "schritte": [
+       {"geste": "app.mitarbeiterUmbenennen", "profil": "verwaltung", "ecran": "Stammdaten src/modules/stammdaten/StammdatenSchirm.jsx:345"}],
+     "weiter": []},
+    {"id": "D1.app.schichttausch", "titre_de": "Genehmigten Schichttausch im Plan eintragen",
+     "schritte": [
+       {"geste": "app.schichttauschEintragen", "profil": "einsatzleiter", "ecran": "SonstigeAntraegeBereich src/modules/antraege/components/SonstigeAntraegeBereich.jsx:309", "frist": "Monat nicht abgeschlossen (zentralerMonatsStopp, src/legacy/App.jsx:5054)"}],
+     "weiter": []},
+    {"id": "D1.app.passwortAendern", "titre_de": "Eigenes Passwort ändern",
+     "schritte": [
+       {"geste": "app.passwortAendern", "profil": "einsatzleiter", "ecran": "PasswordModal src/legacy/App.jsx:3599"}],
+     "weiter": []},
+    {"id": "D1.app.dokumentAblauf", "titre_de": "Ablaufende Dokumente beim Start melden",
+     "schritte": [
+       {"geste": "app.dokumentAblaufMelden", "profil": "verwaltung", "ecran": "App (chargement) src/legacy/App.jsx:1424"}],
+     "weiter": ["D1.verwaltung.dokumentErneuern"]},
+    {"id": "D1.app.dossier", "titre_de": "Entscheidungs-Dossier bearbeiten",
+     "schritte": [
+       {"geste": "app.dossierAnlegen", "profil": "einsatzleiter", "ecran": "Dossier-Tiroir src/legacy/App.jsx:5652"},
+       {"geste": "app.dossierEntscheiden", "profil": "einsatzleiter", "ecran": "DossierSchirm src/modules/smart/components/DossierSchirm.jsx:182",
+        "teile": [["app.dossierEntscheiden"], ["app.dossierAufschieben", "app.dossierWiederOeffnen"], ["app.dossierLoesungBestaetigen"], ["app.dossierWeitergeben"], ["app.dossierKetteVermerken"]],
+        "frist": "Aufschub bis zum gewählten Tag (src/modules/smart/components/DossierSchirm.jsx:160)"}],
+     "weiter": ["D1.app.dossierUebernahme"]},
+    {"id": "D1.app.dossierUebernahme", "titre_de": "Weitergegebenes Dossier bei der zuständigen Stelle",
+     "schritte": [
+       {"geste": "app.dossierEntscheiden", "profil": "teamleiter", "ecran": "DossierSchirm src/modules/smart/components/DossierSchirm.jsx:182"}],
+     "weiter": []},
+    {"id": "D1.app.dossierAbgleich", "titre_de": "Dossiers automatisch abgleichen",
+     "schritte": [
+       {"geste": "app.dossierAbgleichen", "profil": "einsatzleiter", "ecran": "Dispo (arrière-plan) src/legacy/App.jsx:4908"}],
+     "weiter": []},
+    {"id": "D1.app.wochenbild", "titre_de": "Wochenbild der Bilanz festhalten",
+     "schritte": [
+       {"geste": "app.wochenbildVormerken", "profil": "teamleiter", "ecran": "Lage src/legacy/App.jsx:5688"}],
+     "weiter": []},
+    {"id": "D1.app.assistentPlan", "titre_de": "Einplanung über den Josan-Assistenten",
+     "schritte": [
+       {"geste": "app.assistentPlanSchreiben", "profil": "einsatzleiter", "ecran": "AssistentFrage src/legacy/App.jsx:5969"},
+       {"geste": "app.assistentPlanZuruecknehmen", "profil": "einsatzleiter", "ecran": "AssistentFrage src/legacy/App.jsx:5969"}],
+     "weiter": ["D1.bestdurch.schichtBestaetigen"]},
+    {"id": "D1.app.assistentMeldung", "titre_de": "Meldung über den Josan-Assistenten senden",
+     "schritte": [
+       {"geste": "app.assistentMeldungSenden", "profil": "einsatzleiter", "ecran": "AssistentFrage src/legacy/App.jsx:5969"}],
+     "weiter": []}
   ],
   "techniques": [
-    {
-      "id": "app.mechanik.spiegelSchreiben",
-      "appels": [
-        "src/legacy/App.jsx:1914",
-        "src/legacy/App.jsx:1915",
-        "src/legacy/App.jsx:1894",
-        "src/legacy/App.jsx:1901"
-      ],
-      "raison": "mécanisme partagé d'écriture KV (sSet + gestion de collision ; projectionStillNeuLegen réécrit en silence une clé de projection après collision) — le geste métier est chez l'écran appelant"
-    },
-    {
-      "id": "app.mechanik.setAntraege",
-      "appels": [
-        "src/legacy/App.jsx:1949",
-        "src/legacy/App.jsx:1950"
-      ],
-      "raison": "setter persistant state:antraege (rollback si refus) — geste chez l'écran appelant (Anträge, Abwesenheiten, renommage)"
-    },
-    {
-      "id": "app.mechanik.setHinweise",
-      "appels": [
-        "src/legacy/App.jsx:1952"
-      ],
-      "raison": "setter persistant state:hinweise — geste chez l'appelant"
-    },
-    {
-      "id": "app.mechanik.setConf",
-      "appels": [
-        "src/legacy/App.jsx:1959",
-        "src/legacy/App.jsx:1963"
-      ],
-      "raison": "setter persistant state:conf (+ BestaetigungsTor) — geste chez l'appelant"
-    },
-    {
-      "id": "app.mechanik.setWaState",
-      "appels": [
-        "src/legacy/App.jsx:1964"
-      ],
-      "raison": "frischRejouer + setWaState : state:wa rejoué jusqu'à 3 fois sur collision — geste chez l'appelant (WhatsApp, renommage)"
-    },
-    {
-      "id": "app.mechanik.setMsgs",
-      "appels": [
-        "src/legacy/App.jsx:1965"
-      ],
-      "raison": "setter persistant state:msgs (rejoue la mutation sur collision) — geste chez l'appelant (Mitteilungen, Zeiterfassung)"
-    },
-    {
-      "id": "app.mechanik.setFin",
-      "appels": [
-        "src/legacy/App.jsx:1970"
-      ],
-      "raison": "setter persistant state:finanzen — geste chez l'appelant (Finanzen, Statistik)"
-    },
-    {
-      "id": "app.mechanik.setFuelwk",
-      "appels": [
-        "src/legacy/App.jsx:1974",
-        "src/legacy/App.jsx:1975"
-      ],
-      "raison": "setter persistant state:fuelwk — geste chez l'appelant (Kraftstoff)"
-    },
-    {
-      "id": "app.mechanik.setAbschluss",
-      "appels": [
-        "src/legacy/App.jsx:1977"
-      ],
-      "raison": "setter persistant state:abschluss — geste chez l'appelant (Monatsabschluss)"
-    },
-    {
-      "id": "app.mechanik.setQualis",
-      "appels": [
-        "src/legacy/App.jsx:1984",
-        "src/legacy/App.jsx:1985",
-        "src/legacy/App.jsx:3993"
-      ],
-      "raison": "setter persistant state:qualis (vue Nachweise filtrée par qualisZumSchreiben dans Dispo l.3993) — geste chez l'appelant"
-    },
-    {
-      "id": "app.mechanik.setRechnreg",
-      "appels": [
-        "src/legacy/App.jsx:1987"
-      ],
-      "raison": "setter persistant state:rechnreg — geste chez l'appelant (Rechnungsregister)"
-    },
-    {
-      "id": "app.mechanik.setLnState",
-      "appels": [
-        "src/legacy/App.jsx:1988"
-      ],
-      "raison": "setter persistant state:ln — geste chez l'appelant (LN)"
-    },
-    {
-      "id": "app.mechanik.zeitbefundTor",
-      "appels": [
-        "src/legacy/App.jsx:2025",
-        "src/legacy/App.jsx:2029",
-        "src/legacy/App.jsx:2032",
-        "src/legacy/App.jsx:2035",
-        "src/legacy/App.jsx:2040"
-      ],
-      "raison": "porte Zeitbefund : une modification unitaire de state:anwesen / state:ist passe par zeitbefundRepository[befehl] / zeitbefundRepository.istSetzen — geste chez l'appelant (Durchführung, Zeiterfassung)"
-    },
-    {
-      "id": "app.mechanik.setIst",
-      "appels": [
-        "src/legacy/App.jsx:2050",
-        "src/legacy/App.jsx:2054",
-        "src/legacy/App.jsx:2060"
-      ],
-      "raison": "setter state:ist (unitaire → zeitbefundRepository.istSetzen ; sinon spiegelSchreiben) — geste chez l'appelant"
-    },
-    {
-      "id": "app.mechanik.setVerf",
-      "appels": [
-        "src/legacy/App.jsx:2061"
-      ],
-      "raison": "setter persistant state:verf (débouncé) — geste chez l'appelant (Verfügbarkeit)"
-    },
-    {
-      "id": "app.mechanik.setPsaq",
-      "appels": [
-        "src/legacy/App.jsx:2082"
-      ],
-      "raison": "setter persistant state:psaq — geste chez l'appelant (PSA)"
-    },
-    {
-      "id": "app.mechanik.setAnwesen",
-      "appels": [
-        "src/legacy/App.jsx:2086",
-        "src/legacy/App.jsx:2090",
-        "src/legacy/App.jsx:2093"
-      ],
-      "raison": "setter state:anwesen (unitaire → zeitbefundRepository ; sinon spiegelSchreiben) — geste chez l'appelant"
-    },
-    {
-      "id": "app.mechanik.mutiereAnwesen",
-      "appels": [
-        "src/legacy/App.jsx:2142",
-        "src/legacy/App.jsx:2150",
-        "src/legacy/App.jsx:2166",
-        "src/legacy/App.jsx:2169"
-      ],
-      "raison": "mutation sérielle d'une case state:anwesen (zeitbefundRepository[befehl] ou sSeriell+sSet relu frais) — geste chez l'appelant (Durchführung-Board)"
-    },
-    {
-      "id": "app.mechanik.setDispoProfiles",
-      "appels": [
-        "src/legacy/App.jsx:2205",
-        "src/legacy/App.jsx:2207"
-      ],
-      "raison": "setter persistant state:dispoprofiles — geste chez l'appelant (Mein Konto, DispoTeamKopf)"
-    },
-    {
-      "id": "app.mechanik.setDispoMsgs",
-      "appels": [
-        "src/legacy/App.jsx:2208"
-      ],
-      "raison": "setter state:dispomsgs via dispoNachrichtenRepository.uebernehmen — geste chez l'appelant (Dispo-Team)"
-    },
-    {
-      "id": "app.mechanik.setShowroom",
-      "appels": [
-        "src/legacy/App.jsx:2209"
-      ],
-      "raison": "setter persistant state:showroom — geste chez l'appelant (Team)"
-    },
-    {
-      "id": "app.mechanik.persistAll",
-      "appels": [
-        "src/legacy/App.jsx:2284",
-        "src/legacy/App.jsx:2286",
-        "src/legacy/App.jsx:2289",
-        "src/legacy/App.jsx:2293"
-      ],
-      "raison": "écriture groupée plan:index + plan:week:* + app:stammdaten (planungRepository.writeIndex/writeWeek, stammdatenSchreiben) — utilisée par les gestes de semaine/import ci-dessus"
-    },
-    {
-      "id": "app.mechanik.saveWeekDebounced",
-      "appels": [
-        "src/legacy/App.jsx:2364",
-        "src/legacy/App.jsx:2366",
-        "src/legacy/App.jsx:2381",
-        "src/legacy/App.jsx:2388",
-        "src/legacy/App.jsx:2397"
-      ],
-      "raison": "file d'écriture débouncée d'une semaine (planungRepository.writeWeekZusammengefuehrt, vormerkenWeek, vidage au pagehide) — geste chez l'appelant (Wochenplan)"
-    },
-    {
-      "id": "app.mechanik.updateWeek",
-      "appels": [
-        "src/legacy/App.jsx:2409",
-        "src/legacy/App.jsx:2410"
-      ],
-      "raison": "setter de semaine (wocheAendern + kontingentWocheSperre + saveWeekDebounced) — geste chez l'appelant (PlanEdit, LN, Finanzen, Postfach, assistant, tausch)"
-    },
-    {
-      "id": "app.mechanik.setStammdaten",
-      "appels": [
-        "src/legacy/App.jsx:2426",
-        "src/legacy/App.jsx:2427",
-        "src/legacy/App.jsx:2433",
-        "src/legacy/App.jsx:2436"
-      ],
-      "raison": "setter app:stammdaten (letzteSchreibfolge → stammdatenSchreiben) — geste chez l'appelant (Stammdaten)"
-    },
-    {
-      "id": "app.mechanik.mutiereStammdaten",
-      "appels": [
-        "src/legacy/App.jsx:2441",
-        "src/legacy/App.jsx:2448",
-        "src/legacy/App.jsx:2451"
-      ],
-      "raison": "mutation sérielle relue fraîche de app:stammdaten (sSeriell + stammdatenSchreiben) — geste chez l'appelant"
-    },
-    {
-      "id": "app.anzeige.ui",
-      "appels": [
-        "src/legacy/App.jsx:2232",
-        "src/legacy/App.jsx:2238",
-        "src/legacy/App.jsx:2249",
-        "src/legacy/App.jsx:2251",
-        "src/legacy/App.jsx:5403",
-        "src/legacy/App.jsx:5407",
-        "src/legacy/App.jsx:5411",
-        "src/legacy/App.jsx:5455",
-        "src/legacy/App.jsx:5585"
-      ],
-      "raison": "préférence d'affichage : thème, taille, police (appareil) ; setUiStandard écrit app:ui (standard de la maison, appelé depuis KontoView l.18048)"
-    },
-    {
-      "id": "app.menue.lokal",
-      "appels": [
-        "src/legacy/App.jsx:4194",
-        "src/legacy/App.jsx:5312",
-        "src/legacy/App.jsx:5321",
-        "src/legacy/App.jsx:5375"
-      ],
-      "raison": "préférence d'affichage du menu (groupes repliés, tri par usage) sur l'appareil (lokalesMenueSchreiben)"
-    },
-    {
-      "id": "app.merk.favoriten",
-      "appels": [
-        "src/legacy/App.jsx:5003",
-        "src/legacy/App.jsx:5006",
-        "src/legacy/App.jsx:5033",
-        "src/legacy/App.jsx:5290"
-      ],
-      "raison": "favoris / derniers écrans sur l'appareil (merkSchreiben, localStorage)"
-    },
-    {
-      "id": "app.smart.lokal",
-      "appels": [
-        "src/legacy/App.jsx:5692",
-        "src/legacy/App.jsx:5693",
-        "src/legacy/App.jsx:5694",
-        "src/legacy/App.jsx:5695",
-        "src/legacy/App.jsx:5727",
-        "src/legacy/App.jsx:5996"
-      ],
-      "raison": "Später/Vertagen, Auftrag erledigt/verworfen, Wache de l'assistant : smartSpeicher = localStorage de l'appareil (src/modules/smart/speicher.js), pas d'écriture partagée"
-    },
-    {
-      "id": "app.periodeSchreiben",
-      "appels": [
-        "src/legacy/App.jsx:5731"
-      ],
-      "raison": "sessionStorage : période choisie pour l'écran Rentabilität"
-    },
-    {
-      "id": "app.navigateur.profilMerken",
-      "appels": [
-        "src/legacy/App.jsx:1215",
-        "src/legacy/App.jsx:1216",
-        "src/legacy/App.jsx:1219",
-        "src/legacy/App.jsx:1238",
-        "src/legacy/App.jsx:1239",
-        "src/legacy/App.jsx:1334"
-      ],
-      "raison": "sessionStorage josan_drole:<compte> : profil choisi mémorisé (ProfilWahl, eigene Akte, profil retiré)"
-    },
-    {
-      "id": "app.navigateur.ortSchreiben",
-      "appels": [
-        "src/legacy/App.jsx:4805",
-        "src/legacy/App.jsx:4808",
-        "src/legacy/App.jsx:4959"
-      ],
-      "raison": "adresse de l'écran dans l'historique du navigateur (pushState/replaceState)"
-    },
-    {
-      "id": "app.warteschlange",
-      "appels": [
-        "src/legacy/App.jsx:3895",
-        "src/legacy/App.jsx:3902",
-        "src/legacy/App.jsx:3906",
-        "src/legacy/App.jsx:3907",
-        "src/legacy/App.jsx:3945",
-        "src/legacy/App.jsx:3947"
-      ],
-      "raison": "file d'attente hors ligne de l'appareil : Verwerfen (grund obligatoire), Wiederherstellen, Meine Version als Datei sichern / Version des Kollegen behalten, Prüfen & senden — rejoue des écritures d'autres gestes"
-    },
-    {
-      "id": "app.verwaltungStandardTypen",
-      "appels": [
-        "src/legacy/App.jsx:4492"
-      ],
-      "raison": "migration/ensemencement : standardTypenSicherstellen de la Verwaltung au montage de la coque (pflegeErlaubt = verwaltung)"
-    },
-    {
-      "id": "app.zugriffVerweigertProtokoll",
-      "appels": [
-        "src/legacy/App.jsx:4714"
-      ],
-      "raison": "journalisation : logEreignis system/zugriff_verweigert quand une vue refusée est demandée"
-    },
-    {
-      "id": "app.migration.anschlaege",
-      "appels": [
-        "src/legacy/App.jsx:1517"
-      ],
-      "raison": "migration de données au boot : anschlaegeRepository.migriereVomLegacy (brettMigrationErlaubt)"
-    },
-    {
-      "id": "app.seed.fenster",
-      "appels": [
-        "src/legacy/App.jsx:1503",
-        "src/legacy/App.jsx:1508",
-        "src/legacy/App.jsx:1509"
-      ],
-      "raison": "ensemencement window.__SEED__ quand le serveur n'a aucune semaine (persistAll + state:hinweise)"
-    },
-    {
-      "id": "app.demo.modus",
-      "appels": [
-        "src/legacy/App.jsx:1069",
-        "src/legacy/App.jsx:1071",
-        "src/legacy/App.jsx:1073",
-        "src/legacy/App.jsx:3260"
-      ],
-      "raison": "démo : bascule josan_demo (sessionStorage) et choix de rôle démo (setStammdaten setupOk:false)"
-    },
-    {
-      "id": "app.demo.bootSaat",
-      "appels": [
-        "src/legacy/App.jsx:1438",
-        "src/legacy/App.jsx:1444",
-        "src/legacy/App.jsx:1451",
-        "src/legacy/App.jsx:1452",
-        "src/legacy/App.jsx:1458",
-        "src/legacy/App.jsx:1460",
-        "src/legacy/App.jsx:1464",
-        "src/legacy/App.jsx:1465",
-        "src/legacy/App.jsx:1484"
-      ],
-      "raison": "démo : ensemencement des magasins démo au démarrage (seedeDemo*, demoHostMagazineVersen)"
-    },
-    {
-      "id": "app.demo.laden",
-      "appels": [
-        "src/legacy/App.jsx:2974",
-        "src/legacy/App.jsx:2976",
-        "src/legacy/App.jsx:2978",
-        "src/legacy/App.jsx:2986",
-        "src/legacy/App.jsx:2987",
-        "src/legacy/App.jsx:2993",
-        "src/legacy/App.jsx:2994",
-        "src/legacy/App.jsx:2995",
-        "src/legacy/App.jsx:2996",
-        "src/legacy/App.jsx:2997",
-        "src/legacy/App.jsx:2998",
-        "src/legacy/App.jsx:3000",
-        "src/legacy/App.jsx:3020",
-        "src/legacy/App.jsx:3393"
-      ],
-      "raison": "démo : « Demo laden » remplace toutes les données du mandant par la démo (bouton Login l.3393, confirmation « OK, Demo laden »)"
-    }
+    {"id": "app.mechanik.spiegelSchreiben", "appels": ["src/legacy/App.jsx:1914", "src/legacy/App.jsx:1915", "src/legacy/App.jsx:1894", "src/legacy/App.jsx:1901"], "raison": "mécanisme partagé d'écriture KV (sSet + gestion de collision ; projectionStillNeuLegen réécrit en silence une clé de projection après collision) — le geste métier est chez l'écran appelant"},
+    {"id": "app.mechanik.setAntraege", "appels": ["src/legacy/App.jsx:1949", "src/legacy/App.jsx:1950"], "raison": "setter persistant state:antraege (rollback si refus) — geste chez l'écran appelant (Anträge, Abwesenheiten, renommage)"},
+    {"id": "app.mechanik.setHinweise", "appels": ["src/legacy/App.jsx:1952"], "raison": "setter persistant state:hinweise — geste chez l'appelant"},
+    {"id": "app.mechanik.setConf", "appels": ["src/legacy/App.jsx:1959", "src/legacy/App.jsx:1963"], "raison": "setter persistant state:conf (+ BestaetigungsTor) — geste chez l'appelant"},
+    {"id": "app.mechanik.setWaState", "appels": ["src/legacy/App.jsx:1964"], "raison": "frischRejouer + setWaState : state:wa rejoué jusqu'à 3 fois sur collision — geste chez l'appelant (WhatsApp, renommage)"},
+    {"id": "app.mechanik.setMsgs", "appels": ["src/legacy/App.jsx:1965"], "raison": "setter persistant state:msgs (rejoue la mutation sur collision) — geste chez l'appelant (Mitteilungen, Zeiterfassung)"},
+    {"id": "app.mechanik.setFin", "appels": ["src/legacy/App.jsx:1970"], "raison": "setter persistant state:finanzen — geste chez l'appelant (Finanzen, Statistik)"},
+    {"id": "app.mechanik.setFuelwk", "appels": ["src/legacy/App.jsx:1974", "src/legacy/App.jsx:1975"], "raison": "setter persistant state:fuelwk — geste chez l'appelant (Kraftstoff)"},
+    {"id": "app.mechanik.setAbschluss", "appels": ["src/legacy/App.jsx:1977"], "raison": "setter persistant state:abschluss — geste chez l'appelant (Monatsabschluss)"},
+    {"id": "app.mechanik.setQualis", "appels": ["src/legacy/App.jsx:1984", "src/legacy/App.jsx:1985", "src/legacy/App.jsx:3993"], "raison": "setter persistant state:qualis (vue Nachweise filtrée par qualisZumSchreiben dans Dispo l.3993) — geste chez l'appelant"},
+    {"id": "app.mechanik.setRechnreg", "appels": ["src/legacy/App.jsx:1987"], "raison": "setter persistant state:rechnreg — geste chez l'appelant (Rechnungsregister)"},
+    {"id": "app.mechanik.setLnState", "appels": ["src/legacy/App.jsx:1988"], "raison": "setter persistant state:ln — geste chez l'appelant (LN)"},
+    {"id": "app.mechanik.zeitbefundTor", "appels": ["src/legacy/App.jsx:2025", "src/legacy/App.jsx:2029", "src/legacy/App.jsx:2032", "src/legacy/App.jsx:2035", "src/legacy/App.jsx:2040"], "raison": "porte Zeitbefund : une modification unitaire de state:anwesen / state:ist passe par zeitbefundRepository[befehl] / zeitbefundRepository.istSetzen — geste chez l'appelant (Durchführung, Zeiterfassung)"},
+    {"id": "app.mechanik.setIst", "appels": ["src/legacy/App.jsx:2050", "src/legacy/App.jsx:2054", "src/legacy/App.jsx:2060"], "raison": "setter state:ist (unitaire → zeitbefundRepository.istSetzen ; sinon spiegelSchreiben) — geste chez l'appelant"},
+    {"id": "app.mechanik.setVerf", "appels": ["src/legacy/App.jsx:2061"], "raison": "setter persistant state:verf (débouncé) — geste chez l'appelant (Verfügbarkeit)"},
+    {"id": "app.mechanik.setPsaq", "appels": ["src/legacy/App.jsx:2082"], "raison": "setter persistant state:psaq — geste chez l'appelant (PSA)"},
+    {"id": "app.mechanik.setAnwesen", "appels": ["src/legacy/App.jsx:2086", "src/legacy/App.jsx:2090", "src/legacy/App.jsx:2093"], "raison": "setter state:anwesen (unitaire → zeitbefundRepository ; sinon spiegelSchreiben) — geste chez l'appelant"},
+    {"id": "app.mechanik.mutiereAnwesen", "appels": ["src/legacy/App.jsx:2142", "src/legacy/App.jsx:2150", "src/legacy/App.jsx:2166", "src/legacy/App.jsx:2169"], "raison": "mutation sérielle d'une case state:anwesen (zeitbefundRepository[befehl] ou sSeriell+sSet relu frais) — geste chez l'appelant (Durchführung-Board)"},
+    {"id": "app.mechanik.setDispoProfiles", "appels": ["src/legacy/App.jsx:2205", "src/legacy/App.jsx:2207"], "raison": "setter persistant state:dispoprofiles — geste chez l'appelant (Mein Konto, DispoTeamKopf)"},
+    {"id": "app.mechanik.setDispoMsgs", "appels": ["src/legacy/App.jsx:2208"], "raison": "setter state:dispomsgs via dispoNachrichtenRepository.uebernehmen — geste chez l'appelant (Dispo-Team)"},
+    {"id": "app.mechanik.setShowroom", "appels": ["src/legacy/App.jsx:2209"], "raison": "setter persistant state:showroom — geste chez l'appelant (Team)"},
+    {"id": "app.mechanik.persistAll", "appels": ["src/legacy/App.jsx:2284", "src/legacy/App.jsx:2286", "src/legacy/App.jsx:2289", "src/legacy/App.jsx:2293"], "raison": "écriture groupée plan:index + plan:week:* + app:stammdaten (planungRepository.writeIndex/writeWeek, stammdatenSchreiben) — utilisée par les gestes de semaine/import ci-dessus"},
+    {"id": "app.mechanik.saveWeekDebounced", "appels": ["src/legacy/App.jsx:2364", "src/legacy/App.jsx:2366", "src/legacy/App.jsx:2381", "src/legacy/App.jsx:2388", "src/legacy/App.jsx:2397"], "raison": "file d'écriture débouncée d'une semaine (planungRepository.writeWeekZusammengefuehrt, vormerkenWeek, vidage au pagehide) — geste chez l'appelant (Wochenplan)"},
+    {"id": "app.mechanik.updateWeek", "appels": ["src/legacy/App.jsx:2409", "src/legacy/App.jsx:2410"], "raison": "setter de semaine (wocheAendern + kontingentWocheSperre + saveWeekDebounced) — geste chez l'appelant (PlanEdit, LN, Finanzen, Postfach, assistant, tausch)"},
+    {"id": "app.mechanik.setStammdaten", "appels": ["src/legacy/App.jsx:2426", "src/legacy/App.jsx:2427", "src/legacy/App.jsx:2433", "src/legacy/App.jsx:2436"], "raison": "setter app:stammdaten (letzteSchreibfolge → stammdatenSchreiben) — geste chez l'appelant (Stammdaten)"},
+    {"id": "app.mechanik.mutiereStammdaten", "appels": ["src/legacy/App.jsx:2441", "src/legacy/App.jsx:2448", "src/legacy/App.jsx:2451"], "raison": "mutation sérielle relue fraîche de app:stammdaten (sSeriell + stammdatenSchreiben) — geste chez l'appelant"},
+    {"id": "app.anzeige.ui", "appels": ["src/legacy/App.jsx:2232", "src/legacy/App.jsx:2238", "src/legacy/App.jsx:2249", "src/legacy/App.jsx:2251", "src/legacy/App.jsx:5403", "src/legacy/App.jsx:5407", "src/legacy/App.jsx:5411", "src/legacy/App.jsx:5455", "src/legacy/App.jsx:5585"], "raison": "préférence d'affichage : thème, taille, police (appareil) ; setUiStandard écrit app:ui (standard de la maison, appelé depuis KontoView l.18048)"},
+    {"id": "app.menue.lokal", "appels": ["src/legacy/App.jsx:4194", "src/legacy/App.jsx:5312", "src/legacy/App.jsx:5321", "src/legacy/App.jsx:5375"], "raison": "préférence d'affichage du menu (groupes repliés, tri par usage) sur l'appareil (lokalesMenueSchreiben)"},
+    {"id": "app.merk.favoriten", "appels": ["src/legacy/App.jsx:5003", "src/legacy/App.jsx:5006", "src/legacy/App.jsx:5033", "src/legacy/App.jsx:5290"], "raison": "favoris / derniers écrans sur l'appareil (merkSchreiben, localStorage)"},
+    {"id": "app.smart.lokal", "appels": ["src/legacy/App.jsx:5692", "src/legacy/App.jsx:5693", "src/legacy/App.jsx:5694", "src/legacy/App.jsx:5695", "src/legacy/App.jsx:5727", "src/legacy/App.jsx:5996"], "raison": "Später/Vertagen, Auftrag erledigt/verworfen, Wache de l'assistant : smartSpeicher = localStorage de l'appareil (src/modules/smart/speicher.js), pas d'écriture partagée"},
+    {"id": "app.periodeSchreiben", "appels": ["src/legacy/App.jsx:5731"], "raison": "sessionStorage : période choisie pour l'écran Rentabilität"},
+    {"id": "app.navigateur.profilMerken", "appels": ["src/legacy/App.jsx:1215", "src/legacy/App.jsx:1216", "src/legacy/App.jsx:1219", "src/legacy/App.jsx:1238", "src/legacy/App.jsx:1239", "src/legacy/App.jsx:1334"], "raison": "sessionStorage josan_drole:<compte> : profil choisi mémorisé (ProfilWahl, eigene Akte, profil retiré)"},
+    {"id": "app.navigateur.ortSchreiben", "appels": ["src/legacy/App.jsx:4805", "src/legacy/App.jsx:4808", "src/legacy/App.jsx:4959"], "raison": "adresse de l'écran dans l'historique du navigateur (pushState/replaceState)"},
+    {"id": "app.warteschlange", "appels": ["src/legacy/App.jsx:3895", "src/legacy/App.jsx:3902", "src/legacy/App.jsx:3906", "src/legacy/App.jsx:3907", "src/legacy/App.jsx:3945", "src/legacy/App.jsx:3947"], "raison": "file d'attente hors ligne de l'appareil : Verwerfen (grund obligatoire), Wiederherstellen, Meine Version als Datei sichern / Version des Kollegen behalten, Prüfen & senden — rejoue des écritures d'autres gestes"},
+    {"id": "app.verwaltungStandardTypen", "appels": ["src/legacy/App.jsx:4492"], "raison": "migration/ensemencement : standardTypenSicherstellen de la Verwaltung au montage de la coque (pflegeErlaubt = verwaltung)"},
+    {"id": "app.zugriffVerweigertProtokoll", "appels": ["src/legacy/App.jsx:4714"], "raison": "journalisation : logEreignis system/zugriff_verweigert quand une vue refusée est demandée"},
+    {"id": "app.migration.anschlaege", "appels": ["src/legacy/App.jsx:1517"], "raison": "migration de données au boot : anschlaegeRepository.migriereVomLegacy (brettMigrationErlaubt)"},
+    {"id": "app.seed.fenster", "appels": ["src/legacy/App.jsx:1503", "src/legacy/App.jsx:1508", "src/legacy/App.jsx:1509"], "raison": "ensemencement window.__SEED__ quand le serveur n'a aucune semaine (persistAll + state:hinweise)"},
+    {"id": "app.demo.modus", "appels": ["src/legacy/App.jsx:1069", "src/legacy/App.jsx:1071", "src/legacy/App.jsx:1073", "src/legacy/App.jsx:3260"], "raison": "démo : bascule josan_demo (sessionStorage) et choix de rôle démo (setStammdaten setupOk:false)"},
+    {"id": "app.demo.bootSaat", "appels": ["src/legacy/App.jsx:1438", "src/legacy/App.jsx:1444", "src/legacy/App.jsx:1451", "src/legacy/App.jsx:1452", "src/legacy/App.jsx:1458", "src/legacy/App.jsx:1460", "src/legacy/App.jsx:1464", "src/legacy/App.jsx:1465", "src/legacy/App.jsx:1484"], "raison": "démo : ensemencement des magasins démo au démarrage (seedeDemo*, demoHostMagazineVersen)"},
+    {"id": "app.demo.laden", "appels": ["src/legacy/App.jsx:2974", "src/legacy/App.jsx:2976", "src/legacy/App.jsx:2978", "src/legacy/App.jsx:2986", "src/legacy/App.jsx:2987", "src/legacy/App.jsx:2993", "src/legacy/App.jsx:2994", "src/legacy/App.jsx:2995", "src/legacy/App.jsx:2996", "src/legacy/App.jsx:2997", "src/legacy/App.jsx:2998", "src/legacy/App.jsx:3000", "src/legacy/App.jsx:3020", "src/legacy/App.jsx:3393"], "raison": "démo : « Demo laden » remplace toutes les données du mandant par la démo (bouton Login l.3393, confirmation « OK, Demo laden »)"}
   ],
   "nonEcritures": [
-    {
-      "appels": [
-        "src/legacy/App.jsx:1501",
-        "src/legacy/App.jsx:1700",
-        "src/legacy/App.jsx:1723",
-        "src/legacy/App.jsx:4303",
-        "src/legacy/App.jsx:4434",
-        "src/legacy/App.jsx:4437",
-        "src/legacy/App.jsx:4438",
-        "src/legacy/App.jsx:4493",
-        "src/legacy/App.jsx:4590",
-        "src/legacy/App.jsx:4592",
-        "src/legacy/App.jsx:4920",
-        "src/legacy/App.jsx:4924",
-        "src/legacy/App.jsx:5054"
-      ],
-      "raison": "appel en lecture (listWeeks, readWeek, liste(), leitstand, uebersicht, dossierStand, zentralerMonatsStopp)"
-    },
-    {
-      "appels": [
-        "src/legacy/App.jsx:1626",
-        "src/legacy/App.jsx:1966",
-        "src/legacy/App.jsx:1976",
-        "src/legacy/App.jsx:3050"
-      ],
-      "raison": "paie — hors dissection (ABL garde les titres existants) : lohnEinstellungenRepository.alle, setLohn (state:lohn), setLohnAb (state:lohnabschluss), volet sonderfallNamenRepository.umhaengen du renommage"
-    },
-    {
-      "appels": [
-        "src/legacy/App.jsx:3525"
-      ],
-      "raison": "Set.delete (regroupement des tuiles de ProfilWahl)"
-    },
-    {
-      "appels": [
-        "src/legacy/App.jsx:4158",
-        "src/legacy/App.jsx:4166",
-        "src/legacy/App.jsx:4948"
-      ],
-      "raison": "URLSearchParams.delete (paramètres mat/unit/fz/ort retirés de l'adresse)"
-    },
-    {
-      "appels": [
-        "src/legacy/App.jsx:3651",
-        "src/legacy/App.jsx:5150"
-      ],
-      "raison": "commentaire"
-    },
-    {
-      "appels": [
-        "src/legacy/App.jsx:3289",
-        "src/legacy/App.jsx:4963"
-      ],
-      "raison": "export Excel téléchargé / lien copié dans le presse-papier : aucune écriture persistante"
-    }
+    {"appels": ["src/legacy/App.jsx:1501", "src/legacy/App.jsx:1700", "src/legacy/App.jsx:1723", "src/legacy/App.jsx:4303", "src/legacy/App.jsx:4434", "src/legacy/App.jsx:4437", "src/legacy/App.jsx:4438", "src/legacy/App.jsx:4493", "src/legacy/App.jsx:4590", "src/legacy/App.jsx:4592", "src/legacy/App.jsx:4920", "src/legacy/App.jsx:4924", "src/legacy/App.jsx:5054"], "raison": "appel en lecture (listWeeks, readWeek, liste(), leitstand, uebersicht, dossierStand, zentralerMonatsStopp)"},
+    {"appels": ["src/legacy/App.jsx:1626", "src/legacy/App.jsx:1966", "src/legacy/App.jsx:1976", "src/legacy/App.jsx:3050"], "raison": "paie — hors dissection (ABL garde les titres existants) : lohnEinstellungenRepository.alle, setLohn (state:lohn), setLohnAb (state:lohnabschluss), volet sonderfallNamenRepository.umhaengen du renommage"},
+    {"appels": ["src/legacy/App.jsx:3525"], "raison": "Set.delete (regroupement des tuiles de ProfilWahl)"},
+    {"appels": ["src/legacy/App.jsx:4158", "src/legacy/App.jsx:4166", "src/legacy/App.jsx:4948"], "raison": "URLSearchParams.delete (paramètres mat/unit/fz/ort retirés de l'adresse)"},
+    {"appels": ["src/legacy/App.jsx:3651", "src/legacy/App.jsx:5150"], "raison": "commentaire"},
+    {"appels": ["src/legacy/App.jsx:3289", "src/legacy/App.jsx:4963"], "raison": "export Excel téléchargé / lien copié dans le presse-papier : aucune écriture persistante"}
   ],
   "ecrans": [
-    {
-      "ecran": "App (racine, chargement, routage des sessions)",
-      "ou": "src/legacy/App.jsx:1032",
-      "profils_vue": [
-        "tous"
-      ]
-    },
-    {
-      "ecran": "Noch keine Daten",
-      "ou": "src/legacy/App.jsx:3078",
-      "profils_vue": [
-        "compte disposition (tous profils)",
-        "mitarbeiter (texte seul)"
-      ]
-    },
-    {
-      "ecran": "Kein Mitarbeiter-Datensatz",
-      "ou": "src/legacy/App.jsx:3126",
-      "profils_vue": [
-        "mitarbeiter sans fiche"
-      ]
-    },
-    {
-      "ecran": "Import-Vorschau (Dispo)",
-      "ou": "src/legacy/App.jsx:3207",
-      "profils_vue": [
-        "qui a lancé l'import (plan / verwaltung)"
-      ]
-    },
-    {
-      "ecran": "Login (PIN abgeschaltet)",
-      "ou": "src/legacy/App.jsx:3342",
-      "profils_vue": [
-        "sans session (landing)"
-      ]
-    },
-    {
-      "ecran": "WeekPicker",
-      "ou": "src/legacy/App.jsx:3402",
-      "profils_vue": [
-        "profils des vues plan, bilanz, wa, unbest, fuel, material, ln, durchfuehrung, msgs"
-      ]
-    },
-    {
-      "ecran": "ProfilWahl",
-      "ou": "src/legacy/App.jsx:3532",
-      "profils_vue": [
-        "compte disposition multi-profils ou avec eigene Akte"
-      ]
-    },
-    {
-      "ecran": "DemoRolePicker",
-      "ou": "src/legacy/App.jsx:3582",
-      "profils_vue": [
-        "démo"
-      ]
-    },
-    {
-      "ecran": "PasswordModal",
-      "ou": "src/legacy/App.jsx:3599",
-      "profils_vue": [
-        "tous profils Dispo"
-      ]
-    },
-    {
-      "ecran": "MaViewSwitch (Mitarbeiter-Ansicht)",
-      "ou": "src/legacy/App.jsx:3639",
-      "profils_vue": [
-        "master",
-        "chefin"
-      ]
-    },
-    {
-      "ecran": "WarteschlangeFuss",
-      "ou": "src/legacy/App.jsx:3829",
-      "profils_vue": [
-        "tous profils Dispo"
-      ]
-    },
-    {
-      "ecran": "Dispo (coque, menu, barre, routage des vues)",
-      "ou": "src/legacy/App.jsx:3983",
-      "profils_vue": [
-        "tous profils Dispo (DISPO_ALLOW src/lib/roles.js:198)"
-      ]
-    },
-    {
-      "ecran": "Dossier-Tiroir / Dossiers-Liste",
-      "ou": "src/legacy/App.jsx:5652",
-      "profils_vue": [
-        "profils du domaine dossier (src/lib/roles.js:1695)"
-      ]
-    },
-    {
-      "ecran": "Lage (LageSchirm + BilanzWoche)",
-      "ou": "src/legacy/App.jsx:5683",
-      "profils_vue": [
-        "profils ayant la vue lage ; Bilanz : master, chefin, teamleiter, qm"
-      ]
-    },
-    {
-      "ecran": "Assistent (AssistentFrage gross)",
-      "ou": "src/legacy/App.jsx:5969",
-      "profils_vue": [
-        "profils ayant la vue assistent"
-      ]
-    }
+    {"ecran": "App (racine, chargement, routage des sessions)", "ou": "src/legacy/App.jsx:1032", "profils_vue": ["tous"]},
+    {"ecran": "Noch keine Daten", "ou": "src/legacy/App.jsx:3078", "profils_vue": ["compte disposition (tous profils)", "mitarbeiter (texte seul)"]},
+    {"ecran": "Kein Mitarbeiter-Datensatz", "ou": "src/legacy/App.jsx:3126", "profils_vue": ["mitarbeiter sans fiche"]},
+    {"ecran": "Import-Vorschau (Dispo)", "ou": "src/legacy/App.jsx:3207", "profils_vue": ["qui a lancé l'import (plan / verwaltung)"]},
+    {"ecran": "Login (PIN abgeschaltet)", "ou": "src/legacy/App.jsx:3342", "profils_vue": ["sans session (landing)"]},
+    {"ecran": "WeekPicker", "ou": "src/legacy/App.jsx:3402", "profils_vue": ["profils des vues plan, bilanz, wa, unbest, fuel, material, ln, durchfuehrung, msgs"]},
+    {"ecran": "ProfilWahl", "ou": "src/legacy/App.jsx:3532", "profils_vue": ["compte disposition multi-profils ou avec eigene Akte"]},
+    {"ecran": "DemoRolePicker", "ou": "src/legacy/App.jsx:3582", "profils_vue": ["démo"]},
+    {"ecran": "PasswordModal", "ou": "src/legacy/App.jsx:3599", "profils_vue": ["tous profils Dispo"]},
+    {"ecran": "MaViewSwitch (Mitarbeiter-Ansicht)", "ou": "src/legacy/App.jsx:3639", "profils_vue": ["master", "chefin"]},
+    {"ecran": "WarteschlangeFuss", "ou": "src/legacy/App.jsx:3829", "profils_vue": ["tous profils Dispo"]},
+    {"ecran": "Dispo (coque, menu, barre, routage des vues)", "ou": "src/legacy/App.jsx:3983", "profils_vue": ["tous profils Dispo (DISPO_ALLOW src/lib/roles.js:198)"]},
+    {"ecran": "Dossier-Tiroir / Dossiers-Liste", "ou": "src/legacy/App.jsx:5652", "profils_vue": ["profils du domaine dossier (src/lib/roles.js:1695)"]},
+    {"ecran": "Lage (LageSchirm + BilanzWoche)", "ou": "src/legacy/App.jsx:5683", "profils_vue": ["profils ayant la vue lage ; Bilanz : master, chefin, teamleiter, qm"]},
+    {"ecran": "Assistent (AssistentFrage gross)", "ou": "src/legacy/App.jsx:5969", "profils_vue": ["profils ayant la vue assistent"]}
   ],
   "doutes": [
     "Les setters persistants de l'hôte (l.1914-2460) sont classés en techniques « mécanisme » : ils écrivent des données métier, mais le geste (bouton, écran, profil) appartient à l'écran appelant, hors de cette part. À recouper avec les parts appelantes.",

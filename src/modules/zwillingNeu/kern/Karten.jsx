@@ -18,7 +18,9 @@ export const ZnTitel = ({ children }) => <h2 className="zn-titel">{children}</h2
 export const ZnAbschnitt = ({ titel, neben = null, children, ...p }) => <div className="zn-abschnitt" {...p}><h3>{titel}{neben ? <small>{neben}</small> : null}</h3>{children}</div>;
 export const ZnStand = ({ ton = "ruhig", children }) => <span className="zn-stand" data-ton={ton}>{children}</span>;
 /** Le bouton qui ouvre l'endroit d'une chose et la met sous les yeux : le même pour une carte, un sujet et « Was als Nächstes kommt ». */
-export const ZnHin = ({ ding, oeffnen, ...p }) => <ZnKnopf onClick={() => hin(oeffnen, ding, sucheVon(ding))} {...p}>{tt(ding.geste)}</ZnKnopf>;
+/** Pas à cette personne de décider, et rien à lui ouvrir : la ligne dit qui décide, à la place du bouton. */
+export const ZnEntscheidet = ({ wer }) => <span className="zn-entscheidet">{tt("Das entscheidet:")} {tt(wer)}</span>;
+export const ZnHin = ({ ding, oeffnen, ...p }) => ding.entscheidet ? <ZnEntscheidet wer={ding.entscheidet} /> : <ZnKnopf onClick={() => hin(oeffnen, ding, sucheVon(ding))} {...p}>{tt(ding.geste)}</ZnKnopf>;
 export const ZnKnopf = ({ haupt = false, children, onClick, ...p }) => <button type="button" className="zn-knopf" data-art={haupt ? "haupt" : undefined} onClick={onClick} {...p}>{children}</button>;
 
 /** La grande carte : tout ce qu'on sait d'une chose et son bouton. Elle ne vit que dans la feuille ouverte par la ligne. */
@@ -39,7 +41,7 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null }) {
         {!nur.length ? null : <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger zeigen" : "Mehr dazu")}: ${tt(e.was)}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger zeigen" : "Mehr dazu")}</button>}
       </div>
       {e.teile ? <ul className="zn-teile" aria-label={tt("Wen es trifft")}>{e.teile.map((x) => <li key={x.id}><span><strong>{x.dokument}</strong>{x.person ? <small>{x.person}</small> : null}</span>{tunTeil ? <ZnKnopf aria-label={[tt(x.geste), x.dokument, x.person].filter(Boolean).join(": ")} onClick={() => tunTeil(x)}>{kurzGeste(tt(x.geste))}</ZnKnopf> : null}</li>)}</ul> : null}
-      <ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>
+      {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : <ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>}
       {mehr && nur.length ? <InfoAntworten id={id} nur={nur} punkt={punktVon(e)} ohne={["folge"]} /> : null}
     </div>
   );
@@ -65,7 +67,7 @@ export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
   return (
     <li className="zn-zeile" data-ton={tonVon(e)} data-eintrag={e.id}>
       <button type="button" className="zn-zeile-text" aria-haspopup="dialog" onClick={() => setAuf(true)}><span><strong>{titel}</strong>{neben}</span></button>
-      <ZnKnopf haupt={erste} aria-label={`${tt(e.geste)}: ${titel}${neben}`} onClick={tun}>{kurzGeste(tt(e.geste))}</ZnKnopf>
+      {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : <ZnKnopf haupt={erste} aria-label={`${tt(e.geste)}: ${titel}${neben}`} onClick={tun}>{kurzGeste(tt(e.geste))}</ZnKnopf>}
       {auf ? <ZnBlatt eintrag={e} tun={tun} tunTeil={tunTeil} onZu={() => setAuf(false)} /> : null}
     </li>
   );
@@ -78,7 +80,7 @@ export function ZnListe({ eintraege, oeffnen, vorn = 5, gesamt = null, onAlle = 
     {n > sicht.length && (onAlle || eintraege.length > sicht.length) ? <ZnKnopf data-geste="zn-alle-zeilen" onClick={onAlle || (() => setAlle(true))}>{tt("Alle zeigen")} ({n})</ZnKnopf> : null}
   </>;
 }
-export const ZnGruppe = ({ gruppe: g, oeffnen }) => <li className="zn-gruppe" data-thema={g.regel}><b>{g.anzahl}</b><span>{tt(g.thema)}<small>{tt(g.einheit)}</small></span><ZnKnopf onClick={() => hin(oeffnen, g, [])}>{tt(g.geste)}</ZnKnopf></li>;
+export const ZnGruppe = ({ gruppe: g, oeffnen }) => <li className="zn-gruppe" data-thema={g.regel}><b>{g.anzahl}</b><span>{tt(g.thema)}<small>{tt(g.einheit)}</small></span>{g.entscheidet ? <ZnEntscheidet wer={g.entscheidet} /> : <ZnKnopf onClick={() => hin(oeffnen, g, [])}>{tt(g.geste)}</ZnKnopf>}</li>;
 export const ZnGruppen = ({ gruppen, oeffnen }) => <ul className="zn-liste">{gruppen.map((g) => <ZnGruppe key={g.regel} gruppe={g} oeffnen={oeffnen} />)}</ul>;
 /** La direction : ce qui presse chez un autre et que personne n'a pris. Rien : rien ne s'écrit. */
 export const ZnAndere = ({ andere, oeffnen }) => (andere && andere.length ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={andere.length}><ul className="zn-liste">{andere.slice(0, 5).map((e) => <ZnEintrag key={e.id} eintrag={e} oeffnen={oeffnen} />)}</ul>{andere.length > 5 ? <p className="zn-satz">{andere.length - 5} {tt("weitere")}</p> : null}</ZnAbschnitt> : null);

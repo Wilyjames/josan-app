@@ -17,6 +17,7 @@ export const ZNE_CSS = `
 .zne-titel{flex:1 1 auto;min-width:0;font-size:var(--fs-md);font-weight:650;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .zne-zeile[aria-expanded=true] .zne-titel{display:block}
 .zne-tun{flex:none;display:inline-flex;align-items:center;min-height:2.125rem;padding:.25rem .625rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.625rem;font-size:var(--fs-sm);font-weight:650}
+.zne-tag{white-space:nowrap;font-weight:500;color:var(--tx-muted)}
 .zne-hoer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .zne-oben{display:flex;flex-wrap:wrap;gap:.125rem .75rem;font-size:var(--fs-sm);color:var(--tx-muted)}
 .zne-bis{display:inline-flex;align-items:center;gap:.375rem;font-weight:700;color:var(--tinte)}
