@@ -36,7 +36,7 @@ export const LN = {
       const offen = alle.filter((e) => e.needsLn && e.lnStatus !== "eingereicht"), da = offen.filter((e) => e.iso < x.heute), ab = da.filter((e) => e.lnStatus === "abgelehnt"), fehlt = da.filter((e) => e.lnStatus !== "abgelehnt"), spaeter = offen.length - da.length;
       const pruefen = alle.filter((e) => !offen.includes(e) && e.lnStatus !== "akzeptiert").length, ganz = !(x.f.baustelle || x.f.kunde || x.f.auftrag) && z.art === "woche";
       // Un jour planifié sans personne ne doit pas de Nachweis (LN-Management), mais la Lage le compte : il se nomme, l'écart s'explique.
-      const leer = ganz ? wochenIn(x, z).reduce((n, w) => n + liste(w.blocks).reduce((m, b, bi) => m + liste(b.days).filter((d, i) => tagGeplant(d) && !istStorniert(d.status) && !isX(d.ln) && !alle.some((e) => e.key === lnKey(w.tag, bi, i))).length, 0), 0) : 0;
+      const leer = ganz ? wochenIn(x, z).reduce((n, w) => n + (w.blocks || []).reduce((m, b, bi) => m + ((b && b.days) || []).filter((d, i) => tagGeplant(d) && !istStorniert(d.status) && !isX(d.ln) && !alle.some((e) => e.key === lnKey(w.tag, bi, i))).length, 0), 0) : 0;
       const grenze = [pruefen ? `Dazu ${pruefen === 1 ? "ist" : "sind"} ${zahlWort(pruefen, "Leistungsnachweis", "Leistungsnachweise")} da, aber noch nicht geprüft.` : "", leer ? `${zahlWort(leer, "geplanter Tag hat", "geplante Tage haben")} noch keine Person und ${leer === 1 ? "zählt" : "zählen"} hier nicht mit.` : ""].filter(Boolean).join(" ") || null;
       // „Fehlend“ de l'écran compte des Baustellen : sa fonction, sur la semaine entière seulement.
       const kaesten = !ganz ? 0 : wochenIn(x, z).reduce((n, w) => n + boxenBilanz(lnBaustellenboxen(w, x.q.lnMagazin.lnState || {}, x.sd, x.q.lnMagazin.dokumente)).ohneLn, 0);
