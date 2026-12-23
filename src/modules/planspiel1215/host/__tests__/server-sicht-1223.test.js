@@ -43,5 +43,13 @@ describe("les lecteurs", () => {
     expect(await fahrtenLesen({ weeks: [], mitarbeiter: ma, ...mit({ "state:fuhrpark": "zu" }) }, ["fzfahrten"], { uebersicht: nie, leitstand: nie, rechnen: nie })).toEqual({ zu: true }); expect(n).toBe(0);
     expect(await buchungLesen({ profil: "material", basis: mit({ kraftstoff_lexoffice_belege: "offen" }), recht: () => false, holen })).toEqual({ zeilen: [], ganz: true }); expect(n).toBe(1);
     expect(await buchungLesen({ profil: "material", recht: () => false, holen })).toEqual({ zu: true });
+    // « alles lesen » : la table reste fermée, l'état vient de sa fonction ; refusée ou absente → zu ; tombée → null
+    const zu = { ...mit({ kraftstoff_lexoffice_belege: "zu" }), allesLesen: true }, stand = (r) => buchungLesen({ basis: zu, holen: nie, stand: async () => r });
+    expect(await stand({ data: [{ beleg_id: "b1", status: "gesendet", gesendet_am: "2026-12-20", zurueckgezogen: false, versucht: true, vorgefunden: false }], error: null })).toEqual({ zeilen: [{ beleg: "b1", status: "gesendet", gesendetAm: "2026-12-20", zurueckgezogen: false, versucht: true, vorgefunden: false }], ganz: true });
+    for (const code of ["42501", "PGRST202"]) expect(await stand({ data: null, error: { code } })).toEqual({ zu: true }); expect(await stand({ data: null, error: { code: "57014" } })).toBeNull();
+  });
+  it("Notation « en partie » avec les points : la note se lit, la réponse reste fermée", async () => {
+    const t = await notenLesen({ basis: mit({ "state:notation": "teil" }), lesen: async () => ({ bewertungEreignisse: [{ id: "e1", mitarbeiterId: "m1", quelle: "manuell", delta: -3 }], notenVorschlaege: [], stellungnahmen: [] }) });
+    expect(t.noteZu).toBeUndefined(); expect(t.antwortZu).toBe(true); expect(t.personen[0].posten[0].punkte).toBe(-3);
   });
 });

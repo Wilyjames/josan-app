@@ -61,5 +61,8 @@ export async function notenLesen({ lesen = kv, basis = null } = {}) {
   if (wort === "zu") return { personen: [], faelle: [], offen: [], noteZu: true, antwortZu: true };
   const [S, N] = await Promise.all([lesen("state:notation", { bewertungEreignisse: [], stellungnahmen: [] }), import("../../notation/logic.js")]);
   const aus = notenAus(S, N);
-  return aus && wort === "teil" ? { ...aus, personen: [], offen: [], noteZu: true, antwortZu: true } : aus;
+  if (!aus || wort !== "teil") return aus;
+  // en partie : les réponses manquent toujours ; les points seulement si le serveur n'a pas nommé la personne (20261223156000 la donne avec « alles lesen »)
+  const punkte = Array.isArray(S.notenVorschlaege) && S.bewertungEreignisse.every((e) => istObj(e) && txt(e.mitarbeiterId));
+  return { ...aus, ...(punkte ? {} : { personen: [], offen: [], noteZu: true }), antwortZu: true };
 }
