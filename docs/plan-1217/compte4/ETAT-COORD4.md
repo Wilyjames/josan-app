@@ -4,7 +4,7 @@
 > COORD4 : garde celles qui ont un lot dans `docs/plan-1217/planspiel-direkt-1223/AFFECTATION-1223.md` (K1 à K5, K7 à K12, SOFORT, WIRTSCHAFT, PROGNOSE, ABNAHME-2, ABNAHME-3) ;
 > archive toutes les autres de ton compte, et chacune de celles-ci dès qu'elle a tout livré, après avoir vérifié que sa branche est poussée et que rien ne tourne (`unpushed_work: false`).
 > K6 attend un mot du Chef dans sa fenêtre : donne sa ligne 35 (propagation) à une fenêtre qui a fini, puis archive K6 aussi. Écris ici le résultat en deux lignes (combien gardées, combien archivées).
-> COORD4, 23.12. 04:20 : 16 fenêtres gardées, toutes ont un lot. 2 archivées : K9 (tout livré, 5c49a42c0f8) et K6 (sa ligne 35 est finie par K5, ses commits sont poussés). Elle n'avait pas commencé le dossier d'incident AU-6.3 : à redonner si on le veut.
+> COORD4, 23.12. 05:10 : 15 fenêtres gardées, toutes ont un lot. 2 archivées : K9 (tout livré, 5c49a42c0f8) et K6 (sa ligne 35 est finie par K5, ses commits sont poussés). K6 n'avait pas commencé le dossier d'incident AU-6.3 : à redonner si on le veut.
 
 
 > « oui relance toutes les fenêtres des deux comptes selon les nouvelles spécificités » · « pas de Fable 5.2 »
