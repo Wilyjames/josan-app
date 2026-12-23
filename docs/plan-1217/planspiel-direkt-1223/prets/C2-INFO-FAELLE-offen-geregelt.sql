@@ -3,13 +3,13 @@
 -- « geregelt » se ferme avec 147400, 147600 et 147700, sous zwilling:meldungen_ablegen_1223 ; « offen » reste à faire par une personne.
 begin transaction read only;
 with n as (
-  select n.typ, regexp_replace(regexp_replace(n.quelle_id, ':sv2:[^:]+$', ''), '^(antrag:.+):(lohn|gf|p:[^:]+)$', '\1') q, n.ziel, n.text, n.created_at am, (n.created_at at time zone 'Europe/Berlin')::date tag, n.gelesen_am is not null gelesen
+  select n.typ, case when n.quelle_id like 'antrag:%' then 'antrag:' || split_part(n.quelle_id, ':', 2) else n.quelle_id end q, n.ziel, n.text, n.created_at am, (n.created_at at time zone 'Europe/Berlin')::date tag, n.gelesen_am is not null gelesen
     from public.notifications n
    where n.an = 'dispo:chefin' and n.bestaetigt_am is null and n.zurueckgezogen_am is null
      and n.typ in ('antrag_neu', 'chat_nachricht', 'dispo_nachricht', 'team_nachricht', 'nachricht', 'mitteilung', 'whatsapp_eingang', 'ma_absage', 'ma_kann_nicht', 'ma_notfall',
                    'dokument_unterschrieben_zurueck', 'ziel_rueckmeldung', 'ln_unterwegs_reexamen', 'statistik_daten_unvollstaendig', 'statistik_stunden_ohne_ln')),
 antrag as (
-  select 'antrag:' || (e ->> 'id') q, case when count(*) = 1 then min(case when e ->> 'geloescht' = 'true' then 'geloescht' else coalesce(e ->> 'status', 'ohne Status') end) else 'doppelt im Livre' end status
+  select 'antrag:' || split_part(e ->> 'id', ':', 1) q, case when count(*) = 1 then min(case when e ->> 'geloescht' = 'true' then 'geloescht' else coalesce(e ->> 'status', 'ohne Status') end) else 'doppelt im Livre' end status
     from public.app_state a, lateral jsonb_array_elements(case jsonb_typeof(nullif(a.value, '')::jsonb) when 'object' then coalesce(nullif(a.value, '')::jsonb -> 'antraege', '[]') when 'array' then nullif(a.value, '')::jsonb else '[]' end) e
    where a.key in ('state:antraege', 'state:sonstige_antraege') and coalesce(e ->> 'id', '') <> '' group by 1),
 ziel as (
@@ -46,6 +46,6 @@ select typ, stand, count(*) meldungen, count(*) filter (where gelesen) davon_gel
 select regexp_replace(btrim(w), '\d[\d.,]*', 'N', 'g') as fehlt, count(*) baustellen, sum((substring(w, '(\d+) Schichten'))::int) schichten, min(substring(n.text, '^\[([^\]]+)\]')) aeltester_zeitraum, max(substring(n.text, '^\[([^\]]+)\]')) neuester_zeitraum from public.notifications n, lateral regexp_split_to_table(rtrim(substring(n.text, 'Datenqualität[^—]*— (.*)$'), '.'), ',') w
  where n.an = 'dispo:chefin' and n.typ = 'statistik_daten_unvollstaendig' and n.bestaetigt_am is null and n.zurueckgezogen_am is null group by 1 order by 2 desc;
 -- L'âge et la forme du nom des cloches d'Antrag introuvables (aucun identifiant montré).
-select regexp_replace(n.quelle_id, '^antrag:.*?((:(lohn|gf|p:[^:]+))?(:sv2:[^:]+)?)$', 'antrag:…\1') as form, count(*) from public.notifications n
+select regexp_replace(n.quelle_id, '^antrag:[^:]*', 'antrag:…') as form, count(*) from public.notifications n
  where n.an = 'dispo:chefin' and n.typ = 'antrag_neu' and n.bestaetigt_am is null and n.zurueckgezogen_am is null group by 1 order by 2 desc;
 rollback;

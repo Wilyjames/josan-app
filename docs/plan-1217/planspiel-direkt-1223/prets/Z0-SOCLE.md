@@ -178,3 +178,16 @@ Tests : 7 874 joués, 18 rouges, les mêmes que sur la tête 4b0ff78be59 sans mo
 4. **`c2/stufe4-1223` : pas réunie.** Six fichiers en conflit dans le moteur des cas (kern-seite.test, faelle/buero, faelle/nachlauf, teile/faelle, faelle_a, faelle_werkzeug), avec de vraies différences de calcul. À réunir par C2-INFO-FAELLE. La carte garde ses réponses d'aujourd'hui en attendant.
 
 Tests : dossiers touchés, 375 verts ; série entière pas rejouée.
+
+## Socle 22 · `c4/zwilling-neu-socle-1223` @ b814d35e9b1 (contient `c4/app-gesamt-1223` avec le socle 20 et A6)
+
+1. **« Pflichten vor dem Einsatz » 56 ou 97 (ABNAHME-3)** : la carte comptait 41 préavis en plus des 56 choses qu'ils annoncent. Maintenant 56 sur la carte et au thème, chez Direction, Administrator et QM (vu). Le total des points ouverts ne change pas.
+2. **Direkt zu, les autres modules** (clé `ui:direkt_zu_1223`, éteinte), au-delà de deux clics, clé éteinte → allumée :
+
+| Disposition | Kraftstoff | Material | Leistungsnachweise |
+|---|---|---|---|
+| 44 → 3 | 22 → 8 | 15 → 3 | 20 → 11 |
+
+Ce qui reste : surtout des choix sur une ligne précise (une Baustelle, un LN, un Fahrzeug) et les filtres de Kraftstoff. **Fuhrpark reste à 31, Personal à 2** : essayé pour Fuhrpark, aucun gain, retiré. Là, il faut changer l'écran lui-même (le détail et le choix du Fahrer sont sur chaque ligne).
+
+Tests : dossiers touchés, série entière pas rejouée. Boutons essayés un par un à 360, sauf les deux de l'archive LN, seulement à 1440.

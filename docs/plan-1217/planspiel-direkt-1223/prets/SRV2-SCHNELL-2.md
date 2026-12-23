@@ -10,6 +10,14 @@
 
 **Avant de prendre la branche de la Lage :** elle a besoin de celle de S5 et change deux lignes de `AuthGate.jsx`, terrain de COORD2. Elle contient aussi 632000 (même fichier).
 
+## Urgent : 20261223634000, « Zur Kenntnis genommen »
+- **À prendre :** `c4/app-srv-schnell2-1223` @ `3ce1d29dbbf`, `supabase/migrations/20261223634000_kenntnis_genommen_index_recht_1223.sql`. Retour : `supabase/rollback/20261223634000_kenntnis_genommen_index_recht_1223_inverse.sql`. Elle ne dépend d'aucune autre migration de ce lot. Sans clé, sans changement dans l'app.
+- **Cause :** un index sur les alertes calcule `netz_signal_einmal_von` avec les droits de la personne qui écrit. Cette exécution lui était retirée.
+- **Correction :** l'exécution de cette seule fonction est rendue aux personnes connectées. Elle ne fait que du calcul de texte et ne lit aucune table.
+- **Contrôle « chacun ses alertes » :** il reste dans la règle de ligne de `notifications`, inchangée. Il ne peut pas être mis dans la fonction : l'index l'appelle avec deux textes, sans savoir à qui est l'alerte.
+- **Vérifié :** refus sans elle pour les neuf types ; avec elle, 15 profils et un Mitarbeiter marquent la leur, jamais celle d'un autre ; anon reste dehors ; retour exact.
+- **Avant et après la pose :** `SRV2-SCHNELL-634000-lecture.sql` (lecture seule). Elle cherche aussi d'autres index avec la même panne ; sur ma base, il n'y en a pas.
+
 ## Les lots
 | Migration ou clé | Ce qui change | Ordre de pose |
 |---|---|---|
