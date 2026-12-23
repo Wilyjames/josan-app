@@ -1,6 +1,6 @@
 # Z1-MEIN · Mein digitaler Zwilling
 
-**PRÊT POUR LA RÉUNION (réception à faire) · lots 4 à 6** · `c4/zwilling-neu-mein-1223` @ 48f2f7e1237 · contient la base 3ad4ba9ac80, Z0 5671be67b37, Z3 26d8332e3b8, Z4 81b5c957bc4, Z5 b192bd87dcd · clé `zwilling:nach_planspiel_1223`, éteinte.
+**PRÊT POUR LA RÉUNION (réception à faire) · lots 4 à 6** · `c4/zwilling-neu-mein-1223` @ b92f1cc69d4 · contient la base 3ad4ba9ac80, Z0 f93accf3e61, Z3 26d8332e3b8, Z4 81b5c957bc4, Z5 b192bd87dcd · clé `zwilling:nach_planspiel_1223`, éteinte.
 
 **Ce qui change, clé allumée**
 - **Liste complète** (`useListe`) : les cas calculés y sont, avec leur heure. « Nicht gelesen: Berechnete Fälle » a disparu.
@@ -21,14 +21,17 @@
 | Rien ne déborde, pas de « nichts für dich » | 15 sur 15 |
 | 331 propositions inventées | nombres exacts ; rejeter 30 d'un coup : 0,5 s, vérifié dans la base |
 | Réseau coupé pendant le geste | rien d'écrit, « 0 erledigt, dann angehalten. 300 noch offen. » |
+| « Alle ausführen » sur 3 ordres, puis « Rückgängig » sur un | vérifié dans la base : 3 exécutés, puis 1 défait |
+| Retour après une coupure | l'écran se relit seul, 1,9 s après le retour sur l'onglet |
+| Einsatzleiter à 768 et 1440 | premier bouton à 278 et 284 px, rien ne déborde |
 | Clé éteinte (direction) | le nouvel écran n'apparaît pas, celui d'hier est là (vu à l'image) |
 
-**Tests :** UTC : `zwillingNeu`, `zwillingMa`, `maHeute`, `ma-design`, mz, audit104, einstieg, vitesse4-mz et le banc serveur de Z5, 703 verts et 1 échec attendu (deux sessions) ; `tagesbericht` 3129 verts ; `smart`, `raccord7` et le relevé des ancres 398 verts. Berlin : `zwillingNeu`, `zwillingMa`, `maHeute`, 359 verts et le même échec attendu. ESLint propre sur `zwillingNeu` et `zwillingMa`.
+**Tests :** au dernier commit, `zwillingNeu` et `zwillingMa` 196 verts et l'échec attendu, UTC et Berlin (UTC : `zwillingMa` avant la dernière retouche). Le reste a été joué au commit 48f2f7e1237, avant le socle 6b. UTC : `zwillingNeu`, `zwillingMa`, `maHeute`, `ma-design`, mz, audit104, einstieg, vitesse4-mz et le banc serveur de Z5, 703 verts et 1 échec attendu (deux sessions) ; `tagesbericht` 3129 verts ; `smart`, `raccord7` et le relevé des ancres 398 verts. Berlin : `zwillingNeu`, `zwillingMa`, `maHeute`, 359 verts et le même échec attendu. ESLint propre sur `zwillingNeu` et `zwillingMa`.
 
 **Pas fait, pas essayé**
-1. Dans l'app montée : « Ja, ausführen » et « Rückgängig » (essayés au banc seulement) ; le retour après une coupure ; 768 et 1440 depuis ces lots.
+1. « Ja » et « Rückgängig » n'ont été joués dans l'app montée qu'avec un seul des gestes de l'app (`dc.zurueckholen`). 768 et 1440 : Einsatzleiter seulement.
 2. La suite complète du dépôt.
-3. **Blocage de 622 ms à processeur ×4** (but : 200), une fois 265 ms sans ralentir (Lohn). Il varie : dans un autre essai du même jour, rien au-dessus de 200. Z0 annonce 665 à 691 ms pour son calcul en arrière-plan ; je n'ai pas vérifié que c'est lui ici.
+3. **Blocages de 480 à 740 ms à processeur ×4** (but : 200). Mesuré au profileur chez Einsatzleiter et Lohn : l'écran s'affiche en 0,6 s, sans blocage de plus de 140 ms ; les longs viennent après 2 s, pendant le calcul en arrière-plan (Teile `eingang`, `wochenwelt`, `ablaeufe`) et l'arrivée des données (`v2Zufuhr`). Signalé à Z0.
 4. La direction voit 45 à 83 requêtes à l'ouverture, presque toutes de ce calcul. Le but d'une lecture n'est tenu que pour les ordres.
 5. « Was der Zwilling heute für dich getan hat » n'existe pas chez le Mitarbeiter : aucune lecture ne lui est ouverte.
 
