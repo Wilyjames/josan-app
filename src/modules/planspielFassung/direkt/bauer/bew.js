@@ -5,6 +5,7 @@
 //   . personnes et Baustellen sont des indices de D1 ; dans les textes du moteur, leur nom devient {MA:i} ou {BS:i} (la page le remet à l'écran).
 // Lecture seule. Le motif d'une absence n'est jamais lu ni montré.
 import { kernMerk } from '../kern/merk.js'
+import { magasin } from '../schluessel.js'
 import { montagVon } from '../kontext.js'
 
 /** Minutes entre l'heure de la visite et le début de la Schicht. */
@@ -256,10 +257,11 @@ export function bezugRechnen(M, D) {
 
 /** La dernière visite calculée : tant que rien de lu n'a changé et que son heure n'est pas passée, elle reste valable (la minute qui passe ne recalcule rien). */
 let letzte = null
+const SCHLUESSEL = ['state:unterkunft_entscheidung_regeln', 'state:fahrgemeinschaften', 'state:fahrgemeinschaft']
 export const teil = {
   name: 'bew', braucht: ['D1', 'KENN', 'IQ', 'AS'], gern: ['KOSTENWELT'], liefert: ['Z_bew'],
-  tabellen: ['plan_wochen', 'schichten', 'schicht_zeilen', 'app_state', 'kv_zeilen', 'unterkunft_kv_eintraege', 'fahrgemeinschaft_kv_eintraege', 'uhr'],
-  schluessel: ['state:unterkunft_entscheidung_regeln', 'state:fahrgemeinschaften', 'state:fahrgemeinschaft'],   // tout le reste vient d'AS, D1 et IQ
+  tabellen: ['plan_wochen', 'schichten', 'schicht_zeilen', ...magasin(SCHLUESSEL), 'unterkunft_kv_eintraege', 'fahrgemeinschaft_kv_eintraege', 'uhr'],
+  schluessel: SCHLUESSEL,   // tout le reste vient d'AS, D1, IQ et KOSTENWELT
   kopieSelbst: ['state:fahrgemeinschaften', 'state:fahrgemeinschaft'],   // lies() le dit déjà : « nicht gelesen » dans les Lücken du trajet
   async rechne(K) {
     const [{ rechnen }, { weltGemerkt, scheinVon, fahrerSetzen }, { berlinTeile, berlinMinuten }, { kandidatPruefen, entfernungLesen, ENTSCHEIDUNG_PARAMETER_STANDARD: standard }, { sGet, sGetStand }, { fakten }, { aktionenNachspielen }, { gesamtPruefen }, { FAHRT_REGEL: fahrtRegel, fahrMinuten, vorlaufMinuten }, { schichtenLesen, nettoMinuten, plaetzeVon }, { optionAnwenden }, { bettenPruefen }] = await Promise.all([import('../../../planspiel1215/host/plan1222/simkern/index.js'), import('../../../planspiel1215/host/plan1222/simkern/lesen.js'), import('../../../v2/kern/zeit.js'), import('../../../unterkunft/entscheidung.js'), import('../../../../lib/storage.js'),

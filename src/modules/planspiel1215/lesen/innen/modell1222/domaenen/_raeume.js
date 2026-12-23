@@ -113,11 +113,12 @@ const TUER_NACH = Object.freeze({
 /** Le mot du meuble → sa forme dessinée (_vertrag.js#MOEBEL du socle). */
 export const FORM = Object.freeze({ Auftragstafel: "tafel", Wochentafel: "tafel", Telefontisch: "telefon", Materialregal: "regal", Schlüsselbrett: "hof", Einsatztafel: "gleis", Prüftisch: "buero", Aktenschrank: "akten", Wartebank: "bank", Rückstandsregal: "regal", Schreibpult: "buero", Posteingang: "schalter", Rückgabefach: "schalter", Garderobe: "bank", Abgabefach: "schalter", Postfach: "schalter", "Schlafplatz und Fahrtafel": "betten", Zeichentisch: "buero", Projektregal: "regal", Projekttafel: "tafel", Schreibtisch: "buero", Besprechungstisch: "buero", Rechnungstisch: "buero", Ausrüstungsschrank: "regal" });
 
-const RAUM_VON = { uhrzeit: "bedarf", eingeteilt: "besetzung", besetzt: "besetzung", anwesend: "besetzung", doppelt: "besetzung", ersatz: "besetzung", plan: "bestaetigung", bestaetigt: "bestaetigung", einweisung: "vorbereitung", material: "vorbereitung", problem: "vorbereitung", fahrt: "vorbereitung", durchgefuehrt: "einsatz", nachweis: "nachweis" };
+const RAUM_VON = { uhrzeit: "bedarf", eingeteilt: "besetzung", besetzt: "besetzung", anwesend: "besetzung", doppelt: "besetzung", ersatz: "besetzung", gilt: "besetzung", plan: "bestaetigung", bestaetigt: "bestaetigung", einweisung: "vorbereitung", material: "vorbereitung", problem: "vorbereitung", fahrt: "vorbereitung", durchgefuehrt: "einsatz", nachweis: "nachweis" };
 const SPAET = new Set(["durchgefuehrt", "nachweis"]);
 /** La condition qui arrête : la plus grave ; après la Schicht, ce qui vient après elle (Durchführung, Nachweis) passe d'abord. */
 export function haltepunkt(B, vorbei = false) {
-  const erste = (l, zs) => zs.map((z) => l.find((b) => b.zustand === z)).find(Boolean) || null;
+  // des Nachweise pas lus se disent (condition, « nicht gelesen » en bas) sans retenir la Schicht : leur porte est chez la Verwaltung
+  const erste = (l, zs) => zs.map((z) => l.find((b) => b.zustand === z && !(z === "ohne" && b.id === "gilt"))).find(Boolean) || null;
   return (vorbei ? erste(B.filter((b) => SPAET.has(b.id)), ["blockiert", "offen"]) : null) || erste(B, ["blockiert", "offen", "ohne"]);
 }
 /** La pièce d'une Schicht (ou d'une personne) d'après ses conditions. `lage` : { tot, vorbei, heute }. */
@@ -144,7 +145,7 @@ export const raumFuerAblauf = (plan, id) => raumFuer(ABLAUF_RAUM, plan, id, RAEU
 export const raumFuerSignal = (plan, id) => raumFuer(SIGNAL_RAUM, plan, id, RAEUME[plan]);
 
 const zahlOderNull = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null), link = (v) => (/^\//.test(txt(v)) ? txt(v) : null);
-const KURZ = Object.freeze({ plan: "Planentwurf", uhrzeit: "Zeit fehlt", eingeteilt: "ohne Schicht", besetzt: "Person fehlt", anwesend: "abwesend", doppelt: "doppelt", bestaetigt: "Zusage offen", einweisung: "Einweisung", material: "Material", problem: "Problem", durchgefuehrt: "Stand offen", nachweis: "Nachweis offen",
+const KURZ = Object.freeze({ plan: "Planentwurf", uhrzeit: "Zeit fehlt", eingeteilt: "ohne Schicht", besetzt: "Person fehlt", anwesend: "abwesend", doppelt: "doppelt", gilt: "Nachweis gilt nicht", bestaetigt: "Zusage offen", einweisung: "Einweisung", material: "Material", problem: "Problem", durchgefuehrt: "Stand offen", nachweis: "Nachweis offen",
   nummer: "Nummer fehlt", zeitraum: "Zeitraum fehlt", vertrag: "Stunden fehlen", verbrauch: "über Vertrag", ausserhalb: "außer Zeitraum", schichten: "Schicht steht", belegt: "Nachweise offen", nachtraege: "Nachtrag offen", projekt: "ohne Projekt", team: "Team unvollständig", sakra: "ohne Sakra", deckt: "Nacht fehlt", stand: "zu klären", entschieden: "nicht entschieden", eingetragen: "noch leer", beleg: "Beleg fehlt", schicht: "ohne Schicht" });
 /** L'étiquette : ce qui arrête, en deux mots ; la phrase entière est dans la fiche. */
 export function kurzVon(B, zustand, { vorbei = false, sonst = null } = {}) {

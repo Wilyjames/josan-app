@@ -23,8 +23,8 @@
 // ============================================================
 import { durchatmen } from './kontext.js'
 import { gleicherWert } from './vergleich.js'
-import { zeugeNeu, kopieFehler } from './frisch.js'
 import { sitzungVergessen } from './vergessen.js'
+import { zeugeNeu, kopieFehler } from './frisch.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 
 /** Erreurs de forme d'un Teil, en clair. Vide = bon. */

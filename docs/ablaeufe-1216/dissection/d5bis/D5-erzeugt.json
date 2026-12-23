@@ -129,9 +129,10 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/etape7/stand.js:44",
-    "src/modules/zwillingRegler/etape7/stand.js:56",
+    "src/modules/zwillingRegler/etape7/stand.js:60",
     "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx:76",
-    "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx:78"
+    "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx:78",
+    "src/modules/zwillingRegler/etape7/stand.js:62"
    ]
   },
   {
@@ -156,7 +157,7 @@
    "wo": [
     "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:95",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:269",
-    "src/modules/zwillingRegler/etape7/stand.js:61",
+    "src/modules/zwillingRegler/etape7/stand.js:68",
     "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:75"
    ]
   },
@@ -180,13 +181,13 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/gesten/soll.js:142",
+    "src/modules/planspiel1215/gesten/soll.js:162",
     "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:99",
     "src/modules/zwillingRegler/eineSeite/sollZiele.js:28",
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx:171",
     "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:124",
-    "src/modules/zwillingRegler/leitstand/laden.js:52",
-    "src/modules/zwillingRegler/leitstand/laden.js:69",
+    "src/modules/zwillingRegler/leitstand/laden.js:53",
+    "src/modules/zwillingRegler/leitstand/laden.js:70",
     "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:54",
     "src/modules/zwillingRegler/premium/LeitstandPremium.jsx:55",
     "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:85",
@@ -213,8 +214,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/stundenKetteLaden.js:35",
-    "src/modules/zwillingRegler/stundenKetteLaden.js:40"
+    "src/modules/zwillingRegler/stundenKetteLaden.js:36",
+    "src/modules/zwillingRegler/stundenKetteLaden.js:41"
    ]
   },
   {
@@ -259,7 +260,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:430",
-    "src/modules/zwillingRegler/etape7/stand.js:66",
+    "src/modules/zwillingRegler/etape7/stand.js:73",
     "src/modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx:75"
    ]
   },
@@ -390,7 +391,7 @@
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:258",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:345",
-    "src/modules/zwillingRegler/etape7/stand.js:72",
+    "src/modules/zwillingRegler/etape7/stand.js:79",
     "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:328",
     "src/modules/zwillingRegler/leitstand/uebungswelt.js:43",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:117",
@@ -422,7 +423,7 @@
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:258",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:345",
-    "src/modules/zwillingRegler/etape7/stand.js:72",
+    "src/modules/zwillingRegler/etape7/stand.js:79",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:32",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:47",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:117",
@@ -453,7 +454,7 @@
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:261",
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400",
-    "src/modules/zwillingRegler/etape7/stand.js:77",
+    "src/modules/zwillingRegler/etape7/stand.js:84",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:80",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:211",
     "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:67"
@@ -483,7 +484,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:83",
+    "src/modules/zwillingRegler/etape7/stand.js:90",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:35",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:45",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:51",
@@ -538,7 +539,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/stand.js:87",
+    "src/modules/zwillingRegler/etape7/stand.js:94",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:63",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:65",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:66",
@@ -578,7 +579,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:399",
-    "src/modules/zwillingRegler/etape7/stand.js:89",
+    "src/modules/zwillingRegler/etape7/stand.js:96",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:207",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:209"
    ]
@@ -643,8 +644,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/leitstand/laden.js:48",
-    "src/modules/zwillingRegler/leitstand/laden.js:170"
+    "src/modules/zwillingRegler/leitstand/laden.js:49",
+    "src/modules/zwillingRegler/leitstand/laden.js:190"
    ]
   },
   {
@@ -679,8 +680,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/leitstand/laden.js:50",
-    "src/modules/zwillingRegler/leitstand/laden.js:254"
+    "src/modules/zwillingRegler/leitstand/laden.js:51",
+    "src/modules/zwillingRegler/leitstand/laden.js:269"
    ]
   },
   {
@@ -713,8 +714,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/leitstand/laden.js:60",
-    "src/modules/zwillingRegler/leitstand/laden.js:283"
+    "src/modules/zwillingRegler/leitstand/laden.js:61",
+    "src/modules/zwillingRegler/leitstand/laden.js:298"
    ]
   },
   {
@@ -750,8 +751,8 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/Leitstand.jsx:178",
-    "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:99",
-    "src/modules/zwillingRegler/leitstand/laden.js:56",
+    "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:100",
+    "src/modules/zwillingRegler/leitstand/laden.js:57",
     "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:119",
     "src/modules/zwillingRegler/premium/LeitstandPremium.jsx:62"
    ]
@@ -1336,8 +1337,8 @@
     "src/lib/ketten/repository.js:175",
     "src/lib/ketten/repository.js:723",
     "src/lib/ketten/repository.js:746",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:253"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:256"
    ]
   },
   {
@@ -1361,7 +1362,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:255"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:258"
    ]
   },
   {
@@ -1390,7 +1391,7 @@
    "wo": [
     "src/lib/ketten/repository.js:566",
     "src/lib/ketten/repository.js:804",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:256"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:259"
    ]
   },
   {
@@ -1421,7 +1422,7 @@
     "src/lib/ketten/eineHand.js:104",
     "src/lib/ketten/repository.js:913",
     "src/lib/ketten/repository.js:945",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:257"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:260"
    ]
   },
   {
@@ -1598,7 +1599,7 @@
     "src/lib/ketten/repository.js:1013",
     "src/lib/ketten/repository.js:1022",
     "src/lib/ketten/repository.js:1074",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:259"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:262"
    ]
   },
   {
@@ -1672,7 +1673,7 @@
    "wo": [
     "src/lib/ketten/ersatzAbgelehnt.js:96",
     "src/lib/ketten/ersatzAbgelehnt.js:120",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:249"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:252"
    ]
   },
   {
@@ -1855,7 +1856,7 @@
    "wo": [
     "src/modules/planspiel1215/host/einstellen/steuerung.js:208",
     "src/modules/planspiel1215/host/einstellen/steuerung.js:223",
-    "src/modules/planspiel1215/host/gestenBruecke.js:77"
+    "src/modules/planspiel1215/host/gestenBruecke.js:79"
    ]
   },
   {
@@ -3151,6 +3152,106 @@
    "notiz": null,
    "aktiv": true,
    "wo": []
+  },
+  {
+   "id": "plan1222.regler_schreiben",
+   "titel": "Einen Regler im Planspiel setzen",
+   "schreibt": "je Sorte die Funktion der App : bedingungSetzen, profilSetzen, traegerSetzen, zeileSetzen (keine eigene Tabelle)",
+   "ecran": "Planspiel › Einstellen",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:130",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": "Der Server urteilt ; die Seite liest den Wert vorher neu.",
+   "aktiv": true,
+   "wo": [
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:66",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:73",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:76",
+    "src/modules/planspiel1215/host/plan1222/regler/schreiben.js:77"
+   ]
+  },
+  {
+   "id": "plan1222.einfach_uebernehmen",
+   "titel": "Entwurf übernehmen oder rückgängig machen",
+   "schreibt": "über die Porten des Einstellens (plan1222/regler/schreiben.js)",
+   "ecran": "Planspiel › Einstellen (einfach)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:88",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:92",
+    "src/modules/planspiel1215/host/einstellen/einfach1222/lage.js:107"
+   ]
+  },
+  {
+   "id": "plan1222.hand_einplanen",
+   "titel": "Person einplanen oder herausnehmen (Glocke, Verlauf)",
+   "schreibt": "Wochenplan über planSchreibenTuer / planZuruecknehmenTuer ; Verlauf ; Glocke « Aus Schicht entfernt » nur nach einer Zusage",
+   "ecran": "Planspiel › Plan (Hand)",
+   "ausloeser": "clic",
+   "profil": "einsatzleiter",
+   "recht": "src/modules/planspiel1215/host/plan1222/hand/planPorten.js:25",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "src/modules/planspiel1215/host/plan1222/hand/planPorten.js:55 Glocke « schicht_entfernt »"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/planspiel1215/host/plan1222/hand/planPorten.js:18",
+    "src/modules/planspiel1215/host/plan1222/hand/planPorten.js:55"
+   ]
+  },
+  {
+   "id": "plan1222.auftrag_an_disposition",
+   "titel": "Machbarkeit eines Auftrags an die Disposition geben",
+   "schreibt": "Glocke an die Einsatzleitung, ohne Namen",
+   "ecran": "Planspiel › Neuer Auftrag",
+   "ausloeser": "clic",
+   "profil": "einsatzleiter",
+   "recht": "src/modules/planspiel1215/host/plan1222/projekt/auftragNachweis1222.js:65",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "src/modules/planspiel1215/host/plan1222/projekt/auftragNachweis1222.js:63 Glocke « mitteilung »"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/planspiel1215/host/plan1222/projekt/auftragNachweis1222.js:63"
+   ]
+  },
+  {
+   "id": "plan1222.autopilot_stufe",
+   "titel": "Autopilot-Stufe in der Stadt setzen",
+   "schreibt": "RPC zwilling_autonomie_setzen über reglerPorten().autonomieSetzen",
+   "ecran": "Planspiel › Stadt › Autopilot",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:37",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:57",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:37"
+   ]
   }
  ],
  "ablaeufe": [
@@ -4421,15 +4522,15 @@
    "titel": "Planspiel : moteur d'exercice local (planspiel.gen.js MOTOR, localStorage)",
    "grund": "Übung dans le navigateur : n'écrit rien dans l'app (le vrai geste passe par planspiel1215.einstellen_ja) ; 22.12 (C2-ROUGES p11) : + 3 préférences d'affichage locales (FL_SPEICHER filtre du flux, BLICK_SPEICHER durée du regard, BE_SPEICHER choix des métiers), localStorage seul",
    "wo": [
-    "src/modules/planspiel1215/host/planspiel.gen.js:4013",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15202",
-    "src/modules/planspiel1215/host/planspiel.gen.js:15280",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16177",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16249",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16309",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16773",
-    "src/modules/planspiel1215/host/planspiel.gen.js:16778",
-    "src/modules/planspiel1215/host/planspiel.gen.js:17246"
+    "src/modules/planspiel1215/host/planspiel.gen.js:4014",
+    "src/modules/planspiel1215/host/planspiel.gen.js:15244",
+    "src/modules/planspiel1215/host/planspiel.gen.js:15323",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16314",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16386",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16446",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16989",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16994",
+    "src/modules/planspiel1215/host/planspiel.gen.js:17467"
    ]
   },
   {
@@ -4437,6 +4538,20 @@
    "grund": "journalisation technique « client_fehler » au Verlauf système",
    "wo": [
     "src/modules/diagnose/errorLog.js:221"
+   ]
+  },
+  {
+   "titel": "localStorage planspiel:ville_modi_besuch_1222 (ville-modi/stadt.jsx)",
+   "grund": "Abdruck « seit deinem letzten Besuch » dieses Geräts, ohne fachliche Wirkung",
+   "wo": [
+    "src/modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx:28"
+   ]
+  },
+  {
+   "titel": "P.zurueck in belegeHoeren (ville-uploads/hoeren.js)",
+   "grund": "hört, wenn die Seite wieder sichtbar wird (visibilitychange) ; schreibt nichts, nur der Name gleicht einer Porte",
+   "wo": [
+    "src/modules/planspiel1215/host/plan1222/ville-uploads/hoeren.js:28"
    ]
   }
  ],

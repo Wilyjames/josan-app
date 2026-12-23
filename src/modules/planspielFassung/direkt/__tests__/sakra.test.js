@@ -42,7 +42,10 @@ describe('planspielFassung · direkt · sakra (Unterkunft)', () => {
     expect(h.objekte.filter((o) => /^kandidat/.test(o.id)).map((o) => o.id)).toEqual(['kandidat:a'])
   })
   it('nicht gelesen ist nicht leer', () => {
-    const h = unterkunftHaus({ heute: HEUTE }); expect(h.antwort).toMatch(/nicht vollständig gelesen/); expect(h.nichtGelesen).toHaveLength(5); expect(h.hinweise).toEqual([]); expect(h.achse.stufen).toEqual(STUFEN)
+    const h = unterkunftHaus({ heute: HEUTE }); expect(h.antwort).toMatch(/nicht vollständig gelesen/); expect(h.nichtGelesen).toHaveLength(5); expect(h.hinweise).toEqual([]); expect(h.achse.stufen.map((x) => x.id)).toEqual(STUFEN.map((x) => x.id)); for (const x of h.achse.stufen) expect(x.leer, x.id).toMatch(/Häuser und Betten.*nicht gelesen\.$/)
+    const v = unterkunftHaus({ heute: HEUTE, entscheidungen: [], kandidaten: [], haeuser: [{ id: 'u', belegungen: [{ maId: 'm1', von: HEUTE }] }], bedarf: { personen: [] }, verdeckt: true })
+    expect(v.antwort).toBe('Wer heute untergebracht ist, ist für dein Profil nicht sichtbar.'); for (const x of v.achse.stufen) expect(x.leer).toBe('Häuser und Betten: für dein Profil nicht sichtbar.')
+    expect(unterkunftHaus({ heute: HEUTE, entscheidungen: [], kandidaten: [], haus: { objekte: [] }, haeuser: [], bedarf: { personen: [] } }).achse.stufen[0].leer).toBe('Hier wartet nichts.')
   })
   it('kein Betrag, keine Adresse und kein Angebotsname verlassen den Teil', () => {
     const h = bau({ entscheidungen: [e('a', '2026-03-10', '2026-03-12', {}, { kostenEuro: 987654, angebotName: 'Geheimhof', notiz: 'privat', lien: 'http://x' })] }); expect(JSON.stringify(h)).not.toMatch(/987654|Geheimhof|privat|http/)

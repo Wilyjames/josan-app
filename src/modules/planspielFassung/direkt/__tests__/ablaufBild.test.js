@@ -54,3 +54,12 @@ describe('planspielFassung · direkt · ablaufBild', () => {
     expect(teilFehler(teil)).toEqual([]); expect(execFileSync(process.execPath, [path.resolve('scripts/planspiel-direkt-1223/ablauf-signale-bauen.mjs'), '--pruefen'], { encoding: 'utf8' })).toMatch(/aktuell/)
   })
 })
+
+describe('Namen der Abläufe', () => {
+  it('die Seite zeigt die Sätze aus heute/worte.js, kein technisches Wort', async () => {
+    const [{ klarName }, { ablaeufeBauen: bauen }] = await Promise.all([import('../../../planspiel1215/host/plan1222/heute/worte.js'), import('../ablaufBauen.js')])
+    const A = [{ id: 'a.b', name: 'Geplante Dispo-Erinnerung (sichtbar_ab) und Push-Zustellung', bereich: 'plan', bereichName: 'Plan', schritte: [{ titel: 'nachweis_erneuern (Kern)', funktion: 'system' }] }]
+    const { ABLAEUFE } = bauen({ KH: { ablaeufe: A }, ABL: { modelle: [], punkte: [], links: [] }, stufen: null, deckel: null, folgen: [], fahrzeuge: null, profilName: (x) => x, jetzt: 0, heute: '2030-01-02', kw: 1, wort: klarName })
+    expect(ABLAEUFE.katalog[0]).toMatchObject({ n: 'Geplante Erinnerung zur richtigen Zeit zustellen', s: [['Nachweis erneuern', 'system']] })
+  })
+})
