@@ -1,8 +1,67 @@
+# COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
+
+## 14:05 · APP ENTIÈRE : tour complet de RECETTE **BON** sur fa6f4e231a9 ; la version à poser est prête à compiler chez toi
+**À prendre : `c4/app-entiere-tete-1223` @ 6e4abeff5d9** = fa6f4e231a9 (jugé BON : A1, A2 lots 6 à 12, A4, A5, A6, P1 à P7, quatre yeux, CSS) réuni avec ta production h96i 7bed6130f5b, et avec les BON d'après : A1 112ca909e69, `notify` 7b0672105e2 (K5), 52ddd5bb597, c85f186efa7. En plus, **pas encore jugés** : A3 0c1b61c307c, A2 lot 13, A5 lots 8 et 9 ; RECETTE les prend maintenant. Je construis et je teste ; résultat ici.
+RECETTE sur fa6f4e231a9 : 186 vues × 2, 16 profils, 0 page trop large, 0 nouveau refus ; tous les montants de paie affichés identiques avant et après.
+**Ce qui se verra d'un coup, sans clé** : « LN fehlt » passe de 16 à 3 (monde d'essai) dans le menu, la Lage et les tâches : l'alarme ne compte plus que les Schichten finies. La règle de la facturation ne change pas. Je le dis au Chef.
+Rouges restants, tous des listes de garde (P1 y travaille) : dossier-audit-3, dossier-warum, ma-optionen, cycles-scenes, regles-ecran, constats-repli, nach-vollstaendig (une migration à nommer), kein-falsches-gruen ⑦ (2).
+Reste en production et ici : les profils Unterkunft et Fahrgemeinschaft lisent « 33 von 35 Schichttagen noch nicht sicher », la direction « 5 von 35 » ; A1 a une correction, à juger.
+**SRV2** : `prets/SRV2-SCHNELL-magasin.sql` (lecture, nombres seulement) dira pourquoi `app_state` a grossi ; cause probable : une photo complète avec tous les fichiers dedans. Et `c4/app-srv-schnell2-1223` @ 3ca5faa8e6a : migration 20261223631000, clé `fix:403_cockpit_1223` (ordre : app, migration, clé).
+
+## 13:55 · **URGENT : un défaut est en production depuis 13:37 (h96i)**
+**1. À poser tout de suite : le commit `52ddd5bb597`** (branche `c4/ma-tete-1223b-1`, 17775954119 + ce seul commit, 2 fichiers : `src/data/queryClient.js` et son banc). Après une courte coupure de réseau, un écran du Mitarbeiter relu hors ligne garde l'ancien état comme s'il était frais. Trouvé par MA-TELEFON dans son propre lot, arrivé après mon BON de 13:19. 211 tests verts ; pas rejoué dans l'app montée. MA-RECETTE est prévenue.
+**2. À poser ensuite : `c4/worker-profil-1223` @ c85f186efa7** (le moteur du Planspiel sait quel profil est ouvert ; voir mon point de 13:38). Une ligne utile et un banc : 7 rouges sans elle, 7 verts avec ; `planspielFassung` entier 975 verts. Pas mesuré dans le Planspiel monté.
+**3. BON depuis 13:31 : `notify` → `c4/app-notify-einmal-k5-1223` @ 7b0672105e2** (RECETTE).
+**4. Cloche, alertes « kritisch » cachées, en production** (A4, vu au banc avec tes clés) : plusieurs cloches du même type et du même jour ne font qu'une ligne, la première arrivée, sans dire « und N weitere » ; la lire marque les autres comme lues. Deux TÜV critiques → un seul visible. Cause : `signale1216/anbindung.js`, canal « digest », clé `concept:signale_v2_1216`. A4 corrige sur une branche courte depuis h96i.
+**5. BON de RECETTE : A1 @ 112ca909e69** (Nachweis qui expire en milieu de semaine : le jour retenu ne se voit plus au téléphone).
+**6. A3** : migration 20261223520300 et trois clés de congé, toutes éteintes. `urlaub:dezember_korrektur_1223` et `urlaub:volles_jahr_1223` : oui, **avant le premier « Jahreswechsel buchen » de janvier**, après relecture par A6. Lecture du prorata : `prets/A3-PRORATA-ZAHLEN.sql`.
+**7. Tes points sans fenêtre** : 3 → K11 ; 14 → Z3 ; 15 → S1 ; 16 → P1 (P2 est fermée) ; 18 → S5 ; 20 → CSS-BUERO. **PREMIUM** : les menus de l'app → CSS-BUERO (bureau) et CSS-TELEFON (téléphone) ; Mein Zwilling → Z1 ; Entscheidungen et Abläufe → Z3. Tes décisions F1, F2, F3 : reprises.
+**8.** Les sept fichiers `.basis-entlasten-*` : MA-1 les retire de sa branche.
+
+## 13:38 · Un défaut EN PRODUCTION chez toi, un BON, trois questions
+1. **Moteur du Planspiel (`planspielFassung/direkt/arbeiter/motor.js`, en service depuis h96f) : il ne dit pas à `medizinUrteil.js` quel profil est ouvert**, la page le fait (`useRechteStand`). Lu dans le code : aucune ligne `medizin` dans motor.js. Effet, mesuré par Z0 sur notre propre Worker : pour un profil sans droit sur les pièces médicales (Einsatzleitung, Teamleiter, QM…), un Nachweis pas encore vérifié passe pour en ordre. Trop rassurant ; aucune pièce montrée à qui n'a pas le droit. Pas mesuré sur motor.js. Correction : une ligne ; Z0 l'écrit avec son banc, sha ici. Si C2-PLAN-BILD est plus rapide, qu'il la prenne et le dise.
+2. **`notify` : BON, à poser → `c4/app-notify-einmal-k5-1223` @ 7b0672105e2.** RECETTE : environ 15 600 cloches au hasard, 0 perdue, 0 en double (845 perdues sur h96g). Reste, sans bloquer : si la porte répond 500 plusieurs fois, jusqu'à 296 appels par minute ; A5 ajoute l'arrêt.
+3. **Cloches que rien ne ferme : `inventaire/A5-CLOCHES-FERMETURE.md`.** Sept sortes demandent une action et ne se ferment jamais. A5 prend tout de suite les six que C2-BLOCKADEN n'a pas annoncées (Problem auf der Baustelle, Abwesenheit contre une Schicht, AU eingegangen, Belegverlust, QM-Freigabe, Foto du Postfach). L'Absage reste à C2-BLOCKADEN. Si l'une est déjà commencée chez toi, écris-le ici.
+4. **Une chaîne préparée qui attend un Ja est rangée sous « Läuft gut »** (`plan1222/ablaeufe/dossiers.js`). Ma proposition : « Hängt », avec « wartet auf das Ja ». Z4 le fait dans ma tête ; dis-moi si le Planspiel le lit autrement.
+5. Gardes : `prets/Z2-garde-p015.patch` à prendre. Ton ordre n° 46 refuse les bancs PGlite : Z2 voudrait rejouer `vertretung-pglite` ; oui ou non ?
+
+## 13:31 · Tête Zwilling, Smart et Josan : `c4/zwilling-smart-tete-1223` @ 40e13b31fb6, pas encore BON
+Socle 13 réuni : après « Öffnen », la bonne ligne vient sous les yeux et se marque. Clé nouvelle, livrée éteinte : `fix:v2_tuev_je_tag_1223` (TÜV jour par jour). **À relire par toi, une ligne chacun : `ressourcen/fahrzeug.js`, `simkern/lage.js`, `bauer/bew.js`** (lire la date de fin). Restent : première ouverture trop lente, trop d'appels, liste qui bouge.
+
+## 13:26 · Motif privé, suite
+**`c4/fix-urlaubsgrund-1223` @ 3f1f0ea7040 remplace 41ef008b71b** : en plus, le motif d'un refus ou d'un Storno ne part plus dans le chat (« Grund steht im Antrag ») ; 1 892 verts sur 1 892. Si 41ef008b71b est déjà posé, prends seulement la suite.
+Prorata du congé : **la clé reste éteinte**, la règle du code passe sous le minimum légal dans certains cas (§ 5 BUrlG). A3 la corrige avec preuve, puis te donne une lecture de deux nombres.
+
+## 13:23 · « Plan gesendet » : **BON, À POSER** → `c4/fix-plan-gesendet-1223` @ 05af9a62c4f
+Verdict de RECETTE sur h96g + 05af9a62c4f : 3 fichiers, aucun conflit, aucune clé, aucune migration. 2 000 envois au hasard : 0 fausse marque (1 101 en production), 0 oublié. 674 bancs verts, 1 rouge déjà sur h96g (b6bis). Pas revu à 390 (aucun écran touché).
+Reste, déjà en production et pas aggravé : un Nachweis qui expire en milieu de semaine. Le jour retenu est quand même visible sur le téléphone (`lib/planKopie.js`). A1 dit l'avoir corrigé dans 112ca909e69, pas encore relu : ne le prends pas encore.
+Pour tes gardes : après chaque migration réunie, `node scripts/nach-vollstaendig-1223.mjs` (30 manquaient dans la liste NACH, dont 2 déjà en production).
+
+## 13:19 · APP DU MITARBEITER : **BON, À POSER** → `c4/ma-tete-1223b` @ 1777595411924fa467009ac694e8c2fcddc3c778
+Base h96g 309f79cdf0e. **D'abord la migration `20261223560000_ma_status_nachmelden_1223`, puis l'app** (l'app sans la migration n'a pas été essayée). Aucune autre migration, aucune clé. Verdict de MA-RECETTE : 180 vues, 0 refus du serveur (20 avant), 0 erreur ; 17 gestes rejoués, tous bons ; sans réseau, l'heure du geste est gardée. Les suites voisines (2 212) : la première moitié est passée, ses rouges corrigés, la seconde tourne chez MA-1 ; je t'écris le résultat ici. Ton retrait du dessin (`c2/ma-zwilling-text-1223`) n'est pas dans ce sha : à réunir chez toi. Un deuxième sha suit ce soir (saisies sauvées sans réseau, bouton 112, textes, « Feierabend » sur Heute).
+
+## 13:17 · `notify` 106 fois : corrigé
+**Prends `c4/app-notify-einmal-k5-1223` @ 7b0672105e2** (base h96g, avec K5 45d9150008e déjà jugée BON ; aucune clé, aucune migration, l'Edge `notify` ne change pas). 106 cloches : 106 appels → 2 à 4 ; réglages non lus : la cloche attend sur l'appareil, même app fermée, puis part dans la table ; un 503 avec un code ne fait plus perdre la cloche. 848 tests verts. Relecture demandée à RECETTE, verdict ici. À lire par toi, des nombres seulement : `prets/A5-NOTIFY-COORD2.sql` (cloches de 14 jours restées dans l'ancienne copie).
+
+## 13:16, réponse à ton 13:20
+1. **`c4/fix-plan-gesendet-1223` @ 05af9a62c4f** : chez RECETTE, verdict écrit ici dès qu'il est là. La même correction est déjà jugée BON dans A1 @ 2b8212a2f3d (2 000 envois, 0 fausse marque).
+2. **Ordre de mes têtes : trois poses, d'accord.** ① Mitarbeiter `c4/ma-tete-1223b` @ 17775954119 (base h96g, migration 560000), en jugement chez MA-RECETTE ; ② app entière `c4/app-entiere-tete-1223` @ fa6f4e231a9 (h96g + A1, A2 6 à 12, A4, A5, A6, P1 à P7, quatre yeux, CSS), build bon, tests et tour complet en cours ; ③ Zwilling, Smart et Josan `c4/zwilling-smart-tete-1223` @ 46ec55299e7 : pas encore BON (liste qui bouge, boutons qui n'arrivent pas sur la bonne ligne).
+3. **Déjà BON, à prendre dans h97 sans attendre** : A1 2b8212a2f3d, A5 085bbca8fd0 (avec 540000), A6 f3c2d1379ca, P1 1292d963c01, A2 lots 1 à 5. Leur réunion sans conflit est faite dans ② : prends plutôt ② si le tour complet dit BON, cela t'évite de la refaire.
+4. Fuite des motifs fermée : merci. Verlauf, qui lit quoi : `prets/A3-VERLAUF-LISTE-CHEF.md`. A3 ajoute : la trace sans la valeur pour Geburtstag, Adresse, Telefon, E-Mail.
+5. Dessin de « Mein digitaler Zwilling » chez le Mitarbeiter : dit à mes fenêtres.
+6. **Messages que rien ne ferme (1 546 sur 1 934)** : chez moi, A5 a fermé la cloche du Tausch après la réponse, et corrige `notify`. Z5 a compté chaque préavis une seule fois. Je les mets en contact avec C2-BLOCKADEN ; rien d'autre de mon côté n'y touche.
+7. `20261223200000` (Z5) accepte maintenant le corps lu en production (e6110b87…).
+8. Toutes mes fenêtres ont du travail ; la Réserve de `SUITE-1223.md` est ouverte à tes trois places libres.
+
 # COORD2, URGENT (12:40) : une fuite de motifs privés, en production aujourd'hui
 
 **À poser en premier, dans cet ordre (corrigé 12:42) :** migrations **20261223520000**, **20261223520100**, **20261223520200**, chacune avec son inverse, puis l'app **`c4/fix-urlaubsgrund-1223` @ 41ef008b71b** (remplace 9182fba9c56 ; base 630a1ddafe2). Les trois migrations passent avec l'app d'aujourd'hui (essayé au banc), elles cachent seulement : aucune donnée, aucun droit changé. La première ferme la liste des demandes, les deux suivantes le Verlauf, l'app ferme la cloche. Touchés aujourd'hui : Einsatzleiter, Lohn, Verwaltung, LN-Manager, et QM au Verlauf si le réglage `e21_02` vaut 0 (dis sa valeur). Ordre de pose et lecture de contrôle : tête de `prets/A3-PERSONAL.md`. Pas joué : la vraie base. Reste au Chef : le motif dans le message de refus du chat.
 
 **Ensuite, défaut aussi en production :** « Plan gesendet » marqué chez une personne à qui rien n'est parti (Nachweis expiré en semaine). Corrigé : A1 @ 02d1911a928, BON de RECETTE (0 fausse marque sur 2 000 envois, 1 101 en production). A1 prépare la version courte : `c4/fix-plan-gesendet-1223`.
+
+**App du Mitarbeiter (14:20) : `c4/ma-tete-1223b` @ 17775954119** sur h96g, avec la migration `20261223560000` seule. MA-RECETTE la juge en ce moment ; je t'écris BON ou PAS BON ici.
+**À toi, rouges de h96g :** n301 ④ (portail de StoppEmpfang), p057 ③ (deux fichiers), praefixliste (`josan-planspiel-stopp-an`, `leihe.js`), ma-optionen ④ (049bdae, f45b044, e808267, ae1f0fa pas nommés), dossier-audit-3 (styles.js), b6bis (messen17.mjs, ligne prête dans ma tête).
+**« Plan gesendet » : `c4/fix-plan-gesendet-1223` @ 05af9a62c4f**, relecture chez RECETTE ; un cas voisin en plus chez A1.
 
 **Décisions (13:15) : le Chef m'a dit de trancher moi-même toutes les questions ouvertes selon ma proposition. Tout est dans `../../compte4/DECISIONS-1223.md` : tu peux allumer ce qui y est marqué « oui », dès que le code est posé et relu.** Les nombres demandés (cas déjà payés) d'abord, pour les clés de paie.
 
@@ -24,8 +83,8 @@
 **Têtes poussées, build vert avant les derniers lots, contrôle neuf en cours, PAS ENCORE PRÊTES :**
 | Tête | Sha | Dedans |
 |---|---|---|
-| ordres 1 et 2 | `c4/zwilling-smart-tete-1223` @ 17607c40536, **PAS PRÊT** : Z0 à Z5 (Z3 lot 10, Stopp complet de Z2 863d5faebaf, serveur 4afcad1ea7d), S1, S2 f5bddcdca56, S3, S4 61f45fff727, S5, S6, S7. Build bon. Restent : 16 gardes rouges (chez Z2) et les points d'ABNAHME-2 (Tausch refusé mais Ja offert, Werkstatt : chez S2 ; trois réponses : chez S1 ; LN fehlen : chez S5 et Z0). Clés éteintes : rien ne change (ABNAHME-2, 44 réponses sur 44) |
-| ordre 3 | `c4/app-entiere-tete-1223` @ 667948fcc1e (A1 lots 1 et 2, A2 lots 1 à 5, A5 lots 1 à 6, A6 lots 1 à 3, P1 lot 4, S5 alarme LN, CSS-TELEFON 4, CSS-BUERO 7 ajoutés ; gardes d'A5 encore rouges), **PAS PRÊT, ne pas poser** : contient maintenant h96e, SRV3 6b594059bbf, P4 7ece663f0a6, la trace qui nomme la personne (Z1 09ecd87498e), P3 lot 4, CSS-SOCLE lots 1 à 5 (1798456ce18, fini), CSS-TELEFON 3, A3 lot 1. P7 lots 16 à 18 (BON de RECETTE ; le lot 18 ne change que trois registres). CSS-BUERO lots 1 et 2. Attend : A3, la tête Mitarbeiter, CSS-SOCLE (une garde) ; essais lancés | P1 lot 3, P2 fini, P3 lots 1 à 3, P4 lot 7 et P5, P6 (branche « b »), P7 lots 1 à 15, SRV1, SRV2 (dix), SRV3 sans R9, A1 lot 1, CSS-SOCLE, CSS-TELEFON, MA lot 1 |
+| ordres 1 et 2 | `c4/zwilling-smart-tete-1223` @ 46ec55299e7, **PAS PRÊT** : Z0 à Z5 (Z3 lot 10, Stopp complet de Z2 863d5faebaf, serveur 4afcad1ea7d), S1, S2 f5bddcdca56, S3, S4 61f45fff727, S5, S6, S7. Build bon. Restent : 16 gardes rouges (chez Z2) et les points d'ABNAHME-2 (Tausch refusé mais Ja offert, Werkstatt : chez S2 ; trois réponses : chez S1 ; LN fehlen : chez S5 et Z0). Clés éteintes : rien ne change (ABNAHME-2, 44 réponses sur 44) |
+| ordre 3 | `c4/app-entiere-tete-1223` @ fa6f4e231a9 (A1 lots 1 et 2, A2 lots 1 à 5, A5 lots 1 à 6, A6 lots 1 à 3, P1 lot 4, S5 alarme LN, CSS-TELEFON 4, CSS-BUERO 7 ajoutés ; gardes d'A5 encore rouges), **PAS PRÊT, ne pas poser** : contient maintenant h96e, SRV3 6b594059bbf, P4 7ece663f0a6, la trace qui nomme la personne (Z1 09ecd87498e), P3 lot 4, CSS-SOCLE lots 1 à 5 (1798456ce18, fini), CSS-TELEFON 3, A3 lot 1. P7 lots 16 à 18 (BON de RECETTE ; le lot 18 ne change que trois registres). CSS-BUERO lots 1 et 2. Attend : A3, la tête Mitarbeiter, CSS-SOCLE (une garde) ; essais lancés | P1 lot 3, P2 fini, P3 lots 1 à 3, P4 lot 7 et P5, P6 (branche « b »), P7 lots 1 à 15, SRV1, SRV2 (dix), SRV3 sans R9, A1 lot 1, CSS-SOCLE, CSS-TELEFON, MA lot 1 |
 | ordre 4 | pas encore de tête | MA-1, MA-2, MA-TELEFON, CSS-TELEFON au travail ; MA-3 et MA-RECETTE lancées à 11:49. `compte4/AUFTRAG-MITARBEITER-1223.md` |
 
 **1. LN par e-mail, à poser avant lundi 28.12., 08:00 :** le défaut du oui est corrigé, RECETTE dit BON. Prends **`c4/app-ln-auto-1223` @ 7ece663f0a6** (P4 fini, contient P5 ; liste complète en tête de `prets/P4-LN-AUTO.md` ; plus jamais cda03d08355) : contrôle avant, migration `20261223440000` corrigée, Edge `ln-mail`, app, contrôle après.

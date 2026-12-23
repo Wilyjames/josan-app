@@ -29,8 +29,15 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 | Entscheidungen, Assistent, Wochenbilanz, Baustellen-Postfach, Lohn (4), Monat, Kraftstoff, Material, Ziele, Schulungen, PSA, Urlaub, Medizin, Berichte, Bestätigungen, System-Health, ADAC, TÜV, Versicherung, Führerscheine, Kfz-Kosten, Fahrzeugpostfach, Ereignisse, Team | rien de cassé vu en clair à 1440 | regardé |
 | Wochenplan, éditeur d'une Baustelle | plus large que l'écran à 768 et 1024, noms coupés | corrigé (lot 7) |
 | Auto ↔ Mitarbeiter, Material, Marge à 768 | bouton et noms coupés | corrigé (lot 6) |
+| Zeiterfassung, « Stunden ohne Person » | titre et « Schließen » sous la barre du haut | corrigé (lot 9) |
+| Ziele, Abweichungen (formulaires) | cases et noms mêlés ; doubles cadres | corrigé (lot 9) |
+| Kraftstoff, Fahrzeugpostfach, TÜV, Alle Aufgaben | or sur or en sombre, date à la ligne, champs inégaux | corrigé (lot 8) |
+| Urlaub « bearbeiten », Kombinationen, Material-QR | champ recouvert, Kürzel coupé, bouton sur deux lignes | corrigé (lot 10) |
+| Bestätigungen, Auto ↔ Mitarbeiter, Material-QR, Lohn (tablette) | élément collé au bord, montant coupé de son « € » | corrigé (lot 11) |
 
 ## Chez d'autres
+- **CSS-SOCLE** : un champ d'heure vide est plus haut que la date (58 pour 44) et son texte est centré, partout dans l'app. Cause : `src/styles/hautDeGamme.js` ligne 146, `.shell .leer:not(.datum-feld)` (l'état « rien à montrer ») prend aussi `.zeit-feld.leer`. À écrire : `.shell .leer:not(.datum-feld):not(.zeit-feld)`. Vu dans l'Übergabeprotokoll.
+- **CSS-SOCLE** : « FAVORITEN » dans la barre de gauche, contraste 3,00 (opacité 0,62), `refonte/side.js`.
 - **CSS-SOCLE** : fenêtre « Suche in der ganzen App » : les listes « Favoriten » et « Zuletzt geöffnet » touchent le bord (64 à 704, le champ 86 à 682, à 768). Donner à `.modal>.suche-merk` (`src/styles.js` vers 18862) le retrait de `.modal>.suche-treffer`, téléphone compris. Fenêtre fermée : message pas arrivé.
 - **A1** : « noch keine Rechnung zu den A-Nummern dieser Woche » a un gris écrit en dur (`#8894A2`, `App.jsx` vers 11210), contraste 2,89. `App.jsx` est gardé par comparaison, je n'y touche pas.
 - **A1** : à l'ordinateur, le tableau du Wochenplan commence environ 2000 plus bas que le haut de la page.
@@ -40,4 +47,9 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 - **CSS-SOCLE** : la page saute encore au chargement à 768 : Aufgaben 0,95, Koordination 0,78, Durchführung 0,23.
 
 ## Reste à faire
-Les fenêtres des autres écrans, le sombre et 1906 pour les écrans pas encore vus, les mêmes écrans chez les autres profils, un regard sur 768 et 1024 là où seule la mesure est passée. `ui:responsive_gesamt` reste éteinte : pas étudiée ici.
+Rien d'ouvert dans mon bloc. Vu et mesuré : tous les écrans, en clair et en sombre (sombre : mesuré à 768, 1024 et 1440, regardé à 1440 et 1906). Fenêtres et formulaires : quelques-uns par écran, pas tous ceux de l'app. `ui:responsive_gesamt` reste éteinte : étudiée par CSS-SOCLE.
+
+## Bilan du 23.12.
+- **Trouvé** : tout ce qui est dans le tableau plus haut.
+- **Corrigé** : onze lots, tous sur `c4/app-css-buero-1223`.
+- **Reste** : les lignes de « Chez d'autres », et « Reste à faire ».

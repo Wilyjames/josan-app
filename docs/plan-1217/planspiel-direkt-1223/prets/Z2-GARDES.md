@@ -1,0 +1,25 @@
+# Z2 · Gardes de la tête Zwilling et Josan (compte 4, 23.12.)
+
+Suite entière en 12 parts, UTC, sur `ac211e4a39d`. Z2 : parts 1 à 8. S2 : parts 9 à 12. Comparaison : production `630a1ddafe2`. **En cours** : parts 1 à 5 finies.
+
+## Paquets
+| Branche | Contenu | État |
+|---|---|---|
+| `c4/tete-gardes-1223` @ ac211e4a39d | 19 rouges de la première liste, registres | réuni |
+| `c4/tete-gardes-2-1223` @ ea6988b5524 | porte Mitarbeiter de Josan, « Senden », ligne de Josan au téléphone, liste NACH et son script | réuni |
+| `c4/tete-gardes-3-1223` @ 2f9419718e6 | classe propre dans l'écran Lohn, deux bancs de la ville, `leihe.js` nommé comme dans h96h | à réunir |
+
+Après chaque réunion qui apporte une migration : `node scripts/nach-vollstaendig-1223.mjs`.
+
+## Encore rouge, aussi en production
+- `dossier-warum-1219` ④ : 36 lignes de `src/styles.js` (lots CSS-SOCLE 1, 3, 4, 5). Rouge aussi sur h96h (c0a636e28fb). Le banc compare à la branche d'essai, restée à h93c. À trancher par CSS-BUERO ou COORD2 : nommer ces lignes, ou avancer la branche d'essai.
+- `p057-lohn-kommunikation` ③ : le bandeau « Benachrichtigungen » n'apparaît pas. Cause non cherchée.
+- `garde-p015` « LE CAS RÉEL » : voir dessous.
+
+## garde-p015 : ce qu'elle exige, et la correction proposée
+Elle lit l'environnement du processus qui la joue. Elle veut les cinq proxys sur le piège local (`http://127.0.0.1:<port>`), `NODE_USE_ENV_PROXY=1` et aucune vraie variable Supabase. Seul `scripts/profils-1111/lanceur-sur.sh` pose cela. Donc rouge dans toute suite lancée normalement, sans défaut de l'app. Sous le lanceur : 23/23, 0 tentative sortante.
+Proposition : `Z2-garde-p015.patch` (à côté). Le banc lance lui-même un enfant sous le vrai lanceur : il doit passer. Le même enfant sans le lanceur doit être refusé. La garde et les deux bancs navigateur ne changent pas. Essayé dans une suite normale : 23/23.
+
+## Pas joué
+- `vertretung-pglite` : les bancs PGlite sont refusés par l'ordre n° 46 de COORD2 (`scripts/paie-garde.mjs`). Je n'ai pas contourné ce refus. Sa liste NACH est contrôlée par `c2-nach-vollstaendig-1219`, vert.
+- Bancs navigateur : la version de Chromium demandée (1248) manque sur ma machine, joués avec la 1243.

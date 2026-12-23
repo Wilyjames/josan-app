@@ -1,10 +1,80 @@
 # S1-FRAGEN : le catalogue des questions (V5 §4.2) et la grammaire (§6)
 
-- Branche `c4/smart-josan-fragen-1223` @ b9a13378af7aa4ae030173e25bcf1efe7e282215, posée sur `c4/zwilling-smart-tete-1223` @ e722f641300 (deux commits de plus : ba491c0122d et b9a13378af7)
+- Branche `c4/smart-josan-fragen-1223` @ 578a0f6f9b7106d9811c465dcdb9067a79bb5d2b, posée sur `c4/zwilling-smart-tete-1223` @ 08dbe20cb62
 - Base : `reprise/c2-h96-tete-1223` @ c8df5beecde, et S7-EINS (`c4/smart-josan-eins-1223` @ b5d402101da) réunie dedans : **poser S7 d'abord**. La tête actuelle (3ad4ba9ac80), S2, S3, S5 et S6 se réunissent sans conflit (essayé avec git, pas testé).
 - Clé : `josan:zwilling_eins_1223`, créée par S7, seulement lue ici. Aucune migration, aucune clé neuve, rien de posé ni d'allumé.
 
-## Dernier lot : les questions du Mitarbeiter
+## Dernier lot : la prochaine Schicht, et un seul nombre par sujet
+
+**Prochaine Schicht (Mitarbeiter).** À 06:30, Josan dit celle de 07:00. Une vieille règle (`assistent/maHeute.js`) ne regardait qu'à partir de demain. Tenus par des tests : 06:30, 23:50, 00:10, une nuit commencée la veille (« läuft gerade, noch bis 06:00 »), les deux changements d'heure, six langues. Vu monté à 360 et 1440 pendant une Schicht en cours ; les autres heures seulement par les tests. **Clé éteinte, l'ancienne règle répond encore faux** : c'est l'écran d'hier, pas touché ; à corriger à part si la clé attend.
+
+Les nombres ci-dessous : base inventée, 23.12.2026, KW 52, Geschäftsführung, clé allumée.
+
+### 1. Abwesend, aujourd'hui
+| | Nombre | Règle |
+|---|---|---|
+| L'écran (« Heute abwesend ») | 3 | absences accordées ou déclarées qui touchent ce jour |
+| Josan | 3 im ganzen Betrieb, et 1 demande à part | la fonction de l'écran |
+| Le Planspiel (Mitarbeiter, « Abwesend ») | 2 | seulement les absents sans aucune Schicht cette semaine ; Dario Beispiel, encore planifié, est dans « Einteilung » |
+| Juste | **écran et Josan** | |
+| Pour COORD2 | la pièce ou sa phrase « 2 abwesend » doit dire « ohne Schicht », ou compter les 3 | |
+
+### 2. Unbestätigt, cette semaine
+| | Nombre | Règle |
+|---|---|---|
+| L'écran (Bestätigungen) | 4 ouvertes, 1 refusée | une par personne et par jour, toute la semaine |
+| Josan | 4 (1 personne), 3 à partir d'aujourd'hui, 1 refusée | la même |
+| Le Planspiel (Einsatzleitung, « Bestätigung ») | 2 | des Schichten entières (Testdorf BÜ, 23.12. et 24.12.), chacune dans la seule pièce de son premier pas ouvert |
+| Juste | **écran et Josan** | |
+| Pour COORD2 | la pièce peut rester, mais son nombre n'est pas « nicht bestätigt » | |
+
+### 3. Mindestbestand
+| | Nombre | Règle |
+|---|---|---|
+| L'écran (Material) | 3 | **disponible** sous le minimum |
+| Josan | 3 im ganzen Lager | la fonction de l'écran |
+| Le Planspiel (Material, « Nachbestellen ») | 2 | **stock total**, matériel sorti compris (`modell1222/domaenen/material.js`, `bestand < mindest`) |
+| Juste | **écran et Josan** | Rottenwarngerät : 3 en stock, 2 sortis, 1 disponible, minimum 2 |
+| Pour COORD2 | **vraie erreur** : la ville dit pour lui « Kein Bestand unter dem Mindestbestand » | |
+
+### 4. Leistungsnachweise de la semaine
+| | Nombre | Règle |
+|---|---|---|
+| L'écran | Lage 16 ; LN-Management « Fehlend » 6 | 16 = jours de Baustelle sans dépôt ou refusés, jours à venir compris ; 6 = Baustellen |
+| Josan | « 16 sind offen, 2 davon fehlen, 1 ist abgelehnt, 13 sind erst heute oder später fällig. Zusammen betrifft das 6 Baustellen. » | la règle de la Lage, avec ses parts ; les 2 déposés à vérifier sont dits à part |
+| Le Planspiel (« Nachweis einholen ») | 2 | seulement les Schichten finies |
+| Juste | **les trois**, chacun sur son périmètre ; Josan les relie | |
+| À savoir | c'était la ville qui répondait « 2 » avant le catalogue, en 3 à 4 s : question retirée de `planspielFassung/josan/zahlen.js` | |
+
+Petit écart pour S5 : la Lage (`App.jsx`, `lnOffen`) compte aussi un jour planifié sans aucune personne ; le LN-Management non, et c'est lui qui a raison. Josan ne le compte pas et le dit. Il n'y en a pas dans la base inventée montée.
+
+### 5. « Was ist heute meins? »
+| | Nombre | Règle |
+|---|---|---|
+| L'écran que le bouton ouvre (Lage) | 3 | tout ce qui est ouvert et visible pour ce profil |
+| Josan | « In deiner Lage: 3 Sachen, 1 von dir, 2 bei anderen im Betrieb, 1 dringend » | la même liste ; Einsatzleiter : 13, dont 6 de lui |
+| « Mein Zwilling » | 2 | les pas du jour dans ses propres dossiers |
+| Juste | **Lage et Josan** ; « Mein Zwilling » compte autre chose | |
+| Pour l'outil d'ABNAHME-2 | comparer avec la Lage, lue au même moment | |
+
+La Lage grandit après l'ouverture du Plan (Geschäftsführung 2, 3, 7 ; Einsatzleiter 13, 16). Josan suit à chaque pas. La cause est dans la Lage, pas chez Josan : pour S5.
+
+### Ce que l'Einsatzleiter ne peut pas lire
+Josan le dit et nomme qui peut : Stunden in Gefahr → Geschäftsführung ; bilan → Geschäftsführung ou Teamleiter ; Leistungsnachweise → LN-Management ou Geschäftsführung. Aucun droit changé.
+
+### Rejoué (44 questions d'ABNAHME, 360, clé allumée)
+- Geschäftsführung : 25 égales, 11 répondues sans nombre à comparer, 3 que l'outil lit mal, 3 différentes (points 2, 3 et 5 ci-dessus : ville ou autre périmètre), 2 non lues par l'outil ; 1 « moins bien » (LN, voir dessous).
+- Einsatzleiter : 17 égales, 12 répondues, 10 refus de droit, 2 mal lues, 2 non lues, 1 différente (« meins ») ; 1 « moins bien » (abwesend, mal lue).
+- « ln-fehlt » sort « OHNE ZAHL / moins bien » : l'outil cherche « N fehlen », la phrase est « 16 sind offen, 2 davon fehlen ». À adapter dans l'outil. Même chose pour « abwesend ».
+- Aussi corrigé : « Welche Leistungsnachweise fehlen beim Bahnhof Muster? » recevait la réponse sur les brouillons.
+
+### Tests de ce lot
+- Sur 578a0f6f9b7 : 4642 verts, 3 rouges, en UTC comme en Europe/Berlin. **Les 3 rouges sont déjà sur la tête sans moi** (08dbe20cb62, rejoués) : `src/styles.js` changé (`dossier-audit-3-1219`, `dossier-warum-1219`) et `kommunikation.js:240` avec 360px (`regles-ecran-app-1219`). Pour Z2 ou CSS-TELEFON.
+- `integration-josan-reiter-1213-browser` ne démarre pas ici (navigateur 1248 absent). Grande série pas jouée.
+
+Images : `S1-fragen-naechste-schicht-360/-1440.jpg`, `S1-fragen-ln-lage-360/-1440.jpg`.
+
+## Lot d'avant : les questions du Mitarbeiter
 | Question | Ce que Josan répond |
 |---|---|
 | Welche Belege fehlen von mir? | Ses Tankbelege manquants, avec la règle de l'écran « Tank » |

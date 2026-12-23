@@ -1,6 +1,6 @@
 # Total de l'audit de l'app entière (fenêtre RECETTE)
 
-État le 23.12., 12:25. RECETTE n'écrit aucune correction : elle rejoue celles des autres dans l'app montée (données inventées, clés de production). Avant = h96d (3ad4ba9ac80, en production).
+État le 23.12., 13:53. RECETTE n'écrit aucune correction : elle rejoue celles des autres dans l'app montée (données inventées, clés de production). Avant = h96d (3ad4ba9ac80, en production).
 
 **En une phrase : les défauts rejoués existaient presque tous vraiment et sont partis, sans régression trouvée, sauf une : le lot 1 d'A1 pouvait marquer « Plan gesendet » une personne à qui rien ne part. RECETTE ne l'avait pas vue, A1 l'a trouvée ; son nouveau sha est bon, et le défaut existe aussi en production. Le plus grave trouvé ici, un salaire Büro « 2.750 » enregistré 2,75 €, est corrigé chez P7 (6380f5709dd), mais reste en production jusqu'à la pose.**
 
@@ -19,14 +19,14 @@ Les colonnes « trouvés, corrigés, restants » viennent des fiches de chaque f
 | P7-LOHN | 30 | 29 | 1 | voir « Paie » | BON, clés éteintes et allumées, @ 6380f5709dd |
 | SRV2-SCHNELL | 16 | 10 | 6 | lots 1 à 5 présents dans le deuxième tour, sans écart | vitesse et bancs pas rejoués |
 | SRV3-GRUND | 8 | 4 | 4 | la sauvegarde de nuit, par ses bancs et par lecture | BON, une ligne à changer (R9) |
-| A1-WOCHENPLAN | 15 | 13 | 2 | 7 à l'écran, 1440 ; l'envoi en semaine en cours : 2 000 envois au hasard et l'écran | BON, @ 02d1911a928 (lots 1 et 2) ; **54342a2c430 : à ne pas poser** |
+| A1-WOCHENPLAN | 33 | 32 | 1 | 8 à l'écran, 1440 ; l'envoi : 2 000 semaines au hasard ; la forme enregistrée d'une semaine : 3 000 au hasard ; ses bancs ; Schicht retenue à 1440 et 390 | BON, @ 112ca909e69 (R15 et la Schicht retenue corrigés) ; lot court pour la production : BON, @ 05af9a62c4f ; **54342a2c430 : à ne pas poser** |
 | CSS-SOCLE, CSS-TELEFON | 6, 25 | 6, 19 | 0, 6 | tour complet : 0 page trop large ; quatre écrans regardés à 390 | pas de régression ; défauts pas rejoués un par un |
 | MA-TELEFON | 15 | 10 | 5 | 2 sans réseau à 390 (n° 2, 10) | BON sur ces points, @ 0a97c4071d3 |
-| A6-LEITUNG | 15 | 10 | 5 | les 9 points du lot 1, à 1440 et 390 | BON, @ 688f283c9aa |
-| A2-TERRAIN | 21 | 17 | 4 | 6 à l'écran (n° 2 à 6, 9), 1440 ; 2, 3, 4 aussi à 390 ; lot 5 par ses bancs | BON, @ 0280e936ee9 |
+| A6-LEITUNG | 38 | 35 | 3 | lot 1 : 9 points ; lots 2 à 4 : n° 11, 13, 15, 16, 17, 19, 20, 22, 23, 24, 26, 34, 35, 1440 ; le reste par ses bancs ; dix écrans aussi ouverts à 390 | BON, lots 1 à 4, @ f3c2d1379ca |
+| A2-TERRAIN | 21 | 17 | 4 | 6 à l'écran (n° 2 à 6, 9), 1440 ; 2, 3, 4 aussi à 390 ; lot 6 : Bautagebuch du Sakra ouvert, rempli et enregistré à 390 ; lots 5 et 7 à 12 par ses bancs et par lecture | BON, @ 26edf5c1cde |
 | A3-PERSONAL | 27 | 24 | 3 | n° 1, 4, 6, 9 par ses bancs (6 rouges avant, verts après) ; 2, 11, 12, 13, 14, 15 dans le tour | BON, @ 0bd05a4f61e ; un trou reste (R12) |
-| A5-MITTEILUNGEN | 9 | 7 | 2 | Umfrage en premier message ; message privé, 390 ; ses 27 bancs | BON, lots 1 et 2 (rejoués sur 2c55740f8b4, avec la migration `20261223540000` dans le banc) ; lot 3 par ses bancs |
-| A4 | – | – | – | 0 | pas lu |
+| A5-MITTEILUNGEN | 14 | 12 | 2 | message privé et Umfrage, 390 ; huit clics de cloche dans cinq profils, la conversation et le Brett, 1440 ; réglages en panne : 15 cloches, app fermée puis rouverte dans deux onglets, 1440 ; 130 parcours au hasard ; ses bancs | BON, lots 1 à 7, @ 085bbca8fd0 ; `notify` avec K5 : BON, @ 7b0672105e2 ; la cloche privée demande la migration `20261223540000` |
+| A4-RESSOURCEN | – | – | – | ses bancs, rouges sur h96g et verts ici ; dans le tour : véhicules, matériel, lits, « Mein Material » ; lecture des écritures (retour de matériel, lit, voiture) | BON, @ c85b4d3d7e1 ; aucun geste d'écriture refait à l'écran |
 
 Nombres comptés à 10:48 dans les tableaux des fiches ; ils bougent à chaque lot.
 
@@ -63,6 +63,11 @@ Nombres comptés à 10:48 dans les tableaux des fiches ; ils bougent à chaque l
 | Zeiterfassung, à saisir avant la clôture | 60, jours à venir compris | 37 ; recompté dans la semaine : 37 jusqu'à aujourd'hui | 1440 |
 | Message privé écrit depuis une Baustelle | le collègue n'a ni ligne, ni pastille, ni cloche (403) | une ligne, une pastille, une cloche, et le clic ouvre ce fil. La cloche ne porte pas le texte. Deux tiers, dont un sur la même Baustelle : rien à l'écran, rien en base, et ils ne peuvent pas fabriquer la cloche | 390 |
 | Umfrage en premier message (R4) | refusée | affichée, sans refus | 390 |
+| Wochenplan : dupliquer le vendredi vers le samedi, puis « Rückgängig » | « inzwischen geändert, nichts zurückgenommen » ; trois personnes et un GSM-R restent au samedi | « Duplizierung zurückgenommen », la semaine est exactement celle d'avant | 1440 |
+| Semaine enregistrée par la nouvelle app, lue par l'ancienne, et l'inverse | – | 3 000 semaines, 11 653 lignes de matériel : rien de perdu ; les lignes sans GSM-R de l'app gardent les mêmes octets | calcul |
+| Clic d'une cloche au bureau | « Tagesberichte Team », `diagnose` : Kosten & Erlöse ; Tagesbericht, Kraftstoff, Dokumente (Lohn, Einsatzleitung) : Monat | l'écran nommé, ou son voisin (Verlauf, Wochenplan) | 1440 |
+| Clic sur « Neue Nachricht » d'une Baustelle, « Neuer Aushang » | « Wähle einen Chat » | la conversation, le Brett | 1440 |
+| Rentabilität, ligne « Summe » | il manque 10,96 € dans les colonnes | les colonnes donnent les coûts ; ce qui n'appartient à aucune Baustelle est dit sous le tableau (1.390,00 + 10,96 €) | 1440 |
 | Page Projekte juste après la connexion (R5) | « 0 ruhig » pendant au moins 45 s, puis 5 | « wird geladen », puis 5 | 1440 |
 
 ### La tête réunie `c4/app-entiere-tete-1223` @ 85f745d96d1 : pas de régression vue, mais à ne pas poser
@@ -120,6 +125,7 @@ Les autres vues changent par l'heure qui passe, l'ordre de chargement (R8) ou un
 
 ## Pas vérifié
 - **Le banc n'a pas toutes les clés de la production.** Il ne reprend que « an » et « ein » : 338 valeurs manquent, surtout le rangement des données. Jusqu'à 12:05, la cloche s'y écrivait dans l'ancien magasin ; un refus de cloche ne se voyait donc pas. C'est corrigé dans mes outils. Le tour de 85f745d96d1 et tous ceux d'avant ont été faits sans cette correction.
+- A1 : « Rückgängig » refusé quand un collègue a vraiment changé le Kasten : par ses bancs, pas à l'écran. A5 lot 6 (temps réel coupé) : par ses bancs. A6 : les exports PDF et Excel, le Bericht et le CSV du Verlauf ne sont pas ouverts un par un.
 - A2 lot 5 (Zeiterfassung du Sakra) et A3 : pas ouverts à l'écran geste par geste. A5 : 360 et 1440 pas rejoués, la Sprachnachricht non plus.
 - P7 : la boîte « Vertrag nicht geändert » et l'archivage des demandes, pas vus à l'écran.
 - Hinweis Krank : une maladie annoncée mais pas encore approuvée ne le déclenche pas. À P7 de dire si c'est voulu.
@@ -130,3 +136,20 @@ Les autres vues changent par l'heure qui passe, l'ordre de chargement (R8) ou un
 - P1 : le Baustellen-Register et les pannes de lecture, pas vus à l'écran. Reste un « 2520 Std. » sans point dans une carte de Nachtrag.
 - P4 lot 7 : les deux boutons du oui, pas vus à l'écran ; Microsoft est simulé.
 - La tête H97 finale (`reprise/c2-h97-tete-1223` @ b4113064682 n'avait que les lots du compte 2) : à rejouer quand tout y sera.
+
+## Tête « app entière » @ fa6f4e231a9, tour complet (13:53)
+Comparée à h96g (309f79cdf0e) : 186 vues chacune, 16 profils, au bureau et au téléphone, cloches dans la table.
+- 0 page trop large, aucun refus nouveau ; un 403 du Mitarbeiter sur « Heute » a disparu.
+- Bancs neufs d'A2 et d'A4 : 23 fichiers, 74 verts ; les mêmes fichiers sont rouges sur h96g.
+- Aucun montant de Lohn n'a changé dans les textes comparés. Rentabilité : la ligne « Summe » montre enfin 10,96 € qui manquaient dans une colonne ; le total est le même (73.210,78 €).
+- **Un nombre visible change sans clé : « LN fehlt » passe de 16 à 3** (7827dea1bdf, S5). L'alarme ne compte plus que les Schichten finies. La règle du LN-Manager et de la facturation n'est pas touchée. À dire au Chef avant la pose.
+- Vu, pas encore corrigé dans cette tête : Unterkunft et Fahrgemeinschaft lisent « 33 von 35 Schichttagen noch nicht sicher », la direction « 5 von 35 ». Même chose en production.
+- Cette tête ne contient pas encore 112ca909e69 (Schicht retenue), 7b0672105e2 (cloches) ni A3.
+
+| Quoi | Avant (h96g) | Après | Largeurs |
+|---|---|---|---|
+| Nachweis qui expire jeudi, plan envoyé | vendredi, retenu, reste visible au téléphone | vendredi absent ; Nachweis renouvelé, l'app redemande l'envoi pour lui seul et vendredi revient | 1440, 390 |
+| Réglages en panne, « Plan an alle senden », app fermée puis rouverte | aucune cloche de l'envoi n'arrive | 15 cloches sur 15 dans la table, une fois chacune | 1440 |
+| Sakra, « Heute » | plus de porte vers le Bautagebuch | le bouton est là, l'entrée est enregistrée | 390 |
+
+Pas vérifié : la vraie sonnerie d'un téléphone (les fonctions Edge ne tournent pas dans le banc) ; « gelesen » et Quittung faits pendant la panne (bancs seulement) ; le retour de matériel sans numéro et « Dossier schließen » (bancs seulement) ; les clés neuves d'A2 et A4 allumées.
