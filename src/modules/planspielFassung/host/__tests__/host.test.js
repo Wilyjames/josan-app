@@ -222,8 +222,15 @@ describe('bühne', () => {
   it('jedes Paket sagt der Seite, wer davor sitzt', async () => {
     for (const k of ['gf', 'ad', 'kr', 'el']) { const W = welt({ k }); await W.B.los(); W.von('bereit'); W.pass(voll(), 5); expect(JSON.parse(W.art('stand')[0].d3).profil.ich).toMatchObject({ k, geld: k === 'gf' || k === 'ad', tank: k !== 'el' }); W.B.stop() }
   })
+  it('ohne Wochenplan öffnet die Stadt trotzdem ; eine gute Lesung ersetzt sie, sie selbst ersetzt keine gute und wird nie abgelegt', async () => {
+    const arm = () => { const w = voll(); w.delete('Z_kern'); w.set('D1', { x: 1, ohnePlan: 1 }); return w }
+    expect(startFehlt(arm())).toEqual(['Z_kern', 'Wochenplan'])
+    const W = welt(); await W.B.los(); W.von('bereit'); W.pass(arm(), 5); const n = W.art('stand').length; expect(n).toBeGreaterThan(0); expect(JSON.parse(W.art('stand').filter((x) => x.d1).at(-1).d1).ohnePlan).toBe(1); W.von('gezeigt'); expect(W.b().phase).toBe('seite'); expect(W.ablegen).not.toHaveBeenCalled()
+    W.pass(voll(2), 6); expect(JSON.parse(W.art('stand').filter((x) => x.d1).at(-1).d1).ohnePlan).toBeUndefined()
+    W.pass(arm(), 7); expect(W.art('stand').at(-1).gelesen).toBe('1970-01-01T00:00:00.006Z'); expect(JSON.parse(W.art('stand').filter((x) => x.d1).at(-1).d1).ohnePlan).toBeUndefined(); W.B.stop()
+  })
   it('fehlt etwas Nötiges: nichts gesendet, gesagt ; der nächste gute Durchgang öffnet doch ; fehlt es später, bleibt der Stand und nennt es', async () => {
-    const W = welt(), w = voll(); w.delete('Z_kern'); expect(startFehlt(w)).toEqual(['Z_kern']); await W.B.los(); W.von('bereit'); W.pass(w, 5); expect(W.art('stand')).toEqual([]); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'daten' }); expect(W.b().src).toBeTruthy(); W.pass(voll(), 6); expect(W.b().phase).toBe('laden'); W.von('gezeigt'); expect(W.b().phase).toBe('seite')
+    const W = welt(), w = voll(); w.delete('D2'); expect(startFehlt(w)).toEqual(['D2']); await W.B.los(); W.von('bereit'); W.pass(w, 5); expect(W.art('stand')).toEqual([]); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'daten' }); expect(W.b().src).toBeTruthy(); W.pass(voll(), 6); expect(W.b().phase).toBe('laden'); W.von('gezeigt'); expect(W.b().phase).toBe('seite')
     W.G.gib({ gelesen: null, werte: voll(), nichtGelesen: [{ was: 'Neue Daten' }], lesung: null }); expect(W.art('stand').at(-1)).toMatchObject({ gelesen: '1970-01-01T00:00:00.006Z', nichtGelesen: [{ was: 'Neue Daten' }] }); W.B.stop()
   })
   const ohne = (k, x) => { const w = voll(x); w.delete('Z_' + k); return w }, d3 = (W) => JSON.parse(W.art('stand').filter((x) => x.d3).at(-1).d3)

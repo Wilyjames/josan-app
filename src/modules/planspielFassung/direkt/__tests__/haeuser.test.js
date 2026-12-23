@@ -67,7 +67,12 @@ describe('planspielFassung · direkt · haeuser', () => {
     expect(D1.ng.map((x) => x[0])).toEqual(['sakra', 'fuhrpark', 'unterkunft', 'qm']); for (const h of ['sakra', 'fuhrpark', 'unterkunft', 'qm']) { expect(D1.h[h].a).toBe('Nicht gelesen.'); expect(D1.h[h].r).toHaveLength(D1.def[h].r.length); expect(D1.h[h].r.every((r) => r.l === 'Nicht gelesen.')).toBe(true) }
     expect(D1.ma[1].a).toBe('Nicht gelesen.'); expect(D1.fz).toEqual([])
   })
-  it('ohne die Schichten der Woche ist D1 ein Fehler mit Grund, keine leere Stadt', () => { const w = welt(); delete w.BAU['profil/einsatzleiter']; expect(() => haeuserForm(w)).toThrow(/Einsatzleitung: nicht gelesen/) })
+  it('ohne die Schichten der Woche stehen die Häuser trotzdem, und alles, was von ihnen lebt, sagt „nicht gelesen“', () => {
+    const w = welt(); delete w.BAU['profil/einsatzleiter']; const { D1 } = haeuserForm(w)
+    expect(D1.ohnePlan).toBe(1); expect(D1.ng.map((x) => x[1])).toContain('Wochenplan: nicht gelesen'); expect(D1.bahn).toHaveLength(7); expect(D1.bahn.flat(2)).toEqual([])
+    expect(D1.bs.length).toBe(haeuserForm(welt()).D1.bs.length); for (const b of D1.bs) expect(b.a).toBe('Nicht gelesen.'); if (!D1.h.fahrgemeinschaft.fehlt) expect(D1.h.fahrgemeinschaft.a).not.toMatch(/\d/)
+    expect(haeuserForm(welt()).D1.ohnePlan).toBeUndefined()
+  })
   it('hat für jede Baustelle einen eigenen Platz, auch bei 40 in einer Woche (das Skript brach bei der elften ab) und bei 250 insgesamt', () => {
     const { D1 } = haeuserForm(welt(41)); expect(new Set(D1.bs.map((b) => b.x + ',' + b.y)).size).toBe(41)
     const viele = baustellenSetzen(Array.from({ length: 250 }, (_, i) => ({ j: i < 20 ? 1 : 0, std: i, kw: '' }))); expect(viele.every((b) => Number.isFinite(b.x) && Number.isFinite(b.y))).toBe(true); expect(new Set(viele.map((b) => b.x + ',' + b.y)).size).toBe(250)
@@ -85,7 +90,7 @@ describe('planspielFassung · direkt · haeuser', () => {
     expect(D1.h.finanzen).toMatchObject({ a: 'Für dein Profil nicht sichtbar.', zu: 1, fehlt: 1, ng: [] }); expect(D1.h.qm.a).toBe('Nicht gelesen.'); expect(D1.h.qm.zu).toBe(undefined); expect((D1.ng || []).map((x) => x[0])).toEqual(['qm'])
     expect(zahl([D1.bruecke.person_regel.r])).toEqual(zahl([voll.bruecke.person_regel.r])); expect(D1.bruecke.person_regel.x).toBe(voll.bruecke.person_regel.x); expect(D1.bruecke.system).toEqual({ r: [[], [], []], x: 0, zu: 1 })
   })
-  it('Einsatzleitung zu und Wochenplan nicht gelesen: ein Fehler, keine leeren Bahnhöfe', () => { const W = welt(); W.BAU['profil/einsatzleiter'] = { art: 'verweigert', m: null }; expect(() => haeuserForm(W)).toThrow('Wochenplan: nicht gelesen') })
+  it('Einsatzleitung zu und Wochenplan nicht gelesen: leere Bahnhöfe nur mit „nicht gelesen“ daneben', () => { const W = welt(); W.BAU['profil/einsatzleiter'] = { art: 'verweigert', m: null }; expect(haeuserForm(W).D1.ohnePlan).toBe(1) })
   it('eine Brücke ohne ihre Quelle sagt es: nicht gelesen ist nicht „nichts eingetragen“, und ohne Recht ist sie zu', () => {
     const IDS = ['person', 'einweisung', 'fahrzeug', 'fahrt', 'unterkunft', 'material', 'kraftstoff', 'system'], bruecken = (f) => { const w = welt(); w.BAU['profil/einsatzleiter'].m.objekte.forEach((o, i) => { o.bedingungen = IDS.map((id) => ({ id, ...f(id, i) })) }); return haeuserForm(w).D1.bruecke }
     const voll = (text, zustand = 'ohne') => ({ zustand, text, name: 'X: ' + text }), kurz = (b) => [b.r.map((x) => x.length), b.ng, b.zu]

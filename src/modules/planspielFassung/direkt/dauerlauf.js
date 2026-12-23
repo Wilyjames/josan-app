@@ -67,7 +67,7 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
       steuer = new AbortController()
       try {
         const neu = await kontext(K)
-        const alles = g || !K || neu.heute !== K.heute || neu.profil !== K.profil, nur = alles ? null : betroffen(teile, t), tabellen = alles ? null : [...t]
+        const alles = g || !K || neu.heute !== K.heute || neu.profil !== K.profil || neu.wer !== K.wer, nur = alles ? null : betroffen(teile, t), tabellen = alles ? null : [...t]
         // rien de touché et rien à rattraper : pas de passage pour rien
         if (nur && !nur.size && bericht && !bericht.some(schadhaft)) continue
         paesse++; nurTeil = !!nur; const o = { reihe, melde: ansagen, maxMs, gleichzeitig, zeuge, abbruch: steuer.signal, ...(atmen ? { atmen } : {}) }

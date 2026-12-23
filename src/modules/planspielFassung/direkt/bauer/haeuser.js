@@ -6,6 +6,6 @@ export const teil = {
   name: 'haeuser', braucht: ['BAU', 'EINZEL', 'STAMM'], gern: ['GLOCKE', 'SAKRA', 'BSALT', 'LEIT', 'ANSCHLUSS'], liefert: ['D1', 'KENN', 'DINGE'], tabellen: [],
   async rechne(K) {
     const [{ haeuserForm }, { verdecktLesen }] = await Promise.all([import('../form/haeuser.js'), import('../rechteHaus.js')]), da = (n) => (K.werte.has(n) ? K.werte.get(n) : null)
-    return haeuserForm({ BAU: bauMit(K), EINZEL: K.EINZEL, STAMM: K.STAMM, SAKRA: da('SAKRA'), BSALT: da('BSALT'), LEIT: da('LEIT'), ANSCHLUSS: da('ANSCHLUSS'), heute: K.heute, verdeckt: await verdecktLesen(K.profil) })
+    return haeuserForm({ BAU: bauMit(K), EINZEL: K.EINZEL, STAMM: K.STAMM, SAKRA: da('SAKRA'), BSALT: da('BSALT'), LEIT: da('LEIT'), ANSCHLUSS: da('ANSCHLUSS'), heute: K.heute, verdeckt: await verdecktLesen(K.wer ?? K.profil) })
   },
 }

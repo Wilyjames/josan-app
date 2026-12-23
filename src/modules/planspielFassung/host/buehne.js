@@ -6,7 +6,7 @@
 //  Un profil qui ne voit pas les montants reçoit des blocs sans montant (direkt/ohneBetraege.js) : retirés ICI, avant tout envoi.
 //  Bild (ce que Host.jsx montre) : { phase: 'laden' | 'seite' | 'fehler', src, grund, anteil }   anteil : part du premier passage déjà lue, 0 à 1
 // ============================================================
-import { nachricht, vonSeite, startFehlt, bloeckeVon, iso, SEITE, BLOECKE } from './protokoll.js'
+import { nachricht, vonSeite, startFehlt, oeffnetOhnePlan, bloeckeVon, iso, SEITE, BLOECKE } from './protokoll.js'
 import { stueckeFuellen } from './stuecke.js'
 import { WIEDER, WIRD } from '../direkt/oeffnen.js'
 import { aufAltePlaetze } from './plaetze.js'
@@ -80,17 +80,19 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
     inZweiZeiten: () => (jetzt ? false : letzte ? WIEDER : true),
     gib: (p) => {
       if (!lebt || weg() || (p.erst && jetzt)) return; if (p.erst && letzte) return haeuserNeu(p); if (p.weg) serverFragen(); else { serverWeg = false; frageZu(); if (p.gelesen != null) gutAm = SITZUNG && SITZUNG.von === p ? Math.min(p.gelesen, Date.now()) : Date.now() }   // le « puls » qui suit chaque passage (arbeitet) le dit ; un passage redit par le moteur gardé (halten.js) ne prouve la liaison que pour SON heure
-      if (p.gelesen == null || startFehlt(p.werte).length) { console.warn(`[planspiel-fassung] die Stadt braucht noch: ${startFehlt(p.werte).join(', ')} · ${(p.nichtGelesen || []).map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(' · ')}`); if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: p.nichtGelesen }); return }
+      // ohne Wochenplan: eine leere Bühne öffnet trotzdem (COORD2 23.12.) ; was schon gut dasteht, von jetzt oder von vorher, bleibt
+      const fehlt = startFehlt(p.werte), ohnePlan = fehlt.length > 0 && p.gelesen != null && oeffnetOhnePlan(p.werte) && !letzte && (!jetzt || jetzt.ohnePlan === true)
+      if (p.gelesen == null || (fehlt.length && !ohnePlan)) { console.warn(`[planspiel-fassung] die Stadt braucht noch: ${startFehlt(p.werte).join(', ')} · ${(p.nichtGelesen || []).map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(' · ')}`); if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: p.nichtGelesen }); return }
       // le moteur attendait (halten.js) et redit ce que cette session a déjà rangé : rien à refaire
       if (!p.erst && SITZUNG && SITZUNG.von === p && SITZUNG.wer === werIch()) { recht = SITZUNG.wer; dran = SITZUNG.dran || dran; jetzt = SITZUNG.stand; misch = null; return senden(jetzt) }
       const b = fuerProfil(bloeckeVon(p.werte, !!p.werte.roh && siehtBetraege(ich.k)), ich.k), { geld, tank } = b.d3.profil.ich; if (!p.werte.has('Z_profil')) delete b.d3.profil   // le filtre pose toujours `profil` : pas lu, il doit rester absent, donc nommé
       const w = werIch(), { d3, ng, rang } = stueckeFuellen({ d1: b.d1, d3: b.d3, ng: p.nichtGelesen, alt: w === recht ? jetzt || letzte : null }); recht = w   // ein anderes Recht seit der letzten Lesung: kein altes Stück
       const ent = p.werte.get('ENTSCHIEDEN')
-      b.d3 = { ...mitR(d3), ...(ent ? { entschieden: fuerProfil({ d1: null, d2: null, d3: { entschieden: ent } }, ich.k).d3.entschieden } : {}), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
-      jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang, ...(p.erst ? { erst: true } : {}) }; misch = null; for (const k of BLOECKE) jetzt[k] = textVon(b[k])
-      if (w && !p.erst) SITZUNG = { wer: w, stand: jetzt, von: p, dran }
+      b.d3 = { ...mitR(d3), ...(ent ? { entschieden: fuerProfil({ d1: null, d2: null, d3: { entschieden: ent } }, ich.k).d3.entschieden } : {}), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
+      jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang, ...(p.erst ? { erst: true } : {}), ...(ohnePlan ? { ohnePlan: true } : {}) }; misch = null; for (const k of BLOECKE) jetzt[k] = textVon(b[k])
+      if (w && !p.erst && !ohnePlan) SITZUNG = { wer: w, stand: jetzt, von: p, dran }
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })
-      senden(jetzt); if (ablage && !p.erst) ablage.ablegen(jetzt).catch(() => {})
+      senden(jetzt); if (ablage && !p.erst && !ohnePlan) ablage.ablegen(jetzt).catch(() => {})
     },
     fortschritt: (n, von) => { const a = von ? Math.floor((n / von) * 20) / 20 : 0; if (bild.phase === 'laden' && !letzte && a > bild.anteil) setz({ anteil: a }) },
     gibWege: (w) => { if (weg()) return; const wege = wegeSeite(w); if (wege) post('wege', { wege }) },   // une fois, avant le « stand » : la page retient l'échange pendant le parcours ; jamais répété
