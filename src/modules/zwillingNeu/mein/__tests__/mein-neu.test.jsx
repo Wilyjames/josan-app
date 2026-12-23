@@ -15,9 +15,10 @@ const bild = (p) => renderToStaticMarkup(<MeinZwillingNeu liste={LISTE} vorschla
 const zahl = (h, re) => (h.match(re) || []).length;
 
 describe("Mein digitaler Zwilling, neu (Z1)", () => {
-  it("zeigt genau die vorderen fünf der gemeinsamen Liste, ein Hauptknopf", () => {
-    const h = bild();
-    expect([...h.matchAll(/data-eintrag="([^"]+)"/g)].map((m) => m[1])).toEqual(LISTE.vorn.map((e) => e.id));
+  it("zeigt die ganze gemeinsame Liste in ihrem Rahmen, die vorderen fünf zuerst, ein Hauptknopf (Chef, 23.12., 22:31)", () => {
+    const h = bild(), alle = [...LISTE.vorn, ...LISTE.karten.filter((k) => !LISTE.vorn.some((v) => v.id === k.id))];
+    expect([...h.matchAll(/data-eintrag="([^"]+)"/g)].map((m) => m[1])).toEqual([...alle.filter((e) => e.meins !== false), ...alle.filter((e) => e.meins === false)].map((e) => e.id));
+    expect(h).toMatch(/class="zn-rolle" role="region" tabindex="0"/i); expect(h).toContain(`<b>${LISTE.eintraege.length}</b> offen`);
     expect(LISTE.vorn.length).toBeLessThanOrEqual(5); expect(zahl(h, /data-art="haupt"/g)).toBe(1);
   });
   it("Reihenfolge: jetzt, getan, danach, dann die Vorschläge", () => {
@@ -45,15 +46,17 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("was nur mitgesehen wird, steht unter eigenem Titel, nach dem Eigenen", () => {
     const [a, b] = LISTE.vorn, h = bild({ liste: { ...LISTE, vorn: [{ ...a, meins: false }, { ...b, meins: true }] } }), i = h.indexOf("zuständig sind andere");
-    expect(h.indexOf(`data-eintrag="${b.id}"`)).toBeLessThan(i); expect(h.indexOf(`data-eintrag="${a.id}"`)).toBeGreaterThan(i); expect(zahl(h, /data-art="haupt"/g)).toBe(1); expect(bild({ liste: { ...LISTE, vorn: [{ ...b, meins: true }] } })).not.toContain("zuständig sind andere");
+    expect(h.indexOf(`data-eintrag="${b.id}"`)).toBeLessThan(i); expect(h.indexOf(`data-eintrag="${a.id}"`)).toBeGreaterThan(i); expect(zahl(h, /data-art="haupt"/g)).toBe(1); expect(bild({ liste: { ...LISTE, vorn: [{ ...b, meins: true }], karten: [{ ...b, meins: true }], eintraege: [{ ...b, meins: true }] } })).not.toContain("zuständig sind andere");
   });
   it("Eiliges bei anderen steht vor dem, was man nur mitsieht, und nur einmal", () => {
     const [a, b, c] = LISTE.vorn, h = bild({ liste: { ...LISTE, vorn: [{ ...a, meins: true }, { ...b, meins: false }], andere: [{ ...c, id: "eilig-1", bei: "einsatzleiter" }] } }), o = [`data-eintrag="${a.id}"`, "Eilig bei anderen", 'data-eintrag="eilig-1"', "zuständig sind andere", `data-eintrag="${b.id}"`].map((x) => h.indexOf(x));
     expect(o.every((x) => x > 0)).toBe(true); expect([...o].sort((x, y) => x - y)).toEqual(o); expect(zahl(h, /Eilig bei anderen/g)).toBe(1); expect(zahl(h, /data-art="haupt"/g)).toBe(1);
   });
-  it("« Alle zeigen » nennt die Karten, die es öffnet, dieselbe Zahl wie oben", () => {
-    const h = bild({ liste: { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }], eintraege: [...LISTE.vorn, ...LISTE.vorn, ...LISTE.vorn], laedt: [] } }), n = LISTE.vorn.length;
-    expect(h).toContain(`${n * 3} offen · ${n} von ${n + 1} Zeilen`); expect(h).toContain(`Alle zeigen (${n + 1})`);
+  it("oben steht dieselbe Zahl wie in der Lage; « Alle zeigen » kommt erst nach achtzig Karten und nennt ihre Zahl", () => {
+    const l = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }], eintraege: [...LISTE.vorn, ...LISTE.vorn, ...LISTE.vorn], laedt: [] }, h = bild({ liste: l });
+    expect(h).toContain(`<b>${l.eintraege.length}</b> offen`); expect(h).toContain('data-eintrag="mehr"'); expect(h).not.toContain("Alle zeigen");
+    const viele = Array.from({ length: 95 }, (_, i) => ({ ...LISTE.vorn[0], id: `k${i}` })), v = bild({ liste: { ...LISTE, karten: viele, eintraege: viele, vorn: viele.slice(0, 5), andere: [], laedt: [] } });
+    expect(zahl(v, /data-eintrag="k/g)).toBe(80); expect(v).toContain("Alle zeigen (95)");
   });
   it("LV-Wächter in einem einfachen Satz; eine Sammelkarte sagt, wo man anfängt", () => {
     expect(lvSatz("LV-Wächter · Projekt Muster · Los 9: LV fast verbraucht (geleistet, LN, offene RE) — Nachtrag prüfen")).toEqual({ wo: "Projekt Muster, Los 9", was: "Fast alles ist abgerufen", geste: "Nachtrag prüfen" });
@@ -95,7 +98,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     expect(bild({ liste: { ...LISTE, vorn: [], vorlaeufig: false, laedt: [] } })).toMatch(/Deine Fälle werden geladen/);   // nie « 0 von 2 », auch ohne das Zeichen
     const viele = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }] }, t = bild({ liste: { ...viele, laedt: ["Aufgaben"] } }); expect(t).toContain("Alle zeigen"); expect(t).not.toMatch(/\d+ von \d+|Alle zeigen: /);   // kein Gesamt, solange etwas unterwegs ist
     expect(bild({ liste: { ...LISTE, eintraege: [], karten: [], vorn: [], vorlaeufig: false, nichtGelesen: [], laedt: [] } })).toContain("Gerade liegt nichts bei dir.");
-    const k = [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }]; expect(bild({ liste: { ...LISTE, karten: k } })).toContain(`${LISTE.vorn.length} von ${k.length}`);
+    const k = [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }]; expect(bild({ liste: { ...LISTE, karten: k } })).toContain('data-eintrag="mehr"');
   });
   it("ein anderer Bildschirm öffnet oben; ein Nein lässt die Seite, wo sie ist", () => {
     const flaeche = { scrollTop: 900, scrollHeight: 2000, clientHeight: 700, scrollTo({ top, behavior }) { if (behavior === "instant") this.scrollTop = top; } }, el = { parentElement: flaeche }; vi.stubGlobal("document", { body: {}, scrollingElement: null }); vi.stubGlobal("getComputedStyle", () => ({ overflowY: "auto" }));

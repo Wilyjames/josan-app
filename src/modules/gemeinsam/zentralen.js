@@ -19,8 +19,8 @@
 //  Pur : la table et les règles ; la bande ne fait que les lire.
 // ============================================================
 
+import { zwillingNeuAn } from "../zwillingNeu/kern/schalter.js";
 import { navOrdnungAn, navOrdnen, ZENTRALE_TITEL_NEU } from "../../lib/navOrdnungPremium1214.js";   // hotfix 14.12 (AUS : rien ne bouge)
-import { schalterAn } from "../../lib/schalterKarte.js";
 
 export const ZENTRALEN = Object.freeze([
   // Inhaber 03.11 : « tu ne peux pas mettre Fahrzeug et Kfz-Kosten dans
@@ -303,14 +303,14 @@ export function zentraleBand(view, nav) {
  *  ouvrait `msgs`, qui ne connaît pas les 7 Schichten non confirmées, et
  *  disait « Alles beantwortet ». Le clic ouvre le PREMIER écran (dans l'ordre
  *  du menu) qui porte un compte ; sans compte, la tête, comme avant.
- *  `zaehlen(view)` rend `{ zahl }` (lib/menue.js `menueZaehler`).
- *  23.12 (ordre du Chef, 19:18 : la navigation reste celle d'avant) : avec zwilling:nach_planspiel_1223 les tâches en retard sont
- *  comptées dès l'ouverture ; la pastille reste, mais « Koordination » ouvre toujours /koord, comme sans la clé. */
+ *  `zaehlen(view)` rend `{ zahl }` (lib/menue.js `menueZaehler`). */
 export function zentraleZiel(glieder, zaehlen, kopf = null) {
-  if (kopf === "koord" && schalterAn("zwilling:nach_planspiel_1223") === true) return kopf;
   const liste = Array.isArray(glieder) ? glieder : [];
   const z = typeof zaehlen === "function" ? zaehlen : () => null;
-  const mitZahl = liste.find((v) => { const r = z(v); return !!r && Number(r.zahl) > 0; });
+  // Chef, 23.12, 19:18 : la navigation reste comme elle est. Avec zwilling:nach_planspiel_1223 le nombre des tâches en retard est connu tout de suite ;
+  // « Koordination » continue pourtant d'ouvrir son propre écran, où elles se voient aussi (ABNAHME-3).
+  const bleibt = (v) => kopf === "koord" && v === "todosall" && zwillingNeuAn();
+  const mitZahl = liste.find((v) => { const r = z(v); return !!r && Number(r.zahl) > 0 && !bleibt(v); });
   return mitZahl || kopf || liste[0] || null;
 }
 
