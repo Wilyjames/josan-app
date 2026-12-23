@@ -7,7 +7,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 |---|---|---|---|
 | MA-1 | tête `c4/ma-tete-1223b` (h96g) | conducteur : la bonne date et « fährt nicht mit » | ses lignes MANQUE |
 | MA-2 | bouton « Sturm » hors écran, son tableau | signatures et photos sans réseau | ses lignes MANQUE |
-| MA-3 | réunis : `c4/ma-sachen-suite-1223` ; en cours : une lecture tombée ne montre plus 0 ni « keine », au bureau, affichage seulement (14:50 UTC) | dans cet ordre : Lohn, Monat et Finanzen, Fuhrpark, Material-QR, Unterkunft, Projektierung, Abweichungen, Tages- et Wochen-Übersicht, Aufgaben, Zwilling, Mein Konto | « Woher » avec la ligne commune de Z0 |
+| MA-3 | lot 6 poussé : au bureau, une lecture tombée ne montre plus 0 ni « keine » (`c4/ma-sachen-suite-1223` @ f82a4e239da) | 38 FAIT, 13 MANQUE | libre pour un nouveau lot |
 | MA-TELEFON | f37676075ce puis R11 | heure du geste « vor Ort », file d'attente au bureau | installation et vieux téléphones |
 | MA-RECETTE | verdict sur `c4/ma-tete-1223b` | les 23 écrans jamais ouverts | deuxième tour après chaque lot |
 | CSS-BUERO | ordre du Chef : cartes dans une rangée, garde-fou | 1906 et sombre, tous les profils | fenêtres ouvertes |
@@ -23,7 +23,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | S2 | « kein Konto » avant le oui, Tausch joué en entier | suite entière avec Z2 | réserve |
 | S5 | LN : un seul nombre partout | lectures avec SRV2 | réserve |
 | A1 | copie envoyée sur une Schicht retenue, R8, R13 | neuf corrections à l'écran | Zwilling d'un Kasten, vitesse |
-| A2 | lots 7 à 10, onglet « Fehlend », Teamleiter | écrans pas encore regardés | réserve |
+| A2 | la journée jouée pour un Teamleiter | l'image « 1 fehlt · 1 unbestätigt » | réserve |
 | A3 | grande série, PRÊT | Anträge avec h96g à l'écran | Verlauf : qui lit quoi (liste pour le Chef) |
 | A4 | tests, PRÊT | vers la tête réunie | défauts restants |
 | A5 | `notify`, avis perdus | Baustellen-Postfach, réglages | vitesse des Mitteilungen |

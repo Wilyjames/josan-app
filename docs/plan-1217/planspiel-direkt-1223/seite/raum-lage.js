@@ -46,7 +46,7 @@ const RAUML = (() => {
   /** „12 stehen still: Versicherung, TÜV oder Werkstatt“ ; '' = nichts steht, nichts wartet */
   function kurz(h, i) {
     const l = von(h, i).filter(q => q.kl !== 'hinweis'), k = l.length && l[0].kl, g = l.filter(q => q.kl === k), n = g.reduce((a, q) => a + q.l.length, 0), K = STAU.KL[k]; if (!n) return '';
-    return `${n} ${K[n === 1 ? 0 : 1]}: ${name(g[0])}${g.length > 1 ? ` und ${g.length === 2 ? 'eine andere Ursache' : g.length - 1 + ' andere Ursachen'}` : ''}`;
+    const v = STAU.wovon(g.flatMap(q => q.l)).ein; return `${n} ${k !== 'meldung' && v ? v + ' ' : ''}${K[n === 1 ? 0 : 1]}: ${name(g[0])}${g.length > 1 ? ` und ${g.length === 2 ? 'eine andere Ursache' : g.length - 1 + ' andere Ursachen'}` : ''}`;
   }
   /* Nichts wartet: ein Satz, mit dem häufigsten Stand der Sachen */
   function gut(h, i) {

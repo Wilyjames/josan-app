@@ -1,6 +1,6 @@
 # C4-LOTS-VILLE : les lots de la ville ramenés
 
-Branche `c4/lots-ville-1223` @ 8d6fa509011, posée sur h97a (`reprise/c2-h97-tete-1223` 029389d24a4). `seite/`, `host/` et `dauerlauf.js` ne sont pas touchés : deux patchs, plus bas.
+Branche `c4/lots-ville-1223` @ ed6c32b5d78, posée sur h97a (`reprise/c2-h97-tete-1223` 73f4a546235). `seite/`, `host/` et `dauerlauf.js` ne sont pas touchés : deux patchs, plus bas.
 
 ## Déjà réunis ici : à ne pas refaire ailleurs
 
@@ -17,7 +17,7 @@ C2-NICHT-GELESEN, C2-PROFILE13 et K7 ont reçu ces lots en même temps. Ils sont
 
 | Maison | Pièce | Ce qu'elle dit | Clé | Vient de |
 |---|---|---|---|---|
-| Finanzen | Weg des Geldes | une ligne par projet, six étapes : vereinbart, geplant, gebunden, erbracht, Abweichung, Bilanz | `planspiel:geldweg_1223` (**neuve, éteinte**), avec `planspiel:wirtschaft_1222` | wirtschaft-p2 (AU-4.2k) |
+| Finanzen | Weg des Geldes | une ligne par projet, six étapes : vereinbart, geplant, gebunden, erbracht, Abweichung, Bilanz | `planspiel:wirtschaft_1222` (déjà allumée) | wirtschaft-p2 (AU-4.2k) |
 | Statistiker | Geplant und erreicht | constat, cause et effet mesuré séparés, avec le nombre de cas | la même | wirtschaft-p3 (AU-9.3) |
 | Zwilling | Was eingetroffen ist | prévision du lundi contre la réalité, en minutes, par Baustelle et par Lage, 8 semaines | `planspiel:ville_prognose_1222` (absente : éteinte) | prognose-p1, p2 |
 | Zwilling | Versprochen und gehalten | heures promises par une décision contre heures travaillées | la même | prognose-p3 (AU-1.6) |
@@ -35,17 +35,17 @@ Quand on ouvrait l'ancienne ville une deuxième fois (retour d'un autre écran),
 ## À faire par COORD2
 
 1. **`prets/LOTS-VILLE-hote.patch`** (dauerlauf.js, host/antrieb.js, host/sagen.js, deux fichiers de tests) : la moitié « hôte » de h96e-tete. Sans lui, la maison dit bien ce qui manque, mais ne se relit pas d'elle-même pour une seule clé. Appliqué sur cette tête : 191 tests verts (les deux fichiers du patch et `planspielFassung/host`). `K11-ausfall-host.patch` touche aussi l'hôte : poser l'un après l'autre et regarder.
-2. **`prets/LOTS-VILLE-seite-autopilot.patch`** : `seite/autopilot.js` écrit « Frist vorbei, noch nicht ausgeführt ». Sans lui, le compte est juste mais ce mot manque. Vérifié par la syntaxe seulement, pas vu dans une page construite.
-3. Clé `planspiel:geldweg_1223` : **attend le oui du Chef** (« Weg des Geldes », « Geplant und erreicht »). Images dans `compte4/captures/lots-ville/`.
-4. Clé `planspiel:ville_modi_netz_1223` : même attente, pour l'ancienne ville seulement.
-5. Clé `planspiel:ville_prognose_1222` : à allumer pour voir les deux pièces de la prévision (Empfehlung: an).
-6. Migration `20261222180700_autopilot_aussetzen_1222.sql` (son inverse est à côté) et clé `zwilling:aussetzen_1222`, éteinte : après deux erreurs de suite, l'action ne fait plus que proposer. Écrite, jamais posée.
-
+2. `prets/LOTS-VILLE-seite-autopilot.patch` : **déjà posé** par COORD2 (d86e76c2148). Rien à faire.
+3. Clé `planspiel:ville_prognose_1222` : à allumer avec la pose (décision de COORD4, 23.12., 16:02 ; le Chef a dit de trancher).
+4. `zwilling:aussetzen_1222` et la migration `20261222180700_autopilot_aussetzen_1222.sql` (inverse à côté) : essai fini et vert, **attend le oui de COORD4**. Après deux erreurs de suite, l'action ne fait plus que proposer ; la Geschäftsführung la remet en marche. Limite : la carte « ausgesetzt » et le bouton « Wieder selbst machen lassen » sont dans l'ancienne ville. La nouvelle page ne les montre pas encore. Proposition : les porter dans `seite/autopilot.js` avant d'allumer.
+5. Clé `planspiel:ville_modi_netz_1223` : ancienne ville seulement, éteinte. Proposition : ne l'allumer que si l'ancienne ville reste en service.
+6. Page, téléphone, profil Lohn (390) : dans l'en-tête, « Letzte Lesung vollständig » passe sous « Tour » (image `profil-lohn-390.jpg`).
 7. Petit défaut de la page (`seite/`) : le titre des étapes est toujours « Weg der Stunde », même au-dessus d'étapes d'argent. Proposition : « Schritte ».
 
 ## À savoir avant de poser
 
-- « Entschieden » et « Eilt, Zuständige fehlen » se voient dès la pose : `planspiel:ville_passation_1222` est déjà allumée. Pas de montant dans ces deux pièces.
+- Les quatre pièces « Weg des Geldes », « Geplant und erreicht », « Entschieden », « Eilt » se voient dès la pose, sans clé neuve : tranché par COORD4 le 23.12. à 16:02, le Chef ayant dit de trancher.
+- Autres profils : « Was eingetroffen ist » pour tous ceux qui lisent le plan ; les pièces d'argent pour la direction seule ; « Versprochen » et « Entschieden » selon ce que le serveur laisse lire du Verlauf. Teamleiter et QM voient tout ; les autres lisent « Für dein Profil ist hier keine Entscheidung sichtbar. »
 - Aucun prix ni revenu d'une personne n'est lu ni montré : les montants sont par projet ou par Baustelle.
 - Les réunions touchent aussi l'ancienne ville, sous les mêmes clés.
 
@@ -58,11 +58,12 @@ Quand on ouvrait l'ancienne ville une deuxième fois (retour d'un autre écran),
 
 ## Preuves
 
-- Bancs `planspielFassung` et `plan1222` : 2860 verts, 12 rouges, juste avant la dernière réunion de h97a. Rejoués après elle : tous verts. Quatre étaient de la charge ; les huit autres venaient de h97a, qui les a corrigés depuis.
-- Bancs voisins sur la tête finale, fuseau de Berlin : 452 verts, 0 rouge (nouvelles pièces, modes, Terrain, Wirtschaft, clés, « Warum? », puls).
+- Bancs sur la tête finale (`direkt`, Wirtschaft, Autopilot, modes, Terrain, Prognose, Passation, profils, clés) : 1416 verts, 3 rouges de charge, verts rejoués seuls. Juste avant, `planspielFassung` et `plan1222` entiers : aucun rouge d'ici.
 - Rouge de la tête, pas d'ici : `dossier-warum-1219` et `dossier-audit-3-1219` refusent un changement de `src/styles.js`, fichier identique ici et dans h97a.
 - Bancs de l'ancienne ville (`host/`, `lesen/`), sur une tête plus ancienne : restait rouge `ablaeufe-v2-1216` ①②, rouge aussi en production.
 - Fuseau de Berlin : 66 verts sur les fichiers des nouvelles pièces, du GED et du Dauerlauf.
-- À l'écran : app construite sur cette tête, profil Geschäftsführung, 1440 et 390, données inventées, aucune requête dehors : 50 contrôles verts, 0 rouge, aucune erreur de page. Script : `scripts/planspiel-direkt-1223/raeume-plus.mjs`.
+- À l'écran : app construite sur cette tête, profil Geschäftsführung, 1440 et 390, données inventées, aucune requête dehors : 50 contrôles verts, 0 rouge, aucune erreur de page. Refait avec la page du bus (patch de la page compris) et le patch de l'hôte : 50 verts.
+- Les 14 autres profils du bureau, même montage, 1440 et 390 : tout vert. Pas de pièce d'argent, pas de montant dans les pièces neuves, rien de « nicht gelesen », rien ne déborde. Einsatzleitung et Lohn refaits sur la tête finale. Script : `scripts/planspiel-direkt-1223/raeume-plus.mjs`.
 - À l'écran, ville-modi (ancienne ville, clé allumée) : `scripts/planspiel-ville-modi-1222/essai.mjs`, 72 contrôles verts à 1440 et 390 ; rejoué à 1440 sur la tête finale, 36 verts.
-- Pas vu : les autres profils à l'écran, la page avec les deux patchs posés, le staging.
+- `aussetzen` : banc du serveur sur tout l'arbre des migrations 8 verts (UTC et Berlin) ; dans l'app montée, ancienne ville, 1440 et 390, 22 verts (`scripts/planspiel-ville-autopilot-1222/aussetzen.mjs`).
+- Pas vu : le staging.
