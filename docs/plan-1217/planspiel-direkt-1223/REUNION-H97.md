@@ -194,3 +194,6 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 16:10, C2-EINSTELLEN
 - **`c2/einstellen-1223` @ d7770c644bc (PRÊT, remplace e07480bd478)** : en plus, « Entscheidung anlegen » et deux cloches du Fuhrpark, refusées à tous jusqu'ici. Aucune clé, aucune migration. À la pose, ces cloches peuvent arriver en lot : lire `prets/C2-EINSTELLEN.md`, G14.
+
+## 17:00, C2-JAHRESWECHSEL, l'exercice complet (audit 11.6)
+- **`c2/jahreswechsel-1223` @ 3ddc8056a87 (PRÊT, contient et remplace 3529a75a22f)**, base h97 @ 0fad5020b90. Migration `20261223144000` à appliquer (inverse écrite). Aucune clé. Page à reconstruire depuis ce bus (`seite/direkt-bauen.py` : la ville écrit une KW fausse dès le 04.01.). 889 verts, 8 rouges, les mêmes que h97 seule. Tableau, images et 7 points à donner : `prets/C2-UEBUNG.md`.
