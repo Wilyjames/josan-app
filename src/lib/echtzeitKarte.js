@@ -68,7 +68,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:abzug_verfuegbar_altformat": [["lohn"]],
   "lohn:algo_okt_1114": [["antraege"],["lohn"],["nachweis"]],
   "lohn:audit_fix_1208": [["lohn"],["zeitbefund"]],
-  "lohn:austritt_abwesenheit_1223": [["dokumente"],["kraftstoff"],["lohn"],["nachweis"],["verwaltung"]],
+  "lohn:austritt_abwesenheit_1223": [["dokumente"],["ketten"],["kraftstoff"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:azk_journal_berlintag_1117": [["antraege"],["nachweis"]],
   "lohn:azk_kette_befund_1117": [["antraege"],["nachweis"]],
   "lohn:azk_lesefehler_sperre": [["abschluss"],["antraege"],["nachweis"],["verwaltung"]],
