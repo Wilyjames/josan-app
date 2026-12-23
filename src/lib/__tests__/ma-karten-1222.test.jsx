@@ -58,7 +58,7 @@ describe("③ la feuille", () => {
 });
 
 describe("④ montage", () => {
-  it("legacy/App.jsx : seulement les 6 lignes sans emoji ; MaKopfTor.jsx (en-tête MA) : 4 lignes complétées contre h88, aucune ajoutée", () => {
+  it("legacy/App.jsx : seulement les 6 lignes sans emoji ; MaKopfTor.jsx (en-tête MA) : 6 lignes complétées contre h88, aucune ajoutée", () => {
     const git = (args) => execFileSync("git", args, { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
     try { git(["cat-file", "-e", "dbfa2a166c2^{commit}"]); } catch { return; }   // clone sans h88
     // C2-CSS-RESSOURCEN P6c (css:v2_reiter_ohne_emoji_1222) a complété 6 lignes d'App.jsx : aucune autre
@@ -69,8 +69,8 @@ describe("④ montage", () => {
     const num = git(["diff", "--numstat", "dbfa2a166c2", "--", "src/modules/ma-design/MaKopfTor.jsx"]).trim();
     expect(num).not.toBe("");
     const [plus, moins] = num.split(/\s+/).map(Number);
-    expect([plus, moins]).toEqual([4, 4]);   // 2 lignes de P7b, 2 de P8 (css:v2_titel_normal_ma_1222)
+    expect([plus, moins]).toEqual([6, 6]);   // 2 lignes de P7b, 2 de P8 (css:v2_titel_normal_ma_1222), 2 de MA-TELEFON (app:installieren_menue_1223 : import, fin de la ligne « Frag Josan »)
     const neu = git(["diff", "-U0", "dbfa2a166c2", "--", "src/modules/ma-design/MaKopfTor.jsx"]).split("\n").filter((z) => z.startsWith("+") && !z.startsWith("+++"));
-    expect(neu.every((z) => /maKartenStil|titelMaCss/.test(z))).toBe(true);
+    expect(neu.every((z) => /maKartenStil|titelMaCss|AppInstallieren/.test(z))).toBe(true); expect(neu.filter((z) => /AppInstallieren/.test(z)).length).toBe(2);
   });
 });
