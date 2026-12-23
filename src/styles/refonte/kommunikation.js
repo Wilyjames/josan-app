@@ -323,5 +323,5 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .rf-komm-antr .antrag-btns .linkbtn+.linkbtn{margin-inline-start:6px}
 /* 23.12 · CSS-BUERO : WhatsApp, le nom se lit en entier dans la liste ; il passe à la ligne au lieu d'être coupé. */
 @media(min-width:768px){.rf-komm-wa .wax-rn{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
-.rf-komm-wa .wax-row{flex-shrink:0}.rf-komm-wa .wax-sentchip{white-space:nowrap}}
+.rf-komm-wa .wax-row{flex-shrink:0}.rf-komm-wa .wax-dname>span{white-space:nowrap}}
 `;
