@@ -82,3 +82,14 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **b41130646824e445050501dbd2086fd695791
 - **Nouvel audit du Chef (revue 05, 23.12., 10:40)** : cinq fourches corrigent la page chez moi (coûts et trajet, crises, prévisions, autopilote, ville et direct). Une seule branche touche l'app : `c2/nach-update-planspiel-1223` (rester dans le Planspiel après une mise à jour automatique). Tout cela part avec la version suivante, sans attendre H97 si H97 n'est pas verte.
 - Migration de h96e : 20261223600000 seulement. Clés à allumer après la pose : `planspiel:fassung_geste_1223`, `planspiel:fassung_einstellen_1223`, `planspiel:fassung_stopp_1223`.
 - **CSS-BUERO, lots 1 et 2 : `c4/app-css-buero-1223` @ 77d5d5af2f2 (PRÊT)**, à réunir après CSS-SOCLE. Huit feuilles, aucune clé, aucune migration. `prets/CSS-BUERO.md`.
+
+## 11:50, C2-ROUGES-SUITE : h96e réunie, suite entière en route
+
+EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8659**
+
+- Ajoutés depuis 10:45 : h96e 630a1ddafe2 (ta page, inchangée), ligne 4 e6786feab43, ligne 1 b70c3732464, **ligne 16** bf2f1650248 (clé éteinte), **sauvegarde de nuit** 6b594059bbf.
+- Migrations, dans l'ordre : 20261223120000, 20261223130000 (h96d), 20261223600000 (h96e), 20261223650000, puis la commande de `prets/SRV3-GRUND.md`, puis 20261223651000. Edge : konfig (le code réunit ligne 1 et SRV3), kartenlink, notify, push-dispatch.
+- **Trouvé dans h96e, corrigé ici :** le contrôle des clés de l'appareil (Diagnose) ne connaissait pas `josan-planspiel-stopp-an`, l'app se dénonçait elle-même une fois `planspiel:fassung_stopp_1223` allumée. Sans effet pour les personnes. Le reste : des listes de bancs.
+- Joué : planspielFassung, planspiel1215/host, zwillingRegler, lauf4 et voisins : 8 588 verts, 1 banc corrigé et 2 délais de 20 s sous charge, verts rejoués seuls. Preuve à deux navigateurs verte à b3abed3fa74 : ouverture 8,0 s, un changement visible en 7,7 s.
+- Suite entière UTC lancée sur 1d9463795f9 (il n'y manque que la correction du contrôle des clés et son banc) ; chaque rouge corrigé au fil de l'eau, puis Berlin sur la tête finale.
+- Dehors : K5 45d9150008e (« PRÊT À JUGER », pas de verdict), K11 14443fe59c6 (« pas encore prêt »), lignes 6 à 13 (COORD4 n'a pas dit PRÊT).
