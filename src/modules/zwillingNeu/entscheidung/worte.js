@@ -52,6 +52,8 @@ export function klar(f, l, { min, heute }) {
   }
 }
 
+/** Le jour d'une ligne, court et jamais coupé : « Sa 26.12. ». */
+export const tagKurz = (t) => (/^\d{4}-\d\d-\d\d/.test(txt(t)) ? `${TAGE[new Date(`${txt(t).slice(0, 10)}T12:00:00Z`).getUTCDay()]} ${txt(t).slice(8, 10)}.${txt(t).slice(5, 7)}.` : "");
 /** « bis heute, 14:00 Uhr », « überfällig seit 06:00 Uhr », « überfällig seit 20.12.2026 ». */
 export function fristWort(iso, { heute, vorbei }) {
   const m = /^(\d{4}-\d\d-\d\d)(?:T(\d\d:\d\d))?/.exec(txt(iso)); if (!m) return "";
