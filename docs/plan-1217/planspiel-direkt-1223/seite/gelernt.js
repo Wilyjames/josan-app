@@ -361,6 +361,6 @@ LEGX.push(({ pk }) => `<h3 class="grp">Gedächtnis</h3><div class="lg">${pk(C.li
 (function gedAn() {
   try {
     const g = GED.daten.g || { n: 0, ab: 0 };
-    PRUEF.push(['Gedächtnis', [['Gelernt: was diese Probe und die echten Antworten an den Empfehlungen ändern', go(() => act('mgelernt:0'))], ['Entscheidungen dieser Probe: Wahl, Grund, andere Wege, Antwort, Ergebnis, Lehre', go(() => act('mgelernt:1'))], ['Echte Antworten: ' + g.n.toLocaleString('de-DE') + ' Antworten, ' + g.ab + ' Absagen, Antwortzeit', go(() => act('mgelernt:2'))], ['Vorhersage von damals gegen das Ergebnis von heute', go(() => act('mgelernt:3'))], ['Auf Dauer: jede Woche nachgespielt, Absagen mit und ohne Gedächtnis', go(() => act('mgelernt:4'))]]]);
+    PRUEF.push(['Gedächtnis', [['Gelernt: was diese Probe und die echten Antworten an den Empfehlungen ändern', go(() => act('mgelernt:0'))], ['Entscheidungen dieser Probe: Wahl, Grund, andere Wege, Antwort, Ergebnis, Lehre', go(() => act('mgelernt:1'))], [UNGELESEN.has('stück ged') ? 'Echte Antworten: nicht gelesen' : 'Echte Antworten: ' + g.n.toLocaleString('de-DE') + ' Antworten, ' + g.ab + ' Absagen, Antwortzeit', go(() => act('mgelernt:2'))], ['Vorhersage von damals gegen das Ergebnis von heute', go(() => act('mgelernt:3'))], ['Auf Dauer: jede Woche nachgespielt, Absagen mit und ohne Gedächtnis', go(() => act('mgelernt:4'))]]]);
   } catch (e) { if ((gedAn.n = (gedAn.n || 0) + 1) < 600) setTimeout(gedAn, 5); else console.error('Gedächtnis: Anmeldung bei „Prüfen“ gescheitert', e); }
 })();
