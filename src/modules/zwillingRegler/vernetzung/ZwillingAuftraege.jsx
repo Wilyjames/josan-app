@@ -50,13 +50,13 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN, nur = "" })
           {liste.map((a) => {
             const g = gesteVon(a.geste);
             const werte = Object.entries(a.entwurf || {}).filter(([k, v]) => v !== "" && !(nur && OHNE_NUTZEN.test(k))).map(([k, v]) => `${nur ? tt(WORT[k] || k) : k}: ${nur && k === "status" ? tt(WORT[v] || v) : v}`).join(" · ");
-            const meta = [tt(AUFTRAG_STATUS_TEXT[a.status] || a.status), a.status === "einspruch_frist" && a.einspruch_bis ? `${tt("Einspruch bis")} ${uhrzeitBerlin(a.einspruch_bis)}` : "", werte, g ? tt(gesteGrenzeText(g)) : tt("Geste unbekannt")].filter(Boolean).join(" — ");
+            const meta = [tt(a.status === "wartet_ja" && a.darf_entscheiden === false ? "Wartet auf ein Ja (Stufe 3)" : AUFTRAG_STATUS_TEXT[a.status] || a.status), a.status === "einspruch_frist" && a.einspruch_bis ? `${tt("Einspruch bis")} ${uhrzeitBerlin(a.einspruch_bis)}` : "", werte, g ? tt(gesteGrenzeText(g)) : tt("Geste unbekannt"), a.darf_entscheiden === false ? a.entscheidet : ""].filter(Boolean).join(" — ");
             return (
               <ZpZeile key={a.id} titel={g ? tt(g.text) : a.geste} meta={meta} data-auftrag={a.id} data-status={a.status}
                 rechts={(
                   <>
-                    {a.status === "wartet_ja" ? <ZpAktion disabled={laeuft} onClick={() => tun(() => jaSagen(a, {}, porten), "Ausgeführt.")}>{tt("Ja, ausführen")}</ZpAktion> : null}
-                    {["vorschlag", "wartet_ja", "einspruch_frist"].includes(a.status) ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => neinSagen(a, "", porten), a.status === "einspruch_frist" ? "Einspruch eingelegt." : "Verworfen.")}>{tt(a.status === "einspruch_frist" ? "Einspruch" : a.status === "vorschlag" ? "Verwerfen" : "Nein")}</ZpAktion> : null}
+                    {a.status === "wartet_ja" && a.darf_entscheiden !== false ? <ZpAktion disabled={laeuft} onClick={() => tun(() => jaSagen(a, {}, porten), "Ausgeführt.")}>{tt("Ja, ausführen")}</ZpAktion> : null}
+                    {["vorschlag", "wartet_ja", "einspruch_frist"].includes(a.status) && a.darf_entscheiden !== false ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => neinSagen(a, "", porten), a.status === "einspruch_frist" ? "Einspruch eingelegt." : "Verworfen.")}>{tt(a.status === "einspruch_frist" ? "Einspruch" : a.status === "vorschlag" ? "Verwerfen" : "Nein")}</ZpAktion> : null}
                     {a.status === "ausgefuehrt" && g && g.rueckgaengig ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => rueckgaengigMachen(a, {}, porten), "Rückgängig gemacht.")}>{tt("Rückgängig")}</ZpAktion> : null}
                   </>
                 )} />

@@ -11,6 +11,8 @@ const HIN = fs.readFileSync(`${SUPA}/migrations/20261223160000_planspiel_rechte_
 const ZURUECK = fs.readFileSync(`${SUPA}/rollback/20261223160000_planspiel_rechte_1223_inverse.sql`, "utf8");
 const SATZ = { tief: "Soll, Abläufe und Motoren stellt nur der Administrator ein.", einstellen: "Freigeben kann der Administrator.", simulieren: "Freigeben kann der Administrator." };
 const db = await weltHolen(); const q = async (s, p) => (await db.query(s, p)).rows;
+// die späteren Migrationen, die auf dieser stehen, zuerst zurück (in dieser Reihenfolge) : hier wird 160000 allein geprüft
+for (const n of ["20261223662000_zwilling_ja_nur_zustaendige_1223", "20261223160200_planspiel_stopp_saetze_1223"]) await db.exec(fs.readFileSync(`${SUPA}/rollback/${n}_inverse.sql`, "utf8"));
 const karte = { ...(await q("select value from public.app_config where key = 'read_from'"))[0].value, ...(process.env.KARTE ? kartelesen(process.env.KARTE) : {}) };
 const schalter = (an) => db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify({ ...karte, "planspiel:rechte_1223": an ? "an" : "aus" })]);
 let rot = 0; const soll = (ok, was) => { if (!ok) rot += 1; console.log((ok ? "✓ " : "✗ ") + was); };

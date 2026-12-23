@@ -5,7 +5,7 @@
 //                 tun : "ja" | "nein" (un ordre qui attend un Ja) · "einspruch" (un ordre qui part seul) · "nein" (une simple proposition)
 //    app → page : { kanal, v: 1, art: "antwort-stand", ruf, gelesen: true, um: ISO, lohn, gruppen: [GRUPPE] }
 //                 { kanal, v: 1, art: "antwort-stand", ruf, gelesen: false, satz }          jamais une liste vide à la place d'une lecture ratée
-//      GRUPPE   : { k, thema, status, anzahl, mindestens, seit, bis, wer: [profil lisible], darf: [tun], rueck, grenze, ort: { pfad, name } | null }
+//      GRUPPE   : { k, thema, status, anzahl, mindestens, seit, bis, wer: [profil lisible], darf: [tun], entscheidet? (« Das entscheidet: … », seulement si darf est vide faute de droit), rueck, grenze, ort: { pfad, name } | null }
 //    app → page : antwort(ruf, "offen"|"zu"|"ganz"|"teilweise"|"nichts"|"abgelehnt", satz)  la suite de la feuille (geste/vertrag.js)
 //  Une question = un sujet dans un état : 94 fois « Dokument anfordern » est UNE question. La page ne reçoit aucun nom de personne : ils sont dans la feuille.
 // ============================================================
@@ -47,14 +47,18 @@ export function werVon(auftraege, zustaendig) {
   return (p.length ? p : ["chefin"]).map((k) => DROLE_LABEL[k] || k);
 }
 export const WARUM = Object.freeze({ aus: "Die Ausführung des Zwillings ist in der App ausgeschaltet.", 55000: "Die Ausführung des Zwillings ist am Server aus.", 42501: "Für dein Profil ist das nicht offen.", FREIGABE: "Für dein Profil ist das nicht offen." });
+/** zwilling:ja_nur_zustaendige_1223 : les ordres de la question que CETTE personne peut décider ; clé éteinte : tous. */
+export const meine = (x) => L(x && x.auftraege).filter((a) => a.darf_entscheiden !== false);
+/** « Das entscheidet: … » quand aucun ordre de la question n'est à elle ; sinon "". */
+export const entscheidetSatz = (x) => { const l = L(x && x.auftraege); return l.length && !meine(x).length ? l.map((a) => a.entscheidet).find(Boolean) || "" : ""; };
 /** Le résultat de `lesen` (tun.js) → le message pour la page. */
 export function standNachricht(r, ruf, um) {
   const kopf = { kanal: KANAL, v: VERSION, art: "antwort-stand", ruf: text(ruf, 80) };
   if (!r || !r.gelesen) return { ...kopf, gelesen: false, satz: WARUM[r && r.code] || "" };
   return { ...kopf, gelesen: true, um: new Date(um).toISOString(), lohn: r.lohn, gruppen: r.gruppen.map((x) => ({
-    k: x.id, status: x.status, anzahl: x.anzahl, mindestens: x.mindestens, seit: x.seit, bis: x.bis, wer: x.wer, darf: moeglich(x.status, x.g || {}), rueck: !!(x.g && x.g.rueckgaengig),
+    k: x.id, status: x.status, anzahl: x.anzahl, mindestens: x.mindestens, seit: x.seit, bis: x.bis, wer: x.wer, darf: meine(x).length ? moeglich(x.status, x.g || {}) : [], ...(entscheidetSatz(x) ? { entscheidet: entscheidetSatz(x) } : {}), rueck: !!(x.g && x.g.rueckgaengig),
     thema: x.auftraege.some((a) => istAbwesenheit(a.ablauf, a.schritt, a.geste)) ? "Schritt einer Abwesenheit" : x.thema,
-    grenze: x.status === "vorschlag" ? (x.g && x.g.deckelGrund) || (x.g ? gesteGrenzeText(x.g) : "") : "", ort: ortVon(x.auftraege[0].ablauf) || ortMehr(x.auftraege[0].ablauf) })) };
+    grenze: entscheidetSatz(x) || (x.status === "vorschlag" ? (x.g && x.g.deckelGrund) || (x.g ? gesteGrenzeText(x.g) : "") : ""), ort: ortVon(x.auftraege[0].ablauf) || ortMehr(x.auftraege[0].ablauf) })) };
 }
 /** Un module que la table de Z1 ne nomme pas, et dont l'écran est sûr. */
 const ortMehr = (ablauf) => (/^D4\.verwaltung\./.test(String(ablauf || "")) ? { pfad: "/dokumente", name: "Dokumente" } : null);

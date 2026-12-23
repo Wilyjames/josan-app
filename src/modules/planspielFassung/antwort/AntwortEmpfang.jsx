@@ -16,7 +16,7 @@ import { sGet } from "../../../lib/storage.js";
 import { innenStammdatenLesen } from "../../planspiel1215/host/innen.js";
 import { uhrzeitBerlin } from "../../zwillingRegler/vernetzung/auftragText.js";
 import { KANAL, vonDerSeite, antwort } from "../geste/vertrag.js";
-import { AN_MARKE, WARUM, antwortWahl, moeglich, standNachricht } from "./vertrag.js";
+import { AN_MARKE, WARUM, antwortWahl, entscheidetSatz, meine, moeglich, standNachricht } from "./vertrag.js";
 import { lesen, antwortTun, zurueck } from "./tun.js";
 import { worteNeu } from "./worte.js";
 
@@ -53,7 +53,7 @@ export function AntwortBlatt({ wahl, porten, onEnde, onZu }) {
   const ref = useRef(null), [r, setR] = useState(null), [worte, setWorte] = useState(null), [an, setAn] = useState(null), [grund, setGrund] = useState(""), [laeuft, setLaeuft] = useState(null), [aus, setAus] = useState(null), [nr, setNr] = useState(0);
   useEffect(() => { const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } return () => { if (d && d.open && d.close) d.close(); }; }, []);
   useEffect(() => { let lebt = true; Promise.all([lesen(porten), porten.worte().catch(() => worteNeu())]).then(([x, w]) => { if (!lebt) return; setWorte(() => w); setR(x); }); return () => { lebt = false; }; }, [porten, nr]);
-  const g = r && r.gelesen ? r.gruppen.find((x) => x.id === wahl.gruppe) || null : null, darf = !!g && moeglich(g.status, g.g || {}).includes(wahl.tun), einzeln = !!(g && wahl.tun === "ja" && g.g && g.g.vorJa);
+  const roh = r && r.gelesen ? r.gruppen.find((x) => x.id === wahl.gruppe) || null : null, g = useMemo(() => (roh ? { ...roh, auftraege: meine(roh) } : null), [roh]), fremd = entscheidetSatz(roh), darf = !!g && g.auftraege.length > 0 && moeglich(g.status, g.g || {}).includes(wahl.tun), einzeln = !!(g && wahl.tun === "ja" && g.g && g.g.vorJa);
   // tout coché d'avance seulement si cela se défait ou n'écrit rien ; sinon la personne coche elle-même
   const vor = useMemo(() => (!g ? new Set() : new Set(g.auftraege.length === 1 || (!einzeln && (wahl.tun !== "ja" || (g.g && g.g.rueckgaengig))) ? g.auftraege.map((a) => a.id) : [])), [g, einzeln, wahl.tun]);
   const gew = an || vor, l = g ? g.auftraege.filter((a) => gew.has(a.id)) : [], offen = darf && !aus;
@@ -71,7 +71,7 @@ export function AntwortBlatt({ wahl, porten, onEnde, onZu }) {
             : aus ? (aus.stand === "ganz" || aus.stand === "zurueck" ? <p role="status">{aus.satz}</p> : <Fehler titel={aus.satz} />)
               : !r.gelesen ? <Fehler titel={`Die Vorschläge sind nicht gelesen. ${WARUM[r.code] || ""}`.trim()}><Gesten><Knopf onClick={() => { setR(null); setNr((x) => x + 1); }}>Neu lesen</Knopf></Gesten></Fehler>
                 : !g ? <p role="status">Diese Frage ist nicht mehr offen. Jemand hat sie schon beantwortet.</p>
-                  : !darf ? <p role="status">Die App kann diesen Schritt nicht selbst ausführen.</p>
+                  : !darf ? <p role="status">{fremd || "Die App kann diesen Schritt nicht selbst ausführen."}</p>
                     : <><p><strong>{g.thema}</strong></p><p>{WAS[wahl.tun](g.g)}</p>
                       {g.mindestens ? <p>Der Server liefert höchstens 200 auf einmal. Danach siehst du die nächsten.</p> : null}
                       {einzeln ? <p>Diese Freigabe geht nur einzeln.</p> : g.auftraege.length > 1 ? <Gesten><Knopf gesperrt={laeuft !== null ? "Wird gespeichert" : ""} onClick={() => setAn(l.length === g.auftraege.length ? new Set() : new Set(g.auftraege.map((a) => a.id)))}>{l.length === g.auftraege.length ? "Keine auswählen" : `Alle ${g.auftraege.length} auswählen`}</Knopf></Gesten> : null}
