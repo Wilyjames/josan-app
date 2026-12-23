@@ -29,4 +29,9 @@ describe("PDF · lange Listen", () => {
       for (const t of s) if (t.includes("KOPFWORT")) expect([n, t.includes("ERSTEZEILE")]).toEqual([n, true]);
     }
   }, 60000);
+  it("die Fortsetzung sagt, wovon die Tabelle handelt; die erste Seite sagt es einmal", async () => {
+    const s = await seiten(dok(false, 120)); expect(s.length).toBeGreaterThan(2);
+    expect(s[0]).not.toContain("(Fortsetzung)"); for (const t of s.slice(1)) expect(t).toContain("Liste (Fortsetzung)");
+    expect((await seiten(neuesDokument({ titel: "Ü", dateiname: "x", bloecke: [tabelleBlock({ kopf: ["K"], zeilen: Array.from({ length: 90 }, () => ["z"]) })] }))).join(" ")).not.toContain("Fortsetzung");
+  }, 30000);
 });

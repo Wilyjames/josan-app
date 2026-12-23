@@ -170,7 +170,8 @@ describe("R3 — un seul état : Mein Zwilling et le Netz-Cockpit lisent aussi l
     const T = await import("../../tagesbericht/index.js");
     // 15.12 · concept:planspiel_1215 (montage accepté par REPRISE) : mitPlanspiel enveloppe MeinZwillingEinZustand ; clé AUS,
     //  l'écran est celui d'hier à l'octet (banc O6 planspiel-1215-aus). L'enveloppe nomme ce qu'elle enveloppe.
-    expect(T.MeinZwilling.name).toBe("MeinZwillingMitPlanspiel");
+    expect(T.MeinZwilling.name).toBe("MeinZwillingMitLoeschResten");   // 23.12 : la ligne « Nicht fertig gelöscht » (vide : rien) enveloppe le Planspiel
+    expect(src("tagesbericht/index.js")).toMatch(/export const MeinZwilling = mitLoeschResten\(mitPlanspiel\(mitGemeinsamerListe\(/);
   });
   it("Netz-Cockpit : « rien n'attend » seulement si la file unique est vide aussi", async () => {
     await lade(true);

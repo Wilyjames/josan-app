@@ -26,8 +26,9 @@
 //  tel et il ne compte pas comme une tâche ouverte : il compte comme une
 //  source qui n'a pas répondu, et l'espace le dit avec ses mots.
 // ============================================================
-import { entscheidungenFuer, ENTSCHEIDUNG_REGELN, zielFuer, regelVon, regelkreisLesen } from "../../lib/entscheidungen.js";
+import { entscheidungenFuer, entscheidungenFuerOhneVeroeffentlichung, ENTSCHEIDUNG_REGELN, zielFuer, regelVon, regelkreisLesen } from "../../lib/entscheidungen.js";
 import { ansichtenVon } from "../../lib/roles.js";
+import { zustandFehltNoch } from "../zwillingZustand/zustand.js";
 
 /** Les six espaces fonctionnels du §8 du concept, dans son ordre, avec les
  *  Aufgaben du §2 qu'ils servent. Les libellés sont ceux du concept. */
@@ -93,6 +94,23 @@ const text = (v) => String(v == null ? "" : v).trim();
 //  ecrivait « 1 offen » la ou le menu disait 7.
 const faelle = (fakten) => fakten.reduce(
   (n, e) => n + (Number.isFinite(e.anzahl) && e.anzahl > 0 ? e.anzahl : 1), 0);
+
+/** A2-TERRAIN 1223 (n° 58, avec SRV2) — UN NACHWEIS QUI MANQUE À UNE SCHICHT EST UN CAS, PAS DEUX. `pflicht_vor_einsatz` (rot) et
+ *  `nachweis_laeuft_ab` (orange) nomment la même personne, le même Nachweis et le même premier jour : le rot reste, il porte la phrase
+ *  et la Frist de l'autre (`zusammen`), le total le compte une fois. À L'AFFICHAGE SEULEMENT : la file sert aussi d'autres profils et
+ *  n'est pas touchée. Un champ qui manque, une Schicht différente : rien n'est réuni. */
+const nachweisKey = (e) => { const o = Array.isArray(e.objekte) ? e.objekte[0] : null, teile = [e.person, typeof o === "string" ? o : o && (o.titel || o.title || o.name), text(e.tag).slice(0, 10)].map(text); return teile.every(Boolean) ? teile.join("|") : ""; };
+export function nachweisZusammen(fakten) {
+  const zwei = new Map();
+  for (const e of fakten) { const k = e.regel === "nachweis_laeuft_ab" && !e.nichtGemessen ? nachweisKey(e) : ""; if (k && !zwei.has(k)) zwei.set(k, e); }
+  const weg = new Set(), aus = fakten.map((e) => {
+    const x = e.regel === "pflicht_vor_einsatz" && !e.nichtGemessen ? zwei.get(nachweisKey(e)) : null;
+    if (!x || weg.has(x)) return e;
+    weg.add(x);
+    return { ...e, frist: [e.frist, x.frist].filter(Boolean).sort((a, b) => text(a).localeCompare(text(b)))[0] ?? null, grund: e.grund || x.grund, zusammen: [x] };
+  });
+  return weg.size ? aus.filter((e) => !weg.has(e)) : fakten;
+}
 
 /** L'index règle → espace, construit UNE fois à partir de la table ci-dessus.
  *  Une règle nommée dans deux espaces serait un fait compté deux fois : la
@@ -185,7 +203,12 @@ export function phaseVonRegel(regel) {
 export function qmLage(welt, { profil = "qm" } = {}) {
   if (!welt || typeof welt !== "object") return null;
   const prof = text(profil) || "qm";
-  const alle = entscheidungenFuer(prof, welt);
+  const file = entscheidungenFuer(prof, welt);
+  // A2-TERRAIN 1223 — MESURÉ ICI, PAS ENCORE REVENU DU SERVEUR. Sous la file unique, l'écran écrivait « Gelesen: … nichts offen »
+  //  avec une Abweichung à évaluer dans les données. Une règle que la file ne porte pas encore prend les faits mesurés par ce
+  //  navigateur, le temps de l'aller-retour (`zustandFehltNoch`) ; une règle déjà servie n'est jamais complétée ni doublée.
+  const schonDa = new Set(file.map((e) => e.regel));
+  const alle = nachweisZusammen([...file, ...entscheidungenFuerOhneVeroeffentlichung(prof, welt).filter((e) => !e.nichtGemessen && !schonDa.has(e.regel) && zustandFehltNoch([e.id]))]);
   // La MEME source de verite que la file : la vue d'arrivee de la regle pour
   // ce profil, et la liste de vues que la matrice lui donne. Rien n'est
   // recopie ici.
@@ -206,7 +229,8 @@ export function qmLage(welt, { profil = "qm" } = {}) {
   //  (Nachweis, Einweisung …) à d'autres profils ; la file de la QM ne les porte plus, et l'écran écrivait « Gelesen:
   //  … nichts offen » avec un Schein expiré planifié. `regelkreisLesen` dit par règle : à ce profil ? mesurée ? combien ?
   const lesung = regelkreisLesen(prof, QM_RAEUME.flatMap((r) => r.regeln), welt);
-  const beiAnderen = (regeln) => regeln.reduce((n, g) => n + (lesung[g] && !lesung[g].gibt && lesung[g].faelle ? lesung[g].faelle : 0), 0);
+  const hier = new Set(alle.flatMap((e) => [e.regel, ...(e.zusammen || []).map((x) => x.regel)]));   // la file la lui montre : elle n'est plus « chez un autre »
+  const beiAnderen = (regeln) => regeln.reduce((n, g) => n + (!hier.has(g) && lesung[g] && !lesung[g].gibt && lesung[g].faelle ? lesung[g].faelle : 0), 0);
 
   const raeume = QM_RAEUME.map((r) => {
     const fakten = parRaum.get(r.code) || [];

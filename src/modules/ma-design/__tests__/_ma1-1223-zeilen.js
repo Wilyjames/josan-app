@@ -2,11 +2,12 @@
 // « Alles unterschrieben » sans document) et celles que SRV1 a changées dans les fichiers de Team (refus vorab, 15930535216).
 // Référence exacte : toute AUTRE ligne changée doit toujours porter la clé du lot dossier-audit.
 export const MA1_HEUTE_ZEILEN = Object.freeze([
+  "  const quellen = { basis, ist: (q && q.ist) || null, me: q && q.me, name, sd: daten ? daten.stammdaten || null : null, zusatzFuer, verf: q && q.verf, psaq: q && q.psaq, anwesen: q && q.anwesen, heute, mappe: q && q.mappe, istSakra: q && q.istSakra,",   // Z5 23.12 : ma:zeiten_nach_schicht_1223
   "import { treffpunktTeile, treffpunktRoute, treffpunktOhneWort } from \"../../lib/treffpunkt.js\";",
-  "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\";   // MA-1 23.12",
+  "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { StatusHaken, StatusWort } from \"../antraege/components/StatusOffen.jsx\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\";   // MA-1 23.12",
   "  const frueh = tagFehler ? null : vorOrtZuFrueh(schicht.startIso, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date()); return frueh ? <span className=\"mx-btn here\" data-anker=\"heute.checkin.frueh\" role=\"status\">{tt(frueh.text)}</span> : <button type=\"button\" className=\"mx-btn gold\" data-anker=\"heute.checkin\" disabled={!!tagFehler || sa.laedt}",
   "function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null, anwesen = null }) {",
-  "  } const st = tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || \"\", maId: (me && me.id) || \"\" }) }); if (st && st.st !== \"unterwegs\") return <span className=\"mx-btn here\" data-anker=\"heute.checkin.plan\" role=\"status\"><Ic n=\"check\" />{tt(st.st === \"feierabend\" ? \"Feierabend\" : \"Vor Ort seit\")} {uhr(st.ts)}</span>;   /* MA-1 (23.12) : « Vor Ort » ou « Feierabend » dit au Plan vaut ici aussi — Heute ne redemande pas « Ich bin vor Ort ». */",
+  "  } const st = tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || \"\", maId: (me && me.id) || \"\" }) }); if (st && st.st !== \"unterwegs\") return <span className=\"mx-btn here\" data-anker=\"heute.checkin.plan\" role=\"status\"><StatusHaken schichtRef={schicht.ref} status={st.st} ok={<Ic n=\"check\" />} />{tt(st.st === \"feierabend\" ? \"Feierabend\" : \"Vor Ort seit\")} {uhr(st.ts)}<StatusWort schichtRef={schicht.ref} status={st.st} /></span>;   /* MA-1 (23.12) : « Vor Ort » ou « Feierabend » dit au Plan vaut ici aussi — Heute ne redemande pas « Ich bin vor Ort ». */",
   "export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null, zuUnterschrift = null, zuWartet = 0, onUnterschrift = null, onFahrgemeinschaft = null, onChat = null, fgText = \"\", anr = \"\", anwesen = null, mutiereAnwesen = null, wochen = [] }) {",
   "        {tp && tp.text ? <span><Ic n=\"pin\" />{tt(\"Treffpunkt\")}: {treffpunktOhneWort(tp.text)}</span> : null}",
   "        {ph.phase !== \"nach\" || schicht.vortag ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} jetzt={jetzt} anwesen={anwesen} /> : null}<FeierabendHeute me={me} schicht={schicht} phase={ph.phase} nurLesen={nurLesen} toast={toast} anwesen={anwesen} mutiereAnwesen={mutiereAnwesen} wochen={wochen} />",
@@ -23,6 +24,15 @@ export const SRV1_TEAM_ZEILEN = Object.freeze([
 /** Les mêmes ajouts en paires exactes [aujourd'hui, avant] (la dernière : la première forme, trois lignes, de de35fc94cb9) :
  *  ma-optionen-1219 ramène MaHeute.jsx à son texte d'avant ce lot ; un autre mot → l'écart reste. */
 export const MA1_HEUTE_PAARE = Object.freeze([
+  // D20 : un ✓ seulement quand le serveur a le geste
+  [
+    "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { StatusHaken, StatusWort } from \"../antraege/components/StatusOffen.jsx\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\";   // MA-1 23.12\n",
+    "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\";   // MA-1 23.12\n"
+  ],
+  [
+    "  } const st = tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || \"\", maId: (me && me.id) || \"\" }) }); if (st && st.st !== \"unterwegs\") return <span className=\"mx-btn here\" data-anker=\"heute.checkin.plan\" role=\"status\"><StatusHaken schichtRef={schicht.ref} status={st.st} ok={<Ic n=\"check\" />} />{tt(st.st === \"feierabend\" ? \"Feierabend\" : \"Vor Ort seit\")} {uhr(st.ts)}<StatusWort schichtRef={schicht.ref} status={st.st} /></span>;   /* MA-1 (23.12) : « Vor Ort » ou « Feierabend » dit au Plan vaut ici aussi — Heute ne redemande pas « Ich bin vor Ort ». */\n",
+    "  } const st = tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || \"\", maId: (me && me.id) || \"\" }) }); if (st && st.st !== \"unterwegs\") return <span className=\"mx-btn here\" data-anker=\"heute.checkin.plan\" role=\"status\"><Ic n=\"check\" />{tt(st.st === \"feierabend\" ? \"Feierabend\" : \"Vor Ort seit\")} {uhr(st.ts)}</span>;   /* MA-1 (23.12) : « Vor Ort » ou « Feierabend » dit au Plan vaut ici aussi — Heute ne redemande pas « Ich bin vor Ort ». */\n"
+  ],
   // « Vor Ort » à partir de 3 heures avant le début (COORD4)
   [
     "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\";   // MA-1 23.12\n",
@@ -53,6 +63,7 @@ export const MA1_HEUTE_PAARE = Object.freeze([
     "    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} anwesen={q.anwesen} mutiereAnwesen={q.mutiereAnwesen} wochen={(q.data && q.data.weeks) || []} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen && zurUnterschrift.liste.length ? zuListe.length : null /* MA-1 : aucun document → on ne dit pas « Alles unterschrieben » */} zuWartet={zuWartetN}\n",
     "    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} anwesen={q.anwesen} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen && zurUnterschrift.liste.length ? zuListe.length : null /* MA-1 : aucun document → on ne dit pas « Alles unterschrieben » */} zuWartet={zuWartetN}\n"
   ],
+  ["  const quellen = { basis, ist: (q && q.ist) || null, me: q && q.me,", "  const quellen = { basis, me: q && q.me,"],   // Z5 23.12
   [
     "import { treffpunktTeile, treffpunktRoute, treffpunktOhneWort } from \"../../lib/treffpunkt.js\";\n",
     "import { treffpunktTeile, treffpunktRoute } from \"../../lib/treffpunkt.js\";\n"

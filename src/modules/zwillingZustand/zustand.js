@@ -10,7 +10,7 @@
 //  AUS (clé absente ou ≠ "an") : zustandAn() faux → rien n'est lu, rien n'est publié, la file d'hier à l'octet.
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-import { REGEL_ANKER } from "../zwillingRegler/anker.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { objektFuerFakt } from "../zwillingRegler/conceptReste/objekte.js";   // Z1 C-reste (13.12) R7 — AUS : rien
+import { spaeterAn, spaeterOffen } from "../../lib/start1223/schlange.js"; import { REGEL_ANKER } from "../zwillingRegler/anker.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { objektFuerFakt } from "../zwillingRegler/conceptReste/objekte.js";   // Z1 C-reste (13.12) R7 — AUS : rien
 
 export const ZUSTAND_SCHALTER = "zwilling:ein_zustand_1213";
 export function zustandAn() { try { return schalterAn(ZUSTAND_SCHALTER) === true; } catch { return false; } }
@@ -45,7 +45,7 @@ export function faktAlsEintrag(f, erreichbar) {
     ic: d.ic || (f.quelle === "netz" ? "kette" : f.quelle === "ereignis" ? "blitz" : "info"),
     impakt: null,
     text: String(f.titel || d.text || ""),
-    ursache: d.ursache || (f.quelle === "netz" ? `${d.name || "Ablauf"}${d.nr ? ` · Schritt ${d.nr}${d.anzahl ? `/${d.anzahl}` : ""}` : ""}` : f.quelle === "ereignis" ? "Ereignis — betrifft dich" : "Gemeldet im gemeinsamen Zustand"),
+    ursache: d.ursache || (f.quelle === "netz" ? `${d.name || "Ablauf"}${d.nr ? ` · Schritt ${d.nr}${d.anzahl ? `/${d.anzahl}` : ""}` : ""}` : f.quelle === "ereignis" ? "Ereignis — betrifft dich" : f.titel && d.text && d.text !== f.titel ? String(d.text) : "Gemeldet im gemeinsamen Zustand"),
     besitzer: null,
     baustelle: d.baustelle || null, sid: d.sid || null, tag: d.tag || null, wochentag: d.wochentag || null, beginn: d.beginn || null,
     frist,
@@ -56,7 +56,7 @@ export function faktAlsEintrag(f, erreichbar) {
     objekte: Array.isArray(d.objekte) ? d.objekte : [],
     person: d.person || null, grund: null, stand: d.stand || null, betroffen: null,
     nichtGemessen: false,
-    zwillingVia: "zustand", zustandQuelle: f.quelle, zustandNeu: f.neu === true,
+    zwillingVia: "zustand", zustandQuelle: f.quelle, zustandNeu: f.neu === true, ...(d.quelle_fakt ? { quelleFakt: String(d.quelle_fakt), quelleRegel: String(d.quelle_regel || "") } : null),   // 23.12 : une pré-alerte nomme le fait dont l'échéance approche
   };
 }
 
@@ -73,7 +73,7 @@ export function zustandMischen(profil, liste, erreichbar, stand = STAND) {
     if (f.quelle === "kompass" && !erreichbar.has("lage") && !(f.daten && erreichbar.has(f.daten.ziel))) continue;
     plus.push(faktAlsEintrag(lokal ? { ...f, id: lokal } : f, erreichbar));
   }
-  return einzeilig(plus.length ? [...liste, ...plus] : liste, stand.fakten);
+  return einzeilig(plus.length ? ohneDoppelteWarnung([...liste, ...plus]) : liste, stand.fakten);
 }
 
 /** Z1 · Q2 ligne 140 (13.12.2026, clé zwilling:q2_konzept_1213, avec zwilling:ein_zustand_1213) — UNE SEULE FILE : celle du
@@ -94,7 +94,7 @@ export function zustandNurServer(profil, erreichbar, stand = STAND) {
     gesehen.add(id);
     raus.push(faktAlsEintrag(lokal ? { ...f, id: lokal } : f, erreichbar));
   }
-  return einzeilig(raus, stand.fakten);
+  return ohneDoppelteWarnung(einzeilig(raus, stand.fakten));
 }
 
 /** Ce que ce navigateur a mesuré, prêt à publier : les règles dont une source a répondu, et leurs faits ouverts. */
@@ -140,7 +140,7 @@ export function zustandBeobachten(messung, { jetzt = Date.now(), planen = (f, ms
   const warte = eilt ? Math.max(SOFORT_RUHE_MS, letzteZeit + SOFORT_ABSTAND_MS - jetzt) : Math.max(0, letzteZeit + MELDEN_MS - jetzt); if (eilt && sofortPlanen(warte, jetzt, planen)) return true;
   if (!zustandBeobachten.geplant) {
     zustandBeobachten.geplant = true;
-    planen(() => { zustandBeobachten.geplant = false; zustandJetztMelden(); }, warte);
+    const los = () => { if (spaeterOffen()) { planen(los, 250); return; } zustandBeobachten.geplant = false; zustandJetztMelden(); }; planen(los, spaeterAn() ? Math.max(warte, 250) : warte);   // Z4 23.12 : perf:app_start_spaeter_1223 AN → la mesure entière part ; AUS : comme hier
   }
   return true;
 }
@@ -224,3 +224,11 @@ function abgleichFehler() { if (ABGLEICH) { ABGLEICH = "fehler"; VERSION += 1; H
 /** La file a été relue APRÈS la publication (laden.js) : elle contient ce que ce navigateur a mesuré, sauf s'il a déjà mesuré autre chose. */
 export function abgleichGelesen() { if (ABGLEICH && !wartend) { ABGLEICH = null; VERSION += 1; HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); } }
 export const abgleichStand = () => ABGLEICH;
+
+/** 23.12.2026 — UNE CAUSE, UNE LIGNE. « Frist heute: Rechnung fehlt » (pré-alerte du serveur) répète le fait qu'elle surveille,
+ *  sans dire le chantier ; la carte du fait dit déjà le jour et « heute ». Le fait est dans la file → la pré-alerte s'efface.
+ *  Il n'y est pas (droit, autre source) → elle reste. */
+export function ohneDoppelteWarnung(liste) {
+  const da = new Set(liste.map((e) => String(e.id).toLowerCase()));
+  return liste.filter((e) => !e.quelleFakt || !(da.has(e.quelleFakt.toLowerCase()) || da.has(e.quelleFakt.replace(/^kompass:/, "").toLowerCase())));
+}

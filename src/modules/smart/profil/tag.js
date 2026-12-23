@@ -12,6 +12,7 @@
 //  n'existe pas dans cette maison, la ligne ne se montre pas.
 // ============================================================
 import { PROFIL_FICHE } from "./fiche.js";
+import { ABEND_AB, berlinStunde } from "./tagWorte.js"; export { ABEND_AB, berlinStunde };
 import { RECHNER, plusTage, schichtenNach } from "./rechner.js";
 import { SMART_KATALOG } from "../../../lib/smart/katalog.js";
 import { regelnAktiv, regelkreisLesen, regelVon } from "../../../lib/entscheidungen.js";
@@ -21,14 +22,10 @@ import { abendBericht } from "../../../lib/assistent/abend.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const L = (v) => (Array.isArray(v) ? v : []);
-export const ABEND_AB = 16;
 const TON = { rot: 0, gelb: 1, info: 2, ok: 3 };
 const SCHWERE = { rot: "rot", hoch: "rot", kritisch: "rot", orange: "gelb", gelb: "gelb", mittel: "gelb", warn: "gelb" };
 
 /** L'heure de Berlin : le téléphone à l'étranger ne change pas le soir de la maison. */
-export function berlinStunde(jetzt) {
-  return +new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", hourCycle: "h23" }).formatToParts(jetzt).find((x) => x.type === "hour").value;
-}
 
 /** Les échéances en trois marches (V5 §5, Verwaltung) : déjà passé, sept jours, plus tard. */
 function stufen(z, meine, k) {

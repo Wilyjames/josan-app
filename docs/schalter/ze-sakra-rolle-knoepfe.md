@@ -13,6 +13,8 @@ Werte bleiben lesbar: die Durchführung steht als Text (Stand — Grund) statt d
 Ein Knopf, der aus einem **anderen** Grund gesperrt ist (z. B. „Speichern“ ohne Änderung, Monat abgeschlossen,
 Zeile ohne Schicht), bleibt sichtbar. Ist-Zeit, Präsenz, Verlauf und Klärung bleiben wie heute.
 
+- 23.12.2026 : auch die Sätze zu diesen Knöpfen (« Der Nachweis wird im Lohn-Monat übergeben. », « … LN-Management. », « Der Monat wird im Lohn-Monat abgeschlossen. ») sind mit ihnen weg.
+
 ## Schalter
 - `app_config.read_from["ze:sakra_rolle_knoepfe_aus"] = "an"` → ausblenden.
 - Fehlt / anderer Wert → AUS (Standard): wie heute, Wort für Wort.

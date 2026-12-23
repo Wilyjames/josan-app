@@ -137,7 +137,7 @@ export async function handAusfuehren(plan, { ja = false, ohne: ohne0 = [], zuges
       if (!lage || (abweichung(erwartet.get(s.id), lage).length && !(accord && s.accord === "gilt"))) throw Object.assign(new HandNein("Der Stand hat sich gerade geändert."), { stand: STAND.veraltet });
       const u = urteilen(h, w, lage, p);
       if (u.stand !== STAND.bereit) throw Object.assign(new HandNein(u.grund), { stand: u.stand });
-      if (accord) await planFrisch(s.art, w, p);
+      await planFrisch(s.art, w, p);
       const r = (await h.tun(w, lage, p)) || {};
       const wartet = !!(r.schluessel && p.wartet(r.schluessel));
       s.stand = wartet ? STAND.wartet : r.teil ? STAND.teil : STAND.erledigt;
@@ -163,14 +163,14 @@ async function spur(p, aktion, plan, erg) {
 
 export const kannZurueck = (s) => !!(s && s.stand === STAND.erledigt && s.zurueck && s.zurueck.moeglich && s.ergebnis && s.ergebnis.merk);
 /** Défait les pas réversibles, le dernier d'abord ; s'arrête au premier refus (une Aufgabe qui reste n'empêche pas de rendre le plan : elle ne tient à rien). `nur` : les ids choisis (absent : tous). */
-export async function handZurueck(ergebnis, { nur = null, onSchritt = null, porten = echtePorten(), accord = villeFristenAn() } = {}) {
+export async function handZurueck(ergebnis, { nur = null, onSchritt = null, porten = echtePorten() } = {}) {
   const aus = ergebnis.schritte.map((s) => ({ ...s })), wahl = nur ? new Set(nur) : null;
   const dran = aus.filter((s) => kannZurueck(s) && (!wahl || wahl.has(s.id))).reverse();
   let ok = 0, schlecht = 0, halt = false;
   for (const s of dran) {
     if (halt) break;
     const h = handgriff(s.art);
-    try { if (accord) await planFrisch(s.art, s.aktion.werte, porten); await h.rueck(s.aktion.werte, s.ergebnis.merk, mitHilfe(porten, s.ruf)); s.stand = STAND.zurueck; s.grund = "Zurückgenommen."; ok += 1; try { await porten.neuLesen(h.neu || []); } catch { /* l'écran relira */ } }
+    try { await planFrisch(s.art, s.aktion.werte, porten); await h.rueck(s.aktion.werte, s.ergebnis.merk, mitHilfe(porten, s.ruf)); s.stand = STAND.zurueck; s.grund = "Zurückgenommen."; ok += 1; try { await porten.neuLesen(h.neu || []); } catch { /* l'écran relira */ } }
     catch (e) { schlecht += 1; halt = s.art !== ART.aufgabe; s.grund = `Rückgängig ging nicht: ${fehlerText(e)}`; }
     if (onSchritt) onSchritt({ ...s });
   }

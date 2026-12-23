@@ -11,7 +11,7 @@
 //  par la GF (le « gelesen » du Dialog ne vaut que pour les messages). Aucune migration, aucun droit neuf.
 //  Aucune couleur ici : les classes tb-* (feuille, bloc « M8 heute »).
 // ============================================================
-import { useId } from "react";
+import { nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { useId } from "react";
 import { tt } from "../../../i18n.js";
 import { nameAusEmail, nameSauber } from "../../../lib/roles.js";
 import { statusLabel } from "../konstanten.js";
@@ -83,7 +83,7 @@ export default function HeuteKarte({ heute, liste = [], laedt = false, fehler = 
         <span className="tb-heute-datum">{heuteText(heute)}</span>
         {liste.length ? (
           <span className="tb-heute-zahl" data-anker="tagesbericht.heute.zahl">
-            <strong>{da.length}</strong> {tt("von")} {liste.length} {tt("abgegeben")}
+            <strong>{!da.length && nichtAllesGeladen() ? "–" : da.length}</strong> {tt("von")} {liste.length} {tt("abgegeben")}
           </span>
         ) : null}
       </header>
@@ -126,7 +126,7 @@ export default function HeuteKarte({ heute, liste = [], laedt = false, fehler = 
                       <span className={`tb-monogramm tb-heute-mono ${farbe(p)}`} aria-hidden="true">{monogramm(p.name)}</span>
                       <span className="tb-heute-text">
                         <span className="tb-heute-name">{p.name}</span>
-                        <span className="tb-heute-unter">{p.tag && p.tag.status ? tt(statusLabel(p.tag.status)) : tt("noch nichts eingetragen")}</span>
+                        <span className="tb-heute-unter">{p.tag && p.tag.status ? tt(statusLabel(p.tag.status)) : tt(nichtAllesGeladen() ? "nicht gelesen" : "noch nichts eingetragen")}</span>
                       </span>
                     </li>
                   ))}

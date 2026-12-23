@@ -95,7 +95,7 @@ describe("n°151 · « abgelaufen » et « fehlt » ne se valent pas", () => {
     // table est indexée par maId). Ce cas garde la LOI, et le motif
     // nomme la lacune ET l'endroit où compléter.
     expect(() => fuehrerscheinPruefen("ma-storno", SANS, JOUR))
-      .toThrow(/ohne Führerschein im Dossier.*Fuhrpark.*Wortlaut 170/s);
+      .toThrow(/ohne Führerschein im Dossier.*Geschäftsführung.*Fuhrpark unter „Führerscheine“ eintragen/s);
   });
 
   it("③ permis qui EXPIRE bientôt : autorisé — la nuance est gardée", () => {

@@ -74,14 +74,14 @@ export const zoneStartSeg = (zoneId, da) => zoneSegs(zoneId, da)[0] || LN_ZONE_S
 //  LA LIGNE DE TÊTE — quatre chiffres cliquables
 // ------------------------------------------------------------
 /** → { pruefen, fehlend, abrechnung, woche: { komplett, gesamt } } ; `laedt` : les compteurs ne sont pas encore là.
- *  pruefen : la file dédoublonnée, TOUTES ses sources (sinon le compte de la vue) ; `pruefenMindestens` : une source manque ; fehlend : les Baustellenboxen sans LN (boxBilanz) ;
+ *  pruefen : la file dédoublonnée, TOUTES ses sources (sinon le compte de la vue) ; `pruefenMindestens` : une source manque ; fehlend : les Schichten finies sans LN (bilanz.fehlen ; sans lui, les Baustellenboxen) ;
  *  abrechnung : les Rechnungen à poser (rgBilanz : vorschlag + manuell) et les Tage ohne RE ; woche : Tage komplett. */
 export function kopfZahlen({ bilanz = {}, boxBilanz = {}, rgBilanz = {}, pruefenAnzahl = null, pruefenVollstaendig = true, reOffen = null, tankOffen = 0 } = {}) {
   const b = bilanz || {}; const bb = boxBilanz || {}; const rg = rgBilanz || {};
   return {
     pruefen: pruefenAnzahl != null ? zahl(pruefenAnzahl) : zahl(b.zuPruefen),
     pruefenMindestens: !pruefenVollstaendig,   // C-2 (a) : le Postfach n'est pas (encore) lu — « ≥ n », jamais un ✓ faux
-    fehlend: zahl(bb.ohneLn),
+    fehlend: b.fehlen != null ? zahl(b.fehlen) : zahl(bb.ohneLn), ...(b.fehlen != null ? { fehlen: zahl(b.fehlen), kommen: zahl(b.kommen), abgelehnt: zahl(b.abgelehnt) } : {}),   // S5 23.12 : les jours finis sans LN, le nombre du menu et de la Lage (lnZahlen1223.js) ; hier : les boxes, jours à venir compris
     abrechnung: zahl(rg.vorschlag) + zahl(rg.manuell) + (reOffen != null ? zahl(reOffen) : zahl(b.ohneRe)) + zahl(tankOffen),   // règle « erledigt » : seul le « à faire » — la liste RE setzen (LN là, RE pas), les Tankbelege sans Kasten
     woche: { komplett: zahl(b.komplett), gesamt: zahl(b.gesamt) },
   };

@@ -6,7 +6,7 @@
 //  l'app d'aujourd'hui, à l'octet. AN : le chiffre dit la même chose partout, avec sa base ; un « 0 » non lu n'est plus 0.
 //  Pur : aucun React, aucun DOM ; ne lève jamais.
 // ============================================================
-import { schalterAn } from "./schalterKarte.js";
+import { nichtAllesGeladen } from "./planUngelesen.js"; import { schalterAn } from "./schalterKarte.js";
 
 export const CZ_SCHALTER = "hotfix:chiffres_zwilling_1215";
 
@@ -49,7 +49,7 @@ export function kalenderStunden(g, alt) {
 /** Le libellé de la tuile « Erfassungsquote » de l'Übersicht. AN, total lu : « Erfassungsquote · 53 von 176 Soll-Tagen ». */
 export function quoteLabel(g, alt = "Erfassungsquote") {
   try {
-    if (!czAn() || !g || !(Number(g.soll) > 0)) return alt;
+    if (!czAn() || !g || !(Number(g.soll) > 0) || (!Number(g.erfasst) && nichtAllesGeladen())) return alt;
     return `${alt} · ${zahlDe(Number(g.erfasst) || 0)} von ${zahlDe(Number(g.soll))} Soll-Tagen`;
   } catch { return alt; }
 }

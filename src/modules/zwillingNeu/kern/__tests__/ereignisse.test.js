@@ -33,13 +33,14 @@ describe("Ereignisse des Servers", () => {
     auf.liste = JSON.stringify(e.spaeter.map((a) => aufschubNeu({ aufgabe: a, art: "vertagt", grund: "Später", bis: "2030-01-10T05:00:00Z", jetzt: "2030-01-09T08:00:00Z" })));
     const r = listeAusApp("einsatzleiter", { jetzt }); expect(r.eintraege).toEqual([]); expect(r.vertagt.map((x) => x.id)).toEqual(["ereignis:panne:1"]);
   });
-  it("eine Vorwarnung sagt, WAS abläuft: Worte, Ort und Knopf der Sache ; steht die Sache selbst in der Liste, eine Zeile, beide gezählt", () => {
+  it("eine Vorwarnung sagt, WAS abläuft: Worte, Ort und Knopf der Sache ; steht die Sache selbst in der Liste, zählt nur sie", () => {
     auf.liste = "[]"; const vor = fakt({ id: "vorwarnung:ab", regel: "frist_droht", schwere: "orange", titel: "Frist heute: Rechnung zur Woche fehlt", frist: "2030-01-09", daten: { quelle_fakt: "kompass:rechnung_fehlt:1", quelle_regel: "rechnung_fehlt", vor_der_abweichung: true } });
     const quelle = fakt({ id: "kompass:rechnung_fehlt:1", quelle: "kompass", regel: "rechnung_fehlt", titel: "R", frist: "2030-01-09", daten: { baustelle: "Musterstadt" } });
     setzen([vor]); const a = listeAusApp("einsatzleiter", { jetzt }); expect(a.eintraege.length).toBe(1);
     expect(a.eintraege[0]).toMatchObject({ was: WORTE.rechnung_fehlt.was, folge: WORTE.rechnung_fehlt.folge, geste: WORTE.rechnung_fehlt.geste, bis: "heute", regel: "frist_droht" }); expect(a.eintraege[0].warum).toMatch(/Rechnungs-Nr/);
-    setzen([quelle, vor]); const b = listeAusApp("einsatzleiter", { jetzt }); expect(b.eintraege.length).toBe(1); expect(b.zahlen.offen).toBe(2); expect(b.eintraege[0]).toMatchObject({ regel: "rechnung_fehlt", wo: "Musterstadt", anzahl: 2, bis: "heute" }); expect(b.eintraege[0].ids.sort()).toEqual(["rechnung_fehlt:1", "vorwarnung:ab"]);
-    expect(b.gruppen.reduce((n, g) => n + g.anzahl, 0)).toBe(2);
+    setzen([quelle, vor]); const b = listeAusApp("einsatzleiter", { jetzt }); expect(b.eintraege.length).toBe(1); // A1 (23.12, zwillingZustand/zustand.js) : la file écarte déjà le préavis dont le fait est là, avec la clé ou sans : un seul point, plus deux
+    expect(b.zahlen.offen).toBe(1); expect(b.eintraege[0]).toMatchObject({ regel: "rechnung_fehlt", wo: "Musterstadt", anzahl: 1, bis: "heute" }); expect(b.eintraege[0].ids).toEqual(["rechnung_fehlt:1"]);
+    expect(b.gruppen.reduce((n, g) => n + g.anzahl, 0)).toBe(1);
   });
   it("eine Vorwarnung zum Lohn verrät nichts ; ohne Angabe der Sache bleibt ihr Titel", () => {
     setzen([fakt({ id: "vorwarnung:l", regel: "frist_droht", titel: "Frist morgen: Lohn von Person X", frist: "2030-01-10", daten: { quelle_fakt: "kompass:lohn_ist_abweichung:9", quelle_regel: "lohn_ist_abweichung" } }), fakt({ id: "vorwarnung:o", regel: "frist_droht", titel: "Frist morgen: Schein", frist: "2030-01-10" })]);

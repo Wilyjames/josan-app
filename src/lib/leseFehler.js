@@ -20,7 +20,7 @@
 // ============================================================
 import { quelleFehltMelden, quelleWiederDa } from "./kvEigen.js";
 import { weltFehlerFrageSetzen } from "./weltGuete1222.js";   // C2-PLAN-QUELLEN 1222 : une valeur posée sur une lecture tombée est reconnue (feuille, aucun cercle)
-import { lesungGefallenMerken } from "./lesungGefallen.js";   // LENTEUR T2 (M-1bis) : le signal collant
+import { spaeterInGruppen } from "./wochenNachlesen1223.js"; import { lesungGefallenMerken } from "./lesungGefallen.js";   // LENTEUR T2 (M-1bis) : le signal collant
 
 const FEHLER = new Map();          // key → { key, am, status, roh }
 const HOERER = new Set();
@@ -153,11 +153,18 @@ export async function leseFehlerGnadeWecken() {
   for (const k of ziel) {
     GNADE_NACHLESEN.delete(k);
     if (!FEHLER.has(k)) continue;              // neu gelesen : vorbei, kein Band
-    if (profilFehlt()) VOR_PROFIL.add(k); else insBand(k);
+    if (profilFehlt()) VOR_PROFIL.add(k); else if (FEHLER.get(k).kurz && netzGeradeZurueck()) inGnade(k); else insBand(k);
   }
 }
 /** Die Schlüssel, die gerade auf ihre Gnaden-Neulesung warten. */
 export const leseFehlerInGnade = () => [...GNADE.keys()];
+// MA-TELEFON 23.12.2026 — DAS NETZ IST « ZURÜCK », ABER ES TRÄGT NOCH NICHT (Tunnelende ; MA-RECETTE, Schnitt von 25 s : « Quelle fehlt —
+// Wochen-Bestätigung, Bestätigungen » bis 3,7 s lang, dann war alles da). In den ersten NACH_NETZ_MS nach `online` bleibt ein
+// VORÜBERGEHENDER Ausfall in der Gnade und wird alle GNADE_MS neu gelesen ; danach, oder bei einem echten Ausfall, das Band wie vorher.
+export const NACH_NETZ_MS = 20000;
+let netzSeit = 0;
+try { if (typeof window !== "undefined" && typeof window.addEventListener === "function") window.addEventListener("online", () => { netzSeit = Date.now(); }); } catch { /* hors navigateur */ }
+export const netzGeradeZurueck = () => netzSeit > 0 && Date.now() - netzSeit < NACH_NETZ_MS;
 
 const grund = (key) => String(key || "").replace(/^demo:/, "");
 const melden = () => { const l = leseFehlerListe(); for (const f of HOERER) { try { f(l); } catch { /* ein Hörer bricht nichts */ } } };
@@ -169,8 +176,8 @@ export function leseFehlerMelden(key, e) {
   if (!k) return;
   lesungGefallenMerken();
   const neu = !FEHLER.has(k);
-  FEHLER.set(k, { key: k, am: Date.now(), status: Number(e && e.status) || 0, roh: String((e && e.message) || e || "") });
-  if (online() && !VON_UNS_IM_BAND.has(k)) { if (profilFehlt()) VOR_PROFIL.add(k); else if (gnadeGilt() && !GNADE_NACHLESEN.has(k) && leseFehlerVoruebergehend(e)) inGnade(k); else insBand(k); }   // HOTFIX 10.11 : vor dem Profil gemerkt, nicht gemeldet · TRAIN 37 (lesen:fehler_gnade) : vorübergehend → einmal neu lesen, erst dann das Band
+  FEHLER.set(k, { key: k, am: Date.now(), status: Number(e && e.status) || 0, roh: String((e && e.message) || e || ""), kurz: leseFehlerVoruebergehend(e) });
+  if (online() && !VON_UNS_IM_BAND.has(k)) { if (profilFehlt()) VOR_PROFIL.add(k); else if (gnadeGilt() && leseFehlerVoruebergehend(e) && (!GNADE_NACHLESEN.has(k) || netzGeradeZurueck())) { if (!GNADE_NACHLESEN.has(k)) inGnade(k); } else insBand(k); }   // HOTFIX 10.11 : vor dem Profil gemerkt, nicht gemeldet · TRAIN 37 (lesen:fehler_gnade) : vorübergehend → einmal neu lesen, erst dann das Band
   if (neu) melden();
 }
 
@@ -216,8 +223,10 @@ export async function leseFehlerErneut(keys, danach) {
   const muster = keys == null ? null : (Array.isArray(keys) ? keys : [keys]).filter((k) => typeof k === "string" && k).map(grund);
   const passt = (fk) => !muster || muster.some((g) => (g.endsWith("*") ? fk.startsWith(g.slice(0, -1)) : fk === g));
   const ziel = leseFehlerListe().map((f) => f.key).filter(passt);
-  if (leser) await Promise.all(ziel.map((k) => Promise.resolve().then(() => leser(k, null)).catch(() => null)));
+  const spaeter = spaeterInGruppen(ziel, !!relesen), einzeln = (l) => (leser ? Promise.all(l.map((k) => Promise.resolve().then(() => leser(k, null)).catch(() => null))) : null);   // K11 23.12 (perf:wochen_nachlesen_1223, AUS : tout d'abord, comme avant)
+  await einzeln(ziel.filter((k) => !spaeter.has(k)));
   if (relesen && ziel.length) { try { await relesen(ziel); } catch { /* der Stand bleibt sichtbar */ } }
+  if (spaeter.size) await einzeln([...spaeter].filter((k) => FEHLER.has(k)));
   if (typeof danach === "function") { try { await danach(ziel); } catch { /* der Schirm entscheidet */ } }
   return leseFehlerListe().some((f) => passt(f.key));
 }

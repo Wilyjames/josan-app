@@ -7,7 +7,7 @@
 //  cloches à id déterministe (elles se remplacent). Les seuils §H et la
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
-import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
+import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
 import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query"; import { useSinnMelden, statistikKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as sinnHeute } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
@@ -388,7 +388,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
       {/* ---------- §M : le tableau de pilotage ---------- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🎛")}</span>
-          <span className="sec-t">{tt("BAUSTELLEN-PILOTAGE")} · {zeitraum} — 🔴 {pilot.kennzahlen.rot} · 🟠 {pilot.kennzahlen.orange} · ⚪ {pilot.kennzahlen.unvollstaendig} · 🟢 {pilot.kennzahlen.gruen}</span>
+          <span className="sec-t">{tt("BAUSTELLEN-PILOTAGE")} · {zeitraum} — 🔴 {zahlOderStrich(pilot.kennzahlen.rot)} · 🟠 {zahlOderStrich(pilot.kennzahlen.orange)} · ⚪ {zahlOderStrich(pilot.kennzahlen.unvollstaendig)} · 🟢 {zahlOderStrich(pilot.kennzahlen.gruen)}</span>
           <span className="grow" />
           {pilot.kennzahlen.potenzialGesamt > 0 &&
             <span className="wchip green">{tt("Potenzial offen")}: {euro(pilot.kennzahlen.potenzialGesamt)}</span>}
@@ -404,7 +404,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
           <div className="table-scroll ts-karten" style={{ marginTop: "var(--sp-2)" }}>
             <table className="tbl tbl-karten"><thead><tr>
               <th>{tt("Baustelle")}</th><th className="r">{tt("Erlöse")}</th>
-              <th className="r">{tt("Kosten")}</th><th className="r">{tt("Ergebnis")}</th>
+              <th className="r">{tt("Kosten")}</th><th className="r">{tt("Ergebnis mit Plan")}</th>
               <th className="r">{tt("Marge")}</th><th className="r">{tt("Prognose bis Projektende")}</th>
               <th>{tt("Status")}</th><th className="r">{tt("Potenzial")}</th><th>{tt("Entscheidung")}</th>
             </tr></thead><tbody>
@@ -416,7 +416,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                   <td className="r tnum" data-lbl={tt("Erlöse")}>{euro(r.erloes)}{r.erloesOffen > 0 &&
                     <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{euro(r.erloesOffen)}</span>}</td>
                   <td className="r tnum" data-lbl={tt("Kosten")}>{euro(r.kosten)}</td>
-                  <td data-lbl={tt("Ergebnis")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}</td>
+                  <td data-lbl={tt("Ergebnis mit Plan")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}</td>
                   <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{r.zuKassieren > 0 ? <small className="muted"> · {euro(r.zuKassieren)} {tt("zu kassieren")}</small> : null}</td>
                   <td className="r tnum" data-lbl={tt("Prognose bis Projektende")} title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
                     {r.prognose ? euro(r.prognose.ergebnis) : r.prognoseVerlauf ? <small className="muted" data-verlauf-ehrlich="zu_wenig">{tt(r.prognoseVerlauf.text)}</small> : "—"}</td>{/* M9 (01.12) : puce Status ci-dessous, mausDurch sous ui:fuenf_maengel_1201, commentaire hors de la balise (réserve M3 (2)) (hier : la puce arrêtait tout clic) */}
@@ -432,7 +432,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
           </div>
           {!pilot.rows.length && <div className="empty" style={{ marginTop: "var(--sp-2)" }}>
             <span className="empty-ic" aria-hidden="true">🎛</span>
-            {tt("Keine Baustelle im Zeitraum.")}</div>}
+            {tt(leerSatz("Keine Baustelle im Zeitraum."))}</div>}
         </div>
       </section>
 

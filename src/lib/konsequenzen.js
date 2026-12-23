@@ -154,7 +154,7 @@ const FELD_WORT = Object.freeze({ anr: "Auftragsnr.", pnr: "Projektnr.", lnr: "L
 export function feldWort(k) {
   if (FELD_WORT[k]) return FELD_WORT[k];
   const w = String(k).replace(/Ids$/, "-Kennungen").replace(/Id$/, "-Kennung").replace(/Key$/, "-Schlüssel").replace(/([a-zäöüß])([A-Z])/g, "$1 $2").replace(/_+/g, " ").trim().replace(/ (Vorher|Nachher|Bis|Von|Am|An|Ab|Alt|Neu|Je|Ohne|Mit|Zu|Behalten|Fehlt)\b/g, (m) => m.toLowerCase())
-    .replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/(?<![aeäqAEQ])ue(?!ll)/g, "ü").replace(/massnahme/gi, "maßnahme").replace(/größse|grösse/gi, "größe");
+    .replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/(^|[^aeäqAEQ])ue(?!ll)/g, "$1ü").replace(/massnahme/gi, "maßnahme").replace(/größse|grösse/gi, "größe");
   return w.charAt(0).toUpperCase() + w.slice(1);
 }
 const feldWert = (s) => (s === "true" ? "ja" : s === "false" ? "nein" : isoTageLesbar(s));
@@ -202,6 +202,8 @@ const TECHNISCHER_SCHLUESSEL = /^[a-z][a-z0-9_-]*:[^\s·][^·]*[:|][^·]+$|^[a-z
 //  forme et aucune correction d'émetteur ne les réparera ; et une règle lue
 //  en un seul endroit ne peut pas être oubliée au trente-neuvième appel.
 // ============================================================
+/** Les pièces d'un Bezug que seul un programmeur lit (« View: ln · Stufe: 4 · Quelle: src/… · Schlüssel: band|ln|… ») : elles restent dans `details` et dans la recherche, l'écran ne les écrit pas. */
+const NUR_TECHNIK = (k, v) => ["katalog_id", "stufe", "sitzung"].includes(k) || (k === "quelle" && /^src\//.test(String(v))) || (k === "schluessel" && /\|/.test(String(v)));
 /** Un identifiant technique : UUID, ou suite courte sans espace ni « : ». */
 const NUR_ID = /^[0-9a-z]{6,12}$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -218,7 +220,8 @@ export function bezugText(ereignis) {
   const d = e.details && typeof e.details === "object" && !Array.isArray(e.details)
     ? Object.entries(e.details)
         .filter(([k, v]) => v != null && v !== "" && typeof v !== "object" && k !== "wirkung")
-        .map(([k, v]) => paarLesbar(k, v, e.details, true))
+        .filter(([k, v]) => !(e.details.regel && NUR_TECHNIK(k, v)) && !(k === "view" && e.details.regel))
+        .map(([k, v]) => (k === "regel" ? `Anlass: ${feldWort(v)}` : paarLesbar(k, v, e.details, true)))
         .join(" · ")
     : "";
   if (technisch) return d || `${feldWort(e.ref.slice(0, e.ref.indexOf(":")))}: ${isoTageLesbar(e.ref.slice(e.ref.indexOf(":") + 1))}`;

@@ -23,11 +23,12 @@
 //  Fonctions pures, testables sans React.
 // ============================================================
 import { tagNachweisbar, tagZaehltAlsBaustellentag } from "../../lib/tagMarken.js";
-import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js"; import { weekEinsaetzeGemerkt } from "../../lib/weekEinsaetzeCache.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js"; import { lnStatusListe, lnPlanxZuPruefenAn } from "./planxZuPruefen.js";   // L3 v2 (C10) : ln:planx_zu_pruefen_1130 (AUS)
+import { lnStandVon } from "./lnZahlen1223.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
 // 24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : la MÊME autorité
@@ -103,9 +104,9 @@ function rangOf(e) {
  *  @param week   semaine legacy (blocks/days)
  *  @param lnState map state:ln (rec v1)
  *  @param sd     stammdaten (pour tel/mail du Sakra) — optionnel */
-export function lnManagementListe(week, lnState = {}, sd = null, dokumente = null) {
+export function lnManagementListe(week, lnState = {}, sd = null, dokumente = null, jetzt = new Date()) {
   if (!week || !week.blocks) return [];
-  const eins = weekEinsaetze(week);
+  const eins = weekEinsaetzeGemerkt(week);
   const out = [];
   const abgeleitete = abgeleiteteLnIndex(dokumente);
   (week.blocks || []).forEach((b, bi) => { if (!b) return;
@@ -252,7 +253,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       });
     }
   });
-  out.forEach((e) => { e.rang = rangOf(e); });
+  out.forEach((e) => { e.rang = rangOf(e); e.lnStand = lnStandVon(e, jetzt); });   // S5 23.12 : fehlt | pruefen | kommt (lnZahlen1223.js)
   out.sort((a, b) =>
     (a.rang - b.rang) ||
     (((a.dd && a.dd.getTime()) || 0) - ((b.dd && b.dd.getTime()) || 0)) ||
@@ -322,13 +323,13 @@ export const pruefliste = (liste) =>
 
 /** Compteurs pour le bandeau + notification à l'ouverture. */
 export function mgmtBilanz(liste) {
-  const z = { gesamt: 0, ohneLn: 0, ohneRe: 0, zuPruefen: 0, abgelehnt: 0, komplett: 0 };
+  const z = { gesamt: 0, ohneLn: 0, ohneRe: 0, zuPruefen: 0, abgelehnt: 0, komplett: 0, fehlen: 0, pruefen: 0, kommen: 0 };   // ohneLn = fehlen + pruefen + kommen (lnZahlen1223.js)
   for (const e of liste || []) {
     if (!(e.nachweisPflichtig ?? e.zaehlt)) continue;
     z.gesamt++;
     if (e.lnStatus === "eingereicht") z.zuPruefen++;
     if (e.lnStatus === "abgelehnt") z.abgelehnt++;
-    if (e.needsLn) z.ohneLn++;
+    if (e.needsLn) { z.ohneLn++; z[{ pruefen: "pruefen", kommt: "kommen" }[e.lnStand] || "fehlen"]++; }
     if (e.needsRe) z.ohneRe++;
     if (!e.needsLn && !e.needsRe) z.komplett++;
   }
@@ -424,7 +425,7 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = nu
     return rt >= boxTs;
   });
   const nurKreuz = alleGecoched && lnPlanxZuPruefenAn() && !recs.some((r) => r && LN_AKZEPTIERT_ST.includes(r.st));   // L3 v2 : AN → des croix sans pièce acceptée ne valent pas acceptation
-  if (!spaeterAbgelehnt && ((boxRec && boxRec.bestaetigt) || (alleGecoched && !nurKreuz)))
+  if (!spaeterAbgelehnt && ((boxRec && boxRec.bestaetigt) || (alleGecoched && !nurKreuz) || (zaehlendTage.length > 0 && zaehlendTage.every((d) => LN_AKZEPTIERT_ST.includes((lnState[lnKey(week.tag, bi, d)] || {}).st)))))   // A2 1223 : chaque jour a son LN accepté → la box aussi, même sans croix au plan
     return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || ((neuesteZuerst(recs).find((r) => r.fileId) || {}).quelle) || "" }; // R35 N1 : la source de la pièce acceptée (la plus récente)
   // Provenance du LN de la box = celle du rec porteur du statut (§92 : 3 sources).
   const eing = neuesteZuerst(recs).find((r) => mapStatus(r) === "eingereicht"); // R35 N1 : la remise la PLUS RÉCENTE (un dépôt du LN-Management après la pièce du MA)
@@ -447,7 +448,7 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = nu
  *  traiter d'abord » (ohne LN, puis ohne RE, puis komplett, puis non zählend). */
 export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = null) {
   if (!week || !week.blocks) return [];
-  const eins = weekEinsaetze(week);
+  const eins = weekEinsaetzeGemerkt(week);
   const out = [];
   const abgeleitete = abgeleiteteLnIndex(dokumente);
   (week.blocks || []).forEach((b, bi) => { if (!b) return;

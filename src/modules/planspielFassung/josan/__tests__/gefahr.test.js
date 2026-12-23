@@ -54,6 +54,10 @@ describe('Stunden in Gefahr: un seul calcul', () => {
       { name: 'Beispielheim', pastille: '22,5 Std.', zeile: 'Ein gültiger Nachweis fehlt\nheute, 22:00–06:00 Uhr.' }])
     expect(t.join(' ')).toMatch(/Stunden des ganzen Teams.*vorbei ist, zählt nicht mit/)
   })
+  it('une semaine = lundi à dimanche : la Schicht du lundi suivant, nommée par un cas, est dite à part ; la nuit du dimanche compte', () => {
+    const b = welt(); b.D2 = { f: [...FAELLE, f('tuev-d', [['el', 'Fernbau, So 27.12.2026, 22:00–06:00 Uhr: fällt aus', 7.5, 'x', 'einsatzleitung', -1], ['el', 'Fernbau, Mo 28.12.2026, 07:00–15:00 Uhr: fällt aus', 22.5, 'x', 'einsatzleitung', -1]])] }
+    const g = gefahrZahl(b); expect(g.satz).toBe('In Gefahr, ab jetzt bis Sonntag, 27.12.2026: 60 Std. Arbeit, 4 Schichten.'); expect(g.regel).toContain('Nicht mitgezählt, weil erst nächste Woche: 1 Schicht mit 22,5 Std.'); expect(JSON.stringify(g.karten)).not.toContain('28.12.')
+  })
   it('« Welche Schichten sind in Gefahr? » a la même réponse', () => expect(frageLesen('Welche Schichten sind diese Woche in Gefahr?')).toEqual({ art: 'zahl', id: 'stunden_gefahr' }))
   it('les cas manquent : « Mindestens » ; ni plan ni heures : nicht gelesen, jamais 0', () => {
     expect(gefahrZahl(welt({ D2: null })).satz).toMatch(/^Mindestens in Gefahr, .*: 30 Std\. /)

@@ -188,7 +188,7 @@ ${kopf("::after")}{content:none;display:none}
   .shell .plan-toolbar:has(>.conf-pill)>.btn-ghost{font-size:var(--fs-sm);padding:6px 12px;background:var(--flaeche);border:1px solid var(--linie);box-shadow:none}
   .shell .plan-toolbar:has(>.conf-pill)>.conf-pill{min-height:48px;margin:0;display:flex;align-items:center;justify-content:center;border-radius:14px;box-shadow:none}
   .shell .plan-toolbar:has(>.conf-pill)>.addweek{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0}
-  .shell .plan-toolbar:has(>.conf-pill)>.addweek>*{min-height:48px;height:auto;margin:0;border-radius:14px;align-self:stretch}
+  .shell .plan-toolbar:has(>.conf-pill)>.addweek>:where(.datum-feld,.btn-ghost){min-height:48px;height:auto;margin:0;border-radius:14px;align-self:stretch}
   .shell .fsearch-fbtn{display:inline-flex;flex-direction:row;align-items:center;gap:6px}
 }
 /* KOMM 08.11 : les onglets de Team (Chats · Mitteilungen) SOUS les cartes du Ressort (B1, C.rel-css) :
