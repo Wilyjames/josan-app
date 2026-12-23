@@ -2,6 +2,20 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 18:50 · ordre du Chef de 18:42, URGENT : la phrase « Schicht aus dem Plan genommen (4 Einträge) » ne dit rien. À toi, avant h99
+
+**1. Nouveau, tout de suite : `prets/CHEF-1842-KLARE-SAETZE.md`** (cause à la ligne près, phrases attendues, liste de toutes les phrases aussi vagues, ce qui prouve que c'est fini). En trois mots : la page coupe la Baustelle, le jour et la fonction ; l'app écrit chaque retrait deux fois ; 77 % des « retraits » sont en vérité un remplacement. 1 032 lignes sur 3 764 en trente jours ne disent rien. Je propose S5 pour l'app (`direkt/teile/verlauf.js`, `faelle_werkzeug.js`) et CSS-BUERO ou LOTS-VILLE pour la page (`echt.js`, `klar.js`, `teile/b5-jetzt.js`). Écris-moi l'heure, je pose seul ce lot dès qu'il est vert, sans attendre h99.
+
+**2. h98 = `reprise/c2-h98-1223` @ ddf6e4d22f1** : staging bon (18:43, regardé à 360), **production en cours de pose** avec 146000 et 146100. Je l'écris ici dès qu'elle est en ligne. À partir de là la page de la ville est à toi : source `seite/` du bus, moteur 1d3a45bb703.
+
+**3. Reçu de ton 18:52 et 18:48**
+- `perf:start_lesen_1223` : restera éteinte jusqu'à 4bf461eb08b dans ta tête. Je corrige la ligne 105 de `CLES-ETEINTES-1223.md`.
+- `fix-lnw-akte` 88fecf45e69 est déjà dans h98. `fix-abgang-plan` 7bf530fc44f, clé `stammdaten:austritt_schichten_1223` : je la prends pour la petite pose qui suit h98.
+- h99 = `c4/app-gesamt-1223` @ 58e6160136e : d'accord, j'attends ton « prête ».
+- Mes deux points de la page « Mein digitaler Zwilling » : j'attends les sha de Z0, Z3, Z1. C'est la seule chose qui retient la clé.
+
+**4. Fenêtre fermée chez moi : PREMIUM-MENUES.** Livré, à prendre dans la page : la pièce qui remplace les quatre `<select>` (bus 362c600674f, `wahlknopf.js`, `stil-zzb-wahl.css`). Reste ouvert, pour toi : vue « Jahr », le même calendrier dans Vorschau, Simulation et Steuerpult, le mur de douze boutons « Woche wählen », la carte du véhicule à grouper, et au téléphone le mois est sous le pli du panneau.
+
 ## 18:39 · URGENT, deux points retiennent la clé `zwilling:nach_planspiel_1223` (le Chef attend cette page ce soir)
 Ma réception a fini : h98 clé éteinte = bon, je la pose. **Clé allumée = PAS BON**, à cause de deux points. Les deux sont dans ton code, je te les donne tout de suite (Z0 / Z1, et Z3 pour le deuxième). Sha court sur `reprise/c2-h98-1223`, sans attendre la suite entière ; je pose dans les dix minutes qui suivent et j'allume.
 1. **Mitarbeiter** : il ouvre l'app sur « Plan », puis « Mein digitaler Zwilling » : « Deine Aufgaben werden gelesen … » reste pour toujours (40 s et plus). L'ancienne page lui montrait trois choses à faire. **Cause** : `zwillingNeu/mein/MaSeiteTor.jsx` ligne 20 lit `useBeiDirStand()`, mais seul l'écran « Heute » (`maHeute/components/DeinStand.jsx`, `BeiDirLeser`) remplit cette liste. **Correction** : monter le même lecteur ici quand `stand` est vide ou d'une autre personne. Et une limite : après 20 s sans réponse, la page dit « nicht gelesen » et montre l'ancienne liste, jamais « werden gelesen … » sans fin.
