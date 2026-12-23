@@ -25,6 +25,13 @@ directement en prod ». La Fassung du Planspiel (la ville complétée, les neuf 
 - Dans la page, rien n'est écrit en base : chaque geste est une Probe dans la page. Lohn/Projekte : manuell, auf Wunsch des Chefs.
 - La page dit de quand date sa copie des données : ce n'est pas une lecture en direct.
 
+## Sobald der direkte Rahmen mit ausgeliefert ist (`src/modules/planspielFassung/host/`)
+
+- Für die Leitung öffnet der Reiter **« Planspiel »** direkt die neue Fassung im ganzen Fenster; darunter ein kleiner Knopf
+  **« Bisherige Ansicht »** für die Stadt von vorher. Den Knopf « Neue Fassung des Planspiels öffnen » gibt es dann nicht mehr.
+- Telefon und Tablet: sichere Ränder (Notch, untere Leiste, Seiten im Querformat), die Tastatur verdeckt nichts; die
+  Zurück-Geste, der Zurück-Knopf des Browsers und Esc schließen den Rahmen, nicht den Bildschirm darunter.
+
 ## Empfehlung
 
 **Empfehlung: an** — après la pose de la migration et le dépôt des trois blocs de la version servie. Tant que les blocs ne sont

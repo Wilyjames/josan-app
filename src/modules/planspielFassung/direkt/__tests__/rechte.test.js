@@ -49,6 +49,15 @@ describe('der Bestand', () => {
   it('bedarf: jede Tabelle einmal, app_state und kv_zeilen nur Schlüssel für Schlüssel', () => {
     const b = R.bedarf([T('a', [], ['A'], ['app_state', 'schichten', 'kv_zeilen']), T('b', [], ['B'], ['schichten', 'ist_zeiten'], null, { schluessel: ['state:neu'] })]); expect(b.tabellen).toEqual(['ist_zeiten', 'schichten']); expect(b.schluessel).toContain('state:neu')
   })
+  it('die Schlüssel im Namen der Tabelle (app_state#…) zählen als Schlüssel, eine Familie mit ihrem Namen', async () => {
+    const t = T('a', [], ['A'], ['app_state#state:neu', 'app_state#plan:week:*', 'schichten', 'app_state#state:antraege']), b = R.bedarf([t]); expect(R.schluesselVon(t)).toEqual(['state:neu', 'plan:week', 'state:antraege'])
+    expect(b.tabellen).toEqual(['schichten']); expect(b.schluessel).toEqual(expect.arrayContaining(['state:neu', 'plan:week']))
+    const [e] = R.berichtMitRechten([{ name: 'a', zustand: 'fertig' }], [t], { geprueft: true, sicht: { 'state:antraege': 'zu', schichten: 'offen' } }); expect(e.nichtSichtbar).toEqual(['Anträge'])
+  })
+  it('« gesperrt » vom Socle heißt nicht sichtbar; eine Tabelle, die niemand liest, bleibt ein Fehler des Teils', () => {
+    const teile = ['a', 'b', 'c'].map((n) => T(n, n === 'c' ? ['A'] : [], [n.toUpperCase()], [])), z = R.berichtMitRechten([{ name: 'a', zustand: 'gesperrt', grund: 'Konten des Büros: verweigert' }, { name: 'b', zustand: 'gesperrt', grund: 'permission denied for table zwilling_fakten' }, { name: 'c', zustand: 'ausgelassen' }], teile, null)
+    expect(z.map((e) => [e.zustand, e.text, e.tuer || false])).toEqual([['verborgen', R.NICHT_SICHTBAR, false], ['fehler', R.NICHT_GELESEN, true], ['verborgen', R.NICHT_SICHTBAR, false]])
+  })
   it('die abgelegte Summe je Baustelle wird nur mit dem Recht auf Beträge gelesen', async () => {
     const { teil } = await import('../teile/wirtschaft.js'), gefragt = async (profil) => { const k = []; await teil.rechne({ profil, heute: '2026-12-23', einmal: async (name) => { k.push(name); return null } }); return k }
     for (const p of ['chefin', 'master']) expect(await gefragt(p), p).toEqual(['wirtschaft:true'])
@@ -61,6 +70,8 @@ describe('der Bestand', () => {
     for (const t of teile) for (const x of [...t.tabellen, ...(t.schluessel || [])].map(ort)) if (!(SUMME[t.name] || []).includes(x)) expect(PAIE.test(x.replace(/^state:/, '')), `${t.name}: ${x}`).toBe(false)
     expect(R.SCHLUESSEL.filter((k) => /lohn/i.test(k))).toEqual([])
     const W = path.resolve('src/modules/planspielFassung/direkt'), dateien = fs.readdirSync(W, { recursive: true }).filter((f) => /\.jsx?$/.test(f) && !f.includes('__tests__'))
-    for (const f of dateien) expect(/(?:from|import\()\s*["'][^"']*(\/lohn[A-Za-z]*(\.js)?|lohnsaetze|\/modules\/lohn\/)[^"']*["']/.test(fs.readFileSync(path.join(W, f), 'utf8')), f).toBe(false)
+    // lib/lohn.js : seule la fonction pure « ce statut compte-t-il ? » est admise (Teil stunde), aucune lecture de taux
+    for (const f of dateien) { const q = fs.readFileSync(path.join(W, f), 'utf8'), lo = /\bLO\.(\w+)/g; if (q.includes('/lib/lohn.js')) expect([...new Set([...q.matchAll(lo)].map((m) => m[1]))], f).toEqual(['statusWirkung']) }
+    for (const f of dateien) expect(/(?:from|import\()\s*["'][^"']*(\/lohn[A-Za-z]*(\.js)?|lohnsaetze|\/modules\/lohn\/)[^"']*["']/.test(fs.readFileSync(path.join(W, f), 'utf8').replace(/import\('[./]*\/lib\/lohn\.js'\)/g, '')), f).toBe(false)
   })
 })
