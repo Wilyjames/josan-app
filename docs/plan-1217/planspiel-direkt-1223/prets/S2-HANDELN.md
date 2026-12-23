@@ -1,3 +1,41 @@
+# PRÊT · S2-HANDELN · lot 16, « 5 ou 104 décisions », et la suite de COORD2 (23.12.2026, soir)
+
+Aucune migration ni clé neuve. Rien posé, rien allumé.
+
+| Quoi | Branche @ sha | Base |
+|---|---|---|
+| « 5 ou 104 décisions », Josan à 600 px, Diagnose | `c4/smart-josan-handeln-1223` @ `88bf39e3946` | `c4/app-gesamt-1223`, réunie |
+| « Übernehmen » de l'Einsatzleitung | `c4/s2-uebernehmen-1223` @ `a73f82831e2` | `c2/rattrapage-1223` @ 52cabbff3fd |
+| Les 36 réglages de `heute-lesen.sql` | `c4/s2-heute-lesen-1223` @ `e41cb997c77` | `c2/einstellen-1223` @ efc3af258f2 |
+
+## 5 ou 104 décisions (MA-2)
+- **Cause** : la première personne du jour mesure les faits et les envoie au serveur ; le serveur les rend aussitôt. L'écran « Entscheidungen » gardait pourtant sa vieille liste jusqu'au prochain changement du plan. Même faute dans « Wochenvorrat » et « Signale ».
+- **Maintenant** : l'écran suit seul (5, puis 173 au banc, sans un clic). Jusque-là : « Weitere Punkte sind gefunden und werden gerade übertragen. Die Zahlen oben ändern sich noch. », et Josan répond « Bisher: 5 … ».
+- **La minute d'attente** disparaît avec `zwilling:nach_planspiel_1223` (socle 17 de Z0, éteinte dans la carte H96) : l'envoi part en quelques secondes. Le menu suit avec `fix:vorwarnung_eine_zeile_1223`.
+- Preuve : `scripts/josan-handeln-1223/liste-gleich.mjs`, master et chefin, 1440 et 360 ; master à 600. 0 rouge.
+
+## Josan en sombre et à 768
+- `app-bank.mjs --dunkel --breite 768` : dix gestes et le reste, 0 rouge. `ersatz-gleich.mjs` à 768 et 1440, `ausfall-alle.mjs` à 360, dix profils : 0 rouge.
+- Trouvé et réparé : entre 431 et 620 px (téléphone couché), « Fragen » passait sous la barre du bas. Feuille critique refaite.
+
+## Diagnose
+La page du Leitwerk garde dans l'appareil la dernière visite (deux clés), l'invitation au Rundgang et l'état du calendrier. Diagnose les dénonçait comme inconnues. Inscrites ; un banc lit maintenant aussi la page livrée.
+
+## « Übernehmen » de l'Einsatzleitung
+- C2 avait déjà ouvert la porte et la page. Il manquait : Zuständigkeit et Verteilung n'étaient lues que pour la direction, et les lignes des maisons n'avaient pas leur clé (champ 18, attendu par `einst-app.js`). **Aucun changement dans `seite/`.**
+- Elle règle Fristen, Vertretung, Zuständigkeit, Verteilung. Soll, Abläufe et Motoren : « Das stellt nur der Administrator ein. », refusé aussi par le serveur.
+- Demande `planspiel:rechte_1223`, `planspiel:fassung_einstellen_1223`, `planspiel:fassung_alle_profile_1223`. Sans la première : comme hier.
+- Preuve : `einsatz-uebernehmen-live.mjs`, app montée, 1440, 390, 360 : maison, valeur, Ja, écrit au serveur, « Rückgängig » ; 0 rouge. `einsatzleitung-1223-pglite.test.js` 5 sur 5 ; 1594 tests voisins verts.
+- **Trouvé** : l'app montée ne démarrait plus sur `c2/rattrapage-1223` (213000 après 160000). L'ordre n'était corrigé que dans une des deux chaînes de bancs ; il est maintenant à un seul endroit (`scripts/lib/migrations-bootstrap.mjs`).
+
+## Les 36 réglages
+Bewertung 19, Projekte 6, Standardwerte 5, Dokument-Typen 2, Netz 3, Tagesbericht 1. Un seul SELECT en lecture seule ; par projet, type ou signal, seulement la valeur et combien de fois : ni titre ni nom. Sans la table des Standardwerte (150400), le reste se lit. Essayé sur PGlite avec des données inventées, pas sur la vraie base.
+
+## Rouges de la base, pas de moi
+Série des styles, 530 fichiers : 5965 verts, 18 rouges. Deux de moi, corrigés ; un délai dépassé, vert seul ; une clé d'`AuthGate.jsx` (`app-kopplung`) ; les 14 autres tombent pareil sur 2fb51567c5a sans mes lignes. `zwilling-signal-regler-1204` ④ aussi (un `import` neuf dans `signalRegler.js`).
+
+---
+
 # PRÊT · S2-HANDELN · lot 15 bis, « wenn … ausfällt » pareil pour tous (MA-2, défaut 3)
 
 - Branche `c4/smart-josan-handeln-1223`, sha `a133db0f257` : contient le lot 15 ci-dessous et `c4/app-gesamt-1223` @ 2a344601f4a. Aucune migration ni clé de plus.
