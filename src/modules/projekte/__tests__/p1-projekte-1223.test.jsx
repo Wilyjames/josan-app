@@ -14,18 +14,22 @@ import { STAMMDATEN_SCHALTER, stammdatenAn, stammdatenForm, stammdatenPatch } fr
 import { nachtragModell } from "../nachtragModell.js";
 import { BUDGET_BESTELLT_SCHALTER } from "../trackerSchalter1204.js";
 import * as zentrale from "../alarmZentrale.js";
-import { projektDokument } from "../export.js";
+import { projektDokument, nachtragDokument } from "../export.js";
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
 import { nachtragAutorGlocke } from "../nachtragAutor.js";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import ProjektDokumentation from "../components/ProjektDokumentation.jsx";
 import { PROJEKT_DOKU_QK } from "../projektDokuRepository.js";
+import { lvJsonLesen } from "../lvDb.js";
 import LvDbPanel from "../components/LvDbPanel.jsx";
 import NachtragModellPanel from "../components/NachtragModellPanel.jsx";
 import MehrleistungenListe from "../components/MehrleistungenListe.jsx";
 import { MEHRLEISTUNG_QK } from "../nachtragTerrain.js";
 import { zoneDazu, zonenNorm } from "../projektDoku1214.js";
+import { preisLueckeText } from "../preisLuecke.js";
+import { mengenGenehmigtAnwenden, mengenFuerEntscheid } from "../trackerStatus.js";
+import { mehrleistungBauen } from "../nachtragTerrain.js";
 import { mengeDe } from "../trackerDaten.js";
 
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); });
@@ -173,5 +177,46 @@ describe("LV einstellen", () => {
     await queryClient.fetchQuery({ queryKey: qk, queryFn: () => { throw new Error("Netz weg (erfunden)"); }, retry: false }).catch(() => null);
     const html = zeige(); queryClient.setQueryDefaults(qk, {}); queryClient.clear();
     expect(html).toContain("nicht gelesen"); expect(html).not.toContain("nm-cockpit-register");
+  });
+});
+
+describe("PDF : sans prix, pas de « 0,00 € »", () => {
+  const nr = (x) => JSON.stringify(x).replace(/\u00a0/g, " ");
+  it("Nachtrag sans montant : « noch nicht beziffert » ; avec montant : le montant", () => {
+    const d = (betrag) => nr(nachtragDokument({ projekt: { titel: "P" }, nachtrag: { nr: "N-1", typ: "frei", betreff: "x", menge: 7.5, einheit: "h", status: "erfasst", betrag } }));
+    expect(d(0)).toContain("noch nicht beziffert"); expect(d(0)).not.toContain("0,00 €"); expect(d(12.5)).toContain("12,50 €"); expect(d(12.5)).not.toContain("beziffert");
+  });
+  it("Projekt sans prix : « — » dans chaque ligne ; avec prix : les montants", () => {
+    const ist = { perioden: { kw: [{ label: "KW 1", schichten: 1, stunden: 8, verbraucht: 0 }] }, schichten: 1, gesamtStunden: 8, verbraucht: 0 };
+    const d = (ohnePreis) => nr(projektDokument({ projekt: { titel: "P" }, ist, budget: { gesamt: 100, verbraucht: 0, rest: 100, ohnePreis } }));
+    expect(d(true)).not.toContain("0,00 €\"]"); expect(d(false)).toContain("0,00 €");
+  });
+});
+
+it("LV-Import : une somme fausse se lit à l'allemande", () => {
+  const doc = { gNummer: "G016123456", projekt: "Übung", titel: [{ oz: "01.01", bez: "P", positionen: [{ oz: "01.01.0010", kurztext: "x", einheit: "h", menge: "1.250,5", ep: "12,34", gb: "999,99" }] }] };
+  expect(lvJsonLesen(doc).fehler.join().replace(/\u00a0/g, " ")).toContain("15.431,17 € ≠ GB 999,99 €");
+});
+
+it("une partie des heures sans prix se dit, à l'écran comme au PDF ; tout ou rien : pas cette phrase", () => {
+  expect(preisLueckeText({ ohnePreisStunden: 2655, ohnePreis: false })).toMatch(/^2\.655 Std\. ohne Preis/);
+  expect(preisLueckeText({ ohnePreisStunden: 0, ohnePreis: false })).toBe(null); expect(preisLueckeText({ ohnePreisStunden: 8, ohnePreis: true })).toBe(null); expect(preisLueckeText(null)).toBe(null);
+  const pdf = JSON.stringify(projektDokument({ projekt: { titel: "P" }, ist: { perioden: { kw: [] } }, budget: { gesamt: 1, verbraucht: 1, rest: 0, ohnePreisStunden: 4.5, ohnePreis: false } }));
+  expect(pdf).toContain("4,5 Std. ohne Preis");
+});
+
+describe("un nombre tapé à l'allemande : « 1.250 » vaut mille deux cent cinquante", () => {
+  const n = (menge) => ({ positionen: [{ nr: "01.01.0010", preis: 1, menge }] });
+  it("Menge genehmigt", () => {
+    const g = (v) => mengenGenehmigtAnwenden(n(5000), { "01.01.0010": v })[0].mengeGenehmigt;
+    expect(g("1.250")).toBe(1250); expect(g("1.250,5")).toBe(1250.5); expect(g("7,25")).toBe(7.25); expect(g("7.5")).toBe(7.5); expect(g(0)).toBe(0);
+    expect(() => g("abc")).toThrow(); expect(() => g("-1")).toThrow();
+  });
+  it("la Menge demandée, proposée d'avance, revient telle quelle (trois décimales comprises)", () => {
+    for (const m of [1.125, 1000.5, 2520, 0.5]) expect(mengenGenehmigtAnwenden(n(m), mengenFuerEntscheid(n(m)))[0].mengeGenehmigt).toBe(m);
+  });
+  it("Mehrleistung depuis le Kasten", () => {
+    const b = (menge) => mehrleistungBauen({ menge, einheit: "h", beschreibung: "x", baustelle: "B" }, { id: "m" }).menge;
+    expect(b("1.250")).toBe(1250); expect(b("2,5")).toBe(2.5); expect(() => b("viel")).toThrow();
   });
 });

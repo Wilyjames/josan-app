@@ -21,7 +21,7 @@ import { frage } from "../../../lib/frage.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { projekteRepository } from "../repository.js";
 import { schreibGeste } from "../eingabe.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js"; import { NACHTRAG_KEY } from "../logic.js";
-import { nachtragNaechste } from "../nachtrag.js";
+import { nachtragNaechste } from "../nachtrag.js"; import { betreffAnzeige } from "../kandidatenGruppen.js";
 import { mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";
 import { modellStand, modellSchritte, ntAntragZuNachtrag, naechsteNtNr, MODELL_STATUS, brutto, preiseFixFuer, modellStatus } from "../nachtragModell.js";
 import { LnErfassen, LnRechnungNrFeld, RechnungsSchluesselFeld } from "./LvLosePanel.jsx";   // revue M3 (M2) : les saisies de LosBlock, réutilisées
@@ -197,7 +197,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
     if (g.entscheiden) {
       const wirkung = g.nach === MODELL_STATUS.GENEHMIGT ? tt("Menge und Budget des Loses steigen um die genehmigte Menge.")
         : g.nach === MODELL_STATUS.ABGELEHNT ? tt("Der Nachtrag zählt nur noch als abgelehnt.") : tt("Der genehmigte Nachtrag wird storniert: Menge und Budget des Loses sinken wieder.");
-      const sicher = await frage({ titel: tt("Bist du sicher?"), text: `${ntNr} · ${clean(n.betreff)} — ${betragModell(n)}`,
+      const sicher = await frage({ titel: tt("Bist du sicher?"), text: `${clean(n.betreff).startsWith(ntNr) ? clean(n.betreff) : `${ntNr} · ${betreffAnzeige(clean(n.betreff))}`} — ${betragModell(n)}`,
         details: (mengenGenehmigt ? `${tt("Betrag genehmigt netto")}: ${euro(betragGenehmigtVorschau(kartenSicht(n), mengenGenehmigt))}\n\n` : "") + wirkung + (notiz ? `\n\n${tt("Grund der Entscheidung")}: ${notiz}` : ""),
         gefahr: g.nach !== MODELL_STATUS.GENEHMIGT, okLabel: tt(GESTE_WORT[g.nach] || g.nach) });
       if (!sicher) return;

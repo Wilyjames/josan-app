@@ -11,7 +11,7 @@
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react"; import DatumFeld from "../../../components/DatumFeld.jsx"; import AbrufRechnungVorschlag from "./AbrufRechnungVorschlag.jsx";
 import { tt } from "../../../i18n.js";
-import { euro, clean } from "../../../lib/format.js";
+import { euro, clean, zahlAusDe } from "../../../lib/format.js";
 import { losFarbe } from "../trackerEinstellungen.js";
 import { pct1, mengeDe, tagDe, statusKlasse, lnFeldPatch, lnZeileEntfernenPatch } from "../trackerDaten.js"; import { lnZeileKorrigierenAn } from "../trackerSchalter1204.js"; import { lnMengenAusEingabe } from "../eingabe.js"; import { rechnungBezahltAn } from "../../ln/rechnungBezahlt.js";   // M40-W2 C4-D6a : clé, lecture des Mengen · L3 v2 (C12) : AN → « Bezahlt am » se lit dans la Zuordnung
 import "./trackerStil.js";   // tracker.css + trackerLoseVergleich.css, posées dans <head> (MAX_ASSETS, train 37)
@@ -122,7 +122,7 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
   if (!t) return <div className="hint" data-testid="tracker-los-leer">{tt("Los ohne Tracker-Daten.")}</div>;
   const k = t.kpi; const abrufe = los.abrufe || [];
   const setze = (index, feld) => async (v) => {
-    try { setFehler(""); if (onSpeichern) await onSpeichern(lnFeldPatch(los.id, index, feld, feld === "rechnungBrutto" && v !== "" ? Number(String(v).replace(",", ".")) : v)); }
+    try { setFehler(""); if (onSpeichern) await onSpeichern(lnFeldPatch(los.id, index, feld, feld === "rechnungBrutto" && v !== "" ? (zahlAusDe(v) ?? NaN) : v)); }   // P1 23.12 : « 1.250 » entrait comme 1,25 €, « 1.250,50 » était refusé
     catch (e) { setFehler(klartextBreit(String((e && e.message) || e))); }
   };
   const korrAn = !!(darf && onSpeichern && lnZeileKorrigierenAn());
