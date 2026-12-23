@@ -8,7 +8,8 @@ import { NACHFASS_FALL } from "../nachfassen.js";
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../nachfassenRepository.js";
 import { nachfassBlatt, nachfassVon } from "../qmTafel.js";
 
-export default function QmNachfassen({ fall, onZu, onSatz }) {
+export default function QmNachfassen({ fall = null, ...rest }) { return fall ? <Frage key={fall.id} fall={fall} {...rest} /> : null; }
+function Frage({ fall, onZu, onSatz }) {
   const [zuletzt, setZuletzt] = useState(null);
   useEffect(() => { let da = true; nachfassenRepository.letzterRegard(NACHFASS_FALL, fall.id).then((t) => { if (da) setZuletzt(t); }, () => {}); return () => { da = false; }; }, [fall.id]);
   const los = async () => {

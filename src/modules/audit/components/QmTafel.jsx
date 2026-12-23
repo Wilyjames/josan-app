@@ -74,5 +74,5 @@ export default function QmTafel({ welt = null, profil = "qm", jetzt = Date.now }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- une boîte lue une fois, quand la liste est arrivée
     if (f && darf && kannNachfassen(f, profil)) setFrage(f); else setMeldung({ ok: false, text: !f ? "Dieser Fall steht nicht mehr in deiner Liste." : !darf ? "Keine Berechtigung zum Nachfassen." : "Für diesen Fall gibt es kein anderes Profil zum Erinnern." });
   }, [fertig, q, darf, profil]);
-  return <><QmTafelSicht nachfassen={darf ? setFrage : null} spaeter={spaeter} leitwerk={q} heute={heute} profil={profil} laedt={laedt && !zuLange} teilweise={teilweise} meldung={meldung} oeffnen={oeffnen} />{frage ? <QmNachfassen fall={frage} onZu={() => setFrage(null)} onSatz={setMeldung} /> : null}</>;
+  return <><QmTafelSicht nachfassen={darf ? setFrage : null} spaeter={spaeter} leitwerk={q} heute={heute} profil={profil} laedt={laedt && !zuLange} teilweise={teilweise} meldung={meldung} oeffnen={oeffnen} /><QmNachfassen fall={frage} onZu={() => setFrage(null)} onSatz={setMeldung} /></>;
 }
