@@ -37,10 +37,12 @@ function Zeile({ z, erste, onGehZu }) {
     </li>);
 }
 
-/** Le rendu seul (bancs, Planspiel) : `t` = ce que rend `profilTag`. */
-export function ProfilTagAnsicht({ t, onGehZu = null, onAuftrag = null, oben = false }) {
+/** Le rendu seul (bancs, Planspiel) : `t` = ce que rend `profilTag`.
+ *  `unterListe` (S5-LAGE) : posé sous « Was jetzt bei dir liegt » ; ce qui vient de la file y est déjà, il ne se redit pas ici. */
+export function ProfilTagAnsicht({ t: t0, onGehZu = null, onAuftrag = null, oben = false, unterListe = false }) {
   useInsertionEffect(() => { profilTagStil(); }, []);
-  if (!t) return null;
+  if (!t0) return null;
+  const t = unterListe ? { ...t0, zuerst: null, zeilen: t0.zeilen.filter((z) => !(z.art === "offen" && z.regeln)) } : t0;
   const abend = t.phase === "abend";
   const offen = t.zeilen.filter((z) => z.art === "offen" && !z.stand), stand = t.zeilen.filter((z) => z.art === "offen" && z.stand);
   const gut = t.zeilen.filter((z) => z.art === "gut");
@@ -49,7 +51,7 @@ export function ProfilTagAnsicht({ t, onGehZu = null, onAuftrag = null, oben = f
   return (
     <section className="pt" data-anker="profil.tag" data-oben={oben ? "" : undefined} data-phase={t.phase} aria-labelledby="pt-t">
       <div className="pt-kopf">
-        <h3 id="pt-t">{tt(abend ? "Dein Abend" : "Heute zuerst")}</h3>
+        <h3 id="pt-t">{tt(abend ? "Dein Abend" : unterListe ? "Dein Tag" : "Heute zuerst")}</h3>
         <span className="pt-leise">{abend ? `${tt("Blick auf")} ${tagKurz(t.tag)}` : tagKurz(t.tag)}</span>
       </div>
       {e ? (
@@ -66,7 +68,7 @@ export function ProfilTagAnsicht({ t, onGehZu = null, onAuftrag = null, oben = f
         {offen.map((z) => <Zeile key={z.id} z={z} erste={!z0 && z.id === t.ersteZeile} onGehZu={onGehZu} />)}
         {stand.map((z) => <Zeile key={z.id} z={{ ...z, ton: "ok" }} onGehZu={onGehZu} />)}
       </ul> : null}
-      {!z0 && !offen.length && !t.nichtGelesen.length ? <p data-anker="profil.tag.nichts">{tt(abend ? "Für morgen ist nichts offen." : "Heute wartet nichts auf dich.")}</p> : null}
+      {!unterListe && !z0 && !offen.length && !t.nichtGelesen.length ? <p data-anker="profil.tag.nichts">{tt(abend ? "Für morgen ist nichts offen." : "Heute wartet nichts auf dich.")}</p> : null}
       {t.nichtGelesen.length ? <p className="pt-leise" data-anker="profil.tag.nicht-gelesen">{tt("Nicht gelesen")}: {t.nichtGelesen.map((w) => tt(w)).join(" · ")}</p> : null}
       {gut.length ? <details data-anker="profil.tag.gut">
         <summary>{tt("Geprüft, nichts zu tun für dich")} ({gut.length})</summary>
@@ -88,7 +90,7 @@ function listeSicher(profil, jetzt) {
 
 /** Dans la Lage : lit le cache, calcule, montre. `plan` : la porte de la coque qui rend le plan, les Stammdaten et les Anträge
  *  (celle du Vorausblick ; absente : ces lignes disent « nicht gelesen »). Le monde et le Kompass viennent de `lageFuer`. */
-export default function ProfilTag({ drole, lage, plan = null, radar, jetzt, onGehZu }) {
+export default function ProfilTag({ drole, lage, plan = null, radar, jetzt, onGehZu, unterListe = false }) {
   const q = useProfilQuellen({ profil: drole, an: true });
   const { weeks, sd, antraege } = (typeof plan === "function" && plan()) || {};
   const { welt, ketten, varianten, lektionen } = lage.profilWelt || {};
@@ -101,5 +103,5 @@ export default function ProfilTag({ drole, lage, plan = null, radar, jetzt, onGe
   // eslint-disable-next-line react-hooks/exhaustive-deps
   [q, welt, weeks, sd, antraege, erlaubt, drole, minute, radar && radar.score, offen, Array.isArray(ketten) ? ketten.length : -1, auftraege && auftraege.offen, Array.isArray(lektionen) ? lektionen.length : -1]);
   const auftrag = onGehZu && erlaubt.includes("assistent") ? (satz) => { startFrageLegen(satz); onGehZu({ view: "assistent", anker: null }); } : null;
-  return <ProfilTagAnsicht t={t} onGehZu={onGehZu} onAuftrag={auftrag} oben={drole !== "chefin" && drole !== "master"} />;
+  return <ProfilTagAnsicht t={t} onGehZu={onGehZu} onAuftrag={auftrag} oben={!unterListe && drole !== "chefin" && drole !== "master"} unterListe={unterListe} />;
 }
