@@ -2,7 +2,7 @@
 //  P4-LN-AUTO (23.12.2026) — UNE SEULE PIÈCE, DU PLAN À LA FACTURE, SANS SAISIE EN DOUBLE. DONNÉES INVENTÉES.
 //  Plan sans Sakra → LN né avec son numéro → signature du bureau → Freigabe → retour signé → Annahme → facture permise au Kasten
 //  → Abruf proposé avec les quantités du LN → numéro de facture proposé. Vraies portes de l'app, magasin en mémoire.
-//  P4_DOK=<fichier> range le document libéré : l'essai SQL (ln_mail_lns) lit alors la fiche que l'app a écrite.
+//  P4_DOK=<fichier> range le document avant et après la Freigabe : scripts/p4-ln-auto-1223/assemblage.pglite.mjs l'envoie (faux Microsoft).
 // ============================================================
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { emptyBlock } from "../../lib/woche.js";
@@ -85,11 +85,16 @@ describe("P4 · du plan à la facture", () => {
     expect(s.refus).toBeUndefined();
     // signé par le bureau n'est pas « versendet » : la Lage nomme la Freigabe qui manque
     expect(await lage()).toEqual(["buero_freigabe_fehlt", expect.stringContaining("Prüfen und freigeben")]);
+    const vorher = await lies();
     expect((await A.freigeben(dok.id, { von: WER, einsaetze: [], empfaenger: [] })).refus).toBeUndefined();
     const frei = await lies();
     expect((await lage())[0]).toBe("buero_freigegeben");
     expect((await lage())[1]).not.toContain("freigeben");
-    if (process.env.P4_DOK) (await import("node:fs")).writeFileSync(process.env.P4_DOK, JSON.stringify([frei]));
+    if (process.env.P4_DOK) {   // avant, après, et le PDF de la Freigabe tel que rangé par l'app : la suite se joue avec la fonction de bord (scripts/p4-ln-auto-1223)
+      const datei = (frei.entscheidungen.find((e) => e.art === "freigabe").nachher || {}).dateiId || frei.ausgabe.dateiId;
+      const pdf = await window.storage.get(`file:${datei}`); expect(pdf, "PDF de la Freigabe rangé").toBeTruthy();
+      (await import("node:fs")).writeFileSync(process.env.P4_DOK, JSON.stringify({ projekt: P_BUERO, vorher, frei, datei, pdf: pdf.value }));
+    }
 
     const { abrufVorschlaegeFuerProjekt, abrufAusVorschlag, abrufHinzufuegen } = await import("../../lib/lv/lnAbrufTabelle.js");
     const [v] = abrufVorschlaegeFuerProjekt(P_BUERO, await A.liste());
