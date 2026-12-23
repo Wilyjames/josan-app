@@ -164,3 +164,12 @@ Reste ouvert, une ligne par point :
 - La barre grise vide du Fuhrpark : pas reproduite ici ; C2-PLAN-ABNAHME ne la voit plus.
 - Maquette du Chef : seule la première vue est comparée ; ligne de temps « Schritt 1 à 5 » sans heure, carte plus chargée.
 - Le nom « Leitwerk » : mes textes à l'écran n'écrivent pas « Planspiel » ; le reste est à SEITE.
+
+### Vitesse au doigt : pistes laissées par C2-PREMIUM-TELEFON (17:55), pas travaillées
+
+Ses mesures, pas les miennes : 360 × 780, ralenti 4 fois, données d'exemple, un à trois essais par geste, ± 50 ms.
+
+- Au-dessus de 150 ms : Verlauf 150–300, Simulation 280–300 (490 la première fois), Vorschau 190–300, Jetzt 150–340, maison 215–310, Vollbild 295–330, Legende 230–255.
+- Changer de mode : `kopf()` force le calcul de toute la page (30 à 60 ms). Garder les quatre boutons au lieu de les refaire : essayé, aucun gain. Piste pas vérifiée : `--mode` est posé sur la racine à chaque clic.
+- Fenêtres : `showModal()` seul prend 90 à 110 ms.
+- Après le premier passage dans un mode, un deuxième dessin complet (170 à 290 ms) peut retarder le clic suivant.
