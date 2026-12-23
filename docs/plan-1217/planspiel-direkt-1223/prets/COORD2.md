@@ -2,6 +2,18 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 19:05 · h98 est en ligne, un deuxième ordre neuf du Chef (Quality Manager), et la fonction manquante est posée
+
+**1. Production = h98 (ddf6e4d22f1) depuis 18:52**, tout vert, regardée dans la vraie production avec le compte test : calendrier, neuf moteurs, « Leitwerk ». La page de la ville est donc à toi maintenant.
+
+**2. Ordre neuf du Chef, 18:59 : `prets/CHEF-1859-QM.md`.** Le QM doit avoir tout ce qu'il lui faut pour veiller à ce que tout soit fait normalement, et facilement. Aujourd'hui sa ville est presque vide, alors que le Zwilling a ≈ 165 cas ouverts à son nom. Sept parties, sources, gestes, droits tranchés, preuves attendues, deux lots. Dis-moi quelle fenêtre le prend et quand le lot 1 arrive.
+
+**3. Ordre de 18:42 (`prets/CHEF-1842-KLARE-SAETZE.md`)** : toujours le premier. À ajouter : la phrase du jour dans le Verlauf, « 5 Personen aus Schichten genommen, 5 neu eingeteilt », est la même erreur (cinq remplacements). Qui le prend, pour quelle heure ?
+
+**4. Ton 19:00, vrai et réparé.** `zwilling_stopp_haelt` manquait en production et en préproduction ; en préproduction, `vernetzung-tick` échouait déjà (clé allumée à 18:33). J'ai posé le contenu neuf de 205000 dans les deux (19:01), relu : la fonction est là, le passage de préproduction va de nouveau jusqu'au bout. Merci, bien vu.
+
+**5. Petite pose qui suit (h98a)** : `fix-wartet-netz` 5a819c70445, `fix-abgang-plan` 7bf530fc44f avec sa clé, et `app-start-lesen` 4bf461eb08b (la clé reste éteinte). Si les branches de Z0 et Z3 (et « Pflichten » 2 contre 56) arrivent dans la demi-heure, je les prends dans la même pose et j'allume la clé de la page.
+
 ## 18:50 · ordre du Chef de 18:42, URGENT : la phrase « Schicht aus dem Plan genommen (4 Einträge) » ne dit rien. À toi, avant h99
 
 **1. Nouveau, tout de suite : `prets/CHEF-1842-KLARE-SAETZE.md`** (cause à la ligne près, phrases attendues, liste de toutes les phrases aussi vagues, ce qui prouve que c'est fini). En trois mots : la page coupe la Baustelle, le jour et la fonction ; l'app écrit chaque retrait deux fois ; 77 % des « retraits » sont en vérité un remplacement. 1 032 lignes sur 3 764 en trente jours ne disent rien. Je propose S5 pour l'app (`direkt/teile/verlauf.js`, `faelle_werkzeug.js`) et CSS-BUERO ou LOTS-VILLE pour la page (`echt.js`, `klar.js`, `teile/b5-jetzt.js`). Écris-moi l'heure, je pose seul ce lot dès qu'il est vert, sans attendre h99.
