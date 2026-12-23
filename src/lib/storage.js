@@ -225,7 +225,7 @@ const spiegelStandLesen=(k)=>{
 //  Les comptes, invitations et préférences d'interface restent réels.
 // ============================================================
 let GLOBAL_DEMO=false;
-export function setGlobalDemo(v){GLOBAL_DEMO=!!v;}   /* 04.11.2026 · AUD-X-003 (lot perf-transverse) — lib/rohLesung.js : les lectures d'un même instant partent groupées, une clef en vol n'est pas relue ; allumé par main.jsx (`lesenBuendeln(true)`), éteint par défaut */ let lesenGebuendelt=false,ROH_BUENDEL=null; export function lesenBuendeln(an=true){lesenGebuendelt=!!an;if(!an)ROH_BUENDEL=null;} export function leseImFlugVergessen(rohKey){if(ROH_BUENDEL)ROH_BUENDEL.vergessen(typeof rohKey==="string"&&rohKey?echteKey(rohKey):null);} function rohBuendel(){if(!ROH_BUENDEL)ROH_BUENDEL=rohLeseBuendel({einzeln:(k)=>mitLeseFrist((signal)=>window.storage.get(k,true,{signal}),k),viele:(ks)=>mitLeseFrist((signal)=>window.storage.getViele(ks,{signal}),ks[0]+"…"),max:Number(window.storage.VIELE_MAX)||60,geschriebenSeit:(k,t)=>seitherGeschrieben(k,t)});return ROH_BUENDEL;}
+export function setGlobalDemo(v){GLOBAL_DEMO=!!v;}   /* 04.11.2026 · AUD-X-003 (lot perf-transverse) — lib/rohLesung.js : les lectures d'un même instant partent groupées, une clef en vol n'est pas relue ; allumé par main.jsx (`lesenBuendeln(true)`), éteint par défaut */ let lesenGebuendelt=false,ROH_BUENDEL=null; export function lesenBuendeln(an=true){lesenGebuendelt=!!an;if(!an)ROH_BUENDEL=null;} export function leseImFlugVergessen(rohKey){if(ROH_BUENDEL)ROH_BUENDEL.vergessen(typeof rohKey==="string"&&rohKey?echteKey(rohKey):null);} function rohBuendel(){if(!ROH_BUENDEL)ROH_BUENDEL=rohLeseBuendel({einzeln:(k)=>mitLeseFrist((signal)=>window.storage.get(k,true,{signal}),k),viele:(ks)=>mitLeseFrist((signal)=>window.storage.getViele(ks,{signal}),ks[0]+"…"),max:Number(window.storage.VIELE_MAX)||60,geschriebenSeit:(k,t)=>seitherGeschrieben(k,t),vorn:ketteVorn});return ROH_BUENDEL;}
 export function istGlobalDemo(){return GLOBAL_DEMO;}
 const GLOBAL_DEMO_PREFIX="demo:";
 // Bloc 27c (audit 06.08) : `foto:` MANQUAIT — une photo de profil changée
@@ -3669,3 +3669,6 @@ export function neueInDerSchlange(rohKey,liste,feld){
   const b=basisLesen()[key];const alt=new Set(typeof b==="string"?felder(lies(b)):[]);
   return felder(lies(e.json)).filter((x)=>!alt.has(x)).join("|");
 }
+/** K11 23.12.2026 — ce que la Kette der Stunde attend en haut de la Lage part dans son propre groupe (rohLesung.js ⑤) ; monatsabschluss (ses parts viennent en deux temps) seul. Clé AUS : null, les groupes d'hier. */
+const KETTE_VORN=[new Set(["state:ln","state:ist","state:projekte","state:rechnreg","state:rechnungzuordnung","state:nachtraege","state:durchfuehrung","state:anwesen","app:stammdaten"]),new Set(["state:monatsabschluss"])];
+function ketteVorn(){try{return gewonnenSchalterAn("josan:zwilling_eins_1223")===true?KETTE_VORN:null;}catch{return null;}}

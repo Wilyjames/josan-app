@@ -10,6 +10,7 @@
 export const LEITSTAND = "src/modules/zwillingRegler/leitstand/Leitstand.jsx";
 
 export const LEITSTAND_ERGAENZUNGEN = Object.freeze([
+  { lot: "K11-KETTE", zeile: 339, neu: ", zuerst: teil === \"oben\" });", alt: " });" },   // laden.js : la Kette entière dès que ses sources sont lues
   { lot: "S5-LAGE", zeile: 339, neu: " const zuerst = useZuerst(heute, drole, !!daten || teil !== \"oben\");", alt: "" },   // zuerst1223.js : ce qui est lu, d'abord
   { lot: "S5-LAGE", zeile: 350, neu: " import { useZuerst } from \"./zuerst1223.js\";", alt: "" },
   { lot: "S5-LAGE", zeile: 337, neu: ", teil = null } = {})", alt: " } = {})" },

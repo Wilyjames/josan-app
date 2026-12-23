@@ -7,7 +7,7 @@
 //  Le calcul est celui de l'écran (leitstandRechnen) ; ce qui demande une autre source (Soll, Engpass, Verlust à juger) attend.
 //  AUS : `zuerstFuer` rend null, laden.js lit comme hier.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { flushSync } from "react-dom";
 import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";
 import { weltAbwarten, wochenGefallen } from "../../../lib/lesungVollstaendig1222.js";
 
@@ -26,7 +26,7 @@ export function zuerstFuer(heute, profil, { an = zwillingEinsAn, abwarten = welt
     if (!Array.isArray(da.weeks) || !da.lv || !Array.isArray(da.lv.projekte) || gefallen(da.weeks, heute).length) return;
     if ((await abwarten()).length) return;
     STAND.clear(); STAND.set(schluessel(heute, profil), { weeks: da.weeks, projekte: da.lv.projekte, stand: jetzt() });
-    for (const f of [...HOERER]) f();
+    flushSync(() => { for (const f of [...HOERER]) f(); });   // K11 : dessiné avant les compteurs du menu, que les mêmes lectures réveillent
   };
   return (nom, p) => { Promise.resolve(p).then((w) => { da[nom] = w; return pruefen(); }).catch(() => {}); return p; };
 }
