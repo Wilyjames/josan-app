@@ -14,12 +14,13 @@ const HELFER = () => {
   /* Eine Liste von Ursachen (c7-zahlen.js): jede einmal öffnen, ihre Zeilen zusammenzählen */
   const zeilen = async () => { const l = [...f.querySelectorAll('.staur')].map(b => b.dataset.do); if (!l.length) return seiten(); let n = 0; for (const d of l) { const b = [...f.querySelectorAll('.staur')].find(x => x.dataset.do === d); if (!b.classList.contains('auf')) { b.click(); await warte(15); } n += await seiten(); } return n; };
   /* Was steht hinter dieser Zahl? */
-  const dahinter = async hol => { zu(); await warte(40); const b = hol(), wert = zahl((b.querySelector('b') || b).textContent), was = b.innerText.replace(/\s+/g, ' ').trim(), em = b.querySelector('em'), ei = /^\s*(?:Std|%)/.test((b.querySelector('b') || b).textContent.replace(/^[\d.,\s]+/, '')) ? zahl(em && em.textContent) : wert; b.click(); await warte(130); if (!f.open) return { was, wert, fehlt: 'kein Fenster' };
+  const dahinter = async hol => { zu(); await warte(40); const b = hol(), wert = zahl((b.querySelector('b') || b).textContent), was = b.innerText.replace(/\s+/g, ' ').trim(), em = b.querySelector('em'), ei = /^\s*(?:Std|%)/.test((b.querySelector('b') || b).textContent.replace(/^[\d.,\s]+/, '')) ? zahl(em && em.textContent) : wert; const ort = (/^haus:(.+)$/.exec(b.dataset.do) || [])[1]; b.click(); await warte(130); if (!f.open && ort && S.haus === ort) { act('raus'); await warte(130); return { was, wert, haus: ort }; }   /* „Engpass“ zeigt keine Liste, sondern führt in das Haus dieses Bahnhofs */
+    if (!f.open) return { was, wert, fehlt: 'kein Fenster' };
     const h = f.querySelector('h2').textContent, l = f.querySelector('.zliste'), g = f.querySelector('.gemeint'), ng = /Einträge sind in dieser Lesung nicht dabei|hier keine Liste/.test(f.innerText); let n = null; if (l) n = await zeilen(); return { was, wert, ei, h, n: n != null ? n : f.querySelectorAll('[data-do^="fallId:"]').length && /Fälle/.test(h) ? f.querySelectorAll('[data-do^="fallId:"]').length : /In Gefahr/.test(h) ? f.querySelectorAll('.liste .zeile').length : null, dn: l ? +l.dataset.n : null, gem: g ? zahl(g.textContent) : '', ng, zeilen: f.querySelectorAll('.liste .zeile, .liste button').length }; };
   window.T23 = { $, warte, f, zahl, zu, zeilen, dahinter };
 };
 /* stimmt die Zahl mit dem überein, was sich öffnet? */
-const passt = q => { if (q.fehlt) return false; if (q.gem) return q.gem === q.wert; if (q.n != null) return (q.dn == null || q.n === q.dn) && (String(q.n) === q.ei || String(q.n) === q.wert || q.h.replace(/\./g, '').includes(q.wert)); return q.ng || !q.wert || (q.wert === '0' && /^0 /.test(q.h)); };
+const passt = q => { if (q.fehlt) return false; if (q.haus) return true; if (q.gem) return q.gem === q.wert; if (q.n != null) return (q.dn == null || q.n === q.dn) && (String(q.n) === q.ei || String(q.n) === q.wert || q.h.replace(/\./g, '').includes(q.wert)); return q.ng || !q.wert || (q.wert === '0' && /^0 /.test(q.h)); };
 await probe('test-23-stadt', process.argv[2], async (T) => {
   await T.js(HELFER); const anfang = await T.js(() => ({ p: S.profil, f: S.fall }));
   // --- A · Kacheln aller Profile

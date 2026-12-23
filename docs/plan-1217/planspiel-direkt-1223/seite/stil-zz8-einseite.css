@@ -8,3 +8,8 @@
 #fenster .fadl.eskz{grid-template-columns:auto minmax(0,1fr) auto}.eskz strong{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--txt)}
 /* Legende: ein flaches Zeichen (Plan) wird unten nicht abgeschnitten */
 .lz svg{overflow:visible}
+/* Ziel im Vergleich, Darf er das? (pruefgang.js) */
+.pgv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--a3);padding:10px 0 14px}.pgv b,.pgv small{display:block}.pgv b{font-size:14px;line-height:20px;font-weight:500}.pgv small{font-size:12.5px;line-height:18px;color:var(--txt2)}
+.pgv strong{font-size:20px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}.pgv i{position:absolute;left:0;right:0;bottom:4px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--t) var(--p),#ffffff12 var(--p))}
+.pge b{color:var(--t)}.pgl{margin:var(--a3) 0;padding:0;list-style:none;counter-reset:pg}.pgl li{position:relative;counter-increment:pg;padding:0 0 14px 40px}.pgl li::before{content:counter(pg);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--t);font-size:13px;line-height:26px;font-weight:600;text-align:center;color:var(--txt)}
+.pgl li:not(:last-child)::after{content:"";position:absolute;left:12px;top:30px;bottom:4px;width:2px;background:#ffffff1c}.pgl b{display:block;font-size:14px;line-height:24px;font-weight:600}.pgl span{display:block;font-size:14px;line-height:20px;color:var(--txt2)}
