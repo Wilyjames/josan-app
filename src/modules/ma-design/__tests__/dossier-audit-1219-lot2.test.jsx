@@ -104,7 +104,8 @@ const BASIS = "b1eebe51f3";
 const DATEIEN = ["src/modules/chat/hooks.js", "src/modules/chat/components/MaChatSchichten.jsx",
   "src/modules/maTeamB1/TeamFil.jsx", "src/modules/maTeamB1/DispoFaden.jsx", "src/modules/antraege/components/SonstigeAntraegeBereich.jsx"];
 // MA-TELEFON 23.12 : « wartet auf Netz » dans la bulle (WartetAufNetz) et la clé du fil qu'elle lit (kvKey) — ces lignes seules
-const MA_TELEFON = /WartetAufNetz|kvKey/;
+// · le message tapé pendant l'envoi reste dans le champ (brouillonNachSenden, « Die vorige Nachricht geht noch raus »)
+const MA_TELEFON = /WartetAufNetz|kvKey|brouillonNachSenden\(n\.text|Die vorige Nachricht geht noch raus/;
 describe("④ AUS à l'octet · forme des fichiers touchés (lot 2)", () => {
   it("même nombre de lignes qu'à b1eebe51f3 ; chaque ligne changée porte la clé", () => {
     try { execFileSync("git", ["cat-file", "-e", BASIS], { cwd: WURZEL, stdio: "ignore" }); } catch { return; }
