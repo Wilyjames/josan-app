@@ -34,6 +34,7 @@ export const AUFTRAG_PORTEN = Object.freeze({
   rueckgaengig: (a) => rpc("zwilling_auftrag_rueckgaengig", a),
   rueckReservieren: (a) => rpc("zwilling_auftrag_rueckgaengig_reservieren", a),   // RACCORD C1 §2 : appelées seulement clé AN
   rueckAbschliessen: (a) => rpc("zwilling_auftrag_rueckgaengig_abschliessen", a),
+  reservieren: (a) => rpc("zwilling_auftrag_reservieren", a),   // P3 (23.12) : gestes `reservieren` seulement (projekte)
   jaVersion: (a) => rpc("zwilling_auftrag_ja_version", a),   // fix:v2_ja_veraltet_1220 : appelées seulement clé AN (migration écrite)
   jaEntwerten: (a) => rpc("zwilling_auftrag_ja_entwerten", a),
 });
@@ -82,6 +83,8 @@ export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORT
   if (!auftrag || auftrag.status !== "faellig") return { lief: false, grund: "nicht_faellig" };
   const g = gesteVon(auftrag.geste);
   if (!g || !g.ausfuehren) { await porten.erledigt({ p_id: auftrag.id, p_ok: false, p_ergebnis: { fehler: "ohne_ausfuehrer" } }); return { lief: false, grund: "ohne_ausfuehrer" }; }
+  if (g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : l'ordre reste « faellig » pour une session qui a le droit
+  if (g.reservieren) { const v = typeof porten.reservieren === "function" ? await porten.reservieren({ p_id: auftrag.id }) : null; if (!v || v.fehler) return { lief: false, grund: "vergeben", code: v ? v.code : "" }; }   // P3 : deux postes ouverts → un seul exécute ; migration absente → rien
   let ergebnis;
   try { ergebnis = await alsZwilling(() => g.ausfuehren(auftrag.entwurf || {}, ctx)); }   // LOT 56 : ce que fait le Zwilling ne repasse pas par le pont
   catch { await porten.erledigt({ p_id: auftrag.id, p_ok: false, p_ergebnis: { fehler: "ausfuehren" } }); return { lief: false, grund: "fehler" }; }
@@ -95,9 +98,19 @@ function endeMelden(auftrag, porten) {
   if (!ereignisAn()) return;
   Promise.resolve().then(() => ablaufEndeMelden(auftrag, porten)).catch(() => {});
 }
+/** Le geste demande-t-il à être lu avant le Ja ? null = continuer ; sinon le Ja ne part pas. Une lecture qui tombe = pas de Ja. */
+async function vorJaFragen(auftrag, ctx) {
+  const g = gesteVon(auftrag && auftrag.geste);
+  if (!g || !g.vorJa) return null;
+  let r; try { r = await g.vorJa((auftrag && auftrag.entwurf) || {}, ctx); } catch { r = null; }
+  if (r && r.ja === true) return null;
+  return { lief: false, grund: (r && r.grund) || "nicht_gelesen", text: (r && r.text) || "Nicht gelesen, was freigegeben würde: nichts ausgeführt." };
+}
 /** « Ja » sur un ordre de niveau 3 : le serveur le rend « faellig », puis le geste s'exécute. */
 export async function jaSagen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  const g = auftrag && gesteVon(auftrag.geste); if (g && g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : le Ja reste ouvert
+  const vor = await vorJaFragen(auftrag, ctx); if (vor) return vor;   // P4 (23.12) : rien n'est écrit au serveur avant cette réponse
   if (jaVeraltetAn()) return jaMitVersion(auftrag, ctx, porten);   // fix:v2_ja_veraltet_1220 (AUS : le Ja d'hier)
   const r = await porten.ja({ p_id: auftrag && auftrag.id });
   if (!r || r.fehler) return { lief: false, grund: "server", code: r ? r.code : "" };
@@ -135,6 +148,7 @@ export async function rueckgaengigMachen(auftrag, ctx = {}, porten = AUFTRAG_POR
   if (!auftrag || auftrag.status !== "ausgefuehrt") return { lief: false, grund: "nicht_ausgefuehrt" };
   const g = gesteVon(auftrag.geste);
   if (!g || !g.rueckgaengig) return { lief: false, grund: "ohne_rueckweg" };
+  if (g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3
   if (vernetzungRueckReserviertAn() && typeof porten.rueckReservieren === "function" && typeof porten.rueckAbschliessen === "function") return rueckgaengigReserviert(auftrag, ctx, porten, g);   // RACCORD C1 §2
   try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); } catch { return { lief: false, grund: "fehler" }; }
   const r = await porten.rueckgaengig({ p_id: auftrag.id, p_grund: null });

@@ -37,7 +37,7 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN }) {
   }, [automatik]);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f, gut) => {
     setLaeuft(true);
-    try { const r = await f(); setMeldung(r && r.lief ? { ton: "ok", text: gut } : { ton: "fehler", text: "Nicht ausgeführt — bitte erneut versuchen." }); await lesen(); } finally { setLaeuft(false); }
+    try { const r = await f(); setMeldung(r && r.lief ? { ton: "ok", text: gut } : { ton: r && r.grund === "abgebrochen" ? "ok" : "fehler", text: r && r.grund === "kein_recht" ? "Keine Berechtigung für diesen Schritt." : (r && r.text) || "Nicht ausgeführt — bitte erneut versuchen." }); await lesen(); } finally { setLaeuft(false); }
   };
   if (!liste) return <ZpKarte anker="zwilling-auftraege"><ZpKopf titel={tt("Aufträge des Zwillings")} /><ZpLeer titel={tt("Wird geladen …")} neutral /></ZpKarte>;
   if (liste.fehler) return <ZpKarte anker="zwilling-auftraege"><ZpFehler titel={tt("Aufträge nicht gelesen")} onErneut={lesen} /></ZpKarte>;

@@ -65,15 +65,16 @@ describe("② la Freigabe vers l'Auftraggeber ne part jamais sans Ja", () => {
       expect(R.rufe).toEqual([]);
     });
   }
-  it("les 7 exécuteurs : jamais un ordre au-dessus de 2", async () => {
+  it("les 7 exécuteurs, brouillon vide : aucun ordre (P3, 23.12)", async () => {
     laden([ICH_SCHALTER, OBJEKT_SCHALTER]);
     expect(AUSFUEHRER).toHaveLength(7);
     for (const id of AUSFUEHRER) {
       const g = gesteVon(id);
       const h = await stufeHandeln({ geste: id, ablauf: g.ablauf, schritt: g.schritt, schluessel: `x:${id}`, ctx: {} }, { ablauf: { [g.ablauf]: 5 } }, porten);
-      expect([id, h.stufe]).toEqual([id, ABLAUF_DOMAENE[g.ablauf] === "lohn" ? 1 : 2]);   // paie : signal seul, aucun ordre
+      expect([id, h.stufe]).toEqual([id, 1]);   // signal seul
+      expect(gesteDeckel(g)).toBe(ABLAUF_DOMAENE[g.ablauf] === "lohn" ? 1 : 2);
     }
-    expect(porten.anlegen.mock.calls.every(([a]) => a.p_stufe <= 2)).toBe(true);
+    expect(porten.anlegen).not.toHaveBeenCalled();
     expect(R.rufe).toEqual([]);
   });
 });

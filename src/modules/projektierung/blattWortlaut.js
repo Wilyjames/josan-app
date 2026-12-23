@@ -31,6 +31,8 @@ export const AUFTRAGSORT_FREIE_STRECKE = "Freie Strecke";
 export const LEGENDE_LAGEPLAN = "Lageplanskizze";
 export const LEGENDE_HFE = "Schema: km-Achse maßstäblich. HFE = Sicherungsposten mit Handschalter am Beginn der Annäherungsstrecke, WG = Warngeber, je Richtung einer oder mehrere, ZP = Zentrale.";
 export const LEGENDE_TD = "Schema: km-Achse maßstäblich. TD = technische Detektion (Einschaltpunkt) am Beginn der Annäherungsstrecke, WG = Warngeber, je Richtung einer oder mehrere, ZP = Zentrale.";
+/** Rien n'est encore décidé : la légende ne nomme aucun moyen d'enclenchement. */
+export const LEGENDE_OFFEN = "Schema: km-Achse maßstäblich. Einschaltung noch nicht festgelegt (offen) am Beginn der Annäherungsstrecke, WG = Warngeber, je Richtung einer oder mehrere, ZP = Zentrale.";
 export const LEGENDE_SIPO = "Schema: km-Achse maßstäblich. Sipo = Sicherungsposten: Außenposten am Beginn der Annäherungsstrecke, Innenposten bei den Versicherten.";
 
 export const BESONDERHEITEN = "Projektierung umfasst die Gesamtausdehnung der Baustelle, die Position der Einschaltstellen müssen unter Berücksichtigung der Annäherungsstrecke dem Arbeitsabschnitt angepasst werden";

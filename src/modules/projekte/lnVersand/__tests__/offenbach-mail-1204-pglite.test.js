@@ -223,6 +223,7 @@ describe("⑦ reprise : la même boîte, jamais deux fois", () => {
     expect((await w.versand())[0]).toMatchObject({ status: "fehler", fehler: "503:ServiceUnavailable", versuche: 1 });
     expect((await w.glocken("fehler")).length).toBe(2);
     await w.q("update public.ln_mail_einstellungen set zustaendig = 'z2@example.com' where projekt_key = $1", [PF.id]);   // la zuständige change entre-temps
+    await w.q("update public.ln_mail_einstellungen set bestaetigt_am = now(), bestaetigt_weg = null where projekt_key = $1", [PF.id]);   // P4 23.12 : un réglage changé fait tomber le oui ; ici une personne a confirmé de nouveau
     vi.setSystemTime(new Date("2026-12-21T07:15:00Z"));
     await w.dienst();
     const v = await w.versand();
