@@ -45,7 +45,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   pruefung = null, offenIm = null,
   profil = "", relais = null, darf = false, sperre = null }) { const luecke = sperre && sperre.art === "fehler" ? sperre : null;   // R35 W2′ : le mois clos (abschlussRepository.fuerMonat)
   // C2-ROLLEN16 (23.12) : une ligne ne s'ouvre que vers un écran du menu (le Teamleiter lisait « Stundenlöhne … nicht freigegeben »).
-  const offen = (z) => !!onZiel && (!z.view || !drole || lageSichtErlaubt(drole, z.view));
+  const darfHin = (z) => !!onZiel && (!z.view || !drole || lageSichtErlaubt(drole, z.view));
   const [erklaertFuer, setErklaertFuer] = useState(null);
   const [smart] = useState(planenSmartAn), [heute] = useState(heuteIso);   // S6 : lue une fois au montage
   // §7.5.3 — « au choix d'un onglet » : par cause, ou par personne.
@@ -221,7 +221,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                 <div key={g.key} className={"kf-item " + (g.blockiert ? "rot" : "orange")}
                   data-anker="lohn-pruef-ursache" data-ursache={g.key}>
                   <div className="kf-item-h">
-                    {g.ziel && offen(g.ziel)
+                    {g.ziel && darfHin(g.ziel)
                       ? <button type="button" className="kf-item-z kf-item-z-klick" title={tt("Zur Stelle springen")}
                         onClick={() => onZiel(g.ziel)}>{inhalt}<span className="grow" />
                         <span className="kf-spring no-print" aria-hidden="true">›</span></button>
@@ -260,7 +260,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                       abandonnait le Lohnbuero devant 66 lignes : le nom etait
                       la (`z.name`) et ne montait pas. Meme forme que les
                       regles ⑨/⑩, qui portent deja `lohnSeg` ET `name`. */}
-                  {offen({ view: "loehne" })
+                  {darfHin({ view: "loehne" })
                     ? <button type="button" className="kf-item-z kf-item-z-klick"
                       title={tt("Zur Stelle springen")}
                       onClick={() => onZiel({ view: "loehne", name: z.name })}>
@@ -294,7 +294,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                       {tt(a.schwere === "hoch" ? "prüfen" : "ansehen")}</span>
                     <span>{tt(a.text)}</span>
                   </>;
-                  if (!a.ziel || !offen(a.ziel)) return <div key={i} className="kf-item-z">{inhalt}</div>;
+                  if (!a.ziel || !darfHin(a.ziel)) return <div key={i} className="kf-item-z">{inhalt}</div>;
                   return (
                     <button key={i} type="button" className="kf-item-z kf-item-z-klick"
                       title={tt("Zur Stelle springen")}

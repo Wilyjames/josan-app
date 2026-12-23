@@ -27,7 +27,7 @@
 //   . `allein: true` : ce Teil change un état partagé de l'app (session, profil), rien ne tourne à côté de lui ;
 //   . une seule heure de lecture par passage (K.jetzt) : aucune constante de date dans un Teil.
 // ============================================================
-import { berlin, durchatmen, berlin } from './kontext.js'
+import { berlin, durchatmen } from './kontext.js'
 import { worteFuer, istGlocke } from './hilfe/luecke.js'
 import { gleicherWert } from './vergleich.js'
 import { gefallenHoeren, nurNebensache, wortFuer } from './gefallen.js'

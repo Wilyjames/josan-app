@@ -38,7 +38,6 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   //   ABLAUF_DOMAENE (domaenen.gen.js) pour nommer le domaine d'un ordre — fichier pur, aucun exécuteur ; gardé ci-dessous
   "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js",
   // + 23.12 (K7, compte 4) : une Einspruchsfrist passée n'est plus « en cours » ; la file jugée lit la même table générée ABLAUF_DOMAENE — aucun exécuteur ; gardé ci-dessous
-  "src/modules/planspiel1215/host/plan1222/motor/lauf.js",
   // + 23.12 (h96, le direct) : la page lit les niveaux réglés par la porte de lecture (leserRpc.js) et trois tables générées ; ged.js ne fait que nommer un fichier ; aucun
   //   ordre, aucun exécuteur — gardé ci-dessous
   // G6 (23.12.2026) : la feuille « répondre aux propositions » ouverte depuis la ville : un humain y dit Ja, Nein ou Einspruch, par les fonctions de « Mein Zwilling »
@@ -108,11 +107,6 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
   });
   it("plan1222/ville-autopilot/spuren.js ne prend de la Vernetzung que la table des domaines", () => {
     const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js"), "utf8");
-    expect([...t.matchAll(/^import .*lib\/vernetzung\/.*$/gm)].map((m) => m[0])).toEqual(['import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";']);
-    expect(t).not.toMatch(/import\(|stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN/);
-  });
-  it("plan1222/motor/lauf.js ne prend de la Vernetzung que la table des domaines", () => {
-    const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/motor/lauf.js"), "utf8");
     expect([...t.matchAll(/^import .*lib\/vernetzung\/.*$/gm)].map((m) => m[0])).toEqual(['import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";']);
     expect(t).not.toMatch(/import\(|stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN/);
   });

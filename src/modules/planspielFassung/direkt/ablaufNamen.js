@@ -4,6 +4,8 @@
 // catalogue et cas) et par l'écran « Abläufe » (zwillingNeu/ablaeufe) : même nom des deux côtés. Les ids, les étapes et leur ordre
 // ne changent pas ; `heuteVon` compare toujours les titres d'origine. PUR.
 import { klarName } from '../../planspiel1215/host/plan1222/heute/worte.js'
+import { TITEL_1223 as SEITE } from '../../planspiel1215/host/plan1222/heute/worteTitel1223.js'
+import { TITEL_1223 as TITEL } from '../../planspiel1215/host/plan1222/heute/titel1223.js'
 
 /** « id de l'Ablauf|titre » : le même mot veut dire autre chose ailleurs. */
 const HIER = Object.freeze({
@@ -103,11 +105,15 @@ const ZUSATZ = / \((?:[a-z]+, )?(?:Kern|Kaskade|ohne Aufrufer|alte Karte, ohne A
 const WORT = [[/ \((?:[A-Za-zäöü]+, )?(?:zwei|drei|vier|fünf|sechs) (?:Schritte|Aufgaben)[^)]*\)/g, ''], [/ — /g, ': '], [/\bMA\b/g, 'Mitarbeiter'], [/\bGF\b/g, 'Geschäftsführung'], [/\bAuto-Erinnerung/g, 'automatische Erinnerung'], [/\bschliesst\b/g, 'schließt'], [/\babschliessen\b/g, 'abschließen'], [/\bSchliessen\b/g, 'Schließen'], [/\bTUEV\b/g, 'TÜV'], [/\bTodo\b/g, 'Aufgabe']]
 const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k)
 
+/** klarName a ses propres listes depuis le 23.12. : le même titre brut y a parfois une autre phrase. Celle d'ici l'emporte, que le titre arrive brut ou déjà passé par klarName. */
+const DANACH = Object.freeze(Object.fromEntries(Object.keys({ ...TITEL, ...SEITE }).filter((roh) => hat(FEST, roh)).map((roh) => [klarName(roh), FEST[roh]]).filter(([nach]) => !hat(FEST, nach))))
+
 /** Un titre du catalogue (brut ou déjà passé par klarName) → la phrase du bureau. `id` : l'Ablauf, pour les mots qui en dépendent. */
 export function ablaufName(titel, id = null) {
   let t = klarName(titel); if (t === 'Schliessen') t = 'Schließen'
   if (id && hat(HIER, `${id}|${t}`)) return HIER[`${id}|${t}`]
   if (hat(FEST, t)) return FEST[t]
+  if (hat(DANACH, t)) return DANACH[t]
   t = t.replace(ZUSATZ, ''); if (hat(FEST, t)) return FEST[t]
   for (const [re, n] of WORT) t = t.replace(re, n)
   return t.trim()

@@ -17,7 +17,6 @@
 //  Généré depuis le diff 5a569445de → m13/ln-format-1204 ; à régénérer si ces fichiers changent encore.
 // ============================================================
 import { ohneRollen16 } from "./_ohne-rollen16.js";   // C2-ROLLEN16 (23.12)
-import { vorGros3 } from "./_ln-gros3-1208.js";   // M3 gros-3 (08.12) : la couche la plus récente se défait en premier
 import { vorZielA2Box } from "./_ln-ziel-a2-1223.js"; import { vorVerbunden } from "./_ln-verbunden-1223.js"; import { vorGros3 } from "./_ln-gros3-1208.js";   // M3 gros-3 (08.12) : la couche la plus récente se défait en premier
 export const PAARE_M13 = Object.freeze({
  "LnManagementView.jsx": [
