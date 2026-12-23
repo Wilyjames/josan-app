@@ -31,6 +31,7 @@ export function halterNeu({ planen = (f, ms) => setTimeout(f, ms), abbrechen = (
     /** Déconnexion, autre compte : plus rien n'attend. */
     weg: () => weg(),
     wartet: () => !!M && !M.ziel,
+    laeuft: () => !!M && !!M.ziel,
     /** → { antrieb, horcher } pour une bühne. schluessel : compte et profil ; null : rien n'est gardé. */
     nehmen({ schluessel, antrieb, horcher }) {
       let m = null, dran = false, warm = false

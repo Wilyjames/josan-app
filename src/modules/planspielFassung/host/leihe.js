@@ -5,8 +5,10 @@
 //     (planspiel1215/host/innenW3Lesen1222.js#postfach) ;
 //   · messung : les règles que ce navigateur a déjà mesurées (zwillingZustand/zustand.js) ; pas mesurée → « nicht gelesen », jamais 0 ;
 //   · speicher : de petits réglages de l'appareil, nommés un par un : jamais une session, jamais une copie de données.
+//   · les droits des profils, au départ : l'app les a lus à son démarrage ;
 //  Tout le reste, le moteur le lit lui-même au serveur. Preuve d'égalité : scripts/planspiel-direkt-1223/arbeiter-gleich.mjs.
 // ============================================================
+import { rechteRoh, setRechteKatalog, setRechteZeilen } from '../../../lib/rechteSpeicher.js'
 import { messungJetzt, messungLeihen } from '../../zwillingZustand/zustand.js'
 
 export const ABFRAGEN = Object.freeze(['chat-abt-buero'])
@@ -14,6 +16,12 @@ export const ABFRAGEN = Object.freeze(['chat-abt-buero'])
 export const SPEICHER = Object.freeze(['josan:smart:aufschuebe', 'josan:letzteRolle', 'v2:schalter_gemerkt', 'josan:v2:baustelle-sicht-1222', 'material:rueckgaben:*', 'josan:arbeitsunfall:warten:*'])
 const passt = (k) => SPEICHER.some((n) => (n.endsWith('*') ? k.startsWith(n.slice(0, -1)) : k === n))
 export function speicherVon(s) { const aus = {}; try { for (let i = 0; i < s.length; i++) { const k = s.key(i); if (passt(k)) aus[k] = s.getItem(k) } } catch { /* gesperrt */ } return aus }
+
+/** Les droits des profils, tels que l'app les a déjà lus (lib/rechteSpeicher.js), pour le départ du Worker seulement ; ensuite il les relit à chaque sonnette.
+ *  null : pas encore lus, ou seulement ceux d'un rôle (session « Mitarbeiter ») : il les lit lui-même. */
+export function rechteLeihen(roh = rechteRoh()) { const z = roh && roh.zeilen; return Array.isArray(z) && new Set(z.map((x) => x && x.rolle)).size > 1 ? { zeilen: z.map((x) => ({ rolle: x.rolle, permission: x.permission })), katalog: roh.katalog || null } : null }
+/** Côté Worker : vrai si les droits sont là. */
+export function rechteGeliehen(r) { if (!r) return false; setRechteKatalog(r.katalog); return setRechteZeilen(r.zeilen) }
 
 /** Côté hôte : → la valeur à prêter, ou null si rien n'a changé depuis le dernier appel. */
 export function leiheNeu({ client, speicher }) {

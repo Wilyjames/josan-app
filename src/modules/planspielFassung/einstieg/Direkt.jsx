@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { useTelefon, MARKE } from "./telefon.js";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
+import { schalterAn } from "../../../data/backendFlag.js";
 
 export const REITER = '[data-geste="planspiel-reiter-planspiel"]';
 
@@ -26,10 +27,12 @@ function Offen({ Host, profil, onZu }) {
   return <Host profil={profil} onZu={schliessen} />;
 }
 
-async function vorab(profil, Host) {
+async function vorab(profil, Host, lebt) {
   const wer = window.storage.kontoId() || null; if (!wer) return;
-  const [{ vorabHolen }, { supabase }, { sitzungDa }] = await Promise.all([import("../host/vorab.js"), import("../../../supabase.js"), import("../host/buehne.js"), Host && Host.vorladen ? Host.vorladen() : null]);
-  if (!sitzungDa(wer)) vorabHolen({ sb: supabase, wer, profil });   // cette session a déjà sa ville en mémoire : rien à demander
+  const [{ vorabHolen, vorabGelesen }, { supabase }, { sitzungDa }] = await Promise.all([import("../host/vorab.js"), import("../../../supabase.js"), import("../host/buehne.js"), Host && Host.vorladen ? Host.vorladen() : null]);
+  const da = sitzungDa(wer); if (!da) vorabHolen({ sb: supabase, wer, profil });   // cette session a déjà sa ville en mémoire : rien à demander
+  if (da || !schalterAn("planspiel:vorlesen_1223")) return;
+  const gelesen = await vorabGelesen(); if (lebt()) await (await import("../host/vorlesen.js")).vorlesen({ profil, gelesen });   // la lecture gardée a plus de cinq minutes : le moteur lit déjà
 }
 const REIHE = { marginBottom: "1rem" };
 export default function Direkt({ profil, Host }) {
@@ -41,7 +44,7 @@ export default function Direkt({ profil, Host }) {
     return tor ? reiterNehmen(tor, frei, () => setOffen(true)) : undefined;
   }, []);
   // l'app est au repos : la dernière lecture de ce compte et le cadre arrivent avant le clic (host/vorab.js) ; un échec ne coûte rien, l'ouverture les redemande
-  useEffect(() => { let lebt = true; imLeerlauf(() => { if (lebt) vorab(profil, Host).catch(() => {}); }); return () => { lebt = false; }; }, [profil, Host]);
+  useEffect(() => { let lebt = true; imLeerlauf(() => { if (lebt) vorab(profil, Host, () => lebt).catch(() => {}); }); return () => { lebt = false; }; }, [profil, Host]);
   const bisher = () => {
     const tor = ref.current.closest(".ps1215-tor"), reiter = tor && tor.querySelector(REITER);
     if (!reiter) return;
