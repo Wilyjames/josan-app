@@ -23,6 +23,7 @@ const ident = (s) => {
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(s)) throw new Error("Bezeichner: " + s);
   return '"' + s + '"';
 };
+// une colonne « date » sort comme chez PostgREST (« 2026-12-28 ») ; PGlite en ferait un horodatage
 const json = (v) => JSON.stringify(v, (_k, x) => (typeof x === "bigint" ? Number(x) : x));
 
 /** Ein Wert aus der URL (PostgREST-Literal). */
