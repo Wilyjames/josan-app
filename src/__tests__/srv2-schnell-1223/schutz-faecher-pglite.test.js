@@ -14,6 +14,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltBauen, KONTEN } from "../../../scripts/r33/boot-bank/welt.mjs";
 
 const lies = (f) => __anwenden(() => fs.readFileSync(path.join(process.cwd(), f), "utf8"));
+const KATALOG = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/ablaeufe-prod-20261207-nach-v1.json"), "utf8")).ablaeufe;   // sans aucun nom de personne
 const N = ["20261223625000_netz_schutz_memo_in_faechern_1223", "20261223626000_autopilot_plan_behalten_1223"];
 const MIG = N.map((n) => lies(`supabase/migrations/${n}.sql`)); const INV = N.map((n) => lies(`supabase/rollback/${n}_inverse.sql`));
 const PROD = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/guten-tag-1215/fixtures/carte-prod-entlasten-aus-plus5.json"), "utf8"));
@@ -62,8 +63,12 @@ beforeAll(async () => {
   db = (await weltBauen({ log: () => {} })).db;
   for (const i of [...INV].reverse()) await db.exec(i);
   BASIS = (await q("select value from public.app_config where key = 'read_from'"))[0].value;
+  await db.exec("alter table public.tagesbericht_ablaeufe disable trigger user");
+  for (const id of new Set(KATALOG.flatMap((a) => (a.schritte || []).map((s) => s.funktion_id).filter(Boolean)))) await q("insert into public.tagesbericht_funktionen (id, name, position) values ($1, $2, 1) on conflict do nothing", [id, `Funktion ${id}`]);
+  for (const a of KATALOG) await q("insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ($1, $2, 1, $3::jsonb) on conflict do nothing", [a.id, a.name, JSON.stringify(a.schritte || [])]);
+  await db.exec("alter table public.tagesbericht_ablaeufe enable trigger user");
   await db.exec(`create table public.srv2_t as with s(s) as (select element from public.netz_schutz_klassen where art = 'signal' union select unnest(array[null, '', 'signal=probe', 'lohn abrechnung', 'rechnung neu', 'ende:unbekannt', 'zeichen:' || chr(3) || '=x']))
-    select a.id a, n.n, s.s from public.tagesbericht_ablaeufe a cross join (values (null::int), (0), (1), (2), (5), (9)) n(n) cross join (select s from s order by md5(coalesce(s, '~')) limit 12) s
+    select a.id a, n.n, s.s from public.tagesbericht_ablaeufe a cross join (values (null::int), (0), (1), (2), (5), (9)) n(n) cross join (select s from s order by md5(coalesce(s, '~')) limit 6) s
     union select null, n, s from s cross join (values (null::int), (1)) n(n) union select x, n, null from (values ('unbekannt'), ('')) u(x) cross join (values (null::int), (1)) n(n);
     grant select on public.srv2_t to public`);
 }, 300000);
@@ -75,7 +80,7 @@ describe("20261223625000 et 626000 : la mémoire du verdict en cases, le pilote 
     for (const m of MIG) await db.exec(m);
     const nf = await formen(); const nach = await aufnahme();
     for (const [i, s] of vor.entries()) for (const k of Object.keys(s)) expect(nach[i][k], `${i}/${k}`).toEqual(s[k]);
-    expect(vor[0].urteile.length).toBeGreaterThan(256);                                        // plusieurs sujets par case
+    expect(vor[0].urteile.filter((u) => u[0]).length).toBeGreaterThan(1500);                                        // plusieurs sujets par case
     expect(new Set(vor[0].urteile.map((u) => u[3])).size).toBeGreaterThan(4);                  // le banc distingue les verdicts
     for (const u of nach[0].urteile) expect(u[3]).toBe(u[4]);
     expect(vor[0].urteile).toEqual(vor[0].umgekehrt);
