@@ -128,6 +128,8 @@ async function register(schluessel, fn) {
 export const teil = {
   name: 'sakra', braucht: ['Q', 'I', 'IQ'], liefert: ['SAKRA'],
   tabellen: ['app_state', 'kv_zeilen', 'unterkunft_entscheidungen', 'unterkunft_kandidaten'],
+  // les clés qu'il lit vraiment, relevées sur le monde inventé (chefin) : une autre clé tombée ne le touche pas
+  schluessel: ['app:stammdaten', 'state:antraege', 'state:conf', 'state:conf2', 'state:durchfuehrung', 'state:hinweise', 'state:ln', 'state:notifstatus', 'state:notifv2', 'state:unterkunft', 'state:unterkunft_probleme', 'state:unterkunft_regeln', 'state:unterkunft_vertraege', 'state:unterkunft_zuordnungen', 'state:wa', 'state:wa_ohne'],
   async rechne(K) {
     const [uk, storage, { ukBedarf }, { REGELN_STANDARD }, { baustellenPersonal }, { STAMMDATEN_SCHLUESSEL }, { kwVon }] = await Promise.all([import('../../../unterkunft/repository.js'), import('../../../../lib/storage.js'), import('../../../unterkunft/ukBedarf.js'), import('../../../unterkunft/logic.js'), import('../../../../lib/einsatzbereich.js'), import('../../../planspiel1215/host/baustellenQuelle.js'), import('../../../gemeinsam/modulNavigation.js')])
     const lies = await innenLeser(K)
