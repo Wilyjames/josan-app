@@ -1,0 +1,10 @@
+/* „Einstellungen auf einer Seite“ (einseite.js) */
+.eseite{margin-top:var(--a3)}.eseite section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 var(--a3);padding:var(--a3) 0;border-top:1px solid #ffffff14}
+.eseite h3{grid-column:1/-1;margin:0;font-size:15px;line-height:22px;font-weight:600}
+#fenster .eseite button{display:block;min-height:48px;margin:0;padding:6px 0;border:0;background:none;color:var(--txt);text-align:left;cursor:pointer;min-width:0}
+.eseite small,.eseite b,.eseite em{display:block;overflow-wrap:break-word}.eseite small,.eseite em{font-size:12.5px;line-height:18px;font-style:normal;font-weight:400;color:var(--txt2)}.eseite b{font-size:14px;line-height:20px;font-weight:500;color:var(--t,var(--txt))}
+#fenster .eseite button[disabled]{cursor:default;opacity:1}.eseite button:not([disabled]):hover b{text-decoration:underline;text-underline-offset:3px}.eseite button:focus-visible{outline:2px solid var(--mode);outline-offset:2px;border-radius:var(--r1)}
+@media (min-width:900px){.eseite section{grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr);align-items:start}}
+#fenster .fadl.eskz{grid-template-columns:auto minmax(0,1fr) auto}.eskz strong{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--txt)}
+/* Legende: ein flaches Zeichen (Plan) wird unten nicht abgeschnitten */
+.lz svg{overflow:visible}

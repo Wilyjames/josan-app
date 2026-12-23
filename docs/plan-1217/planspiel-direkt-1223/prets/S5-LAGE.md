@@ -106,3 +106,36 @@ Base c66425ea737. **SANS CLÉ : dès la mise en ligne, tout le monde voit un nom
 
 ### Vu, pas touché
 Quand le Postfach est lu, son radar remplace ce nombre par une ligne par Schicht confirmée : 4 ici, toutes passées. La quatrième est Probeheim Strecke, 21.12., dont le Nachweis est pourtant accepté dans la base inventée. Cause pas cherchée.
+
+## Lots 9 à 11 · la Lage lit moins, et le Worker ne relit pas · c4/smart-josan-lage-1223 @ 9758b781efa
+Base : c4/zwilling-smart-tete-1223 @ 1592b2542ac, plus la lecture groupée de SRV2 (c4/app-srv-schnell2-lage-1223 @ a7ae4766035, migration 20261223632000, clé `josan:oeffnung_buendel_1223`, éteinte).
+- **Un seul mécanisme avec Z3 et Z0** : `schreibtNie` (leur mot) et `vorrat` (la page prête au Worker ce qu'elle vient de lire, avec son heure ; jamais le jeton de session, même compte seulement ; une sonnette jette ce qui est vieux). Le Worker n'écrit rien : bancs `oeffnungsFenster` et `arbeiter`.
+- **Défaut trouvé en réunissant** : l'annonce de connexion vidait la fenêtre. La lecture groupée partait pour rien. Seul un vrai changement de compte vide maintenant. Et si la fenêtre est déjà ouverte, le Tor passe par elle.
+- **Lectures à l'ouverture**, 17:30, app montée, base inventée (sans la clé de SRV2 → avec) : statistiker 74 → 55 · verwaltung 76 → 53 · lohn 70 → 53 · material 71 → 53 · lnb 72 → 51 · projektmanager 77 → 55 · unterkunft 76 → 53 · fahrgemeinschaft 72 → 52 · qm 78 → 56 · kraftstoff 72 → 52 · fuhrpark 74 → 54 · teamleiter 74 → 54 · einsatzleiter 79 → 57. La liste entière : `S5-LAGE-lesungen.tsv`.
+- **Vitesse**, `scripts/smart-lage-1223/start.mjs`, 360, processeur ×4, 60 ms par demande, deux séries de 4 essais en alternance (médianes) :
+
+| | Tête 1592b2542ac | Ce lot | Ce lot + clé de SRV2 |
+|---|---|---|---|
+| Einsatzleitung, première chose de la liste | 2,5 s · 2,5 s | 2,5 s · 2,7 s | **2,2 s · 2,3 s** |
+| Direction, première chose | 2,5 s · 2,6 s | 2,6 s · 2,6 s | **2,2 s · 2,5 s** |
+| Einsatzleitung, demandes | 59 | 54 | **31** |
+| Direction, demandes | 68 | 60 | **35** |
+| Plus long blocage, Einsatzleitung | 0,35 à 0,36 s | 0,38 à 0,40 s | 0,33 s |
+| Plus long blocage, direction | 0,56 à 0,60 s | 0,60 s | 0,48 à 0,49 s |
+
+- **Les 2 secondes ne sont pas tenues.** Le prêt au Worker seul ne raccourcit pas la première image ; c'est la clé de SRV2 qui le fait. Restent le style de l'app posé au démarrage (environ 0,3 s), le premier dessin (0,6 s) et le code partagé de 10,8 Mo. Pas touché : c'est commun à toutes les fenêtres.
+- **Le nombre de la Lage** : Direction 99 au départ et après chaque écran, 103 après le Plan ; Einsatzleitung 29, puis 32 ; Teamleitung 33, QM 38, Lohn 13, sans bouger. Le 3 → 103 n'est plus là. Les 4 en plus sont de vrais cas : ouvrir le Plan lance l'Abgleich des absences, qui crée « Eine Schicht hat keine Besetzung ». Z0 l'annonce (« 4 neue … »).
+- **Tests sur 9758b781efa moins ses deux derniers commits** (16842b88f6f) : zwillingNeu, josan, zwillingZustand, smart, direkt, host, tagesbericht, src/lib : 15 477 verts, 19 rouges, et les 19 sont les mêmes sur la tête sans ce lot ; `zeigen.test.js` ne démarre pas ici (navigateur absent). Après les deux derniers commits, seulement `zwillingNeu/kern` et `lage-erste` : 138 verts. La grande série entière n'a pas été jouée.
+
+## À part · Leistungsnachweise : deux nombres, les mêmes mots partout · c4/ln-zwei-zahlen-1223 @ 1e01aaf80ea
+Base c4/app-entiere-suite-1223 @ 4032b698559, avec c4/ln-offen-beendet-1223. **SANS CLÉ.** Décision de DECISIONS-1223.
+- Une règle, `ln/lnZahlen1223.js` : « fehlt » (la Schicht est finie, rien reçu ou refusé), « zu prüfen » (reçu), « kommt noch ». « 16 offen: 3 fehlen (1 abgelehnt) · 13 kommen noch ».
+- Les mêmes mots dans le LN-Management, les cockpits de la direction et du Teamleiter, Koordination, Aufgaben, Diagnose, Tagesbericht. Vu dans l'app montée (base inventée) : menu 6 = onglet « Fehlend » 6 = cockpits 6 ; les jours 6, 2 et 10 font la somme.
+- « Fehlende anmahnen » n'écrit plus pour une Schicht à venir ni pour un Nachweis déjà reçu.
+- **Pas fait** : la tuile « ohne LN » du bilan de la semaine (App.jsx, fichier figé) compte encore tous les jours.
+- Tests : 9 634 verts sur 1 049 fichiers ; les rouges qui restent sont aussi sur la base (c2-reiter-emoji, dossier-audit-3, s97, tb-ersatz-bericht-tag). Deux attentes d'anciens tests changées (ln-struktur-c, modul-verhalten-f5b), avec la raison.
+- Images : `compte4/captures/zwilling-1223/S5-LN-*.jpg`, base inventée.
+
+## À part · Mail LN : ceux qui sont en ordre partent, même si un autre manque · c4/ln-mail-einzeln-1223 @ 5d4a3dfc49e
+Clé `ln:mail_einzeln_1223`, éteinte ; aucune migration. **La fonction Edge `ln-mail` est à redéployer APRÈS la pose de P4 et P5**, sans gêner l'envoi du 28.12.
+- Tests : lnVersand 89 verts, voisins 50 verts. Pas essayé : staging et le vrai Microsoft.
