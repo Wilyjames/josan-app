@@ -80,7 +80,7 @@ export function radarZusammenfassung(liste) {
   return {
     gelesen: true, gemessen: gesamt > 0,
     score: gesamt > 0 ? Math.round((100 * gedeckt) / gesamt) : null,
-    luecken: liste.reduce((s, x) => s + n(x.luecken), 0),
+    luecken: liste.reduce((s, x) => s + n(x.luecken), 0), gedeckt, gesamt,
     baustellen: liste.length,
     schwaechste: [...liste].sort((a, b) => n(a.score) - n(b.score)).slice(0, 3),
   };

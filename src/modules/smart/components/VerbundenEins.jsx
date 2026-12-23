@@ -10,6 +10,8 @@ import { tt } from "../../../i18n.js";
 import { verbundenEins, quellenFuer, einsStand, objektEins, tagWort } from "../../../lib/smart/verbundenEins.js";
 import { verbundenHost, verbundenHostAbo, hostWelt, hostDarf, hostGeh } from "../verbundenHost.js";
 import { useVerbundenQuellen } from "../verbundenQuellen.js";
+import Herkunft from "./Herkunft.jsx";
+import { herkunftVerbunden } from "../../../lib/smart/herkunftZahlen.js";
 import { verbundenEinsStil } from "../verbundenEinsStil.js";
 
 verbundenEinsStil();   // déjà posée par la coque (verbundenHost.js) ; ici pour un écran monté sans elle
@@ -78,10 +80,11 @@ function Volet({ objekt, welt = null, profil = "", vorGeh = null }) {
   const geh = (ziel) => () => { if (vorGeh) vorGeh(); hostGeh(ziel); };
   return (
     <div className="vbe" data-anker="verbunden-schirm" data-objekt={o.art} ref={wurzel} aria-busy={!!st.laedt}>
-      {(st.rot > 0 || st.laedt > 0) && <p className="vbe-stand" data-anker="verbunden-stand" role="status">
+      {(st.rot > 0 || st.laedt > 0) && <div className="vbe-stand" data-anker="verbunden-stand" role="status">
         {st.rot > 0 && <button type="button" className="vbe-klaeren" onClick={zumRoten}>{st.rot} {tt("zu klären")}</button>}
+        {st.rot > 0 && !st.laedt && <Herkunft herkunft={herkunftVerbunden(r)} titel="Zu klären" />}
         {st.laedt > 0 && <span>{tt("Wird gelesen")} …</span>}
-      </p>}
+      </div>}
       <div className="vbe-gruppen">{mit("voll").map((g) => (
         <section key={g.id} className="vbe-gruppe" data-anker="verbunden-gruppe" data-gruppe={g.id}>
           <h5>{tt(g.titel)}</h5>

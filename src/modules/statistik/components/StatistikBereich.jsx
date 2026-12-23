@@ -18,7 +18,7 @@ import { useQuery } from "@tanstack/react-query"; import { useRechnregEineQuelle
 import { queryClient } from "../../../data/queryClient.js"; import { mieteNichtGemessen, materialAusCache, MIETE_NICHT_GEMESSEN_TITEL, MIETE_NICHT_GEMESSEN_TEXT } from "../mieteNichtGemessen.js";   // audit 05.12 D4 (M11) : affichage seulement
 import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   /* N2 13.12 : le motif du serveur en allemand, jamais brut (« upstream timeout ») */ import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt, activeLocale } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 audit-fix 08.12 (16)
 import { frage } from "../../../lib/frage.js";
-import { buildGeld } from "../../../lib/geld.js"; import { useLohnPforte } from "../lohnPforte.js";   // LAUF 4 · R2
+import { buildGeld } from "../../../lib/geld.js"; import { useLohnPforte } from "../lohnPforte.js"; import WarumZahl from "../../smart/components/WarumZahl.jsx"; import { herkunftRentab } from "../../../lib/smart/herkunftZahlen.js";   // LAUF 4 · R2
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
 import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
 import { clean, euro, prozent, zahlAusDe } from "../../../lib/format.js";
@@ -1414,7 +1414,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                   <td className="r tnum" data-lbl={tt("Marge")}>{prozent(res.summe.marge)}{lohnUnbekannt && res.summe.marge != null ? " *" : ""}</td>
                   <td />
                 </tr></tfoot>
-              </table>
+              </table><WarumZahl machen={() => herkunftRentab(res.summe, { ohneLohn: lohnUnbekannt })} titel="Marge" druckAuf="tfoot td:nth-last-child(2)" />
             </div>
           )}
           {/* R3.4 S4 : la Herkunft d'une cellule Unterkunft / Sonstige — chaque

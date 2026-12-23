@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { phaseCOeffnen } from "../../../lib/phasec.js";
 import { tagWort } from "../../../lib/smart/verbundenEins.js";
-import { herkunftEins } from "../../../lib/smart/herkunftEins.js";
+import { herkunftRadar } from "../../../lib/smart/herkunftZahlen.js";
 import { RADAR_LAGE_QK, radarLageLesen, radarZusammenfassung } from "../radarRepository.js";
 import { auditProbeListe } from "../auditProbeListe.js";
 import { verbundenEinsStil } from "../verbundenEinsStil.js";
@@ -35,9 +35,7 @@ export default function AuditProbeSchirm({ weeks = null, vorab = undefined }) {
   const heute = heuteIso(), proben = Array.isArray(q.data) ? q.data : null;
   const l = useMemo(() => auditProbeListe({ proben, weeks, heute }), [proben, weeks, heute]);
   const s = radarZusammenfassung(proben);
-  const herkunft = herkunftEins({ regel: "Der Anteil der gedeckten Prüfpunkte an allen Prüfpunkten der geprüften Baustellen. Ein nicht bewerteter Punkt zählt als Lücke.",
-    wert: s.score ?? null, einheit: "%", quellen: [{ name: "Audit-Proben der Baustellen", gelesen: !!proben, zahl: proben ? proben.length : null }],
-    rechnung: [{ text: "Gedeckte Punkte", zahl: l.gemessen.reduce((x, z) => x + z.gedeckt, 0) }, { text: "Alle Punkte", zahl: l.gemessen.reduce((x, z) => x + z.gesamt, 0) }] });
+  const herkunft = herkunftRadar(s);
   return (
     <section className="vbe vbe-schirm" data-anker="audit-probe.schirm" aria-busy={q.isPending}>
       {q.isPending ? <p className="vbe-still" role="status">{tt("Wird gelesen")} …</p>

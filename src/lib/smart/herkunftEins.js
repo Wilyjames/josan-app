@@ -9,5 +9,5 @@ export function herkunftEins({ regel, wert = null, einheit = null, quellen = [],
   const gefragt = q.filter((x) => x.gelesen !== null), ja = gefragt.filter((x) => x.gelesen).length;
   const stand = !ja ? HERKUNFT_STAND.NICHT_GEMESSEN : ja === gefragt.length ? HERKUNFT_STAND.GEMESSEN : HERKUNFT_STAND.TEILWEISE;
   return { art: "zaehlung", wert: ja ? wert : null, einheit, regel, quellen: q, stand, datum, tabelle,
-    rechnung: ja ? rechnung.map((r) => ({ text: r.text, zahl: r.zahl ?? null })) : [], grund: ja ? null : HERKUNFT_GRUND.NICHT_GELESEN };
+    rechnung: ja ? rechnung.map((r) => ({ text: r.text, zahl: r.zahl ?? null, ...(r.euro ? { euro: true } : {}) })) : [], grund: ja ? null : HERKUNFT_GRUND.NICHT_GELESEN };
 }

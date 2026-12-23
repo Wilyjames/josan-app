@@ -5,7 +5,7 @@
 export const VERBUNDEN_HOTE = Object.freeze({
  "src/legacy/App.jsx": [
   [
-   "VerbundenEins from \"../modules/smart/components/VerbundenEins.jsx\"; import { verbundenHostSetzen } from \"../modules/smart/verbundenHost.js\"; import { zwillingEinsAn } from \"../modules/planspielFassung/josan/schalter.js\"; import { auditProbeMenue, auditProbeNav, auditProbeTitel } from \"../modules/smart/auditProbeMenue.js\"; const AuditProbeSchirm=faul(()=>import(\"../modules/smart/components/AuditProbeSchirm.jsx\")); import ",
+   "VerbundenEins from \"../modules/smart/components/VerbundenEins.jsx\"; import { verbundenHostSetzen } from \"../modules/smart/verbundenHost.js\"; import { zwillingEinsAn } from \"../modules/planspielFassung/josan/schalter.js\"; import WarumZahl from \"../modules/smart/components/WarumZahl.jsx\"; import { herkunftUnterkunftFaelle } from \"../lib/smart/herkunftZahlen.js\"; import { auditProbeMenue, auditProbeNav, auditProbeTitel } from \"../modules/smart/auditProbeMenue.js\"; const AuditProbeSchirm=faul(()=>import(\"../modules/smart/components/AuditProbeSchirm.jsx\")); import ",
    ""
   ],
   [
@@ -26,6 +26,10 @@ export const VERBUNDEN_HOTE = Object.freeze({
   ],
   [
    "auditprobe\"&&<AuditProbeSchirm weeks={data.weeks}/>}{view===\"",
+   ""
+  ],
+  [
+   "<WarumZahl machen={()=>herkunftUnterkunftFaelle({offen:vorschlaege.length,ueberfaellig:spaet,unklar:unklar.size})} titel=\"Unterkunft-Fälle\"/>",
    ""
   ],
   [
@@ -55,6 +59,36 @@ export const VERBUNDEN_HOTE = Object.freeze({
   [
    " welt={verbundenMona",
    " welt={verbundenWel"
+  ]
+ ],
+ "src/modules/smart/components/Lage.jsx": [
+  [
+   "import WarumZahl from \"./WarumZahl.jsx\"; import { herkunftRadar } from \"../../../lib/smart/herkunftZahlen.js\"; ",
+   ""
+  ],
+  [
+   "<WarumZahl machen={() => herkunftRadar(r)} titel=\"Compliance-Radar\" />",
+   ""
+  ]
+ ],
+ "src/modules/koordination/components/GfCockpit.jsx": [
+  [
+   "WarumZahl from \"../../smart/components/WarumZahl.jsx\"; import { herkunftGewinn } from \"../../../lib/smart/herkunftZahlen.js\"; import ",
+   ""
+  ],
+  [
+   "<WarumZahl machen={() => herkunftGewinn(k, { geldStumm, ohneLohn })} titel=\"Gewinn\" druckAuf=\".koo-zahl\" />",
+   ""
+  ]
+ ],
+ "src/modules/statistik/components/StatistikBereich.jsx": [
+  [
+   "import WarumZahl from \"../../smart/components/WarumZahl.jsx\"; import { herkunftRentab } from \"../../../lib/smart/herkunftZahlen.js\"; ",
+   ""
+  ],
+  [
+   "<WarumZahl machen={() => herkunftRentab(res.summe, { ohneLohn: lohnUnbekannt })} titel=\"Marge\" druckAuf=\"tfoot td:nth-last-child(2)\" />",
+   ""
   ]
  ]
 });

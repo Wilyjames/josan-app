@@ -2,7 +2,8 @@
 // chaque ligne d'un fichier épinglé changée depuis la base du lot, mot pour mot [après, avant]. Refuse une ligne ajoutée ou ôtée.
 //   node scripts/smart-verbunden-1223/komplemente.mjs [base]
 import fs from "node:fs"; import { execFileSync } from "node:child_process";
-const BASIS = process.argv[2] || "e783488af57", DATEIEN = ["src/legacy/App.jsx", "src/modules/projekte/components/AkteAnsicht.jsx", "src/modules/lohn/components/LohnBereich.jsx"];
+const BASIS = process.argv[2] || "e783488af57", DATEIEN = ["src/legacy/App.jsx", "src/modules/projekte/components/AkteAnsicht.jsx", "src/modules/lohn/components/LohnBereich.jsx",
+  "src/modules/smart/components/Lage.jsx", "src/modules/koordination/components/GfCockpit.jsx", "src/modules/statistik/components/StatistikBereich.jsx"];
 const mal = (t, s) => t.split(s).length - 1, aus = {};
 for (const f of DATEIEN) {
   const neu = fs.readFileSync(f, "utf8"), alt = execFileSync("git", ["show", `${BASIS}:${f}`], { encoding: "utf8", maxBuffer: 1 << 28 });
