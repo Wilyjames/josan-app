@@ -93,7 +93,6 @@
 .zn-tafel-zahl{display:flex;flex:none;gap:.625rem;margin:0;font-size:var(--fs-sm);line-height:1.3;color:var(--zn-leise)}
 .zn-tafel-zahl b{font-weight:640;color:var(--zn-tinte)}
 .zn-tafel-zahl>[data-ton=rot],.zn-tafel-zahl>[data-ton=rot] b{color:var(--zn-rot)}
-.zn-tafel>.zn-lage{padding:.625rem 1rem;border-top:1px solid var(--zn-linie)}
 .zn-tafel>.zn-knopf.zn-knopf{width:100%;border-width:1px 0 0;border-radius:0;background:none;color:var(--zn-gold)}
 /* rollt innen ; ein Schatten oben oder unten zeigt, dass noch etwas kommt ; am Ende rollt die Seite weiter */
 .zn-rolle{min-width:0;max-height:min(27rem,52dvh);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--zn-linie) transparent;background:linear-gradient(var(--zn-flaeche) 35%,transparent) 0 0/100% 2.5rem no-repeat local,linear-gradient(transparent,var(--zn-flaeche) 65%) 0 100%/100% 2.5rem no-repeat local,linear-gradient(var(--zn-rollschatten),transparent) 0 0/100% .75rem no-repeat scroll,linear-gradient(transparent,var(--zn-rollschatten)) 0 100%/100% .75rem no-repeat scroll}
@@ -113,6 +112,8 @@
 .zn-rolle .zn-hinweis:not(.zn-antwort){padding:.875rem 1rem;border:0;font-size:var(--fs-md);text-align:center}
 .zn-rolle .zn-platz{opacity:1}.zn-rolle .zn-platz::before{content:"";position:absolute;inset:1.125rem 9rem 1.125rem 1.125rem;border-radius:.5rem;background:var(--zn-kasten)}
 .zn-rolle>.zn-knopf{width:calc(100% - 2rem);margin:.625rem 1rem .75rem}
+/* nach Dringlichkeit gewählt : Zahlen, Suche und Titel stehen auf derselben Linie wie die Zeilen */
+.zn-rolle>.zn-lage{margin:.875rem 1rem .75rem}.zn-rolle>.zn-suche{margin:0 1rem}.zn-rolle .zn-gruppe-zeit{gap:.125rem}.zn-rolle .zn-gruppe-zeit h4{margin:.875rem 1rem 0}
 /* was darunter liegt : ein Bild, der Name, sein Stand ; das Wartende in Gold */
 .zn-symbol{display:grid;place-items:center;flex:none;width:2rem;height:2rem;border-radius:.5625rem;background:var(--zn-goldhell);color:var(--zn-gold)}
 .zn-fach{border-radius:.875rem;box-shadow:var(--zn-schatten);overflow:hidden}

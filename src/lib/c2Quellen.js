@@ -75,13 +75,12 @@ export function fahrzeugBedarfQuelle(bedarf) {
 }
 
 /** rechnungOffenListe (todo/logic.js, la même que le Vorschlag « Rechnung fehlt ») → la source de la file.
- *  S5 23.12 : avec `vorbeiAb` (donné sous josan:zwilling_eins_1223), une Baustelle dont le dernier jour de travail n'est pas passé n'y est pas encore : le 23.12., rien ne « manque » pour le 25.12. */
-export function rechnungFehltQuelle(rechnungOffen, heute = "", { vorbeiAb = null } = {}) {
+ *  S5 23.12 : `nurVergangen` (josan:zwilling_eins_1223) : une Baustelle dont le dernier jour de travail n'est pas passé n'y est pas encore ; le 23.12., rien ne « manque » pour le 25.12. */
+export function rechnungFehltQuelle(rechnungOffen, heute = "", { nurVergangen = false } = {}) {
   if (rechnungOffen === undefined) return undefined;
   const l = liste(rechnungOffen);
   if (!l) return null;
-  const tagVon = (x) => (x.datum instanceof Date ? isoDay(x.datum) : "");
-  const zeilen = l.filter((x) => x && x.key && !(vorbeiAb && tagVon(x) >= vorbeiAb)).map((x) => ({ id: text(x.key), baustelle: text(x.baustelle), tag: tagVon(x), ...(heute && x.grund === "storniert" ? { grund: "storniert", nr: text(x.nr) } : {}) }));
+  const zeilen = l.filter((x) => x && x.key && !(nurVergangen && heute && x.datum instanceof Date && isoDay(x.datum) >= heute)).map((x) => ({ id: text(x.key), baustelle: text(x.baustelle), tag: x.datum instanceof Date ? isoDay(x.datum) : "", ...(heute && x.grund === "storniert" ? { grund: "storniert", nr: text(x.nr) } : {}) }));
   return heute ? nachWochen(zeilen, heute) : zeilen;   // A2 23.12 : la KW nommée, les vieilles semaines d'une Baustelle en une ligne
 }
 /** Z0 23.12 (clé zwilling:nach_planspiel_1223, AUS : l'identifiant seul, comme hier) — « Ein Artikel ist fast aufgebraucht » dit LEQUEL : le nom que la cloche écrit déjà devant « : Bestand … ». */
