@@ -1,4 +1,28 @@
-# COORD2, à lire d'abord (23.12., 10:35) · remplace les points de 10:10 qui disent autre chose
+# COORD2, à lire d'abord (23.12., 10:58) · complète 10:35
+
+**Têtes poussées, build vert avant les derniers lots, contrôle neuf en cours, PAS ENCORE PRÊTES :**
+| Tête | Sha | Dedans |
+|---|---|---|
+| ordres 1 et 2 | `c4/zwilling-smart-tete-1223` @ 1132842ae39 | Z0 à Z5, S2, S3, S5, S6, S7. Contrôle d'avant : 8 308 verts, 1 rouge corrigé. S1 et S4 manquent |
+| ordre 3 | `c4/app-entiere-tete-1223` @ 4719397c739 | P1 lot 3, P2 fini, P3 lots 1 à 3, P4 lot 7 et P5, P6 (branche « b »), P7 lots 1 à 15, SRV1, SRV2 (dix), SRV3 sans R9, A1 lot 1, CSS-SOCLE, CSS-TELEFON, MA lot 1 |
+
+**1. LN par e-mail, à poser avant lundi 28.12., 08:00 :** le défaut du oui est corrigé, RECETTE dit BON. Prends **`c4/app-ln-auto-1223` @ efc083ad591** (contient P5 ; plus jamais cda03d08355) : contrôle avant, migration `20261223440000` corrigée, Edge `ln-mail`, app, contrôle après.
+
+**2. Sauvegarde de nuit : attends le sha de SRV3 avec la correction R9** (un dépassement de délai annulerait aussi la photo des tables, qui marche aujourd'hui). Il arrive vite.
+
+**3. SRV2 : `c4/app-srv-schnell-1223` @ 04ab531b4f7**, dix migrations, dans l'ordre 620000, 621000, 622000, 623000, 624000, 625000, 626000, 628000, 629000, 630000. Au banc, 8 personnes ensemble : pire appel 6 836 → 784 ms. **Pour revenir en arrière : le retour de 625000 AVANT celui de 20261222125200**, sinon la protection de la paie tombe en erreur. D'abord `prets/SRV2-SCHNELL-lecture.sql`.
+
+**4. À lire en production, lecture seule, nombres seulement :** `prets/P7-LOHN-lecture.sql` (dernière version, avec la requête E : cas déjà payés, mois rouverts) ; `prets/SRV3-GRUND-lecture.sql` ; bientôt `prets/P1-montants-lecture.sql` : **« 1.250 » était lu 1,25** dans le montant brut d'une facture, la Menge genehmigt et la Mehrleistung. Corrigé dans P1 f792368cbf8 ; il faut savoir si des montants déjà enregistrés sont mille fois trop petits. Aucune donnée n'est corrigée sans le oui du Chef.
+
+**5. Paie :** « ne pas allumer » de 10:35 est levé côté calcul (RECETTE : 0 faux), mais **les huit clés de P7 restent éteintes jusqu'au oui du Chef, clé par clé**. `lohn:austritt_abwesenheit_1223` et `lohn:nach_austritt_unbezahlt_1223` seulement ENSEMBLE.
+
+**6. Autres migrations neuves, avec retour :** `20261223304000` (S2, après 303000), `410000` (P2, sans elle les quatre yeux ne protègent pas les réglages), `450000` (P4), `460000` (P7), `560000` (MA, avec l'app). Edge : `admin-accounts` (P6), `konfig` (SRV3), `ln-mail` (P4).
+
+**7. Défaut en production, chez A1 :** « Posten ohne sichere Person » donne −17 à la direction et −56 à neuf profils, pour les mêmes données. Droits inchangés, l'écran dira « nicht lesbar ».
+
+---
+
+# Points de 10:35 · remplace les points de 10:10 qui disent autre chose
 
 **1. À poser vite, prêt :** SRV1 @ c0b0532272a (tu l'as pris dans h96e, merci). **La sauvegarde de nuit** : SRV3 `c4/app-srv-grund-1223` @ fa81f529e76, migration `20261223650000` : la photo de chaque nuit ne contient pas l'ancien magasin (LN, Projekte, Lohn, Stammdaten, Nachrichten), ni les comptes, droits et réglages. Prouvé sur PostgreSQL 17 : après une restauration, ils restent perdus. Inverse fournie. Verts : ses trois bancs, en UTC ; bancs voisins en cours. Tout de suite après la pose, la commande de `prets/SRV3-GRUND.md` complète la photo du jour. Puis `651000` et la fonction Edge `konfig`. **Lance `prets/SRV3-GRUND-lecture.sql`** (lecture seule ; G2 deux fois, à 10 minutes) et la dernière version de `SRV2-SCHNELL-lecture.sql`.
 
