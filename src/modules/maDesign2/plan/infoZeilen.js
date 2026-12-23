@@ -35,3 +35,7 @@ export function funktionSatz(funktion) {
 }
 /** Les numéros de la feuille : un numéro absent ne montre pas « — » ; au Sakra, qui en a besoin pour le Leistungsnachweis, il est dit. */
 export const nummern = (m, binSakra = false) => [["SAP-Nr.", m.sap], ["Share-ID", m.shareId], ["A-Nr.", m.anr]].filter(([l, v]) => v || (binSakra && l !== "A-Nr."));
+
+/** Unter den Nummern : fehlt eine, wer sie einträgt (Wochenplan : die Einsatzleitung) und was hilft, wenn es eilt ; sonst null. `nummern` = [[Name, Wert]]. */
+export const nummernSatz = (nummern) => { const n = (nummern || []).filter(([, v]) => !v).length;
+  return !n ? null : n === 1 ? "Die fehlende Nummer trägt die Einsatzleitung ein. Brauchst du sie jetzt, frag im Team nach." : "Beide Nummern trägt die Einsatzleitung ein. Brauchst du sie jetzt, frag im Team nach."; };

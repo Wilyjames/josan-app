@@ -1,6 +1,6 @@
 // MA-1 · 23.12.2026 — INFO-STANDARD : les cinq lignes pauvres de Heute, Plan et Schicht (inventaire INFO-MA-1223 de MA-RECETTE). DONNÉES INVENTÉES.
 import { describe, it, expect } from "vitest";
-import { antwortFrist, istPrueft, funktionSatz, nummern, tagWort } from "../../modules/maDesign2/plan/infoZeilen.js";
+import { antwortFrist, istPrueft, funktionSatz, nummern, nummernSatz, tagWort } from "../../modules/maDesign2/plan/infoZeilen.js";
 import { maKette, ersteOffene } from "../../modules/maHeute/maKette.js";
 const JETZT = new Date("2026-12-23T09:00:00Z"), tag = (d) => new Date(`2026-12-${d}T12:00:00Z`);
 
@@ -30,4 +30,12 @@ describe("INFO-STANDARD", () => {
     expect(ersteOffene({ liste: [{ id: "psa-x", verb: "PSA", sub: "8 Punkte", due: "offen", g: 0 }] }).sub).toBe("Heute · 8 Punkte");
   });
   it("jour : heute, morgen, sinon la date", () => { expect([23, 24, 28].map((d) => tagWort(tag(d), JETZT))).toEqual(["heute", "morgen", "Mo. 28.12."]); expect(tagWort("x", JETZT)).toBe(""); });
+});
+
+describe("une Schicht dont un numéro manque dit qui le saisit", () => {
+  it("un, deux, aucun ; un Sicherungsposten n'a pas la phrase", () => {
+    expect(nummernSatz(nummern({ sap: "1" }, true))).toBe("Die fehlende Nummer trägt die Einsatzleitung ein. Brauchst du sie jetzt, frag im Team nach.");
+    expect(nummernSatz(nummern({}, true))).toMatch(/^Beide Nummern trägt die Einsatzleitung ein\./);
+    expect(nummernSatz(nummern({ sap: "1", shareId: "2" }, true))).toBe(null); expect(nummernSatz(nummern({}, false))).toBe(null);
+  });
 });
