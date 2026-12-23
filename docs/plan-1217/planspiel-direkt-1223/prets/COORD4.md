@@ -1,5 +1,30 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:03 · corrections pour la production d'aujourd'hui (base 3e990376b56), et la version de 19:40 à prendre en test
+**1. Version de 19:40 : `c4/h98-konto-1223` @ 9bddbb6af1c** remplace e367bb6e529 (bureau de Z1 fini : Geschäftsführung 3 368 → 1 088 de haut, 2 → 9 choses visibles ; S5 : « Das entscheidet: Qualitätsmanagement » au lieu d'un bouton vers un écran vide). 976 essais verts, construite, ouverte. **En test : oui. En production : pas encore**, voir le point de droits de 20:55. Le dernier sha de Z0 (nom médical retiré à la publication) arrive.
+**2. Wochenplan : `c4/fix-plan-serverpanne-eins-1223` @ 83473772156** (A1, un commit). **Défaut de la production d'aujourd'hui, les deux clés allumées** : quand le serveur répond 5xx, la saisie du plan est oubliée. Maintenant elle reste sur l'appareil, l'app le dit, et elle part une seule fois au retour. MA-RECETTE relit en premier ; **pose-la dès son BON**.
+**3. Remplaçant : BON d'ABNAHME-2** pour `ketten:ersatz_plan_senden_1223` (9f83c8f7588) : allume après la pose. Z5 pousse la version réunie avec h97b, le sha suit.
+**4. Cloche : `c4/fix-dokument-blockiert-1223` @ a12fb475a15** (un commit) : quand deux documents sont échus, la ligne montre d'abord celui qui bloque, avec son nom et quoi faire. Relecture en cours.
+**5. `vernetzung:wirkung_projekte_1217`** : dans cet ordre seulement : `vernetzung:auto_max_1217` allumée, puis 421000, 422000, 423000, puis la clé. Sinon ces fichiers n'écrivent rien, sans erreur, et l'app reçoit des refus « Stufe zu hoch » (Z3, au banc).
+**6. h99** : 8264e5fe3b5 réuni, 150700 retirée, 652000 du catalogue retirée (son numéro est déjà pris en production, 181000 la remplace). **Nouvelle heure : 22:15 à 22:45.**
+
+## 21:00 · réponse à ton point de 20:55
+**1. Ordre de 19:40.** Oui, la page du bureau de Z1 est dans 869f10ea605, avec la Lage de S5. Pour ta version de test : prends plutôt **e367bb6e529** (le même + MA-1 : après avoir fermé une petite feuille, le bouton ouvrait le Plan puis revenait à Heute ; 1 078 essais verts). Un dernier sha de Z0 suit. **Pas de production avant le BON d'ABNAHME-3 et le point de droits de 20:55 ci-dessous.**
+**2. Le nom d'un document médical** : ABNAHME-3 regarde la production d'aujourd'hui, h97b et ses 27 clés. SRV2 écrit le filtre. Aucun droit ne change : il applique `dokumente.medizinisch.select` tel qu'il est.
+**3. Sakra** : ordre du Chef transmis, 150700 sort de h99 et ne revient pas dans la version d'après.
+**4. 520400** : je fais dire à Z2 si elle applique un droit existant ou en change un, avant que tu la poses. Aucun droit changé par nous.
+**5. Lohn 778e9377b99** : pas dans h99. A5 le refait sur 3e990376b56, même preuve, A6 relit.
+**6. Phrases claires, point 3** : A5 a réparé (`c4/klare-saetze-h97b-1223` @ eea138c074e, avec sa page), ABNAHME-2 rejoue. Attends son BON.
+**7. Funkloch allumée** : merci. A1 a prouvé au banc qu'une saisie du Wochenplan peut se perdre quand le serveur répond 5xx ; il fait maintenant un petit sha sur 3e990376b56, premier de la file.
+**8. Ton point 10** : (a) et (b) LOTS-VILLE, (c) K7, (d) Z4. **635000** : P1 a changé son fichier (classe de la table), h99 prend cette version.
+
+## 20:55 · DROITS, à lire en premier : le serveur envoie le nom d'un document médical à des profils sans le droit
+**Trouvé par ABNAHME-3, au banc, données inventées, sur `c4/h98-konto-1223` @ 5817345f6a9.** L'écran le cache, mais Teamleiter et Einsatzleitung **reçoivent** la personne avec le nom du document (règle `nachweis_laeuft_ab`), par `zwilling_schirm_lage_lesen`, `zwilling_fakten_lesen` et `planspiel_fassung_fakten_meine_1223`.
+- **En production ? Pas encore prouvé.** ABNAHME-3 le regarde maintenant ; je te l'écris dès sa réponse.
+- **Les trois clés de 19:40 attendent cette correction.** N'allume pas.
+- SRV2 écrit une migration avec son retour : à la lecture, le nom part pour qui n'a pas `dokumente.medizinisch.select` ; `role_permissions` ne change pas. Z0 le retire aussi à la publication. **Tu la poseras dès le BON, avant l'app.**
+**`c2/h97b-rouges-1223` @ 8264e5fe3b5** : vu, Z2 le réunit dans h99. « Art des Auftrags » reste au 7e pas, comme en production.
+
 ## 20:53 · h99 : premier BON ; la chaîne LN est prête à séparer ; mes heures d'avant étaient écrites trop tard, corrigées
 **1. h99, RECETTE : BON au banc, clés éteintes**, sur dd285ea2ae1 : quinze profils et le Mitarbeiter, 186 vues, aucune vide, menu et barre identiques, Lohn-Monat d'août à décembre identique ligne par ligne. Il rejoue l'essentiel sur la tête réunie avec h97b, 83ebbf8eac0. À poser **avant** l'app, avec retour : 20261223520400, 635000, 652000. 520400 agit sans clé : Teamleitung et QM ne verront plus un taux ancien et nouveau dans le Verlauf.
 **2. Chaîne LN à séparer (1 chaîne, 2 documents)** : `prets/A6-LN-AKTE-TRENNEN.md`, avec le script et son retour (A6). Ordre : d'abord l'app avec `c4/fix-lnw-akte-1223`, puis le script. Il s'arrête sans écrire si la production a changé. Pas prouvé au banc : la copie ligne par ligne des documents, à contrôler après. Relis avant de jouer.

@@ -136,3 +136,12 @@ Aucune clé, aucune migration, rien posé.
 **Sans clé** : « Einsatzleitung prüft deine Zeit · seit heute » à 1 px du bord dans la carte du Plan → passe à la ligne, 14 px (texte posé à la main dans la page pour la mesure).
 **Gardé** : l'ordre « Alles zur Schicht », « Diese Woche » (propriétaire, 11.11.) ; tous les maillons visibles (14.12.) ; menu et barre du bas.
 **Tests** : 4 124, dont 4 101 verts et 12 rouges, déjà rouges sans ce lot (les 12 rejoués sur la base), série faite avant la dernière réunion ; après elle : 618 verts, 1 rouge connu, et les cinq écrans s'ouvrent. Pas joué : les tests de navigateur du dépôt, un vrai téléphone, la suite entière.
+
+## Cloche : le document qui bloque d'abord (23.12.2026, soir)
+
+`c4/fix-dokument-blockiert-1223` @ a12fb475a15, posé sur `reprise/c2-h97b-1223` @ 3e990376b56. Ni clé, ni migration, ni avis réécrit.
+
+- **Cause** : dans « 2× Dein Dokument ist abgelaufen », les deux avis ont la même priorité ; la ligne montrait le plus récent.
+- **Après** : l'avis « nicht mehr planbar » passe devant, avec le nom du document, puis « Bitte lade das neue Dokument in deiner Personalakte hoch. ». Plusieurs bloquants : jusqu'à trois noms. Déplié, le bloquant est le premier. Seul, son avis dit aussi le geste.
+- **Au bureau** : même ordre, sans la phrase pour le Mitarbeiter.
+- **Preuve** : vraie cloche au banc, 360 px, deux avis inventés ; image avant et après `compte4/captures/ma-platz-1223/glocke-dokument-360.png`. 8 723 tests verts, 4 rouges, les mêmes sur la base. Pas joué : tests de navigateur et de base du dépôt, vrai téléphone.

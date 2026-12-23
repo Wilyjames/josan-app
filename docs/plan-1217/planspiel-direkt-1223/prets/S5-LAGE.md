@@ -160,3 +160,8 @@ Base c4/h98-konto-1223 @ 593ffaf6b8b, avec la Zeile de Z0 (5f5a57012df). Sous `j
 - Vu : direction et Einsatzleitung à 360, 768, 1440, et 360 sombre ; neuf autres profils à 360 clair (images regardées pour quatre).
 - Tests : zwillingNeu, zwillingRegler, smart, v2/ansicht et gardes. Il reste 6 rouges, les mêmes sur la base (entlasten-1215, krise-selbst, vergleich, ma-optionen, concept-reste, q6-uebernehmen). Les tests qui ouvrent un navigateur ne démarrent pas ici.
 - Images (noms inventés) : `compte4/captures/zwilling-1223/S5-LAGE-PLATZ-*.jpg`.
+
+### Suite · même branche, c4/h98-lage-platz-1223 @ 54e0ed02467 (réunie avec c4/h98-konto-1223 @ 5817345f6a9)
+- **« Bewerten » chez qui n'a pas le registre** : plus de bouton vers un écran vide ; la ligne, la feuille et le sujet disent « Das entscheidet: Qualitätsmanagement ». Pareil pour « Abweichung öffnen » et le préavis d'une échéance. Le nombre ne bouge pas, aucun droit ne change. Prouvé pour chaque profil ; à l'écran, vu avec une ligne posée à la main, car la base inventée n'a pas d'Abweichung ouverte.
+- « Alle zeigen » montre les lignes réunies de Z0 ; le nombre reste celui de chaque chose.
+- Tests : smart et zwillingNeu/kern, 668 verts ; `zeigen.test.js` ne démarre pas ici (navigateur). `entlasten-1215` est rouge à cause de MaKopfTor.jsx, hors de ce lot.
