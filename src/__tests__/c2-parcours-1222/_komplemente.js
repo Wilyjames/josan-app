@@ -4,7 +4,6 @@
 //  Les gardes restent entières : elles comparent le fichier SANS ces ajouts. Aucune ligne ajoutée (sauf ZwillingModulBand.jsx : son enveloppe, 7 lignes, retirée mot pour mot).
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
-import { ohneA6 } from "../a6-leitung-1223/_komplementeA6.js";
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     [" import WirkungAuswahl from \"../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx\"; import { frischDann } from \"../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js\";", ""],
@@ -98,9 +97,41 @@ export const A5_APP = Object.freeze([
   Object.freeze(["dispo={dispoUnread} nurLesen={nurLesen}/>", "dispo={dispoUnread}/>"]),
   Object.freeze(["onTeamFaden:(z)=>{setTeamZiel(z);setTab(\"chat\");},", ""]),
 ]);
+// A6-LEITUNG (23.12, c4/app-a6-leitung-1223) : corrections SANS clé de Trend, Monat & Statistik, Kosten & Erlöse et Wochenbilanz, prouvées par a6-leitung-1223/.
+// Même règle que A1 : absente, rien ; deux fois, elle lève.
+export const A6_APP = Object.freeze([
+  Object.freeze(["natIst.js\"; import { letzteBegonneneWochen } from \"../modules/statistik/trendWochen.js\";   /* R17 : l", "natIst.js\";   /* R17 : l"]),
+  Object.freeze([" const trendWochen=useMemo(()=>letzteBegonneneWochen(data.weeks,{montagVon:w=>revDate(w.monday)}),[data.weeks]);const trendPerioden=useMemo(()=>trendWochen.map(w=>({periode:\"woche\",anker:isoDay(revDate(w.monday)||new Date())})),[trendWochen]);", " const trendPerioden=useMemo(()=>data.weeks.slice(-12).map(w=>({periode:\"woche\",anker:isoDay(revDate(w.monday)||new Date())})),[data.weeks]);"]),
+  Object.freeze([">{const wks=trendWochen;", ">{const wks=data.weeks.slice(-12);"]),
+  Object.freeze([".length};},[trendWochen,trendErg]);", ".length};},[data,trendErg]);"]),
+  Object.freeze(["bwP0,abgB]);const abwesendN=useMemo(()=>weekEinsaetze(week).filter(e=>geplanteSchicht(e)&&abwP0(e)).length,[week,abwP0]);/* AUD-D04-G", "bwP0,abgB]);/* AUD-D04-G"]),
+  Object.freeze(["c={C.red}/>}{abwesendN>0&&<Kpi l=\"Abwesend (nicht gezählt)\" v={abwesendN} c={C.amber}/>}</div></Sec>", "c={C.red}/>}</div></Sec>"]),
+  Object.freeze(["n].ist):\"—\"}{istH.perMA[n]&&istH.perMA[n].ohneIst>0&&<small className=\"muted\" style={{display:\"block\"}}>{istH.perMA[n].mitIst} {tt(\"von\")} {v.count} {tt(\"erfasst\")}</small>}</td>}</tr>)", "n].ist):\"—\"}</td>}</tr>)"]),
+  Object.freeze(["matisch).\")}{istH&&istH.ohneIst>0&&<> <b>{tt(\"Ist h\")}</b>: {istH.ohneIst} {tt(\"von\")} {agg.count} {tt(\"Einsätzen haben noch keine bestätigte Ist-Zeit; sie zählen bis dahin mit dem Plan.\")}</>}</div>", "matisch).\")}</div>"]),
+  Object.freeze([";Stunden;Eingegangen;Lohn;Kraf", ";Stunden;Einnahmen;Lohn;Kraf"]),
+  Object.freeze([".ein;t+=`Eingegangen ${d>=0?\"+", ".ein;t+=`Einnahmen ${d>=0?\"+"]),
+  Object.freeze(["      const moB=(r)=>+(revDate((data.weeks[r.wi]||{}).monday)||0);const rowsB=Object.values(kmap).sort((a,b)=>moB(a)-moB(b)||a.title.l", "      const rowsB=Object.values(kmap).sort((a,b)=>a.wtag.localeCompare(b.wtag)||a.title.l"]),
+  Object.freeze([" n=\"🏗\" t={`EINGEGANGEN JE BAUSTELL", " n=\"🏗\" t={`ERLÖS JE BAUSTELL"]),
+  Object.freeze(["je Baustelle, was eingegangen ist (netto), Tag für Ta", "je Baustelle der ⬇ Erlös, Tag für Ta"]),
+  Object.freeze(["Periode\" v={new Set(rowsB.map(r=>clean(r.title).toLowerCase())).size} c={C.prim}", "Periode\" v={rowsB.length} c={C.prim}"]),
+  Object.freeze(["    <Kpi l=\"Wocheneinsätze mit Zahlungseingang\" v={rowsB.l", "    <Kpi l=\"mit Erlös\" v={rowsB.l"]),
+  Object.freeze(["    <Kpi l=\"Wocheneinsätze ohne Zahlungseingang\" v={offenB.", "    <Kpi l=\"noch ohne Erlös\" v={offenB."]),
+  Object.freeze(["   <Kpi l=\"Eingegangen (netto)\" v={euro(su", "   <Kpi l=\"Erlös der Periode\" v={euro(su"]),
+  Object.freeze(["}`:tt(\"noch nichts eingegangen\")}</span>", "}`:tt(\"noch ohne Erlös\")}</span>"]),
+  Object.freeze(["\">⬇ {tt(\"Eingegangen\")}</th></", "\">⬇ {tt(\"Einnahmen\")}</th></"]),
+  Object.freeze(["n=\"↗\" t=\"Eingegangen je Woche\" sub=\"Jede Markierung = eine geladene Woche, eingegangene Beträge (netto). Der Gewin", "n=\"↗\" t=\"Einnahmen je Woche\" sub=\"Jede Markierung = eine geladene Woche, eingegangene Einnahmen (bezahlt). Der Gewin"]),
+  Object.freeze(["  {name:\"Eingegangen\",color:C.", "  {name:\"Einnahmen\",color:C."]),
+  Object.freeze(["\"r\">h</th><th className=\"r\">{tt(\"Eingegangen\")}</th><th className=\"r\">{tt(\"Loh", "\"r\">h</th><th className=\"r\">{tt(\"Einnahmen\")}</th><th className=\"r\">{tt(\"Loh"]),
+  Object.freeze(["de\")}</th><th className=\"r\">{tt(\"Eingegangen\")}</th><th className=\"r\">{tt(\"Ant", "de\")}</th><th className=\"r\">{tt(\"Einnahmen\")}</th><th className=\"r\">{tt(\"Ant"]),
+]);
+/** La PREMIÈRE écriture de deux mots (lot 1), réécrite au lot 3 : seulement dans les commits d'avant. */
+const A6_ERST = Object.freeze([
+  Object.freeze(["l=\"Wocheneinsätze mit Erlös\"", "l=\"mit Erlös\""]),
+  Object.freeze(["l=\"Wocheneinsätze noch ohne Erlös\"", "l=\"noch ohne Erlös\""]),
+]);
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle, { p7 = true } = {}) {
-  let s = ohneA6(pfad, quelle);   // A6-LEITUNG (23.12) : ses corrections d'App.jsx, par sa propre liste fermée
+  let s = quelle;
   if (pfad === "src/styles.js") {   // CSS-SOCLE (23.12) : lignes entières de CSS_STYLES, une fois chacune ou absentes (fichier d'avant)
     const z = s.split("\n");
     for (const [neu, alt] of CSS_STYLES) { const n = z.filter((x) => x === neu).length; if (n > 1) throw new Error(`NON PROUVÉ : styles.js : ligne trouvée ${n} fois`); if (n) z[z.indexOf(neu)] = alt; }
@@ -111,7 +142,7 @@ export function vorParcours(pfad, quelle, { p7 = true } = {}) {
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);
