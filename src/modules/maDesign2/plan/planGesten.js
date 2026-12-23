@@ -29,6 +29,8 @@ import { schreibFehlerText } from "../../../lib/storage.js"; import { readFromKa
 import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js"; import { textTag } from "../../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
 
 const jetzt = () => new Date().toISOString();
+/** MA-1 (23.12) : le jour d'une question se lit TT.MM.JJJJ, jamais « 2026-12-23 ». */
+const tagDeutsch = (iso) => String(iso || "").replace(/^(\d{4})-(\d{2})-(\d{2}).*$/, "$3.$2.$1");
 
 /** « ✋ Kann nicht — Einsatzleitung informieren » (PL-14). */
 export async function kannNicht({ e, dd, name, me, setMsgs, toast }, vorgabe = "") {
@@ -142,7 +144,7 @@ export async function fgKommen({ f, me, name, toast }) {
   catch (e) { toast && toast(tt(e.message), "err"); }
 }
 export async function fgAbsagen({ f, me, name, toast }) {
-  const a = await frage({ titel: tt("Nicht mitfahren?"), text: `${f.fg.baustelle || "—"} · ${f.fg.datum || ""}`,
+  const a = await frage({ titel: tt("Nicht mitfahren?"), text: `${f.fg.baustelle || "—"} · ${tagDeutsch(f.fg.datum)}`,
     details: tt("Die Fahrgemeinschaft geht danach auf „Problem“ — die Schicht selbst bleibt bestehen."),
     eingabe: { label: tt("Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Absagen") });
   if (!a || !a.ok || !String(a.text || "").trim()) return;
@@ -150,7 +152,7 @@ export async function fgAbsagen({ f, me, name, toast }) {
   catch (e) { toast && toast(tt(e.message), "err"); }
 }
 export async function fgProblem({ f, name, toast }) {
-  const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.fg.baustelle || "—"} · ${f.fg.datum || ""}`,
+  const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.fg.baustelle || "—"} · ${tagDeutsch(f.fg.datum)}`,
     eingabe: { label: tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Melden") });
   if (!a || !a.ok || !String(a.text || "").trim()) return;
   try { await fgProblemRepository.melden({ fgId: f.fg.id, typ: "sonstiges", text: `${name} (${f.fg.baustelle} ${textTag(f.fg.datum)}): ${a.text}` }, name); toast && toast("✓ " + tt("Gemeldet")); }
