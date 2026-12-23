@@ -2488,7 +2488,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nc-alle{background:none;border:none;color:${C.primDeep};font-weight:800;font-size:var(--fs-xs);padding:0;white-space:nowrap;transition:color .13s}
 .nc-alle:hover{color:${C.primDeep}}
 .nc-close{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid ${C.lineSoft};background:none;color:${C.slate2};font-size:var(--fs-sm);font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:color .13s,border-color .13s}html:not([data-theme=dark]) .nc-close{color:${C.slate}}/* M8 21.11 : clair : le « ✕ » passait à 2,6:1 sur blanc ; sombre inchangé */
-/* le X reste a droite de SA ligne, meme quand l'en-tete passe a la ligne */
+/* le X reste a droite, sur la ligne du titre ; les gestes passent dessous (23.12.2026 : il finissait sur la derniere ligne, seul a 360) */ .nc-head b{flex:1 1 calc(100% - var(--tap) - 10px);min-width:0}.nc-head .nc-alle{order:1}
 .nc-close:hover{color:${C.ink};border-color:${C.slate2}}
 .nc-filter{display:flex;gap:5px;padding:9px 13px;border-bottom:1px solid ${C.lineSoft}}
 /* 12.09.2026 — MESURE D'ECRAN : le filtre « Alle » du panneau des cloches
@@ -13822,7 +13822,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .wis-rang-z{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
  padding:var(--sp-2);border-radius:var(--r-s);background:var(--flaeche);
  border:1px solid var(--linie)}
-.wis-stumm{opacity:.68}
+.wis-stumm{background:transparent;border-style:dashed}.wis-stumm>:is(.wis-rang-t,.wis-rang-b){color:var(--tx-muted);font-weight:400}
 .wis-rang-t{flex:1 1 200px;min-width:0;color:var(--tinte);overflow-wrap:break-word}
 .wis-rang-b{font-variant-numeric:tabular-nums;font-weight:var(--fw-stark);color:var(--tinte)}
 .wis-rang-h{flex:1 1 100%;font-size:var(--t-klein);color:var(--tx-muted)}
