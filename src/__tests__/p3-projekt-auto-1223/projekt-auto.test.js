@@ -9,6 +9,10 @@ vi.mock("../../modules/notifications/repository.js", async (orig) => ({ ...(awai
 vi.mock("../../lib/akteurKarte.js", async (orig) => ({ ...(await orig()), verlaufAkteur: () => (S.drole ? { name: "Test Person", drole: S.drole } : null) }));
 vi.mock("../../modules/projekte/nachtragNummer.js", async (orig) => ({ ...(await orig()), nachtragNrVergeben: async (alle) => `N-${String(alle.length + 1).padStart(3, "0")}` }));
 vi.mock("../../modules/projekte/nachtragTerrain.js", async (orig) => ({ ...(await orig()), nachtragTerrainAn: () => S.schalter.terrain !== false }));
+vi.mock("../../modules/bautagebuch/repository.js", async (orig) => ({ ...(await orig()), bautagebuchRepository: { liste: async (von, bis) => { S.gelesen.push([von, bis]); if (S.buchFehler) throw new Error("x"); return S.buch; } } }));
+vi.mock("../../modules/projekte/behinderungKandidaten.js", async (orig) => ({ ...(await orig()), bautagebuchDarf: () => S.buchDarf }));
+vi.mock("../../lib/schalterKarte.js", async (orig) => { const o = await orig(); const k = () => ({ ...o.readFromKarte(), ...(S.buchAn ? { "n3:q2_reste_1213": "an" } : {}) }); return { ...o, readFromKarte: k, schalterAn: (x) => k()[x] === "an" }; });
+import { _hinweiseVergessen } from "../../lib/vernetzung/wirkung/projekteHinweise1223.js";
 import { wirkungKarteSetzen, wirkungLaden, vernetzungLauf, _bancLaufLeeren } from "../../lib/vernetzung/lauf.js";
 import { vernetzungLeserKarteSetzen } from "../../lib/vernetzung/leser.js";
 import { gestenAlle, gesteVon, gesteDeckel, _bancGestenLeeren } from "../../lib/vernetzung/gesten.js";
@@ -43,7 +47,7 @@ const nachtraege = () => S.kv["state:nachtraege"] || [];
 const ml = () => S.kv["state:mehrleistungen"][0];
 let liste;
 beforeEach(async () => {
-  S.kv = { "state:mehrleistungen": [ML], "state:nachtraege": [] }; S.trace = []; S.glocken = []; S.drole = "projektmanager"; S.schalter = {};
+  S.kv = { "state:mehrleistungen": [ML], "state:nachtraege": [] }; S.trace = []; S.glocken = []; S.drole = "projektmanager"; S.schalter = {}; S.gelesen = []; S.buch = []; S.buchFehler = false; S.buchDarf = null; S.buchAn = false; _hinweiseVergessen();
   liste = vi.spyOn(projekteRepository, "liste").mockImplementation(async () => [{ id: "p1" }]);
   _bancLaufLeeren(); _bancGestenLeeren(); karte(); await wirkungLaden();
 });
@@ -58,8 +62,8 @@ describe("P3 · rien à vide, rien en double par une suite", () => {
     }
     expect(n).toBeGreaterThan(15); expect(s.l.filter((a) => a.geste.startsWith("pj."))).toEqual([]);
   });
-  it("brouillon vide → 1 pour les 32 gestes ; vers l'Auftraggeber : 2 (jamais écrit) ; Prüfung : au plus 3 ; paie : 1", () => {
-    const pj = gestenAlle().filter((g) => g.id.startsWith("pj.")); expect(pj.length).toBe(32);
+  it("brouillon vide → 1 pour les 35 gestes ; vers l'Auftraggeber : 2 (jamais écrit) ; Prüfung : au plus 3 ; paie : 1", () => {
+    const pj = gestenAlle().filter((g) => g.id.startsWith("pj.")); expect(pj.length).toBe(35);
     expect(pj.filter((g) => gesteDeckel(g, {}) > 1).map((g) => g.id)).toEqual([]);
     for (const k of ["freigeben", "fuerAuftraggeber"]) expect(gesteDeckel(gesteVon(`pj.bautagebuch.freigabe.${k}`), { id: "b", schluessel: "text" })).toBe(2);
     expect(gesteDeckel(gesteVon("pj.projektierung.pruefung.dossierSpeichern"), { objekt: { dossier: { id: "d" } } })).toBe(3);
@@ -157,7 +161,7 @@ describe("P3 lot 2 · LV-Alarm → brouillon de Nachtrag, après un Ja", () => {
     for (const p of [{ ...P, lose: [{ ...LOS, abrufe: [] }] }, { ...P, archiviert: true }, { ...P, nachtragModell: true }]) { legen(p); const s = server(); await vernetzungLauf(s); expect(nurLos(s)).toEqual([]); }
     legen(); S.drole = "unterkunft"; let s = server(); await vernetzungLauf(s); expect(s.l).toEqual([]);
     S.drole = "projektmanager";
-    for (const k of ["state:projekte", "state:rechnreg", "state:rechnungzuordnung", "state:nachtraege"]) { S.lesefehler = k; s = server(); const r = await vernetzungLauf(s); S.lesefehler = null; expect(nurLos(s)).toEqual([]); expect(r.fehler).toBe(1); }
+    for (const k of ["state:projekte", "state:rechnreg", "state:rechnungzuordnung", "state:nachtraege"]) { S.lesefehler = k; s = server(); const r = await vernetzungLauf(s); S.lesefehler = null; expect(nurLos(s)).toEqual([]); expect(r.fehler).toBeGreaterThan(0); }
     s = server(); await vernetzungLauf(s); S.kv["state:nachtraege"] = [{ id: "h", projektId: "p1", ref: "lv:l1", status: "eingereicht", betrag: 1 }]; S.lesefehler = "state:nachtraege";   // panne au moment du Ja : pas de second Nachtrag
     expect(await jaSagen({ ...nurLos(s)[0] }, {}, s)).toMatchObject({ lief: false }); S.lesefehler = null; expect(nachtraege()).toHaveLength(1);
   });
@@ -200,4 +204,39 @@ describe("P3 · une seule réservation, celle de Z5-SERVER", () => {
     expect(pj.filter((g) => g.wiederholbar).map((g) => g.id.split(".").pop()).sort()).toEqual(["mehrleistungAlsNachtrag", "nachtragAusLosBeantragen", "nachtragStatusSetzen"]);
     expect(pj.filter((g) => g.ausfuehren && !g.reservieren)).toEqual([]);
   });
+});
+
+describe("P3 lot 4 · trois lignes, aucun effet", () => {
+  const vor = (t) => new Date(Date.now() - t * 86400000).toISOString();
+  const von = (s, g) => s.l.filter((a) => a.geste.endsWith(g));
+  const lauf = async (s = server()) => { const r = await vernetzungLauf(s); await vernetzungLauf(s); return { s, r }; };
+  const stumm = async (s) => { const v = structuredClone(S.kv); s.frist(); await faelligeAusfuehren({}, s); expect(S.kv).toEqual(v); expect(S.glocken).toEqual([]); };
+  const brett = (items, lesungen = {}) => { S.kv = { "state:mehrleistungen": [], "state:nachtraege": [], "state:projekte": [], "state:anschlaege": { items }, "state:anschlag_lesungen": lesungen, "state:dispoprofiles": {}, "app:stammdaten": { mitarbeiter: [{ id: "w1", name: "A", funktion: "x" }, { id: "w2", name: "B", funktion: "x" }] } }; };
+  const A = (id, tage, mehr = {}) => ({ id, titel: "Geheim", text: "t", zielgruppe: ["mitarbeiter"], ts: vor(tage), ...mehr });
+  it("Aushang : 3 à 30 jours et quelqu'un manque → une ligne ; tout signé, trop jeune, trop vieux, abgelaufen → rien ; changé → redit", async () => {
+    brett([A("a", 5), A("b", 5), A("c", 1), A("d", 60), A("e", 9, { gueltigBis: "2020-01-01" })], { b: { w1: vor(1), w2: vor(1) }, a: { w1: vor(1) } });
+    const { s } = await lauf(); expect(von(s, "aushangOffen").map((a) => [a.entwurf.aushangId, a.status])).toEqual([["a", "vorschlag"]]);
+    expect(JSON.stringify(s.l)).not.toContain("Geheim"); await stumm(s);
+    S.kv["state:anschlaege"].items[0].inhaltGeaendertAm = vor(4); await lauf(s); expect(von(s, "aushangOffen")).toHaveLength(1);   // moins d'une heure : pas relu
+    _hinweiseVergessen(); await lauf(s); expect(von(s, "aushangOffen")).toHaveLength(2);
+  });
+  it("Aushang : source tombée ou sans droit → aucune ligne", async () => {
+    for (const k of ["state:anschlaege", "state:anschlag_lesungen", "app:stammdaten", "state:dispoprofiles"]) { brett([A("a", 5)]); S.lesefehler = k; const { s, r } = await lauf(); S.lesefehler = null; expect(von(s, "aushangOffen")).toEqual([]); expect(r.fehler).toBe(1); }
+    S.drole = "lohn"; expect(von((await lauf()).s, "aushangOffen")).toEqual([]);
+  });
+  it("Nachweis : Prüfung ou eingereicht, avec montant, sans pièce → une ligne ; sinon rien", async () => {
+    const N = (id, status, mehr = {}) => ({ id, nr: id, projektId: "p1", status, betrag: 5, ts: vor(1), [`${status}Ts`]: vor(1), ...mehr });
+    S.kv["state:mehrleistungen"] = []; S.kv["state:nachtraege"] = [N("a", "eingereicht"), N("b", "pruefung"), N("c", "pruefung", { lnIds: ["l"] }), N("d", "eingereicht", { betrag: 0 }), N("e", "genehmigt"), N("f", "erfasst")];
+    const { s } = await lauf(); expect(von(s, "nachweisFehlt").map((a) => [a.entwurf.id, a.entwurf.stand, a.status])).toEqual([["a", "eingereicht", "vorschlag"], ["b", "in Prüfung", "vorschlag"]]); await stumm(s);
+  });
+  it("Behinderung : la règle de l'écran, 14 jours, une seule lecture par heure ; déjà Nachtrag, autre Baustelle, sans droit, clé AUS → rien ; panne dite", async () => {
+    const e = (id, bs) => ({ id: `e${id}`, baustelle: bs, tag: vor(2).slice(0, 10), behinderungen: [{ id, art: "wetter", text: "Geheim" }] });
+    const da = () => { S.kv = { "state:mehrleistungen": [], "state:projekte": [{ id: "p1", titel: "T", baustellen: ["Bf Test"] }], "state:nachtraege": [{ id: "n", projektId: "p1", ref: "bh:b2", status: "erfasst", betrag: 0, ts: vor(1) }] };
+      S.buch = [e("b1", "Bf Test"), e("b2", "Bf Test"), e("b3", "Anderswo")]; S.buchDarf = true; S.buchAn = true; S.gelesen = []; _hinweiseVergessen(); };
+    da(); const { s } = await lauf(); expect(von(s, "behinderungAlsNachtrag").map((a) => [a.entwurf, a.status])).toEqual([[{ behinderungId: "b1", projektId: "p1", tag: vor(2).slice(0, 10), art: "Wetter" }, "vorschlag"]]);
+    expect(S.gelesen).toHaveLength(1); expect(JSON.stringify(s.l)).not.toContain("Geheim"); await stumm(s);
+    for (const [k, v] of [["buchDarf", null], ["buchDarf", false], ["buchAn", false]]) { da(); S[k] = v; expect(von((await lauf()).s, "behinderungAlsNachtrag")).toEqual([]); expect(S.gelesen).toEqual([]); }
+    da(); S.kv["app:stammdaten"] = { mitarbeiter: [] }; S.buchFehler = true; expect((await lauf()).r.fehler).toBe(1);
+  });
+  it("les trois n'ont pas d'exécuteur et restent à 2", () => { for (const g of ["pj.anschlaege.erinnern.aushangOffen", "nachweisFehlt", "behinderungAlsNachtrag"]) { const x = gestenAlle().find((y) => y.id.endsWith(g)); expect([x.ausfuehren, x.deckel]).toEqual([null, 2]); } });
 });

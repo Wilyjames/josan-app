@@ -37,7 +37,7 @@ const INV5 = "supabase/rollback/20261222124100_auto_max_d1_nachtrag_1222_inverse
 const MIG6 = "supabase/migrations/20261222124200_auto_max_p6_nachzug_1222.sql";
 const INV6 = "supabase/rollback/20261222124200_auto_max_p6_nachzug_1222_inverse.sql";
 // P3-PROJEKT-AUTO (23.12.2026) : 124100 et 124200 figées sur le gel GEL4 (copie à l'octet de autoMax.gen.json @ c8df5beecde) ; ce qui a bougé
-// depuis (projekte : nachtragKreislauf 3 → 4, pruefung 4 → 3) part dans les migrations écrites à la main 20261223421000 et 20261223422000 (nachtragBeantragen, nouveau : 3).
+// depuis (projekte : nachtragKreislauf 3 → 4, pruefung 4 → 3) part dans les migrations écrites à la main 20261223421000 et 20261223422000 (nachtragBeantragen, nouveau : 3), 20261223423000 (anschlaege.erinnern 1 → 2).
 const GEL4 = "src/lib/vernetzung/autoMax.124200.json";
 const INV4 = "supabase/rollback/20261218600000_projekte_deckel_inverse.sql";
 const CHECK = process.argv.includes("--check");

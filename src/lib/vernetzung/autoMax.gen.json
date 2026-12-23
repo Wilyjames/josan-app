@@ -1076,8 +1076,8 @@
   },
   "D2.anschlaege.erinnern": {
    "domaene": "projekte",
-   "deckel": 1,
-   "gesten": 1,
+   "deckel": 2,
+   "gesten": 2,
    "paie": false
   },
   "D2.anschlaege.lesebestaetigung": {
@@ -3314,7 +3314,7 @@
   "projekte.ablauf.nachtragKreislauf": {
    "domaene": "projekte",
    "deckel": 4,
-   "gesten": 6,
+   "gesten": 8,
    "paie": false
   },
   "unterkunft.ablauf.austritt": {
