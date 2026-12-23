@@ -353,3 +353,33 @@ Sur la Fahrzeugliste, il y a plus de mots qu'avant, mais ce sont des voitures au
 - Les autres onglets du Fuhrpark (ADAC, Versicherung, Kfz-Kosten, Ereignisse, Fahrten), Unterkunft et Fahrgemeinschaft : pas faits.
 
 Images : `a4/platz-vorher-oben-nachher-unten-360.jpg`, `a4/platz-offen-360.jpg`, `a4/platz-kraftstoff-suche-360.jpg`.
+
+## Lot 14 : la même règle sur Material (semaine), Unterkunft, Fahrgemeinschaft et le reste du Fuhrpark (23.12., 8ba9fd00e91)
+
+Même clé `ressourcen:platz_1223`, éteinte. Jusqu'à 40rem de large. Base : `c4/app-gesamt-next-1223` @ ab3cbbd9952.
+
+**Hauteur à 360 × 780, avant puis après, mêmes données inventées :**
+
+| Écran | Avant | Après | Une ligne = |
+|---|---|---|---|
+| Material, Woche | 4 613 px (lot 13) | 2 192 | la semaine, puis une Baustelle |
+| Unterkunft, Entscheidung | 8 672 px | 4 049 | une Baustelle sans lits ; une décision avec son état |
+| Fahrgemeinschaft | 3 830 px | 2 464 | une proposition ; une Fahrt décidée, le problème en rouge |
+| Fahrten je Fahrzeug | 28 858 px | 2 442 | une voiture : Fahrten, km, € |
+| ADAC | 2 655 px | 1 534 | une voiture : son ADAC |
+| Fahrzeugpostfach | 3 005 px | 2 324 | une voiture ; la toucher ouvre son Postfach directement |
+| Ereignisse | 1 478 px | 1 377 | un événement ; une Panne dit son étape |
+| Versicherung, Kfz-Kosten | 1 346, 2 378 px | 1 304, 2 336 | rien à plier au banc, l'explication en bas |
+
+- **Material** : « 6 Baustellen diese Woche · bei 2 fehlt Material ». « fehlt » = le Lager ne suffit pas ; « prüfen » = article non créé ou unité qui ne va pas. Rien de signalé : le nombre de positions, jamais « alles da ». Une semaine passée ne signale rien.
+- **Unterkunft** : la ligne compte toutes les personnes de la Baustelle ; sans la clé, la liste reste coupée à huit.
+- **Défaut du lot 13, corrigé** : clé allumée, « Direkt zu : Fahrer wechseln » ne trouvait plus son bouton, caché dans une ligne fermée. « Direkt zu » ouvre maintenant cette ligne, et elle seule. **Ne pas allumer la clé sans ce lot.**
+- **Fahrgemeinschaft, une seule liste** (ordre de COORD4) : la carte « echte Daten » devient la ligne « 1 Vorschlag ab heute », qui mène à la section. L'état et la dernière analyse sont dans chaque proposition ; celles des autres jours ont une ligne qui ouvre leur jour. Pas lue : la carte le dit, comme avant. « Bestätigen » joué au banc jusqu'au bout. « Ja, übernehmen » **pas joué** : sur 13 essais, les données du banc ne forment aucun groupe ; même message avec et sans la clé, fichier inchangé, ses tests verts.
+- Clé éteinte, rejoué : Material sans aucun pli, hauteurs d'avant retrouvées (Fahrgemeinschaft à 21 px près).
+- `App.jsx` : 4 lignes changées, aucune ajoutée, nommées dans les bancs. Ma liste retirée, le fichier est la base à l'octet.
+
+**Reste :**
+- Material, ligne ouverte : le tableau se lit encore en glissant de côté.
+- Kraftstoff : la Hochrechnung du mois reste avant les demandes.
+
+Images : `a4/platz-zwei-vorher-nachher-360.jpg`, `a4/platz-material-woche-360.jpg`, `a4/platz-fahrgemeinschaft-360.jpg`, `a4/platz-fg-eine-liste-360.jpg`.
