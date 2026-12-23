@@ -28,6 +28,7 @@
 //  Un eintrag : { id, art, was, wo, wann, warumDu, folge, bis, dringend, ziel, quelle } + { geste, regel, anzahl, rang, ids, person, tag, warum, fall }.
 //    id = celui du cas dans le Planspiel quand il y est, sinon celui du fait de la Lage ; ids = tous les numéros que cette ligne couvre.
 // ============================================================
+import { nachweisKurz } from "./nachweisWort.js";
 import { entscheidungRang, zielFuer, ENTSCHEIDUNG_ANKER, reiterFuer, regelVon } from "../../../lib/entscheidungen.js";
 import { aufschubFuer } from "../../../lib/kompass.js";
 import { ansichtenVon, darfFuhrparkSchreiben, darfSchreiben, DROLE_LABEL, istProfil, profileMitAnsicht, schreibRechteAktuell } from "../../../lib/roles.js";
@@ -133,8 +134,6 @@ function schrittVon(f, profil, dran, nenne) {
 }
 /** Le nom du Nachweis peut être un type de visite médicale (./nachweisName.js) : sans le droit, les noms douteux ne sortent pas et la carte garde « ein Pflicht-Nachweis ». */
 const dokumentVon = (f, sache, profil) => { const n = NACHWEIS_REGELN.includes(sache) ? s(L(f.objekte)[0]) : ""; return !n || n === s(f.person) || (geheim(n) && !darfMedizin(profil)) ? "" : n === MARKE ? "Medizinischer Nachweis" : n; };
-/** « Nachweis fehlt: X », « Abgelaufen: X » : le mot suit l'état que la source rapporte. */
-const nachweisKurz = (sache, stand, dok) => `${/abgelaufen/i.test(stand) ? "Abgelaufen" : /unbekannt/i.test(stand) ? "Gültigkeit unklar" : sache === "pflicht_vor_einsatz" || /fehlt/i.test(stand) ? "Nachweis fehlt" : "Läuft ab"}: ${dok}`;
 function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
   // un préavis parle avec les mots de la chose dont l'échéance approche ; il garde sa règle, son numéro et son compte
   const vor = f.regel === VORWARNUNG && f.quelle && f.quelle.regel ? f.quelle.regel : null, sache = vor || f.regel;
@@ -151,7 +150,7 @@ function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
     geste: (lv && lv.geste) || w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : (LEERE_URSACHE.test(s(f.ursache)) ? null : s(f.ursache)) || (r && r.ursache) || null, fall: null, such: suchVon(sache, vor ? f.quelle.id : f.id), vor: vor ? f.quelle.id : null, meins: EIGENER_TEXT.has(f.regel) || !traeger || traeger === profil || !!fuer,
     dran: fuer || !traeger ? profil : traeger, seit: frist && frist < heute ? frist : null, seitUm: s(f.beleg && f.beleg.zeit) || null,   // pour les sept réponses (./info.js)
     spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
-    ...(n < 2 && dokumentVon(f, sache, profil) ? { kurz: nachweisKurz(sache, s(f.stand), dokumentVon(f, sache, profil)), dokument: dokumentVon(f, sache, profil) } : {}),   // 65 lignes « Vor dem Einsatz fehlt ein Pflicht-Nachweis » : le nom du Nachweis les distingue
+    ...(n < 2 && dokumentVon(f, sache, profil) ? { kurz: nachweisKurz(sache, s(f.stand), dokumentVon(f, sache, profil), frist, heute), dokument: dokumentVon(f, sache, profil) } : {}),   // 65 lignes « Vor dem Einsatz fehlt ein Pflicht-Nachweis » : le nom du Nachweis les distingue
     ...(schritt || {}),
   };
 }
