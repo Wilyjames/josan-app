@@ -6942,7 +6942,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // SMART §2.4 — le volet « Verbunden » d'une Schicht lit la Bestätigung
   // (conf2) et les Ist-Zeiten (zeitbefunde) ; `null` = pas lus, et le volet
   // l'écrit « nicht gelesen », jamais « rien ».
-  conf2=null,zeitbefunde=null,
+  conf2=null,zeitbefunde=null,setWi,
   // Wortlaut 474 : la bande « Josan denkt mit » que la coque descend dans la
   // rangee des depliants au telephone (null au bureau : elle reste en tete).
   josanBand=null,josanBandZahl=null,account=null}){const regBez=useRechnregEineQuelle(rechnreg);
@@ -11160,7 +11160,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     </div>
     </>),
     hinweis:(<>
-    <ZeitumstellungHinweis montag={week.monday}/>{!nurLesen&&<AustrittPlanBand sd={data&&data.stammdaten} weeks={data&&data.weeks} updateWeek={updateWeek} toast={toast}/>}{/* SIM5 ABW-X18-DST-01 (Proprietaire, 21.10) : la semaine qui porte la bascule enonce sa regle — heures ECOULEES, pour le repos et la paie. La piece vit dans la coque, ce fichier ne gagne aucune ligne. */}
+    <ZeitumstellungHinweis montag={week.monday}/>{!nurLesen&&<AustrittPlanBand sd={data&&data.stammdaten} weeks={data&&data.weeks} updateWeek={updateWeek} toast={toast} onErsatz={(s)=>{const i=data.weeks.findIndex(w=>w&&w.tag===s.weekTag);if(i<0)return;setWi(i);setErsatzKette({bi:s.block,pi:s.pi,d:s.tag});}}/>}{/* SIM5 ABW-X18-DST-01 (Proprietaire, 21.10) : la semaine qui porte la bascule enonce sa regle — heures ECOULEES, pour le repos et la paie. La piece vit dans la coque, ce fichier ne gagne aucune ligne. */}
     {nurLesen&&<div className="hint no-print" data-anker="statistiker-socle-lecture" style={{margin:"0 0 10px"}}>🔒 {kannAuto
       ?tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Deine Spalte: „mit Auto“ 🚗 (im Kasten-Detail änderbar).")
       :tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor.")}</div>}</>),

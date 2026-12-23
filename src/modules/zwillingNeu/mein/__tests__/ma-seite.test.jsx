@@ -31,4 +31,8 @@ describe("Mein digitaler Zwilling, Mitarbeiter (Z1)", () => {
     expect(bild({ stand: { ...Z(0), nichtGelesen: ["Material"] } })).toContain("Nichts offen, soweit gelesen."); expect(bild({ stand: Z(0) })).toContain("Gerade liegt nichts bei dir."); expect(bild({ stand: null })).not.toMatch(/liegt nichts|Nichts offen/);
   });
   it("ohne gelesenen Plan keine leere Schichtliste", () => { expect(schichtenVon({}, "Erika Beispiel", "ma-1")).toBeNull(); expect(schichtenVon({ weeks: [] }, "Erika Beispiel", "ma-1")).toEqual([]); });
+  it("nach 20 s ohne Antwort: « nicht gelesen » und die bisherige Ansicht, nie ein ewiges Lesen", () => {
+    const h = bild({ stand: null, zuLange: true, weiteres: () => <p>GESTERN</p> }); expect(h).toContain("nicht gelesen"); expect(h).toContain("GESTERN"); expect(h).not.toContain("werden gelesen");
+    const w = bild({ stand: null, weiteres: () => <p>GESTERN</p> }); expect(w).toContain("werden gelesen"); expect(w).not.toContain("GESTERN");
+  });
 });
