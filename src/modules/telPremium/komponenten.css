@@ -359,6 +359,10 @@
     padding-right: var(--tp-s4);
   }
 
+  /* l'initiale du compte (blanc sur or clair : 2,4:1) et le compteur des filtres (4,2:1) */
+  html[data-tel-premium] .rf-verwaltung-konto-foto .av { background: var(--tp-gold-text); color: var(--tp-auf-gold); }
+  html[data-tel-premium] .shell .nk .nk-f .nk-f-z { color: var(--tp-tinte); }
+
   /* ---------- Barres du bas : Mitarbeiter (.mx-tabbar, .tabbar) et Zentrale (.mobbar), compactes ---------- */
   html[data-tel-premium] :is(.mx-tabbar, .tabbar, .mobbar) {
     background: var(--tp-flaeche);
