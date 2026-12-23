@@ -86,6 +86,7 @@ ${k(".btn-prim")}{background:var(--akzent);background-image:none;border:1px soli
 ${k(".btn-prim:hover:not(:disabled)")}{background:color-mix(in srgb,var(--akzent) 88%,var(--tinte));transform:none;box-shadow:none}
 ${k(".kf-item .btn-ghost.sm,.kf-item .btn-prim,.kf-item+.kf-lt-akt .btn-ghost,.kf-item+.kf-lt-akt .btn-prim")}{border-radius:8px;font-size:12px}
 ${k(".linkbtn:not(.del)")}{color:var(--rf-fp-gold-tx)}
+${k(".kf-hinweis .linkbtn:not(.del)")}{color:var(--tinte)}
 
 /* == onglets (.seg sur papier) == */
 ${k(".seg2")}{background:var(--rf-fp-papier);border:1px solid var(--linie);border-radius:10px;padding:3px;gap:2px;box-shadow:none}
@@ -174,6 +175,12 @@ ${k(".kf-lt-betraege>.kf-lt-b,.kf-lt-betraege>.kf-lt-b.frei")}{margin:0;border:0
 ${k(".kf-lt-betraege>.kf-lt-b:first-child")}{border-left:0}
 @media (max-width:640px){
  ${k(".kf-lt-betraege>.kf-lt-b,.kf-lt-betraege>.kf-lt-b.frei")}{flex:1 1 calc(50% - 1px);border-left:0;border-top:1px solid var(--linie-weich)}
+}
+/* CSS-TELEFON 23.12 : « Bedarf · Wochenrückblick » collait au bord de la carte, la case « nur offene » flottait au-dessus de son mot */
+@media (max-width:760px){
+ .rf-fuhrpark-bedarf .sec-h>[role=tablist]{display:flex;gap:.5rem;flex:1 1 100%}
+ .rf-fuhrpark-bedarf .sec-h>[role=tablist]>button{margin:0}
+ .rf-fuhrpark-bedarf .sec-h>.lbl{display:inline-flex;flex-direction:row;align-items:center;gap:.5rem;min-height:var(--tap)}
 }
 /* ---- fin ANKER-css-seite-fuhrpark ---- */
 `;

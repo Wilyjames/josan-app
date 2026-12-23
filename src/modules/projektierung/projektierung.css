@@ -68,11 +68,11 @@
 .pj .kpis .kpi[data-null] .kv { color: var(--pj-leise); font-weight: 400; }
 .pj [data-anker="projektierung-tafel-kennzahlen"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 14px 0; }
 .pj [data-anker="projektierung-tafel-kennzahlen"] .kpi { padding: 2px 14px; }
-.pj .kpis .kpi .kl { font-size: 11.5px; letter-spacing: .04em; text-transform: none; color: var(--pj-leise); line-height: 1.35; margin-top: 2px; }
+.pj .kpis .kpi .kl { font-size: var(--fs-xs, 0.75rem); letter-spacing: .04em; text-transform: none; color: var(--pj-leise); line-height: 1.35; margin-top: 2px; }
 
 /* ── Les tableaux : fins, alignés, sans fond d'en-tête ── */
 .pj .tbl { width: 100%; border-collapse: collapse; }
-.pj .tbl th, .pj .table-scroll .tbl thead th { background: none !important; box-shadow: none !important; border-radius: 0; border-bottom: 1px solid var(--pj-tinte); padding: 8px 10px; font-size: 11px; letter-spacing: .07em; font-weight: 600; color: var(--pj-leise); text-transform: uppercase; vertical-align: bottom; }
+.pj .tbl th, .pj .table-scroll .tbl thead th { background: none !important; box-shadow: none !important; border-radius: 0; border-bottom: 1px solid var(--pj-tinte); padding: 8px 10px; font-size: var(--fs-xs, 0.75rem); letter-spacing: .07em; font-weight: 600; color: var(--pj-leise); text-transform: uppercase; vertical-align: bottom; }
 .pj .tbl td { padding: 10px; border-bottom: 1px solid var(--pj-linie); font-size: 13.5px; background: none !important; vertical-align: top; }
 .pj .tbl td.b .fns { font-weight: 400; }
 .pj .tbl tr:last-child td { border-bottom: 0; }
@@ -117,7 +117,7 @@
 .pj .pj-zf-ort { font-size: 13.5px; color: var(--pj-leise); }
 .pj .pj-zf-zahlen { display: flex; flex-wrap: wrap; gap: 14px 34px; margin: 0; }
 .pj .pj-zf-zahlen > div { display: flex; flex-direction: column; gap: 3px; }
-.pj .pj-zf-zahlen dt { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
+.pj .pj-zf-zahlen dt { font-size: var(--fs-xs, 0.75rem); letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
 .pj .pj-zf-zahlen dd { margin: 0; font-size: 15px; font-weight: 600; color: var(--pj-tinte); }
 /* ── Les Hinweise, traités sous le bouton de téléchargement (HinweiseKlaeren.jsx) ── */
 .pj .pj-klaeren { border-radius: 12px; background: color-mix(in srgb, var(--pj-akzent) 8%, var(--pj-flaeche)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pj-akzent) 30%, var(--pj-linie)); }
@@ -127,7 +127,7 @@
 .pj .pj-klaeren-liste { margin: 0; padding: 0; list-style: none; }
 .pj .pj-klaeren-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 12px 16px; border-top: 1px solid color-mix(in srgb, var(--pj-akzent) 22%, var(--pj-linie)); }
 .pj .pj-klaeren-was { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 320px; }
-.pj .pj-klaeren-art { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
+.pj .pj-klaeren-art { font-size: var(--fs-xs, 0.75rem); letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
 .pj .pj-klaeren-zeile.sperrend .pj-klaeren-art { color: var(--st-gefahr, #B4232A); }
 .pj .pj-klaeren-text { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--pj-tinte); overflow-wrap: anywhere; }
 .pj .pj-klaeren-bezug { font-size: 12.5px; color: var(--pj-leise); }
@@ -148,11 +148,11 @@
 .pj .pj-start-gesten { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 20px; margin-top: 4px; }
 .pj .pj-ablauf { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 14px 0 0; padding: 14px 0 0; list-style: none; border-top: 1px solid var(--pj-linie); width: 100%; max-width: 620px; font-size: 13px; color: var(--pj-leise); }
 .pj .pj-ablauf li { display: inline-flex; align-items: center; gap: 8px; }
-.pj .pj-ablauf b { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--pj-linie); font-size: 11.5px; font-weight: 600; color: var(--pj-tinte); background: var(--pj-flaeche); }
+.pj .pj-ablauf b { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--pj-linie); font-size: var(--fs-xs, 0.75rem); font-weight: 600; color: var(--pj-tinte); background: var(--pj-flaeche); }
 
 /* ── Le résultat : le plan, le téléchargement ── */
 .pj .pj-ergebnis > .sec-b { gap: 20px; }
-.pj .pj-zf-ueber { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--pj-akzent); }
+.pj .pj-zf-ueber { font-size: var(--fs-xs, 0.75rem); letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--pj-akzent); }
 .pj .pj-zf-kopf { align-items: flex-start; }
 .pj .pj-laden { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 380px; text-align: right; }
 .pj .pj-laden-knopf { font-size: 15px; padding: 13px 22px; }
@@ -178,7 +178,7 @@
 
 /* ── Toutes les fonctions, nommées ── */
 .pj .pj-fn-gruppe { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
-.pj .pj-fn-gruppe-t { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: var(--pj-leise); }
+.pj .pj-fn-gruppe-t { font-size: var(--fs-xs, 0.75rem); letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: var(--pj-leise); }
 .pj .pj-fn-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
 .pj .pj-fn { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 13px 40px 13px 15px; text-align: left; background: var(--pj-flaeche); border: 1px solid var(--pj-linie); border-radius: 10px; font: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(26, 39, 56, .05); transition: border-color .12s, background .12s, box-shadow .12s, transform .12s; }
 .pj .pj-fn::after { content: "›"; position: absolute; right: 15px; top: 50%; transform: translateY(-54%); font-size: 22px; line-height: 1; color: var(--pj-akzent); transition: right .12s; }
@@ -201,10 +201,10 @@
 .pj .pj-us-rolle { font-size: 15px; font-weight: 650; color: var(--pj-tinte); }
 .pj .pj-us-satz { font-size: 12.5px; line-height: 1.45; color: var(--pj-leise); }
 .pj .pj-us-felder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.pj .pj-us-feld { display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--pj-leise); }
+.pj .pj-us-feld { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-xs, 0.75rem); letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--pj-leise); }
 .pj .pj-us-feld .inp, .pj .pj-us-feld .datum-feld { width: 100%; min-height: 40px; text-transform: none; letter-spacing: 0; font-weight: 400; }
 .pj .pj-us-zeichen { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--pj-linie); }
-.pj .pj-us-zeichen-t { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--pj-leise); }
+.pj .pj-us-zeichen-t { font-size: var(--fs-xs, 0.75rem); letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--pj-leise); }
 .pj .pj-us-bild { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 14px; }
 .pj .pj-us-bild img { height: 64px; max-width: 100%; padding: 6px 10px; background: #fff; border: 1px solid var(--pj-linie); border-radius: 8px; object-fit: contain; }
 .pj .pj-us-wann { font-size: 12.5px; color: var(--pj-leise); }
@@ -270,12 +270,12 @@
 /* ── La feuille de Projektierung : la voie en une ligne (AS · Arbeitsstelle · AS) ── */
 .pj .pj-blatt { display: flex; flex-direction: column; gap: 14px; padding: 16px 0 4px; border-top: 1px solid var(--pj-linie); }
 .pj .pj-blatt-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
-.pj .pj-blatt-nr { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--pj-akzent); }
+.pj .pj-blatt-nr { font-size: var(--fs-xs, 0.75rem); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--pj-akzent); }
 .pj .pj-blatt-gleis { font-size: 15px; font-weight: 600; color: var(--pj-tinte); }
 .pj .pj-band { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1fr) auto; align-items: end; }
 .pj .pj-band > div { display: flex; flex-direction: column; gap: 4px; padding: 0 14px 10px; min-width: 0; text-align: center; border-bottom: 4px solid var(--pj-linie); }
 .pj .pj-band > div b { font-size: 18px; font-weight: 600; color: var(--pj-tinte); white-space: nowrap; }
-.pj .pj-band-l { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--pj-leise); white-space: nowrap; }
+.pj .pj-band-l { font-size: var(--fs-xs, 0.75rem); letter-spacing: .06em; text-transform: uppercase; color: var(--pj-leise); white-space: nowrap; }
 .pj .pj-band > .pj-band-ende { text-align: left; padding-left: 0; border-bottom-color: transparent; }
 .pj .pj-band > .pj-band-ende.rechts { text-align: right; padding-left: 14px; padding-right: 0; }
 .pj .pj-band > .pj-band-as { border-bottom-color: var(--pj-akzent); }
@@ -302,7 +302,7 @@
 .pj .pj-schicht[open] > summary { font-weight: 600; }
 .pj .pj-schicht > .pj-kontrolle { padding: 4px 6px 16px 152px; }
 .pj .pj-anlegen { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; padding-top: 4px; }
-.pj .pj-anlegen-datum { display: flex; flex-direction: column; gap: 6px; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); font-weight: 600; }
+.pj .pj-anlegen-datum { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-xs, 0.75rem); letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); font-weight: 600; }
 .pj .pj-anlegen > div { flex: 1 1 320px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
 .pj .pj-anlegen > div .fns { flex: 1 1 280px; font-size: 12px; color: var(--pj-leise); line-height: 1.45; }
 .pj .pj-klappe { border-top: 1px solid var(--pj-linie); padding-top: 4px; }
@@ -316,7 +316,7 @@
 .pj-kontrolle { display: flex; flex-direction: column; gap: 8px; }
 .pj-kontrolle > .kf-chip { font-size: 14px; align-self: flex-start; }
 .pj-kontrolle-thema { display: flex; flex-direction: column; gap: 3px; }
-.pj-kontrolle-thema-t { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
+.pj-kontrolle-thema-t { font-size: var(--fs-xs, 0.75rem); letter-spacing: .07em; text-transform: uppercase; }
 .pj-kontrolle-zeile { line-height: 1.5; }
 
 /* ── « Personal und Material » : deux panneaux qu'on ne confond pas ── */
@@ -353,7 +353,7 @@
 .pj .pj-pm-offen { font-size: 13px; font-weight: 500; color: var(--pj-leise); }
 .pj .pj-pm-zeile.offen .pj-pm-name { font-weight: 500; }
 .pj .pj-pm-gruppe { display: flex; flex-direction: column; padding-top: 14px; }
-.pj .pj-pm-gruppe-t { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: var(--akzent-tx, #6F5926); padding-bottom: 2px; }
+.pj .pj-pm-gruppe-t { font-size: var(--fs-xs, 0.75rem); letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: var(--akzent-tx, #6F5926); padding-bottom: 2px; }
 
 .pj .pj-pm-liste.kompakt .pj-pm-zeile { padding: 10px 0; align-items: center; }
 .pj .pj-pm-liste.kompakt .pj-pm-name { font-size: 14px; }
@@ -412,7 +412,7 @@
 .pj .pj-ergebnis { position: relative; overflow: hidden; padding: 30px 30px 24px; background: linear-gradient(180deg, color-mix(in srgb, var(--pj-akzent) 5%, var(--pj-flaeche)) 0, var(--pj-flaeche) 130px); }
 .pj .pj-ergebnis::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--pj-akzent), color-mix(in srgb, var(--pj-akzent) 25%, transparent)); }
 .pj .pj-ergebnis > .sec-b { gap: 22px; }
-.pj .pj-zf-ueber { font-size: 11.5px; letter-spacing: .14em; font-weight: 650; color: var(--pj-gold-tx); }
+.pj .pj-zf-ueber { font-size: var(--fs-xs, 0.75rem); letter-spacing: .14em; font-weight: 650; color: var(--pj-gold-tx); }
 .pj .pj-zf-nr { font-size: 34px; font-weight: 650; letter-spacing: -.022em; line-height: 1.05; }
 .pj .pj-zf-ort { font-size: 14.5px; }
 .pj .pj-laden { gap: 10px; }
@@ -421,7 +421,7 @@
 .pj .pj-zf-zahlen > div { flex: 1 1 170px; gap: 5px; padding: 14px 18px; background: color-mix(in srgb, var(--pj-tinte) 2.2%, var(--pj-flaeche)); min-width: 0; }
 .pj .pj-zf-zahlen > div.breit { flex: 2.2 1 300px; }
 .pj .pj-zf-neben { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 500; color: var(--pj-leise); }
-.pj .pj-zf-zahlen dt { font-size: 10.5px; letter-spacing: .1em; font-weight: 600; overflow-wrap: anywhere; hyphens: auto; }
+.pj .pj-zf-zahlen dt { font-size: var(--fs-xs, 0.75rem); letter-spacing: .1em; font-weight: 600; overflow-wrap: anywhere; hyphens: auto; }
 .pj .pj-zf-zahlen dd { font-size: 15.5px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
 .pj .pj-zf-fuss { padding-top: 2px; }
 .pj .pj-klaeren, .pj .pj-geklaert { border-radius: 14px; }
@@ -533,7 +533,7 @@
 .pj .tbl .inp, .pj .tbl select { min-height: 36px; padding: 6px 10px; }
 .pj input[type="checkbox"], .pj input[type="radio"] { width: 18px; height: 18px; accent-color: var(--pj-akzent); vertical-align: -3px; }
 .pj .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px 16px; align-items: end; }
-.pj .fgrid > label, .pj label.pj-feld { display: flex; flex-direction: column; gap: 6px; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; color: var(--pj-leise); }
+.pj .fgrid > label, .pj label.pj-feld { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-xs, 0.75rem); letter-spacing: .07em; text-transform: uppercase; font-weight: 600; color: var(--pj-leise); }
 .pj .fgrid > label > .inp, .pj .fgrid > label > select { width: 100%; text-transform: none; letter-spacing: 0; font-weight: 400; }
 .pj .seg { display: inline-flex; flex-wrap: nowrap; gap: 3px; padding: 3px; border-radius: 12px; background: color-mix(in srgb, var(--pj-tinte) 6%, var(--pj-flaeche)); box-shadow: inset 0 0 0 1px var(--pj-linie); }
 .pj .seg button { min-height: 36px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--pj-leise); cursor: pointer; transition: background .14s, color .14s; }
@@ -551,7 +551,7 @@
 .pj .pj-urteil .kpis .kpi, .pj .pj-urteil .kpis .kpi:first-child { background: none; padding: 2px 18px; border-left: 1px solid color-mix(in srgb, var(--pj-tinte) 12%, var(--pj-linie)); }
 
 /* ── Les tableaux et le texte courant ── */
-.pj .tbl th, .pj .table-scroll .tbl thead th { padding: 10px 12px; border-bottom-color: color-mix(in srgb, var(--pj-tinte) 55%, var(--pj-linie)); font-size: 10.5px; letter-spacing: .09em; }
+.pj .tbl th, .pj .table-scroll .tbl thead th { padding: 10px 12px; border-bottom-color: color-mix(in srgb, var(--pj-tinte) 55%, var(--pj-linie)); font-size: var(--fs-xs, 0.75rem); letter-spacing: .09em; }
 .pj .tbl td { padding: 12px; font-size: 13.5px; line-height: 1.45; }
 .pj .tbl td.b, .pj .tbl td b { font-weight: 650; color: var(--pj-tinte); }
 .pj .table-scroll { border-radius: 12px; }
@@ -571,7 +571,7 @@
 .pj .pj-serie-wahl { display: flex; flex-wrap: wrap; gap: 8px; }
 .pj .pj-serie-wochen { display: flex; flex-direction: column; gap: 10px; }
 .pj .pj-serie-woche { display: flex; align-items: flex-start; gap: 12px; }
-.pj .pj-serie-kw { flex: 0 0 56px; padding-top: 11px; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
+.pj .pj-serie-kw { flex: 0 0 56px; padding-top: 11px; font-size: var(--fs-xs, 0.75rem); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
 .pj .pj-serie-tage { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
 .pj .pj-serie-tag[data-wt="0"] { grid-column: 1; } .pj .pj-serie-tag[data-wt="1"] { grid-column: 2; } .pj .pj-serie-tag[data-wt="2"] { grid-column: 3; } .pj .pj-serie-tag[data-wt="3"] { grid-column: 4; }
 .pj .pj-serie-tag[data-wt="4"] { grid-column: 5; } .pj .pj-serie-tag[data-wt="5"] { grid-column: 6; } .pj .pj-serie-tag[data-wt="6"] { grid-column: 7; }
@@ -581,7 +581,7 @@
 .pj .pj-serie-tag.an { box-shadow: 0 0 0 1.5px var(--pj-akzent); background: color-mix(in srgb, var(--pj-akzent) 7%, var(--pj-flaeche)); }
 .pj .pj-serie-tag.aus { cursor: default; color: var(--pj-leise); background: color-mix(in srgb, var(--pj-tinte) 3%, var(--pj-flaeche)); }
 .pj .pj-serie-tag-name { white-space: nowrap; }
-.pj .pj-serie-tag-grund { flex: 1 1 100%; font-size: 11.5px; font-weight: 500; color: var(--pj-leise); }
+.pj .pj-serie-tag-grund { flex: 1 1 100%; font-size: var(--fs-xs, 0.75rem); font-weight: 500; color: var(--pj-leise); }
 .pj .pj-serie-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 
 /* ── Téléphone : le retour à la liste, quand la coque masque l'en-tête du module (≤ 640 px) ── */
@@ -626,7 +626,7 @@
    fonctions du Wochenplan, deux gestes, puis la proposition de la maison, un poste par ligne. */
 .pj .pj-vorschlag { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; margin-top: 2px; padding-top: 14px; border-top: 1px solid var(--pj-linie); }
 .pj .pj-vorschlag-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.pj .pj-vorschlag-titel { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
+.pj .pj-vorschlag-titel { font-size: var(--fs-xs, 0.75rem); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--pj-leise); }
 .pj .pj-vorschlag-liste { font-size: 15px; font-weight: 650; color: var(--pj-tinte); font-variant-numeric: tabular-nums; }
 .pj .pj-vorschlag-satz { flex: 1 1 100%; font-size: 12.5px; line-height: 1.5; color: var(--pj-leise); }
 .pj .pj-vorschlag-gesten { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
@@ -649,7 +649,7 @@
 .pj .pj-hw-bilanz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .pj .pj-hw-bilanz-teil { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 16px; background: var(--pj-flaeche); box-shadow: 0 0 0 1px var(--pj-linie), var(--pj-schatten, 0 1px 2px rgba(20, 30, 45, .05)); }
 .pj .pj-hw-bilanz-zahl { font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -.02em; color: var(--pj-tinte); }
-.pj .pj-hw-bilanz-wort { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pj-leise); }
+.pj .pj-hw-bilanz-wort { font-size: var(--fs-xs, 0.75rem); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pj-leise); }
 .pj .pj-hw-bilanz-teil[data-zahl="0"] .pj-hw-bilanz-zahl { color: color-mix(in srgb, var(--pj-leise) 70%, var(--pj-flaeche)); }
 .pj .pj-hw-bilanz-teil[data-art="sperrend"]:not([data-zahl="0"]) { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--st-gefahr, #A2332F) 55%, var(--pj-linie)); }
 .pj .pj-hw-bilanz-teil[data-art="sperrend"]:not([data-zahl="0"]) .pj-hw-bilanz-zahl { color: var(--st-gefahr, #A2332F); }
@@ -785,7 +785,7 @@
   .pj .pj-hw-bilanz { gap: 8px; }
   .pj .pj-hw-bilanz-teil { padding: 12px; border-radius: 14px; }
   .pj .pj-hw-bilanz-zahl { font-size: 24px; }
-  .pj .pj-hw-bilanz-wort { font-size: 11.5px; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  .pj .pj-hw-bilanz-wort { font-size: var(--fs-xs, 0.75rem); letter-spacing: 0; text-transform: none; line-height: 1.25; }
   .pj .pj-hw { padding: 16px 16px 16px 20px; }
   .pj .pj-hw-text { font-size: 15px; }
   .pj .pj-hw-gesten { flex-direction: column; align-items: stretch; }
@@ -831,4 +831,13 @@
   .pj [data-anker="projektierung-tafel-kennzahlen"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pj .pj-verbunden { grid-template-columns: minmax(0, 1fr); }
   .pj .sec-h { flex-wrap: wrap; }
+  /* les listes des dossiers et du Wochenplan : jusqu'à neuf colonnes laissaient « Öffnen » hors de l'écran ; une carte par dossier (.tbl-karten) */
+  .pj .tbl-karten td.no-print:last-child { gap: 0.25rem 1rem; justify-content: flex-start; }
+  /* « ohne Sicherungsplan » peut compter plus de cent lignes : carte serrée, le bouton à côté du texte */
+  .pj [data-anker="projektierung-tafel-ohne-sipla-liste"] .tbl-karten tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: center; }
+  .pj [data-anker="projektierung-tafel-ohne-sipla-liste"] .tbl-karten tbody td { grid-column: 1; margin: 0; padding: 0; border: 0; }
+  .pj [data-anker="projektierung-tafel-ohne-sipla-liste"] .tbl-karten tbody td[data-lbl]::before { content: none; }
+  .pj [data-anker="projektierung-tafel-ohne-sipla-liste"] .tbl-karten tbody td.b:first-child { grid-column: 1 / -1; }
+  .pj [data-anker="projektierung-tafel-ohne-sipla-liste"] .tbl-karten tbody td.no-print:last-child { grid-column: 2; grid-row: 2 / span 2; }
+  .pj .tbl-karten td.no-print .linkbtn { min-height: var(--tap, 2.75rem); display: inline-flex; align-items: center; }
 }
