@@ -8,6 +8,7 @@
 //  LES GESTES suivent l'état, comme LeitstandAnfragen/LeitstandBelege/LeitstandRueckzahlungen ; le Beleg est en retard par la règle
 //  de logic.js#belegFehlt (pas avant le jour de la Schicht, pas pour 0 €, pas après Verlust, fehlendes Geld ou Rückzahlung).
 // ============================================================
+import { doppelBelege, gelesen as lesbar } from "../../../../../kraftstoff/doppelbeleg.js";
 import {
   txt, liste, istObj, tagAus, datumDe, plusTage, tageBis, zahl, zahlDe, mehr, euro, gleich, woche, leser, personen,
   schichtenVon, stundenSumme, gestenMacher, bed, objekt, ordnen, darfDomaene, ohneRecht, baustellenIndex,
@@ -62,6 +63,19 @@ const G = {
   herstellen: ["kraftstoff.tankbelegWiederherstellen", "Tankbeleg wiederherstellen", V],
 };
 
+const nurZeichen = (v) => txt(v).toUpperCase().replace(/[^A-ZÄÖÜ0-9]/g, "");
+/** Ce qui ne colle pas dans un Beleg reçu, en phrases ; [] = rien trouvé. Les règles de l'app (doppelbeleg.js, logic.js#ocrAbweichung) : un constat, jamais un verdict. */
+function belegAuffaellig(b, { alle, a, schicht, auto, gezahlt, wer }) {
+  const out = [], betrag = zahl(b.belegBetrag), ocr = zahl(b.ocrBetrag);
+  const d = doppelBelege({ ...b, maId: a.maId }, alle.map((x) => ({ ...x.beleg, maId: x.maId, _von: x })))[0];
+  if (d) out.push(d.sicher ? `Derselbe Beleg liegt schon bei der Anfrage von ${wer(d.andere._von)}.` : `Gleicher Tag und gleicher Betrag wie bei der Anfrage von ${wer(d.andere._von)}.`);
+  if (betrag != null && ocr != null && Math.abs(ocr - betrag) >= 0.01) out.push("Auf dem Beleg steht ein anderer Betrag, als eingetragen ist.");
+  if (betrag != null && gezahlt != null && gezahlt - betrag >= 0.01) out.push("Der Beleg ist niedriger als das freigegebene Geld.");
+  const kz = auto && nurZeichen(auto.kennzeichen), anders = kz && liste(b.ocrTickets).find((t) => istObj(t) && lesbar(t, "fahrzeug") && nurZeichen(t.fahrzeug) !== kz);
+  if (anders) out.push(`Auf dem Beleg steht ein anderes Kennzeichen als das des Fahrzeugs${schicht ? ` vom ${datumDe(schicht)}` : ""}.`);
+  return out;
+}
+
 export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, profil = null, selbst = null, alt = null } = {}) {
   if (!darfDomaene(rechte, ANSICHTEN)) return ohneRecht(DOMAENE, FRAGE);
   const L = leser(gelesen), tag = tagAus(heute), g = woche(kw, heute);
@@ -92,6 +106,9 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     const doppelt = schicht && txt(a.maId) ? liste(A).filter((x) => txt(x.id) !== aid && !x.geloescht && txt(x.maId) === txt(a.maId) && !["abgelehnt", "storniert"].includes(txt(x.status)) && istObj(x.schichtInfo) && tagAus(x.schichtInfo.datum) === schicht && gleich(x.schichtInfo.baustelle, bs)) : [];
     const plan = S && txt(a.maId) && schicht ? schichtenVon(S, a.maId, (t) => t === schicht) : null;
 
+    // ce qui ne colle pas dans un Beleg reçu : dit, jamais décidé ici (l'acceptation et le refus restent les deux gestes de la personne)
+    const auffaellig = b && !["fehlt", "abgelehnt", "geprueft"].includes(bst) ? belegAuffaellig(b, { alle: liste(A).filter((x) => x !== a && !x.geloescht && istObj(x.beleg)), a, schicht, auto, gezahlt, wer: (x) => P.name(x.maId, x.name) || "einer anderen Person" }) : [];
+
     let stufe, zustand, grund, frist = null, verantwortlich = "Kraftstoff", gesten = [], fehlt = null;
     if (st === "eingereicht") {
       const alt = gestellt && tag ? tageBis(gestellt, tag) : null, zuSpaet = !!(schicht && tag && schicht < tag);
@@ -114,6 +131,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     else if (b && bst !== "fehlt" && bst !== "abgelehnt") {
       const t = tagAus(b.createdAt || b.updatedAt), n = t && tag ? tageBis(t, tag) : null;
       stufe = "pruefung"; zustand = "offen"; grund = `Der Beleg ist da und noch nicht geprüft${n > 0 ? `, seit ${mehr(n, "Tag", "Tagen")}` : ""}.`; fehlt = "Die Prüfung."; gesten = [G.pruefen, G.teil, G.belegAblehnen];
+      if (auffaellig.length) { grund = `Zu klären: ${auffaellig[0]}`; fehlt = "Die Klärung, dann die Entscheidung."; }
     } else if (gezahlt === 0) { stufe = "fertig"; zustand = "ok"; grund = "Freigegeben ohne Geld, es ist kein Beleg nötig."; gesten = [G.korrigieren]; }
     else if (kuenftig || !tx) {
       stufe = "freigegeben"; zustand = tuevWeg ? "blockiert" : "ok"; frist = schicht;
@@ -139,6 +157,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         frei && bed("beleg", stufe === "freigegeben" ? "Beleg erst nach der Fahrt nötig" : gezahlt === 0 ? "Kein Beleg nötig" : verloren ? "Beleg verloren" : bst === "fehlt" || bst === "abgelehnt" ? "Beleg fehlt" : "Beleg liegt vor", stufe === "freigegeben" || gezahlt === 0 || verloren ? null : !(bst === "fehlt" || bst === "abgelehnt")),
         frei && b && !["fehlt", "abgelehnt"].includes(bst) && bed("zugeordnet", schicht ? `Beleg zugeordnet: Fahrt am ${datumDe(schicht)}` : "Beleg zugeordnet: diese Anfrage", "ok"),
         frei && bst !== "fehlt" && bed("geprueft", bst === "geprueft" ? "Beleg geprüft" : "Beleg nicht geprüft", bst === "geprueft"),
+        stufe === "pruefung" && bed("passt", auffaellig.length ? auffaellig.length > 1 ? `${auffaellig.length} Auffälligkeiten zu klären` : "Auffälligkeit zu klären" : "Keine Auffälligkeit gefunden", !auffaellig.length),
       ],
       geplant: [schicht ? `Fahrt am ${datumDe(schicht)}` : "Fahrt ohne Datum", zahl(a.kmBerechnet) != null && `${zahlDe(zahl(a.kmBerechnet))} km`, euro(a.betragVorschlag) && `Vorschlag ${euro(a.betragVorschlag)}`].filter(Boolean).join(", ") + ".",
       getan: st === "eingereicht" ? `Angefragt${gestellt ? ` am ${datumDe(gestellt)}` : ""}.` : st === "abgelehnt" ? "Abgelehnt." : `Freigegeben${gezahlt != null ? `: ${euro(gezahlt)}` : ""}${tx && tagAus(tx.gesendetAm) ? `, gesendet am ${datumDe(tx.gesendetAm)}` : ""}.`,
