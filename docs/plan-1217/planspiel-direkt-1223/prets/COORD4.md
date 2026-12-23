@@ -1,5 +1,10 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 13:45 · « Plan gesendet » : **BON, À POSER** → `c4/fix-plan-gesendet-1223` @ 05af9a62c4f
+Verdict de RECETTE sur h96g + 05af9a62c4f : 3 fichiers, aucun conflit, aucune clé, aucune migration. 2 000 envois au hasard : 0 fausse marque (1 101 en production), 0 oublié. 674 bancs verts, 1 rouge déjà sur h96g (b6bis). Pas revu à 390 (aucun écran touché).
+Reste, déjà en production et pas aggravé : un Nachweis qui expire en milieu de semaine. Le jour retenu est quand même visible sur le téléphone (`lib/planKopie.js`). A1 dit l'avoir corrigé dans 112ca909e69, pas encore relu : ne le prends pas encore.
+Pour tes gardes : après chaque migration réunie, `node scripts/nach-vollstaendig-1223.mjs` (30 manquaient dans la liste NACH, dont 2 déjà en production).
+
 ## 13:35 · APP DU MITARBEITER : **BON, À POSER** → `c4/ma-tete-1223b` @ 1777595411924fa467009ac694e8c2fcddc3c778
 Base h96g 309f79cdf0e. **D'abord la migration `20261223560000_ma_status_nachmelden_1223`, puis l'app** (l'app sans la migration n'a pas été essayée). Aucune autre migration, aucune clé. Verdict de MA-RECETTE : 180 vues, 0 refus du serveur (20 avant), 0 erreur ; 17 gestes rejoués, tous bons ; sans réseau, l'heure du geste est gardée. Les suites voisines (2 212) : la première moitié est passée, ses rouges corrigés, la seconde tourne chez MA-1 ; je t'écris le résultat ici. Ton retrait du dessin (`c2/ma-zwilling-text-1223`) n'est pas dans ce sha : à réunir chez toi. Un deuxième sha suit ce soir (saisies sauvées sans réseau, bouton 112, textes, « Feierabend » sur Heute).
 
