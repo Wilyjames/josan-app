@@ -15,7 +15,7 @@ describe("Zeiterfassung : was zuerst zählt", () => {
     const l = zeitLage(LISTE, { jetzt: JETZT });
     expect(l.faelle.map((f) => [f.id, f.eintraege])).toEqual([["klaerung", ["5"]], ["abwesenheitsgrund", ["4"]], ["ist_entscheidung", ["6"]], ["ist", ["2"]], ["durchfuehrung", ["3"]]]);
     for (const f of l.faelle) { expect(f.anzahl).toBe(f.eintraege.length); for (const k of ["was", "wen", "seit", "warum", "folge", "woher"]) expect(String(f[k]).length).toBeGreaterThan(8); }
-    expect(l.satz).toBe("1 von 6 beendeten Personentagen in dieser Ansicht sind vollständig erfasst, bei 5 fehlt noch etwas. 1 läuft heute noch.");
+    expect(l.satz).toBe("1 von 6 beendeten Personentagen in dieser Ansicht ist vollständig erfasst, bei 5 fehlt noch etwas. 1 läuft heute noch.");
   });
   it("freigeben : dran ist, wer es darf ; ohne Recht verspricht die Zeile nur das Ansehen", () => {
     const f = (darfFreigeben) => zeitLage(LISTE, { jetzt: JETZT, darfFreigeben }).faelle.find((x) => x.id === "ist_entscheidung").tun;

@@ -23,12 +23,18 @@ describe("Durchführung : was jetzt zählt", () => {
     expect(alle.length).toBe(l.offen); expect(new Set(alle).size).toBe(7);
     for (const f of l.faelle) expect(f.eintraege.length).toBe(f.anzahl);
     expect(l.faelle.map((f) => [f.id, f.anzahl])).toEqual([["rest", 3], ["krank", 1], ["abgelehnt", 1], ["ohne_antwort", 1], ["monat_zu", 1]]);
-    expect(l.satz).toBe("1 von 8 beendeten Einsätzen dieser Woche sind festgestellt, 7 fehlen noch.");
+    expect(l.satz).toBe("1 von 8 beendeten Einsätzen dieser Woche ist festgestellt, 7 fehlen noch.");
   });
   it("die sieben Antworten stehen in jeder Zeile", () => {
     for (const f of lage().faelle) { expect(zaehlen(alsPunkt(f)), f.id).toBe(7); expect(alsPunkt(f).eintraege).toHaveLength(f.anzahl); }
     expect(lage().faelle.find((f) => f.id === "abgelehnt").warum).toContain("„Termin“");
     expect(lage({ statusVon: () => ({ st: "abgelehnt" }) }).faelle.find((f) => f.id === "abgelehnt").warum).toBe("Absage ohne eingetragenen Grund");
+  });
+  it("trotz Krankmeldung : ist nur eine der Schichten zugesagt, sagt die Zeile die Folge für den Lohn trotzdem, mit ihren Stunden", () => {
+    const folge = (...un) => durchfuehrungLage({ liste: un.map((u, i) => z("Dario Beispiel", i, { unbestaetigt: u })), abwesend: () => ({ typ: "krank" }) }).faelle[0].folge;
+    expect(folge(false, true)).toBe("Bei 1 von 2 rechnet der Lohn Krank und Schicht für denselben Tag (8 Std.), der Monat lässt sich nicht abschließen");
+    expect(folge(false, false)).toBe("Der Lohn rechnet Krank und Schicht für denselben Tag (16 Std.), der Monat lässt sich nicht abschließen");
+    expect(folge(true, true)).toBe("Die Schicht bleibt ohne Feststellung");
   });
   it("was gerade läuft, steht zuerst ; wer eingetragen ist, fehlt nicht", () => {
     const g = [{ bi: 3, tag: 2, baustelle: "Testdorf BÜ", personen: [{ name: "Alba Testmann", geplant: { von: "07:00", bis: "15:00" }, anwesend: "anwesend" }, { name: "Bruno Probe", geplant: { von: "07:00", bis: "15:00" } }] }];
