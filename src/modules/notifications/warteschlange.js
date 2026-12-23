@@ -59,7 +59,7 @@ export async function abspielen({ uid, senden, jetzt = Date.now() } = {}) {
     if (e.uid !== uid) { bleibt.push(e); continue; }
     if (jetzt - Number(e.am || 0) > WS_FRIST_MS) { aus.verworfen++; continue; }
     let r;
-    try { r = await senden(e.liste, e); }
+    try { r = await (e.karte ? senden(e.liste, e) : senden(e.liste)); }
     catch (err) { r = { error: { message: String((err && err.message) || err) } }; }
     if (!r || !r.error) { aus.gesendet++; for (const n of e.liste) if (ohneKennung(n)) nachgespieltMerk.set(inhalt(n), { am: Date.now(), n }); continue; }   // audit 11.11 (D2) : voir `nachgespielt`, en bas
     if (istVorlaeufig(r.error)) { aus.offen++; bleibt.push(e); continue; }

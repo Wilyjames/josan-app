@@ -66,4 +66,8 @@ describe("die Glocke einer Person ohne Schalterkarte", () => {
   it("mit gelesener Karte ändert sich nichts : sofort in die Tabelle, nichts in der Schlange", async () => {
     S.karte = TABELLEN; const s = await seite(); const p = s.senden(N({ id: "g-1" })); await ruhe(200); await p; expect([...S.zeilen.keys()]).toEqual(["g-1"]); expect(schlange()).toEqual([]);
   });
+  it("« Bestand niedrig » nach einer Geste am Lager : ohne Karte entscheidet niemand, wer läutet ; mit der Karte führt der Server, das Gerät schweigt", async () => {
+    const fs = await import("node:fs"), q = fs.readFileSync(new URL("../../material/repository.js", import.meta.url), "utf8");
+    expect(q).toMatch(/const meldeNiedrigenBestand = \(artikel\) => \{ if \(!automatikDarf\(\)\) \{ automatikWarten\(\)\.then\(\(\) => meldeNiedrigenBestand\(artikel\)\); return; \} if \(materialBestandServerSchalterAn\(\)\) return;/);
+  });
 });

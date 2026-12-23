@@ -164,7 +164,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     // MT-03 · E2 : la veille écrit au nom du « System ». Sous sa clé (fehlschlagWache.js, AUS),
     // seul un rôle qui a le droit d'écrire le Material la déclenche (un Teamleiter en lecture seule n'écrit
     // plus le Fehlschlag). AUS = l'écran d'aujourd'hui ; retirer un droit ne se fait pas sans interrupteur.
-    if (!automatik || wacheAussetzen(darfIchSchreiben)) return;
+    if (!automatik) return; if (wacheAussetzen(darfIchSchreiben)) return;
     for (const b of fehlgeschlageneKandidaten(bewegungen, new Date(), 14)) {
       if (fehlschlagGebucht.current.has(b.id)) continue;
       fehlschlagGebucht.current.add(b.id);

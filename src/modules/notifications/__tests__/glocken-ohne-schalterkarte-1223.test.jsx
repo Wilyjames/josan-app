@@ -74,6 +74,6 @@ describe("Glocken ohne Schalterkarte", () => {
     for (const n of ["Material", "Fuhrpark", "Kraftstoff", "Abwesenheit", "UebertragVerfall", "Unterkunft", "Koordination"]) { const l = t.filter((z) => z.includes(`<${n}Waechter`) && !z.includes(`<${n}Waechter.`)); expect([n, l.length]).toEqual([n, 1]); expect(l[0]).toMatch(new RegExp(`<AutomatikTor>(?:(?!</AutomatikTor>).)*<${n}Waechter`)); }
   });
   it("die Veille der 14 Tage im Material wartet auf die Karte (material:fehlschlag_wache_nur_schreiber hält sie zurück)", () => {
-    const t = fs.readFileSync(new URL("../../material/components/MaterialVerfolgung.jsx", import.meta.url), "utf8"); expect(t).toMatch(/if \(!automatik \|\| wacheAussetzen\(darfIchSchreiben\)\) return;/); expect(t).toMatch(/\}, \[bewegungen, automatik\]\);/);
+    const t = fs.readFileSync(new URL("../../material/components/MaterialVerfolgung.jsx", import.meta.url), "utf8"); expect(t).toMatch(/if \(!automatik\) return; if \(wacheAussetzen\(darfIchSchreiben\)\) return;/); expect(t).toMatch(/\}, \[bewegungen, automatik\]\);/);
   });
 });
