@@ -17,7 +17,7 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 | 9 | P1, Projekte | c4/app-projekte-1223 | e720581ab23 | aucune | – | `projekte:stammdaten_bearbeiten_1223` |
 | 10 | P2, Projektierung | c4/app-projektierung-1223 | 76cb8437748 | à lire | – | – |
 | 11 | P3, projets automatiques | c4/app-projekt-auto-1223 | 62dbdf30ad8 | 20261223420000, 421000, 422000 | – | `vernetzung:wirkung_projekte_1217` éteinte : oui du Chef |
-| 12 | Z5-SERVER, serveur des écrans du Zwilling | c4/zwilling-neu-server-1223 | eda835ec775 | 20261223200000 à 210000 | – | `zwilling:nach_planspiel_1223` éteinte |
+| 12 | Z5-SERVER, serveur des écrans du Zwilling | c4/zwilling-neu-server-1223 | **09080d51c80** (remplace eda835ec775 : celui-là s'arrête à la pose) | 20261223200000 à 212000 | – | `zwilling:nach_planspiel_1223` éteinte |
 | 13 | Un ordre échu, une seule fois | `prets/Z5-SERVER-einmal-p3.diff` + son test (après 11 et 12) | – | dans 11 ou 12 (une seule des deux réservations) | – | – |
 | 14 | C2-VITESSE, Lage au téléphone (18,2 s → 8 s au banc) | c2/app-tempo-1223 | a62598f8721 | aucune | – | `perf:app_tempo_1223` (à essayer allumée en staging) |
 | 15 | COORD4, reprise après coupure sans tout redemander d'un coup | c4/fix-start-wiederholt-1223 | 351f588fdeb | aucune | – | `start_wiederholt_1223` (après elle seulement) |
@@ -36,7 +36,7 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 - Ligne 3 : l'union de K5 est `c4/fix-karte-eins-1223` @ 45d9150008e (verdict de C4-ABNAHME-3 en cours).
 - Ligne 15 : ne pas prendre 351f588fdeb ; la tête neuve de K11 arrive (suite en cours).
 - Ligne 13 : plus de diff à appliquer, `ausfuehren.js` est dans `c4/app-entiere-tete-1223`.
-- À ajouter seul et vite : `c4/app-srv-grund-1223` @ fa81f529e76, migration 20261223650000 (la sauvegarde de nuit laisse aujourd'hui l'ancien magasin dehors).
+- À ajouter seul et vite : `c4/app-srv-grund-1223` @ 6b594059bbf, migration 20261223650000 (la sauvegarde de nuit laisse aujourd'hui l'ancien magasin dehors).
 - Les deux têtes du compte 4 sont en contrôle ; je mets leurs shas ici quand je les dis PRÊTES.
 
 ## 10:45, C2-ROUGES-SUITE : lots du compte 2 réunis
@@ -58,7 +58,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **b41130646824e445050501dbd2086fd695791
 - Ligne 15 (351f588fdeb) : COORD4 dit d'attendre la nouvelle tête de K11.
 - `c4/fix-karte-eins-1223` @ 45d9150008e (K5) : couvre plus que ma version de la ligne 3 (files d'attente des cloches). J'attends le verdict de C4-ABNAHME-3 ; trois fichiers en conflit, connus. K11 redemande lui aussi la carte : à la fin, UNE seule relance.
 - c2/rattrapage-1223 @ b70c3732464 et c2/direkt-gefallen-1223 @ e6786feab43 : plus récents que leur fiche, pas encore dits PRÊT.
-- `c4/app-srv-grund-1223` @ fa81f529e76 et lignes 6 à 13 : pas pris.
+- `c4/app-srv-grund-1223` @ 6b594059bbf et lignes 6 à 13 : pas pris.
 
 **Conflits réglés**
 1. `ZwillingAuftraege.jsx` : la liste s'affiche d'abord (h96d) ; le passage automatique attend la carte des clés.
