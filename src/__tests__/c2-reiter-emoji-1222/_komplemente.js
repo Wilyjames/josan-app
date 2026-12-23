@@ -7,7 +7,7 @@
 //  en CE nombre, sont retirés ; tout autre écart reste ROUGE. Un appel en plus, en moins, déplacé ou un emoji changé → l'aide
 //  lève (« complément inconnu ») : la garde tombe. Rien n'est lu en base ; aucune paie.
 // ============================================================
-import { LESEJOURNAL_APP, ohneLesejournal } from "../c2-konzept-rechte-1222/_komplementeLesejournal.js";
+import { MA_TELEFON_APP } from "../ma-telefon-1223/_komplementeApp.js"; import { LESEJOURNAL_APP, ohneLesejournal } from "../c2-konzept-rechte-1222/_komplementeLesejournal.js";
 import { ohneVerbunden } from "../smart-verbunden-1223/_komplementeVerbunden.js";
 const IMP = (rel) => ` import { reiterEmoji } from "${rel}/ohneEmoji1222.js";`;
 export const REITER_HOTE = Object.freeze({
@@ -140,5 +140,5 @@ export function reiterKomplementListe(pfad) {
   const h = reiterHost(pfad);
   const au = (au82Host(pfad) || []).map(([neu, alt]) => [neu, alt]);   // hotfix h93c : les six compléments AU-8.2, même format [neu, alt]
   if (!h) return au;
-  return [[h.imp, ""], ...[...new Set(h.reiter)].map((e) => [`{reiterEmoji("${e}")}`, e]), ...(norm(pfad).endsWith("src/legacy/App.jsx") ? LESEJOURNAL_APP.map((k) => [k, ""]) : []), ...au];
+  return [[h.imp, ""], ...[...new Set(h.reiter)].map((e) => [`{reiterEmoji("${e}")}`, e]), ...(norm(pfad).endsWith("src/legacy/App.jsx") ? [...LESEJOURNAL_APP.map((k) => [k, ""]), ...MA_TELEFON_APP] : []), ...au];
 }

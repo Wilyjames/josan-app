@@ -383,7 +383,7 @@ export function antragGlockenEmpfaenger(typ) {
 
 /** Die Schlüssel, die vor dem 30.10 schon im Magazin lagen, mit ihrem Leser. */
 const ANTRAG_ALT_SCHLUESSEL = Object.freeze({ verwaltung: "", lohn: ":lohn", chefin: ":gf" });
-/** Der Schlüssel der Antrags-Glocke dieses Lesers. */
+/** A3-PERSONAL (23.12.2026) : le motif d'une demande ne part dans la cloche que chez qui a le droit de le lire : Krank = personal.gesundheit_lesen, les autres = qui décide ce type. Sinon la cloche dit qui et quand ; rend "" sinon. */ export function antragGlockenMotiv(an, typ, grund) { const t = String(grund || "").trim(); if (!t) return ""; const d = String(an || "").replace(/^dispo:/, ""); const darf = typ === "krank" ? rechtOderStandard("personal.gesundheit_lesen", d, ["master", "chefin", "verwaltung"]) : ["urlaub", "gespraech", "sonstige"].includes(typ) ? kannBearbeiten(d, typ) : true; return darf ? ` — ${t}` : ""; } /** Der Schlüssel der Antrags-Glocke dieses Lesers. */
 export const antragGlockenId = (antragId, drole) => "antrag:" + antragId
   + (ANTRAG_ALT_SCHLUESSEL[drole] !== undefined ? ANTRAG_ALT_SCHLUESSEL[drole] : ":p:" + drole);
 /** Alle Schlüssel, die diese Demande bei IRGENDEINEM Profil haben kann — für

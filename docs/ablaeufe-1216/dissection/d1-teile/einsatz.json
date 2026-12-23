@@ -325,7 +325,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:724",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:748",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [
@@ -461,8 +461,8 @@
    "id": "einsatzsteuerung.vorschlagUebernehmen",
    "titre_de": "Planungsvorschlag übernehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:240",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:278"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:247",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:285"
    ],
    "ecrit": [
     {
@@ -489,7 +489,7 @@
    "id": "einsatzsteuerung.vorschlagZuruecknehmen",
    "titre_de": "Übernommenen Vorschlag zurücknehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:246"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:253"
    ],
    "ecrit": [
     {
@@ -516,7 +516,7 @@
    "id": "einsatzsteuerung.kastenAusSatzAnlegen",
    "titre_de": "Baustelle aus einem Satz anlegen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:293"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:313"
    ],
    "ecrit": [
     {
@@ -534,7 +534,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318",
+     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:338",
      "quoi": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
      "devrait": false
     }
@@ -547,8 +547,8 @@
    "id": "einsatzsteuerung.relaisSchicken",
    "titre_de": "Reparatur an den Verantwortlichen schicken",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:319"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:338",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:339"
    ],
    "ecrit": [
     {
@@ -579,7 +579,7 @@
    "id": "einsatzsteuerung.assistentVorschlagUebernehmen",
    "titre_de": "Vorschlag des Tagesassistenten übernehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:221"
+    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:223"
    ],
    "ecrit": [
     {
@@ -587,7 +587,7 @@
      "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
     }
    ],
-   "ecran": "Wochenplan › Assistent des Tages (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:130, monté App.jsx:10489 ; onUebernehmen → vorschlagAnwenden)",
+   "ecran": "Wochenplan › Assistent des Tages (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:131, monté App.jsx:10489 ; onUebernehmen → vorschlagAnwenden)",
    "bouton": "Übernehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -612,7 +612,7 @@
    "id": "einsatzsteuerung.kandidatEinplanen",
    "titre_de": "Kandidat direkt einplanen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:468"
+    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:476"
    ],
    "ecrit": [
     {
@@ -620,7 +620,7 @@
      "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
     }
    ],
-   "ecran": "Wochenplan › Assistent des Tages › Kandidaten (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:130 ; onEinplanen → App einplanen)",
+   "ecran": "Wochenplan › Assistent des Tages › Kandidaten (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:131 ; onEinplanen → App einplanen)",
    "bouton": "einplanen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -2154,8 +2154,8 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:222",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:250"
+    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:224",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:257"
    ],
    "raison": "« Nicht vorschlagen » / « Nicht so » : état React local (App.jsx:7008 useState), rien de persistant"
   },
@@ -2206,7 +2206,7 @@
   },
   {
    "ecran": "Assistent des Tages",
-   "ou": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:130",
+   "ou": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:131",
    "profils_vue": "vue plan"
   },
   {

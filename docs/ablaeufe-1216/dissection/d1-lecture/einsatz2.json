@@ -2,12 +2,12 @@
  "lot": "einsatz2",
  "fichiers": {
   "src/modules/einsatzsteuerung/components/PlanungsVergleich.jsx": {
-   "lignes": 150,
+   "lignes": 162,
    "tranches": [
     [
      1,
-     150,
-     "Panneau « Vergleich » du Planungsassistent (P2) : trois sections en lecture seule — ① « Varianten vergleichen » (variantenVergleich via medizinVorab, deux stratégies côte à côte, différences de personnes par poste), ② barre d'équité fairness({week,vorschlag}) heures avant/après brouillon de la semaine affichée, ③ « Was wäre wenn » (JosanWahl d'une personne + bouton « Durchrechnen » → wasWaereWenn). Aucune écriture : seuls des useState locaux (vergleich, ohne, wenn) indexés par week.tag. Aucune garde de droit locale (monté dans le Planungsassistent). Défaut : les deux onClick async n'ont pas de try/catch — un rejet de medizinVorab/calcul reste une promesse non gérée, sans message à l'écran."
+     162,
+     "Panneau « Vergleich » du Planungsassistent (P2) : trois sections en lecture seule — ① « Varianten vergleichen » (variantenVergleich via medizinVorab, deux stratégies côte à côte, différences de personnes par poste), ② barre d'équité fairness({week,vorschlag}) heures avant/après brouillon de la semaine affichée, ③ « Was wäre wenn » (JosanWahl d'une personne + bouton « Durchrechnen » → wasWaereWenn). Aucune écriture : seuls des useState locaux (vergleich, ohne, wenn) indexés par week.tag. Aucune garde de droit locale (monté dans le Planungsassistent). Défaut : les deux onClick async n'ont pas de try/catch — un rejet de medizinVorab/calcul reste une promesse non gérée, sans message à l'écran. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, variantes et « was wäre wenn » se calculent par morceaux avec le juge ; kilomètres et nuits se lisent, sinon « nicht gelesen » ; « Merken » garde une variante (useGemerkt). AUS, « nicht berechnet » comme hier. Rien n'est écrit dans le plan."
     ]
    ]
   },
@@ -306,7 +306,7 @@
   "src/modules/einsatzsteuerung/components/SaatPanel.jsx:56 — le commentaire affirme que setQualis/setIst de l'hôte refusent une fonction de mise à jour, or src/legacy/App.jsx:1984 (setQualis) accepte `typeof v === \"function\"` : commentaire périmé, le correctif par relecture de ref pourrait être un updater.",
   "src/modules/einsatzsteuerung/components/WochePruefen.jsx:33 — tt(e.posten === 1 ? \"Posten offen\" : \"Posten offen\") : branches identiques.",
   "src/modules/einsatzsteuerung/ersatzListe.js:77 — `fuer` compte les remplacés par nom en minuscules alors que `leute` compte par maId : deux homonymes remplacés n'en font qu'un.",
-  "src/modules/einsatzsteuerung/components/PlanungsVergleich.jsx:51 — onClick async sans try/catch (idem l.129) : un rejet de medizinVorab ou du calcul n'affiche rien et reste une promesse non gérée.",
+  "src/modules/einsatzsteuerung/components/PlanungsVergleich.jsx:58 — onClick async sans try/catch (idem l.129) : un rejet de medizinVorab ou du calcul n'affiche rien et reste une promesse non gérée.",
   "src/modules/einsatzsteuerung/entferntMaId.js:15 — schalterAn importé de data/backendFlag.js alors qu'entferntWieder.js:23 et kastenFluss1121.js:12 lisent lib/schalterKarte.js : deux sources pour les interrupteurs read_from du même module (à vérifier si équivalentes)."
  ]
 }

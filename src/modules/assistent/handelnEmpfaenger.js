@@ -43,7 +43,7 @@ export function nachrichtText(satz) {
   return null;
 }
 /** Ce qui précède le texte : là se cherchent les noms (un nom cité DANS le texte n'est pas un destinataire). */
-const kopf = (satz) => txt(satz).replace(/:\s+\S.*$/u, "").replace(/(?<=\p{L}\s)an\s+(?:den|die|das|ihren?|seinen?|ihre|seine)\s+.+$/iu, "");
+const kopf = (satz) => txt(satz).replace(/:\s+\S.*$/u, "").replace(/(\p{L}\s)an\s+(?:den|die|das|ihren?|seinen?|ihre|seine)\s+.+$/iu, "$1");
 
 // ---- les personnes ----------------------------------------------------------
 /**

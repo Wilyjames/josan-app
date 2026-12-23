@@ -35,14 +35,14 @@ export function PruefFrage({ welt, onZiel = null, darf = false, stellen = undefi
         <div className="psp-antwort" role="status" data-anker="lohn-pruef-antwort">
           {!a ? <p className="psp-satz">{tt("Das habe ich nicht verstanden. Unten stehen Beispiele.")}</p> : (<>
             <p className="psp-titel">{tt(a.titel)}</p>
-            {a.auswahl ? <div className="pa2-akt">{a.auswahl.map((x) => <button key={x} type="button" className="pa2-chip" onClick={() => los(`${frage} ${x}`)}>{x}</button>)}</div> : null}
+            {a.auswahl ? <div className="psp-akt">{a.auswahl.map((x) => <button key={x} type="button" className="pa2-chip" onClick={() => los(`${frage} ${x}`)}>{x}</button>)}</div> : null}
             <Zeilen zeilen={a.zeilen} onZiel={onZiel} />
             {a.hinweis ? <p className="psp-satz psp-leise">{tt(a.hinweis)}</p> : null}
             {a.ziel && onZiel ? <button type="button" className="pa2-btn" onClick={() => onZiel(a.ziel)}>{tt(a.knopf || "Dorthin gehen")}</button> : null}
             {a.bitte ? darf ? <BitteKarte key={frage} art={a.bitte.art} personen={a.bitte.personen} {...(stellen ? { stellen } : {})} /> : <p className="psp-satz psp-leise">{tt("Anfordern kann nur, wer den Lohn bearbeiten darf.")}</p> : null}
           </>)}
         </div>) : null}
-      <details className="psp-mehr"><summary>{tt("Was kann ich fragen?")}</summary><div className="pa2-akt">{PRUEF_BEISPIELE.map((b) => <button key={b} type="button" className="pa2-chip" onClick={() => los(b)}>{b}</button>)}</div></details>
+      <details className="psp-mehr"><summary>{tt("Was kann ich fragen?")}</summary><div className="psp-akt">{PRUEF_BEISPIELE.map((b) => <button key={b} type="button" className="pa2-chip" onClick={() => los(b)}>{b}</button>)}</div></details>
     </div>
   );
 }

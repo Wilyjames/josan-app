@@ -1,6 +1,6 @@
 // JOSAN HANDELN 5 (S2-HANDELN, 23.12.2026) — « Erinnere mich morgen um 8 an den TÜV » et « Sag mir, wenn der LN Hanau da ist » : la phrase lue,
 // rien d'autre. Pur. Une heure passée n'est pas acceptée, une condition que le serveur ne sait pas observer se dit (`fehlt`).
-import { zeitAus } from "./grammatik.js";
+import { zeitAus } from "./grammatik.js"; import { mitGrenze } from "../wortGrenze.js";
 import { berlinInstant, berlinTag, berlinTagPlus } from "../dates.js";
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
@@ -44,7 +44,7 @@ function stunde(u) {
 const JEDE = /^(?:ein(?:e|er|es|en)?|irgendein\S*|jede[rs]?|alle|jemand|etwas|material|artikel|fahrzeuge?|autos?|nachweise?|scheine?|dokumente?)$/iu;
 /** Les mots qui restent quand la phrase a perdu les siens : la chose nommée, ou `null` (toutes). */
 const rest = (was, weg) => { const l = txt(was.replace(weg, " ").replace(/\b(?:der|die|das|den|dem|des|vom|von|für|aus|in|im|am|zum|bei|unter|seine[nrms]?|ihre[nrms]?|ist|sind|hat|haben|wird|muss|müssen|sich|noch|bald|dann|auf|kw\s*\d{1,2})\b/giu, " ")).split(" ").filter((w) => w && !JEDE.test(w)); return l.join(" ") || null; };
-const KENNZEICHEN = /(?<![\p{L}\d])[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\s?\d{1,4}[EH]?(?!\d)/u;
+const KENNZEICHEN = mitGrenze("[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\\s?\\d{1,4}[EH]?(?!\\d)", "u");
 const TAGE = /\b(?:in\s+)?(\d{1,3}|zwei|drei|vier|sechs)\s+(tage?n?|wochen?)\s*(?:vorher|vor|davor)?\b/iu;
 const ZAHL = { zwei: 2, drei: 3, vier: 4, sechs: 6 };
 function tageAus(was) { const m = TAGE.exec(was); if (!m) return null; const z = ZAHL[m[1].toLowerCase()] || Number(m[1]); return Math.min(365, /^woche/iu.test(m[2]) ? z * 7 : z); }

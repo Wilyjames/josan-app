@@ -58,7 +58,7 @@ export const UNTERKUNFT = {
       const l = H.map((u) => ({ u, kap: +u.plaetze || 0, zu: tage.map((t) => unterkunftStatus(u, U.zuordnungen, mittag(t))).find((s) => s !== "Aktiv" && s !== "Voll"), frei: Math.min(...tage.map((t) => kapazitaetsBilanz(u, U.zuordnungen, mittag(t)).frei)) }));
       const frei = l.filter((h) => !h.zu && h.frei > 0).sort((a, b) => b.frei - a.frei), ohne = l.filter((h) => !h.kap), summe = frei.reduce((s, h) => s + h.frei, 0);
       const belegt = H.map((u) => ({ u, kap: +u.plaetze || 0, n: Math.max(...tage.map((t) => kapazitaetsBilanz(u, U.zuordnungen, mittag(t)).tatsaechlich)) }));
-      if (/(?<!un)belegt|occup|zajet|zajęt|ocupat|dolu/i.test(x.f.text || "") && !/\bfrei/i.test(x.f.text || "")) {
+      if (/(?:^n?|[^n]|[^u]n)belegt|occup|zajet|zajęt|ocupat|dolu/i.test(x.f.text || "") && !/\bfrei/i.test(x.f.text || "")) {
         const n = belegt.reduce((s, h) => s + h.n, 0), kap = belegt.reduce((s, h) => s + h.kap, 0);
         return satz(`${z.wort}: ${zahlWort(n, "Bett ist", "Betten sind")} belegt${kap ? ` von ${kap}` : ""}.`, belegt.map((h) => ({ text: `${h.u.name}: ${h.n}${h.kap ? ` von ${h.kap}` : ""} belegt`, ziel: UK })), { ziel: UK, ...(ohne.length ? { grenze: `Ohne eingetragene Plätze: ${ohne.map((h) => h.u.name).join(", ")}.` } : {}) });
       }

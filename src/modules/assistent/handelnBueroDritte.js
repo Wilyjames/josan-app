@@ -5,7 +5,7 @@
 //  porte que l'écran du module utilise ; elle juge le droit. La carte dit d'avance ce que le geste ne fait PAS (coûts, plan) et, pour
 //  l'Einladung, qu'un e-mail parti ne se rappelle pas.
 // ============================================================
-import { personenImSatz } from "./handelnEmpfaenger.js";
+import { personenImSatz } from "./handelnEmpfaenger.js"; import { mitGrenze } from "../../lib/wortGrenze.js";
 import { anzeigeTag, berlinTag, berlinTagPlus, isoWeek } from "../../lib/dates.js";
 import { DROLE_LABEL, darfMitarbeiterEinladen } from "../../lib/roles.js";
 import { txt, klein, rufNeu, homonym, nein, RUECKNAHME, sdVon, maVon, orteIm, periodeLesen, tagLesen, kwIm, abteilungIm, TAGWORT } from "./handelnBueroHilfe.js";
@@ -97,7 +97,7 @@ async function unterweisungLesen(o) {
 }
 
 // ---- 6. sortir du matériel pour une Schicht ----------------------------------------------------
-const wortRe = (w) => new RegExp(`(?<![\\p{L}\\d])${w.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/\s+/gu, "\\s+")}\\p{L}{0,2}(?![\\p{L}\\d])`, "iu");
+const wortRe = (w) => mitGrenze(`${w.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&").replace(/\s+/gu, "\\s+")}\\p{L}{0,2}(?![\\p{L}\\d])`);
 async function ausgabeLesen(o) {
   const q = wissen(o, "r_material"); if (!q || !Array.isArray(q.inventar) || !Array.isArray(q.bewegungen)) return { halt: "Das Material ist nicht gelesen. Es wird nichts gebucht." }; const p = eine(o.satz.replace(/:\s/u, " "), o); if (p.halt) return p;
   const wann = periodeLesen(o.satz, o.jetzt); const heute = berlinTag(o.jetzt); const tag = wann ? wann.von : heute; const bsp = "Zum Beispiel: Bereite die Ausgabe vor: 2 Helme für Max Muster in Hanau am 12.01.2027";
@@ -147,7 +147,7 @@ async function einladungLesen(o) {
 export const GESTEN_DRITTE = Object.freeze([
   { id: "fahrt", titel: "Fahrt bestätigen", auftrag: "fahrgemeinschaft-zusammenstellen", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], alle: true, re: /^(?:bitte\s+)?bestätig\S*\b.*\b(?:fahrt|fahrgemeinschaft)\b/iu, lesen: fahrtLesen },
   { id: "ziel", titel: "Wochenziel setzen", auftrag: "aufgabe-zuweisen", ansichten: ["ziele"], recht: ["ziele"], re: /^(?:bitte\s+)?(?:setz|leg)\S*\b.*\bwochenziel/iu, lesen: zielLesen },
-  { id: "massnahme", titel: "Maßnahme anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_massnahme"], re: /^(?:bitte\s+)?(?:leg|trag|erfass)\S*\b.*(?<![\p{L}])ma(?:ß|ss)nahme/iu, lesen: massnahmeLesen },
+  { id: "massnahme", titel: "Maßnahme anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_massnahme"], re: /^(?:bitte\s+)?(?:leg|trag|erfass)\S*\b(?:.*[^\p{L}\n\r])?ma(?:ß|ss)nahme/iu, lesen: massnahmeLesen },
   { id: "schulung", titel: "Schulung anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["schulungen"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:leg|trag|plan)\S*\b.*\bschulung/iu, lesen: schulungLesen },
   { id: "unterweisung", titel: "Unterweisung zuweisen", auftrag: "aufgabe-zuweisen", ansichten: null, re: /^(?:bitte\s+)?weis\S*\b.*unterweisung/iu, lesen: unterweisungLesen },
   { id: "ausgabe", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], alle: true, re: /^(?:bitte\s+)?bereite\b.*\bausgabe\b/iu, lesen: ausgabeLesen },

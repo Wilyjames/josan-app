@@ -1,4 +1,4 @@
-// S6-PLANEN lot 2 — « nicht beurteilbar » et Plan / Ist dans Chromium : le geste montre d'abord, n'envoie qu'après « Jetzt senden ».
+// S6-PLANEN lot 2 — « nicht beurteilbar » et Plan / Ist dans Chromium : le geste montre d'abord, n'envoie qu'après « Senden ».
 // PS_BILD=<dossier> : pose les images. Données inventées.
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync, mkdirSync } from "node:fs";
@@ -36,7 +36,7 @@ describe("S6 lot 2 · les bandeaux", () => {
     expect(await page.evaluate(() => window.__gesendet)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await bild("luecken");
-    await page.getByRole("button", { name: "Jetzt senden" }).click();
+    await page.getByRole("button", { name: "Senden", exact: true }).click();
     await page.locator('[data-anker="josan.bitte-bericht"]').waitFor();
     expect(await page.locator('[data-anker="josan.bitte-bericht"]').innerText()).toMatch(/Gefragt: Adel Muster\.[\s\S]*keinen Zugang zur App[^:]*: Ion Muster\./);
     expect((await page.evaluate(() => window.__gesendet)).map((a) => [a.typ, a.an])).toEqual([["erinnerung", ["ma:ma1"]], ["erinnerung", ["ma:ma2"]]]);

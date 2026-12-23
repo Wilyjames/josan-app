@@ -1,0 +1,50 @@
+// Après « Öffnen » : l'écran commence en haut, puis la ligne de la carte vient sous les yeux ; la personne garde la main. Vrai Chromium, données inventées.
+import { describe, it, expect, beforeAll, beforeEach, afterAll } from "vitest";
+import fs from "node:fs";
+import { createRequire } from "node:module";
+import { sucheVon } from "../zeigen.js";
+
+const { chromium } = createRequire(import.meta.url)("playwright"), CODE = fs.readFileSync(new URL("../zeigen.js", import.meta.url), "utf8");
+let b, ctx, p; const fehler = [];
+beforeAll(async () => { b = await chromium.launch(); ctx = await b.newContext({ viewport: { width: 360, height: 780 }, hasTouch: true });
+  await ctx.route("**/*", (r) => r.fulfill(r.request().url().endsWith("/zeigen.js") ? { contentType: "text/javascript", body: CODE } : { contentType: "text/html", body: "<!doctype html><body></body>" })); }, 60000);
+afterAll(async () => { if (b) await b.close(); expect(fehler).toEqual([]); });
+const warte = (ms) => p.waitForTimeout(ms), y = () => p.evaluate(() => Math.round(scrollY)), oben = (id) => p.evaluate((i) => Math.round(document.getElementById(i).getBoundingClientRect().top), id);
+beforeEach(async () => {
+  if (p) await p.close(); p = await ctx.newPage(); p.on("pageerror", (e) => fehler.push(String(e))); await p.goto("https://app.invalid/mein_zwilling");
+  await p.addScriptTag({ type: "module", content: 'import * as z from "/zeigen.js"; Object.assign(window, z);' }); await p.waitForFunction(() => !!window.zeigen);
+  await p.evaluate(() => { document.body.innerHTML = '<main><li class="zn-karte" style="height:5000px">Bus 1</li></main>'; scrollTo(0, 4030);
+    window.zeilen = (von, n) => Array.from({ length: n }, (_, i) => `<tr style="height:60px" ${von + i === 1 ? 'id="b"' : ""}><td>Bus ${von + i}</td></tr>`).reverse().join("");
+    window.oeffne = (html) => { history.pushState(null, "", "/fzwartung"); document.body.innerHTML = `<nav>Bus 1</nav><main>${html}</main>`; }; });
+});
+
+describe("la ligne de la carte sous les yeux", () => {
+  it("les mots de la carte : lieu entier, ses parties, la personne ; rien sans lieu ; « zuerst: … bis … » sans ses mots", () => {
+    expect(sucheVon({ wo: "Hof, XX-UE 107", person: "P-1" })).toEqual(["Hof, XX-UE 107", "Hof", "XX-UE 107", "P-1"]);
+    expect(sucheVon({ wo: "zuerst: Aort, bis Do 24.12." })).toEqual(["Aort"]); expect(sucheVon({ wo: "Aort und 5 weitere Stellen" })).toEqual(["Aort"]); expect(sucheVon({ wo: null, person: null })).toEqual([]); expect(sucheVon(null)).toEqual([]);
+    expect(sucheVon({ art: "aufgabe", was: "Einweisung vorbereiten", wo: null })).toEqual(["Einweisung vorbereiten"]);
+    expect(sucheVon({ was: "Bus 5 Panne: gemeldet" })).toEqual(["Bus 5"]); expect(sucheVon({ was: "XX-UE 107: TÜV läuft ab" })).toEqual(["XX-UE 107"]);
+  });
+  it("mot entier, ligne de liste avant un titre, jamais le menu ni une ligne cachée", async () => {
+    const r = await p.evaluate(() => { const id = (e) => e && (e.id || e.tagName); oeffne(`<h2>Bus 1 und andere</h2><table>${zeilen(1, 14)}</table>`); const a = [id(zeileMit(document.body, ["Bus 1"])), id(zeileMit(document.body, ["Bus 99"]))];
+      oeffne('<div style="position:fixed;bottom:0"><li>Bus 1</li></div><ul style="visibility:hidden"><li>Bus 1</li></ul><ul><li id="x" style="display:none">Bus 1</li><li id="y">bus  1</li></ul>'); return [...a, id(zeileMit(document.body, ["Bus 1"]))]; });
+    expect(r).toEqual(["b", null, "y"]);
+  });
+  it("attend l'écran demandé, monte en haut, puis montre la ligne quand la liste arrive", async () => {
+    await p.evaluate(() => { zeigen(["Bus 1"]); }); await warte(400); expect(await y()).toBe(4030);
+    await p.evaluate(() => oeffne('<p style="height:6000px">Wird geladen</p>')); await warte(400); expect(await y()).toBe(0);
+    await p.evaluate(() => { document.querySelector("main").innerHTML = `<table>${zeilen(1, 80)}</table>`; }); await warte(400);
+    const o = await oben("b"); expect(o).toBeGreaterThan(0); expect(o).toBeLessThan(780); expect(await p.evaluate(() => document.getElementById("b").dataset.suchziel)).toBe("an");
+  });
+  it("ce qui se remplit au-dessus ne la chasse pas ; une fois calme, la page n'est plus touchée", async () => {
+    await p.evaluate(() => { zeigen(["Bus 1"]); oeffne(`<div id="v"></div><table>${zeilen(1, 80)}</table>`); }); await warte(300);
+    await p.evaluate(() => { document.documentElement.style.overflowAnchor = "none"; document.getElementById("v").style.height = "3000px"; }); await warte(400);
+    const o = await oben("b"); expect(o).toBeGreaterThanOrEqual(0); expect(o).toBeLessThan(780);
+    await warte(1700); await p.evaluate(() => scrollTo(0, 0)); await warte(400); expect(await y()).toBe(0);
+  });
+  it("la personne touche : plus rien ne bouge ; rien de trouvé : la page reste en haut ; un ancrage de l'app : on ne remonte pas", async () => {
+    await p.evaluate(() => { zeigen(["Bus 1"]); oeffne("<p>leer</p>"); }); await warte(300); await p.touchscreen.tap(50, 50); await p.evaluate(() => { document.querySelector("main").innerHTML = `<table>${zeilen(1, 80)}</table>`; }); await warte(400); expect(await y()).toBe(0);
+    await p.evaluate(() => { history.pushState(null, "", "/x"); zeigen(["Zug 9"]); oeffne(`<table>${zeilen(1, 80)}</table>`); }); await warte(400); expect(await y()).toBe(0);
+    await p.evaluate(() => { history.pushState(null, "", "/x"); zeigen([], { anker: true }); oeffne(`<table>${zeilen(1, 80)}</table>`); scrollTo(0, 900); }); await warte(400); expect(await y()).toBe(900);
+  });
+}, 60000);

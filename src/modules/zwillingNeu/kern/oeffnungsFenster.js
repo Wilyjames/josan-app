@@ -53,7 +53,7 @@ const sitzungVon = (h) => { try { const k = new Headers(h || {}); return `${k.ge
 const antwortAus = (a) => new Response([204, 205, 304].includes(a.status) ? null : a.text, { status: a.status, statusText: a.statusText, headers: a.headers });
 
 /** Legt sich auf den Client der App. → { zu(), stand() } */
-export function schluesselFensterAuf(sb, { jetzt = Date.now } = {}) {
+export function schluesselFensterAuf(sb, { jetzt = Date.now, schreibtNie = false } = {}) {
   const rest = sb && sb.rest; if (!rest || typeof rest.fetch !== "function") return { zu() {}, stand: () => ({ netz: 0, geteilt: 0 }) };
   const echt = rest.fetch, merk = new Map(), z = { netz: 0, geteilt: 0 }, vergessen = () => merk.clear(); let zu = false;
   async function hinaus(u, o, t, wer) {
@@ -94,7 +94,8 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now } = {}) {
     }
     const t = zerlegen(u, o); if (t && wer != null) return mitSignal(antworten(u, o, t, wer), o.signal);
     // app_state ohne Wert oder mit Filter : die Frage nach der Version, immer an den Server
-    return /\/rest\/v1\/app_state(\?|$)/.test(url) ? echt(u, o) : mitSignal(wortgleich(u, o, `= ${k}`), o.signal);
+    // (`schreibtNie` : der Client des Workers schreibt nicht in den Speicher ; dort ist auch sie nur eine Lesung)
+    return !schreibtNie && /\/rest\/v1\/app_state(\?|$)/.test(url) ? echt(u, o) : mitSignal(wortgleich(u, o, `= ${k}`), o.signal);
   };
   const stumm = aufFrischEreignis(vergessen); rest.fetch = lesen;
   return { stand: () => ({ ...z }), zu() { if (zu) return; zu = true; stumm(); merk.clear(); if (rest.fetch === lesen) rest.fetch = echt; } };
@@ -102,9 +103,9 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now } = {}) {
 
 /** Beim Öffnen ; nach 20 Sekunden ist alles wieder wie vorher. Zweimal rufen verlängert nichts. */
 let OFFEN = null;
-export function oeffnungsFenster(sb, { ms = OEFFNEN_MS } = {}) {
+export function oeffnungsFenster(sb, { ms = OEFFNEN_MS, schreibtNie = false } = {}) {
   if (OFFEN) return OFFEN;
-  const a = schluesselFensterAuf(sb); let uhr = null;
+  const a = schluesselFensterAuf(sb, { schreibtNie }); let uhr = null;
   OFFEN = { stand: a.stand, zu() { clearTimeout(uhr); a.zu(); OFFEN = null; } };
   uhr = setTimeout(OFFEN.zu, ms); return OFFEN;
 }
@@ -114,9 +115,14 @@ export const VORHER = Object.freeze([
   Object.freeze(["state:verf", "state:antraege", "state:sonstige_antraege", "state:qualis", "state:msgs", "state:ln", "state:wa", "state:hinweise", "state:notifstatus", "state:rechnungzuordnung"]),
   Object.freeze(["state:unterkunft", "state:unterkunft_zuordnungen", "state:unterkunft_vertraege", "state:unterkunft_probleme", "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:durchfuehrung", "state:datencenter", "state:dateien_status", "state:baustellenfotos", "state:wa_ohne", "state:anwesen", "plan:index"]),
 ]);
+/** Im Worker fehlt auch, was die Seite beim Start schon gelesen hat. */
+export const VORHER_WORKER = Object.freeze([
+  Object.freeze([...VORHER[0], "state:koordination", "state:ketten", "state:conf2", "state:ist", "state:fuelreq"]),
+  Object.freeze([...VORHER[1], "state:fuhrpark", "state:material", "state:conf", "state:notifv2", "state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"]),
+]);
 /** Nur solange das Fenster offen ist ; sonst bliebe die Antwort liegen, und jeder läse doch selbst. Fällt es aus, liest jeder wie bisher. */
-export function vorherHolen(speicher) {
+export function vorherHolen(speicher, listen = VORHER) {
   if (!OFFEN || !speicher || typeof speicher.getViele !== "function") return false;
-  for (const l of VORHER) Promise.resolve().then(() => speicher.getViele([...l])).catch(() => {});
+  for (const l of listen) Promise.resolve().then(() => speicher.getViele([...l])).catch(() => {});
   return true;
 }

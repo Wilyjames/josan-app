@@ -4,6 +4,7 @@
 //  La règle vit dans les modules (bancs g2-logik) ; ici on vérifie que
 //  l'écran les APPELLE et ne lit plus le champ qui n'existe pas.
 // ============================================================
+import { zeitraumZusatz } from "../../modules/abwesenheit/zeitraumZusatz.js";
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -106,6 +107,8 @@ describe("AUD-D04-G2-009 / AUD-D05-G2-005 / -004 / AUD-D06-G2-008", () => {
   });
   it("la liste MA des Anträge dit TT.MM.JJJJ", () => {
     expect(APP).not.toContain("{a.von?` · ${a.von}→${a.bis||a.von}`:\"\"}");
-    expect(APP).toContain("${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}");
+    // MA-TELEFON 23.12.2026 : la règle vit dans zeitraumZusatz.js (la période une seule fois) — toujours en dates allemandes.
+    expect(APP).toContain("{zeitraumZusatz(a)}");
+    expect(zeitraumZusatz({ von: "2027-02-01", bis: "2027-02-05" })).toBe(" · 01.02.2027 – 05.02.2027");
   });
 });
