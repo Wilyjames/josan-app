@@ -18,7 +18,8 @@ export async function weltStarten() {
   const dist = fs.mkdtempSync(path.join(process.env.BANK_TMP || os.tmpdir(), "josan-parcours-057-dist-"));   // rouge-t2 (13.12) : un dossier par lancement — les DEUX harnais 057 (preuves-1111 et rev-dispoteam-1111) construisaient dans le même dossier avec --emptyOutDir : joués en parallèle, l'un vidait le build de l'autre (« vite build » échoué, rouge selon l'ordre)
   execSync(`${JSON.stringify(process.execPath)} node_modules/vite/bin/vite.js build --outDir ${JSON.stringify(dist)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
     env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(VITEST|TEST$|NODE_ENV$)/.test(k))),
-      NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });   // le build de prod, pas celui du processus de banc
+      NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank",
+      VITE_VAPID_PUBLIC_KEY: "B" + "A".repeat(86) } });   // 23.12 : le build de prod, pas celui du processus de banc ; clé Push FACTICE : sans elle l'app dit « kein_schluessel » et le bandeau de ③ ne peut pas exister (la prod, elle, a sa clé)
   const server = http.createServer((req, res) => {
     const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
     let f = path.join(dist, p);
