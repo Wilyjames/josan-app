@@ -12,7 +12,7 @@ import { V2Stil, NeuMarke, VerdiktChip } from "../Teile.jsx";
 import { appStand, appStandAbonnieren, appStandVersion } from "../../anschluss/appStand.js";
 import { aktuellerLeser } from "../../anschluss/sicht.js";
 import { FRAGEN, BAND, wocheLesen, personenDerWoche, ausfall, fahrzeugeLesen, fahrzeugWeg } from "./modell.js";
-import { v2InfoWertEchtAn, auskunftBeiAusfall } from "./infoWertEcht.js";   // K-INFO-WERT-ECHT (clé AUS : rien de plus à l'écran)
+import { useLadephase } from "../../../../lib/ladephase.js"; import { v2InfoWertEchtAn, auskunftBeiAusfall } from "./infoWertEcht.js";   // K-INFO-WERT-ECHT (clé AUS : rien de plus à l'écran)
 
 const heuteIsoBerlin = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
@@ -21,7 +21,8 @@ function Band() {
 }
 
 function NichtGelesen({ was }) {
-  return <p className="v2e-leise" data-nicht-gelesen="">{`${tt(was)}: ${tt("nicht gelesen")}`}</p>;
+  const laedt = useLadephase();   // 23.12. : au démarrage « wird geladen », pas « nicht gelesen »
+  return <p className="v2e-leise" data-nicht-gelesen="">{`${tt(was)}: ${tt(laedt ? "wird geladen …" : "nicht gelesen")}`}</p>;
 }
 
 function Wahl({ label, eintraege, gewaehlt, setze, anker }) {

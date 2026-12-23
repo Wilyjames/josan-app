@@ -4,7 +4,8 @@
 import { describe, it, expect } from "vitest";
 import { bildProbe, EIN, zeile } from "./_wirtschaftSzene1222.js";
 import { wirtschaftAuszug } from "../innenW3Auszug1222.js";
-import { ergebnisWort } from "../plan1222/ville-module-ln-geld/module.js";
+import { wirtschaftBefund } from "../../../zwillingRegler/verhalten/geldZwilling.js";
+import { ergebnisWort, mitSummeOhneTag } from "../plan1222/ville-module-ln-geld/module.js";
 import { modell } from "../../lesen/innen/modell1222/domaenen/finanzen.js";
 
 const seite = (bild, ergebnisse = []) => modell({ gelesen: { karte: {}, weeks: [], mitarbeiter: [], baustellen: [], rechnreg: { stand: "", rows: [] }, ergebnisse, wirtschaft: wirtschaftAuszug(bild) }, heute: "2026-12-22", kw: "2026-W52", profil: "chefin", rechte: null });
@@ -36,5 +37,11 @@ describe("Finanzen : un seul verdict par Baustelle", () => {
     expect(w([z("A"), z("B", { lohnkostenFehlen: true }), z("C", { erloes: 0 }), z("—")])).toEqual([{ n: "−9 €", text: "Ergebnis (1 von 3)", ton: "rot" }, b.zahlen[1]]);
     expect(ergebnisWort(b, { zeilen: [z("A"), z("C", { erloes: 0 })], heute: "2026-12-22" }).sub).toContain("nur 1 von 2 Baustellen gezählt");
     expect(w([z("A")])[0].text).toBe("Ergebnis 2026"); expect(w([z("C", { erloes: 0 })])[0]).toMatchObject({ n: "–", text: "Ergebnis unbekannt" });
+  });
+  it("la somme déposée sans jour compte dans « gemessen » ; un coût daté plus tard reste dehors", () => {
+    const z = { baustelle: "A", erloes: 300, kosten: 1100, kostenJeTag: { "2026-12-01": 40, "2026-12-30": 60 } };
+    const rechne = (x) => wirtschaftBefund({ zeilen: [x], einsaetze: [], heute: "2026-12-23", von: "2026-01-01", bis: "2026-12-31" }).zahlen[0].n;
+    expect(rechne(z)).toContain("260"); expect(rechne(mitSummeOhneTag(z))).toMatch(/^[-−]740/);
+    expect(mitSummeOhneTag({ ...z, kosten: 100 }).kostenJeTag).toEqual(z.kostenJeTag); expect(mitSummeOhneTag({ baustelle: "B", kosten: 5 })).toEqual({ baustelle: "B", kosten: 5 });
   });
 });
