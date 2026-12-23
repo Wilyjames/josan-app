@@ -1,3 +1,17 @@
+## Quality Manager : « Läuft alles so, wie es soll? » · `c4/qm-1223` @ bcbaca2cc50 · à relire (C4-ABNAHME-2)
+
+Base : `c4/h98-konto-1223` @ 9b86b752af5. Clé `qm:lage_zuerst_1223`, ÉTEINTE. Aucune migration, aucun droit changé.
+
+- **Clé éteinte :** QM-Übersicht, « Mein digitaler Zwilling » et Abweichungen identiques à la base, mot pour mot, à 360 et 1440.
+- **Clé allumée :** la réponse en une phrase et cinq lignes au premier écran à 360, dans les deux écrans ; le reste est fermé dessous avec son nombre. QM-Übersicht : 882 mots avant, 147 après.
+- **Même calcul que la ville**, joué ensemble avec `c4/seite-app-1223` @ c2daae5ecdb : la phrase, les sept parties, chaque cas et l'ordre sont égaux.
+- **Document médical :** « Ein Nachweis » pour qui n'a pas le droit ; jamais dans le registre, pour personne. Garde commune de Z0.
+- **Gestes joués à 360 et 1440 :** « Als Abweichung festhalten » : 0 écriture avant « Erfassen », 1 après ; « Bei Verwaltung nachfassen » : une question, un Ja, une trace.
+- **La bande** « Punkte warten 0 · ruhig » se tait sur cet écran.
+- **Vitesse** (banc) : réponse et toutes les parties en 1,7 à 3,2 s ; téléphone lent (processeur divisé par 4) : réponse 4,3 s, tout 5,2 s.
+- **Pas joué :** la vraie base, un vrai téléphone.
+- **Images :** `compte4/captures/a2/qm-*-vorher-*.jpg` et `qm-*-nachher-*.jpg`, `qm-abweichung-gefuellt-360.jpg`, `qm-nachfassen-360.jpg`.
+
 PRÊT · lots 1 à 29 · `c4/app-a2-terrain-1223` @ f1ce18bfe12 · base `c4/app-gesamt-1223` @ 2a344601f4a (fusionnée, aucun conflit) · aucune migration · contient `c4/info-zeile-1223` @ c447d2c7da9 (Z0) · 10 clés neuves, ÉTEINTES : `arbeitsunfall:baustelle_heute_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`, `durchfuehrung:abschluss_eine_frage_1223`, `durchfuehrung:lage_zuerst_1223`, `zeiterfassung:lage_zuerst_1223`, `qm:lage_zuerst_1223`, `arbeitsunfall:lage_zuerst_1223` (seulement avec `arbeitsunfall:bearbeitung_1130`), `tagesbericht:lage_zuerst_1223`, `ln:box_datei_zuerst_1223`
 
 **Ce qui se voit :** la Durchführung ne dit plus « genau wie geplant » pour ce que personne n'a constaté ; un jour à venir dit « kommt noch » au lieu de compter comme oublié ; une lecture tombée ne montre plus des zéros à confirmer ; les Ziele des Tages disent quel chantier ; la feuille « Arbeitsunfall melden » se lit et se touche au téléphone. Lots 6 à 12 : le Sakra retrouve et enregistre le Bautagebuch ; « Dossier schließen » dit ce qui manque ; l'Audit dit la période comptée et écrit les jours en allemand ; « Abrechnen » se libère pendant la frappe ; la Checkliste montre un Zeitraum au lieu de 26 ; la Zeiterfassung du Teamleiter parle comme le chantier ; un onglet du LN-Management s'ouvre seul. Détail : `inventaire/A2-TERRAIN.md`.

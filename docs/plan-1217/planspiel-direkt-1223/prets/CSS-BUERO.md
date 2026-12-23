@@ -1,5 +1,34 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
+## PRÊT, lot 21 (réunion avec la version d'après) : `c4/app-css-buero-1223` @ 7a288d54bcb (contient les lots 1 à 20)
+Base : `c4/next-tout-1223` @ f21b0020aca, qui contient déjà le lot 20. En plus : WhatsApp à 1024, « bestätigt » passait sous « Tag zurücknehmen », il se lit en entier. CSS critique refait. Aucune clé de plus, aucune migration.
+**Tests** : 58 fichiers sur la première réunion (aff0a2baf50), puis 10 fichiers sur l'état final. Cinq rouges, les mêmes sur aff0a2baf50 sans mes lignes : `agenten-szenario-doppelrolle` ①, `n447`, `n2-faden`, `hint-err-warn-paie` (deux). Planungsassistent et liens « Weiter unten » réessayés dans l'app montée. **Pas joué** : la suite entière, Safari, un vrai écran.
+
+## PRÊT, lot 20 (Lohn & Gehalt, Stammdaten) : `c4/app-css-buero-1223` @ 1938f3ba2f1 (contient les lots 1 à 19 ; remplace ea4f4c271bf)
+Base : `c4/app-gesamt-1223` @ 1c4424d65ad, fusionnée sans conflit. Même clé, **éteinte** : `css:info_unten_1223`. Aucune migration. Affichage seulement : aucun calcul de paie touché.
+
+Scène pleine, début du travail depuis le haut de la page :
+
+| Écran | 1024 éteinte → allumée | 1440 | 1906 |
+|---|---|---|---|
+| Lohn (automatisch), le mois | plus de 1980 → 857 | 2001 → 768 | 1559 → 722 |
+| Lohn-Monat, la liste | 587 → 393 | 468 → 290 | 460 → 282 |
+| Stammdaten, les fiches | 500 → 196 | 445 → 141 | 445 → 141 |
+
+**Clé allumée**
+1. Lohn (automatisch) : le Prüfassistent garde sa place, en haut, dans un cadre qui défile. Le mois commence dessous.
+2. Lohn-Monat : « Lohnkosten für die Statistik » passe sous la liste. Stammdaten : « Arbeitszeitregelung an / aus » passe sous les fiches.
+3. Stundenlöhne : l'ordre ne change pas, parce que ses textes disent « Ausgangswert oben » et « unten ». Un lien « Weiter unten » mène aux taux par Mitarbeiter.
+4. **Correction du lot 19** : dans Rentabilität, l'avis « Rechnungen ohne DATEV-Konto, nicht in der Datei » reste sous les boutons d'export. ea4f4c271bf le descendait : **ne pas allumer la clé avec ea4f4c271bf**.
+
+**Sans clé**
+5. Au chargement, 1440 : Lohn-Monat sautait de 0,32, maintenant 0,00 ; Lohn (automatisch) 0,60 → 0,15 (0,02 clé allumée).
+
+**Laissés exprès** : Speicher (sa carte avertit que « Dateien freigeben » efface pour de bon ; un avertissement ne passe pas sous le bouton qui efface). Datencenter (sa carte du Zwilling est déjà sous la liste ; celle-ci commence à 679, après la recherche et les filtres). Lohnabrechnungen, Wochenbilanz, Notation, Verlauf : déjà bons.
+**Images** (en haut éteinte, en bas allumée) : `buero-lohn-1440-avant-apres.jpg` ; celles du lot 19 sont refaites. Stammdaten : pas d'image, l'écran montre des noms de clients.
+**Tests** : la liste élargie du lot, 383 fichiers joués, plus 30 fichiers sur l'état final. Six rouges à la fin, tous aussi sur la base : `seiten-abdeckung`, `agenten-szenario-doppelrolle` ①, `n447`, `n2-faden`, `hint-err-warn-paie` (deux). `lohn-monat-survol-kontrast-1280` a été rouge une fois dans la grande série, puis vert sur la base et sur l'état final.
+**Pas joué** : la suite entière, Safari, un vrai écran, un lecteur d'écran.
+
 ## PRÊT, lot 19 (l'information en bas, au grand écran) : `c4/app-css-buero-1223` @ ea4f4c271bf (contient les lots 1 à 18 ; remplace a799a2fa987)
 Base : `c4/app-gesamt-1223` @ f5824bffbae. **Une clé neuve, éteinte : `css:info_unten_1223`**, sans migration (fiche `docs/schalter/css-info-unten-1223.md`). Menu, navigation, téléphone et impression ne changent pas.
 

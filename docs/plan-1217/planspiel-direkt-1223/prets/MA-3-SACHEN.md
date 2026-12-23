@@ -163,3 +163,17 @@ Affichage seulement : aucun calcul, droit, clé ou migration. Remplace `c4/ma-sa
 **Reste faux :** la Lage (fichiers de S5, liste envoyée) ; « Keine Woche vorhanden. » dans le LN-Management (fichier figé) ; « Umfang: 0 Einsätze » dans le GF-Cockpit (fichier figé) ; « 0 Wochen insgesamt » dans Stammdaten (fichier figé).
 
 **Tests :** 4 489 fichiers sur f488c3d6fc5, puis 2 108 sur d03056d4a67. 50 rouges, dont 49 aussi sur ta tête ; le dernier (`regler-1213-schirm`) est vert joué seul. Suite entière pas jouée.
+
+## Lot 9 : `c4/ma-sachen-panne3-1223` @ adf1f64717f (PRIS par COORD4)
+LN-Management, « Umfang » du GF-Cockpit et compte des semaines des Stammdaten disent « nicht geladen / nicht gelesen » au lieu de 0. Vu à 1440 et 360, plan coupé puis lu. Lignes nommées dans `src/__tests__/_ma3-nicht-gelesen-1223.js`.
+
+## Lot 10 : `c4/ma-sachen-lage-1223` @ da5e058c008, tête `c4/app-gesamt-next-1223` ab3cbbd9952 intégrée (PRÊT À REPRENDRE)
+Affichage seulement : aucun calcul, droit, clé ou migration.
+1. **La Lage en panne** : plan absent, « Keine offenen Aufgaben », « Heute zuerst », les compteurs, les portes (Anträge, Bestätigungen, Leistungsnachweise, Nachrichten), le soir, les Ketten, les tuiles du profil, le Leitstand et le Vorausblick. Chaque porte ne dépend que de sa propre lecture ; un nombre lu reste.
+2. **Fahrgemeinschaft** : Probleme et Statistik. **Material** : Lager & Bestand. **Datencenter** : tuiles, compteur Dossiers, liste vide.
+3. **Déjà justes, rien à changer** : tous les sous-écrans du Fuhrpark, de Tanken et de la Disposition (Wochenplan, Übersicht, Bilanz, Postfach, Notation, Tagesübersicht).
+
+**Avec S5 :** fusionner sa branche entière donne environ 70 conflits hors de ce lot. Essai fichier par fichier sur la partie Lage : ce lot n'ajoute aucun conflit. Point 2 pas essayé avec sa branche.
+
+**Mesure, lectures en 500 :** Lage à 1440 chez six profils, à 360 chez trois (direction, Einsatzleiter, Verwaltung). Fahrgemeinschaft et Material à 1440 et 360, Datencenter, Fuhrpark et Disposition à 1440, chez la direction seulement. Restent affichés et vrais : « Bleibt offen 0 » (liste de l'appareil) et « keine Momentaufnahme » dans la Wochenbilanz. Les fenêtres qui s'ouvrent depuis ces écrans ne sont pas mesurées.
+**Tests :** 2 244 fichiers voisins, 17 rouges ; 16 sont aussi sur la tête sans ce lot. Le dernier (`kein-falsches-gruen-basis-km-1219`) a été rouge une fois dans la série, puis vert seul et vert avec les autres ; cause pas trouvée. Nouveau test : `lage-nicht-gelesen-1223`. Suite entière pas jouée.

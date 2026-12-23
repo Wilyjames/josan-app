@@ -25,10 +25,10 @@ Branches `c4/app-srv-schnell-1223` (1 à 17, en production) et `c4/app-srv-schne
 | 19 | 403 de `netz_cockpit_teil` (QM, LN-Manager) | 631000 + clé `fix:403_cockpit_1223` | banc, 15 profils | FAIT |
 | 20 | 403 de `tagesbericht_vertretungsplan` | Déjà corrigé par SRV1 | plus reproduit, 15 profils | FAIT (SRV1) |
 | 21 | `verlauf_gezielt` ralentit quand le journal grossit | 633000 | 200 000 lignes : 318 à 766 → 39 à 100 | FAIT |
-| 22 | La photo de sauvegarde recopie tous les fichiers dans `app_state` | Clé `sicherung:ohne_dateien_1223` | banc ; taille réelle à confirmer par COORD2 | FAIT |
+| 22 | Une photo de sauvegarde complète recopierait tous les fichiers | Clé `sicherung:ohne_dateien_1223`, précaution | en production, aucune photo complète aujourd'hui (M3) : **ce n'est pas la cause des 202 Mo** | PRÊT, peut rester éteint |
 | 23 | Les droits sont relus par les moteurs d'arrière-plan | Clé `zwilling:rechte_geliehen_1223` ; patch de deux lignes pour le Planspiel | 3 lectures de moins par ouverture ; temps d'affichage pareil | FAIT pour le Zwilling ; patch à COORD2 |
 | 24 | 40 personnes qui rouvrent sans arrêt : la lecture groupée n'aide pas | | 1 451 → 1 524 | MANQUE |
-| 25 | `app_state` : blobs `state:` aussi dans `kv_zeilen`, et `backup:okt-umschluesseln:*` | Attend les nombres de COORD2 | | MANQUE |
+| 25 | `app_state` : 148 Mo sur 202 sont des fichiers, écrits aussi dans le stockage (`dateien_file` = « dual ») | Trois pas dans la fiche ; d'abord `SRV2-SCHNELL-magasin-2.sql` | environ 60 Mo de plus par mois | CAUSE TROUVÉE ; nombres de COORD2, puis décision du Chef |
 | 26 | Purge des avis lus de plus de 90 jours, clé `notifications:purge_gelesen_1216` | Efface des données : décision du Chef | les avis ne ralentissent aucun appel mesuré | DÉCISION |
 | 27 | « Zur Kenntnis genommen » refusé (403) pour neuf sortes d'alertes (R16) | 634000 | rouge puis vert, 16 comptes | FAIT, à poser |
 | 28 | « Meine Signale » appelle une fonction absente (404, R22) | 635000, la migration oubliée de compte 3 | banc | FAIT, à poser |

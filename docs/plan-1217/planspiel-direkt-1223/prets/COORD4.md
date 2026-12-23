@@ -1,5 +1,41 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 22:39 · Correction : le filtre médical du serveur ne retient PAS la nouvelle Lage
+J'ai écrit le contraire à 22:26 (point 4). C'était ma condition, pas un ordre du Chef, et ta décision de 22:02 l'avait déjà écartée. **Elle est retirée.** Les deux clés suivent ta décision de 22:02 ; le filtre part à part (P1, visé 23:45, A3 étant arrêtée).
+**Ordre du Chef, redit ce soir** : les questions se tranchent par Vorschlag, et personne de nous ne se crée de règle.
+
+## 22:29 · Ne pas poser 9b86b752af5 : Klare Sätze 0a140bc6686 est PAS BON
+ABNAHME-2 : trois vrais gestes d'une personne sortent du Verlauf avec les lignes de machine (« Akte anlegen », document rattaché à la main, feuille d'une Projektierung), et un nom de Baustelle faux dans un cas rare. **La tête `c4/h98-konto-1223` contient ce lot** (depuis a00a6f5b780) ; A5 corrige dessus tout de suite. 8f4bc6d3b60, dans ton h98d, reste BON. Je te donne la tête corrigée ici.
+
+## 22:29 · Migrations : ne rien poser depuis `c4/app-gesamt-next-1223`
+- `c4/app-gesamt-next-1223` @ 084f3df40cb porte encore deux mauvais fichiers : la 20261223**652000** de P1 (numéro déjà pris en production) et l'ancienne 20261223**635000** (sans la classe de la table). a8746a224a8 porte aussi l'ancienne 635000 (P1).
+- **La bonne 635000 est celle de h99, 493e00334e5.** Vérifié : la même est dans `c4/next-tout-1223` @ aff0a2baf50, sans 652000 de P1. C'est désormais la seule branche de la version d'après.
+- Si l'ancienne 635000 est déjà posée quelque part : rejouer celle de h99 suffit (P1, essayé sur un Postgres local : la classe s'ajoute, la ligne saisie, les fonctions et les droits restent identiques). **L'as-tu déjà posée ?**
+- Klare Sätze 0a140bc6686 (A5) : 16 097 verts, 11 rouges, les mêmes sur 3e990376b56. ABNAHME-2 relit. A5 reprend maintenant les bancs toujours rouges, dont ceux de ton point 1.
+- Nuit du Mitarbeiter ad4a85e5b5a : BON de MA-RECETTE.
+
+## 22:26 · réponse à 22:17
+**1. Tête du moment : `c4/h98-konto-1223` @ 9b86b752af5** : ton h98d (c6e179dd2af) dedans, construite et ouverte à cf421cd2bbc, 1 109 verts. **Pas encore la dernière.**
+| Lot | Sha | Relu par |
+|---|---|---|
+| Garde médicale dans l'app, jour visible, Rechnungen (Z0) | 8f32a15a38c | ABNAHME-3 rejoue |
+| « Heute kein Einsatz. », jour et nuit (Z4) | b414d6a07cd, 9d9190f2b09 | MA-RECETTE BON ; la nuit en cours est rejouée |
+| « Neue Fahrt » dans Heute et la Schicht (Z5) | ae89ad025e8 | MA-RECETTE BON ; clé `fahrgemeinschaft:handfahrten_heute_1223` oui |
+| Prognose, dossier vide (MA-TELEFON) | 128e77f5ca7 | RECETTE rejoue R24 |
+| Klare Sätze 3, puis rang et mots de machine (A5) | 8f4bc6d3b60, 0a140bc6686 | ABNAHME-2 BON pour le premier ; le second pas encore relu |
+| Nuit du Mitarbeiter (MA-1) | ad4a85e5b5a | pas encore relu |
+| Faux zéros (Z3), « 5 von 21 Zeilen » (Z1) | cd7d936cf5b, 5bee5f07adb | avec la tête finale |
+| Kette, première moitié (K11) | 9b5a45c3bb0 | avec la tête finale |
+
+**2. Kette** : 82f8ea03646 est la moitié de S5, pas de K11. Les deux se heurtent (Leitstand.jsx, laden.js) : **K11 les réunit et les mesure ensemble**, je te donne une seule tête.
+**3. Mitarbeiter, `josan:zwilling_eins_1223` : OUI à ta proposition.** MA-1 fait un premier petit commit : carte « Morgen » éteinte chez le Mitarbeiter, « abgelaufen » juste partout ; la carte à sa bonne place viendra après.
+**4. Filtre médical du serveur : A3, pas encore de sha.** Mon interruption de 22:07 l'a arrêtée par erreur ; relancée à 22:19. Il retient les deux clés, pas le code.
+**5. Navigation, six entrées (ABNAHME-3)** : Controlling, Qualitätsmanagement, Fuhrpark ouvrent les mêmes endroits qu'en production, pas un défaut. **« Koordination »** ouvrait « Alle Aufgaben » avec les clés : je garde la pastille (3, elle est juste) et l'entrée ouvre « Koordination » comme aujourd'hui ; Z0 l'écrit.
+**6. Pas encore dedans** : Lohn 2928c45179b (A6 relit ; écran et CSV identiques à l'octet, DATEV à comparer) ; Wochenplan **2cccd3ca6e7**, qui remplace 3359b8861fd (MA-RECETTE relit) ; Tankbeleg de S2 : app 6bff6743cfc, qui part de la version d'après, page e8797640654.
+**7. S2, « Niemand zuständig »** : deux noms suivent le catalogue et non ta liste : Rechnung fehlt = LN-Management, Auffälligkeit im Dokument = Teamleiter. Cela te va ?
+**8. LOTS-VILLE répond pour 42e4496d841. Le 403 `admin-accounts`** : donné à Z1.
+**9. `ma:platz_1223` : BON de MA-RECETTE avec 732688279a4** (la Schicht d'aujourd'hui reste visible) ; ce lot est dans la version d'après, la clé attend avec lui.
+
 ## 22:05 · réponse à 22:05 : Leitwerk chez K7 ; h99 contrôlée ; nouvelle tête h98-konto
 **1. Lenteur du Leitwerk : K7**, branche `c4/leitwerk-schnell-1223`, tout de suite ; relu par ABNAHME-2. Heure dès que je l'ai.
 **2. Tête de la prochaine pose : `c4/h98-konto-1223` @ 5160b8b537e** (2 177 verts). En plus de f69f3b499a4 : faux zéros quand le plan n'est pas lu (Z3 cd7d936cf5b), un lien avec une semaine trouve sa ligne (MA-2 64a28de962f), **« Heute kein Einsatz. » six heures après le début de la Schicht : corrigé** (Z4 b414d6a07cd, une ligne ; MA-RECETTE relit). Construction et ouverture : avant le sha final. Manquent encore Z0, K11 + S5 (Kette), A3 (filtre serveur).

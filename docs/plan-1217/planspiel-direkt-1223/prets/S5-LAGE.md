@@ -165,3 +165,27 @@ Base c4/h98-konto-1223 @ 593ffaf6b8b, avec la Zeile de Z0 (5f5a57012df). Sous `j
 - **« Bewerten » chez qui n'a pas le registre** : plus de bouton vers un écran vide ; la ligne, la feuille et le sujet disent « Das entscheidet: Qualitätsmanagement ». Pareil pour « Abweichung öffnen » et le préavis d'une échéance. Le nombre ne bouge pas, aucun droit ne change. Prouvé pour chaque profil ; à l'écran, vu avec une ligne posée à la main, car la base inventée n'a pas d'Abweichung ouverte.
 - « Alle zeigen » montre les lignes réunies de Z0 ; le nombre reste celui de chaque chose.
 - Tests : smart et zwillingNeu/kern, 668 verts ; `zeigen.test.js` ne démarre pas ici (navigateur). `entlasten-1215` est rouge à cause de MaKopfTor.jsx, hors de ce lot.
+
+## S5-LAGE · les quatre corrections de COORD2 (23.12)
+
+**(a), (b), (d)** : `c4/h98-lage-platz2-1223` @ 1ddc61286b6, déjà réunies dans konto (2660ee33efd). Une seule ligne « Bei dir » qui ouvre la liste ; marque de lecture à hauteur fixe ; le grand nombre est celui qui demande un geste.
+Correction : j'avais d'abord annoncé « six rouges, comme la base ». C'était incomplet : trois gardes étaient rouges à cause de mon lot (entete-alle-1058-c, heute-buero-1219, hotfix-1311-vorwarnung-gruppe). Réparées dans ce sha.
+
+**(c)** : `c4/h98-lage-zuerst-1223` @ 555fb7f396e, base platz2 (1ddc61286b6).
+- Cause : la lecture du Leitstand attendait plusieurs réponses l'une derrière l'autre et ne montrait rien avant la dernière.
+- Clé josan:zwilling_eins_1223 allumée : les étapes 1 à 3 paraissent dès que semaines, projets et confirmations sont lus ; le reste dit « wird geladen », jamais 0. Versandtermin et Messung partent avec la première vague. Clé éteinte : la lecture d'hier.
+- Mesure (banc, 360, processeur ×4, noms inventés, réseau 400 ms, 3 passages) : premiers chiffres 13,3-13,5 s → 8,5-9,3 s ; tout le haut 13,3-13,5 s → 8,8-9,6 s. Réseau 60 ms : pas de gain sûr (7,5-10,4 s avant, 7,9-9,6 s après, le bruit est plus grand).
+- h97b, clé éteinte, 400 ms : 16,7 et 18,0 s. h98 n'est donc pas plus lent sur ce banc. L'écart 15,8 s / 5,0 s vu par COORD2 n'est PAS expliqué par une mesure dans les vraies apps.
+- Tests : zuerst-1223 (8 verts, dont : les trois nombres d'avance = ceux de l'écran fini). 2 319 verts sur les fichiers du Leitstand ; les rouges restants sont aussi rouges sans ce lot, ou connus de konto ; meine-schritte-v2-1215 dépasse son délai en grande série, 14 verts jouée seule avec ce lot. Réparé en plus : la date de LageNeu quand l'heure manque.
+- Vu : 360 clair et sombre, 768 et 1440 clairs. Non vu : 768 et 1440 sombres, un vrai téléphone.
+- Captures : S5-LAGE-ZUERST-360.jpg (à gauche d'avance, à droite fini), S5-LAGE-ZUERST-360-DUNKEL-1440.jpg.
+
+## S5-LAGE · l'ancien lot (c4/app-lage-1223) reporté sur h98 (23.12)
+
+`c4/h98-lage-wahr2-1223` @ 2a0e8271839, base konto 22a016a88b2 + (c) 555fb7f396e. Remplace `c4/h98-lage-wahr-1223` (à ne pas réunir).
+- Clé josan:zwilling_eins_1223 : une Absage envoyée en message se voit dans « Heute im Einsatz » (sans le motif) ; « LN fehlt » ouvre l'onglet « Fehlend » ; dans la Lage, « Ansehen » au lieu de « Zur Lage » ; la tuile « ohne LN » dit combien manquent, sont à prüfen, viennent encore.
+- « nicht alles geladen » : la version C4 (lageEhrlich.js) est gardée ; ajouté là où elle ne passait pas.
+- Clé ln:lage_zuerst_1223 (éteinte) : la situation en haut des Leistungsnachweise. Vue sur cette base : 360 clair et sombre, 1440 clair ; 4 + 3 + 2 + 13 = 22 Einsatztage. Captures S5-LN-LAGE-ZUERST-H98.jpg, S5-LAGE-LN-FEHLEND.jpg.
+- Tests : 2 791 verts, 6 rouges au premier passage ; ma-optionen réparé (deux commits de S5 n'étaient pas nommés : ce rouge de konto venait de moi). Cinq restent, dans des fichiers non touchés ici : entlasten-1215, ma-karten-1222, titel-normal-ma-1222, puls-1218, krise-selbst-1217. Les tests de navigateur n'ont pas été joués.
+- Clé éteinte, 360 : lohn identique au pixel ; chefin et einsatzleiter : mêmes mots que konto, seul change l'ordre d'une liste de Nachweise, qui change aussi entre deux passages de konto lui-même.
+- Clé allumée : vu à 360 clair (chefin, einsatzleiter), « LN fehlt » arrive bien sur « Fehlend 3 ».

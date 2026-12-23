@@ -166,3 +166,14 @@ Aucune clé, aucune migration, rien posé.
 - **Règle changée** : une source manquante ne donne plus un nombre « teilweise gemessen » ; deux tests de `hf-abdeckung-1214` l'attendaient et sont adaptés.
 - **Tests** : 18 rouges dans les fichiers rejoués, les mêmes sur la production ; aucun nouveau. Pas joué : toute la série du dépôt.
 - **Pas prouvé** : pourquoi le serveur répond parfois « rien » en production.
+
+## La panne d'un véhicule chez l'Einsatzleitung · PRÊT À RELIRE
+
+- **Sur la production 3e990376b56** : `c4/fix-panne-1223` @ 0079ed48e15. **Sur l'app nouvelle 084f3df40cb** : `c4/app-panne-1223` @ 5cee64ecc1a. S'applique sans conflit sur h98-konto (7de1e8c774d) et sur next-tout. Pas de migration, pas de clé, pas de droit changé.
+- **Cause** : la carte ne venait que de l'ancien Ablauf `fahrzeug_schaden`, caché depuis `hotfix:alt_weg_1217`.
+- **Avant (banc, clé du Zwilling allumée)** : une panne du jour sur un véhicule dont le conducteur travaille demain : rien chez l'Einsatzleitung. Le serveur la signale au plus tard 15 minutes après, sans nommer le véhicule.
+- **Après** : 2e carte, « XX-UE 100 · Kastenwagen 1 : Panne gemeldet », lieu et jour de la première Schicht, bouton « Schicht prüfen » qui ouvre le Wochenplan. Avec le signal du serveur : une seule ligne. 1440 et 360 vus.
+- **Sans Schicht à venir cette semaine** : la panne reste au Fuhrpark ; l'Einsatzleitung garde seulement le signal du serveur, comme avant.
+- **Clés éteintes comme en production** : la page de l'Einsatzleitung ne montrait la panne ni sur 593ffaf6b8b ni sur 3e990376b56. Rien n'a été perdu là.
+- **Tests** : 1684 verts, 1 rouge déjà là sur la production ; h98-konto 1766 verts ; app nouvelle 1421 verts, 1 rouge déjà là. Pas joué : toute la série du dépôt.
+- **Pas prouvé** : un vrai téléphone, et la vraie minuterie du serveur (le banc n'en a pas, lancée à la main). Seule la semaine en cours est regardée.

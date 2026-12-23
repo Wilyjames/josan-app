@@ -68,8 +68,9 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 
 ## Bilan du 23.12.
 - **Trouvé** : tout ce qui est dans le tableau plus haut.
-- **Corrigé** : dix-neuf lots, tous sur `c4/app-css-buero-1223`.
+- **Corrigé** : vingt lots, tous sur `c4/app-css-buero-1223`.
 - **Reste** : « Chez d'autres » et « Reste à faire ».
 - 23.12, lot 18 : WhatsApp à 768, scène pleine, saute encore de 0,16 à la toute première ouverture (cause non cherchée ; 0,03 avec la scène normale). Chats à 768 et 1440 : noms très longs coupés, comme dans une messagerie.
 - Pour CSS-TELEFON (moins de 768) : les bords du bloc « Favoriten » de la recherche.
 - 23.12, lot 19 : le saut de WhatsApp à 768 est réglé avec `css:info_unten_1223` allumée. Reste, pour qui tient `App.jsx` (ligne 11210) : « noch keine Rechnung zu den A-Nummern dieser Woche » est trop pâle en clair (contraste 2,89), la couleur est écrite dans la balise.
+- 23.12, lot 20 : Datencenter, 445 de recherche, chiffres et filtres avant la liste ; à revoir avec qui tient l'écran. Speicher : la carte d'avertissement tient 640 ; la raccourcir est un choix du domaine.
