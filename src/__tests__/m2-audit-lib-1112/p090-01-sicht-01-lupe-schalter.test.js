@@ -91,7 +91,7 @@ describe("SICHT-01 · adresse privée et e-mail d'un Mitarbeiter (Schalter suche
   it("AUS : la loupe d'aujourd'hui — material trouve par l'adresse et l'e-mail, ligne identique", () => {
     const a = treffer(suche("lindenweg", "material")), e = treffer(suche("fiktiv.privat", "material"));
     expect(a).toHaveLength(1); expect(e).toHaveLength(1);
-    expect(a[0].sub).toBe("Sakra · 0170 0000000");
+    expect(a[0].sub).toBe("Sakra · 0170 0000000 · wohnt dort oder startet dort");
     expect(a[0].view).toBe("plan");
   });
 });
