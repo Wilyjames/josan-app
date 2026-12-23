@@ -1,6 +1,6 @@
 /* Durchsicht aller Ansichten (C2-PREMIUM-MENUES, prets/): Ausrichtung, Abstand, Farbe mit Sinn. Nur Aussehen. */
 /* Farbe mit Sinn: Grün heißt bestätigt. „Nicht verbunden“ ist grau. */
-#zband .zchip:has(.zoff){--zc:var(--txt2)}.zchip i,.zchip span{font-style:normal}
+#rahmen #zband .zb1 .zchip:has(.zoff){--zc:var(--txt2)}.zchip i,.zchip span{font-style:normal}
 /* Die vier Ansichten stehen immer an derselben Stelle, egal wie lang der Stand daneben ist */
 @media(min-width:951px){header>nav#modi{justify-self:start}}
 /* Eine ungerade letzte Wahl füllt die Zeile */
@@ -33,8 +33,7 @@
 @media(min-width:951px){#motoren .mvz em{line-height:28px}}
 /* Kein Text unter 12 px */
 .s,.s.neb,.s .nr,.s.g .nr,.wl,.wl.jz,.wl.nx,.wert em,.marken button,#zeit.zvor .marken button,#zeit.zvor .marken button.li,#zeit.zvor .marken button.re,#zeit.zvor .marken button small,#raumtabs em,#fenster .breit .tab th,.vkg small{font-size:12px}
-@media(max-width:740px){.uebnav{top:24px} /* unter dem Griff */
-/* Zwei Knöpfe nebeneinander: das Wort zählt, nicht das Zeichen */
+@media(max-width:740px){/* Zwei Knöpfe nebeneinander: das Wort zählt, nicht das Zeichen */
 #fenster .paar>:is(.haupt,.neben)>.ico{display:none}
 #fenster :is(.anfz,.strz) dl{display:block}#fenster :is(.anfz,.strz) dl>div{flex-direction:row;justify-content:space-between;align-items:baseline;gap:var(--a4);padding:3px 0}#fenster :is(.anfz,.strz) dd{text-align:right}
 }
@@ -46,3 +45,8 @@
 #zband .zb2z .dles>span::before{content:none!important}
 @media(max-width:740px){#rahmen #zband .zb1~:is(.dng,.dnb){margin-left:6px}}
 @media(min-width:360px) and (max-width:740px){#rahmen #zband .zb1 .zchip,#rahmen #zband .zb1 .zchip>span,#rahmen #zband .zb1 .zchip>span *{font-size:12px;letter-spacing:-.1px}}
+@media(max-width:950px) and (min-height:521px){.uebnav{top:24px}} /* unter dem Griff */
+/* Am Telefon stehen drei Werte untereinander: Wort links, Zahl rechts */
+@media(max-width:740px){#fenster .kz4.drei{display:block}#fenster .kz4.drei .kz{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;gap:var(--a4);padding:6px 0}#fenster .kz4.drei .kz b{font-size:18px;line-height:24px;white-space:nowrap}}
+/* Nummer, Zeichen und Satz einer Aufzählung auf einer Linie */
+#fenster .ueb>.log{display:grid;grid-template-columns:20px 18px minmax(0,1fr);gap:0 10px;align-items:start}#fenster .ueb>.log>time{width:auto;min-width:0;line-height:20px}#fenster .ueb>.log>:is(.ico,.sym){align-self:start;margin:1px 0 0}
