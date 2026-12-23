@@ -154,6 +154,13 @@ describe("oeffnung_buendel_lesen", () => {
     clientR(); let da = false; expect(await oeffnungVorab(TOR, tor({ karte: async () => { da = true; }, an: () => da }))).toBe(true); expect(rufe).toEqual([BUENDEL]);
     uhr = 0; auf = schluesselFensterAuf(sb, { jetzt: () => uhr }); await sb.rpc(BUENDEL, { p_rufe: buendelRufe() }); await alles(sb.rest); expect(rufe).toEqual([BUENDEL]); expect(vorabNehmen(0)).toBe(null);
   });
+  it("das Fenster ist schon offen, wenn das Tor losschickt : eine Anfrage, und sie wartet nicht auf sich selbst", async () => {
+    clientR(); DB.set("state:conf", { w: "C", v: 4 }); offen(); expect(await oeffnungVorab(TOR, tor())).toBe(true); const a = await alles(sb.rest); expect(rufe).toEqual([BUENDEL]); expect(a[0][0].value).toBe("C"); expect(buendelHolen(sb, () => true)).toBe(false);
+  });
+  it("die erste Meldung der Anmeldung wirft nichts weg, ein anderes Konto alles", async () => {
+    client(); let sag; sb.auth = { onAuthStateChange: (f) => { sag = f; return { data: { subscription: { unsubscribe() {} } } }; } }; offen(); buendelHolen(sb, () => true); sag("INITIAL_SESSION", { user: { id: "u1" } });
+    await alles(sb.rest); expect(rufe).toEqual([BUENDEL]); sag("SIGNED_IN", { user: { id: "u2" } }); await app(sb.rest, S4 + "in.(state:conf)"); expect(rufe.length).toBe(2);
+  });
   it("vom Tor : Schlüssel aus, Mitarbeiter, kein Profil, Karte kaputt : nichts ; Ergebnis zu alt oder von einem anderen Konto : nicht genommen", async () => {
     clientR(); expect(await oeffnungVorab(TOR, tor({ an: () => false }))).toBe(false); expect(await oeffnungVorab({ role: "mitarbeiter" }, tor())).toBe(false); expect(await oeffnungVorab(null, tor())).toBe(false);
     expect(await oeffnungVorab(TOR, tor({ karte: async () => { throw new Error("weg"); } }))).toBe(false); expect(rufe).toEqual([]); expect(vorabNehmen(0)).toBe(null);

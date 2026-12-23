@@ -23,6 +23,8 @@ export const buendelRufe = (jetzt = Date.now()) => [...BUENDEL_RUFE, { f: "woche
 /** Die drei Schlüssel, ohne die nichts geschieht (die zwei anderen öffnen das Lesefenster der Lage). */
 export const vorabAn = () => [BUENDEL_SCHALTER, "josan:zwilling_eins_1223", "zwilling:nach_planspiel_1223"].every((k) => schalterAn(k) === true);
 
+/** Ist das Lesefenster schon offen, holt es selbst : sonst nähme es seine eigene Anfrage für die des Tors und wartete auf sich. */
+export const FENSTER = { holen: null };
 let LAUF = null;   // { seit, rufe, p } : die Anfrage dieses Kontos
 /** Vom Tor bei jedem gelesenen Profil. Ein anderes Konto wirft weg, was für das vorige unterwegs war. */
 export async function oeffnungVorab(profil, { karte = () => import("../data/backendFlag.js").then((m) => m.appConfigZeilen()), client = () => import("../supabase.js").then((m) => m.supabase), an = vorabAn, uhr = Date.now } = {}) {
@@ -31,6 +33,7 @@ export async function oeffnungVorab(profil, { karte = () => import("../data/back
     if (!profil || profil.role === "mitarbeiter" || profil.role === "ma") return false;
     await karte(); if (an() !== true) return false;
     const sb = await client(); if (LAUF !== l) return false;
+    if (FENSTER.holen) return FENSTER.holen() === true;
     l.seit = uhr(); l.rufe = buendelRufe(l.seit);
     l.p = Promise.resolve(sb.rpc(BUENDEL, { p_rufe: l.rufe })).then((r) => ({ daten: r && !r.error && Array.isArray(r.data) ? r.data : null }), () => ({ daten: null }));
     return true;

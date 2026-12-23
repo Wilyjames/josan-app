@@ -13,7 +13,7 @@
 import { FENSTER_MS, SCHREIBT_NUR_AUFTRAG, leseSchluessel } from "../../planspielFassung/direkt/leseFenster.js";
 import { aufFrischEreignis } from "../../../lib/frische.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { BUENDEL, BUENDEL_SCHALTER, buendelRufe, vorabNehmen } from "../../../lib/oeffnungVorab.js";
+import { FENSTER as VORAB_FENSTER, BUENDEL, BUENDEL_SCHALTER, buendelRufe, vorabNehmen } from "../../../lib/oeffnungVorab.js";
 
 export const OEFFNEN_MS = 20000;
 /** Namen, die nicht nach Lesen klingen und doch nur lesen (der Test liest es im SQL nach). */
@@ -167,8 +167,9 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
     const n = schreibtNie && wer != null ? nachfrage(u, o) : null; if (n) return mitSignal(ausDerZeile(u, o, n, wer, `= ${k}`), o.signal);
     return !schreibtNie && /\/rest\/v1\/app_state(\?|$)/.test(url) ? echt(u, o) : mitSignal(wortgleich(u, o, `= ${k}`), o.signal);
   };
-  let wer = null, abKonto = null;
-  try { const { data } = sb.auth.onAuthStateChange((_e, s) => { const id = (s && s.user && s.user.id) || null; if (id !== wer) vergessen(); wer = id; }); abKonto = () => data.subscription.unsubscribe(); } catch { /* ein Client ohne Anmeldung (Bank) */ }
+  // die erste Meldung sagt nur, wer schon da ist : was seit dem Öffnen gelesen oder unterwegs ist, gehört ihm. Erst ein Wechsel danach wirft weg.
+  let wer, abKonto = null;
+  try { const { data } = sb.auth.onAuthStateChange((_e, s) => { const id = (s && s.user && s.user.id) || null; if (wer !== undefined && id !== wer) vergessen(); wer = id; }); abKonto = () => data.subscription.unsubscribe(); } catch { /* ein Client ohne Anmeldung (Bank) */ }
   const stumm = aufFrischEreignis(vergessen); rest.fetch = lesen; nehmen(vorrat);
   return { stand: () => ({ ...z }), leihgabe: () => (zu ? null : leihgabe()), nehmen, zu() { if (zu) return; zu = true; stumm(); if (abKonto) abKonto(); merk.clear(); if (rest.fetch === lesen) rest.fetch = echt; } };
 }
@@ -178,7 +179,8 @@ let OFFEN = null;
 export function oeffnungsFenster(sb, { ms = OEFFNEN_MS, vorrat = null, schreibtNie = false } = {}) {
   if (OFFEN) { OFFEN.nehmen(vorrat); return OFFEN; }
   const a = schluesselFensterAuf(sb, { vorrat, schreibtNie }); let uhr = null;
-  OFFEN = { stand: a.stand, leihgabe: a.leihgabe, nehmen: a.nehmen, zu() { clearTimeout(uhr); a.zu(); OFFEN = null; } };
+  OFFEN = { stand: a.stand, leihgabe: a.leihgabe, nehmen: a.nehmen, zu() { clearTimeout(uhr); a.zu(); OFFEN = null; VORAB_FENSTER.holen = null; } };
+  if (!schreibtNie) VORAB_FENSTER.holen = () => buendelHolen(sb, () => true);   // die Schlüssel hat das Tor schon gefragt
   uhr = setTimeout(OFFEN.zu, ms); return OFFEN;
 }
 
