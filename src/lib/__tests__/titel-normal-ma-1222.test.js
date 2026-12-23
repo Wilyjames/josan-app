@@ -89,7 +89,9 @@ describe("③ les hôtes contre h90", () => {
       ['const f = e.target.files?.[0] || null; e.target.value = ""; if (f && !nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn"); setQf(f); }}', 'setQf(e.target.files?.[0] || null); e.target.value = ""; }}', 1],
       // c4/ma-nachweise-1223b, INFO-STANDARD : seit wann, wer ist dran (modules/ma/infoSatz.js)
       [' import { nachweisSatz, unterweisungSatz } from "../ma/infoSatz.js";', "", 1],
-      ['{nachweisSatz(q.ablauf) && <small className="mx-prof-sm" data-anker="ma-profil.nachweis-satz">{tt(nachweisSatz(q.ablauf))}</small>}', "", 1],
+      // le motif de la Verwaltung et la suite écrasaient le nom à 1440 : mêmes phrases, sous la date
+      ["{nachweisSatz(q.ablauf) && <small className=\"mx-prof-sm\" data-anker=\"ma-profil.nachweis-satz\">{tt(nachweisSatz(q.ablauf))}</small>}{pr && pr.grund && <small className=\"mx-prof-sm\">{tt(\"Verwaltung\")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className=\"mx-prof-sm\" data-anker=\"ma-profil.nachweis-folge\">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}", "", 1],
+      ["            {dateiNachreichenMoeglich(q, pr) && ", "            {pr && pr.grund && <small className=\"mx-prof-sm\">{tt(\"Verwaltung\")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className=\"mx-prof-sm\" data-anker=\"ma-profil.nachweis-folge\">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}\n            {dateiNachreichenMoeglich(q, pr) && ", 1],
       ['{unterweisungSatz(z.ablaufAm) ? <small className="mx-prof-sm">{tt(unterweisungSatz(z.ablaufAm))}</small> : null}', "", 1]],
     "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1]],
     "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2]],
