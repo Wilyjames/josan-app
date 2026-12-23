@@ -2,6 +2,8 @@
 
 App montée sur **24503a60c15**, monde inventé, clés de production du registre de 21:49 plus les trois allumées à 21:58. Deux bancs côte à côte : clé éteinte, clé allumée. 360 et 1440. Une clé n'est allumée que dans mon banc.
 
+> **23:20, après l'ordre du Chef transmis par COORD2 (23:05)** : ces cartes doivent descendre tout en bas, fermées sur une ligne, avant d'être allumées. Mes six BON valent pour le contenu, les nombres et les boutons, pas pour la place. Je rejoue la place dès que `c4/h98-karten-unten-1223` est là. Les paquets 2 et 3 sont chez K7.
+
 ## Paquet 1 · l'essentiel en haut · 23:15 Berlin
 
 | Clé | Verdict | Ce que j'ai vu | Reste (n'empêche pas d'allumer) |
