@@ -2,7 +2,7 @@
 // fixtures/zwilling-qv2-entlastung-1203-aus.json). Vrai React, rendu serveur. DONNÉES INVENTÉES, aucun nom de personne.
 import crypto from "node:crypto";
 import { createElement } from "react";
-import { mitFesterZeit } from "./_feste-zeit.js";
+import { fristOhneJahr, mitFesterZeit } from "./_feste-zeit.js";
 import { renderToStaticMarkup } from "react-dom/server";
 import AblaufVerwaltung from "../components/AblaufVerwaltung.jsx";
 import MeineAblaufSchritte from "../components/MeineAblaufSchritte.jsx";
@@ -20,7 +20,7 @@ const SCHRITT = { aufgabe: { id: "t-1", deadline: "2026-12-04" }, name: "Urlaubs
 
 const ssr = (karte, el) => {
   schalterLeserSetzen(() => karte);
-  try { return mitFesterZeit(() => renderToStaticMarkup(el)); } finally { schalterLeserSetzen(null); }
+  try { return fristOhneJahr(mitFesterZeit(() => renderToStaticMarkup(el))); } finally { schalterLeserSetzen(null); }
 };
 const leitung = (karte, start) => ssr(karte, createElement(AblaufVerwaltung, { ich: { name: "Leitung", drole: "chefin" }, repo: {}, gesten: {}, stamm: {}, start, jetzt: JETZT }));
 const meine = (karte, drole, start) => ssr(karte, createElement(MeineAblaufSchritte, { heute: "2026-12-03", ich: { kontoId: "k-1", name: "Büro", drole }, gesten: {}, start }));
