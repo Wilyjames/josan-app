@@ -18,7 +18,7 @@ beforeEach(async () => { await W.exec("reset role"); await q("delete from public
 
 describe("20261223147600", () => {
   it("clé AUS : rien ; AN : fermé avec sa raison, le reste demeure", async () => {
-    await kv("chat:konv:bs:1", { messages: [{ id: "m1", ts: "2026-12-22T08:00:01Z", vonRolle: "x" }, { id: "m2", ts: "2026-12-22T09:00:00Z", vonRolle: "einsatzleiter" }] });
+    await kv("chat:konv:bs:1", { messages: [{ id: "m1", ts: "2026-12-22T08:00:01Z", vonRolle: "x" }, { id: "m2", ts: "2026-12-22T09:00:00Z", vonRolle: "chefin" }] });
     await kv("chat:konv:bs:2", { messages: [{ id: "m1", ts: "2026-12-22T09:00:00Z", vonRolle: null }, { id: "m0", ts: "2026-12-21T09:00:00Z", vonRolle: "chefin" }] }); await kv("chat:konv:bs:3", "{kaputt");
     await kv("state:koordination", { ziele: [{ id: "a", status: "erreicht" }, { id: "b", status: "gemeldet" }, { id: "c", status: "unzureichend" }] });
     for (const i of [1, 2, 3]) await glocke(`chat:bs:${i}:m1:dispo:chefin`, "chat_nachricht", { ziel: { konvId: `bs:${i}` } });
@@ -26,8 +26,14 @@ describe("20261223147600", () => {
     for (const i of ["a", "b", "c", "d"]) await glocke(`ziel:${i}:rueckmeldung`, "ziel_rueckmeldung");
     await glocke("n:alt", "ma_notfall", { gelesen: "2026-12-22T09:00:00Z" }); await glocke("n:ungelesen", "ma_notfall", { am: "2026-11-01T08:00:00Z" }); await glocke("n:heute", "ma_notfall", { am: "2026-12-23T08:00:00Z", gelesen: "2026-12-23T09:00:00Z" });
     await karte({}); expect(await lauf()).toBe(0); await karte({ [KEY]: "an" }); expect(await lauf()).toBe(4);
-    expect(await zu()).toEqual({ "chat:bs:1:m1:dispo:chefin": "das Büro geantwortet hat", "ziel:a:rueckmeldung": "das Ziel geprüft ist", "ziel:c:rueckmeldung": "das Ziel geprüft ist", "n:alt": "er gelesen ist und die Schicht vorbei ist" });
+    expect(await zu()).toEqual({ "chat:bs:1:m1:dispo:chefin": "du im Gespräch geantwortet hast", "ziel:a:rueckmeldung": "das Ziel geprüft ist", "ziel:c:rueckmeldung": "das Ziel geprüft ist", "n:alt": "er gelesen ist und die Schicht vorbei ist" });
     expect(await lauf()).toBe(0);
+  });
+  it("Gespräch : une relance du même auteur, ou la réponse d'un autre profil, ne ferme pas ma Meldung non lue (relevé de C2-PLAN-ABNAHME)", async () => {
+    await karte({ [KEY]: "an" }); const ziel = { konvId: "bs:9" }, m = (id, h, vonRolle) => ({ id, ts: `2026-12-22T${h}:00:00Z`, vonRolle });
+    for (const r of ["chefin", "einsatzleiter", "qm"]) await glocke(`chat:bs:9:m1:dispo:${r}`, "chat_nachricht", { ziel, an: `dispo:${r}` });
+    await kv("chat:konv:bs:9", { messages: [m("m1", "07", "projektmanager"), m("m2", "09", "projektmanager"), m("m3", "10", null)] }); expect(await lauf()).toBe(0);
+    await kv("chat:konv:bs:9", { messages: [m("m1", "07", "projektmanager"), m("m4", "11", "qm")] }); expect(await lauf()).toBe(1); expect(Object.keys(await zu())).toEqual(["chat:bs:9:m1:dispo:qm"]);
   });
   it("la liste = signalErledigt.js ; personne ne l'appelle depuis l'app ; l'inverse, puis la reprise", async () => {
     const liste = async () => (await q("select public.signal_ohne_schluss_typen() l"))[0].l, name = async () => (await q("select name, auskunft from public.signal_namen_1223() where typ = 'dokument_unterschrieben_zurueck'"))[0], lade = (p) => W.exec(__anwenden(() => fs.readFileSync(p, "utf8")));

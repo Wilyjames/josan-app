@@ -1,5 +1,5 @@
 -- Inverse de 20261223147600 : les noms de 147300 et la liste de 147400, tels quels ; la fonction et le cron retirés. À jouer avant l'inverse de 147500.
--- Les Meldungen déjà retirées le restent ; les rendre : update public.notifications set zurueckgezogen_am = null where daten ->> 'zurueck_weil' in ('das Büro geantwortet hat', 'das Ziel geprüft ist', 'er gelesen ist und die Schicht vorbei ist');
+-- Les Meldungen déjà retirées le restent ; les rendre : update public.notifications set zurueckgezogen_am = null where daten ->> 'zurueck_weil' in ('du im Gespräch geantwortet hast', 'das Ziel geprüft ist', 'er gelesen ist und die Schicht vorbei ist');
 do $x$
 begin
   if to_regclass('cron.job') is not null and exists (select 1 from cron.job where jobname = 'signale-faelle-zu-2') then perform cron.unschedule('signale-faelle-zu-2'); end if;

@@ -2,7 +2,7 @@
 -- ① signal_namen_1223 : « dokument_unterschrieben_zurueck » disait « Unterschrift zurückgenommen », c'était faux : le document signé est REVENU. Nouveau nom, et une Auskunft.
 -- ② signal_ohne_schluss_typen : les messages (chat, équipe, WhatsApp) sont réglés une fois lus, comme l'app l'a toujours voulu.
 -- ③ signale_faelle_zu_2_1223(h), sous LA MÊME clé zwilling:meldungen_ablegen_1223, retire avec la raison, sans effacer :
---      a) le message d'un Gespräch auquel le bureau a répondu ensuite (chat:konv:<fil>) ; b) la Rückmeldung d'un Ziel que la direction a jugé (state:koordination) ;
+--      a) le message d'un Gespräch auquel LE DESTINATAIRE de la Meldung a répondu ensuite (chat:konv:<fil>) ; la réponse d'un autre profil, ou une relance de l'auteur, ne ferme rien ; b) la Rückmeldung d'un Ziel que la direction a jugé (state:koordination) ;
 --      c) un Notfall LU dont le jour est passé depuis 12 heures. Un Notfall que personne n'a lu reste, quel que soit son âge.
 --    L'Absage dont le jour est passé : zwilling_meldungen_erledigt (143200) ; l'Antrag tranché : 147400. Livre illisible : rien n'est fermé. Jamais dispo:lohn.
 -- Cron : signale-faelle-zu-2, une fois par heure (minute 28).
@@ -462,14 +462,14 @@ begin
   select c.value into v_karte from public.app_config c where c.key = 'read_from';
   if coalesce(v_karte ->> 'zwilling:meldungen_ablegen_1223', '') <> 'an' then return 0; end if;
   perform pg_catalog.set_config('josan.intern', 'on', true);
-  -- a) le bureau a répondu dans le même fil, après la Meldung
+  -- a) le destinataire a répondu dans le même fil, après la Meldung
   for f in select distinct y.ziel ->> 'konvId' konv from public.notifications y where y.typ = 'chat_nachricht' and y.zurueckgezogen_am is null and y.an like 'dispo:%' and y.an <> 'dispo:lohn' and coalesce(y.ziel ->> 'konvId', '') <> '' limit 200 loop
     begin
       select nullif(a.value, '')::jsonb -> 'messages' into v from public.app_state a where a.key = 'chat:konv:' || f.konv;
       if pg_catalog.jsonb_typeof(v) = 'array' then
-        update public.notifications x set zurueckgezogen_am = p_jetzt, daten = coalesce(x.daten, '{}'::jsonb) || pg_catalog.jsonb_build_object('zurueck_grund', 'erledigt', 'zurueck_weil', 'das Büro geantwortet hat')
+        update public.notifications x set zurueckgezogen_am = p_jetzt, daten = coalesce(x.daten, '{}'::jsonb) || pg_catalog.jsonb_build_object('zurueck_grund', 'erledigt', 'zurueck_weil', 'du im Gespräch geantwortet hast')
          where x.typ = 'chat_nachricht' and x.zurueckgezogen_am is null and x.an like 'dispo:%' and x.an <> 'dispo:lohn' and x.ziel ->> 'konvId' = f.konv
-           and exists (select 1 from pg_catalog.jsonb_array_elements(v) m where coalesce(m ->> 'vonRolle', '') <> '' and m ->> 'ts' ~ '^\d{4}-\d{2}-\d{2}T' and (m ->> 'ts')::timestamptz > x.created_at
+           and exists (select 1 from pg_catalog.jsonb_array_elements(v) m where 'dispo:' || (m ->> 'vonRolle') = x.an and m ->> 'ts' ~ '^\d{4}-\d{2}-\d{2}T' and (m ->> 'ts')::timestamptz > x.created_at
                         and x.quelle_id not like '%:' || (m ->> 'id') || ':%');
         get diagnostics k = row_count; n := n + k;
       end if;
