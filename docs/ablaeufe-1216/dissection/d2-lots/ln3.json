@@ -397,7 +397,7 @@
     [
      1,
      79,
-     "CONCEPT MANQUE n°282 (14.12, audit AUTO-LN) : source lnZeitbefundOffen — par Baustelle et semaine écoulée (fenêtre 4 semaines), les Schichten bestätigt dont le LN n'est pas belegt et dont les Ist-Zeiten erfasst ne sont pas « ok ». De state:ist ne garde que erfasst/ok (zeitbefundStatusAus) ; importe weekEinsaetze/geplanteSchicht de src/lib/woche.js (fichier interdit, non ouvert). undefined = se tait, null = nicht gemessen. Détecteur pur, aucune écriture."
+     "CONCEPT MANQUE n°282 (14.12, audit AUTO-LN) : source lnZeitbefundOffen — par Baustelle et semaine écoulée (fenêtre 4 semaines), les Schichten bestätigt dont le LN n'est pas belegt et dont les Ist-Zeiten erfasst ne sont pas « ok ». De state:ist ne garde que erfasst/ok (zeitbefundStatusAus) ; importe weekEinsaetze/geplanteSchicht de src/lib/woche.js (fichier interdit, non ouvert). undefined = se tait, null = nicht gemessen. Détecteur pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
