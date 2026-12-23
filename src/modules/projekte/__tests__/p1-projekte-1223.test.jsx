@@ -21,6 +21,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import ProjektDokumentation from "../components/ProjektDokumentation.jsx";
 import { PROJEKT_DOKU_QK } from "../projektDokuRepository.js";
+import LvDbPanel from "../components/LvDbPanel.jsx";
 import MehrleistungenListe from "../components/MehrleistungenListe.jsx";
 import { MEHRLEISTUNG_QK } from "../nachtragTerrain.js";
 import { zoneDazu, zonenNorm } from "../projektDoku1214.js";
@@ -149,5 +150,18 @@ describe("Mehrleistungen vom Einsatz", () => {
     await queryClient.fetchQuery({ queryKey: MEHRLEISTUNG_QK, queryFn: () => { throw new Error("Netz weg (erfunden)"); }, retry: false }).catch(() => null);
     expect(zeige()).toContain("konnten nicht gelesen werden");
     queryClient.setQueryDefaults(MEHRLEISTUNG_QK, {}); queryClient.clear(); queryClient.setQueryData(MEHRLEISTUNG_QK, []); expect(zeige()).toBe(""); queryClient.clear();
+  });
+});
+
+describe("LV einstellen", () => {
+  it("registre des Rechnungen non lu : ni « Ist 0 » ni Nachtrag aus LV, la panne se dit", async () => {
+    _readFromFuerBank({ "projekte:lv_db_1208": "an" }); const qk = ["projekte", "lv-rechnungen"];
+    const pj = { id: "p1", titel: "P", lose: [{ id: "l1", projektNr: "M-1", titel: "Los 1", abrufe: [], positionen: [{ nr: "01.01.0010", kurztext: "[h] Einsatz", einheit: "h", preis: 10, mengeLV: 100 }] }] };
+    const zeige = () => renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvDbPanel projekt={pj} darf darfNachtrag /></QueryClientProvider>);
+    queryClient.setQueryData(qk, { reg: [], zuordnung: {}, nachtraege: [] }); expect(zeige()).toContain("lvdb-positionen");
+    queryClient.clear(); queryClient.setQueryDefaults(qk, { retryOnMount: false });
+    await queryClient.fetchQuery({ queryKey: qk, queryFn: () => { throw new Error("Netz weg (erfunden)"); }, retry: false }).catch(() => null);
+    const html = zeige(); queryClient.setQueryDefaults(qk, {}); queryClient.clear();
+    expect(html).toContain("LV-Abrechnung nicht gelesen"); expect(html).not.toContain("lvdb-positionen");
   });
 });
