@@ -1,0 +1,5 @@
+log("5b Konflikt: Panel?"); await a.netz.aus(); await a.page.waitForTimeout(1000); await G.tippe(a,"zeit","06:00-14:00"); await a.page.waitForTimeout(1500); await G.tippe(b,"zeit","08:30-16:30"); log(await G.warte([["B gespeichert",()=>G.server("zeit"),"08:30-16:30"]],20000)); await a.netz.an(); await a.page.waitForTimeout(8000);
+log(await a.page.evaluate(()=>[...document.querySelectorAll("*")].filter(e=>e.childElementCount<12&&/06:00-14:00/.test(e.innerText||"")&&e.getBoundingClientRect().width>0).slice(-3).map(e=>[e.className.toString().slice(0,60),e.closest("[data-anker]")?.dataset.anker,e.innerText.replace(/\s+/g," ").slice(0,300),Math.round(e.getBoundingClientRect().y)])));
+log("Knöpfe",await a.page.locator("button:visible",{hasText:/Meine|meine|behalten|übernehmen/}).allInnerTexts()); const k=a.page.getByText("06:00-14:00").filter({visible:true}).first(); if(await k.count()) await k.evaluate(e=>e.scrollIntoView({block:"center"})); await a.page.waitForTimeout(600); await a.page.screenshot({path:(process.env.BILDER||"/tmp")+"/zA-konflikt.png"});
+
+log("Stand Ende",await G.stand());

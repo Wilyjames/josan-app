@@ -1,0 +1,3 @@
+const M=async(s)=>(await G.meldung(s)).filter(x=>/Netz|Verbindung|gespeichert|wartet|warten/.test(x)).map(x=>x.slice(0,150));
+for(const [sek,mein,sein] of [[300,"Leitung Fünfmin","Tor Fünfmin"]]){ log("13 B "+sek+" s ohne Netz, A ändert ein anderes Feld"); await b.netz.aus(); await b.page.waitForTimeout(800); await G.tippe(b,"an",mein); await b.page.waitForTimeout(2000); await G.tippe(a,"treff",sein); await b.page.waitForTimeout(sek*1000-4000); log("Feld von B noch da:",await G.lies(b,"an")); await b.netz.an();
+log(await G.warte([["B am Server",()=>G.server("an"),mein],["A sieht",()=>G.lies(a,"an"),mein],["B sieht A",()=>G.lies(b,"treff"),sein]],120000)); await b.page.waitForTimeout(20000); log(await G.stand(),await M(b)); }

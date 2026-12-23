@@ -1,0 +1,4 @@
+G.hat=async(t)=>{const [x,y]=t.split("-");return new RegExp(x+".{1,4}"+y).test(await G.daten())};
+G.runde=async(n,t,vorher,nachher)=>{G.log(n,t,"schon da?",await G.hat(t)); if(vorher)await vorher(); await G.tippe(t); const t0=Date.now(); if(nachher)await nachher(); const start=Date.now(); let db=null,st=null,dir=null; while(Date.now()-start<150000){ if(db===null&&(await G.server())===t)db=Date.now()-start; if(st===null&&await G.hat(t))st=Date.now()-start; const s=await G.sagt(); if(dir===null&&/^Direkt/.test(s))dir=[Date.now()-start,s.slice(0,28)]; if(db!==null&&st!==null&&dir)break; await a.page.waitForTimeout(150);} G.log("  Datenbank",db,"ms · neue Zeit in der Stadt",st,"ms · sagt « Direkt » ab",dir,"· am Ende",(await G.sagt()).slice(0,30)); await a.page.waitForTimeout(3000);};
+G.netzA=async(sek)=>{await a.page.waitForTimeout(sek*1000-2500); G.log("  während der Unterbrechung:",(await G.sagt()).slice(0,60)); await a.netz.an();};
+log("ok");

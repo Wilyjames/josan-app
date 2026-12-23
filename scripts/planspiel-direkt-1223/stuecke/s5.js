@@ -1,0 +1,3 @@
+G.log=log; await G.runde("S3 die App 10 s ohne Netz, die Stadt online","02:19-10:19",async()=>{await b.netz.aus();await b.page.waitForTimeout(800);},async()=>{await b.page.waitForTimeout(8000);log("  Datenbank vorher",await G.server());await b.netz.an();});
+await G.runde("S4 beide 10 s ohne Netz","02:21-10:21",async()=>{await a.netz.aus();await b.netz.aus();await b.page.waitForTimeout(800);},async()=>{await b.page.waitForTimeout(8000);await a.netz.an();await b.netz.an();});
+await G.runde("S5 Stadt 10 s stumm (Wi-Fi ohne Internet)","02:23-10:23",()=>a.netz.aus(true),()=>G.netzA(10)); log("Seitenfehler",a.konsole.filter(x=>/pageerror/.test(x)).slice(0,3)); const m=await G.meta(); log("nicht gelesen",(m&&m.ng||[]).map(x=>x.was));

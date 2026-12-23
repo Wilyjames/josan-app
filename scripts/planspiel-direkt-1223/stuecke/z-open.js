@@ -1,0 +1,3 @@
+for(const [n,s] of [["A",a],["B",b]]){const p=s.page; await s.geh("/plan"); await s.ruhig(15000); await p.waitForTimeout(1500); if(p.viewportSize().width<500){await p.getByText(/^Do$/).first().click(); await p.waitForTimeout(800);}
+const r=p.locator('[data-anker="wochenplan.zeile"]',{hasText:"Beispielhausen Bf"}).first(); const c=p.viewportSize().width<500?r.locator("xpath=ancestor::*[contains(.,'07:00')][1]").getByText("07:00-15:00",{exact:true}).filter({visible:true}).first():r.locator("xpath=ancestor::*[contains(.,'07:00')][1]").getByText("07:00-15:00",{exact:true}).nth(3);
+await c.evaluate(e=>e.scrollIntoView({block:"center"})); await p.waitForTimeout(600); await c.click(); await p.waitForTimeout(2500);}
