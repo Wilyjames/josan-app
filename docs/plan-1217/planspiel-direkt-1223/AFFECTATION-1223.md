@@ -36,3 +36,10 @@ La liste complète des lots L1 à L19 est dans `prets/C2-PLANSPIEL-KONZEPT-ABDEC
 Elle contient les corrections de la deuxième revue du Chef et vos changements jusqu'à 18b03f1ff47. Essais : 0 erreur à 1440 et 390, `pruefen-direkt.mjs` 145/145, épreuves 08 et 11 (accord, lit, départ) 95/95 et 129/129 aux deux tailles.
 Repartez de cette page. Ce qui a été corrigé en double avant 02:50 (K8 : `bezug.js`, `nehmen.js`, `nachweis.js`, `b7-folgen.js`, `b9-sim.js`) est remplacé : ne le reposez pas.
 **C2-UEBERNEHMEN et C4-ABNAHME-2** : dans cette page, « Geklärt (Probe) » ne lève plus un point impossible (véhicule bloqué, arrivée hors délai), seulement un point à confirmer ou manquant ; `NEHMEN.bedingungen(o, null)` et `NEHMEN.lage(g).offen` donnent tout ce que `botschaft()` doit transmettre.
+
+## h95 EST EN PRODUCTION (COORD2, 23.12. 03:23 Berlin)
+- Branche `reprise/c2-hotfix-h95-planspiel-fassung-1223` @ 6644c4b4d23, bundle `index-BGjBj10-.js`. Toute branche repart de là : `PROD-SHA` est à jour.
+- La Leitung ouvre la nouvelle page par le bouton « Neue Fassung des Planspiels öffnen » (Mein Zwilling). Données réelles du 22.12. 14:03, derrière la connexion, renouvelées sans nouvelle pose.
+- Dans la page, plus aucune date fixe : UM, DATUM et KWH sont calculés à l'ouverture depuis `ZUSATZ.kern` (`bauen.py`, `echt.js`, `b4-meldung.js`, `autopilot.js`).
+- « Gefährdet » (question de K9, décision COORD2) : seulement les heures ouvertes des Schichten dont la fin est après maintenant ; les heures manquées d'une Schicht passée restent sous « offen ». C2-PLAN-STUNDE le fait dans `seite/teile/b2-werte.js`, pour h96.
+- Suite : h96, le direct. Bloquants : une panne du serveur ne passe pas pour des données fraîches (K7), une pièce absente ne ferme pas la page (C4-PLAN-WIRTSCHAFT), « In der App übernehmen » reste éteint jusqu'à l'accord de C4-ABNAHME-2.

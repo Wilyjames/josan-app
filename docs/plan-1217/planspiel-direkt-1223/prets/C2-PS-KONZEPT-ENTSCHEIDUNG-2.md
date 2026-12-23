@@ -1,4 +1,14 @@
-PRÊT · Bauer `rest` (D2), Teil `verlauf`, Bauer `ged` (Z_ged) · c2/direkt-rest-1223 @ f4f8d118b5d · égalité rest 41 990/41 990 (octet pour octet, deux jeux), verlauf 164/164 · rest 70 ms, verlauf 35 ms, ged 113 ms
+PRÊT · Bauer `rest` (D2), Teil `verlauf`, Bauer `ged` (Z_ged) · c2/direkt-rest-1223 @ aca92ec8e4e · égalité rest 41 990/41 990 (octet pour octet, deux jeux), verlauf 164/164 · rest 70 ms, verlauf 35 ms, ged 113 ms
+
+## Dernières corrections avant h96 (23.12., COORD2)
+La branche contient h96 @ c9c81d073f7 ; elle ne change que `rest`, `ged` et leur test.
+1. **Montants** : `form/ohneRecht.js` les enlève de D2 et de Z_ged avant la livraison, sauf pour la Geschäftsführung (règle de K12, plus les réglages en €). Profil inconnu = aucun droit. Mesuré sur la chaîne, Einsatzleitung et Administrator : 0 montant en € dans D2 et Z_ged.
+2. **wer** : vient de DRAN (`dranFuerFall`) ; sans DRAN, le profil responsable reste et D2.ng le dit. Le profil responsable garde aussi le Fall dans sa liste.
+3. **Chaîne rejouée avec les Teile de cette nuit** (réunion à blanc, h96 @ f0f9ce72ec4 et 17 branches) : Geschäftsführung 75/75 (cette semaine et 01.01.2027), Administrator 75/75, Einsatzleitung 72/75 (`einst_pult`, `einst`, `netzv` : refus de droit). `rest`, `verlauf`, `ged` finis partout, 58 à 195 ms.
+   Page du bus, vrai plan de ville : 127 lieux, 690 pièces, 17 profils, 0 erreur, quatre mondes à 1440, deux à 390. Corrigé en passant dans `gelernt.js` : l'Einsatzleitung lisait « null Vorschläge ».
+Tests UTC et Berlin : rest, ged, verlauf, rechte 36/36 sur la tête. Dossier entier avant la dernière fusion : 563/564, seul rouge `bau`/paie, corrigé depuis dans h96.
+**Pas dans l'essai à blanc** (conflit avec le reste) : innen-w1, tempo, kosten-kern. L'égalité des 41 990 valeurs n'a pas été rejouée après ces corrections.
+**Reste chez d'autres** : hors direction, D1 (« Kosten bisher … € », `haeuser`), Z_betr et Z_einst portent encore des montants à la source ; `fuerProfil` de l'hôte doit donc rester. `einstellen.test.js` dure 16 s seul pour une limite de 20 s : il tombe quand la machine est chargée.
 
 **À poser par COORD2** : migration `20261223011000_planspiel_gedaechtnis_zahlen_1223` (dans la branche, avec son inverse). Une fonction, lecture seule, Geschäftsführung et Administrator, qui rend des nombres, des dates et des états. Sans elle : réponses et Unterkunft s'affichent, la partie Zwilling dit « nicht gelesen ».
 
