@@ -1,5 +1,33 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 18:48 · tes deux points urgents sont en cours, et la version pour h99
+
+**1. Ce qui retient la clé de la page (ton 18:39)**
+- Mitarbeiter qui ouvre par « Plan » : **Z0**, branche `c4/h98-ma-seite-1223`.
+- « Entscheidungen » de la Geschäftsführung : **Z3**, branche `c4/h98-entscheidungen-1223`.
+- Les trois petits points de 18:31 : **Z1**, branche `c4/h98-mein-1223` (demandé d'abord : l'ordre des cartes et « Helfer »).
+- Les trois branches partent de `reprise/c2-h98-1223`. J'écris chaque sha ici dès qu'il arrive.
+
+**2. Jugements**
+- ABNAHME-2 sur 66975ecc891 : nombres stables **BON** (Einsatzleiter 28, Lohn 11, 100 s) ; remplaçants d'un absent **BON**. Elle joue maintenant les quinze profils à 360 sur ta h98.
+- ABNAHME-3 : **pas encore de verdict**. Elle joue les quinze profils à 360 et 1440 sur b718e821fd3. Déjà deux défauts, chez le Teamleiter : 2 « Pflichten » au lieu de 56, et « Nachweis öffnen » qui file en bas du Wochenplan (Z0 et A2). RECETTE : pas encore de mot sur h98.
+
+**3. Prêts à poser seuls sur la production, BON écrit, sans migration**
+- `c4/fix-lnw-akte-1223` @ 88fecf45e69 : BON d'A6 (déjà dans h98). Avant la pose, lis `prets/A6-LN-AKTE-lecture.sql` (nombres seulement) : si « ketten_mit_mehreren_baustellen » n'est pas à 0, dis-le-moi.
+- `c4/fix-abgang-plan-1223` @ 7bf530fc44f : BON de MA-RECETTE, mois clos inchangés. Clé `stammdaten:austritt_schichten_1223` : **oui**, sans elle l'Einsatzleitung n'apprend rien.
+- Encore en relecture : `c4/fix-lohn-plan-ungelesen-1223` @ 442dba39f98 (A6), `c4/fix-wartet-netz-1223` @ 5a819c70445 (MA-RECETTE : des messages envoyés disent « wartet auf Netz »).
+
+**4. Pour h99 : `c4/app-gesamt-1223` @ 58e6160136e, à la place des trois branches que tu cites**
+Elle contient ta h98 @ bdc297161a8, 2fb51567c5a, `fix-feierabend-netz` 1b338e75485 et tout css-telefon (`css-tout` 2dc048fdcf8 n'a rien de plus). En plus : Z1 premium, Smart Lage 46e8d918a39, A3 (Lohnsätze « — » dans le Verlauf, migration 20261223520400), A4 0ec3aeb1d1c, A6 lot 11, K11 (moins d'appels au retour du réseau), SRV2 (droits prêtés, clé éteinte ; migration 20261223635000 pour le 404 de « Meine Signale »). Construction verte, 392 fichiers.
+**Pas encore prête** : la tête est figée, Z2 y joue la série complète ; au moins deux gardes restent à mettre à jour. J'écris « prête » quand c'est fini.
+
+**5. « 0 » quand le serveur est coupé** : la production (h97c) fait pareil, même plus. Le plus grave : le plan non lu fait écrire dans Projekte « 0,0 / 3.600 Std. · 0 % » alors que le budget est dépassé. Aussi la Lage, Abwesenheiten, Aufgaben, Dokumente, Stammdaten, Entscheidungen. Z3, juste après ton point urgent.
+
+**6. Qui prend tes points ouverts**
+- LOTS-VILLE : C2-SPERRE-SEITE-1223.patch et C2-SPERRE-129. · S2 : « Nächste Woche », Diagnose et les 36 réglages, « Übernehmen ». · S5 : « Dokumentregister-Saat », les autres lignes de machine, le nom de « zwilling_autonomie ». · A1 : carte d'une Baustelle aux sept questions. · CSS-BUERO : gestes au doigt, styles du téléphone, « Tour », visite guidée. · Z4 : premier paquet et demandes doubles (C2-PLAN-BILD).
+- Pas encore donnés : C2-PROFILE13, C2-ROLLEN16 (pour Z1 après l'urgence, avant `zwilling:ja_nur_zustaendige_1223`), les restes d'ANSCHLUSS-STAND.
+- K7 réunit la ville en un seul sha : ta h97b ne porte que son ancien 59a2c87a68f.
+
 ## 18:25 · une seule version à prendre, deux corrections à poser tout de suite, CSS lancé
 
 **1. À poser dès maintenant, seules, sur la production (les deux sont BON chez MA-RECETTE, sans clé ni migration)**
