@@ -1,0 +1,22 @@
+/* ---------- Wer sitzt davor? ----------
+   ZUSATZ.profil.ich = { k: 'el', darf: ['el'] } kommt aus der App: das angemeldete Profil und die Profile, die es ansehen darf
+   (die Geschäftsführung: alle ; der Administrator: alle außer ihr ; jedes andere Profil: nur sich selbst).
+   Fehlt „ich“, bleibt die Fassung wie im Entwurf: Alle Profile sind wählbar. Die App muss „ich“ also legen, bevor sie die Seite einem
+   anderen Profil als der Leitung öffnet. Das hier ist die Ansicht: Was ein Profil nicht lesen darf, gehört schon nicht in seine Daten.
+   Eine Sperre an EINER Stelle: Suche, Vorschau, Gedächtnis und Tour setzten S.profil sonst selbst still auf die Geschäftsführung
+   und zeigten damit Beträge und fremde Einstellungen. */
+const WER = (() => {
+  const ich = (ZUSATZ.profil && ZUSATZ.profil.ich) || null; if (!ich || !PN[ich.k]) return { da: false, darf: () => true, ich: null };
+  const frei = new Set([ich.k, ...(ich.darf || [])]), darf = p => frei.has(p); let jetzt = ich.k, begonnen = false, frisch = true;
+  /* Nur wer das Profil bewusst wählt (Fenster „Profile“), wechselt es ; ein Fall, eine Tour oder ein Verweis nie. Der erste Aufruf ist die Ankunft.
+     Tauscht die direkte Seite ihre Daten, gibt e1-direkt.js die Ansicht samt Profil zurück: Das gilt bis zum ersten eigenen Griff und nur für erlaubte Profile. */
+  Object.defineProperty(S, 'profil', { enumerable: true, configurable: false, get: () => jetzt, set: p => { if (frisch && begonnen && darf(p)) jetzt = p; } });
+  const profilRoh = profil; profil = p => { if (!begonnen) { begonnen = true; jetzt = ich.k; } else if (darf(p)) jetzt = p; return profilRoh(jetzt); };
+  if (frei.size < 2) ACT.profile = () => fenster('Dein Profil: ' + PN[ich.k], `<p>${(RE.pr.l[ich.k] || {}).ro || ''}</p><p>Du siehst die Stadt mit deinen Rechten. Andere Profile öffnen nur Geschäftsführung und Administrator.</p>`);
+  /* Ein Fall eines anderen Profils: Die Ansicht bleibt deine, und die Seite sagt, wem er gehört */
+  const actRoh = act; act = s => { frisch = false; const [a, v] = s.split(':'), r = actRoh(s);
+    if (a === 'profile' && frei.size > 1) { document.querySelectorAll('#fenster [data-do^="profil:"]').forEach(b => { if (!darf(b.dataset.do.slice(7))) b.remove(); }); const h = document.querySelector('#fenster h2'); if (h) h.textContent = frei.size + ' Profile, jedes mit eigener Ankunft'; }
+    const f = ['fallId', 'vfall', 'gedFall'].includes(a) ? FALLE(v) : null;
+    if (f && !faelle().some(q => q.id === f.id)) toast(jetzt === 'lo' ? 'Dieser Fall gehört nicht zur Lohnbuchhaltung.' : 'Dieser Fall gehört nicht zu ' + (jetzt === ich.k ? 'deinem Profil' : 'diesem Profil') + '. Dran: ' + f.wer + '.'); return r; };
+  return { da: true, darf, ich: ich.k };
+})();
