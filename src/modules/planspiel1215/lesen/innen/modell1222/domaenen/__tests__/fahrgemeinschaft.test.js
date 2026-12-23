@@ -112,4 +112,8 @@ describe("Fahrgemeinschaft — les trajets et les places", () => {
     expect(zeilen({ wege }).join(" | ")).toMatch(/Anna Muster: keine Fahrt eingetragen, 40,3 km einfach, auf der Karte gemessen/); expect(zeilen({ wege }).join(" | ")).toMatch(/Adresse der Person nicht eingetragen/);
     expect(zeilen({ quellenAm: {} })).toContain("Entfernung zur Baustelle nicht gelesen"); expect(zeilen({}).join()).not.toMatch(/Entfernung/);
   });
+  it("aucune Fahrt dans l'app : une carte dit quoi faire et ce que cela change", () => {
+    const leer = modell({ gelesen: Q({ fahrgemeinschaften: [] }), ...O }); haeltVertrag(leer); const o = finde(leer, "erfassen:fahrten");
+    expect(o.gesten.map((x) => x.name)).toEqual(["Vorschläge neu berechnen", "Fahrt anlegen"]); expect(finde(modell({ gelesen: Q(), ...O }), "erfassen:fahrten")).toBeUndefined(); expect(finde(modell({ gelesen: Q({ fahrgemeinschaften: [], vorschlaege: null }), ...O }), "erfassen:fahrten")).toBeUndefined();
+  });
 });

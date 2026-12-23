@@ -60,6 +60,10 @@ const G = {
   protokoll: ["fuhrpark.protokollAufnehmen", "Übernahme-Protokoll aufnehmen", "fzprotokoll"],
   schein: ["fuhrpark.fuehrerscheinSetzen", "Führerschein eintragen", "fzfuehrerschein"],
   versicherung: ["fuhrpark.versicherungSpeichern", "Versicherung eintragen", "fzversicherung"],
+  adac: ["fuhrpark.speichern", "ADAC-Schutz eintragen", "fzadac"],
+  kosten: ["fuhrpark.kfzKostenSpeichern", "Kfz-Kosten eintragen", "fzkosten"],
+  papier: ["fuhrpark.fahrzeugDokumentAnlegen", "Dokument zum Fahrzeug hochladen", "fzpostfach"],
+  ereignis: ["fuhrpark.ereignisSpeichern", "Ereignis eintragen", "fzereignis"],
   anfrageZuordnen: ["fuhrpark.anfrageZuordnen", "Zuordnen und beantworten", "fzprotokoll"],
   anfrageAntwort: ["fuhrpark.fahrzeugAnfrageErledigen", "Anfrage beantworten", "fzprotokoll"],
   meldung: ["fuhrpark.ereignisSpeichern", "Meldung bearbeiten und speichern", "fzereignis"],
@@ -107,6 +111,7 @@ const MONAT = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "Au
 const KOSTENART = Object.freeze({ kfz_steuer: "Kfz-Steuer", versicherung: "Versicherung", leasing: "Leasing", reparatur: "Reparatur" });   // fuhrpark/logic.js#kfzKostenArtLabel
 const EREIGNIS = Object.freeze({ panne: "Panne", unfall: "Unfall", wartung: "Wartung", tuev: "TÜV / HU", sonstiges: "Sonstiges" });   // #ereignisTypLabel ; un Bußgeld concerne une personne : jamais ici
 const PAPIER = Object.freeze({ uebergabeprotokoll: "Übergabeprotokoll", fahrzeugschein: "Fahrzeugschein", versicherung: "Versicherung", tuev: "TÜV-Bericht", adac: "ADAC-Ausweis", rechnung: "Rechnung" });
+const reiheVon = (l) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} und ${l[l.length - 1]}`);
 const neueste = (l, f) => [...l].sort((a, b) => txt(f(b)).localeCompare(txt(f(a))))[0];
 /** Les trajets du véhicule : le mois en cours (nombre, kilomètres), le dernier et le prochain. `F` : la source `fahrten`. */
 function fahrtZeilen(F, fid, tag) {
@@ -229,6 +234,19 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       ) : [],
     }), woche: wochen, ...(P.team ? { hand: { typ: "fahrzeug", id: fid, ...(jetzt ? { maId: jetzt } : null) } } : null) });
   }
+
+  // Un écran de l'app où RIEN n'est écrit : une seule carte dit quoi saisir, où, et ce que cela change. Pas lu ou pas le droit : la ligne n'y est pas.
+  const autos = [...fahrzeug.values()].filter((f) => txt(f.status) !== "stillgelegt");
+  const leer = !P.team || !autos.length ? [] : [
+    ["fzadac", !autos.some((f) => f.adac), "ADAC-Schutz", "Noch bei keinem Fahrzeug eingetragen: ADAC-Schutz. Im Bildschirm ADAC eintragen, danach steht an jedem Fahrzeug, bis wann der Schutz gilt", G.adac],
+    ["fzkosten", akte.kosten && !akte.kosten.length, "Kfz-Kosten", "Noch keine Kfz-Kosten eingetragen. Im Bildschirm Kfz-Kosten Steuer, Leasing und Reparaturen eintragen, danach siehst du, was jedes Fahrzeug im Jahr kostet", G.kosten],
+    ["fzpostfach", akte.papiere && !akte.papiere.length, "Dokumente", "Noch kein Dokument im Fahrzeugpostfach. Dort Fahrzeugschein und TÜV-Bericht hochladen, danach findest du sie direkt am Fahrzeug", G.papier],
+    ["fzereignis", akte.ereignisse && !akte.ereignisse.length, "Ereignisse", "Noch kein Ereignis eingetragen. Unfall, Panne oder Wartung im Bildschirm Ereignisse eintragen, danach steht am Fahrzeug, was zuletzt war", G.ereignis],
+  ].filter(([ansicht, ist]) => ist && liste(rechte).includes(ansicht));
+  if (leer.length) objekte.push(objekt({
+    id: "erfassen:akte", art: "dokument", name: `Noch leer: ${leer.map((x) => x[2]).join(", ")}`, stufe: "pruefen", zustand: "ohne", grund: `Dazu ist bei ${mehr(autos.length, "Fahrzeug", "Fahrzeugen")} in der App noch nichts eingetragen.`, verantwortlich: "Fuhrpark",
+    bedingungen: leer.map((x) => bed(x[0], x[3], null)), geplant: "Die Akte jedes Fahrzeugs ist vollständig.", getan: "Noch nichts.", beweise: "Kein Eintrag in der App.", fehlt: `${reiheVon(leer.map((x) => x[2]))}.`, gesten: geste(...leer.map((x) => x[4])),
+  }));
 
   // Les pannes ouvertes : un pas à la fois
   for (const e of pannen) {

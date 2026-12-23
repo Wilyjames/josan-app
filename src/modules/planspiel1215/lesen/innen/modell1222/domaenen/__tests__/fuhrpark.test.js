@@ -115,6 +115,11 @@ describe("Fuhrpark — l'état réel de chaque véhicule", () => {
       expect(t.find((x) => x.startsWith("Kosten 2026"))).toMatch(/^Kosten 2026: 300,50\s€ in 2 Einträgen, zuletzt Reparatur am 01\.12\.2026$/);
       expect(JSON.stringify(finde(r, "fahrzeug:1").bedingungen)).not.toMatch(/GEHEIM|Bußgeld/);
     });
+    it("un écran tout vide : une carte dit quoi saisir, où, et ce que cela change ; jamais sans le droit ni sans lecture", () => {
+      const o = finde(m({ kfzKosten: [], dokumente: [] }, {}, ALLE), "erfassen:akte"); expect(o.name).toBe("Noch leer: ADAC-Schutz, Kfz-Kosten, Dokumente, Ereignisse"); expect(o.zustand).toBe("ohne");
+      expect(o.gesten.map((x) => x.name)).toEqual(["ADAC-Schutz eintragen", "Kfz-Kosten eintragen", "Dokument zum Fahrzeug hochladen", "Ereignis eintragen"]);
+      expect(finde(m(X, {}, ALLE), "erfassen:akte")).toBeUndefined(); expect(finde(m({ dokumente: undefined }, {}, ALLE), "erfassen:akte").name).toBe("Noch leer: ADAC-Schutz, Ereignisse"); expect(finde(m({ kfzKosten: [], dokumente: [] }), "erfassen:akte").name).toBe("Noch leer: Ereignisse");
+    });
     it("rien d'écrit, pas lu et pas le droit ne se confondent pas", () => {
       expect(text(m(X, { fahrten }, ALLE), "2")).toEqual(expect.arrayContaining(["Im Dezember 2026 keine Fahrt eingetragen", "Noch nicht eingetragen: ADAC-Schutz, Kosten 2026, Ereignisse, Dokumente im Fahrzeugpostfach"]));
       expect(text(m({ ...X, dokumente: undefined }, {}, ALLE), "2")).toEqual(expect.arrayContaining(["Fahrten nicht gelesen", "Nicht gelesen: Dokumente im Fahrzeugpostfach"]));
