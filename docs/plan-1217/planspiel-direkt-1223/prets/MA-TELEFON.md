@@ -1,7 +1,8 @@
 # MA-TELEFON
 
 **PRÊT, lot 1 : `ae38097d9ff`** (branche `c4/app-ma-1223`, base h96 `3ad4ba9ac80`). Il remplace 5c601213adc, b115844bd9d, f37676075ce et 80fd2c74d67 : ne poser aucun de ceux-là.
-Le lot 2 est sur la même branche, tests en cours : ne pas le prendre avant son sha ici.
+**PRÊT, lot 2 : `35d546617b4`** (même branche, contient le lot 1).
+Le lot 3 suit, tests en cours : ne pas le prendre avant son sha ici.
 
 **Migration à poser avec l'app** : `20261223560000_ma_status_nachmelden_1223.sql` (retour : `_inverse.sql`). Elle ajoute une fonction qui reçoit « vor Ort / Feierabend » faits sans réseau, avec l'heure du geste, et une colonne. Sans elle, rien ne se perd : ces gestes attendent dans le téléphone.
 
@@ -10,7 +11,14 @@ Le lot 2 est sur la même branche, tests en cours : ne pas le prendre avant son 
 | `ma:netz_stumm_1223` | Réseau annoncé mais mort : l'écran le dit après 5 s | an |
 | `netz:wieder_lesen_1223` | Au retour du réseau, l'app relit ce qui a changé pendant la coupure | an |
 
-**Ce qui change sans réseau**
+**Lot 2**, aucune migration :
+- « Keine Verbindung zum Server » restait affiché plus de 60 s au bureau, réseau revenu ; maintenant 2 s. Sans clé.
+- « App installieren » dans le menu, bureau et Mitarbeiter. Clé `app:installieren_menue_1223` éteinte, Empfehlung: an.
+- Fil Disposition : un message tapé pendant que le précédent part encore n'est plus effacé. Sans clé.
+- Antrag déjà décidé par un autre poste : la liste se relit seule. Sans clé.
+- Tests : 430, 131 puis 416 fichiers ; le dernier passage, sur 35d546617b4, 3 085 verts et 1 dépassement de temps (`tutorial-moteur-monde-chapitres`, vert avec plus de temps). Pas joué : la suite entière, l'installation sur un vrai iPhone et un vrai Android.
+
+**Ce qui change sans réseau** (lot 1)
 - Une saisie n'est plus refusée au retour, même sur un écran jamais ouvert avant. Trois étaient perdues : photo du LN, « Schaden melden », message à « Alle Mitarbeiter ».
 - Une demande encore dans le téléphone dit « ⏳ wartet auf Netz », plus « Eingereicht ».
 - R11 : l'arrivée en retard, sa note et sa cloche arrivent, avec l'heure du geste. Aucun droit changé.

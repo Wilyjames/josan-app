@@ -50,8 +50,14 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 42 | Durchführung : « 5 vollständig » et « 24 beendet » sans unité | Vu | « Schichten » en haut, « Einsätze dieser Woche, je Person gezählt » en bas | FAIT, lot 14 |
 | 43 | « Tag fertig » sur un jour sans texte : « ✓ Gespeichert », mais le jour reste « offen » | Vu | « Gespeichert, aber der Tag bleibt offen: Schreib noch einen Satz … » | FAIT, lot 15 |
 | 44 | Mein Tagesbericht : « Heute ist dir keine Aufgabe zugeordnet » à côté de deux étapes à faire | Vu | La phrase parle du champ du Tagesbericht, plus des tâches | FAIT, lot 15 |
+| 45 | Clôturer une Kontrolle : deux questions de suite | Vu | Une seule, qui nomme les non contrôlés et dit ce qui est verrouillé | Clé ÉTEINTE `durchfuehrung:abschluss_eine_frage_1223`, lot 16 |
+| 46 | QM-Übersicht : « Gelesen: … nichts offen » alors qu'un Schein expiré est planifié. Le catalogue du Zwilling donne ces cas à d'autres profils | Vu et lu | « 4 Fälle liegen bei anderen Profilen, nicht bei dir. » Le nombre seul, aucun nom | FAIT, lot 17 |
 
-**Une journée de l'Einsatzleiter, 23.12., 06:00 → 18:00, à 1440 (réserve) :** joués jusqu'au bout : Lage, Krankmeldung confirmée, Ersatz (étape 1 « erledigt »), Durchführung en lot, « Situation bestätigen », Mein Tagesbericht jusqu'à « ✓ Büro ». Ouverts seulement : Bestätigungen, messages, Wochenplan du soir. Pas joués : envoyer le plan, répondre à un message, clôturer la Kontrolle après le oui.
+**Au téléphone (390) :** Einsatzleiter, sept écrans, et QM, cinq : rien ne déborde. Les avertissements du oui en lot ont leur paragraphe. Au bureau, joués aussi : répondre à un message, clôturer une Kontrolle. « Plan senden » : la boîte dit que tous l'ont déjà reçu, donc l'envoi n'a pas été joué.
+**À décider par le Chef :** faut-il que la QM reçoive elle-même les Nachweise et Einweisungen manquants ? Aujourd'hui le catalogue ne les lui donne pas.
+**Pour d'autres :** Z : Tagesbericht de la QM, « Alle messbaren Ziele erreicht » au-dessus de « LN fehlt · 3 Fälle ». S5 : « LN fehlt · 3 » ouvre l'onglet « Zu prüfen », pas « Fehlend » (6).
+
+**Une journée de l'Einsatzleiter, 23.12., 06:00 → 18:00, à 1440 (réserve) :** joués jusqu'au bout : Lage, Krankmeldung confirmée, Ersatz (étape 1 « erledigt »), Durchführung en lot, « Situation bestätigen », Mein Tagesbericht jusqu'à « ✓ Büro ». Ouverts seulement : Bestätigungen, messages, Wochenplan du soir. Pas joué : envoyer le plan.
 **Transmis :** à A1, la feuille « Ersatz vorbereiten » (choix non marqué, bouton suivant sous 11 noms, mots techniques) et « 5/5 bestätigt » pour un malade ; à S5, « Tagesplan öffnen » qui ouvre le Wochenplan, « Frist heute: Rechnung fehlt » qui ramène à la Lage, « 0 unbesetzte Schichten » contre « Schicht ohne Besetzung 4 ».
 **Retiré de mes notes :** « le message rouge présent deux fois » venait de mon script.
 
