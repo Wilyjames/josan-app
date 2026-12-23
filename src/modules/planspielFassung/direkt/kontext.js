@@ -54,6 +54,8 @@ export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', w
     spuren,
     /** Le premier temps d'une ouverture (oeffnen.js) : un Teil lent ne livre que ce qui ouvre la ville. */
     erst: false,
+    /** Les noms livrés qui passent après le reste et ne sont pas encore là (`danach`, lauf.js). */
+    spaet: new Set(alt ? alt.spaet || [] : []),
     /** Par nom livré : les sources tombées pendant son calcul (gefallen.js). Il sera relu. */
     luecken,
     atmen: durchatmen, inScheiben,
