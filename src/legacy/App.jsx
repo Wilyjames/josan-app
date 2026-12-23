@@ -197,7 +197,7 @@ import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, 
   , SPERRE } from "../modules/einsatzsteuerung/logic.js"; /* eslint-enable no-unused-vars */
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx"; import LnDateiVorschau from "../modules/ln/components/LnDrehAnsicht.jsx";   /* HF22 : l'aperçu LN de l'ancien écran porte l'outil « drehen » (clé ln:drehen) */
-import StabilesFeld from "../components/StabilesFeld.jsx";import { wocheAendern } from "../lib/wocheEntwurf.js";import { weekEinsaetzeGemerkt as weekEinsaetze } from "../lib/weekEinsaetzeCache.js";import { leerlaufNach } from "../lib/leerlauf.js";import { GemerkterTeil } from "../hooks/GemerkterTeil.js";import { useMinutenTakt } from "../hooks/useMinutenTakt.js";import { useC2Quellen } from "../hooks/useC2Quellen.js";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
+import StabilesFeld from "../components/StabilesFeld.jsx";import { wocheAendern } from "../lib/wocheEntwurf.js";import { weekEinsaetzeGemerkt as weekEinsaetze } from "../lib/weekEinsaetzeCache.js";import { istOkInWoche } from "../lib/start1223/istWoche.js";import { leerlaufNach } from "../lib/leerlauf.js";import { GemerkterTeil } from "../hooks/GemerkterTeil.js";import { useMinutenTakt } from "../hooks/useMinutenTakt.js";import { useC2Quellen } from "../hooks/useC2Quellen.js";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
 import DatumFeld from "../components/DatumFeld.jsx"; import { eintrittFehler, eintrittMax, eintrittInFrappe } from "../modules/stammdaten/eintritt.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // 05.11.2026 · lot E2 : le champ Eintritt de la fiche
 // 15.11 · ordre du propriétaire : le Wochenplan ne lit plus l'historique (marques « corrigé » retirées du plan) — ligne neutre
 const DurchfuehrungBoard=faul(()=>import("../modules/durchfuehrung/components/DurchfuehrungBoard.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
@@ -2567,7 +2567,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     if(wochen==null)return null;
     const befunde=[];
     for(const w of wochen){
-      if(!w||!weekEinsaetze(w).some(e=>e&&ist[e.id]&&clean(ist[e.id].st)==="ok"))continue;
+      if(!w||!istOkInWoche(ist,w)||!weekEinsaetze(w).some(e=>e&&ist[e.id]&&clean(ist[e.id].st)==="ok"))continue;
       befunde.push(...zeitbefundAus({anwesen,ist,durchfuehrung,antraege,conf:conf2,
         week:w,zusatz:zeitbefunde}));}
     return istAbweichungFuerLohn(befunde,{toleranz:(t=>(t===""||t==null||isNaN(+t))?15:+t)(data&&data.stammdaten&&data.stammdaten.istToleranz)});

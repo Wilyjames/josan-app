@@ -32,7 +32,7 @@
 //  pureté serait une façade et le banc mesurerait un décor.
 // ============================================================
 import { clean, namensSchluessel, gleicherName } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { schalterAn as zbSchalterAn } from "../../lib/schalterKarte.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";   // VITESSE 23.12 (Z4) : une semaine inchangée ne se redéplie plus (cache du 03.11, copie par lecteur)
 import { dwKey, dsKey } from "../durchfuehrung/logic.js";
 import { sKey } from "../bestaetigung/logic.js";
 import { wochenEintrag } from "../../lib/wochenEintrag.js";

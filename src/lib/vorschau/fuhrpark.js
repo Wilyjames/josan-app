@@ -16,7 +16,7 @@
 // ============================================================
 import { tuevWartungInfo, WARTUNG_WARNUNG, fuehrerscheinStatus, fahrzeugFuerMitarbeiterAm }
   from "../../modules/fuhrpark/logic.js";
-import { allEinsaetze, geplanteSchicht } from "../woche.js";
+import { allEinsaetzeGemerkt as allEinsaetze, geplanteSchicht } from "../woche.js";   // VITESSE 23.12 (Z4) : une semaine inchangée ne se redéplie plus (cache du 03.11, copie par lecteur)
 import { dayDate, isoDay } from "../dates.js";
 import { gleicherName } from "../format.js";
 
