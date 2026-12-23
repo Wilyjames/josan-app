@@ -88,4 +88,14 @@ describe("clé AN", () => {
     expect(b.auftrag.schritte).toEqual([{ porte: "gehZu", args: {} }]); expect(b.blockiert).toBe(false);
     expect(b.entwurf.zeilen).toEqual([["An", "Max Muster"], ["Text", "Hallo"]]);
   });
+  it("la vraie lecture des confirmations : seuls les jours à venir, et la relance s'écrit au même registre que l'écran", async () => {
+    const { MEM } = await import("../../lib/storage.js");
+    expect(MEM).toBeTruthy(); delete MEM["state:conf"]; delete MEM["state:conf2"]; delete MEM["state:erinner"];
+    const b = await ganz("Erinnere alle Unbestätigten");
+    expect(b.blockiert, JSON.stringify(b.pruefungen)).toBe(false); expect(sendet(b).map((x) => x[0])).toEqual(["ma:m2", "ma:m1"]);
+    expect((await ganz("Erinnere alle Unbestätigten", { jetzt: new Date("2026-12-25T09:00:00Z") })).pruefungen.at(-1).text).toContain("wartet keine Bestätigung");
+    const s = b.auftrag.schritte.at(-1); await mitEmpfaengerTueren(TUEREN)[ERINNERT_TUER](s.args);
+    expect(Object.keys(MEM["state:erinner"] || {})).toHaveLength(2);
+    expect((await ganz("Erinnere alle Unbestätigten")).pruefungen.map((p) => p.text)).toContain("Davon schon einmal erinnert: 2");
+  });
 });

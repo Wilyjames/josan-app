@@ -10,6 +10,8 @@ import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
 import { dauerauftragServerAn, standardRpc } from "./dauerauftragServer.js";
 import { dauerauftragNeu, rhythmusLesen, DAUER_KEY, DAUER_STAND } from "../../lib/assistent/dauerauftraege.js";
 import { dauerAusSatz } from "../../lib/assistent/dauerSatz.js";
+import { wacheAusSatz } from "../../lib/assistent/wacheSatz.js";
+import { anzeigeTag, berlinTeile } from "../../lib/dates.js";
 import { rhythmusWorte } from "../../lib/assistent/heute.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
 
@@ -26,6 +28,8 @@ export const NEHMEN_REFUS = Object.freeze({
 });
 const DAUER_REFUS_TEXT = Object.freeze({ 22023: "Das hat der Server nicht angenommen. Höchstens zwanzig Daueraufträge laufen gleichzeitig.", 42501: "Dafür fehlt dir das Recht auf diesem Schirm." });
 const dauerRefus = (e) => ({ code: txt(e && e.code) || "server_stumm", text: DAUER_REFUS_TEXT[txt(e && e.code)] || "Der Server hat nicht geantwortet. Es wurde nichts gespeichert." });
+const WACHE_REFUS_TEXT = Object.freeze({ 22023: "Dieser Zeitpunkt liegt nicht in der Zukunft.", 42501: "Dafür fehlt dir das Recht.", 54000: "Josan achtet schon auf vierzig Dinge. Nimm zuerst etwas zurück.", 55000: "Der Server kann die Leistungsnachweise gerade nicht beobachten. Es wurde nichts notiert." });
+const wacheRefus = (e) => ({ code: txt(e && e.code) || "server_stumm", text: WACHE_REFUS_TEXT[txt(e && e.code)] || "Der Server hat nicht geantwortet. Es wurde nichts notiert." });
 /** La migration n'est pas encore posée (PostgREST ne connaît pas la fonction). */
 const fehltAmServer = (e) => ["PGRST202", "42883"].includes(txt(e && e.code));
 
@@ -48,6 +52,13 @@ export function dauerKonto({ rpc = standardRpc } = {}) {
     async stand(a, stand) {
       if (!Object.values(DAUER_STAND).includes(stand)) return { code: "unbekannter_stand", text: "Unbekannter Stand: es wird nichts geändert." };
       try { await setzen({ ...a, stand }); dauerMelden(); return null; } catch (e) { return dauerRefus(e); }
+    },
+    /** Une veille (moment, ou LN attendu) : `null` si c'est noté, sinon le refus. */
+    async wache(w) {
+      try { await rpc("josan_wache_setzen", { p_id: w.id, p_art: w.art, p_satz: w.text, p_faellig_am: w.am || null, p_baustelle: w.baustelle || null, p_kw: w.kw || null }); dauerMelden(); return null; } catch (e) { return wacheRefus(e); }
+    },
+    async wacheWeg(id) {
+      try { const r = await rpc("josan_wache_weg", { p_id: txt(id) }); dauerMelden(); return r && r.zurueckgezogen > 0 ? null : { code: "schon_vorbei", text: "Das ist schon vorbei oder zurückgenommen." }; } catch (e) { return wacheRefus(e); }
     },
     /** Le oui ou le non à une préparation : `null` = c'est à toi, sinon le refus (rien ne part). */
     async nehmen(v, ja) {
@@ -104,6 +115,26 @@ export function dauerBefehl(satz) {
   };
 }
 
+export const WACHE_TUER = "josanWache";
+export const WACHE_WEG_TUER = "josanWacheWeg";
+export const wannWorte = (iso) => { const t = berlinTeile(new Date(iso)); const p = (n) => String(n).padStart(2, "0"); return t ? `${p(t.tag)}.${p(t.monat)}.${t.jahr}, ${p(t.stunde)}:${p(t.minute)} Uhr` : anzeigeTag(iso); };
+/** « Erinnere mich … », « Sag mir, wenn der LN … da ist » : le befehl, ou `null` (une autre phrase). Rien n'est noté avant le oui. */
+export function wacheBefehl(satz, { baustellen = [], jetzt = new Date() } = {}) {
+  if (!dauerKontoAn()) return null;
+  const w = wacheAusSatz(satz, { baustellen, jetzt });
+  if (!w) return null;
+  const titel = w.art === "zeit" ? "Dich erinnern" : "Dir Bescheid geben";
+  if (w.fehlt) return { auftrag: null, fehlt: w.fehlt, titel, lesart: { roh: satz } };
+  const schritt = w.art === "zeit" ? "Zur Zeit klingelt deine Glocke, auch wenn die App zu ist" : "Der Server schaut alle fünf Minuten nach; deine Glocke klingelt einmal, sobald er da ist";
+  return {
+    titel, fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [],
+    entwurf: { art: "wache", zeilen: w.art === "zeit" ? [["Woran", w.text], ["Wann", wannWorte(w.am)]]
+      : [["Worauf", "Leistungsnachweis"], ["Baustelle", w.baustelle || "jede"], ...(w.kw ? [["Woche", `KW ${w.kw}`]] : [])] },
+    auftrag: { id: "josan-wache", titel, stufe: STUFE.VORBEREITEN, schritte: [{ porte: WACHE_TUER, args: { art: w.art, text: w.text, am: w.am || null, baustelle: w.baustelle || null, kw: w.kw || null }, text: schritt }],
+      vorschau: [schritt, "Den Vorgang im Verlauf eintragen"] },
+  };
+}
+
 /** Les portes que le compte ajoute au livre des ordres. AUS : `tueren` lui-même. */
 export function mitKontoTueren(tueren, { rpc = standardRpc } = {}) {
   if (!tueren || typeof tueren !== "object" || !dauerKontoAn()) return tueren;
@@ -114,6 +145,14 @@ export function mitKontoTueren(tueren, { rpc = standardRpc } = {}) {
       const id = dauerauftragNeu({ satz, rhythmus }).id;
       const refus = await k.anlegen({ satz, rhythmus, id });
       return refus ? { ok: false, refus } : { ok: true, id };
+    },
+    [WACHE_TUER]: async ({ art, text, am, baustelle, kw } = {}) => {
+      const id = `w-${laufIdNeu().slice(5)}`; const refus = await k.wache({ id, art, text, am, baustelle, kw });
+      return refus ? { ok: false, refus } : { ok: true, id };
+    },
+    [WACHE_WEG_TUER]: async ({ ergebnis } = {}) => {
+      const refus = await k.wacheWeg(ergebnis && ergebnis.id);
+      return refus ? { ok: false, refus } : { ok: true };
     },
     [DAUER_WEG_TUER]: async ({ satz, rhythmus, ergebnis } = {}) => {
       if (!ergebnis || !ergebnis.id) return { ok: false, refus: { code: "ohne_id", text: "Dieser Dauerauftrag steht nicht in der Liste." } };

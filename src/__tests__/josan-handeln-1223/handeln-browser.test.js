@@ -137,6 +137,18 @@ it("le relais : la question arrive avec ses faits, une seule réponse gagne, ell
   for (const p of [vera, viktor, eva]) await p.context().close();
 }, 180000);
 
+it("« Erinnere mich … » : noté sur le compte après le oui, visible sur l'autre appareil, la cloche sonne sans l'app", async () => {
+  const a = await geraet("vera", { breite: 360, hoehe: 780 }); await frage(a, "Erinnere mich in 3 Tagen um 8 an den TÜV");
+  await a.waitForSelector(A("assistent.befehl.ja")); expect((await rpcAls(db, "vera")("josan_dauer_lage")).wachen).toEqual([]);
+  await ohneDebord(a); await bild(a, "s2-erinnere-mich-360");
+  await a.click(A("assistent.befehl.ja")); await a.waitForSelector(A("assistent.befehl.zurueck"));
+  const b = await geraet("vera", { param: "&dark=1" }); await reiter(b, "Heute"); await b.waitForSelector(A("assistent.wachen"));
+  expect(await b.innerText(A("assistent.wachen"))).toContain("Denk an den TÜV"); await b.locator(A("assistent.wachen")).scrollIntoViewIfNeeded(); await bild(b, "s2-heute-wachen-1440-dunkel");
+  await a.context().close(); await b.context().close();
+  await db.query("select public.josan_wachen_pruefen(now() + interval '4 days')");
+  expect((await glocken(db, "vera", "assistent_wache")).map((g) => g.text)).toEqual(["Denk an den TÜV"]);
+}, 180000);
+
 it("clé AUS : aucun appel neuf, aucune carte neuve, la phrase « Jeden Freitag … » comme hier", async () => {
   rufe.length = 0;
   const a = await geraet("tom", { param: "&an=0" }); await reiter(a, "Heute"); await a.waitForTimeout(400);

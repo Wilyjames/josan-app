@@ -13,6 +13,7 @@ import { STUFE } from "../../lib/assistent/auftraege.js";
 import { ansichtenVon } from "../../lib/roles.js";
 import { isoWeek, isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
+import { tauschPlaetze } from "../../lib/assistent/planTausch.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const klein = (v) => txt(v).toLowerCase();
@@ -130,12 +131,36 @@ const offen = (text) => ({ art: "empfaenger", stand: "offen", text });
 const nein = (text) => ({ art: "empfaenger", stand: "verweigert", text });
 
 /**
+ *  « Tausche Max und Erika am Montag » : les deux noms, la date écrite, et qui va où, AVANT le oui (planTausch.js écrit).
+ *  « Kopiere die Woche … » : l'écran du plan a son geste, avec son contrôle et son retour ; Josan y mène au lieu d'offrir un oui qui échoue.
+ */
+function planBefehl(befehl, satz, welt, jetzt) {
+  const s0 = befehl.auftrag.schritte[0]; const was = /^(?:bitte\s+)?(?:kopier|duplizier)/iu.test(txt(satz)) ? "dupliziere" : s0 && s0.args && s0.args.was;   // « Kopiere … im Plan » : le mot « Plan » ne fait pas un « plane »
+  if (was === "dupliziere") {
+    const t = "Den Wochenplan öffnen: dort kopierst du den Tag, den Kasten oder die Woche selbst";
+    return { ...befehl, titel: "Im Plan kopieren", auftrag: { id: "oeffnen", titel: "Im Plan kopieren", stufe: STUFE.ZEIGEN, schritte: [{ porte: "gehZu", args: { ziel: "plan", view: "plan" }, text: t }], vorschau: [t, "Den Vorgang im Verlauf eintragen"] } };
+  }
+  if (was !== "tausche") return befehl;
+  const sd = welt && welt.data && welt.data.stammdaten;
+  const { personen, mehrdeutig } = personenImSatz(satz, sd && sd.mitarbeiter);
+  const titel = "Im Plan tauschen"; const iso = tagIso(befehl.lesart && befehl.lesart.zeit, welt, jetzt);
+  const fehlt = [...(personen.length !== 2 || mehrdeutig.length ? ["tausch_namen"] : []), ...(!iso ? ["zeit"] : [])];
+  if (fehlt.length) return { ...befehl, auftrag: null, titel, fehlt };
+  const namen = personen.map((p) => p.name); const args = { was, personen: namen, iso, person: namen.join(" und "), ort: null, zeit: { datum: { jahr: Number(iso.slice(0, 4)), monat: Number(iso.slice(5, 7)), tag: Number(iso.slice(8, 10)) } }, funktion: null };
+  const r = tauschPlaetze({ weeks: wochenVon(welt), args, stammdaten: sd });
+  const wohin = r.ok ? [[r.a.name, r.pb], [r.b.name, r.pa]].map(([n, p]) => `${n}: ${p.baustelle} (${txt(p.z.funktion) || "ohne Funktion"})`) : [];
+  return { ...befehl, titel, auftrag: { ...befehl.auftrag, titel, schritte: [{ ...s0, args, text: `${namen.join(" und ")} am ${anzeigeTag(iso)} im Plan tauschen` }],
+    vorschau: [...wohin, "Beide Zeilen im Wochenplan in einem Schritt schreiben", "Den Vorgang im Verlauf eintragen"] } };
+}
+
+/**
  *  Première passe, synchrone : l'ordre avec son texte, encore BLOQUÉ (les destinataires se lisent ensuite). AUS, ou un ordre qui n'envoie
  *  rien : `befehl` lui-même.
  */
-export function empfaengerBefehl(befehl, satz) {
+export function empfaengerBefehl(befehl, satz, { welt = null, jetzt = new Date() } = {}) {
   if (!befehl || !befehl.auftrag || !kontoHandelnAn()) return befehl;
   const id = befehl.auftrag.id;
+  if (id === "plan-schreiben") return planBefehl(befehl, satz, welt, jetzt);
   if ((id !== "nachricht-senden" && id !== "erinnern") || ICH.test(txt(satz))) return befehl;
   const art = gruppeAusSatz(satz, befehl.lesart) || GRUPPE.PERSONEN;
   const text = nachrichtText(satz);
