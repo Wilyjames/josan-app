@@ -121,6 +121,8 @@ const PAARE = {
     [">↩ {tt(\"Rückzahlungen\")}{durchFehlt ? <i className=\"seg-badge\" data-anker=\"kraftstoff.rueck-ungelesen\" title={tt(DURCH_UNGELESEN)} aria-label={tt(DURCH_UNGELESEN)}>—</i> : durchGelesen && ", ">↩ {tt(\"Rückzahlungen\")}{"],
     ["dnungListe} rueckFaelle={durchGelesen ? rueckFaelle : null", "dnungListe} rueckFaelle={rueckFaelle"],
     ["     {seg === \"rueck\" && durchFehlt && <div data-anker=\"kraftstoff.durchfuehrung-ungelesen\"><LeseFehlerHinweis fehler text={tt(DURCH_UNGELESEN)} onErneut={() => durchQ.refetch()} /></div>}{seg === \"rueck\" && ", "     {seg === \"rueck\" && "],
+    // A4 (23.12) : le panneau du Zwilling attend que le Leitstand soit lu — un attribut, retiré d'abord.
+    [" gelesen={lt.gelesen} />", " />"],
     // Z1 F5b (13.12) : le panneau Kraftstoff du Zwilling (clé zwilling:modul_verhalten_1213) n'est pas du lot lexoffice : ses deux ajouts sont retirés aussi.
     ['import KraftstoffZwillingPanel from "../../zwillingRegler/verhalten/KraftstoffZwilling.jsx"; /* Z1 F5b (13.12) : zwilling:modul_verhalten_1213, profil principal « kraftstoff » seul */ ', ""],
     ['<KraftstoffZwillingPanel drole={drole} anfragen={lt.anfragen} transaktionen={lt.transaktionen} fahrzeuge={fahrzeuge} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} zuLexoffice={lxTab ? () => setSeg("lexoffice") : null} />', ""],
@@ -142,6 +144,8 @@ const PAARE = {
     ["{lt.fehler && <LeseFehlerHinweis fehler onErneut={lt.erneut} />}", ""],
   ] },
   "../components/LeitstandBelege.jsx": { md5: "cc338fa7a710e2f67ce7dffaf41b1e96", paare: [
+    // A4 (23.12) : « 1 Anfrage wartet », « 2 Anfragen warten » au lieu de « Anfrage(n) warten » — seul mot changé.
+    ['tt(liste.length === 1 ? "Anfrage wartet auf Freigabe — Reiter „Anfragen“." : "Anfragen warten auf Freigabe — Reiter „Anfragen“.")', 'tt("Anfrage(n) warten auf Freigabe — Reiter „Anfragen“.")'],
     ['import LexofficeVerweis from "./LexofficeVerweis.jsx";   // M3 12.12 kraftstoff:lexoffice_tab_1212 : sous AN, le renvoi vers l\'onglet Lexoffice (AUS : jamais monté)\n', ""],
     [", onLexoffice = null }) {   // mitarbeiter", " }) {   // mitarbeiter"],
     ['{lexofficeStatusAn() && phase !== "abgeschlossen" && a.beleg && onLexoffice && <LexofficeVerweis huelle belegId={a.beleg.id} onOeffnen={onLexoffice} />}', ""],

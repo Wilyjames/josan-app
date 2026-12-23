@@ -18,7 +18,7 @@ import ZwillingBefund from "./ZwillingBefund.jsx"; import { libellDazu } from ".
 
 export const KRAFTSTOFF_PROFIL = "kraftstoff";
 
-function LeitstandInnen({ anfragen, transaktionen, fahrzeuge, weeks, mitarbeiter, preisEurL, zuLexoffice, lexofficeZahl = null }) {
+function LeitstandInnen({ anfragen, transaktionen, fahrzeuge, weeks, mitarbeiter, preisEurL, zuLexoffice, lexofficeZahl = null, gelesen = true }) {
   const vw = useVerbrauchsWochen({ weeks: weeks || [], mitarbeiter: mitarbeiter || [], preisEurL, anfragen: anfragen || [], enabled: true });
   const daten = useMemo(() => {
     if (!vw.wochen) return null;
@@ -26,7 +26,7 @@ function LeitstandInnen({ anfragen, transaktionen, fahrzeuge, weeks, mitarbeiter
     try { fahrzeugVerbrauch = echterVerbrauch({ anfragen: anfragen || [], transaktionen: transaktionen || [] }, { preisEurL, fahrzeuge: fahrzeuge || [] }); } catch { fahrzeugVerbrauch = []; }
     return { anfragen: anfragen || [], wochen: vw.wochen, schwelleProzent: vw.regeln && vw.regeln.schwelleProzent, zuLexoffice, fahrzeugVerbrauch, lexofficeZahl };   // hotfix:chiffres_ressourcen_1215 R3 : le chiffre du Reiter Lexoffice (lu seulement sous la clé)
   }, [vw.wochen, vw.regeln, anfragen, transaktionen, fahrzeuge, preisEurL, zuLexoffice, lexofficeZahl]);
-  return <ZwillingBefund an bereit={!!daten && !vw.fehler} rechne={kraftstoffBefund} daten={daten} ueber="Zwilling · Kraftstoff" anker="zwilling.kraftstoff" />;
+  return <ZwillingBefund an bereit={!!daten && !vw.fehler && gelesen !== false} rechne={kraftstoffBefund} daten={daten} ueber="Zwilling · Kraftstoff" anker="zwilling.kraftstoff" />;
 }
 
 /** La porte : clé allumée ET profil principal « kraftstoff ». Aucun autre profil, jamais. */
@@ -36,9 +36,9 @@ export function kraftstoffPanelSichtbar(drole, an = undefined) {
 }
 
 /** Le Leitstand Kraftstoff : profil principal « kraftstoff » seulement (`drole`). */
-export default function KraftstoffZwillingPanel({ drole = "", anfragen, transaktionen = null, fahrzeuge = null, weeks, mitarbeiter, preisEurL = null, zuLexoffice = null, lexofficeZahl = null, an = undefined }) {
+export default function KraftstoffZwillingPanel({ drole = "", anfragen, transaktionen = null, fahrzeuge = null, weeks, mitarbeiter, preisEurL = null, zuLexoffice = null, lexofficeZahl = null, gelesen = true, an = undefined }) {
   const kl = Array.isArray(anfragen) && anfragen.length ? kraftstoffAusAnfragen(anfragen) : null; if (!kraftstoffPanelSichtbar(drole, an)) return libellDazu(null, kl, { ort: "kraftstoff" });   // V2-TERRAIN 3b-2 : concept:v2_libellen_1218 AN → la ligne Kraftstoff (R54) en tête du Leitstand ; AUS : null comme hier
-  return libellDazu(<LeitstandInnen anfragen={anfragen} transaktionen={transaktionen} fahrzeuge={fahrzeuge} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} zuLexoffice={zuLexoffice} lexofficeZahl={lexofficeZahl} />, kl, { ort: "kraftstoff" });
+  return libellDazu(<LeitstandInnen anfragen={anfragen} transaktionen={transaktionen} fahrzeuge={fahrzeuge} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} zuLexoffice={zuLexoffice} lexofficeZahl={lexofficeZahl} gelesen={gelesen} />, kl, { ort: "kraftstoff" });
 }
 
 function HinweisInnen({ me, name, sd, schichtId, vorschlag }) {

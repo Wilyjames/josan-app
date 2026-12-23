@@ -156,7 +156,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const echtzeit = useMemo(() => echtzeitUebersicht({ inventar, bewegungen, weeks, rueckgaben }),
     [inventar, bewegungen, weeks, rueckgaben]);
   const [echtzeitStatus, setEchtzeitStatus] = useState(""), [echtzeitBis, setEchtzeitBis] = useState(ECHTZEIT_SCHRITT);   // A4 23.12 : le réel d'abord, puis « Weitere zeigen »
-  const echtzeitZeilen = useMemo(() => (echtzeitStatus === "storniert" || echtzeitStatus === "fehlgeschlagen" ? echtzeitHistorie({ inventar, bewegungen }) : echtzeitOrdnen(echtzeit, heuteIso()))
+  const echtzeitZeilen = useMemo(() => ((echtzeitStatus === "storniert" || echtzeitStatus === "fehlgeschlagen") ? echtzeitHistorie({ inventar, bewegungen }) : echtzeitOrdnen(echtzeit, heuteIso()))
     .filter((r) => !echtzeitStatus || r.status === echtzeitStatus), [echtzeit, echtzeitStatus, inventar, bewegungen]);
   // Bloc 22 : « le matériel retourne AUTOMATIQUEMENT au Lager » — une
   // Übergabe jamais répondue depuis 14 jours est verbuchée fehlgeschlagen
