@@ -179,6 +179,9 @@ describe("gesehen in der montierten App (23.12.)", () => {
   it("eine Regel, zwei Messungen: die Zahl der Woche und die bestätigten Schichten ohne Nachweis heißen nicht gleich", () => {
     const was = (...x) => wasLiegtBei({ profil: "chefin", jetzt, teile: { FILES: { chefin: { faelle: x } } } }).vorn[0].was, radar = (i, n) => f("ln_fehlt", { id: `ln_fehlt:baustelle:${i}`, baustelle: `Musterort ${i}`, anzahl: n });
     expect(was(f("ln_fehlt", { anzahl: 16 }))).toBe("Offene Leistungsnachweise der Woche: 16"); expect(was(radar(1, 2), radar(2, 1), radar(3, 1))).toBe("Bestätigte Schichten ohne Leistungsnachweis: 4");
+    // la carte des 16 ne se change pas sous les yeux en carte des 4 : elle reste, l'autre vient dessous ; plus aucune des deux : elle part
+    const L = (...x) => wasLiegtBei({ profil: "chefin", jetzt, teile: { FILES: { chefin: { faelle: x } }, FAELLE: { faelle: [], nichtGelesen: [] } } }), eins = ruhigeVorn([], L(f("ln_fehlt", { anzahl: 16 })), 5).vorn, zwei = ruhigeVorn(eins, L(radar(1, 2), radar(2, 1), radar(3, 1)), 5).vorn;
+    expect(zwei.map((e) => e.was)).toEqual(["Offene Leistungsnachweise der Woche: 16", "Bestätigte Schichten ohne Leistungsnachweis: 4"]); expect(ruhigeVorn(eins, L(radar(1, 2), radar(2, 1)), 1).neue).toBe(1); expect(ruhigeVorn(zwei, L(), 5).vorn).toEqual([]);
   });
   it("mehrere sagen ihre Zahl, eine Frist sagt welche, ein fremder Titel wird kurz", () => {
     const t = Object.fromEntries(liste([f("ln_fehlt", { anzahl: 16 }), f("frist_droht", { text: "Frist morgen: TÜV" }), f("unbekannt_neu", { text: "LV-Wächter · Los 2: fast verbraucht — Nachtrag prüfen" })]).eintraege.map((e) => [e.regel, e.was]));
