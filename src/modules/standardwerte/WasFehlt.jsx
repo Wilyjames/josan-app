@@ -1,7 +1,7 @@
 // ============================================================
 //  C2-EINSTELLEN 8 (23.12.2026) — le bloc « Einstellungen: was fehlt » des Stammdaten. Clé `einstellungen:was_fehlt_1223`, AUS : jamais monté.
 //  Classes existantes seulement (aucune CSS nouvelle). Changer : le droit de la section (`darf`) ; les Standardwerte : la Leitung (serveur).
-//  Props : sd, setStammdaten, weeks, darf, onZiel, toast. `tueren`, `startDaten` : bancs et scène.
+//  Props : sd, setStammdaten, weeks, darf, drole, onZiel, toast. Un bouton n'apparaît que si le profil a l'écran ; la ligne dit toujours qui saisit. `tueren`, `startDaten` : bancs et scène.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
@@ -9,9 +9,11 @@ import { frage } from "../../lib/frage.js";
 import { aktiveBaustellenNamen } from "../../lib/woche.js";
 import { ohneArchivierte } from "../../lib/baustellenArchiv.js";
 import { schluesselLesen, oder } from "../statistik/baustellenKosten1222.js";
+import { DROLE_LABEL, ansichtenVon } from "../../lib/roles.js";
 import { sprungId } from "../stammdaten/stammSchirm.js";
 import { STANDARDWERTE, standardLesen } from "./katalog.js";
 import { standardSpeichern, useStandardwerte } from "./repository.js";
+import { bettenStand, nachweisStand, postenOhnePreis, vertragStand } from "./fehlZaehlen.js";
 import { BETT_STANDARD, STAND_WORT, ordnen, telefonLesen, wasFehlt, wertText } from "./wasFehltRein.js";
 
 const TUEREN = {
@@ -20,10 +22,15 @@ const TUEREN = {
   material: () => schluesselLesen("state:material", {}),
   fuhrpark: () => schluesselLesen("state:fuhrpark", {}),
   projekte: async () => schluesselLesen((await import("../projekte/logic.js")).PROJEKTE_KEY, []),
+  haeuser: async () => { const u = await schluesselLesen("state:unterkunft", {}); return u && (Array.isArray(u.unterkuenfte) ? u.unterkuenfte : []); },
+  verwaltung: () => schluesselLesen("state:verwaltung", {}),
+  kataloge: () => schluesselLesen("state:kundenkataloge", {}),
   mail: async () => (await import("../projekte/lnVersand/lnVersandDaten.js")).lnMailLaden(),
   ziele: async () => { const r = await (await import("../zwillingRegler/eineSeite/sollZiele.js")).sollZielePorten().profilLesen(); return r && !r.fehler && Array.isArray(r.soll) ? r.soll : null; },
 };
-const QUELLEN = ["regeln", "material", "fuhrpark", "projekte", "mail", "ziele"];
+const QUELLEN = ["regeln", "material", "fuhrpark", "projekte", "haeuser", "verwaltung", "kataloge", "mail", "ziele"];
+/** Un compte sur des sources : une en cours → undefined, une non lue → null. */
+const aus = (fn, ...q) => (q.includes(undefined) ? undefined : q.includes(null) ? null : fn());
 const FARBE = { fehlt: "rot", abweichung: "orange", ungelesen: "", standard: "blau", ok: "gruen" };
 
 function Feld({ start = "", name, einheit = "", pruefen, speichern, falsch, text }) {
@@ -38,7 +45,7 @@ function Feld({ start = "", name, einheit = "", pruefen, speichern, falsch, text
   );
 }
 
-export default function WasFehlt({ sd, setStammdaten, weeks = null, darf = false, onZiel = null, toast = () => {}, tueren = TUEREN, startDaten = null }) {
+export default function WasFehlt({ sd, setStammdaten, weeks = null, darf = false, drole = null, onZiel = null, toast = () => {}, tueren = TUEREN, startDaten = null }) {
   const standard = useStandardwerte();
   const [daten, setDaten] = useState(startDaten || {}), [offenFeld, setOffenFeld] = useState(null), [alles, setAlles] = useState(false);
   useEffect(() => {
@@ -48,7 +55,11 @@ export default function WasFehlt({ sd, setStammdaten, weeks = null, darf = false
     return () => { da = false; };
   }, [tueren, startDaten]);
   const orte = useMemo(() => (Array.isArray(weeks) ? ohneArchivierte(aktiveBaustellenNamen(weeks), sd, weeks) : null), [weeks, sd]);
-  const z = useMemo(() => ordnen(wasFehlt({ sd, standard, orte, ...daten })), [sd, standard, orte, daten]);
+  const zahlen = useMemo(() => { const { haeuser, verwaltung, projekte, kataloge } = daten; return {
+    betten: aus(() => bettenStand(haeuser), haeuser), vertrag: vertragStand(sd), nachweise: aus(() => nachweisStand(verwaltung, sd), verwaltung),
+    posten: weeks ? aus(() => postenOhnePreis({ weeks, projekte, kataloge }), projekte, kataloge) : undefined }; }, [daten, sd, weeks]);
+  const z = useMemo(() => ordnen(wasFehlt({ sd, standard, orte, ...daten, ...zahlen })), [sd, standard, orte, daten, zahlen]);
+  const offenFuer = (view) => view.startsWith("#") || view === "zwilling_regler" || !drole || ansichtenVon(drole).includes(view);
   const laden = !startDaten && QUELLEN.some((k) => daten[k] === undefined);
 
   const tun = async (fn, gut) => { try { await fn(); setOffenFeld(null); toast(tt(gut)); } catch (e) { toast(tt(e && e.code === "42501" ? "Das darf nur die Geschäftsführung oder der Administrator ändern." : "Nicht gespeichert. Bitte noch einmal versuchen."), "warn"); } };
@@ -64,7 +75,7 @@ export default function WasFehlt({ sd, setStammdaten, weeks = null, darf = false
   };
 
   const geste = (x, g) => {
-    if (g.art === "ziel") return <button key={g.view} type="button" className="btn-ghost sm" onClick={() => oeffnen(g)}>{tt(g.text)}</button>;
+    if (g.art === "ziel") return !offenFuer(g.view) ? null : <button key={g.view} type="button" className="btn-ghost sm" onClick={() => oeffnen(g)}>{tt(g.text)}</button>;
     if (g.art === "bett") return darf ? <button key="b" type="button" className="btn-prim sm" onClick={bett}>{tt("Standard übernehmen")}</button> : null;
     if (g.art === "telefon") return darf ? <Feld key="t" name={tt("Telefon der Geschäftsführung")} pruefen={telefonLesen} text="Speichern" falsch="Bitte eine Telefonnummer eingeben."
       speichern={(w) => tun(() => setStammdaten({ ...sd, chefTel: w }), "Gespeichert.")} /> : null;
@@ -79,6 +90,8 @@ export default function WasFehlt({ sd, setStammdaten, weeks = null, darf = false
       <div className="kf-item-h"><b className="kf-item-t">{tt(x.name)}</b><span className={`kf-chip ${FARBE[x.stand]}`.trim()}>{tt(STAND_WORT[x.stand])}</span></div>
       <div>{x.jetzt}{x.standard && x.stand !== "ok" ? <span className="fns"> · {tt("Standard")}: {x.standard}</span> : null}{x.quelle ? <span className="fns"> · {x.quelle}</span> : null}</div>
       <div className="hint">{tt(x.wirkung)}</div>
+      {x.stand !== "ok" ? <div className="fns">{tt("Trägt ein")}: {tt(DROLE_LABEL[x.wer] || x.wer)}</div> : null}
+      {x.stand !== "ok" && x.namen.length ? <details><summary className="fns">{tt("Liste zeigen")} ({x.namen.length})</summary><div style={{ overflowWrap: "anywhere" }}>{x.namen.join(" · ")}</div></details> : null}
       {x.gesten.length ? <div className="rowbtns">{x.gesten.map((g) => geste(x, g))}</div> : null}
     </li>
   );
