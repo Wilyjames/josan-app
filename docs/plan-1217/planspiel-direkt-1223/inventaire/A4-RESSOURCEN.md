@@ -218,4 +218,23 @@ Le bouton n'apparaît qu'avec le droit « Führerscheine pflegen ». Essayé à 
 - Teamleiter : l'entrée « Controlling » s'ouvre, mais le serveur lui refuse `lohnkosten_je_baustelle` (403). Domaine Finanzen, pas touché.
 - Geschäftsführung : quatre lectures en échec sur mon banc (`admin-accounts`, `ln-mail`, `papierkorb`, `josan_rueckmeldung_lesen`). Pas cherché si c'est le banc ou l'app.
 
-**Reste :** les fonctions à 3 clics (Fuhrpark 31, Kraftstoff 22), la raison du besoin de lit, les profils Verwaltung, Lohn, QM et Projektmanager.
+**Reste :** les fonctions à 3 clics (faites, voir lot 8), la raison du besoin de lit, les profils Verwaltung, Lohn, QM et Projektmanager.
+
+## Lot 8 · deux clics au plus
+Branche courte `c4/a4-direkt-zu-1223` @ 08230a2c844, posée sur `c4/zwilling-neu-socle-1223` @ 7eff5570717 : la rangée « Direkt zu » de Z0, avec mes trois modules. Même clé, `ui:direkt_zu_1223`, éteinte. Trois fichiers changés.
+
+Compté avec l'outil de RECETTE, plus un clic par bouton « Direkt zu » :
+
+| Module | Fonctions à plus de 2 clics, avant | Avec la clé | Ce qui reste |
+|---|---|---|---|
+| Kraftstoff | 22 | 0 | – |
+| Material | 15 | 4 | le bouton qui replie une Baustelle, une fois par Baustelle |
+| Fuhrpark | 31 | 31 | 25 lignes des panneaux du Zwilling (résumés d'autres modules, faits du jour) ; 6 choix dans la liste des conducteurs |
+
+**Fuhrpark : le nombre ne bouge pas.** Chaque onglet était déjà à deux clics. Le défaut était la distance : « Aktueller Fahrer » est 3 175 px plus bas que l'écran d'arrivée. « Fahrer wechseln », « Wer noch ein Fahrzeug braucht » et « Übergabe unterschreiben » y mènent directement.
+
+- Les 17 boutons : 15 cliqués un par un au dernier état du code de saut, chacun arrive au bon endroit, en 0,1 à 1,2 seconde. Les 2 derniers ajoutés (« Fahrten und Kosten je Fahrzeug », « Wochenrückblick und Export ») : vus par le compteur seulement.
+- Un défaut du saut corrigé : dans le Fuhrpark, une boîte qui débordait un peu arrêtait le défilement, et la page restait en haut. Vaut aussi pour les modules de Z0 ; leurs boutons n'ont pas été recliqués un par un.
+- Rien ne déborde à 1440 et 390. Images `a4/direkt-zu-1440.jpg` et `a4/direkt-zu-390.jpg`.
+- À 1440 la bande fait 153 px de haut, trois rangées de boutons. Pour les fenêtres CSS, si c'est trop.
+- La bulle « Neue Benachrichtigung » couvre un bouton de la bande tant qu'elle est là. Pour A5.
