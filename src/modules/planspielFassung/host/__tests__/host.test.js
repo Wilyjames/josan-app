@@ -1,3 +1,4 @@
+import { bandFolgen } from '../band.js'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import fs from 'node:fs'
 import vm from 'node:vm'
@@ -151,6 +152,14 @@ describe('bühne', () => {
   it('zurück, neu lesen ; Seite nicht im Build oder stumm: gesagt ; ein Fehler vor dem ersten Bild: gesagt, danach redet die Seite selbst', async () => {
     const still = vi.spyOn(console, 'error').mockImplementation(() => {}), W = welt({ letzte: L }); await W.B.los(); W.B.geladen(W.el); expect(W.b().phase).toBe('laden'); W.von('zurueck'); expect(W.zu).toHaveBeenCalledTimes(1); const n = W.A.wecken.mock.calls.length; W.von('lesen'); expect(W.A.wecken.mock.calls.length).toBe(n + 1); W.von('fehler', { grund: 'x' }); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'start' }); W.von('gezeigt'); W.von('fehler', { grund: 'y' }); expect(W.b().phase).toBe('seite')
     W.B.geladen({ contentWindow: {} }); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'seite', src: null }); W.B.stop(); const X = welt(); await X.B.los(); vi.advanceTimersByTime(GEDULD_MS); expect(X.b()).toMatchObject({ phase: 'fehler', grund: 'seite' }); X.B.stop(); still.mockRestore()
+  })
+})
+
+describe('Leiste der App über dem Rahmen', () => {
+  it('die Seite beginnt darunter ; Leiste weg oder hinter dem Rahmen: wieder ganz oben', () => {
+    let z = '9800', da = true; const stil = new Map(), el = { eigen: 1, dataset: {}, style: { setProperty: (k, v) => stil.set(k, v), removeProperty: (k) => stil.delete(k) } }, l = { getBoundingClientRect: () => ({ top: 0, bottom: 80, height: 80 }) }; let tick = null; const aus = vi.fn()
+    const w = { document: { documentElement: {}, querySelectorAll: () => (da ? [l] : []) }, getComputedStyle: (x) => (x === l ? { zIndex: z, display: 'flex' } : x === el ? { zIndex: '9000' } : { fontSize: '16px' }), setInterval: (f) => { tick = f; return 7 }, clearInterval: aus }
+    const ab = bandFolgen(el, w); expect(stil.get('--pfh-oben')).toBe('5rem'); expect(el.dataset.band).toBe('1'); z = '1'; tick(); expect(stil.size).toBe(0); expect(el.dataset.band).toBeUndefined(); z = '9800'; tick(); expect(stil.size).toBe(1); da = false; tick(); expect(stil.size).toBe(0); ab(); expect(aus).toHaveBeenCalledWith(7)
   })
 })
 
