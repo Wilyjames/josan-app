@@ -25,7 +25,7 @@ export const EIL_BAUER = Object.freeze(['haeuser', 'kern', 'bew', 'bau-dok', 'ko
 
 /** Les intérieurs touchés, relus un par un avec une seule lecture des sources. */
 export async function einzelNach(K, u, { viele = null, quellen = null, merk = null } = {}) {
-  const innenViele = viele || (await import('./innenViele.js')).innenViele, E = K.EINZEL, o = { profil: K.profil, heute: K.heute, q: K.Q, quellen: quellen || K.IQ, ...(merk ? { merk } : {}) }
+  const innenViele = viele || (await import('./innenViele.js')).innenViele, E = K.EINZEL, o = { profil: K.profil, heute: K.heute, q: K.Q, quellen: quellen || K.IQ, ...(merk ? { merk } : {}), uhr: K.uhr, jetzt: () => new Date(K.jetzt).toISOString() }
   const eins = async (domaene, feld, ids) => {
     const da = ids.filter((x) => E[feld] && Object.hasOwn(E[feld], x)); if (!da.length) return E[feld]
     const v = await innenViele(domaene, o), neu = { ...E[feld] }
