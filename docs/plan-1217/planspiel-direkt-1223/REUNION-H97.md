@@ -103,7 +103,8 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - **MA-3 Meine Sachen, lot 1 : `c4/ma-sachen-1223` @ 05e0694e241 (PRÊT À RELIRE, RECETTE pas passée)**, base 630a1ddafe2. Profil, Anträge, Tank, Suche, Tutorial, cloche du Tausch : 17 défauts. Aucune clé, aucune migration. `prets/MA-3-SACHEN.md`.
 
 ## 13:10, A1-WOCHENPLAN : « Plan gesendet », branche courte pour la production
-- **`c4/fix-plan-gesendet-1223` @ 05af9a62c4f (PRÊT À RELIRE)**, base h96e 630a1ddafe2. Deux fichiers (`planSenden.js`, `nachweisSperre1213.js`) et un banc. Aucune clé, aucune migration.
+- **Suite, 14:10 : `c4/fix-plan-gesendet-1223` @ 0e834e73df1 (PRÊT À RELIRE), base h96i 7bed6130f5b** : une Schicht retenue (Nachweis échu) recevait quand même la copie envoyée quand le reste partait. `planSenden.js`, `planKopie.js`, un banc (3 rouges sur 4 avant, 4 verts après). Sans clé ni migration.
+- **`c4/fix-plan-gesendet-1223` @ 05af9a62c4f (en production avec h96i)**, base h96e 630a1ddafe2. Deux fichiers (`planSenden.js`, `nachweisSperre1213.js`) et un banc. Aucune clé, aucune migration.
 - Qui n'a plus que des Schichten retenues pour un Nachweis échu n'est plus marqué « Plan gesendet » à cause d'un jour passé. Et l'écran dit « Nachweis abgelaufen », plus « Abwesenheit genehmigt oder Schicht abgelehnt » (R15) : sans cela, la correction aurait montré la fausse raison plus souvent.
 - Banc `plan-gesendet-1223.test.js` : 3 rouges sur 7 avant, 7 verts après. Les 2 000 envois au hasard de RECETTE : 0 fausse marque, 0 oublié. 79 fichiers voisins, 684 verts à Berlin et en UTC, 1 rouge déjà présent sur 630a1ddafe2 (`b6bis-wa-leser-garde` : une ligne de `planspiel1215/host/plan1222/hand/handgriffe/plan.js` pas classée).
 - Pas joué : la suite entière, l'écran sur cette branche (vu sur la branche d'A1).
