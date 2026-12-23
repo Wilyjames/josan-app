@@ -1,11 +1,11 @@
 -- =============================================================================
--- 20261223130000 · C2-VITESSE-SERVEUR (23.12.2026) — la régression de team_anforderung_auto_erinnern (0,15 s → 15,7 s, toutes les heures).
+-- 20261223134000 · C2-VITESSE-SERVEUR (23.12.2026) — la régression de team_anforderung_auto_erinnern (0,15 s → 15,7 s, toutes les heures).
 -- CAUSE : v2_erinnerung_empfaenger_lauf (20261222160000, clé concept:v2_erinnerung_empfaenger_1222, allumée le 22.12.) comparait
 --   CHAQUE cloche de rappel ouverte à TOUTES les lignes de TOUTES les semaines du plan (cloches x lignes), et le nombre de cloches monte.
 -- ICI : la référence désigne d'abord sa semaine, puis sa Schicht (index schichten_woche_idx), puis seulement les lignes de cette Schicht
 --   (index schicht_zeilen_schicht_idx). Mêmes cloches retirées, même valeur rendue. Le reste du corps est inchangé, à l'octet.
 --   Aucune table, aucun index, aucun droit, aucune tâche modifiés ; security definer et search_path vide comme avant.
--- INVERSE : supabase/rollback/20261223130000_v2_erinnerung_lauf_schnell_1223_inverse.sql (le corps d'avant)
+-- INVERSE : supabase/rollback/20261223134000_v2_erinnerung_lauf_schnell_1223_inverse.sql (le corps d'avant)
 -- BANC : src/modules/v2/propagation/__tests__/erinnerung-lauf-schnell-1223-pglite.test.js
 -- =============================================================================
 

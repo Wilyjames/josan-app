@@ -1,4 +1,4 @@
-// C2-VITESSE-SERVEUR (23.12.2026) — 20261223130000 : l'ancien et le nouveau corps de v2_erinnerung_empfaenger_lauf rendent la même
+// C2-VITESSE-SERVEUR (23.12.2026) — 20261223134000 : l'ancien et le nouveau corps de v2_erinnerung_empfaenger_lauf rendent la même
 // valeur et retirent les MÊMES cloches, sur l'arbre entier des migrations. DONNÉES INVENTÉES.
 import fs from "node:fs";
 import path from "node:path";
@@ -6,7 +6,7 @@ import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../../__tests__/m2-s-droits/_welt.js";
 
-const M = "20261223130000_v2_erinnerung_lauf_schnell_1223";
+const M = "20261223134000_v2_erinnerung_lauf_schnell_1223";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const NEU = lies(`supabase/migrations/${M}.sql`), ALT = lies(`supabase/rollback/${M}_inverse.sql`);
 const sub = (k) => KONTEN[k].sub, WO = (i) => `W${i}-26`, KV = ["anna-a", "bernd-b", "frei-1", "frei-2"];
@@ -66,7 +66,7 @@ beforeAll(async () => {
 }, 600000);
 afterAll(async () => { if (W) await W.close(); });
 
-describe("20261223130000 · le passage horaire des rappels", () => {
+describe("20261223134000 · le passage horaire des rappels", () => {
   it("la base porte le nouveau corps ; l'inverse rend l'ancien ; mêmes droits, definer, search_path vide", async () => {
     const d = await def();
     expect(d.d).toContain("kandidat as materialized"); expect(d.s).toBe(true); expect(d.c).toBe('{"search_path=\\"\\""}');

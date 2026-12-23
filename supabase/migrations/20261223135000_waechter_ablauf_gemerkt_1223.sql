@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261223132000 · C2-VITESSE-SERVEUR (23.12.2026) — waechter_uhr_ticken ne recalcule plus tout le personnel quand rien n'a changé.
+-- 20261223135000 · C2-VITESSE-SERVEUR (23.12.2026) — waechter_uhr_ticken ne recalcule plus tout le personnel quand rien n'a changé.
 -- CAUSE : toutes les 5 minutes, jour et nuit, dokumente_ablauf_pruefen (étape ①) appelle mitarbeiter_planbar_setzen pour chaque Mitarbeiter
 --   qui a une pièce datée. C'est l'essentiel du temps du tick, et le résultat ne change presque jamais.
 -- ICI : waechter_ablauf_stempel_1223() résume TOUT ce que ce recalcul lit : personnel (fonctions, aktiv, planbar, gesperrte_funktionen),
@@ -8,7 +8,7 @@
 --   Tout le reste du passage tourne à chaque tick, comme avant : statut des pièces, alertes J-30 / J-7, cloches, journal.
 -- NOUVEAU : une table technique d'une ligne par tâche (waechter_gemerkt_1223), RLS sans policy, aucun droit pour les postes.
 --   Aucune donnée du métier, aucun droit existant, aucune tâche modifiés. dokumente_ablauf_pruefen passe à search_path vide.
--- INVERSE : supabase/rollback/20261223132000_waechter_ablauf_gemerkt_1223_inverse.sql (corps d'avant ; la table reste, plus personne ne la lit)
+-- INVERSE : supabase/rollback/20261223135000_waechter_ablauf_gemerkt_1223_inverse.sql (corps d'avant ; la table reste, plus personne ne la lit)
 -- BANC : src/__tests__/c2-vitesse-1223/waechter-ablauf-gemerkt-pglite.test.js
 -- =============================================================================
 
@@ -20,6 +20,15 @@ create table if not exists public.waechter_gemerkt_1223 (
 alter table public.waechter_gemerkt_1223 enable row level security;
 revoke all on table public.waechter_gemerkt_1223 from public, anon, authenticated;
 comment on table public.waechter_gemerkt_1223 is 'Technisch: wann eine Hintergrundaufgabe zuletzt vollständig gerechnet hat und mit welchem Stand der Eingaben. Keine Fachdaten.';
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is not null then   -- sans classe, la remise à zéro d'usine refuserait la table
+    insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+      ('waechter_gemerkt_1223', 'system', 'Technischer Merker der Hintergrundaufgaben (C2-VITESSE-SERVEUR, 23.12.2026) : keine Fachdaten, entsteht von selbst neu.', null, 0)
+    on conflict (tabelle) do nothing;
+  end if;
+end
+$kl$;
 
 create or replace function public.waechter_ablauf_stempel_1223()
 returns text language sql stable security definer set search_path = '' as $$
@@ -52,7 +61,7 @@ declare
   v_alerts int := 0;
   v_ev     bigint;
   v_ma_gesehen uuid[] := '{}';   -- PERF 30.11.2026 (20261130030000) : les Mitarbeiter déjà réévalués dans CE passage
-  v_stempel text := public.waechter_ablauf_stempel_1223();   -- 20261223132000 : tout ce que planbar lit, plus l'heure
+  v_stempel text := public.waechter_ablauf_stempel_1223();   -- 20261223135000 : tout ce que planbar lit, plus l'heure
   v_gleich  boolean := coalesce((select g.stempel = v_stempel from public.waechter_gemerkt_1223 g where g.aufgabe = 'ablauf'), false);
 begin
   -- DROITS-FUITES Ma-2 (06.11.2026), T4 Ma-6 : le texte de l'Einsatzleiter ne nomme JAMAIS le type.
@@ -113,7 +122,7 @@ begin
     -- ni ce que ce passage écrit (cloches, journal, erinnerungen), now() est celui de la transaction, et après
     -- le premier appel planbar / gesperrte_funktionen sont déjà à la valeur recalculée. Le déclencheur
     -- trg_60_planbar d'une pièce dont le statut change reste tel quel.
-    -- 20261223132000 : rien de ce que planbar lit n'a changé depuis le dernier passage complet → le recalcul rendrait la même valeur.
+    -- 20261223135000 : rien de ce que planbar lit n'a changé depuis le dernier passage complet → le recalcul rendrait la même valeur.
     if not v_gleich and (r.mitarbeiter_id is null or not (r.mitarbeiter_id = any (v_ma_gesehen))) then
       perform public.mitarbeiter_planbar_setzen(r.mitarbeiter_id);
       if r.mitarbeiter_id is not null then

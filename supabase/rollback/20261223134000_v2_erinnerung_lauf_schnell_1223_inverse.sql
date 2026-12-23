@@ -1,4 +1,4 @@
--- INVERSE de 20261223130000_v2_erinnerung_lauf_schnell_1223 : le corps de 20261222160000, à l'identique. Aucune donnée touchée.
+-- INVERSE de 20261223134000_v2_erinnerung_lauf_schnell_1223 : le corps de 20261222160000, à l'identique. Aucune donnée touchée.
 
 CREATE OR REPLACE FUNCTION public.v2_erinnerung_empfaenger_lauf(p_jetzt timestamp with time zone DEFAULT now())
  RETURNS jsonb

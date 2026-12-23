@@ -1,4 +1,4 @@
-// C2-VITESSE-SERVEUR (23.12.2026) — 20261223132000 : dokumente_ablauf_pruefen saute le recalcul de planbar quand rien de ce qu'il lit
+// C2-VITESSE-SERVEUR (23.12.2026) — 20261223135000 : dokumente_ablauf_pruefen saute le recalcul de planbar quand rien de ce qu'il lit
 // n'a changé. La même suite d'événements, ancien corps contre nouveau : même personnel, mêmes pièces, mêmes cloches chez trois
 // profils, même journal. DONNÉES INVENTÉES.
 import fs from "node:fs";
@@ -7,7 +7,7 @@ import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../m2-s-droits/_welt.js";
 
-const M = "20261223132000_waechter_ablauf_gemerkt_1223";
+const M = "20261223135000_waechter_ablauf_gemerkt_1223";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const NEU = lies(`supabase/migrations/${M}.sql`), ALT = lies(`supabase/rollback/${M}_inverse.sql`);
 const FN = [["100 SI"], ["150 SA", "100 SI"], ["300 SAS"], []];
@@ -65,7 +65,7 @@ beforeAll(async () => {
 }, 600000);
 afterAll(async () => { if (W) await W.close(); });
 
-describe("20261223132000 · le passage des pièces", () => {
+describe("20261223135000 · le passage des pièces", () => {
   it("droits : la table et le stempel sont fermés aux postes ; dokumente_ablauf_pruefen garde les siens, search_path vide", async () => {
     const t = (await q("select relrowsecurity r, has_table_privilege('authenticated', oid, 'select') s, has_table_privilege('anon', oid, 'select') a from pg_class where oid = 'public.waechter_gemerkt_1223'::regclass"))[0];
     expect(t).toEqual({ r: true, s: false, a: false });

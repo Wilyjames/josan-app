@@ -1,4 +1,4 @@
--- INVERSE de 20261223132000_waechter_ablauf_gemerkt_1223 : le corps d'avant de dokumente_ablauf_pruefen. La table technique et la fonction du stempel restent, sans lecteur.
+-- INVERSE de 20261223135000_waechter_ablauf_gemerkt_1223 : le corps d'avant de dokumente_ablauf_pruefen. La table technique et la fonction du stempel restent, sans lecteur.
 
 CREATE OR REPLACE FUNCTION public.dokumente_ablauf_pruefen()
  RETURNS jsonb

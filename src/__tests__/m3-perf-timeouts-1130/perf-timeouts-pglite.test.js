@@ -114,8 +114,8 @@ describe("⓪ la pose de 20261130030000", () => {
     //   (comme en Production) — rejouée après la re-pose, elle rend l'état d'avant l'aller-retour. Sans elle : rien.
     const N5 = path.join(process.cwd(), "supabase", "migrations", "20261213500300_n5_waisen_vorfilter.sql");
     if (fs.existsSync(N5)) await W.db.exec(fs.readFileSync(N5, "utf8"));
-    // C2-VITESSE-SERVEUR (23.12) : 20261223132000 suit de même pour dokumente_ablauf_pruefen (search_path vide, recalcul sauté sans changement)
-    const V3 = path.join(process.cwd(), "supabase", "migrations", "20261223132000_waechter_ablauf_gemerkt_1223.sql");
+    // C2-VITESSE-SERVEUR (23.12) : 20261223135000 suit de même pour dokumente_ablauf_pruefen (search_path vide, recalcul sauté sans changement)
+    const V3 = path.join(process.cwd(), "supabase", "migrations", "20261223135000_waechter_ablauf_gemerkt_1223.sql");
     if (fs.existsSync(V3)) await W.db.exec(fs.readFileSync(V3, "utf8"));
     for (const [k, [, n, a]] of Object.entries(ALT)) expect((await md5von(n + a)).m, `${k} re-posé`).toBe(vor[k]);
   }, 120000);
