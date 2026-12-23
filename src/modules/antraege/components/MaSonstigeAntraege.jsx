@@ -20,7 +20,7 @@ import { weekEinsaetze } from "../../../lib/woche.js";
 // n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
 // autorite unique — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";
-import { useSonstigeAntraege } from "../hooks.js"; import { tauschSchichten } from "../tauschSchichten.js"; import { heuteIso } from "../../../lib/dates.js"; import { auditFix1208An } from "../../ma/auditFix1208.js";   // ma-audit-fix-1208 : B2 (N, N+1, N+2, dès aujourd'hui), CONFORT 6 (clé)
+import { useSonstigeAntraege } from "../hooks.js"; import { tauschSchichten } from "../tauschSchichten.js"; import { antragWorum } from "../sonstigeKurz.js"; import { heuteIso } from "../../../lib/dates.js"; import { auditFix1208An } from "../../ma/auditFix1208.js";   // ma-audit-fix-1208 : B2 (N, N+1, N+2, dès aujourd'hui), CONFORT 6 (clé)
 import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
   schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
@@ -314,7 +314,9 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, weeks = null, n
         <label className="lbl fbreit">{tt("Grund / Wunsch")}{f.typ === "tausch" ? " *" : ""}
           <textarea className="inp ta" rows={2} value={f.grund} onChange={(e) => patch({ grund: e.target.value })} /></label>
         <label className="lbl fbreit">{tt("Dokument (optional)")}
-          <input ref={fRef} type="file" accept="image/*,application/pdf" className="inp"
+          {/* MA-3 (23.12) : le champ natif parlait la langue du navigateur (« Choose File ») ; le bouton de la maison, comme Urlaub. */}
+          <button type="button" className="btn-ghost sm" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { if (fRef.current) fRef.current.click(); }}>{tt(datei ? "Andere Datei wählen" : "Foto / PDF auswählen")}</button>
+          <input ref={fRef} type="file" accept="image/*,application/pdf" hidden
             onChange={async (e) => { const x = e.target.files && e.target.files[0]; if (!x) return;
               try { setDatei(await prepFile(x, 1400)); } catch (err) { toast && toast(tt(err.message), "err"); } }} />
           {datei && <span className="fns">📎 {datei.name}</span>}</label>
@@ -533,6 +535,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, weeks =
                         les séparer. `data-status` porte la clé, jamais le mot
                         traduit — aucun changement visuel. */}
                     <span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span></div>
+                  {antragWorum(a, mitarbeiter) && <div className="kf-item-z" data-testid="antrag-worum"><span>{antragWorum(a, mitarbeiter)}</span></div>}{/* MA-3 (23.12) : quelle Schicht, avec qui, demandé quand */}
                   {a.grund && <div className="kf-item-g">{a.grund}</div>}{a.typ === "vorschuss" && vorschussAbzugText(a) && <div className="kf-item-g" data-testid="ma-vorschuss-abzug">✂ {vorschussAbzugText(a, new Date(), tt)}</div>}{/* M1.ba-01 (12.11) : ce qui est retenu, et quand le reste est dû (antraege/logic.js vorschussAbzugText) */}
                   {a.bearbeitungNotiz && <div className="kf-item-g">📝 {a.bearbeitungNotiz}</div>}
                   {/* 03.09.2026 — « entfallen » SANS SON MOTIF ne dirait rien :
