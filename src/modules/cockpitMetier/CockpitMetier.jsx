@@ -6,8 +6,7 @@
 //  lecture de plus). Chiffres : logik.js (la file existante, ses droits).
 // ============================================================
 import { useMemo } from "react";
-import { tt } from "../../i18n.js"; import GeleseneZahl from "../gemeinsam/GeleseneZahl.jsx";   // C4 23.12 : une source tombée → « – », pas 0
-import { tt } from "../../i18n.js"; import { zahlenUngewiss } from "../../lib/planUngelesen.js";
+import { tt } from "../../i18n.js"; import { zahlenUngewiss } from "../../lib/planUngelesen.js"; import GeleseneZahl from "../gemeinsam/GeleseneZahl.jsx";   // C4 23.12 : une source tombée → « – », pas 0
 import { isoDay } from "../../lib/dates.js";
 import { useMeineTodos } from "../todo/hooks.js";
 import { istMetier, metierKennzahlen, faelligeAufgaben } from "./logik.js";

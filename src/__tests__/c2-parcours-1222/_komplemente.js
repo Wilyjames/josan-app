@@ -556,6 +556,12 @@ export const Z5_NEUER_MA = Object.freeze({
     Object.freeze(["const abgesagt=useMemo(()=>absagePruefer({msgs,week,statusMap:best.statusMap,maIdVon:(n)=>(maByName(data.stammdaten,n)||{}).id}),[msgs,week,best.statusMap,data.stammdaten]);", ""]),
     Object.freeze(["entfallen,frage,tt,weiter,abgesagt});const schutzMengeP", "entfallen,frage,tt,weiter});const schutzMengeP"]),
     Object.freeze(["ziele,frage,tt,weiter,abgesagt});const schutzZusatzP", "ziele,frage,tt,weiter});const schutzZusatzP"]),
+    // lot 11 : Material, Lager & Bestand
+    Object.freeze(["zahlOderStrich(invK.artikel,QUELLE.material)", "invK.artikel"]),
+    Object.freeze(["zahlOderStrich(invK.draussen,QUELLE.material)", "invK.draussen"]),
+    Object.freeze(["zahlOderStrich(invK.unterMindest,QUELLE.material)", "invK.unterMindest"]),
+    Object.freeze(["zahlOderStrich(euro(invK.wert),QUELLE.material", "euro(invK.wert"]),
+    Object.freeze(["oderLuecke(\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\",QUELLE.material)", "\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\""]),
     Object.freeze(["week,ziele,tt,vor,abgesagt});", "week,ziele,tt,vor});"]),
     Object.freeze(["x.st===\"bestaetigt\"&&!abgesagt({name:clean(altName),maId:altMaId},bi,d,pi))||null:null;", "x.st===\"bestaetigt\")||null:null;"]),
     Object.freeze(["<KannNichtMarke absage={abgesagt({name:nmC,maId:effektiveZelle(pd).maId},bi,d,pi)}/>", ""]),

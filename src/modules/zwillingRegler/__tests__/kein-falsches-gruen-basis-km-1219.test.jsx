@@ -122,12 +122,13 @@ describe("③ KILOMETER du Wochenrückblick", () => {
   });
 });
 
+import { vorMa3Zeilen } from "../../../__tests__/_ma3-nicht-gelesen-1223.js";
 // A4 (23.12) : ressourcen:zuweisen_ab_heute_1223 — deux compléments nommés de FahrzeugBedarf.jsx, retirés mot pour mot avant la comparaison.
 const ohneAbHeute = (s) => [' import { abHeute } from "../../../lib/abHeute1223.js";', " const b = abHeute(roh);   // ressourcen:zuweisen_ab_heute_1223 (AUS : l'objet reçu)"].reduce((t, k) => t.split(k).join(""), s).replace("const zuordnen = async (roh, v) => {", "const zuordnen = async (b, v) => {");
 describe("④ clé AUS · chaque fichier touché, ligne à ligne contre la prod", () => {
   for (const d of [KARTE, KM]) it(d, () => {
     const alt = prod(d).split("\n");
-    const neu = ohneAbHeute(lies(d)).split("\n");
+    const neu = vorMa3Zeilen(d, ohneAbHeute(lies(d))).split("\n");
     expect(neu.length).toBe(alt.length);
     neu.forEach((l, i) => { if (l !== alt[i]) expect(/keinFalschesGruen|basisNull|BASIS_NULL/.test(l), `ligne ${i + 1}`).toBe(true); });
   });
