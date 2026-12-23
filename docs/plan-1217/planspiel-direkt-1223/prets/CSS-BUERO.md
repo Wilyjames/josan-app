@@ -1,5 +1,27 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
+## PRÊT, lot 16 (1906 chez tous les profils, deux clics) : `c4/app-css-buero-1223` @ e4be6ad43d6 (contient les lots 1 à 15)
+Base : h96l @ a265c4b333c. `menues.js`, `kommRahmen.css`, un outil (`scripts/css-messung-1223/klicks.mjs`). Aucune clé, aucune migration.
+
+1. **1906, tous les profils, clair et sombre** : 1104 vues mesurées. Aucun bouton étiré par une carte, aucun bouton sous le rond de Josan.
+2. Anfragen en sombre : « Dringend » et « 2 dringend » étaient illisibles (contraste 1,54 et 1,37). Corrigé.
+3. Le bas de page (bande du Zwilling, pilotage, Josan) attend 0,7 s et paraît une fois la page posée. Rentabilität 0,33 → 0,13, Auditmappe 0,24 → 0.
+4. **Deux clics au plus**, compté pour les 15 profils depuis leur écran d'arrivée (menu, puis onglet) :
+
+| Profils | Pas à deux clics |
+|---|---|
+| Material, Fuhrpark, LN-Büro, Statistik, Projektmanager, Kraftstoff, Lohn, QM | rien |
+| Unterkunft, Fahrgemeinschaft | Abwesenheiten |
+| Verwaltung | Anträge, Abwesenheiten |
+| Administrator, Geschäftsführung, Teamleiter, Einsatzleitung | WhatsApp, Bestätigungen, Durchführung, Anträge, Abwesenheiten |
+
+   Une seule cause : « Kommunikation » ouvre Team en plein écran, menu caché. Il faut « Zurück », puis l'onglet : trois clics.
+   **Question au Chef** : deux de ses ordres se contredisent. Le 11.11., Team s'ouvre en plein écran, menu caché. Aujourd'hui, deux clics au plus. Proposition : garder le plein écran et mettre ces écrans en petits liens à côté de « Zurück ». Rien n'est changé sans son oui.
+
+**Image** : `buero-dringend-1906-avant-apres.jpg`.
+**Tests** sur ce sha : 235 fichiers, 3176 verts, 0 rouge. Écartés, rouges aussi sur h96l sans mes lots : `audit-schirm-rendu`, `neu-unten-1221`, `app-kopplung`, `mz-1218`, `stufe-v1`. Pas joué dans ma machine : `ln-band-chromium`.
+**Pas joué** : la suite entière, Safari, un vrai écran.
+
 ## PRÊT, lot 15 (fenêtres ouvertes, 1906, clair et sombre) : `c4/app-css-buero-1223` @ 680fbca72f0 (contient les lots 1 à 14)
 Base : h96l @ a265c4b333c. `menues.js`, `josanStil.js` (Fuhrpark), une couleur dans `EntlastenFalte.jsx`. Aucune clé, aucune migration.
 
