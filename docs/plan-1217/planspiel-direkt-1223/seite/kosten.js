@@ -27,7 +27,7 @@ const KOSTEN = (() => {
   const kostenNie = () => !Z.geldFehlt || Z.geldFehlt.some(t => /^Kosten.*nicht gelesen/.test(t));
   /* Warum eine Entfernung fehlt: „nicht gelesen“ heißt es nur, wenn die Quelle wirklich nicht gelesen ist. Sonst steht da, was in der App noch einzutragen ist. */
   const LU = Z.kmLuecken || null, ohneStart = new Set(((LU || {}).personen || []).map(p => Z.p[+String(p).slice(1)])), ohneAdr = new Set((LU || {}).orte || []);
-  const wegFehlt = (p, b) => (!LU || !LU.gelesen ? { kurz: 'Entfernung nicht gelesen', grund: 'Die Tankanfragen oder die gemessenen Strecken sind nicht gelesen.' }
+  const wegFehlt = (p, b) => (!LU ? { kurz: 'Entfernung nicht gelesen', grund: 'Für diese Person und diese Baustelle gibt es keine Tankanfrage und keine gemessene Strecke' } /* eine ältere App schickt den Grund nicht mit */ : !LU.gelesen ? { kurz: 'Entfernung nicht gelesen', grund: 'Die Tankanfragen oder die gemessenen Strecken sind nicht gelesen.' }
     : { kurz: 'Entfernung fehlt', grund: [ohneAdr.has(b) && 'für die Baustelle ist keine Adresse eingetragen', ohneStart.has(p) && 'für die Person ist keine Adresse eingetragen'].filter(Boolean).join(', und ') || 'die Strecke ist noch nicht gemessen, und niemand hat für sie eine Tankanfrage gestellt' });
   const wegFehltT = (p, b) => { const w = wegFehlt(p, b); return w.kurz + ': ' + w.grund.replace(/\.$/, '') + '.'; };
   /* Fahrzeit: immer geschätzt, nach der Regel der App (Tempo und Puffer kommen mit den Daten) ; ein anderes Tempo ist deine Annahme. Ohne Regel: nicht gelesen.
