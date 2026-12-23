@@ -81,3 +81,22 @@ La branche contient maintenant la tête c4/app-entiere-tete-1223 (e4797485c75). 
    - Termin suivant : 1 e-mail, 1 pièce, le PDF de la Freigabe à l'octet ; ensuite plus rien.
 - **Vu dans l'app montée, 1440 et 390** (images `6-…`) : refus sur le trou, boîte, « Abbrechen » ; « Jetzt freigeben » en 390 seulement. Avec la clé `zwilling:mein_fokus_1208` retirée du banc, sinon l'écran n'apparaît pas (voir l'inventaire).
 - **Tests, UTC, sur la branche réunie :** 290 fichiers, 3 870 tests, 1 rouge : `ueberwachung-r8.test.js`. Il vient de la tête, pas de ce lot : `register.js:53` cite `ZwillingAuftraege.jsx:24`, l'appel y est à la ligne 33. Bancs du lot aussi verts à Berlin. **Pas joués :** suite entière, vrai Microsoft, écran V2 « Ausführung der Entscheidungen » avec un ordre LN.
+
+## Lot 7 · le oui du « LN-Versand » (repris de P5, défaut trouvé par RECETTE) · efc083ad591 · PRÊT
+**Le défaut :** le oui donné pour l'adresse A valait encore après le passage à l'adresse B ; le lundi, 2 LN partaient seuls vers B.
+**Oui, le oui valait « pour toujours »**, et le bouton « Gesehen, automatisch senden » ne le disait pas assez.
+
+**Après :**
+1. **La base annule le oui** dès que change : An, CC, BCC, Absender (Zuständig, Vertretung), Termin (jour, heure, rythme, période, pause, « sofort »), ou l'envoi coupé ou rallumé. Quel que soit le chemin d'écriture. Un changement dans « Standard » annule le oui des seuls projets qui en dépendent. Revenir à l'ancienne valeur ne rend pas le oui. Réenregistrer la même valeur, changer un texte ou le rappel ne l'annule pas.
+2. L'écran et la cloche disent « Neu bestätigen, weil Empfänger (An) geändert wurde. »
+3. **Deux boutons, expliqués avant le clic** : « Ja für diese Woche (2 LN) » vaut seulement pour les LN de la liste, dans leur version ; un LN libéré ensuite attend un nouveau oui. « Ja, auch künftig » : les suivants partent sans autre question.
+4. Avant le clic, la liste montre aussi l'Absender, la Vertretung et le Termin. Si un réglage change pendant que la liste est ouverte, le oui est refusé.
+5. La boîte avant la Freigabe (lot 5) tient compte du oui « für diese Woche ».
+
+**À poser ensemble, dans cet ordre :** migration `20261223440000` (corrigée en place, posée nulle part ; inverse mis à jour), Edge `ln-mail`, app. Elle remplace celle de `c4/app-mail-ln-1223` @ cda03d08355 : **ne plus poser l'ancienne**. La requête `scripts/p5-mail-ln-1223/2-nach-der-pose.sql` attend maintenant 4 colonnes. Sans clé, comme P5 l'avait voulu : c'est une protection.
+**À savoir :**
+- Une adresse marquée « abwesend » laisse partir l'envoi de la Vertretung sans nouveau oui : elle était montrée avant le clic.
+- Un envoi en échec attend lui aussi le nouveau oui si un réglage a changé entre-temps.
+
+**Tests :** l'essai de RECETTE est devenu un banc ; je l'ai réécrit d'après sa description, son fichier n'est pas dans les branches que j'ai regardées. 9 cas neufs, dont 5 rouges sans la correction. `p5-mail-ln-1223-pglite` 27 verts, UTC et Berlin. Tout `lnVersand` avec PGlite (272) : 2 rouges, deux anciens essais qui changeaient un réglage après le oui ; ils confirment maintenant de nouveau, rejoués verts. Écran dans Chromium, 390 et 1440 : 6 verts. L'assemblage libérer → Ja → Termin repasse. Voisins et gardes : 1 509, 1 rouge, celui de la tête (`ueberwachung-r8`). Les bancs PGlite sont hors de la suite : lancés avec une configuration à part, hors du dépôt. **Pas joués :** suite entière, vrai Microsoft, staging, types Deno.
+Images : `7-…` dans `compte4/captures/p4-ln-auto/`.
