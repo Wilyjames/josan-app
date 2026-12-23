@@ -5,6 +5,14 @@ import { frageLesen, tagAus, andereWoche, finde, imSatz, flach } from '../frage.
 describe('la phrase', () => {
   it('« Was brennt heute? »', () => { for (const t of ['Was brennt heute?', 'was brennt', 'Wo brennt es gerade?', 'Was ist heute dringend?']) expect([t, frageLesen(t)]).toEqual([t, { art: 'brennt' }]) })
   it('« Wer kann einspringen? »', () => { for (const t of ['Wer kann einspringen?', 'Wer kann am Freitag in Musterstadt einspringen?', 'Wer springt ein?', 'Gibt es Ersatz?']) expect([t, (frageLesen(t) || {}).art]).toEqual([t, 'einspringen']) })
+  it('« Wer kann … übernehmen? » : un poste, un lieu ou un jour doit être dit', () => {
+    expect(frageLesen('Wer kann am 23.12.2026 die 325 BÜP in Testdorf BÜ übernehmen?')).toMatchObject({ art: 'einspringen', nurOffen: true })
+    for (const t of ['Wer kann diese Aufgabe heute übernehmen?', 'Wer übernimmt die Kosten?', 'Wer kann übernehmen?']) expect([t, frageLesen(t)]).toEqual([t, null])
+    for (const t of ['Was ist heute meins?', 'Was ist meins?']) expect([t, frageLesen(t)]).toEqual([t, { art: 'liegt' }])
+  })
+  it('un nombre de personnes ou d’articles : jamais la pièce de la ville, l’app répond', () => {
+    for (const t of ['Wer ist heute abwesend?', 'Wer ist diese Woche abwesend?', 'Wie viele Personen sind heute untergebracht?', 'Wer braucht ein Bett?', 'Was muss nachbestellt werden?', 'Welche Fahrzeuge sind in der Werkstatt?', 'Welche Schichten sind noch nicht bestätigt?', 'Wie viel Material ist im Lager?']) expect([t, frageLesen(t)]).toEqual([t, null])
+  })
   it('« Was passiert, wenn … ausfällt? » garde seulement qui ou quoi', () => {
     expect(frageLesen('Was passiert, wenn Mia Beispiel morgen ausfällt?')).toEqual({ art: 'wenn', wer: 'mia beispiel' }); expect(frageLesen('Wenn das Fahrzeug XX-YZ 12 kaputt geht?')).toEqual({ art: 'wenn', wer: 'xx yz 12' })
     expect(frageLesen('Was passiert, wenn Mia Beispiel am 24.12. ausfällt?')).toEqual({ art: 'wenn', wer: 'mia beispiel' })

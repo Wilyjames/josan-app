@@ -10,7 +10,7 @@
 //                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */ import { useEffektPlan, kompassNachEffekt } from "../../zwillingRegler/conceptReste/listen.js"; /* Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier */
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import WarumZahl from "../../smart/components/WarumZahl.jsx"; import { herkunftGewinn } from "../../../lib/smart/herkunftZahlen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { stammZielFuer } from "../stammZiel.js"; /* VT2609 #26 (M1.ba-02) : la ligne vise la personne — posé sur une ligne existante, des bancs citent GfCockpit.jsx par numéro de ligne */ import { useEffektPlan, kompassNachEffekt } from "../../zwillingRegler/conceptReste/listen.js"; /* Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import GfKette from "../../zwillingRegler/verhalten/GfKette.jsx"; import RessourcenKarte from "../../autopilotRessourcen/RessourcenKarte.jsx"; /* AUTO-RES (14.12) : la carte des Ressourcen chez la GF, je_bereich d'AUTO (zwilling:autopilot_1214 + autopilot:res_1214 ; AUS : rien) */   /* Z1 HF3 annexe 5 (13.12) : la chaîne et ses exceptions (zwilling:modul_verhalten_1213 + Leitstand) — AUS : rien */
 import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
 import { useQuery } from "@tanstack/react-query"; import { lvCockpitLesen, lvCockpitStand, LV_COCKPIT_QK } from "../../projekte/lvCockpit.js";   // lv-lose L3
@@ -533,7 +533,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
             <div className="kf-lt-b frei"><span className="lbl">{tt("Erlöse")}</span><b>{geld(k.erloese)}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{ohneLohn ? tt("nicht gemessen") : geld(k.kostenGesamt)}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("Gewinn")}</span>
-              <b className={"koo-zahl" + (geldStumm || ohneLohn ? "" : (k.gewinn >= 0 ? " pos" : " neg"))}>{ohneLohn ? tt("nicht gemessen") : geld(k.gewinn)}</b></div>
+              <b className={"koo-zahl" + (geldStumm || ohneLohn ? "" : (k.gewinn >= 0 ? " pos" : " neg"))}>{ohneLohn ? tt("nicht gemessen") : geld(k.gewinn)}</b></div><WarumZahl machen={() => herkunftGewinn(k, { geldStumm, ohneLohn })} titel="Gewinn" druckAuf=".koo-zahl" />
           </div>
           {k.posten.length > 0 && (
             <div className="kf-lt-betraege koo-betraege">

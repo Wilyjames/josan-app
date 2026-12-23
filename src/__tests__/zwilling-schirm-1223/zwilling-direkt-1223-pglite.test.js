@@ -50,6 +50,23 @@ it("« heute für dich getan » : mes Abläufe d'abord, le bureau compté entier
   await karte({ "zwilling:mein_fokus_1208": "an" }); const a = (await ruf(p, "zwilling_schirm_getan_heute()")).fuer_dich; await karte({ "zwilling:mein_fokus_1208": "aus" }); const b = (await ruf(p, "zwilling_schirm_getan_heute()")).fuer_dich; expect(a).toBeLessThan(60); expect(b).toBeGreaterThanOrEqual(60); await karte({}); await q("update public.profiles set droles = $2 where id = $1", [id(p), droles]);
 });
 
+it("« Heute passiert » dit sur quoi : chantier, véhicule, maison, personne ; jamais un identifiant, un nom de personne seulement chez les siens et à la direction", async () => {
+  const lies = async (k) => JSON.parse((await q("select value from public.app_state where key = $1", [k]))[0].value), m = (await lies("app:stammdaten")).mitarbeiter[0], f = (await lies("state:fuhrpark")).fahrzeuge[0], u = (await lies("state:unterkunft")).unterkuenfte[0];
+  const F = [["mensch", "D4.verwaltung.schulung", { ma: m.id }], ["beide", "D1.app.wocheAnlegen", { maId: m.id, baustelle: "Testdorf BÜ" }], ["auto", "fuhrpark.ablauf.flotte", { id: f.id }], ["haus", "unterkunft.ablauf.haus", { id: u.id }], ["nichts", "D4.phasec.lnBuero", { id: "x-1", baustelle: "00000000-0000-4000-8000-000000000001" }], ["paie", "DL.netz.vorschuss", { maId: m.id }]];
+  await db.exec("begin");
+  try {
+    for (const [s, a, e] of F) await q("insert into public.zwilling_auftraege (schluessel, geste, ablauf, stufe, status, ausgefuehrt_am, entwurf) values ($1, 'aufgabe.anlegen', $2, 4, 'ausgefuehrt', now() + interval '1 minute', $3::jsonb)", ["z5o-" + s, a, J(e)]);
+    const T = (await q("select ablauf a, profile p from public.zwilling_schirm_traeger($1::text[])", [F.map((x) => x[1])])).reduce((o, x) => ({ ...o, [x.a]: x.p || [] }), {}); let mit = 0, ohne = 0;
+    for (const p of BUERO) {
+      await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: id(p), role: "authenticated" })]); const meine = (await q("select public.zwilling_konto_profile($1) p, public.zwilling_regler_leitung($1) is not null l, public.app_state_lesbar('app:stammdaten') s, public.app_state_lesbar('state:fuhrpark') f, public.app_state_lesbar('state:unterkunft') u", [id(p)]))[0];
+      const r = (await q("select public.zwilling_schirm_auftraege_steuerung('heute') r"))[0].r.liste, von = (s) => (r.find((x) => x.schluessel === "z5o-" + s) || {}).objekt, darf = (a) => meine.s && (meine.l || T[a].some((x) => meine.p.includes(x)));
+      expect(von("mensch"), p).toBe(darf("D4.verwaltung.schulung") ? m.name : null); expect(von("beide"), p).toBe(darf("D1.app.wocheAnlegen") ? `${m.name}, Testdorf BÜ` : "Testdorf BÜ"); expect(von("auto"), p).toBe(meine.f ? `${f.name}, ${f.kennzeichen}` : null);
+      expect(von("haus"), p).toBe(meine.u ? u.name : null); expect(von("nichts"), p).toBeNull(); expect(r.some((x) => x.schluessel === "z5o-paie"), p).toBe(false); if (darf("D4.verwaltung.schulung")) mit++; else ohne++;
+    }
+    expect(mit).toBeGreaterThan(0); expect(ohne).toBeGreaterThan(0);
+  } finally { await db.exec("rollback"); }
+});
+
 it("pult : la forme de Z2, égale aux fonctions d'aujourd'hui, profil par profil ; les vrais comptes", async () => {
   await ruf("chefin", "zwilling_bereich_stopp_setzen('komm', 'Probe')"); await q("insert into public.netz_motor_stufen (art, element, aktion, stufe, gewollt, schutz) values ('ablauf', 'z5_probe', 'alle', 2, 2, null), ('ablauf', 'monatsabschluss_lohn', 'alle', 0, 0, null), ('ablauf', 'vorschuss', 'alle', 0, 0, null), ('signal', 'z5_signal', 'alle', 2, 2, null), ('ablauf', 'z5_probe', 'starten', 1, 1, null) on conflict do nothing");
   let refus = 0;

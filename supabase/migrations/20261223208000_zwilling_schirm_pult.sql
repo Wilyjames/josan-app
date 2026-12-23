@@ -3,10 +3,56 @@
 -- L'effet d'un niveau suit la Probe du pupitre du Planspiel (niveau de l'Ablauf, plafond de chaque étape) : il lui faut les ordres par étape.
 --   bereiche : autopilot_stufen_lesen() · netz : niveaux de l'ancien Netz, aktion « alle », direction seulement comme netz_zwilling_verlauf, sans les
 --   signaux (ils peuvent porter un identifiant) · woche : TOUS les ordres créés depuis lundi 00:00 à Berlin, comptés par Ablauf, étape, niveau, état ·
---   heute : exécutés ou défaits aujourd'hui, compte vrai, 30 lignes, et wartet_ja · verlauf : les 20 derniers réglages « autonomie ».
+--   heute : exécutés ou défaits aujourd'hui, compte vrai, 30 lignes avec `objekt` (sur quoi, en mots), et wartet_ja · verlauf : les 20 derniers réglages « autonomie ».
 -- Une sous-partie fermée ou tombée = null, nommée dans pult.nicht_gelesen. Sans la paie. STABLE. zwilling_schirm_steuerung_lesen() sans argument : inchangée.
 -- Inverse : supabase/rollback/20261223208000_zwilling_schirm_pult_inverse.sql
 -- =============================================================================
+-- sur quoi un ordre a agi, en mots : le chantier du brouillon, le véhicule, la maison, la personne. Aucun identifiant ne sort ; null = on ne le sait pas, ou ce compte n'a pas à le voir.
+-- Droits d'aujourd'hui : un nom ne vient que d'une clé que ce compte lit lui-même (app_state_lesbar) ; celui d'une personne, en plus, seulement si l'Ablauf est à l'un de mes métiers
+-- ou si je suis la direction (« wer ist krank » ne regarde pas tout le bureau).
+create or replace function public.zwilling_schirm_objekte(p_ids uuid[])
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare
+  ich uuid := public.zwilling_schirm_konto();
+  v_meine text[] := public.zwilling_konto_profile(ich);
+  v_leitung boolean := public.zwilling_regler_leitung(ich) is not null;
+  v_ding jsonb := '{}'::jsonb;
+  v_mensch jsonb := '{}'::jsonb;
+  v jsonb;
+begin
+  if coalesce(cardinality(p_ids), 0) = 0 then return '{}'::jsonb; end if;
+  begin
+    if public.app_state_lesbar('app:stammdaten') then
+      v := (select a.value::jsonb -> 'mitarbeiter' from public.app_state a where a.key = 'app:stammdaten');
+      select coalesce(jsonb_object_agg(m ->> 'id', btrim(m ->> 'name')), '{}'::jsonb) into v_mensch from jsonb_array_elements(case when jsonb_typeof(v) = 'array' then v else '[]'::jsonb end) m where coalesce(m ->> 'id', '') <> '' and coalesce(btrim(m ->> 'name'), '') <> '';
+    end if;
+  exception when others then v_mensch := '{}'::jsonb; end;
+  begin
+    if public.app_state_lesbar('state:fuhrpark') then
+      v := (select a.value::jsonb -> 'fahrzeuge' from public.app_state a where a.key = 'state:fuhrpark');
+      select v_ding || coalesce(jsonb_object_agg(m ->> 'id', concat_ws(', ', nullif(btrim(m ->> 'name'), ''), nullif(btrim(m ->> 'kennzeichen'), ''))), '{}'::jsonb) into v_ding from jsonb_array_elements(case when jsonb_typeof(v) = 'array' then v else '[]'::jsonb end) m where coalesce(m ->> 'id', '') <> '';
+    end if;
+  exception when others then null; end;
+  begin
+    if public.app_state_lesbar('state:unterkunft') then
+      v := (select a.value::jsonb -> 'unterkuenfte' from public.app_state a where a.key = 'state:unterkunft');
+      select v_ding || coalesce(jsonb_object_agg(m ->> 'id', btrim(m ->> 'name')), '{}'::jsonb) into v_ding from jsonb_array_elements(case when jsonb_typeof(v) = 'array' then v else '[]'::jsonb end) m where coalesce(m ->> 'id', '') <> '' and coalesce(btrim(m ->> 'name'), '') <> '';
+    end if;
+  exception when others then null; end;
+  return coalesce((
+    with a as (select z.id, z.ablauf, case when jsonb_typeof(z.entwurf) = 'object' then z.entwurf else '{}'::jsonb end e from public.zwilling_auftraege z where z.id = any (p_ids) and not public.zwilling_schirm_lohn(z.ablauf)),
+         t as (select x.ablauf, x.profile from public.zwilling_schirm_traeger(array(select distinct a.ablauf from a)) x)
+    select jsonb_object_agg(y.id, y.objekt) from (
+      select a.id, nullif(concat_ws(', ',
+        case when v_leitung or coalesce(t.profile ?| v_meine, false) then coalesce(v_mensch ->> (a.e ->> 'maId'), v_mensch ->> (a.e ->> 'mitarbeiterId'), v_mensch ->> (a.e ->> 'ma'), v_mensch ->> (a.e ->> 'id')) end,
+        coalesce(v_ding ->> (a.e ->> 'fahrzeugId'), v_ding ->> (a.e ->> 'fahrzeug'), v_ding ->> (a.e ->> 'unterkunftId'), v_ding ->> (a.e ->> 'id')),
+        case when jsonb_typeof(a.e -> 'baustelle') = 'string' and a.e ->> 'baustelle' !~* '^[0-9a-f]{8}-[0-9a-f-]{27}$' then nullif(btrim(a.e ->> 'baustelle'), '') end), '') objekt
+        from a left join t on t.ablauf = a.ablauf) y where y.objekt is not null), '{}'::jsonb);
+end;
+$$;
+revoke all on function public.zwilling_schirm_objekte(uuid[]) from public, anon, authenticated;
+grant execute on function public.zwilling_schirm_objekte(uuid[]) to service_role;
+
 create or replace function public.zwilling_schirm_auftraege_steuerung(p_was text)
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare
@@ -22,9 +68,11 @@ begin
   end if;
   return (
     with r as materialized (select a, greatest(a.ausgefuehrt_am, a.rueckgaengig_am) am from public.zwilling_auftraege a
-                             where (a.ausgefuehrt_am >= v_tag or a.rueckgaengig_am >= v_tag) and not public.zwilling_schirm_lohn(a.ablauf))
+                             where (a.ausgefuehrt_am >= v_tag or a.rueckgaengig_am >= v_tag) and not public.zwilling_schirm_lohn(a.ablauf)),
+         t as materialized (select * from r order by r.am desc, (r.a).id limit 30),
+         o as materialized (select public.zwilling_schirm_objekte(array(select (t.a).id from t)) o)
     select jsonb_build_object('zahl', coalesce((select jsonb_object_agg(s.status, s.n) from (select (r.a).status, count(*) n from r group by 1) s), '{}'::jsonb),
-      'liste', coalesce((select jsonb_agg(public.vernetzung_auftrag_zeile(t.a) order by t.am desc, (t.a).id) from (select * from r order by r.am desc, (r.a).id limit 30) t), '[]'::jsonb),
+      'liste', coalesce((select jsonb_agg(public.vernetzung_auftrag_zeile(t.a) || jsonb_build_object('objekt', o.o ->> (t.a).id::text) order by t.am desc, (t.a).id) from t, o), '[]'::jsonb),
       'wartet_ja', (select count(*) from public.zwilling_auftraege w where w.status = 'wartet_ja' and not public.zwilling_schirm_lohn(w.ablauf))));
 end;
 $$;

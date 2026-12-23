@@ -5,5 +5,8 @@ import { ART, STAND } from "./katalog.js";
 const E = (id, domaene, satz, ansicht) => Object.freeze({ id, domaene, art: ART.FRAGE, satz, ansicht, familie: null, auftrag: null, stand: STAND.GEPLANT });
 export const FRAGEN_NEU = Object.freeze([
   E("qm-f7", "qualitaet", "Wie steht die DB-Erklärung (R1 bis R17)?", "qmcockpit"),
+  // Zwei Zählfragen des Alltags (Messung C4-ABNAHME-2): Josan hielt sie für einen Auftrag.
+  E("plan-f11", "planung", "Wie viele Baustellen haben wir diese Woche?", "plan"),
+  E("pers-f9", "personen", "Wie viele Mitarbeiter haben wir?", "stamm"),
   E("ma-f10", "mitarbeiter", "Wie mache ich etwas in der App?", null),
 ]);

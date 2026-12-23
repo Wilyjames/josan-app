@@ -1,5 +1,5 @@
 // JOSAN · Fragen des Katalogs : LEISTUNGSNACHWEISE (ln-f1 … ln-f6). Les statuts sont ceux du LN-Management (lnManagementListe), les dossiers ceux de l'écran (lnWarteschlange), les Scans ceux du Postfach (postfachRechnen).
-import { lnManagementListe, grundLabel } from "../../../../../modules/ln/management.js";
+import { lnManagementListe, lnBaustellenboxen, boxenBilanz, grundLabel } from "../../../../../modules/ln/management.js";
 import { lnWarteschlange, dossierDarfRaus } from "../../../../../modules/ln/dossier.js";
 import { postfachRechnen } from "../../../../../modules/ln/postfachLage.js";
 import { isoDay } from "../../../../dates.js";
@@ -31,7 +31,10 @@ export const LN = {
       const da = alle.filter((e) => e.iso < x.heute), offen = da.filter((e) => e.lnStatus === "angefordert"), spaeter = alle.length - da.length, abgelehnt = da.filter((e) => e.lnStatus === "abgelehnt").length;
       const pruefen = da.filter((e) => !["angefordert", "abgelehnt", "akzeptiert"].includes(e.lnStatus)).length;   // eingereicht oder unterschrieben, noch nicht angenommen: gezählt wie im LN-Management; das Radar der Lage (lnLeistungOhneNachweis) zählt nach Schichten und Dossiers und kann abweichen
       const dazu = [abgelehnt ? `${abgelehnt} abgelehnt` : "", pruefen ? `${pruefen} noch zu prüfen` : ""].filter(Boolean).join(" und "), zurueck = dazu ? `, dazu ${dazu}` : "";
-      const grenze = spaeter ? `${zahlWort(spaeter, "Tag ist", "Tage sind")} heute oder später und ${spaeter === 1 ? "zählt" : "zählen"} noch nicht als fehlend.` : null;
+      // Der Schirm zählt unter „Fehlend“ Baustellen, auch mit Tagen, die erst kommen : dieselbe Funktion, damit beide Zahlen erklärt sind.
+      const kaesten = x.f.baustelle || x.f.kunde || x.f.auftrag || z.art !== "woche" ? 0 : wochenIn(x, z).reduce((n, w) => n + boxenBilanz(lnBaustellenboxen(w, x.q.lnMagazin.lnState || {}, x.sd, x.q.lnMagazin.dokumente)).ohneLn, 0);
+      const spaet = spaeter ? `${zahlWort(spaeter, "Tag ist", "Tage sind")} heute oder später und ${spaeter === 1 ? "zählt" : "zählen"} noch nicht als fehlend.` : "";
+      const grenze = [spaet, kaesten ? `Der Zähler „Fehlend“ im LN-Management zählt Baustellen, auch mit kommenden Tagen: ${kaesten}.` : ""].filter(Boolean).join(" ") || null;
       if (!da.length) return satz(`${z.wort}${ORT(x)}: Es fehlt noch nichts, die Schichten kommen erst.`, [], { ziel: LNZ, grenze });
       return satz(offen.length ? `${z.wort}${ORT(x)}: ${zahlWort(offen.length, "Leistungsnachweis fehlt", "Leistungsnachweise fehlen")} von ${da.length}${zurueck}.` : `${z.wort}${ORT(x)}: Es fehlt kein Leistungsnachweis${zurueck}.`,
         offen.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.sakra ? `, zuständig: ${e.sakra}` : ", kein Verantwortlicher im Plan"}`, ziel: LNZ })), { ziel: LNZ, grenze });

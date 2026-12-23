@@ -39,9 +39,9 @@ describe("l'écran branché", () => {
   }, 60000);
   it("la clé du geste AUS : aucun bouton qui écrit, le Weg se lit et mène à l'écran", async (ctx) => {
     if (C.grund) return ctx.skip();
-    await p.evaluate(() => { window.__hand = false; }); await auf("chefin"); await zeile("posten-nordhafen"); expect(await p.locator(NEHMEN).count()).toBe(0); expect(await text()).toMatch(/Such dir einen Weg aus und trag ihn selbst ein/); expect(await p.locator("[data-geste=zne-oeffnen]").first().innerText()).toBe("Selbst einteilen");
+    await p.evaluate(() => { window.__hand = false; }); await auf("chefin"); await zeile("posten-nordhafen"); expect(await p.locator(NEHMEN).count()).toBe(0); expect(await text()).toMatch(/Die App trägt Wege hier noch nicht selbst ein/); expect(await p.locator("[data-geste=zne-oeffnen]").first().innerText()).toBe("Selbst einteilen");
     // la raison, puis l'endroit, puis les Wege
-    const y = (s) => p.locator(s).first().evaluate((e) => e.getBoundingClientRect().top); expect(await y("[data-anker='zne.von-hand']")).toBeLessThan(await y("[data-geste=zne-oeffnen]")); expect(await y("[data-geste=zne-oeffnen]")).toBeLessThan(await y(".zne-weg")); await p.evaluate(() => { delete window.__hand; });
+    const y = (s) => p.locator(s).first().evaluate((e) => e.getBoundingClientRect().top); expect(await y("[data-anker='zne.von-hand']")).toBeLessThan(await y("[data-geste=zne-oeffnen]")); expect(await y("[data-geste=zne-oeffnen]")).toBeLessThan(await y("[data-anker='zne.wege']")); await p.click("[data-anker='zne.wege'] > summary"); expect(await p.locator(".zne-weg:visible").count()).toBe(2); expect(await text()).toMatch(/Tom Beispiel springt ein, B-JO 123 kommt dazu\s+8 Std\. gerettet, morgen/); await p.evaluate(() => { delete window.__hand; });
   }, 60000);
   it("décidée ailleurs, elle disparaît ici", async (ctx) => {
     if (C.grund) return ctx.skip();
@@ -55,7 +55,7 @@ describe("l'écran branché", () => {
   it("un dossier seul, pour « Mein digitaler Zwilling » : le même Weg et le même bouton, chez celui qui décide seulement", async (ctx) => {
     if (C.grund) return ctx.skip();
     const oeffne = (a, b) => p.evaluate(([x, y]) => window.__dossier(x, y), [a, b]);
-    await oeffne("einsatzleiter", "posten-nordhafen"); await p.waitForSelector(".zne"); expect(await p.locator(".zne-fall").count()).toBe(1); expect(await text()).toMatch(/Mehrkosten\s+für dein Profil nicht sichtbar/);
+    await oeffne("einsatzleiter", "posten-nordhafen"); await p.waitForSelector(".zne"); expect(await p.locator(".zne-fall").count()).toBe(1); await p.click("[data-anker='zne.wege'] > summary"); expect(await text()).toMatch(/Mehrkosten\s+für dein Profil nicht sichtbar/);
     await p.click(NEHMEN); expect(await p.evaluate(() => window.__z.wahl.schichten[0].bau)).toBe("Nordhafen"); await p.click("#ja"); await p.waitForFunction(() => window.__z.erledigt === 1);
     for (const [a, b] of [["fuhrpark", "posten-nordhafen"], ["einsatzleiter", "aufgabe-1"]]) { await oeffne(a, b); await p.waitForSelector("#rahmen", { state: "attached" }); expect(await p.locator(".zne").count()).toBe(0); }
   }, 60000);
