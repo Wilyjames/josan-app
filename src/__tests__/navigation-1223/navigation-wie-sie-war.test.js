@@ -10,4 +10,10 @@ describe("la navigation reste comme elle était", () => {
     const css = lies("modules/telPremium/t3-zentrale.css"), seite = css.split("}").filter((x) => /\.side(?![\w-])/.test(x.split("{").slice(0, -1).join("{")));
     expect(seite.filter((x) => /translateY|grid-template-columns:\s*repeat\(2|inset:\s*auto 0 0 0|88dvh/.test(x)).map((x) => x.trim().slice(0, 120))).toEqual([]);
   });
+  // 23.12., 19:29 : deux accents graves dans un commentaire coupaient le texte CSS ; la feuille ne se chargeait plus et l'app ne s'ouvrait pas.
+  it("chaque feuille de src/styles/refonte se charge et rend du texte", async () => {
+    const alle = import.meta.glob("../../styles/refonte/*.js"), kaputt = [];
+    for (const [n, lade] of Object.entries(alle)) { try { const m = await lade(); for (const [k, v] of Object.entries(m)) if (/_CSS$/.test(k) && typeof v !== "string") kaputt.push(`${n} ${k}`); } catch (e) { kaputt.push(`${n} ${String(e.message).slice(0, 80)}`); } }
+    expect(Object.keys(alle).length).toBeGreaterThan(20); expect(kaputt).toEqual([]);
+  });
 });
