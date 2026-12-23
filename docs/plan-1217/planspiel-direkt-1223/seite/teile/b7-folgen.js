@@ -4,7 +4,7 @@
    o = der betrachtete Weg (oder null = ohne Handeln) · g = die Übernahme dieses Weges, wenn es sie gibt. Zustand: x offen · v gerechnet · w läuft · ok geregelt */
 function abhaengig(o, g, st) {
   if (!o) return [['Posten', 'x', stdM(st) + ' sind nicht besetzt.'], ['Fahrt', 'x', 'Niemand fährt.'], ['Leistungsnachweis', 'x', 'Ohne Schicht gibt es keinen Nachweis.'], ['Rechnung', 'x', stdM(st) + ' fehlen auf der Rechnung.']];
-  if (o.x.statisch) return [['Handgriff der App', g ? 'w' : 'v', g ? 'übernommen: ' + g.wort() : 'Der Rechenkern rechnet dafür keine Stunden.']];
+  if (o.x.statisch) return [['Handgriff der App', g ? 'w' : 'v', g ? 'übernommen: ' + g.wort() : 'Die App rechnet dafür keine Stunden.']];
   /* Der Stand jeder Bedingung kommt aus derselben Prüfung wie überall (NEHMEN): vor der Übernahme die Prüfung des Weges, danach die der Übernahme, mit deinen Annahmen.
      Aus dem Zustand einer Bedingung wird der Zustand der Abhängigkeit: erfüllt → geregelt (vor der Übernahme: gerechnet) · offen, fehlt oder gescheitert → offen. */
   const B = g && !g.verfallen ? NEHMEN.lage(g).B : NEHMEN.bedingungen(o, null), RG = { ok: 0, w: 1, f: 2, x: 3 };

@@ -7,7 +7,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 |---|---|---|---|
 | MA-1 | tête `c4/ma-tete-1223b` (h96g) | conducteur : la bonne date et « fährt nicht mit » | ses lignes MANQUE |
 | MA-2 | bouton « Sturm » hors écran, son tableau | signatures et photos sans réseau | ses lignes MANQUE |
-| MA-3 | lot 3 poussé (34 FAIT, 11 MANQUE) | gestes à 414 et 768 : faits | réserve : « Lectures lentes et tombées » |
+| MA-3 | lot 4 poussé : lectures tombées (6f2d6daaf43) | 35 FAIT, 12 MANQUE | INFO-STANDARD : Abrechnungen, Anträge, Tank, Chat |
 | MA-TELEFON | f37676075ce puis R11 | heure du geste « vor Ort », file d'attente au bureau | installation et vieux téléphones |
 | MA-RECETTE | verdict sur `c4/ma-tete-1223b` | les 23 écrans jamais ouverts | deuxième tour après chaque lot |
 | CSS-BUERO | ordre du Chef : cartes dans une rangée, garde-fou | 1906 et sombre, tous les profils | fenêtres ouvertes |
@@ -61,6 +61,23 @@ Chacun lit INFO-STANDARD.md (sept questions par ligne, une cause = une ligne, le
 | Deux clics au plus : tous les menus du téléphone | CSS-TELEFON |
 | Le compte avant / après, module par module | RECETTE (bureau), MA-RECETTE (Mitarbeiter) |
 
+## ORDRE DU CHEF, 23.12 : ohne Sperre kein Blockieren (liste des 16 endroits : `planspiel-direkt-1223/prets/C2-SPERRE.md`)
+
+Un Nachweis échu ou absent n'écarte quelqu'un que si la Sperre est activée. Sans elle : un rappel, orange, « erneuern », jamais « gesperrt » ni « darf nicht ». **Exception : un Führerschein échu bloque toujours.** C2-SPERRE corrige le calcul ; chaque fenêtre corrige les mots et les couleurs de ses écrans, avec `sperreFrage1223.js` (`sperreAktiv`, `sperrSatz`, `erinnerungSatz`) quand la branche `c2/sperre-1223` est réunie.
+
+| N° de la liste, ou texte trouvé en plus | Fenêtre |
+|---|---|
+| 1 envoi du plan, 2 cellule et liste « frei », 5 propositions, 6 Machbarkeit : les mots à l'écran | A1 |
+| `einsatzsteuerung/components/AssistentPanel.jsx` (396, 443) et `einsatzsteuerung/logic.js` (613) : « ⛔ », « nicht planbar als » seulement si la Sperre est activée | A1 |
+| 3 Schichttausch, `antraege/components/TauschPruefung1213.jsx` (55, 110) : « Tausch gesperrt » | A3 |
+| 7 écran `PlansperreJeFunktion.jsx`, 13 prévision des échéances (`lib/vorschauAblauf.js` et ses lecteurs), 15 tuile rouge de la Verwaltung (`koordination/logic.js`) | A3, avec C2-SPERRE (lots 3 et 5) |
+| `VerwaltungBereich.jsx` (299, 795, 1266, 1667), `verwaltung/logic.js` (424), `StammdatenSchirm.jsx` (196), `regimeVorschau.js` | A3 |
+| Cloches `verwaltung/repository.js` (2669, 2695, 2699) « nicht mehr planbar », `koordination/repository.js` (2105, 2156), 16 cloches du serveur | A5 pour les mots, C2-SPERRE pour le serveur (lot 6) |
+| Fuhrpark, Fahrgemeinschaft : Führerschein échu reste un refus ; tout autre papier du conducteur, non. Führerschein absent et TÜV : la question est chez COORD2, ne rien changer avant | A4 |
+| 14 `maHeute/maKette.js` (111) « deine Schicht fällt weg » | MA-1 |
+| 8 à 12 Planspiel, ville, maisons | C2-SPERRE (compte 2) |
+| 15 (la part du Zwilling) `zwillingRegler/verhalten/personalZwilling.js`, `q2/notationFakten.js` ; liste « Was jetzt bei dir liegt », Zwilling-Steuerung, Smart, Josan | Z2, branche `c4/sperre-worte-1223` |
+
 ## Réserve (prendre la première ligne libre, écrire son nom)
 
 | Travail | Pris par |
@@ -69,10 +86,10 @@ Chacun lit INFO-STANDARD.md (sept questions par ligne, une cause = une ligne, le
 | Une semaine de Lohn, du Nachweis à la clôture (lecture et affichage seulement) : messages, états, impressions | A5 (13:55), fait : 455be54904d |
 | Une Baustelle entière, de la Projektanfrage à la Rechnung : chaque passage d'un écran à l'autre, rien à taper deux fois | C2-BAUSTELLE-GANZ (compte 2, 13:17) |
 | Un nouveau Mitarbeiter, de l'invitation à sa première Schicht finie, au téléphone | Z5 (compte 4), 12:52 UTC |
-| Lectures lentes et tombées : chaque écran avec le serveur coupé, « nicht gelesen » jamais montré comme 0 | MA-3 (compte 4), 12:56 UTC |
+| Lectures lentes et tombées : chaque écran avec le serveur coupé, « nicht gelesen » jamais montré comme 0 | MA-3 (compte 4) : app du Mitarbeiter et points communs du bureau faits (6f2d6daaf43) ; reste par module dans prets/MA-3-SACHEN.md, lot 4 |
 | Droits : 16 profils × tous les écrans, aucun bouton vers une porte fermée, aucun 403 en console | C2-ROLLEN16 (compte 2, 13:17) |
 | Textes : mots techniques, français ou anglais restés dans l'app, umlauts, dates et nombres allemands | S2-HANDELN (compte 4), 14:10 |
-| Clavier et lecteur d'écran au bureau : Tab, Esc, focus, noms des boutons | Z0-SOCLE (compte 4), 13:05 UTC |
+| Clavier et lecteur d'écran au bureau : Tab, Esc, focus, noms des boutons | Z0-SOCLE (compte 4), 13:05 UTC · poussé c4/app-tastatur-1223 @ bd37980a975 |
 | Deux personnes modifient la même chose en même temps : plan, Antrag, LN, Fahrzeug | MA-TELEFON (compte 4), 13:08 UTC, fait : inventaire MA-TELEFON lignes 45 à 47, lot 3 |
 | Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | S1 (compte 4), 13:12 UTC |
 | Changement d'année : KW 53, 31.12. et 01.01., Schicht de nuit, Urlaub reporté, clôture de décembre | C2-JAHRESWECHSEL (compte 2, 13:17) |

@@ -116,7 +116,7 @@ const gut = await probe('test-10', process.argv[2], async (T) => {
   await T.tu('eTab:7', 500);
   const Sc = await T.js(() => document.getElementById('tafelR').innerText);
   T.pruefe('Schalter: an + aus + andere = alle ; die bewusst ausgeschalteten sind gezählt', D.key.an + D.key.aus + D.key.andere === D.key.n && Sc.includes('Schalter · ' + de(D.key.n)) && Sc.includes(`${D.key.aus} Schalter sind bewusst aus`), `${D.key.an} an, ${D.key.aus} aus`);
-  T.pruefe('Stufen des Netzes und die Uhr stehen mit Datum da', Sc.includes('Stufen des Netzes') && Sc.includes('letzter Durchgang') && Sc.includes(`Fassung`) && Sc.includes('Geld läuft nicht von allein'));
+  T.pruefe('Stufen des Netzes und die Uhr stehen mit Datum da', Sc.includes('Wie viel er selbst darf') && Sc.includes('letzter Durchgang') && Sc.includes('Zuletzt geändert') && Sc.includes('Geld läuft nicht von allein'));
   await T.zeig('#tafelR'); await T.bild('schalter-und-uhr');
   // E · Rechte
   await T.tu('profil:el'); await T.tu('einstAlle:0', 500);
