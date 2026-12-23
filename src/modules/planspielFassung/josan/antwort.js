@@ -8,6 +8,7 @@
 import { faelleVon, fallVon, fallZurSchicht, siehtGanzes, beiDir } from './stadt.js'
 import { finde, imSatz, tagAus, andereWoche, plusTage } from './frage.js'
 import { zahlAntwort } from './zahlen.js'
+import { wasJetzt } from '../../../lib/assistent/wissen/fragen/folgen.js'
 import { erfahrungSatz, entschiedenAntwort } from './gedaechtnis.js'
 
 const L = (x) => (Array.isArray(x) ? x : []), ein = (l) => [...new Set(l.filter(Boolean))], T = (iso) => { const [j, m, t] = iso.split('-'); return `${t}.${m}.${j}` }
@@ -128,7 +129,8 @@ function zahlF(q, b) {
   const r = zahlAntwort(q.id, b); if (!r) return null
   const knopf = r.fall ? [offnen({ fall: r.fall }, 'Im Planspiel öffnen')] : r.haus ? [offnen({ haus: r.haus, ...(r.raum ? { raum: r.raum } : {}) }, 'Im Planspiel öffnen')] : []
   if (r.zahl == null) return fertig([satz(`Diese Zahl ist gerade ${/^(nicht|für)/.test(r.grund) ? r.grund : 'nicht gelesen'}.`)], knopf)
-  return fertig([satz(r.satz), ...r.dinge.map((d) => ({ text: '', block: 'fakten', karte: { name: d.n, pastille: '', zeile: d.k } })), ...L(r.karten).map((k) => ({ text: '', block: 'fakten', karte: { name: k.name, pastille: k.pastille, zeile: k.zeile } })), ...(r.regel ? [grenze(r.regel)] : []), ...(r.mehr ? [grenze(`${zahl(r.mehr, 'weiterer Eintrag steht', 'weitere Einträge stehen')} im Planspiel.`)] : []), ...(r.fehlt ? [grenze(`Nicht gelesen: ${r.fehlt.join(', ')}. Die Zahl kann höher sein.`)] : [])], knopf)
+  const jetzt = r.zahl ? wasJetzt(q.id, { gemessen: true, zeilen: [r.zahl] }, b.k === 'ad' ? 'master' : b.k === 'gf' ? 'chefin' : null) : []
+  return fertig([satz(r.satz), ...karten(jetzt, 'was_jetzt'), ...r.dinge.map((d) => ({ text: '', block: 'fakten', karte: { name: d.n, pastille: '', zeile: d.k } })), ...L(r.karten).map((k) => ({ text: '', block: 'fakten', karte: { name: k.name, pastille: k.pastille, zeile: k.zeile } })), ...(r.regel ? [grenze(r.regel)] : []), ...(r.mehr ? [grenze(`${zahl(r.mehr, 'weiterer Eintrag steht', 'weitere Einträge stehen')} im Planspiel.`)] : []), ...(r.fehlt ? [grenze(`Nicht gelesen: ${r.fehlt.join(', ')}. Die Zahl kann höher sein.`)] : [])], knopf)
 }
 
 /**
