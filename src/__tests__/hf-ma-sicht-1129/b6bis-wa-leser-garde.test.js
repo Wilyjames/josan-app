@@ -81,6 +81,7 @@ export const LESER = {
   "src/modules/diagnose/components/DiagnoseView.jsx": [1, "nom", "useUnbestaetigt → rueck.js"],
   "src/modules/durchfuehrung/repository.js": [1, "objet", "l.463 glockeFuerMaGesendet + maId (②)"],
   "src/modules/einsatzsteuerung/aviseNurOffen.js": [1, "nennt", "commentaire"],
+  "src/modules/einsatzsteuerung/components/BaustelleKarte.jsx": [2, "nom", "23.12 (A1, baustelle:karte_1223) : letzterVersand (préfixe « <tag>_ », typeof string), la semaine est-elle déjà partie ; ne rend aucune clé"],
   "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx": [12, "nom", "planSendenLage / letzterVersand (préfixe « <tag>_ », typeof string) / planAnAlleSenden"],
   "src/modules/einsatzsteuerung/personen.js": [1, "nennt", "commentaire"],
   "src/modules/einsatzsteuerung/planSenden.js": [58, "objet", "23.12 (A1) : + 1 ligne, les destinataires calculés avant la question « Nachweis abgelaufen » passent state:wa ENTIÈRE à planSendenLage ; écrit « # » (waMaIdEintraege) ; lit par waMaIdGesendet / waMaIdWoche (zellUrteil, zelleBestaetigbar, schichtFreigegeben, glockeFuerMaGesendet) ; le reste par la clé par nom ou le préfixe « <tag>_ » (nichtGesendeteSchichten, waZelleGesendet, letzterVersand, waPersonGesendet) ; waSicht copie la carte"],
