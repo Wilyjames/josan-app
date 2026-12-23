@@ -116,6 +116,21 @@ export const A5_APP = Object.freeze([
 export const A2_APP = Object.freeze([
   Object.freeze(["else if(z.view===\"ln\"&&z.unteransicht)setLnZiel({key:\"\",weekTag:z.weekTag||null,unteransicht:z.unteransicht,t:Date.now()});", ""]),
 ]);
+// A3-PERSONAL (23.12, c4/app-a3-personal-1223) : corrections SANS clé des comptes d'accès (état non lu, délai dépassé), d'une saisie refusée et du motif dans la
+// cloche d'une demande ; prouvées par a3-konten-1223, a3-abwesenheit-1223 et motiv-nur-berechtigt-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
+export const A3_APP = Object.freeze([
+  Object.freeze(["import { adminMitFrist, passwortUnsicher, kontoFristText, kontenMitStand } from \"../modules/verwaltung/einladung.js\";", "import { adminMitFrist } from \"../modules/verwaltung/einladung.js\";"]),
+  Object.freeze(["adminMitFrist(supabase.functions.invoke(\"admin-accounts\",{body}),undefined,kontoFristText(body.action));", "adminMitFrist(supabase.functions.invoke(\"admin-accounts\",{body}));"]),
+  Object.freeze(["kontenMerken(kontenSchl,kontenMitStand(d))", "kontenMerken(kontenSchl,d.profiles||[])"]),
+  Object.freeze(["            <td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.statusUnbekannt?tt(\"Stand nicht gelesen\"):p.confirmed?", "            <td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.confirmed?"]),
+  Object.freeze(["</div></td><td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.statusUnbekannt?tt(\"Stand nicht gelesen\"):p.confirmed?", "</div></td><td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.confirmed?"]),
+  Object.freeze(["catch(e){if(e&&e.frist)await passwortUnsicher({frage,tt,email:acc.email,temp});else toast&&toast(e.message,\"warn\");}", "catch(e){toast&&toast(e.message,\"warn\");}"]),
+  Object.freeze(["    if(neu!==normalisieren(wert)&&onSpeichern)Promise.resolve(onSpeichern(neu)).then(ok=>{if(ok===false)setText(extern);},()=>{});};", "    if(neu!==normalisieren(wert))onSpeichern&&onSpeichern(neu);};"]),
+  Object.freeze(["import { antragGlockenMotiv, antragGlockenEmpfaenger, antragGlockeAuch,", "import { antragGlockenEmpfaenger, antragGlockeAuch,"]),
+  Object.freeze(["+antragGlockenMotiv(an,typ,payload.grund)+glockeNz,", "+(payload.grund?` — ${payload.grund}`:\"\")+glockeNz,"]),
+  Object.freeze([":\"\"}${grund?` — ${ttFor(L,\"Grund steht im Antrag\")}`:\"\"}`,", ":\"\"}${grund?`: ${grund}`:\"\"}`,"]),
+  Object.freeze(["text:grund?msgA.text.replace(/ — [^—]*$/,()=>`: ${grund}`):msgA.text,ziel:{tab:\"antr\"}", "text:msgA.text,ziel:{tab:\"antr\"}"]),
+]);
 // A6-LEITUNG (23.12, c4/app-a6-leitung-1223) : corrections SANS clé de Trend, Monat & Statistik, Kosten & Erlöse et Wochenbilanz, prouvées par a6-leitung-1223/.
 // Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const A6_APP = Object.freeze([
@@ -174,7 +189,7 @@ export function vorParcours(pfad, quelle, { p7 = true } = {}) {
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A2_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A2_APP, ...A3_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

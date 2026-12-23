@@ -120,12 +120,12 @@ async function kontoGesten({ invoke, liste = () => [], listeHaengt = false }) {
   const stand = { busy: [], toasts: [], konten: null, listen: 0, fehler: null };
   const koerperAdmin = schnitt("const callAdmin=async(body)=>{", "const accOf=");
   const koerperInvite = schnitt("const inviteMA=async(m)=>{", "\n  // ====");
-  const fabrik = new Function("supabase", "demoOn", "demoAdmin", "sd", "adminAntwortFehler", "adminMitFrist", "setKonten", "setKontenFehler",
+  const fabrik = new Function("supabase", "demoOn", "demoAdmin", "sd", "adminAntwortFehler", "adminMitFrist", "kontoFristText", "kontenMitStand", "setKonten", "setKontenFehler",
     "toast", "tt", "useEffect", "isAdmin", "darfEinladen", "setBusyK", "logEreignis", "verlaufAkteur", "location",
     "drole", "kontenMerken", "kontenCacheBinden", "kontenAusCache", "klartextBreit", "einladungSatz", "versandTon",   // 04.11.2026 · AUD-D01-G1-012 : la liste gardée 60 s ; T44 I1 : klartextBreit (fehler:klartext_breit, AUS = le texte tel quel)
     `${koerperAdmin};\n${koerperInvite};\nreturn { callAdmin, inviteMA, loadKonten };`);
   const g = fabrik({ functions: { invoke: (name, { body }) => { if (body.action === "list") { stand.listen++; if (listeHaengt) return new Promise(() => {}); return Promise.resolve({ data: { profiles: liste() } }); } return invoke(body); } } },
-    false, null, {}, async (e) => e, ef.adminMitFrist, (k) => { stand.konten = typeof k === "function" ? k(stand.konten) : k; /* 11.11.2026 (lot C, C1) : une relecture ratée garde la liste déjà lue ; jamais lue → [] */ }, (f) => { stand.fehler = f; },
+    false, null, {}, async (e) => e, ef.adminMitFrist, ef.kontoFristText, ef.kontenMitStand, (k) => { stand.konten = typeof k === "function" ? k(stand.konten) : k; /* 11.11.2026 (lot C, C1) : une relecture ratée garde la liste déjà lue ; jamais lue → [] */ }, (f) => { stand.fehler = f; },
     (t, art) => stand.toasts.push([t, art]), (s) => s, () => {}, true, true, (b) => stand.busy.push(b),
     () => Promise.resolve(), () => ({ name: "Master Probe", rolle: "master" }), { origin: "http://bank" },
     "master", (_k, l) => l, () => {}, () => null, (await modul("../../lib/klartextBreit.js")).klartextBreit, MAIL.einladungSatz, MAIL.versandTon);
