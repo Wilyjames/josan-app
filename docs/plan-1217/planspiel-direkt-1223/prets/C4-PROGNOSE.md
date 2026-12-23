@@ -1,4 +1,4 @@
-FINI · Bauer `kom` + prévisions datées · c4/direkt-prognose-1223 @ 9860a5e7c55 · égalité 3/3 · 12 à 31 ms (base du banc)
+FINI · Bauer `kom` + prévisions datées · c4/direkt-prognose-1223 @ f05faab2aec · égalité 3/3 · 12 à 31 ms (base du banc)
 
 ## 1. Bauer `kom` → Z_kom
 - `direkt/bauer/kom.js` ; égal au script d'origine (joué tel quel dans le test) sur trois mondes inventés : semaine courante, nuit du Nouvel An (KW 53), été.
@@ -58,57 +58,46 @@ La chaîne entière produit les entrées ; les scripts d'origine du bus lisent e
 - `c2/direkt-optimum-1223` et `c2/direkt-kern-1223` se contredisent dans `simkern/index.js` ; pour l'essai, la version de kern a été gardée aux endroits en conflit.
 - `r1-welten.mjs` de K8 garde son nom ; le mien s'appelle maintenant `r1-schreibprobe.mjs`.
 
-## Gardien de la chaîne (tenu à jour) · état du 23.12.2026, 02:00 UTC
-Outil : `scripts/planspiel-direkt-1223/kette-waechter.mjs` (c4/direkt-prognose-1223 @ 9860a5e7c55). Il demande `skript-bank.mjs` : il se joue dans la réunion. Arbre jetable : h96 f032e84fca6 + réunion compte 4 2b68168045a + lauf bd67202eb52 + kern 2e4bf574f2c + rechte 74fdb375a65 + les autres lots `direkt-*-1223` ; 73 modules. Les têtes de lauf, kern et rechte sont plus récentes que celles demandées.
+## Gardien de la chaîne (tenu à jour) · état du 23.12.2026, réunion 82815eddc7f
+Outil : `scripts/planspiel-direkt-1223/kette-waechter.mjs` (c4/direkt-prognose-1223 @ f05faab2aec), à jouer dans la réunion. Arbre jetable : h96 77d1bd000a4 + réunion compte 4 82815eddc7f + host 5d5cace7ea9 + rechte e2500c4c7c1 ; lauf bd67202eb52 et kern 7970681594c sont déjà dedans. 75 modules.
 
 | Monde (direction) | Finis | Un passage |
 |---|---|---|
-| Semaine courante | 73/73 | 27,6 s, puis 20,6 et 20,9 s |
-| Nouvel An | 73/73 | 25,5 s |
-| Sans plan | 73/73 | 19,1 s |
-| Aucun véhicule | 73/73 | 28,8 s |
-| Base sans données | 29 finis, 5 en échec, 39 non lancés | 8,3 s |
+| Semaine courante | 75/75 | 26,8 s, puis 19,5 et 19,8 s |
+| Nouvel An | 75/75 | 24,1 s |
+| Sans plan | 75/75 | 17,3 s |
+| Aucun véhicule | 75/75 | 24,2 s |
+| Base sans données | 31 finis, 5 en échec, 39 non lancés | 8,1 s |
 
-Aucune valeur malade (NaN, Infinity) dans ces cinq mondes.
+- Aucune valeur malade. Droits vérifiés à chaque passage. Durées du banc, deux essais à la fois.
+- **Les plus lents** : 1er passage `bau` 5,0 s, `szenen` 4,8 s, `quellen` 3,2 s ; ensuite `szenen` 5,0 s, `bau` 2,7 s, `profilstand` 2,3 s.
+- **Base sans données** : les cinq échecs disent « nicht gelesen », aucun ne plante : `appstand`, `woche` (C2-PLAN-QUELLEN), `einzel` (C2-PS-INTERIEURS-3), `vergangen` (C2-LUECKEN-A), `lnGeld` (K2).
+- **Profils** : `chefin` et `master` 75 finis ; les 13 autres 73 finis et 2 « für dein Profil nicht sichtbar » (`einst_pult`, `netzv`). Les échecs de `motoren3`, `einst_pult`, `einst`, `stunde` et `folgen` notés avant ne se reproduisent plus.
+- La page reçoit maintenant ses données pour les 15 profils. À d056505f05e, l'hôte retenait tout pour 13 profils : `Z_einst` manquait et `host/protokoll.js:24` l'exige.
 
-**Les plus lents** : 1er passage `bau` 6,0 s, `szenen` 4,7 s, `quellen` 3,2 s ; ensuite `szenen` 5 s, `bau` 3,6 s, `profilstand` 2,3 s. Durées du banc (base dans le même processus), pas celles de la vraie base.
+### Ce qui sort vraiment vers la page : UN montant, chez les 14 profils que l'hôte traite comme sans droit
+Épreuve : `kette-waechter.mjs … geld <profil>`. La vraie scène de l'hôte (`host/buehne.js` + `host/antrieb.js`) parle à une fausse page, et chaque message envoyé est fouillé. Sorties : 1 = un montant, 2 = rien à trouver avant le filtre (épreuve vide), 3 = l'hôte n'envoie rien.
+- **Reste** : `d3.kern.welt.betten.unterkuenfte[].kostenMonat`, le loyer mensuel des logements. `direkt/ohneBetraege.js` ne connaît pas ce champ. Aucun usage trouvé dans `planspielFassung`, `plan1222` ni les sources de la page. **Au lot host.**
+- **Correction essayée dans l'arbre jetable** (à d056505f05e, pas commitée), dans `kern2`, juste après `...kern,` : 0 montant pour `einsatzleiter` et `master`.
+  `...(kern.welt?.betten?.unterkuenfte ? { welt: { ...kern.welt, betten: { ...kern.welt.betten, unterkuenfte: kern.welt.betten.unterkuenfte.map((u) => felder(u, ['kostenMonat'])) } } } : {}),`
+- Tout le reste est retiré par `fuerProfil` : 4 à 22 endroits avant le filtre selon le profil, 1 après.
+- `master` a le droit dans l'app (`v2/ziel/rahmen.js:20`), mais l'hôte lui retire les montants (`direkt/ich.js`) : voulu par le lot host.
+- Les montants restent dans les résultats intermédiaires, en mémoire du navigateur ; ils viennent des lectures permises au compte.
+- **Limites** : un montant converti (en milliers, en pour cent) n'est pas reconnu ; les réponses de Josan et des gestes ne passent pas par cette scène et ne sont pas fouillées.
 
-**Droits au-delà de 60 clés : corrigé, confirmé** dans la chaîne entière, pour les 15 profils (« Rechte geprüft: true »).
-
-**Base sans données** : les cinq échecs disent tous « nicht gelesen », aucun ne plante. Les 39 autres attendent leur résultat.
-| Module | Ce qu'il dit | À |
+### Les écritures pendant une lecture : ce n'est pas le direct
+Essai (monde `dienst`, `chefin` et `fuhrpark`) : les lectures de l'app seule d'abord, le direct ensuite. **Le direct n'écrit alors plus rien.**
+| Table | Qui écrit | L'app le fait déjà |
 |---|---|---|
-| `appstand` | Wochen des Plans nicht gelesen (retient la plupart des 39) | C2-PLAN-QUELLEN |
-| `woche` | idem | C2-PLAN-QUELLEN |
-| `einzel` | Mitarbeiter nicht gelesen (retient bsplan, bs_alt, haeuser et leur suite) | C2-PS-INTERIEURS-3 |
-| `vergangen` | Der Wochenplan ist nicht gelesen | C2-LUECKEN-A |
-| `lnGeld` | Wochenplan nicht gelesen | K2 |
+| `zwilling_fakten` | `zwilling_fakten_lesen` recopie Netz et événements (`20261222130100_vier_daten_basis_1220.sql:59-60`) | Oui, toute seule : la coque l'appelle au montage puis toutes les 2 minutes (`tagesbericht/schalter.js:415`, `zwillingZustand/laden.js:27`) |
+| `zwilling_fakt_klingel` (nouveau, certains profils) | la même fonction, l.71 : « a sonné » pour ce compte | Oui, par le même appel de la coque |
+| `zwilling_messung_beginn` | `zwilling_messung_seit` (`20261213630000_zwilling_messung_alles.sql:83`) : le premier jour de lecture d'une source, une seule fois | Oui, quand le Leitstand s'ouvre (`zwillingRegler/leitstand/laden.js:222`) |
+| `netz_wort_memo_1221` | mémoire technique du juge des étapes (`20261222110000_perf_netz_wort_memo_1221.sql:105`, `20261222125200_perf_netz_schutz_wort_1222.sql:59`) ; peut se vider | Oui, quand la Steuerung s'ouvre (`netz_zwilling_verlauf`, `netz_eskalation_lesen`) |
 
-À discuter : la base répond, mais vide ; « leer » serait plus exact que « nicht gelesen ».
+- Nuance : pour les deux dernières, si personne n'a encore ouvert ces écrans, le direct écrit le premier.
+- Nuance : `teile/files.js:18` lit avec `an: () => true`, sans regarder la clé `zwilling:ein_zustand_1213`. Elle est « an » dans la carte des clés du banc ; éteinte, seul le direct écrirait. À C2-PLAN-QUELLEN.
+- Pour une lecture strictement seule : `planspiel_fassung_fakten` et `planspiel_fassung_fakten_meine_1223` n'écrivent pas, mais rendent moins de champs. Échange pas essayé.
 
-**Profils** (monde courant) : direction 73 finis ; `master` 72 (`folgen` : « Rechte des Profils nicht gelesen ») ; `einsatzleiter` 69 ; les douze autres 68. Défauts :
-1. **`motoren3` casse** pour tous sauf `chefin` et `master` : `teile/motoren3.js:25` fait `MOTM.autonomie.jeStufe.map`, mais `jeStufe` vaut null quand l'autonomie n'est pas lue (`plan1222/motor/autonomie.js:37`). MOTOREN manque alors en entier. À C2-PLAN-MOTOR.
-2. **`einst_pult`** : même liste de profils, « Das Steuerpult der Abläufe ist nicht gelesen » (`teile/einst_pult.js:12`) ; `einst` n'est pas lancé. Dire « für dein Profil nicht sichtbar » ? À C2-PLAN-EINSTELLEN.
-3. **`stunde`** : « Einsatzleitung nicht gelesen » (`teile/stunde.js:40`) pour tous sauf `chefin`, `master`, `einsatzleiter`. À C2-PLAN-STUNDE.
-4. `v2_praeferenzen_lesen` : l'app l'appelle, aucune migration ne la crée (404 au banc). À vérifier sur la vraie base par qui y a accès.
-5. `netzv` : « für dein Profil nicht sichtbar » : correct.
+**Conflits de fusion** (version de la réunion gardée, ces morceaux des lots n'ont pas été joués) : rechte : `innenW3Lesen1222.js`, `rechte.test.js`, `bau.js`, `fichenIndex.json`, `schalterManifest.json` ; host : `fichenIndex.json`, `schalterManifest.json`.
 
-**Montants chez les 13 profils sans le droit : NON TENU.** Droit = `betraegeSicht` (`host/wirtschaftGeld1222.js`), soit `chefin` et `master` (`v2/ziel/rahmen.js:20`). Méthode : chaque montant de la base du banc remplacé par un témoin, puis cherché dans chaque résultat.
-| Résultat | Montant | Profils | À |
-|---|---|---|---|
-| `betr.Z_betr` (va à la page) | prix du carburant (`bauer/betr.js:144-148`) | tous | C2-KONZEPT-RESTE |
-| `kern.Z_kern` (va à la page) | `/tarif/preis` (`bauer/kern.js:35`), `/welt/betten/unterkuenfte/#/kostenMonat` (par `weltLesen`, l.17) | tous | C2-SIM-KERN |
-| `haeuser.D1`, `rest.D2` (page) ; BAU, DINGE, FAELLE, RESS, SJE, APPS | « Vorschlag … € » des demandes de plein | qm, teamleiter, lohn, kraftstoff | **À trancher** : ces profils lisent déjà ces demandes |
-| `appstand.APPSTAND`, `eingang.EIN` | prix du carburant, prix du matériel, loyer | tous | C2-PLAN-QUELLEN |
-| `wochenwelt.WO`, `wochenpruefung.SCHWACH` | loyer | tous | propriétaire du module |
-| `wirtschaft.WIRT`, `motoren2.MOTTEIL2` | `vertrag.verbraucht` rendu sans contrôle du droit (`host/wirtschaftModell1222.js:64-65`) | tous | C2-PLAN-MOTOR |
-| `quellen.Q`, `einst_katalog.RQ`, `graph.APP` | prix des positions LV ; loyer pour `unterkunft` | projektmanager, statistiker, unterkunft | C2-PLAN-QUELLEN |
-| `profilstand.SJE` | `betrag` des trajets | fahrgemeinschaft, fuhrpark | C2-PLAN-PROFILE |
-
-Ces montants viennent des lectures faites avec le compte du profil : la base les lui donne déjà. Les lignes sans « page » restent en mémoire du navigateur. Le droit n'est toutefois pas appliqué dans les résultats.
-
-**Écritures pendant une lecture** : 1er passage `netz_wort_memo_1221` 628, `zwilling_fakten` 6, `zwilling_messung_beginn` 2 ; passages 2 et 3 : rien. Les deux tables `netz_wort_memo_1221` et `zwilling_messung_beginn` sont écrites via `quellen` (`netz_eskalation_lesen`, `netz_zwilling_verlauf`, `zwilling_messung_lesen`). `zwilling_fakten_lesen`, qui marque aussi « a sonné », part de `plan1222/motor/lesen.js:41` (par `bau`) et de `teile/graph.js` ; `teile/files.js:18` l'appelle si l'état est trop vieux.
-
-**Conflits de fusion rencontrés** (version déjà présente gardée, donc ces morceaux des lots n'ont pas été joués) : einstellen (`fichenIndex.json`), host (`fichenIndex.json`, `schalterManifest.json`), innen-w3 (`innenW3Lesen1222.js`, `verwaltung.test.js`, `_w3.js`), serveur (`browser.mjs`, `probe.js`), vergangen (`REGISTRE-LIVRAISON.md`), sofort (`echt-r57-tausch-1219.test.jsx`, `BescheidTeil.jsx`, `BaustellenJeKonto.jsx`, `Lesejournal1222.jsx`), kosten-kern (`kern.js`, lot laissé dehors).
-
-**Pas essayé** : la vraie base, un vrai navigateur, les profils dans les quatre autres mondes.
+**Pas essayé** : la vraie base, un vrai navigateur, les 14 autres profils hors de la semaine courante, les lots pas encore réunis.
