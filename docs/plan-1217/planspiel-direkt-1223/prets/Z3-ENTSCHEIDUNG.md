@@ -89,7 +89,7 @@ Reste : LN-Management, Lage, « 0 % der offenen Punkte » avec le plan coupé ; 
 
 - **Papiers personnels, corrigé.** Cacher Aufenthaltstitel, Ausweis, Führungszeugnis et Vertrag était un choix neuf. L'app ne réserve que les pièces médicales (`dokumente.medizinisch.select`). Ils sont de nouveau nommés. Branche `c4/h98-entscheidungen-recht-1223` @ b90f31a30e9.
 - **Un nom non reconnu reste caché** : le Fall ne porte pas la catégorie du document.
-- **Faux zéros, 3e partie.** Branche `c4/zwilling-neu-entscheidung-1223` @ 6646192e187. Rejoué dans l'app, monde inventé, 1440 :
+- **Faux zéros, 3e partie.** Branche `c4/zwilling-neu-entscheidung-1223` @ cd7d936cf5b (contient konto 47221c09c94, aucun conflit avec f69f3b499a4). Rejoué dans l'app, monde inventé, 1440 :
   - Lage (Leistungsnachweise), plan coupé : plus de « 0 % der offenen Punkte ».
   - Unterkunft (Einsatzleitung), plan coupé : plus de « Buchung beenden? » ; « noch ohne Unterkunft (–) » au lieu de (0) ; la liste vide dit que le plan n'est pas chargé.
   - Aufgaben, tout coupé : « WOCHENZIELE (–) ».
