@@ -13,7 +13,7 @@ import { schalterAn } from "../../../../lib/schalterKarte.js";
 export const V2_BASIS_AUFTRAG = "concept:v2_basis_auftrag_1220";
 export const basisAuftragAn = () => { try { return schalterAn(V2_BASIS_AUFTRAG) === true; } catch { return false; } };
 
-export const BASIS_ABGELEITET = "Basis: Plan (abgeleitet) · Auftrag nicht gelesen";
+export const BASIS_ABGELEITET = "Grundlage: Wochenplan, nicht der Auftrag";
 
 /** L'étiquette de la base d'un chiffre : AUS → la valeur d'avant, la MÊME chaîne ; AN → « Basis Plan » devient l'étiquette « abgeleitet ». */
 export function basisText(basis) {

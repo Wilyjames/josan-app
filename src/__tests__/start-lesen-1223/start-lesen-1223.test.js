@@ -57,4 +57,16 @@ describe("perf:start_lesen_1223", () => {
     let faellt = true; weltFehlerFrageSetzen(() => faellt); const c = (x) => { const v = einsatzWeltStand(); einsatzWeltGeaendert("tor:conf2", x); return einsatzWeltStand() !== v; }; expect([c({}), c({})]).toEqual([true, false]); faellt = false; expect([c({}), c({})]).toEqual([true, false]);   // tombée, puis vraiment lue
     weltFehlerFrageSetzen(null); perfStartLeserSetzen(null);
   });
+  it("⑦ un autre compte sur le même appareil, ou la déconnexion : rien de la première personne n'est resservi", async () => {
+    const o = { headers: { accept: "application/json" } };   // comme en vrai : le jeton n'est pas encore là
+    for (const wechsel of [[["SIGNED_IN", { user: { id: "b" } }]], [["SIGNED_OUT", null]]]) {
+      _startFensterVergessen(); const { c, l } = client(); let sag = null; const weg = vi.fn();
+      c.auth = { onAuthStateChange: (f) => { sag = f; return { data: { subscription: { unsubscribe: weg } } }; } };
+      const echt = c.rest.fetch, f = startFensterAuf(c, { uhr: () => 0 }), lies = () => c.rest.fetch(U + "app_state?select=value", o).then((r) => r.json());
+      sag("INITIAL_SESSION", { user: { id: "a" } }); sag("TOKEN_REFRESHED", { user: { id: "a" } }); await lies(); await lies(); expect(l).toHaveLength(1);
+      for (const x of wechsel) sag(...x);
+      await lies(); expect(l).toHaveLength(2); await new Promise((r) => setTimeout(r, 5));
+      expect(c.rest.fetch).toBe(echt); expect(weg).toHaveBeenCalledTimes(1); f.zu();
+    }
+  });
 });

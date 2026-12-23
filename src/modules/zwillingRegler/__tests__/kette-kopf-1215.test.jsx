@@ -18,7 +18,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import fs from "node:fs";
 import path from "node:path";
-import * as W from "./hotfix-kette-1213.welt.js";
+import * as W from "./hotfix-kette-1213.welt.js"; import { gliedKlar } from "../leitstand/lageKlar1223.js"; import { std } from "../premium/zahlen.js";
 import { PROJEKTE, daten } from "./kette-im-leitstand-1214.welt.js";
 
 vi.setConfig({ testTimeout: 120000 });
@@ -109,6 +109,10 @@ describe("③ la frise de D1, à l'octet", () => {
     expect(Object.keys(pa)).toHaveLength(7);
     for (const g of x.kette.glieder) {
       const fuss = FUSS.exec(pa[g.key]);
+      if (!g.gemessen) {   // LAGE KLAR 23.12 : la case dit sa valeur et la flèche sa raison, plus jamais « nicht gemessen »
+        const k = gliedKlar(g, std); expect(k, g.key).not.toBeNull(); expect(pn[g.key], g.key).toContain(k.wert); expect(pn[g.key], g.key).not.toContain("nicht gemessen");
+        expect(neu, g.key).toMatch(new RegExp(`data-nach="${g.nr}"[^>]*>${k.kurz.replace(/\./g, "\\.")}</li>`)); continue;
+      }
       expect(pn[g.key], g.key).toBe(g.nr > 1 && fuss ? pa[g.key].replace(fuss[0], "") : pa[g.key]);
       if (g.nr === 1) continue;
       const pfeil = new RegExp(`<li class="zkk-pfeil" data-von="${g.nr - 1}" data-nach="${g.nr}"[^>]*>([^<]*)</li>`).exec(neu);
