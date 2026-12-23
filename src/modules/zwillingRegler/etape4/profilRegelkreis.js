@@ -54,7 +54,7 @@ export const PROFIL_REGELKREISE = Object.freeze({
     z("vorschuss_2t", "Vorschüsse binnen 2 Werktagen entschieden") ] },
   verwaltung: { rolle: "Hält die Akten: Personen, Kunden, Baustellen, Nachweise.", glied: null, bedingung: "person", ziele: [
     z("nachweis_schicht", "Kein Nachweis läuft vor einer geplanten Schicht ab", ["nachweis_laeuft_ab", "pflicht_vor_einsatz"]),
-    z("nicht_planbar", "Kein Mitarbeiter „nicht planbar“ wegen einer eingeschalteten Sperre", ["ma_nicht_planbar"]),
+    z("nicht_planbar", "Kein Mitarbeiter „nicht planbar“ wegen unvollständiger Akte", ["ma_nicht_planbar"]),
     z("stammdaten", "Stammdaten vollständig für jede geplante Person", ["dokument_auffaelligkeit"]) ] },
   lnb: { rolle: "Schickt jeden Leistungsnachweis vollständig, unterschrieben und pünktlich.", glied: "nachgewiesen", ziele: [
     z("ln_3t", "LN der Woche spätestens 3 Werktage danach versendet", ["ln_fehlt", "ln_freigabe_ohne_empfaenger"]),
