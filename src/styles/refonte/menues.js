@@ -50,6 +50,7 @@ ${F}>.modal-h :is(b,h3){font-size:18px;font-weight:600;letter-spacing:-.01em;lin
 ${F}>.modal-h .antrag-ic{width:36px;height:36px;border-radius:12px;font-size:16px;box-shadow:none}
 ${F}>.modal-h .m-x{width:36px;height:36px;border-radius:12px;color:var(--tx-muted);font-size:20px}
 ${F}>.modal-h .m-x:hover{background:var(--me-wahl);color:var(--tinte)}
+${F}>.modal-b{padding-left:24px;padding-right:24px}
 ${F}>.m-actions,[data-theme=dark] ${F}>.m-actions{margin-top:24px;padding:16px 24px;border-top:1px solid var(--linie-weich);background:transparent}
 ${F} table button{white-space:nowrap}
 /* ── 4 · la recherche dans toute l'app : une liste, plus des boîtes ── */
@@ -84,6 +85,7 @@ ${BAND} .zentrale-glied.an::after{content:"";position:absolute;left:12px;right:1
 .side .side-nav.side-nav .side-grp-items>button,.side .side-nav.side-nav .nav-fav-zeile>button:first-child{border-radius:12px;transition:background-color var(--me-ruhig),color var(--me-ruhig)}
 .side .side-nav.side-nav .side-grp-items>button:not(.on):hover{background:color-mix(in srgb,var(--nacht-elfenbein) 6%,transparent)}
 .side .side-suche.side-suche{height:44px;border-radius:12px}
+.side .side-nav .mvs-grp .av{background:var(--nacht-gold);color:var(--rf-nacht);font-weight:700}
 .side .side-nav.side-nav .side-grp.nav-fav>.side-grp-h.nav-fav-kopf{opacity:.92}
 .side .side-nav.side-nav .nav-fav-zeile>button:first-child>span:last-child{white-space:normal;line-height:1.25}
 /* ── 9 · dans une fenêtre : un bouton long passe à la ligne entier, une date se met sous son libellé comme les autres champs ── */
@@ -94,6 +96,8 @@ ${BAND} .zentrale-glied.an::after{content:"";position:absolute;left:12px;right:1
 .frage-box>.m-actions>button{flex:0 1 auto}
 .modal-bg>.modal label.lbl>.datum-feld{display:flex;width:100%;margin-top:4px}
 .side .side-foot.side-foot :is(.lang-sel,.side-out).lang-sel,.side .side-foot.side-foot .side-out.side-out{border-radius:12px}
+/* « Erlauben », « Fragen » hors de la page de Josan : en sombre le bouton principal était blanc, partout ailleurs il est doré */
+[data-theme=dark] .ja .ja-btn-stark:not(:disabled),[data-theme=dark] .ja-zustimmung .ja-btn-stark{border-color:var(--akzent);background:var(--akzent);color:var(--akzent-tinte)}
 /* ── 10 · ce qui ferme la page (bande du Zwilling, pilotage, Josan) attend qu'elle soit posée, puis paraît : avant, il se montrait en haut et se faisait pousser ── */
 .shell .content>:is([data-anker="zwilling.modul-band"],[data-anker="josan-band-ende"],[data-anker^="t45-"]){animation:me-spaet .2s ease-out .7s backwards}
 }

@@ -418,10 +418,14 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan>#geo-lauf+.dist-korr:has(>[data-anker="distanz.korrektur-auf"]){flex:0 0 auto;margin:0 8px 8px}
 .dispo-plan>.pa2~.geld-banner.reihe:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has([data-anker="barem.feinjustierung"])){flex:1 1 calc(50% - 8px)}
 .dispo-plan>.geld-banner:has([data-anker="barem.feinjustierung"])>.jw{flex:0 1 18rem;width:auto;padding:0;border:0;background:none}
-.content .dispo-plan>.card.ja{flex-flow:row wrap;align-items:center;column-gap:16px}
+.content .dispo-plan>.card.ja{flex-flow:row wrap;align-items:center;gap:4px 16px;padding:10px 16px}
 .content .dispo-plan>.card.ja>*{flex:1 1 100%}
 .content .dispo-plan>.card.ja>.lbl{order:-1;flex:0 0 auto;margin:0}
 .content .dispo-plan>.card.ja>.ja-eingabe{order:-1;flex:1 1 24rem}
+.dispo-plan>.v2e>.v2e-karte{flex-flow:row wrap;align-items:baseline;gap:2px 16px;margin-top:0;padding:10px 16px}
+.dispo-plan>.v2e>.v2e-karte>:is(.v2e-ueber,.v2e-satz){flex:0 1 auto;margin:0}
+.dispo-plan>.v2e>.v2e-karte>.v2e-satz{font-size:14px;line-height:21px}
+.dispo-plan>.dist-korr{margin-block:0 8px}
 .dispo-plan>.pa2 .pa2-koerper:has([data-anker="planung.zutun"]):not(:has([aria-expanded="true"])){max-height:21rem}}
 @media (min-width:1600px){.dispo-plan>.pa2~.geld-banner.reihe:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has([data-anker="barem.feinjustierung"])){flex-basis:calc(25% - 8px)}}
 `;
