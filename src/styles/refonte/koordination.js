@@ -243,4 +243,9 @@ export const REFONTE_KOORDINATION_CSS = `
 [data-anker="kostenblick-abteilung.zeitraum"]{margin:0 var(--sp-2)}
 /* 23.12 · CSS-BUERO lot 6, tablette : « Marge » passée à la ligne garde le retrait de la carte. */
 @media(min-width:641px) and (max-width:900px){.shell .sec-h>.gf-periode+.kf-chip{margin-left:18px}}
+/* 23.12 · CSS-BUERO lot 8. Alle Aufgaben : « Suche » et « Mitarbeiter » ont la hauteur des autres champs du filtre. */
+@media(min-width:641px){
+.ko-aufgaben .taa-f>.fsearch-bar{padding-top:0;padding-bottom:0;box-sizing:border-box;height:44px}
+.ko-aufgaben .taa-f>.fsearch-bar input{min-height:0;height:100%}
+.ko-aufgaben .taa-f>.inp{min-height:44px;box-sizing:border-box}}
 `;
