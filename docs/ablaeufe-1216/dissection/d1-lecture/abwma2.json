@@ -212,7 +212,7 @@
     [
      1,
      18,
-     "Patch textuel à appliquer à App.jsx (V-18/V-19) : constantes APP_HEUTE_TUEREN.alt/neu (ajout d'abschnitt à setSchichtZiel, onTeamGruppe(gid) → setTeamZiel + setTab(\"chat\"), onBrett → teamZiel {brett:true}) et appHeuteTuerenAnwenden(text) qui lève si l'ancre n'apparaît pas exactement une fois. Aucune écriture de données (setters d'état UI non persistants dans le texte), aucun profil, aucun signal ; code d'outillage, pas chargé par l'app. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Patch textuel à appliquer à App.jsx (V-18/V-19) : constantes APP_HEUTE_TUEREN.alt/neu (ajout d'abschnitt à setSchichtZiel, onTeamGruppe(gid) → setTeamZiel + setTab(\"chat\"), onBrett → teamZiel {brett:true}) et appHeuteTuerenAnwenden(text) qui lève si l'ancre n'apparaît pas exactement une fois. Aucune écriture de données (setters d'état UI non persistants dans le texte), aucun profil, aucun signal ; code d'outillage, pas chargé par l'app."
     ]
    ]
   },

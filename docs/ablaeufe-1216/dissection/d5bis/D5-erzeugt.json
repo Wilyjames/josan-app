@@ -3241,7 +3241,7 @@
    "ecran": "Planspiel › Stadt › Autopilot",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
+   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:37",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3249,8 +3249,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:58",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52"
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:57",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:37"
    ]
   }
  ],
@@ -4544,7 +4544,7 @@
    "titel": "localStorage planspiel:ville_modi_besuch_1222 (ville-modi/stadt.jsx)",
    "grund": "Abdruck « seit deinem letzten Besuch » dieses Geräts, ohne fachliche Wirkung",
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx:31"
+    "src/modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx:28"
    ]
   },
   {

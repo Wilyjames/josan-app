@@ -222,7 +222,7 @@
     [
      1,
      66,
-     "Regard « Zu klären » : porte() traduit refus/erreur en toast ; état laeuft/plan/planErledigt, b5An = interrupteur datencenter:plan_erledigt_bleibt ; clé datencenter:zeiger_zeile_1123 pour data-zeiger. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Regard « Zu klären » : porte() traduit refus/erreur en toast ; état laeuft/plan/planErledigt, b5An = interrupteur datencenter:plan_erledigt_bleibt ; clé datencenter:zeiger_zeile_1123 pour data-zeiger."
     ],
     [
      67,
@@ -232,12 +232,12 @@
     [
      107,
      171,
-     "Rendu : avis de sources non lues, DatencenterZuordnen et DatencenterPlan si darfSchreiben ; file ① « Zuordnungen zu bestätigen » avec boutons « Vorschläge suchen », « Bestätigen », « Verwerfen », « Plan ansehen » (tous gardés darfSchreiben = darfDateien de la vue). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Rendu : avis de sources non lues, DatencenterZuordnen et DatencenterPlan si darfSchreiben ; file ① « Zuordnungen zu bestätigen » avec boutons « Vorschläge suchen », « Bestätigen », « Verwerfen », « Plan ansehen » (tous gardés darfSchreiben = darfDateien de la vue)."
     ],
     [
      172,
      230,
-     "② Pflicht nicht gedeckt vor dem Einsatz (lecture de situationen.deckung, bouton Plan ansehen → planFuerFehlendeDeckung) ; ③ pièces du registre sans Zeiger avec « Ziel zuordnen » ; ④ DatencenterAuffaelligkeiten (veille). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "② Pflicht nicht gedeckt vor dem Einsatz (lecture de situationen.deckung, bouton Plan ansehen → planFuerFehlendeDeckung) ; ③ pièces du registre sans Zeiger avec « Ziel zuordnen » ; ④ DatencenterAuffaelligkeiten (veille)."
     ]
    ]
   },
@@ -537,12 +537,12 @@
    ]
   },
   "src/modules/datencenter/deckungLage.js": {
-   "lignes": 382,
+   "lignes": 341,
    "tranches": [
     [
      1,
      105,
-     "Déclencheur pur de la règle pflicht_vor_einsatz : OEFFNET_VOR_EINSATZ (fehlt, abgelaufen, abgelehnt, konflikt), fensterVon (aujourd'hui → horizon Vorschau 30 j), einsaetzeImFenster (vacations planifiées dans la fenêtre) ; aucune I/O. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Déclencheur pur de la règle pflicht_vor_einsatz : OEFFNET_VOR_EINSATZ (fehlt, abgelaufen, abgelehnt, konflikt), fensterVon (aujourd'hui → horizon Vorschau 30 j), einsaetzeImFenster (vacations planifiées dans la fenêtre) ; aucune I/O."
     ],
     [
      106,
@@ -551,13 +551,13 @@
     ],
     [
      146,
-     267,
-     "personenDeckungsLage : sources manquantes → faelle null ; katalogAusHaus, leseDatencenter, deckungAusLesung par vacation à sa date ; agrège un cas par (personne, code) avec pflichtId, première vacation, frist la plus proche, blockierend OU ; pièces non contrôlées à part (pruefungOffen → ma_nicht_planbar) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     265,
+     "personenDeckungsLage : sources manquantes → faelle null ; katalogAusHaus, leseDatencenter, deckungAusLesung par vacation à sa date ; agrège un cas par (personne, code) avec pflichtId, première vacation, frist la plus proche, blockierend OU ; pièces non contrôlées à part (pruefungOffen → ma_nicht_planbar) ; aucune écriture."
     ],
     [
-     268,
-     382,
-     "pflichtVorEinsatzAusLage met les cas à la forme de la file (frist = première vacation, abgelaufenAm à part) ; pflichtVorEinsatzFuerSchale (un seul bâtisseur pour GfCockpit et la coque) ; radarAusLage compte les hommes bloqués aujourd'hui ; pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     266,
+     341,
+     "pflichtVorEinsatzAusLage met les cas à la forme de la file (frist = première vacation, abgelaufenAm à part) ; pflichtVorEinsatzFuerSchale (un seul bâtisseur pour GfCockpit et la coque) ; radarAusLage compte les hommes bloqués aujourd'hui ; pur."
     ]
    ]
   },
@@ -597,7 +597,7 @@
    ]
   },
   "src/modules/datencenter/blicke.js": {
-   "lignes": 391,
+   "lignes": 389,
    "tranches": [
     [
      1,
@@ -606,17 +606,17 @@
     ],
     [
      106,
-     231,
-     "dossiersAus : un dossier par objet visé par un Zeiger ouvert, propositions comptées à part, lacunes de la lage et pruefungOffen rattachées aux personnes ; situationenAus : trois files (vorschlaege non confirmés, deckung de la lage, pièces persistantes sans Zeiger) ; pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     229,
+     "dossiersAus : un dossier par objet visé par un Zeiger ouvert, propositions comptées à part, lacunes de la lage et pruefungOffen rattachées aux personnes ; situationenAus : trois files (vorschlaege non confirmés, deckung de la lage, pièces persistantes sans Zeiger) ; pur."
     ],
     [
-     232,
-     338,
+     230,
+     336,
      "suchTrefferZeilen (pont entrée→lignes), textStandAnzeige, eintragZurZeile, abgedeckteAnforderungen (deckungAusLesung par personne visée par un Zeiger confirmé), ficheAus (versions, verwendetVon, liens clos) ; aucune écriture."
     ],
     [
-     339,
-     391,
+     337,
+     389,
      "zeigerUnterSchleier retire les Zeiger de pièces voilées ; mitPlanEintraegen ajoute au calcul les pièces sans fichier ; zielWort dit une Baustelle en mots ; pur."
     ]
    ]
@@ -777,7 +777,7 @@
     [
      1,
      128,
-     "Regard « Dossiers » : un <details> par objet avec compte, propositions, état de couverture (nicht gemessen / Pflicht offen / Prüfung offen / gedeckt), lacunes, lignes ⓘ Details ; rubriques « Ohne Zuordnung » et « Vom System erzeugt » ; lecture seule. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Regard « Dossiers » : un <details> par objet avec compte, propositions, état de couverture (nicht gemessen / Pflicht offen / Prüfung offen / gedeckt), lacunes, lignes ⓘ Details ; rubriques « Ohne Zuordnung » et « Vom System erzeugt » ; lecture seule."
     ]
    ]
   },
@@ -2097,7 +2097,7 @@
     "ou": "src/modules/datencenter/veilleQuelle.js:56"
    },
    "erkennung": {
-    "heute": "src/modules/datencenter/veilleQuelle.js:61 (useDokumentAuffaelligkeiten → règle dokument_auffaelligkeit src/lib/entscheidungen.js:858, lue par src/modules/koordination/components/GfCockpit.jsx:181)",
+    "heute": "src/modules/datencenter/veilleQuelle.js:61 (useDokumentAuffaelligkeiten → règle dokument_auffaelligkeit src/lib/entscheidungen.js:855, lue par src/modules/koordination/components/GfCockpit.jsx:181)",
     "brancher": "calcul serveur de la veille pour que la file existe sans ouvrir un cockpit"
    },
    "signal_aus": [
@@ -2143,7 +2143,7 @@
    "alt": [],
    "weiter": [],
    "weiter_extern": [
-    "file de décision dokument_auffaelligkeit (src/lib/entscheidungen.js:858)"
+    "file de décision dokument_auffaelligkeit (src/lib/entscheidungen.js:855)"
    ],
    "schritte": [
     {
@@ -2300,7 +2300,7 @@
     "ou": "src/modules/datencenter/deckungLage.js:157"
    },
    "erkennung": {
-    "heute": "src/modules/datencenter/deckungLage.js:323 (pflichtVorEinsatzFuerSchale, lu par src/modules/koordination/components/GfCockpit.jsx:346 → règle pflicht_vor_einsatz src/lib/entscheidungen.js:614) ; regard « Pflicht nicht gedeckt » src/modules/datencenter/lesungHook.js:80",
+    "heute": "src/modules/datencenter/deckungLage.js:311 (pflichtVorEinsatzFuerSchale, lu par src/modules/koordination/components/GfCockpit.jsx:346 → règle pflicht_vor_einsatz src/lib/entscheidungen.js:611) ; regard « Pflicht nicht gedeckt » src/modules/datencenter/lesungHook.js:80",
     "brancher": "un cron serveur quotidien qui calcule la lage sans écran ouvert"
    },
    "signal_aus": [
@@ -2359,7 +2359,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "cas pflicht_vor_einsatz (src/modules/datencenter/deckungLage.js:281) et pièce du porteur (logic.js:194 traegerVon)",
+      "daten": "cas pflicht_vor_einsatz (src/modules/datencenter/deckungLage.js:270) et pièce du porteur (logic.js:194 traegerVon)",
       "schwelle": "pièce échue ou manquante et vacation dans ≤ 30 jours, porteur connu, aucune demande identique posée",
       "sichtbar": "cloche wichtig au Mitarbeiter + Verlauf unterlage_angefordert (repository.js:351) + Stand in_bearbeitung",
       "zurueck": "fehlt : aucune porte ne retire la cloche unterlage_angefordert (pas de zurueckziehen dans repository.js)"
@@ -2372,7 +2372,7 @@
       "5": "avancer la demande selon le délai réel de dépôt observé"
      },
      "ausfuehrung": {
-      "1": "src/lib/entscheidungen.js:614",
+      "1": "src/lib/entscheidungen.js:611",
       "2": "src/modules/datencenter/components/DatencenterSituationen.jsx:196",
       "3": "src/modules/datencenter/components/DokumentPruefDialog.jsx:100 ; plan : planAusfuehrung.js:72",
       "4": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:74 (porte VOISINE verwaltungRepository.dokumentAnfordern ; la porte du Datencenter n'est jamais appelée seule)",

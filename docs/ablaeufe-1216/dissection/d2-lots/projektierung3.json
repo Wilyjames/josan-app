@@ -482,12 +482,12 @@
    ]
   },
   "src/modules/projektierung/sprung.js": {
-   "lignes": 171,
+   "lignes": 170,
    "tranches": [
     [
      1,
-     171,
-     "Saut en mémoire vers un dossier (aucune clé de stockage) : sprungAnfordern/Abonnieren/Nehmen avec péremption 60 s, sprungEintrag (dossier par id ou le plus récent du numéro), springen via oeffneZiel, sprungAusMeldung « PRÊT, PAS POSÉ » : le clic de la cloche projektierung_erinnerung n'ouvre pas encore le dossier ; qualisMerken (registre des titres déposé par la coque). Technique de navigation, aucune écriture métier. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     170,
+     "Saut en mémoire vers un dossier (aucune clé de stockage) : sprungAnfordern/Abonnieren/Nehmen avec péremption 60 s, sprungEintrag (dossier par id ou le plus récent du numéro), springen via oeffneZiel, sprungAusMeldung « PRÊT, PAS POSÉ » : le clic de la cloche projektierung_erinnerung n'ouvre pas encore le dossier ; qualisMerken (registre des titres déposé par la coque). Technique de navigation, aucune écriture métier."
     ]
    ]
   },
