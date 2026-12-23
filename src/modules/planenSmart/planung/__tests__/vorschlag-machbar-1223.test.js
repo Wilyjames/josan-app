@@ -35,7 +35,7 @@ describe("S6 · le brouillon et la règle du Planspiel", () => {
   it("la personne proche d'abord ; les lointains sans lit restent proposés derrière, « Bett noch buchen (km) »", () => {
     const w = welt({ unterkuenfte: [] }), v = mit(w, { p4: 500, p6: 600, p7: 42 }), z = v.zeilen[0];
     expect(z.vorschlag).toBe("Person p7");
-    expect(z.uebergangen.filter((u) => u.grund === "machbar")).toEqual([]);
+    expect(z.uebergangen.filter((u) => u.grund === "machbar").map((u) => u.name)).toEqual(["Person p5"]);   // p5 : gesperrt pour 150 par le serveur, rien d'autre
     expect(z.alternativen.map((a) => a.name).sort()).toEqual(["Person p4", "Person p6"]);
     expect(z.alternativen.flatMap((a) => zuBestaetigen(a.fakten)).sort()).toEqual(["Bett noch buchen (500 km)", "Bett noch buchen (600 km)"]);
     expect(vorschlagGruende(z.fakten).map((g) => g.text)).toContain("42 km bis zur Baustelle");
@@ -45,15 +45,17 @@ describe("S6 · le brouillon et la règle du Planspiel", () => {
     const w = welt({ unterkuenfte: [] }), z = mit(w, { p4: 500, p6: 600, p7: 700 }).zeilen[0];
     expect(z.vorschlag).toBeTruthy(); expect(z.offenGrund).toBeNull(); expect(zuBestaetigen(z.fakten)[0]).toMatch(/^Bett noch buchen \(\d+ km\)$/);
   });
-  it("sans le Nachweis exigé : jamais proposé, même tout près ; il est nommé avec cette cause", () => {
-    const w = welt(); w.s.qualis = w.s.qualis.filter((q) => q.maId !== "p6");
-    const z = mit({ ...w, ctxFuer: () => ({ ...w.ctxFuer(), qualis: w.s.qualis }) }, { p4: 500, p6: 5, p7: 600 }).zeilen[0];
-    expect([z.vorschlag, ...z.alternativen.map((a) => a.name)]).not.toContain("Person p6"); expect(z.uebergangen).toContainEqual(expect.objectContaining({ name: "Person p6", grund: "nachweis" }));
+  it("sans le Nachweis exigé, mais pas gesperrt par l'app : proposé après ceux qui l'ont, et c'est dit (règle du Chef, 18.12., partout le 23.12.)", () => {
+    const w = welt({ unterkuenfte: [] }); w.s.qualis = w.s.qualis.filter((q) => q.maId !== "p6"); const ctx = { ...w, ctxFuer: () => ({ ...w.ctxFuer(), qualis: w.s.qualis }) };
+    const z = mit(ctx, { p4: 40, p6: 5, p7: 45 }).zeilen[0], alle = [z.vorschlag, ...z.alternativen.map((a) => a.name)];
+    expect(alle.at(-1)).toBe("Person p6"); expect(z.uebergangen.filter((u) => u.grund === "nachweis")).toEqual([]);
+    expect(zuBestaetigen(z.alternativen.at(-1).fakten).join()).toMatch(/kein Nachweis/i);
+    const h = wochenVorschlag({ week: w.week, ctxFuer: ctx.ctxFuer }).zeilen[0]; expect(h.uebergangen).toContainEqual({ name: "Person p6", grund: "nachweis" });   // clé éteinte : le brouillon d'hier
   });
   it("aucun véhicule libre : proposé, « Fahrzeug noch organisieren »", () => {
     const w = welt(); w.s.fuhrpark = { ...w.s.fuhrpark, fahrzeuge: w.s.fuhrpark.fahrzeuge.map((f) => ({ ...f, status: "werkstatt" })) };
     const z = mit(w, { p4: 20, p6: 20, p7: 20 }).zeilen[0];
-    expect(z.uebergangen.filter((u) => u.grund === "machbar")).toEqual([]);
+    expect(z.uebergangen.filter((u) => u.grund === "machbar").map((u) => u.name)).toEqual(["Person p5"]);   // p5 : gesperrt pour 150 par le serveur, rien d'autre
     expect(z.vorschlag).toBeTruthy(); expect(zuBestaetigen(z.fakten)).toEqual(["Fahrzeug noch organisieren"]);
   });
   it("état non lu : le brouillon se fait, et dit que la règle n'a pas été jugée", () => {

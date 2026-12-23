@@ -222,7 +222,7 @@ export default function PlanungsPanel({
 
   // §6.2 : la Schicht annulée libère ses hommes ; l'assistant dit où ils manquent.
   const kannVorschlagen = !nurLesen && !!week && typeof ctxFuer === "function";
-  const frei = useMemo(() => freiGeworden({ week, ctxFuer, gewichte }), [week, ctxFuer, gewichte]);
+  const frei = useMemo(() => freiGeworden({ week, ctxFuer, gewichte, jeNachRegler: smart }), [week, ctxFuer, gewichte, smart]);
   const freiPersonen = useFreiUrteile({ week: smart ? week : null, personen: frei.gemessen ? frei.personen : FREI_LEER, matrix });   // S6 : AUS, la liste telle quelle
   // ============================================================
   //  16.10.2026 · BUGS-947 S125-5 — UN ✓ QUI MENT.

@@ -113,12 +113,13 @@ function* sitzung({ stand, matrix, jetzt, week }) {
       return !noch.length || rein.stand === URTEIL.NEIN ? rein : { ...rein, stand: URTEIL.OFFEN, nachrang: true, gruende: [...noch, ...rein.gruende.filter((g) => !noch.some((n) => n.code === g.code))] };
     }
   }
-  const schichtNoch = new Map();
+  const schichtNoch = new Map(), schichtRaus = new Map();   // schichtRaus : dans l'équipe posée, qui ne peut pas (malade, gesperrt) : sa place ne juge pas les autres
   function einmal(posten, name, ohneX) {
     const e = eVon.get(engId(posten)), ma = maByName(stand.sd || {}, name), id = personId(name);
     if (!e || !id || !resVon.has(id)) return { stand: URTEIL.OFFEN, gruende: [{ code: "NICHT_GELESEN", text: "Fahrt, Bett und Fahrzeug nicht geprüft" }], km: null, minuten: null, fahrzeug: null, unterkunft: null };
     const fn = fnCode(posten.funktion);
-    const team = zuteilungen.filter((z) => z.engagementId === e.engagementId);
+    const raus = schichtRaus.get(e.engagementId) || new Set(), drin = (z) => z.engagementId !== e.engagementId || !raus.has(z.ressourceId);
+    const team = zuteilungen.filter((z) => z.engagementId === e.engagementId && drin(z));
     // l'équipe déjà posée et CETTE place : la demande jugée ; le reste du plan ne bouge pas
     const zahl = new Map();
     for (const z of team) zahl.set(z.rolle, (zahl.get(z.rolle) || 0) + 1);
@@ -135,9 +136,9 @@ function* sitzung({ stand, matrix, jetzt, week }) {
       ...(e.fahrzeug ? { fahrzeug: !mitFz ? null : { ...e.fahrzeug, fahrer: [...nur].map((pid) => ({ personId: pid, fuehrerschein: fuehrerscheine(pid) })) } } : {}) };
     const um = nahe(e), umIds = new Set(um.map((x) => x.engagementId));
     const w = { ...welt, ...(ohneX.has("MATERIAL") ? { material: null } : {}), engagements: um.map((x) => (x === e ? eng : x)),
-      personal: { ...welt.personal, ressourcen: [...nur].map((x) => resVon.get(x)).filter(Boolean), zuteilungen: zuteilungen.filter((z) => nur.has(z.ressourceId) || umIds.has(z.engagementId)) },
+      personal: { ...welt.personal, ressourcen: [...nur].map((x) => resVon.get(x)).filter(Boolean), zuteilungen: zuteilungen.filter((z) => drin(z) && (nur.has(z.ressourceId) || umIds.has(z.engagementId))) },
       fahrzeug: welt.fahrzeug ? { ...welt.fahrzeug, belegt: belegt.filter((z) => z && z.segment && z.segment.von < e.segment.bis && e.segment.von < z.segment.bis) } : welt.fahrzeug };
-    const weggegangen = (fehlt.get(e.engagementId) || []).filter((pid) => pid !== id).map((pid) => abwesend(pid, e)).filter(Boolean), ohne = weggegangen.length ? { ohnePersonen: weggegangen } : {};
+    const weggegangen = [...(fehlt.get(e.engagementId) || []), ...raus].filter((pid) => pid !== id).map((pid) => abwesend(pid, e)).filter(Boolean), ohne = weggegangen.length ? { ohnePersonen: weggegangen } : {};
     const weg = wegAus(matrix, ma, posten.adresse);
     const r = besteKombination(w, ohne, { umfang: [e.engagementId], anzahl: 1, nebenwirkungen: false, fuehrerscheine,
       jetzt: !ohneX.has("SPAET") && jetzt != null && e.segment.bis > jetzt ? jetzt : null,   // une Schicht passée se complète encore : pas d'horloge
@@ -150,6 +151,9 @@ function* sitzung({ stand, matrix, jetzt, week }) {
     if (!wahl || !b || wahl.zustand === "nicht_moeglich") {
       const k = r.kandidaten.find((x) => x.personId === id && x.engagementId === e.engagementId && x.stand === "ausgeschlossen" && x.gruende.length);
       const offen = r.offen.find((x) => x.engagementId === e.engagementId);
+      // quelqu'un de l'équipe ne tient plus SA place (malade, gesperrt pour sa fonction) : elle s'ouvre, elle ne rend pas les autres « nicht möglich »
+      const krank = team.filter((z) => z.ressourceId !== id && r.kandidaten.some((x) => x.engagementId === e.engagementId && x.personId === z.ressourceId && x.funktion === z.rolle && x.stand === "ausgeschlossen")).map((z) => z.ressourceId);
+      if (!k && krank.length) { schichtRaus.set(e.engagementId, new Set([...raus, ...krank])); return einmal(posten, name, ohneX); }
       const g = k ? k.gruende[0] : null, u = offen && offen.gruende.find((x) => x.code !== "KEIN_KANDIDAT");
       if (u && u.code === "VORBEI") return nein(HINDERNIS.VORBEI, u.text, true);
       if (u && u.code === "MATERIAL_FEHLT") return noch("MATERIAL", NOCH.MATERIAL);
@@ -177,7 +181,7 @@ function* sitzung({ stand, matrix, jetzt, week }) {
   function setzen(posten, name, urteil = null) {
     const e = eVon.get(engId(posten)), id = personId(name);
     if (!e || !id) return;
-    schichtNoch.clear();
+    schichtNoch.clear(); schichtRaus.delete(e.engagementId);
     zuteilungen = [...zuteilungen, { ressourceId: id, engagementId: e.engagementId, segment: { ...e.segment }, rolle: fnCode(posten.funktion) }];
     const f = urteil && urteil.fahrzeug;
     if (belegt && f && f.id && f.art !== "bleibt") {   // le véhicule pris ici ne l'est pas ailleurs au même moment ; un choix plus récent de la même Schicht remplace l'ancien

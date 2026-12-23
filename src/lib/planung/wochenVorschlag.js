@@ -99,7 +99,7 @@ function kopie(week) {
 
 /** S6-PLANEN : à l'intérieur de l'ordre choisi, qui tient déjà passe devant qui reste à confirmer (ordre stable, sinon inchangé). */
 function bereiteZuerst(l) {
-  const rang = (x) => (x.fakten.machbar && x.fakten.machbar.nachrang ? 2 : x.fakten.machbar && x.fakten.machbar.stand === "zu_bestaetigen" ? 1 : 0);
+  const rang = (x) => (x.fakten.nachweis ? 3 : 0) + (x.fakten.machbar && x.fakten.machbar.nachrang ? 2 : x.fakten.machbar && x.fakten.machbar.stand === "zu_bestaetigen" ? 1 : 0);   // qui a le titre d'abord
   l.sort((a, b) => rang(a) - rang(b));
 }
 
@@ -112,6 +112,9 @@ export const OFFEN_GRUND = Object.freeze({
 
 /** Pourquoi un candidat a été passé. */
 export const UEBERGANGEN = Object.freeze({ NACHWEIS: "nachweis", RUHE: "ruhe", WOCHE: "woche", MACHBAR: "machbar" });
+
+/** Un titre qui manque ou n'est plus valable, quand l'app ne bloque pas pour autant : dit sur la carte, jamais un refus. */
+const NACHWEIS_FEHLT = Object.freeze({ fehlt: "Kein Nachweis für diese Funktion erfasst, laut App nicht gesperrt", abgelaufen: "Nachweis für diese Funktion abgelaufen, laut App nicht gesperrt" });
 
 /** Les FAITS d'une proposition : ce qui a été lu, pas ce qui a été pesé. */
 function fakten(name, posten, ctx, ruhe) {
@@ -153,7 +156,7 @@ export function* vorschlagLauf({ week = null, ctxFuer = null, gewichte = null, t
   if (typeof ctxFuer !== "function") return { gemessen: false, grund: "kontext_ungelesen" };
   const sim = kopie(week); let basis = weekEinsaetze(sim); const plus = new Map(); const vorherJe = new Map();   // 27.10.2026 : les Einsätze de la copie, lus une fois (puis Kasten par Kasten) ; les minutes que le brouillon a déjà posées ; la mesure du repos d'avant, par personne
   const aus = new Set(Array.isArray(ausgeschlossen) ? ausgeschlossen.map(clean).filter(Boolean) : []);
-  const zeilen = []; const R = typeof richter !== "function" ? null : richter.schritte ? yield* richter.schritte(week) : richter(week);
+  const jeNachRegler = typeof richter === "function"; const zeilen = []; const R = typeof richter !== "function" ? null : richter.schritte ? yield* richter.schritte(week) : richter(week);
   for (const posten of offenePosten(sim, { tage, kaesten })) { if (posten.virtuell) { zeilen.push(sollZeile(posten)); continue; } if (R) yield PAUSE;   // L-REFUS-7 · F-BA02-01b : pas de ligne où poser un nom
     const dd = dayDate(week.monday, posten.d);
     const ctx = mitEntwurf(ctxFuer(dd), plus);
@@ -167,7 +170,9 @@ export function* vorschlagLauf({ week = null, ctxFuer = null, gewichte = null, t
       // Passé derrière faute de titre, ou titre échu : on ne PROPOSE pas
       // quelqu'un que le titre a fait reculer. Il reste dans la liste de
       // l'écran ; ici il est nommé avec sa cause.
-      if (hinten.has(name) || abgelaufen.has(name)) { uebergangen.push({ name, grund: UEBERGANGEN.NACHWEIS }); continue; } const woche = wochenLast(ctx, name, posten, dd); if (woche != null) { uebergangen.push({ name, grund: UEBERGANGEN.WOCHE, minuten: woche }); continue; }
+      // Règle du Chef (18.12., une seule partout le 23.12.) : proposé sauf si l'app, avec ses réglages, le dit gesperrt (la porte l'a déjà
+      // écarté). Avec le juge (clé AN), un titre qui manque se DIT (`fakten.nachweis`) ; sans lui, le brouillon d'hier.
+      if (!jeNachRegler && (hinten.has(name) || abgelaufen.has(name))) { uebergangen.push({ name, grund: UEBERGANGEN.NACHWEIS }); continue; } const woche = wochenLast(ctx, name, posten, dd); if (woche != null) { uebergangen.push({ name, grund: UEBERGANGEN.WOCHE, minuten: woche }); continue; }
       const ruhe = posten.von && posten.bis
         ? ruheFuerAnfrage(sim, posten.d, { name, von: posten.von, bis: posten.bis, funktion: posten.funktion, ort: posten.baustelle }, { einsaetze: basis, vorher: vorherFuer(vorherJe, sim, name, ctx, basis), vorwoche: (ctx && ctx.vorwoche) || null })
         : null;
@@ -181,7 +186,8 @@ export function* vorschlagLauf({ week = null, ctxFuer = null, gewichte = null, t
           uebergangen.push({ name, grund: UEBERGANGEN.MACHBAR, hindernis: urteil.hindernis, text: urteil.gruende[0].text, km: urteil.km }); continue;
         }
       }
-      passend.push({ name, fakten: { ...fakten(name, posten, ctx, ruhe), ...(urteil ? { machbar: urteil } : {}) } });
+      const fk = fakten(name, posten, ctx, ruhe);
+      passend.push({ name, fakten: { ...fk, ...(jeNachRegler && NACHWEIS_FEHLT[fk.schein] ? { nachweis: fk.schein } : {}), ...(urteil ? { machbar: urteil } : {}) } });
       if (passend.filter((x) => !(x.fakten.machbar && x.fakten.machbar.nachrang)).length > ALTERNATIVEN) break;   // S6 : une personne sans lit enregistré ne prend pas la place d'une autre qui n'en a pas besoin
     }
     if (R && !schichtHindernis) bereiteZuerst(passend);
@@ -207,6 +213,7 @@ export function* vorschlagLauf({ week = null, ctxFuer = null, gewichte = null, t
       alternativen: schichtHindernis ? [] : passend.slice(1, 1 + ALTERNATIVEN),
       uebergangen, ...(schichtHindernis ? { hindernis: { art: schichtHindernis.hindernis, text: schichtHindernis.gruende[0].text } } : {}),
       gesperrt: befund.gesperrt ? befund.gesperrt.anzahl : 0,
+      ...(jeNachRegler && befund.gesperrt ? { gesperrtePersonen: befund.gesperrt.personen } : {}),   // avec leurs motifs, ceux de la porte
       offenGrund,
     });
   }
@@ -299,7 +306,10 @@ export function vorschlagGruende(f, t = (x) => x) {
   return out;
 }
 /** Ce qui reste à confirmer pour une proposition (S6-PLANEN) : [] quand tout est lu et tient. */
-export const zuBestaetigen = (f, t = (x) => x) => (f && f.machbar && f.machbar.gruende ? f.machbar.gruende.filter((g) => !(g.code === "BETT" && f.machbar.unterkunft && f.machbar.unterkunft.art === "frei")).map((g) => (g.km != null ? `${t(g.text)} (${Math.round(g.km)} km)` : t(g.text))) : []);
+export function zuBestaetigen(f, t = (x) => x) {
+  const g = f && f.machbar && f.machbar.gruende ? f.machbar.gruende.filter((x) => !(x.code === "BETT" && f.machbar.unterkunft && f.machbar.unterkunft.art === "frei")).map((x) => (x.km != null ? `${t(x.text)} (${Math.round(x.km)} km)` : t(x.text))) : [];
+  return f && f.nachweis && !g.some((x) => /Nachweis/.test(x)) ? [t(NACHWEIS_FEHLT[f.nachweis]), ...g] : g;   // le juge le dit déjà avec sa fonction : une seule fois
+}
 
 /** Pourquoi un candidat est passé. */
 export function uebergangenText(u, t = (x) => x) {
