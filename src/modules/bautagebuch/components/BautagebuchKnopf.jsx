@@ -41,6 +41,7 @@ export default function BautagebuchKnopf({ schicht, me, nurLesen = false, toast 
       title={stand === "wartet" ? tt(OHNE_NETZ_TEXT) : undefined}>
       📓 {tt("Bautagebuch")}{stand === "abgelehnt" && <b role="status"> · ⚠ {tt("Vom Server abgelehnt")}</b>}{stand === "wartet" && <span role="status"> ⏳</span>}
     </button>
+    {stand ? <p className="mx-hint2" data-anker="bautagebuch.wartet">{tt(stand === "wartet" ? OHNE_NETZ_TEXT : "Das Büro hat deinen Eintrag nicht bekommen. Öffne ihn, dort steht der Grund, und sende ihn neu.")}</p> : null}
     {offen && <BautagebuchEintrag schicht={schicht} me={me} toast={toast} onClose={() => setOffen(false)} />}
   </>);
 }
