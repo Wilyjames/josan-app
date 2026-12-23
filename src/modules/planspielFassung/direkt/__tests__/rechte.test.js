@@ -1,7 +1,7 @@
 // C2-KONZEPT-RECHTE (23.12.2026) : refus, panne et zéro ne se confondent jamais ; la paie reste dehors. DONNÉES INVENTÉES.
 import fs from 'node:fs'
 import path from 'node:path'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeAll } from 'vitest'
 import * as R from '../rechte.js'
 import { alleTeile } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
@@ -10,6 +10,9 @@ const T = (name, braucht, liefert, tabellen, fn, extra = {}) => ({ name, braucht
 const wirft = (m) => async () => { throw new Error(m) }
 const sb = (sicht, rpcs = {}) => ({ rpc(name) { const a = name === R.SICHT_RPC ? { data: sicht, error: null } : rpcs[name] || { data: null, error: null }; return { then: (ok, nein) => Promise.resolve(a).then(ok, nein) } } })
 const SICHT = { tabellen: { ist_zeiten: 'zu', schichten: 'offen', event_log: 'leer', zwilling_fakten: 'tuer' }, schluessel: { 'state:antraege': 'teil' } }
+
+// Le Teil « rechte » charge tous les Teile une fois (10 s à froid) : ce chargement a son propre délai, les épreuves gardent le leur.
+beforeAll(() => alleTeile(), 120000)
 
 describe('wer öffnet', () => {
   it('zuerst die Leitung, dann die 13 anderen Büro-Profile, nie ein Mitarbeiter', () => {
