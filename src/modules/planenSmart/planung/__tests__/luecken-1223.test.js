@@ -23,8 +23,9 @@ describe("Plan / Ist : à qui est le vide", () => {
     expect(l).toMatchObject({ gelesen: true, gemessen: 1, kommt: 1, ohneUhr: 1, fehlt: 3 });
     expect(l.personen.map((p) => [p.name, p.maId, p.schichten.length])).toEqual([["Adel Muster", "ma1", 2], ["Ion Muster", null, 1]]);
   });
+  // `montag` = minuit du lundi à l'heure de l'appareil, comme la semaine le porte (le banc tourne en UTC et à Berlin)
   it("A6 · weekEinsaetze ne porte pas de date : le lundi la donne ; storniert, malade ou absent ne doit pas d'heures", () => {
-    const w = (id, name, tag, o = {}) => ({ id, name, tag, von: "08:00", bis: "15:00", baustelle: "Nord", ...o }), montag = "2026-12-20T23:00:00.000Z";
+    const w = (id, name, tag, o = {}) => ({ id, name, tag, von: "08:00", bis: "15:00", baustelle: "Nord", ...o }), montag = new Date(2026, 11, 21).toISOString();
     const alle = [w("a", "Adel Muster", 0), w("s", "Adel Muster", 1, { status: "Storniert" }), w("k", "Dario Muster", 1), w("n", "Ion Muster", 1)];
     expect(istLuecken({ einsaetze: alle, ist: {}, jetztMs: JETZT }).ohneUhr).toBe(3);                       // hier : « ohne lesbare Uhrzeit », et « alles da » à l'écran
     const l = istLuecken({ einsaetze: alle, ist: {}, jetztMs: JETZT, montag, befund: befundKarte({ ist: {}, antraege: [{ id: "x", typ: "krank", name: "Dario Muster", von: "2026-12-22", bis: "2026-12-26", status: "genehmigt" }], durchfuehrung: {}, anwesen: { n: { st: "abwesend", grund: "krank" } } }) });

@@ -212,7 +212,9 @@ export const HOTE_LIGNES = [
     nachher: `qualis={props.qualis}/>}` },
   { id: "vorschau",
     vorher: `qualis:qualis&&qualis.length?qualis:null,projekte:null,jetzt:new Date()}),`,
-    nachher: `qualis,projekte:null,jetzt:new Date()}),` },
+    nachher: `qualis,projekte:null,jetzt:new Date()}),`,
+    // C2-SPERRE lot 1 (23.12) a ajouté maFunktionen à la suite : la ligne posée est là, `qualis` tel quel (null = pas lu)
+    posee: (text) => text.includes("    qualis,projekte:null,jetzt:new Date(),maFunktionen:vw.maFunktionen}),") },
   { id: "cockpit",
     vorher: `(qualis||[]).forEach(qq=>{if(!qq.ablauf)return;const dl=Math.floor((revDate(qq.ablauf)-today0())/86400000);`,
     nachher: `if(!Array.isArray(qualis))warns.push({t:tt("Nachweise noch nicht gelesen — Ablaufdaten nicht geprüft"),c:C.amber,ziel:{view:"stamm"}});\n  (Array.isArray(qualis)?qualis:[]).forEach(qq=>{if(!qq.ablauf)return;const dl=Math.floor((revDate(qq.ablauf)-today0())/86400000);` },
