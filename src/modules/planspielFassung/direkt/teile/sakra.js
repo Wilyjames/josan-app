@@ -11,6 +11,7 @@
 //  venir n'est pas « vorbei » ; un séjour sans fin court encore ; « aucune maison saisie » se lit, ne se suppose pas ; l'identifiant
 //  est celui de la décision, pas sa place dans la liste. Jamais un montant, une adresse, ni le nom d'une offre externe.
 // ============================================================
+import { innenLeser } from '../hilfe/innenLauf.js'
 import { UNTERKUNFT_SCHRITTE, SCHRITT_MIT_ANGEBOT, schrittVon } from '../../../unterkunft/entscheidung.js'
 
 export const STUFEN = Object.freeze([['bedarf', 'Bedarf klären', 'Wer braucht für welche Nacht ein Bett?'], ['zuweisen', 'Bett zuweisen', 'Der Bedarf steht fest, das Bett fehlt.'], ['bewohnt', 'Bewohnt', 'Wer heute Nacht untergebracht ist.'], ['bestaetigen', 'Aufenthalt bestätigen', 'Wer wirklich da war.'], ['problem', 'Problem klären', 'Doppelt belegt, zurückgenommen oder nicht erreichbar.'], ['auszug', 'Auszug', 'Der Aufenthalt ist vorbei.']].map(([id, name, text]) => ({ id, name, text, leer: 'Hier wartet nichts.' })))
@@ -129,7 +130,7 @@ export const teil = {
   tabellen: ['uhr', 'app_state', 'kv_zeilen', 'unterkunft_entscheidungen', 'unterkunft_kandidaten'],
   async rechne(K) {
     const [uk, storage, { ukBedarf }, { REGELN_STANDARD }, { baustellenPersonal }, { STAMMDATEN_SCHLUESSEL }, { kwVon }] = await Promise.all([import('../../../unterkunft/repository.js'), import('../../../../lib/storage.js'), import('../../../unterkunft/ukBedarf.js'), import('../../../unterkunft/logic.js'), import('../../../../lib/einsatzbereich.js'), import('../../../planspiel1215/host/baustellenQuelle.js'), import('../../../gemeinsam/modulNavigation.js')])
-    const lies = (ref) => K.I.innenLesen(ref, { profil: K.profil, heute: K.heute, q: K.Q, quellen: K.IQ })
+    const lies = await innenLeser(K)
     const [s, h, entscheidungen, kandidaten, haeuser, sd, regeln] = await Promise.all([
       lies('prof.sakra'), sicher(() => lies({ domaene: 'unterkunft', ziel: null })), sicher(() => K.alle('unterkunft_entscheidungen')), sicher(() => K.alle('unterkunft_kandidaten')),
       register(uk.UNTERKUNFT_KEY, () => uk.unterkunftRepository.liste()), register(STAMMDATEN_SCHLUESSEL, () => storage.sGet(STAMMDATEN_SCHLUESSEL, null)), sicher(() => uk.unterkunftRegelnRepository.lesen()),

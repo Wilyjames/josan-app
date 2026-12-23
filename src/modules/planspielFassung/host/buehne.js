@@ -10,6 +10,7 @@ import { nachricht, vonSeite, startFehlt, bloeckeVon, iso, SEITE, BLOECKE } from
 import { stueckeFuellen } from './stuecke.js'
 import { fuerProfil, siehtBetraege } from '../direkt/ohneBetraege.js'
 import { dranSeite } from '../direkt/dranSeite.js'
+import { wegeSeite } from '../direkt/teile/wege.js'
 
 export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000
 
@@ -45,7 +46,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
       senden(jetzt); if (ablage && siehtBetraege(ich.k)) ablage.ablegen(jetzt).catch(() => {})
     },
     fortschritt: (n, von) => { const a = von ? Math.floor((n / von) * 20) / 20 : 0; if (bild.phase === 'laden' && !letzte && a > bild.anteil) setz({ anteil: a }) },
-    gibWege: (wege) => post('wege', { wege }),   // avant le « stand » : la page retient l'échange pendant le parcours
+    gibWege: (w) => { const wege = wegeSeite(w); if (wege) post('wege', { wege }) },   // une fois, avant le « stand » : la page retient l'échange pendant le parcours ; jamais répété
     gibDran: ({ dran: d, faelle }) => dranSenden(dranSeite({ dran: d, faelle })),
     arbeitet: (an) => { liest = an; puls(); if (!an && !jetzt && !letzte && bild.phase === 'laden') setz({ phase: 'fehler', grund: 'daten' }) },   // le premier passage est fini et il manque de quoi dessiner : dit, et relu tout seul
   })

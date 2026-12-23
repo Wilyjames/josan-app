@@ -9,7 +9,6 @@
 import { dauerlaufNeu } from '../direkt/dauerlauf.js'
 import { autopilotLesungNeu, AUTOPILOT_BRAUCHT } from '../direkt/autopilotLesung.js'
 import { spaeter } from '../direkt/ressourcen.js'
-import { wegeSeite } from '../direkt/teile/wege.js'
 import { sagen } from './sagen.js'
 import { ALLES } from './horchen.js'
 
@@ -37,7 +36,7 @@ export function antriebNeu({ teile, kontext, gib, gibDran = () => {}, gibWege = 
     if (e.zustand !== 'fertig') return
     wann.set(e.name, jetzt.jetzt); for (const w of t.liefert) gut.set(w, jetzt.werte.get(w))
     if (t.liefert.includes('DRAN')) ruf(gibDran, { dran: gut.get('DRAN'), faelle: gut.get('FAELLE') || null })
-    if (t.liefert.includes('WEGE')) { const w = wegeSeite(gut.get('WEGE')); if (w) ruf(gibWege, w) }
+    if (t.liefert.includes('WEGE')) ruf(gibWege, gut.get('WEGE'))   // buehne.js ne montre que les vrais changements
   }
   const fertig = (s) => {
     if (!lebt) return

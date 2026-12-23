@@ -163,13 +163,13 @@ const LADEN = {
     return A.kontenAuszug((await import("../../stammdaten/kontenHotfix1213.js")).kontenPruefung({ konten, mitarbeiter: sd.mitarbeiter, heute: c.tag }));
   },
   async projekte(c) {
-    const w = await c.projekte(); if (!w) return null;
-    const rechnen = async () => {
-      const [lvDaten, V] = await Promise.all([Promise.resolve().then(() => c.L.lvDaten()).catch(() => null), import("./projektVertrag1223.js")]);
-      const von = V.projektVertrag(w, { lvDaten, heute: c.tag });   // les chiffres de l'écran Projekte (Auftragswert du LV, abgerufen, Stunden Ist / Soll)
+    const [w, lvDaten, V] = await Promise.all([c.projekte(), Promise.resolve().then(() => c.L.lvDaten()).catch(() => null), import("./projektVertrag1223.js")]);
+    if (!w) return null;
+    const rechnen = () => {   // les chiffres de l'écran Projekte (Auftragswert du LV, abgerufen, Stunden Ist / Soll)
+      const von = V.projektVertrag(w, { lvDaten, heute: c.tag });
       return A.projekteAuszug(w.projekte, (p) => { const v = von(p); return v ? { ...v, stunden: v.stundenIst } : null; });
     };
-    return c.passage ? c.passage.einmal(`projekte|${c.passage.nr(w)}|${c.tag}`, rechnen) : rechnen();
+    return c.passage ? c.passage.einmal(`projekte|${c.passage.nr(w)}|${c.passage.nr(lvDaten)}|${c.tag}`, rechnen) : rechnen();
   },
   nachtraege: async (c) => { const w = await c.projekte(); return w ? A.nachtraegeAuszug(w.nachtraege, A.projekteAuszug(w.projekte, () => null)) : null; },
   // H.4 : les pièces reçues, par la lecture du Datencenter ; seulement les catégories du bâtiment ouvert
