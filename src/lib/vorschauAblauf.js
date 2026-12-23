@@ -436,7 +436,7 @@ function dossierBauen({ person, stueck, horizont, zweifel }) {
   const schichten = stueck.schichten.slice().sort(
     (a, b) => (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : a.einsatzId < b.einsatzId ? -1 : 1));
   const erste = schichten[0] || null;
-  const kws = [...new Set(schichten.map((s) => s.kw))].sort((a, b) => a - b);
+  const kws = [...new Set(schichten.map((s) => s.kw))];   // Zeitfolge der Schichten : KW 53 steht vor KW 1 (C2 23.12)
   const funktionen = [...new Set(schichten.map((s) => s.funktionKurz).filter(Boolean))];
   const erneuerung = zweifel
     ? ERNEUERUNG.UNBEKANNT
