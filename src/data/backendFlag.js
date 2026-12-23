@@ -59,8 +59,8 @@ function ladeKonfig() {
       // R3.3 · Perf P2 : `kv_spiegel` vient dans la MÊME lecture — le
       // rapprochement à la lecture suit l'état des copies serveur
       // (quellenRegister.abgleichBeimLesen), sans aller-retour de plus.
-      const { data, error, status } = await supabase.from("app_config")
-        .select("key,value").in("key", ["read_from", "kv_spiegel", "kollision_spur", "schreib_quittung"]);   // 29.10 : + le Schalter de la Kollisions-Spur, même lecture ; 30.10 K3-GPT-S03 : + celui de la Schreib-Quittung
+      const { data, error, status } = await mitFrist(supabase.from("app_config")
+        .select("key,value").in("key", ["read_from", "kv_spiegel", "kollision_spur", "schreib_quittung"]));   // 29.10 : + le Schalter de la Kollisions-Spur, même lecture ; 30.10 K3-GPT-S03 : + celui de la Schreib-Quittung
       // n°339 — BALAYAGE DE FAMILLE : `error` n'était même pas destructuré.
       // Cette lecture repart toutes les 5 minutes ; sur une session morte
       // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
@@ -73,7 +73,7 @@ function ladeKonfig() {
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
   // 30.10 K1-ABGEMELDET-POLL (Deploy 22:22Z) : sans session, ni lecture ni minuterie ; 401 ou SIGNED_OUT → arrêt ; SIGNED_IN/TOKEN_REFRESHED → reprise. Connecté : comme avant.
-  try { const lesenUndMerken = (darf) => { konfigLesung = lesen(darf); if (!ersteLesung) ersteLesung = konfigLesung; lesungMerken(konfigLesung); return konfigLesung; }; const poll = sitzungsPoll({ lesen: lesenUndMerken, ms: 5 * 60 * 1000 }); poll.starten(); } catch { /* hors navigateur */ }   // Vereinigung (K3-TRAIN-2, Auflage B/7) : der Takt der Abmeldung UND die Boot-Lesung der Welle — `konfigLesung` haelt die Zusage der Lesung, die der Takt ohnehin fuehrt, damit `appConfigZeilen` sie einmal weitergeben kann
+  try { const lesenUndMerken = (darf) => { if (lesungLaeuft) return lesungLaeuft; konfigLesung = lesen(darf); lesungBegleiten(konfigLesung); if (!ersteLesung) ersteLesung = konfigLesung; lesungMerken(konfigLesung); return konfigLesung; }; const poll = sitzungsPoll({ lesen: lesenUndMerken, ms: 5 * 60 * 1000 }); karteNochmal = () => lesenUndMerken(poll.darf); poll.starten(); } catch { /* hors navigateur */ }   // Vereinigung (K3-TRAIN-2, Auflage B/7) : der Takt der Abmeldung UND die Boot-Lesung der Welle — `konfigLesung` haelt die Zusage der Lesung, die der Takt ohnehin fuehrt, damit `appConfigZeilen` sie einmal weitergeben kann
 } /** K4-WELLE : les lignes de la lecture groupée du démarrage (read_from, kv_spiegel, kollision_spur), ou undefined (pas de mode équipe, lecture tombée) — la planung les reprend au lieu de relire read_from. */ export async function appConfigZeilen() { ladeKonfig(); const p = konfigLesung; konfigLesung = null; const z = await p; return Array.isArray(z) ? z : undefined; }   // R5 (K4-PRÜFER-W) : la lecture du démarrage sert UNE fois ; un nouvel essai de la planung relit lui-même
 
 // ---------------------------------------------------------------------------
@@ -418,3 +418,26 @@ function karteKopie(k) { if (karteKopie.von !== k) { karteKopie.von = k; karteKo
 import { automatikTorLeserSetzen, automatikKarteGekommen } from "../lib/automatikTor.js"; automatikTorLeserSetzen(() => { ladeKonfig(); return konfigGeantwortet || !konfigAusstehend(); });
 /** « app_config a répondu », même sans ligne `read_from` : une réponse vide est une lecture (toutes les clés éteintes), une panne n'en est pas une. */
 let konfigGeantwortet = false; export function konfigHatGeantwortet() { return konfigGeantwortet || !!konfig; }
+// 23.12.2026 · C4-ABNAHME-3 — DIE KARTE BALD NOCH EINMAL. Fällt die erste Lesung, kam die nächste erst nach 5 min : so lange liefen die Gesten einer
+// Person über den alten Weg, und die Automaten standen still. Solange app_config noch NIE geantwortet hat, wird deshalb neu gelesen : nach 15 s, dann alle
+// 30 s (höchstens achtmal, danach der Takt von 5 min) ; sofort, wenn das Netz zurückkommt ; und sofort, wenn ein Schirm neu entsteht, der auf die Karte
+// wartet (« Erneut versuchen » lässt die App neu entstehen). Nie zwei Lesungen zugleich, nie nach einem 401, ohne Sitzung geht kein Request hinaus (poll.darf).
+import { automatikNachfragenSetzen } from "../lib/automatikTor.js"; automatikNachfragenSetzen(() => karteNachholen());
+let karteNochmal = null; let lesungLaeuft = null; let lesungEnde = 0; let lesung401 = false; let baldZahl = 0; let baldUhr = null; let netzHoert = false;
+/** Eine stumme Lesung hält die nächste nicht auf : nach 30 s gilt sie als gefallen. */
+function mitFrist(frage) { return frage && typeof frage.abortSignal === "function" && typeof AbortSignal !== "undefined" && AbortSignal.timeout ? frage.abortSignal(AbortSignal.timeout(30_000)) : frage; }
+function lesungBegleiten(p) {
+  if (!netzHoert && typeof window.addEventListener === "function") { netzHoert = true; window.addEventListener("online", () => { baldZahl = 0; lesungEnde = 0; karteNachholen(); }); }
+  lesungLaeuft = p; p.then((r) => r, () => undefined).then((r) => {
+    lesungLaeuft = null; lesungEnde = Date.now(); lesung401 = r === true;
+    if (konfigHatGeantwortet() || r === true || r === "aus" || baldUhr || baldZahl >= 8) return;
+    baldUhr = setTimeout(() => { baldUhr = null; if (!konfigHatGeantwortet() && !lesungLaeuft && karteNochmal) karteNochmal(); }, baldZahl ? 30_000 : 15_000); baldZahl += 1;
+  });
+}
+/** Jetzt noch einmal lesen, wenn app_config noch nie geantwortet hat (sonst nichts). Höchstens alle 3 s. */
+export function karteNachholen() {
+  if (!karteNochmal || konfigHatGeantwortet() || lesungLaeuft || lesung401 || Date.now() - lesungEnde < 3000) return;
+  if (baldUhr) { clearTimeout(baldUhr); baldUhr = null; } karteNochmal();
+}
+/** « Gefragt, und app_config hat noch nie geantwortet ». Anders als konfigAusstehend() : eine Antwort ohne Zeile read_from ist eine Antwort. */
+export function karteFehlt() { return konfigAusstehend() && !konfigHatGeantwortet(); }

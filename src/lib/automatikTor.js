@@ -15,13 +15,17 @@
 //  ou sans lecture à attendre (démo, bancs, hors navigateur) : vrai, comme avant.
 //  Fiche : docs/plan-1217/AUTOMATIK-TOR-1223.md
 // ============================================================
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 let leser = null;
 const hoerer = new Set();
 
 /** Pose le lecteur : `() => boolean` (vrai = la carte est lue, ou aucune lecture n'est attendue). */
 export function automatikTorLeserSetzen(fn) { leser = typeof fn === "function" ? fn : null; }
+
+let nachfragen = null;
+/** Pose celui qui redemande la carte (backendFlag.js#karteNachholen) : appelé quand un écran qui l'attend vient de naître. */
+export function automatikNachfragenSetzen(fn) { nachfragen = typeof fn === "function" ? fn : null; }
 
 /** Un automate peut-il écrire maintenant ? Un lecteur qui trébuche ne dit pas « lu » : faux. */
 export function automatikDarf() {
@@ -46,6 +50,7 @@ export function automatikWarten() {
 
 /** Le même oui dans un écran : l'effet d'un automate l'a dans ses dépendances et repasse quand la carte arrive. */
 export function useAutomatikDarf() {
+  useEffect(() => { if (nachfragen && !automatikDarf()) nachfragen(); }, []);
   return useSyncExternalStore(automatikAbonnieren, automatikDarf, () => true);
 }
 

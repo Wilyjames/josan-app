@@ -21,7 +21,7 @@
 //  (une cloche retirée ailleurs, un autre onglet), sans battre au repos.
 // ============================================================
 
-export const WAECHTER_NACHLAUF_MS = 15 * 60_000;
+import { automatikDarf } from "../../lib/automatikTor.js"; export const WAECHTER_NACHLAUF_MS = 15 * 60_000;
 // R3.3 · Perf P2 (27.10.2026) — PAS DE TEMPÊTE SUR UNE PANNE QUI DURE.
 // Rundgang de lecture 3.2.1 (production, écritures bloquées) : 399
 // `glocke_senden` en 16 sessions — chaque relecture des sources rejouait le
@@ -39,7 +39,7 @@ export function istVerweigerung(e) {
 
 /** Une porte par sentinelle (`useRef(waechterTor())`). `lauf(signatur, fn)`
  *  rend une promesse : `true` si `fn` a tourné, `false` si le tour a été
- *  sauté (identique) ou remplacé par une demande plus récente. Le refus de
+ *  sauté (identique), remplacé par une plus récente, ou demandé sans carte. Le refus de
  *  `fn` remonte tel quel à l'appelant de CE tour. */
 export function waechterTor({ nachlaufMs = WAECHTER_NACHLAUF_MS, jetztMs = () => Date.now(), pauseMs = WAECHTER_PAUSE_MS } = {}) {
   let erledigt = null;          // signature du dernier tour RÉUSSI
@@ -85,7 +85,7 @@ export function waechterTor({ nachlaufMs = WAECHTER_NACHLAUF_MS, jetztMs = () =>
 
   return {
     lauf(signatur, fn) {
-      const s = String(signatur);
+      const s = String(signatur); if (!automatikDarf()) return Promise.resolve(false);   // 23.12.2026 : app_config pas encore lue = le soll de l'appelant est calculé avec des clés fausses. Ce tour ne part pas, ne compte pas et n'est PAS gardé : l'appelant recalcule quand la carte est là (lib/automatikTor.js)
       return new Promise((ok, nein) => {
         if (!laeuft && jetztMs() < pauseBis && !frisch(s)) {
           if (wartend) wartend.ok(false);
