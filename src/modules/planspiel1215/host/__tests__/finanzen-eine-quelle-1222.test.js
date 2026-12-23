@@ -4,8 +4,8 @@
 import { describe, it, expect } from "vitest";
 import { bildProbe, EIN, zeile } from "./_wirtschaftSzene1222.js";
 import { wirtschaftAuszug } from "../innenW3Auszug1222.js";
-import { wirtschaftBefund } from "../../../zwillingRegler/verhalten/geldZwilling.js";
-import { ergebnisWort, mitSummeOhneTag } from "../plan1222/ville-module-ln-geld/module.js";
+import { wirtschaftBefund, mitSummeOhneTag } from "../../../zwillingRegler/verhalten/geldZwilling.js";
+import { ergebnisWort } from "../plan1222/ville-module-ln-geld/module.js";
 import { modell } from "../../lesen/innen/modell1222/domaenen/finanzen.js";
 
 const seite = (bild, ergebnisse = []) => modell({ gelesen: { karte: {}, weeks: [], mitarbeiter: [], baustellen: [], rechnreg: { stand: "", rows: [] }, ergebnisse, wirtschaft: wirtschaftAuszug(bild) }, heute: "2026-12-22", kw: "2026-W52", profil: "chefin", rechte: null });
