@@ -28,6 +28,7 @@ import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js"; import { lnStatusListe, lnPlanxZuPruefenAn } from "./planxZuPruefen.js";   // L3 v2 (C10) : ln:planx_zu_pruefen_1130 (AUS)
+import { lnStandVon } from "./lnZahlen1223.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
 // 24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : la MÊME autorité
@@ -103,7 +104,7 @@ function rangOf(e) {
  *  @param week   semaine legacy (blocks/days)
  *  @param lnState map state:ln (rec v1)
  *  @param sd     stammdaten (pour tel/mail du Sakra) — optionnel */
-export function lnManagementListe(week, lnState = {}, sd = null, dokumente = null) {
+export function lnManagementListe(week, lnState = {}, sd = null, dokumente = null, jetzt = new Date()) {
   if (!week || !week.blocks) return [];
   const eins = weekEinsaetze(week);
   const out = [];
@@ -252,7 +253,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       });
     }
   });
-  out.forEach((e) => { e.rang = rangOf(e); });
+  out.forEach((e) => { e.rang = rangOf(e); e.lnStand = lnStandVon(e, jetzt); });   // S5 23.12 : fehlt | pruefen | kommt (lnZahlen1223.js)
   out.sort((a, b) =>
     (a.rang - b.rang) ||
     (((a.dd && a.dd.getTime()) || 0) - ((b.dd && b.dd.getTime()) || 0)) ||
@@ -322,13 +323,13 @@ export const pruefliste = (liste) =>
 
 /** Compteurs pour le bandeau + notification à l'ouverture. */
 export function mgmtBilanz(liste) {
-  const z = { gesamt: 0, ohneLn: 0, ohneRe: 0, zuPruefen: 0, abgelehnt: 0, komplett: 0 };
+  const z = { gesamt: 0, ohneLn: 0, ohneRe: 0, zuPruefen: 0, abgelehnt: 0, komplett: 0, fehlen: 0, pruefen: 0, kommen: 0 };   // ohneLn = fehlen + pruefen + kommen (lnZahlen1223.js)
   for (const e of liste || []) {
     if (!(e.nachweisPflichtig ?? e.zaehlt)) continue;
     z.gesamt++;
     if (e.lnStatus === "eingereicht") z.zuPruefen++;
     if (e.lnStatus === "abgelehnt") z.abgelehnt++;
-    if (e.needsLn) z.ohneLn++;
+    if (e.needsLn) { z.ohneLn++; z[{ pruefen: "pruefen", kommt: "kommen" }[e.lnStand] || "fehlen"]++; }
     if (e.needsRe) z.ohneRe++;
     if (!e.needsLn && !e.needsRe) z.komplett++;
   }

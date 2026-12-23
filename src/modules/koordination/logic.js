@@ -1761,10 +1761,11 @@ export function abteilungsKacheln(d = {}) {
     rolle: "lnb", ic: abteilungIc("lnb"), titel: "LN-Management",
     haupt: `${num(ln.offen)} offen`,
     metriken: [
+      ...(ln.fehlen == null ? [] : [{ label: "davon fehlen", wert: num(ln.fehlen), alarm: num(ln.fehlen) > 0 }, { label: "kommen noch", wert: num(ln.kommen) }]),   // S5 23.12 : offen = fehlen + zu prüfen + kommen noch
       { label: "Baustellen-Tage mit LN-Pflicht", wert: num(ln.gesamt) },
       { label: "abgelehnt", wert: num(ln.abgelehnt), alarm: num(ln.abgelehnt) > 0 },
     ],
-    farbe: chip(num(ln.offen)),
+    farbe: chip(num(ln.fehlen ?? ln.offen)),
   });
 
   const mt = d.material || {};

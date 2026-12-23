@@ -304,7 +304,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
       // partir d'elles : cacher la mesure parce que le calcul manque, c'est
       // perdre le seul chiffre qui soit sûr.
       lohn: { summe: lohn, mitarbeiter: (mitarbeiter || []).length, stunden: [...stundenJeName.values()].reduce((s, m) => s + m, 0) / 60 },
-      ln: { offen: lnBil.ohneLn, gesamt: lnBil.gesamt, abgelehnt: lnBil.abgelehnt },
+      ln: { offen: lnBil.ohneLn, fehlen: lnBil.fehlen, kommen: lnBil.kommen, pruefen: lnBil.pruefen, gesamt: lnBil.gesamt, abgelehnt: lnBil.abgelehnt },
       material: { positionen: matK.positionen, radar: matK.radar, nachbestellen: matK.nachbestellen },
       statistiker: { gewinn: jahr && jahr.lohnFehlt ? null : kennzahlen.gewinn, plus, minus, ohneErloes },   // GF-02 : sans Lohn, pas de Gewinn
     });
@@ -326,7 +326,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
     //  choses du même défaut.
     // ============================================================
     const lnFehltNamen = lnListe
-      .filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && e.needsLn)
+      .filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && e.lnStand === "fehlt")   // S5 23.12 : « LN fehlt » = la Schicht est finie (lnZahlen1223.js)
       .map((e) => e.title);
     const welt = weltFuerKoordination({
       // `ub.badge` sans semaine n'est pas un zéro mesuré : c'est le défaut
