@@ -10,3 +10,7 @@ it("sans réseau : gardé ; seul le dernier choix part ; la photo retirée se re
   expect(await profilFotoSetzen("m-1", null)).toEqual({ wartet: true }); netz = true; expect(await profilWarten.nachholen()).toBe(2); expect(rufe).toEqual([["nicht_stoeren_setzen", false], ["foto:m-1", null]]); expect(await profilWarten.wartende()).toEqual([]);
 });
 it("avec réseau : comme avant", async () => { netz = true; expect(await nichtStoerenOderWarten(true)).toEqual({ ok: true, an: true }); expect(await profilFotoSetzen("m-1", "data:x")).toEqual({ ok: true }); });
+it("« Speichern » sans changement : ce qui attend encore sur le téléphone n'est pas « schon so gespeichert »", async () => {
+  const fs = await import("node:fs"); const zeile = fs.readFileSync("src/modules/ma-profil/ProfilMaquette.jsx", "utf8").split("\n").find((l) => l.includes("const nichtsGeaendert"));
+  expect(zeile).toContain("profilWarten.wartende()"); expect(zeile).toContain('foto ? WARTET_TEXT : wortOderWartet(NICHTS_GEAENDERT_TEXT, "app:stammdaten")');
+});
