@@ -37,8 +37,8 @@ export async function prepFile(file,max=1600,{erlaubt=null,erlaubtText=DATEI_TYP
 // `sha256` apportée par l'appelant n'est pas reprise, parce qu'une empreinte
 // qui n'a pas pesé ces octets-là ne prouve rien. Sans WebCrypto, le champ est
 // simplement absent (jamais une empreinte de repli déguisée).
-export async function saveFile(id,f,{einmal=false,nurIn=null}={}){
-  if(einmal)return dateiAblegen(id,f,{nurIn});   // perf-0311 : rend l'id sous laquelle le contenu est au magasin (voir dateiAblegen)
+export async function saveFile(id,f,{einmal=false,nurIn=null,streng=false}={}){
+  if(einmal)return dateiAblegen(id,f,{nurIn,streng}); if(!streng)return saveFile(id,f,{streng:true}).catch(async(e)=>{if(istNetzAusfall(e)&&await dateiNachNetzausfallWarten(id,f))return id;throw e;});   /* MA-TELEFON 23.12 : réseau annoncé mais mort → la pièce attend dans la file, pour TOUS les écrans (LN, chat, Material …) ; `streng` : l'appelant s'en charge et le dit (anhangOderOhneNetz) */  // perf-0311 : rend l'id sous laquelle le contenu est au magasin (voir dateiAblegen)
   if(!id||!f||!f.data)throw new Error("Datei ist leer");
   const roh={...f};delete roh.sha256;
   const sha256=await sha256VonDatenUrl(roh.data);
@@ -100,17 +100,17 @@ async function vorhandeneMitSha(sha,f,nurIn=null){
     if(m&&m.sha256===sha&&(m.name??"")===String(f.name||"")&&(m.typ??"")===String(f.type||""))return keys[i].slice(5);}
   return null;
 }
-export async function dateiAblegen(id,f,{suchen=true,nurIn=null}={}){
+export async function dateiAblegen(id,f,{suchen=true,nurIn=null,streng=false}={}){
   if(!id||!f||!f.data)throw new Error("Datei ist leer");
   const sha=await sha256VonDatenUrl(f.data);
-  if(!sha)return saveFile(id,f).then(()=>id);   // sans empreinte, aucun rapprochement n'est sûr
+  if(!sha)return saveFile(id,f,{streng}).then(()=>id);   // sans empreinte, aucun rapprochement n'est sûr
   const sk=depotSchluessel(sha,f,nurIn),jetzt=Date.now(),alt=depotNachSha.get(sk);
   if(alt&&jetzt-alt.at<DEPOT_FRIST_MS)return alt.lauf;
   const eintrag={id,at:jetzt,lauf:null};
   eintrag.lauf=(async()=>{
     const da=suchen?await vorhandeneMitSha(sha,f,nurIn):null;
     if(da){eintrag.id=da;return da;}
-    await saveFile(id,f);return id;
+    await saveFile(id,f,{streng});return id;
   })();
   depotNachSha.set(sk,eintrag);
   eintrag.lauf.catch(()=>{if(depotNachSha.get(sk)===eintrag)depotNachSha.delete(sk);});   // un dépôt ÉCHOUÉ n'est pas retenu : le suivant retente
@@ -332,7 +332,7 @@ export const KRANK_AU_OHNE_NETZ_GLOCKE = " · AU-Foto noch nicht hochgeladen (ke
  *  `{ gespeichert: false, ohneNetz: true }` quand le réseau manque. Tout
  *  autre échec lève, comme `saveFile`. */
 export async function anhangOderOhneNetz(id,f,{einmal=false,nurIn=null}={}){   // ma-audit-fix-1208 CONFORT 3 : `einmal` (dépôt sans doublon, dateiAblegen) rend l'id sous laquelle le contenu est au magasin ; sans lui, rien ne change
-  try{if(einmal)return{gespeichert:true,id:await saveFile(id,f,{einmal:true,nurIn})};await saveFile(id,f);return{gespeichert:true};}
+  try{if(einmal)return{gespeichert:true,id:await saveFile(id,f,{einmal:true,nurIn,streng:true})};await saveFile(id,f,{streng:true});return{gespeichert:true};}
   catch(e){if(istNetzAusfall(e))return await dateiNachNetzausfallWarten(id,f)?{gespeichert:true,wartet:true,id}:{gespeichert:false,ohneNetz:true};throw e;}   // MA-TELEFON 23.12 : réseau annoncé mais mort (tunnel) → la pièce attend dans la file, comme hors ligne ; avant, elle était abandonnée et « bitte nachreichen »
 }
 // ============================================================
