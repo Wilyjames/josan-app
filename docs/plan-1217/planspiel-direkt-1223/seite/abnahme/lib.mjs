@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'; import path from 'node:path'; impor
 const { chromium } = createRequire(import.meta.url)('playwright');
 export const HIER = path.dirname(fileURLToPath(import.meta.url)), WURZEL = path.dirname(HIER);
 // PS_NUR=1440 oder PS_NUR=390: nur diese eine Größe (zwei kurze Läufe nebeneinander statt eines langen). Das Ergebnis steht dann in <test>.<breite>.teil.json und wird mit dem anderen Teil zusammengelegt.
-const NUR = +(process.env.PS_NUR || 0); export const GROESSEN = [[1440, 900], [390, 844], ...(NUR === 360 ? [[360, 780]] : [])].filter(g => !NUR || g[0] === NUR); // PS_NUR=360: das schmalste Telefon, nur auf Wunsch
+const NUR = +(process.env.PS_NUR || 0); export const GROESSEN = [[1440, 900], [390, 844], ...(NUR === 360 ? [[360, 780]] : []), ...(NUR === 1906 ? [[1906, 881]] : [])].filter(g => !NUR || g[0] === NUR); // PS_NUR=360: das schmalste Telefon ; PS_NUR=1906: der Bildschirm des Chefs ; beide nur auf Wunsch
 // Dieselben Proben an der Fassung der App (Programm als Dateien unter den Regeln der App, Daten wie von der App nach der Anmeldung gelegt):
 //   PS_APP_URL=http://127.0.0.1:<port>/planspiel-fassung/ PS_APP_DATEN=<daten.json> PS_BILDER=<ordner> node abnahme/test-0X.mjs
 // Und an der DIREKTEN Seite, so wie sie in der App steht (App → Bühne direkt.html → stadt.html). Die Daten kommen als Nachricht der App, die Uhr des Browsers steht auf der Zeit der Lesung:
