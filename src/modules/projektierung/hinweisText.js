@@ -76,6 +76,7 @@ export const HINWEIS_TEXT = Object.freeze({ ...KONTROLLE_TEXT, ...LESUNG_TEXT, .
   handschalter_agl_zuschlag_unter_15: "Handschalter im nicht gesperrten Arbeitsgleis: Der Sicherheitszuschlag muss mindestens 15 s betragen (RRil 132.0118 A08, Abschnitt 1 (13)).",
   sicherheitszuschlag_unter_atws_minimum: "Der Sicherheitszuschlag liegt unter 20 s, dem Mindestwert für ein ATWS. Zulässig sind 15 s nur bei bidirektionalem Funk und 10 s nur bei reiner Kabelanlage, jeweils mit Zustimmung der BzS.",
   warngeber_hausregel_anders: "Die Anzahl der Warngeber folgt der Aufstellregel (Länge ÷ Abstand, aufgerundet, plus 1 je Kette). Die Regel des Hauses (Länge ÷ Abstand) ergibt eine andere Anzahl.",
+  as_beginn_vor_null: "Die Annäherungsstrecke beginnt rechnerisch vor Kilometer 0: Die Lage bitte vor Ort bestimmen und die Kilometrierung prüfen.",
   schema_gleisbild_gekuerzt: "Das Gleisschema zeigt nur fünf Gleise: die Gleise dieses Blattes, das Arbeitsgleis und die nächsten Nachbargleise. Die übrigen Gleise stehen in Tabelle 3.1.",
   ...SYSTEM_TEXT,
   ...WEITERE_TEXT,

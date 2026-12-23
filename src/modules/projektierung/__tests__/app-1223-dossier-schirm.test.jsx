@@ -10,13 +10,13 @@ import { describe, it, expect, vi, beforeEach, afterAll } from "vitest";
 vi.mock("react", async (orig) => { const { miniReact } = await import("../../../modules/anforderungen/__tests__/miniHooks.js"); const m = miniReact(await orig()); const x = { useSyncExternalStore: (s, g) => g() }; return { ...m, ...x, default: { ...m.default, ...x } }; });
 vi.mock("../components/BesetzungAbgleich.jsx", () => ({ default: () => null }));
 vi.mock("../components/WochenplanTafel.jsx", () => ({ default: () => null }));
-vi.mock("../../../modules/zwillingRegler/verhalten/ProjekteZwilling.jsx", () => ({ ProjektierungZwillingPanel: () => null }));
+vi.mock("../../../modules/zwillingRegler/verhalten/ProjekteZwilling.jsx", () => ({ ProjektierungZwillingPanel: () => ({ $$typeof: Symbol.for("react.transitional.element"), type: "div", props: { "data-anker": "zwilling-stub" }, key: null }) }));
 vi.mock("../components/LageplanAbschnitt.jsx", () => ({ default: (p) => ({ $$typeof: Symbol.for("react.transitional.element"), type: "lageplan-stub", props: p, key: null }) }));
 vi.mock("../components/PlanungAusSipla.jsx", () => ({ default: () => null, PlanungAusSipla: () => null }));
 const abgelegt = vi.hoisted(() => []);
 vi.mock("../ablage.js", async (o) => ({ ...(await o()), blattAblegen: async (p) => { abgelegt.push({ zustand: p.dossier.zustand, pruefer: p.dossier.pruefer }); return {}; } }));
-const halt = vi.hoisted(() => ({ los: null }));
-vi.mock("../lageplanAblage.js", async (o) => ({ ...(await o()), lageplanBehalten: () => new Promise((r) => { halt.los = () => r({ zeiger: { dateiId: "f-1", seiten: [3] } }); }) }));
+const halt = vi.hoisted(() => ({ los: null, geholt: [] }));
+vi.mock("../lageplanAblage.js", async (o) => ({ ...(await o()), lageplanHolen: async (z) => { halt.geholt.push(z.dateiId); return { bytes: new Uint8Array([1]), seiten: z.seiten }; }, lageplanBehalten: () => new Promise((r) => { halt.los = () => r({ zeiger: { dateiId: "f-1", seiten: [3] } }); }) }));
 vi.mock("../../../lib/pdfjsLaden.js", () => ({ pdfjsLaden: async () => ({ getDocument: () => ({ promise: Promise.resolve({ numPages: 9 }), destroy: async () => {} }) }) }));
 vi.mock("../pdfWorker.js", () => ({ mitPdfWorker: async (p, f) => f(null), pdfWorkerVorwaermen: () => {} }));
 const gelesen = vi.hoisted(() => ({ m: null }));
@@ -169,4 +169,31 @@ it("D9 · la liste non lue n'est pas « nichts zu tun »", async () => {
   const b = await malen(el({ akteur: B.name }));
   expect(an(b, "projektierung-zu-tun-leer")).toHaveLength(0);
   expect(text(an(b, "projektierung-zu-tun-nicht-gelesen")[0])).toContain("konnte nicht gelesen werden");
+});
+
+describe("lot 6 · ce que l'écran dit dès l'ouverture", () => {
+  it("M5 : le dossier ouvert d'emblée charge aussi la page gardée du Lageplan", async () => {
+    const r = await anlegen("s20"); halt.geholt.length = 0;
+    ok(await repo.speichern({ dossier: ok(D.lageplanDateiSetzen(r.dossier, { zeiger: { dateiId: "f-20", seiten: [3] }, akteur: A, zeit: T(2) })).dossier, stand: r.stand, akteur: A }));
+    letzteProjektierung.merken("s20"); await malen(el({ akteur: A.name })); await warte(100);
+    expect(halt.geholt).toEqual(["f-20"]);
+  });
+  it("M2 : le Zwilling parle sous Ergebnis et Personal, pas au-dessus du contrôle ni des fonctions", async () => {
+    await anlegen("s21"); letzteProjektierung.merken("s21"); const e = el({ akteur: A.name }); let b = await malen(e);
+    expect(an(b, "zwilling-stub")).toHaveLength(1);
+    const folge = finden(b, "data-anker", () => true).map((n) => n.props["data-anker"]);
+    expect(folge.indexOf("zwilling-stub")).toBeGreaterThan(folge.indexOf("projektierung-kopf"));   // le résultat d'abord
+    b = await reiter(e, b, "Prüfen und freigeben"); expect(an(b, "zwilling-stub")).toHaveLength(0);
+    b = await reiter(e, b, "Alle Funktionen"); expect(an(b, "zwilling-stub")).toHaveLength(0);
+    b = await reiter(e, b, "Personal und Material"); expect(an(b, "zwilling-stub")).toHaveLength(1);
+  });
+  it("M4 : un plan expiré se dit dans Ergebnis", async () => {
+    await anlegen("s22"); letzteProjektierung.merken("s22"); const b = await malen(el({ akteur: A.name }));
+    const g = an(b, "projektierung-gueltigkeit"); expect(g).toHaveLength(1); expect(g[0].props["data-gilt"]).toBe("vorbei"); expect(text(g[0])).toBe("abgelaufen");
+  });
+  it("M1 : dans la liste, le numéro ouvre le dossier", async () => {
+    await anlegen("s23"); letzteProjektierung.merken(null); const e = el({ akteur: A.name }); let b = await malen(e);
+    an(b, "projektierung-liste-nummer-s23")[0].props.onClick({}); await malen(e); b = await malen(e);
+    expect(an(b, "projektierung-dossier-kopf").length + an(b, "projektierung-kopf").length).toBeGreaterThan(0);
+  });
 });
