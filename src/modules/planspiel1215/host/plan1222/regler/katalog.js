@@ -29,7 +29,9 @@ const her = (key, text = HERKUNFT_TEXT[key]) => ({ key, text });
 const herSoll = (s) => (istStandard(s) ? her("start", "Standardwert") : her("leitung"));   // C2-EINSTELLEN W9 : posé par la migration, pas encore choisi par une personne
 const gelesen = (wert, text, herkunft, seit = null) => ({ wert, text, herkunft, seit });
 const nicht = (quelle) => ({ wert: null, text: TEXT.nichtGelesen, herkunft: null, seit: null, nichtGelesen: quelle });
-export const profilName = (p) => DROLE_LABEL[p] || "Unbekanntes Profil";
+/** Trois destinataires du catalogue ne sont pas des profils du bureau (zwilling_zeile_profile, 20261213030000) : la personne concernée, le Sakra de la Schicht, tout le bureau. */
+const EMPFAENGER = Object.freeze({ mitarbeiter: "Mitarbeiter", sakra: "Sakra", cockpit: "Alle Büroprofile" });
+export const profilName = (p) => DROLE_LABEL[p] || EMPFAENGER[p] || "Unbekanntes Profil";
 
 // ---------- les droits : le profil d'abord (la phrase la plus utile), puis ce que le serveur a dit ----------
 function darfVon(k, recht, nurGf = false) {

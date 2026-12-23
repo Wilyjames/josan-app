@@ -4,7 +4,7 @@ import { lageWelt } from './_lageWelt.js'
 import { lageBauer, berufe, nurName, rein, WER, GRUND_VERDECKT } from '../faelle/lage.js'
 import { ohneAdresse } from '../ohneAdresse.js'
 import { ausfallAb } from '../faelle/hilfe.js'
-import { LAGE } from '../teile/faelle.js'
+import { LAGE, ordnenFaelle } from '../teile/faelle.js'
 import { restForm, ROLLE } from '../form/rest.js'
 import { d2Fuer } from '../form/ohneRecht.js'
 const TEXTE = ['was', 'wen', 'seit', 'bis', 'warum', 'folge', 'tun', 'wer', 'quelle'], je = (r) => Object.fromEntries(r.faelle.map((f) => [f.sorteId === 'abwesend' ? 'abwesend' : f.sorte, f.lage]))
@@ -20,7 +20,7 @@ describe('planspielFassung · direkt · Lage', () => {
   })
   it('die erste Ursache mit ihrer Stunde, die letzte Stunde, was schon versucht wurde', async () => {
     const l = je(await (await lageWelt()).rechne())
-    expect(l['Niemand eingeteilt']).toMatchObject({ seit: 'seit 22.12.2026, 16:40 Uhr', warum: 'Person aus der Schicht entfernt. Das war am 22.12.2026, 16:40 Uhr.', bis: 'bis morgen, 06:00 Uhr: dann beginnt die Schicht', bisUm: '2026-12-24T06:00', dringend: 3, zahl: { schichten: 3, personen: 0, std: 24 } })
+    expect(l['Niemand eingeteilt']).toMatchObject({ seit: 'seit 22.12.2026, 16:40 Uhr', warum: 'Person aus der Schicht entfernt. Das war am 22.12.2026, 16:40 Uhr.', bis: 'bis morgen, 06:00 Uhr: dann beginnt die Schicht', bisUm: '2026-12-24T06:00', dringend: 2, zahl: { schichten: 3, personen: 0, std: 24 } })
     expect(l['Kein passendes Fahrzeug']).toMatchObject({ dringend: 1, bis: 'Die Schicht läuft seit 06:00 Uhr und endet um 14:00 Uhr', warum: 'Der einzige Wagen steht in der Werkstatt.' }); expect(l['Leistungsnachweis fehlt'].dringend).toBe(2); expect(l['Dokument-Auffälligkeit'].dringend).toBe(4)
     expect(l['Zusage fehlt'].versucht).toBe('Letzte Erinnerung an das Team (3 Meldungen in 30 Tagen), 20.12.2026, 18:00 Uhr, durch den Zwilling.'); expect(l['Absage gemeldet'].seit).toBe('seit heute, 05:12 Uhr')
     expect([l['Antrag offen'].seit, l['Tankanfrage offen'].seit, l['TÜV abgelaufen'].seit, l['Fahrzeug benötigt'].seit]).toEqual(['gestellt am 20.12.2026', 'gestellt am 21.12.2026', 'seit 02.12.2026', 'gemeldet am 22.12.2026, 10:00 Uhr'])
@@ -105,4 +105,16 @@ describe('planspielFassung · direkt · Ordnung und Zahlen der Fälle', () => {
     const b = lageBauer({ jetzt: Date.UTC(2026, 11, 23, 7), heute: '2026-12-23', sonntag: '2026-12-27' }); expect(b({ sorte: 'Zusage abgelehnt', titel: 'T', personId: 'x', ersatz: { geprueft: 1, moeglich: 1, personen: [{ person: 'Max', personId: 'm', stand: 'vorgeschlagen', gruende: [] }] }, optionen: [{ gerettet: 80, vorherOffen: 29, schritte: [{ personId: 'm' }] }] }).tun).toMatch(/rettet 51 Std\.$/)
   })
   it('der Schritt passt zum Fall: entscheiden, nachfragen, vergleichen', async () => { const l = je(await (await lageWelt()).rechne()); expect(l['Antrag offen'].tun).toBe('Über den Antrag entscheiden und Person p1 antworten'); expect(l['Zusage fehlt'].tun).toBe('Bei Otto Offen nachfragen'); expect(l.Planänderung.tun).toMatch(/vergleichen$/); expect(l['Pflicht vor dem Einsatz'].tun).toBe('Neuen Nachweis hinterlegen') })
+  it('eine Schicht vor morgen Mittag ist heute dran, auch früh am Tag; ein Papier bleibt eine Sache der Woche', () => {
+    const um8 = Date.UTC(2026, 11, 23, 7), min = (tag, h) => Date.UTC(2026, 11, tag, h - 1) / 60000, e = (id, tag, h) => ({ engagementId: id, baustelle: 'X', segment: { von: min(tag, h), bis: min(tag, h) + 480 } })
+    const b = lageBauer({ jetzt: um8, heute: '2026-12-23', sonntag: '2026-12-27', wk: 'W', welt: { engagements: [e('W|1|3', 24, 7), e('W|2|3', 24, 12), e('W2|0|0', 28, 7)], personal: { zuteilungen: [{ engagementId: 'W2|0|0', ressourceId: 'p1' }] } } }), f = (x) => b({ sorte: 'Stelle unbesetzt', titel: 'T', ...x })
+    expect(f({ objekt: 'schicht:1-3' })).toMatchObject({ dringend: 2, bis: 'bis morgen, 07:00 Uhr: dann beginnt die Schicht', vorSchicht: true }); expect(f({ objekt: 'schicht:2-3' }).dringend).toBe(3); expect(b({ sorte: 'Rechnung fehlt', titel: 'T', fristIso: '2026-12-24' }).dringend).toBe(3)
+    // la semaine prochaine : la Schicht est nommée, et pas confondue avec celle de cette semaine à la même place
+    expect(b({ sorte: 'Kein passendes Fahrzeug', titel: 'T', objekt: null, rechnung: { ids: ['W2|0|0'] }, stunden: 22.5 })).toMatchObject({ wen: '1 Schicht · 1 Person eingeteilt', bis: 'bis 28.12.2026, 07:00 Uhr: dann beginnt die Schicht', zahl: { schichten: 1, std: 22.5 }, vorort: null })
+  })
+  it('die Zeile und die Lage nennen dieselbe Zeit', async () => { const r = await (await lageWelt()).rechne(); for (const f of r.faelle) if (f.lage.vorSchicht) expect(f.fristIso, f.sorte).toBe(f.lage.bisUm); expect(r.faelle.some((f) => f.sorte === 'Antrag offen' && f.lage.vorSchicht)).toBe(true) })
+  it('ein Fahrzeug, das schon beim Team ist, kommt nicht dazu; ein neues wird genannt, mit dem, was noch zu klären ist', () => {
+    const o = (fahrzeug) => ordnenFaelle([{ sorte: 'Kein passendes Fahrzeug', optionen: [{ rang: 1, gerettet: 8, sicher: 0, schritte: [{ text: 'X', fahrzeug }] }] }], { da: new Map() })[0].optionen[0].titel
+    expect(o({ name: 'XX 1', neu: false, text: 'bleibt' })).toBe('Neu einteilen'); expect(o({ name: 'XX 9', neu: true, text: 'Fahrzeug neu zuordnen, noch zu bestätigen: Fahrer offen' })).toBe('XX 9 kommt dazu (noch zu klären: Fahrer offen)')
+  })
 })

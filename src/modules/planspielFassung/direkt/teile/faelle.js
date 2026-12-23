@@ -23,9 +23,10 @@ const text = (d) => (d && d.toISOString ? d.toISOString() : d || null)
 function option(o) {
   const n = { ...o }, st = L(o.schritte)
   if (!n.titel) {
-    const ps = new Set(st.flatMap((s) => L(s.personen).map((q) => q.personId || q.person)).filter(Boolean)), fz = new Set(st.map((s) => s.fahrzeug && (s.fahrzeug.name || s.fahrzeug)).filter(Boolean)), a = []
+    const ps = new Set(st.flatMap((s) => L(s.personen).map((q) => q.personId || q.person)).filter(Boolean)), fz = new Set(st.map((s) => s.fahrzeug && s.fahrzeug.neu !== false && (s.fahrzeug.name || s.fahrzeug)).filter(Boolean))   // un véhicule que l'équipe a déjà ne « kommt » pas « dazu »
+    const a = [], klaeren = st.map((s) => s.fahrzeug && s.fahrzeug.neu !== false && (/noch zu bestätigen: (.+)$/.exec(s.fahrzeug.text || '') || [])[1]).find(Boolean)
     if (ps.size) a.push(ps.size === 1 ? '1 Person springt ein' : `${ps.size} Personen springen ein`)
-    if (fz.size) a.push(fz.size === 1 ? '1 Fahrzeug kommt dazu' : `${fz.size} Fahrzeuge kommen dazu`)
+    if (fz.size) a.push(fz.size === 1 ? `${typeof [...fz][0] === 'string' ? [...fz][0] : '1 Fahrzeug'} kommt dazu${klaeren ? ` (noch zu klären: ${klaeren})` : ''}` : `${fz.size} Fahrzeuge kommen dazu`)
     n.titel = a.join(', ') || 'Neu einteilen'
   }
   if (!n.satz) n.satz = o.gerettet != null ? `${komma(o.gerettet)} Std. gerettet, davon ${komma(o.sicher || 0)} Std. sicher und ${komma(runde(o.gerettet - (o.sicher || 0)))} Std. noch zu bestätigen.` : L(o.warum)[0] || null
@@ -41,7 +42,9 @@ export function ordnenFaelle(liste, { da, traeger = new Map(), de = (x) => x, la
     r.objekte = L(r.objekte).filter((o) => o && (da.has(o) || /^(unterkunft|aufgabe):/.test(o)))
     r.optionen = L(r.optionen).map(option); if (t) r.ablauf = { ...r.ablauf, traeger: { name: t.name, text: t.text } }
     r.seit = text(r.seit)
-    return { rang: 0, ...r, bahnhof, bruecke, seitDe: r.seit ? de(r.seit) : null, ...(lage ? { lage: lage(r) } : {}) }
+    // une seule date : quand la Schicht est la vraie limite, la ligne dit la même heure que la Lage
+    const g = lage ? lage(r) : null, [tag, uhr] = g && g.vorSchicht ? g.bisUm.split('T') : []; if (tag) { r.frist = `${de(tag)}, ${uhr} Uhr`; r.fristIso = g.bisUm }
+    return { rang: 0, ...r, bahnhof, bruecke, seitDe: r.seit ? de(r.seit) : null, ...(lage ? { lage: g } : {}) }
   })
   const wort = (x) => x.lage || { dringend: 5 }, zahl = (x) => (typeof x.stunden === 'number' ? x.stunden : 0)   // sort() garde l'ordre des sortes à égalité
   if (lage) fertig.sort((a, b) => wort(a).dringend - wort(b).dringend || zahl(b) - zahl(a) || String(wort(a).bisUm || '9').localeCompare(String(wort(b).bisUm || '9')))

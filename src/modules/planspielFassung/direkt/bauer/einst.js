@@ -4,6 +4,7 @@
 import { berlin } from '../kontext.js'
 import { LEITUNG } from '../rechte.js'
 import { klar } from '../einst/klar.js'
+import { regelVon } from '../einst/regelZeile.js'
 import { STELL_ZAHLEN } from '../einst/stellZahlen.gen.js'
 import { HERKUNFT, GRUPPEN, ARTEN, STUFEN, PROFIL_HAUS, BEDINGUNG_HAUS, GLIED_HAUS, DOMAENE_HAUS, MODUL_HAUS, BEREICH_HAUS, BEREICH_NAME, KATALOG_HAUS, FAMILIEN, FAMILIE_REGELN } from '../einst/tabellen.js'
 
@@ -100,7 +101,8 @@ export const teil = {
     // chaque tâche du catalogue : qui la reçoit, et combien le Zwilling en fait seul
     const kat = (await K.inScheiben((K.RQ.katalog && K.RQ.katalog.zeilen) || [], (z) => {
       const v = G.reglerNach(K.RKAT, `verteilung.${z.id}`), a = G.reglerNach(K.RKAT, `autonomie.${z.id}`); if (!v || !a) return null
-      return [z.id, klar(z.e), BEREICHE.indexOf(z.d), ARTK.indexOf(z.art), a.heute.wert ?? null, (a.grenzen || {}).max ?? null, hkNr(a.heute), String(v.heute.text || '').split(',').map((t) => t.trim()).filter(Boolean).map(PROFN), hkNr(v.heute), a.darf.ja ? 1 : 0, AUSL(z.a || ''), KATALOG_HAUS[z.m || ''] || BEREICH_HAUS[z.d] || '']
+      const haus = KATALOG_HAUS[z.m || ''] || BEREICH_HAUS[z.d] || ''
+      return [z.id, klar(z.e), BEREICHE.indexOf(z.d), ARTK.indexOf(z.art), a.heute.wert ?? null, (a.grenzen || {}).max ?? null, hkNr(a.heute), String(v.heute.text || '').split(',').map((t) => t.trim()).filter(Boolean).map(PROFN), hkNr(v.heute), a.darf.ja ? 1 : 0, AUSL(z.a || ''), haus, (Array.isArray(v.heute.wert) ? v.heute.wert : []).map((p) => regelVon(p, haus, z.e))]   // 12 : la règle de chaque profil, dans l'ordre de la colonne 7
     })).filter(Boolean)
     const alle = [...ablaeufe.values()].map((x) => x.a), { pult, jeFam } = pultBauen(P, alle, GRUND, LAEUFT); for (const l of Object.values(pult.schritte)) for (const q of l) if (q[0]) q[0] = klar(q[0])
     return { Z_einst: {

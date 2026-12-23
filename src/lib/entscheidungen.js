@@ -82,7 +82,7 @@
 //  (`roles.js`, jamais une seconde) et les trois couches de vérité
 //  (`herkunft.js`, F2).
 // ============================================================
-import { ansichtenVon, istProfil } from "./roles.js"; import { vorStichtag } from "../modules/notifications/stichtag.js";   // 04.11. : die Menü-Pastillen zählen erst ab dem 01.11.2026
+import { einNameAn, lageText } from "../modules/signale1216/einName1223.js"; import { ansichtenVon, istProfil } from "./roles.js"; import { vorStichtag } from "../modules/notifications/stichtag.js";   // 04.11. : die Menü-Pastillen zählen erst ab dem 01.11.2026
 import { HERKUNFT_SCHICHTEN } from "./herkunft.js";
 // Les sept jours ne se réécrivent pas ici : `DAYS` est leur seule table, et
 // les sept mots sont au dictionnaire dans les cinq langues.
@@ -1196,7 +1196,7 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
     // séparateur « — » que `tt()` sait déjà couper.
     text: nichtGemessen
       ? `${r.text} — ${NICHT_GEMESSEN}`
-      : (variante ? variante.text : r.text),
+      : (einNameAn() ? lageText(r.regel, variante ? variante.text : r.text, !!variante) : variante ? variante.text : r.text),   // clé signale:ein_name_1223 : le nom du signal d'abord
     ursache: nichtGemessen
       ? "Die Quelle dieser Regel hat in diesem Durchlauf nicht geantwortet."
       : (variante ? variante.ursache : r.ursache),
