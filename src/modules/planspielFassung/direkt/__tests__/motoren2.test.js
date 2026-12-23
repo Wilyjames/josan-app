@@ -21,7 +21,23 @@ describe('direkt · motoren2 (Kommt, Kosten, Gelernt)', () => {
     expect(e((await spiele([teil], { MOTLES: { ...geber().MOTLES, auftraege: [{ n: 2, entschieden: 2, ausgefuehrt: 2 }], entscheidungen: 1 } })).K, 'gelernt')).toMatchObject({ satz: expect.stringMatching(/^2 Vorschläge sind ausgeführt/), entscheidungenText: '1 gemeinsame Entscheidung ist gespeichert.' })
   })
   it('nicht gelesen bleibt nicht gelesen, nie null Stück', async () => {
-    const { K, schlecht } = await spiele([teil], { MOTLES: { auftraege: null, regler: null, geloest: null, entscheidungen: null, kette: null, selbst: null, grund: 'x' }, WIRT: null, BAU: {}, WO: { welt: null } }); expect(schlecht).toEqual([])
+    const { K, schlecht } = await spiele([teil], { MOTLES: { auftraege: null, regler: null, geloest: null, entscheidungen: null, kette: null, selbst: null, grund: 'x' }, WIRT: null, BAU: {}, WO: { welt: null }, Q: {} }); expect(schlecht).toEqual([])
     expect(e(K, 'gelernt')).toMatchObject({ vorschlaege: null, ausgefuehrt: null, entscheidungenGespeichert: null, geloest: { zahl: null } }); expect(e(K, 'gelernt').nichtGelesen).toHaveLength(4); expect(e(K, 'kosten').satz).toBe('Die Kosten sind nicht gelesen.'); expect(e(K, 'kommt').ueberfaellig).toBe(null); expect(h(K, 'heute')).toMatchObject({ fristen: null, schichten: null }); expect(h(K, '7').verlaesslich).toMatch(/nicht gelesen/); expect(fristenAus({})).toEqual([])
+  })
+  it('sieben Tage reichen in die nächste Woche: ganz gezählt, oder nicht gelesen', async () => {
+    const m = (x) => Date.parse(x) / 60000, w = { '11.01-17.01.27': [1, 2, 3].map((i) => ({ engagementId: '11.01-17.01.27|' + i, segment: { von: m('2027-01-11T07:00:00Z') + i * 1440 - 1440, bis: m('2027-01-11T15:00:00Z') + i * 1440 - 1440 }, posten: [{ anzahl: 1 }] })) }
+    expect(h((await spiele([teil], {}, { wochen: w })).K, '7').schichten).toEqual({ anzahl: 4, personen: 5 })   // le 12.01. à 10:00 : deux des trois
+    const { K } = await spiele([teil], { Q: { leitstand: { weeks: [{ tag: '04.01-10.01.27' }] } } }); expect(h(K, '7').schichten).toBe(null); expect(h(K, 'heute').schichten.anzahl).toBe(1); expect(e(K, 'kommt').nichtGelesen).toContain('Wochenplan der nächsten Woche: nicht gelesen')
+  })
+  it('Beträge nur mit dem Recht der App; die Rechnungen werden gezählt', async () => {
+    const k = { titel: 'P', projektBaustellen: [], vertrag: { lv: 71234, verbraucht: 7123, quote: 77, stundenSoll: 5 }, kosten: { bekannt: 7124, arten: [{ wort: 'Sprit', betrag: 7125 }] }, erloes: { betrag: 7126 }, ergebnis: 7127, urteil: { wort: 'Defizit', satz: '7128 fehlen' }, prognose: { kosten: 7129 } }
+    const W = { regeln: {}, bild: { projekte: [k], ohneProjekt: [], quellen: {}, gesamt: { lv: 71234, kosten: 7121, kostenBekannt: 7122, erloes: 7120, ergebnis: 7119, vermutet: 1, unbekannt: 1 } } }, M = { ...geber().MOTLES, rechnungen: 3 }
+    for (const profil of ['teamleiter', 'einsatzleiter', 'verwaltung', '']) { const c = e((await spiele([teil], { WIRT: W, MOTLES: M }, { profil })).K, 'kosten'); expect([profil, JSON.stringify(c)]).toEqual([profil, expect.not.stringMatching(/71\d\d|77|Defizit"/)]); expect(c.projekte[0].vertrag).toMatchObject({ summe: null, verbraucht: null, stundenSoll: 5 }); expect(c.satz).toMatch(/nicht sichtbar/) }
+    const c = e((await spiele([teil], { WIRT: W, MOTLES: M })).K, 'kosten'); expect(c.gesamt.vertraege).toBe(71234); expect(c.satz).toMatch(/Erfasst sind 3 Ausgangsrechnungen\./)
+    for (const [n, t] of [[1, /Erfasst ist 1 Ausgangsrechnung\./], [0, /noch keine Ausgangsrechnung/], [null, /Ausgangsrechnungen sind nicht gelesen/]]) expect(e((await spiele([teil], { WIRT: W, MOTLES: { ...M, rechnungen: n } })).K, 'kosten').satz).toMatch(t)
+  })
+  it('ein Betrag im Text eines anderen Hauses bleibt ohne das Recht verborgen', async () => {
+    const BAU = { ...geber().BAU, finanzen: { m: { objekte: [{ id: 'r', zustand: 'offen', name: 'Rechnung', grund: '1.234,56 € offen', frist: '06.01.2027' }] } } }, l = async (o) => h((await spiele([teil], { BAU }, o)).K, '7').liste.find((x) => x.objekt === 'r').grund
+    expect(await l({})).toBe('1.234,56 € offen'); expect(await l({ profil: 'lnb' })).toBe('Betrag nicht sichtbar offen')
   })
 })
