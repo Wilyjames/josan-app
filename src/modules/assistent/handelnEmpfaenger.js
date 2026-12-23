@@ -14,6 +14,7 @@ import { ansichtenVon } from "../../lib/roles.js";
 import { isoWeek, isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { tauschPlaetze } from "../../lib/assistent/planTausch.js";
+import { satzAufDeutsch } from "../../lib/assistent/handelnSprachen.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const klein = (v) => txt(v).toLowerCase();
@@ -23,6 +24,9 @@ export const GRUPPE = Object.freeze({ PERSONEN: "personen", UNBESTAETIGT: "unbes
 const ANSICHT = Object.freeze({ unbestaetigt: "unbest", nachweis: "dokumente", team: "plan" });
 export const ERINNERT_TUER = "bestaetigungErinnert";
 const ZU_VIELE = 200;
+
+/** « Remind everyone who has not confirmed » : la phrase en allemand, pour le catalogue des ordres. AUS, ou allemand : la phrase elle-même. */
+export const satzDeutsch = (satz, welt = null) => (kontoHandelnAn() && (satzAufDeutsch(satz, { namen: (((welt && welt.data && welt.data.stammdaten) || {}).mitarbeiter || []).map((m) => m && m.name) }) || {}).satz) || satz;
 
 // ---- le texte ---------------------------------------------------------------
 /** Le texte de la nouvelle, sans les mots de l'ordre ; `null` si la phrase n'en porte pas. */

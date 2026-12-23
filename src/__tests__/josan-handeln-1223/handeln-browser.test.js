@@ -163,6 +163,16 @@ it("« Fordere die fehlenden Ist-Zeiten an » : noms et délai avant le oui, une
   }
 }, 180000);
 
+it("la même demande en français, en turc et en polonais : la même carte, la même personne", async () => {
+  const a = await geraet("eva", { breite: 360, hoehe: 780 });
+  for (const s of ["Demande les heures réelles manquantes à Anna Arndt", "Anna Arndt'tan eksik çalışma saatlerini iste", "Poproś o brakujące godziny pracy od Anny Arndt"]) {
+    await frage(a, s); const k = a.locator(A("assistent.befehl")).last(); await k.locator(A("assistent.befehl.ja")).waitFor(); const t = await k.innerText(); expect(t, s).toContain("Anna Arndt"); expect(t, s).not.toContain("Cem Cakir"); expect(t, s).toContain("Ist-Zeiten anfordern");
+  }
+  await ohneDebord(a); await a.locator(A("assistent.befehl")).last().scrollIntoViewIfNeeded(); await bild(a, "s2-ist-polnisch-360");
+  await frage(a, "Demande les heures réelles à Cema"); await a.waitForTimeout(500); expect(await a.locator(A("assistent.befehl")).last().innerText()).toContain("„Cema“"); await bild(a, "s2-name-unbekannt-360"); expect(gesendet).toHaveLength(0);
+  await a.context().close();
+}, 180000);
+
 it("une phrase du plan passe au Planungsassistent ; ce qui n'est pas lu se dit et rien ne part", async () => {
   const a = await geraet("eva", { breite: 768, hoehe: 1024, param: "&ist=0" }); await frage(a, "Kopiere die Woche auf die nächste"); await a.waitForSelector(A("assistent.befehl.ja")); await bild(a, "s2-woche-kopieren-768");
   await a.click(A("assistent.befehl.ja")); await a.waitForTimeout(400); expect(await a.evaluate(() => [window.__geoeffnet, sessionStorage.getItem("josan:plan-satz")])).toEqual([{ view: "plan" }, "Kopiere die Woche auf die nächste"]);

@@ -1,0 +1,214 @@
+// ============================================================
+//  JOSAN HANDELN 9 (S2-HANDELN, 23.12.2026) — LES ORDRES DITS EN FR, EN, TR, PL, RO : la même phrase, remise en allemand. PUR.
+//
+//  Josan répond en allemand (décision du Chef) et comprend six langues. Un ordre étranger devient ICI la phrase allemande que les lecteurs
+//  connaissent déjà (handelnBuero, wacheSatz, Planungsassistent) : une seule règle par geste, pas six. La carte montre ensuite, comme
+//  toujours, qui reçoit quoi. Le texte libre (après « : ») n'est jamais traduit ni touché.
+//
+//  Un mot qui n'est compris ni comme temps, ni comme personne, ni comme chantier n'est PAS avalé : il sort dans `unklar`. Sinon
+//  « demande les heures à Cema » (nom fléchi, inconnu) écrirait à tout le monde.
+// ============================================================
+const EIGEN = Object.freeze({ "ß": "s", "ł": "l", "Ł": "l", "ı": "i", "İ": "i", "ø": "o", "đ": "d", "’": "'", "ʼ": "'" });
+/** Même longueur que l'entrée : une place trouvée dans le texte plié est la même dans le texte dit. */
+export const falten = (s) => [...s].map((c) => { const x = EIGEN[c] || c.normalize("NFD")[0].toLowerCase(); return x.length === c.length ? x : c; }).join("");
+const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+const TAG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+
+/** Par langue. tage : lundi → dimanche ; bis : devant un délai ; bisNach : derrière lui (turc). Tout est écrit plié (sans accent). */
+const S = Object.freeze({
+  fr: {
+    tage: ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"], heute: "aujourd'hui", morgen: "demain", ueber: "apres-demain", jeder: "chaque|tous les",
+    von: "du|de|depuis le|a partir de", bis: "au|jusqu'au|jusqu'a|d'ici(?: a| au| le)?|avant(?: le)?|pour(?: le)?|a", am: "le|ce", kw: "(?:la )?semaine|sem\\.?", naechste: "(?:la )?semaine prochaine", diese: "cette semaine", uhr: "a (\\d{1,2})(?: ?(?:h|heures?|:) ?([0-5]\\d)?)?|(\\d{1,2}) ?(?:h|:) ?([0-5]\\d)?",
+    in: "dans (\\d{1,3}|un|une|deux|trois) (minutes?|heures?|jours?|semaines?)", vorher: "(\\d{1,3}|deux|trois) (jours?|semaines?) (?:avant|a l'avance)", zahl: { un: 1, une: 1, deux: 2, trois: 3 },
+    fuell: "a|au|aux|la|le|les|l|d|de|du|des|et|pour|toutes?|tous|manquante?s?|absente?s?|ouverte?s?|en|retard|personnes?|employes?|chantier|qui|sont|encore|une?|merci|sur|dans|est|soit|son|sa|ses|leurs?|y|quand|lui",
+    hoeflich: "(?:s'il (?:te|vous) plait,? )?(?:peux-tu |pouvez-vous )?",
+    fordern: "(?:demandez?|reclamez?|relancez?|exigez?|rappelez?|rappelle)", geben: "(?:donnez?|attribuez?|confiez?|affectez?|assignez?)", schieben: "(?:reportez?|decalez?|repoussez?|deplacez?)", fragen: "(?:demandez?|posez? la question)", sagen: "(?:informez?|prevenez|previens|avertis(?:sez)?|dis|dites)",
+    ist: "heures (?:reelles|travaillees|effectives)|feuilles? d'heures", beleg: "(?:recus?|tickets?|justificatifs?) (?:de |d')?(?:carburant|essence|plein|gasoil)", ln: "(?:preuves?|attestations?|justificatifs?) de (?:prestations?|travail)|lns?", rueck: "(?:retours?|restitutions?)(?: de materiel)?",
+    aufgabe: "taches?", fahrzeug: "(?:vehicule|voiture|camionnette|fourgon)", besatzung: "(?:equipage|passagers|covoiturage)",
+    kopier: "(?:copiez?|recopiez?|dupliquez?)", woche: "semaine", fuellen: "(?:remplis(?:sez)?|pourvois|completez?)", posten: "postes?(?: (?:libres?|ouverts?|vacants?))?", ersatz: "(?:cherchez?|trouvez?)(?: un)? remplacante?",
+    erinnere: "(?:rappelle-moi|rappelez-moi|fais-moi penser)", vorText: "(?:de |d'|que |a |au |qu'|le |la )", sag: "(?:dis-moi|dites-moi|previens-moi|prevenez-moi|avertis-moi|informe-moi) (?:quand|des que|si|lorsque) ",
+    da: "arrivee?|recue?|la|disponible", bestaetigt: "confirmee?|repondu", nicht: "pas (?:encore )?(?:confirme\\w*|repondu)|sans confirmation", tuev: "controle technique|tuv", unter: "(?:sous|en dessous d[eu]) (?:le |la |du )?(?:stock )?(?:minimum|minimal)|minimum|en rupture", ablauf: "expire(?:nt)?|perimee?s?|arrive a echeance", nachweis: "certificats?|attestations?|justificatifs?|documents?",
+  },
+  en: {
+    tage: ["mondays?", "tuesdays?", "wednesdays?", "thursdays?", "fridays?", "saturdays?", "sundays?"], heute: "today", morgen: "tomorrow", ueber: "(?:the )?day after tomorrow", jeder: "every|each",
+    von: "from", bis: "to|until|till|by|before|through", am: "on|this", kw: "(?:calendar )?week|cw", naechste: "next week", diese: "this week", uhr: "at (\\d{1,2})(?::([0-5]\\d))? ?(am|pm|o'clock)?|(\\d{1,2})(?::([0-5]\\d))? ?(am|pm|o'clock)|(\\d{1,2}):([0-5]\\d)",
+    in: "in (\\d{1,3}|an?|one|two|three) (minutes?|hours?|days?|weeks?)", vorher: "(\\d{1,3}|two|three) (days?|weeks?) (?:before|in advance|ahead)(?:hand)?", zahl: { a: 1, an: 1, one: 1, two: 2, three: 3 },
+    fuell: "to|the|a|an|for|from|of|all|missing|open|outstanding|overdue|at|please|people|employees?|workers?|site|with|and|on|in|who|are|is|still|has|have|his|her|their|everyone|everybody|been|gets?|goes|falls|runs|when|about|again|they|he|she|s",
+    hoeflich: "(?:please,? )?(?:can you |could you )?",
+    fordern: "(?:request|ask for|chase(?: up)?|demand|remind|ask)", geben: "(?:give|assign|allocate)", schieben: "(?:move|postpone|push|reschedule)", fragen: "ask", sagen: "(?:inform|tell|notify|let)",
+    ist: "(?:actual (?:times?|hours?|working hours?)|working (?:times?|hours?)|time ?sheets?)", beleg: "(?:fuel|petrol|gas) receipts?", ln: "proofs? of (?:performance|work|service)|(?:performance|service) records?|lns?", rueck: "returns?(?: of (?:material|equipment))?|return (?:the )?(?:material|equipment)",
+    aufgabe: "tasks?", fahrzeug: "(?:vehicle|car|van|bus)", besatzung: "(?:crew|passengers|carpool)",
+    kopier: "(?:copy|duplicate)", woche: "week", fuellen: "fill", posten: "(?:open |vacant |free )?(?:positions?|posts?|slots?|gaps?)", ersatz: "(?:find|look for|search for|get)(?: a)? (?:replacement|substitute)",
+    erinnere: "remind me", vorText: "(?:to |about |that |of )", sag: "(?:tell me|let me know|notify me|inform me|alert me) (?:when|if|as soon as|once) ",
+    da: "arrives?|arrived|in|there|received|here", bestaetigt: "confirm(?:s|ed)?|replied|answered", nicht: "(?:not|haven't|hasn't) (?:yet )?(?:confirm\\w*|replied|answered)|unconfirmed", tuev: "tuv|mot|(?:vehicle |technical )?inspection", unter: "(?:below|under) (?:the )?(?:minimum(?: stock)?)|low(?: on stock)?|minimum", ablauf: "expires?|expiring|expired|runs? out", nachweis: "certificates?|qualifications?|proofs?|documents?",
+  },
+  tr: {
+    tage: ["pazartesi", "sali", "carsamba", "persembe", "cuma(?!rt)", "cumartesi", "pazar(?!t)"], heute: "bugun", morgen: "yarin", ueber: "obur gun|yarindan sonra", jeder: "her", hinten: true,
+    von: "(?!)", bis: "(?!)", am: "bu", nachVon: "'?(?:den|dan|nden|ndan)", nachBis: "'?(?:y[ea]|n[ae]|[ea])? ?(?:kadar|dek)", nachAm: "'?(?:y[ea]|n[ae])?(?: gunu)?", kw: "(\\d{1,2})\\.? hafta\\w*|hafta (\\d{1,2})", naechste: "(?:gelecek|onumuzdeki|haftaya) ?(?:hafta\\w*)?", diese: "bu hafta\\w*", uhr: "saat (\\d{1,2})(?:[:.]([0-5]\\d))?(?:'?(?:de|da|te|ta))?|(\\d{1,2}):([0-5]\\d)(?:'?(?:de|da|te|ta))?",
+    in: "(\\d{1,3}|bir|iki|uc) (dakika|saat|gun|hafta) sonra", vorher: "(\\d{1,3}|iki|uc) (gun|hafta) once(?:den)?", zahl: { bir: 1, iki: 2, uc: 3 },
+    fuell: "eksik|acik|geciken|gecikmis|tum|butun|icin|ve|lutfen|olan|kisi\\w*|calisan\\w*|santiye\\w*|bir|bana|tan|ten|dan|den|nin|nin|nun|nun|un|in|ya|ye|yi|yu|ait|ile|hala|zaman|the|olarak|altina|dusunce|duserse|stogu|stok|suresi|suresi|belgesi",
+    hoeflich: "(?:lutfen )?", fordern: "(?:iste\\w*|talep et\\w*|hatirlat\\w*)", geben: "(?:ver\\w{0,3}|ata\\w{0,3}|tahsis et)", schieben: "(?:ertele\\w*|kaydir\\w*|tasi)", fragen: "sor\\w{0,3}", sagen: "(?:haber ver\\w*|bildir\\w*|bilgilendir\\w*|soyle\\w*)",
+    ist: "(?:gercek(?:lesen)?|calisma|mesai) saat\\w*", beleg: "(?:yakit|benzin|mazot) (?:fis|makbuz)\\w*", ln: "hizmet belge\\w*|is belge\\w*|lns?\\b\\w*", rueck: "(?:malzeme )?iade\\w*",
+    aufgabe: "gorev\\w*", fahrzeug: "(?:arac\\w*|araba\\w*|minibus\\w*)", besatzung: "(?:yolcu\\w*|ekib\\w*|arac ekib\\w*)",
+    kopier: "kopyala\\w*", woche: "hafta\\w*", fuellen: "doldur\\w*", posten: "(?:bos |acik )?(?:pozisyon|posta|yer|kadro)\\w*", ersatz: "yerine (?:birini |yedek )?(?:bul|ara)\\w*|yedek (?:bul|ara)\\w*",
+    ich: "bana|beni", erinnere: "hatirlat\\w*", vorText: "(?!)", sag: "(?:bana )?(?:haber ver\\w*|bildir\\w*|soyle\\w*)",
+    da: "gelince|geldiginde|gelirse|ulasinca", bestaetigt: "onayla\\w*|teyit\\w*|cevapla\\w*", nicht: "onaylamayan\\w*|onay vermeyen\\w*|teyit etmeyen\\w*", tuev: "tuv\\w*|(?:arac )?muayene\\w*", unter: "minimum\\w*|asgari\\w*|azal\\w*", ablauf: "(?:suresi )?(?:dol\\w+|bit\\w+)", nachweis: "sertifika\\w*|belge\\w*|ehliyet\\w*",
+  },
+  pl: {
+    tage: ["poniedzial\\w+", "wtor(?:ek|ku|ku|ki)", "srod[aey]", "czwart(?:ek|ku|ki)", "piat(?:ek|ku|ki)", "sobot[aey]", "niedziel[aei]"], heute: "dzis(?:iaj)?", morgen: "jutro", ueber: "pojutrze", jeder: "kazd\\w+|co",
+    von: "od", bis: "do|przed|na", am: "we?|na", kw: "tydzien|tygodni\\w*|kw", naechste: "(?:w )?(?:przyszly|nastepny|przyszlym|nastepnym) ty(?:dzien|godniu)", diese: "(?:w )?(?:ten tydzien|tym tygodniu)", uhr: "o (?:godz(?:inie|\\.)? )?(\\d{1,2})(?:[:.]([0-5]\\d))?|(\\d{1,2}):([0-5]\\d)",
+    in: "za (\\d{1,3}|jeden|jedna|dwa|dwie|trzy) (minut[ye]?|godzin[ye]?|dni|dzien|tygodni[e]?|tydzien)", vorher: "(?:na )?(\\d{1,3}|dwa|trzy) (dni|tygodni[e]?) (?:przed(?:tem)?|wczesniej)", zahl: { jeden: 1, jedna: 1, dwa: 2, dwie: 2, trzy: 3 },
+    fuell: "od|do|dla|o|na|w|we|z|ze|i|wszyst\\w+|brakujac\\w+|zalegl\\w+|otwart\\w+|prosze|osob\\w*|pracownik\\w*|budow\\w*|ktor\\w+|sa|jest|jeszcze|mi|sie|jej|jego|ich|bed\\w+|za|spad\\w+|gdy|swoj\\w*",
+    hoeflich: "(?:prosze,? )?", fordern: "(?:popros(?: o)?|zazadaj|ponagl(?:ij|aj)|upomnij sie o|przypomnij(?: o)?|zadaj)", geben: "(?:daj|przydziel|zlec|przypisz|przekaz)", schieben: "(?:przesun|przeloz|odloz)", fragen: "(?:zapytaj|spytaj)", sagen: "(?:poinformuj|powiadom|zawiadom)",
+    ist: "(?:rzeczywist\\w+ )?(?:godzin\\w*|czas\\w*) (?:pracy|rzeczywist\\w+)|rzeczywist\\w+ (?:godzin\\w*|czas\\w*)", beleg: "(?:paragon\\w*|rachun\\w*) (?:za )?(?:paliw\\w+|tankowani\\w+)", ln: "(?:potwierdze\\w+|poswiadcze\\w+) (?:wykonania|uslug\\w*|pracy)(?: uslug\\w*)?|lns?", rueck: "zwrot\\w*(?: (?:materialu|sprzetu))?",
+    aufgabe: "zadani\\w*", fahrzeug: "(?:pojazd\\w*|samochod\\w*|auto|busa?)", besatzung: "(?:zalog\\w*|pasazer\\w*|wspolpasazer\\w*)",
+    kopier: "(?:skopiuj|kopiuj|zduplikuj|powiel)", woche: "ty(?:dzien|godni\\w*)", fuellen: "(?:wypelnij|obsadz|uzupelnij)", posten: "(?:wolne |otwarte |nieobsadzone )?(?:stanowisk\\w*|miejsc\\w*|posterunk\\w*)", ersatz: "(?:znajdz|szukaj|poszukaj) (?:zastepstw\\w*|zastepc\\w*)",
+    erinnere: "przypomnij mi", vorText: "(?:o |ze |zeby |aby )", sag: "(?:powiedz mi|daj (?:mi )?znac|powiadom mnie|poinformuj mnie),? (?:gdy|kiedy|jak|jesli) ",
+    da: "przyjdzie|dotrze|wplynie|dotarl\\w*|bedzie", bestaetigt: "potwierdzi\\w*|odpowie", nicht: "nie (?:potwierdzi\\w*|odpowiedzi\\w*)", tuev: "tuv|przeglad\\w*(?: techniczn\\w+)?|badani\\w+ techniczn\\w+", unter: "(?:ponizej )?minimum|ponizej minimaln\\w+(?: stanu)?|minimaln\\w+ stan\\w*", ablauf: "wygas\\w+|straci waznosc|konczy sie|skonczy sie", nachweis: "certyfikat\\w*|zaswiadczeni\\w*|uprawnieni\\w*|dokument\\w*",
+  },
+  ro: {
+    tage: ["luni", "marti", "miercuri", "joi", "vineri", "sambata", "duminica"], heute: "azi|astazi", morgen: "maine", ueber: "poimaine", jeder: "fiecare",
+    von: "de|din|de la", bis: "pana(?: pe| la| in)?|inainte de|pe", am: "pe|in", kw: "saptaman[ai]i?", naechste: "saptamana viitoare", diese: "saptamana (?:aceasta|asta)", uhr: "la (?:ora )?(\\d{1,2})(?:[:.]([0-5]\\d))?|(\\d{1,2}):([0-5]\\d)",
+    in: "(?:peste|in) (\\d{1,3}|un|o|doua|doi|trei) (?:de )?(minute?|ore|ora|zile|zi|saptamani|saptamana)", vorher: "(?:cu )?(\\d{1,3}|doua|trei) (?:de )?(zile|saptamani) (?:inainte|in avans)", zahl: { un: 1, o: 1, doua: 2, doi: 2, trei: 3 },
+    fuell: "de|la|lui|pentru|cu|toate|toti|toata|lipsa|lipsesc|care|restante?|deschise?|deschis|va|rog|si|a|al|ale|ai|persoan\\w*|angajat\\w*|santier\\w*|din|pe|in|o|un|sunt|este|e|inca|sa|se|i|catre|scad|scade|cand|ei|lor|fost",
+    hoeflich: "(?:te rog,? |va rog,? )?(?:sa )?", fordern: "(?:cere(?:ti)?|solicita(?:ti)?|aminteste(?:-i|-le)?|reclama)", geben: "(?:da(?:-i|-le|ti)?|atribuie|repartizeaza|aloca)", schieben: "(?:amana|muta|reprogrameaza)", fragen: "intreaba", sagen: "(?:informeaza|anunta|instiinteaza)",
+    ist: "ore\\w* (?:reale|lucrate|efective|de lucru)|pontaj\\w*", beleg: "(?:bon\\w*|chitant\\w*) (?:de |pentru )?(?:combustibil|carburant|benzina|motorina)", ln: "(?:dovad\\w*|dovez\\w*|adeverint\\w*) de (?:prestati\\w*|lucru|executie)|lns?", rueck: "(?:returnar\\w*|retur\\w*|restituir\\w*)(?: de material\\w*)?",
+    aufgabe: "sarcin\\w*", fahrzeug: "(?:vehicul\\w*|masin[ai]\\w*|autovehicul\\w*|duba)", besatzung: "(?:echipaj\\w*|pasager\\w*)",
+    kopier: "(?:copiaza|duplica)", woche: "saptaman\\w*", fuellen: "(?:ocupa|completeaza|umple)", posten: "post(?:uri|urile)\\w*(?: (?:libere|deschise|vacante))?", ersatz: "(?:gaseste|cauta)(?: un)? inlocuitor\\w*",
+    erinnere: "(?:aminteste-mi|adu-mi aminte)", vorText: "(?:de |ca |sa |despre )", sag: "(?:spune-mi|zi-mi|anunta-ma|da-mi de stire|informeaza-ma),? (?:cand|daca|imediat ce) ",
+    da: "soseste|vine|ajunge|sosit\\w*|venit\\w*", bestaetigt: "confirma\\w*|raspuns\\w*|raspunde", nicht: "nu (?:au|a) (?:confirmat|raspuns)|neconfirmat\\w*", tuev: "tuv|itp\\w*|inspecti\\w*(?: tehnic\\w+)?", unter: "(?:sub )?(?:stocul |stoc )?minim\\w*", ablauf: "expira\\w*", nachweis: "certificat\\w*|adeverint\\w*|atestat\\w*|document\\w*",
+  },
+});
+
+/** Les services, dans les cinq langues ; le mot allemand que `abteilungIm` lit. */
+const ABTEILUNG = Object.freeze([
+  ["Lohnbuchhaltung", "paie|service (?:de la )?paie|comptabilite salaires|payroll(?: department)?|wages department|bordro\\w*|maas birim\\w*|(?:dzial\\w* )?plac\\w*|kadr\\w* i plac\\w*|salarizar\\w*"], ["Verwaltung", "administration|admin department|yonetim\\w*|idar\\w+|administracj\\w+|administrati\\w+"],
+  ["Einsatzleitung", "(?:chef d')?exploitation|dispatch(?:er)?|operations|planification|operasyon\\w*|planlama\\w*|dyspozytor\\w*|dyspozycj\\w*|dispecerat\\w*|dispecer\\w*"], ["Fuhrpark", "parc (?:auto(?:mobile)?|vehicules)|fleet(?: management| department)?|filo\\w*|flot\\w*|parc(?:ul)? auto"],
+  ["Material", "materiel|magasin|warehouse|material department|depo\\w*|malzeme birim\\w*|magazyn\\w*|depozit\\w*|magazi\\w+"], ["Unterkunft", "hebergements?|logements?|accommodation|housing|konaklama\\w*|zakwaterowani\\w*|cazar\\w*"],
+  ["Teamleitung", "chef d'equipe|team ?lead(?:er)?|ekip lider\\w*|takim lider\\w*|kierownik\\w* zespolu|lider\\w* zespolu|sef(?:ul)?(?:ui)? de echipa"], ["Projektmanagement", "(?:chef|gestion) de projets?|project manage(?:r|ment)|proje yonetic\\w*|kierownik\\w* projektu|manager\\w* de proiect"],
+  ["Geschäftsführung", "direction|management|mudur\\w*|zarzad\\w*|dyrekcj\\w*|conducere\\w*"]]);
+const EINHEIT = [[/^(?:min|dakika)/, "Minuten"], [/^(?:heure|hour|saat|godz|or[ae])/, "Stunden"], [/^(?:jour|day|gun|dni|dzien|zi)/, "Tagen"], [/^(?:semaine|week|hafta|tygod|tydz|saptam)/, "Wochen"]];
+const A = "(?<![a-z0-9])", Z = "(?![a-z0-9])";
+const bau = (() => { const m = new Map(); return (q) => { if (!m.has(q)) m.set(q, new RegExp(`${A}(?:${q})${Z}`)); return m.get(q); }; })();
+
+/** Un texte et son pli, effacés ensemble. */
+function blatt(roh) {
+  let o = roh, f = falten(roh);
+  return {
+    get o() { return o; }, get f() { return f; },
+    find: (q) => bau(q).exec(f),
+    weg(m, i = m.index, n = m[0].length) { o = o.slice(0, i) + " ".repeat(n) + o.slice(i + n); f = f.slice(0, i) + " ".repeat(n) + f.slice(i + n); },
+    nimm(q) { const m = bau(q).exec(f); if (m) this.weg(m); return m; },
+  };
+}
+const einheit = (w) => (EINHEIT.find(([re]) => re.test(w)) || [])[1];
+const uhrWort = (m) => {
+  const g = m.slice(1).filter((x) => x !== undefined); const pm = g.includes("pm"), am = g.includes("am"); const z = g.filter((x) => /^\d+$/.test(x)).map(Number);
+  let h = z[0]; if (pm && h < 12) h += 12; if (am && h === 12) h = 0; return `um ${h}:${String(z[1] || 0).padStart(2, "0")} Uhr`;
+};
+
+/** Les mots de temps, pris dans la feuille et rendus en allemand. `frist` : le jour sans « am » (pour « bis … »). */
+function zeiten(b, L, { uhr = false } = {}) {
+  const aus = []; let frist = null; let m;
+  const DATUM = "\\d{1,2}[./]\\d{1,2}[./]?(?:\\d{2,4})?"; const tagQ = `${L.ueber}|${L.heute}|${L.morgen}|${L.tage.join("|")}|${DATUM}`;
+  const wort = (t) => { const x = new RegExp(`^(?:${L.ueber})$`).test(t) ? "übermorgen" : new RegExp(`^(?:${L.heute})$`).test(t) ? "heute" : new RegExp(`^(?:${L.morgen})$`).test(t) ? "morgen" : TAG[L.tage.findIndex((q) => new RegExp(`^(?:${q})$`).test(t))]; if (x) return x; const d = t.split(/[./]/).filter(Boolean); return `${d[0]}.${d[1]}.${d[2] || ""}`; };
+  // Une date à l'anglaise (12/01) peut dire deux jours : elle reste dans la phrase, et sort comme « pas compris ».
+  const lesbar = (t) => !(L === S.en && /\d\/\d/.test(t));
+  if ((m = b.find(L.in)) && uhr) { b.weg(m); const n = L.zahl[m[1]] || Number(m[1]); aus.push(`in ${n} ${einheit(m[2])}`); }
+  if ((m = b.find(L.vorher))) { b.weg(m); aus.push(`${L.zahl[m[1]] || Number(m[1])} ${einheit(m[2]).replace(/n$/, m[2] && einheit(m[2]) === "Tagen" ? "" : "n")} vorher`); }
+  if (uhr && (m = b.find(L.uhr))) { b.weg(m); aus.push(uhrWort(m)); }
+  if (b.nimm(L.naechste)) aus.push("nächste Woche"); else if (b.nimm(L.diese)) aus.push("diese Woche");
+  if (L.hinten) { while ((m = b.nimm(`${L.kw}|kw ?(\\d{1,2})`))) aus.push(`KW ${m[1] || m[2] || m[3]}`); } else while ((m = b.nimm(`(?:${L.kw}|kw) ?(\\d{1,2})`))) aus.push(`KW ${m[1]}`);
+  const spanne = L.hinten ? `(${tagQ})(?:${L.nachVon}) (${tagQ})(?:${L.nachBis})?` : `(?:${L.von}) (${tagQ}) (?:${L.bis}) (${tagQ})`;
+  if ((m = b.find(spanne)) && lesbar(m[0])) { b.weg(m); aus.push(`von ${wort(m[1])} bis ${wort(m[2])}`); }
+  const einer = L.hinten ? `(?:(?:${L.am}) )?(${tagQ})(?:${L.nachBis}|${L.nachVon}|${L.nachAm})` : `(?:(?:${L.von}|${L.bis}|${L.am}) )?(${tagQ})`;
+  while ((m = b.find(einer)) && lesbar(m[0])) { b.weg(m); const w = wort(m[1]); frist = frist || w; aus.push(/^(?:heute|morgen|übermorgen)$/.test(w) ? w : `am ${w}`); }
+  return { zeit: aus.join(" "), frist, n: aus.length };
+}
+
+/** Les noms de l'app dans la phrase, même fléchis (« od Anny Arndt », « Anna Arndt'tan ») : remis comme dans l'app. */
+function namenNehmen(b, namen) {
+  const aus = [];
+  const nimm = (q, name) => { const m = bau(q).exec(b.f); if (!m) return false; b.weg(m); aus.push(name); return true; };
+  const l = [...new Set((namen || []).map(txt).filter((n) => n.length >= 2))].sort((x, y) => y.length - x.length); const q = (s) => falten(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  for (const n of l) nimm(`${q(n)}(?:'[a-z]{1,5})?`, n);
+  for (const n of l) { const t = n.split(" "); if (t.length < 2 || aus.includes(n)) continue; nimm(t.map((w) => `${q(w.length > 3 ? w.replace(/[aeiouy]$/iu, "") : w)}[a-z]{0,4}`).join(" ") + "(?:'[a-z]{1,5})?", n); }
+  // un prénom ou un nom seul : seulement s'il ne désigne qu'une personne ; sinon il reste tel quel, et l'ambiguïté se dit plus loin
+  for (const w of new Set(l.flatMap((n) => (n.includes(" ") ? n.split(" ") : [])).filter((x) => x.length >= 3))) nimm(`${q(w)}(?:'[a-z]{1,5})?`, w);
+  return aus;
+}
+const reste = (b, L) => b.o.replace(/[,;.!?"„“”»«()]+/g, " ").split(/[\s'’]+/u).filter((w) => w && !new RegExp(`^(?:${L.fuell})$`).test(falten(w)));
+const KENN = /(?<![\p{L}\d])[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\s?\d{1,4}[EH]?(?!\d)/iu;
+
+/** Verbe en tête (turc : à la fin) ET objet, dans la même langue. */
+function passt(b, L, verb, objekt, extra = "") {
+  const v = L.hinten ? new RegExp(`${A}(?:${verb})[ .!]*$`).exec(b.f) : new RegExp(`^ *(?:${L.hoeflich})(?:${verb})${Z}${extra}`).exec(b.f);
+  const x = objekt ? b.find(objekt) : true; return v && x ? { v, o: x } : null;
+}
+const abteilungNehmen = (b) => { for (const [de, q] of ABTEILUNG) if (b.nimm(q)) return de; return null; };
+
+/**
+ *  @returns `null` : allemand, ou aucun de ces ordres. Sinon `{ satz, sprache, unklar: [mots] }`.
+ *  @param o.namen personnes de l'app ; o.orte chantiers du plan
+ */
+export function satzAufDeutsch(roh, { namen = [], orte = [] } = {}) {
+  const s = txt(roh); if (s.length < 6 || s.length > 600) return null;
+  for (const [sprache, L] of Object.entries(S)) { const r = lesen(s, L, namen, orte); if (r) return { satz: txt(r.satz).replace(/ ([:,])/g, "$1"), sprache, unklar: r.unklar || [] }; }
+  return null;
+}
+
+function lesen(s, L, namen, orte) {
+  const i = s.search(/ ?:(?!\d)/u); const kopf = i > 0 ? s.slice(0, i) : s; const text = i > 0 ? txt(s.slice(s.indexOf(":", i) + 1)) : "";
+  const neu = () => blatt(kopf); let b = neu(), m;
+  const offen = (x) => { const k = KENN.exec(x.o); const kz = k ? txt(k[0]).toUpperCase() : ""; if (k) x.weg(k); const ort = namenNehmen(x, orte), wer = namenNehmen(x, namen); return { kz, ort, wer, ziel: [...ort, ...wer].join(", ") }; };
+
+  // « chaque lundi … » est un ordre permanent (dauerSatz.js lit les six langues) : jamais un ordre d'une seule fois.
+  if (b.find(`(?:${L.jeder}) (?:${L.tage.join("|")}|jours?|day|gun|dzien|zi)`)) return null;
+
+  // ---- pour moi : « rappelle-moi », « dis-moi quand » ----
+  if ((m = b.find(L.erinnere)) && passt(b, L, L.erinnere) && (!L.ich || b.find(L.ich))) {
+    b.weg(m); if (L.ich) b.nimm(L.ich); const z = zeiten(b, L, { uhr: true }); let rest = txt(b.o); const f = new RegExp(`^(?:${L.vorText})`).exec(falten(rest)); if (f) rest = rest.slice(f[0].length);
+    return { satz: `Erinnere mich ${z.zeit}: ${text || rest.replace(/^[,\s]+|[,.!\s]+$/gu, "")}` };
+  }
+  const sag = L.hinten ? new RegExp(`${A}(?:${L.sag})[ .!]*$`).exec(b.f) : new RegExp(`^ *(?:${L.hoeflich})(?:${L.sag})`).exec(b.f);
+  const wache = sag && (!L.hinten || b.find(`${L.da}|${L.bestaetigt}|(?:${L.ablauf})|${L.unter}`) && !b.find(L.besatzung));
+  if (wache) {
+    b.weg(sag); const rest = txt(b.o); const z = zeiten(b, L); const x = offen(b); const hat = (q) => b.find(q); const wort = (qs) => { for (const q of qs) b.nimm(q); return [x.kz, x.ziel, ...reste(b, L)].filter(Boolean).join(" "); }; const vorher = /\d+ \S+ vorher/.exec(z.zeit); const kw = /KW \d+/.exec(z.zeit);
+    if (hat(L.tuev)) return { satz: `Sag mir, wenn der TÜV von ${wort([L.tuev, L.ablauf, L.fahrzeug])} abläuft${vorher ? `, ${vorher[0]}` : ""}` };
+    if (hat(L.ln) && hat(L.da)) return { satz: `Sag mir, wenn der LN ${wort([L.ln, L.da])} ${kw ? kw[0] : ""} da ist` };
+    if (hat(L.unter)) return { satz: `Sag mir, wenn ${wort([L.unter])} unter dem Mindestbestand ist` };
+    if (hat(L.ablauf)) return { satz: `Sag mir, wenn der Nachweis von ${wort([L.ablauf, L.nachweis])} abläuft${vorher ? `, ${vorher[0]}` : ""}` };
+    if (hat(L.bestaetigt)) return { satz: `Sag mir, wenn ${wort([L.bestaetigt])} ${kw ? kw[0] : ""} bestätigt hat` };
+    return { satz: `Sag mir, wenn ${rest}` };
+  }
+
+  // ---- le plan : la phrase part au Planungsassistent ----
+  if (passt(b, L, L.kopier, L.woche)) { const z = zeiten(b, L); const kw = z.zeit.match(/KW \d+/g) || []; return { satz: kw.length ? `Kopiere die ${kw[0]}${kw[1] ? ` nach ${kw[1]}` : ""}` : "Kopiere die Woche auf die nächste" }; }
+  if ((m = passt(b, L, L.fuellen, L.posten))) { b.weg(m.v); b.nimm(L.posten); const x = offen(b); return { satz: `Fülle die offenen Posten ${x.ziel} ${zeiten(b, L).zeit}` }; }
+  if ((m = passt(b, L, L.ersatz))) { b.weg(m.v); const x = offen(b); return { satz: `Such einen Ersatz für ${x.wer.join(", ") || reste(b, L).join(" ")} ${zeiten(b, L).zeit}` }; }
+
+  // ---- le bureau ----
+  if ((m = passt(b, L, `${L.fordern}|${L.sagen}`, L.nicht))) {
+    b.weg(m.v); b.weg(m.o); const z = zeiten(b, L); if (offen(b).wer.length || /\p{Lu}/u.test(b.o)) return null;   // une personne nommée n'est pas « tous »
+    return { satz: `Erinnere alle, die noch nicht bestätigt haben ${z.zeit}${text ? `: ${text}` : ""}` };
+  }
+  b = neu();
+  const auf = passt(b, L, L.schieben, L.aufgabe);
+  if (auf) { b.weg(auf.v); b.weg(auf.o); const z = zeiten(b, L); const t = txt(b.o).replace(/^(?:la|le|the|sarcina)\s+/iu, "").replace(/["„“”»«]/gu, ""); return { satz: `Verschieb die Aufgabe ${txt(t)} auf ${z.frist || ""}` }; }
+  b = neu(); const gib = passt(b, L, L.geben, L.aufgabe);
+  if (gib) {
+    b.weg(gib.v); b.weg(gib.o); const an = abteilungNehmen(b); let bis = zeiten(b, L).frist; let t = text;
+    if (!bis && t) { const e = blatt(t); const alle = [L.ueber, L.heute, L.morgen, ...L.tage, "\\d{1,2}[./]\\d{1,2}[./]?(?:\\d{2,4})?"].join("|"); const am = new RegExp(L.hinten ? `[,;]? *${A}(?:${alle})(?:${L.nachBis})[ .!]*$` : `[,;]? *${A}(?:${L.bis}) (?:${alle})[ .!]*$`).exec(e.f); if (am) { const w = zeiten(blatt(t.slice(am.index)), L).frist; if (w) { bis = w; t = txt(t.slice(0, am.index)); } } }
+    return { satz: `Weise ${an ? `der ${an} ` : ""}eine Aufgabe zu: ${t}${bis ? `, bis ${bis}` : ""}` };
+  }
+  if (text && L.fragen) { b = neu(); const fr = passt(b, L, L.fragen); if (fr) { b.weg(fr.v); const an = abteilungNehmen(b); if (an) return { satz: `Frag die ${an}: ${text}` }; } }
+  b = neu(); const fz = passt(b, L, L.geben, L.fahrzeug) || (KENN.test(kopf) ? passt(b, L, L.geben) : null);
+  if (fz) { b.weg(fz.v); b.nimm(L.fahrzeug); const x = offen(b); return { satz: `Weise ${x.wer.join(", ")} das Fahrzeug ${x.kz} zu, ${zeiten(b, L).zeit}` }; }
+  const bes = passt(b, L, L.sagen, L.besatzung);
+  if (bes) { b.weg(bes.v); b.weg(bes.o); const x = offen(b); const z = zeiten(b, L); return { satz: `Informiere die Besatzung von ${x.ziel} ${z.zeit}${text ? `: ${text}` : ""}`, unklar: x.ziel ? [] : reste(b, L).filter((w) => w.length > 2) }; }
+  for (const [q, de] of [[L.beleg, "Fordere die fehlenden Tankbelege"], [L.rueck, "Mahne die Rückgabe"], [L.ist, "Fordere die fehlenden Ist-Zeiten"], [L.ln, "Mahne die fehlenden Leistungsnachweise"]]) {
+    b = neu(); const x = passt(b, L, L.fordern, q); if (!x) continue;
+    b.weg(x.v); b.nimm(q); const w = offen(b); const z = zeiten(b, L); return { satz: `${de} an ${w.ziel} ${z.zeit}`, unklar: reste(b, L).filter((y) => y.length > 2) };
+  }
+  return null;
+}

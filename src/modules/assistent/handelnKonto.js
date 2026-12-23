@@ -11,6 +11,7 @@ import { dauerauftragServerAn, standardRpc } from "./dauerauftragServer.js";
 import { dauerauftragNeu, rhythmusLesen, DAUER_KEY, DAUER_STAND } from "../../lib/assistent/dauerauftraege.js";
 import { dauerAusSatz } from "../../lib/assistent/dauerSatz.js";
 import { wacheAusSatz } from "../../lib/assistent/wacheSatz.js";
+import { satzAufDeutsch } from "../../lib/assistent/handelnSprachen.js";
 import { anzeigeTag, berlinTeile } from "../../lib/dates.js";
 import { rhythmusWorte } from "../../lib/assistent/heute.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
@@ -136,7 +137,8 @@ export const wannWorte = (iso) => { const t = berlinTeile(new Date(iso)); const 
 /** « Erinnere mich … », « Sag mir, wenn der LN … da ist » : le befehl, ou `null` (une autre phrase). Rien n'est noté avant le oui. */
 export function wacheBefehl(satz, { baustellen = [], stammdaten = null, jetzt = new Date() } = {}) {
   if (!dauerKontoAn()) return null;
-  let w = wacheAusSatz(satz, { baustellen, jetzt });
+  const d = satzAufDeutsch(satz, { namen: ((stammdaten && stammdaten.mitarbeiter) || []).map((m) => m && m.name), orte: baustellen });   // fr, en, tr, pl, ro : la même phrase en allemand
+  let w = wacheAusSatz(d ? d.satz : satz, { baustellen, jetzt });
   // Une personne nommée devient son nom entier ; un prénom porté par deux n'est pas choisi.
   if (w && w.suche && (w.art === "bestaetigung" || w.art === "nachweis")) {
     const p = personenIm(w.suche, stammdaten);
