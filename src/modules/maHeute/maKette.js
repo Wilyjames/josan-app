@@ -9,6 +9,8 @@
 //  Aucun mot de bureau : ni Funktion, ni Ablauf, ni Vertretung, ni Profil, ni Regelkreis, ni Kette.
 // ============================================================
 
+import { isoDay } from "../../lib/dates.js";
+
 export const NICHT_BEKANNT = "noch nicht bekannt";
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
@@ -124,7 +126,7 @@ export function maKette({ schicht, fahrt, wagen, fahrzeug: eigenes, fuehrerschei
   const ablauf = Array.isArray(d.ablauf) ? d.ablauf.filter((a) => a && a.name) : d.ablauf;
   if (Array.isArray(ablauf) && ablauf.length) {
     const a = ablauf.slice().sort((x, y) => String(x.bis || "9").localeCompare(String(y.bis || "9")))[0];
-    const tage = (a.schichtTage || []).filter((t) => t && !(begonnen && String(t).slice(0, 10) === schicht.datum)).sort();   // la Schicht en cours ne « fällt » plus
+    const tage = (a.schichtTage || []).map((x) => (x instanceof Date ? isoDay(x) : x)).filter((t) => t && !(begonnen && String(t).slice(0, 10) === schicht.datum)).sort();   // MA-1 23.12 : le dossier donne des Date — « am weg » avait perdu son jour ; MA-2 : la Schicht en cours ne « fällt » plus
     const vorbei = heute && a.bis && String(a.bis).slice(0, 10) < heute;
     const weitere = tage.length > 1 ? ` (und ${plural(tage.length - 1, "weitere Schicht", "weitere Schichten")})` : "";
     const folge = !tage.length ? "" : vorbei ? ` — deine Schicht am ${tagKurz(tage[0])} fällt weg${weitere}` : ` — sonst fällt deine Schicht am ${tagKurz(tage[0])} weg${weitere}`;
@@ -180,6 +182,6 @@ export function ersteOffene(offen) {
   const liste = offen && Array.isArray(offen.liste) ? offen.liste.filter((z) => z && z.verb) : [], g = (z) => z.g ?? 1;
   const z = liste.reduce((a, x) => (!a || g(x) < g(a) ? x : a), null);
   if (!z) return null;
-  const heute = /^(praesenz|psa|einweisung)-/.test(String(z.id || "")) ? "Heute" : "", rest = liste.length - 1;
+  const heute = /^(praesenz|psa|einweisung)-/.test(String(z.id || "")) ? (/^vor /.test(z.due || "") ? `Heute ${z.due}` : "Heute") : "", rest = liste.length - 1;
   return { verb: z.verb, zahl: z.zahl, g: g(z), sub: [heute, z.sub, rest ? `danach ${rest} weitere` : ""].filter(Boolean).join(" · "), ...(typeof z.tuer === "function" ? { tuer: z.tuer } : {}) };
 }

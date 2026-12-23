@@ -32,7 +32,7 @@ import { ablehnGrund } from "../stunden/gemeldet.js"; import { lnFehltSatz } fro
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx"; import { tagesStand, absageOffen, anwesenMerken } from "../../maHeute/tagesStand.js"; import { useSonstigeAntraege } from "../../antraege/hooks.js"; import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { offeneAndereWochen } from "./andereWochen.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { StatusHaken, StatusWort } from "../../antraege/components/StatusOffen.jsx";   // MA-1 23.12
-import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
+import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { antwortFrist, istPrueft, nummern } from "./infoZeilen.js"; import { AntwortenFehlen, PlanFehlt } from "../../ma-design/PlanFehlt.jsx"; import { antwortenUngelesen } from "../../../lib/antwortenUngelesen.js"; import { useLetzterPlan } from "../../ma-design/letzterPlan.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planTagUngelesen, planZeitraumUngelesen } from "../../../lib/planUngelesen.js"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
 
 /** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */
 const lesenGrund = (nurLesen) => (nurLesen ? tt(MA_ANSICHT_SPERRWORT) : "");
@@ -97,7 +97,7 @@ export const kuerzel = (n) => {
 /** Status der Karte → [Kartenklasse, Pastillenfarbe, Wort] (Palette : st-g/b/o/p/x). */
 // eslint-disable-next-line react-refresh/only-export-components
 export function kartenStatus(e, bst, { vorbei = false, heute = false, abw = null } = {}) {
-  if (bst && bst.st === "entzogen") return ["p", "p", "nicht mehr eingeplant"]; if (!e.wirk.zaehlt && !e.unbestaetigt) return ["x", "r", e.wirk.label || "Storniert"]; if (abw) return ["p", "o", typeof abw === "string" ? abw : "abwesend"];   // audit 10.11 Urlaub M4 : un jour d'absence accordée (Urlaub, Krank — `buildAbsences`, la même table que « nächste Schicht » et la Bestätigung) se DIT sur la carte, jamais « bestätigt »
+  if (bst && bst.st === "ungelesen") return ["p", "p", "Antwort nicht geladen"]; if (bst && bst.st === "entzogen") return ["p", "p", "nicht mehr eingeplant"]; if (!e.wirk.zaehlt && !e.unbestaetigt) return ["x", "r", e.wirk.label || "Storniert"]; if (abw) return ["p", "o", typeof abw === "string" ? abw : "abwesend"];   // audit 10.11 Urlaub M4 : un jour d'absence accordée (Urlaub, Krank — `buildAbsences`, la même table que « nächste Schicht » et la Bestätigung) se DIT sur la carte, jamais « bestätigt »
   if (vorbei) return ["p", "p", "vorbei"];
   const st = (bst && bst.st) || "offen";
   if (st === "laedt") return ["p", "p", "wird geladen …"]; if (st === "bestaetigt") return ["g", "g", heute ? "heute · bestätigt" : "bestätigt"];
@@ -135,7 +135,9 @@ export function Plan({ k }) {
   const [offen, setOffen] = useState(null);       // id der Schicht im Blatt
   const [notfall, setNotfall] = useState(false); useEffect(() => { anwesenMerken(me && me.id, k.anwesen); }, [me, k.anwesen]);
   const andere = useMemo(() => offeneAndereWochen({ data, name, maId: (me && me.id) || "", wi, abs }), [data, name, me, wi, abs, best.conf2]);   // MA-1 : la pastille du Plan compte aussi les semaines suivantes — dire lesquelles
-  const breit = useBreit();
+  const breit = useBreit(); usePlanUngelesen(); useLetzterPlan({ data, name, meId: (me && me.id) || "", nurLesen });   // MA-3 (23.12) : une semaine pas lue n'est pas une semaine libre
+  const antwortFehlt = antwortenUngelesen(), [selbst, setSelbst] = useState(false);
+  const fehlt = planTagUngelesen(data && data.weeks) || planZeitraumUngelesen(data && data.weeks, new Date(), new Date(new Date().getTime() + 21 * 864e5)) ? <PlanFehlt meId={(me && me.id) || ""} /> : antwortFehlt ? <AntwortenFehlen /> : null;
   // Deep-link der Glocke (wie MaPlan) : das Ziel öffnet sein Blatt, einmal je Ziel (t).
   const [zielT, setZielT] = useState(null); const [zielIst, setZielIst] = useState(null);   // P002-9 : la Schicht dont la saisie d'Ist est demandée (Stunden)
   const [zielPsa, setZielPsa] = useState(null);   // V-19 (ba-01) : Heute « PSA & Kleidung bestätigen » → la section PSA ouverte et montrée
@@ -160,7 +162,7 @@ export function Plan({ k }) {
   const autoTage = eins.filter((e) => e.auto && geplanteSchicht(e)).length;
   const verlassenKopf = eins.filter((e) => zaehltImKopf(e, week) && verlasseneZeile(week, e)); const geplantN = eins.filter((e) => zaehltImKopf(e, week)).length - verlassenKopf.length; const kopfMin = verlassenKopf.length ? total - verlassenKopf.reduce((s, e) => s + (e.net || 0), 0) : total;   // wie Stunden : storniert oder vergangen-unbestätigt zählt nicht (P008-1) ; HF 20.11 : la ligne « verlassen » (AN seulement) ne compte ni en Schichten ni en heures
 
-  const bstVon = (e) => (verlasseneZeile(week, e) ? { st: "entzogen", sperre: "entzogen", zeile: entzugZeile(schichtOrt({ week, bi: e.block, d: e.tag }), tt) } : best.laedt ? { st: "laedt", sperre: "laedt" } : { ...best.statusVon(e),   // HF 20.11 : la ligne « verlassen » (retiré sans renvoi, weltFuerMa) — sous AN, état retiré, aucune réponse
+  const bstVon = (e) => (verlasseneZeile(week, e) ? { st: "entzogen", sperre: "entzogen", zeile: entzugZeile(schichtOrt({ week, bi: e.block, d: e.tag }), tt) } : best.laedt ? { st: "laedt", sperre: "laedt" } : antwortFehlt && (best.statusVon(e) || {}).st === "offen" ? { st: "ungelesen", sperre: "ungelesen" } : { ...best.statusVon(e),   // HF 20.11 : la ligne « verlassen » (retiré sans renvoi, weltFuerMa) — sous AN, état retiré, aucune réponse
     sperre: !wocheFreigegeben ? "plan" : !selbstAntwortErlaubt(e, week.monday) ? "vorbei" : nachVersandNurLesen(week, e) ? "nach_versand" : null });   // 22.11 · M8 (n°559, repris de m3/t40-p25-cma-1114) : à "an", la case en lecture seule (weltFuerMa → nurLesenIds : Schicht ajoutée après l'envoi, jour passé) garde « Ablehnen »/« Noch unsicher » (le juge serveur ne refuse que « bestaetigt »), « Bestätigen » désactivé avec NACH_VERSAND_TEXT (refus 42501) ; ne compte pas dans « warten » ; AUS : nachVersandNurLesen rend false, rien ne change
   const abwesend = (e) => !!(abs && isAbsent(abs, name, dayDate(week.monday, e.tag)));
   const sm = (e) => schichtModell(e, { week, eins: all, name, sd: data.stammdaten, wi, hinweise, wochen: data.weeks });
@@ -175,21 +177,27 @@ export function Plan({ k }) {
       {" "}
       <span className="mx-wk-c mx-q-wk">
         <b>KW {kwNr}{dieseWoche ? <>{" "}<i>{tt("diese Woche")}</i></> : vorbeiWoche ? <>{" "}<i>{tt("vorbei")}</i></> : null}</b>
-        <small>{spanne(montag, sonntag)}{geplantN ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(kopfMin)} h` : ""}</small>
+        <small>{spanne(montag, sonntag)}{geplantN && !antwortFehlt ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(kopfMin)} h` : ""}</small>
       </span>
       {" "}
       <button className="mx-ib mx-q-wkziel" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} title={wi >= data.weeks.length - 1 ? tt("Keine spätere Woche im Plan") : tt("Nächste Woche")} onClick={() => zuWoche(1)}><I d={CHEV} /><span className="mx-q-sr">{tt("Nächste Woche")}</span></button>
     </div>
   );
 
-  if (!week) return <div data-anker="ma-plan"><div className="mx-page"><Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></div></div>;
+  // MA-RECETTE D21 : la semaine d'aujourd'hui n'a pas été lue → l'hôte montre la plus ancienne (juillet). On le dit, et les semaines lues restent à une touche.
+  if (week && !selbst && !schichtZiel && planTagUngelesen(data.weeks)) {
+    const morgen = data.weeks.findIndex((w) => w && isoDay(dayDate(w.monday, 0)) > heuteIso), ziel = morgen >= 0 ? morgen : data.weeks.length - 1;
+    return <div data-anker="ma-plan"><div className="mx-page">{fehlt}<button type="button" className="mx-btn line full" data-anker="ma-plan.andere-wochen" onClick={() => { setSelbst(true); if (ziel !== wi) zuWoche(ziel - wi); }}>{tt("Andere Wochen ansehen")}</button></div></div>;
+  }
+  if (!week) return <div data-anker="ma-plan"><div className="mx-page">{fehlt || <Leer onProfil={k.nurLesen ? null : k.onProfil || null} />}</div></div>;
   if (!eins.length && ![0, 1, 2, 3, 4, 5, 6].some((d) => isAbsent(abs, name, dayDate(week.monday, d)))) {
     // 09.11 2c (Proprietaire en prod : « c'est trop moche » — une carte seule puis un grand vide) : la semaine reste une
     // SEMAINE. En tête un résumé court (« KW 46 · keine Einsätze » + « Meine Verfügbarkeit »), puis les 7 jours au dessin
     // des jours libres du Plan (mx-pd free), aujourd'hui marqué, l'absence ou la Verfügbarkeit du Profil quand l'app la
     // connaît (k.verf, état « state:verf »). Au bureau, le résumé tient la colonne de droite. Rien d'inventé.
     const verfMa = (k.verf && me && k.verf[me.id]) || {};
-    const kurz = <LeerKw.Provider value={kwNr}><Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></LeerKw.Provider>;
+    const ungewiss = antwortFehlt || planTagUngelesen(data.weeks, montag);
+    const kurz = fehlt || <LeerKw.Provider value={kwNr}><Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></LeerKw.Provider>;
     return (
       <div data-anker="ma-plan"><div className="mx-page mx-q-plan mx-q-leerwoche">
         <div className="mx-col">
@@ -202,7 +210,7 @@ export function Plan({ k }) {
               return (
                 <div key={d} className="mx-pd free">
                   <span className={"mx-pd-d" + (iso === heuteIso ? " td" : "")}><small>{tt(DAYS_S[d])}</small><b>{dd ? p2(dd.getDate()) : "–"}</b></span>
-                  <div className="mx-pd-c"><div className="mx-pd-free">{a ? tt(a) : tt("frei")}{!a && v && <span className={"mx-q-vtag " + v[1]}>{v[0]} {tt(v[2])}</span>}</div></div>
+                  <div className="mx-pd-c"><div className="mx-pd-free">{a ? tt(a) : ungewiss ? "–" : tt("frei")}{!a && v && <span className={"mx-q-vtag " + v[1]}>{v[0]} {tt(v[2])}</span>}</div></div>
                 </div>
               );
             })}
@@ -215,7 +223,7 @@ export function Plan({ k }) {
   // « N Schichten warten auf deine Antwort » : jede Karte, die eine Antwort braucht
   // (offen, unsicher, geändert) — « Wochenplan bestätigen » (Wortlaut 558) nimmt fällige UND geänderte.
   const wartend = karten.filter((e) => { const b = bstVon(e); return !b.sperre && geplanteSchicht(e) && !abwesend(e) && ["offen", "geaendert", "pendeln"].includes(b.st); }).length;
-  const faellig = best.laedt ? 0 /* A1 23.12 : réponses pas encore lues → ni compte ni bouton, sinon « 3 Schichten warten » clignote sur une semaine déjà confirmée */ : best.faellige.length ? Math.max(wartend, best.faellige.length) : wartend;
+  const faellig = best.laedt || antwortFehlt ? 0 /* A1 23.12 : réponses pas encore lues → ni compte ni bouton, sinon « 3 Schichten warten » clignote sur une semaine déjà confirmée */ : best.faellige.length ? Math.max(wartend, best.faellige.length) : wartend;
   const gewaehlt = offen ? eins.find((e) => e.id === offen) : null;
   // Bureau : ohne Wahl steht rechts die erste Schicht, die eine Antwort braucht, sonst heute, sonst die erste.
   const rechts = breit ? (gewaehlt || karten.find((e) => ["offen", "geaendert", "pendeln"].includes(bstVon(e).st) && !bstVon(e).sperre && geplanteSchicht(e))
@@ -226,20 +234,20 @@ export function Plan({ k }) {
     <div data-anker="ma-plan">
       <div className="mx-page mx-q-plan">
         <div className="mx-col">
-        {kopf}<EntzogeneSchichten week={week} conf2={best.conf2} name={name} maId={me && me.id} />
+        {kopf}{fehlt}<EntzogeneSchichten week={week} conf2={best.conf2} name={name} maId={me && me.id} />
         {faellig > 0 && (
           <div className="mx-wk-b">
             {INFO}
             <span>
               <b>{faellig} {faellig === 1 ? tt("Schicht wartet auf deine Antwort") : tt("Schichten warten auf deine Antwort")}</b>
-              <small>{!wocheFreigegeben ? tt("Der Plan ist noch nicht freigegeben.") : tt("Die Einsatzleitung sieht deine Antwort sofort.")}</small>
+              <small>{!wocheFreigegeben ? tt("Der Plan ist noch nicht freigegeben.") : antwortFrist(karten.filter((e) => { const b = bstVon(e); return !b.sperre && geplanteSchicht(e) && !abwesend(e) && ["offen", "geaendert", "pendeln"].includes(b.st); }).map((e) => ({ tag: dayDate(week.monday, e.tag), uhrzeit: e.uhrzeit }))) || tt("Die Einsatzleitung sieht deine Antwort sofort.")}</small>
             </span>
             {wochenKnopfZeigen(best, week, abwesend) && <button className="mx-btn pri" disabled={!!gesperrt} title={gesperrt} onClick={wocheOk}>✓✓ {tt(WOCHENPLAN_KNOPF)}</button>}{/* Wortlaut 558 ③ (ba-01) : le geste de la semaine dit toujours « Wochenplan bestätigen » ; après un update il ne confirme que l'update (best.wocheBestaetigen) */}
           </div>
         )}
-        {andere.map((w) => (
-          <div className="mx-nub" key={w.wi}><button className="mx-lnk" data-anker="ma-plan.andere-woche" data-wi={w.wi} onClick={() => zuWoche(w.wi - wi)}>
-            KW {w.kw}: {w.n} {w.n === 1 ? tt("Schicht wartet auf deine Antwort") : tt("Schichten warten auf deine Antwort")} ›</button></div>))}
+        {(antwortFehlt ? [] : andere).map((w) => (
+          <div className="mx-nub" style={{ flexDirection: "column", alignItems: "flex-start", gap: 0 }} key={w.wi}><button className="mx-lnk" data-anker="ma-plan.andere-woche" data-wi={w.wi} onClick={() => zuWoche(w.wi - wi)}>
+            KW {w.kw}: {w.n} {w.n === 1 ? tt("Schicht wartet auf deine Antwort") : tt("Schichten warten auf deine Antwort")} ›</button><p className="mx-hint2">{antwortFrist(w.schichten)}</p></div>))}
         {(faellig > 0 || nurUnbest) && (
           <div className="mx-nub">
             <button className="mx-lnk" aria-pressed={nurUnbest} onClick={() => setNurUnbest((v) => !v)}>
@@ -437,7 +445,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
               {vorbei && e.wirk.zaehlt && (istRec || bst.st !== "entzogen") && (   /* HF 20.11 (M3 rv3q) : ligne « verlassen » (AN) sans Ist saisi → pas de « Ist-Zeit fehlt » ; un Ist déjà saisi garde sa pastille */
                 <>
                   <span className={`mx-pc ${istRec ? (istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o") : "o"}`}>
-                    {istRec ? (istRec.st === "ok" ? "✓ " + tt("Ist bestätigt") : istRec.st === "abgelehnt" ? tt("Ist abgelehnt") : tt("Ist wird geprüft")) : tt("Ist-Zeit fehlt")}
+                    {istRec ? (istRec.st === "ok" ? "✓ " + tt("Ist bestätigt") : istRec.st === "abgelehnt" ? tt("Ist abgelehnt") : istPrueft(istRec)) : tt("Ist-Zeit fehlt")}
                   </span>
                 </>
               )}
@@ -604,8 +612,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
         )}
         {!m.ausfall && (
           <div className="mx-nums">
-            {[["SAP-Nr.", m.sap], ["Share-ID", m.shareId], ["A-Nr.", m.anr]].filter(([l, v]) => v || l !== "A-Nr.").map(([l, v]) => (
-              <div key={l} className="mx-num"><small>{tt(l)}</small><b title={v || undefined}>{v || "—"}</b>
+            {nummern(m, binSakra).map(([l, v]) => (
+              <div key={l} className="mx-num"><small>{tt(l)}</small><b title={v || undefined}>{v || tt("fehlt noch")}</b>
                 {v ? <button className="mx-cpy" aria-label={`${tt(l)} ${tt("kopieren")}`} onClick={() => kopieren(v, toast)}>{KOPIE}</button> : null}</div>
             ))}
           </div>
@@ -719,7 +727,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
             <h4>{UHR}{tt("Nach der Schicht")}</h4>
             <div className="mx-sd-r">
               <span><small>{tt("Ist-Zeit")}</small><b>{istRec ? `${istRec.von} – ${istRec.bis}` : tt("noch nicht erfasst")}</b></span>
-              {istRec ? <span className={`mx-pc ${istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o"}`}>{istRec.st === "ok" ? "✓ " + tt("bestätigt") : istRec.st === "abgelehnt" ? tt("abgelehnt") : tt("wird geprüft")}</span> : null}
+              {istRec ? <span className={`mx-pc ${istRec.st === "ok" ? "g" : istRec.st === "abgelehnt" ? "r" : "o"}`}>{istRec.st === "ok" ? "✓ " + tt("bestätigt") : istRec.st === "abgelehnt" ? tt("abgelehnt") : istPrueft(istRec)}</span> : null}
               {istLage && istLage.geprueft ? <span className="mx-pc o" data-anker="ma-ist-geprueft">{tt(istLage.lesen || MA_IST_GEPRUEFT_LESEN)}</span> : <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>{istAuf ? tt("schließen") : tt("Zeiten erfassen")}</button>}
             </div>{ablehnGrund(istRec) ? <div className="mx-sd-r" data-anker="ma-ist-abgelehnt-grund"><span><small>{tt("Grund")}</small><b>{ablehnGrund(istRec)}</b></span></div> : null}{istLage && istLage.korrektur ? <div className="mx-sd-r" data-anker="ma-ist-lohn-korrigiert"><span><small>{tt(istLage.korrektur.label)}</small><b>{tt(istLage.korrektur.text)}</b></span></div> : null}
             {istAuf && !(istLage && istLage.geprueft) && (

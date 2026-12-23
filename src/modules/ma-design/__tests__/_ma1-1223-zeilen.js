@@ -2,16 +2,23 @@
 // « Alles unterschrieben » sans document) et celles que SRV1 a changées dans les fichiers de Team (refus vorab, 15930535216).
 // Référence exacte : toute AUTRE ligne changée doit toujours porter la clé du lot dossier-audit.
 export const MA1_HEUTE_ZEILEN = Object.freeze([
+  "        {schicht.funktion || sakra || anr ? <span><Ic n=\"site\" />{[funktionSatz(schicht.funktion), schicht.binSakra && /Sakra/.test(funktionSatz(schicht.funktion)) ? \"\" : sakra, anr ? `${tt(\"Auftrag\")} A-${String(anr).replace(/^A-?/, \"\")}` : \"\"].filter(Boolean).join(\" · \")}</span> : null}",
+  "  const wocheKarte = q && !(ungewiss && !V.woche) ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen, meId).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit, meId))}",
+  "  const antwortFehlt = !!s0 && !V.heute && antwortenUngelesen(), held = antwortFehlt ? <>{heldKern}<AntwortenFehlen />{stand}</> : v2TerrainHeld(stand ? <>{heldKern}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen, antraege: antraegeH, bestaetigung: MA_BESTAETIGUNG });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même",
+  "    : ungewiss && !V.heute ? <PlanFehlt meId={meId} jetzt={zeit} /> : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}",
+  "  const fgText = V.fgText || (fgS ? (fgS.abgesagt && !fgS.binFahrer ? `${tt(\"Fahrgemeinschaft\")}: ${tt(\"abgesagt\")}` : fgS.binFahrer ? tt(\"Fahrgemeinschaft: du fährst\") : `${tt(\"Fahrgemeinschaft\")}: ${(fgS.fg.fahrer && fgS.fg.fahrer.name) || \"—\"} ${tt(\"fährt\")}`) : s0 && !V.heute && (fgQ.isError || fgQ.failureCount > 0 || leseFehlerFuer([\"state:fahrgemeinschaften\"])) ? `${tt(\"Fahrgemeinschaft\")}: ${tt(\"nicht geladen\")}` : \"\");",
+  "  const { liste: roh, erledigt, gelesen } = V.aufgaben || A, alle = Array.isArray(roh) && !V.aufgaben && antwortenUngelesen() ? roh.filter((z) => !(z && (z.id === \"bestaetigen\" || z.id === \"weitere\"))) : roh;",
+  "  if (nurLesen || (phase === \"nach\" && !schicht.vortag)) return null; if (praesenzUnklar(anwesen, schicht.startIso, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date())) return <PraesenzFehlt />;",
   "  const quellen = { basis, ist: (q && q.ist) || null, me: q && q.me, name, sd: daten ? daten.stammdaten || null : null, zusatzFuer, verf: q && q.verf, psaq: q && q.psaq, anwesen: q && q.anwesen, heute, mappe: q && q.mappe, istSakra: q && q.istSakra,",   // Z5 23.12 : ma:zeiten_nach_schicht_1223
   "import { treffpunktTeile, treffpunktRoute, treffpunktOhneWort } from \"../../lib/treffpunkt.js\";",
-  "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { StatusHaken, StatusWort } from \"../antraege/components/StatusOffen.jsx\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\";   // MA-1 23.12",
+  "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { StatusHaken, StatusWort } from \"../antraege/components/StatusOffen.jsx\"; import { praesenzUnklar } from \"../maHeute/praesenzUngelesen.js\"; import { PraesenzFehlt } from \"./PraesenzFehlt.jsx\"; import { leseFehlerFuer } from \"../../lib/leseFehler.js\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\"; import { AntwortenFehlen, PlanFehlt } from \"./PlanFehlt.jsx\"; import { antwortenUngelesen } from \"../../lib/antwortenUngelesen.js\"; import { useLetzterPlan } from \"./letzterPlan.js\"; import { funktionSatz } from \"../maDesign2/plan/infoZeilen.js\"; import { useFreiUngewiss } from \"./nichtGeladenStand.js\";   // MA-1 23.12",
   "  const frueh = tagFehler ? null : vorOrtZuFrueh(schicht.startIso, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date()); return frueh ? <span className=\"mx-btn here\" data-anker=\"heute.checkin.frueh\" role=\"status\">{tt(frueh.text)}</span> : <button type=\"button\" className=\"mx-btn gold\" data-anker=\"heute.checkin\" disabled={!!tagFehler || sa.laedt}",
   "function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null, anwesen = null }) {",
   "  } const st = tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || \"\", maId: (me && me.id) || \"\" }) }); if (st && st.st !== \"unterwegs\") return <span className=\"mx-btn here\" data-anker=\"heute.checkin.plan\" role=\"status\"><StatusHaken schichtRef={schicht.ref} status={st.st} ok={<Ic n=\"check\" />} />{tt(st.st === \"feierabend\" ? \"Feierabend\" : \"Vor Ort seit\")} {uhr(st.ts)}<StatusWort schichtRef={schicht.ref} status={st.st} /></span>;   /* MA-1 (23.12) : « Vor Ort » ou « Feierabend » dit au Plan vaut ici aussi — Heute ne redemande pas « Ich bin vor Ort ». */",
   "export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null, zuUnterschrift = null, zuWartet = 0, onUnterschrift = null, onFahrgemeinschaft = null, onChat = null, fgText = \"\", anr = \"\", anwesen = null, mutiereAnwesen = null, wochen = [] }) {",
   "        {tp && tp.text ? <span><Ic n=\"pin\" />{tt(\"Treffpunkt\")}: {treffpunktOhneWort(tp.text)}</span> : null}",
   "        {ph.phase !== \"nach\" || schicht.vortag ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} jetzt={jetzt} anwesen={anwesen} /> : null}<FeierabendHeute me={me} schicht={schicht} phase={ph.phase} nurLesen={nurLesen} toast={toast} anwesen={anwesen} mutiereAnwesen={mutiereAnwesen} wochen={wochen} />",
-  "  const daten = q ? q.data : null; useEffect(() => { anwesenMerken(meId, q && q.anwesen); }, [meId, q]);",
+  "  useLetzterPlan({ data: q && q.data, name, meId, nurLesen: !!(q && q.nurLesen) || !!V.heute }); const daten = q ? q.data : null, ungewiss = useFreiUngewiss(daten && daten.weeks, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : undefined); useEffect(() => { anwesenMerken(meId, q && q.anwesen); }, [meId, q]);",
   "    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} anwesen={q.anwesen} mutiereAnwesen={q.mutiereAnwesen} wochen={(q.data && q.data.weeks) || []} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen && zurUnterschrift.liste.length ? zuListe.length : null /* MA-1 : aucun document → on ne dit pas « Alles unterschrieben » */} zuWartet={zuWartetN}",
   "  const n = tage.reduce((s, t) => s + t.schichten.filter((x) => x.zaehlt !== false).length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable",
   "  if (ci && (tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || \"\", maId: (me && me.id) || \"\" }), checkin: ci }) || {}).st !== \"feierabend\") {",
@@ -24,6 +31,48 @@ export const SRV1_TEAM_ZEILEN = Object.freeze([
 /** Les mêmes ajouts en paires exactes [aujourd'hui, avant] (la dernière : la première forme, trois lignes, de de35fc94cb9) :
  *  ma-optionen-1219 ramène MaHeute.jsx à son texte d'avant ce lot ; un autre mot → l'écart reste. */
 export const MA1_HEUTE_PAARE = Object.freeze([
+  // INFO-STANDARD : la fonction en toutes lettres
+  [
+    "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { StatusHaken, StatusWort } from \"../antraege/components/StatusOffen.jsx\"; import { praesenzUnklar } from \"../maHeute/praesenzUngelesen.js\"; import { PraesenzFehlt } from \"./PraesenzFehlt.jsx\"; import { leseFehlerFuer } from \"../../lib/leseFehler.js\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\"; import { AntwortenFehlen, PlanFehlt } from \"./PlanFehlt.jsx\"; import { antwortenUngelesen } from \"../../lib/antwortenUngelesen.js\"; import { useLetzterPlan } from \"./letzterPlan.js\"; import { funktionSatz } from \"../maDesign2/plan/infoZeilen.js\"; import { useFreiUngewiss } from \"./nichtGeladenStand.js\";   // MA-1 23.12\n",
+    "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { StatusHaken, StatusWort } from \"../antraege/components/StatusOffen.jsx\"; import { praesenzUnklar } from \"../maHeute/praesenzUngelesen.js\"; import { PraesenzFehlt } from \"./PraesenzFehlt.jsx\"; import { leseFehlerFuer } from \"../../lib/leseFehler.js\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\"; import { AntwortenFehlen, PlanFehlt } from \"./PlanFehlt.jsx\"; import { antwortenUngelesen } from \"../../lib/antwortenUngelesen.js\"; import { useLetzterPlan } from \"./letzterPlan.js\"; import { useFreiUngewiss } from \"./nichtGeladenStand.js\";   // MA-1 23.12\n"
+  ],
+  [
+    "        {schicht.funktion || sakra || anr ? <span><Ic n=\"site\" />{[funktionSatz(schicht.funktion), schicht.binSakra && /Sakra/.test(funktionSatz(schicht.funktion)) ? \"\" : sakra, anr ? `${tt(\"Auftrag\")} A-${String(anr).replace(/^A-?/, \"\")}` : \"\"].filter(Boolean).join(\" · \")}</span> : null}\n",
+    "        {schicht.funktion || sakra || anr ? <span><Ic n=\"site\" />{[schicht.funktion, sakra, anr ? `A-${String(anr).replace(/^A-?/, \"\")}` : \"\"].filter(Boolean).join(\" · \")}</span> : null}\n"
+  ],
+  // tête du Mitarbeiter 9b95e052bd5 : plan, réponses, présence, Fahrgemeinschaft pas lus ; un ✓ seulement quand le serveur a le geste
+  [
+    "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { StatusHaken, StatusWort } from \"../antraege/components/StatusOffen.jsx\"; import { praesenzUnklar } from \"../maHeute/praesenzUngelesen.js\"; import { PraesenzFehlt } from \"./PraesenzFehlt.jsx\"; import { leseFehlerFuer } from \"../../lib/leseFehler.js\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\"; import { AntwortenFehlen, PlanFehlt } from \"./PlanFehlt.jsx\"; import { antwortenUngelesen } from \"../../lib/antwortenUngelesen.js\"; import { useLetzterPlan } from \"./letzterPlan.js\"; import { useFreiUngewiss } from \"./nichtGeladenStand.js\";   // MA-1 23.12\n",
+    "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { StatusHaken, StatusWort } from \"../antraege/components/StatusOffen.jsx\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\";   // MA-1 23.12\n"
+  ],
+  [
+    "  if (nurLesen || (phase === \"nach\" && !schicht.vortag)) return null; if (praesenzUnklar(anwesen, schicht.startIso, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date())) return <PraesenzFehlt />;\n",
+    "  if (nurLesen || (phase === \"nach\" && !schicht.vortag)) return null;\n"
+  ],
+  [
+    "  useLetzterPlan({ data: q && q.data, name, meId, nurLesen: !!(q && q.nurLesen) || !!V.heute }); const daten = q ? q.data : null, ungewiss = useFreiUngewiss(daten && daten.weeks, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : undefined); useEffect(() => { anwesenMerken(meId, q && q.anwesen); }, [meId, q]);\n",
+    "  const daten = q ? q.data : null; useEffect(() => { anwesenMerken(meId, q && q.anwesen); }, [meId, q]);\n"
+  ],
+  [
+    "  const { liste: roh, erledigt, gelesen } = V.aufgaben || A, alle = Array.isArray(roh) && !V.aufgaben && antwortenUngelesen() ? roh.filter((z) => !(z && (z.id === \"bestaetigen\" || z.id === \"weitere\"))) : roh;\n",
+    "  const { liste: alle, erledigt, gelesen } = V.aufgaben || A;\n"
+  ],
+  [
+    "  const fgText = V.fgText || (fgS ? (fgS.abgesagt && !fgS.binFahrer ? `${tt(\"Fahrgemeinschaft\")}: ${tt(\"abgesagt\")}` : fgS.binFahrer ? tt(\"Fahrgemeinschaft: du fährst\") : `${tt(\"Fahrgemeinschaft\")}: ${(fgS.fg.fahrer && fgS.fg.fahrer.name) || \"—\"} ${tt(\"fährt\")}`) : s0 && !V.heute && (fgQ.isError || fgQ.failureCount > 0 || leseFehlerFuer([\"state:fahrgemeinschaften\"])) ? `${tt(\"Fahrgemeinschaft\")}: ${tt(\"nicht geladen\")}` : \"\");\n",
+    "  const fgText = V.fgText || (fgS ? (fgS.abgesagt && !fgS.binFahrer ? `${tt(\"Fahrgemeinschaft\")}: ${tt(\"abgesagt\")}` : fgS.binFahrer ? tt(\"Fahrgemeinschaft: du fährst\") : `${tt(\"Fahrgemeinschaft\")}: ${(fgS.fg.fahrer && fgS.fg.fahrer.name) || \"—\"} ${tt(\"fährt\")}`) : \"\");\n"
+  ],
+  [
+    "    : ungewiss && !V.heute ? <PlanFehlt meId={meId} jetzt={zeit} /> : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}\n",
+    "    : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}\n"
+  ],
+  [
+    "  const antwortFehlt = !!s0 && !V.heute && antwortenUngelesen(), held = antwortFehlt ? <>{heldKern}<AntwortenFehlen />{stand}</> : v2TerrainHeld(stand ? <>{heldKern}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen, antraege: antraegeH, bestaetigung: MA_BESTAETIGUNG });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même\n",
+    "  const held = v2TerrainHeld(stand ? <>{heldKern}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen, antraege: antraegeH, bestaetigung: MA_BESTAETIGUNG });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même\n"
+  ],
+  [
+    "  const wocheKarte = q && !(ungewiss && !V.woche) ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen, meId).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit, meId))}\n",
+    "  const wocheKarte = q ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen, meId).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit, meId))}\n"
+  ],
   // D20 : un ✓ seulement quand le serveur a le geste
   [
     "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\"; import FeierabendHeute from \"./FeierabendHeute.jsx\"; import { StatusHaken, StatusWort } from \"../antraege/components/StatusOffen.jsx\"; import { vorOrtZuFrueh } from \"../maHeute/vorOrtAb.js\";   // MA-1 23.12\n",

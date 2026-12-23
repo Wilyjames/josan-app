@@ -30,7 +30,7 @@ import { nextShifts, weekEinsaetze } from "../../../lib/woche.js";
 import { schichtModell } from "../../../lib/planNachricht.js";
 import { isoDay } from "../../../lib/dates.js";
 import { ZU_ART } from "../../../lib/sakra-mappe.js";
-import { fgDerSchicht, heuteSchichten } from "../logic.js"; import { schichtZuEnde } from "../../maDesign2/plan/vorbei.js";
+import { fgDerSchicht, heuteSchichten } from "../logic.js"; import { schichtZuEnde } from "../../maDesign2/plan/vorbei.js"; import { useFreiUngewiss } from "../../ma-design/nichtGeladenStand.js";
 import { maKette, naechsterSchritt, ersteOffene, STAND_WORT, NICHT_BEKANNT } from "../maKette.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { meinFahrzeug, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
@@ -111,7 +111,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   const fp = useFuhrpark();
   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const meId = (q && q.me && q.me.id) || "";
-  const daten = q ? q.data : null;
+  const daten = q ? q.data : null, ungewiss = useFreiUngewiss(daten && daten.weeks, zeit);   // MA-3 (23.12) : plan pas lu → « noch nicht bekannt », jamais « Keine Schicht geplant »
   const heute = isoDay(zeit);
   let schicht, e = null, fahrer = null;
   if (!daten || !Array.isArray(daten.weeks)) schicht = undefined;
@@ -127,7 +127,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
     schicht = e ? { datum: isoDay(e.start), von: (String(e.uhrzeit || "").match(/\d{1,2}[:.]\d{2}/) || [""])[0].replace(".", ":").padStart(5, "0"),
       ort: String(e.baustelle || "").split(" · ")[0], duFaehrst: sm && sm.fahrzeug ? !!sm.fahrzeug.du : !!e.auto,   // Z1 13.12 (C) : une Schicht qui n'a pas lieu (Ausfallschicht bezahlt) n'a pas de `fahrzeug`
       mit: sm && sm.fahrzeug && Array.isArray(sm.fahrzeug.mit) && sm.fahrzeug.mit.length ? sm.fahrzeug.mit.map((x) => x && x.name).filter(Boolean).join(", ") : "",
-      material: sm ? (sm.material || []).map((m) => ({ name: m.name, menge: Number(m.menge) || null })) : undefined } : null;
+      material: sm ? (sm.material || []).map((m) => ({ name: m.name, menge: Number(m.menge) || null })) : undefined } : ungewiss ? undefined : null;
   }
   const datum = schicht ? schicht.datum : heute;
   const fgS = schicht && Array.isArray(fgListe) ? fgDerSchicht(eigeneFahrgemeinschaften(fgListe, meId, name), { maId: meId, name, datum, baustelle: e && e.baustelle }) : null;
