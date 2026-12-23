@@ -2,7 +2,7 @@
 L = """MA-1|Anmeldung|AuthGate.jsx|O
 MA-1|Passwort vergessen|AuthGate.jsx|O
 MA-1|Neues Passwort (lien reçu)|AuthGate.jsx|O
-MA-1|Kein Netz à l'ouverture|AuthGate.jsx|-
+MA-1|Kein Netz à l'ouverture|AuthGate.jsx|O
 MA-1|Première ouverture (coque)|ma/MaSchlank.jsx|O
 MA-1|Ersteinrichtung, étape 1|App.jsx FirstLogin|O
 MA-1|Ersteinrichtung, étape 2|App.jsx FirstLogin|O
@@ -21,8 +21,8 @@ MA-1|Schicht › Ablehnen, avec raison|planGesten.js|O
 MA-1|Schicht › Nicht mitfahren|planGesten.js|O
 MA-1|Schicht › Problem der Fahrt|planGesten.js|O
 MA-1|Plan › Notfall|Plan.jsx|O
-MA-1|Entzogene Schichten|EntzogeneSchichten.jsx|-
-MA-1|Demande d'Ersatz reçue|MaPlan / cloche|-
+MA-1|Entzogene Schichten|EntzogeneSchichten.jsx|O
+MA-1|Demande d'Ersatz reçue|MaPlan / cloche|O
 MA-1|Team › Chats|TeamChats.jsx|O
 MA-1|Team › Für dich|TeamFuerDich.jsx|O
 MA-1|Team › Gesendet|TeamGesendet.jsx|O
@@ -33,15 +33,14 @@ MA-2|Stunden|Stunden.jsx|O
 MA-2|Stunden › Tag|Stunden.jsx|O
 MA-2|Stunden › Welche Wochen?|Stunden.jsx|O
 MA-2|Stunden › Tag nachmelden|Stunden.jsx|O
-MA-2|Stunden › Reklamieren|Stunden.jsx|-
+MA-2|Stunden › Reklamieren|Stunden.jsx|O
 MA-2|Schicht › Zeiten erfassen|Plan.jsx|O
-MA-2|Tagesbericht (tous les statuts)|tagesbericht/|-
 MA-2|Schicht › équipe du Sakra, anwesend/abwesend|Plan.jsx|O
 MA-2|Schicht › Bautagebuch|BautagebuchEintrag.jsx|O
 MA-2|LN › hochladen|Plan.jsx|O
 MA-2|LN › ma liste (Sakra)|SakraLnSuivi.jsx|O
-MA-2|Document ouvert, lire et signer|MaDokument|-
-MA-2|Checkliste|SakraMappe|-
+MA-2|Document ouvert, lire et signer|MaDokument|O
+MA-2|Checkliste|SakraMappe|O
 MA-2|PSA › liste de la Schicht|Plan.jsx|O
 MA-2|PSA › Ausgabe unterschreiben|PsaAusgabeUnterschreiben.jsx|O
 MA-2|Meine Unterschriften|MeineUnterschriften.jsx|O
@@ -79,7 +78,7 @@ MA-3|Tank › Chat Kraftstoff|TankBlattFil.jsx|O
 MA-3|Tank › Beleg ouvert|TankBelegAkte.jsx|O
 MA-3|Profil|ProfilMaquette.jsx|O
 MA-3|Lohnabrechnung ouvrir, télécharger|ProfilMaquette.jsx|O
-MA-3|Meine Dokumente, ouvrir|meineDokumente.js|-
+MA-3|Meine Dokumente, ouvrir|meineDokumente.js|O
 MA-3|Unterkunft|ProfilMaquette.jsx|O
 MA-3|Fahrgemeinschaft|ProfilMaquette.jsx|O
 MA-3|Fahrzeug › Übernahme et Rückgabe|FahrzeugProtokollSheet|O
@@ -87,7 +86,7 @@ MA-3|Fahrzeug › Schaden melden|ProfilMaquette.jsx|O
 MA-3|Fil avec une Abteilung|TeamFil.jsx|O
 MA-3|Dispo-Faden|DispoFaden.jsx|O
 MA-3|Neue Nachricht|NeuNachrichtBlatt.jsx|O
-MA-3|Fil › Sprachnachricht|SpracheAufnahme|-
+MA-3|Fil › Sprachnachricht|SpracheAufnahme|O
 MA-3|Fil › pièce jointe ouverte|DateiVorschau|O
 MA-3|Team › « + Antrag » : Anträge & Belege|AntraegeKnopf.jsx|O
 MA-2|Team › « + Antrag » › Problem melden, choix|AntraegeKnopf.jsx|O
@@ -101,7 +100,7 @@ MA-3|Mein digitaler Zwilling|ZwillingMaAnsicht.jsx|O
 MA-3|Frag Josan|AssistentFrage|O
 MA-3|Suchen|MaC2Suche.jsx|O
 MA-3|Tutorial de la page|SeitenFuehrung.jsx|O
-MA-3|Installation de l'app|pwa/|-""".split("\n")
+MA-3|Installation de l'app|pwa/|O""".split("\n")
 import sys
 Z = [z.split("|") for z in L]; assert all(len(z) == 4 for z in Z); o = [z for z in Z if z[3] == "O"]
 if __name__ == "__main__":

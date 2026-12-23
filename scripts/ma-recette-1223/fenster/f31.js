@@ -1,0 +1,3 @@
+const s = S.k, p = s.page, st = async (n) => { await p.waitForTimeout(1200); await s.bild("./" + n + ".jpg"); };
+await p.locator("[data-anker=sakra-mappe-zu-oeffnen]").first().click(); await p.waitForTimeout(3000); await st("dok-auf"); log((await p.evaluate(() => document.body.innerText)).replace(/\n+/g, " | ").slice(0, 2500));
+log(await p.evaluate(() => [...document.querySelectorAll("button,input,canvas")].filter((e) => e.checkVisibility()).map((e) => e.tagName + ":" + (e.innerText || e.placeholder || e.getAttribute("aria-label") || e.type || "").slice(0, 40) + (e.disabled ? " (gris)" : "") + (e.dataset.anker ? " @" + e.dataset.anker : "")))); log(await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth])); log(s.http4, s.konsole.slice(-3));
