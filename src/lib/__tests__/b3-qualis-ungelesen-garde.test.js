@@ -96,6 +96,10 @@ const ERLAUBT = {
   // K1, 22.12 (planspiel:ville_module_planung_1222) : `kv(clé, [])` lit par sGetStand et LÈVE NichtGelesen quand la lecture est tombée
   // (`r.gefallen`) ; `[]` n'est rendu que pour une clé LUE et vide. Vérifié plus bas dans son texte.
   "modules/planspiel1215/host/plan1222/ville-module-planung/quellen.js": ["lecture-repli-liste-vide"],
+  // S1-FRAGEN, 23.12 : `kv(clé, [])` est `schluesselLesen`, qui rend `null` quand la lecture est tombée ou pas fraîche ; `[]` seulement pour une
+  // clé LUE et vide. Vérifié plus bas dans son texte.
+  "modules/assistent/wissen/fragen-quellen/mitarbeiter.js": ["lecture-repli-liste-vide"],
+  "modules/assistent/wissen/fragen-quellen/projekte.js": ["lecture-repli-liste-vide"],
 };
 
 const quelltexte = () => {
@@ -312,6 +316,8 @@ describe("GARDE · B3 — aucune lecture de state:qualis ne transforme « pas lu
     }
     expect(fehler, fehler.join("\n")).toEqual([]);
     expect(dateien.find((d) => d.rel === "modules/planspiel1215/host/plan1222/ville-module-planung/quellen.js").text).toContain("if (!r || r.gefallen) throw new NichtGelesen(WORT[key] || key);\n    const v = r.wert == null ? leer : r.wert;");
+    expect(dateien.find((d) => d.rel === "modules/statistik/baustellenKosten1222.js").text).toContain("const v = await sGet(k, null); return !frischGelesen(k) || leseFehlerFuer(k) ? null : v ?? leer;");
+    expect(dateien.find((d) => d.rel === "modules/assistent/wissen/fragen-quellen/grund.js").text).toContain("return schluesselLesen(k, leer);");
   });
 
   it("chaque exception écrite est RÉELLE : elle sert encore (sinon on la retire)", () => {

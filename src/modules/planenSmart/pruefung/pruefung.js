@@ -4,7 +4,7 @@
 //  Le montant d'UNE personne ne sort jamais d'ici : seulement des heures, des jours, des noms, et la somme du mois que l'écran montre déjà.
 //  Une source absente se dit (« hier nicht gelesen »), jamais un zéro.
 // ============================================================
-import { clean } from "../../../lib/format.js";
+import { clean, euro } from "../../../lib/format.js";
 import { normalisieren } from "../../../lib/assistent/lesehilfe.js";
 import { PRUEF_URSACHE, pruefGruppen, gemischteStunden, lohnZeilenAus, lohnAnomalien, pruefPunkte } from "../../lohn/pruefassistent.js";
 import { personenIm } from "../gemeinsam/namen.js";
@@ -125,7 +125,7 @@ export function pruefAntwort(frage, welt) {
   if (/\bsimulier|\bohne die offenen\b/.test(n)) {
     const o = ohneOffene({ res, zeilen, punkte }); if (!o) return antwort("Der Lohn dieses Monats ist hier nicht gelesen.");
     const s = summe(res);
-    return antwort("Der Monat ohne die offenen Punkte", [{ text: `Brutto gesamt: ${zahl(s.brutto)} € → ${zahl(o.brutto)} €` }, { text: `Stunden: ${zahl(s.stunden)} h → ${zahl(o.stunden)} h` }, { text: `Herausgenommen: ${o.schichten} Schichten${o.personen.length ? ` (${o.personen.join(", ")})` : ""}` }, ...(o.ohneSatz ? [{ text: `${o.ohneSatz} Personen ohne Stundensatz bleiben mit 0 € drin: ihr Betrag ist noch nicht berechenbar.` }] : [])], { hinweis: "Nur durchgerechnet. Am Lohn ändert sich nichts. Zuschläge auf den ganzen Monat sind nicht neu verteilt." });
+    return antwort("Der Monat ohne die offenen Punkte", [{ text: `Brutto gesamt: ${euro(s.brutto)} → ${euro(o.brutto)}` }, { text: `Stunden: ${zahl(s.stunden)} h → ${zahl(o.stunden)} h` }, { text: `Herausgenommen: ${o.schichten} Schichten${o.personen.length ? ` (${o.personen.join(", ")})` : ""}` }, ...(o.ohneSatz ? [{ text: `${o.ohneSatz} Personen ohne Stundensatz bleiben mit 0 € drin: ihr Betrag ist noch nicht berechenbar.` }] : [])], { hinweis: "Nur durchgerechnet. Am Lohn ändert sich nichts. Zuschläge auf den ganzen Monat sind nicht neu verteilt." });
   }
   if (/\buberstunden|\bueberstunden/.test(n)) {
     if (!res) return antwort("Der Lohn dieses Monats ist hier nicht gelesen.");
