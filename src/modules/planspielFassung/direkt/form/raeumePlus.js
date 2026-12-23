@@ -15,6 +15,8 @@ const plus = (n) => (n > 0 ? '+' : '') + euro(n)
 const raum = (id, name, moebel, text, leer) => ({ id, name, moebel, text, leer })
 /** Name der Baustelle → ihre Kennung in der Stadt: die Zeile führt dorthin. */
 const linkVon = (baustellen) => { const m = new Map(L(baustellen).map((b) => [String(b.name).trim().toLowerCase(), 'baustelle:' + b.id])); return (...n) => [...new Set(n.flat().map((x) => m.get(String(x || '').trim().toLowerCase())).filter(Boolean))] }
+/** Den ganzen Verlauf liest nicht jedes Profil (Regel des Servers): dann heißt leer nicht « keine Entscheidung ». */
+const NUR = ' Du siehst hier, was dein Profil im Verlauf lesen darf.', NUR_LEER = 'Für dein Profil ist hier keine Entscheidung sichtbar.'
 const mehrSatz = (n) => (n > 0 ? ` ${zahl(n, 'weitere Zeile ist', 'weitere Zeilen sind')} gezählt, aber nicht gezeigt.` : '')
 
 /* Finanzen: eine Zeile je Projekt, ihre sechs Schritte als Weg. Über Budget und Defizit zuerst. */
@@ -80,7 +82,7 @@ export function eingetroffenRaum({ bilanz: B, baustellen = [] }) {
 }
 
 const URTEIL = { offen: ['ohne', 'kommt noch'], gehalten: ['ohne', 'gehalten'], teilweise: ['ohne', 'zum Teil gehalten'], nicht: ['ohne', 'nicht gehalten'], ohne: ['ohne', 'nicht vergleichbar'] }, REIHE = ['nicht', 'teilweise', 'offen', 'gehalten', 'ohne']
-export function versprochenRaum({ versprechen: v, tage }) {
+export function versprochenRaum({ versprechen: v, tage, teil = false }) {
   const kopf = raum('versprochen', 'Versprochen und gehalten', 'runde', `Übernommene Entscheidungen der letzten ${tage} Tage: versprochene Stunden gegen das, was nach der Schicht gearbeitet war. Auch anderes kann gewirkt haben: Der Vergleich zeigt das Ergebnis, nicht die Ursache.`, '')
   if (!v) return { stufen: [{ ...kopf, leer: NG }], objekte: [] }
   const l = [...v.faelle].sort((a, b) => REIHE.indexOf(a.urteil) - REIHE.indexOf(b.urteil) || (b.ts || 0) - (a.ts || 0))   // garde:null-ok tri seulement
@@ -90,12 +92,12 @@ export function versprochenRaum({ versprechen: v, tage }) {
       fuenf: { geplant: f.versprochen == null ? 'Keine Stunden versprochen' : `${minutenText(f.versprochen)} weniger verloren`, getan: f.urteil === 'offen' ? `Noch offen bis ${zeitText(f.bis)}` : f.verloren == null ? 'Nicht gelesen' : f.verloren ? `${minutenText(f.verloren)} von ${minutenText(f.minuten)} gingen verloren` : f.grund || `Alle ${minutenText(f.minuten)} wurden gearbeitet`,
         beweise: L(f.wo).join('. ') || 'Schicht nicht gespeichert', fehlt: f.grund || (f.urteil === 'offen' ? 'Das Ende der Schicht' : 'Nichts'), geste: 'Nichts zu tun' } } })
   const lehre = v.lehren.slice(0, 2).map((x) => ` ${x.satz} ${x.vorschlag}`).join('')
-  return { stufen: [{ ...kopf, text: kopf.text + lehre + (v.unvollstaendig ? ' Der Verlauf ist nicht vollständig gelesen.' : '') + mehrSatz(l.length - ZEILEN), leer: 'In dieser Zeit wurde keine Entscheidung zu einer Schicht übernommen.' }], objekte }
+  return { stufen: [{ ...kopf, text: kopf.text + lehre + (v.unvollstaendig ? ' Der Verlauf ist nicht vollständig gelesen.' : '') + (teil && l.length ? NUR : '') + mehrSatz(l.length - ZEILEN), leer: teil ? NUR_LEER : 'In dieser Zeit wurde keine Entscheidung zu einer Schicht übernommen.' }], objekte }
 }
 
 /* Zwilling: jede entschiedene Schicht mit ihren sieben Schritten, jeder nach SEINER Quelle (ville-passation/wirkung.js, AU-8.7). Eine gelungene Eingabe beweist nur sich selbst. */
 const SCHRITT = { fertig: 'ja', hier: 'offen', offen: 'offen', fehlt: 'nein', ungelesen: 'ohne' }
-export function schritteRaum({ faelle: F, baustellen = [] }) {
+export function schritteRaum({ faelle: F, baustellen = [], teil = false }) {
   const kopf = raum('entschieden', 'Entschieden', 'akten', 'Jede entschiedene Schicht von der Probe bis zum Nachweis, Schritt für Schritt.', '')
   if (!F) return { stufen: [{ ...kopf, leer: NG }], objekte: [] }
   const link = linkVon(baustellen), l = [...F.faelle].sort((a, b) => b.eng - a.eng)
@@ -105,7 +107,7 @@ export function schritteRaum({ faelle: F, baustellen = [] }) {
       weg: f.raeume.map((r) => ({ name: r.titel, text: r.text, zustand: SCHRITT[r.stand] || 'ohne' })),
       fuenf: { geplant: f.raeume[0].text, getan: f.raeume[1].text, beweise: f.raeume[5].text, fehlt: R ? [R.fehler.length && `Nicht gegangen: ${R.fehler.join(', ')}`, R.still.length && `Nicht begonnen: ${R.still.join(', ')}`].filter(Boolean).join('. ') || 'Nichts' : fehlt ? fehlt.text : 'Nichts', geste: R ? 'Den Rest der Entscheidung noch einmal ausführen' : jetzt ? `Als Nächstes: ${jetzt.titel}` : 'Nichts zu tun' } }
   })
-  return { stufen: [{ ...kopf, text: kopf.text + (F.ohneSchicht ? ` ${zahl(F.ohneSchicht, 'Entscheidung nennt', 'Entscheidungen nennen')} keine Schicht.` : '') + mehrSatz(l.length - ZEILEN), leer: 'In den letzten Tagen wurde keine Schicht entschieden.' }], objekte }
+  return { stufen: [{ ...kopf, text: kopf.text + (F.ohneSchicht ? ` ${zahl(F.ohneSchicht, 'Entscheidung nennt', 'Entscheidungen nennen')} keine Schicht.` : '') + (teil && l.length ? NUR : '') + mehrSatz(l.length - ZEILEN), leer: teil ? NUR_LEER : 'In den letzten Tagen wurde keine Schicht entschieden.' }], objekte }
 }
 
 /* Geschäftsführung: Kritisches einer abwesenden Person geht direkt an die Leitung (ville-passation/traeger.js#eilige, AU-10.C11). Der Vorgang bleibt bei EINEM Träger. */

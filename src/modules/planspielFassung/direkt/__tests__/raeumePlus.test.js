@@ -92,3 +92,11 @@ describe('der Teil', () => {
   }, 30000)
   it('acht Wochen mit 200 Schichten am Tag rechnen in kurzer Zeit', () => { const L = welt(10, 199), t = performance.now(); bilanz(L, geschlosseneWochen(L, JETZT).slice(0, 8), JETZT); expect(performance.now() - t).toBeLessThan(5000) }, 60000)
 })
+
+describe('ein Profil, das den Verlauf nur zum Teil liest', () => {
+  it('leer heißt « nicht sichtbar », nie « keine Entscheidung » ; die Leitung liest den Satz von vorher', () => {
+    const v = { faelle: [], lehren: [] }, F = { faelle: [], ohneSchicht: 0 }
+    for (const r of [versprochenRaum({ versprechen: v, tage: 28, teil: true }), schritteRaum({ faelle: F, teil: true })]) expect(r.stufen[0].leer).toBe('Für dein Profil ist hier keine Entscheidung sichtbar.')
+    expect(versprochenRaum({ versprechen: v, tage: 28 }).stufen[0].leer).toMatch(/keine Entscheidung zu einer Schicht/); expect(schritteRaum({ faelle: F }).stufen[0].leer).toMatch(/keine Schicht entschieden/)
+  })
+})

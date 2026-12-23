@@ -8,7 +8,7 @@
 import { bank, KEY, BILD, AUS, arg, q, soll, kat, stufe, hinein, rot, rotPlus } from "./saat.mjs";
 try {
   { const s = await bank.sitzung({ drole: "chefin", breite: 1440 }); const wie = await hinein(s, "ap.netz"); await s.ruhig(8000); soll("clé AUS : le lieu s'ouvre, rien de K7", !!(await s.page.$(".pli")) && !(await s.page.$(".va")), wie); await s.zu(); }
-  await bank.kartePosen([KEY, BILD], []);
+  await bank.kartePosen([KEY, BILD], ["planspiel:fassung_1223"]);
   for (const breite of [1440, 390]) {
     await q("update public.zwilling_regler_verlauf set am = am - interval '40 days' where art = 'autonomie' and am > now() - interval '28 days'");   // chaque largeur repart à neuf : une action qu'on vient de régler n'est plus proposée sans mesure nouvelle
     const s = await bank.sitzung({ drole: "chefin", breite, skala: breite === 390 ? 2 : 1 }), p = s.page, wie = await hinein(s, "ap.netz");

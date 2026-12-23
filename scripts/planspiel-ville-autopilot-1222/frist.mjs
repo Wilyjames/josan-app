@@ -3,7 +3,7 @@
 // le même état ; puis une Frist qui finit pendant qu'on regarde.   node scripts/planspiel-ville-autopilot-1222/frist.mjs --karte <CLES….tsv> [--aus <captures>]
 import { bank, KEY, AUS, q, soll, hinein, uuid, rot, rotPlus } from "./saat.mjs";
 try {
-  await bank.kartePosen([KEY, "planspiel:plan_konzept_1222", "planspiel:innen_modell_1222"], []); await q("update public.netz_motor_aktionen set faellig_ab = now() - interval '8 days', erstellt_am = now() - interval '9 days' where zustand = 'wartet'");
+  await bank.kartePosen([KEY, "planspiel:plan_konzept_1222", "planspiel:innen_modell_1222"], ["planspiel:fassung_1223"]); await q("update public.netz_motor_aktionen set faellig_ab = now() - interval '8 days', erstellt_am = now() - interval '9 days' where zustand = 'wartet'");
   const lies = (p) => p.evaluate(() => ({ knopf: document.querySelector('[data-geste="motor-reiter-einspruch"]')?.textContent, satz: (document.body.textContent.match(/\d+ in der Einspruchsfrist/) || [null])[0], netz: [...document.querySelectorAll('.va .gb-schild[data-oid^="einspruch|netz"]')].map((x) => x.textContent), gerade: document.querySelector(".va-gerade")?.textContent }));
   for (const breite of [390, 1440]) {
     const s = await bank.sitzung({ drole: "chefin", breite, skala: breite === 390 ? 2 : 1 }), p = s.page; await hinein(s, "org.haende"); await p.waitForSelector(".va-gerade", { timeout: 30000 }); await s.ruhig(8000);
