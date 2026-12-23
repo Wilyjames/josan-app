@@ -20,9 +20,9 @@
      "Inventaire des commandes métier (befehlDefinieren) : schichtAendern (bereich plan, droit rechte.fehler('plan', drole, overrides), écrit via le callback schreiben(week) l.57 = writeWeek KV de l'hôte, impact « re-confirmer », invalide bestaetigung/unbestaetigt), durchfuehrungAbschliessen (durchfuehrung, surcharges seulement sous le Schalter, korrekturKontext mois clos, écrit durchfuehrungRepository.setzen l.82), fahrgemeinschaftBestaetigen (fahrgemeinschaftenRepository.bestaetigen l.104), tankAnfrageEinreichen (rechte=OHNE : aucun contrôle de profil, kraftstoffRepository.einreichen l.129), materialAusgeben (material + overrides, materialRepository.bewegungBuchen l.151), début de unterkunftZuordnen (unterkunftRepository.belegen l.176, impacts coût/capacité/lit double). Verlauf et cloches déclarés OHNE (faits par les repositories). Toutes les écritures sont citées dans D1."
     ],
     [
-     190,
+     191,
      375,
-     "Suite : unterkunftZuordnen (impact haus_doppelt = double loyer), nachtragEinreichen (bereich nachtrag ; genehmigt/abgelehnt exigent nachtrag_entscheiden ; motif obligatoire pour abgelehnt/storniert, transition jugée sur le statut du magasin relu via projekteRepository.nachtraege, Rechnungs-Nr. pour abgerechnet, Mengen genehmigt ≥0 ; écrit projekteRepository.nachtragStatus l.255), kostenZuordnen (kosten ; transporte datum/drole/kategorie aux gardes du repository ; statistikRepository.zuordnungSetzen l.311), entscheidungUmsetzen (entscheidung ; refuse de poser « Wirkung bestätigt/Ohne Wirkung » ; entscheidungRepository.statusSetzen l.344), fahrgemeinschaftAblehnen (motif obligatoire ; fahrgemeinschaftenRepository.ablehnen l.370) ; en fin de ligne 375 le Schalter durchfuehrung.befehl_ueberschreibungen. Incohérence : seules plan/material (et durchfuehrung sous Schalter) passent les surcharges de droits (overrides) à rechte.fehler ; fahrgemeinschaft, unterkunft, nachtrag, kosten, entscheidung les ignorent alors que l'écran peut les appliquer. Toutes les écritures citées dans D1."
+     "Suite : unterkunftZuordnen (impact haus_doppelt = double loyer), nachtragEinreichen (bereich nachtrag ; genehmigt/abgelehnt exigent nachtrag_entscheiden ; motif obligatoire pour abgelehnt/storniert, transition jugée sur le statut du magasin relu via projekteRepository.nachtraege, Rechnungs-Nr. pour abgerechnet, Mengen genehmigt ≥0 ; écrit projekteRepository.nachtragStatus l.255), kostenZuordnen (kosten ; transporte datum/drole/kategorie aux gardes du repository ; statistikRepository.zuordnungSetzen l.311), entscheidungUmsetzen (entscheidung ; refuse de poser « Wirkung bestätigt/Ohne Wirkung » ; entscheidungRepository.statusSetzen l.344), fahrgemeinschaftAblehnen (motif obligatoire ; fahrgemeinschaftenRepository.ablehnen l.370) ; en fin de ligne 375 le Schalter durchfuehrung.befehl_ueberschreibungen. Incohérence : seules plan/material (et durchfuehrung sous Schalter) passent les surcharges de droits (overrides) à rechte.fehler ; fahrgemeinschaft, unterkunft, nachtrag, kosten, entscheidung les ignorent alors que l'écran peut les appliquer. Toutes les écritures citées dans D1. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -112,7 +112,7 @@
     [
      500,
      657,
-     "Section « Warum » (barème : part % ou « nicht begrenzt », poids par unité, emplacement BaremEditor), onglet « Wirkung » sous r36An (WirkungsRang qui reçoit onEinplanen/pruefe/nurLesen, et LehrenNebenan), section « Bedarf » : états rechnet/« Nicht gelesen »/« Kein Bedarf für diesen Zeitraum gefunden », tableau KW/Funktion/Bestätigter Bedarf/Mobilisierbare Kapazität/Defizit avec le détail dépliable des exclus et incertains (AUSNAHME_WORT) et la formation. Aucune écriture, aucun signal ; lecture seule de valeurs déjà calculées. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, l'hôte donne `machbar` et useTagUrteile juge les candidats (véhicule, trajet, lit) ; qui ne peut pas venir sort de la liste et sa raison se lit dessous (KommtNicht) ; AUS, machbar = null, la liste d'hier. Aucune écriture nouvelle, onEinplanen reste le seul geste."
+     "Section « Warum » (barème : part % ou « nicht begrenzt », poids par unité, emplacement BaremEditor), onglet « Wirkung » sous r36An (WirkungsRang qui reçoit onEinplanen/pruefe/nurLesen, et LehrenNebenan), section « Bedarf » : états rechnet/« Nicht gelesen »/« Kein Bedarf für diesen Zeitraum gefunden », tableau KW/Funktion/Bestätigter Bedarf/Mobilisierbare Kapazität/Defizit avec le détail dépliable des exclus et incertains (AUSNAHME_WORT) et la formation. Aucune écriture, aucun signal ; lecture seule de valeurs déjà calculées. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, l'hôte donne `machbar` et useTagUrteile juge les candidats (véhicule, trajet, lit) ; qui ne peut pas venir sort de la liste et sa raison se lit dessous (KommtNicht) ; AUS, machbar = null, la liste d'hier. Aucune écriture nouvelle, onEinplanen reste le seul geste. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -242,7 +242,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/NachweisPanel.jsx": {
-   "lignes": 708,
+   "lignes": 709,
    "tranches": [
     [
      1,
@@ -257,11 +257,11 @@
     [
      361,
      540,
-     "Par ligne de matériel : statusSetzen l.361 (planStatusSetzen par article ou materialStatusSetzen par indice) déclenché par « Status setzen », les puces de statut (MATERIAL_STATI, HAUS_STATI et déjà employés, multi-statut), « ohne Status », « Eigener Status » + « Hinzufügen » ; retrait « ✕ » l.469 (materialEntfernen, seulement pour une ligne saisie ici). Affiche la colonne du gabarit, « nicht bestimmbar », « von der Einsatzleitung gesetzt ». Section « Team des Tages » : explication, état vide, en-têtes Mitarbeiter/Sakra/Buchstabe/Personalnummer, calcul schreibPlatz (p.index obligatoire) et lettre buchstabeFuer. Écritures citées D1 (l.361/469). Défaut mineur : les lignes du tableau matériel gardent key={i} (l.365) alors que le correctif S124-4 a fait des clés stables pour le sélecteur."
+     "Par ligne de matériel : statusSetzen l.361 (planStatusSetzen par article ou materialStatusSetzen par indice) déclenché par « Status setzen », les puces de statut (MATERIAL_STATI, HAUS_STATI et déjà employés, multi-statut), « ohne Status », « Eigener Status » + « Hinzufügen » ; retrait « ✕ » l.469 (materialEntfernen, seulement pour une ligne saisie ici). Affiche la colonne du gabarit, « nicht bestimmbar », « von der Einsatzleitung gesetzt ». Section « Team des Tages » : explication, état vide, en-têtes Mitarbeiter/Sakra/Buchstabe/Personalnummer, calcul schreibPlatz (p.index obligatoire) et lettre buchstabeFuer. Écritures citées D1 (l.361/469). Défaut mineur : les lignes du tableau matériel gardent key={i} (l.365) alors que le correctif S124-4 a fait des clés stables pour le sélecteur. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      541,
-     708,
+     709,
      "Ligne d'équipe : bouton Sakra « wählen »/« Sakra » l.554 (sakraSetzen sur lnw), pastille « Vorschlag », champ Buchstabe l.583 (onPersonAendern(schreibPlatz,{lnwBuchstabe}) écrit à chaque frappe, fermé sans p.index), Personalnummer en lecture seule. Section « Meldung der Sakra » : quantité gemeldet par article au commit l.629 (gemeldetSetzen) et « Bemerkung für den Nachweis » l.640 (bemerkungLnwSetzen). Section « So steht es auf dem Nachweis » : manques, Vorlage/Auftragnehmer/Auftraggeber, ligne d'aperçu (pause « nicht gemessen »), rappel que Nachweis-Nr. et signatures restent vides. Écritures citées D1. Incohérence : en lecture seule le bouton Sakra dit toujours « Dieser Monat ist abgeschlossen » (l.553) même si la lecture seule vient du profil."
     ]
    ]
@@ -345,7 +345,7 @@
  "manques": [
   {
    "ort": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:196",
-   "ecrit": "rpc:zwilling_fakten_melden (via useSinnMelden → assistentAbgleichen → assistentMelden, src/modules/zwillingZustand/laden.js:48)",
+   "ecrit": "rpc:zwilling_fakten_melden (via useSinnMelden → assistentAbgleichen → assistentMelden, src/modules/zwillingZustand/laden.js:56)",
    "ecran": "Einsatztabelle › Planungs-Assistent (panneau ouvert sur un jour)",
    "bouton": null,
    "profil": "einsatzleiter",

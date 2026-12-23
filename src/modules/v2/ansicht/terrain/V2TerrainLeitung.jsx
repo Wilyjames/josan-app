@@ -49,7 +49,7 @@ export function TerrainLeitungKarten({ karten, kopie = false, online = true, onG
         <div className="v2t-kopf"><h3>{tt("Heute auf den Baustellen")}</h3>{n ? <span className="v2t-stand">{tt(n)}</span> : null}</div>
         {!online ? <p className="v2t-netz" role="status" data-v2t-offline="">{tt("Offline · letzter Stand, Verdikte nicht neu berechnet")}</p> : null}
         {kopie ? <KopieBand /> : null}{nichtGelesen ? <p className="v2e-chip" role="status" data-v2-arbeitsstand="nicht_gelesen" data-gelesen="nein">{tt("Wochenplan")}: {tt(laedt ? "wird geladen …" : "nicht gelesen")}</p> : <ArbeitsstandMarke stand={kopie ? "kopie" : "real"} />}
-        {nichtGelesen ? <p className="v2e-leise" data-v2t-nicht-gelesen="">{tt("Wochenplan nicht gelesen: keine Aussage über die Einsätze von heute.")}</p> : karten.leer ? <p className="v2e-leise" data-v2t-leer="">{tt("Heute ist kein Einsatz mit Pflichtteam geplant.")}</p> : (
+        {nichtGelesen ? laedt ? null : <p className="v2e-leise" data-v2t-nicht-gelesen="">{tt("Wochenplan nicht gelesen: keine Aussage über die Einsätze von heute.")}</p> : karten.leer ? <p className="v2e-leise" data-v2t-leer="">{tt("Heute ist kein Einsatz mit Pflichtteam geplant.")}</p> : (
           <div className="v2t-karten">
             {karten.karten.map((k) => (
               <article key={k.id} className="v2t-vk" data-zustand={k.zustand} data-verdikt-karte={k.id}>

@@ -17,7 +17,7 @@ const MIG = "supabase/migrations/20261217120400_vernetzung_auftraege.sql";
 const INV = "supabase/rollback/20261217120400_vernetzung_auftraege_inverse.sql";
 // RACCORD C1 (19.12) : migrations qui ajoutent des portes zwilling_auftrag_* sur la table et vernetzung_auftrag_schritt de
 // 120400 — défaites avant son inverse, reposées après (ajout de liste, assertions inchangées). Ordre : la plus récente d'abord.
-const NACHFOLGER = ["20261223462000_vernetzung_wer_hat_ja_gesagt", "20261223213000_zwilling_stopp_haelt", "20261223211000_zwilling_auftrag_unklar", "20261223205000_zwilling_auftrag_einmal", "20261218581000_vernetzung_rueckgaengig_reservieren"];   // la dernière posée d'abord (Z5 1223 : réserver avant d'exécuter)
+const NACHFOLGER = ["20261223462000_vernetzung_wer_hat_ja_gesagt", "20261223205000_zwilling_auftrag_einmal", "20261218581000_vernetzung_rueckgaengig_reservieren"];   // la dernière posée d'abord (Z5 1223 : réserver avant d'exécuter)
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const J = (x) => JSON.stringify(x);
 let db;

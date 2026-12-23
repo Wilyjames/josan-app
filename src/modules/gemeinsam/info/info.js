@@ -1,5 +1,6 @@
 // INFO-STANDARD (ordre du Chef, 23.12.2026) — UNE information qui sert : les sept réponses, l'ordre, les groupes. PUR : ni lecture, ni horloge.
 // Un « Punkt » : { id, gruppe: "jetzt"|"heute"|"woche"|"spaeter", was, wen, seit, bis, warum, folge, tun: { text, dran, ziel }, woher,
+//                  ueberfaellig: true (la date de `seit` est l'échéance dépassée : « überfällig seit … », `bis` ne se redit pas),
 //                  stunden, personen, bisZeit (ISO, pour l'ordre), anzahl, einheit, eintraege: [{ id, text, ziel }], ergaenzen: { <champ>: { text, ziel } } }
 // Tous les textes arrivent faits. Ce que l'app ne sait pas reste vide : la ligne le dit avec les mots de FEHLT, jamais une case vide.
 export const GRUPPEN = Object.freeze([["jetzt", "Passiert gerade"], ["heute", "Heute noch zu retten"], ["woche", "Diese Woche"], ["spaeter", "Später"]]);
@@ -11,15 +12,15 @@ export const VIELE = 12;
 const T = (x) => String(x ?? "").replace(/\s+/g, " ").trim();
 /** Une date ISO oubliée dans un texte se lit TT.MM.JJJJ. */
 export const deDatum = (t) => T(t).replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, "$3.$2.$1");
-const mit = (wort, x) => { const t = deDatum(x); return !t ? "" : /^(seit|bis|ab|vor|heute|morgen|gestern|überfällig|letzte)\b/i.test(t) ? t : `${wort} ${t}`; };
+const mit = (wort, x) => { const t = deDatum(x); return !t ? "" : /^(seit|bis|ab|vor|überfällig|letzte)(?=\s|$)/i.test(t) ? t : `${wort} ${t}`; };
 
 /** Les sept réponses, prêtes à écrire : { was, kurz, folge, antworten: [{ frage, text, da, ergaenzen }], fehlt: [champs] } */
 export function antworten(p) {
-  const tun = (p && p.tun) || {}, e = (p && p.ergaenzen) || {}, seit = mit("seit", p.seit), bis = mit("bis", p.bis), feld = (k) => deDatum(p[k]);
-  const zeit = [seit || FEHLT.seit, bis || FEHLT.bis], dran = T(tun.dran), schritt = deDatum(tun.text);
+  const tun = (p && p.tun) || {}, e = (p && p.ergaenzen) || {}, seit = `${p.ueberfaellig && T(p.seit) ? "überfällig " : ""}${mit("seit", p.seit)}`, bis = p.ueberfaellig && T(p.seit) ? null : mit("bis", p.bis), feld = (k) => deDatum(p[k]);
+  const zeit = [seit || FEHLT.seit, ...(bis === null ? [] : [bis || FEHLT.bis])], dran = T(tun.dran), schritt = deDatum(tun.text);
   const wert = { wen: feld("wen"), warum: feld("warum"), folge: feld("folge"), woher: feld("woher"), zeit: zeit.join(", "), tun: `${schritt || FEHLT.tun} · ${dran ? `dran: ${dran}` : FEHLT.dran}` };
-  const fehlt = [...["was", "wen", "warum", "folge", "woher"].filter((k) => !feld(k)), ...(seit ? [] : ["seit"]), ...(bis ? [] : ["bis"]), ...(schritt ? [] : ["tun"]), ...(dran ? [] : ["dran"])];
-  const da = { zeit: !!(seit && bis), tun: !!(schritt && dran) }, felder = { zeit: ["seit", "bis"], tun: ["tun", "dran"] };
+  const fehlt = [...["was", "wen", "warum", "folge", "woher"].filter((k) => !feld(k)), ...(seit ? [] : ["seit"]), ...(bis || bis === null ? [] : ["bis"]), ...(schritt ? [] : ["tun"]), ...(dran ? [] : ["dran"])];
+  const da = { zeit: !!(seit && (bis || bis === null)), tun: !!(schritt && dran) }, felder = { zeit: ["seit", "bis"], tun: ["tun", "dran"] };
   return { was: feld("was") || FEHLT.was, kurz: [seit, bis].filter(Boolean).join(", ") || "Zeit nicht eingetragen", folge: feld("folge") || FEHLT.folge, folgeDa: !!feld("folge"), fehlt,
     antworten: FRAGEN.map(([k, frage]) => ({ k, frage, text: wert[k] || FEHLT[k], da: k in da ? da[k] : !!wert[k], ergaenzen: (felder[k] || [k]).filter((f) => fehlt.includes(f)).map((f) => e[f]).find(Boolean) || null })) };
 }

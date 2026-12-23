@@ -1,0 +1,29 @@
+/* INFO-STANDARD · la tafel de tête d'un module (K11). Jetons de la maison, 1px pour la seule ligne. */
+.rt{display:grid;gap:var(--sp-3);min-width:0}
+.rt p,.rt h3,.rt ul,.rt dl{margin:0;padding:0}
+.rt ul{list-style:none;display:grid;min-width:0}
+.rt-satz{font-size:var(--fs-lg);font-weight:700;line-height:1.4;color:var(--tinte);overflow-wrap:anywhere}
+.rt-hinweis{color:var(--tx-muted);font-size:var(--fs-sm)}
+.rt-gruppe h3{font-size:var(--fs-sm);font-weight:700;color:var(--tx-muted);padding-bottom:var(--sp-1)}
+.rt-punkt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-1) var(--sp-4);align-items:center;padding:var(--sp-3) 0;border-top:1px solid var(--linie-weich);min-width:0}
+.rt-text{display:grid;gap:.125rem;padding-left:var(--sp-4);position:relative;min-width:0}
+.rt-text::before{content:"";position:absolute;left:0;top:.45em;width:.5rem;height:.5rem;border-radius:50%;background:var(--st-warn)}
+.rt-punkt[data-ton=rot] .rt-text::before{background:var(--st-gefahr)}
+.rt-text b{font-size:var(--fs-md);line-height:1.35;overflow-wrap:anywhere}
+.rt-text span{font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body);overflow-wrap:anywhere}
+.rt-akt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);justify-content:flex-end}
+.rt-akt button,.rt-alle{min-height:var(--tap)}
+.rt-zahl{font-size:var(--fs-sm);font-weight:600}
+.rt-alle{justify-self:start}
+.rt-liste,.rt-fragen{grid-column:1/-1;font-size:var(--fs-sm);padding-left:var(--sp-4);min-width:0}
+.rt-liste li{display:flex;flex-wrap:wrap;gap:.125rem var(--sp-4);padding:var(--sp-1) 0;border-top:1px solid var(--linie-weich)}
+.rt-liste li span:first-child{font-weight:600;min-width:7rem}
+.rt-liste li{align-items:center}
+.rt-liste li span:last-of-type{margin-left:auto;font-variant-numeric:tabular-nums}
+.rt-liste li .linkbtn{min-height:var(--tap)}
+.rt-summe{padding-top:var(--sp-2)!important;font-weight:700;border-top:1px solid var(--linie-weich)}
+.rt-fragen{display:grid;gap:var(--sp-1)}
+.rt-fragen>div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:var(--sp-3)}
+.rt-fragen dt{color:var(--tx-muted)}
+.rt-fragen dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:640px){.rt{padding:var(--sp-3)}.rt-punkt{grid-template-columns:minmax(0,1fr);gap:var(--sp-2)}.rt-akt{justify-content:flex-start;gap:var(--sp-2) var(--sp-3);padding-left:var(--sp-4)}.rt.rt .rt-akt button{font-size:var(--fs-sm);padding-inline:var(--sp-3)}.rt.rt .rt-akt .linkbtn{padding-inline:0}.rt.rt.rt.rt button.linkbtn{border:0;background:none;box-shadow:none}.rt-liste li:has(.linkbtn){display:grid;grid-template-columns:minmax(0,1fr) auto}.rt-liste li:has(.linkbtn) span{grid-column:1;margin-left:0}.rt-liste li .linkbtn{grid-column:2;grid-row:1/span 4}.rt-fragen>div{grid-template-columns:minmax(0,1fr);gap:0}}

@@ -352,7 +352,7 @@
     [
      1,
      39,
-     "Remise PSA à un MA sous psa:ausgabe_signatur_1130 ; droit d'écriture psaAusgabeSchreibrecht (psa.write) ; buchenRuf = verwaltungRepository.psaArtikelAusgabeBuchen l.30 (sortie de stock) sous psa:ausgabe_storno_bestand_1201 ; lecture des remises psa_ausgaben au montage."
+     "Remise PSA à un MA sous psa:ausgabe_signatur_1130 ; droit d'écriture psaAusgabeSchreibrecht (psa.write) ; buchenRuf = verwaltungRepository.psaArtikelAusgabeBuchen l.30 (sortie de stock) sous psa:ausgabe_storno_bestand_1201 ; lecture des remises psa_ausgaben au montage. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      40,
@@ -362,12 +362,12 @@
     [
      82,
      137,
-     "Rendu : liste des 50 dernières remises (Unterschrift fehlt / unterschrieben / storniert + motif), formulaire MA/Artikel/Menge/Datum, boutons ＋ Ausgabe l.89 et Speichern l.118 (seulement avec psa.write)."
+     "Rendu : liste des 50 dernières remises (Unterschrift fehlt / unterschrieben / storniert + motif), formulaire MA/Artikel/Menge/Datum, boutons ＋ Ausgabe l.89 et Speichern l.118 (seulement avec psa.write). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      138,
      165,
-     "BestandVorher : stock avant enregistrement et avertissement s'il ne suffit pas ; StornoKnoepfe : Stornieren (non signée), refus dit (signée), « Bestand zurückbuchen » l.157."
+     "BestandVorher : stock avant enregistrement et avertissement s'il ne suffit pas ; StornoKnoepfe : Stornieren (non signée), refus dit (signée), « Bestand zurückbuchen » l.157. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -417,7 +417,7 @@
     [
      49,
      75,
-     "Bandeau sous LU_SCHALTER.JAHRESWECHSEL : question frage puis boucle verwaltungRepository.urlaubJahrUebernehmen(m.id, jahr, wer, kontoOpts) l.61 compte par compte ; bouton l.70 désactivé tant que les Anträge (faits) ne sont pas lus, absent si wacheFehler."
+     "Bandeau sous LU_SCHALTER.JAHRESWECHSEL : question frage puis boucle verwaltungRepository.urlaubJahrUebernehmen(m.id, jahr, wer, kontoOpts) l.61 compte par compte ; bouton l.70 désactivé tant que les Anträge (faits) ne sont pas lus, absent si wacheFehler. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -432,7 +432,7 @@
    ]
   },
   "src/modules/verwaltung/einladung.js": {
-   "lignes": 63,
+   "lignes": 77,
    "tranches": [
     [
      1,
@@ -441,8 +441,8 @@
     ],
     [
      48,
-     63,
-     "adminMitFrist : course entre l'appel admin-accounts et un délai de 30 s qui rejette avec frist:true (l'écran relit la liste des comptes). Aucune écriture propre."
+     77,
+     "adminMitFrist : course entre l'appel admin-accounts et un délai de 30 s qui rejette avec frist:true (l'écran relit la liste des comptes). Aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -497,7 +497,7 @@
    ]
   },
   "src/modules/verwaltung/kontoOhneAkte1214.js": {
-   "lignes": 70,
+   "lignes": 73,
    "tranches": [
     [
      1,
@@ -506,8 +506,8 @@
     ],
     [
      46,
-     70,
-     "Lecture : supabase.functions.invoke('admin-accounts', {action:'list'}) l.51 et sGet app:stammdaten ; ne garde que les champs de la règle ; erreur → null. Lecture seule (la liste est un GET métier, pas une écriture)."
+     73,
+     "Lecture : supabase.functions.invoke('admin-accounts', {action:'list'}) l.51 et sGet app:stammdaten ; ne garde que les champs de la règle ; erreur → null. Lecture seule (la liste est un GET métier, pas une écriture). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -542,27 +542,27 @@
     [
      1,
      159,
-     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture."
+     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici."
     ],
     [
      160,
      359,
-     "AnfordernKnopf : garde useSchreibWache('verwaltung','dokumentAnfordern') l.176, frage puis vw.dokumentAnfordern l.198 ; DokumenteTab : Vorschau ablaufVorschau, useNachweisEreignisse + useDokumentAnfordernAuto l.239 ; montage : standardTypenSicherstellen l.246 puis DublettenZusammenfuehren l.247 et personalakteTrennen l.252 (pflegeErlaubt) ; radar « Wer ist nicht planbar » avec un bouton Anfordern par motif l.353."
+     "AnfordernKnopf : garde useSchreibWache('verwaltung','dokumentAnfordern') l.176, frage puis vw.dokumentAnfordern l.198 ; DokumenteTab : Vorschau ablaufVorschau, useNachweisEreignisse + useDokumentAnfordernAuto l.239 ; montage : standardTypenSicherstellen l.246 puis DublettenZusammenfuehren l.247 et personalakteTrennen l.252 (pflegeErlaubt) ; radar « Wer ist nicht planbar » avec un bouton Anfordern par motif l.353. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici."
     ],
     [
      360,
      543,
-     "Radar « Läuft demnächst ab » (Anfordern l.388), section Vorschau (dossiers, Schichten touchées, actions onVorschauAktion de l'hôte l.489), matrice, registre + PlansperreJeFunktion l.510, Unterlagenkasten MaDokumente l.536. Pas d'écriture propre hors boutons."
+     "Radar « Läuft demnächst ab » (Anfordern l.388), section Vorschau (dossiers, Schichten touchées, actions onVorschauAktion de l'hôte l.489), matrice, registre + PlansperreJeFunktion l.510, Unterlagenkasten MaDokumente l.536. Pas d'écriture propre hors boutons. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici."
     ],
     [
      544,
      645,
-     "MaDokUebersicht : matrice MA × type (exemplaire encore valable le plus tardif, statut recalculé chaque jour), ligne « angefragt gesperrt » ; seul geste : setMaId. Lecture."
+     "MaDokUebersicht : matrice MA × type (exemplaire encore valable le plus tardif, statut recalculé chaque jour), ligne « angefragt gesperrt » ; seul geste : setMaId. Lecture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici."
     ],
     [
      646,
      759,
-     "DokumentTypen : garde dokumentTypSpeichern l.674 ; speichern l.680 (verrou ref) ; pflichtUmschalten l.710 ; loeschen l.740 refuse avant le motif si le type est porté, sinon frage Grund ; bouton ＋ Typ l.750 ; texte du régime en vigueur (auch_fehlend / nur_abgelaufen)."
+     "DokumentTypen : garde dokumentTypSpeichern l.674 ; speichern l.680 (verrou ref) ; pflichtUmschalten l.710 ; loeschen l.740 refuse avant le motif si le type est porté, sinon frage Grund ; bouton ＋ Typ l.750 ; texte du régime en vigueur (auch_fehlend / nur_abgelaufen). · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici."
     ],
     [
      760,
@@ -617,7 +617,7 @@
     [
      1736,
      1792,
-     "UrlaubTab : gardes urlaubVorlageSetzen et urlaubkonto/urlaubSpeichern l.1742 ; lit state:antraege, state:buero, app:stammdaten (faits) ; belegtParMa ; vorlageWaehlen : saveFile l.1787 puis vw.urlaubVorlageSetzen l.1788."
+     "UrlaubTab : gardes urlaubVorlageSetzen et urlaubkonto/urlaubSpeichern l.1742 ; lit state:antraege, state:buero, app:stammdaten (faits) ; belegtParMa ; vorlageWaehlen : saveFile l.1787 puis vw.urlaubVorlageSetzen l.1788. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1793,
@@ -632,12 +632,12 @@
     [
      1907,
      2035,
-     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici)."
+     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2036,
      2133,
-     "LeseFehlerHinweis des faits ; UrlaubJahreswechselKnopf l.2040 ; tableau des comptes : édition ZahlFeld, Kontojahr, Hinweis U2, ✓ Speichern l.2101, ✎ l.2125 ; lecture repliée urlaubKontoAnzeige sans écriture."
+     "LeseFehlerHinweis des faits ; UrlaubJahreswechselKnopf l.2040 ; tableau des comptes : édition ZahlFeld, Kontojahr, Hinweis U2, ✓ Speichern l.2101, ✎ l.2125 ; lecture repliée urlaubKontoAnzeige sans écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2134,
@@ -652,22 +652,22 @@
     [
      2230,
      2372,
-     "loeschen → vw.kostenLoeschen l.2249 (motif) ; récap par catégorie ; Verpflegung je Baustelle ＋ l.2309 ; formulaire Kostenposition (Kategorie, Betrag, Datum, Verteilung, Baustelle, Fahrzeug, MA, Beleg) Speichern l.2369."
+     "loeschen → vw.kostenLoeschen l.2249 (motif) ; récap par catégorie ; Verpflegung je Baustelle ＋ l.2309 ; formulaire Kostenposition (Kategorie, Betrag, Datum, Verteilung, Baustelle, Fahrzeug, MA, Beleg) Speichern l.2369. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2373,
      2469,
-     "Tableau des positions (Zuordnung, Beleg, ✎/🗑 l.2401-2402), pied Gesamt ; corbeille → kostenWiederherstellen l.2454."
+     "Tableau des positions (Zuordnung, Beleg, ✎/🗑 l.2401-2402), pied Gesamt ; corbeille → kostenWiederherstellen l.2454. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2470,
      2558,
-     "MedizinischTab : garde dokumentSpeichern l.2475 ; oeffnen → vw.medizinischOeffnen l.2499 (accès journalisé) ; onFile saveFile l.2516 ; speichern → dokumentSpeichern l.2553 (MA et type obligatoires)."
+     "MedizinischTab : garde dokumentSpeichern l.2475 ; oeffnen → vw.medizinischOeffnen l.2499 (accès journalisé) ; onFile saveFile l.2516 ; speichern → dokumentSpeichern l.2553 (MA et type obligatoires). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2559,
      2687,
-     "Formulaire médical, Speichern l.2598 ; cartes : 🔓 Öffnen l.2631, 🗑 l.2634 → dokumentLoeschen l.2649 (bouton NON masqué sous wacheFehler) ; Zugriffsprotokoll lecture seule."
+     "Formulaire médical, Speichern l.2598 ; cartes : 🔓 Öffnen l.2631, 🗑 l.2634 → dokumentLoeschen l.2649 (bouton NON masqué sous wacheFehler) ; Zugriffsprotokoll lecture seule. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2688,
@@ -677,12 +677,12 @@
     [
      2771,
      2842,
-     "Radar « PSA unter Mindestbestand » (lecture seule, aucune cloche ni commande) ; stock : ＋ l.2791, formulaire, Speichern l.2811, ✎/🗑 l.2833."
+     "Radar « PSA unter Mindestbestand » (lecture seule, aucune cloche ni commande) ; stock : ＋ l.2791, formulaire, Speichern l.2811, ✎/🗑 l.2833. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2843,
      2942,
-     "Bestellungen : ＋ l.2855, sommes offen/geliefert, formulaire, Speichern l.2892 ; 📦 geliefert l.2916, ✎ l.2917, Lieferung zurücknehmen l.2933, 🗑 l.2935."
+     "Bestellungen : ＋ l.2855, sommes offen/geliefert, formulaire, Speichern l.2892 ; 📦 geliefert l.2916, ✎ l.2917, Lieferung zurücknehmen l.2933, 🗑 l.2935. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2943,
@@ -692,7 +692,7 @@
     [
      2997,
      3113,
-     "VerwaltungBereich (hôte) : rolle depuis l'acteur, darfRueckweg = sonder.verwaltung_rueckweg l.3045 ; personne ouverte (adresse) ; effet d'échéance l.3066-3070 → ablaufPasseSpielen(dokumentAblaufMelden) l.3068 ; squelette ; routage des onglets (médical seulement si liestGesundheit l.3104), PersonalSuche, PersonalZwilling."
+     "VerwaltungBereich (hôte) : rolle depuis l'acteur, darfRueckweg = sonder.verwaltung_rueckweg l.3045 ; personne ouverte (adresse) ; effet d'échéance l.3066-3070 → ablaufPasseSpielen(dokumentAblaufMelden) l.3068 ; squelette ; routage des onglets (médical seulement si liestGesundheit l.3104), PersonalSuche, PersonalZwilling. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -727,7 +727,7 @@
     [
      1,
      35,
-     "Module pur (miroir des règles serveur P5) ; imports dont einTagEineKategorie/arbeitsTageVon de ../lohn/nachweis.js (paie, non lu) ; tageBis avec cache des minuits (20 000 entrées). Aucune I/O."
+     "Module pur (miroir des règles serveur P5) ; imports dont einTagEineKategorie/arbeitsTageVon de ../lohn/nachweis.js (paie, non lu) ; tageBis avec cache des minuits (20 000 entrées). Aucune I/O. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      36,
@@ -752,12 +752,12 @@
     [
      442,
      518,
-     "funktionenVon (Zuordnung Verwaltung d'abord, sinon fiche) ; nichtPlanbar (radar : MA bloqués avec fonctions fermées) ; sperrChipText ; funktionsLage (état fonction par fonction via maPlanbar). Pur."
+     "funktionenVon (Zuordnung Verwaltung d'abord, sinon fiche) ; nichtPlanbar (radar : MA bloqués avec fonctions fermées) ; sperrChipText ; funktionsLage (état fonction par fonction via maPlanbar). Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      519,
      632,
-     "veralteteAblaufMeldungen : ids de cloches dok-ablauf périmées (date changée, pièce supprimée) à retirer chez bureau et porteur ; laeuftAbListe : par personne|type l'exemplaire qui fait foi (couvre le plus loin, valable ET geprüft), statut, palier stufe, maFehlt ; seulement laeuft_ab/abgelaufen. Pur."
+     "veralteteAblaufMeldungen : ids de cloches dok-ablauf périmées (date changée, pièce supprimée) à retirer chez bureau et porteur ; laeuftAbListe : par personne|type l'exemplaire qui fait foi (couvre le plus loin, valable ET geprüft), statut, palier stufe, maFehlt ; seulement laeuft_ab/abgelaufen. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      633,
@@ -782,7 +782,7 @@
     [
      884,
      999,
-     "Urlaub : urlaubRest (Anspruch saisi ou du contrat, report effectif, genommen effectif n°235), urlaubRestAnzeige ({wert, unbekannt}), urlaubKontoAnzeige (replie la poche en lecture, jamais d'écriture), urlaubAnspruchAnzeige. Pur."
+     "Urlaub : urlaubRest (Anspruch saisi ou du contrat, report effectif, genommen effectif n°235), urlaubRestAnzeige ({wert, unbekannt}), urlaubKontoAnzeige (replie la poche en lecture, jamais d'écriture), urlaubAnspruchAnzeige. Pur. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1000,
@@ -792,17 +792,17 @@
     [
      1114,
      1229,
-     "n°235 : belegteTageAusFakten (Büro validé, Krank/Urlaub en vigueur rattachés par id, Schulungen UP dont Gruppenschulung, Feiertage, jour avec Schicht payée → « Arbeit » via la lecture paie arbeitsTageVon) ; gebuchteUrlaubstage ; verdraengteUrlaubstage (année du compte, demi-journées, mois clos) ; urlaubGenommenEffektiv. Pur."
+     "n°235 : belegteTageAusFakten (Büro validé, Krank/Urlaub en vigueur rattachés par id, Schulungen UP dont Gruppenschulung, Feiertage, jour avec Schicht payée → « Arbeit » via la lecture paie arbeitsTageVon) ; gebuchteUrlaubstage ; verdraengteUrlaubstage (année du compte, demi-journées, mois clos) ; urlaubGenommenEffektiv. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1230,
      1328,
-     "neueUrlaubstage (aucun jour compté deux fois), urlaubStornoPlan (transfert des jours couverts par un autre Antrag), jahreVonTagen (coupe au 31.12), jahresUebergang (poche de l'année visée, réversible ; sous JAHRESWECHSEL délégué à jahreswechsel.js). Pur ; l.1251 « delete » ne touche qu'une copie locale."
+     "neueUrlaubstage (aucun jour compté deux fois), urlaubStornoPlan (transfert des jours couverts par un autre Antrag), jahreVonTagen (coupe au 31.12), jahresUebergang (poche de l'année visée, réversible ; sous JAHRESWECHSEL délégué à jahreswechsel.js). Pur ; l.1251 « delete » ne touche qu'une copie locale. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1329,
      1355,
-     "uebertragVerfaelltAm (01.04), uebertragGueltig (année du report, avertissement U2 sous clé), uebertragWirksam (seule la part non consommée meurt), urlaubFehler (nombre, ≥ 0, année 2000–2100). Pur."
+     "uebertragVerfaelltAm (01.04), uebertragGueltig (année du report, avertissement U2 sous clé), uebertragWirksam (seule la part non consommée meurt), urlaubFehler (nombre, ≥ 0, année 2000–2100). Pur. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1356,
@@ -1078,7 +1078,7 @@
    "appels": [
     "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:49",
     "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:30",
-    "src/modules/verwaltung/psaAusgabe.js:105"
+    "src/modules/verwaltung/psaAusgabe.js:118"
    ],
    "ecrit": [
     {
@@ -1097,7 +1097,7 @@
     "verwaltung.psaAusgabeStornieren"
    ],
    "profil": "verwaltung",
-   "droit": "src/modules/verwaltung/psaAusgabe.js:127 (psa.write, standard verwaltung, administrator, geschaeftsfuehrung ; serveur authorize('psa.write')) ; garde d'écran src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:23",
+   "droit": "src/modules/verwaltung/psaAusgabe.js:140 (psa.write, standard verwaltung, administrator, geschaeftsfuehrung ; serveur authorize('psa.write')) ; garde d'écran src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:23",
    "peutAussi": [
     "chefin",
     "master"
@@ -1136,7 +1136,7 @@
     "verwaltung.psaBestandZurueckbuchen"
    ],
    "profil": "verwaltung",
-   "droit": "src/modules/verwaltung/psaAusgabe.js:127 (psa.write) ; bouton seulement si stornoAktiv && schreibt src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:132",
+   "droit": "src/modules/verwaltung/psaAusgabe.js:140 (psa.write) ; bouton seulement si stornoAktiv && schreibt src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:132",
    "peutAussi": [
     "chefin",
     "master"

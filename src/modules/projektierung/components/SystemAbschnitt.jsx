@@ -63,7 +63,7 @@ export default function SystemAbschnitt({ plan, optionen: optionenRoh, setzen, g
               onChange={(e) => setzen("systemDetektor", e.target.value || undefined)}>
               <option value="">—</option>
               {profil.detektoren.map((d) => <option key={d.bezeichnung} value={d.bezeichnung}>{d.bezeichnung}</option>)}</JosanWahl></label>}
-          <label>{tt("Standort der Zentrale [km]")}<ZahlFeld anker="projektierung-system-zentrale" wert={optionen.zentraleKm} gesperrt={gesperrt} onWert={(v) => setzen("zentraleKm", v)} /></label>
+          <label>{tt("Standort der Zentrale [km]")}<ZahlFeld km anker="projektierung-system-zentrale" wert={optionen.zentraleKm} gesperrt={gesperrt} onWert={(v) => setzen("zentraleKm", v)} /></label>
           {technisch && <label>{tt("Ausschaltstellen")}<ZahlFeld anker="projektierung-system-ausschaltstellen" wert={optionen.ausschaltstellen} gesperrt={gesperrt} onWert={(v) => setzen("ausschaltstellen", v)} /></label>}
         </div>
         <div className="no-print">

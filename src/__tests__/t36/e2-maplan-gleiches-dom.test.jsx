@@ -68,7 +68,9 @@ describe("T36 · E2 — MaPlan : même DOM pour les mêmes données (rendu par M
 
   const rendern = async (fall) => {
     window.location.pathname = "/ma/plan";
-    const { prelude } = await prerenderToNodeStream(h(QueryClientProvider, { client: new QueryClient() }, h(MA, fall(basis()))));
+    // A1 23.12 : les réponses de la semaine sont LUES (et vides). Pas encore lues, le Plan dit « wird geladen … » au lieu de « offen » ; la base figée ici est l'écran lu.
+    const client = new QueryClient(); client.setQueryData(["bestaetigung", WOCHE.tag], { conf: {}, conf2: {} });
+    const { prelude } = await prerenderToNodeStream(h(QueryClientProvider, { client }, h(MA, fall(basis()))));
     let html = "";
     for await (const t of prelude) html += t;
     return html;

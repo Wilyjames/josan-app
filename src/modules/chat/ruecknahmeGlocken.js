@@ -33,7 +33,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { schalterAn } from "../../data/backendFlag.js";
-import { chatNachrichtNotifs, CHAT_NACHRICHT_TYP, CHAT_NACHRICHT_PRAEFIX } from "../notifications/ereignisse.js";
+import { chatNachrichtNotifs, chatNotifBasis, CHAT_NACHRICHT_TYP, CHAT_NACHRICHT_PRAEFIX } from "../notifications/ereignisse.js";
 import { istAbteilungFaden, abteilungEmpfaenger, istBaustellenFaden, dispoChatRollen } from "./logic.js";
 import { istPrivatFaden, privatEmpfaenger } from "./privatEmpfaenger.js";
 
@@ -61,10 +61,10 @@ export async function raeumeNachrichtGlocken(konvId, msg, { rechte = null, stamm
     const { notificationsRepository } = await import("../notifications/repository.js");
     const ids = new Set();
     try {
-      const mitte = `:${mid}:`;
+      const mitte = `:${mid}:`, anfang = chatNotifBasis(konvId, mid) + ":";   // A5 : l'id d'un fil privé est raccourci
       for (const n of await notificationsRepository.meldungenVomTyp([CHAT_NACHRICHT_TYP])) {
         const id = String((n && n.id) || "");
-        if (id.startsWith(CHAT_NACHRICHT_PRAEFIX) && id.includes(mitte)) ids.add(id);
+        if (id.startsWith(CHAT_NACHRICHT_PRAEFIX) && (id.includes(mitte) || id.startsWith(anfang))) ids.add(id);
       }
     } catch (e) { console.warn("[chat] Glocken der Rücknahme lesen", e); }
     const sd = istPrivatFaden(konvId) && stammdaten ? await stammdaten() : null;

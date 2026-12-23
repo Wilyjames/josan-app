@@ -27,6 +27,7 @@ export const G_NUMMER_RE = /^G\d{9}$/;
 export const OZ_RE = /^\d{2}\.\d{2}\.\d{4}$/;
 const EPS = 1e-9;
 /** Cents entiers (pas d'erreur binaire : 0,1 × 3 = 30 ct). */
+const eurZahl = (cent) => euro(cent / 100);
 export const ct = (x) => { const n = +x; if (!Number.isFinite(n)) return NaN; const a = Math.round(Math.abs(n) * 100 + EPS); return n < 0 ? -a : a; };
 export const betragCt = (menge, preis) => { const v = (+menge) * (+preis) * 100; if (!Number.isFinite(v)) return NaN; const a = Math.round(Math.abs(v) + EPS); return v < 0 ? -a : a; };
 const R3 = (x) => Math.round((+x || 0) * 1000) / 1000;
@@ -90,15 +91,15 @@ export function lvJsonPruefen(doc) {
       const b = betragCt(m, ep);
       if (p.gb != null && p.gb !== "") {
         const gb = ct(zahlLesen(p.gb));
-        if (gb !== b) fehler.push(`${oz}: Menge × EP = ${(b / 100).toFixed(2)} ≠ GB ${(gb / 100).toFixed(2)}`);
+        if (gb !== b) fehler.push(`${oz}: Menge × EP = ${euro(b / 100)} ≠ GB ${euro(gb / 100)}`);
       }
       tCt += b;
     });
     const soll = doc.summen && doc.summen[toz];
-    if (toz && soll != null && ct(zahlLesen(soll)) !== tCt) fehler.push(`Summe ${toz}: ${(tCt / 100).toFixed(2)} ≠ ${(ct(zahlLesen(soll)) / 100).toFixed(2)}`);
+    if (toz && soll != null && ct(zahlLesen(soll)) !== tCt) fehler.push(`Summe ${toz}: ${euro(tCt / 100)} ≠ ${euro(ct(zahlLesen(soll)) / 100)}`);
     summeCt += tCt;
   });
-  if (doc.summen && doc.summen.gesamt != null && ct(zahlLesen(doc.summen.gesamt)) !== summeCt) fehler.push(`Gesamtsumme: ${(summeCt / 100).toFixed(2)} ≠ ${(ct(zahlLesen(doc.summen.gesamt)) / 100).toFixed(2)}`);
+  if (doc.summen && doc.summen.gesamt != null && ct(zahlLesen(doc.summen.gesamt)) !== summeCt) fehler.push(`Gesamtsumme: ${euro(summeCt / 100)} ≠ ${euro(ct(zahlLesen(doc.summen.gesamt)) / 100)}`);
   if (!anzahl) fehler.push("Keine Positionen");
   return { fehler, warnungen, summeCt, positionen: anzahl };
 }

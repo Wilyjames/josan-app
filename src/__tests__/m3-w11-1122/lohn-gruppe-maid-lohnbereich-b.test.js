@@ -92,6 +92,6 @@ describe("LohnBereich lit la ligne (lignes remplacées)", () => {
     expect(src).toContain("austritt={lohnZeileAustritt(sd, A)}");
     expect(src).toContain("vorab={lohnZeileVorab(sd, A, {");
     expect(src).not.toContain("istFreigegeben(freigabenQ.data || {}, monat, lohnMaId(sd, name))");
-    expect(src).toContain("istFreigegeben(freigabenQ.data || {}, monat, lohnVerlaufFreigabeId(sd, verlaufWahl))");
+    expect(src).toContain("istFreigegeben(freigabenQ.data || {}, monat, lohnVerlaufFreigabeId(sd, verlaufWahl), monatsZeile(monat) || null)");   // P7-LOHN 23.12 : avec la ligne du mois (Freigabe périmée)
   });
 });

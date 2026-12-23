@@ -1,6 +1,6 @@
 // ============================================================
 //  VT2609 · UNTERKUNFT — « Auszug » (Drehbuch 30.09, profil unterkunft,
-//  fragment 2/4). UnterkunftHaeuser.jsx : le bouton « ↩ auszieht heute »
+//  fragment 2/4). UnterkunftHaeuser.jsx : le bouton « ↩ zieht heute aus »
 //  n'existe que tant que la Belegung est OUVERTE (`!b.bis`) —
 //  repository.js#freigeben pose `bis = heute()`, sans motif (ce n'est pas
 //  un geste destructeur : la période reste, bornée, pour l'histoire).
@@ -59,8 +59,8 @@ export const probe = {
         // Ferme AUJOURD'HUI la ligne qu'on vient de poser — `belegen` APPEND
         // toujours en fin de tableau, donc klickEnLigne (qui préfère la
         // DERNIÈRE ligne du nom qui porte encore le bouton) vise la bonne.
-        const clic = await klickEnLigneL3(page, HAUS, NOM, "auszieht heute");
-        if (!clic.ok) { gesteErgebnis(o, g, "FAIL", { pose, toastsPose, clic }, `le séjour vient d'être posé (ouvert), mais « auszieht heute » : ${clic.grund}`); continue; }
+        const clic = await klickEnLigneL3(page, HAUS, NOM, "zieht heute aus");
+        if (!clic.ok) { gesteErgebnis(o, g, "FAIL", { pose, toastsPose, clic }, `le séjour vient d'être posé (ouvert), mais « zieht heute aus » : ${clic.grund}`); continue; }
         const toasts = await toastsAttendre(page, 6);
         o.mesure(`geste:${g.id}:toasts`, { toastsPose, toasts });
 

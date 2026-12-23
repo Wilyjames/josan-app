@@ -88,7 +88,7 @@ import { FIN_DEF } from "./geld.js";
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
 import { dpAvatarId } from "./roles.js"; import { fileindexIds } from "./fileindex.js"; import { lesungenGefallenSeitLaden } from "./lesungGefallen.js";   // F12a : l'index a porté des chaînes ET des objets { id, name }
-import { rechtOderStandard } from "./rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
+import { rechtOderStandard } from "./rechteSpeicher.js"; import { fotoOhneDateienAn } from "./sicherungOhneDateien.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // Sidecars state:* connus (miroir des *_KEY des modules). Un state:* inconnu
 // (nouveau module) n'est pas perdu : sammleBackup complète avec plan:* + app:*.
@@ -749,7 +749,7 @@ async function wiederherstellungGlocke({ titel, text, prioritaet = "wichtig", ty
 /** Rassemble une photo complète du KV : Stammdaten + index/semaines + sidecars.
  *  `spur: true` — le geste HUMAIN : il laisse sa ligne et sonne à la chefin.
  *  Sans lui (les filets automatiques), la photo reste muette. */
-export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln", h3Notiz = null } = {}) {   // H3 · tour 6 : h3Notiz = les issues des lectures de CET appel (fin du fichier)
+export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln", h3Notiz = null, ohneDateien = false } = {}) {   // H3 · tour 6 : h3Notiz = les issues des lectures de CET appel (fin du fichier)
   const keys = {};
   // Données de planification (per-week) + Stammdaten.
   const index = h3L(h3Notiz, "plan:index", await sGet("plan:index", null));   // H3 · tour 6 : issue jugée à la lecture
@@ -824,7 +824,7 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   // Les pièces et les vignettes sont des blobs : vagues plus étroites.
   // F12a : une ligne { id, name } se lit par son id — plus de
   // « file:[object Object] », la pièce est emportée.
-  await mitnehmen(fileindexIds(keys["state:fileindex"]).map((fileId) => "file:" + fileId), 6); await mitnehmen(fileindexIds(keys["state:projektierung_index"]).map((id) => "projektierung:dossier:" + id), 6);   // 16.11.2026 · Projektierung : un dossier par clé, emporté par son index
+  const dateiIds = fileindexIds(keys["state:fileindex"]); if (!ohneDateien) await mitnehmen(dateiIds.map((fileId) => "file:" + fileId), 6); await mitnehmen(fileindexIds(keys["state:projektierung_index"]).map((id) => "projektierung:dossier:" + id), 6);   // 16.11.2026 · Projektierung : un dossier par clé, emporté par son index
   await mitnehmen(((keys["app:stammdaten"] && keys["app:stammdaten"].mitarbeiter) || []).map((m) => "foto:" + m.id), 12);
   // R25 (03.09.2026, agents) — MÊME TROU QUE DANS LA PHOTOGRAPHIE DE LA DÉMO :
   //  sous `foto:` vivent DEUX familles, les Mitarbeiter (`foto:<ma.id>`,
@@ -853,7 +853,7 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
     erstelltAm: new Date().toISOString(),
     // le compte annoncé est celui des semaines RÉELLEMENT emportées (ci-dessus)
     wochen: (keys["plan:index"] || []).length,
-    schluessel: nichtLeer.length, projiziert,
+    schluessel: nichtLeer.length, projiziert, ...(ohneDateien ? { ohneDateien: dateiIds.length } : {}),   // SRV2 (23.12) : die Dateien bleiben, wo sie sind ; das Foto nennt nur ihre Zahl (der Index steht in keys)
     keys,
   };
   // La ligne est écrite APRÈS la photo — sinon elle serait DANS la photo, et
@@ -918,7 +918,7 @@ function inhaltsGewicht(v, tiefe = 0) {
 }
 
 /** Ce qu'une photo porte vraiment. `-1` pour ce qui n'est pas une photo. */
-export function backupGewicht(bk) {
+export function backupGewicht(bk, { ohneDateien = false } = {}) {
   // 04.09.2026 (session, apres la ronde 7) : le VERLAUF (state:eventlog) ne pese pas. La ronde 7 a fait ecrire
   // une ligne de Verlauf a chaque remise a zero ; le journal grandit a chaque geste, si bien que la photo d une
   // app VIDEE + une ligne de plus pesait PLUS que la photo pleine — et le second clic ecrasait la premiere
@@ -930,7 +930,7 @@ export function backupGewicht(bk) {
   // poids d'une photo se remettrait à grandir à chaque geste, et le défaut que
   // la ronde 7 a payé reviendrait par la porte des tranches.
   const keys = bk.keys && typeof bk.keys === "object"
-    ? Object.fromEntries(Object.entries(bk.keys).filter(([k]) => !String(k).startsWith("state:eventlog")))
+    ? Object.fromEntries(Object.entries(bk.keys).filter(([k]) => !String(k).startsWith("state:eventlog") && !(ohneDateien && String(k).startsWith("file:"))))
     : bk.keys;
   return inhaltsGewicht(keys, 1);
 }
@@ -1019,8 +1019,8 @@ export async function betriebsdatenZaehlen() {
 
 export async function sicherungAblegen(key, neu) {
   const alt = await sGet(key, null);
-  const altG = backupGewicht(alt);
-  const neuG = backupGewicht(neu);
+  const nurDaten = { ohneDateien: !!(neu && neu.ohneDateien != null) || !!(alt && alt.ohneDateien != null) }, altG = backupGewicht(alt, nurDaten);   // SRV2 (23.12) : ein Foto ohne Dateien wird an den Daten gemessen, nicht an den Dateien
+  const neuG = backupGewicht(neu, nurDaten);
   if (alt && altG > neuG) return { backup: alt, neu: false, behalten: true };
   await sSet(key, neu);
   return { backup: neu, neu: true, behalten: false };
@@ -1070,7 +1070,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   const tabellenFoto = await tabellenFotografieren({
     art: "admin_reset", wer, grund: g, quelle: "dashboards_zuruecksetzen",
   });
-  const kvFoto = await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz }), "Zurücksetzen abgebrochen: Stand");   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu (ici : AVANT le premier vidage)
+  const kvFoto = await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz, ohneDateien: fotoOhneDateienAn() }), "Zurücksetzen abgebrochen: Stand");   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu (ici : AVANT le premier vidage)
   if (tabellenFoto && tabellenFoto.sicherungId) kvFoto.tabellenSicherungId = tabellenFoto.sicherungId;
   // S041-2 — L ECHEC DU PREMIER ETAGE NE SE DISAIT NULLE PART.
   // `tabellenFotografieren` REND son echec au lieu de lever (contrat du
@@ -1262,7 +1262,7 @@ export async function vorWiederherstellungBackup() {
  *  automatique, pas la photo de quelqu'un — la ligne de Verlauf du geste est
  *  celle de la réouverture, et elle nomme cette photo par sa date. */
 export async function monatOeffnenSicherung({ monat, grund = null, wer = null } = {}) {
-  const bk = await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz }), "Sicherung abgebrochen: Stand");   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu
+  const bk = await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz, ohneDateien: fotoOhneDateienAn() }), "Sicherung abgebrochen: Stand");   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu
   const person = akteurPerson(wer) || null;
   const { backup, neu, behalten } = await sicherungAblegen(VOR_MONAT_OEFFNEN_KEY, {
     ...bk,
@@ -1367,7 +1367,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
   // à un compte sans nom (ce serait retirer un droit en silence) et on
   // n'invente aucun être humain : la case dit franchement qu'elle est vide.
   const person = akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null;
-  const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz }), "Löschen abgebrochen: Stand"));   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu
+  const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz, ohneDateien: fotoOhneDateienAn() }), "Löschen abgebrochen: Stand"));   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu
   // Q48 · 02.09.2026 — décision de Proprietaire, les 245 : l'AUDIT DES REMISES À
   // ZÉRO survit à l'effacement des protocoles. Ce qui est remplacé : le
   // `await sSet(ADMIN_RESET_AUDIT_KEY, [])` de cette fonction, justifié

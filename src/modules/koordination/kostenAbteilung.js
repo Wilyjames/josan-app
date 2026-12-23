@@ -172,20 +172,20 @@ export function materialKosten(miete, p, heute) {
 // ------------------------------------------------------------
 export const KOSTEN_ABTEILUNGEN = Object.freeze([
   { rolle: "kraftstoff", titel: "Kraftstoff", ic: "⛽", view: "fuel", rechne: (q, p) => kraftstoffKosten(q.anfragen, p),
-    quelle: "kraftstoff/logic.js#berichtAggregat · gesendet (freigegeben)" },
+    quelle: "Kraftstoff, gesendet (freigegeben)" },
   { rolle: "unterkunft", titel: "Unterkunft", ic: "🏠", view: "unterkunft", rechne: (q, p) => unterkunftKosten(q, p),
-    quelle: "unterkunft/buchhaltung.js#unterkunftNaechte · Soll (Verträge)" },
+    quelle: "Unterkunft, Soll (Verträge)" },
   { rolle: "schulung", titel: "Schulung", ic: "🎓", view: "kosten", rechne: (q, p) => schulungKosten(q.kostenPositionen, p),
-    quelle: "verwaltung/logic.js#kostenNachKategorie · ausbildung" },
+    quelle: "Verwaltung, Kosten der Kategorie Ausbildung" },
   { rolle: "fuhrpark", titel: "Fuhrpark", ic: "🚐", view: "fzkosten", rechne: (q, p) => fuhrparkKosten(q.kfzKosten, p),
-    quelle: "fuhrpark/logic.js#kfzKostenSumme · Kfz-Kosten" },
+    quelle: "Fuhrpark, Kfz-Kosten" },
 ]);
 /** n°1065 — la cinquième ligne, sous `ueberwachung:kosten_material_1123`.
  *  `geld: true` : elle ne porte un montant que si le profil lit les montants
  *  du Mietmaterial (`geldSichtbar`). */
 export const KOSTEN_MATERIAL = Object.freeze({ rolle: "material", titel: "Material", ic: "🧰", view: "material", geld: true,
   rechne: (q, p) => materialKosten(q.miete, p, q.heute),
-  quelle: "material/materialWoche.js#mieteKostenInTagen · Mietmaterial (ohne Kaution)" });
+  quelle: "Material, Mietmaterial (ohne Kaution)" });
 
 /**
  * Le tableau de la fenêtre. `lesbar(view)` : le droit de lecture existant du

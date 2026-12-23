@@ -405,7 +405,7 @@ ${smFix.join("\n")}
 }
 /* Titre de tuile KPI (« STUNDENKONTO » coupé, 2b, A 05:42Z) : la règle téléphone de styles.js
    « .maapp .macontent :is(small,.kf-entry small,…) » pèse (0,3,1) ; ici (0,4,1), classe répétée, sans !important.
-   Plus petit palier (--fs-3xs, 11 px), espacement 0 (à 0,02 em il manquait 2 px à 390), et 10 px de côté sur la tuile. */
+   Plus petit palier (--fs-3xs, 12 px depuis le 23.12.2026), espacement 0 (à 0,02 em il manquait 2 px à 390), et 10 px de côté sur la tuile. */
 .maapp .mx-kpi.mx-kpi.mx-kpi small{font-size:var(--fs-3xs);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .maapp .mx-kpi.mx-kpi{padding-left:10px;padding-right:10px}
 /* 3. le bouton « kopieren » ne recouvre plus le numéro SAP : la place lui est gardée à droite. */
@@ -806,12 +806,13 @@ const kopf = `// ============================================================
 // plusieurs tailles et comparé au pixel (scripts maquette, sonde de taille) — la table « Schrift & Form » de la palette
 // (21 px pour le salut, 25 px pour l'heure) ne correspond pas à l'image (22 et 26). L'échelle du téléphone est celle que
 // la maison rendait sous 1024 px (bloc EXT-11) ; au bureau, celle de FS_SKALA. Définies UNE fois, sur .maapp.
-const MX_FS = { "3xs": 11, xxs: 12, xs: 12, sm: 13, md: 14, lg: 15, xl: 17, "2xl": 19, "3xl": 22, "4xl": 26, "5xl": 30,
-  "11-5": 11.5, "12-5": 12.5, "13-5": 13.5, "14-5": 14.5, "15-5": 15.5, "16-5": 16.5, "26": 26,
+// Ordre du Chef 23.12.2026 (app du Mitarbeiter) : « texte jamais sous 12 », à toutes les largeurs.
+const MX_FS = { "3xs": 12, xxs: 12, xs: 12, sm: 13, md: 14, lg: 15, xl: 17, "2xl": 19, "3xl": 22, "4xl": 26, "5xl": 30,
+  "11-5": 12, "12-5": 12.5, "13-5": 13.5, "14-5": 14.5, "15-5": 15.5, "16-5": 16.5, "26": 26,
   // A 08:45Z (rouges hérités design.schrift-einheitlich) : les tailles FIXES de maHeute/stil.js et MaTeamHeld.jsx, mêmes px
   // à toute largeur (aucun rendu ne bouge), en jetons au lieu de px bruts.
-  "11": 11, "12": 12, "13": 13, "14": 14, "15": 15, "16": 16, "17": 17, "18": 18, "20": 20, "21": 21 };
-const MX_FS_BUREAU = Object.fromEntries(Object.entries(FS_SKALA).map(([k, v]) => [k.replace(/^--fs-/, ""), v]));
+  "11": 12, "12": 12, "13": 13, "14": 14, "15": 15, "16": 16, "17": 17, "18": 18, "20": 20, "21": 21 };
+const MX_FS_BUREAU = Object.fromEntries(Object.entries(FS_SKALA).map(([k, v]) => [k.replace(/^--fs-/, ""), Math.max(12, v)]));
 // Les règles dont la taille mesurée n'est pas celle de leur palier.
 const GROESSE = [
   [".maapp .mx-hero .mx-site", "16-5"], [".maapp .mx-hero .mx-meta", "13-5"], [".maapp .mx-hero .mx-k", "12-5"],

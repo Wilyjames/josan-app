@@ -55,6 +55,13 @@ describe("les seize fiches", () => {
 
 describe("les calculs du jour", () => {
   const r = (n, k = roh, ff = f) => RECHNER[n](k, ff);
+  it("LN-Vorlage : le client au plan sans modèle choisi ; le nom ou la fiche suffit ; non lu = null", () => {
+    expect(r("kundeOhneVorlage")).toMatchObject({ zahl: 2, punkte: ["Kunde A · 2 Tage im Plan · ab Mi 23.12.", "Kunde B · 2 Tage im Plan · ab Mi 23.12."] });
+    expect(r("kundeOhneVorlage", { ...roh, sd: { ...roh.sd, kundenStammdaten: [{ name: "kunde a", lnwTyp: "FWD" }] } }).punkte).toEqual(["Kunde B · 2 Tage im Plan · ab Mi 23.12."]);
+    const infra = { ...roh.weeks[0], blocks: [{ ...roh.weeks[0].blocks[0], days: roh.weeks[0].blocks[0].days.map((d) => (d.kunde ? { ...d, kunde: "DB InfraGO AG" } : d)) }] };
+    expect(r("kundeOhneVorlage", { ...roh, weeks: [infra] })).toMatchObject({ zahl: 0, ton: "ok" });
+    expect(r("kundeOhneVorlage", { ...roh, sd: null })).toBeNull(); expect(r("kundeOhneVorlage", { ...roh, weeks: null })).toBeNull();
+  });
   it("plan", () => {
     expect(r("postenOffen").punkte).toEqual(["200 SiPo · Musterstadt Nord · Do 24.12. · 06:00-14:00"]);
     expect(r("ruheZuKurz").zahl).toBe(2);
@@ -109,6 +116,11 @@ describe("lot 2 : ce qui manquait au §5", () => {
     expect(d.zahl).toBe(1); expect(JSON.stringify(d)).not.toContain("77");
     expect(r("belegDoppelt", k([a("1", "abgeschlossen", { beleg: bel("b1") }), a("2", "beleg_erhalten", { beleg: bel("b2", { dateien: ["d2"] }) })])).zahl).toBe(0);
   });
+  it("Kraftstoff : un verbrauch hors du normal est nommé, son montant jamais", () => {
+    const a = (id, x) => ({ id, status: "eingereicht", name: "Bo Muster", maId: "m2", baustelle: "Probedorf", betragVorschlag: 20, kmBerechnet: 100, createdAt: "2026-12-22T08:00:00.000Z", ...x }), k = (l) => ({ ...roh, kraftstoff: { anfragen: l, konten: {}, bewegungen: [] } });
+    const e = r("tankAuffaellig", k([a("1", { betragVorschlag: 191.37, kmBerechnet: 12 }), a("2", { name: "Cy Probe" }), a("3", { status: "abgelehnt", betragVorschlag: 500, kmBerechnet: 5 })]));
+    expect(e.punkte).toEqual(["Bo Muster · Probedorf"]); expect(JSON.stringify(e)).not.toContain("191"); expect(r("tankAuffaellig", k([])).zahl).toBe(0);
+  });
   it("Soll/Ist : une part, jamais un montant ; sans LV rien", () => {
     expect(r("sollIst").zahl).toBe(0);
     const p = { id: "p9", titel: "Auftrag LV", lose: [{ id: "l1", projektNr: "7", lv: [], positionen: [{ nr: "1", kurztext: "Std", mengeLV: 100, preis: 10 }] }] };
@@ -134,7 +146,7 @@ describe("lot 2 : ce qui manquait au §5", () => {
     expect(r("seitGestern", { verlauf: Object.assign([{ domaene: "ln", ts: "2026-12-23T08:00:00.000Z" }], { unvollstaendig: true }) }).mindestens).toBe(true);
   });
   it("pas lu : null pour chacun", () => {
-    for (const n of ["bettenUnklar", "seitGestern", "befundeOffen", "bettenKandidaten", "lektionen", "materialNaechsteWoche", "tankDoppelt", "belegDoppelt", "sollIst"]) expect(r(n, { profil: "x" }), n).toBeNull();
+    for (const n of ["bettenUnklar", "seitGestern", "befundeOffen", "bettenKandidaten", "lektionen", "materialNaechsteWoche", "tankDoppelt", "belegDoppelt", "tankAuffaellig", "sollIst"]) expect(r(n, { profil: "x" }), n).toBeNull();
   });
   it("Mitarbeiter : la Schicht changée est nommée ; porte non chargée : rien d'affirmé", () => {
     const person = { name: "Ada Beispiel" }, w = roh.weeks[0], e = weekEinsaetze(w).find((x) => x.name === "Ada Beispiel" && x.tag === 3);

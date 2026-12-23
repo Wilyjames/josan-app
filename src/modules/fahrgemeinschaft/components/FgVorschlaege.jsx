@@ -13,7 +13,7 @@ import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../
 import { euro, gleicherName } from "../../../lib/format.js";
 import { geocode, hav, geoCacheVorladen } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
-import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler, ersparnisAnzeige } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
+import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler, berlinUhr, ersparnisAnzeige } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
 import { notificationsRepository } from "../../notifications/repository.js"; import RessourcenAutopilot from "../../autopilotRessourcen/RessourcenAutopilot.jsx"; import { fgAnalyseHand, fgLage, fgAdressenGeladen } from "../../autopilotRessourcen/haende.js";   /* AUTO-RES 14.12 : l'analyse du lendemain lancée seule, autopilot:res_1214 + zwilling:autopilot_1214, niveau ≥ 4 (AUS : rien de monté) */
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js"; import { analyseMarke, analyseGiltFuer, tagDe } from "../fgTueren1111.js";   // audit 11.11.2026
 // n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
@@ -32,7 +32,7 @@ import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN, FG
 // graphies du même nombre dans un seul jeton). L'autorité du module vit dans
 // `FgStatistik.jsx` — une seule, jamais une copie par écran (format.js, n°286).
 import { zahl } from "./FgStatistik.jsx";
-import FgSzenarien from "./FgSzenarien.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_VORSCHLAG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import FgSzenarien from "./FgSzenarien.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_VORSCHLAG_KEY } from "../repository.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red",
   "Änderung erforderlich": "amber", Problem: "red", Beendet: "slate" };
@@ -40,7 +40,7 @@ const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red
 export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unterkuenfte = [],
   fuehrerscheine = {}, zuordnungen = [], fahrzeuge = [], fahrten = [],
   vorschlaege = [], fahrgemeinschaften = [], regeln = {}, baustellenAdr = {},
-  tagEintraege = [], toast, akteur = "Einsatzleitung", drole = "einsatzleiter",
+  tagEintraege = [], probleme = [], toast, akteur = "Einsatzleitung", drole = "einsatzleiter",
   schreibRechte = null }) {
   const [zielBs, setZielBs] = useState("");
   const [bestForm, setBestForm] = useState(null); // { vorschlagId, treffpunkt, abfahrtZeit }
@@ -228,13 +228,13 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   //  l'audit le classe « RÉVISABLE SANS ÉCRAN ». La ligne revient, avec sa
   //  puce, son motif de refus lisible, et le bouton qui lève le refus.
   // ============================================================
-  const tagesFgs = fahrgemeinschaften.filter((f) => f.datum === datum);
+  const tagesFgs = fahrgemeinschaften.filter((f) => f.datum === datum); const vorschlagFehler = useLeseFehler(FAHRG_VORSCHLAG_KEY);   // A4 23.12 : « (0) » au-dessus de « konnte nicht geladen werden »
 
   return (
     <><RessourcenAutopilot bereit={!!gewaehlt && planGeladen && !laeuft && darfSchreiben("fahrgemeinschaft", drole, schreibRechte) && fgAdressenGeladen({ eintraege: eintraegeBs, mitarbeiter, koords, gleich: gleicherName })} lage={fgLage({ datum, baustelle: gewaehlt, eintraege: eintraegeBs, vorschlaege })} haende={{ fg_analyse: fgAnalyseHand({ analysieren, baustelle: gewaehlt, datum }) }} />
       <section className="sec" data-anker="fg.vorschlaege">
         <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
-          <span className="sec-t">{tt("VORSCHLÄGE")} ({tagesVorschlaege.length})</span>
+          <span className="sec-t">{tt("VORSCHLÄGE")} ({vorschlagFehler && !tagesVorschlaege.length ? tt("nicht gelesen") : tagesVorschlaege.length})</span>
           <span className="grow" />
           {/* 04.09.2026, ronde RESPONSIVE (loi 5) : sous 760 px l'en-tete de
               section replie et ce champ prend sa propre ligne — sans
@@ -442,6 +442,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                   {f.durchgefuehrt && <span className="wchip green">✓ {tt("durchgeführt — Ersparnis real")}</span>}
                 </div>
                 {!!planNeu.length && <div className="warnrow">⚠ {tt("Plan geändert, Fahrt wird geprüft")}: {planNeu.map((p) => p.text).join(" · ")}</div>}{/* R6 : le refus a un MOTIF — il se lit avant de se lever. */}
+                {f.status === "Problem" && probleme.filter((p) => p && p.status === "offen" && p.fgId === f.id && p.text).map((p) => <div key={p.id} className="warnrow" data-anker="fg.entschieden.problem">⚠ {tt("Problem")}: {tt(p.text)}</div>)}
                 {f.status === "Abgelehnt" && f.ablehnGrund &&
                   <div className="warnrow">✗ {tt("Grund der Ablehnung")}: {f.ablehnGrund}</div>}
                 {f.status === "Änderung erforderlich" && f.bestaetigungAufgehobenGrund &&
@@ -556,7 +557,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                       même carte obéirait à deux règles de droit.
                      ============================================================ */}
                   {darfIchSchreiben && f.status === "Bestätigt" && !f.durchgefuehrt &&
-                    <button className="btn-ghost sm" data-geste="durchgefuehrt" disabled={!!fgDurchfuehrungFehler(f, berlinTag(new Date()))} title={fgDurchfuehrungFehler(f, berlinTag(new Date())) ? tt(fgDurchfuehrungFehler(f, berlinTag(new Date()))) : undefined} onClick={async () => { if (durchVerrou.current.has(f.id)) return; durchVerrou.current.add(f.id);
+                    <button className="btn-ghost sm" data-geste="durchgefuehrt" disabled={!!fgDurchfuehrungFehler(f, berlinTag(new Date()), berlinUhr())} title={fgDurchfuehrungFehler(f, berlinTag(new Date()), berlinUhr()) ? tt(fgDurchfuehrungFehler(f, berlinTag(new Date()), berlinUhr())) : undefined} onClick={async () => { if (durchVerrou.current.has(f.id)) return; durchVerrou.current.add(f.id);
                       try {
                         // §15 : le statut de la Schicht borne la réalité de l'économie.
                         // BUGS-947 S132-4 : le `find` prenait la PREMIERE ligne du

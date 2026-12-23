@@ -47,7 +47,7 @@ export const BLOCK_TITEL = Object.freeze({
   auffaellig: "Auffällige Werte",
   schritte: "Schritte",
   beispiele: "Beispiele",   // JOSAN VOLL (Z1, 13.12.2026) : « Was kannst du? »
-  zwilling_faelle: "Das kommt zuerst", zwilling_fall: "Der Fall", zwilling_wege: "Mögliche Wege", zwilling_schichten: "Diese Schichten werden offen", zwilling_offen: "Der offene Fall im Planspiel", zwilling_entschieden: "Entschieden", zwilling_liegt: "Was jetzt bei dir liegt",   // EIN KOPF (S7-EINS, josan:zwilling_eins_1223)
+  was_jetzt: "Was jetzt?", zwilling_faelle: "Das kommt zuerst", zwilling_fall: "Der Fall", zwilling_wege: "Mögliche Wege", zwilling_ersatz: "Wer in Frage kommt, wie im Planungsassistenten", zwilling_schichten: "Diese Schichten werden offen", zwilling_offen: "Der offene Fall im Planspiel", zwilling_entschieden: "Entschieden", zwilling_liegt: "Was jetzt bei dir liegt",   // EIN KOPF (S7-EINS, josan:zwilling_eins_1223)
   fakten: "Fakten",
 });
 
@@ -85,7 +85,7 @@ export function gliedern(f) {
       b = { id, titel: BLOCK_TITEL[id] || BLOCK_TITEL.fakten, zahl: 0, karten: [], liste: [], saetze: [], quellen: [] };
       nachId.set(id, b); bloecke.push(b);
     }
-    if (s.karte) { b.karten.push(s.karte); b.zahl += 1; }
+    if (s.karte) { b.karten.push(s.karte); if (id !== "was_jetzt") b.zahl += 1; }
     else if (Array.isArray(s.liste)) { b.liste.push(...s.liste); b.zahl += s.liste.length; }
     else b.saetze.push(s);
     if (s.quelleText && !b.quellen.includes(s.quelleText)) b.quellen.push(s.quelleText);

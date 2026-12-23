@@ -828,7 +828,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/ma-profil/ProfilMaquette.jsx:400",
+    "datei": "src/modules/ma-profil/ProfilMaquette.jsx:401",
     "komponente": "ProfilMaquette (aussi src/legacy/App.jsx:20421)",
     "knopf_de": "Fahrzeug anfragen"
    },
@@ -1070,7 +1070,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/ma-profil/ProfilMaquette.jsx:390",
+    "datei": "src/modules/ma-profil/ProfilMaquette.jsx:391",
     "komponente": "ProfilMaquette (aussi src/legacy/App.jsx:20385)",
     "knopf_de": "Panne melden"
    },
@@ -1120,7 +1120,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fuhrpark/components/SchadenMelden.jsx:48",
+    "datei": "src/modules/fuhrpark/components/SchadenMelden.jsx:51",
     "komponente": "SchadenMelden (dans ProfilMaquette.jsx:788)",
     "knopf_de": "Schaden / Unfall melden"
    },
@@ -1605,7 +1605,7 @@
       "dispo:chefin",
       "ma (Fahrer par protocole)"
      ],
-     "fundstelle": "src/modules/fuhrpark/components/FuhrparkWaechter.jsx:94 (FUHRPARK_GLOCKE_BUERO src/modules/fuhrpark/logic.js:1665, fuhrparkGlockeEmpfaenger logic.js:1690)"
+     "fundstelle": "src/modules/fuhrpark/components/FuhrparkWaechter.jsx:94 (FUHRPARK_GLOCKE_BUERO src/modules/fuhrpark/logic.js:1675, fuhrparkGlockeEmpfaenger logic.js:1690)"
     },
     {
      "art": "raeumen",
@@ -1684,7 +1684,7 @@
       "dispo:fuhrpark",
       "dispo:chefin"
      ],
-     "fundstelle": "src/modules/fuhrpark/bedarfGlocke.js:31 (BEDARF_GLOCKE_EMPFAENGER src/modules/fuhrpark/planBedarf.js:197)"
+     "fundstelle": "src/modules/fuhrpark/bedarfGlocke.js:31 (BEDARF_GLOCKE_EMPFAENGER src/modules/fuhrpark/planBedarf.js:200)"
     },
     {
      "art": "raeumen",
@@ -2507,7 +2507,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:591",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:592",
     "komponente": "FgVorschlaege",
     "knopf_de": "✏ ändern"
    },
@@ -2559,7 +2559,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:495",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:496",
     "komponente": "FgVorschlaege",
     "knopf_de": "↩ Bestätigung zurücknehmen"
    },
@@ -2613,7 +2613,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:503",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:504",
     "komponente": "FgVorschlaege",
     "knopf_de": "↩ Ablehnung aufheben (mit Grund)"
    },
@@ -2676,7 +2676,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:532",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:533",
     "komponente": "FgVorschlaege",
     "knopf_de": "🔁 Fahrer wechseln"
    },
@@ -2889,7 +2889,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:610",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:611",
     "komponente": "FgVorschlaege",
     "knopf_de": "⚠ Problem melden / ⏹ beenden (l.640) / ↺ wieder aktivieren (l.511)"
    },
@@ -2943,7 +2943,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:573",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:574",
     "komponente": "FgVorschlaege",
     "knopf_de": "✓ durchgeführt / ↩ Durchführung zurücknehmen (l.484)"
    },
@@ -3327,7 +3327,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:611",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:612",
     "komponente": "FgVorschlaege",
     "knopf_de": "⚠ Problem melden"
    },
@@ -4252,7 +4252,7 @@
   },
   {
    "fundstellen": [
-    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:576"
+    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:577"
    ],
    "raison": "Set.delete local : verrou « un clic à la fois » (durchVerrou) libéré après durchgefuehrtSetzen"
   },

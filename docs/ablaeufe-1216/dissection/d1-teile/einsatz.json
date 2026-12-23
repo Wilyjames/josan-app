@@ -5,13 +5,13 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/einsatzsteuerung/planSenden.js:896",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:904",
      "quoi": "Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/planSenden.js:951",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:959",
      "quoi": "cloche schicht_zuweisung « N Schichten, bitte bestätigen » (un avis par maId, zuweisungAvise planStille.js:68), en lot",
      "devrait": false
     },
@@ -59,15 +59,15 @@
    "titre_de": "Plan an alle Eingeplanten senden",
    "appels": [
     "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150",
-    "src/modules/einsatzsteuerung/planSenden.js:896",
-    "src/modules/einsatzsteuerung/planSenden.js:898",
-    "src/modules/einsatzsteuerung/planSenden.js:910",
-    "src/modules/einsatzsteuerung/planSenden.js:917",
+    "src/modules/einsatzsteuerung/planSenden.js:904",
+    "src/modules/einsatzsteuerung/planSenden.js:906",
+    "src/modules/einsatzsteuerung/planSenden.js:918",
+    "src/modules/einsatzsteuerung/planSenden.js:925",
     "src/modules/einsatzsteuerung/planSenden.js:686",
-    "src/modules/einsatzsteuerung/planSenden.js:926",
-    "src/modules/einsatzsteuerung/planSenden.js:1001",
+    "src/modules/einsatzsteuerung/planSenden.js:934",
+    "src/modules/einsatzsteuerung/planSenden.js:1009",
     "src/modules/einsatzsteuerung/planSenden.js:848",
-    "src/modules/einsatzsteuerung/planSenden.js:951"
+    "src/modules/einsatzsteuerung/planSenden.js:959"
    ],
    "ecrit": [
     {
@@ -325,7 +325,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:748",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [
@@ -462,7 +462,7 @@
    "titre_de": "Planungsvorschlag übernehmen",
    "appels": [
     "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:247",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:285"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:289"
    ],
    "ecrit": [
     {
@@ -516,7 +516,7 @@
    "id": "einsatzsteuerung.kastenAusSatzAnlegen",
    "titre_de": "Baustelle aus einem Satz anlegen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:313"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:317"
    ],
    "ecrit": [
     {
@@ -534,7 +534,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:338",
+     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
      "quoi": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
      "devrait": false
     }
@@ -547,8 +547,8 @@
    "id": "einsatzsteuerung.relaisSchicken",
    "titre_de": "Reparatur an den Verantwortlichen schicken",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:338",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:339"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343"
    ],
    "ecrit": [
     {
@@ -1560,7 +1560,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:728",
+     "ou": "src/modules/projekte/repository.js:732",
      "quoi": "nachtrag_eingereicht à la GF",
      "devrait": false
     }
@@ -1596,7 +1596,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:732",
+     "ou": "src/modules/projekte/repository.js:736",
      "quoi": "nachtrag_entschieden au Projektmanager (motif obligatoire si abgelehnt/storniert, befehle.metier.js:244)",
      "devrait": false
     }
@@ -2135,8 +2135,8 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/planSenden.js:921",
-    "src/modules/einsatzsteuerung/planSenden.js:959"
+    "src/modules/einsatzsteuerung/planSenden.js:929",
+    "src/modules/einsatzsteuerung/planSenden.js:967"
    ],
    "raison": "Map/Set.delete d'un état mémoire (envoi incomplet, verrou du double clic)"
   },
@@ -2163,7 +2163,7 @@
    "appels": [
     "src/modules/einsatzsteuerung/planSendenGespeichert.js:52",
     "src/modules/einsatzsteuerung/aviseNurOffen.js:54",
-    "src/modules/einsatzsteuerung/planSenden.js:989"
+    "src/modules/einsatzsteuerung/planSenden.js:997"
    ],
    "raison": "lectures (readWeek, bestaetigungRepository.list)"
   }

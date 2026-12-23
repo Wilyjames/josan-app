@@ -822,7 +822,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                 <div className="kf-item-z"><span>📅 {tagLbl(s.createdAt)}</span></div>
                 {darf && <div className="kf-lt-akt no-print">
                   <button className="btn-ghost sm" onClick={() => erledigen(s.id)} data-anker="notation.notation.stellungnahme-status" data-wert="erledigt">✓ {tt("Erledigt")}</button>
-                  <button className="linkbtn" title={tt("Löschen")} data-anker="notation.notation.stellungnahme-loeschen"
+                  <button aria-label={tt("Löschen")} className="linkbtn" title={tt("Löschen")} data-anker="notation.notation.stellungnahme-loeschen"
                     onClick={() => stellungnahmeLoeschenMitFrage(s, async (grund) => {
                       try { await no.stellungnahmeLoeschen(s.id, grund); toast && toast("✓ " + tt("Gelöscht")); }
                       catch (e) { toast && toast(tt(e.message), "err"); }

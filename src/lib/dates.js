@@ -537,6 +537,8 @@ export const monthLabel=(mk)=>{const m=/^(\d{4})-(\d{1,2})$/.exec(String(mk==nul
   if(!m)return"";
   const mo=Number(m[2]);if(mo<1||mo>12)return"";
   return formatFuer(activeLocale(),{month:"long",year:"numeric"}).format(new Date(Number(m[1]),mo-1,1));};
+/** « 2026-12 » (ou une date) → « 12.2026 », sans langue ; illisible : tel quel. */
+export const monatZahl=(mk)=>{const m=/^(\d{4})-(\d{2})/.exec(String(mk==null?"":mk).trim());return m?`${m[2]}.${m[1]}`:String(mk==null?"":mk);};
 export function quartalLabel(data){if(!data?.weeks?.length)return"";
   const set=new Set();
   data.weeks.forEach(w=>{const m=revDate(w.monday);if(!m)return;

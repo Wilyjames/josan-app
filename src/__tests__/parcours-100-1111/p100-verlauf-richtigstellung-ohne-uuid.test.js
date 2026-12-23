@@ -21,6 +21,6 @@ describe("P100-09 · une Richtigstellung ne montre pas l'UUID entier", () => {
     expect(t).toContain("56e7181b");
   });
   it("la règle n°136 tient pour un ref chaîne (inchangée)", () => {
-    expect(bezugText({ ref: UUID, details: { person: "Erika Muster" } })).toBe("person: Erika Muster · #56e7181b");
+    expect(bezugText({ ref: UUID, details: { person: "Erika Muster" } })).toBe("Person: Erika Muster · #56e7181b");
   });
 });

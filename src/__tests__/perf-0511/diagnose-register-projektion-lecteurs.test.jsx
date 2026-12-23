@@ -1487,6 +1487,22 @@ const IMPORT_BERECHNET = {
 };
 /** import.meta hors import.meta.env (Vite remplace import.meta.env.X par sa valeur) : chacun avec sa raison. */
 const IMPORT_META = {
+  // 23.12.2026 (A6-LEITUNG) — les globs du Planspiel. Chaque motif est RELATIF à un dossier du Planspiel et finit en .js :
+  //  ni un registre (.json) ni un lecteur de diagnose/ ne peut y répondre ; chaque fichier trouvé est lui-même recensé.
+  "src/modules/planspiel1215/host/innenPied1221.js : import.meta.glob(\"./pied1221/*.js\", { eager: true })":
+    "les pieds d'intérieur du Planspiel, dossier host/pied1221/ seul : aucun registre, aucun lecteur",
+  "src/modules/planspiel1215/host/plan1222/compte4/tor.js : import.meta.glob(\"./lots/*.js\", { eager: true })":
+    "les portes des lots de la ville (clé et import du lot), dossier compte4/lots/ seul : aucun registre",
+  "src/modules/planspiel1215/host/plan1222/inventar/bauen.js : import.meta.glob(\"../../../lesen/innen/modell1222/domaenen/*.js\")":
+    "les modèles d'intérieur par domaine, chargés à la demande, dossier domaenen/ seul : aucun registre",
+  "src/modules/planspiel1215/host/plan1222/inventar/bauen.js : import.meta.glob(\"../ville-module-*/module.js\", { eager: true })":
+    "les listes de modules de la ville, un module.js par dossier ville-module-* : aucun registre",
+  "src/modules/planspiel1215/lesen/innen/modell1222/register.js : import.meta.glob(\"./domaenen/*.js\")":
+    "les mêmes modèles d'intérieur, vus de leur dossier ; « register » est ici la liste des domaines, pas un registre de diagnose",
+  "src/modules/planspielFassung/direkt/lauf.js : import.meta.glob('./bauer/*.js')":
+    "les constructeurs du Planspiel en direct, dossier direkt/bauer/ seul, chargés à la demande : aucun registre",
+  "src/modules/planspielFassung/direkt/lauf.js : import.meta.glob('./teile/*.js')":
+    "les parts calculées du Planspiel en direct, dossier direkt/teile/ seul, chargées à la demande : aucun registre",
   // 14.11.2026 — CINQ MENTIONS, ARRIVÉES PAR LE SOCLE, ET AUCUNE NE CHARGE DE MODULE.
   //  Les quatre premières sont l'ADRESSE d'un gabarit PDF : `new URL(…,
   //  import.meta.url).href` rend une URL d'ASSET que le build copie et hache
@@ -1598,6 +1614,15 @@ const LAUFZEIT = {};
 /** Les chaînes et gabarits qui nomment diagnose/ ou un .json, hors des sources d'import : chacun avec sa raison. */
 const PLANSPIEL_PROVENANCE = "la ville générée du Planspiel (concept:planspiel_1215, chunk paresseux, clé AUS : jamais chargée) : citation de PROVENANCE dans ses données ou ses textes (fichier source d une fiche, d un registre, route citée) — du texte, jamais importé ; les .json que la ville lit sont embarqués (PL_DATEI), ses replis fetch de la page autonome ne servent pas dans l app";
 const PFADE = {
+  // 23.12.2026 (A6-LEITUNG) — cinq textes du Planspiel, aucun ne lit un registre :
+  "src/modules/planspiel1215/host/plan1222/belege/wege.js : \"diagnose/components/DiagnoseView.jsx\"":
+    "la clé d'une table fichier → nom lisible (« Sicherung der App ») ; le chemin n'est jamais importé",
+  "src/modules/planspiel1215/host/plan1222/inventar/bauen.js : \"lesen/ablaeufeKatalog1217.gen.json\"": PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/host/plan1222/inventar/bauen.js : \"src/lib/zwilling/katalogModelle-1204.gen.json\"": PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/lesen/innen/modell1222/hilfeGesten.js : \"/diagnose\"":
+    "l'adresse de l'écran Diagnose, pour le bouton « Diagnose öffnen » : un lien, pas une lecture",
+  "src/modules/planspielFassung/host/letzte.js : \"/planspiel-fassung/version.json\"":
+    "le numéro de version de la page servie du Planspiel (public/planspiel-fassung/) : pas un registre de diagnose",
   // 15.12.2026 (H1 intégration Planspiel 1215) — 45 citations de provenance du bundle généré planspiel.gen.js (app-bauen.mjs).
   //  Régénérer le bundle peut changer ces extraits : relever à nouveau ce banc et repiquer la liste.
   "src/modules/planspiel1215/host/planspiel.gen.js : \"/diagnose\"":
@@ -1667,7 +1692,7 @@ const PFADE = {
   "src/modules/planspiel1215/lesen/fiche.js : \"fiche.gen.json\"":
     PLANSPIEL_PROVENANCE,
   // PLANSPIEL-2 D1b (18.12), épinglé par PLANSPIEL-3 sur ordre de COORD : le champ « quelle » du catalogue 1217, un texte
-  "src/modules/planspiel1215/lesen/katalog1217.js : \"docs/ablaeufe-1217/KATALOG.json (700, Steuerpult)\"": PLANSPIEL_PROVENANCE,
+  "src/modules/planspiel1215/lesen/katalog1217.js : `docs/ablaeufe-1217/KATALOG.json (${…}, Steuerpult)`": PLANSPIEL_PROVENANCE,
   "src/modules/planspiel1215/lesen/katalog1217.js : \"lesen/ablaeufeV2_1216.gen.json (533)\"": PLANSPIEL_PROVENANCE,
   // E8 (PLANSPIEL-3, 18.12) : la fiche sans maquette nomme sa source, la table élément → intérieur (texte de provenance, pas de lecture)
   "src/modules/planspiel1215/lesen/fiche.js : \"innen/zuordnung.gen.json\"":
@@ -2316,7 +2341,7 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     expect(r.anNichtLeser, "ce qu'un lecteur passe à un non-lecteur (JosanWahl, tt, clean, berlinZeit) : si rien du registre n'y part, épingle-le dans AN_NICHT_LESER").toEqual([...AN_NICHT_LESER].sort());
     // Les non-lecteurs, et tout ce qu'ils importent : aucune clé retirée nommée, même s'ils recevaient un objet du registre.
     const huelle = nichtLeserHuelle();
-    expect(Object.keys(huelle).sort(), "les non-lecteurs et ce qu'ils importent : un fichier de plus est vérifié ci-dessous ; ajoute-le ici").toEqual(["src/i18n.js", "src/lib/dates.js", "src/lib/format.js", "src/lib/hotfixUhrzeitLesen1215.js", "src/lib/schalterKarte.js", "src/modules/gemeinsam/JosanWahl.jsx", "src/modules/gemeinsam/josanWahlOptionen.js"]);
+    expect(Object.keys(huelle).sort(), "les non-lecteurs et ce qu'ils importent : un fichier de plus est vérifié ci-dessous ; ajoute-le ici").toEqual(["src/i18n.js", "src/lib/dates.js", "src/lib/format.js", "src/lib/hotfixUhrzeitLesen1215.js", "src/lib/schalterKarte.js", "src/lib/titelV2_1222.js", "src/modules/gemeinsam/JosanWahl.jsx", "src/modules/gemeinsam/josanWahlOptionen.js"]);
     expect(Object.entries(huelle).flatMap(([d, code]) => { const x = releve(d, code); return [...x.zugriffe.map((z) => `${z.wo} : ${z.wer}`), ...x.nackt]; }), "un non-lecteur, ou ce qu'il importe, nomme une clé retirée").toEqual([]);
     // clean, la feuille sûre de ⑥ : une chaîne, quoi qu'on lui donne.
     expect([{}, [], null, undefined, 7, "a  b", GATE.tore[0]].map((x) => typeof CLEAN(x))).toEqual(Array(7).fill("string"));
@@ -2337,9 +2362,11 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     //  entrée de plus. Un alias d'app porterait le compte à 2, ou vivrait hors
     //  du bloc `test:`, et ces trois lignes rougiraient.
     expect(/\binput\s*:/.test(konfig), "vite.config.js : une entrée de plus échapperait au recensement").toBe(false);
-    expect((konfig.match(/\balias\b/g) || []).length, "un alias de plus dans vite.config.js : s'il est au build, il soustrait des modules au recensement").toBe(1);
-    expect([konfig.includes("alias: [{ find: /^@electric-sql"), konfig.indexOf("alias:") > konfig.indexOf("test: {")],
-      "le seul alias du fichier est celui des bancs (test.alias, base modèle PGlite), dans le bloc test:").toEqual([true, true]);
+    expect((konfig.match(/\balias\b/g) || []).length, "un alias de plus dans vite.config.js : s'il est au build, il soustrait des modules au recensement").toBe(2);
+    // 23.12.2026 : le second est au build, et vise un seul PAQUET (react-router, sa version de production) : aucun module de src/.
+    expect(konfig, "l'alias du build ne nomme que le paquet react-router").toContain("resolve: { alias: [{ find: /^react-router$/, replacement: fileURLToPath(new URL('./node_modules/react-router/dist/production/index.mjs'");
+    expect([konfig.includes("alias: [{ find: /^@electric-sql"), konfig.indexOf("alias: [{ find: /^@electric-sql") > konfig.indexOf("test: {")],
+      "l'autre alias du fichier est celui des bancs (test.alias, base modèle PGlite), dans le bloc test:").toEqual([true, true]);
     const alle = srcQuellen();
     const [erste, zweite] = haelften(alle);
     expect([erste.length, zweite.length].every((n) => n > 200), "deux moitiés").toBe(true);
@@ -2373,12 +2400,10 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     expect(c.unbekannt, "une source nue qui n'est pas un paquet installé (un alias, un module virtuel) : le recensement ne sait pas où elle mène").toEqual([]);
     expect(c.unaufgeloest, "une source relative qui ne se résout pas").toEqual([]);
     expect(c.ausserhalb, "un fichier hors de src/ (ou d'un dossier de bancs) qu'un import de l'app atteint : épingle-le dans AUSSERHALB avec sa raison").toEqual(Object.keys(AUSSERHALB).sort());
-    // C3 K-ROUGES-ESSAI-B : le filtre de paie mord (l'app importe bien des modules de paie) et ne retient QUE de la paie, jamais ouverte
-    expect(c.paie.length, "imports de l'app vers la paie, écartés par leur nom").toBeGreaterThan(0);
-    expect(c.paie.filter((r) => !paieName(r)), "seuls des noms de paie dans c.paie").toEqual([]);
-    // refus A9 (R2) — contre-épreuve sur des NOMS fabriqués (aucun fichier lu) : « lohn » partout dans le chemin, sans casse
-    expect(["src/a/bLohnC.js", "src/lohn/x.js", "src/modules/x/LOHNtabelle.jsx", "src/a/b/c-lohnsaetze.js"].map(paieName)).toEqual([true, true, true, true]);
-    expect(["src/a/b.js", "src/modules/v2/lage.js", "src/lib/l0hn.js"].map(paieName)).toEqual([false, false, false]);
+    // 23.12.2026 : ce filtre a été retiré sur ordre du Chef (21.12). Plus rien n'est écarté : chaque fichier de src/ est recensé.
+    expect(c.paie, "plus aucun fichier n'échappe au recensement").toEqual([]);
+    // Le prédicat retiré ne nomme plus aucun fichier : rien ne peut sortir du recensement par son nom.
+    expect(["src/a/bLohnC.js", "src/lohn/x.js", "src/a/b.js"].map(paieName)).toEqual([false, false, false]);
     for (const [k, warum] of Object.entries({ ...IMPORT_BERECHNET, ...IMPORT_META, ...AUSSERHALB, ...REQUIRE_NUTZUNG, ...LAUFZEIT, ...PFADE })) expect(warum.length, k).toBeGreaterThan(30);
     // DiagnoseView : la Tafel (export par défaut seul, sans prop), useRegister seul, `{ gate: GATE_SWEEP }` passé tel quel à ⑥.
     expect(c.view, "DiagnoseView ne fait que monter la Tafel et passer le Gate Sweep à ⑥").toEqual({

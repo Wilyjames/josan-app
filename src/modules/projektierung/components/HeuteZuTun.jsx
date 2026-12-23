@@ -10,13 +10,16 @@
 //  Le calcul : heuteZuTun.js, sur `tafel()` et l'Abgleich der Besetzung.
 //  Monté seulement quand la clé `projektierung:heute_zu_tun` est allumée.
 // ============================================================
-import { useMemo, useState } from "react";
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { tafel } from "../wochenplanBindung.js";
 import { ZU_TUN_ART, ZU_TUN_ZEIGEN, ZU_TUN_ZIEL, heuteZuTun } from "../heuteZuTun.js";
 import { useAbgleichErgebnis } from "../abgleichStand.js";
 import { abgleichGesamt } from "../besetzungAbgleich.js";
+import ReicheTafel from "../../gemeinsam/ReicheTafel.jsx";
+import { infoProjekteAn } from "../../projekte/lage1223.js";
+import { projektierungLage } from "../lage1223.js";
 
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const LEER = Object.freeze([]);
@@ -35,6 +38,7 @@ const LEISE = new Set([ZU_TUN_ART.OHNE_SIPLA, ZU_TUN_ART.ABLAUF]);
  * @param {object} p.data            `data.weeks`
  * @param {Array}  p.eintraege       l'index des dossiers
  * @param {boolean} [p.ohneDossiers] aucun dossier enregistré : il n'y a pas d'Abgleich à attendre
+ * @param {boolean} [p.nichtGelesen] la liste des dossiers n'a pas pu être lue : dit, jamais pris pour « aucun dossier »
  * @param {string} [p.heute]
  * @param {Function} [p.onOeffnen]   ouvre un dossier (id)
  * @param {Function} [p.onLesen]     ouvre la lecture d'un PDF
@@ -42,7 +46,7 @@ const LEISE = new Set([ZU_TUN_ART.OHNE_SIPLA, ZU_TUN_ART.ABLAUF]);
  */
 const KEIN_ABGLEICH = abgleichGesamt([]);
 
-export default function HeuteZuTun({ data, eintraege, ohneDossiers = false, heute = null, onOeffnen, onLesen, oeffneZiel }) {
+export default function HeuteZuTun({ data, eintraege, ohneDossiers = false, nichtGelesen = false, heute = null, onOeffnen, onLesen, oeffneZiel }) {
   // Le verdict que l'écran « Abgleich » de la même page a rendu (abgleichStand.js) ; null = il se calcule encore.
   const gemeldet = useAbgleichErgebnis();
   const abgleich = ohneDossiers ? KEIN_ABGLEICH : gemeldet;
@@ -50,7 +54,7 @@ export default function HeuteZuTun({ data, eintraege, ohneDossiers = false, heut
   const tag = heute || berlinTag(new Date());
   const [alle, setAlle] = useState(false);
   const t = useMemo(() => (weeks ? tafel({ weeks, eintraege: eintraege || LEER, heute: tag }) : null), [weeks, eintraege, tag]);
-  const liste = useMemo(() => heuteZuTun({ tafel: t, abgleich, heute: tag }), [t, abgleich, tag]);
+  const info = infoProjekteAn(); const liste = useMemo(() => heuteZuTun({ tafel: t, abgleich, heute: tag, mitQuellen: info }), [t, abgleich, tag, info]);
   const gezeigt = alle ? liste.zeilen : liste.zeilen.slice(0, ZU_TUN_ZEIGEN);
   const gehe = (z) => {
     if (z.ziel.typ === ZU_TUN_ZIEL.PLAN) { if (oeffneZiel) oeffneZiel(z.ziel.ziel); }
@@ -59,13 +63,20 @@ export default function HeuteZuTun({ data, eintraege, ohneDossiers = false, heut
   };
   const kann = (z) => (z.ziel.typ === ZU_TUN_ZIEL.PLAN ? Boolean(oeffneZiel) : z.ziel.typ === ZU_TUN_ZIEL.DOSSIER ? Boolean(onOeffnen) : Boolean(onLesen));
 
+  // INFO-STANDARD (K11, 23.12.2026, projekte:info_standard_1223) : les mêmes tâches, chacune avec ses réponses et sa liste.
+  if (info && !nichtGelesen) {
+    const l = projektierungLage({ tafel: t, zeilen: liste.zeilen, bereit: liste.bereit });
+    return <ReicheTafel titel="Lage der Projektierung" satz={l.satz} punkte={l.punkte.map((p) => ({ ...p, los: kann(p.zeile) ? () => gehe(p.zeile) : null, liste: p.liste && oeffneZiel && p.liste.ziele.every(Boolean) ? { ...p.liste, gehe: (i) => oeffneZiel(p.liste.ziele[i]) } : p.liste }))} hinweis={liste.bereit || !t ? "" : "Die Besetzung wird noch mit den Sicherungsplänen verglichen."} leer={liste.bereit ? "Hier ist gerade nichts zu tun." : ""} anker="projektierung.lage" />;
+  }
+
   return (
     <section className="sec pj-zutun" data-anker="projektierung-zu-tun" data-zahl={liste.zahl} data-bereit={liste.bereit ? "ja" : "nein"}>
       <div className="sec-h"><span className="sec-t">{tt("HEUTE ZU TUN")}</span></div>
       <div className="sec-b">
-        {liste.zahl === 0
+        {nichtGelesen ? <p className="pj-zutun-leer" role="alert" data-anker="projektierung-zu-tun-nicht-gelesen">{tt("Die Liste der Projektierungen konnte nicht gelesen werden. Was zu tun ist, lässt sich gerade nicht sagen.")}</p>
+          : liste.zahl === 0
           ? <p className="pj-zutun-leer" data-anker="projektierung-zu-tun-leer">{liste.bereit
-            ? tt("Nichts zu tun: Jede kommende Schicht mit Sicherungsplan ist projektiert, geprüft und nach Plan besetzt.")
+            ? tt(oderLuecke("Nichts zu tun: Jede kommende Schicht mit Sicherungsplan ist projektiert, geprüft und nach Plan besetzt."))
             : tt("Wochenplan und Besetzung werden geprüft …")}</p>
           : <>
             <p className="pj-zutun-kopf" data-anker="projektierung-zu-tun-kopf"><b className="tnum">{liste.zahl}</b>{" "}{tt(liste.zahl === 1 ? "Aufgabe" : "Aufgaben")}{" · "}{tt("die nächste Schicht zuerst")}{!liste.bereit ? ` · ${tt("die Besetzung wird noch geprüft")}` : ""}</p>

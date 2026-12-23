@@ -144,7 +144,7 @@ export const probe = {
 
         // Le monde de départ ne porte AUCUNE Belegung nommée (0/8 BELEGT
         // partout, vérifié à l'écran) : la table est vide, aucun bouton
-        // « auszieht heute »/« Auszug zurücknehmen » n'existe encore. On crée
+        // « zieht heute aus »/« Auszug zurücknehmen » n'existe encore. On crée
         // donc deux séjours réels par « + einquartieren » (le seul geste qui
         // pose une Belegung dans cet écran) : un premier pour l'Auszug, puis
         // un second sur le MÊME lit / mêmes nuits pour faire naître le
@@ -238,7 +238,7 @@ export const probe = {
         // Auszug (sur A, qui est resté ouvert) puis Auszug zurücknehmen.
         const clicSortie = await page.evaluate(() => {
           const tr = [...document.querySelectorAll("table tbody tr")].find((x) => /VT2609 Test Auszug/i.test(x.innerText || ""));
-          const b = tr && [...tr.querySelectorAll("button")].find((x) => /auszieht heute/i.test(x.innerText || ""));
+          const b = tr && [...tr.querySelectorAll("button")].find((x) => /zieht heute aus/i.test(x.innerText || ""));
           if (!b) return false; b.click(); return true;
         });
         await warten(1500);
@@ -293,7 +293,7 @@ export const probe = {
         o.mesure(`geste:${g1.id}:cloche`, { clocheClic, panel });
         const problemVu = panel && /[Pp]roblem/.test(panel);
 
-        const auszugOk = clicSortie && apresAuszug && /Auszug zurücknehmen/i.test(apresAuszug) && zuruecknehmen && zuruecknehmen.confirme && zuruecknehmen.apresRetour && /auszieht heute/i.test(zuruecknehmen.apresRetour);
+        const auszugOk = clicSortie && apresAuszug && /Auszug zurücknehmen/i.test(apresAuszug) && zuruecknehmen && zuruecknehmen.confirme && zuruecknehmen.apresRetour && /zieht heute aus/i.test(zuruecknehmen.apresRetour);
         const lu = { pose_A: posA, pose_B: posB, rows_apres_pose: rowsApres, konflikt_vu: konfliktVu, auszug: { clicSortie, apresAuszug, zuruecknehmen }, cloche_panel: panel, problem_vu: !!problemVu };
         if (auszugOk && konfliktVu && problemVu) {
           gesteErgebnis(o, g1, "PASS", lu);

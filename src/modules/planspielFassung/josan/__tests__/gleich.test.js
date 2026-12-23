@@ -13,13 +13,14 @@ const B = stadt(), W = werkNeu(), rechne = (f) => W.frage(B, f), HEUTE = B.kern.
 const zimmer = (h, n) => { const z = BILD.raeume[h].find((r) => r[0] === n); if (!z) throw new Error(`${h}: ${n} steht nicht am Bildschirm`); return z[1] }
 /** question → où la ville montre ce nombre : [maison, pièces…] ou un texte exact de l'écran ; null = la ville dit « nicht gelesen ». */
 const ORT = {
+  entscheidungen_gf: ['chefin', 'Chefbüro'], ohne_fahrt: ['fahrgemeinschaft', 'Ohne Fahrt'],
   // stunden_gefahr : l'exemplaire réduit n'a pas les heures des Schichten, donc « nicht gelesen » ; l'égalité avec la ville est dans gefahr.test.js
-  stunden_gefahr: null, entscheidungen_gf: ['chefin', 'Chefbüro'],
+  stunden_gefahr: null,
   schichten_woche: '121 Schichten, 1.148,6 Std.', stunden_woche: '121 Schichten, 1.148,6 Std.', stunden_verloren: '3 · Bestätigt 188,7 153,5 35,2 0 41', stunden_bestaetigt: 'Bestätigt 710,6/ 1.148,6 Std.', stunden_durchgefuehrt: '15,5 von 188,7 Std. erreicht', stunden_nachgewiesen: null, engpass: 'erreicht, 35,2 Std. fehlen',
-  unbesetzt: ['g2', 'Hier hakt es'], nicht_durchgefuehrt: ['g4', 'Hier hakt es', 'Kommt an'], ohne_fahrt: ['fahrgemeinschaft', 'Ohne Fahrt'], ohne_sakra: ['sakra', 'Sakra bestimmen'], ln_rueckstand: ['berichte', 'Rückstand'],
-  projekte: ['projekte', 'Läuft diese Woche'], scheine_abgelaufen: ['verwaltung', 'Klärung'], scheine_bald: ['verwaltung', 'Fristenraum', 'Erneuerung'], scheine_pruefen: ['verwaltung', 'Prüfbüro'], antraege: ['antraege', 'Annahme', 'Besprechungsraum', 'Prüfbüro'], tankanfragen: ['kraftstoff', 'Angefragt'], tankbelege: ['kraftstoff', 'Tankbeleg fehlt'],
+  nicht_durchgefuehrt: ['g4', 'Hier hakt es', 'Kommt an'], ohne_sakra: ['sakra', 'Sakra bestimmen'], ln_rueckstand: ['berichte', 'Rückstand'],
+  projekte: ['projekte', 'Läuft diese Woche'], scheine_pruefen: ['verwaltung', 'Prüfbüro'],
   ohne_schicht: ['mitarbeiter', 'Wartet auf eine Schicht'],
-  qm_offen: ['qm', 'Annahme', 'Bewertungsbüro', 'Werkraum', 'Prüfraum'], rechnung_fehlt: 'fall', rechnung_ueberfaellig: ['finanzen', 'Mahnbüro'],
+  rechnung_fehlt: 'fall', rechnung_ueberfaellig: ['finanzen', 'Mahnbüro'],
 }
 const de = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE')
 

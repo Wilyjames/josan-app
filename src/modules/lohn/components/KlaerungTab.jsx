@@ -29,10 +29,11 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   lohnKlaerungRepository, LOHN_KLAERUNG_QK,
   offeneFaelle, offeneFaelleImMonat, klaerungsKandidaten, istUeberfaellig,
+  LOHN_KLAERUNG_KEY,
 } from "../klaerung.js";
 // 11.11.2026 · revue complète lohn — les trois règles d'écran, pures (leur
 // motif est dans le fichier) : lecture ≠ vide, écarté ≠ ouvert, clef d'envoi.
-import { klaerungLeseStand, klaerungZaehler, neuerFrageRuf } from "./klaerungSchirm.js";
+import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { klaerungLeseStand, klaerungZaehler, neuerFrageRuf } from "./klaerungSchirm.js";
 
 // La clé Schicht d'un candidat = son futur libellé de cas : un cas déjà
 // ouvert ne se repropose pas.
@@ -86,7 +87,7 @@ function Fakt({ k, v, breit }) {
 
 export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
   const { gemeinsamerMonat = null, onMonat = null } = useContext(MonatGeteiltKontext) || {}; const [monat, setMonatLokal] = useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };   // P28 (16-M1, lohn:monat_geteilt) : le mois vient de LohnBereich (contexte) et y retourne ; AUS = {} → le mois d'avant
-  const [zeigeErledigte, setZeigeErledigte] = useState(false);
+  const [zeigeErledigte, setZeigeErledigte] = useState(false); const [alleKandidaten, setAlleKandidaten] = useState(false);
   // Formulaire « Fall anlegen »
   const [fName, setFName] = useState("");
   const [fSchicht, setFSchicht] = useState("");
@@ -169,7 +170,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
     const schon = new Set((q.data || []).map((f) => `${f.name}|${f.schicht}`));
     return klaerungsKandidaten(einsaetze, monat)
       .filter((k) => !schon.has(`${k.name}|${schichtLabel(k)}`))
-      .slice(0, 20);
+      ;
   }, [einsaetze, monat, q.data]);
 
   const zuStand = useGeschlosseneMonate([monat, ...(faelle || []).map((f) => f && f.monat)]); const zuText = (m) => (m && zuStand[m] ? `${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : ""); const anlegen = async ({ name, schicht, grund, frist }) => {   // M1.ba-03b : zuText = la phrase de klaerung.js#monatVerriegelt, avant le clic
@@ -181,7 +182,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
   };
 
   const { status: zaehler, verworfen: verworfenZahl } = klaerungZaehler(q.data);
-  const leseStand = klaerungLeseStand(q);
+  const gefallen = useLeseFehler(LOHN_KLAERUNG_KEY); const leseStand = gefallen ? "fehler" : klaerungLeseStand(q);
 
   // 06.09.2026 — LES CAS QUI RETIENNENT LA PAIE DU MOIS CHOISI. Même autorité
   // que la clôture et que le bandeau rouge du Monat : `offeneFaelleImMonat`,
@@ -248,8 +249,8 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
           {/* ---------- Candidats automatiques du mois ---------- */}
           {kandidaten.length > 0 &&
             <div className="ln-panel klr-kandidaten no-print">
-              <div className="ln-panel-t">{tt("Kandidaten aus dem Plan")} ({kandidaten.length})</div>
-              {kandidaten.map((k, i) => (
+              <div className="ln-panel-t">{tt("Kandidaten aus dem Plan")} ({kandidaten.length > 20 && !alleKandidaten ? `20 ${tt("von")} ${kandidaten.length}` : kandidaten.length})</div>
+              {(alleKandidaten ? kandidaten : kandidaten.slice(0, 20)).map((k, i) => (
                 <div key={i} className="rowbtns klr-kandidat">
                   <span className="fns"><b>{k.name}</b> · {k.datumUnlesbar ? k.datum : berlinDatum(k.datum)}{k.baustelle ? ` · ${k.baustelle}` : ""} — {tt(k.grund)}</span>
                   <span className="grow" />
@@ -257,6 +258,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                     anlegen({ name: k.name, schicht: schichtLabel(k), grund: k.grund })}>
                     {tt("Fall anlegen")}</button>}
                 </div>))}
+              {kandidaten.length > 20 && <button type="button" className="btn-ghost sm no-print" data-testid="lohn-klaerung-alle" onClick={() => setAlleKandidaten((a) => !a)}>{tt(alleKandidaten ? "weniger zeigen" : "alle zeigen")}</button>}
             </div>}
 
           {/* ---------- Fall von Hand anlegen (n°93 : grille étiquetée) ---------- */}

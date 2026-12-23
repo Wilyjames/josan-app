@@ -25,9 +25,11 @@ import { arbeitsliste } from "../../durchfuehrung/logic.js";
 import { offeneVorschlaege } from "../../statistik/logic.js";
 import { planBedarfWoche } from "../../material/wochenRueckblick.js";
 import { schichtBereitsFreigegeben, doppelbelegSignale } from "../../kraftstoff/logic.js";
+import { plausibilitaet, plausiUmfeldAus } from "../../kraftstoff/plausibilitaet.js";
 import { lvCockpitStand } from "../../projekte/lvCockpit.js";
 import { bereichName } from "../../verlauf/bereiche.js";
 import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
+import { kundeEntscheidung } from "../../../lib/kunden.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const L = (v) => (Array.isArray(v) ? v : []);
@@ -391,6 +393,17 @@ function belegDoppelt(k) {
   }
   return mehrzahl(DOPPELT.get(l), "rot");
 }
+/** Menge ou montant hors du normal pour la distance (la règle du Leitstand, celle de « Auffälliges beim Kraftstoff »). Le montant ne sort pas ; gardé tant que la liste est la même. */
+const AUFFAELLIG = new WeakMap();
+function tankAuffaellig(k) {
+  const l = k.kraftstoff && k.kraftstoff.anfragen;
+  if (!Array.isArray(l)) return null;
+  if (!AUFFAELLIG.has(l)) {
+    const RANG = { kritisch: 0, ungewoehnlich: 1 }, urteil = (a) => plausibilitaet(a, plausiUmfeldAus(a, l, a.beleg && a.beleg.belegBetrag != null ? { belegBetrag: a.beleg.belegBetrag } : {})).stufe;
+    AUFFAELLIG.set(l, l.filter((a) => a && (a.status === "eingereicht" || a.status === "beleg_erhalten")).map((a) => [a, RANG[urteil(a)]]).filter((x) => x[1] != null).sort((a, b) => a[1] - b[1]).map(([a]) => satz(a.name, a.baustelle)));
+  }
+  return mehrzahl(AUFFAELLIG.get(l), "rot");
+}
 /** Candidats à un logement déjà inscrits, encore devant nous, sans décision. */
 function bettenKandidaten(k, f) {
   const u = k.ukRoh;
@@ -423,6 +436,19 @@ function lektionen(k) {
   return mehrzahl(k.lektionen.filter((x) => x && x.stand === "treffen" && (k.profil !== "lnb" || x.bereich === "ln")).map((x) => satz(x.baustelle, x.text)), "info");
 }
 
+/** Clients au plan des sept derniers jours et des quatorze prochains, sans modèle de Leistungsnachweis choisi (la règle de la LN, `kundeEntscheidung`). */
+function kundeOhneVorlage(k, f) {
+  if (!Array.isArray(k.weeks) || !k.sd || !Array.isArray(k.sd.mitarbeiter)) return null;
+  const von = plusTage(f.heute, -7), bis = plusTage(f.heute, 14), je = new Map();
+  for (const w of k.weeks) for (const b of L(w && w.blocks)) for (let d = 0; b && d < 7; d += 1) {
+    const D = L(b.days)[d], dd = D && txt(D.kunde) && w.monday ? dayDate(w.monday, d) : null, iso = dd ? isoDay(dd) : "";
+    if (!iso || iso < von || iso > bis || niemandVorOrt(D.status) || kundeEntscheidung(k.sd, D.kunde).geregelt) continue;
+    const s = txt(D.kunde).toUpperCase(), alt = je.get(s);
+    je.set(s, { name: alt ? alt.name : txt(D.kunde), iso: alt && alt.iso < iso ? alt.iso : iso, n: (alt ? alt.n : 0) + 1 });
+  }
+  return mehrzahl([...je.values()].sort((a, b) => a.iso.localeCompare(b.iso)).map((x) => satz(x.name, `${x.n} ${x.n === 1 ? "Tag" : "Tage"} im Plan`, `ab ${tagKurz(x.iso)}`)), "gelb");
+}
+
 // ---------- Smart ----------
 function kettenLaufen(k) {
   if (!Array.isArray(k.ketten)) return null;
@@ -449,5 +475,5 @@ export const RECHNER = Object.freeze({
   materialRaus, fahrzeugeFrei, protokollFehlt, fahrzeugDoppelt, bettenFrei, bettenWechsel,
   abfahrten, ohnePlatz, saldenOffen, tankEilig, antraegeOffen, neueLeute, doppelteNamen, tagesWerk,
   aufgabenOhneZustaendige, heuteErledigt, nachtraegeOffen, nachtraegeWarten, losKnapp, kostenOffen,
-  kettenLaufen, variantenOffen, radar, appFehler, sollIst, befundeOffen, materialNaechsteWoche, tankDoppelt, belegDoppelt, bettenKandidaten, lektionen, bettenUnklar, seitGestern,
+  kettenLaufen, variantenOffen, radar, appFehler, sollIst, befundeOffen, materialNaechsteWoche, tankDoppelt, belegDoppelt, tankAuffaellig, bettenKandidaten, kundeOhneVorlage, lektionen, bettenUnklar, seitGestern,
 });

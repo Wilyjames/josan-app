@@ -1406,6 +1406,27 @@ export const AKTION_LABEL = {
   erneut_abgelehnt: "Erneut abgelehnt",
 };
 
+/** S2 · Texte (23.12.2026) : codes écrits par le SERVEUR (migrations) ou par une constante, que le balayage des littéraux (K-1676) ne voit pas.
+ *  Ils se lisaient bruts au journal. */
+const AKTION_ANDERSWO = {
+  zwilling_band_gehandelt: "Im Zwilling gehandelt",
+  zwilling_band_rueckgaengig: "Handlung im Zwilling rückgängig gemacht",
+  arbzg_ausnahme: "Arbeitszeit: Ausnahme eingetragen",
+  arbzg_regelung: "Arbeitszeit: Regelung geändert",
+  vertrag_kontingent_freigabe: "Über das Vertragskontingent freigegeben",
+  vertrag_kontingent_freigabe_zurueck: "Freigabe über das Vertragskontingent zurückgenommen",
+  vertrag_kontingent_regelung: "Regelung zum Vertragskontingent geändert",
+  ausstand_automatisch_beiseitegelegt: "Wartende Eingabe automatisch beiseitegelegt",
+  ausstand_automatisch_zusammengefuehrt: "Wartende Eingabe automatisch zusammengeführt",
+  ausstand_schleife_gestoppt: "Wiederholtes Senden gestoppt",
+  ausstand_spur_zu_gross: "Wartende Eingabe zu groß — geparkt",
+  arbeitsunfall_gemeldet: "Arbeitsunfall gemeldet",
+  bestaetigung_verweigert: "Bestätigung verweigert",
+  material_baustellen_qr_erzeugt: "Baustellen-QR erzeugt",
+  material_baustellen_qr_entzogen: "Baustellen-QR entzogen",
+  konto_mit_akte_verknuepft: "Konto mit Mitarbeiterakte verknüpft",
+};
+
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,
  *  le journal de production en porte. `aktionLabel` doit les rendre lisibles
  *  aussi longtemps que ces lignes existent, c.-à-d. toujours.
@@ -1489,6 +1510,7 @@ export function aktionLabel(code, uebersetzen) {
     const c = String(code == null ? "" : code).trim();
     if (!c) return "";
     if (Object.prototype.hasOwnProperty.call(AKTION_LABEL, c)) return t(AKTION_LABEL[c]);
+    if (Object.prototype.hasOwnProperty.call(AKTION_ANDERSWO, c)) return t(AKTION_ANDERSWO[c]);
     // Famille dynamique : le préfixe le plus long gagne.
     const pref = Object.keys(AKTION_PRAEFIX)
       .filter((p) => c.startsWith(p) && c.length > p.length)

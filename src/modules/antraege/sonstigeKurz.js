@@ -1,6 +1,7 @@
 // MA-3 · 23.12.2026 — les lignes de MaSonstigeKurz.jsx, calculées à part. Pur, lecture seule.
 import { euro } from "../../lib/format.js";
 import { anzeigeTag, berlinTag } from "../../lib/dates.js";
+import { sonstigeSatz } from "../ma-design/infoSatz.js";
 import { antraegeVon, statusInfo, typInfo } from "./logic.js";
 
 const KLASSE = { gruen: "genehmigt", rot: "abgelehnt" };   // les pastilles de la liste d'à côté (st-chip), même couleur par sens
@@ -20,9 +21,9 @@ export function sonstigeKurz(antraege, meId, mitarbeiter = []) {
   if (!meId) return [];
   const anMich = (antraege || []).filter((a) => a && a.typ === "tausch" && a.status === "kollege" && a.zielMitarbeiterId === meId)
     .map((a) => ({ id: a.id, ic: "🙋", titel: "Tausch-Anfrage an dich", detail: [a.name, a.schichtRef && a.schichtRef.label].filter(Boolean).join(" · "),
-      bereich: "tausch", knopf: "Antworten", klasse: "eingereicht", wort: "wartet auf dich", status: a.status }));
+      bereich: "tausch", info: "Bis zu deiner Antwort bleibt die Schicht bei " + (a.name || "deinem Kollegen") + ".", knopf: "Antworten", klasse: "eingereicht", wort: "wartet auf dich", status: a.status }));
   const meine = antraegeVon(antraege, meId).map((a) => { const t = typInfo(a.typ), s = statusInfo(a.status);
     return { id: a.id, ic: t.ic, titel: t.label, detail: [a.betrag != null ? euro(a.betrag) : "", antragWorum(a, mitarbeiter)].filter(Boolean).join(" · "),
-      bereich: a.typ === "vorschuss" ? "vorschuss" : "tausch", knopf: "Ansehen", klasse: KLASSE[s.farbe] || "eingereicht", wort: s.label, status: s.key }; });
+      info: sonstigeSatz(a, { kollege: person(mitarbeiter, a.zielMitarbeiterId) }), bereich: a.typ === "vorschuss" ? "vorschuss" : "tausch", knopf: "Ansehen", klasse: KLASSE[s.farbe] || "eingereicht", wort: s.label, status: s.key }; });
   return [...anMich, ...meine];
 }

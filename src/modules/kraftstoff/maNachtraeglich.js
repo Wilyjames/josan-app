@@ -29,7 +29,7 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { readFromKarte } from "../../data/backendFlag.js";
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, zahlAusDe } from "../../lib/format.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { FUELREQ_KEY, kraftstoffRepository } from "./repository.js";
@@ -46,7 +46,7 @@ export function nachtraeglichAn(karte = null) {
 
 const zahl = (x) => {
   if (x == null || String(x).trim() === "") return NaN;
-  return typeof x === "number" ? x : parseFloat(String(x).replace(",", "."));
+  return typeof x === "number" ? x : (zahlAusDe(x) ?? NaN);
 };
 const rund2 = (x) => Math.round(x * 100) / 100;
 

@@ -12,7 +12,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-11 (41) : interrupteur statistik.aktion_wartet_relesen, voir fin de fichier
-import { sGet } from "../../lib/storage.js";
+import { sGet } from "../../lib/storage.js"; import { monatZahl } from "../../lib/dates.js";
 import { statistikRepository } from "./repository.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { fuhrparkRepository } from "../fuhrpark/repository.js";
@@ -123,7 +123,7 @@ export function kostenAusFuhrpark(fp = {}) {
       const teil = Math.floor(cent / monate.length);
       return monate.map((monat, i) => ({ ...grund,
         id: `fuhrpark:versicherung:${v.id}:${monat}`,
-        bezeichnung: `${grund.bezeichnung} · ${monat}`,
+        bezeichnung: `${grund.bezeichnung} · ${monatZahl(monat)}`,
         betrag: (i === monate.length - 1 ? cent - teil * (monate.length - 1) : teil) / 100,
         datum: monat + "-01",
         // R3.3 : le Leistungszeitraum d'une part est SON mois (borné par von/bis) —

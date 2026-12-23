@@ -8,6 +8,7 @@
 import { faelleVon, fallVon, fallZurSchicht, siehtGanzes, beiDir } from './stadt.js'
 import { finde, imSatz, tagAus, andereWoche, plusTage } from './frage.js'
 import { zahlAntwort } from './zahlen.js'
+import { wasJetzt } from '../../../lib/assistent/wissen/fragen/folgen.js'
 import { erfahrungSatz, entschiedenAntwort } from './gedaechtnis.js'
 
 const L = (x) => (Array.isArray(x) ? x : []), ein = (l) => [...new Set(l.filter(Boolean))], T = (iso) => { const [j, m, t] = iso.split('-'); return `${t}.${m}.${j}` }
@@ -76,9 +77,28 @@ async function brennt(b, rechne) {
   return fertig([satz(`Offene Fälle: ${[ganz && dir.length === l.length ? '' : n(dir, 'bei dir'), ganz ? n(l, 'im ganzen Betrieb') : ''].filter(Boolean).join(', ')}. Zuerst: ${ende(zeig[0].ti)}`), ...karten(s, 'zwilling_faelle'), ...(rest > 0 ? [grenze(`${zahl(rest, 'weiterer Fall steht', 'weitere Fälle stehen')} im Planspiel.`)] : []), grenze(NUR_GERECHNET)], zeig.map(fallKnopf))
 }
 
+/** Une place et la liste du Planungsassistent (assistent/handelnErsatz.js) : mêmes personnes, même ordre, ce qui manque dit sous chaque nom. */
+const ersatzKarte = (s, mitWem) => ({ name: `${s.baustelle || 'ohne Titel'} · ${s.funktion}`, pastille: `${new Date(s.iso + 'T12:00:00Z').toLocaleDateString('de-DE', { weekday: 'short', timeZone: 'UTC' })} ${T(s.iso)}`, zeile: [
+  s.zeit ? `${s.zeit} Uhr.` : '',
+  mitWem && s.ersetzt ? `Eingeteilt ist ${s.ersetzt}.` : '',
+  ...s.personen.map((p, i) => `${i + 1}. ${p.name}${p.gut.length ? `: ${p.gut.join(' · ')}` : ''}${p.offen.length ? `\n${p.tun ? 'Noch zu tun' : 'Noch zu bestätigen'}: ${p.offen.join(' · ')}` : ''}`),
+  s.personen.length ? '' : ende(s.keiner || 'Niemand kommt in Frage'),
+].filter(Boolean).join('\n') })
+const ersatzZahl = (l) => { const n = l.filter((s) => s.personen.length).length, k = l.filter((s) => s.personen.length && s.personen[0].offen.length).length
+  return `${n === l.length ? (n === 1 ? 'Dafür gibt es einen Vorschlag' : `Für ${n === 2 ? 'beide' : `alle ${n}`} Schichten gibt es einen Vorschlag`) : n ? `Für ${n} von ${l.length} Schichten gibt es einen Vorschlag` : 'Dafür kommt niemand in Frage'}${!k ? '' : n === 1 ? '; vorher ist noch etwas zu klären' : k === n ? '; vorher ist jeweils noch etwas zu klären' : `; bei ${k} ist vorher noch etwas zu klären`}.` }
+const LISTE = 'zwilling_ersatz'
+export const LISTE_UNGELESEN = 'Diese Wege rechnet das Planspiel. Die Liste des Planungsassistenten ist gerade nicht gelesen, dort können andere Namen stehen.'
+/** « Wer kann am … die 325 in … übernehmen? » : null = aucune telle place au plan, Josan répond comme hier. `liste` : (question) => handelnErsatz.js#ersatzLesen */
+export async function postenAntwort(q, liste, { heute }) {
+  const tag = tagAus(q.text, heute); if (!tag || tag < heute) return null
+  const r = await liste({ von: tag, bis: tag, posten: { tag, funktion: (/(?:^|[^\d.])(\d{3})(?![\d.])/.exec(q.text) || [])[1] || '', text: q.text } }).catch(() => null)
+  if (!r || !r.gelesen || !r.stellen.length) return null
+  return fertig([satz(`${r.stellen.some((s) => !s.ersetzt) ? `${zahl(r.stellen.length, 'Platz ist', 'Plätze sind')} noch offen` : 'Der Platz ist besetzt; fällt die Person aus, geht es so'}. ${ersatzZahl(r.stellen)}`), ...karten(r.stellen.map((s) => ersatzKarte(s, true)), LISTE), grenze(NUR_GERECHNET)])
+}
+
 const WEGE = 'zwilling_wege'
 const EINSATZ = /^(Niemand eingeteilt|Stelle unbesetzt|Zusage abgelehnt|Zusage fehlt|Pflicht vor dem Einsatz|Nachweis abgelaufen)$/
-async function einspringen(q, b, rechne, { heute, fallOffen }) {
+async function einspringen(q, b, rechne, { heute, fallOffen, liste }) {
   if (q.nurOffen) return null   // « Wer kann … übernehmen? » : Josan juge les Nachweise plus strictement que la ville ; il répond, le bouton mène à la ville
   if (andereWoche(q.text)) return null
   if (!b.D1 || !b.D2 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann keinen Ersatz rechnen.')])
@@ -90,6 +110,9 @@ async function einspringen(q, b, rechne, { heute, fallOffen }) {
   const offen = L(L(b.D1.bahn)[1])[1], ids = Object.keys(b.kern.eo || {}).filter((id) => L(offen).includes(b.kern.eo[id]) && passt(b.kern.eo[id]))
   if (!f && ids.length) f = fallZurSchicht(l, b.kern, ids[0])
   if (!f && (bn || tag)) f = l.find((x) => b.kern.faelle[x.id] && EINSATZ.test(x.n) && L(x.ob).some(passt)) || null
+  // des places ouvertes : la liste du Planungsassistent ; une absence, un Nachweis ou un véhicule restent aux Wege de la ville
+  const eIds = f && b.kern.faelle[f.id] && Array.isArray(b.kern.faelle[f.id].ids) ? b.kern.faelle[f.id].ids : ids, plan = liste && eIds.length ? await liste({ von: tag || heute, bis: tag || sonntag, ids: eIds }).catch(() => null) : null
+  if (plan && plan.gelesen && plan.stellen.length) return fertig([satz(`${f ? `${f.ti}: ` : ''}${zahl(plan.stellen.length, 'Platz ist', 'Plätze sind')} offen${f ? '' : ` ${wo}`}. ${ersatzZahl(plan.stellen)}`), ...karten(plan.stellen.slice(0, 6).map((s) => ersatzKarte(s)), LISTE), ...(plan.stellen.length > 6 ? [grenze(`${zahl(plan.stellen.length - 6, 'weiterer Platz steht', 'weitere Plätze stehen')} im Wochenplan.`)] : []), grenze(NUR_GERECHNET)], [f ? fallKnopf(f) : offnen({ haus: 'g2', raum: 'Hier hakt es' }, 'Im Planspiel öffnen: Besetzt')])
   if (f) {
     const w = await wegeVon(f, b, rechne, 3)
     return fertig([satz(`${f.ti}: ${w.wege.length ? `Es gibt ${zahl(w.wege.length, 'Weg', 'Wege')}.` : ende(w.grund)}`), ...karten(w.wege, WEGE), ...karten([fallKarte(f, { wege: [], grund: '' })], 'zwilling_fall'), grenze(NUR_GERECHNET)], [fallKnopf(f)])
@@ -99,7 +122,7 @@ async function einspringen(q, b, rechne, { heute, fallOffen }) {
   return fertig([satz(r.opt.length ? `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es diese Wege.` : `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`), ...karten(r.opt.slice(0, 3).map((x, i) => wegKarte(x, i, b)), WEGE), grenze(NUR_GERECHNET)], [offnen({ haus: 'g2', raum: 'Hier hakt es' }, 'Im Planspiel öffnen: Besetzt')])
 }
 
-async function wenn(q, b, rechne, { heute, echt = heute }) {
+async function wenn(q, b, rechne, { heute, echt = heute, liste }) {
   if (andereWoche(q.wer)) return null
   if (!b.D1 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann den Ausfall nicht spielen.')])
   const wagen = b.D1.o.flatMap((x, i) => (x && x.a === 'wagen' && L(b.kern.f).includes(i) ? [i] : [])), p = finde(q.wer, b.D1.ma.map((m) => m.n)), w = p ? null : finde(q.wer, wagen.map((i) => b.D1.o[i].n)), g = p || w; if (!g) return null
@@ -109,6 +132,13 @@ async function wenn(q, b, rechne, { heute, echt = heute }) {
   if (!r.gelesen) return fertig([satz(`Den Ausfall von ${n} kann ich gerade nicht rechnen: ${ende(r.grund)}`)])
   const zeit = heute !== echt ? (heute === sonntag ? `am ${T(heute)}` : `vom ${T(heute)} bis Sonntag, ${T(sonntag)}`) : heute === sonntag ? `heute, ${T(heute)}` : `von heute bis Sonntag, ${T(sonntag)}`, knopf = [offnen({ ausfall: { wie, name: n } }, `Im Planspiel öffnen: ${n} fällt aus`)], S = L(r.schichten), o = r.opt[0]
   if (!S.length) return fertig([satz(`Fällt ${n} aus (${zeit}), wird dadurch keine Schicht offen.`), grenze(NUR_GERECHNET)], knopf)
+  // une personne : qui la remplace vient du Planungsassistent, le même calcul et le même ordre que « Such einen Ersatz » (ABNAHME-2, 325 BÜP)
+  const plan = p && liste ? await liste({ person: n, von: heute, bis: sonntag }).catch(() => null) : null
+  if (plan && plan.gelesen && plan.stellen.length) return fertig([
+    satz(`Fällt ${n} aus (${zeit}), reißt das ${stdM(r.summe)} auf, in ${zahl(S.length, 'Schicht', 'Schichten')}. ${ersatzZahl(plan.stellen)}`),
+    { text: '', block: 'zwilling_schichten', liste: S.map((s) => `${s.bn}, ${s.wann}`) },
+    ...karten(plan.stellen.map((s) => ersatzKarte(s)), LISTE),
+    ...(L(r.ng).length ? [grenze(`Nicht gelesen: ${r.ng.join(', ')}.`)] : []), grenze(NUR_GERECHNET)], knopf)
   // le moteur compte toute la semaine ; ce qui est déjà passé ne se sauve plus : même filtre que la ville (fin après maintenant)
   const w0 = await rechne({ art: 'woche' }), vorbei = w0 && w0.gelesen !== false && Array.isArray(w0.woche) ? w0.woche.filter((s) => !(s.bis > b.kern.jetzt)).reduce((m, s) => m + s.off, 0) : null, bleibt = (off) => (vorbei == null ? 'eine nicht gelesene Zahl von Stunden' : stdM(Math.max(0, off - vorbei)))
   const rueck = o && o.p.length ? r.rueck : o && o.f.length ? r.rueckFz : null
@@ -117,7 +147,7 @@ async function wenn(q, b, rechne, { heute, echt = heute }) {
     { text: '', block: 'zwilling_schichten', liste: S.map((s) => `${s.bn}, ${s.wann}`) },
     ...karten(r.opt.slice(0, 3).map((x, k) => wegKarte(x, k, b)), WEGE),
     ...(rueck ? [grenze(rueck.opt ? `Sagt auch der Ersatz ab: ${wegTitel(rueck.opt)}, ${bleibt(rueck.opt.off)} bleiben ab jetzt bis Sonntag offen.` : `Sagt auch der Ersatz ab, gibt es keinen zweiten: ${bleibt(rueck.off)} bleiben ab jetzt bis Sonntag offen.`)] : []),
-    ...(L(r.ng).length ? [grenze(`Nicht gelesen: ${r.ng.join(', ')}.`)] : []), grenze(NUR_GERECHNET)], knopf)
+    ...(p && liste ? [grenze(LISTE_UNGELESEN)] : []), ...(L(r.ng).length ? [grenze(`Nicht gelesen: ${r.ng.join(', ')}.`)] : []), grenze(NUR_GERECHNET)], knopf)
 }
 
 function entschieden(b) {
@@ -128,16 +158,18 @@ function zahlF(q, b) {
   const r = zahlAntwort(q.id, b); if (!r) return null
   const knopf = r.fall ? [offnen({ fall: r.fall }, 'Im Planspiel öffnen')] : r.haus ? [offnen({ haus: r.haus, ...(r.raum ? { raum: r.raum } : {}) }, 'Im Planspiel öffnen')] : []
   if (r.zahl == null) return fertig([satz(`Diese Zahl ist gerade ${/^(nicht|für)/.test(r.grund) ? r.grund : 'nicht gelesen'}.`)], knopf)
-  return fertig([satz(r.satz), ...r.dinge.map((d) => ({ text: '', block: 'fakten', karte: { name: d.n, pastille: '', zeile: d.k } })), ...L(r.karten).map((k) => ({ text: '', block: 'fakten', karte: { name: k.name, pastille: k.pastille, zeile: k.zeile } })), ...(r.regel ? [grenze(r.regel)] : []), ...(r.mehr ? [grenze(`${zahl(r.mehr, 'weiterer Eintrag steht', 'weitere Einträge stehen')} im Planspiel.`)] : []), ...(r.fehlt ? [grenze(`Nicht gelesen: ${r.fehlt.join(', ')}. Die Zahl kann höher sein.`)] : [])], knopf)
+  const jetzt = r.zahl ? wasJetzt(q.id, { gemessen: true, zeilen: [r.zahl] }, b.k === 'ad' ? 'master' : b.k === 'gf' ? 'chefin' : null) : []
+  return fertig([satz(r.satz), ...karten(jetzt, 'was_jetzt'), ...r.dinge.map((d) => ({ text: '', block: 'fakten', karte: { name: d.n, pastille: '', zeile: d.k } })), ...L(r.karten).map((k) => ({ text: '', block: 'fakten', karte: { name: k.name, pastille: k.pastille, zeile: k.zeile } })), ...(r.regel ? [grenze(r.regel)] : []), ...(r.mehr ? [grenze(`${zahl(r.mehr, 'weiterer Eintrag steht', 'weitere Einträge stehen')} im Planspiel.`)] : []), ...(r.fehlt ? [grenze(`Nicht gelesen: ${r.fehlt.join(', ')}. Die Zahl kann höher sein.`)] : [])], knopf)
 }
 
 /**
  * @param q ce que frage.js#frageLesen a lu ; `b` : lesung.js#bloeckeAus ; `rechne` : (question) => Promise<résultat du moteur>
  * @param o.heute « JJJJ-MM-TT » (Berlin), le jour de la lecture ; `o.echt` : aujourd'hui (une lecture gardée d'hier ne dit pas « heute ») ; `o.fallOffen` : { id, titel } apporté par la page, ou null
+ * @param o.liste (question) => la liste du Planungsassistent (assistent/handelnErsatz.js), ou null : les Wege de la ville seuls
  * @returns la forme que l'assistant affiche ({ art, saetze, gesten }), ou null (Josan répond comme hier)
  */
-export async function antwortAus(q, b, rechne, { heute, echt = heute, fallOffen = null }) {
-  const f = q.art === 'brennt' ? await brennt(b, rechne) : q.art === 'entschieden' ? entschieden(b) : q.art === 'einspringen' ? await einspringen(q, b, rechne, { heute, fallOffen }) : q.art === 'wenn' ? await wenn(q, b, rechne, { heute, echt }) : zahlF(q, b)
+export async function antwortAus(q, b, rechne, { heute, echt = heute, fallOffen = null, liste = null }) {
+  const f = q.art === 'brennt' ? await brennt(b, rechne) : q.art === 'entschieden' ? entschieden(b) : q.art === 'einspringen' ? await einspringen(q, b, rechne, { heute, fallOffen, liste }) : q.art === 'wenn' ? await wenn(q, b, rechne, { heute, echt, liste }) : zahlF(q, b)
   return f && L(b.nichtGelesen).length && !b.D1 ? { ...f, saetze: [...f.saetze, grenze('Die Stadt ist gerade nicht vollständig gelesen.')] } : f
 }
 /** Le cas ouvert dans la ville, à la fin d'une réponse : Josan en parle, et un doigt y ramène. Déjà dit par la réponse : rien de plus. */

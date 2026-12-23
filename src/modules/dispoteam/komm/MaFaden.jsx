@@ -5,6 +5,7 @@
 //  Les thèmes du profil (ROLE_TOPICS) bornent ce qu'on lit et ce qu'on écrit — aucun droit neuf. Balisage des fils Team
 //  (.chead, #msgs, .m/.bub, .comp/.crow) : il prend le rendu premium de Team tel quel.
 // ============================================================
+import { maNachrichtWeg } from "../../notifications/maNachrichtGlocke.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { TOPICS, msgTopic } from "../../../lib/roles.js";
@@ -26,7 +27,7 @@ export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "
   const [zitat, setZitat] = useState(null); const [gewaehlt, setGewaehlt] = useState(null);   // la réponse en cours ; la bulle touchée (téléphone)
   const faden = useMemo(() => maFaden(msgs, ma.id, themen), [msgs, ma.id, themen]);
   // ouvrir le fil le lit (comme MsgsView) — jamais en Nur-Ansicht
-  useEffect(() => { if (nurLesen || !setMsgs) return; const neu = maGelesen(msgs, ma.id, themen); if (neu !== msgs) quittungAuto(quitt, "ma:" + ma.id, msgs, neu, () => setMsgs(maGelesenAuf(ma.id, themen))); }, [msgs, ma.id]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (nurLesen || !setMsgs) return; const neu = maGelesen(msgs, ma.id, themen); if (neu !== msgs) maNachrichtWeg(msgs.filter((m, i) => m && neu[i] !== m)); if (neu !== msgs) quittungAuto(quitt, "ma:" + ma.id, msgs, neu, () => setMsgs(maGelesenAuf(ma.id, themen))); }, [msgs, ma.id]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const b = box.current; if (b) b.scrollTop = b.scrollHeight; }, [faden.length, ma.id]);
   const kann = !nurLesen && !!setMsgs && erlaubt.length > 0;
   // PR-dispo-c-07 : l'envoi s'applique sur la liste FRAÎCHE de l'app (fonction), et la saisie n'est vidée qu'au verdict — refusé

@@ -28,4 +28,11 @@ export const MA_ANLAGE_1218_STAMM_TEXT = [
     alt: "return(<button className=\"btn-ghost sm\" disabled={busyK===m.id||!!sammelLauf}\n                title={busyK===m.id?tt(\"Die Einladung läuft gerade.\"):", anzahl: 1 },
   { neu: "title={maAnlage?tt(LINK_ERSETZT):tt(\"Erneut senden: Die Person erhält einen Link, um ihr Passwort zu setzen.\")}",
     alt: "title={tt(\"Erneut senden: Die Person erhält einen Link, um ihr Passwort zu setzen.\")}", anzahl: 1 },
+  // P7-LOHN 23.12.2026 — hors clé, ajouté exprès : la boîte « Mitarbeiter entfernen? » dit si la personne est krank ce jour-là (EFZG § 8 ; lohn/krankAmAustritt.js)
+  { neu: " import { krankAmAustrittHinweis } from \"../lohn/krankAmAustritt.js\";",
+    alt: "", anzahl: 1 },
+  { neu: "const krankHinweis=await krankAmAustrittHinweis(m,stichtag);",
+    alt: "", anzahl: 1 },
+  { neu: "+(krankHinweis?\"\\n\"+krankHinweis:\"\")",
+    alt: "", anzahl: 1 },
 ];

@@ -28,8 +28,10 @@ export const startFehlt = (werte) => START_BRAUCHT.filter((n) => !werte.has(n))
 /** Ce que `bloeckeVon` prend d'une livraison ; rien d'autre ne quitte le Worker (direkt/arbeiter/motor.js). */
 export const BRAUCHT = (n) => n === 'D1' || n === 'D2' || n === 'ENTSCHIEDEN' || /^Z_[a-z]+$/.test(n)
 /** Les livraisons des Bauer (Map) → les trois blocs. 'Z_kern' → d3.kern. Le reste (BAU, Q, …) ne sort jamais. */
-export function bloeckeVon(werte) {
-  const d3 = {}; for (const [n, w] of werte) if (/^Z_[a-z]+$/.test(n)) d3[n.slice(2)] = w
+/** roh : les blocs venus en texte du Worker restent fermés (texte.js), sauf `profil`, que l'hôte complète. */
+export function bloeckeVon(werte, roh = false) {
+  const hol = (n) => (roh && n !== 'Z_profil' ? werte.roh(n) : werte.get(n))
+  const d3 = {}; for (const n of werte.keys()) if (/^Z_[a-z]+$/.test(n)) d3[n.slice(2)] = hol(n)
   if (werte.get('ENTSCHIEDEN')) d3.entschieden = werte.get('ENTSCHIEDEN')   // la page le prend au démarrage (ZUSATZ.entschieden)
-  return { d1: werte.get('D1'), d2: werte.get('D2'), d3 }
+  return { d1: hol('D1'), d2: hol('D2'), d3 }
 }

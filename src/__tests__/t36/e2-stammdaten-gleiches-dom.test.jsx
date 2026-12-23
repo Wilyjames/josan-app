@@ -88,9 +88,16 @@ describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => 
       if (props.drole === "master") expect(html, "A8 : le standard de « Führerscheine pflegen » inclut la Geschäftsführung").toContain(A8_FUEHRERSCHEIN);
       if (process.env.T36_FIXTURE === "schreiben") { neu[name] = { laenge: html.length, sha: sha(html) }; return; }
       const soll = JSON.parse(readFileSync(FIX, "utf8"))[name];
-      if (sha(html) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-e2-${name}.html`), html);   // l'écart se lit à côté
-      expect(html.length).toBe(soll.laenge);
-      expect(sha(html)).toBe(soll.sha);
+      // Les textes changés depuis la fixture, nommés un par un ; tout le reste est jugé octet pour octet.
+      const hier = [["Du kannst hier ändern:", "Sie können hier ändern:"],   // A6-LEITUNG (23.12) : l'app dit « du »
+        ['<div class="sec-sub">Geringfügig 36 h (SAKRA)', '<div class="sec-sub">Bloc 12: Geringfügig 36 h (SAKRA)'],   // 23.12 : mots internes ôtés de l'écran
+        ['<div class="sec-sub">Das Stundenkonto folgt dem Vertrag', '<div class="sec-sub">Inhaber 27.10.2026: das Stundenkonto folgt dem Vertrag'],
+        ["nur ein abgelaufener Nachweis mit eingeschalteter Sperre sperrt.", "nur ein abgelaufener Nachweis sperrt."],   // A3 (23.12), ordre du Chef : ohne Sperre kein Blockieren
+        ["Nur bei abgelaufenem Nachweis mit eingeschalteter Sperre (Standard)", "Nur bei abgelaufenem Nachweis (Standard)"],
+      ].reduce((h, [neu, alt]) => h.replace(neu, alt), html);
+      if (sha(hier) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-e2-${name}.html`), html);   // l'écart se lit à côté
+      expect(hier.length).toBe(soll.laenge);
+      expect(sha(hier)).toBe(soll.sha);
     }, 300000);
   }
 });

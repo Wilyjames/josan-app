@@ -1,0 +1,151 @@
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+-import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js"; import { lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge } from "../modules/lohn/lohnGruppeMaId.js"; import { useLohnMonatQuellen, lohnMonatArgumente } from "../modules/lohn/lohnMonatQuelle.js"; import { useGrundlageAusgleich, grundlageAusgleichArgument } from "../modules/lohn/grundlageAusgleich.js"; import { istKeinName } from "../lib/dispo/wocheErsetzenPlan.js";   // 04.11.2026 · AUD-D16-G5-012/-013
++import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js"; import { grundlageTeile, grundlageTeileSumme, grundlageCsvSpalten, grundlageTage } from "../modules/lohn/grundlageTeile.js"; import { lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge } from "../modules/lohn/lohnGruppeMaId.js"; import { useLohnMonatQuellen, lohnMonatArgumente } from "../modules/lohn/lohnMonatQuelle.js"; import { useGrundlageAusgleich, grundlageAusgleichArgument } from "../modules/lohn/grundlageAusgleich.js"; import { istKeinName } from "../lib/dispo/wocheErsetzenPlan.js";   // 04.11.2026 · AUD-D16-G5-012/-013
+-      sub="Bloc 12: Geringfügig 36 h (SAKRA) / 40 h · Teilzeit 80/100 h (mit oder ohne Zuschläge) · Werkstudent 80 h · Vollzeit 168 h sind die Ausgangswerte — alle Volumen bleiben einstellbar. Leeres Feld = Katalogwert; das AZK-Soll aller Nachweise folgt sofort.">
++      sub="Geringfügig 36 h (SAKRA) / 40 h · Teilzeit 80/100 h (mit oder ohne Zuschläge) · Werkstudent 80 h · Vollzeit 168 h sind die Ausgangswerte — alle Volumen bleiben einstellbar. Leeres Feld = Katalogwert; das AZK-Soll aller Nachweise folgt sofort.">
+-      </table></div></Sec><Sec n="h/W" t="Vertragliche Wochenstunden — je Mitarbeiter (Stundenkonto)" sub="Inhaber 27.10.2026: das Stundenkonto folgt dem Vertrag JE Mitarbeiter. Eingetragen mit „gültig ab“ — sonst aus der Vertragsart (Monatsstunden × 12 ÷ 52); ohne Vertrag gilt der Standard und der Mitarbeiter liest „Vertragsstunden fehlen“."><VertragsWochenstunden sd={sd} setStammdaten={setStammdaten} gesperrt={!!lohnSperre} journal={journal} standard={+sd.zielStunden||40}/></Sec>{/* W4 → hatRecht('lohn.vertragsstunden_pflegen') — heute die lohnSperre dieses Schirms */}
++      </table></div></Sec><Sec n="h/W" t="Vertragliche Wochenstunden — je Mitarbeiter (Stundenkonto)" sub="Das Stundenkonto folgt dem Vertrag JE Mitarbeiter. Eingetragen mit „gültig ab“ — sonst aus der Vertragsart (Monatsstunden × 12 ÷ 52); ohne Vertrag gilt der Standard und der Mitarbeiter liest „Vertragsstunden fehlen“."><VertragsWochenstunden sd={sd} setStammdaten={setStammdaten} gesperrt={!!lohnSperre} journal={journal} standard={+sd.zielStunden||40}/></Sec>{/* W4 → hatRecht('lohn.vertragsstunden_pflegen') — heute die lohnSperre dieses Schirms */}
+-    const ntAn=Object.values(rows).some(v=>+v.nachtraege>0); let out="Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abgerechnet;"+(ntAn?NACHTRAG_SPALTE+";":"")+VERMERK_SPALTEN+"\n";
++    const ntAn=Object.values(rows).some(v=>+v.nachtraege>0); const teile=grundlageCsvSpalten(rows); let out="Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;"+teile.kopf+"Brutto;Abgerechnet;"+(ntAn?NACHTRAG_SPALTE+";":"")+VERMERK_SPALTEN+"\n";
+-      out+=[esc(v.nom),esc(((ft3()&&v.maId&&maVonId(sd,v.maId))||ma||{}).steuerklasse||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),(v.katBetrag||0).toFixed(2),v.brutto.toFixed(2),abM[id]?"ja":"nein",...(ntAn?[String(+v.nachtraege||0)]:[]),vm].join(";")+"\n";});
++      out+=[esc(v.nom),esc(((ft3()&&v.maId&&maVonId(sd,v.maId))||ma||{}).steuerklasse||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),(v.katBetrag||0).toFixed(2),...teile.werte(v),v.brutto.toFixed(2),abM[id]?"ja":"nein",...(ntAn?[String(+v.nachtraege||0)]:[]),vm].join(";")+"\n";});
+-              {v.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(v.katBetrag)}</span>}{(v.katTage||[]).some(k=>k&&k.kuerzel==="Krank")&&<span className="wchip red" style={{marginLeft:6}}>🤒 {(v.katTage||[]).filter(k=>k&&k.kuerzel==="Krank").length} {tt("Krank")}</span>}{Object.values(v.katJe||{}).some(k=>k&&k.bezahlt===false&&+k.stunden>0)&&<span className="wchip amber" data-testid="lohn-vertrag-fehlt-chip" style={{marginLeft:6,color:AMBER_LESBAR}} title={tt("Ohne Vertragsart werden Krank/UP nicht bezahlt — Vertragsart in den Stundenlöhnen hinterlegen.")}>⚠ {Object.values(v.katJe||{}).filter(k=>k&&k.bezahlt===false&&+k.stunden>0).map(k=>tt(k.kuerzel||"")).join(", ")} {tt("unbezahlt (kein Vertrag)")}</span>}
++              {v.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(v.katBetrag)}</span>}{grundlageTeile(v).map(t=><span key={t.feld} className="wchip" data-testid={`lohn-teil-${t.feld}`} style={{marginLeft:6}}>{tt(t.text)} {euro(t.betrag)}</span>)}{grundlageTage(v).map(t=><span key={t.art} className={`wchip ${t.ton}`} style={{marginLeft:6,...(t.ton==="amber"?{color:AMBER_LESBAR}:{})}}>{t.bild} {t.n} {tt(t.art)}</span>)}{(v.katTage||[]).some(k=>k&&k.kuerzel==="Krank")&&<span className="wchip red" style={{marginLeft:6}}>🤒 {(v.katTage||[]).filter(k=>k&&k.kuerzel==="Krank").length} {tt("Krank")}</span>}{Object.values(v.katJe||{}).some(k=>k&&k.bezahlt===false&&+k.stunden>0)&&<span className="wchip amber" data-testid="lohn-vertrag-fehlt-chip" style={{marginLeft:6,color:AMBER_LESBAR}} title={tt("Ohne Vertragsart werden Krank/UP nicht bezahlt — Vertragsart in den Stundenlöhnen hinterlegen.")}>⚠ {Object.values(v.katJe||{}).filter(k=>k&&k.bezahlt===false&&+k.stunden>0).map(k=>tt(k.kuerzel||"")).join(", ")} {tt("unbezahlt (kein Vertrag)")}</span>}
+-        <tr className="totrow2"><td className="b">{tt("Summe")}</td><td className="r b">{tot.count}</td>
++        <tr className="totrow2"><td className="b">{tt("Summe")}{grundlageTeile(grundlageTeileSumme(rows)).map(t=><span key={t.feld} className="wchip" data-testid={`lohn-teil-summe-${t.feld}`} style={{marginLeft:6}}>{tt(t.text)} {euro(t.betrag)}</span>)}{tot.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(tot.katBetrag)}</span>}</td><td className="r b">{tot.count}</td>
+-    <Sec n="LO" t={`LOHN-FREIGABE (LO) — OFFEN IM ${monthLabel(mk).toUpperCase()}`}
++    <Sec rf="no-print" n="LO" t={`LOHN-FREIGABE (LO) — OFFEN IM ${monthLabel(mk).toUpperCase()}`}
+--- a/src/modules/lohn/components/AzkEinstellungen.jsx
++++ b/src/modules/lohn/components/AzkEinstellungen.jsx
+-import { vertragMitVolumen } from "../../../lib/vertrag.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211 Lohn
++import { vertragMitVolumen } from "../../../lib/vertrag.js"; import { anzeigeTag, monthLabel } from "../../../lib/dates.js";   // n°211 Lohn
+-      const a = await frage({ titel: tt("AZK-Einstellung zurücknehmen"), text: `${tt("ab")} ${e.ab}`,
++      const a = await frage({ titel: tt("AZK-Einstellung zurücknehmen"), text: `${tt("ab")} ${monthLabel(e.ab) || anzeigeTag(e.ab)}`,
+-            ({eff.tagesreferenz.ab == null ? tt("Standard") : `${tt("ÜZ-Regel")} ${eff.tagesreferenz.ab ? `${tt("ab")} ${eff.tagesreferenz.ab}` : tt("seit jeher")}`}) — {tt("gepflegt unter Konditionen › Zuschläge (ÜZ-Regel), hier nur gelesen.")}{" "}
++            ({eff.tagesreferenz.ab == null ? tt("Standard") : `${tt("ÜZ-Regel")} ${eff.tagesreferenz.ab ? `${tt("ab")} ${anzeigeTag(eff.tagesreferenz.ab)}` : tt("seit jeher")}`}) — {tt("gepflegt unter Konditionen › Zuschläge (ÜZ-Regel), hier nur gelesen.")}{" "}
+-        <div className="sec-h"><span className="sec-n">{secIkone("≡")}</span><span className="sec-t">{tt("Gilt im Monat")} {ab}</span></div>
++        <div className="sec-h"><span className="sec-n">{secIkone("≡")}</span><span className="sec-t">{tt("Gilt im Monat")} {monthLabel(ab)}</span></div>
+-              <td className="fns">{eff.quelle[f] ? `${eff.quelle[f].ziel === "ma" ? tt("Mitarbeiter") : tt("Standard")} ${tt("ab")} ${eff.quelle[f].ab}` : tt("wie bisher")}</td></tr>))}
++              <td className="fns">{eff.quelle[f] ? `${eff.quelle[f].ziel === "ma" ? tt("Mitarbeiter") : tt("Standard")} ${tt("ab")} ${monthLabel(eff.quelle[f].ab) || anzeigeTag(eff.quelle[f].ab)}` : tt("wie bisher")}</td></tr>))}
+-                  <td className="tnum">{anzeigeTag(e.ab)}</td>
++                  <td className="tnum">{monthLabel(e.ab) || anzeigeTag(e.ab)}</td>
+--- a/src/modules/lohn/components/AzkModusJeMa.jsx
++++ b/src/modules/lohn/components/AzkModusJeMa.jsx
+-      <div className="hint" style={{ marginTop: 4 }}>{tt("Ab Dezember 2026 bleibt der Aufbau eines Monats im Konto (vortragen), außer hier steht « auszahlen » — dann wird er im Folgemonat ausgezahlt. Der Monatsentscheid geht vor.")}</div>
++      <div className="hint" style={{ marginTop: 4 }}>{tt("Ab Dezember 2026 bleibt der Aufbau eines Monats im Konto (vortragen), außer hier steht „auszahlen“ — dann wird er im Folgemonat ausgezahlt. Der Monatsentscheid geht vor.")}</div>
+--- a/src/modules/lohn/components/BueroPersonal.jsx
++++ b/src/modules/lohn/components/BueroPersonal.jsx
+-              title={tt("Weiche Löschung : die Person verschwindet aus dem Büro-Personal und ab diesem Monat aus dem Büro-Lohn ; wiederherstellbar.")}>{tt("Löschen")}</button>}
++              title={tt("Weiche Löschung: die Person verschwindet aus dem Büro-Personal und ab diesem Monat aus dem Büro-Lohn; wiederherstellbar.")}>{tt("Löschen")}</button>}
+--- a/src/modules/lohn/components/FeiertageListe.jsx
++++ b/src/modules/lohn/components/FeiertageListe.jsx
+-        <div className="hint">{tt("Ein Tag dieser Liste trägt den Feiertagszuschlag (FZ) und zählt im Nachweis als Feiertag. Startliste : die Liste der App — für 2026 die bisher abgerechneten Tage, für die Folgejahre der Kalender (Hessen). Die erste Änderung schreibt das Jahr in die Liste ; ohne Änderung bleibt alles wie bisher.")}</div>
++        <div className="hint">{tt("Ein Tag dieser Liste trägt den Feiertagszuschlag (FZ) und zählt im Nachweis als Feiertag. Startliste: die Liste der App — für 2026 die bisher abgerechneten Tage, für die Folgejahre der Kalender (Hessen). Die erste Änderung schreibt das Jahr in die Liste; ohne Änderung bleibt alles wie bisher.")}</div>
+--- a/src/modules/lohn/components/KlaerungTab.jsx
++++ b/src/modules/lohn/components/KlaerungTab.jsx
+-  const [zeigeErledigte, setZeigeErledigte] = useState(false);
++  const [zeigeErledigte, setZeigeErledigte] = useState(false); const [alleKandidaten, setAlleKandidaten] = useState(false);
+-              <div className="ln-panel-t">{tt("Kandidaten aus dem Plan")} ({kandidaten.length > 20 ? `20 ${tt("von")} ${kandidaten.length}` : kandidaten.length})</div>
+-              {kandidaten.slice(0, 20).map((k, i) => (
++              <div className="ln-panel-t">{tt("Kandidaten aus dem Plan")} ({kandidaten.length > 20 && !alleKandidaten ? `20 ${tt("von")} ${kandidaten.length}` : kandidaten.length})</div>
++              {(alleKandidaten ? kandidaten : kandidaten.slice(0, 20)).map((k, i) => (
++              {kandidaten.length > 20 && <button type="button" className="btn-ghost sm no-print" data-testid="lohn-klaerung-alle" onClick={() => setAlleKandidaten((a) => !a)}>{tt(alleKandidaten ? "weniger zeigen" : "alle zeigen")}</button>}
+--- a/src/modules/lohn/components/NachweisTab.jsx
++++ b/src/modules/lohn/components/NachweisTab.jsx
+-          {n && aktiv === "buero" && <button className="btn-ghost sm no-print" data-testid="nachweis-buero-excel" title={tt("Abrechnung Büro (Code 999, 08:00–16:30, Pause 0:30) auf der Excel-Vorlage « Stundenzettel - Zusammenstellung » — ohne Zuschläge und ohne VMA")} onClick={async () => { try { const { bueroNachweisExcelHerunterladen } = await import("../bueroNachweisExcel.js"); await bueroNachweisExcelHerunterladen([n], `Nachweis Büro ${monat} - ${(ma && ma.name) || ""}`); toast && toast(tt("Excel erzeugt ✓")); } catch (e) { toast && toast(tt(e.message || "Excel fehlgeschlagen"), "err"); } }}>⬇ {tt("Nachweis Büro (Excel)")}</button>}{n && aktiv === "buero" && <button className="btn-ghost sm no-print" data-testid="nachweis-buero-pdf" title={tt("Abrechnung Büro als PDF, auf der Seite der Excel-Vorlage « Stundenzettel - Zusammenstellung » (A4, eine Seite je Monat)")} onClick={async () => { try { const { bueroNachweisPdfHerunterladen } = await import("../bueroNachweisPdf.js"); await bueroNachweisPdfHerunterladen([n], `Nachweis Büro ${monat} - ${(ma && ma.name) || ""}`); toast && toast(tt("PDF erzeugt ✓")); } catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); } }}>⬇ {tt("Nachweis Büro (PDF)")}</button>}{n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}{quellenStand === "gelesen" && <NachweisSammelPdf monat={monat} sd={sd} einsaetze={einsaetze} ist={ist} befund={befund} quellen={quellen} toast={toast} regeln={lohnRegeln} sonderfaelle={sonderfaelle} />}{/* 15-M4 (W2-e) : alle freigegebenen Nachweise des Monats in einem PDF */}
++          {n && aktiv === "buero" && <button className="btn-ghost sm no-print" data-testid="nachweis-buero-excel" title={tt("Abrechnung Büro (Code 999, 08:00–16:30, Pause 0:30) auf der Excel-Vorlage „Stundenzettel - Zusammenstellung“ — ohne Zuschläge und ohne VMA")} onClick={async () => { try { const { bueroNachweisExcelHerunterladen } = await import("../bueroNachweisExcel.js"); await bueroNachweisExcelHerunterladen([n], `Nachweis Büro ${monat} - ${(ma && ma.name) || ""}`); toast && toast(tt("Excel erzeugt ✓")); } catch (e) { toast && toast(tt(e.message || "Excel fehlgeschlagen"), "err"); } }}>⬇ {tt("Nachweis Büro (Excel)")}</button>}{n && aktiv === "buero" && <button className="btn-ghost sm no-print" data-testid="nachweis-buero-pdf" title={tt("Abrechnung Büro als PDF, auf der Seite der Excel-Vorlage „Stundenzettel - Zusammenstellung“ (A4, eine Seite je Monat)")} onClick={async () => { try { const { bueroNachweisPdfHerunterladen } = await import("../bueroNachweisPdf.js"); await bueroNachweisPdfHerunterladen([n], `Nachweis Büro ${monat} - ${(ma && ma.name) || ""}`); toast && toast(tt("PDF erzeugt ✓")); } catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); } }}>⬇ {tt("Nachweis Büro (PDF)")}</button>}{n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}{quellenStand === "gelesen" && <NachweisSammelPdf monat={monat} sd={sd} einsaetze={einsaetze} ist={ist} befund={befund} quellen={quellen} toast={toast} regeln={lohnRegeln} sonderfaelle={sonderfaelle} />}{/* 15-M4 (W2-e) : alle freigegebenen Nachweise des Monats in einem PDF */}
+--- a/src/modules/lohn/components/PruefassistentPanel.jsx
++++ b/src/modules/lohn/components/PruefassistentPanel.jsx
+-import { heuteIso } from "../../../lib/dates.js";
++import { heuteIso, monthLabel } from "../../../lib/dates.js";
+-      anomalien: lohnAnomalien(lohnZeilenAus({ res: v.res, vorschuesse: [], kraftstoff: [], statusMap, sd }), null, heuteIso()),
++      anomalien: pruefPunkte(lohnAnomalien(lohnZeilenAus({ res: v.res, vorschuesse: [], kraftstoff: [], statusMap, sd }), null, heuteIso()), v.res),
+-    return pruefGedaechtnis([{ monat, anomalien }, ...vergangen]);
+-  }, [vormonate, monat, anomalien, statusMap, sd]);
++    return pruefGedaechtnis([{ monat, anomalien: punkte }, ...vergangen]);   // A5 (23.12) : les Punkte de l écran, « Kein Stundensatz » compris — il revenait chaque mois et la mémoire disait « Nichts wiederholt sich »
++  }, [vormonate, monat, punkte, statusMap, sd]);
+-        <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monat}` : ""}</span>
++        <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monthLabel(monat)}` : ""}</span>
+-                    <div className="fns">{tt(w.satz)} · {w.monate.join(", ")}</div>
++                    <div className="fns">{tt(w.satz)} · {w.monate.map(monthLabel).join(", ")}</div>
+--- a/src/modules/lohn/components/SammelRuecknahmeKnopf.jsx
++++ b/src/modules/lohn/components/SammelRuecknahmeKnopf.jsx
+-            <div>{tt("Die Freigabe fällt für alle Genannten zurück ; der Lohn wird nicht ausgezahlt. Im nächsten Schritt ist ein Grund Pflicht.")}</div>
++            <div>{tt("Die Freigabe fällt für alle Genannten zurück; der Lohn wird nicht ausgezahlt. Im nächsten Schritt ist ein Grund Pflicht.")}</div>
+--- a/src/modules/lohn/components/VmaAussendienstFeld.jsx
++++ b/src/modules/lohn/components/VmaAussendienstFeld.jsx
+-        {tt("Gilt ab 01.12.2026 für Tage mit Code 999 und Büro-Tage, die als Außendienst markiert sind (Knopf « Außendienst » in der Tageszeile des Nachweises) — statt des Baustellen-VMA, nie doppelt. Leer = Standard")} {de(VMA_AUSSENDIENST_EUR)} €. {tt("Aktuell")}: <b data-testid="lohn-vma-aussendienst-aktuell">{de(satz)} €</b>
++        {tt("Gilt ab 01.12.2026 für Tage mit Code 999 und Büro-Tage, die als Außendienst markiert sind (Knopf „Außendienst“ in der Tageszeile des Nachweises) — statt des Baustellen-VMA, nie doppelt. Leer = Standard")} {de(VMA_AUSSENDIENST_EUR)} €. {tt("Aktuell")}: <b data-testid="lohn-vma-aussendienst-aktuell">{de(satz)} €</b>
+--- a/src/modules/lohn/components/ZuschlagSaetze.jsx
++++ b/src/modules/lohn/components/ZuschlagSaetze.jsx
+-        <div className="hint">{tt("Jeder Zuschlag in % vom Grundlohn (ab 01.11.2026 ; davor vom Stundensatz mit Funktionszusatz) oder in € pro Stunde. Ein neuer Satz gilt ab seinem Datum. Abrechnungen davor bleiben unverändert ; ein geschlossener Monat wird nie geändert. ÜZ = Netto-Stunden EINES Einsatzes über der Tagesreferenz (Standard 8 h) ; zwei Einsätze am selben Tag werden nicht zusammengezählt (Inhaber-Entscheid : je Einsatz). Die Tagesreferenz gilt für alle, auch in Teilzeit. Kein Samstagszuschlag.")}</div>
++        <div className="hint">{tt("Jeder Zuschlag in % vom Grundlohn (ab 01.11.2026; davor vom Stundensatz mit Funktionszusatz) oder in € pro Stunde. Ein neuer Satz gilt ab seinem Datum. Abrechnungen davor bleiben unverändert; ein geschlossener Monat wird nie geändert. ÜZ = Netto-Stunden EINES Einsatzes über der Tagesreferenz (Standard 8 h); zwei Einsätze am selben Tag werden nicht zusammengezählt (Inhaber-Entscheid: je Einsatz). Die Tagesreferenz gilt für alle, auch in Teilzeit. Kein Samstagszuschlag.")}</div>
+--- a/src/modules/lohn/einheit.js
++++ b/src/modules/lohn/einheit.js
++      ...(+A.azkAuszahlung ? { azkAuszahlung: A.azkAuszahlung } : {}), ...(+A.ausgleich ? { ausgleich: A.ausgleich } : {}),   // A5 (23.12) : comptés dans le Brutto, ils voyagent avec lui
+--- a/src/modules/lohn/einstellungen/LohnEinstellungen.jsx
++++ b/src/modules/lohn/einstellungen/LohnEinstellungen.jsx
+-  const monat = ersterOffen || heuteIso().slice(0, 7);
++  const monat = heuteIso().slice(0, 7);   // A5 (23.12) : « Wert, der HEUTE gilt ». Le premier mois ouvert reste la borne d'un changement (min, gueltigAb), pas le mois montré : sans clôture il était un an en arrière et un réglage en vigueur se lisait « Standard »
++++ b/src/modules/lohn/grundlageTeile.js
++// ============================================================
++//  A5 (23.12.2026) · une semaine de Lohn — L'ÉCRAN « LOHN-MONAT » EXPLIQUE SON BRUTTO.
++//
++//  « Lohn (automatisch) » nomme chaque part du Brutto (Aufstockung 8 h, AZK-Geld,
++//  Ausgleich Vormonat) ; la sous-vue « Lohn-Monat », son impression et son CSV
++//  « Grundlage » les comptaient dans le Brutto sans les nommer :
++//  1.657,50 + 331,50 ≠ 2.099,50. Aucun montant ne change ici : on ne fait que dire
++//  ce que `berechneLohnMonat` a déjà additionné (logic.js, `A.brutto = …`).
++//  Une part absente du mois n'a ni puce ni colonne : le fichier d'hier reste le même.
++// ============================================================
++import { MINDEST_SPALTE, AZK_SPALTE, AUSGLEICH_SPALTE } from "./logic.js";
++
++const TEILE = Object.freeze([
++  Object.freeze({ feld: "mindest", spalte: MINDEST_SPALTE, text: "Aufstockung 8 h" }),
++  Object.freeze({ feld: "azkAuszahlung", spalte: AZK_SPALTE, text: "AZK-Geld" }),
++  Object.freeze({ feld: "ausgleich", spalte: AUSGLEICH_SPALTE, text: "Ausgleich Vormonat" }),
++]);
++const zahl = (x) => +x || 0;
++
++/** Les parts d'argent d'une ligne (ou du total) que ses colonnes ne montrent pas. */
++export const grundlageTeile = (v) => TEILE.filter((t) => v && zahl(v[t.feld]) !== 0)
++  .map((t) => ({ feld: t.feld, text: t.text, betrag: zahl(v[t.feld]) }));
++
++/** Le total des parts, lu sur les lignes montrées. */
++export const grundlageTeileSumme = (rows) => Object.fromEntries(TEILE.map((t) => [t.feld,
++  Math.round(Object.values(rows || {}).reduce((s, v) => s + zahl(v && v[t.feld]), 0) * 100) / 100]));
++
++/** Les colonnes du CSV « Grundlage », entre AbwesenheitBezahlt et Brutto, aux noms du CSV du module. */
++export function grundlageCsvSpalten(rows) {
++  const da = TEILE.filter((t) => Object.values(rows || {}).some((v) => zahl(v && v[t.feld]) !== 0));
++  return { kopf: da.map((t) => `${t.spalte};`).join(""), werte: (v) => da.map((t) => zahl(v && v[t.feld]).toFixed(2)) };
++}
++
++const TAGE = Object.freeze([["Urlaub", "🏖", "blue"], ["UP", "🎓", ""], ["Feiertag", "🎌", "amber"]]);
++/** Les jours d'absence du mois à côté du nom (Krank a déjà sa puce dans la vue). */
++export const grundlageTage = (v) => TAGE.map(([art, bild, ton]) => ({ art, bild, ton,
++  n: ((v && v.katTage) || []).filter((k) => k && k.kuerzel === art).length })).filter((t) => t.n > 0);
+--- a/src/modules/lohn/lohnAutoZiele.css
++++ b/src/modules/lohn/lohnAutoZiele.css
++
++/* A5 (23.12.2026) — « Lohn-Monat » auf Papier: eine Zeile bleibt auf einer Seite, der Name hat Platz,
++   die Pfeilspalte (nur Bildschirm) fällt weg, damit « Abgerechnet » nicht am Rand abgeschnitten wird. */
++@media print {
++  body:has(.rf-lohn-monat-alt) { page: quer; } /* A4 quer wie « Lohn (automatisch) » (@page quer: styles.js); am body, sonst folgt eine leere Seite */
++  .app-bg:has(.rf-lohn-monat) .jd-band-ende { display: none; } /* Abstand für das Josan-Band: auf Papier eine leere letzte Seite */
++  .rf-lohn-monat-alt table tr { break-inside: avoid; }
++  .rf-lohn-monat-alt .table-scroll { overflow: visible; }
++  .rf-lohn-monat-alt table { width: 100%; min-width: 0; }
++  .rf-lohn-monat-alt :is(.lm-row, .totrow2, thead tr) > :is(td, th):nth-child(8) { display: none; }
++  .rf-lohn-monat-alt :is(td, th) { padding-inline: 0.4em; }
++  .rf-lohn-monat-alt :is(td, th):first-child { width: 34%; }
++}
+--- a/src/modules/lohn/nachweis.js
++++ b/src/modules/lohn/nachweis.js
+-      ohneEigenenSoll: ohneEigenenSollFuer(bereich, sollStunden) }); jAufbau = { monat, h: R(n.azk.einbehalten != null ? n.azk.einbehalten : (n.azk.aufbau || 0)) }; jBez = n.azk.folgemonat ? R(n.azk.bezahlbar || 0) : 0; const sollWort = n.azk.sollQuelle === "azk-einstellung" ? "(AZK-Einstellung)" : "(Vertrag)";   // K1-AZK
++      ohneEigenenSoll: ohneEigenenSollFuer(bereich, sollStunden) }); jAufbau = { monat, h: R(n.azk.einbehalten != null ? n.azk.einbehalten : (n.azk.aufbau || 0)) }; jBez = n.azk.folgemonat ? R(n.azk.bezahlbar || 0) : 0; const sollWort = n.azk.sollQuelle === "azk-einstellung" ? "(AZK-Einstellung)" : n.azk.sollQuelle === "standard-referenz" ? "(Standard-Referenz)" : "(Vertrag)";   // K1-AZK
+--- a/src/modules/statistik/components/LohnkostenAblage.jsx
++++ b/src/modules/statistik/components/LohnkostenAblage.jsx
+-    <section className="lka" data-anker="lohn.lohnkosten-ablage" aria-label={tt("Lohnkosten für die Statistik")}>
++    <section className="lka no-print" data-anker="lohn.lohnkosten-ablage" aria-label={tt("Lohnkosten für die Statistik")}>

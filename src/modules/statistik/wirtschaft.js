@@ -15,7 +15,7 @@ import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { 
 // Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
-import { isoWeek, isoDay, tagStart } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
+import { isoWeek, isoDay, tagStart, monatZahl } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
 import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
 import { VERLAUF_EHRLICH_SCHALTER, WIRTSCHAFT_MINDEST_TAGE, wirtschaftVerlaufText } from "../../lib/zwilling/verlaufEhrlichText.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213, lue par le lecteur de la carte (AUS : la ligne d'hier)
 
@@ -66,7 +66,7 @@ export function doppelVerdacht(positionen = []) {
     const ids = [...new Set(liste.map((p) => p.id))];
     if (ids.length > 1)
       out.push({ typ: "gleiche_identitaet", quelle: ident, positionen: ids,
-        text: `${liste[0].kategorie} · ${euro(liste[0].betrag)} — zwei Positionen mit IDENTISCHER Kosten-Identität (${ident}) — sicher doppelt.` });
+        text: `${liste[0].kategorie} · ${euro(liste[0].betrag)}${clean(liste[0].baustelle) ? ` · ${clean(liste[0].baustelle)}` : ""} · ${monatZahl(liste[0].datum)}: ${ids.length === 2 ? "zwei" : ids.length} Positionen aus derselben Quelle, für denselben Monat und dieselbe Baustelle — sicher doppelt.` });
   }
   const jeQuelle = new Map();
   for (const p of positionen || []) {
@@ -472,7 +472,7 @@ export function wirtschaftsAlarme({ rows = [], nichtZugeordnet = 0,
         text: `${r.baustelle}: aktuell ${prozent(r.marge)} Marge, aber die Prognose fällt auf ${prozent(r.prognose.marge)} — Gegensteuern jetzt.` });
     if (r.status && r.status.stufe === "rot" && !r.entscheidungenOffen)
       alarme.push({ typ: "rot_ohne_entscheidung", baustelle: r.baustelle, prio: "wichtig",
-        text: `${r.baustelle} ist rot — und ohne offene Entscheidung (Regel 13).` });
+        text: `${r.baustelle} ist rot, aber es gibt keine offene Entscheidung dazu.` });
     if (r.erloesOffen > 0 && (!(r.erloes > 0) || r.erloesOffen >= r.erloes * 0.1))
       alarme.push({ typ: "erloes_offen", baustelle: r.baustelle, prio: "info",
         text: `${r.baustelle}: ${euro(r.erloesOffen)} Erlöse noch nicht gesichert.` });
@@ -944,8 +944,7 @@ export function budgetAbweichung({ projekte = [], zeilen = [] } = {}) {
     const anrs = new Set((p.anrs || []).map(norm).filter(Boolean));
     const zugeordnet = new Set((p.baustellen || []).map(norm).filter(Boolean));
     const titel = norm(p.titel);
-    const budget = p.budget && p.budget.gesamt != null && p.budget.gesamt !== ""
-      ? +p.budget.gesamt : null;
+    const budget = p.budget && +p.budget.gesamt > 0 ? +p.budget.gesamt : null;   // A6 (23.12.) : 0 € ist kein Budget, sondern ein leeres Feld
     for (const z of (Array.isArray(zeilen) ? zeilen : [])) {
       const k = norm(z && z.baustelle);
       if (!k) continue;

@@ -71,7 +71,12 @@ describe("T40 voie (B) · le graphe de la règle est pur", () => {
     // import DYNAMIQUE, et SEULEMENT si l'appelant n'a pas posé son lecteur / son écrivain (`lesen ?`, `protokoll ||`,
     // `schreiben`). Ce sont des chemins d'ÉCRITURE de l'ArbZG, jamais pris par la règle carburant ; l'edge ne les appelle
     // pas (banc d'égalité, étape 5). La forme exacte de chaque ligne est vérifiée.
-    const AUSNAHMEN = ["src/modules/verwaltung/medizinUrteil.js → src/supabase.js", "src/lib/arbzgSchreiben.js → src/supabase.js", "src/lib/arbzgSchreiben.js → src/lib/verlauf.js"];
+    const AUSNAHMEN = ["src/modules/verwaltung/medizinUrteil.js → src/supabase.js", "src/lib/arbzgSchreiben.js → src/supabase.js", "src/lib/arbzgSchreiben.js → src/lib/verlauf.js", "src/lib/refusVorab1218.js → src/supabase.js"];
+    // la quatrième (C2-PROFILE13, 23.12.) : medizinUrteil.rufen passe par vorabRpc, APRÈS le RPC posé ; ce module ne charge supabase.js que
+    // par import DYNAMIQUE, dans `vertretung` (la suppléance du jour), jamais à l'import ni quand un RPC est posé.
+    const vorab = fs.readFileSync("src/lib/refusVorab1218.js", "utf8");
+    expect(vorab.match(/supabase\.js"/g)).toHaveLength(1);
+    expect(vorab).toMatch(/vertretung: async \(\) => \{\n\s*const \{ supabase \} = await import\("\.\.\/supabase\.js"\);/);
     expect(eintritte.filter((e) => !AUSNAHMEN.includes(e)).sort()).toEqual([]);
     expect(fs.readFileSync(AUSNAHMEN[0].split(" → ")[0], "utf8")).toMatch(/if \(RPC\) return RPC\(fragen\);\n\s*const \{ supabase \} = await import\("\.\.\/\.\.\/supabase\.js"\);/);
     const arbzg = fs.readFileSync("src/lib/arbzgSchreiben.js", "utf8");

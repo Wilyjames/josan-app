@@ -7,7 +7,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
-import { kontrolleAn } from "../kontrolle.js"; import { vorausblickSicht } from "../../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS 16.12 G2 (fix:profile_sicht_1216 ; AUS : le même objet)
+import { kontrolleAn } from "../kontrolle.js"; import { medizinVorab } from "../../../verwaltung/medizinUrteil.js"; import { nichtLesbar, gross } from "../../../../lib/nichtLesbar1223.js"; import { vorausblickSicht } from "../../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS 16.12 G2 (fix:profile_sicht_1216 ; AUS : le même objet)
 import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx";   // Z1 D1 (13.12)
 import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
 import { schalterAn } from "../../../../data/backendFlag.js";
@@ -72,7 +72,7 @@ export function vorausblickRechnen(q, f) {   // Q3 · O2 : `f` gardé entier (f.
     abl = vorschau({ weeks: q && Array.isArray(q.weeks) ? q.weeks : null, sd: (q && q.sd) || null, maDokumente: vw.maDokumente,
       dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen, qualis: q && Array.isArray(q.qualis) ? q.qualis : null, jetzt });
   } catch { abl = null; }
-  const raus = { abdeckung: abdeckung4Wochen(bedarf), ablauf: ablaufGegenPlan(abl) };
+  const raus = { abdeckung: abdeckung4Wochen(bedarf), ablauf: ablaufGegenPlan(abl) }; const { grund } = raus.abdeckung;   // R8 (23.12.2026) : la Machbarkeit juge les mêmes Nachweise — sans eux, elle se tait aussi
   // Z1 fix 4 : seulement quand la fabrique les donne (clé AN) — AUS, le résultat d'hier, à la clé près.
   if (typeof lvTracker === "function") {
     let tr = null;
@@ -80,7 +80,7 @@ export function vorausblickRechnen(q, f) {   // Q3 · O2 : `f` gardé entier (f.
     raus.lv = lvMitSchaetzung(lvBisEnde(tr));
   }
   if (q2An()) raus.abwesenheit = abwesenheitPrognose({ antraege: q && Array.isArray(q.antraege) ? q.antraege : null, weeks: q && Array.isArray(q.weeks) ? q.weeks : null, heute: heute(jetzt) });   // Q2 : AUS, aucune clé de plus
-  if (q3An() && f.o2) { const wochen = kommendeWochen(q && Array.isArray(q.weeks) ? q.weeks : null, heute(jetzt)); raus.o2 = { machbarkeit: machbarkeitJeKw({ wochen, q: q || {}, pruefen: f.o2.pruefen, jetzt: jetzt.toISOString() }), kraftstoff: kraftstoffJeKw({ wochen, sd: (q && q.sd) || null, basis: f.o2.basis, prognose: f.o2.prognose }) }; }   // Q3 · O2 (AUS : rien)
+  if (q3An() && f.o2) { const wochen = kommendeWochen(q && Array.isArray(q.weeks) ? q.weeks : null, heute(jetzt)); raus.o2 = { machbarkeit: grund ? { stand: NICHT_GEMESSEN, grund, wochen: [] } : machbarkeitJeKw({ wochen, q: q || {}, pruefen: f.o2.pruefen, jetzt: jetzt.toISOString() }), kraftstoff: kraftstoffJeKw({ wochen, sd: (q && q.sd) || null, basis: f.o2.basis, prognose: f.o2.prognose }) }; }   // Q3 · O2 (AUS : rien)
   if (typeof zaehlen === "function") raus.ungewoehnlich = ungewoehnlich(planReihe(q && Array.isArray(q.weeks) ? q.weeks : null, heute(jetzt), zaehlen));
   return raus;
 }
@@ -118,7 +118,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = f
     const rechne = async () => {
       try {
         const f = await fabriken(); const q0 = quelleRef.current; if (!q0) return; let qv = null; const q = () => (qv = q0());   // Z1 fusion : `qv` garde la lecture pour N3
-        const r = vorausblickRechnen(q(), f); { if (lebt) setD(r); if (q2An()) vorausblickMelden(r); }   // Q2 ligne 83 (t2) : le résultat déposé pour la bande
+        const r = await medizinVorab(() => vorausblickRechnen(q(), f)); { if (lebt) setD(r); if (q2An()) vorausblickMelden(r); }   // Q2 ligne 83 (t2) : le résultat déposé pour la bande
         if (piAn) {   // N3 point 4 : la photographie du jour (au mieux) puis la comparaison — un échec ne touche jamais le Vorausblick
           try { const { prognoseIstNachziehen } = await import("../../q2rest/prognoseIstLaden.js"); const v = await prognoseIstNachziehen({ q: qv, f, d: r, ...(prognoseIstPorte || {}) }); if (lebt) setVg(v || { fehler: true }); }
           catch { if (lebt) setVg({ fehler: true }); }
@@ -154,7 +154,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = f
         <>
           <div className="z6v-teil" data-teil="abdeckung">
             <h4>{tt("Abdeckung je KW")}</h4>
-            {ab.stand === NICHT_GEMESSEN ? <p className="z6v-hinweis">{tt("Nicht gemessen — der Wochenplan ist nicht geladen.")}</p> : (
+            {ab.stand === NICHT_GEMESSEN ? <p className="z6v-hinweis">{nichtLesbar(ab) ? `${tt(gross(nichtLesbar(ab).kurz))} — ${tt(nichtLesbar(ab).satz)}` : tt("Nicht gemessen — der Wochenplan ist nicht geladen.")}</p> : (
               <>
                 <ul className="z6v-kw">
                   {ab.wochen.map((w) => (

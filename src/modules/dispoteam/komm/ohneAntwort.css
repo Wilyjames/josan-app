@@ -1,0 +1,4 @@
+/* A5 : qui attend une réponse */
+#komm-maquette.teamapp .km-wartet{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-1) var(--sp-3);width:calc(100% - 2 * var(--sp-3));min-height:var(--tap);margin:var(--sp-1) var(--sp-3) var(--sp-2);padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-md,var(--sp-3));background:var(--flaeche);color:var(--tx-body);text-align:left;font-size:var(--fs-sm)}
+#komm-maquette.teamapp .km-wartet>span{text-decoration:underline;text-underline-offset:.2em}
+#komm-maquette.teamapp .row .km-wartet-z{display:block;margin-top:var(--sp-1);font-size:var(--fs-sm);font-weight:600;color:var(--tx-body);white-space:normal;overflow-wrap:anywhere;text-align:left}

@@ -15,8 +15,8 @@
 import { perfSchalterAn } from "../../../lib/imLeerlauf.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { BUERO_PROFILE } from "../../zwillingRegler/stand.js";
-import { planspielAn, fassungAn, PLANSPIEL_LEITUNG } from "./schalter.js";
-import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";
+import { planspielAn, fassungAn } from "./schalter.js";
+import { fassungFuer } from "./fassungRecht1223.js";
 import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
 
 export const PLANSPIEL_VORLADEN_SCHALTER = "perf:planspiel_vorladen_1219";
@@ -27,7 +27,7 @@ const profilJetzt = () => { try { const a = verlaufAkteur(); return (a && a.drol
 let SPAET = null;   // VITESSE 4 · 2 : le module des lectures, gardé dès le préchargement — le clic l'appelle SANS attendre (un import() attend une tâche, et la ville, ≈ 4 s de calcul, passerait devant)
 /** L'onglet ouvre-t-il la nouvelle page (planspiel:fassung_1223, même règle que fassungKnopf1223.jsx#fassungZeigen) ? Alors la ville d'avant n'est ni chargée ni lue d'avance :
  *  ses 46 demandes passaient devant la lecture gardée (production, 23.12.2026). Derrière « Bisherige Ansicht », elle se charge à l'ouverture, comme sans cette clé. */
-export const neueSeite = (profil, an = fassungAn) => { try { return an() === true && rechtOderListe1219("sonder.vollzugriff", profil == null ? "" : String(profil), PLANSPIEL_LEITUNG); } catch { return false; } };
+export const neueSeite = (profil, an = fassungAn) => { try { return fassungFuer(profil, an); } catch { return false; } };
 const codeLaden = () => Promise.all([import("./planspiel.gen.js"), import("./spaet.js").then((m) => { SPAET = m; return m; })]);
 
 let geplant = false;

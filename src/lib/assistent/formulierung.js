@@ -185,6 +185,9 @@ export const marken = (s) => (String(s).match(/\{[a-z]+\}/g) || []).slice().sort
 const fuellen = (s, werte) => String(s).replace(/\{([a-z]+)\}/g, (m, k) =>
   (werte && werte[k] != null ? String(werte[k]) : m));
 
+/** Ohne Recht auf den Grund kommt nur « abwesend » an (faktenraum.js#grundLesbar). */
+const ART_WORT = Object.freeze({ krank: "Krank", urlaub: "Urlaub" });
+
 const DOSSIER_ABSCHNITT = Object.freeze({
   einweisung: "Einweisung", nachweis: "Leistungsnachweis", dokumente: "Dokumente",
   material: "Material", kontakte: "Kontakte",
@@ -288,7 +291,7 @@ export function formulieren(ergebnis, sprache = "de") {
     }
     if (a.abwesend === null) satz("tl_antraege_ungelesen", null, "abwesenheit", true);
     else for (const x of a.abwesend) {
-      const art = t(x.typ === "krank" ? "Krank" : "Urlaub");
+      const art = t(ART_WORT[x.typ] || "Abwesend");
       satz(x.genehmigt ? "tl_abwesend_genehmigt" : "tl_abwesend_beantragt", { name: x.name, art }, "abwesenheit", false,
         { block: "abwesend", karte: { name: x.name, pastille: art, zeile: t(x.genehmigt ? "genehmigt" : "beantragt, noch nicht entschieden") } });
     }
@@ -332,7 +335,7 @@ export function formulieren(ergebnis, sprache = "de") {
     if (a.abwesend === null) satz("tl_antraege_ungelesen", null, "abwesenheit", true);
     else if (!a.abwesend.length) satz("tl_abwesend_keine", null, "abwesenheit", false, { block: "abwesend" });
     else for (const x of a.abwesend) {
-      const art = t(x.typ === "krank" ? "Krank" : "Urlaub");
+      const art = t(ART_WORT[x.typ] || "Abwesend");
       satz(x.genehmigt ? "tl_abwesend_genehmigt" : "tl_abwesend_beantragt",
         { name: x.name, art }, "abwesenheit", false,
         { block: "abwesend", karte: { name: x.name, pastille: art, zeile: t(x.genehmigt ? "genehmigt" : "beantragt, noch nicht entschieden") } });
@@ -355,6 +358,7 @@ export function formulieren(ergebnis, sprache = "de") {
   if (a.art === "wissen") {
     const q = a.titel || "Josan"; const woher = a.katalog && a.quelle ? a.quelle : q;   // S1-FRAGEN : une question du catalogue dit d'où vient sa réponse et quand elle a été lue
     satz(a.kopf || "", null, "frage", !a.gemessen, { kopf: true, quelleText: woher });
+    for (const k of a.jetzt || []) satz(`${k.name}: ${k.zeile}${k.pastille ? ` ${k.pastille}.` : ""}`, null, "frage", false, { block: "was_jetzt", karte: k, quelleText: "" });   // INFO-STANDARD : la suite, avant la liste
     for (const z of a.zeilen || []) satz(z.text, null, "frage", false, { block: a.domain === "hilfe" ? "beispiele" : true, quelleText: woher });   // « Was kannst du? » : des exemples, pas des faits
     if (a.grenze) satz(a.grenze, null, "frage", true, { quelleText: woher });
     const gesten = [...(a.ziel && a.ziel.view
