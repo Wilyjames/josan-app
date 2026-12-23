@@ -2,16 +2,17 @@
 // La feuille de l'app est un fichier. Elle part EN MÊME TEMPS que l'app et se lit sans rien colorer (media « not all ») : l'écran de connexion garde sa mise en page.
 // useAppStilDatei1223.js l'allume au premier dessin. Un échec porte le texte d'un morceau manquant (lib/chunkFehler.js) : `faul()` et la barrière font alors comme pour lui, un rechargement puis le bouton.
 import URL_STIL from "virtual:app-stil-url";
+import { appStilStellen, kommtNachher } from "./feuillenPlatz1223.js";
 
 export const APP_STIL_ID = "josan-app-stil";
 let lauf = null, frei = null;
 
-/** Tant que la feuille est éteinte, une feuille ajoutée au <head> se range AVANT elle : au premier dessin, l'ordre est celui d'hier (la feuille de l'app en dernier). */
+/** Tant que la feuille est éteinte, une feuille ajoutée au <head> se range AVANT elle : au premier dessin, l'ordre est celui d'hier (la feuille de l'app en dernier ; geteilt-ma après elle, feuillenPlatz1223.js). */
 function platzHalten(kopf, el) {
   const eigen = Object.prototype.hasOwnProperty.call(kopf, "appendChild"), vorher = kopf.appendChild;
   const neu = function appendChild(n) {
     const blatt = n && (n.nodeName === "STYLE" || (n.nodeName === "LINK" && n.rel === "stylesheet"));
-    return blatt && n !== el && el.parentNode === kopf ? kopf.insertBefore(n, el) : vorher.call(this, n);
+    return blatt && n !== el && !kommtNachher(n) && el.parentNode === kopf ? kopf.insertBefore(n, el) : vorher.call(this, n);
   };
   kopf.appendChild = neu;
   frei = () => { frei = null; if (kopf.appendChild === neu) { if (eigen) kopf.appendChild = vorher; else delete kopf.appendChild; } };
@@ -35,7 +36,7 @@ export function appStilLaden(doc = typeof document !== "undefined" ? document : 
   lauf = new Promise((ja, nein) => {
     el.addEventListener("load", () => ja(true), { once: true });
     el.addEventListener("error", () => { lauf = null; if (frei) frei(); el.remove(); nein(new Error("Failed to fetch dynamically imported module (App-Stil nicht geliefert)")); }, { once: true });
-    if (!el.isConnected) { doc.head.appendChild(el); platzHalten(doc.head, el); }
+    if (!el.isConnected) { appStilStellen(doc.head, el); platzHalten(doc.head, el); }
   });
   lauf.catch(() => {});
   return lauf;
