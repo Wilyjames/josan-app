@@ -1,4 +1,4 @@
-EN COURS · première version sur le bus, utilisable · les anciennes épreuves tournent encore avant / après (résultat ajouté ici)
+PRÊT sur le bus (23.12., 16:12) · données inventées seulement ; vu par C2-PLAN-ABNAHME dans l'app montée jusqu'à e8bbd961c68
 
 ## Ce qui est là
 La première vue du panneau « Jetzt » est un Überblick. Le cas reste à un clic ; « Überblick » (ou « Jetzt » une deuxième fois) y ramène. La ville n'a pas changé.
@@ -69,6 +69,15 @@ Vitesse de cette version, même page avec et sans `ueberblick.js` et `liegt.js`,
 Fichier neuf `seite/zuerst.js`, `test-37-zuerst` 79 sur 79 à 1440 et à 390, `test-28` toujours 475 sur 475. Douze profils voient en haut trois à cinq lignes : un nombre, la plus urgente, la liste exacte au clic. Ce qu'un autre doit faire vient après, avec « dran: … ». Sans cas à soi, le titre et le bouton vert vont au travail du métier : le QM arrive sur « Neue Meldung », plus sur un cas de Materialwirtschaft.
 Lücke der Woche : si l'app envoie `kz.luecke.ng` (liste de noms, par exemple `["Person", "Fahrzeug"]`), la ligne dit « mindestens 45 Std. » et ce qui n'est pas lu.
 Pas cherché : « TÜV abgelaufen » dit une fois Fuhrpark, une fois Materialwirtschaft. La page montre `lage.wer` tel quel ; la cause est dans l'app (déjà relevé par C2-PLAN-ABNAHME, « Materiallager (für Fuhrpark) »).
+
+## Derniers points de C2-PLAN-ABNAHME (15:29 et 16:00)
+Dans un étage : ce qui arrête une Schicht, puis aujourd'hui avant demain, puis les heures. Un Nachweis avec `lage.zahl.schichten` > 0 arrête une Schicht. La liste et la carte disent le même nom : « Jetzt », « Bis morgen », « Diese Woche », « Später ». `test-28` : 478 sur 478 aux deux largeurs.
+
+## Anciennes épreuves, avant mon travail et après (réunion de 15:33)
+Aucun nouvel échec causé par l'Überblick. 04, 07, 09, 14, 20, 22b, 24 et 26 ont moins d'échecs qu'avant, grâce au travail de toutes les fenêtres. 07 et 12 ne finissent pas chez moi à cause d'un dossier d'images absent : leurs points sont pourtant joués, sauf la fin de 12.
+- **À voir par une autre fenêtre** : `test-11` à 390, « Nichts ragt hinaus: Legende », 17 éléments dépassent ; pareil sans mes fichiers.
+- `test-23` B1 à 390 a échoué une fois, puis plus ; il échoue aussi sans mes fichiers.
+- Déjà rouges avant moi, avec les données inventées : 06, 09 (M3), 13, 17, 21 (A3, A16), 23 (A2, A3).
 
 ## Pas fait
 - « La même personne est proposée dans quatre à cinq cas », dit une fois en tête : pas fait. « Ein Plan für alle » (liste « in Gefahr ») répond en partie.
