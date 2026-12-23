@@ -353,3 +353,19 @@ Preuve : tout le Planspiel, 1 065 sur 1 065, UTC et Berlin. Pas vérifié : si c
 - « 26 Anträge warten auf eine Entscheidung » : les sortes (Urlaub, Krankmeldung, Schichttausch …), l'âge du plus ancien, bouton « Anträge öffnen ». Ni nom, ni motif. **Un Vorschuss n'est pas compté** : la maison Störungen ne montre aucun type de paie. Le nombre peut donc être plus petit que dans la lecture.
 - « 37 ungelesene Nachrichten », la plus récente d'abord, bouton « Gespräche öffnen ».
 - `C2-INFO-FAELLE-zurueckgeben.sql` rend une cloche fermée à tort, clé éteinte.
+
+**Lot 20 (e2fbae40ca0). La semaine suivante.** Demande de COORD2, 17:40, avec C2-SIM-FREI. Pas de migration, pas de clé.
+- Où : `direkt/bauer/kern.js` (`naechsteWoche`) et `direkt/kern/faelle.js` (`faelleDanach`, `ohneSchichten`).
+- Champ nouveau : `Z_kern.naechste = { montag, sonntag, schichten, kern, grund }`.
+- `kern` a la forme complète de `Z_kern` : `welt`, `schein`, `km`, `huellen`, `faelle`, `eo`, `p`, `f`, etc. Son `heute` est le lundi suivant ; `jetzt` reste l'heure réelle.
+- Dans la page : `los({ kern: Z.naechste.kern, ma, bs })`. `rechner.js` trouve le dimanche tout seul, car il le tire de `kern.heute`. **Reste à faire dans la page (C2-SIM-FREI)** : le bouton « Nächste Woche » et cet appel.
+- **Les identifiants courts ne sont pas ceux de la semaine en cours.** On retrouve la personne et le véhicule par `p` et `f`.
+- Si `kern` est vide, la page montre `grund` : « Für die nächste Woche gibt es noch keinen Plan. » ou « Die nächste Woche ist nicht gelesen. » Jamais une semaine vide dite « en ordre ».
+- `eo` est vide : ces Vorgänge parlent des Schichten de cette semaine. Dans `faelle` restent Pflicht, Nachweis et TÜV, qui valent encore la semaine suivante.
+- Preuve : le vrai moteur de la page donne les mêmes chiffres que celui de l'app pour chaque personne absente ; la semaine en cours ne change pas. 1489 bancs verts, en UTC et à Berlin.
+- Pas vérifié : l'écran, les vraies données, le poids du kern en plus. Il faut reconstruire le kern.
+
+**FINI.** Rien d'autre commencé. Reste pour les autres :
+- COORD2 : poser 147800 et 147900, relire `offen-geregelt.sql`, puis seulement allumer `zwilling:meldungen_ablegen_1223`. S'il reste des Anträge « in keinem Livre », regarder la table « form ».
+- C2-PLAN-ABNAHME : juger 147700, 147800 et 147900 ensemble, le Ziel, la raison de l'Absage à l'écran, le TÜV, et ce lot.
+- La série de numéros 147000 à 147900 est pleine.
