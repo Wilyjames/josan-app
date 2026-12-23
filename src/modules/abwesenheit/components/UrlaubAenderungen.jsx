@@ -17,6 +17,7 @@ import { abwesenheitAenderungTor } from "../repository.js";
 import { aenderungAn } from "../aenderung.js";
 import { urlaubAenderungWirkung } from "../wirkung.js";
 import { kannBearbeiten } from "../../antraege/logic.js";
+import { aenderungEntschiedenMelden } from "../aenderungGlocke.js";
 
 export function offeneAenderungen(antraege) {
   return (antraege || []).filter((a) => a && !a.deletedAt && a.typ === "urlaub" && a.status === "genehmigt"
@@ -56,6 +57,7 @@ export default function UrlaubAenderungen({ antraege, data = null, akteur = null
         wirkung: (alt, neu) => urlaubAenderungWirkung(alt, neu, { data, akteur }) });
       if (!r.ok) { meld(tt(r.fehler || (r.keine ? "Keine offene Änderung mehr" : r.fehlt ? "Dieser Antrag existiert nicht mehr" : "Entscheidung fehlgeschlagen")), "err"); return; }
       setErledigt((e) => ({ ...e, [a.id]: true }));
+      if (!annehmen) aenderungEntschiedenMelden(a, { grund, stammdaten: data && data.stammdaten });
       if (!annehmen) meld(tt("Änderung abgelehnt"));
       else if (r.wirkung && r.wirkung.ok === false) meld(tt(r.wirkung.satz || "Änderung angenommen — Urlaubskonto NICHT geändert"), "err");
       else meld(tt((r.wirkung && r.wirkung.satz) || "Änderung angenommen"));

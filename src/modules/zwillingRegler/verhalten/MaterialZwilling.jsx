@@ -14,7 +14,7 @@ import ZwillingBefund from "./ZwillingBefund.jsx";
 export default function MaterialZwillingPanel({ mat, weeks, nurRueckgaben = false, zuSeg = null, an = undefined, heute = undefined }) {
   const ein = an === undefined ? modulVerhaltenAn() : !!an;
   const daten = useMemo(() => {
-    if (!ein || !mat || !Array.isArray(mat.inventar)) return null;
+    if (!ein || !mat || mat.gelesen === false || !Array.isArray(mat.inventar)) return null;   // A4 (23.12) : pas encore lu ≠ « keine Rückgabe überfällig »
     const w = Array.isArray(weeks) ? weeks : [];
     const bewegungen = mat.bewegungen || [];
     let inventar, rueckgaben;

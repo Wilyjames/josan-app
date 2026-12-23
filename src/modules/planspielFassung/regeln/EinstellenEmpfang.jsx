@@ -14,7 +14,7 @@ import { useLage } from "../../planspiel1215/host/einstellen/einfach1222/useLage
 import { KANAL, vonDerSeite, antwort } from "../geste/vertrag.js";
 import { werteLesen, ablageNehmen, AN_MARKE } from "./vertrag.js";
 import { vorbereiten } from "./vorbereiten.js";
-import { darfPlanspiel, NUR_ANSEHEN } from "../rechte/planspielRechte.js";
+import { darfPlanspiel, markeFolgen, NUR_ANSEHEN } from "../rechte/planspielRechte.js";
 import { useRecht } from "../rechte/useRecht.js";
 
 const CSS = `${PLAN_DESIGN_CSS.slice(0, PLAN_DESIGN_CSS.length - ALTBAU_CSS.length)}${E22_CSS}
@@ -87,10 +87,11 @@ export default function EinstellenEmpfang({ laden = vorbereiten }) {
       if (offen.current) ab("In der App sind schon Einstellungen offen. Bitte zuerst dort abschließen."); else if (!r.ok) ab(r.grund); else oeffnen(r, e.source);
     };
     window.addEventListener("message", hoeren);
-    let sp; try { sp = window.sessionStorage; sp.setItem(AN_MARKE, "1"); } catch { sp = null; }   // sans mémoire : la page garde son bouton caché
+    let sp; try { sp = window.sessionStorage; } catch { sp = null; }
+    const marke = markeFolgen(AN_MARKE, "einstellen");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- une boîte du navigateur, lue une fois au montage
     const r = sp && ablageNehmen(sp); if (r) oeffnen(darfPlanspiel("einstellen") ? r : { ok: false, grund: NUR_ANSEHEN }, null);
-    return () => window.removeEventListener("message", hoeren);
+    return () => { marke(); window.removeEventListener("message", hoeren); };
   }, [oeffnen]);
   const onStand = useCallback((st, satz) => { const x = offen.current; if (x) melden(x.an, x.ruf, st, satz); }, [melden]);
   const zu = () => { const x = offen.current; offen.current = null; setAuf(null); if (x && x.wahl && stand.current === "offen") melden(x.an, x.ruf, "zu", "Die Einstellungen sind geschlossen. Nichts wurde geändert."); };

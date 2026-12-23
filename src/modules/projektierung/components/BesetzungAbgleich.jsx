@@ -18,7 +18,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
-import { ABGLEICH_STAND, ABGLEICH_WORT, abgleichGesamt, abgleichKandidaten, abgleichSatz } from "../besetzungAbgleich.js";
+import { ABGLEICH_MAX_DOSSIERS, ABGLEICH_STAND, ABGLEICH_WORT, abgleichGesamt, abgleichKandidaten, abgleichSatz } from "../besetzungAbgleich.js";
 import { tagDe } from "../meldungen.js";
 import { ROLLE_WORT } from "../hinweisTextWochenplan.js";
 import { besetzungVorschlagAn } from "../schalter.js";
@@ -40,20 +40,24 @@ const WANN = (n) => (n === 0 ? tt("heute") : n === 1 ? tt("morgen") : n === 2 ? 
  * @param {Function} [p.onOeffnen]   ouvre la Projektierung d'un dossier (id)
  * @param {Function} [p.vorschlag]   (schicht) → les postes du plan et la proposition (Baustein 4) ; absent = comme avant
  */
-export function BesetzungAbgleichAnsicht({ gesamt = null, laedt = false, fehler = false, ohneRegister = false, hausFehlt = false, oeffneZiel, onOeffnen, vorschlag = null }) {
+export function BesetzungAbgleichAnsicht({ gesamt = null, laedt = false, fehler = false, ohneRegister = false, hausFehlt = false, uebrig = 0, oeffneZiel, onOeffnen, vorschlag = null }) {
   const z = (gesamt && gesamt.zaehler) || { geprueft: 0, passt: 0, abweichung: 0, nichtBesetzt: 0, offen: 0 };
   const schichten = (gesamt && gesamt.schichten) || [];
+  // Rien n'a pu être lu : ce n'est pas « keine Schicht ». Une partie manque : pas de vert d'ensemble.
+  const ungelesen = fehler && !z.geprueft;
+  const urteil = ungelesen || ((fehler || uebrig > 0) && URTEIL(z) === "entspricht") ? "offen" : URTEIL(z);
   return (
-    <section className="sec" data-anker="projektierung-abgleich" data-urteil={laedt ? "wird" : URTEIL(z)}>
+    <section className="sec" data-anker="projektierung-abgleich" data-urteil={laedt ? "wird" : urteil}>
       <div className="sec-h"><span className="sec-t">{tt("BESETZUNG VOR SCHICHTBEGINN · ABGLEICH MIT DEM SICHERUNGSPLAN")}</span></div>
       <div className="sec-b">
-        <div className="pj-urteil" data-anker="projektierung-abgleich-urteil" data-urteil={laedt ? "leer" : URTEIL(z)}>
+        <div className="pj-urteil" data-anker="projektierung-abgleich-urteil" data-urteil={laedt ? "leer" : urteil}>
           <div className="pj-urteil-text">
-            <span className="pj-urteil-satz">{laedt ? tt("Die Besetzung der nächsten Schichten wird geprüft …") : tt(abgleichSatz(z))}</span>
+            <span className="pj-urteil-satz">{laedt ? tt("Die Besetzung der nächsten Schichten wird geprüft …") : ungelesen ? tt("Die Besetzung konnte nicht geprüft werden.") : tt(abgleichSatz(z))}</span>
             <span className="pj-urteil-unter">{tt("Geprüft wird jede Schicht dieser und der nächsten Kalenderwoche, mindestens 7 Tage voraus, die einen Sicherungsplan mit Projektierung nennt: Anzahl, Funktionen und gültige Qualifikationen der eingeteilten Personen. Jede Änderung im Wochenplan wird sofort neu geprüft. Bei einer Abweichung wird die Einsatzleitung in der Glocke gewarnt, bevor jemand ins Gleis geht.")}</span>
           </div>
         </div>
         {fehler && <div className="hint" data-anker="projektierung-abgleich-fehler"><span className="pj-achtung">{tt("Nicht alle Dossiers konnten gelesen werden.")}</span>{" "}{tt("Die betroffenen Schichten sind hier nicht geprüft.")}</div>}
+        {uebrig > 0 && <div className="hint" data-anker="projektierung-abgleich-uebrig"><span className="pj-achtung">{uebrig} {tt(uebrig === 1 ? "weiterer Sicherungsplan ist hier nicht geprüft." : "weitere Sicherungspläne sind hier nicht geprüft.")}</span>{" "}{tt("Geprüft werden die mit der nächsten Schicht zuerst.")}</div>}
         {hausFehlt && <div className="hint" data-anker="projektierung-abgleich-haus-fehlt"><span className="pj-achtung">{tt("Die Rechenregeln des Hauses konnten nicht gelesen werden.")}</span>{" "}{tt("Geprüft wurde mit den Standardwerten.")}</div>}{/* audit modA 08.12 */}
         {ohneRegister && schichten.length > 0 && <div className="hint" data-anker="projektierung-abgleich-ohne-register">{tt("Die Nachweise der Mitarbeiter (Personal → Dokumente & Befähigungen) sind hier noch nicht geladen: Geprüft sind Anzahl und Funktionen, die Qualifikationen noch nicht.")}</div>}
         {schichten.length > 0 && <ul className="pj-abgleich-liste">
@@ -114,7 +118,8 @@ function MitVorschlag(p) {
 
 function Abgleich({ weeks, eintraege, qualis = null, heute = null, oeffneZiel, onOeffnen, vorschlag = null, onErgebnis = null }) {
   const tag = heute || berlinTag(new Date());
-  const kandidaten = useMemo(() => abgleichKandidaten({ weeks, eintraege, heute: tag }), [weeks, eintraege, tag]);
+  const alleKandidaten = useMemo(() => abgleichKandidaten({ weeks, eintraege, heute: tag, hoechstens: Infinity }), [weeks, eintraege, tag]);
+  const kandidaten = useMemo(() => alleKandidaten.slice(0, ABGLEICH_MAX_DOSSIERS), [alleKandidaten]);
   const schluessel = kandidaten.map((k) => `${k.id}@${k.version}`).join(",");
   const [gelesen, setGelesen] = useState({ schluessel: "", dossiers: [], haus: {}, fehlend: 0, rechnen: null });
   useEffect(() => {
@@ -138,7 +143,7 @@ function Abgleich({ weeks, eintraege, qualis = null, heute = null, oeffneZiel, o
     if (!bereit || !gelesen.rechnen) return null;
     return abgleichGesamt(gelesen.rechnen({ dossiers: gelesen.dossiers, haus: gelesen.haus, weeks, qualis: register, heute: tag }));
   }, [schluessel, bereit, gelesen, weeks, register, tag]);
-  const ansicht = <BesetzungAbgleichAnsicht gesamt={gesamt} laedt={Boolean(schluessel) && !bereit} fehler={bereit && gelesen.fehlend > 0} hausFehlt={bereit && gelesen.hausFehlt === true} ohneRegister={!register} oeffneZiel={oeffneZiel} onOeffnen={onOeffnen} vorschlag={vorschlag} />;
+  const ansicht = <BesetzungAbgleichAnsicht gesamt={gesamt} uebrig={alleKandidaten.length - kandidaten.length} laedt={Boolean(schluessel) && !bereit} fehler={bereit && gelesen.fehlend > 0} hausFehlt={bereit && gelesen.hausFehlt === true} ohneRegister={!register} oeffneZiel={oeffneZiel} onOeffnen={onOeffnen} vorschlag={vorschlag} />;
   // Baustein 5 : « Heute zu tun » lit le même verdict, sans le recalculer. Sans `onErgebnis` : l'écran d'avant, sans un hook de plus.
   return onErgebnis ? <><ErgebnisMelder gesamt={gesamt} onErgebnis={onErgebnis} />{ansicht}</> : ansicht;
 }

@@ -56,6 +56,12 @@ export function aufAenderung(f, profil = werJetzt, { abonnieren = rechteAbonnier
   return () => { lebt = false; ab(); };
 }
 
+/** La marque « l'app écoute » dans sessionStorage suit le droit : la page dessine son bouton avec elle. Rend la fonction qui l'enlève. */
+export function markeFolgen(marke, was, { rechte = planspielRechte, abonnieren = rechteAbonnieren } = {}) {
+  const setz = (an) => { try { if (an) window.sessionStorage.setItem(marke, "1"); else window.sessionStorage.removeItem(marke); } catch { /* sans mémoire : la page garde son bouton caché */ } };
+  setz(rechte(werJetzt())[was]); return aufAenderung((r) => setz(r[was]), werJetzt, { rechte, abonnieren });
+}
+
 /** L'hôte → la page : { von: 'josan-app', art: 'rechte', planspiel } dès qu'elle est prête, puis à chaque changement, sans recharger. */
 export function rechteAnschliessen({ rahmen, profil, fenster = window, rechte = planspielRechte, abonnieren = rechteAbonnieren }) {
   const senden = () => { const s = rahmen(); try { if (s) s.postMessage({ von: "josan-app", art: "rechte", planspiel: rechte(profil) }, fenster.location.origin); } catch { /* la page est partie */ } };

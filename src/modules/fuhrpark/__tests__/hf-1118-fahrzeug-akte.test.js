@@ -282,6 +282,6 @@ describe("⑧ côté Mitarbeiter : la cloche ouvre SA pièce, en lecture", () =>
   it("l'app MA dépose la pièce au clic de la cloche (le Profil la prend au montage ou à l'écoute)", async () => {
     const { readFileSync } = await import("node:fs");
     const app = readFileSync("src/legacy/App.jsx", "utf8");
-    expect(app).toContain("onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;setTab(maZielTab(z));{const ts=maTeamStart(z);if(ts)setTeamZiel(ts);}fzZielMerken(z);");
+    expect(app).toContain("onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;setTab(maZielTab(z));{const ts=maTeamStart(z,n);if(ts)setTeamZiel(ts);}fzZielMerken(z);");
   });
 });

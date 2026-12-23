@@ -11,7 +11,7 @@ import { stueckeFuellen } from './stuecke.js'
 import { WIEDER, WIRD } from '../direkt/oeffnen.js'
 import { aufAltePlaetze } from './plaetze.js'
 import { entpacken } from './letzte.js'
-import { fuerProfil, siehtBetraege } from '../direkt/ohneBetraege.js'
+import { fuerProfil } from '../direkt/ohneBetraege.js'
 import { ichVonSeite } from '../direkt/ich.js'
 import { dranSeite } from '../direkt/dranSeite.js'
 import { wegeSeite } from '../direkt/teile/wege.js'
@@ -89,15 +89,15 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
       jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang, ...(p.erst ? { erst: true } : {}) }; misch = null; for (const k of BLOECKE) jetzt[k] = JSON.stringify(b[k])
       if (w && !p.erst) SITZUNG = { wer: w, stand: jetzt, von: p, dran }
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })
-      senden(jetzt); if (ablage && !p.erst && siehtBetraege(ich.k)) ablage.ablegen(jetzt).catch(() => {})
+      senden(jetzt); if (ablage && !p.erst) ablage.ablegen(jetzt).catch(() => {})
     },
     fortschritt: (n, von) => { const a = von ? Math.floor((n / von) * 20) / 20 : 0; if (bild.phase === 'laden' && !letzte && a > bild.anteil) setz({ anteil: a }) },
     gibWege: (w) => { if (weg()) return; const wege = wegeSeite(w); if (wege) post('wege', { wege }) },   // une fois, avant le « stand » : la page retient l'échange pendant le parcours ; jamais répété
     gibDran: ({ dran: d, faelle }) => weg() || dranSenden(dranSeite({ dran: d, faelle })),
     arbeitet: (an) => { liest = an; puls(); if (!an && !jetzt && !letzte && bild.phase === 'laden') setz({ phase: 'fehler', grund: 'daten' }) },   // le premier passage est fini et il manque de quoi dessiner : dit, et relu tout seul
   })
-  // eine Lesung aus der Datenbank trägt den Namen dessen, der sie hinterlegt hat: hier gilt, wer jetzt davor sitzt ; nicht lesbar, nicht gezeigt
-  const unter = (l) => { if (!l || !l.d3) return null; const d3 = JSON.parse(l.d3), { geld, tank } = ichVonSeite(ich.k); return { ...l, d3: JSON.stringify({ ...mitR(d3), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }) } }
+  // eine Lesung aus der Datenbank gilt nur für das Profil und die Beträge, mit denen sie gelesen wurde (ein Konto kann mehrere Profile haben) ; nicht lesbar, nicht gezeigt
+  const unter = (l) => { if (!l || !l.d3) return null; const d3 = JSON.parse(l.d3), { geld, tank } = ichVonSeite(ich.k), v = (d3.profil && d3.profil.ich) || {}; if (v.k !== ich.k || v.geld !== geld || v.tank !== tank) return null; return { ...l, d3: JSON.stringify({ ...mitR(d3), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }) } }
   const anfangen = () => { if (!lebt) return; A.tabellen().then((t) => { if (lebt && !H) H = horcher({ tabellen: t, wecken: (s) => A.wecken(s), zustand: puls }) }, (e) => console.error(e)); A.wecken() }   // beides lädt die Teile: nie, während sich eine Stadt von vorher aufbaut
   const lesen = () => { if (erstT === null) return; abbrechen(erstT); erstT = null; anfangen() }
   const warten = () => { if (geduldT !== null) abbrechen(geduldT); geduldT = planen(() => { geduldT = null; if (!bereit) setz({ phase: 'fehler', grund: 'seite', src: null }) }, GEDULD_MS) }
@@ -106,7 +106,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
     seite(); if (SITZUNG && SITZUNG.wer !== werIch()) SITZUNG = null
     if (!jetzt && SITZUNG) letzte = { ...SITZUNG.stand, quelle: 'letzte' }
     if (!jetzt && A.weiter) A.weiter()   // le moteur est resté là : son dernier état, tout de suite
-    if (!letzte && !jetzt && ablage && siehtBetraege(ich.k)) { let uhr; await Promise.race([holen(), new Promise((ok) => { uhr = planen(ok, HOLT_MS) })]); abbrechen(uhr); if (lebt && letzte && !jetzt && A.weiter) A.weiter() }
+    if (!letzte && !jetzt && ablage) { let uhr; await Promise.race([holen(), new Promise((ok) => { uhr = planen(ok, HOLT_MS) })]); abbrechen(uhr); if (lebt && letzte && !jetzt && A.weiter) A.weiter() }
     if (!lebt) return
     // une ville déjà connue s'affiche d'abord, puis on relit : les deux ensemble se gênent (un seul fil)
     if (letzte || jetzt) { if (erstT !== null) abbrechen(erstT); erstT = planen(lesen, ERST_BILD_MS) } else anfangen()

@@ -14,7 +14,7 @@ import { verbandbuchPdf } from "../verbandbuchPdf.js"; import DatumFeld from "..
 export default function Verbandbuch({ toast = null }) {
   const [liste, setListe] = useState(null);
   const [fehler, setFehler] = useState(null);
-  const [verboten, setVerboten] = useState(false); const bearbeitungAn = (() => { try { return schalterAn(BEARBEITUNG_SCHALTER); } catch { return false; } })(); const [busy, setBusy] = useState(null), [bgAm, setBgAm] = useState({}); const imFlug = useRef(false); const geste = async (r, bg) => { if (imFlug.current || busy || !r || !r.id) return; imFlug.current = true; setBusy(r.id); try { const neu = await arbeitsunfallRepository.bearbeiten(r.id, bg, bg === "erstattet" ? (bgAm[r.id] || null) : null); setListe((l) => (l || []).map((x) => (x && x.id === r.id ? { ...x, ...(neu || {}) } : x))); toast && toast(tt("Gespeichert")); void nkNachBearbeitung({ ...r, ...(neu || {}) }); } catch (e) { toast && toast(klartextBreit(tt((e && e.message) || "Nicht gespeichert")), "err"); } finally { imFlug.current = false; setBusy(null); } };   // C26 (audit L6) : AUS (défaut, carte illisible) → aucune colonne, aucun geste ; ligne collée : ce fichier est cité par numéro de ligne
+  const [verboten, setVerboten] = useState(false); const bearbeitungAn = (() => { try { return schalterAn(BEARBEITUNG_SCHALTER); } catch { return false; } })(); const [busy, setBusy] = useState(null), [bgAm, setBgAm] = useState({}); const imFlug = useRef(false); const geste = async (r, bg) => { if (imFlug.current || busy || !r || !r.id) return; if (bg === "erstattet" && !bgAm[r.id]) { toast && toast(tt("Bitte das Datum der Unfallanzeige wählen"), "warn"); return; }   /* A3-PERSONAL 23.12 : ohne Datum schrieb der Server « heute » */ imFlug.current = true; setBusy(r.id); try { const neu = await arbeitsunfallRepository.bearbeiten(r.id, bg, bg === "erstattet" ? (bgAm[r.id] || null) : null); setListe((l) => (l || []).map((x) => (x && x.id === r.id ? { ...x, ...(neu || {}) } : x))); toast && toast(tt("Gespeichert")); void nkNachBearbeitung({ ...r, ...(neu || {}) }); } catch (e) { toast && toast(klartextBreit(tt((e && e.message) || "Nicht gespeichert")), "err"); } finally { imFlug.current = false; setBusy(null); } };   // C26 (audit L6) : AUS (défaut, carte illisible) → aucune colonne, aucun geste ; ligne collée : ce fichier est cité par numéro de ligne
   useEffect(() => {
     let lebt = true;
     arbeitsunfallRepository.verbandbuch().then((l) => { if (lebt) setListe(l); },
@@ -55,7 +55,7 @@ function StandZelle({ r, busy, bgAm, setBgAm, geste }) {
   return (
     <td data-anker="verbandbuch.stand" data-stand={st.key}>
       <div className="hint">{st.key === "erledigt" ? tt(st.text) : <b>{tt(st.text)}</b>}</div>
-      <div className="no-print">
+      <div className="no-print" style={{ display: "grid", gap: "var(--sp-2)", justifyItems: "start", marginTop: "var(--sp-2)" }}>
         {!(r && r.bearbeitet_am) && <button type="button" className="btn-ghost sm" disabled={zuBusy} data-anker="verbandbuch.bearbeitet" onClick={() => geste(r, null)}>{tt("Als bearbeitet markieren")}</button>}
         {r && r.arbeitsunfaehig === true && !r.bg_anzeige && <>
           <label className="hint">{tt("Unfallanzeige am")} <DatumFeld value={(bgAm && bgAm[id]) || ""} onChange={(e) => setBgAm((m) => ({ ...m, [id]: e.target.value }))} /></label>

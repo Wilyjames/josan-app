@@ -16,6 +16,7 @@ vi.mock("react", async (orig) => {
   const zust = []; let i = 0; const refs = []; let j = 0;
   return {
     ...echt,
+    useSyncExternalStore: (_, lesen) => lesen(),   // 23.12 : la porte des automates (lib/automatikTor.js)
     useState: (a) => { const k = i++ % 64; if (!(k in zust)) zust[k] = typeof a === "function" ? a() : a; return [zust[k], () => {}]; },
     useRef: (a) => { const k = j++ % 64; if (!(k in refs)) refs[k] = { current: a }; return refs[k]; },
     useEffect: (f) => { K.effekte.push(f); },

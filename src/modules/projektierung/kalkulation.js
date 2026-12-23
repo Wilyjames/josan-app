@@ -37,6 +37,7 @@
 // ============================================================
 import { ohneFaProjektierung, planen } from "./logic.js";
 import { faNurAbschnitt1An } from "./schalter.js";
+import { ueberwachungspostenZahl } from "./besetzung.js";
 
 const istZahl = (x) => typeof x === "number" && Number.isFinite(x);
 const positiv = (x) => (istZahl(x) && x >= 0 ? x : null);
@@ -88,31 +89,29 @@ export function mengenAusPlan(plan) {
   const w = (plan && plan.weitere) || {};
   const pp = w.postenplaene || [];
   const rolle = (name) => (pp.length ? summe(pp.map((p) => (p.fehler || !p.anzahl ? null : p.anzahl[name]))) : 0);
-  const ueb = w.ueberwachung || [];
   const asp = w.absperrposten || [];
   const blaetter = ((plan && plan.blaetter) || []).filter((b) => b.blattArt === "warnsystem");
-  const stk = (lesen) => (blaetter.length ? summe(blaetter.map((b) => (b.stueckliste ? lesen(b.stueckliste, b) ?? 0 : null))) : 0);
+  const stk = (lesen) => (blaetter.length ? summe(blaetter.map((b) => (b.stueckliste ? lesen(b.stueckliste, b) : null))) : 0);
   const fa = (plan && plan.festeAbsperrungen) || [];
   const faSumme = (feld) => (fa.length ? summe(fa.map((f) => (f.fehler ? null : f[feld] ?? null))) : 0);
-  const uebPosten = rolle("ueberwachungsposten");
-  const uebGleise = ueb.length ? summe(ueb.map((u) => u.anzahl ?? null)) : 0;
   return {
     mitWarnsystem: blaetter.length > 0,
     aussenposten: rolle("aussenposten"),
     zwischenposten: rolle("zwischenposten"),
     innenposten: rolle("innenposten"),
-    ueberwachungsposten: uebPosten == null || uebGleise == null ? null : uebPosten + uebGleise,
-    handschalterposten: stk((s, b) => (b.einschaltArt === "handschalter" ? s.handschalter : 0)),
+    ueberwachungsposten: ueberwachungspostenZahl(plan),
+    handschalterposten: stk((s, b) => (b.einschaltArt === "handschalter" ? s.handschalter ?? 0 : 0)),
     absperrposten: asp.length ? summe(asp.map((a) => (a.fehler ? null : a.anzahl ?? null))) : 0,
-    zentrale: stk((s) => s.zentralen),
-    warngeber: stk((s) => s.warngeber && s.warngeber.gesamt),
+    zentrale: stk((s) => s.zentralen ?? 0),
+    warngeber: stk((s) => (s.warngeber ? s.warngeber.gesamt ?? null : 0)),
     einschaltstelle: stk((s) => (s.einschaltstellen || []).length),
-    handschalter: stk((s) => s.handschalter),
-    detektor: stk((s) => s.detektoren),
-    sender: stk((s) => s.sender),
-    ausschaltstelle: stk((s) => s.ausschaltstellen && s.ausschaltstellen.anzahl),
-    repeater: stk((s) => s.repeater),
-    kabel: stk((s) => s.kabel && (s.kabel.gesamtM ?? s.kabel.ketteM)),
+    handschalter: stk((s) => s.handschalter ?? 0),
+    // Le capteur n'est pas choisi, ou son nombre par point n'est pas publié : « offen », jamais zéro.
+    detektor: stk((s, b) => (b.einschaltArt === "technisch" ? s.detektoren ?? null : 0)),
+    sender: stk((s) => s.sender ?? 0),
+    ausschaltstelle: stk((s) => (s.ausschaltstellen ? s.ausschaltstellen.anzahl ?? 0 : 0)),
+    repeater: stk((s) => s.repeater ?? 0),
+    kabel: stk((s) => (s.kabel ? s.kabel.gesamtM ?? null : 0)),
     fa_element: faSumme("elemente"),
     fa_pfosten: faSumme("pfosten"),
   };

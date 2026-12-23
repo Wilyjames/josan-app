@@ -188,6 +188,6 @@ export function schichtAenderungsImpakt({ name, baustelle, datum, zustand = {} }
   folgen.push({ bereich: "lohn", text: `Stunden von ${wer} zählen für diese Schicht nicht mehr` });
   if (zustand.lnOffen)
     folgen.push({ bereich: "ln", text: "Leistungsnachweis: Team hat sich geändert" });
-  return { titel: `${wer} aus ${clean(baustelle) || "der Schicht"}${datum ? ` am ${tag(datum)}` : ""} entfernt`,
+  return { titel: `${wer} aus ${clean(baustelle) || "der Schicht"}${datum ? ` am ${tag(datum).replace(/^(\d{4})-(\d\d)-(\d\d)$/, "$3.$2.$1")}` : ""} entfernt`,
     folgen };
 }

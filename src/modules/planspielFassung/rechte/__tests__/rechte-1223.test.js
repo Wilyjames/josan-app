@@ -1,9 +1,10 @@
 // PLANSPIEL-FASSUNG · RECHTE — les quatre droits, leur relecture au geste, leur changement en direct, les réglages « tief ». Tables inventées.
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { setRechteZeilen, setRechteKatalog } from "../../../../lib/rechteSpeicher.js";
+import { akteurLeserSetzen } from "../../../../lib/akteurKarte.js";
 import * as REGLER from "../../../planspiel1215/host/plan1222/regler/index.js";
 import { probeQuellen } from "../../../planspiel1215/host/plan1222/regler/_probe.js";
-import { planspielRechte, rechtJetzt, istTief, EINFACH, aufAenderung, rechteAnschliessen, ENTZOGEN, UNGELESEN, NUR_ADMIN, NUR_ANSEHEN } from "../planspielRechte.js";
+import { planspielRechte, rechtJetzt, istTief, EINFACH, aufAenderung, markeFolgen, rechteAnschliessen, ENTZOGEN, UNGELESEN, NUR_ADMIN, NUR_ANSEHEN } from "../planspielRechte.js";
 import { mitRecht, vorbereiten } from "../../regeln/vorbereiten.js";
 import { standNachricht } from "../../antwort/vertrag.js";
 
@@ -44,6 +45,11 @@ describe("Live", () => {
     tisch(["verwaltung", "lesen"]); await warten(); expect(da).toEqual([]);
     tisch(["verwaltung", "lesen"], ["verwaltung", "simulieren"]); await warten(); expect(da).toEqual([R(true, true, false, false)]);
     ab(); tisch(["verwaltung", "lesen"]); await warten(); expect(da.length).toBe(1);
+  });
+  it("die Marke „die App hört zu“ folgt dem Recht", async () => {
+    const m = new Map(); vi.stubGlobal("window", { sessionStorage: { setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) } }); akteurLeserSetzen(() => ({ drole: "verwaltung" }));
+    try { const ab = markeFolgen("x", "simulieren"); expect(m.has("x")).toBe(false); tisch(["verwaltung", "lesen"], ["verwaltung", "simulieren"]); await warten(); expect(m.get("x")).toBe("1"); tisch(["verwaltung", "lesen"]); await warten(); expect(m.has("x")).toBe(false); ab(); }
+    finally { akteurLeserSetzen(null); vi.unstubAllGlobals(); }
   });
   it("die Seite bekommt RECHTE.planspiel, wenn sie bereit ist, und bei jeder Änderung ; fremde Fenster nie", async () => {
     const post = [], seite = { postMessage: (m, u) => post.push([m, u]) }, h = []; const fenster = { location: { origin: "o" }, addEventListener: (_n, f) => h.push(f), removeEventListener: () => h.pop() };

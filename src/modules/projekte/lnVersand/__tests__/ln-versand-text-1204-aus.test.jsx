@@ -20,6 +20,8 @@ vi.mock("react", async (orig) => {
   const R = await orig();
   return { ...R, useState: (init) => { Z.n += 1; const v = Z.plan[Z.n]; return R.useState(v !== undefined ? v : init); } };
 });
+// P5 23.12 : la carte « Stand des Versands » (sans clé) est mise à part ; TOUT LE RESTE de l'écran garde l'empreinte d'origine, non réécrite. Son banc : p5-lage-1223.
+vi.mock("../LnVersandLage.jsx", () => ({ default: () => null }));
 import LnVersandSchirm from "../LnVersandSchirm.jsx";
 import { versandTextFeld } from "../lnVersandText.js";
 

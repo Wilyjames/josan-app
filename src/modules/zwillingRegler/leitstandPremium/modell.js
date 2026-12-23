@@ -15,8 +15,7 @@ import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { chiffresC1217An } 
 
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
 
-/** Le Leitstand d'une période : null sans plan lu. `gemerkt` (name, fn) → fn() : ce qui ne dépend pas de la file des cas, gardé par qui demande plusieurs profils pour les
- *  mêmes données (planspiel1215 …/stunde/stand.js) ; absent = tout est calculé. Ce qui est gardé se lit, ne se modifie pas. */
+/** Le Leitstand d'une période : null sans plan lu. `gemerkt` (name, fn) → fn() : ce qui ne dépend pas de la file des cas, gardé par qui demande plusieurs profils pour les mêmes données (planspiel1215 …/stunde/stand.js) ; absent = tout est calculé. Ce qui est gardé se lit, ne se modifie pas. */
 export function leitstandRechnen(datenRoh, faelle = [], heute, zeitraum = "woche", { gemerkt = (_, fn) => fn() } = {}) {
   const daten = ohneHalbeNachweise(datenRoh);   /* C2-PLAN-QUELLEN 1222 (fix:lesung_vollstaendig_1222, AUS : le même objet) */ if (!daten || !Array.isArray(daten.weeks)) return null;
   const fenster = fensterFrei(zeitraum, heute);

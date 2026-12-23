@@ -43,7 +43,7 @@ import SpracheAufnahme, { SpracheBlase } from "./ChatSprache.jsx"; import { spra
 import { spracheFehler, spracheText, welleNormieren, neueSpracheId, SPRACHE_MAX_MS, spracheAbgelaufen } from "../sprache/vertrag.js";
 // 07.11.2026 · B.ma2 t-4 : le Termin (RSVP, ma_chat_termine) — 📎 › 📅 Termin, la carte dans la bulle.
 import { TerminKarte, TerminErstellen } from "./ChatTermin.jsx"; import { useTermine } from "../useTermine.js"; import { neueTerminId, terminText } from "../termine.js";
-import { UmfrageKarte, UmfrageErstellen } from "./ChatUmfrage.jsx"; import { useUmfragen } from "../useUmfragen.js"; import { neueUmfrageId, umfrageText } from "../umfragen.js";
+import { UmfrageKarte, UmfrageErstellen } from "./ChatUmfrage.jsx"; import { useUmfragen } from "../useUmfragen.js"; import { neueUmfrageId, umfrageText } from "../umfragen.js"; import { mitFaden } from "../fadenZuerst.js";
 
 import { activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -246,7 +246,7 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
       <TeamSuche wert={suche} onAendern={setSuche} tt={tt} />
       {/* MJ-A2 : « Meine Anträge » (liste, statut, Stellungnahmen) garde une entrée VISIBLE ; E4 : en tête de Team. */}
       <MeinStatus tt={tt} nurLesen={nurLesen} />
-      <MaEinreichen tt={tt} nurLesen={nurLesen} onWahl={oeffneEinreichen}
+      <MaEinreichen tt={tt} nurLesen={nurLesen} plan={{ data, name, maId: michId || "" }} onWahl={oeffneEinreichen}
         onMeineAntraege={einreichen ? () => einreichen({ tab: "antr" }) : null} />
       {/* 07.11 · T2-a étape 3 (Proprietaire v29, B 7z9i a) : « Meine Baustellen » d'abord, les Abteilungen ensuite. */}
       {schichten.length === 0 ? (
@@ -387,7 +387,8 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length });   // B.ma2 t-1 ; SRV1 (23.12) : un fil sans message n'existe pas encore au serveur (403) et n'a ni Status, ni Umfrage, ni Termin : rien n'est demandé
   // B.ma2 t-2 : les Umfragen du fil ; un refus du serveur se dit sous le fil.
   const [umfrageFehlerText, setUmfrageFehlerText] = useState("");
-  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V2
+  const [objekte, setObjekte] = useState(0);   // A5 (23.12) : +1 après chaque objet posé — la carte se relit tout de suite, pas 30 s plus tard
+  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length + objekte, ichName: name, nurLesen,   // MJ-V2
     onFehler: (e) => setUmfrageFehlerText(e && e.code === "42501" ? tt("Dafür fehlt die Berechtigung.") : tt("Das hat nicht geklappt — bitte erneut versuchen.")) });
   const [umfrageNeu, setUmfrageNeu] = useState(false);
   const umfrageIdRef = useRef(null);   // une rédaction, une Umfrage : le rejeu après coupure retombe sur la même
@@ -396,7 +397,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   const nimmtAuf = ["startet", "nimmt-auf", "stoppt", "fertig"].includes(sprachPhase);
   const spracheIdRef = useRef(null);
   // B.ma2 t-4 : les Termine du fil ; un refus du serveur se dit sous le fil (même ligne que les Umfragen).
-  const ter = useTermine(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V3
+  const ter = useTermine(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length + objekte, ichName: name, nurLesen,   // MJ-V3
     onFehler: (e) => setUmfrageFehlerText(e && e.code === "42501" ? tt("Dafür fehlt die Berechtigung.") : tt("Das hat nicht geklappt — bitte erneut versuchen.")) });
   const [terminNeu, setTerminNeu] = useState(false);
   const terminIdRef = useRef(null);   // une rédaction, un Termin : le rejeu après coupure retombe sur le même
@@ -563,13 +564,13 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
     if (nurLesen || archiviert) { sageRefus(archiviert ? "archiviert" : "nurLesen"); return; }
     if (!umfrageIdRef.current) umfrageIdRef.current = neueUmfrageId();
     const id = umfrageIdRef.current;
-    await um.anlegen(id, wert);
-    const r = await konv.senden({ text: umfrageText(wert.frage), umfrageId: id,
+    // A5 (23.12) : dans une conversation neuve, la bulle d'abord — le serveur refuse l'objet d'un fil qui n'existe pas (fadenZuerst.js).
+    const r = await mitFaden(aktiv.konvId, { anlegen: () => um.anlegen(id, wert), senden: () => konv.senden({ text: umfrageText(wert.frage, wert.optionen), umfrageId: id,
       baustelle: art === "abteilung" ? (abteilung && abteilung.label) || "" : schicht.baustelle,
-      sendeSchluessel: "umfrage:" + id }, { nurLesen });
+      sendeSchluessel: "umfrage:" + id }, { nurLesen }) });
     const verdikt = sendeGelungen(r);
     if (!verdikt.gesendet) { sageRefus(verdikt.grund); return; }
-    umfrageIdRef.current = null; setUmfrageNeu(false); setUmfrageFehlerText("");
+    umfrageIdRef.current = null; setUmfrageNeu(false); setUmfrageFehlerText(""); setObjekte((n) => n + 1);
   };
 
   // B.ma2 t-3 : le son au serveur (porte du fil), puis la bulle qui le porte. Un rejet reste affiché par SpracheAufnahme.
@@ -581,15 +582,15 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
     if (!spracheIdRef.current) spracheIdRef.current = neueSpracheId();
     const id = spracheIdRef.current;
     const welle = welleNormieren(e.pegel);
-    try { await spracheRepository.ablegen(aktiv.konvId, id, { blob: e.blob, mime: e.mime, dauerMs, welle }); }
+    const ablegen = async () => { try { await spracheRepository.ablegen(aktiv.konvId, id, { blob: e.blob, mime: e.mime, dauerMs, welle }); }
     catch (err) {
       throw new Error(err && err.code === "42501" ? "Dafür fehlt die Berechtigung."
         : err && err.code === "54000" ? "Heute schon zu viele Sprachnachrichten — bitte morgen wieder."
           : "Das hat nicht geklappt — bitte erneut versuchen.", { cause: err });
-    }
-    const r = await konv.senden({ text: spracheText(dauerMs), sprache: { id, dauerMs, welle },
+    } };
+    const r = await mitFaden(aktiv.konvId, { anlegen: ablegen, senden: () => konv.senden({ text: spracheText(dauerMs), sprache: { id, dauerMs, welle },
       baustelle: art === "abteilung" ? (abteilung && abteilung.label) || "" : schicht.baustelle,
-      sendeSchluessel: "sprache:" + id }, { nurLesen });
+      sendeSchluessel: "sprache:" + id }, { nurLesen }) });
     const verdikt = sendeGelungen(r);
     if (!verdikt.gesendet) { sageRefus(verdikt.grund); throw new Error("Das hat nicht geklappt — bitte erneut versuchen."); }
     spracheIdRef.current = null;
@@ -600,13 +601,12 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
     if (nurLesen || archiviert) { sageRefus(archiviert ? "archiviert" : "nurLesen"); return; }
     if (!terminIdRef.current) terminIdRef.current = neueTerminId();
     const id = terminIdRef.current;
-    await ter.anlegen(id, wert);
-    const r = await konv.senden({ text: terminText(wert.titel, wert.beginn), terminId: id,
+    const r = await mitFaden(aktiv.konvId, { anlegen: () => ter.anlegen(id, wert), senden: () => konv.senden({ text: terminText(wert.titel, wert.beginn), terminId: id,
       baustelle: art === "abteilung" ? (abteilung && abteilung.label) || "" : schicht.baustelle,
-      sendeSchluessel: "termin:" + id }, { nurLesen });
+      sendeSchluessel: "termin:" + id }, { nurLesen }) });
     const verdikt = sendeGelungen(r);
     if (!verdikt.gesendet) { sageRefus(verdikt.grund); return; }
-    terminIdRef.current = null; setTerminNeu(false); setUmfrageFehlerText("");
+    terminIdRef.current = null; setTerminNeu(false); setUmfrageFehlerText(""); setObjekte((n) => n + 1);
   };
 
   const titel = art === "abteilung"

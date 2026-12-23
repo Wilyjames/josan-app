@@ -109,6 +109,6 @@ describe("③ le hook useC2Quellen", () => {
     expect(w.problemGemeldet.map((x) => x.id)).toEqual(["p1", "p2", "p3"]);
     const ohne = ["lohn", "kraftstoff", "fuhrpark", "material", "verwaltung"].find((d) => !themenVon(d).includes("problem"));
     if (ohne) expect(lauf({ drole: ohne, data: DATA }, MSGS).raus[0]).toBe(C2_LEER);
-    expect(lauf({ drole: "einsatzleiter", data: DATA }).raus[0]).toBe(C2_LEER);   // pas encore lu : la règle se tait
+    expect(lauf({ drole: "einsatzleiter", data: DATA }).raus[0]).toEqual({ wirdGelesen: ["problemGemeldet"] });   // pas encore lu : la règle se tait (aucun problemGemeldet), la bande dit « wird geladen »
   });
 });

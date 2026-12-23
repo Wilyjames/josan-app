@@ -15,7 +15,7 @@ import { echtePorten } from "../../planspiel1215/host/plan1222/hand/porten.js";
 import FrageHost from "../../../components/FrageHost.jsx";
 import { wahlLesen, ablageNehmen, vonDerSeite, antwort, KANAL, AN_MARKE } from "./vertrag.js";
 import { uebersetzen } from "./uebersetzen.js";
-import { darfPlanspiel, rechtJetzt, NUR_ANSEHEN, ENTZOGEN } from "../rechte/planspielRechte.js";
+import { darfPlanspiel, markeFolgen, rechtJetzt, NUR_ANSEHEN, ENTZOGEN } from "../rechte/planspielRechte.js";
 import { useRecht } from "../rechte/useRecht.js";
 
 // les jetons et les pièces de design/, sans la retouche de l'ancienne ville (ALTBAU) : cette clé ne change rien autour de la feuille
@@ -116,10 +116,10 @@ export default function GesteEmpfang({ porten = null }) {
     };
     window.addEventListener("message", hoeren);
     let sp; try { sp = window.sessionStorage; } catch { sp = null; }
-    try { if (sp) sp.setItem(AN_MARKE, "1"); } catch { /* sans mémoire : la page garde son bouton caché */ }
+    const marke = markeFolgen(AN_MARKE, "simulieren");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- une boîte du navigateur, lue une fois au montage
     const r = sp && ablageNehmen(sp); if (r) oeffnen(darfPlanspiel("simulieren") ? r : { ok: false, grund: NUR_ANSEHEN }, null);   // la page pleine est revenue dans l'app avec son choix
-    return () => window.removeEventListener("message", hoeren);
+    return () => { marke(); window.removeEventListener("message", hoeren); };
   }, [oeffnen]);
   const zu = () => { const x = offen.current; offen.current = null; setAuf(null); if (x && x.wahl && stand.current === "offen") melden(x.an, x.ruf, "zu", "Die Liste ist geschlossen. Nichts wurde geändert."); };
   const weg = (satz) => { const x = offen.current; if (!x || x.nein) return; melden(x.an, x.ruf, "abgelehnt", satz); offen.current = { nein: satz }; setAuf({ nein: satz }); };

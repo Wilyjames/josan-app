@@ -69,7 +69,7 @@ function Karte({ rolle, eintrag, blattZeile, gesperrt, heute, onWerte }) {
         <span className="pj-us-zeichen-t">{tt("Unterschrift")}</span>
         {e.bild && !offen && <div className="pj-us-bild" data-anker={`projektierung-unterschrift-${rolle}-bild`}>
           <img src={e.bild} alt={`${tt("Unterschrift")} ${tt(ROLLE_WORT[rolle])}`} />
-          <span className="pj-us-wann">{tt("Unterschrieben")}{e.bildZeit ? ` ${tt("am")} ${datumDeutsch(e.bildZeit)}` : ""}</span>
+          <span className="pj-us-wann">{tt("Unterschrieben")}{e.bildZeit ? ` ${tt("am")} ${datumDeutsch(berlinTag(new Date(e.bildZeit)))}` : ""}</span>
         </div>}
         {!e.bild && !offen && <span className="pj-us-leer">{tt("Noch nicht unterschrieben. Auf dem Blatt bleibt dieses Feld leer.")}</span>}
         {offen && <div className="pj-us-pad" data-anker={`projektierung-unterschrift-${rolle}-pad`}>

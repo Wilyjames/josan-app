@@ -11,7 +11,7 @@
 import { fahrtKosten, unterkunftKosten } from "../../../../unterkunft/entscheidung.js";
 import { berlinTeile, plusTage } from "../../../../v2/kern/zeit.js";
 import { funktionText } from "../../../../v2/ansicht/szenarienEcht/modell.js";
-import { euro } from "../../../../../lib/format.js";
+import { euro, zahlAusDe } from "../../../../../lib/format.js";
 import { FIKTIV, dauerVon, nameVon, tagText } from "../../wennEinsModell1222.js";
 import { BUCHSTABEN } from "../../wennEinsOptionen1222.js";
 
@@ -21,7 +21,7 @@ export const ANNAHMEN = Object.freeze({ nacht: "Preis je Nacht und Person in €
 
 const liste = (x) => (Array.isArray(x) ? x : []);
 const ct = (n) => Math.round(n * 100);
-const zahl = (v) => { const n = Number(String(v ?? "").trim().replace(/\./g, "").replace(",", ".")); return String(v ?? "").trim() !== "" && Number.isFinite(n) && n > 0 ? n : null; };
+const zahl = (v) => { const n = zahlAusDe(v); return n != null && n > 0 ? n : null; };   // P1 23.12 : « 7.5 » se lisait 75
 const mal = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 const FEHLT_FAHRT = { preisEurL: "Kraftstoffpreis", verbrauchL100: "Verbrauch des Fahrzeugs", kmSatzEuro: "Kilometersatz", fahrtRegel: "Regel für Fahrtkosten" };
 

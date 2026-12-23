@@ -293,7 +293,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
             courtes. Le reste (l'A-Nr. qui prime sur le nom) est la règle du
             moteur, pas une consigne d'écran : elle vit dans `wirkungFuer`. */}
         <div className="hint">
-          {tt("« Nicht umlegen » belastet keine Baustelle. « Direkt » braucht ein Ziel: A-Nr. oder Baustelle.")}
+          {tt("„Nicht umlegen“ belastet keine Baustelle. „Direkt“ braucht ein Ziel: A-Nr. oder Baustelle.")}
         </div>
       </div>
     </section>

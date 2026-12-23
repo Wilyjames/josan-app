@@ -20,7 +20,7 @@ import { KANAL, vonDerSeite, antwort } from "../geste/vertrag.js";
 import { AN_MARKE, WARUM, antwortWahl, standNachricht } from "./vertrag.js";
 import { lesen, antwortTun, zurueck } from "./tun.js";
 import { worteNeu } from "./worte.js";
-import { darfPlanspiel, rechtJetzt, aufAenderung, NUR_ANSEHEN, ENTZOGEN } from "../rechte/planspielRechte.js";
+import { darfPlanspiel, markeFolgen, rechtJetzt, aufAenderung, NUR_ANSEHEN, ENTZOGEN } from "../rechte/planspielRechte.js";
 import { useRecht } from "../rechte/useRecht.js";
 
 const PORTEN = {
@@ -113,8 +113,8 @@ export default function AntwortEmpfang({ porten = PORTEN }) {
       const x = { wahl: r.wahl, an, fertig: false }; offen.current = x; setAuf(x); sag(an, antwort(r.wahl.ruf, "offen", "Die Frage ist in der App offen. Noch ist nichts geändert."));
     };
     window.addEventListener("message", hoeren);
-    try { window.sessionStorage.setItem(AN_MARKE, "1"); } catch { /* sans mémoire : la page garde son bouton caché */ }
-    return () => { window.removeEventListener("message", hoeren); try { window.sessionStorage.removeItem(AN_MARKE); window.sessionStorage.removeItem("josan-planspiel-antwort-stand"); } catch { /* rien */ } };
+    const marke = markeFolgen(AN_MARKE, "lesen");   // les questions se lisent aussi sans le droit d'y répondre
+    return () => { marke(); window.removeEventListener("message", hoeren); try { window.sessionStorage.removeItem(AN_MARKE); window.sessionStorage.removeItem("josan-planspiel-antwort-stand"); } catch { /* rien */ } };
   }, [porten, sag]);
   // un droit donné ou retiré : la page reçoit ses questions de nouveau, avec ou sans boutons, sans recharger
   useEffect(() => aufAenderung(() => { const f = frage.current; if (f) lesen(porten).then((r) => sag(f.an, standNachricht(r, f.ruf, Date.now(), darfPlanspiel("simulieren")))); }), [porten, sag]);

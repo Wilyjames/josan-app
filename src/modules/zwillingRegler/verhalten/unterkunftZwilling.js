@@ -71,16 +71,16 @@ export function unterkunftBefund({ unterkuenfte = [], schichten = [], heute = ""
       zeilen.push({ key: `${u.id}|kap`, tag: kurz(spitze.t), klein: "Kapazität", wer: u.name || "Unterkunft", was: u.baustelle || "", grund: `${spitze.n} Personen gebucht, ${plaetze} ${plaetze === 1 ? "Platz" : "Plätze"} — überbelegt`, ton: "rot", rang: 0, haus: u });
     } else if (f.art === "ohne") {
       ohneSchicht++;
-      zeilen.push({ key: `${u.id}|${b.id || b.name}|ohne`, tag: kurz(nacht.find((t) => deckt(b, t))), klein: bezahlt && leer.length ? `${leer.length} Nächte offen` : "Buchung offen", wer: b.name || "Person", was: u.name || "", grund: "Keine Schicht mehr in den nächsten 14 Tagen — Buchung beenden?", warum: ["Die Buchung hat kein Ende und folgt dem Plan nicht mehr.", bezahlt ? "Das Bett wird weiter bezahlt." : ""].filter(Boolean), ton: "orange", rang: 1, haus: u });
+      zeilen.push({ key: `${u.id}|${b.id || b.name}|ohne`, tag: kurz(nacht.find((t) => deckt(b, t))), klein: bezahlt && leer.length ? `${leer.length} ${leer.length === 1 ? "Nacht" : "Nächte"} offen` : "Buchung offen", wer: b.name || "Person", was: u.name || "", grund: "Keine Schicht mehr in den nächsten 14 Tagen — Buchung beenden?", warum: ["Die Buchung hat kein Ende und folgt dem Plan nicht mehr.", bezahlt ? "Das Bett wird weiter bezahlt." : ""].filter(Boolean), ton: "orange", rang: 1, haus: u });
       if (bezahlt) leereNaechte += leer.length;
     } else {
       leereNaechte += leer.length;
-      zeilen.push({ key: `${u.id}|${b.id || b.name}|leer`, tag: kurz(leer[0]), klein: `${leer.length} Nacht${leer.length === 1 ? "" : "e"}`, wer: b.name || "Person", was: u.name || "", grund: `Bett bezahlt und leer: ${leer.length === 1 ? `Nacht ${kurz(leer[0])}` : `${leer.length} Nächte ab ${kurz(leer[0])}`}`, warum: ["An diesen Tagen und am Folgetag keine Schicht im Plan.", ...leer.slice(1, 6).map((t) => `auch ${kurz(t)}`)], ton: "orange", rang: 2, haus: u });
+      zeilen.push({ key: `${u.id}|${b.id || b.name}|leer`, tag: kurz(leer[0]), klein: `${leer.length} ${leer.length === 1 ? "Nacht" : "Nächte"}`, wer: b.name || "Person", was: u.name || "", grund: `Bett bezahlt und leer: ${leer.length === 1 ? `Nacht ${kurz(leer[0])}` : `${leer.length} Nächte ab ${kurz(leer[0])}`}`, warum: ["An diesen Tagen und am Folgetag keine Schicht im Plan.", ...leer.slice(1, 6).map((t) => `auch ${kurz(t)}`)], ton: "orange", rang: 2, haus: u });
     }
   }
   zeilen.sort((a, b) => a.rang - b.rang);
   return unterkunftBefund1215({
-    titel: zeilen.length ? (leereNaechte ? `${leereNaechte} bezahlte Nächte ohne Schicht in den nächsten 14 Tagen` : `${zeilen.length} Buchung${zeilen.length === 1 ? "" : "en"} folgen dem Plan nicht`) : "Jedes gebuchte Bett hat seine Schicht",
+    titel: zeilen.length ? (leereNaechte ? `${leereNaechte} bezahlte ${leereNaechte === 1 ? "Nacht" : "Nächte"} ohne Schicht in den nächsten 14 Tagen` : ohneSchicht ? `${ohneSchicht} ${ohneSchicht === 1 ? "Buchung folgt" : "Buchungen folgen"} dem Plan nicht` : `${ueber} ${ueber === 1 ? "Unterkunft ist" : "Unterkünfte sind"} überbelegt`) : "Jedes gebuchte Bett hat seine Schicht",
     ruhig: !zeilen.length,
     ruhigText: "Jedes gebuchte Bett der nächsten 14 Tage hat seine Schicht, keine Unterkunft ist überbelegt",
     sub: "Buchungen gegen den Plan: eine Nacht zählt, wenn am selben oder am nächsten Tag eine Schicht ist. Nur Vorschläge — gebucht und beendet wird wie gewohnt.",
