@@ -7,4 +7,5 @@
 **Allumer.** Aucune migration. Les anciennes questions ne sont plus revues, le rangement (`20261223140000`) les ferme après 24 h avec leur raison.
 **Retour.** Éteindre la clé. Les questions par fiche reviennent. Une question commune encore ouverte se ferme de la même façon.
 **Banc.** `npx vitest run src/modules/stammdaten/__tests__/kontingent-alle-1223.test.js`
-**Pas essayé.** La vraie base, et l'écran dans un navigateur.
+**À l’écran.** `node scripts/zwilling-neu-1223/kontingent-einmal.mjs --karte <CLES-PROD.tsv> --aus <dossier>` : app montée, base inventée, 360 et 1440, Nein, Ja, Rückgängig.
+**Pas essayé.** La vraie base.

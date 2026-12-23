@@ -24,6 +24,10 @@ export const kontingentEinmalAn = (lies = schalterAn) => { try { return lies(KON
 const txt = (v) => (v == null ? "" : String(v).trim());
 /** Une empreinte courte de la liste : la même liste donne la même question, une autre liste une question neuve. */
 const marke = (l) => { let h = 2166136261; for (const c of l.join("|")) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h.toString(36); };
+/** Un ordre du Zwilling ne garde que du texte et des nombres (ausfuehren.js, `flach`), jamais une liste : les fiches y voyagent en un texte.
+ *  Le champ s'appelle `maId` : aucun écran n’affiche un champ `…Id`. */
+export const maText = (ids) => ids.join("|");
+const maListe = (t) => txt(t).split("|").map(txt).filter(Boolean);
 /** Les fiches actives sans contrat et sans Wochenkontingent. */
 const offene = (sd, heute) => maOhneVertrag(sd).filter((m) => ficheAktiv(m, heute) && planKontingentH(m) == null);
 
@@ -53,18 +57,18 @@ async function schreiben(ids, aendern, P) {
   return zeilen.map((z) => z.id);
 }
 
-/** Après le Ja. Rend { ma, stunden } : exactement ce qui a été écrit (le retour ne touche que cela). */
+/** Après le Ja. Rend { maId, stunden } : exactement ce qui a été écrit (le retour ne touche que cela). */
 export async function kontingentAlleSetzen(entwurf, P = {}) {
-  const e = entwurf || {}, ids = Array.isArray(e.ma) ? e.ma.map(txt).filter(Boolean) : [], stunden = Number(e["Stunden je Woche"]);
+  const e = entwurf || {}, ids = maListe(e.maId), stunden = Number(e["Stunden je Woche"]);
   if (!ids.length || !(stunden > 0 && stunden <= 168)) throw new Error("Die Frage ist unvollständig, nichts wurde geschrieben");
   const heute = berlinTag(P.jetzt || new Date()); let da = null;
   const ma = await schreiben(ids, (m, sd) => { da = da || new Set(offene(sd, heute).map((x) => txt(x.id))); return da.has(txt(m.id)) ? { ...m, planKontingentH: stunden } : null; }, P);
   if (!ma.length) throw new Error("Der Anlass besteht nicht mehr, nichts wurde geschrieben");
-  return { ma, stunden };
+  return { maId: maText(ma), stunden };
 }
 /** Rückgängig : seulement les fiches écrites par ce Ja, et seulement si personne n'a changé la valeur depuis. */
 export async function kontingentAlleZurueck(ergebnis, P = {}) {
-  const e = ergebnis || {}, ids = Array.isArray(e.ma) ? e.ma.map(txt) : [];
+  const e = ergebnis || {}, ids = maListe(e.maId);
   if (!ids.length) throw new Error("Was geschrieben wurde, ist nicht bekannt");
   await schreiben(ids, (m) => (planKontingentH(m) === Number(e.stunden) ? { ...m, planKontingentH: null } : null), P);
 }

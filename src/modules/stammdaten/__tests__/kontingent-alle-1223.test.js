@@ -35,21 +35,29 @@ describe("die Stufe im Regler", () => {
     expect(schritt({})).toMatchObject({ deckel: 2, ausfuehrer: false }); expect(schritt({ [KONTINGENT_EINMAL_SCHALTER]: "aus" }).deckel).toBe(2); expect(schritt({ [KONTINGENT_EINMAL_SCHALTER]: "an" })).toMatchObject({ deckel: 3, ausfuehrer: true, rueckweg: true });
   });
 });
+describe("der echte Weg über den Auftrag", () => {
+  it("was der Server behält, reicht für das Ja und für „Rückgängig“ (Listen fallen dort weg)", () => {
+    const behalten = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v === null || ["number", "string", "boolean"].includes(typeof v)));   // = flach, ausfuehren.js
+    const g = VERW_STAMM_GESTEN.find((x) => x.id === "st.wochenkontingentAlle"), en = g.entwurf(kontingentFall(S, HEUTE).ctx);
+    expect(behalten(en)).toEqual(en); expect(en.maId).toBe("a|b");
+    return kontingentAlleSetzen(behalten(en), P({ akteur: { drole: wer } })).then(async (r) => { expect(behalten(r)).toEqual(r); expect(wert()).toMatchObject({ a: 40, b: 40 }); await kontingentAlleZurueck(behalten(r), P({ akteur: { drole: wer } })); expect(wert()).toMatchObject({ a: null, b: null, c: 20 }); });
+  });
+});
 describe("nach dem Ja", () => {
-  const e = { Personen: 2, "Stunden je Woche": 40, ma: ["a", "b"] };
+  const e = { Personen: 2, "Stunden je Woche": 40, maId: "a|b" };
   it("schreibt genau die gefragten, einmal, mit einer Zeile je Person im Verlauf ; Rückgängig nimmt genau das zurück", async () => {
-    const r = await kontingentAlleSetzen(e, P({ akteur: { drole: wer } })); expect(r).toEqual({ ma: ["a", "b"], stunden: 40 }); expect(wert()).toEqual({ a: 40, b: 40, c: 20, d: null, e: null }); expect(log.map((z) => [z.ref, z.vorher, z.nachher, z.details.feld])).toEqual([["a", null, 40, "planKontingentH"], ["b", null, 40, "planKontingentH"]]);
+    const r = await kontingentAlleSetzen(e, P({ akteur: { drole: wer } })); expect(r).toEqual({ maId: "a|b", stunden: 40 }); expect(wert()).toEqual({ a: 40, b: 40, c: 20, d: null, e: null }); expect(log.map((z) => [z.ref, z.vorher, z.nachher, z.details.feld])).toEqual([["a", null, 40, "planKontingentH"], ["b", null, 40, "planKontingentH"]]);
     await expect(kontingentAlleSetzen(e, P({ akteur: { drole: wer } }))).rejects.toThrow(/besteht nicht mehr/); expect(log.length).toBe(2);
     S.mitarbeiter.find((m) => m.id === "b").planKontingentH = 12; await kontingentAlleZurueck(r, P({ akteur: { drole: wer } })); expect(wert()).toMatchObject({ a: null, b: 12, c: 20 });
   });
   it("seit der Frage geändert : bleibt, wie es ist ; ein Neuer war nicht gefragt", async () => {
-    S.mitarbeiter[1].planKontingentH = 15; S.mitarbeiter.push(MA("neu")); expect(await kontingentAlleSetzen(e, P({ akteur: { drole: wer } }))).toEqual({ ma: ["a"], stunden: 40 }); expect(wert()).toMatchObject({ a: 40, b: 15, neu: null });
+    S.mitarbeiter[1].planKontingentH = 15; S.mitarbeiter.push(MA("neu")); expect(await kontingentAlleSetzen(e, P({ akteur: { drole: wer } }))).toEqual({ maId: "a", stunden: 40 }); expect(wert()).toMatchObject({ a: 40, b: 15, neu: null });
   });
   it("ohne Recht, ohne Lesung, ohne Wert, vom Server abgelehnt : nichts geschrieben, und es sagt es", async () => {
     const vor = structuredClone(S);
     for (const drole of ["kraftstoff", "lohn", null]) await expect(kontingentAlleSetzen(e, P({ akteur: drole && { drole } })), String(drole)).rejects.toThrow(/Dein Profil darf/);
     await expect(kontingentAlleSetzen(e, P({ akteur: { drole: wer }, lesen: async () => null }))).rejects.toThrow(/nicht gelesen/);
-    for (const x of [{}, { ...e, ma: [] }, { ...e, "Stunden je Woche": 0 }, { ...e, "Stunden je Woche": 200 }]) await expect(kontingentAlleSetzen(x, P({ akteur: { drole: wer } }))).rejects.toThrow(/unvollständig/);
+    for (const x of [{}, { ...e, maId: "" }, { ...e, "Stunden je Woche": 0 }, { ...e, "Stunden je Woche": 200 }]) await expect(kontingentAlleSetzen(x, P({ akteur: { drole: wer } }))).rejects.toThrow(/unvollständig/);
     await expect(kontingentAlleSetzen(e, P({ akteur: { drole: wer }, schreiben: async () => false }))).rejects.toThrow(); expect(S).toEqual(vor); expect(log).toEqual([]);
   });
 });
