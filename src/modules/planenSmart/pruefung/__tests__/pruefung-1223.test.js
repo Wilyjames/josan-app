@@ -1,26 +1,26 @@
 // S6-PLANEN lot 4 — le Prüfassistent : gestes, questions, annonce, mémoire. Le mois inventé _lohn.js passe par les VRAIES fonctions du Lohn.
 import { describe, it, expect } from "vitest";
 import { lohnZeilenAus, lohnAnomalien, pruefPunkte, pruefGruppen, beifahrerKopf } from "../../../lohn/pruefassistent.js";
-import { monate, SD } from "./_lohn.js";
+import { monate, SD, abschlussWelt } from "./_lohn.js";
 import { pruefAntwort, PRUEF_BEISPIELE, offeneSchichten, gesteFuer, relaisInhalt, vorschau, gedaechtnisOrte, ohneOffene } from "../pruefung.js";
 
 const HEUTE = "2026-12-27", M = monate();
 const lesen = (res, v = [], k = []) => { const zeilen = lohnZeilenAus({ res, vorschuesse: v, kraftstoff: k, statusMap: M.statusMap, sd: SD }); return { zeilen, punkte: pruefPunkte(lohnAnomalien(zeilen, null, HEUTE), res) }; };
-const jetzt = lesen(M.res, M.vorschuesse, M.kraftstoff), vor = lesen(M.vormonate[0].res);
-const welt = { ...jetzt, kopf: beifahrerKopf(jetzt.punkte), res: M.res, monat: "2026-12", sd: SD, vergangen: [{ monat: "2026-11", res: M.vormonate[0].res, ...vor }] };
-welt.orte = gedaechtnisOrte([{ monat: "2026-12", zeilen: jetzt.zeilen, res: M.res }, ...welt.vergangen]);
+const { offenIm } = abschlussWelt(), jetzt = lesen(M.res, M.vorschuesse, M.kraftstoff), vor = lesen(M.vormonate[0].res);
+const welt = { ...jetzt, kopf: beifahrerKopf(jetzt.punkte), res: M.res, monat: "2026-12", sd: SD, offen: offenIm("2026-12"), vergangen: [{ monat: "2026-11", res: M.vormonate[0].res, offen: offenIm("2026-11"), ...vor }] };
+welt.orte = gedaechtnisOrte([{ monat: "2026-12", zeilen: jetzt.zeilen, res: M.res, offen: welt.offen }, ...welt.vergangen]);
 const F = (q) => pruefAntwort(q, welt), texte = (q) => F(q).zeilen.map((z) => z.text);
 
 describe("questions", () => {
   it("chaque exemple montré est compris", () => { for (const b of PRUEF_BEISPIELE) expect(F(b), b).toBeTruthy(); expect(F("Guten Morgen")).toBeNull(); });
   it("ce qui bloque, le même compte que la phrase de tête", () => { const a = F("Was blockiert den Abschluss?"); expect(a.zeilen.map((z) => z.text)).toEqual(welt.kopf.punkte.map((p) => `${p.anzahl} × ${p.satz}`)); expect(a.zeilen.length).toBeGreaterThan(2); });
-  it("une personne", () => { expect(F("Was blockiert Adel?").titel).toBe("Adel Muster: 1 Punkt"); expect(F("Was blockiert Muster?").auswahl).toEqual(["Adel Muster", "Ion Muster"]); });
+  it("une personne", () => { expect(F("Was blockiert Adel?").titel).toBe("Adel Muster: 2 Punkte"); expect(F("Was blockiert Muster?").auswahl).toEqual(["Adel Muster", "Ion Muster"]); });
   it("Ist et Bestätigung : la liste, puis la demande avec les seules Schichten de chacun", () => {
     expect(texte("Welche Ist-Zeiten fehlen?")).toEqual(["Adel Muster · 03.12.2026 · Hanau"]);
     const b = F("Erinnere an die Bestätigung"); expect(b.titel).toBe("2 Schichten nicht bestätigt (2 Personen)"); expect(b.bitte.personen.map((p) => [p.maId, p.schichten.length])).toEqual([["ma2", 1], ["ma4", 1]]);
     expect(F("Erinnere Malik an die Bestätigung").bitte.personen.map((p) => p.name)).toEqual(["Malik Beispiel"]);
   });
-  it("non lu se dit, jamais « rien ne manque »", () => { const z = lohnZeilenAus({ res: M.res, statusMap: null, sd: SD }); expect(offeneSchichten(z, "bestaetigung")).toBeNull(); expect(pruefAntwort("Welche Schichten sind nicht bestätigt?", { ...welt, zeilen: z }).titel).toMatch(/nicht gelesen/); });
+  it("non lu se dit, jamais « rien ne manque »", () => { const z = lohnZeilenAus({ res: M.res, statusMap: null, sd: SD }); expect(offeneSchichten(z, "bestaetigung")).toBeNull(); expect(pruefAntwort("Welche Schichten sind nicht bestätigt?", { ...welt, zeilen: z, offen: abschlussWelt({ gelesen: false }).offenIm("2026-12") }).titel).toMatch(/nicht gelesen/); });
   it("Ist sous le plan, heures sup d'un chantier, un jour, bureau", () => {
     expect(texte("Wer hat Ist unter Plan ohne Grund?")).toEqual(["Adel Muster · Hanau: 8 h geplant, 6 h Ist"]);
     expect(F("Wie viele Überstunden hat das Team Hanau?").titel).toBe("2 Überstunden bei 32 Stunden"); expect(texte("Wie viele Überstunden hat das Team Hanau?")).toEqual(["Stefan Beispiel: 2 h"]);
@@ -42,7 +42,7 @@ describe("gestes, annonce, mémoire", () => {
     expect(JSON.stringify(relaisInhalt(G("kraftstoff_abzug_offen"), "2026-12"))).not.toMatch(/€|45/);
   });
   it("à partir du 25 seulement, mois ouvert seulement ; les Schichten à venir ne comptent pas", () => {
-    const o = { monat: "2026-12", ...jetzt };
+    const o = { monat: "2026-12", offen: welt.offen, ...jetzt };
     expect(vorschau({ ...o, heute: "2026-12-24" })).toBeNull(); expect(vorschau({ ...o, heute: "2027-01-02" })).toBeNull(); expect(vorschau({ ...o, heute: HEUTE, abschluss: { status: "geschlossen" } })).toBeNull();
     const v = vorschau({ ...o, heute: "2026-12-25", punkte: [...jetzt.punkte, { typ: "zukunft_gezaehlt", name: "X", schwere: "hoch" }] });
     expect(v).toMatchObject({ ende: "31.12.2026", unbestaetigt: 2 }); expect(v.blockiert.map((b) => b.typ)).not.toContain("zukunft_gezaehlt");

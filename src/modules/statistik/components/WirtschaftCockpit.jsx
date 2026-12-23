@@ -8,7 +8,7 @@
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
 import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query"; import { useSinnMelden, statistikKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as sinnHeute } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
@@ -233,9 +233,9 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
   // une absorption silencieuse.
   const doppel = useMemo(() => doppelVerdacht(ctx.st.alleKosten || []), [ctx.st.alleKosten]);
 
-  // §P — chaque alerte part en cloche à id DÉTERMINISTE : elle se
+  const automatik = useAutomatikDarf();   // §P — (23.12 : pas avant que les réglages soient lus) chaque alerte part en cloche à id DÉTERMINISTE : elle se
   // remplace au fil des recalculs, elle ne s'empile jamais.
-  useEffect(() => {
+  useEffect(() => { if (!automatik) return;
     // n°60 : ces alarmes ouvrent `view: "rentab"` — « Rentabilität je
     // Baustelle », le premier écran du Statistiker — et ne partaient qu'à la
     // Geschäftsführung. Celui dont c'est le métier ne les recevait pas.
@@ -250,7 +250,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
           text: `[${res.ankerKey}] ` + a.text, ziel: { view: "rentab" },
         }); alarmGlockenVormerken(lot, notificationsRepository);   // …partent en UN lot, au premier geste dans l'écran (R3.5), seulement s'ils ont changé (alarmGlocken.js)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- res.ankerKey suit alarme
-  }, [alarme, qE.data, qR.data]);
+  }, [alarme, qE.data, qR.data, automatik]);
 
   const regelnSpeichern = async () => {
     try {

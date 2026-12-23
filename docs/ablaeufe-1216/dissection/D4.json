@@ -430,7 +430,7 @@
    "appels": [
     "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:49",
     "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:30",
-    "src/modules/verwaltung/psaAusgabe.js:105",
+    "src/modules/verwaltung/psaAusgabe.js:118",
     "src/modules/verwaltung/repository.js:3586",
     "src/modules/verwaltung/psaAusgabeBestand.js:181"
    ],
@@ -460,7 +460,7 @@
     "verwaltung.psaAusgabeUnterschreiben"
    ],
    "profil": "verwaltung",
-   "droit": "src/modules/verwaltung/psaAusgabe.js:127 (psa.write, standard verwaltung, administrator, geschaeftsfuehrung ; serveur authorize('psa.write')) ; garde d'écran src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:23",
+   "droit": "src/modules/verwaltung/psaAusgabe.js:140 (psa.write, standard verwaltung, administrator, geschaeftsfuehrung ; serveur authorize('psa.write')) ; garde d'écran src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:23",
    "peutAussi": [
     "chefin",
     "master"
@@ -515,7 +515,7 @@
     "verwaltung.psaBestandZurueckbuchen"
    ],
    "profil": "verwaltung",
-   "droit": "src/modules/verwaltung/psaAusgabe.js:127 (psa.write) ; bouton seulement si stornoAktiv && schreibt src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:132",
+   "droit": "src/modules/verwaltung/psaAusgabe.js:140 (psa.write) ; bouton seulement si stornoAktiv && schreibt src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:132",
    "peutAussi": [
     "chefin",
     "master"
@@ -2718,8 +2718,8 @@
    "id": "verwaltung.psaAusgabeUnterschreiben",
    "titre_de": "PSA-Ausgabe quittieren (Unterschrift)",
    "appels": [
-    "src/modules/ma/PsaAusgabeUnterschreiben.jsx:47",
-    "src/modules/verwaltung/psaAusgabe.js:117"
+    "src/modules/ma/PsaAusgabeUnterschreiben.jsx:49",
+    "src/modules/verwaltung/psaAusgabe.js:130"
    ],
    "ecrit": [
     {
@@ -2727,7 +2727,7 @@
      "cible": "psa_ausgabe_unterschreiben (psa_ausgaben.unterschrieben_am/von, unterschrift_sid)"
     }
    ],
-   "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:47)",
+   "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:49)",
    "bouton": "✍ Erhalt bestätigen und unterschreiben",
    "declencheur": "clic",
    "suivants": [],
@@ -4463,7 +4463,7 @@
    "id": "notifications.alsGelesenMarkieren",
    "titre_de": "Benachrichtigung als gelesen markieren",
    "appels": [
-    "src/modules/notifications/hooks.js:196",
+    "src/modules/notifications/hooks.js:197",
     "src/modules/notifications/components/NotificationBell.jsx:147",
     "src/modules/notifications/repository.js:516",
     "src/modules/notifications/repository.js:683",
@@ -4509,7 +4509,7 @@
    "id": "notifications.alleGelesen",
    "titre_de": "Alle Benachrichtigungen als gelesen markieren",
    "appels": [
-    "src/modules/notifications/hooks.js:198",
+    "src/modules/notifications/hooks.js:199",
     "src/modules/notifications/components/NotificationBell.jsx:322",
     "src/modules/notifications/repository.js:540",
     "src/modules/notifications/repository.js:545",
@@ -4558,7 +4558,7 @@
    "id": "notifications.zurKenntnisBestaetigen",
    "titre_de": "Benachrichtigung bestätigen",
    "appels": [
-    "src/modules/notifications/hooks.js:200",
+    "src/modules/notifications/hooks.js:201",
     "src/modules/notifications/components/NotificationBell.jsx:195",
     "src/modules/notifications/repository.js:738",
     "src/modules/notifications/repository.js:739",
@@ -4608,7 +4608,7 @@
    "id": "notifications.ablehnen",
    "titre_de": "Benachrichtigung ablehnen (mit Grund)",
    "appels": [
-    "src/modules/notifications/hooks.js:204",
+    "src/modules/notifications/hooks.js:205",
     "src/modules/notifications/components/NotificationBell.jsx:201",
     "src/modules/notifications/repository.js:746",
     "src/modules/notifications/repository.js:757",
@@ -4708,7 +4708,7 @@
    "id": "notifications.erinnern",
    "titre_de": "Benachrichtigung später erinnern (Snooze)",
    "appels": [
-    "src/modules/notifications/hooks.js:205",
+    "src/modules/notifications/hooks.js:206",
     "src/modules/notifications/components/NotificationBell.jsx:202",
     "src/modules/notifications/repository.js:813",
     "src/modules/notifications/repository.js:818",
@@ -4760,7 +4760,7 @@
    "id": "notifications.alsUngelesenMarkieren",
    "titre_de": "Als ungelesen markieren (mit Grund)",
    "appels": [
-    "src/modules/notifications/hooks.js:215",
+    "src/modules/notifications/hooks.js:216",
     "src/modules/notifications/components/NotificationBell.jsx:241",
     "src/modules/notifications/repository.js:644",
     "src/modules/notifications/repository.js:1483"
@@ -4806,7 +4806,7 @@
    "id": "notifications.quittungZuruecknehmen",
    "titre_de": "Quittung zurücknehmen",
    "appels": [
-    "src/modules/notifications/hooks.js:218",
+    "src/modules/notifications/hooks.js:219",
     "src/modules/notifications/components/NotificationBell.jsx:246",
     "src/modules/notifications/repository.js:658",
     "src/modules/notifications/repository.js:1487"
@@ -4852,7 +4852,7 @@
    "id": "notifications.lesemarkierungZuruecknehmen",
    "titre_de": "Letzte Lesemarkierung zurücknehmen",
    "appels": [
-    "src/modules/notifications/hooks.js:221",
+    "src/modules/notifications/hooks.js:222",
     "src/modules/notifications/components/NotificationBell.jsx:258",
     "src/modules/notifications/repository.js:591",
     "src/modules/notifications/repository.js:595",
@@ -4897,7 +4897,7 @@
    "id": "notifications.ablehnungGrundKorrigieren",
    "titre_de": "Grund der Ablehnung korrigieren",
    "appels": [
-    "src/modules/notifications/hooks.js:226",
+    "src/modules/notifications/hooks.js:227",
     "src/modules/notifications/components/NotificationBell.jsx:245",
     "src/modules/notifications/repository.js:779",
     "src/modules/notifications/repository.js:780",
@@ -5251,7 +5251,7 @@
    "id": "notifications.glockenNachholen",
    "titre_de": "Gestaute Glocken nachsenden",
    "appels": [
-    "src/modules/notifications/hooks.js:102",
+    "src/modules/notifications/hooks.js:103",
     "src/modules/notifications/repository.js:51",
     "src/modules/notifications/repository.js:2648"
    ],
@@ -5293,8 +5293,8 @@
    "id": "notifications.maMeldungSenden",
    "titre_de": "Meldung an die Dispo senden (Absage, Notfall, Problem)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:51",
-    "src/modules/maDesign2/plan/planGesten.js:72",
+    "src/modules/maDesign2/plan/planGesten.js:54",
+    "src/modules/maDesign2/plan/planGesten.js:78",
     "src/modules/ma/MaPlan.jsx:313",
     "src/modules/notifications/maMeldung.js:206",
     "src/modules/notifications/maMeldung.js:171",
@@ -5306,7 +5306,7 @@
      "cible": "glocke_senden vers la Dispo (sende / sendeAlle)"
     }
    ],
-   "ecran": "Plan MA src/modules/maDesign2/plan/planGesten.js:51 ; MaPlan src/modules/ma/MaPlan.jsx:313",
+   "ecran": "Plan MA src/modules/maDesign2/plan/planGesten.js:54 ; MaPlan src/modules/ma/MaPlan.jsx:313",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "supabase/migrations/20261208026100_glocke_umleitung_konto_inaktiv.sql:94 (ma:* seulement vers la disposition)",
@@ -6035,7 +6035,7 @@
    "id": "chat.eingangMelden",
    "titre_de": "Empfangsbestätigung eines Antrags (Eingang melden)",
    "appels": [
-    "src/modules/chat/teamRechte.js:55",
+    "src/modules/chat/teamRechte.js:58",
     "src/legacy/App.jsx:19728"
    ],
    "ecrit": [
@@ -6075,8 +6075,8 @@
     "src/modules/chat/components/AlleMitarbeiterKanal.jsx:199",
     "src/modules/chat/alleKanal.js:65",
     "src/modules/chat/teamRechte.js:43",
-    "src/modules/chat/teamRechte.js:61",
-    "src/modules/chat/teamRechte.js:63"
+    "src/modules/chat/teamRechte.js:64",
+    "src/modules/chat/teamRechte.js:66"
    ],
    "ecrit": [
     {
@@ -6110,7 +6110,7 @@
     "src/modules/chat/components/AlleMitarbeiterKanal.jsx:124",
     "src/modules/chat/components/AlleMitarbeiterKanal.jsx:127",
     "src/modules/chat/components/GeburtstagKarte.jsx:25",
-    "src/modules/chat/teamRechte.js:61"
+    "src/modules/chat/teamRechte.js:64"
    ],
    "ecrit": [
     {
@@ -6134,7 +6134,7 @@
    "titre_de": "„Alle“-Nachrichten als gelesen markieren",
    "appels": [
     "src/modules/chat/components/AlleMitarbeiterKanal.jsx:65",
-    "src/modules/chat/teamRechte.js:66"
+    "src/modules/chat/teamRechte.js:69"
    ],
    "ecrit": [
     {
@@ -6159,7 +6159,7 @@
    "appels": [
     "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136",
     "src/modules/chat/components/AlleMitarbeiterKanal.jsx:155",
-    "src/modules/chat/teamRechte.js:67"
+    "src/modules/chat/teamRechte.js:70"
    ],
    "ecrit": [
     {
@@ -6183,7 +6183,7 @@
     },
     {
      "type": "glocke",
-     "ou": "src/modules/chat/teamRechte.js:76",
+     "ou": "src/modules/chat/teamRechte.js:79",
      "quoi": "keine Glocke an den Autor, dessen Nachricht ausgeblendet wird",
      "devrait": true
     }
@@ -6197,7 +6197,7 @@
    "id": "chat.alleEntfernen",
    "titre_de": "Missbräuchliche „Alle“-Nachricht durch die Leitung entfernen",
    "appels": [
-    "src/modules/chat/teamRechte.js:76",
+    "src/modules/chat/teamRechte.js:79",
     "src/modules/dispoteam/komm/KommTeam.jsx:909"
    ],
    "ecrit": [
@@ -9891,8 +9891,8 @@
    "titre_de": "Antrag stellen (Schichttausch oder Vorschuss)",
    "appels": [
     "src/modules/antraege/repository.js:415",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:244",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:327",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:246",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:331",
     "src/modules/antraege/aktionen.js:36"
    ],
    "ecrit": [
@@ -9901,7 +9901,7 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:457)",
+   "ecran": "MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:461)",
    "bouton": "Antrag senden",
    "declencheur": "clic",
    "suivants": [
@@ -9911,7 +9911,7 @@
     "antraege.tauschZurueckziehen"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/modules/antraege/repository.js:1821 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; gardes antragFehler src/modules/antraege/logic.js:464 et schichtTorFehler src/modules/antraege/repository.js:310",
+   "droit": "src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; gardes antragFehler src/modules/antraege/logic.js:464 et schichtTorFehler src/modules/antraege/repository.js:310",
    "peutAussi": [],
    "signaux": [
     {
@@ -9940,9 +9940,9 @@
    "id": "antraege.tauschZurueckziehen",
    "titre_de": "Eigenen Schichttausch zurückziehen",
    "appels": [
-    "src/modules/antraege/repository.js:1083",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:442",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:549",
+    "src/modules/antraege/repository.js:1085",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:446",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:554",
     "src/modules/antraege/hooks.js:63"
    ],
    "ecrit": [
@@ -9951,17 +9951,17 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Meine Tauschanträge (src/modules/antraege/components/MaSonstigeAntraege.jsx:545)",
+   "ecran": "MA-App › Anträge › Meine Tauschanträge (src/modules/antraege/components/MaSonstigeAntraege.jsx:550)",
    "bouton": "↩ Zurückziehen",
    "declencheur": "clic",
    "suivants": [],
    "profil": "mitarbeiter",
-   "droit": "src/modules/antraege/repository.js:1821 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; seul le demandeur ou un rôle décideur, src/modules/antraege/repository.js:1069",
+   "droit": "src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; seul le demandeur ou un rôle décideur, src/modules/antraege/repository.js:1071",
    "peutAussi": [],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/antraege/repository.js:1085",
+     "ou": "src/modules/antraege/repository.js:1087",
      "quoi": "antrag_entfallen (tausch_zurueckgezogen)",
      "devrait": false
     },
@@ -9973,7 +9973,7 @@
     },
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:1091",
+     "ou": "src/modules/antraege/repository.js:1093",
      "quoi": "tausch_zurueckgezogen au collègue",
      "devrait": false
     }
@@ -9986,7 +9986,7 @@
    "titre_de": "Schichttausch als Kollege zusagen oder ablehnen",
    "appels": [
     "src/modules/antraege/repository.js:479",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:412",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:416",
     "src/modules/anforderungen/components/MaFuerDich.jsx:86",
     "src/modules/anforderungen/tauschAntragRoute.js:44",
     "src/modules/antraege/hooks.js:54"
@@ -9997,14 +9997,14 @@
      "cible": "state:sonstige_antraege"
     }
    ],
-   "ecran": "MA-App › Anträge › Tausch-Anfragen an mich (src/modules/antraege/components/MaSonstigeAntraege.jsx:471) ; Heute › Für dich (src/modules/anforderungen/components/MaFuerDich.jsx:111)",
+   "ecran": "MA-App › Anträge › Tausch-Anfragen an mich (src/modules/antraege/components/MaSonstigeAntraege.jsx:475) ; Heute › Für dich (src/modules/anforderungen/components/MaFuerDich.jsx:111)",
    "bouton": "Ich tausche mit dir / Geht bei mir nicht (Annehmen / Ablehnen)",
    "declencheur": "clic",
    "suivants": [
     "antraege.tauschEntscheiden"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/modules/antraege/repository.js:1821 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; seul le collègue nommé, src/modules/antraege/repository.js:469 ; garde N3 Q2 tauschZusageSperre l.475",
+   "droit": "src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; seul le collègue nommé, src/modules/antraege/repository.js:469 ; garde N3 Q2 tauschZusageSperre l.475",
    "peutAussi": [],
    "signaux": [
     {
@@ -10015,13 +10015,13 @@
     },
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:485",
+     "ou": "src/modules/antraege/repository.js:487",
      "quoi": "tausch_kollege au demandeur",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:494",
+     "ou": "src/modules/antraege/repository.js:496",
      "quoi": "tausch_entscheiden « beide sind einverstanden » an die Entscheidenden des Tauschs",
      "devrait": false
     }
@@ -10033,7 +10033,7 @@
    "id": "antraege.tauschEntscheiden",
    "titre_de": "Schichttausch entscheiden (In Prüfung, Rückfrage, Genehmigen, Ablehnen)",
    "appels": [
-    "src/modules/antraege/repository.js:594",
+    "src/modules/antraege/repository.js:596",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:85",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:211",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:215",
@@ -10055,7 +10055,7 @@
     "antraege.antraegeEntfallen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/logic.js:325 (ENTSCHEID_RECHT tausch : sonder.antrag_tausch [einsatzleiter, teamleiter, chefin, master]) ; porte src/modules/antraege/repository.js:556 (kannBearbeiten si bearbeitetVon nomme un rôle) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1821",
+   "droit": "src/modules/antraege/logic.js:325 (ENTSCHEID_RECHT tausch : sonder.antrag_tausch [einsatzleiter, teamleiter, chefin, master]) ; porte src/modules/antraege/repository.js:558 (kannBearbeiten si bearbeitetVon nomme un rôle) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1823",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -10064,25 +10064,25 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/antraege/repository.js:595",
+     "ou": "src/modules/antraege/repository.js:597",
      "quoi": "antrag_<status>",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:602",
+     "ou": "src/modules/antraege/repository.js:604",
      "quoi": "antrag_entschieden au MA",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:613",
+     "ou": "src/modules/antraege/repository.js:615",
      "quoi": "antrag_rueckfrage au MA",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:632",
+     "ou": "src/modules/antraege/repository.js:634",
      "quoi": "tausch_umsetzen « jetzt im Plan eintragen » an die Entscheidenden",
      "devrait": false
     }
@@ -10094,7 +10094,7 @@
    "id": "antraege.vorschussEntscheiden",
    "titre_de": "Vorschuss entscheiden (Genehmigen, Ablehnen, Rückfrage)",
    "appels": [
-    "src/modules/antraege/repository.js:594",
+    "src/modules/antraege/repository.js:596",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:85",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:223",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:232"
@@ -10112,7 +10112,7 @@
     "antraege.vorschussAbziehen"
    ],
    "profil": "lohn",
-   "droit": "src/modules/antraege/logic.js:325 (ENTSCHEID_RECHT vorschuss : antraege.vorschuss_entscheiden [master, chefin, lohn]) ; refus de son propre Vorschuss src/modules/antraege/vorschussNichtSelbst.js:44 ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1821",
+   "droit": "src/modules/antraege/logic.js:325 (ENTSCHEID_RECHT vorschuss : antraege.vorschuss_entscheiden [master, chefin, lohn]) ; refus de son propre Vorschuss src/modules/antraege/vorschussNichtSelbst.js:44 ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1823",
    "peutAussi": [
     "chefin",
     "master"
@@ -10120,13 +10120,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:657",
+     "ou": "src/modules/antraege/repository.js:659",
      "quoi": "vorschuss_genehmigt « vom Lohn abziehen » aux profils lohn_abzuege",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:602",
+     "ou": "src/modules/antraege/repository.js:604",
      "quoi": "antrag_entschieden au MA",
      "devrait": false
     }
@@ -10138,9 +10138,9 @@
    "id": "antraege.tauschUmsetzen",
    "titre_de": "Schichttausch im Plan eintragen",
    "appels": [
-    "src/modules/antraege/repository.js:729",
-    "src/modules/antraege/repository.js:734",
-    "src/modules/antraege/repository.js:746",
+    "src/modules/antraege/repository.js:731",
+    "src/modules/antraege/repository.js:736",
+    "src/modules/antraege/repository.js:748",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:95",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:311",
     "src/modules/autopilotPlanung/tauschAuto.js:49",
@@ -10161,7 +10161,7 @@
    "declencheur": "geste:antraege.tauschEntscheiden",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:305 (kannBearbeiten) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1821 ; plan : porte de l'hôte src/legacy/App.jsx:5049",
+   "droit": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:305 (kannBearbeiten) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1823 ; plan : porte de l'hôte src/legacy/App.jsx:5049",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -10170,13 +10170,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/antraege/repository.js:747",
+     "ou": "src/modules/antraege/repository.js:749",
      "quoi": "tausch_umgesetzt",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:752",
+     "ou": "src/modules/antraege/repository.js:754",
      "quoi": "tausch_umgesetzt aux deux Mitarbeiter",
      "devrait": false
     }
@@ -10188,7 +10188,7 @@
    "id": "antraege.vorschussAbziehen",
    "titre_de": "Vorschuss vom Lohn abziehen",
    "appels": [
-    "src/modules/antraege/repository.js:903"
+    "src/modules/antraege/repository.js:905"
    ],
    "ecrit": [
     {
@@ -10203,7 +10203,7 @@
     "antraege.abzugStornieren"
    ],
    "profil": "lohn",
-   "droit": "src/modules/antraege/repository.js:838 (darfLohn('lohn_abzuege', rolle, schreibRechte) quand l'écran nomme le rôle)",
+   "droit": "src/modules/antraege/repository.js:840 (darfLohn('lohn_abzuege', rolle, schreibRechte) quand l'écran nomme le rôle)",
    "peutAussi": [
     "chefin",
     "master"
@@ -10211,7 +10211,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:926",
+     "ou": "src/modules/antraege/repository.js:928",
      "quoi": "vorschuss_abgezogen au MA",
      "devrait": false
     }
@@ -10223,7 +10223,7 @@
    "id": "antraege.abzugStornieren",
    "titre_de": "Lohnabzug eines Vorschusses stornieren",
    "appels": [
-    "src/modules/antraege/repository.js:1207",
+    "src/modules/antraege/repository.js:1209",
     "src/modules/antraege/hooks.js:59"
    ],
    "ecrit": [
@@ -10239,7 +10239,7 @@
     "antraege.vorschussAbziehen"
    ],
    "profil": "lohn",
-   "droit": "src/modules/antraege/repository.js:1154 (darfLohn('lohn_abzuege'), inconditionnel)",
+   "droit": "src/modules/antraege/repository.js:1156 (darfLohn('lohn_abzuege'), inconditionnel)",
    "peutAussi": [
     "chefin",
     "master"
@@ -10247,13 +10247,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:1214",
+     "ou": "src/modules/antraege/repository.js:1216",
      "quoi": "vorschuss_abgezogen « Lohnabzug zurückgenommen » au MA",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:1221",
+     "ou": "src/modules/antraege/repository.js:1223",
      "quoi": "vorschuss_genehmigt réarmée au Lohn",
      "devrait": false
     }
@@ -10265,7 +10265,7 @@
    "id": "antraege.genehmigungZuruecknehmen",
    "titre_de": "Entscheidung zurücknehmen",
    "appels": [
-    "src/modules/antraege/repository.js:991",
+    "src/modules/antraege/repository.js:993",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:123",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:121",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:252",
@@ -10284,7 +10284,7 @@
     "antraege.tauschEntscheiden"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:973 (kannBearbeiten(rolle, typ)) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1821",
+   "droit": "src/modules/antraege/repository.js:975 (kannBearbeiten(rolle, typ)) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1823",
    "peutAussi": [
     "teamleiter",
     "lohn",
@@ -10294,13 +10294,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:1006",
+     "ou": "src/modules/antraege/repository.js:1008",
      "quoi": "antrag_entschieden « wird erneut geprüft » au MA",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:998",
+     "ou": "src/modules/antraege/repository.js:1000",
      "quoi": "cloches Lohn et « im Plan eintragen » retirées",
      "devrait": false
     }
@@ -10312,7 +10312,7 @@
    "id": "antraege.tauschDispoZurueckziehen",
    "titre_de": "Schichttausch durch die Disposition zurückziehen",
    "appels": [
-    "src/modules/antraege/repository.js:1083",
+    "src/modules/antraege/repository.js:1085",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:144",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:269"
    ],
@@ -10327,7 +10327,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:1068 (kannBearbeiten(rolle, 'tausch')) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1821",
+   "droit": "src/modules/antraege/repository.js:1070 (kannBearbeiten(rolle, 'tausch')) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1823",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -10342,7 +10342,7 @@
     },
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:1091",
+     "ou": "src/modules/antraege/repository.js:1093",
      "quoi": "tausch_zurueckgezogen au collègue",
      "devrait": false
     }
@@ -10354,7 +10354,7 @@
    "id": "antraege.tauschKollegeAntwortZuruecknehmen",
    "titre_de": "Antwort des Kollegen zurücknehmen",
    "appels": [
-    "src/modules/antraege/repository.js:1415",
+    "src/modules/antraege/repository.js:1417",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:155",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:292",
     "src/modules/antraege/hooks.js:68"
@@ -10372,7 +10372,7 @@
     "antraege.tauschKollegeAntwort"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:1381 (collègue nommé ou kannBearbeiten) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1821",
+   "droit": "src/modules/antraege/repository.js:1383 (collègue nommé ou kannBearbeiten) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1823",
    "peutAussi": [
     "teamleiter",
     "chefin",
@@ -10381,13 +10381,13 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:1430",
+     "ou": "src/modules/antraege/repository.js:1432",
      "quoi": "tausch_kollege au demandeur",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:1436",
+     "ou": "src/modules/antraege/repository.js:1438",
      "quoi": "tausch_anfrage de nouveau au collègue",
      "devrait": false
     }
@@ -10399,7 +10399,7 @@
    "id": "antraege.antragWiederherstellen",
    "titre_de": "Antrag aus dem Papierkorb wiederherstellen",
    "appels": [
-    "src/modules/antraege/repository.js:1348",
+    "src/modules/antraege/repository.js:1350",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:330",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:352",
     "src/modules/antraege/hooks.js:66"
@@ -10417,7 +10417,7 @@
     "antraege.tauschEntscheiden"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:1309 (kannBearbeiten(rolle, typ)) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1821",
+   "droit": "src/modules/antraege/repository.js:1311 (kannBearbeiten(rolle, typ)) ; src/lib/roles.js:1540 (SCHREIB_BEREICHE.antraege) ; porte torWache('antraege') src/modules/antraege/repository.js:1823",
    "peutAussi": [
     "teamleiter",
     "lohn",
@@ -10427,7 +10427,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:1354",
+     "ou": "src/modules/antraege/repository.js:1356",
      "quoi": "antrag_wiederhergestellt au MA",
      "devrait": false
     }
@@ -10440,13 +10440,13 @@
    "titre_de": "Anträge entfallen lassen (Schicht storniert, Kasten getauscht, Mitarbeiter ausgetreten)",
    "appels": [
     "src/modules/antraege/repository.js:230",
-    "src/modules/antraege/repository.js:1472",
-    "src/modules/antraege/repository.js:1526",
-    "src/modules/antraege/repository.js:1553",
-    "src/modules/antraege/repository.js:1556",
-    "src/modules/antraege/repository.js:1760",
-    "src/modules/antraege/repository.js:707",
-    "src/modules/antraege/repository.js:646",
+    "src/modules/antraege/repository.js:1474",
+    "src/modules/antraege/repository.js:1528",
+    "src/modules/antraege/repository.js:1555",
+    "src/modules/antraege/repository.js:1558",
+    "src/modules/antraege/repository.js:1762",
+    "src/modules/antraege/repository.js:709",
+    "src/modules/antraege/repository.js:648",
     "src/legacy/App.jsx:9387"
    ],
    "ecrit": [
@@ -10460,7 +10460,7 @@
    "declencheur": "événement:Schicht storniert / lecture uebersicht / Austritt / Tausch accordé sur la même case",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:1822 (ohneWache : mitarbeiterEntfernt, schichtenAbgleichen, schichtStorniert sans garde de droit — cascades)",
+   "droit": "src/modules/antraege/repository.js:1824 (ohneWache : mitarbeiterEntfernt, schichtenAbgleichen, schichtStorniert sans garde de droit — cascades)",
    "peutAussi": [
     "verwaltung",
     "chefin",
@@ -10493,10 +10493,10 @@
    "id": "antraege.checkinBuchen",
    "titre_de": "Check-in „Ich bin vor Ort“",
    "appels": [
-    "src/modules/antraege/repository.js:1601",
-    "src/modules/antraege/repository.js:1624",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:76",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:118",
+    "src/modules/antraege/repository.js:1603",
+    "src/modules/antraege/repository.js:1626",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:77",
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:120",
     "src/modules/antraege/hooks.js:46"
    ],
    "ecrit": [
@@ -10509,7 +10509,7 @@
      "cible": "notationRepository.puenktlichkeitBuchen (notenVorschlag Pünktlichkeit)"
     }
    ],
-   "ecran": "MA-App › Anträge › Check-in (src/modules/antraege/components/MaSonstigeAntraege.jsx:449)",
+   "ecran": "MA-App › Anträge › Check-in (src/modules/antraege/components/MaSonstigeAntraege.jsx:453)",
    "bouton": "📍 Ich bin vor Ort",
    "declencheur": "clic",
    "suivants": [
@@ -10517,12 +10517,12 @@
     "antraege.checkinKorrigieren"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/modules/antraege/repository.js:1821 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; gardes schichtTorFehler src/modules/antraege/repository.js:1568 et checkinAbwesenheitFehler l.1574",
+   "droit": "src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.js:77 (istProfil)) ; gardes schichtTorFehler src/modules/antraege/repository.js:1570 et checkinAbwesenheitFehler l.1574",
    "peutAussi": [],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/antraege/repository.js:1610",
+     "ou": "src/modules/antraege/repository.js:1612",
      "quoi": "checkin_gebucht",
      "devrait": false
     }
@@ -10534,9 +10534,9 @@
    "id": "antraege.statusMelden",
    "titre_de": "Status melden (Unterwegs, Vor Ort, Feierabend)",
    "appels": [
-    "src/modules/antraege/checkinStatus.js:56",
+    "src/modules/antraege/checkinStatus.js:73",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:61",
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:122"
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:124"
    ],
    "ecrit": [
     {
@@ -10544,7 +10544,7 @@
      "cible": "ma_status_melden (table ma_checkin_status)"
     }
    ],
-   "ecran": "MA-App › Anträge › Check-in › Dein Status (src/modules/antraege/components/MaSonstigeAntraege.jsx:113)",
+   "ecran": "MA-App › Anträge › Check-in › Dein Status (src/modules/antraege/components/MaSonstigeAntraege.jsx:115)",
    "bouton": "🚗 Unterwegs / 🟢 Vor Ort / 🏁 Feierabend",
    "declencheur": "clic",
    "suivants": [],
@@ -10554,7 +10554,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/checkinStatus.js:56",
+     "ou": "src/modules/antraege/checkinStatus.js:73",
      "quoi": "keine Glocke an die Einsatzleitung: sie liest alle 60 s neu (StatusHeute)",
      "devrait": true
     }
@@ -10566,9 +10566,9 @@
    "id": "antraege.checkinKorrigieren",
    "titre_de": "Check-in korrigieren",
    "appels": [
-    "src/modules/antraege/repository.js:1704",
-    "src/modules/antraege/repository.js:1719",
+    "src/modules/antraege/repository.js:1706",
     "src/modules/antraege/repository.js:1721",
+    "src/modules/antraege/repository.js:1723",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:406",
     "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:437",
     "src/modules/antraege/hooks.js:51"
@@ -10588,7 +10588,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "einsatzleiter",
-   "droit": "src/modules/antraege/repository.js:1661 (darfSchreiben('durchfuehrung', rolle, schreibRechte) — src/lib/roles.js:1106) ; garde d'affichage SonstigeAntraegeBereich.jsx:377",
+   "droit": "src/modules/antraege/repository.js:1663 (darfSchreiben('durchfuehrung', rolle, schreibRechte) — src/lib/roles.js:1106) ; garde d'affichage SonstigeAntraegeBereich.jsx:377",
    "peutAussi": [
     "teamleiter",
     "lohn",
@@ -10598,13 +10598,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/antraege/repository.js:1727",
+     "ou": "src/modules/antraege/repository.js:1729",
      "quoi": "checkin_korrigiert",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/repository.js:1734",
+     "ou": "src/modules/antraege/repository.js:1736",
      "quoi": "checkin_korrigiert au MA",
      "devrait": false
     }
@@ -10807,7 +10807,7 @@
      "cible": "state:antraege (typ nachmeldung)"
     }
    ],
-   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:385)",
+   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:388)",
    "bouton": "Zur Prüfung senden",
    "declencheur": "clic",
    "suivants": [
@@ -10841,7 +10841,7 @@
      "cible": "state:antraege (typ reklamation, pièce jointe)"
     }
    ],
-   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:386)",
+   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:389)",
    "bouton": "Reklamation senden / Zeiten bestreiten",
    "declencheur": "clic",
    "suivants": [
@@ -19885,7 +19885,7 @@
     {
      "geste": "verwaltung.psaAusgabeUnterschreiben",
      "profil": "mitarbeiter",
-     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:47)",
+     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:49)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -19904,7 +19904,7 @@
      "ausfuehrung": {
       "1": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:213 (psa_ausgabe_erinnern_ticken, hors niveau)",
       "2": "Regler ohne Wirkung",
-      "3": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:47 (clic du MA)",
+      "3": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 (clic du MA)",
       "4": "Regler ohne Wirkung",
       "5": "Regler ohne Wirkung"
      }
@@ -21324,7 +21324,7 @@
     "ou": "src/modules/notifications/repository.js:1553"
    },
    "erkennung": {
-    "heute": "src/modules/notifications/hooks.js:99 (rattrapage au montage / online) ; aucune détection d'avis non lu par le jumeau",
+    "heute": "src/modules/notifications/hooks.js:100 (rattrapage au montage / online) ; aucune détection d'avis non lu par le jumeau",
     "brancher": "sentinelle : avis kritisch non quitté après N h → signal komm (aujourd'hui alter.js n'escalade qu'à l'affichage)"
    },
    "signal_aus": [
@@ -21972,7 +21972,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Absage / Notfall / Problem dans le plan MA",
-    "ou": "src/modules/maDesign2/plan/planGesten.js:51"
+    "ou": "src/modules/maDesign2/plan/planGesten.js:54"
    },
    "erkennung": {
     "heute": "src/modules/notifications/maMeldung.js:190",
@@ -22022,7 +22022,7 @@
     {
      "geste": "notifications.maMeldungSenden",
      "profil": "mitarbeiter",
-     "ecran": "src/modules/maDesign2/plan/planGesten.js:51",
+     "ecran": "src/modules/maDesign2/plan/planGesten.js:54",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -22224,7 +22224,7 @@
     "ou": "src/AuthGate.jsx:692"
    },
    "erkennung": {
-    "heute": "src/AuthGate.jsx:692 ; src/modules/notifications/hooks.js:101 (événement online)"
+    "heute": "src/AuthGate.jsx:692 ; src/modules/notifications/hooks.js:102 (événement online)"
    },
    "endSignal": "file locale vide (src/modules/notifications/repository.js:51)",
    "domaene": "komm",
@@ -22279,7 +22279,7 @@
      "profil": "mitarbeiter",
      "ecran": "aucun",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/notifications/hooks.js:102",
+     "auto_beleg": "src/modules/notifications/hooks.js:103",
      "stufen": {
       "1": "signaler seulement",
       "2": "proposer",
@@ -22291,7 +22291,7 @@
       "1": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
       "2": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
       "3": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
-      "4": "src/modules/notifications/hooks.js:102",
+      "4": "src/modules/notifications/hooks.js:103",
       "5": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau"
      }
     },
@@ -22950,11 +22950,11 @@
     {
      "art": "rpc",
      "typ": "team_eingang_melden",
-     "ou": "src/modules/chat/teamRechte.js:55",
+     "ou": "src/modules/chat/teamRechte.js:58",
      "soll": false
     }
    ],
-   "endSignal": "src/modules/chat/teamRechte.js:55 (Eingang posé, lu par team_eingaenge_lesen)",
+   "endSignal": "src/modules/chat/teamRechte.js:58 (Eingang posé, lu par team_eingaenge_lesen)",
    "kette": "hérite du geste de dépôt (aucun niveau propre)",
    "schritte": [
     {
@@ -23225,7 +23225,7 @@
     {
      "art": "rpc",
      "typ": "team_alle_gelesen_setzen",
-     "ou": "src/modules/chat/teamRechte.js:66",
+     "ou": "src/modules/chat/teamRechte.js:69",
      "soll": false
     },
     {
@@ -23334,7 +23334,7 @@
      "soll": false
     }
    ],
-   "endSignal": "src/modules/chat/teamRechte.js:76 (true = message masqué)",
+   "endSignal": "src/modules/chat/teamRechte.js:79 (true = message masqué)",
    "kette": "rien ne le démarre",
    "schritte": [
     {
@@ -23359,7 +23359,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/teamRechte.js:76 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/teamRechte.js:79 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
      }
@@ -27724,7 +27724,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Mitarbeiter ouvre « Schicht-Tausch beantragen »",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:457"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:461"
    },
    "erkennung": {
     "heute": null,
@@ -27778,7 +27778,7 @@
       "daten": "Schichten N..N+2 (src/modules/antraege/tauschSchichten.js:39), remplaçants (src/modules/antraege/einreichenImpaktLesen1213.js:35)",
       "schwelle": "indisponibilité déclarée sur une Schicht à venir et un collègue libre et qualifié (tauschPruefen ok)",
       "sichtbar": "brouillon de Tausch présenté au MA, cloche tausch_anfrage",
-      "zurueck": "tauschZurueckziehen (src/modules/antraege/repository.js:1056)"
+      "zurueck": "tauschZurueckziehen (src/modules/antraege/repository.js:1058)"
      },
      "stufen": {
       "1": "rappeler au MA qu'il peut demander un Tausch",
@@ -27790,7 +27790,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung (nicht gelesen)",
       "2": "Regler ohne Wirkung (nicht gelesen)",
-      "3": "Regler ohne Wirkung (nicht gelesen ; aujourd'hui geste humain src/modules/antraege/components/MaSonstigeAntraege.jsx:244)",
+      "3": "Regler ohne Wirkung (nicht gelesen ; aujourd'hui geste humain src/modules/antraege/components/MaSonstigeAntraege.jsx:246)",
       "4": "Regler ohne Wirkung (nicht gelesen)",
       "5": "Regler ohne Wirkung (nicht gelesen)"
      }
@@ -27847,13 +27847,13 @@
     {
      "art": "glocke",
      "typ": "tausch_kollege",
-     "ou": "src/modules/antraege/repository.js:485",
+     "ou": "src/modules/antraege/repository.js:487",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "tausch_entscheiden",
-     "ou": "src/modules/antraege/repository.js:494",
+     "ou": "src/modules/antraege/repository.js:496",
      "soll": false
     }
    ],
@@ -27880,7 +27880,7 @@
       "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:129), schonEingeplantAmTag (src/modules/antraege/logic.js:781)",
       "schwelle": "collègue déjà planifié ce jour ou non qualifié → Absage proposée ; sinon rien de seul",
       "sichtbar": "cloche tausch_kollege au demandeur",
-      "zurueck": "tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1374)"
+      "zurueck": "tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1376)"
      },
      "stufen": {
       "1": "relancer le collègue",
@@ -27906,10 +27906,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "cloche tausch_entscheiden (ou antrag_neu pour un Tausch sans collègue)",
-    "ou": "src/modules/antraege/repository.js:494"
+    "ou": "src/modules/antraege/repository.js:496"
    },
    "erkennung": {
-    "heute": "src/modules/antraege/repository.js:494",
+    "heute": "src/modules/antraege/repository.js:496",
     "brancher": "la cloche existe ; la décision elle-même n'est préparée par rien"
    },
    "domaene": "plan",
@@ -27926,19 +27926,19 @@
     {
      "art": "glocke",
      "typ": "antrag_entschieden",
-     "ou": "src/modules/antraege/repository.js:602",
+     "ou": "src/modules/antraege/repository.js:604",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "tausch_umsetzen",
-     "ou": "src/modules/antraege/repository.js:632",
+     "ou": "src/modules/antraege/repository.js:634",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "tausch_umgesetzt",
-     "ou": "src/modules/antraege/repository.js:752",
+     "ou": "src/modules/antraege/repository.js:754",
      "soll": false
     }
    ],
@@ -27975,7 +27975,7 @@
       "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:129), couverture einreichenImpakt (src/modules/antraege/einreichenImpakt1213.js:88), kollegeAntwort = ja",
       "schwelle": "stufe OK, couverture qui ne baisse pas, Schicht à venir",
       "sichtbar": "cloche antrag_entschieden au MA, Verlauf antrag_genehmigt",
-      "zurueck": "genehmigungZuruecknehmen (src/modules/antraege/repository.js:969)"
+      "zurueck": "genehmigungZuruecknehmen (src/modules/antraege/repository.js:971)"
      },
      "stufen": {
       "1": "cloche « beide sind einverstanden » au bureau",
@@ -27985,7 +27985,7 @@
       "5": "apprendre des refus passés (motifs)"
      },
      "ausfuehrung": {
-      "1": "src/modules/antraege/repository.js:494 (cloche émise à tout niveau, aucun niveau lu)",
+      "1": "src/modules/antraege/repository.js:496 (cloche émise à tout niveau, aucun niveau lu)",
       "2": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:199 (TauschPruefungKarte sous la clé n3:q2_reste_1213, pas sous un niveau)",
       "3": "Regler ohne Wirkung (nicht gelesen ; geste humain src/modules/antraege/components/SonstigeAntraegeBereich.jsx:85)",
       "4": "Regler ohne Wirkung (nicht gelesen)",
@@ -28002,7 +28002,7 @@
       "daten": "tauschAutoBereit (src/modules/autopilotPlanung/tauschAuto.js:27) : genehmigt, Schicht datée ≥ aujourd'hui, droit kannBearbeiten",
       "schwelle": "autopilotDarf('plan', 4)",
       "sichtbar": "toast « Tausch automatisch im Plan eingetragen », trace autopilot_planung_melden, cloches tausch_umgesetzt",
-      "zurueck": "fehlt (aucune porte pour défaire un Tausch inscrit, src/modules/antraege/repository.js:1387)"
+      "zurueck": "fehlt (aucune porte pour défaire un Tausch inscrit, src/modules/antraege/repository.js:1389)"
      },
      "stufen": {
       "1": "cloche « jetzt im Plan eintragen »",
@@ -28012,7 +28012,7 @@
       "5": "aucun"
      },
      "ausfuehrung": {
-      "1": "src/modules/antraege/repository.js:632 (cloche émise à tout niveau)",
+      "1": "src/modules/antraege/repository.js:634 (cloche émise à tout niveau)",
       "2": "Regler ohne Wirkung (nicht gelesen)",
       "3": "Regler ohne Wirkung (nicht gelesen ; geste humain src/modules/antraege/components/SonstigeAntraegeBereich.jsx:311)",
       "4": "Regler ohne Wirkung (gelesen ohne Wirkung : src/modules/autopilotPlanung/tauschAuto.js:57 lit le niveau mais TAUSCH_AUTO_FREIGEGEBEN = false (l.21))",
@@ -28044,19 +28044,19 @@
     {
      "art": "glocke",
      "typ": "antrag_entschieden",
-     "ou": "src/modules/antraege/repository.js:1006",
+     "ou": "src/modules/antraege/repository.js:1008",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "tausch_anfrage",
-     "ou": "src/modules/antraege/repository.js:1436",
+     "ou": "src/modules/antraege/repository.js:1438",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "antrag_wiederhergestellt",
-     "ou": "src/modules/antraege/repository.js:1354",
+     "ou": "src/modules/antraege/repository.js:1356",
      "soll": false
     }
    ],
@@ -28091,7 +28091,7 @@
       "daten": "tauschPruefen recalculé après l'accord, liegengebliebene (src/modules/antraege/timeline.js:449)",
       "schwelle": "accord devenu invalide (collègue non qualifié, Schicht annulée) ou Tausch « kollege » dont la Schicht est passée",
       "sichtbar": "cloche au MA (wird erneut geprüft / entfallen)",
-      "zurueck": "nouvelle décision (src/modules/antraege/repository.js:503)"
+      "zurueck": "nouvelle décision (src/modules/antraege/repository.js:505)"
      },
      "stufen": {
       "1": "signaler l'accord devenu invalide",
@@ -28120,7 +28120,7 @@
     "ou": "src/legacy/App.jsx:9387"
    },
    "erkennung": {
-    "heute": "src/modules/antraege/repository.js:1760 (schichtenAbgleichen à chaque lecture de la liste) ; src/legacy/App.jsx:9387 ; src/modules/verwaltung/repository.js:1151",
+    "heute": "src/modules/antraege/repository.js:1762 (schichtenAbgleichen à chaque lecture de la liste) ; src/legacy/App.jsx:9387 ; src/modules/verwaltung/repository.js:1151",
     "brancher": "rien : déjà automatique ; manque seulement un rapprochement sans écran ouvert (cron)"
    },
    "domaene": "plan",
@@ -28146,7 +28146,7 @@
    "endSignal": "statut « entfallen » (src/modules/antraege/repository.js:240)",
    "schutz": [
     {
-     "ou": "src/modules/antraege/repository.js:1554",
+     "ou": "src/modules/antraege/repository.js:1556",
      "plafond": "Vorschuss genehmigt exclu",
      "quoi": "une dette accordée reste ouverte pour la dernière paie"
     }
@@ -28165,10 +28165,10 @@
      "profil": "einsatzleiter",
      "ecran": "aucun (cascade)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/antraege/repository.js:1506 schichtenAbgleichen (appelé à chaque uebersicht l.1760), schichtStorniert l.1466 (src/legacy/App.jsx:9387), mitarbeiterEntfernt l.1547",
+     "auto_beleg": "src/modules/antraege/repository.js:1508 schichtenAbgleichen (appelé à chaque uebersicht l.1760), schichtStorniert l.1466 (src/legacy/App.jsx:9387), mitarbeiterEntfernt l.1547",
      "regel": {
       "akteur": "autopilot",
-      "daten": "schichtLage (src/data/schichtTor.js) via src/modules/antraege/repository.js:1519",
+      "daten": "schichtLage (src/data/schichtTor.js) via src/modules/antraege/repository.js:1521",
       "schwelle": "Schicht lue et findetStatt = faux ; demande ouverte",
       "sichtbar": "cloches antrag_entfallen + Verlauf",
       "zurueck": "fehlt (entfallen terminal, src/modules/antraege/timeline.js:79)"
@@ -28184,7 +28184,7 @@
       "1": "src/modules/antraege/repository.js:263",
       "2": "Regler ohne Wirkung (nicht gelesen ; sans objet)",
       "3": "Regler ohne Wirkung (nicht gelesen ; sans objet)",
-      "4": "src/modules/antraege/repository.js:1760 (à tout niveau, aucun niveau lu)",
+      "4": "src/modules/antraege/repository.js:1762 (à tout niveau, aucun niveau lu)",
       "5": "Regler ohne Wirkung (nicht gelesen)"
      }
     }
@@ -28197,7 +28197,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Mitarbeiter ouvre « Vorschuss beantragen »",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:503"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:507"
    },
    "erkennung": {
     "heute": "src/modules/antraege/repository.js:439 (cloche antrag_neu)",
@@ -28215,17 +28215,17 @@
     {
      "art": "glocke",
      "typ": "vorschuss_genehmigt",
-     "ou": "src/modules/antraege/repository.js:657",
+     "ou": "src/modules/antraege/repository.js:659",
      "soll": false
     },
     {
      "art": "glocke",
      "typ": "vorschuss_abgezogen",
-     "ou": "src/modules/antraege/repository.js:926",
+     "ou": "src/modules/antraege/repository.js:928",
      "soll": false
     }
    ],
-   "endSignal": "statut « abgezogen » (src/modules/antraege/repository.js:892)",
+   "endSignal": "statut « abgezogen » (src/modules/antraege/repository.js:894)",
    "schutz": [
     {
      "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:111",
@@ -28265,7 +28265,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "formulaire Vorschuss du Mitarbeiter",
-    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:509"
+    "ou": "src/modules/antraege/components/MaSonstigeAntraege.jsx:513"
    },
    "erkennung": {
     "heute": null,
@@ -28379,7 +28379,7 @@
       "daten": "début de Schicht (supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:283), statut ma_checkin_status",
       "schwelle": "Schicht commencée depuis 15 min sans « vor Ort »",
       "sichtbar": "cloche ma_checkin_erinnerung au MA, puis ma_checkin_fehlt au Sakra / à l'Einsatzleitung",
-      "zurueck": "checkinKorrigieren (src/modules/antraege/repository.js:1660)"
+      "zurueck": "checkinKorrigieren (src/modules/antraege/repository.js:1662)"
      },
      "stufen": {
       "1": "rappel au MA « Bist du vor Ort? »",
@@ -28448,11 +28448,11 @@
     {
      "art": "glocke",
      "typ": "checkin_korrigiert",
-     "ou": "src/modules/antraege/repository.js:1734",
+     "ou": "src/modules/antraege/repository.js:1736",
      "soll": false
     }
    ],
-   "endSignal": "check-in corrigé + note reposée (src/modules/antraege/repository.js:1704, 1721)",
+   "endSignal": "check-in corrigé + note reposée (src/modules/antraege/repository.js:1706, 1721)",
    "schutz": [],
    "trous": [],
    "alt": [],
@@ -28468,7 +28468,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:82)",
+      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:100)",
       "schwelle": "écart > 10 min entre les deux horodatages du même pointage",
       "sichtbar": "cloche checkin_korrigiert au MA, Verlauf",
       "zurueck": "nouvelle correction (même porte)"
@@ -28708,7 +28708,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA a travaillé un jour absent du plan",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:385"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:388"
    },
    "erkennung": {
     "heute": null,
@@ -28777,7 +28777,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le MA conteste une ligne de ses heures",
-    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:386"
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:389"
    },
    "erkennung": {
     "heute": null,
@@ -35660,7 +35660,7 @@
   {
    "id": "antraege.demoSeed",
    "appels": [
-    "src/modules/antraege/repository.js:1834"
+    "src/modules/antraege/repository.js:1836"
    ],
    "raison": "semis démo de state:sonstige_antraege (src/legacy/App.jsx:1475 et :3011, mode démo seulement)",
    "lot": "antraege"
@@ -36142,7 +36142,7 @@
   },
   {
    "appels": [
-    "src/modules/notifications/hooks.js:69"
+    "src/modules/notifications/hooks.js:70"
    ],
    "raison": "Map.delete de la lecture en vol (glockeImFlug), mémoire.",
    "lot": "notifications"
@@ -36407,7 +36407,7 @@
   },
   {
    "appels": [
-    "src/modules/antraege/checkinStatus.js:71",
+    "src/modules/antraege/checkinStatus.js:89",
     "src/modules/antraege/hooks.js:23"
    ],
    "raison": "lectures : RPC ma_status_lesen ; requête de la corbeille (papierkorb)",
@@ -36415,7 +36415,7 @@
   },
   {
    "appels": [
-    "src/modules/antraege/components/MaSonstigeAntraege.jsx:72"
+    "src/modules/antraege/components/MaSonstigeAntraege.jsx:73"
    ],
    "raison": "Set.delete en mémoire (verrou anti double appui)",
    "lot": "antraege"
@@ -36423,7 +36423,7 @@
   {
    "appels": [
     "src/modules/antraege/hooks.js:45",
-    "src/modules/antraege/repository.js:1259"
+    "src/modules/antraege/repository.js:1261"
    ],
    "raison": "porte sans appelant : aucun écran n'appelle sa.antragLoeschen (git grep) — écriture morte, la corbeille ne se remplit jamais",
    "lot": "antraege"
@@ -36915,7 +36915,7 @@
    "lot": "antraege"
   },
   {
-   "ou": "src/modules/antraege/repository.js:1246",
+   "ou": "src/modules/antraege/repository.js:1248",
    "quoi": "antragLoeschen n'a aucun appelant (seul hooks.js:45 l'expose) : la corbeille et antragWiederherstellen ne servent jamais.",
    "lot": "antraege"
   },
@@ -36925,7 +36925,7 @@
    "lot": "antraege"
   },
   {
-   "ou": "src/modules/antraege/repository.js:1601",
+   "ou": "src/modules/antraege/repository.js:1603",
    "quoi": "Le check-in écrit dans state:sonstige_antraege et le statut dans ma_checkin_status : deux vérités ; checkinKorrigieren ne corrige pas ma_checkin_status.",
    "lot": "antraege"
   },
@@ -37232,7 +37232,7 @@
    "lot": "chat"
   },
   {
-   "ort": "src/modules/chat/teamRechte.js:55",
+   "ort": "src/modules/chat/teamRechte.js:58",
    "raison": "RPC team_eingang_melden via le wrapper rpc : la ligne d'appel n'est pas au grep (seul l.43)",
    "lot": "chat"
   },
@@ -41373,7 +41373,7 @@
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:47 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "lot": "verwaltungB"
   },
   {
@@ -41381,7 +41381,7 @@
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:47 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "lot": "verwaltungB"
   },
   {
@@ -41389,7 +41389,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:47 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "lot": "verwaltungB"
   },
   {
@@ -43893,7 +43893,7 @@
    "schritt": 1,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/teamRechte.js:76 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/teamRechte.js:79 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43901,7 +43901,7 @@
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/teamRechte.js:76 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/teamRechte.js:79 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43909,7 +43909,7 @@
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/teamRechte.js:76 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/teamRechte.js:79 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43917,7 +43917,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/teamRechte.js:76 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/teamRechte.js:79 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {

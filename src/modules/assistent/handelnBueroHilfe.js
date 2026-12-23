@@ -58,9 +58,10 @@ export function unbekannt(satz, welt) {
 }
 export const unbekanntText = (w) => `Josan findet „${w}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.`;
 export const wochenWort = (l) => [...new Set(l.map((w) => `KW ${kwVon(w)}`))].join(", ");
-export async function stand(schluessel) {
+/** `leer` : ce que vaut un magasin LU qui n'a encore rien (jamais une panne). */
+export async function stand(schluessel, leer = null) {
   const { sGetStand } = await import("../../lib/storage.js");
-  const x = await sGetStand(schluessel, null);
+  const x = await sGetStand(schluessel, leer);
   return x && !x.gefallen && x.wert && typeof x.wert === "object" ? x.wert : null;
 }
 

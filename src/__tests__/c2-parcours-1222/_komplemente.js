@@ -9,6 +9,7 @@ import { STEUERUNG_APP } from "../zwilling-steuerung-1223/_komplemente.js";   //
 import { PLANEN_KOMPLEMENTE_APP } from "../../modules/planenSmart/__tests__/_komplemente.js";   // S6-PLANEN 23.12, mêmes règles
 import { ASSISTENT_FRAGE } from "../smart-assistent-1223/_komplemente.gen.js";   // S1, S2, S7 (23.12) : AssistentFrage.jsx, liste générée
 import { CSS_SOCLE } from "../css-socle-1223/_komplemente.js";   // CSS-SOCLE (23.12) : les 18 lignes de styles.js, lot par lot
+import { vorAutomatik } from "../c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates, sa propre liste fermée
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/styles.js": CSS_SOCLE,
   "src/legacy/App.jsx": Object.freeze([
@@ -107,7 +108,7 @@ export const MA3_PROFIL = Object.freeze([
 
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle, { ohnePlanen = false } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; le fichier vivant porte toute la liste, sinon erreur
-  let s = quelle;
+  let s = vorAutomatik(pfad, quelle);
   for (const [neu, alt] of PARCOURS_KOMPLEMENTE[pfad] || []) {
     if (ohnePlanen && PLANEN_KOMPLEMENTE_APP.some((p) => p[0] === neu)) continue;
     const n = s.split(neu).length - 1;
