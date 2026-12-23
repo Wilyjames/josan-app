@@ -73,7 +73,7 @@ function fallGleich() {
 }
 const KOMB = () => { const w = R.woche(); if (!w || !w.gelesen) return []; const k = ANFAHRT.stand() + (R.ziel('woche') ? '+' : ''); if (!w.komb || w.kombK !== k) { w.komb = einmal(w.opt.map(altO)).map((a, i) => { const o = a.x.ur || a.x, zw = R.ziel('woche'), voll = a.anf.voll, mit = zw && zw.gelesen; return { ...a, ...(mit ? { std: (voll - a.anf.verl) / 60, voll: voll / 60 } : {}), w: o.warum.map(t => t.replace(/Option (\d)/g, (_, d) => 'Plan ' + ABC(d - 1))), t: 'Plan ' + ABC(i), u: o.satz, of: (mit ? STUNDEN.rechne(zw, o.wahl).off - voll + a.anf.verl : o.off + a.anf.verl) / 60, pl: w.plaene.filter(p => a.raenge.includes(p.rang)).map(p => p.titel) }; }); w.kombK = k; } return w.komb; }, HALT = RE.m.halt.h;
 /* Vom Ziel her: das gewählte Ziel, die gewünschten Stunden, und genau die Schritte, die dafür nötig sind. */
-const ZIELE = () => { const z = R.ziel('woche'); return z && z.gelesen ? z.ziele : null; }, ZIEL = () => { const l = ZIELE(); return l ? R.ziel((l[S.zi] || l[0]).id) : null; };
+const ZIELE = () => { const z = R.ziel('woche'); return z && z.gelesen ? z.ziele : null; }, ZIEL = () => { const l = ZIELE(); if (l) return R.ziel((l[S.zi] || l[0]).id); const z = R.ziel('woche'); return z && !z.gelesen ? z : null; };
 const MZ = () => { const l = ZIELE(); return l ? l[S.zi] || l[0] : { t: 'Die ganze Woche hält' }; };
 /* h = Stellung des Reglers in ganzen Stunden ; die letzte Stellung ist genau das Mögliche, auf die Minute (H = Ziel in Stunden, nicht abgeschnitten).
    Mit einer Obergrenze gibt es mehrere Auswahlen (q.deckel.wege) ; S.zk wählt eine, 0 = die erste. Die Suche wird gemerkt, bis sich Ziel, Grenze oder ein Preis ändert. */
