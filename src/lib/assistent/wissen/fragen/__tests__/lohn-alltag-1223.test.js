@@ -96,3 +96,11 @@ it("die Quelle gibt keinen Inhalt weiter", () => { const q = String(FRAGEN_QUELL
 describe("dieselben Augen wie der Lohn-Monat", () => {
   it("Beträge je Person: genau die Profile, die sie auf dem Bildschirm sehen", () => { for (const p of Object.keys(DROLE_LABEL)) expect(darfLohnGeld(p), p).toBe(!!siehtLohnJePerson(p)); });
 });
+
+describe("was den Abschluss wirklich aufhält", () => {
+  it("fehlende Stundensätze zählen mit, wie im Lohn-Monat und in der Kette", () => {
+    const offen = (geld) => { const w = welt(), P = w.fragen.lohnPruefung, G = w.fragen["lohnGeld|2026-11"] || w.fragen.lohnGeld; return { ...w, fragen: new Proxy(w.fragen, { get: (t, k) => (k === "lohnPruefung" ? { ...P, wert: { ...P.wert, abschluss: {} } } : String(k).startsWith("lohnGeld") ? { ...G, wert: geld ? { ...G.wert, mk: "2026-12" } : null } : t[k]) }) }; };
+    const e = frag("Was blockiert den Abschluss im Dezember?", offen(true)); expect(text(e)).toMatch(/Schicht(en)? ha(t|ben) keinen Stundensatz/); expect(e.antwort.kopf).not.toContain("Kein geprüfter Punkt");
+    const n = frag("Was blockiert den Abschluss im Dezember?", offen(false)); expect(n.antwort.grenze).toContain("Ob Stundensätze fehlen, ist hier nicht geprüft."); expect(text(n)).not.toContain("keinen Stundensatz");
+  });
+});
