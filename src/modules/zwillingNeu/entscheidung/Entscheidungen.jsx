@@ -9,7 +9,7 @@ import { std, NICHT } from "./modell.js";
 
 const L = (x) => (Array.isArray(x) ? x : []);
 const Knopf = ({ art = "sek", children, ...rest }) => <button type="button" className="zne-knopf" data-art={art} {...rest}>{children}</button>;
-const Wert = ({ name, wert, klein = "" }) => (wert ? <><dt>{tt(name)}</dt><dd data-nicht={wert === NICHT ? "" : undefined}>{wert === NICHT ? tt(NICHT) : wert}{klein ? <small>{klein}</small> : null}</dd></> : null);
+const Wert = ({ name, wert, klein = "", ruhig = false }) => (wert ? <><dt>{tt(name)}</dt><dd data-nicht={wert === NICHT ? "" : undefined}>{wert === NICHT ? tt(NICHT) : wert}{klein ? <small data-ruhig={ruhig ? "" : undefined}>{klein}</small> : null}</dd></> : null);
 
 function Weg({ w, erst, onNehmen }) {
   const offen = w.personen.filter((p) => !p.sicher).flatMap((p) => (p.offen.length ? p.offen : ["Zusage"]));
@@ -18,16 +18,16 @@ function Weg({ w, erst, onNehmen }) {
       <header className="zne-weg-kopf"><h4>{w.titel}</h4><b data-nicht={w.gerettet == null ? "" : undefined}>{w.gerettet == null ? tt(NICHT) : `${std(w.gerettet)} ${tt("gerettet")}`}</b></header>
       <dl className="zne-werte">
         <Wert name="Person" wert={w.personen.map((p) => (p.funktion ? `${p.name} (${p.funktion})` : p.name)).join(", ")} klein={offen.length ? `${tt("noch zu klären")}: ${[...new Set(offen)].join(", ")}` : ""} />
-        <Wert name="Fahrzeug" wert={w.fahrzeug} /><Wert name="Fahrt" wert={w.fahrt} /><Wert name="Bett" wert={w.bett} /><Wert name="Kosten" wert={w.kosten} />
+        <Wert name="Fahrzeug" wert={w.fahrzeug} /><Wert name="Fahrt" wert={w.fahrt} /><Wert name="Bett" wert={w.bett} /><Wert name="Mehrkosten" wert={w.kosten} klein={w.kostenDazu} ruhig />
       </dl>
-      {onNehmen ? <Knopf art={erst ? "prim" : "sek"} data-geste="zne-nehmen" onClick={onNehmen}>{tt("Diesen Weg nehmen")}</Knopf> : null}
+      {typeof onNehmen === "string" ? <p className="zne-nicht" data-anker="zne.von-hand">{tt(onNehmen)}</p> : onNehmen ? <Knopf art={erst ? "prim" : "sek"} data-geste="zne-nehmen" onClick={onNehmen}>{tt("Diesen Weg nehmen")}</Knopf> : null}
       {w.neben.length ? <details className="zne-mehr"><summary>{tt("Was dieser Weg sonst ändert")}</summary><ul>{w.neben.map((t) => <li key={t}>{t}</li>)}</ul></details> : null}
     </section>
   );
 }
 
-function Fall({ e, auf, onAuf, onNehmen, onZiel }) {
-  const [erst, ...andere] = e.wege, id = `zne-${e.id}`;
+export function Fall({ e, auf, onAuf, onNehmen, onZiel }) {
+  const [erst, ...andere] = e.wege, id = `zne-${e.id}`, nimm = erst ? onNehmen(e, erst) : null, selbst = !erst || typeof nimm === "string";
   return (
     <li className="zne-fall" data-fall={e.id} data-dringend={e.dringend ? "" : undefined}>
       <button type="button" className="zne-zeile" aria-expanded={auf} aria-controls={id} onClick={onAuf}>
@@ -39,8 +39,10 @@ function Fall({ e, auf, onAuf, onNehmen, onZiel }) {
       {auf ? (
         <div className="zne-innen" id={id}>
           <p className="zne-satz">{e.was}</p>
-          {erst ? <Weg w={erst} erst onNehmen={onNehmen(e, erst)} /> : <div className="zne-nicht" data-anker="zne.kein-weg"><b>{tt(e.ohneWeg.text)}</b>{e.ohneWeg.gruende.length ? <ul>{e.ohneWeg.gruende.map((t) => <li key={t}>{t}</li>)}</ul> : null}</div>}
-          {!erst && e.ziel ? <Knopf art="prim" data-geste="zne-oeffnen" onClick={() => onZiel(e.ziel, e)}>{tt(e.ziel.name || "Öffnen")}</Knopf> : null}
+          {erst ? <Weg w={erst} erst onNehmen={nimm} /> : <div className="zne-nicht" data-anker="zne.kein-weg"><b>{tt(e.ohneWeg.text)}</b>
+            {e.ohneWeg.gruende.length ? <ul>{e.ohneWeg.gruende.map((t) => <li key={t}>{t}</li>)}</ul> : <p>{tt("Warum")}: {tt(NICHT)}</p>}
+            <p>{tt("Das hilft jetzt")}: {e.ziele.length ? tt("selbst weitermachen, oder klären mit") : tt("klären mit")} {tt(e.profilName)}.</p></div>}
+          {!selbst ? null : e.ziele.map((z, i) => <Knopf key={z.ziel + z.name} art={i ? "sek" : "prim"} data-geste="zne-oeffnen" onClick={() => onZiel(z, e)}>{tt(z.name || "Öffnen")}</Knopf>)}
           {andere.length ? <details className="zne-mehr" data-anker="zne.andere"><summary>{tt("Andere Wege")} ({andere.length})</summary>{andere.map((w) => <Weg key={w.nr} w={w} onNehmen={onNehmen(e, w)} />)}</details> : null}
           {e.folge ? <p className="zne-satz"><b>{tt("Wenn nichts passiert")}:</b> {e.folge.text}{e.stunden != null ? ` · ${std(e.stunden)}` : ""}</p> : null}
           {e.warum || e.folgen.length > 1 || (erst && e.raus.length) ? (
@@ -59,7 +61,7 @@ export const HOECHSTENS = 5;
 /**
  * @param stand     entscheidungen(…) ; undefined = on lit encore ; null = nicht gelesen
  * @param gemacht   entschieden(…) ; undefined / null pareil
- * @param nehmen    (entscheidung, weg) => fonction du bouton, ou null si l'app ne peut pas prendre ce Weg
+ * @param nehmen    (entscheidung, weg) => fonction du bouton, null si ce n'est pas à cette personne, ou la phrase qui dit pourquoi l'app ne peut pas
  * @param um        l'heure de la lecture, dite seulement si elle n'est pas de maintenant
  */
 export default function Entscheidungen({ stand, gemacht, nehmen = () => null, onZiel = () => {}, um = "", startFall = null }) {
