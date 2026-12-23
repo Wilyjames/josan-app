@@ -26,7 +26,7 @@
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
 import { useEffect, useInsertionEffect, useRef, useState } from "react"; import { zieleStilEinsetzen } from "../../smart/zieleStil.js";   /* 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien) */ import { usePasstPlatzhalter } from "../../../lib/feldPassung.js"; import { useWissenQuellen } from "../wissen/useWissenQuellen.js"; import { wissenAn } from "../../../lib/assistent/wissen/vertrag.js";   // JOSAN VOLL (Z1, 13.12.2026)
-import { relaisStellen } from "../../smart/relaisRepository.js"; import KiSchalter from "../../smart/components/KiSchalter.jsx";   // SMART CH4 (12.11) ; KiSchalter : SMART bouton « Assistent KI » (train 37, même ligne : ce fichier est cité par numéro, liens ⑦) — smart.ki_knopf + sonder.josan_ki ; AUS : rien
+import { relaisStellen, josanRelaisAn, josanRelaisStellen } from "../../smart/relaisRepository.js"; import { mitKontoTueren, dauerBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from "../handelnKonto.js"; import { KONTO_EREIGNIS } from "../../smart/auftragRepository.js"; import { verwaisteLaeufeSchliessen } from "../../../lib/assistent/auftragLauf.js";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */ import KiSchalter from "../../smart/components/KiSchalter.jsx";   // SMART CH4 (12.11) ; KiSchalter : SMART bouton « Assistent KI » (train 37, même ligne : ce fichier est cité par numéro, liens ⑦) — smart.ki_knopf + sonder.josan_ki ; AUS : rien
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { platzhalterFrageId } from "../platzhalter.js";   // BA-07 F2 (ligne existante)
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
@@ -429,7 +429,14 @@ export default function AssistentFrage({
   const [dauer, setDauer] = useState(() => (gross ? dauerauftraegeLesen(sp) : null));
   const diktat = useRef(null);
   const ende = useRef(null);
-  const zaehler = useRef(0);
+  const zaehler = useRef(0); const jaRef = useRef(false);
+  // JOSAN HANDELN 3 : le livre des ordres change aussi quand un AUTRE appareil écrit ; les ordres qu une app fermée a laissés « offen » se soldent.
+  useEffect(() => {
+    if (!gross || !kontoHandelnAn()) return undefined;
+    const neu = () => { verwaisteLaeufeSchliessen(sp); setAuftraege(auftraegeLesen(sp)); };
+    window.addEventListener(KONTO_EREIGNIS, neu); const t = setTimeout(neu, 0);
+    return () => { window.removeEventListener(KONTO_EREIGNIS, neu); clearTimeout(t); };
+  }, [gross, sp]);
 
   // La voix s'arrête avec l'écran : un assistant qui parle encore après
   // qu'on a quitté sa page est un défaut, pas un confort.
@@ -443,10 +450,10 @@ export default function AssistentFrage({
   const kannLesen = vorlesenVerfuegbar() === true;
   const kannDiktieren = dikatVerfuegbar() === true;
 
-  const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null, befehlStatt = null } = {}) => {   // Z1 josan:voll_handeln_1213 : `befehlStatt` = le befehl d'un geste de Josan voll, posé tel quel (attend « Ja »)
+  const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null, befehlStatt = null, vorbereitung = null, entwurfId = null } = {}) => {   // Z1 josan:voll_handeln_1213 : `befehlStatt` = le befehl d'un geste de Josan voll, posé tel quel (attend « Ja »)
     const q = String(frage == null ? text : frage).trim();
     if (!q) return; if (!ersetzt && diktat.current && diktat.current.verwerfen) diktat.current.verwerfen();   // audit 11.11 : une question partie à la main ne repart pas une 2e fois par la dictée encore ouverte
-    const w0 = weltJetzt();
+    const w0 = weltJetzt(); if (!befehlStatt && !vorbereitung && kontoHandelnAn() && willZurueck(q)) { zuletztZurueck(q); return; }
     // SMART-JA09 — « meine nächste Schicht » et « was kommt » : lus dans le plan de l'hôte, pour cette personne seulement.
     const maArt = maModus && !ersetzt && !befehlStatt ? maFrageArt(q) : null;
     if (maArt) {
@@ -468,10 +475,10 @@ export default function AssistentFrage({
     // Wortlaut 456 ④ — UNE PHRASE QUI N'EST PAS UNE QUESTION PEUT ÊTRE UN ORDRE.
     // Le Faktenraum garde la priorité ; sinon le catalogue des ordres la lit, et
     // l'ordre attend son oui dans le fil, avec son aperçu.
-    const befehl = befehlStatt || vollBefehl(auftragAusSatz(q, { erkannt: !!e.erkannt && !auftragVorWissen(e, q), tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString(), ...(antragArtenAn() ? { zusatz: ["antrag"] } : {}), ...(bueroAuftraegeAn() ? { zusatz: [...(antragArtenAn() ? ["antrag"] : []), BUERO_ZUSATZ] } : {}) }), { welt: w0 });   // Z1 josan:voll_handeln_1213 : l'échelle d'autonomie de la ligne du catalogue (AUS : le befehl lui-même) ; G3 : Krank et Material derrière josan.antrag_arten
+    const befehl = befehlStatt || (kontext && kontext.drole && !vorbereitung ? dauerBefehl(q) : null) || vollBefehl(auftragAusSatz(q, { erkannt: !!e.erkannt && !auftragVorWissen(e, q), tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString(), ...(antragArtenAn() ? { zusatz: ["antrag"] } : {}), ...(bueroAuftraegeAn() ? { zusatz: [...(antragArtenAn() ? ["antrag"] : []), BUERO_ZUSATZ] } : {}) }), { welt: w0 });   // Z1 josan:voll_handeln_1213 : l'échelle d'autonomie de la ligne du catalogue (AUS : le befehl lui-même) ; G3 : Krank et Material derrière josan.antrag_arten
     if (befehl) {
       zaehler.current += 1;
-      const eintragB = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, befehl, stand: "offen", dauerId, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
+      const eintragB = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, befehl, stand: "offen", dauerId, ...(kontoHandelnAn() ? { vorbereitung, entwurfId, laufId: laufIdNeu() } : {}), zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
       //  FEHLER 26 (30.10.2026) — « ÖFFNEN UND ZEIGEN » NE RESTE PLUS SEUL.
       //  Cette branche rendait la main AVANT la ligne qui interroge les
       //  manuels : une question « Wie … ? » lue comme le verbe « zeig » ne
@@ -487,14 +494,14 @@ export default function AssistentFrage({
       if (handelnAn()) {
         handelnBefehl(befehl, { tueren }).then((b2) => {
           if (!b2 || b2 === befehl) return;
-          const eid = b2.auftrag && !b2.blockiert ? entwurfMerken(sp, b2, { akteur: akteurJetzt(), frage: q }) : null;
+          const eid = entwurfId ? entwurfId : b2.auftrag && !b2.blockiert && !vorbereitung ? entwurfMerken(sp, b2, { akteur: akteurJetzt(), frage: q }) : null;
           fadenSetzen(eintragB.id, { befehl: b2, entwurfId: eid });
           if (gross) setAuftraege(auftraegeLesen(sp));
         }, () => {});
       }
       return;
     }
-    const fragtKi = !!ki && !ohneKi && !kiSatz && !e.erkannt && kiBereitFuer(ki); if (dauerId && !fragtKi) dauerGetan(dauerId);   // audit 11.11 : le tour d'un Dauerauftrag ne se solde qu'après la lecture de l'IA
+    const fragtKi = !!ki && !ohneKi && !kiSatz && !e.erkannt && kiBereitFuer(ki); if (dauerId && !fragtKi) dauerGetan(dauerId); if (vorbereitung) vorbereitungGelesen(vorbereitung, !!e.erkannt);   // audit 11.11 : le tour d'un Dauerauftrag ne se solde qu'après la lecture de l'IA
     const f = kiSatz ? kiVerstanden(formulieren(e, sprache), kiSatz.satz, sprache) : formulieren(e, sprache); if (fragtKi) { kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, dauerId, handbuchStatt: () => { const h = handbuchAntwort(q, e, sprache, kontext); if (h) { if (dauerId) dauerGetan(dauerId); merken(q, h, (jetzt || new Date()).toISOString()); } return h; } }); return; } const fH = !kiSatz && !e.erkannt ? handbuchAntwort(q, e, sprache, kontext) : null;
     zaehler.current += 1;
     const zeitQ = (jetzt || new Date()).toISOString();   // JA3 (12.11) : la provenance d'une réponse du Faktenraum (pas d'une citation du manuel), interrupteur josan.woher
@@ -521,26 +528,53 @@ export default function AssistentFrage({
   // fait, le suivant se pose. Jamais avant la réponse.
   const dauerGetan = (id) => { const r = dauerauftragGetan(sp, id); if (r && r.liste) setDauer(r.liste); };
   const befehlJa = async (x) => {
-    if (laeuft || !x || !x.befehl || !x.befehl.auftrag) return;
+    if (laeuft || jaRef.current || !x || !x.befehl || !x.befehl.auftrag) return;
     if (x.befehl.blockiert) return;   // SMART JA5 : un contrôle refuse — rien ne part
-    setLaeuft(true);
-    try {
-      const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren: mitVollTueren(tueren), speicher: sp, frage: x.text });   // Z1 josan:voll_handeln_1213 : + les portes du simulateur commun (AUS : `tueren` lui-même)
+    setLaeuft(true); jaRef.current = kontoHandelnAn();
+    try { const nein = await nehmen(x, true); if (nein) { fadenSetzen(x.id, { lauf: { ok: false, refus: nein, bericht: [], rueckgaengig: [] }, stand: nein.code === "server_stumm" ? "offen" : "lauf" }); return; }
+      const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren: mitKontoTueren(mitVollTueren(tueren)), speicher: sp, frage: x.text }); gemeldet(x, lauf);   // Z1 josan:voll_handeln_1213 : + les portes du simulateur commun (AUS : `tueren` lui-même)
       fadenSetzen(x.id, { lauf, stand: "lauf" });
       if (x.entwurfId) entwurfNachLauf(sp, x.entwurfId, lauf);   // AUDIT2-1113 A2-outils-04 : la ligne prend l'état réel du lauf (SMART JA5 : le oui solde la ligne « wartet auf Ja »)
       if (gross) setAuftraege(auftraegeLesen(sp));
       if (x.dauerId) dauerGetan(x.dauerId);
-    } finally { setLaeuft(false); }
+    } finally { setLaeuft(false); jaRef.current = false; }
   };
-  const befehlNein = (x) => { fadenSetzen(x.id, { stand: "nein" }); if (x.dauerId) dauerGetan(x.dauerId); if (x.entwurfId) { entwurfSchliessen(sp, x.entwurfId, false); if (gross) setAuftraege(auftraegeLesen(sp)); } };   // SMART JA5 : le non écarte la ligne « wartet auf Ja »
+  const befehlNein = (x) => { nehmen(x, false); fadenSetzen(x.id, { stand: "nein" }); if (x.dauerId) dauerGetan(x.dauerId); if (x.entwurfId) { entwurfSchliessen(sp, x.entwurfId, false); if (gross) setAuftraege(auftraegeLesen(sp)); } };   // SMART JA5 : le non écarte la ligne « wartet auf Ja »
   const befehlZurueck = async (x) => {
     if (laeuft || !x || !x.lauf) return;
     setLaeuft(true);
     try {
-      const zurueck = await rueckgaengigAusfuehren(x.lauf, { tueren: mitVollTueren(tueren), akteur: akteurJetzt() });   // Z1 josan:voll_handeln_1213
+      const zurueck = await rueckgaengigAusfuehren(x.lauf, { tueren: mitKontoTueren(mitVollTueren(tueren)), akteur: akteurJetzt() });   // Z1 josan:voll_handeln_1213
       fadenSetzen(x.id, { zurueck, stand: "zurueck" });
     } finally { setLaeuft(false); }
   };
+  // JOSAN HANDELN (S2, 23.12.2026) — le serveur dit d abord si l ordre est encore à prendre (handelnKonto.js) ; AUS : `null`, sans appel.
+  const nehmen = (x, ja) => (!kontoHandelnAn() || !x ? Promise.resolve(null) : x.vorbereitung ? dauerKonto().nehmen(x.vorbereitung, ja)
+    : mussEinmal(x.befehl && x.befehl.auftrag) ? laufNehmen(x.entwurfId || x.laufId, x.befehl.auftrag.titel) : Promise.resolve(null));
+  const gemeldet = (x, lauf) => {
+    if (!kontoHandelnAn()) return;
+    const weg = (lauf.bericht || []).find((b) => b.stand === "gescheitert"); const grund = lauf.ok ? null : (weg && weg.refus && weg.refus.text) || (lauf.refus && lauf.refus.text) || null;
+    if (x.vorbereitung) dauerKonto().ausgang(x.vorbereitung, lauf.ok, grund); else if (mussEinmal(x.befehl.auftrag)) laufMelden(x.entwurfId || x.laufId, lauf.ok, grund);
+  };
+  const vorbereitungGelesen = (v, verstanden) => { dauerKonto().nehmen(v, true).then((n) => { if (!n) dauerKonto().ausgang(v, verstanden, verstanden ? null : "Josan hat den Satz nicht verstanden."); }); };
+  const befehlGegen = async (x) => {
+    const a = gegenAuftrag(x);
+    if (laeuft || jaRef.current || !a || x.gegen) return;
+    setLaeuft(true); jaRef.current = true;
+    try {
+      const nein = await laufNehmen(`${x.entwurfId || x.laufId}:gegen`, a.titel);
+      const r = nein ? { ok: false, refus: nein, bericht: [] } : await auftragAusfuehren(a, { akteur: akteurJetzt(), tueren, speicher: sp, frage: x.text });
+      fadenSetzen(x.id, nein && nein.code === "server_stumm" ? { gegenRefus: nein } : { gegen: r });
+      if (gross) setAuftraege(auftraegeLesen(sp));
+    } finally { setLaeuft(false); jaRef.current = false; }
+  };
+  // « Mach das rückgängig » : la carte du dernier ordre revient en bas du fil, avec son propre oui.
+  const zuletztZurueck = (q) => {
+    const x = [...faden].reverse().find((y) => y.lauf && y.lauf.ok && y.stand === "lauf");
+    if (!x) { setErgebnis({ ok: false, refus: NICHTS_ZURUECK }); return; }
+    setErgebnis(null); setText(""); setFaden((alt) => [...alt.filter((y) => y.id !== x.id), { ...x, text: q }]); setReiter("gespraech");
+  };
+  const relaisMitAnsicht = (ansicht, v) => (v && ansicht && josanRelaisAn() ? { ...v, ansicht } : v);
   const dauerNeu = ({ satz, rhythmus }) => {
     const a = dauerauftragNeu({ satz, rhythmus, person: kontext && kontext.person, jetzt: (jetzt || new Date()).toISOString() });
     if (a.refus) return a.refus;
@@ -616,14 +650,14 @@ export default function AssistentFrage({
     const e = eintrag && eintrag.e;
     if (!e || !e.refus) return null;
     const ansicht = ansichtFuerFrage(e.frage);
-    return mitZustaendig(relaisVorschlagen(null, {
+    return relaisMitAnsicht(ansicht, mitZustaendig(relaisVorschlagen(null, {
       profil: kontext && kontext.drole,
       konto: kontext && kontext.kontoId,   // 477-7.3 (L-REFUS-8) : la réponse va au COMPTE qui a demandé, pas à tout le profil
       refus: e.refus,
       ansicht,
       frage: eintrag.text,
       fakten: Array.isArray(e.verstanden) ? e.verstanden.map((x) => `${x.feld}: ${x.text}`) : [],
-    }), { ansicht, matrixRoh: zustaendigkeit });
+    }), { ansicht, matrixRoh: zustaendigkeit }));
   };
 
   const relaisSenden = async (eintrag, v) => {
@@ -631,9 +665,9 @@ export default function AssistentFrage({
     setLaeuft(true);
     try {
       const auftrag = relaisAlsAuftrag(v);
-      const r = await auftragAusfuehren(auftrag, {
+      const eins = josanRelaisAn(); const r = await auftragAusfuehren(auftrag, {   // JOSAN HANDELN 2 : sous la clé, le serveur range la question ET sonne, d un seul geste
         akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
-        tueren, speicher: sp, frage: eintrag.text,
+        tueren: eins ? { ...(tueren || {}), sende: () => josanRelaisStellen(v.meldung, { ansicht: v.ansicht }) } : tueren, speicher: sp, frage: eintrag.text,
       });
       setErgebnis(relaisErgebnis(r)); if (r && r.ok) { fadenSetzen(eintrag.id, { relaisGesendet: true }); relaisStellen(v.meldung); }   // SMART CH4 (12.11) : la question rangée pour la Lage du profil cible (smart.staffelstab_lage ; AUS : aucun appel)   // audit 11.11 : le relais parti se dit, le relais refusé dit son motif ; revue 11.11 : parti, il ne repart pas au 2e clic
       if (gross) setAuftraege(auftraegeLesen(sp));
@@ -656,7 +690,7 @@ export default function AssistentFrage({
   //  Si la porte refuse, le travail passe a « nicht ausgefuehrt » AVEC le
   //  motif de la porte : un travail manque sans raison serait un refus muet.
   const auftragAnnehmen = async (a) => {
-    if (laeuft) return;
+    if (laeuft) return; if (kontoHandelnAn() && istEntwurfZeile(a)) { stellen(a.frage, { entwurfId: a.id }); return; }   // JOSAN HANDELN 3 : le brouillon se relit avec son aperçu, puis son oui, sur n importe quel appareil
     setLaeuft(true);
     try {
       const r = await gesteAusfuehren(a && a.geste, {
@@ -672,7 +706,7 @@ export default function AssistentFrage({
   };
   // L ECART EXIGE SON MOTIF, et c est la personne qui le donne : l ecran ne
   // fabrique pas une raison a sa place.
-  const auftragVerwerfen = (a) => {
+  const auftragVerwerfen = (a) => { if (istEntwurfZeile(a)) laufNehmen(a.id, a.titel);   // JOSAN HANDELN 3 : un « Verwerfen » ferme aussi le brouillon des autres appareils (AUS : aucun appel)
     const fin = auftragSetzen(sp, a.id, STAND.VERWORFEN, "Von der Person verworfen.");
     if (fin && fin.liste) setAuftraege(fin.liste);
   };
@@ -741,7 +775,7 @@ export default function AssistentFrage({
             dauerauftraege: dauer, aufschuebe, jetzt: (jetzt || new Date()).toISOString() })}
           dauerListe={dauer}
           onVorbereiten={(a) => stellen(a.satz, { dauerId: a.id })}
-          onNeu={dauerNeu} onStand={dauerStand} />
+          onNeu={dauerNeu} onStand={dauerStand} person={kontext && kontext.person ? kontext.person.name : null} onKonto={(v) => stellen(v.satz, { vorbereitung: v })} />
       ) : null}
 
       {gross && reiter === "favoriten" ? (
@@ -820,7 +854,7 @@ export default function AssistentFrage({
               ) : null}
               {x.befehl ? (
                 <AuftragKarte befehl={x.befehl} lauf={x.lauf || null} zurueck={x.zurueck || null} stand={x.stand} busy={laeuft}
-                  onJa={() => befehlJa(x)} onNein={() => befehlNein(x)} onZurueck={() => befehlZurueck(x)} />
+                  onJa={() => befehlJa(x)} onNein={() => befehlNein(x)} onZurueck={() => befehlZurueck(x)} gegen={gegenAuftrag(x)} onGegen={() => befehlGegen(x)} />
               ) : null}
               {/* FEHLER 26 — sous la carte d'un ordre « Öffnen und zeigen », la
                   citation des manuels quand il y en a une (`x.f`). Un ordre

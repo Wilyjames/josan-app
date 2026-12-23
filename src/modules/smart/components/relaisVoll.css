@@ -1,0 +1,13 @@
+/* JOSAN HANDELN 2 (23.12.2026) : le relais dans la Lage, des deux côtés. Jetons seulement ; téléphone d'abord. */
+.rlv { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+.rlv-h { margin: 0; font-size: var(--t-kopf); font-weight: var(--fw-stark); color: var(--tinte); }
+.rlv-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+.rlv-zeile { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3); border: var(--bd); border-radius: var(--r-s); background: var(--flaeche); min-width: 0; overflow-wrap: anywhere; }
+.rlv-frage { font-weight: var(--fw-stark); color: var(--tinte); }
+.rlv-klein { margin: 0; font-size: var(--fs-sm); color: var(--tx-muted); }
+.rlv-antwort { margin: 0; color: var(--tx-body); }
+.rlv-fakten { margin: 0; padding-left: 1.2em; font-size: var(--fs-sm); color: var(--tx-body); }
+.rlv-feld { width: 100%; box-sizing: border-box; min-height: 4.5em; padding: var(--sp-2); border: var(--bd); border-radius: var(--r-s); background: var(--flaeche); color: var(--tinte); font: inherit; font-size: 1rem; }
+.rlv-gesten { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.rlv-gesten button { min-height: 2.75rem; }
+@media (min-width: 48rem) { .rlv-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); } }
