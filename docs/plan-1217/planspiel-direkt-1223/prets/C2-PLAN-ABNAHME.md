@@ -11,13 +11,13 @@ Exemplaire inventé (aucun vrai nom), page dans son cadre comme dans l'app, vrai
 | P2 | « Probe: Der Kraftstoffpreis fehlt » ; plan avec changement de véhicule sans prix | « Zu bestätigen. … noch ist kein Preis bekannt », « Bekannt sind … Es fehlt: 2 Fahrzeugwechsel ohne Betrag ». Jamais « eingehalten » | JUSTE |
 | P3 | Fahrzeit 10, 26, 27, 200 min, vide | 27 min jusqu'à la fin ; arrivée 14:13 / 14:29 / 14:30 / 17:23 / 15:54 ; machbar 17, 1, 0, 0, 0 min : recalculé à la main, exact | JUSTE dans la Simulation, **FAUX dans la Vorschau (E1)** |
 | P4 | Une personne, puis un véhicule retirés des données pendant une simulation | « In deiner Simulation nicht mehr frei : … steht nicht mehr im Wochenplan / im Fuhrpark », heures et coûts avant / après, garder ou prendre | JUSTE. Heures ouvertes / possibles / faisables / sûres : la somme tombe juste, mais **E2** |
-| P5 | Deux sources manquantes ; coupure ; retour | « Live · teilweise gelesen · 2 fehlen » à côté de l'heure, la source nommée avec « fehlt seit » ; « Verbindung unterbrochen · Letzter Stand » ; retour seul | JUSTE. Retour après mise à jour et chaque nombre : en cours |
+| P5 | Deux sources manquantes ; coupure ; retour | « Live · teilweise gelesen · 2 fehlen » à côté de l'heure, la source nommée avec « fehlt seit » ; « Verbindung unterbrochen · Letzter Stand » ; retour seul | JUSTE. Retour après une mise à jour : même maison, pièce, objet, cas et hypothèse (test-27, 4 sur 4 à 1440 et 390) ; chaque nombre ouvre ses lignes (test-25, C1) |
 | P6 | « Geht es auf? » | Qui est demandé par plusieurs chantiers, heures en conflit, redistribuées, confirmées (0) | JUSTE, sauf la liste des chantiers (**E2**) |
 | P7 | Une personne et un véhicule absents ; puis 20 personnes et 5 véhicules | « Ohne Eingreifen offen » vient en premier, puis occupable, reste, sûr (0) ; chaque coup séparé, jamais compté deux fois ; retour au départ à la minute | JUSTE |
-| P8 | Les mêmes crises, sans lit | Jaune : première cause et « Das klärt … ». Rouge : « In drei Versuchen keine Lösung gefunden … Das heißt nicht, dass es keine Lösung gibt », cause, qui la lève | JUSTE pour jaune et rouge ; vert pas vu à la main (épreuve test-19 : 46/46 aux deux tailles) |
+| P8 | Les mêmes crises, sans lit | Jaune : première cause et « Das klärt … ». Rouge : « In drei Versuchen keine Lösung gefunden … Das heißt nicht, dass es keine Lösung gibt », cause, qui la lève | JUSTE. Vert vu à 360 avec le plan construit de test-19 (aucun plan de l'exemplaire n'est vert de lui-même) : « Machbar … Gesichert ist der Plan erst mit dem Ja. Das Ja gibt Fuhrpark » |
 | P9 | 1, 4, 13 semaines | 21.12. au 27.12., au 17.01., au 21.03., échéances le lendemain ; quatre nombres séparés ; « Genauigkeit: nicht gemessen », sans pourcentage | JUSTE à 1440, 390 et 360 |
 | P10 | Wochenplan perdu, réponse vide, Freigabe, vraie réponse, Freigabe | S'arrête et dit pourquoi ; Freigabe refusée (« Erst neu lesen ») ; repart seulement après la lecture et le oui ; le journal garde tout, avec la preuve | JUSTE |
-| P11 | Le plan 01 à 04 n'est écrit nulle part sur le bus ; je le lis dans les épreuves test-20 (n° 02) et test-21 (n° 04) | en cours | à finir |
+| P11 | Page 11 de l'audit : 01 plafonds 0 € et 20 €, tarif absent puis connu ; 02 trois écrans, minute par minute ; 03 crise complète et retour ; 04 dates, coupure, réponses incomplètes, reprise autorisée | 01 et 02 : test-20 (50/50 à 1440 et 390). 03 : test-19 (46/46). 04 : test-21, test-22, P9 et P10 à la main | 01 à 03 JUSTE. 04 JUSTE sur le banc ; **pas joué contre le serveur de recette** |
 
 **Trois défauts trouvés, corrigés par moi (demande de COORD2, 13:30)**
 - **E1** · La Vorschau disait « Beginn dann ab 14:03 », « Fahrzeit nicht gelesen », « So rechnet auch die Simulation », alors que la Simulation calculait une arrivée à 16:59. Elle passe maintenant par `ANFAHRT`.
@@ -25,7 +25,8 @@ Exemplaire inventé (aucun vrai nom), page dans son cadre comme dans l'app, vrai
 - **E3** · Une Schicht impossible à atteindre restait proposée, demandée et payée (6 trajets au lieu de 5). Une seule règle, `ANFAHRT.nurErreichbar`, pour chaque Vorschlag, « Vom Ziel her » et « Der beste Plan ». Une durée plus courte la fait revenir. Deux Vorschläge devenus égaux n'en font plus qu'un.
 - Épreuve `test-26` : 10 rouges sur l'ancienne page, 16 sur 16 après, à 1440 et 390.
 
-**Petits points vus** : à 360, « Sicherungsposten » dépasse de 19 px dans une barre de « Der beste Plan » ; « Es fehlt: Kraftstoffpreis fehlt » se répète ; pendant l'arrêt de l'autopilote, le grand bouton reste « Nächster Durchgang » au lieu de « Neu lesen ».
+**Corrigé aussi** : à 360, « Sicherungsposten » passait sous la barre dans « Die engste Nacht » ; et l'écran disait « Engpass: 275. », il dit « Monteur / Lokführer ».
+**Corrigés aussi** : « Es fehlt: Kraftstoffpreis » (le mot « fehlt » venait deux fois) ; autopilote arrêté : le grand bouton est « Neu lesen », puis « Wieder freigeben » (test-22, W1a, W2a, W7a : 2 rouges avant, 28 sur 28 après, à 1440 et 390).
 **Fausse alerte, notée pour les autres** : l'exemplaire `muster/` porte un vieil état calculé d'avance (`vorab`). Avec lui, « Vom Ziel her » montre 0 Std. partout. L'app n'envoie plus cet état ; `seite-muster.sh` le vide maintenant aussi.
 
 ## h96d EN PRODUCTION @ 3ad4ba9ac80, clés de CLES-PROD-1223-H96.tsv (23.12., 09:21 à 09:55)

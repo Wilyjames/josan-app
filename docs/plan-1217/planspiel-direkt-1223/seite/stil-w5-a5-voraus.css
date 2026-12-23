@@ -10,7 +10,7 @@
 /* ---- Vorhersage gegen Ist: Fenster, seine Tage, die Genauigkeit, vier Zahlen ---- */
 .fragen.zrf{margin-top:12px}
 .fragen.zrf button{min-height:48px}
-.fragen.zrf button small{font-size:12.5px;white-space:nowrap}
+.fragen.zrf button small{white-space:nowrap}
 .zfenZ{margin:9px 0 0;font-size:12.5px;line-height:1.45;color:var(--txt2)}
 .zfenZ b{color:var(--txt);font-weight:620}
 .zGenau{margin:9px 0 0;padding:9px 11px;border-left:3px solid var(--soft);border-radius:0 var(--r1) var(--r1) 0;background:var(--p2);font-size:12.5px;line-height:1.48;color:var(--txt)}
