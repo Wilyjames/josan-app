@@ -6,7 +6,7 @@
 //  null : la ville ne sait pas répondre à cela (nom inconnu, autre semaine) ; Josan répond alors comme hier. Pas lu : dit, jamais 0.
 // ============================================================
 import { faelleVon, fallVon, fallZurSchicht, siehtGanzes, beiDir } from './stadt.js'
-import { finde, imSatz, tagAus, andereWoche, plusTage } from './frage.js'
+import { finde, flach, imSatz, tagAus, andereWoche, plusTage } from './frage.js'
 import { zahlAntwort } from './zahlen.js'
 import { wasJetzt } from '../../../lib/assistent/wissen/fragen/folgen.js'
 import { erfahrungSatz, entschiedenAntwort } from './gedaechtnis.js'
@@ -101,6 +101,7 @@ export async function postenAntwort(q, liste, { heute }) {
 const WEGE = 'zwilling_wege'
 const EINSATZ = /^(Niemand eingeteilt|Stelle unbesetzt|Zusage abgelehnt|Zusage fehlt|Pflicht vor dem Einsatz|Nachweis abgelaufen)$/
 async function einspringen(q, b, rechne, { heute, fallOffen, liste }) {
+  const fuer = / fur (.+?) (?:einspringen|springt|springen|aushelfen|einspringt)\b/.exec(` ${flach(q.text)} `), wen = fuer && b.D1 && b.kern && fuer[1].split(' ').filter((w) => w.length > 2).map((w) => finde(w, L(b.D1.ma).map((m) => m.n))).find((g) => g && g.i >= 0); if (wen) return wenn({ wer: b.D1.ma[wen.i].n }, b, rechne, { heute, liste })   // « Wer kann für Joris einspringen? » : ses Schichten à lui, jamais le cas d'un autre
   if (q.nurOffen) return null   // « Wer kann … übernehmen? » : Josan juge les Nachweise plus strictement que la ville ; il répond, le bouton mène à la ville
   if (andereWoche(q.text)) return null
   if (!b.D1 || !b.D2 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann keinen Ersatz rechnen.')])

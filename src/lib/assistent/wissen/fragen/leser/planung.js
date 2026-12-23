@@ -30,10 +30,11 @@ const abHeute = (x, z) => (x.f.zeit.genannt || z.von >= x.heute ? z : { ...z, vo
 const weit = (f) => f.zeit.genannt === "woche" || f.zeit.genannt === "monat";
 export const PLANUNG = {
   "plan-f1": {
-    titel: "Wer arbeitet", quelle: "Wochenplan", braucht: ["plan"], familie: true, nurWenn: (f) => weit(f) || !!f.baustelle,
+    titel: "Wer arbeitet", quelle: "Wochenplan", braucht: ["plan"], familie: true, nurWenn: (f) => weit(f) || !!f.baustelle || !!f.person,
     leser(x) {
       const z = zeitraum(x.f, "tag"), leer = ohneWoche(x, z); if (leer) return leer;
-      const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), je = new Map();
+      const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && (!x.f.person || gleicherName(e.name, x.f.person))), je = new Map();
+      if (x.f.person) return satz(l.length ? `${x.f.person} arbeitet ${z.von === z.bis ? `am ${z.wort}` : `in ${z.wort}`}${ortWort(x)}.`.replace("in KW", "in der KW") : `${x.f.person} hat ${z.von === z.bis ? `am ${z.wort}` : "in dieser Zeit"}${ortWort(x)} keine Schicht.`, l.sort(nachTag).map((e) => ({ text: [z.von === z.bis ? "" : tagWort(e.iso), e.baustelle, uhr(e), txt(e.funktion) ? funktionsLabel(e.funktion) : ""].filter(Boolean).join(", "), ziel: PLAN })), { ziel: PLAN });
       for (const e of l) { const k = `${e.iso}|${e.baustelle}|${uhr(e)}`; if (!je.has(k)) je.set(k, { e, wer: [] }); je.get(k).wer.push(`${e.name}${txt(e.funktion) ? ` (${funktionsLabel(e.funktion)})` : ""}`); }
       const wer = einmal(l.map((e) => e.name));
       if (!wer.length) return satz(`${z.wort}${ortWort(x)}: Niemand ist eingeplant.`, [], { ziel: PLAN });
@@ -113,7 +114,7 @@ export const PLANUNG = {
   "plan-f8": {
     titel: "Abwesenheiten", quelle: "Abwesenheiten (genehmigte und selbst gemeldete)", braucht: ["antraege"], gern: ["maVerfuegbar"],
     leser(x) {   // la liste et le compte de l'écran « Abwesenheiten » (abwesenheitsListe, heuteAbwesend), pour le jour ou la période dite
-      const f = x.f.zeit.genannt ? x.f : { ...x.f, zeit: { ...x.f.zeit, ...naechsteWoche(x) } };
+      const jetzt = !x.f.zeit.genannt && /\b(krank|gerade|jetzt|momentan|aktuell|fehlt)\b/i.test(x.f.text), f = x.f.zeit.genannt ? x.f : { ...x.f, zeit: { ...x.f.zeit, ...(jetzt ? { tag: x.heute, genannt: "tag" } : naechsteWoche(x)) } };
       const z = zeitraum(f), ziel = { view: "abwesenheiten" }, tag = z.art === "tag", V = x.q.maVerfuegbar;
       const A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: V || {}, mitarbeiter: x.leute, heute: `${z.von}T12:00:00` });
       const fest = [...A.urlaub, ...A.krank, ...A.abwesend, ...A.nichtVerfuegbar].filter((a) => beruehrt(a.von, a.bis, z) && istPerson(x, a.name, a.maId)).sort((a, b) => a.von.localeCompare(b.von) || txt(a.name).localeCompare(txt(b.name)));
