@@ -98,7 +98,7 @@ import { clean, namensSchluessel } from "./format.js";
 import { funktionsCode, funktionsKuerzel, normFunktion } from "./funktionen.js";
 import { FUNKTION_SCHEIN, qualifikationFuer } from "./planungsAssistent.js";
 import { vorschauHorizont } from "./vorschauAblauf.js";
-import { maPlanbar } from "../modules/verwaltung/logic.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "./hotfixAbdeckung1214.js"; import { paarAn, tageGemeinsam } from "./zwilling/paar1215.js";
+import { maPlanbar } from "../modules/verwaltung/logic.js"; import { medizinLage } from "../modules/verwaltung/medizinUrteil.js"; import { verwaltungLesestand } from "../modules/verwaltung/leseFehlerUrteil.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "./hotfixAbdeckung1214.js"; import { paarAn, tageGemeinsam } from "./zwilling/paar1215.js";
 import { abwesenheitAm, schulungAm } from "../modules/einsatzsteuerung/logic.js";
 import { gehoertZuProjekt } from "../modules/projekte/logic.js";
 
@@ -324,11 +324,12 @@ export function bedarfsprognose({
       if (l) l.push(d); else docsJePerson.set(k, [d]);
     }
   }
-  const planbarCache = new Map(); const maSchluessel = new Map(mitarbeiter.map((ma) => [ma, { maId: text(ma.id), nk: namensSchluessel(ma.name) }])), frei = new Map();   // R3.4 perf : l'identité de chacun lue une fois ; congé/formation jugés une fois par (personne, jour), pas une fois par fonction
+  let ungeprueft = false; const planbarCache = new Map(); const maSchluessel = new Map(mitarbeiter.map((ma) => [ma, { maId: text(ma.id), nk: namensSchluessel(ma.name) }])), frei = new Map();   // R3.4 perf : l'identité de chacun lue une fois ; congé/formation jugés une fois par (personne, jour), pas une fois par fonction
   const planbarAm = (maId, code, datum, iso) => {
     const k = `${maId}|${code}|${iso}`;
     if (planbarCache.has(k)) return planbarCache.get(k);
     const r = maPlanbar(docsJePerson.get(maId) || [], dokumentTypen, [code], datum, sd, { maId }); const v = r.planbar || (hfAb && nurNichtGeprueft(r) ? UNSICHER.NACHWEIS_OFFEN : false);   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
+    if (v === UNSICHER.NACHWEIS_OFFEN) ungeprueft = true;
     planbarCache.set(k, v);
     return v;
   }; const scheinCache = new Map(); const schein1214 = (ma, maId, nk, code, t) => { const k = `${maId || nk}|${code}|${t.iso}`; if (!scheinCache.has(k)) scheinCache.set(k, scheinLage(qualis, ma, maId, code, t.datum, t.iso, docsJePerson.get(maId) || [], dokumentTypen)); return scheinCache.get(k); };
@@ -456,6 +457,7 @@ export function bedarfsprognose({
   // La prévision ne porte aucune trace du Datencenter aujourd'hui : il sert à
   // la Vorschau d'une échéance (la réception d'une pièce), pas au comptage
   // d'une capacité. On le dit plutôt que de laisser croire qu'il a été lu.
+  if (verwaltungLesestand()) stand.medizin = verwaltungLesestand(); else if (ungeprueft) stand.medizin = medizinLage();   // R8 (23.12.2026) : ce profil ne lit pas (ou pas encore) les Nachweise — « pas lu » n'est pas « manquant »
   stand.datencenterGelesen = Array.isArray(dokumente) ? true : false;
   return { zeilen, stand, horizont };
 }

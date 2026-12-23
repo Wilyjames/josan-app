@@ -1338,12 +1338,12 @@
      "auch": [
       "einsatzleiter (antwortet)"
      ],
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:425",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:426",
      "schutz": null,
      "nr": 2,
      "geste": "lohn.klaerungFragen",
      "titel_de": "Frage an die Einsatzleitung senden",
-     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:429",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:430",
      "schreibt": "Klaerungsfall (Frage) + Glocke an Einsatzleitung (im Repository)",
      "profil": "lohn",
      "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:142",
@@ -1357,24 +1357,24 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KlaerungTab.jsx:429",
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:430",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:415"
+      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:416"
      }
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:459",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:460",
      "schutz": null,
      "nr": 3,
      "geste": "lohn.klaerungGeklaert",
      "titel_de": "Entscheidung festhalten",
-     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:460",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:461",
      "schreibt": "Klaerungsfall status geklaert",
      "profil": "lohn",
      "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:142",
@@ -1388,24 +1388,24 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KlaerungTab.jsx:460",
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:461",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:445"
+      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:446"
      }
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:483",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:484",
      "schutz": "lohn.katalog.paie",
      "nr": 4,
      "geste": "lohn.klaerungFreigeben",
      "titel_de": "Fall fuer den Lohn freigeben (entsperrt den Monatsabschluss)",
-     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:492",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:493",
      "schreibt": "Klaerungsfall status fuer Lohn freigegeben",
      "profil": "lohn",
      "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:142",
@@ -1419,24 +1419,24 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KlaerungTab.jsx:492",
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:493",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:482"
+      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:483"
      }
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:506",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:507",
      "schutz": "lohn.buero.pflichtgrund",
      "nr": 5,
      "geste": "lohn.klaerungVerwerfen",
      "titel_de": "Fall verwerfen / wieder oeffnen / Freigabe zuruecknehmen (Pflichtgrund)",
-     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:518",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:519",
      "schreibt": "Klaerungsfall (verworfen / zurueckgenommen)",
      "profil": "lohn",
      "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:126",
@@ -1450,7 +1450,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KlaerungTab.jsx:584",
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:585",
       "4": null,
       "5": null
      },
@@ -1994,7 +1994,7 @@
    "id": "rw.klaerung.frist",
    "art": "nie_gelesen",
    "regler": "Frist eines Klaerungsfalls",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:278",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:279",
    "anschluss_de": "Die Frist wird nur als 'ueberfaellig' angezeigt; kein Code erinnert. Als Regler: Stufe 1 = Glocke bei Ablauf an die Einsatzleitung."
   }
  ],
@@ -2089,7 +2089,7 @@
    "quelle": "D4",
    "eintrag": "notifications.erledigteAufraeumen importiert ../lohn/klaerung.js (Glocken der Lohn-Klaerung)",
    "ablauf": "DL.lohn.klaerungsfall",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:429"
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:430"
   },
   {
    "quelle": "D5bis",
@@ -2290,28 +2290,28 @@
   },
   {
    "id": "lohn.klaerungFragen",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:429",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:430",
    "schreibt": "Klaerungsfall (Frage) + Glocke an Einsatzleitung (im Repository)",
    "profil": "lohn",
    "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:142"
   },
   {
    "id": "lohn.klaerungGeklaert",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:460",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:461",
    "schreibt": "Klaerungsfall status geklaert",
    "profil": "lohn",
    "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:142"
   },
   {
    "id": "lohn.klaerungFreigeben",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:492",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:493",
    "schreibt": "Klaerungsfall status fuer Lohn freigegeben",
    "profil": "lohn",
    "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:142"
   },
   {
    "id": "lohn.klaerungVerwerfen",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:518",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:519",
    "schreibt": "Klaerungsfall (verworfen / zurueckgenommen)",
    "profil": "lohn",
    "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:126"

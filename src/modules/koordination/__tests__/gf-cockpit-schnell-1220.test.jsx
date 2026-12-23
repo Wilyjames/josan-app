@@ -108,7 +108,10 @@ describe("① AN = AUS : chiffres et écran égaux (empreintes seulement)", () =
 const SRC = readFileSync(fileURLToPath(new URL("../components/GfCockpit.jsx", import.meta.url)), "utf8");
 describe("② le useMemo neuf dépend de tout ce que l'appel lit", () => {
   it("chaque nom lu par jahrRechnen est dans les dépendances de jahrVorab", () => {
-    const ruf = SRC.match(/const jahrRechnen = \(\) => firmenErgebnis\(\{([^\n]*?)\}\);/);
+    const ruf = SRC.match(/const jahrRechnen = \(\) => jahrPlatz\(jahrSchluessel, \(\) => firmenErgebnis\(\{([^\n]*?)\}\)\); const jahrBereit/);
+    const platz = SRC.match(/const jahrSchluessel = \[([^\n]*?)\]; const jahrRechnen/);   // 23.12 : la place partagée (geldGeteilt1223.js) est rangée par tout ce que l'appel lit
+    expect(platz, "place partagée").toBeTruthy();
+    const stueck = SRC.match(/\(\) => firmenErgebnisSchritte\(\{([^\n]*?)\}\)\); const jahrVorab/); expect(stueck && stueck[1], "en étapes : les mêmes entrées, au caractère près").toBe(ruf[1]);
     const deps = SRC.match(/const jahrVorab = useMemo\([\s\S]*?\}, \[([^\]]*)\]\);/);
     expect(ruf, "appel jahrRechnen").toBeTruthy(); expect(deps, "deps jahrVorab").toBeTruthy();
     const liste = deps[1].split(",").map((s) => s.trim());
@@ -122,6 +125,8 @@ describe("② le useMemo neuf dépend de tout ce que l'appel lit", () => {
     gelesen.delete("st"); for (const f of ["st.alleKosten", "st.zuordnungen", "st.einstellungen", "st.echterKraftstoff"]) expect(liste, f).toContain(f);   // st : les mêmes champs que le grand useMemo
     expect(gelesen.size).toBeGreaterThan(10);
     for (const n of gelesen) expect(liste, `dépendance manquante : ${n}`).toContain(n);
+    const teile = platz[1].split(",").map((x) => x.trim().replace(/^ankerTag\((.*)\)$/, "$1")); expect(platz[1]).toContain("...stTeile(st)");
+    for (const n of gelesen) expect(teile, `clé de la place : ${n}`).toContain(n);
     expect(liste).toContain("schnell");
   });
   it("le grand useMemo dépend de jahrVorab", () => {

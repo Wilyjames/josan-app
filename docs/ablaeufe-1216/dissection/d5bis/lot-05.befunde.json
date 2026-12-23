@@ -477,7 +477,7 @@
       "ereignis": {
         "art": "app_eingabe",
         "text_de": "Leitung wählt Frist-Varianten oder abwesende Büros im Regler",
-        "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:251"
+        "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:252"
       },
       "erkennung": {
         "heute": "keine (manuell im Regler)",
@@ -499,8 +499,8 @@
             "master",
             "Büro (Übung)"
           ],
-          "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:381",
-          "schirm": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:324",
+          "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:382",
+          "schirm": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:325",
           "stufen": {
             "1": "Simulation zeigt heute/simuliert",
             "2": "Ergebnis als Vorschlag",
@@ -509,16 +509,16 @@
             "5": "Regler ohne Wirkung"
           },
           "ausfuehrung": {
-            "1": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:253",
-            "2": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:316",
-            "3": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:258",
+            "1": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:254",
+            "2": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:317",
+            "3": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:259",
             "4": null,
             "5": null
           },
           "regler": {
             "wo": "keiner",
             "ebene": "keine",
-            "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:255"
+            "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:256"
           },
           "schutz": "uebungswelt_regler"
         },
@@ -532,8 +532,8 @@
           "auch": [
             "master"
           ],
-          "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:325",
-          "schirm": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400",
+          "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:326",
+          "schirm": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:401",
           "stufen": {
             "1": "Regler ohne Wirkung",
             "2": "Regler ohne Wirkung",
@@ -544,14 +544,14 @@
           "ausfuehrung": {
             "1": null,
             "2": null,
-            "3": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:261",
+            "3": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:262",
             "4": null,
             "5": null
           },
           "regler": {
             "wo": "keiner",
             "ebene": "keine",
-            "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400"
+            "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:401"
           },
           "schutz": "uebungswelt_regler"
         }
@@ -607,7 +607,7 @@
       "id": "autonomie.stufe.leitstand",
       "art": "nie_gelesen",
       "regler": "Stufe 1–5 je Katalogzeile (zwilling_autonomie_setzen)",
-      "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:430",
+      "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:431",
       "anschluss_de": "Im Lot 05 liest kein Verhalten die Stufe: Leitstand-Optionen und Regelkreis-Aktionen navigieren auf jeder Stufe gleich; Stufe vor option() lesen und ab 3/4 ausführen"
     }
   ],
@@ -725,28 +725,28 @@
       "beleg": "src/modules/zwillingRegler/etape7/stand.js:67",
       "schreibt": "RPC zwilling_regler_soll_setzen + Verlauf",
       "profil": "chefin",
-      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:289"
+      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:290"
     },
     {
       "id": "regler.autonomieSetzen",
       "beleg": "src/modules/zwillingRegler/etape7/stand.js:72",
       "schreibt": "RPC zwilling_autonomie_setzen (Stufe je Katalogzeile) + Verlauf",
       "profil": "chefin",
-      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:427"
+      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:428"
     },
     {
       "id": "regler.szenarioSpeichern",
       "beleg": "src/modules/zwillingRegler/etape7/stand.js:78",
       "schreibt": "RPC zwilling_szenario_speichern",
       "profil": "chefin",
-      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:381"
+      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:382"
     },
     {
       "id": "regler.szenarioAnnehmen",
       "beleg": "src/modules/zwillingRegler/etape7/stand.js:83",
       "schreibt": "RPC zwilling_szenario_annehmen",
       "profil": "chefin",
-      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400"
+      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:401"
     },
     {
       "id": "regler.szenarioUebernehmen",
@@ -760,7 +760,7 @@
       "beleg": "src/modules/zwillingRegler/etape7/stand.js:95",
       "schreibt": "RPC zwilling_szenario_verwerfen",
       "profil": "chefin",
-      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:399"
+      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400"
     },
     {
       "id": "kette.sollSetzen",

@@ -1,22 +1,22 @@
 {
  "fichiers": {
   "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx": {
-   "lignes": 157,
+   "lignes": 158,
    "tranches": [
     [
      1,
      48,
-     "Kopf und Imports; Wochen-Balken (12 Wochen fristgerecht gegen Soll, rein Anzeige); Komponente ZielDetailPremium liest P.ziel(modell) beim Mount, Skelett/Fehlerzustand mit refusText; schreibt nichts."
+     "Kopf und Imports; Wochen-Balken (12 Wochen fristgerecht gegen Soll, rein Anzeige); Komponente ZielDetailPremium liest P.ziel(modell) beim Mount, Skelett/Fehlerzustand mit refusText; schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      49,
-     78,
-     "Berechnet Ist/Soll/Gap, Trend und besten Hebel; simulieren ruft P.vorschau('frist'); speichern ruft P.speichern(art frist, modus training|entwurf) und bei Übernehmen P.annehmen(id) — schreibt Fristen der Ablaufschritte über die Regler-RPCs (Profil laut darf_regeln, Leitung); sollSetzen ruft P.sollSetzen({objektiv,wert}), null = wieder ableiten."
+     79,
+     "Berechnet Ist/Soll/Gap, Trend und besten Hebel; simulieren ruft P.vorschau('frist'); speichern ruft P.speichern(art frist, modus training|entwurf) und bei Übernehmen P.annehmen(id) — schreibt Fristen der Ablaufschritte über die Regler-RPCs (Profil laut darf_regeln, Leitung); sollSetzen ruft P.sollSetzen({objektiv,wert}), null = wieder ableiten. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     79,
-     157,
-     "Render: Held mit Ist/Gap, Kennzahlen Soll/Erreichbar/Tendenz/Stellschrauben, Soll-Feld nur wenn darf, Varianten je Schritt-Frist mit Rejeu-Quote, Durchspielen/Übung/Übernehmen-Knöpfe (Übernehmen nur wenn darf). Kein Autonomie-Niveau wird hier gelesen; Frist-Regler wirkt nur über Server-Annahme."
+     80,
+     158,
+     "Render: Held mit Ist/Gap, Kennzahlen Soll/Erreichbar/Tendenz/Stellschrauben, Soll-Feld nur wenn darf, Varianten je Schritt-Frist mit Rejeu-Quote, Durchspielen/Übung/Übernehmen-Knöpfe (Übernehmen nur wenn darf). Kein Autonomie-Niveau wird hier gelesen; Frist-Regler wirkt nur über Server-Annahme. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -166,27 +166,27 @@
    ]
   },
   "src/modules/zwillingRegler/selbst/SelbstWahl.jsx": {
-   "lignes": 164,
+   "lignes": 165,
    "tranches": [
     [
      1,
      40,
-     "Kopf und Imports (selbst.js, stufe5An, lesbar/katalogSatz unter hotfix chiffres_regler_1215), eager-Glob lädt alle src/modules/*/autopilot*/selbst.js (Zusatzschalter-Registrierung); CSS-String der Karte zsw — Darstellung. · Nachgelesen 22.12 (Diff seit e11eeda2b2): C2-GARDES-RETRAIT-4 p6 (4e7f47e2ff) : SELBST_TEXT heisst lokal T0, die Seite liest T = selbstText() und SELBST_BEREICHE = selbstBereiche() (Schlüssel AUS : wie gestern) ; dieselben Aufrufe P.setzen, kein neuer, Zeilen verschoben (+1)."
+     "Kopf und Imports (selbst.js, stufe5An, lesbar/katalogSatz unter hotfix chiffres_regler_1215), eager-Glob lädt alle src/modules/*/autopilot*/selbst.js (Zusatzschalter-Registrierung); CSS-String der Karte zsw — Darstellung. · Nachgelesen 22.12 (Diff seit e11eeda2b2): C2-GARDES-RETRAIT-4 p6 (4e7f47e2ff) : SELBST_TEXT heisst lokal T0, die Seite liest T = selbstText() und SELBST_BEREICHE = selbstBereiche() (Schlüssel AUS : wie gestern) ; dieselben Aufrufe P.setzen, kein neuer, Zeilen verschoben (+1). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      41,
-     80,
-     "Wahl: fünf Stufenknöpfe (SELBST_STUFEN), Stufe 5 gesperrt solange stufe5An() falsch ('noch nicht freigegeben'), optional 'Wie überall'-Knopf (null = global folgen); Zusatz: Fenster-Schalter lesen/setzen per s.lesen/s.setzen (Geschäftsführung, ein Klick). · Nachgelesen 22.12 (Diff seit e11eeda2b2): C2-GARDES-RETRAIT-4 p6 (4e7f47e2ff) : SELBST_TEXT heisst lokal T0, die Seite liest T = selbstText() und SELBST_BEREICHE = selbstBereiche() (Schlüssel AUS : wie gestern) ; dieselben Aufrufe P.setzen, kein neuer, Zeilen verschoben (+1)."
+     81,
+     "Wahl: fünf Stufenknöpfe (SELBST_STUFEN), Stufe 5 gesperrt solange stufe5An() falsch ('noch nicht freigegeben'), optional 'Wie überall'-Knopf (null = global folgen); Zusatz: Fenster-Schalter lesen/setzen per s.lesen/s.setzen (Geschäftsführung, ein Klick). · Nachgelesen 22.12 (Diff seit e11eeda2b2): C2-GARDES-RETRAIT-4 p6 (4e7f47e2ff) : SELBST_TEXT heisst lokal T0, die Seite liest T = selbstText() und SELBST_BEREICHE = selbstBereiche() (Schlüssel AUS : wie gestern) ; dieselben Aufrufe P.setzen, kein neuer, Zeilen verschoben (+1). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     81,
-     126,
+     82,
+     127,
      "SelbstWahl: nur wenn selbstAn (Hauptschalter zwilling:autopilot_1214); liest P.lesen (zwilling_selbststaendigkeit_lesen), optional P.heute (netz_automatik_heute); darf = d.darf && !nurLesen; ja() schreibt P.setzen({stufe}) globale Stufe; bereichJa schreibt P.setzen({stufe, bereich}) je Bereich über zwilling_selbststaendigkeit_setzen. · Nachgelesen 22.12 (Diff seit e11eeda2b2): C2-GARDES-RETRAIT-4 p6 (4e7f47e2ff) : SELBST_TEXT heisst lokal T0, die Seite liest T = selbstText() und SELBST_BEREICHE = selbstBereiche() (Schlüssel AUS : wie gestern) ; dieselben Aufrufe P.setzen, kein neuer, Zeilen verschoben (+1)."
     ],
     [
-     127,
-     164,
-     "Render: Titel, Stufenwahl, Vorschau-Satz (allein/nach Ja/bleiben bei dir + Katalogsatz), Ja-Knopf nur für darf (sonst 'Nur die Geschäftsführung'), fester Hinweis Lohn immer Stufe 1, Zusatzschalter-Liste, aufklappbare Bereiche mit eigener Stufe ('Wie überall' außer projekte)."
+     128,
+     165,
+     "Render: Titel, Stufenwahl, Vorschau-Satz (allein/nach Ja/bleiben bei dir + Katalogsatz), Ja-Knopf nur für darf (sonst 'Nur die Geschäftsführung'), fester Hinweis Lohn immer Stufe 1, Zusatzschalter-Liste, aufklappbare Bereiche mit eigener Stufe ('Wie überall' außer projekte). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -246,7 +246,7 @@
     [
      1,
      50,
-     "Schalter zwilling:stufe5_1213, Marke, REFUS5-Texte je Fehlercode (55000 aus, 42501 Recht, 22023, 23514 braucht Schwelle und Stufe 4, 23P01 zu wenig Verlauf); echtesRpc, tor; verlauf() schreibt logEreignis domaene system (Client-Journal, Fehler verschluckt)."
+     "Schalter zwilling:stufe5_1213, Marke, REFUS5-Texte je Fehlercode (55000 aus, 42501 Recht, 22023, 23514 braucht Schwelle und Stufe 4, 23P01 zu wenig Verlauf); echtesRpc, tor; verlauf() schreibt logEreignis domaene system (Client-Journal, Fehler verschluckt). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      51,
@@ -301,7 +301,7 @@
     [
      1,
      45,
-     "REFUS-Texte (55000 aus, 42501 nur Geschäftsführung/Admin setzt Soll, 22023); sollLesen = RPC zwilling_soll_lesen; sollSetzen schreibt RPC zwilling_soll_setzen(p_ziel,p_geste,p_wert,p_einheit,p_abgeleitet) und Client-Journal logEreignis zwilling_soll — einziger Schreibweg dieser Datei, Profil Geschäftsführung/master laut Refus 42501. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "REFUS-Texte (55000 aus, 42501 nur Geschäftsführung/Admin setzt Soll, 22023); sollLesen = RPC zwilling_soll_lesen; sollSetzen schreibt RPC zwilling_soll_setzen(p_ziel,p_geste,p_wert,p_einheit,p_abgeleitet) und Client-Journal logEreignis zwilling_soll — einziger Schreibweg dieser Datei, Profil Geschäftsführung/master laut Refus 42501. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      46,
@@ -541,12 +541,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx": {
-   "lignes": 16,
+   "lignes": 18,
    "tranches": [
     [
      1,
-     16,
-     "FahrgemeinschaftZwillingPanel: unter modul_verhalten fahrgemeinschaftBefund aus Wochen, Fahrgemeinschaften, Vorschlägen; Aktion öffnet nur Reiter Vorschläge (setSeg) — Anzeige, kein Schreiben."
+     18,
+     "FahrgemeinschaftZwillingPanel: unter modul_verhalten fahrgemeinschaftBefund aus Wochen, Fahrgemeinschaften, Vorschlägen; Aktion öffnet nur Reiter Vorschläge (setSeg) — Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -581,7 +581,7 @@
     [
      1,
      44,
-     "FuhrparkZwillingPanel (Schalter modul_verhalten, Views fzliste…fzversicherung): Geste uebernehmen = Rückfrage 'Fahrzeugvorschlag übernehmen?', Kollisionsprüfung zuordnungPeriodeFehler, periodeGrundKlaeren, dann fp.zuordnenPeriode (schreibt Fahrzeugzuordnung mit akteur, Profil mit Fuhrpark-Schreibrecht, nurLesen sperrt) — Stufe 3 fest ohne Regler; fuhrparkLage/fuhrparkBefund, flotteTuev1215; Geld-Views an FuhrparkGeldPanel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "FuhrparkZwillingPanel (Schalter modul_verhalten, Views fzliste…fzversicherung): Geste uebernehmen = Rückfrage 'Fahrzeugvorschlag übernehmen?', Kollisionsprüfung zuordnungPeriodeFehler, periodeGrundKlaeren, dann fp.zuordnenPeriode (schreibt Fahrzeugzuordnung mit akteur, Profil mit Fuhrpark-Schreibrecht, nurLesen sperrt) — Stufe 3 fest ohne Regler; fuhrparkLage/fuhrparkBefund, flotteTuev1215; Geld-Views an FuhrparkGeldPanel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -636,7 +636,7 @@
     [
      1,
      31,
-     "Kopf Kraftstoff (Betrag nur im Leitstand für Profil kraftstoff und in der eigenen Anfrage des Mitarbeiters); LeitstandInnen liest useVerbrauchsWochen, echterVerbrauch je Fahrzeug, Lexoffice-Zahl → kraftstoffBefund. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Kopf Kraftstoff (Betrag nur im Leitstand für Profil kraftstoff und in der eigenen Anfrage des Mitarbeiters); LeitstandInnen liest useVerbrauchsWochen, echterVerbrauch je Fahrzeug, Lexoffice-Zahl → kraftstoffBefund. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      32,
@@ -661,17 +661,17 @@
     [
      1,
      39,
-     "LnZwillingPanel: lnBefund aus Woche und allen Wochen, Geste anmahnen = mgmt.anmahnen() des LN-Management-Schirms (schreibt Mahnung, nur auf Klick, darf vom Host) — Stufe 3 fest; LnPostfachPanel: erwartete LN der letzten 42 Tage aus lnManagementListe — Anzeige."
+     "LnZwillingPanel: lnBefund aus Woche und allen Wochen, Geste anmahnen = mgmt.anmahnen() des LN-Management-Schirms (schreibt Mahnung, nur auf Klick, darf vom Host) — Stufe 3 fest; LnPostfachPanel: erwartete LN der letzten 42 Tage aus lnManagementListe — Anzeige. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/zwillingRegler/verhalten/MaterialZwilling.jsx": {
-   "lignes": 28,
+   "lignes": 29,
    "tranches": [
     [
      1,
-     28,
-     "MaterialZwillingPanel: Lagerinventar (lagerInventar, materialVerlauf) und offene Rückgaben aus Funktionen des Material-Schirms, Schichten des Plans → materialBefund; zuSeg nur Navigation — Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     29,
+     "MaterialZwillingPanel: Lagerinventar (lagerInventar, materialVerlauf) und offene Rückgaben aus Funktionen des Material-Schirms, Schichten des Plans → materialBefund; zuSeg nur Navigation — Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -706,21 +706,21 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/PersonalZwilling.jsx": {
-   "lignes": 117,
+   "lignes": 121,
    "tranches": [
     [
      1,
-     52,
-     "Kopf Personal (Personalakte-Views und Stammdaten, Schalter modul_verhalten); Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planEinsaetze flacht Schichten ab; naechsteWoche; ANSICHT-Tabelle; personalView fällt auf dokumente zurück."
+     56,
+     "Kopf Personal (Personalakte-Views und Stammdaten, Schalter modul_verhalten); Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planEinsaetze flacht Schichten ab; naechsteWoche; ANSICHT-Tabelle; personalView fällt auf dokumente zurück. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     53,
-     101,
+     57,
+     105,
      "Nachweise (nachweisBefund/psaBefund, Medizin nur wenn med), Unterweisungen, Urlaub (liest state:antraege), Bestätigungen (useUnbestaetigt, useBestaetigungRisiko, Sprung in Akte); PersonalZwilling wählt nach View — reine Anzeige, kein Schreiben."
     ],
     [
-     102,
-     117,
+     106,
+     121,
      "StammInnen/StammZwilling: stammBefund aus Stammdaten, Plan, Qualis, Dokumenten und Funktionen — Anzeige."
     ]
    ]
@@ -791,12 +791,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/UnterkunftZwilling.jsx": {
-   "lignes": 29,
+   "lignes": 30,
    "tranches": [
     [
      1,
-     29,
-     "Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planSchichten flacht Plan ab; UnterkunftZwillingPanel: unterkunftBefund aus Unterkünften und Schichten, Aktion öffnet Haus — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     30,
+     "Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planSchichten flacht Plan ab; UnterkunftZwillingPanel: unterkunftBefund aus Unterkünften und Schichten, Aktion öffnet Haus — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -836,32 +836,32 @@
     [
      1,
      34,
-     "Kopf gemeinsames Panel der Verhaltensregeln (Schalter modul_verhalten; Befund-Form titel/sub/zahlen/zeilen/aktion/ruhig); ZVH_RUHIG_CSS — Darstellung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Kopf gemeinsames Panel der Verhaltensregeln (Schalter modul_verhalten; Befund-Form titel/sub/zahlen/zeilen/aktion/ruhig); ZVH_RUHIG_CSS — Darstellung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      35,
      80,
-     "Ruhig-Zeile (calm oder Fehler), Fehlergrenze Fang (Abgleich nicht verfügbar), Zeilen mit Warum-Details und GrundKnoepfe; Aktion: Knopf ruft a.los() des Befunds (Fehler verschluckt) — der einzige Auslöser aller Befund-Gesten, immer Klick, nie automatisch."
+     "Ruhig-Zeile (calm oder Fehler), Fehlergrenze Fang (Abgleich nicht verfügbar), Zeilen mit Warum-Details und GrundKnoepfe; Aktion: Knopf ruft a.los() des Befunds (Fehler verschluckt) — der einzige Auslöser aller Befund-Gesten, immer Klick, nie automatisch. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      81,
      131,
-     "Ansicht: Kurzzeile EinsatzRuhig unter kurz1215, sonst Ruhig oder volles Panel in EntlastenFalte mit Aktion, Kennzahlen (ZahlenKnoepfe), Zeilen; Rechner fängt Rechenfehler; ZwillingBefund gibt null bei AUS/nicht bereit; TAGE_KURZ — kein Autonomie-Niveau wird gelesen, alle Gesten fest Stufe 3. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Ansicht: Kurzzeile EinsatzRuhig unter kurz1215, sonst Ruhig oder volles Panel in EntlastenFalte mit Aktion, Kennzahlen (ZahlenKnoepfe), Zeilen; Rechner fängt Rechenfehler; ZwillingBefund gibt null bei AUS/nicht bereit; TAGE_KURZ — kein Autonomie-Niveau wird gelesen, alle Gesten fest Stufe 3. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/zwillingRegler/verhalten/abdeckungBefund1214.js": {
-   "lignes": 131,
+   "lignes": 132,
    "tranches": [
     [
      1,
      46,
-     "Kopf hotfix:abdeckung_1214; funktionKlar (Funktionsname mit Sigle), AUSNAHME_WORT_1214, UNSICHER_WORT_1214, nachZahl — Texte."
+     "Kopf hotfix:abdeckung_1214; funktionKlar (Funktionsname mit Sigle), AUSNAHME_WORT_1214, UNSICHER_WORT_1214, nachZahl — Texte. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      47,
-     131,
-     "abdeckungBefund1214: nicht gemessen wenn Plan/Stammdaten fehlen; je Woche Bedarf, Verfügbar, sicherer Mangel, unsicher mit Gründen, Knöpfe 'Es fehlen: n × Funktion' öffnen die KW; Kacheln Schichttage ohne Person, Wochen mit Lücken, Personen ohne Rückmeldung (Liste); Aktion öffnet erste Lücke im Plan — pure Funktion, nur Navigation."
+     132,
+     "abdeckungBefund1214: nicht gemessen wenn Plan/Stammdaten fehlen; je Woche Bedarf, Verfügbar, sicherer Mangel, unsicher mit Gründen, Knöpfe 'Es fehlen: n × Funktion' öffnen die KW; Kacheln Schichttage ohne Person, Wochen mit Lücken, Personen ohne Rückmeldung (Liste); Aktion öffnet erste Lücke im Plan — pure Funktion, nur Navigation. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -906,31 +906,31 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/appZwilling.js": {
-   "lignes": 326,
+   "lignes": 327,
    "tranches": [
     [
      1,
      31,
-     "Kopf Gruppe App (plan, antr, bilanz; pure Logik); Imports tauschImpakt, funktionsSchluessel, zusatzZusammenfassen/weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet), antraege-Logik, DROLE_LABEL, hfAbdeckungAn; Hilfen und ORDNUNG."
+     "Kopf Gruppe App (plan, antr, bilanz; pure Logik); Imports tauschImpakt, funktionsSchluessel, zusatzZusammenfassen/weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet), antraege-Logik, DROLE_LABEL, hfAbdeckungAn; Hilfen und ORDNUNG. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      32,
-     120,
-     "abdeckungBefund (unter hotfix:abdeckung_1214 an abdeckungBefund1214 delegiert): Bedarf gegen einsetzbare Personen je Woche, fehlende Quellen genannt, Aktion öffnet KW; ausfallZellen: Plan-Zellen, deren Person laut abwesend(ma, iso) fehlt (max 3, ohne Motiv); ausfallBefund leitet auf Server-Vorschläge — Anzeige."
+     121,
+     "abdeckungBefund (unter hotfix:abdeckung_1214 an abdeckungBefund1214 delegiert): Bedarf gegen einsetzbare Personen je Woche, fehlende Quellen genannt, Aktion öffnet KW; ausfallZellen: Plan-Zellen, deren Person laut abwesend(ma, iso) fehlt (max 3, ohne Motiv); ausfallBefund leitet auf Server-Vorschläge — Anzeige. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     121,
-     162,
+     122,
+     163,
      "tauschSchicht findet Schicht eines Tauschantrags im Plan (weekTag/block/pi/tag); fruehereSchichten zählt frühere Schichten der Person auf der Baustelle; isoAus; profilListe — pure Hilfen."
     ],
     [
-     163,
-     251,
+     164,
+     252,
      "antrBefund: offene Tausch-Anträge prüfen Qualifikation (Funktion, maPlanbar-Nachweise), Einweisung (Zusatz des Tages, frühere Schichten), Wirkung (tauschImpakt); Vorschuss zeigt nur entscheidendes Profil (antragEntscheider), nie Betrag — 'bleibt in der Lohnbuchhaltung' (Schutz Lohn); keine Entscheidung, nur Information vor der Entscheidung."
     ],
     [
-     252,
-     326,
+     253,
+     327,
      "sidAusFall, vorDerSchicht; verhindertBefund: Fälle der Momentaufnahme, die per Geste vor Schichtbeginn geschlossen wurden, zählen als verhinderte Stunden (jede Schicht einmal), später/ohne Schicht getrennt; ohne Recht Josan-Bilanz nur Hinweis — Messung, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -951,7 +951,7 @@
     [
      142,
      218,
-     "istMinuten (liest r.abrechnung.minuten = Abrechnung des Lohn-Managers, Lohnnähe, Lohn — D-LOHN), istFakten über befundKarte, checkinFakten (vor Ort/unterwegs/ohne), tagesFakten des Tages: Schichten je Baustelle, Konstat, LN, Ist, Check-in; nicht gelesen = nicht gemessen."
+     "istMinuten (liest r.abrechnung.minuten = Abrechnung des Lohn-Managers, Lohnnähe, Lohn — D-LOHN), istFakten über befundKarte, checkinFakten (vor Ort/unterwegs/ohne), tagesFakten des Tages: Schichten je Baustelle, Konstat, LN, Ist, Check-in; nicht gelesen = nicht gemessen. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      219,
@@ -1111,7 +1111,7 @@
     [
      113,
      168,
-     "ZUSATZ_JE_VIEW (unbest: abwesenheit_ersatz, aushang_vor_schicht mit Host-Beweisen), IMPAKT_JE_VIEW (plan_senden, bestaetigung, tausch), Texte OHNE_BAND, HANDELN_GEPLANT (führt nichts nach Autonomiestufe aus), ANTWORTEN halb — Konstanten der Matrix."
+     "ZUSATZ_JE_VIEW (unbest: abwesenheit_ersatz, aushang_vor_schicht mit Host-Beweisen), IMPAKT_JE_VIEW (plan_senden, bestaetigung, tausch), Texte OHNE_BAND, HANDELN_GEPLANT (führt nichts nach Autonomiestufe aus), ANTWORTEN halb — Konstanten der Matrix. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      169,
@@ -1121,12 +1121,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js": {
-   "lignes": 87,
+   "lignes": 100,
    "tranches": [
     [
      1,
-     87,
-     "fahrgemeinschaftBefund: bestätigte/Problem-Gruppen der nächsten 14 Tage mit Absagen oder nicht mehr eingeplanten Personen (fgPlanGeaendert) → neu zusammensetzen, übrige Mitfahrer als 'zu informieren' genannt, Ersatz-Vorschlag gleicher Tag/Baustelle; offene Vorschläge nach km-Ersparnis; Aktion nur 'Zu den Vorschlägen' — es wird niemand informiert, nichts geschrieben (Stufe 1/2). · Nachgelesen 19.12d (Diff seit 884df560b8): E2 fix:namen_ohne_id_1219 (AUS : comme hier) : l'affichage d'une personne sans nom dit « eine Person », jamais une maId ; l'appariement garde nameVon. Aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     100,
+     "fahrgemeinschaftBefund: bestätigte/Problem-Gruppen der nächsten 14 Tage mit Absagen oder nicht mehr eingeplanten Personen (fgPlanGeaendert) → neu zusammensetzen, übrige Mitfahrer als 'zu informieren' genannt, Ersatz-Vorschlag gleicher Tag/Baustelle; offene Vorschläge nach km-Ersparnis; Aktion nur 'Zu den Vorschlägen' — es wird niemand informiert, nichts geschrieben (Stufe 1/2). · Nachgelesen 19.12d (Diff seit 884df560b8): E2 fix:namen_ohne_id_1219 (AUS : comme hier) : l'affichage d'une personne sans nom dit « eine Person », jamais une maId ; l'appariement garde nameVon. Aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1151,7 +1151,7 @@
     [
      150,
      204,
-     "fzPostfachBefund: geplante Fahrzeuge ohne Fahrzeugschein/Versicherung im Postfach (rot), Rechnung ohne Kfz-Kosten in 14 Tagen (orange), neue Eingänge 7 Tage — Hinweise ('Erfassen unter Kfz-Kosten'), keine Erfassung durch den Zwilling. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "fzPostfachBefund: geplante Fahrzeuge ohne Fahrzeugschein/Versicherung im Postfach (rot), Rechnung ohne Kfz-Kosten in 14 Tagen (orange), neue Eingänge 7 Tage — Hinweise ('Erfassen unter Kfz-Kosten'), keine Erfassung durch den Zwilling. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1161,17 +1161,17 @@
     [
      1,
      52,
-     "Kopf Fuhrpark (Fahrzeug aus Plan, TÜV/Führerschein gegen künftige Schichten, Schaden macht Fahrzeug unverfügbar; pure); FZ_MOTIVE mit schaden/versicherung; montageAb 8 Wochen; offeneSchaeden (Panne/Unfall nicht erledigt); versicherungBis. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Kopf Fuhrpark (Fahrzeug aus Plan, TÜV/Führerschein gegen künftige Schichten, Schaden macht Fahrzeug unverfügbar; pure); FZ_MOTIVE mit schaden/versicherung; montageAb 8 Wochen; offeneSchaeden (Panne/Unfall nicht erledigt); versicherungBis. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      53,
      91,
-     "fuhrparkLage: fahrzeugBedarf (planBedarf) über 8 Wochen, Fahrzeug mit offenem Schaden als werkstatt behandelt, Motive schaden/versicherung ergänzt, je Tag ein freies Fahrzeug nur einmal vorgeschlagen — Rechnung, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "fuhrparkLage: fahrzeugBedarf (planBedarf) über 8 Wochen, Fahrzeug mit offenem Schaden als werkstatt behandelt, Motive schaden/versicherung ergänzt, je Tag ein freies Fahrzeug nur einmal vorgeschlagen — Rechnung, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      92,
      151,
-     "fuhrparkBefund: Sicht je View (Führerschein, TÜV, Versicherung, Schaden), Zeilen mit Grund und Vorschlag; Aktion 'Vorschlag übernehmen' ruft uebernehmen(erst, vorschlag) = zuordnenPeriode des Hosts, gesperrt bei Nur-Lese (darf) — Stufe 3 fest per Klick; fuhrparkBefund1215 Hotfix-Hülle. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "fuhrparkBefund: Sicht je View (Führerschein, TÜV, Versicherung, Schaden), Zeilen mit Grund und Vorschlag; Aktion 'Vorschlag übernehmen' ruft uebernehmen(erst, vorschlag) = zuordnenPeriode des Hosts, gesperrt bei Nur-Lese (darf) — Stufe 3 fest per Klick; fuhrparkBefund1215 Hotfix-Hülle. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1211,12 +1211,12 @@
     [
      164,
      219,
-     "kostenBis; wirtschaftBefund: Erlös/Kosten je Einsatztag, Prognose Gewinn und Marge 8 Wochen, Minus rot, Lohn nicht hinterlegt als info, ohneLohn-Hinweis für Profile ohne Lohnsicht; wirtschaftBefund1215-Hülle — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "kostenBis; wirtschaftBefund: Erlös/Kosten je Einsatztag, Prognose Gewinn und Marge 8 Wochen, Minus rot, Lohn nicht hinterlegt als info, ohneLohn-Hinweis für Profile ohne Lohnsicht; wirtschaftBefund1215-Hülle — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      220,
      287,
-     "defizitUrsache (Erlös je Tag <80 % des Schnitts oder Kostenposten >5 Pkt. über Schnitt, sonst Einsatz); defizitBefund: Baustellen im Minus mit Ursache, ohne Erlös, ohne Lohn — Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "defizitUrsache (Erlös je Tag <80 % des Schnitts oder Kostenposten >5 Pkt. über Schnitt, sonst Einsatz); defizitBefund: Baustellen im Minus mit Ursache, ohne Erlös, ohne Lohn — Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }

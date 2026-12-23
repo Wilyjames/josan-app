@@ -40,7 +40,7 @@ describe("pastille du Kasten", () => {
     _readFromFuerBank({ [NACHTRAG_TRACKER_SCHALTER]: "an" });
     queryClient.setQueryData(WOCHENPLAN_PROJEKTE_QK, [P1]);
     const el = tief(EinsatzProjektChip, { block: b, d: 0, drole: "master" });
-    expect(el.type).toBe("button"); expect(el.props["data-art"]).toBe("los"); expect(el.props.children).toBe("📁 Strecke Erfunden · Los Los 011");
+    expect(el.type).toBe("button"); expect(el.props["data-art"]).toBe("los"); expect(el.props.children).toBe("📁 Strecke Erfunden · Los 011");
     el.props.onClick();
     expect(ziel.zuSchirm).toHaveBeenCalledWith("projekte", "projekt:p1", { extra: { oeffnen: "nachtraege", losId: "los_9002" } });
   });
@@ -49,7 +49,7 @@ describe("pastille du Kasten", () => {
     queryClient.setQueryData(WOCHENPLAN_PROJEKTE_QK, [P1, P2]);
     const el = tief(EinsatzProjektChip, { block: b, d: 1, drole: "master" });
     expect(el.type).toBe("span"); expect(el.props["data-art"]).toBe("mehrdeutig"); expect(el.props.onClick).toBeUndefined();
-    expect(el.props.children).toContain("Strecke Erfunden · Los Los 010"); expect(el.props.children).toContain("Zweite · Los Los 020");
+    expect(el.props.children).toContain("Strecke Erfunden · Los 010"); expect(el.props.children).toContain("Zweite · Los 020");
   });
   it("AN + droit, sans projet, ou liste pas encore lue : rien", () => {
     _readFromFuerBank({ [NACHTRAG_TRACKER_SCHALTER]: "an" });

@@ -13,7 +13,7 @@
 //  aucune heure, aucun montant. Pas encore lue : `undefined` (la règle se tait). Lecture refusée ou tombée : `null` — la
 //  règle dit « nicht gemessen », jamais un silence (DOK, 14.12 : un profil LN qui ne lit pas le Zeitbefund doit le voir).
 // ============================================================
-import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
+import { geplanteSchicht } from "../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";   // VITESSE 23.12 (Z4) : une semaine inchangée ne se redéplie plus (cache du 03.11, copie par lecteur)
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 export { ZEITBEFUND_LN_SCHALTER, ZEITBEFUND_LN_REGEL, zeitbefundLnAn } from "./zeitbefundLnRegel1214.js";

@@ -30,10 +30,10 @@
 //  qu'ils appartiennent à l'un de ses six espaces, et les règles qu'aucun
 //  espace ne range. Un rangement qui cache son reste est un rangement qui ment.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState, useSyncExternalStore } from "react"; import { zustandAbonnieren, zustandVersion } from "../../zwillingZustand/zustand.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
 import { tt } from "../../../i18n.js";
 import { regelVon } from "../../../lib/entscheidungen.js";
-import { qmLage } from "../qmLage.js"; import { QmRisikoPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
+import { qmLage } from "../qmLage.js"; import { qmInfoAn, qmPunkte, qmSatz } from "../qmInfo.js"; import { InfoListe } from "../../gemeinsam/info/InfoZeile.jsx"; import { QmRisikoPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 //  SIM5 O1, 23.10.2026 — (9) et (12) du train 4, sous extension ecrite
 //  (8aff7d93a : ce fichier m est ouvert POUR LE SEUL bouton « Nachfassen »).
 //
@@ -59,7 +59,7 @@ const ZEICHEN = { blitz: "⚡", kette: "⛓", info: "ℹ" }; /* un fait du serve
     <li className={`qmu-f qmu-${e.schwere || "info"}`} data-anker="qm.fakt"
       data-regel={e.regel} data-entscheidung={e.id} data-such-key={qmSchluessel(e)}>
       <span className="qmu-f-ic" aria-hidden="true">{ZEICHEN[e.ic] || e.ic}</span>
-      <span className="qmu-f-t">{tt(e.text)}</span>
+      <span className="qmu-f-t">{tt(e.text)}{(e.zusammen || []).map((x) => <span key={x.id} data-anker="qm.fakt.zusammen">{" · "}{tt(x.text)}</span>)}</span>
       {e.anzahl != null && e.anzahl > 1
         ? <span className="qmu-z" data-anker="qm.fakt.anzahl">{e.anzahl}</span>
         : null}
@@ -319,9 +319,12 @@ function NachfassUrlaub({ profil, antraege = null }) {
   );
 }
 
+/** A2-TERRAIN 1223 : gemessen, aber bei einem anderen Profil — das ist kein « nichts offen ». Nur die Zahl, keine Person. */
+const BeiAnderen = ({ n }) => (n ? <p className="qmu-leer" data-anker="qm.bei-anderen"><b>{n}</b> {tt(n === 1 ? "Fall liegt bei einem anderen Profil, nicht bei dir." : "Fälle liegen bei anderen Profilen, nicht bei dir.")}</p> : null);
+
 export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
   anfragen = null, antraege = null, parcours = null }) {
-  const kennzahlenAn = parcours === null ? auditParcoursAn() : !!parcours;const lage = useMemo(() => qmLage(welt, { profil }), [welt, profil]);   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
+  const kennzahlenAn = parcours === null ? auditParcoursAn() : !!parcours;const stand = useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion); const lage = useMemo(() => qmLage(welt, { profil, stand }), [welt, profil, stand]);   /* A2 1223 : la file du serveur arrive après l'écran ; sans abonnement il gardait la première lecture */   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
 
   return (
     <div className="qmu" data-anker="qm.schirm"><SucheKopf modulId="qm" quellen={suchQuellen} views={["qmcockpit"]} view="qmcockpit" label={tt("QM-Übersicht durchsuchen")} platzhalter={tt("Fakt, Baustelle, Person oder Raum suchen")} kurz={tt("QM durchsuchen")} />
@@ -341,7 +344,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
             <span>{tt("nicht gemessen")}</span>
           </div>
           : null}
-      </header><QmRisikoPanel welt={welt} profil={profil} oeffnen={typeof onGehZu === "function" ? () => onGehZu("abweichungen") : null} />{/* Z1 F5b (13.12) : Kontrollen nach Risiko (AUS : rien) */}
+      </header>{lage && qmInfoAn() && <section data-anker="qm.lage-zuerst"><p data-testid="qm-lage-satz"><b>{tt(qmSatz(lage))}</b></p><InfoListe punkte={qmPunkte(lage)} leer="" oeffnen={typeof onGehZu === "function" ? (z) => onGehZu(z.e.ziel, z.e) : null} /></section>}<QmRisikoPanel welt={welt} profil={profil} oeffnen={typeof onGehZu === "function" ? () => onGehZu("abweichungen") : null} />{/* Z1 F5b (13.12) : Kontrollen nach Risiko (AUS : rien) */}
 
       {!lage
         ? <div className="qmu-stumm" data-anker="qm.ungelesen">
@@ -386,8 +389,8 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                     ? <ul className="qmu-liste qmu-phase-top">
                       <Fakt e={p.dringend} onGehZu={onGehZu} />
                     </ul>
-                    : <p className="qmu-leer" data-anker="qm.phase.leer">
-                      {tt("Gelesen: in dieser Phase steht nichts offen.")}</p>}
+                    : p.beiAnderen ? null : <p className="qmu-leer" data-anker="qm.phase.leer">
+                      {tt(oderLuecke("Gelesen: in dieser Phase steht nichts offen."))}</p>}<BeiAnderen n={p.beiAnderen} />
                   {p.raeume.length
                     ? <div className="qmu-phase-raeume" data-anker="qm.phase.raeume">
                       {p.raeume.map((r) => (
@@ -453,8 +456,8 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                       : r.eigeneStumme.length
                         ? <p className="qmu-leer" data-anker="qm.raum.ungelesen">
                           {tt("Nicht gelesen: die Quellen dieses Raums haben nicht geantwortet.")}</p>
-                        : <p className="qmu-leer" data-anker="qm.raum.leer">
-                          {tt("Gelesen: in diesem Raum steht nichts offen.")}</p>}
+                        : r.beiAnderen ? null : <p className="qmu-leer" data-anker="qm.raum.leer">
+                          {tt(oderLuecke("Gelesen: in diesem Raum steht nichts offen."))}</p>}<BeiAnderen n={r.beiAnderen} />
                   {(r.nimmtStumme ? r.stumm : r.eigeneStumme).length
                     ? <div className="qmu-stumm" data-anker="qm.raum.stumm-liste">
                       <span className="qmu-stumm-t">{tt("Quellen ohne Antwort")}</span>

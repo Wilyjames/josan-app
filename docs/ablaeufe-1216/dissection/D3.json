@@ -2775,11 +2775,11 @@
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.tankbelegDirektLoeschen (src/modules/dateien/components/BaustellenPostfach.jsx:1492)",
+    "kraftstoff.tankbelegDirektLoeschen (src/modules/dateien/components/BaustellenPostfach.jsx:1493)",
     "kraftstoff.doppelbelegFreigeben — refus doublon au Leitstand (src/modules/kraftstoff/repository.js:3774)"
    ],
    "profil": "lnb",
-   "recht": "src/lib/roles.js:1338 (dateien) via torWache je src/modules/kraftstoff/repository.js:3183 ; écran DARF_TANK src/modules/dateien/components/BaustellenPostfach.jsx:87 (master, chefin, teamleiter, kraftstoff, lnb) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; libération sur place : darfDoppelbelegFreigeben (src/modules/dateien/components/BaustellenPostfach.jsx:1713)",
+   "recht": "src/lib/roles.js:1338 (dateien) via torWache je src/modules/kraftstoff/repository.js:3183 ; écran DARF_TANK src/modules/dateien/components/BaustellenPostfach.jsx:87 (master, chefin, teamleiter, kraftstoff, lnb) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; libération sur place : darfDoppelbelegFreigeben (src/modules/dateien/components/BaustellenPostfach.jsx:1714)",
    "peutAussi": [
     "master",
     "chefin",
@@ -2842,8 +2842,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:1492",
-    "komponente": "BaustellenPostfach (confirmation « Ja, Beleg löschen », appel src/modules/dateien/components/BaustellenPostfach.jsx:1212)",
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:1493",
+    "komponente": "BaustellenPostfach (confirmation « Ja, Beleg löschen », appel src/modules/dateien/components/BaustellenPostfach.jsx:1213)",
     "knopf_de": "Tankbeleg entfernen"
    },
    "ausloeser": "klick",
@@ -3600,7 +3600,7 @@
     "src/modules/kraftstoff/components/VerbrauchWoche.jsx:255",
     "src/modules/kraftstoff/components/VerbrauchWoche.jsx:257"
    ],
-   "zweifel": "Destinataires KS_SCHAETZ_EMPFAENGER = [kraftstoff] (src/modules/kraftstoff/verbrauchSchaetzung.js:465).",
+   "zweifel": "Destinataires KS_SCHAETZ_EMPFAENGER = [kraftstoff] (src/modules/kraftstoff/verbrauchSchaetzung.js:468).",
    "modul": "kraftstoff",
    "quelle": null
   },
@@ -4685,7 +4685,7 @@
     "src/modules/material/components/MaterialMaBereich.jsx:377",
     "src/modules/material/components/MaterialMaBereich.jsx:413"
    ],
-   "zweifel": "Trois boutons : « Alles annehmen » (src/modules/material/components/MaterialMaBereich.jsx:342-349), « Teilannahme bestätigen » (src/modules/material/components/MaterialMaBereich.jsx:352-390), « Ablehnen » (src/modules/material/components/MaterialMaBereich.jsx:391-423). Autre écran MA : src/modules/maB3/MaterialMa.jsx:417 (MaterialBlattUebergabe). La RPC ne part qu'en mode équipe hors démo et si uebergabeTuerAn (src/modules/material/repository.js:1382).",
+   "zweifel": "Trois boutons : « Alles annehmen » (src/modules/material/components/MaterialMaBereich.jsx:342-349), « Teilannahme bestätigen » (src/modules/material/components/MaterialMaBereich.jsx:352-390), « Ablehnen » (src/modules/material/components/MaterialMaBereich.jsx:391-423). Autre écran MA : src/modules/maB3/MaterialMa.jsx:421 (MaterialBlattUebergabe). La RPC ne part qu'en mode équipe hors démo et si uebergabeTuerAn (src/modules/material/repository.js:1382).",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2925 (corps src/modules/material/repository.js:1256)",
    "quelle": "materialRepository.uebergabeBestaetigen"
@@ -4808,7 +4808,7 @@
    ],
    "zweifel": "Le rattrapage tourne dans la session de celui qui lit (en pratique le MA qui avait déposé la Rückgabe hors réseau).",
    "modul": "material",
-   "definition_note": "src/modules/material/rueckgabeTuer.js:79 (ausstehendeSenden) + src/modules/material/rueckgabeTuer.js:250 (rueckgabenNachholenBeimOeffnen)",
+   "definition_note": "src/modules/material/rueckgabeTuer.js:79 (ausstehendeSenden) + src/modules/material/rueckgabeTuer.js:254 (rueckgabenNachholenBeimOeffnen)",
    "quelle": null
   },
   {
@@ -9388,7 +9388,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/unterkunft/components/UkProbleme.jsx:40",
+    "datei": "src/modules/unterkunft/components/UkProbleme.jsx:41",
     "komponente": "UkProbleme",
     "knopf_de": "▶ Übernehmen"
    },
@@ -9441,7 +9441,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/unterkunft/components/UkProbleme.jsx:30",
+    "datei": "src/modules/unterkunft/components/UkProbleme.jsx:31",
     "komponente": "UkProbleme",
     "knopf_de": "✓ Erledigt"
    },
@@ -15719,8 +15719,8 @@
   },
   {
    "fundstellen": [
-    "src/modules/unterkunft/components/UnterkunftBedarf.jsx:214",
-    "src/modules/unterkunft/components/UnterkunftBedarf.jsx:224"
+    "src/modules/unterkunft/components/UnterkunftBedarf.jsx:222",
+    "src/modules/unterkunft/components/UnterkunftBedarf.jsx:232"
    ],
    "raison": "Set local de sélection (gewaehlt) : cocher/décocher une personne, puis vider ce qui a été attribué. État d'écran, aucune écriture.",
    "teil": "unterkunft"

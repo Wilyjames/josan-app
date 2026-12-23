@@ -3,14 +3,14 @@
 // nachlesen (15 s / 60 s / 180 s) ; gelingt es, ist das Band weg ; fällt es
 // weiter, bleibt es (dann ist es wahr). Kein Netz : nur Doubles.
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen, _leseFehlerVergessen, NACHLESEN_MS } from "../lib/leseFehler.js";
+import { leseFehlerRelesenSetzen, leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen, _leseFehlerVergessen, NACHLESEN_MS } from "../lib/leseFehler.js";
 import { quelleFehltListe } from "../lib/kvEigen.js";
 
 const KEYS = ["plan:praesenz:09.11-15.11.26", "state:warueck", "state:planungsfaelle", "state:erinner"];
 
 describe("hotfix 13.11 — Quelle fehlt : selbst nachlesen", () => {
   beforeEach(() => { vi.useFakeTimers(); _leseFehlerVergessen(); });
-  afterEach(() => { _leseFehlerVergessen(); leseFehlerLeserSetzen(null); vi.useRealTimers(); });
+  afterEach(() => { _leseFehlerVergessen(); leseFehlerLeserSetzen(null); leseFehlerRelesenSetzen(null); vi.useRealTimers(); });
 
   it("eine gefallene Startlesung verschwindet, sobald das Nachlesen gelingt", async () => {
     const gelesen = [];
@@ -31,6 +31,15 @@ describe("hotfix 13.11 — Quelle fehlt : selbst nachlesen", () => {
     expect(quelleFehltListe()).toContain("state:warueck");
     await vi.advanceTimersByTimeAsync(600000);
     expect(n).toBe(3);
+  });
+
+  it("MA-3 23.12 : ist nachgelesen, holt die App die Schlüssel auf den Schirm — einmal, zusammen ; fällt es weiter, nicht", async () => {
+    const relesen = vi.fn(async () => {}); leseFehlerRelesenSetzen(relesen); let gut = false;
+    leseFehlerLeserSetzen(async (k) => { if (gut) leseFehlerFrei(k); else leseFehlerMelden(k, new Error("timeout")); return null; });
+    for (const k of ["state:conf", "state:conf2"]) leseFehlerMelden(k, new Error("timeout"));
+    await vi.advanceTimersByTimeAsync(NACHLESEN_MS[0] + 500); expect(relesen).not.toHaveBeenCalled();
+    gut = true; await vi.advanceTimersByTimeAsync(NACHLESEN_MS[1] + 500);
+    expect(relesen).toHaveBeenCalledTimes(1); expect([...relesen.mock.calls[0][0]].sort()).toEqual(["state:conf", "state:conf2"]);
   });
 
   it("ohne Ausfall wird nichts nachgelesen", async () => {

@@ -11,7 +11,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
 import { heuteIso } from "../../lib/dates.js";
-import { geheZu } from "./geheZu.js";
+import { geheZu } from "./geheZu.js"; import { zwillingNeuAn } from "../zwillingNeu/kern/schalter.js"; import MaSeiteTor from "../zwillingNeu/mein/MaSeiteTor.jsx";
 import { kontenAusCache, kontenMerken } from "../../lib/kontenCache.js";
 import { ketteBauen } from "./kette.js";
 import { useZwillingQuellen, maAusStamm } from "./quellen.js"; import { maKetteOhneLohnwort } from "./maWortfilter.js"; import { maZwillingSichtbarAn } from "./schalter.js"; import { einStandAn } from "./beiDir1222.js"; import { EinStandKopf } from "./EinStand1222.jsx"; import { maLaedt, maChip } from "../../lib/hotfixChiffresZwilling1215.js"; import { maMindestensAn, maGefallen, mindWert } from "../../lib/hotfixMaMindestens1216.js"; import { ficheUngelesen, nullChip, nullZahl } from "../../lib/fixNullStatt01218.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-07 ; AUS : les pastilles d'hier)
@@ -139,9 +139,11 @@ export function MeinStand({ daten, meId, name, onZu = null, quellenOverride = nu
   const kette = useMemo(() => ketteBauen({ ma, heute: heuteIso(), sicht: "ma", quellen }), [ma, quellen]);
   // PLAN 22.12 (AU-4.2c) : une cloche non lue n'est pas une tâche (sa pastille la compte) : jamais « Du bist dran » hors du compte commun
   const ein = einStandAn(), sicht = useMemo(() => (ein ? { ...kette, bereiche: kette.bereiche.map((b) => (b.bereich === "glocken" ? { ...b, faeden: b.faeden.map((f) => ({ ...f, am: null, wer: null })) } : b)) } : kette), [ein, kette]);
-  return <ZwillingMaDarstellung kette={sicht} sicht="ma" titel={titel} einStand={ein ? <EinStandKopf meId={meId} onZu={onZu} /> : null}
+  const gestern = <ZwillingMaDarstellung kette={sicht} sicht="ma" titel={titel} einStand={ein ? <EinStandKopf meId={meId} onZu={onZu} /> : null}
     satz="Alles, was gerade über dich läuft: wer dran ist, seit wann, und der nächste Schritt."
     onGeste={(z) => { if (onZu) onZu(); geheZu(z); }} />;
+  // Z1 (23.12, clé zwilling:nach_planspiel_1223) : d'abord ce qui l'attend ; la vue d'hier reste un clic plus loin. AUS, ou sans la liste commune de Heute : elle seule.
+  return ein && zwillingNeuAn() ? <MaSeiteTor kette={sicht} daten={daten} meId={meId} name={name} onZu={onZu} jetzt={jetzt} weiteres={() => gestern} /> : gestern;
 }
 
 /** La liste des comptes : celle que l'écran des Stammdaten a déjà lue (60 s), sinon la porte existante admin-accounts. */

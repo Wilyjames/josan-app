@@ -1,9 +1,10 @@
 import { bandFolgen, bandUnten } from '../band.js'
+import { Werte, packe, auspacke } from '../texte.js'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import fs from 'node:fs'
 import vm from 'node:vm'
 import zlib from 'node:zlib'
-import { letzteNeu, codeHolen, packen } from '../letzte.js'
+import { letzteNeu, codeHolen, packen, FORM } from '../letzte.js'
 import { vonSeite, bloeckeVon, startFehlt, START_BRAUCHT, STUECKE, SEITE } from '../protokoll.js'
 import { sagen } from '../sagen.js'
 import { horchen, tabellenAufteilen, ALLES, RUHE_MS, FENSTER_MS, NETZ_MS, STUMM_MS, VOLL_MS, ZWILLING_MS, KANAL_MS, ANLAUF_MS } from '../horchen.js'
@@ -86,7 +87,11 @@ describe('letzte Lesung', () => {
     await l().ablegen({ ...x, nichtGelesen: [zu, { was: 'Wochenplan' }] }); expect(sb.rpc).not.toHaveBeenCalled()
     await l().ablegen({ ...x, nichtGelesen: [zu] }); expect(sb.rpc).toHaveBeenCalledTimes(1); const y = await l().holen(); expect(y.nichtGelesen).toEqual([zu]); expect(y.d3).toBe(x.d3); expect(y.gelesen).toBe(11000)
   })
-  it('Code der Seite: nur aus echtem JSON (die App als Ersatzseite zählt nicht)', async () => { const r = (typ, j) => async () => ({ ok: true, headers: { get: () => typ }, json: async () => j }); expect(await codeHolen(r('application/json', { code: '0a1b2c3d' }))).toBe('0a1b2c3d'); expect(await codeHolen(r('text/html', {}))).toBe(null); expect(await codeHolen(r('application/json', { code: '<x>' }))).toBe(null) })
+  it('gefragt und abgelegt wird unter der FORM, nicht unter dem Code der Seite: eine Lesung alter Form kommt nie zurück ; der Name passt in die Tür der Datenbank', async () => {
+    const gefragt = [], sb = { from: () => ({ select: () => ({ like: (_s, m) => ({ in: async () => { gefragt.push(m); return { data: [], error: null } } }) }) }), rpc: vi.fn(async () => ({ data: { ok: true }, error: null })) }, code = () => codeHolen(async () => ({ ok: true, headers: { get: () => 'application/json' }, json: async () => ({ code: 'f4cacc33' }) }))
+    const l = letzteNeu(sb, { code, jetzt: () => 0 }); await l.holen(); await l.ablegen({ gelesen: 1, d1: '{}', d2: '{}', d3: '{}', nichtGelesen: [] }); expect(gefragt).toEqual([FORM + '.*']); expect(sb.rpc.mock.calls[0][1].p_fassung).toBe(FORM); expect(FORM).toMatch(/^[A-Za-z0-9-]{1,30}$/); expect(FORM).not.toBe('f4cacc33')
+  })
+  it('Code der Seite: nur aus echtem JSON (die App als Ersatzseite zählt nicht)', async () => { const r = (typ, j) => async () => ({ ok: true, headers: { get: () => typ }, json: async () => j }); expect(await codeHolen(r('application/json', { code: '0a1b2c3d' }))).toBe(FORM); expect(await codeHolen(r('text/html', {}))).toBe(null); expect(await codeHolen(r('application/json', { code: '<x>' }))).toBe(null) })
 })
 
 describe('antrieb', () => {
@@ -142,6 +147,14 @@ describe('bühne', () => {
     const W = welt({ letzte: L }); await W.B.los(); expect(W.b()).toMatchObject({ phase: 'laden', src: SEITE + '?n=1' }); expect(W.A.wecken).not.toHaveBeenCalled(); expect(W.post).toEqual([]); W.G.fortschritt(1, 2); expect(W.b().anteil).toBe(0); W.von('bereit'); expect(W.post.map((d) => d.art)).toEqual(['puls', 'stand']); expect(W.post[1]).toEqual({ von: 'josan-app', art: 'stand', quelle: 'letzte', gelesen: '1970-01-01T00:00:11.000Z', d1: 'a', d2: 'b', d3: L3('gf'), nichtGelesen: [] })
     expect(W.HO).toBeUndefined(); W.von('gezeigt'); expect(W.A.wecken).toHaveBeenCalledTimes(1); await vi.advanceTimersByTimeAsync(0); expect(W.HO).toBeDefined(); expect(W.b().phase).toBe('seite'); W.pass(voll(), 50000); const s = W.art('stand').at(-1); expect(s).toMatchObject({ quelle: 'direkt', gelesen: '1970-01-01T00:00:50.000Z' }); expect(JSON.stringify(s)).not.toContain('geheim'); expect(JSON.parse(s.d1)).toEqual({ x: 1, t: '1.250,50 € offen' }); expect(Object.keys(JSON.parse(s.d3)).sort()).toEqual(['betr', 'bew', 'einst', 'ged', 'kern', 'kom', 'profil', 'zeit']); expect(W.art('autopilot').at(-1)).toMatchObject({ lesung: { gelesen: 50000 }, mensch: { darf: true } })
     W.pass(voll(2), 60000, [{ was: 'Motoren' }]); const t = W.art('stand').at(-1); expect(Object.keys(t).filter((k) => /^d\d$/.test(k))).toEqual(['d1']); expect(t.nichtGelesen).toEqual([{ was: 'Motoren' }]); W.B.stop(); expect(W.H.stop).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
+  })
+  it('aus dem Worker kommen die Blöcke als Text: die Seite bekommt Zeichen für Zeichen dasselbe, mit und ohne Recht auf Beträge, auch wenn ein Stück fehlt', async () => {
+    const welten = [['ganz', () => {}], ['ohne ged und kom', (m) => { m.delete('Z_ged'); m.delete('Z_kom') }], ['einst zu', (m) => m.set('Z_einst', null)], ['entschieden', (m) => m.set('ENTSCHIEDEN', { a: ['5,00 €'] })], ['andere Liste', (m) => { m.delete('Z_bew'); m.set('D1', { ma: [{ n: 'B' }], bs: [], o: [] }) }]]
+    for (const k of ['gf', 'el']) for (const [name, f] of welten) {
+      const d1 = { x: 1, ma: [{ n: 'A „x“' }], bs: [{ n: 'BS 1', weg: undefined }], o: [{ a: 'v', n: 'Bus' }], t: '1.250,50 € offen' }, erst = voll(); erst.set('D1', d1).set('Z_profil', { liste: [['gf', 1]] }); const dann = new Map(erst); f(dann)
+      const lauf = async (form) => { const W = welt({ k, wer: `${k} ${name} ${form}` }); await W.B.los(); W.von('bereit'); const M = new Werte(); for (const [i, m] of [erst, dann].entries()) { if (form) for (const n of [...M.keys()]) if (!m.has(n)) M.delete(n); if (form) for (const [n, w] of m) M.set(n, auspacke(packe(n, w))); W.pass(form ? M : m, 50000 + i, m === dann ? [{ was: 'Motoren' }] : []) } W.B.stop(); return W.art('stand') }
+      const alt = await lauf(false), neu = await lauf(true); expect(neu, `${k} ${name}`).toEqual(alt); expect(alt).toHaveLength(2)
+    }
   })
   it('Server weg, Netz da: die alte Lesung behält ihre Uhrzeit, der Puls sagt „nicht verbunden“ NACH dem Stand, und sagt es wieder richtig, sobald gelesen ist', async () => {
     const W = welt(); await W.B.los(); W.von('bereit'); W.pass(voll(), 50000); W.von('gezeigt'); expect(W.art('puls').at(-1).verbunden).toBe(true)
@@ -209,8 +222,15 @@ describe('bühne', () => {
   it('jedes Paket sagt der Seite, wer davor sitzt', async () => {
     for (const k of ['gf', 'ad', 'kr', 'el']) { const W = welt({ k }); await W.B.los(); W.von('bereit'); W.pass(voll(), 5); expect(JSON.parse(W.art('stand')[0].d3).profil.ich).toMatchObject({ k, geld: k === 'gf' || k === 'ad', tank: k !== 'el' }); W.B.stop() }
   })
+  it('ohne Wochenplan öffnet die Stadt trotzdem ; eine gute Lesung ersetzt sie, sie selbst ersetzt keine gute und wird nie abgelegt', async () => {
+    const arm = () => { const w = voll(); w.delete('Z_kern'); w.set('D1', { x: 1, ohnePlan: 1 }); return w }
+    expect(startFehlt(arm())).toEqual(['Z_kern', 'Wochenplan'])
+    const W = welt(); await W.B.los(); W.von('bereit'); W.pass(arm(), 5); const n = W.art('stand').length; expect(n).toBeGreaterThan(0); expect(JSON.parse(W.art('stand').filter((x) => x.d1).at(-1).d1).ohnePlan).toBe(1); W.von('gezeigt'); expect(W.b().phase).toBe('seite'); expect(W.ablegen).not.toHaveBeenCalled()
+    W.pass(voll(2), 6); expect(JSON.parse(W.art('stand').filter((x) => x.d1).at(-1).d1).ohnePlan).toBeUndefined()
+    W.pass(arm(), 7); expect(W.art('stand').at(-1).gelesen).toBe('1970-01-01T00:00:00.006Z'); expect(JSON.parse(W.art('stand').filter((x) => x.d1).at(-1).d1).ohnePlan).toBeUndefined(); W.B.stop()
+  })
   it('fehlt etwas Nötiges: nichts gesendet, gesagt ; der nächste gute Durchgang öffnet doch ; fehlt es später, bleibt der Stand und nennt es', async () => {
-    const W = welt(), w = voll(); w.delete('Z_kern'); expect(startFehlt(w)).toEqual(['Z_kern']); await W.B.los(); W.von('bereit'); W.pass(w, 5); expect(W.art('stand')).toEqual([]); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'daten' }); expect(W.b().src).toBeTruthy(); W.pass(voll(), 6); expect(W.b().phase).toBe('laden'); W.von('gezeigt'); expect(W.b().phase).toBe('seite')
+    const W = welt(), w = voll(); w.delete('D2'); expect(startFehlt(w)).toEqual(['D2']); await W.B.los(); W.von('bereit'); W.pass(w, 5); expect(W.art('stand')).toEqual([]); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'daten' }); expect(W.b().src).toBeTruthy(); W.pass(voll(), 6); expect(W.b().phase).toBe('laden'); W.von('gezeigt'); expect(W.b().phase).toBe('seite')
     W.G.gib({ gelesen: null, werte: voll(), nichtGelesen: [{ was: 'Neue Daten' }], lesung: null }); expect(W.art('stand').at(-1)).toMatchObject({ gelesen: '1970-01-01T00:00:00.006Z', nichtGelesen: [{ was: 'Neue Daten' }] }); W.B.stop()
   })
   const ohne = (k, x) => { const w = voll(x); w.delete('Z_' + k); return w }, d3 = (W) => JSON.parse(W.art('stand').filter((x) => x.d3).at(-1).d3)

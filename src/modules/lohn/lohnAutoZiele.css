@@ -6,3 +6,16 @@
 @media (max-width: 820px) {
   .rf-lohn-auto .sec-act .mp button { min-width: var(--tap, 44px); }
 }
+
+/* A5 (23.12.2026) — « Lohn-Monat » auf Papier: eine Zeile bleibt auf einer Seite, der Name hat Platz,
+   die Pfeilspalte (nur Bildschirm) fällt weg, damit « Abgerechnet » nicht am Rand abgeschnitten wird. */
+@media print {
+  body:has(.rf-lohn-monat-alt) { page: quer; } /* A4 quer wie « Lohn (automatisch) » (@page quer: styles.js); am body, sonst folgt eine leere Seite */
+  .app-bg:has(.rf-lohn-monat) .jd-band-ende { display: none; } /* Abstand für das Josan-Band: auf Papier eine leere letzte Seite */
+  .rf-lohn-monat-alt table tr { break-inside: avoid; }
+  .rf-lohn-monat-alt .table-scroll { overflow: visible; }
+  .rf-lohn-monat-alt table { width: 100%; min-width: 0; }
+  .rf-lohn-monat-alt :is(.lm-row, .totrow2, thead tr) > :is(td, th):nth-child(8) { display: none; }
+  .rf-lohn-monat-alt :is(td, th) { padding-inline: 0.4em; }
+  .rf-lohn-monat-alt :is(td, th):first-child { width: 34%; }
+}

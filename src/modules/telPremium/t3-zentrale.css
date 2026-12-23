@@ -329,6 +329,67 @@
   }
   html[data-tel-premium] body:not(:has(.maapp)) .push-einladung :is(.push-einladung-ja, .push-einladung-spaeter) { min-height: var(--tp-ziel); }
 
+  /* ---- 6b · LA GLOCKE ET LES LISTES SONT UNE FEUILLE --------------------------------------------
+     Ordre du Chef (23.12., 19:20) : la NAVIGATION (le tiroir de gauche, `.side`) reste comme elle était. Aucune règle
+     de cette section ne la touche. La Glocke et la liste d'un champ viennent du bas, 88 % de haut au plus. */
+  html[data-tel-premium] .nbell-panel.nbell-panel.nbell-panel[data-gl2] {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 88dvh;
+    padding: var(--tp-s4) 0 env(safe-area-inset-bottom, 0rem);
+    border-width: 1px 0 0;
+    border-radius: var(--tp-r-gross) var(--tp-r-gross) 0 0;
+    box-shadow: 0 0 0 100vmax var(--tp-schleier);
+  }
+  html[data-tel-premium] .jw-blatt.jw-blatt:not(.jw-schwebt) {
+    max-height: 70dvh;
+    padding: var(--tp-s5) var(--tp-s2) calc(var(--tp-s3) + env(safe-area-inset-bottom, 0rem));
+    border: 0;
+    border-radius: var(--tp-r-gross) var(--tp-r-gross) 0 0;
+    background: var(--tp-flaeche);
+    box-shadow: 0 0 0 100vmax var(--tp-schleier);
+  }
+  html[data-tel-premium] .jw-blatt:not(.jw-schwebt) .jw-zeile {
+    min-height: 3rem;
+    padding: var(--tp-s2) var(--tp-s3);
+    border-radius: 0;
+    border-bottom: 1px solid var(--tp-linie-leise);
+    color: var(--tp-tinte);
+    font-size: var(--tp-fs-text);
+  }
+  html[data-tel-premium] .jw-blatt:not(.jw-schwebt) .jw-zeile:last-child { border-bottom: 0; }
+  html[data-tel-premium] .jw-blatt:not(.jw-schwebt) .jw-zeile.jw-an { background: var(--tp-gold-weich); font-weight: var(--tp-fw-titel); }
+  html[data-tel-premium] .jw-blatt:not(.jw-schwebt) .jw-zeile-t { white-space: normal; overflow-wrap: break-word; }
+  html[data-tel-premium] .jw-blatt:not(.jw-schwebt) .jw-haken { color: var(--tp-gold-text); }
+  /* rien sous 12 dans le Team (heure, compteur, titres de groupe) */
+  html[data-tel-premium] #komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] { --tp-fs-mini: 0.75rem; }
+  /* les menus ⋮ du Team : même feuille (les pièces jointes gardent leur grille au-dessus de la saisie) */
+  html[data-tel-premium] #komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop:not(.km-pop-anhang) {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 88dvh;
+    padding: var(--tp-s5) var(--tp-s2) calc(var(--tp-s3) + env(safe-area-inset-bottom, 0rem));
+    border: 0;
+    border-radius: var(--tp-r-gross) var(--tp-r-gross) 0 0;
+    box-shadow: 0 0 0 100vmax var(--tp-schleier);
+  }
+  html[data-tel-premium] #komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop:not(.km-pop-anhang) > button[role="menuitem"] { min-height: 3rem; }
+  html[data-tel-premium] #komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop:not(.km-pop-anhang)::before,
+  html[data-tel-premium] .nbell-panel[data-gl2]::before,
+  html[data-tel-premium] .jw-blatt:not(.jw-schwebt)::before {
+    content: "";
+    position: absolute;
+    top: var(--tp-s2);
+    left: 50%;
+    width: 2.5rem;
+    height: var(--tp-s1);
+    margin-left: -1.25rem;
+    border-radius: var(--tp-r-pille);
+    background: var(--tp-linie-stark);
+  }
+
   /* ---- 7 · MITTEILUNGEN, TODO, PFLICHTEN ---------------------------------------------------- */
   html[data-tel-premium] body:not(:has(.maapp)) .mz-zeile {
     grid-template-columns: 2.5rem minmax(0, 1fr) auto;
@@ -382,6 +443,18 @@
     background: var(--tp-flaeche);
     box-shadow: var(--tp-schatten);
   }
+
+  /* ---- 9b · NOMS LONGS (garde-fou CSS du 23.12., scène pleine) --------------------------------
+     « Heute im Einsatz » : les lignes avaient une hauteur fixe, le nom s'écrivait sur la Baustelle ;
+     Zahlen-Cockpit : « 2026 » à la verticale ; Verlauf : l'adresse lettre par lettre ; titres d'Aufgaben entiers. */
+  html[data-tel-premium] body:not(:has(.maapp)) .dispo-cockpit .drow.heute-zeile { grid-template-rows: none; row-gap: var(--tp-s1); align-items: start; padding-right: var(--tp-s2); }
+  html[data-tel-premium] body:not(:has(.maapp)) .shell .content .sec-h > .gf-periode.gf-periode { gap: 0; justify-content: space-between; }
+  html[data-tel-premium] body:not(:has(.maapp)) .sec-h > .gf-periode.gf-periode > :is(button, .tnum) { height: auto; margin: 0; white-space: nowrap; }
+  html[data-tel-premium] body:not(:has(.maapp)) .vlf-e-m > .kf-chip { flex-wrap: wrap; max-width: 100%; white-space: normal; }
+  html[data-tel-premium] body:not(:has(.maapp)) .vlf-e-m > .kf-chip > .vlf-wer-m { flex: 1 1 100%; margin-left: 0; font-size: var(--tp-fs-notiz); }
+  html[data-tel-premium] body:not(:has(.maapp)) .fp-typ { align-items: center; }
+  html[data-tel-premium] body:not(:has(.maapp)) .aufg-z-kopf > .aufg-z-titel { display: block; overflow: visible; }
+  html[data-tel-premium] body:not(:has(.maapp)) :is(.tpr-chip, .tbl) small { font-size: max(0.75rem, 0.85em); }
 
   /* ---- 10 · FOCUS VISIBLE sur les écrans de T3 ------------------------------------------- */
   html[data-tel-premium] body:not(:has(.maapp)) :is(.tb-modul, .tb-ablauf, .zpl-karte, .ncenter, .nav-faden, .side, .mz-zeile, [data-anker="todos"], .pfl-deckung, .dka-block, .fsearch-bar, [data-anker="lage.cockpit-metier"], [data-anker="auditmappe.kennzahlen"]) :is(a, button, input, textarea, [tabindex]):focus-visible,

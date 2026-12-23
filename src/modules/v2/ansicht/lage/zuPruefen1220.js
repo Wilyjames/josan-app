@@ -5,7 +5,7 @@
 //  Le classement est celui de versprechen.js `dienstStand` (concept:v2_versprechen_1219) :
 //   · verhindert (affiché « blockiert », comme avant) = nicht_moeglich ;
 //   · zu prüfen = zu_bestaetigen, et tout état non lu ou inconnu (avant : l'Einsatz ne tombait dans AUCUN groupe) ;
-//   · fragil = prêt, mais dépendant d'un point isolé (`einzelpunkte`) ; sans aucune mesure de ces points : « nicht gemessen » ;
+//   · fragil = prêt, mais dépendant d'un point isolé (`einzelpunkte`) ; sans aucune mesure de ces points, le groupe n'est pas montré (LAGE KLAR 23.12) ;
 //   · bereit = prêt sans point isolé.
 //  Chaque Einsatz reçoit `weg` (le chemin de résolution), en texte allemand, sans id technique ni nom.
 //  PUR : aucune horloge, aucune écriture, aucune paie.
@@ -46,7 +46,7 @@ export function wegText(v, stand) {
 
 /** Les Einsätze déjà ordonnés → les quatre groupes (ordre : le plus grave d'abord), chacun avec `gemessen`. */
 export function dienstGruppen(geordnet = []) {
-  const gemessen = geordnet.some((v) => Array.isArray(v.einzelpunkte));
+  const gemessen = !geordnet.length || geordnet.some((v) => Array.isArray(v.einzelpunkte));
   const mit = geordnet.map((v) => { const s = dienstStand(v, { einzelpunkte: liste(v.einzelpunkte) }).stand; return { s, v: { ...v, weg: wegText(v, s) } }; });
-  return DIENST_GRUPPEN.map((g) => ({ ...g, gemessen: g.key === "fragil" ? gemessen : true, eintraege: mit.filter((x) => x.s === g.stand).map((x) => x.v) }));
+  return DIENST_GRUPPEN.filter((g) => gemessen || g.key !== "fragil").map((g) => ({ ...g, gemessen: g.key === "fragil" ? gemessen : true, eintraege: mit.filter((x) => x.s === g.stand).map((x) => x.v) }));
 }

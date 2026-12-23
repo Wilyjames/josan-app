@@ -40,7 +40,7 @@ function ichVon(ich) {
 /** @param {{ heute?: string, gesten?: object, ich?: { kontoId, name, drole }, start?: Array, nurSchritte?: boolean }} props
  *   `start` : les étapes d'ouverture (bancs, rendu serveur) ; sinon lues par `gesten.meine`.
  *   `nurSchritte` (M3-AS, « Meine Aufgaben ») : la section seule, rien d'autre de monté. */
-export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN, ich: ichProp = null, start = null, nurSchritte = false } = {}) {
+export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN, ich: ichProp = null, start = null, nurSchritte = false, onGelesen = null } = {}) {
   const heute = heuteProp || heuteIso();
   const [ich] = useState(() => ichVon(ichProp));
   const [qv] = useState(() => qvLesenHier(ich.drole));   // M10 (03.12) : clé zwilling:qv2_entlastung_1203 ET profil Büro hors Leitung (le serveur filtre)
@@ -56,7 +56,7 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
   const [laeuft, setLaeuft] = useState(false);
   const [leseFehler, setLeseFehler] = useState(false);   // M3 audit-fix 08.12 (9) : mes étapes NON lues ≠ aucune étape
 
-  const heuteP = profilAn ? heute : null;   // PROFIL lot 1 : clé AUS → aucune dépendance de plus (le rechargement d'hier)
+  useEffect(() => { if (onGelesen) onGelesen(meineGelesen && !leseFehler ? schritte : null); }, [onGelesen, meineGelesen, leseFehler, schritte]);   /* A2 23.12 : la tête dit les mêmes étapes, sans deuxième lecture */ const heuteP = profilAn ? heute : null;   // PROFIL lot 1 : clé AUS → aucune dépendance de plus (le rechargement d'hier)
   const holen = useCallback(() => gesten.meine(profilAn ? { kontoId: ich.kontoId, rollen: rollenVon(ich), heute: heuteP } : { kontoId: ich.kontoId }), [gesten, ich, profilAn, heuteP]);   // PROFIL lot 1 (hier : { kontoId } seul)
   const uebernehmen = useCallback((r) => { setLeseFehler(!r || (r.fehler !== undefined && !Array.isArray(r.schritte))); setMeineGelesen(!!r && Array.isArray(r.schritte)); setSchritte(r && Array.isArray(r.schritte) ? r.schritte : []); if (profilAn) setImProfil(r && Array.isArray(r.imProfilErledigt) ? r.imProfilErledigt : []); }, [profilAn]);   // PROFIL lot 1 : useCallback (profilAn est constant : l'effet ne se rejoue pas)   // T11 : meineGelesen n'est lu que sous la clé AN (AUS : le rendu d'hier)
   useEffect(() => {

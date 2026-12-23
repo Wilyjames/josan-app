@@ -48,12 +48,13 @@
 .maapp .ma-c2-hote .mx-c2-body{--c:var(--tx-body);--c-s:var(--grund)}
 
 /* Champ date (DatumFeld de la maison, calque TT.MM.JJJJ) dans un .mx-fld de la feuille Krankmeldung : la boîte de la palette passe sur
-   l'enveloppe, le natif (mm/dd/yyyy du navigateur) reste transparent sous le calque. Même geste que .mx-prof-dat du Profil. */
+   l'enveloppe, le natif (mm/dd/yyyy du navigateur) reste transparent sous le calque. Même geste que .mx-prof-dat du Profil.
+   L'heure (ZeitFeld : « Wann » de « Arbeitsunfall melden ») est le même champ : sans ces règles, son texte natif restait peint sous le calque. */
 .maapp .ma-c2-hote .mx-fld .mx-c2-dat{width:100%;height:calc(var(--sp-7) - var(--sp-1)/2);box-sizing:border-box;border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--linie);background:var(--flaeche);font-size:var(--fs-lg);color:var(--tinte)}
-.maapp .ma-c2-hote .mx-fld .mx-c2-dat input[type=date]{position:absolute;inset:0;width:100%;height:100%;padding:0 var(--sp-3);box-sizing:border-box;border-radius:inherit;box-shadow:none;background:transparent;color:transparent}
-.maapp .ma-c2-hote .mx-fld .mx-c2-dat input[type=date]:focus{color:var(--tinte);box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--akzent)}
-.maapp .ma-c2-hote .mx-c2-dat .datum-anzeige{font-size:var(--fs-lg);color:var(--tinte)}
-.maapp .ma-c2-hote .mx-c2-dat.leer .datum-anzeige{color:var(--tx-muted)}
+.maapp .ma-c2-hote .mx-fld .mx-c2-dat input:is([type=date],[type=time]){position:absolute;inset:0;width:100%;height:100%;padding:0 var(--sp-3);box-sizing:border-box;border-radius:inherit;box-shadow:none;background:transparent;color:transparent}
+.maapp .ma-c2-hote .mx-fld .mx-c2-dat input:is([type=date],[type=time]):focus{color:var(--tinte);box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--akzent)}
+.maapp .ma-c2-hote .mx-c2-dat :is(.datum-anzeige,.zeit-anzeige){font-size:var(--fs-lg);color:var(--tinte)}
+.maapp .ma-c2-hote .mx-c2-dat.leer :is(.datum-anzeige,.zeit-anzeige){color:var(--tx-muted)}
 
 /* Sombre (constat k4 c1q) : la feuille ne flotte plus sur la page — voile plus dense par un jeton (--c2-scrim, part de --mx-nacht) et une
    surface qui se détache (un peu de --tinte dans --flaeche) avec un filet et l'ombre de la maison. Clair : le voile de la palette (38 %), inchangé. */
@@ -70,7 +71,7 @@
 .maapp .ma-c2-hote .mx-fld :is(input,textarea)[aria-invalid="true"]{box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--st-gefahr)}
 .maapp .ma-c2-hote .mx-fld :is(input,textarea)[aria-invalid="true"]:focus{box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--st-gefahr)}
 .maapp .ma-c2-hote .mx-fld .mx-c2-dat:has(input[aria-invalid="true"]){box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--st-gefahr)}
-.maapp .ma-c2-hote .mx-fld .mx-c2-dat input[type=date][aria-invalid="true"]{box-shadow:none}
+.maapp .ma-c2-hote .mx-fld .mx-c2-dat input:is([type=date],[type=time])[aria-invalid="true"]{box-shadow:none}
 /* FIX-TEAM 09.11 (Proprietaire, prod 390 : « l'en-tête est coupé en haut », « c'est ça ma maquette ? ») — team.html#ma (sh-h, sh-quick, qt) :
    ① la feuille défile tout entière (contenu ≈ 1040 px pour ≈ 570 visibles) : l'en-tête « Anträge & Belege » + × reste COLLÉ en haut (sticky, comme .sh-h de la
    maquette), il ne part plus sous le bord ; ② les tuiles « Häufig » sont les cartes teintées de la maquette (dégradé de leur couleur, icône pleine 44, texte à gauche). */

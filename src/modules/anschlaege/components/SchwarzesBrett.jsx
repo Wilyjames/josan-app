@@ -388,9 +388,9 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                       <span className="grow" />
                       {anfAusAushang && aushangAnforderungBezug(a.id) && <button data-anker="pm-aushang-anforderung" className="btn-ghost sm no-print"
                         title={tt("Anforderung an Mitarbeiter")} onClick={() => onAnforderung(aushangAnforderungBezug(a.id))}>{tt("Anforderung an Mitarbeiter")}</button>}
-                      {darfVerwalten && <button data-anker="pm-aushang-suivi" className="btn-ghost sm" title={tt("Bearbeiten")}
+                      {darfVerwalten && <button aria-label={tt("Bearbeiten")} data-anker="pm-aushang-suivi" className="btn-ghost sm" title={tt("Bearbeiten")}
                         onClick={() => bearbeitenStarten(a)}>✎</button>}
-                      {darfVerwalten && <button className="edp-del" title={tt("Löschen")} onClick={() => loeschen(a)}>{tt("×")}</button>}
+                      {darfVerwalten && <button aria-label={tt("Löschen")} className="edp-del" title={tt("Löschen")} onClick={() => loeschen(a)}>{tt("×")}</button>}
                     </div>
                     {/* Ce qui a été signé N'EST PAS ce qui est affiché : on le
                         dit, à côté du texte, et pas seulement au Verlauf. */}
@@ -490,7 +490,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                                pendant en thème sombre (couleur en dur retirée). */
                             ? <>
                                 <span className="wchip green">{tt("gelesen ✓")}</span>
-                                <button className="linkbtn" title={tt("Lesebestätigung zurücknehmen")}
+                                <button aria-label={tt("Lesebestätigung zurücknehmen")} className="linkbtn" title={tt("Lesebestätigung zurücknehmen")}
                                   onClick={() => zurueckziehen(a)}>↩</button>
                               </>
                             : <button className="linkbtn" onClick={() => lesen(a)}>{tt("gelesen & verstanden ✓")}</button>)}

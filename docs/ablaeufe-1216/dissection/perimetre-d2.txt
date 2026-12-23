@@ -58,6 +58,8 @@ src/modules/ln/anschreibenSperre.js
 src/modules/ln/arZentrale.js
 src/modules/ln/auditFix1208.js
 src/modules/ln/ausgabeRueckgabe.js
+src/modules/ln/boxDateien.js
+src/modules/ln/components/BoxDateienKnopf.jsx
 src/modules/ln/components/BoxKarte.jsx
 src/modules/ln/components/EintragKarte.jsx
 src/modules/ln/components/ErloesMehrfach.jsx
@@ -143,6 +145,7 @@ src/modules/ln/lnProjektPostfach.js
 src/modules/ln/lnQr.js
 src/modules/ln/lnStruktur.js
 src/modules/ln/lnTafelStand.js
+src/modules/ln/lnZahlen1223.js
 src/modules/ln/lnZentralePremium.js
 src/modules/ln/lnwSchliessen.js
 src/modules/ln/logic.js
@@ -187,6 +190,7 @@ src/modules/ln/vorabUrteil.js
 src/modules/ln/zeitbefundLn1214.js
 src/modules/ln/zeitbefundLnRegel1214.js
 src/modules/ln/zeitbefundZumLn1222.js
+src/modules/ln/zielZeigen.js
 src/modules/ln/zurUnterschrift.js
 src/modules/notation/antwortIdentitaet.js
 src/modules/notation/components/MaStellungnahme.jsx
@@ -196,6 +200,7 @@ src/modules/notation/hooks.js
 src/modules/notation/index.js
 src/modules/notation/logic.js
 src/modules/notation/repository.js
+src/modules/projekte/abrufDokumente.js
 src/modules/projekte/akteOrdnung.js
 src/modules/projekte/akteVerbundenWelt.js
 src/modules/projekte/akteVerlaufAbfrage.js
@@ -231,6 +236,7 @@ src/modules/projekte/components/ProjektLnModus.jsx
 src/modules/projekte/components/ProjektStammdaten.jsx
 src/modules/projekte/components/ProjektUnklar.jsx
 src/modules/projekte/components/ProjekteBereich.jsx
+src/modules/projekte/components/ProjekteLage.jsx
 src/modules/projekte/components/SollLvMatrix.jsx
 src/modules/projekte/components/TrackerAlarm.jsx
 src/modules/projekte/components/TrackerAntrag.jsx
@@ -253,6 +259,7 @@ src/modules/projekte/identitaet1222.js
 src/modules/projekte/kandidatenGruppen.js
 src/modules/projekte/kontrolleEntwurf.js
 src/modules/projekte/kontrolleErfassungSpeichern.js
+src/modules/projekte/lage1223.js
 src/modules/projekte/lnStandMassgeblich.js
 src/modules/projekte/lnVersand/LnVersandBadge.jsx
 src/modules/projekte/lnVersand/LnVersandLage.jsx
@@ -283,6 +290,8 @@ src/modules/projekte/lvWaechterSinn1214.js
 src/modules/projekte/machbarkeitPaar1215.jsx
 src/modules/projekte/nachtrag.js
 src/modules/projekte/nachtragAutor.js
+src/modules/projekte/nachtragGruppe1223.js
+src/modules/projekte/nachtragGruppeGeste1223.js
 src/modules/projekte/nachtragModell.js
 src/modules/projekte/nachtragModellSchirm.js
 src/modules/projekte/nachtragNummer.js
@@ -443,6 +452,7 @@ src/modules/projektierung/hinweisZiel.js
 src/modules/projektierung/kalkulation.js
 src/modules/projektierung/kiHilfe.js
 src/modules/projektierung/kontoEmail.js
+src/modules/projektierung/lage1223.js
 src/modules/projektierung/lageplan.js
 src/modules/projektierung/lageplanAblage.js
 src/modules/projektierung/lageplanAnsicht.js
@@ -598,6 +608,7 @@ src/modules/tagesbericht/components/StatusPuecke.jsx
 src/modules/tagesbericht/components/StatusSpiegel.jsx
 src/modules/tagesbericht/components/Stufe3VorschlagKarte.jsx
 src/modules/tagesbericht/components/TagEditor.jsx
+src/modules/tagesbericht/components/TagLage.jsx
 src/modules/tagesbericht/components/TagMarke.jsx
 src/modules/tagesbericht/components/TagesberichteTeam.jsx
 src/modules/tagesbericht/components/TeamCockpit.jsx
@@ -685,6 +696,7 @@ src/modules/tagesbericht/signale.js
 src/modules/tagesbericht/stammOps.js
 src/modules/tagesbericht/steuerungTempo.js
 src/modules/tagesbericht/stufe3Vorschlag.js
+src/modules/tagesbericht/tagLage.js
 src/modules/tagesbericht/textFormat.js
 src/modules/tagesbericht/traegerAm.js
 src/modules/tagesbericht/uebergabe.js

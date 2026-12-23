@@ -246,7 +246,7 @@
     [
      1443,
      1510,
-     "MINDEST_TAG_MINUTEN 480, mindestAufstockung (Fehlminuten bis 8 h zum höchsten Tagessatz, Sonderfall ausgenommen), MINDEST_PFLICHT_AB 2026-10-22, Schichtmodell-Pausenzustand, pauseFuerSchicht, Schalterkonstanten netminutes_24h_null/lnw_zuschlaege_wie_paie/lnw_bis_2400/rentabilitaet_wie_paie, lohnSchalterLeserSetzen/lohnSchalterAn, gelebteBerlin, mitUezTagesVorlauf (Tagesvorlauf je Person), uhrzeitStattGelebtAb/uhrzeitStattGelebt; kein Ereignis, kein Schreiben."
+     "MINDEST_TAG_MINUTEN 480, mindestAufstockung (Fehlminuten bis 8 h zum höchsten Tagessatz, Sonderfall ausgenommen), MINDEST_PFLICHT_AB 2026-10-22, Schichtmodell-Pausenzustand, pauseFuerSchicht, Schalterkonstanten netminutes_24h_null/lnw_zuschlaege_wie_paie/lnw_bis_2400/rentabilitaet_wie_paie, lohnSchalterLeserSetzen/lohnSchalterAn, gelebteBerlin, mitUezTagesVorlauf (Tagesvorlauf je Person), uhrzeitStattGelebtAb/uhrzeitStattGelebt; kein Ereignis, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -276,12 +276,12 @@
     [
      282,
      358,
-     "lohnKarte, lohnAenderungen (Soll/Ist-Differenz je Satz/Zusatz mit alt-Wert), lohnAbgleichen: schreibt bei Abweichung lohnSchreiben in lohn_stundensaetze/funktionszusaetze und logEreignis lohn_tabellen_nachgezogen (Domäne lohn), Rechte-Refus gemerkt; lohnZuerst schreibt Änderungen vor dem KV, satz_geaendert -> tabelleNachziehen oder Kollision."
+     "lohnKarte, lohnAenderungen (Soll/Ist-Differenz je Satz/Zusatz mit alt-Wert), lohnAbgleichen: schreibt bei Abweichung lohnSchreiben in lohn_stundensaetze/funktionszusaetze und logEreignis lohn_tabellen_nachgezogen (Domäne lohn), Rechte-Refus gemerkt; lohnZuerst schreibt Änderungen vor dem KV, satz_geaendert -> tabelleNachziehen oder Kollision. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      359,
      462,
-     "fichenRechtVergessen, fichenNachDemProfil (wartet auf Akteur-Profil), fichenAbgleichen schreibt abweichende Mitarbeiter-Fiches per fichenSchreiben und logEreignis stammdaten_tabellen_nachgezogen (Domäne verwaltung), nur mit fichenServerLesbar; kollisionWegen; Kommentar zum Rechtsrefus beim Schreiben."
+     "fichenRechtVergessen, fichenNachDemProfil (wartet auf Akteur-Profil), fichenAbgleichen schreibt abweichende Mitarbeiter-Fiches per fichenSchreiben und logEreignis stammdaten_tabellen_nachgezogen (Domäne verwaltung), nur mit fichenServerLesbar; kollisionWegen; Kommentar zum Rechtsrefus beim Schreiben. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      463,
@@ -341,7 +341,7 @@
     [
      99,
      163,
-     "torBestaetigt: liest conf/conf2 (Wochen-Eintrag, A22 maId, zellname-Fiche), tri-state je Schicht vor v1-Woche, Version gegen Fingerprint, aktuelleVersion unter bestaetigtEinRichter; bestaetigungsStand für Entscheidungsschirme (true/false/null)."
+     "torBestaetigt: liest conf/conf2 (Wochen-Eintrag, A22 maId, zellname-Fiche), tri-state je Schicht vor v1-Woche, Version gegen Fingerprint, aktuelleVersion unter bestaetigtEinRichter; bestaetigungsStand für Entscheidungsschirme (true/false/null). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      164,
@@ -441,7 +441,7 @@
     [
      1,
      74,
-     "Kopf und Importe (react-query, verwaltungRepository, darfEinsatzFreigabe, notificationsRepository, logEreignis, resturlaub, luSchalter); tagLabel, ART_IC, StatusPille, Familie-Tabelle mit optionaler Resturlaub-Spalte; reine Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Kopf und Importe (react-query, verwaltungRepository, darfEinsatzFreigabe, notificationsRepository, logEreignis, resturlaub, luSchalter); tagLabel, ART_IC, StatusPille, Familie-Tabelle mit optionaler Resturlaub-Spalte; reine Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      75,
@@ -451,7 +451,7 @@
     [
      181,
      305,
-     "Render der Einsatz-Freigaben: offene Konflikte mit Schichten und Bestätigungsstand, Entscheidungsfelder nur bei darfEntscheiden, entschiedene mit Zeichen freigegeben/abgelehnt/hinfällig und Rücknahme-Knopf; Anzeige ohne eigenes Schreiben außer den Gesten oben."
+     "Render der Einsatz-Freigaben: offene Konflikte mit Schichten und Bestätigungsstand, Entscheidungsfelder nur bei darfEntscheiden, entschiedene mit Zeichen freigegeben/abgelehnt/hinfällig und Rücknahme-Knopf; Anzeige ohne eigenes Schreiben außer den Gesten oben. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
      306,
@@ -466,7 +466,7 @@
     [
      521,
      573,
-     "Render der Übersicht: heute abwesend, Filter, CSV/Druck, Monatsraster, UrlaubArbeitHinweis, EinsatzFreigaben, AuFehlt, UrlaubAenderungen, Familien Urlaub/Krank/Abwesend/Nicht verfügbar; Lohnwirkung nur über Konditionen, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Render der Übersicht: heute abwesend, Filter, CSV/Druck, Monatsraster, UrlaubArbeitHinweis, EinsatzFreigaben, AuFehlt, UrlaubAenderungen, Familien Urlaub/Krank/Abwesend/Nicht verfügbar; Lohnwirkung nur über Konditionen, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -586,12 +586,12 @@
    ]
   },
   "src/modules/lohn/abzugSperre.js": {
-   "lignes": 56,
+   "lignes": 61,
    "tranches": [
     [
      1,
-     56,
-     "abzugSperreVon: sperrt Export und Abschluss solange Vorschuss-/Kraftstoff-/Fuhrpark-Abzüge laden oder fehlerhaft sind (Texte ABZUG_SPERRE_FEHLER/LAEDT); reine Garde, schreibt nichts, Schutz gegen Auszahlung ohne Lohnart 2000. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     61,
+     "abzugSperreVon: sperrt Export und Abschluss solange Vorschuss-/Kraftstoff-/Fuhrpark-Abzüge laden oder fehlerhaft sind (Texte ABZUG_SPERRE_FEHLER/LAEDT); reine Garde, schreibt nichts, Schutz gegen Auszahlung ohne Lohnart 2000. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -671,22 +671,22 @@
     [
      1,
      61,
-     "Kopfkommentar B-13 AZK-Geld je Mitarbeiter (gleiche Rechnung wie nachweisMonat); Importe nachweis, azkEinstellungenRegel, azkAuszahlungRegel, lohnGruppeMaId, nachweisFiche, lnAbgleich, lnOptimierung, azkMonatsentscheidRegel; azkGuthabenBezahlbarFuer (Journal), azkGuthabenBezahlbarSchirm, azkKetteSchirm; reine Rechnung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Kopfkommentar B-13 AZK-Geld je Mitarbeiter (gleiche Rechnung wie nachweisMonat); Importe nachweis, azkEinstellungenRegel, azkAuszahlungRegel, lohnGruppeMaId, nachweisFiche, lnAbgleich, lnOptimierung, azkMonatsentscheidRegel; azkGuthabenBezahlbarFuer (Journal), azkGuthabenBezahlbarSchirm, azkKetteSchirm; reine Rechnung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      62,
      146,
-     "einsaetzeJeName (Gruppierung für Tempo), azkAuszahlungJeMa: je Baustellen-Mitarbeiter inkl. kürzlich Ausgetretener Probe nachweisMonat, Vormonats-Aufbau, Kette azkVormonatAuto, Auszahlung art folgemonat (auch negativ) oder Abbau-Betrag; nur bei abbauBezahlt; schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "einsaetzeJeName (Gruppierung für Tempo), azkAuszahlungJeMa: je Baustellen-Mitarbeiter inkl. kürzlich Ausgetretener Probe nachweisMonat, Vormonats-Aufbau, Kette azkVormonatAuto, Auszahlung art folgemonat (auch negativ) oder Abbau-Betrag; nur bei abbauBezahlt; schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      147,
      209,
-     "azkAuszahlungBauer (Monatscache), azkKategorienJeMaBauer, azkAuszahlungSumme (Cent-Summen je Monat, Stunden), azkAuszahlungStatistik für Firmenkosten; reine Aggregation für Lohn-Monat, DATEV Lohnart 1007 und Statistik. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "azkAuszahlungBauer (Monatscache), azkKategorienJeMaBauer, azkAuszahlungSumme (Cent-Summen je Monat, Stunden), azkAuszahlungStatistik für Firmenkosten; reine Aggregation für Lohn-Monat, DATEV Lohnart 1007 und Statistik. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      210,
      261,
-     "azkEntscheidUebersicht: je Mitarbeiter mit AZK-Bewegung Rechnung mit menschlichem Monatsentscheid gegen Regel-Vorschlag ohne Entscheid (Vorschlag/Entscheid-Paar), Folgemonat-Vorschlag (0 unter azkImKonto), Verlauf der Entscheide; Grundlage eines Vorschlag-Ablaufs, schreibt nichts."
+     "azkEntscheidUebersicht: je Mitarbeiter mit AZK-Bewegung Rechnung mit menschlichem Monatsentscheid gegen Regel-Vorschlag ohne Entscheid (Vorschlag/Entscheid-Paar), Folgemonat-Vorschlag (0 unter azkImKonto), Verlauf der Entscheide; Grundlage eines Vorschlag-Ablaufs, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -27,6 +27,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import * as W from "./k713.welt.js";
+import { ohneKetteCss } from "../zahlen-1215/_cssKette1223.js";   // CSS 23.12, nommée
 
 vi.setConfig({ testTimeout: 300000 });
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
@@ -90,9 +91,13 @@ const BASIS_VB = {
   "aus|aus|dreiKaesten|ja": ["ff9889387a2bd17b", "8dd5696b666cfbed", "0f9880dcdf59b14c"],
   "aus|aus|dreiKaesten|": ["50f58c6a0c7c211d", "8dd5696b666cfbed", "931eedd889639300"],
 };
+// LAGE KLAR 23.12 (sans clé, défaut signalé par le Chef) : les empreintes de la Lage sont relevées à nouveau, « nicht gemessen » y est devenu la valeur et sa raison.
+// h98 (conceptReste/FadenPremium.jsx, 23.12) : un seul sélecteur CSS a changé, [aujourd'hui, avant] ; tout autre octet reste comparé.
+const FADEN = [".zp-raster.zp-raster[data-drei]:has(.zfp-offen)>:where(.zp-abschnitt,.zp-karte){grid-column:auto}", ".zp-raster.zp-raster[data-drei]:has(.zfp-offen)>*{grid-column:auto}"];
+const ohneFadenCss = (s) => s.split(FADEN[0]).join(FADEN[1]);
 const BASIS_LAGE = {
-  "prod|null": "c8f069bfe139fd3e", "prod|3": "0b96ae5c174b924a", "prod|4": "9729d6a1519c340c",
-  "kopfAus|null": "f0bf9de5b3843dca", "kopfAus|3": "e2d3b3048725b0e4", "kopfAus|4": "f98b4ae60e43bdc6",
+  "prod|null": "3c033ebd8140b69e", "prod|3": "f1b3e531b848a4ce", "prod|4": "6f653a107baf73f6",
+  "kopfAus|null": "830d5da636c2e887", "kopfAus|3": "64de7ebe06563e57", "kopfAus|4": "1f9befdb851d1efb",
   "lesbar|null": "e7cded3545f95a41", "lesbar|3": "b65778ce84a2dc31", "lesbar|4": "73ca1ad276e1d2c9",
 };
 const LAGE_VARIANTEN = { prod: {}, kopfAus: { [KOPF]: "aus" }, lesbar: { [LESBAR]: "an" } };
@@ -100,12 +105,12 @@ const LAGE_VARIANTEN = { prod: {}, kopfAus: { [KOPF]: "aus" }, lesbar: { [LESBAR
 // cadre R52 « Zeitraum … · Basis … · gemessen bis … (Schritt n von 7) » (<small data-lesbar="rahmen">, correction 8). La base
 // devient « 2cfbe7e8a3 + K8/9/12 » : l'empreinte nouvelle ET, cadre retiré, l'empreinte de 2cfbe7e8a3 — seul le cadre diffère.
 const BASIS_LAGE_K8912 = { "lesbar|null": "7e1915c8c42a5619", "lesbar|3": "b716f57bd18f8400", "lesbar|4": "5de10486a302f523" };   // k8912b @a7490a2172
-const BASIS_LAGE_K8C = { "lesbar|null": "70954c365174d6e5", "lesbar|3": "75f913727f7dd4e3", "lesbar|4": "96c65247d86a1a4d" };   // + E8 (K8c)
+const BASIS_LAGE_K8C = { "lesbar|null": "2ae57ba5659c3f9d", "lesbar|3": "c9ee346ea15c9a5e", "lesbar|4": "e4b60a41ea455a3f" };   // + E8 (K8c)
 const OHNE_RAHMEN = (s) => s.replace(/<small data-lesbar="rahmen"[^>]*>[^<]*<\/small>/g, "");
 // REPRISE K8c (registre Z · E8, 15.12) : sous lesbar, « Jeder Schritt im Vergleich zum Ziel » compte comme la Kette (g.ist,
 // offen dit à part, KW ; sa feuille PILLE_CSS). Seul ce bloc change en plus du cadre : cadre, bloc et feuille retirés, l'empreinte de k8912b @a7490a2172.
 const OHNE_K8 = (s) => OHNE_RAHMEN(s).replace(/<style>\nhtml \.zkr4-feuer>\.zkr4-feu:has[^<]*<\/style>/g, "").replace(/<div class="zkr4-block zkr4-breit" data-anker="zwilling\.leitstand\.ampel">[\s\S]*?<\/div>/g, "<div data-k8c=\"ampel\"></div>");
-const BASIS_LAGE_K8C_OHNE = { "lesbar|null": "7a191d9bf1a07e78", "lesbar|3": "10aff87f2fa45043", "lesbar|4": "c078eaef374b48ba" };
+const BASIS_LAGE_K8C_OHNE = { "lesbar|null": "53cd82bdd3e15d5b", "lesbar|3": "8e60a0e30f095f02", "lesbar|4": "d93df9b97e71e8c2" };
 
 describe("① R39 · clé AN : la Machbarkeit compte comme la Deckung", () => {
   it("un Kasten 3 × SI contre trois Kästen 1 × SI, une personne SI sûre : −2 des deux côtés, 1 bloc contre 2 ; couverture AN et AUS", async () => {
@@ -217,14 +222,14 @@ describe("③ R51 · clé AN : « 69 Std. zu prüfen », jamais une perte défin
       .toEqual([[1, true, 280.5, 0, false], [2, true, 280.5, 0, false], [3, true, 211.5, 69, false], [4, true, 0, 211.5, true], [5, false, null, null, false], [6, false, null, null, false], [7, false, null, null, false]]);
     const ph = heldPruefen(x.kette, { kw: "KW 51" });
     expect(ph).toMatchObject({ zuPruefen: 69, bewiesen: 211.5, basis: 280.5, satz: "69 Std. zu prüfen.", zahl: "75,4 %", zahlText: "bestätigt", fuss: "211,5 von 280,5 Std. bestätigt · KW 51" });
-    expect(ph.text).toBe("211,5 von 280,5 Std. bestätigt (75,4 %) · KW 51. Danach: „Durchgeführt“ geschätzt; „Nachgewiesen“, „Freigegeben“, „Bilanz“ nicht gemessen. Nichts davon gilt als endgültig verloren.");
+    expect(ph.text).toBe("211,5 von 280,5 Std. bestätigt (75,4 %) · KW 51. Danach: „Durchgeführt“ geschätzt; „Nachgewiesen“, „Freigegeben“, „Bilanz“ noch ohne Stunden. Nichts davon gilt als endgültig verloren.");
   });
 
   it("rendu fermé et maillons 3 / 4 ouverts, frise AN et AUS, lesbar AN : les mots « zu prüfen », la base, la semaine", async () => {
     for (const [nom, extra] of Object.entries(LAGE_VARIANTEN)) for (const offen of [null, 3, 4]) {
       const t = text(await lage({ ...W.PROD, ...extra, [PRUEFEN]: "an" }, offen));
       const m = `${nom} · ${offen}`;
-      expect(t, m).toContain("69 Std. zu prüfen. Diese Woche, nur abgeschlossene Tage (bis gestern). 211,5 von 280,5 Std. bestätigt (75,4 %) · KW 51. Danach: „Durchgeführt“ geschätzt; „Nachgewiesen“, „Freigegeben“, „Bilanz“ nicht gemessen. Nichts davon gilt als endgültig verloren.");
+      expect(t, m).toContain("69 Std. zu prüfen. Diese Woche, nur abgeschlossene Tage (bis gestern). 211,5 von 280,5 Std. bestätigt (75,4 %) · KW 51. Danach: „Durchgeführt“ geschätzt; „Nachgewiesen“, „Freigegeben“, „Bilanz“ noch ohne Stunden. Nichts davon gilt als endgültig verloren.");
       expect(t, m).toContain("75,4 % bestätigt 211,5 von 280,5 Std. bestätigt · KW 51 · Stand");
       expect(t, m).toMatch(nom === "kopfAus" ? /69 Std\. weniger als „Geplant“ · Engpass/ : /69 Std\. weniger · Engpass/);   // sans frise : la colonne nomme sa base
       expect(t, m).toMatch(nom === "kopfAus" ? /≈ 211,5 Std\. weniger als „Bestätigt“ · geschätzt/ : /≈ 211,5 Std\. weniger · geschätzt/);
@@ -266,7 +271,7 @@ describe("③ R51 · clé AN : « 69 Std. zu prüfen », jamais une perte défin
 describe("④ R51 · AUS : la Lage d'aujourd'hui, à l'octet", () => {
   it("clé absente, « aus », « AN », vide : HTML identique à la base, fermé et maillons 3 / 4 ouverts, frise AN et AUS, lesbar AN", async () => {
     for (const [nom, extra] of Object.entries(LAGE_VARIANTEN)) for (const offen of [null, 3, 4]) for (const v of AUS_WERTE) {
-      const html = await lage(mit({ ...W.PROD, ...extra }, PRUEFEN, v), offen), k = `${nom}|${offen}`;
+      const html = ohneFadenCss(ohneKetteCss(await lage(mit({ ...W.PROD, ...extra }, PRUEFEN, v), offen))), k = `${nom}|${offen}`;
       if (k in BASIS_LAGE_K8912) {
         expect(html).toContain('data-lesbar="rahmen"');
         expect(sha(html), `${k} · ${v} (base + K8/9/12 + E8)`).toBe(BASIS_LAGE_K8C[k]);

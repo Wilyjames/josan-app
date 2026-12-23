@@ -14,7 +14,7 @@ import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js";
 import { clean } from "../../lib/format.js";
 import { abrechnungVon } from "../zeitbefund/abrechnung.js";
 import { zeitbefundFuerEinsatz, zusatzFuerZeitbefund, tagVonEinsatz, sidVonZelle, eKey } from "../zeitbefund/adapter.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
 
 export const IST_GILT_SCHALTER = "lohn:ist_gilt_bestaetigt_1117";
 export function istGiltAn() { return lohnEntscheidAn(IST_GILT_SCHALTER); }

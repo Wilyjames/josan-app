@@ -22,7 +22,7 @@
 import { sGet, sSet, sSeriell, DEMO, dualSchreiben, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { backendFuer, edgeFehler, kvAus, konfigWarten } from "../../data/backendFlag.js"; const konfigBereit = () => { try { return konfigWarten(); } catch { return null; /* banc sans konfigWarten : comme avant */ } };   // PERF-0311 (ligne neutre)
-import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js"; import { glockeErledigtRaeumtAn, stabileGlockeId } from "./erledigtRaeumt.js"; import { spiegelSammler, voruebergehend } from "./spiegelSammler.js";   // n°1061-a
+import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js"; import { glockeErledigtRaeumtAn, stabileGlockeId } from "./erledigtRaeumt.js"; import { spiegelSammler, voruebergehend, WARTEN_MS } from "./spiegelSammler.js"; import { buendler } from "./buendeln.js";   // n°1061-a
 import { DISPO_ALLOW, ansichtenVon } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit, LESESTAND_EINBETTUNG } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
@@ -39,16 +39,16 @@ import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlang
 
 /** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
  *  Kontos nach. Ein Lauf zugleich ; ohne Sitzung, in der Demo : nichts. */
-let nachholenLaeuft = null;
-export function glockenNachholen() {
+let nachholenLaeuft = null; const nachholPause = { n: 0, bis: 0, uhr: null };   // 23.12.2026 (A5) : fällt ein Durchgang, wartet der nächste 2, 6, 18, 54, dann 120 s (wie spiegelSammler)
+export function glockenNachholen({ sofort = false } = {}) {
   if (DEMO) return Promise.resolve(null); if (karteNichtGelesen()) { nachDerKarte(); return Promise.resolve(null); }   // 23.12.2026 : app_config pas lue = le magasin de la cloche n'est pas connu ; la file part avec la carte (fin du fichier)
-  if (nachholenLaeuft) return nachholenLaeuft;
+  if (nachholenLaeuft) return nachholenLaeuft; if (!sofort && Date.now() < nachholPause.bis) return Promise.resolve(null);
   nachholenLaeuft = (async () => {
     await schichtSoldeNachholen().catch(() => {}); if (!warteschlangeAnzahl() && !rueckzugAnzahl() && !gestenLesen().length) return null;   // n°199 (bestaetigung:gehalten_glocke_erledigt_1121, AUS : rien) : d'abord les soldes « bitte bestätigen » tombés faute de réseau (fin du fichier)
     const uid = await eigeneId();
     if (!uid) return null;
     const supabase = await sb();
-    const r = await warteschlangeAbspielen({ uid, senden: (liste, e) => (e && e.karte ? nachDerKarteSenden(supabase, liste) : supabase.rpc("glocke_senden", { p_liste: liste })) }); const rz = await rueckzugAbspielen({ uid, ruecknehmen: (ids) => supabase.rpc("glocke_zurueckziehen", { p_ids: ids }) }); const gn = await gestenNachspielen(uid);
+    const r = await warteschlangeAbspielen({ uid, senden: (liste, e) => (e && e.karte ? nachDerKarteSenden(supabase, liste) : supabase.rpc("glocke_senden", { p_liste: liste })) }); const rz = await rueckzugAbspielen({ uid, ruecknehmen: (ids) => supabase.rpc("glocke_zurueckziehen", { p_ids: ids }) }); const gn = await gestenNachspielen(uid); nachholTakt(r.offen + rz.offen > 0);
     if (r.gesendet || rz.gesendet || gn) { tabelleGeaendert(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); }
     return r;
   })().finally(() => { nachholenLaeuft = null; });
@@ -1132,7 +1132,7 @@ async function sb() {
  *  ne sert ici que de FILTRE ; la RLS juge côté serveur avec le jeton. */
 async function eigeneId() {
   const supabase = await sb();
-  const { data } = await supabase.auth.getSession();
+  const { data } = supabase && supabase.auth ? await supabase.auth.getSession() : {};   // A5 (23.12.2026) : sans client, pas de compte — « null », jamais une erreur de programme
   return (data && data.session && data.session.user && data.session.user.id) || null;
 }
 // 26.10.2026 (perf WP1) — LECTURE PARTAGÉE, LE TEMPS D'UNE REQUÊTE. Des
@@ -1556,7 +1556,7 @@ const tables = {
       // notif-bout-en-bout A5 : ohne Netz bleibt das Lot auf dem Gerät und wird
       // nachgespielt (glockenNachholen) ; eine Abweisung des Servers nie.
       if (istVorlaeufig(error)) { try { warteschlangeMerken(await eigeneId(), lot); } catch { /* ohne Sitzung : nichts zu merken */ } }
-      throw new Error("glocke_senden: " + error.message);
+      throw Object.assign(new Error("glocke_senden: " + error.message), { vorlaeufig: istVorlaeufig(error) });
     }
     if (warteschlangeAnzahl()) {
       warteschlangeVergessen(lot.map((n) => n && n.id)); try { warteschlangeVergessenGleiche(await eigeneId(), lot); } catch { /* sans session : rien à ranger */ }   // m-A5 : la version envoyée est la plus récente ; audit 11.11 : sans id propre, le même CONTENU envoyé sort aussi de la file (sinon doublon au rejeu)
@@ -2130,7 +2130,7 @@ const _notificationsRepositoryRoh = {
     // 10.10.2026 · Wortlaut 532 : en mode `tables`, la TABLE D'ABORD (elle fait
     // foi, et elle pousse d'elle-même), puis la copie du magasin, pour le temps
     // réel des autres navigateurs et les lecteurs directs de `state:notifv2`.
-    if (be === "tables") {
+    if (be === "tables") { if (!ALLEIN.delete(n)) return (pausiert(n) ? buendelnPausiert : buendeln)(n);   // 23.12.2026 (A5) : posées ensemble, elles partent ensemble (buendeln.js) ; seule, elle revient ici
       // 26.10.2026 (perf WP1b) : la réémission IDENTIQUE déjà réussie dans
       // cette session ne repart pas (ni RPC, ni copie, ni invalidation).
       const schon = schonGesendet(n) || nachgespieltOhneId(n);
@@ -2216,7 +2216,7 @@ const _notificationsRepositoryRoh = {
     if (neu) queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
-}; import { signalEinmalAnbringen } from "../../lib/zwilling/signalEinmal.js"; signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn); import { katalogGlockeAnbringen } from "../zwillingRegler/ueberall.js"; katalogGlockeAnbringen(_notificationsRepositoryRoh, { backend: notificationsBackend }); import { glockeKanalAnbringen } from "../signale1216/anbindung.js"; glockeKanalAnbringen(_notificationsRepositoryRoh);   /* SIGNALE 16.12 : canal par type (sofort/digest/still) sous concept:signale_v2_1216 (AUS : rien n'est touché) */   /* Z1 (13.12) : la Glocke suit le catalogue sous zwilling:katalog_ueberall_1213 (AUS : rien n'est touché) */   // lot T3 (M10-A6, 04.12) : un fait = une sonnerie par personne, sous netz:signal_einmal_1204 (AUS = la Glocke d'hier) — même ligne, aucune ligne décalée
+}; const ohneHuelle = { sende: _notificationsRepositoryRoh.sende, sendeAlle: _notificationsRepositoryRoh.sendeAlle }; import { signalEinmalAnbringen } from "../../lib/zwilling/signalEinmal.js"; signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn); import { katalogGlockeAnbringen } from "../zwillingRegler/ueberall.js"; katalogGlockeAnbringen(_notificationsRepositoryRoh, { backend: notificationsBackend }); import { glockeKanalAnbringen } from "../signale1216/anbindung.js"; glockeKanalAnbringen(_notificationsRepositoryRoh);   /* SIGNALE 16.12 : canal par type (sofort/digest/still) sous concept:signale_v2_1216 (AUS : rien n'est touché) */   /* Z1 (13.12) : la Glocke suit le catalogue sous zwilling:katalog_ueberall_1213 (AUS : rien n'est touché) */   // lot T3 (M10-A6, 04.12) : un fait = une sonnerie par personne, sous netz:signal_einmal_1204 (AUS = la Glocke d'hier) — même ligne, aucune ligne décalée
 // 17.09.2026 — domaine `meldungen` : la cloche appartient a tout le monde,
 // et c'est ecrit une fois pour toutes plutot que suppose par chaque module.
 // Les trois lectures restent libres — on ne refuse a personne de LIRE ses
@@ -2791,4 +2791,28 @@ async function gestenNachspielen(uid) {
   };
   const schloss = typeof navigator !== "undefined" && navigator.locks && typeof navigator.locks.request === "function" ? navigator.locks : null;
   return schloss ? schloss.request("josan.glocke.gesten", lauf) : lauf();
+}
+
+// ============================================================
+//  23.12.2026 · A5-MITTEILUNGEN — GEMEINSAM GESETZT, GEMEINSAM GESENDET ; UND EIN NACHSPIELEN, DAS WARTET.
+//  · `sende` hundertmal im selben Zug (Einstellungen gelesen) : ein Lot statt hundert Fragen und hundert Sendungen. `ohneHuelle` : die
+//    Regeln der Hüllen (Kanal, Katalog, einmal) sind beim Eintritt in `sende` schon gelaufen, sie laufen nicht zweimal.
+//  · Was eine Pause absitzt (fehlversuche), geht nicht mit den gesunden Glocken : ein eigenes Bündel, das nur gefragt und dann abgesagt wird.
+//  · Ein geteiltes Lot zählt nicht als Fehlversuch jeder Glocke : nur die, die am Ende allein abgelehnt wird.
+// ============================================================
+const ALLEIN = new WeakSet();
+const zusammen = {
+  einzeln: (n) => { ALLEIN.add(n); return ohneHuelle.sende(n); }, lot: (liste) => ohneHuelle.sendeAlle(liste),
+  spaeter: (e) => !!(e && (e.pausiert || e.vorlaeufig)), gleich: (a, b) => sendeSignatur(a) === sendeSignatur(b),
+  vorHalbieren: (liste) => { const ids = liste.filter((n) => n && n.id).map((n) => String(n.id)), alt = ids.map((id) => fehlversuche.get(id)); return () => ids.forEach((id, i) => { if (alt[i]) fehlversuche.set(id, alt[i]); else fehlversuche.delete(id); }); },
+};
+const buendeln = buendler(zusammen), buendelnPausiert = buendler(zusammen);
+function nachholTakt(offen) {
+  if (nachholPause.uhr) { clearTimeout(nachholPause.uhr); nachholPause.uhr = null; }
+  if (!offen) { nachholPause.n = 0; nachholPause.bis = 0; return; }
+  const ms = WARTEN_MS[Math.min(nachholPause.n, WARTEN_MS.length - 1)] * (1 + Math.random() * 0.25);
+  nachholPause.n += 1; nachholPause.bis = Date.now() + ms;
+  if (nachholPause.n > WARTEN_MS.length) return;   // fünf Versuche von selbst ; danach beim nächsten Anlass (Senden, Netz zurück, Öffnen), höchstens alle zwei Minuten
+  nachholPause.uhr = setTimeout(() => { nachholPause.uhr = null; glockenNachholen({ sofort: true }).catch((e) => console.warn("[notifications] Glocken nachholen", e)); }, ms);
+  if (nachholPause.uhr && nachholPause.uhr.unref) nachholPause.uhr.unref();
 }

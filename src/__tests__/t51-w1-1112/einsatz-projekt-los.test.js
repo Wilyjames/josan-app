@@ -27,7 +27,7 @@ describe("einsatzProjektLos — le Los d'abord (le trou de ba-04 fermé), sans d
     const r = einsatzProjektLos(e({ pnr: "9001" }), [P1, p2]);
     expect(r).toMatchObject({ art: "mehrdeutig", projekt: null, los: null });
     expect(r.kandidaten).toEqual([{ projektId: "p1", losId: "los_9001" }, { projektId: "p2", losId: "los_9001" }]);
-    expect(chipText(r, [P1, p2])).toBe("⚠ Projekt-Nr. mehrdeutig: Strecke Erfunden · Los Los 010 | Zweite Strecke · Los Los 020");
+    expect(chipText(r, [P1, p2])).toBe("⚠ Projekt-Nr. mehrdeutig: Strecke Erfunden · Los 010 | Zweite Strecke · Los 020");
   });
   it("C7 · E3 — deux Lose du MÊME projet avec la même Projekt-Nr. → mehrdeutig (jamais deviner)", () => {
     const p = { ...P1, lose: [{ id: "a", projektNr: "9001", titel: "Los 010" }, { id: "b", projektNr: "9001", titel: "Los 011" }] };

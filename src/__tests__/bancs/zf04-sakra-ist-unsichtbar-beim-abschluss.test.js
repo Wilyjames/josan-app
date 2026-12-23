@@ -27,7 +27,8 @@ describe("ZF-04 · Ist du Sakra : ni décidé, ni compté ouvert", () => {
   // mesure de la marque « offen » qu'il suffit à compter.
   it("témoin : LohnBereich compte avec la règle unique des deux clôtures", () => {
     const src = readFileSync(new URL("../../modules/lohn/components/LohnBereich.jsx", import.meta.url), "utf8");
-    expect(src).toContain("istUnentschieden({ ist: r, plan:");
+    expect(src).toContain("(istOffenImMonat({ einsaetze, ist: ist || {}, monat: mk }) || []).length");   // A6, 23.12.2026 : la règle est dans abschluss/offen.js, une fois
+    expect(readFileSync(new URL("../../modules/abschluss/offen.js", import.meta.url), "utf8")).toContain("istUnentschieden({ ist: ist[e.id], plan:");
   });
   it("la paie reste au plan (non décidé) …", () => {
     const r = istEinsatz({ von: "07:00", bis: "15:00", net: 450 }, fall, "2026-11-03");

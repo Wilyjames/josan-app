@@ -12,7 +12,7 @@
 // ============================================================
 import { werteVon, tagPlus } from "../../lib/zwilling/reglerSimulation.js";
 import { verlaufAusschnitt, verlaufBasis, rejeuErgebnis, vergleichZeilen, REJEU_TEXT } from "./rejeuReglage.js";
-import { kettenSchluessel } from "./eskalationKette.js";
+import { kettenSchluessel } from "./eskalationKette.js"; import { nurAnsehen } from "../../lib/planspielRecht1223.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
@@ -162,7 +162,7 @@ export function verantwortungZeilen(r, { funktionen = [] } = {}) {
 /** La réponse d'erreur d'un dépôt en mots ; { text, gesperrt, neuLaden }. PT409 arrive en 40001 (fehlerAus). */
 export function verantwortungFehlerText(r) {
   const code = txt(r && r.code); const f = txt(r && r.fehler);
-  if (code === "42501") return { text: VERANTWORTUNG_TEXT.kein_recht, gesperrt: true, neuLaden: false };
+  if (code === "42501") return { text: nurAnsehen(VERANTWORTUNG_TEXT.kein_recht), gesperrt: true, neuLaden: false };
   if (code === "PT409" || code === "40001") return { text: VERANTWORTUNG_TEXT.konflikt, gesperrt: false, neuLaden: true };
   if (code === "55000" && (r.simulation === true || /Simulation/.test(f))) return { text: "Ohne aktuelle Simulation keine Übernahme — bitte erneut „Simulieren“.", gesperrt: false, neuLaden: false };
   if (code === "55000" && (r.motor === true || /Motor/.test(f))) return { text: VERANTWORTUNG_TEXT.motor, gesperrt: false, neuLaden: false };

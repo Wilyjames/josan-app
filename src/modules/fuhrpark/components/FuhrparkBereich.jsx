@@ -28,7 +28,7 @@ function useFormularSichtbar(offen) {
   }, [offen]);
   return ref;
 }
-import { tt, ttSatz } from "../../../i18n.js"; import FuhrparkZwillingPanel from "../../zwillingRegler/verhalten/FuhrparkZwilling.jsx";   /* Z1 F5b (13.12) : Fahrzeug aus dem Plan, TÜV/Führerschein/Versicherung vor der Schicht, Schaden, clé zwilling:modul_verhalten_1213 (AUS : rien) */
+import { tt, ttSatz } from "../../../i18n.js"; import { letzteUebergabeText } from "../letzteUebergabe1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; /* ressourcen:info_1223 */ import FuhrparkZwillingPanel from "../../zwillingRegler/verhalten/FuhrparkZwilling.jsx";   /* Z1 F5b (13.12) : Fahrzeug aus dem Plan, TÜV/Führerschein/Versicherung vor der Schicht, Schaden, clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx"; import AnfrageZuordnen from "./AnfrageZuordnen.jsx"; import ReparaturFreigabe from "./ReparaturFreigabe.jsx"; import { gf11ReparaturFreigabeAn } from "../reparaturFreigabe.js"; import { fz02An } from "../fz02Schalter.js";   /* FZ-02 */   // 11.11 · Lot E
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js"; import { gleichzeitigAn, istGleichzeitig, gleichzeitigAufloesen, GLEICHZEITIG_MELDUNG } from "../gleichzeitig.js"; import GleichzeitigFrage from "./GleichzeitigFrage.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -76,7 +76,7 @@ import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAusWert } from "../../../lib/zahlEingabe.js"; import Hinweis from "../../../components/Hinweis.jsx"; // AUD-D10-301 (04.11.2026) : la virgule ne tombe plus
-import { auditFix1208An } from "../auditFix1208.js"; import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import { UebergabeKarteAkte, UebergabeAkteBereich } from "./FahrzeugAkte.jsx"; import { fahrzeugAkteAn } from "../fahrzeugAkte.js"; import { josanFormularAn } from "../josanFormular.js"; import { josanPdfLaden } from "../josanPdf.js"; import { LOGO as JOSAN_LOGO } from "../../../lib/logo.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : Akte, Verlauf, Fahrtenbuch (AUS fuhrpark:fahrzeug_akte) */ import { BussgeldFormTeil, BussgeldZeileTeil, SchadenAngabenZeile } from "./BussgeldTeil.jsx"; import { bussgeldAbzugAn, EREIGNIS_TYP_BUSSGELD } from "../bussgeld.js";   /* T07 — derrière fuhrpark:bussgeld_abzug */ import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
+import { auditFix1208An } from "../auditFix1208.js"; import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import FsEintragen1223 from "./FsEintragen1223.jsx"; import { UebergabeKarteAkte, UebergabeAkteBereich } from "./FahrzeugAkte.jsx"; import { fahrzeugAkteAn } from "../fahrzeugAkte.js"; import { josanFormularAn } from "../josanFormular.js"; import { josanPdfLaden } from "../josanPdf.js"; import { LOGO as JOSAN_LOGO } from "../../../lib/logo.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : Akte, Verlauf, Fahrtenbuch (AUS fuhrpark:fahrzeug_akte) */ import { BussgeldFormTeil, BussgeldZeileTeil, SchadenAngabenZeile } from "./BussgeldTeil.jsx"; import { bussgeldAbzugAn, EREIGNIS_TYP_BUSSGELD } from "../bussgeld.js";   /* T07 — derrière fuhrpark:bussgeld_abzug */ import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
 import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, tageZahl, ueberfaelligWort } from "../tageWort.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
@@ -192,7 +192,7 @@ export function FahrzeugEffizienz({ e }) {
   );
 }
 
-function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [], effizienz = null, verbundenWelt = null }) {   // CH5 : le monde du volet Verbunden, lu par la liste
+function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [], effizienz = null, verbundenWelt = null, protokolle = null }) {   // CH5 : le monde du volet Verbunden, lu par la liste
   const st = statusInfo(f.status);
   const tuev = tuevInfo(f.tuevBis);
   const v = effektiverVerbrauch(f, einstellungen);
@@ -228,7 +228,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
         {f.halterName&&<span><LinienIcon name="schloss" size={16} className="zeile-ic" /> {tt("Halter")}: {f.halterName}</span>}
         {f.versicherungsnummer&&<span><LinienIcon name="schild" size={16} className="zeile-ic" /> {tt("Versicherung")}: {f.versicherungsnummer}</span>}
       </div>
-      {f.notiz && <div className="kf-item-g"><LinienIcon name="stift" size={14} className="zeile-ic" /> {f.notiz}</div>}<BearbeitetGerade art="fahrzeug" id={f.id} />
+      {f.notiz && <div className="kf-item-g"><LinienIcon name="stift" size={14} className="zeile-ic" /> {f.notiz}</div>}{infoAn() && letzteUebergabeText(protokolle, f.id) ? <div className="kf-item-g" data-anker="fp.fahrzeug-letzte-uebergabe">{tt(letzteUebergabeText(protokolle, f.id))}</div> : null}<BearbeitetGerade art="fahrzeug" id={f.id} />
       {effizienz && <FahrzeugEffizienz e={effizienz} />}
       <div className="kf-lt-akt no-print">
         <button className="btn-ghost sm" data-anker="fp.fahrzeug-bearbeiten" onClick={() => bearbeiten(f)}>{ik("stift")}{tt("Bearbeiten")}</button>
@@ -549,7 +549,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
               ? <FahrzeugFormular key={f.id} start={form} speichern={fp.speichern}
                   schliessen={() => setForm(null)} toast={toast} />
               : <FahrzeugKarte key={f.id} f={f} einstellungen={fp.einstellungen} mitarbeiter={mitarbeiter}
-                  loeschen={loeschen} zuordnungen={fp.zuordnungen} effizienz={effizienz[f.id]} verbundenWelt={verbundenWelt}
+                  loeschen={loeschen} zuordnungen={fp.zuordnungen} effizienz={effizienz[f.id]} verbundenWelt={verbundenWelt} protokolle={fp.protokolle}
                   bearbeiten={(x) => setForm({ ...LEERES_FORMULAR, ...x, verbrauch: x.verbrauch == null ? "" : x.verbrauch, notiz: x.notiz || "", tuevBis: x.tuevBis || "" })} />
           ))}
         </div>
@@ -696,8 +696,8 @@ export function FahrzeugVorschlag({ fahrzeuge = [] }) {
   );
 }
 
-function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen, zuordnenPeriode, periodeBearbeiten, periodeLoeschen, toast, akteur }) {
-  const [busy, setBusy] = useState(false);
+function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen, zuordnenPeriode, periodeBearbeiten, periodeLoeschen, toast, akteur, fp = null, drole = "" }) {
+  const [busy, setBusy] = useState(false); const [fsFehlt, setFsFehlt] = useState(null);   // A4 23.12 : la personne refusée faute de permis → le bouton pour l'enregistrer, sous le refus
   const [historie, setHistorie] = useState(false);
   // Formulaire « Neue Periode » (saisie rapide von→bis, Wortlaut §126).
   const [periodeOffen, setPeriodeOffen] = useState(false);
@@ -755,7 +755,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     const { wort, datum } = fuehrerscheinSperrTeile(sp, akte);
     const kopf = tt(wort) + (datum ? " " + datum : "");
     const nach = zeitraum ? " — " + tt("innerhalb der Periode") + ` (${zeitraum})` : "";
-    toast && toast((m ? m.name + " · " : "") + kopf + " — " + tt(sp.hinweis) + nach, "err");
+    toast && toast((m ? m.name + " · " : "") + kopf + " — " + tt(sp.hinweis) + nach, "err"); setFsFehlt(sp.art === "fehlt" ? { maId: mitarbeiterId, name: (m && m.name) || "" } : null);
     return true;
   };
   const fsRefus = (mitarbeiterId) => {
@@ -889,7 +889,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
           <option value="">{tt("— niemand (Fahrzeug freigeben) —")}</option>
           {fahrerOptionen}
         </JosanWahl>
-      </div>
+      </div>{fsFehlt && fuehrerscheinSperre(fsVon(fsFehlt.maId)) && <div className="kf-abl" data-anker="fuhrpark-fs-fehlt">{fzI("⛔")}{fsFehlt.name} · {tt("Kein Führerschein erfasst")} — {tt(fuehrerscheinSperre(fsVon(fsFehlt.maId)).hinweis)}<div style={{ marginTop: 6 }}><FsEintragen1223 fp={fp} maId={fsFehlt.maId} name={fsFehlt.name} akte={akteVon(fsFehlt.maId)} drole={drole} toast={toast} /></div></div>}
       {/* Saisie rapide d'une PÉRIODE précise (von→bis) — les conducteurs changent vite */}
       <div className="kf-lt-form no-print" style={{ marginTop: 6 }}>
         {!periodeOffen
@@ -1362,7 +1362,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
         pour tout l'écran — le Postfach, qui JOURNALISE un dépôt au lieu de
         signer un protocole, nomme désormais la personne (`wer={akteur}`). */}
     {protFz && <FahrzeugProtokollSheet fahrzeug={protFz} fp={fp} mitarbeiter={mitarbeiter}
-      wer="Fuhrpark-Manager" rolle="fuhrpark" toast={toast} onClose={() => setProtFz(null)} />}
+      wer="Fuhrpark-Manager" rolle="fuhrpark" fsRolle={drole} toast={toast} onClose={() => setProtFz(null)} />}
     {/* 11.09.2026, reprise — `drole` manquait ici : le téléchargement du
         Fahrzeugpostfach part au journal SANS rôle, et « qui a emporté le
         dossier d'un véhicule » est justement ce qu'on relit. */}
@@ -1493,7 +1493,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
               <ZuordnungKarte f={f} zuordnungen={fp.zuordnungen}
                 mitarbeiter={mitarbeiter} fuehrerscheine={fp.fuehrerscheine} zuordnen={fp.zuordnen}
                 zuordnenPeriode={fp.zuordnenPeriode} periodeBearbeiten={fp.periodeBearbeiten}
-                periodeLoeschen={fp.periodeLoeschen} toast={toast} akteur={akteur} />
+                periodeLoeschen={fp.periodeLoeschen} toast={toast} akteur={akteur} fp={fp} drole={drole} />
               <div className="kf-lt-akt no-print" style={{ margin: "4px 0 10px", flexWrap: "wrap", gap: 6 }}>
                 <button className="btn-ghost sm" onClick={() => setProtFz(f)}>{fzI("📝")}{tt("Übergabe / Rückgabe-Protokoll (unterschreiben)")}</button>
                 {/* Wortlaut 23.07 (6) : le Protokoll signé sur PAPIER s'uploade
@@ -1518,7 +1518,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
         pour tout l'écran — le Postfach, qui JOURNALISE un dépôt au lieu de
         signer un protocole, nomme désormais la personne (`wer={akteur}`). */}
     {protFz && <FahrzeugProtokollSheet fahrzeug={protFz} fp={fp} mitarbeiter={mitarbeiter}
-      wer="Fuhrpark-Manager" rolle="fuhrpark" toast={toast} onClose={() => setProtFz(null)} />}
+      wer="Fuhrpark-Manager" rolle="fuhrpark" fsRolle={drole} toast={toast} onClose={() => setProtFz(null)} />}
     {/* 11.09.2026, reprise — `drole` manquait ici : le téléchargement du
         Fahrzeugpostfach part au journal SANS rôle, et « qui a emporté le
         dossier d'un véhicule » est justement ce qu'on relit. */}
@@ -2063,7 +2063,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
           620 px la ligne devient une carte nommee (`data-l`), au bureau rien
           ne change. */}
       <div className="table-scroll tbl-karten" style={{marginTop:10}}><table className="tbl"><thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Versicherungsnummer")}</th><th>{tt("Zeitraum")}</th><th className="r">{tt("Beitrag")}</th><th className="r">{tt("Bis Januar")}</th><th>{tt("Status")}</th><th/></tr></thead><tbody>
-        {lf.liste.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id} data-fuhrpark-key={v.id}><td className="b" data-l={tt("Fahrzeug")}><LinienIcon name="auto" size={16} className="zeile-ic" /> {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className={"kf-chip "+(auditFix1208An()?versicherungStatusFarbe(v.status):"gruen")}>{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={()=>setForm({...v})}>{fzI("✎", { allein: true })}</button> <button className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" data-id={v.id} onClick={()=>loeschen(v)}>{fz4I("🗑", { allein: true })}</button></td></tr>;})}
+        {lf.liste.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id} data-fuhrpark-key={v.id}><td className="b" data-l={tt("Fahrzeug")}><LinienIcon name="auto" size={16} className="zeile-ic" /> {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className={"kf-chip "+(auditFix1208An()?versicherungStatusFarbe(v.status):"gruen")}>{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button aria-label={tt("Bearbeiten")} className="linkbtn" onClick={()=>setForm({...v})}>{fzI("✎", { allein: true })}</button> <button aria-label={tt("Löschen")} className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" data-id={v.id} onClick={()=>loeschen(v)}>{fz4I("🗑", { allein: true })}</button></td></tr>;})}
       </tbody></table></div>
     </div>
   </section>;

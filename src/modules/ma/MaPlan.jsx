@@ -12,7 +12,7 @@ import MaSchichtInfo from "../../components/MaSchichtInfo.jsx";
 import { tt } from "../../i18n.js";
 import { Empty, MaBestZaehler, WeekPicker, Zeiterfassung, kvFarbe, maSichtbareKarten } from "../../legacy/App.jsx";
 import { archivAbrufen } from "../../lib/archivAbruf.js";
-import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";
+import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js"; import WartetAufNetz from "../../components/WartetAufNetz.jsx";
 import { istHM } from "../../lib/bugs947/zeit.js";
 import { DAYS, DAYS_S, dateLabel, dayDate, isoDay, isoWeek, monthKey, monthLabel, tageBis } from "../../lib/dates.js";
 import { PDF_ACCEPT, nurPdfPruefen } from "../../lib/dokument/nurPdf.js"; import { lnFotosAlsPdf, lnFotoPdfAn, LN_FOTO_ACCEPT } from "../../lib/lnPapier.js";   // P75 D9 : sous ln:foto_pdf AUS, la piece passe telle quelle
@@ -310,7 +310,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
     const t=clean(ptxt);if(t&&prob&&!me)return toast(tt("Profil nicht gefunden — Problem nicht gemeldet. Bitte neu anmelden."),"err");   /* ma-audit-fix-1208 G9 : sans fiche, le geste se taisait */if(!t||!me||!prob||bstLaufend.current.has("problem"))return;bstLaufend.current.add("problem");   // H5 (11.11.2026) : deux taps avant le re-rendu = un seul message
     const dd=prob.date?` ${dateLabel(prob.date)}`:"";const m={id:uid(),maId:me.id,name,from:"ma",topic:"problem",
       text:`⚠ PROBLEM · ${prob.baustelle} · ${tt(DAYS[prob.tag])}${dd}: ${t}`,ts:new Date().toISOString(),rd:false,rm:true};const gespeichert=setMsgs(p=>[...(p||[]),m]);
-    const merkProb=prob;setProb(null);setPtxt("");let ok;try{const urteil=await Promise.resolve(gespeichert).then(x=>x,()=>"fehler");if(urteil===false||urteil==="fehler"){setProb(merkProb);setPtxt(ptxt);if(urteil==="fehler")toast(tt("Problem NICHT gemeldet — die Meldung wurde nicht gespeichert. Bitte erneut versuchen."),"err");return;}ok=await maMeldungSenden(notificationsRepository,"problem",{msgId:m.id,text:m.text});}finally{bstLaufend.current.delete("problem");}   // AUDIT A1 (30.11) : le verdict de setMsgs est LU — refusé : ni cloche vers une Meldung absente, ni « gemeldet », la feuille et le texte restent · G2 (vague 4) : refusé (false), App.jsx l.1965 a dit le refus et retiré l'entrée (couche G2MSGS) → aucun second toast ici ; promesse rejetée (rien de dit) → le toast d'ici
+    const merkProb=prob;setProb(null);setPtxt("");let ok;try{const urteil=await Promise.resolve(gespeichert).then(x=>x,()=>"fehler");if(urteil===false||urteil==="fehler"){setProb(merkProb);setPtxt(ptxt);if(urteil==="fehler")toast(tt("Problem NICHT gemeldet — die Meldung wurde nicht gespeichert. Bitte erneut versuchen."),"err");return;}ok=await maMeldungSenden(notificationsRepository,"problem",{msgId:m.id,text:m.text, von: name});}finally{bstLaufend.current.delete("problem");}   // AUDIT A1 (30.11) : le verdict de setMsgs est LU — refusé : ni cloche vers une Meldung absente, ni « gemeldet », la feuille et le texte restent · G2 (vague 4) : refusé (false), App.jsx l.1965 a dit le refus et retiré l'entrée (couche G2MSGS) → aucun second toast ici ; promesse rejetée (rien de dit) → le toast d'ici
     ok?toast(tt("Problem gemeldet — Einsatzleitung & Cockpit sind informiert")):toast(tt("Problem im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");};
   // ============================================================
   //  08.10.2026 · Wortlaut 477 et clause 460 — LE BOUTON « BROWSER-ERINNERUNG »
@@ -617,7 +617,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
                   {rec?(rec.st==="geprueft"?<span className="wchip green">{tt("✓ geprüft")}</span>
                     :rec.st==="abgelehnt"?<span className="wchip red">{tt("abgelehnt")}{rec.motiv?": "+rec.motiv:""}</span>
                     :rec.st==="digital"?<span className="wchip blue">{tt("digital erfasst")}</span>
-                    :<span className="wchip amber">{tt("hochgeladen ✓")}</span>):<span className="fns">{tt("fehlt")}</span>}
+                    :<span className="wchip amber"><WartetAufNetz schluessel="state:ln" id={lnKey(week.tag,e.block,d)} klasse="">{tt("hochgeladen ✓")}</WartetAufNetz></span>):<span className="fns">{tt("fehlt")}</span>}
                   {/* 04.09.2026, règle (1) — A1-14. Ce justificatif SERT À LA PAIE
                       et partait sans un mot. Mot à saisir + phrase d'irréversibilité. */}
                   {rec&&(rec.st==="hochgeladen"||rec.st==="digital")&&<button className="linkbtn" style={{color:"var(--st-gefahr)"}} {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();
@@ -688,7 +688,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
                     okLabel:tt("Absagen")});
                   if(!a.ok)return;const g=a.text;
                   const m={id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",
-                    text:`✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}: ${g}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"absage",{msgId:m.id,text:m.text});
+                    text:`✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}: ${g}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"absage",{msgId:m.id,text:m.text, von: name});
                   ok?toast(tt("Absage gemeldet — die Einsatzleitung plant um")):toast(tt("Absage im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");}}><MaIcon n="absage"/>{ohneEmoji(tt("✋ Kann nicht — Einsatzleitung informieren"))}</button>}
               <div className="mc-acc">
                 <button className={"acc "+(open[ok+"p"]?"open":"")} onClick={()=>setOpen({...open,[ok+"p"]:!open[ok+"p"]})}>
@@ -754,7 +754,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
         navigator.geolocation.getCurrentPosition(async pos=>{
           const url=`https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
           const m={id:uid(),maId:me?.id,name,from:"ma",topic:"problem",
-            text:`🚨 NOTFALL-STANDORT von ${name}: ${url}`,ts:new Date().toISOString(),rd:false,rm:true};let urteil;try{urteil=await setMsgs(p=>[...(p||[]),m]);}catch{urteil=false;}if(urteil===false)return toast(tt("Standort NICHT gespeichert — bitte erneut senden oder 112 anrufen"),"err");const ok=await maMeldungSenden(notificationsRepository,"notfall",{msgId:m.id,text:m.text});   // G2 (vague 4) : comme maDesign2 (planGesten.js standortSenden, PR-ma-c-04) — le verdict de setMsgs décide de la cloche
+            text:`🚨 NOTFALL-STANDORT von ${name}: ${url}`,ts:new Date().toISOString(),rd:false,rm:true};let urteil;try{urteil=await setMsgs(p=>[...(p||[]),m]);}catch{urteil=false;}if(urteil===false)return toast(tt("Standort NICHT gespeichert — bitte erneut senden oder 112 anrufen"),"err");const ok=await maMeldungSenden(notificationsRepository,"notfall",{msgId:m.id,text:m.text, von: name});   // G2 (vague 4) : comme maDesign2 (planGesten.js standortSenden, PR-ma-c-04) — le verdict de setMsgs décide de la cloche
           ok?toast(tt("Standort an die Einsatzleitung gesendet")):toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");},()=>toast(tt("Standort nicht verfügbar"),"warn"));}}><MaIcon n="standort"/>{ohneEmoji(tt("📍 Meinen Standort senden"))}</button>
     </div></div>
     <input ref={lnFileRef} type="file" accept={lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT} style={{display:"none"}} onChange={upLn}/>

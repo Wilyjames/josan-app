@@ -600,10 +600,10 @@
       "id": "bestaetigung.abwesenheitAbgleichen",
       "titre_de": "Abwesenheit mit bestätigter Zuweisung abgleichen (automatisch)",
       "appels": [
-        "src/modules/bestaetigung/repository.js:1054",
-        "src/modules/bestaetigung/repository.js:1056",
-        "src/modules/bestaetigung/repository.js:1064",
-        "src/modules/bestaetigung/repository.js:1072"
+        "src/modules/bestaetigung/repository.js:1055",
+        "src/modules/bestaetigung/repository.js:1057",
+        "src/modules/bestaetigung/repository.js:1065",
+        "src/modules/bestaetigung/repository.js:1073"
       ],
       "ecrit": [
         {
@@ -631,7 +631,7 @@
         "bestaetigung.schichtBeantworten"
       ],
       "profil": "einsatzleiter",
-      "droit": "src/modules/bestaetigung/repository.js:1096 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
+      "droit": "src/modules/bestaetigung/repository.js:1097 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
       "peutAussi": [
         "master",
         "chefin"
@@ -639,13 +639,13 @@
       "signaux": [
         {
           "type": "notification",
-          "ou": "src/modules/bestaetigung/repository.js:1076",
+          "ou": "src/modules/bestaetigung/repository.js:1077",
           "quoi": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
           "devrait": false
         },
         {
           "type": "verlauf",
-          "ou": "src/modules/bestaetigung/repository.js:1058",
+          "ou": "src/modules/bestaetigung/repository.js:1059",
           "quoi": "abwesenheit_abgeglichen (akteur System)",
           "devrait": false
         }
@@ -1582,7 +1582,7 @@
           "geste": "bestaetigung.abwesenheitAbgleichen",
           "profil": "einsatzleiter",
           "ecran": "Wochenplan (automatisch)",
-          "frist": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:989) ; nie in einem geschlossenen Monat (repository.js:997)"
+          "frist": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:990) ; nie in einem geschlossenen Monat (repository.js:997)"
         },
         {
           "geste": "bestaetigung.planungsfallErledigen",
@@ -1723,7 +1723,7 @@
           "geste": "durchfuehrung.situationBestaetigen",
           "profil": "einsatzleiter",
           "ecran": "PraesenzKontrolle",
-          "frist": "nicht vor Schichtbeginn (src/modules/durchfuehrung/bestaetigenPruefung.js:45 ; src/modules/durchfuehrung/kontrolle.js:184)"
+          "frist": "nicht vor Schichtbeginn (src/modules/durchfuehrung/bestaetigenPruefung.js:46 ; src/modules/durchfuehrung/kontrolle.js:184)"
         },
         {
           "geste": "durchfuehrung.kontrolleAbschliessen",
@@ -1743,7 +1743,7 @@
     {
       "id": "bestaetigung.uhrzeitMarkeQuittieren",
       "appels": [
-        "src/modules/bestaetigung/logic.js:494",
+        "src/modules/bestaetigung/logic.js:496",
         "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
       ],
       "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage"
@@ -1767,10 +1767,10 @@
     {
       "id": "bestaetigung.demoSeed",
       "appels": [
-        "src/modules/bestaetigung/repository.js:1146",
-        "src/modules/bestaetigung/repository.js:1165",
+        "src/modules/bestaetigung/repository.js:1147",
         "src/modules/bestaetigung/repository.js:1166",
-        "src/modules/bestaetigung/repository.js:1167"
+        "src/modules/bestaetigung/repository.js:1167",
+        "src/modules/bestaetigung/repository.js:1168"
       ],
       "raison": "semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner"
     },
@@ -1852,7 +1852,7 @@
     },
     {
       "ecran": "BestaetigungsStand (Stand der ganzen Woche, lecture)",
-      "ou": "src/modules/bestaetigung/components/BestaetigungsStand.jsx:92",
+      "ou": "src/modules/bestaetigung/components/BestaetigungsStand.jsx:95",
       "profils_vue": [
         "master",
         "chefin",

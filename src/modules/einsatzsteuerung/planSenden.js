@@ -254,7 +254,7 @@ export function weltFuerMa(data, name, waState, heute, maId = sitzungsMaId()) { 
   const weeks = data.weeks.map((w) => {
     if (!w || !Array.isArray(w.blocks)) return w;
     let wGeaendert = false;
-    const nurLesen = [];
+    const nurLesen = [], wartet = [];   // wartet (23.12) : ses cases tenues mais pas (encore) parties — « zurückgehalten », pas « weg »
     const blocks = w.blocks.map((b, bi) => {
       if (!b || !Array.isArray(b.pers)) return b;
       let bGeaendert = false;
@@ -273,7 +273,7 @@ export function weltFuerMa(data, name, waState, heute, maId = sitzungsMaId()) { 
           if (u !== "unsichtbar" && !zelleBestaetigbar({ week: w, block: b, d, zellName, waState: ws, heute: h, pi })) nurLesen.push(`${w.tag}_${bi}_${d}_${pi}`);   // M9 B6bis-2 (30.11) : la ligne `pi` voyage, comme pour zellUrteil (hier : sans pi, la case vue par la maId restait en lecture seule)
           if (u === "aktuell") return z;
           pGeaendert = true;
-          if (u === "unsichtbar") return {};   //  sa case n'existe pas (encore) pour lui
+          if (u === "unsichtbar") { wartet.push(`${bi}:${d}`); return {}; }   //  sa case n'existe pas (encore) pour lui
           const kopie = kopieVon((b.days || [])[d], k);
           kopieTage.set(d, kopie.i);
           return zeileAusKopie(z, kopie.i);   //  SA ligne telle qu'il l'a reçue
@@ -333,7 +333,7 @@ export function weltFuerMa(data, name, waState, heute, maId = sitzungsMaId()) { 
     if (!wGeaendert && !nurLesen.length && !kopieGefiltert) return w;
     geaendert = true;
     const neu = (wGeaendert || kopieGefiltert) ? { ...w, blocks: blocks2 } : { ...w };
-    if (nurLesen.length) neu.nurLesenIds = nurLesen;
+    if (nurLesen.length) neu.nurLesenIds = nurLesen; if (wartet.length) neu.nichtFreigegeben = wartet;
     return neu;
   });
   return geaendert ? { ...data, weeks } : data;
@@ -1009,7 +1009,7 @@ export async function kopieInWocheSchreiben(tag, namen, am, ohne = null) {
   const r = await planungRepository.writeWeekZusammengefuehrt(tag, null,
     { kopie: true, ausServer: (server) => (server ? kopieStempeln(server, namen, am, ohne) : null) });
   //  Pas de semaine relue (semaine absente du magasin) : rien à copier.
-  return r;
+  if (r && r.gespeichert) wocheNachlesen(tag); return r;
 }
 /** Les semaines dont un envoi est en cours (garde du double clic). */
 const LAUFEND = new Set();
@@ -1125,3 +1125,8 @@ export function zurueckGehalten(week, nachweis) {
   if (!nachweis || nachweis.grund || !(nachweis.treffer || []).length) return null;
   return new Set(nachweis.treffer.map(({ e }) => `${namensSchluessel(e.name)}|${(((week.blocks || [])[e.block] || {}).days || [])[e.tag]?.sid}`));
 }
+/** A1 23.12.2026 — L'ÉCRAN APPREND SON PROPRE ENVOI. La copie s'écrit sur la semaine du serveur ; l'écran ignore l'écho de ses écritures
+ *  (1600 ms) et gardait la semaine d'avant : dès le DEUXIÈME envoi, « 3 / 15 haben den aktuellen Plan noch nicht erhalten » et 📨 restaient
+ *  jusqu'au rechargement, et le bouton proposait de renvoyer à tous. Même relecture ciblée que planung.js (R7, K11) : une saisie en cours passe avant. */
+const wocheNachlesen = (tag) => { setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); };
+import { zustandNeuLesen } from "../../lib/leseFehler.js";

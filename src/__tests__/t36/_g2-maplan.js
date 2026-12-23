@@ -5,6 +5,9 @@
 // les ramène à la sienne ; maplan-e1.json n'est PAS régénérée. Posée EN TÊTE (G2 est la dernière couche sur ces
 // lignes : elle se défait la première). Chacun doit se trouver exactement 1 fois.
 export const G2_MAPLAN_TEXT = [
+  // A5 lot 13 (23.12, clé glocke:info_standard_1223) : les trois cloches disent en plus DE QUI elles viennent (`von: name`,
+  // lu seulement sous la clé). Défait ici le premier ; couches suivantes et empreinte inchangées.
+  { neu: ",text:m.text, von: name});", alt: ",text:m.text});", anzahl: 3 },
   { neu: "try{const urteil=await Promise.resolve(gespeichert).then(x=>x,()=>\"fehler\");if(urteil===false||urteil===\"fehler\"){setProb(merkProb);setPtxt(ptxt);if(urteil===\"fehler\")toast(",
     alt: "try{if(await Promise.resolve(gespeichert).catch(()=>false)===false){setProb(merkProb);setPtxt(ptxt);toast(", anzahl: 1 },
   { neu: "la feuille et le texte restent · G2 (vague 4) : refusé (false), App.jsx l.1965 a dit le refus et retiré l'entrée (couche G2MSGS) → aucun second toast ici ; promesse rejetée (rien de dit) → le toast d'ici",

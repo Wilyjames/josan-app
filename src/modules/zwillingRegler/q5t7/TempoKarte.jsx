@@ -13,7 +13,7 @@ import { schalterAn } from "../../../data/backendFlag.js";
 import { ketteVoll, anteileAusHistorie, sollJeGliederVoll } from "../leitstand/kette.js";
 import { zeitraumFenster } from "../leitstand/ausnahmen.js";
 import { leitstandPorten, refusText } from "../leitstand/laden.js";
-import { Q5_T7_SCHALTER, monatsTempo, sollKaskade, monatsLernen } from "./tempo.js"; import { eineQuelleAn, engpassEinheitlich, ENGPASS_REGEL } from "../quelle/zahlenQuelle1216.js"; import { chiffresC1217An } from "../../../lib/hotfixChiffresC1217.js";
+import { Q5_T7_SCHALTER, monatsTempo, sollKaskade, monatsLernen } from "./tempo.js"; import { eineQuelleAn, engpassEinheitlich, ENGPASS_REGEL } from "../quelle/zahlenQuelle1216.js"; import { chiffresC1217An } from "../../../lib/hotfixChiffresC1217.js"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js";
 
 export const q5t7An = () => { try { return schalterAn(Q5_T7_SCHALTER) === true; } catch { return false; } };
 
@@ -112,7 +112,7 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
             </ul>
           ) : <p>{tt("Noch keine abgeschlossene Woche gespeichert — keine Zahl wird geschätzt.")}</p>}
           {monate.length && !monate[monate.length - 1].bilanzGemessen
-            ? <p className="zq7-klein" data-ehrlich="bilanz">{tt("Die Bilanz wird in der App nicht gemessen: das Tempo zählt bis zum letzten gemessenen Glied.")}</p> : null}
+            ? <p className="zq7-klein" data-ehrlich="bilanz">{tt("Die Bilanz zählt hier nicht mit: Das Tempo reicht bis zum letzten Schritt mit Stunden.")}</p> : null}
         </div>
 
         <div className="zq7-teil" data-teil="kaskade">
@@ -152,7 +152,7 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
                   <p>{tt(l.vorschlag.grund)}</p>
                   {darf
                     ? <button type="button" className="zq7-knopf" data-geste="monat-soll-uebernehmen" disabled={laeuft} onClick={uebernehmen}>{tt(laeuft ? "Wird gespeichert …" : "Als Gesamt-Soll übernehmen")}</button>
-                    : <p className="zq7-klein">{tt("Nur die Leitung setzt das Gesamt-Soll.")}</p>}
+                    : <p className="zq7-klein">{tt(nurAnsehen("Nur die Leitung setzt das Gesamt-Soll."))}</p>}
                   {meldung ? <p className="zq7-meldung" role={meldung.fehler ? "alert" : "status"} data-fehler={meldung.fehler ? "ja" : "nein"}>{meldung.text}</p> : null}
                 </div>
               ) : <p className="zq7-klein">{tt("Kein Vorschlag: das Gesamt-Soll passt zum Erreichbaren.")}</p>}

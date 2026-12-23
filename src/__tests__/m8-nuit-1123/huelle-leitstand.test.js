@@ -11,7 +11,8 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 
 const LEITSTAND = "/src/modules/kraftstoff/components/KraftstoffLeitstand.jsx";
-const HEUTE = ["/src/lib/dokument/planFolger.js", "/src/modules/gemeinsam/ZentraleBand.jsx", "/src/modules/dispoteam/components/DispoTeamLeiste.jsx"];
+const HEUTE = ["/src/lib/dokument/planFolger.js", "/src/modules/gemeinsam/ZentraleBand.jsx", "/src/modules/dispoteam/components/DispoTeamLeiste.jsx",
+  "/src/modules/lohn/einstellungen/repository.js"];   // Z4 23.12 : lu au démarrage par App.jsx, il tirait geteilt-spaet et geteilt-mz
 const laden = async (wert) => {
   vi.resetModules();
   if (wert === undefined) vi.stubEnv("PERF_HUELLE_LEITSTAND_1123", ""); else vi.stubEnv("PERF_HUELLE_LEITSTAND_1123", wert);

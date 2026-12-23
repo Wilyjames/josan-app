@@ -82,7 +82,7 @@ export function maSicht({ schichten = [], gelesen = true, online = true, lokal =
 
 export const MA_TEXTE = Object.freeze({
   titel: "Was sich für dich geändert hat",
-  leer: "Keine Änderung für dich seit deiner letzten Bestätigung.",
+  leer: "Keine Änderung für dich.",
   nichtGelesen: "Deine Schichten sind noch nicht vollständig geprüft.",
   erneut: "Erneut prüfen",
   offline: "Offline",

@@ -45,7 +45,7 @@ export default function SammelRuecknahmeKnopf({ monat, zeilen = [], freigaben = 
         details: (
           <div data-anker="lohn.sammelruecknahme-liste">
             <ul>{kandidaten.map((k) => <li key={k.mitarbeiterId}>{k.name}</li>)}</ul>
-            <div>{tt("Die Freigabe fällt für alle Genannten zurück ; der Lohn wird nicht ausgezahlt. Im nächsten Schritt ist ein Grund Pflicht.")}</div>
+            <div>{tt("Die Freigabe fällt für alle Genannten zurück; der Lohn wird nicht ausgezahlt. Im nächsten Schritt ist ein Grund Pflicht.")}</div>
           </div>
         ),
         gefahr: true,

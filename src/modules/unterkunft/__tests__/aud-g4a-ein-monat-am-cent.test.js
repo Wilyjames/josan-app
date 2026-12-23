@@ -111,7 +111,7 @@ describe("AUD-D12-001 · deux contrats, un mois — une règle, chiffrée partou
     const leer = st.filter((p) => p.leerstand);
     expect(simC.map((p) => cent(p.betrag))).toEqual([1960]);
     expect(leer.map((p) => [p.bezeichnung, cent(p.betrag), p.wirkung])).toEqual(
-      [["Leerstand AUDIT-Pension Bahnblick · 2026-11", 17640, "nicht_umlegen"]]);
+      [["Leerstand AUDIT-Pension Bahnblick · 11.2026", 17640, "nicht_umlegen"]]);
     expect(cent(st.reduce((s, p) => s + p.betrag, 0))).toBe(cent(ue.betragMonat));
   });
 

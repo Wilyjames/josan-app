@@ -90,9 +90,19 @@ export function kapazitaetJeArtikel(material, von, bis) {
   return out;
 }
 
+/** Une cause = une ligne, la liste derrière (le Chef, 23.12 : 34 fois « Rückgabe nicht gelesen »). Rien d'ouvert → {}. */
+function offenZu(art, zeilen, orte = 0) {
+  const n = zeilen.length;
+  if (!n) return {};
+  const satz = art === "fahrzeug"
+    ? `${n === 1 ? "1 Fahrzeug steht" : `${n} Fahrzeuge stehen`} in der Werkstatt, ohne Tag der Rückkehr. Der Fuhrpark trägt die Reparatur als erledigt ein.`
+    : `${n === 1 ? "1 Artikel liegt" : `${n} Artikel liegen`} noch auf ${orte === 1 ? "1 Baustelle" : `${orte} Baustellen`} und ${n === 1 ? "ist" : "sind"} dort ab heute nicht mehr eingeplant. Das Material-Team holt sie zurück und trägt die Rückgabe ein.`.replace("holt sie", n === 1 ? "holt ihn" : "holt sie");
+  return { offen: { satz, zeilen } };
+}
+
 /**
  * Ce que la Lage montre (`l` = lauf, `stand`, `heute`). AUS → null.
- * → { fahrzeuge: { gelesen, zeilen }, material: { gelesen, zeilen }, kapazitaet: { gelesen, zeilen } }
+ * → { fahrzeuge: { gelesen, zeilen, offen? }, material: { gelesen, zeilen, offen?: { satz, zeilen } }, kapazitaet: { gelesen, zeilen } }
  */
 export function rueckkehrLage(l, stand, heute) {
   if (!rueckkehrEcranAn()) return null;
@@ -106,12 +116,10 @@ export function rueckkehrLage(l, stand, heute) {
   const fzGelesen = q.Fahrzeuge === "gelesen", matGelesen = q.Material === "gelesen";
   const fahrzeuge = { gelesen: fzGelesen, zeilen: fzGelesen ? [
     ...z.filter((x) => x.typ === "fahrzeug").map((x) => ({ ab: x.ab, text: `${kennz.get(x.id) || "ein Fahrzeug"}: wieder einsatzbereit ab ${datum(x.ab)} (Reparatur erledigt, Zustand vor Fahrtantritt prüfen)` })),
-    ...o.filter((x) => x.typ === "fahrzeug").map((x) => ({ ab: null, text: `${kennz.get(x.id) || "ein Fahrzeug"}: in der Werkstatt · Rückkehr nicht gelesen` })),
-  ] : [] };
+  ] : [], ...(fzGelesen ? offenZu("fahrzeug", o.filter((x) => x.typ === "fahrzeug").map((x) => kennz.get(x.id) || "ein Fahrzeug")) : {}) };
   const material = { gelesen: matGelesen, zeilen: matGelesen ? [
     ...z.filter((x) => x.typ === "material").map((x) => ({ ab: x.ab, text: `${x.menge} × ${art.get(x.id) || "ein Artikel"} von Baustelle ${txt(x.baustelle)}: wieder verfügbar ab ${datum(x.ab)} (nach Kontrolle und Transport)` })),
-    ...o.filter((x) => x.typ === "material").map((x) => ({ ab: null, text: `${x.menge} × ${art.get(x.id) || "ein Artikel"} auf Baustelle ${txt(x.baustelle)}: Rückgabe nicht gelesen` })),
-  ] : [] };
+  ] : [], ...(matGelesen ? offenZu("material", o.filter((x) => x.typ === "material").map((x) => `${x.menge} × ${art.get(x.id) || "ein Artikel"} auf Baustelle ${txt(x.baustelle)}`), new Set(o.filter((x) => x.typ === "material").map((x) => norm(x.baustelle))).size) : {}) };
   const k = kapazitaetJeArtikel(a && a.welt ? a.welt.material : null, l && l.von, l && l.bis);
   return { fahrzeuge, material, kapazitaet: { gelesen: k != null, zeilen: k || [] } };
 }

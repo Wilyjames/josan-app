@@ -4,6 +4,17 @@
 // Geburtstag, E-Mail, einladbare, Einladen, Erneut senden ; inviteMA intact). Délibéré, derrière la clé. Comme
 // _1213-konten-stamm.js : ramenés à la forme d avant (chacun exactement 1 fois), PUIS le reste est jugé octet pour octet.
 export const MA_ANLAGE_1218_STAMM_TEXT = [
+  // Z5 23.12 : le retrait par qui n'écrit pas le plan (austrittPlan1223.js) ; en premier : une paire plus bas ôte l'import et la phrase qu'elles allongent
+  { neu: " import { krankAmAustrittHinweis } from \"../lohn/krankAmAustritt.js\"; import { austrittPlanMelden, planBleibtSatz } from \"./austrittPlan1223.js\";",
+    alt: " import { krankAmAustrittHinweis } from \"../lohn/krankAmAustritt.js\";", anzahl: 1 },
+  { neu: "const stichtag=heuteIso();const planDarf=darfSchreiben(\"plan\",drole,schreibRechte);const krankHinweis=await krankAmAustrittHinweis(m,stichtag);",
+    alt: "const stichtag=heuteIso();const krankHinweis=await krankAmAustrittHinweis(m,stichtag);", anzahl: 1 },
+  { neu: "        +\"\\n\"+`${planFolgen.entfernen.length} ${tt(\"geplante Schicht(en) betroffen\")}`+(planFolgen.entfernen.length&&!planDarf?\" — \"+tt(planBleibtSatz(planDarf)):\"\")\n",
+    alt: "        +\"\\n\"+`${planFolgen.entfernen.length} ${tt(\"geplante Schicht(en) betroffen\")}`\n", anzahl: 1 },
+  { neu: "      if(!planDarf)austrittPlanMelden({maId:m&&m.id,name:m&&m.name,datum:stichtag,schichten:planFolgen.entfernen}).catch(e=>console.warn(\"[stamm] Austritt-Glocke Plan\",e));if(updateWeek&&planDarf)for(const e of planFolgen.entfernen){",
+    alt: "      if(updateWeek)for(const e of planFolgen.entfernen){", anzahl: 1 },
+  { neu: "        toast(`${planFolgen.entfernen.length} ${tt(\"geplante Schicht(en) betroffen\")}`+(planDarf?\"\":\". \"+tt(planBleibtSatz(planDarf))),\"warn\");",
+    alt: "        toast(`${planFolgen.entfernen.length} ${tt(\"geplante Schicht(en) betroffen\")}`,\"warn\");", anzahl: 1 },
   { neu: "return <div className=\"ma-suche\" style={{display:\"flex\",gap:8,alignItems:\"center\",flexWrap:\"wrap\",margin:\"0 0 10px\"}} onClickCapture={maAnlage?maAnlageKlick:undefined}>",
     alt: "return <div className=\"ma-suche\" style={{display:\"flex\",gap:8,alignItems:\"center\",flexWrap:\"wrap\",margin:\"0 0 10px\"}}>", anzahl: 1 },
   { neu: "{maDarf?(x=>maAnlage?<span style={{display:\"contents\"}} onClickCapture={maAnlageKlick}>{x}</span>:x)(<button className=\"btn-addp\" style={{marginTop:10}} onClick={add}>{tt(\"+ Mitarbeiter\")}</button>):null}",
@@ -35,4 +46,6 @@ export const MA_ANLAGE_1218_STAMM_TEXT = [
     alt: "", anzahl: 1 },
   { neu: "+(krankHinweis?\"\\n\"+krankHinweis:\"\")",
     alt: "", anzahl: 1 },
+  { neu: "<StammKopf sd={sd} tt={tt} darf=",   // Z5 23.12 : l en-tête nomme les Kunden sans LNW-Typ que le menu compte
+    alt: "<StammKopf tt={tt} darf=", anzahl: 1 },
 ];
