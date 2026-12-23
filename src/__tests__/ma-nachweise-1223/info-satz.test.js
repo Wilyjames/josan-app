@@ -1,0 +1,21 @@
+// MA-2 · 23.12.2026 — INFO-STANDARD : was, seit wann, wer ist dran, was passiert sonst. Welt erfunden.
+import { it, expect } from "vitest"; import fs from "node:fs";
+import * as S from "../../modules/ma/infoSatz.js";
+const J = new Date("2026-12-23T13:00:00Z"); const lies = (f) => fs.readFileSync(f, "utf8");
+it("Zeiten : Ende der Schicht, auch über Mitternacht ; Meldezeit in Berliner Zeit ; Differenz zum Plan", () => {
+  expect(S.istFehltSatz({ datum: "2026-12-18", von: "07:00", bis: "15:00" })).toBe("Deine Ist-Zeit fehlt seit Fr., 18.12., 15:00 Uhr. Bis du sie einträgst, zählt der Plan. Ist der Monat abgeschlossen, kannst du sie nicht mehr eintragen.");
+  expect(S.schichtEnde("2026-12-31", "22:00", "06:00")).toBe("Fr., 01.01., 06:00 Uhr");
+  expect(S.istPruefSatz({ seit: "2026-12-22T15:20:00Z", istMin: 525, planMin: 450 })).toBe("Gemeldet am 22.12. um 16:20 Uhr, 1:15 Std. mehr als geplant. Das Büro ist dran. Bis zur Prüfung zählt der Plan.");
+  expect(S.istPruefSatz({ istMin: 450, planMin: 450 })).toBe("Das Büro ist dran. Bis zur Prüfung zählt der Plan."); });
+it("Nachweis, PSA, Unterweisung, Meldung : Tage stimmen, Unbekanntes fällt weg", () => {
+  expect(S.nachweisSatz("2026-12-01", J)).toBe("Seit 22 Tagen abgelaufen. Lade den neuen unten hoch."); expect(S.nachweisSatz("2027-01-08", J)).toBe("Kümmere dich bis Fr., 08.01. um den neuen.");
+  expect(S.nachweisSatz("2027-08-30", J)).toBe(""); expect(S.nachweisSatz(null, J)).toBe(""); expect(S.nachweisSatz("2026-12-23", J)).toMatch(/nur noch heute/);
+  expect(S.psaSatz("2026-12-21", J)).toMatch(/^Wartet seit 2 Tagen auf dich\./); expect(S.psaSatz("", J)).toMatch(/^Wartet auf dich\./);
+  expect(S.unterweisungSatz("2026-11-02", J)).toMatch(/^Seit 51 Tagen abgelaufen/); expect(S.unterweisungSatz("2027-03-02", J)).toBe("");
+  expect(S.meldungSatz({ typ: "nachmeldung", erstellt: "2026-12-23T13:50:00Z" })).toBe("Gesendet am 23.12. um 14:50 Uhr. Die Disposition ist dran. Der Tag zählt erst nach ihrer Freigabe.");
+  expect(S.meldungSatz({ typ: "reklamation" })).toMatch(/^Die Lohnbuchhaltung ist dran/); expect(S.fehltTage(["2026-12-21", "2026-12-18"])).toBe("Mo., 21.12. und Fr., 18.12."); expect(S.fehltTage(["2026-12-21", "2026-12-18", "2026-12-17"])).toBe("Mo., 21.12. und 2 weitere"); });
+it("die Schirme zeigen die Sätze", () => {
+  const std = lies("src/modules/maDesign2/stunden/Stunden.jsx"); for (const f of ["istFehltSatz", "istPruefSatz", "fehltTage"]) expect(std).toMatch(new RegExp(`${f}\\(`));
+  expect(std).toContain("Dein Urlaubsanspruch ist nicht eingetragen. Frag die Verwaltung im Team.");
+  expect(lies("src/modules/maDesign2/plan/Plan.jsx")).toMatch(/lnFehltSatz\(/); expect(lies("src/modules/zeitMeldung/ZeitMeldung.jsx")).toMatch(/meldungSatz\(a\)/);
+  expect(lies("src/modules/ma/PsaAusgabeUnterschreiben.jsx")).toMatch(/psaSatz\(/); const p = lies("src/modules/ma-profil/ProfilMaquette.jsx"); expect(p).toMatch(/nachweisSatz\(/); expect(p).toMatch(/unterweisungSatz\(/); });

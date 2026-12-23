@@ -31,7 +31,7 @@ import { MA_ANSICHT_SPERRWORT, DROLE_LABEL } from "../../lib/roles.js";
 import { clean, normTel, formatTel, uid, initials } from "../../lib/format.js";
 import { isoDay, today0, berlinTageDiff, anzeigeTag, monthLabel, dateLabel } from "../../lib/dates.js";
 import { qualisVon, qualisMit, qualisOhne, QUALIS_UNGELESEN_TEXT } from "../../lib/qualisStand.js";
-import { eigeneUnterweisungen } from "../../lib/eigene-unterweisungen.js";
+import { eigeneUnterweisungen } from "../../lib/eigene-unterweisungen.js"; import { nachweisSatz, unterweisungSatz } from "../ma/infoSatz.js";
 import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage } from "../../lib/unterweisung-zeilen.js";
 import { treffpunktTeile } from "../../lib/treffpunkt.js";
 import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../lohn/meineAbrechnungen.js";
@@ -590,7 +590,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </span>
             {!(c === "g" && pr && pr.status === "ungueltig") && <span className={"mx-mst " + c}>{lab}</span>}
             {pr && <span className={"mx-mst " + pr.c} data-anker="nachweis-pruefung">{tt(pr.lab)}</span>}
-            {pr && pr.grund && <small className="mx-prof-sm">{tt("Verwaltung")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className="mx-prof-sm" data-anker="ma-profil.nachweis-folge">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}
+            {nachweisSatz(q.ablauf) && <small className="mx-prof-sm" data-anker="ma-profil.nachweis-satz">{tt(nachweisSatz(q.ablauf))}</small>}{pr && pr.grund && <small className="mx-prof-sm">{tt("Verwaltung")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className="mx-prof-sm" data-anker="ma-profil.nachweis-folge">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}
             {dateiNachreichenMoeglich(q, pr) && !nurLesen && <button type="button" className="mx-mini" onClick={() => { setNachId(q.id); if (refNach.current && typeof refNach.current.click === "function") refNach.current.click(); }}>{tt("Datei nachreichen")}</button>}   {/* M9 L5-v2 (30.11) · C40 : sous ma:nachreichen_unklar_1130, aussi sur une pièce « unklar » / « ungültig » (hier : seulement une ligne partie sans fichier) */}
             {q.fileId && <button type="button" className="mx-mini" onClick={() => maAnsehen(q.fileId, q.fname || q.name)}>{tt("ansehen")}</button>}
             {!nurLesen && !q.ausDokument && <button type="button" className="mx-mini" aria-label={tt("Nachweis entfernen")} onClick={() => nachweisEntfernen(q)}>×</button>}
@@ -632,7 +632,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           <span className="mx-tx">
             <b>{z.thema || tt("Unterweisung")}</b>
             <small className="mx-prof-sm">{(z.datum ? tag(z.datum) : "—") + (z.bis && z.bis !== z.datum ? " – " + tag(z.bis) : "") + (z.notiz && z.notiz !== "Gruppenschulung" ? " · " + z.notiz : "")}</small>
-            <small className="mx-prof-sm">{[z.gruppe ? tt("Gruppenschulung") : null, z.ablaufAm ? tt("bis") + " " + tag(z.ablaufAm) : null, z.stand === "abgelaufen" ? tt("abgelaufen") : z.stand === "laeuft_ab" ? tt("noch") + " " + z.tage + " " + tt("Tage") : null].filter(Boolean).join(" · ")}</small>
+            <small className="mx-prof-sm">{[z.gruppe ? tt("Gruppenschulung") : null, z.ablaufAm ? tt("bis") + " " + tag(z.ablaufAm) : null, z.stand === "abgelaufen" ? tt("abgelaufen") : z.stand === "laeuft_ab" ? tt("noch") + " " + z.tage + " " + tt("Tage") : null].filter(Boolean).join(" · ")}</small>{unterweisungSatz(z.ablaufAm) ? <small className="mx-prof-sm">{tt(unterweisungSatz(z.ablaufAm))}</small> : null}
           </span>
         </div>)}
         {/* B.finitions-ma 09.11 : les Lesebestätigungen du Team-Chat comme Nachweis (ex-MaGruppenNachweise) ; jamais sous viewAs : la RPC lit le compte connecté */}
