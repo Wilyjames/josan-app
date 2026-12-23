@@ -31,7 +31,7 @@ export const pruefen = ({ telefon, wurzel = null }) => {
   const breit = document.documentElement.scrollWidth; if (!wurzel && breit > VW + 1) { const schuld = [...document.querySelectorAll("body *")].filter((e) => { const r = R(e); return r.width > 1 && r.right > VW + 1 && r.left < breit && e.checkVisibility() && !klemmen(e, false).some(([, rx, , cx]) => rx || cx); }); const innen = schuld.filter((e) => !schuld.some((x) => x !== e && e.contains(x))).slice(0, 5); for (const e of innen.length ? innen : [document.body]) melden("seite_breit", e, `${breit} > ${VW}`); }
   const gemeldet = new Set();
   for (const t of texte) {
-    const { e, b, sicht, hart } = t, s = S(e);
+    const { e, b, hart } = t, s = S(e);
     // ── 2 texte coupé ──
     if (!gemeldet.has(e)) {
       const eigen = s.overflowX !== "visible" && !/auto|scroll/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0, hoch = s.overflowY !== "visible" && !/auto|scroll/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 3 && e.clientHeight > 0;
