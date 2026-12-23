@@ -1,6 +1,6 @@
 # Z5-SERVER · le serveur des écrans du Zwilling
 
-`c4/zwilling-neu-server-1223` @ 79e65420632 · base 3ad4ba9ac80 · clé `zwilling:nach_planspiel_1223`. À poser dans l'ordre, par COORD2 seul ; chaque migration a son inverse.
+`c4/zwilling-neu-server-1223` @ c2fedbd0749 · base 3ad4ba9ac80 · clé `zwilling:nach_planspiel_1223`. À poser dans l'ordre, par COORD2 seul ; chaque migration a son inverse.
 
 | Migration | Ce qu'elle apporte | Qui l'attend |
 |---|---|---|
@@ -17,7 +17,7 @@
 ## 0. COORD2, à jouer AVANT de poser (lecture seule)
 ```sql
 select p.proname, md5(p.prosrc) md5,
-  case when md5(p.prosrc) = case p.proname when 'netz_motor_stufe' then 'dc55136eb5b835ed233c55adcd90cdaa' else '6ec1ff70f21a5d0a1c6b97bb345f7dba' end
+  case when md5(p.prosrc) = case p.proname when 'netz_motor_stufe' then 'dc55136eb5b835ed233c55adcd90cdaa' else 'e6110b87e2e6c72e91826650ec095def' end
        then 'gut' else 'ANDERS : nicht legen, Z5 fragen' end stand
 from pg_proc p where p.pronamespace = 'public'::regnamespace
   and p.proname in ('netz_motor_stufe', 'tagesbericht_mein_zwilling_profil_schritte')
@@ -25,6 +25,13 @@ union all
 select 'zwilling_auftrag_reservieren (P3, 20261223420000)', null, case when to_regprocedure('public.zwilling_auftrag_reservieren(uuid)') is null then 'gut : nicht gelegt' else 'liegt schon : geht auch, doppelt' end;
 ```
 Attendu : trois lignes « gut ». 200000 modifie `tagesbericht_mein_zwilling_profil_schritte`, 206000 modifie `netz_motor_stufe`. Si un corps diffère, la migration s'arrête d'elle-même et n'écrase rien.
+
+**Réglé le 23.12 (09080d51c80)** : le corps lu en production (md5 e6110b87e2e6c72e91826650ec095def) est celui de 20261208034200 après `jumeau_nr_filter_setzen(true)` : le filtre d'étape y va de 1 à 40, plus de 1 à 8 (même md5, calculé). 200000 l'accepte et garde 1–40. Sans cela, la version rapide aurait oublié les étapes 9 à 40. `zwilling_schirm_ziele` (202000) avait le même défaut : corrigé aussi.
+Les deux fonctions entrent dans la liste de `jumeau_nr_filter_setzen` : une bascule future les suit. Après la pose, `tagesbericht_mein_zwilling_profil_schritte` doit porter md5 12ae14c38ec98b5e0584956c35da6d6a.
+Banc ⑨ : les deux corps, une chaîne de douze étapes, pose, bascule, retour au caractère ; tout le reste du banc tourne maintenant dans l'état de la production.
+
+**Réglé le 23.12 (c2fedbd0749), défaut vu par Z1** : `fuer_dich` comptait zéro. Un ordre porte l'id du code (« D4.phasec.lnBuero »), `jumeau_katalog_1216` l'autre forme, et 224 Abläufe sur 705 y manquent. Une règle pour toutes nos lectures : `zwilling_schirm_ablauf_id`, `zwilling_schirm_traeger` (générées depuis `docs/ablaeufe-1217/KATALOG.json` par `scripts/zwilling-neu-1223/traeger-sql.mjs`, à relancer si le catalogue change).
+Trouvé en passant : 11 Abläufe marqués « paie » n'ont pas « lohn » dans leur nom ; notre filtre les laissait passer. Ils sont exclus partout maintenant.
 
 ## 1. Pour COORD2 : l'ordre exécuté deux fois
 

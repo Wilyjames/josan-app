@@ -4,7 +4,7 @@
 | Tête | Sha | Dedans |
 |---|---|---|
 | ordres 1 et 2 | `c4/zwilling-smart-tete-1223` @ 1132842ae39 | Z0 à Z5, S2, S3, S5, S6, S7. Contrôle d'avant : 8 308 verts, 1 rouge corrigé. S1 et S4 manquent |
-| ordre 3 | `c4/app-entiere-tete-1223` @ 4719397c739 | P1 lot 3, P2 fini, P3 lots 1 à 3, P4 lot 7 et P5, P6 (branche « b »), P7 lots 1 à 15, SRV1, SRV2 (dix), SRV3 sans R9, A1 lot 1, CSS-SOCLE, CSS-TELEFON, MA lot 1 |
+| ordre 3 | `c4/app-entiere-tete-1223` @ c66425ea737, **PAS PRÊT, ne pas poser** : MA-TELEFON refait son lot 1 (gardes rouges), nouveau sha attendu ; essais en cours. Les branches seules marquées urgentes (LN par mail, sauvegarde) ne sont pas concernées | P1 lot 3, P2 fini, P3 lots 1 à 3, P4 lot 7 et P5, P6 (branche « b »), P7 lots 1 à 15, SRV1, SRV2 (dix), SRV3 sans R9, A1 lot 1, CSS-SOCLE, CSS-TELEFON, MA lot 1 |
 
 **1. LN par e-mail, à poser avant lundi 28.12., 08:00 :** le défaut du oui est corrigé, RECETTE dit BON. Prends **`c4/app-ln-auto-1223` @ 7ece663f0a6** (P4 fini, contient P5 ; liste complète en tête de `prets/P4-LN-AUTO.md` ; plus jamais cda03d08355) : contrôle avant, migration `20261223440000` corrigée, Edge `ln-mail`, app, contrôle après.
 
@@ -22,7 +22,9 @@
 
 **9. P3 fini : `c4/app-projekt-auto-1223` @ c4a45c68277**, migration de plus `20261223423000`, avec inverse ; `ueberwachung-r8` y est corrigé.
 
-**10. Z5 a adapté ses migrations à la production : `c4/zwilling-neu-server-1223` @ 09080d51c80** (remplace 79e65420632 et lève le point 7 de 10:35). Après la pose de `20261223200000`, le md5 de `tagesbericht_mein_zwilling_profil_schritte` doit être 12ae14c38ec98b5e0584956c35da6d6a. **Mesure corrigée : l'ouverture de la direction pèse 4,9 Mo, pas 13,7** (les 8 Mo de documents étaient un remplissage du banc). Le nombre de demandes (135) reste à réduire.
+**10. Z5 a adapté ses migrations à la production : `c4/zwilling-neu-server-1223` @ c2fedbd0749** (remplace 79e65420632 et lève le point 7 de 10:35). Après la pose de `20261223200000`, le md5 de `tagesbericht_mein_zwilling_profil_schritte` doit être 12ae14c38ec98b5e0584956c35da6d6a. **Mesure corrigée : l'ouverture de la direction pèse 4,9 Mo, pas 13,7** (les 8 Mo de documents étaient un remplissage du banc). Le nombre de demandes (135) reste à réduire.
+
+**11. Rouge sur h96d nue, pour toi :** `c2-nach-vollstaendig-1219` (deux essais) : une migration, sans doute `20261223130000`, manque dans la liste NACH. **P7-LOHN-lecture.sql a deux requêtes de plus (E : mois rouverts ; F : Fixgehalt entre 0 et 100, un « 2.750 » saisi était enregistré 2,75).** Un ordre déjà préparé s'exécute encore pendant un Stopp : Z2 corrige `ausfuehren.js`, à partir de la version de ma tête ; n'y touche pas en même temps. K11 : `c4/fix-start-wiederholt-1223` @ 14443fe59c6 et `c4/fix-sitzung-haengt-1223` @ f76675894c2 arrivent, fin des essais en cours. `ui:responsive_gesamt` : mesurée par CSS-SOCLE, rien à gagner, reste éteinte.
 
 **7. Défaut en production, chez A1 :** « Posten ohne sichere Person » donne −17 à la direction et −56 à neuf profils, pour les mêmes données. Droits inchangés, l'écran dira « nicht lesbar ».
 

@@ -35,10 +35,17 @@ La feuille critique (`VITE_PERF_CSS_KRITISCH_1221`) avait encore un trou : les p
 **À décider par COORD2** : allumer la feuille critique au build, oui ou non.
 
 ## Chiffres du 23.12.
-145 causes à examiner au départ. Causes communes : 6 corrigées, une avec un petit reste (« Schulungen » : 0,08 à 390 et 0,10 à 1440). Le reste est par écran, chez CSS-TELEFON et CSS-BUERO.
+145 causes à examiner au départ. Causes communes : 6 corrigées, une avec un petit reste (« Schulungen » : 0,08 à 390). Le reste est par écran, chez CSS-TELEFON et CSS-BUERO.
 
-## Ensuite
-Le saut restant (« Schulungen »), puis les règles mortes avec preuve.
-Petits textes restants : l'app Mitarbeiter (11 et 11,5) suit l'image de design validée ; pas touchée, question au Chef. « Projektierung » (10,5 à 11,5) a sa propre feuille : CSS-TELEFON.
-Bouton « J » : voir `inventaire/CSS.md`, chez CSS-TELEFON.
-`ui:responsive_gesamt` : pas touchée ; ce qu'elle changerait reste à mesurer.
+## Points clos sans changement
+- **`ui:responsive_gesamt`** : reste éteinte, et elle est verrouillée dans l'app (`src/lib/gesperrteSchalter.js`). Son effet, simulé sur 15 écrans à 390 et 1440 : aucun texte coupé de moins ; les titres de chiffres rétrécissent (13 → 12 au téléphone, 11,5 → 11 au bureau) ; quelques pastilles bougent. Rien ne justifie de l'allumer. Deux écrans à 1440 (Cockpit, Lohn-Automatik) chargeaient encore pendant la mesure : leur ligne ne compte pas.
+- **Saut sur « Schulungen »** : 0,08 à 390, 0,00 à 1440. Le contenu est plus court qu'une page, la fin remonte une fois. Laissé.
+- **Assistent** : la page descend seule à l'ouverture, c'est voulu (fin de la conversation).
+- **Règles mortes** : 905 candidates, 13 Ko sur 353. La preuve écran par écran manque, donc rien ne part. Le gain est du côté de la feuille critique : environ 1 s à froid au téléphone, mesuré par C2-VITESSE, pas par moi.
+
+## Chez d'autres
+- Bouton « J » au téléphone : il couvre du texte, et la moitié de « Fragen » dans l'Assistent. Cause et correction dans `inventaire/CSS.md`, chez CSS-TELEFON.
+- « Projektierung » (textes de 10,5 à 11,5) a sa propre feuille : CSS-TELEFON.
+
+## Question au Chef
+Les plus petits textes de l'app Mitarbeiter (11 et 11,5) suivent l'image de design. Les porter à 12, oui ou non ?
