@@ -1,0 +1,74 @@
+// ============================================================
+//  css:info_unten_1223 (CSS-BUERO, 23.12.2026) — Chef, 19:40, mot pour mot : « Tout ça ne doit pas encombrer la page. Les trucs
+//  informatifs doivent être en bas. » (prets/CHEF-1940-LAGE-PLATZ.md). Ici le grand écran, dès 1024.
+//  Le travail d'abord, l'information après lui : Wochenplan (le tableau suit la barre, « Plan senden » et le filtre), Rentabilität
+//  (le tableau des Baustellen), Wirtschaft, Kosten & Erlöse, Baustellen-Postfach (la carte du Zwilling passe après l'écran).
+//  Méthode de css:neu_unten_1221 : CSS `order` seulement, DOM, lecture, clavier et impression inchangés ; rien n'est retiré ni caché.
+//  Une ligne « Weiter unten » au-dessus du tableau mène à ce qui est descendu : un clic, rien ne se perd.
+//  Reste en haut : ce qui avertit (lecture tombée, « Nur Lesen »), un mode en cours (bord pointillé), une saisie ouverte (.gb-fokus).
+//  Posée par le fil d'Ariane avec css:neu_unten_1221. AUS (clé absente ou ≠ « an ») : null, l'arbre d'hier.
+//  Fiche : docs/schalter/css-info-unten-1223.md
+// ============================================================
+import { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { tt } from "../i18n.js";
+import { schalterAn } from "./schalterKarte.js";
+
+export const INFO_UNTEN = "css:info_unten_1223";
+export const infoUntenAn = () => { try { return schalterAn(INFO_UNTEN) === true; } catch { return false; } };
+
+const P = '.content .dispo-plan[data-anker="plan"]', Z = '[data-anker^="zwilling."]', S = ".kf-lt.stk";
+const BANNER = '.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"])';
+
+export const infoUntenCss = () => `@media screen and (min-width:1024px){
+${P}>.pa2{order:1}
+${P}>:is(${BANNER},.dist-korr,.card.ja,.v2e){order:2}
+${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anker="autopilot.planung"]){order:3}
+.content:has(>${S}+.iu-ort+${S}){display:flex;flex-direction:column}
+.content>${S}:has(+.iu-ort+${S}){order:1}
+.content:has(>${S}+.iu-ort+${S})>${Z}{order:2}
+.content:has(>${S}+.iu-ort+${S})>[data-anker="josan-band-ende"]{order:3}
+.content :is([data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach){display:flex;flex-direction:column}
+.content :is([data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach)>${Z}{order:1;margin-top:var(--sp-4)}}
+.iu-ort{display:none}
+@media screen and (min-width:1024px){.iu-ort{display:block}}
+.iu-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-4);margin:0 0 var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted)}
+.iu-zeile>button{min-height:2.75rem;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--tinte);cursor:pointer}
+.iu-zeile>button:hover{text-decoration:underline}`;
+
+/** Les deux écrans dont le travail est loin sous l'information : [devant quoi la ligne se pose, ce qui est descendu]. */
+export const ORTE = [
+  [".content>.dispo-plan>.fsearch", [
+    ["Planungsassistent", ".dispo-plan>.pa2"], ["Planungsqualität", ".dispo-plan>.geld-banner.reihe:has(+#geo-lauf)"],
+    ["Kosten", ".dispo-plan>.geld-banner:not(.reihe)"], ["Frage an Josan", ".dispo-plan>.card.ja"]]],
+  [`.content>${S}+${S},.content>${S}+.iu-ort+${S}`, [
+    ["Alarme", `.content>${S} .sec:has([data-anker="statistiker-alarme"])`], ["Baustellen-Pilotage", `.content>${S} .sec:has([data-baustelle])`]]],
+];
+const finde = (wo) => { for (const [vor, ziele] of ORTE) { const e = wo.querySelector(vor); if (e) return { e, ziele: ziele.filter(([, z]) => wo.querySelector(z)) }; } return null; };
+const hin = (sel) => { const e = document.querySelector(sel); if (!e) return; if (!e.hasAttribute("tabindex")) e.tabIndex = -1; e.scrollIntoView({ block: "center" }); e.focus({ preventScroll: true }); };
+
+function Zeile() {
+  const anker = useRef(null), [ort, setOrt] = useState(null), [ziele, setZiele] = useState([]);
+  useLayoutEffect(() => {
+    const wurzel = anker.current && (anker.current.closest(".main") || document.body), host = document.createElement("div");
+    host.className = "iu-ort no-print"; host.setAttribute("data-anker", "info-unten.ort"); setOrt(host);
+    const setzen = () => {
+      const f = finde(wurzel);
+      if (!f) { if (host.parentNode) host.remove(); return; }
+      if (f.e.previousSibling !== host) f.e.parentNode.insertBefore(host, f.e);
+      setZiele((alt) => (alt.map((z) => z[0]).join() === f.ziele.map((z) => z[0]).join() ? alt : f.ziele));
+    };
+    setzen(); let bild = 0;
+    const mo = typeof MutationObserver === "function" ? new MutationObserver(() => { if (!bild) bild = requestAnimationFrame(() => { bild = 0; setzen(); }); }) : null;
+    if (mo) mo.observe(wurzel, { childList: true, subtree: true });
+    return () => { if (mo) mo.disconnect(); cancelAnimationFrame(bild); host.remove(); };
+  }, []);
+  return <><span ref={anker} hidden />{ort && ziele.length ? createPortal(
+    <div className="iu-zeile" data-anker="info-unten.zeile"><span>{tt("Weiter unten")}:</span>
+      {ziele.map(([wort, sel]) => <button key={wort} type="button" onClick={() => hin(sel)}>{tt(wort)}</button>)}</div>, ort) : null}</>;
+}
+
+/** AUS → null (aucun nœud). */
+export function infoUnten({ an = infoUntenAn } = {}) {
+  return an() ? <><style data-info-unten="">{infoUntenCss()}</style><Zeile /></> : null;
+}
