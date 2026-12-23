@@ -12,7 +12,6 @@
 //  Eigener Stand, nicht lib/leseFehler.js : dort löscht die gelungene Lesung der
 //  KV-Kopie den Ausfall, auch wenn die Woche selbst weiter nicht kommt.
 // ============================================================
-import { useSyncExternalStore } from "react";
 import { zustandNeuLesen, leseFehlerFuer, leseFehlerListe, aufLeseFehler } from "./leseFehler.js";
 import { montagVonWeekTag, berlinTag, berlinTagPlus, isoWeek } from "./dates.js";
 
@@ -124,10 +123,9 @@ function zuHeute() {
   heuteFehlte = false; setTimeout(() => { if (heuteZeigen) heuteZeigen(); }, 400);
 }
 
-const abonnieren = (f) => { HOERER.add(f); const ab = aufLeseFehler(f); return () => { HOERER.delete(f); ab(); }; };
-const lesen = () => stand + (leseFehlerFuer(["plan:index"]) ? 0.5 : 0) + (leseFehlerFuer(BESTAETIGUNG) ? 0.25 : 0);
-/** Zeichnet neu, wenn sich der Stand ändert. */
-export function usePlanUngelesen() { return useSyncExternalStore(abonnieren, lesen, lesen); }
+export const planUngelesenAbonnieren = (f) => { HOERER.add(f); const ab = aufLeseFehler(f); return () => { HOERER.delete(f); ab(); }; };
+export const planUngelesenLesen = () => stand + (leseFehlerFuer(["plan:index"]) ? 0.5 : 0) + (leseFehlerFuer(BESTAETIGUNG) ? 0.25 : 0);
+// Der Hook steht in planUngelesenHook.js : dieses Modul bleibt ohne React (t40 : der Graph der Lohnregel liest planung.js).
 
 /** Für die Bänke. */
 export function _planUngelesenVergessen() { if (uhr) clearTimeout(uhr); uhr = null; versuch = 0; heuteFehlte = false; OFFEN.clear(); sagen(); }
