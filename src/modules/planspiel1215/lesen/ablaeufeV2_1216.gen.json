@@ -21738,7 +21738,7 @@
       "projektmanager"
      ],
      "gesteId": "projekte.nachtragNachweisErgaenzen",
-     "geste": "src/modules/projekte/nachtragTerrainRepository.js:93",
+     "geste": "src/modules/projekte/nachtragTerrainRepository.js:112",
      "schirm": "src/modules/projekte/components/NachtragTerrainKarte.jsx:65",
      "rechtZeile": "src/lib/roles.js:1752",
      "ausloeser": {
@@ -21755,13 +21755,13 @@
        "art": "verlauf",
        "typ": "nachtrag_nachweis_ergaenzt",
        "an": [],
-       "beleg": "src/modules/projekte/nachtragTerrainRepository.js:107"
+       "beleg": "src/modules/projekte/nachtragTerrainRepository.js:126"
       },
       {
        "art": "cloche",
        "typ": "keine Glocke an den projektmanager, der einreichen muss",
        "an": [],
-       "beleg": "src/modules/projekte/nachtragTerrainRepository.js:107",
+       "beleg": "src/modules/projekte/nachtragTerrainRepository.js:126",
        "soll": true
       }
      ],
@@ -21837,7 +21837,7 @@
       "projektmanager"
      ],
      "gesteId": "projekte.mehrleistungBestaetigen",
-     "geste": "src/modules/projekte/nachtragTerrainRepository.js:118",
+     "geste": "src/modules/projekte/nachtragTerrainRepository.js:137",
      "schirm": "src/modules/projekte/components/NachtragTerrainKarte.jsx:63",
      "rechtZeile": "src/lib/roles.js:1752",
      "ausloeser": {
@@ -21861,13 +21861,13 @@
        "art": "verlauf",
        "typ": "mehrleistung_bestaetigt",
        "an": [],
-       "beleg": "src/modules/projekte/nachtragTerrainRepository.js:128"
+       "beleg": "src/modules/projekte/nachtragTerrainRepository.js:147"
       },
       {
        "art": "cloche",
        "typ": "Mehrleistung bestätigt → Projektmanager (info)",
        "an": [],
-       "beleg": "src/modules/projekte/nachtragTerrainRepository.js:130"
+       "beleg": "src/modules/projekte/nachtragTerrainRepository.js:149"
       }
      ],
      "quelle": "D2"
@@ -21957,7 +21957,7 @@
      "gesteId": "projekte.kontrolleErfassungSpeichern",
      "geste": "src/modules/projekte/kontrolleErfassungSpeichern.js:35",
      "schirm": "src/modules/projekte/components/KontrolleErfassung.jsx:226",
-     "rechtZeile": "src/modules/phasec/PhaseCSchirme.jsx:1027",
+     "rechtZeile": "src/modules/phasec/PhaseCSchirme.jsx:1030",
      "ausloeser": {
       "art": "klick"
      },
@@ -22211,8 +22211,8 @@
      ],
      "gesteId": "projekte.lnVersandAbsenderAnlegen",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:65",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:145",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:147",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
      "ausloeser": {
       "art": "klick"
      },
@@ -22221,13 +22221,13 @@
        "art": "verlauf",
        "typ": "ln_mail_einstellungen_verlauf (Änderungen der Einstellungen, trigger serveur)",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:368"
       },
       {
        "art": "toast",
        "typ": "Absender hinzugefügt.",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116"
       }
      ],
      "quelle": "D2"
@@ -22247,8 +22247,8 @@
      ],
      "gesteId": "projekte.lnVersandTestmail",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:94",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:167",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:169",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
      "ausloeser": {
       "art": "klick"
      },
@@ -22257,7 +22257,7 @@
        "art": "toast",
        "typ": "Testmail gesendet / fehlgeschlagen",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:153"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:155"
       }
      ],
      "quelle": "D2"
@@ -22277,8 +22277,8 @@
      ],
      "gesteId": "projekte.lnVersandAbsenderAendern",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:68",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:162",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:164",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
      "ausloeser": {
       "art": "klick"
      },
@@ -22287,7 +22287,7 @@
        "art": "verlauf",
        "typ": "ln_mail_einstellungen_verlauf",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:368"
       }
      ],
      "quelle": "D2"
@@ -22307,8 +22307,8 @@
      ],
      "gesteId": "projekte.lnVersandEinstellungenSpeichern",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:76",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:135",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:137",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
      "ausloeser": {
       "art": "klick"
      },
@@ -22317,13 +22317,13 @@
        "art": "verlauf",
        "typ": "ln_mail_einstellungen_verlauf",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:368"
       },
       {
        "art": "toast",
        "typ": "Gespeichert / Zeitplan gespeichert",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116"
       }
      ],
      "quelle": "D2"
@@ -22355,8 +22355,8 @@
      ],
      "gesteId": "projekte.lnVersandSenden",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:94",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:302",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:304",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -22377,7 +22377,7 @@
        "art": "cloche",
        "typ": "Termin verpasst : liste seulement, aucune cloche",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:344",
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:341",
        "soll": true
       }
      ],
@@ -22399,8 +22399,8 @@
      ],
      "gesteId": "projekte.lnVersandRuecklaufErledigen",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:106",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:377",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:374",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
      "ausloeser": {
       "art": "klick"
      },
@@ -22409,13 +22409,13 @@
        "art": "toast",
        "typ": "Rücklauf zum LN gelegt.",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:324"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:321"
       },
       {
        "art": "cloche",
        "typ": "unterschriebene Rückgabe eingegangen: keine Glocke, die Liste wartet",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:349",
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:346",
        "soll": true
       }
      ],
@@ -22539,7 +22539,7 @@
      ],
      "gesteId": "projekte.qmFreigabeZurueckziehen",
      "geste": "src/modules/projekte/qmFreigabe.js:189",
-     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:1055",
+     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:1058",
      "rechtZeile": "src/lib/roles.js:1608",
      "ausloeser": {
       "art": "klick"
@@ -22814,7 +22814,7 @@
      ],
      "gesteId": "projektierung.dossierSpeichern",
      "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:290",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:639",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:649",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -22890,8 +22890,8 @@
       "chefin"
      ],
      "gesteId": "projektierung.wochenplanUebernehmen",
-     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:443",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:594",
+     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:453",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:604",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -22901,13 +22901,13 @@
        "art": "toast",
        "typ": "In den Wochenplan übernommen.",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:444"
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:454"
       },
       {
        "art": "cloche",
        "typ": "die Teamleiter/Mitarbeiter der geänderten Schichten werden durch diese Geste nicht benachrichtigt",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:443",
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:453",
        "soll": true
       }
      ],
@@ -22965,8 +22965,8 @@
       "chefin"
      ],
      "gesteId": "projektierung.lagerMelden",
-     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:519",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:519",
+     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:529",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:529",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -22976,13 +22976,13 @@
        "art": "toast",
        "typ": "Der Materialbedarf steht in den Schichten des Wochenplans.",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:522"
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:532"
       },
       {
        "art": "cloche",
        "typ": "das Profil material (Lager) wird nicht benachrichtigt: der Bedarf ist nur in den Schichten zu sehen",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:519",
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:529",
        "soll": true
       }
      ],
@@ -23065,8 +23065,8 @@
       "chefin"
      ],
      "gesteId": "projektierung.dossierLoeschen",
-     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:716",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:711",
+     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:726",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:721",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -23082,7 +23082,7 @@
        "art": "toast",
        "typ": "Refus (Stand veraltet, Grund fehlt)",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:717"
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:727"
       }
      ],
      "quelle": "D2"
@@ -23102,8 +23102,8 @@
       "chefin"
      ],
      "gesteId": "projektierung.hausregelnAendern",
-     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:729",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:727",
+     "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:739",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:737",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -23119,7 +23119,7 @@
        "art": "cloche",
        "typ": "die planenden Personen, deren offene Akten das Urteil wechseln, werden nicht benachrichtigt",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:729",
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:739",
        "soll": true
       }
      ],
@@ -49699,7 +49699,7 @@
      ],
      "gesteId": "phasec.akteAnlegen",
      "geste": "src/modules/phasec/PhaseCSchirme.jsx:297",
-     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:961",
+     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:964",
      "rechtZeile": "src/lib/roles.js:1586",
      "ausloeser": {
       "art": "klick"
@@ -49979,8 +49979,8 @@
       "teamleiter"
      ],
      "gesteId": "phasec.kontrolleErfassen",
-     "geste": "src/modules/phasec/PhaseCSchirme.jsx:1027",
-     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:1027",
+     "geste": "src/modules/phasec/PhaseCSchirme.jsx:1030",
+     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:1030",
      "rechtZeile": "src/lib/roles.js:1608",
      "ausloeser": {
       "art": "klick"
@@ -50222,8 +50222,8 @@
       "master"
      ],
      "gesteId": "phasec.dokumentZustandSetzen",
-     "geste": "src/modules/phasec/PhaseCSchirme.jsx:912",
-     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:912",
+     "geste": "src/modules/phasec/PhaseCSchirme.jsx:915",
+     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:915",
      "rechtZeile": "src/lib/roles.js:1338",
      "ausloeser": {
       "art": "klick"
@@ -50245,8 +50245,8 @@
       "master"
      ],
      "gesteId": "phasec.dokumentRueckgabe",
-     "geste": "src/modules/phasec/PhaseCSchirme.jsx:913",
-     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:913",
+     "geste": "src/modules/phasec/PhaseCSchirme.jsx:916",
+     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:916",
      "rechtZeile": "src/lib/roles.js:1338",
      "ausloeser": {
       "art": "klick"
@@ -50268,8 +50268,8 @@
       "master"
      ],
      "gesteId": "phasec.dokumentNeueVersion",
-     "geste": "src/modules/phasec/PhaseCSchirme.jsx:914",
-     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:914",
+     "geste": "src/modules/phasec/PhaseCSchirme.jsx:917",
+     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:917",
      "rechtZeile": "src/lib/roles.js:1338",
      "ausloeser": {
       "art": "klick"
@@ -50336,8 +50336,8 @@
       "master"
      ],
      "gesteId": "phasec.dokumentArchivieren",
-     "geste": "src/modules/phasec/PhaseCSchirme.jsx:915",
-     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:915",
+     "geste": "src/modules/phasec/PhaseCSchirme.jsx:918",
+     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:918",
      "rechtZeile": "src/lib/roles.js:1620",
      "ausloeser": {
       "art": "klick"
@@ -53019,38 +53019,6 @@
    ]
   },
   {
-   "id": "projekte_nachtragterrainrepository",
-   "name": "Nachtrag Terrain",
-   "profil": "projektmanager",
-   "ausloeser": "Ein Geste im Schirm NachtragTerrainKarte.jsx",
-   "schritte": [
-    {
-     "nr": 1,
-     "titel": "Nachtrag Terrain: Mehrleistung Bestaetigen",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Nachtrag Terrain: Mehrleistung Bestaetigen"
-      }
-     ],
-     "profil": "projektmanager",
-     "auch": [
-      "statistiker"
-     ],
-     "gesteId": "scan.src/modules/projekte/nachtragTerrainRepository.js:134",
-     "geste": "src/modules/projekte/nachtragTerrainRepository.js:134",
-     "schirm": "src/modules/projekte/components/NachtragTerrainKarte.jsx:41",
-     "bereich": "projekte",
-     "recht": "module",
-     "rechtZeile": "src/lib/roles.js:1574",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
-    }
-   ]
-  },
-  {
    "id": "tagesbericht_steuerungrepository",
    "name": "Steuerung",
    "profil": "jedes",
@@ -54468,7 +54436,7 @@
   {
    "gesteId": "zwilling.bandVerlauf",
    "titel": "zwilling.bandVerlauf",
-   "geste": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157",
+   "geste": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159",
    "ablauf": "d5_zwilling_band_verlauf",
    "quelle": "D5"
   },
