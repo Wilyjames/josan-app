@@ -102,6 +102,26 @@ describe('Autopilot · die wirkliche letzte Lesung hinter den Bauern', () => {
     _leseFehlerVergessen(); const t = teile(), lies = autopilotLesungNeu(t, { liste: leseFehlerListe, auf: aufLeseFehler }), K = kontextNeu({ jetzt: T0 }); await laufen(K, t); leseFehlerMelden('plan:index', { status: 503 }); expect(lies(K).fehlt).toEqual([]); _leseFehlerVergessen()
     t[0] = { ...t[0], kopieSelbst: ['state:conf2'], rechne: async () => { leseFehlerMelden('state:conf2', { status: 503 }); return { PLAN: 1 } } }; const K2 = kontextNeu({ jetzt: T0 + M, alt: K }); await laufen(K2, t); expect(lies(K2).fehlt).toEqual(['Bestätigungen']); _leseFehlerVergessen()
   })
+  it('eine gefallene Tabelle: angehalten, solange der alte Wert steht, und auch, wenn der Teil sich nach fünf Minuten lückenhaft liefert ; erst die wirkliche Lesung und ein Mensch geben ihn frei', async () => {
+    let aus = false; const sb = { rest: { fetch: async () => (aus ? new Response('{"message":"weg"}', { status: 503 }) : new Response('[1]')) } }, t = teile(), lies = autopilotLesungNeu(t, { liste: () => [] })
+    t[0].rechne = async () => { const r = await sb.rest.fetch('https://x.supabase.co/rest/v1/schichten?select=*', { method: 'GET' }); return { PLAN: r.ok ? await r.json() : [] } }
+    const lauf = async (min, alt) => { const K = kontextNeu({ sb, jetzt: T0 + min * M, alt }), r = await laufen(K, t, { atmen: null, ...(alt ? { tabellen: ['schichten'] } : {}) }); return { K, l: lies(K), z: r.bericht.find((e) => e.name === 'plan').zustand } }
+    const a = await lauf(0); expect(a.l.fehlt).toEqual([]); let w = wacheNeu({ jetzt: T0, lesung: T0 })
+    aus = true; const b = await lauf(1, a.K); expect(b.z).toBe('fehler'); expect(b.l.fehlt.length).toBeGreaterThan(0); w = lesungAn(w, b.l, T0 + M).w; expect(w.laeuft).toBe(false); expect(freigeben(w, mensch, T0 + M).ok).toBe(false)
+    const c = await lauf(7, b.K); expect(c.z).toBe('fertig'); expect(c.K.PLAN).toEqual([]); expect(c.l.fehlt).toEqual(['Schichten']); w = lesungAn(w, c.l, T0 + 7 * M).w; expect(w.laeuft).toBe(false); expect(freigeben(w, mensch, T0 + 7 * M).ok).toBe(false)
+    aus = false; const d = await lauf(8, c.K); expect(d.l.fehlt).toEqual([]); w = lesungAn(w, d.l, T0 + 8 * M).w; expect(w.laeuft).toBe(false); expect(freigeben(w, mensch, T0 + 8 * M).ok).toBe(true)
+  })
+  it('wieder bedient aus der Kopie des Geräts, ohne wirkliche Lesung: der Teil liefert nicht, er bleibt angehalten, auch wenn die Störung schon vorbei ist', async () => {
+    _leseFehlerVergessen(); const t = teile(), lies = autopilotLesungNeu(t, { liste: leseFehlerListe, auf: aufLeseFehler }), K = kontextNeu({ jetzt: T0 }); await laufen(K, t); let w = lesungAn(wacheNeu({ jetzt: T0, lesung: T0 }), lies(K), T0).w; expect(w.laeuft).toBe(true)
+    const echt = t[0].rechne; t[0].rechne = async () => { leseFehlerMelden('plan:index', { status: 503 }); return { PLAN: 'plan' } }; const jetzt = Date.now(), K2 = kontextNeu({ jetzt, alt: K }); await laufen(K2, t); leseFehlerFrei('plan:index')
+    const l = lies(K2); expect(K2.werte.has('PLAN')).toBe(false); expect(l.fehlt.length).toBeGreaterThan(0); w = lesungAn(w, l, jetzt).w; expect(w.laeuft).toBe(false); expect(freigeben(w, mensch, jetzt).ok).toBe(false)
+    t[0].rechne = echt; const K3 = kontextNeu({ jetzt: jetzt + 1, alt: K2 }); await laufen(K3, t, { tabellen: ['regeln'] }); expect(K3.zeiten.get('PLAN')).toBe(jetzt + 1); w = lesungAn(w, lies(K3), jetzt + 1).w; expect(freigeben(w, mensch, jetzt + 1).ok).toBe(true); _leseFehlerVergessen()
+  })
+  it('zwei Zeiten einer Öffnung: was der erste selbst leer ließ, weiß der zweite noch ; neu gelesen ist es weg', async () => {
+    _leseFehlerVergessen(); const t = teile(), lies = autopilotLesungNeu(t, { liste: leseFehlerListe, auf: aufLeseFehler }); let aus = true; t[0] = { ...t[0], kopieSelbst: ['state:conf2'], rechne: async () => { if (aus) leseFehlerMelden('state:conf2', { status: 503 }); return { PLAN: 1 } } }
+    const K = kontextNeu({ jetzt: T0 }); await laufen(K, [t[0]]); await laufen(K, t, { tabellen: ['oeffnen:rest'] }); expect(lies(K).fehlt).toEqual(['Bestätigungen'])
+    aus = false; _leseFehlerVergessen(); const K2 = kontextNeu({ jetzt: T0 + M, alt: K }); await laufen(K2, t, { tabellen: ['app_state#state:conf2'] }); expect(lies(K2).fehlt).toEqual([]); _leseFehlerVergessen()
+  })
   it('eine gehaltene Quelle zählt mit der Uhr ihrer eigenen Lesung', async () => {
     const t = teile(), K = kontextNeu({ jetzt: T0 }); await laufen(K, t, { zeuge: null }); const mit = (q) => { K.werte.set('QSTAND', q); return lesungFuerAutopilot(K, t) }, iso = (min) => new Date(T0 - min * M).toISOString()
     expect(mit([{ quelle: 'leitstand', name: 'Leitstand', zustand: 'teilweise', gelesenAm: iso(5), teile: [{ name: 'Wochenplan', gelesenAm: iso(40) }, { name: 'Soll', gelesenAm: iso(7) }] }])).toEqual({ gelesen: T0 - 40 * M, fehlt: [] })

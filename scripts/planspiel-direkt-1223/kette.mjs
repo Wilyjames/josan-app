@@ -7,7 +7,7 @@ import fs from "node:fs"; import os from "node:os"; import path from "node:path"
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }; process.env.TZ = "Europe/Berlin"; const FAKE = "https://bank.supabase.co", TOT = "http://127.0.0.1:9";
 Object.assign(process.env, { VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank", VITE_SUPABASE_URL_PRODUKTION: TOT, VITE_SUPABASE_KEY_PRODUKTION: "bidon", VITE_SUPABASE_URL: TOT, VITE_SUPABASE_KEY: "bidon" });
 const { bankStarten, KONTEN, WURZEL } = await import("../planspiel-abnahme-1222/bank.mjs"), { PgRest } = await import("../r33/boot-bank/pgrest.mjs"), { PASSWORT } = await import("../r33/boot-bank/welt.mjs");
-const bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223", ...String(arg("an", "")).split(",").filter(Boolean)], dist: arg("dist") }), db = bank.db;
+const bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223", "planspiel:innen_modell_1222", ...String(arg("an", "")).split(",").filter(Boolean)], dist: arg("dist") }), db = bank.db;
 db.parsers[1082] = (x) => x;   // le vrai serveur rend une colonne « date » en JJJJ-MM-TT ; le double, sans cela, en horodatage
 let rot = 0; const ok = (n, w, d = "") => { console.log(`${w ? "OK  " : "ROT "} ${n}${d ? ` · ${d}` : ""}`); if (!w) rot++; return w; }, warte = (ms) => new Promise((r) => setTimeout(r, ms));
 // ——— le collègue : ses propres modules de l'app, son propre magasin, la même base
