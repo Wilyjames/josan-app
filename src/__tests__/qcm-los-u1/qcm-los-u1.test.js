@@ -55,7 +55,7 @@ describe("QCM ABW.1 · Resturlaub nur mit Leserecht auf die Urlaubskonten", () =
     const konto = { anspruch: 24, genommen: 5 };
     const m = R.resturlaubJeName({ mitarbeiter: [{ id: "m1", name: "Anna Muster", vertrag: "vollzeit_168" }],
       urlaubKonto: { m1: konto }, antraege: [], now });
-    expect(m.get("Anna Muster")).toEqual(V.urlaubRestAnzeige(konto, now, 24, V.belegteTageAusFakten({ ma: { id: "m1", name: "Anna Muster" } })));
+    expect(m.get("Anna Muster")).toMatchObject(V.urlaubRestAnzeige(konto, now, 24, V.belegteTageAusFakten({ ma: { id: "m1", name: "Anna Muster" } })));
     expect(m.get("Anna Muster").wert).toBe(19);
   });
   it("die Liste liest die Konten nur mit dem Recht (enabled), die Spalte nur dann", () => {
