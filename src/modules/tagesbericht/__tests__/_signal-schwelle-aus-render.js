@@ -4,7 +4,7 @@
 //  ouverte avec un verlauf ; ouverte sur un brouillon « signal_schwelle »). Le MÊME fichier a servi à prendre les empreintes
 //  de la base (35e5c3b641 : Cockpit, Steuerung ; 46bdc677da : la carte du lot R après la revue M3, avant le lot S). DONNÉES INVENTÉES.
 // ============================================================
-import { fristOhneJahr } from "./_feste-zeit.js";
+import { vorJahr } from "./_datumMitJahr1223.js";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import AblaufVerwaltung from "../components/AblaufVerwaltung.jsx";
@@ -34,7 +34,7 @@ export const VERLAUF = Object.freeze({
 const REGLAGE_VERSIONEN = { liste: [], ablaeufe: M.map((m) => ({ id: m.id, version: 1 })) };
 
 const mit = (karte, f) => { schalterLeserSetzen(() => karte); try { return f(); } finally { schalterLeserSetzen(null); } };
-export const cockpit = (karte, drole) => fristOhneJahr(mit(karte, () => renderToStaticMarkup(createElement(AblaufVerwaltung, { ich: { name: "Leitung", drole }, repo: {}, gesten: {}, stamm: {}, start: START, jetzt: JETZT }))));
+export const cockpit = (karte, drole) => mit(karte, () => vorJahr(renderToStaticMarkup(createElement(AblaufVerwaltung, { ich: { name: "Leitung", drole }, repo: {}, gesten: {}, stamm: {}, start: START, jetzt: JETZT }))));
 export const steuerung = (karte) => mit(karte, () => renderToStaticMarkup(createElement(NetzVorschlaege, { darfEntscheiden: true, modelle: M, start: VORSCHLAEGE, startStand: { lauf: "x" }, jetzt: JETZT })));
 
 /** La carte du lot R ouverte (start : verlauf + versions déjà lus) ; avec un brouillon `entwurf` tendu avant le rendu. null si

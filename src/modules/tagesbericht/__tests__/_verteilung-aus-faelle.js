@@ -3,8 +3,8 @@
 // DONNÉES INVENTÉES, aucun nom de personne.
 import crypto from "node:crypto";
 import { createElement } from "react";
-import { fristOhneJahr, mitFesterZeit } from "./_feste-zeit.js";
-import { renderToStaticMarkup } from "react-dom/server";
+import { mitFesterZeit } from "./_feste-zeit.js";
+import { renderToStaticMarkup as roh } from "react-dom/server"; import { vorJahr } from "./_datumMitJahr1223.js"; const renderToStaticMarkup = (e) => vorJahr(roh(e));
 import AblaufVerwaltung from "../components/AblaufVerwaltung.jsx";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { M, F, LAUFEND, VORSCHLAEGE, LEITUNG, VERSIONEN, ECHT, KARTE_NETZ, JETZT } from "./_netz-cockpit-daten.js";
@@ -20,7 +20,7 @@ const STARTC = { ...START, cockpit: { vorschlaege: VORSCHLAEGE, leitung: LEITUNG
 
 const ssr = (karte, el) => {
   schalterLeserSetzen(() => karte);
-  try { return fristOhneJahr(mitFesterZeit(() => renderToStaticMarkup(el))); } finally { schalterLeserSetzen(null); }
+  try { return mitFesterZeit(() => renderToStaticMarkup(el)); } finally { schalterLeserSetzen(null); }
 };
 const leitung = (karte, start, drole = "chefin") => ssr(karte, createElement(AblaufVerwaltung, { ich: { name: "Leitung", drole }, repo: {}, gesten: {}, stamm: {}, start, jetzt: JETZT }));
 

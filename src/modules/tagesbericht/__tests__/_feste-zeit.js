@@ -12,6 +12,3 @@ export function mitFesterZeit(fn) {
   vi.useFakeTimers({ toFake: ["Date"], now: FESTE_ZEIT });
   try { return fn(); } finally { vi.useRealTimers(); }
 }
-
-/** 8dbed0ad4d3 (23.12.2026, sans clé) : une échéance s'écrit avec son année. LISTE FERMÉE : cette seule phrase du Cockpit, ramenée à sa forme d'avant ; tout autre octet reste comparé. */
-export const fristOhneJahr = (html) => html.replace("ist überfällig (seit 30.11.2026).", "ist überfällig (seit 30.11.).");
