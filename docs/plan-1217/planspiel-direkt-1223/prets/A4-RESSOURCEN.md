@@ -59,3 +59,10 @@
 - **À faire par le compte 2** : une ligne dans la page du Planspiel (« für Fuhrpark »), texte exact dans l'inventaire, point 6.
 - Reste chez moi : la bande rouge du Kraftstoff répète la ligne du dessous (fichier gelé `KraftstoffLeitstand.jsx`).
 - Bilan du soir : 7 points examinés, 5 corrigés, 1 à moitié (Planspiel, attend la page), 1 déjà bon.
+
+## Lot 13, 23.12. au soir : `c4/app-a4-ressourcen-1223` @ 22656d40838
+
+- L'ordre de 19:40 sur Fuhrpark, Material et Kraftstoff, clé `ressourcen:platz_1223` (éteinte, fiche avec retour, sans migration). Mesures et images : inventaire, « Lot 13 ».
+- Réuni avec `c4/app-gesamt-next-1223` @ 6a34d38bd87.
+- Tests : 19 617 verts, 25 rouges au commit 47b2af6e4a8. 22 sont rouges aussi sur la base, 3 à moi, corrigés ; Kraftstoff entier et les fichiers touchés rejoués, 2 474 verts. Pas joué : la suite entière du dépôt.
+- À trancher : toucher `App.jsx` pour replier les Baustellen du Material.

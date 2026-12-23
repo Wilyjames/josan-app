@@ -321,3 +321,35 @@ Images : `a4/austritt-glocke-390.jpg`, `a4/austritt-rueckgabe-390.jpg`.
 **7. « Verbrauch speichern » bloqué** : déjà gris, curseur interdit, chez Einsatzleiter et Kraftstoff. Rien à corriger.
 
 Images : `a4/austritt-zuordnung-390.jpg`, `a4/austritt-ist-zurueck-390.jpg`.
+
+## Lot 13 : l'ordre de 19:40 au bureau, sur téléphone (23.12., 22656d40838)
+
+Clé neuve `ressourcen:platz_1223`, éteinte. Jusqu'à 40rem de large seulement ; au bureau rien ne change. Base : `c4/app-gesamt-next-1223` @ 6a34d38bd87.
+
+**Mesuré à 360 × 780, clé éteinte puis allumée, mêmes données inventées :**
+
+| Écran | Hauteur avant | après | Mots, premier écran avant | après | Ce qu'on voit sans défiler |
+|---|---|---|---|---|---|
+| Fahrzeugliste | 5 398 px | 2 302 | 108 | 128 | 0 voiture, puis 5 |
+| Auto ↔ Mitarbeiter | 21 341 px | 4 213 | 132 | 126 | le Bedarf, puis aussi le début de la semaine |
+| Übergabe-Protokolle | 5 579 px | 2 631 | 133 | 130 | 1 voiture, puis 5 et le début d'une 6e |
+| TÜV & Wartung | 3 528 px | 1 973 | 139 | 122 | les 2 TÜV pressés, sans l'explication devant |
+| Material | 5 031 px | 4 613 | 107 | 129 | l'alerte « Materialprüfung » apparaît |
+| Kraftstoff | 4 182 px | 2 755 | 117 | 115 | pareil ; les demandes viennent plus bas, une ligne chacune |
+
+Sur la Fahrzeugliste, il y a plus de mots qu'avant, mais ce sont des voitures au lieu de réglages.
+
+- Une voiture, une demande de Kraftstoff = une ligne ; la toucher ouvre la carte entière, avec les mêmes boutons.
+- Réglages, Führerscheine, « Alle TÜV-Termine », Postfach du Material, Rückgaben : une ligne fermée. Explications : « So funktioniert es », en bas de leur bloc.
+- Fahrzeugbedarf commence sur « nur offene » ; la case remet tout.
+- Rien n'est retiré. Menu et barre du bas inchangés. La recherche ouvre la ligne qu'elle vise : joué. Une demande ouverte montre « Annehmen » et « Ablehnen » : vu, pas cliqué.
+- Tourner le téléphone ne ferme rien et ne perd aucune saisie.
+
+**Kraftstoff, la répétition** (clé `ressourcen:info_1223`) : la bande rouge garde le nombre et le lien. Les noms, le montant et le jour sont dans la ligne du Zwilling. Trois bancs surveillaient ce texte ; ils portent un complément nommé. Aucun ne protégeait un calcul ou un droit.
+
+**Reste :**
+- Material : les Baustellen de la semaine (350 à 510 px chacune) et la barre du haut sont dans `src/legacy/App.jsx`, fichier gelé. C'est presque toute la hauteur qui reste.
+- Kraftstoff : la Hochrechnung du mois est encore avant les demandes.
+- Les autres onglets du Fuhrpark (ADAC, Versicherung, Kfz-Kosten, Ereignisse, Fahrten), Unterkunft et Fahrgemeinschaft : pas faits.
+
+Images : `a4/platz-vorher-oben-nachher-unten-360.jpg`, `a4/platz-offen-360.jpg`, `a4/platz-kraftstoff-suche-360.jpg`.
