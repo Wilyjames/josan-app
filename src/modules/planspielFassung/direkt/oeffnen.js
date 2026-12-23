@@ -1,0 +1,31 @@
+// ============================================================
+//  PLANSPIEL-FASSUNG, DIRECT : LA PREMIÈRE OUVERTURE EN DEUX TEMPS (C2-PLAN-BILD, 23.12.2026).
+//  Sans lecture d'avant, la page attendait 71 Teile. La ville se dessine avec dix d'entre eux :
+//   ① D1, D2 et Z_kern avec ce qu'il leur faut ; dans `bau`, seulement les maisons rapides (teile/bau.js#FRUEH) ; la page s'ouvre ;
+//   ② le même passage continue (même contexte, même heure, même fenêtre de lecture) : tout le reste, puis la page reçoit l'ensemble.
+//  Ce qui n'est pas encore là est nommé « wird gelesen », jamais 0. Rien de ① n'est rangé comme « dernière lecture ».
+//  Seulement au premier passage, et seulement si aucune lecture d'avant n'est à l'écran (l'hôte le dit).
+// ============================================================
+import { SAGT, TEIL_WORT } from './nichtGelesen.js'
+
+export const WIRD = 'wird gelesen'
+/** Le signal du deuxième temps : seul `bau` l'écoute ; les autres Teile sont calculés parce qu'ils n'ont pas encore de valeur, ou parce qu'un besoin a changé. */
+export const REST = 'oeffnen:rest'
+/** Ce que la page exige pour s'ouvrir (host/protokoll.js#startFehlt), et ce qui rend la ville juste sans la retarder. */
+export const PFLICHT = Object.freeze(['D1', 'D2', 'Z_kern']), DAZU = Object.freeze(['AS', 'SAKRA', 'LEIT', 'BSALT'])
+
+/** Les Teile du premier temps, besoins compris ; [] si l'un des trois blocs n'a pas de livreur. */
+export function ersteTeile(teile) {
+  const von = new Map(teile.flatMap((t) => t.liefert.map((w) => [w, t]))), da = new Set()
+  const geh = (w) => { const t = von.get(w); if (!t || da.has(t)) return; da.add(t); for (const b of t.braucht || []) geh(b) }
+  if (!PFLICHT.every((w) => von.has(w))) return []
+  for (const w of [...PFLICHT, ...DAZU]) geh(w)
+  return teile.filter((t) => da.has(t))
+}
+/** Ce que la page doit nommer après le premier temps : [{ was, grund }], chaque mot une fois. `erste` : ce qui a déjà tourné. */
+export function nochOffen(teile, erste) {
+  const l = teile.filter((t) => !erste.includes(t)).flatMap((t) => { const w = t.liefert.map((x) => SAGT[x]).filter(Boolean).map((x) => x[0]); return w.length ? w : TEIL_WORT[t.name] ? [TEIL_WORT[t.name]] : [] })
+  return [...new Set([...(erste.some((t) => t.name === 'bau') ? ['Finanzen und Projekte'] : []), ...l])].map((was) => ({ was, grund: WIRD }))
+}
+/** Les deux temps d'un passage n'ont qu'un compte rendu : « behalten » au second reprend l'état du premier. */
+export function berichtEins(a, b) { const vor = new Map(a.map((e) => [e.name, e])); return b.map((e) => (e.zustand === 'behalten' && vor.has(e.name) ? vor.get(e.name) : e)) }

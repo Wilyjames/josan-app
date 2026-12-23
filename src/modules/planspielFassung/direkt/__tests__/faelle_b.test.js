@@ -57,6 +57,18 @@ describe('planspielFassung · direkt · Fälle 7 bis 25', () => {
     const r = await bau(welt('2026-03-11', { fakten: [F(`kompass:fahrzeug_bedarf:bedarf:auto:pa-1:${w.d(0)}_${w.d(1)}`, 'fahrzeug_bedarf', {}, w.d(0)), F('kompass:rechnung_fehlt:alt:y', 'rechnung_fehlt', { objekte: ['Altdorf'] }, w.d(-8))] }))
     expect(von(r, 'Fahrzeug benötigt')).toBeUndefined(); expect(von(r, 'Rechnung fehlt').was).toMatch(/In dieser Woche ist keine dabei\.$/)
   })
+  it('ein Fahrzeug-Bedarf in der Schreibweise der App (Montag, Person, von_bis): der Montag ist nicht der Beginn, ein Bedarf bis heute bleibt ein Fall', async () => {
+    const w = welt('2026-03-11'), F = (von, bis) => [{ id: `kompass:fahrzeug_bedarf:fz-bedarf:${w.d(0)}:pa-1:${von}_${bis}`, regel: 'fahrzeug_bedarf', titel: 'x', daten: {}, frist: von, erste_am: `${w.d(0)}T08:00:00.000Z`, letzte_am: '2026-03-11T08:00:00.000Z' }]
+    const f = von(await bau(welt('2026-03-11', { fakten: F(w.d(1), w.d(2)) })), 'Fahrzeug benötigt'); expect(f).toMatchObject({ personId: 'pa-1', fristIso: w.d(1) }); expect(f.titel).toMatch(new RegExp(`fehlt bis ${de(w.d(2))}$`)); expect(f.was).toContain(`vom ${de(w.d(1))} bis ${de(w.d(2))}`)
+    expect(von(await bau(welt('2026-03-11', { fakten: F(w.d(0), w.d(1)) })), 'Fahrzeug benötigt')).toBeUndefined()
+  })
+  it('ein abgelaufener Nachweis ist ein Fall, auch wenn ihn die App für diese Schichten nicht verlangt; ein sperrender geht vor', async () => {
+    const dok = (id, wer, zustand, x = {}) => ({ id: `dokument:${id}`, name: `Schein ${id} – ${wer}`, stufe: 'abgelaufen', zustand, grund: 'Abgelaufen, seit 6 Tagen überfällig, für die Schichten dieser Woche nicht verlangt', frist: '05.03.2026', stunden: null, links: [`mitarbeiter:${wer}`], bedingungen: [], gesten: [], ...x }), mit = (...l) => bau(welt('2026-03-11', { fakten: [], ohne: { verwaltung: { m: { objekte: l } } } }))
+    const a = await mit(dok('1', 'pa-9', 'offen'), dok('2', 'pa-1', 'offen'), dok('3', 'pa-2', 'offen', { stufe: 'bald' })); expect(a.nichtGelesen).toEqual([])
+    expect(von(a, 'Nachweis abgelaufen')).toMatchObject({ objekt: 'dokument:2', personId: 'pa-1', zustand: 'offen', titel: 'Abgelaufen: Schein 2', stunden: 15, baustelle: 'Musterstadt' }); expect(von(a, 'Nachweis abgelaufen').weitere).toBe('2 abgelaufen, 1 laufen bald ab; 1 davon trifft Schichten dieser Woche'); expect(von(a, 'Nachweis abgelaufen').folgen[0].zustand).toBe('offen')
+    expect(von(await mit(dok('2', 'pa-1', 'offen'), dok('4', 'pa-9', 'blockiert')), 'Nachweis abgelaufen')).toMatchObject({ objekt: 'dokument:4', zustand: 'blockiert', person: null }); expect(von(await mit(dok('3', 'pa-2', 'offen', { stufe: 'bald' })), 'Nachweis abgelaufen')).toBeUndefined()
+    expect(von(await mit(dok('5', 'pa-1', 'offen', { grund: 'Bei der Prüfung als ungültig markiert' })), 'Nachweis abgelaufen').titel).toBe('Ungültig: Schein 5')
+  })
   it('fehlt nur das Haus für den Link, bleibt der Fall', async () => { const r = await bau(welt('2026-03-11', { ohne: { finanzen: undefined, qm: { m: null } } })); expect(von(r, 'Rechnung fehlt')).toBeTruthy(); expect(von(r, 'Dokument-Auffälligkeit')).toBeTruthy(); expect(r.nichtGelesen).toEqual([]) })
   it('ein Haus, das nicht gelesen ist, ist kein leeres Haus: die Sorten, die es brauchen, werden genannt', async () => {
     const w = welt('2026-03-11', { ohne: { berichte: { art: null, m: null }, kraftstoff: undefined } }), r = await bau(w); expect(r.nichtGelesen.map((x) => x.sorte)).toEqual(['lnFehlt', 'lnPruefen', 'tankbeleg', 'tankanfrage']); expect(r.nichtGelesen[0].grund).toBe('berichte: nicht gelesen'); expect(von(r, 'Lohn')).toBeTruthy()

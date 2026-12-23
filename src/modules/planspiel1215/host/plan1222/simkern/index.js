@@ -9,7 +9,7 @@ import { berlinMinuten } from "../../../../v2/kern/zeit.js";
 import { vielleichtDa, NICHT_EINDEUTIG } from "../../../../v2/anschluss/personEindeutig1222.js";
 import { RUHE_STANDARD } from "../../../../v2/personal/motor.js";
 import { SIMKERN_VERTRAG, EREIGNIS } from "./_vertrag.js";
-import { liste, istIsoTag, weltLesen, mitWochen, wochenZwischen, fahrerSetzen, scheinVon } from "./lesen.js";
+import { liste, istIsoTag, weltLesen, weltGemerkt, mitWochen, wochenZwischen, fahrerSetzen, scheinVon } from "./lesen.js";
 import { ereignissePruefen, fensterTage, fakten, anwenden } from "./ereignisse.js";
 import { schichtenLesen, schneiden, lageVon, plaetzeVon, wagenVon, nettoMinuten } from "./lage.js";
 import { verlustJeGlied, ketteBauen, bedingungenBauen, profileBauen, markenBauen, vorzeichen } from "./wirkung.js";
@@ -17,6 +17,7 @@ import { optionLesen, nacharbeit, optionTitel } from "./optionen.js";
 import { segmentWort, stundenText, satzRein } from "./worte.js";
 
 export { EREIGNIS, FELDER, pflichtFelder, SIMKERN_VERTRAG } from "./_vertrag.js";
+export { merkNeu } from "./lesen.js";
 export { SIGNALE } from "./signale.js";
 export { signalVerzeichnis } from "./signale117.js";
 export { ablaufVerzeichnis } from "./ablaeufe.js";
@@ -28,6 +29,18 @@ const SCHNITT = {   // les causes que seul le moteur OPTIMUM voit : le conducteu
 const nichts = (grund, mehr = {}) => ({ vertrag: SIMKERN_VERTRAG, schreibt: false, gelesen: false, grund, gerechnetFuer: null, ereignisse: [], abgelehnt: [], lage: null, kette: [], bedingungen: [], profile: [],
   schichten: [], woche: [], optionen: [], ohneOption: null, alarm: null, marken: [], summe: null, nichtGelesen: [], suche: null, ...mehr });
 
+/** Ce qui ne dépend pas de l'événement : l'état avec ses semaines, la semaine lue et jugée. `merk` (opt.merk) : gardé pour les événements suivants (lesen.js, merkNeu). */
+function vorher(E, montage, merk) {
+  const je = merk ? merk.get(E.stand) || merk.set(E.stand, new Map()).get(E.stand) : null, k = `vorher|${montage.join()}`;
+  if (je && je.has(k)) return je.get(k);
+  const stand0 = mitWochen(E.stand, montage), alt = weltGemerkt(stand0, montage, merk), v = { stand0, alt, geplant: new Map(), S0: null };
+  if (alt.gelesen) {
+    for (const z of liste(alt.welt.personal.zuteilungen)) v.geplant.set(z.engagementId, [...(v.geplant.get(z.engagementId) || []), { ressourceId: z.ressourceId, rolle: String(z.rolle || "") }]);
+    if (je) { v.S0 = schichtenLesen(alt.welt, { geplant: v.geplant }); je.set(k, v); }
+  }
+  return v;
+}
+
 export function rechnen(eingang, ereignisse = [], opt = {}) {
   const E = eingang || {}, heute = E.heute;
   if (!istIsoTag(heute)) return nichts("Der heutige Tag fehlt.");
@@ -36,7 +49,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   const tage = fensterTage(roh0, heute); if (istIsoTag(opt.bis) && opt.bis > tage.bis) tage.bis = opt.bis;
   const montage = wochenZwischen(tage.von, tage.bis);
   if (!E.stand || !Array.isArray(E.stand.weeks) || !E.stand.weeks.length) return nichts("Der Wochenplan ist nicht gelesen.", { abgelehnt });
-  const stand0 = mitWochen(E.stand, montage), alt = weltLesen(stand0, montage);
+  const vor0 = vorher(E, montage, opt.merk || null), { stand0, alt, geplant } = vor0;
   if (!alt.gelesen) return nichts(alt.grund, { abgelehnt });
   const sonntag = alt.bis;
   // un écran peut nommer quelqu'un par « name:… » (sa case n'a pas d'id) : la même personne, si le nom est unique ; sinon refusé et dit
@@ -50,10 +63,8 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   abgelehnt.push(...A.abgelehnt);
 
   // ---- ② juger, avant et après, sans chercher ----------------------------------------------------------------
-  const geplant = new Map();
-  for (const z of liste(alt.welt.personal.zuteilungen)) geplant.set(z.engagementId, [...(geplant.get(z.engagementId) || []), { ressourceId: z.ressourceId, rolle: String(z.rolle || "") }]);
   const imBild = (s) => alt.inFenster(s.segment), vorbei = (s) => s.segment.bis <= jetzt;
-  const S0 = schichtenLesen(alt.welt, { geplant });
+  const S0 = vor0.S0 || schichtenLesen(alt.welt, { geplant });
   const weltDanach = fahrerSetzen(stoerungAnwenden(A.welt, A.stoerung), stand1);
   const S1 = schichtenLesen(weltDanach, { geplant });
   // ce que la personne laisse : les places perdues par l'événement
