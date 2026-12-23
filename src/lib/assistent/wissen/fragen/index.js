@@ -8,6 +8,7 @@
 //  welt.fragen = { nom ou « nom|case » : { wert, stand } }, rempli par modules/assistent/wissen/fragenLaden.js. PUR ici.
 // ============================================================
 import { ansichtenVon } from "../../../roles.js";
+import { readFromKarte } from "../../../schalterKarte.js";
 import { berlinTag } from "../../../dates.js";
 import { zielFuerId } from "../../../smart/katalogZiel1214.js";
 import { SMART_KATALOG } from "../../../smart/katalog.js";
@@ -69,10 +70,14 @@ function quelleLesen(name, f, welt, ms) {
 
 const standVon = ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, kostenart = null }) => ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, kostenart });
 
+/** « Ich bin krank » est un ordre dès que josan.antrag_arten est allumé (il ouvre le formulaire) : la question lui laisse la place, sauf « Wie … ? » et « Wo … ? ». */
+const krankAuftrag = (t) => readFromKarte()["josan.antrag_arten"] === "ein" && !/\?|^\s*(wie|wo|comment|how|nasıl|jak|cum)\b/i.test(String(t));
+
 export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null } = {}) {
   const welt = welt0 || {}, ma = !(kontext && kontext.drole), jetzt = welt.jetzt ? new Date(welt.jetzt) : new Date();
   const f = erkennen(text, { woerter: woerterVon(welt), jetzt, ma, vorher: vorher || welt.fragenVorher || null, saetze: SAETZE });
   if (!f || !LESER[f.id]) return null;
+  if (f.id === "ma-f15" && krankAuftrag(text)) return null;
   const L = LESER[f.id];
   if (L.familie && !L.nurWenn(f)) {   // un jour : la famille « tageslage » du Faktenraum répond, avec le jour compris (aujourd'hui si aucun n'est dit)
     const r = tages ? tages({ id: f.id, datum: f.zeit.tag || f.zeit.heute }) : null;

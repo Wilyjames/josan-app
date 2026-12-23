@@ -10,5 +10,8 @@ export const FRAGEN_NEU = Object.freeze([
   E("pers-f9", "personen", "Wie viele Mitarbeiter haben wir?", "stamm"),
   E("ma-f11", "mitarbeiter", "Was muss ich noch bestätigen?", null),
   E("ma-f12", "mitarbeiter", "Welche Belege fehlen von mir?", null),
+  E("ma-f13", "mitarbeiter", "Ist meine Lohnabrechnung da?", null),
+  E("ma-f14", "mitarbeiter", "Läuft ein Nachweis von mir ab?", null),
+  E("ma-f15", "mitarbeiter", "Ich möchte mich krank melden", null),
   E("ma-f10", "mitarbeiter", "Wie mache ich etwas in der App?", null),
 ]);

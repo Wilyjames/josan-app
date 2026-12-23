@@ -114,7 +114,7 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
     const beginn = liest("steuerung/beginn.js"), host = liest("steuerung/Host.jsx"), mein = liest("mein/MeinZwillingTor.jsx");
     expect([...beginn.matchAll(/^import .*lib\/vernetzung\/([\w.]+)/gm)].map((m) => m[1])).toEqual(["ereignisse.gen.js", "luecken.gen.js"]);
     expect(aus(host)).toEqual(["ausfuehren.js", "gesten.js", "lauf.js"]); expect(host).not.toMatch(/stufeHandeln|auftragAusfuehren|faelligeAusfuehren|vernetzungLauf|jaSagen|neinSagen|AUFTRAG_PORTEN/);
-    expect(aus(mein)).toEqual(["ausfuehren.js", "gesten.js", "lauf.js"]); expect(mein).not.toMatch(/stufeHandeln|AUFTRAG_PORTEN\.(?!lesen)\w+/);
+    expect(aus(mein)).toEqual(["ausfuehren.js", "domaenen.gen.js", "gesten.js", "lauf.js"]);   /* domaenen.gen.js : une table (Ablauf → Bereich), pour dire « angehalten » */ expect(mein).not.toMatch(/stufeHandeln|AUFTRAG_PORTEN\.(?!lesen)\w+/);
   });
   it("domaenen.gen.js est à jour (généré par script)", () => {
     expect(() => execFileSync("node", ["scripts/vernetzung/domaenen-bauen.mjs", "--check"], { cwd: RACINE, encoding: "utf8" })).not.toThrow();
