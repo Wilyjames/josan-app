@@ -31,14 +31,14 @@ export function wegTitel(o) {
 /** Un Weg du moteur en une carte : heures, personne, véhicule, trajet, lit, Nachweis, matériel. */
 export function wegKarte(o, i, { D1, ged = null }) {
   const W = L(o.wahl), bes = W.flatMap((w) => L(w.bes)), NM = (p) => (L(D1.ma)[p] || {}).n || 'Name nicht gelesen', FZ = (f) => (L(D1.o)[f] || {}).n || 'Fahrzeug', fz = W.filter((w) => w.fz && w.fz.art !== 'bleibt')
-  const p = ein(bes.map((b) => (b.p >= 0 ? `${NM(b.p)} (${b.fn})` : ''))), gr = ein(bes.flatMap((b) => L(b.gr))), mat = ein(W.map((w) => MAT[w.mat])), erf = ein(W.flatMap((w) => L(w.bes).map((b) => { const t = b.p >= 0 ? erfahrungSatz(ged, b.p, w.b) : null; return t && `${NM(b.p)} ${t}` }))), ohneWort = (t) => String(t || '').replace(/^Fahrt nicht/, 'nicht')
+  const p = ein(bes.map((b) => (b.p >= 0 ? `${NM(b.p)} (${b.fn})` : ''))), gr0 = ein(bes.flatMap((b) => L(b.gr))), ohneN = gr0.filter((t) => /kein Nachweis für|Nachweis für .* abgelaufen/.test(t)), gr = [...ohneN, ...gr0.filter((t) => !ohneN.includes(t))], mat = ein(W.map((w) => MAT[w.mat])), erf = ein(W.flatMap((w) => L(w.bes).map((b) => { const t = b.p >= 0 ? erfahrungSatz(ged, b.p, w.b) : null; return t && `${NM(b.p)} ${t}` }))), ohneWort = (t) => String(t || '').replace(/^Fahrt nicht/, 'nicht')
   return { name: `Weg ${ABC[i]}: ${wegTitel(o)}`, pastille: stdM(o.ger), zeile: [
     ende(o.satz),
     p.length ? `Wer: ${viele(p)}.` : '',
     fz.length ? `Fahrzeug: ${viele(ein(fz.map((w) => (w.fz.f >= 0 ? `${FZ(w.fz.f)}, ${w.fz.text}` : w.fz.text))))}.` : 'Fahrzeug: kein Wechsel nötig.',
     bes.length ? `Fahrt: ${viele(ein(bes.map((b) => ohneWort(b.fahrt && b.fahrt.text)))) || 'nicht gelesen'}.` : '',
     bes.length ? `Bett: ${viele(ein(bes.map((b) => b.uk && b.uk.text))) || 'nicht gelesen'}.` : '',
-    gr.length ? `Nachweis: ${ende(gr.slice(0, 2).join(' · '))}` : bes.length ? 'Nachweis: nichts offen.' : '',
+    gr.length ? `${ohneN.length ? 'Nachweis fehlt' : 'Nachweis'}: ${ende(gr.slice(0, 2).join(' · '))}` : bes.length ? 'Nachweis: nichts offen.' : '',
     mat.length ? `Material: ${mat.join(', ')}.` : '',
     erf.length ? `Erfahrung: ${viele(erf, 2)}.` : '',
   ].filter(Boolean).join('\n') }

@@ -210,7 +210,7 @@ export default function PlanungsPanel({
     return () => { melde(null); };
   }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {   // fix:planungspanel_1218 ③ AN : le panneau DÉJÀ monté lit la phrase que l'Assistent dépose (un seul retrait)
-    if (!fixPP) return undefined;
+    if (!fixPP && !smart) return undefined;
     return satzHoeren(() => {
       const t = satzAbholen();
       if (!t) return;
@@ -296,10 +296,14 @@ export default function PlanungsPanel({
     setBefehl(null); return setGelesen({ tag: wochenTag, r: planSatz(t, { week }) });
   };
   const satzNeu = (t) => { setSatz(t); setPostWeg(true); satzLesen(t); };
+  // La phrase déposée par Josan passe par la MÊME lecture que celle qu'on tape (AUS : planSatz seul, ligne satzR), une fois, quand la semaine est là.
+  const postSatz = postNeu != null ? postNeu : post, postBereit = smart && !!postSatz && !postWeg && !!week && typeof ctxFuer === "function", postLesen = useRef(null);
+  useEffect(() => { postLesen.current = satzNeu; });
+  useEffect(() => { if (postBereit) postLesen.current(postSatz); }, [postBereit, postSatz]);
   const befehlDa = befehl && befehl.tag === wochenTag ? befehl : null;
   const rechnenSmart = (machen, weg) => medizinVorab(async () => inRuhe(machen(await richterHolen({ matrix })), { abgebrochen: weg }));
   const satzR = gelesen ? (gelesen.tag === wochenTag ? gelesen.r : null)
-    : ((postNeu != null ? postNeu : post) && !postWeg && week ? planSatz(postNeu != null ? postNeu : post, { week }) : null);
+    : (!smart && (postNeu != null ? postNeu : post) && !postWeg && week ? planSatz(postNeu != null ? postNeu : post, { week }) : null);
   // La phrase venue de l'assistant se lit dès que le plan est là, et le
   // panneau s'ouvre sur elle : le brouillon se montre, rien ne s'écrit.
 

@@ -9,7 +9,7 @@ import { personenImSatz } from "./handelnEmpfaenger.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { anzeigeTag, berlinTag, dayDate, isoDay } from "../../lib/dates.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
 import { txt, klein, nurZeichen, rufNeu, homonym, nein, RUECKNAHME, sdVon, maVon, orteIm, periodeLesen, nachrichten, stand } from "./handelnBueroHilfe.js";
 
 export const MEHR_TUER = Object.freeze({ DOKUMENT: "dokumentAnfordern", ABLEHNEN: "aufgabeAblehnen", TERMIN: "werkstattTermin", ABWEICHUNG: "abweichungErfassen" });
@@ -95,9 +95,9 @@ async function abweichungLesen(o) {
 }
 
 // ---- 6 à 9. les faits d'abord, la décision dans l'écran -------------------------------
-/** Les Schichten d'une personne (`null` : de tout le monde) dans une période, dans les semaines chargées. */
+/** Les Schichten d'une personne (`null` : de tout le monde, l'annulée comprise avec son état) dans une période, dans les semaines chargées. Une Schicht storniert n'est pas à couvrir. */
 export function schichten(o, name, von, bis) {
-  const l = []; for (const w of (o.welt && o.welt.data && o.welt.data.weeks) || []) for (const e of weekEinsaetze(w)) { const d = dayDate(w.monday, e.tag); const t = d ? isoDay(d) : ""; if (t >= von && t <= bis && (name === null ? txt(e.name) : klein(e.name) === klein(name))) l.push({ t, ort: txt(e.baustelle) || txt(e.kunde), name: txt(e.name), status: e.status || "" }); }
+  const l = []; for (const w of (o.welt && o.welt.data && o.welt.data.weeks) || []) for (const e of weekEinsaetze(w)) { const d = dayDate(w.monday, e.tag); const t = d ? isoDay(d) : ""; if (t >= von && t <= bis && (name === null ? txt(e.name) : klein(e.name) === klein(name) && !niemandVorOrt(e.status))) l.push({ t, ort: txt(e.baustelle) || txt(e.kunde), name: txt(e.name), status: e.status || "" }); }
   return l.sort((a, b) => a.t.localeCompare(b.t));
 }
 export const schichtZeile = (l) => ["Schichten in dieser Zeit", l.length ? `${l.length}: ${kurz(l.map((x) => [anzeigeTag(x.t), x.ort].filter(Boolean).join(", ")))}` : "keine in den geladenen Wochen"];
@@ -110,8 +110,8 @@ async function tankLesen(o) {
 }
 async function urlaubLesen(o) {
   const roh = await o.lesen.antraege(); if (!Array.isArray(roh)) return { halt: "Die Anträge sind nicht gelesen." }; const p = person(o); if (p.halt) return p;
-  const [{ antragOffen }, { antragInKraft }] = await Promise.all([import("../antraege/logic.js"), import("../zeitbefund/adapter.js")]);
-  const l = roh.filter((a) => a && a.typ === "urlaub" && !a.deletedAt && antragOffen(a.status) && a.von && (!p.person || klein(a.name) === klein(p.person.name))).sort((a, b) => txt(a.von).localeCompare(txt(b.von)));
+  const [{ antragWartetAufEntscheidung }, { antragInKraft }] = await Promise.all([import("../antraege/logic.js"), import("../zeitbefund/adapter.js")]);
+  const l = roh.filter((a) => a && a.typ === "urlaub" && !a.deletedAt && antragWartetAufEntscheidung(a.status) && a.von && (!p.person || klein(a.name) === klein(p.person.name))).sort((a, b) => txt(a.von).localeCompare(txt(b.von)));
   if (!l.length) return { halt: "Kein Urlaubsantrag wartet auf eine Entscheidung." }; const a = l[0]; const v = { von: txt(a.von).slice(0, 10), bis: txt(a.bis || a.von).slice(0, 10) };
   // Qui manque en même temps : le nombre et les noms, jamais le motif d'une absence.
   const auch = [...new Set(roh.filter((x) => x && !x.deletedAt && antragInKraft(x) && ["urlaub", "krank", "abwesend"].includes(x.typ) && klein(x.name) !== klein(a.name) && txt(x.von).slice(0, 10) <= v.bis && txt(x.bis || x.von).slice(0, 10) >= v.von).map((x) => txt(x.name)))];

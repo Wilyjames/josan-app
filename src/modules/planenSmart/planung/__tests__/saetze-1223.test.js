@@ -10,7 +10,7 @@ import { wochenVorschlag, zuBestaetigen } from "../../../../lib/planung/wochenVo
 import { planWelt } from "./_welt.js";
 import { richterBauen } from "../richter.js";
 import { freiLauf } from "../useFreiUrteile.js";
-import { satzLesen, ART, FRAGE, BEISPIELE, kastenMehrereTage, tauschLauf, tauschGrundText, entfernung, naechstePersonen, warumZeilen, stellenVon, tageIm } from "../saetze.js";
+import { satzLesen, ART, FRAGE, BEISPIELE, kastenMehrereTage, tauschLauf, tauschGrundText, entfernung, naechstePersonen, warumZeilen, stellenVon, tageIm, datumIm, kwVon, tauschGeht } from "../saetze.js";
 
 beforeAll(() => { _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze }); });
 afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren(); });
@@ -43,6 +43,18 @@ describe("lire", () => {
   it("chaque exemple montré est compris (avec ses noms)", () => {
     const sd = { mitarbeiter: [{ id: "1", name: "Adel Muster" }, { id: "2", name: "Stefan Beispiel" }] }, week = { tag: "KW52-2026", monday: new Date(2026, 11, 21), blocks: [{ titles: ["Hanau", "Hanau", "", "", "", "", ""], addr: "Weg 1", days: [], pers: [] }] };
     for (const b of BEISPIELE) { const r = satzLesen(b, { week, stammdaten: sd }); expect(r, b).toBeTruthy(); expect(r.art, b).not.toBe(ART.RUECKFRAGE); }
+  });
+  it("une date écrite décide ; une date d'une autre semaine se dit ; le numéro de semaine vient du lundi", () => {
+    const week = { tag: "21.12. – 27.12.", monday: "2026-12-21", blocks: [] }, sd = { mitarbeiter: [{ id: "1", name: "Adel Muster" }] };
+    expect(kwVon(week)).toBe(52); expect(datumIm("am 24.12.2026", week)).toEqual({ d: 3 }); expect(datumIm("am 24.12.", week)).toEqual({ d: 3 }); expect(datumIm("am Freitag", week)).toBeNull();
+    const L = (t) => satzLesen(t, { week, stammdaten: sd });
+    expect(L("Such einen Ersatz für Adel am 24.12.2026")).toMatchObject({ art: ART.ERSATZ, tage: [3] });
+    expect(L("Such einen Ersatz für Adel am 30.12.2026")).toMatchObject({ art: ART.RUECKFRAGE, frage: FRAGE.ANDERE_WOCHE });
+    expect(L("Fülle die KW 52")).toMatchObject({ art: ART.FUELLEN, tage: null }); expect(L("Fülle die offenen Posten")).toMatchObject({ art: ART.FUELLEN, tage: null });
+  });
+  it("un échange que le juge n'a pas pu juger n'a pas de oui", () => {
+    const seiten = [{ ok: true }, { ok: true }];
+    expect(tauschGeht({ seiten })).toBe(true); expect(tauschGeht({ seiten, ungeprueft: true })).toBe(false); expect(tauschGeht({ seiten: [{ ok: true }, { ok: false }] })).toBe(false); expect(tauschGeht({ fehlt: "A" })).toBe(false);
   });
   it("les jours", () => { expect(tageIm("Montag bis Freitag")).toEqual([0, 1, 2, 3, 4]); expect(tageIm("Montag, Mittwoch und Freitag")).toEqual([0, 2, 4]); expect(tageIm("Freitag bis Montag")).toEqual([]); });
 });
@@ -92,6 +104,8 @@ describe("répondre", () => {
     expect(stellenVon(w.week, "Adel Muster", [2])).toHaveLength(1);
     const r = amStueck(tauschLauf({ week: w.week, a: "Adel Muster", b: "Malik Beispiel", d: 2, ctxFuer: w.ctxFuer, stammdaten: w.sd, richter }));
     expect(r.seiten.map((s) => [s.kommt, s.stelle.baustelle, s.ok])).toEqual([["Malik Beispiel", "Musterstadt Nord", true], ["Adel Muster", "Beispielhausen Süd", true]]);
+    expect(r.ungeprueft).toBeUndefined(); expect(tauschGeht(r)).toBe(true);
+    const blind = amStueck(tauschLauf({ week: w.week, a: "Adel Muster", b: "Malik Beispiel", d: 2, ctxFuer: w.ctxFuer, stammdaten: w.sd, richter: () => null })); expect(blind.ungeprueft).toBe(true); expect(tauschGeht(blind)).toBe(false);   // l'état du plan n'est pas lu
     const eng = planWelt({ betten: 0 }); eng.week.blocks[0] = n; eng.stand.unterkuenfte = [];
     const r2 = amStueck(tauschLauf({ week: eng.week, a: "Adel Muster", b: "Malik Beispiel", d: 2, ctxFuer: eng.ctxFuer, stammdaten: eng.sd, richter: richterBauen({ stand: eng.stand, matrix: eng.matrix }) }));
     expect(r2.seiten[1].ok).toBe(true); expect(zuBestaetigen(r2.seiten[1].fakten)).toContain("Bett noch buchen (470 km)");
