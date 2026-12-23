@@ -1,29 +1,35 @@
 # REGISTRE : rien n'est oublié
 
-**Calculé le 23.12. 12:51 (Berlin) par `registre.mjs`. Ne pas écrire dedans : il est refait à chaque passage.**
-Production `309f79cdf0e` (index-6fdANOPM.js), état lu 23.12. 12:51 · prochaine version `reprise/c2-h96-tete-1223` @ `630a1ddafe2`.
+**Calculé le 23.12. 13:37 (Berlin) par `registre.mjs`. Ne pas écrire dedans : il est refait à chaque passage.**
+Production `7bed6130f5b` (index-Bj2wetNq.js), état lu 23.12. 13:37 · prochaine version `reprise/c2-h96-tete-1223` @ `630a1ddafe2`.
 
 | État | Combien |
 |---|---|
-| À poser maintenant | **24** |
+| À poser maintenant | **30** |
 | Oublié : à reprendre, puis à poser | **2** |
-| Sans décision : quelqu'un doit regarder aujourd'hui | **13** |
+| Sans décision : quelqu'un doit regarder aujourd'hui | **10** |
 | Dans la prochaine version : part à la prochaine pose | **0** |
-| En cours : a bougé il y a moins de 24 heures | **184** |
+| En cours : a bougé il y a moins de 24 heures | **190** |
 | Clés gardées éteintes, avec la raison | **13** |
-| Attend le oui du Chef, ou refusé par lui | **18** |
+| Attend le oui du Chef, ou refusé par lui | **16** |
+| Remplacé (classé) | **184** |
 | Abandonné (classé) | **25** |
-| Remplacé (classé) | **182** |
 | Mesure (classé) | **14** |
-| Posée (classé) | **18** |
+| Posée (classé) | **25** |
 
-## À poser maintenant (24)
+## À poser maintenant (30)
 
 | Quoi | Nom | Depuis | Où | Détail |
 |---|---|---|---|---|
 | annonce | c2/fix-app-config-ungelesen-1223 |  | c2/fix-app-config-ungelesen-1223 @ 0c42e57d161 | Réunion H97, ligne 3. (C2-REGISTRE, 23.12.) |
 | annonce | c2/rattrapage-1223 |  | c2/rattrapage-1223 @ b70c3732464 | Réunion H97, ligne 1. (C2-REGISTRE, 23.12.) |
+| annonce | c4/app-a1-wochenplan-1223 |  | c4/app-a1-wochenplan-1223 @ 2b8212a2f3d | Compte 4 : entre par c4/app-entiere-tete-1223 quand COORD4 la dit BON. (C2-REGISTRE, 23.12.) |
+| annonce | c4/app-a2-terrain-1223 |  | c4/app-a2-terrain-1223 @ 26edf5c1cde | Compte 4 : entre par c4/app-entiere-tete-1223 quand COORD4 la dit BON. (C2-REGISTRE, 23.12.) |
+| annonce | c4/app-a3-personal-1223 |  | c4/app-a3-personal-1223 @ 0bd05a4f61e | Compte 4 : entre par c4/app-entiere-tete-1223 quand COORD4 la dit BON. (C2-REGISTRE, 23.12.) |
+| annonce | c4/app-a6-leitung-1223 |  | c4/app-a6-leitung-1223 @ f3c2d1379ca | Compte 4 : entre par c4/app-entiere-tete-1223 quand COORD4 la dit BON. (C2-REGISTRE, 23.12.) |
+| annonce | c4/app-css-buero-1223 |  | c4/app-css-buero-1223 @ b31e0af322d | Lots 1 à 5 en production ; les suivants à prendre dans la prochaine version. (C2-REGISTRE, 23.12.) |
 | annonce | c4/app-entiere-tete-1223 |  | c4/app-entiere-tete-1223 @ 85f745d96d1 | Compte 4 : la tête qui réunit ses lots P1 à P6 et SRV1 ; ils entrent un par un par la réunion H97 (lignes 2 et 6 à 11). Ordre de pose des LN par e-mail : prets/COORD4.md point 2. (C2-REGISTRE, 23.12.) |
+| annonce | c4/app-ln-auto-1223 |  | c4/app-ln-auto-1223 @ 7ece663f0a6 | 7ece663f0a6, BON. Ordre exact dans prets/COORD4.md point 1, avant lundi 28.12., 08:00. Ne pas poser 20261223420000. (C2-REGISTRE, 23.12.) |
 | annonce | c4/app-lohn-1223 |  | c4/app-lohn-1223 @ e7598075239 | Compte 4 : annoncé dans prets/P7-LOHN.md, pas encore dans la réunion H97 ; signalé à COORD2 et COORD4. Ses clés de paie restent éteintes : le Chef les décide lui-même. (C2-REGISTRE, 23.12.) |
 | annonce | c4/app-mail-ln-1223 |  | c4/app-mail-ln-1223 @ cda03d08355 | Réunion H97, ligne 6. (C2-REGISTRE, 23.12.) |
 | annonce | c4/controlling-jahreslohn-h96d-1223 |  | c4/controlling-jahreslohn-h96d-1223 @ bf2f1650248 | Manquait dans la liste H97 : ajouté, ligne 16. À réunir clé éteinte ; l'allumage attend le oui du Chef. (C2-REGISTRE, 23.12.) |
@@ -34,16 +40,16 @@ Production `309f79cdf0e` (index-6fdANOPM.js), état lu 23.12. 12:51 · prochaine
 | clé | fix:plan_funkloch_1223 |  |  | À ALLUMER, oui du Chef donné. Staging d'abord ; production seulement après le prochain sha de K11 (page rechargée pendant la coupure), prets/COORD4.md point 1. (C2-REGISTRE, 23.12.) |
 | clé | fix:planspiel_klingel_1222 |  |  | À ALLUMER : une ville ouverte ne se relisait pas après une Krankmeldung ou une Absage. Lecture seule ; klingel.test vert sur la tête. (C2-REGISTRE, 23.12.) |
 | clé | perf:planspiel_karte_ruhe_1222 |  |  | À ALLUMER : 12,6 → 2,6 s à 1440, 17,5 → 3,7 s à 390 (ETAT-COORD4 l.68, mesure refaite par un autre : PREUVES-ABNAHME-3 V3). Même image. Ancienne ville, encore ouverte par les autres profils. (C2-REGISTRE, 23.12.) |
+| clé | planspiel:fassung_einstellen_1223 |  |  | Décidé oui le 23.12. (ENTSCHIEDEN-C2-1223.md) : à allumer, staging puis production. (C2-REGISTRE, 23.12.) |
+| clé | planspiel:fassung_geste_1223 |  |  | Décidé oui le 23.12. (ENTSCHIEDEN-C2-1223.md) : à allumer, staging puis production. (C2-REGISTRE, 23.12.) |
+| clé | planspiel:fassung_stopp_1223 |  |  | Décidé oui (ENTSCHIEDEN-C2-1223.md) ; à allumer après les migrations 205000 à 213000 de Z5. (C2-REGISTRE, 23.12.) |
 | clé | planspiel:inventar_1222 |  |  | À ALLUMER : la recherche de l'ancienne ville trouve modules, règles et bâtiments. Rien n'est écrit ; inventar.test vert. Change un peu ce qu'on voit : à COORD2 de confirmer. (C2-REGISTRE, 23.12.) |
-| fiche | css-v2-ueberschriften-1222 | 22.12. 10:14 | reprise/c2-h97-tete-1223 @ 597fdd950ec | Oublié pour de vrai. Repris dans c2/rattrapage-1223 @ b70c3732464, clé css:v2_ueberschriften_1222 à allumer (complète css:v2_lesbar_1222 et css:v2_titel_normal_ma_1222, déjà allumées). (C2-REGISTRE, 23.12.) |
-| fiche | fix-v2-graph-uk-id-1219 | 19.12. 10:38 | reprise/c2-h97-tete-1223 @ 597fdd950ec | Oublié pour de vrai. Repris dans c2/rattrapage-1223 @ b2b2b79941c, clé fix:v2_graph_uk_id_1219 à allumer. (C2-REGISTRE, 23.12.) |
+| fiche | css-v2-ueberschriften-1222 | 22.12. 10:14 | reprise/c2-h97-tete-1223 @ c3f6e6fcfef | Oublié pour de vrai. Repris dans c2/rattrapage-1223 @ b70c3732464, clé css:v2_ueberschriften_1222 à allumer (complète css:v2_lesbar_1222 et css:v2_titel_normal_ma_1222, déjà allumées). (C2-REGISTRE, 23.12.) |
+| fiche | fix-v2-graph-uk-id-1219 | 19.12. 10:38 | reprise/c2-h97-tete-1223 @ c3f6e6fcfef | Oublié pour de vrai. Repris dans c2/rattrapage-1223 @ b2b2b79941c, clé fix:v2_graph_uk_id_1219 à allumer. (C2-REGISTRE, 23.12.) |
 | fiche | ma-meine-dokumente-profil | 14.11. 22:37 | m5/t41-p57b-1114 @ ab5509ae584 | Seul reste : un compte sans Akte. Repris dans c2/rattrapage-1223 @ ccd724c11ad, clé ma:profil_ohne_akte_1223 à allumer. (C2-REGISTRE, 23.12.) |
 | fiche | chat-ma-todo-rueckgabe-nachweise-sakra | 14.11. 19:23 | m4/t42-p106-1114 @ e37822eac12 | Seul reste : la phrase du Sakra-Kanal sur l'écran d'aujourd'hui. Repris dans c2/rattrapage-1223 @ 6b097bb1845 (texte, sans clé). (C2-REGISTRE, 23.12.) |
-| fonction | konfig | 13.12. 08:53 |  | La production n'a ni le refus des clés verrouillées (GESPERRT) ni la limite de 60 appels en 10 min : aujourd'hui seule l'app les protège. Migrations déjà posées. Bancs verts. (C2-REGISTRE, 23.12.) |
-| fonction | push-dispatch | 14.11. 12:30 |  | Un lien de notification avec « & », « + » ou « # » s'ouvre mal ; corrigé (encodeURIComponent). Banc vert. (C2-REGISTRE, 23.12.) |
-| fonction | notify | 13.11. 08:43 |  | T24 : un avis rejoué ne se double plus, un seul appel pour N destinataires. notify:id_stabil = ein est sans effet tant que la fonction n'est pas posée. Migration 20261113432310 posée. Bancs verts. (C2-REGISTRE, 23.12.) |
-| fonction | kartenlink | 12.11. 09:47 |  | Un compte DÉSACTIVÉ peut encore l'utiliser tant que son jeton vaut ; la nouvelle version le refuse. (C2-REGISTRE, 23.12.) |
 | lot | c2/css-v2-titres-1222 | 22.12. 10:13 | c2/css-v2-titres-1222 @ 9f524114c68 | Oublié pour de vrai. Repris dans c2/rattrapage-1223 @ b70c3732464, clé css:v2_ueberschriften_1222 à allumer (complète css:v2_lesbar_1222 et css:v2_titel_normal_ma_1222, déjà allumées). (C2-REGISTRE, 23.12.) |
+| lot | c2/ps-konzept-daten-1222 | 22.12. 09:50 | c2/ps-konzept-daten-1222 @ bd652b12cc9 | Oublié pour de vrai (Art des Auftrags, Vertragspriorität, Stand der Lose ; le Chef, 20.12. : « Ça vient du contrat. »). Repris dans c2/rattrapage-1223 @ f60d3fe8bc0, migration renumérotée 20261223180000, clé planspiel:konzept_auftrag_daten_1222. (C2-REGISTRE,  |
 | lot | c3/oubli-graph-uk-id-1221 | 19.12. 10:36 | c3/oubli-graph-uk-id-1221 @ 73288215242 | Oublié pour de vrai. Repris dans c2/rattrapage-1223 @ b2b2b79941c, clé fix:v2_graph_uk_id_1219 à allumer. (C2-REGISTRE, 23.12.) |
 
 ## Oublié : à reprendre, puis à poser (2)
@@ -53,55 +59,60 @@ Production `309f79cdf0e` (index-6fdANOPM.js), état lu 23.12. 12:51 · prochaine
 | annonce | c4/zwilling-neu-socle-1223 |  | c4/zwilling-neu-socle-1223 @ 4c7e87b72e8 | Compte 4, en cours aujourd'hui : tête commune des ordres 1 et 2, « pas prête à poser » (prets/COORD4.md). Il l'annonce quand la réception est verte. (C2-REGISTRE, 23.12.) |
 | annonce | c4/zwilling-smart-tete-1223 |  | c4/zwilling-smart-tete-1223 @ 874256d51a4 | Compte 4, en cours aujourd'hui : tête commune des ordres 1 et 2, « pas prête à poser » (prets/COORD4.md). Il l'annonce quand la réception est verte. (C2-REGISTRE, 23.12.) |
 
-## Sans décision : quelqu'un doit regarder aujourd'hui (13)
+## Sans décision : quelqu'un doit regarder aujourd'hui (10)
 
 | Quoi | Nom | Depuis | Où | Détail |
 |---|---|---|---|---|
-| annonce | c4/app-a1-wochenplan-1223 |  | c4/app-a1-wochenplan-1223 @ 54342a2c430 | annoncé prêt dans planspiel-direkt-1223/prets/A1-WOCHENPLAN.md |
-| annonce | c4/app-a2-terrain-1223 |  | c4/app-a2-terrain-1223 @ 0280e936ee9 | annoncé prêt dans planspiel-direkt-1223/prets/A2-TERRAIN.md |
-| annonce | c4/app-a3-personal-1223 |  | c4/app-a3-personal-1223 @ 0bd05a4f61e | annoncé prêt dans planspiel-direkt-1223/prets/A3-PERSONAL.md |
-| annonce | c4/app-a6-leitung-1223 |  | c4/app-a6-leitung-1223 @ f3c2d1379ca | annoncé prêt dans planspiel-direkt-1223/prets/A6-LEITUNG.md |
-| annonce | c4/app-css-buero-1223 |  | c4/app-css-buero-1223 @ 75500ebe531 | annoncé prêt dans planspiel-direkt-1223/prets/CSS-BUERO.md |
-| annonce | c4/app-ln-auto-1223 |  | c4/app-ln-auto-1223 @ 7ece663f0a6 | annoncé prêt dans planspiel-direkt-1223/prets/Z1-MEIN.md |
-| annonce | c4/app-ln-wer-1223 |  | c4/app-ln-wer-1223 @ 09ecd87498e | annoncé prêt dans planspiel-direkt-1223/prets/Z1-MEIN.md |
-| annonce | c4/app-srv-grund-1223 |  | c4/app-srv-grund-1223 @ 6b594059bbf | annoncé prêt dans planspiel-direkt-1223/prets/COORD4.md |
-| annonce | c4/fix-urlaubsgrund-1223 |  | c4/fix-urlaubsgrund-1223 @ 9182fba9c56 | annoncé prêt dans planspiel-direkt-1223/prets/A3-URLAUBSGRUND.md |
-| annonce | c4/ma-arbeit-1223 |  | c4/ma-arbeit-1223 @ 7b837fe67ec | annoncé prêt dans planspiel-direkt-1223/prets/MA-1-ARBEIT.md |
-| clé | planspiel:fassung_stopp_1223 |  |  | absente de la carte |
-| lot | c4/fix-stunde-tor-1222 | 22.12. 12:45 | c4/fix-stunde-tor-1222 @ 8342fc59895 | 5 lignes absentes ; h94 : app.stunde se lit de nouveau (ReferenceError t après la fusion K9 et PLAN-STUNDE P2) |
-| lot | c2/ps-konzept-daten-1222 | 22.12. 09:50 | c2/ps-konzept-daten-1222 @ bd652b12cc9 | 343 lignes absentes ; Konzept-Daten 1222 ⑥ Projekte : le choix actif est marqué (✓), valeurs hors du libellé ; banc de l'app : passage par /plan, valeurs relues |
+| annonce | c4/fix-sitzung-haengt-1223 |  | c4/fix-sitzung-haengt-1223 @ c68c2f4f2f2 | annoncé prêt dans planspiel-direkt-1223/prets/COORD4.md |
+| annonce | c4/fix-start-wiederholt-1223 |  | c4/fix-start-wiederholt-1223 @ a5b38332920 | annoncé prêt dans planspiel-direkt-1223/prets/COORD4.md |
+| annonce | c4/ma-sachen-1223 |  | c4/ma-sachen-1223 @ 05e0694e241 | annoncé prêt dans planspiel-direkt-1223/prets/MA-3-SACHEN.md |
+| annonce | c4/z1-tete-1223 |  | c4/z1-tete-1223 @ beada3bd6c9 | annoncé prêt dans planspiel-direkt-1223/prets/Z1-MEIN.md |
+| clé | ma:netz_stumm_1223 |  |  | absente de la carte |
+| lot | c2/plan-motor-1222 | 22.12. 13:19 | c2/plan-motor-1222 @ e0f8852b8cd | 106 lignes absentes ; PLAN 1222 MOTOR P8b : des heures encore en route ne sont jamais « erreicht » ; la cause d'un goulot mène à sa condition |
+| lot | c2/plan-design-1222 | 22.12. 13:14 | c2/plan-design-1222 @ 59fa60d80a9 | 212 lignes absentes ; Planspiel 1222 DESIGN : l'en-tête d'un bâtiment passe à la ligne quand il a deux groupes de boutons |
+| lot | c2/planspiel-innen-modell-1222 | 22.12. 13:09 | c2/planspiel-innen-modell-1222 @ 6494241ec98 | 340 lignes absentes ; Intérieurs 1222 : à 1440 la fiche ouverte à côté ne passe plus la vue en téléphone (mesure de toute la vue, vue dans l'app montée) |
+| lot | c2/ma-app-ein-stand-1222 | 22.12. 12:59 | c2/ma-app-ein-stand-1222 @ a380df4a54d | 209 lignes absentes ; Planspiel 1222 PROFILE : gel de la ville corrigé, rang de la direction posé au-dessus de la ville |
+| lot | c4/essai-ensemble-1222 | 22.12. 12:24 | c4/essai-ensemble-1222 @ 1f1175751a2 | 19 lignes absentes ; Planspiel 1222 · K6 lot 4 : la propagation avec la ville de h94 (Mein Platz, téléphone) (clé AUS) |
 
-## En cours : a bougé il y a moins de 24 heures (184)
+## En cours : a bougé il y a moins de 24 heures (190)
 
 | Quoi | Nom | Depuis | Où | Détail |
 |---|---|---|---|---|
+| fiche | glocke-ma-nachricht-buero-1223 | 23.12. 13:34 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| fiche | perf-start-lesen-1223 | 23.12. 13:31 | c4/app-start-tete-1223 @ d623453c7ad |  |
+| fiche | perf-start-motoren-1223 | 23.12. 13:31 | c4/app-start-tete-1223 @ d623453c7ad |  |
+| fiche | netz-wieder-lesen-1223 | 23.12. 13:29 | c4/app-ma-1223 @ ae38097d9ff |  |
+| fiche | fix-403-cockpit-1223 | 23.12. 13:28 | c4/app-srv-schnell2-1223 @ e9bd4ac327d |  |
+| fiche | ma-profil-ohne-akte-1223 | 23.12. 13:27 | reprise/c2-h97-tete-1223 @ c3f6e6fcfef |  |
+| fiche | fix-v2-tuev-je-tag-1223 | 23.12. 13:26 | c4/zwilling-smart-tete-1223 @ 0076c02751d |  |
+| fiche | lage-baustelle-oeffnet-karte-1223 | 23.12. 13:26 | c4/app-a2-terrain-1223 @ 6ca3122aaa9 |  |
+| fiche | abwesenheit-aenderung-glocke-1223 | 23.12. 13:25 | c4/app-a3-personal-1223 @ 8f098669e67 |  |
+| fiche | verlauf-personendaten-wie-schirm-1223 | 23.12. 13:25 | c4/app-a3-personal-1223 @ 8f098669e67 |  |
+| fiche | zwilling-wege-folge-1223 | 23.12. 13:19 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| fiche | arbeitsunfall-baustelle-heute-1223 | 23.12. 13:15 | c4/app-a2-terrain-1223 @ 6ca3122aaa9 |  |
+| fiche | ressourcen-zuweisen-ab-heute-1223 | 23.12. 13:15 | c4/app-a4-ressourcen-1223 @ 7163ba713ce |  |
+| fiche | perf-app-tempo-1223 | 23.12. 13:08 | reprise/c2-h97-tete-1223 @ c3f6e6fcfef |  |
+| fiche | perf-css-entfalten-1223 | 23.12. 13:08 | reprise/c2-h97-tete-1223 @ c3f6e6fcfef |  |
+| fiche | perf-app-start-spaeter-1223 | 23.12. 13:06 | c4/app-start-tete-1223 @ d623453c7ad |  |
+| fiche | fix-vorwarnung-eine-zeile-1223 | 23.12. 12:55 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
 | fiche | fix-sitzung-haengt-1223 | 23.12. 12:49 | c4/fix-sitzung-haengt-1223 @ c68c2f4f2f2 |  |
-| fiche | abwesenheit-aenderung-glocke-1223 | 23.12. 12:48 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| fiche | ressourcen-zuweisen-ab-heute-1223 | 23.12. 12:45 | c4/app-a4-ressourcen-1223 @ c65e2906858 |  |
-| fiche | perf-app-start-spaeter-1223 | 23.12. 12:43 | c4/app-start-rechnen-1223 @ 04b2b7481a1 |  |
-| fiche | ma-netz-stumm-1223 | 23.12. 12:43 | c4/app-ma-1223 @ 6214252fcef |  |
-| fiche | ketten-ersatz-ruhe-1223 | 23.12. 12:41 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| fiche | perf-start-lesen-1223 | 23.12. 12:27 | c4/app-start-lesen-1223 @ baec41b05f7 |  |
-| fiche | perf-start-motoren-1223 | 23.12. 12:27 | c4/app-start-lesen-1223 @ baec41b05f7 |  |
-| fiche | perf-css-entfalten-1223 | 23.12. 12:07 | c2/app-tempo-1223 @ dc51e6f0a2f |  |
-| fiche | perf-app-tempo-1223 | 23.12. 11:47 | c2/app-tempo-1223 @ dc51e6f0a2f |  |
-| fiche | planung-zutun-vorbei-1223 | 23.12. 11:46 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| fiche | lohn-austritt-abwesenheit-1223 | 23.12. 11:33 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| fiche | lohn-buero-kondition-monat-1223 | 23.12. 11:33 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| fiche | lohn-datev-stunden-bezahlt-1223 | 23.12. 11:33 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| fiche | lohn-nach-austritt-unbezahlt-1223 | 23.12. 11:33 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| fiche | lohn-nachweis-buero-euro-1223 | 23.12. 11:33 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| fiche | lohn-vertrag-ab-datum-1223 | 23.12. 11:33 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| fiche | lohn-vorschuss-grenze-monat-1223 | 23.12. 11:33 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| fiche | vernetzung-einmal-1223 | 23.12. 10:54 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| fiche | projekte-abruf-rechnung-vorschlag-1223 | 23.12. 10:53 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| fiche | projekte-stammdaten-bearbeiten-1223 | 23.12. 10:53 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| fiche | ma-profil-ohne-akte-1223 | 23.12. 10:25 | reprise/c2-h97-tete-1223 @ 597fdd950ec |  |
-| fiche | josan-zwilling-eins-1223 | 23.12. 09:45 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| fiche | zwilling-nach-planspiel-1223 | 23.12. 09:45 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| fiche | fix-controlling-jahreslohn-1223 | 23.12. 09:05 | reprise/c2-h97-tete-1223 @ 597fdd950ec |  |
+| fiche | ketten-ersatz-ruhe-1223 | 23.12. 12:43 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| fiche | planung-zutun-vorbei-1223 | 23.12. 12:35 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| fiche | lohn-austritt-abwesenheit-1223 | 23.12. 11:33 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| fiche | lohn-buero-kondition-monat-1223 | 23.12. 11:33 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| fiche | lohn-datev-stunden-bezahlt-1223 | 23.12. 11:33 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| fiche | lohn-nach-austritt-unbezahlt-1223 | 23.12. 11:33 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| fiche | lohn-nachweis-buero-euro-1223 | 23.12. 11:33 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| fiche | lohn-vertrag-ab-datum-1223 | 23.12. 11:33 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| fiche | lohn-vorschuss-grenze-monat-1223 | 23.12. 11:33 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| fiche | vernetzung-einmal-1223 | 23.12. 10:54 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| fiche | projekte-abruf-rechnung-vorschlag-1223 | 23.12. 10:53 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| fiche | projekte-stammdaten-bearbeiten-1223 | 23.12. 10:53 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| fiche | josan-zwilling-eins-1223 | 23.12. 09:45 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| fiche | zwilling-nach-planspiel-1223 | 23.12. 09:45 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| fiche | fix-controlling-jahreslohn-1223 | 23.12. 09:05 | reprise/c2-h97-tete-1223 @ c3f6e6fcfef |  |
 | fiche | fix-feld-cursor-1223 | 23.12. 05:10 | c4/fix-plan-cursor-1223 @ 422f38bea37 |  |
-| fiche | planspiel-fassung-direkt-1223 | 23.12. 02:56 | c4/smart-josan-abnahme-1223 @ e33e4d2a33e |  |
+| fiche | planspiel-fassung-direkt-1223 | 23.12. 02:56 | c4/smart-josan-abnahme-1223 @ fcb5437ec3b |  |
 | fiche | planspiel-ville-autopilot-bild-1222 | 22.12. 14:47 | c4/ville-autopilot-1222 @ fa2b36e25e7 |  |
 | fiche | zwilling-aussetzen-1222 | 22.12. 14:47 | c4/ville-autopilot-1222 @ fa2b36e25e7 |  |
 | fiche | fix-planspiel-titel-klar-1222 | 22.12. 14:38 | c2/plan-abweichung-1222 @ a6649cca962 |  |
@@ -112,52 +123,61 @@ Production `309f79cdf0e` (index-6fdANOPM.js), état lu 23.12. 12:51 · prochaine
 | fiche | fix-ln-frisch-nach-urteil-1222 | 22.12. 14:26 | c2/montag-0540-1222 @ 37efbbb7ae3 |  |
 | fiche | planspiel-ville-prognose-1222 | 22.12. 13:58 | c4/prognose-p3-1222 @ 7577c131cac |  |
 | fiche | planspiel-stunden-gewinn-1222 | 22.12. 12:45 | c4/k1-reste-1223 @ b90cf2e3649 |  |
-| fiche | planspiel-konzept-auftrag-daten-1222 | 22.12. 11:13 | c2/ps-konzept-daten-stadt-1222 @ ab884546cf6 |  |
-| lot | c4/ma-nachweise-1223 | 23.12. 12:47 | c4/ma-nachweise-1223 @ 4e23508e6b6 | 123 lignes absentes ; Mitarbeiter-App: « Verlust melden » ist wieder da und Artikel sind wählbar |
-| lot | c4/app-ma-1223 | 23.12. 12:46 | c4/app-ma-1223 @ 6214252fcef | 398 lignes absentes ; fix(ma-chat): écrire à « Alle Mitarbeiter » ou à un groupe sans réseau attend et part tout seul (file commune lib/warteliste.js) |
-| lot | c4/app-a4-ressourcen-1223 | 23.12. 12:45 | c4/app-a4-ressourcen-1223 @ c65e2906858 | 194 lignes absentes ; A4 : Fahrgemeinschaft, un problème ouvert n'est plus « passt zum Plan » et dit son motif ; Lager-Abgleich, « reicht » et « noch nicht verbunden », nom de catégorie |
-| lot | c4/zwilling-neu-entscheidung-1223 | 23.12. 12:45 | c4/zwilling-neu-entscheidung-1223 @ 7c90715cdcf | 129 lignes absentes ; Entscheidungen (lot 13) : la condition d'un Weg est dite dans le Vorschlag, la Vertretung pas lue aussi |
-| lot | c4/app-a3-personal-1223 | 23.12. 12:44 | c4/app-a3-personal-1223 @ ddb815f3bda | 158 lignes absentes ; Urlaubskonto: beim Wechsel des Kontojahrs zeigt das Formular die Werte des neuen Jahres (R12) |
-| lot | c4/ma-tete-1223 | 23.12. 12:43 | c4/ma-tete-1223 @ 6e64e5631b2 | 32 lignes absentes ; MA-1 : une seule source pour « vor Ort », un seul nombre pour la semaine, la dernière réponse du passager |
-| lot | c4/zwilling-neu-socle-1223 | 23.12. 12:42 | c4/zwilling-neu-socle-1223 @ 26cec75c4d2 | 238 lignes absentes ; Zwilling neu, socle 11 : une carte montrée garde sa place (« neue anzeigen »), un bouton ne mène jamais à un écran fermé au profil, l'abgleich qui manque se dit ; les deux changements de Z3 dans le calcul partagé |
-| lot | c4/fix-urlaubsgrund-1223 | 23.12. 12:39 | c4/fix-urlaubsgrund-1223 @ 41ef008b71b | 84 lignes absentes ; Verlauf : le motif d'un congé annulé et d'une absence saisie en Zeiterfassung, même règle (20261223520200) |
-| lot | c4/smart-josan-fragen-1223 | 23.12. 12:38 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 | 78 lignes absentes ; Fragen: « Wer fährt morgen? » nach einer anderen Frage ist eine neue Frage; ohne Fahrgemeinschaft antwortet der Plan (clé éteinte) |
-| lot | c4/ma-sachen-1223 | 23.12. 12:33 | c4/ma-sachen-1223 @ 60cf2a9c177 | 147 lignes absentes ; MA-3 : la cloche du Tausch s'éteint avec la réponse, « Betrag korrigieren », bancs mis d'accord |
-| lot | c4/app-start-lesen-1223 | 23.12. 12:27 | c4/app-start-lesen-1223 @ baec41b05f7 | 77 lignes absentes ; Ouverture : les sept surveillants de la coque après l'affichage, un par un |
-| lot | c4/app-css-buero-1223 | 23.12. 12:24 | c4/app-css-buero-1223 @ 75500ebe531 | 20 lignes absentes ; CSS-BUERO lot 7 : l'éditeur d'une Baustelle tient dans l'écran (il prenait la largeur de son contenu, 1695 à 768), le nom de l'équipe se lit en entier, plus de double cadre ni de puce recouverte |
-| lot | c4/app-a2-terrain-1223 | 23.12. 12:19 | c4/app-a2-terrain-1223 @ be291899f3e | 179 lignes absentes ; A2-TERRAIN lot 7 : QM, « Dossier schließen » sans Wirksamkeit confirmée dit ce qui manque au lieu d'un formulaire toujours refusé |
-| lot | c4/app-a5-mitteilungen-1223 | 23.12. 12:19 | c4/app-a5-mitteilungen-1223 @ 085bbca8fd0 | 56 lignes absentes ; A5 lot 6 : le clic d'une cloche relit le fil qu'il ouvre (le message annoncé manquait quand le temps réel est coupé) |
+| fiche | planspiel-konzept-auftrag-daten-1222 | 22.12. 11:13 | c2/rattrapage-1223 @ 62c92ecce1b |  |
+| lot | c2/app-tempo-1223 | 23.12. 13:36 | c2/app-tempo-1223 @ ae73dfe7423 | 134 lignes absentes ; Lage : le calcul de la semaine V2 passe au Worker, plus pendant le rendu (perf:app_tempo_1223, éteinte) |
+| lot | c4/app-css-telefon-1223 | 23.12. 13:34 | c4/app-css-telefon-1223 @ 9de62bfa8ef | 95 lignes absentes ; Mitarbeiter : phrase de Josan entière, Deine Lage, initiales du menu, champ du QR ; règles des petits écrans dans ma-shell |
+| lot | c4/ma-sachen-1223b | 23.12. 13:34 | c4/ma-sachen-1223b @ 5236ee4e45c | 51 lignes absentes ; MA-3 · Team : le premier message d'un chat peut être un vocal, une Umfrage ou un Termin ; un bouton pour y répondre dans le fil |
+| lot | c4/smart-josan-fragen-1223 | 23.12. 13:32 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 | 144 lignes absentes ; Fragen: LN dit le nombre de la Lage (needsLn, toute la semaine) avec ses parts, et le nombre de l'écran en chantiers (clé éteinte) |
+| lot | c4/app-start-lesen-1223 | 23.12. 13:31 | c4/app-start-lesen-1223 @ 262b53c7361 | 84 lignes absentes ; Ouverture : une carte relue à l'identique ne recalcule plus les semaines |
+| lot | c4/zwilling-neu-entscheidung-1223 | 23.12. 13:30 | c4/zwilling-neu-entscheidung-1223 @ ce45f1b10ec | 50 lignes absentes ; Abläufe : la feuille Ja essayée bouton par bouton, et ce qui manquait |
+| lot | c4/tete-gardes-3-1223 | 23.12. 13:30 | c4/tete-gardes-3-1223 @ 2f9419718e6 | 3 lignes absentes ; Prüfassistent im Lohn mit eigener Klasse statt der Plan-Klasse; zwei Stadt-Prüfungen bauen den Worker und den Stopp mit; leihe.js benannt wie in h96h |
+| lot | c4/app-a5-mitteilungen-1223 | 23.12. 13:29 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 | 49 lignes absentes ; Cloches, lot 9 : un message d'un Mitarbeiter à la Disposition sonne à l'Einsatzleitung (clé glocke:ma_nachricht_buero_1223, éteinte) |
+| lot | c4/app-start-tete-1223 | 23.12. 13:29 | c4/app-start-tete-1223 @ d623453c7ad | 28 lignes absentes ; CSS : feuille critique renouvelée, trois gardes suivent la nouvelle écriture |
+| lot | c2/rattrapage-1223 | 23.12. 13:29 | c2/rattrapage-1223 @ 62c92ecce1b | 54 lignes absentes ; Konzept-Daten : le pas « Vertragsdaten speichern » entre aussi au catalogue du serveur (migration 20261223181000, inverse) ; garde keine-quelle suivie |
+| lot | c4/app-srv-schnell2-1223 | 23.12. 13:28 | c4/app-srv-schnell2-1223 @ e9bd4ac327d | 59 lignes absentes ; Ouverture : oeffnung_buendel_lesen, 23 lectures en une (serveur seul, personne ne l'appelle encore) |
+| lot | c4/app-css-vite-1223 | 23.12. 13:28 | c4/app-css-vite-1223 @ 99b8d64b8ab | 94 lignes absentes ; CSS : feuille critique renouvelée, trois gardes suivent la nouvelle écriture |
+| lot | c4/smart-josan-handeln-1223 | 23.12. 13:27 | c4/smart-josan-handeln-1223 @ 666c7fbedda | 189 lignes absentes ; Josan : « Ohne Konto in der App » dit avant le oui ; un échange dans la même Schicht n'est plus refusé à tort |
+| lot | c4/app-ma-1223 | 23.12. 13:27 | c4/app-ma-1223 @ ae38097d9ff | 128 lignes absentes ; fix(hors ligne): la relecture au retour vit dans data/spiegelLesung.js, « wartet auf Netz » ne redessine plus au montage |
+| lot | c4/zwilling-neu-socle-1223 | 23.12. 13:26 | c4/zwilling-neu-socle-1223 @ efb37b41400 | 309 lignes absentes ; Zwilling neu, socle 13 : après « Öffnen » l'écran commence en haut et la ligne de la carte vient sous les yeux ; TÜV jugé jour par jour derrière fix:v2_tuev_je_tag_1223 (éteinte) |
+| lot | c4/app-a2-terrain-1223 | 23.12. 13:26 | c4/app-a2-terrain-1223 @ 6ca3122aaa9 | 102 lignes absentes ; Lage : une personne absente n'est plus comptée comme présente (« 1 Person fehlt ») ; la nuit d'hier est jugée au jour de son début ; la ligne d'une Baustelle ouvre sa carte (clé lage:baustelle_oeffnet_karte_1223, AUS) |
+| lot | c4/app-a3-personal-1223 | 23.12. 13:25 | c4/app-a3-personal-1223 @ 8f098669e67 | 156 lignes absentes ; Verlauf : l'anniversaire, l'adresse, le téléphone et l'e-mail d'une personne seulement pour qui a l'écran (20261223520300, clé AUS) |
+| lot | c4/smart-josan-lage-1223 | 23.12. 13:22 | c4/smart-josan-lage-1223 @ 3d948de04b6 | 4 lignes absentes ; Josan, Leistungsnachweise : « 2 fehlen, dazu 1 abgelehnt: zusammen 3 offen » |
+| lot | c4/app-a4-ressourcen-1223 | 23.12. 13:18 | c4/app-a4-ressourcen-1223 @ 7163ba713ce | 258 lignes absentes ; A4 : une perte ne se lit plus « mitgenommen », loyer payé en trop dit, champs du protocole nommés, Schadensskizze |
+| lot | c4/fix-urlaubsgrund-1223 | 23.12. 13:17 | c4/fix-urlaubsgrund-1223 @ 3f1f0ea7040 | 8 lignes absentes ; Chat: der Grund einer Ablehnung oder eines Stornos steht im Antrag, nicht mehr in der Nachricht |
+| lot | c2/direkt-oeffnen-1223 | 23.12. 13:17 | c2/direkt-oeffnen-1223 @ e2009c22beb | 83 lignes absentes ; Planspiel : la lecture gardée part seule, et avant le clic (host/vorab.js) ; la ville d'avant ne pré-lit plus quand l'onglet ouvre la nouvelle page |
+| lot | c2/blockaden-1223 | 23.12. 13:13 | c2/blockaden-1223 @ a41696f4a9f | 8 lignes absentes ; Signale : un message lu est réglé comme dans la cloche, une info ne bloque jamais (C2-BLOCKADEN lot 1) |
+| lot | c4/ma-nachweise-1223 | 23.12. 13:13 | c4/ma-nachweise-1223 @ 604d20b2a37 | 14 lignes absentes ; MA-2 : mots simples (Material nicht erhalten, caméra) et les six météos atteignables à 360 |
+| lot | c4/app-notify-einmal-1223 | 23.12. 13:12 | c4/app-notify-einmal-1223 @ cbada1bce1c | 107 lignes absentes ; Cloches : le miroir du téléphone part en lot, un appel au lieu d'un par cloche (106 appels à notify en une minute) |
+| lot | c4/app-a1-wochenplan-1223 | 23.12. 13:12 | c4/app-a1-wochenplan-1223 @ 38aae63cdd1 | 189 lignes absentes ; Prévision de la Deckung : sans droit aux Nachweise, plus de « −33 » là où la direction lit « −5 » ; l'écran dit « nicht lesbar für dein Profil », ou « wird geladen » ; le serveur n'est plus questionné pour rien (R8, R13, R6) |
+| lot | c4/app-start-rechnen-1223 | 23.12. 13:06 | c4/app-start-rechnen-1223 @ c2241cefec8 | 136 lignes absentes ; Démarrage : une seule écriture commune avec c2/app-tempo-1223 (ficheLauf, semaines retenues) ; le menu se recompte quand l'état du serveur arrive (Z5, fix:vorwarnung_eine_zeile_1223, éteinte) |
+| lot | c4/app-css-buero-1223 | 23.12. 13:05 | c4/app-css-buero-1223 @ b31e0af322d | 42 lignes absentes ; CSS-BUERO lot 9 : « Stunden ohne Person » ne passe plus sous la barre du haut, Ziele : chaque case reste avec son nom, Abweichungen : un seul cadre par liste de choix |
+| lot | c4/z1-tete-1223 | 23.12. 13:02 | c4/z1-tete-1223 @ beada3bd6c9 | 19 lignes absentes ; Mein Zwilling : un autre écran s'ouvre en haut tout de suite, sans défilement animé |
+| lot | c4/fix-vorwarnung-eine-zeile-1223 | 23.12. 12:55 | c4/fix-vorwarnung-eine-zeile-1223 @ 4fb23fc8cc0 | 34 lignes absentes ; Un cas et son préavis ne comptent plus pour deux ; les préavis après les cas |
+| lot | c4/ma-tete-1223 | 23.12. 12:19 | c4/ma-tete-1223 @ 6e64e5631b2 | 132 lignes absentes ; A5 lot 6 : le clic d'une cloche relit le fil qu'il ouvre (le message annoncé manquait quand le temps réel est coupé) |
 | lot | c4/app-a6-leitung-1223 | 23.12. 12:17 | c4/app-a6-leitung-1223 @ f3c2d1379ca | 128 lignes absentes ; A6 : Verlauf, la Rolle en toutes lettres à l'écran et dans le CSV ; un budget de 0 n'est pas un budget ; « Regel 13 » dite en clair ; Baustellen-Tage mit LN-Pflicht |
-| lot | c4/ma-arbeit-1223 | 23.12. 12:16 | c4/ma-arbeit-1223 @ 7b837fe67ec | 96 lignes absentes ; MA-1 : la nuit après minuit « läuft », « Feierabend » dit le geste qui manque |
-| lot | c2/direkt-oeffnen-1223 | 23.12. 12:11 | c2/direkt-oeffnen-1223 @ 468b1d0bcb3 | 55 lignes absentes ; Liste des comptes : une seule demande en route ; bancs : l'hôte et le bandeau jugés séparément, menu du téléphone |
-| lot | c4/tete-gardes-1223 | 23.12. 12:08 | c4/tete-gardes-1223 @ ac211e4a39d | 179 lignes absentes ; Garden der Zwilling- und Josan-Lose: Fehler im Code behoben, gewollte Zusätze Wort für Wort benannt, Liste für AssistentFrage.jsx per Skript |
-| lot | c2/app-tempo-1223 | 23.12. 12:07 | c2/app-tempo-1223 @ dc51e6f0a2f | 91 lignes absentes ; Rien refait pour rien : confirmations relues au même contenu, clé lue pour la première fois, pont iPhone hors de sa bande (même résultat) |
+| lot | c4/tete-gardes-1223 | 23.12. 12:08 | c4/tete-gardes-1223 @ ac211e4a39d | 360 lignes absentes ; Garden der Zwilling- und Josan-Lose: Fehler im Code behoben, gewollte Zusätze Wort für Wort benannt, Liste für AssistentFrage.jsx per Skript |
 | lot | c4/zwilling-neu-mein-1223 | 23.12. 11:58 | c4/zwilling-neu-mein-1223 @ c6ad3adc24a | 244 lignes absentes ; Mein Zwilling : un Bereich arrêté se dit « angehalten, bis der Bereich wieder startet » ; « Alle ausführen » continue avec les autres |
 | lot | c4/app-ln-wer-1223 | 23.12. 11:56 | c4/app-ln-wer-1223 @ 15100b3cd2d | 320 lignes absentes ; Quatre yeux : le Zwilling n'est jamais la deuxième personne ; le bandeau nomme la personne du « Rückgängig » |
+| lot | reprise/c2-h96h-1223 | 23.12. 11:56 | reprise/c2-h96h-1223 @ c0a636e28fb | 58 lignes absentes ; Autopilot du Planspiel : la parole de l'app remplace l'heure que la page s'était donnée |
 | lot | c4/app-projekte-1223 | 23.12. 11:50 | c4/app-projekte-1223 @ 1292d963c01 | 194 lignes absentes ; R5 : « wird geladen » tant que les points mesurés ici ne sont pas revenus du serveur, plus « 0, ruhig » |
-| lot | c4/app-a1-wochenplan-1223 | 23.12. 11:48 | c4/app-a1-wochenplan-1223 @ 2b8212a2f3d | 143 lignes absentes ; Sollbesetzung : la bande « Wirkung » ne compte plus les jours sans Schicht ni les Schichten annulées ; « Speichern » sur une feuille vide n'écrit rien |
-| lot | c4/smart-josan-handeln-1223 | 23.12. 11:45 | c4/smart-josan-handeln-1223 @ 68ef572e33d | 247 lignes absentes ; S2-HANDELN : essai de Josan dans l'app entière (dix gestes, 360 et 1440), carte lisible au téléphone |
 | lot | c2/nach-update-planspiel-1223 | 23.12. 11:41 | c2/nach-update-planspiel-1223 @ 13227919b58 | 93 lignes absentes ; Planspiel: nach einem Update der App wieder am selben Ort, „unterbrochen“ nur ohne Antwort |
-| lot | c4/app-start-rechnen-1223 | 23.12. 11:34 | c4/app-start-rechnen-1223 @ 04b2b7481a1 | 124 lignes absentes ; perf:app_start_spaeter_1223 : la file publiée au serveur attend les calculs rangés, sinon une entrée manquait une minute |
 | lot | c4/app-lohn-1223 | 23.12. 11:33 | c4/app-lohn-1223 @ e7598075239 | 401 lignes absentes ; P7-LOHN lot 18 : trois registres générés refaits (carte Echtzeit, manifeste des clés, index des fiches) avec les sept clés du Lohn |
-| lot | c4/ln-offen-beendet-1223 | 23.12. 11:28 | c4/ln-offen-beendet-1223 @ e80f86c92b1 | 3 lignes absentes ; Leistungsnachweise : l'alarme « LN fehlt » ne compte plus que les Schichten finies (sans clé : menu, Lage, Tagesstart et file montrent un nombre plus petit) |
+| lot | c4/ln-offen-beendet-1223 | 23.12. 11:28 | c4/ln-offen-beendet-1223 @ 63cdb7bf9ed | 3 lignes absentes ; Leistungsnachweise : l'alarme « LN fehlt » ne compte plus que les Schichten finies (sans clé : menu, Lage, Tagesstart et file montrent un nombre plus petit) |
 | lot | c4/zwilling-neu-server-1223 | 23.12. 11:27 | c4/zwilling-neu-server-1223 @ 4afcad1ea7d | 1298 lignes absentes ; Stopp : un ordre préparé attend, puis repart une seule fois à la reprise |
 | lot | c4/stopp-haelt-auftraege-1223 | 23.12. 11:21 | c4/stopp-haelt-auftraege-1223 @ 863d5faebaf | 59 lignes absentes ; Ein Stopp hält auch vorbereitete Aufträge: Stopp direkt vor der Ausführung neu gelesen, nach dem Start genau einmal (Schlüssel zwilling:nach_planspiel_1223) |
-| lot | c4/smart-josan-lage-1223 | 23.12. 11:08 | c4/smart-josan-lage-1223 @ 4f9936bd4ad | 2938 lignes absentes ; Josan : « J » ne couvre plus « Fragen » au téléphone ; « offen » et « fehlt » sont deux mots pour deux comptes de Leistungsnachweise ; les Anträge disent « ohne Vorschuss » |
+| lot | c4/smart-josan-verbunden-1223 | 23.12. 11:15 | c4/smart-josan-verbunden-1223 @ 61f45fff727 | 3360 lignes absentes ; Entscheidungen (Z3), lot 8 : la raison et l'endroit où agir sont au-dessus des Wege ; un cas dit où, quand et ce qui manque ; ce qui coûte une Schicht d'abord |
 | lot | c4/fix-sitzung-haengt-1223 | 23.12. 10:57 | c4/fix-sitzung-haengt-1223 @ c68c2f4f2f2 | 43 lignes absentes ; fix:sitzung_haengt_1223 : un renouvellement de session suspendu est coupé et renvoyé, un seul à la fois, tous onglets compris |
 | lot | c4/app-srv-grund-1223 | 23.12. 10:55 | c4/app-srv-grund-1223 @ 6b594059bbf | 131 lignes absentes ; Sauvegarde (650000) : un délai dépassé pendant la copie du magasin n'annule plus la photo des tables |
 | lot | c4/app-projekt-auto-1223 | 23.12. 10:54 | c4/app-projekt-auto-1223 @ c4a45c68277 | 332 lignes absentes ; P3-PROJEKT-AUTO : la carte des ordres des projets dans « Mein Zwilling » (Ja, Nein, Einspruch), lisible au téléphone ; nombre vrai ; register.js cite la bonne ligne |
 | lot | c4/app-ln-auto-1223 | 23.12. 10:53 | c4/app-ln-auto-1223 @ 7ece663f0a6 | 373 lignes absentes ; LN document accepté au Postfach : la cloche « abrechenbar » sonne comme pour un dépôt papier (clé ln:abrechenbar_glocke_1130, déjà allumée) |
-| lot | c4/zwilling-neu-steuerung-1223 | 23.12. 10:50 | c4/zwilling-neu-steuerung-1223 @ f0b455a57b9 | 3407 lignes absentes ; Z3 Entscheidungen lot 6 : un seul calcul partagé, le geste derrière sa propre clé |
+| lot | c4/zwilling-neu-steuerung-1223 | 23.12. 10:50 | c4/zwilling-neu-steuerung-1223 @ f0b455a57b9 | 3993 lignes absentes ; Z3 Entscheidungen lot 6 : un seul calcul partagé, le geste derrière sa propre clé |
 | lot | c4/app-mail-konto-1223b | 23.12. 10:50 | c4/app-mail-konto-1223b @ aa630191bed | 53 lignes absentes ; P6-MAIL-KONTO : un mail de connexion pas parti se dit, et l'autre chemin se propose |
 | lot | c4/app-srv-schnell-1223 | 23.12. 10:46 | c4/app-srv-schnell-1223 @ 04ab531b4f7 | 75 lignes absentes ; SRV2-SCHNELL : les tâches des Abläufe décodées une fois par requête (zwilling_regler_lesen, résultat égal, retour joint) |
 | lot | c4/app-projektierung-1223 | 23.12. 10:45 | c4/app-projektierung-1223 @ b84813d972c | 785 lignes absentes ; Projektierung, feuille et écran : un poste ne se pose plus sur « WG », « Arbeitsstelle » reste entier sur une zone courte ; le résultat passe avant le panneau du Zwilling |
-| lot | c4/smart-josan-verbunden-1223 | 23.12. 10:41 | c4/smart-josan-verbunden-1223 @ 61f45fff727 | 783 lignes absentes ; Herkunft : « Warum? » sur Marge, Gewinn, Unterkunft-Fälle, Radar et Verbunden, et l'appui long au téléphone (clé éteinte) |
 | lot | c4/smart-josan-planen-1223 | 23.12. 10:27 | c4/smart-josan-planen-1223 @ 72c1741997e | 919 lignes absentes ; Planung: niemand verschwindet wegen Bett oder Fahrzeug, Lesen in Stücken |
 | lot | c4/smart-josan-profile-1223 | 23.12. 10:25 | c4/smart-josan-profile-1223 @ 804b52e078b | 1109 lignes absentes ; S3-PROFILE lot 6 : logements non jugeables (Unterkunft), ce qui a changé depuis hier (Administrator) |
-| lot | c2/rattrapage-1223 | 23.12. 10:25 | c2/rattrapage-1223 @ b70c3732464 | 51 lignes absentes ; V2 : les petits titres des écrans du bureau sans majuscules, clé css:v2_ueberschriften_1222 (AUS) |
 | lot | c4/fix-start-wiederholt-1223 | 23.12. 10:13 | c4/fix-start-wiederholt-1223 @ a5b38332920 | 17 lignes absentes ; start_wiederholt_1223 : les clés tombées à l'ouverture sont redemandées en secondes, pas après 5 minutes |
-| lot | reprise/c2-h97-tete-1223 | 23.12. 10:12 | reprise/c2-h97-tete-1223 @ 597fdd950ec | 8 lignes absentes ; 3b · relance de K5 (c4/fix-glocken-ohne-schalterkarte-1223 @ 19e6967ebd3) sur la porte de COORD2 : la carte redemandée après 15 à 30 s ; Material attend aussi la carte |
+| lot | reprise/c2-h97-tete-1223 | 23.12. 10:12 | reprise/c2-h97-tete-1223 @ c3f6e6fcfef | 8 lignes absentes ; 3b · relance de K5 (c4/fix-glocken-ohne-schalterkarte-1223 @ 19e6967ebd3) sur la porte de COORD2 : la carte redemandée après 15 à 30 s ; Material attend aussi la carte |
 | lot | c4/zwilling-neu-ablaeufe-1223 | 23.12. 10:07 | c4/zwilling-neu-ablaeufe-1223 @ f0024149cc9 | 597 lignes absentes ; Abläufe, neu (Z4, lot 5) : le oui d'une chaîne se donne ici, par la main du Planspiel, avec les droits d'aujourd'hui et « Rückgängig » |
 | lot | c4/fix-funkloch-karte-1223 | 23.12. 09:58 | c4/fix-funkloch-karte-1223 @ 74466bdbcac | 12 lignes absentes ; fix:plan_funkloch_1223 : la saisie gardée part aussi quand le plan a été lu avant les clés |
 | lot | c4/smart-josan-eins-1223 | 23.12. 09:45 | c4/smart-josan-eins-1223 @ b5d402101da | 504 lignes absentes ; Josan : une lecture gardée d'un autre jour dit sa date, jamais « von heute » |
@@ -204,57 +224,46 @@ Production `309f79cdf0e` (index-6fdANOPM.js), état lu 23.12. 12:51 · prochaine
 | lot | c4/wirtschaft-p2-1222 | 22.12. 14:04 | c4/wirtschaft-p2-1222 @ 343e0bd82c0 | 128 lignes absentes ; WIRTSCHAFT P2 : le chemin de l'argent dessiné en six pièces, du Vertrag à la Bilanz, coûts engagés compris (AU-4.2k) |
 | lot | c2/plan-einstellen-p3-1222 | 22.12. 14:02 | c2/plan-einstellen-p3-1222 @ 0ae95acc12a | 120 lignes absentes ; planspiel : Einstellen honnête et simple — origine, responsable, « Nur für », niveaux avec exemples, faux verts corrigés |
 | lot | c2/plan-leben-1222 | 22.12. 14:00 | c2/plan-leben-1222 @ 0f75772becf | 372 lignes absentes ; PLAN 1222 · LEBEN + ABLÄUFE : un fait passe une fois (coupure, lectures croisées, 100 d'un coup), la fiche s'ouvre sous les yeux, remplaçant, délai et relance |
-| lot | c2/ps-konzept-daten-stadt-1222 | 22.12. 13:58 | c2/ps-konzept-daten-stadt-1222 @ ab884546cf6 | 332 lignes absentes ; Planspiel : la mémoire des propositions (audit AU-6.8) : un refus garde son motif, sa situation et les possibilités comparées ; on les retrouve, aucune règle ne change seule |
 | lot | c4/prognose-p1-1222 | 22.12. 13:58 | c4/prognose-p1-1222 @ 01a83cc4abe | 472 lignes absentes ; C4-PROGNOSE p1 : la prévision dans la ville, six horizons, sur la carte et dans la maison Vorausschau (clé planspiel:ville_prognose_1222 AUS) |
 | lot | c4/ville-chiffres-1222 | 22.12. 13:55 | c4/ville-chiffres-1222 @ cc5278bc063 | 51 lignes absentes ; K9: die 7,5 Std. genau: was schon fehlt, was noch läuft (AU-2.2) |
-| lot | c2/plan-motor-1222 | 22.12. 13:19 | c2/plan-motor-1222 @ e0f8852b8cd | 106 lignes absentes ; PLAN 1222 MOTOR P8b : des heures encore en route ne sont jamais « erreicht » ; la cause d'un goulot mène à sa condition |
 | lot | c2/plan-profile-kopf-1222 | 22.12. 13:18 | c2/plan-profile-kopf-1222 @ e7956e85951 | 22 lignes absentes ; Planspiel 1222 PROFILE (T5) : le Rückstand par l'organisation, d'étage en étage, additions exactes |
-| lot | c2/plan-design-1222 | 22.12. 13:14 | c2/plan-design-1222 @ 59fa60d80a9 | 212 lignes absentes ; Planspiel 1222 DESIGN : l'en-tête d'un bâtiment passe à la ligne quand il a deux groupes de boutons |
-| lot | c2/planspiel-innen-modell-1222 | 22.12. 13:09 | c2/planspiel-innen-modell-1222 @ 6494241ec98 | 340 lignes absentes ; Intérieurs 1222 : à 1440 la fiche ouverte à côté ne passe plus la vue en téléphone (mesure de toute la vue, vue dans l'app montée) |
-| lot | c2/ma-app-ein-stand-1222 | 22.12. 12:59 | c2/ma-app-ein-stand-1222 @ a380df4a54d | 209 lignes absentes ; Planspiel 1222 PROFILE : gel de la ville corrigé, rang de la direction posé au-dessus de la ville |
-| lot | c4/essai-ensemble-1222 | 22.12. 12:24 | c4/essai-ensemble-1222 @ 1f1175751a2 | 19 lignes absentes ; Planspiel 1222 · K6 lot 4 : la propagation avec la ville de h94 (Mein Platz, téléphone) (clé AUS) |
-| migration | 20261223462000_vernetzung_wer_hat_ja_gesagt.sql | 23.12. 12:42 | c4/z1-reunion-1223 @ fc5b69e33b5 |  |
-| migration | 20261223540000_a5_glocke_privat_baustelle_1223.sql | 23.12. 12:41 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223520000_antraege_motiv_restfelder_1223.sql | 23.12. 12:39 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223520100_verlauf_antrag_motiv_1223.sql | 23.12. 12:39 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223520200_verlauf_antrag_motiv_rest_1223.sql | 23.12. 12:39 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223560000_ma_status_nachmelden_1223.sql | 23.12. 11:46 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223460000_lohn_feiertag_namen_1223.sql | 23.12. 11:33 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223213000_zwilling_stopp_haelt.sql | 23.12. 11:27 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223211000_zwilling_auftrag_unklar.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223212000_zwilling_schirm_lage.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223300000_josan_dauerauftrag_voll_1223.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223301000_josan_relais_voll_1223.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223302000_josan_lauf_einmal_1223.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223303000_josan_wachen_1223.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223304000_josan_wachen_fakten_1223.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223360000_josan_konto_lesen_1223.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223361000_josan_band_messung_1223.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223650000_sicherung_altes_magasin_1223.sql | 23.12. 10:55 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223651000_dok_ablauf_schnell_1223.sql | 23.12. 10:55 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223422000_projekte_auto_los_stufe.sql | 23.12. 10:54 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223423000_projekte_auto_aushang_stufe.sql | 23.12. 10:54 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
+| migration | 20261223181000_jumeau_katalog_vertragsdaten.sql | 23.12. 13:29 | c2/rattrapage-1223 @ 62c92ecce1b |  |
+| migration | 20261223631000_netz_cockpit_teil_ohne_403_1223.sql | 23.12. 13:28 | c4/app-srv-schnell2-1223 @ e9bd4ac327d |  |
+| migration | 20261223632000_oeffnung_buendel_lesen_1223.sql | 23.12. 13:28 | c4/app-srv-schnell2-1223 @ e9bd4ac327d |  |
+| migration | 20261223180000_konzept_auftrag_daten_1222.sql | 23.12. 13:27 | c2/rattrapage-1223 @ 62c92ecce1b |  |
+| migration | 20261223520300_verlauf_personendaten_wie_schirm_1223.sql | 23.12. 13:25 | c4/app-a3-personal-1223 @ 8f098669e67 |  |
+| migration | 20261223540000_a5_glocke_privat_baustelle_1223.sql | 23.12. 12:43 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| migration | 20261223462000_vernetzung_wer_hat_ja_gesagt.sql | 23.12. 12:42 | c4/tete-gardes-3-1223 @ 2f9419718e6 |  |
+| migration | 20261223460000_lohn_feiertag_namen_1223.sql | 23.12. 11:33 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| migration | 20261223213000_zwilling_stopp_haelt.sql | 23.12. 11:27 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223211000_zwilling_auftrag_unklar.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223212000_zwilling_schirm_lage.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223300000_josan_dauerauftrag_voll_1223.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223301000_josan_relais_voll_1223.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223302000_josan_lauf_einmal_1223.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223303000_josan_wachen_1223.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223304000_josan_wachen_fakten_1223.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223360000_josan_konto_lesen_1223.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223361000_josan_band_messung_1223.sql | 23.12. 11:01 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223422000_projekte_auto_los_stufe.sql | 23.12. 10:54 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| migration | 20261223423000_projekte_auto_aushang_stufe.sql | 23.12. 10:54 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
 | migration | 20261223420000_vernetzung_auftrag_reservieren.sql | 23.12. 10:53 | c4/app-ln-wer-1223 @ 15100b3cd2d |  |
-| migration | 20261223421000_projekte_auto_stufen.sql | 23.12. 10:53 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223450000_ln_postfach_zaehler_ohne_sakra_1223.sql | 23.12. 10:53 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223625000_netz_schutz_memo_in_faechern_1223.sql | 23.12. 10:47 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223626000_autopilot_plan_behalten_1223.sql | 23.12. 10:47 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223628000_dossier_profil_einmal_1223.sql | 23.12. 10:47 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223629000_rollen_einmal_1223.sql | 23.12. 10:47 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223630000_schritt_aufgaben_einmal_1223.sql | 23.12. 10:47 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223410000_projektierung_vier_augen_einstellungen.sql | 23.12. 10:45 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223200000_zwilling_schirm_socle.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223201000_zwilling_schirm_mein.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223202000_zwilling_schirm_steuerung.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223203000_zwilling_schirm_entscheidungen.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223204000_zwilling_schirm_ablaeufe.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223205000_zwilling_auftrag_einmal.sql | 23.12. 10:13 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
-| migration | 20261223206000_zwilling_stopp_netz.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223207000_zwilling_schirm_fuer_dich.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223208000_zwilling_schirm_pult.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223209000_zwilling_schirm_echtzeit.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223210000_zwilling_schirm_ablaeufe_mehr.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ dec4af9e6d6 |  |
-| migration | 20261223440000_ln_mail_ja_und_ergebnis_1223.sql | 23.12. 09:40 | c4/app-a3-personal-1223 @ ddb815f3bda |  |
+| migration | 20261223421000_projekte_auto_stufen.sql | 23.12. 10:53 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| migration | 20261223450000_ln_postfach_zaehler_ohne_sakra_1223.sql | 23.12. 10:53 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| migration | 20261223630000_schritt_aufgaben_einmal_1223.sql | 23.12. 10:47 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| migration | 20261223410000_projektierung_vier_augen_einstellungen.sql | 23.12. 10:45 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| migration | 20261223200000_zwilling_schirm_socle.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223201000_zwilling_schirm_mein.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223202000_zwilling_schirm_steuerung.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223203000_zwilling_schirm_entscheidungen.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223204000_zwilling_schirm_ablaeufe.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223205000_zwilling_auftrag_einmal.sql | 23.12. 10:13 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| migration | 20261223206000_zwilling_stopp_netz.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223207000_zwilling_schirm_fuer_dich.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223208000_zwilling_schirm_pult.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223209000_zwilling_schirm_echtzeit.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223210000_zwilling_schirm_ablaeufe_mehr.sql | 23.12. 10:13 | c4/smart-josan-fragen-1223 @ 578a0f6f9b7 |  |
+| migration | 20261223440000_ln_mail_ja_und_ergebnis_1223.sql | 23.12. 09:40 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
 | migration | 20261222180700_autopilot_aussetzen_1222.sql | 22.12. 14:47 | c4/ville-autopilot-1222 @ fa2b36e25e7 |  |
 | migration | 20261222181000_frist_kunde_1222.sql | 22.12. 14:27 | c2/plan-einstellen-p3-1222 @ 0ae95acc12a |  |
 | migration | 20261222181100_plan_regler_faelle_1222.sql | 22.12. 14:27 | c2/plan-einstellen-p3-1222 @ 0ae95acc12a |  |
@@ -278,7 +287,7 @@ Production `309f79cdf0e` (index-6fdANOPM.js), état lu 23.12. 12:51 · prochaine
 | clé | v2:outbox_idb |  |  | Réglage par appareil, éteint par décision n°20 du 28.10. : attend une mesure sur de vrais iPhone (fiche). On ne verrait rien. (C2-REGISTRE, 23.12.) |
 | clé | zeit:zf_mineurs |  |  | Verrouillée (gesperrteSchalter.js), effet de paie (EFZG). (C2-REGISTRE, 23.12.) |
 
-## Attend le oui du Chef, ou refusé par lui (18)
+## Attend le oui du Chef, ou refusé par lui (16)
 
 | Quoi | Nom | Depuis | Où | Détail |
 |---|---|---|---|---|
@@ -286,8 +295,6 @@ Production `309f79cdf0e` (index-6fdANOPM.js), état lu 23.12. 12:51 · prochaine
 | clé | fix:planspiel_herkunft_1222 |  |  | Agit avec planspiel:innen_modell_1222 (fiche), qui attend son oui. À allumer ensemble. (C2-REGISTRE, 23.12.) |
 | clé | fix:rollen_recht_1219 |  |  | Changerait qui voit les montants (droits au lieu des listes de rôles) : argent et Projekte ; sa fiche dit « Empfehlung aus ». (C2-REGISTRE, 23.12.) |
 | clé | planspiel:baustelle_weg_1222 |  |  | Attend son oui (liste de COORD2, 23.12.). On verrait : la question « Eine Baustelle fällt weg ». (C2-REGISTRE, 23.12.) |
-| clé | planspiel:fassung_einstellen_1223 |  |  | Attend son oui (liste de COORD2, 23.12.). On verrait : des réglages faits depuis la page. (C2-REGISTRE, 23.12.) |
-| clé | planspiel:fassung_geste_1223 |  |  | Attend son oui (liste de COORD2, 23.12.). On verrait : des gestes de la page qui écrivent dans l'app. (C2-REGISTRE, 23.12.) |
 | clé | planspiel:fiche_sechs_gesten_1222 |  |  | Prérequis planspiel:innen_modell_1222 et wenn_eins_1222 (fiche), qui attendent son oui. À allumer ensemble. (C2-REGISTRE, 23.12.) |
 | clé | planspiel:innen_modell_1222 |  |  | Attend son oui (liste de COORD2, 23.12.). On verrait : les nouveaux intérieurs de l'ancienne ville (la nouvelle page l'allume pour elle seule). (C2-REGISTRE, 23.12.) |
 | clé | planspiel:plan_konzept_1222 |  |  | Attend son oui (liste de COORD2, 23.12.). On verrait : les nouveaux bâtiments de l'ancienne ville. (C2-REGISTRE, 23.12.) |
@@ -362,6 +369,13 @@ Production `309f79cdf0e` (index-6fdANOPM.js), état lu 23.12. 12:51 · prochaine
 | migration | 20261222120000_perf_autopilot_heute_1221.sql |  |  | Posée à la main, sans ligne dans schema_migrations : compte2/PROMPT-REPRISE-COORD2.md l.145 ; clé an. Je n'ai pas lu la base : COORD2 confirme et inscrit le numéro. (C2-REGISTRE, 23.12.) |
 | migration | 20261222122000_perf_zwilling_regler_lesen_1222.sql |  |  | Posée à la main, sans ligne dans schema_migrations : compte3/ORDRES-C3.md l.1225, « staging puis prod » ; clé an. Je n'ai pas lu la base : COORD2 confirme et inscrit le numéro. (C2-REGISTRE, 23.12.) |
 | migration | 20261222123000_perf_plan_wochen_lesen_1222.sql |  |  | Posée à la main, sans ligne dans schema_migrations : compte3/ORDRES-C3.md l.1225, « staging puis prod » ; clé an. Je n'ai pas lu la base : COORD2 confirme et inscrit le numéro. (C2-REGISTRE, 23.12.) |
+| migration | 20261223625000_netz_schutz_memo_in_faechern_1223.sql | 23.12. 10:47 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| migration | 20261223626000_autopilot_plan_behalten_1223.sql | 23.12. 10:47 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| migration | 20261223628000_dossier_profil_einmal_1223.sql | 23.12. 10:47 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| migration | 20261223629000_rollen_einmal_1223.sql | 23.12. 10:47 | c4/app-a5-mitteilungen-1223 @ b2b07dd4583 |  |
+| migration | 20261223650000_sicherung_altes_magasin_1223.sql | 23.12. 10:55 | reprise/c2-h97-tete-1223 @ c3f6e6fcfef |  |
+| migration | 20261223651000_dok_ablauf_schnell_1223.sql | 23.12. 10:55 | reprise/c2-h97-tete-1223 @ c3f6e6fcfef |  |
+| annonce | c4/app-srv-grund-1223 |  | c4/app-srv-grund-1223 @ 6b594059bbf | 650000 et 651000 posées vers 13:18 (prets/COORD2.md). Reste l'Edge konfig. (C2-REGISTRE, 23.12.) |
 | migration | 20261008130000_w482_statistiker_lohnkosten_je_baustelle.sql | 08.10. 13:49 | l3-statistiker @ 865474d08ea | 20261113433299 (posée) : lohnkosten_je_baustelle rend la somme par chantier et par mois ; clé statistik:lohnkosten_server = an. Le droit est personalkosten.select (20261009150000). Le seuil de deux personnes est retiré par la décision C7 du 30.10. (C2-REGISTRE |
 | migration | 20261027000400_kvs_ist.sql | 27.10. 02:29 | fix/w2-kv3 @ f64073164f3 | Même nom : 20261027020000, puis 20261104080000 et 20261112418590 (posées) ; dernière kvs_ist écrit ist_zeiten avec les mêmes colonnes, plus la personne. Clé kvs:ist = tables. (C2-REGISTRE, 23.12.) |
 | migration | 20261027000500_kvs_verf.sql | 27.10. 02:29 | fix/w2-kv3 @ f64073164f3 | Même nom : 20261027020400, corrigée par 20261027021000 (posées) : plus/ja → ja, nein → nein dans ma_verfuegbarkeit, une valeur inconnue est notée en erreur. Clé kvs:verf = tables. (C2-REGISTRE, 23.12.) |
@@ -459,6 +473,7 @@ Production `309f79cdf0e` (index-6fdANOPM.js), état lu 23.12. 12:51 · prochaine
 | fiche | abschluss-durchfuehrung-sperre | 13.11. 10:25 | m2/a2-partiels-mineures-1113 @ 12a982274a6 | Même règle (point « Durchführung festgestellt » qui bloque la clôture, compte konstatOffenImMonat) sous la clé abschluss.durchfuehrung_pflicht = an en prod : src/modules/abschluss/logic.js:251 et 639, LohnBereich.jsx:553. (C2-REGISTRE, 23.12.) |
 | fiche | abschluss-grund-pflicht | 13.11. 10:25 | m2/a2-partiels-mineures-1113 @ 12a982274a6 | Même règle (clôture forcée refusée sans motif, motif gardé dans le verlauf du mois) sous abschluss.erzwungen_mit_notiz = an en prod : src/modules/abschluss/repository.js:200, 234, 449. Seule différence : le motif n'entre au verlauf que clé allumée, ce qui est  |
 | fiche | abschluss-nach-monatsende | 13.11. 10:25 | m2/a2-partiels-mineures-1113 @ 12a982274a6 | Même règle (le dépôt refuse de fermer le mois en cours, même en forçant) sous abschluss.laufender_monat_zu = an en prod : src/modules/abschluss/repository.js:200 et 461-466. (C2-REGISTRE, 23.12.) |
+| lot | c2/ps-konzept-daten-stadt-1222 | 22.12. 13:58 | c2/ps-konzept-daten-stadt-1222 @ ab884546cf6 | Lié à l'ancienne ville (plan_konzept_1222, éteinte exprès). La mémoire des refus (AU-6.8) et la commande dans les deux sens (AU-6.20) existent dans la nouvelle page, en production (prets/K10.md). La partie Projekte (Art, Priorität, Lose) est reprise dans c2/ra |
 | annonce | c3/croisement-r48-team-1219 |  | c3/croisement-r48-team-1219 @ 2a5dd0e412d | Ses 2 clés sont dans v2/pilot/plan.js de la tête (refait par croisement-r48-team-v2). MESSAGES-C3.md l.1063 et 1212. (C2-REGISTRE, 23.12.) |
 | lot | c3/dates-berlin-cache-p-1220 | 20.12. 20:39 | c3/dates-berlin-cache-p-1220 @ c8b9f835992 | Par c3/dates-berlin-cache-1220 c73bec2aef : fix:dates_berlin_cache_1220 = an, src/lib/dates.js. destinations.tsv l.288 et 294. (C2-REGISTRE, 23.12.) |
 | lot | c3/experte-codes-1219 | 19.12. 12:25 | c3/experte-codes-1219 @ 530547d56f5 | Par concept:v2_lage_komplett_1219, v2_echte_daten_1217 et v2_ohne_id_null_1219, toutes allumées. destinations.tsv l.366, bancs 41/41. (C2-REGISTRE, 23.12.) |
@@ -475,6 +490,7 @@ Production `309f79cdf0e` (index-6fdANOPM.js), état lu 23.12. 12:51 · prochaine
 | lot | c3/ps-hotes-l8-1221 | 21.12. 11:20 | c3/ps-hotes-l8-1221 @ b986d6eeb62 | Déjà en production sous un autre nom de clé : fix:planspiel_l8_ecrans_v2_1221 = an, même fichier hôte dans src/modules/planspiel1215/host/. (C2-REGISTRE, 23.12.) |
 | lot | c3/ps-hotes-l9-1221 | 21.12. 11:22 | c3/ps-hotes-l9-1221 @ dfbc24f2bee | Déjà en production sous un autre nom de clé : fix:planspiel_l9_ecrans_v2_1221 = an, même fichier hôte dans src/modules/planspiel1215/host/. (C2-REGISTRE, 23.12.) |
 | annonce | c4/direkt-k5-eilig-1223 |  | c4/direkt-k5-eilig-1223 @ a7628f656f8 | Par c4/direkt-k5-eilig-h96-1223 @ 05530410f79, ancêtre de la tête (git merge-base). (C2-REGISTRE, 23.12.) |
+| lot | c4/fix-stunde-tor-1222 | 22.12. 12:45 | c4/fix-stunde-tor-1222 @ 8342fc59895 | La variable fautive n'existe plus : stunde/anschluss.js lit « da = tor() » dans la tête (l.81). (C2-REGISTRE, 23.12.) |
 | annonce | c4/wirtschaft-fix1-1222 |  | c4/wirtschaft-fix1-1222 @ 927db7f511e | Refait par c4/h96c-wirtschaft-1223, dans la tête (prets/C4-PLAN-WIRTSCHAFT.md l.5) ; Finanzen nommées et somme par année comprises. (C2-REGISTRE, 23.12.) |
 | annonce | c4/wirtschaft-frisch-1223 |  | c4/wirtschaft-frisch-1223 @ 808d9a8a658 | Même lot refait dans c4/h96c-wirtschaft-1223 (f693476e446), dans la tête ; sa clé planspiel:wenn_geld_frisch_1223 attend le oui du Chef. (C2-REGISTRE, 23.12.) |
 | fiche | concept-v2-alarm-vorrang-1219 | 19.12. 10:14 | reprise/c2-corrige-delta-n-1219 @ 054e3b5e0c5 | L'alerte grave va toujours à la direction par gfSofort (v2/propagation/audit12.js, concept:v2_audit_12_1219 = an) ; D-3 en prod ; D-2 repris ici (graphe). (C2-REGISTRE, 23.12.) |
