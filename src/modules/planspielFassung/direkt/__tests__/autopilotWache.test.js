@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import { wacheNeu, pruefen, lesungAn, freigeben, aussetzen, alterMin, frischeVon, wacheText, wacheAus } from '../autopilotWache.js'
-import { wahreLesung, lesungFuerAutopilot } from '../autopilotLesung.js'
+import { wahreLesung, lesungFuerAutopilot, autopilotLesungNeu } from '../autopilotLesung.js'
 import { laufen, betroffen } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
+import { leseFehlerListe, aufLeseFehler, leseFehlerMelden, leseFehlerFrei, _leseFehlerVergessen } from '../../../../lib/leseFehler.js'
 import { seiteText } from '../../../../../scripts/planspiel-direkt-autopilot-1223/seite-bauen.mjs'
 const T0 = Date.UTC(2026, 0, 5, 9), M = 60000, mensch = { wer: 'Geschäftsführung', darf: true }
 const was = (w) => w.spur.map((e) => e.was)
@@ -61,7 +62,8 @@ describe('Autopilot · Wache', () => {
 
 describe('Autopilot · die wirkliche letzte Lesung hinter den Bauern', () => {
   const T = (name, braucht, liefert, tabellen, fn) => ({ name, braucht, liefert, tabellen, rechne: fn || (async () => Object.fromEntries(liefert.map((w) => [w, name]))) })
-  const teile = () => [T('plan', [], ['PLAN'], ['schichten']), T('rechte', [], ['RECHTE'], ['regeln']), T('faelle', ['PLAN'], ['FAELLE'], []), T('ablaeufe', ['RECHTE'], ['ABLAEUFE'], []), { ...T('rest', ['PLAN', 'RECHTE'], ['D2'], []), gern: ['FAELLE', 'VERLAUF'] }, T('kern', ['PLAN'], ['Z_kern'], []), T('ged', ['RECHTE'], ['Z_ged'], [])]
+  const GED = () => ({ auto: { motor: { stufeMax: 3, einspruchStd: 24 }, seite: { global: [4, '01.01.2026'] } } })
+  const teile = () => [T('plan', [], ['PLAN'], ['schichten']), T('rechte', [], ['RECHTE'], ['regeln']), T('faelle', ['PLAN'], ['FAELLE'], []), T('ablaeufe', ['RECHTE'], ['ABLAEUFE'], []), { ...T('rest', ['PLAN', 'RECHTE'], ['D2'], []), gern: ['FAELLE', 'VERLAUF'] }, T('kern', ['PLAN'], ['Z_kern'], [], async () => ({ Z_kern: { welt: { engagements: [] } } })), T('ged', ['RECHTE'], ['Z_ged'], [], async () => ({ Z_ged: GED() }))]
   it('ein Bauer, der wegen EINER Tabelle neu rechnet, macht die anderen Zutaten nicht jünger', async () => {
     const t = teile(), K1 = kontextNeu({ jetzt: T0 }); await laufen(K1, t); expect(lesungFuerAutopilot(K1, t)).toEqual({ gelesen: T0, fehlt: [] })
     const K2 = kontextNeu({ jetzt: T0 + 50 * M, alt: K1 }); await laufen(K2, t, { nur: betroffen(t, ['schichten']) }); expect(K2.zeiten.get('D2')).toBe(T0 + 50 * M); expect(wahreLesung(K2, t, 'D2')).toBe(T0); expect(wahreLesung(K2, t, 'Z_kern')).toBe(T0 + 50 * M); expect(lesungFuerAutopilot(K2, t).gelesen).toBe(T0)
@@ -71,9 +73,32 @@ describe('Autopilot · die wirkliche letzte Lesung hinter den Bauern', () => {
     const t = teile(), K1 = kontextNeu({ jetzt: T0 }); await laufen(K1, t); t[1].rechne = async () => { throw new Error('nicht lesbar') }; const K2 = kontextNeu({ jetzt: T0 + M, alt: K1 }); await laufen(K2, t)
     expect(lesungFuerAutopilot(K2, t)).toEqual({ gelesen: T0 + M, fehlt: ['Abläufe', 'Stand der Seite', 'Rechte und Regeln'] }); expect(lesungFuerAutopilot(null, t).fehlt).toHaveLength(5)
   })
+  it('geliefert, aber ohne gelesene Rechte des Autopiloten: das ist eine Lücke, keine Erlaubnis', async () => {
+    const t = teile(), K = kontextNeu({ jetzt: T0 }); await laufen(K, t); const mit = (f) => { const g = GED(); f(g); K.werte.set('Z_ged', g); return lesungFuerAutopilot(K, t).fehlt }
+    for (const f of [(g) => { g.auto = null }, (g) => { g.auto.motor.stufeMax = null }, (g) => { g.auto.motor.einspruchStd = null }, (g) => { g.auto.seite.global = [null, 'nicht gelesen'] }]) expect(mit(f)).toEqual(['Rechte und Regeln'])
+    expect(mit(() => {})).toEqual([]); K.werte.set('Z_kern', { welt: null }); expect(lesungFuerAutopilot(K, t).fehlt).toEqual(['Rechenkern'])
+  })
   it('was ein Bauer nur „gern“ nimmt: da zählt sein Alter mit, fehlt es, bleibt der Bauer lesbar, aber die fehlenden Fälle werden genannt', async () => {
     const t = teile(), K = kontextNeu({ jetzt: T0 }); await laufen(K, t); K.zeiten.set('FAELLE', T0 - 9 * M); expect(wahreLesung(K, t, 'D2')).toBe(T0 - 9 * M)
     K.werte.delete('FAELLE'); K.zeiten.delete('FAELLE'); expect(wahreLesung(K, t, 'D2')).toBe(T0); expect(lesungFuerAutopilot(K, t).fehlt).toEqual(['Fälle'])
+  })
+  it('die App fällt still auf die Kopie des Geräts zurück: genannt, und ein behaltener Bauer behält die Lücke, bis er wirklich neu gelesen ist', async () => {
+    _leseFehlerVergessen(); const t = teile(), lies = autopilotLesungNeu(t, { liste: leseFehlerListe, auf: aufLeseFehler }), lauf = async (min, alt, nur) => { const K = kontextNeu({ jetzt: T0 + min * M, alt }); await laufen(K, t, nur ? { nur: betroffen(t, nur) } : {}); return K }
+    const K1 = await lauf(0); expect(lies(K1).fehlt).toEqual([])
+    leseFehlerMelden('plan:week:05.01-11.01.26', { status: 503 }); leseFehlerMelden('state:baustellenfotos', { status: 503 }); const K2 = await lauf(1, K1, ['schichten']); expect(lies(K2)).toEqual({ gelesen: T0, fehlt: ['Wochenplan'] })
+    leseFehlerFrei('plan:week:05.01-11.01.26'); const K3 = await lauf(2, K2, ['regeln']); expect(lies(K3).fehlt).toEqual(['Wochenplan'])
+    leseFehlerMelden('state:conf2', { status: 503 }); leseFehlerFrei('state:conf2'); const K4 = await lauf(3, K3); expect(lies(K4).fehlt).toEqual(['Bestätigungen'])
+    expect(lies(await lauf(4, K4))).toEqual({ gelesen: T0 + 4 * M, fehlt: [] }); expect(lies(null).gelesen).toBe(null); _leseFehlerVergessen()
+  })
+  it('ein Fehler von VOR dem Durchgang, inzwischen behoben, zählt nicht mehr', async () => {
+    let melde; const t = teile(), lies = autopilotLesungNeu(t, { liste: () => [], auf: (f) => { melde = f } }), K = kontextNeu({ jetzt: T0 }); melde([{ key: 'plan:index', am: T0 - M }]); await laufen(K, t); expect(lies(K).fehlt).toEqual([])
+    const K2 = kontextNeu({ jetzt: T0 + M, alt: K }); await laufen(K2, t); melde([{ key: 'plan:index', am: T0 + M + 5 }]); expect(lies(K2).fehlt).toEqual(['Wochenplan'])
+  })
+  it('eine gehaltene Quelle zählt mit der Uhr ihrer eigenen Lesung', async () => {
+    const t = teile(), K = kontextNeu({ jetzt: T0 }); await laufen(K, t); const mit = (q) => { K.werte.set('QSTAND', q); return lesungFuerAutopilot(K, t) }, iso = (min) => new Date(T0 - min * M).toISOString()
+    expect(mit([{ quelle: 'leitstand', name: 'Leitstand', zustand: 'teilweise', gelesenAm: iso(5), teile: [{ name: 'Wochenplan', gelesenAm: iso(40) }, { name: 'Soll', gelesenAm: iso(7) }] }])).toEqual({ gelesen: T0 - 40 * M, fehlt: [] })
+    expect(mit([{ quelle: 'regler', name: 'Regler und Fristen', zustand: 'gehalten', gelesenAm: null }]).fehlt).toEqual(['Regler und Fristen'])
+    expect(mit([{ quelle: 'autonomie', name: 'Stufe je Signal', zustand: 'nicht_gelesen' }, { quelle: 'meinZwilling', name: 'Mein Zwilling', zustand: 'kein_recht' }]).fehlt).toEqual(['Stufe je Signal'])
   })
 })
 

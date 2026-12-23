@@ -1,8 +1,9 @@
 // K1 · 23.12.2026 — la chaîne RÉELLE jusqu'à D1 et D2 : chaque ligne rouge et chaque événement mènent-ils à la bonne maison, pièce et chose ?
 //   BANK_TMP=<dossier> node scripts/planspiel-direkt-1223/kette-kommt.mjs <planspiel-direkt-1223 du bus> <CLES….tsv> [AUS=<fichier.json>]
-import fs from "node:fs"; import path from "node:path"; import { skriptBank } from "./skript-bank.mjs";
+import fs from "node:fs"; import path from "node:path"; import { skriptBank } from "./skript-bank.mjs"; import { kontoSetzen } from "./huelle-konto.mjs"; import { KONTEN } from "../r33/boot-bank/welt.mjs";
 const [bus, karte] = process.argv.slice(2).map((x) => path.resolve(x)), B = await skriptBank({ karte, huelle: path.join(bus, "ausfuhr/huelle.mjs"), log: () => {} }), P = "/src/modules/planspielFassung/direkt/";
 const { laufen, alleTeile } = await B.lade(P + "lauf.js"), { montagVon } = await B.lade(P + "kontext.js"), Z = await B.lade("/src/modules/v2/kern/zeit.js"), { teile, fehler } = await alleTeile(); console.log("Teile", teile.length, fehler);
+await kontoSetzen({ lade: B.lade, sb: B.sb, konto: KONTEN.find((k) => k.drole === "chefin") });
 const heute = (await B.kontext({})).heute, mo = montagVon(heute), uhren = [["jetzt", Date.now()], ["Mo 06:10", Z.berlinMinuten(mo, "06:10") * 60000], ["Do 13:03", Z.berlinMinuten(Z.plusTage(mo, 3), "13:03") * 60000], ["So 23:50", Z.berlinMinuten(Z.plusTage(mo, 6), "23:50") * 60000]], aus = {};
 for (const [name, jetzt] of uhren) {
   const K = await B.kontext({ jetzt, profil: "chefin" }), r = await laufen(K, teile), w = (n) => (K.werte.has(n) ? K.werte.get(n) : null);
