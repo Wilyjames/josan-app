@@ -45,7 +45,7 @@ import { OHNE_TUER } from "../../../lib/ketten/kette.js";
 // L'ancre d'étape se pose donc en LITTÉRAL (`"kette.schritt-" + s.code`), et
 // c'est le banc de rendu qui croise le littéral contre la constante — un
 // préfixe changé d'un côté rougit l'autre.
-import { KETTEN_KANDIDAT_ANKER } from "../anker.js";
+import { KETTEN_KANDIDAT_ANKER } from "../anker.js"; import { RUHE_WORT } from "../ersatzRuhe1223.js";
 import {
   SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT, KETTE_STAND_WORT, STAND_FARBE,
   SICHTBAR_WORT, SICHTBAR_FARBE, VERFUEGBAR_WORT, VERFUEGBAR_FARBE,
@@ -80,7 +80,7 @@ export default function ErsatzVorbereiten({
   onErsatzWaehlen = null, onStart = null, onJa = null,
   onSchrittAusfuehren = null, onSchrittZurueckziehen = null,
   // 02.10.2026 · le titre de la chaîne montrée, quand ce n est pas l absence.
-  titel = null,
+  titel = null, laeuft = false,   // A1 23.12 : un geste s'enregistre → les boutons se grisent (l'hôte ignorait le clic sans un mot)
 }) {
   const ktx = kontext && typeof kontext === "object" ? kontext : null;
   const schritte = (vorschau && Array.isArray(vorschau.schritte)) ? vorschau.schritte : [];
@@ -90,6 +90,10 @@ export default function ErsatzVorbereiten({
       ? kette.schritte.find((x) => x && x.code === code) : null;
     return s || null;
   };
+
+  // A1 23.12 : le oui du noyau est déjà inscrit → le bouton « … und Kette starten » n'a plus rien à faire ici.
+  const kern = schritte.find((s) => s && s.kern); const kernStand = kern && standVon(kern.code);
+  const kernJa = !!(kernStand && (kernStand.freigabe || kernStand.stand === "erledigt"));
 
   return (
     <div className="kf-liste" data-anker="kette.vorschau" data-testid="kette-ersatz-vorbereiten">
@@ -141,7 +145,7 @@ export default function ErsatzVorbereiten({
               <div className="kf-item-g">{tt(SCHIRM_WORT.keineKandidaten)}</div>
             </div>)}
           {kandidaten.kandidaten.map((k) => (
-            <div key={k.name} className={"kf-item " + (VERFUEGBAR_FARBE[k.verfuegbarkeit] || "blau")}
+            <div key={k.name} className={"kf-item " + (k.arbzg && k.arbzg.length ? "orange" : VERFUEGBAR_FARBE[k.verfuegbarkeit] || "blau")}
               data-anker={KETTEN_KANDIDAT_ANKER + k.rang}>
               <div className="kf-item-h">
                 <b className="kf-item-t">{k.name}</b>
@@ -150,7 +154,9 @@ export default function ErsatzVorbereiten({
                   {tt(VERFUEGBAR_WORT[k.verfuegbarkeit] || k.verfuegbarkeit)}
                 </span>
               </div>
-              <div className="kf-item-g">{quelle(k.quelle)}</div>
+              <div className="kf-item-g">{k.verfuegbarkeit === "frei" ? tt(SCHIRM_WORT.freiOhneMeldung) : quelle(k.quelle)}</div>
+              {!!(k.arbzg && k.arbzg.length) && (
+                <div className="kf-item-g" data-anker="kette.kandidat-ruhe">⚠ {k.arbzg.map((r) => tt(RUHE_WORT[r] || r)).join(" · ")}</div>)}
               {/* LE RANG DU TITRE SE DIT : depuis le n°409, personne ne
                   disparaît de la liste, donc l'écran doit nommer pourquoi un
                   nom se trouve derrière les autres. */}
@@ -158,7 +164,7 @@ export default function ErsatzVorbereiten({
                 <div className="kf-item-g">{tt(SCHIRM_WORT.nachgereiht)}</div>)}
               {!!onErsatzWaehlen && (
                 <div className="kf-lt-akt no-print" style={{ marginTop: 6 }}>
-                  <button className="btn-ghost sm" onClick={() => onErsatzWaehlen(k.name)}>
+                  <button className="btn-ghost sm" disabled={laeuft} onClick={() => onErsatzWaehlen(k.name)}>
                     {tt(SCHIRM_WORT.waehlen)}
                   </button>
                 </div>)}
@@ -243,18 +249,18 @@ export default function ErsatzVorbereiten({
                     réellement réversible (§10). */}
                 <div className="kf-lt-akt no-print" style={{ marginTop: 6 }}>
                   {!!onJa && !(st && st.freigabe) && (
-                    <button className="btn-ghost sm" onClick={() => onJa(s.code)}>
+                    <button className="btn-ghost sm" disabled={laeuft} onClick={() => onJa(s.code)}>
                       {tt(SCHIRM_WORT.jaGeben)}
                     </button>)}
                   {/* K3/fn-kette : l'étape EN ÉCHEC se reprend par « Schritt wiederholen » (KetteSteuerung, porte schrittWiederholen), pas ici. */}
                   {!!onSchrittAusfuehren && !!(st && st.freigabe) && stand !== "erledigt" && stand !== "fehlgeschlagen" && (
-                    <button className="btn-ghost sm" onClick={() => onSchrittAusfuehren(s.code)}>
+                    <button className="btn-ghost sm" disabled={laeuft} onClick={() => onSchrittAusfuehren(s.code)}>
                       {tt(stand === "fehlgeschlagen" || stand === "blockiert"
                         ? SCHIRM_WORT.wiederholen : SCHIRM_WORT.ausfuehren)}
                     </button>)}
                   {!!onSchrittZurueckziehen && stand === "erledigt" && s.umkehrbar && (
                     // D-2 (revue 11.11, TRANCHÉ) : la question et le motif obligatoire, comme « Kette abbrechen ».
-                    <SchrittZurueckziehen key={"zurueck-" + s.code} code={s.code} onZurueckziehen={onSchrittZurueckziehen} />
+                    <SchrittZurueckziehen key={"zurueck-" + s.code} code={s.code} laeuft={laeuft} onZurueckziehen={onSchrittZurueckziehen} />
                   )}
                 </div>
               </div>);
@@ -301,10 +307,10 @@ export default function ErsatzVorbereiten({
           couvre — sans quoi l'Einsatzleiter croirait avoir autorisé six gestes
           en cliquant une fois. ── */}
       {!!onStart && !schritte.length && <div className="kf-item blau"><div className="kf-item-g">{tt(SCHIRM_WORT.nichtBewertet)}</div></div>}
-      {!!onStart && !!schritte.length && (   /* revue 11.11 : pas de oui sans les étapes vues (§10) */
+      {!!onStart && !!schritte.length && !kernJa && (   /* revue 11.11 : pas de oui sans les étapes vues (§10) */
         <div className="kf-item" data-anker="kette.start">
           <div className="kf-lt-akt no-print">
-            <button className="btn-prim" onClick={onStart}>
+            <button className="btn-prim" disabled={laeuft} onClick={onStart}>
               {tt(SCHIRM_WORT.start)}
             </button>
           </div>

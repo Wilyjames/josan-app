@@ -68,9 +68,16 @@ describe("Échap sur les feuilles d'un Kasten", () => {
     expect(zu({ bi: 0, laeuft: true })).toBe(null);
     expect(zu({ bi: 0 }, esc("BUTTON"), doc({ className: "frage-bg" }))).toBe(null);
   });
-  it("les quatre feuilles sont branchées sur une ancre qui existe", () => {
-    const liste = /useBogenEscape\(\[(.*?)\]\);/.exec(APP)[1]; const anker = [...liste.matchAll(/\["([^"]+)"/g)].map((m) => m[1]);
-    expect(anker).toHaveLength(4); for (const a of anker) expect(APP).toContain(`<div className="modal-bg" data-anker="${a}"`);
+  it("le cadre `aria-modal` de la fenêtre elle-même ne la retient pas ; une autre fenêtre dans le voile, si", () => {
+    const cadre = { querySelector: () => null, contains: (x) => x === cadre, compareDocumentPosition: () => 4 };
+    const v = { querySelector: (s) => (s.startsWith(":scope") ? cadre : null), contains: () => true };
+    const d = (...modal) => ({ querySelector: () => v, querySelectorAll: () => modal });
+    expect(bogenZuEscape(esc("BUTTON"), [["b", {}]], d(cadre))).toBeTruthy();
+    expect(bogenZuEscape(esc("BUTTON"), [["b", {}]], d(cadre, { className: "" }))).toBe(null);
+  });
+  it("les six fenêtres sont branchées sur une ancre qui existe", () => {
+    const anker = [...APP.matchAll(/useBogenEscape\(\[(.*?)\]\);/g)].flatMap((l) => [...l[1].matchAll(/\["([^"]+)"/g)].map((m) => m[1]));
+    expect(anker).toHaveLength(6); for (const a of anker) expect(APP).toMatch(new RegExp(`<div className="modal-bg( no-print)?" data-anker="${a}"`));
   });
 });
 

@@ -81,6 +81,7 @@ describe("S3-R ① les ancres, dans les deux sens", () => {
         onSchrittZurueckziehen: () => {}, onErsatzWaehlen: () => {},
       })),
       ...ancres(peindre({ kandidaten: { kandidaten: null, gelesen: false, gesperrt: null, nachgereiht: null } })),
+      ...ancres(peindre({ kette: dossierNeu(), onStart: () => {} })),   // A1 23.12 : `kette.start` n'est peint que tant que le noyau attend son oui
     ]);
     for (const a of KETTEN_ANKER) expect(peintes.has(a), a).toBe(true);
   });
@@ -289,7 +290,7 @@ describe("S3-R ⑦ les six langues, et aucun chiffre dans une phrase traduite", 
     setActiveLang("fr");
     const html = peindre({ kette: dossierVierStaende(), onStart: () => {} });
     expect(html).toContain(tt(SCHIRM_WORT.titel));
-    expect(html).toContain(tt(SCHIRM_WORT.start));
+    expect(peindre({ kette: dossierNeu(), onStart: () => {} })).toContain(tt(SCHIRM_WORT.start));   // A1 23.12 : avant le oui du noyau
     // Les noms du monde ne se traduisent pas : ce sont des données.
     expect(html).toContain("Karim Muster");
     expect(html).toContain("Musterstadt");
