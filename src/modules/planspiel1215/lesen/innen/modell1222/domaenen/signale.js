@@ -4,6 +4,7 @@
 // un signal de paie n'existe pas ici.
 import { signalVon, neuVon, BUERO } from "../../../../../signale1216/signalPlan.js";
 import { WEITERE, VIEW_GESTE, familienName, einordnung, PLAN_KLASSE } from "../../../../../signale1216/signalStandard.js";
+import { EINFACH as NAME } from "../../../../../signale1216/signalName.js";
 import { istPaie } from "../../signale.js";
 import { isoDay, montagVonWeekTag } from "../../../../../../lib/dates.js";
 import { txt, liste, istObj, isoTag, deDatum, tageBis, tagPlus, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
@@ -25,9 +26,6 @@ export const INHALT_ORT = Object.freeze([[new RegExp(`signaltyp:(${Object.keys(P
 const PAIE = /lohn|vorschuss|gehalt/i, ABWESEND = /abwesen|krank|urlaub|^au_|_au_/i;
 const PROFIL_WORT = Object.freeze({ chefin: "Geschäftsführung", master: "Administration", teamleiter: "Teamleitung", einsatzleiter: "Einsatzleitung", unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft",
   statistiker: "Statistik und Rechnung", projektmanager: "Projektleitung", kraftstoff: "Kraftstoff", fuhrpark: "Fuhrpark", verwaltung: "Verwaltung", material: "Material", lnb: "Leistungsnachweise", qm: "Qualitätsmanagement" });
-/** Les noms trop techniques du plan des signaux, en mots simples. */
-const NAME = Object.freeze({ kv_spiegel_fehler: "Fehler beim Speichern", v2_pilot_anhalten: "Probelauf der Planung angehalten", netz_motor: "Erinnerung", push_fehlt: "Benachrichtigungen nicht eingerichtet",
-  quelle_veraltet: "Angaben veraltet", traeger_ohne_recht: "Zuständige Person ohne Recht", kette_woche_offen: "Abschluss der Woche offen", assistent_relais: "Weitergegebene Frage" });
 /** Qui s'occupe d'une maison, quand la cloche ne nomme personne. */
 const HAUS_WEM = Object.freeze({ antraege: "Teamleitung", wochenplan: "Einsatzleitung", verwaltung: "Verwaltung", berichte: "Leistungsnachweise", kraftstoff: "Kraftstoff", fahrgemeinschaft: "Fahrgemeinschaft", fuhrpark: "Fuhrpark", unterkunft: "Unterkunft", material: "Material", qm: "Qualitätsmanagement",
   projektmanager: "Projektleitung", finanzen: "Statistik und Rechnung", statistiker: "Statistik und Rechnung", teamleiter: "Teamleitung", chefin: "Geschäftsführung", administrator: "Administration" });
