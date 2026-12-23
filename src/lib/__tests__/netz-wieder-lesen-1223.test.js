@@ -17,7 +17,7 @@ describe("Retour du réseau", () => {
   });
   it("④ débranché : plus rien ; un tour qui tombe ne casse rien", async () => { const s = auf(); s.f.online(); s.ab(); await vi.advanceTimersByTimeAsync(60000); expect(s.tick).not.toHaveBeenCalled(); expect(s.f.n()).toBe(0);
     const f = fenster(), ab = netzWiederLesen(async () => { throw new Error("weg"); }, { fenster: f, an: () => true, kanal: () => null }); f.online(); await vi.advanceTimersByTimeAsync(4000); ab(); });
-  it("⑤ App.jsx le branche sur le tour des versions et le débranche", () => { const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8"); expect(app).toContain("const abNetz=netzWiederLesen(toutTick),abGeraet=geraeteKopienNachlesen(planifie);"); expect(app).toContain("abNetz();abGeraet();"); });
+  it("⑤ App.jsx le branche sur le tour des versions et le débranche", () => { const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8"); expect(app).toContain("const abNetz=netzWiederLesen(toutTick),abGeraet=geraeteKopienNachlesen(planifie),"); expect(app).toContain("abNetz();abGeraet();"); });
 });
 
 describe("Semaines montrées depuis l'appareil", () => {

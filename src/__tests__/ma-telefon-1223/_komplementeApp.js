@@ -8,9 +8,10 @@ export const MA_TELEFON_APP = Object.freeze([
   ['import WartetAufNetz from "../components/WartetAufNetz.jsx"; import { zeitraumZusatz } from "../modules/abwesenheit/zeitraumZusatz.js"; ', ""],
   ['import { useReiterOben } from "../lib/reiterOben.js"; ', ""],
   ["useReiterOben(tab);", ""],
-  ['import { netzWiederLesen, geraeteKopienNachlesen } from "../lib/netzWiederLesen.js"; ', ""],   // clé netz:wieder_lesen_1223, AUS
-  ["const abNetz=netzWiederLesen(toutTick),abGeraet=geraeteKopienNachlesen(planifie);", ""],
-  ["abNetz();abGeraet();", ""],
+  ['import { netzWiederLesen, geraeteKopienNachlesen } from "../lib/netzWiederLesen.js"; import { ueberholtAnschliessen, ueberholtMelden } from "../lib/ueberholtNeuLesen.js"; ', ""],   // clé netz:wieder_lesen_1223, AUS
+  ["const abNetz=netzWiederLesen(toutTick),abGeraet=geraeteKopienNachlesen(planifie),abUeberholt=ueberholtAnschliessen(()=>planifie({}));", ""],
+  ["msg=ueberholtMelden(msg);", ""],   // clé fix:ueberholt_neu_lesen_1223, AUS
+  ["abNetz();abGeraet();abUeberholt();", ""],
   ['import AppInstallieren from "../modules/pwa/AppInstallieren.jsx"; ', ""],   // clé app:installieren_menue_1223, AUS
   ["<AppInstallieren/></nav>", "</nav>"],
   ['{zeitraumZusatz(a)}{a.fileId?tt(" · 📎 AU"):""}', '{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:""}{a.fileId?tt("· 📎 AU"):""}'],

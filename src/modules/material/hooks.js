@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useState } from "react"; import { rueckgabenNachholenBeimOeffnen, ausstehendeSenden } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 : les Rückgaben garées, rattrapées (Schalter, Standard AUS)
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { materialRepository } from "./repository.js";
+import { materialRepository } from "./repository.js"; import { uebergabeAntworten } from "./uebergabeWarten.js";
 import { materialNichtBereitQuelle } from "./nichterhalten.js";
 import { materialRueckgabeQuelle } from "../../lib/vorschau/material.js";
 
@@ -75,7 +75,7 @@ export function useMaterial() {
         materialRepository.verbrauchsartSetzen(id, art, opt)),
       bewegungLoeschen: aktion((id, wer, grund) => materialRepository.bewegungLoeschen(id, wer, grund)),
       bewegungenLeeren: aktion((wer, grund) => materialRepository.bewegungenLeeren(wer, grund)),
-      uebergabeBestaetigen: aktion((id, maName, details) => materialRepository.uebergabeBestaetigen(id, maName, details)),
+      uebergabeBestaetigen: aktion((id, maName, details) => uebergabeAntworten(id, maName, details)),
       // Cahier §8 (Bloc 4.1) : transfert lié + storno avec retour au stock.
       transferBuchen: aktion((a) => materialRepository.transferBuchen(a)),
       // BUGS-947 · S176-8 / S176-7 — les deux portes prennent desormais
