@@ -91,7 +91,7 @@ import { DAYS, berlinTag } from "./dates.js";
 // ce droit (la matrice existante, LUE seulement) — derrière le Schalter
 // read_from["entscheidungen:nur_recht"] = "an" (app_config) ; absent = AUS,
 // la file reste celle d'avant.
-import { rechtOderStandard } from "./rechteSpeicher.js";
+import { rechtOderStandard } from "./rechteSpeicher.js"; import { pflegt } from "./regelPflege.js";
 import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
 import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js"; import { rueckbauAn } from "../modules/zwillingRegler/etape8/schalter.js";   // Z1 étape 8 : zwilling:alt_rueckbau_1213 (AUS = l'étape 1)   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
 import { zustandAn, zustandFehltNoch, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
@@ -1405,8 +1405,9 @@ function verteilt(p, alle, nurRechtEin) {
   if (!istProfil(p)) return [];
   const erreichbar = new Set(ansichtenVon(p));
   const kat = katalogVerteilung();   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 — AUS ou rien lu : null, le chemin d'hier à l'octet
-  if (kat) return entscheidungenNachKatalog(p, alle, erreichbar, nurRechtEin, kat);
-  return alle
+  const meine = alle.filter((e) => pflegt(e, p, empfangsProfile(p).slice(1)));   // MA-2 23.12 : wer die Sache nicht pflegen kann, bekommt sie nicht (regelPflege.js)
+  if (kat) return entscheidungenNachKatalog(p, meine, erreichbar, nurRechtEin, kat);
+  return meine
     .map((e) => {
       const ziel = zielFuer(e.regel, p);
       return ziel === e.ziel ? e : { ...e, ziel };

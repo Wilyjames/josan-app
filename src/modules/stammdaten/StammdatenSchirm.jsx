@@ -7,7 +7,7 @@
 // cycle ESM sain, rien n’est lu à l’évaluation du module. App.jsx les exporte par une liste sur la l.6933,
 // importe cet écran (l.14) et le réexporte (l.6933) ; ses imports devenus muets restent (même ordre d’évaluation).
 // ============================================================
-import { klartextBreit } from "../../lib/klartextBreit.js"; import { AUSTRITT_PLAN_GRUND, austrittOffeneZusagen, austrittSchichten, austrittZelleLeeren } from "../einsatzsteuerung/logic.js";
+import { planWochenFehlen } from "../../lib/planUngelesen.js"; import { klartextBreit } from "../../lib/klartextBreit.js"; import { AUSTRITT_PLAN_GRUND, austrittOffeneZusagen, austrittSchichten, austrittZelleLeeren } from "../einsatzsteuerung/logic.js";
 import BearbeitetGerade from "../dispoteam/components/BearbeitetGerade.jsx";
 import { C } from "../../styles.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel } from "../verwaltung/logic.js";
@@ -57,7 +57,7 @@ import { rechteGeladen, schreibListeSetzen } from "../../lib/rechte.js";
 import { rechteKatalogEinmal } from "../../lib/rechteKatalogEinmal.js";
 import { sGet, schreibFehlerText } from "../../lib/storage.js"; import { krankAmAustrittHinweis } from "../lohn/krankAmAustritt.js"; import { austrittPlanMelden, planBleibtSatz } from "./austrittPlan1223.js";
 import { stammNeueFiche } from "../verwaltung/neueFiche.js";
-import { schalterAn as stammSchalterAn } from "../../data/backendFlag.js";
+import { schalterAn as stammSchalterAn } from "../../data/backendFlag.js"; import { falteAnmelden } from "../../lib/hotfixEntlasten1215.js";
 import { FIX_GROS1, kaskadeFehlerText, schichtenMitFunktion } from "../../lib/fixGros1.js"; import { geprueftSchreiben } from "../lohn/stammdatenRueckleser.js";   // gros-1 (08.12) : interrupteur read_from["stamm:fix_gros1_1208"], AUS = comme avant
 import { stammVorladen } from "./stammVorladen.js";
 import { standardRollen } from "../../lib/rechteKatalog.js";
@@ -130,7 +130,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
   const werKlassiert=()=>akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole||"Verwaltung";
   // Seuls Administrator, GF et Teamleiter changent les règles d'exploitation
   // (Wortlaut) : une bascule ici bloque ou débloque toute la planification.
-  const darfRegelnAendern=darfBetriebsregeln(drole);const darfRechteRegeln=darfRechteAendern(drole);const rechteZu=stammSchalterAn("stamm:rechte_zu");const[rechteOffen,setRechteOffen]=useState(()=>!rechteZu);const rechteSb=useMemo(()=>(rechteZu?rechteKatalogEinmal(supabase):supabase),[rechteZu]);const rechteKnopf=<button type="button" className="linkbtn" data-anker="stammdaten.rechte_oeffnen" onClick={()=>setRechteOffen(true)}>{tt("Rechte anzeigen")}</button>;   /* PR-gf-l-04 · interrupteur read_from["stamm:rechte_zu"] (AUS, fiche docs/schalter/stamm-rechte-zu.md) : EIN = les trois matrices de droits repliées jusqu au clic, et UNE lecture de rechte_katalog partagée ; AUS = comme avant */   // 27.10.2026 : règles d'exploitation = `sonder.betriebsregeln` ; changer les DROITS = `rechte.write`, Administrator seul (Inhaber)
+  const darfRegelnAendern=darfBetriebsregeln(drole);const darfRechteRegeln=darfRechteAendern(drole);const rechteZu=stammSchalterAn("stamm:rechte_zu");const[rechteOffen,setRechteOffen]=useState(()=>!rechteZu);useEffect(()=>falteAnmelden({enthaelt:(a)=>a==="stammdaten.alle_rechte",oeffnen:()=>setRechteOffen(true)}),[]);const rechteSb=useMemo(()=>(rechteZu?rechteKatalogEinmal(supabase):supabase),[rechteZu]);const rechteKnopf=<button type="button" className="linkbtn" data-anker="stammdaten.rechte_oeffnen" onClick={()=>setRechteOffen(true)}>{tt("Rechte anzeigen")}</button>;   /* PR-gf-l-04 · interrupteur read_from["stamm:rechte_zu"] (AUS, fiche docs/schalter/stamm-rechte-zu.md) : EIN = les trois matrices de droits repliées jusqu au clic, et UNE lecture de rechte_katalog partagée ; AUS = comme avant */   // 27.10.2026 : règles d'exploitation = `sonder.betriebsregeln` ; changer les DROITS = `rechte.write`, Administrator seul (Inhaber)
   // S35 (04.09.2026) — LA SPERRREGEL A SON PROPRE DROIT, LU À LA PORTE.
   // Il ajoute la Verwaltung au cercle (c'est son métier, et le scénario
   // l'envoie basculer le régime) sans toucher au droit de régler la matrice.
@@ -779,7 +779,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           <span className="fns" style={{color:kvFarbe(C.amber),alignSelf:"center"}}>· {tt("Einsatzplanung entfernen: nur mit Schreibrecht für die Einsatztabelle.")}</span>}
         </div>
       {(sd.imports||[]).length>0&&<div className="import-log">
-        <div className="lbl" style={{marginBottom:6}}>📥 {tt("Importierte Dateien")} ({(sd.imports||[]).length}) — {data.weeks.length} {tt("Wochen")} {tt("insgesamt")}:</div>
+        <div className="lbl" style={{marginBottom:6}}>📥 {tt("Importierte Dateien")} ({(sd.imports||[]).length}) — {!data.weeks.length&&planWochenFehlen([])?tt("Wochen nicht gelesen"):<>{data.weeks.length} {tt("Wochen")} {tt("insgesamt")}</>}:</div>
         {sd.imports.slice().sort((a,b)=>String(a.ts).localeCompare(String(b.ts))).map((im,i)=>(
           <div key={i} className="import-log-item"><span>📄 <b>{im.name}</b></span>
             <span className="fns">{im.n} {tt("Wochen")} · {(()=>{try{return new Date(im.ts).toLocaleDateString(activeLocale())}catch{return"";}})()}</span></div>))}
