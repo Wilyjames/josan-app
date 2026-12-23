@@ -183,6 +183,10 @@ export const SPERRE_APP = Object.freeze([
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
+  // A1 (23.12) : « 435:00 h geplant » et « 397:30 h geplant » pour la même semaine — un seul compte, ce qui tombe à part
+  Object.freeze(["🕒 {fmtH(wst.geplant)} {tt(\"h geplant\")}{wst.ausfall>0?<span data-anker=\"wochenplan.stunden-ausfall\" title={tt(\"Abwesend, abgelehnt oder Ausfall. Im geschätzten Lohn sind diese Stunden mitgerechnet.\")}> · {fmtH(wst.ausfall)} {tt(\"h fallen aus\")}</span>:null} {tt(\"· Lohn ≈\")} <b>", "🕒 {fmtH(EV.reduce((s,x)=>s+x.net,0))} {tt(\"h geplant · Lohn ≈\")} <b>"]),
+  Object.freeze(["const EV=E.filter(x=>x.wirk.zaehlt||x.unbestaetigt),wst=wochenStunden(week,EV,planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}));   /* A1 23.12 : « geplant » compte comme la Tagesübersicht et la Wochenbilanz (absents et refus à part) ; le montant ne change pas */", "const EV=E.filter(x=>x.wirk.zaehlt||x.unbestaetigt);"]),
+  Object.freeze(["import { schichtZahlen, wochenStunden } from", "import { schichtZahlen } from"]),
   Object.freeze(["warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from \"../modules/einsatzsteuerung/karteGruende1223.js\"; import { ", ""]),
   Object.freeze(["import { useVorausNachholen } from \"../modules/zwillingRegler/q2/vorausNachholen1223.js\"; import { prognoseArt } from \"../modules/zwillingRegler/q2/bandPrognose.js\"; ", ""]),
   Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
