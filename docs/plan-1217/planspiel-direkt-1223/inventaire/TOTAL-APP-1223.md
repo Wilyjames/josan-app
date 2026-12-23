@@ -1,8 +1,8 @@
 # Total de l'audit de l'app entière (fenêtre RECETTE)
 
-État le 23.12., 10:50. RECETTE n'écrit aucune correction : elle rejoue celles des autres dans l'app montée (données inventées, clés de production). Avant = h96d (3ad4ba9ac80, en production).
+État le 23.12., 11:05. RECETTE n'écrit aucune correction : elle rejoue celles des autres dans l'app montée (données inventées, clés de production). Avant = h96d (3ad4ba9ac80, en production).
 
-**En une phrase : les défauts rejoués existaient presque tous vraiment et sont partis, rien d'autre n'a changé ; les deux corrections à reprendre (le oui des mails, les clés de paie) le sont et sont bonnes ; restent quatre défauts trouvés ici, dont trois déjà en production.**
+**En une phrase : les défauts rejoués existaient presque tous vraiment et sont partis, sans régression trouvée ; le plus grave encore en production, trouvé ici : un salaire Büro saisi « 2.750 » est enregistré 2,75 € (R10).**
 
 ## Par fenêtre
 Les colonnes « trouvés, corrigés, restants » viennent des fiches de chaque fenêtre. « Vérifiés » : rejoués par RECETTE, avant et après.
@@ -10,7 +10,7 @@ Les colonnes « trouvés, corrigés, restants » viennent des fiches de chaque f
 | Fenêtre | Trouvés | Corrigés | Restants | Vérifiés par RECETTE | Verdict |
 |---|---|---|---|---|---|
 | SRV1-FEHLER | 13 | 12 | 1 | 4 (n° 4, 10, 11, 12) | BON |
-| P1-PROJEKTE | 25 | 20 | 5 | 4 à l'écran (n° 1, dates du 2, 5, 8) | BON sur ces points, @ e720581ab23 ; lot 3 pas rejoué |
+| P1-PROJEKTE | 25 | 20 | 5 | 5 à l'écran (n° 1, dates du 2, 5, 8, facture « 1.250 ») | BON sur ces points, @ f792368cbf8 |
 | P2-PROJEKTIERUNG | 73 | 65 | 8 | R1 à l'écran ; les autres par ses bancs, rouges avant et verts ici | BON, @ 1608e4489b7 |
 | P3-PROJEKT-AUTO | 13 | 10 | 3 | 0 | pas encore rejoué ; seulement présent dans les tours |
 | P4-LN-AUTO | 21 | 17 | 4 | 7 (signer, libérer, bouton gris, étape, zones, facture reprise, le oui) | BON |
@@ -19,8 +19,9 @@ Les colonnes « trouvés, corrigés, restants » viennent des fiches de chaque f
 | P7-LOHN | 30 | 29 | 1 | voir « Paie » | BON, clés éteintes et allumées, @ 0f0be5e8904 |
 | SRV2-SCHNELL | 16 | 10 | 6 | lots 1 à 5 présents dans le deuxième tour, sans écart | vitesse et bancs pas rejoués |
 | SRV3-GRUND | 8 | 4 | 4 | la sauvegarde de nuit, par ses bancs et par lecture | BON, une ligne à changer (R9) |
-| A1-WOCHENPLAN | 15 | 13 | 2 | la garde « Nachweis », par lecture | pas encore rejoué à l'écran |
-| CSS-SOCLE, CSS-TELEFON, MA-TELEFON | 6, 25, 15 | 6, 19, 10 | 0, 6, 5 | 0 | pas encore rejoué |
+| A1-WOCHENPLAN | 15 | 13 | 2 | 7 à l'écran (n° 1 à 3, 8 à 11), 1440 | BON, @ 54342a2c430 |
+| CSS-SOCLE, CSS-TELEFON | 6, 25 | 6, 19 | 0, 6 | tour complet : 0 page trop large ; quatre écrans regardés à 390 | pas de régression ; défauts pas rejoués un par un |
+| MA-TELEFON | 15 | 10 | 5 | 2 sans réseau à 390 (n° 2, 10) | BON sur ces points, @ 0a97c4071d3 |
 | A2 à A6 | – | – | – | 0 | pas de fiche lue |
 
 Nombres comptés à 10:48 dans les tableaux des fiches ; ils bougent à chaque lot.
@@ -37,12 +38,17 @@ Nombres comptés à 10:48 dans les tableaux des fiches ; ils bougent à chaque l
 | Sicherungsplan saisi à la main, textes de sécurité 2.10, 2.11, 2.13, 2.16 | perdus en base, sans un mot | gardés | 1440 |
 | Facture confirmée au Kasten, LN sans facture au Los (clé allumée au banc) | à retaper | « Rechnung UE-2 übernehmen », numéro en base | 1440, 390 |
 | « Projektdaten bearbeiten » (clé allumée au banc) | pas de champ | titre changé, à l'écran et en base | 1440 |
+| Facture d'un LN saisie « 1.250 » | 1,25 € en base | 1 250 € | 1440 |
+| Envoyer la semaine suivante à 6 personnes | la direction devait justifier 9 Schichten de deux autres personnes, à qui rien ne part | pas de question ; mêmes 6 personnes, mêmes écritures. Si quelque chose part à une personne au Nachweis expiré, la question vient toujours | 1440 |
+| Mitarbeiter sans réseau : « Ich bin vor Ort » | « noch nicht vor Ort gemeldet », le bouton reste | « Vor Ort seit 11:01 », et le bandeau dit qu'une Änderung attend | 390 |
+| Mitarbeiter sans réseau : ouvrir Tank | « Aktion fehlgeschlagen, Admin informieren » | « Keine Verbindung, wird geladen, sobald das Netz zurück ist » | 390 |
 | « Passwort vergessen? », envoi refusé, limite, délai dépassé, accepté | « Internet prüfen », « einen Moment » | la vraie raison et l'autre chemin | 390 (les 4), 1440 (2) |
 
 ### Rien d'autre n'a changé
 Tour de 186 vues (16 profils, 1440 et 390), 0 erreur de page, comparé à deux tours « avant » :
 - tête réunie c56bb5f417c : 151 vues identiques ;
-- réunion d'essai de RECETTE (la même, plus P1 lot 2, P2 lots 4 et 5, P3 e0d1624de2f, P4 f04718568b7, SRV2 lots 1 à 5) : 146 identiques.
+- réunion d'essai de RECETTE (la même, plus P1 lot 2, P2 lots 4 et 5, P3 e0d1624de2f, P4 f04718568b7, SRV2 lots 1 à 5) : 146 identiques ;
+- la même, plus A1, P1 lot 3, P4 lot 7, P7 lot 15, CSS-SOCLE, CSS-TELEFON, MA : 111 identiques, les autres par les textes voulus de ces lots.
 
 Les autres vues changent par l'heure qui passe, l'ordre de chargement (R8) ou une fonction absente du banc. Aucune régression trouvée. Un tour ouvre les écrans ; il n'appuie pas sur chaque bouton.
 
@@ -70,6 +76,8 @@ Les autres vues changent par l'heure qui passe, l'ordre de chargement (R8) ou un
 | R6 | `planbar_medizinisch` refusé (403) à l'ouverture chez huit profils du bureau | tournée des écrans, deux passages | **oui, sur le banc** ; à lire dans les journaux | SRV1 |
 | R7 **fermé** | `buero_kondition_monat` : poser, retirer, reposer, retirer faisait revenir l'ancien salaire dans les mois vides | 5 000 suites au hasard | non ; corrigé, P7 lot 15 | – |
 | R8 | « Posten ohne sichere Person » dépend de qui regarde : direction, Teamleiter, Einsatzleiter et QM lisent −5, −12, −17 ; neuf autres profils lisent −33, −56, −56 pour les mêmes données, sans avertissement. Cause probable : ce qu'ils n'ont pas le droit de lire compte comme manquant (R6 au même endroit) | quatre tours, toujours pareil | **oui** | à attribuer |
+| R10 | **Salaire Büro « 2.750 » enregistré 2,75 € par mois**, avec « ✓ gespeichert » (`bueroPersonal.js:209`). La même lecture sert à d'autres champs d'argent (Kaution, Bußgeld, Tankbelege, Nachtrag) : lu, pas rejoué | app montée, 1440 | **oui** | P7 |
+| R11 | Mitarbeiter en retard, « Ich bin vor Ort » : au retour du réseau il lit « 1 Eingabe vom Server abgelehnt · Bewertungen, keine Berechtigung ». Son téléphone écrit une note proposée (Pünktlichkeit) que le serveur refuse ; la proposition se perd. Vu après une coupure ; avec réseau, pas essayé | app montée, 390, deux versions | **oui** | MA |
 | R9 | Sauvegarde de nuit neuve : si la copie de l'ancien magasin dépasse un délai, la photo des tables tombe avec elle | PostgreSQL 16, bloc de même forme | non (lot SRV3) | SRV3 |
 | – | Le Postfach dit « danach geht der Leistungsnachweis per E-Mail hinaus » ; avec P5, rien ne part sans le oui du projet | app montée, 390 | non (lots P4 et P5) | P4 |
 
