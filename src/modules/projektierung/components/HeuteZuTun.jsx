@@ -10,7 +10,7 @@
 //  Le calcul : heuteZuTun.js, sur `tafel()` et l'Abgleich der Besetzung.
 //  Monté seulement quand la clé `projektierung:heute_zu_tun` est allumée.
 // ============================================================
-import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";
+import { oderLuecke, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { tafel } from "../wochenplanBindung.js";
@@ -76,7 +76,7 @@ export default function HeuteZuTun({ data, eintraege, ohneDossiers = false, nich
         {nichtGelesen ? <p className="pj-zutun-leer" role="alert" data-anker="projektierung-zu-tun-nicht-gelesen">{tt("Die Liste der Projektierungen konnte nicht gelesen werden. Was zu tun ist, lässt sich gerade nicht sagen.")}</p>
           : liste.zahl === 0
           ? <p className="pj-zutun-leer" data-anker="projektierung-zu-tun-leer">{liste.bereit
-            ? tt(oderLuecke("Nichts zu tun: Jede kommende Schicht mit Sicherungsplan ist projektiert, geprüft und nach Plan besetzt."))
+            ? tt(oderLuecke("Nichts zu tun: Jede kommende Schicht mit Sicherungsplan ist projektiert, geprüft und nach Plan besetzt.", QUELLE.projektierung))
             : tt("Wochenplan und Besetzung werden geprüft …")}</p>
           : <>
             <p className="pj-zutun-kopf" data-anker="projektierung-zu-tun-kopf"><b className="tnum">{liste.zahl}</b>{" "}{tt(liste.zahl === 1 ? "Aufgabe" : "Aufgaben")}{" · "}{tt("die nächste Schicht zuerst")}{!liste.bereit ? ` · ${tt("die Besetzung wird noch geprüft")}` : ""}</p>

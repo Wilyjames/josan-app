@@ -11,7 +11,7 @@
 //     en une ligne (« 6 Bedingungen in Ordnung »), avec ce sur quoi elles ont été vérifiées.
 //  Seulement les jetons de la maison (--tbd-*, --fs-*) ; textes allemands ; ni <select> ni date native.
 // ============================================================
-import { useMemo, useState } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js"; import { messungAn } from "../messung/schalter.js"; import { rahmenText } from "../../../lib/lesbarZahlen1215.js";
+import { leerSatz } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js"; import { messungAn } from "../messung/schalter.js"; import { rahmenText } from "../../../lib/lesbarZahlen1215.js";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
@@ -211,7 +211,7 @@ export function LnStufen({ st, h }) {
             </li>
           ))}
         </ul>
-      ) : <p>{tt("Für diesen Zeitraum ist hier noch nichts erfasst.")}</p>}
+      ) : <p>{tt(leerSatz("Für diesen Zeitraum ist hier noch nichts erfasst."))}</p>}
       <p>{tt("Quelle")}: {tt(st.quelle)}{st.stand ? ` · ${standText(st.stand)}` : ""}</p>
     </div>
   );
