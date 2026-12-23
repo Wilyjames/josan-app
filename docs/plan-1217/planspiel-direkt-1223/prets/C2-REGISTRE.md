@@ -1,4 +1,21 @@
-PRÊT · **c2/rattrapage-1223 @ b70c3732464** · base 3ad4ba9ac80 (h96d) · 6 commits · aucune migration · rien dans `public/`
+PRÊT · **c2/rattrapage-1223 @ 90ea0aed1ac** · posé sur h97 (efd25d6cf75) · 9 fichiers d'écart avec elle · deux migrations · rien dans `public/`
+
+# Lot « Art des Auftrags, Vertragspriorität, Stand der Lose » (23.12., 14:35)
+
+Le Chef, 20.12. : « Ça vient du contrat. » Dans Projekte, on saisit l'Art des Auftrags et la priorité du contrat, et on voit l'état des lots.
+**h97 en a déjà la moitié** (f60d3fe8bc0, réuni dans h96h). Il y manque la deuxième migration et les bancs : prendre 90ea0aed1ac.
+
+- **Migrations, dans l'ordre** : `20261223180000_konzept_auftrag_daten_1222`, puis `20261223181000_jumeau_katalog_vertragsdaten`. Inverses jointes.
+- **Clé, éteinte** : `planspiel:konzept_auftrag_daten_1222`. À allumer après les deux migrations et l'app.
+- **Joué sur 90ea0aed1ac** : le lot, tout `projekte` et `keine-quelle` en UTC, 1 309 verts ; le lot, les bancs PGlite, les gardes, le catalogue à Berlin, 517 verts, 4 rouges. Avant la dernière fusion : 392 fichiers liés, UTC et Berlin.
+- **Les 4 rouges ne viennent pas du lot.** `motor-id-1217` : trois gestes nouveaux de h97 (`chat_teamserver`, `notifications_repository`, `projekte_nachtragterrainrepository`) n'ont pas de delta au catalogue du serveur ; modèle à suivre : 20261223181000 et `deltas-1218.mjs`. `lauf4/liens` (3) : la porte `nachtragTerrainRepository.mehrleistungWiederOeffnen` manque au Gate Sweep.
+- **Rouges de h97 seule, vus sur 861c6f03573** : `lage-desktop-1221` (compare à l'ancien « nicht gelesen »), `univers-nur-bild-aus-1220` (empreintes de « profil »), `kontrollen` et `befunde-03` (lignes déplacées dans Anträge).
+- **Corrigé au passage** : `ueberwachung-r8`, `katalog1217` et la liste NACH.
+- **Pas joué** : suite entière, app montée, téléphone. ESLint : quatre erreurs de forme, comme dans les fichiers voisins.
+
+---
+
+Lot d'avant, déjà dans h97 : **c2/rattrapage-1223 @ b70c3732464** · base 3ad4ba9ac80 (h96d) · 6 commits · aucune migration · rien dans `public/`
 
 # C2-REGISTRE : ce qui avait vraiment été oublié
 
