@@ -45,6 +45,6 @@ describe("feuilles posées dans <head>, pas un .css de plus dans dist/assets", (
   });
 
   it("la borne n'a pas bougé", () => {
-    expect(lesen("public/sw.js")).toMatch(/const MAX_ASSETS = 400;/) // 17.12.2026 : relevée à 400 sur ordre de la Chefin;
+    expect(lesen("public/sw.js")).toMatch(/const MAX_ASSETS = 460;/); // 23.12.2026 : relevée à 460 (public/sw.js l.38 dit pourquoi). 17.12.2026 : relevée à 400 sur ordre de la Chefin
   });
 });

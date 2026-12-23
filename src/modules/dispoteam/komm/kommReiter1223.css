@@ -1,7 +1,0 @@
-/* A5 (23.12.2026, clé komm:reiter_sichtbar_1223) : en plein écran au bureau, la bande des onglets de Kommunikation reste. Même borne que
-   KommVollbild.jsx (vollbildWunsch.js) ; au téléphone, rien ne change.
-   Marge à zéro : la bande compense le bord intérieur de .content, qui est nul en plein écran. */
-@media (min-width: 761px) and (min-height: 600px) {
-  html[data-komm-voll][data-komm-reiter] .content > .zentrale { display: flex !important; margin: 0 !important; }
-  html[data-komm-voll][data-komm-reiter] #komm-maquette.teamapp { height: calc(100dvh - 3.5625rem); }
-}

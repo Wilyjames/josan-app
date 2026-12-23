@@ -2,11 +2,16 @@
 //  Rien ne s'écrit ici : le bouton ouvre l'endroit de l'écran Lohn où la personne décide. Montants : seulement pour qui les lit déjà (lesen.js).
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { ansichtenVon, DROLE_LABEL } from "../../../lib/roles.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
+import { schirmOeffnen } from "../../planspiel1215/host/plan1222/ablaeufe/gesten.js";
 import { euro } from "../../../lib/format.js";
-import { ZnKnopf, ZnStand } from "../kern/Karten.jsx";
+import { Zn, ZnKnopf, ZnStand } from "../kern/Karten.jsx";
 import { zeigen } from "../kern/zeigen.js";
 import { lohnSegmentMerken } from "../../lohn/lohnSegmentMerken.js";
+import { lohnMonatWuenschen } from "../../lohn/monatWunsch1223.js";
+import LohnTeil from "../entscheidung/lohn/LohnTeil.jsx";
+import "./ablaeufe.css";
 import "./lohnMonat.css";
 
 const TON = { fertig: "gut", laeuft: "gut", offen: "gelb", haengt: "rot", wartet: "ruhig", nicht_gelesen: "gelb" };
@@ -33,16 +38,36 @@ function Personen({ s }) {
   </div>;
 }
 
+/** En haut de « Mein Zwilling » (profil Lohn) : où en est le mois, en deux lignes ; la place est tenue pendant la lecture. */
+export function LohnKarte({ z, onOeffnen }) {
+  const k = z.kette, a = k && k.aktuell, nr = a ? k.schritte.indexOf(a) + 1 : 0;
+  if (!k && !z.laedt && !z.fehler) return null;
+  const was = k ? kopfVon(k) : tt(z.fehler ? "nicht gelesen" : "wird geladen …");
+  return <div className="zn-abschnitt zn-tafel" data-anker="zn.lohn">
+    <header className="zn-tafel-kopf"><h2 className="zn-titel">{k ? k.name : tt("Lohn-Monat")}</h2>{k ? <p className="zn-tafel-zahl"><span><b>{k.schritte.filter((s) => s.stand === "fertig").length}</b> {tt("von")} {k.schritte.length} {tt("Schritten fertig")}</span></p> : null}</header>
+    <div className="zn-rolle"><ul className="zn-liste"><li className="zn-zeile" data-ton={!k ? undefined : a ? (a.stand === "haengt" ? "rot" : "gelb") : k.nichtGelesen.length ? "gelb" : undefined}>
+      <i className="zn-symbol" aria-hidden="true"><LinienIcon name="liste" size={18} /></i>
+      <button type="button" className="zn-zeile-text" disabled={!k} onClick={onOeffnen}><strong role={k ? undefined : z.fehler ? "alert" : "status"}>{was}</strong>{k ? <small><span>{[a ? `${tt("Schritt")} ${nr}` : "", k.geschlossen ? tt("Der Monat ist abgeschlossen") : `${tt("Gehalt am")} ${k.bis.split("-").reverse().join(".")}`].filter(Boolean).join(" · ")}</span></small> : null}</button>
+      {k ? <ZnKnopf data-geste="lohn-monat" onClick={onOeffnen}>{tt("Öffnen")}</ZnKnopf> : z.fehler ? <ZnKnopf onClick={z.neu}>{tt("Erneut laden")}</ZnKnopf> : null}
+    </li></ul></div>
+  </div>;
+}
+
+/** Le détail seul, hors de l'écran « Abläufe » : son cadre et son style. */
+const zumFall = (z) => { if (z.view === "lohnauto") { if (z.tab) lohnSegmentMerken(z.tab); if (z.monat) lohnMonatWuenschen(z.monat); } schirmOeffnen(z.view); if (z.anker) zeigen([], { stelle: z.anker }); };
+export const LohnBlatt = (p) => <div className="abn-rahmen"><Zn className="zn abn" aria-label={tt("Lohn-Monat")} data-anker="zn.lohn-blatt"><LohnDetail {...p} entscheidungen={<LohnTeil profil={p.profil} onZiel={zumFall} />} zurueck="Zurück" oeffneSchirm={schirmOeffnen} darfSehen={(v) => (ansichtenVon(p.profil) || []).includes(v)} /></Zn></div>;
+
 /** @param oeffneSchirm(vue) la porte de navigation de l'app ; `darfSehen(vue)` : l'écran est-il dans le menu de cette personne ? */
-export function LohnDetail({ z, zurueck, onZurueck, oeffneSchirm, darfSehen }) {
+export function LohnDetail({ z, zurueck, onZurueck, oeffneSchirm, darfSehen, entscheidungen = null }) {
   const k = z.kette;
   if (!k) return null;
-  const hin = (g) => { if (g.lohnSeg) lohnSegmentMerken(g.lohnSeg); oeffneSchirm(g.view); if (g.anker) zeigen([], { stelle: g.anker }); };
+  const hin = (g) => { if (g.lohnSeg) { lohnSegmentMerken(g.lohnSeg); lohnMonatWuenschen(k.monat); } oeffneSchirm(g.view); if (g.anker) zeigen([], { stelle: g.anker }); };
   const erster = k.aktuell && k.aktuell.id;
   return <>
     <ZnKnopf data-art="text" data-geste="abn-zurueck" onClick={onZurueck}>‹ {tt(zurueck)}</ZnKnopf>
     <div><h2>{k.name}</h2><p className="abn-klein">{k.geschlossen ? tt("Der Monat ist abgeschlossen") : `${tt("Gehalt am")} ${k.bis.split("-").reverse().join(".")}`} · {tt("Stand von")} {uhr(z.am)} {tt("Uhr")}{z.laedt ? `, ${tt("wird aktualisiert …")}` : z.fehler ? `, ${tt("nicht aktualisiert")}` : ""}</p></div>
     <span className="abn-weg" role="img" aria-label={`${k.schritte.filter((s) => s.stand === "fertig").length} ${tt("von")} ${k.schritte.length} ${tt("Schritten fertig")}`}>{k.schritte.map((s) => <i key={s.id} data-s={s.stand === "fertig" ? "fertig" : s.stand === "offen" || s.stand === "haengt" ? "jetzt" : "offen"} />)}</span>
+    {entscheidungen}
     <ol className="abn-schritte abn-kasten" data-anker="abn.lohn">
       {k.schritte.map((s, i) => <li key={s.id} className="abn-schritt" data-schritt={s.id} data-s={s.stand === "fertig" ? "fertig" : s.id === erster ? "jetzt" : "offen"}>
         <span className="abn-nr" aria-hidden="true">{s.stand === "fertig" ? "✓" : i + 1}</span>

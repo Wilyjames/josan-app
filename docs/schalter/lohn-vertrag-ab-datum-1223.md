@@ -27,8 +27,8 @@ Qui : une personne dont on change la Vertragsart avant la fin du mois. Sens : le
 
 L'argent retenu sous AUS reste au compte AZK ; le Feiertag, lui, est perdu.
 
-## Question ouverte pour le Chef
-Un contrat qui change exprès au MILIEU d'un mois : combien d'heures doit-on dans ce mois ? Aujourd'hui, celles du nouveau contrat pour le mois entier ; la clé ne le change pas (la question de l'écran le dit). Proposition : partager selon les jours de travail de chaque contrat.
+## Tranché le 23.12.2026
+Un contrat qui change exprès au MILIEU d'un mois : le Soll se partage selon les jours de travail de chaque contrat, sous sa propre clé (`lohn:vertrag_anteilig_1223`).
 
 ## Banc
 `src/modules/lohn/__tests__/p7-vertrag-ab-datum-1223.test.js`.

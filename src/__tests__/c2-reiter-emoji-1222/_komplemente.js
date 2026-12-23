@@ -151,10 +151,22 @@ const ohneMenueZeile = (t, pfad) => {
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de fix:vorwarnung_eine_zeile_1223 (${n.join(", ")})`);
   return MENUE_ZEILE_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
 };
+// M2 · 23.12.2026 (C4-ABNAHME-3) — DEUX compléments de App.jsx : le radar « nicht planbar » se recompte quand la réponse médicale du
+// serveur arrive (avant, il gardait « tout le monde »). Les deux, chacun UNE fois, ou aucun ; sinon lève.
+export const MEDIZIN_APP = Object.freeze([
+  [" import { medizinStand } from \"../modules/verwaltung/medizinUrteil.js\";", ""],
+  ["data.weeks,props.qualis,medizinStand()],{wer:drole});", "data.weeks,props.qualis],{wer:drole});"],
+].map((p) => Object.freeze(p)));
+const ohneMedizin = (t, pfad) => {
+  const n = MEDIZIN_APP.map(([neu]) => t.split(neu).length - 1);
+  if (n.every((x) => x === 0)) return t;
+  if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de M2 (${n.join(", ")})`);
+  return MEDIZIN_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
+};
 const START_ERST = Object.freeze([["import { istOkInWoche } from \"../lib/start1223/istWoche.js\";", ""], START_APP[6]]);
 export function ohneStart(text, pfad) {
   if (!norm(pfad).endsWith("src/legacy/App.jsx")) return String(text);
-  const t = ohneMenueZeile(String(text), pfad);
+  const t = ohneMenueZeile(ohneMedizin(String(text), pfad), pfad);
   if (t.includes(START_ERST[0][0]) && !t.includes(START_APP[0][0])) {   // la première écriture (6dfcb148d2c) : deux compléments seulement
     if (START_ERST.some(([neu]) => t.split(neu).length !== 2)) throw new Error(`${pfad} : complément inconnu de perf:app_start_spaeter_1223 (première écriture)`);
     return START_ERST.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
@@ -164,7 +176,7 @@ export function ohneStart(text, pfad) {
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de perf:app_start_spaeter_1223 (${n.join(", ")})`);
   return START_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
 }
-const zeileOhneStart = (zeile, pfad) => (norm(pfad).endsWith("src/legacy/App.jsx") ? [...START_APP, ...MENUE_ZEILE_APP].reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(zeile)) : zeile);
+const zeileOhneStart = (zeile, pfad) => (norm(pfad).endsWith("src/legacy/App.jsx") ? [...MEDIZIN_APP, ...START_APP, ...MENUE_ZEILE_APP].reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(zeile)) : zeile);
 const RUF = /\{reiterEmoji\("([^"]*)"\)\}/g;
 /** L'hôte nommé par ce chemin (relatif ou absolu), ou null. */
 export function reiterHost(pfad) {

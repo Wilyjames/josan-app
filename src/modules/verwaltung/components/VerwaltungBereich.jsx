@@ -47,7 +47,7 @@ import { urlaubAnspruchStandardFest } from "../urlaubSaisieFest.js";   // « nic
 // `lib/pflichten/` ; ce composant ne fait que le montrer.
 import PflichtenDeckung from "../../pflichten/components/PflichtenDeckung.jsx";
 import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
-import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js"; import { angefragteSperrZeile } from "../angefragteSperren.js"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js"; import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // R29A-8
+import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js"; import { angefragteSperrZeile } from "../angefragteSperren.js"; import { namenUngelesen } from "../nameUngelesen1223.js"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js"; import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // R29A-8
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from "../../../lib/funktionen.js"; import { statusWort } from "../../gemeinsam/statusWort.js";   // T27 : LA table statut → mot allemand (collé à cette ligne : le fichier est gardé à 3114 lignes, t6p ⑥)
 // clause 519 : la MEME garde du catalogue que la porte de la Zuordnung.
 import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht, liestGesundheit, MEDIZIN_GESPERRT_TEXT, MEDIZIN_NOTIZ_MASKE_HINWEIS } from "../medizinSicht.js"; import { antragGehoertZu } from "../antragZuordnung.js"; import { antragGruende } from "../../abwesenheit/regeln.js";
@@ -379,7 +379,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                     <b className="kf-item-t">{istMedizinisch(d.kategorie) ? "🔒 " : "📄 "}{d.typName}</b>
                     <StatusChip status={d.status} tage={d.tage} sperrt={sperrt(d)} />
                   </div>{d.status === "abgelaufen" && sperrt(d) === false && <div className="kf-item-g">{tt(ERINNERUNG_TEXT)}</div>}
-                  <div className="kf-item-z"><span>👤 {d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</span><span>📅 {tt("bis")} {tag(d.ablaufAm)}</span></div>
+                  <div className="kf-item-z"><span>👤 {d.maFehlt && namenUngelesen() ? tt("Name nicht gelesen") : <>{d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</>}</span><span>📅 {tt("bis")} {tag(d.ablaufAm)}</span></div>
                   {/* n°483 : le renouvellement se demande à l'homme depuis la
                       ligne de l'échéance. Un Mitarbeiter qui n'existe plus ne
                       reçoit rien : le bouton ne se monte pas (`maFehlt`). */}
@@ -1669,7 +1669,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                 <tr key={s.id} data-such-key={"schulung:" + s.id} data-anker="verwaltung-schulung-anlegen" data-id={s.id}>
                   <td className="b" data-lbl={tt("Thema")}>🎓 {s.thema}{s.notiz ? <span className="kf-item-g"> · {s.notiz}</span> : ""}</td>
                   {/* n°218 : un id sans nom se dit — comme la Baustelle disparue. */}
-                  <td data-lbl={tt("Mitarbeiter")}>{s.maName ? s.maName + (s.maFehlt ? " · " + tt("nicht mehr vorhanden") : "") : tt("alle")}</td>
+                  <td data-lbl={tt("Mitarbeiter")}>{s.maName ? s.maFehlt && namenUngelesen() ? tt("Name nicht gelesen") : s.maName + (s.maFehlt ? " · " + tt("nicht mehr vorhanden") : "") : tt("alle")}</td>
                   <td className="kos-datum" data-lbl={tt("Zeitraum (von – bis)")}>{tag(von)} – {tag(bis)}{s.ort ? <span className="kf-item-g"> · 📍 {s.ort}</span> : ""}<SchulungGueltig s={s} tag={tag} /></td>{/* 23.10 (lot C ④) : le lieu se lit DANS la cellule de la date — « la date, le lieu et l'intitule » voyagent ensemble dans l'avis, ils se lisent ensemble ici. Pas de huitieme colonne : la maison l'a deja tranche a la ligne du dessous. */}
                   <td data-lbl={tt("Status")}><span className={"kf-chip " + (phase === tt("läuft — MA nicht planbar") ? "orange" : "grau")}>{phase}</span></td>
                   {/* S23 — l'imputation se lit DANS la cellule d'argent : une
@@ -2625,7 +2625,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                 <div key={d.id} className={"kf-item"} data-dokument={d.id} data-anker="master-personalakte-trennen" data-id={d.id}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">🔒 {d.typName}</b>
-                    <span className="kf-chip grau">👤 {d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</span>
+                    <span className="kf-chip grau">👤 {d.maFehlt && namenUngelesen() ? tt("Name nicht gelesen") : <>{d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</>}</span>
                     {d.ablaufAm && <span className="kf-chip blau">⏳ {tt("bis")} {tag(d.ablaufAm)}</span>}{d.ablaufAm && d.status !== "gueltig" && <StatusChip status={d.status} tage={tageBis(d.ablaufAm)} />}
                     <span className="grow" />
                     <button className="btn-ghost sm no-print" data-anker="verwaltung-medizinisch-oeffnen" data-id={d.id} onClick={() => oeffnen(d)}>🔓 {tt("Öffnen (protokolliert)")}</button>
@@ -2672,7 +2672,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                 {vw.medizinischZugriffe.map((z) => (
                   <tr key={z.id}>
                     <td data-lbl={tt("Zeitpunkt")}>{berlinZeit(z.ts)}</td>{/* R29A-13 : l'heure de la maison (Berlin), pas celle de l'appareil */}
-                    <td data-lbl={tt("Mitarbeiter")}>{medById.get(z.mitarbeiterId) || (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</td>
+                    <td data-lbl={tt("Mitarbeiter")}>{medById.get(z.mitarbeiterId) || (namenUngelesen() ? tt("Name nicht gelesen") : (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden")))}</td>
                     <td data-lbl={tt("Zugriff durch")}>{werWort(z.akteur)}</td>
                   </tr>
                 ))}

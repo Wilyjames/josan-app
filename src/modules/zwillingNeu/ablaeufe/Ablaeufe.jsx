@@ -17,6 +17,7 @@ import { zuerst as ZUERST, danach as DANACH, hoeren as HOEREN } from "./laden.js
 import { gemerkt, merken } from "./gemerkt.js";
 import "./ablaeufe.css";
 
+import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
 import { lohnKetteAn } from "./lohnSchalter.js";
 import { useLohnMonat } from "./lohnSicht.js";
 import { ansichtenVon } from "../../../lib/roles.js";
@@ -190,7 +191,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
   // après un oui, la chaîne avance ou se termine : les étapes suivent, la carte du oui reste avec son résultat et son « Rückgängig » jusqu'à ce qu'on la ferme
   const [ja, setJa] = useState(null), e = (offen && s ? s.eintraege.find((x) => x.id === offen) || null : null) || (ja && ja.nein ? beendet(ja) : ja);
   // le mois de paie (zwilling:lohn_kette_1223) : une ligne à part, pour qui a l'écran Lohn dans son menu ; il passe après la liste
-  const lohnAn = !einzeln && !quellen && lohnKetteAn() && (ansichtenVon(profil) || []).includes("lohnauto"), lohn = useLohnMonat(profil, { an: lohnAn, bereit: !!(s && s.gelesen) }), lohnAuf = lohnAn && offen === "lohn" && !!lohn.kette;
+  const lohnAn = !einzeln && !quellen && lohnKetteAn() && darfLohnKette(profil), lohn = useLohnMonat(profil, { an: lohnAn, bereit: !!(s && s.gelesen) }), lohnAuf = lohnAn && offen === "lohn" && !!lohn.kette;
   const nachOben = () => zumAnfang(wurzel.current);
   const oeffnen = (id) => { setJa(null); setOffen(id); setMeldung(null); nachOben(); };
   const tun = async (fn, ok) => {

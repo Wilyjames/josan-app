@@ -19,13 +19,15 @@ vi.mock("../../../zwillingZustand/echtzeit.js", () => ({ ZWILLING_THEMA: "zwilli
 vi.mock("../../../zwillingZustand/ausfall.js", () => ({ ausfallBrueckeLaden: async () => {} }));   // pont du crochet, hors ereignisEinmal
 vi.mock("../../../../supabase.js", () => { throw new Error("C2-EINMAL-PUR : supabase.js (et la paie derrière) chargé par le banc"); });
 
+// 23.12 : lib/lohnKontoProfile.js (quels profils compte un droit ; aucun montant, aucun calcul) arrive par lib/roles.js. Ce seul fichier, par son adresse exacte, n'est pas la paie.
+const lohnDatei = (f) => /lohn/i.test(f) && !/\/src\/lib\/lohnKontoProfile\.js$/.test(f);
 /** Modules chargés par vitest dans ce fichier (registre du moteur ; vide = garde aveugle, donc refusée). */
 function geladen() {
   const em = globalThis.__vitest_worker__ && globalThis.__vitest_worker__.evaluatedModules;
   const m = em && em.fileToModulesMap;
   return m && typeof m.keys === "function" ? [...m.keys()].map(String) : [];
 }
-afterAll(() => { const l = geladen(); expect(l.length).toBeGreaterThan(3); expect(l.filter((f) => /lohn/i.test(f))).toEqual([]); });
+afterAll(() => { const l = geladen(); expect(l.length).toBeGreaterThan(3); expect(l.filter(lohnDatei)).toEqual([]); });
 
 const PAIE = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$/;
 
@@ -116,7 +118,7 @@ describe("C2-EINMAL-PUR · le banc ne charge pas la paie", () => {
     expect(l.some((f) => f.endsWith("/zwillingZustand/assistenten.js"))).toBe(true);
     expect(l.some((f) => f.endsWith("/zwillingZustand/laden.js"))).toBe(true);
     expect(l.some((f) => f.endsWith("/v2/kanal/einmal.js"))).toBe(true);
-    expect(l.filter((f) => /lohn/i.test(f))).toEqual([]);
+    expect(l.filter(lohnDatei)).toEqual([]);
   });
   // 22.12 (C2-GARDES-RETRAIT-4, point 1) : « graphe statique sans fichier lohn » retiré — reinheit suit maintenant la paie comme le reste.
 });

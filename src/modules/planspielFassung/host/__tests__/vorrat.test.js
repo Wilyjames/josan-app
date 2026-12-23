@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { vorratNeu, zeilenFrage, ALT_MS } from '../../direkt/arbeiter/vorrat.js'
 import { einsetzen, muster } from '../../direkt/arbeiter/vorratDatum.js'
 import { RUFE } from '../../direkt/arbeiter/vorrat.gen.js'
-import { BUENDEL, BUENDEL_RUF } from '../../direkt/arbeiter/buendel.js'
+import { BUENDEL, BUENDEL_RUF, buendelNeu } from '../../direkt/arbeiter/buendel.js'
 import { istLesen } from '../../direkt/arbeiter/klient.js'
 
 const B = 'https://x.supabase.co/rest/v1/', DB = () => ({ 'state:a': { value: '{"a":1}', version: 3 }, 'state:b': { value: '"b"', version: 5 }, 'state:leer': { value: null, version: 1 }, 'plan:week:21.12-27.12.26': { value: '{}', version: 9 } })
@@ -72,6 +72,15 @@ describe('die kleinen Lesungen in einer Anfrage (K7)', () => {
   })
   it('eine einzelne, eine unbekannte und eine mit eigenem Kopf gehen wie bisher', async () => {
     const { V, rufe } = mit(); V.beginn(); await lies(V.fetch, 'rpc/' + NAMEN[0], post({})); await lies(V.fetch, 'rpc/fremd', post({})); await lies(V.fetch, 'rpc/' + NAMEN[2], { ...post({}), headers: { accept: 'application/vnd.pgrst.object+json' } }); expect(rufe).toEqual([NAMEN[0], 'fremd', NAMEN[2]]); expect(P).toContain('1223')
+  })
+  it('ohne Durchgang: nichts wird aufgehoben, zusammen geht es trotzdem ; mit dem Ausschalter jede allein', async () => {
+    const { V, rufe } = mit(); expect(await alle(V)).toEqual(SOLL); await alle(V); expect(rufe).toHaveLength(6)
+    const X = vi.fn(async () => new Response('1')), A = buendelNeu({ hole: X, an: () => false }); await Promise.all(NAMEN.map((f) => A.fetch(B + 'rpc/' + f, post({})))); expect(X).toHaveBeenCalledTimes(15)
+  })
+  it('zwei Sitzungen nie in einem Paket ; wer abbricht, stört die anderen nicht', async () => {
+    const l = [], N = buendelNeu({ hole: async (u, o) => { const b = JSON.parse(o.body); l.push([new Headers(o.headers).get('authorization'), b.p_rufe.length]); return new Response(JSON.stringify(b.p_rufe.map(() => ({ ok: true, d: 1 })))) } }), S = new AbortController()
+    const p = ['eins', 'zwei'].flatMap((w) => NAMEN.slice(0, 3).map((f) => N.fetch(B + 'rpc/' + f, { ...post({}), headers: { authorization: w } }))), weg = N.fetch(B + 'rpc/' + NAMEN[3], { ...post({}), headers: { authorization: 'zwei' }, signal: S.signal }); S.abort(new Error('zu lang'))
+    await expect(weg).rejects.toThrow('zu lang'); for (const r of await Promise.all(p)) expect(await r.json()).toBe(1); expect(l).toEqual([['eins', 3], ['zwei', 4]])
   })
   it('vorab geholt: im Paket, und der Durchgang findet alles vor', async () => {
     const { V, rufe } = mit(); await V.vorholen({ rufe: NAMEN.map((f) => ['POST', '/rest/v1/rpc/' + f, '{}', '']), heute: '2026-12-23', schicken: (p, o) => V.fetch('https://x.supabase.co' + p, o) }); expect(rufe).toHaveLength(3); V.beginn(); expect(await alle(V)).toEqual(SOLL); expect(rufe).toHaveLength(4)

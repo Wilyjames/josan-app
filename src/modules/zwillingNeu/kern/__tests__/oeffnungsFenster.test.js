@@ -39,6 +39,12 @@ describe("jeder Schlüssel einmal", () => {
   });
   it("Wochen und eigene Anteile", async () => { const r = neu(); await rpc(r, "plan_wochen_lesen", { p_tags: ["w1", "w2"] }); expect(await rpc(r, "plan_wochen_lesen", { p_tags: ["w2"] })).toEqual({ w2: { woche: null } }); await rpc(r, "app_state_eigen_viele_lesen", { p_keys: ["state:a", "state:b"] }); expect(await rpc(r, "app_state_eigen_viele_lesen", { p_keys: ["state:a"] })).toEqual({ "state:a": null }); expect(rufe.length).toBe(2); });
 });
+describe("die kleinen Lesungen zusammen (K7)", () => {
+  it("fast gleichzeitig : eine Anfrage, jede bekommt ihre Antwort, und die zweite Frage danach geht nicht mehr hinaus ; der Worker überlässt es seinem Client", async () => {
+    const lauf = async (o) => { const l = [], sb = { rest: { fetch: async (u, i) => { const b = JSON.parse(i.body); l.push(String(u).replace(`${B}rpc/`, "")); return jz(b.p_rufe ? b.p_rufe.map((x) => ({ ok: true, d: { von: x.f } })) : { von: String(u).slice(B.length + 4) }); } } }, f = schluesselFensterAuf(sb, o); const N = ["zwilling_soll_lesen", "zwilling_fakten_lesen", "netz_messung"]; for (let n = 0; n < 2; n++) expect(await Promise.all(N.map((x) => rpc(sb.rest, x, { p_tage: 3 })))).toEqual(N.map((von) => ({ von }))); f.zu(); return l; };
+    expect(await lauf({})).toEqual(["planspiel_buendel_lesen_1223"]); expect(await lauf({ schreibtNie: true })).toHaveLength(3);
+  });
+});
 describe("dieselbe Frage", () => {
   it("wortgleich : eine Anfrage ; eine Schreibung anderswo vergisst sie, die vier Türen nicht", async () => {
     const r = neu(); await app(r, S4 + "in.(state:a)"); await rpc(r, "zwilling_fakten_lesen", {}); await rpc(r, "zwilling_fakten_lesen", {}); await rpc(r, "planbar_medizinisch", { p_fragen: [1] }); await rpc(r, "planbar_medizinisch", { p_fragen: [1] }); await rpc(r, "planbar_medizinisch", { p_fragen: [2] }); expect(rufe.length).toBe(4);
