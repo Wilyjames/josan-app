@@ -12,6 +12,7 @@
 import { tt } from "../../../i18n.js";
 import { GRENZEN_FELDER, HAUS_PROFILE, PROFILE, QUELLEN, STANDARD_PROFIL, profilVon, stueckliste } from "../systeme.js";
 import { einschaltstellenVon } from "../weichen.js";
+import { zentraleKmFuer } from "../zentraleKm.js";
 import { kmText } from "../schema.js";
 import { GRENZE_WORT } from "../hinweisTextSysteme.js";
 import { TextFeld, ZahlFeld } from "./felder.jsx";
@@ -24,7 +25,7 @@ const EINSCHALTUNG_WORT = { handschalter: "HFE – Handschalter (Sicherungsposte
 function listeMitFahrwegen(b, i, profil, optionen, werte) {
   const extra = einschaltstellenVon(b, i, optionen.handschalter, { werte }).punkte;
   if (!extra.length || !b.stueckliste || !profil) return b.stueckliste;
-  const r = stueckliste(b, profil, { abstandM: b.stueckliste.warngeber.abstandM, detektor: optionen.systemDetektor, zentraleKm: optionen.zentraleKm, ausschaltstellen: optionen.ausschaltstellen, zusatzEinschaltstellen: extra });
+  const r = stueckliste(b, profil, { abstandM: b.stueckliste.warngeber.abstandM, detektor: optionen.systemDetektor, zentraleKm: zentraleKmFuer(optionen, i).km, ausschaltstellen: optionen.ausschaltstellen, zusatzEinschaltstellen: extra });
   return r.fehler ? b.stueckliste : r;
 }
 const stueck = (v) => (v == null ? "—" : String(v));

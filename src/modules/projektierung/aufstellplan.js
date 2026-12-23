@@ -24,6 +24,7 @@
 // ============================================================
 import { kmZahl } from "./regeln.js";
 import { STANDARD_PROFIL, profilVon } from "./systeme.js";
+import { zentraleKmFuer } from "./zentraleKm.js";
 
 const istZahl = (x) => typeof x === "number" && Number.isFinite(x);
 const zahlVon = (feld) => (feld && istZahl(feld.wert) ? feld.wert : null);
@@ -279,7 +280,7 @@ export function aufstellplan(modell, plan, aufbau, kontext = {}) {
   const opt = kontext.optionen && typeof kontext.optionen === "object" ? kontext.optionen : {};
   const liste = ((plan && plan.blaetter) || []).map((b, i) => ({ b, nr: i + 1 })).filter(({ b }) => b && b.blattArt === "warnsystem");
   const blaetter = liste.map(({ b, nr }) => {
-    const je = { zentraleKm: opt.zentraleKm, ...a, ...((a.blaetter && a.blaetter[nr]) || {}) };
+    const je = { zentraleKm: b.zentraleKm ?? zentraleKmFuer(opt, nr - 1).km, ...a, ...((a.blaetter && a.blaetter[nr]) || {}) };
     return blattAufstellplan(b, je, { haus: kontext.haus, nr });
   });
   const hinweise = blaetter.flatMap((x) => x.hinweise);

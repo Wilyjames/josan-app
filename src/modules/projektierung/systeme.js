@@ -667,7 +667,7 @@ export function stueckliste(blatt, profilWahl, optionen = {}) {
   });
   // Les itinéraires par aiguilles (weichen.js, einschaltstellenVon) : un point de plus chacun.
   for (const z of Array.isArray(optionen.zusatzEinschaltstellen) ? optionen.zusatzEinschaltstellen : []) {
-    const km = istZahl(z.km) ? z.km : null;
+    const km = istZahl(z.km) ? z.km : istZahl(z.beginnKm) ? z.beginnKm : null;
     einschaltstellen.push({
       seite: ["links", "rechts"].includes(z.seite) ? z.seite : "links", gleis: z.name ?? null, fahrweg: z.fahrweg ?? null, km, art: blatt.einschaltArt,
       entfernungZurZentraleM: zentraleKm != null && km != null ? Math.abs(meter(km) - meter(zentraleKm)) : null,

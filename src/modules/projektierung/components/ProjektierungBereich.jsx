@@ -489,10 +489,10 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   // Les parties du dossier PDF que d'autres fichiers fabriquent.
   const zusatzTeile = useMemo(() => {
     if (!plan || !m) return [];
-    const teile = [{ titel: "Streckenband", seiten: async (pdfLib) => (await streckenbandPdf(pdfLib, m, plan, { planKmAbsteigend: optionen.planKmAbsteigend === true, zentraleKm: optionen.zentraleKm, status: ausgabe })).bytes }];
+    const teile = [{ titel: "Streckenband", seiten: async (pdfLib) => (await streckenbandPdf(pdfLib, m, plan, { planKmAbsteigend: optionen.planKmAbsteigend === true, zentraleKm: optionen.zentraleKm, kettenBeginnKm: (optionen.aufbau || {}).kettenBeginnKm, status: ausgabe })).bytes }];
     if (mitSystem) {
       const p = protokolleVon(m, plan, optionen.aufbau, { haus, optionen }).protokolle;
-      if (p.length) teile.push({ titel: "Protokolle des Warnsystems", seiten: async (pdfLib) => (await protokollePdf(pdfLib, p, { firma })).bytes });
+      if (p.length) teile.push({ titel: "Protokolle des Warnsystems", seiten: async (pdfLib) => (await protokollePdf(pdfLib, p, { firma, status: ausgabe })).bytes });
     }
     const liste = schichten && schichten.schichten && schichten.schichten.length ? einweisungenFuerSchichten(dossier, plan, m, schichten.schichten, { haus, status: ausgabe }).filter((e) => e && !e.fehler) : [];
     if (liste.length) teile.push({ titel: "Einweisungen der Schichten", seiten: async (pdfLib) => (await einweisungSeiten(pdfLib, liste, { firma })).bytes });
@@ -580,7 +580,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     blatt: () => <>{blattTabelle}<BlattEingabenAbschnitt plan={plan} nurLesen={gesperrt} onBlattWert={blattWert} /></>,
     betra: () => <BetraAbschnitt {...eingabe} />,
     handschalter: () => <HandschalterAbschnitt {...eingabe} einschaltstellenMax={hsEinschaltMax} ausschaltstellen={optionen.ausschaltstellen} />,
-    ...(mitSystem ? { aufbau: () => <AufbauAbschnitt {...eingabe} /> } : {}),
+    ...(mitSystem ? { aufbau: () => <AufbauAbschnitt {...eingabe} status={ausgabe} /> } : {}),
     akustik: () => <AkustikAbschnitt {...eingabe} />,
     lf: () => (lfAn ? <LfAbschnitt1 key={dossier.id} {...eingabe} heute={heute} akteurName={akteur ? akteur.name : undefined} /> : <LfAbschnitt key={dossier.id} {...eingabe} />),
     streckenband: () => <StreckenbandAbschnitt {...gemeinsam} />,

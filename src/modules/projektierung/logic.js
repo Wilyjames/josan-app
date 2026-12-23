@@ -19,6 +19,7 @@ import * as W from "./blattWortlaut.js";
 import { STANDARD_PROFIL, kettenAusschaltung, profilVon, systemPlanung } from "./systeme.js";
 import { weitereVon } from "./weitereProjektierungen.js";
 import { einschaltstellenVon } from "./weichen.js";
+import { zentraleKmFuer } from "./zentraleKm.js";
 
 const SIGNAL_ZEILE = { "2.0": "Ro 5", 2023: "Wa 2" };
 
@@ -347,14 +348,19 @@ export function planen(modellGelesen, optionen = {}) {
       liste = liste.map((b, blattIndex) => {
         if (b.blattArt !== "warnsystem") return b;
         const vKmh = Math.max(...modell.gleise.filter((g) => b.schutzgleise.includes(g.name || schluessel(g))).map((g) => g.vArbeitKmh).filter((x) => typeof x === "number"), 0);
+        // Le km de la Zentrale (zentraleKm.js) et les itinéraires par aiguilles (weichen.js) se posent sur la feuille :
+        // la feuille, le Streckenband, l'Aufstellplan et l'Einweisung lisent les mêmes.
+        const zentrale = zentraleKmFuer(dossier, blattIndex);
+        if (zentrale.widerspruch) hinweise.push({ code: "zentrale_km_widerspruch", gleis: b.schutzgleise.join(" / "), km: zentrale.km, dossierKm: zentrale.dossierKm });
+        const fahrwegPunkte = einschaltstellenVon(b, blattIndex, dossier.handschalter, { werte: rw.werte }).punkte;
         const s = systemPlanung(b, profil || dossier.systemProfil, {
           // Compté sur l'AS ou saisi : la liste de matériel reprend le nombre de la feuille.
           warnlaengeM: wg && !wg.fehler && !["annaeherung", "eingegeben"].includes((b.warngeber || {}).zaehlung) && (b.warngeber || {}).grund !== "punktuelle_warnung" ? ort.laengeM : undefined, abstandM: abstandVon(b, abstand, dossier.blattWerte), vKmh: vKmh || undefined,
           stoerschallDbA: laerm.length ? Math.max(...laerm) : undefined, pegelDbA: rw.werte.warnsignalpegelDbA,
-          detektor: dossier.systemDetektor, zentraleKm: dossier.zentraleKm, ausschaltstellen: dossier.ausschaltstellen,
+          detektor: dossier.systemDetektor, zentraleKm: zentrale.km, ausschaltstellen: dossier.ausschaltstellen,
           katastermaschine: dossier.katastermaschine === true,
           // Les itinéraires par aiguilles (weichen.js) : leurs points d'enclenchement comptent dans la Stückliste.
-          zusatzEinschaltstellen: einschaltstellenVon(b, blattIndex, dossier.handschalter, { werte: rw.werte }).punkte,
+          zusatzEinschaltstellen: fahrwegPunkte,
         });
         for (const h of s.hinweise) {
           // Le réglage allumé a déjà ajouté les 150 m : la question ne se pose plus.
@@ -364,7 +370,7 @@ export function planen(modellGelesen, optionen = {}) {
           if (h.code === "system_ohne_grenzen_geprueft") { ohneGrenzen = true; continue; }
           hinweise.push({ ...h, gleis: h.gleis || b.schutzgleise.join(" / ") });
         }
-        return { ...b, system: profil ? { id: profil.id, hersteller: profil.hersteller || null, baureihe: profil.baureihe || null } : null, stueckliste: mitWarnlaenge(s.stueckliste, ort.laengeM) };
+        return { ...b, ...(zentrale.km != null ? { zentraleKm: zentrale.km } : {}), ...(fahrwegPunkte.length ? { fahrwegPunkte } : {}), system: profil ? { id: profil.id, hersteller: profil.hersteller || null, baureihe: profil.baureihe || null } : null, stueckliste: mitWarnlaenge(s.stueckliste, ort.laengeM) };
       });
       if (ohneGrenzen) hinweise.push({ code: "system_ohne_grenzen_geprueft" });
     }
