@@ -1,13 +1,13 @@
 diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/echt.js b/docs/plan-1217/planspiel-direkt-1223/seite/echt.js
-index 54e4322f067..2ea68d9afbd 100644
+index a16efd97b2d..2b304146e48 100644
 --- a/docs/plan-1217/planspiel-direkt-1223/seite/echt.js
 +++ b/docs/plan-1217/planspiel-direkt-1223/seite/echt.js
-@@ -33,6 +33,8 @@ for (const h in HAUS) if (!HAUS[h].a) { const l = HAUS[h].r.flatMap(r => r[3]).m
+@@ -39,6 +39,8 @@ for (const h in HAUS) if (!HAUS[h].a) { const l = HAUS[h].r.flatMap(r => r[3]).m
  HAUS.unterkunft.r.forEach(r => { if (r[1] === 'bett') r[3] = r[3].map(d => OBJ[d].a === 'mensch' && r === HAUS.unterkunft.r[2] ? (OBJ[d].a = 'schlaf', d) : d); });
  OBJ.forEach(o => { const m = /^(.*): (\d+ Person(?:en)?) ohne eingetragene Fahrt$/.exec(o.n); if (m) { o.g = o.k.replace(/^(Mo|Di|Mi|Do|Fr|Sa|So) · /, '') || o.g; o.n = m[1]; o.k = (/^(Mo|Di|Mi|Do|Fr|Sa|So) · /.exec(o.k) || [''])[0] + m[2] + ' ohne Fahrt'; } });
  HAUS.baustelle.a = HAUS.baustelle.a.replace(/^([^.:]+?)(, ([^.,:]+))?\.$/, (_, a, b, c) => b ? a + ' und ' + c + ' können diese Woche nicht wie geplant arbeiten.' : a + ' kann diese Woche nicht wie geplant arbeiten.'); HAUS.baustelle.offen = 1; HAUS.baustelle.ein = 'einsatzleitung'; HAUS.baustelle.aus = 'berichte';
 +/* Fehlt eine Quelle, sagt es das Haus oben selbst: Was offen ist, kann mehr sein */
 +for (const h in HAUS) { const H = HAUS[h], q = H.ng || [], leer = H.r.every(r => !r[3].length); if ((q.length || H.r.some(r => r[9])) && !/nicht gelesen|Was gelesen ist/i.test(H.a)) H.a = (leer ? '' : H.a.replace(/[^.!?]$/, '$&.') + ' ') + (q.length ? 'Nicht gelesen: ' + q.join(' und ') + '.' : 'Ein Teil ist nicht gelesen.'); }
  /* Lohn: nur sichtbar */
- HAUS.lohn = { n: 'Lohnbuchhaltung', q: 'Bleibt außen: sichtbar, nie gespielt, nie einstellbar.', o: 'prof.lohn', ein: 'berichte', aus: 'berichte', a: 'Der Zwilling liest hier keine Beträge und stellt nichts ein.', r: [zim('Stunden kommen an', 'postfach', 'Freigegebene Stunden kommen hier an.', [neu('blatt', 'Freigegeben: ' + DATEN.bahn[5][2].length + ' von ' + DATEN.bahn[0].reduce((n, r) => n + r.length, 0) + ' Schichten', 'KW ' + KWH, 'w', { k: DATEN.bahn[5][2].length + ' von ' + DATEN.bahn[0].reduce((n, r) => n + r.length, 0) })]), zim('Lohnberechnung', 'geschlossen', 'Geschlossen. Der Zwilling liest keine Lohnabrechnung und ändert nichts.', [], 'Dieser Raum bleibt zu.'), zim('Rückfrage', 'schalter', 'Nur eine Frage zu Stunden, nie ein Betrag.', [], 'Heute ist keine Rückfrage gelesen.')] }; HAUS.lohn.r[1][5] = 1;
+ HAUS.lohn = { n: 'Lohnbuchhaltung', q: 'Bleibt außen: sichtbar, nie gespielt, nie einstellbar.', o: 'prof.lohn', ein: 'berichte', aus: 'berichte', a: 'Der Zwilling liest hier keine Beträge und stellt nichts ein.', r: [zim('Stunden kommen an', 'postfach', 'Freigegebene Stunden kommen hier an.', [neu('blatt', 'Freigegeben: ' + FREIT + (/^nicht/.test(FREIT) ? '' : ' Schichten'), 'KW ' + KWH, 'w', { k: FREIT })]), zim('Lohnberechnung', 'geschlossen', 'Geschlossen. Der Zwilling liest keine Lohnabrechnung und ändert nichts.', [], 'Dieser Raum bleibt zu.'), zim('Rückfrage', 'schalter', 'Nur eine Frage zu Stunden, nie ein Betrag.', [], 'Heute ist keine Rückfrage gelesen.')] }; HAUS.lohn.r[1][5] = 1;
  /* Der Zwilling: Probe und Gedächtnis zeigen, was die Motoren wirklich gerechnet haben */

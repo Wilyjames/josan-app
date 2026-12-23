@@ -1,4 +1,4 @@
-EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ 46661506072 · **h95 en ligne : V1 et V2 confirmés dans l'app même ; correctif prêt : `prets/ABNAHME3-seite-h95.patch`** · M3 : `prets/ABNAHME3-M3-seite.patch` · h96 : Handgriffe rejoués sur la réunion d'essai, en cours
+EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ 46661506072 · **h95 en ligne : V1 et V2 confirmés dans l'app même ; corrigés dans la page du bus à 04:22, à remettre en ligne** · M3 et E1 : `prets/ABNAHME3-M3-seite.patch`, `ABNAHME3-E1-h95.patch` · h96 : Handgriffe rejoués sur la réunion d'essai, en cours
 
 # h95 EN LIGNE, jouée dans son app (23.12.2026, 04:20)
 
@@ -13,10 +13,11 @@ Branche mise en ligne (6644c4b4d23), sa page (code 20c5b6b5), vraie connexion di
 Aux quatre tailles : la page s'ouvre en moins d'une seconde, le plein écran s'ouvre et se ferme, « ‹ JOSAN » ramène à l'app, 0 erreur, aucun réseau étranger.
 **En attendant le correctif : sur téléphone et tablette, ne pas utiliser le plein écran.** Sans lui, tout s'atteint.
 
-**À poser (COORD2 / C4-PLAN-WIRTSCHAFT)**, deux fichiers séparés, à la racine :
-- `git apply …/prets/ABNAHME3-seite-h95.patch` : V1 et V2, `stil-voll.css` seul. Bon seul, après K8, et après K9.
-- `git apply …/prets/ABNAHME3-M3-seite.patch` : M3, `echt.js` seul, deux lignes. La maison ajoute ce qui manque : « An 4 Stellen geht es nicht weiter, 5 warten. Nicht gelesen: Konten. ». M3 vert ; dans l'exemplaire, 7 phrases changées sur 299. Va avec la partie `echt.js` de K9.
-- `K9-seite-h95.patch` ne s'applique plus entier : `teile/b2-werte.js` a changé à 03:42.
+**V1 et V2 : posés par COORD2 dans la page du bus (2cd18d6d685, 04:22)**, mes deux épreuves y sont vertes. Mon correctif, inutile maintenant, est retiré du bus. La version en ligne garde le défaut jusqu'à la prochaine mise en ligne.
+
+**À poser encore (COORD2)**, à la racine, sur la page de 04:22 :
+- `git apply …/prets/ABNAHME3-M3-seite.patch` : M3, `echt.js` seul, refait sur cette base. La maison ajoute ce qui manque : « An 4 Stellen geht es nicht weiter, 5 warten. Nicht gelesen: Konten. ». Épreuve verte.
+- `git apply …/prets/ABNAHME3-E1-h95.patch` : E1, `teile/d3-act.js` seul. « Das machst du in der App, im Bildschirm „Wochenplan“. Von hier aus öffnet er sich nicht. » L'écran est nommé pour les 72 sortes de Handgriff de l'exemplaire, d'après la table de l'app (`direkt/gesten/tabelle.js`). Ne se voit que si la page n'a pas reçu les gestes : en h96, `gesten.js` répond avant.
 
 **Ce que la direction voit d'autre de faux en ligne**
 - **E1, trompe : aucun Handgriff n'agit.** La fenêtre dit « In der App öffnet sich hier der Bildschirm … Danach ändern sich Gebäude, Wege und Zahlen von allein », alors qu'on est dans l'app et que rien ne s'ouvre. Le programme en ligne n'a pas encore `gesten.js` ; la page de h96 l'a.
