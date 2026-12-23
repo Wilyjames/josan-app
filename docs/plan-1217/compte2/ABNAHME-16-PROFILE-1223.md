@@ -91,3 +91,25 @@ Même script, 44 fonctions d'avant plus la nouvelle `planspiel_freigabe_setzen`,
 - `zwilling_bereich_stopp_setzen` : Administrator et Geschäftsführung, décision de COORD2 ; la phrase du refus ne nomme que la Geschäftsführung.
 - `zwilling_f2b_zurueck` : « ALLE » dans le premier relevé était une erreur de mon script : la fonction répond par un refus (42501) au lieu de lever une erreur.
 Pas encore vu : l'écran « Wer darf was? », l'effet chez la personne sans recharger, la trace, Rückgängig, la clé éteinte.
+
+---
+# Suite, 17:40 : les quatre droits, c2/rollen16-1223 48027e975cd (clé planspiel:rechte_1223 allumée)
+**BON.** App et base d'essai, données inventées.
+
+| Point | Vu |
+|---|---|
+| Serveur, 47 fonctions × 16 comptes | Soll, Abläufe, Motoren, Selbstständigkeit, Schutz, Stufe 5 : Administrator seul |
+| Arrêter un Bereich | Geschäftsführung et Administrator |
+| Pause du réseau (`netz_pause_fragt_setzen`) | Administrator seul ; décision à confirmer par COORD2 |
+| Fristen, Katalog, Träger, Vertretung, Szenarien | Administrator, Geschäftsführung, Einsatzleitung |
+| Écran « Planspiel: Wer darf was? » | 16 lignes, trois interrupteurs, « Tiefe Einstellungen: Nur Administrator » ; 1440 et 390 propres |
+| Effet chez la personne | le Fuhrpark, page ouverte, reçoit « Simulieren » sans recharger ; trace et « Rückgängig » marchent |
+| Fermé aux autres | Geschäftsführung, Einsatzleitung et Fuhrpark arrivent sur « Lage » |
+
+À remesurer : l'effet a mis 9 s, puis 27 s, sur une machine chargée. Pas vu : la clé éteinte ; ce que le Fuhrpark peut réellement faire avec le droit.
+
+# Boutons de h97c 3fa9753750d
+Geschäftsführung 1440 : 934 boutons, 0 mort, 0 erreur. Les autres suivent.
+
+# Störungen, c2/stufe4-1223
+191f17300cb : BON (Gespräch, Notfall), 9 cas sur 9. 067276bab9a : 28 sur 29, pas encore bon ; un Notfall jamais lu se ferme si le bureau écrit autre chose à la personne.

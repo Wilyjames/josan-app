@@ -57,3 +57,37 @@ Branche `c2/einstellen-1223`, base `reprise/c2-h96h-1223` @ c0a636e28fb. Je n'ai
 - **C1 @ 118e6efdc11** : 20261223150600 (la garde des documents signés demande `app_state_ma_sitzung()`, par une fonction intermédiaire car elle est fermée aux comptes), puis 150700 (la ligne `mitarbeiter`, `ln.sakra_aendern`, seulement si `ma:schutz_kontoart` est `an`). Inverses prêts. Banc 8/8. Ensuite, ne plus éteindre `ma:schutz_kontoart`.
 - **Page @ 269060174f8** : lits, heures de contrat, TÜV, Nachweise expirés, postes sans prix ; nombre, effet, qui saisit, liste, bouton. Bouton mort « Fuhrpark öffnen » réparé. Navigateur : 44 contrôles verts.
 - **Cloches du Fuhrpark @ 017300070ee** : une seule avec le nombre, puis une par cas neuf.
+
+## La preuve : chaque réglage agit (soir)
+**4 441 réglages, un par un** : changer la valeur, relire le résultat, remettre l'ancienne, relire. Mesuré sur h97b (`bd60144d1ef`) avec toutes les migrations, dans une base d'essai. Liste pour le Chef : `prets/JOSAN-Einstellungen.xlsx`.
+
+| Résultat | Nombre |
+|---|---|
+| agit | 4 202 |
+| réparé, attend sa clé | 44 (42 objectifs de profil, 2 règles de Projektierung) |
+| n'agit que si l'autopilote est éteint, voulu depuis le 14.12 | 1 |
+| fixe : la valeur se voit, elle ne se change pas là | 153 |
+| paie : seulement listés | 41 |
+
+- **À savoir** : pour une partie des lignes, la preuve montre que la valeur exacte est lue par le calcul, pas un résultat chiffré. La colonne « Nachweis » le dit.
+- **La colonne « Heute » montre le standard de l'app.** Pour les vraies valeurs : `scripts/c2-einstellen-1223/heute-lesen.sql` (un SELECT, aucun nom), puis `sh scripts/c2-einstellen-1223/messen.sh <dossier> heute.json`.
+- Tout rejouer : la même commande, environ 12 minutes.
+
+| Réparation | Sha | Migration | Clé | Allumer ? |
+|---|---|---|---|---|
+| L'objectif d'un profil décide « erreicht » ou « Abweichung » | ad08c1e56d6 | aucune | `fix:profilziel_wirkt_1223` | oui |
+| Projektierung : deux règles de la maison n'étaient lues par aucun calcul ; une troisième dit maintenant qu'elle n'agit pas | 79be418085f | aucune | `fix:hausregeln_wirken_1223` | oui |
+| « Rückgängig » d'une Stufe rend la valeur du Bereich au lieu d'en fixer une | 217473cd46f | 20261223150800 + inverse | `fix:stufe_loesen_1223` | oui, après la pose |
+
+Tête : `ff6f059e3a1`, avec h97b déjà fusionnée. Conflits : `wirkung.js` (les deux imports), `fichenIndex.json` et `schalterManifest.json` (refaits par leurs scripts).
+
+**Constat, pas réparé** : 635 lignes « Meldung » montrent la Stufe 1 alors que le serveur en permet jusqu'à 4 ; 49 montrent 4 et agissent à 2. L'affichage et l'effet ne lisent pas la même règle.
+
+## La liste « Fehlende Daten » revient dans l'app : `efc3af258f2`
+- Clé `stammdaten:liste_einlesen_1223`, éteinte. À allumer quand le Chef a rendu la liste. Aucune migration.
+- Fichier choisi, « Das ändert sich », un Ja par feuille, « Rückgängig ». Tout s'écrit par les fonctions qui existent.
+- Jamais seul : un départ, un contrat déjà posé et différent, l'archivage d'une Baustelle.
+- `probe.bett` et `probe.wechsel` vont dans les Standardwerte (20261223150400 posée d'abord).
+- « Rückgängig » remet la date d'un Nachweis, pas son contrôle : il faut contrôler de nouveau.
+- Tests : fichier d'essai inventé, 9 épreuves, UTC et Berlin, vrai navigateur (1440 et 390, clair et sombre). Pas fait : le vrai fichier, la vraie base, l'app montée.
+- Rouges déjà sur h97b seul (bd60144d1ef) : 11 dans `planspiel1215/host` et `zwillingRegler`, 6 dans `e2-stammdaten-gleiches-dom`, `e1-msgs`, `e1-maplan`, `k1676` ②, `rev-verlauf-n26`.

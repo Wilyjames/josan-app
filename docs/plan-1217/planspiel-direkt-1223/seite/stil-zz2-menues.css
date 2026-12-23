@@ -323,3 +323,12 @@
 .rs{font-weight:650;font-variant-numeric:tabular-nums}#schnitt .leer small,.leerz small{display:block;margin-top:4px;font-size:12.5px;line-height:18px;color:var(--txt2)}
 .sl path{stroke:#ffffff66;stroke-width:.9;pointer-events:none}
 @media(max-width:740px){#schnitt .leer{width:auto;max-width:270px;padding:10px 14px;font-size:13px;line-height:18px}}
+/* „In Stunden“ am schmalen Telefon: der Bahnhof steht über seinen fünf Zahlen, nichts ragt hinaus */
+@media(max-width:389px){
+#fenster .breit .std7,#fenster .breit .std7 :is(thead,tbody){display:block}
+#fenster .breit .std7 tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--haar);padding:var(--a2) 0}
+#fenster .breit .std7 :is(thead tr,tr.klein){border:0;padding:0}
+#fenster .breit .std7 tr :is(td,th){border:0;padding:2px 0;text-align:right}
+#fenster .breit .std7 tr :is(td,th):first-child{grid-column:1/-1;text-align:left;font-size:14px}
+#fenster .breit .std7 tr.klein td:first-child{font-size:12.5px;color:var(--txt3);padding:0 0 var(--a2)}
+}

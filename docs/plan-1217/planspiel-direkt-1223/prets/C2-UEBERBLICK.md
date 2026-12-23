@@ -115,3 +115,26 @@ Aucun nouvel échec causé par l'Überblick. 04, 07, 09, 14, 20, 22b, 24 et 26 o
 - `tempo-klick.mjs` ouvre la maison par commande et non par clic : il compte donc tout le dessin d'un coup, alors qu'au téléphone un vrai tape montre d'abord le nom et les pièces.
 - Essayé, sans gain, pas gardé : grouper les mesures de la feuille du téléphone (`blatt.js`), remettre la Tafel en haut avant de la remplir, retirer les règles `:has()`.
 - Pas atteint : premier dessin au téléphone, 1,35 à 1,70 s (médiane 1,5) pour 1,2 s voulu. Environ 45 % est du travail du navigateur hors du programme ; le reste est réparti, sans gros morceau : déballer les données 170 ms, dessiner deux fois 325 ms. Le deuxième dessin vient du calcul de la semaine, qui finit avant que la page se montre.
+
+## Après la relecture de C2-PLAN-ABNAHME (page gelée, 17:00)
+
+- **Ce qui bloque une Schicht passe devant** dans « Zuerst bei dir », dans le titre et sous le bouton : SEITE l'a fait en même temps que moi (3caa3728204). Sa version, déjà en ligne, est gardée ; la mienne est retirée.
+- **« 1 von 14 » au lieu de « 6 von 14 »** : les flèches suivent maintenant toujours l'ordre de la liste. Avant, sans `lage` de l'app, elles gardaient l'ancien ordre.
+- **Téléphone** : le cas le plus pressant est écrit avec son nom et son heure dès l'ouverture (Leitung et Einsatzleitung ; les autres profils l'ont déjà dans le titre).
+- **Trouvé en route, réparé** : le filtre « Wer ist dran? » ne s'ouvrait plus du tout depuis l'arrivée de `uebung.js`, qui utilise la même commande `uebW`. La mienne s'appelle maintenant `uebWahl`. J'ai cherché les autres commandes portant deux fois le même nom : aucune autre.
+- La barre grise vide du Fuhrpark ne se voit plus dans la page actuelle (1440, deux jeux de données). Je ne l'ai pas reproduite ; elle est à revoir dans l'app avec un profil « Nur ansehen ».
+- Essais, données inventées `muster/` et `muster-bew/`, 1440 et 390 : test-28 484, 487, 453, 456 sur autant ; test-37 79 et 71 sur autant, après réunion avec la version de SEITE. Avant cette réunion, à 1440, 02, 08, 20 et 22b donnent le même résultat avant et après.
+
+## Les nombres de la première page s'accordent (COORD2, 17:13)
+
+- **« Ohne Auto oder Fahrer: 1 Schicht, 0 Std. »** à côté de « Ja, jede Schicht ist machbar » : la case comptait toute la semaine, même les Schichten déjà finies ; le moteur 2 ne regarde que la suite. Les quatre cases « Ohne … » ne comptent plus que ce qui court ou vient (« ab jetzt in KW 52 »). Le 0 : la page additionnait des heures absentes comme des zéros. Elle écrit maintenant « Stunden nicht eingetragen ». Je n'ai pas vu la Schicht de l'app d'essai elle-même.
+- **Une phrase relie les nombres** : « 8 Fälle betreffen dich: Bei 4 bist du dran, bei 4 andere. Dazu 15 Einträge in deinem Haus. » Le 8 est « Deine Fälle », le 4 est « Du bist dran », le 15 est la somme des lignes du Haus sous « Zuerst bei dir ». Je n'écris pas « haben Zeit » : la page ne le sait pas.
+- **Bester Vorschlag** (C2-PLAN-ABNAHME) : pour un cas de voiture, l'autre voiture est nommée d'abord, puis la personne (« XX-UE 107 fährt stattdessen, … springt ein »). Un TÜV abgelaufen sans autre voiture ne s'appelle plus « Vorschlag ».
+- `abnahme/test-49-ein-bild.mjs`, 16 profils (tous sauf Lohn, qui n'a pas de cas) : 84/84 en 1440 et 390, sur `muster/` et `muster-bew/`. test-28 : 485, 488, 454, 457 sur autant.
+- **Reste ouvert** : la ligne du moteur 2 elle-même. Son « Ja » ne regarde toujours pas les Schichten arrêtées par une voiture, un lit ou du matériel. Proposée à C2-MOTOREN-VORNE, dont c'est le fichier. Les deux jeux d'essai ne montrent pas ce « Ja » : le point N4 de test-49 passe donc sans l'avoir vraiment éprouvé.
+
+## Chaque maison à chacun des neuf instants (liste G, n° 26)
+
+- `abnahme/test-50-neun-uhrzeiten.mjs` : 127 bâtiments × 9 instants (21:39 à 06:02) × 2 issues de la Probe (personne ne peut venir ; le remplaçant arrive). 18/18 en 1440 et 390, sur `muster-bew/`, données inventées. Chaque vue a son dessin, l'heure de la Probe, la bonne pièce ouverte ; aucune ne revient en arrière, rien ne déborde.
+- Trouvé et corrigé (`bezug.js`, une ligne) : quand l'absence est déjà dans l'app, on lisait « 0 Std. bleiben bis dahin in Gefahr » et « 0 Std. sind verloren » pour une Schicht de 22 Std. 30 Min. La phrase prenait le changement de la semaine au lieu des heures de la Schicht.
+- Hors de mon lot, vu avec `muster-bew/` : test-27-proben 14/15 (l'objectif 50 % reste « verfehlt » parce que ces données n'atteignent que 38,9 % ; c'est l'essai qui suppose d'autres nombres) ; test-12-bezug s'arrête sur un bouton qui n'existe pas dans ces données (`bezugH:km:mittel`). Pas corrigés.

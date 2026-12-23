@@ -95,10 +95,15 @@ INFO-STANDARD : Rentabilität, Monat, Eingegangen, Kosten-Zuordnung et loupe, de
 ## MANQUE, trouvés et pas encore corrigés
 | Écran | Défaut |
 |---|---|
-| Rentabilität | deux montants par Baustelle : le Zwilling jusqu'à aujourd'hui, le tableau avec les Schichten planifiées |
 | Lohn-Grundlage, papier | la file « Lohn-Freigabe » s'imprime derrière le tableau |
 
-Total : 62 trouvés, 60 corrigés, 2 restants.
+| LN, PDF | « Text läuft über » sans dire quel champ |
+
+Lot 8 (détail : `prets/A6-LOT8-AUSGABEN.md`) : 11 trouvés, 10 corrigés.
+
+Lot 9 (détail : `prets/A6-LOT9-RENTABILITAET-NOMS.md`) : les deux montants de la Rentabilität ont deux noms.
+
+Total : 73 trouvés, 71 corrigés, 2 restants.
 
 ## Pour d'autres fenêtres
 - **MA-TELEFON** : la recherche du Mitarbeiter ne trouve ni « Lohn », ni « Urlaub », ni « Einstellungen » ; une Baustelle y donne une longue liste de Schichten répétées.
@@ -108,7 +113,7 @@ Total : 62 trouvés, 60 corrigés, 2 restants.
 - **P7-LOHN** : `n91-euro-in-den-texten` est rouge sur la tête : `src/modules/lohn/bueroNachweisPdf.js:46` compose « € » à la main.
 
 ## Pas encore regardé
-Team & Rollen avec de vrais comptes (le banc n'a pas ce service) ; impression ; vitesse ; les profils Lohn, Kraftstoff, Fuhrpark, Material, Unterkunft et QM ; un vrai téléphone.
+Team & Rollen avec de vrais comptes (le banc n'a pas ce service) ; vitesse ; un vrai téléphone. Material, Unterkunft et QM : premier écran ouvert et lu, pas chaque bouton.
 
 
 ## Prüfassistent (ordre COORD4 de 12:05Z) · sha 81b290ef3f8

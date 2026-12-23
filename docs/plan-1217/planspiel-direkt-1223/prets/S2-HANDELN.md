@@ -1,3 +1,44 @@
+# PRÊT · S2-HANDELN · lot 15, plus de faux « nichts », et ce qui compte dit avant le oui (23.12.2026)
+
+- Branche `c4/smart-josan-handeln-1223`, sha `2a6d205c14a`. `c4/app-gesamt-1223` @ 2a344601f4a y est réunie.
+- **Une migration neuve à poser par COORD2 : `20261223306000_josan_ohne_konto_1223.sql`** (lecture seule, retour dans `supabase/rollback/`, essayée sur PGlite, jamais posée). `20261223305000` attend toujours aussi. Aucune clé neuve, rien allumé.
+
+## Les quatre restes d'ABNAHME-2
+| Point | Cause | Maintenant |
+|---|---|---|
+| « wartet nichts auf die Geschäftsführung » | Josan ne comptait que les décisions au nom de la Geschäftsführung. **Elle-même lisait « nichts »** avec 3 à l'écran | Geschäftsführung : 3 et 3, la même liste. QM : « Was auf die Geschäftsführung wartet, siehst du mit deinem Profil nicht vollständig », et qui le voit |
+| « für 200 zulässig » sans Nachweis | texte du moteur repris tel quel | la raison seule. Corrigé dans Josan, pas besoin de patch pour `seite/` |
+| « ohne Konto » dit après le oui | Josan lisait une autre règle que l'envoi, réservée au droit du plan | les 8 personnes sur 9 nommées avant le oui, aussi chez Lohn. Sans la migration : comme hier |
+| Tausch « SO NICHT MÖGLICH » pendant le contrôle | pas d'état « en cours » | « wird geprüft », aussi pour les messages et les demandes |
+
+## La même forme ailleurs
+- « Welche Anträge sind offen? » : QM ne lit plus « kein Antrag » quand des Arten lui sont cachées.
+- Écran « Entscheidungen » : QM l'ouvre sur « Meine » ; il lisait « Nichts wartet … » avec « Alle 1 » au-dessus. Maintenant « Hier steht nichts. Unter „Alle“: 1 ».
+
+## INFO-STANDARD (partagé avec S1)
+| Question | Avant | Après |
+|---|---|---|
+| Entscheidungen | texte seul | cause, Frist, kritisch, qui |
+| Anträge | nom et dates | « steht an 3 Tagen noch im Wochenplan », « wartet seit 1 Tag » |
+| Führerscheine | « bis 04.01.2027 » | et « nächste Schicht 23.12.2026, Testdorf BÜ » |
+| Tankanfragen | date | et l'attente en jours |
+| Abweichungen | état | et pourquoi c'est encore ouvert |
+| Baustellen, Nächte d'une personne | un nombre | et la période d'avant, seulement si elle est chargée en entier |
+
+## Autres textes
+Verlauf : « Anlass: LN fehlt » au lieu de « View: ln · Regel: … · Quelle: src/… » (tout reste dans les données et dans la recherche). Dans le même fichier, une écriture que les iPhone avant iOS 16.4 refusent (lookbehind) est retirée.
+
+## Preuves
+- `scripts/josan-handeln-1223/liste-gleich.mjs` à 360 (chefin, qm) et `vor-dem-ja.mjs` à 1440 (chefin, lohn) : 0 rouge sur l'état réuni. `app-bank.mjs --teil rest`, 1440 : 50 contrôles verts, joué avant la réunion avec app-gesamt.
+- 8539 tests voisins verts, juste avant les deux derniers commits d'app-gesamt. Un rouge, déjà là sans moi : `k1676` ② (« Freigabe abgelehnt »).
+
+## Pas fait, ou vu et pas à moi
+- **Administrator : 5 ou 104 décisions selon ce qui est déjà chargé**, chez Josan comme à l'écran. C'est le nombre instable connu (S5 / Z0).
+- « Wie viele Stunden sind diese Woche geplant? » : la ville répond d'abord, sans la semaine d'avant.
+- `ersatz-gleich.mjs` toujours à 360 seulement. Sombre et 768 pas rejoués pour ce lot.
+
+---
+
 # PRÊT · S2-HANDELN · lot 14, une seule Ersatzliste (325 BÜP), 11 h et 60 h dits, textes (23.12.2026)
 
 - Branche `c4/smart-josan-handeln-1223`, sha `145d03e4cbb`. La tête `c4/zwilling-smart-tete-1223` @ 1592b2542ac y est réunie.

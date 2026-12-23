@@ -1,0 +1,96 @@
+/* ---------- Josan antwortet in der Stadt (Zeile 15, Compte 2, C2-ANTWORTEN, 23.12.2026) ----------
+   Die Frage bleibt hier: Die Antwort steht im selben Fenster, mit Herkunft und Uhrzeit, und jeder Knopf öffnet die richtige Stelle.
+   Zuerst die Zahlen, die die Stadt selbst zeigt (UEBER.kz, Bahnhöfe, Stand der Lesung): derselbe Text wie auf der Tafel, nie eine zweite Rechnung.
+   Dann Josan in der App, mit der Lesung, die hier zu sehen ist (app: planspielFassung/josanStadt/vertrag.js). Weiß es keiner, öffnet sich der Assistent wie bisher (josan.js#schicken).
+   Ohne die Marke der App (Schalter planspiel:josan_antwort_1223 aus) bleibt alles, wie es war. Nichts wird geschrieben. */
+const JOSANHIER = (() => {
+  const MARKE = 'josan-planspiel-josan-an', FRAGE = 'josan-hier', STAND = 'josan-hier-stand', GEDULD = 1500, RECHNET = 60000;
+  const da = () => { try { return parent !== window && parent.location.origin === location.origin && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
+  const rein = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const gross = t => String(t).charAt(0).toUpperCase() + String(t).slice(1);
+  const flach = t => String(t || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const zeit = iso => { const d = new Date(iso || NaN); if (isNaN(d)) return ''; const t = Object.fromEntries(new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).formatToParts(d).map(p => [p.type, p.value])); return `${t.day}.${t.month}.${t.year}, ${t.hour}:${t.minute} Uhr`; };
+  let NR = 0, Z = null, uhr = 0, GAB = null;   /* Z = was gerade im Fenster steht: { frage, stand: 'liest' | 'da', a } */
+
+  /* ---------- Was die Stadt selbst weiß ---------- */
+  const kz = k => () => { const q = UEBER.kz(k); return q ? { titel: `${q.t}: ${q.w.replace(/\.$/, '')}.`, html: `<p>${gross(q.u).replace(/[.\s]+$/, '')}.</p>`, knoepfe: q.v && q.v.some(v => v.l.length) ? [{ text: 'Alle Schichten dazu', tun: `uebK:${k}:0` }] : [], quelle: 'Die Woche in Zahlen, auf der Tafel dieser Stadt' } : null; };
+  /* „Was brennt?“ ist die Liste der Tafel: dieselbe Reihenfolge, dieselben Worte, dieselben Stunden */
+  const brennt = () => {
+    if (UNGELESEN.has('faelle')) return { titel: `Die Fälle sind ${NGW}. Was heute brennt, ist deshalb nicht bekannt.`, quelle: 'die Fälle dieser Stadt' };
+    const o = UEBER.ordne(faelle()); if (!o.length) return { titel: 'Bei dir ist gerade kein Fall offen.', quelle: 'die Fälle dieser Stadt' };
+    const n = o.filter(q => q.st < 2).length, z = o.slice(0, 5), hs = v => (v ? komma(v) + ' Std.' : ''), wann = n === 1 ? '1 davon jetzt oder bis morgen' : n ? `${n} davon jetzt oder bis morgen` : 'keiner davon bis morgen';
+    return { titel: `${zahl(o.length, 'Fall ist', 'Fälle sind')} offen, ${wann}. Zuerst: ${KLAR.titel(o[0].f)}.`, html: `<div class="liste">${z.map(({ f }) => `<button class="zeile folge" data-do="josanZu:${f.id}"><i class="pkt" style="color:${f.z === 'x' ? C.rot : C.gelb}"></i><strong>${KLAR.titel(f)}<small>${gross(UEBER.zeit(f))}</small><small>${gross(UEBER.folge(f))} · dran: ${(f.f.lage || {}).wer || f.wer}</small></strong><span class="st">${hs(UEBER.stunden(f))}${ico('next')}</span></button>`).join('')}</div>${o.length > z.length ? `<p class="kleinp">Dazu ${o.length - z.length === 1 ? 'ein weiterer Fall' : o.length - z.length + ' weitere Fälle'} auf der Tafel.</p>` : ''}`, quelle: 'die offenen Fälle auf der Tafel dieser Stadt' };
+  };
+  /* Eine Kachel des Überblicks: ihr Name, ihre Zahl, ihre ersten Einträge; der Knopf öffnet ihre ganze Liste */
+  const kachel = (k, rx, name) => () => {
+    const v = UEBER.ansicht(k), i = Math.max(0, rx ? v.findIndex(q => rx.test(q.n)) : 0), a = v[i]; if (!a || (rx && !rx.test(a.n))) return null; const n = UEBER.wieviel(a), was = name || a.n;
+    if (n == null) return { titel: `${was}: ${NGW}.`, html: a.warum ? `<p>${a.warum}</p>` : '', quelle: 'der Überblick dieser Stadt' };
+    const l = (a.l || []).slice(0, 5), rest = v.filter((q, j) => j !== i && UEBER.wieviel(q) != null).map(q => `${q.n}: ${UEBER.wieviel(q)}`).join(', ');
+    return { titel: `${was}: ${n || 'keine'}${a.von ? ' ' + a.von : ''}.`, html: (l.length ? `<div class="jol">${l.map(q => `<p><b>${KLAR.fkt(q.t)}</b>${q.u ? `<small>${KLAR.fkt(q.u)}</small>` : ''}</p>`).join('')}</div>` : '') + (n > l.length && l.length ? `<p class="kleinp">Dazu ${n - l.length} weitere.</p>` : '') + (rest ? `<p class="kleinp">${rest}.</p>` : ''), knoepfe: n ? [{ text: 'Ganze Liste ansehen', tun: `ueb:${k}:${i}` }] : [], quelle: 'der Überblick dieser Stadt' };
+  };
+  const gare = nr => () => bahnhofA('g' + nr);
+  const EIGEN = [
+    [/^welche baustellen (sind|laufen|arbeiten)( heute| gerade)*( aktiv)?$|^wo (wird|arbeiten wir) heute( gearbeitet)?$/, kachel('orte', null, 'Baustellen heute')],
+    [/^welche schichten sind( diese woche| noch)* (unbesetzt|nicht besetzt|offen besetzt)$/, gare(2)],
+    [/^welche schichten sind( diese woche| noch)* nicht bestatigt$/, gare(3)],
+    [/^welche ist zeiten (sind|fehlen)( noch)?( offen)?$/, gare(4)],
+    [/^(wie viele|welche) (leistungsnachweise|ln) fehlen( noch| uns| diese woche)*$/, kachel('ln', null, 'Fehlende Leistungsnachweise dieser Woche')],
+    [/^welche (scheine|nachweise|dokumente|unterlagen) (sind (abgelaufen|ungultig|zu klaren)|fehlen)$/, kachel('papier', null, 'Nachweise zu klären')],
+    [/^welche (scheine|nachweise|dokumente|unterlagen) laufen (bald |demnachst )?ab$/, kachel('papier', /Frist/, 'Nachweise mit Frist')],
+    [/^was ist (im|beim|in der) (qm|qualitatsmanagement) offen$/, kachel('qm', null, 'Meldungen zu prüfen')],
+    [/^(welche|wie viele) fahrzeuge sind( heute| gerade)* unterwegs$|^wer fahrt( heute)? welches (fahrzeug|auto)$/, kachel('autos', null, 'Fahrzeuge unterwegs')],
+    [/^wer hat( fur den plan)?( noch)? keine? (unterkunft|bett)$|^wer braucht( noch)? (eine unterkunft|ein bett)$/, kachel('betten', /gebraucht/, 'Personen, die noch ein Bett brauchen')],
+    [/^(wie viele )?(kraftstoff|tank) ?anfragen (sind|warten)( noch)?( offen)?$/, kachel('tank', null, 'Offene Tankanfragen')],
+    [/^(was|wo) brennt( es)?( heute| jetzt| gerade| diese woche| bei uns| bei mir| am meisten| im plan)*$|^was ist( heute| jetzt| gerade)*( am)? (dringend|dringendsten|kritisch|wichtigsten)$|^was droht( heute| uns| diese woche)*$|^(welche|wie viele) falle sind( heute| gerade| jetzt| noch)* (offen|dringend)$|^gibt es( heute| gerade)*( probleme| etwas dringendes)$|^was (muss|soll) (ich|man) (heute |jetzt )?zuerst (tun|machen|losen)$/, brennt],
+    [/^(wie viele|welche) (stunden|schichten) (fehlen|sind (noch )?offen)( uns)?( noch)?( diese woche| bis sonntag)?$|^wie gross ist (die|unsere) (netto ?)?lucke( diese woche| noch)?$|^was bleibt (noch )?offen$/, kz('luecke')],
+    [/^(welche|was fur) (bedingungen|grunde|ursachen) (blockieren|halten|kosten)( uns)?( die)?( meisten)? ?(stunden|schichten)?( auf)?$|^was (blockiert|bremst|halt)( uns)?( am meisten)?( auf)?( diese woche)?$|^woran (hangt|liegt|hakt)( es)?( am meisten| gerade)*$|^warum fehlen( uns)?( so viele)? stunden$|^was ist (die|unsere) (grosste|haupt) ?(ursache|blockade|bremse)( diese woche)?$/, kz('blockade')],
+    [/^wie viele stunden (haben wir|sind|wurden)( diese woche| seit montag)? (gearbeitet|geleistet)( worden)?$|^wie viel (wurde|haben wir)( schon| diese woche)* (gearbeitet|geleistet)$|^geplant (und|gegen) (gearbeitet|geleistet)$/, kz('planIst')],
+  ];
+  const bahnhof = n => {
+    const m = /^(?:warum ist (?:der bahnhof )?(.+?) (?:rot|gelb|offen|nicht fertig)|wie steht es (?:mit|bei|um) (?:dem bahnhof )?(.+)|was hakt (?:bei|am bahnhof) (.+))$/.exec(n), w = m && (m[1] || m[2] || m[3]); if (!w) return null;
+    return bahnhofA(Object.keys(BHF).find(k => flach(BHF[k].n) === (w === 'besetzt' ? 'geplant' : w)));
+  };
+  const bahnhofA = k => {
+    if (!k || !BHF[k]) return null; const b = BHF[k], ng = /nicht gelesen/.test(b.x || '');
+    return { titel: b.x.startsWith(b.n) ? b.x : `${b.n}: ${b.x}`, html: !ng && b.g.length ? `<p>Der Grund: ${b.g.map(q => `${KLAR.fkt(q[0])} (${zahl(q[1], 'Schicht', 'Schichten')})`).join(', ')}.</p>` : '', knoepfe: [{ text: `Bahnhof „${b.n}“ ansehen`, tun: 'haus:' + k }], quelle: `${HAUS[k].n}, diese Woche` };
+  };
+  const alter = n => { if (!/^wie (aktuell|frisch|alt) (ist|sind) (der zwilling|die stadt|das planspiel|die daten|die zahlen)$|^(ist|sind) (die stadt|die daten|die zahlen) aktuell$|^von wann (ist|sind) (der stand|die daten|die zahlen)$/.test(n)) return null; const ng = [...UNGELESEN].length; return { titel: `Gelesen um ${UM} Uhr.`, html: ng ? `<p>Nicht alles ist gelesen. Was fehlt, steht im Haus „${HAUS.zwilling.n}“ mit Namen.</p>` : '', knoepfe: [{ text: `„${HAUS.zwilling.n}“ ansehen`, tun: 'haus:zwilling' }], quelle: 'Stand dieser Stadt' }; };
+  const eigene = text => { const n = flach(text); if (!n) return null; try { for (const [rx, f] of EIGEN) if (rx.test(n)) { const a = f(); if (a) return a; } return bahnhof(n) || alter(n); } catch (e) { console.warn('[planspiel] Josan, eigene Antwort: ' + (e && e.message)); return null; } };
+
+  /* ---------- Das Fenster ---------- */
+  const HAUSN = (h, r) => (HAUS[h] ? HAUS[h].n + (r ? ', ' + r : '') : 'diese Stadt');
+  const quelleT = q => (typeof q === 'string' ? q : !q ? 'diese Stadt' : q.art === 'zahl' ? (q.haus ? `Haus „${HAUSN(q.haus, q.raum)}“` : 'die Woche dieser Stadt') : { brennt: 'die offenen Fälle dieser Stadt', einspringen: 'Wochenplan dieser Stadt, gerechnet und nicht ausgeführt', wenn: 'Wochenplan dieser Stadt, gerechnet und nicht ausgeführt', entschieden: 'das Gedächtnis des Zwillings' }[q.art] || 'diese Stadt');
+  const wort = t => rein(KLAR.fkt(t)), p1 = z => `<p>${wort(z)}</p>`;
+  /* Eine Karte zeigt zuerst, wer und womit, und was vorher zu prüfen ist; der Rest klappt auf */
+  const karte = k => { const vorn = k.zeilen.length > 4 ? k.zeilen.filter((z, i) => !i || /^(Wer|Vor dem|Nachweis fehlt)/.test(z) || (/^Fahrzeug/.test(z) && !/kein Wechsel/.test(z))) : k.zeilen, rest = k.zeilen.filter(z => !vorn.includes(z)); return `<article class="joka"><div class="split"><b>${wort(k.name)}</b>${k.zahl ? `<span class="pill">${rein(k.zahl)}</span>` : ''}</div>${vorn.map(p1).join('')}${rest.length ? `<details><summary>${[...new Set(rest.map(z => z.split(':')[0]).filter(t => t.length < 14))].join(', ') || 'Mehr dazu'}</summary>${rest.map(p1).join('')}</details>` : ''}</article>`; };
+  /* Ein Fall und ein Haus heißen hier wie auf der Tafel */
+  const FALLZ = id => FALL.find(f => f.id === id), knopfT = k => { const z = k.ziel || {}, f = z.fall && FALLZ(z.fall); return f ? 'Fall ansehen: ' + KLAR.titel(f) : z.haus && HAUS[z.haus] ? `„${HAUS[z.haus].n}“ ansehen` : wort(k.text); };
+  const titelT = a => { const k = (a.knoepfe || []).find(x => x.ziel && x.ziel.fall), f = k && FALLZ(k.ziel.fall), ti = f && String(f.f.ti || ''); return ti && a.titel.startsWith(ti) ? KLAR.titel(f) + rein(a.titel.slice(ti.length).replace(/^: /, '. ')) : wort(a.titel); };
+  const feld = () => `<div class="josan-feld"><input id="josanText" type="text" maxlength="300" placeholder="Noch eine Frage …" aria-label="Noch eine Frage an Josan" autocomplete="off"><button data-do="josanFrage:eigen">${ico('chat')}Fragen</button></div><p id="josanSagt" role="status"></p>`;
+  function malenF() {
+    const a = Z.a, frage = `<p class="jofr">${rein(Z.frage)}</p>`;
+    if (Z.stand === 'liest') return fenster('Josan', `<div data-jo="liest">${frage}<div class="sprich" role="status">${ico('chat')}<span>Ich schaue in die Stadt …</span></div></div>`);
+    const kn2 = (a.knoepfe || []).map((k, i) => `<button data-do="josanHin:${i}">${ico('next')}<span>${k.tun ? rein(k.text) : knopfT(k)}</span></button>`).join('') + (a.fragen || []).map((k, i) => `<button data-do="josanDu:${i}">${ico('chat')}<span>${rein(k.text)}</span></button>`).join('');
+    fenster('Josan', `<div data-jo="da">${frage}<div class="sprich">${ico('chat')}<span aria-live="polite">${titelT(a)}</span></div>${a.html || ''}${(a.saetze || []).map(p1).join('')}${(a.karten || []).map(karte).join('')}${(a.grenzen || []).map(t => `<p class="hinw">${ico('info')}<span>${wort(t)}</span></p>`).join('')}${kn2 ? `<div class="pl jokn">${kn2}</div>` : ''}<p class="kleinp joq">Quelle: ${rein(quelleT(a.quelle))}. ${a.gelesen ? `${a.alt ? 'Alter Stand' : 'Gelesen'} ${zeit(a.gelesen)}.` : `Stand ${UM} Uhr.`}${a.alt ? ' Die App liest gerade neu.' : ''}</p>${feld()}<div class="pl"><button data-do="josanApp">${sym('chat', C.mint)}<span>Im Assistenten der App weiterfragen</span>${ico('next')}</button></div></div>`);
+    const f = $('fenster'); f.scrollTop = 0;
+  }
+  const zeig = a => { Z = { ...Z, stand: 'da', a }; malenF(); };
+  /** true: Die Stadt kümmert sich um die Frage. `weiter`: der Weg in den Assistenten, wenn hier keiner antworten kann. */
+  function nimm(text, dazu, weiter) {
+    if (!da()) return false; const t = String(text || '').replace(/\s+/g, ' ').trim(); if (!t) return false; clearTimeout(uhr); const nr = ++NR; GAB = () => weiter(t); Z = { frage: t, stand: 'liest', a: null };
+    const e = eigene(t); if (e) { zeig(e); return true; }
+    malenF(); uhr = setTimeout(() => ab(nr), GEDULD); parent.postMessage({ art: FRAGE, nr, text: t, ...dazu }, location.origin); return true;
+  }
+  const ab = nr => { if (nr !== NR) return; clearTimeout(uhr); NR++; const w = GAB; Z = null; w(); };
+  addEventListener('message', e => {
+    const d = e.data; if (parent === window || e.source !== parent || e.origin !== location.origin || !d || d.von !== 'josan-app' || d.art !== STAND || d.nr !== NR || !Z) return;
+    if (!$('fenster').open) { clearTimeout(uhr); NR++; Z = null; return; }   /* das Fenster ist zu: Die Antwort drängt sich nicht auf */
+    clearTimeout(uhr); if (d.stand === 'liest') { uhr = setTimeout(() => ab(d.nr), RECHNET); return; }
+    if (d.stand === 'antwort' && d.antwort && d.antwort.titel) zeig(d.antwort); else ab(d.nr);
+  });
+  ACT.josanHin = n => { const k = Z && Z.a && (Z.a.knoepfe || [])[n]; if (!k) return; if (k.tun) { zuF(); act(k.tun); } else JOSAN.ziel(k.ziel); };
+  ACT.josanZu = (n, v) => { zuF(); act('fallId:' + v); };
+  ACT.josanDu = n => { const k = Z && Z.a && (Z.a.fragen || [])[n]; if (k) JOSAN.schicken(k.frage); };
+  ACT.josanApp = () => { if (GAB) GAB(); };
+  return { da, nimm, eigene, get stand() { return Z; } };
+})();
