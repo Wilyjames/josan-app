@@ -45,11 +45,15 @@ afterAll(async () => { if (db) await db.close(); });
 
 describe("state:verwaltung: Name eines medizinischen Typs", () => {
   it("① ohne die Migration liest ihn jedes der sechzehn Profile", () => { expect(ALLE.length).toBe(16); for (const d of ALLE) expect(J(vor[d].v.dokumentTypen), d).toMatch(LECK); });
+  it("⑦ die Geräte lesen neu: jede Pose hebt die Version um eins, der Wert und das Protokoll bleiben", async () => {
+    const z = async () => (await q("select version::int v, value, (select count(*)::int from public.event_log) l from public.app_state where key = $1", [KEY]))[0];
+    await db.exec("begin"); try { const a = await z(); await db.exec(NEU); const b = await z(); expect([b.v, b.value, b.l]).toEqual([a.v + 1, a.value, a.l]); } finally { await db.exec("rollback"); }
+  });
   it("② mit ihr nur, wer das Recht hat ; alles außer dem Namen bleibt", () => {
-    for (const d of DARF) expect(nach[d], d).toEqual(vor[d]);
+    for (const d of DARF) expect(nach[d].v, d).toEqual(vor[d].v);
     for (const d of OHNE) {
       expect(J(nach[d]), d).not.toMatch(LECK); expect(nach[d].v.dokumentTypen.map((t) => t.name), d).toEqual([MASKE, MASKE, MASKE, "Aufenthaltstitel und Arbeitserlaubnis", "Führerschein"]);
-      const o = (x) => ({ ...x.v, dokumentTypen: x.v.dokumentTypen.map(({ name, ...t }) => t), ...(x.v.dokumentTypenPapierkorb ? { dokumentTypenPapierkorb: x.v.dokumentTypenPapierkorb.map(({ name, ...t }) => t) } : null) }); expect(o(nach[d]), d).toEqual(o(vor[d])); expect(nach[d].n).toBe(vor[d].n);
+      const o = (x) => ({ ...x.v, dokumentTypen: x.v.dokumentTypen.map(({ name, ...t }) => t), ...(x.v.dokumentTypenPapierkorb ? { dokumentTypenPapierkorb: x.v.dokumentTypenPapierkorb.map(({ name, ...t }) => t) } : null) }); expect(o(nach[d]), d).toEqual(o(vor[d])); expect(nach[d].n).toBe(vor[d].n + 2);   // zweimal gespielt
     }
     const m = nach.mitarbeiter.v; expect(m.dokumentTypen.map((t) => t.name)).toEqual(["Bahnarzt-Untersuchung", MASKE, MASKE, "Aufenthaltstitel und Arbeitserlaubnis", "Führerschein"]); expect(m.maDokumente).toEqual(vor.mitarbeiter.v.maDokumente);
   });
