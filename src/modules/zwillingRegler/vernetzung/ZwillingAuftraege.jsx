@@ -6,7 +6,7 @@
 //  ordres « faellig » (délai d'Einspruch passé, ou Ja donné) s'exécutent (faelligeAusfuehren) ; la liste est relue si quelque chose a bougé. Gestes : Vorschlag → Verwerfen ; nach Ja → Ja, ausführen / Nein ; Einspruchsfrist → Einspruch ;
 //  ausgeführt → Rückgängig (si le geste le permet). Heures affichées en heure de Berlin. Textes allemands, aucun nom.
 // ============================================================
-import { useEffect, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { linkAdresse } from "../../../lib/navigation/adresse.js";
+import { useEffect, useState } from "react"; import { linkAdresse } from "../../../lib/navigation/adresse.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js";
 import { tt } from "../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung } from "../premium/Teile.jsx";
 import { gesteVon, gesteGrenzeText } from "../../../lib/vernetzung/gesten.js";
@@ -73,6 +73,8 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN, nur = "" })
     </ZpKarte>
   );
 }
+/** C2-BLOCKADEN 23.12 : la carte pour « Mein Zwilling » (vue Fokus), qui ne la montrait pas ; clé zwilling:vorschlag_ja_1223 AUS : null. */
+export const auftraegeDazu = () => (vorschlagJaAn() && ausfuehrerAn() ? <ZwillingAuftraege /> : null);   // eslint-disable-line react-refresh/only-export-components
 /** Dans la carte des projets : ni identifiant technique ni phrase répétée, des mots lisibles. */
 const OHNE_NUTZEN = /^id$|Id$|^notiz$/;
 const WORT = Object.freeze({ nr: "Nr.", projektNr: "Projekt-Nr.", los: "Los", positionen: "Positionen", tag: "Tag", art: "Art", vom: "Vom", gueltigBis: "Gültig bis", stand: "Stand", seit: "Seit", von: "Von", status: "Neuer Status", pruefung: "in Prüfung",
@@ -80,5 +82,3 @@ const WORT = Object.freeze({ nr: "Nr.", projektNr: "Projekt-Nr.", los: "Los", po
 const SCHMAL = "@media (max-width:37.5rem){.pj-auftraege .zp-zeile{display:flex;flex-direction:column;align-items:stretch;gap:.625rem}.pj-auftraege .zp-zeile-rechts{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-start}}";
 /** P3 (23.12) : les ordres des projets seulement, pour « Mein Zwilling » (MeinZwillingFokus.jsx). Clé vernetzung:wirkung_projekte_1217 AUS : rien. */
 export function ProjektAuftraege() { return wirkungAn("projekte") ? <div className="pj-auftraege"><style>{SCHMAL}</style><ZwillingAuftraege nur="pj." /></div> : null; }
-/** C2-BLOCKADEN 23.12 : la carte pour « Mein Zwilling » (vue Fokus), qui ne la montrait pas ; clé zwilling:vorschlag_ja_1223 AUS : null. */
-export const auftraegeDazu = () => (vorschlagJaAn() && ausfuehrerAn() ? <ZwillingAuftraege /> : null);   // eslint-disable-line react-refresh/only-export-components

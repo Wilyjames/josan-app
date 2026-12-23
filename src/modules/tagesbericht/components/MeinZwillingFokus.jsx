@@ -209,7 +209,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
       <style>{CSS}</style>
       {kopf}{vorne}
       {kinder}
-      {zusatz}{titel !== "Was bei dir liegt" ? (auftraegeDazu() || <ProjektAuftraege />) : null}{/* C2-BLOCKADEN 23.12 (clé zwilling:vorschlag_ja_1223) : la carte entière, qui contient aussi les projets ; clé AUS : P3 (23.12) : sans cette carte, personne ne peut dire Ja, Nein ou Einspruch ici ; les ordres des projets seulement ; pas dans la Lage (MZ_TITEL_LAGE) ; clé vernetzung:wirkung_projekte_1217 AUS : rien */}
+      {zusatz}{titel !== "Was bei dir liegt" ? auftraegeDazu() || <ProjektAuftraege /> : null}{/* jamais dans la Lage (MZ_TITEL_LAGE). C2-BLOCKADEN 23.12 (zwilling:vorschlag_ja_1223) : tous les ordres ; AUS : P3 (23.12, vernetzung:wirkung_projekte_1217), ceux des projets seulement ; les deux AUS : rien */}
       {breitStil()}
     </div>
   );

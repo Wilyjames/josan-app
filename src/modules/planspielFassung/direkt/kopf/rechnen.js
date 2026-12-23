@@ -19,7 +19,9 @@ export const zeitVon = (o) => { const g = o.zeit || (o.fuenf || {}).geplant, q =
 /** Aus den Dingen der Einsatzleitung: was die Rechnung von einer Schicht braucht. `ohneJa(o)`: ihre Stunden ohne Zusage, Person für Person. */
 export const schichtenSchmal = (el, { tagVon, ohneJa }) => el.map((o) => {
   const w = (i) => (L(o.weg)[i] || {}).zustand || null, z = /^(\d\d:\d\d)(?:–(\d\d:\d\d))? Uhr/.exec(zeitVon(o) || '')
-  return { id: o.id, baustelle: o.name, tag: tagVon(o), von: z ? z[1] : null, bis: (z && z[2]) || null, stunden: typeof o.stunden === 'number' ? o.stunden : null, ohneJa: w(2) === 'offen' ? ohneJa(o) : 0, plan: w(1), zusage: w(2), durch: w(3), sperre: L(o.bedingungen).filter((b) => b.zustand === 'blockiert' && b.id !== 'system').map((b) => b.id) }
+  // eine Bedingung, deren Quelle diesem Profil zu ist oder ausfiel, ist nicht „in Ordnung“: Sie wird genannt
+  const zu = L(o.bedingungen).filter((b) => GRUND[b.id] && b.zustand !== 'blockiert' && /^nicht gelesen/i.test(b.text || '')).map((b) => [b.id, b.titel || b.name || GRUND[b.id][0]])
+  return { id: o.id, baustelle: o.name, tag: tagVon(o), von: z ? z[1] : null, bis: (z && z[2]) || null, stunden: typeof o.stunden === 'number' ? o.stunden : null, ohneJa: w(2) === 'offen' ? ohneJa(o) : 0, plan: w(1), zusage: w(2), durch: w(3), sperre: L(o.bedingungen).filter((b) => b.zustand === 'blockiert' && b.id !== 'system').map((b) => b.id), ...(zu.length ? { ungelesen: zu } : {}) }
 })
 
 /**
@@ -35,7 +37,7 @@ export function kopfZahlen({ schichten, faelle = null, heute, uhr }) {
     const g = new Set(L(s.sperre)); if (s.plan === 'nein') { g.clear(); g.add('niemand') } else { if (s.plan === 'offen') g.add('stelle'); if (s.zusage === 'offen') g.add('zusage') }
     const gruende = [...g].filter((k) => GRUND[k]).sort((a, b) => FOLGE.indexOf(a) - FOLGE.indexOf(b)), grund = gruende[0] || null
     // Wer schon Ja gesagt hat, dessen Stunden stehen; jeder andere Grund hält das ganze Team auf
-    return { id: s.id, baustelle: s.baustelle, tag: s.tag, von: s.von, bis: s.bis, zeit, beginn: von ?? min(s.tag, '00:00'), grund, gruende, durch: s.durch, ohneDauer: s.stunden == null, ganz: s.stunden || 0, std: !grund ? 0 : gruende.length === 1 && grund === 'zusage' ? Math.min(s.ohneJa, s.stunden || 0) : s.stunden || 0 }
+    return { id: s.id, baustelle: s.baustelle, tag: s.tag, von: s.von, bis: s.bis, zeit, beginn: von ?? min(s.tag, '00:00'), grund, gruende, durch: s.durch, ungelesen: L(s.ungelesen), ohneDauer: s.stunden == null, ganz: s.stunden || 0, std: !grund ? 0 : gruende.length === 1 && grund === 'zusage' ? Math.min(s.ohneJa, s.stunden || 0) : s.stunden || 0 }
   })
   // Vorbei und geleistet ist nicht offen, auch wenn die Zusage nie kam
   const offen = S.filter((s) => s.grund && !(s.zeit === 'vorbei' && s.durch === 'ja')).sort((a, b) => a.beginn - b.beginn || (a.id < b.id ? -1 : 1)), vorbei = offen.filter((s) => s.zeit === 'vorbei'), kommt = offen.filter((s) => s.zeit !== 'vorbei')
@@ -50,7 +52,10 @@ export function kopfZahlen({ schichten, faelle = null, heute, uhr }) {
   }
   const zeile = (s, std = s.std) => ({ id: s.id, std: runde(std), grund: s.grund, zeit: s.zeit }), kl = kommt.map((s) => ({ ...zeile(s), moeglich: gerechnet.has(s.id) ? runde(Math.min(s.std, moegl.get(s.id) || 0)) : null }))
   const kommtStd = summe(kl), mStd = F ? runde(kl.reduce((n, x) => n + (x.moeglich || 0), 0)) : null, ohneR = F ? kl.filter((x) => x.moeglich == null) : null
-  const luecke = { offen: runde(kommtStd + summe(vorbei.map((s) => zeile(s)))), woche: runde(S.reduce((n, s) => n + s.ganz, 0)), schichten: S.length, ohneDauer: S.filter((s) => s.ohneDauer).length,
+  // Was nicht gelesen ist, kann eine Schicht noch aufhalten: Die Lücke ist dann „mindestens“ so groß. Eine Schicht, die schon ganz offen ist, wird dadurch nicht größer
+  const ngJe = new Map(); for (const s of S) if (s.zeit !== 'vorbei' && s.std < s.ganz) for (const [id, name] of s.ungelesen) { const x = ngJe.get(id) || ngJe.set(id, { id, name, schichten: 0, std: 0 }).get(id); x.schichten += 1; x.std += s.ganz - s.std }
+  const ng = [...ngJe.values()].map((x) => ({ ...x, std: runde(x.std) })).sort((a, b) => FOLGE.indexOf(a.id) - FOLGE.indexOf(b.id))
+  const luecke = { ...(ng.length ? { ng } : {}), offen: runde(kommtStd + summe(vorbei.map((s) => zeile(s)))), woche: runde(S.reduce((n, s) => n + s.ganz, 0)), schichten: S.length, ohneDauer: S.filter((s) => s.ohneDauer).length,
     kommt: { std: kommtStd, l: kl }, vorbei: { std: summe(vorbei.map((s) => zeile(s))), l: vorbei.map((s) => zeile(s)) },
     moeglich: mStd, netto: mStd == null ? null : runde(mStd - kommtStd), nichtGerechnet: ohneR ? { std: summe(ohneR), n: ohneR.length } : null }
 
