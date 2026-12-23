@@ -29,15 +29,18 @@ export function wocheZeile(montag, s) {
 }
 const ohnePlan = (montag, text) => ({ kw: kwText(montag), montag: de(montag), sonntag: de(plus(montag, 6)), geplant: false, fenster: null, text })
 
+import { NICHT_SICHTBAR } from '../rechte.js'
+
 export const teil = {
-  name: 'stunde', braucht: ['Q', 'STUNDE', 'CONF2', 'WA', 'BAU', 'FILES', 'PROFIL15', 'MOTTEIL2'], liefert: ['STUNDEOUT'],
+  name: 'stunde', braucht: ['Q', 'STUNDE', 'CONF2', 'WA', 'BAU', 'FILES', 'PROFIL15', 'MOTTEIL2'], gern: ['LEIT'], liefert: ['STUNDEOUT'],
   tabellen: ['uhr'],   // le jour et la semaine ; plan, confirmations, Durchführung, LN passent par Q, STUNDE et BAU
   async rechne(K) {
     const [B, EF, D] = await Promise.all([import('../../../planspiel1215/host/plan1222/stunde/stand.js'), import('../../../../lib/einFenster1222.js'), import('../../../planspiel1215/host/plan1222/profile/daten.js')])
     const { STUNDE, BAU, Q } = K, S = STUNDE, jetzt = new Date(K.jetzt), f = K.FILES[K.profil] || K.FILES.chefin || {}
     if (!S || !S.fenster) throw new Error(((S && S.nichtGelesen && S.nichtGelesen[0]) || {}).text || 'Wochenplan nicht gelesen')
-    const haus = BAU['profil/einsatzleiter'], el = haus && haus.m && Array.isArray(haus.m.objekte) ? haus.m.objekte.filter((o) => o.art === 'schicht') : null
-    if (!el) throw new Error('Einsatzleitung nicht gelesen')
+    // l'app n'ouvre pas l'Einsatzleitung à ce profil : les Schichten de la semaine, lues avec ses droits, viennent de LEIT (C2-KONZEPT-RECHTE)
+    const elHaus = BAU['profil/einsatzleiter'], nurPlan = !!elHaus && elHaus.art === 'verweigert', LEIT = nurPlan && K.werte.has('LEIT') ? K.werte.get('LEIT') : null, haus = nurPlan ? { m: { objekte: LEIT && LEIT.schichten } } : elHaus, el = haus && haus.m && Array.isArray(haus.m.objekte) ? haus.m.objekte.filter((o) => o.art === 'schicht') : null
+    if (!el) throw new Error((nurPlan ? 'Wochenplan' : 'Einsatzleitung') + ' nicht gelesen')
     const T = (x) => (x == null ? 'nicht gelesen' : D.stdText(r1(x))), PN = new Map(K.PROFIL15.map((p) => [p.id, p]))
     const wer = (p) => ({ profil: p, name: (PN.get(p) || {}).name || p, personen: ((PN.get(p) || {}).personen || {}).traeger || [] })
 
@@ -79,6 +82,7 @@ export const teil = {
     })
     const bedingungen = BED.map(([k, ort, profil]) => {
       const s = S.bedingungen.find((x) => x.key === k) || {}, q = s.messung || {}, inStd = !q.einheit || q.einheit === 'h', je = { ok: 0, offen: 0, fehlt: 0, kein: 0, nichtGelesen: 0 }, betroffen = [], texte = {}
+      if (nurPlan && el.length && el.every((o) => ((o.bedingungen || []).find((x) => x.id === (k === 'person_regel' ? 'person' : k)) || { zu: true }).zu)) return { id: 'bed.' + k, name: s.label || k, ort, verantwortlich: wer(profil), satz: `${s.label || k}: ${NICHT_SICHTBAR}.`, faelle: null, stundenBetroffen: null, nichtGelesen: null, zu: 1, woche: je, wocheText: '', betroffen, texte: haeufig(texte) }
       for (const o of el) {
         const b = (o.bedingungen || []).find((x) => x.id === (k === 'person_regel' ? 'person' : k)); if (!b) { je.nichtGelesen += 1; continue }
         const a = b.zustand === 'ok' ? 'ok' : b.zustand === 'offen' ? 'offen' : b.zustand === 'blockiert' ? 'fehlt' : /nicht gelesen/i.test(b.text || '') ? 'nichtGelesen' : 'kein'

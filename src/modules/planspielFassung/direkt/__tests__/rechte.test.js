@@ -51,7 +51,7 @@ describe('der Bestand', () => {
   })
   it('kein Teil und kein Bauer hängt an einer Tabelle der Paie oder importiert sie', async () => {
     const PAIE = /^(lohn|loehne|gehalt|sozial)|lohn(satz|saetze|konfig|sonderfall|abrechnung)/i, { teile } = await alleTeile()
-    for (const t of teile) for (const x of [...t.tabellen, ...(t.schluessel || [])]) expect(PAIE.test(x.replace(/^state:/, '')), `${t.name}: ${x}`).toBe(false)
+    for (const t of teile) for (const x of [...t.tabellen, ...(t.schluessel || [])]) expect(!/^(state:lohnkosten|lohnkosten_kv_perioden)$/.test(x) && PAIE.test(x.replace(/^state:/, '')), `${t.name}: ${x}`).toBe(false)   // la somme déposée par Baustelle, sans personne, est admise
     expect(R.SCHLUESSEL.filter((k) => /lohn/i.test(k))).toEqual([])
     const W = path.resolve('src/modules/planspielFassung/direkt'), dateien = fs.readdirSync(W, { recursive: true }).filter((f) => /\.jsx?$/.test(f) && !f.includes('__tests__'))
     for (const f of dateien) expect(/(?:from|import\()\s*["'][^"']*(\/lohn[A-Za-z]*(\.js)?|lohnsaetze|\/modules\/lohn\/)[^"']*["']/.test(fs.readFileSync(path.join(W, f), 'utf8')), f).toBe(false)
