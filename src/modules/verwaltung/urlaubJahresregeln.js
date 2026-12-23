@@ -4,7 +4,7 @@
 //  `app_config.read_from`, Wert « an » ; fehlt er : wie gestern, auf den Tag genau.
 //   ① urlaub:dezember_korrektur_1223 : ein Dezember-Urlaub, der NACH dem Jahreswechsel storniert, verkürzt oder nachgetragen wird,
 //     korrigiert auch den Übertrag. Der Wechsel merkt sich dafür den Rest am 31.12. und die Tage, die er schon zurückgegeben hatte
-//     (`dezemberStand`) ; ein Konto, das ohne diesen Merker gewechselt hat, bleibt wie gestern — es wird nichts geraten.
+//     (`dezemberStand`) ; Krankheit mit AU, die erst danach gemeldet wird, zählt beim Lesen genauso. Ein Konto, das ohne diesen Merker gewechselt hat, bleibt wie gestern — es wird nichts geraten.
 //   ② urlaub:volles_jahr_1223 : nach einem unvollständigen Jahr (Eintritt im Jahr) gilt wieder der ganze Jahresanspruch der Fiche.
 //     Nur wenn der erfasste Anspruch KLEINER ist : eine großzügigere Absprache wird nie gekürzt. Die alte Zahl bleibt in `anspruchJahre`.
 //   ③ urlaub:uebertrag_minus_1223 : ein negativer Übertrag (im Voraus genommen) wird gespeichert, zählt im Rest und verfällt nicht.
@@ -67,15 +67,37 @@ export function jahresregelFelder(ueb, bisher = {}) {
   return { ...(dezemberStand ? { dezemberStand } : bisher.dezemberStand ? { dezemberStand: null } : {}), ...(anspruchJahre ? { anspruchJahre } : {}) };
 }
 
+/** Der Übertrag folgt dem Rest am 31.12., nie unter 0. Ein von Hand negativer (③) nimmt die Tage selbst auf : hier fehlten sie. */
+function uebertragMitRest(konto, alt, rest) {
+  const u = +konto.uebertrag || 0;
+  return uebertragMinus(konto) < 0 ? rund(u + rest - alt) : Math.max(0, rund(u + Math.max(0, rest) - Math.max(0, alt)));
+}
+const dezemberOffen = (konto) => { const st = konto && konto.dezemberStand; return st && an(DEZEMBER_KORREKTUR) && +st.jahr === (+konto.jahr || 0) - 1 ? st : null; };
+
 /** ① Nach dem Wechsel : `tage` = die Tage des Vorjahres, die zurückkommen (`richtung` +1) oder dazukommen (−1), `anteil` 1 oder 0,5.
- *  Gibt die geänderten Felder des Kontos zurück, `{}` wenn nichts zu tun ist. Der Übertrag folgt dem Rest, nie unter 0. */
+ *  Gibt die geänderten Felder des Kontos zurück, `{}` wenn nichts zu tun ist. */
 export function uebertragNachDezember(konto, tage, richtung, anteil = 1) {
-  const st = konto && konto.dezemberStand;
-  if (!st || !an(DEZEMBER_KORREKTUR) || +st.jahr !== (+konto.jahr || 0) - 1) return {};
+  const st = dezemberOffen(konto);
+  if (!st) return {};
   const schonZurueck = new Set(st.verdraengt || []);
   const n = (tage || []).filter((t) => String(t).slice(0, 4) === String(st.jahr) && !schonZurueck.has(t)).length * anteil;
   if (!n) return {};
   const rest = rund(+st.rest + richtung * n);
-  const uebertrag = Math.max(0, rund((+konto.uebertrag || 0) + Math.max(0, rest) - Math.max(0, +st.rest)));
-  return { uebertrag, dezemberStand: { ...st, rest } };
+  return { uebertrag: uebertragMitRest(konto, +st.rest, rest), dezemberStand: { ...st, rest } };
 }
+
+/** ① Krankheit (mit AU), die erst NACH dem Wechsel für Urlaubstage des Vorjahres gemeldet wird : diese Tage gehören zurück in den
+ *  Übertrag. Wie n°235 beim LESEN gerechnet, nichts wird geschrieben ; fällt die Meldung weg, fällt auch die Korrektur weg.
+ *  Zweimal angewandt = einmal (die Tage stehen danach in `verdraengt`). Nur Krankheit : andere späte Fakten bleiben wie gestern. */
+export function mitSpaeterKrankheit(konto, belegtDurch, verdraengteTage) {
+  const st = belegtDurch ? dezemberOffen(konto) : null;
+  if (!st) return konto;
+  const schon = new Set(st.verdraengt || []);
+  const neu = verdraengteTage({ ...konto, jahr: +st.jahr }, belegtDurch).filter((x) => x.statt === "Krank" && !schon.has(x.tag));
+  if (!neu.length) return konto;
+  const rest = rund(+st.rest + neu.reduce((s, x) => s + (x.anteil == null ? 1 : x.anteil), 0));
+  return { ...konto, uebertrag: uebertragMitRest(konto, +st.rest, rest), dezemberStand: { ...st, rest, verdraengt: [...schon, ...neu.map((x) => x.tag)] } };
+}
+
+/** Wie viele Tage der gezeigte Übertrag über dem gespeicherten liegt : der Bildschirm nennt die Zahl, nie den Grund. */
+export const ausDezemberZurueck = (gespeichert, gezeigt) => (dezemberOffen(gespeichert) ? Math.max(0, rund((+gezeigt || 0) - (+gespeichert.uebertrag || 0))) : 0);
