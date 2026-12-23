@@ -341,12 +341,12 @@
    ]
   },
   "src/modules/zwillingRegler/q3/fuhrparkMit.js": {
-   "lignes": 67,
+   "lignes": 66,
    "tranches": [
     [
      1,
-     67,
-     "Fuhrpark-Abgleich zur Plansendung: autoBedarfDerWoche aus autoZeilen ohne Namen, bedarfGedeckt prüft Fahrzeugzuordnung, Werkstatt/Stilllegung, Nutzungssperre und Sitzplätze (ohne Führerschein), fuhrparkZeile offen/frei/ungemessen; fuhrparkLesen per queryClient fuhrpark/uebersicht; nur Lesen."
+     66,
+     "Fuhrpark-Abgleich zur Plansendung: autoBedarfDerWoche aus autoZeilen ohne Namen, bedarfGedeckt prüft Fahrzeugzuordnung, Werkstatt/Stilllegung, Nutzungssperre und Sitzplätze (ohne Führerschein), fuhrparkZeile offen/frei/ungemessen; fuhrparkLesen per queryClient fuhrpark/uebersicht; nur Lesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -516,12 +516,12 @@
    ]
   },
   "src/modules/zwillingRegler/q6/ErsatzOptionen.jsx": {
-   "lignes": 61,
+   "lignes": 62,
    "tranches": [
     [
      1,
-     61,
-     "Karte Ausfall drei Optionen bereit: zeigt je offenem Ausfall die vom Server (zwilling_ersatz_offene) berechneten drei Ersatzpersonen mit Effekt und Ausschlussgründen (nur Zahlen); Knopf führt nur zum Wochenplan, Disposition wählt selbst; kein Schreiben, keine Stufe."
+     62,
+     "Karte Ausfall drei Optionen bereit: zeigt je offenem Ausfall die vom Server (zwilling_ersatz_offene) berechneten drei Ersatzpersonen mit Effekt und Ausschlussgründen (nur Zahlen); Knopf führt nur zum Wochenplan, Disposition wählt selbst; kein Schreiben, keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -531,7 +531,7 @@
     [
      1,
      50,
-     "Karte Vom Fakt zur Prognose: zeigt teuerste Ausnahme der Woche, Prognose derselben Ursache für nächste Woche mit Engpass, und Optionsknöpfe (option-Callback, Navigation); reine Anzeige ohne eigenes Schreiben."
+     "Karte Vom Fakt zur Prognose: zeigt teuerste Ausnahme der Woche, Prognose derselben Ursache für nächste Woche mit Engpass, und Optionsknöpfe (option-Callback, Navigation); reine Anzeige ohne eigenes Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -666,12 +666,12 @@
    ]
   },
   "src/modules/zwillingRegler/q6/prognose.js": {
-   "lignes": 33,
+   "lignes": 34,
    "tranches": [
     [
      1,
-     33,
-     "Pure faktenPrognose: nimmt teuerste Ausnahme der Woche aus leitstandRechnen, rechnet nächste Woche und sucht dieselbe Regel mit Stunden, Basis/Lücke/Engpass aus heldSatz; ohne Plan der nächsten Woche keine Prognose; kein Schreiben."
+     34,
+     "Pure faktenPrognose: nimmt teuerste Ausnahme der Woche aus leitstandRechnen, rechnet nächste Woche und sucht dieselbe Regel mit Stunden, Basis/Lücke/Engpass aus heldSatz; ohne Plan der nächsten Woche keine Prognose; kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -726,12 +726,12 @@
    ]
   },
   "src/modules/zwillingRegler/q6/weitere.js": {
-   "lignes": 68,
+   "lignes": 80,
    "tranches": [
     [
      1,
-     68,
-     "Übernahme-Absichten: q6UebernehmenArt erkennt ausfall_personal, plan_baustelle, fahrgemeinschaft, ablauf_ausfall, neue_baustelle; montagAusTag, zeitraumNeu; projektVorlageSetzen/Nehmen und netzReiterSetzen/Nehmen über sessionStorage einmalig; keine Serverschreibung."
+     80,
+     "Übernahme-Absichten: q6UebernehmenArt erkennt ausfall_personal, plan_baustelle, fahrgemeinschaft, ablauf_ausfall, neue_baustelle; montagAusTag, zeitraumNeu; projektVorlageSetzen/Nehmen und netzReiterSetzen/Nehmen über sessionStorage einmalig; keine Serverschreibung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -756,12 +756,12 @@
    ]
   },
   "src/modules/zwillingRegler/q6/zeitraum.js": {
-   "lignes": 59,
+   "lignes": 60,
    "tranches": [
     [
      1,
-     59,
-     "Zeitcursor-Logik: versatz für w:N und alte Schlüssel, fensterFrei Wochenfenster vergangen/aktuell/Vorschau, spanne der Planlesung, wochenText KW, zeitraumSatz mit Hotfix-Anzeige; pur."
+     60,
+     "Zeitcursor-Logik: versatz für w:N und alte Schlüssel, fensterFrei Wochenfenster vergangen/aktuell/Vorschau, spanne der Planlesung, wochenText KW, zeitraumSatz mit Hotfix-Anzeige; pur. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },

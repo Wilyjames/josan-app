@@ -25,7 +25,7 @@ const GRUND = {
 }
 const CSS = `.pfh{position:fixed;inset:0;z-index:9000;background:#07121d;color:#dbe7f0;font-family:var(--jf)}
 .pfh iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#07121d}
-.pfh-mitte{position:absolute;inset:0;background:#07121d;display:grid;place-content:center;justify-items:center;gap:1rem;padding:2rem;text-align:center;font-size:1rem;line-height:1.5}
+.pfh-mitte{position:absolute;inset:0;background:#07121d;display:grid;place-content:center;justify-items:center;gap:1rem;padding:2rem;text-align:center;font-size:var(--fs-lg,1rem);line-height:1.5}
 .pfh-mitte p{margin:0;max-width:30rem}
 .pfh-reihe{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
 .pfh button{min-height:2.75rem;padding:0 1.125rem;border-radius:.75rem;border:1px solid #3a6280;background:#13283a;color:#f2f7fa;font:inherit;font-weight:700;cursor:pointer}

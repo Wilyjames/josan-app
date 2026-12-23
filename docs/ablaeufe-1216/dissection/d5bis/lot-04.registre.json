@@ -61,22 +61,22 @@
    ]
   },
   "src/modules/zwillingMa/ZwillingMaAnsicht.jsx": {
-   "lignes": 188,
+   "lignes": 183,
    "tranches": [
     [
      1,
-     77,
-     "Kopf, lokales CSS zwma- mit Haus-Tokens, zwmaStilEinsetzen setzt Style-Tag, geheZu navigiert per pushState+popstate zum Schirm einer Geste (Shell prüft Recht). Kein Datenschreiben."
+     69,
+     "Kopf, lokales CSS zwma- mit Haus-Tokens, zwmaStilEinsetzen setzt Style-Tag, geheZu navigiert per pushState+popstate zum Schirm einer Geste (Shell prüft Recht). Kein Datenschreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     78,
-     140,
-     "FadenZeile/BereichKarte/ZwillingMaDarstellung: rendern Fäden (wer am Zug, seit, Einbehalt-Betrag, Blockiert-Grund, Geste als Link), Chips bei dir/beim Büro/blockiert, Kettenbrüche nur in Bürosicht. maKetteOhneLohnwort filtert Lohnwörter in MA-Sicht (Schlüssel ma:mein_zwilling_sichtbar_1214). Nur Anzeige."
+     70,
+     133,
+     "FadenZeile/BereichKarte/ZwillingMaDarstellung: rendern Fäden (wer am Zug, seit, Einbehalt-Betrag, Blockiert-Grund, Geste als Link), Chips bei dir/beim Büro/blockiert, Kettenbrüche nur in Bürosicht. maKetteOhneLohnwort filtert Lohnwörter in MA-Sicht (Schlüssel ma:mein_zwilling_sichtbar_1214). Nur Anzeige. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     141,
-     188,
-     "MeinStand (MA-Sicht) und ZwillingMaFiche (Bürosicht) bauen die Kette via useZwillingQuellen+ketteBauen; useKonten liest Kontenliste aus Cache oder Edge-Funktion admin-accounts action list (nur Lesen). Kein Schreibgeste, kein Autonomie-Regler."
+     134,
+     183,
+     "MeinStand (MA-Sicht) und ZwillingMaFiche (Bürosicht) bauen die Kette via useZwillingQuellen+ketteBauen; useKonten liest Kontenliste aus Cache oder Edge-Funktion admin-accounts action list (nur Lesen). Kein Schreibgeste, kein Autonomie-Regler. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -426,17 +426,17 @@
    ]
   },
   "src/modules/zwillingRegler/conceptReste/KetteReste.jsx": {
-   "lignes": 201,
+   "lignes": 202,
    "tranches": [
     [
      1,
-     100,
-     "Kopf/CSS zkr-* (Schlüssel zwilling:concept_reste_1213) unter der Kette der Stunde; BedingungenInOrdnung fasst grüne Bedingungen zu einer Zeile zusammen. Nur Darstellung."
+     101,
+     "Kopf/CSS zkr-* (Schlüssel zwilling:concept_reste_1213) unter der Kette der Stunde; BedingungenInOrdnung fasst grüne Bedingungen zu einer Zeile zusammen. Nur Darstellung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     101,
-     201,
-     "KetteReste: misst Wochen (wochenMessen/ketteSumme), planSchichten, Ampel je Glied gegen Soll, Lückentrend mit Prognose (geschätzt), Totzeit je Regelkreis mit Grenze/Beobachter, Drill Glied→Projekt→Profil→Aktion mit Navigation onGehZu, SchichtLv. Reine Analyse/Anzeige, keine Schreibgeste, keine Stufe."
+     102,
+     202,
+     "KetteReste: misst Wochen (wochenMessen/ketteSumme), planSchichten, Ampel je Glied gegen Soll, Lückentrend mit Prognose (geschätzt), Totzeit je Regelkreis mit Grenze/Beobachter, Drill Glied→Projekt→Profil→Aktion mit Navigation onGehZu, SchichtLv. Reine Analyse/Anzeige, keine Schreibgeste, keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
