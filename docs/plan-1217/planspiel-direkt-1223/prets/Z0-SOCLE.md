@@ -10,7 +10,8 @@ PRÊT · socle 4 · c4/zwilling-neu-socle-1223 @ 3efb0a2df91 · FAELLE et DRAN h
 **PAS TENU : « une lecture par écran »** pour ce calcul d'arrière-plan.
 
 **Correction** : au premier envoi (e8165aba67e), cette fiche disait « vert » alors que le banc de useListe ne démarrait pas. Corrigé ici, prendre ce sha et pas l'autre.
-**Tests** : kern 50/50 en UTC et en Europe/Berlin, dont useListe dans Chromium ; planspielFassung 910/910 ; style du dépôt 137/137. Pas joué : suite complète. Pas vu : un écran monté avec useListe (le calcul a été appelé dans l'app montée, pas dessiné), le direct entre deux postes, la garde de Z5.
+**Vu dans l'app construite** (3efb0a2df91, vrai `useListe` et vraies cartes montés dans un cadre d'essai, même banc) : liste visible en 0,03 à 0,12 s ; calcul fini après 8,9 s et 87 demandes (direction), 6,5 s et 60 (Einsatzleitung), 4,9 s et 54 (Fuhrpark) ; plus long blocage 665 ms ; rien ne déborde à 360. La direction voit « Eilig bei anderen ». Les 404 des deux fonctions de Z5 ne gênent pas l'écran.
+**Tests** : kern 50/50 en UTC et en Europe/Berlin, dont useListe dans Chromium ; planspielFassung 910/910 et style du dépôt 137/137, joués avant ce sha. Suite complète : en cours. Pas vu : un vrai écran Zwilling branché dessus, le direct entre deux appareils, le rangement de Z5, de vraies données.
 **Correction chez un voisin** : `direkt/teile/faelle_b.js`, une sorte illisible disait « T » ou « E » dans l'app construite. À reprendre par COORD2 : le défaut est dans le code de h96.
 
 ---
