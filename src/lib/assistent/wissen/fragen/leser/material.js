@@ -34,7 +34,7 @@ export const MATERIAL = {
       const B = x.q.material.bewegungen, inv = inventar(x).filter((a) => istArtikel(x, artName(a))).map((a) => ({ ...a, name: artName(a), verfuegbar: artikelStand(a, B).imLager })), mit = inv.filter((a) => a.mindest != null && a.mindest !== "").length;
       if (!mit) return satz("Im Lager ist für keinen Artikel ein Mindestbestand eingetragen. Ob etwas knapp ist, lässt sich so nicht sagen.", [], { ziel: MAT });
       const l = materialBefund({ inventar: inv, bewegungen: B, heute: x.heute }).zeilen.filter((z) => z.tag === "jetzt"), wo = `Heute im ganzen Lager: ${l.length ? zahlWort(l.length, "Artikel liegt", "Artikel liegen") : "Kein Artikel liegt"} unter dem Mindestbestand`;
-      return satz(l.length ? `${wo}, von ${mit} mit Mindestbestand.` : `${wo}.`, l.map((z) => ({ text: `${z.wer}: ${z.was}, ${z.grund}`, ziel: MAT })), { ziel: MAT });
+      return satz(`${wo}.`, l.map((z) => ({ text: `${z.wer}: ${z.was}, ${z.grund}`, ziel: MAT })), { ziel: MAT, grenze: `Geprüft: ${zahlWort(mit, "Artikel", "Artikel")} mit eingetragenem Mindestbestand.` });
     },
   },
   "mat-f1": {
