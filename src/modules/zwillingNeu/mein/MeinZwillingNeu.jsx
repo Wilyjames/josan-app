@@ -7,7 +7,7 @@
 // ============================================================
 import { useLayoutEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { Zn, ZnTitel, ZnAbschnitt, ZnKnopf, ZnGruppe, ZnUngelesen, ZnEintrag, ZnNeue, ZnZeit } from "../kern/Karten.jsx";
+import { Zn, ZnTitel, ZnAbschnitt, ZnHin, ZnKnopf, ZnGruppe, ZnUngelesen, ZnEintrag, ZnNeue, ZnZeit } from "../kern/Karten.jsx";
 import Auftraege from "./Auftraege.jsx";
 import Unklar from "./Unklar.jsx";
 import { Antwort, hier, Hinweis, Laedt, mitAntwort, Reihe, wo } from "./Reihe.jsx";
@@ -91,7 +91,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
           {getan ? null : ["getan", "getan-andere"].some((x) => hier(meldung, x)) ? <Antwort meldung={meldung} /> : null}
         </ZnAbschnitt>
         <ZnAbschnitt data-anker="zn.danach" titel={tt("Was als Nächstes kommt")}>
-          {!liste ? <Laedt /> : danach.length ? <ul className="zn-reihen">{mitAntwort("danach", danach.slice(0, 5), (d, i) => <Reihe key={d.id} data-danach={d.id} was={tt(d.was)} unter={[d.wo, d.wann || (d.bis ? `${tt("bis")} ${d.bis}` : "")].filter(Boolean).join(" · ")} knopf={<ZnKnopf onClick={() => oeffnen(d.ziel, d, wo("danach", d.id, i))}>{tt(d.geste)}</ZnKnopf>} />, meldung)}</ul>
+          {!liste ? <Laedt /> : danach.length ? <ul className="zn-reihen">{mitAntwort("danach", danach.slice(0, 5), (d, i) => <Reihe key={d.id} data-danach={d.id} was={tt(d.was)} unter={[d.wo, d.wann || (d.bis ? `${tt("bis")} ${d.bis}` : "")].filter(Boolean).join(" · ")} knopf={<ZnHin ding={d} oeffnen={(z, x) => oeffnen(z, x, wo("danach", d.id, i))} />} />, meldung)}</ul>
             : <Hinweis>{tt(nicht.length || laedt.length > 0 ? "Nichts geplant, soweit gelesen." : "Es ist nichts weiter geplant.")}</Hinweis>}
         </ZnAbschnitt>
       </div>
