@@ -19,10 +19,12 @@ export function faelleA({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT, LAGE, 
   const naechste = (g) => g.find((x) => x.von > min) || g[0], weitere = (alle, i) => (i === 0 && alle.length > 1 ? `${alle.length - 1} weitere ${alle.length === 2 ? 'Baustelle' : 'Baustellen'} dieser Art` : null)
   const nichtGelesen = [], fall = (sorte, fn) => { try { fn() } catch (x) { nichtGelesen.push({ sorte, grund: String((x && x.message) || x) }) } }   // une sorte illisible se dit, elle n'emporte pas les autres
   // 1 · niemand eingeteilt
+  // une personne retirée un jour, puis « Änderung übertragen » sur les autres jours du même bloc : la cause vaut pour ces jours aussi, l'historique ne la note qu'au premier
+  const uebertragen = (x, name, objekte) => /schicht_entfernt/.test(x.art || '') && x.baustelle === name && objekte.some((o) => String(o).split('-')[0] === String(x.objekt || '').split('-')[0]) && VERLAUF.ereignisse.some((y) => /aenderung_uebertragen/.test(y.art || '') && y.baustelle === name && y.kw === x.kw && y.t >= x.t)
   const gn = jeBaustelle(offen.niemand)
   fall('Niemand eingeteilt', () => gn.slice(0, JE_SORTE).forEach((g, i) => {
     const ids = g.map((x) => x.id), objekte = ids.map(bauId), o = elObj(objekte[0]), p = punkt(o, 'luecke'), je = ids.map((id) => { const q = punkt(elObj(bauId(id)), 'luecke'); return q && q.stunden != null ? q.stunden : dauer(id) }), st = summe(je, (x) => x)
-    const k = kombi(ids), set = new Set(objekte), e = vl((x) => set.has(x.objekt)), b = beginn(g[0]), name = g[0].baustelle, tage = tageText(g.map((x) => x.tag)), gleich = je.every((x) => x === je[0])
+    const k = kombi(ids), set = new Set(objekte), name = g[0].baustelle, e = vl((x) => set.has(x.objekt) || uebertragen(x, name, objekte)), b = beginn(g[0]), tage = tageText(g.map((x) => x.tag)), gleich = je.every((x) => x === je[0])
     aus.push({ id: 'niemand-' + kennung(name), sorteId: 'niemand', sorte: 'Niemand eingeteilt', titel: `${name}: niemand eingeteilt`, was: g.length === 1 ? `Die Schicht am ${tage} hat keine Person.` : `${gross(zahlwort(g.length))} Schichten ${/ bis /.test(tage) ? 'von' : 'am'} ${tage} haben keine Person.`,
       ursache: p ? p.ursache : 'Im Wochenplan steht für diesen Tag keine Person.', ort: 'einsatzleitung', objekt: objekte[0], objekte, baustelle: name, person: null, stunden: st, stundenText: g.length === 1 ? null : gleich ? `${g.length} Schichten zu ${zahl(je[0])} Std.` : `${g.length} Schichten, zusammen ${zahl(st)} Std.`,
       frist: b.text, fristIso: b.iso, zustaendig: 'einsatzleiter', seit: e.length ? e[e.length - 1].t : null, zustand: 'blockiert', signal: sig, weitere: weitere(gn, i),

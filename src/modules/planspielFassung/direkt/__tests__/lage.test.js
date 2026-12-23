@@ -8,6 +8,7 @@ import { d2Fuer } from '../form/ohneRecht.js'
 const TEXTE = ['was', 'wen', 'seit', 'bis', 'warum', 'folge', 'tun', 'wer', 'quelle'], je = (r) => Object.fromEntries(r.faelle.map((f) => [f.sorteId === 'abwesend' ? 'abwesend' : f.sorte, f.lage]))
 const seite = (r, k, DRAN = null) => restForm({ D1: { bs: [], ma: [{ n: 'Person p1' }], o: [], bahn: [[], [], [[], [], []]], h: {} }, KENN: {}, mitarbeiter: [{ id: 'p1' }], heute: k.K.heute, kw: 'KW', jetzt: k.w.jetzt, FAELLE: r, DRAN }).f
 
+const ORT1 = 'Größerort'
 describe('planspielFassung · direkt · Lage', () => {
   for (const heute of ['2026-12-23', '2027-02-10']) it(`alle Sorten, jede mit allen Antworten, ${heute}`, async () => {
     const r = await (await lageWelt(heute)).rechne(); expect(r.nichtGelesen).toEqual([])
@@ -22,6 +23,13 @@ describe('planspielFassung · direkt · Lage', () => {
     expect(l['Zusage fehlt'].versucht).toBe('Letzte Erinnerung an das Team (3 Meldungen in 30 Tagen), 20.12.2026, 18:00 Uhr, durch den Zwilling.'); expect(l['Absage gemeldet'].seit).toBe('seit heute, 05:12 Uhr')
     expect([l['Antrag offen'].seit, l['Tankanfrage offen'].seit, l['TÜV abgelaufen'].seit, l['Fahrzeug benötigt'].seit]).toEqual(['gestellt am 20.12.2026', 'gestellt am 21.12.2026', 'seit 02.12.2026', 'gemeldet am 22.12.2026, 10:00 Uhr'])
     expect(l['Stelle unbesetzt'].fehlt.map((x) => x.frage)).toEqual(['seit', 'warum'])   // une Zusage plus récente dans cette Schicht n'explique pas la place vide
+  })
+  it('eine Person nur am ersten Tag entfernt und auf die Woche übertragen: der Grund gilt für jeden Tag; ohne Übertragung nicht', async () => {
+    const mit = async (ueb) => je(await (await lageWelt('2026-12-23', { vor: (w) => { const n = w.werte.VERLAUF.ereignisse, x = n.find((e) => e.objekt === 'schicht:1-3'); Object.assign(x, { objekt: 'schicht:1-0', baustelle: ORT1, kw: 'KW 52' }); if (ueb) n.push({ t: x.t, art: 'plan.aenderung_uebertragen', baustelle: ORT1, kw: 'KW 52', text: 'Änderung übertragen' }) } })).rechne())['Niemand eingeteilt']
+    expect((await mit(true)).warum).toBe('Person aus der Schicht entfernt. Das war am 22.12.2026, 16:40 Uhr.'); expect((await mit(false)).warum).toMatch(/nicht/)
+  })
+  it('Stunden ohne LV: die Projektleitung ist dran, und die Geste ist ihre', async () => {
+    const l = je(await (await lageWelt()).rechne())['Stunden ohne LV-Position']; expect(l).toMatchObject({ wer: 'Projektleitung', geste: 'Nachtrag erfassen', ziel: { view: 'projekte', bereich: 'nachtrag' }, tun: 'Nachtrag erfassen: Menge und Preis für diese Stunden eintragen' })
   })
   it('was die App nicht weiß, wird gesagt, mit der Geste, die es ergänzt', async () => {
     const l = je(await (await lageWelt()).rechne())['Dokument-Auffälligkeit']; expect(l).toMatchObject({ bis: 'Keine Frist eingetragen', warum: 'Grund nicht eingetragen' }); expect(l.fehlt).toEqual(['bis', 'warum'].map((frage) => ({ frage, was: frage === 'bis' ? 'Frist' : 'Grund', geste: 'Dokument einem Ziel zuordnen', ziel: '/?ort=%2Fdatencenter' })))
