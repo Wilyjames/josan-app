@@ -40,7 +40,7 @@ Meilleur de 2 ou 3 passages, base PGlite du banc. Premier passage : 178 à 240 m
 20261223200000 (socle, 3 index), 201000 (mein), 202000 (steuerung), 203000 (entscheidungen, 1 index), 204000 (ablaeufe, 1 index). Retours dans `supabase/rollback`, dans l'ordre inverse. 200000 s'arrête sans rien écrire si la fonction ci-dessus n'a pas le corps connu (md5 6ec1ff70…).
 
 ## Essais
-- Banc neuf `src/__tests__/zwilling-schirm-1223/` : 7/7 en UTC et 7/7 à Berlin, 14 profils ou plus, grand volume à moitié : chaque partie = la fonction d'aujourd'hui, les refus restent des refus, Mitarbeiter et visiteur refusés, rien n'est écrit, retour au caractère puis pose rejouée. Porte du client : 1/1.
+- Banc neuf `src/__tests__/zwilling-schirm-1223/` : 7/7 en UTC et 7/7 à Berlin, les 15 profils du bureau, grand volume à moitié : chaque partie = la fonction d'aujourd'hui, les refus restent des refus, Mitarbeiter et visiteur refusés, rien n'est écrit, retour au caractère puis pose rejouée. Porte du client : 1/1.
 - Bancs voisins : zwilling-meine-schritte-profil-aktiv, netz-profil-teile, r34-lese-aufrufe (22/22) ; jumeau-nr-filter, l144, a16c, autopilot-mz (18/18, avant le dernier petit changement de 200000).
 - **Une faute à moi, trouvée par un banc voisin et corrigée** : je repartais d'un corps trop ancien et la règle « profil actif seul » se perdait. Mon banc essaie maintenant un compte à quatre profils, clé AUS contre AN. Le banc voisin a deux lignes changées (il retire mon lot avant le sien).
 - Les bancs PGlite sont hors de la suite du dépôt (`pglite-ausschluss-1219.json`). Je les lance un par un avec une configuration hors du dépôt, selon mon mandat ; celle du dépôt n'est pas changée.
