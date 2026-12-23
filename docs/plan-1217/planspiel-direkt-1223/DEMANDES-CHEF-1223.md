@@ -117,7 +117,7 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 
 | Ordre | Travail | Vient de |
 |---|---|---|
-| 1 | Ouvrir la nouvelle page du Planspiel aux 13 autres profils | A18 |
+| 1 | Ouvrir la nouvelle page du Planspiel aux 13 autres profils. **PRIS : C2-PROFILE13** (groupe A prêt) | A18 |
 | 2 | La fiche d'une Schicht se ferme quand son heure change (3 fois sur 3) | A11b |
 | 3 | « Quelle fehlt » reste environ 15 s après le retour du réseau | B3.2 |
 | 4 | Compter les étapes d'Abläufe qui n'écrivent rien sans fenêtre ouverte (243 au relevé du 22.12.), puis les relier : « automatique jusqu'au niveau 4 ». **PRIS : C2-STUFE4** (compté : 360 étapes aux niveaux 2 à 4, 322 sans déclencheur ; 2 lots prêts, `prets/C2-STUFE4.md` ; la suite en cours) | E5 |
