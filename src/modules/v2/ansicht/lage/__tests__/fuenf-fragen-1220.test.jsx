@@ -40,7 +40,7 @@ describe("① clé AN : cinq questions, dans l'ordre du concept", () => {
     expect(f[0].antwort).toBe(`Geplant: 280,5 Std. · ${n} ${n === 1 ? "Einsatz" : "Einsätze"} · Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen`);
     expect(f[1].antwort).toMatch(/^\d+ blockiert · \d+ fragil · \d+ bereit$/);
     expect(f[2].antwort).toMatch(/^Baustelle [^·]+ · /);
-    expect(f[3]).toMatchObject({ key: "optionen", zustand: "nicht gelesen", antwort: "nicht gelesen" });
+    expect(f[3]).toMatchObject({ key: "optionen", zustand: "gelesen", antwort: "Wird gerechnet, sobald du unten bei einem Einsatz „Varianten öffnen“ wählst." });   // LAGE KLAR 23.12
     expect(f[4]).toMatchObject({ key: "ergebnis", zustand: "gelesen", antwort: "69 Std. noch zu klären · 211,5 von 280,5 Std. bestätigt · Durchführung nicht gemessen · Nachweis nicht gemessen" });
   });
   it("Lage réelle NON lue, chaîne non mesurée : les cinq « nicht gelesen », aucun chiffre", () => {
@@ -78,9 +78,9 @@ describe("② moteur pur", () => {
     expect(erstesHindernis({ gruppen: [{ key: "bereit", eintraege: [b] }] })).toBe(null);
     expect(erstesHindernis(null)).toBe(null);
   });
-  it("groupe non mesuré : « nicht gemessen », jamais 0", () => {
-    const f = lageFuenfFragen({ gelesen: true, liste: { gesamt: 1, gruppen: [{ key: "fragil", text: "fragil", gemessen: false, eintraege: [] }] } });
-    expect(f[1].antwort).toBe("nicht gemessen fragil");
+  it("groupe non mesuré : pas montré, jamais 0 (LAGE KLAR 23.12)", () => {
+    const f = lageFuenfFragen({ gelesen: true, liste: { gesamt: 1, gruppen: [{ key: "bereit", text: "bereit", eintraege: [{}] }, { key: "fragil", text: "fragil", gemessen: false, eintraege: [] }] } });
+    expect(f[1].antwort).toBe("1 bereit");
   });
 });
 

@@ -179,18 +179,13 @@ describe("③ die Dokumentation liest state:notation für lohn", () => {
 // ------------------------------------------------------------
 //  ④ Das Band : « eingeschränkte Sicht » statt « Lesefehler »
 // ------------------------------------------------------------
-describe("④ ohne Ganz-Recht heisst der Hinweis « eingeschränkte Sicht »", () => {
-  it("material : kein « Quelle fehlt », sondern der Hinweis auf die eingeschränkte Sicht", async () => {
+describe("④ ohne Ganz-Recht : kein Band (bis 23.12.2026 stand dort « Eingeschränkte Sicht », für immer und ohne Geste)", () => {
+  it("material : kein « Quelle fehlt », und auch kein anderes Band", async () => {
     als("material");
     await eigenLesen(serverLeer, NOTATION_KEY);
     const html = band();
     expect(html).not.toContain("Quelle fehlt");
-    expect(html).toContain("Eingeschränkte Sicht");
-    // l-revue-b (11.11.2026) — voir `quelle-fehlt-recht.test.jsx` : la source
-    // se nomme « Bewertungen » depuis la correction n°15 de a/l-revue-b-1111
-    // (`lib/kollisionsText.js`), et la clé technique ne se montre plus.
-    expect(html).toContain("Bewertungen");
-    expect(html).not.toContain("state:notation");
+    expect(html, "23.12.2026 : das Recht des Profils ist keine Meldung — gar kein Band").toBe("");
   });
   it("teamleiter (notation.daten_lesen) : der echte Lesefehler bleibt « Quelle fehlt »", async () => {
     als("teamleiter");
@@ -206,12 +201,12 @@ describe("④ ohne Ganz-Recht heisst der Hinweis « eingeschränkte Sicht »", (
     expect(html).toContain("Quelle fehlt");
     expect(html).not.toContain("Eingeschränkte Sicht");
   });
-  it("material · state:fuhrpark : ebenso eingeschränkte Sicht, kein Lesefehler", async () => {
+  it("material · state:fuhrpark : ebenso kein Band, kein Lesefehler", async () => {
     als("material");
     await eigenLesen(serverLeer, "state:fuhrpark");
     const html = band();
     expect(html).not.toContain("Quelle fehlt");
-    expect(html).toContain("Eingeschränkte Sicht");
+    expect(html, "23.12.2026 : das Recht des Profils ist keine Meldung — gar kein Band").toBe("");
   });
 });
 

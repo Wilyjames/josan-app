@@ -6,6 +6,7 @@
 //    Stopp = niveau 1 du domaine par la porte existante, Wieder starten = la valeur d'avant ; Geschäftsführung seule ;
 //    Lohn et Geld · Lexoffice exclus, sans Stopp. Clés AUS : rien rendu, rien lu. Données INVENTÉES.
 // ============================================================
+import { ohneRechte1223 } from "../../../zwillingRegler/etape7/__tests__/_rechte1223.js";   // RECHTE-1223 : deux lignes nommées
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -100,7 +101,7 @@ describe("Selbstständigkeit · l'écran", () => {
     const p = "src/modules/zwillingRegler/etape7/ReglerSeite.jsx";
     const basis = execFileSync("git", ["show", `5c0eafa262:${p}`], { cwd: WURZEL, encoding: "utf8" });
     const WC = (s) => (s.match(/\n/g) || []).length;
-    expect(WC(lies(p))).toBe(WC(basis));
+    expect(WC(ohneRechte1223(lies(p)))).toBe(WC(basis));
     expect(lies(p)).toContain("<V2Selbst nurLesen={!!P.uebung} />");
     expect(lies(p)).toContain("<V2Krise />");
   });

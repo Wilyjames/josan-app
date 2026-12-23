@@ -59,12 +59,12 @@ export function komplettVoletDazu({ v, einsaetze = null, jetzt = null, dossierAn
       <p className="v2lk-hinweis" data-v2lk-grund=""><b>{tt(k.text)}</b> · {tt(k.grund)}</p>
       <p className="v2e-ueber">{tt("Kette dieses Einsatzes")}</p>
       <ol className="v2lk-kette" aria-label={tt("Beauftragt → Geplant → Bestätigt → Durchgeführt → Nachgewiesen → Freigegeben → Bilanz")}>
-        {kette.glieder.map((g) => (
+        {kette.glieder.filter((g) => g.zustand !== "ungelesen" && g.zustand !== "nie").map((g) => (
           <li key={g.nr} data-glied={g.nr} data-zustand={g.zustand} aria-current={kette.bruch && kette.bruch.nr === g.nr ? "step" : undefined}>
             <span>{g.nr} · {tt(g.label)}</span><b>{tt(g.text)}</b>{g.wert && g.wert !== g.text ? <small>{tt(g.wert)}</small> : null}
           </li>))}
       </ol>
-      <p className="v2lk-hinweis" data-v2lk-bruch={kette.bruch ? kette.bruch.nr : ""}><b>{tt(kette.satz)}</b></p>
+      {kette.bruch && kette.bruch.art === "ungelesen" ? null : <p className="v2lk-hinweis" data-v2lk-bruch={kette.bruch ? kette.bruch.nr : ""}><b>{tt(kette.satz)}</b></p>}
       <p className="v2e-ueber">{tt("Was du entscheiden kannst")}</p>
       <ul className="v2lk-optionen">
         {optionen.map((o) => {

@@ -10534,7 +10534,7 @@
    "id": "antraege.statusMelden",
    "titre_de": "Status melden (Unterwegs, Vor Ort, Feierabend)",
    "appels": [
-    "src/modules/antraege/checkinStatus.js:73",
+    "src/modules/antraege/checkinStatus.js:80",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:61",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:130"
    ],
@@ -10554,7 +10554,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/checkinStatus.js:73",
+     "ou": "src/modules/antraege/checkinStatus.js:80",
      "quoi": "keine Glocke an die Einsatzleitung: sie liest alle 60 s neu (StatusHeute)",
      "devrait": true
     }
@@ -13268,8 +13268,8 @@
    "appels": [
     "src/modules/assistent/components/AssistentFrage.jsx:681",
     "src/modules/assistent/components/AssistentFrage.jsx:690",
-    "src/modules/assistent/lernenRepository.js:28",
-    "src/modules/assistent/lernenRepository.js:66"
+    "src/modules/assistent/lernenRepository.js:29",
+    "src/modules/assistent/lernenRepository.js:68"
    ],
    "ecrit": [
     {
@@ -13311,7 +13311,7 @@
    "titre_de": "Gelernte Ablehnungen zurücksetzen",
    "appels": [
     "src/modules/assistent/components/AssistentFrage.jsx:693",
-    "src/modules/assistent/lernenRepository.js:75"
+    "src/modules/assistent/lernenRepository.js:77"
    ],
    "ecrit": [
     {
@@ -28468,7 +28468,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:100)",
+      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:112)",
       "schwelle": "écart > 10 min entre les deux horodatages du même pointage",
       "sichtbar": "cloche checkin_korrigiert au MA, Verlauf",
       "zurueck": "nouvelle correction (même porte)"
@@ -29014,7 +29014,7 @@
      "soll": false
     }
    ],
-   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1654)",
+   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1663)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -29074,7 +29074,7 @@
     "ou": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "erkennung": {
-    "heute": "src/lib/entscheidungen.js:1654 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
+    "heute": "src/lib/entscheidungen.js:1663 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
     "brancher": "allumer qm:nk_bewertung_offen par défaut et faire lire la règle par un moteur qui lance l'évaluation proposée"
    },
    "signal_aus": [
@@ -29107,7 +29107,7 @@
    "domaene": "terrain",
    "regler": {
     "wo": [
-     "src/lib/entscheidungen.js:1626 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
+     "src/lib/entscheidungen.js:1635 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
      "src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)"
     ],
     "granularite": "aucun"
@@ -29167,7 +29167,7 @@
       "akteur": "autopilot",
       "daten": "herkunft, ziel et dossiers du même chantier (nkFuerBaustellen, src/lib/audit/nichtkonformitaeten.js:1175)",
       "schwelle": "proposer schwere/wesentlich ; l'acte reste humain au-delà du niveau 3",
-      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1654) + Verlauf",
+      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1663) + Verlauf",
       "zurueck": "fehlt (une nouvelle évaluation réécrit, aucun retour daté)"
      },
      "stufen": {
@@ -29178,7 +29178,7 @@
       "5": "apprendre la gravité à partir des évaluations passées"
      },
      "ausfuehrung": {
-      "1": "src/lib/entscheidungen.js:1654 (règle nk_bewertung_offen, sous clé)",
+      "1": "src/lib/entscheidungen.js:1663 (règle nk_bewertung_offen, sous clé)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -31329,7 +31329,7 @@
       "daten": "question corrigée juste après la réponse (korrigierteFrage src/modules/assistent/fadenRegeln.js:37) ou relance immédiate de la même famille",
       "schwelle": "correction ou reformulation dans la minute = « nicht hilfreich » implicite",
       "sichtbar": "« Weniger davon, weil du 3× Nein gesagt hast » (AssistentFrage.jsx:908)",
-      "zurueck": "lernenZuruecksetzen src/modules/assistent/lernenRepository.js:72"
+      "zurueck": "lernenZuruecksetzen src/modules/assistent/lernenRepository.js:74"
      },
      "stufen": {
       "1": "Indicateur de l'appareil",
@@ -31343,7 +31343,7 @@
       "2": "src/modules/assistent/components/RueckmeldungLeiste.jsx:31",
       "3": "src/modules/assistent/components/AssistentFrage.jsx:681",
       "4": "Regler ohne Wirkung — aucun avis implicite",
-      "5": "src/modules/assistent/lernenRepository.js:87"
+      "5": "src/modules/assistent/lernenRepository.js:89"
      }
     },
     {
@@ -31389,7 +31389,7 @@
     {
      "art": "rpc",
      "typ": "josan_rueckmeldung_setzen",
-     "ou": "src/modules/assistent/lernenRepository.js:66",
+     "ou": "src/modules/assistent/lernenRepository.js:68",
      "soll": false
     }
    ],
@@ -31397,7 +31397,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/modules/assistent/lernenRepository.js:22 (josan.lernen)"
+     "src/modules/assistent/lernenRepository.js:23 (josan.lernen)"
     ],
     "granularite": "aucun"
    },
@@ -35977,18 +35977,18 @@
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:181"
+    "src/modules/verwaltung/medizinUrteil.js:182"
    ],
    "raison": "RPC planbar_medizinisch de LECTURE (rend un oui/non par personne et jour), aucune écriture serveur",
    "lot": "verwaltungB"
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:117",
-    "src/modules/verwaltung/medizinUrteil.js:189",
-    "src/modules/verwaltung/medizinUrteil.js:203",
-    "src/modules/verwaltung/medizinUrteil.js:211",
-    "src/modules/verwaltung/medizinUrteil.js:216"
+    "src/modules/verwaltung/medizinUrteil.js:118",
+    "src/modules/verwaltung/medizinUrteil.js:190",
+    "src/modules/verwaltung/medizinUrteil.js:204",
+    "src/modules/verwaltung/medizinUrteil.js:212",
+    "src/modules/verwaltung/medizinUrteil.js:217"
    ],
    "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture",
    "lot": "verwaltungB"
@@ -36409,7 +36409,7 @@
   },
   {
    "appels": [
-    "src/modules/antraege/checkinStatus.js:89",
+    "src/modules/antraege/checkinStatus.js:101",
     "src/modules/antraege/hooks.js:23"
    ],
    "raison": "lectures : RPC ma_status_lesen ; requête de la corbeille (papierkorb)",
@@ -36525,7 +36525,7 @@
   },
   {
    "appels": [
-    "src/modules/assistent/lernenRepository.js:40"
+    "src/modules/assistent/lernenRepository.js:42"
    ],
    "raison": "RPC josan_rueckmeldung_lesen : lecture du stand appris.",
    "lot": "assistent"
