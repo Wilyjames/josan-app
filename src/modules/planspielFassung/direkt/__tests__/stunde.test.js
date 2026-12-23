@@ -4,7 +4,7 @@ import { describe, it, expect, vi } from 'vitest'
 const Z = vi.hoisted(() => ({ tor: null }))
 vi.mock('../../../../lib/woche.js', async (orig) => { const E = (await import('../../../../__tests__/_erfunden/wocheModellErfunden.js')).WOCHE_ERFUNDEN; return { ...(await orig()), ...E, weekEinsaetze: (w) => w.probe || E.weekEinsaetze(w), bestaetigungsTorLesen: () => Z.tor, bestaetigungsStand: (e) => e.ja } })
 import { probeStand } from '../../../planspiel1215/host/plan1222/stunde/_probe.js'
-import { teil, wocheZeile, ohneZusage, nachweisStand, stundenBestaetigt } from '../teile/stunde.js'
+import { teil, wocheZeile, ohneZusage, nachweisStand } from '../teile/stunde.js'
 import { teilFehler } from '../lauf.js'
 import { kontextNeu, kwVon } from '../kontext.js'
 const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10), de = (iso) => iso.split('-').reverse().join('.')

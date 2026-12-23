@@ -7,7 +7,7 @@
 //   Abhaengigkeiten   qui est demandé à deux endroits, et ce qui tombe si un objet manque
 //   DingeLicht        l'objet touché : ce qu'il allume
 // ============================================================
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react"; import { faul } from "../../../../../components/FaulerBildschirm.jsx";
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 import { appStandAbonnieren } from "../../../../v2/anschluss/appStand.js";
 import { Zeichen, Zustand, Knopf, Gesten, Liste, Zeile, Teil, Leer, Fehler, Laden } from "../design/Bauteile.jsx";
@@ -23,7 +23,7 @@ import { dingeStilSetzen } from "./dinge.css.js";
 import { handObjekt, ersatzAktion } from "./handObjekt.js";
 
 // la seule main qui écrit : chargée au moment où un geste est possible, jamais avant
-const HandGesten = lazy(() => import("../hand/HandGesten.jsx")), HandUebernehmen = lazy(() => import("../hand/HandUebernehmen.jsx"));
+const HandGesten = faul(() => import("../hand/HandGesten.jsx"), { still: true }), HandUebernehmen = faul(() => import("../hand/HandUebernehmen.jsx"), { still: true });
 
 /** Le graphe de la semaine : relu quand le plan, l'état commun ou l'état déposé change ; l'ancien reste visible pendant la lecture. */
 function useGraph(k, laden = dingeLaden) {

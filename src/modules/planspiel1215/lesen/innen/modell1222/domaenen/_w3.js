@@ -5,13 +5,15 @@
 //  Un objet = la forme du contrat, toujours complète : ce qui n'est pas lu vaut null, et sa source est nommée dans nichtGelesen.
 // ============================================================
 import { euro as euroApp } from "../../../../../../lib/format.js";   // la monnaie n'est jamais composée à la main (n°91)
-import { txt, liste, istObj, istFehler, isoTag, bueroSicht, baustellenIndex } from "../../_innen.js";
+import { txt, liste, istObj, isoTag, bueroSicht, baustellenIndex } from "../../_innen.js";
 import { kwGrenzen, kwVon } from "../../kw.js";
 import { mitLeer } from "./_leer.js";
+import { WORT, quelle } from "./_quelle.js";
 import { arbzgArbeitsMinuten } from "../../../../../../lib/pauseRegel.js";
 import { adresseBauen, linkAdresse } from "../../../../../../lib/navigation/adresse.js";
 
 export { txt, liste, istObj, isoTag, kwGrenzen };
+export { WORT, quelle };
 
 const TAG_MS = 86400000;
 const ms = (iso) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10));
@@ -62,22 +64,6 @@ export function euro(v) {
 export function ziel(view, mehr = {}) {
   const p = adresseBauen({ view, ...mehr });
   return p === "/" ? null : linkAdresse(p);
-}
-
-/** Les mots simples des sources (jamais la clé technique). */
-export const WORT = Object.freeze({
-  antraege: "Anträge", abwesenheiten: "Abwesenheiten", schichten: "Wochenplan", mitarbeiter: "Mitarbeiter", baustellen: "Baustellen",
-  rechnreg: "Rechnungsausgang", ergebnisse: "Kosten und Ergebnis der Baustellen", wirtschaft: "Projekte mit Vertrag und Ergebnis", belege: "Eingegangene Dateien", kostenOffen: "Kosten ohne Zuordnung", befunde: "Befunde",
-  post: "Nachrichten", postfach: "Postfach deiner Abteilung", vonMitarbeitern: "Nachrichten der Mitarbeiter", unbestaetigt: "Bestätigungen", rueckzug: "Zurückgezogene Erinnerungen", verwaltung: "Dokumente der Mitarbeiter", personen: "Eintritt und Austritt", schulungen: "Schulungen",
-  abweichungen: "Abweichungen", einweisungen: "Einweisungen", auditmappen: "Audit-Mappen", unfaelle: "Unfälle",
-  meldungen: "Signale", konten: "Konten", projekte: "Projekte", nachtraege: "Nachträge",
-});
-
-/** Une source : ce que l'hôte a lu, ou null (absente, en erreur). `art` : "liste" | "objekt". */
-export function quelle(gelesen, name, art = "liste") {
-  const v = istObj(gelesen) ? gelesen[name] : null;
-  if (v == null || istFehler(v)) return null;
-  return art === "liste" ? (Array.isArray(v) ? v.filter(istObj) : null) : istObj(v) ? v : null;
 }
 
 /**

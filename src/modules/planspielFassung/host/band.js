@@ -1,9 +1,11 @@
 // PLANSPIEL-FASSUNG · HÔTE — la barre de l'app (« Kein Netz », saisies pas encore envoyées : .off-leiste) passe devant le cadre. Elle dit parfois
 //  ce que la page ne sait pas : elle reste, et la page commence dessous. Rien n'est caché, le bouton de retour reste libre.
-/** Le bord bas de la barre visible, en px mesurés ; 0 : pas de barre, ou elle passe derrière le cadre. */
+/** Le bord bas des barres visibles, en px mesurés ; 0 : pas de barre, ou elles passent derrière le cadre. L'app en empile plusieurs (une par motif) :
+ *  celle qui commence là où la précédente finit compte aussi ; une barre plus bas dans l'app, non. */
 export function bandUnten(el, w = window) {
-  const eigen = Number(w.getComputedStyle(el).zIndex) || 0; let u = 0
-  for (const l of w.document.querySelectorAll('.off-leiste')) { const s = w.getComputedStyle(l), r = l.getBoundingClientRect(); if (s.display !== 'none' && r.height && r.top <= 0 && (Number(s.zIndex) || 0) > eigen) u = Math.max(u, r.bottom) }
+  const eigen = Number(w.getComputedStyle(el).zIndex) || 0, l = []; let u = 0
+  for (const b of w.document.querySelectorAll('.off-leiste')) { const s = w.getComputedStyle(b), r = b.getBoundingClientRect(); if (s.display !== 'none' && r.height && (Number(s.zIndex) || 0) > eigen) l.push(r) }
+  for (const r of l.sort((a, b) => a.top - b.top)) if (r.top <= u + 1) u = Math.max(u, r.bottom)
   return u
 }
 /** Tient la place libre tant que le cadre `el` est ouvert ; rend l'arrêt. */

@@ -1,6 +1,6 @@
 // SJE, SJEF, APPS, PSTAND, PM : l'état et le modèle de chacun des 15 profils (scripts d'origine : f/p4.js et le recalcul en tête de f/profil.js, réunis : PM n'est livré qu'une fois).
-import { innenLeser } from '../hilfe/innenLauf.js'
 import { glocke } from '../schluessel.js'
+import { innenLeser } from '../hilfe/innenLauf.js'
 import { wochenTag } from '../profile/woche.js'
 export const teil = {
   name: 'profilstand', braucht: ['Q', 'I', 'IQ', 'APP', 'CONF2', 'WA', 'GRAPH', 'FUNK', 'PROFILKONTEN', 'FILES'], liefert: ['SJE', 'SJEF', 'APPS', 'PSTAND', 'PM'],

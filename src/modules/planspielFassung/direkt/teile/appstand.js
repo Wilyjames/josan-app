@@ -2,8 +2,8 @@
 // En plus du script : véhicules, matériel, logements et dossiers, que l'app ne dépose qu'à l'ouverture d'un écran V2 (demandé par C2-PLAN-DINGE et K8).
 // Même chemin que wocheSelbst1221.js, pas à pas, pour qu'un échec se voie : là-bas « false » veut dire aussi bien « rien lu » que « le Wochenplan ouvert fait foi ».
 import { torLaden } from './woche.js'
-/** Les clés de la porte « Zusatz » de l'app (véhicules, matériel, logements, dossiers) et ce qu'elles donnent à son état. */
-export const ZUSATZ = Object.freeze({ 'state:fuhrpark': ['fuhrpark', 'fuehrerscheine'], 'state:material': ['material'], 'state:unterkunft': ['unterkuenfte'], 'state:verwaltung': ['dokumentTypen', 'maDokumente', 'schulungen'] })
+/** Les clés de la porte « Zusatz » de l'app (véhicules, matériel, logements, trajets proposés, dossiers) et ce qu'elles donnent à son état. */
+export const ZUSATZ = Object.freeze({ 'state:fuhrpark': ['fuhrpark', 'fuehrerscheine'], 'state:material': ['material'], 'state:unterkunft': ['unterkuenfte'], 'state:fahrgemeinschaft_vorschlaege': ['fgVorschlaege'], 'state:verwaltung': ['dokumentTypen', 'maDokumente', 'schulungen'] })
 /** Les dépose dans l'état de l'app par sa porte, une fois par passage. → les champs dont la lecture est tombée (là, l'app rend le miroir de l'appareil). */
 export const zusatzLaden = (K) => K.einmal('appZusatz', async () => {
   const [V, SG] = await Promise.all([import('../../../../lib/v2Zufuhr.js'), import('../../../../lib/storage.js')])
