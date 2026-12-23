@@ -12,10 +12,10 @@ import { fragenVorrat } from "./fragenLaden.js";
 /** Une source qui n'arrive jamais ne laisse pas l'écran en attente : au-delà, la réponse dit « nicht gelesen ». */
 const RUNDEN = 3;
 
-/** La question et le début de sa réponse en haut du fil (une réponse longue commençait hors de l'écran). Seulement l'écran de l'Assistent, et seulement la dernière. */
+/** La question et le début de sa réponse en haut du fil (une réponse longue commençait hors de l'écran). L'écran de l'Assistent et le téléphone du Mitarbeiter ; seulement la dernière. */
 function zeigen() {
   if (typeof document === "undefined" || typeof requestAnimationFrame !== "function") return;
-  requestAnimationFrame(() => requestAnimationFrame(() => { const l = document.querySelectorAll(".ja-gross .ja-faden>.ja-wechsel"), e = l[l.length - 1]; if (l.length > 1 && e.scrollIntoView) e.scrollIntoView({ block: "start", behavior: "instant" }); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { const l = document.querySelectorAll(".ja-gross .ja-faden>.ja-wechsel,.maapp .ja .ja-faden>.ja-wechsel"), e = l[l.length - 1]; if (e && e.scrollIntoView) e.scrollIntoView({ block: "start", behavior: "instant" }); }));
 }
 
 export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn } = {}) {
