@@ -1,0 +1,46 @@
+// Teil `stunde` : aucune semaine en dur, rien de perdu dans une semaine à venir, le non-lu dit. Données inventées ; l'égalité avec l'origine : scripts/planspiel-direkt-1223/gleich-stunde.mjs.
+import { describe, it, expect, vi } from 'vitest'
+vi.mock('../../../../lib/woche.js', async (orig) => ({ ...(await orig()), ...(await import('../../../../__tests__/_erfunden/wocheModellErfunden.js')).WOCHE_ERFUNDEN }))
+import { probeStand } from '../../../planspiel1215/host/plan1222/stunde/_probe.js'
+import { teil, wocheZeile } from '../teile/stunde.js'
+import { teilFehler } from '../lauf.js'
+import { kontextNeu, kwVon } from '../kontext.js'
+const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10), de = (iso) => iso.split('-').reverse().join('.')
+const schicht = (tag, zustand, bed) => ({ art: 'schicht', id: `b1-${tag}`, name: 'Übung', stunden: 7.5, weg: Array.from({ length: 7 }, () => ({ zustand, text: zustand === 'offen' ? 'steht noch aus' : 'da' })), bedingungen: [{ id: 'fahrzeug', zustand: bed, text: 'Übung' }] })
+function welt({ versatz = 0, mehr = {} } = {}) {
+  const S = probeStand(), montag = plus(S.fenster.montag, versatz), K = kontextNeu({ jetzt: Date.parse(plus(montag, 2) + 'T10:00:00Z') })
+  const w = { Q: { leitstand: { weeks: [] } }, STUNDE: S, CONF2: null, WA: null, BAU: { 'profil/einsatzleiter': { m: { objekte: [schicht(0, 'ja', 'ok'), schicht(1, 'offen', 'blockiert'), schicht(6, 'offen', 'offen')] } } }, FILES: { chefin: { faelle: [] } }, PROFIL15: [{ id: 'lnb', name: 'LN-Management' }], MOTTEIL2: { kommt: { ergebnis: { horizonte: [] } } }, ...mehr }
+  for (const [k, v] of Object.entries(w)) K.werte.set(k, v)
+  return { K, S, montag }
+}
+describe('planspielFassung · direkt · stunde', () => {
+  it('Form des Vertrags', () => { expect(teilFehler(teil)).toEqual([]) })
+  it('die Woche kommt aus der Uhr der Lesung: vier davor, diese, zwei danach; fehlender Plan ist gesagt, kein 0', async () => {
+    const { K, S, montag } = welt(), { STUNDEOUT: o } = await teil.rechne(K)
+    expect(o.kw).toBe('KW ' + K.kw); expect(o.heute).toBe(K.heute); expect(o.wochen.map((w) => w.montag)).toEqual([-4, -3, -2, -1, 0, 1, 2].map((i) => de(plus(montag, 7 * i))))
+    expect(o.wochen.map((w) => w.kw)).toEqual([-4, -3, -2, -1, 0, 1, 2].map((i) => 'KW ' + kwVon(plus(montag, 7 * i))))
+    expect(o.wochen[4].summe).toEqual({ stunden: Math.round(S.summe.stunden * 10) / 10, verloren: Math.round(S.summe.verlust * 10) / 10, unterwegs: Math.round(S.summe.offen * 10) / 10 })
+    expect(o.wochen[3]).toMatchObject({ geplant: false, text: 'Kein Wochenplan in der App.' }); expect(o.wochen[5].text).toBe('Noch kein Wochenplan in der App.'); expect(o.wochen[3].summe).toBeUndefined()
+  })
+  it('jede Station: dieselbe Zahl wie der gemeinsame Stand; der Engpass kommt aus den Daten', async () => {
+    const { K, S } = welt(), { STUNDEOUT: o } = await teil.rechne(K)
+    o.bahnhoefe.forEach((b, i) => { const q = S.glieder[i].messung; expect(b.jetzt.ist).toBe(q.nichtGelesen ? null : q.ist == null ? null : Math.round(q.ist * 10) / 10); if (q.nichtGelesen) expect(b.satz).toContain('nicht gelesen') })
+    expect(o.engpass && o.engpass.bahnhof).toBe(S.engpass ? 'g' + S.glieder.find((g) => g.key === S.engpass.key).nr : null)
+    expect(o.bahnhoefe[2].wartetWoche.schichten).toBe(2); expect(o.bahnhoefe[2].wartetFaellig.schichten).toBe(1)   // dimanche n'est pas encore échu mercredi
+    expect(o.bedingungen.find((b) => b.id === 'bed.fahrzeug').woche).toMatchObject({ ok: 1, fehlt: 1, offen: 1 })
+  })
+  it('am Montag zeigt der Stand die Vorwoche: jede Station nennt sie', async () => {
+    const { K, S } = welt({ versatz: 7 }), { STUNDEOUT: o } = await teil.rechne(K), kw = 'KW ' + kwVon(S.fenster.montag)
+    for (const b of o.bahnhoefe) { expect(b.satz.startsWith(kw + ': ')).toBe(true); expect(b.jetzt.fenster).toBe(kw + ', ganze Woche') }
+    expect(o.wochen[4].geplant).toBe(false)   // jamais les heures de la semaine d'avant sous le numéro de celle-ci
+  })
+  it('eine kommende Woche hat noch nichts verloren', () => {
+    const S = probeStand(), z = wocheZeile(S.fenster.montag, { ...S, fenster: { ...S.fenster, vorschau: true } })
+    expect(z.summe.verloren).toBe(0); expect(z.engpass).toBe(null); for (const b of z.bahnhoefe) { expect(b.verloren).toBe(0); expect(b.fehlt || 0).toBe(0) }
+  })
+  it('nicht gelesen: der Teil sagt es, eine gefallene Woche auch', async () => {
+    await expect(teil.rechne(welt({ mehr: { STUNDE: { fenster: null, nichtGelesen: [{ text: 'Bestätigungen nicht gelesen' }] } } }).K)).rejects.toThrow('Bestätigungen nicht gelesen')
+    await expect(teil.rechne(welt({ mehr: { BAU: {} } }).K)).rejects.toThrow('Einsatzleitung nicht gelesen')
+    const { K, montag } = welt(); K.werte.set('Q', { leitstand: { weeks: [], wochenGefallen: [plus(montag, -7)] } }); expect((await teil.rechne(K)).STUNDEOUT.wochen[3].text).toBe('Wochenplan nicht gelesen.')
+  })
+})
