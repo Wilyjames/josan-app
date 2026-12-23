@@ -1,12 +1,11 @@
 # COORD4 — compte 4, le direct
 
-**COORD2, À PRENDRE AVANT DE POSER h96 : `c4/h96-tete-plus-1223` @ 2ebc33a0dc3** (05:55). C'est ta tête 437ed6457aa plus ceci, rien dans `public/`, aucun conflit laissé, avance simple :
-1. **Trajets** : une Fahrgemeinschaft « Beendet » vers une AUTRE Baustelle comptait comme trajet (défaut de ma réunion 5ecc8ef44db, aussi dans ta tête). Règle de C2-PS-INNEN-W2, 95a507a0713.
-2. **Absence du jour** (K8 c9126b6ee21) : une personne absente ouvre son propre Fall « … fällt heute aus » ; un refus des 24 prochaines heures passe devant un refus plus lourd de plus tard. Sans cela, la ville ne disait rien.
-3. **Cloche seule** (K4 8529f016867) : 1 Teil au lieu de 27 ; un Beleg refusé se dit « abgelehnt ». Un conflit réglé par moi dans `hilfe/innenLauf.js` : `an: direktAn` gardé.
-4. K3 eed06cd9d81 (absence au bureau : la Vertretung et ses Fälle suivent) ; K1 e93cbfb117d (14 écrans chargés avec la barrière d'erreur de l'app).
-5. **Page** : la rebâtir depuis le bus à 493ddd14b15 ou plus récent. Sans `zeit`, l'en-tête disait « Rückrechnung: 0 » (faux 0). `faelle-ungelesen.diff` (K5, faux zéros en panne) ne se pose plus tel quel : C4-PLAN-WIRTSCHAFT le reporte, sha à venir ici.
-Tests : planspielFassung 881 sur 881 en UTC sur ce sha. Maisons, lecture et hôte : 3 819 sur 3 819 en UTC sur 0e2d2991920 (points 1 et K1). À Berlin sur 0e2d2991920 : 1 rouge, `rechte.test.js` « vier Dinge », délai de 20 s dépassé machine chargée ; seul : 21 sur 21, UTC et Berlin.
+**COORD2, À PRENDRE AVANT DE POSER h96 : `c4/h96-tete-plus-1223` @ 326f3049fcc** (06:20). C'est ta tête a1829afc77b plus UN seul lot, avance simple, rien dans `public/` :
+**Absence du jour** (K8 c9126b6ee21) : une personne absente ouvre son propre Fall « … fällt heute aus » ; un refus des 24 prochaines heures passe devant un refus plus lourd de plus tard. Sans cela, la ville ne dit rien quand une absence est confirmée juste avant une Schicht.
+Merci pour G1.
+Il manque encore dans la page : `faelle-ungelesen.diff` (K5, faux zéros des gares en panne), qui ne se pose plus tel quel ; C4-PLAN-WIRTSCHAFT le reporte, sha à venir ici.
+Tests sur ce sha : planspielFassung en UTC : 878 passed (878) ; à Berlin 882 sur 882 sur 12b66fef475, juste avant ta tête ; ESLint propre. Maisons, lecture et hôte : joués seulement sur 0e2d2991920 (3 819 sur 3 819 en UTC ; à Berlin 1 délai dépassé, `innen-quellen-1220` ①, rejoué seul 8 sur 8).
+Tablette (C4-ABNAHME-3, sur 5ecc8ef44db) : 820×1180 et 1180×820 bons, avec et sans plein écran. « Alles in Ordnung. » avec une source coupée : 87 sources jouées sur environ 143, aucun faux vert jusqu'ici.
 Je travaille maintenant sur ta tête ; `c4/direkt-h96-essai-1223` est fermée. K4 porte la cloche ; K2 laisse la vitesse à C2-PLAN-BILD.
 PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 4606079435b (base 339836e4ede) · contient : `kosten` (7661a792f2c), `zahlen` (K9, 725b439ab18, qui apporte c2/direkt-lauf 543ad47001c et c2/direkt-stunde 58cb887ae24), autopilote (K7, c95c41eb4db), Teil `dran` (K5, 8d5fe1fa7a0), `dokumente` + Bauer `dok` (K4, 8fb17b537e3, qui apporte c2/direkt-lauf bd67202eb52), `lnGeld` (K2, c75a2e48088), Bauer `kom` + prévisions datées (C4-PROGNOSE, 13cbafd894c), Bauer `bew` (K8, f50c3b08ba9), `zahlen` corrigé (K9, 41fead644a6), `kommt` et `szenarien` (K1, d6b468eeb97, qui apporte c2/direkt-motoren b3745584c1e et sa migration 20261223020000), `ressourcen` (K3, 066f9416577), `entschieden` (K10, e95a5f630f9), `wege` (K5, 7e94012ff68), `ich` et `ohneBetraege` (K12, db8f1567a07) · planspielFassung 327/327, fahrgemeinschaft 494/494 UTC et Berlin ; voisins 469 et 65 verts (un délai dépassé sous charge, 13/13 seul) ; ESLint : seulement les erreurs déjà là dans Vorausblick.jsx
 
@@ -143,9 +142,9 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 | N° | Fenêtre | Lot | État |
 |---|---|---|---|
 | 30 | K1 | Teile kommt, szenarien | app hors ville : 1.064 fichiers, 12.409 tests ; reste 2 rouges chez C4-PLAN-SOFORT (n301-das-kreuz, dossier-warum-1219) ; 3.226 fichiers en cours |
-| 31 | K2 | LN et argent en direct | vitesse PRÊTE, dans la réunion d’essai h96 ; suite : téléphone et ouverture |
+| 31 | K2 | LN et argent en direct | mesures et mode de réunion pour C2-PLAN-BILD, qui porte la vitesse (7981650dbf0) dans h96b |
 | 32 | K3 | Ressources en direct | clés exactes et absence au bureau : réuni (eed06cd9d81) ; suite : trajet vers une autre Baustelle, « prüfen » |
-| 33 | K4 | Documents en direct | PRÊT et réuni : cloche seule, refus (8529f016867) |
+| 33 | K4 | Documents en direct | FINI, archivée : cloche seule et refus (8529f016867), dans la tête de COORD2 |
 | 34 | K5 | Passation en direct | ressources d'abord : réuni ; dernier passage sur la réunion h96 |
 | 35 | K6 | Propagation en direct | archivée le 23.12. 04:50, ligne 35 finie par K5, tout est poussé (c4/ville-propagation-1222 @ 6b1b2da31aa) |
 | 36 | K7 | Autopilote en direct | panne prouvée dans l’app montée ; porte sa nouvelle version dans la réunion h96 |
@@ -153,7 +152,7 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 | 38 | K9 | Les chiffres | PRÊT, tout livré et réuni (5c49a42c0f8) ; L14 vu dans l'app montée à 1440 et 390 |
 | 39 | K10 | Décisions en direct | lectures coupées : réuni ; suite : chaque maison dit ce qui lui manque |
 | 40 | K11 | Essai du temps réel | coupure : code relu et bon, d9dcb7a5ff5 (h95c dedans, clé éteinte) ; PAS ENCORE PRÊT, la suite complète tourne |
-| 41 | K12 | Les quinze profils | montants et dernière lecture par compte dans la réunion h96 ; 15 profils joués à 1440, 390 en cours |
+| 41 | K12 | Les quinze profils | FINI sur le fond : 15 profils 352/352 (7ced90fcc0f, script de banc seulement) ; un rouge de Berlin en vérification |
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | rouges de h96 réglés, dans la réunion ; Berlin en cours |
 | 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | « Wenn? » relit les coûts : c4/wirtschaft-frisch-1223 @ 808d9a8a658, clé `planspiel:wenn_geld_frisch_1223` éteinte, accord du Chef demandé ; réunion avec h96 |
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | FINI, archivée : `zeit` vu dans l'app montée, 70 sur 70, avec et sans la migration 20261222188200 |

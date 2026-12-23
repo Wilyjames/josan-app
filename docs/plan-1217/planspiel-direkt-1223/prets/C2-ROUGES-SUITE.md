@@ -1,11 +1,17 @@
 # C2-ROUGES-SUITE (ligne 4) : RÉUNION h96
 
-EN COURS · **sha pour staging : `reprise/c2-h96-direkt-1223` @ 95a507a0713124ebfc178fa344af09f45a97c916** · contrôle court vert · build vert, aucun hôte réel dedans · rien posé par moi
-État 05:26 : quatrième tournée réunie. Contrôle court sur ce sha : 6 351 tests verts, 564 fichiers (planspielFassung, planspiel1215, fahrgemeinschaft, tests/ablaeufe-1216), en UTC seulement. La suite entière tourne sur ce même sha, UTC puis Berlin.
+EN COURS · **`reprise/c2-h96-direkt-1223` @ 8c9ac8ed55188889e411521c540b403a95fd7519** = la tête de COORD2 (`reprise/c2-h96-tete-1223` @ 9b12a1519aa) et quatre petites choses, plus bas · build vert, aucun hôte réel dedans · rien posé par moi
+État 05:57 : contrôle court vert (1 633 tests de planspielFassung, diagnose, tests/ablaeufe-1216 et maisons, UTC). Preuve à deux navigateurs, juste avant les deux derniers commits (registres et diagnostic) : ouverture 18,3 s, rien « nicht gelesen », Zusage à la base en 1,1 s, dans l'autre navigateur en 13,0 s. La suite entière part sur ce sha, UTC puis Berlin.
+
+## En plus de la tête de COORD2
+1. **Protection de K12, un trou fermé** : quand le serveur tombe pendant qu'un autre compte s'est connecté, `gibAusfall` (host/buehne.js) relit maintenant aussi le compte avant d'envoyer quoi que ce soit.
+2. `zeit` est dans STUECKE (host/protokoll.js) : les prévisions gardent leur dernière valeur, avec son heure, si une lecture échoue. L'épreuve de l'hôte l'attend.
+3. La migration 20261222188200 est nommée dans la liste des bancs ; registres régénérés.
+4. D5 : la plage impossible 318-304 corrigée à sa source, elle revenait à chaque régénération.
 
 **COORD2, à savoir avant la pose**
 1. **Une seule clé** : `planspiel:fassung_1223`, celle de h95. Si elle est allumée en production, la page en direct s'ouvre dès que h96 est en ligne. `planspiel:fassung_direkt_1223` n'existe plus.
-2. **Retour vers h95b** : le direct range sa dernière lecture sous le code de la page de h95b (`version.json`, 83191921). Il remplace donc les blocs déposés pour h95b. Garde une copie de ces lignes de `planspiel_fassung` avant la pose. Pas essayé : la page de h95b avec des blocs du direct.
+2. **Retour vers h95b** : le direct range sa dernière lecture sous le code de la page de h95c (`version.json`, f4cacc33). Il remplace donc les blocs déposés pour h95b. Garde une copie de ces lignes de `planspiel_fassung` avant la pose. Pas essayé : la page de h95b avec des blocs du direct.
 
 ## Preuve du direct, dans l'app entière (monde de banc, toutes les migrations, vrais en-têtes)
 `node scripts/planspiel-fassung/direkt-beweis.mjs --dist <dist> --karte <CLES>`
@@ -27,7 +33,7 @@ EN COURS · **sha pour staging : `reprise/c2-h96-direkt-1223` @ 95a507a0713124eb
 `bau` et `stunde` ne lisent plus aucune clé de paie. Mesuré sur un passage complet de la direction (74 Teile) : seulement la somme par Baustelle (`state:lohnkosten` et `lohnkosten_je_baustelle`). `rechte.test.js` est vert : cette somme est nommée Teil par Teil, et une épreuve de plus montre qu'elle n'est pas lue sans le droit aux montants.
 
 ## Migrations à poser par COORD2, dans l'ordre
-Aucune nouvelle dans cette tournée.
+Une nouvelle : 20261222188200 planspiel_zeit_lesen (prévisions 7/30/90 jours).
 - De h94 : 20261222125400 · 125500 · 150000 · 151000 · 171000 · 175000
 - Du direct : 20261222152000 lese_sicht · 20261222152100 fassung_fakten_meine · 20261222160100 fassung_fakten · 20261222188000 kom_lesen · 20261222188100 prognose_datiert · 20261223005900 planspiel_fassung (h95) · 20261223010000 signale_zahlen · 20261223011000 gedaechtnis_zahlen · 20261223020000 motoren_lesen · 20261223023000 regler_zahlen · 20261223030000 erinnerungen_zurueckgezogen · 20261223110000 fassung_ablegen
 
@@ -44,7 +50,7 @@ Aucune nouvelle dans cette tournée.
 
 ## Réunis
 h94 + socle, h95 et h95b @ d34c380c434, la réunion du compte 4 (`c4/direkt-h96-essai-1223` @ 272d77a086a), l'hôte de C2-VITESSE @ 80bbf0bbca3, C4-PLAN-SOFORT @ 19b8ae46953, et tous les lots PRÊT du bus de 04:39, dont einzel c28617402f6, maisons 6041fa850c6, bau 7d647f545d0 (`leser` et `merk` gardés), rechte 331944e9e62, uebernehmen a8be26b1a3d, frisch-h96 e049c659f29, k9-h96 214a755a86f. Page construite depuis `seite/` du bus de 04:39 ; les fichiers de h95b sont les tiens, à l'octet.
-Manque encore : la règle des véhicules de C2-PLAN-MOTOR (`kern/kern.js`), pas rendue.
+La règle des véhicules de C2-PLAN-MOTOR est réunie (c16417a881e, kern-5e4aa83b.js dans la page).
 
 **Règle tranchée** : deux lots disaient le contraire sur les montants du profil Administrator. J'ai gardé la règle de K12, le droit de l'app (`sonder.gewinn_sehen`) : Geschäftsführung et Administrator voient les montants, personne d'autre.
 
