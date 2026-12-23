@@ -24,3 +24,4 @@ Refaire : `node scripts/planspiel-direkt-1223/anschluss-mittel.mjs --karte <CLES
 - Pas regardé dans le navigateur depuis ce lot : les phrases « nicht freigegeben », « ohne eingetragene Fahrt », les cartes QM et LN.
 - Rouges déjà présents dans h97b (cc6d009ed1c), pas de ce lot : katalog1217, ablaeufe-v2-1216, kern-seite, rundgang-recette-1221, univers-nur-bild-aus-1220, innen-real-1220, innen-w3-1222, inventar, darf-handeln-1223.
 - Valeurs vides en production, à saisir dans l'app : prix et seuils du Material, état et clés des véhicules, Unterkünfte, Fahrgemeinschaften, ADAC, Kfz-Kosten.
+- Banc `alles-lesen-pglite.mjs` (C2-PROFILE13) : 834/837, les trois mêmes rouges sans ce lot. Il compte 30 fonctions et en trouve 31 (`verlauf_seite_treffer_1223`, une copie de `verlauf_seite` qui porte la marque) ; l'inverse de 149100 ne la rétablit pas ; la graine du droit `planspiel.lesen` manque au banc. Aucune ouverture ne manque.
