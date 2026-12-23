@@ -42,36 +42,36 @@ Base : `reprise/c2-h96-tete-1223` @ c8df5beecde · branche `c4/app-projektierung
 | L13 | Sperrzeiten de la Betra fausses | rejoué | 67fa7d25c86 | app-1223-lesung : 17 essais rouges avant, 19 sur 19 verts après | FAIT |
 | L14 | Betra dite « übernommen » alors que refusée ou non reprise | rejoué | 67fa7d25c86 | app-1223-lesung : 17 essais rouges avant, 19 sur 19 verts après | FAIT |
 | L15 | « nicht ausgefüllt / ohne Kilometer » faux, deux types cochés non dits | rejoué | 67fa7d25c86 | app-1223-lesung : 17 essais rouges avant, 19 sur 19 verts après | FAIT |
-| D1 | Contrôle refusé par le serveur : l'écran dit « Geprüft » | rejoué |  |  | MANQUE |
-| D2 | L'écran propose le contrôle que le serveur refusera | rejoué |  |  | MANQUE |
-| D3 | Nouvelle version avec nom, date et signature de l'ancien Planprüfer | rejoué |  |  | MANQUE |
-| D4 | Hausregeln non lues : le contrôle fige un calcul moins sûr | lu |  |  | MANQUE |
-| D5 | Saisie effacée pendant l'envoi de la page du Lageplan | lu |  |  | MANQUE |
-| D6 | Enregistrement échoué invisible hors Ergebnis, départ sans question | lu |  |  | MANQUE |
-| D7 | Compléter l'Abschnitt 1 change le Planer | rejoué |  |  | MANQUE |
-| D8 | Cloche « Planprüfung » jamais partie après relecture | rejoué |  |  | MANQUE |
-| D9 | Liste non lue prise pour « aucun dossier » | lu |  |  | MANQUE |
-| D10 | Import : l'auteur peut contrôler son propre plan | rejoué |  |  | MANQUE |
-| D11 | Dossier exporté non réimportable | rejoué |  |  | MANQUE |
-| D12 | Export « Ohne Namen » contient noms, signature et téléphone | rejoué |  |  | MANQUE |
-| D13 | Serveur : les réglages (`optionen`) échappent au jugement des quatre yeux | rejoué |  |  | MANQUE |
-| D14 | Même personne, nom écrit autrement : compte pour deux | rejoué |  |  | MANQUE |
-| D15 | Date de signature en jour UTC | rejoué |  |  | MANQUE |
-| B1 | Puce et Abgleich jugent sur l'ancien dossier, la Tafel sur le nouveau | rejoué |  |  | MANQUE |
-| B2 | Abgleich coupé à 20 plans sans le dire | lu |  |  | MANQUE |
-| B3 | Même personne comptée sur deux postes | rejoué |  |  | MANQUE |
-| B4 | « An das Lager melden » double à chaque clic | rejoué |  |  | MANQUE |
-| B5 | Numéro de plan écrit autrement non retrouvé | rejoué |  |  | MANQUE |
-| B6 | Double Schicht au second clic | rejoué |  |  | MANQUE |
-| B7 | La série dépasse la fin de validité | rejoué |  |  | MANQUE |
-| B8 | « werktags » lu « täglich » | rejoué |  |  | MANQUE |
-| B9 | Matériel « bleibt liegen » crée de faux manques | rejoué |  |  | MANQUE |
-| B10 | Détecteurs inconnus comptés 0 | rejoué |  |  | MANQUE |
-| B11 | Überwachungsposten : trois nombres différents | rejoué |  |  | MANQUE |
-| B12 | Schichten annulées comptées | rejoué |  |  | MANQUE |
-| B13 | Réservation d'un Kasten sans titre perdue | rejoué |  |  | MANQUE |
-| B14 | Bahnübergangsposten traités comme matériel | rejoué |  |  | MANQUE |
-| B15 | Handschalter à un sens : 1 contre 2 | rejoué |  |  | MANQUE |
+| D1 | Contrôle refusé par le serveur : l'écran dit « Geprüft » | rejoué | « geprüft » seulement une fois enregistré, bandeau de refus | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| D2 | L'écran propose le contrôle que le serveur refusera | rejoué | contrôle fermé pour qui a planifié, même règle que le serveur | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| D3 | Nouvelle version avec nom, date et signature de l'ancien Planprüfer | rejoué | nouvelle version sans date ni signature, l'archive les garde | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| D4 | Hausregeln non lues : le contrôle fige un calcul moins sûr | lu | contrôle fermé tant que les règles de la maison ne sont pas lues | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| D5 | Saisie effacée pendant l'envoi de la page du Lageplan | lu | la page s'ajoute au dossier du moment | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| D6 | Enregistrement échoué invisible hors Ergebnis, départ sans question | lu | bandeau sur tous les onglets, question avant de quitter | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| D7 | Compléter l'Abschnitt 1 change le Planer | rejoué | compléter l'Abschnitt 1 ne change plus le Planer | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| D8 | Cloche « Planprüfung » jamais partie après relecture | rejoué | la cloche repart après relecture | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| D9 | Liste non lue prise pour « aucun dossier » | lu | « non lue » dite, liste relue avant de créer | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| D10 | Import : l'auteur peut contrôler son propre plan | rejoué | l'auteur d'origine reste connu et ne contrôle pas | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| D11 | Dossier exporté non réimportable | rejoué | les champs exportés sont réimportés | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| D12 | Export « Ohne Namen » contient noms, signature et téléphone | rejoué | signatures, noms, téléphone, courriel retirés | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| D13 | Serveur : les réglages (`optionen`) échappent au jugement des quatre yeux | rejoué | migration 20261223410000 avec retour, NON POSÉE | app-1223-vier-augen-pglite | FAIT 76cb8437748 |
+| D14 | Même personne, nom écrit autrement : compte pour deux | rejoué | comparaison de nom unique | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| D15 | Date de signature en jour UTC | rejoué | jour de Berlin | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| B1 | Puce et Abgleich jugent sur l'ancien dossier, la Tafel sur le nouveau | rejoué | la lecture la plus récente fait foi partout | app-1223-dossier(-schirm) | FAIT 76cb8437748 |
+| B2 | Abgleich coupé à 20 plans sans le dire | lu | limite 60, le reste au-delà se dit | app-1223-bezug | FAIT 1608e4489b7 |
+| B3 | Même personne comptée sur deux postes | rejoué | une personne compte une fois | app-1223-bezug | FAIT 1608e4489b7 |
+| B4 | « An das Lager melden » double à chaque clic | rejoué | demande comparée par Kasten, garde du double clic | app-1223-bezug | FAIT 1608e4489b7 |
+| B5 | Numéro de plan écrit autrement non retrouvé | rejoué | une seule écriture du numéro (`siplaNummer.js`) | app-1223-bezug | FAIT 1608e4489b7 |
+| B6 | Double Schicht au second clic | rejoué | rejugé à l'écriture, déjà créée = refusée | app-1223-bezug | FAIT 1608e4489b7 |
+| B7 | La série dépasse la fin de validité | rejoué | hors validité = refusée | app-1223-bezug | FAIT 1608e4489b7 |
+| B8 | « werktags » lu « täglich » | rejoué | pas de dimanche ; samedi compris, fériés non jugés | app-1223-bezug | FAIT 1608e4489b7 |
+| B9 | Matériel « bleibt liegen » crée de faux manques | rejoué | ce qui reste posé n'est plus redemandé | app-1223-bezug | FAIT 1608e4489b7 |
+| B10 | Détecteurs inconnus comptés 0 | rejoué | « offen » au lieu de 0 | app-1223-bezug | FAIT 1608e4489b7 |
+| B11 | Überwachungsposten : trois nombres différents | rejoué | un seul nombre | app-1223-bezug | FAIT 1608e4489b7 |
+| B12 | Schichten annulées comptées | rejoué | annulées ignorées | app-1223-bezug | FAIT 1608e4489b7 |
+| B13 | Réservation d'un Kasten sans titre perdue | rejoué | réservation retrouvée par le Kasten | app-1223-bezug | FAIT 1608e4489b7 |
+| B14 | Bahnübergangsposten traités comme matériel | rejoué | compté comme personne, jamais commandé | app-1223-bezug | FAIT 1608e4489b7 |
+| B15 | Handschalter à un sens : 1 contre 2 | rejoué | l'écart avec la feuille est dit, personnel laissé à 2 | app-1223-bezug | FAIT 1608e4489b7 |
 | M1 | Liste à 1440 : boutons coupés à droite ; à 390 « Öffnen » hors écran | écran |  |  | MANQUE |
 | M2 | Panneau du Zwilling en tête de tous les onglets, tout le premier écran au téléphone | écran |  |  | MANQUE |
 | M3 | « Schicht ohne Sicherungsplan » : 59 lignes sans repli | écran |  |  | MANQUE |

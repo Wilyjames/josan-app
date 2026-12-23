@@ -68,5 +68,16 @@ Il remplace la règle du lot 1 : prendre la tête de la branche, pas 22af77487d9
 - Sans clé, sans migration, aucune donnée touchée.
 - **Vu dans l'app montée, en 1440 et en 390** : trou confirmé, signature, « Nein » puis « Ja », tout est en base. Images `5-…` dans `compte4/captures/p4-ln-auto/`.
 - **Tests :** nouveaux bancs verts, UTC et Berlin. Voisins sur l'état final : 162 fichiers, 2 631 tests verts, UTC. **Pas joués :** suite entière, bancs PGlite, assemblage avec la branche de P5.
-- **Reste :** le chiffre du menu « Postfach » est compté par le serveur, qui compte encore Sakra pour un LN Büro. Il faudrait une migration ; pas écrite.
-- La boîte ne s'ouvre pas quand le Zwilling libère un LN : là, c'est le « Ja » du Zwilling qui vaut.
+- Le compteur du serveur et le « Ja » du Zwilling : faits au lot 6.
+
+## Lot 6 · le Ja du Zwilling, le compteur, l'assemblage avec P5 · f04718568b7 · PRÊT
+La branche contient maintenant la tête c4/app-entiere-tete-1223 (e4797485c75). Trois petits conflits avec P3 (`ausfuehren.js`, `gesten.js`, `ZwillingAuftraege.jsx`) sont résolus : le droit de P3 est vérifié d'abord, puis les faits sont montrés.
+1. **Ja du Zwilling** : avant que le Ja compte, la même boîte que sur le document (numéro, période, destinataires, prochain Termin). « Abbrechen » n'écrit rien, l'ordre reste ouvert. Un LN avec un trou non confirmé, non signé par le bureau ou illisible n'est jamais libéré, même si l'ordre est déjà « faellig » : l'exécution relit la fiche. Le trou vaut pour tous les LN, pas seulement Büro. Sans clé.
+2. **Migration `20261223450000_ln_postfach_zaehler_ohne_sakra_1223`**, avec retour, **non posée** : le compteur « Postfach » du serveur ne compte plus Sakra pour un LN Büro, puis l'état gardé est recalculé une fois. Aucune fiche touchée. Essai PGlite : 960 cas, 0 écart avec la règle de l'app ; jouée deux fois ; après le retour, l'ancienne règle est là. Le recalcul lui-même a été appelé sur une fonction factice, pas sur la vraie.
+3. **Assemblage avec P5, joué et réussi** (`scripts/p4-ln-auto-1223/assemblage.pglite.mjs` ; toutes les migrations, la fonction de bord livrée, faux Microsoft ; LN et PDF écrits par l'app) :
+   - signé mais pas libéré : le Termin passe, 0 e-mail ;
+   - libéré, sans Ja : trois passages dont un Termin, 0 e-mail ; « LN-Versand » montre le LN et ses destinataires ;
+   - Ja dans « LN-Versand » : rien ne part au clic ;
+   - Termin suivant : 1 e-mail, 1 pièce, le PDF de la Freigabe à l'octet ; ensuite plus rien.
+- **Vu dans l'app montée, 1440 et 390** (images `6-…`) : refus sur le trou, boîte, « Abbrechen » ; « Jetzt freigeben » en 390 seulement. Avec la clé `zwilling:mein_fokus_1208` retirée du banc, sinon l'écran n'apparaît pas (voir l'inventaire).
+- **Tests, UTC, sur la branche réunie :** 290 fichiers, 3 870 tests, 1 rouge : `ueberwachung-r8.test.js`. Il vient de la tête, pas de ce lot : `register.js:53` cite `ZwillingAuftraege.jsx:24`, l'appel y est à la ligne 33. Bancs du lot aussi verts à Berlin. **Pas joués :** suite entière, vrai Microsoft, écran V2 « Ausführung der Entscheidungen » avec un ordre LN.

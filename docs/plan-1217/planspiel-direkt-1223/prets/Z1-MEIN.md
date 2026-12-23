@@ -1,6 +1,56 @@
 # Z1-MEIN · Mein digitaler Zwilling
 
-**PRÊT POUR LA RÉUNION (réception à faire) · lot 3, l'écran du bureau branché** · `c4/zwilling-neu-mein-1223` @ 14a05f4c18f · base c8df5beecde + socle de Z0 ad7ab93f362 · clé `zwilling:nach_planspiel_1223`, éteinte · aucune migration.
+**PRÊT POUR LA RÉUNION (réception à faire) · lots 4 à 6** · `c4/zwilling-neu-mein-1223` @ b92f1cc69d4 · contient la base 3ad4ba9ac80, Z0 f93accf3e61, Z3 26d8332e3b8, Z4 81b5c957bc4, Z5 b192bd87dcd · clé `zwilling:nach_planspiel_1223`, éteinte.
+
+**Ce qui change, clé allumée**
+- **Liste complète** (`useListe`) : les cas calculés y sont, avec leur heure. « Nicht gelesen: Berechnete Fälle » a disparu.
+- **Une lecture pour les ordres** (`zwilling_schirm_mein_lesen`) : vrai nombre, « für dich », le reste sous « Für andere im Büro ». Fonction pas posée ou éteinte : les lectures d'aujourd'hui.
+- **Un geste par groupe d'ordres**, toujours confirmé. « Alle ausführen » seulement si chaque ordre attend un Ja et se défait ; il ne prend que les ordres lus. « Alle verwerfen » et « Alle stoppen » sont en petit, après « Ansehen ». Arrêt au premier échec, avec le compte.
+- **Une étape d'Ablauf s'ouvre sur place** (détail de Z4) ; « Zurück » ramène à la carte.
+- **Page du Mitarbeiter** (« Alles ansehen » sur Heute) : ce qui l'attend, ce que le bureau fait pour lui, ses prochaines Schichten. Même liste et même nombre que Heute.
+- **Carte dans la Lage** : ce que le Zwilling a fait, le nombre de propositions, un bouton vers la page. Pas de deuxième liste.
+- **Retours de COORD4 :** le LV en une phrase ; « zuerst: Baustelle, bis Tag » ; ce que la personne voit seulement passe sous son propre titre ; place laissée au bouton J dans les cartes.
+- **Décisions** (Z3) sous « Entscheidungen », lues seulement si on ouvre.
+
+**Mesuré dans l'app montée** (base inventée, clés H96, migrations de Z5 posées dans le banc, 360 × 780)
+
+| | Résultat |
+|---|---|
+| Premier bouton, 15 profils | entre 332 et 443 px, toujours visible ; direction 443 (3637 hier) |
+| Contenu utile | 0,2 à 0,3 s ; Lohn 0,7 s ; direction à processeur ×4 : 0,7 s |
+| Rien ne déborde, pas de « nichts für dich » | 15 sur 15 |
+| 331 propositions inventées | nombres exacts ; rejeter 30 d'un coup : 0,5 s, vérifié dans la base |
+| Réseau coupé pendant le geste | rien d'écrit, « 0 erledigt, dann angehalten. 300 noch offen. » |
+| « Alle ausführen » sur 3 ordres, puis « Rückgängig » sur un | vérifié dans la base : 3 exécutés, puis 1 défait |
+| Retour après une coupure | l'écran se relit seul, 1,9 s après le retour sur l'onglet |
+| Einsatzleiter à 768 et 1440 | premier bouton à 278 et 284 px, rien ne déborde |
+| Clé éteinte (direction) | le nouvel écran n'apparaît pas, celui d'hier est là (vu à l'image) |
+
+**Tests :** au dernier commit, `zwillingNeu` et `zwillingMa` 196 verts et l'échec attendu, UTC et Berlin (UTC : `zwillingMa` avant la dernière retouche). Le reste a été joué au commit 48f2f7e1237, avant le socle 6b. UTC : `zwillingNeu`, `zwillingMa`, `maHeute`, `ma-design`, mz, audit104, einstieg, vitesse4-mz et le banc serveur de Z5, 703 verts et 1 échec attendu (deux sessions) ; `tagesbericht` 3129 verts ; `smart`, `raccord7` et le relevé des ancres 398 verts. Berlin : `zwillingNeu`, `zwillingMa`, `maHeute`, 359 verts et le même échec attendu. ESLint propre sur `zwillingNeu` et `zwillingMa`.
+
+**Pas fait, pas essayé**
+1. « Ja » et « Rückgängig » n'ont été joués dans l'app montée qu'avec un seul des gestes de l'app (`dc.zurueckholen`). 768 et 1440 : Einsatzleiter seulement.
+2. La suite complète du dépôt.
+3. **Blocages de 480 à 740 ms à processeur ×4** (but : 200). Mesuré au profileur chez Einsatzleiter et Lohn : l'écran s'affiche en 0,6 s, sans blocage de plus de 140 ms ; les longs viennent après 2 s, pendant le calcul en arrière-plan (Teile `eingang`, `wochenwelt`, `ablaeufe`) et l'arrivée des données (`v2Zufuhr`). Signalé à Z0.
+4. La direction voit 45 à 83 requêtes à l'ouverture, presque toutes de ce calcul. Le but d'une lecture n'est tenu que pour les ordres.
+5. « Was der Zwilling heute für dich getan hat » n'existe pas chez le Mitarbeiter : aucune lecture ne lui est ouverte.
+
+**Fichiers d'autres fenêtres touchés**
+- Z0 : `kern/worte.js` (`lv_waechter`, `lvSatz`) et `kern/liste.js` (LV, « zuerst »).
+- `zwillingMa/beiDir1222.js` : la clé neuve allume aussi la liste commune de Heute. Sa clé d'origine (`planspiel:plan_konzept_1222`) n'est pas dans les clés H96 ; sans cela la feuille disait « 0 bei dir » pendant que Heute montrait des choses à faire. **Donc Heute change aussi, clé allumée.** « Ich bin vor Ort » ne bouge pas (389 px avec la bande d'anniversaire).
+- Même fichier : « Präsenz deines Teams melden » était dit deux fois ; corrigé aussi sous `plan_konzept_1222`.
+
+**Pour les autres**
+- **Z0 et Z5 : les noms ne vont pas ensemble.** `kern/anschluss.js` appelle `zwilling_neu_berechnet_lesen` et `_ablegen` ; Z5 a livré `teile.direkt` et `zwilling_schirm_ablegen`. Aujourd'hui chaque ouverture reçoit un 404 et rien n'est gardé.
+- **Z0 :** « Bus 5 Panne: gemeldet » n'a que « Öffnen » ; « … fällt am 24.12.2026 aus » répète le jour écrit dessous.
+- **S5 :** une notification couvre encore les onglets « Mein Zwilling / Planspiel » pendant quelques secondes.
+- **COORD2 :** deux sessions exécutent encore un ordre deux fois ; le remède de Z5 est prêt (`Z5-SERVER-einmal.diff`).
+
+Images : `z1-lot6-*.jpg`.
+
+---
+
+**DÉJÀ RÉUNI · lot 3, l'écran du bureau branché** · `c4/zwilling-neu-mein-1223` @ 14a05f4c18f · base c8df5beecde + socle de Z0 ad7ab93f362 · clé `zwilling:nach_planspiel_1223`, éteinte · aucune migration.
 - **Clé allumée**, onglet « Mein Zwilling » : le nouvel écran remplace toute la pile d'hier, qui reste sous « Alle Funktionen und Abläufe ». « Bisherige Ansicht » passe sous l'écran. **Clé éteinte, Lage, ou compte hors bureau : l'élément d'hier.**
 - **App montée**, base inventée, clés de la prod H96, 360 × 780 :
 
