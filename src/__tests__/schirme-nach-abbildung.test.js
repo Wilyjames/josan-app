@@ -83,7 +83,9 @@ const quelle = (rel) => {
 const ANKER_ATTRIBUTE = ["data-anker", "data-testid", "data-geste", "id", "anker"];
 
 const literalDa = (src, anker) =>
-  ANKER_ATTRIBUTE.some((attr) => src.includes(`${attr}="${anker}"`));
+  ANKER_ATTRIBUTE.some((attr) => src.includes(`${attr}="${anker}"`)
+    // 23.12.2026 (S5-LAGE) : un même bloc rendu en deux parts, attr={part==="rest"?"lage.tor-rest":"lage.tor"} — l'ancre entière, en littéral, dans une des deux branches
+    || [...src.matchAll(new RegExp(`${attr}=\\{[^{}?]*\\?"([^"{}]*)":"([^"{}]*)"\\}`, "g"))].some((m) => m[1] === anker || m[2] === anker));
 
 /** 02.10.2026 · UNE ANCRE POSÉE PAR UNE CONSTANTE EST PRÉSENTE, quand le JSX
  *  écrit `data-anker={NOM}`, que NOM est importé d'un fichier du dépôt, et que
