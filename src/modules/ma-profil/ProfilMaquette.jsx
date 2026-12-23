@@ -50,7 +50,7 @@ import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
 import { handfahrtenProfilAn, handfahrtenRepo } from "../fahrgemeinschaft/handfahrtenProfil.js";
 import { meineHandFahrten } from "../fahrgemeinschaft/meineFahrten.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
-import { passwortFehlerText, dateiLaden, p57aAn, MA_PROFIL_P57A_SCHALTER, AENDERUNG_VORLAGE, antragVorlageSetzen, pwHinweisAn, pwHinweisText } from "../../ma/profilHilfen.js";
+import { passwortFehlerText, dateiLaden, p57aAn, MA_PROFIL_P57A_SCHALTER, AENDERUNG_VORLAGE, antragVorlageSetzen, pwHinweisAn, pwHinweisText, ohneAkteHilfeAn } from "../../ma/profilHilfen.js"; import { ProfilOhneAkte } from "./ProfilOhneAkte.jsx";
 export { p57aAn, MA_PROFIL_P57A_SCHALTER }; // eslint-disable-line react-refresh/only-export-components -- les helpers restent ici, bancs lisant la source
 import { readFromKarte as kastenKarte } from "../../data/backendFlag.js";
 import { startpunktMeldungSenden } from "../notifications/startpunktMeldung.js";
@@ -228,7 +228,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   }, [viewAs, meId]);
   //  T44 · 42 C10 : un compte sans fiche se dit à la Diagnose, derrière
   //  `auth:konto_ohne_akte_hinweis`. AUS : rien du tout — l'écran d'aujourd'hui.
-  if (!me) { kontoOhneAkteMelden("ma-profil", meId); return <div className="mx-page mx-prof-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>; }
+  if (!me && ohneAkteHilfeAn()) { kontoOhneAkteMelden("ma-profil", meId); return <ProfilOhneAkte toast={toast} nurLesen={!!viewAs} />; } /* ma:profil_ohne_akte_1223 */ if (!me) { kontoOhneAkteMelden("ma-profil", meId); return <div className="mx-page mx-prof-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>; }
 
   // ---------- Stammdaten (NW-03, NW-05, NW-06) ----------
   const updMe = (extra) => {

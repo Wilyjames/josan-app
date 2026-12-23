@@ -82,7 +82,7 @@ import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { Le
 import { projekteRepository } from "../../projekte/repository.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
-import { panelZeigen } from "../panelZeigen.js"; import { lnZielReiter } from "../lnBereiche.js";   /* REV-LN 1111 · P032-1, P032-3 */ import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND, rueckgabeZuPruefen } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { entscheidungMitLauf } from "../entscheidungLauf.js"; import { bereichVon, bereichZahlen, LN_REITER_LABEL, LN_BEREICHE } from "../lnBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */ import { lnOrdreReiterAn, LN_ORDRE_GRUPPEN, LN_ORDRE_START, gruppeVon, ersterOrdreReiter, ordreZahlen, lnOrdreKopfAn, lnOrdreProfilAn, lnOrdreCssAn } from "../lnOrdre.js"; import "../ln-ordre.css";   /* LN-ORDRE W7 (12.11, D4) : la feuille du module, bornée à data-ln-css="an" */   /* LN-ORDRE W2 (12.11) : quatre groupes sous AN de ln:ordre_reiter */   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
+import { panelZeigen } from "../panelZeigen.js"; import { lnZielReiter } from "../lnBereiche.js"; import { lnZielElement, zielZeigen } from "../zielZeigen.js";   /* REV-LN 1111 · P032-1, P032-3 */ import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND, rueckgabeZuPruefen } from "../ausgabeRueckgabe.js"; import LnZentrale from "./LnZentrale.jsx"; import LnBereiche from "./LnBereiche.jsx"; import LnKopf from "./LnKopf.jsx"; import { entscheidungMitLauf } from "../entscheidungLauf.js"; import { bereichVon, bereichZahlen, LN_REITER_LABEL, LN_BEREICHE } from "../lnBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */ import { lnOrdreReiterAn, LN_ORDRE_GRUPPEN, LN_ORDRE_START, gruppeVon, ersterOrdreReiter, ordreZahlen, lnOrdreKopfAn, lnOrdreProfilAn, lnOrdreCssAn } from "../lnOrdre.js"; import "../ln-ordre.css";   /* LN-ORDRE W7 (12.11, D4) : la feuille du module, bornée à data-ln-css="an" */   /* LN-ORDRE W2 (12.11) : quatre groupes sous AN de ln:ordre_reiter */   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -126,8 +126,8 @@ export default function LnManagementView(props) {
     // pas et cet écran se comporte comme hier — un intégrateur qui n'a pas
     // encore posé le montage ne voit pas un onglet vide.
     dossier = null } = props;
-  const ordreAn = lnOrdreReiterAn(); const kopfAn = lnOrdreKopfAn(); const [seg, setSeg] = useState("zeitraum"); const [ordreStart, setOrdreStart] = useState(ordreAn); if (ordreStart) { setOrdreStart(false); if (!(lnZiel && (lnZiel.key || lnZiel.unteransicht))) setSeg(LN_ORDRE_START); }   // LN-ORDRE W2 : sous AN, on entre sur la file du jour (« Nach Tag »), une fois, sauf si un lien vise un onglet (motif « ajuster pendant le rendu », comme lnZiel plus bas) ; à AUS, comme hier
-  const strukturAn = lnStrukturAn(); const [strukturStart, setStrukturStart] = useState(strukturAn); const [strukturZahlenBand, setStrukturZahlenBand] = useState(null); if (strukturStart) { setStrukturStart(false); if (!(lnZiel && (lnZiel.key || lnZiel.unteransicht))) setSeg(LN_ZONE_START); } else if (strukturAn && segAn(seg) !== seg) setSeg(segAn(seg)); else if (!strukturAn && LN_SEGS_NEU.includes(seg)) setSeg(ordreAn ? LN_ORDRE_START : "zeitraum");   // LN-STRUKTUR C : sous AN, on entre sur « Zu prüfen » ; un onglet d'hier (lien, cloche, recherche) mène à son sous-onglet (segAn) ; AUS : rien
+  const ordreAn = lnOrdreReiterAn(); const kopfAn = lnOrdreKopfAn(); const [seg, setSeg] = useState("zeitraum"); const [ordreStart, setOrdreStart] = useState(ordreAn); if (ordreStart) { setOrdreStart(false); if (!(lnZiel && (lnZiel.key || lnZiel.unteransicht || lnZiel.bi != null))) setSeg(LN_ORDRE_START); }   // LN-ORDRE W2 : sous AN, on entre sur la file du jour (« Nach Tag »), une fois, sauf si un lien vise un onglet (motif « ajuster pendant le rendu », comme lnZiel plus bas) ; à AUS, comme hier
+  const strukturAn = lnStrukturAn(); const [strukturStart, setStrukturStart] = useState(strukturAn); const [strukturZahlenBand, setStrukturZahlenBand] = useState(null); if (strukturStart) { setStrukturStart(false); if (!(lnZiel && (lnZiel.key || lnZiel.unteransicht || lnZiel.bi != null))) setSeg(LN_ZONE_START); } else if (strukturAn && segAn(seg) !== seg) setSeg(segAn(seg)); else if (!strukturAn && LN_SEGS_NEU.includes(seg)) setSeg(ordreAn ? LN_ORDRE_START : "zeitraum");   // LN-STRUKTUR C : sous AN, on entre sur « Zu prüfen » ; un onglet d'hier (lien, cloche, recherche) mène à son sous-onglet (segAn) ; AUS : rien
   // ------------------------------------------------------------
   //  30.09.2026 · Wortlaut 270 ① — LES ONGLETS TIENNENT SUR UNE LIGNE AU
   //  TÉLÉPHONE, ET L'ONGLET OUVERT RESTE DANS LE CADRE.
@@ -298,14 +298,14 @@ export default function LnManagementView(props) {
   const [boxZielKey, setBoxZielKey] = useState("");
   const uploadBox = useRef(null);                          // box ciblée par l'upload
   const fileInput = useRef(null);
-  const geoeffnet = useRef(new Set());
+  const geoeffnet = useRef(new Set()); const unlesbar = useRef(new Set());
   const [, bump] = useState(0);
 
   // Le clic de cloche est un ÉVÉNEMENT, pas un état : on ajuste pendant le
   // rendu (motif React « adjusting state when a prop changes »), et l'effet ne
   // fait plus que le défilement. Le surlignage n'a pas besoin de minuterie —
   // la carte quitte la file dès que le LN est accepté.
-  if (lnZiel && (lnZiel.key || lnZiel.unteransicht) && lnZiel.t !== zielT) {   // REV-LN 1111 · P032-3 : un onglet visé SANS box (bande « Josan denkt mit ») s'ouvre aussi
+  if (lnZiel && (lnZiel.key || lnZiel.unteransicht || lnZiel.bi != null) && lnZiel.t !== zielT) {   // REV-LN 1111 · P032-3 : un onglet visé SANS box (bande « Josan denkt mit ») s'ouvre aussi
     setZielT(lnZiel.t);
     // 30.09.2026 · E3 — LE LIEN DE KLASSISCH VISE UN ONGLET, PAS SEULEMENT
     // L'ÉCRAN. `klassischNurLesen().ziel` porte `unteransicht:"dossier"` ;
@@ -313,7 +313,7 @@ export default function LnManagementView(props) {
     // file « Nach Tag », c'est-à-dire là d'où il venait. L'onglet n'est visé
     // que s'il EXISTE (prop `dossier` posée) : autrement on retombe sur le
     // comportement d'hier, au lieu d'ouvrir un onglet qui n'est pas là.
-    setSeg(lnZielReiter(lnZiel, { dossier: !!dossier, klassisch: !!klassisch, postfach: true, zeitraum: true }));
+    setSeg(lnZielReiter(lnZiel, { dossier: !!dossier, klassisch: !!klassisch, postfach: true, zeitraum: true, zuPruefen: (bi) => (mgmt.liste || []).some((e) => e.bi === bi && e.lnStatus === "eingereicht") }));
     setFokusKey(lnZiel.key || "");
   }
   useEffect(() => {
@@ -323,13 +323,13 @@ export default function LnManagementView(props) {
     return () => clearTimeout(t);
   }, [fokusKey]);
   // REV-LN 1111 · P032-3 : un onglet visé sans box — le bandeau des onglets (et donc l'onglet ouvert) vient à l'écran.
-  const zielNurReiter = lnZiel && !lnZiel.key && lnZiel.unteransicht ? lnZiel.t : 0;
+  const zielNurReiter = lnZiel && !lnZiel.key && (lnZiel.unteransicht || lnZiel.bi != null) ? lnZiel.t : 0; const zielBi = lnZiel && lnZiel.bi != null ? lnZiel.bi : null; const zielListe = strukturAn && (zielBi != null || (lnZiel && lnZiel.unteransicht === "zeitraum"));   /* A2-TERRAIN 1223 : la carte, pas la barre des onglets */
   useEffect(() => {
-    if (!zielNurReiter) return;
+    if (!zielNurReiter) return; if (zielListe) return zielZeigen(() => lnZielElement(document, zielBi));
     const t = setTimeout(() => reiterRef.current && reiterRef.current.scrollIntoView
       && reiterRef.current.scrollIntoView({ block: "start", behavior: "smooth" }), 80);
     return () => clearTimeout(t);
-  }, [zielNurReiter]);
+  }, [zielNurReiter, zielListe, zielBi]);
   const suchQuellen = useMemo(() => lnSuchQuellen({ mgmt, statusLabel: (st) => tt((LN_STATUS_META[st] || LN_STATUS_META.angefordert).label), oeffnen: (zielSeg, k) => zuSchirm("ln", k, { extra: { seg: zielSeg }, aktuelleView: "ln" }) }), [mgmt]);   // SUCHE-MODULE L2 : boxen + Tage de la semaine ouverte
   const wTage = week ? wochenTage(week) : [];
   const lnBandAn = enteteVueAn("ln"); useModulBandMelden("ln", lnBandAn ? { bereiche: strukturAn ? LN_ZONEN : ordreAn ? LN_ORDRE_GRUPPEN : LN_BEREICHE, aktiv: strukturAn ? zoneVonSeg(seg) : ordreAn ? gruppeVon(seg) : bereichVon(seg), onWahl: setSeg, da: (s) => (s !== "dossier" || !!dossier) && (s !== "klassisch" || !!klassisch), ...(strukturAn && strukturZahlenBand ? { zahlen: strukturZahlenBand } : {}) } : null);   // n°1058-c · ui:entete_alle_1123 : sous AN, les Bereiche passent dans la bande du Ressort (modèle Personal) ; AUS : rien n'est annoncé
@@ -374,14 +374,14 @@ export default function LnManagementView(props) {
   const oeffnen = async (e, d) => {
     const datei = d || e;
     if (!datei || !datei.fileId) return;
-    geoeffnet.current.add(datei.fileId); bump((x) => x + 1);
-    //  La marque « lu » reste POSEE AVANT la lecture : c est elle qui debloque
-    //  `mussOeffnen` (n°209), et une piece disparue ne doit pas geler la
-    //  decision — le hook le dit a l ecran, la garde ne se referme pas.
-    await ansicht.oeffnen(datei.fileId, datei.fname || tt("Leistungsnachweis"));
+    //  A2-TERRAIN 23.12 : « lu » se pose APRES l ouverture reussie. Avant, un fichier introuvable comptait comme vu et
+    //  « Akzeptieren » s ouvrait. Une piece disparue ne gele pas la decision : `unlesbar` laisse ablehnen, jamais annehmen.
+    const da = await ansicht.oeffnen(datei.fileId, datei.fname || tt("Leistungsnachweis")).catch(() => null);
+    if (da) { geoeffnet.current.add(datei.fileId); unlesbar.current.delete(datei.fileId); } else unlesbar.current.add(datei.fileId);
+    bump((x) => x + 1);
   };
   const ungelesen = (e) => ungeleseneDateien(e, geoeffnet.current);
-  const mussOeffnen = (e) => entscheidungGesperrt(e, geoeffnet.current);
+  const mussOeffnen = (e) => entscheidungGesperrt(e, geoeffnet.current); const nichtLesbar = (e) => { const u = ungelesen(e); return u.length > 0 && u.every((d) => unlesbar.current.has(d.fileId)); };
 
   // ============================================================
   //  04.09.2026 · §F — L'OBJET DE LA DÉCISION, NOMMÉ.
@@ -425,7 +425,7 @@ export default function LnManagementView(props) {
   };
   const ablehnenStart = (e) => { setAblehnZiel(e.key); setGrundId(ABLEHNUNG_GRUENDE[0].id); setNote(""); };
   const ablehnenSenden = async (e) => {
-    if (mussOeffnen(e)) return toast && toast(tt("Bitte zuerst den Nachweis öffnen"), "warn");
+    if (mussOeffnen(e) && !nichtLesbar(e)) return toast && toast(tt("Bitte zuerst den Nachweis öffnen"), "warn");
     // §F — le motif standardisé est TOUJOURS choisi (le <select> a un défaut) ;
     // la note libre, elle, est facultative à l'écran. Si elle est déjà écrite,
     // la boîte la relit ; sinon elle la DEMANDE (Pflicht) — un refus qui ne dit
@@ -553,7 +553,7 @@ export default function LnManagementView(props) {
 
   const strukturDa = (x) => (x !== "dossier" || !!dossier) && (x !== "klassisch" || !!klassisch); const strukturWocheKw = strukturAn && week && week.monday ? strukturKw(kwVonIso(strukturBerlinTag(week.monday))) : ""; const strukturFile = strukturAn ? zuPruefenFile({ liste: mgmt.liste || [], maAnfragen: ar.maAnfragen, dossiers: lnDossiers.lesung ? lnDossiers.lesung.dossiers : [], offen: (d) => eingangOffen(d) || (zurueck || []).includes(d), woche: week && week.tag, inWoche: (d) => dossierInWoche(kwsVonDossier(d), strukturWocheKw) }) : null; const strukturZahlen = strukturAn ? kopfZahlen({ bilanz, boxBilanz, rgBilanz, pruefenAnzahl: strukturFile.anzahl, pruefenVollstaendig: !!lnDossiers.lesung && !lnDossiers.fehler, reOffen: (mgmt.liste || []).filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && e.needsRe && !e.needsLn).length, tankOffen: tankbelegeTeilen(tankbelege).aFaire }) : null; if (strukturAn && strukturZahlen) { const zb = mgmt.zaehlerLaedt ? null : { pruefen: strukturZahlen.pruefen, fehlend: strukturZahlen.fehlend, abrechnung: strukturZahlen.abrechnung };   /* revue C-3 ② : pendant le chargement, aucune pastille */ if (JSON.stringify(zb) !== JSON.stringify(strukturZahlenBand)) setStrukturZahlenBand(zb); }   /* C-3 : les compteurs « à faire » des onglets de la bande */   // LN-STRUKTUR C : la file (un document une fois) et les quatre chiffres ; AUS : rien n'est calculé
   // -------------------- Carte d'un Baustellen-Tag --------------------
-  const EintragCard = (e) => eintragKarte(e, { CHIP, ContactActions, QuelleChip, ablehnZiel, ablehnenSenden, ablehnenStart, akteur, akzeptieren, alleKlaerungen, darfEntscheidungZurueck, darfLnSchreiben, data, dateiLoeschenFragen, dateienVon, drole, entkGrund, entkZiel, entschLaeuft, entschVon, fokusKey, fokusRef, geoeffnet, grundId, klaerDateien, klaerTxt, klaerZiel, korrKlaer, lauf, lnArtKarte, lnPapierAn, lnState, lnUploadStart, loescheEntsch, mgmt, mussOeffnen, note, oeffnen, reZuText, schreibTxt, schreibZiel, schreibenSenden, schreibenStart, setAblehnZiel, setEntkGrund, setEntkZiel, setGrundId, setKlaerDateien, setKlaerDcOffen, setKlaerTxt, setKlaerZiel, setKorrKlaer, setLnArtKarte, setNote, setSchreibTxt, setSchreibZiel, setZielKey, setZuordZiel, setZurueckGrund, setZurueckZiel, setzeEntsch, toast, ungelesen, week, zeigDateien, zeigLn, zielKey, zuordZiel, zuordnenSenden, zuordnenStart, zurueckGrund, zurueckZiel });
+  const EintragCard = (e) => eintragKarte(e, { nichtLesbar, CHIP, ContactActions, QuelleChip, ablehnZiel, ablehnenSenden, ablehnenStart, akteur, akzeptieren, alleKlaerungen, darfEntscheidungZurueck, darfLnSchreiben, data, dateiLoeschenFragen, dateienVon, drole, entkGrund, entkZiel, entschLaeuft, entschVon, fokusKey, fokusRef, geoeffnet, grundId, klaerDateien, klaerTxt, klaerZiel, korrKlaer, lauf, lnArtKarte, lnPapierAn, lnState, lnUploadStart, loescheEntsch, mgmt, mussOeffnen, note, oeffnen, reZuText, schreibTxt, schreibZiel, schreibenSenden, schreibenStart, setAblehnZiel, setEntkGrund, setEntkZiel, setGrundId, setKlaerDateien, setKlaerDcOffen, setKlaerTxt, setKlaerZiel, setKorrKlaer, setLnArtKarte, setNote, setSchreibTxt, setSchreibZiel, setZielKey, setZuordZiel, setZurueckGrund, setZurueckZiel, setzeEntsch, toast, ungelesen, week, zeigDateien, zeigLn, zielKey, zuordZiel, zuordnenSenden, zuordnenStart, zurueckGrund, zurueckZiel });
 
   // -------------------- Carte d'une Baustellenbox (Leistungszeitraum) --------------------
   const BoxCard = (box, kompakt = false) => boxKarte(box, { CHIP, ContactActions, QuelleChip, aBis, aVon, alleSenden, alleStart, alleZiel, anrBis, anrImZeitraum, anrSenden, anrStart, anrVal, anrVon, anrZiel, ansicht, boxHatUpload, boxLaeuft, boxZielKey, boxZuGrund, boxZuordZiel, boxZuordnenSenden, boxZuordnenStart, boxen, darfEntscheidungZurueck, data, drole, lnState, lnUploadStart, mBis, mVon, mgmt, offeneAnfrage, setABis, setAVon, setAlleZiel, setAnrBis, setAnrImZeitraum, setAnrVal, setAnrVon, setAnrZiel, setBoxLaeuft, setBoxZielKey, setBoxZuordZiel, setDcBox, setMBis, setMVon, setZeitraumZiel, setZrZurueckGrund, setZrZurueckZiel, toast, wTage, zeigDateien, zeigLn, zeitraumManuellSenden, zeitraumManuellStart, zeitraumZiel, zrZurueckGrund, zrZurueckZiel, kompakt });

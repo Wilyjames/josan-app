@@ -232,37 +232,37 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.antragStellen",
-  "text": "id=antraege.antragStellen | titre_de=Antrag stellen (Schichttausch oder Vorschuss) | ecran=MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:457) | bouton=Antrag senden | declencheur=clic | profil=mitarbeiter | droit=src/modules/antraege/repository.js:1821 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.j"
+  "text": "id=antraege.antragStellen | titre_de=Antrag stellen (Schichttausch oder Vorschuss) | ecran=MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:461) | bouton=Antrag senden | declencheur=clic | profil=mitarbeiter | droit=src/modules/antraege/repository.js:1823 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.j"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.vorschussEntscheiden",
-  "text": "type=glocke | ou=src/modules/antraege/repository.js:657 | quoi=vorschuss_genehmigt « vom Lohn abziehen » aux profils lohn_abzuege"
+  "text": "type=glocke | ou=src/modules/antraege/repository.js:659 | quoi=vorschuss_genehmigt « vom Lohn abziehen » aux profils lohn_abzuege"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.vorschussAbziehen",
-  "text": "id=antraege.vorschussAbziehen | titre_de=Vorschuss vom Lohn abziehen | ecran=Lohn › Abzüge (LohnabzuegeTab — paie, non lu) | declencheur=geste:antraege.vorschussEntscheiden | profil=lohn | droit=src/modules/antraege/repository.js:838 (darfLohn('lohn_abzuege', rolle, schreibRechte) quand l'écran nomme le rôle) | doutes=Paie — appelant non lu ; garde de rôle facultative à la porte (rolle absent = pa"
+  "text": "id=antraege.vorschussAbziehen | titre_de=Vorschuss vom Lohn abziehen | ecran=Lohn › Abzüge (LohnabzuegeTab — paie, non lu) | declencheur=geste:antraege.vorschussEntscheiden | profil=lohn | droit=src/modules/antraege/repository.js:840 (darfLohn('lohn_abzuege', rolle, schreibRechte) quand l'écran nomme le rôle) | doutes=Paie — appelant non lu ; garde de rôle facultative à la porte (rolle absent = pa"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.abzugStornieren",
-  "text": "type=glocke | ou=src/modules/antraege/repository.js:1214 | quoi=vorschuss_abgezogen « Lohnabzug zurückgenommen » au MA"
+  "text": "type=glocke | ou=src/modules/antraege/repository.js:1216 | quoi=vorschuss_abgezogen « Lohnabzug zurückgenommen » au MA"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.abzugStornieren",
-  "text": "type=glocke | ou=src/modules/antraege/repository.js:1221 | quoi=vorschuss_genehmigt réarmée au Lohn"
+  "text": "type=glocke | ou=src/modules/antraege/repository.js:1223 | quoi=vorschuss_genehmigt réarmée au Lohn"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "antraege.genehmigungZuruecknehmen",
-  "text": "type=glocke | ou=src/modules/antraege/repository.js:998 | quoi=cloches Lohn et « im Plan eintragen » retirées"
+  "text": "type=glocke | ou=src/modules/antraege/repository.js:1000 | quoi=cloches Lohn et « im Plan eintragen » retirées"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "arbeitsunfall.verbandbuchBearbeiten",
-  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2826) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
+  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2827) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
  },
  {
   "quelle": "D4",
@@ -502,12 +502,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.antraege.entfallenKaskade",
-  "text": "ou=src/modules/antraege/repository.js:1554 | plafond=Vorschuss genehmigt exclu | quoi=une dette accordée reste ouverte pour la dernière paie"
+  "text": "ou=src/modules/antraege/repository.js:1556 | plafond=Vorschuss genehmigt exclu | quoi=une dette accordée reste ouverte pour la dernière paie"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.antraege.vorschuss",
-  "text": "art=eingabe | quoi=le Mitarbeiter ouvre « Vorschuss beantragen » | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:503"
+  "text": "art=eingabe | quoi=le Mitarbeiter ouvre « Vorschuss beantragen » | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:507"
  },
  {
   "quelle": "D4",
@@ -522,7 +522,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.antraege.vorschussStellen",
-  "text": "art=eingabe | quoi=formulaire Vorschuss du Mitarbeiter | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:509"
+  "text": "art=eingabe | quoi=formulaire Vorschuss du Mitarbeiter | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:513"
  },
  {
   "quelle": "D4",
@@ -792,7 +792,7 @@
  {
   "quelle": "D2/ln2.json",
   "ablauf_oder_id": "ln.lnEinreichen",
-  "text": "doutes=L'écriture du rec vit dans ln/repository.js (lot ln3) : ce geste est décrit ici côté appelant ; ln3 devrait y renvoyer. lohnMonatZu voyage jusqu'à l'écran (hooks.js:120). | id=ln.lnEinreichen | titre_de=Leistungsnachweis hochladen (Mitarbeiter) | fichier_ligne=src/modules/ln/hooks.js:108 | ecran=SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:37 (useSakraLn) | bouton=« Hochladen"
+  "text": "doutes=L'écriture du rec vit dans ln/repository.js (lot ln3) : ce geste est décrit ici côté appelant ; ln3 devrait y renvoyer. lohnMonatZu voyage jusqu'à l'écran (hooks.js:120). | id=ln.lnEinreichen | titre_de=Leistungsnachweis hochladen (Mitarbeiter) | fichier_ligne=src/modules/ln/hooks.js:108 | ecran=SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:40 (useSakraLn) | bouton=« Hochladen"
  },
  {
   "quelle": "D2/ln2.json",

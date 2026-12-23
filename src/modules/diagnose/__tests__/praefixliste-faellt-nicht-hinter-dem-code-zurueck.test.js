@@ -304,6 +304,8 @@ const DYNAMISCHE_STELLEN = [
   "modules/planspielFassung/host/leihe.js  k",
   "modules/planspielFassung/regeln/EinstellenEmpfang.jsx  AN_MARKE",
   "modules/projektierung/faTelefon.js  k",
+  // 23.12.2026 (h96h) : `k` est une des deux marques nommées juste au-dessus (DATEI_MARKEN), lues seulement, dans le sessionStorage de cet onglet — lu, sain.
+  "modules/pwa/rueckkehr.js  k",
   // 12.11.2026 (SMART CH3, union smart-f1) : le magasin de l'Auftragsbuch par compte. `getItem/setItem(key)`
   //  transmettent la clé de leur appelant (auftraege.js / aufschub.js : « josan:assistent:auftraege »,
   //  AUFSCHUB_KEY) ; `kontoSchluessel(key, id)` et `lk` valent « <cette clé>@konto:<id> », SEULEMENT pour

@@ -473,7 +473,7 @@ describe("⑤ index.js, la porte du module", () => {
     expect(typeof m.tagesberichtMenue).toBe("function");
     expect(typeof m.tagesberichtNav).toBe("function");
     expect(m.schalter.tagesberichtMenue).toBe(m.tagesberichtMenue);
-  });
+  }, 120000);   // 23.12 : le premier import transforme tout le module (20 s sur une machine à 4 cœurs) ; le délai, pas la mesure
   const hook = da && /export (function|const) useTagesberichtSchalter\b/.test(lies("src", "modules", "tagesbericht", "schalter.js"));
   it.skipIf(!hook)("useTagesberichtSchalter (A3) est exporté : le patch 717/4037 peut se poser", async () => {
     const m = await import("../index.js");

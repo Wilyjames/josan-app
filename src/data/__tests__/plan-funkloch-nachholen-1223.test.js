@@ -3,9 +3,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-const faux = vi.hoisted(() => ({ rpc: {}, an: true, schreibt: [] }));
+const faux = vi.hoisted(() => ({ rpc: {}, an: true, schreibt: [], ausstehend: false }));
 vi.mock("../../supabase.js", () => ({ supabase: { rpc: async (nom, args) => { if (/schreiben/.test(nom)) faux.schreibt.push(args); const a = faux.rpc[nom], r = typeof a === "function" ? a(args) : a; return r && r.__error ? { data: null, error: r.__error, status: r.status } : { data: r, error: null }; } } }));
-vi.mock("../backendFlag.js", async (echt) => ({ ...(await echt()), schalterAn: (k) => k === "fix:plan_funkloch_1223" && faux.an }));
+vi.mock("../backendFlag.js", async (echt) => ({ ...(await echt()), schalterAn: (k) => k === "fix:plan_funkloch_1223" && faux.an, konfigAusstehend: () => faux.ausstehend }));
 import * as P from "../repositories/planung.js";
 import { funklochNachholen } from "../../lib/planFunkloch.js";
 import { packWeek, unpackWeek, emptyBlock } from "../../lib/woche.js";
@@ -55,6 +55,17 @@ describe("Funkloch · nach dem Neuladen", () => {
   });
   it("deux pages ont laissé chacune leur saisie : les deux partent, dans l'ordre", async () => {
     lege(5000, "|x|1"); lege(1000, "|x|2", woche("07:00-15:00", "Tor Drei")); expect(await funklochNachholen(TAG)).toBe("gesendet"); expect(zelle()).toMatchObject({ uhrzeit: "09:00-17:00", tp: "Tor Drei" }); expect(liegt()).toBe(0);
+  });
+  it("plan lu avant les clés : gardée, puis partie seule quand la carte arrive ; clé éteinte : plus aucun essai", async () => {
+    vi.useFakeTimers(); try {
+      faux.an = false; faux.ausstehend = true; lege(); expect(await funklochNachholen(TAG)).toBe(null); await vi.advanceTimersByTimeAsync(9000); expect(liegt()).toBe(1); expect(faux.schreibt).toHaveLength(0); expect(vi.getTimerCount()).toBe(1);
+      faux.an = true; faux.ausstehend = false; await vi.advanceTimersByTimeAsync(3100); expect(zelle().uhrzeit).toBe("09:00-17:00"); expect(liegt()).toBe(0);
+      await vi.advanceTimersByTimeAsync(5000); faux.schreibt = []; faux.an = false; faux.ausstehend = true; lege(); await funklochNachholen(TAG); faux.ausstehend = false; await vi.advanceTimersByTimeAsync(3100); expect(vi.getTimerCount()).toBe(0); expect(faux.schreibt).toHaveLength(0); expect(liegt()).toBe(1);
+    } finally { vi.useRealTimers(); faux.ausstehend = false; }
+  });
+  it("la même saisie refusée peu avant par le chemin d'hier : une fois arrivée, « NICHT gespeichert » s'en va", async () => {
+    const gut = faux.rpc.plan_woche_schreiben; faux.rpc.plan_woche_schreiben = { ok: false, code: "kasten_geaendert" }; await P.rejeuInDieTabellen("plan:week:" + TAG, woche("09:00-17:00")); expect(band()).not.toBe("");
+    faux.rpc.plan_woche_schreiben = gut; lege(); expect(await funklochNachholen(TAG)).toBe("gesendet"); expect(band()).toBe("");
   });
   it("clé AUS : rien n'est touché", async () => { faux.an = false; lege(); expect(await funklochNachholen(TAG)).toBe(null); await P.planungRepository.readWeek(TAG); expect(liegt()).toBe(1); expect(faux.schreibt).toHaveLength(0); });
 });

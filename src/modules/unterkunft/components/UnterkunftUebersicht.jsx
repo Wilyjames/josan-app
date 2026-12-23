@@ -532,7 +532,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
     // n°318 — `zuordnungen` entre dans les dépendances : le soll de capacité
     // les lit. Sans elles, une Zuordnung close ne réveillait le balayage que
     // par le rebond d'un autre champ.
-  }, [faelligkeiten, vertragsAlarm, unterkuenfte, zuordnungen, tag, geladen, automatik]);
+  }, [faelligkeiten, vertragsAlarm, unterkuenfte, zuordnungen, tag, automatik, geladen]);
 
   return (
     <>

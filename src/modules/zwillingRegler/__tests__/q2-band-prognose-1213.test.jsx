@@ -118,6 +118,6 @@ describe("③ le Vorausblick dépose ce qu'il a calculé", () => {
   it("le dépôt est écrit dans l'effet du Vorausblick, sous la clé Q2 seulement (source)", async () => {
     const fs = await import("node:fs");
     const src = fs.readFileSync("src/modules/zwillingRegler/etape6/components/Vorausblick.jsx", "utf8");
-    expect(src).toContain("const r = await medizinVorab(() => vorausblickRechnen(q(), f)); if (lebt) setD(r); if (q2An()) vorausblickMelden(r); }");
+    expect(src).toContain("const r = await medizinVorab(() => vorausblickRechnen(q(), f)); { if (lebt) setD(r); if (q2An()) vorausblickMelden(r); }");
   });
 });

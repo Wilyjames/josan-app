@@ -10,8 +10,8 @@ import { useMemo } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-RESTE : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 import { referenzVerdikte } from "../tranche172.js";
-import { useV2Verdikte } from "../../anschluss/EchtAnsicht.jsx";
-import { heuteIso, useAppStand } from "../../anschluss/QuellenBand.jsx"; import { repliAn } from "../../repli/schalter.js";   /* I164 §5.5 : fix:v2_constats_repli_1219 + echte_daten AN, rien lu → « nicht gelesen » (AUS : à l'octet) */
+import { useVerdikteRuhig } from "../../anschluss/verdikteRuhig1223.js";   // C2-VITESSE : `useV2Verdikte` (EchtAnsicht.jsx) sur l'état dont le calcul est prêt (perf:app_tempo_1223 AUS : le même appel)
+import { heuteIso } from "../../anschluss/QuellenBand.jsx"; import { repliAn } from "../../repli/schalter.js";   /* I164 §5.5 : fix:v2_constats_repli_1219 + echte_daten AN, rien lu → « nicht gelesen » (AUS : à l'octet) */
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
 import { terrainAn } from "./schalter.js";
 import { v2LageAn, v2WochenplanAn } from "../schalter.js";
@@ -79,13 +79,13 @@ export function TerrainLeitungKarten({ karten, kopie = false, online = true, onG
 
 /** `ort` : l'hôte (« lage » ou « plan ») ; le saut n'est proposé que si la liste V2 de cet hôte est allumée. */
 export function V2TerrainLeitung({ onGehZu = null, ort = null }) {
-  const verdikte = useV2Verdikte(referenzVerdikte);
+  const { verdikte, stand, wartet } = useVerdikteRuhig(referenzVerdikte);
   const echt = v2EchteDatenAn();
   const online = useOnline(); const kn = useKennungNamen();   // A25 : la Kennung d'une raison → le nom selon namenRegel (AUS : null)
   const karten = useMemo(() => heuteKarten(kn ? kn(verdikte) : verdikte, { heute: echt ? heuteIso() : null }), [verdikte, echt, kn]);
   const da = ort && ORTE[ort] && ORTE[ort].an() ? ort : null;
-  const laedt = useLadephase();   // 23.12. : au démarrage « wird geladen »
-  const stand = useAppStand(); const ng = echt && !stand && repliAn();   // I164 §5.5 : rien déposé par le relais = rien lu, jamais « Real festgestellt »
+  const laedt = useLadephase() || wartet;   // 23.12. : au démarrage, et pendant le calcul, « wird geladen »
+  const ng = echt && !stand && repliAn();   // I164 §5.5 : rien déposé par le relais = rien lu, jamais « Real festgestellt »
   return <TerrainLeitungKarten karten={karten} kopie={!echt} online={online} onGehZu={onGehZu} ort={da} {...(ng ? { nichtGelesen: true, laedt } : {})} />;
 }
 

@@ -93,7 +93,7 @@
 //  est pur : pas de React, pas d'I/O, pas de `Date.now()` implicite.
 // ============================================================
 import { isoDay, dayDate, isoWeek, isoJahr, revDate } from "./dates.js";   // T-01 (suite) : l'année ISO vient de la même autorité que le numéro
-import { weekEinsaetze, geplanteSchicht, zeileUnvollstaendig } from "./woche.js"; import { tagGeplant } from "./tagMarken.js"; import { statusWirkung } from "./lohn.js";
+import { geplanteSchicht, zeileUnvollstaendig } from "./woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "./weekEinsaetzeCache.js"; import { tagGeplant } from "./tagMarken.js"; import { statusWirkung } from "./lohn.js";
 import { clean, namensSchluessel } from "./format.js";
 import { funktionsCode, funktionsKuerzel, normFunktion } from "./funktionen.js";
 import { FUNKTION_SCHEIN, qualifikationFuer } from "./planungsAssistent.js";

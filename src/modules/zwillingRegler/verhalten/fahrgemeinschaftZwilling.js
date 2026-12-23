@@ -12,6 +12,7 @@
 //   · les propositions ouvertes (pas encore confirmées) → le meilleur compromis de km, en tête.
 //  Aucun montant (les km seulement), aucune donnée de santé (le motif d'une absence n'est pas lu).
 // ============================================================
+import { fahrgemeinschaftInfo } from "./ressourcenInfo1223.js";   // ressourcen:info_1223 (AUS : le Befund tel quel)
 import { fgPlanGeaendert, planEintraegeAm } from "../../fahrgemeinschaft/logic.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; const ohneIdAn = () => { try { return schalterAn("fix:namen_ohne_id_1219") === true; } catch { return false; } };   // E2 fix:namen_ohne_id_1219
 
 const HORIZONT = 14;
@@ -22,7 +23,7 @@ const nameVon = (p) => (p && (p.name || p.maId)) || ""; const nameZeigen = (p) =
 const km = (n) => `${Math.round(+n || 0)} km`;
 
 /** Le Befund. `weeks` : le plan ; `fahrgemeinschaften` : les groupes confirmés ; `vorschlaege` : les propositions. */
-export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vorschlaege = [], heute = "", zuVorschlaegen = null } = {}) {
+export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vorschlaege = [], heute = "", zuVorschlaegen = null, probleme = null, zuSeg = null } = {}) {
   const bis = plus(heute, HORIZONT - 1);
   const imFenster = (t) => t && t >= heute && t <= bis;
   const planJe = new Map();
@@ -70,7 +71,7 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
     });
   }
   zeilen.sort((a, b) => a.rang - b.rang);
-  return {
+  return fahrgemeinschaftInfo({
     titel: neu ? `${neu} ${neu === 1 ? "Fahrgemeinschaft muss" : "Fahrgemeinschaften müssen"} neu zusammengesetzt werden` : problem ? `${problem} ${problem === 1 ? "Fahrgemeinschaft hat ein offenes Problem" : "Fahrgemeinschaften haben ein offenes Problem"}` : offen.length ? `${km(kmSumme)} sparbar mit ${offen.length} ${offen.length === 1 ? "offenen Vorschlag" : "offenen Vorschlägen"}` : "Alle Fahrgemeinschaften passen zum Plan",
     ruhig: !zeilen.length,
     ruhigText: "Alle Fahrgemeinschaften der nächsten 14 Tage passen zum aktuellen Plan",
@@ -83,5 +84,5 @@ export function fahrgemeinschaftBefund({ weeks = [], fahrgemeinschaften = [], vo
     zeilen,
     listeLabel: "Fahrgemeinschaften nach Dringlichkeit",
     aktion: zeilen.length && typeof zuVorschlaegen === "function" ? { text: "Zu den Vorschlägen", anker: "zwilling.fg-vorschlaege", los: zuVorschlaegen } : null,
-  };
+  }, { fahrgemeinschaften, probleme, vorschlaege, heute, bis, zuSeg });
 }

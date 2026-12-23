@@ -155,4 +155,16 @@ describe("R3.4 P1 · Kaskade über alle Wochen", () => {
     expect(e.lohnmonate).toEqual(["2026-09"]);
     expect(reihe.log.filter((x) => x.startsWith("sSet:") || x === "rpc:baustelle_tabellen_loeschen")).toEqual([]);
   });
+
+  // 23.12 : l'Einsatzleitung a le droit d'effacer UNE LIGNE. L'app demandait pourtant au serveur le passage
+  //  réservé à la direction, et réécrivait les Stammdaten : refus, après les chats et les fichiers.
+  it("⑧ eine Zeile löschen als Einsatzleitung: kein Löschlauf, keine Stammdaten, kein Fehler", async () => {
+    const plan = await baustellenLoeschplanAlle(fenster(), { weekTag: W1, bi: 1, bis: [1] });
+    reihe.log = [];
+    const erg = await baustelleSidecarsLoeschen(plan, { wer: "Test", drole: "einsatzleiter" });
+    expect(erg.kaesten).toBe(1);
+    expect(reihe.log).not.toContain("rpc:baustellen_loeschlauf_oeffnen");
+    expect(reihe.log).not.toContain("rpc:baustellen_loeschlauf_schliessen");
+    expect(reihe.log).not.toContain("sSet:app:stammdaten");
+  });
 });

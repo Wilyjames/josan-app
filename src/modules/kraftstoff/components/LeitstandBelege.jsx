@@ -8,7 +8,7 @@
 // ============================================================
 import { Fragment, useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // BA-05 : kraftstoff:konto_verwaist_1119 (AUS)
-import { euro, tsLabel } from "../../../lib/format.js";
+import { euro, tsLabel } from "../../../lib/format.js"; import { zeitraumText } from "../fehlendeBelege1223.js";
 import { datumDe, nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
   echterVerbrauch, verbrauchAbweichung, doppelbelegSignale } from "../logic.js";
 import { doppelSignal } from "../doppelbeleg.js"; import { erinnerungRufHalter } from "../erinnerungRuf.js";
@@ -558,7 +558,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
             <span className="sec-t">{tt("Tatsächlicher Verbrauch — von Tank zu Tank")} ({gemessen.length})</span></div>
           <div className="sec-b">
             <div className="hint">
-              {tt("Aus dem km-Stand, den der Mitarbeiter beim Tanken einträgt. Zwischen zwei Volltankungen: gefahrene Kilometer gegen getankte Liter. Genau so rechnet ein Fahrer mit dem Heft — nur automatisch. Sprünge über 2 500 km werden übersprungen (dann fehlt ein Beleg).")}
+              {tt("Von einem Tankbeleg zum nächsten. Kilometer: der km-Stand, den der Mitarbeiter beim Tanken einträgt. Liter: geschätzt, Belegbetrag geteilt durch den eingestellten Literpreis.")} {preisEurL > 0 ? `${tt("Literpreis heute")}: ${euro(preisEurL)}.` : tt("Kein Literpreis eingestellt, darum keine Liter.")} {tt("Sprünge über 2 500 km zählen nicht (dann fehlt ein Beleg).")}
             </div>
             {gemessen.map((z) => {
               const ab = verbrauchAbweichung(z);
@@ -567,7 +567,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                   <b className="kf-saldozeile-n">{z.kennzeichen}{z.name ? " · " + z.name : ""}</b>
                   {z.istVerbrauch != null &&
                     <b className={"kf-bew-b " + (ab && ab.auffaellig ? "neg" : "pos")}>
-                      {String(z.istVerbrauch).replace(".", ",")} {tt("L/100 km")}</b>}
+                      ≈ {String(z.istVerbrauch).replace(".", ",")} {tt("L/100 km")}</b>}
                   {z.sollVerbrauch != null &&
                     <span className="fns">{tt("laut Fahrzeug")}: {String(z.sollVerbrauch).replace(".", ",")}</span>}
                   {ab && ab.auffaellig &&
@@ -578,7 +578,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                       ⚠ {z.verworfen} {tt(z.verworfen === 1 ? "Abschnitt verworfen — km-Stand prüfen" : "Abschnitte verworfen — km-Stand prüfen")}</Hinweis>}
                   <span className="fns">{z.km} {tt("km")} · {euro(z.eur)}
                     {z.eurJe100 != null ? ` · ${euro(z.eurJe100)}/100 km` : ""}</span>
-                  <span className="kf-bew-d">{z.messungen} {tt(z.messungen === 1 ? "Messung" : "Messungen")}</span>
+                  <span className="kf-bew-d">{z.messungen} {tt(z.messungen === 1 ? "Messung" : "Messungen")}{zeitraumText(z.strecken)}</span>
                 </div>
               );
             })}

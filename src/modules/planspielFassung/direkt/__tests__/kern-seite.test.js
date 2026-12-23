@@ -16,8 +16,8 @@ import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
 import { rechnen } from '../../../planspiel1215/host/plan1222/simkern/index.js'
 import { voll, DI, MI, MO, SO, IDS, KARTE } from '../../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js'
 
-// ni une clé de l'app, ni une question de calcul : des magasins, des signaux, et des vues de rôle que ce calcul ne lit pas
-const KEINE = /^(state|tor|app|rm|stoerung|gf|rechte|rollen):/, ANDERE = new Set(['fuhrpark:team_sicht', 'lohn:teamleiter_lesen', 'projekte:nachtrag_terrain_1208'])
+// ni une clé de l'app, ni une question de calcul : des magasins, des signaux, et des vues de rôle ou de style que ce calcul ne lit pas
+const KEINE = /^(state|tor|app|rm|stoerung|gf|rechte|rollen):/, ANDERE = new Set(['fuhrpark:team_sicht', 'lohn:teamleiter_lesen', 'projekte:nachtrag_terrain_1208', 'css:v2_ueberschriften_1222'])
 const alleAn = Object.fromEntries(KERN_SCHALTER.map((k) => [k, /^(funktion|plan|plansperre)\.|av02/.test(k) ? 'ein' : 'an']))
 let bau, KERN
 beforeAll(async () => { bau = await kernBauen(); KERN = vm.runInNewContext(bau.code + ';KERN', { Intl, Date, Map, Set, TextEncoder, console }); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze }) }, 60000)
