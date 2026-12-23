@@ -126,7 +126,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
   const voies = new Map(), schichten = [];
   const jeKastenTag = new Map();
   for (const e of liste(q.einsaetze)) { const k = `${e.kasten}-${e.tag}`; if (!jeKastenTag.has(k)) jeKastenTag.set(k, []); jeKastenTag.get(k).push(e); }
-  const fahrten = [...liste(FG).map((f) => ({ f, vorschlag: false })), ...liste(VS).map((f) => ({ f, vorschlag: true }))].filter(({ f }) => g.tage.includes(isoTag(f.datum)) && !/abgelehnt|beendet/i.test(txt(f.status)));
+  const fahrten = [...liste(FG).map((f) => ({ f, vorschlag: false })), ...liste(VS).map((f) => ({ f, vorschlag: true }))].filter(({ f }) => g.tage.includes(isoTag(f.datum)) && !/abgelehnt/i.test(txt(f.status)));   // « Beendet » se juge à la Schicht, plus bas
 
   liste(woche && woche.blocks).forEach((b, bi) => {
     if (!istObj(b)) return;
@@ -168,6 +168,8 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
       }
       for (const { f, vorschlag } of fahrten) {
         if (isoTag(f.datum) !== datum) continue;
+        // terminée après une Schicht passée : le trajet reste dans l'histoire (comme FG_ALS_FAHRT_STATUS) ; terminée avant : plus personne ne roule
+        if (/beendet/i.test(txt(f.status)) && (vorschlag || !zeit.vorbei)) continue;
         const mit = [txt(f.fahrer && f.fahrer.maId) || txt(f.fahrerId), ...liste(f.mitfahrer).map((x) => txt(x && x.maId))].filter(Boolean);
         if (norm(f.baustelle) !== bk || !leute.some((l) => l.maId && mit.includes(l.maId))) continue;
         s.fahrt.push({ offen: vorschlag || /vorschlag|änderung|problem/i.test(txt(f.status)), personen: mit.length });
