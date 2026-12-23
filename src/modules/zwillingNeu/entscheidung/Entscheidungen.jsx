@@ -45,7 +45,7 @@ export function Fall({ e, auf, onAuf, onNehmen, onZiel }) {
           <p className="zne-satz">{e.was}</p>
           {erst ? <p className="zne-vorschlag" data-anker="zne.vorschlag"><small>{tt(e.vorschlag)}</small><b>{erst.titel}</b><span data-nicht={erst.gerettet == null ? "" : undefined} data-huerde={erst.huerde ? "" : undefined}>{gerettet(erst)}</span>{erst.bedingung ? <em data-anker="zne.bedingung">{tt(erst.bedingung)}</em> : null}</p> : e.sucht ? <p className="zne-satz" role="status" data-anker="zne.sucht">{tt("Ein Vorschlag wird gesucht …")}</p> : <div className="zne-nicht" data-anker="zne.kein-weg"><b>{tt(e.ohneWeg.text)}</b>
             {e.ohneWeg.gruende.length ? <ul>{e.ohneWeg.gruende.map((t) => <li key={t}>{t}</li>)}</ul> : <p>{tt("Warum")}: {tt(NICHT)}</p>}
-            <p>{tt("Das hilft jetzt")}: {e.ziele.length ? tt("selbst weitermachen, oder klären mit") : tt("klären mit")} {tt(e.profilKurz)}.</p></div>}
+            <p>{tt("Das hilft jetzt")}: {e.meine ? tt(e.ziele.length ? "selbst weitermachen" : "selbst klären") : `${tt(e.ziele.length ? "selbst weitermachen, oder klären mit" : "klären mit")} ${tt(e.profilKurz)}`}.</p></div>}
           {hand ? <p className="zne-satz" data-anker="zne.von-hand">{tt(hand)}</p> : null}
           {erst && !nimm ? <p className="zne-satz" data-anker="zne.nur-lesen">{tt("Das entscheidet")} {tt(e.profilKurz)}. {tt("Du kannst die Wege hier ansehen.")}</p> : null}
           {typeof nimm === "function" ? <Knopf art="prim" data-geste="zne-nehmen" onClick={nimm}>{tt("Diesen Weg nehmen")}</Knopf> : null}
@@ -76,7 +76,7 @@ export const HOECHSTENS = 5;
  * @param nehmen    (entscheidung, weg) => fonction du bouton, null si ce n'est pas à cette personne, ou la phrase qui dit pourquoi l'app ne peut pas
  * @param um        l'heure de la lecture, dite seulement si elle n'est pas de maintenant
  */
-export default function Entscheidungen({ stand, gemacht, dossiers = undefined, nehmen = () => null, onZiel = () => {}, um = "", startFall = null }) {
+export default function Entscheidungen({ stand, gemacht, luecken = [], dossiers = undefined, nehmen = () => null, onZiel = () => {}, um = "", startFall = null }) {
   useInsertionEffect(() => { stilSetzen(); }, []);
   const [auf, setAuf] = useState(startFall || undefined), [alle, setAlle] = useState(false), [mehr, setMehr] = useState(false), [erstes, setErstes] = useState(null);
   const offen = L(stand && stand.offen), offenId = auf !== undefined ? auf : offen.some((e) => e.id === erstes) ? erstes : (offen[0] || {}).id, sicht = alle ? offen : offen.slice(0, HOECHSTENS), nicht = L(stand && stand.nichtGelesen);
@@ -108,7 +108,8 @@ export default function Entscheidungen({ stand, gemacht, dossiers = undefined, n
                 <small>{[g.wo, g.stand, g.noch].filter(Boolean).join(" · ")}</small>{g.grund ? <small>{tt("Warum")}: {g.grund}</small> : null}
                 {g.zurueck ? null : <small data-ausgang="">{tt("Was daraus wurde")}: {g.ausgang}</small>}
               </li>))}</ul>
-              : <p className="zne-ruhe">{tt("In den letzten 14 Tagen wurde nichts entschieden.")}</p>}
+              : <p className="zne-ruhe">{tt(luecken.length ? "Nichts entschieden, soweit gelesen." : "In den letzten 14 Tagen wurde nichts entschieden.")}</p>}
+        {gemacht && luecken.length ? <div className="zne-nicht" role="status" data-anker="zne.luecken">{luecken.map((x) => <p key={x}>{tt(x)}</p>)}</div> : null}
         {gemacht && gemacht.length > HOECHSTENS && !mehr ? <Knopf art="text" data-geste="zne-mehr" onClick={() => setMehr(true)}>{tt("Alle ansehen")} ({gemacht.length})</Knopf> : null}
       </section>
     </div>
