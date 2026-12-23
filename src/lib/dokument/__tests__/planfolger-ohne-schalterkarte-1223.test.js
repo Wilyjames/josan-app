@@ -5,7 +5,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 const F = vi.hoisted(() => ({ karte: null, laeuft: true, nachWarten: null }));
 vi.mock("../../../data/backendFlag.js", async (echt) => ({ ...(await echt()),
   schalterAn: (k) => !!F.karte && F.karte[k] === "an", readFromKarte: () => F.karte || {},
-  konfigAusstehend: () => F.laeuft && !F.karte, konfigWarten: async () => { if (F.nachWarten) F.karte = F.nachWarten; } }));
+  karteFehlt: () => F.laeuft && !F.karte, konfigWarten: async () => { if (F.nachWarten) F.karte = F.nachWarten; } }));
 vi.mock("../../storage.js", async (echt) => ({ ...(await echt()), DEMO: false, istTeamModus: () => true, sGetViele: async () => ({}), sKopf: async () => null }));
 vi.mock("../../rechte.js", async (echt) => ({ ...(await echt()), rechteGeladen: () => true }));
 const { planFolgenAufGeraet, planFolgerAufKommando, planAnlassBleibt } = await import("../planFolger.js");
@@ -32,6 +32,7 @@ describe("carte des interrupteurs non lue", () => {
     F.karte = {}; const { rufe } = await gang();
     expect(await planFolgerAufKommando()).toBe(false); expect(nachfuehrenAufKommandoAn()).toBe(false); expect(rufe.some((a) => !a.keineGeburt)).toBe(true);
   });
+  it("app_config a répondu sans carte (aucune ligne read_from) : tout vaut AUS, la porte peut faire naître", async () => { F.laeuft = false; const { r } = await gang(); expect(r.schalterNichtGelesen).toBeUndefined(); });
   it("aucune lecture lancée (démo, banc) : comme avant", async () => { F.laeuft = false; expect(await planFolgerAufKommando()).toBe(false); });
   it("le clic d'une personne n'est pas retenu", async () => { const { r } = await gang({ freigabe: new Set(["k1"]) }); expect(r.schalterNichtGelesen).toBeUndefined(); });
 });

@@ -6,7 +6,7 @@
 //  À l'ouverture, les FG confirmées du jour sont confrontées au plan
 //  actuel (§14) : un conducteur tombé passe en Problem, cloches ciblées.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../lib/befehle.metier.js";
@@ -56,9 +56,9 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   // [P0 revue 07.08] Les listes encore VIDES (chargement) fabriquaient de
   // faux « Fahrzeug existiert nicht mehr » : on ne contrôle qu'avec un plan
   // ET un Fuhrpark chargés. La signature du plan relance quand il change.
-  const planSignatur = useMemo(() => JSON.stringify(tagEintraege), [tagEintraege]);
+  const planSignatur = useMemo(() => JSON.stringify(tagEintraege), [tagEintraege]); const automatik = useAutomatikDarf();   // 23.12 · C4-ABNAHME-3 : réglages pas lus = rien ne s'écrit seul (lib/automatikTor.js)
   useEffect(() => {
-    if (!datum || !weeks.length || !fahrzeuge.length) return;
+    if (!automatik || !datum || !weeks.length || !fahrzeuge.length) return;
     // R3.4 (28.10.2026) — benannte Ausnahme `fg_aktualitaet` (Koordinator) : nur mit Schreibrecht ;
     // die Porte schreibt nur bei erkannter Änderung (`geaendert`) und ist idempotent.
     if (!darfSchreiben("fahrgemeinschaft", drole, schreibRechte)) return;
@@ -67,7 +67,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
       fuehrerscheine }, "System")
       .catch((e) => console.warn("[fahrgemeinschaft] Aktualität", e));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- relancé par jour et par changement de plan/Fuhrpark
-  }, [datum, planSignatur, fahrzeuge.length]);
+  }, [datum, planSignatur, fahrzeuge.length, automatik]);
 
   // Géocodage de fond des adresses en jeu — le cache KV (lib/geo) absorbe.
   const eintraegeBs = useMemo(() => tagEintraege.filter((e) =>

@@ -13,7 +13,7 @@
 //  Styles propres (préfixe zac-, jetons de l'app), clair et sombre, 390 px à 1440 px.
 // ============================================================
 import { Suspense, useMemo } from "react";
-import { faul } from "../../../components/FaulerBildschirm.jsx";
+import { faul } from "../../../components/FaulerBildschirm.jsx"; import { mitRuhigenSignalen } from "../../tagesbericht/ruhigeSignale1223.jsx";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useZwillingStand } from "../etape5/zwillingStand.js";
@@ -26,7 +26,7 @@ import { premiumUeberallAn } from "../premium/schalter.js"; import GewichtPremiu
 // Même cible que la coque (App.jsx : MeinZwilling=faul(()=>import("../modules/tagesbericht/index.js")…)) : même morceau.
 // Par faul() et non React.lazy nu (audit2 F2) : un morceau introuvable (hors ligne, après un déploiement) reste dans la
 // barrière de cette pièce, avec le rechargement du chunk, au lieu de faire tomber toute l'application.
-const MeinZwillingFaul = faul(() => import("../../tagesbericht/index.js").then((m) => ({ default: m.MeinZwilling })));
+const MeinZwillingFaul = faul(() => import("../../tagesbericht/index.js").then((m) => ({ default: mitRuhigenSignalen(m.MeinZwilling) })));   // perf:app_tempo_1223 (AUS : l'écran seul)
 
 const CSS = `
 .zac{display:flex;flex-direction:column;gap:14px;margin:0 0 18px;min-width:0;box-sizing:border-box}
