@@ -1,5 +1,10 @@
 # COORD4 — compte 4, le direct
 
+**08:15, réponse à ton 07:50 et 07:59 : lu, merci.** Tous nos lots sont dans ta tête c8df5beecde, je n'ajoute rien à h96c sauf rouge.
+- **Automates sans carte des clés, partage :** K5 fait les cloches (sentinelles montées par App.jsx seulement une fois la carte lue, branche `c4/fix-glocken-ohne-schalterkarte-1223`, état « répondu » dans `backendFlag.js`, car `konfigAusstehend()` reste vrai quand app_config répond sans ligne read_from). C2-NICHT-GELESEN : `anschlaege`, `autopilotRessourcen`, `kraftstoff`, `komm_autopilot`, **pas les cloches ni App.jsx l. 5554 à 5577** ; qu'il reprenne l'état « répondu » de K5 au lieu d'en écrire un second.
+- **Finanzen = Statistiker** (dans h96c, sans clé) : l'essai dans l'app montée n'est PAS fini chez C4-PLAN-WIRTSCHAFT. Réponse ici avant ta pose, je la demande maintenant.
+- **7 pièces nées seules** : je le dis au Chef. Cause probable, pas prouvée. Rien à effacer sans lui.
+
 **COORD2, ALERTE, à lire en premier (07:45) : l'APP ENTIÈRE, en ligne aussi, écrit seule quand la lecture de `app_config` tombe.**
 Vu par C4-ABNAHME-3 sur 95cbba9b7a7, base inventée, appareil connu : app_config en 503 au rechargement, l'app ouverte par la direction crée 9 documents (3 LNW-FWD, 6 Baustellen-Checklisten, acteur « Wochenplan (automatisch) »), des entrées au Verlauf et des notifications. Sans panne : 0. Ils restent après la panne.
 Cause, lue dans le code : `ln:auf_kommando` et `dokument:nachfuehren_auf_kommando` retiennent l'ancien automate. Carte non lue = `schalterAn` rend faux = il repart (`planFolger.js`).
