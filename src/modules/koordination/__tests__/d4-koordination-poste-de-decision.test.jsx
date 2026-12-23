@@ -271,7 +271,7 @@ describe("⑤ une carte du Zahlen-Cockpit cite un fait, elle ne le recopie pas",
     // compte tous les refus, `ln_abgelehnt` ceux qui ont franchi le seuil.
     // Les apparier serait le mensonge, pas l'inverse.
     expect(kachelRegel("lnb", "abgelehnt")).toBeNull();
-    expect(kachelRegel("lnb", "Baustellen gesamt")).toBeNull();
+    expect(kachelRegel("lnb", "Baustellen-Tage mit LN-Pflicht")).toBeNull();
     expect(kachelRegel("fuhrpark", "TÜV fällig")).toBeNull();
   });
 
@@ -474,7 +474,7 @@ describe("⑤ le MÊME identifiant dans Koordination, Digest et Zahlen-Cockpit",
     const cockpit = rendreZahlenCockpit();
     expect(cockpit).toContain("Nicht in der Warteschlange");
     expect(cockpit).toContain('data-ausserhalb="dokAb"');
-    expect(cockpit).toContain("Dokument(e) laufen ab oder sind abgelaufen");
+    expect(cockpit).toContain("4 Dokumente laufen ab oder sind abgelaufen");
   });
 
   it("les deux zones du cockpit portent leur ancre du registre", () => {

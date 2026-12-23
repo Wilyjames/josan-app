@@ -36,11 +36,12 @@ const KOPF_KURZ = { "Menge gesamt": "Menge ges.", "Betrag gesamt netto": "Betrag
 const KPI_KERN = ["budget", "bezahltNetto", "restNetto", "restAnteil", "reOffenNetto", "ntVorschlagEur"];
 
 function LnFeld({ wert, darf, typ = "text", label, testid, onWert }) {
+  const [nein, setNein] = useState("");   // P1 23.12 : la saisie refusée se dit SOUS le champ (le mot en bas du Los était hors de vue)
   if (!darf) return <span>{typ === "date" ? (wert ? tagDe(wert) : "") : wert}</span>;
   if (typ === "date") return <DatumFeld className="inp" aria-label={label} data-testid={testid} defaultValue={wert == null ? "" : String(wert)} style={{ minHeight: 44, maxWidth: 150 }}
     onChange={(e) => { const v = e.target.value; if (v === (wert == null ? "" : String(wert))) return; onWert(v); }} />;
-  return <input className="inp" type={typ} aria-label={label} data-testid={testid} defaultValue={wert == null ? "" : String(wert)} style={{ minHeight: 44, maxWidth: typ === "text" ? 200 : 150 }}
-    onBlur={(e) => { const v = e.target.value; if (v === (wert == null ? "" : String(wert))) return; onWert(v); }} />;
+  return <><input className="inp" type={typ} aria-label={label} aria-invalid={nein ? true : undefined} data-testid={testid} defaultValue={wert == null ? "" : String(wert)} style={{ minHeight: 44, maxWidth: typ === "text" ? 200 : 150 }}
+    onBlur={async (e) => { const v = e.target.value; if (v === (wert == null ? "" : String(wert))) { setNein(""); return; } setNein((await onWert(v)) || ""); }} />{nein ? <div className="hint" role="alert" data-testid={testid + "-nein"}>{tt(nein)} {tt("Nicht gespeichert.")}</div> : null}</>;
 }
 
 const nrKey = (nr) => clean(nr).replace(/\.+$/, "");
@@ -123,7 +124,8 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
   const k = t.kpi; const abrufe = los.abrufe || [];
   const setze = (index, feld) => async (v) => {
     try { setFehler(""); if (onSpeichern) await onSpeichern(lnFeldPatch(los.id, index, feld, feld === "rechnungBrutto" && v !== "" ? (zahlAusDe(v) ?? NaN) : v)); }   // P1 23.12 : « 1.250 » entrait comme 1,25 €, « 1.250,50 » était refusé
-    catch (e) { setFehler(klartextBreit(String((e && e.message) || e))); }
+    catch (e) { const f = klartextBreit(String((e && e.message) || e)); setFehler(f); return f; }
+    return "";
   };
   const korrAn = !!(darf && onSpeichern && lnZeileKorrigierenAn());
   const oeffnen = (index) => { setFehler(""); setKorr({ index, form: korrekturForm(abrufe[index], los.positionen), loeschen: false }); };

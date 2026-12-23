@@ -67,7 +67,7 @@ export const LESER = {
   "src/modules/bestaetigung/planTor.js": [2, "objet", "maSichtWoche : weltFuerMa sur state:wa entière (zellUrteil δ)"],
   "src/modules/bestaetigung/rueck.js": [3, "nom", "l.92 waState[wKey] puis new Date(…) : la clé par nom seule"],
   "src/modules/bestaetigung/verdiktSetter.js": [1, "nennt", "commentaire"],
-  "src/modules/planspiel1215/host/plan1222/hand/handgriffe/plan.js": [6, "ganz", "PLAN 22.12 (planspiel:plan_konzept_1222) : « Übernehmen » passe la prop waState du Wochenplan telle quelle à planSenden (geste de l'app) ; aucune clé lue ici"],
+  "src/modules/planspiel1215/host/plan1222/hand/handgriffe/plan.js": [7, "ganz", "23.12 (h96e) : `vorschau` passe la même prop à la même lage(), pour nommer qui recevra le plan après les pas d'avant ; aucune clé lue ; PLAN 22.12 (planspiel:plan_konzept_1222) : « Übernehmen » passe la prop waState du Wochenplan telle quelle à planSenden (geste de l'app) ; aucune clé lue ici"],
   "src/modules/zwillingRegler/verhalten/AppZwilling.jsx": [9, "objet", "Z1 F5b (13.12, clé zwilling:modul_verhalten_1213, 16f992bc92/e06d4f65a4) : PlanAblaufInnen lit state:wa ENTIÈRE (l.94, sGet, rien écrit) ou la prop waState, et la passe telle quelle à planAblaufBefund (planZwilling.js) ; ne lit aucune clé elle-même — l.87 commentaire, l.89/100/102/106/120/121/123 prop"],
   "src/modules/zwillingRegler/verhalten/planZwilling.js": [10, "objet", "Z1 F5b (13.12, e06d4f65a4) : gesendetAm (l.77-83) lit la clé par nom wKey(tag, nom) (heure, Date.parse), puis la clé « <tag>#<maId> » seulement par wocheAnMaIdGesendet (bestaetigung/logic.js) et son .am ; jamais une clé « # » comme heure — autres lignes : commentaires et paramètre"],
   "src/modules/zwillingRegler/verhalten/bestaetigungRisiko.js": [7, "nom", "Z1 fix 5 (13.12, clé zwilling:modul_verhalten_1213) : l.9 commentaire ; antwortGewohnheit lit waState[`<tag>_<nom>`] (heure d'envoi des semaines PASSÉES, par le nom seul, comme rueck.js) pour l'habitude de réponse ; paramètres transmis"],
@@ -106,6 +106,7 @@ export const LESER = {
   "src/modules/planspiel1215/host/innenW3Lesen1222.js": [2, "objet", "23.12 : lit state:wa entière et la passe telle quelle à unbestaetigteZeilen (lecteur classé) ; ne lit aucune clé lui-même"],
   // ---- scripts --------------------------------------------------------------------------------------------
   "scripts/rechte/zurueck-auf-27-10.mjs": [1, "nennt", "liste"],
+  "scripts/srv2-schnell/messen17.mjs": [1, "nennt", "23.12 (SRV2) : mesure de vitesse d'une vue du serveur, monde inventé ; compte des lignes, ne montre aucune valeur"],
   "scripts/v10/balayage/excel-import-zuruecknehmen.mjs": [3, "nom", "SIDECAR_MAP_KEYS : retire « <tag>_… » ET « <tag>#… » (L1 30.11, l.229) : la clé « # » part avec la semaine retirée, plus orpheline (hier : limite signalée) ; ne lit pas la valeur — M9, fusion b6bis-l1-garde"],
   "scripts/v10/balayage/reset-september.mjs": [2, "nom", "par le nom (minuscules)"],
   "scripts/v10/balayage/staging-sol.mjs": [1, "nennt", "liste"],

@@ -75,6 +75,11 @@ export async function nachweisSperre({ week, eins, stammdaten = null, bestaetige
     }
   }
   const zu = new Set(treffer.map((t) => schluessel(t.e)));
+  if (abTag) {   // A1 23.12 : tout ce qui vient est retenu → ses seuls jours PASSÉS ne font pas d'elle une destinataire (sinon « Plan gesendet » pour qui n'a rien reçu)
+    const wer = (e) => namensSchluessel(e.name), kommt = (e) => isoDay(dayDate(week.monday, e.tag)) >= abTag, alle = eins.filter((e) => e && e.name && Number.isInteger(e.tag));
+    const frei = new Set(alle.filter((e) => kommt(e) && !zu.has(schluessel(e))).map(wer)), betroffen = new Set(treffer.map((t) => wer(t.e)));
+    for (const e of alle) if (betroffen.has(wer(e)) && !frei.has(wer(e))) zu.add(schluessel(e));
+  }
   toast(`Nicht gesendet — Nachweis abgelaufen: ${zeilen.join(" · ")}`, "warn");
   return { gesperrt: (e) => zu.has(schluessel(e)), treffer, grund: "" };
 }

@@ -237,8 +237,11 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
  .rf-komm-antr .antrag-btns>button{white-space:nowrap}
  .rf-komm-antr .antrag-btns:has(>.zp-impakt){flex:0 0 min(100%,360px)}
  .rf-komm-antr .antrag-btns>.zp-impakt{flex:1 1 100%;margin:0;min-width:0}
+ .rf-komm-antr .antrag-btns:has(>.zae){flex:0 0 min(100%,360px)}
  .rf-komm-antr.antrag-dispo-split>.msuche{grid-column:1/-1;margin-bottom:0}/* seule dans une demi-colonne, elle laissait un grand vide */
 }
+/* die zweite Karte (« Deckung: Ersatz nach Wirkung », .zae) teilte dieselbe Zeile : auch sie steht unter den Knöpfen, in jeder Breite */
+.rf-komm-antr .antrag-btns>.zae,.rf-komm-antr .antrag-btns>.zp-impakt{flex:1 1 100%;min-width:0;text-align:start}
 .rf-komm-antr .antrag-btns>button.ok{min-height:32px;padding:0 12px;border-radius:10px;border:0;background:var(--st-ok);color:var(--flaeche);font-size:12px;font-weight:650}
 .rf-komm-antr .antrag-btns>button.no{min-height:32px;padding:0 12px;border-radius:10px;border:1px solid var(--rf-k-rand);background:var(--flaeche);color:var(--tinte);font-size:12px;font-weight:600}.rf-komm-antr .antrag-btns>button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .rf-komm-antr .antrag-tl-schritt{border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none}
@@ -305,4 +308,9 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
   [class*=rf-komm] input[type=checkbox]:checked{background:var(--akzent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;background-clip:padding-box;outline-color:var(--akzent)}
   [class*=rf-komm] input[type=checkbox]:focus-visible{outline:2px solid var(--fokus,var(--akzent));outline-offset:-12px}
 }
+/* 23.12 · CSS-BUERO lot 4. Krankmeldung ohne AU : la phrase « Name · von – bis · 3 Tage ohne AU » se lit sur une ligne ; chaque
+   morceau de texte tombait sur la sienne. */
+.shell [data-anker="einsatzleiter-antr-au-fehlt"] .kf-item{display:block;font-size:var(--fs-md);line-height:1.6}
+/* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
+@media(min-width:641px){.content>.rf-komm.rf-komm-wa{margin-bottom:var(--sp-4)}}
 `;

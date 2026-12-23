@@ -359,9 +359,8 @@
     padding-right: var(--tp-s4);
   }
 
-  /* l'initiale du compte (blanc sur or clair : 2,4:1) et le compteur des filtres (4,2:1) */
-  html[data-tel-premium] .rf-verwaltung-konto-foto .av { background: var(--tp-gold-text); color: var(--tp-auf-gold); }
-  html[data-tel-premium] .shell .nk .nk-f .nk-f-z { color: var(--tp-tinte); }
+  /* Anträge, conseils sous les Auswirkungen : l'opacité écrite dans l'élément les rend trop pâles (4:1) ; App.jsx est figé */
+  html[data-tel-premium] [data-anker="einsatzleiter-antr-krank-decider"] > .fns { opacity: 1 !important; }
 
   /* ---------- Barres du bas : Mitarbeiter (.mx-tabbar, .tabbar) et Zentrale (.mobbar), compactes ---------- */
   html[data-tel-premium] :is(.mx-tabbar, .tabbar, .mobbar) {

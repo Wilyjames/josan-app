@@ -113,8 +113,8 @@ export default function WeitereAbschnitt({ modell, plan, optionen, setzen, gespe
           <th className="r">{tt("Sh 2 am kleinen Kilometer")}</th><th className="r">{tt("Sh 2 am großen Kilometer")}</th></tr></thead>
           <tbody>{w.sperrsignale.map((s) => { const je = (optionen.sperrung || {})[s.gleis] || {}; const km = (ende) => { const x = !s.fehler && s.signale.find((y) => y.ende === ende); return x ? kmText(x.km) : "—"; }; return (
             <tr key={s.gleis}><td>{s.name || s.gleis}</td>
-              <td className="r"><ZahlFeld anker={`projektierung-weitere-${s.gleis}-sperr-von`} wert={je.sperrKmVon} platzhalter={s.fehler ? "" : kmText(s.kmVon)} gesperrt={gesperrt} onWert={(v) => sperrSetzen(s.gleis, "sperrKmVon", v)} /></td>
-              <td className="r"><ZahlFeld anker={`projektierung-weitere-${s.gleis}-sperr-bis`} wert={je.sperrKmBis} platzhalter={s.fehler ? "" : kmText(s.kmBis)} gesperrt={gesperrt} onWert={(v) => sperrSetzen(s.gleis, "sperrKmBis", v)} /></td>
+              <td className="r"><ZahlFeld km anker={`projektierung-weitere-${s.gleis}-sperr-von`} wert={je.sperrKmVon} platzhalter={s.fehler ? "" : kmText(s.kmVon)} gesperrt={gesperrt} onWert={(v) => sperrSetzen(s.gleis, "sperrKmVon", v)} /></td>
+              <td className="r"><ZahlFeld km anker={`projektierung-weitere-${s.gleis}-sperr-bis`} wert={je.sperrKmBis} platzhalter={s.fehler ? "" : kmText(s.kmBis)} gesperrt={gesperrt} onWert={(v) => sperrSetzen(s.gleis, "sperrKmBis", v)} /></td>
               <td className="r tnum b">{km("klein")}</td><td className="r tnum b">{km("gross")}</td></tr>); })}
           </tbody></table></div>}
 
@@ -123,8 +123,8 @@ export default function WeitereAbschnitt({ modell, plan, optionen, setzen, gespe
           {optionen.oberleitung && <div className="fgrid">
             <label>{tt("Oberleitung ausgeschaltet")}<JaNein anker="projektierung-weitere-ol-aus" wert={optionen.oberleitung.ausgeschaltet} gesperrt={gesperrt} worte={JA_NEIN.map((x) => tt(x))} onWert={(v) => teilSetzen("oberleitung", optionen.oberleitung, "ausgeschaltet", v)} /></label>{" "}
             {optionen.oberleitung.ausgeschaltet === true && <>
-              <label>{tt("Schaltabschnitt von [km]")}<ZahlFeld anker="projektierung-weitere-ol-von" wert={optionen.oberleitung.schaltKmVon} gesperrt={gesperrt} onWert={(v) => teilSetzen("oberleitung", optionen.oberleitung, "schaltKmVon", v)} /></label>{" "}
-              <label>{tt("Schaltabschnitt bis [km]")}<ZahlFeld anker="projektierung-weitere-ol-bis" wert={optionen.oberleitung.schaltKmBis} gesperrt={gesperrt} onWert={(v) => teilSetzen("oberleitung", optionen.oberleitung, "schaltKmBis", v)} /></label>
+              <label>{tt("Schaltabschnitt von [km]")}<ZahlFeld km anker="projektierung-weitere-ol-von" wert={optionen.oberleitung.schaltKmVon} gesperrt={gesperrt} onWert={(v) => teilSetzen("oberleitung", optionen.oberleitung, "schaltKmVon", v)} /></label>{" "}
+              <label>{tt("Schaltabschnitt bis [km]")}<ZahlFeld km anker="projektierung-weitere-ol-bis" wert={optionen.oberleitung.schaltKmBis} gesperrt={gesperrt} onWert={(v) => teilSetzen("oberleitung", optionen.oberleitung, "schaltKmBis", v)} /></label>
             </>}
           </div>}
         </div>
@@ -136,8 +136,8 @@ export default function WeitereAbschnitt({ modell, plan, optionen, setzen, gespe
         <div className="no-print" data-anker="projektierung-weitere-tunnel">
           <label className="chk"><input type="checkbox" data-anker="projektierung-weitere-tunnel-an" disabled={gesperrt} checked={Boolean(optionen.tunnel)} onChange={(e) => setzen("tunnel", e.target.checked ? {} : undefined)} />{" "}{tt("Die Arbeitsstelle liegt in einem Tunnel oder in dessen Nähe")}</label>{" "}
           {optionen.tunnel && <div className="fgrid">
-            <label>{tt("Tunnel von [km]")}<ZahlFeld anker="projektierung-weitere-tunnel-von" wert={optionen.tunnel.kmVon} gesperrt={gesperrt} onWert={(v) => teilSetzen("tunnel", optionen.tunnel, "kmVon", v)} /></label>{" "}
-            <label>{tt("Tunnel bis [km]")}<ZahlFeld anker="projektierung-weitere-tunnel-bis" wert={optionen.tunnel.kmBis} gesperrt={gesperrt} onWert={(v) => teilSetzen("tunnel", optionen.tunnel, "kmBis", v)} /></label>{" "}
+            <label>{tt("Tunnel von [km]")}<ZahlFeld km anker="projektierung-weitere-tunnel-von" wert={optionen.tunnel.kmVon} gesperrt={gesperrt} onWert={(v) => teilSetzen("tunnel", optionen.tunnel, "kmVon", v)} /></label>{" "}
+            <label>{tt("Tunnel bis [km]")}<ZahlFeld km anker="projektierung-weitere-tunnel-bis" wert={optionen.tunnel.kmBis} gesperrt={gesperrt} onWert={(v) => teilSetzen("tunnel", optionen.tunnel, "kmBis", v)} /></label>{" "}
             <label>{tt("Nischen oder Sicherheitsraum vorhanden")}<JaNein anker="projektierung-weitere-tunnel-nischen" wert={optionen.tunnel.nischen} gesperrt={gesperrt} worte={JA_NEIN.map((x) => tt(x))} onWert={(v) => teilSetzen("tunnel", optionen.tunnel, "nischen", v)} /></label>
           </div>}
         </div>

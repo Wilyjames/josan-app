@@ -339,6 +339,28 @@ ${k(".dok-regeln>summary", D)}{font-size:14px;font-weight:650;color:var(--tinte)
  .shell .vlf .kpis>.kpi .kv{font-size:var(--fs-xl);overflow-wrap:normal;word-break:normal}
 }
 /* ---- fin ANKER-css-seite-verlauf ---- */
+/* 23.12 · CSS-BUERO lot 3. Audit-Mappe : le tableau des Zuständigkeiten tient à 1024 (les titres vont à la ligne) ; les titres
+   de partie et la carte du Zwilling décollés. Verlauf : les quatre filtres à la même hauteur ; « unbekannt » tient dans sa case. */
+@media(min-width:641px){
+.shell .content>[data-anker="auditmappe.tor"],.shell .content>.vlf{margin-bottom:var(--sp-4)}
+.shell .amp .amp-felder{align-items:start}
+.shell .amp .amp-felder .jw-wert{white-space:normal;overflow:visible}
+[data-anker="auditmappe.kennzahlen"]>.kl{margin:var(--sp-5) 0 var(--sp-2)}
+.shell .vlf .vlf-filter .vlf-f input.inp:not(.jw):not(.datum-feld){min-height:44px}
+.shell .vlf .vlf-filter>.btn-ghost{min-height:44px}}
+@media(min-width:641px) and (max-width:1199px){
+.shell [data-anker="auditmappe.zustaendigkeit.tabelle"] :is(th,td){white-space:normal;padding-left:6px;padding-right:6px}
+.shell [data-anker="auditmappe.zustaendigkeit.tabelle"] th{letter-spacing:.02em}
+.shell .vlf .kpis>.kpi{padding-left:14px;padding-right:14px}
+.shell .vlf .kpis .kpi .kv{font-size:var(--fs-2xl)}}
+/* 23.12 · CSS-BUERO lot 4. Dokumentation : les libellés décollés, « Fokus » à la hauteur des autres champs ; Abweichungen : la
+   carte du Zwilling décollée. */
+@media(min-width:641px){
+.shell .content>[data-anker="abweichungen.tor"]{margin-bottom:var(--sp-4)}
+.dok-wahl .lbl:not(.dok-check)>.inp{margin-top:5px}
+.shell .rf-qm-doku .dok-wahl .lbl>input.inp:not(.jw):not(.datum-feld){min-height:44px}}
+/* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
+@media(min-width:641px){.shell .content>[data-anker="qmcockpit.tor"]{margin-bottom:var(--sp-4)}}
 `;
 
 export const REFONTE_QM_CSS = TOKENS + KIT + PROJEKTE + QMU + NK + AMP + VERLAUF + DOKU;

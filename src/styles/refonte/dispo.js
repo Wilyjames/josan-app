@@ -372,4 +372,39 @@ ${alle(".kf-item", "padding:12px 14px")}
  .dispo-plan .pa2-zeile>.pa2-was{flex:0 0 auto;min-width:0}
 }
 /* ---- fin HOTFIX Planungsassistent ---- */
+/* 23.12 · CSS-BUERO lot 3 (Tagesübersicht, Wochen-Übersicht) : l'icône est au milieu de sa pastille (le retrait commun de .sec-n
+   à icône s'ajoutait aux 40) ; « ablehnen » reste à côté de « bestätigen » (le vide du milieu gardait 18 lettres) ;
+   la carte du Zwilling ne colle plus à la carte du dessus. */
+.shell :is(.dispo-cockpit,.dispo-quartal,.wb-bilanz,.rf-dispo-postfach,.rf-dispo-datencenter,.rf-dispo-notation) .sec-n:has(> .sec-ic){padding:0}
+.dispo-cockpit .drow>.grow:empty{min-width:0}
+@media(min-width:641px){.content>:is(.dispo-cockpit,.dispo-quartal){margin-bottom:var(--sp-4)}}
+/* 23.12 · CSS-BUERO lot 4. Datencenter : « Bearbeiten » et les autres gestes d'un document étaient coupés à droite à 1440 ; le
+   tableau tient (nom du fichier 200 au lieu de 260) et, plus étroit, la colonne des gestes reste visible pendant que le reste
+   glisse. Nachweis-Paket : « von » et « bis » ont leur cadre. */
+@media(min-width:641px){
+.kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>*>tr>:last-child{position:sticky;right:0;z-index:1;background:var(--flaeche)}
+.kf-lt.rf-dispo-datencenter .dz-tabelle{margin-top:10px}
+.kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>tbody>tr:nth-child(even)>:last-child{background:color-mix(in srgb,var(--tinte) 2%,var(--flaeche))}
+.kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>thead>tr>:last-child{background:var(--grund)}
+[data-anker="datencenter.nachweis-paket"] .datum-feld{padding:0 12px;border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche)}}
+@media(min-width:641px) and (max-width:1599px){
+.shell .kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>tbody>tr>td{padding-left:8px;padding-right:8px}
+.shell .kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>tbody>tr>td.b{min-width:200px}}
+/* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus ; Notation : les boutons décollés du cadre vide. */
+@media(min-width:641px){.content>.kf-lt.rf-dispo-notation{margin-bottom:var(--sp-4)}}
+.kf-lt.rf-dispo-notation :is(.hint,.st-akt)+.empty{margin-top:10px}
+/* 23.12 · CSS-BUERO lot 7. L'éditeur d'une Baustelle : ses marges automatiques annulaient l'étirement de la colonne, il prenait la
+   largeur de son contenu (1695 dans un écran de 768) et sa droite était coupée. Il a la largeur du plan ; le tableau de
+   l'équipe garde le nom entier, un seul cadre autour de la fonction, et l'avis de contrat en petit texte ; le nom de
+   l'unité ne passe plus sur sa puce, sans logement il n'y a plus d'ovale vide. */
+@media(min-width:641px){
+.dispo-plan>.k2-detail{width:100%;min-width:0;box-sizing:border-box}
+.dispo-plan .k2-teamwrap>.k2-team{min-width:0}
+.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(2){min-width:170px}
+.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(3){min-width:170px}
+.dispo-plan .k2-teamwrap>.k2-mat>tbody>tr>td:first-child{min-width:170px}
+.dispo-plan .k2-team .jw.k2-in{padding:0;border:0;background:transparent}
+.dispo-plan .k2-team .wchip.kontingent-marke{font-size:var(--t-klein);line-height:1.3;padding:4px 8px;border-radius:var(--r-s);white-space:normal}
+.dispo-plan .k2-team span.k2-in-uk{display:inline-block;width:auto;max-width:100%;box-sizing:border-box}
+.dispo-plan .k2-team span.k2-in-uk:empty{display:none}}
 `;

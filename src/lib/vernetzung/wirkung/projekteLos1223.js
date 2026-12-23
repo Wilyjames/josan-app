@@ -18,10 +18,10 @@ import { modellProjekt } from "../../../modules/projekte/nachtragModell.js";
 import { trackerAn } from "../../../modules/projekte/trackerEinstellungen.js";
 import { lnStandAktiv, lnVerbrauch, verbrauchKurz } from "../../../modules/projekte/lnStandMassgeblich.js";
 import { lnStandLesen, lnStandFuer } from "../../../modules/projekte/useLnStand.js";
+import { wer } from "../wer.js";   // la personne qui a dit Ja, jamais « Zwilling » en dur
 import { darfNachtrag } from "./projekteAuto1223.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
-const WER = "Zwilling";
 const RUECK = "Rückgängig (Zwilling)";
 export const LOS_ABLAUF = "projekte.ablauf.nachtragBeantragen";
 export const LOS_GESTE = `pj.${LOS_ABLAUF}.nachtragAusLosBeantragen`;
@@ -62,10 +62,10 @@ export function losNachtragFelder({ projektId, losId, folge, stand }) {
 export const LOS_GESTEN = Object.freeze([Object.freeze({
   id: LOS_GESTE, ablauf: LOS_ABLAUF, schritt: "projekte.nachtragAusLosBeantragen", text: "Nachtrag aus dem LV-Alarm erfassen",
   entwurf: (c) => (txt(c.losId) ? { projektId: txt(c.projektId), losId: txt(c.losId), los: txt(c.nr), positionen: txt(c.positionen) } : {}),
-  ausfuehren: async (e) => {
+  ausfuehren: async (e, ctx) => {
     const fall = (await loseImAlarm()).find((x) => x.projektId === e.projektId && x.losId === e.losId);
     if (!fall) return { schonVorhanden: true };   // alarme éteinte, ou Nachtrag posé entre-temps
-    const n = await projekteRepository.nachtragErfassen(losNachtragFelder(fall), WER);
+    const n = await projekteRepository.nachtragErfassen(losNachtragFelder(fall), wer(ctx));
     return { id: txt(n.id), nr: txt(n.nr), schonVorhanden: !!n.schonVorhanden };
   },
   rueckgaengig: async (e, ctx, erg) => {
@@ -73,7 +73,7 @@ export const LOS_GESTEN = Object.freeze([Object.freeze({
     const n = (await projekteRepository.nachtraege()).find((x) => x && x.id === erg.id);
     if (!n || n.status === "storniert") return;
     if (n.status !== "erfasst" || (n.verlauf || []).length) throw new Error("Der Nachtrag wurde schon bearbeitet: nur von Hand stornieren");
-    await projekteRepository.nachtragStatus(erg.id, "storniert", WER, RUECK);
+    await projekteRepository.nachtragStatus(erg.id, "storniert", wer(ctx), RUECK);
   },
   darf: darfNachtrag, deckel: 3, deckelGrund: "Ein Nachtrag mit Betrag entsteht nur nach deinem Ja",
 })]);

@@ -50,7 +50,7 @@ export const NACHTRAG_TYP = {
 export const BEHINDERUNG_NT_SCHALTER = "n3:q2_reste_1213";
 export const behinderungNachtragAn = () => { try { return readFromKarte()[BEHINDERUNG_NT_SCHALTER] === "an"; } catch { return false; } };
 
-const R2 = (x) => Math.round((+x || 0) * 100) / 100; export const zahlDe = (x) => String(R2(x)).replace(".", ","); // W3 · 27.10 : « 335,6 h » — la donnée reste un nombre, seul le texte parle allemand
+const R2 = (x) => Math.round((+x || 0) * 100) / 100; export const zahlDe = (x) => R2(x).toLocaleString("de-DE", { maximumFractionDigits: 2 }); // W3 · 27.10 : « 335,6 h » — la donnée reste un nombre, seul le texte parle allemand
 
 /* ------------------------------------------------------------
  *  BUGS-947 · n°319 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
