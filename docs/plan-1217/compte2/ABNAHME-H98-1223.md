@@ -26,7 +26,7 @@ App montée et base d'essai, données inventées, cartes de clés de la producti
 - Clé éteinte (Einsatzleitung, Mitarbeiter) : les anciens écrans reviennent. Pas comparé ligne à ligne avec h97d.
 
 ## Pas vu
-Les dix autres profils un par un ; l'écran neuf « Entscheidungen » par son menu ; l'écran neuf « Abläufe » ; le reste des boutons de la Geschäftsführung ; le vrai téléphone.
+Les neuf autres profils du bureau un par un ; l'écran neuf « Entscheidungen » par son menu ; l'écran neuf « Abläufe » ; le reste des boutons de la Geschäftsführung ; le vrai téléphone.
 
 Images : `h98-bilder-1223/`. Rejouer : c2/direkt-abnahme-1223, `mein-zwilling.mjs`, `mz-knoepfe.mjs`, `schirme.mjs`, `kons.mjs`.
 
