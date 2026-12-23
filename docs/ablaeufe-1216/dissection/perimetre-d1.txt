@@ -349,6 +349,7 @@ src/modules/ma-design/patchs/ba01-app-heute-tueren.js
 src/modules/ma-design/seedPalette.heute.js
 src/modules/ma-design/seedPalette.js
 src/modules/ma-design/sheetFokus.js
+src/modules/ma-design/standHerkunft.js
 src/modules/ma-design/vorschau/heuteSeed.js
 src/modules/ma-design/zeileBild.js
 src/modules/ma-einreichen/MaC2Antrag.jsx

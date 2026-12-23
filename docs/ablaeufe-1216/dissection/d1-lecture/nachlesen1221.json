@@ -485,6 +485,16 @@
      "Neuf, lu en entier le 23.12 : retire de « Dein Stand » les Schichten d'un jour d'absence (isAbsent, la table du Plan) ; sans la table, rien ne change ; pur."
     ]
    ]
+  },
+  "src/modules/ma-design/standHerkunft.js": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     62,
+     "Neu, gelesen 23.12 : « Mein digitaler Zwilling » fermé sans geste ramène à l'écran d'origine, à la même hauteur ; un geste marque l'entrée de Heute pour que le Retour la passe ; standHalten et standWieder gardent la semaine et la conversation en mémoire de page (3 s après le retour) ; zielMerken : une cible s'ouvre une fois. Historique du navigateur et mémoire seulement : rien au serveur, rien au magasin."
+    ]
+   ]
   }
  },
  "manques": [],
