@@ -237,18 +237,18 @@ const GED = (() => {
   const kennt = () => [...new Set([...Object.keys(P), ...Object.keys(AN.ab), ...antworten().flatMap(pers)].map(Number))];
   const satz = () => { const pe = antworten().length, an = Object.keys(AN.ab).filter(i => !probe(+i).ab.length).length; return (DA ? `${de(G.n)} echte Antworten gelesen, ${de(G.ab)} Absagen. ` : 'Die echten Antworten sind nicht gelesen. ') + (pe || an ? `In dieser Probe dazugelernt: ${pe === 1 ? 'eine Antwort' : pe + ' Antworten'}${an ? ', ' + (an === 1 ? 'eine Annahme' : an + ' Annahmen') + ' „springt nicht ein“' : ''}.` : 'In dieser Probe ist noch nichts dazugekommen.'); };
   function tafel(tabs) {
-    const l0 = RE.m.gelernt.l, v = S.gv || 0, zurueck = kn('modus:0', 'Zurück zu Jetzt', 'live');
-    if (!v && !S.gm) return tKurz(l0, tabs, zurueck);
+    const l0 = RE.m.gelernt.l, v = S.gv || 0, unten = (d, w) => `<div class="tun vtun vgtun">${kn('modus:0', 'Zurück zu Jetzt', '', 'vgz')}${d ? kn(d, w, '', 'vga') : ''}</div>`;   /* unten dieselbe ruhige Zeile wie bei „Was ist passiert?“ */
+    if (!v && !S.gm) return tKurz(l0, tabs, unten);
     const kopfT = teil(chip('Gedächtnis', C.blau) + `<h2>Was die App gelernt hat</h2><p>${kurzSatz()}</p>` + tabs + gvNav(v) + `<p class="kleinp" style="margin-top:12px">${l0.x}</p><button class="mini vmehr an" data-do="gmehr" aria-expanded="true">Weniger zeigen${ico('close')}</button>`);
-    if (v === 1) return kopfT + echt('tafel') + band('neu') + tEntsch(l0) + `<div class="tun"><div class="paar">${kn('sim2gv', 'Zur Simulation', 'sim', 'neben')}${zurueck}</div></div>`;
-    if (v === 2) return kopfT + echt('gruende') + band('neu') + tAntw() + `<div class="tun">${zurueck}</div>`;
-    if (v === 3) return kopfT + band('echt') + tVor() + `<div class="tun"><div class="paar">${kn('modus:3', 'Je Bahnhof', 'future', 'neben')}${zurueck}</div></div>`;
-    if (v === 4) return kopfT + band('echt') + tDauer() + `<div class="tun"><div class="paar">${kn('gv:2', 'Wer gerade Abzug hat', 'memo', 'neben')}${zurueck}</div></div>`;
+    if (v === 1) return kopfT + echt('tafel') + band('neu') + tEntsch(l0) + unten('sim2gv', 'Zur Simulation');
+    if (v === 2) return kopfT + echt('gruende') + band('neu') + tAntw() + unten();
+    if (v === 3) return kopfT + band('echt') + tVor() + unten('modus:3', 'Je Bahnhof');
+    if (v === 4) return kopfT + band('echt') + tDauer() + unten('gv:2', 'Wer gerade Abzug hat');
     return kopfT + band('neu') + teil(`<div class="kz4">${kz(l0.vo ?? '–', 'Vorschläge', C.blau)}${kz(l0.en ?? '–', 'entschieden', C.soft)}${kz(l0.au ?? '–', 'selbst ausgeführt', C.soft)}${kz(l0.ge[0] ?? '–', 'Störungen gelöst', C.mint)}</div>${[l0.vo, l0.en, l0.au].some(v => v == null) ? '<p class="kleinp">„–“: nicht gelesen oder für dein Profil nicht sichtbar.</p>' : ''}<p>${l0.et}</p>`, 'eng')
       + tWirkung()
       + teil('<h3>Lehren aus den echten Antworten</h3>' + lehren().map(t => `<div class="log oz" style="--t:${C.blau}"><i class="pkt" style="color:${C.blau}"></i><span>${t}</span></div>`).join(''), 'eng')
       + teil(`<h3>Was gelöst wurde${l0.ge[1] == null ? '' : `, im Mittel nach ${l0.ge[1]} Tagen`}</h3>` + (l0.ge[2].length ? '' : `<p class="kleinp">${typeof UNGELESEN !== 'undefined' && UNGELESEN.has('motor gelernt') ? 'Nicht gelesen.' : 'Bis jetzt noch keine gelöste Störung.'}</p>`) + l0.ge[2].map(([n, z]) => `<div class="balken" style="--p:${Math.round(z / l0.ge[2][0][1] * 100)}%;--t:${C.mint}"><span>${n}</span><i></i><span>${z}</span></div>`).join(''), 'eng')
-      + teil('<h3>So lernt der Zwilling, Stufe für Stufe</h3>' + l0.st.map(q => `<div class="log" style="--t:${C.blau}"><time>${q[0]}</time><i class="pkt" style="color:${C.blau}"></i><span><b>${q[1]}</b><br><small>${q[2]}</small></span></div>`).join(''), 'eng fuell') + `<div class="tun"><div class="paar">${kn('sim2gv', 'Zur Simulation', 'sim', 'neben')}${zurueck}</div></div>`;
+      + teil('<h3>So lernt der Zwilling, Stufe für Stufe</h3>' + l0.st.map(q => `<div class="log" style="--t:${C.blau}"><time>${q[0]}</time><i class="pkt" style="color:${C.blau}"></i><span><b>${q[1]}</b><br><small>${q[2]}</small></span></div>`).join(''), 'eng fuell') + unten('sim2gv', 'Zur Simulation');
   }
   /* ---------- Erste Ansicht: was die App weiß und was das an ihren Vorschlägen ändert. Alles andere hinter „Mehr“ ---------- */
   const mitAbzugL = () => kennt().filter(i => (erfahrung(i) || {}).abzug > 0);
@@ -256,7 +256,7 @@ const GED = (() => {
   const kurzSatz = () => { if (!DA) return 'Die echten Antworten sind nicht gelesen: Aus ihnen folgt hier noch nichts.'; if (!G.n) return 'Noch nichts: Es gibt noch keine echte Antwort auf eine Schicht.'; const a = mitAbzugL().length;
     return a ? `${a === 1 ? 'Eine Person hat' : a + ' Personen haben'} zuletzt oft abgesagt, spät geantwortet oder ${a === 1 ? 'war' : 'waren'} unsicher. Gibt es einen gleich guten Vorschlag mit jemand anderem, schlägt die App den vor.` : 'Die App weiß, wer oft absagt und wie schnell geantwortet wird. Im Moment bekommt deshalb niemand einen Abzug.'; };
   const gvNav = v => funktionen('Was die App gelernt hat', [['verl:0', 'Was ist passiert?', false, 'back']].concat(NAV.map((n, i) => ['gv:' + i, n, v === i, ['memo', 'check', 'chat', 'future', 'cal'][i]])));
-  function tKurz(l0, tabs, zurueck) {
+  function tKurz(l0, tabs, unten) {
     const W = DA ? wirkung() : [], rech = W.some(q => q.rechnet), ge = W.filter(q => !q.rechnet && (q.neu || q.geaendert)), anders = W.filter(q => !q.rechnet && q.ohne != null && q.ohne >= 0 && q.mit >= 0 && q.ohne !== q.mit), D = (() => { try { return aufDauer(); } catch (e) { return null; } })(), pz = v => komma(v) + ' %';
     const z = (t, c = C.blau, k = '') => `<div class="vc2" style="--t:${c}"><i class="pkt"></i><span>${t}${k ? `<small>${k}</small>` : ''}</span></div>`;
     const weiss = !DA || !G.n ? '' : [
@@ -267,7 +267,7 @@ const GED = (() => {
       ge.length ? z(`${ge.length === 1 ? 'Ein Vorschlag ist' : ge.length + ' Vorschläge sind'} dadurch jetzt anders.`, C.gelb, ge.map(q => fallVon(q.fall).n).slice(0, 3).join(', ')) : z(rech ? 'Die Vorschläge werden gerade neu gerechnet …' : 'Im Moment ändert sich dadurch kein Vorschlag.', C.soft, rech ? '' : 'In den besten Vorschlägen von heute steckt niemand, der einen Abzug hat.'),
       D && D.quoteAbzug != null && D.quoteOhne != null ? z(D.quoteAbzug > D.quoteOhne ? `Die Regel stimmt bisher: Wer einen Abzug hatte, sagte danach in ${pz(D.quoteAbzug)} der Fälle ab.` : 'Die Regel ist noch nicht belegt: Wer einen Abzug hatte, sagte danach nicht öfter ab.', D.quoteAbzug > D.quoteOhne ? C.mint : C.gelb, `Bei allen waren es ${pz(D.quoteOhne)}.${D.genug ? '' : ' Für ein festes Urteil sind es noch zu wenige Wochen.'}`) : ''].join('');
     return teil(chip('Gedächtnis', C.blau) + `<h2>Was die App gelernt hat</h2><p>${kurzSatz()}</p>` + tabs + gvNav(0)) + (weiss ? teil(`<h3>Das weiß sie</h3><div class="vlern">${weiss}</div>`, 'eng') : '') + (aendert ? teil(`<h3>Das ändert es</h3><div class="vlern">${aendert}</div>`, 'eng') : '')
-      + `<div class="teil eng fuell vmehrT"><button class="mini vmehr" data-do="gmehr" aria-expanded="false">Alle Zahlen zeigen${ico('next')}</button></div><div class="tun">${zurueck}</div>`;
+      + `<div class="teil eng fuell vmehrT"><button class="mini vmehr" data-do="gmehr" aria-expanded="false">Alle Zahlen zeigen${ico('next')}</button></div>${unten()}`;
   }
   /* Was diese Probe und die echten Antworten an den Empfehlungen ändern: Weg des Ausgangsplans, Weg von jetzt, Grund */
   function tWirkung() {

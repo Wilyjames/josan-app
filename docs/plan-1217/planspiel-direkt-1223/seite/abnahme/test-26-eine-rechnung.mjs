@@ -12,7 +12,8 @@ const HELFER = () => {
   const J = ZUSATZ.kern.jetzt, min = (p, b) => { const a = AN.geld.min[p + '|' + b]; if (a != null) return a; const w = KOSTEN.strecke(p, b); return w.km == null || !AN.kmh ? null : Math.round(w.km / AN.kmh * 60); };
   const an = s => { const l = s.bes.filter(q => q.p >= 0).map(q => { const m = q.fahrt && q.fahrt.min != null && AN.geld.min[q.p + '|' + s.b] == null ? q.fahrt.min : min(q.p, s.b); return m == null ? null : Math.max(J + m, s.von - (m ? 0 : 0)); }); return !l.length ? undefined : l.includes(null) ? null : Math.max(...l); };
   const tot = s => { const a = an(s); return a != null && a >= s.bis; };
-  window.P26 = { an, tot, von: w => { let fahrten = 0, bett = 0; const g = KOSTEN.bettRegel(); for (const s of w) for (const q of s.bes) { if (q.p < 0) continue; const k = KOSTEN.strecke(q.p, s.b).km, m = min(q.p, s.b); if ((k != null && k >= g.km) || (m != null && m >= g.min)) bett = 1; fahrten++; } return { fahrten, bett }; } };
+  const streif = k => { const e = document.querySelector('#tafelR [data-streifen]'); return e ? +e.dataset[k] : 0; };
+  window.P26 = { an, tot, streif, von: w => { let fahrten = 0, bett = 0; const g = KOSTEN.bettRegel(); for (const s of w) for (const q of s.bes) { if (q.p < 0) continue; const k = KOSTEN.strecke(q.p, s.b).km, m = min(q.p, s.b); if ((k != null && k >= g.km) || (m != null && m >= g.min)) bett = 1; fahrten++; } return { fahrten, bett }; } };
 };
 await probe('test-26', process.argv[2], async (T) => {
   await T.js(() => modus(0)); await T.rechnet(LANG); await T.js(HELFER);
@@ -44,9 +45,9 @@ await probe('test-26', process.argv[2], async (T) => {
   }
 
   /* ----- E3 · Vom Ziel her, Der beste Plan ----- */
-  await rechne('sim:1'); await T.warte(() => !!zielSchritte(), LANG); const Z = await T.js(() => { const q = zielSchritte(); return { roh: q.z.s.filter(P26.tot).length, tot: q.n.filter(P26.tot).length, n: q.n.length, soll: P26.von(q.n.filter(s => !P26.tot(s))), ist: KOSTEN.von({ wahl: q.n }).fahrten, moeg: +document.querySelector('#tafelR [data-streifen]').dataset.moeg, mach: +document.querySelector('#tafelR [data-streifen]').dataset.mach }; });
+  await rechne('sim:1'); await T.warte(() => { const q = zielSchritte(); return !!q && (q.z.haelt || !!document.querySelector('#tafelR [data-streifen]')); }, LANG); const Z = await T.js(() => { const q = zielSchritte(); return { roh: q.z.s.filter(P26.tot).length, tot: q.n.filter(P26.tot).length, n: q.n.length, soll: P26.von(q.n.filter(s => !P26.tot(s))), ist: KOSTEN.von({ wahl: q.n }).fahrten, moeg: P26.streif('moeg'), mach: P26.streif('mach') }; });
   T.pruefe('E3 „Vom Ziel her“: kein Schritt und keine Fahrt für eine Schicht, die nicht mehr zu erreichen ist', Z.roh > 0 && !Z.tot && (Z.soll.bett || Z.soll.fahrten === Z.ist), `${Z.roh} im Rechenkern, ${Z.tot} im Vorschlag, ${Z.n} Schritte`); await T.bild('ziel');
-  await rechne('sim:3'); await T.warte(() => KOMB().length > 0 && !!R.ziel('woche'), LANG); await T.p.waitForTimeout(400); const K = await T.js(() => ({ l: KOMB().map(k => ({ tot: k.x.wahl.filter(P26.tot).length, soll: P26.von(k.x.wahl.filter(s => !P26.tot(s))), ist: KOSTEN.von(k.x).fahrten })), moeg: +document.querySelector('#tafelR [data-streifen]').dataset.moeg, mach: +document.querySelector('#tafelR [data-streifen]').dataset.mach }));
+  await rechne('sim:3'); await T.warte(() => { const w = R.woche(); return !!w && !!R.ziel('woche') && (!KOMB().length || !!document.querySelector('#tafelR [data-streifen]')); }, LANG); await T.p.waitForTimeout(400); const K = await T.js(() => ({ l: KOMB().map(k => ({ tot: k.x.wahl.filter(P26.tot).length, soll: P26.von(k.x.wahl.filter(s => !P26.tot(s))), ist: KOSTEN.von(k.x).fahrten })), moeg: P26.streif('moeg'), mach: P26.streif('mach') }));
   T.pruefe('E3 „Der beste Plan“: ebenso, in jedem Plan', K.l.length > 0 && K.l.every(k => !k.tot && (k.soll.bett || k.soll.fahrten === k.ist)), K.l.map(k => k.tot).join(' / ')); T.pruefe('E3 Beide Ansichten zählen dieselben Minuten', Z.moeg === K.moeg && Z.mach === K.mach, `${Z.moeg}/${K.moeg}, ${Z.mach}/${K.mach}`); await T.bild('plan');
 
   /* ----- E2 · Geht es auf? ----- */
