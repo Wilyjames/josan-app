@@ -34,3 +34,7 @@ export const meldungSatz = (a) => { const w = amUm(a && a.erstellt), rekl = !!a 
   return satz(w ? `Gesendet ${w}.` : "", rekl ? "Die Lohnbuchhaltung ist dran. Bis dahin bleiben die Stunden, wie sie sind." : "Die Disposition ist dran. Der Tag zählt erst nach ihrer Freigabe."); };
 /** Kachel « Ist-Zeit fehlt » : dieselben Schichten, die gezählt sind, beim Namen (höchstens zwei). */
 export const fehltTage = (isos) => { const l = (isos || []).map(iso10).filter(Boolean); return l.length <= 2 ? l.map(tagLang).join(" und ") : `${tagLang(l[0])} und ${l.length - 1} weitere`; };
+/** Bautagebuch : was für diesen Tag schon im Server steht (`eintrag` = Antwort des Servers, null = noch nichts). */
+export const bautagebuchSatz = (eintrag, { datum, von, bis } = {}) => { if (eintrag) { const w = amUm(eintrag.geaendert_am || eintrag.erstellt_am);
+    return satz(`Für diesen Tag gibt es schon einen Eintrag${w ? `, zuletzt geändert ${w}` : ""}.`, "Was du hier änderst, ersetzt ihn."); }
+  const e = schichtEnde(datum, von, bis); return satz(`Für diesen Tag steht noch nichts${e ? `, Schichtende ${e}` : ""}.`, "Du bist dran: Wetter und Leistung reichen. Ohne Eintrag fehlt der Tag in der Dokumentation."); };

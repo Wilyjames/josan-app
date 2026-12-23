@@ -19,3 +19,7 @@ it("die Schirme zeigen die Sätze", () => {
   expect(std).toContain("Dein Urlaubsanspruch ist nicht eingetragen. Frag die Verwaltung im Team.");
   expect(lies("src/modules/maDesign2/plan/Plan.jsx")).toMatch(/lnFehltSatz\(/); expect(lies("src/modules/zeitMeldung/ZeitMeldung.jsx")).toMatch(/meldungSatz\(a\)/);
   expect(lies("src/modules/ma/PsaAusgabeUnterschreiben.jsx")).toMatch(/psaSatz\(/); const p = lies("src/modules/ma-profil/ProfilMaquette.jsx"); expect(p).toMatch(/nachweisSatz\(/); expect(p).toMatch(/unterweisungSatz\(/); });
+it("Bautagebuch : leer oder schon da, und was ohne Eintrag passiert", () => {
+  expect(S.bautagebuchSatz(null, { datum: "2026-12-22", von: "07:00", bis: "15:00" })).toBe("Für diesen Tag steht noch nichts, Schichtende Di., 22.12., 15:00 Uhr. Du bist dran: Wetter und Leistung reichen. Ohne Eintrag fehlt der Tag in der Dokumentation.");
+  expect(S.bautagebuchSatz({ geaendert_am: "2026-12-22T15:20:00Z" })).toBe("Für diesen Tag gibt es schon einen Eintrag, zuletzt geändert am 22.12. um 16:20 Uhr. Was du hier änderst, ersetzt ihn.");
+  expect(lies("src/modules/bautagebuch/components/BautagebuchEintrag.jsx")).toMatch(/da !== undefined && !wartet && !abg && !lesFehler/); });

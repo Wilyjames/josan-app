@@ -747,7 +747,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
               </div>{!lnRec && !lnZu && schichtZuEnde(e, week) ? <p className="mx-hint2" data-anker="ma-ln-fehlt-satz">{tt(lnFehltSatz({ datum: dd ? isoDay(dd) : "", von: e.von, bis: e.bis }))}</p> : null}</>
             ) : sak && geplant ? (
               <div className="mx-sd-r"><span><small>{tt("Leistungsnachweis")}</small><b>{tt("macht der Sakra")} {sak.name}</b></span></div>
-            ) : null}{binSakra && geplant ? <BautagebuchKnopf me={me} toast={toast} nurLesen={nurLesen} schicht={{ weekTag: week.tag, block: e.block, tag: d, binSakra, baustelle: e.baustelle, funktion: e.funktion, dd, team }} /> : null}{/* MA-2 (23.12) : le Heute neuf ne montre plus l'ancien héros qui portait ce bouton (doku:bautagebuch) */}
+            ) : null}{binSakra && geplant ? <BautagebuchKnopf me={me} toast={toast} nurLesen={nurLesen} schicht={{ weekTag: week.tag, block: e.block, tag: d, binSakra, baustelle: e.baustelle, funktion: e.funktion, von: e.von, bis: e.bis, dd, team }} /> : null}{/* MA-2 (23.12) : le Heute neuf ne montre plus l'ancien héros qui portait ce bouton (doku:bautagebuch) */}
           </div>
         )}
         {geplant && !weg && (
