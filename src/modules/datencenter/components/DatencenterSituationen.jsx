@@ -16,7 +16,7 @@
 //  retirent la cloche. Cet écran ne fait que dire ce qu'elles répondent :
 //  un refus se lit avec son motif, jamais un clic muet.
 // ============================================================
-import { useState } from "react"; import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";
+import { useState } from "react"; import { leerSatz, oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js"; import { schalterAn as schalterAnKarte } from "../../../lib/schalterKarte.js";   // n°606 d3-22
 import { frage } from "../../../lib/frage.js";
 import { registerRepository } from "../registerRepository.js";
@@ -204,10 +204,10 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
       <section className="dc-teil" data-anker="datencenter.situationen.ohne-zeiger">
         <div className="dc-teil-h">
           <b>{tt("Im Register, ohne Zuordnung")}</b>
-          <span className="dc-zahl">{s.ohneZeiger.length}</span>
+          <span className="dc-zahl">{zahlOderStrich(s.ohneZeiger.length)}</span>
         </div>
         {!s.ohneZeiger.length
-          ? <div className="empty vw-leer">{tt("Jedes Dokument im Register ist einem Objekt zugeordnet.")}</div>
+          ? <div className="empty vw-leer">{tt(oderLuecke("Jedes Dokument im Register ist einem Objekt zugeordnet."))}</div>
           : <ul className="dc-liste">
             {s.ohneZeiger.map((e) => (
               <li key={e.wurzel} className="dc-zeile">

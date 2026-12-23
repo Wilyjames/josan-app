@@ -144,7 +144,7 @@ const regelLabel = (k) => REGEL_LABEL[k]
 function RegelnVerlauf({ eintraege }) {
   if (!eintraege.length) return (
     <div className="hint st-teil">
-      {tt("Noch keine Änderung am Bewertungsschema aufgezeichnet.")}</div>
+      {tt(leerSatz("Noch keine Änderung am Bewertungsschema aufgezeichnet.", QUELLE.notation))}</div>
   );
   return (
     <div className="st-liste">

@@ -77,7 +77,8 @@ export const MA3_ZEILEN = {
     ["leerSatz(\"Noch keine Konten oder Bewegungen.\", QUELLE.kraftstoff)", "\"Noch keine Konten oder Bewegungen.\""],
   ],
   "LeitstandZuordnung.jsx": [
-    [" import { leerSatz, QUELLE } from \"../../../lib/planUngelesen.js\";", ""],
+    [" import { leerSatz, LUECKE_TEXT, nichtAllesGeladen, QUELLE } from \"../../../lib/planUngelesen.js\";", ""],
+    ["!pausch.anzahlBaustellen && nichtAllesGeladen(QUELLE.kraftstoff) ? `${pausch.anzahl} ${tt(pausch.anzahl === 1 ? \"nicht zuordenbarer Tankbeleg\" : \"nicht zuordenbare Tankbelege\")} — ${tt(LUECKE_TEXT)}` : ", ""],
     ["leerSatz(\"Keine pauschalisierten Tankbelege — alles ist zugeordnet oder zuordenbar.\", QUELLE.kraftstoff)", "\"Keine pauschalisierten Tankbelege — alles ist zugeordnet oder zuordenbar.\""],
     ["leerSatz(\"Noch keine genehmigten Tankbelege zum Zuordnen.\", QUELLE.kraftstoff)", "\"Noch keine genehmigten Tankbelege zum Zuordnen.\""],
   ],
