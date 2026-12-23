@@ -44,6 +44,7 @@ export function signaleBauen({ zahlen, grund = null, SP, WIRKUNG, K1216, KH, heu
 }
 
 export const teil = {
+  sagtSelbst: true,   // chaque nombre non lu y vaut null, et `nichtGelesen` porte la raison
   name: 'signale', braucht: [], liefert: ['SIGNALE'], tabellen: ['zwilling_fakten', 'notifications'],
   async rechne(K) {
     const [SP, S117, K1, K7] = await Promise.all([import('../../../signale1216/signalPlan.js'), import('../../../planspiel1215/host/plan1222/simkern/signale117.js'), import('../../../planspiel1215/lesen/ablaeufeV2_1216.gen.json'), import('../../../planspiel1215/host/plan1222/ablaeufe/katalog700.js')])

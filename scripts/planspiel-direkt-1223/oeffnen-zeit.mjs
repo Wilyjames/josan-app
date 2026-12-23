@@ -1,0 +1,31 @@
+// C2-PLAN-BILD · 23.12.2026 — LA PREMIÈRE OUVERTURE, dans l'app entière (monde de banc, aucun hôte réel) : du clic sur « Planspiel » à la première image de la
+// ville, puis à la lecture complète. Aucune lecture rangée : c'est le cas le plus lent. Chaque essai est une nouvelle session.
+//   BANK_TMP=<d> node scripts/planspiel-direkt-1223/oeffnen-zeit.mjs --dist <dist> --karte <CLES.tsv> [--mal 3] [--breite 1440] [--drole chefin] [--teile] [--bilder <d>] [--wieder] [--bremse 2.5]
+// --wieder : seul le premier essai part sans lecture rangée, les suivants rouvrent avec elle (« vollständig » = la page dit de nouveau « Direkt ») ; --bremse : processeur n fois plus lent.
+// Clés : celles du service (la carte), plus les deux que la pose allume.
+import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, WURZEL = fileURLToPath(new URL("../../", import.meta.url));
+const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs");
+const bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223", "fix:v2_fahrzeug_kette_1223", ...String(arg("an", "")).split(",").filter(Boolean)], dist: arg("dist") }), breite = +arg("breite", 1440), aus = []; let rot = 0;
+const KOPF = (pfad) => { const h = {}; let da = false; for (const z of fs.readFileSync(path.join(WURZEL, "public/_headers"), "utf8").split("\n")) { if (!z.trim() || z.startsWith("#")) continue; if (!/^\s/.test(z)) { const m = z.trim(); da = m.endsWith("*") ? pfad.startsWith(m.slice(0, -1)) : pfad === m; } else if (da) { const t = z.trim(); if (t.startsWith("!")) delete h[t.slice(1).trim().toLowerCase()]; else { const i = t.indexOf(":"); h[t.slice(0, i).toLowerCase()] = t.slice(i + 1).trim(); } } } return h; };
+for (let n = 0; n < +arg("mal", 3); n++) {
+  if (!n || !process.argv.includes("--wieder")) await bank.db.query("delete from public.planspiel_fassung").catch((e) => console.log("Ablage:", e.message));
+  const s = await bank.sitzung({ drole: arg("drole", "chefin"), breite, planspiel: false }), p = s.page, fehler = []; p.on("pageerror", (e) => fehler.push(String(e).slice(0, 200)));
+  await s.ctx.route((u) => u.href.startsWith(bank.APP), async (r) => { if (r.request().resourceType() !== "document") return r.continue(); const a = await r.fetch({ url: r.request().url().replace("bank.staging.localhost", "127.0.0.1") }); await r.fulfill({ response: a, headers: { ...a.headers(), ...KOPF(new URL(r.request().url()).pathname) } }); });
+  await p.reload({ waitUntil: "domcontentloaded" }); await p.waitForSelector("nav", { timeout: 90000 }); await s.ruhig(15000); await s.geh("/mein_zwilling");
+  const K = '[data-geste="planspiel-reiter-planspiel"]'; await p.waitForSelector(K, { timeout: 60000 }); await s.ruhig(6000); await p.mouse.click(2, 2); await p.waitForTimeout(6000);
+  if (arg("bremse")) await (await s.ctx.newCDPSession(p)).send("Emulation.setCPUThrottlingRate", { rate: +arg("bremse") });
+  const w0 = await p.evaluate(() => performance.now()), t0 = Date.now(); await p.click(K);
+  const auf = await p.waitForSelector('.pfh[data-phase="seite"]', { timeout: 120000 }).then(() => (Date.now() - t0) / 1000, () => null);
+  const stadt = async () => { for (const f of p.frames()) if (/\/stadt(\.html)?/.test(new URL(f.url(), bank.APP).pathname)) try { if (await f.evaluate(() => window.FERTIG === 1 && window.frameElement.className === "")) return f; } catch { /* il part */ } return null; };
+  const lies = async () => { try { const f = await stadt(); return f && await f.evaluate(() => { const B = window.parent.PSBUEHNE, d = (k) => JSON.parse(B.block(window, k)); const d1 = d("d1"), d2 = d("d2"); return { meta: B.meta(window), text: document.body.innerText.replace(/\s+/g, " "), haeuser: Object.entries(d1.h || {}).filter(([, h]) => h.fehlt).map(([k]) => k), ng: d2.ng || null, dinge: (d1.o || []).length }; }); } catch { return null; } };
+  const warte = async (gut) => { for (;;) { const x = await lies(); if (x && gut(x)) return [x, (Date.now() - t0) / 1000]; if (Date.now() - t0 > 150000) return [x, null]; await p.waitForTimeout(100); } };
+  const [erst] = await warte((x) => x.meta); if (arg("bilder")) { fs.mkdirSync(arg("bilder"), { recursive: true }); await p.screenshot({ path: path.join(arg("bilder"), `erst-${breite}-${n}.png`) }); }
+  let [voll, ganz] = await warte((x) => x.meta.quelle === "direkt" && !(x.meta.ng || []).some((y) => /wird (noch )?gelesen/.test(y.grund || ""))); await p.waitForTimeout(2500); voll = await lies() || voll; if (arg("bilder")) await p.screenshot({ path: path.join(arg("bilder"), `voll-${breite}-${n}.png`) });
+  const T = (await p.evaluate(() => performance.getEntriesByType("measure").filter((e) => /^psf\d?:/.test(e.name)).map((e) => [e.name.replace(/^psf:/, ""), e.startTime, e.duration]))).map(([a, b, c]) => [a, Math.round(b - w0), Math.round(c)]).sort((a, b) => a[1] - b[1]);
+  const name = (x) => (x ? (x.meta.ng || []).map((y) => y.was + (y.grund ? ` (${y.grund})` : "")).join(", ") || "nichts" : "?"); if (!n && process.argv.includes("--wieder")) { /* il ne fait que ranger */ } else aus.push([auf, ganz]); if (auf == null || ganz == null || fehler.length) rot++;
+  console.log(`Lauf ${n + 1}: erstes Bild ${auf} s · vollständig ${ganz} s · Dinge ${erst && erst.dinge} → ${voll && voll.dinge} · Fehler ${fehler.length ? fehler.join("; ") : "keine"}\n   im ersten Bild offen: ${name(erst)} · Häuser ohne Lesung: ${erst && erst.haeuser.join(",")}\n   am Ende offen: ${name(voll)} · Häuser ohne Lesung: ${voll && voll.haeuser.join(",")}`);
+  const falsch = (x) => (x ? (x.text.match(/(?:\S+ )?0\/\d+|\d+ Teile nicht gelesen|\d+ Änderung(?:en)? ansehen|[^.·]{0,24}nicht gelesen/g) || []).join(" | ") || "nichts" : "?"); console.log(`   auf der Karte zu prüfen: erstes Bild ${falsch(erst)} · am Ende ${falsch(voll)}`);
+  if (process.argv.includes("--teile")) console.log(T.map(([a, b, c]) => `     ${String(b).padStart(6)} +${String(c).padEnd(6)} ${a}`).join("\n")); await s.ctx.close().catch(() => {});
+}
+const mitte = (i) => aus.map((x) => x[i]).sort((a, b) => a - b)[Math.floor(aus.length / 2)]; console.log(`Mitte: erstes Bild ${mitte(0)} s, vollständig ${mitte(1)} s`); await bank.zu(); process.exit(rot ? 1 : 0);
