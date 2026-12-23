@@ -329,59 +329,9 @@
   }
   html[data-tel-premium] body:not(:has(.maapp)) .push-einladung :is(.push-einladung-ja, .push-einladung-spaeter) { min-height: var(--tp-ziel); }
 
-  /* ---- 6b · UN MENU EST UNE FEUILLE (ordre du Chef, 23.12.) -------------------------------------
-     Le menu (tiroir de gauche), la Glocke (bulle du haut) et la liste d'un champ prennent la même forme : ils viennent
-     du bas, sous le pouce, 88 % de haut au plus, même arrondi, même poignée, même voile. Rien n'est ôté. */
-  html[data-tel-premium] body:not(:has(.maapp)) .side.no-print.no-print {
-    inset: auto 0 0 0;
-    width: 100%;
-    max-width: none;
-    height: 88dvh;
-    padding-top: var(--tp-s5);
-    border-radius: var(--tp-r-gross) var(--tp-r-gross) 0 0;
-    transform: translateY(106%);
-  }
-  html[data-tel-premium] body:not(:has(.maapp)) .side.no-print.open { box-shadow: none; }
-  /* le train en petit : le menu gagne la place */
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-brand.side-brand { min-height: var(--tp-ziel); align-items: center; padding-block: 0; margin-block: 0; }
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-brand img,
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-brand svg { width: 4.5rem; height: auto; }
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-grp-items :is(a, button) { min-height: 3rem; }
-  /* Deux touches au plus (ordre du Chef, 23.12.) : toutes les Zentralen d'abord, puis leurs écrans, deux par rangée,
-     sous le nom de la Zentrale. Avant : Mehr, la Zentrale, puis l'onglet. */
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--tp-s2); align-content: start; }
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-nav > :not(.side-grp),
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-nav > :is(.mvs-grp, .zu) { grid-column: 1 / -1; }
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-nav .side-grp:not(.mvs-grp):not(.zu) .side-grp-items.side-grp-items { display: contents; }
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-nav .side-grp:not(.mvs-grp):not(.zu) .side-grp-items.side-grp-items > button { grid-column: 1 / -1; }
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-nav .side-grp:not(.mvs-grp):not(.zu):has(button[data-zentrale]:not([data-zentrale-kopf]))::before {
-    content: attr(data-gruppe);
-    order: 2;
-    grid-column: 1 / -1;
-    margin-top: var(--tp-s3);
-    padding: var(--tp-s2) var(--tp-s3) 0;
-    border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-    font-size: var(--tp-fs-notiz);
-    line-height: var(--tp-lh-titel);
-  }
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-nav .side-grp:not(.mvs-grp):not(.zu) .side-grp-items.side-grp-items > button[data-zentrale]:not([data-zentrale-kopf]) {
-    display: flex;
-    order: 2;
-    grid-column: auto;
-    min-height: var(--tp-ziel);
-    padding: var(--tp-s1) 0 var(--tp-s1) var(--tp-s3);
-    gap: var(--tp-s1);
-    font-size: var(--tp-fs-text);
-    font-weight: var(--tp-fw-mittel);
-    line-height: var(--tp-lh-titel);
-  }
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-nav .side-grp:not(.mvs-grp):not(.zu) .side-grp-items.side-grp-items > button[data-zentrale]:not([data-zentrale-kopf]):nth-child(n) > svg { display: none; }
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-nav .side-grp:not(.mvs-grp):not(.zu) .side-grp-items.side-grp-items > button[data-zentrale]:not([data-zentrale-kopf]) > span { white-space: normal; overflow: visible; overflow-wrap: break-word; hyphens: auto; }
-
-  /* pied du menu : police et « Abmelden » côte à côte, une rangée rendue à la liste */
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-foot.side-foot:not(:has(.side-wechsel)) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-foot.side-foot:not(:has(.side-wechsel)) > .lang-sel.lang-sel.lang-sel { grid-column: 1; }
-  html[data-tel-premium] body:not(:has(.maapp)) .side .side-foot.side-foot:not(:has(.side-wechsel)) > .side-out.side-out.side-out { grid-column: 2; }
+  /* ---- 6b · LA GLOCKE ET LES LISTES SONT UNE FEUILLE --------------------------------------------
+     Ordre du Chef (23.12., 19:20) : la NAVIGATION (le tiroir de gauche, `.side`) reste comme elle était. Aucune règle
+     de cette section ne la touche. La Glocke et la liste d'un champ viennent du bas, 88 % de haut au plus. */
   html[data-tel-premium] .nbell-panel.nbell-panel.nbell-panel[data-gl2] {
     inset: auto 0 0 0;
     width: 100%;
@@ -427,7 +377,6 @@
   }
   html[data-tel-premium] #komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop:not(.km-pop-anhang) > button[role="menuitem"] { min-height: 3rem; }
   html[data-tel-premium] #komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop:not(.km-pop-anhang)::before,
-  html[data-tel-premium] body:not(:has(.maapp)) .side.no-print::before,
   html[data-tel-premium] .nbell-panel[data-gl2]::before,
   html[data-tel-premium] .jw-blatt:not(.jw-schwebt)::before {
     content: "";

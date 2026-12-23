@@ -53,6 +53,17 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["<ZeitbefundZumLn weeks={data && data.weeks} ist={props.ist} lnState={props.lnState} wi={wi} setWi={props.setWi} setSeg={setSeg} zumLn={(k) => { setSeg(\"offen\"); if (k) zuSchirm(\"ln\", \"tag:\" + k, { extra: { seg: \"offen\" }, aktuelleView: \"ln\" }); }} />", ""],
   ].map((p) => Object.freeze(p))),
   "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": Object.freeze([
+    // LAGE KLAR (23.12, défaut signalé par le Chef, sans clé) : « nicht gemessen » devient la valeur et sa raison ; fiche docs/plan-1217/planspiel-direkt-1223/prets/C2-NICHT-GELESEN.md
+    ["(gliedKlar(g, std) || {}).satz || \"Für diesen Schritt gibt es in diesem Zeitraum noch keine Stunden", "\"Dieses Glied wird in diesem Zeitraum nicht gemessen — es zählt weder als Verlust noch als erfüllt"],
+    ["lässt sich setzen, sobald hier die ersten Stunden stehen", "erst, wenn dieses Glied gemessen wird"],
+    ["Schicht ist zu Ende", "beauftragte Stunde gemessen"],
+    ["leer={r.leer} ganz={r.ganz} onGehZu={onGehZu} ", ""],
+    ["filter((k) => !(r.leer && k.wert == null)).", ""],
+    ["lanz} onGehZu={onGehZu} /> : ", "lanz} /> : "],
+    ["t((gliedKlar(g, std) || {}).satz || \"n", "t(\"n"],
+    ["tt((gliedKlar(g, std) || {}).wert || \"—\")", "\"—\""],
+    ["(gliedKlar(g, std) || { kurz: \"nicht gemessen\" }).kurz", "\"nicht gemessen\""],
+    ["gliedKlar } from \"../leitstand/lageKlar1223.js\"; import { ", ""],
     [" import GliedHerkunft from \"../leitstand/GliedHerkunft.jsx\"; import { parcoursAn } from \"../../../lib/parcours1222.js\";   // V2 §4.2 [T11] concept:v2_parcours_1222 (AUS : rien)", ""],
     ["{parcoursAn() ? <GliedHerkunft offen={offen} setOffen={setOffen} zeitraum={zeitraum} setZeitraum={setZeitraum} glieder={kette.glieder} zeitraumName={(k) => (ZEITRAEUME.find((x) => x.key === k) || freiZeitraum(k, heute) || { label: \"anderer Zeitraum\" }).label} /> : null}", ""],
   ].map((p) => Object.freeze(p))),
@@ -425,6 +436,8 @@ export const Z5_NEUER_MA = Object.freeze({
     Object.freeze(["  return(<div className=\"modal-bg fl-bg\"><style>{\".wtoast{display:none}\"}</style><div className=\"fl-card\">", "  return(<div className=\"modal-bg fl-bg\"><div className=\"fl-card\">"]),
   ]),
   "src/AuthGate.jsx": Object.freeze([
+    // d868b998900 (23.12, clé josan:oeffnung_buendel_1223, éteinte) : la lecture groupée part pendant que l'app se charge
+    Object.freeze(["import { oeffnungVorab } from \"./lib/oeffnungVorab.js\"; ", ""]), Object.freeze([" if (erg.zustand === \"ok\") oeffnungVorab(data);", ""]),
     Object.freeze(["ode: anmeldeFehler.code, message: anmeldeFehler.message })); else setPw(\"\");   // Z5 23.12 : le mot de passe ne reste pas derrière la porte — après 25 min sans geste (ou « Abmelden »), un seul appui rouvrait la session", "ode: anmeldeFehler.code, message: anmeldeFehler.message }));"]),
     Object.freeze(["deFehler) { sitzungOertlichSchliessen(); setSession(null); } if (inaktiv) setInfo(tt(\"Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.\"));   // Z5 23.12 : 25 min sans geste — la porte dit pourquoi, app restée ouverte ou rechargée", "deFehler) { sitzungOertlichSchliessen(); setSession(null); }"]),
     Object.freeze(["    const { data: neu, error } = await (async () => {", "    const { error } = await (async () => {"]),
