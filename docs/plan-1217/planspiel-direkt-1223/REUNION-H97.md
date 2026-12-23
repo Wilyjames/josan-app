@@ -112,6 +112,10 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - **MA-3, lot 2 : `c4/ma-sachen-1223` @ e64743534d0 (PRÊT À RÉUNIR dans c4/ma-tete-1223)**. Trois mots techniques retirés. 18 gardes rouges sur la tête 6e64e5631b2 elle-même, à régler par MA-1.
 - **MA-TELEFON, lots 1 à 3 : `c4/app-ma-1223` @ 0f9794ffafb (PRÊT)**, base 3ad4ba9ac80. Téléphone sans réseau : 41 défauts notés, dont trois saisies perdues, R11 et le bouton 112. Quatre clés éteintes, Empfehlung: an (`ma:netz_stumm_1223`, `netz:wieder_lesen_1223`, `app:installieren_menue_1223`, `fix:ueberholt_neu_lesen_1223`). Une migration, 20261223560000, avec son retour. Détails : `prets/MA-TELEFON.md`.
 
+## 15:10, C2-ROLLEN16
+- **`c2/rollen16-1223` @ 294bfbffac78256cd1588b0a69b4fdd884362d5c (PRÊT)**, base c0a636e28fb. 17 défauts des 16 profils : un geste refusé n'est plus offert, une demande refusée ne part plus, l'écran dit qui peut. Aucune clé. **Migration 20261223145000 à poser** (inverse fourni) ; l'app marche avant et après. Aucun droit changé.
+- Une ligne d'App.jsx (alerte « Nachweis ») ; l'empreinte de `_patchStand.js` ne change pas, la ligne est inscrite dans `c2-parcours-1222/_komplemente.js`. `prets/C2-ROLLEN16.md`.
+
 ## 14:00, C2-JAHRESWECHSEL
 - **Lot 1 : `c2/jahreswechsel-1223` @ 424db36173b (PRÊT)**, base de1a6de72ff. Ordre KW 53 / KW 1, « 02.01. » sans année lu en 2027, Josan. Aucune clé, aucune migration. 339 fichiers voisins verts en UTC et à Berlin, sauf `k713-1215`, déjà rouge sur la base. App.jsx touché : recalculer l'empreinte de `_patchStand.js` après fusion. `prets/C2-JAHRESWECHSEL.md`.
 - **Lots 2 et 3 : `c2/jahreswechsel-1223` @ 250ecf3908d (PRÊT, contient le lot 1), à poser avant le 01.01.** Compte de congés au passage d'année, échéances avec leur année. Aucune clé, aucune migration. Verts en UTC et à Berlin sauf `k713-1215`. Change une règle épinglée : un congé pris en avance se reporte en négatif (décisions du 30.11. et du 23.12.).
