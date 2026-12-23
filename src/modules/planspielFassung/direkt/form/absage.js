@@ -31,5 +31,5 @@ export function absageSicht(meldungen, { heute, uhr = '' }) {
     const objekte = m.objekte.map(sicht), erste = objekte.find((o, i) => o !== m.objekte[i]); if (!erste) return m
     return { ...m, objekte, antwort: /^Ja\b/.test(t(m.antwort)) ? `Noch nicht sicher: Am ${erste.frist} ist eine Absage gemeldet, noch nicht im Plan.` : m.antwort }
   }
-  return { haus, liste: (l) => (alle.length && Array.isArray(l) ? l.map(sicht) : l), leer: !alle.length }
+  return { haus, liste: (l) => (alle.length && Array.isArray(l) ? l.map(sicht) : l) }
 }

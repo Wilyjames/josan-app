@@ -2,9 +2,9 @@
 // SAKRA und BSALT dürfen fehlen: dann sagen Sakra und Unterkunft „Nicht gelesen.“, und eine ruhende Baustelle zeigt keine frühere Woche.
 import { bauMit } from '../teile/glocke.js'
 export const teil = {
-  name: 'haeuser', braucht: ['BAU', 'EINZEL', 'STAMM'], gern: ['GLOCKE', 'SAKRA', 'BSALT', 'LEIT', 'ABSAGEMSG'], liefert: ['D1', 'KENN', 'DINGE'], tabellen: [],
+  name: 'haeuser', braucht: ['BAU', 'EINZEL', 'STAMM'], gern: ['GLOCKE', 'SAKRA', 'BSALT', 'LEIT', 'ABSAGEMSG', 'CHECKIN'], liefert: ['D1', 'KENN', 'DINGE'], tabellen: [],
   async rechne(K) {
     const [{ haeuserForm }, { verdecktLesen }] = await Promise.all([import('../form/haeuser.js'), import('../rechteHaus.js')]), da = (n) => (K.werte.has(n) ? K.werte.get(n) : null)
-    return haeuserForm({ BAU: bauMit(K), EINZEL: K.EINZEL, STAMM: K.STAMM, SAKRA: da('SAKRA'), BSALT: da('BSALT'), LEIT: da('LEIT'), heute: K.heute, uhr: K.uhr, absagen: (da('ABSAGEMSG') || {}).meldungen || null, verdeckt: await verdecktLesen(K.profil) })
+    return haeuserForm({ BAU: bauMit(K), EINZEL: K.EINZEL, STAMM: K.STAMM, SAKRA: da('SAKRA'), BSALT: da('BSALT'), LEIT: da('LEIT'), heute: K.heute, uhr: K.uhr, absagen: (da('ABSAGEMSG') || {}).meldungen || null, checkin: (da('CHECKIN') || {}).da || null, verdeckt: await verdecktLesen(K.profil) })
   },
 }

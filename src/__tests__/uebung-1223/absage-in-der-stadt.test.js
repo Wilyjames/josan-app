@@ -41,5 +41,5 @@ describe("eine gemeldete Absage: die Schicht wartet", () => {
     const rot = (o) => schicht({ zustand: "blockiert", grund: "g", ...o }), l = [rot({ unter: "Mittwoch, 13.01.2027" }), rot(), rot({ unter: "Montag, 11.01.2027" }), schicht()];
     expect(roteSchichten(l, { heute: HEUTE, uhr: "07:10" }).map((x) => x.tag)).toEqual(["12.01.2027", "13.01.2027"]); expect(roteSchichten(l, { heute: HEUTE, uhr: "17:00" }).map((x) => x.tag)).toEqual(["13.01.2027"]);
   });
-  it("der Bauer nimmt die Meldungen, wenn sie da sind", () => expect(teil.gern).toContain("ABSAGEMSG"));
+  it("der Bauer nimmt die Meldungen, wenn sie da sind", () => expect(teil.gern).toEqual(expect.arrayContaining(["ABSAGEMSG", "CHECKIN"])));
 });
