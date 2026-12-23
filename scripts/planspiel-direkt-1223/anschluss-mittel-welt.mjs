@@ -24,6 +24,13 @@ export async function weltMittel(db) {
     F.protokolle.push({ id: `am-p${i}`, fahrzeugId: f.id, kennzeichen: f.kennzeichen, maId: f.mitarbeiterId, maName: "Probe", art: "uebernahme", km: x.km, tank: "3/4", zustand: "sauber", maengel: x.mangel, ts: `${tag(20 + i)}T10:00:00.000Z`, formular: { schluesselAnzahl: x.schluessel, zustand: { karosserie: "ok", reifen: "ok" } } });
     F.versicherungen.push({ id: `am-v${i}`, fahrzeugId: f.id, versicherungsnummer: x.nr, von: "2026-01-01", bis: "2027-12-31", beitrag: x.beitrag, status: "aktiv" }); W.wagen.push(x);
   });
+  // Lot 6 : was die Bildschirme Fahrten, ADAC, Kfz-Kosten, Ereignisse und Fahrzeugpostfach wissen ; jedes dritte Fahrzeug ohne alles
+  F.kfzKosten = []; F.dokumente = []; F.ereignisse = (F.ereignisse || []).filter((e) => e.typ === "panne"); W.akte = [];
+  F.fahrzeuge.filter((f) => f.status !== "stillgelegt").forEach((f, i) => {
+    const x = { kz: f.kennzeichen, voll: i % 3 < 2, betrag: 210 + i, tag: de(0), jahr: tag(0).slice(0, 4), fahrt: `Probefahrt ${i}x` }; f.adac = x.voll; f.adacBis = x.voll ? "2027-10-31" : null; W.akte.push(x);
+    if (x.voll) { F.kfzKosten.push({ id: `am-kk${i}`, fahrzeugId: f.id, art: "reparatur", betrag: x.betrag, datum: tag(0), bezeichnung: "Probereparatur" }); F.dokumente.push({ id: `am-d${i}`, fahrzeugId: f.id, art: "fahrzeugschein", titel: "GEHEIM", ts: iso(0) }); F.ereignisse.push({ id: `am-er${i}`, fahrzeugId: f.id, typ: "wartung", datum: tag(0), beschreibung: "GEHEIM" }); }
+    if (x.voll) K.anfragen.push({ id: `am-f${i}`, maId: sd.mitarbeiter[i % 20].id, name: sd.mitarbeiter[i % 20].name, fahrzeugId: f.id, startAdresse: "GEHEIM Weg 2", zielAdresse: "GEHEIM Weg 3", schichtInfo: { datum: tag(0), baustelle: x.fahrt }, umwege: [], kmBerechnet: 60 + i, betragFreigegeben: 5, status: "abgeschlossen", createdAt: iso(1), updatedAt: iso(0) });
+  });
   const LEX = ["gesendet", "wartet_freigabe", "fehler", "aufgegeben"], WORT = { gesendet: "an die Buchhaltung übergeben", wartet_freigabe: "wartet auf die Freigabe", fehler: "Fehler bei der Übergabe", aufgegeben: "gescheitert" };
   for (let i = 0; i < 12; i++) {   // die Hälfte diese Woche, die Hälfte vor Wochen abgeschlossen
     const m = sd.mitarbeiter[i], n = i < 6 ? 1 : 30 + i, x = { wer: m.name, tankstelle: `Probetank ${i}x`, tag: de(n), km: 7 + i, grund: `Werkzeug ${i}x holen`, menge: 30 + i, lex: LEX[i % 4], wort: WORT[LEX[i % 4]] };
@@ -42,11 +49,12 @@ export async function weltMittel(db) {
   }
   const M = await lies(db, "state:material", {}); M.inventar = (M.inventar || []).filter((a) => !a.geloescht); M.bewegungen = M.bewegungen || [];
   for (let i = 0; i < 16; i++) {
-    const x = { name: `Probeartikel ${i}x`, bestand: 20 + i, draussen: i % 4 ? 3 + i : 0, mindest: i === 5 ? 15 : null };   // Artikel 5 : 25 Stück, 8 draußen, 17 frei ; Artikel 9 unter dem Mindestbestand
+    const x = { name: `Probeartikel ${i}x`, bestand: 20 + i, draussen: i % 4 ? 3 + i : 0, mindest: i === 5 ? 15 : null, preis: i % 2 ? 7 + i : 0, tag: de(1), wer: sd.mitarbeiter[i].name };   // Artikel 5 : 25 Stück, 8 draußen, 17 frei ; Artikel 9 unter dem Mindestbestand
     if (i === 9) x.mindest = 18; x.frei = x.bestand - x.draussen; x.knapp = x.mindest != null && x.frei < x.mindest;
-    M.inventar.push({ id: `am-m${i}`, name: x.name, einheit: "Stück", bestand: x.bestand, mindest: x.mindest });
-    if (x.draussen) M.bewegungen.push({ id: `am-x${i}`, typ: "ausgabe", artikelId: `am-m${i}`, artikel: x.name, menge: x.draussen, baustelle: `Probefeld ${i}`, ts: iso(1) }); W.artikel.push(x);
+    M.inventar.push({ id: `am-m${i}`, name: x.name, einheit: "Stück", bestand: x.bestand, mindest: x.mindest, preis: x.preis });
+    if (x.draussen) M.bewegungen.push({ id: `am-x${i}`, typ: "ausgabe", artikelId: `am-m${i}`, artikel: x.name, menge: x.draussen, baustelle: `Probefeld ${i}`, empfaengerId: sd.mitarbeiter[i].id, empfaenger: x.wer, ts: iso(1) }); W.artikel.push(x);
   }
+  W.qr = [0, 1, 2].map((i) => `Probefeld ${i}`); M.baustellenQr = Object.fromEntries(W.qr.map((n) => [n.toLowerCase(), { baustelle: n, token: "GEHEIMTOKEN", erzeugtAm: iso(2), alt: [] }]));
   await legen(db, "state:material", M);
   // Lot 4 : Nachweise, ihre Anforderungen, Rückmeldungen, Verträge, Kosten, Bewertungen
   const L = await lies(db, "state:ln", {}), P = await lies(db, "state:projekte", []), woche = (n) => { const m = new Date(mo); m.setDate(m.getDate() - 7 * n); const s = new Date(m); s.setDate(s.getDate() + 6); const z = (x) => [x.getDate(), x.getMonth() + 1].map((y) => String(y).padStart(2, "0")).join("."); return `${z(m)}-${z(s)}.${String(s.getFullYear() % 100).padStart(2, "0")}`; };
@@ -86,9 +94,19 @@ export const FELDER = [
   { lot: 2, name: "Umweg, Grund eingetragen oder nicht", soll: (W) => W.tanken.map((x) => [x.wer, `${x.km} km Umweg, Grund eingetragen`]) },
   { lot: 2, name: "Artikel und Menge vom Beleg", soll: (W) => W.tanken.map((x) => [x.wer, `Auf dem Beleg: Diesel, ${x.menge} Liter`]) },
   { lot: 2, name: "Übergabe an die Buchhaltung", soll: (W) => W.tanken.map((x) => [x.wer, new RegExp(`${x.tankstelle}.*${x.wort}`)]) },
+  { lot: 6, name: "ADAC-Schutz", soll: (W) => W.akte.filter((x) => x.voll).map((x) => [x.kz, "ADAC-Schutz bis 31.10.2027"]) },
+  { lot: 6, name: "Kfz-Kosten des Jahres", soll: (W) => W.akte.filter((x) => x.voll).map((x) => [x.kz, new RegExp(`Kosten ${x.jahr}: ${x.betrag},00.€ in 1 Eintrag, zuletzt Reparatur am ${x.tag}`)]) },
+  { lot: 6, name: "Ereignisse am Fahrzeug", soll: (W) => W.akte.filter((x) => x.voll).map((x) => [x.kz, `zuletzt Wartung am ${x.tag}`]) },
+  { lot: 6, name: "Dokumente im Fahrzeugpostfach", soll: (W) => W.akte.filter((x) => x.voll).map((x) => [x.kz, "1 Dokument im Fahrzeugpostfach, zuletzt Fahrzeugschein"]) },
+  { lot: 6, name: "nichts eingetragen: gesagt", soll: (W) => W.akte.filter((x) => !x.voll).map((x) => [x.kz, /Noch nicht eingetragen: ADAC-Schutz/]) },
+  { lot: 6, name: "Fahrten und Kilometer des Monats", soll: (W) => W.akte.map((x) => [x.kz, x.voll ? /\d+ Fahrt(en)? im [A-Z][a-zä]+ \d{4}, [\d.,]+ km bei/ : /Im [A-Z][a-zä]+ \d{4} keine Fahrt eingetragen|\d+ Fahrt(en)? im/]) },
   { lot: 3, name: "Grund für das Bett", soll: (W) => W.bett.map((x) => [x.wer, x.art === "fahrt" ? "Fahrt statt Bett, Grund eingetragen" : "Grund für das Bett eingetragen"]) },
   { lot: 3, name: "Grund einer Rücknahme", soll: (W) => W.bett.filter((x) => x.art === "zurueck").map((x) => [x.wer, /Zurückgenommen.*Grund eingetragen/]) },
   { lot: 3, name: "Artikel mit eigener Karte", soll: (W) => W.artikel.map((x) => [null, `"n":"${x.name}"`]) },
+  { lot: 7, name: "letzte Bewegung mit Menge, Tag und Person", soll: (W) => W.artikel.map((x) => [x.name, x.draussen ? `Zuletzt am ${x.tag}: ${x.draussen} Stück ausgegeben an ${x.wer}` : "Noch keine Bewegung gebucht"]) },
+  { lot: 7, name: "Preis je Stück", soll: (W) => W.artikel.map((x) => [x.name, x.preis ? new RegExp(`Preis: ${x.preis},00.€ je Stück`) : "Preis nicht eingetragen"]) },
+  { lot: 7, name: "Bedarf nach dieser Woche", soll: (W) => W.artikel.map((x) => [x.name, /Nach dieser Woche (nichts eingeplant|eingeplant: )/]) },
+  { lot: 7, name: "QR-Code der Baustelle", soll: (W) => W.qr.map((n) => [null, `${n}: QR-Code erstellt am`]) },
   { lot: 3, name: "im Lager und auf Baustellen", soll: (W) => W.artikel.map((x) => [x.name, `${x.frei} Stück im Lager, ${x.draussen} auf Baustellen`]) },
   { lot: 3, name: "unter dem Mindestbestand (freier Bestand)", soll: (W) => W.artikel.filter((x) => x.knapp).map((x) => [x.name, `Nur ${x.frei} Stück frei im Lager, mindestens ${x.mindest}`]) },
   { lot: 4, name: "Datei des Leistungsnachweises", soll: (W) => W.ln.map((x) => [null, x.datei]) },

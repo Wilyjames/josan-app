@@ -6,7 +6,9 @@
 //  fuehrerscheine, protokolle, fahrzeugAnfragen), schichten, mitarbeiter, karte (seulement la clé de la libération des réparations).
 //  C2-ANSCHLUSS-MITTEL 23.12.2026 : la remise signée (km, Tank, défauts, état, clés) et la police (échéance, numéro ; le Beitrag) sont dites
 //  sur la carte. Défauts et état : pour le bureau. Police et Beitrag : seulement avec l'écran « Versicherung » (fzversicherung), qui les montre.
-//  JAMAIS LUS : montants des réparations (kosten, kfzKosten), Bußgeld et Lohnabzug, motif et texte libres d'une panne, numéro et date d'un Führerschein
+//  Puis les écrans que la carte taisait : Fahrten je Fahrzeug (source `fahrten`), ADAC, Kfz-Kosten de l'année, Ereignisse, Fahrzeugpostfach, chacun
+//  avec l'écran de l'app qui le montre ; ce qui n'est pas écrit tient en une seule ligne « Noch nicht eingetragen ».
+//  JAMAIS LUS : montants des réparations d'une panne (kosten), Bußgeld et Lohnabzug, motif et texte libres d'une panne, numéro et date d'un Führerschein
 //  (seulement gültig / abgelaufen / fehlt, comme condition du véhicule).
 //  LES GESTES suivent l'état, comme FuhrparkBereich.jsx : pas d'attribution d'un véhicule sans TÜV valable ou en atelier ; une panne avance
 //  d'un pas à la fois (gemeldet → geschätzt → bei der Leitung → freigegeben → erledigt).
@@ -101,6 +103,35 @@ function policeZeilen(police, tag, darf) {
   ];
 }
 
+const MONAT = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+const KOSTENART = Object.freeze({ kfz_steuer: "Kfz-Steuer", versicherung: "Versicherung", leasing: "Leasing", reparatur: "Reparatur" });   // fuhrpark/logic.js#kfzKostenArtLabel
+const EREIGNIS = Object.freeze({ panne: "Panne", unfall: "Unfall", wartung: "Wartung", tuev: "TÜV / HU", sonstiges: "Sonstiges" });   // #ereignisTypLabel ; un Bußgeld concerne une personne : jamais ici
+const PAPIER = Object.freeze({ uebergabeprotokoll: "Übergabeprotokoll", fahrzeugschein: "Fahrzeugschein", versicherung: "Versicherung", tuev: "TÜV-Bericht", adac: "ADAC-Ausweis", rechnung: "Rechnung" });
+const neueste = (l, f) => [...l].sort((a, b) => txt(f(b)).localeCompare(txt(f(a))))[0];
+/** Les trajets du véhicule : le mois en cours (nombre, kilomètres), le dernier et le prochain. `F` : la source `fahrten`. */
+function fahrtZeilen(F, fid, tag) {
+  if (!istObj(F) || !tag) return [bed("fahrten", "Fahrten nicht gelesen", null)];
+  if (F.zu) return [bed("fahrten", "Fahrten: für dein Profil nicht freigegeben", null)];
+  const alle = liste((liste(F.wagen).find((w) => txt(w.id) === fid) || {}).fahrten).filter((x) => tagAus(x.tag)), monat = `${MONAT[Number(tag.slice(5, 7)) - 1]} ${tag.slice(0, 4)}`;
+  const da = alle.filter((x) => x.tag.slice(0, 7) === tag.slice(0, 7)), mitKm = da.filter((x) => zahl(x.km) > 0), km = mitKm.reduce((n, x) => n + zahl(x.km), 0);
+  const wie = (x) => `${datumDe(x.tag)}${txt(x.wer) ? `, ${txt(x.wer)}` : ""}${txt(x.ort) ? ` nach ${txt(x.ort)}` : ""}`, letzte = neueste(alle.filter((x) => x.tag < tag), (x) => x.tag), kommt = alle.filter((x) => x.tag >= tag).sort((a, b) => a.tag.localeCompare(b.tag))[0];
+  return [
+    bed("fahrten", !da.length ? `Im ${monat} keine Fahrt eingetragen` : `${mehr(da.length, "Fahrt", "Fahrten")} im ${monat}, ${!F.tank ? "Kilometer nicht gelesen" : mitKm.length ? `${kmDe(km)} km bei ${mitKm.length === da.length ? "allen" : `${mitKm.length} davon`}` : "Kilometer nicht eingetragen"}`, null),
+    letzte && bed("fahrtLetzte", `Letzte Fahrt: ${wie(letzte)}`, null), kommt && bed("fahrtNaechste", `Nächste Fahrt: ${wie(kommt)}`, null),
+  ];
+}
+/** ADAC, coûts de l'année, événements, papiers : ce qui est écrit a sa ligne ; ce qui manque et ce que ce profil ne voit pas tiennent chacun en une. null : la partie n'a pas été lue. */
+function akteZeilen(f, { kosten, ereignisse, papiere }, tag, rechte) {
+  const fid = txt(f.id), leer = [], zu = [], stumm = [], aus = [], jahr = txt(tag).slice(0, 4), R = liste(rechte);
+  const teil = (ansicht, wort, l, sagen) => { if (!R.includes(ansicht)) zu.push(wort); else if (!l) stumm.push(wort); else if (!l.length) leer.push(wort); else aus.push(sagen(l)); };
+  const bis = tagAus(f.adacBis);
+  teil("fzadac", "ADAC-Schutz", f.adac ? [f] : [], () => bed("adac", !bis ? "ADAC-Schutz eingetragen, Ende nicht eingetragen" : tag && bis < tag ? `ADAC-Schutz abgelaufen am ${datumDe(bis)}` : `ADAC-Schutz bis ${datumDe(bis)}`, null));
+  teil("fzkosten", `Kosten ${jahr}`, kosten && kosten.filter((k) => txt(k.fahrzeugId) === fid && txt(k.datum).startsWith(jahr) && zahl(k.betrag) > 0), (l) => { const z = neueste(l, (k) => k.datum); return bed("kosten", `Kosten ${jahr}: ${euro(l.reduce((n, k) => n + zahl(k.betrag), 0))} in ${mehr(l.length, "Eintrag", "Einträgen")}, zuletzt ${KOSTENART[txt(z.art)] || "Sonstiges"} am ${datumDe(z.datum)}`, null); });
+  teil("fzereignis", "Ereignisse", ereignisse && ereignisse.filter((e) => txt(e.fahrzeugId) === fid && EREIGNIS[txt(e.typ)]), (l) => { const z = neueste(l, (e) => e.datum || e.createdAt); return bed("ereignis", `${mehr(l.length, "Ereignis", "Ereignisse")}, zuletzt ${EREIGNIS[txt(z.typ)]}${datumDe(z.datum || z.createdAt) ? ` am ${datumDe(z.datum || z.createdAt)}` : ""}`, null); });
+  teil("fzpostfach", "Dokumente im Fahrzeugpostfach", papiere && papiere.filter((d) => txt(d.fahrzeugId) === fid), (l) => { const z = neueste(l, (d) => d.ts); return bed("postfach", `${mehr(l.length, "Dokument", "Dokumente")} im Fahrzeugpostfach, zuletzt ${PAPIER[txt(z.art)] || "Sonstiges"}${datumDe(z.ts) ? ` am ${datumDe(z.ts)}` : ""}`, null); });
+  return [...aus, leer.length && bed("akteLeer", `Noch nicht eingetragen: ${leer.join(", ")}`, null), stumm.length && bed("akteStumm", `Nicht gelesen: ${stumm.join(", ")}`, null), zu.length && bed("akteZu", `${zu.join(", ")}: für dein Profil nicht freigegeben`, null)];
+}
+
 /** Le permis, comme condition seulement : true gültig, false fehlt, "blockiert" abgelaufen. */
 function schein(fs, tag) {
   if (!istObj(fs) || !txt(fs.nummer)) return false;
@@ -118,6 +149,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   const F = teil("fahrzeuge", "Fahrzeuge"), Z = teil("zuordnungen", "Zuordnung der Fahrer"), E = teil("ereignisse", "Pannen und Unfälle");
   const VS = teil("versicherungen", "Versicherungen"), PK = teil("protokolle", "Übernahme-Protokolle"), AN = teil("fahrzeugAnfragen", "Fahrzeug-Anfragen");
   const FS = U ? (istObj(U.fuehrerscheine) ? U.fuehrerscheine : L.fehlt("Führerscheine")) : null;
+  const nurObj = (x) => (Array.isArray(x) ? x.filter(istObj) : null), akte = { kosten: nurObj(U && U.kfzKosten), ereignisse: E, papiere: nurObj(U && U.dokumente) };
   if (!tag) L.fehlt("Heutiger Tag");
   if (!g) L.fehlt("Kalenderwoche");
   const P = personen(profil, selbst, L.q.mitarbeiter), geste = gestenMacher(rechte);
@@ -179,6 +211,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         jetzt && P.team && bed("schein", mitten ? `Führerschein nur bis ${datumDe(plusTage(mitten, -1))}` : fs === true ? "Führerschein gültig" : fs === "blockiert" ? "Führerschein abgelaufen" : fs === false ? "Führerschein fehlt" : "Führerschein", fs === false || mitten ? "blockiert" : fs),
         jetzt && bed("uebernahme", uebernommen ? "Übernahme unterschrieben" : "Übernahme nicht unterschrieben", uebernommen),
         ...(P.team && letzte ? uebergabeZeilen(letzte) : []), ...(P.team ? policeZeilen(police, tag, liste(rechte).includes("fzversicherung")) : []),
+        ...(P.team ? [...fahrtZeilen(L.q.fahrten, fid, tag), ...akteZeilen(f, akte, tag, rechte)] : []),
         zahl(f.verbrauch) > 0 && bed("verbrauch", `Verbrauch: ${zahlDe(zahl(f.verbrauch))} Liter auf 100 km`, null),
       ],
       geplant: !Z ? null : wochen.length ? (wochen.some((x) => x.zustand === "vergeben") ? `Vergeben an ${wochen.filter((x) => x.zustand === "vergeben").length} von 7 Tagen: ${wochen.map((x, i) => (x.zustand === "vergeben" ? WOCHENTAG[i] : null)).filter(Boolean).join(", ")}.` : "Diese Woche niemandem zugeteilt.") : null,

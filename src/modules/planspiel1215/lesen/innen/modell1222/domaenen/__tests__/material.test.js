@@ -8,7 +8,7 @@ import { haeltVertrag, reineQuelle, finde, gesten } from "./_vertragW2.js";
 const HEUTE = "2026-12-22", JETZT = new Date("2026-12-22T11:00:00Z");
 const O = { heute: HEUTE, rechte: ["material", "matverfolgung", "psakleidung"], profil: "material" };
 const bw = (id, artikelId, typ, m, x = {}) => ({ id, artikelId, typ, menge: m, baustelle: "BS Nord", empfaenger: "Anna Muster", empfaengerId: "m1", ts: "2026-12-20T08:00:00Z", ...x });
-const inv = [{ id: "a1", name: "Warnanlage", einheit: "Stück", bestand: 10, mindest: 3, preis: 987 }, { id: "a2", name: "Leitkegel", einheit: "Stück", bestand: 2, mindest: 20 }, { id: "a3", name: "Lampe", bestand: 5, mindest: 1 }];
+const inv = [{ id: "a1", name: "Warnanlage", einheit: "Stück", bestand: 10, mindest: 3, preis: 45.5 }, { id: "a2", name: "Leitkegel", einheit: "Stück", bestand: 2, mindest: 20 }, { id: "a3", name: "Lampe", bestand: 5, mindest: 1 }];
 const Q = (x = {}, q = {}) => ({
   uebersicht: { inventar: inv, bewegungen: [], rueckgaben: [], nichtErhalten: [], miete: [], verlustMeldungenMa: [], verlustMeldungenMaEntscheid: [], ...x },
   bedarf: [], schichten: [{ ma: "m1", datum: "2026-12-23", baustelle: "bs1", von: "07:00", bis: "15:00" }], verwaltung: { psaArtikel: [], psaBestellungen: [] },
@@ -119,5 +119,21 @@ describe("Material — une pièce à numéro jamais retirée deux fois (concept 
       [nr("1", "ausgabe", "BS Nord", "2026-12-18", { storniert: true }), nr("2", "ausgabe", "BS Süd", "2026-12-20")], [nr("1", "ausgabe", "BS Nord", "2026-12-18", { fehlgeschlagen: true }), nr("2", "ausgabe", "BS Süd", "2026-12-20")],
       [nr("1", "ausgabe", "BS Nord", "2026-12-18"), nr("2", "ausgabe", "BS Süd", "2026-12-20", { einheitNr: 8 })], [bw("1", "a1", "ausgabe", 1), bw("2", "a1", "ausgabe", 1)]])
       expect(m({ bewegungen: bews }).objekte.filter((o) => o.id.startsWith("stueckdoppelt:"))).toEqual([]);
+  });
+  describe("ce que l'écran Material sait de plus (C2-ANSCHLUSS-MITTEL)", () => {
+    const text = (r, id) => finde(r, id).bedingungen.map((x) => x.name);
+    const bews = [bw("b1", "a1", "ausgabe", 4, { ts: "2026-12-10T08:00:00Z" }), bw("b2", "a1", "rueckgabe", 1, { ts: "2026-12-19T08:00:00Z" }), bw("b3", "a1", "ausgabe", 9, { ts: "2026-12-21T08:00:00Z", storniert: true })];
+    it("dernier mouvement, prix, semaines suivantes ; ce qui manque se dit", () => {
+      const r = m({ bewegungen: bews }, { bedarf: [b("a1", 2), b("a1", 3, { datum: "2026-12-30" }), b("a1", 4, { datum: "2026-12-30", kasten: 1 }), b("a1", 1, { datum: "2027-01-04", baustelle: "bs2" })] });
+      const t = text(r, "artikel:a1"); expect(t).toEqual(expect.arrayContaining(["Zuletzt am 19.12.2026: 1 Stück zurückgegeben von Anna Muster, von BS Nord", "Nach dieser Woche eingeplant: bis zu 7 Stück an einem Tag, zuerst am 30.12.2026 für BS Nord"])); expect(t.find((x) => /^Preis/.test(x))).toMatch(/^Preis: 45,50\s€ je Stück$/);
+      expect(text(r, "artikel:a2")).toEqual(expect.arrayContaining(["Noch keine Bewegung gebucht", "Nach dieser Woche nichts eingeplant", "Preis nicht eingetragen"]));
+      const zu = m({ bewegungen: bews }, {}, { rechte: ["matverfolgung"] }); expect(text(zu, "artikel:a1")).toContain("Preis: für dein Profil nicht freigegeben"); expect(JSON.stringify(zu)).not.toContain("45,50");
+    });
+    it("le QR-Code des Baustellen : qui l'a, qui ne l'a pas ; jamais le jeton", () => {
+      const qr = { "bs nord": { baustelle: "BS Nord", token: "GEHEIM1234", erzeugtAm: "2026-12-01T08:00:00Z", alt: ["GEHEIMALT"] } };
+      const r = m({ baustellenQr: qr }, { bedarf: [b("a1", 1), b("a1", 1, { baustelle: "bs2" })] }), o = finde(r, "bestand:baustellenqr");
+      expect(o.bedingungen.map((x) => x.name)).toEqual(["BS Nord: QR-Code erstellt am 01.12.2026", "BS Süd: noch kein QR-Code"]); expect(o.fuenf.fehlt).toBe("Der QR-Code für BS Süd."); expect(JSON.stringify(r)).not.toContain("GEHEIM");
+      expect(finde(m({ baustellenQr: {} }), "bestand:baustellenqr")).toBeUndefined();
+    });
   });
 });
