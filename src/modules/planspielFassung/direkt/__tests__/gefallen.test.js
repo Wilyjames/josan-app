@@ -64,6 +64,10 @@ describe('eine verschluckte Lesung', () => {
   it('eine Funktion, die der Server nicht hat (404), ist keine Störung: genannt, nichts zurückgehalten, nichts im Kreis gelesen', async () => {
     const w = welt(); w.kaputt.add('zwilling_fakten'); w.status = 404; const a = await w.lauf(null, T0); expect(a.z.kosten.zustand).toBe('fertig'); expect(a.z.kosten.luecken).toBeUndefined(); expect(a.r.gefallen).toEqual(['zwilling_fakten'])
   })
+  it('die Zahlen der Signale : gefallen, werden sie oben genannt und wieder gelesen', async () => {
+    const { teil: signale } = await import('../teile/signale.js'), { wortFuer: wort } = await import('../gefallen.js')
+    expect(signale.sagtSelbst).toBe('rpc'); expect(wort('rpc:planspiel_signale_zahlen')).toBe('Zahlen der Signale')
+  })
   it('was niemand erklärt und keinen Namen hat (ein anderer Bildschirm der App), hält niemanden auf ; ein Refus oder eine ausgeschaltete Funktion ist keine Störung ; `sagtSelbst` bleibt frei', async () => {
     const w = welt(); let a = await w.lauf(null, T0); w.kaputt.add('andere_seite'); let b = await w.lauf(a.K, T0 + 1000); expect(b.z.chat.zustand).toBe('fertig'); expect(b.r.gefallen).toEqual(['andere_seite']); expect(sagen(b.r.bericht, w.teile, new Map(), null, [], b.r.gefallen)).toEqual([])
     w.kaputt.add('zwilling_fakten'); w.status = 403; b = await w.lauf(a.K, T0 + 1000); expect(b.z.kosten.zustand).toBe('fertig'); expect(b.r.gefallen).toEqual([])
