@@ -80,6 +80,21 @@ describe("20261223650000 · l'ancien magasin dans la photo", () => {
     const s = await eins("select ausgelassen a, ausgelassen_grund g, geleert_am l from public.sicherungen where source_key = 'taeglich|2026-12-21'");
     expect(s.a).toContain("app_state"); expect(s.g.app_state).toMatch(/^fehler/); expect(s.l).toBeNull();
   });
+  it("⑥ bis un délai dépassé (57014) dans chacun des trois blocs n'emporte pas la photo des tables", async () => {
+    const orte = [["sicherung_kv_schreiben(p_sicherung_id uuid, p_keys text[] default null)", "jsonb", (r) => r.kv.fehler],
+      ["sicherung_einstellungen_schreiben(p_sicherung_id uuid)", "jsonb", (r) => r.einstellungen.fehler],
+      ["sicherung_kv_ausduennen()", "int", (r) => r.kv.werte_geleert === null]];
+    for (const [i, [f, t, spur]] of orte.entries()) {
+      const tag = `2026-11-1${i}`;
+      try {
+        await db.exec(`create or replace function public.${f} returns ${t} language plpgsql as $$ begin raise exception 'Zeit' using errcode = '57014'; end $$`);
+        const r = await nacht(tag);
+        expect(spur(r)).toBeTruthy();
+        expect(Number((await eins("select count(*) n from public.sicherungen where source_key = 'taeglich|' || $1", [tag])).n)).toBe(1);
+        expect(Number((await eins("select count(*) n from public.sicherung_tabellen where sicherung_id = $1", [await sid(tag)])).n)).toBe(r.tabellen);
+      } finally { await db.exec(MIG); }
+    }
+  });
   it("⑦ droits : fermé à anon et authenticated ; l'export R2 ne les prend pas ; aucun DELETE", async () => {
     await db.exec(MIG);   // le décor du banc ouvre toutes les tables après les migrations : on juge ce que pose CELLE-CI
     for (const f of ["sicherung_einstellungen_schreiben(uuid)", "sicherung_einstellung_lesen(uuid,text)", "sicherung_kv_schreiben(uuid,text[])", "sicherung_kv_ausduennen()", "wiederherstellung_kv(uuid,text[],boolean)"]) for (const rolle of ["anon", "authenticated"])

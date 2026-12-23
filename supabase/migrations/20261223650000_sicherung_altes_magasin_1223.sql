@@ -18,8 +18,10 @@
 --     réécrit tout seul (remettre des droits en bloc pourrait en élargir).
 --  ③ sicherung_kv_ausduennen() : une valeur qu'aucune photo pleine ne cite est VIDÉE (UPDATE wert = null), même règle que
 --     sicherung_schlank_rotieren (7 jours + 2 mois). Aucun DELETE.
---  ④ sicherung_taeglich : même signature, même rendu, plus la clé « kv ». Un échec de ② n'emporte JAMAIS la photo des
---     tables : il est écrit dans ausgelassen (app_state) et dans le rendu.
+--  ④ sicherung_taeglich : même signature, même rendu, plus la clé « kv ». Un échec de ② n'emporte pas la photo des tables,
+--     un dépassement de délai pendant ② non plus : « others » seul n'attrape pas query_canceled (57014), il est donc nommé.
+--     L'échec est écrit dans ausgelassen (app_state) et dans le rendu. Un délai dépassé pendant la photo des tables elle-même
+--     l'annule, comme avant ; un arrêt du serveur ou de la connexion annule toute la nuit.
 --  ⑤ wiederherstellung_kv(photo, clés, zeigen) : par défaut MONTRE seulement (gleich / anders / fehlt, tailles, jamais de
 --     valeur). zeigen = false écrit les clés NOMMÉES, après avoir gardé leur état du moment dans une photo
 --     « vor_wiederherstellung ». Écriture ordinaire : TOUTES les gardes d'app_state restent actives (mois clos compris).
@@ -157,7 +159,7 @@ begin
   v := public.sicherung_tabellen_schreiben_schlank(v_id);
   begin
     v_kv := public.sicherung_kv_schreiben(v_id);
-  exception when others then
+  exception when query_canceled or others then
     v_kv := jsonb_build_object('fehler', left(sqlerrm, 200));
     update public.sicherungen s
        set ausgelassen = array_append(coalesce(s.ausgelassen, '{}'), 'app_state'),
@@ -166,7 +168,7 @@ begin
   end;
   begin
     v_ein := public.sicherung_einstellungen_schreiben(v_id);
-  exception when others then
+  exception when query_canceled or others then
     v_ein := jsonb_build_object('fehler', left(sqlerrm, 200));
     update public.sicherungen s
        set ausgelassen_grund = coalesce(s.ausgelassen_grund, '{}'::jsonb) || jsonb_build_object('einstellungen', 'fehler: ' || left(sqlerrm, 200))
@@ -176,7 +178,7 @@ begin
                                'geleert', public.sicherung_schlank_rotieren(p_tag));
   begin
     v_leer := public.sicherung_kv_ausduennen();
-  exception when others then v_leer := null;
+  exception when query_canceled or others then v_leer := null;
   end;
   return v || jsonb_build_object('kv', v_kv || jsonb_build_object('werte_geleert', v_leer));
 end $$;
