@@ -35,6 +35,32 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | ABNAHME-2 | rouges de S2 | 44 questions pour quatre profils de plus | verdict de l'ordre 2 |
 | ABNAHME-3 | liste sous le doigt, 15 profils | écran de Z1 | verdict de l'ordre 1 |
 
+## ORDRE DU CHEF, 14:05 : la qualité de l'information dans TOUTE l'app (`planspiel-direkt-1223/INFO-STANDARD.md`)
+
+Chacun lit INFO-STANDARD.md (sept questions par ligne, une cause = une ligne, le plus pressé d'abord, nombre = sa liste, deux clics au plus, preuve comptée du § 6) et l'applique à ses modules, dès que le lot en cours est poussé.
+
+| Modules | Fenêtre |
+|---|---|
+| Lage, Leistungsnachweise | S5 |
+| Wochenplan, Bestätigungen, Ersatz | A1 |
+| Durchführung, Zeiten, Tagesbericht, QM, Unfall | A2 |
+| Personal, Abwesenheiten, Stammdaten, Verwaltung | A3 |
+| Fuhrpark, Kraftstoff, Material, Unterkunft, Fahrgemeinschaft | A4 |
+| Kommunikation : cloches, Postfach, Chat | A5 |
+| Controlling, Statistik, Kosten, recherche générale | A6 |
+| Projekte, Projektierung | K11 |
+| Mein digitaler Zwilling | Z1 |
+| Entscheidungen | Z3 |
+| Abläufe, catalogue | Z4 |
+| Les réponses de Josan | S1 |
+| La ligne commune (une pièce que tous peuvent prendre), liste « Was jetzt bei dir liegt » | Z0 |
+| App du Mitarbeiter : Heute, Plan, Schicht | MA-1 |
+| App du Mitarbeiter : Zeiten, Tagesbericht, Nachweise | MA-2 |
+| App du Mitarbeiter : Abrechnungen, Anträge, Tank, Chat | MA-3 |
+| Deux clics au plus : tous les menus du bureau | CSS-BUERO |
+| Deux clics au plus : tous les menus du téléphone | CSS-TELEFON |
+| Le compte avant / après, module par module | RECETTE (bureau), MA-RECETTE (Mitarbeiter) |
+
 ## Réserve (prendre la première ligne libre, écrire son nom)
 
 | Travail | Pris par |
