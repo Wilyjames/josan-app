@@ -5,6 +5,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import KatalogSchirm from "../modules/smart/components/KatalogSchirm.jsx";
 import BandPremium from "../modules/zwillingRegler/premium/BandPremium.jsx";
+import { zaehlen } from "../modules/v2/ansicht/quellenUnten1221Schalter.js";
 
 describe("messages qui restaient sans geste", () => {
   it("catalogue : aucune phrase « noch nicht lesbar » hors du pli, et aucune phrase perdue", () => {
@@ -28,5 +29,12 @@ describe("messages qui restaient sans geste", () => {
     const q = fs.readFileSync("src/modules/v2/ansicht/quellenUnten1221.jsx", "utf8");
     expect(q).toMatch(/data-v2-quellen-zeigen="" onClick=\{zeigen\}/);
     expect(q).toContain('d.setAttribute("open", "")');
+  });
+  it("sources de la V2 : lue mais contradictoire ou ancienne n'est pas « nicht gelesen »", () => {
+    const p = (g, z, q) => ({ getAttribute: (n) => ({ "data-gelesen": g, "data-zustand": z, "data-quelle": q })[n] ?? null });
+    const w = (l) => ({ querySelectorAll: () => l });
+    expect(zaehlen(w([p("ja", "gelesen", "A"), p("nein", "widerspruch", "Wochenplan"), p("nein", "veraltet", "B"), p("nein", "nicht gelesen", "C")])))
+      .toEqual({ gelesen: 3, nicht: 1, pruefen: [["Wochenplan", "Widerspruch"], ["B", "veraltet"]] });
+    expect(zaehlen(w([p("nein", "nicht gelesen", "C")]))).toEqual({ gelesen: 0, nicht: 1 });
   });
 });

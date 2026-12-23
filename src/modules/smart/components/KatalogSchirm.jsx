@@ -149,7 +149,7 @@ export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
               par phrase dans la liste où l'on cherche quoi demander. Une recherche ouvre le pli. */}
           {g.saetze.some(spaeter) ? (
             <details data-anker={`katalog-spaeter-${g.id}`} open={suche.trim() !== ""}>
-              <summary className="kat-sub">{g.saetze.filter(spaeter).length} {tt("noch nicht lesbar")}</summary>
+              <summary className="kat-sub" style={{ padding: "0.75rem 1.25rem", cursor: "pointer" }}>{g.saetze.filter(spaeter).length} {tt("noch nicht lesbar")}</summary>
               <ul className="kat-liste">{g.saetze.filter(spaeter).map(zeile)}</ul>
             </details>
           ) : null}

@@ -184,7 +184,7 @@ export function antrBefund({ antraege = [], weeks = [], mitarbeiter = [], funkti
     let ton = "ok", grund = "";
     const setze = (t, g) => { if (ORDNUNG[t] < ORDNUNG[ton]) { ton = t; grund = g; } else if (!grund && t === ton) grund = g; };
     // ① QUALIFIKATION
-    if (!s || !s.zelle) { setze("info", "Schicht nicht im gelesenen Plan — nicht prüfbar"); warum.push("Qualifikation: die Schicht steht nicht im gelesenen Plan — nicht gemessen."); }
+    if (!s || !s.zelle) { setze("info", "Schicht nicht im gelesenen Plan — nicht prüfbar"); warum.push("Qualifikation: die Schicht steht nicht im gelesenen Plan — bitte die Woche im Wochenplan öffnen."); }
     else if (!ziel) { setze("info", "Noch kein Kollege benannt — Qualifikation offen"); warum.push("Qualifikation: kein Kollege benannt — nicht prüfbar."); }
     else if (!funktion) { setze("orange", "Schicht ohne Funktion — Qualifikation nicht prüfbar"); warum.push("Qualifikation: die Schicht trägt keine Funktion."); }
     else {
