@@ -25,7 +25,7 @@ import { quellenText } from "../lib/quellenText.js";   // N2 13.12 : les sources
 import { loeschResteKlaeren } from "../lib/loeschReste.js";   // 23.12.2026 : les suppressions interrompues se jugent sur les faits relus, hors de la barre
 // J-LOHN-BLOCK (23.10) — la boîte au motif obligatoire et le nom de qui jette :
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
-import { frage } from "../lib/frage.js";
+import { frage } from "../lib/frage.js"; import { schalterAn } from "../data/backendFlag.js";
 import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js"; import { hotfixAnzeigeAn } from "../lib/hotfixAnzeige1214.js"; import { offPremiumStilEinsetzen } from "../styles/offPremium1214.js";   // HOTFIX 14.12 ①②
 import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { ohneProfil } from "../lib/leseFehlerProfil.js"; import "../lib/leseFehlerGnade.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
 
