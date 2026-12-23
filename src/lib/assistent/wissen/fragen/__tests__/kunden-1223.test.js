@@ -2,6 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { fragenStellen } from "../index.js";
 import { schriftlich } from "../../../gesprochen.js";
+import { BUERO_PROFILE } from "../../szenario.js";
 import { welt } from "./welt.js";
 
 const W = { baustellen: ["Bahnhof Muster", "Gleis Beispiel"], personen: ["Max Muster", "Beispiel Ben"] };
@@ -45,4 +46,19 @@ describe("Reklamationen", () => {
     const e = frag("lohn", "Welche Reklamationen sind offen?", mitR); expect(e.frageStand.id).toBe("lohn-f18"); expect(e.antwort.kopf).toBe("1 Stunden-Reklamation ist offen."); expect(text(e)).toContain("Beispiel Ben, gemeldet am 14.12.2026"); expect(text(e)).not.toContain("Geheimer"); expect(text(e)).not.toContain("Max Muster");
     const v = frag("verwaltung", "Welche Stunden sind reklamiert?", mitR); expect(v.refus).toBeTruthy(); expect(JSON.stringify(v)).not.toContain("Beispiel Ben");
   });
+});
+
+describe("Audit und Arbeitsunfall", () => {
+  it("qm-f9: kein Termin in der App, und die Frage, die hilft", () => { for (const t of ["Wann ist das nächste Audit?", "Wann kommt der Prüfer?"]) { const e = frag("qm", t); expect(e.frageStand.id, t).toBe("qm-f9"); expect(e.antwort.kopf).toBe("Den Termin für das nächste Audit kennt die App nicht."); } expect(frag("qm", "Sind wir bereit für das Audit?").frageStand.id).toBe("qm-f5"); });
+  it("qm-f9: niemand hat das Datum, also hört es jedes Büro-Profil, ohne Verweis an andere", () => { for (const p of BUERO_PROFILE) { const e = frag(p, "Wann ist das nächste Audit?"); expect(e.refus, p).toBeFalsy(); expect(e.antwort.kopf, p).toContain("kennt die App nicht"); } });
+  it("qm-f10: die Zahl, kein Name, kein Ort", () => {
+    const e = frag("verwaltung", "Gab es diese Woche einen Unfall?"); expect(e.frageStand.id).toBe("qm-f10"); expect(e.antwort.kopf).toContain("1 Arbeitsunfall ist gemeldet, 1 noch nicht fertig bearbeitet."); expect(e.antwort.zeilen).toEqual([]);
+    expect(frag("verwaltung", "Wie viele Arbeitsunfälle gab es?").antwort.kopf).toContain("Im Jahr 2026: 2 Arbeitsunfälle sind gemeldet"); expect(text(frag("lohn", "Wie viele Arbeitsunfälle gab es?"))).toContain("1 Meldung hat kein Datum");
+  });
+  it("qm-f10: nicht gelesen ist keine Null, und das Recht ist das des Verbandbuchs", () => {
+    expect(frag("verwaltung", "Gab es diese Woche einen Unfall?", mit("unfaelle", () => null)).antwort.gemessen).toBe(false);
+    for (const p of ["qm", "einsatzleiter", "teamleiter", "projektmanager"]) expect(frag(p, "Gab es diese Woche einen Unfall?").refus, p).toBeTruthy(); for (const p of ["master", "chefin", "verwaltung", "lohn"]) expect(frag(p, "Gab es diese Woche einen Unfall?").refus, p).toBeFalsy();
+  });
+  it("ein Unfall mit dem Fahrzeug bleibt beim Fuhrpark", () => expect(frag("fuhrpark", "Welche Fahrzeug-Unfälle sind offen?").frageStand.id).toBe("fz-f7"));
+  it("im Fuhrpark ist ein Unfall ein Ereignis am Fahrzeug", () => expect(frag("fuhrpark", "Gab es diese Woche einen Unfall?").frageStand.id).toBe("fz-f7"));
 });

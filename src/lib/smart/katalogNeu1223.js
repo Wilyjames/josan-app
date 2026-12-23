@@ -41,6 +41,8 @@ export const FRAGEN_NEU = Object.freeze([
   E("pro-f8", "projekte", "Welche Angebote sind offen?", "projekte"),
   E("pro-f9", "projekte", "Welche Projektanfragen sind neu?", "projekte"),
   E("qm-f8", "qualitaet", "Welche Reklamationen sind offen?", "abweichungen"),
+  E("qm-f9", "qualitaet", "Wann ist das nächste Audit?", "qmcockpit"),
+  E("qm-f10", "qualitaet", "Gab es einen Arbeitsunfall?", null),
   E("lohn-f18", "lohn", "Welche Stunden-Reklamationen sind offen?", "lohn"),
   E("wi-f8", "wirtschaft", "Wie hoch ist der Umsatz?", "rentab"),
   E("ma-f11", "mitarbeiter", "Was muss ich noch bestätigen?", null),

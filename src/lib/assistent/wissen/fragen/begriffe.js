@@ -280,6 +280,9 @@ export const BEGRIFFE = Object.freeze({
   bestandvon: "stuck_haben_wir wie_viel_haben_wir_von bestand_von",
   zurueckmuss: "musste_zuruck mussten_zuruck",
   // --- les questions de Lohn, Fuhrpark, Unterkunft, Verwaltung et LN-Management (23.12)
+  naechstesaudit: "nachste_audit nachsten_audit audit_termin audittermin wann_ist_das_audit wann_kommt_der_prufer",
+  unfallwort: "=unfall =unfalle",
+  arbeitsunfall: "=arbeitsunfall =arbeitsunfalle =arbeitsunfallen verbandbuch",
   reklamation: "reklam beschwerde beschwert reclamation complaint sikayet reklamac",
   stundenreklam: "stunden_reklamation reklamierte_stunden stunden_reklamiert",
   angebot: "=angebot =angebote =angeboten",
@@ -423,6 +426,8 @@ export const MUSTER = Object.freeze({
   // Qualität
   "qm-f1": ["wasda mangel !baustelle", "abweichung offen", "qm offen"],
   "qm-f8": ["reklamation", "reklamation offen", "reklamation kunde", "reklamation offen kunde", "reklamation baustelle"],
+  "qm-f9": ["naechstesaudit", "naechstesaudit pruefer", "naechstesaudit wann", "naechstesaudit pruefer wann"],
+  "qm-f10": ["arbeitsunfall", "arbeitsunfall offen", "arbeitsunfall woche", "arbeitsunfall wieviel", "unfallwort ereignis !fahrzeug !offen", "unfallwort ereignis woche !fahrzeug !offen", "unfallwort ereignis monat !fahrzeug !offen", "unfallwort ereignis wieviel !fahrzeug !offen"],
   "qm-f2": ["massnahme ueberfaellig", "massnahme wenig"],
   "qm-f3": ["abweichung baustelle"],
   "qm-f4": ["wirksamkeit", "wirksamkeit pruefen", "wirksamkeit zupruefen", "wirksamkeit pruefen auffaellig", "massnahme wirksamkeit"],

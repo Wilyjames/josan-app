@@ -14,7 +14,7 @@ const WORTE = Object.freeze({
   gibts: "gibt es", isses: "ist es", wers: "wer es", wieviele: "wie viele", wieviel: "wie viel", offn: "offen", offne: "offene", fehln: "fehlen", fehlnd: "fehlend", arbeitn: "arbeiten", stundn: "stunden", schichtn: "Schichten", rechnungn: "Rechnungen", leistungsnachweisse: "Leistungsnachweise",
   schafft: "arbeitet", malocht: "arbeitet", ackert: "arbeitet", kreuzt: "kreuzt", autos: "Autos", sprit: "Sprit", nochn: "noch ein", werd: "werde", konnt: "könnte", mussn: "müssen", mussen: "müssen", kriegn: "kriegen", zugesacht: "zugesagt", bezalt: "bezahlt", besezt: "besetzt",
 });
-const DEUTSCH = /(^| )(wer|wen|wem|was|wo|wie|wieviele?|welche[rsmn]?|wann|warum|wieso|hat|haben|ham|hamwa|hab|fehlt|fehln|gibt|gibts|kann|muss|sind|nich|nicht|noch|kein|keine[nr]?|der|die|das|ist|und)( |$)/;
+const DEUTSCH = /(^| )(wer|wen|wem|was|wo|wie|wieviele?|welche[rsmn]?|wann|warum|wieso|hat|haben|ham|hamwa|hab|fehlt|fehln|gibt|gibts|gab|gabs|kann|muss|sind|nich|nicht|noch|kein|keine[nr]?|der|die|das|ist|und)( |$)/;
 const FREMD = /(^| )(who|which|how|the|are|does|qui|quoi|est|les|kim|kto|jest|cine|este)( |$)/;
 const ORT_VOR = new Set(["in", "auf", "bei", "nach", "aus", "von", "zu", "richtung"]);
 
@@ -73,6 +73,7 @@ const BUERO = [
   B(`(?:welcher|welche) (?:kunde|auftraggeber) (?:hat|bringt|gibt)(?: uns)?${WANN} (?:die |am )?meisten? (?:aufträge|arbeit)${WANN}`, "Welcher Kunde hat$1$2 die meisten Aufträge"),
   B("(?:gibt es|welche|haben wir)(?: neue| offene)? anfragen(?: vom kunden| von kunden| sind neu| sind offen)?", "Welche Projektanfrage ist neu", ["projektmanager"]),
   // Fuhrpark
+  B("gab es(?: .+)? (?:einen )?(?:unfall|unfälle)(?: .+)?", "Welche Fahrzeug-Ereignisse sind offen", ["fuhrpark"]),
   B(`wer darf${WANN}(?: ein auto| autos)? fahren`, "Wer hat einen gültigen Führerschein"),
   B(`(?:welche |stehen |gibt es )?(?:reparatur|reparaturen)(?: stehen| sind| gibt es)?${WANN}${NOCH}(?: an| offen| fällig)?`, "Welche Fahrzeug-Ereignisse sind offen"),
   B(`welche[s]? (?:auto|autos|fahrzeug|fahrzeuge|wagen) (?:wird|werden|ist|sind)${WANN}${NOCH} nicht (?:benutzt|gebraucht|genutzt|im einsatz|vergeben)`, "Welche Fahrzeuge sind frei$1"),
