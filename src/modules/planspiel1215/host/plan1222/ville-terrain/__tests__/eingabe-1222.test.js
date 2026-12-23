@@ -40,8 +40,8 @@ describe("du Wochenplan au chemin", () => {
 });
 describe("du téléphone au bureau : la même Schicht, et la suite de celle d'avant", () => {
   const eins = () => einsaetzeAus([WOCHE], k), feld = (w, n) => Object.fromEntries(w.felder)[n], wegB = (m, jetzt = JETZT) => wegMitarbeiter({ person: B, q: Q({ bst: { conf: {}, conf2: {} }, ...m }), k, jetzt });
-  it("à 13:06 (commencée à 07:00) les deux montrent celle de demain ; à 12:00 encore celle d'aujourd'hui, comme le téléphone", () => {
-    expect(halt(wegB({}, new Date(2026, 11, 22, 13, 6)), "schicht").wert).toContain("Mi 23.12."); expect(halt(wegB({}, new Date(2026, 11, 22, 12, 0)), "schicht").wert).toContain("Di 22.12.");
+  it("à 13:06 (07:00 à 15:00) les deux montrent encore celle d'aujourd'hui, celle de demain après sa vraie fin (MA-1 23.12)", () => {
+    expect(halt(wegB({}, new Date(2026, 11, 22, 15, 1)), "schicht").wert).toContain("Mi 23.12."); expect(halt(wegB({}, new Date(2026, 11, 22, 13, 6)), "schicht").wert).toContain("Di 22.12.");
     expect(feld(wegB({ anwesen: {} }, new Date(2026, 11, 22, 13, 6)), "Schicht jetzt")).toBe("Di 22.12. · Musterstadt Gbf · läuft · Ankunft nicht gelesen · Anwesenheit noch nicht gemeldet");
   });
   it("Anwesenheit puis Nachweis : manque, au bureau, accepté, refusé, pas lu ; jamais un faux « fertig »", () => {

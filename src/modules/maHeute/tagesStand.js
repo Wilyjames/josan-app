@@ -39,6 +39,16 @@ let letzte = { maId: "", anwesen: null };
 export function anwesenMerken(maId, anwesen) { if (maId && anwesen && typeof anwesen === "object") letzte = { maId: String(maId), anwesen }; }
 export const anwesenGemerkt = (maId) => (maId && letzte.maId === String(maId) ? letzte.anwesen : null);
 
+/** Le début du message « Ich kann doch kommen » (planGesten.js#dochKommen). */
+export const DOCH_KOPF = "🙋 KANN DOCH KOMMEN · ";
+/** « Ich kann doch kommen » écrit pour cette Schicht après `nach` → le message le plus récent, ou null. */
+export function dochGemeldet({ msgs = [], maId = "", baustelle = "", tagText = "", nach = null } = {}) {
+  if (!maId || !baustelle || !tagText) return null;
+  const kopf = `${DOCH_KOPF}${baustelle} · `, ab = ms(nach) || 0;
+  return (msgs || []).filter((m) => m && m.from === "ma" && String(m.maId || "") === String(maId) && String(m.text || "").startsWith(kopf)
+    && String(m.text).slice(kopf.length).split(":")[0].endsWith(tagText) && (ms(m.ts) || 0) >= ab).sort((a, b) => (ms(b.ts) || 0) - (ms(a.ts) || 0))[0] || null;
+}
+
 /** « ✋ ABSAGE » (Plan, « Kann nicht ») encore en attente pour cette Schicht → le message, ou null.
  *  Retiré : le message n'est plus là. Réglé : la Schicht a été confirmée APRÈS (`bst.ts`). `tagText` : la date écrite dans le message. */
 export function absageOffen({ msgs = [], maId = "", baustelle = "", tagText = "", bst = null } = {}) {
@@ -48,6 +58,6 @@ export function absageOffen({ msgs = [], maId = "", baustelle = "", tagText = ""
     const t = String(m.text || ""); return t.startsWith(kopf) && t.slice(kopf.length).split(":")[0].endsWith(tagText); })
     .sort((a, b) => (ms(b.ts) || 0) - (ms(a.ts) || 0));
   const m = l[0] || null;
-  if (!m) return null;
+  if (!m || (dochGemeldet({ msgs, maId, baustelle, tagText, nach: m.ts }))) return null;
   return bst && bst.st === "bestaetigt" && ms(bst.ts) != null && ms(m.ts) != null && ms(bst.ts) > ms(m.ts) ? null : m;
 }

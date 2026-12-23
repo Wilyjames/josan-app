@@ -39,8 +39,8 @@ const daAm = (p, antraege, tag, k) => { try { return k.abwesendAm({ id: p.maId |
 export const teamVon = (eins, e) => (e ? (eins || []).filter((x) => x.weekTag === e.weekTag && x.block === e.block && x.tag === e.tag) : []);
 /** Sa prochaine Schicht, jours d'absence retirés : la règle du téléphone (lib/woche.js#nextShifts, puis « dès aujourd'hui »), pour que le
  *  bureau et le téléphone montrent la même. `tag` : seulement celle de ce jour (« Mi 23.12. »). */
-export const naechsteSchicht = ({ eins, person, q, k, jetzt, tag = "" }) => { const heute = k.isoDay(jetzt), ab = jetzt.getTime() - 6 * 36e5;
-  return (eins || []).find((x) => istDiese(x, person) && x.startMs >= ab && x.datum >= heute && (!tag || tagKurz(x.datum) === tag) && daAm(person, q.antraege, x.datum, k)) || null; };
+export const naechsteSchicht = ({ eins, person, q, k, jetzt, tag = "" }) => { const t = jetzt.getTime();   // MA-1 (23.12) : jusqu'à sa vraie fin, pas 6 h après son début
+  return (eins || []).find((x) => istDiese(x, person) && x.endeMs > t && (!tag || tagKurz(x.datum) === tag) && daAm(person, q.antraege, x.datum, k)) || null; };
 /** Du téléphone au bureau : où en est la Schicht d'avant (Anwesenheit, puis Leistungsnachweis). [] : aucune. Des mots, jamais une raison ni un montant. */
 const LN_WORT = { angefordert: "Nachweis fehlt noch", abgelehnt: "Nachweis abgelehnt", eingereicht: "Nachweis im Büro, wird geprüft", akzeptiert: "Nachweis angenommen", abgeleitet: "Nachweis angenommen", unterschrieben: "Nachweis unterschrieben" };
 const istGemeldet = (q, x) => { if (!q.anwesen || typeof q.anwesen !== "object") return undefined; const a = q.anwesen[x.id]; return !!(a && txt(typeof a === "object" ? a.st : a)); };

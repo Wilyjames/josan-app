@@ -25,7 +25,7 @@ import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
   schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
 } from "../logic.js";
-import { tagesStand, anwesenDerSchicht, anwesenGemerkt } from "../../maHeute/tagesStand.js"; import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js"; import { tauschPruefungAn } from "../tauschPruefung1213.js"; import { MaTauschZusage } from "./TauschPruefung1213.jsx";   // N3 Q2 (13.12)   // 07.11. ma-checkin-ns (c)
+import { tagesStand, anwesenDerSchicht } from "../../maHeute/tagesStand.js"; import { useAnwesen } from "../../maHeute/useAnwesen.js"; import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js"; import { tauschPruefungAn } from "../tauschPruefung1213.js"; import { MaTauschZusage } from "./TauschPruefung1213.jsx";   // N3 Q2 (13.12)   // 07.11. ma-checkin-ns (c)
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
@@ -89,7 +89,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     else toast && toast(tt(r.fehler || "Status nicht gespeichert"), "warn");
   };
   if (!schichten.length) return <div className="hint">{tt("Diese Woche keine eingeplanten Schichten.")}</div>;
-  const anwesen = anwesenGemerkt(me.id);   // MA-3 (23.12) : « Vor Ort » dit au Plan ou à Heute vaut ici aussi (même lecture que Heute, MA-1)
+  const anwesen = useAnwesen(me.id);   // MA-3 (23.12) : « Vor Ort » dit au Plan ou à Heute vaut ici aussi (même lecture que Heute, MA-1)
   const andererTag = !nurLesen && schichten.some((s) => checkinTagFehler(s.dd, new Date(), { von: s.uhrzeit, bis: s.bis }));
   return (
     <div className="kf-liste">

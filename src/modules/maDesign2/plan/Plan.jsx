@@ -26,7 +26,7 @@ import { selbstAntwortErlaubt, uhrzeitMarke, uhrzeitMarkeGesehen } from "../../b
 import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
 import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnFotoPdfAn, LN_FOTO_ACCEPT } from "../../../lib/lnPapier.js"; import BautagebuchKnopf from "../../bautagebuch/components/BautagebuchKnopf.jsx";
 import { WOCHENPLAN_KNOPF } from "../../ma/maPlanLogik.js";
-import { kannNicht, standortSenden, ablehnen, praesenz, statusUhr, sakraMelden, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund, anwesenVon } from "./planGesten.js";
+import { kannNicht, dochKommen, standortSenden, ablehnen, praesenz, statusUhr, sakraMelden, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund, anwesenVon } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
 import { ablehnGrund } from "../stunden/gemeldet.js"; import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, schichtZuEnde, nachtLaeuft, laeuftWort, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
@@ -760,7 +760,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
           </details>
         )}
         {binSakra && heute && k.sakraTeil}
-        {absage ? <div className="mx-sd-note" role="status" data-anker="ma-plan.absage-blatt">{INFO}<span><WartetAufNetz schluessel="state:msgs" id={absage.id} klasse="">{tt("Absage gemeldet")} {statusUhr(absage.ts)} · {tt("die Einsatzleitung plant um")}</WartetAufNetz></span></div> : null}
+        {absage ? <div className="mx-sd-note" role="status" data-anker="ma-plan.absage-blatt">{INFO}<span><WartetAufNetz schluessel="state:msgs" id={absage.id} klasse="">{tt("Absage gemeldet")} {statusUhr(absage.ts)} · {tt("die Einsatzleitung plant um")}</WartetAufNetz></span></div> : null}{absage && geplant && !weg && !schichtZuEnde(e, week) ? <button type="button" className="mx-btn line full" data-anker="ma-plan.doch-kommen" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => dochKommen({ e, dd, name, me, absage, setMsgs, toast })}>{tt("Ich kann doch kommen")}</button> : null}
         <div className="mx-sd-links mx-q-links">
           {geplant && !weg && <button disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { setProb({ baustelle: e.baustelle, tag: d, date: dd }); setPtxt(""); }}>{FAHNE}<span>{tt("Problem auf dieser Baustelle melden")}</span></button>}
           {geplant && !weg && !schichtZuEnde(e, week) && <button className="ma-kann-nicht" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}<span>{tt("Kann nicht — Einsatzleitung informieren").replace(" —", "\u00a0—")}</span></button>}

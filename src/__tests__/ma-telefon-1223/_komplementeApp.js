@@ -1,5 +1,5 @@
 // ============================================================
-//  MA-TELEFON (23.12.2026, compte 4) — LISTE FERMÉE des dix compléments de legacy/App.jsx, mot pour mot [aujourd'hui, avant], sur des
+//  MA-TELEFON (23.12.2026, compte 4) — LISTE FERMÉE des compléments de legacy/App.jsx, mot pour mot [aujourd'hui, avant], sur des
 //  lignes existantes (aucune ligne ajoutée). Lue par ohneLesejournal (c2-konzept-rechte-1222), que composent les gardes des autres
 //  lots : elles comparent le texte SANS eux à leur base. Chacun au plus UNE fois (les gardes relisent aussi chaque commit du lot, où une
 //  partie seulement est là) ; répété → l'aide lève ; un mot changé reste dans le texte → la garde tombe.
@@ -16,6 +16,7 @@ export const MA_TELEFON_APP = Object.freeze([
   ['{zeitraumZusatz(a)}{a.fileId?tt(" · 📎 AU"):""}', '{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:""}{a.fileId?tt("· 📎 AU"):""}'],
   ['<WartetAufNetz schluessel="state:antraege" id={a.id}><span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span></WartetAufNetz>',
     '<span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span>'],
+  ["psaq,anwesen,mutiereAnwesen,mappe:maMappe,", "psaq,anwesen,mappe:maMappe,"],   // MA-1 (23.12) : « Feierabend » sur Heute, la même porte que le Plan
 ].map((p) => Object.freeze(p)));
 export function ohneMaTelefon(text, pfad) {
   const t = String(text);
