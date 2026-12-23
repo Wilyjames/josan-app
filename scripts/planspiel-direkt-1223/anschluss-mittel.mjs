@@ -8,7 +8,7 @@ let W; const k = await kernStarten({ karte: arg("karte"), drole: arg("drole", "c
 const [{ vorratNeu }, { RUFE }] = await Promise.all([k.L("/src/modules/planspielFassung/direkt/arbeiter/vorrat.js"), k.L("/src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js")]), netz = globalThis.fetch, V = vorratNeu({ hole: netz });
 const { data: { session } } = await k.supabase.auth.getSession(), kopf = { apikey: "sb_publishable_bank", authorization: `Bearer ${session.access_token}` };
 globalThis.fetch = (u, i) => V.fetch(u, i); const r0 = k.info.rufe; V.vorholen({ rufe: RUFE, heute: k.K.heute, profil: arg("drole", "chefin"), schicken: (p, i) => fetch("https://bank.supabase.co" + p, { ...i, headers: { ...kopf, ...i.headers } }) }); V.beginn();
-const t = performance.now(), { bericht } = await k.teile(["quellen", "bau", "einzel", "sakra", "kosten", "haeuser"]), ms = Math.round(performance.now() - t);
+const t = performance.now(), { bericht } = await k.teile(["quellen", "bau", "einzel", "sakra", "kosten", "wochenkette", "haeuser"]), ms = Math.round(performance.now() - t);
 const schlecht = bericht.filter((x) => x.zustand !== "fertig"); if (schlecht.length) console.log("nicht fertig:", schlecht.map((x) => `${x.name} ${x.zustand} ${x.grund || ""}`));
 const D1 = k.K.werte.get("D1"), o = D1 ? D1.o : [], text = (d) => JSON.stringify(d);
 if (arg("roh")) fs.writeFileSync(arg("roh"), JSON.stringify(D1, null, 1));
