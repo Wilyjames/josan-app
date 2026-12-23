@@ -114,7 +114,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
     await bild('antworten-absagen-antwortzeit');
     await T.tu('motoren');
     const tm = (await T.text('#fenster')).replace(/\n/g, ' '), SZ = await T.js(() => [GED.satz(), AUTO.satz()]);
-    T.pruefe('C13 Im Fenster „Die neun Motoren“ steht für Gedächtnis und Autopilot der Stand von jetzt', tm.includes(SZ[0]) && tm.includes(SZ[1]) && /echte Antworten gelesen/.test(SZ[0]) && /Daten \d+ Min\. alt/.test(SZ[1]));
+    T.pruefe('C13 Im Fenster „Die neun Motoren“ steht für Gedächtnis und Autopilot der Stand von jetzt', tm.includes(SZ[0]) && tm.includes(SZ[1]) && /echte Antworten gelesen/.test(SZ[0]) && /Die Daten sind \d+ Min\. alt/.test(SZ[1]));
     await T.tu('zu');
   }
 
@@ -138,7 +138,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   await bild('autopilot-fuehrt-aus');
   await T.tu('apT:1'); t0 = await tafel();
   T.pruefe('D6 „Aktionen“: ausgeführt, vorgeschlagen, verzögert, blockiert, mit Grund, Verantwortlichem und Einspruch', ['ausgeführt', 'vorgeschlagen', 'verzögert', 'blockiert'].every((w) => t0.includes(w)) && /Einspruch möglich bis 23\.12\.2026, 14:30 Uhr \(24 Std\.\)/.test(t0) && /Verantwortlich: /.test(t0) && /Darf: /.test(t0) && /Vertretung: /.test(t0) && /Lohn ist geschlossen/.test(t0));
-  T.pruefe('D7 Der echte Auftrag in der Einspruchsfrist steht mit seinem echten Datum da', /Einspruch möglich bis 23\.12\.2026, 00:47 Uhr/.test(t0) && /Echte Aufträge von heute \(328\)/.test(t0));
+  T.pruefe('D7 Der echte Auftrag in der Einspruchsfrist steht mit seinem echten Datum da', /Einspruch möglich bis 23\.12\.2026, 00:47 Uhr/.test(t0) && /Echte Aufträge vom \d\d\.\d\d\.\d{4} \(328\)/.test(t0));
   await bild('autopilot-aktionen');
   await T.tu('apF:verz'); await bild('autopilot-verzoegert-einspruch', '#tafelR .ap-a'); await T.tu('apF:');
   await T.tu('apT:0'); await T.tu('apLauf'); await T.tu('apLauf'); s = await st();
@@ -148,7 +148,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   const getanVor = s.getan, ausgVor = await T.js(() => PROT.l.filter((e) => /^Autopilot hat ausgeführt/.test(e.titel || '')).length);
   await T.tu('apLauf'); s = await st(); t0 = await tafel();
   T.pruefe('D10 Vierter Durchgang (15:15): Daten 72 Min. alt, er unterbricht sich selbst', s.uhr === '15:15' && s.alter === 72 && s.frische === 'veraltet' && s.z === 2 && s.selbst === 'veraltet' && !s.hand, `${s.wort}: ${s.selbst}`);
-  T.pruefe('D11 Er erklärt warum, und wer wieder freigeben darf', /Unterbrochen: Daten veraltet/.test(t0) && /Die Daten sind 72 Min\. alt\. Erlaubt sind weniger als 60 Min\./.test(t0) && /Unterbrochen vom Autopiloten selbst um 15:15 Uhr/.test(t0) && /Wieder freigeben darf das Büro, sobald eine neuere Kopie da ist/.test(t0) && /bis eine neuere Kopie da ist und eine berechtigte Person ihn wieder freigibt/.test(t0));
+  T.pruefe('D11 Er erklärt warum, und wer wieder freigeben darf', /Unterbrochen: Daten veraltet/.test(t0) && /Die Daten waren 72 Min\. alt\. Erlaubt sind weniger als 60 Min\./.test(t0) && /Unterbrochen vom Autopiloten selbst um 15:15 Uhr/.test(t0) && /Wieder freigeben darf das Büro, sobald eine neuere Kopie da ist/.test(t0) && /bis eine neuere Kopie da ist und eine berechtigte Person ihn wieder freigibt/.test(t0));
   T.pruefe('D12 Die bereite Aktion wurde nicht ausgeführt', s.aktionen[wartet[0]].s === 'bereit' && s.getan === getanVor);
   await bild('autopilot-unterbrochen-daten-veraltet');
   await T.tu('apLauf'); s = await st();
@@ -173,10 +173,10 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   T.pruefe('D18 Nach der Freigabe (15:45) wird die Aktion mit dem Ja ausgeführt', s.uhr === '15:45' && s.aktionen[wartet[0]].s === 'getan' && s.getan === getanVor + 1);
   const P = await T.js(() => ({ auto: PROT.l.filter((e) => e.art === 'autopilot').map((e) => e.titel), korr: PROT.l.filter((e) => e.art === 'korrektur').map((e) => e.titel) }));
   const arten = s.protokoll.map((e) => e.art);
-  T.pruefe('D19 Das Protokoll enthält die Unterbrechung und jeden Eingriff von Hand', ['lauf', 'getan', 'stop', 'nichts', 'mensch', 'lesen', 'kopie', 'frei'].every((a) => arten.includes(a)) && s.protokoll.some((e) => e.art === 'stop' && /Die Daten sind 72 Min\. alt/.test(e.text)) && s.protokoll.some((e) => e.art === 'mensch' && /Von Hand übernommen/.test(e.text) && e.wer === 'Geschäftsführung'), arten.length + ' Zeilen');
+  T.pruefe('D19 Das Protokoll enthält die Unterbrechung und jeden Eingriff von Hand', ['lauf', 'getan', 'stop', 'nichts', 'mensch', 'lesen', 'kopie', 'frei'].every((a) => arten.includes(a)) && s.protokoll.some((e) => e.art === 'stop' && /Die Daten waren 72 Min\. alt/.test(e.text)) && s.protokoll.some((e) => e.art === 'mensch' && /Von Hand übernommen/.test(e.text) && e.wer === 'Geschäftsführung'), arten.length + ' Zeilen');
   T.pruefe('D20 Dasselbe steht im Protokoll der Probe (PROT)', P.auto.includes('Autopilot unterbrochen: Daten veraltet') && ['Ja gegeben', 'Freigabe abgelehnt', 'Autopilot von Hand übernommen', 'Daten neu gelesen: dieselbe Kopie', 'Neuere Kopie angekommen (Probe)', 'Autopilot wieder freigegeben'].every((w) => P.korr.some((t) => t.startsWith(w))), `${P.auto.length} Einträge des Autopiloten, ${P.korr.length} Korrekturen von Hand`);
   await T.tu('apT:3'); t0 = await tafel();
-  T.pruefe('D21 Die Tafel „Protokoll“ zeigt beides, dazu den echten Verlauf von 28 Tagen', /Unterbrochen: Die Daten sind 72 Min\. alt/.test(t0) && /Von Hand übernommen/.test(t0) && /Eingriff von Hand/.test(t0) && /Echter Verlauf, 28 Tage/.test(t0) && /nichts selbst gemacht/.test(t0));
+  T.pruefe('D21 Die Tafel „Protokoll“ zeigt beides, dazu den echten Verlauf von 28 Tagen', /Unterbrochen: Die Daten waren 72 Min\. alt/.test(t0) && /Von Hand übernommen/.test(t0) && /Eingriff von Hand/.test(t0) && /Echter Verlauf, 28 Tage/.test(t0) && /nichts selbst gemacht/.test(t0));
   await bild('autopilot-protokoll');
 
   /* Fehler wiederholt → dieselbe Unterbrechung */
