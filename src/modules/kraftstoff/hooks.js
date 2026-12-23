@@ -16,7 +16,7 @@ import { kraftstoffRepository, kraftstoffKorrektur, kraftstoffAusnahme, FUELREQ_
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
-import { sGet, DEMO } from "../../lib/storage.js"; import { wochenPrognose, zuLoesendeOrte, kmSchluessel } from "./wochenPrognose.js"; import { tankbelegAnforderungSchliessen } from "./anforderungSchliessen.js";
+import { sGet, DEMO, aufSchreiben, neueInDerSchlange } from "../../lib/storage.js"; import { wochenPrognose, zuLoesendeOrte, kmSchluessel } from "./wochenPrognose.js"; import { tankbelegAnforderungSchliessen } from "./anforderungSchliessen.js";
 import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
 import { fremderEinsatz } from "../maHeute/nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
 import { wochenStatus, selbstAntwortErlaubt } from "../bestaetigung/logic.js";
@@ -28,7 +28,7 @@ import { wochenVerbrauch } from "./verbrauchSchaetzung.js";
 // Ordre du 24.10 : la Weg-Toleranz s'applique aussi à l'estimation — même
 // règle lue (verbrauchRegeln), jamais un second chiffre.
 import { wegToleranzWert } from "./wegToleranz.js";
-import { wartendMerken, mitWartenden, wartendAbonnieren, wartendVersion } from "./offlineWartend.js";   // BA-05 E2E hors ligne
+import { wartendMerken, mitWartenden, wartendAbonnieren, wartendVersion, wartendeMarkieren } from "./offlineWartend.js";   // BA-05 E2E hors ligne
 import { istOffline } from "./freigabeQuittung.js";
 
 export const VERBRAUCH_REGELN_QK = ["kraftstoff", "verbrauch-regeln"];
@@ -43,13 +43,14 @@ export function useKraftstoff(me) {
   });
   const daten = q.data || { anfragen: [], bewegungen: [], saldo: 0, chats: [], lohnabzuege: [] };
   const wartendN = useSyncExternalStore(wartendAbonnieren, wartendVersion, wartendVersion);   // BA-05 : une demande mise en file hors ligne redessine TOUTES les listes
+  const schlange = useSyncExternalStore(aufSchreiben, () => neueInDerSchlange("state:fuelreq", "anfragen", "clientRequestId"), () => "");   // MA-TELEFON 23.12 : ce que la file garde vraiment
 
   return useMemo(() => {
     const refresh = () =>
       queryClient.invalidateQueries({ queryKey: ["kraftstoff", "uebersicht", maId || "?"] });
     return {
       laedt: q.isLoading,
-      anfragen: mitWartenden(maId, daten.anfragen),
+      anfragen: wartendeMarkieren(mitWartenden(maId, daten.anfragen), schlange),
       bewegungen: daten.bewegungen,
       saldo: daten.saldo,
       // Wortlaut 25.07 (25) : le fil du Tankbeleg doit être lisible ET répondable
@@ -102,7 +103,7 @@ export function useKraftstoff(me) {
       }, belegTeilHinzufuegen: async (args) => { const r = await kraftstoffRepository.belegTeilHinzufuegen({ ...args, maId, akteur: maName || "Mitarbeiter" }); refresh(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); return r; },   // M9 (01.12) kraftstoff-mehrere-belege (hier : un Teilbeleg de plus, clé kraftstoff:mehrere_belege_1201, AUS)
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [maId, maName, q.data, q.isLoading, wartendN]);
+  }, [maId, maName, q.data, q.isLoading, wartendN, schlange]);
 }
 
 function mitRelesen(opt, refresh) { const g = opt && opt.geschrieben; return { ...opt, geschrieben: (w) => { refresh(); if (typeof g === "function") g(w); } }; } export function useFahrzeuge() {   // R3.4 (mitRelesen) : la relecture part dès l'écriture, en fond
