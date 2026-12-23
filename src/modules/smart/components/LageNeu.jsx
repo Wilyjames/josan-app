@@ -103,6 +103,7 @@ function Block({ anker, titel, neben = null, auf, setAuf, kopf = null, children 
 export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen, oeffnen, onAssistent = null, alt = null, tag = null, messung = null, offen = false }) {
   const [auf, setAuf] = useState(offen), [mehr, setMehr] = useState(offen), [zahlen, setZahlen] = useState(false), [alle, setAlle] = useState(false), [themen, setThemen] = useState(false), kopf = useRef(null);
   const zeit = new Date(jetzt), vn = vorname(name), l = liste && Array.isArray(liste.eintraege) && Array.isArray(liste.vorn) ? liste : null, da = l && l.eintraege.length, nochNicht = !l || !l.gelesen;
+  const karten = (l && l.karten) || (l && l.eintraege) || [];   // la même liste, ce qui se répète réuni en une ligne (Z0) ; le nombre reste celui de chaque fait
   const rest = da ? l.eintraege.length - l.vorn.length : 0, dringend = da ? l.eintraege.filter((e) => tonVon(e) === "rot").length : 0;
   const stand = nochNicht ? tt("wird gelesen …") : da ? [`${l.eintraege.length} ${tt("offen")}`, dringend ? `${dringend} ${tt("dringend")}` : null, l.laedt && l.laedt.length ? tt("wird geladen …") : null].filter(Boolean).join(" · ") : tt(l.nichtGelesen.length ? "soweit gelesen, nichts offen" : "nichts offen");
   const zurListe = () => { flushSync(() => setAuf(true)); const k = kopf.current; if (!k) return; k.focus({ preventScroll: true }); if (k.scrollIntoView) k.scrollIntoView({ block: "start", behavior: "instant" }); };
@@ -119,7 +120,7 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
       <Block anker="lage.liegt" titel={tt("Was jetzt bei dir liegt")} neben={nochNicht ? null : `${l.eintraege.length} ${tt("offen")}`} auf={auf} setAuf={setAuf} kopf={kopf}>
         {l && l.hinweis ? <p className="zn-hinweis">{tt(l.hinweis)}</p> : null}
         {nochNicht ? <p className="zn-hinweis" role="status">{tt("Wird gelesen …")}</p>
-          : da ? <ZnListe eintraege={alle ? l.eintraege : l.vorn} vorn={Infinity} gesamt={l.eintraege.length} onAlle={() => setAlle(true)} oeffnen={oeffnen} />
+          : da ? <ZnListe eintraege={alle ? karten : l.vorn} vorn={Infinity} gesamt={!alle && karten.length > l.vorn.length ? l.eintraege.length : 0} onAlle={() => setAlle(true)} oeffnen={oeffnen} />
             : <p className="zn-hinweis" data-leer="">{tt(l.nichtGelesen.length ? "Soweit gelesen, liegt nichts bei dir." : "Bei dir liegt gerade nichts.")}</p>}
       </Block>
       <Block anker="lage.mehr" titel={tt("Mehr zur Lage")} auf={mehr} setAuf={setMehr}>

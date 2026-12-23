@@ -26,7 +26,7 @@
     [
      339,
      462,
-     "nummerVorne, klaerungSpur (logEreignis domaene lohn mit Nummer/Name/Monat); monatFreigeraeumt: wenn kein offener Fall im Monat mehr, Verlauf abschluss_klaerungen_erledigt und Glocke lohn_klaerung an dispo:lohn (Schalter lohn:glocken_nur_lohn) sonst dispo:chefin, deterministische id lohnklaerung-monat-frei:<monat> — Endsignal des Klärungsablaufs, startet aber den Monatsabschluss nicht. rolleFehler: darfSchreiben('abschluss') mit zugriffVerweigert-Spur; monatVerriegelt über abschlussRepository.istGeschlossen. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "nummerVorne, klaerungSpur (logEreignis domaene lohn mit Nummer/Name/Monat); monatFreigeraeumt: wenn kein offener Fall im Monat mehr, Verlauf abschluss_klaerungen_erledigt und Glocke lohn_klaerung an dispo:lohn (Schalter lohn:glocken_nur_lohn) sonst dispo:chefin, deterministische id lohnklaerung-monat-frei:<monat> — Endsignal des Klärungsablaufs, startet aber den Monatsabschluss nicht. rolleFehler: darfSchreiben('abschluss') mit zugriffVerweigert-Spur; monatVerriegelt über abschlussRepository.istGeschlossen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      463,
@@ -366,7 +366,7 @@
     [
      1,
      98,
-     "Einziger Argumentsatz des Lohn-Monats für LohnBereich und LohnMonatView (AUD-D16-G5-012/013): allEinsaetzeLohn mit WeakMap-Cache, lohnEinsaetzeAus (datiert, ohne 'Kein Bestellung'), lohnZaehltMarkiert (lohnZaehltNicht/lohnDoppelzeile), lohnMonatKonfig (bisTag/bisJetzt Berlin), kategorienJeMaBauer je Monat, lohnMonatArgumente, ausgleichArgument, lohnMonatMitAusgleich. Rein; Erkennungsbasis für jeden Lohnmonat-Ablauf. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Einziger Argumentsatz des Lohn-Monats für LohnBereich und LohnMonatView (AUD-D16-G5-012/013): allEinsaetzeLohn mit WeakMap-Cache, lohnEinsaetzeAus (datiert, ohne 'Kein Bestellung'), lohnZaehltMarkiert (lohnZaehltNicht/lohnDoppelzeile), lohnMonatKonfig (bisTag/bisJetzt Berlin), kategorienJeMaBauer je Monat, lohnMonatArgumente, ausgleichArgument, lohnMonatMitAusgleich. Rein; Erkennungsbasis für jeden Lohnmonat-Ablauf. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      99,
@@ -376,7 +376,7 @@
     [
      151,
      198,
-     "Query-Schlüssel und Hooks: useLohnStatusMap liest conf/conf2 (und state:ist, state:zeitbefunde unter Schaltern lohn:ist_gilt_bestaetigt_1117/lohn:abrechnung_gilt_bestaetigt_1117) nur bei nurBestaetigt, Karte schließt bei fehlender Lesung; useLohnZaehlt für Kosten-Schirme (ohne bisTag); useLohnMonatQuellen liest state:antraege, Verwaltung, Sonderfälle, AZK. Nur Lesungen im Profil des Schirms (lohn/chefin/master laut Ansichten). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Query-Schlüssel und Hooks: useLohnStatusMap liest conf/conf2 (und state:ist, state:zeitbefunde unter Schaltern lohn:ist_gilt_bestaetigt_1117/lohn:abrechnung_gilt_bestaetigt_1117) nur bei nurBestaetigt, Karte schließt bei fehlender Lesung; useLohnZaehlt für Kosten-Schirme (ohne bisTag); useLohnMonatQuellen liest state:antraege, Verwaltung, Sonderfälle, AZK. Nur Lesungen im Profil des Schirms (lohn/chefin/master laut Ansichten). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -536,7 +536,7 @@
     [
      1,
      125,
-     "Kopf Stundenzettel/Nachweis (rein, Einsätze bereits mit wirk), umfangreiche Importe inkl. vieler Fachschalter (lohn:nachweis_feiertag_vertrag_am, _verlauf_feiertage_berechnet, _zuschlag_vertrag_tag, _feiertag_unbezahlte_schicht, _pause_gelebt), nwSpanne, nwSchalter; NACHWEIS_SAETZE_STANDARD, prozAusRegeln (datierte Zuschlagsregel), nachweisSaetze, VMA_STANDARD, zuschlagSatzLabel, vmaRegel. Keine Schreibstelle, keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Kopf Stundenzettel/Nachweis (rein, Einsätze bereits mit wirk), umfangreiche Importe inkl. vieler Fachschalter (lohn:nachweis_feiertag_vertrag_am, _verlauf_feiertage_berechnet, _zuschlag_vertrag_tag, _feiertag_unbezahlte_schicht, _pause_gelebt), nwSpanne, nwSchalter; NACHWEIS_SAETZE_STANDARD, prozAusRegeln (datierte Zuschlagsregel), nachweisSaetze, VMA_STANDARD, zuschlagSatzLabel, vmaRegel. Keine Schreibstelle, keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      126,
@@ -546,7 +546,7 @@
     [
      254,
      353,
-     "nachweisMonat Teil 1: Zeitbefund-Karte, Ausgeschiedene über lohnStamm, Vertrag am Monatsende, AZK-Einstellung als Soll, Sätze und VMA-Regel des Monats; Tageszeilen der gezählten Einsätze (ÜZ-Tagesvorlauf unter Schalter, lohnZaehltNicht und konstatOffen ausgeschlossen, Ist statt Plan, Abrechnungscode/Zweitfunktion, Pause, Zuschläge nach Vertrag, VMA je Kalendertag, Außendienst), Kategorienzeilen (UP/Krank/Urlaub/Feiertag/Büro mit verdrängter Kategorie und 13-Wochen-Satz), Sortierung. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "nachweisMonat Teil 1: Zeitbefund-Karte, Ausgeschiedene über lohnStamm, Vertrag am Monatsende, AZK-Einstellung als Soll, Sätze und VMA-Regel des Monats; Tageszeilen der gezählten Einsätze (ÜZ-Tagesvorlauf unter Schalter, lohnZaehltNicht und konstatOffen ausgeschlossen, Ist statt Plan, Abrechnungscode/Zweitfunktion, Pause, Zuschläge nach Vertrag, VMA je Kalendertag, Außendienst), Kategorienzeilen (UP/Krank/Urlaub/Feiertag/Büro mit verdrängter Kategorie und 13-Wochen-Satz), Sortierung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      354,
@@ -576,12 +576,12 @@
     [
      908,
      1039,
-     "azkStartMonat (ältester Monat mit Einsatz, Merk, Korrektur oder Startsaldo, Plancher 12), monatsAbstand, nurVon, azkVormonatAuto: rekursive AZK-Kette über nachweisMonat mit Hand-Wert und Startsaldo als Anker, Aufbau und bezahlbar (LN-Abgleich), Befund unter lohn:azk_kette_befund_1117; Beginn azkJournalFuer (Monate aus Einsätzen, Merk, Korrekturen, Startsalden, lückenloses Fenster). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "azkStartMonat (ältester Monat mit Einsatz, Merk, Korrektur oder Startsaldo, Plancher 12), monatsAbstand, nurVon, azkVormonatAuto: rekursive AZK-Kette über nachweisMonat mit Hand-Wert und Startsaldo als Anker, Aufbau und bezahlbar (LN-Abgleich), Befund unter lohn:azk_kette_befund_1117; Beginn azkJournalFuer (Monate aus Einsätzen, Merk, Korrekturen, Startsalden, lückenloses Fenster). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1040,
      1151,
-     "azkJournalFuer Teil 2: Bewegungen je Monat — Hand-Korrektur, Startsaldo, berechneter Aufbau/Abbau (Autor 'System (berechnet)'), Abbau-Entscheid des Lohnmanagers, Auszahlung, Korrekturzeilen, Ausgleich auf 0; nachweisReihe: je Monat Baustellen- und Büro-Dokument mit eigener AZK-Kette und bezahlbarem Guthaben; Brücke-Kommentar n°223/n°272; einsatzTageVon, istLeserFuer (Schalter lohn:urlaub_arbeit_mit_ist_1117), arbeitsTageVon (Arbeit verdrängt Urlaub). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "azkJournalFuer Teil 2: Bewegungen je Monat — Hand-Korrektur, Startsaldo, berechneter Aufbau/Abbau (Autor 'System (berechnet)'), Abbau-Entscheid des Lohnmanagers, Auszahlung, Korrekturzeilen, Ausgleich auf 0; nachweisReihe: je Monat Baustellen- und Büro-Dokument mit eigener AZK-Kette und bezahlbarem Guthaben; Brücke-Kommentar n°223/n°272; einsatzTageVon, istLeserFuer (Schalter lohn:urlaub_arbeit_mit_ist_1117), arbeitsTageVon (Arbeit verdrängt Urlaub). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1152,

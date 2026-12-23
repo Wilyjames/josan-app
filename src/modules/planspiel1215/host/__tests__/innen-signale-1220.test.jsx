@@ -6,12 +6,13 @@
 //  AN  : la source `signale` est lue par les 12 lecteurs à liste + la section Signale de Baustelle et de Mitarbeiter (« gelesen »,
 //        plus « Signale: nicht gelesen ») ; sans `meldungen` : rien n'est posé (« nicht gelesen » comme avant, jamais 0) ;
 //        paie, absence, message réglé : jamais comptés ; titel / text / details / daten : jamais montrés.
-import { describe, it, expect, afterAll } from "vitest";
+import { describe, it, expect, afterAll, vi } from "vitest";
 import crypto from "node:crypto";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { karteVon, quellenVon, moduleLaden, meldungenVon, allesRendern, LISTE, DOMAENEN, FALLE } from "./_signale1220Szene.js";
 import REF from "./_signale1220Ref.json";
 import { INNEN_SIGNALE_1220_SCHALTER, innenSignaleQuellen, innenSignaleSektion, signaleAusMeldungen, innenSignaleAn } from "../innenSignale1220.js";
+vi.mock("../../lesen/ablaeufeV2_1216.gen.json", async (orig) => (await import("./_katalogHier1223.js")).katalogHier(await orig()));   // les gestes nés depuis la référence, nommés
 
 const sha = (s) => (s == null ? null : crypto.createHash("sha256").update(s).digest("hex"));
 const fuer = (o) => Object.fromEntries(Object.entries(o).map(([d, v]) => [d, { sha256: sha(v.html), laenge: v.html == null ? null : v.html.length }]));

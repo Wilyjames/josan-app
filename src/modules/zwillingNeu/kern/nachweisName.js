@@ -8,8 +8,8 @@ const s = (x) => String(x ?? "").trim();
 export const NACHWEIS_REGELN = Object.freeze(["pflicht_vor_einsatz", "nachweis_laeuft_ab"]);
 /** Ce qui remplace le nom dans le fait partagé. */
 export const MARKE = "medizinisch";
-const MED = /untersuch|arzt|ärzt|medizin|psych|tauglich|eignung|attest|krank|gesund|impf|befund|sehtest|hörtest|drogen|alkohol|schwanger|behinder|reha\b|\bG\s?\d{2}\b|\bAU\b/i;
-const HARMLOS = /schein|unterweisung|lehrgang|ausbildung|schulung|erste.?hilfe|befähig|qualifikation|führer|zertifikat|ausweis|einweisung|prüfung|nachweis/i;
+const MED = /untersuch|arzt|ärzt|medizin|psych|tauglich|eignung|attest|krank|gesund|impf|befund|sehtest|hörtest|drogen|alkohol|blut|schwanger|behinder|reha\b|\bG\s?\d{2}\b|\bAU\b/i;
+const HARMLOS = /schein|unterweisung|lehrgang|ausbildung|schulung|erste.?hilfe|befähig|qualifikation|führer|zertifikat|ausweis|einweisung|prüfung|nachweis|sakra|sipo|bahnerder|bediener|posten|ersthelfer|brandschutz|stapler|kran\b|aufenthalt|erlaubnis|reisepass|\bpass\b|visum|visa\b|führungszeugnis|steuer|sozialversicherung|geburts|heirat|meldebescheinigung|vertrag|quittung|\bpsa\b/i;
 /** `streng` : un nom qu'on ne reconnaît pas comme anodin est caché aussi. */
 export const geheim = (name, streng = true) => MED.test(name) || (streng && !HARMLOS.test(name));
 export const darfMedizin = (profil) => rechtOderStandard("dokumente.medizinisch.select", profil, ["master", "chefin", "verwaltung"]);

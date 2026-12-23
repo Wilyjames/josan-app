@@ -35,6 +35,7 @@ import { isoWeek, isoJahr } from "../../../lib/dates.js";
 import { schichtKetteAusSchluessel } from "../../zwillingZustand/objektSchluessel1213.js";
 import { kurzHash } from "../../zwillingZustand/kurzHash.js";
 import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
+import { siehtAbweichungen } from "../../zwillingZustand/abweichungTitel.js";
 import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/direkt/profile/zaehlen.js";
 import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung.js";
@@ -86,6 +87,8 @@ const EIGENE_AUFGABEN = Object.freeze({ view: "todos", pfad: "/todos", anker: nu
 /** Un bouton n'ouvre jamais un écran fermé à ce profil (`ansichtenVon`, la porte de l'app ; aucun droit n'est élargi). « Alle Aufgaben » fermé : « Meine Aufgaben ».
  *  Sinon la Lage, et la carte dit qui peut ouvrir l'écran : d'abord un métier, présent aujourd'hui, avant la direction. */
 function offenesZiel(e, profil, vertretung, satz = true) {
+  // « Bewerten » chez qui le registre ne montre aucune Abweichung ouvrait un écran vide : pas de bouton, la ligne dit qui décide (les écrans qui ne lisent pas `entscheidet` mènent à la Lage)
+  const nk = (/(?:^|:)(nk_[a-z_]+)/.exec(`${s(e.regel)}:${s(e.vor)}`) || [])[1] || (e.ziel && e.ziel.view === "abweichungen" ? "nk_bewertung_offen" : null); if (nk && !siehtAbweichungen(profil)) return { ziel: { view: "lage", anker: null, reiter: null, pfad: "/lage" }, geste: "Zur Lage", entscheidet: nameVon((regelVon(nk) || {}).besitzer || "qm") };
   const view = e.ziel && e.ziel.view, auf = istProfil(profil) ? ansichtenVon(profil) : null; if (!auf || !view || auf.includes(view)) return null;
   if (view === "todosall" && auf.includes("todos")) return { ziel: { ...EIGENE_AUFGABEN }, geste: "Meine Aufgaben öffnen" };
   const weg = new Set(Object.keys(vertretung || {})), wer = profileMitAnsicht(view).filter((q) => q !== "master" && q !== profil && !weg.has(q)).sort((a, b) => istLeitung(a) - istLeitung(b)).slice(0, 2).map(nameVon);

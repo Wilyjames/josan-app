@@ -54,6 +54,12 @@ describe("Mein digitaler Zwilling, Mitarbeiter (Z1)", () => {
     const { heuteBasis } = await import("../../../ma-design/heuteBasis.js"), ln = heuteBasis({ lnFehlt: [{ datum: "2030-01-15", baustelle: "Musterstadt" }, { datum: "2030-01-22", baustelle: "Musterstadt" }] }).find((z) => z.id === "ln");
     expect([ln.seit, ln.aeltester]).toEqual(["2030-01-22", "2030-01-15"]);
   });
+  it("der Ablauf bleibt in der Zeile lesbar; ein zu langer Titel wird gekürzt, die Frist nie", () => {
+    const zeile = (verb, sub, due) => bild({ stand: beiDirRechnen({ aufgaben: [{ id: "x", g: 1, verb, sub, due }] }) }).replace(/<!-- -->/g, "").replace(/\u00a0/g, " ");
+    expect(zeile("Führerschein verlängern", "Läuft in 12 Tagen ab — dann neu vorzeigen", "bitte prüfen")).toContain("Führerschein verlängern</strong><small><b>läuft in 12 Tagen ab</b>");
+    expect(zeile("Schein erneuern", "Läuft am 01.01.2030 ab — sonst fällt deine Schicht weg", "dringend")).toContain("<b>läuft am 01.01. ab</b>");
+    const lang = zeile("Bescheinigung über die Unterweisung im Gleisbereich erneuern", "Läuft morgen ab", "dringend"); expect(lang).toContain("…</strong><small><b>läuft morgen ab</b>"); expect(zeile("Mitfahrt klären", "abgesagt", "bitte prüfen")).toContain("<b>bitte prüfen</b>");
+  });
   it("ohne gelesenen Plan keine leere Schichtliste", () => { expect(schichtenVon({}, "Erika Beispiel", "ma-1")).toBeNull(); expect(schichtenVon({ weeks: [] }, "Erika Beispiel", "ma-1")).toEqual([]); });
   it("nach 20 s ohne Antwort: « nicht gelesen » und die bisherige Ansicht, nie ein ewiges Lesen", () => {
     const h = bild({ stand: null, zuLange: true, weiteres: () => <p>GESTERN</p> }); expect(h).toContain("nicht gelesen"); expect(h).toContain("GESTERN"); expect(h).not.toContain("werden gelesen");

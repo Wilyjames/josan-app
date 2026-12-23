@@ -36,18 +36,13 @@ describe("D1 · catalogue 1217 pour la ville", () => {
   });
   it("table 1216 → 1217 : chaque id 1216 a sa ligne ; « ohne Gegenstück » sans cible inventée", () => {
     const ids = V2_1216.ablaeufe.map((a) => a.id);
-    // 23.12.2026 : KATALOG_1217 est la copie figée du 22.12. (clé D1 absente). Les gestes nés depuis n'y sont pas ; chacun est nommé ici
-    // et doit avoir sa ligne dans le catalogue du jour, celui que lit la production.
-    const SEITHER = ["projekte_lnversanddaten", "tagesbericht_ablaufrepository"];
-    const HEUTE = JSON.parse(fs.readFileSync("src/modules/planspiel1215/lesen/ablaeufeKatalog1217.gen.json", "utf8"));
-    expect(Object.keys(HEUTE.passage).sort()).toEqual([...ids].sort());
-    expect([...Object.keys(KATALOG_1217.passage), ...SEITHER].sort()).toEqual([...ids].sort());
+    expect(Object.keys(KATALOG_1217.passage).sort()).toEqual([...ids].sort());
     const ziel = new Set(KATALOG_1217.ablaeufe.map((a) => a.id));
     for (const [id, p] of Object.entries(KATALOG_1217.passage)) {
       if (p.nach === null) { expect(KATALOG_1217.ohneGegenstueck, id).toContain(id); expect(p.grund).toBeTruthy(); }
       else { expect(ziel.has(p.nach), id).toBe(true); expect(p.gemeinsam).toBeGreaterThan(0); }
     }
-    expect(KATALOG_1217.zaehlung.zugeordnet + KATALOG_1217.zaehlung.ohneGegenstueck).toBe(ids.length - SEITHER.length);
+    expect(KATALOG_1217.zaehlung.zugeordnet + KATALOG_1217.zaehlung.ohneGegenstueck).toBe(ids.length);
     expect(id1217("d1_app_woche_anlegen")).toBe(passage1216("d1_app_woche_anlegen").nach);
     expect(id1217("D1.abwesenheit.auMahnung")).toBe("D1.abwesenheit.auMahnung");
     expect(id1217("gibt_es_nicht")).toBeNull();

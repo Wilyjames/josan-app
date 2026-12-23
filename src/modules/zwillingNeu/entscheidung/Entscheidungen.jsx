@@ -33,12 +33,12 @@ function Weg({ w, erst, onNehmen, gesagt = "" }) {
 
 export function Fall({ e, auf, onAuf, onNehmen, onZiel, um = "" }) {
   const erst = e.wege[0], id = `zne-${e.id}`, nimm = erst ? onNehmen(e, erst) : null, hand = typeof nimm === "string" ? nimm : "";   // pourquoi la personne agit elle-même : dit AVANT les Wege, avec le bouton qui ouvre l'endroit
-  const wo = /^([^:]{2,60}): \S/.exec(e.titel) ? e.titel.slice(0, e.titel.indexOf(": ")) : "", kurz = ohneTag(kurzTitel({ was: e.titel, wo }), e.bisWort);   // la ligne : la chose, dessous le jour (jamais coupé) et le lieu ; ouverte, le titre entier
+  const wo = /^([^:]{2,60}): \S/.exec(e.titel) ? e.titel.slice(0, e.titel.indexOf(": ")) : "", tag = e.tag || e.bisWort || "", kurz = ohneTag(kurzTitel({ was: e.titel, wo }), `${tag} ${e.bisWort || ""}`);   // la ligne : la chose, dessous le jour (jamais coupé) et le lieu ; ouverte, le titre entier
   const knoepfe = e.ziele.map((z, i) => <Knopf key={z.ziel + z.name} art={i ? "sek" : "prim"} data-geste="zne-oeffnen" onClick={() => onZiel(z, e)}>{tt(z.name || "Öffnen")}</Knopf>);
   return (
     <li className="zne-fall" data-fall={e.id} data-dringend={e.dringend ? "" : undefined}>
       <button type="button" className="zne-zeile" aria-expanded={auf} aria-controls={id} onClick={onAuf}>
-        <span className="zne-titel">{e.dringend ? <span className="zne-hoer">{tt("dringend")}: </span> : null}{auf ? e.titel : <><span className="zne-was">{tt(kurz)}</span>{e.bisWort || wo ? <small><b>{tt(e.bisWort || "")}</b>{wo ? <span>{e.bisWort ? "· " : ""}{wo}</span> : null}</small> : null}</>}</span><span className="zne-tun">{tt(auf ? "Schließen" : nimm ? "Entscheiden" : "Ansehen")}</span>
+        <span className="zne-titel">{e.dringend ? <span className="zne-hoer">{tt("dringend")}: </span> : null}{auf ? e.titel : <><span className="zne-was">{tt(kurz)}</span>{tag || wo ? <small><b>{tt(tag)}</b>{wo ? <span>{tag ? "· " : ""}{wo}</span> : null}</small> : null}</>}</span><span className="zne-tun">{tt(auf ? "Schließen" : nimm ? "Entscheiden" : "Ansehen")}</span>
       </button>
       {auf ? (
         <div className="zne-innen" id={id}>

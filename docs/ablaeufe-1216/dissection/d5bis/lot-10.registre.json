@@ -71,52 +71,52 @@
       ]
     },
     "supabase/functions/ln-mail/index.ts": {
-      "lignes": 612,
+      "lignes": 616,
       "tranches": [
         [
           1,
-          132,
-          "ln-mail Kopf, CORS-Liste, gleich() Bearer-Vergleich, kvLesen/schalterLesen (app_config.read_from), dateiLaden (app_state file:<id> oder Bucket kv-dateien); kontext liest state:projekte, ln_mail_einstellungen, ln_mail_absender, filtert Büro-Projekte (ln_modus infrago_buero); projektSicht/globalSicht; lnsDerPeriode: RPC ln_mail_lns (nur freigegebene erlaubt, Regel im SQL), Projektzuordnung, Versandstand aus ln_mail_versand_ln. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
-        ],
-        [
           133,
-          280,
-          "signiertLesen (RPC ln_mail_buero_signiert); versenden(): versandVorbereiten, bei ohne_nummer/ohne_signatur Glocke über RPC ln_mail_glocke (LN-Management) und kein Versand; RPC ln_mail_versand_beginnen (idempotent, Fehlercodes 22023/23505/55000), PDF-Anhänge laden, Graph-Token, versandAusfuehren mit ln_mail_freigabe_pruefen kurz vor sendMail; ln_mail_versand_ergebnis, Glocke zurück bei Erfolg, ln_mail_verlauf_eintragen (Schalter verlauf). idsNachholen setzt Graph-IDs nach. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+          "ln-mail Kopf, CORS-Liste, gleich() Bearer-Vergleich, kvLesen/schalterLesen (app_config.read_from), dateiLaden (app_state file:<id> oder Bucket kv-dateien); kontext liest state:projekte, ln_mail_einstellungen, ln_mail_absender, filtert Büro-Projekte (ln_modus infrago_buero); projektSicht/globalSicht; lnsDerPeriode: RPC ln_mail_lns (nur freigegebene erlaubt, Regel im SQL), Projektzuordnung, Versandstand aus ln_mail_versand_ln. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
         ],
         [
-          281,
-          397,
-          "faellig() (Cron-Tic, Profil system): ln_mail_haengende_aufraeumen -> Glocke unterbrochen; je aktivem Büro-Projekt Perioden (8 rückwärts), Reprise fehlgeschlagener Versände (≤6 Versuche, ersetzt-Prüfung bei mailRegeln), periodeEntscheiden -> ln_mail_termin_markieren, Nachholen-Glocke statt Versand bei verpasstem Termin, automatischer Versand bei Termin, Einstellungs-Glocke, Glocke fehlt für nicht freigegebene LN, Erinnerung Unterschrift Bauüberwacher nach N Werktagen. Autonomie fest: automatisch senden ohne Zwilling-Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+          134,
+          284,
+          "signiertLesen (RPC ln_mail_buero_signiert); versenden(): versandVorbereiten, bei ohne_nummer/ohne_signatur Glocke über RPC ln_mail_glocke (LN-Management) und kein Versand; RPC ln_mail_versand_beginnen (idempotent, Fehlercodes 22023/23505/55000), PDF-Anhänge laden, Graph-Token, versandAusfuehren mit ln_mail_freigabe_pruefen kurz vor sendMail; ln_mail_versand_ergebnis, Glocke zurück bei Erfolg, ln_mail_verlauf_eintragen (Schalter verlauf). idsNachholen setzt Graph-IDs nach. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
         ],
         [
-          398,
-          478,
+          285,
+          401,
+          "faellig() (Cron-Tic, Profil system): ln_mail_haengende_aufraeumen -> Glocke unterbrochen; je aktivem Büro-Projekt Perioden (8 rückwärts), Reprise fehlgeschlagener Versände (≤6 Versuche, ersetzt-Prüfung bei mailRegeln), periodeEntscheiden -> ln_mail_termin_markieren, Nachholen-Glocke statt Versand bei verpasstem Termin, automatischer Versand bei Termin, Einstellungs-Glocke, Glocke fehlt für nicht freigegebene LN, Erinnerung Unterschrift Bauüberwacher nach N Werktagen. Autonomie fest: automatisch senden ohne Zwilling-Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+        ],
+        [
+          402,
+          482,
           "eingangLesen: Graph-Token, je aktivem getestetem Absender Posteingang seit Cursor (ln_mail_eingang_seit), rueckmeldungPruefen, Anhänge filtern und Zuordnung vorschlagen, RPC ln_mail_eingang_ablegen (Absender unbekannt markiert), Cursor fortschreiben; Rattachement nur vorgeschlagen, Übernahme menschlich. MELDUNG-Tabelle der deutschen Fehlermeldungen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
         ],
         [
-          479,
-          612,
+          483,
+          616,
           "Deno.serve: CORS, Dienst-Bearer oder Vault-Zufallsschlüssel (ln_mail_dienst_ok) nur für faellig; Nutzer: JWT + hat_recht_fuer sonder.ln_mail_senden; Schalter ln:mail_ms_1203 muss an sein, regeln1204; Aktionen faellig (Versand+IDs+Eingang), testmail (ln_mail_testmail_ergebnis), eingang, vorschau (voll unter ln:versand_vorschau_voll_1212), senden/erneut (Grund ≥3 Zeichen, ln_mail_termin_markieren nachgeholt, versenden manuell). Fehler -> 500 mit Code. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },
     "supabase/functions/ln-mail/kern.js": {
-      "lignes": 319,
+      "lignes": 322,
       "tranches": [
         [
           1,
-          84,
-          "ln-mail Kern: Re-Export Graph-Helfer (_shared/graph.js) und reine Regeln aus src/modules/projekte/lnVersand (lnMailRegeln, lnMailRegeln1204, lnVersandAnhaenge); Goldregel nurFreigegeben/istFreigegeben, inhaltSchluessel (Idempotenz), absenderWaehlen (ich -> zuständig -> Vertretung, nur Testmail ok und nicht abwesend), empfaengerWaehlen, anhangTeile/teilMarke, graphGesendetFinden in Gesendete Elemente. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+          87,
+          "ln-mail Kern: Re-Export Graph-Helfer (_shared/graph.js) und reine Regeln aus src/modules/projekte/lnVersand (lnMailRegeln, lnMailRegeln1204, lnVersandAnhaenge); Goldregel nurFreigegeben/istFreigegeben, inhaltSchluessel (Idempotenz), absenderWaehlen (ich -> zuständig -> Vertretung, nur Testmail ok und nicht abwesend), empfaengerWaehlen, anhangTeile/teilMarke, graphGesendetFinden in Gesendete Elemente. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
         ],
         [
-          85,
-          217,
+          88,
+          220,
           "versandAusfuehren: bei Reprise zuerst Teile in Gesendete Elemente suchen, pruefen() unmittelbar vor sendMail, Teile senden, IDs 3x nachlesen; graphTestmail; adresseHash SHA-256; pdfAusDatei; nummernAusBetreff [LN X-JJJJ-NNNN], rueckmeldungPruefen, pdfAnhaengeAuswahl (PDF ≤10 MB, ≤5), anhangZuordnen (Dateiname/Betreff/einziger LN), graphPosteingang mit Paging, graphAnhaenge. Reine Funktionen, kein DB-Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
         ],
         [
-          218,
-          319,
-          "periodenListe (8 Perioden ab letztem Termin), periodeEntscheiden (Periode 0 gelaufen -> senden; gelaufen/nachgeholt -> Nachtrag bei terminLauf oder nachtrag=sofort; sonst verpasst + Nachholen-Glocke, kein Selbstversand), erinnerungFaellig (Werktage), lnGehoertZuProjekt (anr_mehrdeutig), versandVorbereiten (Nummer-/Signaturpflicht, Absender, Empfänger, Betreff/Text mit Variablen), ohneNummerMeldung deutscher Text. Keine Zwilling-Stufe. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+          221,
+          322,
+          "periodenListe (8 Perioden ab letztem Termin), periodeEntscheiden (Periode 0 gelaufen -> senden; gelaufen/nachgeholt -> Nachtrag bei terminLauf oder nachtrag=sofort; sonst verpasst + Nachholen-Glocke, kein Selbstversand), erinnerungFaellig (Werktage), lnGehoertZuProjekt (anr_mehrdeutig), versandVorbereiten (Nummer-/Signaturpflicht, Absender, Empfänger, Betreff/Text mit Variablen), ohneNummerMeldung deutscher Text. Keine Zwilling-Stufe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },

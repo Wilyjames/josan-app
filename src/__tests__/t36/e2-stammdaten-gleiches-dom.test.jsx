@@ -68,11 +68,13 @@ describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => 
   // Les écrans `faul()` (lazy) se chargent au premier rendu : on rend tous les cas jusqu'à ce que plus rien ne change
   // (tous les modules posés), sinon le HTML dépendrait de l'heure d'arrivée d'un import.
   beforeAll(async () => {
+    // 23.12 : deux tours pareils ne suffisent pas sur une machine chargée (un import plus lent qu'un tour) ; tant qu'une place attend
+    // encore son écran (« <!--$!--> », la marque de React), on continue.
     let vorher = "";
-    for (let runde = 0; runde < 60; runde++) {
-      let jetzt = "";
-      for (const [, props] of FAELLE) jetzt += sha(await rendern(props));
-      if (jetzt === vorher) return;
+    for (let runde = 0; runde < 600; runde++) {
+      let jetzt = "", wartet = false;
+      for (const [, props] of FAELLE) { const html = await rendern(props); jetzt += sha(html); wartet ||= html.includes("<!--$!-->"); }
+      if (jetzt === vorher && !wartet) return;
       vorher = jetzt;
       await new Promise((r) => setTimeout(r, 50));
     }

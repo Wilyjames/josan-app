@@ -90,7 +90,10 @@ describe("⑤ montage", () => {
     const p = "src/modules/zwillingRegler/etape7/ReglerSeite.jsx";
     const basis = execFileSync("git", ["show", `5c0eafa262:${p}`], { cwd: WURZEL, encoding: "utf8" });
     const WC = (s) => (s.match(/\n/g) || []).length;
-    expect(WC(lies(p))).toBe(WC(basis));
+    // RECHTE-1223 (23.12, d132fa7c007) : deux lignes entières, nommées, une fois chacune — qui règle le Soll, et la phrase « Nur ansehen »
+    const RECHTE = ["  const darfSoll = tiefDarf(darf), darfSim = simulierenDarf(darf);   // RECHTE-1223\n", '      <NurAnsehen darf={darf} klasse="zrg-hinweis" />\n'];
+    const ohne = RECHTE.reduce((s, z) => { expect(s.split(z).length - 1, z).toBe(1); return s.replace(z, ""); }, lies(p));
+    expect(WC(ohne)).toBe(WC(basis));
     expect(lies(p)).toContain('{ok && tab === "vergleich" && leitstandAn() ? <V2Vergleich /> : null}');
   });
   it("la fiche dit son Rückweg et l'index la porte", () => {
