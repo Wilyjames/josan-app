@@ -45,5 +45,5 @@ export const rechnungsausgangLeseRepository = Object.freeze({
 
 /** Le plan de lecture du domaine « finanzen » (même forme que JE_DOMAENE : nom attendu par le lecteur → lecture). */
 export const JE_FINANZEN_1220 = Object.freeze({
-  rechnreg: () => import("../../../lib/storage.js").then((m) => rechnungsausgangLeseRepository.lesen(() => m.sGet(RECHNREG_KEY, null))),
+  rechnreg: () => import("../../../lib/storage.js").then((m) => rechnungsausgangLeseRepository.lesen(async () => (await import("./rechnregZahlung1223.js")).mitZahlungseingang(await m.sGet(RECHNREG_KEY, null)))),
 });

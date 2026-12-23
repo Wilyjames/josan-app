@@ -40,13 +40,13 @@ describe("Finanzen : welches Geld fehlt noch, und wo verlieren wir?", () => {
     expect(von(m, "rechnung:R3").gesten).toEqual([]);
   });
   it("Defizit : vermutet tant que les coûts sont incomplets, bestätigt sinon ; le poste qui manque n'est pas nommé", () => {
-    const e = (baustelle, mehr) => ({ baustelle, monat: "Dezember 2026", gewinn: 100, kosten: 900, erloes: 1000, erloesFehlt: false, kostenFehlen: false, urteil: "kein_defizit", ...mehr });
+    const e = (baustelle, mehr) => ({ baustelle, zeitraum: "Jahr 2026", gewinn: 100, kosten: 900, erloes: 1000, erloesFehlt: false, kostenFehlen: false, urteil: "kein_defizit", ...mehr });
     const m = vertrag(modell(ein({ rechnreg: { rows: [] }, ergebnisse: [e("Probebaustelle Nord", { urteil: "defizit", gewinn: -250.5 }), e("Probebaustelle Süd", { urteil: "defizit_vermutet", gewinn: -20, erloesFehlt: true, kostenFehlen: true }), e("Ohne Akte", { urteil: "unbekannt", gewinn: null, erloesFehlt: true }), e("Gut", {})] })));
-    expect(m.objekte.map((o) => [o.name, o.stufe, o.zustand])).toEqual([["Ohne Akte", "ohne_rechnung", "offen"], ["Probebaustelle Nord", "defizit", "blockiert"], ["Probebaustelle Süd", "defizit", "offen"]]);
-    expect(m.objekte[1].tuer).toEqual({ nach: null, name: "Ausgang zu Statistik und Rechnung", grund: "Defizit bestätigt: −250,50 €" });
-    expect(m.objekte[1].grund).toBe("Defizit bestätigt: −250,50 €");
-    expect(gesten(m.objekte[1])).toEqual(["Defizit ansehen und entscheiden", "Kosten der Baustelle öffnen"]);
-    expect(gesten(m.objekte[2])[0]).toBe("Leistung abrechnen");
+    expect(m.objekte.map((o) => [o.name, o.stufe, o.zustand])).toEqual([["Probebaustelle Süd", "ohne_rechnung", "offen"], ["Ohne Akte", "ohne_rechnung", "offen"], ["Probebaustelle Nord", "defizit", "blockiert"]]);
+    expect(m.objekte[2].tuer).toEqual({ nach: null, name: "Ausgang zu Statistik und Rechnung", grund: "Defizit bestätigt: −250,50 €" });
+    expect(m.objekte[2].grund).toBe("Defizit bestätigt: −250,50 €");
+    expect(gesten(m.objekte[2])).toEqual(["Defizit ansehen und entscheiden", "Kosten der Baustelle öffnen"]);
+    expect(gesten(m.objekte[0])[0]).toBe("Leistung abrechnen");
     expect(JSON.stringify(m)).not.toMatch(/lohn/i);
   });
 });

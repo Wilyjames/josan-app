@@ -227,7 +227,7 @@ describe("⑤ aucune écriture", () => {
     expect(src).not.toMatch(/\b(sSet|sDel|sSeriell|speichern|anlegen|setzen|loeschen|schreiben|update|insert|upsert|delete|rpc|mutate|fetch|post)\(/);
     expect(src).not.toMatch(/import\([^)]*(lohn|geld|rechnungRepository|abschluss|verwaltung)|from "[^"]*(lohn|geld|rechnungRepository|abschluss|verwaltung)/i);
     expect(src).not.toMatch(/notifications|queryClient|outbox/i);
-    expect([...src.matchAll(/import\("([^"]+)"\)/g)].map((m) => m[1])).toEqual(["../../../lib/storage.js"]);
+    expect([...src.matchAll(/import\("([^"]+)"\)/g)].map((m) => m[1])).toEqual(["../../../lib/storage.js", "./rechnregZahlung1223.js"]);   // K2 23.12. : le Zahlungseingang, lecture seule, sa propre clé et son propre banc
     expect([...src.matchAll(/m\.(\w+)\(/g)].map((m) => m[1])).toEqual(["sGet"]);
     const je = fs.readFileSync(path.resolve(__dirname, "../innenQuellenJe.js"), "utf8");
     expect(je).not.toMatch(/\.(speichern|anlegen|setzen|loeschen|schreiben|update|insert|upsert)\(/);

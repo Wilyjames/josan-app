@@ -121,5 +121,5 @@ export function modell(ein = {}) {
     ...liste(W).filter((a) => txt(a.id) && k.sieht(a.mitarbeiterId)).map((a) => abwesenheitObjekt(k, a)),
     ...belegObjekte(k, { neu: "gestellt", pruefung: "pruefung", fertig: "erledigt" }),
   ].filter(Boolean);
-  return modellBauen(k, { frage: "Wer wartet auf eine Antwort?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
+  return modellBauen(k, { frage: "Wer wartet auf eine Antwort?", stufen: STUFEN, leer: "antraege", ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }
