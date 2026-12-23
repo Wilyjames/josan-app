@@ -9,7 +9,7 @@
 /** 23.12.2026 : la barre fermée tient en UNE ligne de 2,5 rem ; le reste est sous « Mehr » (OfflineLeiste.jsx). */
 export const OFF_EINE_CSS = `
 .off-leiste.off-eine.off-eine{flex-wrap:nowrap;box-sizing:border-box;gap:.5rem;height:calc(2.5rem + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);padding-bottom:0;overflow:hidden}
-.off-leiste.off-eine.off-eine>b{flex:0 1 auto;min-width:6rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.off-leiste.off-eine.off-eine>b{flex:0 1 auto;min-width:0;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .off-leiste.off-eine.off-eine>span:not(.off-punkt){flex:1 1 0;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .off-leiste.off-eine.off-eine>span:not(.off-punkt)~span{display:none}
 .off-leiste.off-eine.off-eine>.off-btn{flex:none;margin-left:0;min-height:2rem;padding-top:0;padding-bottom:0;white-space:nowrap}
