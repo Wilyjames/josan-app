@@ -29,6 +29,8 @@ describe("S1-FRAGEN · Personen", () => {
     const e = frag("Wer hat noch Resturlaub?");
     expect(e.antwort.kopf).toBe("1 Person hat noch Resturlaub, zusammen 4 Tage.");
     expect(e.antwort.grenze).toContain("fehlt der Anspruch");
+    const ohne = welt(); ohne.fragen.verwaltung.wert.urlaubKonto = {}; for (const m of ohne.data.stammdaten.mitarbeiter) delete m.vertrag;
+    const leer = frag("Wer hat noch Resturlaub?", ohne).antwort; expect(leer.gemessen).toBe(false); expect(leer.kopf).toBe("Resturlaub: Bei 3 Personen ist kein Anspruch eingetragen, deshalb gibt es dort keinen Rest.");
     expect(frag("Wer hat noch Resturlaub?", welt(), "fuhrpark").refus.code).toBe("kein_recht");
   });
   it("pers-f6: offene Anträge, ohne Betrag und Grund", () => {

@@ -23,7 +23,7 @@ const sperren = (x) => { const v = x.q.verwaltung; return nichtPlanbar(aktive(x)
 const gruendeOhneGesundheit = (x, gruende) => {
   const gesund = new Set(liste(x.q.verwaltung.dokumentTypen).filter((t) => istMedizinisch(t.kategorie)).map((t) => txt(t.id)));
   const l = liste(gruende).filter((g) => !gesund.has(txt(g.typId))), rest = liste(gruende).length - l.length;
-  return [...einmal(l.map(sperrGrundText)), ...(rest ? ["ein weiterer Nachweis"] : [])];
+  return [...einmal(l.map((g) => sperrGrundText(g).split(" — ")[0])), ...(rest ? ["ein weiterer Nachweis"] : [])];
 };
 
 export const PERSONEN = {
@@ -87,6 +87,7 @@ export const PERSONEN = {
       const unbekannt = l.filter((r) => r.unbekannt), mit = l.filter((r) => !r.unbekannt && r.wert > 0).sort((a, b) => b.wert - a.wert || a.name.localeCompare(b.name));
       const tage = (n) => `${zahl(n, Number.isInteger(n) ? 0 : 1)} ${n === 1 ? "Tag" : "Tage"}`;
       if (x.f.person) { const r = l[0]; return !r ? satz(`${x.f.person} steht nicht bei den aktiven Mitarbeitern.`, [], { ziel }) : r.unbekannt ? satz(`${r.name}: Der Urlaubsanspruch ist nicht eingetragen, deshalb gibt es keinen Rest.`, [], { ziel }) : satz(`${r.name} hat noch ${tage(r.wert)} Urlaub.`, [], { ziel }); }
+      if (!mit.length) return unbekannt.length ? { gemessen: false, kopf: `Resturlaub: Bei ${zahlWort(unbekannt.length, "Person", "Personen")} ist kein Anspruch eingetragen, deshalb gibt es dort keinen Rest.`, zeilen: [], ziel, ...(l.length > unbekannt.length ? { grenze: `Von den anderen ${l.length - unbekannt.length} hat niemand mehr Resturlaub.` } : {}) } : satz("Niemand hat noch Resturlaub.", [], { ziel });
       return satz(`${zahlWort(mit.length, "Person hat", "Personen haben")} noch Resturlaub, zusammen ${tage(mit.reduce((s, r) => s + r.wert, 0))}.`, mit.map((r) => ({ text: `${r.name}: ${tage(r.wert)}`, ziel })),
         { ziel, ...(unbekannt.length ? { grenze: `Bei ${zahlWort(unbekannt.length, "Person", "Personen")} fehlt der Anspruch, sie sind nicht mitgezählt.` } : {}) });
     },

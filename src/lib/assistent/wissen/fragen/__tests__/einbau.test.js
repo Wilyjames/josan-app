@@ -61,4 +61,10 @@ describe("S1-FRAGEN · Einbau", () => {
     const f = formulieren(frageStellen("Wie viele Nächte hat Muster im Dezember?", chefin, w), "de");
     expect(f.vorschlaege.map((v) => v.text)).toEqual(["Eva Muster", "Max Muster"]);
   });
+  it("AN: unsicher, dann drei nahe Fragen zum Antippen; Fremdes bleibt « kenne ich nicht »", () => {
+    an(); const f = formulieren(frageStellen("Lohnzettel und Zuschläge?", chefin, welt()), "de");
+    const nah = formulieren(frageStellen("Nachweise irgendwas Baustelle offen", chefin, welt()), "de");
+    for (const x of [f, nah]) if (x.art === "praezisierung") { expect(x.vorschlaege.length).toBeLessThanOrEqual(3); expect(x.vorschlaege.every((v) => v.ersetzen)).toBe(true); }
+    expect(frageStellen("Wer ist Bundeskanzler?", chefin, welt()).refus.code).toBe("nicht_erkannt");
+  });
 });

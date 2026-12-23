@@ -1316,6 +1316,7 @@ export function frageStellen(text, kontext = null, welt = null) {
     //  de toute l'app (lib/assistent/wissen). AUS : le refus d'hier, mot pour mot.
     const w = wissenAn() ? wissenStellen(text, kontext, welt) : null;
     if (w) return { ...leer, ...w, verstanden: lesart.verstanden };
+    const nah = fragenTuer() && !(welt && welt.ohneFragen) ? fragenTuer().fragenVorschlaege(text, kontext) : null; if (nah) return { ...leer, erkannt: true, frage: "wissen:frage_nah", spracheDerFrage: "de", praezisierung: "Das habe ich nicht sicher verstanden. Meintest du:", vorschlaege: nah, verstanden: lesart.verstanden };   // S1-FRAGEN : proposer, pas deviner
     return { ...leer, refus: REFUS.nicht_erkannt, verstanden: lesart.verstanden };
   }
   //  JOSAN VOLL (Z1, 13.12.2026) — « fehlt / manque » attrapait toute phrase vers la Mappe de la Schicht.

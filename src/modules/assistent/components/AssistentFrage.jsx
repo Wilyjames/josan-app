@@ -160,7 +160,7 @@ function Block({ b }) {
 /** Le nom de chaque case, pour la ligne « Verstanden ». */
 const FELD_WORT = Object.freeze({
   verb: "Gemeint", objekt: "Thema", zeit: "Zeit", ort: "Baustelle",
-  kunde: "Kunde", person: "Person", funktion: "Funktion", bedingung: "Einschränkung",
+  kunde: "Kunde", person: "Person", funktion: "Funktion", bedingung: "Einschränkung", fahrzeug: "Fahrzeug", artikel: "Material", haus: "Unterkunft", auftrag: "Auftrag",
 });
 
 /**
@@ -692,7 +692,7 @@ export default function AssistentFrage({
   };
   const lernenRueckgaengig = (familie) => { lernenZuruecksetzen({ profil: lernProfil, familie }).then((r) => { if (r) setLernStand(r); }, () => {}); };
 
-  const vorschlag = (eintrag, v) => stellen(`${lesartSatz(eintrag)}${v.einsetzen}`);
+  const vorschlag = (eintrag, v) => stellen(v.ersetzen || `${lesartSatz(eintrag)}${v.einsetzen}`);
   const stern = (q) => { const neu = favoritUmschalten(sp, q); if (neu) setFavoriten(neu); };
 
   // Les exemples : ceux de l'hôte, sinon toutes les questions que CE profil

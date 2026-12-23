@@ -59,9 +59,28 @@ function besteRegel(worte, ma) {
   return best;
 }
 
+/** Les mots de question et de temps : seuls, ils ne disent rien du sujet. */
+const LEER = new Set(["wer", "wo", "wann", "wieviel", "warum", "kann", "nicht", "heute", "morgen", "gestern", "woche", "monat", "vonwem", "fehlt", "meine", "meins", "baustelle", "person", "wasist", "wasda", "kommt", "komplett", "gegen", "hatgeraet", "braucht", "wenig", "viele", "offen", "letzter", "stehtwo", "laeuft", "machen", "andere", "fueruns", "system", "josan"]);
+/** « Meintest du … ? » : les questions les plus proches (au plus `max`), quand aucune n'est sûre. Un sujet doit être dit ; sinon rien. */
+export function naechste(text, { ma = false, max = 3 } = {}) {
+  if (istAuftrag(text) || /^(was ware wenn|was passiert wenn|wenn|et si|what if)\b/.test(teile(text).join(" "))) return [];
+  const da = ideen(teile(klar(text))), je = new Map();
+  if (![...da.keys()].some((x) => !LEER.has(x))) return [];
+  for (const r of REGELN) {
+    if (r.id.startsWith("ma-") !== !!ma) continue;
+    const ja = r.soll.filter((s) => s.some((x) => da.has(x))), thema = ja.filter((s) => s.some((x) => da.has(x) && !LEER.has(x)));
+    if (!thema.length || ja.length / r.soll.length < 0.5) continue;
+    const p = thema.length * 2 + ja.length / r.soll.length + ja.length * 0.1 - (r.nie.some((x) => da.has(x)) ? 0.5 : 0);
+    if (!je.has(r.id) || je.get(r.id) < p) je.set(r.id, p);
+  }
+  return [...je].sort((a, b) => b[1] - a[1]).slice(0, max).map(([id]) => id);
+}
+
 // ------------------------------------------------------------ un ordre n'est pas une question
 const FRAGE_VERBEN = new Set(["wer", "was_fehlt", "zeig", "pruefe", "vergleiche", "erklaere", "such"]);
 const BEFEHL = new Set(Object.entries(VERBEN).filter(([id]) => !FRAGE_VERBEN.has(id)).flatMap(([, e]) => Object.values(e).flat()).map((w) => teile(w).join(" ")).filter((w) => w.length >= 4 && !w.includes(" ")));
+/** Des ordres de tous les jours que le livre des ordres ne connaît pas (encore) : jamais une question non plus. */
+for (const w of ["schick", "schicke", "sende", "sag", "sage", "schreib", "schreibe", "setz", "setze", "trag", "trage", "leg", "lege", "verschiebe", "losche", "buche", "erinnere", "drucke", "offne", "envoie", "send", "wyslij", "gonder", "trimite"]) BEFEHL.add(w);
 const KEIN_BEFEHL = new Set(["fragen", "plan", "demande", "record", "close", "report"]);   // aussi des noms : « Plan gegen Ist », « Fragen ohne Antwort »
 export function istAuftrag(text) {
   if (/\?\s*$/.test(String(text || ""))) return false;

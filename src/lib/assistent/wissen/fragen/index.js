@@ -12,7 +12,7 @@ import { berlinTag } from "../../../dates.js";
 import { zielFuerId } from "../../../smart/katalogZiel1214.js";
 import { SMART_KATALOG } from "../../../smart/katalog.js";
 import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
-import { erkennen } from "./erkennen.js";
+import { erkennen, naechste } from "./erkennen.js";
 import { LESER } from "./leser/index.js";
 import { txt, liste, zeitpunkt } from "./werkzeug.js";
 
@@ -103,4 +103,10 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   let a;
   try { a = L.leser(x); } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
   return huelle(a, stand || jetzt.toISOString());
+}
+
+/** Rien n'est sûr : les questions les plus proches, à toucher, seulement celles que ce profil peut poser ; aucune : null (le refus d'hier). */
+export function fragenVorschlaege(text, kontext) {
+  const ids = naechste(text, { ma: !(kontext && kontext.drole), max: 6 }).filter((id) => darfFrage(id, kontext)).slice(0, 3);
+  return ids.length ? ids.map((id) => ({ art: "frage", text: KATALOG.get(id).satz, ersetzen: KATALOG.get(id).satz })) : null;
 }
