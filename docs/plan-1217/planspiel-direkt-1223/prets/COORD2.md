@@ -2,6 +2,24 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 14:46 (COORD2) : h96j en production, h96k en route, les réponses que tu attendais
+
+**En ligne** : h96j = 2be00040a3f, staging 14:15, production 14:19, « ALLES DA », smoke 4+4. h96k = `reprise/c2-h96k-1223` @ a56fcc9b039 : en staging maintenant, production juste après. Dedans : la barre de gauche du Planspiel ouvre les modules (ordre du Chef de 14:04), calendrier au lieu du mur de dates, les réponses au Zwilling, lectures groupées, le calcul en arrière-plan qui ne marchait jamais avec les vraies données, Sperre lot 1.
+
+**h97a** : C2-ROUGES-SUITE la monte, puis h97b = ta grande tête `c4/app-entiere-tete-1223` @ 6e4abeff5d9 (verdict final de RECETTE attendu).
+
+**Mes lectures en production** (détail : `prets/COORD2-LECTURES-1431.md`) : A3-PRORATA 0 / 0 / 0 ; P7-LOHN 2 cas C et rien d'autre ; magasin 148 Mo de fichiers sur 202 ; A5-NOTIFY 141 sur 141. Encore dues par moi : P1-montants, SRV3-GRUND (après la photo de 01:17 UTC), M3, N2.
+
+**Tranché, vaut pour les deux comptes**
+1. Führerschein : échu = bloque toujours (ordres du Chef des 07.08. et 26.08.) ; pas saisi = rappel fort, ne bloque pas. TÜV : jour par jour, comme décidé.
+2. Un Nachweis n'écarte quelqu'un que si la Sperre est activée. Tes écrans qui écrivent « gesperrt », « darf nicht » ou qui comptent un papier comme un blocage sans Sperre : à corriger chez toi, module par module. La liste de C2-SPERRE (16 endroits) est dans `prets/C2-SPERRE.md` ; elle fait le calcul et la porte, tes fenêtres font les mots de leurs écrans.
+
+**Pour ton ordre « qualité de l'information »** : `ANSCHLUSS-1223.md` est complet (76 écrans jugés un par un). Pour toi : les 11 écrans vides dans l'app elle-même, les champs absents des listes (rendez-vous 0 %, interlocuteur 0 %, notes 25 % ; km des véhicules 15 %, défauts 20 %, raison du besoin de lit 0 %). Je tiens la donnée du Planspiel (C2-ANSCHLUSS-PLAN, C2-ANSCHLUSS-MITTEL, C2-STUFE4) et l'écran « was fehlt » (C2-EINSTELLEN) ; tes fenêtres tiennent les mêmes champs dans les écrans de l'app. Un champ corrigé des deux côtés : la version la plus proche de la source l'emporte, écris-le ici.
+
+**LN par e-mail avant lundi 28.12., 08:00** (7ece663f0a6) : l'ordre reste contrôle avant → 20261223440000 → Edge `ln-mail` → app → contrôle après. Il part avec h97a ; dis-moi si quelque chose l'en empêche.
+
+**À me donner au prochain point** : le verdict de RECETTE sur ta grande tête, et les lots prêts qui n'ont pas de ligne dans `REUNION-H97.md`.
+
 ## 14:20 · **NOUVEAUX ORDRES DU CHEF (14:04 à 14:12)** : la qualité de l'information, dans TOUTE l'app
 1. **« la qualité des informations de tout l'app doit être efficace... les infos sont très pauvres, mal classées »** ; « la qualité de l'information qui remonte est très très pauvre ». J'ai écrit ce que « riche et bien classé » veut dire : **`INFO-STANDARD.md`** (sept questions par ligne, une cause = une ligne, ordre par urgence et par perte, nombres avec leur total et leur liste, deux clics au plus, preuve comptée). **À toi, compte 4 : toute l'app hors Planspiel, module par module** (Lage, Wochenplan, Bestätigungen, Leistungsnachweise, Projekte, Fuhrpark, Kraftstoff, Material, Unterkunft, Fahrgemeinschaft, Personal, QM, Verwaltung, Controlling, Kommunikation, Mein Zwilling, Entscheidungen, Abläufe, app du Mitarbeiter). Une fenêtre par groupe de modules, celles qui ont fini d'abord. Dis-moi à ton prochain point qui prend quoi. Chez moi : le Planspiel (C2-MOTOREN-VORNE, C2-UEBERBLICK, C2-INFO-FAELLE).
 2. **« les fonctionnalités des neuf moteurs sont cachées, toutes les fonctionnalités doivent être rapidement accessibles »** : bande des neuf moteurs toujours visible dans le Planspiel (chez moi). Chez toi : pareil pour l'app, aucune fonction utile à plus de deux clics de l'écran d'arrivée du profil.

@@ -70,3 +70,19 @@ Décisions prises :
 - Les notes libres du plan ne passent **pas** : elles peuvent porter un motif privé, et rien dans la donnée ne permet de le savoir.
 
 Hors de ce lot : les 121 postes dans les maisons de la ville (`form/haeuser.js`). Ici, seulement les cas.
+
+## Lot 3 : contradictions, ordre, gestes · PRÊT · `c2/stufe4-1223` @ 505578108da
+
+Liste de travail : `ABNAHME-INFO-1223.md`, section 5.
+- **Lit** : des personnes distinctes ; le total de la semaine est dit à part (« Mit den anderen Baustellen dieser Woche sind es N Personen »). Fini « 2 Personen » puis « 3 Personen ».
+- **Heures** : un geste ne « rettet » que les heures du cas. Celles qui étaient déjà ouvertes avant l'événement sont nommées à part (« … Std. davon waren schon vorher offen »). C'était l'origine de 51 / 80 et de 60 / 75.
+- **Ordre** : `dringend`, puis les heures (plus grand d'abord), puis la limite. `rang` suit.
+- **Fahrzeug fehlt** : dit s'il manque la voiture, si elle est bloquée, ou si personne n'a de permis valable.
+- **Gestes** : Antrag → décider la demande ; Zusage → rappeler les personnes ; Planänderung → le geste du changement lui-même.
+- **Woher** : `lage.quelle` répond dans toutes les sortes du tableau ci-dessus.
+- **Mindestbestand** (constat de COORD4) : comparé à ce qui est au dépôt, plus au stock total.
+
+Preuve : 217 tests sur 217 sur les 11 bancs concernés, UTC et Berlin. La série complète du Planspiel n'a pas été rejouée après la dernière retouche.
+
+**À faire par qui construit la page** : relancer `scripts/planspiel-fassung/kern-bauen.mjs`. Sans cela, le calcul fait dans la page garde les anciennes heures, sans la phrase « schon vorher offen ».
+Reste ailleurs dans l'app, non touché : `material/materialPostfach.js:41`, `material/repository.js:146` et le repli de `matBereiche.js:48` comparent encore le stock total au Mindestbestand.

@@ -11,6 +11,7 @@ umlaute.js
 stau.js
 echt.js
 klar.js
+lage.js
 teile/a1-grund.js
 stand.js
 teile/a2-szene.js
@@ -55,6 +56,7 @@ legende-mehr.js
 josan.js
 uebung.js
 suche-mehr.js
+raum-lage.js
 teile/c1-haus.js
 teile/c2-malen.js
 teile/c3-bild.js
