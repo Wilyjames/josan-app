@@ -13,6 +13,7 @@ import { profilTagStil } from "./stil.js";
 import { useProfilQuellen } from "./quellen.js";
 import { tagKurz } from "./rechner.js";
 import { ansichtenVon } from "../../../lib/roles.js";
+import { listeAusApp } from "../../zwillingNeu/kern/teile.js";
 import { startFrageLegen } from "../../assistent/startFrage.js";
 
 const MAX_PUNKTE = 2;
@@ -24,6 +25,7 @@ function Zeile({ z, erste, onGehZu }) {
     <span className="pt-w">
       <b>{tt(z.wort)}</b>
       {z.punkte.slice(0, MAX_PUNKTE).map((p) => <span key={p} className="pt-leise">{p}</span>)}
+      {z.folge ? <span className="pt-leise">{tt(z.folge)}</span> : null}
       {mehr > 0 ? <span className="pt-leise">+{mehr} {tt("weitere")}</span> : null}
     </span>
     <span className="pt-n">{z.mindestens ? `${tt("mind.")} ` : ""}{z.zahl.toLocaleString("de-DE")}</span>
@@ -78,9 +80,15 @@ export function ProfilTagAnsicht({ t, onGehZu = null, onAuftrag = null }) {
   );
 }
 
+/** La liste commune (Z0) sur la file que la coque tient déjà ; aucune lecture. File pas lue : dit, jamais « rien ne t'attend ».
+ *  Les Fälle du Planspiel et les Abläufe, que la Lage ne lit pas, ne sont pas annoncés ici comme manquants. */
+function listeSicher(profil, jetzt) {
+  try { const l = listeAusApp(profil, { jetzt }); return { eintraege: l.eintraege, nichtGelesen: l.zahlen.offen === null ? ["Was jetzt bei dir liegt"] : [] }; } catch { return null; }
+}
+
 /** Dans la Lage : lit le cache, calcule, montre. `plan` : la porte de la coque qui rend le plan, les Stammdaten et les Anträge
  *  (celle du Vorausblick ; absente : ces lignes disent « nicht gelesen »). Le monde et le Kompass viennent de `lageFuer`. */
-export default function ProfilTag({ drole, lage, plan = null, radar, jetzt, onGehZu, liste = null }) {
+export default function ProfilTag({ drole, lage, plan = null, radar, jetzt, onGehZu }) {
   const q = useProfilQuellen({ profil: drole, an: true });
   const { weeks, sd, antraege } = (typeof plan === "function" && plan()) || {};
   const { welt, ketten, varianten } = lage.profilWelt || {};
@@ -88,10 +96,10 @@ export default function ProfilTag({ drole, lage, plan = null, radar, jetzt, onGe
   const minute = Math.floor(new Date(jetzt).getTime() / 6e4), offen = kompass && kompass.gelesen ? kompass.aufgaben.length : -1;
   const erlaubt = useMemo(() => ansichtenVon(drole), [drole]);
   const t = useMemo(() => profilTag(drole, { ...q, welt, weeks, sd, antraege, ketten, varianten, kompass, radar,
-    auftraege: auftraege && auftraege.gelesen ? auftraege.liste : null }, { jetzt: new Date(minute * 6e4), erlaubt, liste }),
+    auftraege: auftraege && auftraege.gelesen ? auftraege.liste : null }, { jetzt: new Date(minute * 6e4), erlaubt, liste: listeSicher(drole, minute * 6e4) }),
   // la coque refait `kompass`, `ketten`… à chaque rendu : on recalcule quand le monde, le plan ou le nombre de tâches change
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  [q, welt, weeks, sd, antraege, erlaubt, drole, minute, liste, radar && radar.score, offen, Array.isArray(ketten) ? ketten.length : -1, auftraege && auftraege.offen]);
+  [q, welt, weeks, sd, antraege, erlaubt, drole, minute, radar && radar.score, offen, Array.isArray(ketten) ? ketten.length : -1, auftraege && auftraege.offen]);
   const auftrag = onGehZu && erlaubt.includes("assistent") ? (satz) => { startFrageLegen(satz); onGehZu({ view: "assistent", anker: null }); } : null;
   return <ProfilTagAnsicht t={t} onGehZu={onGehZu} onAuftrag={auftrag} />;
 }

@@ -8,6 +8,8 @@
 // ============================================================
 import { naechsteSchichtenVon } from "../../../lib/homonymRestMaId.js";
 import { dayDate, isoDay, berlinTag } from "../../../lib/dates.js";
+import { bestaetigungsTorLesen } from "../../../lib/woche.js";
+import { wochenStatus } from "../../bestaetigung/logic.js";
 import { berlinStunde, ABEND_AB } from "./tag.js";
 import { plusTage } from "./rechner.js";
 
@@ -28,4 +30,23 @@ export function maAbend({ lage = null, data = null, person = null, jetzt = new D
   const b = lage && lage.bestaetigen;
   if (b && b.geaendert) tun.push({ id: "geaendert", text: "Geänderte Schicht neu bestätigen", zahl: b.geaendert });
   return { gelesen: true, tag, schichten, tun, kompassGelesen: !!(woche && woche.kompass && woche.kompass.gelesen) };
+}
+
+/** Ce qui a changé depuis sa confirmation, nommé (V5 §5, ligne 1) : les statuts que son plan montre
+ *  (`wochenStatus`) : « geaendert », ou confirmée avec une heure déplacée. Porte de confirmation pas chargée : `null`, jamais « rien n'a changé ». */
+export function maGeaendert({ data = null, person = null, jetzt = new Date(), tor = bestaetigungsTorLesen() } = {}) {
+  const name = txt(person && person.name);
+  if (!tor || !data || !Array.isArray(data.weeks) || !name) return null;
+  const karten = new Map();
+  const stand = (e) => {
+    if (e.wi == null) return null;
+    if (!karten.has(e.wi)) karten.set(e.wi, wochenStatus(data.weeks[e.wi], tor.conf || null, tor.conf2 || null));
+    const st = karten.get(e.wi).get(e.id);
+    if (!st) return null;
+    // Une heure déplacée ne périme plus la confirmation (ordre du Chef, 22.10) : elle est dite quand même.
+    return st.st === "geaendert" ? st : st.uhrzeitAlt ? { aenderungen: [{ feld: "Uhrzeit", alt: st.uhrzeitAlt, neu: st.uhrzeitNeu }] } : null;
+  };
+  const lesbar = (v) => txt(v).replace(/https?:\/\/\S+/g, "").trim() || "–";   // le lien de carte sort du cadre à 360
+  return naechsteSchichtenVon(data, name, txt(person.maId || person.id), jetzt).map((e) => ({ e, st: stand(e) })).filter((x) => x.st)
+    .map(({ e, st }) => ({ was: (st.aenderungen || []).map((a) => ({ feld: txt(a.feld), alt: lesbar(a.alt), neu: lesbar(a.neu) })), id: txt(e.id), tag: isoDay(dayDate(e.monday, e.tag)), baustelle: txt(e.baustelle), uhrzeit: txt(e.uhrzeit), treffpunkt: txt(e.tp) }));
 }

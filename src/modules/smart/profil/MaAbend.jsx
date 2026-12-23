@@ -2,7 +2,7 @@
 import { useInsertionEffect } from "react";
 import { tt } from "../../../i18n.js";
 import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";
-import { maAbend } from "./maAbend.js";
+import { maAbend, maGeaendert } from "./maAbend.js";
 import { profilTagStil } from "./stil.js";
 import { tagKurz } from "./rechner.js";
 
@@ -25,7 +25,22 @@ export function MaAbendAnsicht({ a, onPlan = null }) {
     </section>
   );
 }
+/** « Geändert seit deiner Bestätigung » : la Schicht, et ce qui a changé, avant → maintenant (la liste que Bestätigung garde). */
+export function MaGeaendertAnsicht({ l, onPlan = null }) {
+  useInsertionEffect(() => { profilTagStil(); }, []);
+  if (!l || !l.length) return null;
+  return (
+    <section className="pt" data-anker="profil.ma.geaendert" aria-labelledby="pt-mg-t">
+      <div className="pt-kopf"><h3 id="pt-mg-t">{tt("Geändert seit deiner Bestätigung")}</h3></div>
+      <ul>{l.slice(0, 5).map((s) => { const x = <span className="pt-w"><b>{[tagKurz(s.tag), s.uhrzeit || tt("ohne Uhrzeit"), s.baustelle].filter(Boolean).join(" · ")}</b>
+        {(s.was || []).map((w) => <span key={w.feld} className="pt-leise">{tt(w.feld)}: <s>{w.alt}</s> → <b>{w.neu}</b></span>)}</span>;
+        return <li key={s.id}>{onPlan ? <button type="button" className="pt-z pt-gelb" onClick={onPlan}>{x}</button> : <div className="pt-z pt-gelb">{x}</div>}</li>; })}
+        {l.length > 5 ? <li className="pt-leise">+{l.length - 5} {tt("weitere")}</li> : null}</ul>
+    </section>
+  );
+}
 export default function MaAbend({ lage, data, person, jetzt, onPlan }) {
   if (!zwillingEinsAn()) return null;
-  return <MaAbendAnsicht a={maAbend({ lage, data, person, jetzt: jetzt instanceof Date ? jetzt : new Date() })} onPlan={onPlan} />;
+  const zeit = jetzt instanceof Date ? jetzt : new Date();
+  return <><MaGeaendertAnsicht l={maGeaendert({ data, person, jetzt: zeit })} onPlan={onPlan} /><MaAbendAnsicht a={maAbend({ lage, data, person, jetzt: zeit })} onPlan={onPlan} /></>;
 }

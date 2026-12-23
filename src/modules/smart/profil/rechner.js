@@ -23,6 +23,10 @@ import { kapazitaetsBilanz, unterkunftStatus } from "../../unterkunft/logic.js";
 import { saldenListe, anfrageZeitpunkt } from "../../kraftstoff/logic.js";
 import { arbeitsliste } from "../../durchfuehrung/logic.js";
 import { offeneVorschlaege } from "../../statistik/logic.js";
+import { planBedarfWoche } from "../../material/wochenRueckblick.js";
+import { schichtBereitsFreigegeben, doppelbelegSignale } from "../../kraftstoff/logic.js";
+import { baustellenDerWoche, lektionenFuerLage } from "../../erfahrung/lageQuellen.js";
+import { lvCockpitStand } from "../../projekte/lvCockpit.js";
 import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -308,17 +312,69 @@ function nachtraegeWarten(k) {
   return { ...mehrzahl(k.projekte.nachtraege.filter((n) => n && !n.geloescht && txt(n.status) === "eingereicht").map((n) => satz(n.betreff)), "info") };
 }
 /** Le Los qui a le moins de reste : un pourcentage, aucun montant. */
+const losRest = (q) => satz(q.projekt, `Los ${q.los}`, q.restQuote < 0 ? "über dem Soll" : `noch ${Math.round(q.restQuote * 100)} % übrig`);
 function losKnapp(k) {
   const s = k.lvStand;
   if (s === undefined) return null;
   if (!s) return { zahl: 0, punkte: ["Kein Auftrag mit LV"], ton: "ok" };
   const q = s.knappster;
-  return { zahl: s.alarmLose, ton: s.ueber ? "rot" : s.alarmLose ? "gelb" : "ok", punkte: q ? [satz(q.projekt, `Los ${q.los}`, q.restQuote < 0 ? "über dem Soll" : `noch ${Math.round(q.restQuote * 100)} % übrig`)] : [] };
+  return { zahl: s.alarmLose, ton: s.ueber ? "rot" : s.alarmLose ? "gelb" : "ok", punkte: q ? [losRest(q)] : [] };
 }
 function kostenOffen(k) {
   const s = k.statistik;
   if (!s || !Array.isArray(s.alleKosten)) return null;
   return { zahl: offeneVorschlaege(s.alleKosten, s.zuordnungen), punkte: [], ton: offeneVorschlaege(s.alleKosten, s.zuordnungen) ? "gelb" : "ok" };
+}
+
+/** Soll contre Ist, Los par Los, le plus serré d'abord : la part qui reste, jamais un montant. Le calcul est celui de la tuile
+ *  « LV & Nachträge » (`lvCockpitStand`), Los par Los : le même pourcentage que « Lose knapp am Soll ». */
+function sollIst(k) {
+  const p = k.projekte;
+  if (!p || !Array.isArray(p.projekte)) return null;
+  const l = p.projekte.filter((x) => x && Array.isArray(x.lose)).flatMap((x) => x.lose.map((los) => lvCockpitStand({ ...p, projekte: [{ ...x, lose: [los] }] })))
+    .filter((s) => s && s.knappster).map((s) => s.knappster).sort((a, b) => a.restQuote - b.restQuote);
+  return { zahl: l.length, ton: l.length ? "info" : "ok", punkte: l.map(losRest) };
+}
+/** Les constats posés en Statistik et pas encore clos. */
+function befundeOffen(k, f) {
+  if (!Array.isArray(k.befunde)) return null;
+  const l = k.befunde.filter((b) => b && (b.status === "offen" || b.status === "in_arbeit")).sort((a, b) => (txt(a.frist) || "9").localeCompare(txt(b.frist) || "9"));
+  return { ...mehrzahl(l.map((b) => satz(b.titel, b.baustelle, b.frist ? `bis ${tagKurz(b.frist)}` : "")), "gelb"), ton: l.some((b) => txt(b.frist) && txt(b.frist).slice(0, 10) < f.heute) ? "rot" : l.length ? "gelb" : "ok" };
+}
+/** Le matériel que le Wochenplan de la semaine suivante demande déjà. */
+function materialNaechsteWoche(k, f) {
+  if (!Array.isArray(k.weeks)) return null;
+  const b = planBedarfWoche(k.weeks, plusTage(f.heute, 7));
+  return mehrzahl(b.zeilen.map((z) => satz(z.baustelle, z.positionen.slice(0, 3).map((p) => [p.menge, p.einheit, p.name].filter(Boolean).join(" ")).join(", "))), "info");
+}
+/** « Une Schicht, un Tankgeld » : une demande ouverte pour une Schicht qui a déjà son argent. */
+function tankDoppelt(k) {
+  const t = k.kraftstoff;
+  if (!t || !Array.isArray(t.anfragen)) return null;
+  return mehrzahl(t.anfragen.filter((a) => a && a.status === "eingereicht" && schichtBereitsFreigegeben(t.anfragen, a)).map((a) => satz(a.name, a.baustelle)), "rot");
+}
+/** Un Beleg reçu qui ressemble à un autre (la règle du Leitstand). Le montant ne sort pas. */
+function belegDoppelt(k) {
+  const t = k.kraftstoff;
+  if (!t || !Array.isArray(t.anfragen)) return null;
+  const mit = t.anfragen.filter((a) => a && a.beleg);
+  return mehrzahl(mit.filter((a) => a.status === "beleg_erhalten" && doppelbelegSignale(a.beleg, mit).length).map((a) => satz(a.name, a.baustelle)), "rot");
+}
+/** Candidats à un logement déjà inscrits, encore devant nous, sans décision. */
+function bettenKandidaten(k, f) {
+  const u = k.ukRoh;
+  if (!u || !Array.isArray(u.kandidaten) || !Array.isArray(u.entscheidungen)) return null;
+  const gleich = (a, b) => namensSchluessel(txt(a)) === namensSchluessel(txt(b));
+  const l = u.kandidaten.filter((c) => c && !c.entfernt && (!txt(c.bis) || c.bis >= f.heute)
+    && !u.entscheidungen.some((e) => e && !e.zurueckgenommen && gleich(e.baustelle, c.baustelle) && (c.mitarbeiterId && e.mitarbeiterId ? c.mitarbeiterId === e.mitarbeiterId : gleich(e.mitarbeiterName, c.mitarbeiterName))));
+  return mehrzahl(l.sort((a, b) => txt(a.von).localeCompare(txt(b.von))).map((c) => satz(c.mitarbeiterName, c.baustelle, c.von ? `ab ${tagKurz(c.von)}` : "")), "gelb");
+}
+/** Les leçons gardées qui valent pour les chantiers de la semaine regardée. */
+function lektionen(k, f) {
+  if (!Array.isArray(k.lehren) || !Array.isArray(k.weeks)) return null;
+  const woche = k.weeks.find((w) => w && w.monday && [0, 1, 2, 3, 4, 5, 6].some((i) => { const d = dayDate(w.monday, i); return d && isoDay(d) === f.tag; }));
+  const l = lektionenFuerLage(k.lehren, { baustellen: baustellenDerWoche(woche) }).filter((x) => x.stand === "treffen" && (k.profil !== "lnb" || x.bereich === "ln"));
+  return mehrzahl(l.map((x) => satz(x.baustelle, x.text)), "info");
 }
 
 // ---------- Smart ----------
@@ -347,5 +403,5 @@ export const RECHNER = Object.freeze({
   materialRaus, fahrzeugeFrei, protokollFehlt, fahrzeugDoppelt, bettenFrei, bettenWechsel,
   abfahrten, ohnePlatz, saldenOffen, tankEilig, antraegeOffen, neueLeute, doppelteNamen,
   aufgabenOhneZustaendige, heuteErledigt, nachtraegeOffen, nachtraegeWarten, losKnapp, kostenOffen,
-  kettenLaufen, variantenOffen, radar, appFehler,
+  kettenLaufen, variantenOffen, radar, appFehler, sollIst, befundeOffen, materialNaechsteWoche, tankDoppelt, belegDoppelt, bettenKandidaten, lektionen,
 });

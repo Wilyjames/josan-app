@@ -30,6 +30,14 @@ export function berlinStunde(jetzt) {
   return +new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", hourCycle: "h23" }).formatToParts(jetzt).find((x) => x.type === "hour").value;
 }
 
+/** Les échéances en trois marches (V5 §5, Verwaltung) : déjà passé, sept jours, plus tard. */
+function stufen(z, meine, k) {
+  if (!z.stufen) return [];
+  const heute = k.heute, sieben = plusTage(heute, 7), n = [0, 0, 0, 0];
+  for (const a of meine) { const d = berlinTag(a.frist || a.tag); n[!d ? 3 : d <= heute ? 0 : d <= sieben ? 1 : 2] += 1; }
+  return [["heute oder schon abgelaufen", n[0]], ["in 7 Tagen", n[1]], ["danach", n[2]], ["ohne Datum", n[3]]].filter((x) => x[1]).map(([w, x]) => `${x} ${w}`).join(" · ").split("\n").filter(Boolean);
+}
+
 /** Une ligne servie par la file : les tâches de CE profil, sinon le compte de la file entière (mêmes droits). */
 function ausRegeln(z, k, aktiv) {
   const regeln = z.regeln.filter((r) => aktiv.has(r));
@@ -38,7 +46,7 @@ function ausRegeln(z, k, aktiv) {
   if (!ko || !ko.gelesen) return null;
   const meine = L(ko.aufgaben).filter((a) => a && regeln.includes(txt(a.regel)));
   if (meine.length) {
-    const punkte = z.nurZahl ? [] : [...new Set(meine.map((a) => [a.person, a.baustelle, a.tag ? anzeigeTag(a.tag) : a.frist ? `bis ${anzeigeTag(a.frist)}` : ""].map(txt).filter(Boolean).join(" · ")).filter(Boolean))];
+    const punkte = z.nurZahl ? [] : [...stufen(z, meine, k), ...new Set(meine.map((a) => [a.person, a.baustelle, a.tag ? anzeigeTag(a.tag) : a.frist ? `bis ${anzeigeTag(a.frist)}` : ""].map(txt).filter(Boolean).join(" · ")).filter(Boolean))];
     const tons = meine.map((a) => SCHWERE[a.schwere] || "info");
     return { zahl: meine.reduce((s, a) => s + signalGewicht(a.anzahl), 0), punkte, ton: tons.sort((a, b) => TON[a] - TON[b])[0],
       mindestens: L(ko.stumm).some((x) => x && regeln.includes(txt(x.regel))),
@@ -59,7 +67,7 @@ export function zeileRechnen(z, k, f, erlaubt, aktiv = regelnAktiv()) {
   let r;
   try { r = z.regeln ? ausRegeln(z, k, aktiv) : RECHNER[z.rechner](k, f); } catch { r = null; }   // une source abîmée se dit « nicht gelesen »
   if (r === undefined) return null;
-  const basis = { id: z.id, wort: z.wort, ziel: z.sicht ? { view: z.sicht } : null, stand: !!z.stand };
+  const basis = { id: z.id, wort: z.wort, ziel: z.sicht ? { view: z.sicht } : null, stand: !!z.stand, ...(z.regeln ? { regeln: z.regeln } : {}) };
   if (r === null) return { ...basis, art: "nicht", zahl: null, punkte: [], ton: "info" };
   const offen = r.zahl > 0;
   return { ...basis, art: offen ? "offen" : "gut", zahl: r.zahl, punkte: r.punkte, ton: offen ? r.ton : "ok", ...(r.mindestens ? { mindestens: true } : {}), ...(r.fremd ? { fremd: r.fremd } : {}),
@@ -79,15 +87,20 @@ export function profilTag(profil, k, { jetzt = new Date(), erlaubt = null, liste
   const zeit = jetzt instanceof Date ? jetzt : new Date(jetzt);
   const heute = berlinTag(zeit), abend = berlinStunde(zeit) >= ABEND_AB;
   const f = { heute, tag: abend ? plusTage(heute, 1) : heute, jetzt: zeit };
-  const welt = { ...k, profil }, aktiv = regelnAktiv();
+  const welt = { ...k, profil, heute }, aktiv = regelnAktiv();
   const rechne = (l) => l.map((z) => zeileRechnen(z, welt, f, erlaubt, aktiv)).filter(Boolean);
   const alle = rechne(abend ? fiche.abend : fiche.morgen);
   // L'ordre du §5 décide entre égaux ; ce qui est rouge passe devant, ce qui n'est qu'un état vient après.
   const rang = (z) => (z.art === "offen" && !z.stand ? TON[z.ton] : z.art === "offen" ? 4 : z.art === "gut" ? 5 : 6);
   const zeilen = alle.map((z, i) => [z, i]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(([z]) => z);
   const gemeinsam = L(liste && liste.eintraege);
+  // La première chose de la liste commune : si une ligne de la fiche raconte déjà ce sujet, cette ligne passe devant et
+  // porte sa conséquence et son endroit exact ; sinon la chose a sa propre ligne. Jamais deux fois.
+  const g0 = gemeinsam[0] || null;
+  const treffer = g0 && g0.regel ? zeilen.findIndex((z) => z.art === "offen" && z.regeln && z.regeln.includes(g0.regel)) : -1;
+  if (treffer >= 0) { const [z] = zeilen.splice(treffer, 1); zeilen.unshift({ ...z, folge: txt(g0.folge) || null, ...(g0.ziel && g0.ziel.view ? { ziel: g0.ziel } : {}) }); }
   const erste = zeilen.find((z) => z.art === "offen" && !z.stand) || null;
-  const zuerst = gemeinsam.length
+  const zuerst = g0 && treffer < 0
     ? { id: gemeinsam[0].id, was: gemeinsam[0].was, wo: gemeinsam[0].wo, wann: gemeinsam[0].wann, folge: gemeinsam[0].folge, ziel: gemeinsam[0].ziel, ton: gemeinsam[0].dringend ? "rot" : "gelb" }
     : null;
   const bericht = abendBericht(k.auftraege === undefined ? null : k.auftraege, null, { jetzt: zeit.toISOString() });
