@@ -26,7 +26,7 @@ const eindeutig = (l) => [...new Set(l)]
  *   Ein gehaltenes Haus (BAU[x].fehlt/seit, EINZEL.luecke, sakraSeit) zeigt seinen letzten guten Stand, sagt was fehlt und nennt die Uhr DIESER Lesung.
  * @returns {{ D1: object, KENN: object, DINGE: object[][] }}  KENN: Kennung der App → [[Haus, Raum, Ding], …] ; DINGE[i]: die Objekte der App hinter dem Ding i, je Haus (für die Handgriffe: gesten/form.js)
  */
-export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, sakraSeit = null, heute, verdeckt = () => false }) {
+export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, sakraSeit = null, sakraFehlt = null, heute, verdeckt = () => false }) {
   const modell = (h) => { const m = h === 'sakra' ? SAKRA && SAKRA.sakra : h === 'unterkunft' ? SAKRA && SAKRA.unterkunft : (BAU[PROFIL[h] || h] || {}).m; return m && m.achse ? m : null }
   // refus ≠ panne (C2-KONZEPT-RECHTE) : l'app n'ouvre pas ce bâtiment à ce profil. Il reste debout, fermé, et le dit ; il n'est jamais « nicht gelesen ».
   const zu = (h) => { const b = BAU[PROFIL[h] || h] || BAU[h]; return !modell(h) && !!b && b.art === 'verweigert' }
@@ -63,7 +63,7 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   const dinge = (m, h) => zimmer(m, h, true).map((r) => r.d)
 
   /* Was ein Haus nicht neu lesen konnte: [Wörter, Uhr seiner letzten Lesung] */
-  const halt = (h) => { if (h === 'sakra' || h === 'unterkunft') return { fehlt: sakraSeit ? [HAUS_LISTE[h].n] : [], seit: sakraSeit }; const b = BAU[PROFIL[h] || h] || {}; return { fehlt: L(b.fehlt), seit: b.seit ?? null, ohne: L(b.ohne) } }
+  const halt = (h) => { if (h === 'sakra' || h === 'unterkunft') return { fehlt: sakraSeit ? L(sakraFehlt) : [], seit: sakraSeit }; const b = BAU[PROFIL[h] || h] || {}; return { fehlt: L(b.fehlt), seit: b.seit ?? null, ohne: L(b.ohne) } }
   // vor der Antwort des Hauses, nicht darunter: Erst wissen, dass die Zahl von vorhin ist, dann lesen. Was dieses Profil nicht sehen darf, wird nicht genannt
   const haltSatz = (l, h) => { if (!l || l.seit == null) return ''; const w = l.fehlt.filter((x) => !verdeckt(x, h)); return `${w.length ? `${w.join(', ')}: nicht gelesen, ` : ''}${standSatz(l.seit)}. ` }
 

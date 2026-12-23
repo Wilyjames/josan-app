@@ -3,7 +3,7 @@ import { montagVon } from '../kontext.js'
 import { adresse } from '../kommt/rechnen.js'
 import { szeneVon } from '../kommt/szene.js'
 export const teil = {
-  name: 'szenarien', braucht: ['EIN', 'SZERG'], liefert: ['SZENARIEN'], tabellen: [],
+  name: 'szenarien', behaelt: true, braucht: ['EIN', 'SZERG'], liefert: ['SZENARIEN'], tabellen: [],
   async rechne(K) {
     const Z = await import('../../../v2/kern/zeit.js'), wo = ({ schicht, ...y }) => ({ ...y, objekt: schicht ? adresse(schicht, { Z, montagVon, montag: K.montag }) : null })
     const szenarien = Object.values(K.SZERG).map((x) => szeneVon(x.r)).map((x) => ({ ...x, schritte: x.schritte.map(wo) }))

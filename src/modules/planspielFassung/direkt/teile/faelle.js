@@ -42,7 +42,7 @@ export function ordnenFaelle(liste, { da, traeger = new Map(), de = (x) => x }) 
 }
 const teilListe = (x) => (Array.isArray(x) ? { faelle: x, nichtGelesen: [] } : { faelle: L(x && x.faelle), nichtGelesen: L(x && x.nichtGelesen) })
 export const teil = {
-  name: 'faelle', braucht: ['FAELLE_A', 'FAELLE_B', 'FW', 'BAU', 'ABL'], liefert: ['FAELLE'], tabellen: [],
+  name: 'faelle', behaelt: true, braucht: ['FAELLE_A', 'FAELLE_B', 'FW', 'BAU', 'ABL'], liefert: ['FAELLE'], tabellen: [],
   async rechne(K) {
     const a = teilListe(K.FAELLE_A), b = teilListe(K.FAELLE_B)
     const da = new Set(Object.values(K.BAU).flatMap((x) => L(((x && x.m) || {}).objekte).map((o) => o.id))), traeger = new Map(L(K.ABL.punkte).filter((p) => p.traeger).map((p) => [p.id, p.traeger]))

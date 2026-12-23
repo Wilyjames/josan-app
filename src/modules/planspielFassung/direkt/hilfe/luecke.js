@@ -18,9 +18,9 @@ export const worteFuer = (keys) => [...new Set(keys.map(wortFuer))]
 
 const alsTabelle = (k) => 'app_state#' + k, nennt = (liste, k) => liste.some((x) => trifft(x, alsTabelle(k)) || trifft(alsTabelle(k), x))
 export const istGlocke = (k) => nennt(GLOCKE, k)
-const BEKANNT = Object.values(HAENGT_AN).flat()
+let bekannt = null; const alleKeys = () => (bekannt ||= Object.values(HAENGT_AN).flat())   // au premier usage : lauf.js importe ce fichier, et orte.js importe lauf.js
 /** Les clés tombées qui retiennent CE lieu ; la cloche n'en retient aucun ici (teile/glocke.js). */
-export const fallenFuer = (ort, keys) => keys.filter((k) => !istGlocke(k) && (!HAENGT_AN[ort] || !nennt(BEKANNT, k) || nennt(HAENGT_AN[ort], k)))
+export const fallenFuer = (ort, keys) => keys.filter((k) => !istGlocke(k) && (!HAENGT_AN[ort] || !nennt(alleKeys(), k) || nennt(HAENGT_AN[ort], k)))
 
 /**
  * Ce que montre un lieu dont ces clés sont tombées. `davor` : sa réponse d'avant, `am` : quand elle a été lue ; `gilt` : même jour, même profil.

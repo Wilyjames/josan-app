@@ -108,7 +108,7 @@ describe('der Rest der Kette', () => {
   })
   it('das Haus der Seite: Uhr und Namen stehen im Haus, ein Verbot bleibt ein Verbot', () => {
     const m = (o = []) => ({ frage: 'F?', antwort: 'A.', achse: { stufen: [{ id: 's', name: 'R', text: '', leer: 'Leer.' }] }, objekte: o, inhalte: [] }), BAU = { 'profil/einsatzleiter': { art: 'innen', m: m() }, fuhrpark: { art: 'innen', m: m(), fehlt: ['Tankanfragen'], seit: J }, kraftstoff: { art: 'fehler', m: null, fehlt: ['Tankanfragen'] } }
-    const w = { BAU, EINZEL: { bs: { a: m() }, ma: {}, luecke: { bs: { fehlt: ['Tankanfragen'], seit: J } } }, STAMM: { baustellen: [{ id: 'a', name: 'Bau A' }], mitarbeiter: [] }, SAKRA: { sakra: m(), unterkunft: m() }, sakraSeit: J, heute: '2026-01-05' }, { D1 } = haeuserForm(w)
+    const w = { BAU, EINZEL: { bs: { a: m() }, ma: {}, luecke: { bs: { fehlt: ['Tankanfragen'], seit: J } } }, STAMM: { baustellen: [{ id: 'a', name: 'Bau A' }], mitarbeiter: [] }, SAKRA: { sakra: m(), unterkunft: m() }, sakraSeit: J, sakraFehlt: ['Unterkunft'], heute: '2026-01-05' }, { D1 } = haeuserForm(w)
     expect(D1.h.fuhrpark).toMatchObject({ a: 'Tankanfragen: nicht gelesen, Stand von 10:00 Uhr. A.', ng: ['Tankanfragen'] }); expect(D1.h.kraftstoff).toMatchObject({ fehlt: 1, ng: ['Tankanfragen: nicht gelesen'] })
     expect(D1.bs[0].a).toBe('Tankanfragen: nicht gelesen, Stand von 10:00 Uhr. A.'); expect(D1.h.unterkunft).toMatchObject({ a: 'Unterkunft: nicht gelesen, Stand von 10:00 Uhr. A.', ng: ['Unterkunft'] }); expect(D1.h.einsatzleitung.x).toEqual([])
     expect(haeuserForm({ ...w, verdeckt: (t) => t === 'Tankanfragen' }).D1.h.fuhrpark).toMatchObject({ a: 'Stand von 10:00 Uhr. A.', ng: [], x: ['Tankanfragen: für dein Profil nicht sichtbar.'] })

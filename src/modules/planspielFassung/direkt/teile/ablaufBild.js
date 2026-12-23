@@ -4,7 +4,7 @@
 import { innenLeser } from '../hilfe/innenLauf.js'
 import { ablaeufeBauen, folgenListe, uuidTeil } from '../ablaufBauen.js'
 export const teil = {
-  name: 'ablaufBild', braucht: ['ABL', 'KH', 'Q', 'I', 'IQ'], liefert: ['ABLAEUFE', 'KHN'],
+  name: 'ablaufBild', behaelt: true, braucht: ['ABL', 'KH', 'Q', 'I', 'IQ'], liefert: ['ABLAEUFE', 'KHN'],
   tabellen: ['app_config', 'zwilling_ablauf_stufe', 'fahrzeuge', 'fahrzeug_zuordnungen', 'fuhrpark_kv_eintraege'],
   async rechne(K) {
     const [{ nameVon }, LR, E, V8, auto, signale] = await Promise.all([import('../../../planspiel1215/host/plan1222/profile/daten.js'), import('../../../../lib/vernetzung/leserRpc.js'), import('../../../../lib/vernetzung/ereignisse.gen.js'), import('../../../../lib/vernetzung/luecken.gen.js'), import('../../../../lib/vernetzung/autoMax.gen.json'), import('../ablaufSignale.gen.json')]), { klarName } = await import('../../../planspiel1215/host/plan1222/heute/worte.js'), { verlaufAkteur } = await import('../../../../lib/akteurKarte.js')

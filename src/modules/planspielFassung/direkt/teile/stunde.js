@@ -55,7 +55,7 @@ import { NICHT_SICHTBAR } from '../rechte.js'
 export const stundenBestaetigt = (einsaetze, opt) => schichtenAus(einsaetze, opt).flatMap((s) => s.leute).reduce((n, l) => n + (l.bestaetigt === false ? 0 : l.minuten), 0) / 60
 
 export const teil = {
-  name: 'stunde', braucht: ['Q', 'STUNDE', 'CONF2', 'WA', 'BAU', 'FILES'], gern: ['PROFIL15', 'MOTTEIL2', 'LNGELD', 'LEIT'], liefert: ['STUNDEOUT'],
+  name: 'stunde', behaelt: true, braucht: ['Q', 'STUNDE', 'CONF2', 'WA', 'BAU', 'FILES'], gern: ['PROFIL15', 'MOTTEIL2', 'LNGELD', 'LEIT'], liefert: ['STUNDEOUT'],
   tabellen: ['uhr'],   // le jour et la semaine ; plan, confirmations, Durchführung, LN passent par Q, STUNDE et BAU
   async rechne(K) {
     const [B, EF, D, W, LO, { DROLE_LABEL }] = await Promise.all([import('../../../planspiel1215/host/plan1222/stunde/stand.js'), import('../../../../lib/einFenster1222.js'), import('../../../planspiel1215/host/plan1222/profile/daten.js'),
