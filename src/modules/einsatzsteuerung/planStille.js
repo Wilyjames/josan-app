@@ -73,7 +73,9 @@ export function zuweisungAvise(einsaetze, { wi = 0 } = {}) {
   // suit les Kästen, pas les dates. « Le premier Einsatz » est le premier JOUR
   // (puis le Kasten, puis la ligne) : sans ce tri, un homme planifié vendredi
   // au Kasten 0 et lundi au Kasten 1 était envoyé au vendredi.
-  const ordnung = (a, b) => ((Number(a.tag) || 0) - (Number(b.tag) || 0))
+  // Deux Schichten le MÊME jour : la plus tôt d'abord (repris de a/l-audit-mix-1111 d2c7aba6e78) ; sans heure lisible, en dernier.
+  const beginn = (e) => { const m = /(\d{1,2})\s*[:.hH]\s*(\d{2})?/.exec(String(e.uhrzeit ?? "")); return m ? +m[1] * 60 + +(m[2] || 0) : 1441; };
+  const ordnung = (a, b) => ((Number(a.tag) || 0) - (Number(b.tag) || 0)) || (beginn(a) - beginn(b))
     || ((Number(a.block) || 0) - (Number(b.block) || 0)) || ((Number(a.pi) || 0) - (Number(b.pi) || 0));
   return [...je.values()].map((ungeordnet) => {
     const alle = [...ungeordnet].sort(ordnung);
