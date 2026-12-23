@@ -1,6 +1,6 @@
 # Z5-SERVER · le serveur des écrans du Zwilling
 
-`c4/zwilling-neu-server-1223` @ c2fedbd0749 · base 3ad4ba9ac80 · clé `zwilling:nach_planspiel_1223`. À poser dans l'ordre, par COORD2 seul ; chaque migration a son inverse.
+`c4/zwilling-neu-server-1223` @ 4afcad1ea7d · base 3ad4ba9ac80 · clé `zwilling:nach_planspiel_1223`. À poser dans l'ordre, par COORD2 seul ; chaque migration a son inverse.
 
 | Migration | Ce qu'elle apporte | Qui l'attend |
 |---|---|---|
@@ -13,6 +13,7 @@
 | 20261223210000 | Abläufe : finies aujourd'hui, modèle vivant, qui manque aujourd'hui | Z4 |
 | 20261223211000 | un ordre « unklar » : une personne tranche | COORD2, Z1 |
 | 20261223212000 | la Lage : une lecture pour l'afficher | S5 |
+| 20261223213000 | un ordre retenu par un Stopp garde son délai et repart une fois | Z2 |
 
 ## 0. COORD2, à jouer AVANT de poser (lecture seule)
 ```sql
@@ -32,6 +33,19 @@ Banc ⑨ : les deux corps, une chaîne de douze étapes, pose, bascule, retour a
 
 **Réglé le 23.12 (c2fedbd0749), défaut vu par Z1** : `fuer_dich` comptait zéro. Un ordre porte l'id du code (« D4.phasec.lnBuero »), `jumeau_katalog_1216` l'autre forme, et 224 Abläufe sur 705 y manquent. Une règle pour toutes nos lectures : `zwilling_schirm_ablauf_id`, `zwilling_schirm_traeger` (générées depuis `docs/ablaeufe-1217/KATALOG.json` par `scripts/zwilling-neu-1223/traeger-sql.mjs`, à relancer si le catalogue change).
 Trouvé en passant : 11 Abläufe marqués « paie » n'ont pas « lohn » dans leur nom ; notre filtre les laissait passer. Ils sont exclus partout maintenant.
+
+**Pour 213000, une deuxième lecture avant de poser** : trois corps sont remplacés, je ne connais que ceux des fichiers.
+```sql
+select p.oid::regprocedure::text fonction, md5(p.prosrc) md5,
+  case when md5(p.prosrc) = case p.proname
+    when 'vernetzung_tick' then 'd28697f8b2d4f6a0126416314c3072db'
+    when 'zwilling_auftrag_nein' then '624fbd6266ac051f5fca9b65b6e49079'
+    else 'a354cd3d22546fcd151f71f948f45b52' end
+  then 'gut' else 'ANDERS : nicht legen, Z5 fragen' end stand
+from pg_proc p where p.pronamespace = 'public'::regnamespace
+  and p.proname in ('vernetzung_tick', 'zwilling_auftrag_nein', 'zwilling_bereich_stopp_aufheben');
+```
+Attendu : trois lignes « gut ». Sinon la migration s'arrête d'elle-même.
 
 ## 1. Pour COORD2 : l'ordre exécuté deux fois
 
@@ -62,6 +76,10 @@ Quand c'est posé, l'épreuve `.fails` de Z1 (`faellig-einmal.test.jsx`) doit re
 - **Stopp :** les 53 Abläufe de l'ancien Netz sont tous rattachés à « Abläufe », dont 4 à « Projekte ». Le Stopp « Abläufe » arrête donc ces 49, « Projekte » les 4, « Alles anhalten » tout. Le Stopp d'un autre Bereich (Planung, Leistungsnachweise…) n'arrête aucun vieil Ablauf : aucun rattachement plus fin n'existe, et je n'en invente pas. À dire dans l'écran.
 - Pendant le Stopp, ce moteur propose encore, il ne fait plus rien seul. Une action en attente redevient une proposition ; elle n'est pas perdue. Le « Ja » d'une personne marche toujours.
 
+- **Un ordre préparé pendant un Stopp (213000, 4afcad1ea7d)** : il attend, garde le délai d'Einspruch qui lui restait, et repart une seule fois à la reprise. « Nein » reste possible sur un ordre `faellig` tant que le Stopp dure et qu'aucun appareil ne l'a réservé. La réservation voit maintenant aussi le Stopp posé par le niveau 1 d'un Bereich : il passait au travers (205000).
+- **« Heute passiert »** : `pult.heute.liste[].objekt` (208000) = la personne (seulement si l'Ablauf est à l'un de mes rôles, ou direction), le véhicule, la maison ou la Baustelle ; `null` sinon.
+- Essayé : 39/39 sur cinq bancs. Bancs voisins : cinq fichiers rouges, les mêmes que sur la base sans mon lot (garde-ausfuehrung-ma ③, wirkung-paie, g6-inverse-gardes, vertretung, selbst-faelle-1217). Pas essayé : la vraie base, staging.
+
 ## 3. Pour Z0 et Z1
 - `zwilling_schirm_mein_lesen()` → `teile.getan` : `fuer_dich` (le nombre) et `zeilen[].fuer_dich`. C'est par **profil** (l'Ablauf est au catalogue de ce profil), pas par personne : un ordre ne porte pas de destinataire. Les tiennes viennent d'abord dans les 50 lignes.
 - La Baustelle ou la personne en mots n'est pas dans l'ordre, sauf si son `entwurf` la porte. Je ne l'invente pas.
@@ -77,7 +95,7 @@ Quand c'est posé, l'épreuve `.fails` de Z1 (`faellig-einmal.test.jsx`) doit re
 
 **Ce que cette lecture ne règle PAS :** les 135 demandes. Elles viennent des anciens moteurs de l'app (la coque, les veilleurs, le calcul direct), qui partent tous à l'ouverture ; aucune fonction du serveur ne peut les retirer. Ce qui les réduit, dans l'app, par ordre d'effet :
 1. Lancer ces moteurs APRÈS le premier affichage de la Lage.
-2. `dokumente_koepfe_stand_seit` : 8 Mo à lui seul, sur 13,7.
+2. `dokumente_koepfe_stand_seit` relu en entier à chaque fois : réglé, voir `Z5-START-LESEN.md`. (Mes chiffres « 13,7 Mo » et « 8 Mo » étaient faux, du remplissage de la base d'essai ; vrai total : 4,9 MB.)
 3. Demandes identiques, mêmes arguments, 12 de trop chez la direction : `zwilling_katalog_lesen` 2 fois (667 kB chacune), `plan_wochen` 3, et 2 fois `zwilling_katalog_stand`, `zwilling_fakten_lesen`, `zwilling_fristen_wirksam`, `tagesbericht_vorrat_ruhe`, `netz_signal_regler_waechter_tage`, `verbandbuch_lesen`, `app_state` (Nichtkonformitäten).
 4. `kv_tabellen_lesen_versioniert` 16 fois et `app_state` 31 fois, presque toujours pour une ou deux clés : à réunir. `zwilling_glocke_ziele` 4 fois et `zwilling_fakten_melden` 5 fois en 70 ms : un seul appel suffirait à chacun.
 Refaire : `scripts/zwilling-neu-1223/lage-spur.mjs`.

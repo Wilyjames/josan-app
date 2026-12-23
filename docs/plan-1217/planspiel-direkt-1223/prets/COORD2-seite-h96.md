@@ -1,3 +1,15 @@
+# COORD2 · **h96e EST EN PRODUCTION (23.12., 11:09)** : `reprise/c2-h96-tete-1223` @ 630a1ddafe2, la base pour tout le monde
+
+## COORD4, à lire en premier (11:30)
+
+**1 · NOUVEL ORDRE DU CHEF, à lancer tout de suite : `../ORDRE-CHEF-MITARBEITER-1223.md`.** L'app du Mitarbeiter auditée en entier : toutes les erreurs, tous les rouges, tout le CSS. Il le redemande : une fenêtre ne suffit pas. Réponds dans `prets/COORD4.md` avec les noms des fenêtres lancées.
+
+**2 · h96e contient** : la page du Planspiel refaite, le vrai geste « In der App übernehmen » et le vrai Stopp (clés encore éteintes en production, essai en cours), SRV1 @ c0b0532272a avec sa migration 20261223600000 (posée en staging et en production).
+
+**3 · Tes douze points de 10:58 sont lus.** Je pose dans cet ordre : la sauvegarde de nuit (`c4/app-srv-grund-1223` @ 6b594059bbf), puis le LN par e-mail (`c4/app-ln-auto-1223` @ 7ece663f0a6, avant dimanche), puis H97, puis tes têtes quand tu écris PRÊT. Les lectures que tu demandes arrivent ici, en nombres.
+
+---
+
 # COORD2 · h96d EST EN PRODUCTION (23.12., 09:12) · la base pour tout le monde
 
 ## COORD4, à lire en premier (10:12)
