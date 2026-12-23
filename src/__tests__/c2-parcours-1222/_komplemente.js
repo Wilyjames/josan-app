@@ -93,6 +93,12 @@ export const MA3_PROFIL = Object.freeze([
   Object.freeze(["Diese Seite erklären", "Ersteinrichtung ansehen (erste Anmeldung)"]),
 ]);
 
+/** C2-ROLLEN16 (23.12) : l'alerte « Nachweis » mène à un écran du menu — une ligne d'App.jsx, retirée mot pour mot. */
+const ROLLEN16_APP = Object.freeze([
+  Object.freeze(["qq.ausDokument&&ansichtenVon(drole).includes(\"dokumente\")?\"dokumente\":\"stamm\"", "qq.ausDokument?\"dokumente\":\"stamm\""]),
+  Object.freeze(["   /* C2-ROLLEN16 23.12. : wer die Dokumente nicht öffnen darf (Einsatzleitung), kommt zur Person in den Stammdaten */", ""]),
+]);
+
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle) {
   let s = quelle;
@@ -101,7 +107,7 @@ export function vorParcours(pfad, quelle) {
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? MA3_APP : pfad === "src/modules/ma-profil/ProfilMaquette.jsx" ? MA3_PROFIL : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...MA3_APP, ...ROLLEN16_APP] : pfad === "src/modules/ma-profil/ProfilMaquette.jsx" ? MA3_PROFIL : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément MA-3 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);

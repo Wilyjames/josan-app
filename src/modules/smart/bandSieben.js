@@ -127,11 +127,13 @@ export function bandSiebenSaetze(profil, view, welt, opt = {}) {
     const weg = k.aufgaben.filter((a) => a && dimensionVonRegel(a.regel).id === dim
       && !(a.aktion && txt(a.aktion.view) === v));
     if (!weg.length) continue;
-    const erst = weg[0];
+    // C2-ROLLEN16 (23.12) : « Erledigen » n'ouvre qu'un écran du menu (Material allait à « TÜV & Wartung », fermé pour lui).
+    const offenFuer = (a) => !!(a.aktion && a.aktion.view && (!erlaubt.length || erlaubt.includes(txt(a.aktion.view))));
+    const erst = weg.find(offenFuer) || weg[0];
     aus.push(satz(dim, {
       anzahl: weg.length,
       namen: [txt(erst.baustelle), txt(erst.person)],
-      aktion: erst.aktion && erst.aktion.view ? erst.aktion : ziel(dim),
+      aktion: offenFuer(erst) ? erst.aktion : ziel(dim),
       schwere: weg.some((a) => a.schwere === "rot") ? "rot" : (weg.some((a) => a.schwere === "orange") ? "orange" : "info"),
     }));
   }
