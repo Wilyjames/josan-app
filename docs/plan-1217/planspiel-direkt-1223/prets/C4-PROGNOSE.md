@@ -1,5 +1,5 @@
 FINI · Bauer `kom` + prévisions datées · c4/direkt-prognose-1223 @ 8d844b828b0 · égalité 3/3 · 12 à 31 ms (base du banc)
-FINI · Bauer `zeit` (`Z_zeit`) + page · c4/direkt-zeit-1223 @ 83ca54f44f9 (= essai h96 @ 214a755a86f + mon lot) · 15 profils et tous les mondes rejoués : 0 montant interdit
+FINI · Bauer `zeit` (`Z_zeit`) + page · c4/direkt-zeit-1223 @ eaec4779e1e (= essai h96 @ 31d3d7ef1dd + mon lot) · 15 profils et tous les mondes rejoués : 0 montant interdit
 
 ## Bauer `zeit` → Z_zeit : FINI
 - Code : `direkt/bauer/zeit.js` + `direkt/form/zeit.js`. **Migration à poser avant** : `20261222188200_planspiel_zeit_lesen_1223.sql` (lecture seule, droits du compte, inverse fourni). Sans elle, `zeit` est « nicht gelesen ».
@@ -11,8 +11,10 @@ FINI · Bauer `zeit` (`Z_zeit`) + page · c4/direkt-zeit-1223 @ 83ca54f44f9 (= e
 - **Page** (bus, `seite/kommt.js` et `teile/b10-voraus.js`) : supporte chaque série absente. Bâtie dans cinq états (sans `zeit`, plein, vide, tout refusé, sans plan ni carburant), à 1440 et 390 : aucun « undefined », aucune erreur, rien ne déborde. **À rebâtir par C4-PLAN-WIRTSCHAFT.**
 - **À relire par K12** : `direkt/ohneBetraege.js`, une ligne de plus dans `fuerProfil`. Les montants des demandes sont des nombres nus dans une liste, le filtre ne pouvait pas les reconnaître : `zeit.tank` part à `null` sans droit au Tankgeld.
 - **Pour l'hôte (COORD2)** : `STUECKE` (`host/protokoll.js:26`) ne contient pas `zeit` : si sa lecture échoue plus tard, la page perd la dernière valeur au lieu de la garder. Pas changé.
+- **49810da596f est déjà dans l'essai ; il manque eaec4779e1e** : une ligne, `zeit` nomme ses clés sous leurs deux noms (`magasin`, règle de K3).
 - Environ 0,3 s sur le banc. Pas essayé : la vraie base, le bloc dans l'app montée.
-- **Test rouge, pas de moi** : `host/__tests__/host.test.js:119`, déjà rouge sur 276cd27d700 seul : il attend que le profil `ad` ne voie pas les montants.
+- Tests de `planspielFassung` : 834 verts en UTC (31d3d7ef1dd), 831 en heure de Berlin (739fd6004e3). `rechte.test.js:30` (C2-KONZEPT-RECHTE) a été rouge une fois pendant que le banc chargeait la machine, puis vert trois fois de suite, seul : pas reproduit, cause non établie.
+- ESLint : rien dans mes fichiers ; 4 erreurs ailleurs (`einstieg/Direkt.jsx:14`, `laden.js:26, 36, 39`), à l'hôte.
 
 ## 1. Bauer `kom` → Z_kom
 - `direkt/bauer/kom.js` ; égal au script d'origine (joué tel quel dans le test) sur trois mondes inventés : semaine courante, nuit du Nouvel An (KW 53), été.
@@ -73,19 +75,19 @@ La chaîne entière produit les entrées ; les scripts d'origine du bus lisent e
 - `r1-welten.mjs` de K8 garde son nom ; le mien s'appelle maintenant `r1-schreibprobe.mjs`.
 
 ## Gardien de la chaîne (tenu à jour) · état du 23.12.2026, essai h96
-**Verdict : essai h96 @ 214a755a86f + `zeit` (83ca54f44f9) : aucun montant interdit ne sort vers la page (15 profils sur 15 en sortie 0), aucun échec avec des données.**
+**Verdict : essai h96 @ 31d3d7ef1dd + `zeit` (eaec4779e1e) : aucun montant interdit ne sort vers la page (15 profils sur 15 en sortie 0), aucun échec avec des données.**
 Outil : `scripts/planspiel-direkt-1223/kette-waechter.mjs` (c4/direkt-zeit-1223), à jouer dans la réunion. Arbre : l'essai et mon lot, aucun conflit.
 
 | Monde (direction) | Finis | Un passage |
 |---|---|---|
-| Semaine courante | 76/76 | 27,6 s, puis 18,4 et 17,9 s |
-| Nouvel An | 76/76 | 22,4 s |
-| Sans plan | 76/76 | 17,4 s |
-| Aucun véhicule | 76/76 | 25,2 s |
+| Semaine courante | 76/76 | 25,9 s, puis 18,4 et 18,0 s |
+| Nouvel An | 76/76 | 24,9 s |
+| Sans plan | 76/76 | 18,6 s |
+| Aucun véhicule | 76/76 | 24,1 s |
 | Base sans données | 31 finis, 5 en échec, 40 non lancés | 8,7 s |
 
-- Aucune valeur malade. Droits vérifiés à chaque passage. Durées du banc, deux essais à la fois. Lectures d'un passage : 422 au premier, 386 ensuite.
-- **Les plus lents** : 1er passage `szenen` 5,5 s, `bau` 4,4 s, `quellen` 3,7 s ; ensuite `szenen` 5,0 à 5,5 s, `bau` 2,6 à 2,7 s, `quellen` 1,2 s.
+- Aucune valeur malade. Droits vérifiés à chaque passage. Durées du banc, deux essais à la fois. Lectures d'un passage : 422 au premier, 387 ensuite.
+- **Les plus lents** : 1er passage `szenen` 4,8 s, `bau` 4,1 s, `quellen` 3,9 s ; ensuite `szenen` 5,1 à 5,3 s, `bau` 2,6 à 2,7 s, `quellen` 1,2 s.
 - **Profils** : `chefin` et `master` 76 finis ; les 13 autres 74 finis et 2 « für dein Profil nicht sichtbar » (`einst_pult`, `netzv`).
 - **Base sans données** : les cinq échecs disent « nicht gelesen » : `appstand`, `woche` (C2-PLAN-QUELLEN), `einzel` (C2-PS-INTERIEURS-3), `vergangen` (C2-LUECKEN-A), `lnGeld` (K2).
 
