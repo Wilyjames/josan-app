@@ -26,9 +26,9 @@ button.abn-karte{cursor:pointer}
 .abn-weg i{flex:1 1 0;border-radius:1rem;background:var(--linie-stark,var(--linie))}
 .abn-weg i[data-s=fertig]{background:var(--st-ok)}
 .abn-weg i[data-s=jetzt]{background:var(--tinte)}
-.abn-knopf{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.5rem 1rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.75rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:650;line-height:1.2;text-align:center;cursor:pointer}
-.abn-knopf[data-art=prim]{border-color:var(--akzent);background:var(--akzent);color:var(--auf-akzent)}
-.abn-knopf[data-art=text]{align-self:flex-start;border-color:transparent;background:transparent;color:var(--akzent-tx);padding-inline:0}
+.abn .abn-knopf{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.5rem 1rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.75rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:650;line-height:1.2;text-align:center;cursor:pointer}
+.abn .abn-knopf[data-art=prim]{border-color:var(--akzent);background:var(--akzent);color:var(--auf-akzent)}
+.abn .abn-knopf[data-art=text]{align-self:flex-start;border-color:transparent;background:transparent;color:var(--akzent-tx);padding-inline:0}
 .abn button:focus-visible,.abn input:focus-visible,.abn textarea:focus-visible{outline:.125rem solid var(--fokus);outline-offset:.125rem}
 .abn-knopf:disabled{opacity:.55;cursor:default}
 .abn-reihe{display:flex;flex-wrap:wrap;gap:.5rem}
