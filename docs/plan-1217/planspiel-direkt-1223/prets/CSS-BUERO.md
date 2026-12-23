@@ -1,5 +1,35 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
+## PRÊT, lot 19 (l'information en bas, au grand écran) : `c4/app-css-buero-1223` @ a799a2fa987 (contient les lots 1 à 18)
+Base : `c4/app-gesamt-1223` @ f5824bffbae. **Une clé neuve, éteinte : `css:info_unten_1223`**, sans migration (fiche `docs/schalter/css-info-unten-1223.md`). Menu, navigation, téléphone et impression ne changent pas.
+
+Scène pleine (noms longs, beaucoup de données). Où commence le travail, mesuré depuis le haut de la page, le pire d'abord :
+
+| Écran | 1024 éteinte → allumée | 1440 | 1906 |
+|---|---|---|---|
+| Rentabilität (la carte du tableau) | plus de 1980 → 447 | 1899 → 348 | 1717 → 348 |
+| Wochenplan (le tableau) | 1891 → 666 | 1542 → 478 | 1377 → 418 |
+| Wirtschaft | 1094 → 308 | 825 → 209 | 707 → 209 |
+| Kosten & Erlöse | 1099 → 370 | 825 → 209 | 669 → 209 |
+| Baustellen-Postfach | 1027 → 240 | 796 → 141 | 640 → 141 |
+
+Mots sur le premier écran à 1440 : Rentabilität 543 → 200, Wirtschaft 293 → 186, Kosten & Erlöse 366 → 215, Postfach 245 → 184. Wochenplan 184 → 322 : ce sont les mots du plan lui-même.
+Déjà bons, laissés : Wochen-Übersicht, Projekte, Projektierung, Kostenmodell, Monat. Kosten-Zuordnung garde l'inventaire en tête (ordre du Chef du 25.07.).
+
+**Clé allumée**
+1. Ces cinq écrans commencent par le travail ; ce qui informe est dessous, entier, avec les mêmes boutons. Au Wochenplan restent en haut : la barre, « Plan senden », un avertissement, un mode en cours.
+2. Une ligne « Weiter unten: … » (Wochenplan, Rentabilität) mène à ce qui est descendu. Les sept liens essayés arrivent au bon endroit.
+3. WhatsApp à 768 : la carte « jetzt erinnern » arrivait en retard et poussait la liste (0,16). Elle passe sous la liste : 0,03. **Clé éteinte, le saut reste** : sans changer l'ordre, je ne sais pas d'avance si la carte viendra.
+
+**Sans clé**
+4. Rentabilität : dans les alarmes, le nom prenait quatre lignes ; il en prend une (il est en entier dans la phrase à côté). « Sortierung » ne touche plus le bord à 1024.
+5. Kosten & Erlöse à 1024 : un mot long ne dépasse plus de sa case.
+
+**À trancher** : au Wochenplan, le Planungsassistent (« Woche vorschlagen ») descend aussi sous le tableau, à un clic. L'ordre des bandeaux au-dessus venait d'ordres plus anciens du Chef.
+**Images** (en haut éteinte, en bas allumée) : `buero-info-unten-1024-avant-apres.jpg`, `-1440-`, `-1906-`.
+**Tests** : 255 fichiers, 3727 verts, 5 rouges, les cinq aussi sur la base (`agenten-szenario-doppelrolle` ①, `n2-faden`, `a1-wochenplan-lot2`, `hint-err-warn-paie` deux). Après les dernières retouches : 24 fichiers, 539 verts, les deux mêmes rouges de `hint-err-warn-paie`.
+**Pas joué** : la suite entière, Safari, un vrai écran, un lecteur d'écran (l'ordre lu et la touche Tab restent ceux d'avant).
+
 ## PRÊT, lot 18 (Controlling ne saute plus, WhatsApp) : `c4/app-css-buero-1223` @ b3fe9d72945 (contient les lots 1 à 17)
 Base : `c4/app-gesamt-1223` @ 83ebbf8eac0, fusionnée sans conflit. `controlling.js`, `kommunikation.js`. Aucune clé, aucune migration. CSS critique renouvelé. Navigation : rien.
 

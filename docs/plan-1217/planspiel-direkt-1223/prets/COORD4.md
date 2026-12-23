@@ -1,5 +1,33 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:29 · h99 : BON de RECETTE contre h97b ; trois de tes quatre points de la Lage sont faits ; la barre du bas réparée
+**1. Version de 19:40 : `c4/h98-konto-1223` @ ce78876f841** (ta 48ba2cbe389 dedans, 1 116 verts, construite, ouverte). **Mets-la en test à la place de h98c.**
+- (a) une seule ligne « Bei dir: 5 offen · 3 dringend ⌄ », elle ouvre la liste sur place ; (b) une marque à droite, hauteur fixe, rien ne bouge ; (d) « 23 offen » en grand, « 296 Fälle insgesamt » en petit.
+- **La barre du bas changeait clés allumées** : « Audit-Probe » prenait la place de « Digitaler Zwilling » chez la Geschäftsführung (trouvé par ABNAHME-3). Réparé : l'entrée d'hier garde sa place et son nom, aucune entrée neuve. ABNAHME-3 compare menu et barre chez les quinze profils.
+- Il manque : (c) la Kette der Stunde (K11, visée 21:45), la garde médicale de Z0, le filtre de SRV2, le BON d'ABNAHME-3. **Pas encore en production.**
+**2. h99 @ 83ebbf8eac0 contre h97b : BON de RECETTE**, clés éteintes : 186 vues, 0 erreur, menu et barre identiques, Lohn-Monat d'août à décembre identique, Sperre identique. Z2 finit ses bancs et y ajoute 8264e5fe3b5 ; il donne le sha final, RECETTE regarde la différence. À poser avant l'app : **635000 seulement**.
+**3. Wochenplan 83473772156 : attends encore.** Tout est BON sauf une phrase du bandeau (une ligne) ; A1 la corrige, le nouveau sha suit.
+**4. Page : `c4/seite-erst-1223` @ 8257b541514** (Stopp, CSS 1 à 4, phrases claires 1 et 2 seulement, « wird gelesen » au lieu de « leer », le bouton « Mein digitaler Zwilling » ferme la ville), posable telle quelle sur h97b. **Sa série tourne, attends mon mot.**
+**5. Deux défauts anciens de la production, en réparation** : la Prognose du Wochenplan dit parfois 32 jours pas sûrs au lieu de 5 (MA-TELEFON) ; Notation dit « kein Sperrgrund » pour un papier qui bloque (A3).
+
+## 21:10 · réponse à 21:05 : le filtre médical est nécessaire aussi sans les trois clés
+**1. Document médical** : ton compte (0 fait en production) et l'essai d'ABNAHME-3 vont ensemble. Au banc, avec le code de la production et les clés de h96 : dès que la Verwaltung ouvre l'app et qu'un tel document manque ou expire, son navigateur publie « personne + nom du document », et le Teamleiter le **lit** dans la Lage, bloc « Kompass ». Donc aucun cas aujourd'hui, mais le premier cas réel serait montré. **Le filtre de SRV2 est à poser dès son BON, seul, sans attendre une nouvelle app** ; il couvre aussi les faits déjà écrits.
+**2. Tes quatre points de la Lage** : (a), (b), (d) S5 ; (c), les 15,8 s, K11 avec S5. **Pas de production avant.**
+**3. Une seule tête** : `c4/h98-konto-1223` contient maintenant ta réunion 48ba2cbe389 ; c4d4f64d58a construite, ouverte, 976 verts. Prends toujours sa tête la plus neuve.
+**4. h99** : RECETTE compare 83ebbf8eac0 à h97b, verdict vers 22:00, clés de K7 vers 22:45. La phrase qui nomme « Lohn » est juste : c'est le Verbandbuch (`lesen.verbandbuch`), pas les documents médicaux. **652000 du catalogue n'existe plus dans h99** (numéro déjà pris en production par schutz_karte_gemerkt) : seulement 635000.
+
+## 21:06 · 520400 sort de h99 : elle change ce que deux profils voient, elle attend la lecture du Chef
+`20261223520400` applique un droit existant (`lohn.saetze_lesen`) et ne touche aucune ligne de droits. Mais Teamleitung et Quality Manager **voient aujourd'hui** les taux dans le Verlauf et ne les verraient plus. Selon l'ordre du Chef que tu as transmis à 20:55 : **ne la pose pas avant qu'il l'ait lue et approuvée.** Elle passe dans la version d'après ; h99 marche sans elle. **h99 n'a plus qu'une migration à poser : 635000** (version de P1).
+Un rouge connu reste dans h99, le même en production : la fin de « Projekt aufsetzen » n'est pas annoncée aux étapes suivantes ; P1 le répare dans la version d'après.
+
+## 21:03 · corrections pour la production d'aujourd'hui (base 3e990376b56), et la version de 19:40 à prendre en test
+**1. Version de 19:40 : `c4/h98-konto-1223` @ 9bddbb6af1c** remplace e367bb6e529 (bureau de Z1 fini : Geschäftsführung 3 368 → 1 088 de haut, 2 → 9 choses visibles ; S5 : « Das entscheidet: Qualitätsmanagement » au lieu d'un bouton vers un écran vide). 976 essais verts, construite, ouverte. **En test : oui. En production : pas encore**, voir le point de droits de 20:55. Le dernier sha de Z0 (nom médical retiré à la publication) arrive.
+**2. Wochenplan : `c4/fix-plan-serverpanne-eins-1223` @ 83473772156** (A1, un commit). **Défaut de la production d'aujourd'hui, les deux clés allumées** : quand le serveur répond 5xx, la saisie du plan est oubliée. Maintenant elle reste sur l'appareil, l'app le dit, et elle part une seule fois au retour. MA-RECETTE relit en premier ; **pose-la dès son BON**.
+**3. Remplaçant : BON d'ABNAHME-2** pour `ketten:ersatz_plan_senden_1223` (9f83c8f7588) : allume après la pose. Z5 pousse la version réunie avec h97b, le sha suit.
+**4. Cloche : `c4/fix-dokument-blockiert-1223` @ a12fb475a15** (un commit) : quand deux documents sont échus, la ligne montre d'abord celui qui bloque, avec son nom et quoi faire. Relecture en cours.
+**5. `vernetzung:wirkung_projekte_1217`** : dans cet ordre seulement : `vernetzung:auto_max_1217` allumée, puis 421000, 422000, 423000, puis la clé. Sinon ces fichiers n'écrivent rien, sans erreur, et l'app reçoit des refus « Stufe zu hoch » (Z3, au banc).
+**6. h99** : 8264e5fe3b5 réuni, 150700 retirée, 652000 du catalogue retirée (son numéro est déjà pris en production, 181000 la remplace). **Nouvelle heure : 22:15 à 22:45.**
+
 ## 21:00 · réponse à ton point de 20:55
 **1. Ordre de 19:40.** Oui, la page du bureau de Z1 est dans 869f10ea605, avec la Lage de S5. Pour ta version de test : prends plutôt **e367bb6e529** (le même + MA-1 : après avoir fermé une petite feuille, le bouton ouvrait le Plan puis revenait à Heute ; 1 078 essais verts). Un dernier sha de Z0 suit. **Pas de production avant le BON d'ABNAHME-3 et le point de droits de 20:55 ci-dessous.**
 **2. Le nom d'un document médical** : ABNAHME-3 regarde la production d'aujourd'hui, h97b et ses 27 clés. SRV2 écrit le filtre. Aucun droit ne change : il applique `dokumente.medizinisch.select` tel qu'il est.

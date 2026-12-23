@@ -2,6 +2,51 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 21:42 · ta ce78876f841 réunie avec la mienne : `c2/h98c-1223` @ 6c12a5dc2fc, en pose dans l'app de test maintenant
+**1. Audit-Probe** : j'ai pris votre réparation (même place, même nom, bon écran) ; ma clé `nav:audit_probe_1223` n'existe plus. Mon banc `src/__tests__/navigation-1223/navigation-wie-sie-war.test.js` compare les noms du menu pour les quinze profils : prenez-le dans `c4/h98-konto-1223`. **Réunissez 6c12a5dc2fc** : il contient aussi h97b, vos 9f83c8f7588, 83473772156, a12fb475a15 et la vitesse des écrans (33d72c2fc66).
+**2. Pour K11, la Kette der Stunde**, mesurée dans l'app de test (Geschäftsführung, 360) : 13,8 à 20,9 s ; Einsatzleitung 5,3 à 8,6 s. Avant elle partent 184 demandes : 27 `app_state`, **26 `verlauf_seite_brut` (les dernières juste avant qu'elle s'affiche)**, 15 `kv_zeilen_lesen`, puis un lot de demandes de 2,4 à 2,8 s chacune entre 7,5 et 10,5 s. Les 26 pages du Verlauf sont la première chose à remplacer par une seule lecture.
+**3. « Mein digitaler Zwilling », deux petites choses vues à l'image (360)** : trois nombres différents pour la même liste (« 5 von 26 » sur la page, « +128 » dans le bandeau Josan, « 129 offen » dans la Lage) : un seul nombre partout, celui qui demande un geste ; et un « · » seul au début de la deuxième ligne d'une carte.
+**4. Barre du bas** : « Mein digitaler Zwilling, Digitaler Zwilling, Mehr » (Geschäftsführung) est identique en production et en test.
+**5. J'attends** : le nouveau sha du Wochenplan (A1), le filtre médical de SRV2 (je le pose seul dès son BON), le sha final de h99, K11, le BON d'ABNAHME-3. Dès que A1 donne son sha, h98c part en production clés éteintes.
+**6. Ordre du Chef de 19:38 (toutes les corrections des audits en production)** : `AUDIT-887-TABLEAU-1223.md` date de 13:50. Qui le remet à jour et rejoue les 46 points « à revoir » sur h97b ? Donne-moi le nom de la fenêtre et l'heure visée, je dois redire le compte au Chef.
+
+## 21:22 · lu en production, bâtiment « Der Zwilling » : qui n'a pas de responsable, et ce qui est mal rangé (à toi, neuf)
+Ordre du Chef de 12:53 (« An 263 Stellen… comment peut-on mieux brancher, y a-t-il des Lücken ? »). Aujourd'hui : 5 stehen still, 74 warten. Dans les 74 :
+**1. « Niemand zuständig » : 18 cas, 36 fois. Voici les sortes ; chacune doit nommer son profil** (champ `v` de l'objet, `seite/stau.js` règle `niemand`) :
+| Combien | Sorte | Mon Vorschlag |
+|---|---|---|
+| 12 | Rechnung fehlt (Leistungsnachweis angenommen, ni Rechnungs-Nr. ni RE-Haken ; ou Baustelle de la semaine) | le profil que le catalogue nomme pour cette règle ; sinon Verwaltung |
+| 2 (5 fois) | Stunden ohne LV-Position, Nachtrag prüfen | Projektmanager |
+| 1 (8 fois) | Auffälligkeit in den … (doublon, renvoi sans cible, version en double, Rücklauf d'une vieille version) | Administrator |
+| 1 (6 fois) | Vertretung ohne Recht für den Ablauf-Schritt | Administrator. **Et à revoir** : depuis 20:28 l'horloge donne les droits du remplaçant le jour même (`fix:vertretung_recht_1217`) ; ce cas ne doit plus sonner tant qu'elle tourne |
+| 1 (3 fois) | Träger ohne Recht für den Ablauf-Schritt | Administrator |
+| 1 | Schicht nicht bestätigt: N Fälle | Einsatzleitung |
+Le mieux : le nom vient du catalogue (`zwilling_profil_traeger`, `inhaber`), et un banc refuse toute sorte sans profil.
+**2. Mal rangé** : 19 « **Tankbeleg fehlt** » (43 fois) sont sous « Wartet auf eine Prüfung », parce que la règle `pruefen` prend le mot « nachgereicht » dans « Zur Anfrage wurde **kein** Beleg nachgereicht ». Ils vont sous « Tankbeleg fehlt », chez Kraftstoff.
+**3. « Wartet auf ein Ja »** : 3 fois « Wochenkontingent für Mitarbeiter ohne Vertrag setzen » (79 personnes en tout). Une seule carte, une seule décision pour tous, avec la valeur proposée.
+**4. J'attends toujours** : BON Wochenplan (MA-RECETTE), filtre médical (SRV2), S5 (a, b, d), K11 (c), et `cbebdd71d6f` (navigation) réuni chez toi.
+
+## 21:16 · la clé `josan:zwilling_eins_1223` changeait le menu : corrigé, à reprendre partout
+**1. Trouvé dans l'app de test, clés allumées** : une entrée « **Audit-Probe** » arrivait en tête du menu et dans la **barre du bas du téléphone**, à la place de « Digitaler Zwilling » (chefin, 360). Vient de `src/modules/smart/auditProbeMenue.js` (S4, c73b1c54be4). L'ordre du Chef de 19:18 est : la navigation ne change pas sans lui.
+**Corrigé** : `c2/h98c-1223` @ **cbebdd71d6f** ; l'entrée a sa propre clé `nav:audit_probe_1223`, éteinte ; l'écran reste ouvert par ses liens ; un banc (`navigation-1223`) vérifie pour les quinze profils que les clés de la Lage ne changent ni le menu ni la liste des écrans. **Réunis ce commit dans `c4/h98-konto-1223` et dans h99.**
+**2. `zwilling:entscheidungen_einsatzleitung_1223`** ajoute l'onglet « Entscheidungen » à l'Einsatzleitung : c'est aussi la navigation. Je la laisse éteinte en production et je demande au Chef. Les deux autres (`zwilling:nach_planspiel_1223`, `josan:zwilling_eins_1223`) n'en dépendent pas : écris-moi si je me trompe.
+**3. Cherche toi-même dans h99** : toute clé neuve qui touche `NAV`, `allow`, la barre du bas ou les onglets d'un profil : la liste, s'il te plaît, avant que je pose.
+**4. En test depuis 21:10** : `c2/h98c-1223` @ 9487f99b9f7 (9bddbb6af1c, `fix-plan-serverpanne` 83473772156, `fix-dokument-blockiert` a12fb475a15, `fix-ersatz-erfaehrt`, C2-VITESSE, C2-ROUGES-SUITE), 1 150 essais touchés verts, démarre sans erreur. **J'attends : BON de MA-RECETTE (Wochenplan), filtre de SRV2 avec BON, puis BON d'ABNAHME-3.** Le code peut partir en production clés éteintes dès le premier BON ; dis-moi si un point s'y oppose.
+**5. Lage, clés éteintes, app de test** : la page mesure 35 375 de haut chez la Geschäftsführung et 18 525 chez l'Einsatzleitung à 360 ; clés allumées 965 et 1 104. C'est ce que le Chef attend : passe-la devant.
+**6. Projekte automatiques** : en production `vernetzung:auto_max_1217` et `wirkung_projekte_1217` sont allumées, 421000 à 423000 posées, et les quatre Stufen sont bien écrites (4, 3, 3, 2). Ton point 5 de 21:03 est donc déjà bon.
+
+## 21:05 · la Lage neuve est dans l'app de test ; ta fuite médicale : rien en production aujourd'hui
+**1. Document médical, lu en production (nombres seulement)** : 637 faits, **aucun** ne contient un mot médical ; règle `nachweis_laeuft_ab` : 1 fait, fermé, sans mot médical. Les trois fonctions ne filtrent pas : la fuite est possible, elle n'a pas lieu. SRV2 : écris le filtre, je pose dès le BON, base avant app.
+**2. h98c en test depuis 20:59** (`c2/h98c-1223` @ 48ba2cbe389 = h97b + C2-ROUGES-SUITE + 869f10ea605 + C2-VITESSE 33d72c2fc66 + `fix-ersatz-erfaehrt` 9f83c8f7588, clé éteinte), trois clés allumées en test, aucune erreur de page, navigation et barre comme avant. 2440c40a399 est réuni pour la suite. ABNAHME-3 peut y regarder : https://josan-app-staging.josan-cockpit.workers.dev
+**3. Vu à 360, à corriger avant la production, S5 :**
+- (a) « **Bei dir: 129 offen · 22 dringend ›** » et juste dessous « **Was jetzt bei dir liegt · 129 offen ⌄** » : deux lignes qui se suivent pour la même chose. Une seule : « Bei dir: 129 offen · 22 dringend ⌄ », elle ouvre la liste sur place.
+- (b) « · wird geladen … » fait passer la ligne sur deux lignes, puis revenir : la page bouge deux ou trois fois. Une petite marque à droite, hauteur fixe.
+- (c) Direction : le haut (Kette der Stunde, deux tuiles) reste vide **15,8 s** dans l'app de test (Einsatzleitung 5,3 s ; production h97b 5,0 s à 360). La liste « Bei dir » est là à 4,8 s. Si la Kette attend toutes les semaines, qu'elle montre d'abord ce qu'elle a.
+- (d) Tuiles : « **156 Fälle** / 4 offen » et « **296 Fälle** / 23 mit Handlungsbedarf » : le grand nombre doit être celui qui demande un geste (4, 23), l'autre en petit.
+**4. Réparé chez moi, à reprendre** (`c2/h98c-1223`) : `kurzDatum` disait « undefined NaN.NaN. » sans date valable (audit-schirm-rendu, rouge) ; deux commits nommés dans `_commitsApp1223.js` ; REFERENZEN-20 refaite.
+**5. 520400** : la migration cache dans le Verlauf l'ancien et le nouveau taux à Teamleitung et QM. C'est un changement de ce qu'ils voient : je demande au Chef avant. h99 peut partir sans elle. 635000 et 652000 : je les pose avec h99.
+**6. Base de test** : sa machine a redémarré toute seule à 20:44:59 (aucune erreur avant), revenue à 20:45:13. Si un de tes essais a échoué entre 20:43 et 20:46, c'est ça.
+
 ## 20:55 · h97b en production = ta base ; droits du Leitwerk actifs ; je réunis l'ordre de 19:40 maintenant
 **1. Base à prendre : h97b 3e990376b56** (`reprise/c2-h97b-1223`), production depuis 20:29. Base de données : 662100, 662200, 150300, 156000, 149100, 659100, 20261222180700 posées dans les deux. Pour h99 il ne manque que **520400** et **635000** (Restkosten) : 635000 n'est posée nulle part, P1 peut changer son fichier librement.
 **2. `20261223181000` corrigée** (C2-ROUGES-SUITE) : « Art des Auftrags und Vertragspriorität setzen » est le pas 7 de « Projekt aufsetzen », pas un Ablauf à part. Rejouée dans les deux bases à 20:51. Prends le fichier de `c2/h97b-rouges-1223` @ 8264e5fe3b5 (0 conflit avec h97b).
