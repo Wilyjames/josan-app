@@ -1,3 +1,33 @@
+PRÊT · **onze corrections d'avant h96** (les miennes, celles de W1 et de W3) · une seule branche : c2/direkt-maisons-1223 @ 6041fa850c6 · contient h96 @ 77d1bd000a4, innen-w1 @ 12e5fd91f56, innen-w3 @ acf99b9d371
+M1 vert · M2 vert · M4 vert pour 14 profils sur 14 (Mitarbeiter n'a pas de ville : pas de verdict) · suite UTC et Berlin : 7790 verts, 5 rouges, **les 5 mêmes sur h96 @ 77d1bd000a4 sans mes commits** · base réelle : pas vérifiée (pas d'accès d'ici) · rien de regardé à l'écran, données seulement
+
+| N° | Avant | Maintenant |
+|---|---|---|
+| 1 | l'heure n'était pas suivie (M2) | `uhr` dans `tabellen` de `sakra`, **et de `bau` et `einzel`** (fichiers d'autres fenêtres : sans eux M2 reste rouge) ; l'heure vient de `K.uhr`, plus de la machine |
+| 2 | Unterkunft : « 7 Personen … », pièces vides | « Wer heute untergebracht ist, ist für dein Profil nicht sichtbar. », et chaque pièce vide nomme ce qui n'est pas visible ou pas lu |
+| 3 | Material chez la Verwaltung : « Hier wartet nichts » | « Lager: für dein Profil nicht sichtbar. Bei PSA und Kleidung ist nichts offen » |
+| 4 | Material manque, Einsatzleitung verte | Schicht orange, « Material nicht bereit: … », pièce Bereitstellung, chez Materialwirtschaft |
+| 5 | Nachweis expiré : Lage 7, maisons 4 | la porte de planification de l'app (`maPlanbar`), au jour de la Schicht. Au banc à 10:00 : Einsatzleitung et Wochenplan 7 et 7, 150 Std. dans les deux |
+| 6 | « ohne Fahrt » 3 contre 13 | une règle (`fahrtRegel1223.js`) : une Schicht compte dès qu'une personne présente n'a ni Fahrt ni Auto. 3 = 3 avec les statuts que l'app écrit, 13 = 13 avec le banc tel quel |
+| 7 | « Nichts zu tun. » sur du rouge | « Dran ist: Einsatzleitung. Dein Profil hat hier keinen Handgriff. » |
+| 8 | « Abgelehnt, ohne Begründung. » alors que la raison est cachée | « Abgelehnt. Den Grund zeigt dein Profil nicht. » |
+| 9 | Verwaltung : 2 blocages, l'app 1 | 1 ; l'autre est orange, « für die Schichten dieser Woche nicht verlangt », sans heures en jeu |
+| 10 | QM chez la Verwaltung : « Keine neue Abweichung » | « Abweichungen: Du siehst nur einen Teil. Hier kann mehr offen sein. » (cause : sans le droit de les traiter, l'app ne montre que les siennes) |
+| 11 | personne « Dran » | Baustellen-Hinweis : Einsatzleitung ; autre Meldung sans destinataire : « wer die Meldung bekommen hat ». Direction : 0 chose ouverte sans « Dran » dans les 24 maisons |
+
+**À savoir**
+- N° 7 : la phrase demandée était « Für dich nichts zu tun, dran ist … ». L'épreuve M4 cherche les mots « nichts zu tun » et resterait rouge ; j'ai changé la phrase, pas l'épreuve.
+- N° 5 : l'Einsatzleiter n'a pas le droit de lire les Nachweise. Il lit donc « Nachweise der Personen: nicht gelesen », et ses Schichten restent jugées sur le reste. Lui dire « gilt nicht » demande une décision sur les droits (question de K9, ouverte). Le nom du document n'est jamais dit : un Nachweis sans nom à côté d'un autre nommé dirait qu'il est médical.
+- N° 6 : la maison Fahrgemeinschaft sautait aussi une Baustelle absente des Stammdaten, et comptait deux Kästen du même lieu pour un. Corrigé. Le Profil (`teile/profil.js:96`) reste à C2-PLAN-PROFILE.
+- Restent hors de cette liste : 1 à 3 phrases du haut muettes par profil (Finanzen, Kommunikation, Verwaltung, QM, Administrator : M3, `seite/echt.js`), et 2 à 4 pièces par profil qui montrent moins de choses que la direction sans un mot.
+
+**Rejouer** : `proben.mjs M1|M2|M4 <clés> <bus> [profil]` (dossier `scripts/planspiel-direkt-wege-1223`, repris de C4-ABNAHME-3) ; `npx vitest run src/modules/planspiel1215/host/__tests__/maisons-corrections-1223.test.js` (15).
+
+**Pour C2-ROUGES-SUITE** : prendre c2/direkt-maisons-1223 @ 6041fa850c6 à la place de sakra, innen-w1 et innen-w3 (tout est dedans, h96 @ 77d1bd000a4 aussi). Les 5 rouges de h96 : `flux-lesen` ⑤, `flux-sinn` ⑧, `planspiel-flux` ⑦ (ancien texte de `spaet.js`), `ablaeufe-v2-1216` ① et ③ (fichier généré à refaire avec `rassembler.mjs`).
+
+---
+## Avant : ligne 22 et réserve R3
+
 PRÊT · Teil `sakra` · c2/direkt-sakra-1223 @ 93c7b7b9c83 · égalité : maison Sakra identique, Unterkunft 5/5 décisions · 1 900 ms
 FINI · contrôle maison par maison, 2 : 18 chiffres sur 18 égaux à l'écran (base inventée) · suite UTC et Berlin : 7040 verts, 5 rouges, les 5 déjà rouges sur la base 339836e4ede
 
