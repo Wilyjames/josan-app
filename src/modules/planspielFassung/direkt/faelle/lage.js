@@ -10,11 +10,11 @@
 import { FUNKTIONS_KATALOG } from '../../../../lib/funktionen.js'
 import { berlin } from '../kontext.js'
 import { treffpunktTeile } from '../../../../lib/treffpunkt.js'
+import { AU, KONTAKT_DARF, PRIVAT, nurName } from '../../../../lib/planAuskunft1223.js'
 import { L, isoAusDe, komma, mz, slug, tagPlus } from './hilfe.js'
 
 /** Le profil de l'app, comme un humain le nomme. */
 export const WER = Object.freeze({ einsatzleiter: 'Einsatzleitung', fuhrpark: 'Fuhrpark', verwaltung: 'Verwaltung', lnb: 'Leistungsnachweis-Büro', unterkunft: 'Unterkunft', material: 'Materiallager', mitarbeiter: 'die Person selbst', teamleiter: 'Teamleitung', projektmanager: 'Projektleitung', master: 'Administrator', lohn: 'Lohnbüro', kraftstoff: 'Kraftstoff-Büro', fahrgemeinschaft: 'Fahrgemeinschaft', chefin: 'Geschäftsführung', statistiker: 'Controlling', qm: 'Qualitätsmanagement' })
-const PRIVAT = /krank|medizin|\barzt|ärztlich|attest|diagnos|schwanger|mutterschutz|elternzeit|\breha\b|unfall|urlaub|therap|operation|\bpflege/i, AU = /(^|[^\p{L}])AU(?![\p{L}])/u
 /** « 250 BAE » → « Bahnerder », « eine 100 SI » → « 1 × Sicherungsposten » : le code n'est que pour l'app. Le catalogue peut changer (Stammdaten) : relu à chaque fois. */
 export function berufe(t) {
   if (!/\b\d{3} \p{Lu}/u.test(t)) return t
@@ -28,14 +28,7 @@ export function rein(t) {
   if (PRIVAT.test(x) || AU.test(x)) return GRUND_VERDECKT
   return /€|\bEuro\b|\bEUR\b/.test(x) ? null : berufe(x)
 }
-/** L'Ansprechpartner est un contact du client : seulement pour les profils dont les écrans (Einsatzsteuerung, Leistungsnachweise) le montrent, et jamais son numéro ni son adresse. */
-export const KONTAKT_DARF = Object.freeze(['chefin', 'master', 'einsatzleiter', 'lnb'])
-/** Le nom seul, sans téléphone ni e-mail ; `null` : rien d'inscrit. */
-export function nurName(t) {
-  const x = String(t ?? '').trim(); if (!x) return null
-  const n = x.replace(/\S*@\S*/g, ' ').replace(/\+?\d[\d\s/().-]*/g, ' ').replace(/\b(tel|telefon|mobil|handy|mail|e-mail)\b\.?:?/gi, ' ').replace(/[·|,;:()]+/g, ' ').replace(/\s+/g, ' ').replace(/^[\s-]+|[\s-]+$/g, '')
-  return /\p{L}{2}/u.test(n) ? n : 'steht im Plan'
-}
+export { KONTAKT_DARF, nurName }
 const punkt = (t) => (/[.!?]$/.test(t) ? t : t + '.'), klein1 = (t) => t.charAt(0).toLowerCase() + t.slice(1), de = (t) => t.split('-').reverse().join('.')
 /** Les questions dont la réponse peut manquer dans l'app : la phrase qui le dit, et le nom de ce qui manque. */
 const FEHLT = { seit: ['Beginn nicht eingetragen', 'Beginn'], bis: ['Keine Frist eingetragen', 'Frist'], warum: ['Grund nicht eingetragen', 'Grund'], tun: ['Kein fertiger Schritt in der App', 'nächster Schritt'] }

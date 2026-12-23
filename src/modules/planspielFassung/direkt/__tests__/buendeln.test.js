@@ -12,7 +12,7 @@ describe('buendeln', () => {
     const o = statistiker({ gelesen: { kostenOffen: kosten, ergebnisse: [], befunde: [] }, heute: '2027-01-05', profil: 'chefin', rechte: ['plan', 'statzuord'] }).objekte; expect(o).toHaveLength(81)
     const b = buendeln(o, 'statistiker'); expect(b).toHaveLength(2); const g = b.find((x) => x.mitglieder)
     expect(g).toMatchObject({ name: '80 Kosten ohne Baustelle', grund: 'Vorschlag: auf alle Baustellen verteilen', zustand: 'offen' }); expect(g.auch).toHaveLength(80); expect(g.mitglieder[0][1]).toMatch(/€/); expect(`${g.name}${g.grund}${JSON.stringify(g.fuenf)}`).not.toMatch(/€/)
-    const d = ding(g, 'statistiker', (x) => x); expect(d.m).toHaveLength(80); expect(d.m[0]).toHaveLength(3); expect(buendeln(o, 'finanzen')).toHaveLength(81)
+    const d = ding(g, 'statistiker', (x) => x); expect(d.gl).toHaveLength(80); expect(d.gl[0]).toHaveLength(3); expect(buendeln(o, 'finanzen')).toHaveLength(81)
   })
   it('gleiche Meldungen einer Stufe sind eine Zeile; ohne Frist steht, warum', () => {
     const M = [meldung('a', 'baustellen_hinweis', '2027-01-02'), meldung('b', 'baustellen_hinweis', '2027-01-04'), meldung('c', 'anderer_hinweis', '2027-01-04', { titel: 'Etwas anderes' })]
