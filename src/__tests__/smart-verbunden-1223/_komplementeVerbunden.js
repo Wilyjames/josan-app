@@ -1,7 +1,7 @@
 // S4-VERBUNDEN · 23.12.2026 — LISTE FERMÉE des compléments de « Verbunden » et « Audit-Probe » (josan:zwilling_eins_1223) dans les fichiers
 // épinglés par d'autres lots, mot pour mot [après, avant]. Des lignes EXISTANTES complétées, aucune ajoutée. Tous présents, chacun une
 // fois → retirés ; aucun → inchangé ; tout autre compte lève ; une ligne changée ailleurs reste dans le texte, la garde tombe.
-// Écrit par scripts/smart-verbunden-1223/komplemente.mjs (base e783488af57).
+// Écrit par scripts/smart-verbunden-1223/komplemente.mjs (base 1132842ae39).
 export const VERBUNDEN_HOTE = Object.freeze({
  "src/legacy/App.jsx": [
   [
@@ -92,6 +92,8 @@ export const VERBUNDEN_HOTE = Object.freeze({
   ]
  ]
 });
+/** Les commits du lot qui complètent App.jsx, nommés un par un (garde de ma-optionen) ; l'état final est prouvé à l'octet par la liste ci-dessus. */
+export const VERBUNDEN_COMMITS_APP = Object.freeze(["6e4146956dc076541e77b3bf0def3d8ad2a462d5", "30e0ee0041897cf32bdf5d5bd41e517fa9ed1e98", "c73b1c54be47db2cb4a2bc8a0959d905ad591d6e", "f8390eefb9f21c2c94c38162e1a0a85542ef52f6", "134517c654fa9f3d4fb96ce98f9bb155db986578"]);
 export function ohneVerbunden(text, pfad = "src/legacy/App.jsx") {
   const t = String(text), p = String(pfad).replace(/\\/g, "/"), k = Object.keys(VERBUNDEN_HOTE).find((h) => p === h || p.endsWith("/" + h));
   if (!k) return t;

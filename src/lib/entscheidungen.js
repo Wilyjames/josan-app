@@ -1822,3 +1822,5 @@ export const Q2_REGELN = Object.freeze([
     ursache: "Ein Mitarbeiter hat über „Problem melden“ ein Problem gemeldet; die Meldung ist noch ungelesen. Die Schicht ist die, auf der ihn der Plan an diesem Tag führt." }),
 ]);
 import { fuhrparkHorizontTage } from "./vorschau/fuhrpark.js"; import { ZB_LN_REGELN } from "../modules/ln/zeitbefundLnRegel1214.js";   /* MANQUE n°282 (14.12) : concept:zeitbefund_ln_1214 — import en bas (aucune ligne décalée) */   // HF2 Q1 #65 (zwilling:q1_konzept_1213 + fristen_wirken_1213) — import en bas (aucune ligne décalée)
+/** S3-PROFILE (23.12) : les codes des règles ACTIVES (la table, plus celles dont la clé est « an ») — une règle éteinte n'est pas « nicht gelesen ». */
+export const regelnAktiv = () => new Set(regelnMitSchalter().map((r) => r.regel));

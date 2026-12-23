@@ -2,7 +2,7 @@
 // chaque ligne d'un fichier épinglé changée depuis la base du lot, mot pour mot [après, avant]. Refuse une ligne ajoutée ou ôtée.
 //   node scripts/smart-verbunden-1223/komplemente.mjs [base]
 import fs from "node:fs"; import { execFileSync } from "node:child_process";
-const BASIS = process.argv[2] || "e783488af57", DATEIEN = ["src/legacy/App.jsx", "src/modules/projekte/components/AkteAnsicht.jsx", "src/modules/lohn/components/LohnBereich.jsx",
+const BASIS = process.argv[2] || "1132842ae39", DATEIEN = ["src/legacy/App.jsx", "src/modules/projekte/components/AkteAnsicht.jsx", "src/modules/lohn/components/LohnBereich.jsx",
   "src/modules/smart/components/Lage.jsx", "src/modules/koordination/components/GfCockpit.jsx", "src/modules/statistik/components/StatistikBereich.jsx"];
 const mal = (t, s) => t.split(s).length - 1, aus = {};
 for (const f of DATEIEN) {
@@ -19,6 +19,8 @@ fs.writeFileSync("src/__tests__/smart-verbunden-1223/_komplementeVerbunden.js", 
 // fois → retirés ; aucun → inchangé ; tout autre compte lève ; une ligne changée ailleurs reste dans le texte, la garde tombe.
 // Écrit par scripts/smart-verbunden-1223/komplemente.mjs (base ${BASIS}).
 export const VERBUNDEN_HOTE = Object.freeze(${JSON.stringify(aus, null, 1)});
+/** Les commits du lot qui complètent App.jsx, nommés un par un (garde de ma-optionen) ; l'état final est prouvé à l'octet par la liste ci-dessus. */
+export const VERBUNDEN_COMMITS_APP = Object.freeze(["6e4146956dc076541e77b3bf0def3d8ad2a462d5", "30e0ee0041897cf32bdf5d5bd41e517fa9ed1e98", "c73b1c54be47db2cb4a2bc8a0959d905ad591d6e", "f8390eefb9f21c2c94c38162e1a0a85542ef52f6", "134517c654fa9f3d4fb96ce98f9bb155db986578"]);
 export function ohneVerbunden(text, pfad = "src/legacy/App.jsx") {
   const t = String(text), p = String(pfad).replace(/\\\\/g, "/"), k = Object.keys(VERBUNDEN_HOTE).find((h) => p === h || p.endsWith("/" + h));
   if (!k) return t;

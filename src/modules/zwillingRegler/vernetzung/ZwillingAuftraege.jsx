@@ -1,8 +1,9 @@
 // ============================================================
 //  VERNETZUNG V5 (17.12.2026) — « Aufträge des Zwillings » : la carte des ordres (niveaux 2, 3, 4) dans « Mein Zwilling »
 //  (MeinZwillingD1), sous la clé vernetzung:ausfuehrer_1217 (avec la maîtresse). Clé AUS : non montée.
-//  À l'ouverture : V6 — les branchements des domaines allumés sont chargés et leurs déclencheurs passent (lauf.js) ; puis les
-//  ordres « faellig » (délai d'Einspruch passé, ou Ja donné) s'exécutent (faelligeAusfuehren) ; puis la liste est lue. Gestes : Vorschlag → Verwerfen ; nach Ja → Ja, ausführen / Nein ; Einspruchsfrist → Einspruch ;
+//  À l'ouverture : la liste est lue et montrée TOUT DE SUITE (23.12.2026 : elle attendait plus de 200 appels) ; puis V6 — les branchements
+//  des domaines allumés sont chargés et leurs déclencheurs passent (lauf.js), sauf si cette session l'a fait il y a moins de 5 min ; puis les
+//  ordres « faellig » (délai d'Einspruch passé, ou Ja donné) s'exécutent (faelligeAusfuehren) ; la liste est relue si quelque chose a bougé. Gestes : Vorschlag → Verwerfen ; nach Ja → Ja, ausführen / Nein ; Einspruchsfrist → Einspruch ;
 //  ausgeführt → Rückgängig (si le geste le permet). Heures affichées en heure de Berlin. Textes allemands, aucun nom.
 // ============================================================
 import { useEffect, useState } from "react";
@@ -11,7 +12,8 @@ import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldun
 import { gesteVon, gesteGrenzeText } from "../../../lib/vernetzung/gesten.js";
 import { AUFTRAG_PORTEN, faelligeAusfuehren, jaSagen, neinSagen, rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";
 import { AUFTRAG_STATUS_TEXT, uhrzeitBerlin } from "./auftragText.js";
-import { wirkungLaden, vernetzungLauf } from "../../../lib/vernetzung/lauf.js";
+import { wirkungLaden, vernetzungLauf, vernetzungLaufAm } from "../../../lib/vernetzung/lauf.js";
+import { TAKT_MS } from "../../../lib/vernetzung/laufTakt1221.js";
 
 const OFFEN = ["vorschlag", "wartet_ja", "einspruch_frist", "faellig", "ausgefuehrt", "fehler"];
 
@@ -21,7 +23,18 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN }) {
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const lesen = async () => { const l = await porten.lesen({ p_status: OFFEN }); setListe(Array.isArray(l) ? l : { fehler: true }); };
-  useEffect(() => { let weg = false; (async () => { await wirkungLaden(); await vernetzungLauf(porten); await faelligeAusfuehren({}, porten); const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? l : { fehler: true }); })(); return () => { weg = true; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    let weg = false;
+    const zeigen = async () => { const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? l : { fehler: true }); };
+    (async () => {
+      await zeigen();
+      const frisch = vernetzungLaufAm() > 0 && Date.now() - vernetzungLaufAm() < TAKT_MS; let neu = 0;
+      if (!frisch) { await wirkungLaden(); const r = await vernetzungLauf(porten); neu = (r && r.neu) || 0; }
+      const f = await faelligeAusfuehren({}, porten);
+      if (!weg && (neu || (f && f.gelesen))) await zeigen();
+    })();
+    return () => { weg = true; };
+  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f, gut) => {
     setLaeuft(true);
     try { const r = await f(); setMeldung(r && r.lief ? { ton: "ok", text: gut } : { ton: "fehler", text: "Nicht ausgeführt — bitte erneut versuchen." }); await lesen(); } finally { setLaeuft(false); }

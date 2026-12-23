@@ -3,9 +3,17 @@
 // Attend FW (outils de la première moitié), et WO, FUNKNAME (f/a8.js). MELDTYP (rappels).
 import { kernMerk } from '../kern/merk.js'
 import { hilfen } from '../faelle/hilfe.js'
+import * as BE from '../faelle/betrieb.js'
 import { BETRIEB } from '../faelle/betrieb.js'
+import * as NA from '../faelle/nachlauf.js'
 import { NACHLAUF } from '../faelle/nachlauf.js'
+import * as BU from '../faelle/buero.js'
 import { BUERO } from '../faelle/buero.js'
+
+/** Le mot d'une sorte illisible. Pas `fn.name` : le build raccourcit les noms, et la page disait « T », « E » (vu dans l'app montée, 23.12.). */
+export const SORTE_WORT = new Map([[BE.fahrzeugBedarf, 'Fahrzeug benötigt'], [BE.schaden, 'Panne oder Schaden'], [BE.pflicht, 'Pflicht vor dem Einsatz'], [BE.nachweis, 'Nachweis abgelaufen'], [BE.material, 'Material nicht bereit'],
+  [NA.lnFehlt, 'Leistungsnachweis fehlt'], [NA.lnPruefen, 'Leistungsnachweis zu prüfen'], [NA.tankbeleg, 'Tankbeleg fehlt'], [NA.tankanfrage, 'Tankanfrage offen'], [NA.rechnung, 'Rechnung fehlt'], [NA.antrag, 'Antrag offen'],
+  [BU.unterkunft, 'Unterkunft'], [BU.dokument, 'Dokument-Auffälligkeit'], [BU.ohneLv, 'Stunden ohne LV-Position'], [BU.aufgabe, 'Aufgabe überfällig'], [BU.ohneRecht, 'Rolle ohne Recht'], [BU.feierabend, 'Schicht nicht beendet'], [BU.planaenderung, 'Planänderung'], [BU.lohn, 'Lohn']])
 
 /** Une lecture à part qui échoue rend null : le cas qui en dépend le dit. */
 const lese = async (fn) => { try { return await fn() } catch { return null } }
@@ -17,10 +25,12 @@ export async function extraLesen(K) {
   ])
   return { entscheidungen, kandidaten, vertretung, todos, FP }
 }
+/** Une fois par passage : la première vague (wellen.js) la commence avant que les maisons soient prêtes. */
+export const extraEinmal = (K) => K.einmal('faelle_b:extra', () => extraLesen(K))
 /** Les cas, l'un après l'autre. `X` : { K, FW, H, E }. */
 export async function faelleBauen(X, liste = [...BETRIEB, ...NACHLAUF, ...BUERO], atmen = null) {
   const faelle = [], nichtGelesen = []
-  for (const fn of liste) { try { const f = fn(X); if (f) faelle.push(f) } catch (e) { nichtGelesen.push({ sorte: fn.name, grund: String((e && e.message) || e).slice(0, 160) }) } if (atmen) await atmen() }
+  for (const fn of liste) { try { const f = fn(X); if (f) faelle.push(f) } catch (e) { nichtGelesen.push({ sorte: SORTE_WORT.get(fn) || fn.name, grund: String((e && e.message) || e).slice(0, 160) }) } if (atmen) await atmen() }
   return { faelle, nichtGelesen }
 }
 export const teil = {
@@ -28,7 +38,7 @@ export const teil = {
   tabellen: ['zwilling_fakten', 'unterkunft_entscheidungen', 'unterkunft_kandidaten', 'zwilling_vertretung', 'app_state#state:fuhrpark', 'app_state#state:koordination', 'schichten', 'schicht_zeilen', 'uhr'],
   async rechne(K) {
     // FW peut venir d'un passage d'avant : la mémoire du moteur est celle de CE passage
-    const [E, merk] = await Promise.all([extraLesen(K), kernMerk(K)]), FW = { ...K.FW, kernR: (e, o) => K.FW.kernR(e, { ...o, merk }), WO: K.WO, FP: E.FP, funktion: K.FUNKNAME }
+    const [E, merk] = await Promise.all([extraEinmal(K), kernMerk(K)]), FW = { ...K.FW, kernR: (e, o) => K.FW.kernR(e, { ...o, merk }), WO: K.WO, FP: E.FP, funktion: K.FUNKNAME }
     return { FAELLE_B: await faelleBauen({ K, FW, H: hilfen(K, FW), E }, undefined, () => new Promise((r) => setTimeout(r, 0))) }
   },
 }

@@ -1,0 +1,76 @@
+import { describe, it, expect, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import fs from "node:fs";
+import MeinZwillingNeu, { MeinZwillingKarte } from "../MeinZwillingNeu.jsx";
+import { mitZwillingNeu } from "../MeinZwillingTor.jsx";
+import { wasLiegtBei } from "../../kern/liste.js";
+import { lvSatz } from "../../kern/worte.js";
+import { BEISPIEL_JETZT, BEISPIEL_TEILE } from "../../kern/beispiel.js";
+const nichts = () => {};
+const LISTE = wasLiegtBei({ profil: "einsatzleiter", teile: BEISPIEL_TEILE, jetzt: BEISPIEL_JETZT });
+const GETAN = { zeilen: [], andere: null, mehr: 0 };
+const bild = (p) => renderToStaticMarkup(<MeinZwillingNeu liste={LISTE} vorschlaege={{ gruppen: [], mindestens: false }} getan={GETAN} onZiel={nichts} onRueck={nichts} onEiner={nichts} onAlle={nichts} gruppeLaden={nichts} {...p} />);
+const zahl = (h, re) => (h.match(re) || []).length;
+
+describe("Mein digitaler Zwilling, neu (Z1)", () => {
+  it("zeigt genau die vorderen fünf der gemeinsamen Liste, ein Hauptknopf", () => {
+    const h = bild();
+    expect([...h.matchAll(/data-eintrag="([^"]+)"/g)].map((m) => m[1])).toEqual(LISTE.vorn.map((e) => e.id));
+    expect(LISTE.vorn.length).toBeLessThanOrEqual(5); expect(zahl(h, /data-art="haupt"/g)).toBe(1);
+  });
+  it("Reihenfolge: jetzt, getan, danach, dann die Vorschläge", () => {
+    const h = bild(), o = ["zn.jetzt", "zn.getan", "zn.danach", "zn.vorschlaege"].map((a) => h.indexOf(a));
+    expect(o.every((x) => x > 0)).toBe(true); expect([...o].sort((a, b) => a - b)).toEqual(o);
+  });
+  it("lädt, nicht gelesen und leer sind drei verschiedene Sätze", () => {
+    const l = bild({ liste: null, getan: undefined, vorschlaege: undefined }); expect(l).toContain("Wird gelesen"); expect(l).not.toMatch(/liegt nichts|Nichts offen|noch nichts/);
+    const n = bild({ liste: wasLiegtBei({ profil: "einsatzleiter", teile: {}, jetzt: BEISPIEL_JETZT }), getan: null, vorschlaege: null });
+    expect(n).toContain("Nichts offen, soweit gelesen."); expect(n).toContain("Nicht gelesen: Aufträge des Zwillings"); expect(n).not.toContain("Gerade liegt nichts bei dir.");
+    expect(bild({ liste: { ...LISTE, eintraege: [], vorn: [], nichtGelesen: [] } })).toContain("Gerade liegt nichts bei dir.");
+  });
+  it("sagt, dass die Aufträge die des ganzen Büros sind, und dass 200 nicht alle sind", () => {
+    expect(bild()).toContain("im ganzen Büro"); expect(bild()).not.toContain("für dich getan");
+    expect(bild({ getan: { ...GETAN, luecke: true } })).toContain("Heute nichts gefunden, soweit gelesen.");
+    expect(bild({ vorschlaege: { mindestens: true, gruppen: [{ id: "g", thema: "Thema", status: "vorschlag", sammel: "nein", meins: true, anzahl: 200, ids: [], bis: null, auftraege: [] }] } })).toMatch(/mindestens <\/small>200/);
+  });
+  it("mit der Lesung von Z5: für dich, die anderen eingeklappt, der Grund wird genannt", () => {
+    const h = bild({ jeProfil: true, getan: { zeilen: [], andere: [{ id: "x", um: "08:10", was: "Aufgabe" }], mehr: 3 }, vorschlaege: null, weil: { auftraege: "für dein Profil nicht sichtbar" } });
+    expect(h).toContain("für dich"); expect(h).not.toContain("im ganzen Büro"); expect(h).toContain("Für dich heute noch nichts."); expect(h).toContain("Für andere im Büro"); expect(h).toContain("3 weitere von heute"); expect(h).toContain("für dein Profil nicht sichtbar");
+  });
+  it("rechnet noch: kein « nichts liegt bei dir »; Vertretung und « Eilig bei anderen » werden gezeigt", () => {
+    const l = { ...LISTE, eintraege: [], vorn: [], nichtGelesen: ["Aufgaben"], laedt: ["Aufgaben"], hinweis: "Heute vertritt dich Büro.", andere: LISTE.vorn.slice(0, 1) }, h = bild({ liste: l });
+    expect(h).toContain("Weitere Fälle werden noch gelesen"); expect(h).toContain("Wird geladen …"); expect(h).not.toContain("Nicht gelesen"); expect(h).not.toContain("Gerade liegt nichts bei dir."); expect(h).toContain("Heute vertritt dich Büro."); expect(h).toContain("Eilig bei anderen");
+  });
+  it("was nur mitgesehen wird, steht unter eigenem Titel, nach dem Eigenen", () => {
+    const [a, b] = LISTE.vorn, h = bild({ liste: { ...LISTE, vorn: [{ ...a, meins: false }, { ...b, meins: true }] } }), i = h.indexOf("zuständig sind andere");
+    expect(h.indexOf(`data-eintrag="${b.id}"`)).toBeLessThan(i); expect(h.indexOf(`data-eintrag="${a.id}"`)).toBeGreaterThan(i); expect(zahl(h, /data-art="haupt"/g)).toBe(1); expect(bild({ liste: { ...LISTE, vorn: [{ ...b, meins: true }] } })).not.toContain("zuständig sind andere");
+  });
+  it("LV-Wächter in einem einfachen Satz; eine Sammelkarte sagt, wo man anfängt", () => {
+    expect(lvSatz("LV-Wächter · Projekt Muster · Los 9: LV fast verbraucht (geleistet, LN, offene RE) — Nachtrag prüfen")).toEqual({ wo: "Projekt Muster, Los 9", was: "Fast alles ist abgerufen", geste: "Nachtrag prüfen" });
+    expect(lvSatz("LV-Wächter · Muster · Los 9: Leistung über dem LV — Nachtrag beantragen")).toMatchObject({ geste: "Nachtrag beantragen" }); expect(lvSatz("LV-Wächter · etwas anderes")).toBeNull();
+    const x = (id, baustelle, fristIso, mehr = {}) => ({ id, sorte: "Leistungsnachweis fehlt", zustaendig: "lnb", zustand: "offen", baustelle, fristIso, titel: "x", ...mehr });
+    const l = wasLiegtBei({ profil: "chefin", jetzt: BEISPIEL_JETZT, teile: { FILES: { chefin: { faelle: [{ id: "ln_fehlt:alle", regel: "ln_fehlt", text: "LN fehlen", anzahl: 16, schwere: "orange" }] } }, FAELLE: { faelle: [x("a", "Beispielheim", "2030-01-08T06:00"), x("b", "Musterstadt", "2030-01-07T06:00"), x("c", "Altdorf", "2030-01-01T06:00", { zustand: "geschlossen" })], nichtGelesen: [] } } });
+    expect(l.eintraege[0]).toMatchObject({ anzahl: 16, wo: "zuerst: Musterstadt, bis Mo 07.01.2030" });
+  });
+  it("Schlüssel AUS, ohne Büroprofil: genau der Schirm von gestern, nichts wird gelesen", () => {
+    const Alt = (p) => <i>{JSON.stringify(p)}</i>, porten = new Proxy({}, { get: () => { throw new Error("gelesen"); } });
+    const mal = (an, drole, p = {}) => { const W = mitZwillingNeu(Alt, { an: () => an, akteur: () => ({ drole }), porten }); return renderToStaticMarkup(<W {...p} />); };
+    const gestern = renderToStaticMarkup(<Alt />);
+    expect(mal(false, "chefin")).toBe(gestern); expect(mal(true, "mitarbeiter")).toBe(gestern); expect(mal(true, null)).toBe(gestern);
+    expect(mal(false, "chefin", { eingebettet: true })).toBe(renderToStaticMarkup(<Alt eingebettet />));
+  });
+  it("in der Lage: die kleine Karte, ohne zweite Liste; Zahlen der Aufträge und ein Knopf zur Seite", () => {
+    const Alt = vi.fn(() => <i>alt</i>), W = mitZwillingNeu(Alt, { an: () => true, akteur: () => ({ drole: "chefin" }), porten: { jetzt: () => BEISPIEL_JETZT, stand: () => null, abonnieren: () => () => {} } });
+    const h = renderToStaticMarkup(<W eingebettet />); expect(h).toContain("mein-zwilling-karte"); expect(h).not.toContain("Was jetzt bei dir liegt"); expect(Alt).not.toHaveBeenCalled();
+    const g = (status, anzahl, meins = true) => ({ status, anzahl, meins }), k = (p) => renderToStaticMarkup(<MeinZwillingKarte getan={GETAN} vorschlaege={{ mindestens: false, gruppen: [g("wartet_ja", 1), g("vorschlag", 30), g("vorschlag", 9, false)] }} {...p} />);
+    expect(k()).toContain("1 Auftrag wartet auf ein Ja · 30 Vorschläge"); expect(k({ vorschlaege: null })).toContain("Nicht gelesen: Aufträge des Zwillings"); expect(k({ vorschlaege: null, getan: null }).match(/Nicht gelesen/g)).toHaveLength(1);
+  });
+  it("Schlüssel AN: der alte Schirm wird erst auf Wunsch gebaut", () => {
+    const Alt = vi.fn(() => <i>alt</i>), W = mitZwillingNeu(Alt, { an: () => true, akteur: () => ({ drole: "chefin" }), porten: { jetzt: () => BEISPIEL_JETZT, useListe: () => LISTE, stand: () => null, abonnieren: () => () => {} } });
+    const h = renderToStaticMarkup(<W />); expect(h).toContain("mein-zwilling-neu"); expect(h).toContain("Alle Funktionen und Abläufe"); expect(Alt).not.toHaveBeenCalled();
+  });
+  it("Stil: keine px außer 1px, keine Farbe im Klartext", () => {
+    const css = fs.readFileSync(new URL("../mein.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    expect((css.match(/[\d.]+px/g) || []).filter((x) => x !== "1px")).toEqual([]); expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+  });
+});
