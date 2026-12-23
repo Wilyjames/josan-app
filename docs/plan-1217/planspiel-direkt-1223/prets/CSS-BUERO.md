@@ -1,8 +1,9 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
-## PRÊT, lots 1 et 2 : `c4/app-css-buero-1223` @ 77d5d5af2f2
+## PRÊT, lots 1 à 7 : `c4/app-css-buero-1223` @ 75500ebe531
+**Prendre ce sha, plus 77d5d5af2f2** : il corrige un rouge du lot 1 que ma première liste de tests ne contenait pas (`v10.ein-wort-bricht-nicht-in-der-mitte`).
 Base : `c4/app-css-socle-1223` @ 7614daafc8d (contient `reprise/c2-h96-tete-1223` @ 3ad4ba9ac80). **À réunir après CSS-SOCLE.**
-Aucune migration, aucune clé, aucune donnée, aucun code d'écran : 8 feuilles, 119 lignes ajoutées, rien d'enlevé.
+Aucune migration, aucune clé, aucune donnée, aucun code d'écran : des feuilles seulement, des lignes ajoutées, rien d'enlevé.
 
 **Lot 1, visible (sans clé : défauts certains)**
 1. Wochenplan : les noms se lisent en entier. À 1440 on lisait « Linus Tan… », « Dario … ». Les cartes gardent toutes la même taille (204 de haut au lieu de 176 à 1440).
@@ -17,10 +18,21 @@ Aucune migration, aucune clé, aucune donnée, aucun code d'écran : 8 feuilles,
 3. Lage : le bandeau va jusqu'au bord ; la place du bouton J n'est plus réservée deux fois.
 4. Koordination, Meine Aufgaben : cartes et notes décollées, le lieu et son repère sur une ligne.
 
-**Images avant et après** (`inventaire/css-1223/`) : `buero-wochenplan-1440`, `buero-stammdaten-1440`, `buero-zwilling-1440`, `buero-projektierung-768`, `buero-antraege-1440`, `buero-praesenz-768` (`-avant-apres.jpg`), et `buero-projektierung-liste-1440-apres.jpg` (deux dossiers inventés, posés à la main dans la page).
+**Lot 3, visible (sans clé)** : Tagesübersicht (icônes au milieu, « ablehnen » à côté de « bestätigen »), Kosten-Zuordnung et Kostenmodell (valeur choisie entière, libellés alignés), Wirtschaft (champ « Frist » avec son cadre, textes pâles lisibles), Audit-Mappe (tableau entier à 1024), Verlauf, Mein Konto, Übergabe-Protokolle.
 
-**Tests joués** : 190 fichiers voisins, 3536 verts, 1 rouge faute d'adresses (`r355-css-kommentare-build`) ; rejoué avec des adresses factices : vert. eslint propre sur les feuilles touchées.
+**Lot 4, visible (sans clé)** : Datencenter (les gestes d'un document étaient coupés à droite à 1440), Abwesenheiten (« Krankmeldung ohne AU » tombait mot par mot), Dokumentation, Dokumente & Befähigungen, Abweichungen, Kosten & Erlöse, Fahrgemeinschaft.
+
+**Lot 5, visible (sans clé)** : Auto ↔ Mitarbeiter, Fahrten, Kosten, Zahlen-Cockpit, Rentabilität, Überwachung, Notation ; la carte du Zwilling ne colle plus à la carte du dessus, partout où je l'ai vue coller.
+
+**Lot 6, visible (sans clé), tablette** : « Zuordnen » tient dans le tableau d'Auto ↔ Mitarbeiter à 768 ; le nom et le lieu du matériel se lisent et « × » reste visible ; « Marge » garde son retrait.
+
+**Lot 7, visible (sans clé)** : l'éditeur d'une Baustelle (Wochenplan, clic sur une carte) prenait la largeur de son contenu : 1695 dans un écran de 768. Sa droite était coupée, à 1024 aussi. Il tient à toutes les largeurs. Dans son tableau : nom entier, un seul cadre autour de la fonction, avis de contrat en petit texte, puce de l'Unterkunft plus recouverte. À 768 et 1024 les deux tableaux glissent encore un peu dans leur cadre.
+
+**Images avant et après** (`inventaire/css-1223/`) : `buero-editeur-baustelle-768`, `buero-wochenplan-1440`, `buero-stammdaten-1440`, `buero-zwilling-1440`, `buero-projektierung-768`, `buero-antraege-1440`, `buero-praesenz-768`, `buero-tagesuebersicht-1440`, `buero-kostenmodell-1440`, `buero-auditmappe-1024`, `buero-datencenter-1440`, `buero-au-fehlt-1440`, `buero-rentab-1440` (`-avant-apres.jpg`), et `buero-projektierung-liste-1440-apres.jpg` (deux dossiers inventés, posés à la main dans la page).
+
+**Tests joués** : 214 fichiers voisins, 3850 verts, 2 rouges. L'un venait de moi (lot 1) : corrigé, puis rejoué avec ses voisins, 251 verts. L'autre est déjà rouge sur la base : `kraftstoff/kommentar-label-chromium`, « ablehnen, seul 320×800 » (téléphone, pas à moi). eslint propre.
+**Lots 6 et 7** : 273 fichiers, 4652 verts, 1 rouge : le même `kommentar-label-chromium`, corrigé chez CSS-SOCLE (5358793d0e8), absent de ma base. Réunion à blanc avec CSS-SOCLE @ 1798456ce18 et avec CSS-TELEFON @ fe950c9cab1 : aucun conflit (chacune seule, pas les trois ensemble).
 **Pas joués** : la suite entière ; 34 bancs de navigateur de ma liste, que le dépôt tient hors suite (`serveur-ausschluss-1219.json`) ; Safari ; un vrai écran.
-**Regardé** : dix écrans, clair à 768 et 1440 ; en sombre, seulement Wochenplan, Zwilling, Projektierung, Anträge, Lage, Koordination et Durchführung, chacun à une largeur au moins. Détail : `inventaire/CSS-BUERO.md`.
+**Regardé** : tous les écrans du bureau en clair à 1440, chacun chez un seul profil. 768 et 1024 : tous mesurés, une partie seulement regardée. Sombre et 1906 : une partie des écrans. Fenêtres ouvertes : neuf écrans (Wochenplan, Stammdaten, Anträge, Aufgaben, Fuhrpark, Projekte, Dokumente, Kosten, Ziele), à 768 et 1440 en clair. Détail : `inventaire/CSS-BUERO.md`.
 
 **Erreur de ma part, réparée** : la première image `buero-stammdaten-1440` (commit précédent du bus) montrait trois prénoms des comptes de démonstration de l'app. Elle est remplacée. L'ancienne reste dans l'historique du bus : je ne réécris pas l'historique. À savoir pour toutes les fenêtres : l'écran Stammdaten du banc montre ces comptes ; ne pas publier cette partie.
