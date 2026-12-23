@@ -83,4 +83,8 @@ describe('Teil und Bauer', () => {
     const K1 = kontextNeu({ jetzt: Date.UTC(2026, 11, 31, 9) }); await laufen(K1, [vor, teil, bauer]); w = welt({ f: [schein(true), wagen('1', [b('schein', 'ok')])] })
     const K2 = kontextNeu({ jetzt: Date.UTC(2026, 11, 31, 10), alt: K1 }); await laufen(K2, [vor, teil, bauer]); expect(K1.Z_dok.neu).toEqual([]); expect(K2.Z_dok.neu[0]).toMatchObject({ z: '11:00', h: 'fuhrpark', c: 'ok' }); expect(K2.Z_dok.neu[0].f).toHaveLength(1)
   })
+  it('läuft auch auf einem älteren Socle ohne K.letzte', async () => {
+    const o = { heute: Z.heute, montag: '2026-12-28', uhr: '08:00', werte: new Map(), BAU: welt(), IQ: { schichten: SCH, mitarbeiter: [] } }
+    const K = new Proxy(o, { get: (x, k) => { if (k in x || typeof k === 'symbol') return x[k]; throw new Error('nicht da: ' + String(k)) } }); expect((await teil.rechne(K)).DOKUMENTE.neu).toEqual([])
+  })
 })

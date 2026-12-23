@@ -32,7 +32,7 @@ export const teil = {
   tabellen: ['app_state#state:fuelreq', 'app_state#state:fuhrpark', 'app_state#state:verwaltung', 'app_state#state:qualis', 'app_state#state:ln'],
   async rechne(K) {
     const jetzt = dokumenteAus({ BAU: K.BAU, schichten: Array.isArray(K.IQ.schichten) ? K.IQ.schichten : null, sperren: await sperrenLesen(K.IQ.mitarbeiter, K.heute), heute: K.heute, sonntag: plus(K.montag, 6) })
-    const davor = K.werte.get('DOKUMENTE') || (K.letzte && K.letzte.get('DOKUMENTE') || {}).wert || null, von = (h) => new Map(L(((K.BAU[h] || {}).m || {}).objekte).map((o) => [o.id, o]))
+    const davor = K.werte.get('DOKUMENTE') || (('letzte' in K && K.letzte.get('DOKUMENTE')) || {}).wert || null, von = (h) => new Map(L(((K.BAU[h] || {}).m || {}).objekte).map((o) => [o.id, o]))
     const kraft = [...von('kraftstoff').values()].filter((o) => /^bestand:/.test(o.id)), wagen = von('fuhrpark')
     const zu = new Set(kraft.flatMap((o) => L(o.teile).filter((t) => t.grund === 'abgeschlossen').map((t) => 'tankbeleg|' + t.id)))
     const offen = (h) => (h.art !== 'fahrzeug' ? [] : L((wagen.get(h.id) || {}).bedingungen).filter((b) => b.zustand === 'blockiert').map((b) => `${h.name}: ${b.name}`))
