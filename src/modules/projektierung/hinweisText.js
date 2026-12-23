@@ -88,7 +88,10 @@ const UNBEKANNT = "Hinweis ohne Beschreibung";
 export const hinweisText = (c, h) => { const o = c && typeof c === "object" ? c : null, s = HINWEIS_TEXT[o ? o.code : c]; return (typeof s === "function" ? s(o || h || {}) : s) || UNBEKANNT; };
 
 /** Ce que l'alerte vise, à afficher à côté de sa phrase. */
+const GLEIS_ART = { agl: "Arbeitsgleis", ngl: "Nachbargleis" };
+/** « ngl1 » → « Nachbargleis 1 », le mot des écrans et du PDF ; tout autre nom reste tel quel. */
+export const gleisInWorten = (g) => String(g || "").replace(/^(agl|ngl)(\d+)$/, (_, art, nr) => `${GLEIS_ART[art]} ${nr}`);
 export function hinweisBezug(h) {
-  return [h.gleis, h.abschnitt, h.name, h.maschine, h.km != null ? `km ${String(h.km).replace(".", ",")}` : null,
+  return [gleisInWorten(h.gleis), h.abschnitt, h.name, h.maschine, h.km != null ? `km ${String(h.km).replace(".", ",")}` : null,
     h.vArbeitKmh != null ? `${h.vArbeitKmh} km/h` : null, h.feld ? GRENZE_WORT[h.feld] || h.feld : null, h.text].filter(Boolean).join(" · ");
 }
