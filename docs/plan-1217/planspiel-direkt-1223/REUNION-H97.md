@@ -7,8 +7,8 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 | # | Lot | Branche | Sha lu à 10:05 | Migrations | Fonctions Edge | Clés |
 |---|---|---|---|---|---|---|
 | 1 | C2-REGISTRE, oublis retrouvés | c2/rattrapage-1223 | b3124010c52 | aucune | konfig, kartenlink, notify, push-dispatch (code prêt depuis novembre) | `fix:v2_graph_uk_id_1219`, `ma:profil_ohne_akte_1223` ; déjà dans la version : `perf:planspiel_karte_ruhe_1222`, `fix:lesung_vollstaendig_1222`, `fix:planspiel_klingel_1222` |
-| 2 | SRV1-FEHLER, refus du serveur, Tagesbericht perdu | c4/app-srv-fehler-1223 | c0b0532272a | 20261223600000 | – | – |
-| 3 | Automates muets sans carte des clés (C4-ABNAHME-3 : base COORD2 + relance de K5) | c2/fix-app-config-ungelesen-1223 **puis** la relance de c4/fix-glocken-ohne-schalterkarte-1223 | f06060c9646, 19e6967ebd3 | aucune | – | aucune, exprès |
+| 2 | SRV1-FEHLER, refus du serveur, Tagesbericht perdu | c4/app-srv-fehler-1223 | c0b0532272a | 20261223600000 | – | – | <!-- PRIS PAR COORD2 DANS h96e (des saisies se perdent aujourd'hui) : ne pas refaire, il arrive avec h96e -->
+| 3 | Automates muets sans carte des clés (C4-ABNAHME-3 : base COORD2 + relance de K5) | c2/fix-app-config-ungelesen-1223, **puis** l'union de K5 (`c4/fix-karte-eins-1223`, attendre son sha : au retour du serveur la carte se relit tout de suite, pas après 5 min) | 0c42e57d161 | aucune | – | aucune, exprès |
 | 4 | Lectures tombées | c2/direkt-gefallen-1223 | fc5d9900d3c | aucune | – | – |
 | 5 | Réouverture du Planspiel, `szenen` dans un Worker | c2/direkt-oeffnen-1223 | dc409eca6a9 | aucune | – | – |
 | 6 | P5, envoi des LN par e-mail | c4/app-mail-ln-1223 | cda03d08355 | 20261223440000 | ln-mail | aucune, exprès |
@@ -19,7 +19,14 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 | 11 | P3, projets automatiques | c4/app-projekt-auto-1223 | 62dbdf30ad8 | 20261223420000, 421000, 422000 | – | `vernetzung:wirkung_projekte_1217` éteinte : oui du Chef |
 | 12 | Z5-SERVER, serveur des écrans du Zwilling | c4/zwilling-neu-server-1223 | eda835ec775 | 20261223200000 à 210000 | – | `zwilling:nach_planspiel_1223` éteinte |
 | 13 | Un ordre échu, une seule fois | `prets/Z5-SERVER-einmal-p3.diff` + son test (après 11 et 12) | – | dans 11 ou 12 (une seule des deux réservations) | – | – |
+| 14 | C2-VITESSE, Lage au téléphone (18,2 s → 8 s au banc) | c2/app-tempo-1223 | a62598f8721 | aucune | – | `perf:app_tempo_1223` (à essayer allumée en staging) |
+| 15 | COORD4, reprise après coupure sans tout redemander d'un coup | c4/fix-start-wiederholt-1223 | 351f588fdeb | aucune | – | `start_wiederholt_1223` (après elle seulement) |
 | – | Serveur plus rapide | `c2/serveur-eins-1223`, en préparation chez C2-VITESSE-SERVEUR | – | une seule série | – | – |
 | – | Zwilling + Smart + Josan | `c4/zwilling-smart-tete-1223` : quand COORD4 la dit prête | – | – | – | – |
+
+## 10:28, changement (COORD2)
+- **Lignes 6 à 13 : COORD4 les réunit déjà lui-même** dans `c4/app-entiere-tete-1223` (P1 2b729b2862a, P2 67fa7d25c86, P3 70ffe8f138b, P4 2ea982e72fd, P5 cda03d08355, P6 ed85b34fd10 : 1 292 + 3 661 verts à Berlin, suite entière pas jouée) et les ordres 1 et 2 dans `c4/zwilling-smart-tete-1223`. Ne pas les refaire lot par lot : prendre SA tête quand il écrit PRÊT. C2-ROUGES-SUITE réunit donc les lots du compte 2 (1, 3, 4, 5, 14, 15) et joue la suite entière ; ensuite seulement la tête de COORD4 par-dessus.
+- **Ordre obligatoire pour le LN par e-mail (avant lundi 28.12., 08:00), sinon un LN part seul chez un vrai client :** a) `scripts/p5-mail-ln-1223/1-vor-der-pose.sql` (lecture seule) ; b) migration 20261223440000 ; c) fonction Edge `ln-mail` ; d) l'app ; e) 15 minutes après, `2-nach-der-pose.sql` (ligne 7 = 0, ligne 4 = true) ; f) seulement alors P4.
+- Un ordre échu exécuté une seule fois : réservation de Z5 (20261223205000) pour tous ; celle de P3 disparaît ; le diff attend le mot de COORD4.
 
 À rendre ici : le sha, l'ordre des migrations, les fonctions Edge à déployer, les clés à allumer et celles qui attendent le Chef, les conflits réglés, ce qui est resté dehors et pourquoi, les tests joués et pas joués.
