@@ -6,7 +6,16 @@
 //  s'en servent sont ici, posées dans <head> au premier bandeau. Sans bandeau : ni marque, ni variable, rien ne bouge.
 //  Banc : components/__tests__/ma-telefon-off-hoehe-1223.test.js
 // ============================================================
-export const OFF_HOEHE_CSS = `
+/** 23.12.2026 : la barre fermée tient en UNE ligne de 2,5 rem ; le reste est sous « Mehr » (OfflineLeiste.jsx). */
+export const OFF_EINE_CSS = `
+.off-leiste.off-eine.off-eine{flex-wrap:nowrap;box-sizing:border-box;gap:.5rem;height:calc(2.5rem + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);padding-bottom:0;overflow:hidden}
+.off-leiste.off-eine.off-eine>b{flex:0 1 auto;min-width:6rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.off-leiste.off-eine.off-eine>span:not(.off-punkt){flex:1 1 0;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.off-leiste.off-eine.off-eine>span:not(.off-punkt)~span{display:none}
+.off-leiste.off-eine.off-eine>.off-btn{flex:none;margin-left:0;min-height:2rem;padding-top:0;padding-bottom:0;white-space:nowrap}
+.off-leiste.off-eine.off-eine>.off-btn:last-child{margin-left:auto}
+`;
+export const OFF_HOEHE_CSS = `${OFF_EINE_CSS}
 html[data-off] .maapp .mx-top{top:var(--off-h)}
 @media (max-width:63.9375em){html[data-off] .maapp .mx-team.mx-team-sakra,html[data-off] .maapp .mx-team.mx-team-gruppe{top:var(--off-h);height:auto;padding-top:0}}
 html[data-off] .maapp .ma-c2-hote.ma-c2-fix{top:var(--off-h)}
