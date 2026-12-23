@@ -1,5 +1,5 @@
 PRÊT · Teil `sakra` · c2/direkt-sakra-1223 @ 93c7b7b9c83 · égalité : maison Sakra identique, Unterkunft 5/5 décisions · 1 900 ms
-EN COURS · contrôle maison par maison, 2 : 18 chiffres sur 18 égaux à l'écran (base inventée) ; suite complète UTC et Berlin en cours
+FINI · contrôle maison par maison, 2 : 18 chiffres sur 18 égaux à l'écran (base inventée) · suite UTC et Berlin : 7040 verts, 5 rouges, les 5 déjà rouges sur la base 339836e4ede
 
 **Pour le Bauer `haeuser` (D1)** : `K.SAKRA` = `{ sakra, unterkunft }`, la forme exacte de `sakra.json`. `unterkunft.nichtGelesen` peut être présent.
 
@@ -16,3 +16,8 @@ EN COURS · contrôle maison par maison, 2 : 18 chiffres sur 18 égaux à l'écr
 **Écarts voulus avec s7.js** : monde B de `sakra-gleich.mjs`.
 **Rejouer** : `KARTE=<clés>.tsv BANK_TMP=<dossier> node scripts/planspiel-innen-w2-1223/haus-schirm.mjs` ; `S7=<…>/s7.js … sakra-gleich.mjs A` (puis `B`). `bank-node.mjs` ouvre l'app en Node sur la base inventée en 7 s, sans navigateur : utilisable par toutes les fenêtres.
 **Pas vérifié** : la base réelle (pas d'accès d'ici).
+
+**Les 5 rouges de la base (pour C2-ROUGES-SUITE)** : `flux-lesen-1221` ⑤, `flux-sinn-1221` ⑧, `planspiel-flux-1221` ⑦ (les trois attendent l'ancien texte de `spaet.js`, `appDatenLaden`) ; `wenn-eins-hand-1222` ② (`p.fenster is not a function`, hand/handgriffe/plan.js:27) ; `inventar.test.js` (le module `planspielFassung` manque à l'inventaire généré : `node scripts/planspiel-inventar-1222/inventar.mjs`).
+
+FINI · Réserve R3 : dates et noms en dur dans `direkt/`, sur les 147 fichiers (hors tests) de toutes les branches `c2/direkt-*`, `c4/direkt-*` et h96, état du 23.12. : **aucun trouvé** (dates, semaines, années, identifiants, plaques, montants, noms de personne ou de Baustelle, restes `‹ORT-…›`). Les `Date.now()` ne servent qu'à mesurer des durées ou à fixer l'heure de lecture dans `kontext.js`. Limite : recherche par motifs dans `direkt/` ; les modules de l'app appelés par les Teile n'y sont pas.
+Fusion à blanc de c2/direkt-sakra-1223 avec h96 (f032e84fca6) : sans conflit. Le Bauer `haeuser` (c2/direkt-einzel-1223) lit `SAKRA` sous cette forme.
