@@ -181,6 +181,15 @@ describe("gesehen in der montierten App (23.12.)", () => {
   it("Geld hat keine Abfahrt: eine Rechnung von heute steht nicht vor einer Zusage für morgen und hat keine Frist heute", () => {
     const r = liste([f("rechnung_fehlt", { tag: "2030-01-09", baustelle: "Musterstadt" }), f("schicht_unbestaetigt", { tag: "2030-01-10" })]); expect(r.eintraege.map((e) => e.regel)).toEqual(["schicht_unbestaetigt", "rechnung_fehlt"]); expect(r.eintraege[1]).toMatchObject({ bis: null, dringend: false });
   });
+  it("Verwaltung: gleiche Baustelle, gleicher Tag = eine Zeile mit Anzahl; im Blatt jede Person mit ihrem Dokument, kein Fakt verloren", () => {
+    const x = (id, person, dokument, baustelle = "Musterstadt", tag = "2030-01-09") => f("pflicht_vor_einsatz", { id: `pflicht_vor_einsatz:${id}`, person, objekte: [dokument], baustelle, tag });
+    const fakten = [x(1, "Zoe Muster", "Schein B"), x(2, "Alba Test", "Schein A"), x(3, "Alba Test", "Schein C"), x(4, "Alba Test", "Schein A", "Testdorf"), x(5, "Alba Test", "Schein A", "Musterstadt", "2030-01-10")];
+    const r = wasLiegtBei({ profil: "verwaltung", jetzt, teile: { FILES: { verwaltung: { faelle: fakten } } } });
+    expect(r.zahlen.offen).toBe(5); expect(r.eintraege).toHaveLength(5); expect(r.karten).toHaveLength(3);
+    const g = r.karten.find((e) => e.teile); expect(g).toMatchObject({ was: "Fehlende Nachweise vor dem Einsatz: 3", kurz: "Fehlende Nachweise: 3", wo: "Musterstadt", person: null, anzahl: 3 }); expect(g.ids).toHaveLength(3); expect(g.spaeter).toHaveLength(3);
+    expect(g.teile.map((t) => [t.person, t.dokument])).toEqual([["Alba Test", "Schein A"], ["Alba Test", "Schein C"], ["Zoe Muster", "Schein B"]]); expect(r.karten.filter((e) => !e.teile).map((e) => e.kurz)).toEqual(["Nachweis fehlt: Schein A", "Nachweis fehlt: Schein A"]);
+    expect(r.eintraege.every((e) => e.was === "Vor dem Einsatz fehlt ein Pflicht-Nachweis")).toBe(true);
+  });
   it("vorn steht zuerst, was die Person selbst trägt", () => { const r = liste([f("pflicht_vor_einsatz", { schwere: "rot", tag: "2030-01-09" }), f("tausch_offen")]); expect(r.eintraege[0].regel).toBe("pflicht_vor_einsatz"); expect(r.vorn.map((e) => e.regel)).toEqual(["tausch_offen", "pflicht_vor_einsatz"]); });
   it("wer heute vertreten wird, liest es, statt eine leere Liste für „nichts zu tun“ zu halten", () => {
     const D = { ...teile.DRAN, vertretung: { fuhrpark: "material" } }, r = (p) => wasLiegtBei({ profil: p, teile: { ...teile, FILES: { [p]: { faelle: [] } }, DRAN: D }, jetzt });
