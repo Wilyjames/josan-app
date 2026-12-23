@@ -1117,7 +1117,7 @@ import { nachweisSperre } from "./nachweisSperre1213.js";   // Z1 N3 (13.12) : b
 export function ohnePlanGrund(namen, nachweis) {
   const zu = new Set(((nachweis && !nachweis.grund && nachweis.treffer) || []).map((t) => namensSchluessel(t.name)));
   const mit = namen.filter((n) => zu.has(namensSchluessel(n))), ohne = namen.filter((n) => !zu.has(namensSchluessel(n)));
-  return [mit.length ? `${mit.join(", ")} — ${tt("Nachweis abgelaufen")}` : "", ohne.length ? `${ohne.join(", ")} — ${tt("Abwesenheit genehmigt oder Schicht abgelehnt")}` : ""].filter(Boolean).join(" · ");
+  return [mit.length ? `${mit.join(", ")} — ${tt(nachweis.treffer.every((t) => t.fehlt) ? "Nachweis fehlt" : nachweis.treffer.some((t) => t.fehlt) ? "Nachweis fehlt oder abgelaufen" : "Nachweis abgelaufen")}` : "", ohne.length ? `${ohne.join(", ")} — ${tt("Abwesenheit genehmigt oder Schicht abgelehnt")}` : ""].filter(Boolean).join(" · ");
 }
 /** A1 (23.12.2026) : les Schichten que cet envoi RETIENT (Nachweis échu, sans motif de la direction), « clé de la personne|sid ».
  *  Sans elles, la copie envoyée se posait aussi sur la Schicht retenue : comptée « gesendet », visible au téléphone. null = rien de retenu. */
@@ -1129,6 +1129,6 @@ export function zurueckGehalten(week, nachweis) {
 export function zurueckText(nachweis) {
   if (!nachweis || nachweis.grund || !(nachweis.treffer || []).length) return "";
   const je = new Map();
-  for (const t of nachweis.treffer) { const g = je.get(t.name) || { tage: [], scheine: new Set() }; const [, m, d] = String(t.datum).split("-"); g.tage.push(`${d}.${m}.`); (t.scheine || []).forEach((x) => g.scheine.add(x)); je.set(t.name, g); }
-  return `${tt("Zurückgehalten")}: ${[...je].map(([n, g]) => `${n} (${[...new Set(g.tage)].join(", ")} · ${[...g.scheine].join(", ")} ${tt("abgelaufen")})`).join("; ")}`;
+  for (const t of nachweis.treffer) { const g = je.get(t.name) || { tage: [], scheine: new Set(), fehlt: true }; const [, m, d] = String(t.datum).split("-"); g.tage.push(`${d}.${m}.`); (t.scheine || []).forEach((x) => g.scheine.add(x)); if (!t.fehlt) g.fehlt = false; je.set(t.name, g); }
+  return `${tt("Zurückgehalten")}: ${[...je].map(([n, g]) => `${n} (${[...new Set(g.tage)].join(", ")} · ${[...g.scheine].join(", ")} ${tt(g.fehlt ? "fehlt" : "abgelaufen")})`).join("; ")}`;
 }
