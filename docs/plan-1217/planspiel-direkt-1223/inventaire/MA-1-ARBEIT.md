@@ -122,7 +122,7 @@ Réponses comptées sur les sept de l'INFO-STANDARD (Was, Wen, Wann, Warum, Folg
 | Zwilling, pièce qui expire | « sonst fällt deine Schicht am weg » (jour perdu, défaut trouvé en regardant) | « … am Mo 04.01. weg » | 3 → 4 |
 
 Égalité : pastille Plan 5 = « 5 Schichten » sur KW 52 = 5 sur KW 53. Touches : inchangées, une pour aller à KW 53, une pour ouvrir PSA. Aucun débordement à 360 et 390.
-Images 390 avant et après : `ma1/info-vor-nach-390.jpg`. **Pas fait :** dix lignes au hasard (six comptées), image 1440, temps d'ouverture. « fehlt noch » ne dit pas encore qui complète le numéro.
+Images 390 avant et après : `ma1/info-vor-nach-390.jpg`. **Pas fait :** dix lignes au hasard (six comptées), image 1440, temps d'ouverture. « fehlt noch » dit maintenant qui saisit le numéro (fda4fdc78b3, vu à 320 et 1440).
 « fällt … weg » suit encore la Sperre comme avant ; `c2/sperre-1223` change la phrase voisine de `maKette.js` : garder les deux côtés.
 
 ## Une source tombe, une par une · 23.12. · `c4/ma-union-1223` @ 15ca5eec40d
@@ -144,8 +144,14 @@ D20 depuis Plan et D22 (« Schichten warten », « Wochenplan bestätigen », co
 
 Heute, Plan, Stunden, Team et une Schicht ouverte, pour un Mitarbeiter et un Sakra, à 320, 414, 768, 1024 et 1440 : rien ne déborde, aucun mot coupé (mesuré). Regardé en image pour le Sakra : les cinq écrans à 320, Heute et Plan à 1440, la Schicht à 768 et 1440, Heute à 768.
 Un défaut vu : sous « Feierabend », le bouton de message tombait seul, collé à 768. Corrigé dans 5aa0ee07861, revu à 320, 360, 768 (images) et 1440 (mesure), pendant et après la Schicht.
-MANQUE encore : ouverture (3,1 s), P6, Push, un vrai téléphone.
+MANQUE encore : ouverture (Z4, voir plus bas), P6, Push, un vrai téléphone.
 
 ## Nuit et semaine vide à toutes les largeurs (22:20)
 
 Deux défauts vus à 01:30, corrigés dans ad4a85e5b5a : à 1440, la moitié droite du Plan ouvrait la Schicht de ce soir au lieu de celle qui court ; à 320, « Fahrgemeinschaft: … fährt » sur deux lignes mordait sur la ligne d'après. Revus en image.
+
+## Ouverture, remesurée (22:35, processeur ×4, trois passages, sans la clé de Z4)
+
+Schicht de la coque à 0,9 s ; Plan à 3,3 à 3,7 s (but 3 s) ; processeur normal : 0,3 s et 1,8 s.
+**Défaut vu dans les images :** la carte de la Schicht part après 0,8 s. Viennent ensuite un écran blanc « Wird geladen … », puis le logo sombre une deuxième fois, puis le Plan.
+Le remède existe chez Z4 : `perf:ma_heute_sofort_1223` (`c4/app-start-tete-1223`) garde la carte devant l'app. Je n'ai rien changé ; pas essayé par moi. À allumer avec sa tête.

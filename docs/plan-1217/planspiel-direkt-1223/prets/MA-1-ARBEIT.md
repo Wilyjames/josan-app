@@ -71,7 +71,7 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 - Rien ne se perd : le détail d'une ligne est dans sa feuille ; « Was das Büro für dich macht », « Nicht gelesen » et « Alles, was über dich läuft » sont fermés tout en bas.
 - Vu : 320, 360, 390, 768, 1440 sans débordement ; à 360, la feuille s'ouvre, se ferme au Retour et à Échap, son bouton et celui de la ligne mènent à la Fahrgemeinschaft.
 - **Pas vu :** plus de cinq choses à la fois et la ligne « Nicht gelesen » (bancs seulement), un vrai téléphone.
-- Même tête : « Ist-Zeit eintragen · 18.12. » ouvre la Schicht de ce jour, saisie ouverte (vu à 360). Reste : le même geste dans l'ancienne vue « Alles, was über dich läuft » ouvre la semaine du jour.
+- Même tête : « Ist-Zeit eintragen · 18.12. » ouvre la Schicht de ce jour, saisie ouverte (vu à 360). Le même geste dans « Alles, was über dich läuft » : corrigé dans 9ea24466f19.
 
 ## Série large sur la réunion 15ca5eec40d
 
@@ -103,3 +103,9 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 - Heute à 320 : « Fahrgemeinschaft: … fährt » sur deux lignes ne couvre plus la ligne d'après. À 390, même hauteur qu'avant.
 - Bancs : 4 rouges sur 255 fichiers, les mêmes sans ce commit (`hint-err-warn-paie` ⑥ deux fois, `ma-optionen-1219` ④, `ma-telefon-netz-zurueck` ② qui vient de mon dossier de travail : React y est chargé deux fois).
 - **Pas vu :** un vrai téléphone.
+
+## Deux lignes MANQUE de plus (22:50)
+
+- `c4/h98-ma-nacht-1223` @ 9ea24466f19893830f86d19a9a279b5120e5d1d3 (au-dessus de la nuit ; h98-konto f9fe83f0c0d fusionnée) : « Ist-Zeit eintragen » dans « Alles, was über dich läuft » ouvre la Schicht du 18.12., saisie ouverte ; Retour ramène à Heute. Vu à 360. Sans clé.
+- `c4/ma-nummern-1223` @ fda4fdc78b30ba4017c94db5c2893fbd65c756c5, un commit sur `c4/app-gesamt-next-1223` @ 084f3df40cb : chez le Sakra, sous SAP-Nr. et Share-ID vides, « Beide Nummern trägt die Einsatzleitung ein. Brauchst du sie jetzt, frag im Team nach. » Vu à 320 et 1440. Cette ligne n'est pas dans h98 : les cases y montrent encore « — ».
+- Bancs : verts, sauf `ma-telefon-netz-zurueck` ② (mon dossier de travail, voir plus haut).
