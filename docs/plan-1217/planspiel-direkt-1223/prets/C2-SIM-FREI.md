@@ -95,3 +95,8 @@ Les mêmes nombres sur le bus sans mes changements ; test-04 est passé au vert.
 - Où : recherche, légende, et sur la carte d'un Ablauf ou d'un projet.
 - **Défaut de ma livraison c2d59c0a2f1, corrigé** : la carte « Empfohlen » empêchait « trois réglages au plus » chez Einsatzleitung et Geschäftsführung (test-42-einst-vorn rouge). Elle a maintenant sa propre forme.
 - `ketten.js`, `ketten-daten.js`, `auffaellig.js`, `stil-zz8-ketten.css`. test-47-ketten 32/32 et test-44 8/8 en 1440, 390, 360 ; recette verte en 1440 et 390 : 81 oui, 31 en partie, 18 à juger dans l'app. Pas essayé dans la vraie app.
+
+## 5.5 : les Fristen, forme de l'app (23.12., soir)
+
+- `liegt.js` montre aussi les cas ouverts, ceux signalés après leur Frist et ceux qui ont seulement cessé d'être signalés ; une valeur vide dit « noch nicht gemessen ». Essayé avec la forme de aee057f70b2 et des nombres inventés : test-36-liegt 14/14 en 1440, 390, 360. Pas vu avec les données de l'app.
+- Recette : 83 oui, 26 en partie, 3 remplacées par un ordre plus récent (V.3, 2A.5, 4.3), 18 à juger dans l'app. 2C.3 et I.9 sont le travail de C2-SPERRE.
