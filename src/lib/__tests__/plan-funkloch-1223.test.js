@@ -75,6 +75,14 @@ describe("Wochenplan : saisie pendant une coupure", () => {
     expect(server.blocks[0].days[3].uhrzeit).toBe("09:00-17:00"); basis = null; netz = false; const g = datei(); g.plane(TAG, mit(server, (d) => { d.uhrzeit = "10:00-18:00"; })); await vi.advanceTimersByTimeAsync(1000);
     expect(deponiert).toEqual(["10:00-18:00"]); expect(g.schreibtGerade(TAG)).toBe(false);
   });
+  it("PANNE du serveur (5xx) dès le premier essai, réseau présent : la saisie attend, l'écran le dit, elle repart, le collègue reste", async () => {
+    let krank = true; const bleibt = [], weg = [], tuer = async (t, w) => { if (krank) { const e = new Error("plan_woche_schreiben: Service Unavailable"); e.status = 503; throw e; } return schreiben(t, w); };
+    planFunklochAnschliessen({ basis: () => klon(basis), konto: () => konto, packen: packWeek, endgueltig: () => false, sagen: (t, art, b, m) => bleibt.push([art, unpackWeek(m).blocks[0].days[3].uhrzeit]), erledigt: (t) => weg.push(t) });
+    const f = schreibFile({ schreiben: tuer, belegen: () => () => {}, aufFehler: (e) => fehler.push(e.message) }); f.plane(TAG, mit(start(), (d) => { d.uhrzeit = "09:00-17:00"; })); await vi.advanceTimersByTimeAsync(1000);
+    expect(bleibt).toEqual([["wartet", "09:00-17:00"]]); expect(f.schreibtGerade(TAG)).toBe(true); expect(fehler).toEqual([]);
+    server = mit(server, (d) => { d.tp = "Tor Zwei"; }); krank = false; await vi.advanceTimersByTimeAsync(6000);
+    expect(server.blocks[0].days[3]).toMatchObject({ uhrzeit: "09:00-17:00", tp: "Tor Zwei" }); expect(weg).toEqual([TAG]); expect(konflikte).toEqual([]);
+  });
   it("un refus du serveur ou un autre compte : jamais rejoué", async () => {
     const nein = vi.fn(async () => { const e = new Error("Keine Berechtigung"); e.code = "42501"; throw e; }), f = schreibFile({ schreiben: nein, belegen: () => () => {}, aufFehler: (e) => fehler.push(e.message) });
     f.plane(TAG, start()); await vi.advanceTimersByTimeAsync(20000); expect(nein).toHaveBeenCalledTimes(1); expect(fehler).toEqual(["Keine Berechtigung"]);
