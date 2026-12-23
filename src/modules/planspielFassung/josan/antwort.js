@@ -40,6 +40,7 @@ export function wegKarte(o, i, { D1, ged = null }) {
     bes.length ? `Bett: ${viele(ein(bes.map((b) => b.uk && b.uk.text))) || 'nicht gelesen'}.` : '',
     gr.length ? `Nachweis: ${ende(gr.slice(0, 2).join(' · '))}` : bes.length ? 'Nachweis: nichts offen.' : '',
     mat.length ? `Material: ${mat.join(', ')}.` : '',
+    gr.some((t) => /noch nicht geprüft/.test(t)) ? 'Vor dem Einteilen prüfen: Ein gültiger Nachweis ist nicht gelesen.' : '',
     erf.length ? `Erfahrung: ${viele(erf, 2)}.` : '',
   ].filter(Boolean).join('\n') }
 }
@@ -75,6 +76,7 @@ async function brennt(b, rechne) {
 const WEGE = 'zwilling_wege'
 const EINSATZ = /^(Niemand eingeteilt|Stelle unbesetzt|Zusage abgelehnt|Zusage fehlt|Pflicht vor dem Einsatz|Nachweis abgelaufen)$/
 async function einspringen(q, b, rechne, { heute, fallOffen }) {
+  if (q.nurOffen) return null   // « Wer kann … übernehmen? » : Josan juge les Nachweise plus strictement que la ville ; il répond, le bouton mène à la ville
   if (andereWoche(q.text)) return null
   if (!b.D1 || !b.D2 || !b.kern) return fertig([satz('Der Wochenplan der Stadt ist gerade nicht gelesen. Ich kann keinen Ersatz rechnen.')])
   const tag = tagAus(q.text, heute), sonntag = plusTage(heute, (7 - new Date(heute + 'T12:00:00Z').getUTCDay()) % 7); if (tag && (tag < heute || tag > sonntag)) return null   // le moteur joue d'aujourd'hui à dimanche
@@ -89,7 +91,6 @@ async function einspringen(q, b, rechne, { heute, fallOffen }) {
     const w = await wegeVon(f, b, rechne, 3)
     return fertig([satz(`${f.ti}: ${w.wege.length ? `Es gibt ${zahl(w.wege.length, 'Weg', 'Wege')}.` : ende(w.grund)}`), ...karten(w.wege, WEGE), ...karten([fallKarte(f, { wege: [], grund: '' })], 'zwilling_fall'), grenze(NUR_GERECHNET)], [fallKnopf(f)])
   }
-  if (!ids.length && q.nurOffen) return null
   if (!ids.length) return fertig([satz(`${wo ? wo[0].toUpperCase() + wo.slice(1) + ' ist' : 'Diese Woche ist'} keine Schicht ohne Person.`), grenze('Fällt jemand aus, frag mich: Was passiert, wenn … ausfällt?')])
   const r = await rechne({ art: 'fall', id: 'josan-schicht', ids }); if (!r.gelesen) return fertig([satz(`Den Ersatz ${wo} kann ich gerade nicht rechnen: ${ende(r.grund)}`)])
   return fertig([satz(r.opt.length ? `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es diese Wege.` : `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`), ...karten(r.opt.slice(0, 3).map((x, i) => wegKarte(x, i, b)), WEGE), grenze(NUR_GERECHNET)], [offnen({ haus: 'g2', raum: 'Hier hakt es' }, 'Im Planspiel öffnen: Besetzt')])
@@ -105,12 +106,14 @@ async function wenn(q, b, rechne, { heute, echt = heute }) {
   if (!r.gelesen) return fertig([satz(`Den Ausfall von ${n} kann ich gerade nicht rechnen: ${ende(r.grund)}`)])
   const zeit = heute !== echt ? (heute === sonntag ? `am ${T(heute)}` : `vom ${T(heute)} bis Sonntag, ${T(sonntag)}`) : heute === sonntag ? `heute, ${T(heute)}` : `von heute bis Sonntag, ${T(sonntag)}`, knopf = [offnen({ ausfall: { wie, name: n } }, `Im Planspiel öffnen: ${n} fällt aus`)], S = L(r.schichten), o = r.opt[0]
   if (!S.length) return fertig([satz(`Fällt ${n} aus (${zeit}), wird dadurch keine Schicht offen.`), grenze(NUR_GERECHNET)], knopf)
+  // le moteur compte toute la semaine ; ce qui est déjà passé ne se sauve plus : même filtre que la ville (fin après maintenant)
+  const w0 = await rechne({ art: 'woche' }), vorbei = w0 && w0.gelesen !== false && Array.isArray(w0.woche) ? w0.woche.filter((s) => !(s.bis > b.kern.jetzt)).reduce((m, s) => m + s.off, 0) : null, bleibt = (off) => (vorbei == null ? 'eine nicht gelesene Zahl von Stunden' : stdM(Math.max(0, off - vorbei)))
   const rueck = o && o.p.length ? r.rueck : o && o.f.length ? r.rueckFz : null
   return fertig([
-    satz(`Fällt ${n} aus (${zeit}), reißt das ${stdM(r.summe)} auf, in ${zahl(S.length, 'Schicht', 'Schichten')}. ${o ? `Mit dem besten Ersatz bleiben in der ganzen Woche ${stdM(o.off)} offen.` : `Dafür gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`}`),
+    satz(`Fällt ${n} aus (${zeit}), reißt das ${stdM(r.summe)} auf, in ${zahl(S.length, 'Schicht', 'Schichten')}. ${o ? `${vorbei == null ? 'Wie viel danach offen bleibt, ist gerade nicht gelesen.' : `Mit dem besten Ersatz bleiben ab jetzt bis Sonntag ${bleibt(o.off)} offen.`}` : `Dafür gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`}`),
     { text: '', block: 'zwilling_schichten', liste: S.map((s) => `${s.bn}, ${s.wann}`) },
     ...karten(r.opt.slice(0, 3).map((x, k) => wegKarte(x, k, b)), WEGE),
-    ...(rueck ? [grenze(rueck.opt ? `Sagt auch der Ersatz ab: ${wegTitel(rueck.opt)}, ${stdM(rueck.opt.off)} bleiben offen.` : `Sagt auch der Ersatz ab, gibt es keinen zweiten: ${stdM(rueck.off)} bleiben offen.`)] : []),
+    ...(rueck ? [grenze(rueck.opt ? `Sagt auch der Ersatz ab: ${wegTitel(rueck.opt)}, ${bleibt(rueck.opt.off)} bleiben ab jetzt bis Sonntag offen.` : `Sagt auch der Ersatz ab, gibt es keinen zweiten: ${bleibt(rueck.off)} bleiben ab jetzt bis Sonntag offen.`)] : []),
     ...(L(r.ng).length ? [grenze(`Nicht gelesen: ${r.ng.join(', ')}.`)] : []), grenze(NUR_GERECHNET)], knopf)
 }
 
