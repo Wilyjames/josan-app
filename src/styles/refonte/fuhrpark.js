@@ -58,6 +58,14 @@ ${k(".kf-liste")}{gap:0;max-height:none;overflow:visible;padding-right:0}${k(".k
 ${k(".sec>.sec-b>.kf-liste")}{margin-left:-18px;margin-right:-18px}
 ${k(".kf-item:not(.rf-fuhrpark-form)")}{background:transparent;box-shadow:none;border-style:solid;border-width:1px 0 0 3px;border-top-color:var(--linie-weich);border-radius:0;padding:12px 18px 12px 15px;margin:0;gap:6px}
 ${k(".kf-item:not(.rf-fuhrpark-form):last-child")}{border-bottom:1px solid var(--linie-weich)}
+/* 23.12 · CSS-BUERO : « Verbunden » flottait seul à droite, une ligne sous « Bearbeiten » et « Löschen ». Les trois gestes sur UNE ligne ; le volet ouvert prend sa largeur entière. */
+@media (min-width:621px){
+ ${k(".kf-item:not(.rf-fuhrpark-form):has(>.vb-leiste)")}{display:flex;flex-flow:row wrap;align-items:flex-start}
+ ${k(".kf-item:not(.rf-fuhrpark-form):has(>.vb-leiste)>*")}{flex:1 1 100%;min-width:0}
+ ${k(".kf-item:not(.rf-fuhrpark-form):has(>.vb-leiste)>.kf-lt-akt")}{flex:0 0 auto}
+ ${k(".kf-item:not(.rf-fuhrpark-form)>.vb-leiste")}{flex:1 1 0;margin:0;justify-content:flex-start}
+ ${k(".kf-item:not(.rf-fuhrpark-form)>.vb-leiste:has(>:nth-child(2))")}{flex:1 1 100%;flex-direction:column;align-items:flex-start;gap:8px}
+}
 ${k(".kf-item.orange:not(.rf-fuhrpark-form)")}{background:var(--rf-fp-offen)}
 ${k(".kf-item.klickbar:hover,.kf-item.klickbar:focus-visible")}{background:var(--rf-fp-papier);box-shadow:none;transform:none}
 ${k(".kf-item-t")}{font-weight:650;color:var(--tinte)}
@@ -183,4 +191,15 @@ ${k(".kf-lt-betraege>.kf-lt-b:first-child")}{border-left:0}
  .rf-fuhrpark-bedarf .sec-h>.lbl{display:inline-flex;flex-direction:row;align-items:center;gap:.5rem;min-height:var(--tap)}
 }
 /* ---- fin ANKER-css-seite-fuhrpark ---- */
+/* 23.12 · CSS-BUERO lot 3. Übergabe-Protokolle : un lien dans une note prend la couleur de la note (4,40) ; en sombre, les
+   libellés du filtre et « Noch kein … » étaient en gris fixe (3,36) ; le titre des écarts décollé de sa liste. */
+.shell .rf-fuhrpark .kf-abl.kf-hinweis .linkbtn:not(.del){color:inherit}
+.shell .fz-fb-filter label,.shell .fz-akte-leer{color:var(--tx-muted)}
+.fz-akte-alarme>b{margin-bottom:4px}
+/* 23.12 · CSS-BUERO lot 5. Auto ↔ Mitarbeiter : la case « nur offene » à côté de son mot, le titre « KW … » au même retrait que son
+   tableau ; Fahrten : « Zeitraum-Anker » à la hauteur de sa date ; Steuerung : les boutons décollés de la liste. */
+@media(min-width:641px){
+.shell .rf-fuhrpark .sec-h>.lbl:has(>input[type=checkbox]){flex-direction:row;align-items:center;gap:8px;margin:0 0 0 14px;min-width:0}
+.shell .rf-fuhrpark .sec-h>.sec-t:first-child{padding-left:18px}
+.shell .rf-fuhrpark .kf-lt-form>.lbl:has(>.datum-feld){display:flex;align-items:center;gap:var(--sp-2)}}
 `;
