@@ -190,7 +190,7 @@ describe("K07.1 · der Wochenplan benutzt die Helfer", () => {
     const repo = readFileSync(new URL("../data/repositories/planung.js", import.meta.url), "utf8");
     expect(repo).toContain("_konflikte.set(tag, umbasierteKonflikte(tag, f.konflikte));");
     expect(repo).toContain("const offen = umbasierteKonflikte(tag, _konflikte.get(tag) || []);");
-    expect(repo).toContain("const k = offen[wo]; umbasierterKonfliktErledigt(tag, pfad);");
+    expect(repo).toContain("const k = offen[wo]; if (wahl !== \"meins\") { umbasierterKonfliktErledigt(tag, pfad); konfliktHalten(tag); }");
     expect(repo).toContain("return _konflikte.has(tag) ? umbasierteKonflikte(tag, _konflikte.get(tag)) : null;");
     expect(fenster).not.toMatch(/weeks\[i\]=r\.woche/);
   });
