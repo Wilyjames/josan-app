@@ -11,8 +11,12 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 | 3 · `72f5a322a4c` | Un Vorschlag se prend (« Ja, ausführen »), une erreur se reprend ou se retire ; la carte se voit aussi dans « Mein Zwilling » (vue Fokus) ; 1 000 ordres lus au lieu de 200 | `20261223140000` | `zwilling:vorschlag_ja_1223` |
 | 4 · `dacc5d30f78` | Un profil sans personne a un remplaçant ; un compte jamais ouvert ne compte pas comme une personne | `20261223141000` | `zwilling:ersatz_person_1223` |
 | 5 · `17bdfb7e411` | Contrôle chaque heure, une cloche par jour à la Geschäftsführung, carte « Warum geht es nicht weiter? » ; retrait automatique des doublons et des faits disparus, avec la raison | `20261223142000` | `zwilling:warum_stau_1223`, `zwilling:selbst_aufraeumen_1223` |
+| 6 · `045d486da53` | 14 jours sans réponse : « abgelaufen », revient après 7 jours si le fait existe encore ; vieilles cloches d'information du bureau retirées ; fonction qui ferme les anciens dossiers | `20261223143000` | `zwilling:selbst_aufraeumen_1223`, `zwilling:meldungen_ablegen_1223` |
+| 7 · `ca641727a27` | La règle du lot 1 aux deux autres endroits (intérieur Signale, file dérivée) | – | aucune, défaut certain |
 
-- Migrations dans l'ordre 140000 → 141000 → 142000 (142000 a besoin des deux autres). Inverses dans l'ordre contraire ; les deux tables restent.
+- Anciens dossiers : la migration ne ferme rien. Le geste est dans `docs/plan-1217/compte2/besoins/blockaden-1223-ALTE-DOSSIERS.sql` : d'abord compter, puis fermer. Le retour est écrit.
+- Montée après 7 jours : c'est la cloche du jour (lot 5), qui compte les Vorschläge de plus de 7 jours chez la Geschäftsführung.
+- Migrations dans l'ordre 140000 → 141000 → 142000 → 143000 (chacune a besoin des précédentes). Inverses dans l'ordre contraire ; les trois tables restent.
 - Chaque migration se pose AVANT d'allumer sa clé. 142000 crée le job `zwilling-stau-waechter` (minute 38) ; clés AUS, il ne fait rien.
 - La limite de 1 000 lignes (140000) agit dès la pose, sans clé.
 - Ordre d'allumage conseillé : `warum_stau` (il ne fait que compter), regarder un jour, puis `ersatz_person`, `vorschlag_ja`, enfin `selbst_aufraeumen`.
@@ -23,7 +27,7 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 **Limite** : elle est dans la liste d'exclusion PGlite, comme tous les bancs PGlite du dépôt. Elle ne tourne donc PAS seule dans la suite.
 
 ## Joué
-- L'épreuve PGlite : 13/13 en UTC et à Berlin (jouée avant d'entrer dans la liste d'exclusion), inverses et nouvel aller compris.
+- L'épreuve PGlite : 16/16 en UTC et à Berlin (jouée avant d'entrer dans la liste d'exclusion), inverses et nouvel aller compris.
 - Dossiers touchés, à Berlin et en UTC : `lib/vernetzung`, `zwillingRegler`, `planspielFassung/direkt`, `modell1222/domaenen`, `tagesbericht` ; à Berlin seulement : `notifications`, `plan1222/ablaeufe`.
 - Gardes de textes, de gestes, de migrations et de la liste PGlite ; build ; lint (aucune erreur nouvelle).
 - Quelques essais dépassent 20 s quand plusieurs suites tournent ensemble ici ; rejoués seuls, ils sont verts.
@@ -41,10 +45,10 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 
 ## Pas réparé ici
 - Dans la carte, « Kritische Meldungen » n'a pas de bouton : la cloche n'a pas d'adresse dans l'app. Le texte dit quoi faire.
-- `lesen/innen/signale.js:125` et `host/innenSignale1220.js:79` comptent encore les messages lus.
-- Les neuf sortes de messages qui ne se retirent jamais (STAU v2, A ③), les Nachweise hors semaine (D), les heures d'octobre et de novembre (C, paie).
+- Trois des neuf sortes de messages demandent un geste et ne sont pas retirées : Absage, Bewertung, Nachweis reçu. Il faut une règle par objet, et la cloche doit nommer l'objet.
+- Les Nachweise sans Sperre : chez C2-SPERRE. Les propositions groupées par sorte : chez Z1 (compte 4). Les heures d'octobre et de novembre en une ligne : pas faites.
 - Une alarme critique confirmée par une personne reste ouverte chez les autres.
-- L'ancien lanceur et `zwilling_netz_spiegeln()` côté serveur voient encore les 28 vieux dossiers ; les fermer pour de bon demande le oui du Chef.
+- `zwilling_netz_spiegeln()` et l'ancien lanceur voient les vieux dossiers tant qu'ils sont ouverts ; une fois fermés, le premier les saute. `n3_traeger_ohne_recht()` n'est pas touché.
 - La Lohnbuchhaltung n'a pas de remplaçant, exprès : l'écran le dit quand son profil n'a personne.
 
 ## Au compte 4
