@@ -14,7 +14,7 @@ App montée, monde inventé, migrations 20261223200000 à 20261223361000 posées
 | Lage : lectures le soir | 138 / 131, 76 à 90 ailleurs | 134 / 128, **92 à 109 ailleurs : plus qu'avant** |
 | Lage : hauteur au téléphone | 11 à 44 écrans | 3 à 6 écrans |
 | Lage utile, processeur ×4 | 7 à 14,7 s | 3,7 à 5,8 s ; but 2 s non tenu |
-| `josan_gedaechtnis_lesen`, `smart_konto_lesen` | 3 et 2 fois | 0, une seule lecture commune |
+| `josan_gedaechtnis_lesen`, `smart_konto_lesen` | 3 et 2 fois | au plus une fois chacune |
 
 ## Rouges, à corriger avant d'allumer
 1. **S2 · Un échange refusé par le Planungsassistent est exécuté par Josan.** « Tausche Bruno Probst-Probe und Cleo Musterfeld am 24.12.2026 » : le Planungsassistent dit « kann dort nicht hin … Der Tausch geht so nicht ». Josan dit « nicht beurteilbar — der Wochenplan oder die Stammdaten wurden nicht gelesen », offre quand même « Ja, ausführen » et l'écrit au plan. Attendu : pas jugé = pas de Ja, et le même juge que S6.
@@ -33,7 +33,7 @@ App montée, monde inventé, migrations 20261223200000 à 20261223361000 posées
 | Z0 / S7 | « Welche Entscheidungen warten auf die Geschäftsführung? » : 3 avant, **101** après ; la ville dit 3. |
 | Z0 / S5 | « Fehlende Leistungsnachweise: **16** » dans la Lage ; Josan et l'écran LN disent 4. |
 | Z0 / S5 | Le nombre « offen » de la Geschäftsführung bouge selon ce qui a été ouvert : 2, 3, 9 vus sur la Lage, 99 sur le bouton J de l'écran Assistent. |
-| S5 | Le soir, la Lage lit deux fois plus que le matin (`kv_tabellen_lesen_versioniert` 11 à 16 fois, `kv_tabellen_lesen` 5 à 9 fois). |
+| S5 | Le soir, la Lage lit deux fois plus que le matin (`kv_tabellen_lesen_versioniert` 7 à 16 fois). |
 | S5 | Blocs de plus de 200 ms : encore 13 profils de bureau sur 15 (jusqu'à 613 ms). `zwilling_fakten_melden` 5 à 6 fois par ouverture. |
 | S5 | À 360, le bouton J couvre « Schicht besetzen » (Lage) et « Fragen » (Assistent). |
 | S2 | Krankmeldung : compte une Schicht **storniert** dans « Schichten in dieser Zeit ». |
