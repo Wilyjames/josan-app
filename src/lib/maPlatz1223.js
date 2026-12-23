@@ -13,3 +13,5 @@ export function tagErledigt({ vorbei, heute, zaehlt, st, ist, lnZeile, ln }) {
 }
 /** Les heures faites montrées d'abord ; le reste derrière « Alle zeigen ». */
 export const STUNDEN_ZUERST = 7;
+/** « Geplant », cinq lignes comme avant : la Schicht d'aujourd'hui (ou la nuit qui court encore) reste visible, seuls les jours suivants se replient. */
+export function geplantTeilen(planned) { const l = planned.slice(0, 5); return { heute: l.filter((r) => r.today), danach: l.filter((r) => !r.today) }; }
