@@ -40,7 +40,8 @@ for (const [name, jetzt] of uhren) {
   const alt = r("echt/bau/rest.json").m, K = kontextNeu({ sb: supabase, profil: drole, jetzt: jetzt * 60000 }); teile.push({ name: "haeuser (inventé)", braucht: [], liefert: ["KENN"], tabellen: [], rechne: async () => ({ KENN }) }); const l = await laufen(K, teile); teile.pop();
   for (const e of l.bericht) if (e.zustand !== "fertig") console.log("Teil", e.name, e.zustand, e.grund || ""); const da = (n) => J(K.werte.get(n)), KO = da("KOMMT"), SZ = da("SZENARIEN"), KB = da("KOMMTBAU"), SB = da("SZENBAU"), vor = gleich, vw = weg.length;
   stuecke[name] = J({ kommtH: KB, haltS: SB });
-  if (KO) for (const x of KO.rot) delete x.objekt;   // champ ajouté : l'objet de la ville, sans la semaine en dur
+  if (KO) for (const x of KO.rot) { delete x.objekt; delete x.art; delete x.personen; }   // champs ajoutés : le chemin vers la chose dans la ville (voir kette-kommt.mjs)
+  if (SZ) for (const x of SZ.szenarien) for (const y of x.schritte) delete y.objekt; if (KB) KB.h1.rot = KB.h1.rot.map((q) => q.slice(0, 6)); if (SB) for (const q of SB.s) q[1] = q[1].map((y) => y.slice(0, 7));
   // écart voulu : les 7 jours comptent aussi la semaine d'après (l'original s'arrêtait au lundi suivant)
   const alt7 = r("echt/app/kommt-1h-neu.json"), neu7 = KO && KO.sch7, orig7 = alt7.sch7; if (KO && JSON.stringify(neu7) !== JSON.stringify(orig7)) { if (neu7[0] < orig7[0]) throw new Error("7 Tage: weniger als vorher"); gewollt += 4; KO.sch7 = orig7; KB.h7.sch = orig7; }
   vgl(r("echt/app/kommt-1h-neu.json"), KO, name + " KOMMT"); vgl(r("echt/app/szenarien-neu.json"), SZ, name + " SZENARIEN"); const h = alt.kommt.k.h;
