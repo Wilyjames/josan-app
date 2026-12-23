@@ -1,3 +1,19 @@
+# PRÊT · S2-HANDELN · lot 21, panneaux et fenêtres du Leitwerk courts au téléphone (23.12.2026, nuit)
+
+Branche `c4/s2-tafeln-1223` @ `a19cbcca8ad` (pas `4fa25cc38ae` : là, « Zuerst bei dir » et un curseur étaient fermés à tort). Elle contient les lots 19 et 20 de la page. En patch, sans ces lots : `prets/S2-HANDELN-tafeln-seite.diff`. Ni clé ni migration, l'app ne change pas. Jusqu'à 700 px de large ; à 1440, rien ne change.
+
+- **En haut**, ce qui demande un geste. **Fermé dessous**, par titre, ce qui informe. Un point rouge ou jaune dit que quelque chose y est ouvert. Ce que la personne ouvre reste ouvert ; un saut de la page ouvre d'abord le groupe.
+- **Jamais fermé** : un champ, un curseur, le bouton principal, « Zuerst bei dir ».
+- **Sous une carte ouverte**, le bâtiment tient en une ligne (« Das Gebäude: Einsatzleitung · 5 stehen still »).
+- **Hauteurs à 360**, données inventées, avant → après : Legende 11087 → 1576, Alle Vorhersagen 5461 → 1553, Überblick 5177 → 2072, Prüfen 4314 → 1254, Alle Einstellungen 4268 → 2522, Alles finden 3650 → 702, Vorschau « Im Einzelnen » 3496 → 2285, Einsatzleitung 3315 → 2246, Wochenplan 2807 → 2055, Fuhrpark 2470 → 2265.
+- **Listes au téléphone** : 12 lignes d'abord dans « Alle Einstellungen » (avant 40), 20 dans « Wer bekommt was? » (avant 60), puis « Weitere … zeigen ».
+- **Preuve** : `test-58-kurz` (neuve) 8 sur 8 à 360 et 390, 1 sur 1 à 1440 : aucun mot perdu, aucun rouge caché sans point. Les 92 épreuves jouées à 360 et comparées à la page d'avant : aucun rouge neuf. `test-48-vier-funde` E1 est instable, avant comme après (sous charge, 16 rouges sur 18 des deux côtés) : elle lit avant la fin du calcul.
+- **Épreuves** : `abnahme/lib.mjs` ouvre les groupes (`window.KURZ_OFFEN`), car elles lisent tout le texte. `test-53-schmal`, `test-56` et `test-58` voient la page fermée, comme la personne.
+- **Fichiers** : `kurz.js` et `stil-zz7-kurz.css` neufs, `reihenfolge.txt`, `empfang.js`, `einstell.js`, `abnahme/`.
+- **Pas fait** : essai monté dans l'app ; vrai téléphone. Le Fuhrpark reste haut : sa phrase, ses trois comptes et ses six pièces restent visibles.
+
+---
+
 # PRÊT · S2-HANDELN · lot 20, « Der Zwilling » : qui agit, Tankbeleg, une seule question (23.12.2026, soir)
 
 App : `c4/s2-zwilling-zustaendig-1223` @ **`66a8687b21b`** (pas `6bff6743cfc` : là, le Ja du Wochenkontingent n'écrivait rien), trois commits sur `c4/app-gesamt-1223` @ `493e00334e5`. Page : `c4/s2-tankbeleg-1223` @ `e8797640654`, un commit sur `c4/seite-1223` @ `f91dd7371ac` ; le même en patch : `prets/S2-HANDELN-tankbeleg-seite.diff`.

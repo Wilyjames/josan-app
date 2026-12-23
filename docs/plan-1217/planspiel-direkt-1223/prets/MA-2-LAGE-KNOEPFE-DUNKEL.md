@@ -95,4 +95,4 @@ Limites : « 6 Aufgaben-Träger … » est une seule ligne, elle mène au premie
 
 ### Suite (24.12.)
 - 2872ad19eb2, même branche `c4/ma2-reste-1223` : quelqu'un sans voiture, ou dont la Mitfahrt est annulée, voit « Noch kein Fahrzeug » avant la PSA, et la ligne reste orange. Aucune clé, aucune migration.
-- Rouges, part 6/6 : `c4/rouges-6-1223` @ ecc85dee8e6, une ligne par rouge dans ROUGES-C4-1223.md.
+- Rouges, part 6/6 : `c4/rouges-6-1223` @ 999dee351f1, une ligne par rouge dans ROUGES-C4-1223.md.

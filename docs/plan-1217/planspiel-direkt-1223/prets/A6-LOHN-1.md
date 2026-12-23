@@ -18,3 +18,9 @@ Base : `c4/h98-konto-1223` @ 45c372157e5. Aucune migration.
 
 ## Tests
 1 013 fichiers voisins (Lohn, Anträge, Abschluss, clés) : 13 017 verts, 12 rouges. Un venait de moi (une ligne de trop dans `nachweis.js`), corrigé ; les 11 autres sont rouges à l'identique sur la base. La grande série entière n'est pas jouée. Les deux clés neuves n'ont pas été cliquées dans l'app montée, seulement prouvées par bancs.
+
+## Suite : @ 78e371c63d4 (24.12.2026)
+- « Stundenlöhne » : le grand vide était un bloc pas encore chargé, muet. Il dit maintenant « Wird geladen … ». Au téléphone, la liste des Wochenstunden montre cinq personnes et un bouton « Alle Mitarbeiter zeigen (24) » : page de 13 900 → 6 500 px. Ordinateur inchangé. Sans clé.
+- Les cinq gestes du Lohn et la question du contrat : vrais clics, tableau dans `inventaire/P7-LOHN.md`. Images : `bilder-A6-LOHN`.
+- `c4/personalkosten-monate-1223` @ ef5bead0580 (sur next-tout) : la somme ne compte que les mois finis, chacun à partir de trois personnes payées ; migration 20261223550000 avec retour. À relire par RECETTE.
+- `c4/emoji-kraft-2-1223` @ 147518afea1 : derniers bancs « complément nommé ».

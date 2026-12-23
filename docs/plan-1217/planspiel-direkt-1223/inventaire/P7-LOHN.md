@@ -64,10 +64,19 @@ Images et scripts : `compte4/captures/p7-lohn/clic-*`, `klicks.mjs`, `klicks2.mj
 | Kondition entfernen en décembre | tout l'historique part | clé allumée : 2 000 € d'octobre et de novembre gardés |
 | Minijob → Vollzeit le 23.12. | l'ancien contrat finit le 22.12. | clé allumée : l'app demande la date, il finit le 31.12. |
 
+## Vrais clics, cinq gestes (A6, 24.12.2026, 00:19 ; app montée, profil Chefin, données inventées)
+`c4/lohn-korrektur-1223` @ 78e371c63d4, clés neuves éteintes puis allumées.
+| Geste | Éteintes | Allumées |
+|---|---|---|
+| Vorschuss de 450 € accordé en octobre, repris, accordé de nouveau, puis « am 15. abgezogen » | échéance 15.10.2026, retenu sur octobre, mois passé | échéance 15.01.2027, 144 € retenus sur janvier (ce qu'on peut retenir), 306 € restent dus et affichés |
+| Personne sortie le 30.12, fiche retirée, Urlaub accordé jusqu'au 06.01 | 2 380,00 € | 2 940,00 € : trois jours d'Urlaub et le Feiertag, rien après la sortie |
+| DATEV, Krank à cheval sur les quatre premières semaines | 40 h pour 544 € | 32 h pour 544 € |
+| Excel du mois | sort, 2 380 € | sort, 2 940 € : les montants de l'écran |
+| Sammel-PDF | 14 Nachweise ; un Stundenlohn change après la Freigabe : 13, la personne est nommée | pareil |
+| Contrat changé au 15.01.2027 | le contrat change le jour du clic, sans question | la question s'ouvre et annonce le partage ; l'ancien contrat vaut jusqu'au 14.01 |
+
 ## MANQUE
-| Défaut | Nature |
-|---|---|
-| Vrais clics sur les autres gestes corrigés (Vorschuss, Sammel-PDF, sortant, DATEV Krank, Excel) : prouvés par bancs seulement | preuve |
+Rien de connu. Le montant d'un mois partagé (janvier 2027) est prouvé par banc, pas encore lu à l'écran.
 
 Retiré de la liste : le tableau des Konditionen à 1440 px. Il défile dans son cadre, la page ne déborde pas ; ce n'était pas un défaut.
 

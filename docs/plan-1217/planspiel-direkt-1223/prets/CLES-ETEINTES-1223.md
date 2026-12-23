@@ -3,6 +3,25 @@
 **Lu** : la carte de la production de 21:49 (`registre/stand-prod.json`) et le code en production, 24503a60c15. **102 clés** ; trois sont allumées depuis (21:58 : `planspiel:josan_antwort_1223`, `planspiel:fassung_projekt_1223`, `planspiel:ville_prognose_1222`). Toutes les migrations dont ces clés ont besoin sont posées.
 Une clé allumée par COORD2 après 21:58 peut encore figurer ici.
 
+## 0 a. Ce qui est allumé après h98j (9b2b70eddf5), carte lue à 00:24 (K7, 24.12., 00:40)
+
+| Liste | Allumées | Manquent |
+|---|---|---|
+| A · sans défaut vu | **35 sur 36** | `fix:ersatz_echte_personen_1222` |
+| C · paie et congés | **11 sur 11** | aucune |
+| D · sans effet visible | **0 sur 14** | les 14 |
+| B · cartes « Was jetzt zählt » | 0 sur 9 | quatre s'allument avec 9b38214723a, cinq attendent leur sha |
+| E · pour le Chef | 0 sur 8 | éteintes exprès |
+| F · effacent ou enlèvent | 0 sur 3 | éteintes exprès |
+
+**À allumer maintenant, 15 clés, leur code est en production :**
+- `fix:ersatz_echte_personen_1222` : sans elle, trois écrans du Zwilling et du Planspiel (« Jemand fällt aus », Einzelpunkte, « Was wäre, wenn? ») répondent « kein Ersatz » pour chaque absence, même avec des collègues libres. Je n'ai trouvé nulle part une raison écrite de la laisser éteinte.
+- les 14 de la liste D, à copier plus bas : aucun écran ne change.
+
+**Avec la tête 9b38214723a** (COORD4, 00:28) : `personal:`, `durchfuehrung:`, `zeiterfassung:` et `qm:lage_zuerst_1223`, `projekte:plan_ab_morgen_1223`, `projekte:nachtrag_spur_1223` ; pas avant : celles de la production sont encore en haut, et le code des deux dernières n’y est pas. `baustelle:karte_1223` : son code est déjà en production.
+**Avec c0e1aca4df1 (tête B)** : `zwilling:rechte_geliehen_1223`, son code n'est pas encore en production.
+**Restent éteintes, raison connue** : `zwilling:lohn_kette_1223` (Z4 corrige), `vernetzung:wirkung_lohn_1217` (Z4 la joue), `lohn:vertrag_anteilig_1223` et `lohn:vorschuss_neue_faelligkeit_1223` (A6 les joue), `nav:audit_probe_1223` et `nav:mitte_je_profil_1223` (navigation, ordre du Chef), `autopilot:geld_1214`, `ln:lage_zuerst_1223` (carte encore en haut).
+
 ## 0. Liste à allumer, prête à copier (K7, 24.12., 00:05)
 Une clé déjà allumée peut y figurer : la rallumer ne change rien.
 
@@ -87,7 +106,7 @@ Une clé déjà allumée peut y figurer : la rallumer ne change rien.
 }
 ```
 
-**E. Pour le Chef : cinq clés qui changent un droit ou le menu. Elles restent éteintes.**
+**E. Pour le Chef : cinq clés qui changent un droit ou le menu, une qui cache un bouton refusé, et une qui fait naître des tâches. Elles restent éteintes.**
 
 | Clé | Aujourd'hui | Après | Pour qui |
 |---|---|---|---|
@@ -96,6 +115,9 @@ Une clé déjà allumée peut y figurer : la rallumer ne change rien.
 | `rechte:gesundheit_lesen_katalog_1122` | Tant que la table des droits n'est pas lue, Teamleiter et Einsatzleitung ne voient pas les données de santé. | Ils les voient aussi pendant ce moment ou cette panne. | Teamleiter, Einsatzleitung. Table lue : rien ne change. |
 | `plan:treffpunkt_nur_uk_kraft` | Qui écrit le Wochenplan peut changer le Treffpunkt. | Seulement Unterkunft, Kraftstoff, Geschäftsführung et Administrator. | L'Einsatzleitung ne peut plus le changer. **Pas prête** : l'écriture par Unterkunft et Kraftstoff n'est pas prouvée sur le serveur. |
 | `zwilling:entscheidungen_einsatzleitung_1223` | L'Einsatzleitung n'a pas « Entscheidungen » dans son menu. | L'entrée s'ajoute à la fin de son menu ; elle lit les cas et ce qui a été décidé, sans montant. | Einsatzleitung. |
+| `unterkunft:nachfassen_nach_recht_1223` (A4 ; aucun droit ne change ; pas encore en production) | Unterkunft, Übersicht : tout le monde voit « Noch aktuell » ; qui ne peut que lire clique, puis lit « Nur die Unterkunft darf eine Belegung nachfassen. » | Seul qui peut écrire l'Unterkunft voit le bouton. La ligne reste visible pour tous. | Teamleiter et Fahrgemeinschaft ne voient plus le bouton. |
+| `koordination:wiederkehr_melden_1223` (C4-ABNAHME-2 ; ni droit ni menu) | Un même genre de problème, par exemple « LN fehlt », peut revenir chaque jour au cockpit : aucune tâche n'en naît. | Vu trois jours en quatre semaines, il devient une Aufgabe « Organisatorisches Problem klären: LN fehlt », avec une Glocke. Une seule ouverte par genre ; fermée sans régler le problème, elle revient après trois autres jours. | Teamleiter la reçoit. Seuls comptent les jours où la Geschäftsführung ouvre son cockpit. |
+| `planspiel:rechte_pult_1223` (LOTS-RESTES ; code dans `c4/lots-restes-suite-1223`, pas en production) | Dans la page du Planspiel, seuls la Geschäftsführung et l'Administrator lisent les réglages. La Geschäftsführung voit des boutons (Soll, Abläufe, Motoren) que le serveur refuse. | Tout le bureau lit. L'Einsatzleitung règle aussi Fristen, Vertretungen et Zuständigkeiten. Soll, Abläufe et Motoren : l'Administrator seul. | Tout le bureau, l'Einsatzleitung, la Geschäftsführung. |
 
 **F. Effacent ou enlèvent** : `notifications:purge_gelesen_1216` (90 jours, la règle du Chef est six mois), `sicherung:ohne_dateien_1223` (après une nuit de sauvegarde 650000), `verlauf:personendaten_ohne_wert_1223`.
 **G. Ne sont pas des interrupteurs à allumer** : § 1 (arrêts et pannes), `lohn:zb_team_nur_sakra_1119` (déjà en marche), les deux `vertrag_kontingent_…` (une valeur), `pose:c2_draehte_ja_1221` (une marque), les deux `perf:` de construction. `stammdaten:liste_einlesen_1223` : sans effet tant que la liste manque.
