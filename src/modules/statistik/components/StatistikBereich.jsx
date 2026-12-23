@@ -1644,7 +1644,7 @@ export function KostenTab({ st, data, toast, drole = "statistiker", schreibRecht
               <DatumFeld className="inp" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} />
             </label>
             <label>{tt("Baustelle")}
-              <JosanWahl className="inp" value={form.baustelle} disabled={form.satzModus === "satz"} onChange={(e) => setForm({ ...form, baustelle: e.target.value })}>
+              <JosanWahl className="inp" data-anker="statkosten.baustelle" value={form.baustelle} disabled={form.satzModus === "satz"} onChange={(e) => setForm({ ...form, baustelle: e.target.value })}>
                 <option value="">{tt("— Pauschal / global —")}</option>
                 {namen.map((n) => <option key={n} value={n}>{n}</option>)}
               </JosanWahl>

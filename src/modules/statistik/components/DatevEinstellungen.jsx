@@ -43,7 +43,7 @@ export default function DatevEinstellungen({ einstellungen, akteur, drole, darf 
   };
   return (
     <details open={!!offen} onToggle={(e) => setOffen && setOffen(e.currentTarget.open)}>
-      <summary>{tt("DATEV-Einstellungen (Buchungsstapel)")}
+      <summary data-anker="statistik.datev-einstellungen">{tt("DATEV-Einstellungen (Buchungsstapel)")}
         {fehlt.length || ohneKonto.length ? " — " + tt("unvollständig") : " ✓"}</summary>
       <div className="hint">{tt("Ohne Berater-/Mandantennummer, WJ-Beginn, Sachkontenlänge und Kontenrahmen wird der Buchungsstapel nicht erstellt. Buchungen einer Kategorie ohne Konto bleiben draußen und werden beim Export genannt. Die SKR-Konten sind ein Vorschlag — mit dem Steuerberater abstimmen.")}</div>
       <div className="kf-lt-akt">
@@ -52,7 +52,7 @@ export default function DatevEinstellungen({ einstellungen, akteur, drole, darf 
         <label>{tt("WJ-Beginn (MM-TT)")} <input className="inp" placeholder="01-01" {...feld("wjBeginn")} /></label>
         <label>{tt("Sachkontenlänge")} <input className="inp" inputMode="numeric" {...feld("sachkontenlaenge")} /></label>
         <label>{tt("Kontenrahmen")}
-          <JosanWahl className="inp" {...feld("skr")}><option value="SKR03">SKR03</option><option value="SKR04">SKR04</option></JosanWahl>
+          <JosanWahl className="inp" data-anker="statistik.datev-kontenrahmen" {...feld("skr")}><option value="SKR03">SKR03</option><option value="SKR04">SKR04</option></JosanWahl>
         </label>
       </div>
       {fehlt.length > 0 && <div className="hint">{tt("Fehlt")}: {fehlt.join(" · ")}</div>}
