@@ -245,7 +245,7 @@ import { fadenBauen, kwText } from "../lib/navigation/faden.js";
 import NavFaden from "../modules/navigation/NavFaden.jsx";
 // Clause 407, lot N4 : les récents et les favoris, sur l'appareil.
 // Clause 407, lot N5 : le jeu court de raccourcis et sa feuille.
-import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from "../modules/einsatzsteuerung/kostenLuecken1223.js";
+import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";import { schichtZahlen } from "../lib/schichtZahlen1223.js";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from "../modules/einsatzsteuerung/kostenLuecken1223.js";
 import Tastenblatt from "../modules/navigation/Tastenblatt.jsx";
 import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";import { merkSpeicher } from "../lib/geraete-konto.js";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
@@ -6264,7 +6264,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   //  On demande désormais à la MÊME source que l'écran qui fait autorité.
   // ============================================================
   const bestC=useBestaetigung(week);
-  const bilC=useMemo(()=>wochenBilanz(week,bestC.statusMap),[week,bestC.statusMap]);
+  const bilC=useMemo(()=>wochenBilanz(week,bestC.statusMap),[week,bestC.statusMap]);const abwC=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday}),SZ=useMemo(()=>schichtZahlen(week,(e)=>abwC(e)||(bestC.statusMap&&(bestC.statusMap.get(e.id)||{}).st==="abgelehnt")),[week,abwC,bestC.statusMap]);   /* A1 23.12 : les mêmes nombres que la Wochenbilanz */
   const confN=bilC.gruen, confGesamt=bilC.gesamt;
   const openA=(antraegeSicht||antraege||[]).filter(a=>a.status==="eingereicht");
   /* « unread » (Neue Mitteilungen) retiré de l'accueil — ordre de Proprietaire 08.11 23:52Z ; le non-lu est compté sur l'entrée Team (altZaehler.showroom) */
@@ -6349,8 +6349,8 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
     </div>
     <div className="kpis big">
       <Kpi l="Einsätze heute" v={heute.length} c={C.prim} ic={I.clock} onOpen={week?()=>goto("plan",twi):undefined}/>
-      <Kpi l={`${tt("Schichten Woche")} (${tt("zählend")})`} v={S?S.schichten:0} onOpen={week?()=>goto("plan",twi):undefined}/>
-      <Kpi l={`${tt("Netto-h Woche")} (${tt("zählend")})`} v={S?fmtH(S.net):"0:00"} c={C.prim} onOpen={week?()=>goto("plan",twi):undefined}/>
+      <Kpi l={`${tt("Schichten Woche")} ${tt("bestätigt")} · ${SZ.geplant} ${tt("geplant")}`} v={SZ.bestaetigt} onOpen={week?()=>goto("plan",twi):undefined}/>
+      <Kpi l={`${tt("Netto-h Woche")} ${tt("bestätigt")} · ${fmtH(SZ.nettoGeplant)} ${tt("geplant")}`} v={fmtH(SZ.nettoBestaetigt)} c={C.prim} onOpen={week?()=>goto("plan",twi):undefined}/>
       {/* C-2 : les deux `goto` existaient déjà quinze lignes plus bas — ce n'est
           pas une invention, c'est le même geste posé sur la tuile qui l'annonce. */}
       <Kpi l="Offene Anträge" v={openA.length} c={openA.length?C.amber:C.slate} ic={I.inbox} onOpen={()=>goto("antr")}/>
@@ -12342,7 +12342,7 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
   // portant 22:30 h — tout en listant, deux sections plus bas, les 5 memes
   // Schichten « ohne LN ». Le Wortlaut du 04.08 ne l autorise a exclure que
   // storniert/geloescht.
-  const abwP0=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday});const bstB=useBestaetigung(week);const abgB=useMemo(()=>{const m=bstB.statusMap;return(e)=>!!(m&&e&&(m.get(e.id)||{}).st==="abgelehnt");},[bstB.statusMap]);const abwP=useMemo(()=>(e)=>abwP0(e)||abgB(e),[abwP0,abgB]);const abgelehntN=useMemo(()=>weekEinsaetze(week).filter(e=>geplanteSchicht(e)&&!abwP0(e)&&abgB(e)).length,[week,abwP0,abgB]);/* AUD-D04-G2-008 (suite) : une Schicht REFUSÉE (conf2) ne produit pas d'heures — comptée à part */const S=useMemo(()=>computeWeek(week,(e)=>e.ab||e.gm,{basis:"geplant",ausser:abwP}),[week,abwP]);   // AUD-D04-G2-008 : une absence accordée ne produit pas d'heures
+  const abwP0=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday});const bstB=useBestaetigung(week);const abgB=useMemo(()=>{const m=bstB.statusMap;return(e)=>!!(m&&e&&(m.get(e.id)||{}).st==="abgelehnt");},[bstB.statusMap]);const abwP=useMemo(()=>(e)=>abwP0(e)||abgB(e),[abwP0,abgB]);const abgelehntN=useMemo(()=>weekEinsaetze(week).filter(e=>geplanteSchicht(e)&&!abwP0(e)&&abgB(e)).length,[week,abwP0,abgB]);/* AUD-D04-G2-008 (suite) : une Schicht REFUSÉE (conf2) ne produit pas d'heures — comptée à part */const S=useMemo(()=>computeWeek(week,(e)=>e.ab||e.gm,{basis:"geplant",ausser:abwP}),[week,abwP]),SZ=useMemo(()=>schichtZahlen(week,abwP),[week,abwP]);   // AUD-D04-G2-008 : une absence accordée ne produit pas d'heures
   // n°116 : STORNIERT = STORNIERT PARTOUT. Les listes lisaient les données
   // BRUTES : un Schicht storniert restait visible et CONTREDISAIT le compteur
   // (qui, lui, l'excluait déjà). Ici, listes et compteurs voient la même chose.
@@ -12354,8 +12354,8 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
   const maxFn=Math.max(1,...Object.values(S.perFn).map(x=>x.net));
   return(<div className="wb-bilanz" data-anker="bilanz.schirm">
     {showSec("01")&&<Sec n="01" t="WOCHENÜBERSICHT"><div className="kpis big">
-      <Kpi l="Baustellen-Tage" v={S.bstTage}/><Kpi l="Schichten" v={S.schichten}/>
-      <Kpi l="Netto-Stunden" v={fmtH(S.net)} c={C.prim}/><Kpi l="Mitarbeiter" v={S.maCount}/>
+      <Kpi l="Baustellen-Tage" v={S.bstTage}/><Kpi l={`${tt("Schichten")} ${tt("geplant")} · ${SZ.bestaetigt} ${tt("bestätigt")}`} v={S.schichten}/>
+      <Kpi l={`${tt("Netto-Stunden")} ${tt("geplant")} · ${fmtH(SZ.nettoBestaetigt)} ${tt("bestätigt")}`} v={fmtH(S.net)} c={C.prim}/><Kpi l="Mitarbeiter" v={S.maCount}/>
       <Kpi l="Erfolgreich" v={S.status["Erfolgreich"]||0} c={C.green}/><Kpi l="Kritisch" v={S.kritisch} c={S.kritisch?C.red:C.slate}/>
       <Kpi l="ohne LN" v={ohneLnTage} c={ohneLnTage?C.amber:C.slate}/><Kpi l="Doppel (Gemeldet)" v={S.doppel.length} c={S.doppel.length?C.amber:C.slate}/>{abgelehntN>0&&<Kpi l="Abgelehnt (nicht gezählt)" v={abgelehntN} c={C.red}/>}</div></Sec>}
     {showSec("02")&&<Sec n="02" t="STUNDEN PRO FUNKTION">{Object.entries(S.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
