@@ -169,6 +169,10 @@ export const ERLAUBTE_PREFIXE = [
   // 22.12.2026 · VILLE 1222 (réunion h94) — clés de CET appareil, lues avant d'être admises (ni nom, ni motif, ni montant) :
   "josan:ville_fristen_annahmen",        // localStorage : les minutes supposées du calcul des Fristen (ville-fristen/bestand.js GERAET), des nombres seuls
   "josan:ville_fristen_blick:",          // localStorage : ce que cet appareil a déjà montré, une clé par profil (merkenAus : identifiants, limites, empreintes)
+  // 23.12.2026 · PLANSPIEL-FASSUNG (h95, h96) — ce que la page et l'app se passent dans CET onglet, sessionStorage, pris une fois puis ôté :
+  "josan-planspiel-fassung",             // le paquet empaqueté de la page, posé après la connexion (planspielFassung/laden.js), ôté par la page dès sa lecture
+  "josan-planspiel-geste",               // « In der App übernehmen » : identifiants du choix, dix minutes au plus ; « …-an » = « 1 », l'app écoute (geste/vertrag.js)
+  "josan-planspiel-einstellen",          // « Einstellen » : des réglages, dix minutes au plus ; « …-an » = « 1 » (regeln/vertrag.js)
   "planspiel:ville_modi_1222:",          // sessionStorage : le mode, les filtres et l'identifiant choisi, repris une fois puis ôtés (ville-modi/zustand.js)
   "planspiel:ville_modi_besuch_1222:",   // localStorage : l'état de chaque service à la dernière visite, une clé par profil (ville-modi/modell.js abdruck : identifiant et couleur)
 ];

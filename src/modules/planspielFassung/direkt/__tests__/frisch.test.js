@@ -61,6 +61,10 @@ describe('Kopie des Geräts im Dauerlauf', () => {
     netz.aus = () => false; netz.wert['plan:index'] = 'Plan 2'; await lies('plan:index'); await lies('state:conf'); await warte(20); expect(st).toHaveLength(2)   // noch fehlt ein Schlüssel
     await lies('state:fotos'); await warte(120); expect(st).toHaveLength(3); expect(st[2].nichtGelesen).toEqual([]); expect(st[2].gelesen).toBe(J + 2 * M); expect(st[2].K.werte.get('D1')).toEqual({ plan: 'Plan 2' }); d.halt()
   })
+  it('nach einem Teildurchgang, der die Häuser nicht berührt: Der Ausfall fällt nicht hinter die schon gezeigte Uhrzeit zurück (die Seite nimmt keine ältere an)', async () => {
+    const { d, st } = bau(); await d.start(); d.geaendert(['schichten']); await warte(60); expect(st[1].gelesen).toBe(J + M); expect(st[1].K.zeiten.get('D1')).toBe(J)
+    netz.aus = () => true; await d.start(); expect(st[2].gelesen).toBe(J + M); expect(st[2].K.letzte.get('D1').gelesen).toBe(J); d.halt()
+  })
   it('erstes Öffnen im Ausfall: keine Uhrzeit, kein Wert, auch wenn das Gerät eine Kopie hat', async () => {
     netz.kopie = { 'plan:index': 'uralt' }; netz.aus = () => true; const { d, st } = bau(); await d.start(); expect(st[0].gelesen).toBe(null); expect(st[0].K.werte.has('D1')).toBe(false); expect(st[0].nichtGelesen.find((x) => x.name === 'plan').zuletzt).toBe(null); d.halt()
   })

@@ -1,7 +1,7 @@
 // ============================================================
 //  PLANSPIEL, DIRECT · C2-PLAN-BILD · 23.12.2026 — le service qui rejoue les scripts d'origine (ausfuhr/kern.mjs du bus) sur le monde INVENTÉ du dépôt.
 //  Node, PGlite dans le même processus, les modules de l'app par vite : aucun navigateur, aucun hôte réel, aucune écriture hors de BANK_TMP.
-//  L'heure est figée après la connexion (deux lectures du même monde se comparent mot pour mot) ; `wart` ajoute l'attente d'un vrai réseau à chaque requête.
+//  L'heure est figée après la connexion (deux lectures du même monde se comparent mot pour mot) ; `festeUhr: false` pour mesurer une durée ou un délai ; `wart` ajoute l'attente d'un vrai réseau à chaque requête.
 //    import { kernStarten } from "./kern-bank.mjs";
 //    const k = await kernStarten({ karte: "<CLES….tsv>", an: [...], wart: 60 });
 //    await k.skript("<ausfuhr>/s1.js"); const { bericht, K } = await k.teile(["quellen", "bau"]); await k.zu();
@@ -43,14 +43,14 @@ async function weltHolen(PGlite, pgcrypto) {
 }
 
 /** `aendern(db)` : une variante du monde, posée avant la connexion (semaine vide, aucun véhicule …). */
-export async function kernStarten({ karte, an = [], ohne = [], drole = "chefin", wart = 0, aendern = null } = {}) {
+export async function kernStarten({ karte, an = [], ohne = [], drole = "chefin", wart = 0, aendern = null, festeUhr = true } = {}) {
   const rq = createRequire(WURZEL + "/package.json"), { PGlite } = await import(rq.resolve("@electric-sql/pglite")), { pgcrypto } = await import(rq.resolve("@electric-sql/pglite/contrib/pgcrypto"));
   const { KONTEN, PASSWORT } = await import("../r33/boot-bank/welt.mjs"), { PgRest } = await import("../r33/boot-bank/pgrest.mjs"), { kartelesen } = await import("../planspiel-abnahme-1222/bank.mjs");
   const db = await weltHolen(PGlite, pgcrypto); await db.waitReady; if (aendern) await aendern(db);
   const k0 = { ...(await db.query("select value from public.app_config where key='read_from'")).rows[0].value, ...kartelesen(karte), verlauf: "tables" }; for (const x of an) k0[x] = "an"; for (const x of ohne) delete k0[x];
   await db.query("update public.app_config set value=$1::jsonb where key='read_from'", [JSON.stringify(k0)]);
   huelle();
-  const rest = new PgRest(db, new Map(KONTEN.map((k) => [k.email, k]))), info = { rufe: 0, fehler: {}, fremd: new Set(), pfade: {}, schreiben: [] };
+  const rest = new PgRest(db, new Map(KONTEN.map((k) => [k.email, k]))), info = { rufe: 0, fehler: {}, fremd: new Set(), pfade: {}, schreiben: [], schluessel: new Set() };
   // les tables vraiment lues, et celles où une ligne a été écrite, relevées par Postgres lui-même (fonctions et règles d'accès comprises) ;
   // les compteurs d'une session sont cumulés : on retient la différence
   const echtTx = db.transaction.bind(db), vorher = new Map(); info.tabellen = new Set(); info.geschrieben = new Set();
@@ -67,6 +67,7 @@ export async function kernStarten({ karte, an = [], ohne = [], drole = "chefin",
     if (m !== "GET" && m !== "HEAD" && !/\/auth\/|\/rpc\/|\/functions\//.test(p)) info.schreiben.push(`${m} ${p}`);
     gleich++; hoechst = Math.max(hoechst, gleich); info.gleichzeitig = hoechst; if (wart) await new Promise((r) => setTimeout(r, wart));
     let b = init.body; if (b && typeof b !== "string") b = Buffer.from(await new Response(b).arrayBuffer()).toString();
+    for (const x of (decodeURIComponent(u) + " " + (b || "")).matchAll(/(?:state|app|plan):[a-z_0-9]+/g)) info.schluessel.add(x[0]);
     let a; try { a = await rest.behandeln({ method: m, url: u, headers: h, body: b || null }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e.message) }) }; } finally { gleich--; }
     if (a.status >= 400) { const k = `${a.status} ${p}`; info.fehler[k] = (info.fehler[k] || 0) + 1; }
     return new Response([204, 304].includes(a.status) ? null : a.body, { status: a.status, headers: { "content-type": "application/json", ...(a.headers || {}) } });
@@ -75,12 +76,13 @@ export async function kernStarten({ karte, an = [], ohne = [], drole = "chefin",
   const L = (p) => vite.ssrLoadModule(p), { supabase } = await L("/src/supabase.js"), konto = KONTEN.find((k) => k.drole === drole);
   const r = await supabase.auth.signInWithPassword({ email: konto.email, password: PASSWORT }); if (!r.data || !r.data.session) throw new Error("Anmeldung: " + (r.error && r.error.message));
   await (await L("/src/data/backendFlag.js")).leseReadFrom();   // la carte des clés, comme l'app au démarrage
-  const Echt = Date, fest = Echt.now(); globalThis.Date = class extends Echt { constructor(...a) { if (a.length) super(...a); else super(fest); } static now() { return fest; } };
+  { const [V, R] = await Promise.all([L("/src/lib/verlauf.js"), L("/src/lib/rechte.js")]); V.setVerlaufAkteur({ id: konto.id, name: "Bank", rolle: "disposition", drole, droles: [drole] }); R.setRechteProfil?.(drole); await R.rechteLaden(supabase); }   // qui est là et ses droits, comme la coque de l'app
+  const Echt = Date, fest = Echt.now(); if (festeUhr) globalThis.Date = class extends Echt { constructor(...a) { if (a.length) super(...a); else super(fest); } static now() { return fest; } };
   const { kontextNeu } = await L("/src/modules/planspielFassung/direkt/kontext.js"), { laufen, alleTeile } = await L("/src/modules/planspielFassung/direkt/lauf.js"), K = kontextNeu({ sb: supabase, jetzt: fest, profil: drole });
   fs.mkdirSync(TMP + "/final/echt/app", { recursive: true });
   return { db, L, K, info, supabase,
-    /** Un script d'origine, tel quel ; seule sa constante de date devient le jour du banc. */
-    async skript(datei) { const F = Object.getPrototypeOf(async function () {}).constructor, t = performance.now(), text = fs.readFileSync(datei, "utf8").replaceAll("2026-12-22", K.heute); const r = await new F("L", "DB", "FS", "S", "INFO", "SB", text)(L, db, fs, TMP, () => ({}), supabase); return { r, ms: Math.round(performance.now() - t) }; },
+    /** Un script d'origine ; sa constante de date devient le jour du banc, `aendern(texte)` y pose un autre écart voulu. */
+    async skript(datei, aendern = (t) => t) { const F = Object.getPrototypeOf(async function () {}).constructor, t = performance.now(), text = aendern(fs.readFileSync(datei, "utf8").replaceAll("2026-12-22", K.heute)); const r = await new F("L", "DB", "FS", "S", "INFO", "SB", text)(L, db, fs, TMP, () => ({}), supabase); return { r, ms: Math.round(performance.now() - t) }; },
     async teile(namen, ctx = K) { const { teile } = await alleTeile(), zeit = {}; let t = performance.now(); const b = await laufen(ctx, teile.filter((x) => namen.includes(x.name)), { melde: (e) => { zeit[e.name] = Math.round(performance.now() - t); t = performance.now(); } }); return { ...b, zeit, K: ctx }; },
     kontext: (o = {}) => kontextNeu({ sb: supabase, jetzt: fest, profil: drole, ...o }),
     async zu() { await vite.close(); await db.close(); } };

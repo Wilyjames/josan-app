@@ -32,17 +32,17 @@ export function folgenListe({ FOLGEN_ROH, FOLGEN_V8 }, { signale, lohn }) {
   return [...aus.values()]
 }
 
-/** `stufen` / `deckel` : { id: nombre } ; null = pas lu (dit dans `nichtGelesen`, aucune Stufe affichée). */
-export function ablaeufeBauen({ KH, ABL, stufen, deckel, folgen, fahrzeuge, profilName, jetzt, heute, kw, nichtGelesen = [] }) {
+/** `stufen` / `deckel` : { id: nombre } ; null = pas lu (dit dans `nichtGelesen`, aucune Stufe affichée). `wort` : un nom du catalogue → sa phrase lisible (heute/worte.js). */
+export function ablaeufeBauen({ KH, ABL, stufen, deckel, folgen, fahrzeuge, profilName, jetzt, heute, kw, nichtGelesen = [], wort = (t) => t }) {
   const A = KH.ablaeufe, ix = new Map(A.map((a, i) => [a.id, i])), bereiche = {}
   for (const a of A) (bereiche[a.bereich] ||= { name: a.bereichName, zahl: 0 }).zahl++
   const katalog = A.map((a, i) => {
-    const o = { i, id: a.id, n: a.name, b: a.bereich, s: a.schritte.map((s) => [s.titel, s.funktion]) }, f = L(a.folgt).map((x) => ix.get(x)).filter((x) => x != null)
+    const o = { i, id: a.id, n: wort(a.name), b: a.bereich, s: a.schritte.map((s) => [wort(s.titel), s.funktion]) }, f = L(a.folgt).map((x) => ix.get(x)).filter((x) => x != null)
     if (f.length) o.f = f; if (a.lohn) o.l = 1; if (stufen && stufen[a.id] != null) o.st = stufen[a.id]; if (deckel && deckel[a.id] != null) o.dk = deckel[a.id]
     return o
   })
-  const modelle = ABL.modelle.map((m) => ({ id: m.id, name: ohneZusatz(m.name), platz: m.ort ? { zeile: m.ort.zeileLabel, bahnhof: m.ort.glied ? 'g' + m.ort.glied : null, bruecke: m.ort.bedingung ? 'bed.' + m.ort.bedingung : null } : null,
-    schritte: m.schritte.map((s) => ({ nr: s.nr, titel: s.titel, profil: erstesProfil(s), ort: s.lohn ? 'lohn' : PROFIL_ORT[erstesProfil(s)] || null, funktion: s.funktionName || null, frist: s.frist == null ? null : s.frist === 0 ? 'am selben Tag' : `${s.frist} ${s.frist === 1 ? 'Werktag' : 'Werktage'}`, endet: s.ende ? s.ende.text : null,
+  const modelle = ABL.modelle.map((m) => ({ id: m.id, name: wort(ohneZusatz(m.name)), platz: m.ort ? { zeile: m.ort.zeileLabel, bahnhof: m.ort.glied ? 'g' + m.ort.glied : null, bruecke: m.ort.bedingung ? 'bed.' + m.ort.bedingung : null } : null,
+    schritte: m.schritte.map((s) => ({ nr: s.nr, titel: wort(s.titel), profil: erstesProfil(s), ort: s.lohn ? 'lohn' : PROFIL_ORT[erstesProfil(s)] || null, funktion: s.funktionName || null, frist: s.frist == null ? null : s.frist === 0 ? 'am selben Tag' : `${s.frist} ${s.frist === 1 ? 'Werktag' : 'Werktage'}`, endet: s.ende ? s.ende.text : null,
       stufe: s.niveau ? s.niveau.wert : null, grenze: s.niveau ? s.niveau.max : null, stufeText: s.niveau ? s.niveau.text : null, lohn: s.lohn || undefined })), laufend: L(ABL.punkte).filter((p) => p.ablauf === m.id).length }))
   // « nicht gelesen » : pas de dossiers lus = null, jamais une liste vide
   const laufend = ABL.punkte ? ABL.punkte.map((p) => laufendVon(p, fahrzeugZu(p.id, fahrzeuge))) : null

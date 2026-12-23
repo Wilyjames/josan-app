@@ -78,18 +78,13 @@ export function zeilePruefen(text, datei = "") {
   return e;
 }
 
-// 23.12 : la table des SORTES de signaux du direct (planspielFassung/direkt/teile/signale.js) nomme « Krankmeldung » comme une sorte, jamais
-// l'absence d'une personne. Liste fermée, au mot : tout autre texte de la ligne reste contrôlé.
-const SIGNAL_DATEI = "src/modules/planspielFassung/direkt/teile/signale.js", SIGNAL_SORTE = "{ krank: 'Krankmeldung', ausfall: 'Ausfall',";
-const ohneSorte = (z, d) => (d === SIGNAL_DATEI ? z.split(SIGNAL_SORTE).join("{") : z);
-
 const STAND = { dateien: [], c2: [], kandidaten: 0 };
 beforeAll(() => {
   STAND.dateien = alleDateien();
   const c2 = c2Beruehrt();
   for (const d of STAND.dateien) {
     const zeilen = fs.readFileSync(path.join(WURZEL, d), "utf8").split("\n");
-    const treffer = zeilen.map((z, i) => [i, zeilePruefen(ohneSorte(z, d), d)]).filter(([, e]) => e.length);
+    const treffer = zeilen.map((z, i) => [i, zeilePruefen(z, d)]).filter(([, e]) => e.length);
     STAND.kandidaten += treffer.length;
     if (!treffer.length || !c2.has(d)) continue;
     const autoren = blame(d);
@@ -106,10 +101,6 @@ describe("C2-REGLES-ECRAN-APP · les règles d'écran du Chef sur toute l'app, l
 
   it("aucune ligne COMPTE2 ne viole une règle d'écran (select, px, h, motif, montant, date, lookbehind)", () => {
     expect(STAND.c2).toEqual([]);
-  });
-
-  it("la sorte de signal excusée existe encore, une fois", () => {
-    expect(fs.readFileSync(path.join(WURZEL, SIGNAL_DATEI), "utf8").split(SIGNAL_SORTE)).toHaveLength(2);
   });
 
   it("le patch du compte 1 (besoins/I162) existe et ne touche ni la paie ni un fichier épinglé", () => {
