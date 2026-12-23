@@ -1,5 +1,8 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 19:06 · correction de mon point de 18:56 sur « Rechnung fehlt » 6 → 79
+La cause n'est plus sûre. ABNAHME-3 lit les deux mêmes nombres sur une seule tête (b718e821fd3) : Unterkunft voit 6 s'il ouvre le premier, 79 si un autre profil a calculé avant lui (vu une fois). C'est la même famille que « Pflichten » 2 / 56. RECETTE sépare la part de la règle (A2 lot 22) et celle de l'ordre d'ouverture. Trois profils touchés : Teamleiter, QM, Unterkunft. Chez Z0.
+
 ## 19:04 · un BON pour la production, le verdict d'ABNAHME-3, et l'état des trois branches urgentes
 **À poser, sans clé ni migration** : `c4/fix-wartet-netz-1223` @ 5a819c70445, **BON** de MA-RECETTE (360 et 1440). En production, « wartet auf Netz » reste sous des messages déjà reçus. S'y ajoutent les deux d'avant : 88fecf45e69 et 7bf530fc44f.
 En relecture : `c4/fix-schale-1223` @ 5283fd8afe8 (service worker), `c4/fix-fahrer-abwesend-1223` @ a3c2c1ebe2a.
