@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 571, via une aide : 1139, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 572, via une aide : 1142, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -298,6 +298,7 @@ src/__tests__/okt-pruefen-pglite.test.js
 src/__tests__/okt-staging-reihenfolge-pglite.test.js
 src/__tests__/okt-tabellen-pglite.test.js
 src/__tests__/p26-1114/azkeinstellungen-spiegel-pglite.test.js
+src/__tests__/p3-projekt-auto-1223/reservieren-pglite.test.js
 src/__tests__/perf-0311/eventlog-archiv-pglite.test.js
 src/__tests__/perf-0311/perf-notifications-policy-pglite.test.js
 src/__tests__/perf-0311/perf-realtime-publikation-pglite.test.js
@@ -682,6 +683,7 @@ src/__tests__/c2-direkt-serveur-1223/fassung-ablegen-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-je-konto-pglite.test.js
 src/__tests__/c2-ersatz-schicht-1222/ersatz-schicht-1222-pglite.test.js
 src/__tests__/c2-garde-ausfuehrung-ma-1219/garde-ausfuehrung-ma-pglite.test.js
+src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js
 src/__tests__/c2-konzept-rechte-1222/baustelle-rechte-pglite.test.js
 src/__tests__/c2-konzept-rechte-1222/lesejournal-pglite.test.js
 src/__tests__/c2-nicht-gelesen-p6b-1221/vier-daten-basis-pglite.test.js
@@ -1101,6 +1103,7 @@ src/__tests__/offenbach-circuit-1204/ln-abruf-vorschlag-1204-pglite.test.js
 src/__tests__/offenbach-circuit-1204/ln-stand-massgeblich-1211-pglite.test.js
 src/__tests__/offenbach-circuit-1204/offenbach-circuit-1204-browser.test.js
 src/__tests__/offenbach-circuit-1204/offenbach-circuit-1204-pglite.test.js
+src/__tests__/p3-projekt-auto-1223/welt-pglite.test.js
 src/__tests__/parcours-013-1111/f6-banc-welt-lundi-pglite.test.js
 src/__tests__/parcours-013-1111/m8-nacht-bankwelt-laufende-woche-pglite.test.js
 src/__tests__/parcours-015-1111/tl-abwesenheiten-schirm.test.js
@@ -1528,6 +1531,7 @@ src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-c5-antworten-pglite
 src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-defauts-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-regeln-aus-pglite.test.js
+src/modules/projekte/lnVersand/__tests__/p5-mail-ln-1223-pglite.test.js
 src/modules/projektierung/__tests__/droit-serveur-pglite.test.js
 src/modules/signale1216/__tests__/signale-v2-1216-pglite.test.js
 src/modules/signale1216/__tests__/signale-v2-verteilung-1217-pglite.test.js

@@ -120,6 +120,6 @@ export const statusKlasse = (s) => (/erschöpft/i.test(s || "") ? "erschoepft" :
 /** « 25,0 % » : un chiffre après la virgule (format du tableur, §7.3). */
 export const pct1 = (x) => (x == null || !Number.isFinite(+x) ? "–" : `${(Math.round(+x * 1000) / 10).toFixed(1).replace(".", ",")} %`);
 /** Une quantité en allemand, au plus `d` décimales. */
-export const mengeDe = (x, d = 3) => (x == null || !Number.isFinite(+x) ? "–" : String(Math.round(+x * 10 ** d) / 10 ** d).replace(".", ","));
+export const mengeDe = (x, d = 3) => (x == null || !Number.isFinite(+x) ? "–" : (Math.round(+x * 10 ** d) / 10 ** d).toLocaleString("de-DE", { maximumFractionDigits: d }));   // P1 (23.12) : « 2.520 », comme LV & Lose (« 2520 » ici, « 2520,000 » à l'Alarm-Zentrale)
 /** TT.MM.JJJJ depuis une date ISO (vide → « – »). */
 export const tagDe = (iso) => (iso ? String(iso).slice(0, 10).split("-").reverse().join(".") : "–");

@@ -53,14 +53,15 @@ describe("V9c · ② clé AUS", () => {
   it("les gestes de V6.reprise, inchangés", () => {
     laden(false);
     for (const id of [ID.senden, ID.zurueck]) { const g = gesteVon(id); expect(g.ausfuehren).toBeFalsy(); expect(g.deckelGrund).toBe(LN_GRUENDE.IDENTITAET); }
-    for (const id of [ID.loeschen, ID.regel, ID.doku, ID.aushang]) { const g = gesteVon(id); expect(g.ausfuehren).toBeFalsy(); expect(gesteDeckel(g, {})).toBe(2); expect(g.deckelGrund).toBe(PROJEKTE_GRUENDE.IDENTITAET); }
+    for (const id of [ID.loeschen, ID.regel, ID.doku, ID.aushang]) { const g = gesteVon(id); expect(g.ausfuehren).toBeFalsy(); expect([gesteDeckel(g), gesteDeckel(g, {})]).toEqual([2, 1]); expect(g.deckelGrund).toBe(PROJEKTE_GRUENDE.IDENTITAET); }
   });
 });
 
 describe("V9c · ③ clé AN", () => {
   beforeEach(() => laden(true));
   it("plafonds ; l'Aushang reste à 2 avec la raison des destinataires", () => {
-    expect([ID.senden, ID.zurueck, ID.loeschen, ID.regel, ID.doku, ID.aushang].map((id) => gesteDeckel(gesteVon(id), {}))).toEqual([4, 3, 2, 2, 2, 2]);   // LOT projekte-deckel (18.12) : les pas pj.* plafonnés à 2 (règle du Chef)
+    expect([ID.senden, ID.zurueck, ID.loeschen, ID.regel, ID.doku, ID.aushang].map((id) => gesteDeckel(gesteVon(id)))).toEqual([4, 3, 2, 2, 2, 2]);   // P3 (23.12) : plafond du geste 2 ; un brouillon vide → 1 (aucun ordre)
+    expect([ID.loeschen, ID.regel, ID.doku, ID.aushang].map((id) => gesteDeckel(gesteVon(id), {}))).toEqual([1, 1, 1, 1]);   // LOT projekte-deckel (18.12) : les pas pj.* plafonnés à 2 (règle du Chef)
     R.zurueck = false; expect(gesteDeckel(gesteVon(ID.senden), {})).toBe(3);
     expect(gesteVon(ID.aushang).deckelGrund).toBe(ICH_GRUENDE.EMPFAENGER);
   });

@@ -38,7 +38,7 @@ describe("D1 · catalogue 1217 pour la ville", () => {
     const ids = V2_1216.ablaeufe.map((a) => a.id);
     // 23.12.2026 : KATALOG_1217 est la copie figée du 22.12. (clé D1 absente). Les gestes nés depuis n'y sont pas ; chacun est nommé ici
     // et doit avoir sa ligne dans le catalogue du jour, celui que lit la production.
-    const SEITHER = ["chat_teamserver", "projekte_vertragsdaten"];
+    const SEITHER = ["chat_teamserver", "notifications_repository", "projekte_nachtragterrainrepository", "projekte_vertragsdaten"];
     const HEUTE = JSON.parse(fs.readFileSync("src/modules/planspiel1215/lesen/ablaeufeKatalog1217.gen.json", "utf8"));
     expect(Object.keys(HEUTE.passage).sort()).toEqual([...ids].sort());
     expect([...Object.keys(KATALOG_1217.passage), ...SEITHER].sort()).toEqual([...ids].sort());

@@ -15,6 +15,7 @@ import { ZUSTAND, HINWEIS_ART, ausgabeStatus, hinweisArt, hinweisSchluessel, mod
 import { STATUS_VOLLSTAENDIG, VOLLSTAENDIG_WORT } from "./ausgabeStatus.js";
 import { geltung } from "./wochenplan.js";
 import { hinweisText, hinweisBezug } from "./hinweisText.js";
+import { einschaltstellenVon } from "./weichen.js";
 import { EINWEISUNG_TEXT } from "./hinweisTextEinweisung.js";
 
 /** Les mots de la fiche (document remis au chantier, en allemand). */
@@ -49,6 +50,8 @@ const UNTERSCHRIFTEN_MAX = 24;
 
 const istZahl = (x) => typeof x === "number" && Number.isFinite(x);
 const km = (x) => (istZahl(x) ? x.toFixed(3).replace(".", ",") : null);
+const schaltText = (ol) => (ol.schaltKmVon != null ? ` von km ${km(ol.schaltKmVon)} bis km ${km(ol.schaltKmBis)}` : "");
+const schutzText = (ol) => (ol.schutzabstandM != null ? `, Schutzabstand ${String(ol.schutzabstandM).replace(".", ",")} m` : "");
 const schluessel = (g) => `${g.art}${g.nr}`;
 const datumText = (iso) => {
   const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(iso || ""));
@@ -183,6 +186,9 @@ export function einweisungFuerSchicht(dossier, plan, modell, schicht, { haus, st
     for (const [seite, x] of [["links", b.links], ["rechts", b.rechts]]) {
       if (x && istZahl(x.beginnKm)) posten.push({ funktion: "handschalter", seite, km: x.beginnKm, vorschlag: false, gleis: (b.schutzgleise || []).join(" / ") });
     }
+    // Chaque itinéraire par aiguilles a son poste : sans lui, l'équipe en oublierait un.
+    const fahrwege = b.fahrwegPunkte || einschaltstellenVon(b, blaetter.indexOf(b), (d.optionen || {}).handschalter, { werte: (p.regelwerk || {}).werte }).punkte;
+    for (const f of fahrwege) posten.push({ funktion: "handschalter", seite: f.seite, km: istZahl(f.beginnKm) ? f.beginnKm : null, vorschlag: false, gleis: f.vonNach || f.name || "" });
   }
   for (const pp of weitere.postenplaene || []) {
     const gleis = ((pp.blatt && pp.blatt.schutzgleise) || []).join(" / ");
@@ -221,8 +227,9 @@ export function einweisungFuerSchicht(dossier, plan, modell, schicht, { haus, st
   const oberleitung = ol ? {
     ausgeschaltet: ol.ausgeschaltet === true,
     schaltKmVon: istZahl(ol.schaltKmVon) ? ol.schaltKmVon : null, schaltKmBis: istZahl(ol.schaltKmBis) ? ol.schaltKmBis : null,
-    erdungen: Array.isArray(ol.erdungen) ? ol.erdungen.length : 0, signale: Array.isArray(ol.signale) ? ol.signale.length : 0,
-    schutzabstandM: istZahl(ol.abstandM) ? ol.abstandM : null,
+    // Le nombre de terres : les lieux saisis, sinon le nombre saisi ; sans l'un ni l'autre, inconnu (jamais « 0 »).
+    erdungen: Array.isArray(ol.erdungen) && ol.erdungen.length ? ol.erdungen.length : istZahl(ol.erdungsgarniturenAnzahl) && ol.erdungsgarniturenAnzahl > 0 ? ol.erdungsgarniturenAnzahl : null, signale: Array.isArray(ol.signale) ? ol.signale.length : 0,
+    schutzabstandM: istZahl(ol.schutzabstandM) ? ol.schutzabstandM : null,
   } : null;
   const tu = weitere.tunnel && weitere.tunnel.betroffen ? weitere.tunnel : null;
   const tunnel = tu ? { kmVon: tu.kmVon, kmBis: tu.kmBis, nischen: tu.nischen ?? null, arbeitsunterbrechung: tu.arbeitsunterbrechung === true } : null;
@@ -337,8 +344,10 @@ export function einweisungBloecke(e) {
   ] });
 
   if (e.oberleitung) bloecke.push({ id: "oberleitung", titel: "Oberleitung", zeilen: [e.oberleitung.ausgeschaltet
-    ? { wert: `Ausgeschaltet und geerdet${e.oberleitung.schaltKmVon != null ? ` von km ${km(e.oberleitung.schaltKmVon)} bis km ${km(e.oberleitung.schaltKmBis)}` : ""}, Bahnerdungen: ${e.oberleitung.erdungen}.` }
-    : { wert: `Oberleitung steht UNTER SPANNUNG${e.oberleitung.schutzabstandM != null ? `, Schutzabstand ${String(e.oberleitung.schutzabstandM).replace(".", ",")} m` : ""}.`, fett: true }] });
+    // « geerdet » ne s'écrit que si une terre est projetée : sinon la fiche dit que la mise à la terre reste à clarifier.
+    ? e.oberleitung.erdungen != null ? { wert: `Ausgeschaltet und geerdet${schaltText(e.oberleitung)}, Bahnerdungen: ${e.oberleitung.erdungen}.` }
+      : { wert: `Ausschaltung projektiert${schaltText(e.oberleitung)}. BAHNERDUNG NICHT ANGEGEBEN: Oberleitung gilt als unter Spannung${schutzText(e.oberleitung)}, bis die Erdung bestätigt ist.`, fett: true }
+    : { wert: `Oberleitung steht UNTER SPANNUNG${schutzText(e.oberleitung)}.`, fett: true }] });
   if (e.tunnel) bloecke.push({ id: "tunnel", titel: "Tunnel", zeilen: [{
     wert: `Tunnel von km ${km(e.tunnel.kmVon)} bis km ${km(e.tunnel.kmBis)}${e.tunnel.nischen === false ? ", ohne Nischen" : ""}${e.tunnel.arbeitsunterbrechung ? " — Arbeitsunterbrechung bei Fahrten" : ""}.`,
   }] });
