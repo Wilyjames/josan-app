@@ -98,6 +98,7 @@ tasten.js
 uebergabe.js
 entschieden.js
 ueberblick.js
+josan-antwort.js
 liegt.js
 zuerst.js
 antwort-jetzt.js

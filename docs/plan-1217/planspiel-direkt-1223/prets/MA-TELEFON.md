@@ -39,11 +39,11 @@
   - 230 fichiers sur le contenu de 84a467b1b72 : 2 980 verts, 4 rouges.
   - Rouges : un seul venait de moi (`titel-normal-ma-1222`), corrigé. `rueckweg-im-passage` a manqué de temps ; rejoué seul, 4 verts. Tous les autres tombent aussi sur 128bb9fb1a7 sans mon travail ; liste envoyée à COORD4.
 
-**Lot 5 : `7c8dbdc77b6`** (même branche, un seul commit de plus ; aucune migration, aucune clé) :
+**Lot 5 : `1be2cfa31b4`** (même branche ; après 7c8dbdc77b6, seulement des bancs ; aucune migration, aucune clé) :
 - Tunnel où le téléphone se croit en ligne : au retour, la cloche au bureau, « vor Ort », la photo de profil et toutes les listes d'attente partent en 15 s environ. Avant, il fallait rouvrir l'app. Rien n'attend : aucune demande de plus au serveur.
-- Tests : 179 fichiers, 1 797 verts, 5 rouges, les mêmes que sur 128bb9fb1a7 (`praefixliste`, `ablaeufe-v2-1216`). La cloche elle-même reste à rejouer par MA-RECETTE.
+- Tests : 179 fichiers, 1 797 verts, 5 rouges. Un venait de moi (`praefixliste`, une lecture pas inscrite), caché par un rouge plus ancien du même test ; corrigé. Les autres sont aussi sur 128bb9fb1a7. La cloche elle-même reste à rejouer par MA-RECETTE.
 
-**Pour la réunion h97a : `c4/app-ma-1223d` @ 17da3323127** = 3def845e4f2 + lots 4 et 5, les 8 conflits réglés. Tests de cette tête : en cours.
+**Pour la réunion h97a : `c4/app-ma-1223d` @ 4a7636528bb** = 3def845e4f2 + lots 4 et 5, les 8 conflits réglés. Série jouée sur 17da3323127 : 844 fichiers, 8 806 verts, 27 rouges ; un seul de moi (`praefixliste`), corrigé, vert ; les autres tombent aussi sur h97a seule. Les fichiers corrigés depuis ont été rejoués seuls.
 
 **Ce qui change sans réseau** (lot 1)
 - Une saisie n'est plus refusée au retour, même sur un écran jamais ouvert avant. Trois étaient perdues : photo du LN, « Schaden melden », message à « Alle Mitarbeiter ».
