@@ -6,6 +6,7 @@
 import { zwillingEinsAn } from './schalter.js'
 import { frageLesen } from './frage.js'
 import { stadtZeigen, stadtOeffnen } from './oeffnen.js'
+import { darfSchreiben, schreibRechteAktuell } from '../../../lib/roles.js'
 import { BUERO_PROFILE } from '../../../lib/assistent/wissen/szenario.js'
 import { fallNehmen, fallZeigen } from './post.js'
 
@@ -14,6 +15,8 @@ let TEILE = null
 const teile = () => (TEILE = TEILE || Promise.all([import('./antwort.js'), import('./lesung.js'), import('./rechenwerk.js')]).then(([A, L, W]) => ({ ...A, lesung: L.lesungNeu(), werk: W.rechenwerkNeu() })).catch((e) => { TEILE = null; throw e }))
 const darf = (kontext) => zwillingEinsAn() && !!kontext && !!kontext.drole && stadtZeigen(kontext.drole)
 const buero = (kontext) => zwillingEinsAn() && !!kontext && BUERO_PROFILE.includes(kontext.drole)
+/** Qui écrit au plan a le Planungsassistent, avec ou sans la ville : pour « wenn … ausfällt » et « Wer kann … übernehmen? », il lit la même liste. */
+const planer = (kontext) => { try { return buero(kontext) && darfSchreiben('plan', kontext.drole, schreibRechteAktuell()) } catch { return false } }
 const heuteBerlin = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
 export const WARTET = Object.freeze({ sprache: 'de', art: 'antwort', saetze: [{ text: 'Ich schaue in den Zwilling …', kopf: true }], gesten: [] })
 
@@ -22,7 +25,7 @@ const mitWeg = (f, q) => (q && q.nurOffen && f && f.art === 'antwort' ? { ...f, 
 
 /** null : la question d'hier, la réponse d'hier. Sinon { q, fall } ; q null : seulement le cas apporté par la page, dit après la réponse d'hier. */
 export function zwillingFragt(text, kontext) {
-  if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && (q.art === 'liegt' || q.art === 'brennt') ? { q: { art: 'liegt' }, fall: null } : null }   // LA liste est à chaque profil du bureau, aussi pour « Was brennt heute? » (sans elle, Josan y voyait un ordre) ; le reste, à qui ouvre la ville
+  if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && (q.art === 'liegt' || q.art === 'brennt') ? { q: { art: 'liegt' }, fall: null } : q && (q.art === 'wenn' || q.nurOffen) && planer(kontext) ? { q, fall: null, ohneStadt: true } : null }   // LA liste est à chaque profil du bureau, aussi pour « Was brennt heute? » (sans elle, Josan y voyait un ordre) ; le reste, à qui ouvre la ville
   const q = frageLesen(text), fall = fallZeigen(); return q || fall ? { q, fall } : null
 }
 
@@ -39,7 +42,8 @@ export async function zwillingAntwort(v, kontext, { alt, plan = null, zeig = () 
   if (v.q && v.q.art === 'liegt') { try { return await (await import('./liegt.js')).liegtAntwort(kontext.drole, { zeig }) } catch { return alt() } }
   // qui remplace qui : la liste du Planungsassistent, sur la semaine que l'app a déjà lue
   const liste = plan ? async (f) => { const E = await import('../../assistent/handelnErsatz.js'); return E.ersatzLesen({ welt: await weltMitPlan(plan), ...f, jetzt: new Date(jetzt()), ...(f.posten ? { stellen: E.stellenFuer(f.posten) } : f.ids ? { stellen: E.offeneStellen(f.ids) } : {}) }) } : null
-  if (v.q && v.q.nurOffen && liste) { const f = await import('./antwort.js').then((A) => A.postenAntwort(v.q, liste, { heute: heuteBerlin(jetzt()) })).catch(() => null); if (f) return mitWeg(f, v.q) }
+  if (v.q && v.q.nurOffen && liste) { const f = await import('./antwort.js').then((A) => A.postenAntwort(v.q, liste, { heute: heuteBerlin(jetzt()) })).catch(() => null); if (f) return v.ohneStadt ? f : mitWeg(f, v.q) }
+  if (v.ohneStadt) { const w = plan && plan(), sd = (w && w.data && w.data.stammdaten) || {}, f = liste && v.q.art === 'wenn' ? await import('./antwort.js').then((A) => A.wennOhneStadt(v.q, liste, alt, { heute: heuteBerlin(jetzt()), namen: (sd.mitarbeiter || []).filter((m) => m && m.name && !m.archiviert).map((m) => m.name) })).catch(() => null) : null; return f || alt() }
   let nr = 0, M = null
   // rien de gardé : la ville se lit en 6 à 8 s. La liste que l'app a déjà se montre tout de suite ; la lecture la remplace, jamais l'inverse
   if (v.q && v.q.art === 'brennt' && !v.fall) sofort(kontext.drole).then((f) => { if (nr === 0) zeig(f) }, () => {})
