@@ -678,3 +678,6 @@ e9632bbc734 contre 3e990376b56, trois clés allumées des deux côtés.
 - Direction, second relevé d'avant : 26 ; les autres faits arrivent du serveur plus tard.
 - Restent : le jour coupé à 360 (Z0), « 5 von 21 » (Z1).
 - Six entrées du menu : file vide, Administrator et Geschäftsführung ouvrent les mêmes endroits en production et avec deux clés. File remplie : en cours.
+
+### Navigation, clés éteintes (23:10) : BON
+47221c09c94 contre 3e990376b56, clés H96 : quinze profils du bureau, 1440 et 360, identiques ; chaque entrée arrive au même endroit. Les six entrées qui arrivent ailleurs ne le font donc qu'avec les deux clés, et seulement quand la file des cas est remplie. Compte en cause : en cours.
