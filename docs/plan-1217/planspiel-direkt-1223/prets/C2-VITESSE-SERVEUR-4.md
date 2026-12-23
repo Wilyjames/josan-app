@@ -1,6 +1,6 @@
 # C2-VITESSE-SERVEUR, lot 4 : le point 19 de DEMANDES-CHEF-1223
 
-## b) Index en double : PRÊT · `c2/index-doppelt-1223` @ 07ce2752568 · CONTROLE-OK
+## b) Index en double : PRÊT · `c2/index-doppelt-1223` @ 07ce2752562 · CONTROLE-OK
 **`20261223644000_index_doppelt_weg_1223`** retire 12 index. Chacun est le début exact d'un autre index de la même table, qui répond aux mêmes recherches : même colonnes, même ordre, même tri. C'est vérifié dans le catalogue, pas compté en lectures : un double peut être lu sans être utile. À la pose, un index n'est retiré que si son remplaçant est là et valide ; sinon il reste, avec un avertissement.
 - **Le treizième, `bareme_ab_tag_idx`, reste** : son tri est inverse.
 - **Gain faible**, non mesuré : une écriture de moins par ligne, surtout sur le plan (`zuweisungen`, `schichten`, `schicht_zeilen`, `plan_bloecke`). La base ne sera pas visiblement plus rapide.
