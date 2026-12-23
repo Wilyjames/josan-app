@@ -1,0 +1,45 @@
+// ============================================================
+//  PLANSPIEL-FASSUNG · « FRAGE AN JOSAN » (ligne 28, lot L7, 23.12.2026) — le côté de l'app.
+//  La page (iframe de la même origine) envoie UNE phrase ; l'app ouvre son vrai assistant, la phrase écrite dans le champ. La personne la
+//  relit et touche « Fragen » : rien n'est envoyé ni exécuté d'ici, les droits et les réponses restent ceux de l'assistant.
+//  Le Retour du navigateur ramène à la page. Reprend planspiel:karte_josan_frage_1222.
+//
+//  L'hôte (ligne 2) appelle `josanAnschliessen({ rahmen: () => iframe.contentWindow })` quand il monte la page, et la fonction rendue quand il la quitte.
+//  Aller  : { art: 'josan-frage', nr, text }          (page → app)
+//  Retour : { art: 'josan-antwort', nr, ok, grund? }  (app → page, pour que la page dise ce qui s'est passé)
+// ============================================================
+import { startFrageLegen } from "../../assistent/startFrage.js";
+import { adresseBauen } from "../../../lib/navigation/adresse.js";
+
+export const JOSAN_FRAGE = "josan-frage";
+export const JOSAN_ANTWORT = "josan-antwort";
+export const FRAGE_MAX = 300;
+
+/** Une phrase propre, ou "" : du texte, pas vide, pas plus long que le maximum. */
+export function frageAus(d) {
+  if (!d || typeof d !== "object" || d.art !== JOSAN_FRAGE || typeof d.text !== "string") return "";
+  const t = d.text.replace(/\s+/g, " ").trim();
+  return t.length <= FRAGE_MAX ? t : "";
+}
+
+/** Ouvre l'assistant de l'app, la phrase dans son champ. false : rien n'est ouvert et rien ne reste déposé. */
+export function assistentOeffnen(text, fenster) {
+  if (!startFrageLegen(text)) return false;
+  try {
+    fenster.history.pushState(fenster.history.state, "", adresseBauen({ view: "assistent" }));
+    fenster.dispatchEvent(new fenster.PopStateEvent("popstate", { state: null }));
+    return true;
+  } catch { startFrageLegen(""); return false; }
+}
+
+/** Écoute la page. Seuls comptent un message de NOTRE origine et venu de NOTRE iframe. Rend la fonction qui arrête l'écoute. */
+export function josanAnschliessen({ rahmen, fenster = window, oeffnen = assistentOeffnen }) {
+  const hoeren = (e) => {
+    if (e.origin !== fenster.location.origin || !e.data || e.data.art !== JOSAN_FRAGE) return;
+    const seite = rahmen(); if (!seite || e.source !== seite) return;
+    const text = frageAus(e.data), ok = !!text && oeffnen(text, fenster) === true;
+    try { seite.postMessage({ art: JOSAN_ANTWORT, nr: e.data.nr, ok, ...(ok ? {} : { grund: text ? "nicht_geoeffnet" : "frage_ungueltig" }) }, fenster.location.origin); } catch { /* la page est déjà partie */ }
+  };
+  fenster.addEventListener("message", hoeren);
+  return () => fenster.removeEventListener("message", hoeren);
+}

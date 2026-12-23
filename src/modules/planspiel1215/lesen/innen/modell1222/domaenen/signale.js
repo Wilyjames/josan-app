@@ -32,6 +32,13 @@ export function planTyp(typ) {
   const s = signalVon(t) || neuVon(`glocke:${t}`);
   return s && !istPaie(s) ? s : null;
 }
+/** Une Meldung de la cloche que le plan des signaux ne connaît pas (un Baustellen-Hinweis par exemple) : la cloche la compte, la maison aussi.
+ *  Sans délai connu, avec le titre que la cloche montre à la même personne ; jamais la paie, jamais le titre d'un accident ou d'un sujet médical. */
+export function freieMeldung(m) {
+  const t = txt(m.typ), titel = txt(m.titel);
+  if (!t || signalVon(t) || neuVon(`glocke:${t}`) || PAIE.test(`${t} ${titel}`)) return null;
+  return { typ: `frei:${t}`, name: /unfall|mediz|krank/i.test(`${t} ${titel}`) || !titel ? "Meldung" : titel, frist: null, an: [] };
+}
 const wochentag = (iso) => new Date(`${iso}T12:00:00Z`).getUTCDay();
 /** Le jour dû : n jours ouvrés (la règle du moteur : lundi à vendredi, sans les jours fériés passés par l'hôte) après l'arrivée, ou les
  *  heures du délai ; null sans délai. */
@@ -54,7 +61,7 @@ export function modell(ein = {}) {
   let abwesend = 0, abwErste = null;
   for (const m of liste(M)) {
     if (!txt(m.id) || m.bestaetigt_am) continue;
-    const s = planTyp(m.typ);
+    const s = planTyp(m.typ) || freieMeldung(m);
     if (!s) continue;
     if (ABWESEND.test(s.typ) || ABWESEND.test(txt(m.typ))) { abwesend += 1; abwIds.push(`signal:${txt(m.id)}`); const d = isoTag(m.created_at); if (d && (!abwErste || d < abwErste)) abwErste = d; continue; }
     const z = istObj(m.ziel) ? m.ziel : {}, o = istObj(z.objekt) ? z.objekt : z, bauName = txt(z.baustelleKey) || (txt(o.art) === "baustelle" ? txt(o.id) : "");
@@ -72,10 +79,10 @@ export function modell(ein = {}) {
     const wem = (an && PROFIL_WORT[an[1]]) || PROFIL_WORT[liste(s.an).find((p) => BUERO.includes(p))] || null, seit = tageBis(m.created_at, k.tag);
     return { auch: ids.map((x) => `signal:${x}`), ...objekt({
       id: `signal:${txt(m.id)}`, art: "signal", name: [NAME[s.typ] || txt(s.name), ort || wer].filter(Boolean).join(" – "), stufe, zustand: stufe === "ueberfaellig" ? "blockiert" : "offen",
-      grund: [stufe === "ueberfaellig" ? `Seit ${rest === -1 ? "1 Tag" : `${-rest} Tagen`} überfällig` : stufe === "heute" ? "Heute fällig" : seit > 0 ? `Offen seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}` : "Heute eingegangen", n > 1 && `${n} Meldungen dazu`],
+      grund: [stufe === "ueberfaellig" ? `Seit ${rest === -1 ? "1 Tag" : `${-rest} Tagen`} überfällig` : stufe === "heute" ? "Heute fällig" : seit > 0 ? `Offen seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}` : isoTag(m.created_at) ? "Heute eingegangen" : "Ohne Datum", n > 1 && `${n} Meldungen dazu`],
       verantwortlich: wem, frist: faellig, links: [idx, wer && `mitarbeiter:${maId}`],
       bedingungen: [bedingung("gelesen", "Gelesen", neu === 0), bedingung("erledigt", "Erledigt", stufe === "ueberfaellig" ? "blockiert" : false)],
-      fuenf: { geplant: fristWort(s.frist) && `Zu erledigen ${fristWort(s.frist)}`, getan: [`Gemeldet am ${deDatum(m.created_at) || "unbekannt"}`, neu === 0 && "gelesen"], fehlt: "Bearbeitung" },
+      fuenf: { geplant: fristWort(s.frist) && `Zu erledigen ${fristWort(s.frist)}`, getan: [deDatum(m.created_at) && `Gemeldet am ${deDatum(m.created_at)}`, neu === 0 && "gelesen"], fehlt: "Bearbeitung" },
       gesten: [view && k.geste("oeffnen", VIEW_WORT[view] || "An der Stelle öffnen", view)],
     }) };
   });
@@ -83,5 +90,5 @@ export function modell(ein = {}) {
     id: "signal:abwesenheit", art: "signal", name: "Abwesenheit", stufe: "ohne_frist", zustand: "offen", grund: abwesend === 1 ? "1 Meldung wartet" : `${abwesend} Meldungen warten`, verantwortlich: "Einsatzleitung",
     fuenf: { getan: abwErste ? `Älteste Meldung vom ${deDatum(abwErste)}` : null, fehlt: "Bearbeitung" }, gesten: [k.geste("abwesenheit", "Abwesenheiten öffnen", "abwesenheiten")],
   }) });
-  return modellBauen(k, { frage: "Was braucht heute eine Hand?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
+  return modellBauen(k, { frage: "Was braucht heute eine Hand?", stufen: STUFEN, leer: "signale", ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

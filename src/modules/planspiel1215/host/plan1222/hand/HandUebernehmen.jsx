@@ -45,7 +45,8 @@ function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft, accord }) {
 }
 
 /** props : signature dans _vertrag.js ; `porten` et `eingebettet` : bancs et HandGesten. */
-export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simuliertAm = null, erwartetStunden = null, onNeuRechnen = null, onFertig = null, onZu = null, porten: gegeben = null, eingebettet = false, accordAn = villeFristenAn() }) {
+export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simuliertAm = null, erwartetStunden = null, weg: gewaehlt = null, onNeuRechnen = null, onFertig = null, onZu = null, porten: gegeben = null, eingebettet = false, accordAn = villeFristenAn() }) {
+  const wegTitel = (gewaehlt && gewaehlt.titel) || "", wegGrund = (gewaehlt && gewaehlt.grund) || "";   // weg : { titel, grund } du chemin choisi, gardé au Verlauf
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
   const [liste, setListe] = useState(aktionen), [seit, setSeit] = useState(simuliertAm);
   const [plan, setPlan] = useState(null), [erg, setErg] = useState(null), [weg, setWeg] = useState([]), [laeuft, setLaeuft] = useState(false), [fehler, setFehler] = useState(""), [gesehen, setGesehen] = useState(false), [zugestimmt, setZugestimmt] = useState([]), [gelernt, setGelernt] = useState(null);
@@ -54,9 +55,9 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
   const lesen = useCallback(async (akt, wann) => {
     const nr = (lauf.current += 1);
     setPlan(null); setErg(null); setFehler(""); setWeg([]); setGesehen(false); setZugestimmt([]);
-    try { const p = await handPlan(akt, { simuliertAm: wann, titel, erwartetStunden, porten, accord: accordAn }); if (lebt.current && nr === lauf.current) setPlan(p); }
+    try { const p = await handPlan(akt, { simuliertAm: wann, titel, weg: wegTitel || wegGrund ? { titel: wegTitel, grund: wegGrund } : null, erwartetStunden, porten, accord: accordAn }); if (lebt.current && nr === lauf.current) setPlan(p); }
     catch (e) { console.warn("[hand]", e); if (lebt.current && nr === lauf.current) setFehler("Die Liste konnte nicht gelesen werden."); }
-  }, [porten, titel, erwartetStunden, accordAn]);
+  }, [porten, titel, wegTitel, wegGrund, erwartetStunden, accordAn]);
   const sig = JSON.stringify(aktionen || []);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- d'autres gestes : la carte se vide avant de relire, jamais l'ancienne liste sous le nouveau titre
   useEffect(() => { setListe(aktionen); setSeit(simuliertAm); lesen(aktionen, simuliertAm); }, [sig, simuliertAm, lesen]);   // eslint-disable-line react-hooks/exhaustive-deps

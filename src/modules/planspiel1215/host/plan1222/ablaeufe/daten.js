@@ -21,6 +21,9 @@ export function ablaeufeAus(k) {
   return wert;
 }
 
+/** Un geste vient d'être fait : la prochaine lecture de la ville relit aussi les Ketten, sans attendre la minute. */
+export const gleichNachladen = (app) => { const z = zu(app); z.am = 0; z.geladenVon = undefined; };
+
 /** Lire ce qui manque ; `fertig` est appelé si quelque chose a été lu. Rend false si rien n'est à lire. */
 export function nachladen(app, fertig, { jetzt = Date.now, laden = ablaeufeQuellen } = {}) {
   if (!app || !app._q) return false;

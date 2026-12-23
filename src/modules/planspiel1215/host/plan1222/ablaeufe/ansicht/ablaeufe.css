@@ -90,7 +90,7 @@
 .pab-weg>li[data-art="quelle"]::before{background:var(--psd-blockiert);border-color:var(--psd-blockiert)}
 .pab-weg>li[data-art="ende"]::before{border-radius:0}
 .pab-weg>li>ul{padding-top:var(--psd-a1)}
-.pab-suche{width:100%;min-height:var(--psd-ziel);padding:0 var(--psd-a3);border:1px solid var(--psd-rand);border-radius:var(--psd-r-klein);background:var(--psd-grund);color:var(--psd-tinte);font:inherit;font-size:1rem}
+.pab-suche{width:100%;min-height:var(--psd-ziel);padding:0 var(--psd-a3);border:1px solid var(--psd-rand);border-radius:var(--psd-r-klein);background:var(--psd-grund);color:var(--psd-tinte);font:inherit;font-size:max(1rem,var(--fs-lg,1rem))}
 .pab-heute{padding-top:var(--psd-a3)}
 :is(.pab-heute,.pab-weg) small{color:var(--psd-leise);font-size:var(--psd-t-neben)}
 .pab-kurz{margin-top:var(--psd-a4)!important}

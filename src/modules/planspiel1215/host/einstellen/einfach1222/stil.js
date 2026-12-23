@@ -86,7 +86,7 @@ export const E22_CSS = `
 .e22-wirkung{color:var(--psd-text)}
 .e22-wirkung[data-e22-berechenbar]>p:first-child{color:var(--psd-tinte)}
 .e22-grund{display:grid;gap:var(--psd-a1);font-size:var(--psd-t-neben)}
-.e22-grund input{min-height:var(--psd-ziel);padding:0 var(--psd-a3);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);background:var(--psd-grund);color:var(--psd-tinte);font:inherit;font-size:1rem}
+.e22-grund input{min-height:var(--psd-ziel);padding:0 var(--psd-a3);border:1px solid var(--psd-rand);border-radius:var(--psd-r-knopf);background:var(--psd-grund);color:var(--psd-tinte);font:inherit;font-size:max(1rem,var(--fs-lg,1rem))}
 .e22-verlauf>li{display:grid;gap:var(--psd-a1);justify-items:start;padding:var(--psd-a4) 0}
 .e22-verlauf b,.e22-gemessen{color:var(--psd-tinte)}
 .e22-verlauf .psd-knopf{margin-top:var(--psd-a2)}
