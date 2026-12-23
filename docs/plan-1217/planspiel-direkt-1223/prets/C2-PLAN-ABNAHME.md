@@ -1,4 +1,4 @@
-EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ c51dc5e8197 · **le direct marche de bout en bout dans l'app montée, mais en 13 à 31 s au lieu de 5** · gestes de la page seule 18/18 à 1440 et 390
+EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ c51dc5e8197 · **le direct marche de bout en bout dans l'app montée, mais en 10 à 31 s au lieu de 5** · gestes de la page seule 18/18 à 1440 et 390
 
 ## Ce qui a été joué (23.12., 03:10 à 03:40, monde inventé, clé `planspiel:fassung_direkt_1223` AN)
 Réunion d'ESSAI, locale, jamais poussée : h96 @ f0f9ce72ec4 + hôte c2/direkt-host-1223 @ ca65e56a12f + c2/direkt-lauf-serveur-1223 @ e725a63f5fe + page du bus @ b56d046d399. L'hôte n'est pas encore dans h96. La fusion ne se heurte que sur deux fichiers générés (`fichenIndex.json`, `schalterManifest.json`).
@@ -6,12 +6,12 @@ Réunion d'ESSAI, locale, jamais poussée : h96 @ f0f9ce72ec4 + hôte c2/direkt-
 | Quoi | 1440 | 390 |
 |---|---|---|
 | Mein Zwilling › Planspiel ouvre la nouvelle ville, données de la base, « Direkt · Stand HH:MM:SS » | vert | vert |
-| Zusage du salarié (vrai geste, autre écran) → lisible dans sa maison | **31,1 s** (18,6 s au passage d'avant) | **16,0 s** |
-| Absage → lisible (« Nein. Abgelehnt am … ») | **24,3 s** | **13,1 s** |
+| Zusage du salarié (vrai geste, autre écran) → lisible dans sa maison | **31,1 s**, puis **12,3 s** au passage suivant | **16,0 s**, puis **14,6 s** |
+| Absage → lisible (« Nein. Abgelehnt am … ») | **24,3 s**, puis **16,2 s** | **13,1 s**, puis **10,3 s** |
 | La vue reste (maison, pièce, caméra, défilement), sans rechargement | vert | vert |
 | Stand plus jeune que le changement | vert | vert |
 | Pendant une Probe : rien ne bouge, « Neue Daten sind da » | vert | vert |
-| Toutes les lectures en panne : la page le dit (« 19 Teile nicht gelesen », Bestätigt « nicht gelesen », jamais 0) | à rejouer | vu sur l'image ; le contrôle automatique est à rejouer |
+| Toutes les lectures en panne : la page le dit (« 19 Teile nicht gelesen », Bestätigt « nicht gelesen », jamais 0) | vert, dit après 44 s | vert, dit après 33 s |
 | Pendant la panne, la tête de la ville reste utilisable | **ROUGE** (D4) | **ROUGE** (D4) |
 | Erreur de page, mot vide, écriture par la ville | 0 | 0 |
 
