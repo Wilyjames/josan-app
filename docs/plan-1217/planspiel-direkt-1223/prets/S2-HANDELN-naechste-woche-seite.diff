@@ -1,0 +1,362 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-54-naechste-woche.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-54-naechste-woche.mjs
+new file mode 100644
+index 0000000..2f8a22d
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-54-naechste-woche.mjs
+@@ -0,0 +1,30 @@
++// „Nächste Woche“ in „Durchspielen“ (naechste.js): eine Schicht der nächsten Woche wählen, dieselben Folgen, eigener Rechner. Nichts wird geschrieben, diese Woche bleibt, wie sie ist.
++// Braucht eine Lesung mit nächster Woche: scripts/planspiel-direkt-1223/daten-holen.mjs der App (BANK_WELT=naechste: Sonntag bis 22:00, Montag 07:00 ein leerer Platz).
++import { probe } from './lib.mjs';
++const gut = await probe('test-54-naechste-woche', process.argv[2], async T => {
++  const P = T.pruefe, ruhe = async () => { await T.p.waitForTimeout(250); await T.warte('R.laeuft===0&&NAECHSTE.laeuft===0', 60000); await T.p.waitForTimeout(500); }, auf = async n => { await T.js(n => act('spAuf:' + SPIEL.zeilen().tag.find(q => q.n === n).k), n); await ruhe(); }, text = () => T.js(() => document.querySelector('.spiel').innerText.replace(/\s+/g, ' ')), wert = k => T.js(k => { const e = document.querySelector(`[data-ws-folgen] [data-ws="${k}"] dd`); return e ? e.innerText.replace(/\s+/g, ' ') : ''; }, k);
++  await T.js(() => { S.ruhig = true; profil('gf'); modus(2); act('sim:0'); }); await ruhe(); const lage = () => T.js(() => JSON.stringify([AN.s(), AN.genommen.length, RECHNER.stand(), WW.ohne().off, WW.ohne().rest, WW.ohne().w.woche.length, R.datenStand])), vor = await lage();
++  const N = await T.js(() => { const n = ZUSATZ.kern.naechste; return n && { montag: n.montag, sonntag: n.sonntag, schichten: n.schichten, kern: !!n.kern }; }); P('Die Lesung bringt die nächste Woche mit', !!(N && N.kern), JSON.stringify(N)); if (!N || !N.kern) return;
++  await auf('Person einplanen'); P('Zuerst gilt diese Woche', await T.js(() => document.querySelector('[data-do="nwo:0"]').getAttribute('aria-pressed') === 'true' && !NAECHSTE.an())); const sid0 = await T.js(() => SPIEL.st.sid);
++  await T.hin('.spwo', 'center'); const kasten = await T.js(() => { const b = document.querySelector('[data-do="nwo:1"]').getBoundingClientRect(); return [b.width, b.height]; }); P('Der Knopf ist groß genug', kasten[1] >= (T.klein ? 44 : 34), kasten.join()); await T.klick('[data-do="nwo:1"]'); await ruhe();
++  const de = t => t.split('-').reverse().join('.'), t1 = await text(); P('Der Zeitraum steht da', t1.includes(`${de(N.montag)} bis ${de(N.sonntag)}`), t1.slice(0, 200));
++  const W = await T.js(() => { const w = NAECHSTE.ohne().w.woche, m = NAECHSTE.zeit(); return { n: w.length, drin: w.every(s => KERN.tagVon(s.von) >= m.montag && KERN.tagVon(s.von) <= m.sonntag), wahl: [...document.querySelectorAll('#sp-sid option')].map(o => o.value).every(i => w.some(s => s.id === i)), sid: SPIEL.st.sid, off: NAECHSTE.ohne().off, summe: w.filter(s => !s.gr.every(g => /Material/.test(g)) /* „offen“ heißt überall: Team oder Fahrzeug fehlt (stunden.js) */).reduce((a, s) => a + s.off, 0), worker: NAECHSTE.imHintergrund }; });
++  P('Alle Schichten der nächsten Woche, keine vom Sonntag davor', W.n === N.schichten && W.drin && W.wahl, JSON.stringify(W)); P('Offene Stunden gleich der Woche', W.off === W.summe, `${W.off}/${W.summe}`); P('Eigener Rechner im Hintergrund', W.worker); P('Eine andere Schicht ist gewählt', W.sid && W.sid !== sid0);
++  P('Kein „Heute“, kein „diese Woche“ über der nächsten', /Gerechnet für die nächste Woche/.test(t1) && !/ab jetzt bis Sonntag/.test(t1), t1.slice(-300)); P('Keine Annahme für diese Woche daraus', await T.js(() => !document.querySelector('[data-do^="spDazu"]'))); await T.bild('schicht');
++  /* 11 Stunden Ruhe über den Sonntag hinweg: wer am Sonntag spät arbeitet, darf am Montag früh nicht */
++  const F = await T.js(() => { const K = NAECHSTE.kern(), m = NAECHSTE.zeit().montag, e = new Map(K.welt.engagements.map(x => [x.engagementId, x])), mo = NAECHSTE.ohne().w.woche.filter(s => s.off && KERN.tagVon(s.von) === m).sort((a, b) => a.von - b.von)[0]; if (!mo) return null; const p = [...new Set(K.welt.personal.zuteilungen.filter(z => { const x = e.get(z.engagementId); return x && KERN.tagVon(x.segment.von) < m && x.segment.bis <= mo.von && mo.von - x.segment.bis < 660; }).map(z => K.p[+String(z.ressourceId).slice(1)]))]; return { sid: mo.id, p: p.filter(i => i >= 0 && !K.welt.personal.zuteilungen.some(z => z.engagementId === mo.id && K.p[+String(z.ressourceId).slice(1)] === i)) }; });
++  P('In den Daten: jemand arbeitet Sonntag spät, und Montag früh fehlt jemand', !!(F && F.p.length), JSON.stringify(F));
++  if (F && F.p.length) { await T.js(i => { const e = document.getElementById('sp-sid'); e.value = i; e.dispatchEvent(new Event('change', { bubbles: true })); }, F.sid); await ruhe();
++    for (const [i, p] of F.p.entries()) { await T.js(p => act('wsNimm:' + p), p); await ruhe(); const w = await wert('Kann'); P('Sonntag spät, Montag früh: Nein, wegen der Ruhezeit', /^Nein\./.test(w) && /11 Std\. Ruhe/.test(w) && /keine gedeckt/.test(await wert('Stunden')), w); if (!i) { await T.hin('.wsp', 'start'); await T.bild('nein'); } }
++    const ja = await T.js(sid => NAECHSTE.kern().p.filter(p => p >= 0 && MA[p]).map(p => [p, SELBST.urteil(sid, p, null)]) && 1, F.sid); await ruhe(); const J = await T.js(sid => { const l = NAECHSTE.kern().p.filter(p => p >= 0 && MA[p]).map(p => [p, SELBST.urteil(sid, p, null)]); return { alle: l.every(x => x[1]), ja: (l.find(x => x[1] && x[1].ja && x[1].allein) || l.find(x => x[1] && x[1].ja) || [])[0] }; }, F.sid);
++    P('Jede Person bekommt ein Urteil', !!ja && J.alle); if (J.ja != null) { await T.js(p => act('wsNimm:' + p), J.ja); await ruhe(); P('Wer ausgeruht ist: Ja, als …', /^Ja, als /.test(await wert('Kann')), await wert('Kann')); P('„Nächste Woche“ in der Tafel, nicht „Diese Woche“', !!(await wert('Nächste')) && !(await wert('Diese')), await wert('Nächste')); await T.bild('ja'); } }
++  /* die anderen Handgriffe */
++  for (const n of ['Person aus der Schicht nehmen', 'Änderung auf andere Tage übertragen', 'Schicht bestätigen']) { await auf(n); P(n + ': beginnt wieder mit dieser Woche', await T.js(() => !NAECHSTE.an())); await T.klick('[data-do="nwo:1"]'); await ruhe(); const t = await text(), id = await T.js(() => KERN.tagVon(NAECHSTE.ohne().w.woche.find(s => s.id === SPIEL.st.sid).von)); P(n + ': an einer Schicht der nächsten Woche', id >= N.montag && !/bis Sonntag|undefined|NaN|\[object/.test(t), t.slice(0, 160)); }
++  await auf('Änderung auf andere Tage übertragen'); await T.klick('[data-do="nwo:1"]'); await ruhe(); const tage = await T.js(() => [...document.querySelectorAll('[data-ws-tag]')].map(e => KERN.tagVon(NAECHSTE.ohne().w.woche.find(s => s.id === e.dataset.wsTag).von))); P('Übertragen: nur Tage der nächsten Woche', tage.length > 0 && tage.every(t => t >= N.montag && t <= N.sonntag), tage.join());
++  await T.klick('[data-do="nwo:0"]'); await ruhe(); P('Zurück: eine Schicht dieser Woche', await T.js(() => WW.ohne().w.woche.some(s => s.id === SPIEL.st.sid)));
++  /* kein Plan, nicht gelesen: der Satz der App, wie er kommt */
++  for (const g of ['Für die nächste Woche gibt es noch keinen Plan.', 'Die nächste Woche ist nicht gelesen.']) { await T.js(g => { window._n = window._n || ZUSATZ.kern.naechste; ZUSATZ.kern.naechste = { montag: _n.montag, sonntag: _n.sonntag, kern: null, grund: g }; act('nwo:0'); act('nwo:1'); }, g); await ruhe(); const t = await text(); P('Ohne Welt: „' + g + '“', t.includes(g) && !/0 Std|Was daraus folgt/.test(t), t.slice(0, 200)); if (/keinen/.test(g)) await T.bild('kein-plan'); }
++  await T.js(() => { act('spZu'); }); P('… auch über der Liste', (await text()).includes('Die nächste Woche ist nicht gelesen.')); await T.js(() => { ZUSATZ.kern.naechste = undefined; act('spZu'); }); P('Eine ältere App liefert nichts: kein Knopf', await T.js(() => !document.querySelector('.spwo'))); await T.js(() => { ZUSATZ.kern.naechste = _n; act('spZu'); });
++  P('Diese Woche ist unverändert, nichts angenommen', (await lage()) === vor); P('Nichts läuft über', await T.js(() => document.documentElement.scrollWidth <= innerWidth + 1));
++});
++process.exit(gut ? 0 : 1);
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-54b-naechste-ohne-hintergrund.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-54b-naechste-ohne-hintergrund.mjs
+new file mode 100644
+index 0000000..5c4c8c2
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-54b-naechste-ohne-hintergrund.mjs
+@@ -0,0 +1,10 @@
++// „Nächste Woche“ ohne Hintergrund (naechste.js, vorn): dieselben Antworten, und der Rechner dieser Woche steht danach wieder auf dieser Woche.
++import { probe } from './lib.mjs';
++const gut = await probe('test-54b-naechste-ohne-hintergrund', process.argv[2], async T => {
++  const P = T.pruefe, ruhe = async () => { await T.p.waitForTimeout(250); await T.warte('R.laeuft===0&&NAECHSTE.laeuft===0', 90000); await T.p.waitForTimeout(300); };
++  await T.js(() => { window.Worker = function () { throw new Error('kein Hintergrund'); }; S.ruhig = true; profil('gf'); modus(2); act('sim:0'); }); await ruhe(); const lage = () => T.js(() => JSON.stringify([RECHNER.stand(), RECHNER.frage({ art: 'woche' }, R.AN0).woche])), vor = await lage();
++  await T.js(() => { act('spAuf:' + SPIEL.zeilen().tag.find(q => q.n === 'Person einplanen').k); act('nwo:1'); }); await ruhe();
++  const E = await T.js(() => ({ bg: NAECHSTE.imHintergrund, w: JSON.stringify(NAECHSTE.ohne().w.woche) })); P('Vorn gerechnet', !E.bg); P('Diese Woche steht danach wieder da', (await lage()) === vor);
++  const direkt = await T.js(() => { const d = { ma: MA.map(m => m.n), bs: BS.map(b => b.n) }; RECHNER.los({ ...d, kern: ZUSATZ.kern.naechste.kern }); const w = JSON.stringify(RECHNER.frage({ art: 'woche' }, R.AN0).woche); RECHNER.los({ ...d, kern: ZUSATZ.kern }); return w; }); P('Dieselbe Antwort wie der Rechenkern', E.w === direkt);
++});
++process.exit(gut ? 0 : 1);
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/bauen.py b/docs/plan-1217/planspiel-direkt-1223/seite/bauen.py
+index b90904f..78e61bc 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/bauen.py
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/bauen.py
+@@ -31,7 +31,7 @@ open(D+'echt/bau/zusatz.json','w',encoding='utf-8').write(json.dumps(ZUS,ensure_
+ d1,n1=pack('echt/bau/haeuser.json'); d2,n2=pack('echt/bau/rest.json'); d3,n3=pack('echt/bau/zusatz.json')
+ st=json.loads(r('maq/stadt.json'))
+ st={k:{q:v[q] for q in('x','y','aa','hh','f','art','name','links','reihe') if v.get(q) is not None} for k,v in st.items()}
+-GLOB='SELBST ANDERETAGE GELDWENN TAEGLICH JOSANHIER KETTEN AUFFAELLIG FADEN AUFBAU EINVORN SIEBEN WW HANDY FAHRTNOCH VORLIEB SPIEL SIGNALW EMPF PROBEN GELDENDE ZWEIWEGE PROJEKTVOR NURLESEN KLAR GESTEN ZEITNEU faelleVon hatFall BETR EINST EINAPP STOPPAPP ANTWAPP WER abhaengig rangGrund entscheidungsKarte NACHWEIS std stdM komma zahl uhrM szene ALT GERECHNET MZ ZIELE AN R PROT NEHMEN KOSTEN RECHNER KERN ZUSATZ RF KOMB ZIEL zielSchritte fallGleich NM FZN S PROFIL FALL FAKT HAUS OBJ BS MA O NAM TAGL DATEN REST SUCHL PRUEF MOTOR ALLE BHF BRK profil faelle fallSetzen malen oeffnen act modus ortOeffnen zumDing lage flug schritt stufe F hausZustand opts KOMB HALT WOLIEGT EIN unter kopf innen EINEANTWORT EMPFOHLEN RAUML'.split()
++GLOB='NAECHSTE SELBST ANDERETAGE GELDWENN TAEGLICH JOSANHIER KETTEN AUFFAELLIG FADEN AUFBAU EINVORN SIEBEN WW HANDY FAHRTNOCH VORLIEB SPIEL SIGNALW EMPF PROBEN GELDENDE ZWEIWEGE PROJEKTVOR NURLESEN KLAR GESTEN ZEITNEU faelleVon hatFall BETR EINST EINAPP STOPPAPP ANTWAPP WER abhaengig rangGrund entscheidungsKarte NACHWEIS std stdM komma zahl uhrM szene ALT GERECHNET MZ ZIELE AN R PROT NEHMEN KOSTEN RECHNER KERN ZUSATZ RF KOMB ZIEL zielSchritte fallGleich NM FZN S PROFIL FALL FAKT HAUS OBJ BS MA O NAM TAGL DATEN REST SUCHL PRUEF MOTOR ALLE BHF BRK profil faelle fallSetzen malen oeffnen act modus ortOeffnen zumDing lage flug schritt stufe F hausZustand opts KOMB HALT WOLIEGT EIN unter kopf innen EINEANTWORT EMPFOHLEN RAUML'.split()
+ js='\n'.join(['(async()=>{',LESEN,
+  # die Daten sind gepackt; der Browser packt sie selbst aus, ganz ohne Netz
+  '''const auspacken=b=>{let aus=new Uint8Array(1<<22),n=0,pos=0,bit=0,voll=0;const hole=k=>{while(voll<k){bit|=b[pos++]<<voll;voll+=8}const v=bit&((1<<k)-1);bit>>>=k;voll-=k;return v},platz=k=>{if(n+k>aus.length){const g=new Uint8Array(aus.length*2);g.set(aus);aus=g}},baum=l=>{const z=new Uint16Array(16),o=new Uint16Array(16),s=new Uint16Array(l.length);for(const x of l)z[x]++;z[0]=0;for(let i=1;i<16;i++)o[i]=o[i-1]+z[i-1];for(let i=0;i<l.length;i++)if(l[i])s[o[l[i]]++]=i;return{z,s}},lies=t=>{let c=0,f=0,i=0;for(let k=1;k<16;k++){c|=hole(1);const z=t.z[k];if(c-z<f)return t.s[i+(c-f)];i+=z;f+=z;f<<=1;c<<=1}throw new Error('Daten')};
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/kosten.js b/docs/plan-1217/planspiel-direkt-1223/seite/kosten.js
+index 5c58df2..89bd686 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/kosten.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/kosten.js
+@@ -8,6 +8,8 @@ const KOSTEN = (() => {
+   Z.km.forEach(([pid, b, km]) => { const p = Z.p[+String(pid).slice(1)]; KM.set(p + '|' + b, km); if (!JE.has(b)) JE.set(b, []); JE.get(b).push(km); });
+   /* Strecke, die die App im Wochenplan schon gemessen hat: gilt, wo die Person selbst noch keine Tankanfrage zu dieser Baustelle hat */
+   (Z.kmMatrix || []).forEach(([pid, b, km]) => KMM.set(Z.p[+String(pid).slice(1)] + '|' + b, km));
++  /* Die nächste Woche (naechste.js) bringt Personen und Orte mit, die diese nicht hat. Sie füllen nur Lücken: Was für diese Woche schon da ist, bleibt, auch das Mittel der Kollegen. */
++  const ZN = (Z.naechste && Z.naechste.kern) || null; if (ZN) { const war = new Set(JE.keys()), idx = pid => ZN.p[+String(pid).slice(1)]; (ZN.km || []).forEach(([pid, b, km]) => { const k = idx(pid) + '|' + b; if (!KM.has(k)) KM.set(k, km); if (!war.has(b)) { if (!JE.has(b)) JE.set(b, []); JE.get(b).push(km); } }); (ZN.kmMatrix || []).forEach(([pid, b, km]) => { const k = idx(pid) + '|' + b; if (!KMM.has(k)) KMM.set(k, km); }); (ZN.nacht || []).forEach(q => { if (!NACHT.has(q[0])) NACHT.set(q[0], q); }); }
+   (Z.vertrag || []).forEach(v => v.bs.forEach(n => VB.set(String(n).trim().toLowerCase(), v)));
+   const med = l => { const s = [...l].sort((a, b) => a - b); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
+   const darf = () => GELDSICHT() && Z.geldSicht !== false, r2 = v => Math.round(v * 100) / 100, zahlE = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €', hT = v => (Math.round(v * 10) / 10).toLocaleString('de-DE') + ' Std.';
+@@ -28,7 +30,7 @@ const KOSTEN = (() => {
+   const strecke = (p, b) => (AN.geld.km[p + '|' + b] != null ? { km: AN.geld.km[p + '|' + b], art: 'annahme' } : KM.has(p + '|' + b) ? { km: KM.get(p + '|' + b), art: 'eigen' } : KMM.has(p + '|' + b) ? { km: KMM.get(p + '|' + b), art: 'gemessen' } : JE.has(b) ? { km: med(JE.get(b)), art: 'geschaetzt', n: JE.get(b).length } : { km: null, art: 'fehlt' });
+   const kostenNie = () => !Z.geldFehlt || Z.geldFehlt.some(t => /^Kosten.*nicht gelesen/.test(t));
+   /* Warum eine Entfernung fehlt: „nicht gelesen“ heißt es nur, wenn die Quelle wirklich nicht gelesen ist. Sonst steht da, was in der App noch einzutragen ist. */
+-  const LU = Z.kmLuecken || null, ohneStart = new Set(((LU || {}).personen || []).map(p => Z.p[+String(p).slice(1)])), ohneAdr = new Set((LU || {}).orte || []);
++  const LU = Z.kmLuecken || null, LN = (ZN && ZN.kmLuecken) || {}, ohneStart = new Set([...((LU || {}).personen || []).map(p => Z.p[+String(p).slice(1)]), ...(LN.personen || []).map(p => ZN.p[+String(p).slice(1)])]), ohneAdr = new Set([...((LU || {}).orte || []), ...(LN.orte || [])]);
+   const wegFehlt = (p, b) => (!LU ? { kurz: 'Entfernung nicht gelesen', grund: 'Für diese Person und diese Baustelle gibt es keine Tankanfrage und keine gemessene Strecke' } /* eine ältere App schickt den Grund nicht mit */ : !LU.gelesen ? { kurz: 'Entfernung nicht gelesen', grund: 'Die Tankanfragen oder die gemessenen Strecken sind nicht gelesen.' }
+     : { kurz: 'Entfernung fehlt', grund: [ohneAdr.has(b) && 'für die Baustelle ist keine Adresse eingetragen', ohneStart.has(p) && 'für die Person ist keine Adresse eingetragen'].filter(Boolean).join(', und ') || 'die Strecke ist noch nicht gemessen, und niemand hat für sie eine Tankanfrage gestellt' });
+   const wegFehltT = (p, b) => { const w = wegFehlt(p, b); return w.kurz + ': ' + w.grund.replace(/\.$/, '') + '.'; };
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/naechste.js b/docs/plan-1217/planspiel-direkt-1223/seite/naechste.js
+new file mode 100644
+index 0000000..5cde4e1
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/naechste.js
+@@ -0,0 +1,36 @@
++/* ---------- NÄCHSTE WOCHE: „Durchspielen“ an einer Schicht der nächsten Woche (S2-HANDELN, 23.12.2026) ----------
++   Die App liefert die Woche danach als eigene Welt: ZUSATZ.kern.naechste = { montag, sonntag, schichten, kern, grund } ; kern hat dieselbe Form wie ZUSATZ.kern, sein „heute“ ist ihr Montag.
++   Sie bekommt einen eigenen Rechner im Hintergrund, erst wenn jemand sie wählt. Der Rechner dieser Woche (R), ihre Antworten und ihre Annahmen bleiben, wie sie sind.
++   Ihre kurzen Kennungen (p…, f…) sind nicht die dieser Woche: Wer Personen oder Fahrzeuge sucht, geht über kern().p und kern().f.
++   Ohne Welt steht der Satz der App da, wie er kommt: „noch kein Plan“ und „nicht gelesen“ sind zweierlei. */
++const NAECHSTE = (() => {
++  const L = x => (Array.isArray(x) ? x : []), N = () => (ZUSATZ.kern && ZUSATZ.kern.naechste) || null, de = t => t.slice(8, 10) + '.' + t.slice(5, 7) + '.' + t.slice(0, 4);
++  let gewaehlt = 0, DAT = null, aus = null, W = null, versucht = 0, stand = 0, nr = 0; const cache = new Map(), wartet = new Map();
++  const an = () => !!(gewaehlt && N()), da = () => !!(an() && N().kern);
++  /* Dieselben Vorlieben wie diese Woche (vorlieben.js), mit den Kennungen der nächsten */
++  const vorl = n => L(((ZUSATZ.kern || {}).welt || {}).vorlieben).flatMap(q => { const wagen = q.art === 'fahrzeug', i = L(ZUSATZ.kern[wagen ? 'f' : 'p'])[+String(q.ressourceId).slice(1)], j = i == null || i < 0 ? -1 : L(n[wagen ? 'f' : 'p']).indexOf(i); return j < 0 ? [] : [{ ...q, ressourceId: wagen ? 'f' + String(j).padStart(2, '0') : 'p' + String(j).padStart(3, '0') }]; });
++  function dat() {
++    const n = N().kern, v = (ZUSATZ.kern.welt || {}).vorlieben; if (DAT && aus[0] === n && aus[1] === v) return DAT;
++    const l = vorl(n); aus = [n, v]; DAT = { kern: l.length ? { ...n, welt: { ...n.welt, vorlieben: l } } : n, ma: MA.map(m => m.n), bs: BS.map(b => b.n) }; cache.clear(); wartet.clear(); stand++; if (W) W.postMessage({ los: DAT, s: stand }); return DAT;
++  }
++  const kern = () => (da() ? dat().kern : ZUSATZ.kern);
++  const fertig = (k, r) => { if (!wartet.has(k)) return; wartet.delete(k); cache.set(k, r); R.melde(); };
++  /* Ohne Hintergrund rechnet die Seite vorn: kurz mit der nächsten Woche, danach steht der Rechner wieder auf dieser */
++  function vorn(k) { const s = stand; setTimeout(() => { const q = s === stand && wartet.get(k); if (!q) return; let r; try { RECHNER.los(DAT); r = RECHNER.frage(q.f, q.an); } catch (x) { r = { gelesen: false, grund: 'Die Rechnung ist abgebrochen: ' + String((x && x.message) || x).slice(0, 160) }; } finally { RECHNER.los({ kern: ZUSATZ.kern, ma: MA.map(m => m.n), bs: BS.map(b => b.n) }); } fertig(k, r); }, 30); }
++  function rechner() {
++    if (versucht) return; versucht = 1; const ohne = () => { if (W) W.terminate(); W = null; [...wartet.keys()].forEach(vorn); };
++    try { const q = document.getElementById('kq');   /* in der App ist der Rechenkern eine Datei (src), im Entwurf steht er im Blatt */
++      W = new Worker(q.src || URL.createObjectURL(new Blob([q.textContent], { type: 'text/javascript' }))); W.onmessage = e => { const d = e.data; if (d.k && d.s === stand && d.r) fertig(d.k, d.r); }; W.onerror = e => { if (e && e.preventDefault) e.preventDefault(); ohne(); }; W.postMessage({ los: DAT, s: stand }); } catch (x) { W = null; }
++  }
++  /** Wie R.hole: die Antwort, oder null, solange gerechnet wird. */
++  function hole(f, ann, halten) {
++    if (!da()) return R.hole(f, ann, halten); dat(); rechner(); const k = RECHNER.schluessel(f, ann); if (cache.has(k)) return cache.get(k);
++    if (!wartet.has(k)) { wartet.set(k, { f, an: ann }); if (W) W.postMessage({ k, f, an: ann, nr: ++nr, halten: 1, s: stand }); else vorn(k); } return null;
++  }
++  const lese = a => WW.lese(a, da() ? hole : null), ohne = () => lese(R.AN0);
++  /** Der Zeitraum der gewählten Woche, wie RECHNER.stand() */
++  const zeit = () => (an() ? { montag: N().montag, sonntag: N().sonntag } : RECHNER.stand());
++  const wahl = () => (!N() ? '' : `<div class="chips spwas spwo" role="group" aria-label="Welche Woche?"><button class="${an() ? '' : 'an'}" data-do="nwo:0" aria-pressed="${!an()}">Diese Woche</button><button class="${an() ? 'an' : ''}" data-do="nwo:1" aria-pressed="${an()}">Nächste Woche</button></div>${an() ? `<p class="kleinp" data-nwo-zeit>${de(N().montag)} bis ${de(N().sonntag)}${da() ? ', ' + zahl(N().schichten, 'Schicht', 'Schichten') : ''}</p>` : ''}`);
++  Object.assign(ACT, { nwo: n => { if (!!+n === !!gewaehlt) return; gewaehlt = +n; SPIEL.neueWoche(); tafelR(); const e = document.querySelector(`[data-do="nwo:${gewaehlt}"]`); if (e) e.focus({ preventScroll: true }); } });
++  return { an, da, kern, hole, lese, ohne, zeit, wahl, grund: () => (an() && !da() ? N().grund || 'Die nächste Woche ist nicht gelesen.' : ''), diese: () => { gewaehlt = 0; }, get laeuft() { return wartet.size; }, get imHintergrund() { return !!W; } };
++})();
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/rechner.js b/docs/plan-1217/planspiel-direkt-1223/seite/rechner.js
+index 2b4be38..c0aa466 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/rechner.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/rechner.js
+@@ -73,13 +73,16 @@ var RECHNER = (() => {
+     const bed0 = key => S0.map(s => s.bed[key]).filter(x => x != null).reduce((a, x) => (a == null || RG[x] > RG[a] ? x : a), null);
+     return { ...r, lage: { ...r.lage, vorher: KERN.lageVon(S0) }, kette: plus(r.kette), summe: { ...r.summe, minuten: plus(r.kette).reduce((n, g) => n + g.minuten, 0) }, bedingungen: L(r.bedingungen).map(b => (b.vorher == null ? b : { ...b, vorher: bed0(b.key) || 'gut' })), optionen: r.optionen.map(o => ({ ...o, kette: plus(o.kette) })) };
+   }
++  /* Die nächste Woche (naechste.js): Ihr Kern bringt den Sonntag davor mit, wegen der Ruhezeit. Er zählt nicht zu ihr: Ein Ausfall davor gilt erst ab ihrem Montag, eine Schicht davor ist keine von ihr.
++     In der laufenden Woche ist TAG0 nie nach jetzt, dort ändert sich nichts. */
++  const nurHier = l => (TAG0 > Z.jetzt ? l.filter(x => x.bis == null || x.bis >= MONTAG).map(x => (x.von < MONTAG ? { ...x, von: MONTAG } : x)) : l), davor = e => TAG0 > Z.jetzt && e.segment.von < TAG0;
+   function rohNeu(f, an) {
+     const E = eingang(an), ev = ereignisse(an); let r;
+     if (f.art === 'fall') {
+       const sp = Z.faelle[f.id]; if (!sp) r = { gelesen: false, grund: 'Für diesen Fall rechnet der Zwilling keinen Vorschlag.' };
+       else if (sp.ids) r = KERN.rechnen(E, ev, { umfang: sp.ids, anzahl: 3 });
+       else { const b = anN(an), leer = !b.ab.length && !b.aus.length && !b.fz.length && !b.gen.length && !L(b.wenn).length; if (leer) r = KERN.rechnen(E, sp.ev, { anzahl: 3 }); else { const r0 = roh(f, AN0), ids = r0.gelesen ? r0._k.betroffen.map(x => x.engagementId) : []; r = KERN.rechnen(E, [...sp.ev, ...ev], { umfang: ids, anzahl: 3 }); } }
+-    } else if (f.art === 'woche') { const w = KERN.wocheHolen(E); r = w.gelesen ? KERN.rechnen(E, [.../* eine Absage am Montag danach zöge sonst die ganze nächste Woche mit herein */ KERN.schonAusgefallen(w.welt, w.jetzt).filter(x => x.von <= SONNTAG), ...ev], { umfang: 'alle', anzahl: 3 }) : { gelesen: false, grund: w.grund }; }
++    } else if (f.art === 'woche') { const w = KERN.wocheHolen(E); r = w.gelesen ? KERN.rechnen(E, [.../* eine Absage am Montag danach zöge sonst die ganze nächste Woche mit herein */ nurHier(KERN.schonAusgefallen(w.welt, w.jetzt).filter(x => x.von <= SONNTAG)), ...ev], { umfang: 'alle', anzahl: 3 }) : { gelesen: false, grund: w.grund }; }
+     else if (f.art === 'bau') { r = KERN.rechnen(E, ev, { umfang: f.ids, anzahl: 1 }); if (f.zid != null && r.gelesen) zielWeg(r, f, an); }
+     else if (f.art === 'person') r = KERN.rechnen(eingangPlus(an, Object.keys(maId).map(Number).filter(i => i !== f.p)), ev, { umfang: [f.sid], anzahl: 1 });   /* nur diese eine Person darf einspringen, die anderen behalten ihre Schichten */
+     else if (f.art === 'punkt') r = KERN.rechnen(eingangPlus(an, f.ohne), [...ev, f.wie === 'fahrzeug' ? { art: 'panne', fahrzeugId: objFz[f.i], von: Z.heute, bis: SONNTAG } : { art: 'ausfall', personId: maId[f.i], von: Z.heute, bis: SONNTAG }], { anzahl: 2 });
+@@ -215,7 +218,7 @@ var RECHNER = (() => {
+   /* Motor 1: vom Ziel her. Wie zieleVon / umkehrenFuer der App, mit den Annahmen als Störung. */
+   function ziel(f, an) {
+     const w = KERN.wocheHolen(eingang(an)); if (!w.gelesen) return { gelesen: false, grund: w.grund };
+-    const st = stoerung(an, w.welt), kommend = L(w.welt.engagements).filter(e => e.segment.bis > w.jetzt && e.segment.von < w.bis);
++    const st = stoerung(an, w.welt), kommend = L(w.welt.engagements).filter(e => e.segment.bis > w.jetzt && e.segment.von < w.bis && !davor(e));
+     const K = kommend.length ? KERN.besteKombination(w.welt, st, { ...w.opt, umfang: kommend.map(e => e.engagementId), anzahl: 1, nebenwirkungen: false }) : { betroffen: [] }, je = new Map();
+     for (const b of K.betroffen) je.set(b.baustelle, [...(je.get(b.baustelle) || []), b]);
+     const offVon = ids => { const g = new Set(ids); return K.betroffen.reduce((n, b) => n + (g.has(b.engagementId) ? b.minuten : 0), 0); }, T3 = TAG0 + 3 * 1440, in3 = kommend.filter(e => e.segment.von < T3), nacht = e => { const h = +KERN.berlinTeile(e.segment.von).uhr.slice(0, 2); return h >= 20 || h < 4; }, n3 = in3.filter(nacht);
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt b/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
+index 8cfd23b..566f91d 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
+@@ -48,6 +48,7 @@ einstell.js
+ nehmen.js
+ krise.js
+ was-waere.js
++naechste.js
+ signal-wirkung.js
+ wie-frueher.js
+ taeglich.js
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/selbst-waehlen.js b/docs/plan-1217/planspiel-direkt-1223/seite/selbst-waehlen.js
+index 92c42e0..469e3bd 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/selbst-waehlen.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/selbst-waehlen.js
+@@ -3,26 +3,26 @@
+    Ob die Person darf und frei ist, urteilt derselbe Richter wie bei jedem Vorschlag (RECHNER, Frage „person“) ; Fahrt, Bett und Geld kommen aus KOSTEN. Auch bei „Nein“ stehen alle Folgen da.
+    Beim Übertragen auf andere Tage: jeden Tag einzeln ankreuzen, und jede Schicht bekommt ihr eigenes Urteil. Es wird nichts eingeteilt und nichts gesendet. */
+ const SELBST = (() => {
+-  const L = x => (Array.isArray(x) ? x : []), K = () => ZUSATZ.kern, st = { k: '', such: '', p: null, tage: new Set() }, esc = t => String(t == null ? '' : t).replace(/&(?!amp;)/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), um = t => String(t).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+-  const leer = k => { Object.assign(st, { k, such: '', p: null }); st.tage.clear(); }, fuer = k => { if (st.k !== k) leer(k); };
++  const L = x => (Array.isArray(x) ? x : []), K = () => NAECHSTE.kern(), st = { k: '', such: '', p: null, tage: new Set() }, esc = t => String(t == null ? '' : t).replace(/&(?!amp;)/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), um = t => String(t).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
++  const leer = k => { Object.assign(st, { k, such: '', p: null }); st.tage.clear(); }, fuer = k => { if (NAECHSTE.an()) k += ':n'; if (st.k !== k) leer(k); };
+   const pI = id => { const i = K().p[+String(id).slice(1)]; return i == null ? -1 : i; }, zut = () => L(K().welt.personal.zuteilungen), seg = () => new Map(L(K().welt.engagements).map(e => [e.engagementId, e])), alle = () => K().p.filter(i => i >= 0 && MA[i]);
+   const rolle = (sid, p) => { const z = zut().find(q => q.engagementId === sid && pI(q.ressourceId) === +p); return z ? String(z.rolle || '') : ''; }, mitRolle = (sid, r, ohne) => { const z = zut().find(q => q.engagementId === sid && String(q.rolle || '') === r && pI(q.ressourceId) !== +ohne); return z ? pI(z.ressourceId) : null; };
+   /** Urteil des Rechners → null (wird gerechnet) | { nein | ja, gr: [Gründe], fn, min: gedeckte Minuten, allein: 0 = es fehlt noch jemand } */
+   function urteil(sid, p, statt) {
+     if (zut().some(z => z.engagementId === sid && pI(z.ressourceId) === +p) && +statt !== +p) return { nein: 1, da: 1, gr: ['steht schon in dieser Schicht'], min: 0 };
+-    const r = R.hole({ art: 'person', sid, p: +p }, statt == null || statt === '' ? { ...R.AN0 } : { ...R.AN0, wenn: [{ id: 'ws', art: 'zusage', p: +statt, sid }] }, 1); if (!r) return null; if (!r.gelesen) return { grund: r.grund };
++    const r = NAECHSTE.hole({ art: 'person', sid, p: +p }, statt == null || statt === '' ? { ...R.AN0 } : { ...R.AN0, wenn: [{ id: 'ws', art: 'zusage', p: +statt, sid }] }, 1); if (!r) return null; if (!r.gelesen) return { grund: r.grund };
+     if (!r.k) return { nein: 1, voll: 1, gr: ['Hier ist kein Platz frei'], min: 0 }; const gr = r.k.gr.filter(t => !/^in Option \d/.test(t)).map(klarF), o = r.opt[0], w = o && o.wahl.find(x => x.id === sid && x.bes.some(b => b.p === +p));
+     return r.k.stand === 'ausgeschlossen' ? { nein: 1, gr, fn: r.k.fn, min: 0 } : { ja: 1, gr, fn: r.k.fn, min: w ? w.min : 0, allein: w ? 1 : 0 };
+   }
+   const wort = u => (u.nein ? `<b class="ro">Nein.</b> ${esc(u.gr.map(t => t[0].toUpperCase() + t.slice(1)).join('. '))}.` : `<b class="${u.allein ? 'gr' : 'ge'}">Ja${u.fn ? ', als ' + esc(klarF(u.fn)) : ''}.</b>${u.allein ? '' : ' Aber allein reicht sie nicht, es fehlt noch jemand oder ein Fahrzeug.'}${u.gr.length ? ' Noch zu klären: ' + esc(u.gr.join(', ')) + '.' : ''}`);
+   /** Was die Person in dieser Woche schon im Plan hat */
+-  function woche(p, s) { const S1 = seg(), l = [...new Set(zut().filter(z => pI(z.ressourceId) === +p).map(z => z.engagementId))].map(i => S1.get(i)).filter(e => e && KERN.tagVon(e.segment.von) >= RECHNER.stand().montag && KERN.tagVon(e.segment.von) <= RECHNER.stand().sonntag), m = l.reduce((n, e) => n + RECHNER.arbeitAb(e.segment.von, e.segment.bis, e.segment.von), 0), g = s ? l.filter(e => e.engagementId !== s.id && e.segment.von < s.bis && e.segment.bis > s.von) : [];
++  function woche(p, s) { const S1 = seg(), l = [...new Set(zut().filter(z => pI(z.ressourceId) === +p).map(z => z.engagementId))].map(i => S1.get(i)).filter(e => e && KERN.tagVon(e.segment.von) >= NAECHSTE.zeit().montag && KERN.tagVon(e.segment.von) <= NAECHSTE.zeit().sonntag), m = l.reduce((n, e) => n + RECHNER.arbeitAb(e.segment.von, e.segment.bis, e.segment.von), 0), g = s ? l.filter(e => e.engagementId !== s.id && e.segment.von < s.bis && e.segment.bis > s.von) : [];
+     return (l.length ? `${zahl(l.length, 'Schicht', 'Schichten')} mit ${stdM(m)}` : 'noch keine Schicht') + (g.length ? `. Zur selben Zeit: ${esc(g[0].baustelle)}, ${zeitW(g[0].segment.von, g[0].segment.bis)}` : ''); }
+   const geld = (l, p) => KOSTEN.von({ wahl: l.map(s => ({ id: s.id, b: s.b, bn: s.bn, von: s.von, bis: s.bis, beginn: s.von, min: s.min, bes: [{ p: +p, fn: '' }], fz: null })) });
+   const tafel = l => `<dl class="tgf" data-ws-folgen>${l.map(([a, b]) => `<div data-ws="${a.split(' ')[0]}"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+   function ergebnis(s, statt) {
+     const u = urteil(s.id, st.p, statt), k = geld([s], st.p), offen = statt == null || statt === '' ? s.off : null, titel = `<h4>Deine Wahl: ${esc(NM(st.p))}</h4>`; if (u && u.grund) return titel + `<p>${u.grund}</p>`;
+-    return titel + tafel([['Kann sie es', u ? wort(u) : 'Wird gerechnet …'], ['Stunden', !u ? 'Wird gerechnet …' : u.min ? `${stdM(u.min)} sind damit gedeckt` : `keine gedeckt${offen ? ', ' + stdM(offen) + ' bleiben offen' : ''}`], ['Diese Woche', woche(st.p, s)], ['Fahrt', TAEGLICH.fahrt(k)], ['Bett', TAEGLICH.bett(k)], ['Kosten', TAEGLICH.kosten(k)],
++    return titel + tafel([['Kann sie es', u ? wort(u) : 'Wird gerechnet …'], ['Stunden', !u ? 'Wird gerechnet …' : u.min ? `${stdM(u.min)} sind damit gedeckt` : `keine gedeckt${offen ? ', ' + stdM(offen) + ' bleiben offen' : ''}`], [NAECHSTE.an() ? 'Nächste Woche' : 'Diese Woche', woche(st.p, s)], ['Fahrt', TAEGLICH.fahrt(k)], ['Bett', TAEGLICH.bett(k)], ['Kosten', TAEGLICH.kosten(k)],
+       ['Jetzt zu tun', !u ? 'Einen Moment.' : u.da ? 'Nichts, sie ist schon eingeteilt.' : u.nein ? 'Eine andere Person wählen oder den Grund zuerst klären.' : u.allein ? 'Fragen, ob sie zusagt, dann eintragen.' : 'Noch eine Person oder das Fahrzeug dazu suchen.']]);
+   }
+   /* ---------- Das Feld ---------- */
+@@ -34,7 +34,7 @@ const SELBST = (() => {
+   }
+   /* ---------- Übertragen: Tag für Tag ---------- */
+   function tage(q, s, p0, kommend) {
+-    fuer(q.k); if (!s || p0 === '') return ''; const p = st.p == null ? +p0 : +st.p, r = rolle(s.id, p0), l = kommend.filter(x => x.b === s.b && x.bn === s.bn && x.id !== s.id); if (!l.length) return '<p>Diese Baustelle hat bis Sonntag keine weitere Schicht.</p>';
++    fuer(q.k); if (!s || p0 === '') return ''; const p = st.p == null ? +p0 : +st.p, r = rolle(s.id, p0), l = kommend.filter(x => x.b === s.b && x.bn === s.bn && x.id !== s.id); if (!l.length) return `<p>Diese Baustelle hat ${NAECHSTE.an() ? 'in der nächsten Woche' : 'bis Sonntag'} keine weitere Schicht.</p>`;
+     for (const i of [...st.tage]) if (!l.some(x => x.id === i)) st.tage.delete(i); const an = l.filter(x => st.tage.has(x.id)), U = new Map(an.map(x => [x.id, urteil(x.id, p, mitRolle(x.id, r, p))])), fertig = [...U.values()].every(Boolean), gut = an.filter(x => (U.get(x.id) || {}).min), k = gut.length ? geld(gut, p) : null, m = gut.reduce((n, x) => n + U.get(x.id).min, 0);
+     /* dieselbe Person zweimal am selben Tag oder ohne Ruhe dazwischen: Jede Schicht ist allein geprüft, das Paar hier */
+     const eng = [...gut, ...(gut.length && p !== +p0 ? [s] : [])].sort((a, b) => a.von - b.von).filter((x, i, a) => i && x.von - a[i - 1].bis < 660);
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/spielen.js b/docs/plan-1217/planspiel-direkt-1223/seite/spielen.js
+index 1536579..29dd402 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/spielen.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/spielen.js
+@@ -5,7 +5,7 @@
+    Gerechnet wird mit demselben Kern wie überall (WW.lese), immer gegen heute und ohne die Annahmen. Geschrieben und angenommen wird nichts, bis jemand „Als Annahme dazunehmen“ drückt. */
+ const SPIEL = (() => {
+   const L = x => (Array.isArray(x) ? x : []), rein = t => String(t == null ? '' : t).replace(/&amp;/g, '&').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), roh = t => String(t || '').replace(/&amp;/g, '&'), klar = t => rein(t).replace(/ — /g, ': ').replace(/^[^\p{L}\p{N}„]+/u, '');
+-  const um = t => String(t).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss'), K = () => ZUSATZ.kern, st = { k: '', such: '', auf: 40, p: '', f: '', sid: '', was: '' };
++  const um = t => String(t).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss'), K = () => NAECHSTE.kern(), st = { k: '', such: '', auf: 40, p: '', f: '', sid: '', was: '' };
+   /* ---------- Wirkungen: jede Art einmal. w = was man dafür wählt ; hilft = der Handgriff verhindert den Ausfall, sonst löst er ihn aus ---------- */
+   const ARTW = {
+     person: { n: 'Eine Person fällt aus', w: 'p' }, einmal: { n: 'Eine Person fehlt in einer Schicht', w: 'sp' }, nachweis: { n: 'Ein Nachweis gilt nicht mehr', w: 'p' }, schein: { n: 'Ein Führerschein gilt nicht mehr', w: 'p' },
+@@ -80,12 +80,12 @@ const SPIEL = (() => {
+   /** → null (wird gerechnet) | { grund } | { off, rest, sch, tage, leute, ohneRe, l: [[Schicht, Minuten, Ersatz]] } : die Woche, wenn das Schlechte eintritt */
+   function schlecht(q, a, r0) {
+     const s = kommt(r0).find(x => x.id === st.sid), leer = { off: r0.off, rest: r0.rest, sch: 0, tage: 0, leute: 0, ohneRe: 0, l: [] }, tagV = x => KERN.tagVon(x.von);
+-    if (a === 'nichts') return leer; if (!kommt(r0).length) return { grund: 'In dieser Woche steht keine Schicht mehr im Plan.' };
++    if (a === 'nichts') return leer; if (!kommt(r0).length) return { grund: NAECHSTE.an() ? 'In der nächsten Woche steht keine Schicht im Plan.' : 'In dieser Woche steht keine Schicht mehr im Plan.' };
+     if (a === 'einteil') { if (!s.off) return { ...leer, voll: 1 }; const w = r0.o && r0.o.wahl.find(x => x.id === s.id); return { ...leer, o: r0.o, sch: 1, tage: 1, leute: koepfe(s.off, s), eint: s.off, ers: w ? WW.planText(r0.o, s.id) : '', l: [[s, s.off, '']] }; }
+     if (['haengt', 'weg', 'ln'].includes(a)) { const m = s.min - s.off; if (!m) return { ...leer, unbesetzt: 1, l: [[s, 0, '']] }; return a === 'ln' ? { ...leer, sch: 1, tage: 1, leute: teamVon(s.id).length, ohneRe: m, l: [[s, m, '']] } : a === 'weg' ? { ...leer, off: r0.off - s.off, rest: r0.rest - ((r0.T.l || []).filter(x => x.id === s.id).reduce((n, x) => n + x.off - x.mach - x.wartet, 0)), sch: 1, tage: 1, leute: teamVon(s.id).length, wegM: s.min, l: [[s, s.min, '']] } : { ...leer, off: r0.off + m, rest: r0.rest + m, sch: 1, tage: 1, leute: teamVon(s.id).length, l: [[s, m, '']] }; }
+     if ((ARTW[a].w === 'f' ? st.f : /p/.test(ARTW[a].w) ? st.p : 0) === '') return { grund: ARTW[a].w === 'f' ? 'Keinem Fahrzeug ist ein Fahrer zugeordnet.' : 'In dieser Schicht ist niemand eingeteilt.' };
+     if (a === 'zusage' && !teamVon(st.sid).length) return { ...leer, unbesetzt: 1, l: [[s, 0, '']] };
+-    const r = WW.lese(frage(a, st.p, st.f, st.sid)); if (!r) return null; if (!r.gelesen) return { grund: r.grund };
++    const r = NAECHSTE.lese(frage(a, st.p, st.f, st.sid)); if (!r) return null; if (!r.gelesen) return { grund: r.grund };
+     const l = WW.anders(r0, r).filter(x => x.wie === 'offen');
+     return { o: r.o, off: r.off, rest: r.rest, sch: l.length, tage: new Set(l.map(x => tagV(x.s))).size, leute: l.reduce((n, x) => n + koepfe(x.m, x.s), 0), ohneRe: 0, l: l.map(x => [x.s, x.m, WW.planText(r.o, x.s.id)]) };
+   }
+@@ -100,14 +100,14 @@ const SPIEL = (() => {
+     if (a === 'weg') return `${std(z.wegM)} Auftrag fallen weg.${teamVon(s.id).length ? ` Dadurch frei: ${teamVon(s.id).slice(0, 4).map(NM).join(', ')}${z.leute > 4 ? ` und ${z.leute - 4} weitere` : ''}.` : ''}`;
+     if (a === 'ln') return `Die Schicht findet statt. Aber für ${std(z.ohneRe)} gibt es keine Rechnung, bis der Leistungsnachweis stimmt.`;
+     if (!z.sch) { const mehr = z.rest - r0.rest, f = ARTW[a].w === 'f';   /* Die Person oder das Fahrzeug war im besten Plan der Ersatz für andere: Dann sagt der Satz auch das, sonst widerspricht ihm die Tabelle */
+-      return `${rein(dinge(q, a))}: Keine Schicht dieser Woche ändert sich dadurch.${mehr > 0 ? ` Aber der beste Plan setzt ${f ? 'dieses Fahrzeug' : 'diese Person'} als Ersatz ein. Ohne ${f ? 'das Fahrzeug' : 'sie'} bleiben ${std(mehr)} mehr offen.` : ''}`; }
++      return `${rein(dinge(q, a))}: Keine Schicht ${NAECHSTE.an() ? 'der nächsten' : 'dieser'} Woche ändert sich dadurch.${mehr > 0 ? ` Aber der beste Plan setzt ${f ? 'dieses Fahrzeug' : 'diese Person'} als Ersatz ein. Ohne ${f ? 'das Fahrzeug' : 'sie'} bleiben ${std(mehr)} mehr offen.` : ''}`; }
+     return `${zahl(z.sch, 'Schicht verliert', 'Schichten verlieren')} ${std(m)} an ${zahl(z.tage, 'Tag', 'Tagen')}. ${gut >= m ? 'Der beste Plan kann das ganz auffangen, wenn alle zusagen.' : gut > 0 ? `Der beste Plan fängt ${std(gut)} auf, ${std(m - gut)} bleiben offen.` : 'Der beste Plan findet dafür keinen Ersatz.'}`;
+   }
+   const zell = m => stdM(m).replace(/ Std\.$/, '');
+   function tabelle(q, a, z, r0) {
+     const h = a === 'einteil' && z.eint ? { off: r0.off - (z.ers ? z.eint : 0), rest: r0.rest, ohneRe: 0, sch: 0, leute: z.ers ? 0 : z.leute } : { off: r0.off, rest: r0.rest, ohneRe: 0, sch: 0, leute: 0 };
+-    const paar = q.k[0] === 'k', gutS = a === 'einteil' ? h : { ...h }, sp = paar ? (q.hilft ? [['Du machst es', gutS], ['Bleibt liegen', z]] : [['Heute', h], ['Du machst es', z]]) : a === 'einteil' ? [['Mit Ersatz', h], ['Ohne Ersatz', z]] : [['Heute', h], ['Danach', z]];
+-    const re = [['Offene Stunden ab jetzt', 'off', 1], ['Bleibt mit dem besten Plan offen', 'rest', 1], ['Stunden ohne Rechnung', 'ohneRe', 1], ['Betroffene Schichten', 'sch', 0], [a === 'ln' || a === 'weg' ? 'Personen im Team' : 'Betroffene Plätze im Team', 'leute', 0]].filter(x => x[1] !== 'ohneRe' || a === 'ln');
++    const paar = q.k[0] === 'k', jetztT = NAECHSTE.an() ? 'Geplant' : 'Heute', gutS = a === 'einteil' ? h : { ...h }, sp = paar ? (q.hilft ? [['Du machst es', gutS], ['Bleibt liegen', z]] : [[jetztT, h], ['Du machst es', z]]) : a === 'einteil' ? [['Mit Ersatz', h], ['Ohne Ersatz', z]] : [[jetztT, h], ['Danach', z]];
++    const re = [[NAECHSTE.an() ? 'Offene Stunden der Woche' : 'Offene Stunden ab jetzt', 'off', 1], ['Bleibt mit dem besten Plan offen', 'rest', 1], ['Stunden ohne Rechnung', 'ohneRe', 1], ['Betroffene Schichten', 'sch', 0], [a === 'ln' || a === 'weg' ? 'Personen im Team' : 'Betroffene Plätze im Team', 'leute', 0]].filter(x => x[1] !== 'ohneRe' || a === 'ln');
+     return `<table class="tab wwtab"><thead><tr><th></th>${sp.map(x => `<th>${x[0]}</th>`).join('')}</tr></thead><tbody>${re.map(([t, k, m]) => `<tr data-sp-zeile="${k}"><td>${t}</td>${sp.map((x, i) => `<td data-min="${x[1][k]}"${i && x[1][k] !== sp[0][1][k] ? ' class="anders"' : ''}>${m ? zell(x[1][k]) : x[1][k]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+   }
+   /* Ein Handgriff lässt sich an einer Schicht oder an einem Fahrzeug spielen, auch wenn er dort nichts bewirkt: Dann steht genau das da. */
+@@ -120,8 +120,8 @@ const SPIEL = (() => {
+   }
+   function dran(q) { const g = q.k[0] === 's' ? SI.l[+q.k.slice(1)] : null, fach = g ? g[4] : q.p, p = PN[fach] || wer(q)[0]; if (q.k[0] === 'k') return ''; const s = g && g[7] && g[7][3] ? klar(g[7][3]) : ''; return p ? `<p class="spd">${ico('user')}<span><b>Dran: ${p}</b>${s ? `<br>Erster Schritt: ${s}` : ''}${g && g[5] ? `<br>Frist: ${klar(g[5])}` : ''}</span></p>` : ''; }
+   function ergebnis(q) {
+-    const r0 = WW.ohne(), art = q.k[0] === 'k' ? 'geste' : 'signal', w = ding(q);
+-    const kopf = `<div class="split spk"><h3 id="spName" tabindex="-1">${q.n}</h3><button class="mini" data-do="spZu">${ico('back')}${art === 'geste' ? 'Anderer Handgriff' : 'Anderes Signal'}</button></div><p class="spw">${ico('users')}<span>Bekommen: ${werT(q)}</span></p>`;
++    const r0 = NAECHSTE.grund() ? { gelesen: false, grund: rein(NAECHSTE.grund()) } : NAECHSTE.ohne(), art = q.k[0] === 'k' ? 'geste' : 'signal', w = ding(q);
++    const kopf = `<div class="split spk"><h3 id="spName" tabindex="-1">${q.n}</h3><button class="mini" data-do="spZu">${ico('back')}${art === 'geste' ? 'Anderer Handgriff' : 'Anderes Signal'}</button></div><p class="spw">${ico('users')}<span>Bekommen: ${werT(q)}</span></p>` + NAECHSTE.wahl();
+     if (!r0) return kopf + warteT('Die Woche wird gerechnet …'); if (!r0.gelesen) return kopf + `<p>${r0.grund}</p>` + wen(q);
+     vorwahl({ ...q, w }, r0); const was = art === 'geste' && !q.tg ? `<div class="chips spwas"><button class="${w !== 'f' ? 'an' : ''}" data-do="spWas:s" aria-pressed="${w !== 'f'}">An einer Schicht</button><button class="${w === 'f' ? 'an' : ''}" data-do="spWas:f" aria-pressed="${w === 'f'}">An einem Fahrzeug</button></div>` : '';
+     let a = q.a, mitte; const falsch = art === 'geste' && a !== 'nichts' && !passt(q, w); if (falsch) a = 'nichts'; if (w === 'f' && q.a === 'haengt' && !falsch) a = 'fz';
+@@ -131,12 +131,12 @@ const SPIEL = (() => {
+       const vor = art === 'geste' && a !== 'nichts' ? (q.hilft ? 'Bleibt er liegen: ' : 'Machst du ihn: ') : '';
+       mitte = `<p class="sps" data-sp-art="${a}" role="status">${falsch ? `Dieser Handgriff ändert ${w === 'f' ? 'an einem Fahrzeug' : 'an einer Schicht'} nichts. ${w === 'f' ? 'Er wirkt an einer Schicht.' : 'Er wirkt an einem Fahrzeug.'}` : (vor ? `<b>${vor}</b>` : '') + (q.tg && q.tg.s ? q.tg.s : satz(q, a, z, r0))}</p>` + (a === 'nichts' ? '' : tabelle(q, a, z, r0))
+         + (z.l.length > 1 || (z.l[0] && z.l[0][2]) ? z.l.slice(0, 5).map(([s, m, e]) => `<p class="kleinp"><b>${rein(schichtT(s))}</b>: ${std(m)}. ${e ? 'Ersatz: ' + rein(e) : 'Kein Ersatz gefunden.'}</p>`).join('') + (z.l.length > 5 ? `<p class="kleinp">und ${z.l.length - 5} weitere</p>` : '') : '')
+-        + (['person', 'fz', 'tuev', 'schein', 'nachweis', 'einmal', 'zusage'].includes(a) && z.sch && RECHTP.sim() ? `<div class="paar eng">${kn('spDazu:' + a, 'Als Annahme dazunehmen', 'plus', 'neben')}</div>` : '')
++        + (['person', 'fz', 'tuev', 'schein', 'nachweis', 'einmal', 'zusage'].includes(a) && z.sch && RECHTP.sim() && !NAECHSTE.an() ? `<div class="paar eng">${kn('spDazu:' + a, 'Als Annahme dazunehmen', 'plus', 'neben')}</div>` : '')
+         + (falsch ? '' : TAEGLICH.folgen(q, a, z, /s/.test(w) ? kommt(r0).find(x => x.id === st.sid) : null, st.p, /s/.test(w) ? teamVon(st.sid) : [], kommt(r0)));
+     }
+     const rg = falsch || (a === 'nichts' && !q.tg) ? '' : regel(q);
+     const s0 = /s/.test(w) && !falsch ? kommt(r0).find(x => x.id === st.sid) : null, selbst = !s0 ? '' : q.tg && q.tg.mehr ? SELBST.feld(q, s0, st.p) + SELBST.tage(q, s0, st.p, kommt(r0)) : a === 'einteil' && s0.off ? SELBST.feld(q, s0, null) : a === 'einmal' && st.p !== '' ? SELBST.feld(q, s0, st.p) : '';
+-    return kopf + was + felder(w, r0) + selbst + mitte + (rg ? `<p class="spr" data-sp-regel><b>Regel der App:</b> ${rein(rg)}</p>` : '') + dran(q) + `<div class="spwer">${wen(q)}</div><p class="kleinp">${art !== 'geste' ? '' : genau(q) ? 'Welche Regel für diesen Handgriff gilt, ist in der App nachgesehen. ' : 'Was der Handgriff bewirkt, ist aus seinem Namen hergeleitet. Die App nennt es nicht. '}Gerechnet ab jetzt bis Sonntag, gegen den Plan von heute. Es wird nichts gesendet und nichts geschrieben.</p>`;
++    return kopf + was + felder(w, r0) + selbst + mitte + (rg ? `<p class="spr" data-sp-regel><b>Regel der App:</b> ${rein(rg)}</p>` : '') + dran(q) + `<div class="spwer">${wen(q)}</div><p class="kleinp">${art !== 'geste' ? '' : genau(q) ? 'Welche Regel für diesen Handgriff gilt, ist in der App nachgesehen. ' : 'Was der Handgriff bewirkt, ist aus seinem Namen hergeleitet. Die App nennt es nicht. '}${NAECHSTE.an() ? 'Gerechnet für die nächste Woche, gegen ihren Plan von heute. Deine Annahmen gelten für diese Woche und zählen hier nicht mit.' : 'Gerechnet ab jetzt bis Sonntag, gegen den Plan von heute.'} Es wird nichts gesendet und nichts geschrieben.</p>`;
+   }
+   /* ---------- Die Liste ---------- */
+   const zeile = q => `<button class="emz" data-do="spWahl:${q.k}"><span><strong>${q.n}</strong><small>${werT(q)}${q.warten ? ' · ' + zahl(q.warten, 'wartet', 'warten') + ' jetzt' : ''}</small></span>${ico('next')}</button>`;
+@@ -149,19 +149,19 @@ const SPIEL = (() => {
+   }
+   function form(art) {
+     if (st.k) { const q = nimm(st.k); if (q && (st.k[0] === 'k') === (art === 'geste')) return `<div class="spiel" data-spiel="${rein(q.k)}">${ergebnis(q)}</div>`; st.k = ''; }
+-    return `<div class="spiel"><label class="wwf"><span>${art === 'geste' ? 'Welcher Handgriff?' : 'Welches Signal?'}</span><input id="sp-such" type="search" value="${rein(st.such)}" placeholder="${art === 'geste' ? 'z. B. Ersatz, Panne, bestätigen' : 'z. B. Absage, TÜV, Unterkunft'}" autocomplete="off"></label><div id="spListe" class="spl">${liste(art)}</div></div>`;
++    return `<div class="spiel">${NAECHSTE.wahl()}${NAECHSTE.grund() ? `<p>${rein(NAECHSTE.grund())}</p>` : ''}<label class="wwf"><span>${art === 'geste' ? 'Welcher Handgriff?' : 'Welches Signal?'}</span><input id="sp-such" type="search" value="${rein(st.such)}" placeholder="${art === 'geste' ? 'z. B. Ersatz, Panne, bestätigen' : 'z. B. Absage, TÜV, Unterkunft'}" autocomplete="off"></label><div id="spListe" class="spl">${liste(art)}</div></div>`;
+   }
+   const zeig = () => { tafelR(); const e = document.querySelector('.spiel'); if (e) e.scrollIntoView({ block: 'start' }); };
+-  const leer = () => Object.assign(st, { k: '', such: '', auf: 40, p: '', f: '', sid: '', was: '' });
++  const leer = () => { NAECHSTE.diese(); Object.assign(st, { k: '', such: '', auf: 40, p: '', f: '', sid: '', was: '' }); };
+   Object.assign(ACT, {
+     spWahl: (n, v, w, s) => { Object.assign(st, { k: s.slice(7), p: '', f: '', sid: '', was: '' }); zeig(); const e = $('spName'); if (e) e.focus({ preventScroll: true }); }, spZu: () => { st.k = ''; zeig(); }, spWas: (n, v) => { st.was = v; tafelR(); },
+     spMehr: () => { st.auf += 60; const e = $('spListe'); if (e) e.innerHTML = liste(WW.form.art); },
+     /* von der Karte eines Signals oder einer Aufgabe: direkt zum Ergebnis */
+     spAuf: (n, v, w, s) => { const k = s.slice(6); if (!WW.da()) return toast('Der Wochenplan ist nicht gelesen.'); if (!nimm(k)) return; leer(); st.k = k; WW.spielAuf(k[0] === 'k' ? 'geste' : 'signal'); zeig(); },
+-    spDazu: (n, a) => { if (NURLESEN.uebernehmen()) return toast(NURLESEN.satz); if (a === 'person') AN.setze('aus', +st.p, 1); else if (a === 'fz') AN.setze('fz', +st.f, 1); else annahmen(a, st.p, st.f, st.sid, '').forEach(q => WW.dazu(q)); leer(); WW.formZu(); $('seite').scrollTop = 0; },
++    spDazu: (n, a) => { if (NAECHSTE.an()) return; if (NURLESEN.uebernehmen()) return toast(NURLESEN.satz); if (a === 'person') AN.setze('aus', +st.p, 1); else if (a === 'fz') AN.setze('fz', +st.f, 1); else annahmen(a, st.p, st.f, st.sid, '').forEach(q => WW.dazu(q)); leer(); WW.formZu(); $('seite').scrollTop = 0; },
+   });
+   document.addEventListener('change', e => { const d = (e.target && e.target.dataset) || {}; if (!d.sp) return; st[d.sp] = e.target.value; if (d.sp === 'sid') st.p = ''; tafelR(); const x = $('sp-' + d.sp); if (x) x.focus({ preventScroll: true }); });
+   document.addEventListener('input', e => { if (e.target && e.target.id === 'sp-such') { st.such = e.target.value; st.auf = 40; $('spListe').innerHTML = liste(WW.form.art); } });
+-  return { HAEUFIG, regel, genau, form, leer, zeilen, nimm, st, knopf: k => (WW.da() && RECHTP.sim() && nimm(k) ? `<button class="mini spkn" data-do="spAuf:${k}">${ico('sim')}Durchspielen: Was passiert dann?</button>` : '') };
++  return { neueWoche: () => Object.assign(st, { p: '', f: '', sid: '' }), HAEUFIG, regel, genau, form, leer, zeilen, nimm, st, knopf: k => (WW.da() && RECHTP.sim() && nimm(k) ? `<button class="mini spkn" data-do="spAuf:${k}">${ico('sim')}Durchspielen: Was passiert dann?</button>` : '') };
+ })();
+ window.SPIEL = SPIEL;
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/stand.js b/docs/plan-1217/planspiel-direkt-1223/seite/stand.js
+index 7d413e4..374b645 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stand.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stand.js
+@@ -64,7 +64,7 @@ const R = (() => {
+   }
+   function hole(f, an, halten) { if (ohne()) return OHNEW; an = an || AN.s(); const k = RECHNER.schluessel(f, an); if (cache.has(k)) return cache.get(k); if (k in VOR) { cache.set(k, VOR[k]); return VOR[k]; } if (!wartet.has(k)) { wartet.set(k, { f, an, halten: halten ? 1 : 0 }); schicke(k); } return null; }
+   return {
+-    hole, neu, hoerer, AN0: RECHNER.AN0,
++    hole, neu, hoerer, melde: zeige, AN0: RECHNER.AN0,
+     fall: id => hole({ art: 'fall', id }), woche: () => hole({ art: 'woche' }), einzeln: () => hole({ art: 'einzeln' }), gegen: id => hole({ art: 'gegen', id }), ziel: zid => hole({ art: 'ziel', zid: zid || 'woche' }), halt: () => hole({ art: 'halt' }), punkt: (wie, i) => hole({ art: 'punkt', wie, i }),
+     /* der Ausgangsplan, ohne Annahmen (zum Vergleichen) */
+     basis: f => hole(f, RECHNER.AN0, 1),
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/taeglich.js b/docs/plan-1217/planspiel-direkt-1223/seite/taeglich.js
+index a149873..0b35294 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/taeglich.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/taeglich.js
+@@ -37,6 +37,7 @@ const TAEGLICH = (() => {
+     if (!KOSTEN.darf()) return (k.km ? KOSTEN.kmT(k.km) + ' hin und zurück. ' : '') + 'Beträge sieht die Geschäftsführung.';
+     const f = k.fehlt.length ? 'Es fehlt: ' + esc(k.fehlt.map(t => t.replace(/ fehlt$/, '')).join(', ')) + '.' : ''; return k.unvoll && !k.eur ? 'Betrag fehlt. ' + f : `${k.unvoll ? 'mindestens ' : k.gesch ? 'ca. ' : ''}${KOSTEN.eu(k.eur)} für ${zahl(k.fahrten, 'Fahrt', 'Fahrten')}${k.naechte ? ' und ' + zahl(k.naechte, 'Nacht', 'Nächte') : ''}. ${f}`;
+   }
++  const bisSo = () => (NAECHSTE.an() ? 'in der nächsten Woche' : 'bis Sonntag');
+   const bett = k => (k.naechte ? zahl(k.naechte, 'Nacht', 'Nächte') + ', die Fahrt ist zu weit für einen Tag' : k.ohneKm ? 'nicht zu sagen, die Entfernung fehlt' : 'keines nötig');
+   /** q = Zeile, a = Art, z = Wirkung (spielen.js), s = gewählte Schicht, p = gewählte Person, team = Personen der Schicht, woche = kommende Schichten */
+   function folgen(q, a, z, s, p, team, woche) {
+@@ -45,7 +46,7 @@ const TAEGLICH = (() => {
+     const wahl = ers.length ? ers : verlust && a !== 'zusage' ? [] : s && leute.length ? [{ id: s.id, b: s.b, bn: s.bn, von: s.von, bis: s.bis, beginn: s.von, min: s.min, bes: leute.map(i => ({ p: i, fn: '' })), fz: null }] : [], k = wahl.length ? KOSTEN.von({ wahl }) : null, m = l.reduce((n, x) => n + x[1], 0);
+     R1.push(['Wer fehlt', wer.length && z.sch ? namen(wer) + ' in ' + zahl(z.sch, 'Schicht', 'Schichten') : a === 'einteil' && z.leute ? zahl(z.leute, 'Person', 'Personen') : a === 'zusage' && team.length ? 'Ohne Zusage: ' + namen(team) : a === 'haengt' && team.length ? 'Es warten: ' + namen(team) : z.sch && /^(fz|tuev)$/.test(a) ? 'das Fahrzeug in ' + zahl(z.sch, 'Schicht', 'Schichten') : 'niemand']);
+     R1.push(['Stunden', a === 'nichts' ? (s ? stdM(s.min) + ' geplant, davon ' + stdM(s.off) + ' offen' : 'keine') : a === 'ln' ? stdM(m) + ' ohne Rechnung, solange es fehlt' : a === 'weg' ? stdM(m) + ' fallen weg' : m ? stdM(m) + ' in Gefahr' + (a === 'einmal' && s && m === s.min && team.length > 1 ? '. Die ganze Schicht zählt als offen, weil ein Pflichtplatz fehlt' : '') : 'keine in Gefahr']);
+-    if (t.mehr && s) { const d = woche.filter(x => x.b === s.b && x.id !== s.id), o = d.reduce((n, x) => n + x.off, 0); R1.push(['Andere Tage', d.length ? `${zahl(d.length, 'weitere Schicht', 'weitere Schichten')} dieser Baustelle bis Sonntag, ${o ? stdM(o) + ' davon offen' : 'alle besetzt'}` : 'keine weitere Schicht dieser Baustelle bis Sonntag']); }
++    if (t.mehr && s) { const d = woche.filter(x => x.b === s.b && x.id !== s.id), o = d.reduce((n, x) => n + x.off, 0); R1.push(['Andere Tage', d.length ? `${zahl(d.length, 'weitere Schicht', 'weitere Schichten')} dieser Baustelle ${bisSo()}, ${o ? stdM(o) + ' davon offen' : 'alle besetzt'}` : 'keine weitere Schicht dieser Baustelle ' + bisSo()]); }
+     if (verlust && m) R1.push([t.neu ? 'Neue Person' : 'Ersatz', ers.length ? 'Vorschlag: ' + namen([...new Set(ers.flatMap(w => w.bes.map(y => y.p)))]) + ', Zusage fehlt noch' : 'niemand gefunden']);
+     const wo = ers.length ? ' des Ersatzes' : a === 'weg' ? ', die wegfällt' : '', nix = verlust && m ? 'nicht zu rechnen, solange kein Ersatz da ist' : 'keine zu rechnen, niemand ist eingeteilt';
+     R1.push(['Fahrt' + wo, k ? fahrt(k) : nix]);
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/was-waere.js b/docs/plan-1217/planspiel-direkt-1223/seite/was-waere.js
+index 720dc87..e59fc8d 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/was-waere.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/was-waere.js
+@@ -70,8 +70,8 @@ const WW = (() => {
+   function loese(id) { if (/^(aus|fz):/.test(id)) { const [a, i] = id.split(':'); return AN.setze(a, +i, 0); } const q = AN.wenn.find(x => x.id === id); if (!q) return; if (fest(id)) return toast('Diese Annahme gehört zu einem übernommenen Vorschlag. Nimm zuerst den Vorschlag zurück.'); AN.wenn = AN.wenn.filter(x => x.id !== id); PROT.neu({ art: 'annahme', titel: 'Annahme gelöst: ' + text(q), wer: 'du' }); AN.geaendert(); }
+   /* ---------- Das Ergebnis: dieselbe Woche vorher und nachher, aus demselben Rechenkern ---------- */
+   /* Dieselbe Zählung wie „Der beste Plan“, „Vom Ziel her“ und „Geht es auf?“ (stunden.js): ab jetzt, mit Fahrzeug, nach der Anfahrt */
+-  function lese(an) {
+-    const w = an ? R.hole({ art: 'woche' }, an, 1) : R.woche(), z = an ? R.hole({ art: 'ziel', zid: 'woche' }, an, 1) : R.ziel('woche'); if (!w || !z) return null; if (z.gelesen && !Array.isArray(z.stunden)) return { gelesen: false, grund: 'Die offenen Stunden sind noch nicht gelesen.' }; if (!w.gelesen || !z.gelesen) return { gelesen: false, grund: (w.gelesen ? z : w).grund };
++  function lese(an, hole) {   /* hole: der Rechner einer anderen Woche (naechste.js) ; ohne ihn der dieser Woche */
++    const H = hole || R.hole, w = an ? H({ art: 'woche' }, an, 1) : R.woche(), z = an ? H({ art: 'ziel', zid: 'woche' }, an, 1) : R.ziel('woche'); if (!w || !z) return null; if (z.gelesen && !Array.isArray(z.stunden)) return { gelesen: false, grund: 'Die offenen Stunden sind noch nicht gelesen.' }; if (!w.gelesen || !z.gelesen) return { gelesen: false, grund: (w.gelesen ? z : w).grund };
+     const o = w.opt[0] || null, T = STUNDEN.rechne(z, o ? o.wahl : []); return { gelesen: true, w, z, o, T, n: w.lage.d.n, gef: w.lage.d.gef, off: T.off, mach: T.mach, wartet: T.wartet, rest: T.off - T.mach - T.wartet, je: new Map(L(z.stunden).map(x => [x.id, x.off])) };
+   }
+   const ohne = () => lese(R.AN0), zellT = m => stdM(m).replace(/ Std\.$/, '');
