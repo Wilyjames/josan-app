@@ -5,3 +5,4 @@ PRÊT · ligne 24, la page en direct à l'écran · reprise/plan-1217, `seite/` 
 - `muster/` n'a pas `profil`, que `echt.js` exige : la page ne démarre pas sur l'exemplaire tel quel. J'ai ajouté une liste d'essai. À compléter par qui tient `muster/`.
 - Branchés côté page : autopilote (K7), passation (K5), Josan et « In der App übernehmen » (relais), dates et nombres en dur (K7, K9). L'hôte doit encore envoyer `autopilot` et `dran`. Josan et « übernehmen » : relais éprouvé avec un message d'essai, pas avec leur vraie moitié dans l'app.
 - Les positions des personnes et chantiers viennent de D1 : si D1 les attribue par rang, elles sauteront quand la liste change (ligne 6).
+- Onglets des pièces (défaut mesuré par C2-PLAN-ABNAHME) : corrigé dans `seite/stil-direkt.css`, vaut aussi pour la version avec copie. 7 maisons, onglets qui répondent : 13/49 → 49/49 à 1920, 26/49 → 49/49 à 1440, 49/49 à 1280 et 390.
