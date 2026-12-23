@@ -9,7 +9,7 @@ export const SCHIRM = Object.freeze({
   fzprotokoll: 'Übergabe-Protokolle', fzfuehrerschein: 'Führerscheine', fzwartung: 'TÜV & Wartung', fzereignis: 'Ereignisse', fzversicherung: 'Versicherung', fzkosten: 'Kfz-Kosten', fzadac: 'ADAC', fzpostfach: 'Fahrzeugpostfach', dokumente: 'Dokumente & Befähigungen',
   schulungen: 'Schulungen', bestaetigungen: 'Bestätigungen', psakleidung: 'PSA & Kleidung', stamm: 'Stammdaten', projekte: 'Projekte & Nachträge', qmcockpit: 'QM-Übersicht', abweichungen: 'Abweichungen & Maßnahmen',
   auditmappe: 'Audit-Mappe', berichte: 'Berichte', finanzen: 'Kosten & Erlöse', rentab: 'Rentabilität je Baustelle', statzuord: 'Kosten-Zuordnung', defizit: 'Wirtschaft', mein_zwilling: 'Mein Zwilling', todos: 'Meine Aufgaben', todosall: 'Alle Aufgaben', ziele: 'Ziele', notation: 'Notation', projektierung: 'Projektierung',
-  tagesberichte_team: 'Tagesberichte Team', tagesbericht_stand: 'Tagesbericht · Stand', konto: 'Mein Konto', diagnose: 'System-Health', postfach: 'Baustellen-Postfach', entscheidungen: 'Entscheidungen', medizinisch: 'Medizin. Unterlagen', kosten: 'Kosten', assistent: 'Josan-Assistent',
+  tagesberichte_team: 'Leitwerk', tagesbericht_stand: 'Tagesbericht · Stand', konto: 'Mein Konto', diagnose: 'System-Health', postfach: 'Baustellen-Postfach', entscheidungen: 'Entscheidungen', medizinisch: 'Medizin. Unterlagen', kosten: 'Kosten', assistent: 'Josan-Assistent',
 })
 export const schirmName = (view) => SCHIRM[view] || 'Bildschirm der App'
 
@@ -36,7 +36,7 @@ const NACH_SCHIRM = {
 const VON_NAME = new Map(Object.entries(NACH_SCHIRM).flatMap(([v, l]) => l.map((n) => [n, v])))
 export const NAMEN = Object.freeze([...VON_NAME.keys()])
 
-/** Hier gilt die Tabelle auch gegen die Adresse des Modells: Es nennt „Berichte“, wo die Tagesberichte nicht stehen („… stehen unter Digitaler Zwilling“). */
+/** Hier gilt die Tabelle auch gegen die Adresse des Modells: Es nennt „Berichte“, wo die Tagesberichte nicht stehen („… stehen im Leitwerk“). */
 export const TABELLE_ZUERST = new Set(['An den Tagesbericht erinnern', 'Tagesberichte ansehen'])
 
 /** Der Bildschirm eines Gebäudes, zuletzt der einer Art. „lage“ öffnet jedes Profil. */

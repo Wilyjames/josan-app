@@ -54,10 +54,10 @@ export default function LageOrt({ profil = "", heute = "", Lage = Leitstand, Zie
   const lageDa = leitstand();
   const dossierDa = dossierAn();
   return (
-    <section className="ps-lage" aria-label={tt("Lage im Leitwerk")} data-anker="planspiel.lage-1221">
+    <section className="ps-lage" aria-label={tt("Lage im Digitalen Zwilling")} data-anker="planspiel.lage-1221">
       <style>{LAGE_ORT_CSS}</style>
       <h3>{tt("Lage")}</h3>
-      <p className="pl-unter">{tt("Die Lage aus „Mein Zwilling“, hier im Leitwerk: dieselben Bildschirme, dieselben Daten, dieselben Rechte.")}</p>
+      <p className="pl-unter">{tt("Die Lage aus „Mein Zwilling“, hier im Digitalen Zwilling: dieselben Bildschirme, dieselben Daten, dieselben Rechte.")}</p>
       <details className="pl-teile" data-lage-teile="">
         <summary>{tt("Was finde ich hier?")} ({TEILE.length})</summary>
         <ul>{TEILE.map((t) => <li key={t.par} data-teil={t.par}><b>{tt(t.was)}</b><span>{tt(t.wo)}</span></li>)}</ul>

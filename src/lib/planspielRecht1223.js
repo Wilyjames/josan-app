@@ -23,6 +23,8 @@ const recht = (name, standard) => { try { return hatRecht(name, meine(), standar
 export const tiefRecht = () => recht("planspiel.tief", ["master"]);
 /** Soll, Abläufe, moteurs. `gestern` : ce que l'écran croyait hier. */
 export const tiefDarf = (gestern) => (planspielRechteAn() ? tiefRecht() : gestern);
+/** Fristen, Vertretung, Zuständigkeiten : le même droit que le serveur lit (darf_regeln). */
+export const einstellenDarf = (gestern) => (planspielRechteAn() ? recht("planspiel.einstellen", SIMULIEREN) : gestern);
 /** Reprendre ou garder un Szenario. */
 export const simulierenDarf = (gestern) => (planspielRechteAn() ? recht("planspiel.lesen", SIMULIEREN) && recht("planspiel.simulieren", SIMULIEREN) : gestern);
 /** Le texte d'un refus ou d'une lecture seule : hier, ou la phrase commune. */

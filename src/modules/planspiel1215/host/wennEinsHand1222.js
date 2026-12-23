@@ -138,7 +138,7 @@ export function aktionenVon(b, r, { kennt = handKennt } = {}) {
   const anfang = Math.min(...r.zeilen.map((z) => (z.entscheidung && !z.entscheidung.vorbei ? z.entscheidung.bis : z.von))), frist = Number.isFinite(anfang) && anfang > b.ab ? isoMin(anfang) : "";
   for (const [rolle, zeilen] of arbeit) {
     const titel = `${{ einsatzleiter: "Plan anpassen", fuhrpark: "Fahrzeug klären", unterkunft: "Bett klären" }[rolle]} ab ${tagText(berlinTeile(r.zeilen[0].von).tag)} (${zeilen.length} ${zeilen.length === 1 ? "Punkt" : "Punkte"})`;
-    tun({ art: ART.aufgabe, objekt: { typ: "aufgabe", id: rolle }, werte: { besitzerRolle: rolle, titel, beschreibung: `Aus der Simulation im Leitwerk, Stand ${uhrText(b.ab)}.\n${zeilen.map((t) => `- ${t}`).join("\n")}`, prioritaet: "wichtig", ...(frist ? { deadline: frist } : {}) }, basis: {} });
+    tun({ art: ART.aufgabe, objekt: { typ: "aufgabe", id: rolle }, werte: { besitzerRolle: rolle, titel, beschreibung: `Aus der Simulation im Digitalen Zwilling, Stand ${uhrText(b.ab)}.\n${zeilen.map((t) => `- ${t}`).join("\n")}`, prioritaet: "wichtig", ...(frist ? { deadline: frist } : {}) }, basis: {} });
   }
   aktionen.forEach((a, i) => { a.id = `w${i + 1}`; });
   return { aktionen, grund: null, direkt, aufgaben: arbeit.size, stunden: minuten ? Math.round(minuten / 6) / 10 : null };

@@ -13,7 +13,7 @@ export const STANDARD_WORT = "Standardwert";
 
 const e = (key, name, wert, einheit, quelle, wirkung, max) => Object.freeze({ key, name, wert, einheit, quelle, wirkung, max });
 export const STANDARDWERTE = Object.freeze([
-  e("nacht", "Preis einer Nacht je Person", 35, "€", "Monteurzimmer: üblich sind 15 bis 35 € je Person und Nacht (bau.de)", "Vergleich „Unterkunft oder Fahrt“ und Mehrkosten im Leitwerk", 500),
+  e("nacht", "Preis einer Nacht je Person", 35, "€", "Monteurzimmer: üblich sind 15 bis 35 € je Person und Nacht (bau.de)", "Vergleich „Unterkunft oder Fahrt“ und Mehrkosten im Digitalen Zwilling", 500),
   e("kilometer", "Kosten je Kilometer", 0.3, "€", "Bundesreisekostengesetz § 5: 30 Cent je Kilometer", "Fahrtkosten, wenn Verbrauch oder Literpreis fehlt", 5),
   e("fahrzeug", "Ersatzfahrzeug je Tag", 85, "€", "Kleinbus zur Miete: im Schnitt etwa 85 € je Tag (MietwagenCheck)", "Mehrkosten, wenn eine Schicht ein anderes Fahrzeug braucht", 2000),
   e("material", "Material ohne Preis, je Stück", 25, "€", "Schätzung der App, kein Marktpreis", "Wert des Lagers und Materialkosten einer Baustelle", 100000),

@@ -28,7 +28,7 @@ describe("PLANSPIEL-FASSUNG 1223 · l'écran de passage", () => {
     const html = r(h(Laden, { client, fenster: null }));
     expect(html).toContain('data-anker="planspiel-fassung.laden"');
     expect(html).toContain('data-stand="laedt"');
-    expect(html).toContain("Das Leitwerk wird geladen …");
+    expect(html).toContain("Der Digitale Zwilling wird geladen …");
     expect(html).not.toContain("<button");
     expect(rufe).toBe(0);
   });
@@ -42,7 +42,7 @@ describe("PLANSPIEL-FASSUNG 1223 · l'écran de passage", () => {
   });
   it("② « fehler » : deux boutons, « Noch einmal versuchen » d'abord", () => {
     const html = r(h(FassungMeldung, { stand: "fehler" }));
-    expect(html).toContain("Die Daten des Leitwerks konnten gerade nicht gelesen werden. Prüfe die Verbindung und versuche es noch einmal.");
+    expect(html).toContain("Die Daten des Digitalen Zwillings konnten gerade nicht gelesen werden. Prüfe die Verbindung und versuche es noch einmal.");
     expect(html.match(/<button/g)).toHaveLength(2);
     expect(html.indexOf("planspiel-fassung-nochmal")).toBeLessThan(html.indexOf("planspiel-fassung-zurueck"));
   });

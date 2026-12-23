@@ -51,7 +51,7 @@ describe("PLANSPIEL-FASSUNG 1223 · le bouton de l'écran Planspiel", () => {
       const aus = await html({ [PS]: "an" }, drole);
       const an = await html({ [PS]: "an", [KEY]: "an" }, drole);
       expect(an.match(new RegExp(KNOPF, "g"))).toHaveLength(1);
-      expect(an).toContain("Neue Fassung des Leitwerks öffnen");
+      expect(an).toContain("Neue Fassung des Digitalen Zwillings öffnen");
       expect(an).toContain('data-anker="planspiel-1215.fassung"');
       expect(an).toContain('class="btn-prim"');
       expect(an.indexOf('role="tablist"')).toBeLessThan(an.indexOf(KNOPF));

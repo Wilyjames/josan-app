@@ -73,7 +73,7 @@ export default function BaustellenJeKonto({ supabase, toast = () => {}, tt = (s)
   const zu = !darf || laeuft;
   return (
     <div data-anker="rechte.baustellen" style={{ display: "flex", flexDirection: "column", gap: "0.7em" }}>
-      <div className="sec-sub">{tt("Jede Person sieht alle Baustellen, bis hier etwas anderes gespeichert wird. Eine verborgene Baustelle erscheint nur als „nicht verfügbar“. Das gilt für die Lage, den Digitalen Zwilling, das Leitwerk und die Antworten von Josan. Wochenplan und Tagesplan bleiben, wie sie sind, auch die Kachel „Heute im Einsatz“.")}</div>
+      <div className="sec-sub">{tt("Jede Person sieht alle Baustellen, bis hier etwas anderes gespeichert wird. Eine verborgene Baustelle erscheint nur als „nicht verfügbar“. Das gilt für die Lage, das Leitwerk, den Digitalen Zwilling und die Antworten von Josan. Wochenplan und Tagesplan bleiben, wie sie sind, auch die Kachel „Heute im Einsatz“.")}</div>
       {fehler && <div className="hint" role="alert" data-anker="rechte.baustellen.fehler">{tt(fehler)}</div>}
       {rechte && <div className="muted" data-anker="rechte.baustellen.uebersicht">{eingeschraenkt.length
         ? `${tt("Eingeschränkt")}: ${eingeschraenkt.map((k) => `${wort(k.email || k.id)} (${rechte.jeKonto.get(String(k.id)).length})`).join(", ")}`
