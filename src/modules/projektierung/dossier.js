@@ -50,7 +50,7 @@ export const ZUSTAND = Object.freeze({ ENTWURF: "entwurf", ZUR_PRUEFUNG: "zur_pr
 
 /** Ce qui empêche de sortir une feuille : à corriger, pas à acquitter. */
 const SPERREND = new Set([
-  "kein_sicherungsplan", "mehrere_massnahmen_angekreuzt", "keine_massnahme_angekreuzt", "geschwindigkeit_2_9_fehlt",
+  "kein_sicherungsplan", "massnahme_kaestchen_unklar", "kaestchen_unklar", "mehrere_massnahmen_angekreuzt", "keine_massnahme_angekreuzt", "geschwindigkeit_2_9_fehlt",
   "geschwindigkeit_fehlt", "geschwindigkeit_ueber_grenze", "km_fehlt", "sicherheitsfrist_fehlt",
   "ngl_massnahme_ohne_regel", "agl_massnahme_ohne_regel", "gleisart_unbekannt",
   // Ce qui manque pour calculer, ou ce que le module ne sait pas calculer.
@@ -99,7 +99,9 @@ export function hinweisArt(code) {
 /** L'identité d'une alerte : son code et ce qu'elle vise. */
 export const hinweisSchluessel = (h) => [h.code, h.gleis || h.abschnitt || h.name || h.maschine || (h.km != null ? String(h.km) : "")].join("|")
   // Deux limites non documentées de la même feuille restent deux alertes.
-  + (typeof h.feld === "string" && h.feld ? `|${h.feld}` : "");
+  + (typeof h.feld === "string" && h.feld ? `|${h.feld}` : "")
+  // Même code, même cible, autre contenu (planen(), logic.js) : chacune sa clé, donc son acquittement.
+  + (h.inhalt ? `|${h.inhalt}` : "");
 
 /** Les champs d'une voie que le planificateur peut saisir quand le PDF ne les donne pas. */
 export const KORREKTUR_FELDER = Object.freeze(["vArbeitKmh", "vZulKmh", "kmVon", "kmBis", "massnahme", "raeumzeitS"]);
@@ -157,7 +159,7 @@ export function modellMitKorrekturen(modell, korrekturen = {}) {
       neu[feld] = k[feld].wert;
       if (feld === "vArbeitKmh") behoben.add(`geschwindigkeit_2_9_fehlt|${g.art}${g.nr}`);
       if (feld === "kmVon" || feld === "kmBis") { behoben.add(`km_fehlt|${g.art}${g.nr}`); behoben.add(`km_aus_abschnitt_1|${g.art}${g.nr}`); }
-      if (feld === "massnahme") { behoben.add(`keine_massnahme_angekreuzt|${g.art}${g.nr}`); behoben.add(`mehrere_massnahmen_angekreuzt|${g.art}${g.nr}`); }
+      if (feld === "massnahme") { behoben.add(`keine_massnahme_angekreuzt|${g.art}${g.nr}`); behoben.add(`mehrere_massnahmen_angekreuzt|${g.art}${g.nr}`); behoben.add(`massnahme_kaestchen_unklar|${g.art}${g.nr}`); }
     }
     return neu;
   });
@@ -181,6 +183,9 @@ export function hinweiseVon(dossier, optionen) {
   });
 }
 
+/** Une personne est son nom (l'app n'a pas d'autre identité ici) : « anna  planer » et « Anna Planer » sont la même. */
+export const personSchluessel = (p) => String((p && typeof p === "object" ? p.id : p) ?? "").normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase("de-DE");
+export const gleichePerson = (a, b) => personSchluessel(a) !== "" && personSchluessel(a) === personSchluessel(b);
 const wer = (akteur) => (akteur && akteur.id ? { id: String(akteur.id), name: akteur.name || "" } : null);
 // Le fil du DOSSIER, pas le Verlauf de la maison : ces gestes vivent dans le
 // dossier et l'écran du parcours les nomme (DossierAblauf.jsx). Le nom évite
@@ -210,7 +215,7 @@ function geoeffnet(dossier, akteur, zeit) {
   if (dossier.zustand === ZUSTAND.ENTWURF) return dossier;
   const neu = { ...dossier, zustand: ZUSTAND.ENTWURF, version: dossier.version + 1, pruefer: null, gepruefterPlan: null };
   // Ce qui a été contrôlé ne se perd pas : la version contrôlée reste lisible.
-  if (istKontrolliert(dossier)) neu.versionen = archivMit(dossier, akteur, zeit, null);
+  if (istKontrolliert(dossier)) { neu.versionen = archivMit(dossier, akteur, zeit, null); unterschriftenNeu(neu); }
   neu.spur = fadenMit(neu, "wieder_geoeffnet", akteur, zeit, { aus: dossier.zustand });
   return neu;
 }
@@ -257,7 +262,8 @@ export function optionSetzen(dossier, { feld, wert, akteur, zeit }) {
   const basis = OHNE_WIEDEROEFFNEN.has(feld) ? dossier : geoeffnet(dossier, akteur, zeit);
   const optionen = { ...basis.optionen, [feld]: frei && wert != null ? JSON.parse(JSON.stringify(wert)) : wert };
   if (frei && wert == null) delete optionen[feld];
-  const neu = { ...basis, optionen, planer: wer(akteur), geaendert: zeit };
+  // Ces quatre champs ne sont pas de la planification : qui les remplit ne devient pas le Planer.
+  const neu = { ...basis, optionen, planer: OHNE_WIEDEROEFFNEN.has(feld) ? basis.planer : wer(akteur), geaendert: zeit };
   // Un champ libre peut être lourd : le fil dit qu'il a changé, pas ce qu'il contient.
   neu.spur = fadenMit(neu, "option_gesetzt", akteur, zeit, frei ? { feld, gesetzt: wert != null } : { feld, wert });
   return { dossier: neu };
@@ -345,10 +351,10 @@ export function pruefungAbschliessen(dossier, { akteur, zeit, ergebnis, grund },
   const pruefer = wer(akteur);
   if (!pruefer) return { fehler: "akteur_fehlt" };
   if (dossier.zustand !== ZUSTAND.ZUR_PRUEFUNG) return { fehler: "falscher_zustand" };
-  if (dossier.planer && dossier.planer.id === pruefer.id) return { fehler: "planer_darf_nicht_pruefen" };
+  if (gleichePerson(dossier.planer, pruefer)) return { fehler: "planer_darf_nicht_pruefen" };
   // Les quatre yeux, en entier : celui qui a saisi, réglé ou acquitté depuis
   // le dernier contrôle a planifié, même si un autre a remis le dossier.
-  if (planende(dossier).some((p) => p.id === pruefer.id)) return { fehler: "planer_darf_nicht_pruefen" };
+  if (hatGeplant(dossier, pruefer)) return { fehler: "planer_darf_nicht_pruefen" };
   if (ergebnis === "zurueck") {
     const motiv = String(grund || "").trim();
     if (!motiv) return { fehler: "grund_fehlt" };
@@ -399,6 +405,8 @@ export function unterschriftSetzen(dossier, { rolle, werte, akteur, zeit }) {
   if (dossier.archiv) return { fehler: "archiv_nur_lesen" };
   if (!UNTERSCHRIFT_ROLLEN.includes(rolle)) return { fehler: "unterschrift_rolle_unbekannt" };
   if (!werte || typeof werte !== "object" || Array.isArray(werte)) return { fehler: "wert_ungueltig" };
+  // La ligne du Planprüfer se signe par une deuxième personne, jamais depuis le compte de qui a planifié.
+  if (rolle === "pruefer" && werte.bild && hatGeplant(dossier, akteur)) return { fehler: "planer_darf_nicht_pruefen" };
   const zeile = { ...(((dossier.unterschriften || {})[rolle]) || {}) };
   const geaendert = [];
   for (const feld of ["firma", "name", "datum", "bild"]) {
@@ -453,7 +461,9 @@ export function blattOptionen(dossier, { firma = "", datum = (zeit) => (zeit ? (
   return {
     status: stand,
     planer: zeileMitUnterschrift(fertig ? zeile(dossier.planer, dossier.geaendert || dossier.angelegt) : dossier.zustand === ZUSTAND.ENTWURF ? null : zeile(dossier.planer, planZeit && planZeit.zeit), u.planer),
-    pruefer: zeileMitUnterschrift(dossier.pruefer ? zeile(dossier.pruefer, dossier.pruefer.zeit) : null, u.pruefer),
+    // Date et signature du Planprüfer : seulement quand le contrôle est fait, sinon la feuille dirait un contrôle qui n'a pas eu lieu.
+    pruefer: dossier.pruefer ? zeileMitUnterschrift(zeile(dossier.pruefer, dossier.pruefer.zeit), u.pruefer)
+      : zeileMitUnterschrift(null, u.pruefer && { firma: u.pruefer.firma, name: u.pruefer.name }),
     ...(montage ? { montage } : {}), ...(tfa ? { tfa } : {}),
   };
 }
@@ -556,17 +566,59 @@ export function blattFelder(plan) {
 /**
  * Remplace le plan lu d'un dossier existant (saisie manuelle complétée, agent « manuell ») sans
  * recréer le dossier : même id, même fil ; un dossier remis ou contrôlé se rouvre. Le numéro
- * du Sicherungsplan doit rester le même ; les saisies des voies disparues tombent.
+ * du Sicherungsplan doit rester le même.
+ *
+ * Le formulaire s'ouvre sur le plan CORRIGÉ (`modellMitKorrekturen`) : ses valeurs portent déjà les saisies
+ * faites au Gleis, qui ne restent donc pas par-dessus (une correction ancienne l'emportait sur la valeur
+ * qu'on venait d'écrire). Seule la Räumzeit d'une voie, que le formulaire ne montre pas, est gardée.
+ * Ce qui vise une voie ou une feuille la SUIT quand une voie est ôtée ou change de rang.
  */
+const gleisZuordnung = (alt, neu) => {
+  const gleich = (a, b) => a && b && a.art === b.art && String(a.name || "").trim() === String(b.name || "").trim();
+  const altListe = alt.gleise || [];
+  const vergeben = new Set();
+  const zu = {};
+  const nehmen = (n, a) => { if (a && !vergeben.has(gleisKey(a))) { vergeben.add(gleisKey(a)); zu[gleisKey(a)] = gleisKey(n); return true; } return false; };
+  const offen = (neu.gleise || []).filter((n) => !nehmen(n, altListe.find((a) => gleisKey(a) === gleisKey(n) && gleich(a, n))));
+  const rest = offen.filter((n) => !nehmen(n, altListe.find((a) => gleich(a, n) && !vergeben.has(gleisKey(a)))));
+  // Même rang, autre nom : la voie a été renommée au formulaire.
+  for (const n of rest) nehmen(n, altListe.find((a) => gleisKey(a) === gleisKey(n)));
+  return zu;
+};
+const jeGleisUmziehen = (wert, zu) => (wert && typeof wert === "object" && !Array.isArray(wert)
+  ? Object.fromEntries(Object.entries(wert).filter(([k]) => zu[k]).map(([k, v]) => [zu[k], v])) : wert);
+function jeBlattUmziehen(basis, neu, zu) {
+  const a = planVon({ ...basis, zustand: ZUSTAND.ENTWURF, gepruefterPlan: null }).blaetter || [];
+  const n = planVon(neu).blaetter || [];
+  const name = (modell, s) => { const g = (modell.gleise || []).find((x) => (x.name || gleisKey(x)) === s); return g ? gleisKey(g) : null; };
+  const wohin = a.map((b) => {
+    const ziel = (b.schutzgleise || []).map((s) => zu[name(basis.modell, s)] || null).join("|");
+    return n.findIndex((x) => (x.schutzgleise || []).map((s) => name(neu.modell, s)).join("|") === ziel);
+  });
+  if (wohin.every((j, i) => i === j)) return neu;
+  const karte = (o) => (o && typeof o === "object" ? Object.fromEntries(Object.entries(o).filter(([i]) => (wohin[i] ?? -1) >= 0).map(([i, v]) => [wohin[i], v])) : o);
+  const optionen = { ...neu.optionen };
+  if (optionen.handschalter && typeof optionen.handschalter === "object") {
+    const h = { ...optionen.handschalter };
+    if (h.zentraleKm) h.zentraleKm = karte(h.zentraleKm);
+    if (h.richtungen) h.richtungen = karte(h.richtungen);
+    if (Array.isArray(h.fahrwege)) h.fahrwege = h.fahrwege.filter((f) => (wohin[f.blatt] ?? -1) >= 0).map((f) => ({ ...f, blatt: wohin[f.blatt] }));
+    optionen.handschalter = h;
+  }
+  return { ...neu, optionen, ...(neu.zeichnungen ? { zeichnungen: karte(neu.zeichnungen) } : {}) };
+}
 export function modellErsetzen(dossier, { modell, akteur, zeit }) {
   if (!wer(akteur)) return { fehler: "akteur_fehlt" };
   if (dossier.archiv) return { fehler: "archiv_nur_lesen" };
   if (!modell || !modell.kopf || !modell.kopf.nummer || !Array.isArray(modell.gleise)) return { fehler: "kein_sicherungsplan" };
   if (modell.kopf.nummer !== dossier.nummer) return { fehler: DOSSIER_FEHLER.ANDERER_PLAN };
   const basis = geoeffnet(dossier, akteur, zeit);
-  const da = new Set(modell.gleise.map((g) => `${g.art}${g.nr}`));
-  const korrekturen = Object.fromEntries(Object.entries(basis.korrekturen || {}).filter(([g]) => da.has(g)));
-  const neu = { ...basis, modell, korrekturen, planer: wer(akteur), geaendert: zeit };
+  const zu = gleisZuordnung(dossier.modell || {}, modell);
+  const korrekturen = {};
+  for (const [g, felder] of Object.entries(basis.korrekturen || {})) if (zu[g] && felder && felder.raeumzeitS) korrekturen[zu[g]] = { raeumzeitS: felder.raeumzeitS };
+  const optionen = { ...basis.optionen };
+  for (const feld of Object.keys(optionen)) if (angabeBezug(feld) === BEZUG.GLEIS) optionen[feld] = jeGleisUmziehen(optionen[feld], zu);
+  const neu = jeBlattUmziehen(basis, { ...basis, modell, korrekturen, optionen, planer: wer(akteur), geaendert: zeit }, zu);
   neu.spur = fadenMit(neu, "modell_ersetzt", akteur, zeit, { herkunft: modell.herkunft || null });
   return { dossier: neu };
 }
@@ -621,16 +673,20 @@ export function quittungZuruecknehmen(dossier, { schluessel, grund, akteur, zeit
 
 // ── (c) Les quatre yeux ──────────────────────────────────────────────────
 
-/** Les gestes du fil qui sont de la planification. Créer le dossier, le
- *  renvoyer, le rouvrir ou sortir la feuille n'en sont pas. */
-const PLAN_GESTEN = new Set(["korrigiert", "option_gesetzt", "blatt_wert_gesetzt", "modell_ersetzt", "quittiert", "quittung_zurueckgenommen", "zeichnung_geaendert", "zur_pruefung", "zurueckgeholt"]);
+/** Ce que chaque geste du fil fait de l'état du dossier. */
+const STAND_NACH = Object.freeze({
+  zur_pruefung: ZUSTAND.ZUR_PRUEFUNG, zurueckgegeben: ZUSTAND.ENTWURF, zurueckgeholt: ZUSTAND.ENTWURF, wieder_geoeffnet: ZUSTAND.ENTWURF,
+  neue_version: ZUSTAND.ENTWURF, geprueft: ZUSTAND.GEPRUEFT, exportiert: ZUSTAND.EXPORTIERT,
+});
 
 /**
  * Ceux qui ont planifié ce qui attend le contrôle : le Planer du dossier, et
- * quiconque a saisi, réglé, acquitté ou remis depuis le dernier contrôle
+ * quiconque l'a créé, rouvert, ou y a écrit en Entwurf depuis le dernier contrôle
  * (« Die Person, die die Planung durchführt, darf nicht die Planprüfung
- * durchführen », Vordruck 132.0118V10). Ce qui a été contrôlé une fois l'a
- * été par une deuxième personne : ses auteurs ne comptent plus ensuite.
+ * durchführen », Vordruck 132.0118V10). La même règle que le serveur
+ * (20261130122000, ① « qui planifie ») : l'écran ne propose jamais un contrôle
+ * que le serveur refuserait. Ce qui a été contrôlé une fois l'a été par une
+ * deuxième personne : ses auteurs ne comptent plus ensuite.
  * @returns {Array<{id:string,name:string}>}
  */
 export function planende(dossier) {
@@ -638,13 +694,22 @@ export function planende(dossier) {
   let ab = 0;
   spur.forEach((s, i) => { if (s && s.aktion === "geprueft") ab = i + 1; });
   const personen = new Map();
-  const merken = (p) => { const x = wer(p); if (x && !personen.has(x.id)) personen.set(x.id, x); };
+  const merken = (p) => { const x = wer(p); if (x && !personen.has(personSchluessel(x))) personen.set(personSchluessel(x), x); };
   merken(dossier.planer);
-  // Repris d'un dossier qui n'était pas contrôlé : ses auteurs ont planifié ce dossier-ci.
+  // Repris d'un dossier qui n'était pas contrôlé, ou d'un fichier importé : ses auteurs ont planifié ce dossier-ci.
   if (!ab && dossier.uebernahme) (dossier.uebernahme.planende || []).forEach(merken);
-  for (const s of spur.slice(ab)) if (s && PLAN_GESTEN.has(s.aktion)) merken(s.von);
+  if (!ab && dossier.herkunft) (dossier.herkunft.planende || []).forEach(merken);
+  let stand = ab ? ZUSTAND.GEPRUEFT : ZUSTAND.ENTWURF;
+  for (const s of spur.slice(ab)) {
+    if (!s) continue;
+    stand = STAND_NACH[s.aktion] || stand;
+    // Rendre le dossier au Planer n'est pas planifier ; le remettre au contrôle, si.
+    if (s.aktion === "zur_pruefung" || (stand === ZUSTAND.ENTWURF && s.aktion !== "zurueckgegeben")) merken(s.von);
+  }
   return [...personen.values()];
 }
+/** Cette personne a-t-elle planifié ce dossier (depuis le dernier contrôle) ? */
+export const hatGeplant = (dossier, person) => planende(dossier).some((p) => gleichePerson(p, person));
 
 // ── (b) Retour en entwurf, et version suivante ───────────────────────────
 
@@ -660,10 +725,24 @@ export function zurueckInEntwurf(dossier, { akteur, zeit, grund }) {
   if (dossier.zustand !== ZUSTAND.ZUR_PRUEFUNG) return { fehler: "falscher_zustand" };
   const motiv = String(grund || "").trim();
   if (!motiv) return { fehler: "grund_fehlt" };
-  const selbst = planende(dossier).some((p) => p.id === person.id);
+  const selbst = hatGeplant(dossier, person);
   const neu = { ...dossier, zustand: ZUSTAND.ENTWURF, geaendert: zeit };
   neu.spur = fadenMit(neu, selbst ? "zurueckgeholt" : "zurueckgegeben", akteur, zeit, { grund: motiv });
   return { dossier: neu };
+}
+
+/** Une signature vaut pour la feuille signée : la version suivante repart sans date ni signature, et sans les noms du
+ *  Planer et du Planprüfer (le déroulement les redonne). La firme, et le nom du Montage et du TFA, restent proposés.
+ *  Ce qui a été signé est gardé dans la version archivée. */
+function unterschriftenNeu(neu) {
+  const alt = neu.unterschriften;
+  if (!alt) return;
+  const rest = {};
+  for (const [rolle, z] of Object.entries(alt)) {
+    const zeile = { ...(z && z.firma ? { firma: z.firma } : {}), ...(z && z.name && rolle !== "planer" && rolle !== "pruefer" ? { name: z.name } : {}) };
+    if (Object.keys(zeile).length) rest[rolle] = zeile;
+  }
+  if (Object.keys(rest).length) neu.unterschriften = rest; else delete neu.unterschriften;
 }
 
 /** La version contrôlée, telle qu'elle se garde : tout ce qu'il faut pour la
@@ -673,6 +752,7 @@ function archivMit(dossier, akteur, zeit, grund) {
     version: dossier.version, zustand: dossier.zustand, planer: dossier.planer, pruefer: dossier.pruefer,
     gepruefterPlan: dossier.gepruefterPlan, korrekturen: dossier.korrekturen || {}, optionen: dossier.optionen || {},
     quittiert: dossier.quittiert || {}, zeichnungen: dossier.zeichnungen || {}, geaendert: dossier.geaendert,
+    ...(dossier.unterschriften ? { unterschriften: dossier.unterschriften } : {}),
     abgeloest: { von: wer(akteur), zeit, grund: grund || null },
   });
   return [...(dossier.versionen || []).filter((v) => v && v.version !== dossier.version), eintrag];
@@ -693,6 +773,7 @@ export function neueVersion(dossier, { akteur, zeit, grund }) {
     ...dossier, zustand: ZUSTAND.ENTWURF, version: dossier.version + 1, pruefer: null, gepruefterPlan: null,
     versionen: archivMit(dossier, akteur, zeit, motiv), geaendert: zeit,
   };
+  unterschriftenNeu(neu);
   neu.spur = fadenMit(neu, "neue_version", akteur, zeit, { aus: dossier.zustand, grund: motiv });
   return { dossier: neu };
 }
@@ -864,6 +945,22 @@ function korrekturenUebernehmen(alt, modell) {
   return { korrekturen, uebernommen, offen };
 }
 
+/** Le plan avait été complété ou corrigé au formulaire : la nouvelle lecture remplace ces valeurs. Chaque rubrique
+ *  qui change est nommée, pour que la correction d'hier ne disparaisse pas sans un mot. */
+function formularNichtUebernommen(am, modell) {
+  if (!am || (am.herkunft !== "manuell" && am.herkunft !== "ergaenzt")) return [];
+  const aus = [];
+  const da = (feld, a, b) => { if (!gleicherWert(a ?? null, b ?? null)) aus.push({ art: "formular", feld, code: "uebernahme_formular_geaendert" }); };
+  da("kopf", am.kopf, modell.kopf);
+  da("abschnitte1", am.abschnitte1, modell.abschnitte1);
+  da("texte", am.texte, modell.texte);
+  for (const g of am.gleise || []) {
+    const stand = gleisStand(am, modell, gleisKey(g));
+    if (stand !== "gleich") aus.push({ art: "formular", gleis: gleisKey(g), code: stand === "fehlt" ? "uebernahme_formular_gleis_fehlt" : "uebernahme_formular_gleis_geaendert" });
+  }
+  return aus;
+}
+
 /** Ce qu'un dessin vise : la géométrie de sa feuille. Les dates du plan n'en
  *  font pas partie — une prolongation garde le dessin. */
 const blattGeometrie = (b) => (b ? {
@@ -880,7 +977,8 @@ function zeichnungenUebernehmen(alt, altPlan, modell, neuPlan) {
   const anlage = (m, seite) => (m.anlagen || []).find((a) => a.seite === seite) || null;
   for (const [key, z] of Object.entries(alt.zeichnungen || {})) {
     if (!z || typeof z !== "object") continue;
-    const leer = !(Array.isArray(z.referenzen) && z.referenzen.length) && !(z.versatz && Object.keys(z.versatz).length);
+    const leer = !(Array.isArray(z.referenzen) && z.referenzen.length) && !(z.versatz && Object.keys(z.versatz).length)
+      && !(Array.isArray(z.objekte) && z.objekte.length);
     if (leer) continue;
     const i = Number(key);
     const blattGleich = Boolean(altPlan.blaetter[i]) && gleicherWert(blattGeometrie(altPlan.blaetter[i]), blattGeometrie(neuPlan.blaetter[i]));
@@ -960,10 +1058,11 @@ export function neueLesungUebernehmen(alt, { id, modell, datei, akteur, zeit }, 
   const altPlan = planVon(alt, optionen);
   const z = zeichnungenUebernehmen(alt, altPlan, modell, planVon(neu, optionen));
   if (Object.keys(z.zeichnungen).length) neu.zeichnungen = z.zeichnungen;
-  neu.uebernahme = { ...kopf, uebernommen: [], offen: [...a.offen, ...k.offen, ...z.offen] };
+  const f = formularNichtUebernommen(alt.modell, modell);
+  neu.uebernahme = { ...kopf, uebernommen: [], offen: [...f, ...a.offen, ...k.offen, ...z.offen] };
   const q = quittungenUebernehmen(alt, hinweiseVon(alt, optionen), hinweiseVon(neu, optionen), modell);
   const uebernommen = [...a.uebernommen, ...k.uebernommen, ...z.uebernommen, ...q.uebernommen];
-  const nichtUebernommen = [...a.offen, ...k.offen, ...z.offen, ...q.offen];
+  const nichtUebernommen = [...f, ...a.offen, ...k.offen, ...z.offen, ...q.offen];
   neu = { ...neu, quittiert: q.quittiert, uebernahme: { ...kopf, uebernommen, offen: nichtUebernommen } };
   neu.spur = fadenMit(neu, "uebernommen", akteur, zeit, { vorgaenger: alt.id, uebernommen: uebernommen.length, offen: nichtUebernommen.length });
   return { dossier: neu, uebernommen, nichtUebernommen };

@@ -23,6 +23,7 @@ import DatencenterDossiers from "../../modules/datencenter/components/Datencente
 import DispoPosteingang from "../../modules/chat/components/DispoPosteingang.jsx";
 import { DispoFaden } from "../../modules/chat/components/DispoChatFaeden.jsx";
 import KommTeam from "../../modules/dispoteam/komm/KommTeam.jsx";
+import { A5_KOMM } from "./_hoteKomplemente.js";
 import { ohneReiterEmoji, reiterKomplementListe } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = path.resolve(__dirname, "../../..");
@@ -97,7 +98,8 @@ describe("③ gardes", () => {
     it(`${p.split("/").pop()} : même nombre de lignes que ${BASIS}, chaque ligne changée porte la clé`, () => {
       const a = amBasis(p).split("\n"), n = lies(p).split("\n");
       expect(n.length).toBe(a.length);
-      const geaendert = n.map((z, i) => [i + 1, z]).filter(([i, z]) => z !== a[i - 1]);
+      const ohneA5 = (z) => (p.endsWith("/KommTeam.jsx") ? A5_KOMM.reduce((x, [neu, alt]) => x.replace(neu, () => alt), z) : z);   // A5 (23.12) : liste fermée, à l'octet
+      const geaendert = n.map((z, i) => [i + 1, z]).filter(([i, z]) => ohneA5(z) !== a[i - 1]);
       expect(geaendert.length).toBeGreaterThan(0);
       for (const [i, z] of geaendert) expect(TRAEGT.test(z), `${p}:${i}`).toBe(true);
       expect(lies(p)).not.toMatch(/\(\?<[!=]/);

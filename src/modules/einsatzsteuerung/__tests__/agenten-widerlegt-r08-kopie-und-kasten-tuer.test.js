@@ -215,7 +215,7 @@ describe("R08 rejoue · copyWeek, EXECUTE avec la vraie porte", () => {
       // id stable et emporte l ordre retenu. Les deux portes de production
       // sont injectees telles quelles, sinon la source levait « is not defined ».
       zeilenIdsVergeben, reihenfolgeFuerKopie,
-      kopierRef,
+      kopierRef, verankerRef: { current: null },
       // 22.11.2026 (HF Planung nach Vertrag, 5) — `copyWeek` consulte `kontingentWocheSperre` AVANT de poser
       // la semaine copiee (cle planung:vertrag_kontingent_monat_1122). La VRAIE porte est injectee telle
       // quelle : cle eteinte (ce banc), elle rend "" sans rien lire — les mesures restent celles d hier.

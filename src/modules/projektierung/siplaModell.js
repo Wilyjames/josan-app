@@ -31,6 +31,7 @@
 //    · un Hinweis quand la durée de 1.4 dépasse « Außer Kraft ab ».
 // ============================================================
 import { KASTEN_AN } from "./siplaLesen.js";
+import { kmLesen, kmWerte, pegelLesen, raeumzeitLesen } from "./leseWerte.js";
 import { abschnitt1Weitere, formularWeitere } from "./siplaWeitere.js";
 
 const AN = KASTEN_AN.replace(/[[\]]/g, "\\$&");
@@ -139,7 +140,7 @@ export function weitereAngabenLesen(zeilen) {
   return text || null;
 }
 
-function abschnitt1Lesen(zeilen) {
+function abschnitt1Lesen(zeilen, melden = () => {}) {
   const hat = (re) => zeilen.some((z) => re.test(z.text));
   const erstes = (re) => { for (const z of zeilen) { const m = z.text.match(re); if (m) return m; } return null; };
   const a = {
@@ -155,23 +156,28 @@ function abschnitt1Lesen(zeilen) {
     dauer: feld(zeilen, /^Maschinen\/Geräten innerhalb der Arbeitsstelle.*$/, /^1\.5 /),
     beschaeftigte: null, raeumzeitText: null, raeumzeitS: null, maschinen: [],
   };
-  const km = erstes(/^von km:?\s*([\d.,]*)\s*\|?\s*bis km:?\s*([\d.,]*)/);
-  if (km) { a.kmVon = zahl(km[1]); a.kmBis = zahl(km[2]); }
+  const km = erstes(/^von km:?\s*([\d.,+ ]*?)\s*\|?\s*bis km:?\s*([\d.,+ ]*)/);
+  if (km) { a.kmVon = kmLesen(km[1]); a.kmBis = kmLesen(km[2]); }
+  // Deux types cochés : la lecture garde le premier, et le dit.
+  if ([an("feste Arbeitsstelle"), an("kontinuierlich wandernde"), an("punktuelle Arbeitsstelle")].filter(hat).length > 1) melden({ code: "arbeitsstelle_art_mehrere" });
+  // Un texte qui n'est pas un nombre (« ca. 60 ») n'est pas un champ laissé vide : il est gardé et dit.
+  const laenge = (re) => { const m = erstes(re); const t = m ? m[1].trim() : ""; if (t && zahl(t) == null) a.laengeText = t; return m ? zahl(t) : null; };
   if (hat(an("feste Arbeitsstelle"))) {
     a.art = "fest";
-    const m = erstes(/Länge der Arbeitsstelle \(optional\):\s*([\d.,]+)\s*m/);
-    a.laengeM = m ? zahl(m[1]) : null;
+    a.laengeM = laenge(/Länge der Arbeitsstelle \(optional\):\s*(.*?)\s*m\b/);
   } else if (hat(an("kontinuierlich wandernde"))) {
     a.art = "wandernd";
     const f = erstes(/Arbeitsfortschritt:\s*([\d.,]+)\s*m pro Std/);
-    const l = erstes(/Länge des wandernden Arbeitsbereiches\s*([\d.,]+)\s*m/);
     a.fortschrittMProStd = f ? zahl(f[1]) : null;
-    a.laengeM = l ? zahl(l[1]) : null;
+    a.laengeM = laenge(/Länge des wandernden Arbeitsbereiches\s*(.*?)\s*m\b/);
   } else if (hat(an("punktuelle Arbeitsstelle"))) {
     a.art = "punktuell";
     for (const z of zeilen) {
-      const m = z.text.match(/^(\d+,\d+)\s*\|\s*(\d+(?:,\d+)?)\s*\|\s*(\d+(?:,\d+)?)(?:\s*\|\s*(.*))?$/);
-      if (m) a.punkte.push({ km: zahl(m[1]), laengeM: zahl(m[2]), dauerMin: zahl(m[3]), weg: m[4] || null });
+      const m = z.text.match(/^(\d+[.,]\d+(?:\+\d+)?)\s*\|\s*([^|]*?)\s*(?:\|\s*([^|]*?)\s*)?(?:\|\s*(.*))?$/);
+      if (!m || kmLesen(m[1]) == null) continue;
+      // Un point dont la longueur ou la durée ne se lit pas reste un point : l'oublier raccourcirait la feuille.
+      a.punkte.push({ km: kmLesen(m[1]), laengeM: zahl(m[2]), dauerMin: zahl(m[3]), weg: m[4] || null });
+      if (zahl(m[2]) == null || zahl(m[3]) == null) melden({ code: "arbeitsort_unvollstaendig", km: kmLesen(m[1]) });
     }
     const laengen = [...new Set(a.punkte.map((p) => p.laengeM))];
     a.laengeM = laengen.length === 1 ? laengen[0] : null;
@@ -179,28 +185,23 @@ function abschnitt1Lesen(zeilen) {
   const b = erstes(/anwesende Beschäftigte:\s*(.*)$/);
   if (b) a.beschaeftigte = b[1].trim() || null;
   const r = erstes(/^Räumzeit \(Arbeitsgleis\):\s*(.*)$/);
-  if (r) { a.raeumzeitText = r[1].trim() || null; const s = r[1].match(/^(\d+)\s*s\b/); a.raeumzeitS = s ? Number(s[1]) : null; }
+  if (r) { a.raeumzeitText = r[1].trim() || null; const z = raeumzeitLesen(r[1]); a.raeumzeitS = z.s; if (z.unlesbar) melden({ code: "raeumzeit_nicht_lesbar", text: a.raeumzeitText }); }
   const kopf = zeilen.findIndex((z) => /^Anzahl\s*\|\s*Maschine\s*\|\s*Störschallpegel/.test(z.text));
   for (let k = kopf + 1; kopf >= 0 && k < zeilen.length; k += 1) {
-    const m = zeilen[k].text.match(/^(\d+)\s+(.*?)\s*\|\s*(\d+)$/);
-    if (!m) break;
-    a.maschinen.push({ anzahl: Number(m[1]), maschine: m[2], dbA: Number(m[3]) });
+    const t = String(zeilen[k].text || "");
+    if (/^\d+\.\d/.test(t)) break;                       // « 1.6 … » : la rubrique suivante
+    const m = t.match(/^(\d+)\s*x?\s+(.*?)\s*(?:\|\s*(.*))?$/i);
+    // Une ligne sans nombre en tête : la suite du nom, ou la fin du tableau. Elle n'arrête pas la lecture des machines suivantes.
+    if (!m || (m[3] === undefined && k !== kopf + 1 + a.maschinen.length)) continue;
+    const pegel = pegelLesen(m[3]);
+    a.maschinen.push({ anzahl: Number(m[1]), maschine: m[2], dbA: pegel.dbA });
+    // Un Pegel absent ou écrit autrement : la machine compte quand même, et le doute se dit.
+    if (!pegel.genau) melden({ code: "maschine_pegel_pruefen", maschine: m[2], dbA: pegel.dbA, text: m[3] || "" });
   }
   return a;
 }
 
-/**
- * Tous les km d'un texte, dans l'ordre. « von km 56,345 bis 57,025 » porte
- * DEUX km : le second s'écrit parfois sans « km » (jamais suivi d'une unité).
- */
-export function kmWerte(text) {
-  const aus = [];
-  for (const m of String(text || "").matchAll(/\bkm:?\s*(\d+[.,]\d+)(?:\s*(?:bis|–|-)\s*(\d+[.,]\d+)(?!\s*(?:km\/h|m\b|s\b|Uhr|%)|[.,:]?\d))?/gi)) {
-    aus.push(zahl(m[1]));
-    if (m[2] != null) aus.push(zahl(m[2]));
-  }
-  return aus;
-}
+export { kmWerte };
 
 /** « [ ] mit / [X] ohne Reduzierung des seitlichen Gleisbereichs » → true (mit), false (ohne), null (rien ou les deux), "unklar". */
 export function faReduzierungLesen(zeilen) {
@@ -214,6 +215,14 @@ export function faReduzierungLesen(zeilen) {
   }
   return null;
 }
+
+/** [motif, le mot du Vordruck] des cases d'une voie qui pilotent un calcul, hors du numéro de la mesure. */
+const UNTER_KASTEN = Object.freeze([
+  ["Fahren mit höchstens 20 km\\/h", "Fahren mit höchstens 20 km/h"], ["Warnung mittels ATWS\\/Sipo", "Warnung mittels ATWS/Sipo"],
+  ["bei wandernden Arbeitsstellen", "bei wandernden Arbeitsstellen"], ["zusätzlich Überwachungsposten", "zusätzlich Überwachungsposten"],
+  ["zusätzliche Warnsignalgeber auf den", "zusätzliche Warnsignalgeber auf den Fahrzeugen"], ["Signalabhängige Arbeitsstellen-Sicherungsanlage", "Signalabhängige Arbeitsstellen-Sicherungsanlage"],
+  ["siehe Abschnitt 2\\.13", "siehe Abschnitt 2.13"], ["Erhöhung der Sicherheitsfrist", "Erhöhung der Sicherheitsfrist"],
+]);
 
 function gleisLesen(art, nr, zeilen, hinweise, erweitert = false) {
   const kopfRe = art === "agl" ? /^Arbeitsgleis \(Freie Strecke[^:]*:\s*/ : /^Nachbargleis \(Freie Strecke[^:]*:\s*/;
@@ -244,22 +253,30 @@ function gleisLesen(art, nr, zeilen, hinweise, erweitert = false) {
     if (kms.length > 2) hinweise.push({ code: "km_mehrere_abschnitte", gleis: `${art}${nr}` });
   }
 
+  const unklareMassnahmen = [];
   zeilen.forEach((z, i) => {
-    const m = z.text.match(/^([1-7]) \[(X| )\]/);
+    const m = z.text.match(/^([1-7]) \[(X| |\?)\]/);
     if (m && m[2] === "X") g.angekreuzt.push(Number(m[1]));
+    if (m && m[2] === "?") unklareMassnahmen.push(Number(m[1]));
     if (/^8 Absperrposten oder Sicherungsposten/.test(z.text)) {
       const w = (zeilen[i + 1] || {}).text || "";
-      const p = w.match(/^\[(X| )\] Absperrposten\b.*?\[(X| )\] Sicherungsposten/);
+      const p = w.match(/^\[(X| |\?)\] Absperrposten\b.*?\[(X| |\?)\] Sicherungsposten/);
+      if (p && (p[1] === "?" || p[2] === "?")) unklareMassnahmen.push(8);
       // Deux mesures de même rang sous le numéro 8 : l'une ou l'autre.
       if (p && (p[1] === "X" || p[2] === "X")) g.angekreuzt.push(8);
       if (p && p[1] === "X") g.unter.absperrposten = true;
       if (p && p[2] === "X") g.unter.sicherungspostenOhneWarnsystem = true;
     }
   });
+  // Une case douteuse n'est pas une case vide : la mesure lue se montre, mais bloque jusqu'à ce qu'une personne la fixe.
+  if (unklareMassnahmen.length) hinweise.push({ code: "massnahme_kaestchen_unklar", gleis: `${art}${nr}`, massnahmen: unklareMassnahmen });
   if (g.angekreuzt.length === 1) [g.massnahme] = g.angekreuzt;
   else hinweise.push({ code: g.angekreuzt.length ? "mehrere_massnahmen_angekreuzt" : "keine_massnahme_angekreuzt", gleis: `${art}${nr}` });
 
   const hat = (re) => zeilen.some((z) => re.test(z.text));
+  // Les sous-cases qui changent le calcul (20 km/h, Warnung, Erhöhung …) : douteuses, elles bloquent aussi.
+  const unklar = UNTER_KASTEN.filter(([muster]) => zeilen.some((z) => new RegExp(`\\[\\?\\] ${muster}`).test(z.text))).map(([, wort]) => wort);
+  if (unklar.length) hinweise.push({ code: "kaestchen_unklar", gleis: `${art}${nr}`, kaestchen: unklar });
   if (hat(an("Fahren mit höchstens 20 km/h"))) g.unter.hoechstens20 = true;
   if (hat(an("Warnung mittels ATWS/Sipo"))) g.unter.warnungAtwsSipo = true;
   if (hat(an("bei wandernden Arbeitsstellen"))) g.unter.wandernd = true;
@@ -436,7 +453,7 @@ export function siplaModell(seiten, wahl = {}) {
   });
   stuecke.forEach((s, i) => { s.zeilen = zeilen.slice(s.ab, i + 1 < stuecke.length ? stuecke[i + 1].ab : zeilen.length); });
 
-  const abschnitte1 = stuecke.filter((s) => s.art === "a1").map((s) => abschnitt1Lesen(s.zeilen));
+  const abschnitte1 = stuecke.filter((s) => s.art === "a1").map((s, i) => abschnitt1Lesen(s.zeilen, (h) => hinweise.push({ ...h, abschnitt: i + 1 })));
   const a1Weitere = [];
   if (erweitert) {
     // Le numéro de chaque Abschnitt 1 : celui de l'en-tête de la page où il commence, s'il y est seul.
@@ -723,7 +740,7 @@ function lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis, erweitert = 
     }
     const artZeile = seiteVon(s.zeilen, /^Art der Arbeitsstelle/);
     setze(`${p}.art`, a.art, artZeile, s.zeilen.some((z) => /^Art der Arbeitsstelle/.test(z.text)) && s.zeilen.some((z) => UNKLAR_TEXT.test(z.text) && /Arbeitsstelle/.test(z.text)));
-    setze(`${p}.laengeM`, a.laengeM, seiteVon(s.zeilen, /Länge (der Arbeitsstelle|des wandernden)/) ?? artZeile, a.art === "punktuell" && a.laengeM == null && a.punkte.length > 1);
+    setze(`${p}.laengeM`, a.laengeM, seiteVon(s.zeilen, /Länge (der Arbeitsstelle|des wandernden)/) ?? artZeile, (a.art === "punktuell" && a.laengeM == null && a.punkte.length > 1) || a.laengeText != null);
     const rz = seiteVon(s.zeilen, /^Räumzeit \(Arbeitsgleis\)/);
     const rzText = a.raeumzeitText || "";
     // « gesperrt » / « entfällt » : lu sûrement, sans nombre ; tout autre texte sans nombre : douteux.

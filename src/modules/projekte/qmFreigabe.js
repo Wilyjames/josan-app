@@ -34,7 +34,7 @@
 //  R11 QM-Prozessregister et R14 Audit-Modul). Quand ce registre existera, il
 //  lira ce magasin ; il n'en ouvrira pas un second.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { gelesenOderFehler } from "./aktenAbfrage.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
@@ -134,8 +134,8 @@ const nurObjekt = (roh) => (roh && typeof roh === "object" && !Array.isArray(roh
 
 const _qmFreigabeRoh = {
   /** Toutes les libérations, par modèle. */
-  async liste() {
-    return nurObjekt(await sGet(QM_FREIGABEN_KEY, null));
+  async liste() {   // P1 23.12 : une lecture tombée lève — l'écran ne la dit plus « offen »
+    return nurObjekt(await gelesenOderFehler(QM_FREIGABEN_KEY));
   },
 
   /** Libérer UNE version d'un modèle. La version doit être celle que la

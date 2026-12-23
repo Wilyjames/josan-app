@@ -96,7 +96,7 @@ describe("WP1 · le démarrage ne sonne que pour une session Dispo qui écrit «
 
   it("l'effet de démarrage d'App.jsx passe par cette garde (et App.jsx garde son nombre de lignes)", () => {
     const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
-    expect(APP).toMatch(/if\(ablaufGemeldetRef\.current\|\|!session\|\|!data\|\|!ablaufBootErlaubt\(session,data\.stammdaten\)\)return;/);
+    expect(APP).toMatch(/if\(!automatik\|\|ablaufGemeldetRef\.current\|\|!session\|\|!data\|\|!ablaufBootErlaubt\(session,data\.stammdaten\)\)return;/);
     expect(APP).toMatch(/ablaufGemeldetRef\.current=true;\s*\n\s*ablaufAmBootMelden\(data\.stammdaten\)/);
   });
 });

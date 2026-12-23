@@ -1,7 +1,7 @@
 // ============================================================
 //  C2-ROUGES-SUITE 23.12.2026 — LA PREUVE DU DIRECT, DANS L'APP ENTIÈRE. Monde de banc (PGlite, toutes les migrations, RLS), aucun hôte réel,
 //  les vrais Teile et Bauer, la vraie page de public/planspiel-fassung sous les vrais en-têtes de public/_headers.
-//  Navigateur 1 : la Geschäftsführung se connecte, ouvre « Planspiel » ; la page dit « Direkt » et l'heure.
+//  Navigateur 1 : la Geschäftsführung se connecte, ouvre « Planspiel » ; la page dit « Live » et l'heure.
 //  Navigateur 2 : une autre personne change UNE Zusage dans l'app ; la sonnette du serveur (app_state_signal, écrite par la base) est transmise
 //  comme Supabase le fait ; le navigateur 1 doit montrer la nouvelle lecture. Les secondes sont mesurées.
 //    BANK_TMP=<d> node scripts/planspiel-fassung/direkt-beweis.mjs --dist <dist> --karte <CLES.tsv> [--breite 1440] [--bilder <d>]
@@ -33,7 +33,8 @@ const warte = async (f, ms) => { const bis = Date.now() + ms; for (;;) { try { c
 const meta = async () => { const f = await stadt(); return f ? f.evaluate(() => window.parent.PSBUEHNE.meta(window)) : null }, lies = async () => { const f = await stadt(); return f ? f.evaluate(() => ['d1', 'd2', 'd3'].map((k) => window.parent.PSBUEHNE.block(window, k)).join('\n')) : null }
 const m = await warte(async () => { const x = await meta(); return x && x.quelle === 'direkt' ? x : null }, 180000), text = await (await warte(stadt, 5000)).evaluate(() => document.body.innerText)
 const zeiten = await p.evaluate(() => performance.getEntriesByType('measure').filter((e) => e.name.startsWith('psf:')).map((e) => [e.name.slice(4), Math.round(e.startTime), Math.round(e.duration)])); { const l = zeiten.slice().sort((a, b) => b[2] - a[2]).slice(0, 14); console.log('     längste Teile (ms):', l.map(([n, , d]) => `${n} ${d}`).join(' · '), '· Teile', zeiten.length) }
-pruefe('sagt « Direkt » mit der Uhrzeit', !!m && /Direkt|Live/.test(text), `${(text.match(/[^\n]*Direkt[^\n]*(\n[^\n]*){0,2}/) || [''])[0].replace(/\n/g, ' ')} · nicht gelesen: ${m ? m.ng.map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(', ') || 'nichts' : '?'}`)
+// h96e : l'état s'appelle « Live · Stand hh:mm » (avant : « Direkt »)
+pruefe('sagt « Live » mit der Uhrzeit', !!m && /(Live|Direkt)[\s·]*(Stand\s*)?\d\d:\d\d/.test(text), `${(text.match(/[^\n]*(?:Live|Direkt)[^\n]*(\n[^\n]*){0,2}/) || [''])[0].replace(/\n/g, ' ')} · nicht gelesen: ${m ? m.ng.map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(', ') || 'nichts' : '?'}`)
 await A.ruhig(20000); await p.waitForTimeout(2000); await bild(p, 'direkt')
 
 // ---- la sonnette : la base écrit app_state_signal elle-même ; le banc transmet chaque clé qui a bougé, comme Supabase

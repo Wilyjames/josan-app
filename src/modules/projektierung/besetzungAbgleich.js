@@ -34,6 +34,7 @@ import { MELDUNG_PRAEFIX, MELDUNG_TYP, tagDe, tagPlus } from "./meldungen.js";
 import { kontrolleSatz } from "./hinweisTextKontrolle.js";
 import { schichtenZumPlan } from "./wochenplan.js";
 import { dossierZurNummer } from "./verbindung.js";
+import { nummerKanon } from "./siplaNummer.js";
 
 /**
  * La fenêtre (ordre du propriétaire, 17.11.2026 : « 7 jours, pour chaque KW ») : aujourd'hui,
@@ -109,26 +110,26 @@ export function besetzungAbgleich({ kontrolle, heute, vorlaufTage = ABGLEICH_VOR
   };
 }
 
-/** Au plus tant de dossiers chargés par passage : la sentinelle reste légère. */
-export const ABGLEICH_MAX_DOSSIERS = 20;
+/** Au plus tant de dossiers chargés par passage : la sentinelle reste légère. Au-delà, l'écran dit combien ne sont pas contrôlés. */
+export const ABGLEICH_MAX_DOSSIERS = 60;
 
 /**
  * Les dossiers à charger : ceux dont le Sicherungsplan est cité par une Schicht de la fenêtre.
  * @param {object} p  weeks, eintraege (lignes d'index des dossiers), heute, vorlaufTage
  * @returns {Array<{id:string, nummer:string, version:number|null, naechste:string}>}  le plus proche d'abord
  */
-export function abgleichKandidaten({ weeks, eintraege, heute, vorlaufTage = ABGLEICH_VORLAUF_TAGE } = {}) {
+export function abgleichKandidaten({ weeks, eintraege, heute, vorlaufTage = ABGLEICH_VORLAUF_TAGE, hoechstens = ABGLEICH_MAX_DOSSIERS } = {}) {
   if (!istTag(heute)) return [];
   const bis = abgleichBis(heute, vorlaufTage);
   const zeilen = (Array.isArray(eintraege) ? eintraege : []).filter((e) => e && typeof e.id === "string" && e.nummer);
   const aus = [];
-  for (const nummer of [...new Set(zeilen.map((e) => String(e.nummer).toUpperCase()))]) {
+  for (const nummer of [...new Set(zeilen.map((e) => nummerKanon(e.nummer)))]) {
     const { eintrag } = dossierZurNummer(zeilen, nummer);
     if (!eintrag) continue;
     const nah = schichtenZumPlan(Array.isArray(weeks) ? weeks : [], { nummer }).schichten.filter((s) => istTag(s.datum) && s.datum >= heute && s.datum <= bis).map((s) => s.datum).sort();
     if (nah.length) aus.push({ id: eintrag.id, nummer, version: eintrag.version ?? null, naechste: nah[0] });
   }
-  return aus.sort((a, b) => a.naechste.localeCompare(b.naechste) || a.nummer.localeCompare(b.nummer)).slice(0, ABGLEICH_MAX_DOSSIERS);
+  return aus.sort((a, b) => a.naechste.localeCompare(b.naechste) || a.nummer.localeCompare(b.nummer)).slice(0, hoechstens);
 }
 
 /** Plusieurs Abgleiche en un : les Schichten dans l'ordre des jours, les compteurs additionnés. */

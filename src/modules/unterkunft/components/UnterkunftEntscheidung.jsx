@@ -307,6 +307,8 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                       ? "Automatische Prüfung" : "von Hand")}</span>
                 )}
               </header>
+              {d.teilBett && (
+                <div className="hint">🛏 {d.teilBett.name}: {tt("Bett für")} {d.teilBett.tageMitBett} {tt("von")} {d.teilBett.tage} {tt("geplanten Tagen")}, {tt("ohne Bett ab")} {datumDe(d.teilBett.ohneAb)}</div>)}
               {d.motiv && d.motiv.length > 0 && (
                 <ul className="uke-motiv" data-anker="unterkunft-entscheidung.fall.motiv">
                   {d.motiv.map((m) => <li key={m}>{ttSatz(m)}</li>)}
@@ -466,7 +468,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                         <span className="hint">
                           {d.kostenQuelle === "regel"
                             ? tt("geschätzt: Entfernung × Fahrtregel (noch keine Tank-Anfrage)")
-                            : `${tt("aus bisherigen Tank-Anfragen")}: ${d.tankTage} ${tt("Tag(e)")}`}
+                            : `${tt("aus bisherigen Tank-Anfragen")}: ${d.tankTage} ${tt(+d.tankTage === 1 ? "Tag" : "Tage")}`}
                         </span>
                       </>
                       : <span className="hint">{tt("kein Tank-Verlauf für diese Strecke")}</span>}
@@ -1141,7 +1143,7 @@ export default function UnterkunftEntscheidung({
       // des demandes de Tank passées (jamais deviné), comparé aux jours
       // planifiés : « Avant de faire le Plan, on doit regarder ».
       const tank = kosten.proTag != null ? signalMitVerbund.vergleich : null;
-      const fertig = { ...dossier, tank, tankTage: f.tankTage || 0, kostenQuelle: kosten.quelle, manuell: f.manuell || null,
+      const fertig = { ...dossier, tank, tankTage: f.tankTage || 0, kostenQuelle: kosten.quelle, manuell: f.manuell || null, teilBett: f.teilBett || null,
         ziel: clean(f._ziel) || clean(f.baustelle), routeMinuten: f.routeMinuten,
         schluessel: schluessel(f), angebotName: ang.name || "", quelle: ang.quelle || "", ...fallMerkmale(f) };   // MOD-1111 : sans eux, toute décision de nuit s'affichait « Schichtzeiten geändert »
       if (f && typeof f === "object") DOSSIER_CACHE.set(f, { ang: angebote[schluessel(f)], regeln, d: fertig });

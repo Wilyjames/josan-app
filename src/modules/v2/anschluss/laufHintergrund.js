@@ -33,7 +33,21 @@ function holen() {
   return worker;
 }
 
-const imWorker = (welt) => new Promise((ja, nein) => {
+// C2-VITESSE (23.12) : `welt.betten.werkzeuge` porte deux FONCTIONS de l'app (suchLinks, suchFiche) — une fonction ne passe pas à un
+// Worker : l'envoi levait (DataCloneError) et TOUT le calcul retombait dans la page, à chaque fois, en production aussi. Elles ne décident
+// de rien (les liens et la fiche d'une recherche de lits) : le Worker compte sans elles, la page les applique au retour, mêmes arguments.
+const ohneFunktionen = (w) => (w && w.betten && w.betten.werkzeuge ? { ...w, betten: { ...w.betten, werkzeuge: {} } } : w);
+function suchenNachtragen(g, w) {
+  const z = (w && w.betten && w.betten.werkzeuge) || {}, L = typeof z.suchLinks === "function" ? z.suchLinks : null, F = typeof z.suchFiche === "function" ? z.suchFiche : null;
+  if (L || F) for (const v of (g && g.betten && g.betten.verdikte) || []) for (const s of v.suche || []) {
+    const { ort, anreise, abreise, naechte, personen } = s;
+    if (L) s.links = L({ ort, anreise, abreise, personen });
+    if (F) s.fiche = F({ ort, anreise, abreise, naechte, personen });
+  }
+  return g;
+}
+const imWorker = (welt) => anWorker(ohneFunktionen(welt)).then((g) => suchenNachtragen(g, welt));
+const anWorker = (welt) => new Promise((ja, nein) => {
   const w = holen();
   if (!w) { nein(new Error("kein Worker")); return; }
   const n = ++nr; offen.set(n, { ja, nein });

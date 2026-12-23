@@ -79,7 +79,7 @@ describe("① S007-1 — la phrase de succès ne survit plus à l'échec suivant
     // « Passwort vergessen? » n'a pas de mot de passe à accuser ; avant, un refus 4xx disait « E-Mail oder Passwort falsch. ».
     expect(forgot).toContain("if (error) setErr(zuruecksetzenFehlerText(error));");
     expect(forgot).not.toContain("setErr(anmeldeFehlerText(error))");
-    expect(forgot).toContain('else setInfo(tt("Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet."));');
+    expect(forgot).toContain('else setInfo(tt(ZURUECKSETZEN_ANGEFORDERT));');
   });
 
   it("la garde du double clic est toujours là — le défaut d'origine du 02.09", () => {

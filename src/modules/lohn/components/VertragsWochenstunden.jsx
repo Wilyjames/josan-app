@@ -36,8 +36,9 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
     if (gesperrt) return;
     const ma = mitarbeiter.find((m) => m.id === id);
     const vorher = (wochenstundenEintraege(sd, id).find((e) => e.ab === tag) || {}).stunden;
-    const neu = wochenstundenSetzen(sd, id, tag, h); if (neu === sd) return; setStammdaten(neu);   // Z5 (11.11) : saisie refusée → ni écriture ni trace
-    if (journal) journal("vertragsvolumen_geaendert", { mitarbeiter: ma ? ma.name : id, einheit: "h/Woche", gueltigAb: datum(tag) }, vorher ?? "", h);
+    const neu = wochenstundenSetzen(sd, id, tag, h); if (neu === sd) return; const zusage = setStammdaten(neu);   // Z5 (11.11) : saisie refusée → ni écriture ni trace
+    const spur = () => journal && journal("vertragsvolumen_geaendert", { mitarbeiter: ma ? ma.name : id, einheit: "h/Woche", gueltigAb: datum(tag) }, vorher ?? "", h);
+    if (zusage && typeof zusage.then === "function") zusage.then((ok) => { if (ok !== false) spur(); }, () => {}); else spur();   // 23.12 : une écriture refusée ne laisse pas de trace « geändert »
   };
   const uebernehmen = () => {
     if (fehltOben) return;   // mêmes conditions qu'avant (obenFehlt)

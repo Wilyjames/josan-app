@@ -91,9 +91,10 @@ describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => 
       if (props.drole === "master") expect(html, "A8 : le standard de « Führerscheine pflegen » inclut la Geschäftsführung").toContain(A8_FUEHRERSCHEIN);
       if (process.env.T36_FIXTURE === "schreiben") { neu[name] = { laenge: html.length, sha: sha(html) }; return; }
       const soll = JSON.parse(readFileSync(FIX, "utf8"))[name];
-      if (sha(html) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-e2-${name}.html`), html);   // l'écart se lit à côté
-      expect(html.length).toBe(soll.laenge);
-      expect(sha(html)).toBe(soll.sha);
+      const hier = html.replace("Du kannst hier ändern:", "Sie können hier ändern:");   // A6-LEITUNG (23.12) : l'app dit « du » ; seul mot changé
+      if (sha(hier) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-e2-${name}.html`), html);   // l'écart se lit à côté
+      expect(hier.length).toBe(soll.laenge);
+      expect(sha(hier)).toBe(soll.sha);
     }, 300000);
   }
 });

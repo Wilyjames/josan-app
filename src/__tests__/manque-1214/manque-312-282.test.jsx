@@ -194,6 +194,6 @@ describe("n°282 · le Zeitbefund dans la boucle LN (concept:zeitbefund_ln_1214)
     const { w } = lauf({ drole: "lnb", data: { weeks: [KW50] } });
     expect(Array.isArray(w.lnZeitbefundOffen)).toBe(true);   // jugée au jour de Berlin réel : la fenêtre décide du contenu
     expect(lauf({ drole: "unterkunft", data: { weeks: [KW50] } }).w).toBe(C2_LEER);
-    expect(lauf({ drole: "lnb", data: { weeks: [KW50] } }, false).w).toBe(C2_LEER);   // pas encore lu : se tait
+    expect(lauf({ drole: "lnb", data: { weeks: [KW50] } }, false).w).toEqual({ wirdGelesen: ["lnZeitbefundOffen"] });   // pas encore lu : aucune source, et la bande le sait (P1 23.12)
   });
 });

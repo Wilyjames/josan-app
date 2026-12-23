@@ -10,6 +10,7 @@
 //  avec son propre document ; `protokollePdf` en crée un pour l'écran.
 // ============================================================
 import { druckbar } from "./blatt.js";
+import { istEntwurf } from "./ausgabeStatus.js";
 
 export const SEITE = Object.freeze({ breite: 595, hoehe: 842, rand: 40 });
 const BREITE = SEITE.breite - 2 * SEITE.rand;
@@ -18,6 +19,7 @@ const ZEILE = 17;
 const KASTEN = 9;
 const GRAU = [0.86, 0.86, 0.86];
 const DUNKEL = [0.4, 0.4, 0.4];
+const ROT = [0.8, 0, 0];
 
 /** Coupe un texte trop large pour sa case ; rend aussi s'il a été coupé. */
 function kuerzen(text, max, size, fett, messen) {
@@ -60,6 +62,8 @@ export function protokollLayout(p, messen, optionen = {}) {
     seiten.push({ elemente: el });
     text(p.titel, x0, 52, 14, { fett: true });
     text(`Blatt ${p.blatt}${p.gleis ? ` · ${p.gleis}` : ""}`, x0 + BREITE, 52, 9, { anker: "r" });
+    // Comme la feuille : tant que la planification a des Hinweise ouverts, chaque page le dit.
+    if (istEntwurf(optionen.status)) text("ENTWURF – nicht geprüft", x0 + BREITE, 34, 9, { fett: true, anker: "r", farbe: "rot" });
     if (optionen.firma) text(String(optionen.firma), x0, 34, 8, { farbe: "dunkelgrau" });
     el.push({ t: "linie", x1: x0, y1: 60, x2: x0 + BREITE, y2: 60, breite: 1 });
     umbrechen(p.fuss, BREITE, 7, false, messen).slice(0, 2).forEach((z, i) => text(z, x0, SEITE.hoehe - 30 + i * 9, 7, { farbe: "dunkelgrau" }));
@@ -200,7 +204,7 @@ export async function protokollSeiten(pdfLib, doc, protokolle, optionen = {}) {
           const t = druckbar(e.text);
           const schrift = e.fett ? fett : normal;
           const w = schrift.widthOfTextAtSize(t, e.size);
-          page.drawText(t, { x: e.anker === "r" ? e.x - w : e.x, y: y(e.y), size: e.size, font: schrift, color: e.farbe === "dunkelgrau" ? rgb(...DUNKEL) : schwarz });
+          page.drawText(t, { x: e.anker === "r" ? e.x - w : e.x, y: y(e.y), size: e.size, font: schrift, color: e.farbe === "dunkelgrau" ? rgb(...DUNKEL) : e.farbe === "rot" ? rgb(...ROT) : schwarz });
         }
       }
     }

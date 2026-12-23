@@ -1,6 +1,7 @@
 // Le paquet de la scène de banc (vite, dossier temporaire) et une page Chromium sans réseau.
 import { build } from "vite";
 import react from "@vitejs/plugin-react";
+import { workerOhneNetz } from "../../../../../../../scripts/lib/worker-ohne-netz.mjs";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
 export async function buehneBauen() {
   const aus = fs.mkdtempSync(path.join(os.tmpdir(), "p22b-"));
