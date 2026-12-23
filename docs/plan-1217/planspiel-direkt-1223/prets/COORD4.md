@@ -16,9 +16,12 @@ PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 6766d748f6e (base 3398
 2. véhicule en atelier : la liste se tait (`fahrzeugWarnung()` existe déjà) ;
 3. « Plan senden » part même si le véhicule est refusé ;
 4. « Gesendet an 0 von 2 » alors que les messages sont partis : risque de double envoi (`hand/handgriffe/plan.js`, absent de la version en service).
+5. une personne qui a déjà refusé cette même Schicht est proposée « bereit », replacée, et le plan part.
+Épreuves rouges rejouables : `geste-probe.mjs` (D1 à D7) et `botschaft-probe.mjs`, c4/direkt-abnahme2-1223.
 Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEBERNEHMEN corrige, C4-ABNAHME-2 rejoue.** La page de h96 peut sortir sans ce geste : clé éteinte, le bouton n'existe pas.
 
 **À faire chez les autres**
+- **VITESSE, gain d'un tiers prouvé (K2, c4/direkt-tempo-1223 @ f3d9a2bfd9f, même JSON avant et après)** : `bau` faisait 206 requêtes pour 83 différentes. **C2-PLAN-BILD (`bau`) et C2-PS-INTERIEURS-3 (`einzel`) : reprendre les fichiers nommés dans K2.md.** Banc de K4 : 5,2 à 6,0 s, puis 3,1 à 3,7 s, 8 Teile seulement, sans navigateur. Corrige aussi le bilan Wirtschaft figé toute la journée après la première lecture.
 - **C2-KONZEPT-RECHTE, C2-PS-INTERIEURS-3** : chez l'Einsatzleitung et le Teamleiter, la maison Verwaltung s'ouvre sans document à cause de leur droit ; D1 (`haeuser`) y dit « nicht gelesen », il faut « für dein Profil nicht sichtbar » (K4).
 - **Le même chiffre partout (K9, tableau dans K9.md)** : 8 chiffres sur 16 diffèrent d'un endroit à l'autre. À corriger : KW 53, le moteur annonce 4 Schichten, le Wochenplan 23 → C2-PLAN-MOTOR ; « Schichten qui ne vont pas » 7 contre 4, Nachweis expiré pas regardé → intérieurs W1 ; heures confirmées 360 au lieu de 397,5 et Schicht annulée comptée → C2-PLAN-STUNDE, C2-PS-INTERIEURS-3. Deux écarts ont peut-être une cause connue, K9 rejoue : 142,5 h prouvées (clé `fix:kette_ln_schirm_1223` éteinte) et 13 « ohne Fahrt » (banc `woche.mjs` faux).
 - **COORD2** : la Lage passe de 135 à 225 h offenes quand les dossiers des personnes sont lus (le nouveau `appstand` les lit). K9 vérifie ce que montre l'app elle-même.
@@ -51,7 +54,7 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 | N° | Fenêtre | Lot | État |
 |---|---|---|---|
 | 30 | K1 | Teile kommt, szenarien | PRÊT, réuni ; joue `kommt` et `szenarien` avec les vrais `haeuser` et `rest` |
-| 31 | K2 | LN et argent en direct | PRÊT, réuni ; reçoit la vitesse de la relecture (moins de 5 s) |
+| 31 | K2 | LN et argent en direct | PRÊT, réuni ; vitesse : un tiers gagné, mesure la chaîne entière dans un navigateur |
 | 32 | K3 | Ressources en direct | PRÊT, réuni ; Teile des autres avec un changement de ressource |
 | 33 | K4 | Documents en direct | PRÊT, réuni ; quinze profils et LN accepté joués ; Réserve R4 (Kommunikation, Verwaltung) |
 | 34 | K5 | Passation en direct | PRÊT, réuni ; R1 finie ; reprend la ligne 35 de K6 |
