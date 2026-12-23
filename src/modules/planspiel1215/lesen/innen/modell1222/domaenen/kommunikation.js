@@ -95,6 +95,15 @@ function anforderung(k, m) {
   });
 }
 
+/** Les relances retirées ce jour-là, parce qu'elles n'étaient plus nécessaires. Un nombre et un jour, jamais à qui. */
+const rueckzug = (k, z) => objekt({
+  id: `rueckzug:${z.tag.split(".").reverse().join("-")}`, art: "nachricht", name: `${mehrzahl(z.anzahl, "Erinnerung", "Erinnerungen")} zurückgezogen`, stufe: "erledigt", zustand: "ok",
+  grund: `Am ${z.tag}, nicht mehr nötig`, fuenf: { geplant: "Wer geantwortet hat, wird nicht mehr erinnert", getan: `Zurückgezogen am ${z.tag}` }, gesten: [],
+});
+/** Combien de temps un Tausch terminé reste visible. */
+export const TAUSCH_TAGE = 28;
+const juengst = (k, d) => { const n = tageBis(d, k.tag); return n != null && n <= TAUSCH_TAGE; };
+
 export function modell(ein = {}) {
   const k = kontext(ein), P = k.lies("post"), G = quelle(k.q, "meldungen");
   if (!G) k.fehlt("Erinnerungen");
@@ -110,6 +119,10 @@ export function modell(ein = {}) {
   for (const z of liste(k.lies("unbestaetigt"))) objekte.push(bestaetigung(k, z));
   const AN = antraegeModell({ ...ein, gelesen: { ...(istObj(ein.gelesen) ? ein.gelesen : {}), belege: { zeilen: [] } } });   // les demandes sans réponse finie, telles que dans leur bâtiment
   objekte.push(...AN.objekte.filter((o) => o.zustand !== "ok").map(({ tuer, ...o }) => { void tuer; return { ...o, stufe: o.stufe === "eintragen" ? "aufgabe" : "frage" }; }));
+  // l'histoire des échanges : un Tausch terminé reste quatre semaines dans la dernière pièce, avec ses dates
+  const erledigteTausche = new Set(liste(quelle(k.q, "antraege")).filter((a) => /tausch/i.test(txt(a.typ)) && juengst(k, a.umgesetztAm || (istObj(a.schichtRef) && a.schichtRef.datum) || a.createdAt)).map((a) => `antrag:${txt(a.id)}`));
+  objekte.push(...AN.objekte.filter((o) => o.zustand === "ok" && erledigteTausche.has(o.id)).map(({ tuer, ...o }) => { void tuer; return { ...o, stufe: "erledigt" }; }));
+  for (const z of liste(k.lies("rueckzug"))) if (z.anzahl > 0) objekte.push(rueckzug(k, z));
   for (const w of AN.nichtGelesen) k.fehlt(w);
   objekte.push(...belegObjekte(k, { neu: "ungelesen", pruefung: "aufgabe", fertig: "erledigt" }));
   return modellBauen(k, { frage: "Welche Nachricht wartet auf mich?", stufen: STUFEN, leer: "kommunikation", ausgang: AUSGANG, orte: INHALT_ORT, objekte });

@@ -159,7 +159,8 @@ describe("fix:planspiel_innen_kommunikation_lesen_1220", () => {
     expect(ESPION.sGet.mock.calls[0][0]).toBe("state:dispomsgs");
     expect(echt.nachrichten).toHaveLength(3);
     expect(echt.faeden).toHaveLength(2);
-    for (const n of ["sSet", "sSeriell", "sDel", "rpc"]) expect(ESPION[n], n).not.toHaveBeenCalled();
+    for (const n of ["sSet", "sSeriell", "sDel"]) expect(ESPION[n], n).not.toHaveBeenCalled();
+    for (const [n] of ESPION.rpc.mock.calls) expect(n).toBe("v2_erinnerungen_zurueckgezogen");   // la seule porte appelée est une lecture (STABLE) : les relances retirées, en totaux
     setVerlaufAkteur({ drole: "mitarbeiter", email: "ich@firma.test" });          // un Mitarbeiter n'a pas de profil de la Disposition : rien n'est lu
     ESPION.sGet.mockClear();
     expect((await innenQuellenJe("kommunikation", {}, { an: alleAn, rechte: ["msgs"], mod: { ANSICHTEN: ["msgs"] } })).nachrichten).toBeUndefined();

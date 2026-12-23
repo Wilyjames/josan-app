@@ -19,6 +19,7 @@ import { materialAusWeeks } from "./innenBauMaterial1220.js";
 import { schichtIdentitaet } from "./innenSchichtIdentitaet1222.js";   // C2-LUECKEN-A 1222 (concept 5.4)
 import { kwGrenzen, kwVon } from "../lesen/innen/kw.js";
 import { QUELLEN_F2B } from "../../zwillingRegler/leitstand/quellenF2b.js";
+import { uhrVon } from "../lesen/innen/modell1222/schichtZeit1223.js";
 import { isoTag } from "../lesen/innen/_innen.js";
 
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
@@ -28,30 +29,37 @@ const FREI = "Offene Stelle";   // la place vide ajoutée à une COPIE du jour :
 
 /** La semaine de l'app → les Einsätze réduits, la durée nette et le Soll de chaque Schicht. `P` = { weekEinsaetze, bestaetigungsStand,
  *  bestaetigungsTorLesen, sollNormalisieren } (portes des bancs). null si la semaine manque. */
-export function einsaetzeAus(woche, P, { ist = null, projekte = null } = {}) {
+export function einsaetzeAus(woche, P, { ist = null, projekte = null, durch = undefined } = {}) {
   if (!istObj(woche) || !Array.isArray(woche.blocks)) return null;
   const blocks = woche.blocks.map((b) => (istObj(b) ? { ...b, pers: [...(Array.isArray(b.pers) ? b.pers : []), { perDay: Array.from({ length: 7 }, () => ({ gemeldet: FREI })) }] } : b));
-  const netto = {}, soll = {}, einsaetze = [], abruf = {}, aktiv = Array.isArray(projekte) && P.aktiveProjekte ? P.aktiveProjekte(projekte) : null;
-  let durchGelesen = false;
+  const netto = {}, soll = {}, fehlen = {}, einsaetze = [], abruf = {}, aktiv = Array.isArray(projekte) && P.aktiveProjekte ? P.aktiveProjekte(projekte) : null;
+  /* 23.12. : l'état lu par host/innenW1Lesen1222.js (la liste de l'écran Durchführung). Avant, il dépendait d'un écran ouvert plus tôt dans la même session. */
+  const montag = isoTag(woche.monday), dj = Array.isArray(durch) ? new Map(durch.filter((x) => x.montag === montag).map((x) => [`${x.bi}|${x.d}|${x.pi}`, x.st])) : null;
+  let durchGelesen = !!dj;
   for (const e of P.weekEinsaetze({ ...woche, blocks })) {
     const k = `${e.block}-${e.tag}`;
-    if (e.konstatOffen === true || e.durchgefuehrt === true) durchGelesen = true;
+    if (durch === undefined && (e.konstatOffen === true || e.durchgefuehrt === true)) durchGelesen = true;
+    const dst = dj ? dj.get(`${e.block}|${e.tag}|${e.pi}`) || "offen" : null;
     if (e.name === FREI) { if (Number(e.net) > 0) netto[k] = Number(e.net); continue; }
     const nein = !!(e.wirk && e.wirk.label === "Nicht durchgeführt");
     einsaetze.push({ kasten: e.block, tag: e.tag, maId: e.maId || null, name: e.name, funktion: e.funktion || null, bestaetigt: P.bestaetigungsStand({ ...e, monday: woche.monday }),
-      durch: e.durchgefuehrt === true ? "ja" : nein ? "nein" : e.konstatOffen === true ? "offen" : NG, lnHaken: e.ln === true, frei: ist ? !!(ist[e.id] && ist[e.id].st === "ok") : null });
+      durch: dst ? { durchgefuehrt: "ja", nicht_durchgefuehrt: "nein" }[dst] || "offen" : durch === null ? NG : e.durchgefuehrt === true ? "ja" : nein ? "nein" : e.konstatOffen === true ? "offen" : NG, lnHaken: e.ln === true, frei: ist ? !!(ist[e.id] && ist[e.id].st === "ok") : null });
     if (aktiv && abruf[k] == null) { const p = aktiv.find((x) => { try { return P.gehoertZuProjekt(x, e); } catch { return false; } }), tag = p ? P.tagIso(woche.monday, e.tag) : null, h = tag ? P.bilanzStunden(p, tag, tag) : null; abruf[k] = h == null ? "ohne" : h > 0 ? "ja" : "offen"; }
   }
   woche.blocks.forEach((b, bi) => {
-    const s = istObj(b) ? P.sollNormalisieren(b.soll) : null; if (!s) return;
-    const n = s.reduce((a, x) => a + x.anzahl, 0);
-    for (let d = 0; d < 7; d++) soll[`${bi}-${d}`] = n;
+    if (!istObj(b)) return;
+    const s = P.sollNormalisieren(b.soll), n = s ? s.reduce((a, x) => a + x.anzahl, 0) : 0;
+    for (let d = 0; d < 7; d++) {   // une ligne avec Funktion et sans nom est une place demandée (« Posten offen » du Wochenplan)
+      const da = einsaetze.filter((e) => e.kasten === bi && e.tag === d).length, l = P.postenOffen ? P.postenOffen(b, d) : null, m = n || (l && l.length ? da + l.reduce((a, x) => a + x.fehlt, 0) : 0);
+      if (m) soll[`${bi}-${d}`] = m;
+      if (l) fehlen[`${bi}-${d}`] = l;   // la règle de l'écran, fonction par fonction : deux personnes d'une autre Funktion ne remplissent pas la place
+    }
   });
-  return { ...(aktiv ? { abruf } : {}), einsaetze, nettoJeSchicht: netto, soll, bestaetigungGelesen: !!P.bestaetigungsTorLesen(), durchfuehrungGelesen: durchGelesen };
+  return { ...(aktiv ? { abruf } : {}), einsaetze, nettoJeSchicht: netto, soll, fehlen, bestaetigungGelesen: !!P.bestaetigungsTorLesen(), durchfuehrungGelesen: durchGelesen };
 }
 
-export const REGELN = () => Promise.all([import("../../../lib/woche.js"), import("../../../lib/sollBesetzung.js"), import("../../zwillingRegler/leitstand/lvAbrufe.js"), import("../../projekte/logic.js"), import("../../../lib/dates.js")])
-  .then(([W, S, L, J, D]) => ({ aktiveProjekte: L.aktiveProjekte, bilanzStunden: L.bilanzStunden, gehoertZuProjekt: J.gehoertZuProjekt, tagIso: (m, i) => { const d = D.dayDate(m, i); return d ? D.isoDay(d) : null; }, weekEinsaetze: W.weekEinsaetze, bestaetigungsStand: W.bestaetigungsStand, bestaetigungsTorLesen: W.bestaetigungsTorLesen, sollNormalisieren: S.sollNormalisieren }));
+export const REGELN = () => Promise.all([import("../../../lib/woche.js"), import("../../../lib/sollBesetzung.js"), import("../../zwillingRegler/leitstand/lvAbrufe.js"), import("../../projekte/logic.js"), import("../../../lib/dates.js"), import("../lesen/innen/modell1222/domaenen/_w1.js")])
+  .then(([W, S, L, J, D, W1]) => ({ postenOffen: W1.postenOffen, aktiveProjekte: L.aktiveProjekte, bilanzStunden: L.bilanzStunden, gehoertZuProjekt: J.gehoertZuProjekt, tagIso: (m, i) => { const d = D.dayDate(m, i); return d ? D.isoDay(d) : null; }, weekEinsaetze: W.weekEinsaetze, bestaetigungsStand: W.bestaetigungsStand, bestaetigungsTorLesen: W.bestaetigungsTorLesen, sollNormalisieren: S.sollNormalisieren }));
 
 /** Le statut de Freigabe et les projets, comme la Kette der Stunde les lit ; seulement ce que ce profil ouvre, réduit aussitôt. */
 async function freigabeLesen(rechte) {
@@ -62,22 +70,30 @@ async function freigabeLesen(rechte) {
   return { ist: nurFreigabeStatus(ist), projekte: Array.isArray(projekte) ? projekte : null };
 }
 
+/** L'état de la Durchführung (jamais le motif), par la lecture que les autres maisons ont déjà ; sans l'écran : undefined, la règle d'hier. */
+async function durchfuehrungLesen(q, rechte) {
+  if (!Array.isArray(rechte) || !rechte.includes("durchfuehrung") || !Array.isArray(q.weeks)) return undefined;
+  const v = await (await import("./innenW1Lesen1222.js")).W1_LESEN.durchfuehrung(q);
+  return Array.isArray(v) ? v : null;
+}
+
 /** Toutes les lectures, puis le modèle. `jeLaden`, `sperrenLaden`, `regeln` : les portes des bancs. null = rien de lisible (la vue d'hier). */
-export async function einsatzModellLesen(basis, { profil = null, heute = null, kw = null, rechte = null, an, jeLaden = innenQuellenJe, sperrenLaden = innenSperren1220, regeln = REGELN, freigabe = freigabeLesen } = {}) {
+export async function einsatzModellLesen(basis, { profil = null, heute = null, kw = null, rechte = null, an, jeLaden = innenQuellenJe, sperrenLaden = innenSperren1220, regeln = REGELN, freigabe = freigabeLesen, durchLesen = durchfuehrungLesen, uhr = uhrVon(heute) } = {}) {
   const q = istObj(basis) ? basis : {};
   const je = async (domaene, ansichten) => { try { const r = await jeLaden(domaene, q, { mod: { ANSICHTEN: ansichten }, rechte, an, profil }); return istObj(r) ? r : {}; } catch { return {}; } };
-  const [sp, fu, fg, un, kr, P, FR] = await Promise.all([
+  const [sp, fu, fg, un, kr, P, FR, durch] = await Promise.all([
     Promise.resolve().then(() => sperrenLaden("wochenplan", q, { an, rechte })).catch(() => q),
     je("fuhrpark", ["fzliste", "fzzuord"]), je("fahrgemeinschaft", ["fahrgemeinschaft"]), je("unterkunft", ["unterkunft"]), je("kraftstoff", ["fuel"]),
     Promise.resolve().then(regeln).catch(() => null), Promise.resolve().then(() => freigabe(rechte)).catch(() => ({})),
+    Promise.resolve().then(() => durchLesen(q, rechte)).catch(() => null),
   ]);
   const g = kwGrenzen(kw || (heute ? kwVon(heute) : null));
   const woche = g && Array.isArray(q.weeks) ? q.weeks.find((w) => { const m = istObj(w) ? isoTag(w.monday) : null; return !!m && m >= g.von && m <= g.bis; }) || null : null;
-  let E; try { E = P ? einsaetzeAus(woche, P, FR || {}) : null; } catch { E = null; }
+  let E; try { E = P ? einsaetzeAus(woche, P, { ...(FR || {}), durch }) : null; } catch { E = null; }
   if (woche && !E) return null;   // les règles de l'app n'ont pas répondu : jamais une semaine « vide » à la place
   let mat; try { mat = materialAusWeeks(q.weeks, { baustellen: q.baustellen }); } catch { mat = null; }
   const identitaet = await schichtIdentitaet(woche, { weeks: q.weeks, projekte: q.projekteZeichen, rechte });
   const U = istObj(fu.uebersicht) ? fu.uebersicht : null;
   return einsatzModell({ weeks: q.weeks, mitarbeiter: q.mitarbeiter, baustellen: q.baustellen, lnState: q.lnState, ...(E || {}), diagnose: diagnoseZahl(q.diagnose), identitaet, sperren: sp && sp.sperren, fahrzeuge: U && U.fahrzeuge, zuordnungen: U && U.zuordnungen,
-    fahrgemeinschaften: fg.fahrgemeinschaften, vorschlaege: fg.vorschlaege, unterkuenfte: un.unterkuenfte, tankanfragen: tankanfragenFlach(kr.leitstand), material: mat && mat.material }, { profil, heute, kw, rechte });
+    fahrgemeinschaften: fg.fahrgemeinschaften, vorschlaege: fg.vorschlaege, unterkuenfte: un.unterkuenfte, tankanfragen: tankanfragenFlach(kr.leitstand), material: mat && mat.material }, { profil, heute, uhr, kw, rechte });
 }

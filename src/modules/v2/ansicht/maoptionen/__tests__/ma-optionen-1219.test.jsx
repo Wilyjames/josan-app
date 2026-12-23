@@ -167,6 +167,10 @@ describe("concept 10.5 · ④ gardes", () => {
     const HAND_ERST = HAND_APP.auf.replace("wocheFertig:props.wocheFertig,", "");
     const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = git("show", `${rev}:${A}`).replace(HAND_ERST, () => HAND_APP.auf);
       return ohneReiterEmoji(t.includes(PARCOURS_KOMPLEMENTE[A][0][0]) ? vorParcours(A, t) : t, A); };
+    // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.
+    const MA_OFFEN = [[" offen={{ liste, gelesen }} /> : null;", " /> : null;"],
+      [" ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN", ""]];
+    const maOhne = (rev) => MA_OFFEN.reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`));
     for (const c of fenster) {
       const eltern = git("rev-list", "--parents", "-n", "1", c).trim().split(" ").slice(1);
       // règle STRICTE (D5) : tout commit non-fusion de la fenêtre qui touche ces fichiers, sur la ligne principale OU apporté par le côté
@@ -174,8 +178,8 @@ describe("concept 10.5 · ④ gardes", () => {
       // MaHeute.jsx / App.jsx par un commit latéral est donc NON PROUVÉ aussi.
       // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12) : SEULE exemption nommée — un commit dont l'écart sur App.jsx n'est que
       // les compléments de la liste fermée (c2-reiter-emoji-1222/_komplemente.js ; sinon l'aide lève) et qui laisse MaHeute.jsx intact.
-      const nurReiter = (x) => { try { const A = "src/legacy/App.jsx"; return git("diff", "--name-only", x[0], c, "--", "src/modules/ma-design/MaHeute.jsx").trim() === ""
-        && ohneBekannt(c) === ohneBekannt(x[0]) && git("show", `${c}:${A}`) !== git("show", `${x[0]}:${A}`); } catch { return false; } };
+      const nurReiter = (x) => { try { const A = "src/legacy/App.jsx"; return maOhne(c) === maOhne(x[0])
+        && ohneBekannt(c) === ohneBekannt(x[0]); } catch { return false; } };
       if (eltern.length === 1 && nurReiter(eltern)) continue;
       if (eltern.length === 1) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche MaHeute.jsx / App.jsx : ligne inattribuable`);
       if (eltern.length > 2) throw new Error(`NON PROUVÉ : la fusion ${c} a ${eltern.length} parents (pas de cas attendu)`);

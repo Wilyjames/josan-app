@@ -3,6 +3,7 @@
 //  Script d'origine : bauer/welt-bauen.py. Même forme, mêmes règles ; les identifiants de l'app deviennent p000…, f00…, a00…, z00… dans le même
 //  ordre (à égalité, le moteur choisit donc comme l'app). La page retrouve les personnes par `p` (index de D1.ma) et les véhicules par `f` (D1.o).
 // ============================================================
+import { fuerKern } from '../kosten/kostenWelt.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 const klein = (x) => String(x == null ? '' : x).replace(/\s+/g, ' ').trim().toLowerCase()
 const nr = (v, n) => String(n).padStart(v, '0')
@@ -68,7 +69,7 @@ export function vertraege(projekte, karten) {
 
 /**
  * @param roh   { welt, namen: { id → nom }, fremd, schein, mehrdeutig, nichtGelesen }
- * @param o     { heute, jetzt (minute), wk, haeuser (D1), kennung (KENNUNG), stamm: [{ id }] dans l'ordre de D1.ma, anfragen, tarif, projekte, karten, faelle(k) }
+ * @param o     { heute, jetzt (minute), wk, haeuser (D1), kennung (KENNUNG), stamm: [{ id }] dans l'ordre de D1.ma, anfragen, tarif, projekte, karten, kosten (KOSTENWELT), faelle(k) }
  */
 export function kernWelt(roh, o) {
   const k = kennungen(roh), H = o.haeuser, maId = new Map(L(o.stamm).map((m, i) => [String(m.id), i])), maN = new Map(L(H.ma).map((m, i) => [klein(m.n), i])), bsNr = new Map(L(H.bs).map((b, i) => [klein(b.n), i]))
@@ -77,5 +78,7 @@ export function kernWelt(roh, o) {
   const eo = {}
   for (const e of roh.welt.engagements) { const m = String(e.engagementId).startsWith(o.wk + '|') ? /\|(\d+)\|(\d+)$/.exec(e.engagementId) : null; if (!m) continue; const i = inHaus(`schicht:${m[1]}-${m[2]}`, 'einsatzleitung'); if (i != null) eo[e.engagementId] = i }
   const um = umbenennen({ welt: roh.welt, fremd: L(roh.fremd), schein: roh.schein || {}, mehrdeutig: L(roh.mehrdeutig), nichtGelesen: L(roh.nichtGelesen) }, k)
-  return { heute: o.heute, jetzt: o.jetzt, wk: o.wk, ...um, p: k.pers.map(maI), f: k.fz.map((id) => inHaus('fahrzeug:' + id, 'fuhrpark') ?? -1), eo, km: entfernungen(o.anfragen, k, bsNr), tarif: o.tarif, faelle: o.faelle ? o.faelle(k) : {}, ...vertraege(o.projekte, o.karten) }
+  return { heute: o.heute, jetzt: o.jetzt, wk: o.wk, ...um, p: k.pers.map(maI), f: k.fz.map((id) => inHaus('fahrzeug:' + id, 'fuhrpark') ?? -1), eo, km: entfernungen(o.anfragen, k, bsNr), tarif: o.tarif, faelle: o.faelle ? o.faelle(k) : {}, ...vertraege(o.projekte, o.karten),
+    // le Teil « kosten », quand il est passé : mêmes blocs km, tarif, vertrag, huellen, plus kmMatrix, nacht, vergleich, geldSicht, geldFehlt, ohneOrt
+    ...(o.kosten ? fuerKern(o.kosten, { person: (id) => k.P.get(String(id)) ?? null, ort: (name) => bsNr.get(klein(name)) ?? null }) : {}) }
 }
