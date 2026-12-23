@@ -1,3 +1,15 @@
+# C4-ABNAHME-2 · Klare Sätze, suite @ 0a140bc6686 : **PAS BON** (23.12., 22:40)
+
+Lu sur e4c588a549c et 0a140bc6686 avec la vraie fonction `verlaufForm` et des lignes inventées ; **pas rejoué dans l'app montée**. Bancs Verlauf et klare Sätze : 283 verts.
+1. **Trois gestes d'une personne disparaissent** avec les lignes de machine (`NUR_TECHNIK`), et l'app n'écrit aucune autre ligne pour eux :
+   - « Akte anlegen » (Wochenplan et LN) → `akten_register_gesetzt`, avec l'auteur et le numéro de l'Akte (`projekte/repository.js`, `konsolidieren`) ;
+   - un document rattaché à la main dans le Datencenter → `dokumentregister_zeiger_gesetzt`, `details.herkunft = "hand"` (`datencenter/planAusfuehrung.js`) ;
+   - la feuille PDF d'une Projektierung déposée → `dokumentregister_angelegt` / `_ergaenzt`, `details.modul` (`projektierung/ablage.js`).
+   La machine se reconnaît : `herkunft: "vorschlag"`, ou la ligne groupée `_saat`.
+2. **Une fausse Baustelle revient** : une copie de jour crée une Baustelle au dernier rang, on l'annule, puis une autre Baustelle prend ce même rang. Les lignes d'avant disent alors le nom de la nouvelle. Une Baustelle posée au rang N ne change pas les rangs plus petits, mais les lignes plus vieilles au rang N ou plus haut ne valent plus.
+
+Bon : nom juste avant et après un ajout à la fin ; copie au milieu → « Baustelle steht nicht im Verlauf » ; une ligne, un événement ; les cinq mots neufs des gestes et « bestätigt », « beendet » restent.
+
 # C4-ABNAHME-2 · Klare Sätze, 2e relecture : **BON** (23.12., 21:45)
 
 App `c4/klare-saetze-h97b-1223` @ **8f4bc6d3b60** (eea138c074e relu aussi), page = `C4-KLARE-SAETZE.patch` du bus d72a335040d, moteur bâti depuis l'app (identique sur les deux têtes). Monde inventé, app montée.
