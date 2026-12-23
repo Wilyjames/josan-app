@@ -1,5 +1,28 @@
 # C2-VITESSE (ligne 2) : l'hôte, le Planspiel en direct dans l'app
 
+**PRÊT pour h96c · deux vagues (`direkt/wellen.js`) · c2/direkt-host-1223 @ 4f80746ef43 · posé sur c8df5beecde**
+Un changement de l'app se voit en moins de 5 s : 40 passages sur 40, le pire à 4,8 s. Le reste suit ; d'ici là il garde l'ancienne valeur et dit « wird nachgerechnet ».
+
+| Pire de 4 passages, du geste à l'écran | avant (95cbba9b7a7) 1440 / 390 | vague 1, 1440 / 390 | page complète, 1440 / 390 |
+|---|---|---|---|
+| Absage | 8,2 / 7,8 s | 3,9 / 4,0 s | 15,6 / 15,4 s |
+| Schicht | 9,3 / 8,4 s | 4,3 / 4,2 s | 21,4 / 20,9 s |
+| Fahrzeug | 8,1 / 6,4 s | 2,9 / 3,3 s | 14,7 / 14,8 s |
+| Abwesenheit | 14,8 / 13,5 s | 4,8 / 4,8 s | 22,6 / 25,1 s |
+| Freigabe | 11,9 / 12,6 s | 4,1 / 3,6 s | 25,5 / 26,8 s |
+
+Série faite sur 46a6c60f61f (base 95cbba9b7a7) ; après la fusion de h96c, un seul passage à 390 : 2,6 à 3,8 s. Changement pendant une vague en cours (1440) : 4,3 s au pire.
+- **La page complète arrive parfois plus tard qu'avant** (Schicht à 390 : 20,9 s au lieu de 8,4 s) : la vague passe devant, et avec plusieurs absences les moteurs cherchent longtemps.
+- Vague 1 : plan, cas, sept gares, maisons touchées, personnes et chantiers touchés. Si la recherche du meilleur plan a pris plus de 250 ms la dernière fois, elle passe en vague 2 et « Fälle » est annoncé. Une source tombée, ou un Teil en échec : la vague ne montre rien, le passage entier le dit.
+- **État final contre lecture entière** : pas identique. Restent des faits écrits par l'app entre-temps (signaux, journal, ordres) et des valeurs qui suivent l'horloge. La production sans ce lot montre le même genre d'écarts.
+- Ouverture (C2-PLAN-BILD) : sa première moitié ne sert jamais de base à une vague.
+- Tests : planspielFassung 918/918 (UTC), avec le noyau v2 971/971 (Berlin) ; banc de l'hôte vert à 390 et 1440, et avec l'Administrator à 1440 ; `pruefen-direkt.mjs` 121/121 à 1440 avant la fusion de h96c, pas rejoué depuis ni à 390.
+- **Hôte et page vont ensemble** : page rebâtie depuis `seite/` (`direkt-kern.js`, `teile/e1-direkt.js`, `stil-direkt.css` changés). Touchés aussi : `v2/kern/zeit.js` et `verdikt.js`, un résultat déjà calculé est gardé, mêmes valeurs.
+- Pas mesuré : vraie base, vrai temps réel, vrai téléphone.
+
+Rejouer : `scripts/planspiel-fassung/wellen.mjs --breite 390 --mal 4 [--mitten] [--gleich] [--speicher] [--teile]`.
+
+
 **PRÊT pour h96b · mémoire de la page · c2/direkt-speicher-1223 @ 9abcf9925ac · un seul commit sur a1829afc77b (h96 en production)**
 Cause : à chaque échange de lecture, l'ancienne vue passait à la nouvelle page comme objet vivant, donc chaque ancienne page restait en mémoire, avec celle d'avant. Correctif : une copie faite dans la nouvelle page (`seite/buehne-direkt.js`, `tausche`), déjà sur le bus. Fichiers livrés : `buehne-0dc94fc3.js` à la place de `buehne-48d7faec.js`, et son nom dans `direkt.html`. Rien d'autre.
 
