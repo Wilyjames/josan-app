@@ -914,7 +914,7 @@
      "porte": "rueckRepository.erfassen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1051,7 +1051,7 @@
      "porte": "rueckRepository.erfassen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -1279,7 +1279,7 @@
      "porte": "rueckRepository.erinnern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1419,7 +1419,7 @@
      "porte": "rueckRepository.erinnern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -1607,6 +1607,12 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "planungs_fall_entschieden"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -1614,15 +1620,15 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "MISSING REASON"
+    "MISSING REASON",
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
      "porte": "rueckRepository.fallErledigt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1658,20 +1664,21 @@
     },
     {
      "porte": "rueckRepository.fallErledigt",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:971",
-     "erwartung": "le Gate Sweep dit NOTIFICATION gruen, mais FAKTEN n'a pas de `glocke` pour cette porte : à compléter (voir bericht.glockeManquante)",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "rueckRepository.fallErledigt",
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : clore un cas sans motif passe, aucun champ de motif ne retient le geste"
+    },
+    {
+     "porte": "rueckRepository.fallErledigt",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : aucun avis ne part ; les cloches de l'Einsatzleitung, du Teamleiter et de l'homme concerné restent sans avis de la clôture du cas"
     }
    ],
    "deckt": [
@@ -1679,8 +1686,8 @@
     "kontrolle:rueckRepository.fallErledigt|DOUBLE CLICK",
     "kontrolle:rueckRepository.fallErledigt|IDEMPOTENCE",
     "kontrolle:rueckRepository.fallErledigt|AUDIT",
-    "kontrolle:rueckRepository.fallErledigt|NOTIFICATION",
     "kontrolle:rueckRepository.fallErledigt|MISSING REASON",
+    "kontrolle:rueckRepository.fallErledigt|NOTIFICATION",
     "tor:rueckRepository.fallErledigt"
    ],
    "banc": {
@@ -1746,7 +1753,7 @@
      "porte": "rueckRepository.fallErledigt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -2016,7 +2023,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2130,7 +2137,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -18441,9 +18448,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:480)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:478)",
    "tor": "lohnKlaerungRepository.anlegen",
-   "torOrt": "src/modules/lohn/klaerung.js:480",
+   "torOrt": "src/modules/lohn/klaerung.js:478",
    "eingabe": {
     "name": "Mitarbeiter 5",
     "monat": "2026-11",
@@ -18481,7 +18488,7 @@
      "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:482",
+     "zeile": "src/modules/lohn/klaerung.js:480",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -18504,7 +18511,7 @@
     "anker": [
      "lohn-klaerung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:256 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-anlegen"
@@ -18519,9 +18526,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:480)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:478)",
    "tor": "lohnKlaerungRepository.anlegen",
-   "torOrt": "src/modules/lohn/klaerung.js:480",
+   "torOrt": "src/modules/lohn/klaerung.js:478",
    "eingabe": {
     "name": "Mitarbeiter 5",
     "monat": "2026-11",
@@ -18583,7 +18590,7 @@
      "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -18591,7 +18598,7 @@
      "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:498",
+     "zeile": "src/modules/lohn/klaerung.js:496",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -18601,7 +18608,7 @@
      "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:499",
+     "zeile": "src/modules/lohn/klaerung.js:497",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec les mêmes name, monat, schicht et grund, la porte reconnaît le cas encore ouvert et le rend : ni nouveau numéro, ni seconde ligne de Verlauf",
@@ -18611,7 +18618,7 @@
      "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:513",
+     "zeile": "src/modules/lohn/klaerung.js:511",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_angelegt",
@@ -18647,7 +18654,7 @@
     "anker": [
      "lohn-klaerung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:256 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-anlegen"
@@ -18665,9 +18672,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:480)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:478)",
    "tor": "lohnKlaerungRepository.anlegen",
-   "torOrt": "src/modules/lohn/klaerung.js:480",
+   "torOrt": "src/modules/lohn/klaerung.js:478",
    "eingabe": {
     "name": "Mitarbeiter 5",
     "monat": "2026-11",
@@ -18705,7 +18712,7 @@
      "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -18730,7 +18737,7 @@
     "anker": [
      "lohn-klaerung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:256 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-anlegen"
@@ -18755,9 +18762,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:480)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:478)",
    "tor": "lohnKlaerungRepository.anlegen",
-   "torOrt": "src/modules/lohn/klaerung.js:480",
+   "torOrt": "src/modules/lohn/klaerung.js:478",
    "eingabe": {
     "name": "Mitarbeiter 7",
     "monat": "2026-11",
@@ -18776,7 +18783,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:512"
+      "clefQuelle": "src/modules/lohn/klaerung.js:510"
      },
      {
       "was": "état final",
@@ -18806,14 +18813,14 @@
      "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:512",
+     "zeile": "src/modules/lohn/klaerung.js:510",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:512"
+      "clefQuelle": "src/modules/lohn/klaerung.js:510"
      },
      "endzustand": "les deux cas sont là, numérotés K-2026-11-001 et K-2026-11-002 : la porte relit la liste fraîche et calcule le numéro suivant sur elle, rien de perdu"
     }
@@ -18834,7 +18841,7 @@
     "anker": [
      "lohn-klaerung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:257 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:256 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-anlegen"
@@ -18852,9 +18859,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:576)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:574)",
    "tor": "lohnKlaerungRepository.antworten",
-   "torOrt": "src/modules/lohn/klaerung.js:576",
+   "torOrt": "src/modules/lohn/klaerung.js:574",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
     "antwort": "LAUF 4, essai : la Schicht a eu lieu, M05 était sur place",
@@ -18914,7 +18921,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -18922,7 +18929,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:581",
+     "zeile": "src/modules/lohn/klaerung.js:579",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -18937,7 +18944,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:579",
+     "zeile": "src/modules/lohn/klaerung.js:577",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un cas déjà répondu, la porte relit le statut (« Antwort erhalten ») et refuse : aucune seconde réponse, aucune seconde ligne de Verlauf, aucune seconde cloche",
@@ -18947,7 +18954,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:586",
+     "zeile": "src/modules/lohn/klaerung.js:584",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_beantwortet",
@@ -18957,7 +18964,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:587",
+     "zeile": "src/modules/lohn/klaerung.js:585",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -19010,9 +19017,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:576)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:574)",
    "tor": "lohnKlaerungRepository.antworten",
-   "torOrt": "src/modules/lohn/klaerung.js:576",
+   "torOrt": "src/modules/lohn/klaerung.js:574",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
     "antwort": "LAUF 4, essai : la Schicht a eu lieu, M05 était sur place",
@@ -19047,7 +19054,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Durchführung“ nicht schreiben",
@@ -19097,9 +19104,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:576)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:574)",
    "tor": "lohnKlaerungRepository.antworten",
-   "torOrt": "src/modules/lohn/klaerung.js:576",
+   "torOrt": "src/modules/lohn/klaerung.js:574",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
     "antwort": "second onglet : autre réponse",
@@ -19117,7 +19124,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:585"
+      "clefQuelle": "src/modules/lohn/klaerung.js:583"
      },
      {
       "was": "état final",
@@ -19147,7 +19154,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:585",
+     "zeile": "src/modules/lohn/klaerung.js:583",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Keine offene Frage zu diesem Fall",
@@ -19156,7 +19163,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:585"
+      "clefQuelle": "src/modules/lohn/klaerung.js:583"
      },
      "endzustand": "le cas porte la réponse du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut déjà « Antwort erhalten »"
     }
@@ -19195,9 +19202,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:522)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:520)",
    "tor": "lohnKlaerungRepository.fragen",
-   "torOrt": "src/modules/lohn/klaerung.js:522",
+   "torOrt": "src/modules/lohn/klaerung.js:520",
    "eingabe": {
     "id": "<id du cas ouvert par anlegen (K-2026-11-001)>",
     "frage": "LAUF 4, essai : la Schicht du 26.11. a-t-elle bien eu lieu ?",
@@ -19257,7 +19264,7 @@
      "porte": "lohnKlaerungRepository.fragen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -19265,7 +19272,7 @@
      "porte": "lohnKlaerungRepository.fragen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:527",
+     "zeile": "src/modules/lohn/klaerung.js:525",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -19275,7 +19282,7 @@
      "porte": "lohnKlaerungRepository.fragen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:525",
+     "zeile": "src/modules/lohn/klaerung.js:523",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un cas déjà au statut « Frage gesendet », la porte réécrit la question (frageTs rafraîchi), ajoute une seconde ligne de Verlauf et une seconde cloche sans id ; rien ne détecte la répétition",
@@ -19285,7 +19292,7 @@
      "porte": "lohnKlaerungRepository.fragen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:549",
+     "zeile": "src/modules/lohn/klaerung.js:547",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_gefragt",
@@ -19295,7 +19302,7 @@
      "porte": "lohnKlaerungRepository.fragen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:555",
+     "zeile": "src/modules/lohn/klaerung.js:553",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -19333,7 +19340,7 @@
     "anker": [
      "lohn-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:437 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:435 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-fragen"
@@ -19351,9 +19358,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:522)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:520)",
    "tor": "lohnKlaerungRepository.fragen",
-   "torOrt": "src/modules/lohn/klaerung.js:522",
+   "torOrt": "src/modules/lohn/klaerung.js:520",
    "eingabe": {
     "id": "<id du cas ouvert par anlegen (K-2026-11-001)>",
     "frage": "LAUF 4, essai : la Schicht du 26.11. a-t-elle bien eu lieu ?",
@@ -19388,7 +19395,7 @@
      "porte": "lohnKlaerungRepository.fragen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -19413,7 +19420,7 @@
     "anker": [
      "lohn-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:437 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:435 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-fragen"
@@ -19439,9 +19446,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:522)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:520)",
    "tor": "lohnKlaerungRepository.fragen",
-   "torOrt": "src/modules/lohn/klaerung.js:522",
+   "torOrt": "src/modules/lohn/klaerung.js:520",
    "eingabe": {
     "id": "<id du cas ouvert par anlegen (K-2026-11-001)>",
     "frage": "second onglet : question reformulée",
@@ -19457,7 +19464,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:548"
+      "clefQuelle": "src/modules/lohn/klaerung.js:546"
      },
      {
       "was": "état final",
@@ -19487,14 +19494,14 @@
      "porte": "lohnKlaerungRepository.fragen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:548",
+     "zeile": "src/modules/lohn/klaerung.js:546",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:548"
+      "clefQuelle": "src/modules/lohn/klaerung.js:546"
      },
      "endzustand": "le cas porte la question du second onglet (frage et frageTs remplacés) au statut « Frage gesendet » ; deux lignes lohnklaerung_gefragt et deux cloches restent, rien de plus perdu que l'ancienne formulation"
     }
@@ -19515,7 +19522,7 @@
     "anker": [
      "lohn-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:437 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:435 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-fragen"
@@ -19534,9 +19541,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:627)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:625)",
    "tor": "lohnKlaerungRepository.freigeben",
-   "torOrt": "src/modules/lohn/klaerung.js:627",
+   "torOrt": "src/modules/lohn/klaerung.js:625",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",
     "akteur": "Lohnbuchhaltung",
@@ -19596,7 +19603,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -19604,7 +19611,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:631",
+     "zeile": "src/modules/lohn/klaerung.js:629",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -19619,7 +19626,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:629",
+     "zeile": "src/modules/lohn/klaerung.js:627",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un cas déjà libéré, la porte relit le statut, qui n'est plus « geklärt », et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
@@ -19629,7 +19636,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:637",
+     "zeile": "src/modules/lohn/klaerung.js:635",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_freigegeben",
@@ -19639,7 +19646,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:408",
+     "zeile": "src/modules/lohn/klaerung.js:406",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -19677,7 +19684,7 @@
     "anker": [
      "lohn-klaerung-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:484 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:482 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigeben"
@@ -19692,9 +19699,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:627)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:625)",
    "tor": "lohnKlaerungRepository.freigeben",
-   "torOrt": "src/modules/lohn/klaerung.js:627",
+   "torOrt": "src/modules/lohn/klaerung.js:625",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",
     "akteur": "Qualitätsmanagement",
@@ -19728,7 +19735,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -19753,7 +19760,7 @@
     "anker": [
      "lohn-klaerung-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:484 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:482 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigeben"
@@ -19778,9 +19785,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:627)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:625)",
    "tor": "lohnKlaerungRepository.freigeben",
-   "torOrt": "src/modules/lohn/klaerung.js:627",
+   "torOrt": "src/modules/lohn/klaerung.js:625",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",
     "akteur": "Geschäftsführung",
@@ -19797,7 +19804,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:636"
+      "clefQuelle": "src/modules/lohn/klaerung.js:634"
      },
      {
       "was": "état final",
@@ -19827,7 +19834,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:636",
+     "zeile": "src/modules/lohn/klaerung.js:634",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Erst klären, dann freigeben",
@@ -19836,7 +19843,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:636"
+      "clefQuelle": "src/modules/lohn/klaerung.js:634"
      },
      "endzustand": "le cas est libéré une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut déjà « für Lohn freigegeben »"
     }
@@ -19857,7 +19864,7 @@
     "anker": [
      "lohn-klaerung-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:484 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:482 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigeben"
@@ -19875,9 +19882,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:597)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:595)",
    "tor": "lohnKlaerungRepository.geklaert",
-   "torOrt": "src/modules/lohn/klaerung.js:597",
+   "torOrt": "src/modules/lohn/klaerung.js:595",
    "eingabe": {
     "id": "<id du cas au statut « Antwort erhalten »>",
     "entscheidung": "LAUF 4, essai : Schicht bezahlt, Bestätigung nachgetragen",
@@ -19937,7 +19944,7 @@
      "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -19945,7 +19952,7 @@
      "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:602",
+     "zeile": "src/modules/lohn/klaerung.js:600",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -19955,7 +19962,7 @@
      "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:600",
+     "zeile": "src/modules/lohn/klaerung.js:598",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un cas déjà « geklärt », la porte réécrit la décision (geklaertTs rafraîchi) et ajoute une seconde ligne de Verlauf ; rien ne détecte la répétition",
@@ -19965,7 +19972,7 @@
      "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:621",
+     "zeile": "src/modules/lohn/klaerung.js:619",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_geklaert",
@@ -20011,7 +20018,7 @@
     "anker": [
      "lohn-klaerung-geklaert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-geklaert"
@@ -20026,9 +20033,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:597)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:595)",
    "tor": "lohnKlaerungRepository.geklaert",
-   "torOrt": "src/modules/lohn/klaerung.js:597",
+   "torOrt": "src/modules/lohn/klaerung.js:595",
    "eingabe": {
     "id": "<id du cas au statut « Antwort erhalten »>",
     "entscheidung": "LAUF 4, essai : Schicht bezahlt, Bestätigung nachgetragen",
@@ -20063,7 +20070,7 @@
      "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -20088,7 +20095,7 @@
     "anker": [
      "lohn-klaerung-geklaert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-geklaert"
@@ -20113,9 +20120,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:597)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:595)",
    "tor": "lohnKlaerungRepository.geklaert",
-   "torOrt": "src/modules/lohn/klaerung.js:597",
+   "torOrt": "src/modules/lohn/klaerung.js:595",
    "eingabe": {
     "id": "<id du cas au statut « Antwort erhalten »>",
     "entscheidung": "second onglet : décision reformulée",
@@ -20131,7 +20138,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:620"
+      "clefQuelle": "src/modules/lohn/klaerung.js:618"
      },
      {
       "was": "état final",
@@ -20161,14 +20168,14 @@
      "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:620",
+     "zeile": "src/modules/lohn/klaerung.js:618",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:620"
+      "clefQuelle": "src/modules/lohn/klaerung.js:618"
      },
      "endzustand": "le cas porte la décision du second onglet au statut « geklärt » ; deux lignes lohnklaerung_geklaert (la seconde de « geklärt » à « geklärt »)"
     }
@@ -20189,7 +20196,7 @@
     "anker": [
      "lohn-klaerung-geklaert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-geklaert"
@@ -20264,8 +20271,7 @@
     "AUDIT",
     "NOTIFICATION",
     "MISSING REASON",
-    "WRONG ACTOR",
-    "RÜCKWEG"
+    "WRONG ACTOR"
    ],
    "pruefungen": [
     {
@@ -20284,7 +20290,7 @@
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
-     "gelesen": "une seule confirmation, une seule ligne mehrleistung_bestaetigt, une seule cloche ml-best:<id> : le second appel relit le Nachtrag dans la file (sSeriell, l.137-139), le trouve déjà confirmé (l.141) et le rend sans écrire, sans trace ni cloche (l.146)"
+     "gelesen": "une seule confirmation, une seule ligne mehrleistung_bestaetigt, une seule cloche ml-best:<id> : le second appel relit le Nachtrag dans la file (sSeriell, l.118-120), le trouve déjà confirmé (l.122) et le rend sans écrire, sans trace ni cloche (l.127)"
     },
     {
      "porte": "nachtragTerrainRepository.mehrleistungBestaetigen",
@@ -20293,8 +20299,8 @@
      "zeile": "src/modules/projekte/nachtragTerrainRepository.js:139",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "gelesen": "rejouée sur le même Nachtrag, la porte trouve mehrleistungBestaetigt déjà posé et le rend tel quel (l.141, l.146) : la première main, le premier rôle et la première heure restent ; rien n'est réécrit",
-     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:141"
+     "gelesen": "rejouée sur le même Nachtrag, la porte trouve mehrleistungBestaetigt déjà posé et le rend tel quel (l.122, l.127) : la première main, le premier rôle et la première heure restent ; rien n'est réécrit",
+     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:122"
     },
     {
      "porte": "nachtragTerrainRepository.mehrleistungBestaetigen",
@@ -20304,7 +20310,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "mehrleistung_bestaetigt",
-     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:147"
+     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:128"
     },
     {
      "porte": "nachtragTerrainRepository.mehrleistungBestaetigen",
@@ -20324,7 +20330,7 @@
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "G0 : confirmer ne demande aucun motif ; la porte ne prend que l'id du Nachtrag, l'acteur et son rôle (l.134)"
+     "erwartung": "G0 : confirmer ne demande aucun motif ; la porte ne prend que l'id du Nachtrag, l'acteur et son rôle (l.115)"
     },
     {
      "porte": "nachtragTerrainRepository.mehrleistungBestaetigen",
@@ -20333,16 +20339,7 @@
      "grund": "W1",
      "bedeutung": "Keine Rechteprüfung vor dem Schreiben (weder darfSchreiben noch rolleFehler noch zugriffVerweigert)",
      "ergebnis": "ok",
-     "erwartung": "W1 contredit par la source : pruefen(wacheTerrain, \"mehrleistungBestaetigen\") (l.135) juge le droit AVANT toute lecture ; un profil réel sans « nachtrag » ni « nachtrag_nachweis » (p.ex. statistiker) est refusé par torWache(\"nachtrag_nachweis\") (l.27) : « Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Nachtrag-Nachweis & Mehrleistung (Einsatz)“ nicht schreiben » (src/lib/torwache.js:80) ; rien n'est écrit"
-    },
-    {
-     "porte": "nachtragTerrainRepository.mehrleistungBestaetigen",
-     "kontrolle": "RÜCKWEG",
-     "stand": "rot",
-     "grund": "R1",
-     "bedeutung": "Kein symmetrisches Tor in diesem Repository: was das Tor setzt, lässt sich nicht zurücknehmen",
-     "ergebnis": "ok",
-     "erwartung": "R1 : aucune porte ne retire une confirmation ; la règle du droit étroit la fige même : « Die Mehrleistung ist schon bestätigt » (src/modules/projekte/nachtragTerrain.js:153) refuse toute autre valeur de mehrleistungBestaetigt une fois posée"
+     "erwartung": "W1 contredit par la source : pruefen(wacheTerrain, \"mehrleistungBestaetigen\") (l.116) juge le droit AVANT toute lecture ; un profil réel sans « nachtrag » ni « nachtrag_nachweis » (p.ex. statistiker) est refusé par torWache(\"nachtrag_nachweis\") (l.27) : « Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Nachtrag-Nachweis & Mehrleistung (Einsatz)“ nicht schreiben » (src/lib/torwache.js:80) ; rien n'est écrit"
     }
    ],
    "deckt": [
@@ -20353,7 +20350,6 @@
     "kontrolle:nachtragTerrainRepository.mehrleistungBestaetigen|NOTIFICATION",
     "kontrolle:nachtragTerrainRepository.mehrleistungBestaetigen|MISSING REASON",
     "kontrolle:nachtragTerrainRepository.mehrleistungBestaetigen|WRONG ACTOR",
-    "kontrolle:nachtragTerrainRepository.mehrleistungBestaetigen|RÜCKWEG",
     "tor:nachtragTerrainRepository.mehrleistungBestaetigen"
    ],
    "banc": {
@@ -20362,7 +20358,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung : la confirmation de l'Einsatzleitung qu'une Mehrleistung reprise dans un Nachtrag a bien été faite : le champ mehrleistungBestaetigt { von, rolle, ts } du Nachtrag dans state:nachtraege (src/modules/projekte/nachtragTerrainRepository.js:142), posé une seule fois ; ni montant, ni statut, ni décision (nachtragTerrainRepository.mehrleistungBestaetigen), passage du geste",
+   "text": "Einsatzleitung : la confirmation de l'Einsatzleitung qu'une Mehrleistung reprise dans un Nachtrag a bien été faite : le champ mehrleistungBestaetigt { von, rolle, ts } du Nachtrag dans state:nachtraege (src/modules/projekte/nachtragTerrainRepository.js:123), posé une seule fois ; ni montant, ni statut, ni décision (nachtragTerrainRepository.mehrleistungBestaetigen), passage du geste",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -20405,7 +20401,7 @@
      },
      {
       "was": "état final",
-      "wert": "le Nachtrag garde la confirmation du premier onglet (von, rolle, ts) : le second, rejoué dans la file de state:nachtraege sur l'état frais (l.137-139), la trouve posée et rend sans écrire (l.141, l.146) ; une seule ligne mehrleistung_bestaetigt, une seule cloche"
+      "wert": "le Nachtrag garde la confirmation du premier onglet (von, rolle, ts) : le second, rejoué dans la file de state:nachtraege sur l'état frais (l.118-120), la trouve posée et rend sans écrire (l.122, l.127) ; une seule ligne mehrleistung_bestaetigt, une seule cloche"
      }
     ]
    },
@@ -20440,7 +20436,7 @@
       "motif": "Kollision: state:nachtraege",
       "clefQuelle": "src/modules/projekte/nachtragTerrainRepository.js:144"
      },
-     "endzustand": "le Nachtrag garde la confirmation du premier onglet (von, rolle, ts) : le second, rejoué dans la file de state:nachtraege sur l'état frais (l.137-139), la trouve posée et rend sans écrire (l.141, l.146) ; une seule ligne mehrleistung_bestaetigt, une seule cloche"
+     "endzustand": "le Nachtrag garde la confirmation du premier onglet (von, rolle, ts) : le second, rejoué dans la file de state:nachtraege sur l'état frais (l.118-120), la trouve posée et rend sans écrire (l.122, l.127) ; une seule ligne mehrleistung_bestaetigt, une seule cloche"
     }
    ],
    "deckt": [
@@ -24136,9 +24132,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:983)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:982)",
    "tor": "rueckRepository.abwesenheitAbgleichen",
-   "torOrt": "src/modules/bestaetigung/repository.js:983",
+   "torOrt": "src/modules/bestaetigung/repository.js:982",
    "eingabe": {
     "week": {
      "tag": "23.11-29.11.26",
@@ -24167,7 +24163,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -24261,7 +24257,7 @@
      "porte": "rueckRepository.erfassen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -24349,7 +24345,7 @@
      "porte": "rueckRepository.erinnern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -24434,7 +24430,7 @@
      "porte": "rueckRepository.fallErledigt",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -24514,7 +24510,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -24599,7 +24595,7 @@
      "porte": "rueckRepository.verwerfen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -24680,7 +24676,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -27248,7 +27244,7 @@
      "porte": "rueckRepository.verwerfen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27392,7 +27388,7 @@
      "porte": "rueckRepository.verwerfen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -27660,7 +27656,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27785,7 +27781,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1097",
+     "zeile": "src/modules/bestaetigung/repository.js:1096",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -33922,7 +33918,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -35252,9 +35248,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:706)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:704)",
    "tor": "lohnKlaerungRepository.fallVerwerfen",
-   "torOrt": "src/modules/lohn/klaerung.js:706",
+   "torOrt": "src/modules/lohn/klaerung.js:704",
    "eingabe": {
     "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "",
@@ -35290,7 +35286,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:709",
+     "zeile": "src/modules/lohn/klaerung.js:707",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -35313,7 +35309,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:507 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -35331,9 +35327,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:706)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:704)",
    "tor": "lohnKlaerungRepository.fallVerwerfen",
-   "torOrt": "src/modules/lohn/klaerung.js:706",
+   "torOrt": "src/modules/lohn/klaerung.js:704",
    "eingabe": {
     "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas ouvert sur le mauvais homme",
@@ -35401,7 +35397,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -35409,7 +35405,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:713",
+     "zeile": "src/modules/lohn/klaerung.js:711",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -35424,7 +35420,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:711",
+     "zeile": "src/modules/lohn/klaerung.js:709",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un cas déjà écarté, la porte relit le drapeau et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
@@ -35434,7 +35430,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:722",
+     "zeile": "src/modules/lohn/klaerung.js:720",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_verworfen",
@@ -35444,7 +35440,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:730",
+     "zeile": "src/modules/lohn/klaerung.js:728",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -35493,7 +35489,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:507 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -35517,9 +35513,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:706)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:704)",
    "tor": "lohnKlaerungRepository.fallVerwerfen",
-   "torOrt": "src/modules/lohn/klaerung.js:706",
+   "torOrt": "src/modules/lohn/klaerung.js:704",
    "eingabe": {
     "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas ouvert sur le mauvais homme",
@@ -35555,7 +35551,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -35580,7 +35576,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:507 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -35606,9 +35602,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:706)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:704)",
    "tor": "lohnKlaerungRepository.fallVerwerfen",
-   "torOrt": "src/modules/lohn/klaerung.js:706",
+   "torOrt": "src/modules/lohn/klaerung.js:704",
    "eingabe": {
     "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : second onglet, même cas",
@@ -35627,7 +35623,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:721"
+      "clefQuelle": "src/modules/lohn/klaerung.js:719"
      },
      {
       "was": "état final",
@@ -35657,7 +35653,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:721",
+     "zeile": "src/modules/lohn/klaerung.js:719",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist bereits verworfen",
@@ -35666,7 +35662,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:721"
+      "clefQuelle": "src/modules/lohn/klaerung.js:719"
      },
      "endzustand": "le cas est écarté une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le cas déjà écarté"
     }
@@ -35687,7 +35683,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:507 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -35706,9 +35702,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:646)",
    "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:648",
+   "torOrt": "src/modules/lohn/klaerung.js:646",
    "eingabe": {
     "id": "<id du cas au statut « für Lohn freigegeben »>",
     "grund": "",
@@ -35744,7 +35740,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:651",
+     "zeile": "src/modules/lohn/klaerung.js:649",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -35782,9 +35778,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:646)",
    "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:648",
+   "torOrt": "src/modules/lohn/klaerung.js:646",
    "eingabe": {
     "id": "<id du cas au statut « für Lohn freigegeben »>",
     "grund": "LAUF 4, essai : libération posée par erreur",
@@ -35845,7 +35841,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -35853,7 +35849,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:655",
+     "zeile": "src/modules/lohn/klaerung.js:653",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -35868,7 +35864,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:653",
+     "zeile": "src/modules/lohn/klaerung.js:651",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un cas déjà repris, la porte relit le statut (« geklärt ») et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
@@ -35878,7 +35874,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:665",
+     "zeile": "src/modules/lohn/klaerung.js:663",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_freigabe_zurueckgenommen",
@@ -35888,7 +35884,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:672",
+     "zeile": "src/modules/lohn/klaerung.js:670",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -35949,9 +35945,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:646)",
    "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:648",
+   "torOrt": "src/modules/lohn/klaerung.js:646",
    "eingabe": {
     "id": "<id du cas au statut « für Lohn freigegeben »>",
     "grund": "LAUF 4, essai : libération posée par erreur",
@@ -35987,7 +35983,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -36037,9 +36033,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:648)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:646)",
    "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:648",
+   "torOrt": "src/modules/lohn/klaerung.js:646",
    "eingabe": {
     "id": "<id du cas au statut « für Lohn freigegeben »>",
     "grund": "LAUF 4, essai : second onglet, même cas",
@@ -36058,7 +36054,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:664"
+      "clefQuelle": "src/modules/lohn/klaerung.js:662"
      },
      {
       "was": "état final",
@@ -36088,7 +36084,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:664",
+     "zeile": "src/modules/lohn/klaerung.js:662",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist nicht für Lohn freigegeben",
@@ -36097,7 +36093,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:664"
+      "clefQuelle": "src/modules/lohn/klaerung.js:662"
      },
      "endzustand": "le cas est repris une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le cas déjà « geklärt »"
     }
@@ -39160,7 +39156,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -39357,9 +39353,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:746)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:744)",
    "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:746",
+   "torOrt": "src/modules/lohn/klaerung.js:744",
    "eingabe": {
     "id": "<id d'un cas écarté par fallVerwerfen>",
     "grund": "",
@@ -39395,7 +39391,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:749",
+     "zeile": "src/modules/lohn/klaerung.js:747",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -39418,7 +39414,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:507 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -39433,9 +39429,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:746)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:744)",
    "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:746",
+   "torOrt": "src/modules/lohn/klaerung.js:744",
    "eingabe": {
     "id": "<id d'un cas écarté par fallVerwerfen>",
     "grund": "LAUF 4, essai : cas écarté par erreur",
@@ -39496,7 +39492,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -39504,7 +39500,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:753",
+     "zeile": "src/modules/lohn/klaerung.js:751",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -39519,7 +39515,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:751",
+     "zeile": "src/modules/lohn/klaerung.js:749",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un cas déjà repris, la porte relit le drapeau et refuse : aucune seconde ligne de Verlauf",
@@ -39529,7 +39525,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:760",
+     "zeile": "src/modules/lohn/klaerung.js:758",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_verwerfen_zurueckgenommen",
@@ -39575,7 +39571,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:507 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -39599,9 +39595,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:746)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:744)",
    "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:746",
+   "torOrt": "src/modules/lohn/klaerung.js:744",
    "eingabe": {
     "id": "<id d'un cas écarté par fallVerwerfen>",
     "grund": "LAUF 4, essai : cas écarté par erreur",
@@ -39637,7 +39633,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:770",
+     "zeile": "src/modules/lohn/klaerung.js:768",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -39662,7 +39658,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:507 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -39687,9 +39683,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:746)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:744)",
    "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:746",
+   "torOrt": "src/modules/lohn/klaerung.js:744",
    "eingabe": {
     "id": "<id d'un cas écarté par fallVerwerfen>",
     "grund": "LAUF 4, essai : second onglet, même cas",
@@ -39708,7 +39704,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:759"
+      "clefQuelle": "src/modules/lohn/klaerung.js:757"
      },
      {
       "was": "état final",
@@ -39738,7 +39734,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:759",
+     "zeile": "src/modules/lohn/klaerung.js:757",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist nicht verworfen",
@@ -39747,7 +39743,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:759"
+      "clefQuelle": "src/modules/lohn/klaerung.js:757"
      },
      "endzustand": "le cas est repris une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le cas déjà ouvert"
     }
@@ -39768,7 +39764,7 @@
     "anker": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:507 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -41901,9 +41897,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:576)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:574)",
    "tor": "lohnKlaerungRepository.antworten",
-   "torOrt": "src/modules/lohn/klaerung.js:576",
+   "torOrt": "src/modules/lohn/klaerung.js:574",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
     "antwort": "LAUF 4, essai : la Schicht a eu lieu, M05 était sur place",
@@ -41987,9 +41983,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:522)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:520)",
    "tor": "lohnKlaerungRepository.fragen",
-   "torOrt": "src/modules/lohn/klaerung.js:522",
+   "torOrt": "src/modules/lohn/klaerung.js:520",
    "eingabe": {
     "id": "<id du cas ouvert par anlegen (K-2026-11-001)>",
     "frage": "LAUF 4, essai : la Schicht du 26.11. a-t-elle bien eu lieu ?",
@@ -42044,7 +42040,7 @@
     "anker": [
      "lohn-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:437 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:435 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-fragen"
@@ -42073,9 +42069,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:627)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:625)",
    "tor": "lohnKlaerungRepository.freigeben",
-   "torOrt": "src/modules/lohn/klaerung.js:627",
+   "torOrt": "src/modules/lohn/klaerung.js:625",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",
     "akteur": "Lohnbuchhaltung",
@@ -42130,7 +42126,7 @@
     "anker": [
      "lohn-klaerung-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:484 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:482 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigeben"
@@ -43084,7 +43080,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -43418,7 +43414,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -44092,9 +44088,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:597)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:595)",
    "tor": "lohnKlaerungRepository.geklaert",
-   "torOrt": "src/modules/lohn/klaerung.js:597",
+   "torOrt": "src/modules/lohn/klaerung.js:595",
    "eingabe": {
     "id": "<id du cas au statut « Antwort erhalten »>",
     "entscheidung": "LAUF 4, essai : décision d'origine",
@@ -44142,7 +44138,7 @@
     "anker": [
      "lohn-klaerung-geklaert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/KlaerungTab.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-geklaert"

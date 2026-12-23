@@ -566,29 +566,24 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(e, `${d} : la phrase du refus a son bouton`).toMatch(/fuss=\{<Gesten><Knopf onClick=\{onZu\}>Schließen<\/Knopf><\/Gesten>\}><p>\{satz\}<\/p><\/Blatt>/);
       expect((e.match(/onCancel=/g) || []).length, `${d} : Échap ferme les deux`).toBe(2);
     }
-    //  23.12.2026 · la troisième « oreille » du Planspiel, le vrai Stopp par Bereich (clé planspiel:fassung_stopp_1223, AUS : non chargée).
-    //  Même raison que ses deux sœurs : la question doit passer DEVANT le cadre plein écran de la page, donc un <dialog> modal dans le
-    //  corps. Rien n'est écrit avant le « Ja » ; la croix, « Abbrechen » et Échap la ferment (sauf pendant l'écriture).
-    {
-      const st = readFileSync(join(RACINE, "modules", "planspielFassung", "stopp", "StoppEmpfang.jsx"), "utf8");
-      expect((st.match(/createPortal\(/g) || []).length, "StoppEmpfang.jsx : une seule feuille").toBe(1);
-      expect(st, "StoppEmpfang.jsx : le portail est un <dialog>").toMatch(/createPortal\(\s*<dialog ref=\{ref\} className="pfs-dialog"/);
-      expect(st, "StoppEmpfang.jsx : et il vise le corps").toMatch(/<\/dialog>, document\.body\)/);
-      expect(st, "StoppEmpfang.jsx : ouvert en modal, au-dessus du cadre").toContain("d.showModal()");
-      expect(st, "StoppEmpfang.jsx : la feuille a sa croix").toContain('unter="Aus dem Planspiel" onZu={zu}');
-      expect((st.match(/onCancel=/g) || []).length, "StoppEmpfang.jsx : Échap la ferme").toBe(1);
-    }
-    // 23.12.2026 (A2-TERRAIN lot 6, 23fbfe6486e) : la feuille du Bautagebuch, née dans la carte de Heute, passait DESSOUS. Un seul portail, vers la racine de
-    // l'app du Mitarbeiter (.maapp, le motif de Blatt.jsx) : elle garde ainsi les jetons de cette app ; sans racine, elle se rend sur place.
-    {
-      const bt = readFileSync(join(RACINE, "modules", "bautagebuch", "components", "BautagebuchEintrag.jsx"), "utf8");
-      expect((bt.match(/createPortal\(/g) || []).length, "BautagebuchEintrag.jsx : une seule feuille").toBe(1);
-      expect(bt, "BautagebuchEintrag.jsx : la racine est celle de l'app MA").toContain('document.querySelector(".maapp")');
-      expect(bt, "BautagebuchEintrag.jsx : sans racine, sur place").toContain("return wurzel ? createPortal(blatt, wurzel) : blatt;");
-    }
+    //  23.12.2026 (h96e) · la troisième oreille, le vrai Stopp d'un Bereich (planspiel:fassung_stopp_1223) : même cadre plein écran, même <dialog> dans le corps.
+    //  Une seule feuille : ses refus repartent à la page. Fermable par la croix, « Schließen » ou « Abbrechen », et Échap, sauf pendant l'écriture.
+    const stopp = readFileSync(join(RACINE, "modules", "planspielFassung", "stopp", "StoppEmpfang.jsx"), "utf8");
+    for (const [re, quoi] of [[/createPortal\(/g, "un seul appel"], [/createPortal\(\s*<dialog ref=\{ref\} className="pfs-dialog"/g, "le portail est un <dialog>"], [/<\/dialog>, document\.body\)/g, "il vise le corps"], [/d\.showModal\(\)/g, "ouvert en modal"], [/onCancel=/g, "Échap ferme"], [/<Blatt titel=[^>]*? unter="Aus dem Planspiel" onZu=\{zu\}/g, "la feuille a sa croix"], [/<Knopf onClick=\{zu\}>Schließen<\/Knopf>/g, "et son bouton"]]) expect((stopp.match(re) || []).length, `StoppEmpfang.jsx : ${quoi}`).toBe(1);
+    //  23.12.2026 (C2-ANTWORTEN) · la quatrième oreille, les réponses aux propositions du Zwilling (planspiel:fassung_antwort_1223) : même cadre plein écran,
+    //  même <dialog> dans le corps, une seule feuille, fermable par la croix, « Schließen » ou « Abbrechen », et Échap, sauf pendant l'écriture.
+    const antw = readFileSync(join(RACINE, "modules", "planspielFassung", "antwort", "AntwortEmpfang.jsx"), "utf8");
+    for (const [re, quoi] of [[/createPortal\(/g, "un seul appel"], [/createPortal\(\s*<dialog ref=\{ref\} className="pfa-dialog"/g, "le portail est un <dialog>"], [/<\/dialog>, document\.body\)/g, "il vise le corps"], [/d\.showModal\(\)/g, "ouvert en modal"], [/onCancel=/g, "Échap ferme"], [/<Blatt titel=[^>]*? unter="Aus dem Planspiel" onZu=\{zu\}/g, "la feuille a sa croix"], [/<Knopf onClick=\{zu\}>Schließen<\/Knopf>/g, "et son bouton"]]) expect((antw.match(re) || []).length, `AntwortEmpfang.jsx : ${quoi}`).toBe(1);
+    //  23.12.2026 (A2-TERRAIN lot 6, clé doku:bautagebuch) · la feuille du Bautagebuch s'ouvre depuis la carte de Heute et passait DESSOUS les
+    //  barres : même place que Blatt.jsx, la racine .maapp, jamais le corps ; sans racine, elle reste en place.
+    const bt = readFileSync(join(RACINE, "modules", "bautagebuch", "components", "BautagebuchEintrag.jsx"), "utf8");
+    expect((bt.match(/createPortal\(/g) || []).length, "BautagebuchEintrag.jsx : un seul appel").toBe(1);
+    expect(bt, "BautagebuchEintrag.jsx : la cible est la racine .maapp").toMatch(/document\.querySelector\("\.maapp"\);\s*return wurzel \? createPortal\(blatt, wurzel\) : blatt;/);
+    expect(bt, "BautagebuchEintrag.jsx : jamais le corps").not.toMatch(/document\.body/);
+    expect(bt, "BautagebuchEintrag.jsx : et il dit pourquoi").toContain("née dans la carte de Heute, elle passait dessous");
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
-        "modules/bautagebuch/components/BautagebuchEintrag.jsx", "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/planspiel1215/host/plan1222/bild/Plaetze.jsx", "modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx", "modules/planspiel1215/host/plan1222/ville-passation/teil.js", "modules/planspielFassung/geste/GesteEmpfang.jsx", "modules/planspielFassung/regeln/EinstellenEmpfang.jsx", "modules/planspielFassung/stopp/StoppEmpfang.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
+        "modules/bautagebuch/components/BautagebuchEintrag.jsx", "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/planspiel1215/host/plan1222/bild/Plaetze.jsx", "modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx", "modules/planspiel1215/host/plan1222/ville-passation/teil.js", "modules/planspielFassung/antwort/AntwortEmpfang.jsx", "modules/planspielFassung/geste/GesteEmpfang.jsx", "modules/planspielFassung/regeln/EinstellenEmpfang.jsx", "modules/planspielFassung/stopp/StoppEmpfang.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);

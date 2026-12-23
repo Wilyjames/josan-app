@@ -55,9 +55,15 @@ export function normFeld(feld,wert){
  *  Les empreintes à QUATRE champs (écrites avant que la fonction n'y entre)
  *  se comparent sans la fonction : ce qui n'a jamais été enregistré ne peut
  *  pas avoir changé. */
+// TEMPO 1223 : la même empreinte est comparée des centaines de fois (une par personne et par lecteur) — ses champs normalisés
+// d, b, t sont gardés par texte (fonction pure de l'empreinte) ; la fonction (f) dépend du catalogue : normalisée à chaque fois.
+const FP_MERK=new Map();
+const fpFelder=(v)=>{const k=String(v??"");let r=FP_MERK.get(k);if(r)return r;
+  r=fpAltAnkern(fpTeile(k));r[0]=normFeld("d",r[0]);r[2]=normFeld("b",r[2]);r[3]=normFeld("t",r[3]);
+  if(FP_MERK.size>=4000)FP_MERK.clear();FP_MERK.set(k,r);return r;};
 export function gleicherFingerprint(a,b){
-  const A=fpAltAnkern(fpTeile(a)),B=fpAltAnkern(fpTeile(b));
-  const gleich=(i,feld)=>normFeld(feld,A[i])===normFeld(feld,B[i]);
+  const A=fpFelder(a),B=fpFelder(b);
+  const gleich=(i,feld)=>feld==="f"?normFeld(feld,A[i])===normFeld(feld,B[i]):A[i]===B[i];
   if(!(gleich(0,"d")&&gleich(2,"b")&&gleich(3,"t")))return false; // 22.10.2026, ordre de Proprietaire (15 h 12, famille clause 553) : l'Uhrzeit (champ u, index 1) ne périme plus une confirmation — l'empreinte stockée la garde, la comparaison l'ignore.
   if(A.length<5||B.length<5)return true; // fonction inconnue d'un côté
   return gleich(4,"f");}

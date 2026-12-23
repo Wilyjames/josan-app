@@ -23,7 +23,7 @@
 //  Fonctions pures, testables sans React.
 // ============================================================
 import { tagNachweisbar, tagZaehltAlsBaustellentag } from "../../lib/tagMarken.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";

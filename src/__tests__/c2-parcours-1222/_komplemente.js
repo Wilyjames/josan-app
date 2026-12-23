@@ -103,11 +103,23 @@ export const MA3_PROFIL = Object.freeze([
   Object.freeze([" : \"Mit wem du fährst, wann und wo ihr euch trefft. Du kannst nicht mitfahren? Schreib der Disposition im Team.\"", ""]),
   Object.freeze(["Diese Seite erklären", "Ersteinrichtung ansehen (erste Anmeldung)"]),
 ]);
+// C2-SPERRE lot 1 (65c634ae928, ordre du Chef 23.12 : « sans la Sperre il ne doit y avoir aucun blocage », sans clé) : le Wochenplan dit « Nachweis abgelaufen »
+// en ambre, et rouge seulement si une Sperre activée ferme cette fonction. Prouvé par src/__tests__/c2-sperre-1223. Même règle qu'A1_APP.
+export const SPERRE_APP = Object.freeze([
+  Object.freeze(["nachweisMarke } from \"../modules/verwaltung/sperreFrage1223.js\"; import { p", "p"]),
+  Object.freeze(["te(),maFunktionen:vw.maFunktionen}),", "te()}),"]),
+  Object.freeze(["vw.maFunktionen,q", "q"]),
+  Object.freeze(["gth?tt(\"Nachweis abgelau", "gth?tt(\"Zert. abgelau"]),
+  Object.freeze(["(n)&&<span className=\"wchip amber\"", "(n)&&<span className=\"wchip red\""]),
+  Object.freeze(["amber\" data-anker=\"plan-nachweis-erinnerung\" title={nachweisMarke(exp,[]).titel}>{tt(\"Nachweis abgelaufen\")}</span>}{/* 23.12 : ce candidat a passé la porte — un rappel, jamais du rouge */", "red\" title={exp.join(\", \")}>{tt(\"⚠ Zert.\")}</span>"]),
+  Object.freeze(["(()=>{const nm=nmw?nachweisMarke(exp,tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,nmw,clean(pd.zweitfunktion),nachtEnde(bi,d)).gruende):null;return nm?<span className={\"wchip \"+nm.klasse} data-anker={nm.gesperrt?\"plan-nachweis-gesperrt\":\"plan-nachweis-erinnerung\"} title={nm.titel}>{tt(nm.wort)}</span>:null;})()/* 23.12 (ordre du Chef) : rouge seulement si une Sperre activée ferme CETTE fonction ce jour-là */", "exp.length>0&&<span className=\"wchip red\" title={exp.join(\", \")}>⚠ {tt(\"Zert. abgelaufen\")}</span>"]),
+]);
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
   Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
   Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
+  Object.freeze([", zwillingBlaseNachruecken } from \"../modules/einsatzsteuerung/zwillingBlase.js\"; import { kastenMerken, zwillingZellen } from \"../modules/einsatzsteuerung/zwillingAbschluss1223", " } from \"../modules/einsatzsteuerung/zwillingBlase"]),
   Object.freeze(["     verankerRef.current=weeks;setWi", "     setWi"]),
   Object.freeze(["    verankerRef.current=weeks;setWi(weeks.findIndex(x=>x.tag===t", "    setWi(weeks.findIndex(x=>x.tag===t"]),
   Object.freeze(["p} antraege={props.antraege}/>", "p}/>"]),
@@ -119,6 +131,7 @@ export const A1_APP = Object.freeze([
   Object.freeze([" role=\"status\">{nurLuecken&&!hasFilter?tt(\"Keine unvollständige Schicht in dieser Woche.\"):tt(\"Keine Schicht dieser Woche passt zu Suche und Filter.\")}", ">—"]),
   Object.freeze(["useBogenEscape([[\"wochenplan.soll-bogen\",sollBogen,setSollBogen],[\"wochenplan.schichten-bogen\",spurBogen,setSpurBogen],[\"kasten.uebertragen-bogen\",uebBogen,setUebBogen],[\"wochenplan.duplizieren-bogen\",dupBogen,setDupBogen]]); ", ""]),
   Object.freeze(["useBogenEscape([[\"kette.fenster\",ersatzKette,setErsatzKette],[\"plan.schicht-detail\",zDetail,setZDetail]]);", ""]),
+  Object.freeze(["useEffect(()=>{zwillingBlaseNachruecken(week);},[week]);", ""]),
   Object.freeze([",ohneWeg=[],luecken=neueLuecken();   /* A1 23.12 : ce qui manque, nommé (kostenLuecken1223.js) */", ";"]),
   Object.freeze(["{const wer=clean(pd.abgerechnet)||clean(pd.gemeldet);if(wer)luecken.satz.push(wer);return;}", "return;"]),
   Object.freeze(["else luecken.satz.push(m.name);", ""]),
@@ -134,6 +147,15 @@ export const A1_APP = Object.freeze([
   Object.freeze(["if(!soll&&!week.blocks.some((b,i)=>b&&b.soll&&(i===bogen.bi||(zl&&clean(b.zeile)===zl)))){setSollBogen(null);return;}   /* A1 23.12 : rien avant, rien après : ni écriture ni « entfernt » */", ""]),
   Object.freeze(["tp:\"\",ap:\"\",pnr:\"\",shareId:\"\",sap:\"\"});delete z", "tp:\"\",ap:\"\"});delete z"]),
   Object.freeze(["tp:\"\",ap:\"\",pnr:\"\",shareId:\"\",sap:\"\"});delete D", "tp:\"\",ap:\"\"});delete D"]),
+  Object.freeze(["String(n.an||\"\").startsWith(\"ma:\")&&", ""]),
+  Object.freeze([",ort:clean(b.titles&&b.titles[t2])||clean((b.titles||[]).find(Boolean))||\"\",tp:clean(D.tp)||\"\"", ""]),
+  Object.freeze(["const zellen=zwillingZellen(bl.seit,jetzt),post=[];bl.kaesten.forEach(b9=>{for(let t9=0;t9<7;t9++)if(bl.d==null||bl.d===t9)aendNotifiziert.current.delete(`${week.tag}:${b9}:${t9}`);}); /* 23.12 : ce que le Zwilling a retenu ne compte pas comme « déjà dit » */", "betroffen.forEach((ctx,id)=>{notificationsRepository.sende("]),
+  Object.freeze(["betroffen.forEach((ctx,id)=>{zellen.filter(z=>z.maId===id).forEach(z=>{const bz=(week.blocks[z.block]||{}).titles||[],ort9=clean(bz[z.tag])||ctx.baustelle,ziel9={wi,weekTag:week.tag,block:z.block,tag:z.tag},dd9=dayDate(week.monday,z.tag);post.push(notificationsRepository.sende(z.nurZeit?uhrzeitAenderungNotif(id,ort9,ziel9,z,{tagText:tt(DAYS[z.tag])+(dd9?\" \"+dateLabel(dd9):\"\")}):", "  schichtAenderungNotif(id,ctx.baustelle,{wi,weekTag:week.tag,block:ctx.block,tag:ctx.tag}))"]),
+  Object.freeze(["schichtAenderungNotif(id,ort9,ziel9)).then(()=>null,e=>{console.warn(\"[plan] zwilling fertig\",e);return id;}));}", ".catch(e=>console.warn(\"[plan] zwilling fertig\",e)"]),
+  Object.freeze(["Promise.all(post).then(rs=>{const offen=new Set(rs.filter(Boolean)).size;if(offen){toast(tt(\"Zwilling fertig\")+\" — \"+offen+\" \"+tt(\"Person(en) nicht erreicht: bitte selbst Bescheid geben\"),\"err\");return;}", ""]),
+  Object.freeze(["\"));});};", "\"));};"]),
+  Object.freeze(["const wo9=zwillingBlase&&(data.weeks||[]).find(x=>x&&x.tag===zwillingBlase.tag);if(wo9){toast(tt(\"Ein Zwilling läuft noch in\")+\" \"+weekLabel(wo9)+\" — \"+tt(\"dort zuerst fertig stellen\"),\"warn\");return;}", ""]),
+  Object.freeze([",kasten:kastenMerken(week,kaesten)", ""]),
   Object.freeze(["lk.length===1?tt(\"fehlt\"):", ""]),
   Object.freeze(["const uv=unvollstaendig(k,tk.luecken);", ""]),
   Object.freeze(["data-anker=\"kasten.tageskosten\" title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.betrag==null?z.text:euro(z.betrag)}${z.grund?\" — \"+z.grund:\"\"}`).concat(lueckenNamen(tk.luecken)", "title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?\" — \"+z.grund:\"\"}`"]),
@@ -167,6 +189,7 @@ export const A1_APP = Object.freeze([
   Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
   Object.freeze(["const abwC=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday}),SZ=useMemo(()=>schichtZahlen(week,(e)=>abwC(e)||(bestC.statusMap&&(bestC.statusMap.get(e.id)||{}).st===\"abgelehnt\")),[week,abwC,bestC.statusMap]);   /* A1 23.12 : les mêmes nombres que la Wochenbilanz */", ""]),
   Object.freeze(["import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
+  Object.freeze(["const wo9=zwillingBlase&&(data.weeks||[]).find(x=>x&&x.tag===zwillingBlase.tag);if(wo9){toast(tt(\"Ein Zwilling läuft noch in der Woche\")+\" \"+weekLabel(wo9)+\" — \"+tt(\"dort zuerst fertig stellen\"),\"warn\");return;}", ""]),
   Object.freeze(["import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
   Object.freeze(["data-anker=\"kasten.tageskosten\" title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?\" — \"+z.grund:\"\"}`).concat(lueckenNamen(tk.luecken)", "title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?\" — \"+z.grund:\"\"}`"]),
   Object.freeze(["import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
@@ -197,7 +220,8 @@ export const A5_APP = Object.freeze([
   Object.freeze(["onOpen={(n)=>{glockeNeuLesen(n,{abfragen:queryClient});return oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole,menu:allow}));}}", "onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole}))}"]),
   // A5 lot 11 (23.12, « une semaine de Lohn », affichage seulement) : prouvé par lohn/__tests__/a5-lohn-monat-erklaert-brutto-1223
   // A5 lot 12 (23.12, clé glocke:erledigt_sieben_1223, éteinte) : banc notifications/__tests__/a5-erledigt-sieben-1223
-  [" import ErledigtWaechter from \"../modules/notifications/components/ErledigtWaechter.jsx\"; import { glockenErledigt } from \"../modules/notifications/erledigtSieben1223.js\";", ""],
+  [" import ErledigtWaechter from \"../modules/notifications/components/ErledigtWaechter.jsx\"; import { glockenErledigt } from \"../modules/notifications/erledigtSieben1223.js\"; import { infoStandardAn } from \"../modules/notifications/infoStandard1223.js\";", ""],
+  [" wochen={infoStandardAn()&&data?data.weeks:null}", ""],   // lot 13, clé glocke:info_standard_1223, éteinte
   ["<ErledigtWaechter weeks={data.weeks} msgs={msgs} antraege={props.antraege}/>", ""],
   ["glockenErledigt([\"au-eingegangen:\"+a.id]);", ""],
   ["\"; import { grundlageTeile, grundlageTeileSumme, grundlageCsvSpalten, grundlageTage } from \"../modules/lohn/grundlageTeile.js\"; import { lohnKarteFic", "\"; import { lohnKarteFic"],
@@ -215,7 +239,9 @@ export const A2_APP = Object.freeze([
   // lot 13 : la Lage ne compte plus « bestätigt » une personne absente (banc a2-tag-1223/lage-heute-abwesend)
   Object.freeze(["onGehZu={(z)=>z.bi!=null?oeffneZiel(z):go(z.view,", "onGehZu={(z)=>go(z.view,"]),   // clé lage:baustelle_oeffnet_karte_1223, AUS : jamais de `bi`
   Object.freeze(["jetzt:new Date(),antraege:props.antraege}):null} erledigen", "jetzt:new Date()}):null} erledigen"]),
-  Object.freeze(["else if(z.view===\"ln\"&&z.unteransicht)setLnZiel({key:\"\",weekTag:z.weekTag||null,unteransicht:z.unteransicht,t:Date.now()});", ""]),
+  // lot 20 : une Baustelle nommée (adresse `/ln/kw51-2026/kasten-3`, cloche) mène à SA carte (banc a2-terrain-1223-ln-ziel)
+  Object.freeze(["else if(z.view===\"ln\"&&(z.unteransicht||z.bi!=null))setLnZiel({key:\"\",weekTag:z.weekTag||null,unteransicht:z.unteransicht||null,...(z.bi!=null?{bi:z.bi}:{}),t:Date.now()});", ""]),
+  Object.freeze(["else if(a.view===\"ln\"&&w&&w.blocks&&w.blocks[o.bi])setLnZiel({key:\"\",weekTag:w.tag,bi:o.bi,unteransicht:null,t:Date.now()});else nichtMehr();", "else nichtMehr();"]),
 ]);
 // A3-PERSONAL (23.12, c4/app-a3-personal-1223) : corrections SANS clé des comptes d'accès (état non lu, délai dépassé), d'une saisie refusée et du motif dans la
 // cloche d'une demande ; prouvées par a3-konten-1223, a3-abwesenheit-1223 et motiv-nur-berechtigt-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
@@ -271,6 +297,8 @@ export const A6_APP = Object.freeze([
   Object.freeze(["ssName=\"r\">{o.ohne>0&&!(o.lohn>0)?tt(\"nicht berechenbar — Lohn fehlt\"):<>{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}{o.ohne>0&&<small className=\"muted\" style={{display:\"block\"}}>{tt(\"Lohn fehlt für\")} {stunden(o.ohne)}</small>}</>}</td></tr>)", "ssName=\"r\">{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}</td></tr>)"]),
   Object.freeze(["de\")}</th><th className=\"r\">{tt(\"Eingegangen\")}</th><th className=\"r\">{tt(\"Ant", "de\")}</th><th className=\"r\">{tt(\"Einnahmen\")}</th><th className=\"r\">{tt(\"Ant"]),
   Object.freeze(["onatlich\"):anzeigeTag(a.datum)}</span>", "onatlich\"):a.datum}</span>"]),
+  Object.freeze(["selM:selW}.csv`,\"\\uFEFF\"+csvDeutsch(out),\"text/csv\")", "selM:selW}.csv`,\"\\uFEFF\"+out,\"text/csv\")"]),
+  Object.freeze(["const csv=()=>{const esc=(x)=>'\"'+String(x??\"\").replace(/^(?=[=+@])/,\"'\").replace(", "const csv=()=>{const esc=(x)=>'\"'+String(x??\"\").replace("]),
 ]);
 /** La PREMIÈRE écriture de deux mots (lot 1), réécrite au lot 3 : seulement dans les commits d'avant. */
 const A6_ERST = Object.freeze([
@@ -296,7 +324,7 @@ export function vorParcours(pfad, quelle, { p7 = true } = {}) {
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP] : pfad === "src/modules/ma-profil/ProfilMaquette.jsx" ? MA3_PROFIL : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP] : pfad === "src/modules/ma-profil/ProfilMaquette.jsx" ? MA3_PROFIL : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

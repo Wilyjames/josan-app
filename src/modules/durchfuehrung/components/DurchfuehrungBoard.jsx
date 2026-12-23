@@ -45,7 +45,7 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js"; import { KRANK_DF_GLOCKE_NICHT_GESENDET } from "../../abwesenheit/krankDfTexte.js";   // N4 (13.12)
 import PraesenzKontrolle from "./PraesenzKontrolle.jsx"; import AblehnungKorrigieren from "../../bestaetigung/components/AblehnungKorrigieren.jsx"; import { useBestaetigung } from "../../bestaetigung/hooks.js";   // HOTFIX 10.11.2026 (Proprietaire) : une Schicht refusée puis travaillée — la ligne où on clique « Durchgeführt » porte aussi le geste qui corrige le refus (même ligne : les numéros de ce fichier sont cités par LAUF-4)
-import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { DURCH_KEY } from "../logic.js"; import { nochOhneLohn, abwesendeNamen, MASSE_ABWESEND_SCHALTER } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js"; import { sGet } from "../../../lib/storage.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // T28 (12.11) : la panne n'est pas « rien »
+import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { DURCH_KEY } from "../logic.js"; import { nochOhneLohn, abwesendeNamen, MASSE_ABWESEND_SCHALTER } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js"; import { sGet } from "../../../lib/storage.js"; import LageZuerst from "./LageZuerst.jsx"; import { lageZuerstAn, durchfuehrungLage, heuteLaufend } from "../lageZuerst.js"; import { praesenzVergleich } from "../../ln/klaerung.js"; import { dayDate } from "../../../lib/dates.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 // r3638 · K1-BAU-MATUX : die gemeinsame Kachel — `onOpen` macht sie klickbar (Tastatur, Fokus, Zeiger).
 const Kpi = KpiKachel;
@@ -101,7 +101,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
 
   if (!week) return <div className="empty">{tt("Keine Woche geladen.")}</div>;
 
-  const sichtbar = df.liste.filter((z) => filter === "alle" || z.status === "offen");   /* SUCHE-MODULE L5 : la recherche lit TOUTE la semaine ; arrivée, elle passe sur « alle ». */ const suchKopf = <SucheKopf modulId="durchfuehrung" quellen={durchfuehrungSuchQuellen({ zeilen: df.liste, label: { status: (x) => tt(durchMeta(x).label), tag: (z) => `${tt(DAYS_S[z.tag] || "")} ${z.datum ? dateLabel(z.datum) : ""}`.trim() }, oeffnen: (k) => zuSchirm("durchfuehrung", k, { aktuelleView: "durchfuehrung" }) })} views={["durchfuehrung"]} view="durchfuehrung" beimZiel={() => setFilter("alle")} label={tt("Durchführung durchsuchen")} platzhalter={tt("Mitarbeiter, Baustelle oder Tag suchen")} kurz={tt("Durchführung durchsuchen")} />;
+  const sichtbar = df.liste.filter((z) => (filter && filter.nur ? filter.nur.includes(`${z.name}|${z.schichtKey}`) : filter === "alle" || z.status === "offen"));   /* SUCHE-MODULE L5 : la recherche lit TOUTE la semaine ; arrivée, elle passe sur « alle ». */ const suchKopf = <SucheKopf modulId="durchfuehrung" quellen={durchfuehrungSuchQuellen({ zeilen: df.liste, label: { status: (x) => tt(durchMeta(x).label), tag: (z) => `${tt(DAYS_S[z.tag] || "")} ${z.datum ? dateLabel(z.datum) : ""}`.trim() }, oeffnen: (k) => zuSchirm("durchfuehrung", k, { aktuelleView: "durchfuehrung" }) })} views={["durchfuehrung"]} view="durchfuehrung" beimZiel={() => setFilter("alle")} label={tt("Durchführung durchsuchen")} platzhalter={tt("Mitarbeiter, Baustelle oder Tag suchen")} kurz={tt("Durchführung durchsuchen")} />;
 
   // §5.2 — les mois CLOS que touche la semaine affichée. Une semaine peut
   // enjamber deux mois : celui d'avant peut être fermé et celui d'après non.
@@ -223,7 +223,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
     return ((blk && blk.days && blk.days[tag]) || {}).status;
   }, ist).map(abschlussAmpel);
 
-  const zeilenId = (z) => `${z.name}|${z.schichtKey}`;
+  const zeilenId = (z) => `${z.name}|${z.schichtKey}`; const hinZu = (q) => setTimeout(() => { const e = document.querySelector(q); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60);
   const imAbschluss = (z) => geschlosseneMonate.includes(isoDay(z.datum).slice(0, 7));
   // §5.2 — ce que le geste de masse peut réellement faire : les Schichten
   // d'un mois clos exigent un motif par ligne, elles n'y entrent pas.
@@ -293,13 +293,13 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
     await setze(z, "offen", { notiz: a.text.trim() });
   };
 
-  const alleBestaetigen = async () => {
+  const alleBestaetigen = async (nur = null) => {
     // 02.09.2026, agents · « Le geste de masse écrase un “nicht durchgeführt”
     // et laisse la pénalité de −5 ». Le repository sait désormais défaire ce
     // qu'il écrase, mais reprendre une note demande de savoir DE QUI : les
     // constats écrits avant cette date ne portent pas encore leur maId. On le
     // donne donc ici aussi, comme le fait `setze` ligne par ligne.
-    const offene = machbareOffene.map((z) => ({ ...z, planRef: planRefVon(z), maId: maIdVon(z.name), gesehen: z.status }));   // FAUTE-A2-partiels-22 : le statut que la boîte montre (lu par la porte sous EIN)
+    const offene = (Array.isArray(nur) ? machbareOffene.filter((z) => nur.includes(zeilenId(z))) : machbareOffene).map((z) => ({ ...z, planRef: planRefVon(z), maId: maIdVon(z.name), gesehen: z.status }));   // FAUTE-A2-partiels-22 : le statut que la boîte montre (lu par la porte sous EIN)
     if (!offene.length) return;
     // Un constat en lot engage la paie de plusieurs personnes : la boîte les
     // nomme, pour qu'on voie CE QU'ON valide avant de le valider.
@@ -331,7 +331,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           {" "}{tt("Eine Änderung daran ist eine Korrektur: Grund ist Pflicht, sie wird im Verlauf als späte Korrektur bzw. Nachtrag geführt — und „Alle als durchgeführt“ lässt diese Schichten aus.")}
         </div>}
 
-      {/* §5.2 — LA VUE D'ENSEMBLE. Le chiffre qui compte n'est pas « combien
+      {befundeDa && lageZuerstAn() && <LageZuerst darf={darf} busy={df.busy} onListe={(f) => { setFilter({ nur: f.eintraege }); hinZu('[data-anker="df.zeilen"]'); }} onAlle={(f) => alleBestaetigen(f.eintraege)} onPraesenz={(f) => hinZu(`[data-praesenz="${f.ziel.bi}|${f.ziel.tag}"]`)} lage={durchfuehrungLage({ liste: df.liste, abwesend, gesperrt: imAbschluss, statusVon: (z) => best.statusMap.get(z.id), heute: heuteLaufend(praesenzVergleich(week, { ist, anwesen, durchfuehrung: df.state }), (t) => dayDate(week.monday, t)) })} />}{/* §5.2 — LA VUE D'ENSEMBLE. Le chiffre qui compte n'est pas « combien
           sont vertes » mais QUEL MOTIF revient : trente Schichten bloquées
           sur le même point ne sont pas trente oublis, c'est un défaut de
           processus. */}
@@ -498,7 +498,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           )}
           {darf && befundeDa && df.bilanz.offen > 0 &&
             <div className="kf-lt-akt no-print" style={{ marginTop: "var(--sp-2)" }}>
-              <button className="bst-ok" data-anker="df.alle-bestaetigen" disabled={df.busy || !machbareOffene.length} title={machbareOffene.length ? "" : tt("Alle offenen Schichten liegen in einem abgeschlossenen Monat — einzeln mit Grund erfassen.")} onClick={alleBestaetigen}>
+              <button className="bst-ok" data-anker="df.alle-bestaetigen" disabled={df.busy || !machbareOffene.length} title={machbareOffene.length ? "" : tt("Alle offenen Schichten liegen in einem abgeschlossenen Monat — einzeln mit Grund erfassen.")} onClick={() => alleBestaetigen()}>
                 {/* §5.2 : le compte annonce ce qui sera VRAIMENT fait — les
                     Schichten d'un mois clos en sont exclues, promettre 22 et
                     en faire 0 serait pire que de ne rien proposer. */}
@@ -511,7 +511,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
 
       {befundeDa && <DurchfuehrungAbgleichPanel zeilen={df.liste} machbar={machbareOffene} ist={ist} anwesen={anwesen} darf={darf} df={df} week={week} akteur={akteur} maIdVon={maIdVon} toast={toast} />}<section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
-          <span className="sec-t">{tt("BEENDETE SCHICHTEN")}{befundeDa ? ` (${sichtbar.length})` : ""}</span></div>
+          <span className="sec-t" data-anker="df.zeilen">{tt("BEENDETE SCHICHTEN")}{befundeDa ? ` (${sichtbar.length})` : ""}</span>{filter && filter.nur ? <span className="sec-act"><button className="btn-ghost sm" data-anker="df.nur-weg" onClick={() => setFilter("offen")}>{tt("Alle offenen zeigen")}</button></span> : null}</div>
         <div className="sec-b">
           {df.laedt && <div className="hint">{tt("Lädt …")}</div>}
           {befundeDa && !sichtbar.length &&

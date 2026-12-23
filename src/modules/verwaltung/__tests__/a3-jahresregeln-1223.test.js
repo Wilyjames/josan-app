@@ -98,6 +98,13 @@ describe("② nach einem unvollständigen Jahr gilt der ganze Anspruch", () => {
     expect(voll({ ...ma, eintritt: "2026-01-01" })).toEqual({}); expect(voll({ ...ma, eintritt: "2020-03-15" })).toEqual({}); expect(vollesJahrOpt(ma, 2026, () => null)).toEqual({});
     await konto({ anspruch: 28 }); await wechsel(voll(ma)); expect(lies().anspruch).toBe(28);
   });
+  it("AN, zwei Jahre auf einmal (2026 → 2028) : 2027 und 2028 mit dem ganzen Anspruch ; AUS wie gestern (A6)", async () => {
+    await konto({ anspruch: 12 }); await V.urlaubJahrUebernehmen("m1", 2028, "V", { standard: 24, belegtDurch: {}, vollesJahr: 24 }); expect(lies()).toMatchObject({ jahr: 2028, anspruch: 12, uebertrag: 24 });   // 12 + 12
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    jahresregelSetzen(VOLLES_JAHR, true); await konto({ anspruch: 12 }); await V.urlaubJahrUebernehmen("m1", 2028, "V", { standard: 24, belegtDurch: {}, ...voll(ma) });
+    expect(lies()).toMatchObject({ jahr: 2028, anspruch: "", anspruchJahre: { 2026: 12 }, uebertragJahre: { 2026: 0, 2027: 12 } }); expect(lies().uebertrag).toBe(36);   // 12 + 24
+    await V.urlaubJahrUebernehmen("m1", 2026, "V", { standard: 24 }); expect(lies()).toMatchObject({ jahr: 2026, anspruch: 12, uebertrag: 0 });
+  });
   it("AN, durch das Formular : das Feld wird leer (Fiche gilt), hin und zurück", async () => {
     jahresregelSetzen(VOLLES_JAHR, true); await konto({ anspruch: 12 });
     const o = { standard: 24, ...voll(ma) }; const form = (k, j) => kontoJahrWaehlen({ anspruch: k.anspruch, genommen: k.genommen, uebertrag: k.uebertrag, jahr: k.jahr, basis: { anspruch: k.anspruch, genommen: k.genommen, uebertrag: k.uebertrag } }, k, String(j), o);
