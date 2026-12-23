@@ -208,7 +208,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   // Qui est prévu sur une Baustelle sans être dans aucun trajet. La case « Auto » du Wochenplan dit qui vient avec une voiture : cette personne
   // n'attend aucune Fahrt. Les autres : rien ne dit comment elles viennent, et on nomme la voiture déjà prévue sur leur Schicht.
   // Une Schicht (un Kasten, un jour) = un objet : la même règle et le même compte que l'Einsatzleitung (fahrtRegel1223.js).
-  const fahrtVon = fahrtRegel({ fahrgemeinschaften: FG, fahrten: FT, autos: AU });
+  const fahrtVon = fahrtRegel({ fahrgemeinschaften: FG, fahrten: FT, autos: AU, plan: liste(S).map((s) => ({ ma: s.ma, datum: s.datum, baustelle: s.baustelleName || s.baustelle })) });
   const wagenVon = (ma, t) => { const z = liste(AZ).find((x) => txt(x.mitarbeiterId) === ma && tagAus(x.von) && tagAus(x.von) <= t && (!tagAus(x.bis) || t <= tagAus(x.bis))); return z ? fz.get(txt(z.fahrzeugId)) || null : null; };
   if (P.team && S && FG && FT && tage.length) for (const t of tage) {
     if (tag && t < tag) continue;

@@ -62,7 +62,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
   const arr = (k) => (Array.isArray(q[k]) ? q[k].filter(istObj) : null);
   const W = arr("weeks"), woche = W ? W.find((w) => { const m = isoTag(w.monday); return !!m && m >= g.von && m <= g.bis; }) || null : null;
   const FZ = arr("fahrzeuge"), ZU = arr("zuordnungen"), FG = arr("fahrgemeinschaften"), VS = arr("vorschlaege"), UN = arr("unterkuenfte"), SP = arr("sperren"), TA = arr("tankanfragen"), MAT = arr("material"), NW = arr("nachweise"), nwOffen = q.nachweise === null;
-  const nwVon = new Map(liste(NW).map((x) => [`${isoTag(x.montag)}|${x.bi}|${isoTag(x.datum)}|${txt(x.ma)}`, x.st])), fahrtVon = fahrtRegel(q), HAND_OFFEN = q.fahrten === null;
+  const nwVon = new Map(liste(NW).map((x) => [`${isoTag(x.montag)}|${x.bi}|${isoTag(x.datum)}|${txt(x.ma)}`, x.st])), HAND_OFFEN = q.fahrten === null;
   const LN = istObj(q.lnState) ? q.lnState : null;
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
   const bauId = baustellenIndex(q.baustellen);
@@ -251,6 +251,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
   befunde.sort((a, b) => RANG[a.schwere] - RANG[b.schwere] || String(a.frist || "9").localeCompare(String(b.frist || "9")) || String(a.uhr || "").localeCompare(String(b.uhr || "")) || a.id.localeCompare(b.id));
 
   // ---------- maillons et conditions de chaque Schicht ----------
+  const fahrtVon = fahrtRegel({ ...q, plan: schichten.filter((s) => !s.storniert).flatMap((s) => s.leute.filter((l) => l.maId).map((l) => ({ ma: l.maId, datum: s.datum, baustelle: s.titel }))) });   // tout le plan de la semaine : un trajet peut servir plusieurs Baustellen
   for (const s of schichten) {
     s.zustand = s.storniert ? "storniert" : s.befunde.some((f) => f.schwere === "blockiert") ? "blockiert" : s.befunde.length ? "offen" : !s.leute.length ? "offen" : s.vergangen && s.ln === NG ? "ng" : "bereit";   // AU-4.2a : Nachweise nicht gelesen → weder « erledigt » noch grün
     s.zustandText = s.storniert ? (/ausfall/i.test(s.status) ? "Ausfall" : "storniert") : s.zustand === "blockiert" || s.zustand === "offen" ? (s.befunde.find((f) => f.schwere === "blockiert") || s.befunde[0]).titel : s.zustand === "ng" ? `Leistungsnachweis: ${NG}` : s.vergangen ? "erledigt" : "bereit";
