@@ -169,6 +169,8 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "3bbd118fa74284126dfeb97cbb7882e960e7a7c6",   // Z2 : Réunion : a1-lot6 @ 808fe6fa995
   "07ac95105029555f5e621ba6b02a8057265edfc8",   // Z5 : une Absage n'est plus une confirmation (planung:absage_im_plan_1223, éteinte)
   "d57545500c426b379e62dbe59fbbc5cb407a1438",   // LOTS-RESTES : Réunion : KRANK-MORGEN, suite de Z5
+  "c66491ddaa78daf3e8f4df289cde9ab02ec99844",   // Z2 : h98-konto du soir (66496e7ffc3)
+  "d57545500c426b379e62dbe59fbbc5cb407a1438",   // LOTS-RESTES : anciens lots et krank-morgen
 ]);
 /** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
 export const FUSIONEN_MAHEUTE_1223 = Object.freeze([

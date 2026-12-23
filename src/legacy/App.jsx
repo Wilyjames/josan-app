@@ -159,7 +159,7 @@ import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.js
 //  (`setP` / « 1-Klick einplanen »), jamais par un chemin à lui.
 const AssistentPanel=faul(()=>import("../modules/einsatzsteuerung/components/AssistentPanel.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // 30.09.2026 · Wortlaut 254 — la marque « Eigentum der Maßnahme » du Kasten.
-import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleEigentum.jsx"; import { erstNachAntwort } from "../modules/ln/erstNachAntwort.js"; import { baustelleKarteAn } from "../modules/einsatzsteuerung/baustelleSchalter1223.js"; import { planAbgelehnt } from "../data/repositories/planung.js"; import { abgelehntZurueck } from "../lib/planAbgelehntZurueck.js"; import { konflikteDerWoche } from "../lib/planAntwortUebernehmen.js"; import { baustelleKarteAn } from "../modules/einsatzsteuerung/baustelleSchalter1223.js";
+import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleEigentum.jsx"; import { erstNachAntwort } from "../modules/ln/erstNachAntwort.js"; import { planAbgelehnt } from "../data/repositories/planung.js"; import { abgelehntZurueck } from "../lib/planAbgelehntZurueck.js"; import { konflikteDerWoche } from "../lib/planAntwortUebernehmen.js"; import { baustelleKarteAn } from "../modules/einsatzsteuerung/baustelleSchalter1223.js";
 //  W6 (clause 249) : aucune saisie ne refuse lettre par lettre. Le champ
 //  garde le texte, ne juge qu'une valeur COMPLÈTE — sortie, Entrée, choix
 //  dans la liste — et dit son refus UNE FOIS, sous lui, avec son motif.
