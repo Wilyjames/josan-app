@@ -36,7 +36,7 @@ export const TEIL_WORT = Object.freeze({
   einst_pult: 'Steuerpult der Abläufe', einst_wirkung: 'Wirkung der Einstellungen', entschieden: 'Entscheidungen der Personen', faden: 'Weg der Fälle', faelle_a: 'Fälle', faelle_b: 'Fälle', faelle_werkzeug: 'Fälle', faktdaten: 'Angaben zu den Fällen',
   files: 'Aufgaben der Profile', funk: 'Funktionen der Profile', gesten: 'Handgriffe', kommt: 'was als Nächstes kommt', kommt_bau: 'was als Nächstes kommt', kosten: 'Kosten', kurz: 'Zuständigkeiten', lnGeld: 'Leistungsnachweise und Rechnungen', machbarkeit: 'Prüfung der Wege',
   motoren: 'Motoren', motoren2: 'Motoren', motorenlesen: 'Motoren', motorstand: 'Motoren', motorwerte: 'Motoren', netzv: 'Verlauf des Zwillings', profilstand: 'Stand der Profile', pruefungen: 'Prüfungen', rechte: 'Rechte', ressourcen: 'Ressourcen',
-  szenarien: 'Simulationen', szenarien_bau: 'Simulationen', szenen: 'Simulationen', vergangen: 'vergangene Wochen', wege: 'Wege zur Baustelle', wirtschaft: 'Kosten und Erlöse', woche: 'Woche', wochenkette: 'Stationen der Woche', wochenpruefung: 'Prüfung der Woche', zahlen: 'Zahlen im Vergleich mit der App',
+  szenarien: 'Simulationen', szenarien_bau: 'Simulationen', szenen: 'Simulationen', vergangen: 'vergangene Wochen', wege: 'Wege zur Baustelle', wirtschaft: 'Kosten und Erlöse', woche: 'Woche', wochenkette: 'Stationen der Woche', wochenpruefung: 'Prüfung der Woche', zahlen: 'Zahlen der Stadt',
 })
 const wortVon = (name) => TEIL_WORT[name] || 'weitere Angaben'
 const datum = (ms) => { const { tag, uhr } = berlin(ms), [j, m, t] = tag.split('-'); return `${t}.${m}.${j} ${uhr}` }
