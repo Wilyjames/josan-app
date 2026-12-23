@@ -1537,12 +1537,12 @@
    ]
   },
   "src/modules/ln/klaerungFrist.js": {
-   "lignes": 59,
+   "lignes": 61,
    "tranches": [
     [
      1,
-     59,
-     "Échéance d'une Klärung sous ln:klaerung_frist_1130 : 2 jours ouvrés (lun–ven, fériés ignorés) depuis le jour berlinois de createdAt, klaerungUeberfaellig pour la puce. Même règle que le serveur (_l3_plus_werktage) dont le job pg_cron l3-klaerung-fristen (supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207, '47 * * * *') pose les cloches ln_klaerung_ueberfaellig entre 7 h et 19 h. Pas de Wächter navigateur."
+     61,
+     "Échéance d'une Klärung sous ln:klaerung_frist_1130 : 2 jours ouvrés (lun–ven, fériés ignorés) depuis le jour berlinois de createdAt, klaerungUeberfaellig pour la puce. Même règle que le serveur (_l3_plus_werktage) dont le job pg_cron l3-klaerung-fristen (supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207, '47 * * * *') pose les cloches ln_klaerung_ueberfaellig entre 7 h et 19 h. Pas de Wächter navigateur. · Relu en entier le 23.12 : le format de date de Berlin est construit une seule fois (BERLIN), même résultat."
     ]
    ]
   },
@@ -2962,12 +2962,12 @@
    ]
   },
   "src/modules/projekte/components/ProjekteLage.jsx": {
-   "lignes": 33,
+   "lignes": 39,
    "tranches": [
     [
      1,
-     33,
-     "Neuf, lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture."
+     39,
+     "Neuf, lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture. · Relu en entier le 23.12 : une semaine du plan non lue remplace la carte par PlanNichtGelesen ; les propositions d'Abruf ouvrent d'abord leur onglet du LV."
     ]
    ]
   },
@@ -3762,12 +3762,12 @@
    ]
   },
   "src/modules/projekte/projektPremiumKarten.jsx": {
-   "lignes": 146,
+   "lignes": 150,
    "tranches": [
     [
      1,
-     146,
-     "Composants d'affichage premium : PjpZahl, stundenAnzeige (« über Soll » rouge, « Prognose > Soll » ocre), PjpKarte (carte d'un projet : Auftragswert, Abgerufen, Nachträge offen, Stunden ; puces « Budget überschritten », « 80 % erreicht », « Nachträge offen » — signaux d'écran seulement, aucune cloche), PjpKacheln, useLvDaten (useQuery LV_QK, lecture), PjpListe, PjpDetailKacheln. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     150,
+     "Composants d'affichage premium : PjpZahl, stundenAnzeige (« über Soll » rouge, « Prognose > Soll » ocre), PjpKarte (carte d'un projet : Auftragswert, Abgerufen, Nachträge offen, Stunden ; puces « Budget überschritten », « 80 % erreicht », « Nachträge offen » — signaux d'écran seulement, aucune cloche), PjpKacheln, useLvDaten (useQuery LV_QK, lecture), PjpListe, PjpDetailKacheln. Aucune écriture. · Relu en entier le 23.12 : plan non lu → heures et consommation « – » avec « Wochenplan nicht gelesen », jamais 0 ; prix ou budget absent → Standardwert nommé."
     ]
    ]
   },
@@ -8783,6 +8783,26 @@
      1,
      135,
      "Wirkung de la Verteilung dans le réseau, pure : liens validés D1 (draht-entscheidungen-20261128.json), liens Q-E, départs à la main QE7–QE9 ; kaskaden (charge, étapes bloquées), simuliereFenster (absence bornée de l'Einsatzleitung 07–18.12), ausfallWirkung ; verteilungNetzMessen / verteilungNetzWirkung avant/après. Calculé au clic « Durchspielen », rien n'est écrit."
+    ]
+   ]
+  },
+  "src/modules/ln/erstNachAntwort.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Lu en entier le 23.12 : erstNachAntwort attend rueckmeldung(lauf, clé) avant de parler. Écrit → le texte donné ; hors ligne → « Noch nicht gesendet » ; tombé → erreur dite et false ; refusé → false sans second message. L'appelant remet le texte tapé sur false. Aucune écriture ici."
+    ]
+   ]
+  },
+  "src/modules/ln/rechnungWochen1223.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Lu en entier le 23.12 : pur. nachWochen garde une ligne par Kasten pour cette semaine et la précédente, réunit les plus anciennes par Baustelle (celles d'avant le 01.11 à part) ; zaehlt garde le nombre de Kästen. Identifiant réduit aux signes que le serveur accepte ; sans jour lisible la ligne reste seule. wocheKurz lit le début de la phrase."
     ]
    ]
   }

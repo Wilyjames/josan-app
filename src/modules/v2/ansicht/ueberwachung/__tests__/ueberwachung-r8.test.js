@@ -35,7 +35,7 @@ describe("registre", () => {
       const von = Number(l.split("-")[0]);
       expect(zeilen.length, b.id).toBeGreaterThanOrEqual(von);
     }
-    expect(fs.readFileSync(path.join(WURZEL, "src/modules/zwillingZustand/zustand.js"), "utf8").split("\n")[155]).toContain("zwilling_fakten_melden");
+    expect(fs.readFileSync(path.join(WURZEL, "src/modules/zwillingZustand/zustand.js"), "utf8").split("\n")[156]).toContain("zwilling_fakten_melden");
     // l'écran « Mein Zwilling » (ZwillingAuftraege) exécute les ordres fällig à son ouverture : c'est la preuve (pas un import de la Vernetzung)
     expect(fs.readFileSync(path.join(WURZEL, "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx"), "utf8").split("\n").slice(25, 37).join("\n")).toMatch(/^\s*const automatik = useAutomatikDarf\(\); useEffect\([\s\S]*await faelligeAusfuehren\(/);   // 23.12. : l'effet tient sur plusieurs lignes depuis h96d (register.js cite sa première ligne, 26 dans la réunion h97b + h98) ; la porte des automates (réglages pas lus = rien ne s'exécute) est lue juste devant, sur la même ligne
   });
