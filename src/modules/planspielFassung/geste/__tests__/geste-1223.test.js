@@ -7,6 +7,7 @@ import { handFensterMelden, handFenster } from "../../../planspiel1215/host/plan
 import { handPlan, handAusfuehren, handZurueck } from "../../../planspiel1215/host/plan1222/hand/index.js";
 import { frage, frageHostSetzen, _frageZuruecksetzen } from "../../../../lib/frage.js";
 import { falscheWelt } from "../../../planspiel1215/host/plan1222/hand/__tests__/_falsch.js";
+import { planSenden } from "../../../planspiel1215/host/plan1222/hand/handgriffe/plan.js";
 
 const M = (mehr = {}) => ({ kanal: "josan-planspiel", v: 1, art: "uebernehmen", ruf: "r1", titel: "Weg A", grund: "Erster Weg", schichten: [], ...mehr });
 /** Une semaine inventée : cells[bloc][tag] = [[personne, fonction], …] ; lage la relit comme l'app. */
@@ -112,6 +113,13 @@ describe("Vom Weg zum Schritt", () => {
     x.welt.fz[0].tuevBis = ""; x.welt.fz[0].status = "werkstatt"; const y = await los(); expect(arten(y)).toContain("plan.senden");
     const plan = await handPlan(y.aktionen, { porten: x.p }); expect(plan.schritte.find((q) => q.art === "fahrzeug.zuordnen")).toMatchObject({ stand: "bereit", satz: expect.stringContaining("Achtung: Fahrzeug in der Werkstatt") });
   });
+  it("die Aufgabe nennt Baustelle, Tag und Sache ; zwei Schichten haben nie denselben Titel", async () => {
+    const x = welt([{ titel: ["", "Halle", "Halle", "", "", "", ""], z: { 1: [["Anton Beispiel", "150"]], 2: [["Anton Beispiel", "150"]] } }]), O = (id, mehr) => ({ profil: "unterkunft", name: "Unterkunft", z: "w", titel: "Bett: Bedarf nicht geprüft (Berta Muster → Baustelle)", text: "Die Entfernung ist nicht gelesen.", ids: [id], ...mehr });
+    const titelVon = async (tag, offen) => (await uebersetzen(lies(M({ schichten: [S({ id: `KW52|0|${tag}` })], offen })), x.p)).aktionen.find((a) => a.art === "aufgabe.zuweisen").werte.titel;
+    const a = await titelVon(1, [O("KW52|0|1")]), b = await titelVon(2, [O("KW52|0|2")]);
+    expect(a).toMatch(/, Di \d\d\.\d\d\. · Bett: Bedarf nicht geprüft$/); expect(b).toMatch(/, Mi \d\d\.\d\d\. · Bett: Bedarf nicht geprüft$/); expect(a).not.toBe(b);
+    expect(await titelVon(1, [O("KW52|0|1"), O("KW52|0|1", { titel: "Schlüssel fehlt" })])).toMatch(/, Di \d\d\.\d\d\.: 2 Punkte klären$/);
+  });
   it("der Rest wird eine Aufgabe je Profil ; ohne Fenster: nicht gelesen", async () => {
     const x = welt([{ titel: titel(1), z: { 1: [["Berta Muster", "150"]] } }]), r = await uebersetzen(lies(M({ offen: [{ profil: "unterkunft", text: "Bett klären" }, { profil: "unterkunft", text: "Schlüssel" }] })), x.p);
     expect(r.aktionen).toHaveLength(1); expect(r.aktionen[0].werte).toMatchObject({ besitzerRolle: "unterkunft", titel: "Weg A: 2 Punkte klären" });
@@ -120,6 +128,13 @@ describe("Vom Weg zum Schritt", () => {
 });
 
 describe("Vor und nach dem Ja", () => {
+  it("« Plan senden » nennt vor dem Ja auch die Person, die der Schritt davor einplant", async () => {
+    const x = falscheWelt(), w = { weekTag: "KW52" }, p = { davor: [{ art: "plan.ersatz", werte: { ...w, ersatz: "Berta Muster", abwesender: "Anton Beispiel" } }, { art: "plan.besetzen", werte: { ...w, name: "Clara Probe" } }, { art: "plan.besetzen", werte: { weekTag: "KW51", name: "Dora Fern" } }] };
+    expect(planSenden.betroffen(w, { offen: 1, namen: "Clara Probe" }, p)).toEqual(["Clara Probe", "Berta Muster"]); expect(planSenden.satz(w, { offen: 1, namen: "Clara Probe" }, p)).toContain("geht an 2 Personen");
+    expect(planSenden.satz(w, { offen: 0, namen: "" }, { davor: p.davor.slice(0, 1) })).toContain("geht an 1 Person."); expect(planSenden.satz(w, { offen: 0, namen: "" }, {})).toContain("Danach geht der neue Plan"); expect(planSenden.satz(w, null, p)).toContain("nicht gelesen Personen");
+    const plan = await handPlan([{ id: "a", art: "plan.ersatz", werte: { ...w, block: 0, tag: 1, pi: 0, abwesender: "Anton Beispiel", ersatz: "Berta Muster", ersatzMaId: "m2" } }, { id: "b", art: "plan.senden", werte: w }], { porten: x.p });
+    expect(plan.schritte[1].betroffen).toContain("Berta Muster");
+  });
   it("wer diese Schicht schon abgelehnt hat, wird im Satz genannt", async () => {
     const x = falscheWelt(), alt = x.p.einplanen; x.p.einplanen = async () => ({ ...(await alt()), hatAbgelehnt: async (w, o, name) => (name === "Berta Muster" ? { am: "2026-12-21", grund: "Termin." } : null) });
     const akt = [{ id: "a", art: "plan.ersatz", werte: { weekTag: "KW52", block: 0, tag: 1, pi: 0, abwesender: "Anton Beispiel", ersatz: "Berta Muster", ersatzMaId: "m2" } }], plan = await handPlan(akt, { porten: x.p });

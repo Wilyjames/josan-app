@@ -92,6 +92,12 @@ export const ersatz = {
   ziel: planZiel, zielName: "Wochenplan",
 };
 
+/** Qui reçoit le plan : ceux qui l'attendent déjà, PLUS ceux que les pas d'avant font entrer dans cette semaine. L'état lu ne les connaît pas encore ; sans eux la liste
+ *  disait « geht an 1 Person » et nommait quelqu'un d'autre que la personne choisie, puis l'app en demandait 2 (vu en Staging le 23.12.2026). */
+const empfaenger = (w, l, p) => {
+  const da = l && l.namen ? l.namen.split(", ") : [], neu = ((p && p.davor) || []).filter((a) => a && (a.art === ART.ersatz || a.art === ART.besetzen) && (a.werte || {}).weekTag === w.weekTag).map((a) => txt(a.art === ART.ersatz ? a.werte.ersatz : a.werte.name)).filter(Boolean);
+  return neu.reduce((x, n) => (x.some((y) => gleich(y, n)) ? x : [...x, n]), da);
+};
 export const planSenden = {
   art: ART.planSenden, titel: "Plan senden", bereich: "plan", neu: [["whatsapp"]],
   async lesen(w, p) {
@@ -105,8 +111,8 @@ export const planSenden = {
     const f = p.fenster();
     return typeof f.setMsgs === "function" && typeof f.setWaState === "function" ? "" : { schirm: "Das Senden geht nur im Wochenplan." };
   },
-  satz: (w, l) => (l && !l.offen ? `Danach geht der neue Plan für die ${wocheText(w.weekTag)} an alle, bei denen sich etwas ändert. Die App fragt vor dem Senden noch einmal.` : `Der Plan für die ${wocheText(w.weekTag)} geht an ${l ? l.offen : "nicht gelesen"} ${l && l.offen === 1 ? "Person" : "Personen"}. Die App fragt vor dem Senden noch einmal.`),
-  betroffen: (w, l) => (l && l.namen ? l.namen.split(", ") : []),
+  satz: (w, l, p) => { const n = l ? empfaenger(w, l, p).length : 0; return l && !n ? `Danach geht der neue Plan für die ${wocheText(w.weekTag)} an alle, bei denen sich etwas ändert. Die App fragt vor dem Senden noch einmal.` : `Der Plan für die ${wocheText(w.weekTag)} geht an ${l ? n : "nicht gelesen"} ${n === 1 ? "Person" : "Personen"}. Die App fragt vor dem Senden noch einmal.`; },
+  betroffen: (w, l, p) => empfaenger(w, l, p),
   zurueck: { moeglich: false, satz: "Nicht rückgängig: eine gesendete Nachricht bleibt gesendet." },
   async tun(w, l, p) {
     const f = p.fenster(), woche = wocheApp(p, w.weekTag), s = await p.senden();
