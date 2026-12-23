@@ -15,7 +15,7 @@ import { josanAnschliessen } from '../josan/anschluss.js'
 import { gestenAnschliessen } from '../direkt/gesten/anschluss.js'
 import { leseFehlerListe, aufLeseFehler } from '../../../lib/leseFehler.js'
 import { zwillingEchtzeit } from '../../zwillingZustand/echtzeit.js'
-import { readFromKarte } from '../../../data/backendFlag.js'
+import { readFromKarte, schalterAn } from '../../../data/backendFlag.js'
 import { queryClient } from '../../../data/queryClient.js'
 import { verlaufAkteur } from '../../../lib/verlauf.js'
 import { antriebNeu } from './antrieb.js'
@@ -28,6 +28,8 @@ import { halterNeu } from './halten.js'
 import { letzteMitVorab } from './vorab.js'
 import { bandFolgen } from './band.js'
 import { updateBegleiten } from '../../pwa/rueckkehr.js'
+import { durch } from '../../../lib/appRuht.js'
+import { ruheHalten } from './ruhe.js'
 
 const GRUND = {
   daten: 'Die Daten für die Stadt sind gerade nicht vollständig lesbar. Es wird gleich noch einmal gelesen.',
@@ -72,6 +74,7 @@ const PORTEN = {
   letzte: (wer, profil) => letzteMitVorab({ sb: supabase, wer, profil }),
   halten: (o) => { wachen(); return HALTER.nehmen(o) },
   lebt: lebtNeu(supabase),
+  ruhe: () => schalterAn('planspiel:app_ruht_1223'),
 }
 
 export default function FassungHost({ profil, onZu, porten = PORTEN }) {
@@ -83,7 +86,7 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
   useEffect(() => updateBegleiten(), [])   // eine neue Fassung der App: nie mitten in einer Simulation, und danach wieder hier
   useEffect(() => {
     const ruhig = { schluessel: konto ? `${konto}|${profil}` : null, antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher }, M = porten.halten ? porten.halten(ruhig) : ruhig
-    const X = B.current = buehneNeu({ antrieb: M.antrieb, horcher: M.horcher, letzte: porten.letzte(konto, profil), lebt: porten.lebt, wer: konto, werJetzt: porten.wer, ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
+    const X = B.current = buehneNeu({ antrieb: M.antrieb, horcher: M.horcher, letzte: porten.letzte(konto, profil), lebt: porten.lebt, wer: konto, werJetzt: porten.wer, ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: (x) => { durch(); setB(x) }, schliessen: () => { durch(); if (zu.current) zu.current() } })
     if (ref.current) X.rahmenSetzen(ref.current)
     const josanAb = josanAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })
     const gestenAb = gestenAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })   // ein Handgriff der Stadt öffnet seinen Bildschirm
@@ -91,6 +94,7 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
     const h = document.documentElement, alt = h.style.overflow; h.style.overflow = 'hidden'
     return () => { window.removeEventListener('message', X.nachricht); josanAb(); gestenAb(); X.stop(); h.style.overflow = alt }
   }, [profil, konto, porten])
+  useEffect(() => (b.phase === 'seite' && porten.ruhe && porten.ruhe() ? ruheHalten() : undefined), [b.phase, porten])   // die Stadt deckt alles: die App dahinter zeichnet sich nicht neu
   const rahmen = (el) => { ref.current = el; if (el && B.current) B.current.rahmenSetzen(el) }   // la page parle avant la fin de son chargement
   const zurueck = <button type="button" data-geste="planspiel-fassung-zu" onClick={() => onZu && onZu()}>{tt('Zurück zur App')}</button>
   return (
