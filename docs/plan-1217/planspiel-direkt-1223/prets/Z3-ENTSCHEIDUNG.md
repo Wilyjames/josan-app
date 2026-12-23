@@ -69,3 +69,29 @@ Geschäftsführung, 360 × 780, monde inventé, avant → après :
 - Images : `captures/zwilling-1223/platz-{ent,abl,reg}-360.png`.
 
 Faux zéros, 1re partie : `c4/zwilling-neu-entscheidung-1223` @ bf79ced13ce ; la suite (Projekte, Lage, Leistungsnachweise) reprend.
+
+## Lot 27 : papiers nommés et jour lisible, 21:15
+Branche `c4/h98-entscheidungen-recht-1223` @ e3bfed3e419 (base h98-konto 5817345f6a9).
+- Aufenthaltstitel, Arbeitserlaubnis, Ausweis, Führungszeugnis, examens médicaux : nommés seulement avec `dokumente.medizinisch.select`, comme chez Z0. Les autres lisent « Pflichtnachweis ». Titre, feuille et données d'Entscheidungen ; occasion et raison d'un Ablauf. Banc sur tous les profils.
+- Restent nommées les qualifications du travail (Prüfungsschein Sakra, SiPo, Führerschein, Erste Hilfe) : sans elles, personne ne trouve un remplaçant.
+- Le jour est en tête de chaque ligne et ne se coupe pas ; le titre se coupe. Lignes toujours de 48 à 49 px.
+- Le monde inventé n'a pas de cas Aufenthaltstitel : ce point est prouvé au banc, pas vu à l'écran.
+
+## « Stufe zu hoch » (nachtragAusLosBeantragen) : pas de code changé
+Clé `vernetzung:wirkung_projekte_1217` absente : aucune demande. Allumée sans 20261223421000/422000 : 2 refus. Avec : 0 refus, 1 ordre « wartet_ja ». Poser 421000, 422000, 423000 avant la clé, avec `vernetzung:auto_max_1217` déjà allumée ; sinon elles n'écrivent rien.
+
+## Faux zéros, 2e partie
+`c4/zwilling-neu-entscheidung-1223` @ ede93fca276. Plan coupé : Projekte dit « – / 3.600,0 Std. · Wochenplan nicht gelesen » ; Lage (Tempo), Leistungsnachweise corrigés. Tout coupé : « Projekte & Nachträge (–) ».
+Corrigé mais pas rejoué dans l'app : « Alle – / Kritisch – » (Entscheidungsfeld).
+Reste : LN-Management, Lage, « 0 % der offenen Punkte » avec le plan coupé ; adresses de Kraftstoff dans App.jsx.
+
+## Après le lot 27 (23.12., 21:30)
+
+- **Papiers personnels, corrigé.** Cacher Aufenthaltstitel, Ausweis, Führungszeugnis et Vertrag était un choix neuf. L'app ne réserve que les pièces médicales (`dokumente.medizinisch.select`). Ils sont de nouveau nommés. Branche `c4/h98-entscheidungen-recht-1223` @ b90f31a30e9.
+- **Un nom non reconnu reste caché** : le Fall ne porte pas la catégorie du document.
+- **Faux zéros, 3e partie.** Branche `c4/zwilling-neu-entscheidung-1223` @ 6646192e187. Rejoué dans l'app, monde inventé, 1440 :
+  - Lage (Leistungsnachweise), plan coupé : plus de « 0 % der offenen Punkte ».
+  - Unterkunft (Einsatzleitung), plan coupé : plus de « Buchung beenden? » ; « noch ohne Unterkunft (–) » au lieu de (0) ; la liste vide dit que le plan n'est pas chargé.
+  - Aufgaben, tout coupé : « WOCHENZIELE (–) ».
+  - Plan, Stammdaten coupées : « Die Mitarbeiter sind gerade nicht geladen. »
+- Pas essayé : 360 et 768 pour ces états coupés, sombre, production.
