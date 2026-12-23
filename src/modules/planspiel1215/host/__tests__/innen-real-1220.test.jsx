@@ -49,12 +49,16 @@ async function rendern(innen, titel, m, start) {
   const C = start === "liste" && A && A.liste ? universHuelle(A.liste, "profil", { start: "liste" }) : A;
   return renderToStaticMarkup(<C {...props(innen, titel)} />);
 }
+// 23.12 (25b5d85382b) : le catalogue a UN pas de plus, le 7e de « Projekt aufsetzen ». La ligne et les quatre nombres qui le comptent reviennent à hier,
+// mot pour mot ; tout autre écart reste rouge.
+const SCHRITT = "<li>7. Art des Auftrags und Vertragspriorität setzen</li>";
+const ohneSchritt = (h) => (h.includes(SCHRITT) ? h.replace(SCHRITT, "").replace("<b>1.073</b>", "<b>1.072</b>").replace('<span class="pi-anz">1073</span>', '<span class="pi-anz">1072</span>').replace("+1.049 weitere", "+1.048 weitere") : h);
 async function empreintes() {
   const out = {};
   for (const [ziel, titel] of PROFILE_FAELLE) {
     for (const [k, m] of Object.entries(KARTEN_AUS)) {
-      out[`${ziel}|${k}|bild`] = sha(await rendern(lesenProfil(ziel), titel, m, "bild"));
-      out[`${ziel}|${k}|liste`] = sha(await rendern(lesenProfil(ziel), titel, m, "liste"));
+      out[`${ziel}|${k}|bild`] = sha(ohneSchritt(await rendern(lesenProfil(ziel), titel, m, "bild")));
+      out[`${ziel}|${k}|liste`] = sha(ohneSchritt(await rendern(lesenProfil(ziel), titel, m, "liste")));
     }
   }
   return out;

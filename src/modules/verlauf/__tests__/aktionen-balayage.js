@@ -164,6 +164,8 @@ export function aktionenBalayen(wurzel) {
     if (tm) legen(praefixe, tm[1], f);
   };
   for (const f of dateienSammeln(wurzel)) {
+    // 23.12.2026 — un autre `spur` : la mémoire de l'Autopilot dans la page (une liste dans son propre stand), rien n'y va au Verlauf. Nommé en dur.
+    if (rel(f) === "modules/planspielFassung/direkt/autopilotWache.js") continue;
     const src = ohneKommentare(fs.readFileSync(f, "utf8"));
     for (const nom of EMETTEUR_OBJEKT) {
       const re = new RegExp("(?<![A-Za-z0-9_$])" + nom + "\\(", "g");

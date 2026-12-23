@@ -41,7 +41,7 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | S02 | `docs/zwilling/FAEHIGKEITEN-1213.md` | vorhanden |  |
 | S03 | `docs/schalter/zwilling-ein-zustand-1213.md` | vorhanden |  |
 | S04 | `src/modules/zwillingZustand/echtzeit.js` · L1-L14 | vorhanden | an derselben Stelle · 10/10 Ankerzeilen |
-| S05 | `src/modules/zwillingRegler/stundenKette.js` · L277-L315 | vorhanden | an derselben Stelle · 29/32 Ankerzeilen |
+| S05 | `src/modules/zwillingRegler/stundenKette.js` · L277-L315 | vorhanden | an derselben Stelle · 28/32 Ankerzeilen |
 | S06 | `src/modules/zwillingRegler/leitstand/kette.js` · L110-L193 | vorhanden | an derselben Stelle · 65/68 Ankerzeilen |
 | S07 | `src/modules/zwillingRegler/kettePremium/wahrheit.js` · L1-L35 | vorhanden | an derselben Stelle · 29/31 Ankerzeilen |
 | S08 | `src/modules/zwillingRegler/leitstandPremium/modell.js` · L19-L53 | vorhanden | an derselben Stelle · 22/31 Ankerzeilen |
@@ -58,7 +58,7 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 
 | Réf. | Cible citée | Statut | Ligne approximative / indice |
 |---|---|---|---|
-| S17 | `src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx` · L1-L41 | vorhanden | heute ~L2-L42 (+1) · 33/33 Ankerzeilen |
+| S17 | `src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx` · L1-L41 | vorhanden | heute ~L2-L42 (+1) · 32/33 Ankerzeilen |
 | S18 | `src/modules/zwillingRegler/leitstand/simulator.js` · L312-L360 | vorhanden | an derselben Stelle · 44/44 Ankerzeilen |
 | S19 | `src/modules/zwillingRegler/q2/neueBaustelle.js` · L24-L75 | vorhanden | an derselben Stelle · 40/44 Ankerzeilen |
 | S20 | `src/modules/zwillingRegler/conceptReste/vorplan.js` · L1-L17 | vorhanden | an derselben Stelle · 14/14 Ankerzeilen |
@@ -96,11 +96,11 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | S47 | `docs/zwilling/IMPAKT-ETAPE5B-1213.md` | vorhanden |  |
 | S48 | `src/modules/zwillingRegler/leitstand/lvAbrufe.js` | vorhanden |  |
 | S49 | `src/modules/tagesbericht/digzwLage.js` | vorhanden |  |
-| S50 | `src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx` · L205-L233 | vorhanden | an derselben Stelle · 24/25 Ankerzeilen |
+| S50 | `src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx` · L205-L233 | vorhanden | an derselben Stelle · 23/25 Ankerzeilen |
 | S51 | `src/modules/statistik/entscheidungen.js` · L312-L346 | vorhanden | an derselben Stelle · 33/33 Ankerzeilen |
 | S52 | `docs/schalter/zwilling-impakt-mehr-1213.md` | vorhanden |  |
-| S53 | `src/modules/zwillingZustand/zustand.js` · L1-L26 | vorhanden | an derselben Stelle · 19/19 Ankerzeilen |
-| S54 | `src/modules/zwillingRegler/stufe5/stand.js` · L1-L28 | vorhanden | an derselben Stelle · 21/21 Ankerzeilen |
+| S53 | `src/modules/zwillingZustand/zustand.js` · L1-L26 | vorhanden | an derselben Stelle · 18/19 Ankerzeilen |
+| S54 | `src/modules/zwillingRegler/stufe5/stand.js` · L1-L28 | vorhanden | an derselben Stelle · 19/21 Ankerzeilen |
 | S55 | `src/modules/zwillingRegler/q2rest/objektVerlauf.js` · L1-L18 | vorhanden | an derselben Stelle · 16/16 Ankerzeilen |
 | S56 | `src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js` · L1-L24 | vorhanden | an derselben Stelle · 19/19 Ankerzeilen |
 | S57 | `src/modules/zwillingRegler/q6/simAbsicht.js` · L1-L32 | vorhanden | an derselben Stelle · 22/22 Ankerzeilen |

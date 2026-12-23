@@ -278,7 +278,7 @@ describe("⑥ gardes", () => {
     const i = "src/modules/tagesbericht/index.js";
     // Z1 (23.12, zwilling:nach_planspiel_1223) : l'enveloppe du nouvel écran, sur deux lignes existantes ; tout le reste se compare comme avant.
     const ohneNeu = (t) => t.replace(' import { mitZwillingNeu } from "../zwillingNeu/mein/MeinZwillingTor.jsx"; /* zwilling:nach_planspiel_1223 (AUS : le même élément) */', "")
-      .replace("mitPlanspiel(mitZwillingNeu(mitGemeinsamerListe(", "mitPlanspiel(mitGemeinsamerListe(").replace("useVerdikte: useV2Verdikte })))); rueckgabeTorSetzen", "useVerdikte: useV2Verdikte }))); rueckgabeTorSetzen");
+      .replace("mitPlanspiel(mitZwillingNeu(mitGemeinsamerListe(", "mitPlanspiel(mitGemeinsamerListe(").replace(/(useVerdikte: useV2Verdikte \}\){3})\)(\)?; rueckgabeTorSetzen)/, "$1$2");   // une parenthèse, celle de mitZwillingNeu ; celle de mitLoeschResten part avec sa ligne, plus bas
     const neu = ohneNeu(lies(i)).split("\n"), vor = alt(i).split("\n");
     expect(neu.length).toBe(vor.length);
     const ohneHz = (z) => z.replace(' import { mitLoeschResten } from "../../components/mitLoeschResten.js";', "").replace("mitLoeschResten(mitPlanspiel(", "mitPlanspiel(").replace("useV2Verdikte })))); rueck", "useV2Verdikte }))); rueck")   // 23.12.2026 : la ligne « Nicht fertig gelöscht »
