@@ -11,6 +11,7 @@ import { createClient as echt } from '@supabase/supabase-js'
 import { istLeseRpc, istLeseFunktion } from '../../../../lib/leseAufrufe.js'
 import { LESE_RUFE } from './leseRufe.gen.js'
 import { jeton, sitzungJetzt, sitzungHoeren } from './zugang.js'
+import { gemeinsam } from './gemeinsam.js'
 
 /** Lectures que le schéma dit VOLATILE pour une autre raison qu'une écriture. */
 export const LIEST_AUCH = Object.freeze({ netz_zwilling_verlauf: 'nur wegen gen_random_uuid (Pseudonyme je Lesung), 20261204200010' })
@@ -30,8 +31,12 @@ export const nurLesen = (hole) => async (ein, init = {}) => {
   return new Response(JSON.stringify({ code: 'NUR_LESEN', message: 'Der Planspiel-Worker liest nur.' }), { status: 405, headers: { 'content-type': 'application/json' } })
 }
 const kanal = () => { const k = { on: () => k, subscribe: () => k, unsubscribe: async () => 'ok', send: async () => 'ok', track: async () => 'ok', untrack: async () => 'ok', presenceState: () => ({}), state: 'closed', topic: '' }; return k }
+let unterwegs = null
+/** Une sonnette : ce qui est encore en route est parti avant le changement et ne sert plus à qui demande maintenant. */
+export const unterwegsVergessen = () => { if (unterwegs) unterwegs.vergessen() }
 export function createClient(url, key, opts = {}) {
-  const g = opts.global || {}, sb = echt(url, key, { ...opts, auth: undefined, accessToken: () => jeton(), global: { ...g, fetch: nurLesen(g.fetch || ((...x) => globalThis.fetch(...x))) } })
+  const g = opts.global || {}; unterwegs = gemeinsam(g.fetch || ((...x) => globalThis.fetch(...x)))
+  const sb = echt(url, key, { ...opts, auth: undefined, accessToken: () => jeton(), global: { ...g, fetch: nurLesen(unterwegs) } })
   const nein = async () => ({ data: { session: null, user: null }, error: new Error('Der Planspiel-Worker meldet niemanden an oder ab.') })
   const auth = {
     getSession: async () => { await jeton(); return { data: { session: sitzungJetzt() }, error: null } }, getUser: async () => { await jeton(); const s = sitzungJetzt(); return { data: { user: s ? s.user : null }, error: null } },
