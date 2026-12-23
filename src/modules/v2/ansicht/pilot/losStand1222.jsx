@@ -89,7 +89,7 @@ export function LosStandKarte({ nurLesen = false, start = null } = {}) {
                 <b>{`${los} · ${tt(n)}`}</b> · {tt("Stand")}: <b>{tt(standText(z && z.stand))}</b>{z && z.nachweis ? <span className="v2e-leise"> · {z.nachweis}</span> : null}
                 {nurLesen ? null : <div role="group" aria-label={`${los} ${tt("Stand")}`} style={{ display: "flex", flexWrap: "wrap", gap: ".35rem", margin: ".3rem 0 .6rem" }}>
                   {STAENDE.map(([k, t]) => <button key={k} type="button" aria-pressed={!!z && z.stand === k} disabled={laeuft} data-los-knopf={k} onClick={() => geste(los, k)}>{tt(t)}</button>)}
-                  <button type="button" aria-pressed={!z} disabled={laeuft || !z} data-los-knopf="" onClick={() => geste(los, null)}>{tt("nicht hinterlegt")}</button>
+                  <button type="button" aria-pressed={!z} disabled={laeuft || !z} title={!z ? tt("Hier ist noch kein Stand hinterlegt.") : undefined} data-los-knopf="" onClick={() => geste(los, null)}>{tt("nicht hinterlegt")}</button>
                 </div>}
               </li>
             );

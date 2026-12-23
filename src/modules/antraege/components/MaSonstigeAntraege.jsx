@@ -126,7 +126,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
                       onClick={() => { if (nurLesen || tagFehler || frueh) return; check(s); }}>📍 {tt(frueh ? frueh.text : "Ich bin vor Ort")}</button>}
                     {zeigeStatus && neben.map((st) => (
                       <button key={st.key} type="button" className={akt === st.key ? "btn-prim sm" : "btn-ghost sm"}
-                        aria-pressed={akt === st.key} disabled={st.key === "unterwegs" && (akt === "vorort" || akt === "feierabend")} style={{ width: "auto", flex: "0 0 auto", whiteSpace: "nowrap" }}
+                        aria-pressed={akt === st.key} disabled={st.key === "unterwegs" && (akt === "vorort" || akt === "feierabend")} title={st.key === "unterwegs" && (akt === "vorort" || akt === "feierabend") ? tt("Du bist schon angekommen.") : undefined} style={{ width: "auto", flex: "0 0 auto", whiteSpace: "nowrap" }}
                         onClick={() => statusGeste(s, st.key)}>{tt(st.label)}</button>
                     ))}
                   </div>

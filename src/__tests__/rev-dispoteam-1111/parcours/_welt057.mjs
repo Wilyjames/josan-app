@@ -37,6 +37,8 @@ export async function weltStarten() {
   async function anmelden(drole, viewport = { width: 1366, height: 768 }) {
     const rest = new PgRest(db, nutzer);
     const ctx = await browser.newContext({ viewport, serviceWorkers: "block", timezoneId: "Europe/Berlin", locale: "de-DE" });
+    // 23.12.2026 : la permission refusée est POSÉE (comme _welt.mjs), plus laissée au Chromium installé, qui répond « default » ou « denied » selon sa version.
+    await ctx.addInitScript(() => { try { Object.defineProperty(window.Notification, "permission", { get: () => "denied" }); } catch { /* sans Notification */ } });
     await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
       const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
       const a = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));

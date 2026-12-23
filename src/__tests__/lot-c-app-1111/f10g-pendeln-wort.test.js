@@ -6,7 +6,7 @@ describe("LOT C · F10g — le toast de l'Abwesenheits-Abgleich", () => {
   it("dit « noch unsicher », jamais « pendeln »", () => {
     const m = /toast\((`[^`]*bestätigte Zuweisung\(en\)[^`]*`),"err"\)/.exec(zeile("bestätigte Zuweisung(en) wegen Abwesenheit"));
     const t = ausfuehren(`return ${m[1]};`, { r: { faelle: [1, 2] } });
-    expect(t).toBe("2 bestätigte Zuweisung(en) wegen Abwesenheit auf „noch unsicher\" gesetzt — Einsatzleitung benachrichtigt.");
+    expect(t).toBe("2 bestätigte Zuweisung(en) wegen Abwesenheit auf „noch unsicher“ gesetzt — Einsatzleitung benachrichtigt.");
     expect(t).not.toMatch(/pendeln/);
   });
 });

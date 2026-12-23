@@ -103,9 +103,9 @@
     {
       "id": "abwesenheit.entscheidMaBenachrichtigen",
       "titre_de": "Mitarbeiter über die Entscheidung benachrichtigen (Chat + Glocke)",
-      "appels": ["src/modules/abwesenheit/wirkung.js:269", "src/modules/abwesenheit/wirkung.js:320"],
+      "appels": ["src/modules/abwesenheit/wirkung.js:269", "src/modules/abwesenheit/wirkung.js:325"],
       "ecrit": [{"art": "kv", "cible": "state:msgs"}, {"art": "repository", "cible": "notificationsRepository.sende"}],
-      "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:317)",
+      "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:322)",
       "bouton": null,
       "declencheur": "geste:abwesenheit.entscheidTor",
       "suivants": ["abwesenheit.antragZurueckziehen", "abwesenheit.urlaubAenderungBeantragen"],
@@ -114,13 +114,13 @@
       "peutAussi": ["einsatzleiter", "teamleiter", "lohn", "chefin", "master"],
       "signaux": [
         {"type": "nachricht", "ou": "src/modules/abwesenheit/wirkung.js:269", "quoi": "Nachricht in state:msgs « ✅/✕ Urlaub — genehmigt/abgelehnt … » (id abw:<id>:<status>)", "devrait": false},
-        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:327", "quoi": "ma:<id> « antrag_entschieden » (nur herkunft entscheidung)", "devrait": false}
+        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:332", "quoi": "ma:<id> « antrag_entschieden » (nur herkunft entscheidung)", "devrait": false}
       ]
     },
     {
       "id": "abwesenheit.zeitMeldungFolgeErledigen",
       "titre_de": "Nachmeldung/Reklamation als erledigt markieren (Ist erfasst)",
-      "appels": ["src/modules/abwesenheit/zeitMeldungFolgeTor.js:26", "src/modules/abwesenheit/zeitMeldungFolgeTor.js:27", "src/modules/abwesenheit/wirkung.js:315"],
+      "appels": ["src/modules/abwesenheit/zeitMeldungFolgeTor.js:26", "src/modules/abwesenheit/zeitMeldungFolgeTor.js:27", "src/modules/abwesenheit/wirkung.js:320"],
       "ecrit": [{"art": "kv", "cible": "state:antraege"}],
       "ecran": "keine — Wächter zeitMeldung/components/FolgeWaechter.jsx (gemountet von AbwesenheitWaechter.jsx:79)",
       "bouton": null,
