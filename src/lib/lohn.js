@@ -1,5 +1,5 @@
 import { lohnEinstellungWert } from "./lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt, satzFunktionAm } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js"; import { schalterAn as lohnFlagAn } from "./schalterKarte.js"; import { ohnePauseSchicht } from "./ohnePauseSchicht.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js"; import { feiertageArbeitsort } from "./feiertageLand.js"; import { lohnPauseQuelle, lohnPauseMarke, lohnPauseRetenue, LOHN_PAUSE_DEKLARIERT_SCHALTER } from "./lohnPauseDeklariert.js"; /* n°1012 (zeit:lohn_pause_deklariert_1122, AUS) */ /* T44 : férié du lieu de travail (AUS) */   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
-import { revDate, isoDay, minutenSeitBasis, berlinTag, berlinTeile, berlinInstant, datesSchalterAn, MINUTEN_BERLIN } from "./dates.js";   // audit-1111 ⑦ : la lecture murale de Berlin (interrupteur AUS)
+import { minutenLaeufe, imFenster } from "./minutenLaeufe1223.js"; import { revDate, isoDay, minutenSeitBasis, berlinTag, berlinTeile, berlinInstant, datesSchalterAn, MINUTEN_BERLIN } from "./dates.js";   // audit-1111 ⑦ : la lecture murale de Berlin (interrupteur AUS)
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
 import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie, setEigeneFunktionen, setKombinationen } from "./funktionen.js";
@@ -724,8 +724,8 @@ export function zuschlaegeFuer(sd,e,date,rate){
       continue;}
     const v=r.von?parseHM(r.von):null,b=r.bis?parseHM(r.bis):null;
     const inWin=(t)=>{if(v==null||b==null)return true;return v<=b?(t>=v&&t<b):(t>=v||t<b);};
-    let m=0,mNach=0;
-    for(let i=0;i<gel.length;i++){
+    let m=0,mNach=0;const lf=minutenLaeufe(gel);if(lf)for(const s of lf){const ja=r.typ==="nacht"||r.typ==="immer"||(r.typ==="tag"?!!s.d&&(r.tage||[]).includes((s.d.getDay()+6)%7):r.typ==="feiertag"&&!!s.d&&feyAm(s.d));if(!ja)continue;const n=imFenster(s.a,s.b,v,b);m+=n;if(iMitternacht>0&&s.i>=iMitternacht)mNach+=n;}   // 23.12 : par tranches (minutenLaeufe1223.js) ; la boucle ci-dessous reste pour des minutes non entières
+    else for(let i=0;i<gel.length;i++){
       const t=gel[i].t,d=gel[i].d;
       let hit=false;
       if(r.typ==="nacht")hit=inWin(t);
@@ -1490,7 +1490,7 @@ function pauseFuerSchicht(von,bis,brutto,datum,quelle){
 //  commencent avant (ordre : jour, début, id). L'ÜZ du jour tombe ainsi sur ses dernières heures, une seule fois.
 //  Sans ce champ (appelant pas encore branché), le calcul reste celui d'un Einsatz seul.
 // ============================================================
-const _uezTag=(e)=>{const d=e&&e.date;if(d instanceof Date&&!isNaN(d))return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;const s=String(d||"").slice(0,10);return/^\d{4}-\d{2}-\d{2}$/.test(s)?s:"";};
+export const _uezTag=(e)=>{const d=e&&e.date;if(d instanceof Date&&!isNaN(d))return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;const s=String(d||"").slice(0,10);return/^\d{4}-\d{2}-\d{2}$/.test(s)?s:"";};
 export function mitUezTagesVorlauf(einsaetze,netVon=null){   // `netVon(e)` : le net PAYÉ (Ist, abrechnung) quand l'appelant le connaît
   const liste=(einsaetze||[]).map((e,i)=>({e,i,tag:_uezTag(e),wer:String((e&&(e.maId||e.name))||"").trim().toLowerCase(),ab:parseHM(e&&e.von)}));
   const ord=[...liste].sort((x,y)=>x.wer<y.wer?-1:x.wer>y.wer?1:x.tag<y.tag?-1:x.tag>y.tag?1:((x.ab??0)-(y.ab??0))||String((x.e&&x.e.id)||"").localeCompare(String((y.e&&y.e.id)||""))||x.i-y.i);

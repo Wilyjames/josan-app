@@ -10,22 +10,26 @@ import { Fragment, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { RECHENWEG_TEXT, rechenweg, zahlText } from "../rechenweg.js";
 import { Rechenweg } from "./Rechenweg.jsx";
+import { nurDrucken } from "../../../lib/export/nurDrucken.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const GRUPPEN = [["seite", "Blatt und Seite"], ["annaeherung", "Annäherungsstrecke je Gleis"], ["warngeber", "Warngeber"], ["feste_absperrung", "Feste Absperrung"]];
 const hinweisText = (h) => { const t = RECHENWEG_TEXT[h.code]; return typeof t === "function" ? t(h) : t || h.code; };
 
-export function RechenwegAbschnitt({ plan, modell, optionen, haus }) {
+export function RechenwegAbschnitt({ plan, modell, optionen, haus, dossier }) {
   const [gewaehlt, setGewaehlt] = useState(null);
   const o = optionen || {};
   const r = useMemo(() => rechenweg(modell, plan, o.rechenweg, { haus, planKmAbsteigend: o.planKmAbsteigend }), [modell, plan, o.rechenweg, o.planKmAbsteigend, haus]);
   if (!plan || !modell) return null;
   const weg = r.wege.find((w) => w.id === gewaehlt) || r.wege[0] || null;
+  // sur le papier, un calcul seul doit dire de quel plan il vient
+  const kopf = [modell.kopf && modell.kopf.nummer ? `${tt("Sicherungsplan")} ${modell.kopf.nummer}` : "", dossier && dossier.version != null ? `${tt("Projektierung Version")} ${dossier.version}` : ""].filter(Boolean).join(" · ");
   return (
     <section className="sec" data-anker="projektierung-rechenweg">
       <div className="sec-h"><span className="sec-n">🧮</span><span className="sec-t">{tt("RECHENWEG")}</span>
-        <div className="sec-act no-print">{weg && <button className="btn-ghost" data-anker="projektierung-rechenweg-drucken" onClick={() => window.print()}>{tt("Rechenweg drucken")}</button>}</div></div>
+        <div className="sec-act no-print">{weg && <button className="btn-ghost" data-anker="projektierung-rechenweg-drucken" onClick={(e) => nurDrucken(e.currentTarget.closest("section"))}>{tt("Rechenweg drucken")}</button>}</div></div>
       <div className="sec-b">
+        {kopf && <p className="print-title" data-anker="projektierung-rechenweg-kopf">{kopf}</p>}
         <div className="hint no-print">{tt("Jede Zahl des Plans mit gegebenen Werten, Formel, Berechnung, Rundung und Quelle – zum Nachrechnen von Hand.")}</div>
         {r.hinweise.map((h, i) => <div key={i} className="hint" data-anker={`projektierung-rechenweg-hinweis-${h.code}`}>{tt(hinweisText(h))}</div>)}
         {r.wege.length > 0 && <div className="no-print fgrid"><label className="f2">{tt("Welche Zahl?")}

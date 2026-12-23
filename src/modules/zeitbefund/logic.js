@@ -377,6 +377,15 @@ export function istUnentschieden(zb) {
   return !plan || !gleicheUhrzeit(plan.von, ist.von) || !gleicheUhrzeit(plan.bis, ist.bis);   // F11a : « 7:00 » = « 07:00 »
 }
 
+/** Ce qu'une journée passée doit encore à l'heure réelle : « fehlt » (à demander), « entscheiden » (gemeldet, à trancher), "" (rien).
+ *  Une présence confirmée, ou personne n'a rien dit : l'heure manque. Une absence n'attend pas d'heure. Une règle, lue par Josan et par le Lohn-Monat. */
+export function istStand(zb) {
+  if (!zb) return "";
+  if (istUnentschieden(zb)) return "entscheiden";
+  if (zb.abwesenheit || (zb.praesenz && zb.praesenz.status === "abwesend") || (zb.durchfuehrung && zb.durchfuehrung.status === "nicht_durchgefuehrt")) return "";
+  return zb.ist && clean(zb.ist.von) && clean(zb.ist.bis) ? "" : "fehlt";
+}
+
 /** Les personnes encore `offen` d'un lot — ce que la clôture de mois NOMME
  *  quand elle refuse (clause 226 ; §5.2 : « une Ampel qui dit rouge sans dire
  *  pourquoi ne fait que déplacer la question »). */

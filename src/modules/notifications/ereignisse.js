@@ -1727,19 +1727,11 @@ export const CHAT_NACHRICHT_TYP = "chat_nachricht";
  *  raconterait le fil au lieu d'y renvoyer. */
 export const CHAT_VORSCHAU_MAX = 80;
 
-/** Place réservée au canal (« :ma:<uuid> » = 40, « :dispo:<rolle> »). */
-const CHAT_KANAL_PLATZ = 42;
-
 /** La base d'id d'UN message : (fil × message). Le canal s'y ajoute. */
 export function chatNotifBasis(konvId, msgId) {
   const k = clean(konvId);
   const m = clean(msgId);
-  if (!k || !m) return null;
-  // A5 (23.12) : le serveur coupe un id de cloche à 160 signes (quelle_id, quelleVon). Un message privé dépasse (deux noms dans
-  // le fil, repris dans l'id du message) : le destinataire, écrit à la FIN, tombait — cloche refusée (42501), ou deux messages
-  // confondus. Trop long → la fin de l'id du message (la fin de son uuid) ; court → l'id d'avant, inchangé.
-  const kurz = CHAT_NACHRICHT_PRAEFIX.length + k.length + 1 + m.length + CHAT_KANAL_PLATZ > 160 ? m.slice(-24).replace(/^[^a-zA-Z0-9]+/, "") : m;
-  return `${CHAT_NACHRICHT_PRAEFIX}${k}:${kurz}`;
+  return (k && m) ? `${CHAT_NACHRICHT_PRAEFIX}${k}:${CHAT_NACHRICHT_PRAEFIX.length + k.length + 1 + m.length + 42 > 160 ? m.slice(-24).replace(/^[^a-zA-Z0-9]+/, "") : m}` : null;   // A5 (23.12) : le serveur coupe un id de cloche à 160 signes (quelleVon) et le destinataire, écrit à la FIN (« :ma:<uuid> », 42 signes au plus), tombait : cloche refusée (42501). Trop long → la fin de l'id du message (la fin de son uuid) ; court → l'id d'avant
 }
 
 /** L'aperçu : une seule ligne, bornée. Un message vide n'invente pas de texte

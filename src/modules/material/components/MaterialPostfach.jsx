@@ -6,7 +6,7 @@
 //  seule ; chaque ligne ouvre le Reiter du geste (`onOeffnen(seg)`). La
 //  Kaution n'apparaît qu'aux profils d'argent (`mieteGeldSicht`).
 // ============================================================
-import { useMemo, useState } from "react";
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";
 import { useProjekteFuerEnde } from "../useProjekteFuerEnde.js";   // 14.11 · train 42 : la clôture du projet termine la Baustelle (interrupteur AUS)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
@@ -30,7 +30,7 @@ export default function MaterialPostfach({ mat = {}, engpass = null, weeks = [],
     <section className="sec" data-anker="material.postfach">
       <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
         <span className="sec-t">{tt("MATERIAL-POSTFACH")}</span>
-        <span className="sec-act fns" data-anker="material.postfach-zahl">{n ? `${n} ${tt("offen")}` : tt("nichts offen")}</span></div>
+        <span className="sec-act fns" data-anker="material.postfach-zahl">{n ? `${n} ${tt("offen")}` : tt(oderLuecke("nichts offen"))}</span></div>
       <div className="sec-b">
         <button type="button" className="btn-ghost sm no-print" aria-expanded={offen} data-anker="material.postfach-klappe"
           onClick={() => setOffen((x) => !x)}>{tt(offen ? "Postfach ausblenden" : "Postfach anzeigen")}</button>

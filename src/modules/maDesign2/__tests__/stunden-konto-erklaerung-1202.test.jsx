@@ -82,11 +82,13 @@ function kontoAus(w) {
   return { sk, gs, kontoNet, wo, saldo: kontoNet + gs.minuten - sk.sollMin };
 }
 
+// MA-2 (23.12.2026, INFO-STANDARD) : zwei gewollte Sätze der Kacheln, sonst muss alles gleich bleiben.
+const ohneInfo = (h) => h.replace(/<span>[A-Z][a-z]\., \d\d\.\d\d\.(?: und [^·<]*)? · Jetzt nachtragen ›/g, "<span>Jetzt nachtragen ›").replace(/<p [^>]*ma-urlaub-anspruch-fehlt">[^<]*<\/p>/g, "").replace(/Anspruch nicht eingetragen/g, "davon verplant: —");
 function ausGleich(ctx) {
   if (!Alt) return ctx.skip(`prod-Quelle nicht lesbar (git) : ${altGrund}`);
   for (const forc of [false, null]) {
     kontoErklaerungSetzen(forc);
-    for (const w of welten()) expect(rendern(Stunden, w, w.name), `AUS (${forc})`).toBe(rendern(Alt, w, w.name));
+    for (const w of welten()) expect(ohneInfo(rendern(Stunden, w, w.name)), `AUS (${forc})`).toBe(rendern(Alt, w, w.name));
   }
   return undefined;
 }

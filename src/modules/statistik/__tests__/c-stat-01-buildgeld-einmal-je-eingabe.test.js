@@ -66,7 +66,8 @@ beforeAll(() => {
   Q.daten.set(JSON.stringify(FIRMEN_QUELLEN_QK), { data: { antraege: [], schulungen: [], buero: [], bueroKonfig: {}, azk: null }, isLoading: false });
 });
 afterAll(() => vi.useRealTimers());
-beforeEach(() => { R.slots = []; zaehler.n = 0; ST.wert = stNeu(); });
+const { _merkVergessen } = await import("../../../lib/merkPlaetze1223.js");   // 23.12 : buildGeld se partage aussi ENTRE les écrans ; chaque cas part sans mémoire
+beforeEach(() => { _merkVergessen(); R.slots = []; zaehler.n = 0; ST.wert = stNeu(); });
 
 const hookRentab = useRentabilitaet, hookErgebnisse = useFirmenErgebnisse;   // joués comme des fonctions (voir l'en-tête) : pas des hooks de composant
 const rentab = (st, mehr) => { neuerLauf(); return hookRentab({ ...W, st, ksAnfragen: [], periode: "monat", anker: ANKER, sortBy: "gewinn", ablegen: false, ...mehr }); };
@@ -157,5 +158,26 @@ describe("c-stat 01 · useFirmenErgebnisse — une semaine de plus au Cockpit ne
     neuerLauf(); expect(hookErgebnisse({ ...W, data: { weeks: [] }, perioden: P1 })).toBeNull();
     R.slots = []; expect(lauf([])).toBeNull();
     expect(zaehler.n).toBe(0);
+  });
+});
+
+describe("23.12 · perf:app_tempo_1223 — les périodes en étapes", () => {
+  it("les étapes rendent exactement ce que rend le calcul d'un bloc", async () => {
+    const { firmenErgebnisseSchritte, firmenErgebnisSchritte, firmenErgebnis } = await import("../firmenkosten.js");
+    const { inSchritten } = await import("../../../lib/inSchritten1223.js");
+    const q = { ...W, st: stNeu(), quellen: Q.daten.get(JSON.stringify(FIRMEN_QUELLEN_QK)).data, befund: null, lohnZaehlt: null };
+    const perioden = [{ periode: "woche", anker: ANKER }, { periode: "jahr", anker: ANKER }]; let n = 0; const o = { ms: 0, pause: async () => { n += 1; } };
+    expect(ohneTs(await inSchritten(firmenErgebnisseSchritte({ ...q, perioden }), o))).toEqual(ohneTs(firmenErgebnisse({ ...q, perioden }))); expect(n).toBeGreaterThan(5);
+    expect(ohneTs(await inSchritten(firmenErgebnisSchritte({ ...q, periode: "jahr", anker: ANKER }), o))).toEqual(ohneTs(firmenErgebnis({ ...q, periode: "jahr", anker: ANKER })));
+  });
+  it("AN : null tant que le calcul n'est pas fini (comme pendant une lecture) ; la place remplie : le même résultat, sans buildGeld", async () => {
+    const { perfStartLeserSetzen } = await import("../../../lib/imLeerlauf.js"); const { reihePlatz } = await import("../geldGeteilt1223.js");
+    const perioden = [{ periode: "monat", anker: ANKER }], lauf = () => { neuerLauf(); return hookErgebnisse({ ...W, perioden }); };
+    const aus = lauf(); R.slots = []; _merkVergessen(); zaehler.n = 0; perfStartLeserSetzen((k) => k === "perf:app_tempo_1223");
+    try {
+      expect(lauf()).toBeNull(); expect(zaehler.n).toBe(0);
+      const eingaben = R.slots.find((s) => Array.isArray(s.wert) && s.wert.length === 12).wert; reihePlatz(eingaben, () => aus);
+      expect(lauf()).toBe(aus); expect(zaehler.n).toBe(0);
+    } finally { perfStartLeserSetzen(null); }
   });
 });

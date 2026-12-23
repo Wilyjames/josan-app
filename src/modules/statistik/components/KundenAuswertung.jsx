@@ -45,7 +45,7 @@ export default function KundenAuswertung({ zeilen = [], sortBy = "gewinn", lohnU
             <th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Material")}</th>
             <th className="r">{tt("Unterkunft")}</th><th className="r">{tt("Sonstige")}</th>
             <th className="r">{tt("Pauschal-Umlage")}</th><th className="r">{tt("Kosten")}</th>
-            <th className="r">{tt("Gewinn")}</th><th className="r">{tt("Marge")}</th>
+            <th className="r">{tt("Gewinn mit Plan")}</th><th className="r">{tt("Marge")}</th>
           </tr></thead>
           <tbody>
             {gruppen.map((g) => (
@@ -60,7 +60,7 @@ export default function KundenAuswertung({ zeilen = [], sortBy = "gewinn", lohnU
                 <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(g.sonstige)}</td>
                 <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(g.pauschalUmlage)}</td>
                 <td className="r tnum" data-lbl={tt("Kosten")}>{eur(g.kosten)}{lohnUnbekannt ? " *" : ""}</td>
-                <td data-lbl={tt("Gewinn")} className={"r tnum " + (g.gewinn < 0 ? "st-rot" : "st-gruen")}>
+                <td data-lbl={tt("Gewinn mit Plan")} className={"r tnum " + (g.gewinn < 0 ? "st-rot" : "st-gruen")}>
                   <b>{g.gewinn >= 0 ? "▲ " : "▼ "}{eur(g.gewinn)}{lohnUnbekannt ? " *" : ""}</b></td>
                 <td className="r tnum" data-lbl={tt("Marge")}>{prozent(g.marge)}{lohnUnbekannt && g.marge != null ? " *" : ""}</td>
               </tr>

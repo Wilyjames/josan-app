@@ -135,7 +135,7 @@ describe("③ l'écran du MA (Anträge › MaAntragAktionen) et la boîte du dé
     H.schalter[MA] = "an";
     expect(zeige({ antrag: G({ status: "genehmigt" }) })).toContain('data-anker="ma-antrag-aktionen"');
     expect(zeige({ antrag: G({ status: "genehmigt" }), nurLesen: true })).toBe("");
-    expect(zeige({ antrag: G({ status: "eingereicht" }) })).toBe("");
+    expect(zeige({ antrag: G({ status: "eingereicht" }) })).not.toContain("gespraech-termin");   // MA-3 23.12 : seul le délai de la demande s'y lit
     expect(zeige({ antrag: { ...G({ status: "genehmigt" }), typ: "urlaub" } })).toBe("");
   });
   it("EIN : la ligne lit la porte de lecture et dit jour, heure (Berlin), fin, lieu, l'autre personne — jamais le Thema", async () => {

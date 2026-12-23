@@ -69,9 +69,9 @@ export function regelnFuer(anker, zusatz = null) {
     `@container v2e (min-width:40rem){${S} td:last-child>b:only-child{white-space:nowrap}}`,   // au téléphone, l'interdit de coupure écrasait les autres colonnes
     `${S} .v2e-vgl-zeile{display:grid;grid-template-columns:minmax(0,1fr) fit-content(55%);align-items:start;column-gap:1rem}`,
     `${S} .v2e-vgl-zeile:has(>button){grid-template-columns:minmax(0,13rem) minmax(0,1fr) auto;align-items:center}`,
-    `${S} .v2e-vgl-zeile:has(>button)>:last-child{text-align:left}`,
+    `${S} .v2e-vgl-zeile>button:last-child,${S} .v2e-vgl-zeile>button~:last-child{text-align:left}`,
     `${S} .v2e-vgl-zeile>:nth-child(n+4){grid-column:1/-1}`,
-    `@container v2e (max-width:40rem){${S} .v2e-vgl-zeile:has(>button){grid-template-columns:minmax(0,1fr);row-gap:.375rem}${S} .v2e-vgl-zeile:has(>button)>button{justify-self:start}${S} .v2e-vgl-zeile:has(>button)>span:first-child{font-weight:650}}`,
+    `@container v2e (max-width:40rem){${S} .v2e-vgl-zeile:has(>button){grid-template-columns:minmax(0,1fr);row-gap:.375rem}${S} .v2e-vgl-zeile>button:is(button){justify-self:start}${S} .v2e-vgl-zeile>span:first-child:has(~button){font-weight:650}}`,
     `${S} [data-anker="v2.krise.chronik"] .v2e-id{display:none}`,
     `${S} .v2f-zeit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}`,
     `${S} .v2f-zeit>div>b{font-size:var(--fs-lg);line-height:1.3}`,

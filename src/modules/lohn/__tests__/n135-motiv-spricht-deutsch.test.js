@@ -31,8 +31,8 @@ describe("n°135 · le motif du journal AZK écrit en allemand", () => {
     const quelle = String.raw`(?:\(Vertrag\)|\$\{sollWort\})`;
     expect(SRC, "l'Aufbau").toMatch(new RegExp(String.raw`grund: \`Ist \$\{hDe\(n\.azk\.ist\)\} h über Soll \$\{hDe\(n\.azk\.soll\)\} h ` + quelle + "`"));
     expect(SRC, "l'Abbau").toMatch(new RegExp(String.raw`grund: \`Ist \$\{hDe\(n\.azk\.ist\)\} h unter Soll \$\{hDe\(n\.azk\.soll\)\} h ` + quelle + "`"));
-    if (SRC.includes("${sollWort}")) {   // la source du Soll : « (Vertrag) » sans réglage AZK
-      expect(SRC).toMatch(/const sollWort = n\.azk\.sollQuelle === "azk-einstellung" \? "\(AZK-Einstellung\)" : "\(Vertrag\)";/);
+    if (SRC.includes("${sollWort}")) {   // la source du Soll : « (Vertrag) » par défaut ; A5 23.12 : sans contrat, « (Standard-Referenz) » comme le tableau du dessus
+      expect(SRC).toMatch(/const sollWort = n\.azk\.sollQuelle === "azk-einstellung" \? "\(AZK-Einstellung\)" : n\.azk\.sollQuelle === "standard-referenz" \? "\(Standard-Referenz\)" : "\(Vertrag\)";/);
     }
   });
 

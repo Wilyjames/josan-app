@@ -5,6 +5,7 @@
 //  publique, aucun stockage neuf. Les images (logo, signatures, Skizze,
 //  photos) sont passées par l'appelant, déjà lues.
 // ============================================================
+import { winAnsiSchuetzen } from "../../lib/export/winansi.js";
 import {
   KOPF, UNTERTITEL, ABSCHNITT_1, ABSCHNITT_2, ABSCHNITT_3, ABSCHNITT_4, ABSCHNITT_5, ABSCHNITT_6, UNTERSCHRIFTEN, FUSS,
   TANK_KRANZ, ZUSTAND_STUFEN, ZUSTAND_ZEILEN, AUSSTATTUNG, ZULASSUNG_ART, BESTAETIGUNGEN, titelFuer,
@@ -61,7 +62,7 @@ export async function josanPdfLaden(p, fahrzeug = null, bilder = {}) {
 /** Le document jsPDF, sans le télécharger (banc, capture). */
 export async function josanPdfBauen(p, fahrzeug = null, bilder = {}) {
   const { jsPDF } = await import("jspdf");
-  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const doc = winAnsiSchuetzen(new jsPDF({ unit: "mm", format: "a4" }));   // A6 23.12 : « Łukasz » sortait « Aukasz » (R34, comme les autres moteurs)
   const S = josanSeite(p, fahrzeug);
   const R = 14, B = 210 - 2 * R, UNTEN = 285, HALB = (B - 6) / 2;
   let y = 12;

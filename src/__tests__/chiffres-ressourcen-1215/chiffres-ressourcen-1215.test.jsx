@@ -120,7 +120,7 @@ describe("hotfix:chiffres_ressourcen_1215 — clé AN, valeurs en or", () => {
   it("R9 · Wirtschaft / Defizit : sans aucun Erlös, « nicht gemessen » au lieu de 0 € ; avec Erlös, inchangé", () => {
     const w = wirtschaftBefund({ zeilen: W.OHNE_ERLOES, einsaetze: [], heute: W.HEUTE, von: "2026-12-01", bis: "2026-12-31" });
     expect(w.titel).toBe("Prognose der nächsten 8 Wochen: nicht gemessen — kein Erlös erfasst (2 Baustellen)");
-    expect(zahlen(w)).toEqual(["– Gewinn gemessen — nicht gemessen, kein Erlös", "– Prognose 8 Wochen — nicht gemessen", "– Prognose im Minus — nicht gemessen"]);
+    expect(zahlen(w)).toEqual(["– Gewinn bis heute — nicht gemessen, kein Erlös", "– Prognose 8 Wochen — nicht gemessen", "– Prognose im Minus — nicht gemessen"]);
     const d = defizitBefund({ zeilen: W.OHNE_ERLOES });
     expect(d.titel).toBe("Defizit nicht gemessen — 2 Baustellen ohne Erlös");
     expect(zahlen(d)).toEqual(["– im Minus — nicht gemessen, kein Erlös erfasst", "– Verlust gesamt — nicht gemessen", "2 Erlös fehlt"]);

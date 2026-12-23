@@ -47,8 +47,8 @@ describe("mod-statistik 15 · sans Lohn, Gewinn et Marge portent la marque — �
   it("CSV : les en-têtes disent « ohne Lohn » ; avec Lohn, le fichier est celui d'avant, à l'octet", () => {
     const res = { zeilen: ZEILEN, summe: { ...ZEILEN[0], baustelle: undefined } };
     const kopfOhne = rentabilitaetCsv(res, { ohneLohn: true }).split("\r\n")[0];
-    expect(kopfOhne).toBe("Baustelle;Kunde;Erloes;Lohn (nicht sichtbar);Kraftstoff;Material;Unterkunft;Sonstige;Pauschal-Umlage;Kosten (ohne Lohn);Gewinn (ohne Lohn);Marge% (ohne Lohn)");
-    expect(rentabilitaetCsv(res).split("\r\n")[0]).toBe("Baustelle;Kunde;Erloes;Lohn;Kraftstoff;Material;Unterkunft;Sonstige;Pauschal-Umlage;Kosten;Gewinn;Marge%");
+    expect(kopfOhne).toBe("Baustelle;Kunde;Erloes;Lohn (nicht sichtbar);Kraftstoff;Material;Unterkunft;Sonstige;Pauschal-Umlage;Kosten (ohne Lohn);Gewinn mit Plan (ohne Lohn);Marge% (ohne Lohn)");
+    expect(rentabilitaetCsv(res).split("\r\n")[0]).toBe("Baustelle;Kunde;Erloes;Lohn;Kraftstoff;Material;Unterkunft;Sonstige;Pauschal-Umlage;Kosten;Gewinn mit Plan;Marge%");
     expect(rentabilitaetCsv(res, { ohneLohn: true }).split("\r\n").slice(1)).toEqual(rentabilitaetCsv(res).split("\r\n").slice(1));
   });
 });

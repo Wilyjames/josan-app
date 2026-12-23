@@ -4,10 +4,14 @@ import { letzteLesung, ablageNeu } from '../direkt/ablage.js'
 import { BLOECKE } from './protokoll.js'
 import { KEIN_RECHT } from '../direkt/nichtGelesen.js'
 
-/** Le code de la page servie (public/planspiel-fassung/version.json) ; null : la page n'est pas dans ce build (le serveur rend l'app). */
+/** LA FORME de ce qui est rangé : à changer (form-3, …) SEULEMENT quand un champ de D1, D2 ou D3 change de sens, de nom ou de type, ou quand la page exige un champ neuf. Une copie
+ *  d'une autre forme n'est jamais montrée ; la première ouverture d'après lit tout de neuf, une fois. Une page repeinte garde la forme, et l'ouverture reste rapide.
+ *  form-2 (23.12.2026) : Teile de h97 (lignes sans type de paie, `wer`, `anschluss`, délais) ; avant, le code de la page servait de forme et n'avait plus bougé depuis h95c. */
+export const FORM = 'form-2'
+/** La forme, si la page est dans ce build (public/planspiel-fassung/version.json) ; null sinon (le serveur rend l'app). */
 export async function codeHolen(hole = (u, o) => fetch(u, o)) {
   const r = await hole('/planspiel-fassung/version.json', { cache: 'no-store' }); if (!r.ok || !/json/i.test(r.headers.get('content-type') || '')) return null
-  const j = await r.json(); return j && typeof j.code === 'string' && /^[0-9a-f]{8}$/.test(j.code) ? j.code : null
+  const j = await r.json(); return j && typeof j.code === 'string' && /^[0-9a-f]{8}$/.test(j.code) ? FORM : null
 }
 /** Un texte → base64(deflate-raw) : la forme de la table, que la page déballe elle-même. */
 export async function packen(text) {

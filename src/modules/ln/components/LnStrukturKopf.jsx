@@ -18,12 +18,13 @@ import { tt } from "../../../i18n.js";
 import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
 import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx";
 import { LN_NEU_LABEL, LN_STRUKTUR_ANKER, LN_ZONEN, zoneSegs, zoneVonSeg } from "../lnStruktur.js";
+import { lnZahlenSatz } from "../lnZahlen1223.js";
 import { LN_REITER_LABEL } from "../lnBereiche.js";
 
 /** La phrase du stand, sous le titre (comme « 0 Projekte · 0 Nachträge offen ») : ce qui reste à faire, zone par zone. */
 export function kopfSatz(z, laedt = false) {
   if (laedt || !z) return "";
-  return [`${z.pruefenMindestens ? "≥ " : ""}${z.pruefen || 0} ${tt("zu prüfen")}`, `${z.fehlend || 0} ${tt("fehlend")}`,
+  return [`${z.pruefenMindestens ? "≥ " : ""}${z.pruefen || 0} ${tt("zu prüfen")}`, z.fehlen == null ? `${z.fehlend || 0} ${tt("fehlend")}` : lnZahlenSatz({ ...z, pruefen: 0 }) || `0 ${tt("fehlen")}`,
     `${z.abrechnung || 0} ${tt("in der Abrechnung offen")}`].join(" · ");
 }
 

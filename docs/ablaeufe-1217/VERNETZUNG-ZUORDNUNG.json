@@ -6706,7 +6706,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.psaAusgabeUnterschrift"
@@ -6718,7 +6718,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.psaAusgabeUnterschrift"
@@ -6730,7 +6730,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:49 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.psaAusgabeUnterschrift"
@@ -20395,7 +20395,7 @@
   },
   {
    "quelle": "D2",
-   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:709",
+   "ref": "src/modules/projektierung/components/ProjektierungBereich.jsx:699",
    "ablauf": null,
    "gestes": [
     "projektierung.dossierSpeichern"
@@ -21288,7 +21288,7 @@
    "fall": "nie_gelesen",
    "regler": "Autonomie-Stufe der Ereignis-Abläufe (ausfall, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf, ln_abgelehnt, planaenderung)",
    "brancher": "Client meldet nur das Ereignis; die Stufe muss im Server-Ablauf gelesen werden und Schritt 2–4 (Vorschlag, nach Ja, selbst) auslösen.",
-   "beleg": "src/modules/zwillingZustand/laden.js:55",
+   "beleg": "src/modules/zwillingZustand/laden.js:63",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingZustand"
@@ -21302,7 +21302,7 @@
    "fall": "gelesen_ohne_wirkung",
    "regler": "Stufe 4 'Selbst in Grenzen' der Bande",
    "brancher": "Band-Schwelle ist >= 3; Stufe 4 verhält sich wie 3. Grenze (z. B. Stunden, Betrag) für Stufe 4 einführen bzw. HAND_NOETIG_ALLEIN nutzen.",
-   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46",
+   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingRegler"
@@ -21316,7 +21316,7 @@
    "fall": "nie_gelesen",
    "regler": "Stufe 5 'Lernt selbst' der Bande",
    "brancher": "Rückgängig-Quote und Verlauf als Lernsignal auswerten.",
-   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48",
+   "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
    "domaene": "netz",
    "lot": "V12",
    "gruppe": "zwillingRegler"
@@ -21386,7 +21386,7 @@
    "fall": "nie_gelesen",
    "regler": "STUFEN 1–5 (Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen)",
    "brancher": "Keine Edge Function und kein Cron dieses Lots liest eine Autonomiestufe; Verhalten ist fest verdrahtet (nur read_from-Schalter AN/AUS). Je Lauf die Stufe des Ablaufs lesen (z. B. ln-mail: 2 = nur Vorschau-Glocke, 4 = senden).",
-   "beleg": "supabase/functions/ln-mail/index.ts:511",
+   "beleg": "supabase/functions/ln-mail/index.ts:417",
    "domaene": "netz",
    "lot": "V6.netz.1",
    "gruppe": "Zwilling-Stufe in Server-Läufen"
@@ -21946,7 +21946,7 @@
    "fall": "nie_gelesen",
    "regler": "Frist eines Klaerungsfalls",
    "brancher": "Die Frist wird nur als 'ueberfaellig' angezeigt; kein Code erinnert. Als Regler: Stufe 1 = Glocke bei Ablauf an die Einsatzleitung.",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:278",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:279",
    "domaene": "lohn",
    "lot": "V11",
    "gruppe": "lohn"
@@ -29696,7 +29696,7 @@
    "quelle": "D2",
    "id": "D2.projekte1.49",
    "was": "Nachtrag : droit nachtrag (erfassen) / nachtrag_entscheiden (genehmigt/abgelehnt) séparés",
-   "beleg": "src/lib/roles.js:1139-1140 ; src/modules/projekte/repository.js:755",
+   "beleg": "src/lib/roles.js:1139-1140 ; src/modules/projekte/repository.js:759",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29786,7 +29786,7 @@
    "quelle": "D2",
    "id": "D2.projekte1.58",
    "was": "Import LV / LV DB : rien de saisi n'est perdu à la fusion ; contrôle au centime",
-   "beleg": "src/modules/projekte/lvImport.js:102 ; src/modules/projekte/lvDb.js:192",
+   "beleg": "src/modules/projekte/lvImport.js:102 ; src/modules/projekte/lvDb.js:193",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29816,7 +29816,7 @@
    "quelle": "D2",
    "id": "D2.projekte2.61",
    "was": "Une cause = un Nachtrag vivant (rouvrir un abgelehnt dont la cause est re-réclamée est refusé)",
-   "beleg": "src/modules/projekte/repository.js:701-702",
+   "beleg": "src/modules/projekte/repository.js:705-702",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -29826,7 +29826,7 @@
    "quelle": "D2",
    "id": "D2.projekte2.62",
    "was": "abgerechnet exige la Rechnungs-Nr. ; Menge genehmigt ≥ 0 par position",
-   "beleg": "src/modules/projekte/repository.js:705 ; src/modules/projekte/trackerStatus.js:146-158",
+   "beleg": "src/modules/projekte/repository.js:709 ; src/modules/projekte/trackerStatus.js:146-158",
    "art": "stufe",
    "standard": 0,
    "paie": false,
@@ -29876,7 +29876,7 @@
    "quelle": "D2",
    "id": "D2.projekte2.67",
    "was": "QM-Freigabe : seule la version suivie se libère ; retrait avec motif",
-   "beleg": "src/modules/projekte/qmFreigabe.js:146, 175",
+   "beleg": "src/modules/projekte/qmFreigabe.js:148, 175",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,

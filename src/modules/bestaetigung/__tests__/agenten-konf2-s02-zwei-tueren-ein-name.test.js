@@ -293,7 +293,7 @@ describe("S02 ⑤ — LE PRÉALABLE : ce n'est pas la Funktion, c'est LA SEMAINE
     // PRÉMISSE RÉÉCRITE AVEC SA SOURCE (train 4) : 37d0a8c56 (O1, « le câblage
     // du stand A16 ») pose BestaetigungsStand AU-DESSUS du board, dans la même
     // branche `week?` — la même semaine, lue par les deux.
-    expect(APP).toMatch(/\{view==="unbest"&&\(week\?<><BestaetigungsStand week=\{week\} statusMap=\{ub\.statusMap\}\/><UnbestaetigtBoard/);
+    expect(APP).toMatch(/\{view==="unbest"&&\(week\?<><BestaetigungsStand week=\{week\} statusMap=\{ub\.statusMap\} antraege=\{props\.antraege\}\/><UnbestaetigtBoard/);
     expect(APP).toMatch(/const week=data\.weeks\[wi\];/);
     // …et le sélecteur de semaine est bien rendu sur cet écran-là.
     expect(APP).toMatch(/\["plan","bilanz","wa","unbest","fuel","material","ln","durchfuehrung","msgs"\]\.includes\(view\)&&week&&<WeekPicker/);

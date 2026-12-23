@@ -13,7 +13,7 @@ import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
 import { gesteVon, gesteDeckel } from "./gesten.js"; import { ich } from "./ich.js"; import { alsZwilling } from "./pontHoerer.js";   // LOT 56
 import { stufe5An, stufe5Pruefen, stufe5Messen, STUFE5_TEXT } from "./stufe5.js";   // concept:v2_stufe5_messung_1220 (AUS : rien)
 import { jaVeraltetAn, entwurfGleich, JA_VERALTET_TEXT, OHNE_MIGRATION } from "./jaVeraltet1220.js";   // fix:v2_ja_veraltet_1220 (AUS : rien)
-import { schalterAn } from "../schalterKarte.js";   // fix:vernetzung_einmal_1223
+import { schalterAn } from "../schalterKarte.js"; import { ABLAUF_DOMAENE } from "./domaenen.gen.js";   // fix:vernetzung_einmal_1223 · Stopp (Z2, 23.12)
 import { ablaufEndeMelden } from "./ereignis.js"; import { vernetzungRueckReserviertAn } from "../zweiTabs1218/schalter.js"; import { rueckVerweigert } from "../zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2 (fix:vernetzung_rueckgaengig_1218)   // V7 : import statique (règle de la pose : aucun import dynamique)
 
 async function rpc(name, args) {
@@ -39,6 +39,7 @@ export const AUFTRAG_PORTEN = Object.freeze({
   jaEntwerten: (a) => rpc("zwilling_auftrag_ja_entwerten", a),
   reservieren: (a) => rpc("zwilling_auftrag_einmal_reservieren", a),   // fix:vernetzung_einmal_1223 : appelées seulement clé AN (20261223205000)
   abschliessen: (a) => rpc("zwilling_auftrag_einmal_abschliessen", a),
+  stopp: () => rpc("zwilling_bereich_stopp_lesen", {}),   // Z2 (23.12) : relu juste avant d'exécuter, clé AN et réservation absente du serveur
 });
 const EFFEKT = Object.freeze({ 2: "vorschlag", 3: "wartet_ja", 4: "einspruch_frist" });
 const flach = (o) => (o && typeof o === "object" && !Array.isArray(o)
@@ -82,7 +83,30 @@ function mitStufe5(o, s5, vorher, nachher) {
 /** fix:vernetzung_einmal_1223 (AUS : rien) : réserver au serveur AVANT d'écrire ; une seule session gagne. RPC absente : le chemin d'hier. */
 export const EINMAL_SCHALTER = "fix:vernetzung_einmal_1223";
 const einmalAn = () => { try { return schalterAn(EINMAL_SCHALTER) === true; } catch { return false; } };
-const NICHT_DRAN = Object.freeze(["laeuft", "schon", "stopp", "andere_person"]);   // une autre session l'a, il est déjà fait, ou le Bereich est arrêté : rien d'écrit, pas une erreur
+const NICHT_DRAN = Object.freeze(["laeuft", "schon", "stopp", "andere_person"]);   // une autre session l'a, il est déjà fait, il attend la personne du Ja (Vier Augen), ou le Bereich est arrêté : rien d'écrit, pas une erreur
+/**
+ * Z2 (23.12.2026) — UN STOPP RETIENT AUSSI L'ORDRE DÉJÀ PRÉPARÉ (clé zwilling:nach_planspiel_1223, AUS : hier).
+ * La réservation du serveur (20261223205000) relit le Stopp dans la même transaction et ne laisse passer qu'une session : elle est donc toujours
+ * demandée sous cette clé. Fonction absente du serveur : le Stopp est relu ici. Retenu = rien d'écrit, l'ordre reste « faellig » et repart au passage
+ * suivant après « Wieder starten ». Stopp illisible = pas exécuté, et dit.
+ */
+export const STOPP_HAELT_SCHALTER = "zwilling:nach_planspiel_1223";
+const haltAn = () => { try { return schalterAn(STOPP_HAELT_SCHALTER) === true; } catch { return false; } };
+export const HALT_TEXT = Object.freeze({
+  stopp: "Angehalten: Der Bereich ist gestoppt. Der Auftrag läuft nach „Wieder starten“ weiter.",
+  ja: "Dein Ja ist gespeichert. Der Bereich ist gestoppt: Ausgeführt wird erst nach „Wieder starten“.",
+  ungelesen: "Nicht gelesen, ob der Bereich gestoppt ist. Noch nicht ausgeführt, der Auftrag bleibt liegen.",
+});
+/** null = pas de Stopp, continuer. `an` faux, fonction absente (OHNE_MIGRATION) ou éteinte (55000) : aucun Stopp ne peut être posé. */
+async function stoppFragen(auftrag, porten) {
+  let r; try { r = await porten.stopp(); } catch { r = null; }
+  if (r && (r.an === false || (r.fehler && (r.code === "55000" || OHNE_MIGRATION.includes(r.code))))) return null;
+  if (!r || r.fehler || !r.gestoppt || typeof r.gestoppt !== "object") return { lief: false, grund: "stopp_ungelesen", text: HALT_TEXT.ungelesen };
+  const d = ABLAUF_DOMAENE[auftrag.ablauf];
+  return d && d !== "lohn" && Object.hasOwn(r.gestoppt, d) ? { lief: false, grund: "stopp", text: HALT_TEXT.stopp } : null;
+}
+/** Le Ja d'une personne pendant un Stopp : enregistré au serveur, exécuté plus tard ; l'écran le dit. */
+const jaWartet = (r) => (!r.text || r.lief ? r : r.grund === "stopp" ? { ...r, text: HALT_TEXT.ja } : r.grund === "stopp_ungelesen" ? { ...r, text: `Dein Ja ist gespeichert. ${HALT_TEXT.ungelesen}` } : r);
 /** Vier Augen : ce qu'on dit quand personne ne répond de la validation. */
 export const PERSON_TEXT = Object.freeze({
   ohne: "Diese Prüfung braucht eine Person, die Ja sagt. Nichts geprüft: bitte selbst prüfen.",
@@ -103,11 +127,13 @@ export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORT
   if (g && g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : l'ordre reste « faellig » pour une session qui a le droit ; AVANT de réserver
   ctx = mitPerson(auftrag, ctx); const halt4 = vierAugenHalt(g, ctx); if (halt4 && halt4.grund === "andere_person") return halt4;   // Vier Augen : AVANT de réserver, l'ordre attend sa session
   const pflicht = !!(g && g.reservieren);   // P3 : ce geste ne s'exécute JAMAIS sans réservation, même clé éteinte
-  const res = (pflicht || einmalAn()) && typeof porten.reservieren === "function" ? await porten.reservieren({ p_id: auftrag.id }) : null;
-  if (res && res.fehler && !OHNE_MIGRATION.includes(res.code)) return { lief: false, grund: "server", code: res.code };
-  if (res && !res.fehler && !res.reserviert) return { lief: false, grund: res.grund };
+  const halt = haltAn();
+  const res = (pflicht || halt || einmalAn()) && typeof porten.reservieren === "function" ? await porten.reservieren({ p_id: auftrag.id }) : null;
+  if (res && res.fehler && !OHNE_MIGRATION.includes(res.code)) return { lief: false, grund: "server", code: res.code, ...(halt ? { text: HALT_TEXT.ungelesen } : {}) };
+  if (res && !res.fehler && !res.reserviert) return { lief: false, grund: res.grund, ...(halt && res.grund === "stopp" ? { text: HALT_TEXT.stopp } : {}) };
   const marke = res && !res.fehler ? res.marke : null;
   if (pflicht && !marke) return { lief: false, grund: "vergeben", code: res ? res.code : "" };   // migration absente : l'ordre reste « faellig »
+  if (halt && !marke) { const st = await stoppFragen(auftrag, porten); if (st) return st; }
   const melden = (p_ok, p_ergebnis) => (marke ? porten.abschliessen({ p_id: auftrag.id, p_marke: marke, p_ok, p_ergebnis }) : porten.erledigt({ p_id: auftrag.id, p_ok, p_ergebnis }));
   // un appareil l'avait pris et n'a rien dit : il a peut-être déjà écrit. Pas une seconde fois tout seul : une personne regarde. `wiederholbar` : le geste supporte d'être répété.
   if (marke && res.wiederholt && !(g && g.wiederholbar)) { await melden(false, { fehler: "unklar" }); return { lief: false, grund: "unklar" }; }
@@ -115,7 +141,7 @@ export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORT
   if (halt4) { await melden(false, { fehler: halt4.grund, text: halt4.text }); return halt4; }
   let ergebnis;
   try { ergebnis = await alsZwilling(() => g.ausfuehren(auftrag.entwurf || {}, ctx)); }   // LOT 56 : ce que fait le Zwilling ne repasse pas par le pont
-  catch (x) { await melden(false, { fehler: "ausfuehren" }); return { lief: false, grund: "fehler", ...(g.vierAugen && x && x.message ? { text: String(x.message) } : {}) }; }   // Vier Augen : la porte dit pourquoi
+  catch (x) { const warum = g.vierAugen && x && x.message ? { text: String(x.message) } : {}; await melden(false, { fehler: "ausfuehren", ...warum }); return { lief: false, grund: "fehler", ...warum }; }   // Vier Augen : la porte dit pourquoi
   const r = await melden(true, flach(ergebnis));
   if (r && !r.fehler) endeMelden(auftrag, porten);   // V7 : clé vernetzung:ereignis_1217 AUS → rien
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
@@ -144,7 +170,7 @@ export async function jaSagen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (jaVeraltetAn()) return jaMitVersion(auftrag, ctx, porten);   // fix:v2_ja_veraltet_1220 (AUS : le Ja d'hier)
   const r = await porten.ja({ p_id: auftrag && auftrag.id });
   if (!r || r.fehler) return { lief: false, grund: "server", code: r ? r.code : "" };
-  return auftragAusfuehren(r, ctx, porten);
+  return jaWartet(await auftragAusfuehren(r, ctx, porten));
 }
 /** fix:v2_ja_veraltet_1220 (clé AN) : le Ja porte la version vue (auftrag.entwurf) ; le serveur le refuse (PT409) si le brouillon a
  *  changé ou si le Ja a été déclaré caduc. RPC absente (migration non posée) : le Ja d'hier. */
@@ -154,7 +180,7 @@ async function jaMitVersion(auftrag, ctx, porten) {
   if (r && r.fehler && OHNE_MIGRATION.includes(r.code)) r = await porten.ja({ p_id: id });
   else if (r && r.fehler && r.code === "PT409") return { lief: false, grund: "veraltet", text: JA_VERALTET_TEXT, code: r.code };
   if (!r || r.fehler) return { lief: false, grund: "server", code: r ? r.code : "" };
-  return auftragAusfuehren(r, ctx, porten);
+  return jaWartet(await auftragAusfuehren(r, ctx, porten));
 }
 /** fix:v2_ja_veraltet_1220 (clé AN) : le même ordre redemandé avec un AUTRE brouillon → le Ja en attente tombe (au serveur si la
  *  migration est posée) ; l'appelant reçoit l'ordre et `veraltet` (rien n'est exécuté, aucun second ordre). */
@@ -198,11 +224,18 @@ async function rueckgaengigReserviert(auftrag, ctx, porten, g) {
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
 }
 /** Exécute tous les ordres « faellig » (niveau 4 après le délai). → { gelesen, ausgefuehrt, fehler } */
-export async function faelligeAusfuehren(ctx = {}, porten = AUFTRAG_PORTEN) {
+let faelligeLaufen = null;
+/** 23.12.2026 : dans l'app, un seul passage à la fois — le battement et « Mein Zwilling » ouverts ensemble partagent le même. */
+export function faelligeAusfuehren(ctx = {}, porten = AUFTRAG_PORTEN) {
+  if (porten !== AUFTRAG_PORTEN) return faelligeEinmal(ctx, porten);
+  if (!faelligeLaufen) faelligeLaufen = faelligeEinmal(ctx, porten).finally(() => { faelligeLaufen = null; });
+  return faelligeLaufen;
+}
+async function faelligeEinmal(ctx, porten) {
   if (!ausfuehrerAn()) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
   const l = await porten.lesen({ p_status: ["faellig"] });
   if (!Array.isArray(l)) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
-  let ok = 0; let ko = 0;
-  for (const a of l) { const r = await auftragAusfuehren(a, ctx, porten); if (r.lief) ok += 1; else if (!NICHT_DRAN.includes(r.grund)) ko += 1; }
-  return { gelesen: l.length, ausgefuehrt: ok, fehler: ko };
+  let ok = 0; let ko = 0; const angehalten = [];
+  for (const a of l) { const r = await auftragAusfuehren(a, ctx, porten); if (r.lief) ok += 1; else if (r.grund === "stopp" && r.text) angehalten.push(a.id); else if (!NICHT_DRAN.includes(r.grund)) ko += 1; }
+  return { gelesen: l.length, ausgefuehrt: ok, fehler: ko, ...(angehalten.length ? { angehalten } : {}) };   // angehalten : clé Stopp AN seulement
 } import { appTorSetzen } from "../../modules/v2/kern/appTor.js"; appTorSetzen({ vernetzungGesten: Object.freeze({ stufeHandeln, jaSagen: (a, ctx = {}) => jaSagen(a, ctx, AUFTRAG_PORTEN), neinSagen: (a, grund = "") => neinSagen(a, grund, AUFTRAG_PORTEN), rueckgaengigMachen: (a, ctx = {}) => rueckgaengigMachen(a, ctx, AUFTRAG_PORTEN), auftraegeLesen: (f = {}) => AUFTRAG_PORTEN.lesen(f) }) });   // A61 (DOSSIER) : les gestes de l'exécuteur unique déposés pour la V2 (kern/appTor.js) — A2 et Lot E n'importent plus ce fichier

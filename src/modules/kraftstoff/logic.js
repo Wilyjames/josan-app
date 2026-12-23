@@ -195,7 +195,7 @@ export function echterVerbrauch(fuelreq = {}, { preisEurL = null, fahrzeuge = []
       strecken.push({ vonKm: vorher.km, bisKm: p.km, km,
         eur: rund2(betrag), liter: liter == null ? null : rund1(liter),
         lJe100: liter != null && km > 0 ? rund1(liter / km * 100) : null,
-        datum: p.datum, name: p.name });
+        datum: p.datum, name: p.name, datumVon: vorher.datum });
       vorher = p; zwischen = 0;
     }
     const f = fzById.get(fahrzeugId);

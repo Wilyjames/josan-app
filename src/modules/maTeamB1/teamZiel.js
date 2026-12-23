@@ -3,7 +3,7 @@
 // Pur : aucune lecture, aucune écriture. Un argument inconnu rend null (Team s'ouvre sur sa liste, comme avant).
 import { CHAT_ABTEILUNGEN } from "../chat/logic.js";
 
-const ALIAS = Object.freeze({ kraftstoff: "kraftstoff", kraft: "kraftstoff", tank: "kraftstoff", mat: "material", material: "material" });
+const ALIAS = Object.freeze({ kraftstoff: "kraftstoff", kraft: "kraftstoff", tank: "kraftstoff", mat: "material", material: "material", lohn: "lohn" });
 
 /** "kraftstoff" | "mat" | … → { id, label } de l'Abteilung, ou null. */
 export function teamAbteilungZiel(arg) {

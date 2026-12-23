@@ -19,7 +19,7 @@
 export const MA_PLAN_V22_CSS = `
 @media (max-width:1099px){
  .maapp .macontent:has(>.ma-week){display:flex;flex-direction:column}
- .maapp .macontent:has(>.ma-week)>*{order:6;min-width:0}
+ .maapp .macontent>.ma-week,.maapp .macontent>.ma-week~*,.maapp .macontent>:has(~.ma-week){order:6;min-width:0}
  .maapp .macontent:has(>.ma-week)>.ma-week{order:0}
  .maapp .macontent:has(>.ma-week)>.mwk{display:contents}
  .maapp .macontent:has(>.ma-week)>.mwk>.mwk-aktion{order:1}
