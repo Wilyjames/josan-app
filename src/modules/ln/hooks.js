@@ -17,7 +17,7 @@ import { frage } from "../../lib/frage.js"; import { anmahnenFreigegeben } from 
 import { sGet } from "../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../lib/dokument/listenLeser.js";
 import { maByName } from "../../lib/lohn.js"; import { lnEinreicherName } from "./einreicher.js"; import { lnAbrechenbarMelden, lnAbrechenbarErledigt } from "./abrechenbarGlocke.js";   /* L3 v2 (3) : ln:abrechenbar_glocke_1130 (AUS) */   // NUIT 30.11 · L3 (C10) : la décision revient à l'émetteur du dépôt
 import { dateLabel, DAYS, dayDate, isoDay } from "../../lib/dates.js";
-import { tt, ttFor } from "../../i18n.js";
+import { tt, ttFor } from "../../i18n.js"; import { lnNachUrteil } from "./lnFrischNachUrteil.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { lnRepository } from "./repository.js";
@@ -231,7 +231,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
   const ergebnis = useMemo(() => {   // Z1 F5b Fähigkeit 9 (13.12) : rendu après le relais de la bande (fin du hook)
     const sakraId = (name) => { const m = maByName(ref.current.sd || { mitarbeiter: [] }, name); return m ? m.id : null; };
     const sakraSprache = (name) => { const m = maByName(ref.current.sd || { mitarbeiter: [] }, name); return (m && m.sprache) || "de"; };
-    const sync = (ln) => { if (ref.current.setLnState) ref.current.setLnState(ln); };
+    const sync = (ln) => { lnNachUrteil(ref.current.setLnState, ln, () => sGet("state:ln", null)); };   // AU-10.C8 : la carte d'aujourd'hui, jamais celle d'avant les sonneries
     const setHaken = (e, feld, on) => {
       const { updateWeek: uw, wi: w } = ref.current;
       if (uw) uw(w, (ww) => { ww.blocks[e.bi].days[e.d][feld] = on ? "X" : ""; });
