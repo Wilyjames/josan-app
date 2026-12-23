@@ -17244,9 +17244,9 @@
     "src/modules/tagesbericht/hooks.js:117"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/TagEditor.jsx:514",
-    "src/modules/tagesbericht/components/TagEditor.jsx:1325",
-    "src/modules/tagesbericht/components/TagEditor.jsx:1330",
+    "src/modules/tagesbericht/components/TagEditor.jsx:525",
+    "src/modules/tagesbericht/components/TagEditor.jsx:1336",
+    "src/modules/tagesbericht/components/TagEditor.jsx:1341",
     "src/modules/tagesbericht/hooks.js:115",
     "src/modules/tagesbericht/repository.js:223",
     "src/modules/tagesbericht/components/TagEditor.jsx:414",
@@ -17262,7 +17262,7 @@
      "cible": "brouillon local entwurfAblage (localStorage, par profil et jour)"
     }
    ],
-   "ecran": "TagEditor (Mein Tagesbericht › Tag) src/modules/tagesbericht/components/TagEditor.jsx:1084",
+   "ecran": "TagEditor (Mein Tagesbericht › Tag) src/modules/tagesbericht/components/TagEditor.jsx:1095",
    "bouton": "Tippen (Senden nach 1,5 s) / « Speichern » / « Tag fertig » / Strg+S / Seite verlassen",
    "declencheur": "clic",
    "suivants": [
@@ -17297,7 +17297,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/tagesbericht/components/TagEditor.jsx:1335",
+     "ou": "src/modules/tagesbericht/components/TagEditor.jsx:1346",
      "quoi": "« Gespeichert » / « Offline — wird gesendet … »",
      "devrait": false
     },
@@ -17321,8 +17321,8 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/tagesbericht/components/TagEditor.jsx:420 (zeitVorschlag : heures habituelles)",
-      "src/modules/tagesbericht/components/TagEditor.jsx:969 (zuletztStatus)",
-      "src/modules/tagesbericht/components/TagEditor.jsx:1025 (VorschlagPanel : faits du Cockpit)"
+      "src/modules/tagesbericht/components/TagEditor.jsx:980 (zuletztStatus)",
+      "src/modules/tagesbericht/components/TagEditor.jsx:1036 (VorschlagPanel : faits du Cockpit)"
      ],
      "schwelle": "le jumeau PRÉ-REMPLIT (statut habituel, heures « wie immer », lignes du Cockpit) ; la personne valide d'un tap « Tag fertig » — jamais d'envoi d'un texte qu'elle n'a pas vu (le texte est le sien, Art. 17)",
      "sichtbar": "propositions marquées « aus Vorschlag » + SchnellLeiste",
@@ -17679,7 +17679,7 @@
   {
    "id": "tagesbericht.vorschlagHerkunftSetzen",
    "titre_de": "Herkunft „aus Vorschlag“ eines übernommenen Feldes markieren",
-   "fichier_ligne": "src/modules/tagesbericht/components/TagEditor.jsx:618",
+   "fichier_ligne": "src/modules/tagesbericht/components/TagEditor.jsx:629",
    "appels": [
     "src/modules/tagesbericht/repository.js:398",
     "src/modules/tagesbericht/hooks.js:567"
@@ -17730,17 +17730,17 @@
    "ereignis": {
     "art": "geste",
     "was": "enregistrement réussi d'un champ repris d'une proposition",
-    "erkannt": "src/modules/tagesbericht/components/TagEditor.jsx:618"
+    "erkannt": "src/modules/tagesbericht/components/TagEditor.jsx:629"
    },
    "signal_aus": "marque visible sur la carte de tâche",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:618 (posée seule après l'enregistrement, sans clic de plus)"
+    "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:629 (posée seule après l'enregistrement, sans clic de plus)"
    },
    "stufen": {
     "1": {
      "tut": "posée par le code après le geste de reprise",
-     "pfad": "src/modules/tagesbericht/components/TagEditor.jsx:618"
+     "pfad": "src/modules/tagesbericht/components/TagEditor.jsx:629"
     },
     "ref": "keiner",
     "regler": "aucun"
@@ -25244,7 +25244,8 @@
     "src/modules/anschlaege/repository.js:465",
     "src/modules/anschlaege/repository.js:485",
     "src/modules/anschlaege/repository.js:486",
-    "src/modules/anschlaege/repository.js:497"
+    "src/modules/anschlaege/repository.js:497",
+    "src/modules/anschlaege/repository.js:607"
    ],
    "raison": "Migration unique et idempotente de state:brett/state:brettack vers les Anschläge au démarrage (src/legacy/App.jsx:1517 bootVorab, après le profil par aufAkteur l.465) avec Verlauf legacy_migriert : aucune valeur métier nouvelle.",
    "lot": "anschlaege1"

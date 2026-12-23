@@ -23689,7 +23689,7 @@
      ],
      "gesteId": "tagesbericht.tagSpeichern",
      "geste": "src/modules/tagesbericht/repository.js:223",
-     "schirm": "src/modules/tagesbericht/components/TagEditor.jsx:1084",
+     "schirm": "src/modules/tagesbericht/components/TagEditor.jsx:1095",
      "rechtZeile": "supabase/migrations/20261126100000_tagesbericht_kompakt.sql:335",
      "ausloeser": {
       "art": "klick"
@@ -23706,7 +23706,7 @@
        "art": "toast",
        "typ": "« Gespeichert » / « Offline — wird gesendet … »",
        "an": [],
-       "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:1335"
+       "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:1346"
       },
       {
        "art": "cloche",

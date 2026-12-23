@@ -4026,6 +4026,16 @@
     ]
    ]
   },
+  "src/modules/ma-profil/ProfilOhneAkte.jsx": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Neu, gelesen 23.12 : ma:profil_ohne_akte_1223 (AUS) : compte sans fiche : phrase « keine Mitarbeiter-Akte gefunden » et changement de son propre mot de passe (10 caractères, deux fois le même, un seul envoi à la fois, erreur dite) ; nurLesen : le formulaire n'est pas montré. Une écriture : supabase.auth.updateUser (l.12), citée dans ma-profil.passwortAendern."
+    ]
+   ]
+  },
   "src/modules/ma-profil/ProfilTeamNachweise.jsx": {
    "lignes": 41,
    "tranches": [
@@ -5882,12 +5892,12 @@
    ]
   },
   "src/modules/maTeamB2/maSakraAnsicht.js": {
-   "lignes": 43,
+   "lignes": 46,
    "tranches": [
     [
      1,
-     43,
-     "Modèle pur du Sakra-Kanal MA sur kanalSichtFuerLeser : rolleLabel, senderFarbe, messages (mein par vonId ou par nom, première bulle d'une série, bezug Baustelle), épinglé, hinweis (Sakra sur la Baustelle) et ungelesen. Aucune écriture."
+     46,
+     "Modèle pur du Sakra-Kanal MA sur kanalSichtFuerLeser : rolleLabel, senderFarbe, messages (mein par vonId ou par nom, première bulle d'une série, bezug Baustelle), épinglé, hinweis (Sakra sur la Baustelle) et ungelesen. Aucune écriture. · Nachgelesen 23.12 (Diff seit 3ad4ba9ac80): SAKRA_HINWEIS : le texte du canal nomme Sakras et BÜPs, et que la direction écrit aussi (P106). Texte seul, aucune écriture."
     ]
    ]
   },

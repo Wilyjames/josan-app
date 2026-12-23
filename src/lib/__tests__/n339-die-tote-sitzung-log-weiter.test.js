@@ -396,7 +396,8 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
   });
 
   it("⑱ `backendFlag.js` reçoit enfin l'erreur qu'il ne destructurait pas", () => {
-    expect(FLAG).toMatch(/const \{ data, error, status \} = await supabase\.from\("app_config"\)/);
+    // 23.12.2026 : `mitFrist` borne la lecture à 30 s ; la réponse et son erreur sont destructurées comme avant.
+    expect(FLAG).toMatch(/const \{ data, error, status \} = await (?:mitFrist\()?supabase\.from\("app_config"\)/);
     expect(FLAG).toMatch(/istSitzungTot\(error, status\)/);
   });
 

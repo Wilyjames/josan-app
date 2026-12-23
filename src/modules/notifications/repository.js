@@ -35,21 +35,21 @@ import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, ist
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
 import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";
 import { wochenEintrag } from "../../lib/wochenEintrag.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2 (HF 19.11 : maId d'abord sous A22, le nom sinon — wKey)
-import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt } from "./warteschlange.js"; import { rueckzugAn, rueckzugAnzahl, rueckzugMerken, rueckzugVergessen, rueckzugAbspielen } from "./warteschlange.js";   /* n°188 E (21.11) : le retrait hors réseau gardé, sous notifications:rueckzug_warteschlange_1121 */   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
+import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt, enthaelt as warteschlangeEnthaelt, gesteMerken, gestenLesen, gesteErledigt, gestenRueckzugVergessen } from "./warteschlange.js"; import { rueckzugAn, rueckzugAnzahl, rueckzugMerken, rueckzugVergessen, rueckzugAbspielen } from "./warteschlange.js";   /* n°188 E (21.11) : le retrait hors réseau gardé, sous notifications:rueckzug_warteschlange_1121 */   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
 
 /** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
  *  Kontos nach. Ein Lauf zugleich ; ohne Sitzung, in der Demo : nichts. */
 let nachholenLaeuft = null;
 export function glockenNachholen() {
-  if (DEMO) return Promise.resolve(null);
+  if (DEMO) return Promise.resolve(null); if (karteNichtGelesen()) { nachDerKarte(); return Promise.resolve(null); }   // 23.12.2026 : app_config pas lue = le magasin de la cloche n'est pas connu ; la file part avec la carte (fin du fichier)
   if (nachholenLaeuft) return nachholenLaeuft;
   nachholenLaeuft = (async () => {
-    await schichtSoldeNachholen().catch(() => {}); if (!warteschlangeAnzahl() && !rueckzugAnzahl()) return null;   // n°199 (bestaetigung:gehalten_glocke_erledigt_1121, AUS : rien) : d'abord les soldes « bitte bestätigen » tombés faute de réseau (fin du fichier)
+    await schichtSoldeNachholen().catch(() => {}); if (!warteschlangeAnzahl() && !rueckzugAnzahl() && !gestenLesen().length) return null;   // n°199 (bestaetigung:gehalten_glocke_erledigt_1121, AUS : rien) : d'abord les soldes « bitte bestätigen » tombés faute de réseau (fin du fichier)
     const uid = await eigeneId();
     if (!uid) return null;
     const supabase = await sb();
-    const r = await warteschlangeAbspielen({ uid, senden: (liste) => supabase.rpc("glocke_senden", { p_liste: liste }) }); const rz = await rueckzugAbspielen({ uid, ruecknehmen: (ids) => supabase.rpc("glocke_zurueckziehen", { p_ids: ids }) });
-    if (r.gesendet || rz.gesendet) { tabelleGeaendert(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); }
+    const r = await warteschlangeAbspielen({ uid, senden: (liste, e) => (e && e.karte ? nachDerKarteSenden(supabase, liste) : supabase.rpc("glocke_senden", { p_liste: liste })) }); const rz = await rueckzugAbspielen({ uid, ruecknehmen: (ids) => supabase.rpc("glocke_zurueckziehen", { p_ids: ids }) }); const gn = await gestenNachspielen(uid);
+    if (r.gesendet || rz.gesendet || gn) { tabelleGeaendert(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); }
     return r;
   })().finally(() => { nachholenLaeuft = null; });
   return nachholenLaeuft;
@@ -733,7 +733,7 @@ const kv = {
   //  son journal côté serveur à la bascule.
   // ------------------------------------------------------------
   async bestaetigen(who, id) {
-    const jetzt = new Date().toISOString();
+    const jetzt = gesteZeit();
     const gelesen = await this._schonGelesen(id);
     const neu = await this._setStatusErstmals(who, id, gelesen ? { b: jetzt } : { b: jetzt, g: jetzt });
     if (neu) await spure({ aktion: "notification_bestaetigt", ref: id,
@@ -741,7 +741,7 @@ const kv = {
   },
   // REFINEMENT #11 — refus : marqué erledigt via le sidecar de statut (lu + accusé).
   async ablehnen(who, id, grund) {
-    const jetzt = new Date().toISOString(); { const vor = statusFuer(await sGet(KV_STATUS_KEY, {}), nsVon(who))[id]; if (vor && vor.b) throw new Error("Bereits bestätigt"); }   // audit 11.11, TRANCHÉ comme la table (BUGS-947 S181-8) : un refus après un accusé ne s'écrit pas, et il le DIT
+    const jetzt = gesteZeit(); { const vor = statusFuer(await sGet(KV_STATUS_KEY, {}), nsVon(who))[id]; if (vor && vor.b) throw new Error("Bereits bestätigt"); }   // audit 11.11, TRANCHÉ comme la table (BUGS-947 S181-8) : un refus après un accusé ne s'écrit pas, et il le DIT
     const gelesen = await this._schonGelesen(id);
     const neu = await this._setStatusErstmals(who, id, gelesen ? { b: jetzt, a: jetzt } : { b: jetzt, a: jetzt, g: jetzt });   // `a` : le refus est noté comme tel (avant : indiscernable d'un accusé)
     // 04.09.2026 — R7 : LE MOTIF SE RELIT SUR LA CLOCHE, PLUS SEULEMENT AU
@@ -1408,7 +1408,7 @@ const tables = {
   },
   async bestaetigen(who, id) {
     if (istHinweis(id)) return kv.bestaetigen(who, id);
-    const jetzt = new Date().toISOString();
+    const jetzt = gesteZeit();
     const neu = await tables._setzen(id, { bestaetigt_am: jetzt }, { nurWenn: "bestaetigt_am" });
     await tables._lesestand(who, { ids: [String(id)], gelesen: true });
     if (neu.length) await spure({ aktion: "notification_bestaetigt", ref: id,
@@ -1417,7 +1417,7 @@ const tables = {
   // REFINEMENT #11 — refus inline : lu + accusé, et le motif sur la ligne.
   async ablehnen(who, id, grund) {
     if (istHinweis(id)) return kv.ablehnen(who, id, grund);
-    const jetzt = new Date().toISOString();
+    const jetzt = gesteZeit();
     const neu = await tables._setzen(id, { bestaetigt_am: jetzt, abgelehnt_am: jetzt,
       ablehnung_grund: clean(grund) || null }, { nurWenn: "bestaetigt_am" });
     // BUGS-947 S181-8 — UN REFUS APRES UN ACCUSE N'ECRIVAIT RIEN, EN SILENCE.
@@ -1548,7 +1548,7 @@ const tables = {
    *  les lecteurs directs de `state:notifv2`. Un échec JETTE (doctrine B). */
   async tabelleSenden(liste) {
     const lot = (Array.isArray(liste) ? liste : []).filter((n) => n && n.an);
-    if (!lot.length) return { geschrieben: 0, empfaenger: 0 }; rueckzugVergessen(lot.map((n) => n && n.id));   // n°188 E : renvoyée, la cloche est plus neuve que son retrait gardé
+    if (!lot.length) return { geschrieben: 0, empfaenger: 0 }; rueckzugVergessen(lot.map((n) => n && n.id)); gestenRueckzugVergessen(lot.map((n) => n && n.id));   // n°188 E : renvoyée, la cloche est plus neuve que son retrait gardé
     const supabase = await sb();
     const { data, error } = await supabase.rpc("glocke_senden", { p_liste: lot });
     tabelleGeaendert();
@@ -1954,7 +1954,7 @@ const etwasGeschrieben = (srv, kvErgebnis) =>
 
 const _notificationsRepositoryRoh = {
   async list(who) {
-    const l = await backends[notificationsBackend()].list(who);
+    const l = await gestenAnwenden(await backends[notificationsBackend()].list(who), who);   // 23.12.2026 : was ohne Karte getippt wurde, steht schon da
     // 477 : chez l'Administrator seul, un fait éventaillé se lit une fois.
     return who && who.art === "dispo" && who.drole === SIEHT_ALLE_DISPO ? faecherZusammenfassen(l) : l;
   },
@@ -1965,7 +1965,7 @@ const _notificationsRepositoryRoh = {
   // rien ne change. La liste REPLIEE ne suffit pas a trouver les soeurs — on
   // relit la liste BRUTE du backend, celle qui les porte toutes.
   async markGelesen(who, id) {
-    const backend = backends[notificationsBackend()];
+    { const o = ohneKarte("markGelesen", who, [id]); if (o) return o; } const backend = backends[notificationsBackend()];
     if (!(who && who.art === "dispo" && who.drole === SIEHT_ALLE_DISPO))
       return backend.markGelesen(who, id);
     let geschwister = [String(id)];
@@ -1977,10 +1977,10 @@ const _notificationsRepositoryRoh = {
   },
   /** @rueckweg letzteLesemarkierungZuruecknehmen — « alles gelesen » se
    *  défait depuis le 04.09 (R7) : le lot est relu au journal et rendu. */
-  async markAlleGelesen(who) { return backends[notificationsBackend()].markAlleGelesen(who); },
-  async bestaetigen(who, id) { return backends[notificationsBackend()].bestaetigen(who, id); },
-  async ablehnen(who, id, grund) { return backends[notificationsBackend()].ablehnen(who, id, grund); },
-  async erinnern(who, id, stunden) { { const w = konfigBereit(); if (w) await w; } return backends[notificationsBackend()].erinnern(who, id, stunden); },
+  async markAlleGelesen(who) { { const o = ohneKarte("markAlleGelesen", who, []); if (o) return o; } return backends[notificationsBackend()].markAlleGelesen(who); },
+  async bestaetigen(who, id) { { const o = ohneKarte("bestaetigen", who, [id]); if (o) return o; } return backends[notificationsBackend()].bestaetigen(who, id); },
+  async ablehnen(who, id, grund) { { const o = ohneKarte("ablehnen", who, [id, grund]); if (o) return o; } return backends[notificationsBackend()].ablehnen(who, id, grund); },
+  async erinnern(who, id, stunden) { { const o = ohneKarte("erinnern", who, [id, stunden]); if (o) return o; } { const w = konfigBereit(); if (w) await w; } return backends[notificationsBackend()].erinnern(who, id, stunden); },
   /** 04.09.2026 — R6. Les trois portes de correction du sidecar de statut.
    *  Elles travaillent TOUJOURS sur le KV — qui reste écrit même en mode
    *  tables (Doppelschreiben 24.07), exactement comme `zurueckziehen` juste
@@ -2002,17 +2002,17 @@ const _notificationsRepositoryRoh = {
   //  « À brancher ou à retirer » : ici, retirer est la bonne réponse.
   //  10.10.2026 · Wortlaut 532 : en mode `tables`, le statut vit sur la ligne
   //  du destinataire ; les quatre retours y travaillent aussi (mêmes contrats).
-  async markUngelesen(who, id, opt) { return notificationsBackend() === "tables" ? tables.markUngelesen(who, id, opt) : kv.markUngelesen(who, id, opt); },
-  async quittungZuruecknehmen(who, id, opt) { return notificationsBackend() === "tables" ? tables.quittungZuruecknehmen(who, id, opt) : kv.quittungZuruecknehmen(who, id, opt); },
+  async markUngelesen(who, id, opt) { { const o = ohneKarte("markUngelesen", who, [id, opt]); if (o) return o; } return notificationsBackend() === "tables" ? tables.markUngelesen(who, id, opt) : kv.markUngelesen(who, id, opt); },
+  async quittungZuruecknehmen(who, id, opt) { { const o = ohneKarte("quittungZuruecknehmen", who, [id, opt]); if (o) return o; } return notificationsBackend() === "tables" ? tables.quittungZuruecknehmen(who, id, opt) : kv.quittungZuruecknehmen(who, id, opt); },
   /** 04.09.2026 — R7. Même famille, même routage : le retour du lot
    *  « alles gelesen », et la correction du motif d'un refus. */
-  async letzteLesemarkierungZuruecknehmen(who, opt) { const b = notificationsBackend(); return b === "tables" ? tables.letzteLesemarkierungZuruecknehmen(who, opt) : b === "demo" ? demo.letzteLesemarkierungZuruecknehmen(who, opt) : kv.letzteLesemarkierungZuruecknehmen(who, opt); },
+  async letzteLesemarkierungZuruecknehmen(who, opt) { { const o = ohneKarte("letzteLesemarkierungZuruecknehmen", who, [opt]); if (o) return o; } const b = notificationsBackend(); return b === "tables" ? tables.letzteLesemarkierungZuruecknehmen(who, opt) : b === "demo" ? demo.letzteLesemarkierungZuruecknehmen(who, opt) : kv.letzteLesemarkierungZuruecknehmen(who, opt); },
   // Corriger la PHRASE d'un refus ne décide rien de neuf : le refus reste un
   // fait daté. Le lecteur de la phrase est la cloche de celui qui a refusé
   // (R7 : « le motif se relit sur la cloche ») : `wendeStatusAn` la recolle
   // en mode kv, `zeileAlsMeldung` la rend en mode tables.
   //  @leser wendeStatusAn src/modules/notifications/repository.js
-  async ablehnungGrundKorrigieren(who, id, opt) { const b = notificationsBackend(); return b === "tables" ? tables.ablehnungGrundKorrigieren(who, id, opt) : b === "demo" ? demo.ablehnungGrundKorrigieren(who, id, opt) : kv.ablehnungGrundKorrigieren(who, id, opt); },
+  async ablehnungGrundKorrigieren(who, id, opt) { { const o = ohneKarte("ablehnungGrundKorrigieren", who, [id, opt]); if (o) return o; } const b = notificationsBackend(); return b === "tables" ? tables.ablehnungGrundKorrigieren(who, id, opt) : b === "demo" ? demo.ablehnungGrundKorrigieren(who, id, opt) : kv.ablehnungGrundKorrigieren(who, id, opt); },
   // §11.1 — l'émetteur retire sa cloche quand le fait est réglé.
   // « Le retrait d'une cloche n'a pas de place à la table » — 02.09.2026,
   // agents. Le backend `tables` ne déclare AUCUN `zurueckziehen` : en mode
@@ -2026,7 +2026,7 @@ const _notificationsRepositoryRoh = {
   // table (chez tous les destinataires, une transaction), puis à la copie du
   // magasin. Le push n'a plus de miroir à retirer : la ligne retirée ne part pas.
   async zurueckziehen(id) {
-    vergiss([id]);
+    vergiss([id]); if (karteNichtGelesen()) warteschlangeVergessen([id]); { const o = ohneKarte("zurueckziehen", null, [id]); if (o) return o; }
     { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     if (be === "tables") {
       const n = await tables.tabelleZurueckziehen([id]);
@@ -2048,7 +2048,7 @@ const _notificationsRepositoryRoh = {
     return backends[be === "tables" ? "kv" : be].meldungenVomTyp(typen);
   },
   async zurueckziehenAlle(ids) {
-    vergiss(ids);
+    vergiss(ids); if (karteNichtGelesen()) warteschlangeVergessen(ids); { const o = ohneKarte("zurueckziehenAlle", null, [ids]); if (o) return o; }
     { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     if (be === "tables") {
       const n = await tables.tabelleZurueckziehen(ids);
@@ -2099,7 +2099,7 @@ const _notificationsRepositoryRoh = {
   // ------------------------------------------------------------
   async mitarbeiterEntfernt(maId) {
     const id = clean(maId);
-    if (!id) return { glocken: 0, ids: [] };
+    if (!id) return { glocken: 0, ids: [] }; { const o = ohneKarte("mitarbeiterEntfernt", null, [id]); if (o) return o; }
     const posee = await this.meldungenVomTyp();
     const ids = (posee || []).filter((n) => n && n.an === "ma:" + id).map((n) => n.id);
     if (!ids.length) return { glocken: 0, ids: [] };
@@ -2126,7 +2126,7 @@ const _notificationsRepositoryRoh = {
     // part AUSSI dans la table `notifications` via l'Edge Function `notify`
     // (service_role : routage an:→profils + remplacement par quelle_id) —
     // quel que soit le backend de LECTURE (tables.sende est un no-op voulu).
-    { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
+    { const w = konfigBereit(); if (w) await w; } if (karteNichtGelesen()) return (await inDieSchlange([n]))[0]; const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite) · 23.12.2026 : jamais lue = la file de l'appareil
     // 10.10.2026 · Wortlaut 532 : en mode `tables`, la TABLE D'ABORD (elle fait
     // foi, et elle pousse d'elle-même), puis la copie du magasin, pour le temps
     // réel des autres navigateurs et les lecteurs directs de `state:notifv2`.
@@ -2176,7 +2176,7 @@ const _notificationsRepositoryRoh = {
     // règle que E1 juste en dessous : un refus dans le lot refuse le lot.
     for (const n of lot) { const m = nichtAvisMotif(n); if (m) throw new Error(m); }
     for (const n of lot) { pruefeEmpfaenger(n); const e1 = zielFehler(n); if (e1) throw new Error(e1); }   /* E1 : ein Refus im Lot refuse das Lot — eine verschwiegene Glocke wäre schlimmer (QCM 30.10.2026) */
-    { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
+    { const w = konfigBereit(); if (w) await w; } if (karteNichtGelesen()) return inDieSchlange(lot); const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite) · 23.12.2026 : idem sende
     if (be === "tables") {   // Wortlaut 532 : la table d'abord, puis la copie
       // 26.10.2026 (perf WP1b) : seuls les avis NEUFS ou CHANGÉS (par rapport
       // au dernier envoi réussi de cette session) partent ; l'ordre du retour
@@ -2647,4 +2647,148 @@ export async function schichtSoldeNachholen() {
   if (!paare.length) return 0;
   soldeSchreiben([]);
   return schichtenGlockenErledigen(paare);
+}
+
+// ============================================================
+//  23.12.2026 · C4-ABNAHME-3 — DIE CLOCHE EINER PERSON, WÄHREND app_config NICHT GELESEN IST.
+//  Ohne Karte antwortet `notificationsBackend()` « kv » : die Cloche ging allein nach state:notifv2, das in Produktion (« tables ») niemand
+//  liest, und kam nie an. Sie geht jetzt in die Warteschlange des Geräts (warteschlange.js : je Konto, 24 h, nur ein Mal je Kennung) und
+//  geht los, sobald die Karte da ist : im selben Fenster (automatikWarten), nach einem Neuladen (glockenNachholen beim Entstehen der Cloche).
+//  Die Kennung entsteht HIER : zwei Fenster, die dieselbe Warteschlange spielen, schreiben am Server eine einzige Zeile (quelle_id).
+//  Die Wächter kommen nie hierher : ohne Karte laufen sie nicht (lib/automatikTor.js, waechterTor.js).
+//  Ohne Sitzung oder ohne Speicher des Geräts : ein Fehler, den der Aufrufer sieht, nie ein stilles « gesendet ».
+// ============================================================
+import * as backendKarte from "../../data/backendFlag.js"; import { automatikWarten } from "../../lib/automatikTor.js";
+function karteNichtGelesen() { if (DEMO) return false; try { notificationsBackend(); return backendKarte.karteFehlt() === true; } catch { return false; /* banc sans cette porte : comme avant */ } }
+let karteWartet = false;
+function nachDerKarte() {
+  if (karteWartet) return; karteWartet = true;
+  automatikWarten().then(() => { karteWartet = false; return glockenNachholen(); }).catch((e) => { karteWartet = false; console.warn("[notifications] Glocken nach der Karte", e && e.message); });
+}
+async function inDieSchlange(lot) {
+  try { backendKarte.karteNachholen(); } catch { /* der Takt fragt selbst */ }
+  const uid = await eigeneId(); if (!uid) throw new Error("Keine Verbindung zum Server: Die Meldung wurde nicht gesendet.");
+  const ms = lot.map(ohneKvMeldung); gestenRueckzugVergessen(ms.map((n) => n.id)); warteschlangeMerken(uid, ms, Date.now(), { karte: true });
+  if (!warteschlangeEnthaelt(uid, ms)) throw new Error("Keine Verbindung zum Server: Die Meldung wurde nicht gesendet.");
+  nachDerKarte(); return ms;
+}
+/** Die Karte ist da : der Weg, den sie nennt. Die stabile Kennung (glocke:erledigt_raeumt_1123) war ohne Karte nicht bekannt. */
+async function nachDerKarteSenden(supabase, liste) {
+  const l = liste.map((n) => (glockeErledigtRaeumtAn() && /^nx-\d+-[a-z0-9]+$/.test(String(n.id)) && stabileGlockeId({ ...n, id: undefined }) ? { ...n, id: stabileGlockeId({ ...n, id: undefined }) } : n));
+  if (notificationsBackend() === "tables") return supabase.rpc("glocke_senden", { p_liste: l });
+  try { await kv.sendeAlle(l); return { data: null, error: null }; } catch (error) { return { error }; }
+}
+
+// ============================================================
+//  23.12.2026 · C4-ABNAHME-3 (Folge) — GELESEN, QUITTUNG, ABLEHNUNG UND RÜCKZUG, WÄHREND app_config NICHT GELESEN IST.
+//  Ohne Karte ging jede dieser Gesten nach state:notifstatus / state:notifv2 ; in Produktion (« tables ») liest das niemand : die Quittung
+//  einer kritischen Meldung, der Grund einer Ablehnung waren weg. Sie warten jetzt auf dem Gerät, in der Reihenfolge des Tippens, und gehen
+//  mit der Karte durch DIESELBE Tür wie sonst (Regeln, Verlauf). Die Quittung trägt die Zeit des Tippens, nicht die des Nachspielens.
+//  · Eine Meldung, die danach NEU gesendet wurde (created_at später als die Geste), hat die Person nicht gesehen : sie bleibt offen.
+//  · « Alle gelesen » merkt sich die Meldungen, die zu sehen waren ; was danach ankommt, bleibt ungelesen.
+//  · Die Planungs-Hinweise (« hinweis:… ») leben in beiden Welten im Magazin : ihre Gesten gehen sofort dorthin.
+//  · Zwei Fenster : ein Schloss (navigator.locks) ; jede Geste verlässt das Gerät erst, wenn der Server sie hat oder endgültig ablehnt.
+// ============================================================
+let gestenZeit = null;
+function gesteZeit() { return gestenZeit || new Date().toISOString(); }
+const GESTE_OHNE_NETZ = "Keine Verbindung zum Server: Die Eingabe an der Meldung wurde nicht gespeichert.";
+/** null = die Karte ist da, weiter wie immer ; sonst die Antwort der Geste. */
+function ohneKarte(geste, who, args) {
+  if (DEMO) return null;
+  const w = konfigBereit(); if (!w && !karteNichtGelesen()) return null;
+  return (async () => { if (w) await w; return karteNichtGelesen() ? gesteAufsGeraet(geste, who, args) : _notificationsRepositoryRoh[geste](...(who ? [who, ...args] : args)); })();
+}
+const VERLANGT_GRUND = new Set(["markUngelesen", "quittungZuruecknehmen", "letzteLesemarkierungZuruecknehmen", "ablehnungGrundKorrigieren"]);
+async function gesteAufsGeraet(geste, who, args) {
+  if (who && geste !== "markAlleGelesen" && geste !== "letzteLesemarkierungZuruecknehmen" && istHinweis(args[0])) return kv[geste](who, ...args);
+  const opt = args[args.length - 1] || {};
+  if (geste === "ablehnungGrundKorrigieren" && !clean(opt.neuerGrund)) throw new Error("Der neue Grund darf nicht leer sein");
+  if (VERLANGT_GRUND.has(geste) && !clean(opt.grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+  try { backendKarte.karteNachholen(); } catch { /* der Takt fragt selbst */ }
+  const uid = await eigeneId(); if (!uid) throw new Error(GESTE_OHNE_NETZ);
+  const e = { uid, am: Date.now(), geste, who: who || null, args };
+  const meine = gestenLesen(uid).filter((x) => x.who && who && nsVon(x.who) === nsVon(who));
+  if (geste === "bestaetigen" || geste === "ablehnen") {
+    const letzte = meine.filter((x) => ["bestaetigen", "ablehnen", "quittungZuruecknehmen"].includes(x.geste) && String(x.args[0]) === String(args[0])).pop();
+    if (letzte && letzte.geste !== "quittungZuruecknehmen") { if (geste === "ablehnen") throw new Error("Bereits bestätigt"); return undefined; }
+  }
+  if (geste === "letzteLesemarkierungZuruecknehmen") {
+    const lot = meine.filter((x) => x.geste === "markAlleGelesen").pop();
+    if (lot) { for (const id of lot.hinweise) await kv._setStatus(who, id, { g: null }); gesteErledigt(lot.k); return { ok: true, anzahl: lot.ids.length + lot.hinweise.length }; }   // noch nicht abgeschickt : das Lot geht gar nicht erst los
+  }
+  if (geste === "markAlleGelesen") {
+    const offen = (await gestenAnwenden(await kv.list(who), who)).filter((n) => n && !n.gelesen_am).map((n) => String(n.id));
+    e.hinweise = offen.filter(istHinweis); e.ids = offen.filter((id) => !istHinweis(id)); for (const id of e.hinweise) await kv.markGelesen(who, id);
+    if (!offen.length) return undefined;
+  }
+  if (!gesteMerken(e)) throw new Error(GESTE_OHNE_NETZ);
+  nachDerKarte();
+  if (geste === "erinnern") return { ok: true, bis: new Date(e.am + (args[1] || 3) * 3600000).toISOString() };
+  if (geste === "zurueckziehen") return { entfernt: 1 }; if (geste === "zurueckziehenAlle") return { entfernt: (args[0] || []).length }; if (geste === "mitarbeiterEntfernt") return { glocken: 0, ids: [] };
+  return VERLANGT_GRUND.has(geste) ? { ok: true } : undefined;
+}
+/** Die Liste so, wie die Person sie nach ihren wartenden Gesten sieht. */
+async function gestenAnwenden(liste, who) {
+  if (DEMO || !Array.isArray(liste) || !gestenLesen().length) return liste;
+  let uid = null; try { uid = await eigeneId(); } catch { /* ohne Sitzung : die Liste, wie sie ist */ }
+  let l = liste;
+  for (const e of uid ? gestenLesen(uid) : []) {
+    const z = new Date(e.am).toISOString(), id = String(e.args[0]);
+    if (e.geste === "zurueckziehen" || e.geste === "zurueckziehenAlle") { const weg = new Set([].concat(e.args[0]).map(String)); l = l.filter((n) => !weg.has(String(n.id))); continue; }
+    if (!who || !e.who || nsVon(e.who) !== nsVon(who)) continue;
+    const an = (ids, f) => { l = l.map((n) => (ids.includes(String(n.id)) && !(new Date(n.created_at || 0).getTime() > e.am + GESTE_UHR_MS) ? { ...n, ...f(n) } : n)); };
+    if (e.geste === "markGelesen") an([id], (n) => ({ gelesen_am: n.gelesen_am || z }));
+    if (e.geste === "markAlleGelesen") an(e.ids, (n) => ({ gelesen_am: n.gelesen_am || z }));
+    if (e.geste === "bestaetigen" || e.geste === "ablehnen") an([id], (n) => ({ gelesen_am: n.gelesen_am || z, bestaetigt_am: n.bestaetigt_am || z, ...(e.geste === "ablehnen" && !n.bestaetigt_am ? { abgelehnt_am: z, ablehnung_grund: clean(e.args[1]) || null } : {}) }));
+    if (e.geste === "erinnern") an([id], () => ({ gelesen_am: null, deadline: new Date(e.am + (e.args[1] || 3) * 3600000).toISOString() }));
+    if (e.geste === "markUngelesen") an([id], () => ({ gelesen_am: null }));
+    if (e.geste === "quittungZuruecknehmen") an([id], () => ({ bestaetigt_am: null, abgelehnt_am: null, ablehnung_grund: null }));
+    if (e.geste === "ablehnungGrundKorrigieren") an([id], () => ({ ablehnung_grund: clean((e.args[1] || {}).neuerGrund) }));
+  }
+  return l;
+}
+const GESTE_UHR_MS = 5 * 60_000;   // so weit darf die Uhr des Geräts nachgehen
+const SIEHT_DIE_MELDUNG = new Set(["markGelesen", "markAlleGelesen", "bestaetigen", "ablehnen", "erinnern"]);
+/** Eine Antwort, die ein zweiter Versuch nicht ändert. Alles andere (Netz, Zeitüberschreitung, 5xx) wartet weiter. */
+const ENDGUELTIG = /Bereits bestätigt|nicht gefunden|nicht abgelehnt|Ohne Begründung|nicht leer|Lesemarkierung|Meldung fehlt|permission denied|row-level security/i;
+async function gesteSenden(e) {
+  const tab = notificationsBackend() === "tables"; let args = e.args, ids = e.geste === "markAlleGelesen" ? e.ids : [String(args[0])];
+  if (tab && SIEHT_DIE_MELDUNG.has(e.geste)) {
+    const supabase = await sb(), neu = new Set();
+    for (let i = 0; i < ids.length; i += 100) {
+      const { data, error } = await supabase.from("notifications").select("quelle_id,created_at").in("quelle_id", ids.slice(i, i + 100));
+      if (error) throw new Error("notifications (Status): " + error.message);
+      for (const z of data || []) if (new Date(z.created_at || 0).getTime() > e.am + GESTE_UHR_MS) neu.add(String(z.quelle_id));
+    }
+    ids = ids.filter((id) => !neu.has(id)); if (!ids.length) return;
+  }
+  if (e.geste === "markAlleGelesen") {
+    let da = ids; if (tab) da = (await tables._lesestand(e.who, { ids, gelesen: true })).filter((z) => z && z.geaendert).map((z) => z.quelle_id).filter(Boolean); else for (const id of ids) await kv.markGelesen(e.who, id);
+    const alle = [...da, ...e.hinweise], ns = nsVon(e.who);
+    if (alle.length) await spure({ aktion: "notifications_alle_gelesen", ref: ns, vorher: String(alle.length), nachher: "0", details: { anzahl: alle.length, empfaenger: ns, ids: alle } });
+    return;
+  }
+  if (e.geste === "erinnern") args = [args[0], Math.max(0, (args[1] || 3) - (Date.now() - e.am) / 3600000)];   // die Frist, die die Person gesehen hat
+  let lauf; gestenZeit = new Date(e.am).toISOString();
+  try { lauf = _notificationsRepositoryRoh[e.geste](...(e.who ? [e.who, ...args] : args)); } finally { gestenZeit = null; }   // die Zeit wird im ersten, synchronen Schritt gelesen : keine andere Geste sieht sie
+  try { await lauf; } catch (err) {
+    if (tab && e.geste === "ablehnen" && /Bereits bestätigt/.test(err.message)) { const da = await tables._lesen(args[0]); if (da && da.abgelehnt_am) return; }   // schon angekommen (Antwort verloren)
+    throw err;
+  }
+}
+async function gestenNachspielen(uid) {
+  if (!gestenLesen(uid).length) return 0;
+  const lauf = async () => {
+    let n = 0;
+    for (const e of gestenLesen(uid)) {
+      try { await gesteSenden(e); n++; } catch (err) {
+        const text = String((err && err.message) || err); if (!ENDGUELTIG.test(text) && text !== KOLLISION_MELDUNG) break;   // die Reihenfolge des Tippens bleibt
+        console.warn("[notifications] nachgeholte Geste abgewiesen", e.geste, text);
+      }
+      gesteErledigt(e.k);
+    }
+    return n;
+  };
+  const schloss = typeof navigator !== "undefined" && navigator.locks && typeof navigator.locks.request === "function" ? navigator.locks : null;
+  return schloss ? schloss.request("josan.glocke.gesten", lauf) : lauf();
 }
