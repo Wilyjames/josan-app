@@ -1,7 +1,7 @@
 # S3-PROFILE : les seize profils, matin et soir (V5 §4.3, §5). État lu dans le code le 23.12.2026
 
-Base : `c8df5beecde`. Lots 1 et 2 : `c4/smart-josan-profile-1223` @ 608dc9edf38, clé `josan:zwilling_eins_1223` (éteinte).
-**FAIT** = la ligne est à l'écran avec la clé AN, prouvée par `src/modules/smart/profil/__tests__/` (composants montés, données inventées). **Pas encore essayé dans l'app montée avec les clés de production.** MANQUE = n'y est pas.
+Base : `c8df5beecde`. Lots 1 à 3 : `c4/smart-josan-profile-1223` @ c59d7ea2cd2, clé `josan:zwilling_eins_1223` (éteinte).
+**FAIT** = la ligne est à l'écran avec la clé AN, prouvée par `src/modules/smart/profil/__tests__/` (composants montés, données inventées). Depuis le lot 3, vu aussi dans l'app montée avec les clés de production (base inventée). MANQUE = n'y est pas.
 
 ## Avant ce lot (la base)
 - La Lage de bureau montrait UNE tâche (« Heute zuerst », `smart/morgenAbend.js`), et le soir trois comptes d'ordres. Rien sur le métier.
