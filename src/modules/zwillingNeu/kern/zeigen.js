@@ -46,9 +46,27 @@ export function zeileMit(wurzel, mote, auf = false) {
   return null;
 }
 
+const VORRANG = 3000;   // l'objet lui-même peut arriver après les autres lignes : jusque-là, un mot (le nom d'une personne qui a trois demandes) ne prend pas sa place
+/** L'objet que la carte nomme par sa clé : `data-such-key` (celle de la recherche), sinon `data-anker` ou le numéro d'un Antrag. Une ligne rangée dans un <details> fermé s'ouvre. */
+export function stelleVon(doc, such) {
+  const q = (x) => `"${String(x).replace(/["\\]/g, "\\$&")}"`;   // Urlaub und Krankmeldung (App.jsx) tragen ihre Nummer in data-id
+  for (const k of such) for (const el of doc.querySelectorAll([`[data-such-key=${q(k)}]`, `[data-anker=${q(k)}]`, ...(/^antrag:/.test(k) ? [`.antrag-row[data-id=${q(k.slice(7))}]`] : [])].join(","))) {
+    const zu = zuSehen(el) ? [] : zugeklappt(el); if (!zu.length && !zuSehen(el)) continue;
+    for (const d of zu) d.open = true; return el.closest("[data-such-key], .antrag-row") || el;
+  }
+  return null;
+}
+
+/** La hauteur du cadre qui défile autour de la ligne ; la page elle-même : sans limite. */
+function rahmenHoehe(el) {
+  const stil = el.ownerDocument.defaultView.getComputedStyle, body = el.ownerDocument.body;
+  for (let x = el.parentElement; x && x !== body && x !== body.parentElement; x = x.parentElement) if (/auto|scroll/.test(stil(x).overflowY) && x.scrollHeight > x.clientHeight) return x.clientHeight;
+  return Infinity;
+}
+
 let laufend = null;
-/** @param mote  les mots de la carte (peut être vide) ; @param anker  l'app se pose elle-même sur un endroit : on ne remonte pas ; à appeler juste après l'ouverture. → la fonction qui arrête */
-export function zeigen(mote, { fenster = globalThis.window, anker = false, frist = ZEIGEN_FRIST, ruhe = RUHE } = {}) {
+/** @param mote  les mots de la carte (peut être vide) ; @param such  les clés de l'objet lui-même, avant tout mot ; @param anker  l'app se pose elle-même sur un endroit : on ne remonte pas ; à appeler juste après l'ouverture. → la fonction qui arrête */
+export function zeigen(mote, { fenster = globalThis.window, anker = false, such = [], frist = ZEIGEN_FRIST, ruhe = RUHE } = {}) {
   if (laufend) laufend(); if (!fenster || !fenster.document || !fenster.document.body) return () => {};
   const doc = fenster.document, start = fenster.location.pathname, t0 = Date.now(); let oben = !!anker, seit = 0, el = null, uhr = null;
   const halt = () => { fenster.clearInterval(uhr); for (const g of GESTEN) fenster.removeEventListener(g, halt, true); if (laufend === halt) laufend = null; };
@@ -57,10 +75,12 @@ export function zeigen(mote, { fenster = globalThis.window, anker = false, frist
     if (fenster.location.pathname === start || doc.querySelector(".zn-karte")) return;   // les cartes sont encore là : l'écran demandé n'est pas monté
     if (!oben) { oben = true; fenster.scrollTo({ top: 0, behavior: "instant" }); }
     // la liste se remplit au-dessus de la ligne : la même ligne se repose tant que la page n'est pas calme
-    const neu = el && el.isConnected ? el : zeileMit(doc.querySelector("main") || doc.body, mote, t - t0 > AUF_NACH); if (!neu) return;
+    const neu = el && el.isConnected ? el : (such.length && stelleVon(doc, such)) || (such.length && t - t0 < VORRANG ? null : zeileMit(doc.querySelector("main") || doc.body, mote, t - t0 > AUF_NACH)); if (!neu) return;
     const r = neu.getBoundingClientRect(), h = fenster.innerHeight; if (neu === el && r.top >= 0 && r.top < h * .8) return;
     if (neu !== el) { seit = t; neu.setAttribute("data-suchziel", "an"); fenster.setTimeout(() => neu.removeAttribute("data-suchziel"), 2600); } el = neu;
-    neu.scrollIntoView({ block: r.height > h * .8 ? "start" : "center", behavior: "instant" });
+    // plus haute que son cadre (une liste qui défile dans sa carte) : par le haut, le nom d'abord, avec un peu d'air
+    const hoch = r.height > Math.min(h, rahmenHoehe(neu)) * .8; if (hoch && !parseFloat(fenster.getComputedStyle(neu).scrollMarginTop)) { neu.style.scrollMarginTop = "1rem"; fenster.setTimeout(() => { neu.style.scrollMarginTop = ""; }, 2600); }
+    neu.scrollIntoView({ block: hoch ? "start" : "center", behavior: "instant" });
   };
   for (const g of GESTEN) fenster.addEventListener(g, halt, { capture: true, passive: true });
   uhr = fenster.setInterval(schritt, 120); laufend = halt; return halt;
