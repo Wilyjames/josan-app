@@ -6,6 +6,7 @@
 //  NUR=<Teil,…> : ces Teile et ce qu'il leur faut, rien d'autre (aucune mémoire remplie par un voisin). DROLE=<profil> : chefin par défaut.
 //  AKTEUR=ohne : sans utilisateur posé, comme un banc nu. Sinon l'utilisateur est posé comme l'app le fait à la connexion.
 //  PROBE=<clé,…|alle> : change vraiment chaque clé dans le monde inventé, relit seulement les Teile que cette clé touche, puis tout ; les deux doivent être égaux.
+//  PROBE=abwesend : quatre comptes du bureau absents (la Vertretung que le serveur calcule).
 //  Usage : KARTE=<clés>.tsv [AKTEUR=ohne] [GLEICH=3] [PASSAGES=1] [AUS=<fichier.json>] [BANK_TMP=<dossier>] node scripts/planspiel-direkt-1223/lese-spur.mjs
 // ============================================================
 import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
@@ -60,10 +61,13 @@ if (process.env.PROBE) {
   if (process.env.KLINGELN) { await passage(["app_state"], Date.now()); for (const key of process.env.KLINGELN.split(",")) { const jetzt = Date.now(), e = await passage(magasin([key]), jetzt); console.log("KLINGELN", key, "·", e.n, "Teile ·", e.ms, "ms ·", e.r.bericht.filter((b) => b.zustand === "fertig").sort((a, b) => b.ms - a.ms).slice(0, 8).map((b) => b.name + " " + b.ms).join(", ")); } process.exit(0); }
   // une semaine s'écrit par le dépôt du plan, comme l'écran ; le reste par le magasin
   const PL = (await L("/src/data/repositories/planung.js")).planungRepository, wt = (key) => (key.startsWith("plan:week:") ? key.slice(10) : null), lies = (key) => (wt(key) ? PL.readWeek(wt(key)) : SG.sGet(key, null)), schreib = (key, v) => (wt(key) ? PL.writeWeek(wt(key), v) : SG.sSet(key, v));
+  // « abwesend » : quatre comptes du bureau sont absents dès aujourd'hui (state:antraege) ; le serveur en déduit qui les remplace, l'app ne lit pas cette clé elle-même
+  if (keys.includes("abwesend")) { const ma = ((await SG.sGet("app:stammdaten", null)) || {}).mitarbeiter || []; let i = 10; for (const d of ["fuhrpark", "kraftstoff", "unterkunft", "einsatzleiter"]) await db.query("update public.profiles set mitarbeiter_id=$1 where id=$2", [ma[i++].id, KONTEN.find((x) => x.drole === d).id]); }
+  const abwesend = async () => { const ids = (await db.query("select mitarbeiter_id m from public.profiles where role='disposition' and mitarbeiter_id is not null")).rows.map((z) => z.m), t = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10); return ids.map((m, j) => ({ id: "probe-abw-" + j, typ: "urlaub", art: "Urlaub", maId: m, name: "Übung", status: "genehmigt", erstellt: new Date().toISOString(), von: t(-1), bis: t(3), detail: "Übung" })); };
   let rot = 0, fest = Date.now(); const signal = async () => new Map((await db.query("select key, version::text||updated_at::text v from app_state_signal")).rows.map((z) => [z.key, z.v]));
   await passage(["app_state", "kv_zeilen", ...teile.flatMap((t) => t.tabellen)], fest); const a0 = bild(K); await passage(["app_state", "kv_zeilen", ...teile.flatMap((t) => t.tabellen)], fest); console.log("témoin, deux passages complets sans changement : écarts", anders(a0, bild(K)).join(" ") || "0");
-  for (const key of keys) {
-    const s0 = await signal(), vor = bild(K); let w = null, f = ""; try { w = await lies(key); if (w == null) f = "clé vide dans ce monde"; else { const neu = riss(w); if (JSON.stringify(neu) === JSON.stringify(w)) f = "rien à changer"; else await schreib(key, neu); } } catch (e) { f = "refusé : " + String(e.message || e).slice(0, 90); }
+  for (const wahl of keys) {
+    const key = wahl === "abwesend" ? "state:antraege" : wahl, s0 = await signal(), vor = bild(K); let w = null, f = ""; try { w = await lies(key); if (w == null) f = "clé vide dans ce monde"; else { const neu = wahl === "abwesend" ? [...w, ...(await abwesend())] : riss(w); if (JSON.stringify(neu) === JSON.stringify(w)) f = "rien à changer"; else await schreib(key, neu); } } catch (e) { f = "refusé : " + String(e.message || e).slice(0, 90); }
     const k = [...(await signal())].filter(([n, v]) => s0.get(n) !== v).map(([n]) => n); if (f || !k.length) { console.log("PROBE", key, "·", f || "n'a pas sonné"); continue; }
     for (const n of k) frischEreignis({ key: n }); const eng = await passage(magasin(k), fest), b1 = bild(K), voll = await passage(["app_state", "kv_zeilen", ...teile.flatMap((t) => t.tabellen)], fest), d = anders(b1, bild(K)); if (d.length) rot++;
     console.log(d.length ? "ROT  " : "GLEICH", key, "· changé dans la page :", anders(vor, b1).join(" ") || "rien", "· seulement les touchés", eng.n, "Teile", eng.ms, "ms · tout", voll.ms, "ms", d.length ? "· ÉCART " + d.join(" ") : "");

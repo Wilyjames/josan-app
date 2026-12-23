@@ -1,6 +1,4 @@
-// Le cadre de l'hôte (C2-VITESSE, ../host/Host.jsx), s'il est dans ce build ; null sinon, et l'entrée reste celle de h95.
+// Le cadre de l'hôte (C2-VITESSE, ../host/Host.jsx), chargé à la demande. Import direct : import.meta.glob n'existe que sous Vite, et tout
+// banc qui assemble PlanspielTor.jsx avec rolldown s'arrêtait ici (« {}.glob is not a function »).
 import { faul } from "../../../components/FaulerBildschirm.jsx";
-// dans un try : un assemblage sans Vite (les bancs d'écran bâtis avec esbuild) n'a pas import.meta.glob, et ne doit pas tomber
-let GEFUNDEN = null;
-try { GEFUNDEN = Object.values(import.meta.glob("../host/Host.jsx"))[0] || null; } catch { GEFUNDEN = null; }
-export const HOST = GEFUNDEN ? faul(GEFUNDEN, { still: true }) : null;
+export const HOST = faul(() => import("../host/Host.jsx"), { still: true });

@@ -1,8 +1,8 @@
 // C2-PS-INTERIEURS-3 · 22.12.2026 — LA FICHE d'un objet ou d'une pièce : ce qui l'arrête (cause, responsable, délai, heures), ce qu'on peut
 // faire dans son ÉTAT, son propre chemin (fait, ici, à venir), ses conditions une par une, les cinq questions, ses liens.
-import { lazy, Suspense } from "react";
+import { Suspense } from "react"; import { faul } from "../../../../../../components/FaulerBildschirm.jsx";
 import { handAn } from "../../../../host/plan1222/hand/fenster.js";
-const Hand = lazy(() => import("../../../../host/plan1222/hand/HandInnen.jsx"));   // planspiel:plan_konzept_1222 : les gestes sur place
+const Hand = faul(() => import("../../../../host/plan1222/hand/HandInnen.jsx"), { still: true });   // planspiel:plan_konzept_1222 : les gestes sur place
 import { SORTEN } from "../domaenen/_herkunft1222.js";   // C2-NICHT-GELESEN P12 : sans `sorten`, `wissen`, `staende`, la fiche d'hier
 import { Sechs } from "./Sechs.jsx";
 import { sechsHier } from "../../../../host/ficheSechs1222.js";

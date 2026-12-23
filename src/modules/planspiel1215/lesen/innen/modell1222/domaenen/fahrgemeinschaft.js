@@ -16,6 +16,7 @@ import {
 import { mitBestand } from "./_bestandW2.js";
 import { gebaeude, raum } from "./_gebaeudeW2.js";
 import { lesenInnenFahrgemeinschaft } from "../../fahrgemeinschaft.js";
+import { schichtZeit, uhrVon } from "../schichtZeit1223.js";
 import { fahrtRegel, FG_ZAEHLT, ohneDoppel } from "../fahrtRegel1223.js";
 
 export const DOMAENE = "fahrgemeinschaft";
@@ -207,7 +208,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   // Qui est prévu sur une Baustelle sans être dans aucun trajet. La case « Auto » du Wochenplan dit qui vient avec une voiture : cette personne
   // n'attend aucune Fahrt. Les autres : rien ne dit comment elles viennent, et on nomme la voiture déjà prévue sur leur Schicht.
   // Une Schicht (un Kasten, un jour) = un objet : la même règle et le même compte que l'Einsatzleitung (fahrtRegel1223.js).
-  const fahrtVon = fahrtRegel({ fahrgemeinschaften: FG, fahrten: FT, autos: AU }, tag);
+  const fahrtVon = fahrtRegel({ fahrgemeinschaften: FG, fahrten: FT, autos: AU });
   const wagenVon = (ma, t) => { const z = liste(AZ).find((x) => txt(x.mitarbeiterId) === ma && tagAus(x.von) && tagAus(x.von) <= t && (!tagAus(x.bis) || t <= tagAus(x.bis))); return z ? fz.get(txt(z.fahrzeugId)) || null : null; };
   if (P.team && S && FG && FT && tage.length) for (const t of tage) {
     if (tag && t < tag) continue;
@@ -215,7 +216,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     for (const s of S) if (tagAus(s.datum) === t && txt(s.ma) && s.abwesend !== true && (txt(s.baustelle) || txt(s.baustelleName))) { const k = `${txt(s.baustelle) || txt(s.baustelleName)}|${s.kasten == null ? "" : s.kasten}`; je.set(k, [...(je.get(k) || []), s]); }
     for (const sch of je.values()) {
       const bid = txt(sch[0].baustelle), wo = bid || txt(sch[0].baustelleName), mehrere = [...je.values()].filter((l) => (txt(l[0].baustelle) || txt(l[0].baustelleName)) === wo).length > 1, eigen = mehrere ? `:${sch[0].kasten}` : "";
-      const alle = [...new Set(sch.map((s) => txt(s.ma)))], offen = alle.filter((m) => fahrtVon(m, t) !== "fahrt"), selbstFahrt = offen.filter((m) => fahrtVon(m, t) === "auto"), ohne = offen.filter((m) => !selbstFahrt.includes(m));
+      const alle = [...new Set(sch.map((s) => txt(s.ma)))], fahrt = (m) => fahrtVon(m, t, { vorbei: schichtZeit({ datum: t, von: sch[0].von, bis: sch[0].bis, heute: tag, uhr: tag ? uhrVon(tag) : null }).vorbei, baustelle: sch[0].baustelleName || sch[0].baustelle }), offen = alle.filter((m) => fahrt(m) !== "fahrt"), selbstFahrt = offen.filter((m) => fahrt(m) === "auto"), ohne = offen.filter((m) => !selbstFahrt.includes(m));
       const name = `${txt(sch[0].baustelleName) || "Baustelle"}${mehrere && txt(sch[0].von) ? `, ${txt(sch[0].von)} Uhr` : ""}`, wer = (m) => P.name(m) || "eine Person", stunden = (l) => { const h = stundenSumme(sch.filter((s) => l.includes(txt(s.ma)))); if (h == null) ohneStunden = true; return h; };
       if (selbstFahrt.length) {
         const zeilen = selbstFahrt.map((m) => {

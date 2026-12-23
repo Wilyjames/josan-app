@@ -1,8 +1,7 @@
 // C2-PS-INNEN-W2 · 23.12.2026 — WER HAT EINE FAHRT ? Une seule règle, par personne et par jour, pour la maison Fahrgemeinschaft et l'Einsatzleitung
 // (C4-ABNAHME-3 / K9 : 13 contre 3 ; l'Einsatzleitung se contentait d'UNE Fahrgemeinschaft par Schicht). PUR.
 //  « fahrt » : dans une Fahrgemeinschaft confirmée ou terminée, ou dans une Fahrt écrite à la main ; « auto » : la case « Auto » du Wochenplan ; null : rien
-//  d'écrit. Terminée (« Beendet »), elle ne compte que pour un jour PASSÉ : dans l'app, « Beenden » prévient l'équipage que plus personne ne roule (K9).
-//  Une Schicht est « ohne Fahrt » dès qu'une personne présente n'a ni l'un ni l'autre.
+//  d'écrit. « Beendet » (K9) ne vaut que pour une Schicht PASSÉE de la même Baustelle : le trajet reste dans l'histoire ; avant, plus personne ne roule. Une Schicht est « ohne Fahrt » dès qu'une personne présente n'a ni l'un ni l'autre.
 import { txt, liste, istObj, isoTag } from "../_innen.js";
 
 export const FG_ZAEHLT = Object.freeze(["Bestätigt", "Beendet"]);
@@ -17,11 +16,12 @@ export function ohneDoppel(fahrten, fg) {
   return liste(fahrten).filter((f) => !(istObj(f) && fahrerIn(f) && da.has(k(f))));
 }
 
-/** @param heute 'YYYY-MM-DD' ; sans lui, une Fahrgemeinschaft terminée compte toujours */
-export function fahrtRegel({ fahrgemeinschaften = null, fahrten = null, autos = null } = {}, heute = null) {
-  const zaehlt = (x) => FG_ZAEHLT.includes(txt(x.status)) && (txt(x.status) !== "Beendet" || !heute || isoTag(x.datum) < heute);
-  const da = new Set();
-  for (const f of [...liste(fahrgemeinschaften).filter((x) => istObj(x) && zaehlt(x)), ...ohneDoppel(fahrten, fahrgemeinschaften).filter(istObj)]) for (const m of leuteDerFahrt(f)) da.add(`${m}|${isoTag(f.datum)}`);
+const ort = (x) => txt(x).normalize("NFC").toLowerCase().replace(/\s+/g, " ");
+/** → (ma, tag, schicht) ; schicht = { vorbei, baustelle } (le nom de la Baustelle). */
+export function fahrtRegel({ fahrgemeinschaften = null, fahrten = null, autos = null } = {}) {
+  const da = new Set(), fertig = new Set(), fg = liste(fahrgemeinschaften).filter((x) => istObj(x) && FG_ZAEHLT.includes(txt(x.status)));
+  for (const f of fg.filter((x) => txt(x.status) === "Beendet")) for (const m of leuteDerFahrt(f)) fertig.add(`${m}|${isoTag(f.datum)}|${ort(f.baustelle)}`);
+  for (const f of [...fg.filter((x) => txt(x.status) !== "Beendet"), ...ohneDoppel(fahrten, fahrgemeinschaften).filter(istObj)]) for (const m of leuteDerFahrt(f)) da.add(`${m}|${isoTag(f.datum)}`);
   const auto = new Set(liste(autos).filter(istObj).map((a) => `${txt(a.ma)}|${isoTag(a.datum)}`));
-  return (ma, tag) => (da.has(`${ma}|${tag}`) ? "fahrt" : auto.has(`${ma}|${tag}`) ? "auto" : null);
+  return (ma, tag, { vorbei = false, baustelle = null } = {}) => (da.has(`${ma}|${tag}`) || (vorbei && fertig.has(`${ma}|${tag}|${ort(baustelle)}`)) ? "fahrt" : auto.has(`${ma}|${tag}`) ? "auto" : null);
 }
