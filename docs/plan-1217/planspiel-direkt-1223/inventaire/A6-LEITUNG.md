@@ -105,7 +105,9 @@ Lot 10 (détail : `prets/A6-LOT10-LN-TEXT-UEBERLAUF.md`) : fausse alerte du LN c
 
 Lot 11 (détail : `prets/A6-LOT11-JEDER-KNOPF.md`) : Material, Unterkunft, QM bouton par bouton ; 2 trouvés, 2 corrigés.
 
-Total : 75 trouvés, 75 réglés, dont 1 par A5.
+Lot 12 : tête du LN avec toutes ses Baustellen, clé éteinte (`prets/A6-LOT12-LN-KOPF.md`). Lot 13 : page Wirtschaft (`prets/A6-LOT13-WIRTSCHAFT.md`).
+
+Total : 77 trouvés, 77 réglés, dont 1 par A5.
 
 ## Pour d'autres fenêtres
 - **MA-TELEFON** : la recherche du Mitarbeiter ne trouve ni « Lohn », ni « Urlaub », ni « Einstellungen » ; une Baustelle y donne une longue liste de Schichten répétées.
@@ -115,7 +117,7 @@ Total : 75 trouvés, 75 réglés, dont 1 par A5.
 - **P7-LOHN** : `n91-euro-in-den-texten` est rouge sur la tête : `src/modules/lohn/bueroNachweisPdf.js:46` compose « € » à la main.
 
 ## Pas encore regardé
-Team & Rollen avec de vrais comptes (le banc n'a pas ce service) ; vitesse ; un vrai téléphone. Material, Unterkunft et QM : les fenêtres qui s'ouvrent (remplir, enregistrer) et le téléphone. Page Wirtschaft : pas encore la nouvelle forme INFO-STANDARD.
+Team & Rollen avec de vrais comptes (le banc n'a pas ce service) ; vitesse ; un vrai téléphone. Material, Unterkunft et QM : les fenêtres qui s'ouvrent (remplir, enregistrer) et le téléphone.
 
 
 ## Prüfassistent (ordre COORD4 de 12:05Z) · sha 81b290ef3f8
