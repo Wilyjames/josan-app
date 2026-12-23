@@ -49,7 +49,6 @@ beforeAll(async () => {
 afterAll(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("hotfix:zahlen_1215 ① AUS = la base 2de138471b (reprise/k8c-1215, sans ce hotfix), à l'octet", () => {
-  // 23.12.2026 : « lage_seite » relevée à nouveau. LAGE KLAR (d898b1f2907, sans clé, demandé par le Chef : un nombre ou une raison, jamais « nicht gemessen » seul) et le CSS en rem ; les autres scènes inchangées
   it("l'empreinte a été prise sur la base, scène par scène", () => {
     expect(BASIS.basis).toBe("2de138471b");
     expect(Object.keys(BASIS.szenen).sort()).toEqual([...Object.keys(S.FAELLE).map((n) => `blatt_${n}`), ...Object.keys(S.KZ).map((n) => `kalender_${n}`), "lage_held", "lage_seite", "lage_stundenKlar"].sort());

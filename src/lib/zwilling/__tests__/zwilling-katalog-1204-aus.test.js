@@ -1,5 +1,4 @@
 // ============================================================
-//  23.12.2026 : « qv2_leitung_cockpit » relevée à nouveau, une date dit maintenant son année (« seit 30.11.2026 »), rien d’autre.
 //  ZWILLING · T13 — zwilling:katalog_1204, AUS À L'OCTET (M10, 04.12). Les empreintes md5 (fixtures/zwilling-katalog-1204-aus.json)
 //  ont été prises sur la BASE 05c911c11 (m3/train13-1204, AVANT tout changement de katalog.js) avec les scènes de
 //  _katalog-1204-szenen.js : les sorties de katalog.js (catalogue, étapes, niveaux, chaînes, liens, contrôle), du réseau

@@ -6,7 +6,6 @@
 //      tagesbericht:netz éteint : le rendu sans la clé ;
 //   ② sous « an » : l'onglet sans Cockpit et le Büro ne changent pas ; la Leitung (Cockpit + Steuerung) voit la carte repliée
 //      en plus, et rien d'autre (aucune lecture, aucune liste, aucun bouton d'écriture avant « Vorschlag lesen »).
-//  23.12.2026 : empreintes du Cockpit reprises, une date dit maintenant son année (« seit 30.11.2026 »), rien d’autre.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";

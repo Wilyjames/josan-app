@@ -107,9 +107,8 @@ async function ziele(wert) {
 
 // Empreintes de l'écran d'aujourd'hui (cea39e9d30), relevées par ce même banc sur la base, UTC et Europe/Berlin
 // LAGE KLAR (23.12, sans clé : défaut signalé par le Chef) : woche, vorwoche, naechste, leer relevées à nouveau, « nicht gemessen » y est devenu la valeur et sa raison ; les quatre autres inchangées.
-// CSS en rem (23.12) : les quatre mêmes relevées encore, trois règles « zq1b » écrivent 1rem / .5rem / .75rem au lieu de 16 / 8 / 12 px, rien d’autre.
 const GOLD_AUS = {
-  woche: "f4bd23383fbcfa00f2b5f9ed431f26a6", vorwoche: "fcb364c2b08b1023d7d13f331b53dacb", naechste: "11cad49acab1cfbff0a2b967432fb502", leer: "545e78500bd308c4bfcb76fa67c02426",
+  woche: "dd3441bc921063505b11f730f4dfa33c", vorwoche: "a0e83fafd3bb07f5c70734f86b03d1ac", naechste: "7d2547bc438542aa3b6668261a0f42db", leer: "6a84871a37af8d69945391d7e4482ccd",
   beobachter: "40e8480649b0206d41651be37131e027", beobachterDatum: "4bf961ebaf2c3aa81d5f430d8b851596", vorausblick: "af928cb52c9424d4f24f866c16bd0c88", ziele: "c704cdb9652bb993dcdf8176f8446675",
 };
 const SZENEN = {

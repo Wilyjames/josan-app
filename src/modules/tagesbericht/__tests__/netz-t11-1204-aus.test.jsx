@@ -6,7 +6,6 @@
 //      « Mein Tagesbericht » (Einsatzleitung, Abteilung, Büro, Leitung ; avec et sans QV-2) — sous clés absentes, « aus », « AN »
 //      (seul « an » allume), chacune seule puis les deux ;
 //   ② « an » sans tagesbericht:netz : le rendu de tagesbericht:netz éteint sans les clés du lot, à l'octet.
-//  23.12.2026 : quatre empreintes « leitung » reprises, une date du Cockpit dit maintenant son année (« seit 30.11.2026 ») ; les neuf autres rendus sont inchangés.
 //  DONNÉES INVENTÉES. Réécrire la fixture (sur la BASE seulement) : T11_FIXTURE_SCHREIBEN=1.
 // ============================================================
 import fs from "node:fs";
