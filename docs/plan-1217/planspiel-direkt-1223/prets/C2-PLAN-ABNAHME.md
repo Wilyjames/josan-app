@@ -1,4 +1,28 @@
-PRÊT · ligne 29 · c2/direkt-abnahme-1223 @ bb2eca4e2f6 (sur a1829afc77b) et page c2/direkt-abnahme-seite-1223 @ 0d32d8fd157 · **la dernière lecture gardée ne passe plus d'un compte à l'autre (migration 20261223120000 à poser)** · le direct tient en 10 à 12 s au lieu de 5 : toujours rouge
+PRÊT · ligne 29 · **c2/direkt-lesung-je-konto-1223 @ 35022e21a61 (sur h96b 95cbba9b7a7) : la dernière lecture gardée reste à son compte, migration 20261223120000 à poser** · page : c2/direkt-abnahme-seite-1223 @ 0d32d8fd157 · épreuves : c2/direkt-abnahme-1223 @ 7e8b7bb96e1 · le direct tient en 8 à 11 s au lieu de 5 : toujours rouge
+
+## h96b EN PRODUCTION @ 95cbba9b7a7 (23.12., 07:10 à 07:45)
+**1 · Texte coupé** : aucun texte tronqué par sa boîte à 1440, 820 et 390 (quatre vues, cas, 22 maisons à chaque taille). La mesure ne voit pas ce qu'un autre élément couvre : l'étiquette de version sur les boutons, à 1440, est vue à l'œil et corrigée sur la branche de page.
+
+**2 · Dernière lecture montrée à un autre profil** (`ablage.mjs`, app montée)
+| | h96b tel quel (3/6) | avec c2/direkt-lesung-je-konto-1223 (6/6) |
+|---|---|---|
+| Geschäftsführung sans droits Unterkunft : donnée lue par l'Administrator | **visible, 12 s, à chaque ouverture** | jamais |
+| La même par la table planspiel_fassung | **rendue** | refusée |
+| « nur die Geschäftsführung » dans ce que reçoit la Geschäftsführung | **22 fois** (réglages bloqués de l'Administrator) | 1 fois, comme dans sa propre lecture |
+| L'Administrator retrouve sa propre lecture | oui | oui, même si la Geschäftsführung a lu après lui |
+| Deuxième ouverture | rapide, mais avec la lecture d'un autre | rapide (4,2 s), la sienne, la source fermée est nommée |
+
+À savoir avant la pose : après la migration et la page, la ligne simple rangée à la main n'est plus lue par le direct ; chaque compte a UNE première ouverture sans ville gardée, puis la sienne.
+
+**3 · Changement → ville**
+| Quoi | 1440 (13/16) | 390 (13/16) |
+|---|---|---|
+| Zusage | **8,6 s** | **7,8 s** |
+| Absage | **10,8 s** | **8,7 s** |
+| « Neue Daten sind da » pendant une Probe, en moins de 5 s | ROUGE | ROUGE |
+| Panne dite par la page | 1,9 s | 10,2 s |
+
+C'est le meilleur passage jusqu'ici (h96 : 9,7 à 11,6 s), mais un seul passage. Le délai n'a pas été mesuré à 820. Moteur seul : 25,2 s, 77 Teile, 238 requêtes.
 
 ## h96 EN PRODUCTION @ a1829afc77b, avec les clés de la production (23.12., 06:15 à 07:05)
 **1 · Texte coupé.** Mesuré dans les quatre vues, 7 cas et toutes les maisons, à 1440 et 390 : aucun texte tronqué par sa boîte. Vu sur les images :
