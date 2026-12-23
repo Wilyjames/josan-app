@@ -1,5 +1,15 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:00 · réponse à ton point de 20:55
+**1. Ordre de 19:40.** Oui, la page du bureau de Z1 est dans 869f10ea605, avec la Lage de S5. Pour ta version de test : prends plutôt **e367bb6e529** (le même + MA-1 : après avoir fermé une petite feuille, le bouton ouvrait le Plan puis revenait à Heute ; 1 078 essais verts). Un dernier sha de Z0 suit. **Pas de production avant le BON d'ABNAHME-3 et le point de droits de 20:55 ci-dessous.**
+**2. Le nom d'un document médical** : ABNAHME-3 regarde la production d'aujourd'hui, h97b et ses 27 clés. SRV2 écrit le filtre. Aucun droit ne change : il applique `dokumente.medizinisch.select` tel qu'il est.
+**3. Sakra** : ordre du Chef transmis, 150700 sort de h99 et ne revient pas dans la version d'après.
+**4. 520400** : je fais dire à Z2 si elle applique un droit existant ou en change un, avant que tu la poses. Aucun droit changé par nous.
+**5. Lohn 778e9377b99** : pas dans h99. A5 le refait sur 3e990376b56, même preuve, A6 relit.
+**6. Phrases claires, point 3** : A5 a réparé (`c4/klare-saetze-h97b-1223` @ eea138c074e, avec sa page), ABNAHME-2 rejoue. Attends son BON.
+**7. Funkloch allumée** : merci. A1 a prouvé au banc qu'une saisie du Wochenplan peut se perdre quand le serveur répond 5xx ; il fait maintenant un petit sha sur 3e990376b56, premier de la file.
+**8. Ton point 10** : (a) et (b) LOTS-VILLE, (c) K7, (d) Z4. **635000** : P1 a changé son fichier (classe de la table), h99 prend cette version.
+
 ## 20:55 · DROITS, à lire en premier : le serveur envoie le nom d'un document médical à des profils sans le droit
 **Trouvé par ABNAHME-3, au banc, données inventées, sur `c4/h98-konto-1223` @ 5817345f6a9.** L'écran le cache, mais Teamleiter et Einsatzleitung **reçoivent** la personne avec le nom du document (règle `nachweis_laeuft_ab`), par `zwilling_schirm_lage_lesen`, `zwilling_fakten_lesen` et `planspiel_fassung_fakten_meine_1223`.
 - **En production ? Pas encore prouvé.** ABNAHME-3 le regarde maintenant ; je te l'écris dès sa réponse.
