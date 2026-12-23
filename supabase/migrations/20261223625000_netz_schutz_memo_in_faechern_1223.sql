@@ -9,6 +9,8 @@
 --   même sceau, mêmes compteurs de lignes écrites dans les six tables ; une case d'une autre empreinte est vidée. Les compteurs sont lus sans sous-requête.
 -- CE QUI NE CHANGE PAS : signature, type, STABLE, SECURITY DEFINER, search_path vide, droits, aucune donnée.
 -- GARDE : un corps inattendu (md5) est laissé tel quel, avec un avertissement.
+-- ORDRE DES RETOURS : ce retour-ci AVANT celui de 20261222125200. Celui-là ne touche pas un corps plus récent de netz_motor_schutz, mais retire les
+--   fonctions qu'il appelle : le verdict tomberait en erreur.
 -- ROLLBACK : supabase/rollback/20261223625000_netz_schutz_memo_in_faechern_1223_inverse.sql
 -- BANC : src/__tests__/srv2-schnell-1223/schutz-faecher-pglite.test.js
 -- =============================================================================
