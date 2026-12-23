@@ -14,6 +14,18 @@ EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ 1c8b5bbdb07 
 - Quatre autres mondes (R1) rejoués : 11/11 chacun, passage complet en 21 à 27 s.
 - D7, D8 et D9 sont toujours là.
 
+## Réserve R4 · la maison Kraftstoff, pièce par pièce, comparée à la base inventée (h96 @ 57437778d44)
+| Pièce | Base (`state:fuelreq`) | Écran |
+|---|---|---|
+| 1 Angefragt | 2 demandes « eingereicht » | 2, deux noms justes |
+| 2 Geld freigegeben | 0 demande en attente de trajet | « 1 Fahrzeug » (**D10**) |
+| 3 Tankbeleg fehlt | 2 demandes acceptées, 2 reçus « fehlt » | 2, deux noms justes |
+| 4 Tankbeleg prüfen | 0 | leer |
+| 5 Rückzahlung offen | 0 | leer |
+| 6 Abgeschlossen | 1 demande close, 1 reçu contrôlé | 1 frühere Anfrage, 1 früherer Tankbeleg |
+
+Les six pièces s'ouvrent au clic à 1440. À 390, la maison s'ouvre et la première pièce se lit ; les cinq autres n'y ont pas été touchées.
+
 ## Passage d'avant (23.12.) : h96 @ 95a507a0713 tel quel, hôte et bau dedans, aucune fusion de ma part
 | Quoi | 1440 (14/16) | 390 (13/16) |
 |---|---|---|
@@ -92,6 +104,8 @@ Réunion d'ESSAI, locale, jamais poussée : h96 @ f0f9ce72ec4 + hôte c2/direkt-
 - **D7 · une phrase s'arrête sur « : » dans la carte du cas** (« TÜV abgelaufen am …: », « Übernahme nicht unterschrieben: », « Heute gültig: »), à chaque condition sans texte. Cause : `seite/teile/b4-meldung.js` ligne 5 écrit toujours `${q[0]}: ${q[1]}`, même si `q[1]` est vide ; même chose dans `title` → page (C2-PLAN-DESIGN).
 - **D8 · les pictogrammes au-dessus ne correspondent pas à la condition** : même ligne, `BEDIC[i]` prend l'image par la place dans la liste. Un TÜV passé montre une PERSONNE en rouge, et la voiture est grise ; le bouton « TÜV abgelaufen » mène à `bed.person_regel`, « Führerschein gültig » à `bed.material` (lu sur la page ouverte) → page (C2-PLAN-DESIGN).
 - D9 · « Dran: Materialwirtschaft » pour un cas du Fuhrpark est juste (le Fuhrpark est absent, Material le remplace), mais « (für Fuhrpark) » ne s'affiche pas alors que `seite/uebergabe.js` sait l'écrire. Pistes non vérifiées : `dran` envoyé avant que les cas soient lus, ou au cadre qui va être échangé → hôte (C2-VITESSE).
+
+- D10 · Kraftstoff, pièce 2 : « Hier liegt das freigegebene Geld bis zur Fahrt. 1 Fahrzeug », sans dire lequel ni pourquoi, alors qu'aucune demande n'y attend. Le compte « 1 » se lit comme de l'argent en attente → contenu des maisons (`bau`, C2-PLAN-BILD).
 
 ## Défauts fermés
 - D1 · onglets de pièces couverts par l'ombre : corrigé par C2-PLAN-DESIGN, vérifié ici.
