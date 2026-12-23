@@ -1,6 +1,6 @@
 // Wer darf was im Planspiel (RECHTE-PLANSPIEL-1223.md): lesen, Einsatzleitung, Leitung, Administrator ; dazu: das Feld fehlt. 1440 und 390.
 //   PS_DIREKT=<ordner>/planspiel-fassung PS_APP_DATEN=<daten.json> node abnahme/test-38-rechte.mjs
-import { probe, direktDa } from './lib.mjs';
+import fs from 'node:fs'; import zlib from 'node:zlib'; import { probe, direktDa } from './lib.mjs';
 const ST = { lesen: { lesen: true, simulieren: false, einstellen: false, tief: false }, einsatzleitung: { lesen: true, simulieren: true, einstellen: true, tief: false }, leitung: { lesen: true, simulieren: true, einstellen: true, tief: false }, administrator: { lesen: true, simulieren: true, einstellen: true, tief: true } };
 const AUGEN = { lesen: 'gf', einsatzleitung: 'el', leitung: 'gf', administrator: 'ad' }, SATZ = 'Nur ansehen. Freigeben kann der Administrator.', TIEF = 'stellt der Administrator ein';
 const PROBEKNOPF = '[data-do^="nehmen:"],[data-do="nehmen"],input[data-zielh],input[data-deckel],input[data-geld],input[data-an],[data-do="sim:6"],[data-do^="ww"],[data-do="apLauf"],[data-do="apHand"],[data-do^="apZ:"],[data-do^="apJa"],[data-do^="apNein"],[data-do="uebung"],[data-do="wasWaere"],[data-do^="kmh:"]', EINKNOPF = '[data-do^="eDreh:"],[data-do^="eWahl:"],[data-do^="eStd"],[data-do="eJa"],[data-do^="dreh:"],[data-do^="wahlE:"],[data-do="einstJa"]';
@@ -11,6 +11,17 @@ await probe('test-38-rechte', null, async T => {
   /* Das Feld fehlt: Leitung, Administrator, Einsatzleitung wie bisher ; jedes andere angemeldete Profil liest nur ; ohne bekanntes Profil bleibt alles, wie es war */
   const F = await T.js(() => { const alt = ZUSATZ.profil.ich, o = {}; for (const k of ['gf', 'ad', 'el', 'fp', 'tl', 'qm', '']) { ZUSATZ.profil.ich = k ? { k, darf: [k] } : undefined; o[k] = [RECHTP.sim(), RECHTP.ein(), RECHTP.tief()].map(Number).join(''); } ZUSATZ.profil.ich = alt; return o; });
   T.pruefe('Das Feld fehlt: Niemand wird eingeschlossen, die anderen lesen', F.gf === '111' && F.ad === '111' && F.el === '110' && F.fp === '000' && F.tl === '000' && F.qm === '000' && F[''][0] === '1', JSON.stringify(F));
+  /* Die Rechte liegen schon in den Daten, wenn die Seite aufgeht: Sie muss für jede Stufe aufgehen (am 23.12. tat sie es ohne „simulieren“ nicht) */
+  if (direktDa) {
+    const R = JSON.parse(fs.readFileSync(process.env.PS_APP_DATEN, 'utf8')), o = JSON.parse(zlib.inflateRawSync(Buffer.from(R.d3, 'base64')).toString('utf8')); let n = 0;
+    for (const [name, r] of [['lesen', ST.lesen], ['Einsatzleitung', ST.einsatzleitung], ['Administrator', ST.administrator]]) {
+      const vor = await T.gefragt('gezeigt'), schief = await T.gefragt('fehler'), d3 = zlib.deflateRawSync(Buffer.from(JSON.stringify({ ...o, planspielRechte: r }))).toString('base64');
+      await T.app({ art: 'stand', quelle: 'direkt', gelesen: new Date(o.kern.jetzt * 6e4 + ++n * 60000).toISOString(), d1: R.d1, d2: R.d2, d3 }, 200);
+      for (let i = 0; i < 300 && (await T.gefragt('gezeigt')) <= vor && (await T.gefragt('fehler')) <= schief; i++) await T.p.waitForTimeout(100);
+      const auf = (await T.gefragt('gezeigt')) > vor; T.pruefe(`Die Seite geht auf, wenn die Rechte „${name}“ schon in den Daten stehen`, auf && (await T.gefragt('fehler')) === schief, auf ? '' : JSON.stringify(await T.letzte('fehler'))); if (!auf) return;
+      await T.p.waitForTimeout(400); await T.warte('window.FERTIG===1', 60000); T.pruefe(`… und „${name}“ gilt gleich`, await T.js(r => RECHTP.sim() === r.simulieren && RECHTP.ein() === r.einstellen && RECHTP.tief() === r.tief, r));
+    }
+  }
   const zahlen = {};
   for (const [n, r] of Object.entries(ST)) {
     await T.tu('zu', 50); await T.tu('profil:' + AUGEN[n], 250); await setz(r); await T.rechnet(); const N = n + ': ', da = [], ohne = [];
