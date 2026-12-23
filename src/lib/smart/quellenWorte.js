@@ -30,7 +30,7 @@ export const QUELLE_WORT = Object.freeze({
   dokumentAuffaelligkeiten: "Auffälligkeiten an Dokumenten",
   einweisungFehlt: "Fehlende Einweisungen",
   fahrtNachPlanaenderung: "Fahrten nach Planänderung",
-  fahrzeugTuevLaeuftAb: "Ablaufende TÜV-Termine",
+  fahrzeugTuevLaeuftAb: "TÜV-Termine",
   fuehrerscheinLaeuftAb: "Ablaufende Führerscheine",
   kontrolleOffen: "Offene Kontrollen",
   kraftstoffOffen: "Offene Kraftstoff-Anfragen",
@@ -59,6 +59,24 @@ export const QUELLE_WORT = Object.freeze({
   todosBlockiert: "Blockierte Aufgaben",
   todosUeberfaellig: "Überfällige Aufgaben",
   unterkunftFehlt: "Fehlende Unterkünfte",
+  // 23.12 : les règles ajoutées depuis (C2, N3, Q2) ; sans mot, le dossier montrait la clé (« fahrzeugBedarf »)
+  ketteSchritteWartend: "Wartende Schritte in Abläufen",
+  anforderungUeberfaelligBestaetigung: "Überfällige Bestätigungen",
+  anforderungUeberfaelligLn: "Überfällige Leistungsnachweise",
+  anforderungUeberfaelligKraftstoff: "Überfällige Tankbelege",
+  anforderungUeberfaelligVerfuegbarkeit: "Überfällige Verfügbarkeiten",
+  anforderungUeberfaelligAnschlaege: "Überfällige Lesebestätigungen",
+  anforderungUeberfaelligCheckliste: "Überfällige Checklisten",
+  tauschOffen: "Offene Schichttausche",
+  lvAlarm: "Stundenverbrauch der Projekte",
+  bestandNiedrig: "Bestand im Lager",
+  fahrzeugBedarf: "Fahrzeugbedarf im Wochenplan",
+  rechnungFehlt: "Fehlende Rechnungen",
+  rechnungUeberfaellig: "Überfällige Rechnungen",
+  bgAnzeigeFrist: "Frist der Unfallanzeige",
+  stundenOhneLv: "Stunden ohne Leistungsverzeichnis",
+  traegerOhneRecht: "Personen ohne nötiges Recht",
+  problemGemeldet: "Gemeldete Probleme",
 });
 
 /** La couche d'une règle (lib/herkunft.js, HERKUNFT_SCHICHTEN). */
@@ -94,6 +112,10 @@ export function quelleWort(key) {
   const k = txt(key);
   return Object.prototype.hasOwnProperty.call(QUELLE_WORT, k) ? QUELLE_WORT[k] : k;
 }
+
+/** Qui a mis la chose dans la file. L'état commun écrit « zustand:kompass » ; tout ce que l'app calcule elle-même vient de Josan. */
+const MELDER = Object.freeze({ "zustand:netz": "ein laufender Ablauf", "zustand:ereignis": "eine Meldung aus der App" });
+export const melderWort = (key) => MELDER[txt(key)] || "Josan";
 
 /** Le mot d'une couche ; la clé elle-même quand il n'y en a pas. */
 export function schichtWort(key) {
