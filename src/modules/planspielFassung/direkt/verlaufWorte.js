@@ -2,6 +2,8 @@
 // ici ce numéro redevient une chose nommée : d'abord dans la ligne, puis dans les autres lignes du même numéro, puis dans les magasins que cette personne peut déjà lire.
 // Pur, rien n'est écrit. Fermé comme aujourd'hui : Lohn, Anträge, Notation, motifs, montants, valeurs personnelles, noms de fichiers.
 import { tagAusText } from './zeit/daten.js'
+import { funktionWort } from './klareSaetze.js'
+import { DOMAENE_LABEL as PAPIERKORB } from '../../papierkorb/logic.js'
 const S = (v) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : ''), L = (v) => (Array.isArray(v) ? v : [])
 /** Ce que l'app note pour elle-même, sans personne : jamais dans le Verlauf que lit quelqu'un. */
 export const NUR_TECHNIK = /^(dokumentregister_saat|client_fehler)$/
@@ -21,8 +23,13 @@ export const WORT = Object.freeze({ unterkunft_el_marke_gesetzt: 'Im Plan markie
   dokumentregister_zeiger_gesetzt: 'Dokument zugeordnet', dokumentregister_zeiger_ergaenzt: 'Zuordnung des Dokuments ergänzt', dokumentregister_zeiger_bestaetigt: 'Zuordnung des Dokuments bestätigt', dokumentregister_zeiger_geschlossen: 'Zuordnung des Dokuments beendet', dokumentregister_zeiger_wieder_geoeffnet: 'Zuordnung des Dokuments wieder geöffnet', dokumenttypen_dubletten_zusammengefuehrt: 'Doppelte Dokumentarten zusammengeführt',
   ausgangsdokument_version_archiv_fehler: 'Die vorige Fassung des Dokuments wurde nicht archiviert', ausgangsdokument_unterschrift_nicht_uebernommen: 'Unterschrift wurde nicht übernommen', aufgabe_abgelehnt: 'Aufgabe abgelehnt', chatindex_repariert: 'Liste der Chats repariert', aufgabe_blockiert: 'Aufgabe kommt nicht weiter', entscheidung_vertagt: 'Entscheidung vertagt, sie bleibt offen', entscheidung_abgelehnt: 'Entscheidung abgelehnt, die Pflicht bleibt',
   anfrage_eingereicht: 'Tankanfrage gestellt', anfrage_angenommen: 'Tankanfrage angenommen', anfrage_abgelehnt: 'Tankanfrage abgelehnt', kette_eroeffnet: 'Ablauf gestartet', kette_schritt_freigegeben: 'Schritt freigegeben', kette_schritt_erledigt: 'Schritt erledigt', kette_schritt_fehlgeschlagen: 'Schritt hat nicht geklappt', mitarbeiter_geaendert: 'Daten einer Person geändert', aufgabe_angelegt: 'Neue Aufgabe', bilanz_momentaufnahme_angelegt: 'Stand der Aufgabenliste festgehalten', legacy_migriert: 'Ältere Daten übernommen', aufgabe_unzureichend: 'Aufgabe zurückgegeben, sie muss nachgebessert werden', ziel_unzureichend: 'Ziel zurückgegeben, es muss nachgebessert werden', fahrer_entfallen: 'Fahrer fällt weg, er ist nicht mehr eingeteilt', mitfahrer_entfallen: 'Mitfahrer fällt weg, er ist nicht mehr eingeteilt', mitfahrt_abgesagt: 'Mitfahrt abgesagt, die Fahrgemeinschaft muss angepasst werden', nachfass_bestaetigt: 'Belegung geprüft, sie stimmt noch', material_verbrauchsart_gesetzt: 'Festgelegt, ob Material verbraucht wird' })
+/** Le même code sert à plusieurs domaines (« geändert », « freigegeben ») : ici le mot dit de quoi on parle. */
+const F = 'Fahrgemeinschaft', JE = Object.freeze({
+  fahrgemeinschaft: { bestaetigt: `${F} bestätigt`, abgelehnt: `Vorschlag für eine ${F} abgelehnt`, erneut_abgelehnt: `Vorschlag für eine ${F} erneut abgelehnt`, geaendert: `${F} geändert`, status_gesetzt: `Stand der ${F} geändert`, durchgefuehrt: `${F} ist gefahren`, durchfuehrung_zurueckgenommen: `${F} doch nicht gefahren`, empfang_bestaetigt: `Mitfahrt zugesagt`, ablehnung_aufgehoben: `Ablehnung der ${F} aufgehoben`, bestaetigung_aufgehoben: `Bestätigung der ${F} aufgehoben`, vorschlag_entfernt: `Vorschlag für eine ${F} entfernt`, vorschlaege_berechnet: `Vorschläge für ${F}en berechnet`, aktualitaet_geprueft: `${F}en geprüft`, storno_aufgeloest: `${F} aufgelöst, die Schicht ist storniert`, storno_zu_pruefen: `${F} muss geprüft werden, eine Schicht ist storniert`, problem_gemeldet: `Problem mit der ${F} gemeldet`, problem_geklaert: `Problem mit der ${F} geklärt`, problem_wieder_geoeffnet: `Problem mit der ${F} wieder offen`, regeln_geaendert: `Regeln für ${F}en geändert` },
+  unterkunft: { angelegt: 'Neue Unterkunft', geaendert: 'Unterkunft geändert', geloescht: 'Unterkunft gelöscht', belegt: 'Bett belegt', freigegeben: 'Bett wieder frei', tag_gesetzt: 'Übernachtung eingetragen', tag_entfernt: 'Übernachtung entfernt', regeln_geaendert: 'Regeln der Unterkunft geändert' },
+})
 /** Un libellé sans parenthèses de service ni tirets. */
-export const wortKlar = (akt, wort) => WORT[akt] || S(wort).replace(/_/g, ' ').replace(/ \((Dispo-Nachricht|Dubletten|Fehler|Sicherung|Ausgangswert)[^)]*\)/g, '').replace(/ [—–] /g, ', ')
+export const wortKlar = (akt, wort, dom = '') => (JE[dom] && JE[dom][akt]) || WORT[akt] || S(wort).replace(/_/g, ' ').replace(/ \((Dispo-Nachricht|Dubletten|Fehler|Sicherung|Ausgangswert)[^)]*\)/g, '').replace(/ [—–] /g, ', ')
 
 /** Les magasins déjà ouverts à cette personne → numéro → { was, p, wer, bs, tag, sonder, kette }. Un magasin absent ne donne rien. */
 export function sachenAus(k = {}) {
@@ -48,42 +55,75 @@ export function sacheVon(sachen, dom, ref, d0) {
 const NAMEN = ['titel', 'artikelName', 'artikel', 'bezeichnung', 'kennzeichen', 'fahrzeug', 'werkzeug', 'projekt', 'projektName', 'haus', 'unterkunft', 'vermieter', 'vorlage', 'thema', 'label', 'dokument', 'lieferant', 'partner', 'firma', 'kunde', 'auftraggeber', 'abteilung', 'bereich', 'zone', 'kanal', 'kategorie', 'typ', 'art']
 const NAME_IST_SACHE = /^(material|fuhrpark|projekte?|projektierung|kunden?|auftraggeber|unterkunft|werkzeug|qm|verwaltung|dateien|dossier|einstellungen)$/
 /** Ce que la ligne nomme elle-même, hors personnes, motifs, montants et fichiers. */
-function eigeneSache(dom, d) {
+function eigeneSache(dom, d, akt = '') {
   if (dom === 'koordination') { const t = aufgabe(d.titel); if (t) return t }
   if (NAME_IST_SACHE.test(dom) && istKlartext(d.name) && !(d.mitarbeiterId || d.maId)) return S(d.name)
+  const eigen = dom === 'statistik' ? d.massnahme : /^woerterbuch/.test(akt) ? d.wort : ''; if (istKlartext(eigen)) return S(eigen)
   for (const k of NAMEN) { if (k === 'titel' && dom !== 'koordination') { if (istKlartext(d.titel)) return GESCHLOSSEN.test(d.titel) ? '' : S(d.titel); continue } if (istKlartext(d[k])) return S(d[k]) }
   return ''
 }
 /** Des actes dont le nom de la chose est dans « nachher » (ou « vorher ») : jamais une personne, un montant ou un motif. */
-const NEU_IST_NAME = /^(projekt_angelegt|nachtrag_erfasst|baustelle_benannt|nichtkonformitaet_erfasst)$/, ALT_IST_NAME = /^(fahrzeug_geloescht|projekt_geloescht|baustelle_name_entfernt)$/
+const NEU_IST_NAME = /^(projekt_angelegt|nachtrag_erfasst|baustelle_benannt|nichtkonformitaet_erfasst|auditmappe_angelegt|anschlag_geaendert|baustellen_adresse_(verschoben|kopiert)|(doppel)?funktion_angelegt)$/, ALT_IST_NAME = /^(fahrzeug_geloescht|projekt_geloescht|baustelle_name_entfernt|(doppel)?funktion_entfernt)$/
 /** Sans nom, au moins de quelle sorte de chose il s'agit. */
 const SORTE = { push_geraet_eingetragen: 'ein Gerät für die Meldungen', push_geraet_ausgetragen: 'ein Gerät für die Meldungen' }
+/** Ce qui touche toute l'app n'a pas d'autre nom ; ce qui reste fermé se dit fermé : jamais « Genaueres steht nicht » quand rien ne manque. */
+const GANZE_APP = /^(regeln_geaendert|demo_global_|protokolle_geloescht|werksreset|backup_|dashboards_zurueckgesetzt|dokumenttypen_|dokumentkatalog_beobachtet|dokumentregel_geaendert|dokumentregister_vorschlaege|dokumentation_regeln|datev_einstellungen|verbrauch_(schwelle|einstellungen)|weg_toleranz|ln_korrektur_grundliste|material_dashboard_zurueck|personalakte_getrennt|projektierung_(index|regelwerk)|akten_register_gesetzt|gf_leitlinien|legacy_migriert|verlauf_archiv_grenze|dispo_nachrichten_uebernommen|zwilling_(soll|profil_traeger|vorhersage)|urlaub_uebertrag_|urlaubvorlage_|kombination_|barem_gewechselt)/
+const GESCHLOSSENES = /^(faden_|nachricht_bearbeitet|lesung_zurueck|arbeitsunfall_|datei_status_entfernt|dokumentregister_zeiger_)/, IM_DATENCENTER = /^datencenter_zurueckge/
+const MENGE = { distanzen_entfernt: ['eine Entfernung', 'Entfernungen'], distanzen_gesetzt: ['eine Entfernung', 'Entfernungen'], distanzen_veraltet: ['eine Entfernung', 'Entfernungen'], faelle_entfernt: ['ein Fall', 'Fälle'], abwesenheit_abgeglichen: ['eine Schicht', 'Schichten'] }
+const kwWort = (v) => { const m = /(\d{1,2})$/.exec(S(String(v))); return m ? 'KW ' + +m[1] : '' }
+const NR = /^[A-ZÄÖÜ0-9][A-ZÄÖÜ0-9 ./-]{0,30}$/
+/** Un numéro que l'écran montre lui-même : Nachtrag, Projektierung, Fall. */
+function nummerWort(dom, akt, d, ref) {
+  if (/^(dossier|smart)$/.test(dom) && Number.isFinite(+d.nr) && d.nr) return `Fall ${d.nr}`
+  if (/^(nachtrag_|mehrleistung_)/.test(akt) && NR.test(S(String(d.nr ?? '')))) return `Nachtrag ${S(String(d.nr))}`
+  if (dom === 'projektierung' && NR.test(S(String(d.nummer ?? '')))) return `Nummer ${S(String(d.nummer))}`
+  if (akt === 'checkliste_punkt_geprueft' && typeof ref === 'string' && NR.test(S(ref))) return `Akte ${S(ref)}`
+  return ''
+}
+/** Une proposition pour la Bewertung : de qui, pourquoi, et ce qu'elle change. Seulement pour un profil qui a l'écran Bewertung ; les autres apprennent qu'il y en a une. */
+const QUELLE = { puenktlichkeit: 'Pünktlichkeit', tankbeleg_fehlt: 'ein Tankbeleg fehlt', dokument_verspaetung: 'ein Dokument kam zu spät', ln_verspaetung: 'ein Leistungsnachweis kam zu spät', ln_ablehnung: 'ein Leistungsnachweis wurde abgelehnt' }
+const zahlDe = (n) => String(Math.abs(n)).replace('.', ','), punkte = (n) => `${zahlDe(n)} ${Math.abs(n) === 1 ? 'Punkt' : 'Punkte'}`
+function bewertungSatz(akt, d, nachher, { darf, name, wann, wo }) {
+  const fertig = akt === 'notenvorschlag_entschieden', ja = S(nachher) === 'angenommen', kopf = `Vorschlag für die Bewertung${fertig ? (ja ? ' angenommen' : ' abgelehnt') : ''}`
+  if (!darf) return `${kopf}: für wen und warum, ist für dein Profil nicht sichtbar`
+  const min = d.minutenVerspaetung == null ? NaN : +d.minutenVerspaetung, warum = d.quelle === 'puenktlichkeit' && Number.isFinite(min) ? (min <= 0 ? 'pünktlich gekommen' : `${min} ${min === 1 ? 'Minute' : 'Minuten'} zu spät gekommen`) : QUELLE[d.quelle] || 'der Grund steht nicht im Verlauf'
+  const p = d.delta == null ? NaN : +d.delta, was = [name || 'die Person steht nicht im Verlauf', warum, wo, wann].filter(Boolean).join(', ')
+  const folge = fertig ? (!ja ? 'Die Punkte bleiben, wie sie sind' : p ? `${punkte(p)} ${p < 0 ? 'weniger' : 'mehr'}` : '') : p ? `Wird er angenommen, ${Math.abs(p) === 1 ? (p < 0 ? 'geht' : 'kommt') : p < 0 ? 'gehen' : 'kommen'} ${punkte(p)} ${p < 0 ? 'ab' : 'dazu'}` : 'Die Punkte bleiben auch dann gleich'
+  return `${kopf}: ${was}${folge ? (was.endsWith('.') ? ' ' : '. ') + folge : ''}`
+}
 const ZU = /^(antraege|abwesenheit|sonstige_antraege|notation|urlaub)$/
 
 /**
  * Les parties d'une phrase : { wort, was, wer, bs, tag, woche, extra, zu }. `person` : le nom de la personne de la ligne (déjà permis ici) ; `akteur` : qui l'a fait.
  * `zu` : domaine fermé, la phrase entière est donnée. Sans rien à nommer, `leer` : la phrase le dira avec des mots.
  */
-export function teileVon({ akt, dom, d: d0, ref, vorher, nachher, wort, person, akteur, sache, ketteWort = (c) => c, schrittWort = (c) => c }) {
-  const d = { ...(ref && typeof ref === 'object' ? ref : {}), ...d0 }, w = wortKlar(akt, wort), o = { wort: w }
-  if (dom === 'notation' && akt === 'notenvorschlag_erstellt') return { wort: 'Notation', was: 'ein Vorschlag', zu: true }
+export function teileVon({ akt, dom, d: d0, ref, vorher, nachher, wort, person, akteur, sache, bewertung = {}, ketteWort = (c) => c, schrittWort = (c) => c }) {
+  const d = { ...(ref && typeof ref === 'object' ? ref : {}), ...d0 }, w = wortKlar(akt, wort, dom), o = { wort: w }
+  if (dom === 'notation' && /^notenvorschlag_(erstellt|entschieden)$/.test(akt)) return { satz: bewertungSatz(akt, d, nachher, bewertung), zu: true }
   if (ZU.test(dom) || /^vertrag_kontingent/.test(akt)) return { wort: w, was: 'der Inhalt bleibt geschlossen', zu: true }
   if (dom === 'notifications') return { wort: w, was: +d.anzahl > 0 ? (+d.anzahl === 1 ? 'eine Meldung' : `${+d.anzahl} Meldungen`) : SORTE[akt] || 'eine Meldung', zu: true }   // une cloche garde pour elle son titre et son destinataire, comme hier
   if (sache) { if (sache.was) o.was = sache.was; if (sache.bs) o.bs = sache.bs; if (sache.tag) o.tag = sache.tag; if (sache.woche) o.woche = sache.woche; if (sache.wer) o.wer = sache.wer; if (sache.p) o.p = sache.p }
   if (dom === 'kraftstoff' && sache && !sache.was) o.vor = sache.sonder ? 'Sonderfahrt' : 'Fahrt'
   if (/^kette_/.test(akt)) { const c = d.kette || (sache && sache.kette); o.was = [c && ketteWort(c), d.schritt && schrittWort(d.schritt)].filter(istKlartext).join(', Schritt „') + (c && d.schritt && istKlartext(schrittWort(d.schritt)) && istKlartext(ketteWort(c)) ? '“' : '') }
   if (akt === 'mitarbeiter_geaendert') { o.was = feldWort(S(d.feld)) || 'ein Feld der Personalakte'; return o }
-  if (akt === 'baustelle_umbenannt' && istKlartext(vorher) && istKlartext(nachher)) { o.was = `${S(vorher)} heißt jetzt ${S(nachher)}`; return o }
-  if (!o.was) o.was = eigeneSache(dom, d)
-  const ausWert = NEU_IST_NAME.test(akt) ? S(nachher).split(' · ').pop() : ALT_IST_NAME.test(akt) ? S(vorher) : ''; if (!o.was && istKlartext(ausWert)) o.was = ausWert
-  if (!o.was && dom === 'dossier' && Number.isFinite(+d.nr) && d.nr) o.was = `Fall ${d.nr}`
+  if (/^(baustelle_umbenannt|bestaetigungen_umbenannt)$/.test(akt) && istKlartext(vorher) && istKlartext(nachher)) { o.was = `${S(vorher)} heißt jetzt ${S(nachher)}`; return o }
+  if (!o.was) o.was = eigeneSache(dom, d, akt)
+  if (/^papierkorb_/.test(akt)) o.was = `aus dem Bereich „${PAPIERKORB[d.domaene] || 'Büro'}“`
+  if (akt === 'katalog_preis' && istKlartext(d.kunde)) o.was = [S(d.kunde), funktionWort(d.funktion)].filter(Boolean).join(', ')
+  const w0 = NEU_IST_NAME.test(akt) ? S(nachher).split(' · ').pop() : ALT_IST_NAME.test(akt) ? S(vorher) : '', ausWert = /funktion_/.test(akt) ? w0.split(/\s*[/+]\s*/).map((x) => funktionWort(x)).filter(Boolean).join(' und ') : w0; if (!o.was && istKlartext(ausWert)) o.was = ausWert
+  if (o.was && tagAusText(o.was) && /^[\d.\s-]+$/.test(o.was)) { o.tag = o.tag || tagAusText(o.was); o.was = '' }   // une date n'est pas le nom d'une chose : elle devient le jour
+  const nw = nummerWort(dom, akt, d, ref); if (nw) o.was = o.was && o.was !== nw ? `${nw}, ${o.was}` : nw
+  if (!o.was && MENGE[akt] && +d.anzahl > 0) o.was = +d.anzahl === 1 ? MENGE[akt][0] : `${+d.anzahl} ${MENGE[akt][1]}`
+  if (!o.was && GESCHLOSSENES.test(akt)) o.was = 'der Inhalt bleibt geschlossen'; if (!o.was && IM_DATENCENTER.test(akt)) o.was = 'welche, steht im Datencenter'; if (!o.was && GANZE_APP.test(akt)) o.was = 'für die ganze Firma'
+  if (!o.was && akt === 'dokumentation_monat_archiviert') o.mo = monat(S(typeof ref === 'string' ? ref : '').split('|').pop())
+  if (/^ln_kw_/.test(akt) && S(String(d.kw ?? ''))) o.was = kwWort(d.kw)
   if (akt === 'baustelle_geloescht' && L(d.geloescht).some(istKlartext)) o.was = L(d.geloescht).filter(istKlartext).slice(0, 3).join(', ')
   if (akt === 'bestaetigung_erinnert' && +d.anzahl > 0) o.was = +d.anzahl === 1 ? 'eine Person' : `${+d.anzahl} Personen`
   const f = d.feld ? [d.feld] : L(d.felder), fw = [...new Set(f.map((x) => (typeof x === 'string' ? feldWort(x) : '')).filter(Boolean))]; if (fw.length) o.extra = (/geaendert$/.test(akt) ? '' : 'geändert: ') + fw.slice(0, 4).join(', ')
   if (akt === 'tankbeleg_geprueft' || akt === 'tankbeleg_teil_geprueft') o.extra = d.korrektur || d.kontoKorrektur ? 'der Betrag wurde berichtigt' : 'der Beleg stimmt'
   if (person && !o.wer) o.wer = person
   if (o.wer && akteur && S(o.wer).toLowerCase() === S(akteur).toLowerCase() && (o.was || o.bs || o.vor)) delete o.wer   // la même personne est déjà nommée comme celle qui l'a fait
-  const mo = monat(d.monat) || monat(d.periode) || monat(typeof ref === 'string' ? ref : ''); if (mo) o.mo = mo
+  const mo = monat(d.monat) || monat(d.periode) || monat(typeof ref === 'string' ? ref : '') || o.mo; if (mo) o.mo = mo
   if (!o.tag) o.tag = tagAusText(d.datum) || null
   const v = tagAusText(d.von), b = tagAusText(d.bis); if (!o.tag && v) { o.von = v; if (b) o.bis = b }
   return o
@@ -94,6 +134,7 @@ export const NICHTS = { person: 'wessen Zugang, steht nicht im Verlauf', sache: 
 const ANTWORT = { schicht_bestaetigt: 'hat zugesagt', schicht_abgelehnt: 'hat abgesagt', woche_bestaetigt: 'hat die ganze Woche zugesagt', schicht_pendeln: 'pendelt und braucht kein Bett' }
 /** Les parties → la phrase. `wann` : le jour ou la semaine, déjà en mots. */
 export function satzAus(o, { akt, dom, wo, wann, extra, person, kopfPerson }) {
+  if (o.satz) return o.satz
   if (o.zu) return `${o.wort}: ${o.was}`
   const ort = wo || o.bs || '', a = ANTWORT[akt], n = a && (person || kopfPerson)
   if (akt === 'plan_kasten_uebernommen' && kopfPerson) return ort ? `${kopfPerson} plant jetzt ${[ort, wann].filter(Boolean).join(', ')}` : `${kopfPerson} plant jetzt${wann ? ' die ' + wann : ': Baustelle steht nicht im Verlauf'}`
