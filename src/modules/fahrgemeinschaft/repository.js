@@ -393,8 +393,8 @@ const _roh = {
   async mitarbeiterEntfernt(maId, akteur = null) {
     if (!maId) return { fahrten: 0, alsFahrer: 0, alsMitfahrer: 0 };
     const alt = await _roh.liste(); const h3Nein = h3ListeSicher(FAHRG_KEY); if (h3Nein) return h3Nein;   // H3 · tour 4 : la liste elle-même (monateZu.js, fin)
-    const erIst = (m) => !!(m && m.maId && m.maId === maId);
-    const zu = await h3MonateZu(alt.filter((f) => f && (f.fahrerId === maId || (f.mitfahrer || []).some(erIst))).map(monatVonFahrt)); const betroffen = alt.filter((f) => f && !zu.has(monatVonFahrt(f))   // H3 · tour 3 : un mois clos (ou passé et illisible) reste de l'histoire (monateZu.js)
+    const erIst = (m) => !!(m && m.maId && m.maId === maId); const heute = berlinTag(new Date()), offen = (f) => !!f && !(f.datum && f.datum < heute);   // Z5 23.12 : un trajet déjà fait est un fait ; un départ ne dit pas après coup « Fahrer fehlt »
+    const zu = await h3MonateZu(alt.filter((f) => offen(f) && (f.fahrerId === maId || (f.mitfahrer || []).some(erIst))).map(monatVonFahrt)); const betroffen = alt.filter((f) => offen(f) && !zu.has(monatVonFahrt(f))   // H3 · tour 3 : un mois clos (ou passé et illisible) reste de l'histoire (monateZu.js)
       && (f.fahrerId === maId || (f.mitfahrer || []).some(erIst)));
     if (!betroffen.length) return { fahrten: 0, alsFahrer: 0, alsMitfahrer: 0 };
     const jetzt = new Date().toISOString();
@@ -1045,7 +1045,7 @@ const _fahrgemeinschaften = {
     const alt = await _fahrgemeinschaften.liste(); const h3Nein = h3ListeSicher(FAHRGN_KEY); if (h3Nein) return h3Nein;   // H3 · tour 4 : idem
     const erIst = (p) => !!(p && p.maId && p.maId === maId);
     // Un trajet clos (Beendet) ou refusé est de l'HISTOIRE : on n'y touche pas.
-    const lebt = (fg) => fg && fg.status !== "Beendet" && fg.status !== "Abgelehnt";
+    const heute = berlinTag(new Date()), lebt = (fg) => fg && fg.status !== "Beendet" && fg.status !== "Abgelehnt" && !(fg.datum && fg.datum < heute);   // Z5 23.12 : jour passé = fait
     const zu = await h3MonateZu(alt.filter((fg) => lebt(fg) && (erIst(fg.fahrer) || (fg.mitfahrer || []).some(erIst))).map(monatVonFahrt)); const betroffen = alt.filter((fg) => lebt(fg) && !zu.has(monatVonFahrt(fg))   // H3 · tour 3 : idem
       && (erIst(fg.fahrer) || (fg.mitfahrer || []).some(erIst)));
     if (!betroffen.length) return { fahrten: 0, alsFahrer: 0, alsMitfahrer: 0 };
