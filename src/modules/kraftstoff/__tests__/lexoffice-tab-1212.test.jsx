@@ -106,8 +106,6 @@ describe("① la clé", () => {
 // Les paires ajoutées (texte d'aujourd'hui → texte d'hier) : les retirer rend le fichier d'hier, au md5 près.
 const PAARE = {
   "../components/KraftstoffLeitstand.jsx": { md5: "23823be293ececa15f2c537c825edaf4", paare: [
-    // A4 (23.12) : le panneau du Zwilling attend que le Leitstand soit lu — un attribut, retiré d'abord.
-    [" gelesen={lt.gelesen} />", " />"],
     // REPRISE 15.12 (hotfix:chiffres_ressourcen_1215, R3) : le chiffre du Reiter passé au Zwilling, retiré d'abord.
     [' lexofficeZahl={lxTab ? lxZahl : null} />', " />"],
     // N4 (13.12, fix:kein_falscher_null_1213) : paires ajoutées après le lot Lexoffice, retirées d'abord.

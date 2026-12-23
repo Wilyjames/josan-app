@@ -6,10 +6,10 @@
 //  Aucune file, aucune cloche, aucun lien avec la paie : ces composants ne parlent qu'à leur écran.
 // ============================================================
 import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { useVerbrauchsWochen, VERBRAUCH_REGELN_QK } from "../../kraftstoff/hooks.js";
-import { kraftstoffRepository } from "../../kraftstoff/repository.js";
+import { kraftstoffRepository, FUELREQ_KEY } from "../../kraftstoff/repository.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js";
 import { useMeineWoche } from "../../kraftstoff/components/VerbrauchMeineWoche.jsx";
 import { modulVerhaltenAn } from "./schalter.js";
 import { echterVerbrauch } from "../../kraftstoff/logic.js";
@@ -18,15 +18,18 @@ import ZwillingBefund from "./ZwillingBefund.jsx"; import { libellDazu } from ".
 
 export const KRAFTSTOFF_PROFIL = "kraftstoff";
 
-function LeitstandInnen({ anfragen, transaktionen, fahrzeuge, weeks, mitarbeiter, preisEurL, zuLexoffice, lexofficeZahl = null, gelesen = true }) {
+function LeitstandInnen({ anfragen, transaktionen, fahrzeuge, weeks, mitarbeiter, preisEurL, zuLexoffice, lexofficeZahl = null }) {
   const vw = useVerbrauchsWochen({ weeks: weeks || [], mitarbeiter: mitarbeiter || [], preisEurL, anfragen: anfragen || [], enabled: true });
+  // A4 (23.12) : l'écran ouvre avec un repli vide — tant que le Leitstand n'est pas lu, ou si la lecture est tombée, le panneau ne conclut rien.
+  const stand = useQueryClient().getQueryState(["kraftstoff", "leitstand"]);
+  const gelesen = !(stand && stand.data === undefined) && !(leseFehlerFuer(FUELREQ_KEY) && !(anfragen || []).length);
   const daten = useMemo(() => {
     if (!vw.wochen) return null;
     let fahrzeugVerbrauch;
     try { fahrzeugVerbrauch = echterVerbrauch({ anfragen: anfragen || [], transaktionen: transaktionen || [] }, { preisEurL, fahrzeuge: fahrzeuge || [] }); } catch { fahrzeugVerbrauch = []; }
     return { anfragen: anfragen || [], wochen: vw.wochen, schwelleProzent: vw.regeln && vw.regeln.schwelleProzent, zuLexoffice, fahrzeugVerbrauch, lexofficeZahl };   // hotfix:chiffres_ressourcen_1215 R3 : le chiffre du Reiter Lexoffice (lu seulement sous la clé)
   }, [vw.wochen, vw.regeln, anfragen, transaktionen, fahrzeuge, preisEurL, zuLexoffice, lexofficeZahl]);
-  return <ZwillingBefund an bereit={!!daten && !vw.fehler && gelesen !== false} rechne={kraftstoffBefund} daten={daten} ueber="Zwilling · Kraftstoff" anker="zwilling.kraftstoff" />;
+  return <ZwillingBefund an bereit={!!daten && !vw.fehler && gelesen} rechne={kraftstoffBefund} daten={daten} ueber="Zwilling · Kraftstoff" anker="zwilling.kraftstoff" />;
 }
 
 /** La porte : clé allumée ET profil principal « kraftstoff ». Aucun autre profil, jamais. */
@@ -36,9 +39,9 @@ export function kraftstoffPanelSichtbar(drole, an = undefined) {
 }
 
 /** Le Leitstand Kraftstoff : profil principal « kraftstoff » seulement (`drole`). */
-export default function KraftstoffZwillingPanel({ drole = "", anfragen, transaktionen = null, fahrzeuge = null, weeks, mitarbeiter, preisEurL = null, zuLexoffice = null, lexofficeZahl = null, gelesen = true, an = undefined }) {
+export default function KraftstoffZwillingPanel({ drole = "", anfragen, transaktionen = null, fahrzeuge = null, weeks, mitarbeiter, preisEurL = null, zuLexoffice = null, lexofficeZahl = null, an = undefined }) {
   const kl = Array.isArray(anfragen) && anfragen.length ? kraftstoffAusAnfragen(anfragen) : null; if (!kraftstoffPanelSichtbar(drole, an)) return libellDazu(null, kl, { ort: "kraftstoff" });   // V2-TERRAIN 3b-2 : concept:v2_libellen_1218 AN → la ligne Kraftstoff (R54) en tête du Leitstand ; AUS : null comme hier
-  return libellDazu(<LeitstandInnen anfragen={anfragen} transaktionen={transaktionen} fahrzeuge={fahrzeuge} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} zuLexoffice={zuLexoffice} lexofficeZahl={lexofficeZahl} gelesen={gelesen} />, kl, { ort: "kraftstoff" });
+  return libellDazu(<LeitstandInnen anfragen={anfragen} transaktionen={transaktionen} fahrzeuge={fahrzeuge} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} zuLexoffice={zuLexoffice} lexofficeZahl={lexofficeZahl} />, kl, { ort: "kraftstoff" });
 }
 
 function HinweisInnen({ me, name, sd, schichtId, vorschlag }) {
