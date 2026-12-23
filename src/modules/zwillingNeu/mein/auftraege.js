@@ -104,7 +104,7 @@ export function ortVon(ablauf) {
 /** Ce qu'un brouillon dit en mots. Un nom en minuscules est un mot du code (« fakt ») : la valeur seule, si elle parle ; un numéro interne ne sert pas à vérifier. */
 export const inhaltVon = (entwurf) => Object.entries(entwurf || {}).map(([k, v]) => {
   const t = v == null || typeof v === "object" ? "" : String(v).trim(); if (!t || /^(id|.*_id|.*Id)$/.test(k) || /^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(t)) return "";
-  const wert = /^\d{4}-\d{2}-\d{2}$/.test(t) ? t.split("-").reverse().join(".") : t;
+  const wert = /^\d{4}-\d{2}(-\d{2})?$/.test(t) ? t.split("-").reverse().join(".") : t;
   return /^[A-ZÄÖÜ]/.test(k) ? `${k}: ${wert}` : typeof v !== "string" || /[_:]/.test(t) ? "" : wert;
 }).filter(Boolean).join(" · ");
 /** Les ordres dont personne ne sait s'ils sont faits (zwilling_auftrag_unklar_lesen). null : nicht gelesen. */

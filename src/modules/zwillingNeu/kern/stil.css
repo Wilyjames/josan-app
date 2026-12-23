@@ -66,7 +66,7 @@ html[data-theme=dark] .zn{--zn-grund:#07121d;--zn-flaeche:#0c1a28;--zn-kasten:#1
 /* DIE FARBEN DES HAUSES (Chef, 23.12., 22:31 : « encore plus premium ») : Elfenbein, Nachtblau, Gold ; ein weicher Schatten statt vieler Rahmen. Die Seite des Mitarbeiters behält ihre Farben. */
 .zn:not([data-schirm=ma]){--zn-grund:#faf7f0;--zn-flaeche:#fffefb;--zn-kasten:#f5efe1;--zn-karte:linear-gradient(180deg,#fffefb,#fbf8f0);--zn-linie:#e7e0d0;--zn-tinte:#162133;--zn-leise:#596273;
 --zn-mint:#1d6b4f;--zn-rot:#a3311f;--zn-gelb:#855700;--zn-blau:#24507f;--zn-gold:#7c5f18;--zn-goldhell:#f6ecd2;--zn-knopf:#1b2940;--zn-knopf-tinte:#fbf0d4;
---zn-goldstrich:#d2a94a;--zn-taste-tinte:#1b2940;--zn-rollschatten:rgb(22 33 51/.07);--zn-schatten:0 1px 2px rgb(22 33 51/.05),0 .5rem 1.25rem -.75rem rgb(22 33 51/.14)}
+--zn-goldstrich:#d2a94a;--zn-taste-tinte:#1b2940;--zn-rollschatten:rgb(22 33 51/.07);--zn-schatten:0 1px .125rem rgb(22 33 51/.05),0 .5rem 1.25rem -.75rem rgb(22 33 51/.14)}
 html[data-theme=dark] .zn:not([data-schirm=ma]){--zn-grund:#0f1722;--zn-flaeche:#161f2c;--zn-kasten:#1d2838;--zn-karte:linear-gradient(180deg,#1a2535,#151e2b);--zn-linie:#2c394c;--zn-tinte:#f3eee2;--zn-leise:#a9b4c4;
 --zn-mint:#7fd9b4;--zn-rot:#ff9f8c;--zn-gelb:#f3c976;--zn-blau:#9cc4f5;--zn-gold:#e7c983;--zn-goldhell:#2b2617;--zn-knopf:#e2c481;--zn-knopf-tinte:#1c1608;
 --zn-goldstrich:#e2c481;--zn-taste-tinte:#f3eee2;--zn-rollschatten:rgb(0 0 0/.5);--zn-schatten:0 1rem 2.25rem -1rem rgb(0 0 0/.7)}
