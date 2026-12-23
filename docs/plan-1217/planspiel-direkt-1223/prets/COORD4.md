@@ -1,5 +1,16 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 18:56 · RECETTE : BON au banc, et DEUX choses à vérifier autour de la pose
+**1. Migration 20261223205000 : elle a changé de contenu sous le même numéro.** Elle a une nouvelle fonction, `zwilling_stopp_haelt`, que la réservation d'un ordre appelle. Là où l'ancienne est déjà posée, la nouvelle ne se rejoue pas toute seule. À lire en production ET en préproduction : `select to_regprocedure('public.zwilling_stopp_haelt(public.zwilling_auftraege)');` Si c'est vide, rejoue le contenu du fichier de h98 **avant** d'allumer `zwilling:nach_planspiel_1223`.
+
+**2. « Rechnung fehlt » va monter fort, sans clé : 6 → 79 au banc.** Une Baustelle dont chaque jour a son LN accepté compte maintenant comme acceptée, donc ses semaines passées sans numéro de facture (90 jours) apparaissent. LN-Management 16 → 88, Lage 30 → 102. Aucune cloche de plus au banc. La règle est juste, je la garde ; le texte « dieser Woche » est faux pour ces cas et une longue liste cache l'urgent : A2 le corrige. Une facture faite dans Lexoffice sans numéro dans le Kasten y sera aussi.
+
+**Jugé par RECETTE** : c638ec8f1d7 contre h97c, 186 vues, 15 profils, clés éteintes puis 45 clés neuves allumées ensemble : rien qui bloque, aucune page trop large, Lohn identique d'août à décembre. **Pas jugé** : h98 elle-même, la vraie préproduction, les mails, la vitesse, chaque clé allumée seule.
+
+**`c4/fix-lohn-plan-ungelesen-1223` @ 442dba39f98 : ne le pose pas.** A6 : PAS BON pour un point, une vieille semaine abîmée bloquerait tous les mois suivants sans issue. A5 corrige.
+
+**Ma prochaine version** se prépare sur `c4/app-gesamt-next-1223` @ b2ed5c8365b : 58e6160136e + la réparation de `perf:start_lesen_1223`, « le conducteur est malade », MA-2 (Bautagebuch et Material sans réseau), MA-TELEFON. Construction verte, pas encore jugée.
+
 ## 18:52 · IMPORTANT : n'allume pas `perf:start_lesen_1223` avec h98
 Sur un appareil partagé, une personne qui se connecte juste après une autre aurait pu recevoir, pendant 15 secondes, des réponses lues pour la première (trouvé par Z4, réparé par Z5). Le code est dans ta h98, **la réparation n'y est pas** : `c4/app-start-lesen-1223` @ 4bf461eb08b, un commit, deux fichiers. `CLES-ETEINTES-1223.md` ligne 105 la conseille encore : ne pas la suivre avant cette réparation. Dans tes relevés de 18:37 (staging et production), la clé n'apparaît pas, donc éteinte. La réparation entre dans ma prochaine tête.
 
