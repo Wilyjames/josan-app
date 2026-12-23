@@ -4,18 +4,12 @@
 //  luecken : [{ haus, was, zu }] ; zu = le profil n'a pas le droit, sinon la lecture est tombée. Jamais un 0 à la place.
 //  Privé : aucun motif d'absence, aucun texte de message, aucune note de points détaillée, aucun montant ; un texte libre passe par `bueroText`, sinon « steht in der App, öffnen ».
 import { bueroText } from '../../../../lib/planAuskunft1223.js'
+import { BELEGE_NAME, BELEGE_QUELLE, belegeDazu } from './belege.js'
+import { IN_DER_APP, L, NICHT_FREI, O, abstand, berlinAus, isoTag, klein, link, mehr, namen, plus, tt, txt } from './hilfe.js'
 import { schichtenZumPlan } from '../../../projektierung/wochenplan.js'
 
-const L = (x) => (Array.isArray(x) ? x : []), O = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {}), txt = (x) => String(x ?? '').replace(/\s+/g, ' ').trim(), klein = (x) => txt(x).toLowerCase()
-export const ANSCHLUSS_NAME = Object.freeze({ vorort: 'Vor Ort', sipla_stand: 'Sicherungsplan, Stand', kontrolle: 'Prüfung der Einsatzleitung', akte: 'Akte', note: 'Notation', erledigt: 'Erledigt', geplant: 'Geplant', worum: 'Worum es geht', fall: 'Planungsfall', gelesen: 'Gelesen' })
-export const NICHT_FREI = 'für dein Profil nicht freigegeben', IN_DER_APP = 'steht in der App, öffnen'
-const isoTag = (x) => { const m = /^\d{4}-\d\d-\d\d/.exec(txt(x)); return m ? m[0] : '' }, tt = (x) => { const [j, m, t] = isoTag(x).split('-'); return t ? `${t}.${m}.${j}` : '' }
-const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10), abstand = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5)
-const FMT = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
-/** Un instant → le jour et l'heure à Berlin, quel que soit le fuseau de la machine. */
-const berlinAus = (x) => { const d = new Date(x); if (!x || Number.isNaN(d.getTime())) return null; const [tag, uhr] = FMT.format(d).split(' '); return { tag, uhr } }
-const mehr = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`, namen = (l, max = 3) => (l.length <= max ? l.join(', ') : `${l.slice(0, max).join(', ')} und ${l.length - max} weitere`)
-const link = (view) => '/?ort=' + encodeURIComponent('/' + view)
+export const ANSCHLUSS_NAME = Object.freeze({ vorort: 'Vor Ort', sipla_stand: 'Sicherungsplan, Stand', kontrolle: 'Prüfung der Einsatzleitung', akte: 'Akte', note: 'Notation', erledigt: 'Erledigt', geplant: 'Geplant', worum: 'Worum es geht', fall: 'Planungsfall', gelesen: 'Gelesen', ...BELEGE_NAME })
+export { NICHT_FREI, IN_DER_APP }
 const ding = (o) => ({ unter: '', kurz: '', grund: null, verantwortlich: null, frist: null, stunden: null, links: [], bedingungen: [], gesten: [], fuenf: {}, ...o })
 const oeffnen = (name, view) => [{ id: 'oeffnen', name, ziel: link(view) }]
 /** « seit 3 Tagen überfällig » / « noch 2 Tage » */
@@ -86,7 +80,9 @@ function aufgaben(e, wort, stell) {
   const alle = L(e.todos).filter((t) => t && txt(t.id) && AUF_STAND[t.status || 'offen'] && (e.alleAufgaben || t.besitzerRolle === e.profil)), view = e.alleAufgaben ? 'todosall' : 'todos'
   for (const t of alle) {
     const zu = /^(erledigt|geprueft)$/.test(t.status), bis = isoTag(t.deadline), spaet = !zu && !!bis && bis < e.heute, titel = bueroText(t.titel, 120), stand = AUF_STAND[t.status || 'offen'], wer = txt(t.besitzerName) && !/@/.test(t.besitzerName) ? txt(t.besitzerName) : wort(t.besitzerRolle)
-    stell([['kommunikation', zu ? 'erledigt' : 'aufgabe']], ding({ id: `aufgabe:${txt(t.id)}`, art: 'aufgabe', name: `Aufgabe: ${titel || IN_DER_APP}`, unter: [t.prioritaet === 'kritisch' ? 'Sehr wichtig' : t.prioritaet === 'wichtig' ? 'Wichtig' : '', bis && `bis ${tt(bis)}`].filter(Boolean).join(' · '), kurz: stand, zustand: zu ? 'ok' : t.status === 'blockiert' || spaet ? 'blockiert' : 'offen',
+    // das Haus Teamleiter hatte für jeden anderen Leser vier leere Räume: seine eigenen Aufgaben stehen dort ; ist es zu, bleiben sie in der Kommunikation
+    const eigen = t.besitzerRolle !== 'teamleiter' ? [] : zu ? (isoTag(t.updatedAt) >= e.montag ? [['teamleiter', 'fertig']] : []) : [['teamleiter', bis && bis > plus(e.montag, 6) ? 'kommt' : 'dran']]
+    stell([...eigen, ['kommunikation', zu ? 'erledigt' : 'aufgabe']], ding({ id: `aufgabe:${txt(t.id)}`, art: 'aufgabe', name: `Aufgabe: ${titel || IN_DER_APP}`, unter: [t.prioritaet === 'kritisch' ? 'Sehr wichtig' : t.prioritaet === 'wichtig' ? 'Wichtig' : '', bis && `bis ${tt(bis)}`].filter(Boolean).join(' · '), kurz: stand, zustand: zu ? 'ok' : t.status === 'blockiert' || spaet ? 'blockiert' : 'offen',
       grund: zu ? null : [stand.charAt(0).toUpperCase() + stand.slice(1), bis && fristWort(e.heute, bis)].filter(Boolean).join(', ') + '.', verantwortlich: zu ? null : wer || 'Noch niemand', frist: zu || !bis ? null : tt(bis), bedingungen: [{ id: 'wer', name: wer ? `Dran ist ${wer}` : 'Noch niemand zugewiesen', zustand: wer ? 'ok' : 'offen' }, { id: 'erledigt', name: 'Erledigt', zustand: zu ? 'ok' : 'offen' }],
       gesten: oeffnen('Aufgabe öffnen', view), fuenf: {}, auskunft: txt(t.beschreibung) ? [zeileText('worum', t.beschreibung, view)] : [{ k: 'worum', text: 'nicht eingetragen', fehlt: 1 }] }))
   }
@@ -160,7 +156,7 @@ function dringend(e, stell) {
 }
 
 /** Quelle → [ce qu'on dit d'elle, la maison qui le dit]. */
-export const QUELLE = Object.freeze({ checkin: ['Meldungen vor Ort', 'einsatzleitung'], plaene: ['Sicherungspläne', 'projekte'], koordination: ['Ziele und Aufgaben', 'kommunikation'], notation: ['Notation', 'qm'], kontrolle: ['Prüfung der Einsatzleitung', 'einsatzleitung'], faelle: ['Planungsfälle', 'wochenplan'], dossiers: ['Dossiers', 'chefin'], akten: ['Aktennummern', 'projekte'], berichte: ['Texte der Tagesberichte', 'berichte'], team: ['Dringende Nachrichten', 'kommunikation'] })
+export const QUELLE = Object.freeze({ checkin: ['Meldungen vor Ort', 'einsatzleitung'], plaene: ['Sicherungspläne', 'projekte'], koordination: ['Ziele und Aufgaben', 'kommunikation'], notation: ['Notation', 'qm'], kontrolle: ['Prüfung der Einsatzleitung', 'einsatzleitung'], faelle: ['Planungsfälle', 'wochenplan'], dossiers: ['Dossiers', 'chefin'], akten: ['Aktennummern', 'projekte'], berichte: ['Texte der Tagesberichte', 'berichte'], team: ['Dringende Nachrichten', 'kommunikation'], ...BELEGE_QUELLE })
 
 /**
  * @param {object} e  weeks, mitarbeiter, heute, montag, profil ; stand: { [Quelle]: 'da' | 'zu' | 'nicht' } ; puis chaque lecture sous son nom
@@ -179,6 +175,7 @@ export function anschlussBauen(e, wort = () => '') {
   if (da('dossiers')) dossiers(e, wort, stell)
   if (da('berichte')) tagesberichte(e, dazu)
   if (da('team')) dringend(e, stell)
+  belegeDazu(e, S, dazu, wort, da)
   for (const [q, [was, haus]] of Object.entries(QUELLE)) if (!da(q)) luecken.push({ haus, was, zu: O(e.stand)[q] === 'zu' })
   if (da('koordination') && !e.zieleSehen) luecken.push({ haus: 'kommunikation', was: 'Ziele der Leitung', zu: true })
   return { zeilen, dinge, luecken }

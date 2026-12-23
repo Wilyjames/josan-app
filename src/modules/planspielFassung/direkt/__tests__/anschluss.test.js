@@ -31,6 +31,10 @@ describe('planspielFassung · direkt · anschluss', () => {
     expect(a).toMatchObject({ zustand: 'blockiert', grund: 'Offen, seit 1 Tag überfällig.', verantwortlich: 'Einsatzleitung' }); expect(a.auskunft).toEqual([{ k: 'worum', text: 'Tor drei mit dem Bahnhof klären' }]); expect(b.auskunft[0]).toMatchObject({ text: IN_DER_APP, zu: 1 })
     const nur = bau({ ...e, profil: 'einsatzleiter', alleAufgaben: false, zieleSehen: false }); expect(sache(nur, 'aufgabe').map((x) => x.o.id)).toEqual(['aufgabe:a']); expect(sache(nur, 'ziel')).toEqual([]); expect(nur.luecken).toEqual([{ haus: 'kommunikation', was: 'Ziele der Leitung', zu: true }])
   })
+  it('die Aufgaben des Teamleiters stehen in seinem Haus: jetzt, später, diese Woche erledigt', () => {
+    const t = (id, x) => ({ id, titel: 'Übung', besitzerRolle: 'teamleiter', status: 'offen', ...x }), r = bau({ todos: [t('a', { deadline: '2026-03-08' }), t('b', { deadline: '2026-03-09' }), t('c'), t('d', { status: 'erledigt', updatedAt: '2026-03-03T10:00:00Z' }), t('e', { status: 'erledigt', updatedAt: '2026-02-20T10:00:00Z' })] })
+    expect(sache(r, 'aufgabe').map((x) => x.orte.map((o) => o.join(' ')))).toEqual([['teamleiter dran', 'kommunikation aufgabe'], ['teamleiter kommt', 'kommunikation aufgabe'], ['teamleiter dran', 'kommunikation aufgabe'], ['teamleiter fertig', 'kommunikation erledigt'], ['kommunikation erledigt']])
+  })
   it('Notation, Prüfung, Planungsfall, Dossier, Akte, Tagesbericht, dringende Nachricht', () => {
     const r = bau({ notation: { stellungnahmen: [{ id: 's', baustelle: 'Bau Eins', betreff: 'Schranke stand offen', text: 'GEHEIM', status: 'offen', verursacher: ['m0', 'm1'], antworten: { m1: { text: 'GEHEIM' } } }] }, noten: [['m0', 93.5]], kontrolle: { [`${WOCHE.tag}|0|2`]: { status: 'bestaetigt', wer: 'x@y.invalid', ts: '2026-03-04T10:00:00Z' } }, faelle: [{ id: 'f', tag: WOCHE.tag, name: 'Cleo Fremd', schichtKey: 'b0:t2:p2', beschreibung: 'GEHEIM', status: 'offen', created_at: '2026-03-03T10:00:00Z' }, { id: 'g', status: 'erledigt' }],
       dossiers: [{ id: 'd', stand: 'offen', fakt: { text: 'Fahrzeug klären', schwere: 'rot' } }, { id: 'e', stand: 'erledigt', fakt: {} }], akten: { eintraege: [{ nummer: 'AKTE-2026-0001', schluessel: ['a:a-1'] }] }, berichte: { personen: [{ profil_id: 'u1', tage: [{ datum: '2026-03-03', erledigt: [{ thema: 'Planung', text: 'Liste abgeglichen' }, { thema: 'Team', text: 'Kollege krank, GEHEIM' }], geplant: [] }, { datum: HEUTE, erledigt: [], geplant: [{ thema: null, text: 'Material bestellen' }] }] }] },
@@ -40,6 +44,15 @@ describe('planspielFassung · direkt · anschluss', () => {
     expect(text(r, 'tagesbericht:u1', 'erledigt')).toEqual(['gestern: Planung: Liste abgeglichen', `gestern: ${IN_DER_APP}`]); expect(text(r, 'tagesbericht:u1', 'geplant')).toEqual(['heute: Material bestellen'])
     expect(sache(r, 'dringend').map((x) => x.o.grund)).toEqual(['3 von 9 haben sie gelesen, 6 Personen noch nicht.']); expect(JSON.stringify(r)).not.toMatch(/GEHEIM|@|krank/); expect(r.luecken).toEqual([])
     for (const l of Object.values(r.zeilen)) for (const z of l) expect(ANSCHLUSS_NAME[z.k], z.k).toBeTruthy()
+  })
+  it('Durchführung und Entscheidung: ohne Motiv', () => {
+    const TAG = WOCHE.tag, w = '2026-03-04T10:00:00Z'
+    const r = bau({ durch: { [`${TAG}_ada muster`]: { schichten: { 'b0:t2:p0': { st: 'durchgefuehrt', akteur: 'Eva Übung', ts: w, notiz: 'Tor war offen' } } }, [`${TAG}_ben beispiel`]: { schichten: { 'b0:t2:p1': { st: 'nicht_durchgefuehrt', ts: w, grundId: 'krank', notiz: 'GEHEIM' } } } },
+      abwesenheiten: [{ id: 'u', maId: 'm0', typ: 'krank', status: 'genehmigt', von: HEUTE, bis: '2026-03-05', entschieden: w, grund: 'GEHEIM' }, { id: 'v', status: 'beantragt' }], antraege: [{ id: 'a', typ: 'tausch', status: 'abgelehnt', bearbeitetVon: 'einsatzleiter', entschiedenAm: w, bearbeitungNotiz: 'GEHEIM' }, { id: 'l', typ: 'vorschuss', status: 'genehmigt' }] })
+    expect(text(r, SID, 'festgestellt')).toEqual([`1 von 3 durchgeführt, 1 nicht durchgeführt, der Grund ${IN_DER_APP}. Festgestellt von Eva Übung am 04.03.2026, 11:00 Uhr.`, 'Notiz: Tor war offen'])
+    expect(text(r, 'abwesenheit:u', 'entschieden')).toEqual(['Genehmigt am 04.03.2026, 11:00 Uhr.']); expect(text(r, 'abwesenheit:u', 'wirkung')).toEqual(['Noch in 1 Schicht eingeplant: Bau Eins am 04.03.2026.']); expect(r.zeilen['abwesenheit:v']).toBeUndefined()
+    expect(text(r, 'antrag:a', 'entschieden')).toEqual(['Abgelehnt von Einsatzleitung am 04.03.2026, 11:00 Uhr.']); expect(r.zeilen['antrag:l']).toBeUndefined()
+    expect(JSON.stringify(r)).not.toMatch(/GEHEIM|@|krank/); for (const l of Object.values(r.zeilen)) for (const z of l) expect(ANSCHLUSS_NAME[z.k], z.k).toBeTruthy()
   })
   it('nicht gelesen und nicht freigegeben sind zweierlei, und es kommt kein Ding daraus', () => {
     const r = bau({ stand: { ...alle('nicht'), notation: 'zu' }, checkin: [{ ref: REF + 'm0', vorOrtAm: '2026-03-04T05:02:00Z' }] }); expect(r.zeilen).toEqual({}); expect(r.dinge).toEqual([])

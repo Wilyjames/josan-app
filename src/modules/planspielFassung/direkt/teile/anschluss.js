@@ -1,9 +1,10 @@
 // C2-ANSCHLUSS-PLAN lot 3 · ce que la page ne lisait jamais : vor Ort, Sicherungspläne, Ziele, Aufgaben, Notation, Prüfung der Einsatzleitung, Planungsfälle, Dossiers, Akten, texte des Tagesberichte, dringende Nachrichten.
 // Lecture seule. Chaque source est lue pour elle-même : l'une tombe, les autres restent, et la page nomme celle qui manque. Un profil sans l'écran de l'app ne demande rien.
 import { magasin } from '../schluessel.js'
-const SCHLUESSEL = { plaene: 'state:projektierung_index', koordination: 'state:koordination', notation: 'state:notation', kontrolle: 'state:elkontrolle', faelle: 'state:planungsfaelle', dossiers: 'state:dossiers', akten: 'state:akten' }
+const SCHLUESSEL = { plaene: 'state:projektierung_index', koordination: 'state:koordination', notation: 'state:notation', kontrolle: 'state:elkontrolle', faelle: 'state:planungsfaelle', dossiers: 'state:dossiers', akten: 'state:akten',
+  durch: 'state:durchfuehrung', abwesenheiten: 'state:antraege', antraege: 'state:sonstige_antraege' }
 /** L'écran de l'app où chacun lit cette source ; il faut l'un d'eux. */
-export const SCHIRME = Object.freeze({ plaene: ['plan'], koordination: ['todosall', 'todos', 'ziele'], notation: ['notation'], kontrolle: ['durchfuehrung'], faelle: ['unbest'], dossiers: ['entscheidungen'], akten: ['projekte'] })
+export const SCHIRME = Object.freeze({ plaene: ['plan'], koordination: ['todosall', 'todos', 'ziele'], notation: ['notation'], kontrolle: ['durchfuehrung'], faelle: ['unbest'], dossiers: ['entscheidungen'], akten: ['projekte'], durch: ['durchfuehrung'], abwesenheiten: ['abwesenheiten'], antraege: ['antr'] })
 const zustand = (e) => (String((e && e.code) || '') === '42501' || /keine berechtigung/i.test(String((e && e.message) || '')) ? 'zu' : 'nicht')
 export const teil = {
   name: 'anschluss', braucht: ['IQ'], gern: ['RECHTE'], liefert: ['ANSCHLUSS'],
@@ -26,6 +27,7 @@ export const teil = {
     const N = wert.notation || {}, start = notationRegelnMitStandard(N.regeln).startwert, ev = Array.isArray(N.bewertungEreignisse) ? N.bewertungEreignisse : [], ma = [...new Set(ev.map((x) => x && x.mitarbeiterId).filter(Boolean))]
     const ko = wert.koordination || {}, wort = (r) => R.DROLE_LABEL[r] || ''
     const ANSCHLUSS = anschlussBauen({ weeks: K.IQ.weeks || [], mitarbeiter: K.IQ.mitarbeiter || [], heute: K.heute, montag: K.montag, profil: K.profil, stand, ...wert, ziele: ko.ziele, todos: ko.todos, zieleSehen: sicht.includes('ziele'), alleAufgaben: sicht.includes('todosall'),
+      antraege: (wert.antraege || {}).antraege,   // state:sonstige_antraege est un objet, state:antraege une liste
       dossiers: (Array.isArray(wert.dossiers) ? wert.dossiers : []).filter((d) => dossierSichtbar(d, K.profil)), noten: ma.map((id) => [id, notationFuerMa(ev, id, start).gesamt]) }, wort)
     return { ANSCHLUSS }
   },
