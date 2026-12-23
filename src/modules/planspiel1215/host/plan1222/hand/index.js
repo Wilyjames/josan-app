@@ -7,7 +7,7 @@ import { ART, STAND, pflichtVon } from "./_vertrag.js";
 import { handgriff } from "./katalog.js";
 import { echtePorten } from "./porten.js";
 import { txt, isoVon, HandNein } from "./form.js";
-import { messungJetzt } from "./tagebuch.js";
+import { messungJetzt, wegMerken } from "./tagebuch.js";
 import { villeFristenAn } from "../ville-fristen/schalter.js"; import { aenderungenVon, accordVon, wasGeht, lageErgaenzen } from "../ville-fristen/accord.js"; import { planFrisch } from "../ville-fristen/planFrisch.js";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la relecture d'avant, à l'identique) — §14.3, §16.8
 
 export { handAn, handFensterMelden } from "./fenster.js";
@@ -64,10 +64,11 @@ const zaehlen = (plan) => {
 };
 
 /** Lit seulement. `simuliertAm` : l'heure de la probe (absente : geste direct, rien à comparer). */
-export async function handPlan(aktionen = [], { simuliertAm = null, titel = "", erwartetStunden = null, porten: p1 = echtePorten(), accord = villeFristenAn() } = {}) {
+export async function handPlan(aktionen = [], { simuliertAm = null, titel = "", weg = null, erwartetStunden = null, porten: p1 = echtePorten(), accord = villeFristenAn() } = {}) {
   const porten = accord ? { ...p1, accord: true } : p1, liste = Array.isArray(aktionen) ? aktionen.filter(Boolean) : [];
   const schritte = await Promise.all(liste.map((a, i) => pasBauen(a, i, { ...porten, davor: liste.slice(0, i) })));
   const plan = { id: kennung("plan"), titel: txt(titel), erwartetStunden, simuliertAm, gelesenAm: porten.jetzt().toISOString(), schritte };
+  if (weg) plan.weg = { titel: txt(weg.titel), grund: txt(weg.grund) };   // le chemin choisi et sa raison : le Verlauf les garde (absent : la trace d'hier)
   plan.basisFehlt = !!simuliertAm && schritte.some((s) => s.basisFehlt && s.stand === STAND.bereit);
   return zaehlen(plan);
 }
@@ -78,7 +79,7 @@ const n1 = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 const ohneAntwort = (e) => !!e && (e.frist === true || Number(e.status) === 408 || /failed to fetch|networkerror|load failed|timeout/i.test(txt(e.message)));
 function ergebnisVon(plan, schritte) {
   const da = schritte.filter((s) => s.stand === STAND.erledigt).length, warten = schritte.filter((s) => s.stand === STAND.wartet).length, teil = schritte.filter((s) => s.stand === STAND.teil).length, unklar = schritte.filter((s) => s.stand === STAND.unklar).length, alle = schritte.length;
-  const mit = { titel: plan.titel || "", simuliertAm: plan.simuliertAm || null };
+  const mit = { titel: plan.titel || "", simuliertAm: plan.simuliertAm || null, ...(plan.weg ? { weg: plan.weg } : null) };
   const stand = da === alle && alle ? "ganz" : da || warten || teil || unklar ? "teilweise" : "nichts";
   const satz = unklar && !da && !warten && !teil ? `Nicht bestätigt: ${n1(unklar, "Schritt ist abgeschickt, aber der Server hat nicht geantwortet", "Schritte sind abgeschickt, aber der Server hat nicht geantwortet")}. Bitte prüfen.`
     : stand === "ganz" ? (alle === 1 ? "Erledigt." : `Alles erledigt: ${alle} Schritte.`)
@@ -155,8 +156,8 @@ export async function handAusfuehren(plan, { ja = false, ohne: ohne0 = [], zuges
 
 /** Une ligne au Verlauf par « Übernehmen » (chaque geste de l'app a déjà la sienne) : ni nom de personne touchée, ni montant. */
 async function spur(p, aktion, plan, erg) {
-  const wer = p.wer();
-  try { await p.verlauf({ domaene: "system", aktion, akteur: wer.name, rolle: p.profilName(wer.drole), ref: plan.planId || plan.id, vorher: null, nachher: erg.stand, details: { simuliertAm: plan.simuliertAm || null, ...(plan.titel ? { titel: plan.titel.slice(0, 120) } : null), ...(Number.isFinite(plan.erwartetStunden) ? { erwartetStunden: plan.erwartetStunden } : null), ...(plan.messung ? { messung: plan.messung } : null), schritte: erg.schritte.map((s) => ({ art: s.art, stand: s.stand })) } }); }
+  const wer = p.wer(), weg = plan.weg ? wegMerken(plan.weg, erg.schritte) : null;
+  try { await p.verlauf({ domaene: "system", aktion, akteur: wer.name, rolle: p.profilName(wer.drole), ref: plan.planId || plan.id, vorher: null, nachher: erg.stand, ...(weg && weg.grund && !/zurueck/.test(aktion) ? { grund: weg.grund } : null), details: { ...(weg && weg.titel ? { weg: weg.titel } : null), simuliertAm: plan.simuliertAm || null, ...(plan.titel ? { titel: plan.titel.slice(0, 120) } : null), ...(Number.isFinite(plan.erwartetStunden) ? { erwartetStunden: plan.erwartetStunden } : null), ...(plan.messung ? { messung: plan.messung } : null), schritte: erg.schritte.map((s) => ({ art: s.art, stand: s.stand })) } }); }
   catch (e) { console.warn("[hand] Verlauf", e && e.message); }
 }
 

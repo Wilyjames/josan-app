@@ -58,5 +58,16 @@ describe('règles', () => {
     const z = Object.fromEntries(kartenZahlen({ bruecke: { fahrzeug: { r: [[], [7], []] }, person_regel: { r: [[], [], []] } } }, { einsatzleitung: { ort: 'e', modell: el } }).map((x) => [x.id, x]))
     expect(z['bruecke.fahrzeug'].stand).toBe('gleich'); expect(z['bruecke.person']).toMatchObject({ app: 1, seite: 0, stand: 'abweichung' }); expect(z['bruecke.material']).toMatchObject({ seite: null, stand: 'nicht gelesen' })
   })
+  it('un montant sans le droit : la page se tait, un nombre y est une faute', () => {
+    const o = { gelesenApp: 1, gelesenSeite: 1, gesperrt: ['geld.vertraege', 'geld.erloese'] }, z = (geld) => Object.fromEntries(vergleichen({ 'geld.vertraege': 6800 }, geld, o).map((x) => [x.id, x]))
+    expect(z({ 'geld.vertraege': 6800 })['geld.vertraege']).toMatchObject({ stand: 'abweichung', app: null }); expect(z({})['geld.vertraege'].stand).toBe('gesperrt')
+  })
+  it('Geplant : il manque un Posten, ou les Posten ne sont pas lus', () => {
+    const o = { einsaetze: PLAN }; expect(zahlenApp(o)['bahnhof.2']).toBe(3); expect(zahlenApp({ ...o, postenOffen: new Set(['1-1']) })['bahnhof.2']).toBe(2); expect(zahlenApp({ ...o, postenOffen: null })['bahnhof.2']).toBe(null)
+  })
+  it('une semaine sans feuille : un vrai 0 partout, pas « nicht gelesen »', () => {
+    const z = zahlenApp({ einsaetze: [], bestaetigt: () => null, durch: () => null, belegt: () => null })
+    for (const id of ['woche.stunden', 'woche.schichten', 'bestaetigt.stunden', 'baustellen.aktiv', 'bahnhof.1', 'bahnhof.3', 'bahnhof.4', 'bahnhof.5']) expect(z[id]).toBe(0)
+  })
   it('le Teil a la bonne forme', () => { expect(teilFehler(teil)).toEqual([]) })
 })

@@ -2,7 +2,7 @@
 //  Trois mondes, un seul instant :
 //   . zahlenApp   : chaque compteur recompté dans la source de l'app (Wochenplan, Lage, Finanzen, écran de la maison) ;
 //   . zahlenSeite : le même compteur, calculé comme la page le calcule (seite/teile : b2-werte, a3-karte, d1-fenster) à partir de D1, D2 et de la Lage ;
-//   . vergleichen : une ligne par chiffre, « gleich », « abweichung » (avec l'écart) ou « nicht gelesen ». Jamais un faux zéro.
+//   . vergleichen : une ligne par chiffre, « gleich », « abweichung » (avec l'écart), « gesperrt » (le profil n'a pas le droit) ou « nicht gelesen ». Jamais un faux zéro.
 const L = (x) => (Array.isArray(x) ? x : [])
 const r2 = (x) => Math.round(x * 100) / 100
 const istZahl = (x) => typeof x === 'number' && Number.isFinite(x)
@@ -45,14 +45,16 @@ export function schichtenAus(einsaetze, { zaehlt = (e) => !!(e.wirk && e.wirk.za
 }
 
 /** Ce que dit l'app. `lage` = lageVon(…) (minutes) ; `geld` = geldAus(…), recompté dans le registre des Rechnungen et les Lose des projets. Ce qui manque reste null. */
-export function zahlenApp({ einsaetze = null, zaehlt = undefined, bestaetigt = null, durch = null, belegt = null, lage = null, vergangenOffen = null, geld = null } = {}) {
+export function zahlenApp({ einsaetze = null, zaehlt = undefined, bestaetigt = null, durch = null, belegt = null, lage = null, vergangenOffen = null, geld = null, postenOffen = new Set() } = {}) {
   const z = {}, s = einsaetze ? schichtenAus(einsaetze, { zaehlt, bestaetigt: bestaetigt || (() => null), durch: durch || (() => null), belegt }) : null
   if (s) {
     const leute = s.flatMap((x) => x.leute)
     z['woche.stunden'] = std(leute.reduce((n, l) => n + l.minuten, 0)); z['woche.schichten'] = s.length; z['woche.teiler'] = s.length
     z['bestaetigt.stunden'] = bestaetigt ? std(leute.reduce((n, l) => n + (l.bestaetigt === false ? 0 : l.minuten), 0)) : null
     z['baustellen.aktiv'] = new Set(s.map((x) => gleichName(x.baustelle))).size
-    z['bahnhof.1'] = s.filter((x) => x.auftrag).length; z['bahnhof.2'] = s.length
+    z['bahnhof.1'] = s.filter((x) => x.auftrag).length; 
+    // « Geplant » : une Schicht à qui il manque un Posten ne l'est pas encore ; Posten pas lus (null) → pas de nombre
+    z['bahnhof.2'] = postenOffen ? s.filter((x) => !postenOffen.has(x.id)).length : null
     z['bahnhof.3'] = bestaetigt ? s.filter((x) => x.zugesagt).length : null
     z['bahnhof.4'] = durch ? s.filter((x) => x.gearbeitet).length : null
     z['bahnhof.5'] = belegt ? s.filter((x) => x.belegt).length : null
@@ -95,11 +97,13 @@ export function zahlenSeite({ d1 = null, d2 = null, lage = null, teiler = null }
 }
 
 /** Une ligne par chiffre. Les deux côtés doivent venir du même instant : sinon aucune comparaison n'est faite. */
-export function vergleichen(app, seite, { gelesenApp = null, gelesenSeite = null } = {}) {
+export function vergleichen(app, seite, { gelesenApp = null, gelesenSeite = null, gesperrt = [] } = {}) {
   const einInstant = gelesenApp != null && gelesenApp === gelesenSeite
   return ZAHLEN_LISTE.map(([id, name, einheit, quelle]) => {
     const a = istZahl(app && app[id]) ? app[id] : null, s = istZahl(seite && seite[id]) ? seite[id] : null, kopf = { id, name, einheit, quelle, app: a, seite: s }
     if (!einInstant) return { ...kopf, stand: 'nicht vergleichbar', abstand: null, grund: 'nicht derselbe Lesezeitpunkt' }
+    // un montant que ce profil n'a pas le droit de voir : la page doit se taire, un nombre y est une faute
+    if (gesperrt.includes(id)) return { ...kopf, app: null, stand: s == null ? 'gesperrt' : 'abweichung', abstand: null, grund: s == null ? 'kein Recht auf Beträge' : 'die Seite zeigt einen gesperrten Betrag' }
     if (a == null || s == null) return { ...kopf, stand: 'nicht gelesen', abstand: null, grund: a == null ? `${quelle}: nicht gelesen` : 'fehlt in der Seite' }
     const abstand = r2(s - a)
     // la page arrondit au dixième (r1) ; un arrondi n'est pas un écart, une minute de plus en est un
