@@ -101,7 +101,7 @@ export function jeModellW2Bauen({ lesen = registerLesen, scheine = scheineLesen,
   const probleme = register(["unterkunft"], "state:unterkunft_probleme", "probleme", problemeAuszug);
   return Object.freeze({
     fuhrpark: { fahrten: ({ rechte = null, basis = null } = {}) => fahrten(istObj(basis) ? basis : {}, rechte) },   // C2-ANSCHLUSS-MITTEL 23.12. : l'écran « Fahrten je Fahrzeug », avec son droit
-    kraftstoff: { buchung: ({ rechte = null, profil = null } = {}) => (darfInnen(rechte, ["fuel"]) ? buchung({ profil }) : null) },
+    kraftstoff: { buchung: ({ rechte = null, profil = null, basis = null } = {}) => (darfInnen(rechte, ["fuel"]) ? buchung({ profil, basis }) : null) },
     unterkunft: {
       zuordnungen: register(["unterkunft"], "state:unterkunft_zuordnungen", "zuordnungen", zuordnungenAuszug),
       vertraege: register(["unterkunft"], "state:unterkunft_vertraege", "vertraege", vertraegeAuszug),

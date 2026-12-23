@@ -7,6 +7,7 @@
 // ============================================================
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import { clean, slug } from "../../../lib/format.js";
+import { serverZu } from "./serverSicht1223.js";
 import { treffpunktZiel } from "../../kraftstoff/treffpunkt.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), txt = (x) => String(x ?? "").trim(), klein = (x) => txt(x).toLowerCase(), eins = (x) => Math.round(x * 10) / 10;
@@ -57,9 +58,9 @@ export function wegeJePerson({ weeks, personen, km, matrix, karte, ziele }) {
 }
 
 /** Une ligne par personne ; sans aucun des trois écrans qui montrent un trajet : { ma, zu: true }. null : une lecture nécessaire est tombée. */
-export async function wegeLesen({ weeks, mitarbeiter }, rechte) {
+export async function wegeLesen({ weeks, mitarbeiter, ...basis }, rechte) {
   if (!Array.isArray(mitarbeiter) || !Array.isArray(weeks)) return null;
-  if (!WEGE_ANSICHTEN.some((v) => L(rechte).includes(v))) return mitarbeiter.filter((m) => m && txt(m.id)).map((m) => ({ ma: txt(m.id), zu: true }));
+  if (!WEGE_ANSICHTEN.some((v) => L(rechte).includes(v)) || serverZu(basis, "app:stammdaten")) return mitarbeiter.filter((m) => m && txt(m.id)).map((m) => ({ ma: txt(m.id), zu: true }));
   const [{ sGetStand }, W, FR, ES, K] = await Promise.all([import("../../../lib/storage.js"), import("../../planspielFassung/direkt/kosten/kostenWelt.js"), import("../../kraftstoff/fuelreqRein.js"), import("../../einsatzsteuerung/logic.js"), karteLesen()]);
   const [sd, tank, mx] = await Promise.all(["app:stammdaten", "state:fuelreq", "state:distanzmatrix"].map((k) => sGetStand(k, null).then((r) => (r && !r.gefallen ? r.wert || {} : null), () => null)));
   if (!sd || !tank || !K) return null;

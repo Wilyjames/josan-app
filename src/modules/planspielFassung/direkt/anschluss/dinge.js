@@ -122,7 +122,7 @@ function dossiers(e, wort, stell) {
   for (const d of L(e.dossiers)) {
     if (!d || !txt(d.id) || d.stand === 'erledigt') continue
     const f = O(d.fakt), t = bueroText(f.text, 160), spaeter = d.stand === 'aufgeschoben', bis = isoTag(O(d.aufschub).bis)
-    stell([['chefin', 'entscheidung'], ['qm', 'festgestellt'], ['kommunikation', 'aufgabe']], ding({ id: `dossier:${txt(d.id)}`, art: 'fall', name: `Dossier: ${t || IN_DER_APP}`, unter: txt(f.baustelle), kurz: spaeter ? `aufgeschoben${bis ? ` bis ${tt(bis)}` : ''}` : 'offen', zustand: f.schwere === 'rot' && !spaeter ? 'blockiert' : 'offen', grund: d.faktDa === false ? 'Der Grund ist weg, das Dossier ist noch offen.' : spaeter ? `Die Entscheidung ist aufgeschoben${bis ? ` bis ${tt(bis)}` : ''}.` : 'Die Entscheidung fehlt.', verantwortlich: wort(f.besitzer) || 'Geschäftsführung', frist: bis ? tt(bis) : null, gesten: oeffnen('Entscheidungen öffnen', 'entscheidungen'), fuenf: {} }))
+    stell([['chefin', 'entscheidung'], ['qm', 'abweichungen'], ['kommunikation', 'aufgabe']], ding({ id: `dossier:${txt(d.id)}`, art: 'fall', name: `Dossier: ${t || IN_DER_APP}`, unter: txt(f.baustelle), kurz: spaeter ? `aufgeschoben${bis ? ` bis ${tt(bis)}` : ''}` : 'offen', zustand: f.schwere === 'rot' && !spaeter ? 'blockiert' : 'offen', grund: d.faktDa === false ? 'Der Grund ist weg, das Dossier ist noch offen.' : spaeter ? `Die Entscheidung ist aufgeschoben${bis ? ` bis ${tt(bis)}` : ''}.` : 'Die Entscheidung fehlt.', verantwortlich: wort(f.besitzer) || 'Geschäftsführung', frist: bis ? tt(bis) : null, gesten: oeffnen('Entscheidungen öffnen', 'entscheidungen'), fuenf: {} }))
   }
 }
 

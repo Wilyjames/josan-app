@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import { ohneBandPlan } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";
 import { AUTOMATIK_KOMPLEMENTE } from "../../../../../__tests__/c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates (réglages pas lus = rien ne s'écrit seul), ses ajouts exacts
-import { vorParcours, PARCOURS_KOMPLEMENTE, P7_KOMPLEMENTE, CSS_STYLES, Z5_NEUER_MA } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
+import { vorParcours, PARCOURS_KOMPLEMENTE, P7_KOMPLEMENTE, SPERRE_1223, CSS_STYLES, Z5_NEUER_MA } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import { VERBUNDEN_HOTE } from "../../../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js";   // S4-VERBUNDEN (23.12, AUS)
 import path from "node:path";
 import { execFileSync } from "node:child_process";
