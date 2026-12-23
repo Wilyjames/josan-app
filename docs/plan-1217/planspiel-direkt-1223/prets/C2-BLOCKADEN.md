@@ -1,4 +1,4 @@
-**Épreuve à lancer avant la pose** : `npx vitest run --config src/__tests__/c2-blockaden-1223/epreuve.config.js` (18 essais, environ 30 s ; une fois avec `TZ=UTC`, une fois avec `TZ=Europe/Berlin`)
+**Épreuve à lancer avant la pose** : `npx vitest run --config src/__tests__/c2-blockaden-1223/epreuve.config.js` (19 essais, environ 30 s ; une fois avec `TZ=UTC`, une fois avec `TZ=Europe/Berlin`)
 
 # C2-BLOCKADEN — « An 263 Stellen geht es nicht weiter » (23.12.2026)
 
@@ -16,10 +16,12 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 | 6 · `045d486da53` | 14 jours sans réponse : « abgelaufen », revient après 7 jours si le fait existe encore ; vieilles cloches d'information du bureau retirées ; fonction qui ferme les anciens dossiers | `20261223143000` | `zwilling:selbst_aufraeumen_1223`, `zwilling:meldungen_ablegen_1223` |
 | 7 · `ca641727a27` | La règle du lot 1 aux deux autres endroits (intérieur Signale, file dérivée) | – | aucune, défaut certain |
 | 8 · `dc32ee4c4c7` | Le passage de l'heure reste court : 400 cloches de comptes désactivés et 1 000 vieilles informations au plus | `20261223143100` | aucune de plus |
+| 9 · `f068116018b` | Bewertung tranchée, Nachweis repris dans l'Akte, Absage d'un jour passé : retirés avec la raison, anciens compris | `20261223143200` | `zwilling:meldungen_ablegen_1223` |
+| 10 · `bc2d676d7e3` | Planspiel : 234 écarts d'heures = une ligne « Ist-Stunden Oktober und November prüfen: 234 Fälle », chez la Lohnbuchhaltung ; rien n'est fermé | – | aucune |
 
 - Anciens dossiers : la migration ne ferme rien. Le geste est dans `docs/plan-1217/compte2/besoins/blockaden-1223-ALTE-DOSSIERS.sql` : d'abord compter, puis fermer. Le retour est écrit.
 - Montée après 7 jours : c'est la cloche du jour (lot 5), qui compte les Vorschläge de plus de 7 jours chez la Geschäftsführung.
-- Migrations dans l'ordre 140000 → 141000 → 142000 → 143000 → 143100 (chacune a besoin des précédentes). Inverses dans l'ordre contraire ; les trois tables restent.
+- Migrations dans l'ordre 140000 → 141000 → 142000 → 143000 → 143100 → 143200 (chacune a besoin des précédentes). Inverses dans l'ordre contraire ; les trois tables restent.
 - Chaque migration se pose AVANT d'allumer sa clé. 142000 crée le job `zwilling-stau-waechter` (minute 38) ; clés AUS, il ne fait rien.
 - La limite de 1 000 lignes (140000) agit dès la pose, sans clé.
 - Ordre d'allumage conseillé : `warum_stau` (il ne fait que compter), regarder un jour, puis `ersatz_person`, `vorschlag_ja`, enfin `selbst_aufraeumen`.
@@ -30,7 +32,7 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 **Limite** : elle est dans la liste d'exclusion PGlite, comme tous les bancs PGlite du dépôt. Elle ne tourne donc PAS seule dans la suite ; COORD2 la lance à part avant la pose (accord du 23.12., 14:31).
 
 ## Joué
-- L'épreuve PGlite : 18/18 en UTC et à Berlin (jouée avant d'entrer dans la liste d'exclusion), inverses et nouvel aller compris.
+- L'épreuve PGlite : 19/19 en UTC et à Berlin (jouée avant d'entrer dans la liste d'exclusion), inverses et nouvel aller compris.
 - Dossiers touchés, à Berlin et en UTC : `lib/vernetzung`, `zwillingRegler`, `planspielFassung/direkt`, `modell1222/domaenen`, `tagesbericht` ; à Berlin seulement : `notifications`, `plan1222/ablaeufe`.
 - Gardes de textes, de gestes, de migrations et de la liste PGlite ; build ; lint (aucune erreur nouvelle).
 - Quelques essais dépassent 20 s quand plusieurs suites tournent ensemble ici ; rejoués seuls, ils sont verts.
@@ -38,7 +40,7 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 ## Pas joué
 - Les bancs PGlite voisins (`ausfuehrer-v5`, `bekannte-auftraege-1223`, `ja-veraltet-1220`, `wirkung-v6`, `fassung-ablegen`, `vertretung`) : exclus par la liste du dépôt.
 - La suite entière. La carte « Warum geht es nicht weiter? » a été regardée dans Chromium (1200 et 390, données inventées, sans la feuille de style de l'app) ; l'app entière, non.
-- La vitesse en production. Au banc (1 941 ordres, 5 000 cloches, 3 500 faits, inventés) : passage entier 366 ms au plus, lecture de la carte 37 ms. Avant le lot 8 : 511 à 541 ms.
+- La vitesse en production. Au banc (1 941 ordres, 5 000 cloches, 3 500 faits, inventés) : passage entier 422 ms au plus, lecture de la carte 63 ms (deux séries en même temps). Avant le lot 8 : 511 à 541 ms.
 
 ## Rouges qui étaient là avant (vérifiés sur la base)
 - `n301-das-kreuz…` : le portail de `planspielFassung/stopp/StoppEmpfang.jsx` n'est pas inscrit.
@@ -48,8 +50,8 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 
 ## Pas réparé ici
 - Dans la carte, « Kritische Meldungen » n'a pas de bouton : la cloche n'a pas d'adresse dans l'app. Le texte dit quoi faire.
-- Trois des neuf sortes de messages demandent un geste et ne sont pas retirées : Absage, Bewertung, Nachweis reçu. Il faut une règle par objet, et la cloche doit nommer l'objet.
-- Les Nachweise sans Sperre : chez C2-SPERRE. Les propositions groupées par sorte : chez Z1 (compte 4). Les heures d'octobre et de novembre en une ligne : pas faites.
+- Une Absage reste ouverte jusqu'à la fin de son jour, même si un Ersatz est posé avant. Une Absage sans date lisible dans son texte n'est jamais fermée par le serveur.
+- Les Nachweise sans Sperre : chez C2-SPERRE. Les propositions groupées par sorte : chez Z1 (compte 4).
 - Une alarme critique confirmée par une personne reste ouverte chez les autres.
 - `zwilling_netz_spiegeln()` et l'ancien lanceur voient les vieux dossiers tant qu'ils sont ouverts ; une fois fermés, le premier les saute. `n3_traeger_ohne_recht()` n'est pas touché.
 - La Lohnbuchhaltung n'a pas de remplaçant, exprès : l'écran le dit quand son profil n'a personne.
