@@ -125,9 +125,9 @@ export function restForm({ D1, KENN, mitarbeiter, heute, kw, jetzt, BAU = null, 
   const faelle = Array.isArray(FAELLE) ? FAELLE : FAELLE && FAELLE.faelle, f = teil('faelle', faelle, () => faelleTeil(faelle, (VERLAUF && VERLAUF.ereignisse) || [], KENN, F))
   const m = {}, je = new Map(((MOTOREN && MOTOREN.motoren) || []).map((q) => [q.id, q])), formen = motorFormen(F, KENN, BAU, heute)
   for (const id of MOTOREN_NAMEN) { const q = je.get(id), r = teil('motor ' + id, q && q.ergebnis, () => formen[id](q.ergebnis)); if (q) m[id] = { n: s(q.name), macht: s(q.macht), wort: r ? s(q.wort) : 'nicht gelesen', satz: r ? s(q.satz) : 'Nicht gelesen.', um: s(q.um), ...r } }
-  /* die nächste Stunde von jetzt an (kommtH: je Horizont die neuen Felder, dazu `uhr`) und die neu gerechneten Szenarien (haltS: die ganze Liste) */
-  if (kommtH && m.kommt && m.kommt.k) { for (const h of m.kommt.k.h) Object.assign(h, kommtH[h.k]); if (kommtH.uhr) m.kommt.k.hUhr = kommtH.uhr }
-  if (haltS && m.halt && m.halt.h) m.halt.h.s = haltS
+  /* K1 rechnet die drei Horizonte (KOMMTBAU: h1, heute, h7, hUhr) und die Szenarien (SZENBAU: s, sUhr) von jetzt an neu: beide legen sich über das, was in den Häusern steht */
+  if (kommtH && m.kommt && m.kommt.k) { const von = { '1h': kommtH.h1, heute: kommtH.heute, 7: kommtH.h7 }; for (const h of m.kommt.k.h) Object.assign(h, von[h.k]); if (kommtH.hUhr) m.kommt.k.hUhr = kommtH.hUhr }
+  if (haltS && m.halt && m.halt.h) { m.halt.h.s = haltS.s; if (haltS.sUhr) m.halt.h.sUhr = haltS.sUhr }
   const D2 = { f, e: v.e, t: v.t, w: v.w, hl: v.hl, ar: v.ar, t0: v.t0, zs: v.zs, za: v.za, m, um: s(MOTOREN && MOTOREN.quelle), sh: teil('stunde', STUNDE, () => stunde(STUNDE, KENN)), pr: teil('profile', PROFILE, () => profile(PROFILE)), si: teil('signale', SIGNALE, () => signale(SIGNALE)), ab: teil('ablaeufe', ABLAEUFE, () => ablaeufe(ABLAEUFE)), ei: teil('einstellen', EINSTELLEN, () => einstellen(EINSTELLEN)) }
   if (VERLAUF && VERLAUF.abgeschnitten) ng.push(['verlauf', 'nur die letzten Einträge gelesen'])
   if (ng.length) D2.ng = ng
