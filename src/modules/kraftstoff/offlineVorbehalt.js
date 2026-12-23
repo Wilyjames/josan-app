@@ -16,11 +16,13 @@
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { ausstehendeSchreibungen } from "../../lib/storage.js";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { OFFLINE_QUITTUNG } from "./offlineWartend.js";
 
 export const OFFLINE_VORBEHALT_SCHALTER = "kraftstoff:offline_vorbehalt_1121";
 export const OFFLINE_VORBEHALT = "noch nicht beim Server: er prüft, sobald wieder Netz da ist — eine Ablehnung siehst du dann hier";
 const KEY = "state:fuelreq";
+// MA-TELEFON 23.12.2026 : la quittance hors ligne dit déjà « wird gesendet, sobald Netz da ist » ; on n'ajoute que ce qui manque.
+const KURZ = "Eine Ablehnung siehst du dann hier.";
 
 export function offlineVorbehaltAn() {
   try { return schalterAn(OFFLINE_VORBEHALT_SCHALTER) === true; } catch { return false; }
@@ -31,5 +33,5 @@ export function fuelreqWartet() {
 }
 /** Le texte de succès d'une porte du Mitarbeiter sur state:fuelreq ; AUS ou file vide : le texte tel quel. */
 export function mitVorbehalt(text) {
-  try { return offlineVorbehaltAn() && fuelreqWartet() ? `${text} — ${tt(OFFLINE_VORBEHALT)}` : text; } catch { return text; }
+  try { return offlineVorbehaltAn() && fuelreqWartet() ? (text === tt(OFFLINE_QUITTUNG) ? `${text}. ${tt(KURZ)}` : `${text} — ${tt(OFFLINE_VORBEHALT)}`) : text; } catch { return text; }
 }

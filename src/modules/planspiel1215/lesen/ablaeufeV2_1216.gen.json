@@ -51761,6 +51761,35 @@
    ]
   },
   {
+   "id": "chat_teamserver",
+   "name": "Team Server",
+   "profil": "jedes",
+   "ausloeser": "Ein Geste im Schirm KommTeam.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Team Server: Alle Entfernen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Team Server: Alle Entfernen"
+      }
+     ],
+     "profil": "jedes",
+     "gesteId": "scan.src/modules/chat/teamRechte.js:77",
+     "geste": "src/modules/chat/teamRechte.js:77",
+     "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:909",
+     "bereich": "nachrichten",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1556",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
    "id": "data_planungrepositoryroh",
    "name": "planung Repository Roh",
    "profil": "einsatzleiter",

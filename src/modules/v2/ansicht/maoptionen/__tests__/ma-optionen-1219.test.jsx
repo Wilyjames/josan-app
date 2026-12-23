@@ -7,6 +7,7 @@
 //  ④ gardes : aucun motif d'absence affiché, pas de <select>, pas de px hors 1px, cibles ≥ 2.75rem, aucune écriture ;
 //    hôte V2TerrainMa.jsx sans ligne ajoutée (2 lignes complétées), MaHeute.jsx et App.jsx : aucun commit du lot ne les touche (base calculée).
 // ============================================================
+import { MA1_HEUTE_PAARE } from "../../../../ma-design/__tests__/_ma1-1223-zeilen.js";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -165,12 +166,17 @@ describe("concept 10.5 · ④ gardes", () => {
     // et du Lesejournal (ohneReiterEmoji), ceux des Wege (vorParcours), et la PREMIÈRE écriture de l'appel « Übernehmen » (93bdd43fbc9,
     // complétée par 432967d09ab : `wocheFertig` en plus). Un seul mot hors de ces listes → l'écart reste, ou l'aide lève : NON PROUVÉ.
     const HAND_ERST = HAND_APP.auf.replace("wocheFertig:props.wocheFertig,", "");
-    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = automatikHeute(git("show", `${rev}:${A}`)).replace(HAND_ERST, () => HAND_APP.auf);
+    // 23.12 (feuilles du bureau) : deux retouches de style, faites puis rendues à l'identique (049bdae7342 ; ae1f0fa9d84 puis e8082671003). Mot pour mot,
+    // une seule fois, sinon l'écart reste.
+    const HIN_UND_ZURUECK = [['<div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>))}', '<div key={vi} className="fns">→ {tt(v.text)}</div>))}'],
+      [':<span style={{color:"var(--tx-muted)"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}', ':<span style={{color:"#8894A2"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}']];
+    const ohneBlass = (t) => HIN_UND_ZURUECK.reduce((x, [da, weg]) => (x.split(da).length === 2 ? x.replace(da, () => weg) : x), t);
+    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = automatikHeute(ohneBlass(git("show", `${rev}:${A}`))).replace(HAND_ERST, () => HAND_APP.auf);
       return ohneReiterEmoji(t.includes(PARCOURS_KOMPLEMENTE[A].find((p) => !A3_KOMPLEMENTE.includes(p))[0]) ? vorParcours(A, mitA3(t)) : t, A); };   // 23.12 : mitA3 = les compléments A3-PERSONAL pas encore arrivés à ce commit
     // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.
     const MA_OFFEN = [[" offen={{ liste, gelesen }} /> : null;", " /> : null;"],
       [" ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN", ""]];
-    const maOhne = (rev) => MA_OFFEN.reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`));
+    const maOhne = (rev) => [...MA1_HEUTE_PAARE /* MA-1 23.12, mot pour mot */, ...MA_OFFEN].reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`));
     for (const c of fenster) {
       const eltern = git("rev-list", "--parents", "-n", "1", c).trim().split(" ").slice(1);
       // règle STRICTE (D5) : tout commit non-fusion de la fenêtre qui touche ces fichiers, sur la ligne principale OU apporté par le côté

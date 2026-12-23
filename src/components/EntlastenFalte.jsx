@@ -44,7 +44,7 @@ export const ENTLASTEN_CSS = `
 .ef-gruss-name{color:var(--akzent-tx)}
 .ef-gruss-tag{font-size:clamp(1rem,.9rem + .35vw,1.2rem);font-weight:650;color:var(--tx-body,var(--tinte));font-variant-numeric:tabular-nums}
 .ef-gruss-satz{margin:0;font-size:var(--fs-md,1rem);font-weight:500;color:var(--tx-muted)}
-.ef-ma-gruss{display:flex;flex-direction:column;gap:.1rem}.ef-ma-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ef-ma-gruss-t{font-size:var(--fs-md,1rem);font-weight:750;color:var(--tinte)}.ef-ma-gruss-tag{font-weight:600}@media(max-width:37.4rem){.maapp .mx-top:has(.mx-einr) .mx-hi b.ef-ma-gruss-t{display:none}}
+.ef-ma-gruss{display:flex;flex-direction:column;gap:.1rem}.ef-ma-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.ef-ma-gruss-t{font-size:var(--fs-md,1rem);font-weight:750;color:var(--tinte)}.ef-ma-gruss-tag{font-weight:600}.maapp .mx-hi>small:has(+b){min-width:0;max-width:100%}.maapp .mx-hi>small:has(+b) b.ef-ma-gruss-t.ef-ma-gruss-t{font-size:var(--fs-sm,.8125rem);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:40rem){
  .ef>.ef-kopf.ef-kopf{flex-wrap:wrap;row-gap:.2rem}
  .ef .ef-titel{max-width:calc(100% - 9rem)}

@@ -137,7 +137,7 @@ export function istBrancheVon(roh) {
   return { von: clean(roh.von) || null, bis: clean(roh.bis) || null,
     pause: roh.pause == null ? null : roh.pause,
     abgleich: clean(roh.st) || null, planNetto: roh.plan == null ? null : roh.plan,
-    ts: clean(roh.ts) || null, quelle: null, ...(roh.geprueft && typeof roh.geprueft === "object" ? { geprueft: roh.geprueft } : {}), ...(roh.meldung && typeof roh.meldung === "object" ? { meldung: roh.meldung } : {}) };   // EXT-20 : la Prüfung du Lohn-Manager et la Meldung du Sakra voyagent avec — le miroir les repose
+    ts: clean(roh.ts) || null, quelle: null, ...(clean(roh.st) === "abgelehnt" && clean(roh.motiv) ? { motiv: clean(roh.motiv) } : {}), ...(roh.geprueft && typeof roh.geprueft === "object" ? { geprueft: roh.geprueft } : {}), ...(roh.meldung && typeof roh.meldung === "object" ? { meldung: roh.meldung } : {}) };   // EXT-20 : la Prüfung du Lohn-Manager et la Meldung du Sakra voyagent avec — le miroir les repose
 }
 
 /** Le jour ISO d'un Einsatz dans sa semaine — "" quand la semaine n'a pas de
