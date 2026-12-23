@@ -121,6 +121,8 @@ Décisions :
 
 5. Ajouté à 15:30, pour C2-ANSCHLUSS-PLAN lot 3 et C2-ANSCHLUSS-MITTEL lot 2 : `vorort` est la première phrase de la carte (Schicht, Person), le plan descend d'une ligne ; `sipla_stand`, `kontrolle`, `fall`, `akte`, `note`, `worum`, `erledigt`, `geplant` ont leur ligne ; Fahrzeug : Kilometer, Mängel, Schlüssel, Vertrag, Beitrag, Verbrauch ; Tankbeleg : Tankstelle, Beleg, Tacho, Umweg, Sonderfahrt, Buchhaltung. Les identifiants des `bedingungen` n'arrivent pas dans la page : ces lignes sont reconnues à leur phrase. Si une phrase change, la valeur reste sous « Alles dazu », mais sa ligne disparaît. Les anciennes demandes de Tankgeld restent repliées sous « Alles dazu ». Contrôlé avec leurs phrases et des valeurs inventées, pas avec une vraie livraison.
 
+6. Ajouté à 16:10, pour C2-ANSCHLUSS-MITTEL lots 3 à 5 (`RESTR`, `PERSR` dans `dingkarte.js`) : raison du lit, stock, fichier du Leistungsnachweis, rappels, Auftraggeber, Vergabe, Verzeichnis, Lose, réponse et trajets de la personne, points et Stellungnahme (QM). Contrôlé avec leurs phrases sur Bett, Material, Projekt, Leistungsnachweis et Person ; pas contrôlé : rappels, Verzeichnis, QM.
+
 ## Cinquième lot : les intérieurs (24 maisons, 144 pièces)
 Fichiers : `haus.js`, `teile/c1-haus.js`, `raum-lage.js`, `stil-zz2-menues.css`. Épreuve neuve : `test-36-innen.mjs`, qui ouvre chaque pièce dans la maison entière et en grand. Images avant (gauche) / après (droite) : `innen-1-haus.jpg` à `innen-6-telefon-raum.jpg`.
 
