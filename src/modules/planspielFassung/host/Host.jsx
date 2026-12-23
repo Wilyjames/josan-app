@@ -20,7 +20,7 @@ import { queryClient } from '../../../data/queryClient.js'
 import { verlaufAkteur } from '../../../lib/verlauf.js'
 import { antriebNeu } from './antrieb.js'
 import { antriebImArbeiter } from './arbeiter.js'
-import { leiheNeu } from './leihe.js'
+import { leiheNeu, rechteLeihen } from './leihe.js'
 import { lebtNeu } from './lebt.js'
 import { horchen } from './horchen.js'
 import { buehneNeu, sitzungVergessen } from './buehne.js'
@@ -60,7 +60,7 @@ const wachen = () => { if (wache) return; wache = true; let wer; supabase.auth.o
 const PORTEN = {
   // le moteur tourne dans un Worker ; `hier` : le même, sur le fil de l'écran, si le navigateur n'en veut pas
   antrieb: (o, profil) => antriebImArbeiter(o, {
-    profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
+    profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), rechte: () => rechteLeihen(), huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
     sitzung: async () => { const { data } = await supabase.auth.getSession(); return data ? data.session : null },
     aufSitzung: (f) => { const { data } = supabase.auth.onAuthStateChange((_e, s) => f(s)); return () => data.subscription.unsubscribe() },
     hier: () => antriebNeu({ ...o, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: supabase, profil, alt }), leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt: lebtNeu(supabase) }),

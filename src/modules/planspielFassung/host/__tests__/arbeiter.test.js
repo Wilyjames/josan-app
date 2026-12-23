@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { antriebImArbeiter, ANLAUF_MS } from '../arbeiter.js'
-import { leiheNeu, leihen, speicherVon } from '../leihe.js'
+import { leiheNeu, leihen, speicherVon, rechteLeihen, rechteGeliehen } from '../leihe.js'
+import { rechteRoh, setRechteZeilen, setRechteKatalog, liveRollen } from '../../../../lib/rechteSpeicher.js'
 import { Speicher, huelleAnziehen } from '../../direkt/arbeiter/huelle.js'
 import { jeton, sitzungSetzen, fragenSetzen, sitzungJetzt, ohneErneuern } from '../../direkt/arbeiter/zugang.js'
 import { istLesen, nurLesen, createClient } from '../../direkt/arbeiter/klient.js'
@@ -52,6 +53,12 @@ describe('der Motor im Worker, von der Seite gesehen', () => {
     const w = welt(o), t = w.A.tabellen(); w.A.wecken(); w.A.wecken(new Set(['uhr'])); await ruhig(); kaputt(w); await ruhig()
     expect(w.hier).toHaveBeenCalledTimes(1); expect(w.H.wecken.mock.calls.map(([x]) => x && [...x])).toEqual([undefined, ['uhr']]); expect(await t).toEqual(['t']); expect(w.A.stand()).toBe('hier'); expect(console.warn.mock.calls.flat().join()).toMatch(/Worker geht nicht/)
     await w.A.wecken(new Set(['y'])); expect(w.H.wecken).toHaveBeenCalledTimes(3); w.A.stop(); expect(w.H.stop).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
+  })
+  it('die Rechte: was die App gelesen hat, geht beim Start mit ; nur die einer Rolle oder keine: der Worker liest selbst', async () => {
+    const zeilen = [{ rolle: 'geschaeftsfuehrung', permission: 'ansicht.stamm' }, { rolle: 'mitarbeiter', permission: 'ansicht.plan' }]
+    expect(rechteLeihen({ zeilen: null })).toBe(null); expect(rechteLeihen({ zeilen: zeilen.slice(1), katalog: ['a'] })).toBe(null); const r = rechteLeihen({ zeilen, katalog: ['ansicht.stamm', 'ansicht.x'] })
+    const w = welt({ rechte: () => r }); await ruhig(); expect(w.W.post[0].rechte).toEqual(r); w.A.stop(); const vorher = rechteRoh()
+    try { expect(rechteGeliehen(null)).toBe(false); expect(rechteGeliehen(r)).toBe(true); expect(liveRollen('ansicht.stamm')).toEqual(['chefin']); expect(liveRollen('ansicht.x')).toEqual([]) } finally { setRechteKatalog(vorher.katalog); setRechteZeilen(vorher.zeilen) }
   })
   it('ein Fehler NACH dem Start wirft den Worker nicht weg', async () => { const w = welt(); await ruhig(); w.sag({ art: 'bereit' }); w.W.onerror({ message: 'ein Teil' }); expect(w.hier).not.toHaveBeenCalled(); expect(w.W.zu).toBe(0); w.A.stop() })
 })
