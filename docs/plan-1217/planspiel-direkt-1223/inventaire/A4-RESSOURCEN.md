@@ -272,3 +272,26 @@ Branche `c4/app-a4-ressourcen-1223` @ d54c448a97a, posée sur `c4/app-gesamt-122
 - M6 de C2-UEBUNG (à midi, « sonst fällt deine Fahrt weg » pour un trajet fini) : pas touché.
 
 Images : `a4/tel-fahrer-vorher-390.jpg`, `a4/tel-fahrer-nachher-390.jpg`, `a4/tel-mitfahrer-vorher-390.jpg`, `a4/tel-mitfahrer-nachher-390.jpg`, `a4/tel-plan-nachher-390.jpg`.
+
+## Lot 10 · quelqu'un part avec une voiture
+`c4/app-a4-ressourcen-1223` @ bd2d66f3c3e. Sans clé, sans migration.
+
+**Avant :** la Verwaltung retirait un Mitarbeiter, sa voiture devenait « frei », et le Fuhrpark n'apprenait rien.
+
+**Maintenant :**
+- **Cloche au Fuhrpark, une par voiture :** « Fahrzeug und Schlüssel zurückholen: XX-UE 101 ». Elle donne la personne, depuis quand elle avait la voiture, sa dernière et sa prochaine Fahrt planifiées. Un clic mène aux Übergabe-Protokolle.
+- **Liste des Protokolle :** « noch nicht zurück: Linus Tannreich » au lieu de « frei ».
+- **Formulaire :** il s'ouvre sur Rückgabe, avec le nom de la personne partie.
+- **TÜV échu :** la Rückgabe se signe quand même. Avant, le bouton était fermé, même pour un conducteur encore en poste.
+- **Fin :** la cloche tombe quand le Protokoll est signé ou que quelqu'un d'autre reçoit la voiture.
+
+**Ce que l'app ne sait pas, et la cloche le dit :** où la voiture est garée, et qui va la chercher. Aucun champ n'existe pour cela. Le « jusqu'à quand » est la prochaine Fahrgemeinschaft avec cette voiture ; s'il n'y en a pas, la cloche demande de fixer un jour.
+
+**Prouvé au banc, du premier clic au dernier :** retrait par la Verwaltung, cloche vue par le Fuhrpark à 390, Rückgabe signée, cloche partie. Aucun message à la personne. Le cas « quelqu'un d'autre reçoit la voiture » : par test.
+
+**Reste :**
+- La cloche va au profil Fuhrpark. Je ne l'ai pas vue chez Administrator, Geschäftsführung et Einsatzleiter. Sans personne au profil Fuhrpark, qui la reçoit ? Question pour A5.
+- Une voiture au nom de quelqu'un sans période de Zuordnung enregistrée : la cloche part, mais ne tombe pas seule.
+- « Auto ↔ Mitarbeiter » et les propositions de voiture libre ne montrent pas encore « noch nicht zurück ».
+
+Images : `a4/austritt-glocke-390.jpg`, `a4/austritt-rueckgabe-390.jpg`.

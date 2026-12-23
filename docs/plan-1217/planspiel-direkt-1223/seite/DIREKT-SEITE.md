@@ -30,7 +30,7 @@ Une lecture cassée ne remplace jamais la page : l'ancienne reste et le dit.
 `node pruefen-direkt.mjs <dossier public> <dossier d1..d3.json> [images]`
 
 ## Page de h98 : l'état remis au compte 4 (23.12.2026, 18:40)
-Version « V2 · 23.12.2026 18:36 · bf546448 », code 02eb22b1, moteur bâti depuis l'app @ 1d3a45bb703 (md5 4f776822, identique @ bdc297161a8). Ce dossier `seite/` est exactement la page livrée.
+Version « V2 · 23.12.2026 18:36 · bf546448 », code 02eb22b1, moteur bâti depuis l'app @ 1d3a45bb703 (md5 4f776822, identique @ bdc297161a8). La page livrée est ce dossier au commit d83d778d993 ; ce qui y est entré après (362c600674f, C2-PREMIUM-MENUES : notre liste à la place des `<select>`) n'est pas dans h98b.
 
 **Bâtir**, depuis une copie de ce dossier :
 1. Moteur : dans l'app, `node scripts/planspiel-fassung/kern-bauen.mjs <copie>/kern/kern.js`

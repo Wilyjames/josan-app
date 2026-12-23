@@ -253,6 +253,9 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 - Trois clés neuves, éteintes : `fix:profilziel_wirkt_1223`, `fix:hausregeln_wirken_1223`, `fix:stufe_loesen_1223` (cette dernière après 20261223150800). Les trois : à allumer.
 - Preuve et liste : `prets/C2-EINSTELLEN.md`, `prets/JOSAN-Einstellungen.xlsx`.
 
+## C2-JAHRESWECHSEL, FINI
+- **`c2/jahreswechsel-1223` @ 26a4bfb901d (PRÊT, remplace 5a22c057097 et 547fee037e4)**. En plus de 5a22c057097 : dd8e43b3cee (une Absage ne touche que son jour) et 26a4bfb901d (la Lage lit les confirmations). Aucune clé ni migration en plus de `20261223144000`. Fiche : `prets/C2-UEBUNG.md`, points ouverts O1 à O7.
+
 ## 17:35, C2-BAUSTELLE-GANZ
 - **Bandeau « Löschung unterbrochen » (PRÊT À RELIRE)**, seul, sans clé : `prets/c2-kein-loeschband-eb3640bce1d.patch` sur 3fa9753750d. Il disparaît pour de bon ; détails et décisions dans ma fiche.
 
@@ -268,8 +271,10 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 18:27, CSS-TELEFON
 - **`c4/css-telefon-1223b` @ a391ff653fc (PRÊT À RELIRE)**, remplace c333367eba8, contient app-gesamt @ c638ec8f1d7. Menu du téléphone, version B : tout écran du menu à deux touches, 15 profils. Aucune clé, aucune migration. `inventaire/TEL-ZWEI-TIPPS.md`.
+- **`c4/app-css-buero-1223` @ b2e7b920999 (lot 17, PRÊT)** : base `c4/app-gesamt-1223` @ 7ca26743ee1, contient tout CSS-BUERO. Aucune clé, aucune migration. `prets/CSS-BUERO.md`.
 ## 18:35, C2-BAUSTELLE-GANZ
 - **`c2/baustelle-ganz-1223` : 59164982bc0 puis 877dea0c7bb (PRÊT À RELIRE)**, base h98. Migrations 146000 et 146100 avec inverses ; messages que l’app montre d’elle-même. Détail et reste ouvert : `prets/C2-BAUSTELLE-GANZ.md`. Attention : les lots 2 à 5 (4958fb74b81) ne sont pas dans h98.
 
 ## 18:50, C2-NICHT-GELESEN
 - **`c2/lage-klar-1223` @ 81dc765cf204cc2df33fa524fdc4bfcecaf13360**, base reprise/c2-h98-1223 @ dd54a2380d2, pour h98. La Lage sans « nicht gemessen », sans clé. Dernier lot de cette fenêtre.
+- **MA-2, lot 4 : `c4/ma-nachweise-suite2-1223` @ 997b3f596a1 (PRÊT À RELIRE)**, base app-gesamt @ 58e6160136e déjà fusionnée. M6, Bautagebuch et « Material erhalten » sans réseau (réponse perdue), cadre après « Öffnen » sur la vraie ligne. Aucune clé, aucune migration. Fiche `prets/MA-2-LAGE-KNOEPFE-DUNKEL.md` : 8 défauts de la Lage, 7 de Josan pour S5 et S1.
