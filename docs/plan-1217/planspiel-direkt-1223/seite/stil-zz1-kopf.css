@@ -99,8 +99,9 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 #zeit.zvor .uhr{min-width:0}#zeit.zvor .uhr b{font-size:15px;line-height:22px}#zeit.zvor .schiene{margin-left:var(--a3)}
 }
 @media(max-width:380px){.wert{padding:6px 7px 0 9px}.wert em{font-size:11px;margin-left:3px;letter-spacing:-.2px}}
-/* 23.12. (CSS-BUERO): „30 Tage“ und „90 Tage“ stießen bis 430 aneinander, nicht nur bis 380 */
-@media(max-width:430px){#zeit.zvor .marken button:is(:nth-child(2),:nth-child(4)):not(.an){visibility:hidden}}
+@media(max-width:380px){#zeit.zvor .marken button:is(:nth-child(2),:nth-child(4)):not(.an){visibility:hidden}}
+/* 23.12. (CSS-BUERO): Bis 430 stießen „30 Tage“ und „90 Tage“ aneinander: Die Leiste bekommt mehr Breite, alle fünf bleiben */
+@media(min-width:381px) and (max-width:430px){#rahmen #zeit.zvor{gap:4px}#rahmen #zeit.zvor .schiene{margin:0 20px 0 6px}#rahmen#rahmen #zeit.zvor .marken button{font-size:11.5px;letter-spacing:-.35px;padding-inline:0}}
 @media(max-width:340px){.marke b{display:none}.wert{padding:6px 5px 0 8px}.wert b{letter-spacing:-.5px}}
 /* ---- Die Lage eines Falls: erst die Folge, dann Wen, Wann, Warum. Eine Liste ohne Kasten, die Worte links leise ---- */
 .t-kopf .folgeS{margin:var(--a2) 0 0;font-size:15px;line-height:22px;font-weight:600;color:var(--t);text-wrap:pretty}

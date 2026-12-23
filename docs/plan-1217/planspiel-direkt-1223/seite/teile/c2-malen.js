@@ -5,7 +5,9 @@
 const EINH = /(\d{1,2}:\d{2}|\d[\d.]*(?:,\d+)?|•••) (€|Std\.|km|Min\.|%|Uhr)(?![\p{L}\p{N}])/gu;
 /* Eine Zeichnung (svg) bleibt unberührt. In einem Knopf mit mehreren Teilen wäre „80 €“ sonst ein eigenes Stück: Deshalb umschließt <nb-t> das ganze Textstück und <nb-z> die Zahl darin. */
 const kleb = h => { let svg = 0; return h.replace(/<[^>]*>|[^<]+/g, m => { if (m[0] === '<') { if (/^<svg[\s>]/i.test(m)) svg += /\/>$/.test(m) ? 0 : 1; else if (/^<\/svg/i.test(m)) svg--; return m; } if (svg > 0) return m; const n = m.replace(EINH, '<nb-z>$1 $2</nb-z>'); return n === m || /^<nb-z>[^<]*<\/nb-z>$/.test(n) ? n : '<nb-t>' + n + '</nb-t>'; }); };
-const geh = h => { h = baldW(String(h)).replace(/(Std|Min|Uhr)\.((?:<\/(?:b|strong|em|span)>)*)\.(?!\.)/g, (m, w, z) => w + '.' + z); return kleb(GELDSICHT() ? h : h.replace(/(Vorschlag |Freigegeben: )?[−-]?\d[\d.]*(?:,\d+)?\s?€/g, (m, tank) => (tank && TANKSICHT() ? m : (tank || '') + '••• €'))); };
+/* Die Kennzahl einer Funktion („200 HELFER“, „100 SI“) sieht niemand: In jeder Tafel und jedem Fenster steht das Wort. Nur im Text, nie in einem Befehl (data-…). */
+const ohneCode = h => (typeof KLAR === 'undefined' || !KLAR.fkt ? h : h.replace(/>[^<]*\d{3} [A-ZÄÖÜ]{2}[^<]*/g, m => '>' + KLAR.fkt(m.slice(1))));
+const geh = h => { h = ohneCode(baldW(String(h))).replace(/(Std|Min|Uhr)\.((?:<\/(?:b|strong|em|span)>)*)\.(?!\.)/g, (m, w, z) => w + '.' + z); return kleb(GELDSICHT() ? h : h.replace(/(Vorschlag |Freigegeben: )?[−-]?\d[\d.]*(?:,\d+)?\s?€/g, (m, tank) => (tank && TANKSICHT() ? m : (tank || '') + '••• €'))); };
 /* TAFEL: [wann(), zeichne()] – das erste, das zutrifft, stellt die rechte Tafel. SIGX: () => Text – ändert er sich, wird die Karte neu gezeichnet. */
 /* Wer mit der Tastatur in der Tafel ist, bleibt auf seinem Knopf (oder im Suchfeld), auch wenn die Tafel neu gebaut wird. */
 const fokusOrt = t => { const f = document.activeElement; if (!f || !t.contains(f) || !f.matches(':focus-visible')) return ''; const d = f.dataset; return d.do ? `[data-do="${CSS.escape(d.do)}"]` : 'esuch' in d ? '[data-esuch]' : f.id ? '#' + CSS.escape(f.id) : ''; };

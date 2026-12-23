@@ -7,7 +7,7 @@
 .zart.a-heute{color:var(--gelb);border:1px dotted var(--gelb);background:transparent}
 
 /* ---- Kopf: Vergleiche je Frist ---- */
-.zkopfK .kz small span{display:block;color:var(--txt3);font-size:12.5px;margin-top:1px}
+
 
 /* ---- Wahl der Frist mit der Zahl der Vergleiche ---- */
 .fragen.zrf button{gap:2px;padding:8px 4px;font-size:12.5px}
@@ -94,8 +94,8 @@
 
 /* ---- Wissen von damals: Probe der Regel (kein Vergleich) ---- */
 .zart.a-probe{background:transparent;border:1px solid var(--haar);color:var(--txt)}
-.zprobeT{display:block;margin-top:6px;padding:6px 8px;border-left:2px dashed var(--haar);background:var(--p2);border-radius:0 var(--r1) var(--r1) 0;font-size:12.5px;line-height:1.45;color:var(--txt2)}
-.zprobeT b{color:var(--txt);font-weight:600}
+
+
 .zregtab tr[data-art="probe"] td{color:var(--txt2)}
 .zregtab .zbel{color:var(--txt3)}
 .zregtab tr[data-art="rueck"] .zbel{color:var(--mint)}
