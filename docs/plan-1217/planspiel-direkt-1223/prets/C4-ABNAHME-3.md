@@ -1,4 +1,24 @@
-EN COURS · ligne 46, le chemin de chaque métier (1440 et 390) · c4/direkt-abnahme3-1223 @ 6e63fac0afd · joué avec les vrais Teile et Bauer (monde inventé), direction et 14 autres profils ; cinq épreuves rejouables ; **dans l'app montée, en direct : non fait** (l'hôte et h96 ne sont pas annoncés)
+EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ 312bc012ff9 · **page de h95 (02:50) jouée en 1440 et 390, avec et sans plein écran : un point bloque sur téléphone et tablette (V1)** ; en direct dans l'app montée : non fait (h96)
+
+# h95, la première mise en ligne : ce qui empêche un métier de travailler (23.12.2026, 03:30)
+
+Page de COORD2 (02:50) et corrections jusqu'à 03:14, montée seule, hors de l'app, avec l'exemplaire anonyme puis avec les vrais Bauer. 24 maisons de métier, chaque pièce, une chose par couleur, 1440×900 et 390×844, **avec et sans vrai plein écran** : 0 erreur de page, aucune maison injoignable, aucun onglet couvert. Le plein écran s'ouvre, tient tout le parcours et se ferme.
+
+| N° | Ce qui bloque ou gêne | Remède essayé | Pour |
+|---|---|---|---|
+| **V1, bloque** | **Téléphone et tablette, en plein écran : la fiche ne défile pas au doigt.** À 390×844 et 844×390, on n'atteint ni les choses d'une pièce ni les Handgriffe ; à 820×1180, pas les Handgriffe. Sans plein écran, tout s'atteint. Même cause quand la page remplit seulement la fenêtre (comme sur iPhone). À 1440, tout va. Cause : sous 951 px, `#seite` n'a pas d'`overflow` en plein écran, et `#rahmen.voll` coupe ce qui dépasse. | `@media(max-width:950px){#rahmen.voll.tafel #seite{overflow-y:auto;overscroll-behavior:contain}}` → tout s'atteint aux trois tailles | COORD2 (`stil-voll.css`) |
+| **V2, gêne** | Téléphone, sans plein écran : le petit message (`#toast`) s'affiche en haut de la page. Quand on a descendu jusqu'aux Handgriffe, il est hors de l'image : on touche, et rien ne semble se passer. | `@media(max-width:950px){#toast{position:fixed}}` → visible | COORD2 |
+| **M1, trompe** | L'Einsatzleitung dit « nichts, was gelesen wurde » quand le Material manque. Défaut des données, pas de la page ; pas rejoué sur les données de h95. | aucun | C2-PS-INNEN-W1 |
+| **M3, trompe** | « 15 Sachen warten. » (Störungen, Administrator) alors que 3 pièces sur 4 ne sont pas lues ; « Heute liegt hier nichts. » si rien n'est lu. | aucun | C2-NICHT-GELESEN / COORD2 |
+
+**Déjà corrigé dans cette page** : les onglets couverts (D1, vert) ; les pièces vides disent pourquoi (D2) ; « Was gelesen ist, ist in Ordnung. » au lieu de « Alles in Ordnung. » ; Kommunikation non lue le dit en haut.
+**Ne concerne pas h95** : M2 (l'heure) et M4 (droits par profil), qui sont des défauts du direct. **Reste, sans bloquer** : D4, D5 et D6 (Frist, « Was beweist es? », Dran absents), surtout au Zwilling.
+
+Épreuves, avec le bus seul : `proben.mjs V1 <bus>`, `V2`, `M3`, `D1`. `VOLL=1 wege.mjs …` joue le parcours en plein écran.
+
+**Deux pièges pour toute fenêtre qui essaie le plein écran** : 1. `scrollIntoView` (et donc `click()` de Playwright) déplace aussi ce qu'un doigt ne peut pas bouger ; mon propre parcours disait « ohne Fund » à cause de cela. 2. Le « headless shell » de Playwright ne défile pas en plein écran, même sur une page vide : prendre le Chromium complet, `/opt/pw-browsers/chromium`.
+
+**Pas essayé** : la page dans l'app h95 elle-même (pas trouvée sur le serveur), un vrai iPhone, les vraies données.
 
 **Pour toutes les fenêtres qui montent la page de `seite/` avec `muster/` :** elle s'arrête à « Die Stadt wird aufgebaut … » (`Cannot read properties of undefined (reading 'liste')`, echt.js, `const PROFIL`). `muster/d3` ne contient pas `Z_profil`. Remède d'essai : `{"liste":[["gf","<Fall>"],…]}`, chaque profil avec le premier Fall dont `p` contient son code. `Z_zeit`, nommé dans le contrat, manque aussi, mais la page démarre sans lui. Les pièces d'habillage (stadt.json, stadt.webp, logo-gold.png, police, module.json) sont dans `maquette-1222/echt/`.
 
