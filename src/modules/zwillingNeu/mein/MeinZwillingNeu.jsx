@@ -83,6 +83,8 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
   // `karten` : la même liste, ce qui est à un autre et se répète en une ligne ; `vorlaeufig` sans carte : le premier calcul court, rien n'est encore sûr
   const eintraege = L(liste && liste.eintraege), karten = (liste && liste.karten) || eintraege, vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), laedt = L(liste && liste.laedt), eilig = L(liste && liste.andere), zeig = alle ? karten : vorn, wartet = !!liste && !zeig.length && eintraege.length > 0, ganz = !wartet && !laedt.length && !(liste && liste.vorlaeufig),   // `ganz` : tout est arrivé ; avant, un total bougerait sous les yeux (7, puis 103) : pas de total
     neben = tt(jeProfil && !leitung ? "für dich" : "im ganzen Büro");
+  // les mots et le nombre de « Bei dir » dans la Lage (LageNeu.jsx) : chaque chose de la même liste ; une ligne peut en réunir plusieurs, d'où le deuxième nombre
+  const stand = ganz && eintraege.length ? [`${eintraege.length} ${tt("offen")}`, karten.length > zeig.length ? `${zeig.length} ${tt("von")} ${karten.length} ${tt("Zeilen")}` : null].filter(Boolean).join(" · ") : null;
   const fehlt = [...(unklar === null ? ["Unklare Aufträge"] : []), ...nicht.filter((x) => !laedt.includes(x))];
   // COORD4, 23.12 : ce qui presse chez un autre passe avant ce qu'on ne fait que voir ; sans rien à voir, il reste sous la liste
   const eiligVorn = eilig.length > 0 && !wartet && zeig.some((e) => e.meins === false), eiligListe = <><ul className="zn-liste">{mitAntwort("eilig", eilig.slice(0, 5), (e, i) => <ZnEintrag key={e.id} eintrag={e} oeffnen={(z, x) => oeffnen(z, x, wo("eilig", e.id, i))} />, meldung)}</ul>{eilig.length > 5 ? <Hinweis>{zahl(eilig.length - 5, "weiterer Fall", "weitere Fälle")}</Hinweis> : null}</>;
@@ -90,7 +92,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
     <div ref={wurzel} className="zn-wurzel">
     {einzeln ? <div data-anker={einzeln.art === "dossier" ? "zn.dossier" : "zn.ablauf"}>{(einzeln.art === "dossier" ? dossier.zeigen : ablauf)(einzeln.id, () => setEinzeln(null))}</div> : null}
     <Zn data-schirm="mein" data-anker="mein-zwilling-neu" hidden={!!einzeln}>
-      <ZnAbschnitt data-anker="zn.jetzt" titel={<ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>} neben={ganz && karten.length > zeig.length ? `${zeig.length} ${tt("von")} ${karten.length}` : null}>
+      <ZnAbschnitt data-anker="zn.jetzt" titel={<ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>} neben={stand}>
         {unklar && (unklar.zeilen.length || hier(meldung, "unklar")) ? <Unklar unklar={unklar} meldung={meldung} laeuft={laeuft} onKlaeren={onKlaeren} onZiel={hin} /> : null}
         {!unklar && hier(meldung, "unklar") ? <Antwort meldung={meldung} /> : null}
         {!liste ? <Laedt /> : wartet ? <Hinweis role="status" data-anker="zn.wartet">{tt("Deine Fälle werden geladen …")}</Hinweis> : eintraege.length ? <Jetzt eintraege={zeig} oeffnen={oeffnen} meldung={meldung} erst={!!liste.vorlaeufig} zwischen={eiligVorn ? <div data-andere={eilig.length}><p className="zn-zwischen">{tt("Eilig bei anderen")}</p>{eiligListe}</div> : null} />
