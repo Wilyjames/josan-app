@@ -84,6 +84,12 @@ describe("ein Knopf führt nie vor eine geschlossene Tür", () => {
   });
 });
 
+describe("zwei richtige Zahlen", () => {
+  it("die Karte der Zusagen nennt Schichten und offene Zusagen", () => {
+    const x = wasLiegtBei({ profil: "einsatzleiter", teile, jetzt }).eintraege.find((e) => e.regel === "schicht_unbestaetigt" && e.art === "fall"); expect(x.was).toMatch(/Schichten ohne Zusage/); expect(x.anzahl).toBeGreaterThan(1); expect(x.wo).toBe(`${x.anzahl} Zusagen offen`);
+  });
+});
+
 describe("die Karten bleiben liegen", () => {
   const e = (id, ...mehr) => ({ id, ids: [id, ...mehr] }), l = (...x) => ({ vorn: x.slice(0, 5), eintraege: x });
   it("was kommt, geht darunter oder wird gezählt ; ein berechneter Fall nimmt den Platz seiner Meldung ; Erledigtes geht", () => {
