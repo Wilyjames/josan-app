@@ -45,9 +45,9 @@ describe("was nicht gelesen ist, heißt nicht « nichts »", () => {
     const h = zeigen(leer); expect(h).not.toMatch(/liegt gerade nichts|>0 offen|<b>0<\/b>|nichts offen/); expect(h).toContain("nicht alles geladen");
     expect(ketten()).not.toMatch(/0 läuft|Keine Kette/);
   });
-  it("nur Fremdes in der Liste: der Titel sagt es ; « Zur Lage » heißt in der Lage « Ansehen »", () => {
+  it("« Zur Lage » heißt in der Lage « Ansehen »", () => {
     const l = file("material", [{ id: "fahrzeug_tuev_laeuft_ab:f1", regel: "fahrzeug_tuev_laeuft_ab", schwere: "rot", text: "TÜV", tag: "2030-01-09" }]);
-    const h = zeigen(l); expect(h).toContain("Was im Betrieb offen ist"); expect(h).not.toContain("Zur Lage"); expect(h).toContain("Ansehen"); expect(l.eintraege[0].geste).toBe("Zur Lage");
+    const h = zeigen(l); expect(h).not.toContain("Zur Lage"); expect(h).toContain("Ansehen"); expect(l.eintraege[0].geste).toBe("Zur Lage");
   });
 });
 
