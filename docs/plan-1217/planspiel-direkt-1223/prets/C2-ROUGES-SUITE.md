@@ -19,6 +19,7 @@ EN COURS · `reprise/c2-h96-direkt-1223` @ 3ed3b0b17dc · build vert, aucun hôt
 
 - Ma machine a redémarré entre les deux et elle est plus lente : l'ancien build (48fd4451927), rejoué dessus, met aussi 24,1 s et 18,3 s. Les lots de cette tournée n'ont donc rien ralenti de visible.
 - Les plus longs du premier passage : szenen 7,2 s, bau 3,9 s, wochenpruefung 3,4 s, appstand 2,3 s.
+- Page seule, `pruefen-direkt.mjs` : 1920 px 70/70 ; 390 px 70/70 deux fois sur trois (une fois 68/70, l'âge des données compté trop court, machine chargée).
 - Réseau du banc sans délai ; en vrai, compter plus.
 - Pas rejoué dans l'app montée : un serveur qui tombe au milieu d'un passage (K5, K7), et la réouverture avec la dernière lecture rangée.
 
