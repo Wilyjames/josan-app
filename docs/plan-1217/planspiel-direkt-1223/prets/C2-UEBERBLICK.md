@@ -132,3 +132,20 @@ Aucun nouvel échec causé par l'Überblick. 04, 07, 09, 14, 20, 22b, 24 et 26 o
 - **Bester Vorschlag** (C2-PLAN-ABNAHME) : pour un cas de voiture, l'autre voiture est nommée d'abord, puis la personne (« XX-UE 107 fährt stattdessen, … springt ein »). Un TÜV abgelaufen sans autre voiture ne s'appelle plus « Vorschlag ».
 - `abnahme/test-49-ein-bild.mjs`, 16 profils (tous sauf Lohn, qui n'a pas de cas) : 84/84 en 1440 et 390, sur `muster/` et `muster-bew/`. test-28 : 485, 488, 454, 457 sur autant.
 - **Reste ouvert** : la ligne du moteur 2 elle-même. Son « Ja » ne regarde toujours pas les Schichten arrêtées par une voiture, un lit ou du matériel. Proposée à C2-MOTOREN-VORNE, dont c'est le fichier. Les deux jeux d'essai ne montrent pas ce « Ja » : le point N4 de test-49 passe donc sans l'avoir vraiment éprouvé.
+
+## Chaque maison à chacun des neuf instants (liste G, n° 26)
+
+- `abnahme/test-50-neun-uhrzeiten.mjs` : 127 bâtiments × 9 instants (21:39 à 06:02) × 2 issues de la Probe (personne ne peut venir ; le remplaçant arrive). 18/18 en 1440 et 390, sur `muster-bew/`, données inventées. Chaque vue a son dessin, l'heure de la Probe, la bonne pièce ouverte ; aucune ne revient en arrière, rien ne déborde.
+- Trouvé et corrigé (`bezug.js`, une ligne) : quand l'absence est déjà dans l'app, on lisait « 0 Std. bleiben bis dahin in Gefahr » et « 0 Std. sind verloren » pour une Schicht de 22 Std. 30 Min. La phrase prenait le changement de la semaine au lieu des heures de la Schicht.
+- Hors de mon lot, vu avec `muster-bew/` : test-27-proben 14/15 (l'objectif 50 % reste « verfehlt » parce que ces données n'atteignent que 38,9 % ; c'est l'essai qui suppose d'autres nombres) ; test-12-bezug s'arrête sur un bouton qui n'existe pas dans ces données (`bezugH:km:mittel`). Pas corrigés.
+
+## Côte à côte avec la maquette du Chef (liste G, n° 26)
+
+Comparées à l'œil : `maquette-1222/JOSAN-Planspiel-interactif.html` et la page d'aujourd'hui, première vue seulement, 1440 et 390. Même construction : quatre modes, ville, ligne de temps, panneau à droite, grand bouton vert, feuille en bas au téléphone.
+
+- **Corrigé chez moi** : la maquette ouvre sur l'absence qui arrête la Schicht. Chez nous, le titre disait « 1 braucht heute noch eine Lösung » et le premier cas était une demande d'absence sans réponse. Le cas de la Schicht de ce soir (un Nachweis périmé) n'était que quatrième. L'ordre est maintenant : ce qui arrête une Schicht à coup sûr, puis les réponses qui manquent, puis les papiers. Le Nachweis compte s'il est la raison écrite sous « in Gefahr », et la ligne dit alors « Beginn heute, 22:00 Uhr ». Épreuve : `test-28`, point U14.
+- **À voir par d'autres** :
+  - Ligne de temps : la maquette écrit des heures (05:39, 05:43, 05:48) ; chez nous « Schritt 1 » à « Schritt 5 », qui ne disent rien.
+  - Carte : la maquette montre environ 28 noms et un seul trajet rouge. Chez nous il y a en plus des points rouges, trois étiquettes d'état et des trajets de plusieurs couleurs : on cherche plus longtemps ce qui presse.
+  - Téléphone : la maquette laisse plus de place à la ville ; chez nous la bande des moteurs et les trois nombres prennent le haut.
+- Pas comparé : les vues Historique, Simulation, Prévision, la visite et l'intérieur des maisons.

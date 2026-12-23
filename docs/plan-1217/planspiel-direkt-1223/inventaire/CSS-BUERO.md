@@ -43,6 +43,8 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 | Wochenplan à l'ordinateur | le tableau commence 2000 plus bas | remonté de 340 à 520 (lot 14), la suite demande un oui du Chef |
 | Mein Konto, onglets du haut | presque invisibles en clair, faute de mon lot 13 | corrigé (lot 15) |
 | Fenêtres du Zwilling, Material verloren, Übergabeprotokoll, questions | voile clair en sombre, dates décalées, cadres blancs, bouton coupé | corrigé (lot 15) |
+| Anfragen en sombre | « Dringend » illisible | corrigé (lot 16) |
+| Kommunikation : WhatsApp, Bestätigungen, Durchführung, Anträge, Abwesenheiten | à trois clics | question au Chef (lot 16) |
 
 ## Chez d'autres
 - **CSS-SOCLE** : un champ d'heure vide est plus haut que la date (58 pour 44) et son texte est centré, partout dans l'app. Cause : `src/styles/hautDeGamme.js` ligne 146, `.shell .leer:not(.datum-feld)` (l'état « rien à montrer ») prend aussi `.zeit-feld.leer`. À écrire : `.shell .leer:not(.datum-feld):not(.zeit-feld)`. Vu dans l'Übergabeprotokoll.
@@ -58,9 +60,12 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 - **S (Josan), A5 (Kommunikation)** : leurs menus propres n'ont pas encore la forme du lot 13.
 
 ## Reste à faire
-En cours : deux clics au plus dans les menus. Vu et mesuré : tous les écrans, en clair et en sombre (sombre : mesuré à 768, 1024 et 1440, regardé à 1440 et 1906). Fenêtres et formulaires : quelques-uns par écran, pas tous ceux de l'app. `ui:responsive_gesamt` reste éteinte : étudiée par CSS-SOCLE.
+- **Attend un oui du Chef** : les bandeaux du Wochenplan sous le tableau (lot 14) ; les écrans de la Kommunikation à deux clics (lot 16).
+- **Vu, pas corrigé** : Mein digitaler Zwilling et Rentabilität bougent encore au chargement ; initiales des Chats en clair (3,36).
+- **Pas regardé** : les fenêtres des autres profils à 1906 ; Safari ; un vrai écran.
+- `ui:responsive_gesamt` reste éteinte.
 
 ## Bilan du 23.12.
 - **Trouvé** : tout ce qui est dans le tableau plus haut.
-- **Corrigé** : quinze lots, tous sur `c4/app-css-buero-1223`.
-- **Reste** : les lignes de « Chez d'autres », et « Reste à faire ».
+- **Corrigé** : seize lots, tous sur `c4/app-css-buero-1223`.
+- **Reste** : « Chez d'autres » et « Reste à faire ».

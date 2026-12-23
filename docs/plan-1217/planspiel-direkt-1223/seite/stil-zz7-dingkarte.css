@@ -30,3 +30,6 @@
 /* Ein voller Knopf auf einmal: Liegt eine Karte mit ihrem Handgriff offen, tritt „Nächster Schritt“ zurück */
 #tafelR:has(.dkeins) .tun>.haupt{background:var(--p2);color:var(--txt);border:1px solid var(--haar2,var(--haar))}
 #seite .dkz{justify-content:flex-start;text-align:left}
+/* Was hinter einer gemeinsamen Ursache liegt: in der Karte die ersten, im Fenster alle */
+.dkalle{display:inline-flex;align-items:center;gap:6px;margin-top:var(--a2);min-height:var(--griff,40px)}.dkalle .ic,.dkalle svg{width:16px;height:16px}
+.dkliste{margin:var(--a3) 0}.dkliste .dkb{margin:0;padding:var(--a2) 0;border-top:1px solid var(--haar)}.dkliste .dkb:first-child{border-top:0}.dkliste .dkb small{display:block;margin-top:2px}
