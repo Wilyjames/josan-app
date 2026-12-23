@@ -22,10 +22,10 @@ import { quellenText } from "../lib/quellenText.js";   // N2 13.12 : les sources
 // ce que la session précédente a laissé à moitié ne se rattrape que si
 // quelqu'un le rouvre. La file d'écritures a ce bandeau depuis le n°166 ; la
 // cascade de suppression, elle, n'avait personne. Voir `lib/kaskade-journal.js`.
-import { offeneKaskadenHinweise, kaskadeWiederaufnahmeVorschau, baustelleKaskadeWiederaufnehmen, KASKADE_UNTERBROCHEN } from "../lib/baustelleCascade.js";   // HOTFIX 06.11.2026 (incident staging) : la barre LIT les cascades ouvertes ; la reprise n'est plus que le bouton de l'avis, après l'aperçu
+import { loeschResteKlaeren } from "../lib/loeschReste.js";   // 23.12.2026 : les suppressions interrompues se jugent sur les faits relus, hors de la barre
 // J-LOHN-BLOCK (23.10) — la boîte au motif obligatoire et le nom de qui jette :
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
-import { frage } from "../lib/frage.js"; import { schalterAn } from "../data/backendFlag.js"; import KaskadeListe from "./KaskadeListe.jsx"; import { KASKADE_LEISTE_KOMPAKT_SCHALTER, kaskadeTelefon } from "./kaskadeLeiste.js";   /* 17.11 · ui:kaskade_leiste_kompakt (AUS) : la bannière repliée au téléphone */
+import { frage } from "../lib/frage.js";
 import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js"; import { hotfixAnzeigeAn } from "../lib/hotfixAnzeige1214.js"; import { offPremiumStilEinsetzen } from "../styles/offPremium1214.js";   // HOTFIX 14.12 ①②
 import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { ohneProfil } from "../lib/leseFehlerProfil.js"; import "../lib/leseFehlerGnade.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
 
@@ -85,8 +85,6 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   // ============================================================
   const [fremd, setFremd] = useState([]); const premium = hotfixAnzeigeAn(); if (premium) offPremiumStilEinsetzen(); const offKlasse = premium ? "off-leiste off-premium no-print" : "off-leiste no-print"; const leisteStil = (farbe) => (premium ? undefined : { background: farbe }); const [, setAkteurStand] = useState(0); useEffect(() => aufAkteur(() => setAkteurStand((n) => n + 1)), []);   // HOTFIX 14.12 ①② (hotfix:anzeige_1214 ; AUS = hier, bit pour bit) : la charte, et rien de garé sur « Profil wählen ». · ② : le profil choisi, la saisie garée revient au bandeau
   const [busy, setBusy] = useState(false);
-  // HOTFIX 06.11.2026 (incident staging) : les cascades ouvertes que CETTE session pourrait reprendre (lecture seule).
-  const [kaskaden, setKaskaden] = useState([]);
   // ============================================================
   //  05.09.2026 · S41 — LE GESTE PARTAIT, ET PERSONNE NE DISAIT QU'IL AVAIT
   //  ÉCHOUÉ.
@@ -158,30 +156,20 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     // pont d'équipe est installé (n°98) — qu'on la rouvre.
     ausstandBeimStart().then((r) => { if (r && r.gesendet) zaehlen(); }).catch(() => {
       /* toujours coupé : l'événement `online` et le bouton restent là */ });
-    // S33 bord (2), 24.09 (Abklingzeit), 27.10 (R3.2), 28.10 (R3.5.1) : d'ici
-    // partait la reprise des cascades ouvertes — au démarrage, au retour du
-    // réseau, à chaque relecture de l'acteur, puis au premier geste de la
-    // session (lib/kaskadeNachholen.js).
-    // HOTFIX 06.11.2026 (incident staging, nuit du 05 au 06.11) — PLUS RIEN NE
-    // PART D'ICI. Sur une semaine qui portait encore les Kästen de la
-    // Baustelle, cette reprise renumérotait ist/anwesen et vidait conf du
-    // Kasten suivant (lib/baustelleCascade.js, « LA REPRISE NE PART PLUS
-    // JAMAIS D'ELLE-MÊME »). La barre ne fait plus que LIRE les cascades
-    // ouvertes (`offeneKaskadenHinweise` : aucune écriture, et rien pour une
-    // session qui ne pourrait pas les reprendre) et montrer l'avis
-    // « Löschung unterbrochen – prüfen » ; la reprise est le bouton de cet
-    // avis, après l'aperçu (`kaskadePruefen`, plus bas). Une relecture de
-    // l'acteur au même rôle ne relit pas le journal.
-    let kaskadenFuer;
-    const kaskadenLesen = (immer = false) => {
+    // HOTFIX 06.11.2026 (incident staging) : aucune suppression ne repart d'ici, ni au montage, ni au réseau, ni au geste.
+    // 23.12.2026 : les suppressions interrompues sont RELUES (lib/loeschReste.js) ; fermées si les faits le permettent,
+    // sinon montrées à l'Administrator dans « Mein Zwilling ». Après le chargement (la garde S1 compte les écritures des
+    // 8 premières secondes), et une fois par rôle ou retour du réseau. Sans entrée ouverte, seul le journal est lu.
+    let resteTimer = null, resteFuer;
+    const resteLesen = (immer = false) => {
       const rolle = (verlaufAkteur() || {}).drole || null;
-      if (!immer && rolle === kaskadenFuer) return;
-      kaskadenFuer = rolle;
-      offeneKaskadenHinweise().then((l) => setKaskaden(Array.isArray(l) ? l : [])).catch(() => { /* l'avis attend la prochaine lecture */ });
+      if (!immer && rolle === resteFuer) return;
+      resteFuer = rolle; clearTimeout(resteTimer);
+      resteTimer = setTimeout(() => { loeschResteKlaeren().catch((e) => console.warn("[kaskade] Löschreste nicht gelesen", e)); }, 12000);
     };
-    kaskadenLesen(true);
-    const abAkteur = aufAkteur(() => { kaskadenLesen(); });
-    const auf = () => { setOnline(true); zaehlen(); kaskadenLesen(true); };
+    resteLesen(true);
+    const abAkteur = aufAkteur(() => { resteLesen(); });
+    const auf = () => { setOnline(true); zaehlen(); resteLesen(true); };
     const ab = () => { setOnline(false); zaehlen(); };
     window.addEventListener("online", auf);
     window.addEventListener("offline", ab);
@@ -222,7 +210,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       try { abHorcher && abHorcher(); } catch { /* déjà libéré */ }
       try { abAkteur && abAkteur(); } catch { /* déjà libéré */ }
       clearInterval(timer);
-      clearInterval(autoTimer);
+      clearInterval(autoTimer); clearTimeout(resteTimer);
     };
   }, []);
   const stumm = useNetzStumm();
@@ -246,44 +234,10 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
         onClick={() => { teilErneutSenden().catch((e) => console.warn("[warteschlange] erneut", e)).finally(teilZaehlen); }}>
         {tt("Erneut versuchen")}</button>
     </div>) : null;
-  // ============================================================
-  //  HOTFIX 06.11.2026 (incident staging) — L'AVIS « Löschung unterbrochen –
-  //  prüfen » ET SON BOUTON, la seule chose visible neuve (classes existantes).
-  //  Le bouton n'écrit rien d'abord : il demande l'APERÇU
-  //  (`kaskadeWiederaufnahmeVorschau` : le corps de la cascade tourne à sec),
-  //  le montre dans la boîte de question, et ce n'est que sur « oui » que la
-  //  reprise part, avec CET aperçu. Un aperçu périmé, un plan changé, une
-  //  entrée sans empreinte, une semaine qui porte encore les Kästen : refus
-  //  nommé par lib/baustelleCascade.js, dit ici. En vue empruntée et hors
-  //  ligne le bouton est désarmé (a9-r06 ; la branche `tabellen` passe par
-  //  le serveur).
-  // ============================================================
-  const kaskadePruefen = async (id) => {
-    setMeldung(""); setBusy(true);
-    try {
-      const v = await kaskadeWiederaufnahmeVorschau(id);
-      if (!v || !v.erlaubt) { setMeldung(tt((v && v.grund) || "Vorschau nicht möglich")); return; }
-      const ja = await frage({ titel: tt(KASKADE_UNTERBROCHEN), gefahr: true, text: tt("Nur das Folgende wird nachgeholt:"), details: v.text, okLabel: tt("Nachholen") });
-      if (!ja) return;
-      const r = await baustelleKaskadeWiederaufnehmen(id, { vorschau: v });
-      setMeldung(r && r.kaskadeGeschlossen ? tt("Löschung abgeschlossen.") : tt("Nachgeholt — die Löschung bleibt offen."));
-    } catch (e) { setMeldung(klartextBreit(tt((e && e.message) || "Nichts wurde nachgeholt"))); } finally {
-      setBusy(false);
-      offeneKaskadenHinweise().then((l) => setKaskaden(Array.isArray(l) ? l : [])).catch(() => { /* l'avis attend la prochaine lecture */ });
-    }
-  };
-  const kaskadeHinweis = kaskaden.length > 0 ? (
-    <div className={offKlasse} role="alert" style={leisteStil(C.amber)}>
-      <span className="off-punkt" />
-      <b>{tt(KASKADE_UNTERBROCHEN)}</b>
-      <KaskadeListe kaskaden={kaskaden} kompakt={schalterAn(KASKADE_LEISTE_KOMPAKT_SCHALTER) === true} telefon={kaskadeTelefon()} puce={(k) => (
-        <span key={k.id}>{(k.ziele || []).join(", ")}{" "}
-          <button className="off-btn" disabled={busy || nurLesen || !online} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
-            onClick={() => { kaskadePruefen(k.id); }}>{tt("Prüfen")}</button>
-        </span>)} />
-      {meldung && <span className="off-wartend" role="status">{meldung}</span>}
-    </div>) : null;
-  const beiseiteKopieren = () => { const text = kopierText(beiseite); try { const p = navigator.clipboard && navigator.clipboard.writeText(text); if (p && p.then) p.then(() => setMeldung(tt("Kopiert — in eine Nachricht einfügen, damit nichts verloren geht.")), () => setMeldung(tt("Kopieren nicht möglich"))); else setMeldung(tt("Kopieren nicht möglich")); } catch { setMeldung(tt("Kopieren nicht möglich")); } }; const beiseiteHinweis = beiseite.length > 0 ? (<div className={offKlasse} role="alert" data-testid="beiseite-hinweis" style={leisteStil(C.amber)}><span className="off-punkt" /><b>{beiseite.length} {beiseite.length === 1 ? tt("Eingabe vom Server abgelehnt") : tt("Eingaben vom Server abgelehnt")}</b><span>{beiseite.map((x) => anzeigeText(x.key)).join(", ")} — {(() => { const u = abgelehntGrundAn() ? abgelehntUrsache(beiseite) : null; return u ? `${u}${/[.!?]$/.test(u) ? "" : "."} ${tt("Nicht gespeichert — sie liegt im Papierkorb dieses Geräts.")}` : tt("keine Berechtigung. Nicht gespeichert — sie liegt im Papierkorb dieses Geräts."); })()}</span><button className="off-btn" onClick={beiseiteKopieren}>{tt("Kopieren")}</button><button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of beiseite) beiseiteGesehen(x.key); teilZaehlen(); }}>{tt("Verstanden")}</button>{meldung && !kaskaden.length && <span className="off-wartend" role="status">{meldung}</span>}</div>) : null; const planRejeuZeile = planRejeu.length > 0 ? (<span className="off-wartend" role="alert"><b>{planRejeu.length === 1 ? tt("Plan-Woche nicht übernommen") : `${planRejeu.length} ${tt("Plan-Wochen nicht übernommen")}`}</b> {planRejeu.map((x) => `${tt("Woche")} ${x.tag}: ${tt(x.text)}`).join(" · ")}{planRejeu.some((x) => x.erneut) && <button className="off-btn" disabled={busy || nurLesen || !online} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { planRejeuErneut().catch((e) => console.warn("[planung] rejeu erneut", e)); }}>{tt("Erneut versuchen")}</button>}{planRejeu.some((x) => x.grund !== "netz") && <button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of planRejeu) if (x.grund !== "netz") planRejeuVerstanden(x.tag); }}>{tt("Verstanden")}</button>}</span>) : null; const planRejeuHinweis = planRejeuZeile ? (<div className={offKlasse} role="alert" style={leisteStil(C.amber)}><span className="off-punkt" />{planRejeuZeile}</div>) : null; const geraetHinweis = planGeraet.length > 0 ? (<div className={offKlasse} role="status" style={leisteStil(C.slate)}><span className="off-punkt" /><b>{tt("Keine Verbindung zum Server")}</b><span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span></div>) : null; const r35Hinweis = (fehltHinweis || sichtHinweis || teilHinweis || beiseiteHinweis) || planRejeuHinweis || geraetHinweis || kaskadeHinweis ? <>{kaskadeHinweis}{beiseiteHinweis}{teilHinweis}{fehltHinweis}{sichtHinweis}{planRejeuHinweis}{geraetHinweis}</> : null;   // K1-OFFLINE G35/G36 : la semaine rejouée refusée se DIT, en allemand ; en ligne, le plan servi par l'appareil aussi  +  Vereinigung (K3-TRAIN-2): sichtHinweis (K4-QUELLE-NOTATION) bleibt in Bedingung und Fragment  +  HOTFIX 06.11.2026 : l'avis « Löschung unterbrochen – prüfen » (kaskadeHinweis)
+  // 23.12.2026 (Chef : « Tt ces erreurs ne doivent plus etre ») — l'avis « Löschung unterbrochen – prüfen » a quitté la
+  //  barre : ce que les faits règlent se règle seul (lib/loeschReste.js) ; le reste est une ligne de l'Administrator
+  //  (components/LoeschResteKarte.jsx), avec l'aperçu et la question d'hier.
+  const beiseiteKopieren = () => { const text = kopierText(beiseite); try { const p = navigator.clipboard && navigator.clipboard.writeText(text); if (p && p.then) p.then(() => setMeldung(tt("Kopiert — in eine Nachricht einfügen, damit nichts verloren geht.")), () => setMeldung(tt("Kopieren nicht möglich"))); else setMeldung(tt("Kopieren nicht möglich")); } catch { setMeldung(tt("Kopieren nicht möglich")); } }; const beiseiteHinweis = beiseite.length > 0 ? (<div className={offKlasse} role="alert" data-testid="beiseite-hinweis" style={leisteStil(C.amber)}><span className="off-punkt" /><b>{beiseite.length} {beiseite.length === 1 ? tt("Eingabe vom Server abgelehnt") : tt("Eingaben vom Server abgelehnt")}</b><span>{beiseite.map((x) => anzeigeText(x.key)).join(", ")} — {(() => { const u = abgelehntGrundAn() ? abgelehntUrsache(beiseite) : null; return u ? `${u}${/[.!?]$/.test(u) ? "" : "."} ${tt("Nicht gespeichert — sie liegt im Papierkorb dieses Geräts.")}` : tt("keine Berechtigung. Nicht gespeichert — sie liegt im Papierkorb dieses Geräts."); })()}</span><button className="off-btn" onClick={beiseiteKopieren}>{tt("Kopieren")}</button><button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of beiseite) beiseiteGesehen(x.key); teilZaehlen(); }}>{tt("Verstanden")}</button>{meldung && <span className="off-wartend" role="status">{meldung}</span>}</div>) : null; const planRejeuZeile = planRejeu.length > 0 ? (<span className="off-wartend" role="alert"><b>{planRejeu.length === 1 ? tt("Plan-Woche nicht übernommen") : `${planRejeu.length} ${tt("Plan-Wochen nicht übernommen")}`}</b> {planRejeu.map((x) => `${tt("Woche")} ${x.tag}: ${tt(x.text)}`).join(" · ")}{planRejeu.some((x) => x.erneut) && <button className="off-btn" disabled={busy || nurLesen || !online} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { planRejeuErneut().catch((e) => console.warn("[planung] rejeu erneut", e)); }}>{tt("Erneut versuchen")}</button>}{planRejeu.some((x) => x.grund !== "netz") && <button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of planRejeu) if (x.grund !== "netz") planRejeuVerstanden(x.tag); }}>{tt("Verstanden")}</button>}</span>) : null; const planRejeuHinweis = planRejeuZeile ? (<div className={offKlasse} role="alert" style={leisteStil(C.amber)}><span className="off-punkt" />{planRejeuZeile}</div>) : null; const geraetHinweis = planGeraet.length > 0 ? (<div className={offKlasse} role="status" style={leisteStil(C.slate)}><span className="off-punkt" /><b>{tt("Keine Verbindung zum Server")}</b><span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span></div>) : null; const r35Hinweis = (fehltHinweis || sichtHinweis || teilHinweis || beiseiteHinweis) || planRejeuHinweis || geraetHinweis ? <>{beiseiteHinweis}{teilHinweis}{fehltHinweis}{sichtHinweis}{planRejeuHinweis}{geraetHinweis}</> : null;   // K1-OFFLINE G35/G36 : la semaine rejouée refusée se DIT, en allemand ; en ligne, le plan servi par l'appareil aussi  +  Vereinigung (K3-TRAIN-2): sichtHinweis (K4-QUELLE-NOTATION) bleibt in Bedingung und Fragment  +  HOTFIX 06.11.2026 : l'avis « Löschung unterbrochen – prüfen » (kaskadeHinweis)
   if (r35Hinweis && online && !offen && !fremd.length) return r35Hinweis;   // r35 : « Quelle fehlt » et la saisie refusée passent avant le silence
   if (online && stumm) return <NetzStummLeiste klasse={offKlasse} stil={leisteStil(C.slate)} />;   // MA-TELEFON 23.12 (clé éteinte) : gardé, et on le dit
   if (online && !offen && !fremd.length) return null;
