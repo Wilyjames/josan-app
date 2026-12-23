@@ -4,8 +4,28 @@
 //  Les gardes restent entières : elles comparent le fichier SANS ces ajouts. Aucune ligne ajoutée (sauf ZwillingModulBand.jsx : son enveloppe, 7 lignes, retirée mot pour mot).
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
+/** C2-JAHRESWECHSEL (23.12.2026) : le passage 2026 → 2027 dans App.jsx, 16 lignes complétées, aucune ajoutée. */
+const C2_JAHRESWECHSEL = [
+  ["eekTag, nachWoche, jahrOhneAngabe, week", "eekTag, week"],
+  ["tragWirksam, ", "tragGueltig, "],
+  ["iRoh]=useState(0);const setWi=useCallback((i,wochen)=>{if(wochen)verankerRef.current=wochen;setWiRoh(i);},[]);   /* 23.12 : `wochen` = la liste où `i` est compté ; l'effet qui ré-ancre ne le relit alors plus dans l'ancienne (KW 1 copiée, KW 52 affichée) */", "i]=useState(0);"],
+  ["==w.tag),weeks);re", "==w.tag));re"],
+  ["tag===tag),weeks);", "tag===tag));"],
+  ["i(t>=0?t:0,nd.weeks);", "i(t>=0?t:0);"],
+  ["la plus proche", "celle du lundi"],
+  ["jahrOhneAngabe(Number(m[1]),Number(m[2]),week&&week.monday);   // C2 23.12 : « 02.01. » in der KW 53 ist 2027, nicht der (geschlossene) Januar 2026", "(()=>{const mo=week&&week.monday?revDate(week.monday):null;return mo?mo.getFullYear():null;})();"],
+  ["nachWoche(b.tag,a.tag", "String(montagVonWeekTag(b.tag)||b.tag).localeCompare(String(montagVonWeekTag(a.tag)||a.tag)"],
+  ["berlinDatum(mon)+\" – \"+berlinDatum(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6,12", "mon.toLocaleDateString(activeLocale())+\" – \"+new Date(mon.getTime()+6*86400000).toLocaleDateString(activeLocale("],
+  ["    +\"<div class=foot>Erstellt am \"+berlinDatum(now)+\" · Josan-Bahnbetrieb · D", "    +\"<div class=foot>Erstellt am \"+now+\" · Josan-Bahnbetrieb · D"],
+  [",std:stdJ}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU,ma", "}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU"],
+  ["(konto,stdJ);", "(konto,std);"],
+  ["Wirksam(konto,now,belegtU);const uebTx=(uebertrag>0?\"+\":\"\")+uebertrag+\" \"+tt(\"Tage\")", "Gueltig(konto,now)?(+konto.uebertrag||0):0"],
+  [",now,stdJ,bel", ",now,std,bel"],
+  ["!!uebertrag&&<div className=\"drow\"><span className=\"grow b\">{tt(\"Übertrag aus\")} {yr-1} <span className=\"fns\">({uebertrag<0?tt(\"im Voraus genommen\"):tt(\"gilt bis\")+\" 31.03.\"+yr})</span></span><span className=\"mono\" style={{color:kvFarbe(C.amber)}}>{uebTx", "uebertrag>0&&<div className=\"drow\"><span className=\"grow b\">{tt(\"Übertrag aus\")} {yr-1} <span className=\"fns\">({tt(\"gilt bis\")} 31.03.{yr})</span></span><span className=\"mono\" style={{color:kvFarbe(C.amber)}}>+{uebertrag} {tt(\"Tage\")"],
+];
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    ...C2_JAHRESWECHSEL,
     // A3-PERSONAL (23.12.2026) : le motif d'une demande ne part dans la cloche que chez qui peut le lire.
     ["import { antragGlockenMotiv, antragGlockenEmpfaenger, antragGlockeAuch,", "import { antragGlockenEmpfaenger, antragGlockeAuch,"],
     ["+antragGlockenMotiv(an,typ,payload.grund)+glockeNz,", "+(payload.grund?` — ${payload.grund}`:\"\")+glockeNz,"],
@@ -46,7 +66,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
 /** A3-PERSONAL (23.12.2026) : ses compléments d'App.jsx sont arrivés en trois commits. Pour juger un commit de l'histoire, ceux qui n'y sont
  *  pas encore se posent d'abord (la forme d'avant exigée UNE fois), comme HAND_ERST. Aucun mot hors de la liste n'est excusé. */
 const A3_MARKE = /antragGlockenMotiv|passwortUnsicher|kontoFristText|kontenMitStand|statusUnbekannt|ok===false\)setText\(extern\)/;
-export const A3_KOMPLEMENTE = PARCOURS_KOMPLEMENTE["src/legacy/App.jsx"].filter(([neu]) => A3_MARKE.test(neu));
+export const A3_KOMPLEMENTE = PARCOURS_KOMPLEMENTE["src/legacy/App.jsx"].filter((p) => A3_MARKE.test(p[0]) || C2_JAHRESWECHSEL.includes(p));   // + C2-JAHRESWECHSEL : mêmes commits de l'histoire
 export function mitA3(t) {
   for (const [neu, alt] of A3_KOMPLEMENTE) if (!t.includes(neu)) {
     // Le catch du mot de passe existe en plusieurs endroits : la ligne qui suit nomme le bon.

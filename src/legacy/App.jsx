@@ -1075,7 +1075,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     else if(v.startsWith("m:")){setSession({role:"ma",name:v.slice(2),maId:(maByName(data?.stammdaten,v.slice(2))||{}).id||null});setScreen("ma");}};
   // Isole le mode démo AVANT les effets de chargement (rien n'est lu/écrit vers Supabase)
   useMemo(()=>{setDemo(demoOn||!!(account&&account.__devDemo));},[account,demoOn]);
-  const[wi,setWi]=useState(0);
+  const[wi,setWiRoh]=useState(0);const setWi=useCallback((i,wochen)=>{if(wochen)verankerRef.current=wochen;setWiRoh(i);},[]);   /* 23.12 : `wochen` = la liste où `i` est compté ; l'effet qui ré-ancre ne le relit alors plus dans l'ancienne (KW 1 copiée, KW 52 affichée) */
   // ============================================================
   //  UPDATE 2 · 29.09.2026 (clauses 219 et 223, règle 31) — L'APERÇU D'UN
   //  CLASSEUR DE DISPO, AVANT LA PREMIÈRE ÉCRITURE.
@@ -2613,7 +2613,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       const nd={weeks,stammdaten:d?.stammdaten||normSd({mitarbeiter:[]})};
       persistAll(nd,{tags:[w.tag],stammdaten:!d?.stammdaten}).catch(e=>{console.warn("[plan] Woche nicht angelegt",e);
         toast((e&&e.message)||tt("Speichern fehlgeschlagen"),"err");});
-      setWi(weeks.findIndex(x=>x.tag===w.tag));return nd;});
+      setWi(weeks.findIndex(x=>x.tag===w.tag),weeks);return nd;});
     return created?"ok":"existiert";};
   // n°105 : « ce n'est plus nécessaire d'importer le Einsatzplan — la
   // Disposition se fait directement dans l'application. » Le démarrage à
@@ -2716,7 +2716,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       details:{quelle:src.tag,ziel:tag,kaesten:blocks.length,
         // A13 : la trace dit AUSSI qui n'est pas venu, et pourquoi.
         abgewiesen:abgewiesen.map(a=>({name:a.name,block:a.block,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
-    setWi(weeks.findIndex(x=>x.tag===tag));
+    setWi(weeks.findIndex(x=>x.tag===tag),weeks);
     toast("Woche kopiert → "+tag+(refus?" · "+refus:""),refus?"warn":undefined);return nd;});};
 
   const loadFile=(f)=>{const rd=new FileReader();
@@ -2800,7 +2800,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       if(photo){await sSet(EXCEL_IMPORT_BACKUP_KEY,{am:new Date().toISOString(),datei:fname,ersetzt,
         wochen:(data?.weeks||[]).filter(w=>ersetzt.includes(w.tag)).map(packWeek),stammdaten:oldSd||null});}
       const nd={weeks:allWeeks.map(u=>unpackWeek(packWeek(u))),stammdaten:normSd(merged)};
-      setData(nd);const t=weekIndexForDate(nd,today0());setWi(t>=0?t:0);
+      setData(nd);const t=weekIndexForDate(nd,today0());setWi(t>=0?t:0,nd.weeks);
       await persistAll(nd);
       // 16.09.2026 — L'IMPORT NE LAISSAIT AUCUNE TRACE, ET IL REECRIT LES SALAIRES.
       // Mesure sur la PRODUCTION : l'import du 16.09 a 20:26 UTC a reecrit vingt et
@@ -16079,7 +16079,7 @@ function printEinsatzplan(week,sagen){
   const dire=(m)=>{ if(sagen)sagen(m,"warn"); else console.warn("[pdf]",m); };
   if(!week||!(week.blocks||[]).length){dire(tt("Keine Baustellen in dieser Woche."));return;}
   const mon=revDate(week.monday);const kw=mon?isoWeek(mon):"";
-  const dstr=mon?mon.toLocaleDateString(activeLocale())+" – "+new Date(mon.getTime()+6*86400000).toLocaleDateString(activeLocale()):week.tag;
+  const dstr=mon?berlinDatum(mon)+" – "+berlinDatum(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6,12)):week.tag;
   const cards=(week.blocks||[]).map(b=>{
     const title=(b.titles||[]).find(Boolean)||"—";
     const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(tagGeplant(D))act.push(d);}
@@ -16119,7 +16119,7 @@ function printEinsatzplan(week,sagen){
     +"</style></head><body>"
     +"<div class=head><div class=bl><img class=logo src=\""+LOGO+"\"><div class=brand>JOSAN<small>BAHNBETRIEB</small></div></div><div class=doc><h1>Einsatzplan · KW "+kw+"</h1><div>"+dstr+"</div></div></div>"
     +cards
-    +"<div class=foot>Erstellt am "+now+" · Josan-Bahnbetrieb · Disposition</div></body></html>";
+    +"<div class=foot>Erstellt am "+berlinDatum(now)+" · Josan-Bahnbetrieb · Disposition</div></body></html>";
   const w=window.open("","_blank");if(!w){dire(tt("Bitte Pop-ups erlauben, um die PDF zu erzeugen."));return;}
   w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch{}},400);
 }
