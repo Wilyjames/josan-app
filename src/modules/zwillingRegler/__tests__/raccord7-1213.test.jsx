@@ -102,6 +102,14 @@ describe("② le poids du profil dans la boucle générale", () => {
     expect(g.anteilFaelle).toBe(60);
     expect(g.glied).toBe("2. Geplant · 3. Bestätigt · 4. Durchgeführt");
   });
+  it("23.12 : une semaine n'est pas lue : aucune part d'un total incomplet ; elle revient : la part revient", async () => {
+    await lade(AN, { faelle: { alle: [fall("a", "kraftstoff_offen")], je: { lnb: [] } } });
+    const { profilGewicht } = await import("../raccord7/stimme.js"), { wocheUngelesenMelden, _planUngelesenVergessen } = await import("../../../lib/planUngelesen.js");
+    expect(profilGewicht({ profil: "lnb", welt: {} })).toMatchObject({ gelesen: true, anteilFaelle: 0 });   // un vrai zéro reste zéro
+    wocheUngelesenMelden("2026-12-21");
+    try { expect(profilGewicht({ profil: "lnb", welt: {} })).toMatchObject({ gelesen: false }); } finally { _planUngelesenVergessen(); }
+    expect(profilGewicht({ profil: "lnb", welt: {} })).toMatchObject({ gelesen: true, anteilFaelle: 0 });
+  });
   it("monde absent : « nicht gelesen », jamais zéro ; aucun fait : 0 h, part inconnue", async () => {
     await lade(AN, { faelle: { alle: [], je: {} } });
     const { profilGewicht } = await import("../raccord7/stimme.js");

@@ -70,7 +70,7 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
                     rechts={a.aktion && a.aktion.view && !geh(a, i + 1) ? <span className="zp-zeile-meta" data-wer="">{werErledigt(a.regel)}</span> : <ZpAktion art="leise" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a, i + 1)} disabled={!geh(a, i + 1)} title={ohne(a, i + 1)}>{tt("Öffnen")}</ZpAktion>} />
                 ))}
               </ZpListe>
-            ) : <ZpLeer neutral titel={tt(erst ? "Danach nichts weiter offen." : "Nichts weiter offen.")} />}
+            ) : <ZpLeer neutral titel={tt(erst ? "Danach nichts weiter offen." : r.gelesen ? "Nichts weiter offen." : "Noch nicht gelesen.")} />}
           </ZpAbschnitt>
           <ZpAbschnitt titel={tt("Deine Hebel")} anker="zwilling.regelkreis.hebel">
             <ZpChips label={tt("Deine Hebel")}>
