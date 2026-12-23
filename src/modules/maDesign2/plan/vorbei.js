@@ -37,3 +37,7 @@ export function zaehltImKopf(e, week, jetzt = new Date()) {
   const dd = datum(e, week);
   return !dd || !istGeleistet({ ...e, date: dd }, jetzt);
 }
+
+// 23.12 (nuit, grand écran) : quelle Schicht s'ouvre à droite quand personne n'a choisi — celle qui attend une réponse, sinon la nuit
+// encore en cours (à 01:30, c'est celle d'hier), sinon celle d'aujourd'hui, sinon la première.
+export const rechtsErste = (karten, { wartet, laeuft, heute }) => karten.find(wartet) || karten.find(laeuft) || karten.find(heute) || karten[0] || null;
