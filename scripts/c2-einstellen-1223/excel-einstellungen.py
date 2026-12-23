@@ -101,7 +101,39 @@ def echt(i):
     elif a == 'signal' and r != 'schwelle': s = h('signal', r.rsplit('.', 1)[0]); v = s and s[0 if r.endswith('tage') else 1]
     elif a == 'kanal' and r in ('alle', 'wochenende', 'digest_stunde'): v = h('kanal', {'alle': 'kanal'}.get(r, r))
     return v
-OHNE_AUSFUHR = re.compile(r'^(note|projekt|standard|verwaltung|tagesbericht)\.|^signal\.schwelle|^kanal\.(je_signal|ruhe)')
+# Die 36, die heute-lesen.sql bis zum 23.12. nicht las. Eine ältere Ausfuhr hat diese Teile nicht: dann steht weiter „nicht ausgelesen“ da.
+NOTE = {'delta': 'deltas', 'puenktlich': 'puenktlichkeit', 'stufe': 'stufen', 'aktiv': 'aktiv'}
+def verteilt(l, std, e, wort, rest=''):
+    """[[Wert oder null, Anzahl]] → (Text, abweichend). Ein Wert für alle steht allein da, sonst jeder mit seiner Anzahl."""
+    je = {}
+    for w, n in l or []: t = text(std if w is None else w, e); je[t] = je.get(t, 0) + n
+    if not je: return text(std, e), False
+    t = '; '.join(f'{t} ({n} {wort[0] if n == 1 else wort[1]})' for t, n in sorted(je.items(), key=lambda x: -x[1])) if len(je) > 1 or rest else next(iter(je))
+    return t + rest, set(je) != {text(std, e)}
+def neu36(i, std, e):
+    """(Text, gesetzt) oder None = in dieser Ausfuhr nicht gelesen."""
+    a, _, r = i.partition('.')
+    if a == 'note':
+        if 'state' not in H or 'signal_schwelle' not in H: return None
+        v = h('state', 'state:notation', 'regeln', *([NOTE[r.split('.')[0]], r.split('.')[1]] if '.' in r else [r]))
+        return (text(std, e), False) if v is None else (text(v, e), text(v, e) != text(std, e))
+    if a == 'projekt': return verteilt(h('projekt', r), std, e, ('Projekt', 'Projekte')) if 'projekt' in H else None
+    if a == 'verwaltung' and 'dokumenttyp' in H:
+        l = h('dokumenttyp', 'voraussetzungFuerFunktionen' if r == 'voraussetzung' else r)
+        if r == 'voraussetzung':
+            n = sum(x[1] for x in l or [] if x[0]); return (f"{n} {'Dokument-Typ ist' if n == 1 else 'Dokument-Typen sind'} Voraussetzung" if n else 'kein Dokument-Typ ist Voraussetzung', n > 0)
+        return verteilt(l, std, e, ('Dokument-Typ', 'Dokument-Typen'))
+    if a == 'standard':
+        if h('standard') is None: return None
+        v = h('standard', r); return (text(std, e), False) if v is None else (text(v, e), True)
+    if a == 'tagesbericht' and 'tagesbericht' in H:
+        v = h('tagesbericht', r); return (f"{v['von']} bis {v['bis']} Uhr", (v['von'], v['bis']) != ('09:00', '17:30')) if v else ('leer', False)   # 09:00 bis 17:30 : der Startwert der Migration
+    if i == 'signal.schwelle' and 'signal_schwelle' in H: return verteilt(H['signal_schwelle'], std, e, ('Signal', 'Signale'), '; sonst sofort') if H['signal_schwelle'] else (text(std, e), False)
+    if i == 'kanal.je_signal' and 'signal_kanal' in H: return verteilt(H['signal_kanal'], std, e, ('Signal', 'Signale'), '; sonst wie alle') if H['signal_kanal'] else (text(std, e), False)
+    if i == 'kanal.ruhe' and 'signal_kanal' in H:
+        k = h('kanal') or {}; return (f"{k['ruhe_von']} bis {k['ruhe_bis']} Uhr", True) if k.get('ruhe') == 'fenster' else (text(std, ''), False)
+    return None
+DIE36 = re.compile(r'^(note|projekt|standard|verwaltung|tagesbericht)\.|^signal\.schwelle|^kanal\.(je_signal|ruhe)')
 
 # ---- ① der Zwilling ----
 for z in lade('zw'):
@@ -144,7 +176,10 @@ for z in lade('rg') + lade('sp') + lade('sv'):
     if i == 'uk.kandidatAbKm': name = 'Bett prüfen ab Entfernung (eine Richtung)'
     if i == 'uk.kandidatAbMinuten': name = 'Bett prüfen ab Fahrzeit (eine Richtung)'
     std = z.get('std'); t, her = text(std, e), 'Standard der App' if std not in (None, '', []) else 'kein Standard'
-    if H and OHNE_AUSFUHR.search(i): her = 'Standard der App (heutiger Wert nicht ausgelesen)'
+    if H and DIE36.search(i):
+        v = neu36(i, std, e)
+        if v is None: her = 'Standard der App (heutiger Wert nicht ausgelesen)'
+        else: t, her = v[0], 'gesetzt' if v[1] else 'Standard der App'
     elif H:
         v = echt(i)
         if v is not None:
