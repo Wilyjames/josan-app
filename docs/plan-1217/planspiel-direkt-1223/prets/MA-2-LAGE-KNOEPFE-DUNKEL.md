@@ -59,3 +59,21 @@ Profils : Administrator, Kraftstoff, Material, Projektmanager, Statistiker, Unte
 
 ## Pas fait
 Vrai téléphone ; mode sombre des gestes (S2) ; clés éteintes ; 768 pour les boutons de la Lage.
+
+## 5. État du 23.12., 21:30 : L2 à L9 corrigés
+Branche `c4/ma2-lage-1223` @ c502f477c8d (base `c4/app-gesamt-next-1223` @ ab3cbbd9952, « Antrag öffnen » de S1 gardé). Vus dans l'app construite, à 360 et à 1440, monde inventé.
+
+| N° | Maintenant | Vu avec |
+|---|---|---|
+| L2 | « Rechnung fehlt » n'apparaît plus chez Kraftstoff, Material, Unterkunft, Fahrgemeinschaft (et, par test, Fuhrpark et Lohn), même quand l'Administrator a ouvert l'app avant. Qui peut y travailler, ou remplace quelqu'un qui le peut, la garde. `src/lib/regelPflege.js`. Le nombre lui-même n'est pas touché (RECETTE, Z0). | Kraftstoff, Material, Unterkunft, Fahrgemeinschaft, Statistiker, Administrator |
+| L3 | Administrator : Leistungsnachweise, onglet Rechnungen, la ligne Musterstadt Gbf. Statistiker : « Baustelle ansehen », la ligne de Musterstadt Gbf dans la Rentabilität. | Administrator, Statistiker |
+| L4 | « Alle Rechte », dépliées. La rôle n'est pas présélectionnée : à choisir. | Administrator |
+| L5 | La ligne de la personne de la carte, pour les onze personnes essayées. Teamleiter : la Baustelle du Wochenplan. | Administrator, Teamleiter |
+| L6 | Le Kasten de la Baustelle, dans sa semaine, avec le champ de la Rechnungs-Nr. | Administrator, Statistiker, Einsatzleitung |
+| L7 | KW 52, la ligne d'Enno Sandmark. | Kraftstoff |
+| L8 | « Fall öffnen » ouvre le dossier ; un cas sans dossier se déplie sur place. | Material |
+| L9 | « Gemeldet von: Josan », « Quelle: Fuhrpark, TÜV-Termine », « Gemeldet am ». 17 sources sans mot en ont un. | Material |
+
+Cause commune trouvée : un lien avec une semaine change l'adresse avant que la recherche de la ligne commence ; elle ne partait donc jamais (aussi pour les autres profils).
+
+Limites : la facture de l'essai n'existe pas dans le Rechnungsausgang du monde inventé ; l'écran montre donc la ligne de la Baustelle, pas la facture elle-même. La semaine d'une facture en retard n'est pas dans le fait : l'écran garde la semaine ouverte. Un groupe (« 3 Fehlende Fahrzeuge ») ouvre le dossier d'un seul des cas.

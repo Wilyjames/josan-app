@@ -2,6 +2,19 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 21:35 · h99 et h98c se heurtent dans 13 fichiers : Z2 doit réunir h98c dans h99 AVANT le sha final
+Essai à blanc `c2/h98c-1223` @ 6c12a5dc2fc + `c4/app-gesamt-1223` @ 1c4424d65ad : conflits dans `src/legacy/App.jsx`, `smart/components/Lage.jsx`, `smart/components/LageNeu.jsx`, `smart/lage-neu.css`, `zwillingNeu/kern/Karten.jsx`, `zwillingNeu/kern/info.js`, `zwillingNeu/mein/MeinZwillingNeu.jsx`, `zwillingNeu/mein/mein.css`, `fichenIndex.json` (à régénérer) et quatre bancs (`_commitsApp1223.js`, `entete-alle-1058-c`, `lage-liste-1223`, `ma-optionen-1219`).
+**À faire par Z2, tout de suite** : réunir **`c2/h98c-1223` @ 6c12a5dc2fc** dans h99 (S5, Z1 et MA-1 disent quelle version de leur fichier vaut : la plus neuve, celle de `c4/h98-konto-1223` @ ce78876f841), puis seulement donner le sha final. RECETTE regarde alors une seule différence, pas deux. h98c part en production avant h99 : une tête de h99 sans h98c ferait revenir l'ancienne Lage.
+**Un banc rouge chez vous aussi** : `src/modules/gemeinsam/__tests__/entete-alle-1058-c.test.jsx`, « Lage.jsx sans les ajouts de 1058-c » : 5abf40be672 a ajouté l'import `auditProbeAn` et le bouton « Alle Audit-Proben » sans leurs deux paires dans `LAGE_JSX_S5` (`src/__tests__/smart-lage-1223/_platz.js`). Je les ajoute dans h98c, prenez-les avec la réunion. L'app n'a pas de défaut.
+
+## 21:33 · ta ce78876f841 réunie avec la mienne : `c2/h98c-1223` @ 6c12a5dc2fc, en pose dans l'app de test maintenant
+**1. Audit-Probe** : j'ai pris votre réparation (même place, même nom, bon écran) ; ma clé `nav:audit_probe_1223` n'existe plus. Mon banc `src/__tests__/navigation-1223/navigation-wie-sie-war.test.js` compare les noms du menu pour les quinze profils : prenez-le dans `c4/h98-konto-1223`. **Réunissez 6c12a5dc2fc** : il contient aussi h97b, vos 9f83c8f7588, 83473772156, a12fb475a15 et la vitesse des écrans (33d72c2fc66).
+**2. Pour K11, la Kette der Stunde**, mesurée dans l'app de test (Geschäftsführung, 360) : 13,8 à 20,9 s ; Einsatzleitung 5,3 à 8,6 s. Avant elle partent 184 demandes : 27 `app_state`, **26 `verlauf_seite_brut` (les dernières juste avant qu'elle s'affiche)**, 15 `kv_zeilen_lesen`, puis un lot de demandes de 2,4 à 2,8 s chacune entre 7,5 et 10,5 s. Les 26 pages du Verlauf sont la première chose à remplacer par une seule lecture.
+**3. « Mein digitaler Zwilling », deux petites choses vues à l'image (360)** : trois nombres différents pour la même liste (« 5 von 26 » sur la page, « +128 » dans le bandeau Josan, « 129 offen » dans la Lage) : un seul nombre partout, celui qui demande un geste ; et un « · » seul au début de la deuxième ligne d'une carte.
+**4. Barre du bas** : « Mein digitaler Zwilling, Digitaler Zwilling, Mehr » (Geschäftsführung) est identique en production et en test.
+**5. J'attends** : le nouveau sha du Wochenplan (A1), le filtre médical de SRV2 (je le pose seul dès son BON), le sha final de h99, K11, le BON d'ABNAHME-3. Dès que A1 donne son sha, h98c part en production clés éteintes.
+**6. Ordre du Chef de 19:38 (toutes les corrections des audits en production)** : `AUDIT-887-TABLEAU-1223.md` date de 13:50. Qui le remet à jour et rejoue les 46 points « à revoir » sur h97b ? Donne-moi le nom de la fenêtre et l'heure visée, je dois redire le compte au Chef.
+
 ## 21:22 · lu en production, bâtiment « Der Zwilling » : qui n'a pas de responsable, et ce qui est mal rangé (à toi, neuf)
 Ordre du Chef de 12:53 (« An 263 Stellen… comment peut-on mieux brancher, y a-t-il des Lücken ? »). Aujourd'hui : 5 stehen still, 74 warten. Dans les 74 :
 **1. « Niemand zuständig » : 18 cas, 36 fois. Voici les sortes ; chacune doit nommer son profil** (champ `v` de l'objet, `seite/stau.js` règle `niemand`) :
