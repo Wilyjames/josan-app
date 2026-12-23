@@ -1642,7 +1642,9 @@ export function fonctionsVon(erg, deps) {
       if (e && eb - ev <= 600) bereiche.push({ datei, von: ev, bis: eb });
       else bereiche.push({ datei, von: Math.max(1, s.zeile - 40), bis: s.zeile + 40 });
     }
-    const drin = (datei, zeile) => bereiche.some((b) => b.datei === datei && zeile >= b.von && zeile <= b.bis);
+    const jeDatei = new Map();   // 23.12.2026 · TEMPO : die meisten Orte liegen in keiner Datei der Funktion
+    for (const b of bereiche) { const x = jeDatei.get(b.datei); if (x) x.push(b); else jeDatei.set(b.datei, [b]); }
+    const drin = (datei, zeile) => { const x = jeDatei.get(datei); return x !== undefined && x.some((b) => zeile >= b.von && zeile <= b.bis); };
     const zitiert = new Set(o.orte.filter((s) => s.art === "porte" && torNamen.has(s.wert)).map((s) => s.wert));
     // les portes que les unités de la fonction appellent sous le nom qu'un hook leur donne
     const ueberHook = new Set();
@@ -1665,7 +1667,7 @@ export function fonctionsVon(erg, deps) {
     for (const l of liens) {
       if (zitiert.has(l.ecrivain.porte) || ueberHook.has(l.ecrivain.porte)
         || (ruferVon.get(l.ecrivain.porte) || []).some((r) => drin(r.datei, r.zeile))) aval.push(l.id);
-      if (l.lecteurs.some((x) => drin(x.datei, x.zeile) || (x.via || []).some((v) => zitiert.has(v)))) amont.push(l.id);
+      if (l.lecteurs.some((x) => drin(x.datei, x.zeile) || (zitiert.size > 0 && (x.via || []).some((v) => zitiert.has(v))))) amont.push(l.id);
     }
     // DERNIER RECOURS : LA CLEF CITÉE EST UN FAIT, PAS UN LIEU. Une fiche qui ne
     // nomme qu'une clef (« state:conf2 ») désigne le fait que son geste touche ;
@@ -1804,7 +1806,13 @@ export function dokumenteKonfrontieren(erg, deps) {
   const { liens, q, sites } = erg;
   const alles = [...q.values()].map((d) => d.text).join("\n");
   const vorkommen = new Map();
+  // 23.12.2026 · TEMPO — ein reiner Name wird in EINEM Durchgang über den ganzen Text gezählt, statt den Text je Name neu abzusuchen.
+  let woerter = null;
   const zaehle = (wort) => {
+    if (/^[\w$]+$/.test(wort)) {
+      if (!woerter) { woerter = new Map(); for (const m of alles.matchAll(/[\w$]+/g)) woerter.set(m[0], (woerter.get(m[0]) || 0) + 1); }
+      return woerter.get(wort) || 0;
+    }
     if (!vorkommen.has(wort)) {
       const re = new RegExp("(^|[^\\w$])" + wort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\w$])", "g");
       vorkommen.set(wort, (alles.match(re) || []).length);
@@ -1825,7 +1833,9 @@ export function dokumenteKonfrontieren(erg, deps) {
   // ce que le document nomme, côté fait, côté écrivain, côté lecteur. Un fichier se
   // compare par son chemin (`repository.js` existe dans trente modules), une
   // méthode seule n'est prise que dans son fichier.
-  const dateiPasst = (t, datei) => t.art === "datei" && (t.pfad === datei || datei.endsWith("/" + String(t.wert).replace(/^src\//, "")));
+  const endungen = new Map();   // je Eintragsteil einmal gebaut
+  const endungVon = (t) => { let x = endungen.get(t); if (x === undefined) { x = "/" + String(t.wert).replace(/^src\//, ""); endungen.set(t, x); } return x; };
+  const dateiPasst = (t, datei) => t.art === "datei" && (t.pfad === datei || datei.endsWith(endungVon(t)));
   // 02.11.2026 · HOTFIX (volle Bank) — DIESELBE REGEL, EINMAL VORBEREITET.
   // `passt` läuft für jeden Eintrag der Karten gegen JEDEN Lien (K × L) ; jede
   // Runde zerlegte `l.fait` und `l.ecrivain.porte` neu und baute `alle` und
@@ -1868,13 +1878,14 @@ export function dokumenteKonfrontieren(erg, deps) {
       || E.seite.some((t) => dateiPasst(t, l.ecrivain.datei) && t.fn === methode);
     // par délégation (métier seulement) : la porte appelée est nommée
     const schreibVia = L.via.some((name) => E.portenNamen.has(name));
-    const les = l.lecteurs.some((x) => E.dateien.some((t) => dateiPasst(t, x.datei) && (!t.fn || t.fn === (x.ecran || x.fonction)))
+    // 23.12.2026 · TEMPO — die Leser werden erst angesehen, wenn Fakt oder Schreiber schon passen : sonst ist die Antwort ohne sie « nein »
+    const les = () => l.lecteurs.some((x) => E.dateien.some((t) => dateiPasst(t, x.datei) && (!t.fn || t.fn === (x.ecran || x.fonction)))
       || E.namen.has(x.ecran || x.fonction)
       || (x.via || []).some((v) => E.portenNamen.has(v)));
     // le journal et la cloche traversent toutes les portes : sans la porte nommée, rien n'est confirmé
-    if (l.art !== "metier") return schreibDirekt && (fakt || les);
+    if (l.art !== "metier") return schreibDirekt && (fakt || les());
     const schreib = schreibDirekt || schreibVia;
-    return (fakt && (schreib || les)) || (schreib && les);
+    return fakt ? schreib || les() : schreib && les();
   };
   const zaehler = { eintraege: 0, bestaetigt: 0, gestrichen: 0, ohneLien: 0, proDoc: {} };
   const paieNonReleve = [];   // garde de paie : une entrée qui nomme une porte ou un fichier de paie n'est ni rayée ni « sans lien »

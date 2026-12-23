@@ -4,7 +4,7 @@
 //  aujourd'hui, « was müsste passieren, damit … », où cela casse. Calcul sur une COPIE ; seul « Übernehmen » écrit, par la main
 //  commune (hand/). Droits : comme le Wochenplan V2 (anschluss/sicht.js) : sans eux, rien n'est calculé ni montré.
 // ============================================================
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react"; import { faul } from "../../../../../components/FaulerBildschirm.jsx";
 import { eingangAusApp } from "../simkern/eingang.js";
 import { aktuellerLeser, verweigertText } from "../../../../v2/anschluss/sicht.js";
 import { wocheLesen, personenDerWoche } from "../../../../v2/ansicht/szenarienEcht/modell.js";
@@ -15,7 +15,7 @@ import { vorschlagen, heuteLesen, zieleVon, umkehrenFuer, schwachLauf, punktName
 import { stadtHalten, stadtLeeren, stadtZeigen } from "../../krisenStadt1221.js";
 import { INVERSE_ORT } from "../../konzeptInverse1221.js";
 
-const HandUebernehmen = lazy(() => import("../hand/HandUebernehmen.jsx"));
+const HandUebernehmen = faul(() => import("../hand/HandUebernehmen.jsx"), { still: true });
 const CSS = `
 .opz{display:flex;flex-direction:column;gap:.75rem}
 .opz .opz-gross{font-size:var(--fs-lg,1rem);font-weight:650;color:var(--tinte,#F2F7FA)}

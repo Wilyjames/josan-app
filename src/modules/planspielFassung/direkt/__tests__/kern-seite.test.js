@@ -3,13 +3,16 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import fs from 'node:fs'
 import vm from 'node:vm'
 import { kernBauen } from '../../../../../scripts/planspiel-fassung/kern-bauen.mjs'
-import { KERN_SCHALTER, kernSchalter } from '../kern/schalter.js'
+import { KERN_SCHALTER, KERN_IMMER, kernSchalter } from '../kern/schalter.js'
 import { kernWelt, scheinZeiten } from '../kern/welt.js'
 import { _readFromFuerBank, readFromKarte } from '../../../../data/backendFlag.js'
 import { v2WerkzeugeSetzen, _werkzeugeLeeren } from '../../../v2/anschluss/werkzeugTor.js'
 import { fahrzeugNutzungssperre, fuehrerscheinStatus } from '../../../fuhrpark/logic.js'
 import { sitzplaetze } from '../../../fahrgemeinschaft/logic.js'
 import { weltLesen, scheinVon } from '../../../planspiel1215/host/plan1222/simkern/lesen.js'
+import { fahrzeugePruefen } from '../../../v2/ressourcen/fahrzeug.js'
+import * as lesenSeite from '../kern/lesen-seite.js'
+import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
 import { rechnen } from '../../../planspiel1215/host/plan1222/simkern/index.js'
 import { voll, DI, MI, MO, SO, IDS, KARTE } from '../../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js'
 
@@ -48,5 +51,14 @@ describe('planspielFassung · direkt · kern.js der Seite', () => {
   })
   it('ohne Schalter in Z_kern stünde die Seite auf „aus“: die Übergabe wirkt', () => {
     _readFromFuerBank({ ...KARTE, ...alleAn }); expect(Object.keys(kernSchalter(readFromKarte())).length).toBe(KERN_SCHALTER.length); expect(kernSchalter({ fremd: 'an' })).toEqual({})
+  })
+  it('ein Fahrzeug dient einem Einsatz je Zeitpunkt: in der Seite gilt das immer, auch wenn der Schalter der App aus ist', () => {
+    expect(KERN_IMMER).toEqual({ 'fix:v2_fahrzeug_kette_1223': 'an' }); expect(Object.keys(KERN_IMMER).every((k) => KERN_SCHALTER.includes(k))).toBe(true)
+    // drei Fahrzeuge, eine Woche Tag und Nacht : jede Schicht berührt die nächste, die ganze Woche ist eine Kette
+    const T = 1440, bedarfe = Array.from({ length: 21 }, (_, i) => ({ engagementId: 's' + i, baustelle: 'A', segment: { von: i * T / 3, bis: i * T / 3 + 510 }, personen: 1, personIds: ['p' + i], fahrer: [{ personId: 'p' + i, fuehrerschein: 'gueltig' }] }))
+    const fahrzeuge = ['v1', 'v2', 'v3'].map((id) => ({ id, typ: 'fahrzeug', verfuegbar: [{ von: 0, bis: 9 * T }], eigenschaften: { status: 'verfuegbar', sitze: 4 } })), offen = (p) => p({ bedarfe, fahrzeuge }).verdikte.filter((v) => v.zustand === 'nicht_moeglich').length
+    _readFromFuerBank({}); expect(offen(fahrzeugePruefen)).toBe(18); _readFromFuerBank(KERN_IMMER); expect(offen(fahrzeugePruefen)).toBe(0)
+    for (const schalter of [undefined, {}, { 'fix:v2_fahrzeug_kette_1223': 'aus' }]) { lesenSeite.weltSetzen({ welt: { schalter } }); expect(offen(fahrzeugePruefen)).toBe(0) }
+    schalterLeserSetzen(readFromKarte)
   })
 })

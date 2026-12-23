@@ -9,11 +9,12 @@ export const SCHIRM = Object.freeze({
   fzprotokoll: 'Übergabe-Protokolle', fzfuehrerschein: 'Führerscheine', fzwartung: 'TÜV & Wartung', fzereignis: 'Ereignisse', fzversicherung: 'Versicherung', fzkosten: 'Kfz-Kosten', dokumente: 'Dokumente & Befähigungen',
   schulungen: 'Schulungen', bestaetigungen: 'Bestätigungen', psakleidung: 'PSA & Kleidung', stamm: 'Stammdaten', projekte: 'Projekte & Nachträge', qmcockpit: 'QM-Übersicht', abweichungen: 'Abweichungen & Maßnahmen',
   auditmappe: 'Audit-Mappe', berichte: 'Berichte', finanzen: 'Kosten & Erlöse', rentab: 'Rentabilität je Baustelle', statzuord: 'Kosten-Zuordnung', defizit: 'Wirtschaft', mein_zwilling: 'Mein Zwilling', todos: 'Meine Aufgaben',
-  tagesberichte_team: 'Tagesberichte Team', konto: 'Mein Konto', diagnose: 'System-Health', postfach: 'Baustellen-Postfach', entscheidungen: 'Entscheidungen', medizinisch: 'Medizin. Unterlagen', kosten: 'Kosten', assistent: 'Josan-Assistent',
+  tagesberichte_team: 'Tagesberichte Team', tagesbericht_stand: 'Tagesbericht · Stand', konto: 'Mein Konto', diagnose: 'System-Health', postfach: 'Baustellen-Postfach', entscheidungen: 'Entscheidungen', medizinisch: 'Medizin. Unterlagen', kosten: 'Kosten', assistent: 'Josan-Assistent',
 })
 export const schirmName = (view) => SCHIRM[view] || 'Bildschirm der App'
 
 const NACH_SCHIRM = {
+  tagesbericht_stand: ['An den Tagesbericht erinnern'], tagesberichte_team: ['Tagesberichte ansehen'],
   plan: ['Schicht im Wochenplan ansehen', 'Schicht im Plan öffnen', 'In eine Schicht einteilen', 'Schicht besetzen', 'Ersatz einteilen', 'Fehlende Person einteilen', 'Sakra einteilen', 'Plan senden', 'Uhrzeit eintragen', 'Baustelle im Wochenplan ansehen', 'Blockierte Schicht im Wochenplan öffnen', 'Im Wochenplan öffnen', 'Wochenplan öffnen', 'Wochenplan ansehen', 'Schichten im Wochenplan ändern', 'Einweisung eintragen', 'Unterschrift der Einweisung eintragen', 'Den Eintrag im Wochenplan ergänzen', 'Material-Position der Woche bearbeiten', 'Problem ansehen'],
   ln: ['Leistungsnachweis anfordern', 'Leistungsnachweis prüfen', 'Leistungsnachweise öffnen', 'Unterschrift einholen', 'Korrektur nachfassen', 'Nachweis anfordern', 'Nachweis klären', 'Nachweis prüfen', 'Offene Leistungsnachweise ansehen', 'Leistung abrechnen', 'RE-Haken (Rechnungsfreigabe) des Tages setzen'],
   unbest: ['Bestätigung nachfassen', 'Offene Bestätigungen öffnen', 'Bestätigungen öffnen'], bestaetigungen: ['Personalakte ansehen'], durchfuehrung: ['Durchführung feststellen', 'Ist-Zeiten bestätigen', 'Ist-Zeit korrigieren'],
@@ -29,11 +30,14 @@ const NACH_SCHIRM = {
   dokumente: ['Dokumente öffnen', 'Dokument prüfen', 'Neuen Nachweis hinterlegen', 'Nachweis ansehen', 'Dokumentfassung archivieren'], datencenter: ['Datei prüfen', 'Datei ansehen', 'Alle Dateien ansehen', 'Dokument einem Ziel zuordnen'], schulungen: ['Schulung eintragen'],
   projekte: ['Projekte öffnen', 'Projekt öffnen', 'Projekt ansehen', 'Im Projekt ansehen', 'Projektdaten ergänzen', 'Vertragswert eintragen', 'Baustelle einem Projekt zuordnen', 'Nachtrag für Mehrstunden erfassen', 'Nachtrag erfassen', 'Nachtrag einreichen', 'Nachtrag prüfen', 'Nachtrag genehmigen', 'Nachtrag überarbeiten', 'Nachtrag abrechnen'],
   finanzen: ['Finanzen öffnen', 'Rechnung im Rechnungsausgang öffnen'], statzuord: ['Manuell zuordnen', 'Vorschlag übernehmen'], defizit: ['Defizit ansehen und entscheiden'], rentab: ['Kosten der Baustelle öffnen'],
-  qmcockpit: ['QM-Übersicht öffnen'], abweichungen: ['Abweichung öffnen', 'Abweichung bewerten', 'Abweichung wieder öffnen', 'Ursachen festhalten', 'Maßnahme als erledigt melden', 'Wirksamkeit prüfen', 'Befund bearbeiten'], auditmappe: ['Audit-Mappe vorbereiten'], berichte: ['Tagesberichte ansehen', 'An den Tagesbericht erinnern'],
+  qmcockpit: ['QM-Übersicht öffnen'], abweichungen: ['Abweichung öffnen', 'Abweichung bewerten', 'Abweichung wieder öffnen', 'Ursachen festhalten', 'Maßnahme als erledigt melden', 'Wirksamkeit prüfen', 'Befund bearbeiten'], auditmappe: ['Audit-Mappe vorbereiten'],
   mein_zwilling: ['In „Mein Zwilling“ entscheiden', 'Nächster Schritt', 'Vom Netz gestarteten Schritt als erledigt melden'], stamm: ['Rechte setzen', 'Recht je Konto geben'], lage: ['In „Abläufe“ klären', 'Lage öffnen', 'An der Stelle öffnen'],
 }
 const VON_NAME = new Map(Object.entries(NACH_SCHIRM).flatMap(([v, l]) => l.map((n) => [n, v])))
 export const NAMEN = Object.freeze([...VON_NAME.keys()])
+
+/** Hier gilt die Tabelle auch gegen die Adresse des Modells: Es nennt „Berichte“, wo die Tagesberichte nicht stehen („… stehen unter Digitaler Zwilling“). */
+export const TABELLE_ZUERST = new Set(['An den Tagesbericht erinnern', 'Tagesberichte ansehen'])
 
 /** Der Bildschirm eines Gebäudes, zuletzt der einer Art. „lage“ öffnet jedes Profil. */
 const HAUS = { einsatzleitung: 'plan', wochenplan: 'plan', baustelle: 'plan', teamleiter: 'plan', mitarbeiter: 'bestaetigungen', sakra: 'plan', berichte: 'ln', projektmanager: 'projekte', projekte: 'projekte', antraege: 'antr', fuhrpark: 'fzliste', fahrgemeinschaft: 'fahrgemeinschaft', kraftstoff: 'fuel', unterkunft: 'unterkunft', material: 'material', verwaltung: 'dokumente', qm: 'qmcockpit', kommunikation: 'showroom', finanzen: 'finanzen', statistiker: 'finanzen', chefin: 'lage', signale: 'lage', administrator: 'diagnose', zwilling: 'mein_zwilling' }

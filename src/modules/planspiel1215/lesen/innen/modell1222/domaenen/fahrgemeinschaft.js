@@ -16,6 +16,7 @@ import {
 import { mitBestand } from "./_bestandW2.js";
 import { gebaeude, raum } from "./_gebaeudeW2.js";
 import { lesenInnenFahrgemeinschaft } from "../../fahrgemeinschaft.js";
+import { schichtZeit, uhrVon } from "../schichtZeit1223.js";
 import { fahrtRegel, FG_ZAEHLT, ohneDoppel } from "../fahrtRegel1223.js";
 
 export const DOMAENE = "fahrgemeinschaft";
@@ -215,7 +216,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     for (const s of S) if (tagAus(s.datum) === t && txt(s.ma) && s.abwesend !== true && (txt(s.baustelle) || txt(s.baustelleName))) { const k = `${txt(s.baustelle) || txt(s.baustelleName)}|${s.kasten == null ? "" : s.kasten}`; je.set(k, [...(je.get(k) || []), s]); }
     for (const sch of je.values()) {
       const bid = txt(sch[0].baustelle), wo = bid || txt(sch[0].baustelleName), mehrere = [...je.values()].filter((l) => (txt(l[0].baustelle) || txt(l[0].baustelleName)) === wo).length > 1, eigen = mehrere ? `:${sch[0].kasten}` : "";
-      const alle = [...new Set(sch.map((s) => txt(s.ma)))], offen = alle.filter((m) => fahrtVon(m, t) !== "fahrt"), selbstFahrt = offen.filter((m) => fahrtVon(m, t) === "auto"), ohne = offen.filter((m) => !selbstFahrt.includes(m));
+      const alle = [...new Set(sch.map((s) => txt(s.ma)))], fahrt = (m) => fahrtVon(m, t, { vorbei: schichtZeit({ datum: t, von: sch[0].von, bis: sch[0].bis, heute: tag, uhr: tag ? uhrVon(tag) : null }).vorbei, baustelle: sch[0].baustelleName || sch[0].baustelle }), offen = alle.filter((m) => fahrt(m) !== "fahrt"), selbstFahrt = offen.filter((m) => fahrt(m) === "auto"), ohne = offen.filter((m) => !selbstFahrt.includes(m));
       const name = `${txt(sch[0].baustelleName) || "Baustelle"}${mehrere && txt(sch[0].von) ? `, ${txt(sch[0].von)} Uhr` : ""}`, wer = (m) => P.name(m) || "eine Person", stunden = (l) => { const h = stundenSumme(sch.filter((s) => l.includes(txt(s.ma)))); if (h == null) ohneStunden = true; return h; };
       if (selbstFahrt.length) {
         const zeilen = selbstFahrt.map((m) => {

@@ -4,23 +4,24 @@
 //  confirme la Krankmeldung. La direction a la ville ouverte et ne touche à rien. Entre eux : la base inventée et la sonnette du serveur
 //  (app_state_signal, la clé seule), portée à toutes les sessions ouvertes dès que le déclencheur l'écrit.
 //  Chaque pas dit où part le temps : envoi (doigt → base) · Klingel + regroupement · passage des Teile · dessin de la page.
-//    BANK_TMP=<d> node scripts/planspiel-direkt-dokumente-1223/klicks.mjs --dist <dist> --karte <tsv> [--breiten 1440,390] [--bilder <d>]
+//    BANK_TMP=<d> node scripts/planspiel-direkt-dokumente-1223/klicks.mjs --dist <dist> --karte <tsv> [--breiten 1440,390] [--weg annehmen|ablehnen] [--bilder <d>]
+//  `--weg ablehnen` : les deux refus. Beleg refusé avec son motif, la personne le lit sur son téléphone et en envoie un autre ; Krankmeldung refusée.
 // ============================================================
 import fs from "node:fs"; import path from "node:path";
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 let rot = 0; const ok = (n, w, m = "") => { if (!w) rot++; console.log(w ? "ok  " : "ROT ", n, typeof m === "string" ? m : JSON.stringify(m).slice(0, 500)); };
-const MA = "enno-sandmark", NAME = "Enno Sandmark", iso = (t) => { const d = new Date(Date.now() + t * 864e5); return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(d); };
+const NEIN = arg("weg", "annehmen") === "ablehnen", MA = "enno-sandmark", NAME = "Enno Sandmark", iso = (t) => { const d = new Date(Date.now() + t * 864e5); return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(d); };
 
 for (const breite of arg("breiten", "1440,390").split(",").map(Number)) {
-  const bank = await bankStarten({ karte: arg("karte"), dist: arg("dist"), an: ["planspiel:fassung_direkt_1223", "planspiel:innen_modell_1222", "planspiel:plan_konzept_1222"] }), { db } = bank, sitz = new Set();
+  const bank = await bankStarten({ karte: arg("karte"), dist: arg("dist"), an: ["planspiel:fassung_1223", "planspiel:fassung_direkt_1223", "planspiel:innen_modell_1222", "planspiel:plan_konzept_1222"] }), { db } = bank, sitz = new Set();
   // départ : la Tankanfrage acceptée dont le Beleg manque est celle de la personne qui a un compte
   const v = (await db.query("select value from public.app_state where key='state:fuelreq'")).rows[0].value, f = typeof v === "string" ? JSON.parse(v) : v, a0 = f.anfragen.find((x) => x.id === "pa-kf-3"); Object.assign(a0, { maId: MA, name: NAME }); for (const t of f.transaktionen) if (t.anfrageId === "pa-kf-3" && t.maId) t.maId = MA; for (const b of f.belege) if (b.transaktionId === "pa-kt-3") { b.maId = MA; if (b.name) b.name = NAME; } await db.query("update public.app_state set value=$1, version=version+1 where key='state:fuelreq'", [JSON.stringify(f)]);
   // la sonnette du serveur, sans arrêt
   const lies = async () => new Map((await db.query("select key, version from public.app_state_signal")).rows.map((r) => [r.key, String(r.version)])); let alt = await lies(), lauf = true; const klingeln = [];
   const pumpe = (async () => { while (lauf) { const n = await lies(), k = [...n].filter(([q, z]) => alt.get(q) !== z).map(([q]) => q); alt = n; if (k.length) { klingeln.push({ t: Date.now(), k }); for (const s of sitz) for (const q of k) try { s.klingel(q); } catch { /* fermée */ } } await new Promise((r) => setTimeout(r, 100)); } })();
   const auf = async (o) => { const s = await bank.sitzung({ planspiel: false, ...o }); sitz.add(s); await s.ruhig(15000); return s; }, zu = async (s) => { sitz.delete(s); await s.zu(); };
-  const bild = async (s, n) => { if (arg("bilder")) { fs.mkdirSync(arg("bilder"), { recursive: true }); await s.page.screenshot({ path: path.join(arg("bilder"), `klick-${breite}-${n}.png`) }); } };
+  const bild = async (s, n) => { if (arg("bilder")) { fs.mkdirSync(arg("bilder"), { recursive: true }); await s.page.screenshot({ path: path.join(arg("bilder"), `klick-${NEIN ? "nein-" : ""}${breite}-${n}.png`) }); } };
 
   const s = await auf({ drole: "chefin", breite }), p = s.page, F = []; p.on("pageerror", (e) => F.push(e.message.slice(0, 160)));
   await s.geh("/mein_zwilling"); const K = '[data-geste="planspiel-reiter-planspiel"]'; await p.waitForSelector(K, { timeout: 60000 }); await s.ruhig(6000); await p.mouse.click(2, 2); await p.waitForTimeout(6000);
@@ -61,21 +62,27 @@ for (const breite of arg("breiten", "1440,390").split(",").map(Number)) {
   const knopf = (q, n) => q.getByRole("button", { name: n }).filter({ visible: true }).first();
 
   const belegNeu = (q) => { const n = ZUSATZ.dok.neu.find((x) => /eleg/.test(x.t) && !q.dok.includes(x.z + x.t)); return n && { satz: n.t, haus: HAUS[n.h].n, frei: n.f.map((x) => x[0]), wartet: n.w.map((x) => x[0]) }; };
-  await schritt("1", "Handy schickt den Tankbeleg", async () => {
-    await tipp(h.locator('[data-anker="ma-tab-tank"]')); await tel.ruhig(8000); await tipp(h.getByText(/Tankbeleg fehlt noch/).filter({ visible: true }).first()); await bild(tel, "1-handy-leer"); await tipp(knopf(h, /^\W*Beleg senden/)); await h.waitForTimeout(800);
-    await h.locator('[role=dialog] input[type=file], input[type=file][accept*="pdf"]').first().setInputFiles(DATEI); await h.waitForTimeout(2500); await h.getByPlaceholder("z. B. 84 210").fill("84210"); await h.getByPlaceholder("0,00").first().fill("1,00"); await bild(tel, "1-handy");
+  const belegSenden = (nr) => async () => {
+    await tipp(h.locator('[data-anker="ma-tab-tank"]')); await tel.ruhig(8000); await tipp(h.getByText(/Tankbeleg fehlt noch|Beleg abgelehnt/).filter({ visible: true }).first()); await bild(tel, nr + "-handy-leer"); await tipp(knopf(h, /^\W*Beleg senden/)); await h.waitForTimeout(800);
+    await h.locator('[role=dialog] input[type=file], input[type=file][accept*="pdf"]').first().setInputFiles(DATEI); await h.waitForTimeout(2500); await h.getByPlaceholder("z. B. 84 210").fill("84210"); await h.getByPlaceholder("0,00").first().fill("1,00"); await bild(tel, nr + "-handy");
     const k = h.getByRole("button", { name: /Beleg senden/ }).filter({ visible: true }).last(), t = Date.now(); await k.tap(); return t;
-  }, /fuelreq/, belegNeu);
+  };
+  await schritt("1", "Handy schickt den Tankbeleg", belegSenden("1"), /fuelreq/, belegNeu);
   await bild(tel, "1-handy-danach");
 
   const kf = await auf({ drole: "kraftstoff", breite: 1440 }), q = kf.page; await kf.geh("/fuel"); await kf.ruhig(8000);
   // der Bildschirm zeigt die Vorschau über allem: erst schließen, dann entscheiden
   const vorschauZu = async (x) => { await x.waitForTimeout(2500); const z = x.getByRole("button", { name: /^(×|✕|Schließen)/ }).filter({ visible: true }).last(); if (await z.count()) await z.click(); await x.waitForTimeout(500); };
-  await schritt("2", "Büro prüft den Tankbeleg und schließt ihn ab", async () => {
+  if (NEIN) await schritt("2", "Büro lehnt den Tankbeleg ab", async () => {
+    await q.getByText("→ Belege & Konten").first().click(); await kf.ruhig(6000); const karte = q.locator('[data-anker="kraftstoff.teilbelege-pruefung"], [data-anker="kraftstoff.beleg-pruefung"]').first(); await karte.scrollIntoViewIfNeeded({ timeout: 15000 }); await karte.getByText(/Öffnen 1/).or(karte.getByText(/^📎? ?Beleg 1$/)).first().click(); await vorschauZu(q);
+    await karte.locator('[data-anker="kraftstoff.beleg-ablehnen"]').click({ timeout: 15000 }); await q.locator("input[name=kba-grund]").first().check(); await q.locator("#kba-kommentar").fill("Übung: das Foto ist nicht lesbar"); await bild(kf, "2-buero"); const k = q.locator('[data-anker="kraftstoff.beleg-ablehnen-bestaetigen"]'), t = Date.now(); await k.click(); return t;
+  }, /fuelreq/, belegNeu);
+  else await schritt("2", "Büro prüft den Tankbeleg und schließt ihn ab", async () => {
     await q.getByText("→ Belege & Konten").first().click(); await kf.ruhig(6000); const karte = q.locator('[data-anker="kraftstoff.teilbelege-pruefung"], [data-anker="kraftstoff.beleg-pruefung"]').first(); await karte.scrollIntoViewIfNeeded({ timeout: 15000 }); await bild(kf, "2-buero"); await karte.getByText(/Öffnen 1/).or(karte.getByText(/^📎? ?Beleg 1$/)).first().click(); await vorschauZu(q);
     let t = Date.now(); await karte.getByRole("button", { name: /^\W*(Prüfen|Eingabe behalten)/ }).first().click({ timeout: 15000 }); await kf.ruhig(6000); await bild(kf, "2-buero-geprueft"); const ab = karte.locator('[data-anker="kraftstoff.beleg-abschliessen"]'); if ((await ab.count()) && await ab.isEnabled({ timeout: 1000 }).catch(() => false)) { t = Date.now(); await ab.click({ timeout: 15000 }); }   /* gleich hoch wie freigegeben: er schließt von selbst */ return t;
   }, /fuelreq/, (q) => { const n = ZUSATZ.dok.neu.find((x) => /eleg/.test(x.t) && !q.dok.includes(x.z + x.t) && x.f.length); return n && { satz: n.t, haus: HAUS[n.h].n, frei: n.f.map((x) => x[0]), wartet: n.w.map((x) => x[0]) }; });
   await bild(kf, "2-buero-danach"); await zu(kf);
+  if (NEIN) { await tel.ruhig(8000); await h.waitForTimeout(2500); await h.keyboard.press("Escape"); await tipp(h.locator('[data-anker="ma-tab-tank"]')); await h.waitForTimeout(1500); await bild(tel, "2-handy-abgelehnt"); const w = await h.evaluate(() => document.body.innerText.replace(/\s+/g, " ")); ok("2 das Handy zeigt die Ablehnung", /abgelehnt/i.test(w), (w.match(/.{60}abgelehnt.{120}/i) || [w.slice(0, 200)])[0]); await schritt("2b", "Handy schickt einen neuen Tankbeleg", belegSenden("2b"), /fuelreq/, belegNeu); }
 
   await schritt("3", "Handy schickt die Krankmeldung", async () => {
     await h.keyboard.press("Escape"); await tipp(h.locator('[data-anker="ma-tab-heute"]')); await tel.ruhig(8000); await tipp(h.getByText(/Verhinderung melden/).filter({ visible: true }).first()); await tel.ruhig(8000); await tipp(knopf(h, /Krankmeldung/));
@@ -84,10 +91,14 @@ for (const breite of arg("breiten", "1440,390").split(",").map(Number)) {
   await bild(tel, "3-handy-danach");
 
   const el = await auf({ drole: "einsatzleiter", breite: 1440 }), b = el.page; await el.geh("/antr"); await el.ruhig(8000);
-  await schritt("4", "Einsatzleitung bestätigt die Krankmeldung", async () => {
+  if (NEIN) await schritt("4", "Einsatzleitung lehnt die Krankmeldung ab", async () => {
+    const zeile = b.locator("div,li,article").filter({ hasText: NAME }).filter({ hasText: /Krankmeldung/ }).filter({ has: b.getByRole("button", { name: /^\W*Bestätigen/ }) }).last(); await b.getByText(/AU-Bescheinigung herunterladen/).first().click(); await vorschauZu(b);
+    await zeile.getByRole("button", { name: /^Ablehnen/ }).first().click({ timeout: 15000 }); await b.waitForTimeout(700); const d = b.getByRole("dialog").last(); await d.locator("textarea").first().fill("Übung: Zeitraum bitte klären"); await bild(el, "4-buero"); const k = d.getByRole("button", { name: /^Ablehnen/ }).last(), t = Date.now(); await k.click({ timeout: 15000 }); return t;
+  }, /antraege/, (q) => { const l = OBJ.filter((o) => /Abwesenheit/.test(o.n) && o.n.includes(q.name)), V = new Set(q.V), neu = l.filter((o) => !V.has(JSON.stringify(o))); return neu.length || !l.length ? { offen: l.map((o) => [o.n, o.z, o.g, o.b.map((x) => x[0])]), abwesendInSchichten: OBJ.filter((o) => o.a === "schicht" && o.g.includes(q.name) && /abwesend/i.test(o.g)).length } : null; });
+  else await schritt("4", "Einsatzleitung bestätigt die Krankmeldung", async () => {
     const k = b.locator("div,li,article").filter({ hasText: NAME }).filter({ hasText: /Krankmeldung/ }).filter({ has: b.getByRole("button", { name: /^\W*Bestätigen/ }) }).last().getByRole("button", { name: /^\W*Bestätigen/ }).first(); await k.scrollIntoViewIfNeeded(); await b.getByText(/AU-Bescheinigung herunterladen/).first().click(); await vorschauZu(b); await bild(el, "4-buero"); let t = Date.now(); await k.click({ timeout: 15000 }); await b.waitForTimeout(700); const ja = knopf(b, /^Ja,/); if (await ja.count()) { t = Date.now(); await ja.click(); } return t;
   }, /antraege/, (q) => { const V = new Set(q.V), l = OBJ.filter((o) => o.a === "schicht" && o.g.includes(q.name) && !V.has(JSON.stringify(o))); return l.length ? { schichten: l.length, erste: [l[0].n, l[0].u, l[0].g, l[0].k] } : null; });
-  await bild(el, "4-buero-danach");
+  await bild(el, "4-buero-danach"); if (NEIN) { await h.waitForTimeout(2500); await bild(tel, "4-handy-danach"); }
   if (process.argv.includes("--einzeln")) {   // jede Klingel allein, nur die Stadt offen: was liest sie neu, was rechnet der Bildschirm, was braucht die Datenbank
     for (const x of [...sitz]) if (x !== s) await zu(x); await s.ruhig(15000); await p.waitForTimeout(12000); const cdp = await s.ctx.newCDPSession(p); await cdp.send("Performance.enable"); const mess = async () => Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map((x) => [x.name, x.value]));
     for (const key of ["state:notifv2", "state:dokumentregister", "state:fuelreq", "state:antraege", "state:msgs", "state:ist", "state:notifv2"]) {

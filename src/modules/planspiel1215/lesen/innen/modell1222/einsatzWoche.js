@@ -126,7 +126,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
   const voies = new Map(), schichten = [];
   const jeKastenTag = new Map();
   for (const e of liste(q.einsaetze)) { const k = `${e.kasten}-${e.tag}`; if (!jeKastenTag.has(k)) jeKastenTag.set(k, []); jeKastenTag.get(k).push(e); }
-  const fahrten = [...liste(FG).map((f) => ({ f, vorschlag: false })), ...liste(VS).map((f) => ({ f, vorschlag: true }))].filter(({ f }) => g.tage.includes(isoTag(f.datum)) && !/abgelehnt|beendet/i.test(txt(f.status)));
+  const fahrten = [...liste(FG).map((f) => ({ f, vorschlag: false })), ...liste(VS).map((f) => ({ f, vorschlag: true }))].filter(({ f }) => g.tage.includes(isoTag(f.datum)) && !/abgelehnt/i.test(txt(f.status)));   // « Beendet » se juge à la Schicht, plus bas
 
   liste(woche && woche.blocks).forEach((b, bi) => {
     if (!istObj(b)) return;
@@ -168,6 +168,8 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
       }
       for (const { f, vorschlag } of fahrten) {
         if (isoTag(f.datum) !== datum) continue;
+        // terminée après une Schicht passée : le trajet reste dans l'histoire (comme FG_ALS_FAHRT_STATUS) ; terminée avant : plus personne ne roule
+        if (/beendet/i.test(txt(f.status)) && (vorschlag || !zeit.vorbei)) continue;
         const mit = [txt(f.fahrer && f.fahrer.maId) || txt(f.fahrerId), ...liste(f.mitfahrer).map((x) => txt(x && x.maId))].filter(Boolean);
         if (norm(f.baustelle) !== bk || !leute.some((l) => l.maId && mit.includes(l.maId))) continue;
         s.fahrt.push({ offen: vorschlag || /vorschlag|änderung|problem/i.test(txt(f.status)), personen: mit.length });
@@ -288,7 +290,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
     const F = s.fahrzeuge.map((x) => fahrzeuge.get(x.slice(9)));
     const sperre = F.find((f) => (f.befunde || []).some((b) => b.schwere === "blockiert"));
     const imBett = s.leute.filter((l) => l.maId && bettAm.has(`${l.maId}|${s.datum}`)).length;
-    const nichtDa = s.leute.filter((l) => l.maId && !l.abwesend), ohneF = nichtDa.filter((l) => !fahrtVon(l.maId, s.datum)), autoF = nichtDa.filter((l) => fahrtVon(l.maId, s.datum) === "auto").length, zuN = s.leute.filter((l) => l.gilt === "ungueltig" && !l.abwesend).length, unklarN = s.leute.some((l) => l.gilt === "unklar"), matZu = s.matStand.filter((m) => m.offen);
+    const nichtDa = s.leute.filter((l) => l.maId && !l.abwesend), fahrt = (l) => fahrtVon(l.maId, s.datum, { vorbei: s.vergangen, baustelle: s.titel }), ohneF = nichtDa.filter((l) => !fahrt(l)), autoF = nichtDa.filter((l) => fahrt(l) === "auto").length, zuN = s.leute.filter((l) => l.gilt === "ungueltig" && !l.abwesend).length, unklarN = s.leute.some((l) => l.gilt === "unklar"), matZu = s.matStand.filter((m) => m.offen);
     const lager = liste(s.material).filter((x) => txt(x.artikel)).length, matN = liste(s.material).length;
     const tankOffen = liste(s.tank).filter((x) => /offen|eingereicht|angefragt|neu/i.test(txt(x.status))).length;
     const x = [
@@ -300,7 +302,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
       ["unterkunft", "Unterkunft", "unterkunft", ...(!UN ? ["ng", NG] : !n ? niemand : imBett === n ? ["ja", `${zahlWort(imBett, "Bett", "Betten")} belegt`] : imBett ? ["kein", `${imBett} von ${n} mit Bett`] : ["kein", "keine Unterkunft eingetragen"])],
       ["material", "Material", "material", ...(matZu.length && !s.vergangen ? ["offen", `${matZu.map((m) => `${m.name} (${m.status})`).join(", ")}`] : s.material == null ? ["ng", NG] : !matN ? ["kein", "kein Material eingetragen"] : lager === matN ? ["ja", `${zahlWort(matN, "Artikel", "Artikel")} aus dem Lager`] : ["offen", `${matN - lager} von ${matN} ohne Lagerartikel`])],
       ["kraftstoff", "Kraftstoff", "kraftstoff", ...(s.tank == null ? ["ng", NG] : tankOffen ? ["offen", zahlWort(tankOffen, "Tankanfrage offen", "Tankanfragen offen")] : liste(s.tank).length ? ["ja", "Tankanfrage beantwortet"] : ["kein", "keine Tankanfrage"])],
-      ["system", "System", "master", ...(typeof q.diagnose !== "number" ? ["ng", `${NG}: das sehen nur Geschäftsführung und Administrator`] : q.diagnose ? ["offen", zahlWort(q.diagnose, "wiederholter Fehler in 14 Tagen", "wiederholte Fehler in 14 Tagen")] : ["ja", "keine wiederholten Fehler in 14 Tagen"])],
+      ["system", "System", "master", ...(typeof q.diagnose !== "number" ? ["ng", profil === "chefin" || profil === "master" ? NG : `${NG}: das sehen nur Geschäftsführung und Administrator`] : q.diagnose ? ["offen", zahlWort(q.diagnose, "wiederholter Fehler in 14 Tagen", "wiederholte Fehler in 14 Tagen")] : ["ja", "keine wiederholten Fehler in 14 Tagen"])],
     ];
     return x.map((r) => c(...r));
   }

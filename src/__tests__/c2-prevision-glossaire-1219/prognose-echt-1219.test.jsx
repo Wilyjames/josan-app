@@ -150,10 +150,13 @@ describe("I166b · personne n'importe ; graphe d'import sans paie", () => {
     const HOTE = "src/modules/v2/ansicht/zeit/V2ZeitBand.jsx";   // V2-RACCORD I166b (69f71ea64d) ; AUS = octet prouvé par prognose-host-1219
     // 21.12 (C2-ROUGES-SUITE) : l'hôte du Planspiel ZeitOrtAnsicht1221.jsx, inscrit dans la liste fermée V2_HOSTS (v2/zeit/__tests__/
     // zeit.test.js, autorisation du Chef 21.12), charge la SEULE porte dazu.js ; zeitOrt1221.js ne fait que la citer en commentaire.
-    const PLANSPIEL = { "src/modules/planspiel1215/host/ZeitOrtAnsicht1221.jsx": ["../../v2/ansicht/prognose134/dazu.js"], "src/modules/planspiel1215/host/zeitOrt1221.js": [] };
+    const PLANSPIEL = { "src/modules/planspiel1215/host/ZeitOrtAnsicht1221.jsx": ["../../v2/ansicht/prognose134/dazu.js"], "src/modules/planspiel1215/host/zeitOrt1221.js": [],
+      // 23.12 (h96, le direct) : le Bauer « kom » note les prévisions gardées avec la même règle que l'app ; rien d'autre n'en est pris, l'écran reste derrière sa porte
+      "src/modules/planspielFassung/direkt/bauer/kom.js": ["../../../v2/ansicht/prognose134/prognoseEcht.js"] };
+    expect(fs.readFileSync(path.join(process.cwd(), "src/modules/planspielFassung/direkt/bauer/kom.js"), "utf8")).toContain("import { prognosenBewerten } from ");
     for (const [f, nur] of Object.entries(PLANSPIEL)) {
       const t = fs.readFileSync(path.join(process.cwd(), f), "utf8");
-      expect([...t.matchAll(/(?:from\s*|import\(\s*)"([^"]*prognose134[^"]*)"/g)].map((m) => m[1]), f).toEqual(nur);
+      expect([...t.matchAll(/(?:from\s*|import\(\s*)["']([^"']*prognose134[^"']*)["']/g)].map((m) => m[1]), f).toEqual(nur);
     }
     const fremde = importeure.filter((f) => !/\/prognose134\//.test(f) && f !== HOTE && !Object.hasOwn(PLANSPIEL, f));
     expect(fremde, fremde.join()).toEqual([]);
