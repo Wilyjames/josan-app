@@ -6,7 +6,8 @@
 //  (AUS par défaut) : sans "an", ce composant rend null AVANT tout hook de
 //  lecture — aucune requête de plus, l'écran d'aujourd'hui au bit près.
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
@@ -15,6 +16,8 @@ import { useGfZahlen } from "./GfCockpit.jsx";
 import { gfAbteilungsKontrolle, NICHT_GEMESSEN } from "../gfKontrolle.js";
 import { istUeberfaellig } from "../logic.js";
 import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js";
+import { gfSteuerungUntenAn } from "../gfSteuerungUnten.js";
+import { navSofortAn } from "../../../lib/navSofort1223.js";
 import { gfSteuerungZiel, gfAbteilungWerkzeuge, gfAbteilungSteuerungAn, GF_STEUERUNG_NK_GRUPPE } from "../gfAbteilungSteuerung.js";
 
 const AMPEL_IC = { rot: "🔴", gelb: "🟡", gruen: "🟢", "": "⚪" };
@@ -25,7 +28,33 @@ const zahl = (x) => (x == null ? tt(NICHT_GEMESSEN) : x);
 export default function GfAbteilungLeiste(p) {
   const ziel = gfSteuerungZiel(p.drole, p.view, p.nav, p.an || gfAbteilungSteuerungAn);
   if (!ziel) return null;
+  if (navSofortAn() && gfSteuerungUntenAn() && typeof IntersectionObserver === "function") return <GfAbteilungLeisteBeiSicht key={p.view} {...p} ziel={ziel} />;
   return <GfAbteilungLeisteInnen {...p} ziel={ziel} />;
+}
+
+/**
+ * Z4 23.12 · perf:nav_sofort_1223 — LA LEISTE EST TOUT EN BAS : ELLE SE CALCULE QUAND ON Y ARRIVE, PAS PENDANT LE CLIC DU MENU.
+ * Mesuré (processeur ×4) : ses nombres (l'année entière de l'entreprise) coûtaient 3,8 s à l'ouverture de « Koordination », avant le premier signe.
+ * D'ici là : son titre et « wird geladen », jamais un nombre. L'impression la calcule d'abord. Si la leiste est en tête (gf:abteilung_steuerung_unten_1122 AUS), rien ne change.
+ */
+function GfAbteilungLeisteBeiSicht(p) {
+  const [da, setDa] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (da || !ref.current) return undefined;
+    const io = new IntersectionObserver((l) => { if (l.some((e) => e.isIntersecting)) setDa(true); }, { rootMargin: "0% 0% 25% 0%" });
+    const uhr = setTimeout(() => ref.current && io.observe(ref.current), 60);   // après la première image de l'écran
+    const druck = () => flushSync(() => setDa(true));
+    window.addEventListener("beforeprint", druck);
+    return () => { clearTimeout(uhr); io.disconnect(); window.removeEventListener("beforeprint", druck); };
+  }, [da]);
+  if (da) return <GfAbteilungLeisteInnen {...p} />;
+  return (
+    <section ref={ref} className="sec kf-item" data-anker="t45-5.gf-abteilung-steuerung" data-gruppe={p.ziel.gruppe} aria-busy="true">
+      <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span><span className="sec-t">{tt("STEUERUNG")}</span></div>
+      <div className="sec-b"><div className="kf-item-z">{tt("Wird geladen …")}</div></div>
+    </section>
+  );
 }
 
 /** Ce que la leiste dit, sans lecture (bancs, et l'écran une fois les données en main). */
