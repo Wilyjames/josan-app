@@ -11,7 +11,7 @@ const ABLSPIEL = (() => {
   /* die Schritte in einer Form: { t Titel, c Profil, frist, ende, stufe, stand } */
   function lies(d) {
     const o = OBJ[d]; if (!o || !AB) return null; let i;
-    if (o.ab != null) { const q = AB.k[o.ab]; if (!q || q[6] || !q[2].length) return null; return { n: q[0], art: 'Ablauf aus dem Katalog', s: q[2].map(([t, c]) => ({ t, c })), folgt: q[3].filter(k => AB.k[k]), vor: AB.f.filter(x => x[1] === o.ab).map(x => x[0]), i: o.ab }; }
+    if (o.ab != null) { const q = AB.k[o.ab]; if (!q || q[6] || !q[2].length) return null; return { n: q[0], art: 'Ablauf aus der Liste der App', s: q[2].map(([t, c]) => ({ t, c })), folgt: q[3].filter(k => AB.k[k]), vor: AB.f.filter(x => x[1] === o.ab).map(x => x[0]), i: o.ab }; }
     if ((i = mod(d)) >= 0) { const q = AB.m[i]; return q[3].length ? { n: q[0], art: 'Ablauf über mehrere Personen', s: q[3].map(([t, c, frist, ende, stufe]) => ({ t, c, frist, ende, stufe })), folgt: null } : null; }
     if ((i = lauf(d)) >= 0) { const q = AB.l[i]; return q[7].length ? { n: o.n, art: 'Läuft gerade', s: q[7].map(([t, c, stand, frist]) => ({ t, c, stand, frist })), folgt: null, dran: q[6] } : null; }
     return null;
@@ -28,7 +28,7 @@ const ABLSPIEL = (() => {
     const A = lies(WAHL); if (!A) return null; Object.assign(S, { modus: 0, live: null, folgen: 0, auto: 0, einst: '', haus: '', nah: 0, merk: null, bezug: null });
     const l = []; let z = .4, von = null; const weg = (a, b) => (a && b && a.id !== b.id ? Wege.route(a, b) : null), dauer = r => (r ? Math.max(1.1, Math.min(3.2, r.ges / 420)) : .6);
     /* er kommt vom letzten Haus des Ablaufs, der ihn auslöst, wenn es genau einen gibt */
-    if (A.vor && A.vor.length === 1 && !AB.k[A.vor[0]][6]) { const s = AB.k[A.vor[0]][2].at(-1); if (s) von = ortVon(hausVon(s[1])); }
+    if (A.vor && A.vor.length === 1 && !AB.k[A.vor[0]][6]) { const s = AB.k[A.vor[0]][2].slice(-1)[0]; if (s) von = ortVon(hausVon(s[1])); }
     A.s.forEach((s, k) => {
       const h = hausVon(s.c), o = lohn(s) ? O['prof.lohn'] || ortVon(h) : ortVon(h), r = weg(von, o), d = dauer(r);
       l.push({ z: z + d, h: lohn(s) ? '' : h, t: lohn(s) ? 'Ein Schritt im Lohn' : s.t, s: `Schritt ${k + 1} von ${A.s.length} · ${lohn(s) ? 'Lohnbuchhaltung' : wer(s.c)}`, k, c: FARBE[s.stand] || C.mint, fig: s.c === 'zw' ? 'hand' : 'mensch', r, von: von ? von.id : o.id, nach: o.id, t0: z, t1: z + d, mehr: mehr(A, k) }); z += d; von = o;
@@ -42,7 +42,7 @@ const ABLSPIEL = (() => {
   /* rechte Tafel: unterwegs und am letzten Halt */
   function tafel() {
     const T = TR, A = T.A, n = A.s.length, x = T.l[Math.min(T.i, T.l.length - 1)], ende = x.k < 0 || T.fertig, F1 = A.folgt || [];
-    const folge = !ende ? '' : F1.length ? `<h3>Was danach startet</h3><div class="absp-f">${F1.map(k => { const q = AB.k[k], sg = signal(A.i, k), zu = q[6] || !q[2].length; return `<button ${zu ? 'disabled' : `data-do="ablW:${k}"`}>${ico(zu ? 'lock' : 'play')}<span>${q[0]}<small>${q[6] ? 'Lohn bleibt geschlossen' : (sg ? 'Signal: ' + sg + ' · ' : '') + zahl(q[2].length, 'Schritt', 'Schritte') + ', zuerst ' + wer(erster(k))}</small></span></button>`; }).join('')}</div>` : `<p>${A.folgt ? 'Im Katalog steht kein Ablauf, der danach startet.' : 'Was danach startet, steht hier nicht in den Daten.'}</p>`;
+    const folge = !ende ? '' : F1.length ? `<h3>Was danach startet</h3><div class="absp-f">${F1.map(k => { const q = AB.k[k], sg = signal(A.i, k), zu = q[6] || !q[2].length; return `<button ${zu ? 'disabled' : `data-do="ablW:${k}"`}>${ico(zu ? 'lock' : 'play')}<span>${q[0]}<small>${q[6] ? 'Lohn bleibt geschlossen' : (sg ? 'Signal: ' + sg + ' · ' : '') + zahl(q[2].length, 'Schritt', 'Schritte') + ', zuerst ' + wer(erster(k))}</small></span></button>`; }).join('')}</div>` : `<p>${A.folgt ? 'Danach startet kein weiterer Ablauf.' : 'Was danach startet, steht hier nicht in den Daten.'}</p>`;
     return teil(`<div class="split">${chip(A.art, C.lila)}<small>${ende ? 'Ende' : `Schritt ${x.k + 1} von ${n}`}</small></div><h2>${A.n}</h2><p>${ende ? 'Alle Schritte sind gezeigt.' : `${x.t}. Dran: ${lohn(A.s[x.k]) ? 'Lohnbuchhaltung' : wer(A.s[x.k].c)}.`}</p><p class="kleinp">Nur gezeigt. Es wird nichts gestartet und nichts gespeichert.</p>`)
       + (folge ? teil(folge, 'eng') : '') + teil('<h3 style="margin-bottom:8px">Die Schritte</h3><div class="rundl">' + A.s.map((s, k) => `<button class="${T.i > k ? 'war' : T.i === k ? 'an' : ''}" data-do="ablH:${k}"><span class="nrb">${k + 1}</span><span>${lohn(s) ? 'Ein Schritt im Lohn' : s.t}<small>${[lohn(s) ? 'Lohnbuchhaltung' : wer(s.c), s.frist && 'Frist ' + s.frist, s.stand && (WORT[s.stand] || s.stand)].filter(Boolean).join(' · ')}</small></span>${T.i > k ? ico('check') : ''}</button>`).join('') + '</div>', 'eng')
       + `<div class="tun">${ende ? kn('tourEnde', 'Fertig', 'check') + `<div class="paar">${kn('tourZur', 'Einen Schritt zurück', 'prev', 'neben')}${kn('tourNeu', 'Noch einmal', 'undo', 'neben')}</div>` : kn('tourVor', 'Weiter zum nächsten Schritt', 'next') + `<div class="paar">${tourKnopf2()}${kn('tourEnde', 'Beenden', 'close', 'neben')}</div>`}</div>`;

@@ -124,7 +124,7 @@ const ZAHLEN = (() => {
   };
   ACT.zahlT = () => { const t = $('tafel'); t.scrollTo({ top: 0, behavior: S.ruhig ? 'auto' : 'smooth' }); if (t.getBoundingClientRect().top > innerHeight * .7) t.scrollIntoView({ block: 'start', behavior: S.ruhig ? 'auto' : 'smooth' }); t.classList.remove('schau'); void t.offsetWidth; t.classList.add('schau'); };
   /* Ein Tag der Woche zeigt alle seine Schichten: zuerst die in Gefahr, dann die anderen */
-  const tagVon = v => { const [j, m, t] = v.split('-'), de = `${t}.${m}.${j}`, rot = new Set(KLAR.gefahr().filter(q => q.tag === v).map(q => q.d)); return { rot, l: [...new Set(Object.values(ZUSATZ.kern.eo || {}))].filter(d => OBJ[d] && OBJ[d].a === 'schicht' && String(OBJ[d].f || '').startsWith(de) && !rot.has(d)) }; };
+  const tagVon = v => { const [j, m, t] = v.split('-'), de = `${t}.${m}.${j}`, rot = new Set(KLAR.gefahr().filter(q => q.tag === v).map(q => q.d)); return { rot, l: [...new Set(Object.values(ZUSATZ.kern.eo || {}))].filter(d => OBJ[d] && OBJ[d].a === 'schicht' && String(OBJ[d].f || OBJ[d].u || '').includes(de) && !rot.has(d)) }; };
   /* Eine abgelehnte Schicht steht nicht mehr im Plan, muss aber besetzt werden: Sie zählt an ihrem Tag mit („7, davon 2 rot“ waren acht Schichten). */
   const woche0 = KLAR.woche; let WO7 = null; KLAR.woche = () => { const w = woche0(); if (!WO7 || WO7.w !== w) WO7 = { w, l: w.map(q => { const t = tagVon(q.tag); return { ...q, n: Math.max(q.n, t.rot.size + t.l.length) }; }) }; return WO7.l; };
   const gefahr0 = ACT.gefahr; ACT.gefahr = (n, v, w, s) => {

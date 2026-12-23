@@ -10,6 +10,8 @@ Image avant/après à 360 : `docs/plan-1217/compte4/captures/ma-nachweise-1223/a
 **CSS :** 8 onglets à 320, 360, 390, 414, 768, 1024, 1440 et 1920 : 64 vues, aucune page trop large. Mesuré avant les deux derniers commits, qui touchent le document ouvert (remesuré aux huit largeurs) et un titre de la Übergabe.
 **Rapide ? :** à 360, processeur ×4, 8 Mbit/s et 60 ms, avant → après : Heute 0,6–1,7 → 0,7–1,8 s ; Plan 0,1–0,3 → 0,2–0,3 s ; Stunden 0,2–0,5 → 0,2–0,5 s ; Material 0,2–0,3 → 0,3–0,4 s ; Profil 0,6–0,7 → 0,6–0,7 s. Mesuré sur 4e23508e6b6, avant la fusion de la tête.
 
+**Réseau coupé :** joué à 360 sur `c4/ma-nachweise-1223b` @ ae3b92be617 (tête 1223b @ 5d6a295fe04 plus deux commits), appels au serveur vraiment coupés. Lignes 35 à 41.
+
 ## Écrans
 
 | # | Écran | Ouvert à 360 | Juste ? | Compréhensible ? | Rapide ? | Console | CSS sept largeurs | Défaut → correction | Preuve après | État |
@@ -53,5 +55,12 @@ Image avant/après à 360 : `docs/plan-1217/compte4/captures/ma-nachweise-1223/a
 | 32 | Jour futur | oui | aucun | 12:32 | FAIT |
 | 33 | Gestes à 1024 et 1440 | – | joués jusqu'au bout : Bautagebuch, Übergabe. Seulement ouverts : Schicht, Zeiten, feuille du jour, Nachmelden, Scan, Verlust, document, Unfall | aucune erreur | MANQUE : envoyer les autres à 1024 et 1440 |
 | 34 | Démarrage à froid | – | recharger la page prend 21 s au banc, avant comme après ; cause pas cherchée | – | MANQUE : mesurer sur un vrai serveur |
+| 35 | Sans réseau : signer un document | oui, après correction | la signature restait sur l'appareil tant qu'on n'ouvrait pas Heute (100 s d'attente sur le document : rien) → part toute seule de tous les écrans (ae3b92be617) | 3 s après le retour ; 6 s après réouverture sur Stunden | FAIT |
+| 36 | Sans réseau : LN photo | oui | aucun | arrivé au retour | FAIT |
+| 37 | Sans réseau : Bautagebuch | oui | aucun | arrivé au retour | FAIT |
+| 38 | Sans réseau : Unfall | oui | aucun | arrivé au retour | FAIT |
+| 39 | Sans réseau : Rückgabe avec photo | oui | « Bitte erneut zurückgeben » alors qu'elle part seule → « Nicht noch einmal zurückgeben » (ae3b92be617) | arrivé au retour | FAIT |
+| 40 | Sans réseau : signer une PSA, répondre à une Übergabe | non gardé, et c'est dit : « nicht gespeichert », « NICHT gesendet » | la bande du haut dit en même temps « Deine Eingaben werden gespeichert » | – | MANQUE : la bande contredit le message (MA-TELEFON) |
+| 41 | Sans réseau : Nachweis, Verlust, Zeiten, Nachmelden, Reklamieren | – | pas joué avec une vraie coupure | – | MANQUE |
 
-**Compte : 34 lignes, 31 FAIT, 3 MANQUE** (9, 33, 34).
+**Compte : 41 lignes, 36 FAIT, 5 MANQUE** (9, 33, 34, 40, 41).

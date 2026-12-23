@@ -4,6 +4,7 @@
 !wenn-welt.js
 !rechner.js
 ungelesen.js
+nur-lesen.js
 figuren.js
 haus.js
 wege.js
@@ -18,6 +19,7 @@ teile/a2-szene.js
 teile/a3-karte.js
 teile/a4-akteure.js
 teile/b0-teile.js
+rechte-planspiel.js
 teile/b1-kopf.js
 teile/b2-werte.js
 teile/b3-zeit.js
@@ -26,6 +28,7 @@ teile/b5-jetzt.js
 teile/b6-live.js
 teile/b7-folgen.js
 teile/b8-verlauf.js
+teile/b8k-tagwahl.js
 teile/b9-sim.js
 teile/b10-voraus.js
 teile/b11-einst.js
@@ -44,6 +47,11 @@ nehmen.js
 krise.js
 was-waere.js
 projekt-vor.js
+proben.js
+geld-ende.js
+zwei-wege.js
+handy.js
+fahrt-noch.js
 in-app.js
 einst-app.js
 stopp-app.js
@@ -53,6 +61,7 @@ legende-mehr.js
 josan.js
 uebung.js
 suche-mehr.js
+raum-lage.js
 teile/c1-haus.js
 teile/c2-malen.js
 teile/c3-bild.js
@@ -66,8 +75,12 @@ ablauf-spiel.js
 bezug.js
 dokumente.js
 gesten.js
+leiste.js
+zeit-neu.js
 vergangen.js
 faktdaten.js
+ding-sieben.js
+dingkarte.js
 teile/c6-legende.js
 teile/d1-fenster.js
 teile/d2-befehl.js
@@ -77,9 +90,15 @@ teile/d4-eingabe.js
 tasten.js
 uebergabe.js
 entschieden.js
+ueberblick.js
+liegt.js
+antwort-jetzt.js
 direkt-kern.js
 neuer-stand.js
 teile/e1-direkt.js
 weg.js
+haus-takt.js
 motoren-vorn.js
+empfang.js
+blatt.js
 ende.js

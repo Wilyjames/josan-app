@@ -10,7 +10,7 @@ const BETR = (() => {
   const W = Z.w, G = Z.gr, ZU = Z.zust, n0 = v => Number(v || 0).toLocaleString('de-DE'), esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const st = { offen: '' }, P = { app: 0 };   /* Probe: 0 = mit dem Standard der App rechnen · 1 = mit den Werten, die in der App stehen */
   const KERN = new Map(W.filter(w => w[8]).map(w => [w[8].k, w[8]]));
-  const darf = () => ['gf', 'ad'].includes(S.profil);
+  const darf = () => RECHTP.tief();
   const FARBE = ['mint', 'blau', 'rot', 'gelb', 'gelb', 'soft', 'lila'], MK = ['Standard', 'eigener Wert', 'kein Wert', 'auffällig', 'zwei Werte', 'Lohn', 'Annahme'];
   const anders = [...KERN.values()].filter(q => q.app != null && q.std != null && q.app !== q.std);   /* Werte, bei denen App und Standard verschieden sind */
   /* der Wert, mit dem die Motoren rechnen */
@@ -53,14 +53,14 @@ const BETR = (() => {
   /* ----- der Reiter „Betriebswerte“ ----- */
   function tab() {
     const z = zahlen(), max = Math.max(...z.je, 1), auff = W.filter(w => w[5] === 3), dop = W.filter(w => w[5] === 4), fehlt = W.filter(w => w[5] === 2);
-    let h = teil(`<h3>Betriebswerte · ${n0(z.n)}</h3><p>Damit rechnet und erinnert die App: Bett oder Fahrt, Tankgeld, Pausen, Fristen. Sie stehen nicht im Katalog des Zwillings. Jeder Wert steht hier neben dem Standard der App.</p>`
+    let h = teil(`<h3>Betriebswerte · ${n0(z.n)}</h3><p>Damit rechnet und erinnert die App: Bett oder Fahrt, Tankgeld, Pausen, Fristen. Jeder Wert steht hier neben dem Standard der App.</p>`
       + ZU.map((t, i) => (z.je[i] ? balken(t, z.je[i], max, FARBE[i]) : '')).join('')
       + `<p class="kleinp">Standard zuerst: ${n0(z.gleich)} von ${n0(z.n)} Werten stehen auf dem Standard der App. ${n0(z.lohn)} gehören zum Lohn und werden nur dort eingestellt.</p>`, 'eng');
     if (auff.length) h += teil(`<h3>Auffällig: bitte prüfen · ${n0(auff.length)}</h3><p>Diese Werte liegen weit über dem Standard der App. So, wie sie stehen, prüft die App nie ein Bett und warnt fast nie vor hohem Tankgeld.</p>` + von(w => w[5] === 3) + regel(), 'eng');
     if (dop.length) h += teil(`<h3>Zwei Stellen, zwei Werte · ${n0(dop.length)}</h3>` + von(w => w[5] === 4), 'eng');
     if (fehlt.length) h += teil(`<h3>Ohne Wert · ${n0(fehlt.length)}</h3><p>Dafür gibt es keinen Standard: Nur der Betrieb kennt den Wert. Bis dahin sagt die Rechnung „fehlt“ und setzt nie 0 € ein.</p>` + von(w => w[5] === 2), 'eng');
     h += G.map((g, gi) => { const n = W.filter(w => w[1] === gi).length; return teil(`<h3>${esc(g[1])} · ${n0(n)}</h3>${g[3] ? `<p>${esc(g[3])}</p>` : ''}` + von(w => w[1] === gi), 'eng'); }).join('');
-    h += teil(`<h3>Rechte · ${n0(z.rechte)} Zeilen</h3><p>Wer was sieht und schreibt, steht in diesen Tabellen der App. Sie gelten so, wie sie eingestellt sind.</p><div class="etab e2"><div class="eth"><span>Tabelle</span><span>Zeilen</span></div>${Z.rechte.map(r => `<div class="etr"><span>${esc(r[0])}</span><span>${n0(r[1])}</span></div>`).join('')}</div><p class="kleinp">${n0(z.technik)} weitere Werte der Datenbank sind Schalter der Entwicklung. Sie sind keine Betriebswerte.</p>`, 'eng');
+    h += teil(`<h3>Rechte · ${n0(z.rechte)} Zeilen</h3><p>Wer was sieht und schreibt, steht in diesen Listen der App. Sie gelten so, wie sie eingestellt sind.</p><div class="etab e2"><div class="eth"><span>Liste</span><span>Zeilen</span></div>${Z.rechte.map(r => `<div class="etr"><span>${esc(r[0])}</span><span>${n0(r[1])}</span></div>`).join('')}</div><p class="kleinp">${n0(z.technik)} weitere Werte schalten Funktionen der App ein oder aus. Sie ändern hier keine Regel.</p>`, 'eng');
     return h;
   }
   /* ----- kurz, für den Überblick ----- */

@@ -28,3 +28,98 @@ Fenêtre du compte 2, 23.12. Style : `seite/stil-zz2-menues.css`. Images d'avant
 
 ## Épreuve
 `node abnahme/test-28-menues.mjs <page>` : titre, croix, Esc, clic à côté, flèches, place sous le bouton, rien en travers, le doigt ferme.
+
+## Deuxième lot : chaque pièce dit ce qui s'y passe (INFO-STANDARD.md)
+`seite/raum-lage.js`. Le dessin n'a pas changé. Dans la pièce ouverte, une cause = une ligne : combien, quoi, ce qui arrive si personne ne fait rien, les heures en jeu, depuis quand ou jusqu'à quand, qui. Puis UN geste, sur la chose à faire d'abord. Toucher une ligne ne montre que ses choses. Une pièce sans souci le dit en une phrase, une réponse absente est dite (« Seit wann, ist nicht eingetragen »). Les pièces fermées portent leur cause principale. Choisir une pièce amène sa situation en haut du panneau.
+
+Preuve, dix pièces (données inventées), réponses présentes sur sept :
+| Pièce | Avant | Après | Ce qui manque encore |
+|---|---|---|---|
+| Einsatzleitung, Bedarf | 1 | 6 | la source |
+| Einsatzleitung, Bereitstellung | 1 | 6 | la source |
+| Wochenplan, Bestätigung | 1 | 6 | la source |
+| Wochenplan, Einsatz | 1 | 6 | la source |
+| Fuhrpark, Prüfen und verlängern | 1 | 6 | la source |
+| Anträge, Annahme | 1 | 6 | la source |
+| Kraftstoff, Tankbeleg fehlt | 1 | 6 | la source |
+| Kraftstoff, Tankbeleg prüfen | 1 | 6 | la source |
+| Unterkunft, Bewohnt | 1 | 5 | la source, la suite (dit « nicht eingetragen ») |
+| Mitarbeiter, Wartet auf eine Schicht | 1 | rien à faire, dit en une phrase | |
+
+Compté sur le texte de la pièce. « Avant » : seulement le nombre ; la phrase disait à quoi sert la pièce, et la cause se lisait chose par chose dans la liste.
+
+- Nombre = liste ouverte : contrôlé pour chaque cause de dix maisons (`test-28`).
+- Temps : la situation d'une maison se calcule en 2 ms environ.
+- Les phrases « si personne ne fait rien » (`FOLGE`) sont écrites à la main, une par cause : à relire par qui connaît le métier.
+- Les heures ne comptent que les Schichten, pour ne pas compter deux fois la même ; « mindestens » quand une durée manque.
+
+## Ebenen : plus rien d'important caché
+- « Die neun Motoren » est sorti : la bande de C2-MOTOREN-VORNE est toujours visible, 1 clic au lieu de 2.
+- « Andere Ansichten » n'existe plus. Deux groupes qui disent ce qu'ils sont : « Nachsehen », « Lernen und üben ».
+- Mitteilungen a sa cloche au-dessus de la carte (écran large) : 1 clic au lieu de 2.
+- « Alles finden » commence par les fonctions (Motoren, Mitteilungen, Wiedergabe, Organisation, Übung, Prüfen), trouvables par leur nom : 2 clics partout.
+
+Épreuves : test-28 64/64 et 71/71 et version en direct sur l'état final. Sur l'état juste avant les deux dernières retouches de texte : vertes à 1440 : test-08, 15, 16, 23, 25-stellen, 30 ; vertes à 390 : test-15, 16, 17. test-07 77/78 : « Je Bahnhof » dans la Vorschau, écrit par la rangée de fonctions de `motoren-vorn.js`, rouge aussi sans ce lot.
+
+Images : `menues-5-raeume.jpg`, `menues-6-raeume-telefon.jpg` (avant à gauche, après à droite), `menues-7-ebenen-suche.jpg`.
+
+## Pour SEITE : la ville disparaissait quand on ouvre le menu de gauche (1440)
+Ouvert, `#leiste` passe en `position:fixed` et sort de la grille ; la tête et `#flaeche` glissent alors dans sa colonne étroite. Le remède est de fixer leur place : `#rahmen.menue>header{grid-column:2;grid-row:1}` et `#rahmen.menue>#flaeche{grid-column:2;grid-row:2}`. Il est dans `stil-zz2-menues.css`, section 10. Si ta nouvelle barre reste dans la grille, enlève ces deux lignes. `leiste.js` est à toi, je n'y touche pas.
+
+## Troisième lot : la carte de chaque chose
+`seite/dingkarte.js`, `seite/stil-zz7-dingkarte.css`, épreuve `test-35-dingkarte.mjs`. Images : `karten-1-gross.jpg`, `karten-2-telefon.jpg` (avant à gauche, après à droite).
+
+La même Schicht existe dans plusieurs maisons, et chacune en sait un morceau. La carte les réunit. Elle dit dans l'ordre : une phrase sur maintenant ou la suite ; ce qui bloque, la suite si personne n'agit, qui et la Frist ; les lignes utiles ; les Handgriffe ; ce qui n'est pas lu, avec le geste pour le compléter ; la source. L'ancienne carte entière reste derrière « Alles dazu ».
+
+| Carte | Ce qu'elle dit maintenant | Pas encore dans la donnée |
+|---|---|---|
+| Person | maintenant, ensuite, Zusage, départ au plus tard, la semaine en sept cases, heures, véhicule, lit, Nachweise à voir, Anträge, Tankbelege | heures du contrat |
+| Baustelle | équipe d'aujourd'hui et de demain avec Zusage, places vides, prochain début, trajet, LN, Rechnung, Material, Projekt | point de rendez-vous et interlocuteur |
+| Schicht | qui, fonction, Zusage, départ au plus tard, véhicule, conditions qui manquent, LN | point de rendez-vous et interlocuteur, Unterkunft |
+| Fahrzeug | qui conduit, prochaine Fahrt, TÜV, Versicherung, Panne, Werkstatt | kilomètres, défauts notés |
+| Dokument, Beleg, Antrag, Bett, Projekt, LN | la personne, la Baustelle, la Schicht touchée, les dates, ce qui manque | fonction qui demande le papier ; station et détour ; raison du lit ; numéro d'attribution |
+
+Décisions :
+1. La carte ouverte passe **au-dessus** du résumé de la maison. Avant, à 1440, elle s'ouvrait hors de la vue.
+2. Toucher un nom ouvre sa carte, « Zurück zu … » ramène au même endroit (douze pas en mémoire).
+3. Les Nachweise d'une personne : Geschäftsführung, Administrator, Verwaltung, Einsatzleitung, QM. Les autres profils lisent « Dein Profil sieht sie nicht ». Cette liste est mon choix, à confirmer. Elle vaut pour l'affichage de la carte ; « ce que la page reçoit » se règle côté app.
+4. « Arbeitet gerade laut Plan » : la page connaît le plan, pas l'arrivée réelle.
+5. Les Meldungen, Abläufe et coûts sans personne ni Baustelle gardent leur ancienne carte.
+
+Contrôlé : toutes les cartes se construisent sans ligne vide ni lien mort ; Schichten et heures de la semaine égales à celles de l'app pour les 22 personnes qui en ont ; aller et retour ; moins de 5 ms par carte.
+
+## Champs demandés à C2-STUFE4 (par ordre d'utilité)
+1. Par Schicht, pas seulement par cas : `treffpunkt`, `kontakt` (nom seul, selon le droit).
+2. Par personne : heures du contrat par semaine ; par Schicht, sa Zusage (ja / nein / offen) quand il y a plusieurs personnes.
+3. Par Schicht : heure d'arrivée réelle (`ma_checkin_status`).
+4. Par Fahrzeug : dernier kilométrage avec sa date, défauts de la dernière remise.
+5. Par Nachweis : la fonction qui le demande. Par lit : la raison du besoin. Par Beleg : station, détour et raison. Par Projekt : numéro d'attribution et Maßnahme.
+
+## Quatrième lot : les sept réponses sur chaque carte
+`seite/ding-sieben.js` (neuf), `seite/dingkarte.js`, `seite/raum-lage.js`. Images : `karten-3-sieben.jpg` (huit sortes, avant en haut, après en bas), `karten-4-sieben-telefon.jpg`.
+
+Ordre de la carte : nom et état en un mot de couleur ; ce qui compte maintenant ; les sept réponses ; **un seul bouton plein**, le geste qui aide le plus et que ce profil peut ouvrir ; les liens ; le reste. Quand ce bouton est là, « Nächster Schritt » devient discret.
+
+Réponses par carte où quelque chose attend (données inventées, sans `lage`). « Avant » = la page poussée à 14:55.
+
+| Sorte | Cartes | Avant | Après | Ce qui reste dit « nicht eingetragen » |
+|---|---|---|---|---|
+| Person | 21 | 4,9 | 5,9 | Grund 21, Beginn und Frist 2 |
+| Fahrzeug | 15 | 4,7 | 5,7 | Grund 15, Beginn und Frist 4 |
+| Baustelle | 87 | 4,0 | 6,0 | Grund 86 |
+| Bett | 3 | 4,0 | 7,0 | |
+| Dokument | 101 | 4,8 | 6,8 | Beginn und Frist 11, Grund 9, Person 4 |
+| Material | 4 | 5,0 | 7,0 | |
+| Rechnung, Leistungsnachweis | 324 (249 avant, 75 coûts n'avaient pas la nouvelle carte) | 4,0 | 6,2 | Grund 140, Beginn und Frist 106, Wen 1 |
+| Projekt | 8 | 4,3 | 5,3 | Grund 8, Beginn und Frist 6 |
+
+Décisions :
+1. **Le Grund n'est jamais deviné.** Un second point ouvert de la même chose n'est pas la cause du premier. Sans cause lue, la carte dit « nicht eingetragen » ; toucher ce mot ouvre la feuille qui nomme qui peut l'écrire et les fenêtres de l'app.
+2. Si le cas a sa `lage`, c'est elle qui répond (was, wen, seit, bis, warum, folge, tun, wer, quelle, versucht, geste). Mes phrases FOLGE ne servent que sans elle. Même règle dans les pièces, où « Aus: … » dit maintenant la source.
+3. Si rien n'attend : une ligne « Hier wartet nichts, du musst nichts tun » tient lieu de Grund, Folge et Tun.
+4. Champs neufs déjà dessinés, visibles dès que la donnée arrive : `D1.inf` (`i` : le plan de la Schicht, `m` : ce que l'app sait encore, sous « Alles dazu »), `Vertragsstunden`, `Urlaub`, `PSA`, « Verlangt für … ». Le lien « /?ort=… » passe par le canal de l'app. Contrôlé avec des valeurs d'essai au format annoncé, pas encore avec une vraie livraison des deux branches.
+
+5. Ajouté à 15:30, pour C2-ANSCHLUSS-PLAN lot 3 et C2-ANSCHLUSS-MITTEL lot 2 : `vorort` est la première phrase de la carte (Schicht, Person), le plan descend d'une ligne ; `sipla_stand`, `kontrolle`, `fall`, `akte`, `note`, `worum`, `erledigt`, `geplant` ont leur ligne ; Fahrzeug : Kilometer, Mängel, Schlüssel, Vertrag, Beitrag, Verbrauch ; Tankbeleg : Tankstelle, Beleg, Tacho, Umweg, Sonderfahrt, Buchhaltung. Les identifiants des `bedingungen` n'arrivent pas dans la page : ces lignes sont reconnues à leur phrase. Si une phrase change, la valeur reste sous « Alles dazu », mais sa ligne disparaît. Les anciennes demandes de Tankgeld restent repliées sous « Alles dazu ». Contrôlé avec leurs phrases et des valeurs inventées, pas avec une vraie livraison.
+
+## Règle de la maison
+Plus de `<select>` au téléphone dans Legende et Prüfen : une rangée de boutons que le doigt fait glisser.

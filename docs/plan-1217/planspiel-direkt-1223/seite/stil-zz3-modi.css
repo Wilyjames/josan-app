@@ -320,11 +320,27 @@
 @media(max-width:740px){#tafelR.modi .wahlf select,#tafelR.modi input:is([type=search],[type=number],[type=text],[inputmode]){font-size:16px}} /* unter 16 vergrößert das iPhone die Seite */
 /* 24 · Alles, was die Ansicht kann, offen in einem Feld: zwei Spalten, eine Zeile 40, das Gewählte liegt oben auf */
 #tafelR.modi .fkt{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:var(--a4) 0 0;padding:3px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p0)}
-#tafelR.modi .fkt button{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-width:0;min-height:40px;padding:0 10px;border:0;border-radius:9px;background:none;color:var(--txt2);font-size:12.5px;line-height:16px;font-weight:500;text-align:left}
+#tafelR.modi .fkt button{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-width:0;min-height:44px;padding:0 10px;border:0;border-radius:9px;background:none;color:var(--txt2);font-size:12.5px;line-height:16px;font-weight:500;text-align:left}
 #tafelR.modi .fkt button:hover{color:var(--txt);background:#ffffff08}
 #tafelR.modi .fkt button.an{background:var(--p3);color:var(--txt);font-weight:600;box-shadow:var(--licht),0 1px 3px #0007}
 #tafelR.modi .fkt .ico{width:16px;height:16px;flex:none;color:var(--txt3)}#tafelR.modi .fkt .an .ico{color:var(--mode)}
 #tafelR.modi .fkt span{flex:1;min-width:0}#tafelR.modi .fkt small{font-weight:400;color:var(--txt3)}
 #tafelR.modi .fkt button:last-child:nth-child(odd){grid-column:1/-1}
+#tafelR.modi .fkt button{white-space:normal}
+/* das Feld der Motoren (motoren-vorn.js) sieht genauso aus und gehört zum Kopf darüber */
+#tafelR.modi>.teil.eng.mvf{gap:2px;margin:calc(var(--a3) - var(--a5)) var(--rand) var(--a5);padding:3px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p0)}
+#tafelR.modi>.teil:has(+.mvf){border-bottom:0}#tafelR.modi>.mvf+.teil{border-top:1px solid var(--haar)}
+#tafelR.modi>.mvf button{gap:9px;margin:0;padding:0 10px;border-radius:9px;color:var(--txt2);font-size:12.5px;line-height:16px;font-weight:500}
+#tafelR.modi>.mvf button:hover{color:var(--txt);background:#ffffff08}
+#tafelR.modi>.mvf button.an{background:var(--p3);color:var(--txt);font-weight:600;box-shadow:var(--licht),0 1px 3px #0007}
+#tafelR.modi>.mvf .ico{width:16px;height:16px}
+#tafelR.modi:has(>.mvf [data-do="art4:0"]) .teil:not(.mvf) :is(.bahn,.fragen):has([data-do="art4:0"]){display:none} /* dieselben drei stehen schon im Feld darüber */
+#tafelR.modi>.mvf button:last-child:nth-child(odd){grid-column:1/-1}
 #tafelR.modi .leer0{padding:0;border:0}
 @media(max-width:950px){#tafelR.modi .fkt button{min-height:44px}}
+
+/* 25 · Rechte (rechte-planspiel.js): ein Satz oben, ein kleines Schloss an der Zeile */
+.nurA{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:18px;color:var(--txt2)}
+.nurA .ico{width:14px;height:14px;flex:none;color:var(--txt3)}
+#tafelR .nurA-kopf{margin-top:var(--a3);color:var(--txt)}
+#tafelR .schl{display:inline-flex;margin-left:6px;vertical-align:-2px;color:var(--txt3)}#tafelR .schl .ico{width:13px;height:13px}

@@ -1,4 +1,4 @@
-PRÊT · **c2/rattrapage-1223 @ 90ea0aed1ac** · posé sur h97 (efd25d6cf75) · 9 fichiers d'écart avec elle · deux migrations · rien dans `public/`
+PRÊT · **c2/rattrapage-1223 @ 6a82c989a78** · posé sur h97 (efd25d6cf75) · deux migrations · rien dans `public/`
 
 # Lot « Art des Auftrags, Vertragspriorität, Stand der Lose » (23.12., 14:35)
 
@@ -12,6 +12,15 @@ Le Chef, 20.12. : « Ça vient du contrat. » Dans Projekte, on saisit l'Art des
 - **Rouges de h97 seule, vus sur 861c6f03573** : `lage-desktop-1221` (compare à l'ancien « nicht gelesen »), `univers-nur-bild-aus-1220` (empreintes de « profil »), `kontrollen` et `befunde-03` (lignes déplacées dans Anträge).
 - **Corrigé au passage** : `ueberwachung-r8`, `katalog1217` et la liste NACH.
 - **Pas joué** : suite entière, app montée, téléphone. ESLint : quatre erreurs de forme, comme dans les fichiers voisins.
+
+## Deux oublis de plus, repris à 14:45
+| Commit | Ce que la personne voit | Clé |
+|---|---|---|
+| ecf51e64dd4 | **Une perte de données** : un LN déposé pendant que le bureau décide (refuser, accepter…) était effacé sans un mot ; le téléphone disait pourtant « hochgeladen ✓ » | `fix:ln_frisch_nach_urteil_1222`, éteinte ; à allumer après la pose |
+| 5a922e8bacb | Unterkunft, « Bedarf » : un lit n'est dit libre que s'il l'est sur tout le séjour, plus seulement sur 62 jours | `fix:naechte_voll_1222`, déjà allumée : agit dès la pose |
+| 6a82c989a78 | **Une perte de données** : un curseur posé dans un champ, sans rien taper, effaçait ce qu'un collègue venait d'y écrire (15:00) | `fix:feld_cursor_1223`, éteinte, décidée oui ; à allumer après la pose |
+
+Joué : tout `ln` et `unterkunft` en UTC, 3 381 verts ; `ln`, la recette-60 et les gardes de fiches à Berlin, 2 551 verts. Curseur : 56 fichiers liés, 851 verts en UTC et à Berlin. Aucune migration.
 
 ---
 

@@ -17,6 +17,8 @@ function gefahrWert(g, h, ohne) {
   if (g.length) return ['In Gefahr', (ohne ? 'mind. ' : '') + komma(h) + ' Std.', C.rot, n, 'gefahr'];
   const z = KLAR.wartet(); return z.length ? ['Zusage fehlt', KLAR.hs(KLAR.summe(z)) || zahl(z.length, 'Schicht', 'Schichten'), C.gelb, zahl(z.length, 'Schicht', 'Schichten'), 'gefahr'] : ['In Gefahr', 'nichts', C.mint, '', 'gefahr'];
 }
+/* Zu eng? Am Telefon haben die Zahlen eine eigene Zeile (dann bricht sie um), sonst stoßen sie an die Werkzeuge. */
+const werteEng = (W, Z) => (S.blp || (innerWidth <= 950 && !S.voll) ? W.scrollHeight > W.clientHeight + 6 : W.offsetLeft + W.offsetWidth > Z.offsetLeft - 4);
 function werte() {
   let m; const lv = S.live ? S.live.i : S.modus === 1 ? S.vf : -1;
   if (baldAn()) m = [[BALDT[S.modus][1], NGW, C.gelb]]; else
@@ -47,7 +49,7 @@ function werte() {
 function zahlenPassen() {
   const W = $('werte'), Z = $('werkzeug'), l = [...W.children]; if (!l.length || !W.offsetWidth) return;
   l.forEach(e => { e.hidden = false; const k = e.querySelector('em'); if (k) { k.hidden = false; e.title = k.textContent.trim() + '. Antippen zeigt, was dahinter steht'; } });
-  const da = () => l.filter(e => !e.hidden), eng = () => { const d = da(); return W.offsetLeft + W.offsetWidth > Z.offsetLeft - 4 || d.length > 1 && d[d.length - 1].offsetTop > d[0].offsetTop + 8 || W.scrollWidth > W.clientWidth + 1; };
+  const da = () => l.filter(e => !e.hidden), eng = () => { const d = da(); return werteEng(W, Z) || d.length > 1 && d[d.length - 1].offsetTop > d[0].offsetTop + 8 || W.scrollWidth > W.clientWidth + 1; };
   for (const e of [...l].reverse()) { const k = e.querySelector('em'); if (!eng()) return; if (k) k.hidden = true; }
   for (const e of l.slice(1).reverse()) { if (!eng()) break; if (e.dataset.do !== 'gefahr') e.hidden = true; }
   for (const e of da()) { const k = e.querySelector('em'); if (k && k.hidden) { k.hidden = false; if (eng()) k.hidden = true; } }   /* ist eine Zahl weg, ist vielleicht wieder Platz für den kleinen Text */

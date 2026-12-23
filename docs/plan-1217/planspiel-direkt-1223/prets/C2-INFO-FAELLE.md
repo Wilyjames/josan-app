@@ -86,3 +86,68 @@ Preuve : 217 tests sur 217 sur les 11 bancs concernés, UTC et Berlin. La série
 
 **À faire par qui construit la page** : relancer `scripts/planspiel-fassung/kern-bauen.mjs`. Sans cela, le calcul fait dans la page garde les anciennes heures, sans la phrase « schon vorher offen ».
 Reste ailleurs dans l'app, non touché : `material/materialPostfach.js:41`, `material/repository.js:146` et le repli de `matBereiche.js:48` comparent encore le stock total au Mindestbestand.
+
+## Lot 4 : ce que les moteurs livrent · PRÊT · `c2/stufe4-1223` @ 36f4b60d61b
+
+**Pourquoi les Vorgänge n'avaient ni lieu ni heures.** Exprès, les écrans n'envoient au serveur qu'une référence hachée (aucun nom ne part). Personne ne la relisait. Le direct hache de nouveau ce que le lecteur a déjà sous les yeux et compare. Aucune lecture de plus, rien d'envoyé.
+
+| Vorgang | Lieu et heures |
+|---|---|
+| Neuer Auftrag, Baustellenende, Aufnahme, Nachweis läuft ab, LN abgelehnt, Sperrpause d'une Schicht | retrouvés, avec les heures à venir |
+| Fahrer fällt aus | les Schichten de cette personne ce jour-là, sans son nom |
+| Planänderung | les Baustellen de la semaine ; heures : « Die Meldung nennt nur die Woche … » |
+| Référence non reconnue | « Ort nicht eingetragen: … », rien n'est deviné |
+
+L'ordre met la semaine en cours d'abord. Sans le droit de voir le plan : pas de lieu.
+
+**Champs pour la page** (ajoutés à la fin, aucun indice ne bouge) :
+- `RE.m.folgen.e.li[i]` : [8] début de la prochaine Schicht, [9] raison si lieu ou heures manquent, [10] signalé le.
+- `RE.m.folgen.e.w[i]` : [7] lieu, [8] heures, [9] raison si heures absentes, [10] depuis.
+
+Aussi dans ce lot :
+- « Engpass: 275. » devient « Engpass: Monteur / Lokführer. », pareil pour les lignes par métier.
+- Unterkunft sans aucune maison : plus jamais « erfüllt ». La condition vaut `null`, avec `hinweis` « Es ist noch keine Unterkunft angelegt. ». **La page doit afficher `hinweis`, et le kern doit être reconstruit.**
+- Stunden ohne LV : Projektleitung, geste « Nachtrag erfassen ».
+- Niemand eingeteilt : une personne retirée un jour, puis « Änderung übertragen » : la cause vaut pour chaque jour du même bloc.
+
+Preuve : tout le Planspiel 1 049 sur 1 049, moteurs et recette 573 passés plus 11 échecs attendus d'avance, UTC et Berlin.
+Coût : **le passage s'allonge un peu**, environ 28 ms au pire sur un plan inventé (4 semaines, 60 personnes, 45 Vorgänge), dont 18 seulement s'il y a des Nachweise.
+Pas vérifié : combien des 45 vrais Vorgänge sont retrouvés, et l'affichage.
+
+Pas fait ici :
+- Lit à 400 km / 180 Min. : le code dit déjà 400 km, c'est la valeur enregistrée en production (1 500 km / 18 000 Min.) qui le remplace. À COORD2 de la changer.
+- Mandat du moteur 1, crise du moteur 4 : déjà livrés (`ziel.w.ma`, `plan.p.kr`), à montrer par C2-MOTOREN-VORNE.
+
+## Lots 5 à 8 · PRÊTS · `c2/stufe4-1223` @ bb005a2101b (contient tout)
+
+| Lot | Sha | Contenu |
+|---|---|---|
+| 5 | a0a25a7fd8d | **L'adresse de compte d'une personne ne s'affiche plus**, ni dans un cas, ni dans l'historique : « durch das Büro ». Fahrzeug fehlt : la vraie raison (Werkstatt, stillgelegt, TÜV, Ausfall) |
+| 6 | 05d6835803f | Point A, une cause = une ligne |
+| 7 | 5450ccde0a0 | Point B, la personne visée et la taille de l'équipe |
+| 8 | bb005a2101b | Point C, crise et mandat avec les sept réponses |
+
+**Point A.** Dans les maisons Statistiker et Störungen, ce qui a la même cause, la même étape et le même état fait une ligne : `D1.o[i].m` = la liste entière `[[Name, Grund, Frist], …]`, à ouvrir par la page. Les anciens liens mènent à la ligne.
+- Semaine inventée : 80 cartes de coûts identiques → 1 ligne ; une carte d'une autre cause reste seule.
+- Une Meldung sans délai dit pourquoi : « Für diese Art Meldung ist keine Frist festgelegt. »
+- Vrais nombres des Störungen : `prets/C2-INFO-FAELLE-zaehlen.sql` (lecture seule, essayé sur PGlite avec des données inventées), à jouer par COORD2. Les coûts ne se comptent pas en SQL, l'app les calcule.
+- 66 des 117 signaux du plan n'ont pas de délai : c'est là qu'il faut en fixer, si le Chef en veut.
+
+**Point B.** `RE.m.folgen.e.li[i]` : [11] personne visée, [12] personnes dans l'équipe. Jamais le titre du papier ni un motif. Pour une « Schicht ohne Besetzung », aucun nom : ce serait dire qui est absent.
+
+**Point C.** `ziel.w.lage` et `plan.p.kr.lage` : was, wen, seit, bis, warum, folge, tun, wer, quelle, dringend. Pas de crise → `null`, le titre le dit.
+
+« Dran: Materiallager (für Fuhrpark) » : ce texte vient de la suppléance du jour (DRAN). Je n'ai pas trouvé de faute de calcul ; le monde inventé donne sans doute cette suppléance. À confirmer sur la vraie lecture.
+
+Preuve : tout le Planspiel, 1 056 sur 1 056, UTC et Berlin. Pas vérifié : vraies données et affichage.
+
+## Lot 9 : relevé du lot 4 par C2-PLAN-ABNAHME · PRÊT · `c2/stufe4-1223` @ e3f17424119 (contient tout)
+
+- Adresse de compte dans `versucht` : réglée au lot 5, plus aucun « @ » dans un cas (test).
+- `lage` dit le métier (« 1 × Helfer »), plus le code.
+- Remplaçants : quand aucun plan complet n'existe, la Lage le dit et ne compte plus « 12 möglich ». Ces 12 peuvent tenir une place, mais l'équipe ne devient pas complète. **La page devrait dire la même chose au lieu de « keine passt »** (`seite/klar.js:115`).
+- Antrag : seulement les Schichten à venir pendant l'absence demandée. Avant : toute la semaine de la personne, la Schicht en cours comprise.
+- Fahrzeug fehlt : les heures de toute l'équipe (c'était la durée de la Schicht, d'où 8 contre 22,5). Un geste ne « rettet » jamais plus que le cas.
+- Porteur : la réglette dit que le Fuhrpark est absent et que le Material le remplace. Écrit plus clairement : « Materiallager (vertritt heute: Fuhrpark) ».
+
+Preuve : tout le Planspiel, 1 059 sur 1 059, UTC et Berlin. Pas vérifié : vraies données et affichage.

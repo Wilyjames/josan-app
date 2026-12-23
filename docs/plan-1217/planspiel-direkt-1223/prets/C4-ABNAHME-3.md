@@ -363,3 +363,35 @@ ROUGE :
 Clé éteinte, 93e6b82d1a0 contre la production 3ad4ba9ac80 : 180 vues sur 180 des 15 profils du bureau disent le même texte. Mitarbeiter : les 3 vues différaient par l'heure de l'essai (la Schicht du jour avançait) ; à 360, base rejouée à la même heure : seule la minute du compte à rebours change. À 360, 58 vues sur 60 sont 44 px plus courtes ; sans doute le CSS de h96g réuni entre-temps, cause pas isolée. Même texte ne veut pas dire octet identique.
 
 Non fait : 5982bed7c0e clé éteinte et à 768 et 1440 ; temps (en cours) ; h96c, gestes à 390 et coupures de sources.
+
+### 6b01803a7a9 : clé éteinte BON, clé allumée pas encore
+
+Clé éteinte, contre h96i (7bed6130f5b), lancés ensemble, 16 profils, 360, 768, 1440 : 183 vues, même texte et même hauteur ; une seule différence, une minute du compte à rebours chez Mitarbeiter. Les 44 px notés plus haut venaient de h96g : contre h96g, 132 vues sur 132 avaient la même hauteur. « Même texte, même hauteur » : je n'ai pas comparé octet par octet.
+
+Clé allumée, 360 × 780 :
+
+| Point | Résultat |
+|---|---|
+| Liste, 8 ouvertures | chaque carte garde sa place ; Direction voit 16 puis 4 sous le même titre (rouge) |
+| Boutons, 15 profils | 63 bons, 4 rouges, 5 pas jugés ; aucun écran fermé |
+| Entscheidungen | ouvert directement, déplie le cas de demain, pas le TÜV en retard (rouge, Z3) |
+| Appels, première ouverture | Direction 77, Lohn 50, Einsatzleiter 52, Material 50 ; deuxième ouverture 2 à 5 |
+
+Les 4 boutons rouges : onglet « Fehlend » deux fois (A2) ; « Korrektur nachfassen » (Probeheim absente, à attribuer) ; Material « Zur Lage » TÜV (Z0).
+
+Z0 @ 02506d672b1, pas encore dans la tête : Material « Zur Lage » BON, deux sessions sur deux ; 16 puis 4 a deux titres justes, mais la carte des 16 est encore remplacée sous les yeux (rouge léger).
+
+Non fait : images clé allumée à 768 et 1440 (en cours), temps avant et après, h96c (gestes à 390, coupures de sources).
+
+### be920bc6da0 : les deux points de Z0, BON (clé allumée, 360 × 780)
+
+- Carte des 16 chez Direction : quand elle devient « Bestätigte Schichten ohne Leistungsnachweis: 4 », à 3,9 s, son bouton bouge de 1 px, ceux au-dessus de 0. Touchée avant le changement, l'ancienne carte ouvre /ln/kw52-2026 (essayé une fois).
+- Material « Zur Lage », TÜV XX-UE 101 : trois clics sur trois amènent le véhicule dans la vue (275 px), dans une session ; dans deux autres sessions la carte ne s'est pas montrée.
+
+Restent : Entscheidungen, TÜV en retard ouvert d'abord, Weg 2 et 3 (Z3) ; onglet « Fehlend » et « Korrektur nachfassen » (A2).
+
+### Images clé allumée (6b01803a7a9) et Z0 @ 47983da278f
+
+- 16 profils à 360, 768, 1440, 183 vues dont 69 ouvertes aux profils : première chose utile visible sans défiler sur Mein Zwilling, Entscheidungen et Abläufe ; pas de débordement ; aucun mot de code trouvé par la recherche. Steuerung : 1 appel ; Administrator sans bouton, comme prévu. À l'œil : Direction seulement, 768 et 1440.
+- À dire mieux : Steuerung « nichts wartet auf dich » contre « Deine Aufgabe als Geschäftsführung » dans Mein Zwilling ; « startet das Netz selbst ».
+- 47983da278f, 360 : Direction, Lohn, Material ne perdent plus aucune carte ; la carte des 16 ne s'est pas montrée, donc « elle reste » n'est pas vu.
