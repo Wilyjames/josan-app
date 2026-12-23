@@ -1,0 +1,21 @@
+# start_wiederholt_1223 — « Keine Verbindung zum Server » à l'ouverture : l'app redemande seule
+
+**Clé** : `read_from["start_wiederholt_1223"] = "an"` — **livrée AUS** (absente). Aucune migration, rien d'écrit, aucune déconnexion.
+
+**Pourquoi** : vu par C4-ABNAHME-3 (h96c) : serveur muet 20 s à l'ouverture, l'écran de panne reste même quand le serveur est revenu (3 min attendues) ;
+un clic sur « Erneut versuchen » suffit. Aucune clé d'aujourd'hui ne redemande depuis cet écran : `start_wache_netz_tot` garde la session,
+`netz:app_config_wache` évite une lecture sans session.
+
+**Ce que fait la clé** (`src/lib/startWiederholt.js`) : la même demande que « Erneut versuchen », toute seule. Toutes les 15 s la première minute, puis 30 s
+pendant deux minutes, puis chaque minute ; tout de suite au retour du réseau ou de la page, jamais deux demandes en moins de 10 s. Page cachée ou navigateur
+hors ligne : rien. L'écran, « Erneut versuchen » et « Abmelden » ne bougent pas pendant la demande. Vaut pour les deux écrans de panne : profil non lu, session
+non lue. Une réponse du serveur (droit, session morte, trop de demandes) n'est jamais redemandée.
+
+**Gardée sur l'appareil** : comme `start_wache_netz_tot`, la dernière valeur lue reste dans `v2:schalter_gemerkt` (la carte n'est pas lisible à ce moment). Un
+appareil ne connaît donc la clé qu'après une ouverture réussie depuis qu'elle est allumée. Rien à constater côté serveur.
+
+**Rückweg** : « aus » ou absente → l'écran d'hier. Un appareil resté sans serveur garde « an » jusqu'à sa prochaine lecture réussie de la carte.
+
+**Empfehlung: an**
+
+**Banc** : `src/lib/__tests__/start-wiederholt-1223.test.js` ; essai à deux tailles : `scripts/planspiel-direkt-1223/` (branche c4/direkt-k11-1223).
