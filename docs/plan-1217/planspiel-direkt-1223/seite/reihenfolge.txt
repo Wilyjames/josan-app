@@ -47,6 +47,8 @@ projekt-vor.js
 proben.js
 geld-ende.js
 zwei-wege.js
+handy.js
+fahrt-noch.js
 in-app.js
 einst-app.js
 stopp-app.js
@@ -70,8 +72,11 @@ ablauf-spiel.js
 bezug.js
 dokumente.js
 gesten.js
+leiste.js
+zeit-neu.js
 vergangen.js
 faktdaten.js
+dingkarte.js
 teile/c6-legende.js
 teile/d1-fenster.js
 teile/d2-befehl.js
@@ -82,10 +87,12 @@ tasten.js
 uebergabe.js
 entschieden.js
 ueberblick.js
+antwort-jetzt.js
 direkt-kern.js
 neuer-stand.js
 teile/e1-direkt.js
 weg.js
+haus-takt.js
 motoren-vorn.js
 blatt.js
 ende.js
