@@ -64,12 +64,12 @@ export default function HeuteZuTun({ data, eintraege, ohneDossiers = false, nich
   const kann = (z) => (z.ziel.typ === ZU_TUN_ZIEL.PLAN ? Boolean(oeffneZiel) : z.ziel.typ === ZU_TUN_ZIEL.DOSSIER ? Boolean(onOeffnen) : Boolean(onLesen));
 
   // INFO-STANDARD (K11, 23.12.2026, projekte:info_standard_1223) : les mêmes tâches, chacune avec ses réponses et sa liste.
-  if (info && !nichtGelesen) {
+  const lageUnten = !info || nichtGelesen ? null : (() => {
     const l = projektierungLage({ tafel: t, zeilen: liste.zeilen, bereit: liste.bereit });
     return <ReicheTafel titel="Lage der Projektierung" satz={l.satz} punkte={l.punkte.map((p) => ({ ...p, los: kann(p.zeile) ? () => gehe(p.zeile) : null, liste: p.liste && oeffneZiel && p.liste.ziele.every(Boolean) ? { ...p.liste, gehe: (i) => oeffneZiel(p.liste.ziele[i]) } : p.liste }))} hinweis={liste.bereit || !t ? "" : "Die Besetzung wird noch mit den Sicherungsplänen verglichen."} leer={liste.bereit ? "Hier ist gerade nichts zu tun." : ""} anker="projektierung.lage" />;
-  }
+  })();   // tout en bas de la page, fermée ; « Heute zu tun » reste comme sans la clé
 
-  return (
+  return (<>{lageUnten}
     <section className="sec pj-zutun" data-anker="projektierung-zu-tun" data-zahl={liste.zahl} data-bereit={liste.bereit ? "ja" : "nein"}>
       <div className="sec-h"><span className="sec-t">{tt("HEUTE ZU TUN")}</span></div>
       <div className="sec-b">
@@ -98,6 +98,6 @@ export default function HeuteZuTun({ data, eintraege, ohneDossiers = false, nich
               {alle ? tt("Weniger zeigen") : `${tt("Alle")} ${liste.zahl} ${tt("zeigen")}`}</button>}
           </>}
       </div>
-    </section>
+    </section></>
   );
 }
