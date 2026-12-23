@@ -1,4 +1,4 @@
-PRÊT · socle 6b · c4/zwilling-neu-socle-1223 @ e96d44d20c4 · contient h96d @ 3ad4ba9ac80 · clé éteinte
+PRÊT · socle 6b · c4/zwilling-neu-socle-1223 @ f93accf3e61 · contient h96d @ 3ad4ba9ac80 · clé éteinte
 Et un correctif à part, à poser APRÈS la branche de C2-PLAN-BILD (c2/direkt-oeffnen-1223) : `prets/Z0-eingang-worker.patch`.
 
 **Pas recalculé pour rien** (`kern/faelle.js`)
@@ -7,6 +7,9 @@ Et un correctif à part, à poser APRÈS la branche de C2-PLAN-BILD (c2/direkt-o
 - Quitter l'écran et revenir : résultat complet en 0,2 à 0,3 s, aucun blocage de plus de 200 ms (vu dans l'app construite, trois profils).
 - Limite : pour un résultat gardé au serveur, un changement arrivé AVANT l'ouverture n'est pas signalé. Il peut donc rester jusqu'à 5 minutes, avec son heure affichée.
 - Un autre compte se connecte pendant le calcul : rien n'est montré ni rangé.
+
+**Rangement de Z5 essayé dans l'app montée** (c4/zwilling-neu-server-1223 @ 3d36f8139eb réuni avec le socle, clé allumée au banc seulement, monde inventé) : Einsatzleitung, première ouverture 7,6 s et 56 demandes ; nouvelle session ensuite : tout est là en 0,5 s, 1 demande, aucun calcul. Un autre compte (Fuhrpark) ne reçoit pas ce résultat et calcule le sien. **À poser ensemble** : la migration 20261223207000 de Z5 avant d'allumer la clé.
+**Couleurs** : quatre teintes claires un peu plus foncées (demande de CSS-SOCLE), contraste 4,6 au moins sur leur propre teinte.
 
 **« Wird geladen … »** : `liste.laedt` donne ce qui est encore en route. À passer à la carte : `<ZnUngelesen nichtGelesen={l.nichtGelesen} laedt={l.laedt} />`. Sans `laedt`, rien ne change pour l'écran.
 
@@ -19,7 +22,7 @@ Et un correctif à part, à poser APRÈS la branche de C2-PLAN-BILD (c2/direkt-o
 **PAS TENU : une lecture par écran.** Un premier calcul fait encore 54 à 89 demandes ; un retour dans les 5 minutes, aucun calcul.
 
 **Même résultat** : `faelle_a` et `eingang` de h96d contre les découpés, 20 cas, égaux au caractère (avant la dernière coupe de `faelle_a`) ; après elle, et avec le Worker : FAELLE et DRAN de deux profils dans l'app, égaux hors heures posées par le banc.
-**Tests** : kern et planspielFassung 979/979 en UTC. Suite complète : en cours sur ce sha.
+**Tests** : kern et planspielFassung 979/979 en UTC. Suite complète : en cours sur e96d44d20c4 (seules les quatre couleurs ont changé depuis).
 
 ---
 

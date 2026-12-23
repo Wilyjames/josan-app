@@ -67,7 +67,7 @@ Refaire : `scripts/zwilling-neu-1223/lese-spur.mjs` (requêtes), `messen.mjs` (d
 - Rouges aussi sur la base, pas à moi : garde-ausfuehrung-ma, reseau-n1-eine-hand ③, ja-veraltet-1220, wirkung-paie, netz-echt-schutz (C), netz-motor-2 ⓪, netz-motor-3 ⓪, mehrere-auftraege-1220, netz-echt-alles ⑩.
 - Lot 3, 46 bancs des tables qui sonnent maintenant : aucun rouge dû à mon lot ; 13 essais y sont rouges, les mêmes que sur 3ad4ba9ac80 sans lui.
 - Lot 4 (210000, pour Z4) : `ablaeufe` passe de 157 à 309 ms au grand volume, dont 110 pour `netz_dossier_profil_lesen`, que l'écran demandait à part ; le banc des écrans est à 8/8, UTC et Berlin.
-- Lots 5 et 6 : ordre « unklar » (211000) et la Lage (212000). `zwilling-einmal-1223` 9/9, banc des écrans 9/9, joués à l'heure de la machine.
+- Lots 5 et 6 : ordre « unklar » (211000) et la Lage (212000). `zwilling-einmal-1223` 9/9, banc des écrans 9/9, en UTC et à Berlin.
 - **Pas essayé** : la vraie base, staging, le vrai canal en direct, le diff d'`ausfuehren.js` dans l'app montée.
 
 ## Reste
