@@ -174,7 +174,7 @@ export const ERLAUBTE_PREFIXE = [
   "josan-planspiel-geste",               // « In der App übernehmen » : identifiants du choix, dix minutes au plus ; « …-an » = « 1 », l'app écoute (geste/vertrag.js)
   "josan-planspiel-einstellen",          // « Einstellen » : des réglages, dix minutes au plus ; « …-an » = « 1 » (regeln/vertrag.js)
   "josan-planspiel-stopp",               // « …-an » = « 1 » : l'app écoute le Stopp d'un Bereich ; rien d'autre, ôté en partant (stopp/vertrag.js, StoppEmpfang.jsx)
-  "josan-planspiel-antwort",             // « …-an » = « 1 » : l'app écoute les réponses aux propositions ; rien d'autre, ôté en partant (antwort/vertrag.js, AntwortEmpfang.jsx)
+  "josan-planspiel-antwort",             // « …-an » = « 1 » : l'app écoute les réponses aux propositions ; « …-stand » = la dernière liste montrée (sortes et nombres, aucun nom) ; les deux ôtés en partant (antwort/vertrag.js, AntwortEmpfang.jsx)
   "planspiel:ville_modi_1222:",          // sessionStorage : le mode, les filtres et l'identifiant choisi, repris une fois puis ôtés (ville-modi/zustand.js)
   "planspiel:ville_modi_besuch_1222:",   // localStorage : l'état de chaque service à la dernière visite, une clé par profil (ville-modi/modell.js abdruck : identifiant et couleur)
 ];

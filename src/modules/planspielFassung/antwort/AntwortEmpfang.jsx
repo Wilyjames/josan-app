@@ -99,7 +99,7 @@ export default function AntwortEmpfang({ porten = PORTEN }) {
     };
     window.addEventListener("message", hoeren);
     try { window.sessionStorage.setItem(AN_MARKE, "1"); } catch { /* sans mémoire : la page garde son bouton caché */ }
-    return () => { window.removeEventListener("message", hoeren); try { window.sessionStorage.removeItem(AN_MARKE); } catch { /* rien */ } };
+    return () => { window.removeEventListener("message", hoeren); try { window.sessionStorage.removeItem(AN_MARKE); window.sessionStorage.removeItem("josan-planspiel-antwort-stand"); } catch { /* rien */ } };
   }, [porten, sag]);
   const onEnde = (r) => { const x = offen.current; if (!x) return; x.fertig = true; sag(x.an, antwort(x.wahl.ruf, r.stand, r.satz)); lesen(porten).then((s) => sag(x.an, standNachricht(s, x.wahl.ruf, Date.now()))); };
   const zu = () => { const x = offen.current; offen.current = null; setAuf(null); if (x && !x.fertig) sag(x.an, antwort(x.wahl.ruf, "zu", "Geschlossen. Nichts wurde geändert.")); };
