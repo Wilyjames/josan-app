@@ -119,7 +119,8 @@ const R8 = [
   ["rolle.js\"; import { vorausblickSicht } f", "rolle.js\"; import { medizinVorab } from \"../../../verwaltung/medizinUrteil.js\"; import { nichtLesbar, gross } from \"../../../../lib/nichtLesbar1223.js\"; import { vorausblickSicht } f"],
   ["aufGegenPlan(abl) };", "aufGegenPlan(abl) }; const { grund } = raus.abdeckung;   // R8 (23.12.2026) : la Machbarkeit juge les mêmes Nachweise — sans eux, elle se tait aussi"],
   ["o2 = { machbarkeit: machbarkeitJeKw({ wo", "o2 = { machbarkeit: grund ? { stand: NICHT_GEMESSEN, grund, wochen: [] } : machbarkeitJeKw({ wo"],
-  ["        { const r = vorausblickRechnen(q(), f); if (lebt) setD(r)", "        { const r = await medizinVorab(() => vorausblickRechnen(q(), f)); if (lebt) setD(r)"],
+  // réunion c4/app-gesamt-1223 : R8 enveloppe le calcul que C2-VITESSE vient de sortir de son bloc (même valeur, une seule fois)
+  ["        const r = vorausblickRechnen(q(), f); { if (lebt) setD(r)", "        const r = await medizinVorab(() => vorausblickRechnen(q(), f)); { if (lebt) setD(r)"],
   [" {ab.stand === NICHT_GEMESSEN ? <p className=\"z6v-hinweis\">{tt(\"Nicht gemessen — der Wochenplan ist nicht geladen.\")}</p", " {ab.stand === NICHT_GEMESSEN ? <p className=\"z6v-hinweis\">{nichtLesbar(ab) ? `${tt(gross(nichtLesbar(ab).kurz))} — ${tt(nichtLesbar(ab).satz)}` : tt(\"Nicht gemessen — der Wochenplan ist nicht geladen.\")}</p"],
 ];
 
