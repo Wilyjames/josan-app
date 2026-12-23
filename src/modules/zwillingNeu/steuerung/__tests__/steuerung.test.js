@@ -89,6 +89,10 @@ describe("Zwilling-Steuerung : les gestes et leur retour", () => {
     const s = server(), a = await uebernehmen(planFuer(daten(), { bereich: "plan" }, 4), s); expect(a.ok).toBe(true); expect(s.r.bereiche.plan).toBe(4);
     expect((await zurueck(a.zurueck, s)).ok).toBe(true); expect(s.r.bereiche.plan).toBe(3);
   });
+  it("un Bereich « wie überall » le redevient, sans niveau propre", async () => {
+    const s = server(), alt = s.porten.bereich; s.porten.bereich = async (x) => { await alt(x); return { vorher: null }; };
+    const a = await uebernehmen(planFuer(daten(), { bereich: "plan" }, 4), s); await zurueck(a.zurueck, s); expect(s.rufe.map((x) => x[1].stufe)).toEqual([4, null]);
+  });
   it("la valeur a bougé entre-temps : rien n'est écrit", async () => { const p = planFuer(daten(), { bereich: "plan" }, 4), s = server({ bereiche: { ...ROH().bereiche, plan: 1 } }); expect(await uebernehmen(p, s)).toEqual({ ok: false, text: GEAENDERT }); expect(s.rufe).toEqual([]); });
   it("un Ablauf garde sa raison ; sans raison, le serveur n'est pas appelé", async () => {
     const s = server(), p = planFuer(daten(), { ablauf: pas("plan", 0, 4).ablauf }, 1);

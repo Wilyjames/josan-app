@@ -13,7 +13,7 @@ import { grundOk } from "../../planspiel1215/host/pupitre/regeln.js";
 import { wann, uhrVon, datum } from "./zeit.js";
 
 const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
-function Knopf({ art = "sek", children, ...rest }) { return <button type="button" className="zst-knopf" data-art={art} {...rest}>{children}</button>; }
+function Knopf({ art = "sek", children, onClick, ...rest }) { return <button type="button" className="zst-knopf" data-art={art} onClick={onClick} {...rest}>{children}</button>; }
 const Mass = ({ n }) => <span className="zst-mass" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i key={i} data-an={Number.isInteger(n) && n >= i ? "" : undefined} />)}</span>;
 
 /** Le choix d'un niveau et son effet, pour un Bereich ou pour un seul Ablauf. */
