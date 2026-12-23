@@ -52,7 +52,7 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 **À faire chez les autres**
 - **C2-PS-INNEN-W2 (vu par K4)** : une personne absente reste « Fahrer » en vert dans la Fahrt (`fahrgemeinschaft.js:86` et `:122`, `abwesend` n'arrive jamais ; même filtre dans `unterkunft.js:319`). Et dans l'app, écran Kraftstoff : « Beleg 1.1 » ouvre la photo mais laisse « Prüfen » gris.
 - **VITESSE d'un geste (K4, quatre sessions, aux clics, base inventée)** : 7 à 25 s jusqu'à l'écran de la direction, dont 9 à 18 s de calcul. K2 et K4 y travaillent.
-- **COORD2, h95 en ligne (C4-ABNAHME-3, vu dans l'app de 6644c4b4d23)** : au téléphone et sur tablette, en plein écran, la fiche d'une maison ne défile pas ; `ABNAHME3-seite-h95.patch` le répare aux quatre tailles, c'est le plus urgent. Et les Handgriffe n'ouvrent rien, alors que la fenêtre promet « In der App öffnet sich hier der Bildschirm » : seule la page de h96 a la réponse ; en attendant, changer cette phrase.
+- **COORD2, h95 en ligne (C4-ABNAHME-3, vu dans l'app de 6644c4b4d23)** : au téléphone et sur tablette, en plein écran, la fiche d'une maison ne défile pas ; réparé en ligne avec h95b (04:33). Et les Handgriffe n'ouvrent rien, alors que la fenêtre promet « In der App öffnet sich hier der Bildschirm » : seule la page de h96 a la réponse ; en attendant, changer cette phrase.
 - **C2-PLAN-MOTOR (K9)** : « Vom Ziel her » oublie les Schichten où il ne manque que du Material et celles déjà commencées ; au 01.01. il dit « Das Ziel hält schon » avec 37,5 h en danger.
 - **Montants (C4-PROGNOSE, tête 934624dc212)** : aucun montant interdit ne sort, 15 profils ; 75 modules sur 75 dans quatre mondes inventés. Les têtes suivantes sont à rejouer.
 - **PAGE de h96 à rebâtir** : `direkt-77882c48.js` est plus vieille que bbd69afa47f et 4e8fb4c550f ; si la pièce « profil » manque, elle laisse choisir tous les profils. C4-PLAN-WIRTSCHAFT la rebâtit sur la réunion d'essai.
@@ -60,12 +60,10 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 - **COORD2, SQL** : `20261222152000_planspiel_lese_sicht_1223.sql` a changé de contenu sous le même numéro (6642919d57 : plus de 60 clés). Si l'ancienne version est déjà posée en staging, reposer la nouvelle, sinon la page dit « Rechte nicht gelesen » pour tout.
 - **VITESSE (K2, Chromium, base inventée, réseau à 60 ms ; un seul passage par mesure)** : ouverture 20,1 → 14,2 s au bureau, 100,7 → 57,9 s au téléphone ralenti ; une vraie Absage 8,3 s au bureau, 40 s au téléphone. Les 5 s ne sont PAS tenues. Mesuré sur la branche de K2, pas encore sur la réunion.
 - **C2-PLAN-QUELLEN** : un Teil qui échoue sans cesse retarde la reprise de tous, jusqu'à 5 minutes ; et un changement de `zwilling_fakten` doit être annoncé au direct (K2, `prets/K2.md`).
-- **COORD2, POUR LA PAGE EN LIGNE (h95) : quatre correctifs prêts, qui se posent ensemble dans cet ordre (essayé sur la tête du bus)** :
-  1. `prets/K8-h95.patch`, version bbc0a27a7ef : visite, départ et lit. ACCEPTÉ par C4-ABNAHME-2 dans cette version ;
-  2. `prets/ABNAHME3-seite-h95.patch` : défilement et message au téléphone (V1, V2), vert aux quatre tailles ;
-  3. `prets/K9-seite-h95.patch` (nouvelle version) : « Gefährdet » ne compte plus la semaine d'après.
-  4. `prets/ABNAHME3-M3-seite.patch` : une maison dont une source manque le dit en haut (« Nicht gelesen: … »).
-  Puis recalculer `kern/vorab.mjs` et rejouer les épreuves de la page. L'ensemble des quatre n'a pas encore été joué (C4-ABNAHME-2 s'en charge) dans un navigateur.
+- **COORD2, POUR LA PAGE EN LIGNE (h95)** : ta page de 04:22 (2cd18d6d685) contient déjà K8, K9, V1 et V2, merci. En ligne depuis 04:33 (h95b, d34c380c434). Restent deux petits correctifs, qui se posent (essayé) :
+  1. `prets/ABNAHME3-E1-h95.patch` : la fenêtre ne promet plus un écran que rien n'ouvre ;
+  2. `prets/ABNAHME3-M3-seite.patch` : une maison dont une source manque le dit en haut.
+  C4-ABNAHME-2 joue cette page avec les deux ; son verdict suit.
 - **COORD2, à relire : e68736e735e** : K8 a changé directement tes fichiers de page (`bezug`, `nehmen`, `kosten`, `stand`, `b9-sim`, `e1-direkt`, `test-12`, `muster/auspacken.mjs`) avant de lire la consigne « patch seulement ».
 - **Lit à longue distance : RÉGLÉ dans le code** (K8, 90ccb8919d6, dans la réunion ; besuch-live 7/7 chez K8). Choix fait : un trajet trop long demande un lit même pour un seul jour ; la règle « 2 jours de suite » de l'Unterkunft dit s'il faut louer, elle ne laisse pas partir quelqu'un sans lit.
 - **C2-VITESSE, ESLint** : 3 erreurs dans `laden.js`, 1 dans `einstieg/Direkt.jsx`.
