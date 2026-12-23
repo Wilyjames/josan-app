@@ -2,6 +2,7 @@
 //  ouverture montre la ville tout de suite, avec l'heure de cette lecture. Seulement pour qui voit les montants : elle les contient.
 import { letzteLesung, ablageNeu } from '../direkt/ablage.js'
 import { BLOECKE } from './protokoll.js'
+import { KEIN_RECHT } from '../direkt/nichtGelesen.js'
 
 /** Le code de la page servie (public/planspiel-fassung/version.json) ; null : la page n'est pas dans ce build (le serveur rend l'app). */
 export async function codeHolen(hole = (u, o) => fetch(u, o)) {
@@ -16,17 +17,21 @@ export async function packen(text) {
 }
 /** Zurück: base64(deflate-raw) → Text. */
 export async function entpacken(t) { return new Response(new Blob([Uint8Array.from(atob(t), (z) => z.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() }
+// Une source fermée à CE compte n'est pas un trou : la lecture se range, et dit en revenant ce qu'elle ne voyait pas (en tête de d3 ; la place est au compte et à ses droits)
+const ZU = '{"nichtSichtbar":'
+const mitZu = (d3, l) => (l.length && d3[0] === '{' ? `${ZU}${JSON.stringify(l)},${d3.slice(1)}` : d3)
+const ohneZu = (t) => { if (!t.startsWith(ZU)) return { d3: t }; const { nichtSichtbar, ...rest } = JSON.parse(t); return { d3: JSON.stringify(rest), nichtGelesen: nichtSichtbar } }
 /** → { holen, ablegen } pour une page ouverte. Rien ici ne gêne la page : un échec rend null, ou n'est pas rangé. */
 export function letzteNeu(sb, { code = codeHolen, abstandMs = 300000, jetzt = () => Date.now() } = {}) {
   let c = null, ab = null, am = -Infinity; const fassung = () => (c = c || code().catch(() => null))
   return {
     // d3 kommt offen zurück: die Bühne setzt ein, wer jetzt davor sitzt
-    async holen() { const f = await fassung(); if (!f) return null; const l = await letzteLesung(sb, f, [...BLOECKE]); return l && l.teile ? { ...l.teile, d3: await entpacken(l.teile.d3), gelesen: l.gelesen } : null },
-    /** `x` : { gelesen, d1, d2, d3 (textes), nichtGelesen }. Un passage troué n'est jamais rangé ; au plus un toutes les 5 minutes. */
+    async holen() { const f = await fassung(); if (!f) return null; const l = await letzteLesung(sb, f, [...BLOECKE]); return l && l.teile ? { ...l.teile, ...ohneZu(await entpacken(l.teile.d3)), gelesen: l.gelesen } : null },
+    /** `x` : { gelesen, d1, d2, d3 (textes), nichtGelesen }. Un passage troué (une panne) n'est jamais rangé ; au plus un toutes les 5 minutes. */
     async ablegen(x) {
-      if (x.nichtGelesen.length || jetzt() - am < abstandMs) return null
+      if (x.nichtGelesen.some((e) => e.grund !== KEIN_RECHT) || jetzt() - am < abstandMs) return null
       am = jetzt(); const f = await fassung(); if (!f) return null; ab = ab || ablageNeu(sb, f)
-      const teile = Object.fromEntries(await Promise.all(BLOECKE.map(async (k) => [k, await packen(x[k])]))); return ab({ gelesen: x.gelesen, teile })
+      const teile = Object.fromEntries(await Promise.all(BLOECKE.map(async (k) => [k, await packen(k === 'd3' ? mitZu(x.d3, x.nichtGelesen) : x[k])]))); return ab({ gelesen: x.gelesen, teile })
     },
   }
 }

@@ -1,0 +1,61 @@
+// K8 · 23.12.2026 — « KANN NICHT » AU TÉLÉPHONE → UN FALL QUI ATTEND DANS LA VILLE, puis les façons de l'éteindre, dans l'app montée.
+//   ZONE=UTC|Europe/Berlin (la ville et le bureau ; le téléphone reste à Berlin : hors de ce fuseau, l'app décale elle-même sa semaine d'un jour) node scripts/planspiel-direkt-1223/absage-gemeldet-live.mjs <carte.tsv> <dist avec la page> <dossier images> abwesend|ersatz|zusage
+// Toujours : Absage → Fall (1440 et 390) → message effacé au téléphone → plus de Fall → Absage de nouveau → Fall. Puis, au choix : absence confirmée, ou remplaçante posée au plan.
+// « zusage » : une personne dont la Schicht est encore « offen » dit « Kann nicht », se ravise et confirme la même Schicht ; le message, lui, reste.
+// À chaque étape : les autres Fälle, et ce que la ville dit de la personne (jamais « abwesend » tant que l'app dit « bestätigt »). Code de sortie 1 au premier écart.
+import fs from "node:fs";
+const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), { weltVoll, VOLL } = await import("../planspiel-abnahme-1222/welt-voll.mjs");
+const { BAUSTELLEN } = await import("../planspiel-abnahme-1222/woche.mjs"), [, , karte, dist, S, weg = "abwesend"] = process.argv, zone = process.env.ZONE || "Europe/Berlin", A = weg === "zusage" ? VOLL.kollege : VOLL.absage, karteHeute = weg === "zusage" ? "offen" : "heute · bestätigt", E = VOLL.ersatz, GRUND = "Fieber seit der Nacht (Übung)"; fs.mkdirSync(S, { recursive: true });
+const bank = await bankStarten({ karte, an: ["planspiel:fassung_1223", "planspiel:fassung_geste_1223"], dist, bauen: false, welt: weltVoll() });
+const warte = (ms) => new Promise((r) => setTimeout(r, ms)), bis = async (f, max) => { const t = Date.now(); while (Date.now() - t < max) { const x = await f().catch(() => null); if (x) return x; await warte(300); } return null; };
+let rot = 0, nr = 0; const sag = (was, gut, text) => { if (!gut) rot++; console.log(`${gut ? "ok  " : "ROT "} ${was}${text ? " · " + text : ""}`); };
+const stempel = async () => Object.fromEntries((await bank.db.query("select key, md5(value::text) h from app_state")).rows.map((r) => [r.key, r.h]));
+const rahmen = async (s) => { for (const f of s.page.frames()) if (/\/stadt\.html/.test(f.url())) try { if (await f.evaluate(() => window.FERTIG === 1 && window.frameElement.className === "")) return f; } catch { /* le cadre s'échange */ } return null; };
+const lese = async (s) => { const f = await rahmen(s); return f && f.evaluate(([bau, a, grund]) => { const m = MA.find((q) => q.n === a) || {}, alles = JSON.stringify([REST, ZUSATZ]);
+  return { ids: REST.f.map((x) => x.id), voll: Object.fromEntries(REST.f.map((x) => [x.id, JSON.stringify(x)])), fall: REST.f.find((x) => /^absage-gemeldet-/.test(x.id)) || null, kern: Object.entries(ZUSATZ.kern.faelle).filter(([k]) => /^absage-gemeldet-/.test(k)).map(([, v]) => v)[0] || null, person: { z: m.z, k: m.k, a: m.a }, bau: BS.find((q) => q.n === bau).a, grund: alles.includes(grund.slice(0, 12)) }; }, [VOLL.baustelle, A.name, GRUND]); };
+const c = await bank.sitzung({ drole: "chefin", breite: 1440, planspiel: false, uhr: VOLL.uhr, zone }), h = await bank.sitzung({ drole: "chefin", breite: 390, planspiel: false, uhr: VOLL.uhr, zone }), staedte = [[1440, c], [390, h]];
+const oeffne = async () => { for (const [b, s] of staedte) { await s.geh("/mein_zwilling"); const K = '[data-geste="planspiel-reiter-planspiel"]'; await s.page.waitForSelector(K, { timeout: 60000 }); await s.ruhig(6000); await s.page.mouse.click(2, 2); await warte(2500); await s.page.click(K); if (!(await bis(() => rahmen(s), 90000))) { console.log("ROT  keine Stadt " + b); process.exit(1); } } };
+await oeffne();
+const buero = [], geste = async (fn) => { const v = await stempel(); await fn(); await warte(4500); const n = await stempel(), g = Object.keys(n).filter((k) => n[k] !== v[k]); for (const k of g) for (const s of [...staedte.map((x) => x[1]), ...buero]) await s.klingel(k); return g; };
+const beide = async (gut) => Promise.all(staedte.map(async ([b, s]) => { let x = null; const t = Date.now(); do { x = (await lese(s).catch(() => null)) || x; if (x && gut(x)) return [b, x, Math.round((Date.now() - t) / 1000)]; await warte(1000); } while (Date.now() - t < 45000); return [b, x, null]; }));
+const bilder = async (n) => { for (const [b, s] of staedte) await s.page.screenshot({ path: `${S}/${n}-${b}.png` }).catch(() => {}); }, NEU = /^(absage-gemeldet|abwesend)-/;
+const FELDER = ["n", "ti", "x", "u", "haus", "st", "stt", "bis", "wer", "seit", "z", "sig", "wt"], gesagt = (t) => { const f = JSON.parse(t || "{}"); return JSON.stringify(FELDER.map((k) => f[k])); }, andere = (x, vor) => { fs.writeFileSync(`${S}/faelle-${++nr}.json`, JSON.stringify([vor.voll, x.voll], null, 1)); const d = [...new Set([...x.ids, ...vor.ids])].filter((i) => !NEU.test(i) && gesagt(x.voll[i]) !== gesagt(vor.voll[i])); return d; };
+const a = await bank.sitzung({ person: A.id, breite: 390, planspiel: false, uhr: VOLL.uhr }), ap = a.page; await warte(2500);
+const e = await bank.sitzung({ drole: "einsatzleiter", breite: 1440, planspiel: false, uhr: VOLL.uhr, zone }), ep = e.page; buero.push(e); await warte(2500);
+// Le Zwilling écrit ses propres faits à l'ouverture ; la ville ne les relit qu'à la prochaine cloche. On en sonne une AVANT la mesure de départ, sinon ils seraient mis au compte de l'Absage.
+const gelesen = await bis(async () => { for (const [, x] of staedte) await x.klingel("state:notifv2"); await warte(9000); return (await Promise.all(staedte.map(([, x]) => lese(x)))).every((x) => x && /Vom Zwilling gemeldet: Schicht nicht/.test(JSON.stringify(x.voll))); }, 150000); sag("Meldungen des Zwillings gelesen, dann erst gemessen", !!gelesen); let ruhe = null; await bis(async () => { const x = JSON.stringify(await Promise.all(staedte.map(([, y]) => lese(y)))), gut = x === ruhe; ruhe = x; if (!gut) await warte(9000); return gut; }, 90000);
+const vor = Object.fromEntries((await beide((x) => x.ids.length > 0)).map(([b, x]) => [b, x])); sag("vorher kein Fall", staedte.every(([b]) => !vor[b].fall));
+const absagen = async (n) => {
+  const g = await geste(async () => { if (n > 1) { await ap.getByText("Plan", { exact: true }).first().click({ force: true }); await warte(1500); } if (!(await ap.getByText("Kann nicht — Einsatzleitung informieren").first().isVisible().catch(() => false))) { await ap.screenshot({ path: `${S}/plan${n}-telefon.png` }); await ap.getByText(karteHeute, { exact: true }).first().tap(); } await warte(1500); await ap.getByText("Kann nicht — Einsatzleitung informieren").first().tap(); await warte(1000); await ap.locator("textarea:visible").fill(GRUND); await ap.getByText("Absagen", { exact: true }).tap(); });
+  console.log(`     Absage ${n} am Telefon: geschrieben ${g.join(", ")}`); await ap.screenshot({ path: `${S}/absage${n}-telefon.png` });
+  for (const [b, x, s] of await beide((q) => q.fall)) { const f = x.fall; sag(`Absage ${n} → Fall, ${b}`, !!f, f ? `${s} s · ${JSON.stringify(f).slice(0, 700)}` : "kein Fall"); if (!f) continue;
+    sag(`  wartet, sagt keinen Grund, ${b}`, !x.grund && !/abwesend|krank|fieber/i.test(JSON.stringify([f.ti, f.x, f.was, f.u])), "Rechnung: " + JSON.stringify(x.kern)); sag(`  Person und Schicht wie in der App, ${b}`, JSON.stringify([x.person, x.bau]) === JSON.stringify([vor[b].person, vor[b].bau]) && x.person.k !== "abwesend", `${x.person.k || x.person.z}: ${x.person.a} | ${x.bau}`);
+    const d = andere(x, vor[b]); sag(`  die anderen Fälle unverändert, ${b}`, d.length === 0, d.join()); }
+};
+await absagen(1);
+for (const [b, s] of staedte) { const f = await rahmen(s); await f.evaluate(() => { S.modus = 0; fallSetzen(REST.f.find((q) => /^absage-gemeldet-/.test(q.id)).id, null, false); kopf(); malen({ oben: true, alles: true }); }).catch(() => {}); await warte(1500); const t = await f.evaluate(() => document.body.innerText.replace(/\s*\n\s*/g, " | ")).catch(() => ""); fs.writeFileSync(`${S}/fall-${b}.txt`, t); sag(`Fall auf der Seite lesbar, ${b}`, /Absage gemeldet, noch nicht im Plan/.test(t)); } await bilder("1-fall");
+
+const weggehen = async (n, was, gut = () => true) => { for (const [b, x, s] of await beide((q) => !q.fall && gut(q))) { sag(`${was} → Fall weg, ${b}`, !x.fall && gut(x), s == null ? JSON.stringify(x.fall || x.person).slice(0, 200) : `${s} s · ${x.person.k || x.person.z}: ${x.person.a}`); } await bilder(n); };
+const team = async () => { await ap.keyboard.press("Escape"); await ap.locator("button:visible").filter({ hasText: /^$/ }).last().tap().catch(() => {}); await warte(700); await ap.getByText("Team", { exact: true }).first().click({ force: true }); await warte(1800); };
+await team(); await ap.getByText("Disposition").first().tap(); await warte(1800); await ap.screenshot({ path: `${S}/2-faden.png` });
+await geste(async () => { if (!(await ap.locator('[data-a="w-dispo-del"]').first().isVisible().catch(() => false))) await ap.getByText(/ABSAGE · /).last().tap(); await warte(800); await ap.locator('[data-a="w-dispo-del"]:visible').last().tap(); await warte(1000); await ap.locator("[role=dialog] button:visible, .modal button:visible").filter({ hasText: /löschen|^ok$|^ja/i }).last().tap(); });
+await weggehen("2-geloescht", "Nachricht am Telefon gelöscht"); for (const [b, x] of await beide((q) => !q.fall)) sag(`  alles wie vorher, ${b}`, andere(x, vor[b]).length === 0 && JSON.stringify(x.ids) === JSON.stringify(vor[b].ids));
+await ap.reload(); await warte(6000); await absagen(2);
+
+if (weg === "zusage") {
+  const g = await geste(async () => { await ap.reload(); await warte(6000); if (!(await ap.getByRole("button", { name: "Bestätigen", exact: true }).first().isVisible().catch(() => false))) { await ap.getByText("Plan", { exact: true }).first().click({ force: true }); await warte(2000); } await ap.getByRole("button", { name: "Bestätigen", exact: true }).first().tap(); await warte(2500); await ap.screenshot({ path: `${S}/3-zusage-telefon.png` }); });
+  const da = (await bank.db.query("select value::text v from app_state where key = 'state:msgs'")).rows[0].v.includes("ABSAGE"); sag("bestätigt, und die Nachricht steht noch da", g.includes("state:conf2") && da, g.join(", "));
+  await weggehen("3-zusage", "danach dieselbe Schicht bestätigt");
+} else if (weg === "abwesend") {
+  await geste(async () => { await team(); await ap.getByText("Antrag stellen").first().tap(); await warte(1500); await ap.getByText("Krankmeldung", { exact: true }).last().tap(); await warte(1200); await ap.locator("#wf-von").fill(VOLL.tag); await ap.locator("#wf-bis").fill(VOLL.tag); await ap.getByText("Krankmeldung senden").tap(); });
+  for (const [b, x] of await beide((q) => q.fall)) sag(`Krankmeldung nur beantragt: der Fall bleibt, ${b}`, !!x.fall);
+  await e.geh("/antr"); await warte(3500); const zeile = ep.locator("div").filter({ hasText: new RegExp(A.name + " · Krankmeldung") }).filter({ has: ep.getByText("Bestätigen", { exact: true }) }).last();
+  await geste(async () => { await zeile.getByText("Bestätigen", { exact: true }).last().click(); await ep.getByText("Ja, bestätigen").click(); });
+  await weggehen("3-abwesend", "Abwesenheit bestätigt", (x) => x.person.k === "abwesend" && x.ids.some((i) => /^abwesend-/.test(i)));
+} else {
+  await e.geh("/plan"); await warte(5000); const k = ep.locator('[data-anker="wochenplan.karte"]').filter({ hasText: A.name }).filter({ hasText: VOLL.kollege.name.split(" ")[0] }), alle = await k.allInnerTexts(); console.log("     Karten:", JSON.stringify(alle).slice(0, 600));
+  const heute = k.nth(BAUSTELLEN[VOLL.block].tage.indexOf(VOLL.tagNr)); await heute.scrollIntoViewIfNeeded(); await heute.click({ position: { x: 30, y: 30 } }); await warte(3500);
+  await geste(async () => { const feld = ep.locator(`input[data-anker="k2-gemeldet-feld"][value="${A.name}"]`).first(); await feld.scrollIntoViewIfNeeded(); await feld.click(); await feld.fill(E.name); await warte(1200); await ep.locator("[role=option]:visible").filter({ hasText: E.name }).first().click(); await ep.getByText("Trotzdem ändern", { exact: true }).click(); await warte(4000); await ep.screenshot({ path: `${S}/3-plan.png` }); });
+  await weggehen("3-ersatz", "Ersatz im Plan");
+}
+console.log(`\n${weg}, ${zone}: ${rot} rot`); await bank.zu(); process.exit(rot ? 1 : 0);

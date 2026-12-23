@@ -60,6 +60,8 @@ export const teil = {
   // l'heure de la lecture n'est pas un changement ; la porte de confirmation et la Durchführung, posées dans l'app, en sont un
   egal: ['Q.leitstand.stand', 'Q.leitstand.messung.seit', 'Q.leitstand.soll.gelesen_am', 'Q.meinZwilling.schlange.gelesen_am', 'Q.soll.gelesen_am', 'Q.verteilung.gelesenAm'],
   spur: (K) => K.quellenSpur || '',
+  // une source tombée ou gardée d'avant est redemandée, elle seule (zuLesen) ; un refus, une clé éteinte ou une fonction absente ne changent pas d'eux-mêmes
+  nochmal: (r) => (r.QSTAND || []).some((x) => ['fehler', 'langsam', 'offline'].includes(x.grund)),
   async rechne(K, { geaendert = null, alt = null } = {}) {
     const [{ quellenLesen }, I, w] = await Promise.all([import('../../../planspiel1215/host/quellen.js'), import('../../../planspiel1215/host/innen.js'), leserOhneSchreiben(K)])
     // après un changement : seulement les sources qui en dépendent, et celles qui n'étaient pas lues ; les autres gardent leur réponse

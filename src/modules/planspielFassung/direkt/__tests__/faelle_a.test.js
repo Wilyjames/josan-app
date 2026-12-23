@@ -15,6 +15,12 @@ describe('faelle_a', () => {
     expect(f.zusage).toMatchObject({ titel: '1 Person ohne Zusage', ursache: 'Keine Antwort', frist: `${D(4)}, 06:00 Uhr`, wennKeineAntwort: 'So wirkt es, wenn diese Person ab Donnerstag nicht kommt.' }); expect(f.zusage.rechnung.ev[0]).toMatchObject({ von: w.tag(3), bis: w.tag(6) })
     expect(f.tuev).toMatchObject({ titel: 'XX-AB 1: der TÜV ist abgelaufen', person: 'Vera Wagen', objekte: ['fahrzeug:f1', 'schicht:4-4'], baustelle: 'Wagenau', stunden: 1.5 }); expect(f.tuev.was).toMatch(/an einem Tag vergeben/)
   })
+  // 23.12. : l'étape « jetzt » est celle qui règle le cas. TÜV : le rendez-vous, pas l'assurance ; Zusage : la relance, pas le logement ; Absage : le remplaçant, pas ses papiers.
+  it('„jetzt“ ist der Schritt, der den Fall löst', async () => {
+    const f = je((await faelleLauf(faelleWelt('2026-12-23'))).FAELLE_A), jetzt = (x) => x.ablauf.schritte.filter((s) => s.stand === 'jetzt').map((s) => s.titel)
+    expect(Object.fromEntries(['niemand', 'posten', 'abgesagt', 'zusage', 'tuev'].map((k) => [k, jetzt(f[k])]))).toEqual({ niemand: ['Suchen'], posten: ['Suchen'], abgesagt: ['Suchen'], zusage: ['Nachhalten'], tuev: ['TÜV terminieren'] })
+    expect(f.abgesagt.ablauf).toMatchObject({ name: 'Absage: Ersatz und Folgen', von: 2 })
+  })
   it('kein Befund, kein Fall: eine Abwesenheit ist keine Absage', async () => { expect((await faelleLauf(faelleWelt('2026-12-23', { leer: true }))).FAELLE_A).toEqual([]) })
   // K8, 23.12. : absence confirmée, Schicht dans une heure → un Fall de plus ; les autres Fälle ne bougent pas. Une personne absente reste dans les zuteilungen, seule sa `sperren` le dit.
   const sperren = (w, ...l) => { w.werte.WO.welt.personal.ressourcen = l.map(([id, ...t]) => ({ id, eigenschaften: { sperren: t.map((d) => ({ von: berlinMinuten(w.tag(d), '00:00'), bis: berlinMinuten(w.tag(d + 1), '00:00') })) } })); return w }

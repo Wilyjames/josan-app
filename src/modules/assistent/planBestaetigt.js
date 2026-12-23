@@ -25,7 +25,7 @@
 //  refus PROUVÉ — par `updateWeek` ; la base n'ayant rien pris, le dépôt
 //  n'envoie alors rien (`unveraendert`, mesuré par le banc PGlite).
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { gehalteneBasis } from "../../lib/planFunkloch.js";
 
 export const PLAN_BESTAETIGT_SCHALTER = "josan:plan_bestaetigt_1122";
 export function planBestaetigtAn() { try { return schalterAn(PLAN_BESTAETIGT_SCHALTER) === true; } catch { return false; } }
@@ -93,6 +93,7 @@ export function planBestaetigungTuer(h = {}) {
       if (typeof h.fertig !== "function") return nein(PLAN_BESTAETIGT_REFUS.nicht_bestaetigt);
       let durch = false;
       try { durch = (await h.fertig(tag)) === true; } catch { durch = false; }
+      if (gehalteneBasis(tag)) return nein(PLAN_BESTAETIGT_REFUS.wartet);   // K11 23.12 (fix:plan_funkloch_1223) : la semaine attend le réseau et part seule ; hors attente toujours null
       const s = stand.get(String(tag));
       if (!durch || !s || s.n <= seit) return nein(PLAN_BESTAETIGT_REFUS.nicht_bestaetigt);
       let wartet = false;

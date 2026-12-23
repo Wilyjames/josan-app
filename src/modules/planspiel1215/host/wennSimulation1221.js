@@ -9,6 +9,7 @@
 //  AUS : wennSimAnlegen rend l'objet tel quel (aucune propriété posée), la ville d'hier à l'octet ; aucun module chargé.
 //  Ce fichier n'importe RIEN de la V2 : le composant (WennSimulation1221.jsx, hôte inscrit) est chargé par import() à l'ouverture.
 // ============================================================
+import { geldFrischAn } from "./wennGeldFrisch1223.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { wennEinsAn, optionenAn, montagAn, listeOhneLeeres } from "./wennEins1222.js";   // WENN-EINS P1 (planspiel:wenn_eins_1222 ; AUS : la Probe d'hier)
 import { planKonzeptAn } from "./plan1222/tor.js";   // WENN-EINS P3
@@ -88,7 +89,7 @@ export function wennSimAnlegen(app, { an = wennSimAn, einsAn = wennEinsAn, optAn
     if (knoten && knoten.parentNode === el) return;
     const neu = !knoten, rolle = el.closest(".pl-blatt-i");
     if (neu) {
-      knoten = document.createElement("div"); gilt = jetzt; const k = knoten;
+      knoten = document.createElement("div"); gilt = jetzt; const k = knoten; if (geldFrischAn()) merk.geldNeu = true;   // « Wenn? » s'ouvre : les coûts sont relus une fois
       k.addEventListener("focusin", (e) => { fokus = e.target; }); k.addEventListener("focusout", () => { if (k.isConnected) fokus = null; });
       einsLaden().then(async (M) => { const Z = optAn() ? await optLaden().then((O) => O.WennEinsOptionen, () => null) : null, U = moAn() ? await moLaden().then((O) => O.WennEinsMontag, () => null) : null, W = hdAn() ? await hdLaden().then((O) => ({ Angebot: O.Angebot, Blatt: O.Blatt }), () => null) : null, T = hdAn() ? await htLaden().then((O) => O.WennEinsHeute, () => null) : null; if (k !== knoten || wurzel) return; wurzel = M.montieren(k, { heute: app._heute || undefined, profil: app._profil || null, merk, markieren, projekte, ...(Z ? { Zusatz: Z } : {}), ...(U ? { Unten: U } : {}), ...(W ? { Hand: W } : {}), ...(T ? { Heute: T, ln: () => (app._q && app._q.leitstand ? app._q.leitstand.lnState : null) } : {}), ...(hdAn() ? { mehr: true } : {}) }); }, () => { /* module tombé : rien */ });
     }

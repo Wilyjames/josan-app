@@ -46,20 +46,20 @@ export function rechnungObjekt(k, r) {
   });
 }
 
-/** Une Baustelle au résultat lu (l'écran « Kosten & Erlöse », le mois montré). Null si elle n'a ni défaut ni facture manquante. */
+/** Une Baustelle au résultat lu (l'écran « Rentabilität », sa période : l'année en cours ; un projet, lui, compte toutes ses années : la période est écrite à côté de chaque montant). Null si elle n'a ni défaut ni facture manquante. */
 export function ergebnisObjekt(k, e, { stufe = null, alle = false } = {}) {
   // l'écran « Rentabilität » : « ohne erfassten Erlös — kein Defizit, sondern eine fehlende Rechnung »
   const minus = !e.erloesFehlt && (e.urteil === "defizit" || e.urteil === "defizit_vermutet");
   const s = stufe || (minus ? "defizit" : e.erloesFehlt ? "ohne_rechnung" : null);
   if (!s && !alle) return null;
-  const bid = k.bau(e.baustelle), zeitraum = txt(e.zeitraum);
+  const bid = k.bau(e.baustelle), zeitraum = txt(e.zeitraum), jahr = zeitraum.replace(/^Jahr /, "");
   // un coût en attente AVEC une proposition est déjà compté (statistik/logic.js#effektiveZuordnung) ; seul celui dont la Baustelle manque ne l'est nulle part
   const ohneOrt = liste(quelle(k.q, "kostenOffen")).filter((x) => x.ziel === "fehlt").length;
   const nochOffen = !e.kostenFehlen && ohneOrt > 0 ? [ohneOrt === 1 ? "1 Kostenposten hat noch keine Baustelle" : `${ohneOrt} Kostenposten haben noch keine Baustelle`] : [];
   return objekt({
     id: `ergebnis:${bid ? bid.slice(10) : txt(e.baustelle)}`, art: "baustelle", name: txt(e.baustelle), stufe: s,
     zustand: minus && e.urteil === "defizit" ? "blockiert" : minus || e.erloesFehlt || e.kostenFehlen ? "offen" : e.urteil === "kein_defizit" ? "ok" : "ohne",
-    grund: minus ? [`${e.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet"}${euro(e.gewinn) ? `: ${euro(e.gewinn)}` : ""}`, e.erloesFehlt && "Rechnung fehlt noch", e.kostenFehlen && "Kosten unvollständig", ...nochOffen]
+    grund: minus ? [`${e.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet"}${euro(e.gewinn) ? `: ${euro(e.gewinn)}${jahr ? ` (${jahr})` : ""}` : ""}`, e.erloesFehlt && "Rechnung fehlt noch", e.kostenFehlen && "Kosten unvollständig", ...nochOffen]
       : e.erloesFehlt ? ["Leistung erbracht, noch keine Rechnung", euro(e.kosten) && `Kosten bisher ${euro(e.kosten)}`, e.kostenFehlen && "Kosten unvollständig"] : e.kostenFehlen ? "Kosten unvollständig" : e.urteil === "kein_defizit" ? "Kein Defizit" : "Ergebnis unbekannt",
     verantwortlich: e.erloesFehlt ? "Statistik und Rechnung" : minus ? "Geschäftsführung" : null, links: [bid],
     bedingungen: [bedingung("erloes", "Rechnung vorhanden", e.erloesFehlt == null ? null : !e.erloesFehlt), bedingung("kosten", "Kosten vollständig", e.kostenFehlen == null ? null : e.kostenFehlen ? false : ohneOrt ? null : true),
@@ -80,7 +80,7 @@ export function wirtschaftObjekt(k, p) {
   const zustand = (minus && p.urteil === "defizit") || (ueber && !n) ? "blockiert" : minus || ueber || vor || p.erloesFehlt || p.kostenFehlen || ohneWert || p.geteilt ? "offen" : p.urteil === "kein_defizit" && v.quote != null ? "ok" : "ohne";
   return objekt({
     id: `projekt:${txt(p.id)}`, art: "projekt", name: txt(p.titel) || "Projekt", stufe: minus ? "defizit" : "vertrag", zustand,
-    grund: [minus && [p.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet", e(p.gewinn)].filter(Boolean).join(": "), v.quote != null ? `${prozent(v.quote)} des Vertrags verbraucht` : ohneWert ? "Kein Vertragswert eingetragen" : v.stufe === "ohne_preis" ? "Für die geleisteten Stunden fehlt ein Preis" : "Verbrauch nicht gelesen",
+    grund: [minus && [p.urteil === "defizit" ? "Defizit bestätigt" : "Defizit vermutet", e(p.gewinn) && `${e(p.gewinn)}${p.jahr ? ` (${p.jahr})` : ""}`].filter(Boolean).join(": "), v.quote != null ? `${prozent(v.quote)} des Vertrags verbraucht` : ohneWert ? "Kein Vertragswert eingetragen" : v.stufe === "ohne_preis" ? "Für die geleisteten Stunden fehlt ein Preis" : "Verbrauch nicht gelesen",
       vor && `voraussichtlich ${stundenText(v.prognose)} statt ${stundenText(v.stundenSoll)}`, ueber && (n ? "Nachtrag läuft" : "kein Nachtrag gestellt"), p.geteilt && "Baustelle gehört zu mehreren Projekten, Kosten nicht zuzuordnen", p.erloesFehlt && "Rechnung fehlt noch", p.kostenFehlen && "Kosten unvollständig"],
     verantwortlich: zustand === "ok" ? null : minus ? "Geschäftsführung" : "Projektleitung", frist: isoTag(p.bis) || null, stunden: typeof v.stundenIst === "number" ? v.stundenIst : null, links: liste(p.baustellen).map((b) => k.bau(b)),
     bedingungen: [bedingung("vertrag", "Vertragswert eingetragen", v.gesamt == null ? null : v.gesamt > 0), bedingung("rahmen", "Verbrauch im Vertrag", v.quote == null ? null : ueber ? (n ? false : "blockiert") : true), bedingung("tempo", "Voraussichtliche Stunden im Rahmen", v.prognose == null ? null : !(v.prognose > v.stundenSoll)),

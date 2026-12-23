@@ -195,6 +195,11 @@ export function planFolgen(data, opts = {}) { return dokumenteInvalidierungBuend
 export function planAnlassBleibt(anlass, bilanz) {
   return anlass === "plan" && !!bilanz && !!(bilanz.nichtGemessen || bilanz.geraetUebersprungen || bilanz.ohneRecht || (bilanz.ln && bilanz.ln.refus && bilanz.ln.refus.length) || (bilanz.checkliste && bilanz.checkliste.refus && bilanz.checkliste.refus.length)); // AUDIT 12-5 : ein gescheitertes Schreiben (refus) ist auch nichts Geschriebenes
 }
+/** Une lecture d'app_config est partie et aucune carte n'est là, même après l'attente bornée (4 s) de la première lecture. Hors équipe, démo, bancs sans lecture : faux. */
+async function schalterKarteFehlt() {
+  try { const { konfigAusstehend, konfigWarten } = await import("../../data/backendFlag.js"); if (!konfigAusstehend()) return false; await konfigWarten(); return konfigAusstehend(); }
+  catch { return false; }
+}
 /** HOTFIX LN-ZEITRAUM 11.11 — L'INTERRUPTEUR « SUR COMMANDE » (app_config
  *  read_from["ln:auf_kommando"] = "an"). AUS par défaut : le Wochenplan fait
  *  naître ses pièces comme avant. EIN : le Wochenplan ne fait plus NAÎTRE
@@ -203,7 +208,7 @@ export function planAnlassBleibt(anlass, bilanz) {
  *  Une pièce déjà née sur commande continue de suivre le plan. */
 export async function planFolgerAufKommando({ schalter = null } = {}) {
   if (typeof schalter === "boolean") return schalter;
-  try { const { schalterAn } = await import("../../data/backendFlag.js"); return !!schalterAn(SCHALTER_AUF_KOMMANDO); }
+  try { const { schalterAn } = await import("../../data/backendFlag.js"); return !!schalterAn(SCHALTER_AUF_KOMMANDO) || await schalterKarteFehlt(); }
   catch { return false; }
 }
 async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null, aufKommando = null, akteMitCheckliste = null, akten = null, freigabe = null, nurGruppe = null, nachKommando = null, bueroProjekte = undefined } = {}) {
@@ -453,6 +458,7 @@ const rechteDa = (frist) => new Promise((fertig) => {
 // « warnung » au journal du diagnostic (diag:errors), une fois par onglet et par motif.
 export const PLANFOLGER_DIAG = Object.freeze({
   ohneRechte: "planFolger: Rechte nicht rechtzeitig geladen — Leistungsnachweise und Checklisten aus dem Plan wurden in diesem Durchgang nicht abgeleitet; der nächste Durchgang versucht es erneut.",
+  schalterNichtGelesen: "planFolger: Schalterkarte (app_config) nicht lesbar — Durchgang ausgelassen, damit nichts von selbst entsteht, was ein Schalter zurückhält; der nächste Durchgang versucht es erneut.",
   koepfeAusgefallen: "planFolger: Dokument-Köpfe nicht lesbar (Netz oder Server) — Durchgang ausgelassen statt den ganzen Katalog zu laden; der nächste Durchgang versucht es erneut.",
 });
 function planFolgerDiag(art) {
@@ -462,6 +468,9 @@ function planFolgerDiag(art) {
 export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", anlass = null, kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen, rechteFrist = PLANFOLGER_RECHTE_FRIST_MS, freigabe = null, nurGruppe = null, nachKommando = null } = {}) {
   if (!DEMO && istTeamModus() && !(await rechteDa(rechteFrist))) { planFolgerDiag("ohneRechte"); return { ...leereBilanz(), ohneRecht: true, nichtGemessen: true }; }
   if (!darf(String(wer || "").split("|")[0])) return { ...leereBilanz(), ohneRecht: true };
+  // 23.12.2026 : la carte des interrupteurs n'a pas pu être lue (app_config en 5xx, réseau) : tous vaudraient AUS, et « ln:auf_kommando » allumé ne retiendrait plus
+  // rien : des pièces naissaient seules. Non lu n'est pas éteint : ce passage ne mesure rien, le suivant réessaie. Le clic d'une personne (freigabe) passe comme avant.
+  if (!DEMO && istTeamModus() && !(freigabe instanceof Set && freigabe.size > 0) && await schalterKarteFehlt()) { planFolgerDiag("schalterNichtGelesen"); return { ...leereBilanz(), nichtGemessen: true, schalterNichtGelesen: true }; }
   // 04.11.2026 · AUD-D08-406 — l'hôte (App.jsx) ne passe que le plan et les Stammdaten : les absences
   // (Präsenz « abwesend », Urlaub/Krank genehmigt) se lisent ici, pour que la dérivation ne mette pas une
   // personne absente sur le Nachweis. Lecture tombée = non mesuré (rien n'est retiré, lnwPlanEingaben.js).

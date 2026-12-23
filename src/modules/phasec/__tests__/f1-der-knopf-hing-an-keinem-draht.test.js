@@ -147,6 +147,8 @@ function welt() {
 /** L'hôte de la phase C, rendu une fois, avec son écran Checkliste ouvert. */
 async function checklisteRendern({ drole = "chefin", toast = () => {} } = {}) {
   const { default: PhaseCSchirme } = await import("../PhaseCSchirme.jsx");
+  // 23.12.2026 : gelesene, leere Schalterkarte (alles AUS) ; ungelesen hält der planFolger an (planfolger-ohne-schalterkarte-1223.test.js)
+  (await import("../../../data/backendFlag.js"))._readFromFuerBank({});
   Q.checkliste = null;
   const html = renderToStaticMarkup(createElement(PhaseCSchirme, {
     ziel: { schirm: PHASEC_SCHIRME.CHECKLISTE, baustelleKey: KEY },
