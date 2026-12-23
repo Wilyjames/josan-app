@@ -7,7 +7,7 @@ const gut = await probe('test-25-was-waere', process.argv[2], async T => {
   await T.tu('modus:2'); await fertig();
   T.pruefe('In der Simulation steht ein Knopf „Was wäre wenn?“', await T.js(() => !!document.querySelector('[data-do="sim:6"]')));
   T.pruefe('Die Stelle ist da', await T.js(() => typeof WW !== 'undefined')); if (await T.js(() => typeof WW === 'undefined')) return;
-  await T.tu('sim:6'); T.pruefe('Fünf Dinge zur Wahl', (await T.js(() => document.querySelectorAll('.wwa button').length)) === 5); await T.bild('leer');
+  await T.tu('sim:6'); T.pruefe('Sieben Dinge zur Wahl', (await T.js(() => [...document.querySelectorAll('.wwa button')].map(b => b.dataset.do.slice(6)).join())) === 'bsweg,neu,person,fahrzeug,frist,signal,geste'); await T.bild('leer');
   await T.tu('wwArt:bsweg'); await T.tu('wwNimm'); T.pruefe('Ohne Wahl sagt die Seite, was fehlt', /Wähle eine Baustelle/.test(await T.text('#wwFehlt')) && (await n()) === 0);
   /* 1 Baustelle weg */
   const bn = await T.js(() => WW.baustellen().sort((a, b) => b.n - a.n)[0].bn); await setz('#ww-bn', bn); await T.tu('wwNimm'); await fertig();
