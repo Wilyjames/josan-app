@@ -36,4 +36,8 @@ describe('direkt · motoren2 (Kommt, Kosten, Gelernt)', () => {
     const c = e((await spiele([teil], { WIRT: W, MOTLES: M })).K, 'kosten'); expect(c.gesamt.vertraege).toBe(71234); expect(c.satz).toMatch(/Erfasst sind 3 Ausgangsrechnungen\./)
     for (const [n, t] of [[1, /Erfasst ist 1 Ausgangsrechnung\./], [0, /noch keine Ausgangsrechnung/], [null, /Ausgangsrechnungen sind nicht gelesen/]]) expect(e((await spiele([teil], { WIRT: W, MOTLES: { ...M, rechnungen: n } })).K, 'kosten').satz).toMatch(t)
   })
+  it('ein Betrag im Text eines anderen Hauses bleibt ohne das Recht verborgen', async () => {
+    const BAU = { ...geber().BAU, finanzen: { m: { objekte: [{ id: 'r', zustand: 'offen', name: 'Rechnung', grund: '1.234,56 € offen', frist: '06.01.2027' }] } } }, l = async (o) => h((await spiele([teil], { BAU }, o)).K, '7').liste.find((x) => x.objekt === 'r').grund
+    expect(await l({})).toBe('1.234,56 € offen'); expect(await l({ profil: 'lnb' })).toBe('Betrag nicht sichtbar offen')
+  })
 })

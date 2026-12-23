@@ -1,6 +1,6 @@
 // Moteurs 1 à 5 : Ziel, Geht, Folgen, Plan, Halt (script d'origine : ausfuhr/f/motoren.js). Rien n'est recalculé ici : les résultats des modules de l'app sont écrits dans la forme de la page.
 import { kwVon } from '../kontext.js'
-import { ORT, de, kopfVon, liste, mehrzahl, namenVon, objekte, ohneKosten, plus, rund, schichtenDerWoche, std, wannVon, wochenStand } from '../motoren/hilfen.js'
+import { ORT, de, kopfVon, liste, mehrzahl, namenVon, objekte, ohneEuro, ohneKosten, plus, rund, schichtenDerWoche, std, wannVon, wochenStand } from '../motoren/hilfen.js'
 
 const BED = Object.freeze({ person: 'bed.person_regel', einweisung: 'bed.einweisung', fahrzeug: 'bed.fahrzeug', fahrt: 'bed.fahrt', unterkunft: 'bed.unterkunft', material: 'bed.material', kraftstoff: 'bed.kraftstoff', system: 'bed.system' })
 const ZAHL = ['keine', 'eine', 'zwei', 'drei', 'vier', 'fünf', 'sechs']
@@ -97,8 +97,9 @@ export const teil = {
       faelle: liste(FAELLE).filter((f) => f.folgen && f.folgen.length > 1).map((f) => ({ id: f.id, titel: f.titel, orte: [...new Set(f.folgen.map((x) => x.ort).filter(Boolean))], stunden: f.stunden })), verbindungen: ABL ? liste(ABL.links).length : null, ...ng([vg, 'Folgen der Ereignisse'], [ABL, 'Laufende Abläufe'], [FAELLE, 'Offene Fälle']) })
 
     // 4 · Der beste Plan
+    const ruhig = K.werte.has('KRISEECHT') && !!L   // gelesen, und keine Störung zum Durchspielen
     const plan = kopf('plan', { satz: lageSatz, suche: V.suche || { vollstaendig: false, knoten: null }, optionen: liste(V.optionen).map((o) => ({ ...optVon(o), schritte: o.schritte.map((s) => ({ text: s.text, objekt: bauId(s.schichtId), person: s.personId ? maName(s.personId) : null, fahrzeug: s.fahrzeugId ? fzName(s.fahrzeugId) : null, zuBestaetigen: s.zuBestaetigen })), handarbeit: o.handarbeit.map((h) => ({ text: h.text, ort: ORT[h.profil] || null })) })),
-      krise: { titel: K.werte.has('KRISEECHT') ? kriseTitel(KE) : 'Störungen: nicht gelesen', satz: KE ? KE.satz : K.werte.has('KRISEECHT') ? 'Es gibt nichts durchzuspielen.' : NG, ohneHandeln: KE ? KE.ohneHandeln : null, fristen: liste(KE && KE.fristen).map((f) => ({ objekt: bauId(f.schichtId), baustelle: f.baustelle, wann: f.wann, rest: f.restText, stunden: std(f.minutenOffen), gruende: f.gruende, ort: ORT[f.profil] || null })), plaene: liste(KE && KE.plaene).map((p) => ({ id: p.key, titel: p.titel, fehlt: p.fehlt, grund: p.grund || null, option: p.option ? optVon(p.option) : null })), empfohlen: KE ? KE.empfohlen : null },
+      krise: { titel: KE || ruhig ? kriseTitel(KE) : 'Störungen: nicht gelesen', satz: KE ? KE.satz : ruhig ? 'Es gibt nichts durchzuspielen.' : NG, ohneHandeln: KE ? KE.ohneHandeln : null, fristen: liste(KE && KE.fristen).map((f) => ({ objekt: bauId(f.schichtId), baustelle: f.baustelle, wann: f.wann, rest: f.restText, stunden: std(f.minutenOffen), gruende: f.gruende, ort: ORT[f.profil] || null })), plaene: liste(KE && KE.plaene).map((p) => ({ id: p.key, titel: p.titel, fehlt: p.fehlt, grund: p.grund || null, option: p.option ? optVon(p.option) : null })), empfohlen: KE ? KE.empfohlen : null },
       engsteNacht: { ausgang: KR.ausgang || { text: NG, datum: null }, verstehen: KR.verstehen, engpass: KR.goulot, stoerung: KR.stoerung, plaene: KR.plaene, satz: KR.satz || NG, nichtGelesen: KR.nichtGelesen }, ...ng([V0, 'Bester Plan'], [KRISE, 'Engste Nacht']) })
 
     // 5 · Was hält die Woche aus?
@@ -107,6 +108,7 @@ export const teil = {
     const halt = kopf('halt', { satz: w ? w.satz : SCHWACH.grund || NG, geprueft: w ? w.geprueft : null, vollstaendig: w ? w.vollstaendig : false, nichtGelesen: mitNg(w && w.nichtGelesen, [w, 'Schwachstellen der Woche'], [SZERG, 'Szenarien'], [FRAG, 'Einzelpunkte']),
       punkte: liste(w && w.punkte).map((p) => ({ art: p.art, name: punktName(p, SCHWACH.welt, maName), id: p.id, einzelpunkt: p.einzelpunkt, knapp: p.knapp, verloren: std(p.minutenVerloren), betroffen: std(p.minutenBetroffen), baustellen: p.baustellen, objekte: p.engagementIds.map(bauId), funktionen: liste(p.funktionen).map(funktionName), text: p.text })),
       baustellen: liste(w && w.baustellen).map((b) => ({ name: b.baustelle, punkte: b.punkte, stunden: std(b.minuten) })), einzelpunkte: { satz: FRAG ? FRAG.text : NG, geprueft: FRAG ? FRAG.geprueft : null, zeilen: liste(FRAG && FRAG.zeilen) }, szenarien })
-    return { MOTTEIL: { ziel, geht, folgen, plan, halt } }
+    const aus = { ziel, geht, folgen, plan, halt }
+    return { MOTTEIL: darf ? aus : ohneEuro(aus) }
   },
 }

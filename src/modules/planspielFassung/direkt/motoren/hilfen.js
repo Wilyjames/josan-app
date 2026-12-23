@@ -48,5 +48,7 @@ export function schichtenDerWoche(K, montag, { Q, EIN }) {
 }
 /** Une copie sans aucun montant : chaque champ « kosten » devient null (profil sans droit aux Beträge). */
 export const ohneKosten = (x) => (Array.isArray(x) ? x.map(ohneKosten) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, /^kosten/i.test(k) ? null : ohneKosten(v)])) : x)
+/** Les montants écrits dans une phrase (« 99,00 € offen », lu dans une autre maison) : cachés sans le droit aux Beträge. */
+export const ohneEuro = (x) => (typeof x === 'string' ? x.replace(/[-−]?\d[\d.]*(?:,\d+)?\s*(?:€|Euro\b|EUR\b)/g, 'Betrag nicht sichtbar') : Array.isArray(x) ? x.map(ohneEuro) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, ohneEuro(v)])) : x)
 /** La tête d'un moteur : son nom, son état et sa phrase, tels que le modèle des neuf moteurs de l'app les dit. */
 export const kopfVon = ({ MOTORENZ, WERTE }) => { const Z = Object.fromEntries(MOTORENZ.zeilen.map((z) => [z.id, z])); return (id, ergebnis) => ({ id, name: Z[id].name, macht: Z[id].macht, zustand: Z[id].zustand, wort: Z[id].wort, satz: Z[id].gerade, um: WERTE.um, ergebnis }) }

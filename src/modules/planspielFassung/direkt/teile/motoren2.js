@@ -1,6 +1,6 @@
 // Moteurs 6 à 8 : Kommt, Kosten, Gelernt (script d'origine : ausfuhr/f/motoren2.js, et le nettoyage de « gelernt » de motoren3.js).
 import { berlin } from '../kontext.js'
-import { GLIED, de, gelesen, isoAus, kopfVon, liste, mehrzahl, namenVon, objekte, plus, rund, schichtenDerWoche, std, wannVon, wochenStand } from '../motoren/hilfen.js'
+import { GLIED, de, gelesen, isoAus, kopfVon, liste, mehrzahl, namenVon, objekte, ohneEuro, plus, rund, schichtenDerWoche, std, wannVon, wochenStand } from '../motoren/hilfen.js'
 
 const MAISONS = Object.freeze(['profil/einsatzleiter', 'fuhrpark', 'kraftstoff', 'antraege', 'projekte', 'berichte', 'verwaltung', 'qm', 'material', 'unterkunft', 'finanzen'])
 const NICHT_SICHTBAR = 'Beträge sind für dein Profil nicht sichtbar.'
@@ -93,6 +93,7 @@ export const teil = {
       vorschlaege: summe('n'), entschieden: summe('entschieden'), ausgefuehrt: aus, arten: (A || []).map((x) => ({ status: x.status, stufe: x.stufe, zahl: x.n, seit: tag(x.von), bis: tag(x.bis) })), wochenGemessen: pg.wochen, vergleich: pg.gares.map((g) => ({ bahnhof: 'g' + g.nr, satz: g.satz })),
       geloest: { zahl: X ? X.zahl : null, mitteTage: X ? rund(X.mitte_tage) : null, jeArt: liste(X && X.je_regel).map((x) => ({ name: wort(x.regel), zahl: x.n })) }, einstellungenGeaendert: (R || []).map((x) => ({ art: x.art, zahl: x.n, zuletzt: tag(x.zuletzt) })),
       entscheidungenGespeichert: N, entscheidungenText: N == null ? 'Gemeinsame Entscheidungen: nicht gelesen.' : N ? `${mehrzahl(N, 'gemeinsame Entscheidung ist', 'gemeinsame Entscheidungen sind')} gespeichert.` : 'Keine gemeinsame Entscheidung ist gespeichert (Geschichte einer Entscheidung: leer).', stufen: LERN.beweisStufen(null).stufen.map((s, i) => ({ nr: i, wort: s.wort, weiss: s.weiss })), ...(ng.length ? { nichtGelesen: ng } : {}) })
-    return { MOTTEIL2: { kommt, kosten, gelernt } }
+    const aus = { kommt, kosten, gelernt }
+    return { MOTTEIL2: darf ? aus : ohneEuro(aus) }
   },
 }
