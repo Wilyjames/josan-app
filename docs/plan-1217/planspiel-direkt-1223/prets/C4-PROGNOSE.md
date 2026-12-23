@@ -101,6 +101,7 @@ Essai (monde `dienst`, `chefin` et `fuhrpark`) : les lectures de l'app seule d'a
 | `netz_wort_memo_1221` | mémoire technique du juge des étapes (`20261222110000_perf_netz_wort_memo_1221.sql:105`, `20261222125200_perf_netz_schutz_wort_1222.sql:59`) ; peut se vider | Oui, quand la Steuerung s'ouvre (`netz_zwilling_verlauf`, `netz_eskalation_lesen`) |
 
 - Nuance : pour les deux dernières, si personne n'a encore ouvert ces écrans, le direct écrit le premier.
+- Vu par K10 (son essai, `r1-inhalt.mjs`, c4/direkt-k10b-1223 @ 6f25bd4e4ae) : `tagesbericht_ablaeufe_lesen` (`tagesbericht/ablaufRepository.js:78`) remplit aussi `netz_wort_memo_1221`. Pas rejoué ici.
 - Nuance : `teile/files.js:18` lit avec `an: () => true`, sans regarder la clé `zwilling:ein_zustand_1213`. Elle est « an » dans la carte des clés du banc ; éteinte, seul le direct écrirait. À C2-PLAN-QUELLEN.
 - Pour une lecture strictement seule : `planspiel_fassung_fakten` et `planspiel_fassung_fakten_meine_1223` n'écrivent pas, mais rendent moins de champs. Échange pas essayé.
 
