@@ -93,6 +93,13 @@ function stufe(schichten, nr, label) {
   return { zustand: "offen", wert: `${ja} von ${werte.length} ${label}` };
 }
 
+/** Glied 3 d'une Schicht pas encore finie : `einsaetze` de l'hôte s'arrête à maintenant, le verdict porte { ja, soll }. */
+const zusagen = (v, z) => {
+  const b = v && v.bestaetigt;
+  if (z.zustand !== "ungelesen" || !b || !(b.soll > 0)) return z;
+  return { zustand: b.ja === b.soll ? "erfuellt" : "offen", wert: `${b.ja} von ${b.soll} bestätigt` };
+};
+
 /**
  * La chaîne de CET engagement → { glieder: [{nr,label,zustand,text,wert}], bruch: {nr,label,text}|null, satz }.
  * Le maillon cassé = le premier « offen » ; sans maillon cassé, le premier non lu est nommé (« nicht gelesen ab … »).
@@ -108,7 +115,7 @@ export function ketteEinsatz(v, einsaetze = null, { jetzt = null } = {}) {
     else if (g.nr === 2) {
       if (q.Wochenplan !== "gelesen") z = { zustand: "ungelesen", wert: NG };
       else { const f = ARRAY(v && v.fehlend).map(String).filter(Boolean); z = f.length ? { zustand: "offen", wert: `Posten offen: ${f.join(", ")}` } : { zustand: "erfuellt", wert: "Team vollständig" }; }
-    } else if (g.nr === 3) z = stufe(sch, 3, "bestätigt");
+    } else if (g.nr === 3) z = zusagen(v, stufe(sch, 3, "bestätigt"));
     else if (g.nr === 6 && !lageFreigabeAn()) z = { zustand: "nie", wert: `${NG} · kein Lohn im Zwilling` };   // fix:v2_lage_freigabe_1221 AN : les stufen[6] de l'hôte
     else if (vorbei === false) z = { zustand: "faellig_nicht", wert: "noch nicht fällig" };
     else z = stufe(sch, g.nr, g.nr === 4 ? "durchgeführt" : g.nr === 5 ? "nachgewiesen" : g.nr === 6 ? "freigegeben" : "in der Bilanz");
