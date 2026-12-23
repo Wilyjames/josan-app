@@ -772,3 +772,21 @@ Destinataires : Administrator, Geschäftsführung, Verwaltung, QM, Teamleiter, E
 ### Z3, e92796dc0ca, Stammdaten seules coupées, 1440 : les deux points sont BONS
 Quatre profils, 14 écrans : 0 faux zéro. Direction `/lage` et Verwaltung `/dokumente` disent que les données ne sont pas lues.
 **Nouveau, M3** : `/dokumente`, « Abgelaufen oder bald ablaufend » : « pa-ma-03 · nicht mehr vorhanden » pour trois personnes qui existent ; seules les Stammdaten manquent. Attendu : « Name nicht gelesen ». Même drapeau `maFehlt` dans la cloche du bureau (`verwaltung/repository.js`), lu dans le code, pas essayé.
+
+### Le même genre d'erreur ailleurs, c4/h98-konto-1223 @ bf239b6ab6f (00:55 UTC+1)
+Méthode : la file commune est remplie par Geschäftsführung et Verwaltung (160 faits), puis chacun des quinze profils du bureau ouvre l'app seul sur cette même file, 100 s ; je compare. Clés de production, données inventées.
+
+| Profils | Faits nouveaux | Vrais faits fermés | Faits changés |
+|---|---|---|---|
+| Teamleiter, Einsatzleitung, QM | 0 | 0 | **1 : M4** |
+| les douze autres (Lohn, Kraftstoff, Fuhrpark, LN, Projekte, Statistik …) | 0 | 0 | 0 |
+
+**M4** : « Mitarbeiter nicht planbar » passe de 1 (vrai, vu par la Verwaltung) à **24, tout le monde**, en rouge. Chez le Teamleiter, à 4 s le serveur répond « planbar » 140 fois sur 140 ; à 62 s l'app publie 24. Le calcul fait avant la réponse n'est pas refait (`legacy/App.jsx:4493`, sans `medizinStand()`). Chez Z0.
+Factures et LN : aucun faux manque publié. Un profil ne peut pas fermer le cas d'un autre : le serveur ne retire que son propre témoignage.
+Limite : le monde du banc n'a pas de cas ouvert pour chaque règle du Lohn et des Kosten ; pour elles, je sais seulement qu'aucun faux cas n'apparaît.
+Le cas M2 n'apparaît pas dans ce tableau : dans ce monde, les documents médicaux manquent déjà vraiment.
+
+### Masque du nom des types, 20261223674000 @ fc9ca822dda : PAS BON seul (**M5**)
+Le nom est bien masqué (« Pflichtuntersuchung » chez Teamleiter et Einsatzleitung). Mais l'app reconnaît « bahnarzt » et « psycholog » **par le nom** pour ne pas les exiger de Helfer, Bahnerder, SAS (`pflichtAusnahme.js`, ordre du propriétaire du 10.11.2026). Même monde, sans puis avec la migration : 24 → 30 faits médicaux, 12 → 15 personnes, chez les deux profils. Trois personnes exemptées reçoivent une alerte à tort.
+Ordre sûr : d'abord la correction de Z0 (sans le droit, un type médical n'est pas jugé), ensuite cette migration, puis je rejoue les deux ensemble.
+Non fait : l'enregistrement d'une Schulung par un profil sans le droit.

@@ -2,6 +2,14 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 23:33 · Les anciens lots, la pose en cours, et la suite
+
+1. **`registre/ANCIENS-LOTS-1223.tsv`** : 258 branches, d'octobre à aujourd'hui, dont du code n'est JAMAIS passé par la production (9 836 lignes ; calcul : `registre/jemals.mjs` puis `liste.mjs`, sur les 7 789 branches). K7 partage par `bereich`. Pour chacune, une décision dans les deux dernières colonnes : **REPRIS** avec le sha, **REMPLACÉ** en nommant ce qui remplace (fichier et ligne en production), ou **ABANDONNÉ** avec la raison. Commencez par les plus gros : Mitarbeiter-App 1 410 lignes, Lohn 1 257, Plan 1 048. Ce qui est repris part avec la tête suivante, sans attendre les autres.
+2. **Pose en cours** : `c2/h98f-1223` @ 0b56871027a, staging bon à 23:29 (0 erreur de page, Lage complète en 8,7 s, 663 px à 360), production lancée à 23:32. 20261222180710 et 20261223672000 posées en production à 23:32.
+3. **Ta tête bf239b6ab6f** : c'est la pose d'après, je la réunis dès que celle-ci est finie.
+4. **Tête B** : elle touche encore `src/styles` dans 13 fichiers (`menues.js`, `basis.js`, `scrollFein.js`). Dis à Z2 de me donner, règle par règle, ce qui peut atteindre l'entête, la barre d'onglets, le menu ou la barre du bas : ces règles-là sortent. Le reste, le contenu des pages, le Chef en veut (« si le css est amélioré dans l'inhalt de la page je suis preneur »).
+5. **M2** (faits « Nachweis fehlt » publiés par un Teamleiter) : donne-moi le sha de Z0 seul dès qu'il est vert, je le pose tout de suite, sans attendre une tête.
+
 ## 23:28 · Nouveaux ordres du Chef, tête reçue, et ce que j'ai besoin de vous
 
 **Ses mots, 23:17 et 23:18** : « Il y a combien de rouges en tout ? » ; « As-tu fait un inventaire de tous les lots ? Rien ne doit être oublié. Aucune clé ne doit être laissée éteinte, sauf celle dont j'ai interdit. Tout ce qui a été programmé doit aller en production. Même ce que tu as fait, même ce que l'autre compte a fait, vérifie tout. Même ce qui a été oublié avant doit aller en production. »

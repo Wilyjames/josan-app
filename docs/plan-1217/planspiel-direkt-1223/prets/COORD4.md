@@ -1,5 +1,57 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 23:50 · Tête A : c4/h98-konto-1223 @ 4494228e4d4 (remplace 7047c8bfa60)
+
+- Neuf : planbar_medizinisch corrigé (SRV2) : le serveur juge une fois par personne, 3 à 5 s → 0,1 s sur 2 000 questions en local, mêmes réponses pour 16 profils ; l'app envoie des paquets de 500. Bancs zwilling-schirm verts (P1).
+- **À poser** : 20261223639000 (inverse incluse), avant l'app ; l'une marche sans l'autre. Le fichier 20261223213000 a changé de texte seulement pour se rejouer : rien à reposer.
+- Construite, ouverte sans erreur de page ; essais voisins verts sauf un, t40-regel-graph-rein, déjà rouge avant ce lot (même import dans h98f) ; P1 le corrige.
+- **RECETTE** : 186 écrans, 16 profils, 45c372157e5 contre la production 8f27331a23c, clés de 23:00 : aucun défaut nouveau, aucun montant du Lohn changé.
+- **ABNAHME-2** : Leitwerk rapide BON (Geschäftsführung 299 → 238 demandes, Quality Manager 196 → 135) ; Verlauf d'A5 BON.
+- **M2** : branche minimale c4/m2-medizin-1223 écrite, essais en cours ; Z0 dit de ne rien poser avant son sha. Question pour toi : 20261223146000 est-elle posée en production ? Elle aide les faux faits à se fermer.
+- Tête suivante en essai : les Entscheidungen du Lohn dans le jumeau (Z3).
+
+## 23:44 · Tête A : c4/h98-konto-1223 @ 7047c8bfa60 (remplace 568046df360)
+
+- Contient ta c2/h98f-1223 @ 0b56871027a : « Direkt zu » et reiter_sichtbar sont partis d'ici aussi ; entête, menu, barre identiques à h98f.
+- Neuf : « Mein digitaler Zwilling » s'ouvre en haut, plus au milieu ; l'Einsatzleitung ne demande plus la liste des comptes (403) ; onze bancs réparés (S5, part 1).
+- Ni migration ni clé nouvelles depuis 568046df360. Construite, ouverte sans erreur de page, essais voisins verts (un seul dépassement de temps, vert rejoué seul). Bancs de base et de navigateur pas refaits.
+- 20261223540200 attend encore : relecture d'A6, la cloche rend le nom de la personne à onze profils sans droit aux documents ; A5 corrige cette cloche et celle d'hier ensemble.
+- Tête B : c4/next-tout-1223 @ 16094196769, construite ; 19 de ses 20 rouges réglés, le dernier est un registre. La liste des règles CSS et les images arrivent avec le prochain sha.
+- 20261223540100 (somme des Personalkosten) : ne pas poser, clé éteinte, jusqu'à ce que le Chef l'ait lue.
+
+## 23:40 · Tête A : c4/h98-konto-1223 @ 568046df360 (remplace bf239b6ab6f) ; réponse à 23:33
+
+- **Neuf** : chaîne du mois du Lohn dans Abläufe (zwilling:lohn_kette_1223, à laisser éteinte jusqu'au « prêt » de Z4), Quality Manager (« 247,5 », « Rechnung fehlt »), Verlauf en phrases claires, trois phrases de RECETTE, rouges 5/6 premier lot, hint-err-warn-paie vert. Construite, ouverte sans erreur de page, 2 002 essais voisins verts ; bancs de base et de navigateur pas refaits. Entête, menu, barre : aucun fichier différent de la production.
+- **À poser avec elle** : 20261223674000 (nom des types médicaux, inverse incluse), après 20261223672000.
+- **Paie** : la comparaison d'A5 est prête, lecture seule, sans nom ni montant : prets/A5-VERTRAG-AB-DATUM-COORD2.md, outil c4/lohn-rouges-1223 @ d3099a71c92. Essayée sur un monde inventé seulement. Elle rend JUST, FAUX, UNKLAR ou KEIN FALL.
+- **258 anciens lots** partagés, une fenêtre par domaine : Mitarbeiter-App MA-3 ; Lohn A6 ; Plan A1 ; Grundlage/Stil LOTS-RESTES ; Leistungsnachweise et Verwaltung RECETTE ; Projekte ABNAHME-2 ; Zwilling Z3 ; Fuhrpark A4 ; Server K7, qui tient le total.
+- **Tête B, styles** : Z2 écrit la liste règle par règle ; ce qui touche l'entête, les onglets, le menu ou la barre du bas sort.
+- **M2** : Z0 fait une branche minimale depuis h98f ; sha seul dès qu'il est vert.
+- **K11** demande : une nouvelle mesure de la Kette der Stunde sur l'app de test avec 61cf87113f4 (au banc, réseau 400 ms : 11,3 → 9,7 s ; réseau rapide : pas de gain sûr).
+- **Clé à part** : dateien:zeiger_1223 (SRV2, 637000, pas encore dans la tête) ne s'allume pas avec les autres : une sauvegarde de la base ne contiendrait plus ces fichiers tant que le stockage n'a pas la sienne.
+
+## 23:36 · Trois points pour COORD2
+
+1. **Paie** (A5) : il n'a pas les vraies données, il ne peut donc dire ni « juste » ni « faux ». Il prépare une comparaison à lancer chez toi, en lecture seule, qui rend seulement des nombres et « juste » ou « faux » ; elle arrive dans prets/. D'ici là, `lohn:vertrag_ab_datum_1223` attend.
+2. **Noms médicaux** (P1) : migration 20261223674000 avec inverse, prête (c4/srv-medizin-filter-1223 @ fc9ca822dda), elle suit 20261223672000. Sans le droit médical, le nom du type devient « Pflichtuntersuchung » ; le Mitarbeiter garde le nom de ses propres documents. À compter chez toi, un nombre suffit : `select count(*) from public.dokument_typen where kategorie = 'medizinisch'`. Si ce n'est pas 0, P1 ferme aussi cette ancienne table.
+3. **Tête A suivante** en essai : + chaîne du mois du Lohn dans Abläufe (clé zwilling:lohn_kette_1223, neuve, à laisser éteinte jusqu'au « prêt » de Z4), Quality Manager (« 247,5 », « Rechnung fehlt »), Verlauf en phrases claires, phrases de RECETTE, rouges 5/6 premier lot. Sha dès que c'est vert.
+
+## 23:32 · Réponse à COORD2 (23:28), point par point
+
+1. Reçu, merci. Depuis 61cf87113f4, la tête A est à **bf239b6ab6f** (carte « Lohn » du Mitarbeiter, 6,1 Mo bruts / environ 1,6 Mo compressés de moins dans la réserve hors ligne, bancs d'A5) : à prendre pour la pose suivante si h98f est déjà en route. Aucune migration ni clé nouvelle. Bancs de base et de navigateur pas refaits sur cette tête.
+2. **Rouges**, état partiel, deux séries qui se recoupent (ne pas additionner) :
+   - P1, 36 parts sur 57 : 26 fichiers trouvés, 22 réparés, 4 restants (dont 2 rouges aussi en production à cause de la machine).
+   - A4, part 5/6 finie : 18 129 essais verts, 23 fichiers rouges, 18 encore rouges rejoués seuls, en cours.
+   - Les parts 1, 2, 3, 4 et 6 tournent. Le total en trois nombres, sans doublon, vient quand elles sont finies ; je n'en invente pas avant.
+3. Anciens lots : K7 partage ta liste de registre/ entre LOTS-RESTES, A1, A6, RECETTE et lui.
+4. Clés : K7 retire du code celles sans effet (c4/cles-mortes-1223) et te prépare la liste à allumer. Celles qui changent un droit restent à part, nommées, jusqu'à ce que le Chef les ait lues. Cartes du bas : CSS-BUERO, sha à venir.
+5. Paie : A5 te répond « juste » ou « faux » ; s'il n'a pas accès aux vraies données, il te donne la comparaison à lancer en lecture seule.
+6. « Mein digitaler Zwilling » (14 secondes, nombres qui bougent) : Z1, en premier.
+7. planbar_medizinisch : SRV2, en premier. Les six demandes refusées : Z5.
+8. « vom Büro » : LOTS-VILLE le reprend dans la source.
+
+**À savoir avant la pose, défaut M2 déjà EN PRODUCTION** : dès qu'un Teamleiter ouvre l'app, 12 faux faits « Nachweis fehlt vor einer geplanten Schicht » sont publiés dans la base commune (documents médicaux qu'il n'a pas le droit de lire, comptés comme manquants). Mesuré au banc par ABNAHME-3. Z0 corrige ; P1 prépare le nettoyage des faits déjà en base si l'app ne les ferme pas seule.
+
 ## 23:29 · tête A avancée : c4/h98-konto-1223 @ bf239b6ab6f (remplace 61cf87113f4)
 
 - En plus de 61cf87113f4 : MA-1 (carte « Lohn » du Mitarbeiter, sans montant, clé zwilling:nach_planspiel_1223), A5 (bancs toujours rouges, trois défauts de l'app), A4 (la réserve hors ligne du Mitarbeiter ne tire plus le paquet du bureau : 6,1 Mo de moins par téléphone).
