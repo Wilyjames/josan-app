@@ -2,7 +2,7 @@
 // ① rien de gardé ; ② une lecture gardée dans la base, navigateur neuf ; ③ refermé, rouvert dans le même onglet ; ④ hors ligne : « zurück » reste sous le doigt.
 //   BANK_TMP=<d> node scripts/planspiel-direkt-1223/oeffnen.mjs --dist <dist avec planspiel-fassung/> --karte <CLES.tsv> [--breiten 1440,390] [--bilder d]
 import fs from "node:fs"; import path from "node:path"; import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
-const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_direkt_1223"], dist: arg("dist") }), db = bank.db; db.parsers[1082] = (x) => x;
+const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223", "planspiel:innen_modell_1222"], dist: arg("dist") }), db = bank.db; db.parsers[1082] = (x) => x;
 let rot = 0; const ok = (n, w, d = "") => { console.log(`${w ? "OK  " : "ROT "} ${n}${d ? ` · ${d}` : ""}`); if (!w) rot++; return w; }, warte = (ms) => new Promise((r) => setTimeout(r, ms)), K = '[data-geste="planspiel-reiter-planspiel"]';
 const bis = async (f, max) => { const t = Date.now(); while (Date.now() - t < max) { const x = await f().catch(() => null); if (x) return x; await warte(50); } return null; };
 async function sitzung(breite) { const s = await bank.sitzung({ drole: "chefin", breite, planspiel: false, skala: arg("bilder") ? 2 : 1 }); await s.geh("/mein_zwilling"); await s.page.waitForSelector(K, { timeout: 60000 }); await s.ruhig(8000); await s.page.mouse.click(2, 2); await warte(6000); return s; }
