@@ -1495,7 +1495,7 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = 
     bestaetigt: 0, abgelehnt: 0,
     beendet: 0, problem: 0, fahrzeugeVermieden: 0,
     geschaetzt: { km: 0, liter: 0, betrag: 0 }, bestaetigtReal: { km: 0, liter: 0, betrag: 0 },
-    auslastung: null, ablehnGruende: {}, jeBaustelle: {} };
+    auslastung: null, ablehnGruende: {}, jeBaustelle: {} }; const ohne = { geschaetzt: 0, real: 0 };   // A4 (23.12) : trajets dont la distance n'est pas connue — « 0 km » n'est pas une mesure
   let sitze = 0, besetzt = 0;
   for (const fg of fahrgemeinschaften || []) {
     if (fg.status === "Bestätigt") {
@@ -1511,11 +1511,11 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = 
           st.bestaetigtReal.betrag = R2_(st.bestaetigtReal.betrag + (fg.betrag || 0));
         }
       }
-      sitze += +fg.plaetze || 0;
+      if (fg.kmErsparnis == null) { ohne.geschaetzt++; if (fg.durchgefuehrt) ohne.real++; } sitze += +fg.plaetze || 0;
       besetzt += (fg.mitfahrer || []).length;
       const b = clean(fg.baustelle);
       st.jeBaustelle[b] = st.jeBaustelle[b] || { bestaetigt: 0, kmErsparnis: 0 };
-      st.jeBaustelle[b].bestaetigt++;
+      st.jeBaustelle[b].bestaetigt++; if (fg.kmErsparnis == null) st.jeBaustelle[b].ohneStrecke = (st.jeBaustelle[b].ohneStrecke || 0) + 1;
       st.jeBaustelle[b].kmErsparnis = R2_(st.jeBaustelle[b].kmErsparnis + (fg.kmErsparnis || 0));
     }
     if (fg.status === "Abgelehnt") {
@@ -1526,7 +1526,7 @@ export function fgStatistik(fahrgemeinschaften = [], vorschlaege = [], regeln = 
     if (fg.status === "Beendet") { st.beendet++; if (fg.durchgefuehrt) beendetErsparnisZaehlen(st, fg, R2_); } // 27.10.2026 · audit FG n°7
     if (fg.status === "Problem") st.problem++;
   }
-  st.auslastung = sitze > 0 ? Math.round(besetzt / sitze * 100) / 100 : null;
+  st.auslastung = sitze > 0 ? Math.round(besetzt / sitze * 100) / 100 : null; if (ohne.geschaetzt) st.ohneStrecke = ohne;
   // ============================================================
   //  04.11.2026 · AUD-D13-003 — LES LITRES DE L'ÉCRAN SUIVENT LA RÈGLE DE
   //  L'ÉCRAN. `liter`/`betrag` sont figés à la création de chaque trajet avec

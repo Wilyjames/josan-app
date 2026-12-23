@@ -76,8 +76,13 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
   const topBaustellen = Object.entries(st.jeBaustelle)
     .sort((a, b) => b[1].kmErsparnis - a[1].kmErsparnis).slice(0, 5);
 
-  const geschaetzt = euro(st.geschaetzt.betrag);
-  const real = euro(st.bestaetigtReal.betrag);
+  // A4 (23.12) : une distance inconnue n'est pas « 0,00 € · 0 km ». Rien de mesuré : « nicht berechnet » ; en partie : le compte à côté.
+  const ohne = st.ohneStrecke || { geschaetzt: 0, real: 0 };
+  const betragText = (topf, n) => (n && !topf.km && !topf.betrag ? tt("nicht berechnet") : euro(topf.betrag));
+  const ohneText = (n) => `${n} ${tt(n === 1 ? "Fahrt ohne Strecke" : "Fahrten ohne Strecke")}`;
+  const unterzeile = (topf, n) => (n && !topf.km && !topf.betrag ? ohneText(n) : `${zahl(topf.km)} km · ${zahl(topf.liter)} L${n ? ` · ${ohneText(n)}` : ""}`);
+  const geschaetzt = betragText(st.geschaetzt, ohne.geschaetzt);
+  const real = betragText(st.bestaetigtReal, ohne.real);
 
   return (
     <>
@@ -116,12 +121,12 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
         <div className="kpi fg-kpi"><div className="ka gold" />
           <div className="kl">{tt("Ersparnis geschätzt")}</div>
           <div className={kv(geschaetzt)}>{geschaetzt}</div>
-          <div className="fns fg-kpi-sub">{`${zahl(st.geschaetzt.km)} km · ${zahl(st.geschaetzt.liter)} L`}</div>
+          <div className="fns fg-kpi-sub">{unterzeile(st.geschaetzt, ohne.geschaetzt)}</div>
         </div>
         <div className="kpi fg-kpi"><div className="ka gruen" />
           <div className="kl">{tt("davon BESTÄTIGT real (durchgeführt)")}</div>
           <div className={kv(real)}>{real}</div>
-          <div className="fns fg-kpi-sub">{`${zahl(st.bestaetigtReal.km)} km · ${zahl(st.bestaetigtReal.liter)} L`}</div>
+          <div className="fns fg-kpi-sub">{unterzeile(st.bestaetigtReal, ohne.real)}</div>
         </div>
       </div>
 
@@ -153,7 +158,7 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
               <div key={b} className="drow">
                 <span className="w150 dchip"><span className="wchip green">{`${x.bestaetigt}${tt("×")}`}</span></span>
                 <span className="grow">{b}</span>
-                <span className="mono dwert">{zahl(x.kmErsparnis)} km</span>
+                <span className="mono dwert">{x.ohneStrecke && !x.kmErsparnis ? tt("nicht berechnet") : `${zahl(x.kmErsparnis)} km`}</span>
               </div>))}
           </>}
         </div>
