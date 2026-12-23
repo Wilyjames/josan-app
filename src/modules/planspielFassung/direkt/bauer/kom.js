@@ -9,6 +9,7 @@ import { regelName } from '../../../signale1216/einName1223.js'
 import { prognosenBewerten } from '../../../v2/ansicht/prognose134/prognoseEcht.js'
 import { lernenMonat } from '../../../zwillingRegler/leitstand/lernen.js'
 import { prognoseGegenIst, summeSatz } from '../../../zwillingRegler/q2rest/prognoseIst.js'
+import { fristWerk } from '../fristWerk.js'
 import { datiertAn, datiertAuswerten, datiertLesen } from '../../../zwillingRegler/q2rest/prognoseDatiert.js'
 
 const BER = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
@@ -102,7 +103,7 @@ function meldBauen({ alle, prio, arten }) {
 }
 
 export const teil = {
-  name: 'kom', braucht: [], liefert: ['Z_kom'],
+  name: 'kom', braucht: [], liefert: ['Z_kom', 'FRISTWERK'],
   tabellen: ['zwilling_kette_woche', 'zwilling_kette_woche_verlauf', 'zwilling_prognose_woche', 'n3_prognose_ist', 'zwilling_fakten', 'zwilling_fakt_klingel', 'notifications', 'planspiel_prognose_datiert'],
   async rechne(K) {
     const nichtGelesen = {}, still = (was, p) => p.catch((e) => { nichtGelesen[was] = NICHT_GELESEN + ': ' + String((e && e.message) || e).slice(0, 120); return null })
@@ -118,6 +119,7 @@ export const teil = {
     if (!r.leitung) nichtGelesen.warn = nichtGelesen.meld = NICHT_SICHTBAR
     return { Z_kom: {
       stand: K.heute + 'T' + K.uhr, heute: K.heute, montagHeute: K.montag, ...ketteBauen(r, K.montag), n3: n3 && aufnahmenBauen(n3, K.heute),
-      warn: r.fakten && warnBauen(r, K.heute), meld: r.meldungen && meldBauen(r.meldungen), dat, nichtGelesen } }
+      warn: r.fakten && warnBauen(r, K.heute), meld: r.meldungen && meldBauen(r.meldungen), dat, nichtGelesen },
+      FRISTWERK: r.fakten ? fristWerk(r.fakten, (k) => name(REGEL, k)) : null }
   },
 }
