@@ -1,0 +1,82 @@
+# A4-RESSOURCEN : Fuhrpark, Fahrgemeinschaft, Kraftstoff, Material, Unterkunft (23.12.2026)
+
+**Lot 1 : 17 défauts trouvés, 17 corrigés dont un chez P1. Le plus gênant : la consommation réelle des véhicules (« von Tank zu Tank »), qui signale une fuite ou des kilomètres privés, ne s'affichait jamais.**
+
+Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clés de la prod H96), base 630a1ddafe2 (h96e), branche `c4/app-a4-ressourcen-1223`. Aucune clé neuve, aucune migration : ce sont des erreurs certaines.
+
+| # | Défaut | Preuve avant | Correction | Preuve après | État |
+|---|---|---|---|---|---|
+| 1 | Kaution : « 1.250 » tapé devient 1,25 € | Vraie saisie : « Eingezahlt · 1,25 € », `a4/kaution-1250-vorher.jpg` | Faite par **P1-PROJEKTE** (0fe716b8cd8), pas refaite ici | **Pas rejoué à l'écran** : à voir sur la tête réunie | FAIT (P1) |
+| 2 | Material-QR : « Keine Rückgabe überfällig », et plus bas « Überfällig 1 » | `a4/mat-qr-vorher-*.jpg` | « 1 überfällige Rückgabe ist gemeldet und wartet auf die Prüfung » | `a4/mat-qr-nachher-*.jpg` | FAIT |
+| 3 | Le point de cette ligne reste vert | Vu | Point orange | `a4/mat-qr-nachher-1440.jpg` (l'image à 390 montre encore le point vert, prise avant) | FAIT |
+| 4 | Pendant le chargement, un panneau pouvait déjà dire « rien à signaler » (Material, Fuhrpark, Unterkunft, Fahrgemeinschaft, Kraftstoff) | Vu pour Material ; lu dans le code pour les autres | Le panneau attend que ses données soient lues | Test pour Material et Fuhrpark ; vu à l'écran pour Fahrgemeinschaft (vide, puis la phrase à 1,4 s) | FAIT |
+| 5 | Material-QR, Echtzeit : les lignes du plan futur passent devant, la table s'arrête à 200 ; ce qui est vraiment dehors peut manquer | Vu ; lu dans le code | Le réel d'abord, puis le plan le plus proche ; « Weitere zeigen » par 60 | Test | FAIT |
+| 6 | Unterkunft : « gedeckt 0 » pour un chantier dont l'équipe dort déjà sur place | 0, `a4/uk-baustellen-vorher-*.jpg` | Compte qui a déjà un lit | 3, 2 et 2, `a4/uk-baustellen-nachher-*.jpg` | FAIT |
+| 7 | « Neue Anfragen » compte des jours déjà passés | 34 | À partir d'aujourd'hui | 32 | FAIT |
+| 8 | « Unterkunft prüfen » à cause d'un jour passé, alors que la personne a un lit aujourd'hui | Vu | Le lit se juge à partir d'aujourd'hui | Test | FAIT |
+| 9 | Unterkunft, Buchhaltung : une semaine à venir a déjà un « Ist » et un écart | Vu | « läuft noch », « noch nicht begonnen », nuits « gebucht » | Vu | FAIT |
+| 10 | Kraftstoff : Prognose « 0,00 € » et « im Rahmen » quand aucun trajet n'a de prix | Vu | « nicht berechnet » | Test ; à l'écran, vu pour « noch nicht begonnen » seulement | FAIT |
+| 11 | Fuhrpark : la carte compte des Fahrtage comme des personnes et garde les jours passés (« 5 Fahrer (21 Fahrtage) ») | Vu, TÜV & Wartung | Personnes distinctes, jours qui restent | « 2 Fahrer (18 Fahrtage) » | FAIT |
+| 12 | Fuhrpark : « jede Fahrt hat ein verkehrssicheres Fahrzeug » sur Schaden et ADAC, alors que des TÜV manquent | Vu | La phrase ne parle que de son sujet et renvoie à la Fahrzeugliste | Vu | FAIT |
+| 13 | Kfz-Kosten : « 0 € vorhergesagt » sans aucun coût mesuré | Vu | « Prognose noch nicht möglich » | Vu | FAIT |
+| 14 | « 0 Dokument(e) », « 1 Belege », « Anfrage(n) », « 1 fehlen » | `a4/fz-postfach-vorher-*.jpg` | Singulier et pluriel justes | `a4/fz-postfach-nachher-*.jpg` ; « 2 Anfragen warten » vu | FAIT |
+| 15 | Kraftstoff : « Tatsächlicher Verbrauch — von Tank zu Tank » n'apparaît jamais, et le Zwilling ne signale jamais un véhicule qui consomme trop. Le calcul cherchait une liste de Belege que l'écran ne reçoit pas | Deux pleins mis dans la base inventée (500 km, 90 €) : aucune section | Le calcul lit aussi les Belege rattachés aux Anfragen | Mêmes données : « 9 L/100 km, laut Fahrzeug: 7, +28,6 % », `a4/kf-tank-nachher.jpg` | FAIT |
+| 16 | Material : « Rückgabe freigeben » est refusé (« bereits zurückgebucht ») alors que 4 pièces sont dehors et qu'il en rend 2. La sortie portait le nom de la personne, pas son numéro (receveur tapé à la main, ancienne ligne) | Vrai clic refusé ; test rouge avant | La sortie sans numéro se reconnaît au nom, comme à l'envoi de la Rückgabe. Un autre nom ou un autre numéro reste refusé | Rejoué à l'écran : « Rückgabe freigegeben », le mouvement est dans la base | FAIT |
+| 17 | Zwilling, Rückgaben : le motif affiché est le code « alter », et la date (08.01.) est la fin du chantier, pas la sortie | Vu | La phrase du module, la date de sortie | Test ; pas rejoué à l'écran | FAIT |
+
+**Lot 2 : 10 défauts de plus, tous corrigés. Les boutons qui écrivent, et le côté Mitarbeiter.**
+
+| # | Défaut | Preuve avant | Correction | Preuve après | État |
+|---|---|---|---|---|---|
+| 18 | Fuhrpark « Zuordnen » et Unterkunft « zuweisen » : un mercredi, la personne est inscrite depuis lundi. Un Bußgeld de lundi propose alors le mauvais conducteur | Vu : clic le 23.12., en base « von 21.12. » | Clé neuve `ressourcen:zuweisen_ab_heute_1223`, **éteinte** : commence aujourd'hui | Test, et à l'écran clé allumée dans la base inventée : « 23.12.2026–25.12.2026 », en base « von 23.12. » | FAIT |
+| 19 | 24 boutons ✎ sans nom (Führerscheine), et ✎, 🗑 des Ereignisse, du Fahrzeugpostfach et des Fahrten | Compté à l'écran | Nom et infobulle | À l'écran : « Führerschein bearbeiten: Alba Testmann » | FAIT |
+| 20 | Mitarbeiter, « Mein Material » : « Alles sauber zurück. » au-dessus de « 10 Teile bei dir » | Vu, 390 | Cette phrase seulement si tout est lu et rendu ; sinon « Noch nicht alles zurück. » | À l'écran : « Noch nicht alles zurück. » | FAIT |
+| 21 | Mitarbeiter, Rückgabe, Mitnehmen, Übergabe : pourquoi le bouton est gris n'était que dans l'infobulle, invisible au doigt (« 1,5 », champ vide) | Vu | Le motif s'écrit sous le formulaire | Tests | FAIT |
+| 22 | Kraftstoff, Prüfung d'un Tankbeleg parmi plusieurs : même défaut, « Vor der Entscheidung den Beleg öffnen » | Vu | Le motif s'écrit à côté des boutons | Tests | FAIT |
+| 23 | Kraftstoff : « Berechnung folgt (offline eingereicht) » pour une demande envoyée en ligne, route introuvable | Vu | « Kilometer noch nicht berechnet » | Tests | FAIT |
+| 24 | « Tank diese Woche: 0,00 € für 1 Tag(e) » quand le montant n'est pas connu | Vu | « Betrag noch nicht bekannt für 1 Tag », ou « mindestens … » | Test | FAIT |
+| 25 | Fahrgemeinschaft, Statistik : « 0,00 € · 0 km » pour des trajets sans distance connue | Vu | « nicht berechnet », « 2 Fahrten ohne Strecke » | À l'écran | FAIT |
+| 26 | Fahrten : « ↩ Name » ne dit pas ce qu'il fait | Vu | « ↩ Name aussteigen » | À l'écran | FAIT |
+| 27 | Fahrt löschen : la question montre la date « 2026-12-23 » | Lu dans le code | 23.12.2026 | À l'écran | FAIT |
+
+**Lot 3 : 12 défauts de plus, trouvés en appuyant sur les boutons.**
+
+| # | Défaut | Preuve avant | Correction | Preuve après | État |
+|---|---|---|---|---|---|
+| 28 | Fahrgemeinschaft, Zwilling : « Alle Fahrgemeinschaften … passen » alors qu'un trajet du jour est au statut « Problem » (TÜV dépassé) | Vu | « 1 Fahrgemeinschaft hat ein offenes Problem », ligne orange | À l'écran, et test | FAIT |
+| 29 | Fahrgemeinschaft, carte « Problem » : le motif n'est écrit nulle part sur la carte | Vu | « ⚠ Problem: TÜV abgelaufen … » | À l'écran : `a4/fg-problem-*.jpg` | FAIT |
+| 30 | Lager-Abgleich : « Absperrbake (Übung) → Absperrbake (Übung) », proposé 5 fois. Le nom est bon ; il manque le lien vers l'article | Vu | « Artikel noch nicht verbunden », bouton « Verbinden » | À l'écran : `a4/mat-abgleich-*.jpg` | FAIT |
+| 31 | Lager-Abgleich : « Warnleuchte verfügbar 2 », pendant que le Bestand dit 8. Le 2 est ce qui reste après la planification | Vu | « reicht · danach noch 2 Stück » | À l'écran, même image : « reicht · danach noch 2 Stück » | FAIT |
+| 32 | QR-Verfolgung : filtre « absperrung », le code et non le nom | Vu | « Absperrung » | À l'écran | FAIT |
+| 33 | Unterkunft, Entscheidung : une personne logée cette semaine est dite « Angaben fehlen » ou « Unterkunft prüfen », sans un mot sur son lit | Vu | « Pension Probe: Bett für … von … Tagen, ohne Bett ab … » | À l'écran : « Pension Probe: Bett für 3 von 10 geplanten Tagen, ohne Bett ab 29.12.2026 », `a4/uk-teilbett-*.jpg`, et test | FAIT |
+| 34 | Unterkunft : « Leerstand 1,96 € » dans l'Übersicht, « Leerstand 0,00 € » dans la Buchhaltung. Deux calculs, un seul nom | Vu | La Buchhaltung dit « Häuser ohne eine einzige Nacht im Monat » | À l'écran | FAIT |
+| 35 | Unterkunft, Optimierung : propose de réunir deux maisons de chantiers différents sans le dire | Vu | « verschiedene Baustellen: …, … » | À l'écran, et test | FAIT |
+| 36 | Kraftstoff, Zuordnung : « aus der Schicht des Mitarbeiters » pour des trajets sans Schicht ; la Baustelle vient du but du trajet. Ce faux motif s'enregistrait | Vu | « aus dem Ziel der Fahrt, ohne Schicht » | À l'écran : `a4/kf-zuordnung-*.jpg`, et test | FAIT |
+| 37 | Fuhrpark : après « Zuordnen », la voiture reste « niemand zugeordnet » et « frei », car la période a une fin | Vu : XX-UE 107 attribuée du 23 au 25.12. | « kein fester Fahrer · bis 25.12.: Name » | À l'écran, sur les trois pages : `a4/fz-befristet-1440.jpg`, et test | FAIT |
+| 38 | Suite du n° 18, clé allumée seulement : la ligne restait ouverte à cause de lundi, et « Zuordnen » se proposait encore | Vu | Le jugement commence aussi aujourd'hui (Fuhrpark et Unterkunft) | À l'écran (Fuhrpark) : « 6/6 gedeckt » ; test pour les deux modules. Unterkunft pas rejouée à l'écran | FAIT |
+| 39 | Fahrten : « 🚫 Schicht findet nicht statt » alors que la Schicht a lieu ; seules une ou plusieurs personnes du trajet n'y sont pas prévues | Vu | « Passt nicht zum Plan — … nicht mehr eingeplant » | À l'écran | FAIT |
+
+**Essayé et juste (lot 3) :** Fahrgemeinschaft : « Neue Fahrt » enregistrée ; trop de places, permis absent, TÜV dépassé et deuxième voiture sans motif sont refusés avec la raison. « durchgeführt » écrit, « ändern », « Problem melden », « beenden », « Fahrer wechseln », « wieder aktivieren » demandent bien leur motif. Material : nouvel article avec « 1.250 » pièces à « 1.250,50 » : 1250 et 1250,5 en base, valeur du Lager juste ; supprimer un article annonce les 2 pièces encore dehors. Rückzahlungen et Lexoffice : lus, vides ; rien envoyé.
+
+**À trancher :**
+- Allumer `ressourcen:zuweisen_ab_heute_1223` (n° 18 et 38) ?
+- Unterkunft : le bloc « Neue Anfragen von Mitarbeitern (32) » compte des besoins du plan ; aucun Mitarbeiter n'a demandé. Le même titre sert dans d'autres modules et une image de base le fige : je ne l'ai pas changé. Proposition : « Eingeplant, noch ohne Unterkunft ».
+- Fahrgemeinschaft : « durchgeführt » est permis à midi pour un trajet de 22 h le même jour. La règle écrite dit « le jour même ». L'heure doit-elle compter ?
+
+**Base inventée :** ses trajets portent le statut « bestaetigt », l'app écrit « Bestätigt ». Tant que ce n'est pas corrigé, leurs boutons et la Statistik restent vides dans les essais. Corrigé dans mon banc seulement (à celui qui tient `planspiel-abnahme-1222`).
+
+**Chaîne entière du Kraftstoff jouée, base relue à chaque pas :** le Mitarbeiter demande ; 50,50 € accordés avec un motif ; il envoie le Beleg (45,50 €, « 50.120 » lu 50 120 km) ; Kraftstoff ouvre le Beleg, corrige à 44,25 €, ferme. Compte : −6,25 €. Juste. Rückgabe du Mitarbeiter avec photo : envoyée, 4 pièces en Prüfung.
+
+**« 1.250 » ailleurs, vraies saisies relues dans la base :** Kfz-Kosten 1250, Mietmaterial 1250 : justes. Bußgeld et Kraftstoff (Beleg korrigieren, Teilbelege, Meine Anfragen) passent par le même champ (`ZahlFeld`) que les Kfz-Kosten ; **pas rejoués un par un**. Mettre `zahlAusDe` derrière ce champ serait une erreur : il rend déjà 1.125 pour 1,125.
+
+**Pas un défaut, vérifié :** `zahl()` du Fuhrpark lirait « 12.500 » comme 12,5, mais ses neuf champs passent tous par `ZahlFeld`. `geldZahl()` de l'Unterkunft compare des montants déjà enregistrés.
+
+**Pour d'autres :**
+- 403 sur `planbar_medizinisch` pour Fuhrpark, Fahrgemeinschaft et Material (SRV1).
+- « Dein Gewicht in der Gesamtschleife » : pendant quelques secondes « Bei dir 0 Std. von 22 Fälle », deux unités mêlées, puis « 6 Fälle von 40 Fälle » (Z1).
+- « JOSAN denkt mit » dit « Hier ist nichts zu entscheiden » sous « Rückgaben prüfen (1) », Material-QR (Zwilling).
+- Prognose : les chiffres de la bande changent selon le profil (Zwilling).
+
+**Essayé et juste :** Kraftstoff, « Annehmen » et « Ablehnen » : motif obligatoire, puis une question qui répète la personne et les montants ; 1.250,00 € relus dans la base. Mietmaterial et « Als Vertrag übernehmen » : enregistrés. Unterkunft, Bedarf, « zuweisen » : enregistré, et une maison pleine est annoncée (« 3 Köpfe auf 2 Betten »).
+
+**Pas encore regardé :** les autres boutons qui écrivent (Zuordnung de la dépense, Ausgabe, Verlust, Zahlungen, Übergabe-Protokoll), les numéros 17 et 21 à 24 à l'écran après correction, l'Unterkunft du Mitarbeiter, les autres profils, les cloches, la vitesse, la coupure du réseau.

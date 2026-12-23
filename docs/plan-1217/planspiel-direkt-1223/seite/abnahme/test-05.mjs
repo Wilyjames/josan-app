@@ -8,19 +8,22 @@ await probe('test-05', process.argv[2], async (T) => {
   await T.tu('profil:gf'); await T.tu('fallId:~abgesagt'); await T.tu('modus:2'); await T.tu('sim:5'); await T.rechnet();
   const A = await lage(T);
   T.pruefe('Mindestens zwei Wege retten gleich viele Stunden', A.n >= 2 && A.std.every(s => Math.abs(s - A.std[0]) < .05), A.n + ' Wege zu je ' + A.std[0] + ' Std.');
-  T.pruefe('Jeder Weg zeigt eigene Mehrkosten für die Fahrt', A.eur.every(e => e > 0) && /für \d+ Fahrt/.test(A.t));
+  T.pruefe('Jeder Vorschlag zeigt eigene Mehrkosten für die Fahrt', A.eur.every(e => e > 0) && /für \d+ Fahrt/.test(A.t));
   T.pruefe('Das Bett steht da: Nächte gezählt, der Preis fehlt', A.naechte.some(n => n > 0) && /N(acht|ächte) ohne Bettpreis/.test(A.t) && /Preis fehlt/.test(A.t), 'Nächte je Weg: ' + A.naechte.join(', '));
   T.pruefe('Fehlt ein Preis, heißen die Kosten „unvollständig“ und nie 0 €', A.unv.every(Boolean) && /Kosten unvollständig/.test(A.t) && A.eur.every(e => e > 0));
-  T.pruefe('Kein Weg gilt als „der günstigste“, solange ein Betrag fehlt', !/Am günstigsten ist/.test(A.t));
-  T.pruefe('Der Unterschied der Wege ist benannt, ohne erfundenen Betrag', /(in keinem Punkt teurer|Ein sicherer Kostenvergleich ist nicht möglich)/.test(A.t) && /Ein fehlender Betrag zählt nicht als 0 €/.test(A.t), A.wechsel.map((w, i) => 'Weg ' + 'ABC'[i] + ': ' + w + ' Fahrzeugwechsel').join(', '));
+  T.pruefe('Kein Vorschlag gilt als „der günstigste“, solange ein Betrag fehlt', !/Am günstigsten ist/.test(A.t));
+  T.pruefe('Der Unterschied der Wege ist benannt, ohne erfundenen Betrag', /(in keinem Punkt teurer|Ein sicherer Kostenvergleich ist nicht möglich)/.test(A.t) && /Ein fehlender Betrag zählt nicht als 0 €/.test(A.t), A.wechsel.map((w, i) => 'Vorschlag ' + 'ABC'[i] + ': ' + w + ' Fahrzeugwechsel').join(', '));
   T.pruefe('Der Erlös kommt aus dem Vertrag des Projekts: Position und Preis der Funktion', A.erl.every(e => e > 0) && /Position 01\.0\d\.0010/.test(A.t) && /Vertrag /.test(A.t));
   T.pruefe('„Erlös minus Mehrkosten“ steht nicht als sicherer Betrag da, solange etwas fehlt', A.sicher.every(s => !s) && /nicht sicher/.test(A.t) && /Darum steht unter dem Strich kein sicherer Betrag/.test(A.t));
   T.pruefe('Lohn ist in keinem Betrag enthalten und so benannt', /Der Lohn bleibt geschlossen/.test(A.t));
   await T.bild('gleiche-stunden-kosten-je-weg'); await zu(T, 'die Fahrten'); await T.bild('fahrten-bett-erloes'); await zu(T, 'Das Projekt dahinter'); await T.bild('projekt-vertrag-position');
-  T.pruefe('Das Projekt dahinter: Vertrag, Positionen, gearbeitete Stunden, Budget, Unbekanntes', /Positionen/.test(A.t) && /Gearbeitet/.test(A.t) && /Abstand zum Budget des Projekts/.test(A.t) && /Unbekannt im Projekt/.test(A.t));
+  T.pruefe('Das Projekt dahinter: Vertrag, Positionen, gearbeitete Stunden, Budget, Unbekanntes', /Positionen/.test(A.t) && /Gearbeitet/.test(A.t) && /Budget (eingehalten|zu bestätigen|überschritten)\./.test(A.t) && /Unbekannt im Projekt/.test(A.t));
+  /* dieselbe Regel wie bei der Grenze (Audit Revue 05, Seite 2): eingehalten nur, wenn alles einen Preis hat */
+  const BU = await T.js(() => { const e = document.querySelector('#tafelR [data-budget]'), o = opts()[S.opt] || opts()[0]; return e ? { u: e.dataset.budget, offen: KOSTEN.von(o.x).offen, t: e.innerText.replace(/\s+/g, ' ') } : null; });
+  T.pruefe('Das Budget des Projekts folgt derselben Regel: „eingehalten“ nur, wenn alles einen Preis hat, sonst steht da, was fehlt', !!BU && (BU.offen === 0 || BU.u !== 'haelt') && (BU.u !== 'offen' || /Es fehlt: \S/.test(BU.t)), BU ? BU.u + ', ' + BU.offen + ' Posten ohne Preis' : 'kein Budget gelesen');
   // --- B · Die Entscheidungskarte: Machbarkeit und Kosten auf einem Blatt
   await T.tu('ekarte', 500); const K = await T.text('#fenster');
-  T.pruefe('Entscheidungskarte: Vorfall, Frist, „ohne Handeln“, alle Wege', /gehen ohne Handeln verloren/.test(K) && /entscheiden bis/.test(K) && /Wege? gerechnet/.test(K));
+  T.pruefe('Entscheidungskarte: Vorfall, Frist, „ohne Handeln“, alle Vorschläge', /gehen ohne Handeln verloren/.test(K) && /entscheiden bis/.test(K) && /Vorschl(ag|äge) gerechnet/.test(K));
   T.pruefe('Entscheidungskarte: sechs Prüfungen der Machbarkeit je Weg', ['Zeiten', 'Qualifikation', 'Weg', 'Fahrzeug und Plätze', 'Material', 'Unterkunft'].every(t => K.includes(t)));
   T.pruefe('Entscheidungskarte: Das nötige Bett macht die Unterkunft „fehlt“ (nötig und kein Bett vergeben), und die Abfahrt bleibt gesperrt', /Unterkunft: fehlt/.test(K) && /Die Abfahrt bleibt gesperrt, bis das geklärt ist/.test(K));
   T.pruefe('Entscheidungskarte: Empfehlung mit Grund und das Restrisiko', /Empfehlung und Grund/.test(K) && /Geprüft wird in dieser Reihenfolge/.test(K) && /Was als Risiko bleibt/.test(K) && /Bis zur Zusage ist keine Stunde gesichert/.test(K) && /Auch danach erst, wenn der Einsatz machbar ist/.test(K));
@@ -28,17 +31,17 @@ await probe('test-05', process.argv[2], async (T) => {
   await T.bild('entscheidungskarte'); await T.tu('zu');
   // --- C · Verdeckter Tarif: Der Kraftstoffpreis fehlt
   await T.tu('ohnePreis', 400); const C = await lage(T);
-  T.pruefe('Verdeckter Kraftstoffpreis: Der Betrag fehlt und wird nicht zu 0 €', C.fehlt.every(f => f.includes('Kraftstoffpreis fehlt')) && /Betrag fehlt/.test(C.t) && !/0,00 €/.test(C.t.split('Das Projekt dahinter')[0].split('Weg A: der Erlös')[0]), C.fehlt[0]);
-  T.pruefe('… und kein Weg wird dadurch zum günstigsten', !/Am günstigsten ist/.test(C.t));
+  T.pruefe('Verdeckter Kraftstoffpreis: Der Betrag fehlt und wird nicht zu 0 €', C.fehlt.every(f => f.includes('Kraftstoffpreis fehlt')) && /Betrag fehlt/.test(C.t) && !/0,00 €/.test(C.t.split('Das Projekt dahinter')[0].split('Vorschlag A: der Erlös')[0]), C.fehlt[0]);
+  T.pruefe('… und kein Vorschlag wird dadurch zum günstigsten', !/Am günstigsten ist/.test(C.t));
   T.pruefe('Das Band nennt die Annahme „Kraftstoffpreis fehlt“', /Kraftstoffpreis fehlt/.test(C.band));
   await T.zeig('#tafelR'); await T.bild('kraftstoffpreis-fehlt'); await T.tu('ohnePreis', 300);
   // --- D · Ein angenommener Bettpreis: vollständig nur, wo sonst nichts fehlt ; die Annahme ist gekennzeichnet
   await zu(T, 'Annahmen der Probe zum Geld'); await T.js(() => { const i = document.querySelector('[data-geld="bett"]'); i.value = '80'; i.dispatchEvent(new Event('change', { bubbles: true })); }); await T.p.waitForTimeout(400);
   const D = await lage(T), ohneW = D.wechsel.findIndex(w => w === 0), mitW = D.wechsel.findIndex(w => w > 0);
-  T.pruefe('Mit angenommenem Bettpreis ist der Weg ohne Fahrzeugwechsel vollständig', ohneW >= 0 && !D.unv[ohneW] && D.bett[ohneW] === D.naechte[ohneW] * 80, 'Weg ' + 'ABC'[ohneW] + ': ' + D.naechte[ohneW] + ' Nächte');
+  T.pruefe('Mit angenommenem Bettpreis ist der Weg ohne Fahrzeugwechsel vollständig', ohneW >= 0 && !D.unv[ohneW] && D.bett[ohneW] === D.naechte[ohneW] * 80, 'Vorschlag ' + 'ABC'[ohneW] + ': ' + D.naechte[ohneW] + ' Nächte');
   T.pruefe('Die Annahme steht dabei: „mit deiner Annahme“ und im Band', /mit deiner Annahme/.test(D.t) && /Bettpreis 80 € je Nacht/.test(D.band));
   T.pruefe('Jetzt steht „Erlös minus Mehrkosten“ als Betrag da, ohne Lohn', ohneW >= 0 && D.sicher[ohneW] && /\(ohne Lohn\)/.test(D.t));
-  T.pruefe('Ein Weg mit Fahrzeugwechsel bleibt unvollständig', mitW < 0 || (D.unv[mitW] && /Fahrzeugwechsel ohne Betrag/.test(D.fehlt[mitW])), mitW < 0 ? 'kein Weg mit Fahrzeugwechsel' : 'Weg ' + 'ABC'[mitW]);
+  T.pruefe('Ein Weg mit Fahrzeugwechsel bleibt unvollständig', mitW < 0 || (D.unv[mitW] && /Fahrzeugwechsel ohne Betrag/.test(D.fehlt[mitW])), mitW < 0 ? 'kein Vorschlag mit Fahrzeugwechsel' : 'Vorschlag ' + 'ABC'[mitW]);
   await T.zeig('#tafelR'); await T.bild('bettpreis-als-annahme'); await T.tu('geldLeer', 300);
   // --- E · Gegenprobe „billiger, aber unvollständig“: Eine eigene, kurze Entfernung macht einen Weg bei den bekannten Beträgen billiger.
   //         Er hat aber einen unbekannten Posten mehr (Fahrzeugwechsel ohne Betrag): Er darf nicht als der günstigste gelten.
@@ -46,7 +49,7 @@ await probe('test-05', process.argv[2], async (T) => {
   T.pruefe('Es gibt zwei Wege für die Gegenprobe: einer mit einem unbekannten Posten mehr und einer eigenen Person', !!X);
   if (X) { await T.tu('opt:' + X.i); await zu(T, 'die Fahrten'); await T.js((k) => { const i = document.querySelector('[data-geld="km:' + k + '"]'); i.value = '30'; i.dispatchEvent(new Event('change', { bubbles: true })); }, X.p + '|' + X.b); await T.p.waitForTimeout(400);
     const E = await lage(T);
-    T.pruefe('Der Weg hat jetzt weniger bekannte Kosten als der andere', E.eur[X.i] < E.eur[X.j], 'Weg ' + 'ABC'[X.i] + ' gegen Weg ' + 'ABC'[X.j]);
+    T.pruefe('Der Weg hat jetzt weniger bekannte Kosten als der andere', E.eur[X.i] < E.eur[X.j], 'Vorschlag ' + 'ABC'[X.i] + ' gegen Weg ' + 'ABC'[X.j]);
     T.pruefe('Er bleibt unvollständig und gilt NICHT als der günstigste', E.unv[X.i] && !/Am günstigsten ist/.test(E.t) && !new RegExp('ist Weg ' + 'ABC'[X.i] + ' in keinem Punkt teurer').test(E.t) && /(Ein sicherer Kostenvergleich ist nicht möglich|in keinem Punkt teurer)/.test(E.t), E.fehlt[X.i]);
     T.pruefe('Die eigene Entfernung ist als Annahme gekennzeichnet', /deine Annahme/.test(E.t) && /eigene Entfernung/.test(E.band));
     await T.zeig('#tafelR'); await T.bild('billiger-aber-unvollstaendig'); await zu(T, 'die Fahrten'); await T.bild('eigene-entfernung-als-annahme'); }

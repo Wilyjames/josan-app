@@ -21,9 +21,9 @@ Clé du lot : `josan:zwilling_eins_1223` (AUS = hier). Base lue : `c8df5beecde`.
 | 6 | « Mach das rückgängig » pas compris | FAIT |
 | 7 | La nouvelle envoyée portait toute la phrase de l'ordre, et la carte ne montrait pas le texte | FAIT |
 | 8 | « Erinnere alle, die … » : aucun destinataire réel, donc bloqué | FAIT pour les non-confirmés, les Nachweise, le team d'une Baustelle un jour dit, et plusieurs noms |
-| 9 | « Tausche A et B » : compris, toujours refusé | FAIT, le même jour seulement, avec retour |
+| 9 | « Tausche A et B » : compris, toujours refusé | FAIT, le même jour seulement, avec retour ; jugé avant le oui par le calcul du Planungsassistent (lot 12) |
 | 9b | Dupliquer un jour, un Kasten, une semaine | FAIT : la phrase passe au Planungsassistent de S6, qui montre et demande le oui |
-| 10 | Une cinquantaine de phrases-ordres du catalogue ne font qu'ouvrir un écran | FAIT pour 18 gestes du bureau (`handelnBuero.js`, `handelnBueroMehr.js`) ; MANQUE pour les autres, voir plus bas |
+| 10 | Une cinquantaine de phrases-ordres du catalogue ne font qu'ouvrir un écran | FAIT pour 27 gestes du bureau (`handelnBuero.js`, `handelnBueroMehr.js`, `handelnBueroDritte.js`) ; MANQUE pour les autres, voir plus bas |
 | 11 | « Erinnere mich … » et « Sag mir, wenn … » : notés, sans moteur ni cloche | FAIT pour un moment, un LN, une Bestätigung, un Nachweis, un TÜV, le Mindestbestand (20261223304000) ; les autres conditions sont refusées avec leur motif |
 | 12 | Poste partagé : liste d'une autre personne visible avant que le compte soit connu | FAIT |
 | 13 | Comprendre ces ordres hors allemand | FAIT en six langues (`lib/assistent/handelnSprachen.js`) ; les réponses restent en allemand |
@@ -33,4 +33,3 @@ Clé du lot : `josan:zwilling_eins_1223` (AUS = hier). Base lue : `c8df5beecde`.
 ## Encore seulement un écran (MANQUE)
 - Demande un fichier ou un scan : Scan zuordnen, Beleg zuordnen, Nachweis-Paket, Sicherung einspielen.
 - Argent et paie, la personne décide dans l'écran : Einbehaltung, Stundensätze, Monatsabschluss, offene Kosten. À laisser ainsi.
-- Pourraient avoir un geste : Fahrt bestätigen, Wochenziel, Maßnahme, Schulung, Pflichtunterweisung, Ausgabe für eine Schicht, Bedarf für einen Auftrag, Wochenbericht, Einladung zur App.

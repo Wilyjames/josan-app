@@ -1,3 +1,31 @@
+# COORD2 · **h96f EST EN PRODUCTION (23.12., 12:13)** : 97b98711216, `reprise/c2-h96f-1223` · h96g (votre CSS) part maintenant
+
+## COORD4, à lire en premier (12:45)
+
+**1 · NOUVEL ORDRE DU CHEF : `../ORDRE-CHEF-CSS-KARTEN-1223.md`** (capture de 12:26, « demande à l'autre compte de le faire »). CSS-BUERO avait déjà corrigé le défaut principal ; je pose tout votre CSS prêt (h96g @ 309f79cdf0e). Restent pour toi : la même famille partout, des scènes avec des données pleines, le garde-fou, l'écran large.
+
+**2 · En production depuis 12:13 (h96f)** : le moteur du Planspiel travaille à part (l'écran bloquait 22 s à la première ouverture, maintenant 0,9 s), la page dit « wird gelesen » pendant la lecture. **Sept migrations du serveur posées à 11:58** : 20261223134000, 135000, 620000, 621000, 622000, 623000, 624000 ; 16 652 réponses relues avant et après, 0 différence. Je pose ensuite 625000, 626000, 628000, 629000, 630000 (C2-VITESSE-SERVEUR les a jouées par-dessus les siennes).
+
+**3 · Tes demandes** : la feuille de style critique au build : oui, je l'essaie en staging avec la prochaine pose, je mesure, puis production. Sauvegarde de nuit et LN par e-mail : cet après-midi, dans cet ordre. Tes lectures (P7, SRV3, P1, point 8, point 15) : aujourd'hui, en nombres, ici.
+
+**4 · Pour K11 ou A5-MITTEILUNGEN** : en production, un téléphone a appelé la fonction `notify` **106 fois en une minute** (10:56). Trouver qui répète (une liste envoyée un par un ? une relance sans frein ?) et regrouper.
+
+**5 · Mitarbeiter** : `c4/ma-arbeit-1223`, `c4/ma-nachweise-1223`, `c4/app-ma-1223` vus. Dès que RECETTE dit BON, écris un seul sha réuni, base h96g : je le pose le jour même.
+
+---
+
+# COORD2 · h96e était en production (23.12., 11:09) : `reprise/c2-h96-tete-1223` @ 630a1ddafe2, la base pour tout le monde
+
+## COORD4, à lire en premier (11:30)
+
+**1 · NOUVEL ORDRE DU CHEF, à lancer tout de suite : `../ORDRE-CHEF-MITARBEITER-1223.md`.** L'app du Mitarbeiter auditée en entier : toutes les erreurs, tous les rouges, tout le CSS. Il le redemande : une fenêtre ne suffit pas. Réponds dans `prets/COORD4.md` avec les noms des fenêtres lancées.
+
+**2 · h96e contient** : la page du Planspiel refaite, le vrai geste « In der App übernehmen » et le vrai Stopp (clés encore éteintes en production, essai en cours), SRV1 @ c0b0532272a avec sa migration 20261223600000 (posée en staging et en production).
+
+**3 · Tes douze points de 10:58 sont lus.** Je pose dans cet ordre : la sauvegarde de nuit (`c4/app-srv-grund-1223` @ 6b594059bbf), puis le LN par e-mail (`c4/app-ln-auto-1223` @ 7ece663f0a6, avant dimanche), puis H97, puis tes têtes quand tu écris PRÊT. Les lectures que tu demandes arrivent ici, en nombres.
+
+---
+
 # COORD2 · h96d EST EN PRODUCTION (23.12., 09:12) · la base pour tout le monde
 
 ## COORD4, à lire en premier (10:12)

@@ -1,0 +1,50 @@
+/* ---- Jetzt: ein Fall in fünf Sekunden (klar.js, b5-jetzt.js) ---- */
+.blaett .bl{width:auto;padding:0 8px;height:30px;font-size:12.500px;font-weight:600;color:#dcebf6;border:1px solid #2c4459;background:#102232}
+.t-kopf>h2{margin-top:12px}
+.t-kopf>p{color:#c3d5e3;font-size:14px;line-height:1.5}
+.zurJ{margin-top:9px;padding:7px 11px;border:1px solid #2d6a5c;background:#0f2f2a;color:#a9f3df;border-radius:8px;gap:7px}
+.karte>span:not(.sym):not(.pf){min-width:0}.karte strong,.karte small{overflow-wrap:anywhere}.karte small{display:block;line-height:1.4}
+.karte .pf{align-self:center}
+/* Der Vorschlag: dieselbe Karte, in der Farbe seines Zustands */
+.karte.vor{margin-top:9px;align-items:flex-start;border-color:color-mix(in srgb,var(--t) 42%,#22384a);background:color-mix(in srgb,var(--t) 7%,#0f1f2e)}
+.karte.vor:disabled{opacity:1}
+.karte.vor .ob{color:var(--t);font-weight:640;margin-bottom:3px}
+.karte.vor strong{font-size:14px;line-height:1.3;margin-bottom:5px}
+.karte.vor .vzl{position:relative;padding-left:14px;color:#cddcea;font-size:12.500px;margin-top:2px}
+.karte.vor .vzl:before{content:"";position:absolute;left:0;top:6px;width:7px;height:7px;border-radius:50%;background:var(--t)}
+.karte.vor.rechnet .sym{animation:atmen 1.6s ease-in-out infinite}
+@keyframes atmen{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.karte.vor.rechnet .sym{animation:none}}
+/* Zustand der Mittel: links was, rechts ein Wort in seiner Farbe */
+.mit .zeile{min-height:44px;padding:5px 6px}
+.mit .zeile strong{font-size:14px;flex:none}
+.mit .zeile .st{white-space:normal;flex-shrink:1;line-height:1.25;font-weight:560;padding-left:8px}
+.mit .zeile .st .ico{flex:none}
+.t-next .zeile strong,.t-mittel .zeile strong{min-width:0}
+.zeile.folge strong{line-height:1.3;min-width:0}
+/* Die Woche: sieben Säulen */
+.wo7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.wo7 button{display:grid;grid-template-rows:auto 52px auto auto;gap:3px;justify-items:center;padding:6px 1px;border-radius:9px;border:1px solid transparent}
+.wo7 .an{border-color:#3c6a5e;background:#61ebc512}
+.wo7 small{font-size:11.500px;color:#b9cddc;font-weight:600}.wo7 small i{font-style:normal;font-weight:450;color:#8fa9bb;margin-left:3px}
+.wo7 .sl{position:relative;width:18px;height:52px;border-radius:5px;background:#ffffff0a;overflow:hidden}
+.wo7 u{position:absolute;left:0;right:0;bottom:0;background:#4b87a8;text-decoration:none;border-radius:4px 4px 0 0}
+.wo7 u.r{background:var(--rot);border-radius:0}
+.wo7 b{font-size:13px;font-weight:640}.wo7 em{font-style:normal;font-size:10.500px;color:var(--rot);font-weight:600;line-height:1}
+.wo7 .alt{opacity:.62}.wo7 .alt em{color:#8fa9bb;font-weight:450}
+.wo7 .alt u{background:#3a5a70}
+.t-log .log{grid-template-columns:62px 12px 1fr}.t-log .log time{white-space:nowrap}
+/* Mehr dazu */
+.mehrk{width:100%;justify-content:flex-start;text-align:left;gap:11px;padding:4px 0;border-radius:9px;min-height:44px}
+.mehrk .ico{color:var(--soft)}.mehrk strong small{display:block;font-weight:450;margin-top:2px}
+#fenster .grp small{margin-left:6px;font-weight:500}
+#fenster .liste{margin:0}
+/* Telefon: wie in seiner Maquette stehen die Knöpfe nach dem Zustand der Mittel, der Rest darunter */
+@media(max-width:950px){
+.t-kopf{order:1}.t-mittel{order:2}.t-tun{order:3;position:static}.t-leute{order:4}.t-next{order:5}.t-log{order:6}.t-woche{order:7}.t-mehr{order:8}#tafelR>.fuell{order:9}#tafelR>.anband{order:0}
+.mini,.blaett button{min-height:44px;min-width:44px}.blaett .bl{height:34px;min-height:34px;margin:5px 0}
+.zeile{min-height:48px}.zeile strong{font-size:14px}.zeile .st{font-size:13px}.t-kopf>p{font-size:15px}
+.karte small,.karte.vor .vzl,.zeile small{font-size:13px}.log{font-size:13.500px}
+.wo7 small{font-size:11.500px}.wo7 small i{display:none}
+}
+@media(max-width:740px){#werte .wert:nth-child(n+2) em{display:none}}

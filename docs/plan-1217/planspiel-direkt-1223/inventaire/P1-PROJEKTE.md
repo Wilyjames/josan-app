@@ -39,6 +39,22 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 23 | Nachtrag-Modell : « 1000.5 » dans la décision, « 1260 » au NT-Antrag, numéro répété dans la question et le nom du fichier | Vu à l'écran | « 1.000,5 », « 1.260 », une fois | Tests du module | FAIT 54b3a0764e5 |
 | 24 | Import du LV : « 15431.17 ≠ GB 999.99 » | Vu à l'écran | « 15.431,17 € ≠ GB 999,99 € » | Test | FAIT c38b6d94cb6 |
 | 25 | **« 1.250 » lu 1,25** : montant brut d'une facture (Tracker), Menge genehmigt d'un Nachtrag, Menge d'une Mehrleistung. « 1.250,50 » était refusé | Vu à l'écran pour la facture : 1.250 saisi, 1,25 enregistré ; les deux autres lus dans le code | Lecture des nombres de la maison (`zahlAusDe`) | Vu à l'écran pour la facture : 1.250 → 1250 ; tests pour les trois | FAIT f792368cbf8 |
+| 26 | **« 1.250 » lu 1,25 ailleurs dans l'app** : Notfall-Tankung, Beleg accepté en partie, Beleg déposé pour un autre (et litres « 45,5 » pris pour « nicht bekannt »), Kaution d'une Unterkunft, PSA. Projektierung : « 15.000 » volts lu 15, un Bremsweg de « 1.000 » m lu 1 m | Tests, rouge avant | Même lecture (`zahlAusDe`). Un kilomètre garde ses trois décimales : « 12.345 » reste 12,345 | Tests, verts après | FAIT 0fe716b8cd8 |
+| 27 | Planspiel : la Menge d'un geste « 1.250 » lue 1,25 ; une hypothèse « 82.5 » lue 825 | Tests, rouge avant | Même lecture | Tests | FAIT 7f47180c428 |
+| 28 | **Checkliste et Akte : quand le registre des Akten ne se lit pas, l'écran disait qu'il n'y a pas d'Akte et offrait d'en créer une seconde** | Tests, rouge avant | « Die Akten konnten nicht gelesen werden. » ou « werden noch gelesen » ; pas de bouton | Vu à l'écran pendant la lecture (images) ; la panne complète : tests | FAIT e8f03e9ad99 |
+| 29 | Akte : « Nichts offen » sans avoir lu les Akten ; « Wird geladen » sans fin quand les documents ne se lisent pas | Tests, rouge avant | La panne se dit dans chaque liste | Tests | FAIT e8f03e9ad99 |
+| 30 | Kontrolle : préparée sans son Aktennummer tant que le registre n'était pas lu ; « QM-Freigabe: offen » sur une panne | Tests, rouge avant | Le bouton attend le registre et dit pourquoi ; « konnte nicht gelesen werden » | Freigabe en panne : vu à l'écran (images) ; le reste : tests | FAIT e8f03e9ad99, en-tête cdece84abd6 |
+| 31 | Ouvrir un document pendant une panne : « Dieses Dokument gibt es nicht mehr. Es wurde entfernt … » | Test, rouge avant | « Die Dokumente konnten nicht gelesen werden. » | Test | FAIT e8f03e9ad99 |
+| 32 | Akte : les documents portaient le nom interne du modèle (« baustellen-checkliste ») | Test | « Checkliste », « Baustellenkontrolle », « Leistungsnachweis · INFRAGO » | Test | FAIT 4664c591344 |
+| 33 | **R5 : « Punkte warten 0, ruhig » avant d'avoir lu** | Test, rouge avant (vu à l'écran par RECETTE) | « wird geladen » ; vaut pour la bande de tous les écrans dont la source se lit à part | Vu à l'écran à 1440 et 390 (images) | FAIT 17f94df633f, 89e901cf5d2 |
+| 34 | « 2520 h vereinbart » sans point | Test, rouge avant | « 2.520 h » | Test | FAIT 8bcde946566 |
+| 35 | Zahlungseingang d'un Nachtrag : la porte refusait « 1.250,50 » et lisait « 1.250 » comme 1,25. À l'écran, le champ rendait déjà le bon nombre | Test, rouge avant | Même lecture | Test | FAIT 8bcde946566 |
+| 36 | Même page, pendant la lecture : « Projekte & Nachträge (0) », et un point vert « Keine geplante Funktion außerhalb des LV … kein Projekt mit LV-Soll » | Vu à l'écran | « (…) » ; le Zwilling attend d'avoir lu | Vu à l'écran à 1440 et 390 (images) | FAIT b31eed083f7 |
+| 37 | Checkliste : le brouillon pouvait partir sans son Aktennummer tant que le registre n'était pas lu | Vu à l'écran, test rouge avant | Le bouton attend et dit pourquoi | Test | FAIT c0dd8ce6d79 |
+| 38 | Même page, pendant la lecture : la bande « Josan denkt mit » dit « Hier ist nichts zu entscheiden » (`JosanBand.jsx`, commun à tous les écrans, pas à moi) | Vu à l'écran | — | — | À CONFIER |
+| 39 | **R5, la vraie cause** : la bande lit seulement la file du serveur. L'app y envoie ses mesures au plus une fois par minute : l'alarme LV, mesurée une seconde trop tard, attendait l'envoi suivant. Mesuré : « 0 ruhig » pendant 55 s, puis 5 | Vu à l'écran | « wird geladen » tant que des points mesurés ici ne sont pas revenus ; « nicht gelesen » si l'envoi est tombé | Vu à l'écran : « wird geladen » pendant 56 s, puis 5 ; tests | FAIT 1292d963c01 |
+| 40 | Rechnung brutto : une saisie refusée (« viel Geld ») n'était dite que tout en bas du Los (vu par RECETTE) | Lu dans le code | « Nur Zahlen ≥ 0. Nicht gespeichert. » sous le champ | Vu à l'écran (image), rien écrit en base ; pas de test | FAIT 0f29f944507 |
+| 41 | L'attente elle-même : jusqu'à une minute avant de voir les points, à cause du délai d'envoi (`MELDEN_MS`, zwillingZustand) | Mesuré | Pas touché : raccourcir ferait plus d'appels au serveur pour tout le monde | — | À DÉCIDER par COORD4 |
 
 ## Essayé à l'écran, sans défaut (monde inventé)
 Projet créé, archivé, supprimé (motif et mot de confirmation exigés) · candidat vers Nachtrag, Prüfung, eingereicht, refus sans motif arrêté, genehmigt, abgerechnet avec numéro de facture obligatoire · Nachtrag aus LV (« 1.250,5 » lu juste) · Machbarkeit simulée · Dokumentation créée et enregistrée. Page ouverte avec chefin, projektmanager, statistiker, qm, lnb, teamleiter.
@@ -46,8 +62,14 @@ Aussi : les PDF du Projekt, du Nachtrag, du NT-Antrag et de la Dokumentation · 
 
 **À vérifier dans les vraies données, par qui en a le droit :** des montants de facture ou des Mengen genehmigt mille fois trop petits, enregistrés avant la correction 25. Je n'ai pas lu la prod.
 
+## Le champ Menge et Betrag du formulaire Nachtrag : rien à changer
+Ils passent par le champ de la maison (`ZahlFeld`), qui rend déjà un nombre écrit avec un point. Y remettre `zahlAusDe` ferait de « 1.125 » 1125. Laissés tels quels.
+
+## Lu, sans défaut trouvé pour « 1.250 »
+Material (Miete, Verlust, Verbrauch), Unterkunft (Verträge, Entscheidung, Parameter), Statistik et Wirtschaft, Baustellen-Postfach, LV (import et texte), Bußgeld, les champs Kraftstoff qui utilisent `ZahlFeld`. Les écrans Lexoffice refusent « 1.250 » au lieu de le lire faux : laissés. Le Lohn est à P7.
+
 ## Pas essayé
-Import Excel du LV, impression, paiement d'un LN dans le Tracker, Mehrleistung depuis le Kasten. Akte lue en partie ; Kontrolle : saisie lue, préparation pas lue ; Checkliste pas lue.
+Import Excel du LV, impression, paiement d'un LN dans le Tracker, Mehrleistung depuis le Kasten. Lignes 26, 27, 29, 31, 32, 34 et 35 : tests seulement. Écrans Akte et Checkliste quand le registre des Akten est en panne complète : tests seulement.
 
 ## Compte du 23.12.
-Trouvés 25 lignes · corrigés 20 · restants 5 (n° 9, 10, 11, 12, 14).
+Trouvés 41 lignes · corrigés 34 · restants 7 (n° 9, 10, 11, 12, 14, 38, 41).

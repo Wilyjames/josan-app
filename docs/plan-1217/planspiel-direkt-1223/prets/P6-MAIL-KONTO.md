@@ -1,9 +1,10 @@
-PRÊT · P6-MAIL-KONTO lot 1 · c4/app-mail-konto-1223 @ ed85b34fd10 · base c8df5beecde · sans clé (erreurs certaines) · aucune migration
+FINI · P6-MAIL-KONTO · **c4/app-mail-konto-1223b @ aa630191bed** · base c8df5beecde · un seul commit · sans clé · aucune migration
+
+**Prendre la branche « b »**, pas `c4/app-mail-konto-1223` : même code, seule la page change. L'ancienne touchait App.jsx puis l'annulait, et le banc `ma-optionen-1219` rougit sur cet historique.
+RECETTE a validé les écrans sur l'ancienne branche.
 
 **À poser par COORD2** : l'app, ET la fonction Edge `admin-accounts` (sans elle, l'invitation garde l'ancien texte ; l'app seule ne casse rien).
-**Pour le Chef** : `prets/P6-PAGE-CHEF-MAILS.md`, à recopier dans l'ordre. Le pas 0 fait partir les invitations par Microsoft sans attendre Strato.
-
-**Question à COORD2 (lecture seule, oui ou non, pas d'adresse sur le bus)** : en production, `ln_mail_einstellungen`, ligne `*`, `einladung_absender` est-il rempli, et cet Absender a-t-il sa Testmail « ok » ? `auth:einladung_ms_1203` est allumée, mais sans ce choix l'app repasse sans le dire par Strato. Si oui, le pas 0 est déjà fait.
+**Pour le Chef** : `prets/P6-PAGE-CHEF-MAILS.md`, à recopier dans l'ordre. Le pas 0 (invitations par Microsoft) est déjà fait en production, relu par COORD2 le 23.12.
 
 **Trouvés et corrigés**
 | # | Défaut | Après |
@@ -17,15 +18,15 @@ PRÊT · P6-MAIL-KONTO lot 1 · c4/app-mail-konto-1223 @ ed85b34fd10 · base c8d
 | 7 | « Alle einladen » : chaque personne essayée même quand plus rien ne part | arrêt après deux refus de suite, le reste dit « nicht versucht » |
 | 8 | Stammdaten, adresse de test sur le staging : « gesendet », alors que rien n'est envoyé | « keine E-Mail gesendet » |
 
-**Tests** : `src/__tests__/p6-mail-1223` rouge avant, vert après, avec l'erreur fabriquée par la vraie bibliothèque. 180 fichiers voisins : tout vert, sauf `register-spalten` ⑦ et `app-kopplung` ⑤ (délai de 20 s dépassé ici) et `r355` ⑧ (variables du staging absentes) ; rejoués seuls avec plus de temps et ces variables, verts. `app-kopplung` ① : empreinte d'AuthGate remise à jour, 2 lignes voulues.
+**Tests, tour final** : 484/484 sur la branche « b » (36 fichiers : les voisins directs et les verrous d'App.jsx). Les bancs à empreinte (137 fichiers) avaient trois rouges sur l'ancienne branche : `ma-optionen` (réglé par la branche « b »), `k713` (rouge aussi sur la base), `garde-p015` (demande le lanceur du dépôt).
+**Tests, premier tour** : `src/__tests__/p6-mail-1223` rouge avant, vert après, avec l'erreur fabriquée par la vraie bibliothèque. 180 fichiers voisins : tout vert, sauf `register-spalten` ⑦ et `app-kopplung` ⑤ (délai de 20 s dépassé ici) et `r355` ⑧ (variables du staging absentes) ; rejoués seuls avec plus de temps et ces variables, verts. `app-kopplung` ① : empreinte d'AuthGate remise à jour, 2 lignes voulues.
 **Vu dans l'app montée** (serveur inventé, 390 et 1440, avant et après) : la page de connexion, défauts 1, 2 et 4. Captures : `compte4/captures/app-mail-konto-1223/`.
 **Pas vu à l'écran, bancs seulement** : Stammdaten (5 à 8) et le délai dépassé (3). **Pas joué** : la suite complète, un vrai envoi, la fonction Edge déployée.
 **Pas vérifié à la source** : les pages d'aide de Strato sont fermées au réseau d'ici ; les menus et la valeur SPF viennent des extraits de recherche.
 
-**Restants**
-1. Strato et Supabase : la main du Chef (la page).
-2. Une personne jamais invitée n'a aucun chemin sans mail quand Strato ET Microsoft refusent : son compte n'existe pas encore, « Reset » ne s'applique pas. Créer un compte sans mail serait un nouveau geste : pas fait, à décider par le Chef si le pas 0 ne suffit pas.
-3. « Passwort vergessen? » passe toujours par Strato, jamais par Microsoft.
-4. À l'invitation d'un compte de Disposition (App.jsx), un refus reste 7 s à l'écran au lieu de 9 : App.jsx est tenu ligne par ligne, pas touché.
+**Restants : 3, aucun corrigé par nous sans décision**
+1. Une personne jamais invitée n'a aucun chemin sans mail si Microsoft et Strato refusent tous les deux : nouveau geste, au Chef de décider. Peu urgent, Microsoft marche.
+2. « Passwort vergessen? » passe toujours par Strato. Le faire passer par Microsoft demande une porte ouverte à des gens non connectés : question de sécurité, au Chef de décider. La page suffit si Strato repart.
+3. Invitation d'un compte de Disposition refusée : le message juste reste 7 s au lieu de 9. Essayé puis retiré : huit bancs tiennent App.jsx à l'octet, pour deux secondes. Laissé tel quel.
 
-**Soir du 23.12.** : trouvés 11, corrigés 8, restants 3 dans le code (points 2 à 4).
+**Trouvés 11, corrigés 8, restants 3.** Strato et Supabase : la main du Chef.

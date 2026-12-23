@@ -1,17 +1,23 @@
-EN COURS · c4/direkt-abnahme3-1223 · **h96c (c8df5beecde) : rien contre la pose jusqu'ici** · **fausses cloches : 8b711216d6e (COORD2) comme base, plus la relance de K5** · mesure « avant » du Zwilling faite en images, temps en cours
+EN COURS · c4/direkt-abnahme3-1223 · **fausses cloches : 45d9150008e BON, peut être posé** · h96c (c8df5beecde) : rien contre jusqu'ici · réception de l'ordre 1 (1132842ae39) en cours
 
-# Fausses cloches : deux corrections jugées (schreibt-in-der-panne.mjs, app montée, clés H96, base inventée)
+# VERDICT : c4/fix-karte-eins-1223 @ 45d9150008e, BON (23.12.2026, 11:30)
 
-| Cas | 8b711216d6e (COORD2) | 1461f6e7c38 (K5) |
+App montée, clés H96, base inventée, deux mondes neufs par essai. Scripts : schreibt-in-der-panne, klick-holt-karte, quittung-in-der-panne.
+
+| Cas | Joué chez | Résultat |
 |---|---|---|
-| app_config coupée | Direction, Projektmanager, Verwaltung, Mitarbeiter : 0 cloche, 0 document | Direction, Mitarbeiter : pareil |
-| pareil, sur cinq écrans de modules | Direction, Material : pareil | Material : pareil |
-| serveur muet 20 s, puis « Erneut versuchen » | Direction : 0 ; ensuite 11 appels, la carte n'est pas redemandée | Direction : 0 ; ensuite 106 appels, l'app travaille |
-| app_config revient après 25 s, sans recharger | Direction : 0 ; les automates restent muets | Direction : ils repartent ; 64 ordres du Zwilling |
+| app_config coupée | les 16 profils | 0 fausse cloche, 0 document, 0 écriture de trop, pendant et après |
+| pareil, plus cinq écrans de modules | Direction, Material | pareil |
+| elle revient seule après 25 s | Direction, Verwaltung, Mitarbeiter | relue dans la seconde qui suit, sans recharger ; rien de faux |
+| retour du réseau | Direction, Einsatzleitung | relue en moins de 0,1 s |
+| serveur muet, clic « Erneut versuchen » | Direction | relue 91 et 133 ms après le clic |
+| serveur qui tombe après le profil | Direction | 0 fausse cloche, 0 document |
+| carte lente (6 s) | Direction | 0 fausse cloche, 0 document |
+| Quittung pendant la panne | Direction | gardée sur l'appareil, puis UNE ligne, même contenu que sans panne ; pareil si la page est rechargée en pleine panne |
 
-- Les 64 ordres ne sont pas un défaut : une ouverture normale de 7 minutes, sans panne, en crée aussi 64, à la 291e seconde (passage voulu toutes les 5 minutes).
-- À ajouter à COORD2 : redemander la carte après 15 à 30 s, et au clic. Lu dans le code, pas vu à l'écran : MaterialVerfolgung.jsx n'attend pas la carte.
-- Non fini : les autres profils sur 8b711216d6e.
+- Au retour partent 52 à 64 ordres du Zwilling, et deux fois une demande de LN de la bande : les automates voulus, avec la carte lue. Une ouverture normale de 7 minutes crée aussi 64 ordres.
+- Non essayé : la vraie base, un vrai téléphone, un geste autre que la Quittung pendant la panne, deux appareils. QR-Verfolgung : rien n'est parti, mais le banc n'a peut-être pas le cas qui déclenche.
+- Les versions seules (8b711216d6e de COORD2, 1461f6e7c38 de K5) sont remplacées.
 
 # Écrans du Zwilling, mesure « avant » (zwilling-mass.mjs, h96c, clés H96, base inventée)
 
@@ -328,3 +334,32 @@ Outil : `node scripts/planspiel-direkt-wege-1223/seite-bauen.mjs <bus>/docs/plan
 D2, D4, D5 et D6 peuvent venir de l'exemplaire autant que du programme : je les rejoue avec le Bauer `haeuser` avant de les compter comme défauts du direct.
 
 **Non fait :** le direct sur le monde inventé, dans l'app montée ; les gestes jusqu'au bout ; toutes les choses d'une pièce. Partage avec K12 : lui les profils et les droits, moi les lieux et les gestes.
+
+## Réception de l'ordre 1 (Zwilling), en cours · 23.12.2026
+
+360 × 780, base inventée, clé `zwilling:nach_planspiel_1223` allumée.
+
+| Tête | Verdict | Pourquoi |
+|---|---|---|
+| 82c00466671 | pas à poser clé allumée | la liste change dans 7 ouvertures sur 8 ; Direction voit 2, 7 puis 103 ; premier Vorschlag sans dire qu'il manque un lit ; boutons rejoués pour Direction (6 sur 7) et Einsatzleiter seulement |
+| 93e6b82d1a0 | mieux, pas encore à poser clé allumée | aucun bouton des 15 profils vers un écran fermé (bon) ; faux zéro « 0 von 2 Fällen » et « 0 von 13 Fällen » avant les cartes ; 2 ouvertures sur 8 où une carte montrée disparaît ; 19 boutons ouvrent la page sans la chose nommée dans la vue |
+
+Envoyé : 19 boutons et liste à Z0, faux zéro et total qui bouge à Z1.
+Limite : quelques cartes ne nomment rien, ou n'étaient plus là au moment du clic ; elles ne sont ni bonnes ni mauvaises.
+
+Non fait : TÜV et premier Weg avec les lots 13 à 15 de Z3 ; clé éteinte contre la production ; 16 profils aux trois largeurs (en cours) ; temps avant et après ; liste sur la tête plus récente (en attente) ; h96c : gestes à 390 jusqu'au bout et coupures de sources.
+
+### 5982bed7c0e (écran de Z1, socle 12, Z3 lots 13 à 15) : pas encore à poser clé allumée
+
+BON : plus de faux zéro (« Deine Fälle werden geladen … ») ; première carte utile visible sans défiler pour les 16 profils à 360 ; TÜV : 45 Std. pour Direction, Administrator et QM, « Nur, wenn ein Bett gefunden wird » écrit dans le Vorschlag, QM dit « Fuhrpark (Vertretung nicht gelesen) ».
+
+ROUGE :
+1. Z0, Z1 : une carte montrée disparaît encore, 2 ouvertures sur 8 (Direction, 2e ouverture, à 8,7 s ; Einsatzleiter à froid, à 5,5 s).
+2. Z3 : Entscheidungen ouvert directement déplie le cas de demain, le TÜV en retard reste fermé ; à la 2e ouverture c'est le TÜV qui est déplié (vu deux fois).
+3. Z3 : Weg 2 et Weg 3 du TÜV sont les deux mêmes personnes dans l'autre ordre.
+4. Z1, Z4 : première ouverture de Mein Zwilling, Lohn 85 appels, Direction 121 ; deuxième ouverture 2 et 5.
+5. Z0 : les 19 boutons vus sur 93e6b82d1a0, pas rejoués ici.
+
+Clé éteinte, 93e6b82d1a0 contre la production 3ad4ba9ac80 : 180 vues sur 180 des 15 profils du bureau disent le même texte. Mitarbeiter : les 3 vues différaient par l'heure de l'essai (la Schicht du jour avançait) ; à 360, base rejouée à la même heure : seule la minute du compte à rebours change. À 360, 58 vues sur 60 sont 44 px plus courtes ; sans doute le CSS de h96g réuni entre-temps, cause pas isolée. Même texte ne veut pas dire octet identique.
+
+Non fait : 5982bed7c0e clé éteinte et à 768 et 1440 ; temps (en cours) ; h96c, gestes à 390 et coupures de sources.
