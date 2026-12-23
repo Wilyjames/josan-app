@@ -25,8 +25,8 @@
   "paie": "hors dissection (lohn* non lus) ; ABL garde les titres existants",
   "n_gestes": 241,
   "n_ablaeufe": 111,
-  "n_techniques": 48,
-  "n_lectures": 146,
+  "n_techniques": 50,
+  "n_lectures": 150,
   "decompte_profils": {
    "projektmanager": 36,
    "mitarbeiter": 31,
@@ -25529,6 +25529,24 @@
    "lot": "projekte2"
   },
   {
+   "id": "projekte.tech.mehrleistungWiederOeffnen",
+   "appels": [
+    "src/modules/projekte/nachtragTerrainRepository.js:93",
+    "src/modules/projekte/nachtragTerrainRepository.js:100",
+    "src/modules/projekte/nachtragTerrainRepository.js:103"
+   ],
+   "raison": "Retour de projekte.mehrleistungAlsNachtrag par « Rückgängig » d'un ordre du Zwilling (lib/vernetzung/wirkung/projekteAuto1223.js, clé vernetzung:wirkung_projekte_1217, AUS) : la Mehrleistung redevient « gemeldet » ; aucun bouton propre",
+   "lot": "projekte2"
+  },
+  {
+   "id": "projekte.tech.vertragsdatenPorte",
+   "appels": [
+    "src/modules/projekte/vertragsdaten.js:97"
+   ],
+   "raison": "Porte vertragsdatenSpeichern (projekt_auftrag) ; geste neuf chez l'appelant ProjektAuftrag.jsx, sous planspiel:konzept_auftrag_daten_1222 (AUS), pas encore rangé dans un Ablauf",
+   "lot": "projekte2"
+  },
+  {
    "id": "projektierung.tech.indexNeuAufbauen",
    "appels": [
     "src/modules/projektierung/components/ProjektierungBereich.jsx:798"
@@ -25776,6 +25794,13 @@
   },
   {
    "appels": [
+    "src/modules/ln/abrechenbarGlocke.js:79"
+   ],
+   "raison": "rechnungRepository.list : lecture de la facturation avant de sonner « abrechenbar » (la cloche elle-même : ln.tech.abrechenbarGlocke)",
+   "lot": "ln1"
+  },
+  {
+   "appels": [
     "src/modules/ln/hooks.js:52",
     "src/modules/ln/hooks.js:61"
    ],
@@ -25994,6 +26019,13 @@
   },
   {
    "appels": [
+    "src/modules/projekte/components/AbrufRechnungVorschlag.jsx:17"
+   ],
+   "raison": "rechnungRepository.list : lecture de la facturation pour proposer un numéro (clé projekte:abruf_rechnung_vorschlag_1223, AUS)",
+   "lot": "projekte1"
+  },
+  {
+   "appels": [
     "src/modules/projekte/wochenplanProjekte.js:7"
    ],
    "raison": "projekteRepository.liste() : lecture de state:projekte pour le Wochenplan (nurLesen, repository.js:758)",
@@ -26053,6 +26085,20 @@
     "src/modules/projektierung/components/SchichtProjektierung.jsx:62"
    ],
    "raison": "laden + regelwerkLesen pour le contrôle d'une Schicht contre son plan",
+   "lot": "projektierung2"
+  },
+  {
+   "appels": [
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:301"
+   ],
+   "raison": "regelwerkLesen : relecture des Hausregeln après une panne",
+   "lot": "projektierung2"
+  },
+  {
+   "appels": [
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:458"
+   ],
+   "raison": "auflisten : liste relue avant de créer un dossier, contre le doublon",
    "lot": "projektierung2"
   },
   {

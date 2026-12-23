@@ -395,6 +395,36 @@
      "Lecture des LN qui font foi (projekte:ln_stand_massgeblich_1211) : lnStandLesen (sGetStand state:dokumente — une lecture tombée est une erreur, jamais « aucun LN » — et journal ln_mail_versand / ln_mail_versand_ln via supabase.from(...).select, lecture seule, versandGelesen:false si illisible), useLnStandDaten (enabled seulement sous clé), lnStandFuer (mémo), lnIst / lnIstListe (Ist où les LN envoyés font foi). « Rien n'est écrit » (l.7) — vérifié."
     ]
    ]
+  },
+  "src/modules/projekte/preisLuecke.js": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Neuf, lu en entier le 23.12 : la phrase « Std. ohne Preis » quand une partie seulement des heures a un prix ; pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/projektStammdaten.js": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     36,
+     "Neuf, lu en entier le 23.12 : clé projekte:stammdaten_bearbeiten_1223 (AUS) ; le patch se pose sur le projet relu, une A-Nummer ajoutée entre-temps par un autre reste ; sans titre ni numéro : refusé ; pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/vertragsdaten.js": {
+   "lignes": 101,
+   "tranches": [
+    [
+     1,
+     101,
+     "Neuf, lu en entier le 23.12 : art (4 valeurs) et priorité (1 à 99) du contrat, une ligne par projet dans projekt_auftrag ; vide = « nicht hinterlegt » ; valeur hors concept refusée ici et en base ; refus traduits, ne lève jamais ; une écriture (upsert, l.97)."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -2446,6 +2476,22 @@
     "src/modules/projekte/repository.js:673"
    ],
    "raison": "nachtragErfassen : porte partagée de la saisie d'un Nachtrag (state:nachtraege, n° serveur nummer_ziehen via nachtragNummer.js:31, dédoublonnage 10 s et clientRequestId, positions LV, Verlauf nachtrag_erfasst, AUCUNE cloche). Gestes chez les appelants (lot projekte1) : projekte.nachtragKandidatErfassen, nachtragFreiErfassen, nachtragAusLosBeantragen, nachtragAusLvErfassen, ntAntragTracker, nmNtAntragUebernehmen, mehrleistungAlsNachtrag."
+  },
+  {
+   "id": "projekte.tech.mehrleistungWiederOeffnen",
+   "appels": [
+    "src/modules/projekte/nachtragTerrainRepository.js:93",
+    "src/modules/projekte/nachtragTerrainRepository.js:100",
+    "src/modules/projekte/nachtragTerrainRepository.js:103"
+   ],
+   "raison": "Retour de projekte.mehrleistungAlsNachtrag par « Rückgängig » d'un ordre du Zwilling (lib/vernetzung/wirkung/projekteAuto1223.js, clé vernetzung:wirkung_projekte_1217, AUS) : la Mehrleistung redevient « gemeldet » ; aucun bouton propre"
+  },
+  {
+   "id": "projekte.tech.vertragsdatenPorte",
+   "appels": [
+    "src/modules/projekte/vertragsdaten.js:97"
+   ],
+   "raison": "Porte vertragsdatenSpeichern (projekt_auftrag) ; geste neuf chez l'appelant ProjektAuftrag.jsx, sous planspiel:konzept_auftrag_daten_1222 (AUS), pas encore rangé dans un Ablauf"
   }
  ],
  "lectures": [

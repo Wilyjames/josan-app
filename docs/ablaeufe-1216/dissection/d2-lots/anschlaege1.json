@@ -580,6 +580,16 @@
      "Personalbuch pur : documents (ablaufVon lit ablauf|gueltigBis|ablaufAm, S115-3), masque médical si mitGesundheit=false (typenMaskiert), Pflichttypen, Schulungen, absences via abwesenheitsListe/krankOhneAU, Anträge sonstige, PSA, Kosten ; Auffälligkeiten « Dokument abgelaufen », « Dokument läuft ab » (> dokumentTage 30), « Pflichtdokument fehlt », « AU fehlt » (Mahnstufe), « Antrag ohne Entscheidung » ; ouverture datée (S115-1) — aucun signal, aucun niveau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
+  },
+  "src/modules/bautagebuch/components/BautagebuchHeute.jsx": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Neuf, lu en entier le 23.12 : le bouton Bautagebuch sur Heute : clé doku:bautagebuch, Sakra de la Schicht principale du jour, jamais en lecture seule ; le bouton rendu est celui d'avant, aucun droit neuf."
+    ]
+   ]
   }
  },
  "gestes": [

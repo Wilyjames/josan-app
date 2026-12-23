@@ -1811,6 +1811,16 @@
     ]
    ]
   },
+  "src/modules/abwesenheit/aenderungGlocke.js": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "Neuf, lu en entier le 23.12 : clé abwesenheit:aenderung_glocke_1223 (AUS) : une cloche par profil qui décide les congés (sans le motif) quand un changement est demandé, une à la personne quand il est refusé ; sans fiche sûre, aucune. Un seul envoi (l.43), ses pannes avalées."
+    ]
+   ]
+  },
   "src/modules/abwesenheit/aenderungMaId.js": {
    "lignes": 34,
    "tranches": [
@@ -1823,6 +1833,16 @@
      13,
      34,
      "Code : imports schalterAn (data/backendFlag.js), sGet (lib/storage.js), fichenDesNamens (zurueckziehenMaId.js) ; AENDERUNG_MAID_SCHALTER et aenderungMaIdAn (« an » strict, erreur → false). aenderungFicheFremd({ antrag, maId }) : AUS, pas d'antrag ou ligne sans maId → false (la porte d'hier) ; sinon « ich » = le maId de la session, à défaut la fiche UNIQUE du nom lue dans app:stammdaten (sGet, lecture seule ; homonymes sans maId de session → ich vide) ; rend true (refus « fremd ») si ich est vide ou ≠ antrag.maId. Profil mitarbeiter (sa propre demande). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/zeitraumZusatz.js": {
+   "lignes": 9,
+   "tranches": [
+    [
+     1,
+     9,
+     "Neuf, lu en entier le 23.12 : la période d'une demande ne s'écrit que si son texte ne la dit pas déjà ; affichage pur, aucune écriture."
     ]
    ]
   },
@@ -3296,6 +3316,16 @@
     ]
    ]
   },
+  "src/modules/einsatzsteuerung/bogenEscape1223.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "Neuf, lu en entier le 23.12 : Échap ferme la feuille ouverte du Wochenplan, sauf si elle écrit (laeuft), si une fenêtre est par-dessus ou un champ actif ; écouteur retiré en partant, rien n'est écrit."
+    ]
+   ]
+  },
   "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx": {
    "lignes": 233,
    "tranches": [
@@ -4196,6 +4226,16 @@
     ]
    ]
   },
+  "src/modules/einsatzsteuerung/zuTunVorbei1223.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Neuf, lu en entier le 23.12 : la seule clé planung:zutun_vorbei_1223 (AUS), lecture fermée en erreur ; aucune écriture."
+    ]
+   ]
+  },
   "src/modules/einsatzsteuerung/zusatz.js": {
    "lignes": 835,
    "tranches": [
@@ -4538,6 +4578,16 @@
      1,
      11,
      "Interrupteur pur : ESKALATION_SERVER_SCHALTER = « koordination:eskalation_server_1130 » et eskalationServerFuehrt() (schalterAn, false sur exception). Sous « an », la Wächter-Uhr serveur (aufgabe_eskalation_fuehren) pose/retire les cloches « aufgabe-eskal:* » et KoordinationWaechter se tait. Aucune écriture, aucun profil ni garde de droit ici."
+    ]
+   ]
+  },
+  "src/modules/koordination/faktZeichen.js": {
+   "lignes": 4,
+   "tranches": [
+    [
+     1,
+     4,
+     "Neuf, lu en entier le 23.12 : le nom d'un signe du serveur (blitz, kette, info) devient le signe ; mot inconnu : point ; pur."
     ]
    ]
   },
@@ -5361,6 +5411,26 @@
     ]
    ]
   },
+  "src/modules/ma-profil/profilTexte1223.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Neuf, lu en entier le 23.12 : textes : rien à enregistrer, cause d'un Push refusé, date d'une Meldung en texte ; pur."
+    ]
+   ]
+  },
+  "src/modules/ma-suche/bereiche.js": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "Neuf, lu en entier le 23.12 : les écrans du Mitarbeiter et leurs mots de recherche, sans accent ni casse ; karteZeigen attend la carte du Profil 25 fois 120 ms puis abandonne ; aucune donnée, aucune écriture."
+    ]
+   ]
+  },
   "src/modules/ma/MaPlan.jsx": {
    "lignes": 789,
    "tranches": [
@@ -5961,6 +6031,16 @@
     ]
    ]
   },
+  "src/modules/maDesign2/plan/andereWochen.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Neuf, lu en entier le 23.12 : compte les Schichten à confirmer des autres semaines (refusées, absences et semaines non libérées exclues) ; lecture pure."
+    ]
+   ]
+  },
   "src/modules/maDesign2/plan/istOffen.js": {
    "lignes": 8,
    "tranches": [
@@ -6418,6 +6498,16 @@
      1,
      26,
      "Minuterie de changement de jour : tagWechselUhr arme un setTimeout à minuit +1 s, appelle onWechsel(isoDay) et se réarme ; useTagWechsel rend le jour local qui change à minuit. Pur/hook, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maHeute/tagesStand.js": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Neuf, lu en entier le 23.12 : réunit Check-in et présence en un seul état du jour ; le Check-in l'emporte sur rien ou sur un « unterwegs » plus ancien ; retrouve une Absage encore ouverte ; ne garde en mémoire que la dernière présence du même compte ; aucune écriture."
     ]
    ]
   },

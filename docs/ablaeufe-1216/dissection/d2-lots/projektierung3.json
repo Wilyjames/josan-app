@@ -670,6 +670,46 @@
      "bindung (Schichten qui citent le plan, besetzungPruefen, uebernahme sans écrasement, plan_abgelaufen/plan_laeuft_ab), zaehlerVon, bindungPatch (bouton « In den Wochenplan übernehmen », remis à wochenplanPatch), tafel: tableau de bord Wochenplan → dossiers (aufgabe lesen/projektieren/pruefen/plan_erneuern, frist, neue_fassung, ohneSipla), wochenplanVon. Rien n'est écrit ni envoyé: les aufgaben ne sont poussées à personne. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
+  },
+  "src/modules/projektierung/leseWerte.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     68,
+     "Neuf, lu en entier le 23.12 : lit km, Räumzeit et Pegel ; une forme douteuse rend null ou « unlesbar », rien n'est deviné ; du bruit, la valeur la plus forte ; pur."
+    ]
+   ]
+  },
+  "src/modules/projektierung/siplaNummer.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Neuf, lu en entier le 23.12 : le numéro d'un Sicherungsplan ramené à une écriture, tirets et espaces compris ; sans trait, seulement majuscules et cinq chiffres ; pur."
+    ]
+   ]
+  },
+  "src/modules/projektierung/speicherFehler.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Neuf, lu en entier le 23.12 : nomme une écriture levée : quatre yeux, droit, collision, ou non relue ; pur."
+    ]
+   ]
+  },
+  "src/modules/projektierung/zentraleKm.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Neuf, lu en entier le 23.12 : le km de la Zentrale : celui de la feuille avant celui du dossier, sinon inconnu ; signale une contradiction ; pur."
+    ]
+   ]
   }
  },
  "gestes": [],

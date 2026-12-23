@@ -15403,7 +15403,8 @@
     "src/modules/abwesenheit/repository.js:473",
     "src/modules/abwesenheit/wirkung.js:213",
     "src/modules/abwesenheit/wirkung.js:219",
-    "src/modules/abwesenheit/repository.js:475"
+    "src/modules/abwesenheit/repository.js:475",
+    "src/modules/abwesenheit/wirkung.js:224"
    ],
    "ecrit": [
     {
@@ -24539,6 +24540,14 @@
    ],
    "raison": "Beispielwelt Team: Unterweisung und Schicht-Chat vorbelegen (relecture intégrale, lot mab3)",
    "teil": "lecture"
+  },
+  {
+   "id": "abwesenheit.aenderungGlocke",
+   "appels": [
+    "src/modules/abwesenheit/aenderungGlocke.js:43"
+   ],
+   "raison": "Cloche dérivée des gestes « Änderung beantragen » et « Änderung ablehnen » (abwesenheit:aenderung_glocke_1223, AUS) ; aucune donnée métier écrite",
+   "teil": "abwma"
   }
  ],
  "nonEcritures": [

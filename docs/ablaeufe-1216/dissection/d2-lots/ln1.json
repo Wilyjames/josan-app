@@ -775,6 +775,16 @@
      "Neu, lu 23.12 : PUR : zeitbefundFaelle complète les cas de lnZeitbefundOffenQuelle par la première Schicht en attente (semaine, LN, nombre) ; undefined et null restent « pas lu » et « refusé » ; fallStand : offen, frei ou nicht_gelesen. Le statut seul, aucune heure."
     ]
    ]
+  },
+  "src/modules/ln/freigabeVersand1223.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     95,
+     "Neuf, lu en entier le 23.12 : la question avant la Freigabe d'un LN Büro : quoi, à qui, quand ; réglages illisibles = « nicht gelesen » ; sans oui en base, dit que rien ne part seul ; freigabeSperre refuse un document non lu, une Pflichtangabe ouverte ou l'absence de signature du bureau. Lit les réglages, n'écrit rien."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -2288,6 +2298,12 @@
     "src/modules/ln/dossierRepository.js:123"
    ],
    "raison": "abschlussRepository.istGeschlossen : serrure du mois avant pose/retrait d'une phase"
+  },
+  {
+   "appels": [
+    "src/modules/ln/abrechenbarGlocke.js:79"
+   ],
+   "raison": "rechnungRepository.list : lecture de la facturation avant de sonner « abrechenbar » (la cloche elle-même : ln.tech.abrechenbarGlocke)"
   }
  ],
  "ablaeufe": [

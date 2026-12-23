@@ -875,6 +875,106 @@
      "let QUELLE = null ; zieleQuellePorteSetzen(fn) pose la source si c'est une fonction, sinon la retire ; zieleQuelleLesen(drole) : porte posée → Promise de QUELLE(drole), sinon Promise.resolve(null) ; zieleQuelleGesetzt() pour les bancs. Aucune écriture, aucune lecture réseau ici."
     ]
    ]
+  },
+  "src/modules/projekte/aktenAbfrage.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Neuf, lu en entier le 23.12 : une lecture tombée sans dernier état connu lève au lieu de rendre « keine Akte » ; lecture seule."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/AbrufRechnungVorschlag.jsx": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "Neuf, lu en entier le 23.12 : clé projekte:abruf_rechnung_vorschlag_1223 (AUS = null) : propose la facture confirmée pour un LN ; le clic passe par onLos de l'hôte, un seul envoi à la fois ; lecture tombée : pas de proposition."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/KandidatenListe.jsx": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 23.12 : les candidats Nachtrag en groupes repliés, vingt à la fois, et « Alle zeigen » avec le nombre ; affichage seul."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/ProjektAuftrag.jsx": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "Neuf, lu en entier le 23.12 : art et priorité du contrat d'un projet, clé planspiel:konzept_auftrag_daten_1222 chez l'hôte ; boutons seulement pour qui peut écrire et après une lecture réussie ; refus affiché ; une écriture : vertragsdatenSpeichern."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/ProjektStammdaten.jsx": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Neuf, lu en entier le 23.12 : corrige titre, client, numéros d'un projet ; n'envoie que les champs changés ; refusé, la saisie reste."
+    ]
+   ]
+  },
+  "src/modules/projekte/kandidatenGruppen.js": {
+   "lignes": 54,
+   "tranches": [
+    [
+     1,
+     54,
+     "Neuf, lu en entier le 23.12 : range les candidats nés d'une Schicht par type et Baustelle au-delà de trois ; rien n'est retiré ni recalculé ; pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/lnVersand/LnVersandLage.jsx": {
+   "lignes": 137,
+   "tranches": [
+    [
+     1,
+     137,
+     "Neuf, lu en entier le 23.12 : l'état de l'envoi des LN par projet, lu par la fonction de bord ; panne, droit refusé et rien : trois phrases ; le oui part avec la liste vue et l'état vu ; envoi et oui seulement si darfSenden."
+    ]
+   ]
+  },
+  "src/modules/projekte/lnVersand/lnMailLage.js": {
+   "lignes": 158,
+   "tranches": [
+    [
+     1,
+     158,
+     "Neuf, lu en entier le 23.12 : pourquoi rien n'est parti et où le régler : manques, LN qui bloquent, oui « immer » ou « einmal » ; un Termin manqué ne part jamais seul ; aucun nom ni adresse dans le résultat d'un passage ; pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/lnVersand/lnRuecklauf.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Neuf, lu en entier le 23.12 : un retour signé est rangé d'abord, marqué « bestätigt » ensuite ; un refus lève et rien n'est marqué ; les portes lui sont données par l'appelant."
+    ]
+   ]
+  },
+  "src/modules/projekte/lnVersand/lnVersandLageText.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Neuf, lu en entier le 23.12 : phrases du dernier passage et état de secours tiré des seuls réglages (le oui n'y est pas jugé) ; pur."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -4292,6 +4392,12 @@
     "src/modules/projekte/components/ProjekteBereich.jsx:682"
    ],
    "raison": "faux positif : ligne de COMMENTAIRE citant projekteRepository.loeschen() (n°123)"
+  },
+  {
+   "appels": [
+    "src/modules/projekte/components/AbrufRechnungVorschlag.jsx:17"
+   ],
+   "raison": "rechnungRepository.list : lecture de la facturation pour proposer un numéro (clé projekte:abruf_rechnung_vorschlag_1223, AUS)"
   }
  ],
  "ablaeufe": [

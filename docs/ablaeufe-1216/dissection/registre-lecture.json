@@ -216,6 +216,16 @@
     ]
    ]
   },
+  "src/modules/bautagebuch/components/BautagebuchHeute.jsx": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Neuf, lu en entier le 23.12 : le bouton Bautagebuch sur Heute : clé doku:bautagebuch, Sakra de la Schicht principale du jour, jamais en lecture seule ; le bouton rendu est celui d'avant, aucun droit neuf."
+    ]
+   ]
+  },
   "src/modules/bautagebuch/components/BautagebuchKnopf.jsx": {
    "lignes": 46,
    "tranches": [
@@ -1336,6 +1346,16 @@
     ]
    ]
   },
+  "src/modules/ln/freigabeVersand1223.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     95,
+     "Neuf, lu en entier le 23.12 : la question avant la Freigabe d'un LN Büro : quoi, à qui, quand ; réglages illisibles = « nicht gelesen » ; sans oui en base, dit que rien ne part seul ; freigabeSperre refuse un document non lu, une Pflichtangabe ouverte ou l'absence de signature du bureau. Lit les réglages, n'écrit rien."
+    ]
+   ]
+  },
   "src/modules/ln/glockenNachEntscheidung.js": {
    "lignes": 46,
    "tranches": [
@@ -2406,6 +2426,16 @@
     ]
    ]
   },
+  "src/modules/projekte/aktenAbfrage.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Neuf, lu en entier le 23.12 : une lecture tombée sans dernier état connu lève au lieu de rendre « keine Akte » ; lecture seule."
+    ]
+   ]
+  },
   "src/modules/projekte/alarmZentrale.js": {
    "lignes": 176,
    "tranches": [
@@ -2423,6 +2453,16 @@
      1,
      44,
      "Lecture des Behinderungen du Bautagebuch (400 jours, bautagebuchRepository.liste importé à l'appel) pour les candidats de Nachtrag ; bautagebuchDarf juge le droit baustellen.write côté client (role_permissions vivante + carte doku:bautagebuch) pour éviter le 403. Lecture seule ; la règle des candidats vit dans logic.js nachtragKandidaten."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/AbrufRechnungVorschlag.jsx": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "Neuf, lu en entier le 23.12 : clé projekte:abruf_rechnung_vorschlag_1223 (AUS = null) : propose la facture confirmée pour un LN ; le clic passe par onLos de l'hôte, un seul envoi à la fois ; lecture tombée : pas de proposition."
     ]
    ]
   },
@@ -2518,6 +2558,16 @@
      1,
      15,
      "Neu, lu 23.12 : concept:v2_identitaet_1222 : « Kopie von … » (date et Baustelle d'origine), ou « Original nicht gelesen », ou « nicht in den gelesenen Wochen ». Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/KandidatenListe.jsx": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 23.12 : les candidats Nachtrag en groupes repliés, vingt à la fois, et « Alle zeigen » avec le nombre ; affichage seul."
     ]
    ]
   },
@@ -2681,6 +2731,16 @@
     ]
    ]
   },
+  "src/modules/projekte/components/ProjektAuftrag.jsx": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "Neuf, lu en entier le 23.12 : art et priorité du contrat d'un projet, clé planspiel:konzept_auftrag_daten_1222 chez l'hôte ; boutons seulement pour qui peut écrire et après une lecture réussie ; refus affiché ; une écriture : vertragsdatenSpeichern."
+    ]
+   ]
+  },
   "src/modules/projekte/components/ProjektDokuModul.jsx": {
    "lignes": 37,
    "tranches": [
@@ -2723,6 +2783,16 @@
      1,
      94,
      "Réglage LN d'un projet (clé ln:projekt_buero_1203) par la Leitung (sonder.vollzugriff, darf de l'appelant ; serveur trg_18d) : ln_modus (Standard / infrago_buero), unterschrift_vor_freigabe, et ProjektLnBuchstabe (lettre A–Z unique, proposée par buchstabeVorschlag, refus 23505 dit sous ln:audit_fix_1208). Écrit par setzen = sollSetzen de ProjekteBereich (projekteRepository.aendern). Le réglage de projet change le circuit LN (lot ln)."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/ProjektStammdaten.jsx": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Neuf, lu en entier le 23.12 : corrige titre, client, numéros d'un projet ; n'envoie que les champs changés ; refusé, la saisie reste."
     ]
    ]
   },
@@ -2971,6 +3041,16 @@
     ]
    ]
   },
+  "src/modules/projekte/kandidatenGruppen.js": {
+   "lignes": 54,
+   "tranches": [
+    [
+     1,
+     54,
+     "Neuf, lu en entier le 23.12 : range les candidats nés d'une Schicht par type et Baustelle au-delà de trois ; rien n'est retiré ni recalculé ; pur."
+    ]
+   ]
+  },
   "src/modules/projekte/kontrolleEntwurf.js": {
    "lignes": 105,
    "tranches": [
@@ -3016,6 +3096,16 @@
     ]
    ]
   },
+  "src/modules/projekte/lnVersand/LnVersandLage.jsx": {
+   "lignes": 137,
+   "tranches": [
+    [
+     1,
+     137,
+     "Neuf, lu en entier le 23.12 : l'état de l'envoi des LN par projet, lu par la fonction de bord ; panne, droit refusé et rien : trois phrases ; le oui part avec la liste vue et l'état vu ; envoi et oui seulement si darfSenden."
+    ]
+   ]
+  },
   "src/modules/projekte/lnVersand/LnVersandSchirm.jsx": {
    "lignes": 434,
    "tranches": [
@@ -3046,6 +3136,16 @@
     ]
    ]
   },
+  "src/modules/projekte/lnVersand/lnMailLage.js": {
+   "lignes": 158,
+   "tranches": [
+    [
+     1,
+     158,
+     "Neuf, lu en entier le 23.12 : pourquoi rien n'est parti et où le régler : manques, LN qui bloquent, oui « immer » ou « einmal » ; un Termin manqué ne part jamais seul ; aucun nom ni adresse dans le résultat d'un passage ; pur."
+    ]
+   ]
+  },
   "src/modules/projekte/lnVersand/lnMailRegeln.js": {
    "lignes": 151,
    "tranches": [
@@ -3063,6 +3163,16 @@
      1,
      83,
      "Règles 1204 sous clés : nummerPflicht (LN sans numéro F/K/L/M ne part pas + cloche LN-Management), signaturPflicht (sans signature bureau ne part pas + cloche), Baustelle depuis les LN, verlauf (envoi réussi → event_log + Verlauf du LN), mailRegeln (repli Standard, cloches kein_absender/Token) ; versandSpur. Bornes serveur, pures."
+    ]
+   ]
+  },
+  "src/modules/projekte/lnVersand/lnRuecklauf.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Neuf, lu en entier le 23.12 : un retour signé est rangé d'abord, marqué « bestätigt » ensuite ; un refus lève et rien n'est marqué ; les portes lui sont données par l'appelant."
     ]
    ]
   },
@@ -3093,6 +3203,16 @@
      1,
      20,
      "Ajoute le Bereich « LN-Versand (E-Mail) » aux Bereiche de Projekte seulement si clé ln:mail_ms_1203 ET sonder.ln_mail_senden (lnb, chefin, master) ; sinon les listes reçues inchangées. Navigation, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/lnVersand/lnVersandLageText.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Neuf, lu en entier le 23.12 : phrases du dernier passage et état de secours tiré des seuls réglages (le oui n'y est pas jugé) ; pur."
     ]
    ]
   },
@@ -3391,6 +3511,16 @@
     ]
    ]
   },
+  "src/modules/projekte/preisLuecke.js": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Neuf, lu en entier le 23.12 : la phrase « Std. ohne Preis » quand une partie seulement des heures a un prix ; pur."
+    ]
+   ]
+  },
   "src/modules/projekte/projektDetailStil.js": {
    "lignes": 88,
    "tranches": [
@@ -3448,6 +3578,16 @@
      1,
      145,
      "Composants d'affichage premium : PjpZahl, stundenAnzeige (« über Soll » rouge, « Prognose > Soll » ocre), PjpKarte (carte d'un projet : Auftragswert, Abgerufen, Nachträge offen, Stunden ; puces « Budget überschritten », « 80 % erreicht », « Nachträge offen » — signaux d'écran seulement, aucune cloche), PjpKacheln, useLvDaten (useQuery LV_QK, lecture), PjpListe, PjpDetailKacheln. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/projekte/projektStammdaten.js": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     36,
+     "Neuf, lu en entier le 23.12 : clé projekte:stammdaten_bearbeiten_1223 (AUS) ; le patch se pose sur le projet relu, une A-Nummer ajoutée entre-temps par un autre reste ; sans titre ni numéro : refusé ; pur."
     ]
    ]
   },
@@ -3573,6 +3713,16 @@
      1,
      88,
      "Lecture des LN qui font foi (projekte:ln_stand_massgeblich_1211) : lnStandLesen (sGetStand state:dokumente — une lecture tombée est une erreur, jamais « aucun LN » — et journal ln_mail_versand / ln_mail_versand_ln via supabase.from(...).select, lecture seule, versandGelesen:false si illisible), useLnStandDaten (enabled seulement sous clé), lnStandFuer (mémo), lnIst / lnIstListe (Ist où les LN envoyés font foi). « Rien n'est écrit » (l.7) — vérifié."
+    ]
+   ]
+  },
+  "src/modules/projekte/vertragsdaten.js": {
+   "lignes": 101,
+   "tranches": [
+    [
+     1,
+     101,
+     "Neuf, lu en entier le 23.12 : art (4 valeurs) et priorité (1 à 99) du contrat, une ligne par projet dans projekt_auftrag ; vide = « nicht hinterlegt » ; valeur hors concept refusée ici et en base ; refus traduits, ne lève jamais ; une écriture (upsert, l.97)."
     ]
    ]
   },
@@ -4651,6 +4801,16 @@
     ]
    ]
   },
+  "src/modules/projektierung/druckText.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Neuf, lu en entier le 23.12 : un seul nettoyage pour tous les PDF : signes hors WinAnsi remplacés, lettre de base gardée, sinon « ? » ; pur."
+    ]
+   ]
+  },
   "src/modules/projektierung/einweisung.js": {
    "lignes": 363,
    "tranches": [
@@ -4753,6 +4913,16 @@
      1,
      66,
      "Téléphone de l'Abschnitt 1 retenu sur l'appareil : localStorage clé pj:fa1:telefon:<email du compte> (telefonMerken setItem l.63 / removeItem l.61, telefonGemerkt), seulement sous la clé projektierung:fa_telefon_merken éteinte par défaut ; donnée de personne locale, rien au serveur — écriture technique hors extracteur."
+    ]
+   ]
+  },
+  "src/modules/projektierung/feldZahl.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "Neuf, lu en entier le 23.12 : lit un nombre à l'allemande ; pour un km le point est la virgule ; pur."
     ]
    ]
   },
@@ -5226,6 +5396,16 @@
     ]
    ]
   },
+  "src/modules/projektierung/leseWerte.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     68,
+     "Neuf, lu en entier le 23.12 : lit km, Räumzeit et Pegel ; une forme douteuse rend null ou « unlesbar », rien n'est deviné ; du bruit, la valeur la plus forte ; pur."
+    ]
+   ]
+  },
   "src/modules/projektierung/lesebericht.js": {
    "lignes": 303,
    "tranches": [
@@ -5616,6 +5796,16 @@
     ]
    ]
   },
+  "src/modules/projektierung/siplaNummer.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Neuf, lu en entier le 23.12 : le numéro d'un Sicherungsplan ramené à une écriture, tirets et espaces compris ; sans trait, seulement majuscules et cinq chiffres ; pur."
+    ]
+   ]
+  },
   "src/modules/projektierung/siplaWeitere.js": {
    "lignes": 198,
    "tranches": [
@@ -5648,6 +5838,16 @@
      1,
      63,
      "Données des cas spéciaux : PARAMETER_SONDER sans valeur par défaut quand aucune source publique ne chiffre (Schliesszeit BÜP, postes, vitesses de branches, Rangier, Stromschiene, Räumzeit sans Sicherheitsraum) avec bornes, sources EBO § 11 et DGUV citées, BUEP_MITTEL, OHNE_RAUM_ORTE, SONDER_BLOECKE. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projektierung/speicherFehler.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Neuf, lu en entier le 23.12 : nomme une écriture levée : quatre yeux, droit, collision, ou non relue ; pur."
     ]
    ]
   },
@@ -5828,6 +6028,16 @@
      305,
      542,
      "bindung (Schichten qui citent le plan, besetzungPruefen, uebernahme sans écrasement, plan_abgelaufen/plan_laeuft_ab), zaehlerVon, bindungPatch (bouton « In den Wochenplan übernehmen », remis à wochenplanPatch), tafel: tableau de bord Wochenplan → dossiers (aufgabe lesen/projektieren/pruefen/plan_erneuern, frist, neue_fassung, ohneSipla), wochenplanVon. Rien n'est écrit ni envoyé: les aufgaben ne sont poussées à personne. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/projektierung/zentraleKm.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Neuf, lu en entier le 23.12 : le km de la Zentrale : celui de la feuille avant celui du dossier, sinon inconnu ; signale une contradiction ; pur."
     ]
    ]
   },

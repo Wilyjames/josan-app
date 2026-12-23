@@ -815,6 +815,26 @@
      "Deux phrases gelées de la pose automatique d'avant (Lageplan non calé → posé schématiquement ; Warngeber répartis autour du milieu) ajoutées aux HANDSCHALTER_TEXT du jour ; texte pur."
     ]
    ]
+  },
+  "src/modules/projektierung/druckText.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Neuf, lu en entier le 23.12 : un seul nettoyage pour tous les PDF : signes hors WinAnsi remplacés, lettre de base gardée, sinon « ? » ; pur."
+    ]
+   ]
+  },
+  "src/modules/projektierung/feldZahl.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "Neuf, lu en entier le 23.12 : lit un nombre à l'allemande ; pour un km le point est la virgule ; pur."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1564,6 +1584,18 @@
     "src/modules/projektierung/components/SchichtProjektierung.jsx:62"
    ],
    "raison": "laden + regelwerkLesen pour le contrôle d'une Schicht contre son plan"
+  },
+  {
+   "appels": [
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:301"
+   ],
+   "raison": "regelwerkLesen : relecture des Hausregeln après une panne"
+  },
+  {
+   "appels": [
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:458"
+   ],
+   "raison": "auflisten : liste relue avant de créer un dossier, contre le doublon"
   }
  ],
  "ablaeufe": [
