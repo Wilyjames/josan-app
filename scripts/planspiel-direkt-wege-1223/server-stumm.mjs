@@ -1,0 +1,9 @@
+// C4-ABNAHME-3 · 23.12.2026 — der ganze Server schweigt 20 s beim Öffnen: startet die App danach von selbst? KARTE=<clés.tsv> node …/server-stumm.mjs <dist> <bild.png>
+import path from "node:path";
+const { bankStarten } = await import(process.cwd() + "/scripts/planspiel-abnahme-1222/bank.mjs");
+const bank = await bankStarten({ karte: process.env.KARTE, an: [], dist: path.resolve(process.argv[2]) }), s = await bank.sitzung({ drole: "chefin", breite: 1440, planspiel: false }), p = s.page; await p.waitForTimeout(10000); await p.reload(); await p.waitForSelector("nav"); await s.ruhig(12000); await p.waitForTimeout(8000);
+const t0 = Date.now(), DAUER = 20000; let n = 0, gut = 0; s.stoerung = () => { const k = Date.now() - t0 < DAUER; k ? n++ : gut++; return k; }; await p.reload({ waitUntil: "domcontentloaded" }); let alt = "";
+const lies = () => p.evaluate(() => (document.querySelector("nav") ? "[App da] " : "") + document.body.innerText.replace(/\s+/g, " ").slice(0, 200)); const sek = () => Math.round((Date.now() - t0) / 1000) + " s";
+for (let i = 0; i < 100; i++) { await p.waitForTimeout(2000); const z = await lies(); if (z.slice(0, 60) !== alt) console.log(sek(), `(503: ${n}, danach gut: ${gut})`, z); alt = z.slice(0, 60); if (/^.App da/.test(z) && i > 12) break; }
+if (!(await p.$("nav"))) { console.log(sek(), "steht noch, von selbst kam nichts; Aufrufe seit der Rückkehr:", gut); await s.bild(process.argv[3]); const k = Date.now(); await p.evaluate(() => [...document.querySelectorAll("button")].find((x) => /Erneut versuchen/.test(x.innerText)).click()); const da = await p.waitForSelector("nav", { timeout: 60000 }).then(() => true, () => false); console.log("„Erneut versuchen“ gedrückt:", da ? `App da nach ${Date.now() - k} ms` : "App kommt nicht: " + (await lies())); }
+await s.zu(); await bank.zu(); process.exit(0);
