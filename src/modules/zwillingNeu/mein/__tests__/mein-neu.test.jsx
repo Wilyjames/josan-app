@@ -39,7 +39,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     expect(mal(true, "chefin", { eingebettet: true })).toBe(renderToStaticMarkup(<Alt eingebettet />));
   });
   it("Schlüssel AN: der alte Schirm wird erst auf Wunsch gebaut", () => {
-    const Alt = vi.fn(() => <i>alt</i>), W = mitZwillingNeu(Alt, { an: () => true, akteur: () => ({ drole: "chefin" }), porten: { jetzt: () => BEISPIEL_JETZT } });
+    const Alt = vi.fn(() => <i>alt</i>), W = mitZwillingNeu(Alt, { an: () => true, akteur: () => ({ drole: "chefin" }), porten: { jetzt: () => BEISPIEL_JETZT, stand: () => null, abonnieren: () => () => {} } });
     const h = renderToStaticMarkup(<W />); expect(h).toContain("mein-zwilling-neu"); expect(h).toContain("Alle Funktionen und Abläufe"); expect(Alt).not.toHaveBeenCalled();
   });
   it("Stil: keine px außer 1px, keine Farbe im Klartext", () => {
