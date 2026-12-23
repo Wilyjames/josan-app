@@ -87,4 +87,5 @@ neuer-stand.js
 teile/e1-direkt.js
 weg.js
 motoren-vorn.js
+blatt.js
 ende.js

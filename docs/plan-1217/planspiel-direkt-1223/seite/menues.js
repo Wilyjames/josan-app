@@ -2,7 +2,7 @@
    fenster(titel, html, art): '' = Fenster in der Mitte · 'menue:<data-do>' = geht unter dem Knopf auf, der so heißt · 'suche' = oben, immer gleich hoch · 'breit' = mit Verzeichnis der Abschnitte.
    Am Telefon ist jedes davon ein Blatt von unten: Griff, Titel und Kreuz oben, der Finger zieht sie zu. Aussehen: stil-zz2-menues.css. */
 const MEN = (() => {
-  const klein = () => innerWidth <= 740, sichtbar = e => !!e && e.getClientRects().length > 0;
+  const klein = () => innerWidth <= 950, sichtbar = e => !!e && e.getClientRects().length > 0;
   let ART = '', EBKNOPF = null;
   /* unter dem Knopf, rechts bündig, nie über den Rand */
   function lege(f) {
