@@ -7,7 +7,14 @@ await probe('test-52-name', process.argv[2], async T => {
   /* 1 · was gebaut ist: kein Programm, kein Stil und keine Seite trägt das alte Wort */
   const ordner = process.env.PS_DIREKT || path.join(WURZEL, 'oeff'), D = fs.existsSync(ordner) ? fs.readdirSync(ordner).filter(f => /\.(js|css|html|json)$/.test(f)) : [], mit = D.filter(f => fs.readFileSync(path.join(ordner, f), 'utf8').includes(ALT)).map(f => f.replace(/-[0-9a-f]{8}/, ''));
   pruefe(`Kein Programm und keine Seite trägt das alte Wort (${D.length} Dateien)`, D.length > 5 && !mit.length, mit.join()); pruefe('Der neue Name steht an seinem Ort', neu && neu !== ALT, 'name.py');
-  /* 2 · was man sieht und hört: Titel, Kopf, jede Stelle mit Text oder Hinweis */
+  /* 2 · Texte der App: Ein alter Eintrag trägt beim Lesen den neuen Namen, Schlüssel und Adressen bleiben */
+  if (direktDa) {
+    const P = JSON.parse(fs.readFileSync(process.env.PS_APP_DATEN, 'utf8')), k = ['d1', 'd2', 'd3'].find(k => aus(P[k]).f && aus(P[k]).f.length), b = aus(P[k]); b.f[0] = { ...b.f[0], z: `Kein Schritt im ${ALT}, nach dem Stand des ${ALT}s, planspiel:probe` }; const t0 = await js(() => Date.now()), g = new Date(t0 + 6e5).toISOString();
+    await js(() => { window.NAMVOR = 1; }); await T.app({ art: 'stand', quelle: 'direkt', gelesen: g, d1: P.d1, d2: P.d2, d3: P.d3, [k]: JSON.stringify(b), nichtGelesen: [] }, 400); let da = false; for (let i = 0; i < 120 && !da; i++) { da = await js(() => window.NAMVOR !== 1 && window.FERTIG === 1).catch(() => false); if (!da) { await ruhe(250); if (i === 12) await js(() => { const e = document.querySelector('[data-do="dneu"]'); if (e) act('dneu'); }).catch(() => 0); } }
+    await js(() => { S.spielt = false; S.ruhig = true; });
+    const Z = await js(n => { const z = (RE.f[0] || {}).z || ''; return { satz: z.includes(`im ${n[0]}, nach dem Stand des ${n[1]}, planspiel:probe`), }; }, NAME); pruefe('Ein alter Text der App trägt beim Lesen den neuen Namen, ein Schlüssel bleibt', da && Z.satz, JSON.stringify({ da, ...Z }));
+  }
+  /* 3 · was man sieht und hört: Titel, Kopf, jede Stelle mit Text oder Hinweis */
   await js(alt => { window.NAMALT = alt; window.NAMROT = new Set(); window.NAMZ = 0; window.namlies = wo => { window.NAMZ++; if (document.title.includes(alt)) window.NAMROT.add(wo + ': Titel'); if (!document.documentElement.innerHTML.includes(alt)) return; const g = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT); for (let n = g.nextNode(); n; n = g.nextNode()) { if (n.nodeType === 3) { if (n.data.includes(alt)) window.NAMROT.add(wo + ': Text in ' + n.parentElement.tagName.toLowerCase()); } else for (const a of n.attributes) if (a.value.includes(alt)) window.NAMROT.add(wo + ': ' + a.name + ' an ' + n.tagName.toLowerCase()); } }; }, ALT);
   const kopf = await js(n => ({ titel: document.title.includes(n), kopf: [...document.querySelectorAll('header *')].some(e => !e.children.length && e.textContent.includes(n)), rahmen: (() => { try { return !window.frameElement || window.frameElement.title.includes(n); } catch (e) { return false; } })() }), neu); pruefe('Titel, Kopf und Rahmen tragen den neuen Namen', kopf.titel && kopf.kopf && (kopf.rahmen || !direktDa), JSON.stringify(kopf));
   const rot = () => js(() => [...window.NAMROT].slice(0, 8).join(' | ')), zaehl = () => js(() => window.NAMZ);
@@ -26,11 +33,5 @@ await probe('test-52-name', process.argv[2], async T => {
     let n = 0, f = 0; const t0 = performance.now(); while (offen.length && n < 420 && performance.now() - t0 < 75000) { const [d, m, h] = offen.shift(); try { await grund(m, h); act(d); await new Promise(r => setTimeout(r, 12)); namlies('Befehl ' + d.split(':')[0]); if (document.getElementById('fenster').open) f++; sammle(); } catch (e) { /* ein Befehl ohne seine Vorgeschichte */ } n++; } await grund(0, ''); return { n, f, rest: offen.length };
   }, NICHT.source);
   pruefe(`Jeder Befehl der Ansichten einmal (${B.n}, davon ${B.f} mit Fenster)`, B.n > 60 && B.f > 15 && !(await rot()), JSON.stringify(B) + ' ' + await rot()); T.p.on && 0;
-  /* 3 · Texte der App: Ein alter Eintrag trägt beim Lesen den neuen Namen, Schlüssel und Adressen bleiben */
-  if (direktDa) {
-    const P = JSON.parse(fs.readFileSync(process.env.PS_APP_DATEN, 'utf8')), k = ['d1', 'd2', 'd3'].find(k => aus(P[k]).f && aus(P[k]).f.length), b = aus(P[k]); b.f[0] = { ...b.f[0], z: `Kein Schritt im ${ALT}, nach dem Stand des ${ALT}s, planspiel:probe` }; const t0 = await js(() => Date.now()), g = new Date(t0 + 6e5).toISOString();
-    await js(() => { window.NAMVOR = 1; }); await T.app({ art: 'stand', quelle: 'direkt', gelesen: g, d1: P.d1, d2: P.d2, d3: P.d3, [k]: JSON.stringify(b), nichtGelesen: [] }, 400); let da = false; for (let i = 0; i < 120 && !da; i++) { da = await js(() => window.NAMVOR !== 1 && window.FERTIG === 1).catch(() => false); if (!da) { await ruhe(250); if (i === 12) await js(() => { const e = document.querySelector('[data-do="dneu"]'); if (e) act('dneu'); }).catch(() => 0); } }
-    const Z = await js(n => { const z = (RE.f[0] || {}).z || ''; return { neu: z.includes(`im ${n[0]}, nach dem Stand des ${n[1]}, planspiel:probe`), da: !!z }; }, NAME); pruefe('Ein alter Text der App trägt beim Lesen den neuen Namen, ein Schlüssel bleibt', da && Z.neu, JSON.stringify({ da, ...Z }));
-  }
   await T.bild('kopf');
 });
