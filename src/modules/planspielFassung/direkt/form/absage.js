@@ -6,6 +6,15 @@ export const ABSAGE_GRUND = 'Absage gemeldet, noch nicht im Plan.'
 /** Minutes de Berlin depuis minuit ; `uhr` = « HH:MM ». */
 const min = (uhr) => Number(uhr.slice(0, 2)) * 60 + Number(uhr.slice(3, 5))
 
+const vorbei = (text, tag, heute, uhr) => { const z = /(\d\d:\d\d)\s*[–-]\s*(\d\d:\d\d)/.exec(text); return !!z && !!uhr && tag === heute && min(z[2]) > min(z[1]) && min(uhr) >= min(z[2]) }
+/** Les Schichten d'aujourd'hui (pas finies) et des jours suivants qui sont rouges : [{ name, grund, tag }], la plus proche d'abord. */
+export function roteSchichten(objekte, { heute, uhr = '' }) {
+  return (Array.isArray(objekte) ? objekte : []).filter((o) => o && o.art === 'schicht' && o.zustand === 'blockiert' && o.grund).map((o) => {
+    const text = [o.unter, (o.fuenf || {}).geplant, o.titel].map(t).join(' '), d = /(\d\d)\.(\d\d)\.(\d{4})/.exec(text), iso = d && `${d[3]}-${d[2]}-${d[1]}`
+    return iso && iso >= heute && !vorbei(text, iso, heute, uhr) ? { name: o.name, grund: o.grund, tag: d[0], iso } : null
+  }).filter(Boolean).sort((a, b) => a.iso.localeCompare(b.iso))
+}
+
 /** @param {{personId:string,baustelle:string|null,tag:string}[]|null} meldungen  @param {{heute:string,uhr?:string}} jetzt */
 export function absageSicht(meldungen, { heute, uhr = '' }) {
   const alle = (Array.isArray(meldungen) ? meldungen : []).filter((m) => m && m.personId && m.baustelle && m.tag >= heute), neu = new Map()
@@ -13,8 +22,7 @@ export function absageSicht(meldungen, { heute, uhr = '' }) {
     if (!o || o.art !== 'schicht' || o.zustand !== 'ok') return null
     const links = (Array.isArray(o.links) ? o.links : []).map((x) => t(x && x.id ? x.id : x)), text = [o.unter, (o.fuenf || {}).geplant, o.name, o.titel].map(t).join(' ')
     const m = alle.find((x) => links.includes('mitarbeiter:' + x.personId) && text.includes(de(x.tag)) && (glatt(o.name) === glatt(x.baustelle) || links.some((l) => glatt(l) === 'baustelle:' + glatt(x.baustelle)))); if (!m) return null
-    const z = /(\d\d:\d\d)\s*[–-]\s*(\d\d:\d\d)/.exec(text), nacht = z && min(z[2]) <= min(z[1])
-    return z && uhr && m.tag === heute && !nacht && min(uhr) >= min(z[2]) ? null : m
+    return vorbei(text, m.tag, heute, uhr) ? null : m
   }
   const sicht = (o) => { if (neu.has(o)) return neu.get(o); const m = trifft(o), n = m ? { ...o, zustand: 'offen', grund: ABSAGE_GRUND, verantwortlich: 'Einsatzleitung', frist: de(m.tag) } : o; neu.set(o, n); return n }
   /** Le même bâtiment, ses Schichten touchées en attente ; rien de touché = le même objet. */

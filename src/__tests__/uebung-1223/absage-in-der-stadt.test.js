@@ -1,6 +1,6 @@
 // C2-UEBUNG 23.12.2026 (audit 11.6), 06:10 : le cas « Absage gemeldet » était là, mais la Baustelle disait encore « Ja, mit … », en vert.
 import { describe, expect, it } from "vitest";
-import { absageSicht, ABSAGE_GRUND } from "../../modules/planspielFassung/direkt/form/absage.js";
+import { absageSicht, roteSchichten, ABSAGE_GRUND } from "../../modules/planspielFassung/direkt/form/absage.js";
 import { teil } from "../../modules/planspielFassung/direkt/bauer/haeuser.js";
 import { haeuserForm } from "../../modules/planspielFassung/direkt/form/haeuser.js";
 import { HAUS_LISTE } from "../../modules/planspielFassung/direkt/form/hausListe.js";
@@ -33,6 +33,13 @@ describe("eine gemeldete Absage: die Schicht wartet", () => {
     expect(haeuserForm(e).D1.bs[0].z).toBe("ok");
     const b = haeuserForm({ ...e, absagen: [m()] }).D1.bs[0]; expect(b.z).toBe("w"); expect(b.a).toMatch(/Noch nicht sicher.*12\.01\.2027.*Absage gemeldet/);
     expect(e.BAU[P.einsatzleitung].m.objekte[0].zustand).toBe("ok");   // die gelesenen Daten bleiben, wie sie sind
+    e.BAU[P.einsatzleitung].m.objekte = [schicht({ zustand: "blockiert", grund: "XX-UE 101: TÜV abgelaufen" })];
+    const r = haeuserForm(e).D1.bs[0]; expect(r.z).toBe("x"); expect(r.a).toMatch(/^Nein.*TÜV abgelaufen, am 12\.01\.2027/);   // 07:10 : die Schicht war rot, die Baustelle sagte « Ja »
+    expect(haeuserForm({ ...e, uhr: "16:05" }).D1.bs[0].z).toBe("ok");
+  });
+  it("rote Schichten: heute noch nicht zu Ende und später, die nächste zuerst", () => {
+    const rot = (o) => schicht({ zustand: "blockiert", grund: "g", ...o }), l = [rot({ unter: "Mittwoch, 13.01.2027" }), rot(), rot({ unter: "Montag, 11.01.2027" }), schicht()];
+    expect(roteSchichten(l, { heute: HEUTE, uhr: "07:10" }).map((x) => x.tag)).toEqual(["12.01.2027", "13.01.2027"]); expect(roteSchichten(l, { heute: HEUTE, uhr: "17:00" }).map((x) => x.tag)).toEqual(["13.01.2027"]);
   });
   it("der Bauer nimmt die Meldungen, wenn sie da sind", () => expect(teil.gern).toContain("ABSAGEMSG"));
 });
