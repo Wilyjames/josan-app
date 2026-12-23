@@ -1,6 +1,18 @@
 # Z1-MEIN · Mein digitaler Zwilling
 
-**À POSER SEULEMENT AVEC Z3 · lot 8, le dernier** · même branche @ b49211f1f65 · contient le lot 7 et Z3 ee50568a70b, dont la fiche dit encore « pas à poser ». Pour poser sans Z3 : prendre le lot 7, d862a63146a.
+**PRÊT POUR LA RÉUNION · la trace nomme la personne** · `c4/app-ln-wer-1223` @ 09ecd87498e, partie de c4/app-ln-auto-1223 @ 7ece663f0a6 · aucune migration, aucune clé.
+- **Constat :** le défaut n'était pas propre au LN. Les 12 fichiers de gestes (LN, plan, paie, projets, parc, notes…) écrivaient tous « Zwilling » comme auteur.
+- **Maintenant :** un Ja et un « Rückgängig » écrivent le nom de la personne. « über Mein digitaler Zwilling » est dans le motif, pour les gestes dont le motif est écrit au moment d'agir (le LN en fait partie). Un ordre parti seul après son délai reste « Zwilling ».
+- **Pourquoi le nom seul, sans ajout :** le contrôle à quatre yeux des heures de bureau compare les noms. Avec « Zwilling », une personne pouvait valider ses propres heures en passant par un ordre. Cette voie est fermée. Pas cherché si c'est arrivé en production.
+- **App montée**, avec ma page : la décision du LN porte le nom du compte et « über Mein digitaler Zwilling ».
+- **Tests :** UTC, `lib/vernetzung`, `lohn`, `projekte`, `ln`, `antraege` : 7776 verts. Berlin : `lib/vernetzung`, p3, b55 verts.
+- **Limites :** si l'appareil s'arrête entre le Ja et l'exécution, un autre poste termine et écrit « Zwilling » ; `entschieden_von` dans l'ordre garde la personne. Pour la paie, le motif reste « Vorschlag des Zwillings » : il est écrit dans l'ordre avant le Ja. Les traces déjà écrites ne changent pas.
+- Les actions des bandeaux (`bandHandeln.js`) ont aussi « Zwilling » par défaut : pas touchées, pas vérifiées.
+- À la réunion avec ma branche : 3 conflits, dans deux listes de bancs et `ausfuehrer-v5-pglite.test.js` ; pas dans l'app.
+
+---
+
+**À POSER SEULEMENT AVEC Z3 · lot 8, le dernier** · même branche @ 43efd7e772d · contient le lot 7 et Z3 ee50568a70b, dont la fiche dit encore « pas à poser ». Pour poser sans Z3 : prendre le lot 7, d862a63146a.
 - **Un choix entre plusieurs Wege s'ouvre depuis sa carte**, avec le dossier de Z3 (`EntscheidungDossier`). Il prend les cas que le calcul partagé de Z0 tient déjà : aucune lecture de plus. « Zurück » ramène à la même hauteur (395 px avant et après).
 - Seulement si `planspiel:fassung_geste_1223` est allumée ; elle est éteinte en production. Éteinte : la carte ouvre le plan, comme au lot 7 (vérifié).
 - App montée, Einsatzleiter, 360 : dossier en 0,14 et 0,15 s, rien ne déborde, « Diesen Weg nehmen » ouvre la feuille « Übernehmen ». Avant le Ja, le plan n'est pas touché ; seuls deux magasins de rappels de l'app ont changé (`state:notifv2`, `state:aufgabenerinnerung`), leur déclencheur n'est pas cherché.
@@ -45,7 +57,7 @@
 
 **Pour les autres**
 - **Z5 :** même défaut d'id dans `zwilling_schirm_getan_heute` : `fuer_dich` compte zéro, et « les miens d'abord » dans les 50 lignes ne marche pas. L'écran range bien les lignes lues, pas celles au-delà de 50.
-- **P4 :** un LN libéré par un Ja s'écrit « freigabe / Zwilling » : le nom de la personne qui a dit Ja n'est pas dans la décision du document.
+- **P4 :** la trace du LN sans nom : corrigée, voir `c4/app-ln-wer-1223` en haut.
 - **Z0 :** « Eine Abwesenheit ist nicht geklärt » ne dit ni où ni quand ; « eine 200 HELFER fällt aus » garde un code de fonction.
 
 Images : `z1-lot7-*.jpg`.
