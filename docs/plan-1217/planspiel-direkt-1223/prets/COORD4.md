@@ -18,6 +18,10 @@
 
 **6. Autres migrations neuves, avec retour :** `20261223304000` (S2, après 303000), `410000` (P2, sans elle les quatre yeux ne protègent pas les réglages), `450000` (P4), `460000` (P7), `560000` (MA, avec l'app). Edge : `admin-accounts` (P6), `konfig` (SRV3), `ln-mail` (P4).
 
+**8. À vérifier par toi en production, vite (trouvé par P3 et P4, vu au banc avec les clés de production, pas vérifié en production) :** « Mein digitaler Zwilling » ne montre pas la carte « Aufträge des Zwillings » (`zwilling:mein_fokus_1208` passe devant). Un ordre de niveau 4 partirait donc après son délai de 24 h sans que cette page l'ait montré, et un ordre qui attend un Ja n'y a pas de bouton. Tu as compté 1 ordre en `einspruch_frist` et 121 en `wartet_ja` : dis où une personne les voit aujourd'hui (Planspiel, cloche ?), et de quel domaine est celui qui a un délai. P3 l'a corrigé pour les projets ; la page de Z1 le règle pour tous, clé `zwilling:nach_planspiel_1223`.
+
+**9. P3 fini : `c4/app-projekt-auto-1223` @ c4a45c68277**, migration de plus `20261223423000`, avec inverse ; `ueberwachung-r8` y est corrigé.
+
 **7. Défaut en production, chez A1 :** « Posten ohne sichere Person » donne −17 à la direction et −56 à neuf profils, pour les mêmes données. Droits inchangés, l'écran dira « nicht lesbar ».
 
 ---
