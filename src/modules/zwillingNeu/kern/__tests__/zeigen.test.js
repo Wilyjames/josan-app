@@ -48,7 +48,7 @@ describe("la ligne de la carte sous les yeux", () => {
     await warte(1700); await p.evaluate(() => scrollTo(0, 0)); await warte(400); expect(await y()).toBe(0);
   });
   it("une section demandée (`stelle`) : tenue sous l'en-tête pendant que la page grandit, puis plus rien ne bouge", async () => {
-    await p.evaluate(() => { oeffne('<div id="v" style="height:2000px"></div><section id="b" data-anker="mein-teil" style="height:500px">x</section><div style="height:3000px"></div>'); document.documentElement.style.overflowAnchor = "none"; zeigen([], { stelle: "mein-teil" }); }); await warte(300); expect(await oben("b")).toBe(96);
+    await p.evaluate(() => { oeffne('<div id="v" style="height:2000px"></div><section id="b" class="mx-card" style="height:500px"><h3 style="height:200px">Titel</h3><button data-anker="mein-teil">Speichern</button></section><div style="height:3000px"></div>'); document.documentElement.style.overflowAnchor = "none"; zeigen([], { stelle: "mein-teil" }); }); await warte(300); expect(await oben("b")).toBe(96);
     await p.evaluate(() => { document.getElementById("v").style.height = "4000px"; }); await warte(300); expect(await oben("b")).toBe(96);
     await warte(1900); await p.evaluate(() => scrollTo(0, 0)); await warte(400); expect(await y()).toBe(0);
   });

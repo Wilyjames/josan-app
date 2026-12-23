@@ -47,7 +47,7 @@ export function zeileMit(wurzel, mote, auf = false) {
 }
 
 let laufend = null;
-/** @param mote  les mots de la carte (peut être vide) ; @param anker  l'app se pose elle-même sur un endroit : on ne remonte pas ; @param stelle  le nom d'un data-anker à tenir sous les yeux, sous l'en-tête, tant que la page grandit ; à appeler juste après l'ouverture. → la fonction qui arrête */
+/** @param mote  les mots de la carte (peut être vide) ; @param anker  l'app se pose elle-même sur un endroit : on ne remonte pas ; @param stelle  le nom d'un data-anker : sa carte, avec son titre, reste sous les yeux, sous l'en-tête, tant que la page grandit ; à appeler juste après l'ouverture. → la fonction qui arrête */
 export function zeigen(mote, { fenster = globalThis.window, anker = false, stelle = null, frist = ZEIGEN_FRIST, ruhe = RUHE } = {}) {
   if (laufend) laufend(); if (!fenster || !fenster.document || !fenster.document.body) return () => {};
   const doc = fenster.document, start = fenster.location.pathname, t0 = Date.now(); let oben = !!(anker || stelle), seit = 0, el = null, uhr = null;
@@ -55,7 +55,7 @@ export function zeigen(mote, { fenster = globalThis.window, anker = false, stell
   const schritt = () => {
     const t = Date.now(); if (t - t0 > frist || (seit && t - seit > ruhe)) { halt(); return; }
     if (stelle) {
-      const z = doc.querySelector(`[data-anker="${stelle}"]`), r = z && z.getClientRects().length ? z.getBoundingClientRect() : null, h = fenster.innerHeight; if (!r || (r.top >= KOPF * .7 && r.top < h * .4)) return;
+      const a = doc.querySelector(`[data-anker="${stelle}"]`), z = a && (a.closest(".mx-card, .sec") || a), r = z && z.getClientRects().length ? z.getBoundingClientRect() : null, h = fenster.innerHeight; if (!r || (r.top >= KOPF * .7 && r.top < h * .4)) return;
       const y = fenster.scrollY; fenster.scrollBy({ top: r.top - KOPF, behavior: "instant" }); if (!seit || Math.abs(fenster.scrollY - y) > 1) seit = t; return;   // tout en bas de la page : plus rien ne bouge, c'est calme
     }
     if (fenster.location.pathname === start || doc.querySelector(".zn-karte")) return;   // les cartes sont encore là : l'écran demandé n'est pas monté
