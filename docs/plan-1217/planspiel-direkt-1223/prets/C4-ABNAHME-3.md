@@ -1,4 +1,4 @@
-EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ efdb0c9ff11 · **h95b en ligne (d34c380c434) : BON, le plein écran marche au doigt** · reste à poser : `prets/ABNAHME3-E1-h95.patch`, `prets/ABNAHME3-M3-seite.patch` · h96 : 91 Handgriffe sur 91 ouvrent l'écran prévu à 390 ; un écran est mal choisi (G1)
+EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ efdb0c9ff11 · **h95b en ligne (d34c380c434) : BON, le plein écran marche au doigt** · E1 et M3 posés par COORD2 dans la page du bus à 04:49 (374ed7e8c00), V1, V2 et M3 y sont verts · h96 : 91 Handgriffe sur 91 ouvrent l'écran prévu à 390 ; un écran est mal choisi (G1)
 
 # h95b EN LIGNE, vérifiée dans son app (23.12.2026, 05:05)
 
@@ -36,7 +36,7 @@ Aux quatre tailles : la page s'ouvre en moins d'une seconde, le plein écran s'o
 
 **V1 et V2 : posés par COORD2 dans la page du bus (2cd18d6d685, 04:22)**, mes deux épreuves y sont vertes. Mon correctif, inutile maintenant, est retiré du bus. La version en ligne garde le défaut jusqu'à la prochaine mise en ligne.
 
-**À poser encore (COORD2)**, à la racine, sur la page de 04:22 :
+**Posés par COORD2 à 04:49 (374ed7e8c00)** ; les deux fichiers sont retirés du bus. Ils contenaient :
 - `git apply …/prets/ABNAHME3-M3-seite.patch` : M3, `echt.js` seul, refait sur cette base. La maison ajoute ce qui manque : « An 4 Stellen geht es nicht weiter, 5 warten. Nicht gelesen: Konten. ». Épreuve verte.
 - `git apply …/prets/ABNAHME3-E1-h95.patch` : E1, `teile/d3-act.js` seul. « Das machst du in der App, im Bildschirm „Wochenplan“. Von hier aus öffnet er sich nicht. » L'écran est nommé pour les 72 sortes de Handgriff de l'exemplaire, d'après la table de l'app (`direkt/gesten/tabelle.js`). Ne se voit que si la page n'a pas reçu les gestes : en h96, `gesten.js` répond avant.
 
