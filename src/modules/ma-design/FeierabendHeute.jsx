@@ -7,7 +7,7 @@
 import { useState } from "react";
 import { tt } from "../../i18n.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
-import { StatusHaken, StatusWort, useStatusOffen } from "../antraege/components/StatusOffen.jsx";
+import { StatusHaken, StatusWort } from "../antraege/components/StatusOffen.jsx"; import { useStatusOffen } from "../antraege/statusOffenHook.js";
 import { tagesStand, anwesenZeile } from "../maHeute/tagesStand.js";
 import { praesenz as praesenzEcht, statusUhr } from "../maDesign2/plan/planGesten.js";
 

@@ -32,7 +32,7 @@ function MaHeuteMitTeam(props) {
   const bereit = usePaletteSaatBereit();
   const neuInTeam = useNeuInTeamDaten(props.q, props.name);
   if (!bereit) return <div className="mx-page" data-anker="ma-heute.saat" aria-busy="true"><div className="mx-skel" aria-label={tt("Wird geladen")}><i /><i /><i /></div></div>;
-  return <MaHeute {...props} neuInTeam={neuInTeam} unterwegs={<><StatusNichtAngekommen meId={(props.q && props.q.me && props.q.me.id) || ""} />{props.unterwegs}<BautagebuchHeute q={props.q} name={props.name} jetzt={props.jetzt} /></>} />;   // A2 1223 : « Bautagebuch » du Sakra, sous la carte de sa Schicht
+  return <MaHeute {...props} neuInTeam={neuInTeam} unterwegs={<>{props.unterwegs}<BautagebuchHeute q={props.q} name={props.name} jetzt={props.jetzt} /><StatusNichtAngekommen meId={(props.q && props.q.me && props.q.me.id) || ""} /></>} />;   // A2 1223 : « Bautagebuch » du Sakra, sous la carte de sa Schicht
 }
 
 
