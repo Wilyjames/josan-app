@@ -31,7 +31,7 @@ export function miniReact(R) {
       etat.effekte.push(() => { if (typeof z.aufraeumen === "function") z.aufraeumen(); z.aufraeumen = fn(); });
     }
   };
-  const hooks = { useState, useRef, useMemo, useCallback, useEffect, useLayoutEffect: useEffect, useId: () => "id", useContext: (c) => c._currentValue };
+  const hooks = { useState, useRef, useMemo, useCallback, useEffect, useLayoutEffect: useEffect, useId: () => "id", useContext: (c) => c._currentValue, useSyncExternalStore: (_abo, lies) => lies() };
   return { ...R, ...hooks, default: { ...R.default, ...hooks } };
 }
 
