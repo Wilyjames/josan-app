@@ -34,7 +34,7 @@ import { qmLage } from "../../../modules/audit/qmLage.js";
 import { radarZusammenfassung } from "../../../modules/smart/radarRepository.js";
 import { bereichName, DOMAENE_LABEL } from "../../../modules/verlauf/bereiche.js";
 import { aktionLabel } from "../../../modules/verlauf/aktionen.js";
-import { rechnungOffenListe } from "../../../modules/todo/logic.js";
+import { rechnungOffenListe } from "../../../modules/todo/logic.js"; import { n3An, N3_SCHALTER } from "../../business1213.js";
 
 // ------------------------------------------------------------
 //  Petits outils communs (purs).
@@ -463,16 +463,17 @@ function leserRechnungen(p, welt) {
   const titel = "Rechnungen";
   const ziel = zielIn(p, ["finanzen", "ln"]);
   let liste = fileVon(welt, "rechnungFehlt");
+  const nachLn = n3An(N3_SCHALTER.rechnungFehltAlle);   // C2-UEBUNG M4 : seulement après un LN accepté ; sans la file, Josan ne sait pas
   if (!istListe(liste)) {
-    const weeks = wochenVon(welt);
+    const weeks = nachLn ? null : wochenVon(welt);
     const w = weeks ? wocheAm(weeks, heuteVon(welt)) : null;
     if (!w) return nichtGemessen(titel, ziel);
     liste = rechnungOffenListe(w).map((x) => ({ id: x.key, baustelle: x.baustelle, tag: x.datum instanceof Date ? isoDay(x.datum) : "" }));
   }
   const zeilen = liste.map((x) => ({ text: `Rechnung fehlt: ${txt(x.baustelle) || "Baustelle"}${x.tag ? ` (letzter Tag ${tagDe(x.tag)})` : ""}`, ziel }));
-  const kopf = `Rechnungen: ${zahlWort(liste.length, "aktive Baustelle", "aktive Baustellen")} ohne Rechnung`;
+  const kopf = `Rechnungen: ${zahlWort(liste.length, ...(nachLn ? ["Baustellen-Woche mit angenommenem Leistungsnachweis", "Baustellen-Wochen mit angenommenem Leistungsnachweis"] : ["aktive Baustelle", "aktive Baustellen"]))} ohne Rechnung`;
   if (p.ueberblick) return ueberblickAntwort(kopf, zeilen, ziel);
-  return antwort(liste.length ? `${kopf}:` : "Jede aktive Baustelle dieser Woche hat eine Rechnung oder den RE-Haken.", hat(p, ABSICHT.ZAEHLEN) ? [] : zeilen,
+  return antwort(liste.length ? `${kopf}:` : nachLn ? "Jede Woche mit angenommenem Leistungsnachweis hat eine Rechnung oder den RE-Haken." : "Jede aktive Baustelle dieser Woche hat eine Rechnung oder den RE-Haken.", hat(p, ABSICHT.ZAEHLEN) ? [] : zeilen,
     { ziel, grenze: "Beträge nennt Josan nicht; sie stehen im Rechnungsausgang." });
 }
 

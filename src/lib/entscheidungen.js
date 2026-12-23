@@ -1723,7 +1723,7 @@ export const C2_REGELN = Object.freeze([
   c2({ regel: "rechnung_fehlt", schalter: C2_SCHALTER.rechnung_fehlt, quellen: ["rechnungFehlt"], auchSchalter: "business:rechnung_fehlt_alle_wochen_1213", pastilleSchalter: "business:rechnung_fehlt_alle_wochen_1213",   // Z1 N3 HAUT 6 : la clé N3 allume la règle (toutes les semaines à LN accepté) ET la compte au menu
     schwere: "orange", ic: "🧾", impakt: "geld", schicht: "plan", ziel: "plan", besitzer: "lnb",
     text: "Rechnung fehlt", abschluss: "Die Baustelle trägt eine Rechnungs-Nr. oder den RE-Haken.",
-    ursache: "Eine aktive Baustelle dieser Woche hat weder Rechnungs-Nr. noch RE-Haken." }),
+    ursache: "Der Leistungsnachweis ist angenommen, aber die Baustelle hat weder Rechnungs-Nr. noch RE-Haken." }),
 ]);
 /** Compte au menu ? Une règle `pastille: false` (TB C2) jamais. */
 function mitPastille(e) { const r = e && regelVon(e.regel); if (r && r.pastille === false && r.pastilleSchalter) { try { if ((readFromKarte() || {})[r.pastilleSchalter] === "an") return true; } catch { /* carte illisible : AUS */ } } return !r || r.pastille !== false; }   // Z1 N3 (13.12) : `pastilleSchalter` AN → la règle compte au menu
