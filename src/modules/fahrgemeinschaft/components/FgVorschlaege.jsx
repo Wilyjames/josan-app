@@ -361,6 +361,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     <label className="lbl">{tt("Abfahrt")}
                       <input className="inp w-zeit num" placeholder={tt("Abfahrt")}
                         value={bestForm.abfahrtZeit} onChange={(e) => setBestForm({ ...bestForm, abfahrtZeit: e.target.value })} /></label>
+                    {!String(bestForm.abfahrtZeit || "").trim() && <span className="fns" data-anker="fg.abfahrt-offen">{tt("Fahrzeit nicht bekannt. Bitte die Abfahrt eintragen.")}{v.uhrzeit ? ` ${tt("Schichtbeginn")}: ${v.uhrzeit}` : ""}</span>}
                     <button className="btn-prim fp-einst-btn" data-anker="fg.bestaetigen" onClick={() => bestaetigen(v)}>✓ {tt("Bestätigen")}</button>
                     <button className="btn-ghost sm" onClick={() => setBestForm(null)}>{tt("Abbrechen")}</button>
                   </>
@@ -368,7 +369,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     <button className="btn-dark" data-anker="fg.vorschlag-bestaetigen" disabled={!!v.simulation}
                       title={v.simulation ? tt("enthält unbestätigte Schichten — Simulation, nicht bestätigbar (§4)") : ""}
                       onClick={() => setBestForm({ vorschlagId: v.id,
-                      treffpunkt: v.treffpunkt || v.unterkunftName || "", abfahrtZeit: v.abfahrtEmpfohlen || v.uhrzeit || "" })}>
+                      treffpunkt: v.treffpunkt || v.unterkunftName || "", abfahrtZeit: v.abfahrtEmpfohlen || "" })}>
                       ✓ {tt("Bestätigen")} ({1 + (v.mitfahrer || []).length} 👥)</button>
                     <button className="btn-ghost sm" data-anker="fg.vorschlag-ablehnen" onClick={() => ablehnen(v)}>✗ {tt("Ablehnen (mit Grund)")}</button>
                   </>}
@@ -432,7 +433,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                 <div className="uk-kopf">
                   <b className="uk-name">🚗 {f.baustelle}</b>
                   <span className={"wchip " + (STATUS_FARBE[f.status] || "slate")}>{tt(f.status)}</span>
-                  <span className="wchip slate">🕓 {f.abfahrtZeit || f.uhrzeit || "—"}</span>
+                  <span className="wchip slate">🕓 {f.abfahrtZeit || f.abfahrtEmpfohlen || tt("Abfahrt offen")}</span>
                   <span className="wchip slate" data-anker="fg.entschieden.besetzung">
                     {nichtDabei.length ? `${anBord}/${anBord + nichtDabei.length}` : anBord} 👥</span>
                   {!!nichtDabei.length &&
@@ -585,7 +586,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                         if (!t1 || !t1.ok) return;
                         const treff = t1.text;
                         const t2 = await frage({ gefahr: false, titel: tt("Neue Abfahrtszeit?"),
-                          eingabe: { label: tt("Abfahrtszeit"), vorgabe: f.abfahrtZeit || f.uhrzeit || "" },
+                          eingabe: { label: tt("Abfahrtszeit"), vorgabe: f.abfahrtZeit || f.abfahrtEmpfohlen || "" },
                           okLabel: tt("Ändern") });
                         if (!t2 || !t2.ok) return;
                         const zeit = t2.text;
