@@ -121,7 +121,7 @@ Douze conflits tranchés, 1 114 verts sur les 39 fichiers concernés. Ma branche
 ## FINI, 23.12. : les messages que l'app montre d'elle-même (point 3)
 À prendre sur h98, dans l'ordre : `59164982bc0` (migrations) puis `877dea0c7bb` (corrections). Les deux se posent sans conflit.
 
-Mesure : 241 vues, quatre profils (master, chefin, einsatzleiter, verwaltung), 1440. Quand un texte de ce genre paraît, on attend 12 s et on relit. 140 vues datent d'avant les corrections, 101 du deuxième passage. Une vue n'a pas pu être lue (le favori du menu de master). Le tableau ne compte que ce qui est encore là après 12 s.
+Mesure : 241 vues, quatre profils (master, chefin, einsatzleiter, verwaltung), 1440. Quand un texte de ce genre paraît, on attend 12 s et on relit. 116 vues datent du premier passage (avant les corrections), 125 du second (une partie des corrections déjà dedans). Une vue n'a pas pu être lue (le favori du menu de master). Le tableau ne compte que ce qui est encore là après 12 s.
 
 | Message | Où, combien de vues | Vrai ? | Fait |
 |---|---|---|---|
