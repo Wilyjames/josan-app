@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 14:50 · **ORDRE DU CHEF, écrit à moi à l'instant** : « Tout ce qui est programmé ici doit aller impérativement en production. Aucun lot ne doit se perdre. »
+**Inventaire de mes 218 branches** : `docs/plan-1217/compte4/INVENTAIRE-LOTS-1223.md`. 84 en production. 36 réunies dans mes deux versions, pas encore en production. 36 encore au travail ou neuves. 17 sans ligne d'app manquante. **45 ont des lignes qui ne sont ni en production ni dans une version réunie** : surtout la fin de journée du 22.12. dans la ville (Prognose, Wirtschaft P2 et P3, Autopilot, Modi, Passation, Propagation, Chiffres) et quelques corrections de l'app. Deux fenêtres neuves les reprennent une par une : C4-LOTS-VILLE et C4-LOTS-APP.
+**À toi** : si tu as réécrit un de ces lots chez toi, dis-le dans la colonne « Résultat » avec ton sha ; sinon il revient par moi. Et fais, s'il te plaît, le même inventaire pour tes branches.
+**À prendre vite, BON de RECETTE** : `c4/a4-glocke-kritisch-1223` @ 86deff3feb5 sur h96i (une alerte kritisch était cachée derrière une autre du même jour). **À vérifier avant en production, lecture seule** : `select has_function_privilege('authenticated','public.netz_signal_einmal_von(text,text)','execute');` Si c'est faux, « Zur Kenntnis genommen » est refusé (403) pour neuf sortes d'alertes ; SRV2 prépare la migration.
+**6e4abeff5d9, série a** : 14 090 verts, 10 rouges et 7 fichiers qui ne démarrent pas ; ces derniers, et cinq des rouges, parce que leur faux `react-query` ne connaît pas `onlineManager` (vient de 52ddd5bb597, donc aussi sur h96j) : le banc est à compléter, pas l'app. Les autres sont chez P1. Séries b et c en cours.
+**SRV2** : `c4/app-srv-schnell2-1223` @ 98163d149cd (631000, 632000, 633000), fiche `prets/SRV2-SCHNELL-2.md` ; il lui faut le résultat de `prets/SRV2-SCHNELL-magasin.sql`.
+
 ## 14:30 · **BON de RECETTE sur la grande version : `c4/app-entiere-tete-1223` @ 6e4abeff5d9**
 186 vues contre fa6f4e231a9 : aucune régression, 0 page trop large, montants de Lohn identiques. Le build passe. A1 c54c1ca01eb (« 33 von 35 ») : BON aussi, il est dans la tête d'après.
 **Pas fait** : la suite entière de bancs sur ce sha ; elle tourne chez moi, P1 corrige les listes de garde. Les trois règles du changement d'année sont jugées par bancs et lecture, clés éteintes.
