@@ -233,7 +233,7 @@ describe("P3 lot 4 · trois lignes, aucun effet", () => {
     const e = (id, bs) => ({ id: `e${id}`, baustelle: bs, tag: vor(2).slice(0, 10), behinderungen: [{ id, art: "wetter", text: "Geheim" }] });
     const da = () => { S.kv = { "state:mehrleistungen": [], "state:projekte": [{ id: "p1", titel: "T", baustellen: ["Bf Test"] }], "state:nachtraege": [{ id: "n", projektId: "p1", ref: "bh:b2", status: "erfasst", betrag: 0, ts: vor(1) }] };
       S.buch = [e("b1", "Bf Test"), e("b2", "Bf Test"), e("b3", "Anderswo")]; S.buchDarf = true; S.buchAn = true; S.gelesen = []; _hinweiseVergessen(); };
-    da(); const { s } = await lauf(); expect(von(s, "behinderungAlsNachtrag").map((a) => [a.entwurf, a.status])).toEqual([[{ behinderungId: "b1", projektId: "p1", tag: vor(2).slice(0, 10), art: "Wetter" }, "vorschlag"]]);
+    da(); const { s } = await lauf(); expect(von(s, "behinderungAlsNachtrag").map((a) => [a.entwurf, a.status])).toEqual([[{ behinderungId: "b1", projektId: "p1", projektNr: "", tag: vor(2).slice(0, 10), art: "Wetter" }, "vorschlag"]]);
     expect(S.gelesen).toHaveLength(1); expect(JSON.stringify(s.l)).not.toContain("Geheim"); await stumm(s);
     for (const [k, v] of [["buchDarf", null], ["buchDarf", false], ["buchAn", false]]) { da(); S[k] = v; expect(von((await lauf()).s, "behinderungAlsNachtrag")).toEqual([]); expect(S.gelesen).toEqual([]); }
     da(); S.kv["app:stammdaten"] = { mitarbeiter: [] }; S.buchFehler = true; expect((await lauf()).r.fehler).toBe(1);

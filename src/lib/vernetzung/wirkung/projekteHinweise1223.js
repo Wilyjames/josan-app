@@ -49,7 +49,7 @@ const nur = (id, ablauf, schritt, text, felder, darf, deckelGrund) => Object.fre
 export const HINWEIS_GESTEN = Object.freeze([
   nur(AUSHANG_GESTE, "D2.anschlaege.erinnern", "anschlaege.erinnern", "Aushang noch nicht von allen bestätigt", ["aushangId", "vom", "gueltigBis"], darfAushang, "Eine Erinnerung schickt nur ein Mensch"),
   nur(NACHWEIS_GESTE, "projekte.ablauf.nachtragKreislauf", "projekte.nachtragNachweisSetzen", "Nachtrag ohne Nachweis: bitte beifügen", ["id", "nr", "stand"], darfNachtrag, "Den Nachweis wählt nur ein Mensch"),
-  nur(BEHINDERUNG_GESTE, "projekte.ablauf.nachtragKreislauf", "projekte.mehrleistungAlsNachtrag", "Behinderung: Nachtrag prüfen", ["behinderungId", "projektId", "tag", "art"], darfNachtrag, "Ob eine Behinderung ein Nachtrag wird, entscheidet nur ein Mensch"),
+  nur(BEHINDERUNG_GESTE, "projekte.ablauf.nachtragKreislauf", "projekte.mehrleistungAlsNachtrag", "Behinderung: Nachtrag prüfen", ["behinderungId", "projektId", "projektNr", "tag", "art"], darfNachtrag, "Ob eine Behinderung ein Nachtrag wird, entscheidet nur ein Mensch"),
 ]);
 
 async function aushaengeOffen() {
@@ -80,6 +80,6 @@ export const HINWEIS_AUSLOESER = Object.freeze([
     return (Array.isArray(projekte) ? projekte : []).filter((p) => p && txt(p.id) && !p.geloescht && !p.archiviert)
       .flatMap((p) => nachtragKandidaten({ projekt: { id: p.id, pnr: p.pnr, anrs: p.anrs, baustellen: p.baustellen }, ist: {}, vorhandene, bautagebuch: buch })
         .filter((k) => k.typ === "behinderung").map((k) => ({ schluessel: `pj.behinderung:${txt(p.id)}:${k.ref}`,
-          ctx: { behinderungId: k.ref.slice(3), projektId: txt(p.id), tag: txt(k.detail), art: art.get(k.ref) || "" } })));
+          ctx: { behinderungId: k.ref.slice(3), projektId: txt(p.id), projektNr: txt(p.pnr), tag: txt(k.detail), art: art.get(k.ref) || "" } })));
   } },
 ]);
