@@ -1,6 +1,7 @@
 // Les réglages montrés dans chaque maison (script d'origine : ausfuhr/f/einst.js) : au plus six, ceux dont l'effet se calcule d'abord.
 // Le Lohn n'a aucun réglage ici. Un effet pas calculable garde sa raison (wirkungHinweis).
 import { berlin } from '../kontext.js'
+import { OFFEN } from '../nachfrage.js'
 
 const NAMEN = { einsatzleitung: 'Einsatzleitung', wochenplan: 'Wochenplan', baustelle: 'Baustellen', mitarbeiter: 'Mitarbeiter', sakra: 'Sakra', berichte: 'Berichte und Leistungsnachweise', projektmanager: 'Projektmanager', projekte: 'Projekte', teamleiter: 'Teamleiter', antraege: 'Anträge', fuhrpark: 'Fuhrpark', fahrgemeinschaft: 'Fahrgemeinschaft', kraftstoff: 'Kraftstoff', unterkunft: 'Unterkunft', material: 'Material', verwaltung: 'Verwaltung', qm: 'Qualitätsmanagement', kommunikation: 'Kommunikation', finanzen: 'Finanzen', statistiker: 'Statistiker', chefin: 'Geschäftsführung', signale: 'Signale', administrator: 'Administrator', zwilling: 'Zwilling', lohn: 'Lohn' }
 const EINS = { Tage: 'Tag', Werktage: 'Werktag', Stunden: 'Stunde', Wochen: 'Woche', Fälle: 'Fall' }
@@ -36,7 +37,7 @@ function zeile(G, r, w) {
 export const teil = {
   name: 'einstellen', behaelt: true, braucht: ['RKAT', 'EAUS', 'EWIRK'], liefert: ['EINSTELLEN'], tabellen: [],
   async rechne(K) {
-    const G = await import('../../../planspiel1215/host/plan1222/regler/index.js'), alle = K.RKAT.regler, gebaeude = {}, w = (r) => K.EWIRK[r.id] || []
+    const G = await import('../../../planspiel1215/host/plan1222/regler/index.js'), alle = K.RKAT.regler, gebaeude = {}, offen = K.EWIRK === OFFEN, w = (r) => K.EWIRK[r.id] || (offen ? [{ berechenbar: false, grund: 'Wirkung wird gerechnet' }] : [])
     const platz = (r, i) => (w(r).some((x) => x.berechenbar) ? 0 : 20) + (RANG[r.art] ?? 15) + (GEMEIN.has(r.id) ? 6 : 0) + i / 100
     for (const [b, name] of Object.entries(NAMEN)) {
       if (b === 'lohn') { gebaeude[b] = { name, einstellungen: [], hinweis: G.TEXT.lohn, moeglich: 0 }; continue }
@@ -49,7 +50,7 @@ export const teil = {
     return { EINSTELLEN: {
       stand: am, gerechnetFuer: am, heute: K.heute, kw: 'KW ' + K.kw, quelle: 'Einstellungen der App (Regler), Wirkung vom Rechenkern der App',
       zahlen: { einstellungen: alle.length, jeGruppe, geaendert: alle.filter((x) => x.heute.seit).length, gezeigt: Object.values(gebaeude).reduce((n, g) => n + g.einstellungen.length, 0) },
-      nichtGelesen: K.RKAT.nichtGelesen || [], stufen: G.STUFEN_TEXT,
+      ...(offen ? { offen: 1 } : {}), nichtGelesen: K.RKAT.nichtGelesen || [], stufen: G.STUFEN_TEXT,
       texte: { uebernommen: G.TEXT.gespeichert, zurueck: G.TEXT.zurueck, grund: G.TEXT.grundFehlt, nichtBerechenbar: G.TEXT.nichtBerechenbar }, gebaeude,
     } }
   },

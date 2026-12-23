@@ -162,7 +162,7 @@ describe("der Mitarbeiter", () => {
     horizonte: [{ kompass: { gelesen: true, punkte: [{ id: "einweisung_fehlt:x", regel: "einweisung_fehlt", schwere: "rot", tag: "2030-01-10", baustelle: "Musterstadt Nord" }] }, nachweise: { gelesen: true, liste: [{ stueck: { name: "Ersthelfer", gueltigBis: "2030-01-02", stand: "abgelaufen" } }, { stueck: { name: "Führerschein", gueltigBis: "2030-02-01" } }] } }] };
   it("sieht seine Zusagen, seine Punkte und seine Nachweise, mit einem Weg zu jedem", () => {
     const r = wasLiegtBei({ profil: "mitarbeiter", personId: "p7", teile: { MA: ma }, jetzt });
-    expect(r.eintraege.map((e) => e.regel)).toEqual(["einweisung_fehlt", "schicht_unbestaetigt", "nachweis_laeuft_ab"]); expect(r.danach.map((e) => e.was)).toEqual(["Führerschein: läuft ab"]);
+    expect(r.eintraege.map((e) => e.regel)).toEqual(["einweisung_fehlt", "schicht_unbestaetigt", "nachweis_laeuft_ab"]); expect(r.danach.map((e) => e.was)).toEqual(["Führerschein: läuft am 01.02.2030 ab"]);
     expect(r.eintraege.every((e) => /^\/ma\/[a-z]+$/.test(e.ziel.pfad))).toBe(true); expect(r.nichtGelesen).toEqual([]); expect(r.zahlen).toMatchObject({ offen: 4, rot: 2 });
   });
 });

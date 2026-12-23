@@ -44,12 +44,14 @@ export const GRUNDLAGE_SPERRE_FEHLER = "Lohn-Grundlagen nicht geladen — Export
 export const GRUNDLAGE_SPERRE_LAEDT = "Lohn-Grundlagen werden geladen — gleich noch einmal versuchen.";
 
 /** A5 (23.12, signalé par MA-3) : une semaine du mois non lue manque dans `einsaetze` ; le mois se lisait 0,00 €, « Keine Auffälligkeiten ». */
-export const PLAN_SPERRE_FEHLER = "Der Wochenplan dieses Monats ist nicht vollständig geladen — Export, Freigabe und Abschluss gesperrt, sonst fehlten Stunden. Seite neu laden."; export const PLAN_FRUEHER_SPERRE_FEHLER = "Eine frühere Woche im Wochenplan ist nicht geladen — Export, Freigabe und Abschluss gesperrt, sonst stimmten AZK und Ausgleich nicht. Seite neu laden.";
+export const planSperreText = (kw = "") => `Der Wochenplan dieses Monats ist nicht vollständig geladen${kw ? `: ${kw} fehlt` : ""} — Export, Freigabe und Abschluss gesperrt, sonst fehlten Stunden. Seite neu laden; bleibt es so, den Administrator fragen.`;
+/** Une semaine d'un mois d'AVANT : elle peut être abîmée pour toujours. Elle ne ferme donc rien ; elle se dit, et chaque geste d'argent pose une question (planTor.js). */
+export const planFrueherText = (kw = "") => `Eine frühere Woche im Wochenplan ist nicht geladen${kw ? `: ${kw}` : ""}. AZK-Geld und Ausgleich dieses Monats können falsch sein. Vor Export, Freigabe und Abschluss kommt eine Rückfrage.`;
 
 /** La première raison de ne pas sortir ni fermer le mois, ou `null`. `abzug` : `abzugSperreVon(…)` ;
  *  `leseFehler` : `leseFehlerFuer(LOHN_QUELLEN)` ; `azk` : `azkDatevSperre(…)` (le Brutto porte l'AZK-Geld partout, pas au seul DATEV). */
-export function lohnSperreVon({ abzug = null, leseFehler = null, azk = null, laedt = false, planFehlt = false, planFrueher = false } = {}) {
-  if (planFehlt) return { art: "fehler", text: PLAN_SPERRE_FEHLER, detail: "" }; if (planFrueher) return { art: "fehler", text: PLAN_FRUEHER_SPERRE_FEHLER, detail: "" };   // le mois porte l'AZK-Geld et l'Ausgleich des mois d'avant
+export function lohnSperreVon({ abzug = null, leseFehler = null, azk = null, laedt = false, planFehlt = false, planKw = "" } = {}) {
+  if (planFehlt) return { art: "fehler", text: planSperreText(planKw), detail: "" };
   if (abzug && abzug.art === "fehler") return abzug;
   if (leseFehler) return { art: "fehler", text: GRUNDLAGE_SPERRE_FEHLER, detail: leseFehler.key || "" };
   if (azk && azk.art === "fehler") return { art: "fehler", text: GRUNDLAGE_SPERRE_FEHLER, detail: azk.detail || "" };

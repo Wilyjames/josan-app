@@ -34,6 +34,11 @@ export function hilfen(K, FW) {
     tagVon: (eid) => { const m = /\|(\d+)$/.exec(eid || ''); return m ? tagPlus(K.montag, +m[1]) : null },
     /** Les Schichten de la semaine où cette personne est eingeteilt ; `ab`, `bis` : jours inclus. */
     imPlan: (pid, ab = null, bis = null) => [...new Set(zut.filter((z) => z.ressourceId === pid && String(z.engagementId).startsWith(WK)).map((z) => z.engagementId))].filter((e) => { const t = H.tagVon(e); return (!ab || t >= ab) && (!bis || t <= bis) }).sort((a, b) => ((eng.get(a) || {}).segment || {}).von - ((eng.get(b) || {}).segment || {}).von),
+    /** Les Schichten de la semaine, pas encore finies, dont une personne de l'équipe tient ce véhicule (la règle du moteur : simkern/lage.js#wagenVon). */
+    mitFahrzeug: (fz) => {
+      const b = L(WO.welt.fahrzeug && WO.welt.fahrzeug.belegt).filter((x) => x.rolle !== 'ausfall' && x.personId && String(x.ressourceId) === fz), min = K.jetzt / 60000; if (!b.length) return []
+      return [...eng.values()].filter((e) => String(e.engagementId).startsWith(WK) && e.segment.bis > min && zut.some((z) => z.engagementId === e.engagementId && b.some((x) => x.personId === z.ressourceId && (!x.segment || (x.segment.von < e.segment.bis && e.segment.von < x.segment.bis))))).sort((a, c) => a.segment.von - c.segment.von).map((e) => e.engagementId)
+    },
     rolleVon: (pid, eid) => { const z = zut.find((x) => x.ressourceId === pid && x.engagementId === eid); return z ? String(z.rolle) : null },
     schicht: (eid) => eng.get(eid) || null,
     /** Heures de travail (Pause gesetzlich abgezogen, comme partout dans l'app) : pour une personne, ou pour toute l'équipe demandée. */

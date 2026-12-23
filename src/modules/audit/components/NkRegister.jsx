@@ -31,7 +31,7 @@
 //  AUCUN NOMBRE DANS UNE PHRASE. Les comptes vivent dans leur pastille, à
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
-import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useCallback, useInsertionEffect, useMemo, useRef, useState } from "react";
+import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { felderAus, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { NkWirksamkeitPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort, nkSchreibFehler } from "../nkGeste.js";   // R3.4 Q1 ; G20 (24 #7) : le refus du serveur en mots allemands
 import { tt } from "../../../i18n.js"; import NkFoto1214 from "./NkFoto1214.jsx";   // ULTRA 14.12 · zwilling:uploads_verbunden_1214
@@ -140,7 +140,7 @@ export default function NkRegister({
   const qc = useQueryClient();
   const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
   const [filter, setFilter] = useState("offen");
-  const [panel, setPanel] = useState(null);     // { geste, id, massnahmeId }
+  const [panel, setPanel] = useState(() => (vorlageSehen() ? { geste: "erfassen", vorlage: vorlageSehen() } : null)); useEffect(vorlageWeg, []);     // { geste, id, massnahmeId }
   const [refus, setRefus] = useState(null);
   const [busy, setBusy] = useState(false);
 
@@ -267,7 +267,7 @@ export default function NkRegister({
         : null}
 
       {panel && panel.geste === "erfassen"
-        ? <ErfassenPanel
+        ? <ErfassenPanel vorlage={panel.vorlage}
           baustellen={baustellen} mitarbeiter={mitarbeiter} busy={busy}
           onAbbrechen={schliessenPanel}
           onErfassen={(a) => porte("erfassen", a)}   /* R3.4 Q1 : le mot vient de la porte, une fois */
@@ -322,7 +322,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
 
   return (
     <li className={`nk-d nk-${STATUS_TON[stand] || "info"}`} data-anker="nk.dossier"
-      data-nk={n.id} data-stand={stand}>
+      data-nk={n.id} data-such-key={`nk:${n.id}`} data-stand={stand}>
       <div className="nk-d-kopf">
         <b className="nk-d-t">{n.titel}</b>
         <span className="nk-pille" data-anker="nk.status">{tt(STATUS_WORT[stand] || stand)}</span>
@@ -848,12 +848,12 @@ const ZIEL_ART = Object.freeze([
   { art: "sache", wort: "Sache" },
 ]);
 
-function ErfassenPanel({ baustellen, mitarbeiter, busy, onAbbrechen, onErfassen }) {
-  const [herkunft, setHerkunft] = useState("");
-  const [zielArt, setZielArt] = useState("baustelle");
-  const [zielId, setZielId] = useState("");
-  const [titel, setTitel] = useState("");
-  const [beschreibung, setBeschreibung] = useState("");
+function ErfassenPanel({ vorlage = null, baustellen, mitarbeiter, busy, onAbbrechen, onErfassen }) {
+  useEffect(() => { const e = vorlage && document.querySelector("[data-anker='nk.panel.erfassen']"); if (e) { e.style.setProperty("scroll-margin-top", "5rem"); e.scrollIntoView({ block: "start" }); } }, [vorlage]);   // la feuille remplie arrive sous les yeux
+  const [start] = useState(() => felderAus(vorlage, baustellen));   // A2 1223 : « Als Abweichung festhalten » arrive rempli ; rien n'est écrit avant « Erfassen »
+  const [herkunft, setHerkunft] = useState(start.herkunft);
+  const [zielArt, setZielArt] = useState(start.zielArt), [zielId, setZielId] = useState(start.zielId);
+  const [titel, setTitel] = useState(start.titel), [beschreibung, setBeschreibung] = useState(start.beschreibung);
 
   // S094-2 (BUGS-947) : `id: b.id || b.name` donnait le NOM comme identifiant
   //  aux entrees qui n en ont pas. Deux chantiers sans identifiant et de meme
@@ -878,7 +878,7 @@ function ErfassenPanel({ baustellen, mitarbeiter, busy, onAbbrechen, onErfassen 
       onSenden={() => onErfassen({
         herkunft, ziel: { art: zielArt, id: zielId, bezeichnung }, titel, beschreibung,
       })}>
-      <Feld label="Herkunft" anker="nk.panel.herkunft">
+      {vorlage && !herkunft ? <p className="nk-d-grund" role="status" data-anker="nk.panel.fehlt">{tt("Wähle noch die Herkunft, dann „Erfassen“.")}</p> : null}<Feld label="Herkunft" anker="nk.panel.herkunft">
         <JosanWahl className="nk-inp" value={herkunft} onChange={(e) => setHerkunft(e.target.value)}>
           <option value="">{tt("Bitte wählen")}</option>
           {Object.keys(NK_HERKUNFT).map((h) => (

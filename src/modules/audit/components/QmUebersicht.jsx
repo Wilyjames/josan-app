@@ -33,7 +33,7 @@
 import { oderLuecke } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState, useSyncExternalStore } from "react"; import { zustandAbonnieren, zustandVersion } from "../../zwillingZustand/zustand.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
 import { tt } from "../../../i18n.js";
 import { regelVon } from "../../../lib/entscheidungen.js";
-import { qmLage } from "../qmLage.js"; import { qmInfoAn, qmPunkte, qmSatz } from "../qmInfo.js"; import { InfoListe } from "../../gemeinsam/info/InfoZeile.jsx"; import { QmRisikoPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
+import { qmLage } from "../qmLage.js"; import { qmInfoAn } from "../qmInfo.js"; import QmTafel from "./QmTafel.jsx"; import { QmRisikoPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 //  SIM5 O1, 23.10.2026 — (9) et (12) du train 4, sous extension ecrite
 //  (8aff7d93a : ce fichier m est ouvert POUR LE SEUL bouton « Nachfassen »).
 //
@@ -322,9 +322,18 @@ function NachfassUrlaub({ profil, antraege = null }) {
 /** A2-TERRAIN 1223 : gemessen, aber bei einem anderen Profil — das ist kein « nichts offen ». Nur die Zahl, keine Person. */
 const BeiAnderen = ({ n }) => (n ? <p className="qmu-leer" data-anker="qm.bei-anderen"><b>{n}</b> {tt(n === 1 ? "Fall liegt bei einem anderen Profil, nicht bei dir." : "Fälle liegen bei anderen Profilen, nicht bei dir.")}</p> : null);
 
+/** Sous la clé : la question et ses cas d'abord ; les phases et les espaces, qui comptent autrement les mêmes faits, sont dessous, fermés. */
+const falten = (zu, risiko, inhalt) => (zu ? <details className="qmu-rest" data-anker="qm.weitere"><summary className="qmu-rest-t">{tt("Nach Risiko, Phasen und Räumen")}</summary>{risiko}{inhalt}</details> : inhalt);
+/** Sous la clé : les demandes que d'autres décident, fermées, avec leur nombre (le même tri que les deux listes) ; pas encore lues : dit, jamais 0. */
+const wartend = (l, art, zeit, jetzt = new Date()) => (l || []).filter((a) => { const x = antwortLage({ art, status: a && a.status, ts: zeit(a) }, { jetzt }); return x.offen && x.wartetAuf === "haus"; }).length;
+function AntraegeZu({ anfragen, antraege, children }) {
+  const n = anfragen == null || antraege == null ? null : wartend(anfragen, "tankanfrage", (a) => a && a.createdAt) + wartend(antraege.filter((a) => a && a.typ === "urlaub" && abwesenheitUnentschieden(a.status)), "antrag", antragZeit);
+  return <details className="qmu-rest" data-anker="qm.antraege"><summary className="qmu-rest-t">{tt("Anträge, die andere entscheiden")}: {n === null ? tt("wird gelesen") : n ? `${n} ${tt("offen")}` : tt("keine")}</summary>{children}</details>;
+}
+
 export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
   anfragen = null, antraege = null, parcours = null }) {
-  const kennzahlenAn = parcours === null ? auditParcoursAn() : !!parcours;const stand = useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion); const lage = useMemo(() => qmLage(welt, { profil, stand }), [welt, profil, stand]);   /* A2 1223 : la file du serveur arrive après l'écran ; sans abonnement il gardait la première lecture */   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
+  const risiko = <QmRisikoPanel welt={welt} profil={profil} oeffnen={typeof onGehZu === "function" ? () => onGehZu("abweichungen") : null} />, neu = qmInfoAn(), kennzahlenAn = parcours === null ? auditParcoursAn() : !!parcours;const stand = useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion); const lage = useMemo(() => qmLage(welt, { profil, stand }), [welt, profil, stand]);   /* A2 1223 : la file du serveur arrive après l'écran ; sans abonnement il gardait la première lecture */   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
 
   return (
     <div className="qmu" data-anker="qm.schirm"><SucheKopf modulId="qm" quellen={suchQuellen} views={["qmcockpit"]} view="qmcockpit" label={tt("QM-Übersicht durchsuchen")} platzhalter={tt("Fakt, Baustelle, Person oder Raum suchen")} kurz={tt("QM durchsuchen")} />
@@ -336,7 +345,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
             ⓘ
           </span>
         </h3>
-        {lage
+        {lage && !neu
           ? <div className="qmu-summe" data-anker="qm.summe">
             <span className="qmu-z" data-anker="qm.summe.offen">{lage.offen}</span>
             <span>{tt("offen")}</span>
@@ -344,9 +353,9 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
             <span>{tt("nicht gemessen")}</span>
           </div>
           : null}
-      </header>{lage && qmInfoAn() && <section data-anker="qm.lage-zuerst"><p data-testid="qm-lage-satz"><b>{tt(qmSatz(lage))}</b></p><InfoListe punkte={qmPunkte(lage)} leer="" oeffnen={typeof onGehZu === "function" ? (z) => onGehZu(z.e.ziel, z.e) : null} /></section>}<QmRisikoPanel welt={welt} profil={profil} oeffnen={typeof onGehZu === "function" ? () => onGehZu("abweichungen") : null} />{/* Z1 F5b (13.12) : Kontrollen nach Risiko (AUS : rien) */}
+      </header>{neu ? <QmTafel welt={welt} profil={profil} /> : null}{neu ? null : risiko}{/* Z1 F5b (13.12) : Kontrollen nach Risiko (AUS : rien) */}
 
-      {!lage
+      {falten(neu, risiko, !lage
         ? <div className="qmu-stumm" data-anker="qm.ungelesen">
           <span className="qmu-stumm-t">{tt("QM-Übersicht")}</span>
           <em className="qmu-stumm-w">{tt("nicht gemessen")}</em>
@@ -502,7 +511,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
               : null}
 
           </>
-        )}
+        ))}
 
       {/*  ⑤ LA FILE QU ON RELANCE — (9) et (12) du train 4.
            HORS DU CONDITIONNEL, et mon premier jet l avait mise dedans. Le
@@ -513,10 +522,11 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
            faute que cet ecran refuse ailleurs (« un zero et un inconnu ne se
            disent pas avec la meme phrase »). Mes deux clauses de RENDU l ont
            attrape : sans elles, un banc de texte serait reste vert. */}
-      {kennzahlenAn ? <AuditKennzahlenKarte /> : null}
-      <NachfassTankanfragen profil={profil} anfragen={anfragen} />
+      {neu ? <AntraegeZu anfragen={anfragen} antraege={antraege}><NachfassTankanfragen profil={profil} anfragen={anfragen} /><NachfassUrlaub profil={profil} antraege={antraege} /></AntraegeZu> : null}
+      {!kennzahlenAn ? null : neu ? <details className="qmu-rest" data-anker="qm.kennzahlen-zu"><summary className="qmu-rest-t">{tt("Kennzahlen für das Audit")}</summary><AuditKennzahlenKarte /></details> : <AuditKennzahlenKarte />}
+      {neu ? null : <NachfassTankanfragen profil={profil} anfragen={anfragen} />}
       {/* TRAIN 5 — les Urlaub non decides, meme patron, meme limite. */}
-      <NachfassUrlaub profil={profil} antraege={antraege} />
+      {neu ? null : <NachfassUrlaub profil={profil} antraege={antraege} />}
     </div>
   );
 }
