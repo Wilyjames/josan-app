@@ -24,6 +24,7 @@ export const teil = {
   name: 'kern', braucht: ['IQ', 'APPSTAND', 'D1', 'KENN'], gern: ['FAELLE', 'KOSTENWELT', 'WIRT'], liefert: ['Z_kern'],
   // la semaine, les personnes et les coûts arrivent par ce qu'il lui faut ; ici ce qu'il lit lui-même : les clés, les Tankanfragen, les contrats, et l'heure
   tabellen: ['app_config', 'app_state#state:fuelreq', 'app_state#state:projekte', 'kraftstoff_kv_eintraege', 'statistik_kv_eintraege', 'uhr'],
+  kopieSelbst: ['state:fuelreq', 'state:projekte'],   // lies() le dit déjà : « Entfernungen », « Verträge » nicht gelesen
   async rechne(K) {
     const [roh, st, geld, tol, zeit, karte] = await Promise.all([weltRoh(K), import('../../../../lib/storage.js'), import('../../../planspiel1215/host/wirtschaftGeld1222.js'), import('../../../kraftstoff/wegToleranz.js'), import('../../../v2/kern/zeit.js'), import('../../../../lib/schalterKarte.js')])
     const darf = geld.betraegeSicht(K.profil).darf   // les prix du contrat et les coûts : seulement avec le droit aux montants, comme dans l'app

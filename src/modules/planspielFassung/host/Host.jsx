@@ -43,9 +43,11 @@ body:has(.pfh[data-phase="seite"]) .netz-band{display:none!important}
 .pfh button.haupt{background:#e9fbff;border-color:#e9fbff;color:#06141d}
 .pfh button:focus-visible{outline:.125rem solid #83baff;outline-offset:.125rem}`
 
+/** Le serveur répond-il ? Une ligne au plus, sans valeur ; demandé seulement quand il est tombé (direkt/dauerlauf.js). */
+const lebt = async () => { const { status, error } = await supabase.from('app_state').select('key').limit(1); return !error && status >= 200 && status < 300 }
 /** Les pièces réelles ; les bancs donnent les leurs. */
 const PORTEN = {
-  antrieb: (o, profil) => antriebNeu({ ...o, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: supabase, profil, alt }), leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler } }),
+  antrieb: (o, profil) => antriebNeu({ ...o, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: supabase, profil, alt }), leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt }),
   horcher: (o) => horchen({ ...o, speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }),
   wer: () => { try { return window.storage.kontoId() || null } catch { return null } },
   // le droit de la session, pas le profil regardé dans la page ; le serveur juge de toute façon chaque geste

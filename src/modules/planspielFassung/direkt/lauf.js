@@ -70,9 +70,11 @@ export function trifft(erklaert, geaendert) {
   return k1.endsWith('*') ? k2.startsWith(k1.slice(0, -1)) : k1 === k2
 }
 /** Les Teile touchés par un changement dans ces tables, avec tout ce qui en dépend. */
+/** Un changement touche-t-il ce Teil ? Une de ses tables, ou l'ordre de le refaire lui (« nochmal:quellen », dauerlauf.js). */
+const trifftTeil = (t, y) => y === 'nochmal:' + t.name || L(t.tabellen).some((x) => trifft(x, y))
 export function betroffen(teile, tabellen) {
   const tab = [...tabellen], { folge } = ordnen(teile), neu = new Set(), namen = new Set()
-  for (const t of folge) if (L(t.tabellen).some((x) => tab.some((y) => trifft(x, y))) || [...L(t.braucht), ...L(t.gern)].some((b) => neu.has(b))) { namen.add(t.name); for (const w of t.liefert) neu.add(w) }
+  for (const t of folge) if (tab.some((y) => trifftTeil(t, y)) || [...L(t.braucht), ...L(t.gern)].some((b) => neu.has(b))) { namen.add(t.name); for (const w of t.liefert) neu.add(w) }
   return namen
 }
 
@@ -100,16 +102,19 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
   // l'ancienne valeur ne passe pas pour une lecture fraîche : elle est retirée, gardée à part avec SON heure
   const weg = (t) => { for (const w of t.liefert) neuWert.add(w); K.spuren.delete(t.name); for (const w of t.liefert) if (K.werte.has(w)) { K.letzte.set(w, { wert: K.werte.get(w), gelesen: K.zeiten.get(w) ?? null }); K.werte.delete(w); K.zeiten.delete(w) } }
   const zu = () => !!(abbruch && abbruch.aborted), Z = zeuge ? zeuge() : null
+  K.selbstLeer = Z ? new Map() : null   // Teil → les clés tombées dans sa valeur, dites par lui (kopieSelbst) ; null : personne n'a regardé
   // l'écran est-il figé ? un battement toutes les 25 ms ; le plus long silence est compté aux Teile qui tournaient
   let schlag = Date.now(); const stauen = () => { const n = Date.now(), s = n - schlag - 25; schlag = n; if (s > 0) for (const m of laeuft.values()) m.stau = Math.max(m.stau, s) }
   const puls = setInterval(() => { stauen(); if (Z) Z.schau() }, 25)
   const einer = async (t, m) => {
-    const alt = tab && !offenVon(t) && L(t.liefert).every((w) => K.werte.has(w)) ? Object.fromEntries(t.liefert.map((w) => [w, K.werte.get(w)])) : null, geaendert = alt ? tab.filter((y) => L(t.tabellen).some((x) => trifft(x, y))) : null
+    const alt = tab && !offenVon(t) && L(t.liefert).every((w) => K.werte.has(w)) ? Object.fromEntries(t.liefert.map((w) => [w, K.werte.get(w)])) : null, geaendert = alt ? tab.filter((y) => trifftTeil(t, y)) : null
     const t1 = Date.now(), m1 = ohr.marke(), steuer = new AbortController(), ende = () => steuer.abort(abbruch.reason); if (abbruch) abbruch.addEventListener('abort', ende, { once: true })
     try {
       const r = (await mitFrist(Promise.resolve().then(() => t.rechne(K, { signal: steuer.signal, geaendert, alt })), t.maxMs || maxMs, steuer)) || {}
       if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
       const kopie = Z ? Z.fuer(t, t1) : []; if (kopie.length) throw kopieFehler(kopie)
+      const luecke = Z && Z.selbst ? Z.selbst(t) : []   // il l'a dit lui-même : lu, mais à relire
+      if (luecke.length) K.selbstLeer.set(t.name, luecke)
       const leer = t.liefert.filter((w) => r[w] === undefined)
       if (leer.length) throw new Error('nicht geliefert: ' + leer.join(', '))
       // l'app a avalé une lecture dont ce Teil dépend : la dernière bonne valeur tient, avec son heure ; sans elle, il se livre et le dit
@@ -124,7 +129,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
       // la même chose qu'avant : l'ancien objet reste (avec l'heure de cette lecture), la suite n'a rien à refaire
       const spur = t.spur ? String(t.spur(K)) : '', selbe = !!alt && t.liefert.every((w) => gleicherWert(alt[w], r[w], t.egal || null, w)); if (K.spuren.get(t.name) !== spur) for (const w of t.liefert) neuSpur.add(w)
       K.spuren.set(t.name, spur); for (const w of t.liefert) { if (!selbe) { K.werte.set(w, r[w]); neuWert.add(w) } K.zeiten.set(w, K.jetzt); K.letzte.delete(w) }
-      stauen(); setz(t, { zustand: 'fertig', ms: Date.now() - t1, stau: m.stau, ...(selbe ? { gleich: true } : {}), ...(tot.length ? { luecken: tot } : {}) })
+      stauen(); setz(t, { zustand: 'fertig', ms: Date.now() - t1, stau: m.stau, ...(selbe ? { gleich: true } : {}), ...(luecke.length ? { luecke } : {}), ...(tot.length ? { luecken: tot } : {}), ...(t.nochmal && t.nochmal(r) ? { nochmal: true } : {}) })
     } catch (e) {
       stauen(); if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
       weg(t); setz(t, { zustand: e && e.gesperrt ? 'gesperrt' : 'fehler', ms: Date.now() - t1, stau: m.stau, grund: String((e && e.message) || e).slice(0, 200), ...(e && e.kopie ? { kopie: e.kopie } : {}), ...(e && e.quellen ? { quellen: e.quellen } : {}) })
@@ -133,7 +138,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
   const bereit = (t) => [...L(t.braucht), ...L(t.gern)].every((b) => { const v = von.get(b); return !v || v === t || fertig.has(v) })
   const nehmen = (t) => {
     offen.splice(offen.indexOf(t), 1)
-    const beruehrt = tab ? tab.some((y) => L(t.tabellen).some((x) => trifft(x, y))) || [...L(t.braucht), ...L(t.gern)].some((b) => neuWert.has(b) || (!t.nurWert && neuSpur.has(b))) || offenVon(t) : !nur || nur.has(t.name)
+    const beruehrt = tab ? tab.some((y) => trifftTeil(t, y)) || [...L(t.braucht), ...L(t.gern)].some((b) => neuWert.has(b) || (!t.nurWert && neuSpur.has(b))) || offenVon(t) : !nur || nur.has(t.name)
     if (!beruehrt && L(t.liefert).every((w) => K.werte.has(w))) { setz(t, { zustand: 'behalten', ms: 0 }); fertig.add(t); return false }
     const fehlt = L(t.braucht).filter((b) => !K.werte.has(b))
     if (fehlt.length) { weg(t); setz(t, { zustand: 'ausgelassen', ms: 0, grund: 'es fehlt ' + fehlt.join(', ') }); fertig.add(t); return false }

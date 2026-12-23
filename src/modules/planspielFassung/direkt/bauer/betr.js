@@ -238,5 +238,6 @@ export async function betrQuellen(K, { lesen } = {}) {
 export const teil = {
   name: 'betr', braucht: [], liefert: ['Z_betr'],
   tabellen: ['app_config', ...magasin(Object.values(SCHLUESSEL)), 'mitarbeiter', 'kraftstoff_kv_eintraege', 'unterkunft_kv_eintraege', 'planung_kv_eintraege', 'notation_kv_eintraege', 'ansicht_rechte'],
+  kopieSelbst: Object.values(SCHLUESSEL),   // doc() rend null, la ligne dit « nicht gelesen »
   async rechne(K) { return { Z_betr: betrBauen(await betrQuellen(K)) } },
 }

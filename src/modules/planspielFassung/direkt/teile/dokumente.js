@@ -38,6 +38,7 @@ export async function schirmeLesen(profil) {
 export const teil = {
   name: 'dokumente', braucht: ['BAU', 'IQ'], gern: ['LNGELD'], liefert: ['DOKUMENTE'],
   tabellen: ['app_state#state:fuelreq', 'app_state#state:fuhrpark', 'app_state#state:verwaltung', 'app_state#state:qualis', 'app_state#state:ln'],
+  kopieSelbst: ['state:fuelreq'],   // il ne lit pas cette clé : la maison Kraftstoff la lit et le dit (teile/bau.js)
   async rechne(K) {
     const ansichten = await schirmeLesen(K.profil)
     const jetzt = dokumenteAus({ ansichten, BAU: K.BAU, schichten: Array.isArray(K.IQ.schichten) ? K.IQ.schichten : null, sperren: await sperrenLesen(K.IQ.mitarbeiter, K.heute), heute: K.heute, sonntag: plus(K.montag, 6) })
