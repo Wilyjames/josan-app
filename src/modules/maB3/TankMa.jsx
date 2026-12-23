@@ -78,7 +78,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             {"dann tanken."}
           </h2>
           <p className="mx-hp">
-            {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach tippst du auf die Anfrage und sendest dort den Beleg (« Beleg senden »)."}
+            {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach tippst du auf die Anfrage und sendest dort den Beleg („Beleg senden“)."}
           </p>
           {!nurLesen && <button className="mx-btn gold mx-hcta" data-a="tkNew" onClick={() => setAnsicht("neu")}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -139,7 +139,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             </h3>
           </div>
           <p className="mx-lead">
-            {"Geld wurde ausgezahlt, der Beleg fehlt noch. Tippe auf die Anfrage, fotografiere den Beleg und tippe auf « Beleg senden »."}
+            {"Geld wurde ausgezahlt, der Beleg fehlt noch. Tippe auf die Anfrage, fotografiere den Beleg und tippe auf „Beleg senden“."}
           </p>
           <div className="mx-rows">
             {u.fehlt.map(({ anfrage: a, stufe }) => (
