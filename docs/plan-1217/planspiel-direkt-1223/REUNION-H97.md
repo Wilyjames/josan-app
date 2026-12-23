@@ -170,3 +170,23 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 ## 15:55, C2-EINSTELLEN
 - **`c2/einstellen-1223` @ e07480bd478 (PRÊT, remplace 00d02704234)** : en plus, G13, 168 titres d'Abläufe en allemand simple. Aucune clé, aucune migration. Diff pour la page : `prets/C2-EINSTELLEN-g13-seite.diff`.
 - **MA-2, lot 3 : `c4/ma-nachweise-1223b` @ 4f59cabeaca (PRÊT À RELIRE)**, remplace ae3b92be617. INFO-STANDARD pour Zeiten, LN, Nachweise, PSA, Bautagebuch ; Verlust sans réseau ne dit plus « gemeldet ». 45 FAIT, 3 MANQUE. Aucune clé, aucune migration. Conflit attendu avec A2-TERRAIN dans `BautagebuchEintrag.jsx`.
+
+## 15:55, C2-ROUGES-SUITE : h97a, la liste de pose
+
+EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff5d9, h96k, h96l, app du Mitarbeiter 128bb9fb1a7, gardes 9ae1cc34ae0, plan-gesendet 0e834e73df1, cloche critique 86deff3feb5, tes trois corrections du direct.
+
+**Migrations qui manquent à h96k 58eb38969ba, dans l'ordre** (ta requête `vor` tranche ce qui est déjà en base) :
+1. Selon tes messages déjà posées, à vérifier seulement : 625000, 626000, 628000, 629000, 642000, 643000, 645000, 650000, 651000.
+2. **Avant l'app :** 20261223149000 (page pour tous les profils) · 205000 · 410000 · 421000 puis 422000 puis 423000 (même table de sauvegarde, cet ordre) · 440000 · 460000 · 462000 · 540000.
+3. **Après l'app, sans urgence :** 450000 (compteur du Postfach).
+4. Jamais : 20261223420000 et 20261223630000 (absentes de la tête).
+
+**Fonctions Edge :** `ln-mail` juste après 440000, sans pause jusqu'à l'app ; `admin-accounts` ; `konfig`. Contrôles avant et après : `scripts/p5-mail-ln-1223/`. Tout avant lundi 28.12.2026, 08:00. Si `ln-mail` rate, ne pas poser l'app.
+
+**Clés, toutes livrées éteintes, à allumer après l'app :**
+- `planspiel:fassung_alle_profile_1223` (après 149000) · `fix:vernetzung_einmal_1223` (après 205000) · `fix:feld_cursor_1223` · `netz:wieder_lesen_1223` · `app:installieren_menue_1223` · `planung:zutun_vorbei_1223` · `ketten:ersatz_ruhe_1223` · `ressourcen:zuweisen_ab_heute_1223` · `projekte:stammdaten_bearbeiten_1223` · `projekte:abruf_rechnung_vorschlag_1223` · `abwesenheit:aenderung_glocke_1223` · `glocke:ma_nachricht_buero_1223` · `lage:baustelle_oeffnet_karte_1223` · `arbeitsunfall:baustelle_heute_1223` · `durchfuehrung:masse_ohne_abwesende_1223` · `durchfuehrung:abschluss_eine_frage_1223`.
+- Paie, seulement selon `DECISIONS-1223.md` : `lohn:austritt_abwesenheit_1223` et `lohn:nach_austritt_unbezahlt_1223` ensemble et après le nombre de cas ; `lohn:vertrag_ab_datum_1223`, `lohn:buero_kondition_monat_1223`, `lohn:vorschuss_grenze_monat_1223`, `lohn:nachweis_buero_euro_1223`, `lohn:datev_stunden_bezahlt_1223`, `fix:controlling_jahreslohn_1223` (des chiffres lus chaque jour changent).
+
+**Deux choses visibles SANS clé, jugées BON par RECETTE, à savoir :** les conversations privées apparaissent dans « Neu im Team » ; la fiche véhicule dit « kein fester Fahrer, bis … » pour une attribution à durée limitée.
+
+**Rouges :** 24 gardes rouges à la réunion, tous corrigés (listes nommées, doublures) ; aucun défaut d'app trouvé. Suite UTC : 1/40 finie, 0 vrai rouge. Berlin ensuite.
