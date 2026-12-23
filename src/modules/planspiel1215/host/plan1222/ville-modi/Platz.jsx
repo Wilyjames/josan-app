@@ -5,7 +5,7 @@
 // ============================================================
 import { NICHT_GELESEN, anzahlText } from "./modell.js";
 
-const Wahl = ({ haupt, children, ...r }) => <button type="button" className={`vm-wahl${haupt ? " haupt" : ""}`} {...r}>{children}</button>;
+const Wahl = ({ haupt, onClick, children, ...r }) => <button type="button" onClick={onClick} className={`vm-wahl${haupt ? " haupt" : ""}`} {...r}>{children}</button>;
 
 function Aktion({ a, offen, t }) {
   return <div className={offen ? "vm-fall" : undefined} data-vm-aktion={a.key}>
@@ -26,7 +26,7 @@ export default function Platz({ b, z, t }) {
       {b.leer ? <p className="vm-leise">{b.leer}</p> : null}</div>
     {b.unvollstaendig ? <div data-vm-unvollstaendig=""><p><b>Noch nicht vollständig geprüft</b></p>{b.unvollstaendig.map((x) => <p key={x} className="vm-leise">{x}</p>)}<Wahl onClick={t.neu}>Erneut prüfen</Wahl></div> : null}
     <section data-vm-vertretung=""><h4>Heute in Vertretung</h4>
-      {!v.gelesen ? <p className="vm-leise">{NICHT_GELESEN}</p> : v.da.length ? v.da.map((x) => <button key={x.key} type="button" className="vm-zeile" disabled={!x.ort} onClick={() => t.oeffne(x.ort)}><span><b>{x.funktion}{x.fuer ? ` · für ${x.fuer}` : ""}</b><small>{[x.dauer, x.umfang.length ? x.umfang.join(", ") : null, x.rueckgabe].filter(Boolean).join(" · ")}</small></span></button>) : <p className="vm-leise">Du vertrittst heute niemanden.</p>}
+      {!v.gelesen ? <p className="vm-leise">{NICHT_GELESEN}</p> : v.da.length ? v.da.map((x) => <button key={x.key} type="button" className="vm-zeile" disabled={!x.ort} title={x.ort ? undefined : "Für diese Funktion gibt es keinen eigenen Ort in der Stadt."} onClick={() => t.oeffne(x.ort)}><span><b>{x.funktion}{x.fuer ? ` · für ${x.fuer}` : ""}</b><small>{[x.dauer, x.umfang.length ? x.umfang.join(", ") : null, x.rueckgabe].filter(Boolean).join(" · ")}</small></span></button>) : <p className="vm-leise">Du vertrittst heute niemanden.</p>}
       {v.mich ? <p className="vm-leise">Heute vertritt dich jemand: deine Aufgaben liegen auch dort.</p> : null}</section>
     {b.oben.length ? <section data-vm-aufgaben=""><h4>Meine Aufgaben heute</h4>
       {(z.liste ? [...b.oben, ...b.rest] : b.oben).map((a) => <Aktion key={a.key} a={a} offen={z.auswahl === a.key} t={t} />)}

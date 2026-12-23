@@ -9,6 +9,7 @@ import { hatRecht } from "../../../lib/rechte.js";
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { frage } from "../../../lib/frage.js";
 import { berlinDatum } from "../../../lib/dates.js";
+import { klartextBreit } from "../../../lib/klartextBreit.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { journalLesen, aufbewahrungSetzen, zeileLesen, personenKarte, dauerWort, ZEITRAEUME, DAUERN } from "../lesejournalZeilen1222.js";
 
@@ -28,7 +29,7 @@ export default function Lesejournal1222({ supabase = appKlient, nav = null, mita
       if (weg) return;
       setStand(r); setFehler("");
       setKonten((alt) => { const m = new Map(alt); for (const z of r.zeilen) if (z.wer) m.set(z.konto, z.wer); return [...m].sort((a, b) => a[1].localeCompare(b[1], "de")); });
-    }, (e) => { if (!weg) { setStand(null); setFehler((e && e.message) || "Lesejournal nicht gelesen."); } });
+    }, (e) => { if (!weg) { setStand(null); setFehler(klartextBreit((e && e.message) || "Lesejournal nicht gelesen.")); } });
     return () => { weg = true; };
   }, [darf, supabase, tage, konto, runde]);
   const personen = useMemo(() => personenKarte(mitarbeiter), [mitarbeiter]);

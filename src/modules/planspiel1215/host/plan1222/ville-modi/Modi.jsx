@@ -7,7 +7,7 @@
 import { MODI, STUFEN, FRAGEN, ORGANISATION, TUEREN, SIMULATION_SATZ, NICHT_GELESEN, lageBild, abhaengigkeiten, organisationBild, seitBesuch, anzahlText, stdText, tagText, ordnen, imHorizont } from "./modell.js";
 
 export const Marke = ({ stufe, text }) => { const m = STUFEN[stufe]; return <span className={`vm-marke ${m.ton}`}><i aria-hidden="true">{m.zeichen}</i>{text || m.wort}</span>; };
-const Wahl = ({ an, haupt, children, ...r }) => <button type="button" className={`vm-wahl${haupt ? " haupt" : ""}`} aria-pressed={an == null ? undefined : !!an} {...r}>{children}</button>;
+const Wahl = ({ an, haupt, onClick, children, ...r }) => <button type="button" onClick={onClick} className={`vm-wahl${haupt ? " haupt" : ""}`} aria-pressed={an == null ? undefined : !!an} {...r}>{children}</button>;
 const kurzTag = (iso) => tagText(iso).slice(0, 9);
 
 export function Leiste({ modus, setzen }) {
