@@ -15,3 +15,8 @@
 **Pour Z0 :** j'utilise la forme du contrat, avec un ajout : `ziel.text`, le mot du bouton (« Ersatz auswählen ») ; sans lui, le bouton dit « Öffnen ».
 
 **Reste :** clé et branchement dans l'app, vraies données (liste de Z0, lecture de Z5), « Rückgängig » réel, page du Mitarbeiter, carte du Tagesbericht, ordres groupés, app montée avec les 15 profils, inventaire. `ZwillingAuftraege.jsx` : attend le commit de COORD2.
+
+**Ordres échus et nouvel écran** · épreuve `mein/__tests__/faellig-einmal.test.jsx` @ fc3c98b2db2, UTC et Berlin :
+- `laufTakt1221.js` fait le même passage que l'ancienne carte (`wirkungLaden`, `vernetzungLauf`, `faelligeAusfuehren`). Ses clés sont « an » dans `CLES-PROD-1223-H96.tsv`. Avec le nouvel écran, un ordre échu part une fois : prouvé avec un serveur inventé, pas dans l'app montée.
+- **Pas sans quelqu'un :** il faut une session du bureau ouverte, onglet visible. App fermée ou onglet caché : rien ne part, l'ordre attend. Le serveur marque l'ordre échu, il ne l'exécute pas. L'ancienne carte avait la même limite.
+- **DÉFAUT D'AUJOURD'HUI, pour COORD2 (`ausfuehren.js`) :** `auftragAusfuehren` écrit d'abord dans l'app, puis marque l'ordre au serveur, sans le réserver. Deux sessions du bureau au même moment l'exécutent donc **deux fois** (vu dans l'épreuve ; pas cherché en production). Un geste qui supporte d'être répété n'en souffre pas ; les gestes n'ont pas été vérifiés un par un. Remède proposé : réserver l'ordre au serveur avant d'écrire, comme « Rückgängig » le fait déjà (`rueckReservieren`). L'épreuve est notée « échec attendu » : elle deviendra rouge quand ce sera corrigé, il faudra alors retirer `.fails`.
