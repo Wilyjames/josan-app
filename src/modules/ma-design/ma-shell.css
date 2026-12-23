@@ -362,3 +362,5 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
   html[data-tel-premium] .maapp .mx-sd-sec h4 small { font-size: var(--mx-fs-xs); }
   html[data-tel-premium] .maapp .mc-frise li { font-size: var(--mx-fs-xs); }
 }
+/* 23.12 : après le retrait, la liste gardait « Eingereicht » (« noch nicht bestätigt », « AU nachreichen ») à côté de « zurückgezogen » jusqu'à la prochaine lecture ; un seul état se lit */
+.antr-item:has([data-anker="ma-antrag-zurueckgezogen"]) :is([data-anker="ma-antrag-status"],[data-anker="ma-antrag-info"],[data-testid="ma-au-nachreichen"]),.mx-rows:has([data-anker="ma-antrag-zurueckgezogen"]) .mx-steps2{display:none}
