@@ -14,7 +14,8 @@ export const WORTE = Object.freeze({
   tausch_offen: w("Schichttausch", "Ein Schichttausch wartet auf deine Entscheidung", "Beide Personen wissen nicht, wer arbeitet.", "Antrag öffnen"),
   abwesenheit_offen: w("Abwesenheiten", "Eine Abwesenheit ist nicht geklärt", "Die geplante Schicht bleibt unsicher.", "Abwesenheit öffnen"),
   krankmeldung: w("Krankmeldungen", "Eine Krankmeldung ist eingegangen", "Die geplanten Schichten bleiben ohne Ersatz.", "Abwesenheit öffnen"),
-  ln_fehlt: w("Fehlende Leistungsnachweise", "Der Leistungsnachweis fehlt", "Ohne Nachweis gibt es keine Rechnung für diese Stunden.", "Leistungsnachweise öffnen"),
+  // la règle compte toute la semaine : jours à venir et refusés compris. « Fehlt » reste au LN-Management et à la ville, qui ne comptent que ce qui est fini.
+  ln_fehlt: w("Offene Leistungsnachweise der Woche", "Ein Leistungsnachweis der Woche ist offen", "Ohne Nachweis gibt es keine Rechnung für diese Stunden.", "Leistungsnachweise öffnen"),
   ln_abgelehnt: w("Abgelehnte Leistungsnachweise", "Der Leistungsnachweis wurde abgelehnt", "Ohne gültigen Nachweis gibt es keine Rechnung für diese Stunden.", "Leistungsnachweis öffnen"),
   ln_scan_ohne_zuordnung: w("Leistungsnachweise ohne Zuordnung", "Ein Leistungsnachweis gehört noch zu keiner Baustelle", "Der Nachweis zählt nicht, bis er zugeordnet ist.", "Zuordnen"),
   ln_freigabe_ohne_empfaenger: w("Leistungsnachweise ohne Empfänger", "Ein freigegebener Leistungsnachweis ist noch nicht verschickt", "Niemand kann ihn unterschreiben.", "Empfänger wählen"),
