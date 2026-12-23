@@ -1,7 +1,7 @@
 // ============================================================
 //  ZWILLING NEU — LE CALCUL DE LA LISTE, DANS LE WORKER DU PLANSPIEL (Z0, 23.12.2026). motor.worker.js charge ce fichier au lieu de motor.js quand l'hôte dit
 //  `nur: 'liste'` : même client en lecture seule, même session prêtée, même moteur (dauerlauf.js), mais seulement les Teile de FAELLE et DRAN (faelle.js#teileLaden).
-//  Rien ne part vers l'écran que ces deux valeurs, leur heure, ce qui manque, et l'état de l'app, en données seules, tant que rien n'est encore montré.
+//  Rien ne part vers l'écran que ces deux valeurs (sans le nom d'un examen médical, privat.js), leur heure, ce qui manque, et de l'état de l'app ce que la première liste montre.
 // ============================================================
 import { supabase } from "../../../supabase.js";
 import { _readFromFuerBank as karteSetzen } from "../../../data/backendFlag.js";
@@ -17,6 +17,7 @@ import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen122
 import { teileLaden } from "./faelle.js";
 import { oeffnungsFenster, vorherHolen, VORHER_LEITUNG, VORHER_WORKER } from "./oeffnungsFenster.js";
 import { wocheFertig } from "../entscheidung/woche.js";
+import { ohneMedizin, schlank } from "../entscheidung/privat.js";
 import { HAEUSER, TAKT } from "./umfang.js";
 
 /** Une copie peut partir ? Un Proxy ou une fonction ne traverse pas : alors ce que JSON en garde. */
@@ -47,8 +48,8 @@ export async function motorStarten({ profil, karte, akteur, geliehen, senden }) 
   const { teile } = await teileLaden(); let gezeigt = false, neben = null;
   const D = dauerlaufNeu({
     teile, ...TAKT, kontext: (alt) => { if (!alt) vorherHolen(window.storage, istLeitung(profil) ? VORHER_LEITUNG : VORHER_WORKER); return Object.assign(E.kontext(alt), { erst: HAEUSER }); },
-    stueck: async (x) => { if (gezeigt || !x.werte || !x.werte.AS) return; const stand = x.werte.AS.appStand(), woche = await wocheFertig(stand, x.gelesen); if (!gezeigt) schicken({ art: "stueck", stand, woche, gelesen: x.gelesen }); },
-    fertig: (r) => { const w = r.K ? r.K.werte : new Map(), F = w.get("FAELLE") || null, d = w.get("DRAN") || null; gezeigt = gezeigt || !!(F && d); schicken({ art: "fertig", FAELLE: F, DRAN: d, jetzt: r.K ? r.K.jetzt : null, nichtGelesen: r.nichtGelesen || [] }); },
+    stueck: async (x) => { if (gezeigt || !x.werte || !x.werte.AS) return; const stand = x.werte.AS.appStand(), woche = await wocheFertig(stand, x.gelesen); if (!gezeigt) schicken({ art: "stueck", stand: woche ? schlank(stand) : stand, woche, gelesen: x.gelesen }); },
+    fertig: (r) => { const w = r.K ? r.K.werte : new Map(), F = ohneMedizin(w.get("FAELLE") || null, profil), d = ohneMedizin(w.get("DRAN") || null, profil); gezeigt = gezeigt || !!(F && d); schicken({ art: "fertig", FAELLE: F, DRAN: d, jetzt: r.K ? r.K.jetzt : null, nichtGelesen: r.nichtGelesen || [] }); },
   });
   senden({ art: "tabellen", t: [...new Set(teile.flatMap((t) => t.tabellen))] });
   return {
