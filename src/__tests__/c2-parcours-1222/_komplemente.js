@@ -87,6 +87,11 @@ export const MA_APP = Object.freeze([
   Object.freeze(["{zeitraumZusatz(a)}{a.fileId?tt(\" · 📎 AU\"):\"\"}", "{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:\"\"}{a.fileId?tt(\"· 📎 AU\"):\"\"}"]),
   Object.freeze(["<WartetAufNetz schluessel=\"state:antraege\" id={a.id}><span className={\"st-chip \"+a.status} data-anker=\"ma-antrag-status\">{statusWort(a.status)}</span></WartetAufNetz>", "<span className={\"st-chip \"+a.status} data-anker=\"ma-antrag-status\">{statusWort(a.status)}</span>"]),
 ]);
+// S5-LAGE (23.12, c4/ln-offen-beendet-1223) : SANS clé, l'alarme « LN fehlt » ne compte que les Schichten finies ; prouvé par ln/__tests__/coquille-app-lnoffen et ln-schicht-beendet-1223.
+const LN_APP = Object.freeze([
+  Object.freeze([" import { lnSchichtBeendet } from \"../modules/ln/logic.js\";", ""]),
+  Object.freeze(["if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;", ""]),
+]);
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle, { p7 = true } = {}) {
   let s = ohneA6(pfad, quelle);   // A6-LEITUNG (23.12) : ses corrections d'App.jsx, par sa propre liste fermée
@@ -95,7 +100,7 @@ export function vorParcours(pfad, quelle, { p7 = true } = {}) {
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A1_APP, ...MA_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A1_APP, ...MA_APP, ...LN_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);
