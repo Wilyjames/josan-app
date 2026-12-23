@@ -138,11 +138,13 @@ export function bandHandelnPruefen({ an = false, bandAn = false, uebung = true, 
 /**
  * Exécute l'action admise, une fois. Jamais d'exception.
  * deps : { verlauf(entry) → Promise (logEreignis), verlaufHat(schluessel) → Promise<bool>, einmal(schluessel) → bool,
- *          akteur, rolle, ctx }
+ *          akteur, person () → le nom de la session, rolle, ctx }
+ *  L'action part SEULE à l'ouverture de l'écran : son auteur reste « Zwilling » (personne n'a cliqué), et `details.sitzung` dit chez qui. « Rückgängig »
+ *  est un clic : son auteur est la personne, `details.ueber` dit le chemin (23.12.2026).
  * → { lief: false, grund } | { lief: true, schluessel, eintrag, rueckgaengig: () => Promise<{ zurueck, grund? }> }
  */
 export async function bandHandelnAusfuehren(pruefung, { view = "", fakt = null, verlauf = null, verlaufHat = null,
-  einmal = einmalJeTab, akteur = "Zwilling", rolle = "", ctx = {} } = {}) {
+  einmal = einmalJeTab, akteur = "Zwilling", person = () => "", rolle = "", ctx = {} } = {}) {
   if (!pruefung || pruefung.darf !== true || !pruefung.handlung || !fakt) return { lief: false, grund: (pruefung && pruefung.grund) || "aus" };
   if (typeof verlauf !== "function") return { lief: false, grund: "ohne_verlauf" };   // sans trace au Verlauf : rien ne part
   const schluessel = bandHandelnSchluessel(view, fakt);
@@ -152,7 +154,7 @@ export async function bandHandelnAusfuehren(pruefung, { view = "", fakt = null, 
   const h = pruefung.handlung;
   ctx = { ...ctx, view: txt(view) };   // l'action relit les entrées du clic pour CET écran
   try { await h.schreiben(fakt, ctx); } catch { return { lief: false, grund: "fehler" }; }
-  const details = { view: txt(view), regel: txt(fakt.regel), katalog_id: pruefung.katalog_id, stufe: pruefung.stufe, schluessel, quelle: h.quelle || null };
+  const details = { view: txt(view), regel: txt(fakt.regel), katalog_id: pruefung.katalog_id, stufe: pruefung.stufe, schluessel, quelle: h.quelle || null, ...(txt(person()) ? { sitzung: txt(person()) } : {}) };
   let eintrag;
   try { eintrag = await verlauf({ aktion: BAND_HANDELN_VERLAUF.gehandelt, akteur, rolle, domaene: "zwilling", ref: txt(fakt.id), details }); }
   catch { eintrag = null; }
@@ -161,7 +163,7 @@ export async function bandHandelnAusfuehren(pruefung, { view = "", fakt = null, 
     if (zurueck) return { zurueck: false, grund: "schon" };
     try { await h.umkehren(fakt, ctx); } catch { return { zurueck: false, grund: "fehler" }; }
     zurueck = true;
-    try { await verlauf({ aktion: BAND_HANDELN_VERLAUF.zurueck, akteur, rolle, domaene: "zwilling", ref: txt(fakt.id), details }); } catch { /* le retour est fait */ }
+    try { await verlauf({ aktion: BAND_HANDELN_VERLAUF.zurueck, akteur: txt(person()) || akteur, rolle, domaene: "zwilling", ref: txt(fakt.id), details: txt(person()) ? { ...details, ueber: "Mein digitaler Zwilling" } : details }); } catch { /* le retour est fait */ }
     return { zurueck: true };
   };
   return { lief: true, schluessel, eintrag, rueckgaengig };

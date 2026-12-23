@@ -10,6 +10,8 @@
 //  Mitarbeiter, acte légal) ; `deckelFuer(ctx)` → 0–4 pour un plafond qui dépend du fait (p. ex. « seul pour un cas gering »).
 //  P4 (23.12) : `vorJa(entwurf, ctx)` → { ja: true } ou { ja: false, grund, text } — ce que la personne doit LIRE avant que son Ja
 //  compte (jaSagen, ausfuehren.js : les deux écrans passent par là). Absent : le Ja d'hier.
+//  Vier Augen (23.12) : `vierAugen: true` = ce geste valide le travail d'un autre ; il ne compte que décidé par une personne, dans SA session
+//  (ausfuehren.js) ; jamais seul (niveau 3 au plus).
 //  Fichier PUR : un registre en mémoire, ni I/O, ni horloge.
 // ============================================================
 export const GESTE_TEXT = Object.freeze({
@@ -30,7 +32,7 @@ export function gesteRegistrieren(g) {
   const f = Object.freeze({ id: txt(g.id), ablauf: txt(g.ablauf) || null, schritt: txt(g.schritt) || null, text: txt(g.text),
     entwurf: g.entwurf, ausfuehren: g.ausfuehren || null, rueckgaengig: g.rueckgaengig || null, einspruchStunden: h,
     deckel, deckelGrund: deckel != null ? txt(g.deckelGrund) || null : null, deckelFuer: g.deckelFuer || null,
-    ...(typeof g.darf === "function" ? { darf: g.darf } : {}), ...(typeof g.vorJa === "function" ? { vorJa: g.vorJa } : {}), ...(g.reservieren === true ? { reservieren: true } : {}) });   // P3 (23.12) : le droit de la session, un seul poste à la fois (ausfuehren.js)
+    ...(typeof g.darf === "function" ? { darf: g.darf } : {}), ...(typeof g.vorJa === "function" ? { vorJa: g.vorJa } : {}), ...(g.reservieren === true ? { reservieren: true } : {}), ...(g.vierAugen === true ? { vierAugen: true } : {}) });   // P3 (23.12) : le droit de la session, un seul poste à la fois (ausfuehren.js)
   registre.set(f.id, f);
   return f;
 }
