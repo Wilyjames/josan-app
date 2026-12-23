@@ -14,7 +14,7 @@ import { minutenText } from "./modell.js";
 import { versprechenModell } from "./promise.js";
 import { bedarfAus, bedarfModell } from "./bedarf.js";
 import { MOTOR_SPEICHER } from "../motor/speicher.js";
-import { namenDarf } from "../motor/MotorOrt.jsx";
+import { namenDarf } from "../motor/namenDarf.js";
 import { berlinTeile } from "../../../../v2/kern/zeit.js";
 import { horizontSatz } from "./worte.js";
 import { LIVE_TAGE } from "../../../../../lib/verlaufTabelle.js";
