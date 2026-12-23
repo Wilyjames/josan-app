@@ -6,7 +6,8 @@
 //  La carte du Zwilling (aussi « jetzt erinnern » de WhatsApp) dès 768 : elle arrivait en retard et poussait l'écran ; elle passe après.
 //  Méthode de css:neu_unten_1221 : CSS `order` seulement, DOM, lecture, clavier et impression inchangés ; rien n'est retiré ni caché.
 //  Une ligne « Weiter unten » au-dessus du tableau mène à ce qui est descendu : un clic, rien ne se perd.
-//  Reste en haut : ce qui avertit (lecture tombée, « Nur Lesen »), un mode en cours (bord pointillé), une saisie ouverte (.gb-fokus).
+//  Reste en haut : le Planungsassistent (c'est du travail ; ordre du Chef), en une ligne fermée, « Öffnen » le montre à sa place et
+//  chaque geste qui y mène l'ouvre seul (son tiroir, celui du téléphone) ; ce qui avertit (lecture tombée, « Nur Lesen »), un mode en cours (bord pointillé), une saisie ouverte (.gb-fokus).
 //  Posée par le fil d'Ariane avec css:neu_unten_1221. AUS (clé absente ou ≠ « an ») : null, l'arbre d'hier.
 //  Fiche : docs/schalter/css-info-unten-1223.md
 // ============================================================
@@ -23,7 +24,10 @@ const KARTE = '[data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfa
 const BANNER = '.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"])';
 
 export const infoUntenCss = () => `@media screen and (min-width:1024px){
-${P}>.pa2{order:1}
+${P}>.pa2>.pa2-kopf{margin:0}
+${P}>.pa2>.pa2-kopf>.pa2-griff{display:inline-flex;align-items:center;gap:var(--sp-2);flex:none;width:auto}
+${P}>.pa2>.pa2-koerper:not(.pa2-auf),${P}>.pa2:has(>.pa2-auf)>.pa2-kopf>.pa2-griff,${P}>.pa2 .pa2-tiroir-kopf>b{display:none}
+${P}>.pa2>.pa2-auf>.pa2-tiroir-kopf{display:flex;justify-content:flex-end}
 ${P}>:is(${BANNER},.dist-korr,.card.ja,.v2e,.skel-lade){order:2}
 ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anker="autopilot.planung"]){order:3}
 .content:has(>${N}){display:flex;flex-direction:column}
@@ -43,7 +47,7 @@ ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anke
 /** Les deux écrans dont le travail est loin sous l'information : [devant quoi la ligne se pose, ce qui est descendu]. */
 export const ORTE = [
   [".content>.dispo-plan>.fsearch", [
-    ["Planungsassistent", ".dispo-plan>.pa2"], ["Planungsqualität", ".dispo-plan>.geld-banner.reihe:has(+#geo-lauf)"],
+    ["Planungsqualität", ".dispo-plan>.geld-banner.reihe:has(+#geo-lauf)"],
     ["Kosten", ".dispo-plan>.geld-banner:not(.reihe)"], ["Frage an Josan", ".dispo-plan>.card.ja"]]],
   [`.content>${S}+${S},.content>${S}+.iu-ort+${S}`, [
     ["Alarme", `.content>${S} .sec:has([data-anker="statistiker-alarme"])`], ["Baustellen-Pilotage", `.content>${S} .sec:has([data-baustelle])`], ["Hinweise", `.content>${S}+.iu-ort+${S}>.sec>.sec-b>.st-period~.hint`]]],

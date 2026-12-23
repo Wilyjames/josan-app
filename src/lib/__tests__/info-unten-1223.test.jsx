@@ -15,7 +15,8 @@ it("éteinte, css:neu_unten_1221 rend exactement sa feuille ; allumées toutes l
   karte({ "css:neu_unten_1221": "an", [INFO_UNTEN]: "an" }); const h = renderToStaticMarkup(neuUntenStil()); expect(h).toContain("data-neu-unten"); expect(h).toContain("data-info-unten");
 });
 it("la feuille ne cache rien d'autre que sa propre ligne, n'agit pas à l'impression, ne touche ni menu ni barre", () => {
-  const css = infoUntenCss(); expect(css.match(/display:none/g)).toHaveLength(1); expect(css).toContain(".iu-ort{display:none}");
+  const css = infoUntenCss(); expect(css.match(/display:none/g)).toHaveLength(2); expect(css).toContain(".iu-ort{display:none}");
   expect(css.match(/@media/g).length).toBe(css.match(/@media screen and \(min-width:(1024|768)px\)/g).length); expect(css).not.toMatch(/\.side|\.mobbar|\.zentrale|!important/);
 });
+it("le Planungsassistent reste au-dessus du tableau : fermé en une ligne, son tiroir l'ouvre ; aucun ordre ne le déplace", () => { const css = infoUntenCss(); expect(css).toContain(".pa2-koerper:not(.pa2-auf)"); expect(css).not.toMatch(/\.pa2\{order/); });
 it("un mode en cours, une saisie ouverte et « Plan senden » restent en haut", () => { expect(infoUntenCss()).toContain('.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"])'); expect(ORTE).toHaveLength(2); });
