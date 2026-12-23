@@ -10,3 +10,6 @@
 .zn-mehr>div{display:flex;flex-direction:column;gap:.5rem;min-width:0;padding-top:.25rem}
 @container zn (min-width:64rem){.zn-zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:start}}
 @container zn (max-width:63.99rem){.zn-zwei{display:contents}}
+/* Le bouton « Bisherige Ansicht » (la ville d'hier, einstieg/Direkt.jsx) passe sous l'écran : la première chose utile vient avant. Rien n'est retiré. */
+.ps1215-tor:has(>.zn[data-schirm=mein]){display:flex;flex-direction:column}
+.ps1215-tor:has(>.zn[data-schirm=mein])>[data-anker="planspiel-1215.fassung"]{order:9;margin:1rem 0 0!important}
