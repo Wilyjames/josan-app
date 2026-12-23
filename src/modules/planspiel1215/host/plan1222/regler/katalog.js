@@ -214,7 +214,7 @@ function ablaufRegler(k) {
       grenzen: { min: 0, max, schritt: 1, einheit: null, einheitText: "", optionen: stufenOptionen(max || 0, { von: 0 }) },
       heute: !Number.isInteger(a.stufe) ? nicht("Selbstständigkeit der Abläufe") : gelesen(a.stufe, STUFEN_TEXT[a.stufe], a.eigen && a.eigen.quelle === "eigen" ? her("leitung") : her("bereich")),
       empfohlen: Number.isInteger(a.stufe) && max > a.stufe && g.id !== "projekte" ? { wert: max, text: STUFEN_TEXT[max], warum: max === 4 ? VIER.warum : "Mehr geht hier nicht: ein Schritt braucht dich." } : null,
-      wirktAuf: BEREICH_ORT[b] || [], orte: [`abl.${a.id}`], bereich: g.id, ...(lohn ? { fest: { satz: TEXT.lohn } } : {}) }));
+      wirktAuf: BEREICH_ORT[b] || [], orte: [`abl.${a.id}`], bereich: g.id, ...(a.eigen && a.eigen.quelle === "kette" ? { ausKette: a.eigen.stufe } : {}), ...(lohn ? { fest: { satz: TEXT.lohn } } : {}) }));
   }
   return aus;
 }
