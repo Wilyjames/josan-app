@@ -99,9 +99,9 @@ Aucune valeur malade (NaN, Infinity) dans ces cinq mondes.
 | `betr.Z_betr` (va à la page) | prix du carburant (`bauer/betr.js:144-148`) | tous | C2-KONZEPT-RESTE |
 | `kern.Z_kern` (va à la page) | `/tarif/preis` (`bauer/kern.js:35`), `/welt/betten/unterkuenfte/#/kostenMonat` (par `weltLesen`, l.17) | tous | C2-SIM-KERN |
 | `haeuser.D1`, `rest.D2` (page) ; BAU, DINGE, FAELLE, RESS, SJE, APPS | « Vorschlag … € » des demandes de plein | qm, teamleiter, lohn, kraftstoff | **À trancher** : ces profils lisent déjà ces demandes |
-| `appstand.APPSTAND`, `eingang.EIN` | prix du carburant, prix du matériel, loyer | tous (appstand, wirtschaft) | C2-PLAN-QUELLEN |
-| `wochenwelt.WO`, `wochenpruefung.SCHWACH` | loyer | selon le profil | propriétaire du module |
-| `wirtschaft.WIRT`, `motoren2.MOTTEIL2` | `vertrag.verbraucht` rendu sans contrôle du droit (`host/wirtschaftModell1222.js:64-65`) | tous (appstand, wirtschaft) | C2-PLAN-MOTOR |
+| `appstand.APPSTAND`, `eingang.EIN` | prix du carburant, prix du matériel, loyer | tous | C2-PLAN-QUELLEN |
+| `wochenwelt.WO`, `wochenpruefung.SCHWACH` | loyer | tous | propriétaire du module |
+| `wirtschaft.WIRT`, `motoren2.MOTTEIL2` | `vertrag.verbraucht` rendu sans contrôle du droit (`host/wirtschaftModell1222.js:64-65`) | tous | C2-PLAN-MOTOR |
 | `quellen.Q`, `einst_katalog.RQ`, `graph.APP` | prix des positions LV ; loyer pour `unterkunft` | projektmanager, statistiker, unterkunft | C2-PLAN-QUELLEN |
 | `profilstand.SJE` | `betrag` des trajets | fahrgemeinschaft, fuhrpark | C2-PLAN-PROFILE |
 
