@@ -36,12 +36,12 @@
 //  sont STABLES et se composent du jour et du Kasten quand il en faut un,
 //  pour qu'une recette puisse viser une carte precise.
 // ============================================================
-import { useRef, useState } from "react"; import { useNachDemZeichnen } from "../../../lib/nachDemZeichnen.js";
+import { useMemo, useRef, useState } from "react"; import { useNachDemZeichnen } from "../../../lib/nachDemZeichnen.js";
 import { tapSperre } from "../tapSperre.js";   // Revue M1 11.11 : double tap = une seule écriture
 import { tt } from "../../../i18n.js"; import { useSinnMelden, planungHerkunft, planungKonstate } from "../../zwillingZustand/assistenten.js";
 import { kandidatErklaerung, erklaerungSumme, gewichtsUebersicht, RICHTUNG } from "../../../lib/planungsErklaerung.js";
 import { VORSCHLAG_ART, HINDERNIS } from "../../../lib/planungsVorschlaege.js";
-import { sperrText } from "../logic.js";
+import { sperrText } from "../logic.js"; import { useTagUrteile } from "../../planenSmart/planung/useTagUrteile.js"; import { KandidatMachbar, KommtNicht } from "../../planenSmart/planung/Machbar.jsx";   // S6-PLANEN (josan:zwilling_eins_1223)
 import { funktionsKuerzel, funktionsCode } from "../../../lib/funktionen.js"; import { r36An } from "../../zwillingRegler/r36/schalter.js"; import WirkungsRang from "../../zwillingRegler/r36/WirkungsRang.jsx"; import LehrenNebenan from "../../zwillingRegler/r36/LehrenNebenan.jsx"; import { q3An } from "../../zwillingRegler/q3/schalter.js"; import { Q3_TAB_CSS } from "../../zwillingRegler/q3/stil.js";   // Z1 raccordement 3 (13.12) : onglet « Wirkung », clé zwilling:raccord_36_1213 (AUS : rien) · Q3 (13.12) : LehrenNebenan — le Planungsassistent lit les leçons d'Erfahrung (même clé, AUS : rien) · Q3 (13.12) : onglet actif lisible en sombre (clé zwilling:q3_konzept_1213, AUS : rien)
 
 const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
@@ -127,6 +127,7 @@ function GrundZeile({ g, anker }) {
   );
 }
 
+const LEERE_LISTE = [];
 export default function AssistentPanel({
   // Le jour et le chantier — l'en-tete du panneau.
   tag = 0, baustelle = "", kunde = "", datumLabel = "",
@@ -142,7 +143,7 @@ export default function AssistentPanel({
   datumFormat = null,
   // Ce que l'appelant a DEJA calcule. Rien n'est recalcule ici : deux
   // calculs d'un meme fait sont deux endroits ou il peut diverger.
-  vorschlaege = [], kandidaten = [], gesperrt = null, nachgereiht = null,
+  vorschlaege: alleVorschlaege = LEERE_LISTE, kandidaten = LEERE_LISTE, gesperrt = null, nachgereiht = null,
   // De quoi expliquer un candidat — le contexte de l'assistant et les
   // options du score, tels que `befundFor` les a formes.
   ctx = {}, erklaerungOpt = {}, gewichte = null,
@@ -192,7 +193,8 @@ export default function AssistentPanel({
   //  n ont pas repondu, l onglet paraît et il le DIT.
   // ------------------------------------------------------------
   bedarf: bedarfQuelle = null,
-}) { const bedarf = useNachDemZeichnen(bedarfQuelle); useSinnMelden(planungHerkunft({ datum: erklaerungOpt && erklaerungOpt.datum, baustelle, kunde }) || "planung_ohne_tag", planungKonstate, { vorschlaege, datum: erklaerungOpt && erklaerungOpt.datum, baustelle, kunde, nurLesen });   /* Z1 ligne 8 (zwilling:alle_sinne_1213, AUS : rien n'est bâti) : les manques du Planungsassistent → file du Zwilling */   // R3.4 : une FONCTION (le Wochenplan) se calcule après le premier dessin ; d'ici là `rechnet`
+  machbar = null,   // S6-PLANEN : { week, posten, matrix } quand josan:zwilling_eins_1223 est AN ; null : la liste d'hier
+}) { const bedarf = useNachDemZeichnen(bedarfQuelle); useSinnMelden(planungHerkunft({ datum: erklaerungOpt && erklaerungOpt.datum, baustelle, kunde }) || "planung_ohne_tag", planungKonstate, { vorschlaege: alleVorschlaege, datum: erklaerungOpt && erklaerungOpt.datum, baustelle, kunde, nurLesen });   /* Z1 ligne 8 (zwilling:alle_sinne_1213, AUS : rien n'est bâti) : les manques du Planungsassistent → file du Zwilling */   // R3.4 : une FONCTION (le Wochenplan) se calcule après le premier dessin ; d'ici là `rechnet`
   const [offen, setOffen] = useState(offenStart);        // le candidat deplie
   const [sektion, setSektion] = useState(sektionStart);
   const breite = fensterBreite();
@@ -237,6 +239,11 @@ export default function AssistentPanel({
   // Les AVERTISSEMENTS restent : ils disent ce qui manque, et un manque ne
   // se filtre pas.
   const filterCode = funktion ? funktionsCode(funktion) : null;
+  // S6-PLANEN : le juge du Planspiel sur les mêmes candidats. Qui ne peut pas venir (véhicule, trajet, lit) n'est plus proposé, et sa raison se lit.
+  const zuPruefen = useMemo(() => (machbar ? [...kandidaten, ...alleVorschlaege.flatMap((v) => (v.daten && v.daten.namen) || [])] : []), [machbar, kandidaten, alleVorschlaege]);
+  const mach = useTagUrteile(machbar, zuPruefen), kommtNicht = (n) => { const u = mach.urteil(n); return !!u && u.stand === "nicht_moeglich"; };
+  const vorschlaege = !mach.an ? alleVorschlaege : alleVorschlaege.filter((v) => v.art === VORSCHLAG_ART.WARNUNG || !((v.daten && v.daten.namen) || []).some((n) => kommtNicht(n) && mach.urteil(n).hindernis !== "personal"));
+  const kandidatenDa = mach.an ? kandidaten.filter((n) => !kommtNicht(n)) : kandidaten;
   const gezeigteVorschlaege = !filterCode ? vorschlaege : vorschlaege.filter((v) => {
     if (v.art === VORSCHLAG_ART.WARNUNG) return true;
     const c = v.daten && v.daten.funktion ? funktionsCode(v.daten.funktion) : null;
@@ -292,12 +299,12 @@ export default function AssistentPanel({
       {/* ---------- LES TROIS SECTIONS ---------- */}
       {q3An() ? <style data-anker="q3-tab-stil">{Q3_TAB_CSS}</style> : null}<div className="w4a-seg seg" data-anker="w4-assistent-sektionen" role="tablist">
         {[["vorschlaege", "Vorschläge", gezeigteVorschlaege.length],
-          ["kandidaten", "Kandidaten", kandidaten.length],
+          ["kandidaten", "Kandidaten", kandidatenDa.length],
           ["warum", "Warum", null],
           // S2 : l onglet n existe QUE si la prevision a ete passee. Son
           // compte est le nombre de lignes, et `null` quand les sources n ont
           // pas repondu — jamais un zero qui dirait « aucun besoin ».
-          ...(bedarf ? [["bedarf", "Bedarf", bedarf.rechnet ? "…" : Array.isArray(bedarf.zeilen) ? bedarf.zeilen.length : null]] : []), ...(r36An() ? [["wirkung", "Wirkung", kandidaten.length]] : []),
+          ...(bedarf ? [["bedarf", "Bedarf", bedarf.rechnet ? "…" : Array.isArray(bedarf.zeilen) ? bedarf.zeilen.length : null]] : []), ...(r36An() ? [["wirkung", "Wirkung", kandidatenDa.length]] : []),
         ].map(([id, wort, n]) => (
             <button key={id} type="button" role="tab" aria-selected={sektion === id}
               className={"chip-pick" + (sektion === id ? " on" : "")}
@@ -430,17 +437,18 @@ export default function AssistentPanel({
             </div>
           )}
 
-          {!kandidaten.length && (
+          {!kandidatenDa.length && (
             <div className="empty" data-anker="w4-kandidaten-leer">
               <div className="empty-grund">
-                {gesperrtePersonen.length
+                {kandidaten.length ? tt("Wer frei ist, kann nicht kommen. Die Gründe stehen unten.") : gesperrtePersonen.length
                   ? tt("Niemand frei — alle sind von der Planungs-Tür gesperrt, die Gründe stehen oben.")
                   : tt("Niemand frei an diesem Tag.")}
               </div>
             </div>
           )}
 
-          {kandidaten.map((n) => {
+          {mach.an ? <p className={"ps-satz" + (mach.gelesen === false ? " ps-offen" : "")} role="status" data-anker="w4-machbar">{mach.laeuft ? tt("Josan prüft Zeiten, Fahrzeug, Fahrt und Bett …") : mach.gelesen ? tt("Fahrzeug, Fahrt und Bett sind geprüft.") : tt("Fahrzeug, Fahrt und Bett sind noch nicht gelesen.")}</p> : null}
+          {kandidatenDa.map((n) => {
             const auf = offen === n;
             const gruende = auf ? erklaerungVon(n, []) : null;
             const verdikt = typeof pruefe === "function" ? (pruefe(n) || {}) : null;
@@ -469,6 +477,7 @@ export default function AssistentPanel({
                       ＋ {tt("einplanen")}</button>
                   )}
                 </div>
+                <KandidatMachbar urteil={mach.urteil(n)} />
                 {auf && gruende && (
                   <div className="w4a-gruende" data-anker={`w4-kandidat-gruende-${n}`}>
                     <div className="w4a-gruende-kopf">
@@ -483,6 +492,7 @@ export default function AssistentPanel({
               </div>
             );
           })}
+          {mach.an ? <KommtNicht namen={kandidaten.filter(kommtNicht)} urteil={mach.urteil} /> : null}
         </div>
       )}
 
@@ -521,7 +531,7 @@ export default function AssistentPanel({
           cote de la capacite et N EST PAS soustrait du deficit : combler un
           trou avec des gens qu on n a pas appeles serait une promesse.
           ============================================================ */}
-      {sektion === "wirkung" && r36An() ? <><WirkungsRang kandidaten={kandidaten} ctx={ctx} adresse={(erklaerungOpt && erklaerungOpt.adresse) || ""} baustelle={baustelle} onEinplanen={onEinplanen} pruefe={pruefe} nurLesen={lesen} /><LehrenNebenan ort="planungsassistent" baustelle={baustelle} kunde={kunde} funktion={funktion} /></> : null}{sektion === "bedarf" && bedarf && (
+      {sektion === "wirkung" && r36An() ? <><WirkungsRang kandidaten={kandidatenDa} ctx={ctx} adresse={(erklaerungOpt && erklaerungOpt.adresse) || ""} baustelle={baustelle} onEinplanen={onEinplanen} pruefe={pruefe} nurLesen={lesen} /><LehrenNebenan ort="planungsassistent" baustelle={baustelle} kunde={kunde} funktion={funktion} /></> : null}{sektion === "bedarf" && bedarf && (
         <div className="w4a-liste" data-anker="vorschau.bedarf">
           {bedarf.rechnet ? <div className="empty" data-anker="vorschau.bedarf.rechnet" aria-busy="true">{tt("Bedarf wird berechnet…")}</div> : !Array.isArray(bedarf.zeilen)
             ? (
