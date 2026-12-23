@@ -1,10 +1,10 @@
 # SRV2-SCHNELL : le serveur plus rapide, même réponse
 
-**En une phrase : neuf migrations sans clé, toutes prêtes, réponses égales, rien de posé. Avec 8 personnes qui ouvrent l'app ensemble sur le banc, le pire appel passe de 5 340 à 934 ms. Le but « 95 % sous 300 ms » n'est pas encore atteint : 619 ms sous cette charge.**
+**En une phrase : dix migrations sans clé, toutes prêtes, réponses égales, rien de posé. Avec 8 personnes qui ouvrent l'app ensemble sur le banc, le pire appel passe de 6 836 à 784 ms. Le but « 95 % sous 300 ms » n'est pas encore atteint : 430 ms sous cette charge.**
 
 Branche `c4/app-srv-schnell-1223`, base c8df5beecde (tête H96c).
-- **PRÊT, tout, à prendre @ `4b96144a4de`.** Pour les lots 1 à 5 seuls : `72c7dfa52be`.
-- Ordre de pose : 620000, 621000, 622000, 623000, 624000, 625000, 626000, 628000, 629000.
+- **PRÊT, tout, à prendre @ `04ab531b4f7`.** Pour les lots 1 à 5 seuls : `72c7dfa52be`.
+- Ordre de pose : 620000, 621000, 622000, 623000, 624000, 625000, 626000, 628000, 629000, 630000.
  Aucun fichier de l'app, seulement `supabase/`, des bancs et des outils.
 Mesures : PostgreSQL 17.6 local (la version de la production), monde inventé, clés de la production. **La production n'a pas été mesurée.**
 
@@ -37,7 +37,7 @@ Mesures : PostgreSQL 17.6 local (la version de la production), monde inventé, c
 
 `zwilling_fakten_lesen` : 13,6 → 6,5, mais les deux bases n'avaient pas les mêmes faits ; à prendre comme un ordre de grandeur. L'égalité, elle, est prouvée au banc.
 
-**Sous charge, lots 1 à 5** (8 personnes, 10 connexions, 15 s) : 107 ouvertures au lieu de 35. Essai refait avec les neuf migrations : voir plus bas.
+**Sous charge, lots 1 à 5** (8 personnes, 10 connexions, 15 s) : 107 ouvertures au lieu de 35. Essai refait avec les dix migrations : voir plus bas.
 | | Médiane | 95 % | Pire |
 |---|---|---|---|
 | Tous les appels, avant | 352 | 2 188 | 6 064 |
@@ -67,6 +67,7 @@ Mesures : PostgreSQL 17.6 local (la version de la production), monde inventé, c
 | 20261223626000 | Six petites fonctions du pilote gardent leur plan | `netz_automatik_heute` : 151 → 87 |
 | 20261223628000 | Les profils d'un dossier : chaque dossier calculé une fois au lieu de deux. **La règle « qui voit une étape Lohn » est reprise mot pour mot** | `netz_dossier_profil_lesen`, 265 dossiers inventés : 1 407 → 347 |
 | 20261223629000 | Les rôles d'un compte lus une fois par question, dans `planspiel_fassung_platz` seule (signalé par Z5-SERVER). Aucun droit changé | `planspiel_fassung_platz` : 330 → 2,5 |
+| 20261223630000 | La liste des tâches est décodée une fois par requête, au lieu d'une fois par Ablauf (53) | `zwilling_regler_lesen` : 216 → 43 |
 
 - Égalité au banc, Berlin et UTC : verdicts sur les Abläufe du catalogue, y compris quand la même instruction change une classe, un modèle, le réglage ou la carte des clés ; dossiers étranges compris. En plus, 3 578 verdicts égaux sur PostgreSQL 17.6.
 - **Ordre des retours, important :** le retour de 625000 AVANT celui de 20261222125200. Dans l'autre ordre, le verdict de protection tombe en erreur.
@@ -74,16 +75,17 @@ Mesures : PostgreSQL 17.6 local (la version de la production), monde inventé, c
 
 **Tests des lots 6 à 8**
 - Voisins à Berlin : une série de 88 fichiers (951 tests, 27 rouges), puis 50 fichiers (687 tests, 6 rouges). Comparé à la base : deux rouges venaient de moi, corrigés et verts. Les autres rouges et fichiers qui ne se chargent pas sont aussi en échec sur la base.
+- 630000 : 18 fichiers voisins (147 tests, 105 verts, 38 sautés, 4 rouges) ; les rouges sont pareils sur la base.
 - Un cinquième banc existant changé : `netz-schutz-wort-1222` ⑥ joue d'abord mon retour (vert, 7 sur 7).
 - Pas joués : la suite entière, l'app montée, la préproduction.
 
-**Essai de charge refait avec les neuf migrations** (8 personnes, 15 s ; monde plus lourd qu'au premier essai, 265 dossiers ajoutés) : 100 ouvertures au lieu de 39.
+**Essai de charge refait avec les dix migrations** (8 personnes, 20 s ; monde plus lourd qu'au premier essai, 265 dossiers ajoutés) : 164 ouvertures au lieu de 50.
 | Tous les appels | Médiane | 95 % | Pire |
 |---|---|---|---|
-| Avant | 440 | 1 987 | 5 340 |
-| Après | 227 | 619 | 934 |
+| Avant | 390 | 2 114 | 6 836 |
+| Après | 215 | 430 | 784 |
 
-Sous 300 ms à 95 % : `plan_wochen_lesen` (4 semaines) 262, `kv_tabellen_lesen` 280 ; `kv_zeilen_lesen` juste au-dessus, 302. Le plus lent : `zwilling_regler_lesen`, 920.
+Sous 300 ms à 95 % : `plan_wochen_lesen` (4 semaines) 219, `kv_tabellen_lesen` 249, `kv_zeilen_lesen` 251, `app_state` 299. Encore au-dessus : chat 504, documents 489, journal 471, `zwilling_autonomie_lesen` 433.
 
 ## Reste
 `netz_zwilling_verlauf` reste le plus lent (662 ms au banc, une personne seule). Suite dans `inventaire/SRV2-SCHNELL.md`.
