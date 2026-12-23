@@ -9,7 +9,7 @@ import { wirtschaftAn } from '../../../planspiel1215/host/wirtschaft1222.js'
 import { villePrognoseAn } from '../../../planspiel1215/host/plan1222/ville-prognose/schalter.js'
 import { villePassationAn } from '../../../planspiel1215/host/plan1222/ville-passation/schalter.js'
 import { schritteRaum, eilRaum, geldRaum, wirkungRaum, eingetroffenRaum, versprochenRaum, zusammen } from '../form/raeumePlus.js'
-const WOCHEN = 8
+const WOCHEN = 8, LEITUNG = new Set(['chefin', 'master'])   // nur für den Satz im leeren Raum ; was gelesen wird, entscheidet der Server
 const leseOder = async (f) => { try { return (await f()) ?? null } catch (e) { console.warn('[planspiel-fassung] raeumePlus', String((e && e.message) || e).slice(0, 120)); return null } }
 
 export const teil = {
@@ -45,10 +45,10 @@ async function prognose(K, journal, baustellen) {
     import('../../../planspiel1215/host/plan1222/ville-prognose/rueckblick.js'), import('../../../planspiel1215/host/plan1222/ville-prognose/promise.js'), import('../../../../lib/verlaufTabelle.js')])
   const r = await leseOder(() => prognoseLesen({ _q: K.Q })), T = Math.floor(K.jetzt / 60000); let bilanz = null, versprechen = null
   if (r && r.weeks) { const F = schichtenLesen(r); bilanz = R.bilanz(F, R.geschlosseneWochen(F, T).slice(0, WOCHEN), T); versprechen = versprechenAus(journal, F, T) }
-  return zusammen(eingetroffenRaum({ bilanz, baustellen }), versprochenRaum({ versprechen, tage: LIVE_TAGE }))
+  return zusammen(eingetroffenRaum({ bilanz, baustellen }), versprochenRaum({ versprechen, tage: LIVE_TAGE, teil: !LEITUNG.has(K.profil) }))
 }
 async function passation(K, da, journal, baustellen, PLUS) {
   const [{ faelleAus }, { eilige }, { DROLE_LABEL }] = await Promise.all([import('../../../planspiel1215/host/plan1222/ville-passation/wirkung.js'), import('../../../planspiel1215/host/plan1222/ville-passation/traeger.js'), import('../../../../lib/roles.js')]), S = da('STUNDE')
   PLUS.chefin = eilRaum({ matrix: K.Q.regler && K.Q.regler.matrix, ketten: K.Q.dossiers && K.Q.dossiers.ketten, eilige, wort: (p) => DROLE_LABEL[p] || p })
-  return schritteRaum({ faelle: faelleAus(journal, { schichten: S && S.schichten, heute: K.heute }), baustellen })
+  return schritteRaum({ faelle: faelleAus(journal, { schichten: S && S.schichten, heute: K.heute }), baustellen, teil: !LEITUNG.has(K.profil) })
 }
