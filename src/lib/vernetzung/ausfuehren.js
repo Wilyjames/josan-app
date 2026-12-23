@@ -29,6 +29,9 @@ export const AUFTRAG_PORTEN = Object.freeze({
   lesen: (a = {}) => (sicherNichtBuero() ? Promise.resolve({ fehler: true, code: "FREIGABE" }) : rpc("zwilling_auftraege_lesen", a)),
   bekannt: (a) => (sicherNichtBuero() ? Promise.resolve([]) : rpc("zwilling_auftraege_schluessel_lesen", a)),   // 23.12. : quels ordres existent déjà, en une fois (lauf.js)
   ja: (a) => rpc("zwilling_auftrag_ja", a),
+  gesehen: (a) => (sicherNichtBuero() ? Promise.resolve({ fehler: true, code: "FREIGABE" }) : rpc("zwilling_auftraege_gesehen", a)),   // C2-BLOCKADEN 23.12. (pflege1223.js) : appelées seulement clé AN
+  vorschlagJa: (a) => rpc("zwilling_auftrag_vorschlag_ja", a),
+  fehlerKlaeren: (a) => rpc("zwilling_auftrag_fehler_klaeren", a),
   nein: (a) => rpc("zwilling_auftrag_nein", a),
   erledigt: (a) => rpc("zwilling_auftrag_erledigt", a),
   rueckgaengig: (a) => rpc("zwilling_auftrag_rueckgaengig", a),
@@ -122,6 +125,19 @@ async function jaFaellt(auftrag, entwurf, porten, { stufe, deckel, grund }) {
     gespeichert = Boolean(e && !e.fehler);
   }
   return { lief: true, stufe, effekt: EFFEKT[stufe], auftrag, deckel, grund, veraltet: { text: JA_VERALTET_TEXT, gespeichert } };
+}
+/** C2-BLOCKADEN 23.12. (clé zwilling:vorschlag_ja_1223) : une personne prend un Vorschlag ; le serveur le rend « faellig », puis le geste s'exécute. */
+export async function vorschlagAnnehmen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
+  if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  const r = await porten.vorschlagJa({ p_id: auftrag && auftrag.id });
+  return !r || r.fehler ? { lief: false, grund: "server", code: r ? r.code : "" } : auftragAusfuehren(r, ctx, porten);
+}
+/** Un ordre en erreur : « noch_einmal » l'exécute de nouveau, « verwerfen » le ferme. */
+export async function fehlerKlaeren(auftrag, wie, ctx = {}, porten = AUFTRAG_PORTEN) {
+  if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
+  const r = await porten.fehlerKlaeren({ p_id: auftrag && auftrag.id, p_wie: wie });
+  if (!r || r.fehler) return { lief: false, grund: "server", code: r ? r.code : "" };
+  return wie === "noch_einmal" ? auftragAusfuehren(r, ctx, porten) : { lief: true, status: r.status };
 }
 /** « Nein » / Einspruch / verwerfen (selon l'état, jugé au serveur). Aucune écriture métier. */
 export async function neinSagen(auftrag, grund = "", porten = AUFTRAG_PORTEN) {

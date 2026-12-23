@@ -14,7 +14,7 @@ import { stufeHandeln, AUFTRAG_PORTEN } from "./ausfuehren.js";
 import { stufeFuer } from "./stufe.js";
 import { ABLAUF_DOMAENE } from "./domaenen.gen.js";
 import { autopilotStufe, AUTOPILOT_DOMAENEN } from "../autopilot/autopilot.js";
-import { DOMAENE as WIRKUNG_DOMAENE } from "./wirkung/index.js";
+import { DOMAENE as WIRKUNG_DOMAENE } from "./wirkung/index.js"; import { gesehenMelden } from "./pflege1223.js";   // C2-BLOCKADEN 23.12. (AUS : rien)
 
 export const WIRKUNG_DOMAENEN = Object.freeze(["verw", "plan", "terrain", "ln", "projekte", "res", "komm", "netz", "geld", "notation", "lohn"]);   // LOT 54 (18.12) : + lohn, sous sa propre clé (AUS : comme avant)
 export const wirkungSchalter = (domaene) => `vernetzung:wirkung_${domaene}_1217`;
@@ -118,6 +118,7 @@ export function vernetzungLauf(porten = AUFTRAG_PORTEN) {
       const k = r.lief ? r.effekt : `nicht:${r.grund}`;
       out.ergebnisse[k] = (out.ergebnisse[k] || 0) + 1;
     }
+    await gesehenMelden(alle.map((x) => x.schluessel), porten);
     return out;
   })();
   return laeuft.finally(() => { laeuft = null; fertigAm = Date.now(); });
