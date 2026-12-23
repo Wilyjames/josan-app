@@ -8,6 +8,7 @@ import { handPlan, handAusfuehren, handZurueck } from "../../../planspiel1215/ho
 import { frage, frageHostSetzen, _frageZuruecksetzen } from "../../../../lib/frage.js";
 import { falscheWelt } from "../../../planspiel1215/host/plan1222/hand/__tests__/_falsch.js";
 import { planSenden } from "../../../planspiel1215/host/plan1222/hand/handgriffe/plan.js";
+import { planSendenLage } from "../../../einsatzsteuerung/planSenden.js";
 
 const M = (mehr = {}) => ({ kanal: "josan-planspiel", v: 1, art: "uebernehmen", ruf: "r1", titel: "Weg A", grund: "Erster Weg", schichten: [], ...mehr });
 /** Une semaine inventée : cells[bloc][tag] = [[personne, fonction], …] ; lage la relit comme l'app. */
@@ -128,12 +129,26 @@ describe("Vom Weg zum Schritt", () => {
 });
 
 describe("Vor und nach dem Ja", () => {
-  it("« Plan senden » nennt vor dem Ja auch die Person, die der Schritt davor einplant", async () => {
-    const x = falscheWelt(), w = { weekTag: "KW52" }, p = { davor: [{ art: "plan.ersatz", werte: { ...w, ersatz: "Berta Muster", abwesender: "Anton Beispiel" } }, { art: "plan.besetzen", werte: { ...w, name: "Clara Probe" } }, { art: "plan.besetzen", werte: { weekTag: "KW51", name: "Dora Fern" } }] };
-    expect(planSenden.betroffen(w, { offen: 1, namen: "Clara Probe" }, p)).toEqual(["Clara Probe", "Berta Muster"]); expect(planSenden.satz(w, { offen: 1, namen: "Clara Probe" }, p)).toContain("geht an 2 Personen");
-    expect(planSenden.satz(w, { offen: 0, namen: "" }, { davor: p.davor.slice(0, 1) })).toContain("geht an 1 Person."); expect(planSenden.satz(w, { offen: 0, namen: "" }, {})).toContain("Danach geht der neue Plan"); expect(planSenden.satz(w, null, p)).toContain("nicht gelesen Personen");
-    const plan = await handPlan([{ id: "a", art: "plan.ersatz", werte: { ...w, block: 0, tag: 1, pi: 0, abwesender: "Anton Beispiel", ersatz: "Berta Muster", ersatzMaId: "m2" } }, { id: "b", art: "plan.senden", werte: w }], { porten: x.p });
-    expect(plan.schritte[1].betroffen).toContain("Berta Muster");
+  it("« Plan senden » nennt genau die, die die App danach fragt : Rechnung der App auf der Woche NACH den Schritten davor", async () => {
+    const zelle = (g) => ({ gemeldet: g, abgerechnet: "", maId: "", funktion: "150" }), leer = () => ({ gemeldet: "", abgerechnet: "", funktion: "" }), zeile = (z) => ({ perDay: Array.from({ length: 7 }, (_, d) => (z[d] === undefined ? leer() : zelle(z[d]))) });
+    const block = (pers) => ({ titles: Array(7).fill("Halle"), days: Array.from({ length: 7 }, () => ({ start: "08:00", ende: "16:00" })), pers }), w = { weekTag: "KW52" }, MA = ["Anton Beispiel", "Berta Muster", "Clara Probe"].map((name, i) => ({ id: `m${i + 1}`, name }));
+    const lesen = async (blocks, davor) => { const x = falscheWelt(), vorher = JSON.stringify(blocks); Object.assign(x.fenster, { weeks: [{ tag: "KW52", monday: new Date(2026, 11, 21), blocks }], stammdaten: { mitarbeiter: MA } }); x.p.senden = async () => ({ lage: planSendenLage }); const q = { ...x.p, davor }, l = await planSenden.lesen(w, q), an = await planSenden.vorschau(w, l, q); expect(JSON.stringify(blocks)).toBe(vorher); expect(await planSenden.lesen(w, x.p)).toEqual(l); const namen = planSenden.betroffen(w, l, q, an); expect(planSenden.satz(w, l, q, an)).toContain(`geht an ${namen.length} Person`); return { offen: namen.length, namen: namen.join(", ") }; };
+    const E = (tag, name, statt, pi = 0) => (statt ? { art: "plan.ersatz", werte: { ...w, block: 0, tag, pi, abwesender: statt, ersatz: name, ersatzMaId: "m2" } } : { art: "plan.besetzen", werte: { ...w, block: 0, tag, pi, name, maId: "m2" } });
+    // Ein Platz ist frei, eine andere Person wartet schon : beide bekommen den Plan.
+    const frei = [block([zeile({ 3: "" }), zeile({ 4: "Anton Beispiel" })])];
+    expect(await lesen(frei, [])).toEqual({ offen: 1, namen: "Anton Beispiel" }); expect(await lesen(frei, [E(3, "Berta Muster")])).toEqual({ offen: 2, namen: "Anton Beispiel, Berta Muster" });
+    // Eine Person wird in allen ihren Schichten ersetzt : sie bekommt nichts mehr, nur die neue. Behält sie eine Schicht, bekommt sie den Plan weiter.
+    const zwei = () => [block([zeile({ 3: "Anton Beispiel", 5: "Anton Beispiel" })])], beide = [E(3, "Berta Muster", "Anton Beispiel"), E(5, "Berta Muster", "Anton Beispiel")];
+    expect(await lesen(zwei(), beide)).toEqual({ offen: 1, namen: "Berta Muster" }); expect(await lesen(zwei(), beide.slice(0, 1))).toEqual({ offen: 2, namen: "Anton Beispiel, Berta Muster" });
+    // Schon eingetragen (die Schritte davor sind gemacht) : dieselbe Antwort, nichts doppelt. Eine andere Woche zählt nicht.
+    expect(await lesen([block([zeile({ 3: "Berta Muster" })])], [E(3, "berta muster")])).toEqual({ offen: 1, namen: "Berta Muster" }); expect(await lesen(frei, [{ art: "plan.besetzen", werte: { weekTag: "KW51", block: 0, tag: 3, pi: 0, name: "Clara Probe" } }])).toEqual({ offen: 1, namen: "Anton Beispiel" });
+  });
+  it("das Ja gilt für diese Liste : der Blick nach vorn macht den Stand nicht « geändert », alle Schritte laufen ; auch wenn einer weggelassen wird", async () => {
+    const zelle = (g) => ({ gemeldet: g, abgerechnet: "", maId: "", funktion: "150" }), w = { weekTag: "KW52" }, akt = [{ id: "a", art: "plan.ersatz", werte: { ...w, block: 0, tag: 1, pi: 0, abwesender: "Anton Beispiel", ersatz: "Berta Muster", ersatzMaId: "m2" } }, { id: "b", art: "plan.senden", werte: w }];
+    const neu = () => { const x = falscheWelt(), s = x.p.senden; Object.assign(x.fenster.week, { blocks: [{ titles: Array(7).fill("Halle"), days: Array.from({ length: 7 }, () => ({})), pers: [{ perDay: Array.from({ length: 7 }, (_, d) => zelle(d === 1 ? "Anton Beispiel" : "")) }] }] }); x.p.senden = async () => ({ ...(await s()), lage: planSendenLage }); return x; };
+    const x = neu(), plan = await handPlan(akt, { porten: x.p }); expect(plan.schritte[1]).toMatchObject({ stand: "bereit", betroffen: ["Berta Muster"], lage: { offen: 1, namen: "Anton Beispiel" }, satz: expect.stringContaining("geht an 1 Person.") });
+    const erg = await handAusfuehren(plan, { ja: true, porten: x.p }); expect(erg.schritte.map((s) => [s.art, s.stand, s.grund])).not.toContainEqual(["plan.senden", "veraltet", "Der Stand hat sich gerade geändert."]); expect(erg.schritte[0].stand).toBe("erledigt"); expect(x.namen()).toContain("senden");
+    const y = neu(), p2 = await handPlan(akt, { porten: y.p }), ohne = await handAusfuehren(p2, { ja: true, ohne: ["a"], porten: y.p }); expect(ohne.schritte[0].stand).toBe("ausgelassen"); expect(y.namen()).toContain("senden");
   });
   it("wer diese Schicht schon abgelehnt hat, wird im Satz genannt", async () => {
     const x = falscheWelt(), alt = x.p.einplanen; x.p.einplanen = async () => ({ ...(await alt()), hatAbgelehnt: async (w, o, name) => (name === "Berta Muster" ? { am: "2026-12-21", grund: "Termin." } : null) });
