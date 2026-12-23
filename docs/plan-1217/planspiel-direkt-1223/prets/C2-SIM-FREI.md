@@ -195,11 +195,11 @@ Demande de COORD2. Page : `selbst-waehlen.js` (nouveau), question « person » d
 Page : dernier lot 6d37f9260f7 (contient 98e36b234f2). App : `c2/sim-frei-1223` @ 47c2ed794f0. Tout est poussé.
 Point de départ des places : l'acceptation de C2-PLAN-ABNAHME (`compte2/ABNAHME-SEITE-GEFROREN-1223.md`, 135 places sur 135). Je ne l'ai pas refaite, et je n'ai pas trouvé sur le bus sa liste bouton par bouton (« 934 boutons »).
 
-- **Semaine suivante (Leitwerk, page)** : personne n'a encore le côté page. C2-STUFE4 fait le côté app (`Z_kern.naechste`). Ensuite, dans `seite/rechner.js` :
-  - ligne 20 : MONTAG vient de `naechste.montag`, pas de `heute` ; `heute` et `jetzt` restent les vrais ;
-  - lignes 54, 82, 85 : une absence ou une panne commence au plus tôt au lundi affiché, pas à `heute` ;
-  - `selbst-waehlen.js` et `taeglich.js` : laisser choisir une schicht de cette semaine-là ;
-  - le repos de 11 heures entre dimanche et lundi exige les schichten du dimanche dans `naechste.welt`.
+- **Semaine suivante (Leitwerk, page)** : le côté app est prêt, `c2/stufe4-1223` @ e2fbae40ca0 (lu, pas essayé par moi). Le côté page n'a encore personne.
+  - Forme : `Z_kern.naechste = { montag, sonntag, schichten, kern, grund }`. `kern` a toute la forme de `Z_kern`, avec `heute` = lundi suivant et `jetzt` réel. `rechner.js` ne change pas : `los({ kern: Z.naechste.kern, ma, bs })`.
+  - À faire : un bouton « Nächste Woche » et cet appel, dans la page et dans le worker ; le choix d'une schicht de cette semaine dans `selbst-waehlen.js` et `taeglich.js`.
+  - Les identifiants courts ne sont pas ceux de cette semaine : passer par `p` et `f`. `kern` null : montrer `grund` tel quel.
+  - À prouver par un essai : quelqu'un qui travaille tard le dimanche et commence tôt le lundi doit recevoir « nein » (11 heures de repos).
 - **5.5 (Fristen)** : attend la pose de `c2/anschluss-plan-1223` @ aee057f70b2 et de `c2/antworten-1223` @ 1b51af0d0f6 par COORD2.
 - **V.1** reste « en partie » : « Suche beenden / Weitersuchen », pas commencé.
 - **V.1** : liste triable pour toute la ville, pas commencée.
