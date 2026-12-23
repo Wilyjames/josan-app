@@ -1,6 +1,6 @@
 # Total de l'audit de l'app entière (fenêtre RECETTE)
 
-État le 23.12., 13:53. RECETTE n'écrit aucune correction : elle rejoue celles des autres dans l'app montée (données inventées, clés de production). Avant = h96d (3ad4ba9ac80, en production).
+État le 23.12., 14:19. RECETTE n'écrit aucune correction : elle rejoue celles des autres dans l'app montée (données inventées, clés de production). Avant = h96d (3ad4ba9ac80, en production).
 
 **En une phrase : les défauts rejoués existaient presque tous vraiment et sont partis, sans régression trouvée, sauf une : le lot 1 d'A1 pouvait marquer « Plan gesendet » une personne à qui rien ne part. RECETTE ne l'avait pas vue, A1 l'a trouvée ; son nouveau sha est bon, et le défaut existe aussi en production. Le plus grave trouvé ici, un salaire Büro « 2.750 » enregistré 2,75 €, est corrigé chez P7 (6380f5709dd), mais reste en production jusqu'à la pose.**
 
@@ -19,13 +19,13 @@ Les colonnes « trouvés, corrigés, restants » viennent des fiches de chaque f
 | P7-LOHN | 30 | 29 | 1 | voir « Paie » | BON, clés éteintes et allumées, @ 6380f5709dd |
 | SRV2-SCHNELL | 16 | 10 | 6 | lots 1 à 5 présents dans le deuxième tour, sans écart | vitesse et bancs pas rejoués |
 | SRV3-GRUND | 8 | 4 | 4 | la sauvegarde de nuit, par ses bancs et par lecture | BON, une ligne à changer (R9) |
-| A1-WOCHENPLAN | 33 | 32 | 1 | 8 à l'écran, 1440 ; l'envoi : 2 000 semaines au hasard ; la forme enregistrée d'une semaine : 3 000 au hasard ; ses bancs ; Schicht retenue à 1440 et 390 | BON, @ 112ca909e69 (R15 et la Schicht retenue corrigés) ; lot court pour la production : BON, @ 05af9a62c4f ; **54342a2c430 : à ne pas poser** |
+| A1-WOCHENPLAN | 33 | 32 | 1 | 8 à l'écran, 1440 ; l'envoi : 2 000 semaines au hasard ; la forme enregistrée d'une semaine : 3 000 au hasard ; ses bancs ; Schicht retenue à 1440 et 390 | BON, @ 112ca909e69 (R15 et la Schicht retenue corrigés) ; lot court pour la production : BON, @ 0e834e73df1 ; **54342a2c430 : à ne pas poser** |
 | CSS-SOCLE, CSS-TELEFON | 6, 25 | 6, 19 | 0, 6 | tour complet : 0 page trop large ; quatre écrans regardés à 390 | pas de régression ; défauts pas rejoués un par un |
 | MA-TELEFON | 15 | 10 | 5 | 2 sans réseau à 390 (n° 2, 10) | BON sur ces points, @ 0a97c4071d3 |
 | A6-LEITUNG | 38 | 35 | 3 | lot 1 : 9 points ; lots 2 à 4 : n° 11, 13, 15, 16, 17, 19, 20, 22, 23, 24, 26, 34, 35, 1440 ; le reste par ses bancs ; dix écrans aussi ouverts à 390 | BON, lots 1 à 4, @ f3c2d1379ca |
-| A2-TERRAIN | 21 | 17 | 4 | 6 à l'écran (n° 2 à 6, 9), 1440 ; 2, 3, 4 aussi à 390 ; lot 6 : Bautagebuch du Sakra ouvert, rempli et enregistré à 390 ; lots 5 et 7 à 12 par ses bancs et par lecture | BON, @ 26edf5c1cde |
-| A3-PERSONAL | 27 | 24 | 3 | n° 1, 4, 6, 9 par ses bancs (6 rouges avant, verts après) ; 2, 11, 12, 13, 14, 15 dans le tour | BON, @ 0bd05a4f61e ; un trou reste (R12) |
-| A5-MITTEILUNGEN | 14 | 12 | 2 | message privé et Umfrage, 390 ; huit clics de cloche dans cinq profils, la conversation et le Brett, 1440 ; réglages en panne : 15 cloches, app fermée puis rouverte dans deux onglets, 1440 ; 130 parcours au hasard ; ses bancs | BON, lots 1 à 7, @ 085bbca8fd0 ; `notify` avec K5 : BON, @ 7b0672105e2 ; la cloche privée demande la migration `20261223540000` |
+| A2-TERRAIN | 21 | 17 | 4 | 6 à l'écran (n° 2 à 6, 9), 1440 ; 2, 3, 4 aussi à 390 ; lot 6 : Bautagebuch du Sakra ouvert, rempli et enregistré à 390 ; lots 5 et 7 à 12 par ses bancs et par lecture | BON, @ 6ca3122aaa9 (lot 13 : Lage, clé allumée et éteinte) |
+| A3-PERSONAL | 27 | 25 | 2 | n° 1, 4, 6, 9 par ses bancs ; 2, 11 à 15 dans le tour ; R12 et le motif d'un refus à l'écran, 1440 et 390 | BON, @ 6511803f7db ; les trois règles du changement d'année (clés éteintes) : bancs et lecture seulement |
+| A5-MITTEILUNGEN | 14 | 12 | 2 | message privé et Umfrage, 390 ; huit clics de cloche dans cinq profils, la conversation et le Brett, 1440 ; réglages en panne : 15 cloches, app fermée puis rouverte dans deux onglets, 1440 ; 130 parcours au hasard ; ses bancs | BON, lots 1 à 7, @ 085bbca8fd0 ; `notify` avec K5 : BON, @ 7b0672105e2 ; lots 8 et 9 : BON, @ 69db723a635 (lot 9 à l'écran, lot 8 par ses bancs) ; la cloche privée demande la migration `20261223540000` |
 | A4-RESSOURCEN | – | – | – | ses bancs, rouges sur h96g et verts ici ; dans le tour : véhicules, matériel, lits, « Mein Material » ; lecture des écritures (retour de matériel, lit, voiture) | BON, @ c85b4d3d7e1 ; aucun geste d'écriture refait à l'écran |
 
 Nombres comptés à 10:48 dans les tableaux des fiches ; ils bougent à chaque lot.
@@ -153,3 +153,16 @@ Comparée à h96g (309f79cdf0e) : 186 vues chacune, 16 profils, au bureau et au 
 | Sakra, « Heute » | plus de porte vers le Bautagebuch | le bouton est là, l'entrée est enregistrée | 390 |
 
 Pas vérifié : la vraie sonnerie d'un téléphone (les fonctions Edge ne tournent pas dans le banc) ; « gelesen » et Quittung faits pendant la panne (bancs seulement) ; le retour de matériel sans numéro et « Dossier schließen » (bancs seulement) ; les clés neuves d'A2 et A4 allumées.
+
+## Tête suivante @ 6e4abeff5d9 (14:19)
+Comparée à fa6f4e231a9, les deux tours faits à la même heure (14:03 et 14:12) : 186 vues chacune, 0 page trop large, aucun nouveau genre de refus, tous les montants de Lohn identiques.
+| Quoi | Avant | Après | Largeurs |
+|---|---|---|---|
+| Compte de congés : 2 jours en 2026, passage à 2027, « 2 » tapé | 0 en base | 2 en base (R12 fermé) | 1440, 390 |
+| Refus d'un congé avec un motif | motif en clair dans le chat, lu par tout le bureau | « Grund steht im Antrag » ; la personne lit le motif dans sa cloche et dans ses Anträge | 1440, 390 |
+| Message d'un Mitarbeiter à la Disposition (clé allumée au banc) | personne n'est prévenu | cloche à l'Einsatzleitung, le clic ouvre le bon fil, la cloche se retire | 390 → 1440 |
+| Lage, une personne absente aujourd'hui | comptée présente | « 1 Person fehlt » ; clé allumée, la ligne ouvre la carte de cette Baustelle | 1440 |
+| Arbeitsunfall melden, la date | – | une seule date et une heure, lisibles | 360, 1440 |
+| Unterkunft, Fahrgemeinschaft : Deckung (A1 c54c1ca01eb, pas encore dans la tête) | « 33 von 35 nicht sicher » | « nicht lesbar für dein Profil », et plus de question refusée au serveur | 1440, 390 |
+
+Reste : pendant que les Nachweise se chargent, le bureau peut encore voir « 32 von 35 » au lieu de « 5 von 35 » (une ouverture sur quatre à 14:12, machine chargée ; vu aussi avant).
