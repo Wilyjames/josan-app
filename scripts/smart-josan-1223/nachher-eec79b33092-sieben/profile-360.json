@@ -1,0 +1,1677 @@
+{
+ "breite": 360,
+ "drossel": 1,
+ "wann": "2026-12-23T15:51:30.970Z",
+ "profile": {
+  "master@06:30": {
+   "schirme": {
+    "start": {
+     "ort": "/lage",
+     "nuetzlich": 5814,
+     "band": null,
+     "fertig": 5814,
+     "rufe": 67,
+     "verschieden": 41,
+     "mehrfach": {
+      "kv_tabellen_lesen": 6,
+      "zwilling_fakten_melden": 6,
+      "role_permissions": 4,
+      "zwilling_glocke_ziele": 4,
+      "rechte_katalog": 2,
+      "autopilot_stufen_lesen": 2,
+      "plan_wochen": 2,
+      "plan_wochen_lesen": 2,
+      "zwilling_ablauf_stufen_lesen": 2,
+      "zwilling_schutz_regler_lesen": 2,
+      "app_state_eigen_viele_lesen": 2,
+      "tagesbericht_vorrat_ruhe": 2,
+      "zwilling_fakten_lesen": 2,
+      "kv_tabellen_lesen_versioniert": 2
+     },
+     "langMax": 218,
+     "langUeber200": 1,
+     "breit": 0,
+     "hoch": 5521,
+     "anker": {},
+     "text": "☰ Lage ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Entscheidungen Guten Morgen, P-Rolle-Master Mittwoch, 23. Dezember · KW 52 Was jetzt bei dir liegt 100 offen Eine Person kann ihren Schritt nicht öffnen p-rolle-teamleiter Sonst: Kommt der Schritt zu ihr, bleibt er liegen. Deine Aufgabe als Administrator. Mehr dazu Rechte öffnen Eine Person kann ihren Schritt nicht öffnen p-rolle-einsatzleiter Sonst: Kommt der Schritt zu ihr, bleibt er liegen. Deine Aufgabe als Administrator. Mehr dazu Rechte öffnen Ein Nachweis läuft vor einer geplanten Schicht ab Probeheim Strecke · Mi 23.12.2026 Sonst: Ab dann ist er ungültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist. Bis: 18.12.2026 Zuständig ist Verwaltung. Du siehst es als Administrator. Mehr dazu Nachweis öffnen Pflichten vor dem Einsatz: 56 Probeheim Strecke und 5 weitere Stellen Sonst: Der Nachweis ist am Einsatztag nicht gültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist. Bis: heute Zuständig ist Verwaltung. Du siehst es als Administrator. Mehr dazu Nachweis öffnen TÜV: 2 XX-UE 101 und 1 weitere Stelle Sonst: Ohne gültigen TÜV darf das Fahrzeug nicht fahren. Überfällig seit: 17.12.2026 Zuständig ist Fuhrpark. Du siehst es als Administrator. Mehr dazu Fahrzeug öffnen Stand 16:46 Eilig bei anderen Probeheim Strecke: Handlampe (Übung) ist nicht bereit Do 24.12.2026 Sonst: Das Team fährt ohne dieses Material los. Bis: morgen Zuständig ist Materialwirtschaft. Noch niemand hat es übern",
+     "nichtGelesen": 0
+    },
+    "assistent": {
+     "ort": "/assistent",
+     "nuetzlich": 205,
+     "band": 53,
+     "fertig": 205,
+     "rufe": 43,
+     "verschieden": 35,
+     "mehrfach": {
+      "kv_tabellen_lesen": 4,
+      "app_state_eigen_viele_lesen": 3,
+      "kv_tabellen_lesen_versioniert": 3,
+      "zwilling_soll_lesen": 2
+     },
+     "langMax": 125,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 4979,
+     "anker": {
+      "josan-band": [
+       4834,
+       73
+      ],
+      "assistent.briefing": [
+       484,
+       15
+      ]
+     },
+     "text": "☰ Josan-Assistent ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Entscheidungen J Guten Morgen, P-Rolle-Master Dein Assistent für das System Assistent KI: an Heute Unterhaltung Aufträge Favoriten Verlauf Das Wichtigste für heute J Josan 06:30 Verstanden Gemeint : wer Zeit : 23.12.2026 Am Mittwoch, 23. Dezember sind 11 Personen eingeplant und 11 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beispiel 200 HELFER Beispielhausen Bf · 07:00 – 15:00 Alle zeigen (+5) Quelle: Wochenplan FREI 11 Hanno Scheinbar Ida Fantasius Jaro Erfunden Kira Vorlage Lasse Attrappe Mila Modellmann Oda Skizze Quinn Schablone Romy Kulisse Silas Szenario Sverre Morgental Quelle: Mitarbeiterliste ABWESENDE 4 Alba Testmann ABWESEND beantragt, noch nicht entschieden Dario Beispiel ABWESEND genehmigt Piet Entwurf ABWESEND genehmigt Nico Versuch ABWESEND genehmigt Quelle: Abwesenheiten Warum? Zur Quelle ZU BEACHTEN Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Alba Testmann ist an diesem Tag eingeplant und zugleich abwesend gemeldet. Dario Beispiel ist an diesem Tag eingeplant und zugleich abwesend gemeldet. Wochenplan öffnen War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät. Wer ",
+     "nichtGelesen": 0
+    }
+   },
+   "antworten": {
+    "Was brennt heute?": {
+     "ms": 66,
+     "rufe": 23,
+     "text": "In deiner Lage 100 Sachen 6 von dir 94 bei anderen im Betrieb 67 dringend WAS JETZT BEI DIR LIEGT 5 Eine Person kann ihren Schritt nicht öffnen p-rolle-teamleiter Deine Aufgabe als Administrator. Kommt der Schritt zu ihr, bleibt er liegen. Eine Person kann ihren Schritt nicht öffnen p-rolle-einsatzleiter Deine Aufgabe als Administrator. Kommt der Schritt zu ihr, bleibt er liegen. Ein Nachweis läuf"
+    },
+    "Was ist heute meins?": {
+     "ms": 27,
+     "rufe": 68,
+     "text": "In deiner Lage 100 Sachen 6 von dir 94 bei anderen im Betrieb 67 dringend WAS JETZT BEI DIR LIEGT 5 Eine Person kann ihren Schritt nicht öffnen p-rolle-teamleiter Deine Aufgabe als Administrator. Kommt der Schritt zu ihr, bleibt er liegen. Eine Person kann ihren Schritt nicht öffnen p-rolle-einsatzleiter Deine Aufgabe als Administrator. Kommt der Schritt zu ihr, bleibt er liegen. Ein Nachweis läuf"
+    },
+    "Welche Aufgaben sind überfällig?": {
+     "ms": 35,
+     "rufe": 69,
+     "text": "  J Josan 06:30 2 Aufgaben sind überfällig WAS JETZT? Wenn niemand etwas tut Andere warten darauf. Nächster Schritt Erledigen oder an jemanden geben, der es heute schafft. FAKTEN LN anmahnen und Unterschrift des Kunden einholen: LN-Management, seit 21.12.2026 LN Beispielhausen nachfordern: LN-Management, seit 22.12.2026 Quelle: Koordination (Aufgaben), gelesen 23.12.2026, 06:30 Uhr Warum? Zur Quel"
+    },
+    "Wer arbeitet morgen?": {
+     "ms": 18,
+     "rufe": 26,
+     "text": "Verstanden Zeit : 24.12.2026 Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 11 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beis"
+    }
+   },
+   "fehler": {
+    "http4": [
+     "404 POST /functions/v1/admin-accounts {}"
+    ],
+    "konsole": [
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "schreiben": [
+     "POST /rest/v1/rpc/zwilling_fristen_wirksam",
+     "POST /rest/v1/rpc/app_state_lesbar",
+     "POST /rest/v1/rpc/tagesbericht_vorrat_ruhe",
+     "POST /rest/v1/rpc/netz_signal_regler_waechter_tage",
+     "POST /rest/v1/rpc/audit_probe_lage",
+     "POST /rest/v1/rpc/zwilling_katalog_stand",
+     "POST /rest/v1/rpc/n3_traeger_ohne_recht",
+     "POST /rest/v1/rpc/zwilling_fakten_melden",
+     "POST /rest/v1/rpc/zwilling_glocke_ziele",
+     "POST /rest/v1/rpc/verlauf_seite_brut",
+     "POST /rest/v1/app_state",
+     "POST /rest/v1/rpc/dokumente_koepfe_stand_seit",
+     "POST /rest/v1/rpc/kv_tabellen_lesen_versioniert",
+     "POST /rest/v1/rpc/verlauf_nutzung",
+     "POST /rest/v1/rpc/verlauf_anhaengen",
+     "PATCH /rest/v1/app_state",
+     "POST /rest/v1/rpc/netz_zwilling_verlauf",
+     "POST /rest/v1/rpc/zwilling_kette_woche_spanne",
+     "POST /rest/v1/rpc/zwilling_ersatz_offene",
+     "POST /rest/v1/rpc/zwilling_vorausblick_fakten",
+     "POST /rest/v1/rpc/client_fehler_uebersicht",
+     "POST /rest/v1/rpc/push_erreichbarkeit",
+     "POST /functions/v1/admin-accounts",
+     "POST /rest/v1/rpc/tagesbericht_vertretungsplan",
+     "POST /rest/v1/rpc/netz_messung",
+     "POST /rest/v1/rpc/tagesbericht_team",
+     "POST /rest/v1/rpc/tagesbericht_stand",
+     "POST /rest/v1/rpc/planspiel_fassung_fakten",
+     "POST /rest/v1/rpc/zwilling_neu_berechnet_ablegen",
+     "POST /rest/v1/rpc/zwilling_messung_stunden_setzen",
+     "POST /rest/v1/rpc/zwilling_ablauf_kontrolle",
+     "POST /rest/v1/rpc/zwilling_meine_ablaeufe",
+     "POST /rest/v1/rpc/zwilling_autonomie_einheitlich",
+     "POST /rest/v1/rpc/bautagebuch_liste",
+     "POST /rest/v1/rpc/planspiel_lese_sicht_1223",
+     "POST /rest/v1/rpc/tagesbericht_konten_namen",
+     "POST /rest/v1/rpc/vernetzung_ereignis_melden",
+     "POST /rest/v1/rpc/lohnkosten_je_baustelle",
+     "POST /rest/v1/rpc/josan_gedaechtnis_schreiben",
+     "POST /rest/v1/rpc/josan_band_zaehlen",
+     "POST /rest/v1/rpc/v2_erinnerungen_zurueckgezogen",
+     "POST /rest/v1/rpc/verlauf_gezielt"
+    ]
+   }
+  },
+  "master@17:30": {
+   "schirme": {
+    "start": {
+     "ort": "/lage",
+     "nuetzlich": 6596,
+     "band": null,
+     "fertig": 6596,
+     "rufe": 120,
+     "verschieden": 76,
+     "mehrfach": {
+      "kv_tabellen_lesen": 7,
+      "zwilling_fakten_melden": 7,
+      "role_permissions": 4,
+      "zwilling_glocke_ziele": 4,
+      "/functions/v1/admin-accounts": 4,
+      "plan_wochen": 3,
+      "plan_wochen_lesen": 3,
+      "app_state_eigen_viele_lesen": 3,
+      "zwilling_fakten_lesen": 3,
+      "kv_tabellen_lesen_versioniert": 3,
+      "rechte_katalog": 2,
+      "autopilot_stufen_lesen": 2,
+      "zwilling_ablauf_stufen_lesen": 2,
+      "zwilling_schutz_regler_lesen": 2,
+      "app_state:state:dokumente": 2
+     },
+     "langMax": 281,
+     "langUeber200": 1,
+     "breit": 0,
+     "hoch": 5490,
+     "anker": {},
+     "text": "☰ Lage ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Entscheidungen Guten Tag, P-Rolle-Master Mittwoch, 23. Dezember · KW 52 Was jetzt bei dir liegt 95 offen 6 Aufgaben-Träger können ihren Schritt nicht öffnen Sonst: Kommt der Schritt zu ihr, bleibt er liegen. Deine Aufgabe als Administrator. Mehr dazu Rechte setzen Ein Nachweis läuft vor einer geplanten Schicht ab Probeheim Strecke · Mi 23.12.2026 Sonst: Ab dann ist er ungültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist. Bis: 18.12.2026 Zuständig ist Verwaltung. Du siehst es als Administrator. Mehr dazu Nachweis öffnen Pflichten vor dem Einsatz: 56 Probeheim Strecke und 5 weitere Stellen Sonst: Der Nachweis ist am Einsatztag nicht gültig. Gesperrt ist die Person nur, wenn die Sperre dafür eingeschaltet ist. Bis: heute Zuständig ist Verwaltung. Du siehst es als Administrator. Mehr dazu Nachweis öffnen TÜV: 2 XX-UE 101 und 1 weitere Stelle Sonst: Ohne gültigen TÜV darf das Fahrzeug nicht fahren. Überfällig seit: 17.12.2026 Zuständig ist Fuhrpark. Du siehst es als Administrator. Mehr dazu Fahrzeug öffnen Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach Sonst: Diese Person darf nicht fahren. Bis: 04.01.2027 Zuständig ist Fuhrpark. Du siehst es als Administrator. Mehr dazu Führerschein öffnen Stand 16:47 Eilig bei anderen Beispielhausen Bf: eine 200 HELFER fällt aus Do 24.12.2026, 07:00 Uhr Sonst: Team nicht vollständig Bis: morgen, 07:00 Uhr Zuständig ist Einsatzleitung. Noch ",
+     "nichtGelesen": 0
+    },
+    "assistent": {
+     "ort": "/assistent",
+     "nuetzlich": 165,
+     "band": 45,
+     "fertig": 165,
+     "rufe": 45,
+     "verschieden": 37,
+     "mehrfach": {
+      "kv_tabellen_lesen": 4,
+      "app_state_eigen_viele_lesen": 3,
+      "kv_tabellen_lesen_versioniert": 3,
+      "zwilling_soll_lesen": 2
+     },
+     "langMax": 94,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 4956,
+     "anker": {
+      "josan-band": [
+       4811,
+       73
+      ],
+      "assistent.briefing": [
+       461,
+       15
+      ]
+     },
+     "text": "☰ Josan-Assistent ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Entscheidungen J Guten Tag, P-Rolle-Master Dein Assistent für das System Assistent KI: an Heute Unterhaltung Aufträge Favoriten Verlauf Das Wichtigste für heute J Josan 17:30 Verstanden Gemeint : wer Zeit : 23.12.2026 Am Mittwoch, 23. Dezember sind 11 Personen eingeplant und 11 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beispiel 200 HELFER Beispielhausen Bf · 07:00 – 15:00 Alle zeigen (+5) Quelle: Wochenplan FREI 11 Hanno Scheinbar Ida Fantasius Jaro Erfunden Kira Vorlage Lasse Attrappe Mila Modellmann Oda Skizze Quinn Schablone Romy Kulisse Silas Szenario Sverre Morgental Quelle: Mitarbeiterliste ABWESENDE 4 Alba Testmann ABWESEND beantragt, noch nicht entschieden Dario Beispiel ABWESEND genehmigt Piet Entwurf ABWESEND genehmigt Nico Versuch ABWESEND genehmigt Quelle: Abwesenheiten Warum? Zur Quelle ZU BEACHTEN Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Alba Testmann ist an diesem Tag eingeplant und zugleich abwesend gemeldet. Dario Beispiel ist an diesem Tag eingeplant und zugleich abwesend gemeldet. Wochenplan öffnen War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät. Wer kan",
+     "nichtGelesen": 0
+    }
+   },
+   "antworten": {
+    "Was brennt heute?": {
+     "ms": 38,
+     "rufe": 28,
+     "text": "In deiner Lage 100 Sachen 6 von dir 94 bei anderen im Betrieb 67 dringend WAS JETZT BEI DIR LIEGT 5 Eine Person kann ihren Schritt nicht öffnen p-rolle-teamleiter Deine Aufgabe als Administrator. Kommt der Schritt zu ihr, bleibt er liegen. Eine Person kann ihren Schritt nicht öffnen p-rolle-einsatzleiter Deine Aufgabe als Administrator. Kommt der Schritt zu ihr, bleibt er liegen. Ein Nachweis läuf"
+    },
+    "Was ist heute meins?": {
+     "ms": 28,
+     "rufe": 32,
+     "text": "In deiner Lage 95 Sachen 1 von dir 94 bei anderen im Betrieb 67 dringend WAS JETZT BEI DIR LIEGT 5 6 Aufgaben-Träger können ihren Schritt nicht öffnen Deine Aufgabe als Administrator. Kommt der Schritt zu ihr, bleibt er liegen. Ein Nachweis läuft vor einer geplanten Schicht ab DRINGEND Probeheim Strecke · Mi 23.12.2026 Bis: 18.12.2026 Zuständig ist Verwaltung. Du siehst es als Administrator. Ab da"
+    },
+    "Welche Aufgaben sind überfällig?": {
+     "ms": 60,
+     "rufe": 81,
+     "text": "  J Josan 17:30 3 Aufgaben sind überfällig WAS JETZT? Wenn niemand etwas tut Andere warten darauf. Nächster Schritt Erledigen oder an jemanden geben, der es heute schafft. FAKTEN LN anmahnen und Unterschrift des Kunden einholen: LN-Management, seit 21.12.2026 LN Beispielhausen nachfordern: LN-Management, seit 22.12.2026 Ersatz für Bus 5 stellen: Fuhrpark, seit 23.12.2026 Quelle: Koordination (Aufg"
+    },
+    "Wer arbeitet morgen?": {
+     "ms": 33,
+     "rufe": 41,
+     "text": "Verstanden Zeit : 24.12.2026 Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 11 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beis"
+    }
+   },
+   "fehler": {
+    "http4": [
+     "404 POST /functions/v1/admin-accounts {}"
+    ],
+    "konsole": [
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "schreiben": [
+     "POST /rest/v1/rpc/zwilling_fristen_wirksam",
+     "POST /rest/v1/rpc/tagesbericht_vorrat_ruhe",
+     "POST /rest/v1/rpc/netz_signal_regler_waechter_tage",
+     "POST /rest/v1/rpc/audit_probe_lage",
+     "POST /rest/v1/rpc/zwilling_katalog_stand",
+     "POST /rest/v1/rpc/n3_traeger_ohne_recht",
+     "POST /rest/v1/rpc/zwilling_fakten_melden",
+     "POST /rest/v1/rpc/verlauf_seite_brut",
+     "POST /rest/v1/rpc/dokumente_koepfe_stand_seit",
+     "POST /rest/v1/rpc/verlauf_nutzung",
+     "POST /rest/v1/rpc/kv_tabellen_lesen_versioniert",
+     "POST /rest/v1/rpc/zwilling_glocke_ziele",
+     "PATCH /rest/v1/app_state",
+     "POST /rest/v1/rpc/verlauf_anhaengen",
+     "POST /rest/v1/rpc/zwilling_messung_stunden_setzen",
+     "POST /rest/v1/rpc/netz_zwilling_verlauf",
+     "POST /rest/v1/rpc/zwilling_kette_woche_spanne",
+     "POST /rest/v1/rpc/zwilling_ersatz_offene",
+     "POST /rest/v1/rpc/zwilling_vorausblick_fakten",
+     "POST /rest/v1/rpc/client_fehler_uebersicht",
+     "POST /rest/v1/rpc/push_erreichbarkeit",
+     "POST /functions/v1/admin-accounts",
+     "POST /rest/v1/rpc/tagesbericht_vertretungsplan",
+     "POST /rest/v1/rpc/netz_messung",
+     "POST /rest/v1/rpc/tagesbericht_team",
+     "POST /rest/v1/rpc/tagesbericht_stand",
+     "POST /rest/v1/rpc/planspiel_fassung_fakten",
+     "POST /rest/v1/rpc/zwilling_neu_berechnet_ablegen",
+     "POST /rest/v1/rpc/zwilling_ablauf_kontrolle",
+     "POST /rest/v1/rpc/zwilling_meine_ablaeufe",
+     "POST /rest/v1/rpc/zwilling_autonomie_einheitlich",
+     "POST /rest/v1/rpc/bautagebuch_liste",
+     "POST /rest/v1/rpc/planspiel_lese_sicht_1223",
+     "POST /rest/v1/rpc/tagesbericht_konten_namen",
+     "POST /rest/v1/rpc/lohnkosten_je_baustelle",
+     "POST /rest/v1/rpc/josan_band_zaehlen",
+     "POST /rest/v1/rpc/josan_gedaechtnis_schreiben",
+     "POST /rest/v1/rpc/v2_erinnerungen_zurueckgezogen",
+     "POST /rest/v1/rpc/verlauf_gezielt"
+    ]
+   }
+  },
+  "kraftstoff@06:30": {
+   "schirme": {
+    "start": {
+     "ort": "/lage",
+     "nuetzlich": 6445,
+     "band": null,
+     "fertig": 6445,
+     "rufe": 52,
+     "verschieden": 34,
+     "mehrfach": {
+      "role_permissions": 4,
+      "kv_tabellen_lesen": 3,
+      "app_state_eigen_viele_lesen": 3,
+      "zwilling_fakten_lesen": 3,
+      "zwilling_fakten_melden": 3,
+      "rechte_katalog": 2,
+      "autopilot_stufen_lesen": 2,
+      "plan_wochen": 2,
+      "plan_wochen_lesen": 2,
+      "zwilling_ablauf_stufen_lesen": 2,
+      "zwilling_schutz_regler_lesen": 2,
+      "kv_tabellen_lesen_versioniert": 2
+     },
+     "langMax": 127,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 3461,
+     "anker": {},
+     "text": "☰ Lage 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Guten Morgen, P-Rolle-Kraftstoff Mittwoch, 23. Dezember · KW 52 Was jetzt bei dir liegt 15 offen Fehlende Tankbelege: 2 Sonst: Die Ausgabe bleibt ohne Beleg. Deine Aufgabe als Kraftstoff. Mehr dazu Belege öffnen 2 Tankanfragen warten auf eine Entscheidung Enno Sandmark Sonst: Die Person kann nicht tanken. Deine Aufgabe als Kraftstoff. Mehr dazu Annehmen und Betrag freigeben TÜV: 2 XX-UE 101 und 1 weitere Stelle Sonst: Ohne gültigen TÜV darf das Fahrzeug nicht fahren. Überfällig seit: 17.12.2026 Zuständig ist Fuhrpark. Du siehst es als Kraftstoff. Mehr dazu Fahrzeug öffnen Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach Sonst: Diese Person darf nicht fahren. Bis: 04.01.2027 Zuständig ist Fuhrpark. Du siehst es als Kraftstoff. Mehr dazu Führerschein öffnen Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Sonst: Vorher beginnt keine Maßnahme. Zuständig ist Qualitätsmanagement. Du siehst es als Kraftstoff. Mehr dazu Bewerten Stand 16:47 Dein Tag Mi 23.12. Tankanfragen für heute und morgen Enno Sandmark · Mi 23.12. Linus Tannreich · Di 22.12. 2 Geprüft, nichts zu tun für dich (4) Josan übernimmt für dich Bereite die Entscheidung über eine Tankanfrage vor. Ordne einen Beleg seiner Fahrt zu. Fordere die fehlenden Belege an. Nach Thema 6 Fehlende Rechnungen offene Punkte Woche öffnen 3 Fehlende Fahrzeuge offene Punkte Fahrzeug zuordnen 2 Fehlende Tankbelege offene Punkte Belege ö",
+     "nichtGelesen": 0
+    },
+    "assistent": {
+     "ort": "/assistent",
+     "nuetzlich": 183,
+     "band": 40,
+     "fertig": 183,
+     "rufe": 23,
+     "verschieden": 18,
+     "mehrfach": {
+      "kv_tabellen_lesen": 4,
+      "kv_tabellen_lesen_versioniert": 2,
+      "app_state_eigen_viele_lesen": 2
+     },
+     "langMax": 118,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 4035,
+     "anker": {
+      "josan-band": [
+       3890,
+       73
+      ],
+      "assistent.briefing": [
+       426,
+       15
+      ]
+     },
+     "text": "☰ Josan-Assistent 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent J Guten Morgen, P-Rolle-Kraftstoff Dein Assistent für den Kraftstoff Heute Unterhaltung Aufträge Favoriten Verlauf Das Wichtigste für heute J Josan 06:30 Verstanden Gemeint : wer Zeit : 23.12.2026 Am Mittwoch, 23. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beispiel 200 HELFER Beispielhausen Bf · 07:00 – 15:00 Alle zeigen (+5) Quelle: Wochenplan FREI 12 Hanno Scheinbar Ida Fantasius Jaro Erfunden Kira Vorlage Lasse Attrappe Mila Modellmann Oda Skizze Piet Entwurf Quinn Schablone Romy Kulisse Silas Szenario Sverre Morgental Quelle: Mitarbeiterliste ABWESENDE 1 Nico Versuch ABWESEND genehmigt Quelle: Abwesenheiten Warum? Zur Quelle ZU BEACHTEN Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Wochenplan öffnen War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät. Was fehlt für meine Schicht? Welche Abweichungen sind offen? Wer arbeitet am 2. Oktober? Vergleiche Oktober mit September Was wäre wenn Adel Muster ausfällt? Gibt es Auffälligkeiten? Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Dat",
+     "nichtGelesen": 0
+    }
+   },
+   "antworten": {
+    "Was brennt heute?": {
+     "ms": 80,
+     "rufe": 2,
+     "text": "In deiner Lage 15 Sachen 2 von dir 13 bei anderen im Betrieb 3 dringend WAS JETZT BEI DIR LIEGT 5 Fehlende Tankbelege: 2 Deine Aufgabe als Kraftstoff. Die Ausgabe bleibt ohne Beleg. 2 Tankanfragen warten auf eine Entscheidung Enno Sandmark Deine Aufgabe als Kraftstoff. Die Person kann nicht tanken. TÜV: 2 DRINGEND XX-UE 101 und 1 weitere Stelle Bis: 17.12.2026 Zuständig ist Fuhrpark. Du siehst es "
+    },
+    "Was ist heute meins?": {
+     "ms": 58,
+     "rufe": 5,
+     "text": "In deiner Lage 15 Sachen 2 von dir 13 bei anderen im Betrieb 3 dringend WAS JETZT BEI DIR LIEGT 5 Fehlende Tankbelege: 2 Deine Aufgabe als Kraftstoff. Die Ausgabe bleibt ohne Beleg. 2 Tankanfragen warten auf eine Entscheidung Enno Sandmark Deine Aufgabe als Kraftstoff. Die Person kann nicht tanken. TÜV: 2 DRINGEND XX-UE 101 und 1 weitere Stelle Bis: 17.12.2026 Zuständig ist Fuhrpark. Du siehst es "
+    },
+    "Welche Aufgaben sind überfällig?": {
+     "ms": 11,
+     "rufe": 7,
+     "text": "  J Josan 06:30 „Überfällig“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung oder Geschäftsführung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Einsatzleitung, Teamleiter, Geschäftsführung, Qualitätsmanagement, Administrator Ja, fragen"
+    },
+    "Wer arbeitet morgen?": {
+     "ms": 9,
+     "rufe": 2,
+     "text": "Verstanden Zeit : 24.12.2026 Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beis"
+    }
+   },
+   "fehler": {
+    "http4": [],
+    "konsole": [],
+    "schreiben": [
+     "POST /rest/v1/rpc/zwilling_fristen_wirksam",
+     "POST /rest/v1/rpc/tagesbericht_vorrat_ruhe",
+     "POST /rest/v1/rpc/netz_signal_regler_waechter_tage",
+     "POST /rest/v1/rpc/zwilling_katalog_stand",
+     "POST /rest/v1/rpc/zwilling_fakten_melden",
+     "POST /rest/v1/rpc/dokumente_offene_pflicht_zaehlen",
+     "POST /rest/v1/rpc/dokumente_koepfe_stand_seit",
+     "POST /rest/v1/rpc/verlauf_nutzung",
+     "POST /rest/v1/rpc/kv_tabellen_lesen_versioniert",
+     "POST /rest/v1/rpc/zwilling_glocke_ziele",
+     "PATCH /rest/v1/app_state",
+     "POST /rest/v1/rpc/verlauf_anhaengen",
+     "POST /rest/v1/rpc/zwilling_messung_stunden_setzen",
+     "POST /rest/v1/rpc/zwilling_kette_woche_spanne",
+     "POST /rest/v1/rpc/zwilling_ersatz_offene",
+     "POST /rest/v1/rpc/zwilling_vorausblick_fakten",
+     "POST /rest/v1/rpc/meine_vertretung_rechte",
+     "POST /rest/v1/rpc/verlauf_seite_brut",
+     "POST /rest/v1/rpc/planspiel_fassung_fakten_meine_1223",
+     "POST /rest/v1/rpc/zwilling_neu_berechnet_ablegen",
+     "POST /rest/v1/rpc/zwilling_ablauf_kontrolle",
+     "POST /rest/v1/rpc/zwilling_meine_ablaeufe",
+     "POST /rest/v1/rpc/zwilling_autonomie_einheitlich",
+     "POST /rest/v1/rpc/josan_gedaechtnis_schreiben"
+    ]
+   }
+  },
+  "kraftstoff@17:30": {
+   "schirme": {
+    "start": {
+     "ort": "/lage",
+     "nuetzlich": 6633,
+     "band": null,
+     "fertig": 6633,
+     "rufe": 86,
+     "verschieden": 56,
+     "mehrfach": {
+      "role_permissions": 4,
+      "kv_tabellen_lesen": 4,
+      "app_state_eigen_viele_lesen": 4,
+      "app_state_eigen_lesen": 4,
+      "plan_wochen": 3,
+      "plan_wochen_lesen": 3,
+      "zwilling_fakten_lesen": 3,
+      "zwilling_fakten_melden": 3,
+      "rechte_katalog": 2,
+      "autopilot_stufen_lesen": 2,
+      "zwilling_ablauf_stufen_lesen": 2,
+      "app_state:state:dokumente": 2,
+      "zwilling_fristen_wirksam": 2,
+      "zwilling_schutz_regler_lesen": 2,
+      "netz_signal_regler_waechter_tage": 2
+     },
+     "langMax": 131,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 3481,
+     "anker": {},
+     "text": "☰ Lage 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Guten Tag, P-Rolle-Kraftstoff Mittwoch, 23. Dezember · KW 52 Was jetzt bei dir liegt 15 offen Fehlende Tankbelege: 2 Sonst: Die Ausgabe bleibt ohne Beleg. Deine Aufgabe als Kraftstoff. Mehr dazu Belege öffnen 2 Tankanfragen warten auf eine Entscheidung Enno Sandmark Sonst: Die Person kann nicht tanken. Deine Aufgabe als Kraftstoff. Mehr dazu Annehmen und Betrag freigeben TÜV: 2 XX-UE 101 und 1 weitere Stelle Sonst: Ohne gültigen TÜV darf das Fahrzeug nicht fahren. Überfällig seit: 17.12.2026 Zuständig ist Fuhrpark. Du siehst es als Kraftstoff. Mehr dazu Fahrzeug öffnen Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach Sonst: Diese Person darf nicht fahren. Bis: 04.01.2027 Zuständig ist Fuhrpark. Du siehst es als Kraftstoff. Mehr dazu Führerschein öffnen Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Sonst: Vorher beginnt keine Maßnahme. Zuständig ist Qualitätsmanagement. Du siehst es als Kraftstoff. Mehr dazu Bewerten Stand 16:47 Dein Abend Blick auf Do 24.12. Heute erledigt Heute ist noch nichts als erledigt eingetragen. Für morgen noch offen Tankanfragen für heute und morgen Enno Sandmark · Mi 23.12. Linus Tannreich · Di 22.12. 2 Josan übernimmt für dich Bereite die Entscheidung über eine Tankanfrage vor. Ordne einen Beleg seiner Fahrt zu. Fordere die fehlenden Belege an. Nach Thema 6 Fehlende Rechnungen offene Punkte Woche öffnen 3 Fehlende Fahrzeuge offene Punkte Fahr",
+     "nichtGelesen": 0
+    },
+    "assistent": {
+     "ort": "/assistent",
+     "nuetzlich": 176,
+     "band": 29,
+     "fertig": 176,
+     "rufe": 23,
+     "verschieden": 18,
+     "mehrfach": {
+      "kv_tabellen_lesen": 4,
+      "kv_tabellen_lesen_versioniert": 2,
+      "app_state_eigen_viele_lesen": 2
+     },
+     "langMax": 86,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 4035,
+     "anker": {
+      "josan-band": [
+       3890,
+       73
+      ],
+      "assistent.briefing": [
+       426,
+       15
+      ]
+     },
+     "text": "☰ Josan-Assistent 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent J Guten Tag, P-Rolle-Kraftstoff Dein Assistent für den Kraftstoff Heute Unterhaltung Aufträge Favoriten Verlauf Das Wichtigste für heute J Josan 17:30 Verstanden Gemeint : wer Zeit : 23.12.2026 Am Mittwoch, 23. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beispiel 200 HELFER Beispielhausen Bf · 07:00 – 15:00 Alle zeigen (+5) Quelle: Wochenplan FREI 12 Hanno Scheinbar Ida Fantasius Jaro Erfunden Kira Vorlage Lasse Attrappe Mila Modellmann Oda Skizze Piet Entwurf Quinn Schablone Romy Kulisse Silas Szenario Sverre Morgental Quelle: Mitarbeiterliste ABWESENDE 1 Nico Versuch ABWESEND genehmigt Quelle: Abwesenheiten Warum? Zur Quelle ZU BEACHTEN Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Wochenplan öffnen War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät. Was fehlt für meine Schicht? Welche Abweichungen sind offen? Wer arbeitet am 2. Oktober? Vergleiche Oktober mit September Was wäre wenn Adel Muster ausfällt? Gibt es Auffälligkeiten? Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten ",
+     "nichtGelesen": 0
+    }
+   },
+   "antworten": {
+    "Was brennt heute?": {
+     "ms": 5,
+     "rufe": 2,
+     "text": "In deiner Lage 15 Sachen 2 von dir 13 bei anderen im Betrieb 3 dringend WAS JETZT BEI DIR LIEGT 5 Fehlende Tankbelege: 2 Deine Aufgabe als Kraftstoff. Die Ausgabe bleibt ohne Beleg. 2 Tankanfragen warten auf eine Entscheidung Enno Sandmark Deine Aufgabe als Kraftstoff. Die Person kann nicht tanken. TÜV: 2 DRINGEND XX-UE 101 und 1 weitere Stelle Bis: 17.12.2026 Zuständig ist Fuhrpark. Du siehst es "
+    },
+    "Was ist heute meins?": {
+     "ms": 58,
+     "rufe": 7,
+     "text": "In deiner Lage 15 Sachen 2 von dir 13 bei anderen im Betrieb 3 dringend WAS JETZT BEI DIR LIEGT 5 Fehlende Tankbelege: 2 Deine Aufgabe als Kraftstoff. Die Ausgabe bleibt ohne Beleg. 2 Tankanfragen warten auf eine Entscheidung Enno Sandmark Deine Aufgabe als Kraftstoff. Die Person kann nicht tanken. TÜV: 2 DRINGEND XX-UE 101 und 1 weitere Stelle Bis: 17.12.2026 Zuständig ist Fuhrpark. Du siehst es "
+    },
+    "Welche Aufgaben sind überfällig?": {
+     "ms": 6,
+     "rufe": 37,
+     "text": "  J Josan 17:30 „Überfällig“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung oder Geschäftsführung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Einsatzleitung, Teamleiter, Geschäftsführung, Qualitätsmanagement, Administrator Ja, fragen"
+    },
+    "Wer arbeitet morgen?": {
+     "ms": 22,
+     "rufe": 14,
+     "text": "Verstanden Zeit : 24.12.2026 Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beis"
+    }
+   },
+   "fehler": {
+    "http4": [],
+    "konsole": [],
+    "schreiben": [
+     "POST /rest/v1/rpc/zwilling_fristen_wirksam",
+     "POST /rest/v1/rpc/tagesbericht_vorrat_ruhe",
+     "POST /rest/v1/rpc/netz_signal_regler_waechter_tage",
+     "POST /rest/v1/rpc/zwilling_katalog_stand",
+     "POST /rest/v1/rpc/dokumente_offene_pflicht_zaehlen",
+     "POST /rest/v1/rpc/dokumente_koepfe_stand_seit",
+     "POST /rest/v1/rpc/verlauf_nutzung",
+     "POST /rest/v1/rpc/kv_tabellen_lesen_versioniert",
+     "POST /rest/v1/rpc/zwilling_glocke_ziele",
+     "POST /rest/v1/rpc/zwilling_fakten_melden",
+     "PATCH /rest/v1/app_state",
+     "POST /rest/v1/rpc/verlauf_anhaengen",
+     "POST /rest/v1/rpc/zwilling_messung_stunden_setzen",
+     "POST /rest/v1/rpc/zwilling_kette_woche_spanne",
+     "POST /rest/v1/rpc/zwilling_ersatz_offene",
+     "POST /rest/v1/rpc/zwilling_vorausblick_fakten",
+     "POST /rest/v1/rpc/meine_vertretung_rechte",
+     "POST /rest/v1/rpc/verlauf_seite_brut",
+     "POST /rest/v1/rpc/planspiel_fassung_fakten_meine_1223",
+     "POST /rest/v1/rpc/zwilling_neu_berechnet_ablegen",
+     "POST /rest/v1/rpc/zwilling_ablauf_kontrolle",
+     "POST /rest/v1/rpc/zwilling_meine_ablaeufe",
+     "POST /rest/v1/rpc/zwilling_autonomie_einheitlich",
+     "POST /rest/v1/rpc/josan_gedaechtnis_schreiben",
+     "POST /rest/v1/rpc/josan_band_zaehlen"
+    ]
+   }
+  },
+  "material@06:30": {
+   "schirme": {
+    "start": {
+     "ort": "/lage",
+     "nuetzlich": 6422,
+     "band": null,
+     "fertig": 6422,
+     "rufe": 55,
+     "verschieden": 37,
+     "mehrfach": {
+      "role_permissions": 4,
+      "kv_tabellen_lesen": 3,
+      "app_state_eigen_viele_lesen": 3,
+      "zwilling_fakten_lesen": 3,
+      "zwilling_fakten_melden": 3,
+      "rechte_katalog": 2,
+      "autopilot_stufen_lesen": 2,
+      "plan_wochen": 2,
+      "plan_wochen_lesen": 2,
+      "zwilling_ablauf_stufen_lesen": 2,
+      "zwilling_schutz_regler_lesen": 2,
+      "kv_tabellen_lesen_versioniert": 2
+     },
+     "langMax": 119,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 3938,
+     "anker": {},
+     "text": "☰ Lage 4 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Guten Morgen, P-Rolle-Material Mittwoch, 23. Dezember · KW 52 Was jetzt bei dir liegt 26 offen Probeheim Strecke: Handlampe (Übung) ist nicht bereit Do 24.12.2026 Sonst: Das Team fährt ohne dieses Material los. Bis: morgen Deine Aufgabe als Materialwirtschaft. Mehr dazu Material-Position der Woche bearbeiten Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101 Sonst: Ohne gültigen TÜV darf das Fahrzeug nicht fahren. Überfällig seit: 17.12.2026 Du vertrittst heute Fuhrpark. Öffnen kann es: Einsatzleitung oder Kraftstoff. Mehr dazu Zur Lage Beispielhausen Bf: kein nutzbares Fahrzeug im Team Mo 28.12.2026, 07:00 Uhr Sonst: Kein Fahrzeug im Team ist nutzbar oder kein Fahrer darf es fahren. Bis: 28.12.2026, 07:00 Uhr Du vertrittst heute Fuhrpark. Öffnen kann es: Einsatzleitung oder Fahrgemeinschaft. Mehr dazu Zur Lage Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach Sonst: Diese Person darf nicht fahren. Bis: 04.01.2027 Du vertrittst heute Fuhrpark. Öffnen kann es: Einsatzleitung oder Kraftstoff. Mehr dazu Zur Lage Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102 Sonst: Ohne gültigen TÜV darf das Fahrzeug nicht fahren. Bis: 30.12.2026 Du vertrittst heute Fuhrpark. Öffnen kann es: Einsatzleitung oder Kraftstoff. Mehr dazu Zur Lage Stand 16:48 Dein Tag Mi 23.12. Bedarf der nächsten Woche Musterstadt Gbf · 10 Absperrgitter (Übung), 6 Warnleuchte (Übung) Probeheim Strecke · 2 Rottenwarngerät (Übung), 4 Handlam",
+     "nichtGelesen": 1
+    },
+    "assistent": {
+     "ort": "/assistent",
+     "nuetzlich": 192,
+     "band": 40,
+     "fertig": 192,
+     "rufe": 22,
+     "verschieden": 17,
+     "mehrfach": {
+      "kv_tabellen_lesen": 4,
+      "kv_tabellen_lesen_versioniert": 2,
+      "app_state_eigen_viele_lesen": 2
+     },
+     "langMax": 96,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 4035,
+     "anker": {
+      "josan-band": [
+       3890,
+       73
+      ],
+      "assistent.briefing": [
+       426,
+       15
+      ]
+     },
+     "text": "☰ Josan-Assistent 4 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent J Guten Morgen, P-Rolle-Material Dein Assistent für das Lager Heute Unterhaltung Aufträge Favoriten Verlauf Das Wichtigste für heute J Josan 06:30 Verstanden Gemeint : wer Zeit : 23.12.2026 Am Mittwoch, 23. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beispiel 200 HELFER Beispielhausen Bf · 07:00 – 15:00 Alle zeigen (+5) Quelle: Wochenplan FREI 12 Hanno Scheinbar Ida Fantasius Jaro Erfunden Kira Vorlage Lasse Attrappe Mila Modellmann Oda Skizze Piet Entwurf Quinn Schablone Romy Kulisse Silas Szenario Sverre Morgental Quelle: Mitarbeiterliste ABWESENDE 1 Nico Versuch ABWESEND genehmigt Quelle: Abwesenheiten Warum? Zur Quelle ZU BEACHTEN Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Wochenplan öffnen War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät. Was fehlt für meine Schicht? Welche Abweichungen sind offen? Wer arbeitet am 2. Oktober? Vergleiche Oktober mit September Was wäre wenn Adel Muster ausfällt? Gibt es Auffälligkeiten? Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der ",
+     "nichtGelesen": 0
+    }
+   },
+   "antworten": {
+    "Was brennt heute?": {
+     "ms": 32,
+     "rufe": 2,
+     "text": "In deiner Lage 26 Sachen 18 von dir 8 bei anderen im Betrieb 5 dringend WAS JETZT BEI DIR LIEGT 5 Probeheim Strecke: Handlampe (Übung) ist nicht bereit DRINGEND Probeheim Strecke · Do 24.12.2026 Bis: morgen Deine Aufgabe als Materialwirtschaft. Das Team fährt ohne dieses Material los. Der TÜV eines Fahrzeugs ist abgelaufen DRINGEND XX-UE 101 Bis: 17.12.2026 Du vertrittst heute Fuhrpark. Öffnen kan"
+    },
+    "Was ist heute meins?": {
+     "ms": 39,
+     "rufe": 6,
+     "text": "In deiner Lage 26 Sachen 18 von dir 8 bei anderen im Betrieb 5 dringend WAS JETZT BEI DIR LIEGT 5 Probeheim Strecke: Handlampe (Übung) ist nicht bereit DRINGEND Probeheim Strecke · Do 24.12.2026 Bis: morgen Deine Aufgabe als Materialwirtschaft. Das Team fährt ohne dieses Material los. Der TÜV eines Fahrzeugs ist abgelaufen DRINGEND XX-UE 101 Bis: 17.12.2026 Du vertrittst heute Fuhrpark. Öffnen kan"
+    },
+    "Welche Aufgaben sind überfällig?": {
+     "ms": 6,
+     "rufe": 7,
+     "text": "  J Josan 06:30 „Überfällig“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung oder Geschäftsführung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Einsatzleitung, Teamleiter, Geschäftsführung, Qualitätsmanagement, Administrator Ja, fragen"
+    },
+    "Wer arbeitet morgen?": {
+     "ms": 6,
+     "rufe": 2,
+     "text": "Verstanden Zeit : 24.12.2026 Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beis"
+    }
+   },
+   "fehler": {
+    "http4": [],
+    "konsole": [],
+    "schreiben": [
+     "POST /rest/v1/rpc/zwilling_fristen_wirksam",
+     "POST /rest/v1/rpc/tagesbericht_vorrat_ruhe",
+     "POST /rest/v1/rpc/netz_signal_regler_waechter_tage",
+     "POST /rest/v1/rpc/zwilling_katalog_stand",
+     "POST /rest/v1/rpc/zwilling_fakten_melden",
+     "POST /rest/v1/rpc/dokumente_offene_pflicht_zaehlen",
+     "POST /rest/v1/rpc/dokumente_koepfe_stand_seit",
+     "POST /rest/v1/rpc/verlauf_nutzung",
+     "POST /rest/v1/rpc/kv_tabellen_lesen_versioniert",
+     "POST /rest/v1/rpc/zwilling_glocke_ziele",
+     "PATCH /rest/v1/app_state",
+     "POST /rest/v1/rpc/verlauf_anhaengen",
+     "POST /rest/v1/rpc/zwilling_messung_stunden_setzen",
+     "POST /rest/v1/rpc/zwilling_kette_woche_spanne",
+     "POST /rest/v1/rpc/zwilling_ersatz_offene",
+     "POST /rest/v1/rpc/zwilling_vorausblick_fakten",
+     "POST /rest/v1/rpc/meine_vertretung_rechte",
+     "POST /rest/v1/rpc/verlauf_seite_brut",
+     "POST /rest/v1/rpc/planspiel_fassung_fakten_meine_1223",
+     "POST /rest/v1/rpc/zwilling_neu_berechnet_ablegen",
+     "POST /rest/v1/rpc/zwilling_ablauf_kontrolle",
+     "POST /rest/v1/rpc/zwilling_meine_ablaeufe",
+     "POST /rest/v1/rpc/zwilling_autonomie_einheitlich",
+     "POST /rest/v1/rpc/josan_gedaechtnis_schreiben"
+    ]
+   }
+  },
+  "material@17:30": {
+   "schirme": {
+    "start": {
+     "ort": "/lage",
+     "nuetzlich": 6458,
+     "band": null,
+     "fertig": 6458,
+     "rufe": 86,
+     "verschieden": 58,
+     "mehrfach": {
+      "role_permissions": 4,
+      "kv_tabellen_lesen": 4,
+      "app_state_eigen_viele_lesen": 4,
+      "plan_wochen": 3,
+      "plan_wochen_lesen": 3,
+      "zwilling_fakten_lesen": 3,
+      "zwilling_fakten_melden": 3,
+      "app_state_eigen_lesen": 3,
+      "rechte_katalog": 2,
+      "autopilot_stufen_lesen": 2,
+      "app_state:state:dokumente": 2,
+      "zwilling_fristen_wirksam": 2,
+      "zwilling_ablauf_stufen_lesen": 2,
+      "zwilling_schutz_regler_lesen": 2,
+      "zwilling_katalog_stand": 2
+     },
+     "langMax": 116,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 3932,
+     "anker": {},
+     "text": "☰ Lage 4 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Guten Tag, P-Rolle-Material Mittwoch, 23. Dezember · KW 52 Was jetzt bei dir liegt 26 offen Probeheim Strecke: Handlampe (Übung) ist nicht bereit Do 24.12.2026 Sonst: Das Team fährt ohne dieses Material los. Bis: morgen Deine Aufgabe als Materialwirtschaft. Mehr dazu Material-Position der Woche bearbeiten Der TÜV eines Fahrzeugs ist abgelaufen XX-UE 101 Sonst: Ohne gültigen TÜV darf das Fahrzeug nicht fahren. Überfällig seit: 17.12.2026 Du vertrittst heute Fuhrpark. Öffnen kann es: Einsatzleitung oder Kraftstoff. Mehr dazu Zur Lage Beispielhausen Bf: kein nutzbares Fahrzeug im Team Mo 28.12.2026, 07:00 Uhr Sonst: Kein Fahrzeug im Team ist nutzbar oder kein Fahrer darf es fahren. Bis: 28.12.2026, 07:00 Uhr Du vertrittst heute Fuhrpark. Öffnen kann es: Einsatzleitung oder Fahrgemeinschaft. Mehr dazu Zur Lage Der Führerschein eines Fahrers ist am Schichttag nicht gültig Joris Fernbach Sonst: Diese Person darf nicht fahren. Bis: 04.01.2027 Du vertrittst heute Fuhrpark. Öffnen kann es: Einsatzleitung oder Kraftstoff. Mehr dazu Zur Lage Der TÜV eines Fahrzeugs läuft bald ab XX-UE 102 Sonst: Ohne gültigen TÜV darf das Fahrzeug nicht fahren. Bis: 30.12.2026 Du vertrittst heute Fuhrpark. Öffnen kann es: Einsatzleitung oder Kraftstoff. Mehr dazu Zur Lage Stand 16:48 Dein Abend Blick auf Do 24.12. Heute erledigt Heute ist noch nichts als erledigt eingetragen. Für morgen noch offen Für morgen vorzubereiten 4 × Handlampe (Übung) · Probe",
+     "nichtGelesen": 1
+    },
+    "assistent": {
+     "ort": "/assistent",
+     "nuetzlich": 205,
+     "band": 40,
+     "fertig": 205,
+     "rufe": 21,
+     "verschieden": 17,
+     "mehrfach": {
+      "kv_tabellen_lesen": 3,
+      "kv_tabellen_lesen_versioniert": 2,
+      "app_state_eigen_viele_lesen": 2
+     },
+     "langMax": 108,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 4012,
+     "anker": {
+      "josan-band": [
+       3867,
+       73
+      ],
+      "assistent.briefing": [
+       403,
+       15
+      ]
+     },
+     "text": "☰ Josan-Assistent 4 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent J Guten Tag, P-Rolle-Material Dein Assistent für das Lager Heute Unterhaltung Aufträge Favoriten Verlauf Das Wichtigste für heute J Josan 17:30 Verstanden Gemeint : wer Zeit : 23.12.2026 Am Mittwoch, 23. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beispiel 200 HELFER Beispielhausen Bf · 07:00 – 15:00 Alle zeigen (+5) Quelle: Wochenplan FREI 12 Hanno Scheinbar Ida Fantasius Jaro Erfunden Kira Vorlage Lasse Attrappe Mila Modellmann Oda Skizze Piet Entwurf Quinn Schablone Romy Kulisse Silas Szenario Sverre Morgental Quelle: Mitarbeiterliste ABWESENDE 1 Nico Versuch ABWESEND genehmigt Quelle: Abwesenheiten Warum? Zur Quelle ZU BEACHTEN Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Wochenplan öffnen War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät. Was fehlt für meine Schicht? Welche Abweichungen sind offen? Wer arbeitet am 2. Oktober? Vergleiche Oktober mit September Was wäre wenn Adel Muster ausfällt? Gibt es Auffälligkeiten? Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App",
+     "nichtGelesen": 0
+    }
+   },
+   "antworten": {
+    "Was brennt heute?": {
+     "ms": 6,
+     "rufe": 2,
+     "text": "In deiner Lage 26 Sachen 18 von dir 8 bei anderen im Betrieb 5 dringend WAS JETZT BEI DIR LIEGT 5 Probeheim Strecke: Handlampe (Übung) ist nicht bereit DRINGEND Probeheim Strecke · Do 24.12.2026 Bis: morgen Deine Aufgabe als Materialwirtschaft. Das Team fährt ohne dieses Material los. Der TÜV eines Fahrzeugs ist abgelaufen DRINGEND XX-UE 101 Bis: 17.12.2026 Du vertrittst heute Fuhrpark. Öffnen kan"
+    },
+    "Was ist heute meins?": {
+     "ms": 34,
+     "rufe": 26,
+     "text": "In deiner Lage 26 Sachen 18 von dir 8 bei anderen im Betrieb 5 dringend WAS JETZT BEI DIR LIEGT 5 Probeheim Strecke: Handlampe (Übung) ist nicht bereit DRINGEND Probeheim Strecke · Do 24.12.2026 Bis: morgen Deine Aufgabe als Materialwirtschaft. Das Team fährt ohne dieses Material los. Der TÜV eines Fahrzeugs ist abgelaufen DRINGEND XX-UE 101 Bis: 17.12.2026 Du vertrittst heute Fuhrpark. Öffnen kan"
+    },
+    "Welche Aufgaben sind überfällig?": {
+     "ms": 6,
+     "rufe": 35,
+     "text": "  J Josan 17:30 „Überfällig“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung oder Geschäftsführung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Einsatzleitung, Teamleiter, Geschäftsführung, Qualitätsmanagement, Administrator Ja, fragen"
+    },
+    "Wer arbeitet morgen?": {
+     "ms": 19,
+     "rufe": 20,
+     "text": "Verstanden Zeit : 24.12.2026 Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beis"
+    }
+   },
+   "fehler": {
+    "http4": [],
+    "konsole": [],
+    "schreiben": [
+     "POST /rest/v1/rpc/zwilling_fristen_wirksam",
+     "POST /rest/v1/rpc/tagesbericht_vorrat_ruhe",
+     "POST /rest/v1/rpc/netz_signal_regler_waechter_tage",
+     "POST /rest/v1/rpc/zwilling_katalog_stand",
+     "POST /rest/v1/rpc/zwilling_fakten_melden",
+     "POST /rest/v1/rpc/dokumente_offene_pflicht_zaehlen",
+     "POST /rest/v1/rpc/dokumente_koepfe_stand_seit",
+     "POST /rest/v1/rpc/verlauf_nutzung",
+     "POST /rest/v1/rpc/kv_tabellen_lesen_versioniert",
+     "POST /rest/v1/rpc/zwilling_glocke_ziele",
+     "PATCH /rest/v1/app_state",
+     "POST /rest/v1/rpc/verlauf_anhaengen",
+     "POST /rest/v1/rpc/zwilling_messung_stunden_setzen",
+     "POST /rest/v1/rpc/zwilling_kette_woche_spanne",
+     "POST /rest/v1/rpc/zwilling_ersatz_offene",
+     "POST /rest/v1/rpc/zwilling_vorausblick_fakten",
+     "POST /rest/v1/rpc/meine_vertretung_rechte",
+     "POST /rest/v1/rpc/verlauf_seite_brut",
+     "POST /rest/v1/rpc/planspiel_fassung_fakten_meine_1223",
+     "POST /rest/v1/rpc/zwilling_neu_berechnet_ablegen",
+     "POST /rest/v1/rpc/zwilling_ablauf_kontrolle",
+     "POST /rest/v1/rpc/zwilling_meine_ablaeufe",
+     "POST /rest/v1/rpc/zwilling_autonomie_einheitlich",
+     "POST /rest/v1/rpc/josan_gedaechtnis_schreiben",
+     "POST /rest/v1/rpc/josan_band_zaehlen"
+    ]
+   }
+  },
+  "projektmanager@06:30": {
+   "schirme": {
+    "start": {
+     "ort": "/lage",
+     "nuetzlich": 1894,
+     "band": null,
+     "fertig": 2578,
+     "rufe": 56,
+     "verschieden": 39,
+     "mehrfach": {
+      "role_permissions": 4,
+      "kv_tabellen_lesen": 3,
+      "app_state_eigen_viele_lesen": 3,
+      "zwilling_fakten_melden": 3,
+      "rechte_katalog": 2,
+      "autopilot_stufen_lesen": 2,
+      "plan_wochen": 2,
+      "plan_wochen_lesen": 2,
+      "zwilling_fakten_lesen": 2,
+      "zwilling_ablauf_stufen_lesen": 2,
+      "zwilling_schutz_regler_lesen": 2,
+      "kv_tabellen_lesen_versioniert": 2
+     },
+     "langMax": 100,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 3542,
+     "anker": {},
+     "text": "☰ Lage 2 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Guten Morgen, P-Rolle-Projektmanager Mittwoch, 23. Dezember · KW 52 Was jetzt bei dir liegt 15 offen Das bestellte Budget ist fast verbraucht Projekt Übung Zwei · Los P-9002 Sonst: Weitere Stunden sind nicht mehr gedeckt. Deine Aufgabe als Projektmanager. Mehr dazu Projekt öffnen Geleistete Stunden haben keine Position im Leistungsverzeichnis Projekt Übung Eins · Funktion 200 HELFER Sonst: Diese Stunden lassen sich so nicht abrechnen. Deine Aufgabe als Projektmanager. Mehr dazu Projekt öffnen Geleistete Stunden haben keine Position im Leistungsverzeichnis Projekt Übung Zwei · Funktion 300 SAS Sonst: Diese Stunden lassen sich so nicht abrechnen. Deine Aufgabe als Projektmanager. Mehr dazu Projekt öffnen Fast alles ist abgerufen Projekt Übung Zwei, Los P-9002 Sonst: Weitere Stunden sind nicht mehr gedeckt. Bis: 30.12.2026 Deine Aufgabe als Projektmanager. Mehr dazu Nachtrag prüfen Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Sonst: Vorher beginnt keine Maßnahme. Zuständig ist Qualitätsmanagement. Du siehst es als Projektmanager. Mehr dazu Bewerten Stand 16:48 Dein Tag Mi 23.12. Lose knapp am Soll Projekt Übung Zwei · Los P-9002 · noch 100 % übrig · 1 Position knapp 1 Soll und Ist je Los Projekt Übung Drei · Los P-9003 · noch 100 % übrig Projekt Übung Zwei · Los P-9002 · noch 100 % übrig +1 weitere 3 Laufende Ketten 8 Geprüft, nichts zu tun für dich (4) Josan übernimmt für dich Prüfe die Machbarkeit",
+     "nichtGelesen": 0
+    },
+    "assistent": {
+     "ort": "/assistent",
+     "nuetzlich": 187,
+     "band": 32,
+     "fertig": 187,
+     "rufe": 25,
+     "verschieden": 19,
+     "mehrfach": {
+      "kv_tabellen_lesen": 4,
+      "zwilling_fakten_lesen": 2,
+      "kv_tabellen_lesen_versioniert": 2,
+      "app_state_eigen_viele_lesen": 2
+     },
+     "langMax": 88,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 4035,
+     "anker": {
+      "josan-band": [
+       3890,
+       73
+      ],
+      "assistent.briefing": [
+       426,
+       15
+      ]
+     },
+     "text": "☰ Josan-Assistent 2 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent J Guten Morgen, P-Rolle-Projektmanager Dein Assistent für die Projekte Heute Unterhaltung Aufträge Favoriten Verlauf Das Wichtigste für heute J Josan 06:30 Verstanden Gemeint : wer Zeit : 23.12.2026 Am Mittwoch, 23. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beispiel 200 HELFER Beispielhausen Bf · 07:00 – 15:00 Alle zeigen (+5) Quelle: Wochenplan FREI 12 Hanno Scheinbar Ida Fantasius Jaro Erfunden Kira Vorlage Lasse Attrappe Mila Modellmann Oda Skizze Piet Entwurf Quinn Schablone Romy Kulisse Silas Szenario Sverre Morgental Quelle: Mitarbeiterliste ABWESENDE 1 Nico Versuch ABWESEND genehmigt Quelle: Abwesenheiten Warum? Zur Quelle ZU BEACHTEN Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Wochenplan öffnen War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät. Was fehlt für meine Schicht? Welche Abweichungen sind offen? Wer arbeitet am 2. Oktober? Vergleiche Oktober mit September Was wäre wenn Adel Muster ausfällt? Gibt es Auffälligkeiten? Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den D",
+     "nichtGelesen": 0
+    }
+   },
+   "antworten": {
+    "Was brennt heute?": {
+     "ms": 49,
+     "rufe": 2,
+     "text": "In deiner Lage 15 Sachen 7 von dir 8 bei anderen im Betrieb WAS JETZT BEI DIR LIEGT 5 Das bestellte Budget ist fast verbraucht Projekt Übung Zwei · Los P-9002 Deine Aufgabe als Projektmanager. Weitere Stunden sind nicht mehr gedeckt. Geleistete Stunden haben keine Position im Leistungsverzeichnis Projekt Übung Eins · Funktion 200 HELFER Deine Aufgabe als Projektmanager. Diese Stunden lassen sich s"
+    },
+    "Was ist heute meins?": {
+     "ms": 41,
+     "rufe": 6,
+     "text": "In deiner Lage 15 Sachen 7 von dir 8 bei anderen im Betrieb WAS JETZT BEI DIR LIEGT 5 Das bestellte Budget ist fast verbraucht Projekt Übung Zwei · Los P-9002 Deine Aufgabe als Projektmanager. Weitere Stunden sind nicht mehr gedeckt. Geleistete Stunden haben keine Position im Leistungsverzeichnis Projekt Übung Eins · Funktion 200 HELFER Deine Aufgabe als Projektmanager. Diese Stunden lassen sich s"
+    },
+    "Welche Aufgaben sind überfällig?": {
+     "ms": 4,
+     "rufe": 7,
+     "text": "  J Josan 06:30 „Überfällig“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung oder Geschäftsführung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Einsatzleitung, Teamleiter, Geschäftsführung, Qualitätsmanagement, Administrator Ja, fragen"
+    },
+    "Wer arbeitet morgen?": {
+     "ms": 17,
+     "rufe": 2,
+     "text": "Verstanden Zeit : 24.12.2026 Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beis"
+    }
+   },
+   "fehler": {
+    "http4": [],
+    "konsole": [],
+    "schreiben": [
+     "POST /rest/v1/rpc/zwilling_fristen_wirksam",
+     "POST /rest/v1/rpc/tagesbericht_vorrat_ruhe",
+     "POST /rest/v1/rpc/netz_signal_regler_waechter_tage",
+     "POST /rest/v1/rpc/audit_probe_lage",
+     "POST /rest/v1/rpc/zwilling_katalog_stand",
+     "POST /rest/v1/rpc/zwilling_fakten_melden",
+     "POST /rest/v1/rpc/dokumente_offene_pflicht_zaehlen",
+     "POST /rest/v1/rpc/dokumente_koepfe_stand_seit",
+     "POST /rest/v1/rpc/verlauf_nutzung",
+     "POST /rest/v1/rpc/kv_tabellen_lesen_versioniert",
+     "POST /rest/v1/rpc/zwilling_glocke_ziele",
+     "PATCH /rest/v1/app_state",
+     "POST /rest/v1/rpc/verlauf_anhaengen",
+     "POST /rest/v1/rpc/zwilling_messung_stunden_setzen",
+     "POST /rest/v1/rpc/zwilling_kette_woche_spanne",
+     "POST /rest/v1/rpc/zwilling_ersatz_offene",
+     "POST /rest/v1/rpc/zwilling_vorausblick_fakten",
+     "POST /rest/v1/rpc/meine_vertretung_rechte",
+     "POST /rest/v1/rpc/verlauf_seite_brut",
+     "POST /rest/v1/rpc/planspiel_fassung_fakten_meine_1223",
+     "POST /rest/v1/rpc/zwilling_neu_berechnet_ablegen",
+     "POST /rest/v1/rpc/zwilling_ablauf_kontrolle",
+     "POST /rest/v1/rpc/zwilling_meine_ablaeufe",
+     "POST /rest/v1/rpc/zwilling_autonomie_einheitlich",
+     "POST /rest/v1/rpc/josan_gedaechtnis_schreiben"
+    ]
+   }
+  },
+  "projektmanager@17:30": {
+   "schirme": {
+    "start": {
+     "ort": "/lage",
+     "nuetzlich": 6630,
+     "band": null,
+     "fertig": 6630,
+     "rufe": 94,
+     "verschieden": 60,
+     "mehrfach": {
+      "kv_tabellen_lesen": 5,
+      "app_state_eigen_lesen": 5,
+      "role_permissions": 4,
+      "plan_wochen_lesen": 4,
+      "app_state_eigen_viele_lesen": 4,
+      "zwilling_fakten_melden": 4,
+      "plan_wochen": 3,
+      "zwilling_fakten_lesen": 3,
+      "rechte_katalog": 2,
+      "autopilot_stufen_lesen": 2,
+      "app_state:in.(plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:w": 2,
+      "app_state:state:dokumente": 2,
+      "zwilling_ablauf_stufen_lesen": 2,
+      "zwilling_schutz_regler_lesen": 2,
+      "zwilling_fristen_wirksam": 2
+     },
+     "langMax": 111,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 3429,
+     "anker": {},
+     "text": "☰ Lage 2 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Guten Tag, P-Rolle-Projektmanager Mittwoch, 23. Dezember · KW 52 Was jetzt bei dir liegt 15 offen Das bestellte Budget ist fast verbraucht Projekt Übung Zwei · Los P-9002 Sonst: Weitere Stunden sind nicht mehr gedeckt. Deine Aufgabe als Projektmanager. Mehr dazu Projekt öffnen Geleistete Stunden haben keine Position im Leistungsverzeichnis Projekt Übung Eins · Funktion 200 HELFER Sonst: Diese Stunden lassen sich so nicht abrechnen. Deine Aufgabe als Projektmanager. Mehr dazu Projekt öffnen Geleistete Stunden haben keine Position im Leistungsverzeichnis Projekt Übung Zwei · Funktion 300 SAS Sonst: Diese Stunden lassen sich so nicht abrechnen. Deine Aufgabe als Projektmanager. Mehr dazu Projekt öffnen Fast alles ist abgerufen Projekt Übung Zwei, Los P-9002 Sonst: Weitere Stunden sind nicht mehr gedeckt. Bis: 30.12.2026 Deine Aufgabe als Projektmanager. Mehr dazu Nachtrag prüfen Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Sonst: Vorher beginnt keine Maßnahme. Zuständig ist Qualitätsmanagement. Du siehst es als Projektmanager. Mehr dazu Bewerten Stand 16:49 Dein Abend Blick auf Do 24.12. Heute erledigt Heute ist noch nichts als erledigt eingetragen. Morgen im Einsatz Testdorf BÜ · 06:00–14:00 · 2 Leute · 1 nicht bestätigt Beispielhausen Bf · 07:00–15:00 · 3 Leute +2 weitere 11 Geprüft, nichts zu tun für dich (1) Josan übernimmt für dich Prüfe die Machbarkeit eines Auftrags. Lege die Baustelle aus de",
+     "nichtGelesen": 0
+    },
+    "assistent": {
+     "ort": "/assistent",
+     "nuetzlich": 216,
+     "band": 44,
+     "fertig": 216,
+     "rufe": 22,
+     "verschieden": 18,
+     "mehrfach": {
+      "kv_tabellen_lesen": 3,
+      "kv_tabellen_lesen_versioniert": 2,
+      "app_state_eigen_viele_lesen": 2
+     },
+     "langMax": 105,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 4035,
+     "anker": {
+      "josan-band": [
+       3890,
+       73
+      ],
+      "assistent.briefing": [
+       426,
+       15
+      ]
+     },
+     "text": "☰ Josan-Assistent 2 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent J Guten Tag, P-Rolle-Projektmanager Dein Assistent für die Projekte Heute Unterhaltung Aufträge Favoriten Verlauf Das Wichtigste für heute J Josan 17:30 Verstanden Gemeint : wer Zeit : 23.12.2026 Am Mittwoch, 23. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beispiel 200 HELFER Beispielhausen Bf · 07:00 – 15:00 Alle zeigen (+5) Quelle: Wochenplan FREI 12 Hanno Scheinbar Ida Fantasius Jaro Erfunden Kira Vorlage Lasse Attrappe Mila Modellmann Oda Skizze Piet Entwurf Quinn Schablone Romy Kulisse Silas Szenario Sverre Morgental Quelle: Mitarbeiterliste ABWESENDE 1 Nico Versuch ABWESEND genehmigt Quelle: Abwesenheiten Warum? Zur Quelle ZU BEACHTEN Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Wochenplan öffnen War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät. Was fehlt für meine Schicht? Welche Abweichungen sind offen? Wer arbeitet am 2. Oktober? Vergleiche Oktober mit September Was wäre wenn Adel Muster ausfällt? Gibt es Auffälligkeiten? Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Date",
+     "nichtGelesen": 0
+    }
+   },
+   "antworten": {
+    "Was brennt heute?": {
+     "ms": 33,
+     "rufe": 2,
+     "text": "In deiner Lage 15 Sachen 7 von dir 8 bei anderen im Betrieb WAS JETZT BEI DIR LIEGT 5 Das bestellte Budget ist fast verbraucht Projekt Übung Zwei · Los P-9002 Deine Aufgabe als Projektmanager. Weitere Stunden sind nicht mehr gedeckt. Geleistete Stunden haben keine Position im Leistungsverzeichnis Projekt Übung Eins · Funktion 200 HELFER Deine Aufgabe als Projektmanager. Diese Stunden lassen sich s"
+    },
+    "Was ist heute meins?": {
+     "ms": 45,
+     "rufe": 28,
+     "text": "In deiner Lage 15 Sachen 7 von dir 8 bei anderen im Betrieb WAS JETZT BEI DIR LIEGT 5 Das bestellte Budget ist fast verbraucht Projekt Übung Zwei · Los P-9002 Deine Aufgabe als Projektmanager. Weitere Stunden sind nicht mehr gedeckt. Geleistete Stunden haben keine Position im Leistungsverzeichnis Projekt Übung Eins · Funktion 200 HELFER Deine Aufgabe als Projektmanager. Diese Stunden lassen sich s"
+    },
+    "Welche Aufgaben sind überfällig?": {
+     "ms": 10,
+     "rufe": 10,
+     "text": "  J Josan 17:30 „Überfällig“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung oder Geschäftsführung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Einsatzleitung, Teamleiter, Geschäftsführung, Qualitätsmanagement, Administrator Ja, fragen"
+    },
+    "Wer arbeitet morgen?": {
+     "ms": 29,
+     "rufe": 48,
+     "text": "Verstanden Zeit : 24.12.2026 Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beis"
+    }
+   },
+   "fehler": {
+    "http4": [],
+    "konsole": [],
+    "schreiben": [
+     "POST /rest/v1/rpc/zwilling_fristen_wirksam",
+     "POST /rest/v1/rpc/tagesbericht_vorrat_ruhe",
+     "POST /rest/v1/rpc/netz_signal_regler_waechter_tage",
+     "POST /rest/v1/rpc/audit_probe_lage",
+     "POST /rest/v1/rpc/zwilling_katalog_stand",
+     "POST /rest/v1/rpc/zwilling_fakten_melden",
+     "POST /rest/v1/rpc/dokumente_offene_pflicht_zaehlen",
+     "POST /rest/v1/rpc/dokumente_koepfe_stand_seit",
+     "POST /rest/v1/rpc/verlauf_nutzung",
+     "POST /rest/v1/rpc/kv_tabellen_lesen_versioniert",
+     "POST /rest/v1/rpc/zwilling_glocke_ziele",
+     "PATCH /rest/v1/app_state",
+     "POST /rest/v1/rpc/verlauf_anhaengen",
+     "POST /rest/v1/rpc/zwilling_messung_stunden_setzen",
+     "POST /rest/v1/rpc/zwilling_kette_woche_spanne",
+     "POST /rest/v1/rpc/zwilling_ersatz_offene",
+     "POST /rest/v1/rpc/zwilling_vorausblick_fakten",
+     "POST /rest/v1/rpc/meine_vertretung_rechte",
+     "POST /rest/v1/rpc/verlauf_seite_brut",
+     "POST /rest/v1/rpc/planspiel_fassung_fakten_meine_1223",
+     "POST /rest/v1/rpc/zwilling_neu_berechnet_ablegen",
+     "POST /rest/v1/rpc/zwilling_ablauf_kontrolle",
+     "POST /rest/v1/rpc/zwilling_meine_ablaeufe",
+     "POST /rest/v1/rpc/zwilling_autonomie_einheitlich",
+     "POST /rest/v1/rpc/josan_gedaechtnis_schreiben",
+     "POST /rest/v1/rpc/josan_band_zaehlen"
+    ]
+   }
+  },
+  "statistiker@06:30": {
+   "schirme": {
+    "start": {
+     "ort": "/lage",
+     "nuetzlich": 6513,
+     "band": null,
+     "fertig": 6513,
+     "rufe": 55,
+     "verschieden": 36,
+     "mehrfach": {
+      "role_permissions": 4,
+      "zwilling_fakten_melden": 4,
+      "kv_tabellen_lesen": 3,
+      "app_state_eigen_viele_lesen": 3,
+      "zwilling_fakten_lesen": 3,
+      "rechte_katalog": 2,
+      "autopilot_stufen_lesen": 2,
+      "plan_wochen": 2,
+      "plan_wochen_lesen": 2,
+      "zwilling_ablauf_stufen_lesen": 2,
+      "zwilling_schutz_regler_lesen": 2,
+      "kv_tabellen_lesen_versioniert": 2
+     },
+     "langMax": 117,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 3530,
+     "anker": {},
+     "text": "☰ Lage 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Guten Morgen, P-Rolle-Statistiker Mittwoch, 23. Dezember · KW 52 Was jetzt bei dir liegt 14 offen Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Sonst: Vorher beginnt keine Maßnahme. Zuständig ist Qualitätsmanagement. Du siehst es als Statistiker. Mehr dazu Bewerten Eine Rechnung ist nicht bezahlt Musterstadt Gbf Sonst: Das Geld fehlt weiter. Überfällig seit: 19.12.2026 Zuständig ist Geschäftsführung. Du siehst es als Statistiker. Mehr dazu Rechnung öffnen Fehlende Rechnungen: 6 Modellingen Hbf und 5 weitere Stellen Sonst: Die geleistete Arbeit ist nicht abgerechnet. Bis: heute Zuständig ist LN-Management. Du siehst es als Statistiker. Mehr dazu Woche öffnen Das bestellte Budget ist fast verbraucht Projekt Übung Zwei · Los P-9002 Sonst: Weitere Stunden sind nicht mehr gedeckt. Zuständig ist Projektmanager. Du siehst es als Statistiker. Mehr dazu Projekt öffnen Stunden ohne LV-Position: 4 Projekt Übung Eins · Funktion 200 HELFER und 3 weitere Stellen Sonst: Diese Stunden lassen sich so nicht abrechnen. Zuständig ist Projektmanager. Du siehst es als Statistiker. Mehr dazu Projekt öffnen Stand 16:49 Dein Tag Mi 23.12. Kosten ohne Baustelle 25 Heute im Einsatz Testdorf BÜ · 06:00–14:00 · 2 Leute · 1 nicht bestätigt Beispielhausen Bf · 07:00–15:00 · 3 Leute +2 weitere 11 Geprüft, nichts zu tun für dich (1) Josan übernimmt für dich Ordne die offenen Kosten zu. Simuliere einen Auftrag mit Unterkunft statt",
+     "nichtGelesen": 0
+    },
+    "assistent": {
+     "ort": "/assistent",
+     "nuetzlich": 167,
+     "band": 38,
+     "fertig": 167,
+     "rufe": 22,
+     "verschieden": 17,
+     "mehrfach": {
+      "kv_tabellen_lesen": 4,
+      "kv_tabellen_lesen_versioniert": 2,
+      "app_state_eigen_viele_lesen": 2
+     },
+     "langMax": 83,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 4035,
+     "anker": {
+      "josan-band": [
+       3890,
+       73
+      ],
+      "assistent.briefing": [
+       426,
+       15
+      ]
+     },
+     "text": "☰ Josan-Assistent 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent J Guten Morgen, P-Rolle-Statistiker Dein Assistent für die Auswertung Heute Unterhaltung Aufträge Favoriten Verlauf Das Wichtigste für heute J Josan 06:30 Verstanden Gemeint : wer Zeit : 23.12.2026 Am Mittwoch, 23. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beispiel 200 HELFER Beispielhausen Bf · 07:00 – 15:00 Alle zeigen (+5) Quelle: Wochenplan FREI 12 Hanno Scheinbar Ida Fantasius Jaro Erfunden Kira Vorlage Lasse Attrappe Mila Modellmann Oda Skizze Piet Entwurf Quinn Schablone Romy Kulisse Silas Szenario Sverre Morgental Quelle: Mitarbeiterliste ABWESENDE 1 Nico Versuch ABWESEND genehmigt Quelle: Abwesenheiten Warum? Zur Quelle ZU BEACHTEN Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Wochenplan öffnen War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät. Was fehlt für meine Schicht? Welche Abweichungen sind offen? Wer arbeitet am 2. Oktober? Vergleiche Oktober mit September Was wäre wenn Adel Muster ausfällt? Gibt es Auffälligkeiten? Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Da",
+     "nichtGelesen": 0
+    }
+   },
+   "antworten": {
+    "Was brennt heute?": {
+     "ms": 16,
+     "rufe": 2,
+     "text": "In deiner Lage 14 Sachen 1 dringend Keine von dir, du siehst sie nur. WAS JETZT BEI DIR LIEGT 5 Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Zuständig ist Qualitätsmanagement. Du siehst es als Statistiker. Vorher beginnt keine Maßnahme. Eine Rechnung ist nicht bezahlt DRINGEND Musterstadt Gbf Bis: 19.12.2026 Zuständig ist Geschäftsführung. Du siehst es als Statistiker. "
+    },
+    "Was ist heute meins?": {
+     "ms": 33,
+     "rufe": 5,
+     "text": "In deiner Lage 14 Sachen 1 dringend Keine von dir, du siehst sie nur. WAS JETZT BEI DIR LIEGT 5 Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Zuständig ist Qualitätsmanagement. Du siehst es als Statistiker. Vorher beginnt keine Maßnahme. Eine Rechnung ist nicht bezahlt DRINGEND Musterstadt Gbf Bis: 19.12.2026 Zuständig ist Geschäftsführung. Du siehst es als Statistiker. "
+    },
+    "Welche Aufgaben sind überfällig?": {
+     "ms": 14,
+     "rufe": 7,
+     "text": "  J Josan 06:30 „Überfällig“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung oder Geschäftsführung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Einsatzleitung, Teamleiter, Geschäftsführung, Qualitätsmanagement, Administrator Ja, fragen"
+    },
+    "Wer arbeitet morgen?": {
+     "ms": 18,
+     "rufe": 2,
+     "text": "Verstanden Zeit : 24.12.2026 Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beis"
+    }
+   },
+   "fehler": {
+    "http4": [],
+    "konsole": [],
+    "schreiben": [
+     "POST /rest/v1/rpc/zwilling_fristen_wirksam",
+     "POST /rest/v1/rpc/tagesbericht_vorrat_ruhe",
+     "POST /rest/v1/rpc/netz_signal_regler_waechter_tage",
+     "POST /rest/v1/rpc/zwilling_katalog_stand",
+     "POST /rest/v1/rpc/zwilling_fakten_melden",
+     "POST /rest/v1/rpc/dokumente_offene_pflicht_zaehlen",
+     "POST /rest/v1/rpc/dokumente_koepfe_stand_seit",
+     "POST /rest/v1/rpc/verlauf_nutzung",
+     "POST /rest/v1/rpc/kv_tabellen_lesen_versioniert",
+     "POST /rest/v1/rpc/zwilling_glocke_ziele",
+     "PATCH /rest/v1/app_state",
+     "POST /rest/v1/rpc/verlauf_anhaengen",
+     "POST /rest/v1/rpc/zwilling_messung_stunden_setzen",
+     "POST /rest/v1/rpc/zwilling_kette_woche_spanne",
+     "POST /rest/v1/rpc/zwilling_ersatz_offene",
+     "POST /rest/v1/rpc/zwilling_vorausblick_fakten",
+     "POST /rest/v1/rpc/meine_vertretung_rechte",
+     "POST /rest/v1/rpc/verlauf_seite_brut",
+     "POST /rest/v1/rpc/planspiel_fassung_fakten_meine_1223",
+     "POST /rest/v1/rpc/zwilling_neu_berechnet_ablegen",
+     "POST /rest/v1/rpc/zwilling_ablauf_kontrolle",
+     "POST /rest/v1/rpc/zwilling_meine_ablaeufe",
+     "POST /rest/v1/rpc/zwilling_autonomie_einheitlich",
+     "POST /rest/v1/rpc/josan_gedaechtnis_schreiben"
+    ]
+   }
+  },
+  "statistiker@17:30": {
+   "schirme": {
+    "start": {
+     "ort": "/lage",
+     "nuetzlich": 6335,
+     "band": null,
+     "fertig": 6335,
+     "rufe": 91,
+     "verschieden": 59,
+     "mehrfach": {
+      "kv_tabellen_lesen": 5,
+      "app_state_eigen_viele_lesen": 5,
+      "role_permissions": 4,
+      "zwilling_fakten_melden": 4,
+      "app_state_eigen_lesen": 4,
+      "plan_wochen": 3,
+      "plan_wochen_lesen": 3,
+      "zwilling_fakten_lesen": 3,
+      "rechte_katalog": 2,
+      "autopilot_stufen_lesen": 2,
+      "app_state:state:dokumente": 2,
+      "zwilling_fristen_wirksam": 2,
+      "zwilling_ablauf_stufen_lesen": 2,
+      "zwilling_katalog_stand": 2,
+      "dokumente_koepfe_stand_seit": 2
+     },
+     "langMax": 117,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 3551,
+     "anker": {},
+     "text": "☰ Lage 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Guten Tag, P-Rolle-Statistiker Mittwoch, 23. Dezember · KW 52 Was jetzt bei dir liegt 14 offen Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Sonst: Vorher beginnt keine Maßnahme. Zuständig ist Qualitätsmanagement. Du siehst es als Statistiker. Mehr dazu Bewerten Eine Rechnung ist nicht bezahlt Musterstadt Gbf Sonst: Das Geld fehlt weiter. Überfällig seit: 19.12.2026 Zuständig ist Geschäftsführung. Du siehst es als Statistiker. Mehr dazu Rechnung öffnen Fehlende Rechnungen: 6 Modellingen Hbf und 5 weitere Stellen Sonst: Die geleistete Arbeit ist nicht abgerechnet. Bis: heute Zuständig ist LN-Management. Du siehst es als Statistiker. Mehr dazu Woche öffnen Das bestellte Budget ist fast verbraucht Projekt Übung Zwei · Los P-9002 Sonst: Weitere Stunden sind nicht mehr gedeckt. Zuständig ist Projektmanager. Du siehst es als Statistiker. Mehr dazu Projekt öffnen Stunden ohne LV-Position: 4 Projekt Übung Eins · Funktion 200 HELFER und 3 weitere Stellen Sonst: Diese Stunden lassen sich so nicht abrechnen. Zuständig ist Projektmanager. Du siehst es als Statistiker. Mehr dazu Projekt öffnen Stand 16:49 Dein Abend Blick auf Do 24.12. Heute erledigt Heute ist noch nichts als erledigt eingetragen. Für morgen noch offen Kosten ohne Baustelle 25 Morgen im Einsatz Testdorf BÜ · 06:00–14:00 · 2 Leute · 1 nicht bestätigt Beispielhausen Bf · 07:00–15:00 · 3 Leute +2 weitere 11 Josan übernimmt für dich Ordne die offe",
+     "nichtGelesen": 0
+    },
+    "assistent": {
+     "ort": "/assistent",
+     "nuetzlich": 240,
+     "band": 47,
+     "fertig": 240,
+     "rufe": 20,
+     "verschieden": 17,
+     "mehrfach": {
+      "kv_tabellen_lesen": 3,
+      "kv_tabellen_lesen_versioniert": 2
+     },
+     "langMax": 160,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 4035,
+     "anker": {
+      "josan-band": [
+       3890,
+       73
+      ],
+      "assistent.briefing": [
+       426,
+       15
+      ]
+     },
+     "text": "☰ Josan-Assistent 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent J Guten Tag, P-Rolle-Statistiker Dein Assistent für die Auswertung Heute Unterhaltung Aufträge Favoriten Verlauf Das Wichtigste für heute J Josan 17:30 Verstanden Gemeint : wer Zeit : 23.12.2026 Am Mittwoch, 23. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beispiel 200 HELFER Beispielhausen Bf · 07:00 – 15:00 Alle zeigen (+5) Quelle: Wochenplan FREI 12 Hanno Scheinbar Ida Fantasius Jaro Erfunden Kira Vorlage Lasse Attrappe Mila Modellmann Oda Skizze Piet Entwurf Quinn Schablone Romy Kulisse Silas Szenario Sverre Morgental Quelle: Mitarbeiterliste ABWESENDE 1 Nico Versuch ABWESEND genehmigt Quelle: Abwesenheiten Warum? Zur Quelle ZU BEACHTEN Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Wochenplan öffnen War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät. Was fehlt für meine Schicht? Welche Abweichungen sind offen? Wer arbeitet am 2. Oktober? Vergleiche Oktober mit September Was wäre wenn Adel Muster ausfällt? Gibt es Auffälligkeiten? Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten",
+     "nichtGelesen": 0
+    }
+   },
+   "antworten": {
+    "Was brennt heute?": {
+     "ms": 14,
+     "rufe": 2,
+     "text": "In deiner Lage 14 Sachen 1 dringend Keine von dir, du siehst sie nur. WAS JETZT BEI DIR LIEGT 5 Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Zuständig ist Qualitätsmanagement. Du siehst es als Statistiker. Vorher beginnt keine Maßnahme. Eine Rechnung ist nicht bezahlt DRINGEND Musterstadt Gbf Bis: 19.12.2026 Zuständig ist Geschäftsführung. Du siehst es als Statistiker. "
+    },
+    "Was ist heute meins?": {
+     "ms": 45,
+     "rufe": 31,
+     "text": "In deiner Lage 14 Sachen 1 dringend Keine von dir, du siehst sie nur. WAS JETZT BEI DIR LIEGT 5 Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Zuständig ist Qualitätsmanagement. Du siehst es als Statistiker. Vorher beginnt keine Maßnahme. Eine Rechnung ist nicht bezahlt DRINGEND Musterstadt Gbf Bis: 19.12.2026 Zuständig ist Geschäftsführung. Du siehst es als Statistiker. "
+    },
+    "Welche Aufgaben sind überfällig?": {
+     "ms": 4,
+     "rufe": 6,
+     "text": "  J Josan 17:30 „Überfällig“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung oder Geschäftsführung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Einsatzleitung, Teamleiter, Geschäftsführung, Qualitätsmanagement, Administrator Ja, fragen"
+    },
+    "Wer arbeitet morgen?": {
+     "ms": 10,
+     "rufe": 45,
+     "text": "Verstanden Zeit : 24.12.2026 Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beis"
+    }
+   },
+   "fehler": {
+    "http4": [],
+    "konsole": [],
+    "schreiben": [
+     "POST /rest/v1/rpc/zwilling_fristen_wirksam",
+     "POST /rest/v1/rpc/tagesbericht_vorrat_ruhe",
+     "POST /rest/v1/rpc/netz_signal_regler_waechter_tage",
+     "POST /rest/v1/rpc/zwilling_katalog_stand",
+     "POST /rest/v1/rpc/zwilling_fakten_melden",
+     "POST /rest/v1/rpc/dokumente_offene_pflicht_zaehlen",
+     "POST /rest/v1/rpc/dokumente_koepfe_stand_seit",
+     "POST /rest/v1/rpc/verlauf_nutzung",
+     "POST /rest/v1/rpc/kv_tabellen_lesen_versioniert",
+     "POST /rest/v1/rpc/zwilling_glocke_ziele",
+     "PATCH /rest/v1/app_state",
+     "POST /rest/v1/rpc/verlauf_anhaengen",
+     "POST /rest/v1/rpc/zwilling_messung_stunden_setzen",
+     "POST /rest/v1/rpc/zwilling_kette_woche_spanne",
+     "POST /rest/v1/rpc/zwilling_ersatz_offene",
+     "POST /rest/v1/rpc/zwilling_vorausblick_fakten",
+     "POST /rest/v1/rpc/meine_vertretung_rechte",
+     "POST /rest/v1/rpc/verlauf_seite_brut",
+     "POST /rest/v1/rpc/planspiel_fassung_fakten_meine_1223",
+     "POST /rest/v1/rpc/zwilling_neu_berechnet_ablegen",
+     "POST /rest/v1/rpc/zwilling_ablauf_kontrolle",
+     "POST /rest/v1/rpc/zwilling_meine_ablaeufe",
+     "POST /rest/v1/rpc/zwilling_autonomie_einheitlich",
+     "POST /rest/v1/rpc/josan_gedaechtnis_schreiben",
+     "POST /rest/v1/rpc/josan_band_zaehlen"
+    ]
+   }
+  },
+  "unterkunft@06:30": {
+   "schirme": {
+    "start": {
+     "ort": "/lage",
+     "nuetzlich": 5806,
+     "band": null,
+     "fertig": 5806,
+     "rufe": 54,
+     "verschieden": 36,
+     "mehrfach": {
+      "role_permissions": 4,
+      "zwilling_fakten_melden": 4,
+      "kv_tabellen_lesen": 3,
+      "app_state_eigen_viele_lesen": 3,
+      "rechte_katalog": 2,
+      "autopilot_stufen_lesen": 2,
+      "plan_wochen": 2,
+      "plan_wochen_lesen": 2,
+      "zwilling_ablauf_stufen_lesen": 2,
+      "zwilling_schutz_regler_lesen": 2,
+      "zwilling_fakten_lesen": 2,
+      "kv_tabellen_lesen_versioniert": 2
+     },
+     "langMax": 97,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 2848,
+     "anker": {},
+     "text": "☰ Lage 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Guten Morgen, P-Rolle-Unterkunft Mittwoch, 23. Dezember · KW 52 Was jetzt bei dir liegt 8 offen Probleme in der Unterkunft bearbeiten: Meldung übernehmen und mit dem Vermieter klären Problem in der Unterkunft (Meldung eines Mitarbeiters) Sonst: Der Ablauf bleibt bei dir stehen. Bis: morgen Deine Aufgabe als Unterkunft. Mehr dazu Schritt öffnen Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Sonst: Vorher beginnt keine Maßnahme. Zuständig ist Qualitätsmanagement. Du siehst es als Unterkunft. Mehr dazu Bewerten Fehlende Rechnungen: 6 Modellingen Hbf und 5 weitere Stellen Sonst: Die geleistete Arbeit ist nicht abgerechnet. Bis: heute Zuständig ist LN-Management. Du siehst es als Unterkunft. Mehr dazu Woche öffnen Stand 16:50 Dein Tag Mi 23.12. Unterkunft nicht beurteilbar, Angaben fehlen 11 · Bruno Probst-Probe, Dario Beispiel 11 Freie Betten heute Haus Übungsblick · 2 frei 2 Geprüft, nichts zu tun für dich (2) Josan übernimmt für dich Buche eine Unterkunft für mehrere Personen und Nächte. Beende die Unterkunft einer Person. Vergleiche Fahrt gegen Unterkunft für einen Auftrag. Nach Thema 6 Fehlende Rechnungen offene Punkte Woche öffnen 1 Neue Abweichungen offener Punkt Bewerten 1 Schritte in Abläufen offener Punkt Schritt öffnen Was kommt Heute 1 Diese Woche 6 Dieser Monat 0 Die Rechnung für diese Woche fehlt Modellingen Hbf · Mi 23.12.2026 › Ohne Datum: 1 So denkt Josan mit Zwilling 0 Vorschau 0 Assis",
+     "nichtGelesen": 0
+    },
+    "assistent": {
+     "ort": "/assistent",
+     "nuetzlich": 178,
+     "band": 33,
+     "fertig": 178,
+     "rufe": 21,
+     "verschieden": 17,
+     "mehrfach": {
+      "kv_tabellen_lesen": 3,
+      "app_state_eigen_viele_lesen": 2,
+      "kv_tabellen_lesen_versioniert": 2
+     },
+     "langMax": 92,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 4035,
+     "anker": {
+      "josan-band": [
+       3890,
+       73
+      ],
+      "assistent.briefing": [
+       426,
+       15
+      ]
+     },
+     "text": "☰ Josan-Assistent 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent J Guten Morgen, P-Rolle-Unterkunft Dein Assistent für die Unterkunft Heute Unterhaltung Aufträge Favoriten Verlauf Das Wichtigste für heute J Josan 06:30 Verstanden Gemeint : wer Zeit : 23.12.2026 Am Mittwoch, 23. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beispiel 200 HELFER Beispielhausen Bf · 07:00 – 15:00 Alle zeigen (+5) Quelle: Wochenplan FREI 12 Hanno Scheinbar Ida Fantasius Jaro Erfunden Kira Vorlage Lasse Attrappe Mila Modellmann Oda Skizze Piet Entwurf Quinn Schablone Romy Kulisse Silas Szenario Sverre Morgental Quelle: Mitarbeiterliste ABWESENDE 1 Nico Versuch ABWESEND genehmigt Quelle: Abwesenheiten Warum? Zur Quelle ZU BEACHTEN Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Wochenplan öffnen War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät. Was fehlt für meine Schicht? Welche Abweichungen sind offen? Wer arbeitet am 2. Oktober? Vergleiche Oktober mit September Was wäre wenn Adel Muster ausfällt? Gibt es Auffälligkeiten? Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Dat",
+     "nichtGelesen": 0
+    }
+   },
+   "antworten": {
+    "Was brennt heute?": {
+     "ms": 55,
+     "rufe": 2,
+     "text": "In deiner Lage 8 Sachen 1 von dir 7 bei anderen im Betrieb WAS JETZT BEI DIR LIEGT 3 Probleme in der Unterkunft bearbeiten: Meldung übernehmen und mit dem Vermieter klären Problem in der Unterkunft (Meldung eines Mitarbeiters) Bis: morgen Deine Aufgabe als Unterkunft. Der Ablauf bleibt bei dir stehen. Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Zuständig ist Qualitätsm"
+    },
+    "Was ist heute meins?": {
+     "ms": 2,
+     "rufe": 5,
+     "text": "In deiner Lage 8 Sachen 1 von dir 7 bei anderen im Betrieb WAS JETZT BEI DIR LIEGT 3 Probleme in der Unterkunft bearbeiten: Meldung übernehmen und mit dem Vermieter klären Problem in der Unterkunft (Meldung eines Mitarbeiters) Bis: morgen Deine Aufgabe als Unterkunft. Der Ablauf bleibt bei dir stehen. Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Zuständig ist Qualitätsm"
+    },
+    "Welche Aufgaben sind überfällig?": {
+     "ms": 9,
+     "rufe": 8,
+     "text": " J Josan 06:30 „Überfällig“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung oder Geschäftsführung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Einsatzleitung, Teamleiter, Geschäftsführung, Qualitätsmanagement, Administrator Ja, fragen"
+    },
+    "Wer arbeitet morgen?": {
+     "ms": 7,
+     "rufe": 2,
+     "text": "Verstanden Zeit : 24.12.2026 Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beis"
+    }
+   },
+   "fehler": {
+    "http4": [],
+    "konsole": [],
+    "schreiben": [
+     "POST /rest/v1/rpc/zwilling_fristen_wirksam",
+     "POST /rest/v1/rpc/tagesbericht_vorrat_ruhe",
+     "POST /rest/v1/rpc/netz_signal_regler_waechter_tage",
+     "POST /rest/v1/rpc/zwilling_katalog_stand",
+     "POST /rest/v1/rpc/zwilling_fakten_melden",
+     "POST /rest/v1/rpc/dokumente_offene_pflicht_zaehlen",
+     "POST /rest/v1/rpc/dokumente_koepfe_stand_seit",
+     "POST /rest/v1/rpc/verlauf_nutzung",
+     "POST /rest/v1/rpc/kv_tabellen_lesen_versioniert",
+     "POST /rest/v1/rpc/zwilling_glocke_ziele",
+     "PATCH /rest/v1/app_state",
+     "POST /rest/v1/rpc/verlauf_anhaengen",
+     "POST /rest/v1/rpc/zwilling_messung_stunden_setzen",
+     "POST /rest/v1/rpc/zwilling_kette_woche_spanne",
+     "POST /rest/v1/rpc/zwilling_ersatz_offene",
+     "POST /rest/v1/rpc/zwilling_vorausblick_fakten",
+     "POST /rest/v1/rpc/meine_vertretung_rechte",
+     "POST /rest/v1/rpc/verlauf_seite_brut",
+     "POST /rest/v1/rpc/planspiel_fassung_fakten_meine_1223",
+     "POST /rest/v1/rpc/zwilling_neu_berechnet_ablegen",
+     "POST /rest/v1/rpc/zwilling_ablauf_kontrolle",
+     "POST /rest/v1/rpc/zwilling_meine_ablaeufe",
+     "POST /rest/v1/rpc/zwilling_autonomie_einheitlich",
+     "POST /rest/v1/rpc/josan_gedaechtnis_schreiben"
+    ]
+   }
+  },
+  "unterkunft@17:30": {
+   "schirme": {
+    "start": {
+     "ort": "/lage",
+     "nuetzlich": 6346,
+     "band": null,
+     "fertig": 6346,
+     "rufe": 89,
+     "verschieden": 57,
+     "mehrfach": {
+      "kv_tabellen_lesen": 5,
+      "zwilling_fakten_melden": 5,
+      "role_permissions": 4,
+      "app_state_eigen_viele_lesen": 4,
+      "app_state_eigen_lesen": 4,
+      "plan_wochen": 3,
+      "plan_wochen_lesen": 3,
+      "zwilling_fakten_lesen": 3,
+      "rechte_katalog": 2,
+      "autopilot_stufen_lesen": 2,
+      "app_state:state:dokumente": 2,
+      "zwilling_fristen_wirksam": 2,
+      "zwilling_katalog_stand": 2,
+      "dokumente_koepfe_stand_seit": 2,
+      "zwilling_ablauf_stufen_lesen": 2
+     },
+     "langMax": 86,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 2772,
+     "anker": {},
+     "text": "☰ Lage 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Guten Tag, P-Rolle-Unterkunft Mittwoch, 23. Dezember · KW 52 Was jetzt bei dir liegt 8 offen Probleme in der Unterkunft bearbeiten: Meldung übernehmen und mit dem Vermieter klären Problem in der Unterkunft (Meldung eines Mitarbeiters) Sonst: Der Ablauf bleibt bei dir stehen. Bis: morgen Deine Aufgabe als Unterkunft. Mehr dazu Schritt öffnen Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Sonst: Vorher beginnt keine Maßnahme. Zuständig ist Qualitätsmanagement. Du siehst es als Unterkunft. Mehr dazu Bewerten Fehlende Rechnungen: 6 Modellingen Hbf und 5 weitere Stellen Sonst: Die geleistete Arbeit ist nicht abgerechnet. Bis: heute Zuständig ist LN-Management. Du siehst es als Unterkunft. Mehr dazu Woche öffnen Stand 16:50 Dein Abend Blick auf Do 24.12. Heute erledigt Heute ist noch nichts als erledigt eingetragen. Freie Betten morgen Haus Übungsblick · 2 frei 2 Geprüft, nichts zu tun für dich (1) Josan übernimmt für dich Buche eine Unterkunft für mehrere Personen und Nächte. Beende die Unterkunft einer Person. Vergleiche Fahrt gegen Unterkunft für einen Auftrag. Nach Thema 6 Fehlende Rechnungen offene Punkte Woche öffnen 1 Neue Abweichungen offener Punkt Bewerten 1 Schritte in Abläufen offener Punkt Schritt öffnen Was kommt Heute 1 Diese Woche 6 Dieser Monat 0 Die Rechnung für diese Woche fehlt Modellingen Hbf · Mi 23.12.2026 › Ohne Datum: 1 So denkt Josan mit Zwilling 0 Vorschau 0 Assistent 0 Erfahrun",
+     "nichtGelesen": 0
+    },
+    "assistent": {
+     "ort": "/assistent",
+     "nuetzlich": 186,
+     "band": 43,
+     "fertig": 186,
+     "rufe": 22,
+     "verschieden": 17,
+     "mehrfach": {
+      "kv_tabellen_lesen": 4,
+      "kv_tabellen_lesen_versioniert": 2,
+      "app_state_eigen_viele_lesen": 2
+     },
+     "langMax": 88,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 4035,
+     "anker": {
+      "josan-band": [
+       3890,
+       73
+      ],
+      "assistent.briefing": [
+       426,
+       15
+      ]
+     },
+     "text": "☰ Josan-Assistent 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent J Guten Tag, P-Rolle-Unterkunft Dein Assistent für die Unterkunft Heute Unterhaltung Aufträge Favoriten Verlauf Das Wichtigste für heute J Josan 17:30 Verstanden Gemeint : wer Zeit : 23.12.2026 Am Mittwoch, 23. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beispiel 200 HELFER Beispielhausen Bf · 07:00 – 15:00 Alle zeigen (+5) Quelle: Wochenplan FREI 12 Hanno Scheinbar Ida Fantasius Jaro Erfunden Kira Vorlage Lasse Attrappe Mila Modellmann Oda Skizze Piet Entwurf Quinn Schablone Romy Kulisse Silas Szenario Sverre Morgental Quelle: Mitarbeiterliste ABWESENDE 1 Nico Versuch ABWESEND genehmigt Quelle: Abwesenheiten Warum? Zur Quelle ZU BEACHTEN Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Wochenplan öffnen War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät. Was fehlt für meine Schicht? Welche Abweichungen sind offen? Wer arbeitet am 2. Oktober? Vergleiche Oktober mit September Was wäre wenn Adel Muster ausfällt? Gibt es Auffälligkeiten? Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten ",
+     "nichtGelesen": 0
+    }
+   },
+   "antworten": {
+    "Was brennt heute?": {
+     "ms": 54,
+     "rufe": 2,
+     "text": "In deiner Lage 8 Sachen 1 von dir 7 bei anderen im Betrieb WAS JETZT BEI DIR LIEGT 3 Probleme in der Unterkunft bearbeiten: Meldung übernehmen und mit dem Vermieter klären Problem in der Unterkunft (Meldung eines Mitarbeiters) Bis: morgen Deine Aufgabe als Unterkunft. Der Ablauf bleibt bei dir stehen. Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Zuständig ist Qualitätsm"
+    },
+    "Was ist heute meins?": {
+     "ms": 40,
+     "rufe": 27,
+     "text": "In deiner Lage 8 Sachen 1 von dir 7 bei anderen im Betrieb WAS JETZT BEI DIR LIEGT 3 Probleme in der Unterkunft bearbeiten: Meldung übernehmen und mit dem Vermieter klären Problem in der Unterkunft (Meldung eines Mitarbeiters) Bis: morgen Deine Aufgabe als Unterkunft. Der Ablauf bleibt bei dir stehen. Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Zuständig ist Qualitätsm"
+    },
+    "Welche Aufgaben sind überfällig?": {
+     "ms": 6,
+     "rufe": 40,
+     "text": " J Josan 17:30 „Überfällig“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung oder Geschäftsführung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Einsatzleitung, Teamleiter, Geschäftsführung, Qualitätsmanagement, Administrator Ja, fragen"
+    },
+    "Wer arbeitet morgen?": {
+     "ms": 11,
+     "rufe": 12,
+     "text": "Verstanden Zeit : 24.12.2026 Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beis"
+    }
+   },
+   "fehler": {
+    "http4": [],
+    "konsole": [],
+    "schreiben": [
+     "POST /rest/v1/rpc/zwilling_fristen_wirksam",
+     "POST /rest/v1/rpc/tagesbericht_vorrat_ruhe",
+     "POST /rest/v1/rpc/netz_signal_regler_waechter_tage",
+     "POST /rest/v1/rpc/zwilling_katalog_stand",
+     "POST /rest/v1/rpc/zwilling_fakten_melden",
+     "POST /rest/v1/rpc/dokumente_offene_pflicht_zaehlen",
+     "POST /rest/v1/rpc/dokumente_koepfe_stand_seit",
+     "POST /rest/v1/rpc/verlauf_nutzung",
+     "POST /rest/v1/rpc/kv_tabellen_lesen_versioniert",
+     "POST /rest/v1/rpc/zwilling_glocke_ziele",
+     "PATCH /rest/v1/app_state",
+     "POST /rest/v1/rpc/verlauf_anhaengen",
+     "POST /rest/v1/rpc/zwilling_messung_stunden_setzen",
+     "POST /rest/v1/rpc/zwilling_kette_woche_spanne",
+     "POST /rest/v1/rpc/zwilling_ersatz_offene",
+     "POST /rest/v1/rpc/zwilling_vorausblick_fakten",
+     "POST /rest/v1/rpc/meine_vertretung_rechte",
+     "POST /rest/v1/rpc/verlauf_seite_brut",
+     "POST /rest/v1/rpc/planspiel_fassung_fakten_meine_1223",
+     "POST /rest/v1/rpc/zwilling_neu_berechnet_ablegen",
+     "POST /rest/v1/rpc/zwilling_ablauf_kontrolle",
+     "POST /rest/v1/rpc/zwilling_meine_ablaeufe",
+     "POST /rest/v1/rpc/zwilling_autonomie_einheitlich",
+     "POST /rest/v1/rpc/josan_gedaechtnis_schreiben",
+     "POST /rest/v1/rpc/josan_band_zaehlen"
+    ]
+   }
+  },
+  "fahrgemeinschaft@06:30": {
+   "schirme": {
+    "start": {
+     "ort": "/lage",
+     "nuetzlich": 6453,
+     "band": null,
+     "fertig": 6453,
+     "rufe": 53,
+     "verschieden": 35,
+     "mehrfach": {
+      "role_permissions": 4,
+      "kv_tabellen_lesen": 3,
+      "app_state_eigen_viele_lesen": 3,
+      "zwilling_fakten_lesen": 3,
+      "zwilling_fakten_melden": 3,
+      "rechte_katalog": 2,
+      "autopilot_stufen_lesen": 2,
+      "plan_wochen": 2,
+      "plan_wochen_lesen": 2,
+      "zwilling_ablauf_stufen_lesen": 2,
+      "zwilling_schutz_regler_lesen": 2,
+      "kv_tabellen_lesen_versioniert": 2
+     },
+     "langMax": 96,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 2955,
+     "anker": {},
+     "text": "☰ Lage 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Guten Morgen, P-Rolle-Fahrgemeinschaft Mittwoch, 23. Dezember · KW 52 Was jetzt bei dir liegt 10 offen Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Sonst: Vorher beginnt keine Maßnahme. Zuständig ist Qualitätsmanagement. Du siehst es als Fahrgemeinschaft. Mehr dazu Bewerten Fehlende Rechnungen: 6 Modellingen Hbf und 5 weitere Stellen Sonst: Die geleistete Arbeit ist nicht abgerechnet. Bis: heute Zuständig ist LN-Management. Du siehst es als Fahrgemeinschaft. Mehr dazu Woche öffnen Fehlende Fahrzeuge: 3 Beispielhausen Bf und 1 weitere Stelle Sonst: Das Team kommt so nicht zur Baustelle. Überfällig seit: 21.12.2026 Zuständig ist Fuhrpark. Du siehst es als Fahrgemeinschaft. Mehr dazu Fahrzeug zuordnen Stand 16:50 Dein Tag Mi 23.12. Heute ohne eingetragene Fahrt Testdorf BÜ · Joris Fernbach, Gesa Platzhalter 2 Abfahrten heute 07:00 · Musterstadt Gbf · Fahrer Enno Sandmark · 3 Personen 07:00 · Beispielhausen Bf · Fahrer Linus Tannreich · 3 Personen +1 weitere 3 Geprüft, nichts zu tun für dich (1) Josan übernimmt für dich Stell die Autos für eine Schicht zusammen. Informiere die Besatzung eines Autos. Prüfe die Fahrten nach einem Ersatz. Nach Thema 6 Fehlende Rechnungen offene Punkte Woche öffnen 3 Fehlende Fahrzeuge offene Punkte Fahrzeug zuordnen 1 Neue Abweichungen offener Punkt Bewerten Was kommt Heute 2 Diese Woche 7 Dieser Monat 0 Die Rechnung für diese Woche fehlt Modellingen Hbf · Mi 23.12.2026",
+     "nichtGelesen": 0
+    },
+    "assistent": {
+     "ort": "/assistent",
+     "nuetzlich": 196,
+     "band": 41,
+     "fertig": 196,
+     "rufe": 22,
+     "verschieden": 18,
+     "mehrfach": {
+      "kv_tabellen_lesen": 3,
+      "app_state_eigen_viele_lesen": 2,
+      "kv_tabellen_lesen_versioniert": 2
+     },
+     "langMax": 83,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 4035,
+     "anker": {
+      "josan-band": [
+       3890,
+       73
+      ],
+      "assistent.briefing": [
+       426,
+       15
+      ]
+     },
+     "text": "☰ Josan-Assistent 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent J Guten Morgen, P-Rolle-Fahrgemeinschaft Dein Assistent für die Fahrten Heute Unterhaltung Aufträge Favoriten Verlauf Das Wichtigste für heute J Josan 06:30 Verstanden Gemeint : wer Zeit : 23.12.2026 Am Mittwoch, 23. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beispiel 200 HELFER Beispielhausen Bf · 07:00 – 15:00 Alle zeigen (+5) Quelle: Wochenplan FREI 12 Hanno Scheinbar Ida Fantasius Jaro Erfunden Kira Vorlage Lasse Attrappe Mila Modellmann Oda Skizze Piet Entwurf Quinn Schablone Romy Kulisse Silas Szenario Sverre Morgental Quelle: Mitarbeiterliste ABWESENDE 1 Nico Versuch ABWESEND genehmigt Quelle: Abwesenheiten Warum? Zur Quelle ZU BEACHTEN Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Wochenplan öffnen War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät. Was fehlt für meine Schicht? Welche Abweichungen sind offen? Wer arbeitet am 2. Oktober? Vergleiche Oktober mit September Was wäre wenn Adel Muster ausfällt? Gibt es Auffälligkeiten? Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den ",
+     "nichtGelesen": 0
+    }
+   },
+   "antworten": {
+    "Was brennt heute?": {
+     "ms": 60,
+     "rufe": 2,
+     "text": "In deiner Lage 10 Sachen 1 dringend Keine von dir, du siehst sie nur. WAS JETZT BEI DIR LIEGT 3 Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Zuständig ist Qualitätsmanagement. Du siehst es als Fahrgemeinschaft. Vorher beginnt keine Maßnahme. Fehlende Rechnungen: 6 Modellingen Hbf und 5 weitere Stellen Bis: heute Zuständig ist LN-Management. Du siehst es als Fahrgemeinsc"
+    },
+    "Was ist heute meins?": {
+     "ms": 57,
+     "rufe": 5,
+     "text": "In deiner Lage 10 Sachen 1 dringend Keine von dir, du siehst sie nur. WAS JETZT BEI DIR LIEGT 3 Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Zuständig ist Qualitätsmanagement. Du siehst es als Fahrgemeinschaft. Vorher beginnt keine Maßnahme. Fehlende Rechnungen: 6 Modellingen Hbf und 5 weitere Stellen Bis: heute Zuständig ist LN-Management. Du siehst es als Fahrgemeinsc"
+    },
+    "Welche Aufgaben sind überfällig?": {
+     "ms": 5,
+     "rufe": 7,
+     "text": " J Josan 06:30 „Überfällig“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung oder Geschäftsführung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Einsatzleitung, Teamleiter, Geschäftsführung, Qualitätsmanagement, Administrator Ja, fragen"
+    },
+    "Wer arbeitet morgen?": {
+     "ms": 167,
+     "rufe": 2,
+     "text": "Verstanden Zeit : 24.12.2026 Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beis"
+    }
+   },
+   "fehler": {
+    "http4": [],
+    "konsole": [],
+    "schreiben": [
+     "POST /rest/v1/rpc/zwilling_fristen_wirksam",
+     "POST /rest/v1/rpc/tagesbericht_vorrat_ruhe",
+     "POST /rest/v1/rpc/netz_signal_regler_waechter_tage",
+     "POST /rest/v1/rpc/zwilling_katalog_stand",
+     "POST /rest/v1/rpc/zwilling_fakten_melden",
+     "POST /rest/v1/rpc/dokumente_offene_pflicht_zaehlen",
+     "POST /rest/v1/rpc/dokumente_koepfe_stand_seit",
+     "POST /rest/v1/rpc/verlauf_nutzung",
+     "POST /rest/v1/rpc/kv_tabellen_lesen_versioniert",
+     "POST /rest/v1/rpc/zwilling_glocke_ziele",
+     "PATCH /rest/v1/app_state",
+     "POST /rest/v1/rpc/verlauf_anhaengen",
+     "POST /rest/v1/rpc/zwilling_messung_stunden_setzen",
+     "POST /rest/v1/rpc/zwilling_kette_woche_spanne",
+     "POST /rest/v1/rpc/zwilling_ersatz_offene",
+     "POST /rest/v1/rpc/zwilling_vorausblick_fakten",
+     "POST /rest/v1/rpc/meine_vertretung_rechte",
+     "POST /rest/v1/rpc/verlauf_seite_brut",
+     "POST /rest/v1/rpc/planspiel_fassung_fakten_meine_1223",
+     "POST /rest/v1/rpc/zwilling_neu_berechnet_ablegen",
+     "POST /rest/v1/rpc/zwilling_ablauf_kontrolle",
+     "POST /rest/v1/rpc/zwilling_meine_ablaeufe",
+     "POST /rest/v1/rpc/zwilling_autonomie_einheitlich",
+     "POST /rest/v1/rpc/josan_gedaechtnis_schreiben"
+    ]
+   }
+  },
+  "fahrgemeinschaft@17:30": {
+   "schirme": {
+    "start": {
+     "ort": "/lage",
+     "nuetzlich": 6681,
+     "band": null,
+     "fertig": 6681,
+     "rufe": 87,
+     "verschieden": 56,
+     "mehrfach": {
+      "app_state_eigen_lesen": 5,
+      "role_permissions": 4,
+      "kv_tabellen_lesen": 4,
+      "app_state_eigen_viele_lesen": 4,
+      "plan_wochen": 3,
+      "plan_wochen_lesen": 3,
+      "zwilling_fakten_lesen": 3,
+      "zwilling_fakten_melden": 3,
+      "rechte_katalog": 2,
+      "autopilot_stufen_lesen": 2,
+      "zwilling_ablauf_stufen_lesen": 2,
+      "app_state:state:dokumente": 2,
+      "zwilling_schutz_regler_lesen": 2,
+      "zwilling_fristen_wirksam": 2,
+      "netz_signal_regler_waechter_tage": 2
+     },
+     "langMax": 114,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 2976,
+     "anker": {},
+     "text": "☰ Lage 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent Guten Tag, P-Rolle-Fahrgemeinschaft Mittwoch, 23. Dezember · KW 52 Was jetzt bei dir liegt 10 offen Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Sonst: Vorher beginnt keine Maßnahme. Zuständig ist Qualitätsmanagement. Du siehst es als Fahrgemeinschaft. Mehr dazu Bewerten Fehlende Rechnungen: 6 Modellingen Hbf und 5 weitere Stellen Sonst: Die geleistete Arbeit ist nicht abgerechnet. Bis: heute Zuständig ist LN-Management. Du siehst es als Fahrgemeinschaft. Mehr dazu Woche öffnen Fehlende Fahrzeuge: 3 Beispielhausen Bf und 1 weitere Stelle Sonst: Das Team kommt so nicht zur Baustelle. Überfällig seit: 21.12.2026 Zuständig ist Fuhrpark. Du siehst es als Fahrgemeinschaft. Mehr dazu Fahrzeug zuordnen Stand 16:51 Dein Abend Blick auf Do 24.12. Heute erledigt Heute ist noch nichts als erledigt eingetragen. Für morgen noch offen Morgen ohne eingetragene Fahrt Testdorf BÜ · Joris Fernbach, Gesa Platzhalter 2 Abfahrten morgen 07:00 · Musterstadt Gbf · Fahrer Enno Sandmark · 3 Personen 07:00 · Beispielhausen Bf · Fahrer Linus Tannreich · 3 Personen +1 weitere 3 Josan übernimmt für dich Stell die Autos für eine Schicht zusammen. Informiere die Besatzung eines Autos. Prüfe die Fahrten nach einem Ersatz. Nach Thema 6 Fehlende Rechnungen offene Punkte Woche öffnen 3 Fehlende Fahrzeuge offene Punkte Fahrzeug zuordnen 1 Neue Abweichungen offener Punkt Bewerten Was kommt Heute 2 Diese Woche 7 Dieser Monat 0 Die Re",
+     "nichtGelesen": 0
+    },
+    "assistent": {
+     "ort": "/assistent",
+     "nuetzlich": 181,
+     "band": 44,
+     "fertig": 181,
+     "rufe": 22,
+     "verschieden": 18,
+     "mehrfach": {
+      "kv_tabellen_lesen": 3,
+      "app_state_eigen_viele_lesen": 2,
+      "kv_tabellen_lesen_versioniert": 2
+     },
+     "langMax": 84,
+     "langUeber200": 0,
+     "breit": 0,
+     "hoch": 4035,
+     "anker": {
+      "josan-band": [
+       3890,
+       73
+      ],
+      "assistent.briefing": [
+       426,
+       15
+      ]
+     },
+     "text": "☰ Josan-Assistent 1 ‹ Cockpit ☆ 🔗 Cockpit Lage Josan-Assistent J Guten Tag, P-Rolle-Fahrgemeinschaft Dein Assistent für die Fahrten Heute Unterhaltung Aufträge Favoriten Verlauf Das Wichtigste für heute J Josan 17:30 Verstanden Gemeint : wer Zeit : 23.12.2026 Am Mittwoch, 23. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beispiel 200 HELFER Beispielhausen Bf · 07:00 – 15:00 Alle zeigen (+5) Quelle: Wochenplan FREI 12 Hanno Scheinbar Ida Fantasius Jaro Erfunden Kira Vorlage Lasse Attrappe Mila Modellmann Oda Skizze Piet Entwurf Quinn Schablone Romy Kulisse Silas Szenario Sverre Morgental Quelle: Mitarbeiterliste ABWESENDE 1 Nico Versuch ABWESEND genehmigt Quelle: Abwesenheiten Warum? Zur Quelle ZU BEACHTEN Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft. Wochenplan öffnen War das hilfreich? Ja Nein Noch nichts beurteilt. Diese Zahl zählt dieses Gerät. Was fehlt für meine Schicht? Welche Abweichungen sind offen? Wer arbeitet am 2. Oktober? Vergleiche Oktober mit September Was wäre wenn Adel Muster ausfällt? Gibt es Auffälligkeiten? Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Dat",
+     "nichtGelesen": 0
+    }
+   },
+   "antworten": {
+    "Was brennt heute?": {
+     "ms": 10,
+     "rufe": 2,
+     "text": "In deiner Lage 10 Sachen 1 dringend Keine von dir, du siehst sie nur. WAS JETZT BEI DIR LIEGT 3 Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Zuständig ist Qualitätsmanagement. Du siehst es als Fahrgemeinschaft. Vorher beginnt keine Maßnahme. Fehlende Rechnungen: 6 Modellingen Hbf und 5 weitere Stellen Bis: heute Zuständig ist LN-Management. Du siehst es als Fahrgemeinsc"
+    },
+    "Was ist heute meins?": {
+     "ms": 56,
+     "rufe": 24,
+     "text": "In deiner Lage 10 Sachen 1 dringend Keine von dir, du siehst sie nur. WAS JETZT BEI DIR LIEGT 3 Eine Abweichung ist noch nicht bewertet Absperrung unvollständig (Übung) Zuständig ist Qualitätsmanagement. Du siehst es als Fahrgemeinschaft. Vorher beginnt keine Maßnahme. Fehlende Rechnungen: 6 Modellingen Hbf und 5 weitere Stellen Bis: heute Zuständig ist LN-Management. Du siehst es als Fahrgemeinsc"
+    },
+    "Welche Aufgaben sind überfällig?": {
+     "ms": 42,
+     "rufe": 34,
+     "text": " J Josan 17:30 „Überfällig“ gehört nicht zu deinem Bereich. Sehen können es: Einsatzleitung oder Geschäftsführung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Einsatzleitung, Teamleiter, Geschäftsführung, Qualitätsmanagement, Administrator Ja, fragen"
+    },
+    "Wer arbeitet morgen?": {
+     "ms": 17,
+     "rufe": 21,
+     "text": "Verstanden Zeit : 24.12.2026 Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 12 frei. EINGEPLANT 11 Enno Sandmark 150 SA Musterstadt Gbf · 07:00 – 15:00 Alba Testmann 100 SI Musterstadt Gbf · 07:00 – 15:00 Bruno Probst-Probe 100 SI Musterstadt Gbf · 07:00 – 15:00 Linus Tannreich 150 SA Beispielhausen Bf · 07:00 – 15:00 Cleo Musterfeld 100 SI Beispielhausen Bf · 07:00 – 15:00 Dario Beis"
+    }
+   },
+   "fehler": {
+    "http4": [],
+    "konsole": [],
+    "schreiben": [
+     "POST /rest/v1/rpc/zwilling_fristen_wirksam",
+     "POST /rest/v1/rpc/tagesbericht_vorrat_ruhe",
+     "POST /rest/v1/rpc/netz_signal_regler_waechter_tage",
+     "POST /rest/v1/rpc/zwilling_katalog_stand",
+     "POST /rest/v1/rpc/zwilling_fakten_melden",
+     "POST /rest/v1/rpc/dokumente_offene_pflicht_zaehlen",
+     "POST /rest/v1/rpc/dokumente_koepfe_stand_seit",
+     "POST /rest/v1/rpc/verlauf_nutzung",
+     "POST /rest/v1/rpc/kv_tabellen_lesen_versioniert",
+     "POST /rest/v1/rpc/zwilling_glocke_ziele",
+     "PATCH /rest/v1/app_state",
+     "POST /rest/v1/rpc/verlauf_anhaengen",
+     "POST /rest/v1/rpc/zwilling_messung_stunden_setzen",
+     "POST /rest/v1/rpc/zwilling_kette_woche_spanne",
+     "POST /rest/v1/rpc/zwilling_ersatz_offene",
+     "POST /rest/v1/rpc/zwilling_vorausblick_fakten",
+     "POST /rest/v1/rpc/meine_vertretung_rechte",
+     "POST /rest/v1/rpc/verlauf_seite_brut",
+     "POST /rest/v1/rpc/planspiel_fassung_fakten_meine_1223",
+     "POST /rest/v1/rpc/zwilling_neu_berechnet_ablegen",
+     "POST /rest/v1/rpc/zwilling_ablauf_kontrolle",
+     "POST /rest/v1/rpc/zwilling_meine_ablaeufe",
+     "POST /rest/v1/rpc/zwilling_autonomie_einheitlich",
+     "POST /rest/v1/rpc/josan_gedaechtnis_schreiben",
+     "POST /rest/v1/rpc/josan_band_zaehlen"
+    ]
+   }
+  }
+ }
+}
