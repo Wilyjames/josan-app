@@ -104,3 +104,9 @@ Je n'ai pas rejugé ces lignes. « Pris » : C2-SIM-FREI me l'a écrit le 23.12.
 
 Les 41 lignes « en partie » : 22 faites, 7 encore ouvertes dans ma moitié (2 attendent le temps, 5 sont chez d'autres), 12 dans l'autre moitié.
 Les 18 lignes « APP » : 10 oui, 7 en partie, 1 non.
+
+## Pour SEITE : un seul patch pour la page
+
+`prets/C2-SPERRE-SEITE-1223.patch`, fait contre le bus `c85eb3d0341` : `git apply --3way` depuis la racine. Il réunit les fichiers de page de `414f5a67398`, `57b170dd2b9` et `9da3d10cc61` avec la page actuelle (reihenfolge.txt, b8-verlauf.js, test-23 et test-44 gardent les lignes de SEITE).
+
+Page reconstruite avec ce patch, 1440 et 390 : test-08, 23, 41-aufbau, 43-engpass, 44-einseite, 44-empfohlen, 45-achse, 46-alarm, 46-wissen, 47-pruefgang, 47-ketten, tout est vert. Pas relancé sur cet état : le reste de la série.

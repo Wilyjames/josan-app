@@ -1,0 +1,394 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-23-stadt.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-23-stadt.mjs
+index 38dfc760b47..85687b30c4f 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-23-stadt.mjs
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-23-stadt.mjs
+@@ -14,12 +14,13 @@ const HELFER = () => {
+   /* Eine Liste von Ursachen (c7-zahlen.js): jede einmal öffnen, ihre Zeilen zusammenzählen */
+   const zeilen = async () => { const l = [...f.querySelectorAll('.staur')].map(b => b.dataset.do); if (!l.length) return seiten(); let n = 0; for (const d of l) { const b = [...f.querySelectorAll('.staur')].find(x => x.dataset.do === d); if (!b.classList.contains('auf')) { b.click(); await warte(15); } n += await seiten(); } return n; };
+   /* Was steht hinter dieser Zahl? */
+-  const dahinter = async hol => { zu(); await warte(40); const b = hol(), wert = zahl((b.querySelector('b') || b).textContent), was = b.innerText.replace(/\s+/g, ' ').trim(), em = b.querySelector('em'), ei = /^\s*(?:Std|%)/.test((b.querySelector('b') || b).textContent.replace(/^[\d.,\s]+/, '')) ? zahl(em && em.textContent) : wert; b.click(); await warte(130); if (!f.open) return { was, wert, fehlt: 'kein Fenster' };
++  const dahinter = async hol => { zu(); await warte(40); const b = hol(), wert = zahl((b.querySelector('b') || b).textContent), was = b.innerText.replace(/\s+/g, ' ').trim(), em = b.querySelector('em'), ei = /^\s*(?:Std|%)/.test((b.querySelector('b') || b).textContent.replace(/^[\d.,\s]+/, '')) ? zahl(em && em.textContent) : wert; const ort = (/^haus:(.+)$/.exec(b.dataset.do) || [])[1]; b.click(); await warte(130); if (!f.open && ort && S.haus === ort) { act('raus'); await warte(130); return { was, wert, haus: ort }; }   /* „Engpass“ zeigt keine Liste, sondern führt in das Haus dieses Bahnhofs */
++    if (!f.open) return { was, wert, fehlt: 'kein Fenster' };
+     const h = f.querySelector('h2').textContent, l = f.querySelector('.zliste'), g = f.querySelector('.gemeint'), ng = /Einträge sind in dieser Lesung nicht dabei|hier keine Liste/.test(f.innerText); let n = null; if (l) n = await zeilen(); return { was, wert, ei, h, n: n != null ? n : f.querySelectorAll('[data-do^="fallId:"]').length && /Fälle/.test(h) ? f.querySelectorAll('[data-do^="fallId:"]').length : /In Gefahr/.test(h) ? f.querySelectorAll('.liste .zeile').length : null, dn: l ? +l.dataset.n : null, gem: g ? zahl(g.textContent) : '', ng, zeilen: f.querySelectorAll('.liste .zeile, .liste button').length }; };
+   window.T23 = { $, warte, f, zahl, zu, zeilen, dahinter };
+ };
+ /* stimmt die Zahl mit dem überein, was sich öffnet? */
+-const passt = q => { if (q.fehlt) return false; if (q.gem) return q.gem === q.wert; if (q.n != null) return (q.dn == null || q.n === q.dn) && (String(q.n) === q.ei || String(q.n) === q.wert || q.h.replace(/\./g, '').includes(q.wert)); return q.ng || !q.wert || (q.wert === '0' && /^0 /.test(q.h)); };
++const passt = q => { if (q.fehlt) return false; if (q.haus) return true; if (q.gem) return q.gem === q.wert; if (q.n != null) return (q.dn == null || q.n === q.dn) && (String(q.n) === q.ei || String(q.n) === q.wert || q.h.replace(/\./g, '').includes(q.wert)); return q.ng || !q.wert || (q.wert === '0' && /^0 /.test(q.h)); };
+ await probe('test-23-stadt', process.argv[2], async (T) => {
+   await T.js(HELFER); const anfang = await T.js(() => ({ p: S.profil, f: S.fall }));
+   // --- A · Kacheln aller Profile
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-44-einseite.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-44-einseite.mjs
+index 061c76e3a6a..00fbe33c015 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-44-einseite.mjs
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-44-einseite.mjs
+@@ -21,7 +21,7 @@ await probe('test-44-einseite', '', async T => {
+   pruefe('Was heute leer ist, heißt „heute keine“ und ist nicht antippbar', await js(() => [...document.querySelectorAll('#fenster .eskz')].every(b => !/heute keine/.test(b.innerText) || b.disabled))); pruefe('Nichts läuft über den Rand (Blatt 2)', await breit() <= 1); await T.bild('punkte');
+   await js(() => document.querySelector('#fenster [data-do="eks:f3"]').click()); pruefe('Ein Punkt zeigt seine Einstellungen', await js(() => document.querySelectorAll('#fenster .fadl').length === EINSEITE.liste('f3').l.length)); await js(() => document.querySelector('#fenster .fadl').click()); await T.p.waitForTimeout(300); pruefe('… und führt hin', await js(() => S.einst === '*' && document.querySelectorAll('.ez.auf').length === 1));
+   /* die Wege dorthin, und wer es nicht sieht */
+-  await js(() => { act('einstAlle:0'); }); await T.p.waitForTimeout(200); pruefe('Der Weg steht in „Alle Einstellungen“', await js(() => [...document.querySelectorAll('[data-do^="einseite:"]')].filter(b => !b.closest('#fenster')).length === 2)); pruefe('In der Suche', await js(() => SUCHL.filter(q => /^einseite:/.test(q[2])).length === 2));
++  await js(() => { act('einstAlle:0'); }); await T.p.waitForTimeout(200); pruefe('Der Weg steht in „Alle Einstellungen“', await js(() => [...document.querySelectorAll('[data-do^="einseite:"]')].filter(b => !b.closest('#fenster')).length === 2)); pruefe('In der Suche', await js(() => SUCHL.filter(q => /^einseite:/.test(q[2])).length === 4));
+   pruefe('Lohnbuchhaltung: nur der Hinweis, keine Zeile', await js(() => { const p = S.profil; profil('lo'); /* mit den Daten der App nimmt S.profil nur, was wer.js erlaubt */ let r; try { act('einseite:0'); r = !document.querySelector('.eseite') && /Lohnbereich/.test(document.getElementById('fenster').innerText); } finally { act('zu'); profil(p); } return r; }));
+   /* I.1: jede Sorte, die in einem Haus vorkommt, steht mit ihrem eigenen Zeichen in der Legende */
+   const Lg = await js(() => { const N = { schicht: 'Schicht', mensch: 'Person', helm: 'Person im Einsatz', bau: 'Baustelle', blatt: 'Leistungsnachweis', beleg: 'Tankbeleg', rechnung: 'Rechnung', ausweis: 'Nachweis', mappe: 'Akte', brief: 'Antrag', paket: 'Material', signal: 'Signal', uhr: 'Ablauf', plan: 'Plan', wagen: 'Fahrzeug', bus: 'Fahrzeug', schlaf: 'Bett', bett: 'Bett', funk: 'Funk', hand: 'Hand', werkzeug: 'Werkzeug' }; act('legende'); const h = [...document.querySelectorAll('#fenster h3')].find(x => /In den Gebäuden/.test(x.textContent)), z = [...h.nextElementSibling.querySelectorAll('.lz')], n = z.map(x => x.querySelector('b').textContent), d = z.map(x => x.querySelector('svg').innerHTML), s = [...new Set(OBJ.map(o => o.a))]; act('zu'); return { n: s.length, fehlt: s.filter(k => !n.includes(N[k])), gleich: d.length - new Set(d).size }; });
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-45-achse.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-45-achse.mjs
+new file mode 100644
+index 00000000000..d97332c53bb
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-45-achse.mjs
+@@ -0,0 +1,20 @@
++// „Vom Unternehmen zum Schritt“ (achse.js): ein einziger Weg durch fünf Stufen, jede Zahl von Hand nachgezählt. Zeile 4.5 des Rezepts vom 22.12.
++//   node abnahme/test-45-achse.mjs [datei.html]
++import { probe } from './lib.mjs';
++await probe('test-45-achse', '', async T => {
++  const { js, pruefe } = T, breit = () => js(() => { const f = document.getElementById('fenster'); return f.scrollWidth - f.clientWidth; }), txt = () => js(() => document.getElementById('fenster').innerText), tief = () => js(() => +(/Stufe (\d) von 5/.exec(document.getElementById('fenster').innerText) || [])[1]);
++  const tippe = async d => { await js(d => { const b = document.querySelector(`#fenster [data-do="${d}"]`); if (!b) throw new Error('nicht da: ' + d); b.click(); }, d); await T.p.waitForTimeout(300); };
++  await js(() => { S.spielt = false; S.ruhig = true; });
++  await T.tu('achse:0'); pruefe('Stufe 1: Unternehmen', await tief() === 1); const A = await js(() => { const l = ACHSE.abteilungen(), je = new Map(); RE.ab.k.forEach((q, i) => q[2].forEach(x => { if (!je.has(x[1])) je.set(x[1], new Set()); je.get(x[1]).add(i); })); return { fu: l.reduce((n, x) => n + x.fu.length, 0), soll: RE.pr.fu.length, falsch: l.filter(x => x.ab !== (je.get(x.c) || new Set()).size).map(x => x.c), fehlt: [...je.keys()].filter(c => !l.some(x => x.c === c)), zeilen: document.querySelectorAll('#fenster .fadl').length, n: l.length, zw: (l.find(x => x.c === 'zw') || { fu: [] }).fu.length }; });
++  pruefe('Jede Funktion steht in genau einer Abteilung', A.fu === A.soll, `${A.fu}/${A.soll}`); pruefe('Abläufe je Abteilung stimmen, keine Abteilung fehlt', !A.falsch.length && !A.fehlt.length && A.zeilen === A.n, `${A.falsch} ${A.fehlt} ${A.zeilen}/${A.n}`); pruefe('Der Zwilling trägt keine Funktion eines Menschen', A.zw === 0);
++  pruefe('Lohn wird genannt und nicht geöffnet', await js(() => { const b = [...document.querySelectorAll('#fenster .fadl')].find(x => /Lohnbuchhaltung/.test(x.innerText)); act('achsC:lo'); return !!b && b.disabled && ACHSE.st.c === ''; })); pruefe('Nichts läuft über den Rand (1)', await breit() <= 1); await T.bild('unternehmen');
++  await tippe('achsC:ln'); pruefe('Stufe 2: Abteilung', await tief() === 2 && /3 Funktionen/.test(await txt())); await tippe('achsF:4'); pruefe('Stufe 3: Funktion, mit dem ehrlichen Satz', await tief() === 3 && /nicht der einzelnen Funktion/.test(await txt())); await T.bild('funktion'); pruefe('Nichts läuft über den Rand (3)', await breit() <= 1);
++  const a = await js(() => ACHSE.abl().get('ln').find(i => RE.ab.k[i][2].length > 1 && !ACHSE.zu(RE.ab.k[i]))); await js(a => act('achsA:' + a), a); await T.p.waitForTimeout(300); pruefe('Stufe 4: Ablauf mit all seinen Schritten', await tief() === 4 && await js(a => RE.ab.k[a][2].every(([n, c]) => c === 'lo' || [...document.querySelectorAll('#fenster .fadl b')].some(b => { const d = document.createElement('b'); d.innerHTML = n; return b.innerText.includes(d.innerText); })), a)); await T.bild('ablauf');
++  await js(() => act('achsS:0')); await T.p.waitForTimeout(300); const t5 = await txt(); pruefe('Stufe 5: Schritt mit Aufgabe und Signal', await tief() === 5 && /Aufgabe/.test(t5) && /Signal/.test(t5) && /Dran/.test(t5)); pruefe('Der Pfad zeigt alle fünf Stufen', await js(() => document.querySelectorAll('.achsp button, .achsp b').length === 5)); pruefe('Nichts läuft über den Rand (5)', await breit() <= 1); await T.bild('schritt');
++  await tippe('achsZ:2'); pruefe('Ein Klick im Pfad geht zurück zur Funktion', await tief() === 3); await tippe('achse:0'); pruefe('und ganz zurück zum Unternehmen', await tief() === 1);
++  /* ein Ablauf mit Signal: Das Signal steht dort, wo es ihn startet */
++  pruefe('Jedes Signal mit bekanntem Ablauf steht bei seinem Ablauf', await js(() => { const n = new Set(RE.ab.k.map(q => q[0])), s = RE.si.l.filter(q => q[7] && n.has(q[7][1])); return s.length > 50 && s.every(q => ACHSE.signale(RE.ab.k.findIndex(k => k[0] === q[7][1])).includes(q)); }));
++  await js(() => act('achsC:el')); await T.p.waitForTimeout(200); pruefe('Lange Liste: 40 auf einmal, der Rest auf Tippen', await js(() => { const z = () => document.querySelectorAll('#fenster .fadl').length, f = ACHSE.abteilungen().find(x => x.c === 'el').fu.length, v = z(); act('achsM'); return v === 40 + f && z() === 80 + f; }));
++  pruefe('Jeder Ablauf lässt sich öffnen, ohne Lücke', await js(() => { const f = []; RE.ab.k.forEach((q, i) => { if (ACHSE.zu(q) || !q[2].length) return; act('achsA:' + i); const t = document.getElementById('fenster').innerText; if (!/Stufe 4/.test(t) || /undefined|null|NaN/.test(t)) f.push(q[0]); }); return !f.length; }));
++  pruefe('In der Suche', await js(() => SUCHL.some(q => q[2] === 'achse:0'))); await js(() => act('zu'));
++});
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-46-alarm.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-46-alarm.mjs
+new file mode 100644
+index 00000000000..00e0bcead29
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-46-alarm.mjs
+@@ -0,0 +1,17 @@
++// Unfall-Alarm (alarm.js): bei der Geschäftsführung ganz oben, nie mit Person oder Verletzung. Zeile 4.8 des Rezepts vom 22.12.
++//   node abnahme/test-46-alarm.mjs [datei.html]
++import { probe } from './lib.mjs';
++await probe('test-46-alarm', '', async T => {
++  const { js, pruefe } = T, da = () => js(() => ({ band: !!document.getElementById('alarmb'), karte: !!document.querySelector('.alarmk'), oben: !!document.querySelector('#tafelR > .alarmk:first-child') }));
++  await js(() => { S.spielt = false; S.ruhig = true; }); await T.tu('profil:gf', 900); let d = await da(); pruefe('Ohne offenen Unfall: kein Alarm', !d.band && !d.karte);
++  await T.tu('alarmP:1', 700); d = await da(); pruefe('Probe: Band in der Stadt und Karte ganz oben', d.band && d.karte && d.oben, JSON.stringify(d)); pruefe('Sie heißt „Probe“', await js(() => /Probe/.test(document.querySelector('.alarmk').innerText) && /Probe/.test(document.getElementById('alarmb').innerText))); await T.bild('probe');
++  pruefe('Das Band liegt frei in der Stadt', await js(() => { const b = document.getElementById('alarmb'), a = b.getBoundingClientRect(), s = document.getElementById('szene').getBoundingClientRect(); b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return a.left >= s.left - 1 && a.right <= s.right + 1 && a.width > 120 && b.contains(e); }));
++  await T.tu('alarmP:0', 500); d = await da(); pruefe('Probe beendet: beides weg', !d.band && !d.karte);
++  /* ein echter Eintrag, so wie die App ihn schickt (erfunden) */
++  await js(() => { window.__n = OBJ.length; const o = JSON.parse(JSON.stringify(OBJ[0])); Object.assign(o, { a: 'pruefung', n: 'Unfall – Baustelle Muster', u: '', z: 'w', g: 'Gemeldet, noch nicht bearbeitet', v: 'Verwaltung', f: '', q: ['', 'Gemeldet, Tag des Unfalls 21.12.2026', 'Eintrag im Verbandbuch', 'Bearbeitung', ''], b: [], w: [], h: [], l: [], s: null, k: '' }); OBJ.push(o); malen({ alles: true }); }); await T.p.waitForTimeout(500);
++  d = await da(); const t = await T.text('.alarmk'); pruefe('Offener Unfall: Alarm bei der Geschäftsführung, ganz oben', d.band && d.oben && /Baustelle Muster/.test(t) && /21\.12\.2026/.test(t) && /Verwaltung/.test(t), t); await T.bild('alarm');
++  await T.tu('profil:fp', 900); d = await da(); pruefe('Fuhrpark: kein Alarm', !d.band && !d.karte); await T.tu('profil:vw', 900); d = await da(); pruefe('Verwaltung, die ihn bearbeitet: Alarm', d.band && d.karte);
++  await js(() => { OBJ[window.__n].z = 'ok'; malen({ alles: true }); }); await T.p.waitForTimeout(300); d = await da(); pruefe('Bearbeitet: Alarm weg', !d.band && !d.karte); await js(() => { OBJ.length = window.__n; });
++  await T.tu('profil:gf', 900); await T.tu('alarmP:1', 500); await js(() => document.querySelector('.alarmk [data-do="alarmW"]').click()); await T.p.waitForTimeout(900); pruefe('„Was jetzt zu tun ist“ spielt den Ablauf zur BG-Unfallanzeige', await js(() => S.tour && S.tour.art === 'ablauf' && /BG-Unfallanzeige/.test(S.tour.n))); await js(() => { act('tourEnde'); act('alarmP:0'); });
++  pruefe('In der Suche', await js(() => SUCHL.some(q => q[2] === 'alarmP:1')));
++});
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-47-pruefgang.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-47-pruefgang.mjs
+new file mode 100644
+index 00000000000..3a769691fa4
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-47-pruefgang.mjs
+@@ -0,0 +1,18 @@
++// „Ein Ziel, vier Werte“ und „Darf er das?“ (pruefgang.js): Konzept V2, 10.6 und 14.6. Zeile R.8 des Rezepts vom 22.12.
++//   node abnahme/test-47-pruefgang.mjs [datei.html]
++import { probe } from './lib.mjs';
++await probe('test-47-pruefgang', '', async T => {
++  const { js, pruefe } = T, txt = () => js(() => document.getElementById('fenster').innerText), breit = () => js(() => { const f = document.getElementById('fenster'); return f.scrollWidth - f.clientWidth; });
++  await js(() => { S.spielt = false; S.ruhig = true; }); await T.tu('einseite:2'); await T.p.waitForFunction(() => { const w = R.woche(), h = R.halt(); return w && h; }, null, { timeout: 90000 }); await T.p.waitForTimeout(1500);
++  const a = await js(() => { const w = R.woche(), k = KOMB()[0], h = R.halt(), x = PRUEFGANG.vergleich(); return { x, moeg: 100 * (1 - (w.lage.d.off ? k.of * 60 : 0) / w.lage.d.gef), heute: 100 * w.lage.d.ged / w.lage.d.gef, aus: Math.max(0, ...h.p.map(q => q.verl)), gef: w.lage.d.gef }; });
++  pruefe('Heute und möglich: von Hand nachgerechnet', Math.abs(a.x.moeg - a.moeg) < 1e-6 && Math.abs(a.x.heute - a.heute) < 1e-6 && a.x.moeg >= a.x.heute, JSON.stringify(a)); pruefe('Bei Ausfall: der schlimmste geprüfte Ausfall', Math.abs(a.x.ausfall - (a.moeg - 100 * a.aus / a.gef)) < 1e-6 && a.x.ausfall <= a.x.moeg);
++  pruefe('Das Fenster ist nach der Rechnung von selbst fertig', await js(() => !document.querySelector('.pgw') && document.querySelectorAll('.pgv').length === 5)); pruefe('Der alte Bestwert wird nicht erfunden', a.x.hist != null || /Für dieses Ziel nicht gelesen/.test(await txt())); pruefe('Nichts läuft über den Rand (Ziel)', await breit() <= 1); await T.bild('ziel');
++  await T.tu('pgSim:3', 600); pruefe('Der Weg zum besten Plan', await js(() => S.modus === 2 && S.sim === 3 && !document.getElementById('fenster').open));
++  await T.tu('einseite:3'); pruefe('Alle Bereiche, Lohn zu', await js(() => { const b = [...document.querySelectorAll('#fenster .fadl')]; return b.length === new Set(PRUEFGANG.abl().map(PRUEFGANG.dom)).size && b.filter(x => x.disabled).length === 1 && /Lohn/.test(b.find(x => x.disabled).innerText); })); await T.bild('bereiche');
++  /* jeder Ablauf: sechs Prüfungen in fester Reihenfolge ; das Ergebnis nie über der Obergrenze, nie an einem ausgeschalteten Bereich vorbei */
++  const f = await js(() => { const o = ['Handgriff und Regel', 'Wer darf es', 'Schalter', 'Stufe, die wirklich gilt', 'Ja oder Widerspruch', 'Antwort der App'], e = [], aus = ZUSATZ.einst.key.autopilot.filter(q => q[1] === 'aus').map(q => q[0]); PRUEFGANG.abl().forEach(r => { const q = PRUEFGANG.pruefe(r), d = PRUEFGANG.dom(r); if (d === 'lohn') { if (!q.lohn) e.push('Lohn offen: ' + r[0]); return; } if (q.l.map(x => x[0]).join() !== o.join()) e.push('Reihenfolge ' + r[0]); if (q.s.eff > r[20][0]) e.push('über der Obergrenze ' + r[0]); if (!!q.zu !== aus.includes(`autopilot:${d}_1214`)) e.push('Schalter ' + r[0]); if (PRUEFGANG.istLex(r) && (q.s.eff >= 4 || !/Mensch/.test(q.l[0][1]))) e.push('Lexoffice ' + r[0]); if (/undefined|null|NaN/.test(JSON.stringify(q.l.map(x => x[1])))) e.push('Lücke ' + r[0]); }); return { e, lex: PRUEFGANG.abl().filter(PRUEFGANG.istLex).length }; });
++  pruefe('705 Abläufe geprüft: Reihenfolge, Obergrenze, Schalter, Lexoffice, Lohn', !f.e.length && f.lex >= 1, f.e.slice(0, 4).join(' | '));
++  await js(() => document.querySelector('#fenster [data-do="pgD:plan"]').click()); await T.p.waitForTimeout(200); await js(() => document.querySelector('#fenster .fadl').click()); await T.p.waitForTimeout(200); pruefe('Ein Ablauf zeigt seine sechs Prüfungen', await js(() => document.querySelectorAll('#fenster .pgl li').length === 6)); pruefe('Nichts läuft über den Rand (Prüfung)', await breit() <= 1); await T.bild('pruefung');
++  await js(() => { const i = ZUSATZ.einst.r.findIndex(r => r[1] === 'ablauf' && PRUEFGANG.istLex(r)); act('pgR:' + i); }); await T.p.waitForTimeout(200); pruefe('Lexoffice: immer ein Mensch', /Mensch den Beleg/.test(await txt())); await T.bild('lexoffice'); await js(() => document.querySelector('#fenster [data-do^="ekz:"]').click()); await T.p.waitForTimeout(300); pruefe('Von dort zur Einstellung', await js(() => S.einst === '*' && document.querySelectorAll('.ez.auf').length === 1));
++  pruefe('Ein Lohn-Ablauf lässt sich nicht öffnen', await js(() => { act('zu'); const i = ZUSATZ.einst.r.findIndex(r => r[1] === 'ablauf' && PRUEFGANG.dom(r) === 'lohn'); act('pgR:' + i); return !document.getElementById('fenster').open; })); pruefe('In der Suche', await js(() => ['einseite:2', 'einseite:3'].every(d => SUCHL.some(q => q[2] === d))));
++});
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/achse.js b/docs/plan-1217/planspiel-direkt-1223/seite/achse.js
+new file mode 100644
+index 00000000000..abcf9bee07c
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/achse.js
+@@ -0,0 +1,55 @@
++/* ---------- ACHSE: ein Weg vom Unternehmen bis zum einzelnen Schritt (Rezept vom 22.12., Zeile 4.5; C2-SPERRE) ----------
++   Unternehmen → Abteilung → Funktion → Ablauf → Schritt → Aufgabe und Signal. Immer dasselbe Fenster: Antippen geht hinein, der Pfad oben geht zurück.
++   Quellen: RE.pr.l (Abteilungen = Profile der App), RE.pr.fu (Funktionen), RE.ab.k (Abläufe mit Schritten), RE.si.l (Signale), EMPF.da() (Aufgaben).
++   Die App ordnet einen Ablauf der Abteilung zu, nicht der einzelnen Funktion: Das steht dort, wo es zählt. Lohn wird genannt, nie geöffnet. */
++const ACHSE = (() => {
++  const L = x => (Array.isArray(x) ? x : []), NG = 'nicht gelesen', MAX = 40, K = () => L((RE.ab || {}).k), F = () => L((RE.pr || {}).fu), P = c => ((RE.pr || {}).l || {})[c] || {}, OH = 'Keiner Abteilung zugeordnet', wer = c => (c === 'oh' ? OH : PN[c] || 'Der Zwilling'), abtF = f => (f[1] === 'zw' ? 'oh' : f[1]);   /* „zw“ heißt bei einer Funktion: Die App kennt für sie kein Profil. Menschen tragen sie, nicht der Zwilling */
++  const st = { c: '', f: -1, a: -1, s: -1, n: MAX };
++  const zu = q => !!q[6] || q[2].some(x => x[1] === 'lo') && q[2].every(x => x[1] === 'lo');
++  let merk = null, von = null; const abl = () => { if (merk && von === K()) return merk; von = K(); const m = new Map(); K().forEach((q, i) => new Set(q[2].map(x => x[1])).forEach(c => { if (!m.has(c)) m.set(c, []); m.get(c).push(i); })); return (merk = m); };
++  const abteilungen = () => { const c = [...Object.keys((RE.pr || {}).l || {}), 'oh', 'zw']; return c.map(x => ({ c: x, n: wer(x), fu: F().map((f, i) => [f, i]).filter(q => abtF(q[0]) === x), ab: (abl().get(x) || []).length })).filter(x => x.fu.length || x.ab).sort((a, b) => (a.c === 'oh') - (b.c === 'oh') || b.fu.length - a.fu.length || b.ab - a.ab); };
++  /** Signale, die genau diesen Ablauf starten: über seinen Namen */
++  const signale = a => { const n = (K()[a] || [])[0]; return L((RE.si || {}).l).filter(q => q[7] && q[7][1] === n); };
++  /** Gibt es zu diesem Schritt eine Aufgabe mit demselben Namen? */
++  const aufgabe = (n, c) => (typeof EMPF === 'undefined' ? null : EMPF.da().find(x => x.art === 2 && x.n === n && x.w.some(y => y[0] === c)) || null);
++  const signalNach = a => L((RE.ab || {}).f).filter(q => q[0] === a);
++  const zeile = (tu, t, u, r, z) => `<button class="fadl" ${tu ? `data-do="${tu}"` : 'disabled'} style="--t:${C[z] || C.blau}"><i class="pkt"></i><span><b>${t}</b>${u ? `<small>${u}</small>` : ''}</span>${r ? `<small class="fadr">${r}</small>` : ''}</button>`;
++  const EBENE = ['Unternehmen', 'Abteilung', 'Funktion', 'Ablauf', 'Schritt'];
++  const tiefe = () => (st.s >= 0 ? 4 : st.a >= 0 ? 3 : st.f >= 0 ? 2 : st.c ? 1 : 0);
++  function pfad() {
++    const q = K()[st.a], l = [['Unternehmen', 'achse:0']]; if (st.c) l.push([wer(st.c), 'achsZ:1']); if (st.f >= 0) l.push([F()[st.f][0], 'achsZ:2']); if (st.a >= 0) l.push([q[0], 'achsZ:3']); if (st.s >= 0) l.push([`Schritt ${st.s + 1}`, 'achsZ:4']);
++    return `<div class="achsp" role="navigation" aria-label="Wo du bist">${l.map(([n, d], i) => (i === l.length - 1 ? `<b aria-current="page">${n}</b>` : `<button data-do="${d}">${n}</button>`)).join(`<i aria-hidden="true">${ico('next')}</i>`)}</div>`;
++  }
++  const grenze = l => (l.length > st.n ? `<button class="mini" data-do="achsM">${zahl(l.length - st.n, 'weiterer Ablauf', 'weitere Abläufe')} zeigen${ico('next')}</button>` : '');
++  function ablListe(c) {
++    const l = abl().get(c) || [], B = new Map(L(RE.ab.be)); if (!l.length) return `<p>${c === 'oh' ? 'Die App ordnet diesen Funktionen keinen Ablauf zu, weil sie kein eigenes Profil haben.' : 'In der App gibt es dazu keinen Ablauf.'}</p>`; const o = [...l].sort((x, y) => K()[x][1] < K()[y][1] ? -1 : K()[x][1] > K()[y][1] ? 1 : x - y); let g = '';
++    return `<h3 class="grp">${zahl(l.length, 'Ablauf', 'Abläufe')}</h3>${o.slice(0, st.n).map(i => { const q = K()[i], b = q[1] !== g ? `<h4 class="achsb">${B.get(g = q[1]) || g}</h4>` : '', e = q[2].filter(x => x[1] === c).length; return b + zeile(zu(q) ? '' : 'achsA:' + i, q[0], zu(q) ? 'Lohn bleibt geschlossen' : `${zahl(q[2].length, 'Schritt', 'Schritte')}, ${e === q[2].length ? 'alle hier' : `${e} davon hier`}`, '', zu(q) ? 'soft' : 'blau'); }).join('')}${grenze(o)}`;
++  }
++  function innen() {
++    const t = tiefe();
++    if (!t) { const l = abteilungen(); return l.length ? `<p>${zahl(F().length, 'Funktion', 'Funktionen')} und ${zahl(K().length, 'Ablauf', 'Abläufe')}. Tippe eine Abteilung an und geh Stufe für Stufe hinein, bis zum einzelnen Schritt.</p>${l.map(x => zeile(x.c === 'lo' ? '' : 'achsC:' + x.c, x.n, x.fu.map(q => q[0][0]).join(', ') || (x.c === 'zw' ? 'macht diese Schritte selbst' : 'keine eigene Funktion im Vertretungsplan'), x.c === 'lo' ? 'bleibt geschlossen' : x.ab ? zahl(x.ab, 'Ablauf', 'Abläufe') : 'kein Ablauf', x.c === 'lo' || x.c === 'oh' ? 'soft' : 'mint')).join('')}` : `<p>Der Aufbau des Betriebs ist ${NG}.</p>`; }
++    if (t === 1) { const x = abteilungen().find(q => q.c === st.c), tr = L(P(st.c).tr); return `${tr.length ? `<p>${tr.length === 1 ? 'Das macht' : 'Das machen'}: ${tr.join(', ')}</p>` : ''}${x.fu.length ? `<h3 class="grp">${zahl(x.fu.length, 'Funktion', 'Funktionen')}</h3>${x.fu.map(([f, i]) => zeile('achsF:' + i, f[0], f[4] === 'Träger ist da' ? 'Jemand ist da' : f[4], '', f[4] === 'Träger ist da' ? 'mint' : 'gelb')).join('')}` : ''}${ablListe(st.c)}`; }
++    if (t === 2) { const f = F()[st.f], n = F().filter(q => abtF(q) === st.c).length; return `<p>${f[4] === 'Träger ist da' ? 'Jemand ist da' : f[4]}. ${zahl(f[2], 'Person trägt', 'Personen tragen')} diese Funktion, ${f[3] ? zahl(f[3], 'Person kann', 'Personen können') + ' einspringen' : 'niemand ist als Vertretung eingetragen'}.</p>${n > 1 && st.c !== 'oh' ? `<p class="kleinp">Die App ordnet Abläufe der Abteilung zu, nicht der einzelnen Funktion. Diese Liste gilt für alle ${n} Funktionen von ${wer(st.c)}.</p>` : ''}${ablListe(st.c)}`; }
++    const q = K()[st.a];
++    if (t === 3) { const s = signale(st.a), w = q[3].filter(i => K()[i]), nach = signalNach(st.a); return `${s.length ? `<h3 class="grp">Das startet ihn</h3>${s.map(x => zeile('', x[0], x[1], `${x[8]} offen`, x[8] ? 'gelb' : 'mint')).join('')}` : '<p>Kein Signal der App startet diesen Ablauf von selbst.</p>'}<h3 class="grp">${zahl(q[2].length, 'Schritt', 'Schritte')}</h3>${q[2].map(([n, c], i) => zeile(c === 'lo' ? '' : 'achsS:' + i, `${i + 1}. ${c === 'lo' ? 'Ein Schritt im Lohn' : n}`, c === 'lo' ? 'Lohn bleibt geschlossen' : wer(c), '', c === st.c ? 'mint' : 'blau')).join('')}${w.length ? `<h3 class="grp">Danach</h3>${w.map(i => zeile(zu(K()[i]) ? '' : 'achsA:' + i, K()[i][0], (nach.find(x => x[1] === i) || [])[2] ? 'Signal: ' + nach.find(x => x[1] === i)[2] : '', '', 'lila')).join('')}` : ''}<div class="paar">${kn('achsSp', 'Ablauf durchspielen', 'play')}</div>`; }
++    const [n, c] = q[2][st.s], g = aufgabe(n, c), tr = L(P(c).tr), s = signale(st.a), nach = st.s === q[2].length - 1 ? signalNach(st.a) : [];
++    return `<h3 class="emh">${n}</h3><div class="kv"><span><small>Dran</small><b>${wer(c)}</b></span>${tr.length ? `<span><small>Heute</small><b>${tr.join(', ')}</b></span>` : ''}</div><h3 class="grp">Aufgabe</h3>${zeile('', g ? g.n : n, g ? `Steht als Aufgabe im Katalog, im Fenster ${g.g}` : 'Der Schritt ist selbst die Aufgabe. Im Katalog hat er keinen eigenen Namen.', '', 'mint')}<h3 class="grp">Signal</h3>${st.s === 0 && s.length ? s.map(x => zeile('', x[0], `Startet diesen Schritt. ${x[1]}`, `${x[8]} offen`, x[8] ? 'gelb' : 'mint')).join('') : nach.length ? nach.map(x => zeile(K()[x[1]] && !zu(K()[x[1]]) ? 'achsA:' + x[1] : '', x[2], `Startet danach: ${(K()[x[1]] || [''])[0]}`, '', 'lila')).join('') : `<p>${st.s ? 'Der Schritt beginnt, wenn der davor erledigt ist.' : 'Kein Signal der App startet diesen Schritt von selbst.'}</p>`}<div class="paar">${st.s ? kn('achsS:' + (st.s - 1), 'Schritt davor', 'prev', 'neben') : ''}${st.s < q[2].length - 1 && q[2][st.s + 1][1] !== 'lo' ? kn('achsS:' + (st.s + 1), 'Nächster Schritt', 'next', 'neben') : ''}</div>`;
++  }
++  const zeig = (rein = 1) => { const t = tiefe(); fenster('Vom Unternehmen zum Schritt', `<div class="emkopf achsk">${pfad()}<small>Stufe ${t + 1} von 5: ${EBENE[t]}</small></div><div class="achsi ${rein ? 'rein' : 'raus'}">${innen()}</div>`, 'empf'); $('fenster').scrollTop = 0; };
++  const setz = (o, r) => { Object.assign(st, { n: MAX }, o); zeig(r); };
++  Object.assign(ACT, {
++    achse: () => setz({ c: '', f: -1, a: -1, s: -1 }, st.c ? 0 : 1),
++    achsC: (n, v) => { if (v !== 'lo' && abteilungen().some(x => x.c === v)) setz({ c: v, f: -1, a: -1, s: -1 }); },
++    achsF: n => { const f = F()[n]; if (f && f[1] !== 'lo') setz({ c: abtF(f), f: n, a: -1, s: -1 }); },
++    /* ein Ablauf einer anderen Abteilung: Der Pfad zeigt dann die Abteilung seines ersten Schritts */
++    achsA: n => { const q = K()[n]; if (!q || zu(q)) return; const hier = q[2].some(x => x[1] === st.c), c = hier ? st.c : (q[2].find(x => x[1] !== 'lo') || ['', 'zw'])[1]; setz({ c, f: hier ? st.f : -1, a: n, s: -1 }); },
++    achsS: n => { const q = K()[st.a]; if (q && q[2][n] && q[2][n][1] !== 'lo') setz({ s: n }, n > st.s); },
++    achsZ: n => setz({ s: n < 4 ? -1 : st.s, a: n < 3 ? -1 : st.a, f: n < 2 ? -1 : st.f }, 0),
++    achsM: () => { const f = $('fenster'), y = f.scrollTop; st.n += MAX; zeig(); f.scrollTop = y; },
++    achsSp: () => { const a = st.a; zuF(); act('ablW:' + a); },
++  });
++  SUCHL.push(['Vom Unternehmen zum Schritt', 'Abteilung, Funktion, Ablauf, Schritt, Signal', 'achse:0', 'city', C.blau]); SUCHT.push('vom unternehmen zum schritt abteilung funktion ablauf schritt aufgabe signal aufbau organisation');
++  LEGX.push(() => `<div class="dinge ohne"><button data-do="achse:0">${ico('city')}<b class="gtext">Vom Unternehmen zum Schritt</b></button></div>`);
++  return { abteilungen, abl, signale, aufgabe, st, zu };
++})();
++window.ACHSE = ACHSE;   // für die Probe (abnahme/test-45)
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/alarm.js b/docs/plan-1217/planspiel-direkt-1223/seite/alarm.js
+new file mode 100644
+index 00000000000..bcc7c293e9d
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/alarm.js
+@@ -0,0 +1,30 @@
++/* ---------- ALARM: Ein Arbeitsunfall steht bei der Geschäftsführung ganz oben (Rezept vom 22.12., Zeile 4.8; C2-SPERRE) ----------
++   Quelle: die Einträge „Unfall – Baustelle“ im Haus QM (gelesen aus dem Verbandbuch). Offen heißt: noch nicht bearbeitet.
++   Genannt werden Baustelle, Tag und wer dran ist. Nie die Person, nie die Verletzung: Beides liest die Seite gar nicht.
++   Sind keine Unfälle gelesen, steht hier nichts Beruhigendes: Die Seite sagt nur, was sie weiß. „Probe“ zeigt den Alarm ohne echten Unfall. */
++const ALARM = (() => {
++  const SIEHT = ['gf', 'vw'], FRIST = 'Die Anzeige an die Berufsgenossenschaft hat eine Frist von 3 Tagen.'; let probe = 0;
++  /** Die offenen Unfälle: { n Baustelle, tag, wer, d Nummer in OBJ } */
++  const offen = () => OBJ.reduce((l, o, d) => { const m = /^Unfall(?: – (.+))?$/.exec(o.n); if (m && o.a !== 'plan' && o.a !== 'uhr' && o.z !== 'ok' && o.z !== 's') l.push({ n: m[1] || '', tag: (/Tag des Unfalls (\d\d\.\d\d\.\d{4})/.exec((o.q || []).join(' ')) || [])[1] || '', wer: o.v || 'Verwaltung', d }); return l; }, []);
++  const liste = () => (probe ? [{ n: BS.length ? BS[0].n : 'eine Baustelle', tag: new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Berlin' }), wer: 'Verwaltung', d: -1 }] : SIEHT.includes(S.profil) ? offen() : []);
++  const weg = () => (AB ? AB.k.findIndex(q => /BG-Unfallanzeige/.test(q[0]) && q[2].length && !q[6]) : -1);
++  const kopf = l => (l.length === 1 ? `Arbeitsunfall${l[0].n ? ': ' + l[0].n : ''}` : `${l.length} Arbeitsunfälle sind offen`);
++  function karte() {
++    const l = liste(), w = weg(); if (!l.length) return '';
++    return teil(`<div class="split">${probe ? chip('Probe', C.lila) : chip('Alarm', C.rot)}${probe ? `<button class="mini" data-do="alarmP:0">Probe beenden${ico('close')}</button>` : ''}</div><h2>${kopf(l)}</h2>${l.slice(0, 5).map(x => `<button class="fadl" ${x.d >= 0 ? `data-ziel="${x.d}"` : 'disabled'} style="--t:${probe ? C.lila : C.rot}"><i class="pkt"></i><span><b>${l.length > 1 && x.n ? x.n : 'Gemeldet, noch nicht bearbeitet'}</b><small>${[x.tag && 'Tag des Unfalls ' + x.tag, 'dran: ' + x.wer].filter(Boolean).join(' · ')}</small></span></button>`).join('')}${l.length > 5 ? `<p class="kleinp">Dazu ${l.length - 5} weitere im Haus QM.</p>` : ''}<p class="kleinp">${FRIST} Person und Verletzung stehen nur im Verbandbuch der App.</p>${w >= 0 ? `<div class="paar">${kn('alarmW', 'Was jetzt zu tun ist', 'play')}</div>` : ''}`, 'alarmk" role="alert');
++  }
++  /* rechts ganz oben, über jeder Ansicht von „Jetzt“ */
++  const an = () => S.modus === 0 && !S.haus && !S.einst && !S.auto && !S.live && !S.tour && !S.bezug && !S.folgen && liste().length > 0;
++  { const alt = pJetzt; pJetzt = (...a) => (an() ? karte() : '') + alt(...a); }
++  /* und in der Stadt: ein Band, das auch auf dem Handy zuerst kommt */
++  function band() {
++    const s = $('szene'); if (!s) return; let b = $('alarmb'); const l = S.tour || S.haus ? [] : liste(); if (!l.length) { if (b) b.remove(); return; }
++    if (!b) { b = document.createElement('button'); b.id = 'alarmb'; b.dataset.do = 'alarm'; s.appendChild(b); } const h = `${ico('warn')}<span><b>${kopf(l)}</b><small>${probe ? 'Probe' : [l[0].tag, 'dran: ' + l[0].wer].filter(Boolean).join(', ')}</small></span>`; if (b._h !== h) { b.innerHTML = h; b._h = h; } b.className = probe ? 'probe' : '';
++  }
++  SIGX.push(() => { band(); return 'U' + probe + liste().map(x => x.d).join('.'); });
++  const zeig = () => { if (S.tour) tourEnde(true); Object.assign(S, { modus: 0, live: null, folgen: 0, auto: 0, einst: '', haus: '', bezug: null, ueb: 1 }); malen({ alles: true }); const a = $('seite'); if (a) a.scrollTop = 0; const k = document.querySelector('.alarmk'); if (k && innerWidth < 951) k.scrollIntoView({ block: 'center' }); };
++  ACT.alarm = () => zeig(); ACT.alarmP = n => { probe = n ? 1 : 0; zuF(); zeig(); }; ACT.alarmW = () => { const w = weg(); if (w >= 0) act('ablW:' + w); };
++  SUCHL.push(['Unfall-Alarm als Probe', 'So sieht die Geschäftsführung einen Arbeitsunfall', 'alarmP:1', 'warn', C.lila]); SUCHT.push('unfall-alarm als probe so sieht die geschaeftsfuehrung einen arbeitsunfall');
++  return { offen, liste, weg, band };
++})();
++window.ALARM = ALARM;   // für die Probe (abnahme/test-46)
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/einseite.js b/docs/plan-1217/planspiel-direkt-1223/seite/einseite.js
+index fd0427906a2..e48d110bc50 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/einseite.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/einseite.js
+@@ -19,6 +19,8 @@ const EINSEITE = (() => {
+   }
+   /* ---------- Blatt 2: das Konzept, Punkt für Punkt. [Schlüssel, Name, Satz, Einstellungen] ; nah = Ort ohne eigene Liste ---------- */
+   const her = k => R().filter(r => (r[1] === 'soll' || r[1] === 'profilziel') && Z().hkl[r[8]] === k), kst = n => Z().kat.filter(k => k[4] === n);
++  const lex = () => R().filter(r => r[1] === 'ablauf' && /lexoffice/i.test(r[3])), lohn = () => R().filter(r => r[1] === 'ablauf' && Z().doml[r[20][4]][0] === 'lohn');
++  /* [Schlüssel, Name, Satz, Einstellungen, Stufe, anderer Weg] */
+   const PUNKTE = [
+     ['Ziele: was erreicht werden soll', [['gz', 'Ein Gesamtziel', 'Daraus leiten sich die anderen Ziele ab.', () => mit('soll.gesamt')], ['gl', 'Ein Ziel je Bahnhof der Stunde', '', () => mit('soll.glied.')], ['be', 'Ein Ziel je Bedingung', 'Nachweis, Einweisung, Fahrzeug, Fahrt, Bett, Material, Kraftstoff, System.', () => mit('soll.bedingung.')], ['pr', 'Ziele je Profil', '', () => mit('soll.profil.')]]],
+     ['Woher ein Ziel kommt, wenn es niemand eingibt', [['h1', '1. Von der Leitung eingegeben', 'Gilt immer zuerst.', () => her('leitung')], ['h2', '2. Aus dem Vertrag', '', () => her('vertrag')], ['h3', '3. Aus bekannten Fristen', '', () => her('fristen')], ['h4', '4. Aus dem Gesamtziel', '', () => her('gesamt')], ['h5', '5. Bester Wert, der lange gehalten wurde', '', () => her('historie')], ['h6', '6. Startwert', 'Solange nichts anderes da ist.', () => her('start')]]],
+@@ -26,11 +28,13 @@ const EINSEITE = (() => {
+     ['Für wen eine Frist gilt', [['g1', 'Für den ganzen Betrieb', 'So gelten alle Fristen in dieser Liste.', () => R().filter(r => r[1] === 'frist')], ['g2', 'Für ein Projekt oder ein Profil', 'Die genauere Frist gewinnt. Diese stellst du in der App ein, im Fenster „Regler“ unter „Fristen“.', null]]],
+     ['Wer es macht', [['w1', 'Wer ein Profil trägt', '', () => mit('traeger.')], ['w2', 'Wer einspringt', '', () => mit('vertretung.')]]],
+     ['Wie viel der Zwilling allein macht', [['s0', 'Überall und je Bereich', '', () => R().filter(r => r[1] === 'selbst')], ...[1, 2, 3, 4, 5].map(n => ['s' + n, `Stufe ${n}`, null, () => kst(n), n]), ['s6', 'Stufe je Ablauf', '', () => R().filter(r => r[1] === 'ablauf')], ['s7', 'Darf er seine Schwellen selbst anpassen', '', () => R().filter(r => r[1] === 'schwelle')], ['s8', 'Grenzen: Widerspruch, Handgriffe, Meldungen', '', () => R().filter(r => r[1] === 'netz')]]],
+-    ['Bevor du etwas änderst', [['v1', 'Die Wirkung, zuerst gezeigt', 'Lässt sie sich rechnen, steht sie unter der Einstellung im Haus. Eine Frist rechnet die App im Fenster „Regler“ an den letzten vier Wochen nach.', null], ['v2', 'Mit Verlauf und Rückweg', 'Jede Änderung steht mit Datum im Verlauf und lässt sich zurücknehmen.', null], ['v3', 'Was sich nicht einstellen lässt', 'Ein Datum aus einem Dokument, zum Beispiel TÜV oder Nachweis. Einstellbar ist dort, wie früh gewarnt wird.', null]]],
++    ['Bevor du etwas änderst', [['v1', 'Die Wirkung, zuerst gezeigt', 'Lässt sie sich rechnen, steht sie unter der Einstellung im Haus. Eine Frist rechnet die App im Fenster „Regler“ an den letzten vier Wochen nach.', null], ['v2', 'Mit Verlauf und Rückweg', 'Jede Änderung steht mit Datum im Verlauf und lässt sich zurücknehmen.', null], ['v3', 'Was sich nicht einstellen lässt', 'Ein Datum aus einem Dokument, zum Beispiel TÜV oder Nachweis. Einstellbar ist dort, wie früh gewarnt wird.', null], ['v4', 'Was eine vorbereitete Änderung zeigt', 'Den Wert von heute, den neuen Wert, die Fälle, mit denen nachgerechnet wird, die Folgen, und was sich nicht rechnen lässt.', null], ['v5', 'Vier Werte zu einem Ziel, nebeneinander', 'Ziel, bester Wert von früher, mit den Leuten und Fahrzeugen von jetzt möglich, und wenn jemand ausfällt.', null, null, 'einseite:2']]],
++    ['Was der Zwilling darf', [['e1', 'Sechs Prüfungen vor jedem Handgriff', 'Regel, Recht, Schalter, Stufe, Ja oder Widerspruch, Antwort der App.', null, null, 'einseite:3'], ['e2', 'Woher die Stufe kommt', 'Von der Leitung, vom Bereich, oder wie überall. Dazu die Obergrenze des Ablaufs.', null, null, 'einseite:3'], ['e3', 'Lexoffice: immer ein Mensch', 'Kein Beleg geht ohne das Ja eines Menschen an Lexoffice, auf keiner Stufe.', () => lex()], ['e4', 'Lohn: nie', 'Der Zwilling rechnet, ändert und entscheidet nichts am Lohn. Ein Recht aus einem anderen Bereich gilt dort nicht.', () => lohn()]]],
++    ['Wo du alles findest', [['a1', 'Vier Gruppen', 'Ziele. Wer macht es, wer springt ein. Regeln und Fristen. Wie selbstständig der Zwilling arbeitet.', null, null, 'eksV'], ['a2', 'Alle Einstellungen, mit Suche', 'Jede einzelne Einstellung, auch die seltenen.', null, null, 'eksV']]],
+   ];
+   const finde = k => PUNKTE.flatMap(q => q[1]).find(q => q[0] === k), istK = q => q[4] != null;
+   function konzeptT() {
+-    return `<p>So viele Werte gibt es heute zu jedem Punkt des Konzepts. Tippe einen an: Du siehst die Einstellungen.</p>${PUNKTE.map(([n, l]) => `<h3 class="grp">${n}</h3>${l.map(q => { const x = q[3] ? q[3]() : null, u = istK(q) ? Z().stufen[q[4]] : q[2]; return `<button class="fadl eskz" ${x && x.length ? `data-do="eks:${q[0]}"` : 'disabled'} style="--t:${x ? (x.length ? C.mint : C.soft) : C.blau}"><i class="pkt"></i><span><b>${q[1]}</b>${u ? `<small>${E(u)}</small>` : ''}</span>${x ? `<strong>${x.length ? tsd(x.length) : 'heute keine'}</strong>` : ''}</button>`; }).join('')}`).join('')}<p class="kleinp">Zusammen kennt der Zwilling ${tsd(EINST.zahlen().n)} Einstellungen.</p>`;
++    return `<p>So viele Werte gibt es heute zu jedem Punkt des Konzepts. Tippe einen an: Du siehst die Einstellungen.</p>${PUNKTE.map(([n, l]) => `<h3 class="grp">${n}</h3>${l.map(q => { const x = q[3] ? q[3]() : null, u = istK(q) ? Z().stufen[q[4]] : q[2]; return `<button class="fadl eskz" ${x && x.length ? `data-do="eks:${q[0]}"` : q[5] ? `data-do="${q[5]}"` : 'disabled'} style="--t:${x ? (x.length ? C.mint : C.soft) : C.blau}"><i class="pkt"></i><span><b>${q[1]}</b>${u ? `<small>${E(u)}</small>` : ''}</span>${x ? `<strong>${x.length ? tsd(x.length) : 'heute keine'}</strong>` : q[5] ? ico('next') : ''}</button>`; }).join('')}`).join('')}<p class="kleinp">Zusammen kennt der Zwilling ${tsd(EINST.zahlen().n)} Einstellungen.</p>`;
+   }
+   /* ---------- Eine Liste: jede Zeile öffnet ihre Einstellung ---------- */
+   function liste(k) {
+@@ -43,8 +47,10 @@ const EINSEITE = (() => {
+     const x = liste(st.auf); if (!x) return `<p>${NG}</p>`; const G = new Map(); if (x.a) x.l.forEach(k => G.set(k[4], (G.get(k[4]) || 0) + 1));
+     return `<button class="mini" data-do="eks:">${ico('back')}Zurück</button><h3 class="emh">${E(x.n)}</h3><p>${zahl(x.l.length, 'Einstellung', 'Einstellungen')}${x.l.length > MAX ? `. Die ersten ${MAX} stehen hier, alle findest du über die Suche in „Alle Einstellungen“` : ''}.</p>${x.a && G.size > 1 ? `<dl class="edl">${[...G].sort((a, b) => b[0] - a[0]).map(([s, n]) => `<dt>${tsd(n)}</dt><dd>${E(Z().stufen[s])}</dd>`).join('')}</dl>` : ''}${x.l.slice(0, MAX).map(r => (x.a ? `<button class="fadl" data-do="eka:${Z().kat.indexOf(r)}" style="--t:${C.lila}"><i class="pkt"></i><span><b>${E(r[1])}</b><small>${E(Z().stufen[r[4]])}</small></span></button>` : `<button class="fadl" data-do="ekz:${r[0]}" style="--t:${EINST.text(r) === 'noch nicht festgelegt' ? C.gelb : C.mint}"><i class="pkt"></i><span><b>${E(r[3])}</b><small>${E(EINST.text(r))}</small></span></button>`)).join('')}`;
+   }
+-  const zeig = () => { if (!da()) return fenster('Einstellungen auf einer Seite', `<p>${S.profil === 'lo' ? 'Lohn stellst du im Lohnbereich ein, nicht hier.' : 'Für dein Profil nicht sichtbar. Geschäftsführung und Administrator sehen diese Seite.'}</p><div class="paar">${kn('zu', 'Schließen', 'check')}</div>`); fenster('Einstellungen auf einer Seite', `<div class="emkopf"><div class="emtabs" role="tablist">${['Je Profil', 'Punkt für Punkt'].map((t, i) => `<button role="tab" aria-selected="${st.tab === i}" class="${st.tab === i ? 'an' : ''}" data-do="einseite:${i}">${t}</button>`).join('')}</div></div>${st.auf ? listeT() : st.tab ? konzeptT() : seiteT()}`, 'empf'); $('fenster').scrollTop = 0; };
+-  ACT.einseite = n => { st.tab = n === 1 ? 1 : 0; st.auf = ''; zeig(); };
++  const BLATT = [['Je Profil', seiteT], ['Punkte', konzeptT]];   /* pruefgang.js hängt zwei Blätter an */
++  const zeig = () => { if (!da()) return fenster('Einstellungen auf einer Seite', `<p>${S.profil === 'lo' ? 'Lohn stellst du im Lohnbereich ein, nicht hier.' : 'Für dein Profil nicht sichtbar. Geschäftsführung und Administrator sehen diese Seite.'}</p><div class="paar">${kn('zu', 'Schließen', 'check')}</div>`); fenster('Einstellungen auf einer Seite', `<div class="emkopf"><div class="emtabs" role="tablist">${BLATT.map(([t], i) => `<button role="tab" aria-selected="${st.tab === i}" class="${st.tab === i ? 'an' : ''}" data-do="einseite:${i}">${t}</button>`).join('')}</div></div>${st.auf ? listeT() : BLATT[st.tab][1]()}`, 'empf'); $('fenster').scrollTop = 0; };
++  ACT.einseite = n => { st.tab = BLATT[n] ? n : 0; st.auf = ''; zeig(); };
++  ACT.eksV = () => { zuF(); act('einstAlle:0'); };
+   ACT.eks = (n, v, w, s) => { st.auf = s.slice(4); zeig(); };
+   /** Eine Einstellung im großen Verzeichnis öffnen, allein und aufgeklappt */
+   const hin = (tab, such, offen) => { zuF(); ACT.einstAlle(tab, String(tab)); Object.assign(EINST.st, { such, offen }); tafelR(true); };
+@@ -53,6 +59,6 @@ const EINSEITE = (() => {
+   [['Einstellungen auf einer Seite', 'Profil, Träger, Vertretung, Ziele, Stufe', 0, 'users'], ['Einstellungen, Punkt für Punkt', 'was sich einstellen lässt, und wo', 1, 'check']].forEach(([n, u, i, ic]) => { SUCHL.push([n, u, 'einseite:' + i, ic, C.lila]); SUCHT.push((n + ' ' + u).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')); });
+   /* der Weg dorthin: unten im Überblick von „Alle Einstellungen“ */
+   TAFEL.unshift([() => S.einst === '*' && da() && EINST.st.tab === 0 && !EINST.st.haus, () => EINST.tafel() + teil(`<h3>Auf einer Seite</h3><div class="paar eng">${kn('einseite:0', 'Je Profil', 'users', 'neben')}${kn('einseite:1', 'Punkt für Punkt', 'check', 'neben')}</div>`, 'eng')]);
+-  return { zeilen, PUNKTE, liste };
++  return { zeilen, PUNKTE, liste, BLATT, zeig, st };
+ })();
+ window.EINSEITE = EINSEITE;   // für die Probe (abnahme/test-44)
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/pruefgang.js b/docs/plan-1217/planspiel-direkt-1223/seite/pruefgang.js
+new file mode 100644
+index 00000000000..ec2392f4acb
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/pruefgang.js
+@@ -0,0 +1,66 @@
++/* ---------- PRUEFGANG: zwei Blätter mehr in „Einstellungen auf einer Seite“ (Konzept V2, 10.6 und 14.6; Rezept Zeile R.8; C2-SPERRE) ----------
++   Blatt 3 „Ziel im Vergleich“: vier Werte zum selben Ziel. Ziel aus dem Katalog der App ; möglich aus R.woche() und Plan A ; Ausfall aus R.halt() (33 einzelne Ausfälle).
++   Blatt 4 „Darf er das?“: die sechs Prüfungen vor einem Handgriff, in der Reihenfolge des Konzepts, mit dem, was gerade gilt, und mit dem, was im Weg steht.
++   Quellen: ZUSATZ.einst (r, pult, key.autopilot, netz, auf) über EINST. Nichts wird hier verstellt oder ausgeführt. Was fehlt, heißt „nicht gelesen“. */
++if (EINST.da) (() => {
++  const E = t => String(t == null ? '' : t).replace(/&amp;/g, '&').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), NG = 'nicht gelesen', Z = () => EINST.Z, st = { dom: '', r: -1, n: 40 }, B = EINSEITE.BLATT;
++  /* ---------- Blatt 3 ---------- */
++  function vergleich() {
++    const w = R.woche(), z = EINST.rid('soll.glied.2'), ziel = z ? EINST.wert(z) : null, hist = z && Z().hkl[z[8]] === 'historie' ? EINST.wert(z) : null; if (!w) return { rechnet: 1, ziel, hist }; if (!w.gelesen) return { ng: w.grund || NG, ziel, hist };
++    const soll = w.lage.d.gef, p = m => Math.max(0, Math.min(100, m / soll * 100)), offen = w.lage.d.off, k = KOMB()[0] || null, rest = offen ? (k ? k.of * 60 : offen) : 0, moeg = p(soll - rest), h = R.halt();
++    const schlimm = h && h.gelesen ? Math.max(0, ...h.p.map(x => x.verl || 0)) : null;
++    return { n: w.lage.d.n, soll, ziel, hist, heute: p(w.lage.d.ged), moeg, rest, ausfall: schlimm == null ? null : p(soll - rest - schlimm), schlimm, geprueft: h && h.gelesen ? h.n : null, knapp: h && h.gelesen ? h.p.filter(x => x.knapp).length : null, haltR: !h };
++  }
++  const pz = v => komma(Math.floor(v * 10) / 10) + ' %';   /* abgerundet: 99,96 % ist nicht „100 %“ */
++  const saeule = (n, v, t, c) => `<div class="pgv" style="--t:${C[c]};--p:${v == null ? 0 : v}%"><span><b>${n}</b><small>${t}</small></span><strong>${v == null ? '–' : pz(v)}</strong><i></i></div>`;
++  let warte = 0; const nach = () => { clearTimeout(warte); warte = setTimeout(() => { if ($('fenster').open && EINSEITE.st.tab === 2 && document.querySelector('#fenster .pgw')) EINSEITE.zeig(); }, 900); };
++  function zielT() {
++    const x = vergleich(); if (x.ng) return `<p>Der Vergleich braucht den Wochenplan. Er ist ${NG}.</p>`; if (x.rechnet || x.haltR) nach(); const re = 'wird gerechnet …';
++    return `<p>Ein Ziel, vier Werte: Wie viele der beauftragten Stunden stehen mit Person im Plan?${x.n ? ` Gerechnet für ${zahl(x.n, 'Schicht', 'Schichten')}, zusammen ${stdM(x.soll)}.` : ''}</p>${x.rechnet || x.haltR ? `<p class="kleinp pgw">Ein Teil ${re}</p>` : ''}`
++      + saeule('Das Ziel', x.ziel, x.ziel == null ? 'In der App noch nicht festgelegt.' : 'So ist es in der App eingestellt.', 'soft')
++      + saeule('Bester Wert, der gehalten wurde', x.hist, x.hist == null ? `Für dieses Ziel ${NG}. Er käme aus einer Auswahl guter Wochen, nicht aus jeder Woche.` : 'Aus einer Auswahl guter Wochen, nicht aus jeder Woche.', 'blau')
++      + (x.heute == null ? '' : saeule('Im Plan, heute', x.heute, 'So steht es gerade im Wochenplan.', 'gelb'))
++      + saeule('Möglich mit Leuten und Fahrzeugen von jetzt', x.moeg == null ? null : x.moeg, x.moeg == null ? re : x.rest ? `Der beste Plan, wenn alle zusagen. ${stdM(x.rest)} bleiben offen.` : 'Der beste Plan, wenn alle zusagen. Dann fehlt nichts.', 'mint')
++      + saeule('Wenn dann noch jemand ausfällt', x.ausfall == null ? null : x.ausfall, x.ausfall == null ? re : `Der schlimmste von ${x.geprueft} geprüften Ausfällen. ${x.schlimm ? `Er kostet ${stdM(x.schlimm)}.` : `Keiner kostet Stunden${x.knapp ? `, aber ${x.knapp} gehen nur mit einer Zusage, die noch fehlt` : ''}.`}`, 'lila')
++      + (x.moeg != null && x.ziel != null ? `<p class="hinw">${ico(x.moeg + 1e-6 < x.ziel ? 'warn' : 'check')}<span>${x.moeg + 1e-6 < x.ziel ? `Auch mit dem besten Plan fehlen ${pz(x.ziel - Math.floor(x.moeg * 10) / 10 + 1e-6)} bis zum Ziel. Mit den Leuten und Fahrzeugen von jetzt findet der Zwilling keinen besseren.` : 'Das Ziel ist mit den Leuten und Fahrzeugen von jetzt zu schaffen.'}</span></p>` : '')
++      + `<div class="paar">${kn('pgSim:3', 'Der beste Plan', 'idea', 'neben')}${kn('pgSim:4', 'Was hält es aus?', 'shield', 'neben')}</div>`;
++  }
++  /* ---------- Blatt 4 ---------- */
++  const abl = () => Z().r.filter(r => r[1] === 'ablauf'), dom = r => Z().doml[r[20][4]][0], NAME = { verw: 'Verwaltung', plan: 'Planung', terrain: 'Mitarbeiter und Baustelle', res: 'Ressourcen', komm: 'Kommunikation', netz: 'Netz', geld: 'Geld', ln: 'Leistungsnachweise', projekte: 'Projekte', notation: 'Bewertung', lohn: 'Lohn' };
++  const EIGEN = new Set(['plan', 'terrain', 'ln', 'geld', 'res', 'verw', 'komm']), BER = { netz: 'ablaeufe', plan: 'planung', terrain: 'terrain', ln: 'leistung', res: 'ressourcen', verw: 'konformitaet', komm: 'kommunikation', geld: 'geld', projekte: 'projekte' };
++  const sch = k => { const l = (Z().key || {}).autopilot; if (!Array.isArray(l)) return null; const q = l.find(x => x[0] === k); return q ? q[1] === 'an' || q[1] === 'ein' : null; };
++  const kurz = r => r[3].replace(/: wie viel allein\?$/, ''), grund = i => (i >= 0 && Z().grund[i] ? Z().grund[i].replace(/: höchstens Stufe \d.*$/, '').replace(/; (.)/g, (m, a) => '. ' + a.toUpperCase()) : ''), istLex = r => /lexoffice/i.test(r[3]);
++  const woher = r => { const x = r[20], b = EINST.rid('selbst.bereich.' + BER[dom(r)]); return Z().hkl[r[8]] === 'leitung' ? 'für diesen Ablauf von der Leitung festgelegt' : b && Z().hkl[b[8]] === 'leitung' ? `vom Bereich ${NAME[dom(r)]}, dort von der Leitung festgelegt` : 'wie überall im Betrieb'; };
++  /** Die sechs Prüfungen: [Frage, Antwort, z] z: ok | w (steht im Weg) | s (nicht gelesen) */
++  function pruefe(r) {
++    const s = EINST.stand(r), d = dom(r), l = Z().pult.schritte[r[0].slice(7)] || [], g = [...new Set(l.map(q => grund(q[2])).filter(Boolean))], h = HAUS[r[18]], haupt = sch('zwilling:autopilot_1214'), eig = EIGEN.has(d) ? sch(`autopilot:${d}_1214`) : null, wt = (((Z().auf || {}).ablauf || []).find(q => q[0] === r[0].slice(7)) || [])[1] || 0;
++    if (s.lohn) return { lohn: 1, s, l: [['Handgriff und Regel', 'Lohn: Der Zwilling tut hier nichts, auf keiner Stufe.', 'w']] };
++    const zu = haupt === false || eig === false, st0 = zu ? 1 : s.eff;
++    return { s, zu, st0, l: [
++      ['Handgriff und Regel', istLex(r) ? 'Lexoffice: Vor jedem Senden sieht ein Mensch den Beleg an. Das gilt auf jeder Stufe.' : g.length ? g.map(E).join('. ') + '.' : 'Keine besondere Regel. Es gilt die Stufe.', istLex(r) || s.deckel < 3 ? 'w' : 'ok'],
++      ['Wer darf es', `${h ? h.n : NG}. Die App prüft das Recht beim Ausführen noch einmal.`, h ? 'ok' : 's'],
++      ['Schalter', `Hauptschalter ${haupt == null ? NG : haupt ? 'an' : 'aus'}. ${EIGEN.has(d) ? `Bereich ${NAME[d]} ${eig == null ? NG : eig ? 'an' : 'aus'}.` : d === 'netz' ? 'Das Netz hängt am Hauptschalter.' : `Bereich ${NAME[d]}: hat eine eigene Einstellung.`}`, zu ? 'w' : haupt == null || (EIGEN.has(d) && eig == null) ? 's' : 'ok'],
++      ['Stufe, die wirklich gilt', `Eingestellt: ${Z().stufen[s.soll]} (${woher(r)}). Höchstens erlaubt: ${Z().stufen[s.deckel]}. Es gilt die kleinere.`, s.eff >= 3 && s.kl !== 'aus' ? 'ok' : 'w'],
++      ['Ja oder Widerspruch', st0 >= 4 ? `Er wartet ${zahl(Z().netz.einspruchStd, 'Stunde', 'Stunden')}. In dieser Zeit kannst du widersprechen.` : st0 === 3 ? `Er wartet auf dein Ja.${wt ? ` Gerade ${wt === 1 ? 'wartet 1 Auftrag' : `warten ${wt} Aufträge`} aus diesem Ablauf.` : ''}` : 'Nicht nötig: Er führt hier nichts aus.', 'ok'],
++      ['Antwort der App', st0 < 3 ? 'Nicht nötig: Es kommt keine.' : `Danach liest er den Stand neu. ${l.some(q => q[4]) ? `Zurücknehmen geht bei ${l.filter(q => q[4]).length} von ${zahl(l.length, 'Schritt', 'Schritten')}.` : 'Zurücknehmen geht hier nicht.'}`, 'ok'],
++    ] };
++  }
++  const ERG = q => (q.lohn ? ['Nie', 'Lohn bleibt bei Menschen.', 'soft'] : q.zu ? ['Er meldet nur', 'Der Schalter ist aus. Er steht vor der Stufe.', 'gelb'] : EINST.KL[q.s.kl].slice(0, 1).concat([EINST.KL[q.s.kl][2], EINST.KL[q.s.kl][1]]));
++  function domT() {
++    const m = new Map(); abl().forEach(r => { const d = dom(r); if (!m.has(d)) m.set(d, []); m.get(d).push(r); }); const h = sch('zwilling:autopilot_1214');
++    return `<p>Bevor der Zwilling etwas tut, prüft er sechs Dinge, immer in dieser Reihenfolge. Wähle einen Bereich, dann einen Ablauf.</p><p class="hinw">${ico(h ? 'check' : 'warn')}<span>Hauptschalter: ${h == null ? NG : h ? 'an' : 'aus. Der Zwilling führt nichts aus'}.</span></p>${[...m].map(([d, l]) => { const e = EIGEN.has(d) ? sch(`autopilot:${d}_1214`) : null, q = l.map(pruefe), a = q.filter(x => !x.lohn && !x.zu && x.s.kl === 'allein').length, j = q.filter(x => !x.lohn && !x.zu && x.s.kl === 'ja').length; return `<button class="fadl" ${d === 'lohn' ? 'disabled' : `data-do="pgD:${d}"`} style="--t:${C[d === 'lohn' ? 'soft' : e === false ? 'gelb' : 'mint']}"><i class="pkt"></i><span><b>${NAME[d] || d}</b><small>${d === 'lohn' ? 'Lohn bleibt geschlossen' : e === false ? 'Schalter aus: Er meldet nur' : `${a} macht er allein, ${j} nach deinem Ja, ${l.length - a - j} meldet er oder schlägt er vor`}</small></span><small class="fadr">${zahl(l.length, 'Ablauf', 'Abläufe')}</small></button>`; }).join('')}`;
++  }
++  function darfT() {
++    const R0 = Z().r; if (st.r >= 0) { const r = R0[st.r], q = pruefe(r), e = ERG(q), F = { ok: 'mint', w: 'gelb', s: 'soft' }; return `<button class="mini" data-do="pgD:${st.dom}">${ico('back')}${NAME[st.dom]}</button><h3 class="emh">${E(kurz(r))}</h3><p class="pge" style="--t:${C[e[2]]}"><b>${e[0]}.</b> ${e[1]}</p><ol class="pgl">${q.l.map(([n, t, z]) => `<li style="--t:${C[F[z]]}"><b>${n}</b><span>${t}</span></li>`).join('')}</ol><div class="paar">${kn('ekz:' + r[0], 'Einstellung öffnen', 'gear', 'neben')}</div>`; }
++    if (!st.dom) return domT(); const l = abl().filter(r => dom(r) === st.dom).map(r => [r, pruefe(r)]);
++    return `<button class="mini" data-do="einseite:3">${ico('back')}Alle Bereiche</button><h3 class="emh">${NAME[st.dom]}</h3>${l.slice(0, st.n).map(([r, q]) => { const e = ERG(q); return `<button class="fadl" data-do="pgR:${R0.indexOf(r)}" style="--t:${C[e[2]]}"><i class="pkt"></i><span><b>${E(kurz(r))}</b><small>${e[0]}</small></span></button>`; }).join('')}${l.length > st.n ? `<button class="mini" data-do="pgM">${zahl(l.length - st.n, 'weiterer Ablauf', 'weitere Abläufe')} zeigen${ico('next')}</button>` : ''}`;
++  }
++  B.push(['Vergleich', zielT], ['Darf er das?', darfT]);
++  const e0 = ACT.einseite; ACT.einseite = n => { Object.assign(st, { dom: '', r: -1, n: 40 }); e0(n); };
++  ACT.pgD = (n, v) => { if (v === 'lohn' || !NAME[v]) return; Object.assign(st, { dom: v, r: -1, n: 40 }); EINSEITE.st.tab = 3; EINSEITE.st.auf = ''; EINSEITE.zeig(); };
++  ACT.pgR = n => { const r = Z().r[n]; if (!r || r[1] !== 'ablauf' || dom(r) === 'lohn') return; Object.assign(st, { dom: dom(r), r: n }); EINSEITE.st.tab = 3; EINSEITE.st.auf = ''; EINSEITE.zeig(); };
++  ACT.pgM = () => { const y = $('fenster').scrollTop; st.n += 40; EINSEITE.zeig(); $('fenster').scrollTop = y; };
++  ACT.pgSim = n => { zuF(); Object.assign(S, { haus: '', nah: 0, einst: '', auto: 0, folgen: 0, live: null, art4: 0, sim: n }); modus(2); if (S.sim !== n) act('sim:' + n); };
++  [['Ein Ziel, vier Werte', 'Ziel, früher, möglich, bei Ausfall', 2, 'flag'], ['Darf der Zwilling das?', 'sechs Prüfungen vor jedem Handgriff', 3, 'lock']].forEach(([n, u, i, ic]) => { SUCHL.push([n, u, 'einseite:' + i, ic, C.lila]); SUCHT.push((n + ' ' + u).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')); });
++  window.PRUEFGANG = { vergleich, pruefe, abl, dom, sch, istLex };   // für die Probe (abnahme/test-47)
++})();
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt b/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
+index c520d0a86e2..20cfd50cc04 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
+@@ -116,6 +116,9 @@ eine-antwort.js
+ empfang.js
+ bereiche.js
+ einseite.js
++pruefgang.js
++achse.js
++alarm.js
+ ketten-daten.js
+ ketten.js
+ auffaellig.js
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz8-achse.css b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz8-achse.css
+new file mode 100644
+index 00000000000..e54b8724e1c
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz8-achse.css
+@@ -0,0 +1,9 @@
++/* „Vom Unternehmen zum Schritt“ (achse.js) */
++.achsk>small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}
++.achsp{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}.achsp i{display:inline-flex;color:var(--txt2)}.achsp i svg{width:12px;height:12px}
++#fenster .achsp button{min-height:44px;margin:0;padding:0 4px;border:0;background:none;color:var(--txt2);font-size:14px;line-height:20px;text-align:left;cursor:pointer}#fenster .achsp button:hover{color:var(--txt);text-decoration:underline;text-underline-offset:3px}
++.achsp button:focus-visible{outline:2px solid var(--mode);outline-offset:-2px;border-radius:var(--r1)}.achsp b{padding:12px 4px;font-size:14px;line-height:20px;font-weight:600;overflow-wrap:anywhere}
++.achsb{margin:var(--a3) 0 0;font-size:12.5px;line-height:18px;font-weight:500;color:var(--txt2)}
++.achsi{transform-origin:50% 0;animation:achsrein .22s ease-out}.achsi.raus{animation-name:achsraus}
++@keyframes achsrein{from{opacity:.3;transform:scale(.965)}}@keyframes achsraus{from{opacity:.3;transform:scale(1.03)}}
++@media (prefers-reduced-motion:reduce){.achsi,.achsi.raus{animation:none}}
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz8-alarm.css b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz8-alarm.css
+new file mode 100644
+index 00000000000..fb60a0ba045
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz8-alarm.css
+@@ -0,0 +1,8 @@
++/* Unfall-Alarm (alarm.js) */
++.alarmk{box-shadow:inset 0 2px 0 var(--rot)}.alarmk .fadl{margin:0;width:100%;padding:6px 0}.alarmk .fadl[disabled]{cursor:default;opacity:1}
++#alarmb{position:absolute;z-index:6;left:0;right:0;top:124px;width:fit-content;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:48px;max-width:calc(100% - 24px);padding:6px 16px;border:1px solid var(--rot);border-radius:var(--r2);background:#3a1319;color:var(--txt);text-align:left;cursor:pointer}
++#alarmb b,#alarmb small{display:block}#alarmb b{font-size:14px;line-height:20px;font-weight:600}#alarmb small{font-size:12.5px;line-height:18px;color:#ffd0d0}#alarmb .ico{flex:none;width:20px;height:20px;color:var(--rot)}
++#alarmb.probe{border-color:var(--lila);background:#241a3a}#alarmb.probe small,#alarmb.probe .ico{color:var(--lila)}
++#alarmb:focus-visible{outline:2px solid var(--mode);outline-offset:2px}
++.alarmk .paar{margin-top:var(--a3)}
++@media (max-width:950px){#alarmb{top:100px}}
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz8-einseite.css b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz8-einseite.css
+index 7d82062a953..3a0b10ae3da 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz8-einseite.css
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz8-einseite.css
+@@ -8,3 +8,8 @@
+ #fenster .fadl.eskz{grid-template-columns:auto minmax(0,1fr) auto}.eskz strong{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--txt)}
+ /* Legende: ein flaches Zeichen (Plan) wird unten nicht abgeschnitten */
+ .lz svg{overflow:visible}
++/* Ziel im Vergleich, Darf er das? (pruefgang.js) */
++.pgv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--a3);padding:10px 0 14px}.pgv b,.pgv small{display:block}.pgv b{font-size:14px;line-height:20px;font-weight:500}.pgv small{font-size:12.5px;line-height:18px;color:var(--txt2)}
++.pgv strong{font-size:20px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}.pgv i{position:absolute;left:0;right:0;bottom:4px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--t) var(--p),#ffffff12 var(--p))}
++.pge b{color:var(--t)}.pgl{margin:var(--a3) 0;padding:0;list-style:none;counter-reset:pg}.pgl li{position:relative;counter-increment:pg;padding:0 0 14px 40px}.pgl li::before{content:counter(pg);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--t);font-size:13px;line-height:26px;font-weight:600;text-align:center;color:var(--txt)}
++.pgl li:not(:last-child)::after{content:"";position:absolute;left:12px;top:30px;bottom:4px;width:2px;background:#ffffff1c}.pgl b{display:block;font-size:14px;line-height:24px;font-weight:600}.pgl span{display:block;font-size:14px;line-height:20px;color:var(--txt2)}
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8-verlauf.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8-verlauf.js
+index 137d57e0dbf..a0f8a78b10f 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8-verlauf.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8-verlauf.js
+@@ -69,7 +69,7 @@ function pVerlauf() {
+   let d = S.verl === 1 ? V.tag24() : V.vonTag(S.tag), g = V.gruppen(d), wann = S.verl === 1 ? 'In den letzten 24 Stunden' : V.tagW(TAGL[S.tag].t).replace(/^(\w\w \d\d\.\d\d\.)$/, 'Am $1'), vor = '';
+   /* An einem Tag, der gerade erst anfängt, steht darunter der letzte Tag, an dem sich etwas geändert hat */
+   if (!g.bau.length && !S.verl) { let i = S.tag - 1; while (i >= 0 && !V.gruppen(V.vonTag(i)).bau.length) i--; if (i >= 0) { const g2 = V.gruppen(V.vonTag(i)), k2 = V.kurz(V.vonTag(i)); vor = teil(`<h3>Zuletzt: ${V.tagW(TAGL[i].t)}</h3>${k2.t.length ? `<p class="kleinp">${k2.t.join(', ')}.</p>` : ''}${V.liste(g2.bau)}`, 'eng'); } }
+-  const ltz = TAGL.length - 1, ruhig = !S.verl && S.tag === ltz - 1 && V.tagW(TAGL[ltz].t) === 'Heute' && !V.gruppen(V.vonTag(ltz)).bau.length ? 'Heute hat sich auf den Baustellen noch nichts geändert. ' : '', k = V.kurz(d), v = FAKT[S.vf], satz = g.bau.length ? `${ruhig}${wann}: ${k.t.length ? k.t.join(', ') : zahl(g.bau.length, 'Änderung', 'Änderungen')}.` : `${wann} hat sich ${/^Heute/.test(wann) ? `bis ${UM} Uhr ` : ''}auf den Baustellen nichts geändert.`;
++  const ltz = TAGL.length - 1, ruhig = !S.verl && S.tag === ltz - 1 && V.tagW(TAGL[ltz].t) === 'Heute' && !V.gruppen(V.vonTag(ltz)).bau.length ? 'Heute hat sich auf den Baustellen noch nichts geändert. ' : '', k = V.kurz(d), v = FAKT[S.vf], schr = d.filter(q => /^(planspiel_geste|szenario_uebernommen|kette_schritt_erledigt)$/.test(q.a)).length /* die App nennt dazu keine Baustelle */, satz = g.bau.length ? `${ruhig}${wann}: ${k.t.length ? k.t.join(', ') : zahl(g.bau.length, 'Änderung', 'Änderungen')}.` : schr ? `${wann} steht zu den Baustellen nichts im Verlauf. Aber ${schr === 1 ? 'ein Schritt' : schr + ' Schritte'} aus dem Planspiel oder einer Kette ${schr === 1 ? 'steht' : 'stehen'} unter „Büro und App“.` : `${wann} hat sich ${/^Heute/.test(wann) ? `bis ${UM} Uhr ` : ''}auf den Baustellen nichts geändert.`;
+   const buero = g.buero.length ? `<button class="vbuero" data-do="vbuero" aria-expanded="${!!S.vzb}"><span>Büro und App: ${zahl(g.buero.reduce((n, q) => n + q.l.length, 0), 'Eintrag', 'Einträge')}</span>${ico(S.vzb ? 'close' : 'next')}</button>${S.vzb ? `<div class="vchron">${g.buero.map(q => V.zeile(q, S.verl === 1)).join('')}</div><p class="kleinp">${zahl(d.length, 'echter Eintrag', 'echte Einträge')}${S.verl === 1 ? '' : ' an diesem Tag'}, ${de0(NE)} seit ${FAKT[0].tag.replace(/\.$/, '')}.</p><!--besuch2-->` : ''}` : '';
+   return teil(chip('Aufgezeichnet', C.blau) + `<h2>Was ist passiert?</h2><p>${satz}</p>` + tabs + wahl + '<!--besuch-->')
+     + (g.bau.length ? teil(`<h3>Auf den Baustellen</h3><p class="kleinp">Tippe eine Zeile an: Die Stadt zeigt, was da passiert ist.</p>${V.liste(g.bau, S.verl === 1)}`, 'eng') : vor) + teil(buero, 'eng fuell')
