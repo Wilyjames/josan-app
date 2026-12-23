@@ -2,7 +2,7 @@
 // damit eine Übergabe in der Stadt steht, ohne auf die großen Lesungen zu warten. Nur lesen.
 import { dranBauen, uebergaben } from '../dran.js'
 export const teil = {
-  name: 'dran', braucht: [], liefert: ['DRAN'],
+  name: 'dran', eilig: true, braucht: [], liefert: ['DRAN'],
   tabellen: ['app_state', 'kv_zeilen', 'zwilling_vertretung', 'tagesbericht_fenster'],
   schluessel: ['state:ketten', 'state:koordination'], kopieSelbst: ['state:ketten', 'state:koordination'],
   async rechne(K) {
