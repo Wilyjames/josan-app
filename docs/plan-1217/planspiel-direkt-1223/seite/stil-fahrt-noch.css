@@ -1,0 +1,5 @@
+/* „Passen die Vorschläge für gemeinsame Fahrten noch?“ (fahrt-noch.js) */
+.fahrtn .chips{margin:8px 0 2px}.fno{margin-top:12px;padding:12px;border:1px solid #31475b;border-left:4px solid var(--t);border-radius:14px;background:#0a1624;min-width:0;overflow-wrap:anywhere}
+.fno h4{margin:0 0 4px}.fno p{margin:4px 0}.fnz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:10px 0}.fnz>div{min-width:0}.fnz>div>small,.fnt{color:#9fb6c7;font-size:12.5px}
+.fnt{display:block;margin-top:8px}.fnw{display:flex;gap:9px;margin-top:6px;padding:9px 10px;border:1px solid #31475b;border-radius:11px;font-size:13.5px}.fnw .ico{width:18px;height:18px;flex:none;color:#8fd0ff}.fnw>span{display:grid;gap:2px;min-width:0;color:#c9dbe8}.fnw b{color:#eef7ff}.fnw small{color:#9fb6c7}
+.fahrtn .chips button{min-height:40px}@media(pointer:coarse){.fahrtn .chips button{min-height:44px}}
