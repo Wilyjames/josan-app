@@ -49,7 +49,9 @@ export function rechnungObjekt(k, r) {
 
 /** Une Baustelle au résultat lu (l'écran « Rentabilität », sa période : l'année en cours ; un projet, lui, compte toutes ses années : la période est écrite à côté de chaque montant). Null si elle n'a ni défaut ni facture manquante. */
 /** A5 23.12 : la somme du travail est là, mais elle ne porte que sur une ou deux personnes : le serveur ne la donne pas. */
-const kostenWort = (x) => (!x.kostenFehlen ? null : x.nichtEinzeln ? "Personalkosten: nicht einzeln gezeigt" : KOSTEN_FEHLEN);
+/** A6 23.12 : im laufenden Jahr nur die abgeschlossenen Monate ; der Betrag trägt seinen Monat und ist nie « die Kosten ». */
+const bisherWort = ({ ct, bis }) => `Personalkosten bis ${new Date(`${bis}-15T12:00:00Z`).toLocaleDateString("de-DE", { month: "long", year: "numeric", timeZone: "Europe/Berlin" })}: ${euro(ct / 100) || "0 €"}`;
+const kostenWort = (x) => (!x.kostenFehlen ? null : x.nichtEinzeln ? (x.arbeitBisher ? bisherWort(x.arbeitBisher) : "Personalkosten: nicht einzeln gezeigt") : KOSTEN_FEHLEN);
 export function ergebnisObjekt(k, e, { stufe = null, alle = false } = {}) {
   // l'écran « Rentabilität » : « ohne erfassten Erlös — kein Defizit, sondern eine fehlende Rechnung »
   const minus = !e.erloesFehlt && (e.urteil === "defizit" || e.urteil === "defizit_vermutet");

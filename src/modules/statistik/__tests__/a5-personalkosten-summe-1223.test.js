@@ -34,7 +34,7 @@ describe("die Lesung", () => {
   const D = [{ baustelle: "Nord", summe_ct: 1500, gezeigt: true }, { baustelle: "Süd", summe_ct: null, gezeigt: false }];
   it("eine verborgene Summe ist kein Null-Betrag ; ein Fehler wirft", async () => {
     const a = jahrAus(D); expect(a).toEqual({ Nord: 1500, _verborgen: ["Süd"] }); expect([istVerborgen(a, "Süd"), istVerborgen(a, "Nord"), istVerborgen(null, "x")]).toEqual([true, false, false]); expect(jahrAus([])).toBe(null);
-    const rpc = vi.fn(async (_, { p_jahr }) => (p_jahr === "2026" ? { data: D } : { data: [] })); expect(await personalkostenJeJahr(["2025", 2026, "2026-11"], { rpc })).toEqual({ 2026: a }); expect(rpc).toHaveBeenCalledTimes(2);
+    const rpc = vi.fn(async (_, { p_jahr }) => (p_jahr === "2026" ? { data: D } : { data: [] })); expect(await personalkostenJeJahr(["2025", 2026, "2026-11"], { rpc, monat: "2027-01" })).toEqual({ 2026: a }); expect(rpc).toHaveBeenCalledTimes(2);
     await expect(personalkostenJeJahr(["2026"], { rpc: async () => ({ error: { message: "zu" } }) })).rejects.toThrow("planspiel_personalkosten_lesen: zu");
   });
   it("wer : außerhalb der Leitung, wer alles liest, mit dem Schalter", () => {

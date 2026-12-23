@@ -15,7 +15,7 @@ import { ERLOES_SCHICHT_KEY, schichtRechnungKarte } from "../ln/erloesSchicht.js
 import { statistikDatenLaden } from "./hooks.js";
 import { firmenErgebnisse } from "./firmenkosten.js";
 import { lohnkostenRepository, lohnkostenLaden, lohnkostenServerAn } from "./lohnkosten.js";
-import { istVerborgen, personalkostenJeJahr } from "./personalkostenSumme1223.js";
+import { arbeitGrund, monateVollstaendig, personalkostenJeJahr } from "./personalkostenSumme1223.js";
 
 /** Une clé lue pour de vrai : sa valeur, `leer` si elle n'existe pas encore, null si la lecture n'a pas abouti (jamais le repli). */
 export async function schluesselLesen(k, leer) { const v = await sGet(k, null); return !frischGelesen(k) || leseFehlerFuer(k) ? null : v ?? leer; }
@@ -44,7 +44,7 @@ export function monateJeJahr(einsaetze = []) {
 /** La somme d'une année : celle déposée pour l'année ; sinon celle de ses mois, si CHAQUE mois avec des Schichten est là ; sinon null. */
 export function jahresSumme(agregate, jahr, monate = []) {
   const j = agregate && agregate[String(jahr)];
-  if (j) return j;
+  if (j) return monateVollstaendig(j, monate) ? j : null;   // seulement les sommes du Planspiel portent `_monate`
   if (!monate.length || !agregate || !monate.every((m) => agregate[m])) return null;
   const out = {};
   for (const m of monate) for (const [b, c] of Object.entries(agregate[m])) if (Number.isFinite(c)) out[b] = (out[b] || 0) + c;
@@ -54,7 +54,7 @@ export function jahresSumme(agregate, jahr, monate = []) {
 function ohneArbeit(z, summe) {
   const { kosten, erloes, kraftstoff, material, unterkunft, kfz, pauschal, sonstigeRest } = z._ct || {};
   return { baustelle: z.baustelle, anr: z.anr, kunde: z.kunde, anzahl: z.anzahl, kosten: z.kosten, erloes: z.erloes, eingegangen: z.eingegangen, margeBasis: z.margeBasis,
-    arbeitFehlt: (+z.anzahl || 0) > 0 && !Number.isFinite(summe && summe[String(z.baustelle).trim()]), ...(istVerborgen(summe, z.baustelle) ? { arbeitVerborgen: true } : {}), _ct: { kosten, erloes, kraftstoff, material, unterkunft, kfz, pauschal, sonstigeRest } };
+    arbeitFehlt: (+z.anzahl || 0) > 0 && !Number.isFinite(summe && summe[String(z.baustelle).trim()]), ...arbeitGrund(summe, z.baustelle), _ct: { kosten, erloes, kraftstoff, material, unterkunft, kfz, pauschal, sonstigeRest } };
 }
 
 /** → { jahre: [{ jahr, zeilen }], forderungen } ; null = une source des coûts n'est pas lue. Aucune année à venir. */

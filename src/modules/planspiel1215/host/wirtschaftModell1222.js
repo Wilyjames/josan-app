@@ -32,6 +32,8 @@ const summe = (xs) => (xs.every(istZahl) ? eur(xs.reduce((s, x) => s + ct(x), 0)
 /** Les coûts montrés par nature, hors travail (contenu seulement dans la somme). */
 export const KOSTEN_ARTEN = Object.freeze([["kraftstoff", "Kraftstoff"], ["material", "Material"], ["unterkunft", "Unterkunft"], ["kfz", "Fahrzeuge"], ["pauschal", "Umlage"], ["sonstigeRest", "Sonstige"]]);
 
+/** Die Personalkosten mehrerer Baustellen bis zu einem Monat ; {} sobald eine davon verborgen ist oder ein anderer Monat gilt. */
+const bisherAlle = (zeilen) => { const L = zeilen.filter((z) => z.arbeitFehlt.length); return L.length && L.every((z) => z.arbeitBisher && z.arbeitBisher.bis === L[0].arbeitBisher?.bis) ? { arbeitBisher: { ct: L.reduce((s, z) => s + z.arbeitBisher.ct, 0), bis: L[0].arbeitBisher.bis } } : {}; };
 /** Les lignes de la Rentabilität de chaque année, additionnées par Baustelle (centimes).
  *  @param jahre [{ jahr, zeilen }] (statistik/baustellenKosten1222.js) ; `arbeitFehlt` d'une ligne : la somme du travail n'est pas déposée. */
 export function zeilenZusammen(jahre = []) {
@@ -50,10 +52,10 @@ export function zeilenZusammen(jahre = []) {
     r.rechnungBasis = r.rechnungBasis || z.margeBasis === "rechnung";
     for (const [a] of KOSTEN_ARTEN) r.artCt[a] = (r.artCt[a] || 0) + (c[a] || 0);
     if (z.arbeitFehlt) r.arbeitFehlt.push(String(j.jahr));
-    if (z.arbeitFehlt && !z.arbeitVerborgen) r.arbeitOffen = true;
+    if (z.arbeitFehlt && !z.arbeitVerborgen) r.arbeitOffen = true; if (z.arbeitFehlt) r.bisher = r.arbeitFehlt.length === 1 && z.arbeitBisher ? z.arbeitBisher : null;
   }
   return [...M.values()].map((r) => ({ baustelle: r.baustelle, anr: r.anr, kunde: r.kunde, schichten: r.schichten,
-    basis: r.rechnungBasis ? "fakturiert" : "eingegangen", arbeitFehlt: r.arbeitFehlt, ...(r.arbeitFehlt.length && !r.arbeitOffen ? { arbeitVerborgen: true } : {}),
+    basis: r.rechnungBasis ? "fakturiert" : "eingegangen", arbeitFehlt: r.arbeitFehlt, ...(r.arbeitFehlt.length && !r.arbeitOffen ? { arbeitVerborgen: true, ...(r.bisher ? { arbeitBisher: r.bisher } : {}) } : {}),
     kostenBekannt: eur(r.kostenCt), kosten: r.arbeitFehlt.length ? null : eur(r.kostenCt), erloes: eur(r.erloesCt), eingegangen: eur(r.eingegangenCt),
     pauschalUmlage: eur(r.artCt.pauschal || 0), arten: KOSTEN_ARTEN.map(([k, wort]) => ({ key: k, wort, betrag: eur(r.artCt[k] || 0) })).filter((a) => a.betrag !== 0) }));
 }
@@ -118,7 +120,7 @@ function karte({ id, titel, art, projekt = null, zeilen, alleZeilen, geteilt = [
   const arten = KOSTEN_ARTEN.map(([k, wort]) => ({ key: k, wort, betrag: summe(zeilen.map((z) => { const a = z.arten.find((x) => x.key === k); return a ? a.betrag : 0; })) })).filter((a) => a.betrag);
   return { id, projektId: projekt ? projekt.id || null : null, titel, art, geteilt, projektBaustellen: projekt ? liste(projekt.baustellen).map(clean).filter(Boolean) : [titel], zeitraum: projekt && projekt.zeitraum ? { von: projekt.zeitraum.von || null, bis: projekt.zeitraum.bis || null } : null,
     baustellen: zeilen.map((z) => z.baustelle), vertrag, nachtraege: nt,
-    kosten: !da ? null : { betrag: kosten, bekannt: summe(zeilen.map((z) => z.kostenBekannt)), arten, ...(kosten == null && zeilen.every((z) => !z.arbeitFehlt.length || z.arbeitVerborgen) ? { nichtEinzeln: true } : {}) }, erloes, ergebnis, erloesFehlt: zeilen.some((z) => z.erloes === 0 && z.kostenBekannt > 0), urteil, status, budget, prognose, prognoseGrund, entscheidungen: E };
+    kosten: !da ? null : { betrag: kosten, bekannt: summe(zeilen.map((z) => z.kostenBekannt)), arten, ...(kosten == null && zeilen.every((z) => !z.arbeitFehlt.length || z.arbeitVerborgen) ? { nichtEinzeln: true, ...bisherAlle(zeilen) } : {}) }, erloes, ergebnis, erloesFehlt: zeilen.some((z) => z.erloes === 0 && z.kostenBekannt > 0), urteil, status, budget, prognose, prognoseGrund, entscheidungen: E };
 }
 
 /**
