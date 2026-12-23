@@ -139,3 +139,24 @@ Base c4/app-entiere-suite-1223 @ 4032b698559, avec c4/ln-offen-beendet-1223. **S
 ## À part · Mail LN : ceux qui sont en ordre partent, même si un autre manque · c4/ln-mail-einzeln-1223 @ 5d4a3dfc49e
 Clé `ln:mail_einzeln_1223`, éteinte ; aucune migration. **La fonction Edge `ln-mail` est à redéployer APRÈS la pose de P4 et P5**, sans gêner l'envoi du 28.12.
 - Tests : lnVersand 89 verts, voisins 50 verts. Pas essayé : staging et le vrai Microsoft.
+
+## À part · La Lage dans l'ordre du Chef (19:40) · c4/h98-lage-platz-1223 @ a495d2e982f
+Base c4/h98-konto-1223 @ 593ffaf6b8b, avec la Zeile de Z0 (5f5a57012df). Sous `josan:zwilling_eins_1223` ; éteinte, l'écran d'hier. Se réunit sans conflit avec c4/h98-konto-1223 @ 5817345f6a9. Aucune migration, aucun droit changé.
+- **En haut** : le salut en une ligne, puis la Kette der Stunde et ses quatre tuiles (direction, Administrator) ou « Heute im Einsatz » et « Jetzt erledigen » (les autres).
+- **Dessous** : « Bei dir: 13 offen · 4 dringend › ». Elle ouvre la liste et y descend.
+- **En bas** : « Was jetzt bei dir liegt », fermée ; ouverte, une ligne de 52 par chose, cinq, puis « Alle zeigen (13) ». Puis « Mehr zur Lage », fermé : tout le reste.
+
+| 360 × 780 | avant | après |
+|---|---|---|
+| Direction, hauteur de la page | 3 729 | **1 591** |
+| Direction, mots au premier écran | 86 | 125 (la Kette de la production ; clé éteinte : 99) |
+| Einsatzleitung, hauteur | 3 291 | **1 516** |
+| Einsatzleitung, mots | 78 | **60** |
+| Grandes cartes « à faire » au premier écran | 2 | **0** |
+
+- **Rien de perdu** : tous les repères d'avant sont encore là, sauf l'ancien grand salut, remplacé par la ligne. Les cinq premiers gestes de l'Einsatzleitung et les deux de la direction ouvrent le même écran ; « Abwesenheit » ouvre maintenant Anträge à cause du lot de S1 déjà dans la base.
+- La tuile « Sonderfälle zeigen » ouvre « Mehr zur Lage » et s'y pose.
+- **À savoir** : sur le téléphone de la direction, « Bei dir » est sous la Kette et les tuiles, donc pas au premier écran. Un autre Zeitraum se choisit dans « Mehr zur Lage » ; la Kette du haut reste sur la semaine. « Heute im Einsatz » de la direction est dans « Mehr zur Lage », sous « Alle Zahlen und Ansichten ».
+- Vu : direction et Einsatzleitung à 360, 768, 1440, et 360 sombre ; neuf autres profils à 360 clair (images regardées pour quatre).
+- Tests : zwillingNeu, zwillingRegler, smart, v2/ansicht et gardes. Il reste 6 rouges, les mêmes sur la base (entlasten-1215, krise-selbst, vergleich, ma-optionen, concept-reste, q6-uebernehmen). Les tests qui ouvrent un navigateur ne démarrent pas ici.
+- Images (noms inventés) : `compte4/captures/zwilling-1223/S5-LAGE-PLATZ-*.jpg`.
