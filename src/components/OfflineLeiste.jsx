@@ -12,7 +12,7 @@
 //  finit par ne plus être lu.
 // ============================================================
 import { klartextBreit } from "../lib/klartextBreit.js"; import { offHoeheFolgen } from "../lib/offLeisteHoehe.js"; import { useNetzStumm } from "../lib/netzStumm1223.js"; import NetzStummLeiste from "./NetzStummLeiste.jsx"; import { useEffect, useRef, useState } from "react"; import { abgelehntGrundAn, abgelehntUrsache } from "../lib/abgelehntGrund.js";
-import { tt } from "../i18n.js";
+import { tt } from "../i18n.js"; import { abonnierenMitStand } from "../lib/abonnementMitStand.js";
 import { rejeuRecul } from "../lib/rejeuRecul.js";   // LENTEUR 06.11 : le rejeu automatique recule quand le serveur ne répond plus
 import { C } from "../styles.js";
 import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden, beiseiteGelegteSchreibungen, beiseiteGesehen, ausstandServerBehalten } from "../lib/storage.js";
@@ -127,7 +127,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   const [nichtGesendet, setNichtGesendet] = useState(false);
   // r35 (27.10.2026) : une projection vide d'une clé qui a des données se DIT (kvEigen.js#quelleFehltMelden).
   const [quelleFehlt, setQuelleFehlt] = useState(() => quelleFehltListe());
-  useEffect(() => aufQuelleFehlt(setQuelleFehlt), []); useRechteStand(); const [planGeraet, setPlanGeraet] = useState(() => planAusGeraet()); useEffect(() => aufPlanAusGeraet(setPlanGeraet), []); const [planRejeu, setPlanRejeu] = useState(() => planRejeuOffen()); useEffect(() => aufPlanRejeuOffen(setPlanRejeu), []);   // K4-QUELLE-NOTATION : neu bewerten, sobald Rechte/Akteur da sind  +  K1-OFFLINE
+  useEffect(() => abonnierenMitStand(aufQuelleFehlt, quelleFehltListe, setQuelleFehlt), []); useRechteStand(); const [planGeraet, setPlanGeraet] = useState(() => planAusGeraet()); useEffect(() => abonnierenMitStand(aufPlanAusGeraet, planAusGeraet, setPlanGeraet), []); const [planRejeu, setPlanRejeu] = useState(() => planRejeuOffen()); useEffect(() => abonnierenMitStand(aufPlanRejeuOffen, planRejeuOffen, setPlanRejeu), []);   // K4-QUELLE-NOTATION : neu bewerten, sobald Rechte/Akteur da sind  +  K1-OFFLINE
   // r35 (27.10.2026) : une saisie d'une clé « à part » refusée au rejeu reste dans la file et se DIT
   // (storage.js, fin du fichier : teil_verweigert) — même en ligne, avec « Erneut versuchen ».
   const [teilAb, setTeilAb] = useState(() => { try { return teilAbgelehnteSchreibungen(); } catch { return []; } });
