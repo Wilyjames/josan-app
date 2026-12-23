@@ -52,7 +52,7 @@ export const FRAGEN = [
   { id: "auf-ueber", frage: "Welche Aufgaben sind überfällig?", wort: "überfällige Aufgaben", thema: /Aufgabe/, josan: /(\d+) überfällig/, schirm: ["todosall", /\d+ offen · (\d+) überfällig/] },
   { id: "auf-meins", frage: "Was ist heute meins?", wort: "was bei dir liegt", thema: /dir|deine|meine/i, josan: /(\d+) \| offen|(\d+) (?:Punkte|Schritte|Aufgaben)/, schirm: ["mein_zwilling", /(\d+) eigene Schritte heute offen/] },
   { id: "ent-gf", frage: "Welche Entscheidungen warten auf die Geschäftsführung?", wort: "Entscheidungen für die Geschäftsführung", thema: /Entscheidung/, josan: /(\d+) \| offene Punkte/, stadt: raum("chefin", "Chefbüro") },
-  { id: "pj-zahl", frage: "Welche Projekte laufen gerade?", wort: "laufende Projekte", thema: /Projekt/, josan: /(\d+) (?:\| )?Projekte/, stadt: satz("projekte", /(\d+) Projekte laufen/), wahr: (E) => E.projekte },
+  { id: "pj-zahl", frage: "Welche Projekte laufen gerade?", wort: "laufende Projekte", thema: /Projekt/, josan: /(\d+) (?:\| )?(?:aktive |laufende )?Projekte/, stadt: satz("projekte", /(\d+) Projekte laufen/), wahr: (E) => E.projekte },
   // Schritt C: eine einzige Kopf ; planspiel: die Antwort muss DIESEN Fall in der Stadt öffnen können
   { id: "z-brennt", frage: "Was brennt heute?", wort: "was heute brennt", thema: /Schicht|Baustelle|Aufgabe|Frist/, planspiel: true },
   { id: "z-ersatz", frage: "Wer kann am ${heute} die 325 BÜP in Testdorf BÜ übernehmen?", wort: "Ersatz für einen Posten", thema: /Testdorf|BÜP|übernehmen/, planspiel: true },

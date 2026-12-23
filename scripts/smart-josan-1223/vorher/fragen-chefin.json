@@ -3,13 +3,13 @@
  "breite": 360,
  "wann": "2026-12-23T08:32:56.871Z",
  "wieviele": {
-  "GLEICH": 13,
+  "GLEICH": 14,
   "AUFTRAG": 6,
   "WIDERSPRUCH": 4,
   "THEMA": 13,
   "FALSCH": 1,
   "BEANTWORTET": 3,
-  "OHNE ZAHL": 2,
+  "OHNE ZAHL": 1,
   "WIDERSINN": 1,
   "NICHT GELESEN": 1
  },
@@ -524,12 +524,12 @@
   "pj-zahl": {
    "frage": "Welche Projekte laufen gerade?",
    "wort": "laufende Projekte",
-   "ms": 25,
+   "ms": 12,
    "rufe": 2,
    "text": "3 aktive Projekte: | FAKTEN | Projekt Übung Eins (Kunde Eins): läuft bis 21.02.2027, 6 Personen eingesetzt | Projekt Übung Zwei (Kunde Zwei): läuft bis 06.01.2027, 5 Personen eingesetzt | Projekt Übung Drei (Kunde Drei): läuft bis 02.04.2027, 4 Personen einges",
    "stadtKnopf": false,
-   "urteil": "OHNE ZAHL",
-   "josan": null,
+   "urteil": "GLEICH",
+   "josan": 3,
    "schirm": null,
    "stadt": 3,
    "wahr": 3
