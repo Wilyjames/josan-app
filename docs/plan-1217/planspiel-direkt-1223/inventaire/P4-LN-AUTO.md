@@ -17,8 +17,11 @@
 | En 390, le volet d'aperçu du Postfach couvre les boutons de la ligne ouverte (Öffnen, libérer), et « Schließen » referme aussi la ligne (`lnPostfachDesign1212.css:527`) | app montée | pour la fenêtre CSS | MANQUE |
 | « Sakra » écrite comme manquante sur un LN Büro, qui n'en a pas | `ln-buero-freigabe-pflicht-offen-1223.test.js` | b797267b28a | FAIT, vu dans l'app montée |
 | Libérer ne disait pas que l'e-mail au client peut partir, ni à qui, ni quand | `ln-freigabe-versand-1223.test.js` | b797267b28a | FAIT, vu dans l'app montée |
-| Le chiffre serveur du menu « Postfach » compte encore Sakra pour un LN Büro | lu dans le code (`dokument_offene_pflicht`) | migration à écrire | MANQUE, faible |
+| Le chiffre serveur du menu « Postfach » compte encore Sakra pour un LN Büro | lu dans le code (`dokument_offene_pflicht`) | f04718568b7, migration 20261223450000 | ÉCRIT, à poser par COORD2 |
+| Le « Ja » du Zwilling libérait un LN sans montrer à qui il part, et même avec un trou | `wirkung-terrain-reprise.test.js` | f04718568b7 | FAIT, vu dans l'app montée |
+| Avec les clés de production, « Aufträge des Zwillings » et « Ausführung der Entscheidungen » ne sont pas sur « Mein digitaler Zwilling » : `zwilling:mein_fokus_1208` rend un autre écran avant (`MeinZwilling.jsx`). Un ordre qui attend un Ja n'y a donc pas de bouton | app montée, avec et sans la clé | pour P3 ou COORD4 | MANQUE, important |
+| Dans « Aufträge des Zwillings », la réponse (refus ou « Ausgeführt ») s'écrit en haut de la carte : hors de vue si la liste est longue ; et le nombre dit « nicht gemessen » | app montée | pour P3 | MANQUE |
 
-Vérifié, pas un défaut : l'action du Zwilling qui libère un LN ne part qu'après le « Ja » d'une personne, et exige elle aussi la signature du bureau. Le journal nomme alors « Zwilling », pas la personne.
+Après un Ja du Zwilling, le journal nomme « Zwilling », pas la personne.
 
-Trouvés 15, corrigés 12 (dont 1 par P5), restants 3 : volet du Postfach en 390 (CSS), cloche « abrechenbar » (faible), chiffre serveur du Postfach (faible).
+Trouvés 18, corrigés 14 (dont 1 par P5 et 1 par une migration à poser), restants 4 : volet du Postfach en 390 (CSS), cloche « abrechenbar » (faible), écran des ordres du Zwilling invisible (P3), réponse hors de vue (P3).
