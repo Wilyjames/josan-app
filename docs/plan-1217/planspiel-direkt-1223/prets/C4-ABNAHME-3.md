@@ -408,3 +408,26 @@ Avant = h96i (7bed6130f5b), clé éteinte. Après = 47983da278f, clé allumée. 
 | Lohn, Mein Zwilling | 0,6 s, hors de la vue / 398 ms / 18 | 3,3 s / 78 ms / 51 | rouge pour les 2 s |
 | Mitarbeiter, Heute | 1,8 s / 1082 ms / 16 | 1,8 s / 1205 ms / 16 | blocage déjà là avant |
 | Direction et Einsatzleiter, Mein Zwilling | 0,9 et 0,6 s | 0,6 et 0,4 s | écran déjà ouvert au démarrage, pas une ouverture à froid |
+
+### 4b0ff78be59, Z0 @ 19b83e1bde9, Z3 @ 1349002976f (clé allumée, 360 × 780)
+
+- Entscheidungen, Direction, processeur ×4, trois mesures contre h96k : utile à 1,4 / 1,6 / 1,9 s, plus long blocage 121 / 187 / 277 ms, 100 appels (h96k : 2,0 s une fois, rien trouvé deux fois ; 1005 / 419 / 422 ms ; 8 appels). BON.
+- Z0 : aucune carte perdue ; première ouverture 61 appels chez Direction, 41 chez Lohn. BON.
+- Z3 : Wege en double réunis, BON. À froid, le cas ouvert saute encore de demain au TÜV en retard ; COORD4 : ne bloque pas la pose, Z3 corrige.
+
+## POUR COORD2 : page du Planspiel, un zéro faux qui RESTE (h96k 58eb38969ba, en ligne)
+
+Quand une seule source tombe (503) et que la « Welt des Rechenkerns » n'est pas construite, 33 pièces disent honnêtement « Wird gelesen. », mais 7 disent « Hier liegt gerade nichts. » alors qu'elles sont pleines :
+
+| Maison › pièce | Vrai nombre au banc | Affiché |
+|---|---|---|
+| Zeit › Überfällig | 13 | 0, « Hier liegt gerade nichts. » |
+| Zeit › Die nächste Stunde / Heute | 2 / 9 | pareil |
+| Zeit › 7 / 30 / 90 Tage | 19 / 23 / 25 | pareil |
+| Werkstatt › Noch nicht gebaut | 10 | pareil ; en haut « 0 Teile sind gebaut, 0 noch nicht. » |
+
+- Prouvé seul, regardé à 0, 30, 60 et 120 s : `lohnkosten_je_baustelle` et `netz_leitung_lesen`. Le faux vide reste tant que la source est tombée. Elle revient : tout est juste en 60 s, sans recharger la page.
+- En haut, la maison Zeit dit « – Sachen sind überfällig » : pas faux, mais la pièce la contredit.
+- Cause, lue dans le code : dans `public/planspiel-fassung/direkt-8f5cde7f.js`, lignes 572 et 574, `fund('ort.zeit', …)` et `fund('ort.umsetzung', …)` sont appelés sans leur dernier paramètre `weg` ; c'est lui qui écrit « Wird gelesen. » dans une pièce vide (ligne 566). Correction à faire et à rejouer par le propriétaire de la page ; je n'ai rien changé.
+- Rejouer : `scripts/planspiel-direkt-wege-1223/panne-bleibt.mjs`.
+- Les 191 coupures continuent ; aucun faux « Alles in Ordnung. » jusqu'ici, mais le monde du banc n'en montre aucun même sans panne : ce n'est pas une preuve d'absence.
