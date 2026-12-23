@@ -152,7 +152,7 @@ Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 | N18 | `supabase/migrations/20261214130000_autopilot_planung.sql` · L80-L86 | vorhanden | an derselben Stelle · 7/7 Ankerzeilen |
 | N19 | `supabase/migrations/20261214130000_autopilot_planung.sql` · L211-L213 | vorhanden | an derselben Stelle · 3/3 Ankerzeilen |
 | N20 | `supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql` · L50-L58 | vorhanden | an derselben Stelle · 8/8 Ankerzeilen |
-| N21 | `src/modules/autopilotRessourcen/RessourcenAutopilot.jsx` · L26-L47 | vorhanden | an derselben Stelle · 19/19 Ankerzeilen |
+| N21 | `src/modules/autopilotRessourcen/RessourcenAutopilot.jsx` · L26-L47 | vorhanden | an derselben Stelle · 16/19 Ankerzeilen |
 | N22 | `src/modules/autopilotRessourcen/planer.js` · L29-L47 | vorhanden | an derselben Stelle · 18/18 Ankerzeilen |
 | N23 | `docs/schalter/hotfix-abdeckung-1214.md` | vorhanden |  |
 | N24 | `docs/schalter/ma-mein-zwilling-sichtbar-1214.md` | vorhanden |  |
