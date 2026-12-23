@@ -27,5 +27,5 @@ export default function FeierabendHeute({ me, schicht, phase, nurLesen = false, 
   const tun = async () => { setLaeuft(true); try { if (vomTeam) await bestaetigen({ ref: schicht.ref, am: stand.ts, startIso: schicht.startIso || null, baustelle: schicht.baustelle || null }); await praesenz({ e: schicht, s: "feierabend", week, me, name: me.name || "", mutiereAnwesen, toast: toast || (() => {}), anw: anw || stand }); } finally { setLaeuft(false); } };
   return <>
     {vomTeam ? <p style={{ flex: "1 1 100%", margin: 0 }} data-anker="heute.feierabend.team">{tt("Dein Team hat dich um")} {statusUhr(stand.ts)} {tt("vor Ort gemeldet. Mit „Feierabend“ bestätigst du das.")}</p> : null}
-    <button type="button" className="mx-btn gold" style={{ flex: "1 1 100%" }} data-anker="heute.feierabend" disabled={laeuft} onClick={tun}>{tt("Feierabend")}</button></>;
+    <button type="button" className="mx-btn gold" style={{ flex: "1 1 100%", marginBottom: "var(--sp-2)" }} data-anker="heute.feierabend" disabled={laeuft} onClick={tun}>{tt("Feierabend")}</button></>;
 }

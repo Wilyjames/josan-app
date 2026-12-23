@@ -120,10 +120,11 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
                 <div className="no-print" data-anker="mitarbeiter-checkin-status" data-id={s.ref}>
                   <div role="group" aria-label={tt("Dein Status")}
                     style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "stretch" }}>
-                    {!done && <button className="checkin-btn no-print" disabled={nurLesen || !!tagFehler || !!frueh}
+                    {!done && frueh && <button className="checkin-btn no-print" disabled style={{ flex: "1 1 150px", width: "auto", minWidth: 0 }} title={tt(frueh.text)}>{tt(frueh.text)}</button>}
+                    {!done && !frueh && <button className="checkin-btn no-print" disabled={nurLesen || !!tagFehler}
                       style={{ flex: "1 1 150px", whiteSpace: "nowrap", width: "auto", minWidth: 0 }}
-                      title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : frueh ? tt(frueh.text) : undefined)}
-                      onClick={() => { if (nurLesen || tagFehler || frueh) return; check(s); }}>📍 {tt(frueh ? frueh.text : "Ich bin vor Ort")}</button>}
+                      title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : undefined)}
+                      onClick={() => { if (nurLesen || tagFehler) return; check(s); }}>📍 {tt("Ich bin vor Ort")}</button>}
                     {zeigeStatus && neben.map((st) => (
                       <button key={st.key} type="button" className={akt === st.key ? "btn-prim sm" : "btn-ghost sm"}
                         aria-pressed={akt === st.key} disabled={st.key === "unterwegs" && (akt === "vorort" || akt === "feierabend")} style={{ width: "auto", flex: "0 0 auto", whiteSpace: "nowrap" }}
