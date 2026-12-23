@@ -36,7 +36,7 @@
 import { tt } from "../../../i18n.js"; import { faktZeichen } from "../faktZeichen.js";
 import { clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
-import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
 import { NICHT_GEMESSEN, regelVon } from "../../../lib/entscheidungen.js";
 import { zielMitAnker } from "../sichten.js";
 
@@ -66,7 +66,7 @@ const tagText = (iso) => {
   return Number.isNaN(d.getTime()) ? String(iso) : dateLabel(d);
 };
 
-const rolleText = (r) => `${DROLE_IC[r] || ""} ${tt(DROLE_LABEL[r] || r || "")}`.trim();
+const rolleText = (r) => tt(DROLE_LABEL[r] || r || "");   // A6 (23.12.) : le nom seul ; « ✅ LN-Management » se lisait « fait »
 
 /** Une valeur absente s'ÉCRIT, elle ne se devine pas (n°450 : `null` ≠ `[]`). */
 function Wert({ wert }) {
