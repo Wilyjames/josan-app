@@ -1,0 +1,57 @@
+// ============================================================
+//  Z2-STEUERUNG — LA LECTURE : UNE fonction du serveur pour tout l'écran (zwilling_steuerung_lesen, Z5-SERVER). Tant qu'elle n'est pas posée
+//  (PGRST202 / 42883), les lectures d'aujourd'hui du Steuerpult ; rien d'autre ne change. Une part refusée = null (« nicht gelesen »).
+//  Le Steuerpult lui-même est fait par le lecteur du Planspiel (pupitreLesen) : mêmes niveaux, mêmes plafonds, des deux côtés.
+// ============================================================
+import { readFromKarte } from "../../../lib/schalterKarte.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
+import { pupitreLesen } from "../../planspiel1215/lesen/pupitre.js";
+import { pupitreGen } from "../../planspiel1215/lesen/katalogD1Schalter1222.js";
+import { stoppAus } from "../../planspiel1215/host/pupitre/stopp.js";
+import { tagVon, montagVon } from "./zeit.js";
+
+export const FUNKTION = "zwilling_steuerung_lesen", OHNE = Object.freeze(["PGRST202", "42883"]), GRENZE = 200;
+const obj = (x) => (x && typeof x === "object" && !Array.isArray(x) && !x.fehler ? x : null);
+
+async function rpcEcht(name, args = {}) {
+  try { const { supabase } = await import("../../../supabase.js"); const { data, error } = await supabase.rpc(name, args); return error ? { fehler: true, code: String(error.code || "") } : data; }
+  catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
+}
+
+/** La réponse du serveur → les parts de l'écran. */
+export function ausServer(r, { karte = null, gen = null } = {}) {
+  const pult = pupitreLesen({ gen, karte, ablaufStufen: obj(r.stufen) ? { stufen: r.stufen, darf: r.darf === true } : null, autopilot: obj(r.bereiche), auftraege: null,
+    netzVerlauf: Array.isArray(r.netz) ? { stufen: r.netz } : null, namen: DROLE_LABEL });
+  return { pult, darf: r.darf === true, stopp: stoppAus(r.stopp), stoppRoh: r.stopp || null, woche: obj(r.woche), heute: obj(r.heute), verlauf: Array.isArray(r.verlauf) ? r.verlauf : null, gelesenAm: r.gelesen_am || null };
+}
+
+/** La liste d'aujourd'hui (200 au plus) → la semaine et le jour ; null si elle ne remonte pas jusqu'à lundi. */
+export function ausListe(liste, jetzt) {
+  if (!Array.isArray(liste)) return { woche: null, heute: null };
+  const montag = montagVon(jetzt), heute = tagVon(jetzt), voll = liste.length < GRENZE, aelteste = liste.reduce((a, x) => (!a || x.erstellt_am < a ? x.erstellt_am : a), "");
+  const reicht = voll || tagVon(aelteste) < montag, m = new Map();
+  for (const a of liste) { if (tagVon(a.erstellt_am) < montag) continue; const k = JSON.stringify([a.ablauf, a.schritt, a.stufe, a.status]); m.set(k, (m.get(k) || 0) + 1); }
+  const tag = liste.filter((a) => [a.ausgefuehrt_am, a.rueckgaengig_am].some((t) => t && tagVon(t) === heute)), zahl = {};
+  for (const a of tag) zahl[a.status] = (zahl[a.status] || 0) + 1;
+  return {
+    woche: reicht ? { von: montag, faelle: [...m].map(([k, n]) => { const [ablauf, schritt, stufe, status] = JSON.parse(k); return { ablauf, schritt, stufe, status, n }; }) } : null,
+    heute: voll ? { zahl, liste: tag, wartet_ja: liste.filter((a) => a.status === "wartet_ja").length } : null,   // au-delà de 200, un ordre plus ancien exécuté aujourd'hui manquerait
+  };
+}
+
+/** @returns {Promise<object|{ fehler: true, code: string }>} */
+export async function steuerungLesen({ rpc = rpcEcht, karte = readFromKarte, gen = pupitreGen, alt = altLesen, jetzt = () => new Date() } = {}) {
+  let k; try { k = karte(); } catch { k = null; }
+  const r = await rpc(FUNKTION, {});
+  if (obj(r)) return ausServer(r, { karte: k, gen: gen() });
+  if (!r || !OHNE.includes(r.code)) return { fehler: true, code: (r && r.code) || "" };
+  return alt({ rpc, karte: k, gen: gen(), jetzt: jetzt() });
+}
+
+/** Les portes d'aujourd'hui, en parallèle : les mêmes que le Steuerpult du Planspiel, plus le Verlauf des réglages. */
+export async function altLesen({ rpc = rpcEcht, karte, gen, jetzt }) {
+  const { pultRohLesen } = await import("../../planspiel1215/host/pupitre/pupitreDaten.js");
+  const [roh, stopp, regler] = await Promise.all([pultRohLesen({ profil: "chefin" }), rpc("zwilling_bereich_stopp_lesen", {}), rpc("zwilling_regler_lesen", {})]);
+  const pult = pupitreLesen({ ...roh, karte, gen, namen: DROLE_LABEL }), v = obj(regler) && Array.isArray(regler.verlauf) ? regler.verlauf.filter((x) => x.art === "autonomie") : null;
+  return { pult, darf: pult.darf === true, stopp: stoppAus(stopp), stoppRoh: stopp, ...ausListe(roh.auftraege, jetzt), verlauf: v, gelesenAm: new Date(jetzt).toISOString() };
+}
