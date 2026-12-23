@@ -28,7 +28,7 @@ const mitStunden = (w, quellen, heute) => { if (!quellen) return w; const st = q
 
 /** Pur (bancs, scènes) : `leitwerk` = ce que rend qmLeitwerk. `laedt` : d'autres cas arrivent encore ; avant la fin, ni « rien » ni « Ja », et un nombre dit « bisher » ; un « Nein » trouvé reste vrai, il se dit tout de suite.
  *  Premier écran court (Chef, 19:40) : la réponse et les cinq premières lignes de la première partie qui a des cas ; les autres parties sont fermées dessous, avec leur nombre. */
-export function QmTafelSicht({ leitwerk: q, heute, profil = "qm", laedt = false, teilweise = false, spaeter = null, meldung = null, nachfassen = null, oeffnen }) {
+export function QmTafelSicht({ leitwerk: q, heute, profil = "qm", laedt = false, teilweise = false, spaeter = null, meldung = null, nachfassen = null, blatt = null, oeffnen }) {
   const hin = (ziel, x) => { if (x && x.vorlage) vorlageLegen(x.vorlage); return oeffnen(ziel, x); };
   const teile = [...q.teile, ...(spaeter ? spaeter.teile : [])].sort((a, b) => (a.teil || 9) - (b.teil || 9)), vorn = teile.find((t) => t.zahl) || teile[0];
   const teil = (t) => t.teil === 7 ? <Zahlen key={7} t={t} /> : <Teil key={t.teil} t={t} auf={t === vorn} heute={heute} profil={profil} laedt={t.teil === 4 || t.teil === 6 ? spaeter.laedt : laedt} nachfassen={nachfassen} oeffnen={hin} />;
@@ -40,6 +40,7 @@ export function QmTafelSicht({ leitwerk: q, heute, profil = "qm", laedt = false,
       {meldung ? <p className="zn-hinweis" style={{ position: "sticky", top: "4.5rem", zIndex: 2, background: "var(--zn-flaeche)" }} role={meldung.ok ? "status" : "alert"} data-anker="qm.meldung">{tt(meldung.text)}</p> : null}
       {vorn ? teil(vorn) : null}
       <div className="zn-fach">{teile.filter((t) => t !== vorn).map(teil)}</div>
+      {blatt /* dans .zn : la feuille y prend ses couleurs */}
     </Zn>
   );
 }
@@ -70,7 +71,7 @@ export default function QmTafel({ welt = null, profil = "qm", jetzt = Date.now }
   // une lecture qui ne revient pas ne reste pas « en cours » : après cette attente, l'écran montre ce qu'il a et dit que ce n'est pas tout
   const [zuLange, setZuLange] = useState(false);
   useEffect(() => { const t = setTimeout(() => setZuLange(true), WARTEN_MS); return () => clearTimeout(t); }, []);
-  const q = useMemo(() => qmLeitwerk(file, { heute, abweichungen }), [file, heute, abweichungen]);
+  const q = useMemo(() => qmLeitwerk(file, { heute, abweichungen, profil }), [file, heute, abweichungen, profil]);
   // parties 4 et 6 : les semaines, les Kontrollen et les Nachweise que la Audit-Mappe lit déjà (même mémoire) ; seulement quand la première liste est là, elle passe avant
   const mappe = useQuery({ queryKey: ["audit", "mappe-quellen"], queryFn: mappeQuellenLaden, enabled: !laedt || zuLange, staleTime: 10 * 60 * 1000 }), quellen = mappe.data || null;
   const spaeter = useMemo(() => ({ laedt: !quellen && !mappe.isError, teile: [qmKontrollen({ ...(quellen || {}), heute }), qmAudit({ quellen, heute }), mitStunden(qmWoche({ abweichungen, heute }), quellen, heute)] }), [quellen, mappe.isError, abweichungen, heute]);
@@ -82,5 +83,5 @@ export default function QmTafel({ welt = null, profil = "qm", jetzt = Date.now }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- une boîte lue une fois, quand la liste est arrivée
     if (f && darf && kannNachfassen(f, profil)) setFrage(f); else setMeldung({ ok: false, text: !f ? "Dieser Fall steht nicht mehr in deiner Liste." : !darf ? "Keine Berechtigung zum Nachfassen." : "Für diesen Fall gibt es kein anderes Profil zum Erinnern." });
   }, [fertig, q, darf, profil]);
-  return <><QmTafelSicht nachfassen={darf ? setFrage : null} spaeter={spaeter} leitwerk={q} heute={heute} profil={profil} laedt={laedt && !zuLange} teilweise={teilweise} meldung={meldung} oeffnen={oeffnen} /><QmNachfassen fall={frage} onZu={() => setFrage(null)} onSatz={setMeldung} /></>;
+  return <QmTafelSicht nachfassen={darf ? setFrage : null} spaeter={spaeter} leitwerk={q} heute={heute} profil={profil} laedt={laedt && !zuLange} teilweise={teilweise} meldung={meldung} blatt={<QmNachfassen fall={frage} onZu={() => setFrage(null)} onSatz={setMeldung} />} oeffnen={oeffnen} />;
 }

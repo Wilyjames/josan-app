@@ -24,8 +24,8 @@ describe("4 · Kontrollen", () => {
     expect(qmKontrollen({ weeks: [W("21.12-27.12.26", new Date(2026, 11, 21), [kasten("Ort S", [0], { tag: { status: "Storniert (bezahlt)" } })])], elkontrolle: {}, dokumente: [], heute: HEUTE }).zahl).toBe(0);
     for (const o of [{ weeks: null }, { elkontrolle: null }, { dokumente: null }]) expect(k(o)).toMatchObject({ gelesen: false, zahl: null, faelle: null });
   });
-  it("la même fenêtre que la ville : une semaine plus vieille que 26 semaines ne change rien, quel que soit celui qui la lit", () => {
-    const uralt = W("01.06-07.06.26", new Date(2026, 5, 1), [kasten("Ort A", [0, 1, 2])]), q = (weeks) => ({ weeks, wochenFehlend: 0, lnState: {}, durchfuehrung: {}, elkontrolle: {}, nks: [], qualis: null, dokumente: [] });
+  it("la même fenêtre que la ville : une semaine plus vieille que 12 semaines ne change rien, quel que soit celui qui la lit", () => {
+    const uralt = W("14.09-20.09.26", new Date(2026, 8, 14), [kasten("Ort A", [0, 1, 2])]), q = (weeks) => ({ weeks, wochenFehlend: 0, lnState: {}, durchfuehrung: {}, elkontrolle: {}, nks: [], qualis: null, dokumente: [] });
     expect(k({ weeks: [uralt, ALT, NEU] })).toEqual(k()); expect(qmAudit({ quellen: q([uralt, ALT, NEU]), heute: HEUTE })).toEqual(qmAudit({ quellen: q([ALT, NEU]), heute: HEUTE }));
   });
   it("la ligne de l'app : un bouton, sans date de retard inventée", () => { expect(zeileVon(k().faelle[0], HEUTE)).toMatchObject({ was: "Keine Kontrolle eingetragen", wo: "Ort A", geste: "Kontrolle vorbereiten", bis: null, dringend: false }); });

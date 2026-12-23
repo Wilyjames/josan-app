@@ -62,6 +62,23 @@ it("deux cas que rien ne distingue : « 1 von 2 », « 2 von 2 » ; les autres s
   expect(zeilenVon(t.faelle, HEUTE, "qm", null).map((x) => x.wo)).toEqual(["Modellingen Hbf, 1 von 2", "Modellingen Hbf, 2 von 2", "Ort 3"]);
 });
 
+describe("le nom d'un document médical ne sort pas chez le QM (ABNAHME-2)", () => {
+  const PAPIER = "Bahnarzt-Untersuchung", E = [f("m1", "pflicht_vor_einsatz", { person: "Quinn Schablone", tag: "2026-12-24", objekte: [PAPIER], ursache: `${PAPIER} fehlt.` }), f("m2", "ma_nicht_planbar", { person: "Alba Testmann", baustelle: "Testdorf BÜ", objekte: [PAPIER], text: `${PAPIER} ist abgelaufen` }), f("m3", "nachweis_laeuft_ab", { person: "Alba Testmann", objekte: ["medizinisch"] }), f("m4", "pflicht_vor_einsatz", { person: "Bruno Probst-Probe", objekte: ["SiPo-Schein (Übung)"], tag: "2026-12-26" }), f("m5", "fahrzeug_tuev_laeuft_ab", { objekte: ["XX-UE 101"] })];
+  const lw = (profil) => qmLeitwerk(E, { heute: HEUTE, abweichungen: [], profil }), alle = (q) => q.teile.flatMap((t) => t.faelle);
+  it("ni dans la liste, ni dans la feuille, ni dans « Abweichung » ; les autres papiers et les objets restent nommés", () => {
+    for (const p of ["qm", null]) { const q = lw(p), z = zeilenVon(alle(q), HEUTE, "qm", () => {}); expect(JSON.stringify([q, z])).not.toMatch(/Bahnarzt|medizinisch/); expect(JSON.stringify(z)).toContain("Ein Nachweis"); expect(JSON.stringify(q)).toContain("SiPo-Schein (Übung)"); expect(JSON.stringify(q)).toContain("XX-UE 101"); expect(z.find((x) => x.id === "m1").wo).toBe("Quinn Schablone"); }
+  });
+  it("qui a le droit lit le nom ; dans le registre, lu à plusieurs, il n'entre pas, même si la ville l'envoie", () => {
+    const m1 = alle(lw("verwaltung")).find((x) => x.id === "m1"); expect(m1.objekt).toBe(PAPIER); expect(m1.warum).toContain(PAPIER);
+    vorlageLegen(vorlageVon(m1)); expect(JSON.stringify([vorlageSehen(), felderAus(vorlageSehen(), [])])).not.toContain("Bahnarzt"); expect(felderAus(vorlageSehen(), []).zielId).toBe("Ein Nachweis");
+    vorlageLegen({ titel: "Nachweis fehlt", objekt: PAPIER }); expect(vorlageSehen().objekt).toBe("Ein Nachweis"); vorlageLegen({ titel: "TÜV läuft ab", objekt: "XX-UE 101", regel: "fahrzeug_tuev_laeuft_ab" }); expect(vorlageSehen().objekt).toBe("XX-UE 101");
+  });
+});
+
+it("la feuille « nachfassen » vit dans .zn : elle y prend son fond et ses couleurs", () => {
+  const t = renderToStaticMarkup(h(QmTafelSicht, { leitwerk: qmLeitwerk(DATEI, { heute: HEUTE, abweichungen: [] }), heute: HEUTE, blatt: h("i", null, "BLATT"), oeffnen: () => "" })); expect(t).toMatch(/^<section class="zn"[^]*BLATT<\/i><\/section>$/);
+});
+
 describe("la QM-Übersicht", () => {
   const ue = () => mit(h(QmUebersicht, { welt: NK, profil: "qm" }));
   it("livrée AUS ; AN : la question en haut, les phases et les espaces dessous, fermés", () => {
@@ -88,7 +105,7 @@ describe("« Als Abweichung festhalten »", () => {
     const nk = qmLeitwerk([], { heute: HEUTE, abweichungen: [{ id: "x", titel: "Absperrung", erfasstAm: "2026-12-20T08:00:00Z", ziel: { art: "baustelle", id: "Ort 1" } }] }).teile.find((t) => t.teil === 3).faelle[0]; expect(zeileVon(nk, HEUTE).auch).toBe(undefined); expect(zeileVon(nk, HEUTE).such).toEqual(["nk:x"]);
   });
   it("la feuille est remplie ; une Baustelle inconnue est écrite, pas devinée ; un véhicule est une Sache", () => {
-    expect(felderAus(vorlageLegen(vorlageVon(fall)), B)).toMatchObject({ herkunft: "meldung", zielArt: "baustelle", zielId: "Probeheim Strecke", titel: "Nachweis fehlt vor der Schicht", beschreibung: "Tag: Do 24.12.2026. Gesehen in: QM-Übersicht." });
+    expect(felderAus(vorlageLegen(vorlageVon(fall)), B)).toMatchObject({ herkunft: "", zielArt: "baustelle", zielId: "Probeheim Strecke", titel: "Nachweis fehlt vor der Schicht", beschreibung: "Tag: Do 24.12.2026. Gesehen in: QM-Übersicht." });
     expect(felderAus(vorlageLegen({ titel: "X", baustelle: "Fremd" }), B)).toMatchObject({ zielArt: "sache", zielId: "Fremd" });
     expect(felderAus(vorlageLegen({ titel: "TÜV läuft ab", objekt: "Bus 5" }), B)).toMatchObject({ zielArt: "sache", zielId: "Bus 5" }); expect(vorlageLegen({ baustelle: "ohne Titel" })).toBe(null);
   });

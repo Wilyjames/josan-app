@@ -9,13 +9,13 @@ import { KONTROLLE_VORLAGE_ID } from "../../lib/kontrolle.js";
 import { Z_ENTWURF, Z_ZU_ERGAENZEN } from "../../lib/dokument/objekt.js";
 import { baustellenAusWochen, wochenBefunde } from "./mappeQuellen.js";
 import { nkWiederholung } from "./qmLeitwerk.js";
+import { VOR, ZURUECK } from "../zwillingRegler/q6/zeitraum.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), s = (x) => String(x ?? "").trim(), klein = (x) => s(x).toLowerCase().replace(/\s+/g, " ");
 const plus = (iso, n) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 export const montagVon = (iso) => plus(iso, -((new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7));
-/** Les semaines que la ville et l'app lisent toutes les deux (la fenêtre du Leitstand : 26 semaines avant, 8 après). Sans elle, l'app comptait aussi des semaines que la ville n'a pas. */
-const FENSTER = Object.freeze({ zurueck: 26, vor: 8 });
-const imFenster = (weeks, heute) => { const mo = montagVon(heute), ab = plus(mo, -7 * FENSTER.zurueck), bis = plus(mo, 7 * FENSTER.vor); return L(weeks).filter((w) => { const m = w && w.monday && isoDay(dayDate(w.monday, 0)); return !m || (m >= ab && m <= bis); }); };
+/** Les semaines que la ville et l'app lisent toutes les deux (la fenêtre du Leitstand : 12 semaines avant, 4 après). Sans elle, l'app comptait aussi des semaines que la ville n'a pas. */
+const imFenster = (weeks, heute) => { const mo = montagVon(heute), ab = plus(mo, -7 * ZURUECK), bis = plus(mo, 7 * VOR); return L(weeks).filter((w) => { const m = w && w.monday && isoDay(dayDate(w.monday, 0)); return !m || (m >= ab && m <= bis); }); };
 /** « Seit KW 26 » : la première semaine comptée, dite partout où l'on affirme qu'il manque quelque chose. */
 const seitWoche = (weeks) => { const m = L(weeks).map((w) => w && w.monday && isoDay(dayDate(w.monday, 0))).filter(Boolean).sort()[0]; return m ? `Seit KW ${isoWeek(new Date(`${m}T12:00:00`))}` : "Bisher"; };
 const teil = (nr, name, leer, faelle) => ({ teil: nr, name, gelesen: Array.isArray(faelle), zahl: faelle ? faelle.length : null, ue: faelle ? faelle.filter((f) => f.ueberfaellig).length : null, faelle: faelle || null, leer });
