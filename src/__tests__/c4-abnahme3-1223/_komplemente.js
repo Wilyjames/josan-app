@@ -376,3 +376,23 @@ export function vorAutomatik(pfad, quelle) {
   }
   return s;
 }
+/** App.jsx seulement : les formulations d'un commit intermédiaire de ce lot (83d8378b484, 3d8cdf88660) → celles d'aujourd'hui, mot pour mot.
+ *  Pour les gardes qui jugent CHAQUE commit de l'histoire. Un texte sans la porte (avant le lot) reste inchangé. */
+const APP_ZWISCHEN = [
+  [
+    "if(!automatik||nurLesen||!week||!week.tag||best.laedt)return;",
+    "if(nurLesen||!week||!week.tag||best.laedt)return;if(!automatik)return;"
+  ],
+  [
+    "    if(!bilanzSichtbar||!Array.isArray(bilanzW.wochen)||!Array.isArray(bilanzFile))return;",
+    "    if(!automatik||!bilanzSichtbar||!Array.isArray(bilanzW.wochen)||!Array.isArray(bilanzFile))return;   // 23.12 · C4-ABNAHME-3 : réglages pas lus = pas de photo ; elle part dès que la carte arrive"
+  ],
+  [
+    "  },[bilanzSichtbar,bilanzW,bilanzFile,drole]);",
+    "  },[bilanzSichtbar,bilanzW,bilanzFile,drole,automatik]);"
+  ]
+];
+export function automatikHeute(quelle) {
+  if (!quelle.includes("useAutomatikDarf")) return quelle;
+  return APP_ZWISCHEN.reduce((t, [damals, heute]) => (t.split(damals).length === 2 ? t.replace(damals, () => heute) : t), quelle);
+}
