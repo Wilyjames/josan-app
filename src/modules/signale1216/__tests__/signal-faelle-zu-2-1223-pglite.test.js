@@ -5,6 +5,8 @@ import fs from "node:fs";
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 import { OHNE_SCHLUSS } from "../signalErledigt.js";
+import { antragGlockenId } from "../../antraege/logic.js";
+import { ALLE_PROFILE } from "../../../lib/roles.js";
 
 const N = "20261223147600_signale_faelle_zu_2_1223", KEY = "zwilling:meldungen_ablegen_1223", JETZT = "2026-12-23T13:28:00Z", J = JSON.stringify, sub = KONTEN.einsatzleiter.sub;
 let W; const q = async (s, p) => (await W.query(s, p)).rows;
@@ -26,7 +28,7 @@ describe("20261223147600", () => {
     for (const i of ["a", "b", "c", "d"]) await glocke(`ziel:${i}:rueckmeldung`, "ziel_rueckmeldung");
     await glocke("n:alt", "ma_notfall", { gelesen: "2026-12-22T09:00:00Z" }); await glocke("n:ungelesen", "ma_notfall", { am: "2026-11-01T08:00:00Z" }); await glocke("n:heute", "ma_notfall", { am: "2026-12-23T08:00:00Z", gelesen: "2026-12-23T09:00:00Z" });
     await karte({}); expect(await lauf()).toBe(0); await karte({ [KEY]: "an" }); expect(await lauf()).toBe(4);
-    expect(await zu()).toEqual({ "chat:bs:1:m1:dispo:chefin": "du im Gespräch geantwortet hast", "ziel:a:rueckmeldung": "das Ziel geprüft ist", "ziel:c:rueckmeldung": "das Ziel geprüft ist", "n:alt": "er gelesen ist und die Schicht vorbei ist" });
+    expect(await zu()).toEqual({ "chat:bs:1:m1:dispo:chefin": "du im Gespräch geantwortet hast", "ziel:a:rueckmeldung": "das Ziel geprüft ist", "ziel:c:rueckmeldung": "das Ziel geprüft ist", "n:alt": "das Büro ihn gesehen hat und die Schicht vorbei ist" });
     expect(await lauf()).toBe(0);
   });
   it("Gespräch : une relance du même auteur, ou la réponse d'un autre profil, ne ferme pas ma Meldung non lue (relevé de C2-PLAN-ABNAHME)", async () => {
@@ -34,6 +36,27 @@ describe("20261223147600", () => {
     for (const r of ["chefin", "einsatzleiter", "qm"]) await glocke(`chat:bs:9:m1:dispo:${r}`, "chat_nachricht", { ziel, an: `dispo:${r}` });
     await kv("chat:konv:bs:9", { messages: [m("m1", "07", "projektmanager"), m("m2", "09", "projektmanager"), m("m3", "10", null)] }); expect(await lauf()).toBe(0);
     await kv("chat:konv:bs:9", { messages: [m("m1", "07", "projektmanager"), m("m4", "11", "qm")] }); expect(await lauf()).toBe(1); expect(Object.keys(await zu())).toEqual(["chat:bs:9:m1:dispo:qm"]);
+  });
+  it("147700 : l'Antrag tranché ou à la corbeille se ferme chez CHAQUE profil, sous le vrai nom de sa cloche ; l'introuvable après sept jours ; l'ouvert reste", async () => {
+    const profile = ALLE_PROFILE.filter((d) => d !== "lohn"), eins = async () => (await q("select public.signale_faelle_zu_1223($1::timestamptz) n", [JETZT]))[0].n; await karte({ [KEY]: "an" });
+    for (const d of ALLE_PROFILE) for (const x of ["", ":sv2:chefin"]) expect((await q("select public.signal_antrag_sache($1) s", [antragGlockenId("mxy1-a", d) + x]))[0].s).toBe("antrag:mxy1-a");
+    await kv("state:antraege", [{ id: "zu", typ: "urlaub", status: "genehmigt" }, { id: "auf", typ: "urlaub", status: "beantragt" }]); await kv("state:sonstige_antraege", { antraege: [{ id: "korb", typ: "tausch", status: "beantragt", geloescht: true }] });
+    for (const id of ["zu", "auf", "korb", "weg", "neuweg"]) for (const d of ALLE_PROFILE) await glocke(antragGlockenId(id, d), "antrag_neu", { an: `dispo:${d}`, am: id === "neuweg" ? "2026-12-20T08:00:00Z" : "2026-11-20T08:00:00Z" });
+    expect(await eins()).toBe(2 * profile.length); expect(await lauf()).toBe(profile.length);
+    const w = await zu(); expect(w["antrag:zu:gf"]).toBe("der Antrag entschieden ist"); expect(w["antrag:korb:gf"]).toBe("der Antrag gelöscht ist"); expect(w["antrag:weg:gf"]).toBe("es den Antrag nicht mehr gibt"); for (const k of Object.keys(w)) expect(k).not.toMatch(/^antrag:(auf|neuweg)|:lohn$/);
+    for (const leer of ["[]", "{kaputt"]) { await q("update public.notifications set zurueckgezogen_am = null"); await kv("state:antraege", leer); expect(await lauf(), leer).toBe(0); }
+  });
+  it("147700 : un Notfall passé, vu par un collègue ou suivi d'un mot du bureau, se ferme ; un envoi automatique ne compte pas ; les mois anciens de la statistique", async () => {
+    await karte({ [KEY]: "an" }); const am = "2026-12-10T08:00:00Z", d = (id, maId, mehr) => ({ id, maId, from: "dispo", von: "Muster B", topic: "problem", ts: "2026-12-10T09:00:00Z", ...mehr });
+    await kv("state:msgs", [...["a", "b", "c", "e"].map((i) => ({ id: "m" + i, maId: "p" + i, from: "ma", ts: am })), d("1", "pb"), d("2", "pc", { topic: "ln" }), d("3", "pe", { ts: "2026-12-20T09:00:00Z" })]);
+    for (const i of ["a", "b", "c", "e"]) await glocke(`ma-meldung:m${i}:dispo:chefin`, "ma_notfall", { am }); await glocke("ma-meldung:ma:dispo:einsatzleiter", "ma_notfall", { am, an: "dispo:einsatzleiter", gelesen: am });
+    for (const k of ["2026-10", "2026-11", "2026-12", "2025-W51"]) { await glocke("s:" + k, "statistik_daten_unvollstaendig"); await q("update public.notifications set text = $1 where quelle_id = $2", [`[${k}] Banc: Datenqualität 40 % — 5 Schichten nicht bestätigt — Lohn vorläufig.`, "s:" + k]); }
+    await lauf(); expect(Object.keys(await zu()).sort()).toEqual(["ma-meldung:ma:dispo:chefin", "ma-meldung:ma:dispo:einsatzleiter", "ma-meldung:mb:dispo:chefin", "s:2026-10"]);
+  });
+  it("147700 : l'inverse rend 147400 et 147600, la reprise revient", async () => {
+    const def = async () => (await q("select string_agg(prosrc, '|' order by proname) s from pg_proc where proname like 'signale_faelle_zu%'"))[0].s, lade = (p) => W.exec(__anwenden(() => fs.readFileSync(p, "utf8"))), V = "20261223147700_signale_faelle_genau_1223", neu = await def();
+    await lade(`supabase/rollback/${V}_inverse.sql`); expect(await def()).not.toContain("signal_antrag_sache"); await lade(`supabase/migrations/${V}.sql`); expect(await def()).toBe(neu);
+    for (const f of ["signale_faelle_zu_1223(timestamptz)", "signale_faelle_zu_2_1223(timestamptz)", "signal_antrag_sache(text)"]) for (const r of ["anon", "authenticated"]) expect((await q(`select has_function_privilege('${r}', 'public.${f}', 'execute') x`))[0].x).toBe(false);
   });
   it("la liste = signalErledigt.js ; personne ne l'appelle depuis l'app ; l'inverse, puis la reprise", async () => {
     const liste = async () => (await q("select public.signal_ohne_schluss_typen() l"))[0].l, name = async () => (await q("select name, auskunft from public.signal_namen_1223() where typ = 'dokument_unterschrieben_zurueck'"))[0], lade = (p) => W.exec(__anwenden(() => fs.readFileSync(p, "utf8")));

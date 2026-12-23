@@ -59,6 +59,13 @@ describe('buendeln', () => {
     expect(a.name).toBe('Absage eines Mitarbeiters – Muster Nord, 06.01.2027'); expect(JSON.stringify(b)).not.toMatch(/krank|maps|https/); expect(n.name).toBe('Notfall eines Mitarbeiters – Muster A'); expect(n.grund).toMatch(/Schicht an dem Tag: Muster Süd\.$/)
     expect([a.vorn, n.vorn, b.find((x) => x.id === 'signal:z').vorn]).toEqual([true, true, undefined])
   })
+  it('unbestätigte Schichten sind eine Zeile mit ihrer Summe; alte Rückmeldungen sind Auskünfte; Nachrichten: die neueste zuerst', () => {
+    const st = (i, n) => meldung('s' + i, 'statistik_daten_unvollstaendig', '2027-01-02', { prioritaet: 'info', text: `[2026-12] Muster ${i}: Datenqualität 40 % — ${n} Schichten nicht bestätigt — Lohn vorläufig.` })
+    const M = [st(1, 5), st(2, 1), meldung('z', 'ziel_rueckmeldung', '2026-11-01'), meldung('n1', 'chat_nachricht', '2027-01-02'), meldung('n2', 'chat_nachricht', '2027-01-04'), meldung('n3', 'chat_nachricht', '2027-01-03')]
+    const b = buendeln(signale({ gelesen: { meldungen: M, baustellen: [], mitarbeiter: [] }, heute: '2027-01-20', profil: 'chefin', rechte: ['plan', 'unbest'] }).objekte, 'signale')
+    expect(b.find((x) => /Schichten/.test(x.name))).toMatchObject({ name: '2 Baustellen: Schichten nicht bestätigt', grund: expect.stringMatching(/^6 Schichten warten auf eine Bestätigung/), verantwortlich: 'Einsatzleitung' }); expect(JSON.stringify(b)).not.toMatch(/Lohn/)
+    expect(b.find((x) => x.stufe === 'auskunft').name).toBe('1 Auskunft'); expect(b.find((x) => /Neue Nachricht/.test(x.name)).auch).toEqual(['signal:n2', 'signal:n3', 'signal:n1'])
+  })
   it('auch bei der Geschäftsführung ist dieselbe Meldung eine Zeile', () => {
     const M = Array.from({ length: 40 }, (_, i) => meldung('s' + i, 'antrag_neu', '2026-12-30', { ziel: { view: 'antr', maId: 'm' + i } }))
     const o = chefin({ gelesen: { meldungen: M, baustellen: [], mitarbeiter: [] }, heute: '2027-01-05', profil: 'chefin', rechte: ['antr'] }).objekte, b = buendeln(o, 'chefin')
