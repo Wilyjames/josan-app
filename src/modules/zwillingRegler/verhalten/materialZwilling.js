@@ -54,7 +54,7 @@ export function tagesVerbrauch(artikelId, bewegungen = [], heute = "") {
 }
 
 /** Le Befund de l'écran Material (`nurRueckgaben` : l'écran Material-QR, les retours seuls). */
-export function materialBefund({ inventar = [], bewegungen = [], schichten = [], rueckgaben = [], heute = "", nurRueckgaben = false, zuSeg = null, engpass = [] } = {}) {
+export function materialBefund({ inventar = [], bewegungen = [], schichten = [], rueckgaben = [], heute = "", nurRueckgaben = false, zuSeg = null, engpass = [], imAlarm = false } = {}) {
   const h = tagMs(heute);
   const pf = planFaktor(schichten, heute);
   const zeilen = [];
@@ -105,5 +105,5 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
     aktion: typeof zuSeg !== "function" ? null
       : unter + bald ? { text: "Zu Bestand & Radar", anker: "zwilling.mat-bestand", los: () => zuSeg("bestand") }
         : faellig.length ? { text: "Zu den Rückgaben", anker: "zwilling.mat-rueckgaben", los: () => zuSeg("ar") } : null,
-  }, nurRueckgaben ? null : inventar), { inventar, rueckgaben, engpass, heute, zuSeg });
+  }, nurRueckgaben ? null : inventar), { inventar, rueckgaben, engpass, heute, zuSeg, imAlarm });
 }

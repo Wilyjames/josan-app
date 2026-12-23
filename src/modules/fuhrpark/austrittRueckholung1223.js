@@ -40,16 +40,28 @@ export function rueckholMeldung({ fahrzeug, zuordnung = null, maId, name = "", f
   };
 }
 
+/** Une voiture au nom de quelqu'un SANS période enregistrée ne laissait aucune trace au départ : la fiche la garde (`rueckholung`), dans la forme d'une période close. */
+export const rueckholSpur = (f, maId, name, jetztIso) => ({ ...f, rueckholung: { fahrzeugId: f.id, mitarbeiterId: maId, mitarbeiterName: txt(name) || "", beendetAm: jetztIso, beendetGrund: AUSTRITT_GRUND } });
+const abgaenge = ({ zuordnungen = [], fahrzeuge = [] } = {}, fahrzeugId) => [...(zuordnungen || []), ...(fahrzeuge || []).filter((f) => f && f.id === fahrzeugId && f.rueckholung).map((f) => f.rueckholung)]
+  .filter((z) => z && z.fahrzeugId === fahrzeugId && z.beendetGrund === AUSTRITT_GRUND);
+
+/** « Ist zurück », dit par le Fuhrpark sans Protokoll : l'état à écrire, ou null si rien n'est ouvert. PUR. */
+export function rueckholungBestaetigt(S, fahrzeugId, { wer = "", jetzt = new Date().toISOString() } = {}) {
+  const z = rueckholungOffen(S, fahrzeugId); if (!z) return null;
+  const fertig = { ...z, zurueckAm: jetzt, zurueckVon: txt(wer) };
+  return { z, S: { ...S, zuordnungen: (S.zuordnungen || []).map((x) => (x === z ? fertig : x)), fahrzeuge: (S.fahrzeuge || []).map((f) => (f && f.rueckholung === z ? { ...f, rueckholung: fertig } : f)) } };
+}
+
 /** Les cloches à retirer quand cette voiture a un nouveau Protokoll ou un nouveau conducteur. PUR. */
-export function rueckholIdsWeg({ zuordnungen = [] } = {}, fahrzeugId) {
-  return [...new Set((zuordnungen || []).filter((z) => z && z.fahrzeugId === fahrzeugId && z.beendetGrund === AUSTRITT_GRUND && z.mitarbeiterId).map((z) => rueckholId(fahrzeugId, z.mitarbeiterId)))];
+export function rueckholIdsWeg(S, fahrzeugId) {
+  return [...new Set(abgaenge(S, fahrzeugId).filter((z) => z.mitarbeiterId).map((z) => rueckholId(fahrzeugId, z.mitarbeiterId)))];
 }
 
 /** La voiture est-elle encore chez une personne partie ? La Zuordnung close par le départ, si rien n'est venu depuis (Protokoll, autre conducteur) ; sinon null. PUR. */
 export function rueckholungOffen({ zuordnungen = [], protokolle = [], fahrzeuge = [] } = {}, fahrzeugId) {
   const eigene = (zuordnungen || []).filter((z) => z && z.fahrzeugId === fahrzeugId), fz = (fahrzeuge || []).find((f) => f && f.id === fahrzeugId);
-  const z = eigene.filter((x) => x.beendetGrund === AUSTRITT_GRUND && x.beendetAm).sort((a, b) => String(a.beendetAm).localeCompare(String(b.beendetAm))).pop();
-  if (!z || (fz && fz.mitarbeiterId)) return null;
+  const z = abgaenge({ zuordnungen, fahrzeuge }, fahrzeugId).filter((x) => x.beendetAm).sort((a, b) => String(a.beendetAm).localeCompare(String(b.beendetAm))).pop();
+  if (!z || z.zurueckAm || (fz && fz.mitarbeiterId)) return null;
   const danach = (protokolle || []).some((p) => p && p.fahrzeugId === fahrzeugId && !p.widerrufen && String(p.ts || "") > z.beendetAm) || eigene.some((x) => x !== z && String(x.von || "") > z.beendetAm && String(x.von) <= new Date().toISOString());
   return danach ? null : z;
 }

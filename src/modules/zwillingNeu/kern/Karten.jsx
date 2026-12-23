@@ -5,6 +5,7 @@ import { useId, useState } from "react";
 import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx";
 import { mehrBekannt, punktVon } from "./info.js";
 import { tonVon } from "./ton.js";
+import { bisKopf } from "./zeit.js";
 import { sucheVon, zeigen } from "./zeigen.js";
 import "./stil.css";
 
@@ -30,7 +31,7 @@ export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
         <strong>{tt(e.was)}</strong>
         {ort ? <p className="zn-ort">{ort}</p> : null}
         {e.folge ? <p className="zn-satz"><b>{tt("Sonst:")}</b> {tt(e.folge)}</p> : null}
-        {e.bis ? <p className="zn-satz"><b>{tt(e.seit && e.seit === e.tag ? "Überfällig seit:" : "Bis:")}</b> {e.bis}</p> : null}
+        {e.bis ? <p className="zn-satz"><b>{tt(bisKopf(e))}</b> {e.bis}</p> : null}
         <p className="zn-satz">{tt(e.warumDu)}</p>
         {nur && !nur.length ? null : <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger zeigen" : "Mehr dazu")}: ${tt(e.was)}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger zeigen" : "Mehr dazu")}</button>}
       </div>

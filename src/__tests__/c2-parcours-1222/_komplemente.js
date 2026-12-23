@@ -52,6 +52,12 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     [" import ZeitbefundZumLn from \"./ZeitbefundZumLn.jsx\";   // V2 §4.2 [T10] concept:v2_parcours_1222 (AUS : null)", ""],
     ["<ZeitbefundZumLn weeks={data && data.weeks} ist={props.ist} lnState={props.lnState} wi={wi} setWi={props.setWi} setSeg={setSeg} zumLn={(k) => { setSeg(\"offen\"); if (k) zuSchirm(\"ln\", \"tag:\" + k, { extra: { seg: \"offen\" }, aktuelleView: \"ln\" }); }} />", ""],
   ].map((p) => Object.freeze(p))),
+  // Z0 (23.12, clé zwilling:nach_planspiel_1223, éteinte) : « Mein digitaler Zwilling » ouvert depuis Plan, Stunden ou Team
+  "src/modules/ma-design/MaKopfTor.jsx": Object.freeze([
+    ["import { zwillingNeuAn } from \"../zwillingNeu/kern/schalter.js\"; import { MeinStandZeile", "import { MeinStandZeile"],
+    ["  // Z0 23.12 (zwilling:nach_planspiel_1223 ; AUS : comme hier) : la liste de cette feuille est CELLE que Heute calcule. Ouverte depuis Plan, Stunden ou Team, elle\n  // attendait pour toujours : Heute n'était pas monté. Il s'ouvre donc derrière la feuille, par la porte que la coque donne déjà (sans entrée de plus à ce geste).\n  const standAuf = () => {\n    const q = zwillingNeuAn() && tab !== \"heute\" && lageQuelle ? lageQuelle() : null;\n    if (!q || !q.onDimension) { setStandBlatt(true); return; }\n    q.onDimension(\"heute\"); setTimeout(() => setStandBlatt(true), 60);   // l'adresse d'abord, la feuille ensuite : le Retour ferme la feuille\n  };\n", ""],
+    ["zu(); standAuf(); }}", "zu(); setStandBlatt(true); }}"],
+  ].map((p) => Object.freeze(p))),
   "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": Object.freeze([
     // LAGE KLAR (23.12, défaut signalé par le Chef, sans clé) : « nicht gemessen » devient la valeur et sa raison ; fiche docs/plan-1217/planspiel-direkt-1223/prets/C2-NICHT-GELESEN.md
     ["(gliedKlar(g, std) || {}).satz || \"Für diesen Schritt gibt es in diesem Zeitraum noch keine Stunden", "\"Dieses Glied wird in diesem Zeitraum nicht gemessen — es zählt weder als Verlust noch als erfüllt"],
@@ -440,6 +446,8 @@ export const Z5_NEUER_MA = Object.freeze({
     Object.freeze(["  return(<div className=\"modal-bg fl-bg\"><style>{\".wtoast{display:none}\"}</style><div className=\"fl-card\">", "  return(<div className=\"modal-bg fl-bg\"><div className=\"fl-card\">"]),
   ]),
   "src/AuthGate.jsx": Object.freeze([
+    // CSS-TELEFON (23.12, ordre du Chef sur le téléphone) : la mention légale de la porte ne descend plus sous 12 px
+    Object.freeze(["color:rgba(255,255,255,.62);font-size:max(12px,var(--fs-xs));font-weight:700", "color:rgba(255,255,255,.62);font-size:var(--fs-xs);font-weight:700"]),
     // d868b998900 (23.12, clé josan:oeffnung_buendel_1223, éteinte) : la lecture groupée part pendant que l'app se charge
     Object.freeze(["import { oeffnungVorab } from \"./lib/oeffnungVorab.js\"; ", ""]), Object.freeze([" if (erg.zustand === \"ok\") oeffnungVorab(data);", ""]),
     Object.freeze(["ode: anmeldeFehler.code, message: anmeldeFehler.message })); else setPw(\"\");   // Z5 23.12 : le mot de passe ne reste pas derrière la porte — après 25 min sans geste (ou « Abmelden »), un seul appui rouvrait la session", "ode: anmeldeFehler.code, message: anmeldeFehler.message }));"]),
