@@ -237,7 +237,6 @@ export function innenWas(id, { an = schalterAn, tabelle = ZUORDNUNG, appBaustell
 
 /**
  * Lit l'intérieur d'un élément (`ref` = id de la ville) ou d'un objet ({ domaene, ziel }, l'univers qu'un objet ouvre).
- * `leser` (facultatif) : des lectures de W3 remplacées par l'appelant (le direct : planspielFassung/direkt/hilfe/ohneLohn.js) ; absent : celles des écrans.
  * → { art: "innen" | "verweigert" | "kein" | "aus" | "fehler", … } ; null = élément hors table.
  */
 export function innenLesen(ref, o = {}) { const { merk = null, an = schalterAn } = o; return merk ? merk.haus(ref, { ...o, an }, () => innenLesenRoh(ref, o)) : innenLesenRoh(ref, o); }   // `merk` (K2 1223, leseMerk1223.js) : la mémoire d'UN passage du direct ; sans elle, la lecture d'hier
