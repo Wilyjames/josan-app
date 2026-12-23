@@ -57,3 +57,9 @@ Les mêmes nombres sur le bus sans mes changements ; test-04 est passé au vert.
   - `seite/kern/kern.js` a été reconstruit depuis l'app 4219c892dc6.
   - test-37-vorlieben 24/24 ; app 135 tests verts (UTC et Berlin).
 - **Pas prouvé** : rien de la ligne 10 n'a été essayé dans la vraie app. Les fonctions `v2_praeferenz*` ne sont pas dans les migrations du dépôt (seulement `compte3/besoins/concept_v2_praeferenzen_1220.sql`) : à vérifier en production. Si elles manquent, la page le dit en allemand et la préférence reste dans la Probe.
+
+## Section G, ligne 12 (23.12.)
+
+- Les 129 lignes de la recette du 22.12. ont un verdict : `RECETTE-129-1223.md`, épreuve `seite/abnahme/recette-129.mjs` (verte à 1440 et 390).
+- Défaut corrigé : le Regelkreis mêlait heures et objectifs (app be16d63c59c, 54 tests verts en UTC et à Berlin). Pas vu dans la vraie app.
+- Reste : les 18 lignes « APP », les 5 « NON ».
