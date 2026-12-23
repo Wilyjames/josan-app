@@ -13,7 +13,7 @@ import { handStilSetzen } from "../../planspiel1215/host/plan1222/hand/stil.js";
 import HandUebernehmen from "../../planspiel1215/host/plan1222/hand/HandUebernehmen.jsx";
 import { echtePorten } from "../../planspiel1215/host/plan1222/hand/porten.js";
 import FrageHost from "../../../components/FrageHost.jsx";
-import { wahlLesen, ablageNehmen, vonDerSeite, antwort, KANAL, AN_MARKE } from "./vertrag.js";
+import { wahlLesen, ablageNehmen, vonDerSeite, antwort, KANAL, AN_MARKE, wegFuerVerlauf } from "./vertrag.js";
 import { uebersetzen } from "./uebersetzen.js";
 
 // les jetons et les pièces de design/, sans la retouche de l'ancienne ville (ALTBAU) : cette clé ne change rien autour de la feuille
@@ -50,13 +50,14 @@ function Offen({ punkte, haelt, stand }) {
   return <Teil titel="Vor deinem Ja noch offen"><ul className="pfg-selbst" data-geste-offen="">{[...gr].map(([k, l]) => (
     <li className="hd-pas" key={k} data-z={l[0].z}><div className="hd-pas-kopf"><strong>{l.length === 1 || l[0].z !== "w" ? l[0].titel : `${l[0].name}: ${l.length} Punkte`}</strong><Zustand zustand={Z_WORT[l[0].z][0]} wort={l[0].hand && l[0].z === "w" ? "zu tun" : Z_WORT[l[0].z][1]} /></div>
       {l.map((q, i) => { const t = [l.length > 1 && l[0].z === "w" ? q.titel : "", q.text].filter(Boolean).join(". "); return t ? <p className="hd-neben" key={i}>{t}</p> : null; })}</li>))}</ul>
-    {haelt.length ? <p className="hd-grund" data-geste-haelt="">« Plan senden » wartet. {haelt.join(" · ")}. Danach sendest du ihn im Wochenplan.</p> : null}
+    {haelt.length ? <p className="hd-grund" data-geste-haelt="">„Plan senden“ wartet. {haelt.join(" · ")}. Danach sendest du ihn im Wochenplan.</p> : null}
     {stand ? <p className="hd-neben">Nach dem Stand des Planspiels von {stand}.</p> : null}</Teil>;
 }
 const uhr = (iso) => { const d = new Date(iso); return iso && !Number.isNaN(d.getTime()) ? d.toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : ""; };
 
 export function GesteBlatt({ wahl, onStand, onZu, porten: gegeben = null }) {
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
+  const weg = useMemo(() => wegFuerVerlauf(wahl), [wahl]);   // le journal des décisions garde le chemin et sa raison
   const [da, setDa] = useState(null), [nr, setNr] = useState(0), ref = useRef(null);
   useEffect(() => { handStilSetzen(); const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } return () => { if (d && d.open && d.close) d.close(); }; }, []);
   useEffect(() => { let lebt = true; uebersetzen(wahl, porten).then((r) => { if (lebt) setDa(r); }, (e) => { console.warn("[geste]", e); if (lebt) setDa({ nichtGelesen: "Der Stand der App konnte nicht gelesen werden.", aktionen: [], selbst: [], punkte: [], haelt: [] }); }); return () => { lebt = false; }; }, [wahl, porten, nr]);
@@ -83,7 +84,7 @@ export function GesteBlatt({ wahl, onStand, onZu, porten: gegeben = null }) {
             : da.nichtGelesen ? <Fehler titel={da.nichtGelesen}><Gesten><Knopf onClick={neu}>Neu lesen</Knopf></Gesten></Fehler>
               : <>
                 <Offen punkte={da.punkte} haelt={da.haelt} stand={uhr(wahl.stand)} />
-                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet accordAn />
+                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" weg={weg} onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet accordAn />
                   : <p className="hd-satz" role="status">{da.selbst.length ? "Hier kann die App nichts von allein machen." : "Alles ist schon so eingetragen. Es gibt nichts zu tun."}</p>}
                 {da.selbst.length ? <Selbst liste={da.selbst} porten={porten} /> : null}
               </>}

@@ -22,7 +22,7 @@ function Schirm({ schirm, porten }) {
   const [nein, setNein] = useState(false);
   if (!schirm || !schirm.ziel) return null;
   const auf = () => { const f = porten.fenster(); const r = f && typeof f.ziel === "function" ? f.ziel(schirm.ziel) : false; if (r === false) setNein(true); };
-  return <span className="hd-schirm"><Knopf onClick={auf}>Schirm « {schirm.name} » öffnen</Knopf>{nein ? <span role="status">Dieser Schirm ist für dein Profil nicht offen.</span> : null}</span>;
+  return <span className="hd-schirm"><Knopf onClick={auf}>Schirm „{schirm.name}“ öffnen</Knopf>{nein ? <span role="status">Dieser Schirm ist für dein Profil nicht offen.</span> : null}</span>;
 }
 
 /** Une Aufgabe sans date : elle se saisit ici, puis la liste est relue. */
