@@ -31,11 +31,13 @@ export const MA_APP = Object.freeze([
 
 // EIN KOPF (S7-EINS, clé josan:zwilling_eins_1223 AUS) : Josan charge le jumeau à la demande, derrière la porte de rôle de kopf.js
 // (`darf` : qui ouvre la ville ; `buero` : les profils du bureau). Un compte Mitarbeiter n'y passe jamais : le banc « la porte » ci-dessous
-// le prouve, clé AN. Ces quatre chargements sont donc nommés mot pour mot, chacun une seule fois dans le fichier ; un cinquième est rouge.
+// le prouve, clé AN. Ces chargements sont donc nommés mot pour mot, chacun avec son nombre exact ; un de plus est rouge.
+// 23.12 (soir) : la même porte sert aussi la liste d'Ersatz (7f3f3c9b313, 398300ef667 : handelnErsatz.js, antwort.js trois fois) et la liste
+// « Was brennt? » montrée tout de suite (fe19296cc4b : liegt.js deux fois). Tous sont dans zwillingAntwort, que Josan n'appelle qu'après un oui de zwillingFragt.
 export const NUR_BUERO = Object.freeze({
-  "src/modules/planspielFassung/josan/kopf.js": ["import('./antwort.js')", "import('./lesung.js')", "import('./rechenwerk.js')", "import('./liegt.js')"],
+  "src/modules/planspielFassung/josan/kopf.js": [["import('./antwort.js')", 3], ["import('./lesung.js')", 1], ["import('./rechenwerk.js')", 1], ["import('./liegt.js')", 2], ["import('../../assistent/handelnErsatz.js')", 1]],
 });
-const ohneBuero = (rel, t) => (NUR_BUERO[rel] || []).reduce((x, i) => x.replace(i, "null"), t);
+const ohneBuero = (rel, t) => (NUR_BUERO[rel] || []).reduce((x, [i]) => x.replaceAll(i, "null"), t);
 const leserMa = { ...leser, lire: (rel) => { const t = leser.lire(rel); return t == null ? t : ohneBuero(rel, t); } };
 
 // les écrans V2 (.jsx) que l'app MA atteint, et par où ils s'affichent
@@ -76,14 +78,14 @@ describe("C2-SICHT-MA-TETE · inventaire des écrans V2 de l'app Mitarbeiter", (
   it("la porte : les chargements du bureau sont nommés, uniques, et fermés à un compte Mitarbeiter, clé allumée", async () => {
     for (const [f, l] of Object.entries(NUR_BUERO)) {
       const t = leser.lire(f);
-      expect(l.map((i) => t.split(i).length - 1)).toEqual(l.map(() => 1));
+      expect(l.map(([i]) => t.split(i).length - 1)).toEqual(l.map(([, n]) => n));
       expect((ohneBuero(f, t).replace(/^\s*(\/\/|\*|\/\*).*$/gm, "").match(/\bimport\(/g) || []).length).toBe(0);
     }
     const { zwillingFragt, zwillingWaermen, zwillingOeffnen } = await import("../../src/modules/planspielFassung/josan/kopf.js");
-    const fragen = ["Was liegt bei mir?", "Was brennt heute?", "Wer kann einspringen?"];
-    expect(fragen.map((q) => !!zwillingFragt(q, { drole: "chefin" }))).toEqual([true, true, true]);   // contre-épreuve : la porte s'ouvre au bureau
+    const fragen = ["Was liegt bei mir?", "Was brennt heute?", "Wer kann einspringen?", "Was passiert, wenn Max Muster morgen ausfällt?", "Wer kann die Schicht übernehmen?"];
+    expect(fragen.map((q) => !!zwillingFragt(q, { drole: "chefin" }))).toEqual(fragen.map(() => true));   // contre-épreuve : la porte s'ouvre au bureau
     for (const drole of ["mitarbeiter", "", null, undefined]) {
-      expect(fragen.map((q) => zwillingFragt(q, { drole }))).toEqual([null, null, null]);
+      expect(fragen.map((q) => zwillingFragt(q, { drole }))).toEqual(fragen.map(() => null));
       expect(zwillingOeffnen({ ziel: { haus: "wochenplan" } }, { drole }).ok).toBe(false);
       expect(zwillingWaermen({ drole })).toBe(undefined);
     }
