@@ -237,11 +237,14 @@ export async function urlaubAenderungWirkung(alt, neu, { data = null, akteur = n
  *  Antrag et par statut : la clef est dérivée, un second passage ne double
  *  rien. `herkunft` : "telefon" | "zeiterfassung" | "entscheidung". */
 export function maNachricht(a, status, { sd = null, von = "Disposition", herkunft = "entscheidung",
-  grund = "", label = null, jetzt = null, schluessel = null } = {}) {
+  grund = "", label = null, jetzt = null, schluessel = null, mitGrund = false } = {}) {
   if (!a) return null;
   const m = maVonAntrag(a, sd);
   const L = (m && m.sprache) || "de";
   const lbl = label || (a.typ === "krank" ? "Krankmeldung (AU)" : a.typ === "urlaub" ? "Urlaub / Abwesenheit" : "Antrag");
+  // 23.12.2026 : das ganze Büro liest den Chat — der Grund eines Stornos steht im Antrag, nicht in der Nachricht (`mitGrund` : die Glocke, die nur die Person bekommt).
+  // Die Rückfrage bleibt ganz : ihre Frage IST die Nachricht.
+  const grundTeil = !grund ? "" : mitGrund ? " · " + grund : " — " + ttFor(L, "Grund steht im Antrag");
   let text;
   if (herkunft === "telefon" || herkunft === "zeiterfassung")
     text = (status === "genehmigt" ? "✅ " : "⏳ ") + ttFor(L, lbl) + " — "
@@ -250,10 +253,10 @@ export function maNachricht(a, status, { sd = null, von = "Disposition", herkunf
   else {
     const sm = antragStatusMeldung(status);
     text = sm.zeichen + " " + ttFor(L, lbl) + " — " + ttFor(L, sm.label)
-      + ((status === "rueckfrage" || status === "storniert") && grund ? " · " + grund : "");
+      + ((status === "rueckfrage" || status === "storniert") && grund ? (status === "rueckfrage" ? " · " + grund : grundTeil) : "");
   }
   if (herkunft === "zeiterfassung" && status !== "genehmigt" && status !== "eingereicht")
-    text = "↩ " + ttFor(L, lbl) + " — " + ttFor(L, "storniert") + (grund ? " · " + grund : "");
+    text = "↩ " + ttFor(L, lbl) + " — " + ttFor(L, "storniert") + grundTeil;
   // 04.11.2026 · AUD-D07-G2-008 / AUD-D06-G2-004 — l'expéditeur est une
   // fonction ou une personne, jamais l'adresse de connexion du compte (donnée
   // de compte, pas un nom) ; et le message dit QUELS jours (TT.MM.JJJJ).
@@ -320,9 +323,10 @@ export async function abwesenheitWirkung({ vorher = null, nachher = null, data =
     // de la maison), une par Antrag et par statut (id déterministe : un second
     // passage ne double rien). Best-effort : le message est déjà posé.
     if (msg && herkunft === "entscheidung" && msg.maId && msg.maId !== a.name) {
+      const glocke = maNachricht(a, nachher ? nachher.status : "storniert", { sd: data && data.stammdaten, herkunft, grund, label, schluessel, mitGrund: true });
       notificationsRepository.sende({ an: "ma:" + msg.maId, typ: "antrag_entschieden",
         prioritaet: nachher && nachher.status === "abgelehnt" ? "wichtig" : "normal",
-        id: msg.id, titel: msg.text.split(" · ")[0], text: msg.text,
+        id: msg.id, titel: glocke.text.split(" · ")[0], text: glocke.text,
         ziel: { tab: "antr" } }).catch(() => {});   // la cloche va au Mitarbeiter (ma:<id>) : son onglet « antr », pas une vue Dispo inexistante
     }
   }
