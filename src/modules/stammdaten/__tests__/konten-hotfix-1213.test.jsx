@@ -9,7 +9,7 @@
 //   ⑤ le rendu : titres et textes allemands, aucun <select>, aucun input date, chiffres calculés, feuille aux jetons
 //   ⑥ les refus du serveur en allemand (jamais le mot brut)
 // ============================================================
-import fs from "node:fs"; import { vorA3 } from "../../../__tests__/t36/_a3-1223-stamm.js";
+import fs from "node:fs"; import { MA3_STAMM } from "../../../__tests__/_ma3-nicht-gelesen-1223.js"; import { vorA3 } from "../../../__tests__/t36/_a3-1223-stamm.js";
 import path from "node:path";
 import process from "node:process";
 import crypto from "node:crypto";
@@ -40,7 +40,7 @@ describe("① la clé", () => {
 
 describe("② AUS = l'écran d'hier, à l'octet", () => {
   it("les six ajouts ramenés, StammdatenSchirm.jsx est le fichier d'avant (empreinte)", () => {
-    let s = vorA3(SCHIRM);   // 23.12 : A3-PERSONAL ramené d abord (« Reset » compris)
+    let s = SCHIRM; for (const r of MA3_STAMM) { expect(s.split(r.neu).length - 1, r.neu.slice(0, 60)).toBe(r.anzahl); s = s.split(r.neu).join(r.alt); } s = vorA3(s);   // 23.12 : A3-PERSONAL ramené d abord (« Reset » compris)
     for (const r of [...P6_MAIL_1223_STAMM_TEXT, ...MA_ANLAGE_1218_STAMM_TEXT]) { expect(s.split(r.neu).length - 1, r.neu.slice(0, 60)).toBe(1); s = s.split(r.neu).join(r.alt); }   // 18.12 : le panel MA (clé AUS) ramené d abord
     for (const r of KONTEN_HOTFIX_1213_STAMM_TEXT) { expect(s.split(r.neu).length - 1, r.neu.slice(0, 60)).toBe(r.anzahl); s = s.split(r.neu).join(r.alt); }
     // Z1 fusion (13.12) : F5b (95514f58ce) a monté StammZwilling sur le même écran (clé zwilling:modul_verhalten_1213, AUS = rien rendu) —

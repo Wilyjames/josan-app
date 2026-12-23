@@ -64,3 +64,10 @@ it("Unterkunft : ohne gelesenen Plan nie « Buchung beenden? »", async () => {
   const h = () => renderToStaticMarkup(<QueryClientProvider client={queryClient}><Panel an unterkuenfte={u} weeks={[]} heute="2026-12-23" /></QueryClientProvider>);
   expect(h()).toContain("Buchung beenden?"); leseFehlerMelden("plan:index", new Error("503")); expect(h()).toBe("");
 });
+it("Plan nicht gelesen : weder « 0 Einsätze » noch « Keine Woche vorhanden. »", async () => {
+  const { keineWocheText } = await import("../../lib/planUngelesen.js");
+  const T = await import("../../modules/v2/ansicht/tafel/tafelWelt.js"); const fn = T.tafelBild; const umfang = () => JSON.stringify(fn({ verdikte: [], kopie: false }, {}));
+  expect(keineWocheText()).toBe("Keine Woche vorhanden."); expect(umfang()).toContain("0 Einsätze dieser Woche");
+  leseFehlerMelden("plan:index", new Error("503"));
+  expect(keineWocheText()).toBe("Der Wochenplan ist gerade nicht geladen."); expect(umfang()).toContain("Einsätze dieser Woche nicht gelesen"); expect(umfang()).not.toContain("0 Einsätze");
+});
