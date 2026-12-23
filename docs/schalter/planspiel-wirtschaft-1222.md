@@ -37,8 +37,6 @@ Avec `planspiel:wenn_eins_optionen_1222` AN aussi. Code : `host/plan1222/wirtsch
 
 ## Der Weg des Geldes (compte 4, 22.12.2026, AU-4.2k)
 
-**Depuis le 23.12.2026 : seulement avec `planspiel:geldweg_1223` AN aussi (livrée AUS).**
-
 Sous l'intérieur de **Finanzen** et de **Statistik und Rechnung** : un bâtiment dessiné de six pièces, Vertrag, Geplant, Gebunden, Erbracht, Abweichung, Bilanz (`host/pied1221/wirtschaftGeldweg.js`, `host/plan1222/wirtschaft/Geldweg.jsx`). Chaque projet se tient une fois dans chaque pièce, avec son montant ou le nom de ce qui manque ; un clic ouvre sa fiche avec les six étapes.
 
 - **Gebunden** (`gebunden.js`) : loyers jusqu'à la fin du contrat et matériel loué jusqu'au jour de retour prévu, avec les collecteurs de la Statistik, seulement après ce que « Kosten & Erlöse » compte déjà. Contrat sans fin ou location sans retour : nommés. Tankgeld accordé : déjà dans les coûts, pas compté deux fois. Nachunternehmer et commandes ouvertes : l'app ne les enregistre pas, l'écran le dit.

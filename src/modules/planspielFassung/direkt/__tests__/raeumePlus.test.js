@@ -85,7 +85,6 @@ describe('der Teil', () => {
   })
   it('Schlüssel aus: kein Raum. Ohne Recht auf Beträge: kein Geldraum', async () => {
     expect(await teil.rechne(K('chefin'), { an: () => false })).toEqual({ PLUS: {} })
-    const w = await teil.rechne(K('chefin'), { an: (k) => k === 'planspiel:wirtschaft_1222' }); expect(w).toEqual({ PLUS: {} })   // die alte Clé allein zeigt die neuen Geldräume nicht
     const r = await teil.rechne(K('einsatzleiter'), { an: AN }); expect(r.PLUS.finanzen).toBeUndefined(); expect(r.PLUS.statistiker).toBeUndefined()
   }, 30000)
   it('gefallene Kosten: der Raum steht und sagt es', async () => {

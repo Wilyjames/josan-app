@@ -4,7 +4,7 @@
 import fs from "node:fs"; import path from "node:path";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }; process.env.TZ = "Europe/Berlin";
 const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), { vergangenheitSetzen } = await import("../planspiel-ville-prognose-1222/vergangenheit.mjs"), { stadtFinden } = await import("../planspiel-direkt-abnahme-1223/stadt.mjs");
-const bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223", "planspiel:plan_konzept_1222", "planspiel:innen_modell_1222", "planspiel:ville_prognose_1222", "planspiel:geldweg_1223"], dist: arg("dist") }); bank.db.parsers[1082] = (x) => x;
+const bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223", "planspiel:plan_konzept_1222", "planspiel:innen_modell_1222", "planspiel:ville_prognose_1222"], dist: arg("dist") }); bank.db.parsers[1082] = (x) => x;
 await vergangenheitSetzen(bank.db);
 const kv = async (k, v) => { const r = await bank.db.query("update public.app_state set value = $2, version = version + 1 where key = $1", [k, JSON.stringify(v)]); if (!r.affectedRows) await bank.db.query("insert into public.app_state(key, value) values ($1, $2)", [k, JSON.stringify(v)]); };
 const jetzt = new Date().toISOString();

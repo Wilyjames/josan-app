@@ -13,9 +13,6 @@ import { bauName, innenEintrag } from "./innen.js";
 
 export const WIRTSCHAFT_SCHALTER = "planspiel:wirtschaft_1222";
 export const wirtschaftAn = (an = schalterAn) => { try { return an(WIRTSCHAFT_SCHALTER) === true; } catch { return false; } };
-/** « Weg des Geldes » et « Geplant und erreicht » : une clé à eux (23.12.2026), livrée AUS ; ils demandent aussi celle de la Wirtschaft. */
-export const GELDWEG_SCHALTER = "planspiel:geldweg_1223";
-export const geldwegAn = (an = schalterAn) => { try { return wirtschaftAn(an) && an(GELDWEG_SCHALTER) === true; } catch { return false; } };
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
