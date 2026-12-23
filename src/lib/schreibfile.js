@@ -138,7 +138,7 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
     // repos de 400 ms (banc ⑨ du 05.09) : la garde ne la précipite pas.
     wartend.delete(k);
     const vol = (async () => {
-      try { await schreiben(k, wert); }
+      try { await (belegen ? mitFunkloch(k, wert, schreiben, { sagen: (e) => { try { if (aufFehler) aufFehler(e, k, wert); } catch { /* la voix ne casse rien */ } } }) : schreiben(k, wert)); }   // K11 23.12 : seule la file du plan passe `belegen` ; clé AUS = l'appel d'hier
       catch (e) { if (aufFehler) { try { aufFehler(e, k, wert); } catch { /* la voix ne casse rien */ } } }
     })();
     laeuft.set(k, vol); imFlug.set(k, wert);
@@ -188,3 +188,4 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
     offenerWert(schluessel) { return wartend.get(String(schluessel)); },
   };
 }
+import { mitFunkloch } from "./planFunkloch.js";   // import en bas : les lignes du haut sont citées par numéro

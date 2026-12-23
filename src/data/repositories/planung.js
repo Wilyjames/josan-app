@@ -945,7 +945,7 @@ const _planungRepositoryRoh = {
     // l'intérieur, le second essai partirait de la version que le PREMIER
     // essai vient de lire — et tout ce que le collègue avait enregistré entre
     // les deux passerait pour une saisie à moi, donc serait défait.
-    const basis = planBasis(tag);
+    const basis = gehalteneBasis(tag) || planBasis(tag);   // K11 23.12 : après une coupure, la base du moment de la saisie (planFunkloch.js)
     // SANS BASE DE CONFIANCE, PAS DE FUSION. n°428 : une page périmée ne
     // réécrit pas sans condition — et la condition, c'est la base.
     if (!basis && !ausServer) {   // K4-DUPLIKAT : avec `ausServer`, la condition EST la relecture
@@ -2283,3 +2283,4 @@ import { wochenplanGleichzeitigAn } from "../../lib/wochenplanGleichzeitig.js"; 
 const _r7Rejeu = new Set();
 aufRejeu((key) => { const k = String(key || ""); if (k.startsWith("plan:week:") && wochenplanGleichzeitigAn()) _r7Rejeu.add(k.slice("plan:week:".length)); });
 planGeschriebenAbonnieren((tag) => { if (!_r7Rejeu.delete(tag)) return; setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); });
+import { gehalteneBasis, planFunklochAnschliessen } from "../../lib/planFunkloch.js"; planFunklochAnschliessen({ basis: planBasis, konto: () => kontoAktuell() });   // K11 23.12 · fix:plan_funkloch_1223
