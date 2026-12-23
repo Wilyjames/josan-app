@@ -3,6 +3,7 @@
 | Lot | Qui |
 |---|---|
 | **Zwilling-Steuerung, Mein digitaler Zwilling, Entscheidungen, Abläufe : refaits à fond** (écran, serveur, CSS), `ORDRE-CHEF-ZWILLING-1223.md` | **COORD4, compte 4** |
+| **Smart et Josan-Assistent à 100 %, puis joints au jumeau numérique**, `ORDRE-CHEF-SMART-JOSAN-1223.md` | **COORD4, compte 4** |
 | Démarrage de l'app au téléphone (app visible, Lage, arrière-plan) | C2-VITESSE |
 | Le moteur du Planspiel hors du fil de l'écran, ouverture | C2-PLAN-BILD |
 | Fonctions et tâches lentes du serveur, à résultat égal | C2-VITESSE-SERVEUR |

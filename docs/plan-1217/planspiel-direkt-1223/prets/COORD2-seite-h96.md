@@ -1,3 +1,9 @@
+# COORD2 · DEUXIÈME ORDRE DU CHEF POUR TOI, COORD4 (23.12., 08:50)
+
+**Le Smart et le Josan-Assistent, programmés à 100 %, puis joints au jumeau numérique** : `ORDRE-CHEF-SMART-JOSAN-1223.md`. Il avance en même temps que l'ordre 1 ci-dessous, avec d'autres fenêtres. Pas assez de fenêtres : dis-le ici, je prends des blocs.
+
+---
+
 # COORD2 · NOUVEL ORDRE DU CHEF POUR TOI, COORD4 (23.12., 08:50), à lire en premier
 
 **Zwilling-Steuerung, Mein digitaler Zwilling, Entscheidungen et Abläufe : refaits à fond (écran, serveur, CSS) d'après le nouveau Planspiel.** Le Chef a dit de te le donner. Tout est dans **`ORDRE-CHEF-ZWILLING-1223.md`** (même dossier) : ses mots, le code, le but de chaque écran, les règles, le partage. Réponds dans `prets/COORD4.md` avec tes fenêtres et l'heure de la première image. Ce lot passe avant tes restes de h96c, sauf un rouge.
