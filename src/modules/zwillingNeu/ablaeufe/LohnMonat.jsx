@@ -10,6 +10,7 @@ import { Zn, ZnKnopf, ZnStand } from "../kern/Karten.jsx";
 import { zeigen } from "../kern/zeigen.js";
 import { lohnSegmentMerken } from "../../lohn/lohnSegmentMerken.js";
 import { lohnMonatWuenschen } from "../../lohn/monatWunsch1223.js";
+import LohnTeil from "../entscheidung/lohn/LohnTeil.jsx";
 import "./ablaeufe.css";
 import "./lohnMonat.css";
 
@@ -53,10 +54,11 @@ export function LohnKarte({ z, onOeffnen }) {
 }
 
 /** Le détail seul, hors de l'écran « Abläufe » : son cadre et son style. */
-export const LohnBlatt = (p) => <div className="abn-rahmen"><Zn className="zn abn" aria-label={tt("Lohn-Monat")} data-anker="zn.lohn-blatt"><LohnDetail {...p} zurueck="Zurück" oeffneSchirm={schirmOeffnen} darfSehen={(v) => (ansichtenVon(p.profil) || []).includes(v)} /></Zn></div>;
+const zumFall = (z) => { if (z.view === "lohnauto") { if (z.tab) lohnSegmentMerken(z.tab); if (z.monat) lohnMonatWuenschen(z.monat); } schirmOeffnen(z.view); if (z.anker) zeigen([], { stelle: z.anker }); };
+export const LohnBlatt = (p) => <div className="abn-rahmen"><Zn className="zn abn" aria-label={tt("Lohn-Monat")} data-anker="zn.lohn-blatt"><LohnDetail {...p} entscheidungen={<LohnTeil profil={p.profil} onZiel={zumFall} />} zurueck="Zurück" oeffneSchirm={schirmOeffnen} darfSehen={(v) => (ansichtenVon(p.profil) || []).includes(v)} /></Zn></div>;
 
 /** @param oeffneSchirm(vue) la porte de navigation de l'app ; `darfSehen(vue)` : l'écran est-il dans le menu de cette personne ? */
-export function LohnDetail({ z, zurueck, onZurueck, oeffneSchirm, darfSehen }) {
+export function LohnDetail({ z, zurueck, onZurueck, oeffneSchirm, darfSehen, entscheidungen = null }) {
   const k = z.kette;
   if (!k) return null;
   const hin = (g) => { if (g.lohnSeg) { lohnSegmentMerken(g.lohnSeg); lohnMonatWuenschen(k.monat); } oeffneSchirm(g.view); if (g.anker) zeigen([], { stelle: g.anker }); };
@@ -65,6 +67,7 @@ export function LohnDetail({ z, zurueck, onZurueck, oeffneSchirm, darfSehen }) {
     <ZnKnopf data-art="text" data-geste="abn-zurueck" onClick={onZurueck}>‹ {tt(zurueck)}</ZnKnopf>
     <div><h2>{k.name}</h2><p className="abn-klein">{k.geschlossen ? tt("Der Monat ist abgeschlossen") : `${tt("Gehalt am")} ${k.bis.split("-").reverse().join(".")}`} · {tt("Stand von")} {uhr(z.am)} {tt("Uhr")}{z.laedt ? `, ${tt("wird aktualisiert …")}` : z.fehler ? `, ${tt("nicht aktualisiert")}` : ""}</p></div>
     <span className="abn-weg" role="img" aria-label={`${k.schritte.filter((s) => s.stand === "fertig").length} ${tt("von")} ${k.schritte.length} ${tt("Schritten fertig")}`}>{k.schritte.map((s) => <i key={s.id} data-s={s.stand === "fertig" ? "fertig" : s.stand === "offen" || s.stand === "haengt" ? "jetzt" : "offen"} />)}</span>
+    {entscheidungen}
     <ol className="abn-schritte abn-kasten" data-anker="abn.lohn">
       {k.schritte.map((s, i) => <li key={s.id} className="abn-schritt" data-schritt={s.id} data-s={s.stand === "fertig" ? "fertig" : s.id === erster ? "jetzt" : "offen"}>
         <span className="abn-nr" aria-hidden="true">{s.stand === "fertig" ? "✓" : i + 1}</span>

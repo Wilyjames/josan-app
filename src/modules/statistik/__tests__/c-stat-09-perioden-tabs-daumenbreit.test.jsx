@@ -10,12 +10,13 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { chromium } from "playwright";
+import { chromium } from "playwright"; import { existsSync } from "node:fs";
 import { css } from "../../../styles.js";
 import { PeriodSwitch } from "../components/StatistikBereich.jsx";
 
 let browser;
-beforeAll(async () => { browser = await chromium.launch({ args: ["--no-sandbox"] }); }, 120000);
+const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));   // 23.12 : le Chromium de la machine d'abord
+beforeAll(async () => { browser = await chromium.launch({ args: ["--no-sandbox"], ...(PFAD ? { executablePath: PFAD } : {}) }); }, 120000);
 afterAll(async () => { if (browser) await browser.close(); });
 const markup = renderToStaticMarkup(<div className="shell"><div className="content"><div className="main"><div className="kf-lt stk">
   <PeriodSwitch periode="monat" setPeriode={() => {}} anker={new Date("2026-11-11T10:00:00Z")} setAnker={() => {}} /></div></div></div></div>);

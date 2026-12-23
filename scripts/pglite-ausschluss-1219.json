@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1819,
+ "anzahl": 1821,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -372,6 +372,7 @@
   "src/__tests__/g20-1112/g20-zweite-meldung-server-pglite.test.js",
   "src/__tests__/gf-projekte/gf03-pj02-server-pglite.test.js",
   "src/__tests__/gf38/gf38-leitlinien-rls-pglite.test.js",
+  "src/__tests__/glocke-datum-deutsch-pglite.test.js",
   "src/__tests__/glocke-droits/a1-glocke-legitime-aufrufer-pglite.test.js",
   "src/__tests__/glocke-droits/a1-glocke-ma-an-kollegen-pglite.test.js",
   "src/__tests__/glocke-droits/a6-glocke-zurueckziehen-aufraeumer-pglite.test.js",
@@ -1094,6 +1095,7 @@
   "src/__tests__/srv2-schnell2-1223/kenntnis-genommen.test.js",
   "src/__tests__/srv2-schnell2-1223/oeffnung-buendel.test.js",
   "src/__tests__/srv2-schnell2-1223/planbar-medizin.test.js",
+  "src/__tests__/srv2-schnell2-1223/schutz-behalten.test.js",
   "src/__tests__/srv2-schnell2-1223/verlauf-gezielt.test.js",
   "src/__tests__/srv3-grund-1223/dok-ablauf-schnell-pglite.test.js",
   "src/__tests__/srv3-grund-1223/sicherung-kv-pglite.test.js",

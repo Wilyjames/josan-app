@@ -137,6 +137,6 @@ export function StammLage({ sd, weeks = [], vw, qualis = null, kontaktLesbar = f
     return stammLage({ befundZeilen: befund.zeilen, mitarbeiter: sd.mitarbeiter || [], ohneAdresse: new Set([...new Set(schichten.filter((s) => s.datum >= heute).map((s) => clean(s.baustelle)))].filter((b) => b && b !== "—" && adressStatus(baustellenAdresseFelder(sd, b)) === "fehlt")), schichten, heute, uhrzeit: uhrBerlin(), kontaktLesbar });
   }, [an, sd, weeks, vw, qualis, kontaktLesbar]);
   if (!lage) return null;
-  return <div style={{ order: -15 }}><LageZuerst lage={lage} anker="stammdaten.lage" knopf={geste({ drole, stammDarf: kontaktLesbar })}
-    verweis={lage.verweis && ansichtenVon(drole).includes(lage.verweis.view) ? <button type="button" className="linkbtn no-print" data-anker="lage-verweis" onClick={() => zuSchirm(lage.verweis.view, "")}>{lage.verweis.text}</button> : null} /></div>;   // nach der Sprungleiste (-20), vor den Mitarbeitern (-10)
+  return <LageZuerst lage={lage} anker="stammdaten.lage" knopf={geste({ drole, stammDarf: kontaktLesbar })}
+    verweis={lage.verweis && ansichtenVon(drole).includes(lage.verweis.view) ? <button type="button" className="linkbtn no-print" data-anker="lage-verweis" onClick={() => zuSchirm(lage.verweis.view, "")}>{lage.verweis.text}</button> : null} />;
 }

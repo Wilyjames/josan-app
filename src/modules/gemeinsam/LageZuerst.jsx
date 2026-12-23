@@ -1,7 +1,7 @@
 // A3-PERSONAL · 23.12.2026 — INFO-STANDARD : die Lage in einem Satz, dann höchstens fünf Ursachen, die dringendste zuerst.
 // Gleiche Form und Klassen wie durchfuehrung/components/LageZuerst.jsx (A2). `knopf(fall, erster)` zeichnet DIE Geste.
 import { tt } from "../../i18n.js";
-import { secIkone } from "./SecIkone.jsx";
+import GanzUnten from "./GanzUnten.jsx";   // Chef, 23.12, 23:05 : die Karte einer Klappe liegt ganz unten auf der Seite, zu
 
 const GRUPPE = { jetzt: "Passiert gerade", heute: "Heute noch zu retten", woche: "Diese Woche", spaeter: "Später" };
 const HOECHSTENS = 5;
@@ -26,13 +26,10 @@ export default function LageZuerst({ lage, knopf, anker = "lage-zuerst", verweis
   const vorn = lage.faelle.slice(0, HOECHSTENS), mehr = lage.faelle.slice(HOECHSTENS);
   const reihe = (l, ab) => l.map((f, i) => <Fall key={f.id} f={f} erster={ab + i === 0} knopf={knopf} kopf={i === 0 || l[i - 1].gruppe !== f.gruppe} />);
   return (
-    <section className="sec" data-anker={anker}>
-      <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span><span className="sec-t">{tt("WAS JETZT ZÄHLT")}</span></div>
-      <div className="sec-b">
+    <GanzUnten anker={anker} satz={lage.satz}>
         <p data-testid="lage-satz"><b>{lage.satz}</b></p>
         {reihe(vorn, 0)}
         {mehr.length > 0 && <details data-anker="lage-mehr"><summary>{tt("Weitere")} ({mehr.length})</summary>{reihe(mehr, HOECHSTENS)}</details>}
         {verweis}
-      </div>
-    </section>);
+    </GanzUnten>);
 }

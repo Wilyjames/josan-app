@@ -24,7 +24,8 @@ const FELDER = `
   <input class="ja-inp" data-f=".ja-inp"><input class="kat-suche" data-f=".kat-suche">`;
 
 let browser;
-beforeAll(async () => { browser = await chromium.launch(); }, 60000);
+const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));   // 23.12 : le Chromium de la machine d'abord
+beforeAll(async () => { browser = await chromium.launch(PFAD ? { executablePath: PFAD } : {}); }, 60000);
 afterAll(async () => { if (browser) await browser.close(); });
 
 async function groessen(b) {
