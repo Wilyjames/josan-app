@@ -1,0 +1,6 @@
+// C4-ABNAHME-3 · 23.12.2026 — clé éteinte : les écrans du Zwilling disent-ils la même chose que la base ?   node …/zwilling-gleich.mjs <base/bild.json> <neu/bild.json>
+import fs from "node:fs"; const [A, B] = process.argv.slice(2).map((f) => new Map(JSON.parse(fs.readFileSync(f, "utf8")).map((z) => [`${z.d} · ${z.name} · ${z.w}`, z]))); let rot = 0;
+const w = (t) => String(t).replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, "<Uhr>").replace(/\b\d+(,\d)? (Std|Min|Sek)\./g, "<Dauer>").split(" ");
+for (const [k, a] of A) { const b = B.get(k); if (!b) { console.log(`FEHLT ${k}`); rot += 1; continue; } const x = w(a.text), y = w(b.text), zahl = (l) => l.reduce((m, q) => m.set(q, (m.get(q) || 0) + 1), new Map()), p = zahl(x), q = zahl(y), weg = [...p].filter(([s, n]) => (q.get(s) || 0) < n).map(([s]) => s), neu = [...q].filter(([s, n]) => (p.get(s) || 0) < n).map(([s]) => s), gl = !weg.length && !neu.length && a.pfad === b.pfad; if (!gl) rot += 1;
+  console.log(`${gl ? "gleich" : "ANDERS"} ${k} · hoch ${a.hoch} → ${b.hoch} · Aufrufe ${a.rufe} → ${b.rufe}${gl ? "" : ` · weg: ${weg.slice(0, 30).join(" ")} · neu: ${neu.slice(0, 30).join(" ")}`}`); }
+console.log(`${A.size} Ansichten, ${rot} anders`); process.exit(rot ? 1 : 0);
