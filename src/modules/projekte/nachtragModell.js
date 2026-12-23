@@ -316,7 +316,7 @@ export function modellMonate(lose, { param = {}, heute = "" } = {}) {
     const naechster = tagNr(edate(P.beginn, m + 1)), von = tagNr(edate(P.beginn, m));
     const jeLos = lose.map((x) => {
       // D14 : budget connu à la fin du mois = LV + NT genehmigt jusque-là (date inconnue : compté depuis toujours).
-      const budgetCt = x.kpi.lvNettoCt + x.register.filter((r) => r.status === MODELL_STATUS.GENEHMIGT && (tagNr(r.genehmigtAm) === null || tagNr(r.genehmigtAm) < naechster))
+      const budgetCt = (budgetBestelltAn() && x.kpi.budgetDbCt !== null ? x.kpi.budgetDbCt : x.kpi.lvNettoCt) + x.register.filter((r) => r.status === MODELL_STATUS.GENEHMIGT && (tagNr(r.genehmigtAm) === null || tagNr(r.genehmigtAm) < naechster))
         .reduce((s, r) => s + r.betragGenehmigtCt, 0);
       const bez = x.ln.filter((l) => l.status === LN_STATUS.BEZAHLT && tagNr(l.bezahltAm) !== null);
       // revue M3 (M1) : comme le classeur (§2.9), factures brutes payées ÷ (1 + MwSt), au mois du paiement.

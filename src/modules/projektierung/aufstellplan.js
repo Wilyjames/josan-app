@@ -24,6 +24,7 @@
 // ============================================================
 import { kmZahl } from "./regeln.js";
 import { STANDARD_PROFIL, profilVon } from "./systeme.js";
+import { zentraleKmFuer } from "./zentraleKm.js";
 
 const istZahl = (x) => typeof x === "number" && Number.isFinite(x);
 const zahlVon = (feld) => (feld && istZahl(feld.wert) ? feld.wert : null);
@@ -240,7 +241,7 @@ export function blattAufstellplan(blatt, angaben = {}, kontext = {}) {
       return { geraet: x.kennung, nr: x.nr, entfernungM: d, status };
     });
     // Un relais par appareil hors portée directe : le km du relais ne se devine pas.
-    funk = { reichweiteM: reichweite, repeaterFaktor: faktor, strecken, repeater: strecken.filter((x) => x.status === "repeater").length, weitesteM: Math.max(0, ...strecken.map((x) => x.entfernungM || 0)) };
+    funk = { reichweiteM: reichweite, repeaterFaktor: faktor, strecken, repeater: strecken.filter((x) => x.status === "repeater").length, weitesteM: strecken.some((x) => x.entfernungM == null) ? null : Math.max(0, ...strecken.map((x) => x.entfernungM)) };   // 23.12. : une distance inconnue ne fait pas « 0 m »
   }
 
   // ── Nombre d'appareils contre le profil ──
@@ -279,7 +280,7 @@ export function aufstellplan(modell, plan, aufbau, kontext = {}) {
   const opt = kontext.optionen && typeof kontext.optionen === "object" ? kontext.optionen : {};
   const liste = ((plan && plan.blaetter) || []).map((b, i) => ({ b, nr: i + 1 })).filter(({ b }) => b && b.blattArt === "warnsystem");
   const blaetter = liste.map(({ b, nr }) => {
-    const je = { zentraleKm: opt.zentraleKm, ...a, ...((a.blaetter && a.blaetter[nr]) || {}) };
+    const je = { zentraleKm: b.zentraleKm ?? zentraleKmFuer(opt, nr - 1).km, ...a, ...((a.blaetter && a.blaetter[nr]) || {}) };
     return blattAufstellplan(b, je, { haus: kontext.haus, nr });
   });
   const hinweise = blaetter.flatMap((x) => x.hinweise);

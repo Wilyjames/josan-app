@@ -159,10 +159,12 @@ export function annaeherungWeg(gleis, r, plan) {
 
   // La majoration : son montant vient du plan (regeln.js l'expose), sa condition des réglages.
   const mehr = r.as.zuschlagM ?? 0;
-  const grund = w.maschineneigeneWarnanlage ? "maschineneigene Warnanlage: eingeschaltet"
+  // Les 150 m posées d'office (Arbeitsgleis, mesure 4) ont leur propre motif : regeln.js le dit (r.verlaengerungGrund).
+  const grund = mehr > 0 && r.verlaengerungGrund === "handschalter_agl" ? "TWS mit Handschalter im nicht gesperrten Arbeitsgleis (Maßnahme 4): der Zuschlag gilt von selbst"
+    : w.maschineneigeneWarnanlage ? "maschineneigene Warnanlage: eingeschaltet"
     : w.handschalterVerlaengerung && r.einschaltung === "handschalter" ? "Verlängerung bei Handschalter: eingeschaltet, und das Signal wird von Hand eingeschaltet"
       : `kein Zuschlag: maschineneigene Warnanlage ${w.maschineneigeneWarnanlage ? "ein" : "aus"}, Verlängerung bei Handschalter ${w.handschalterVerlaengerung ? "ein, aber keine Einschaltung von Hand" : "aus"}`;
-  schritte.push(schritt("Zuschlag nach Fußnote 2", "Annäherungsstrecke = Grundwert + Zuschlag", `${zahlText(basis.meter)} + ${zahlText(mehr)}`, basis.meter + mehr, "m", PARAMETER.maschinenWarnanlageM.quelle, { bedingung: grund, block: "rundung" }));
+  schritte.push(schritt("Zuschlag nach Fußnote 2", "Annäherungsstrecke = Grundwert + Zuschlag", `${zahlText(basis.meter)} + ${zahlText(mehr)}`, basis.meter + mehr, "m", mehr > 0 && r.verlaengerungGrund === "handschalter_agl" ? PARAMETER.handschalterVerlaengerung.quelle : PARAMETER.maschinenWarnanlageM.quelle, { bedingung: grund, block: "rundung" }));
   return { formelTitel, anmerkung, roh: roh == null ? null : { wert: roh, einheit: "m" }, eingaben, schritte, ergebnis: basis.meter + mehr, einheit: "m" };
 }
 
@@ -249,8 +251,19 @@ export function warngeberWeg(plan, blatt = null) {
   const wg = laenge != null ? warngeberAnzahl(laenge, abstand) : { fehler: "laenge_fehlt" };
   if (wg.fehler) {
     const je = STANDARD.warngeberJeRichtung;
-    return { formelTitel: "Warngeber = Vorgabe des Hauses je Richtung × 2", roh: null, eingaben, vorgabe: true, ergebnis: 2 * je, einheit: "Stück", schritte: [
+    return { formelTitel: "Warngeber = Vorgabe des Hauses je Richtung × 2", roh: null, eingaben, vorgabe: true, laengeFehlt: true, ergebnis: 2 * je, einheit: "Stück", schritte: [
       schritt("Warngeber insgesamt", "ohne Länge: Vorgabe des Hauses, je Richtung × 2", `${je} × 2`, 2 * je, "Stück", PARAMETER.warngeberJeRichtungMin.quelle, { bedingung: "Länge der Arbeitsstelle fehlt: nicht gerechnet" })] };
+  }
+  // Règle de pose (« aufstellregel ») : ⌈Länge ÷ Abstand⌉ + 1, puis la paire supérieure — la même que le plan (regeln.js, warngeberAnzahl).
+  if (werte0.warngeberZaehlung === "aufstellregel") {
+    const wa = warngeberAnzahl(laenge, abstand, "aufstellregel");
+    const q = PARAMETER.warngeberZaehlung.quelle;
+    return { formelTitel: "Warngeber = Länge der Arbeitsstelle ÷ Abstand der Warngeber + 1", roh: { wert: laenge / abstand, einheit: "Stück" }, eingaben, ergebnis: wa.gesamt, einheit: "Stück", schritte: [
+      schritt("Länge durch Abstand teilen", "Länge ÷ Abstand", `${zahlText(laenge)} ÷ ${zahlText(abstand)}`, laenge / abstand, "Stück", q),
+      schritt("Warngeber der Kette", "aufgerundet + 1, mindestens 2", zahlText(laenge / abstand), wa.nachAufstellregel, "Stück", q, { rundung: "auf", zeichen: "→", block: "rundung" }),
+      schritt("Warngeber je Richtung", "Anzahl ÷ 2, aufgerundet", `${zahlText(wa.nachAufstellregel)} ÷ 2`, wa.jeRichtung, "Stück", q, { rundung: "auf", zeichen: "→", block: "rundung" }),
+      schritt("Warngeber insgesamt", "je Richtung × 2", `${zahlText(wa.jeRichtung)} × 2`, wa.gesamt, "Stück", q, { block: "rundung" }),
+    ] };
   }
   const voll = Math.max(2, Math.floor(laenge / abstand + 1e-9)); // seule valeur que warngeberAnzahl n'expose pas
   return { formelTitel: "Warngeber = Länge der Arbeitsstelle ÷ Abstand der Warngeber", roh: { wert: laenge / abstand, einheit: "Stück" },
@@ -347,7 +360,7 @@ export function rechenweg(modell, plan, eigene, mehr = {}) {
     }
     if (b.warngeber) {
       const weg = warngeberWeg(plan, b);
-      if (weg.vorgabe && !hinweise.some((h) => h.code === "rechenweg_warngeber_vorgabe")) hinweise.push({ code: "rechenweg_warngeber_vorgabe" });
+      if (weg.laengeFehlt && !hinweise.some((h) => h.code === "rechenweg_warngeber_vorgabe")) hinweise.push({ code: "rechenweg_warngeber_vorgabe" });
       fertig({ id: `blatt:${i}:warngeber`, art: "warngeber", blatt: i, titel: `Blatt ${i + 1} · Warngeber`, ...weg }, b.warngeber.gesamt);
     }
   });

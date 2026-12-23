@@ -137,7 +137,7 @@ describe("③ le PDF, relu par pdf.js", () => {
   }, 30000);
 
   it("un signe que la police ne connaît pas ne fait pas échouer la feuille", () => {
-    expect(druckbar("A → B ≥ 3 „x“ – ü")).toBe("A -> B ? 3 „x“ – ü");
+    expect(druckbar("A → B ≥ 3 „x“ – ü")).toBe("A -> B >= 3 „x“ – ü");
   });
 });
 
