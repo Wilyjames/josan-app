@@ -9,7 +9,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const welt = vi.hoisted(() => ({ rufe: [], daten: {} }));
-vi.mock("react", async (orig) => ({ ...(await orig()), useMemo: (f) => f() }));
+vi.mock("react", async (orig) => ({ ...(await orig()), useMemo: (f) => f(), useState: (v) => [v, () => {}], useEffect: () => {} }));   // Z4 23.12 : useSpaeter (clé AUS = useMemo) a aussi un état et un effet
 vi.mock("@tanstack/react-query", async (orig) => ({
   ...(await orig()),
   useQuery: (o) => { welt.rufe.push({ key: o.queryKey.join("/"), enabled: o.enabled }); return { data: o.enabled === false ? undefined : welt.daten[o.queryKey.join("/")] }; },

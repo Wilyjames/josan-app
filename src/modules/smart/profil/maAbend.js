@@ -10,8 +10,8 @@ import { naechsteSchichtenVon } from "../../../lib/homonymRestMaId.js";
 import { dayDate, isoDay, berlinTag } from "../../../lib/dates.js";
 import { bestaetigungsTorLesen } from "../../../lib/woche.js";
 import { wochenStatus } from "../../bestaetigung/logic.js";
-import { berlinStunde, ABEND_AB } from "./tag.js";
-import { plusTage } from "./rechner.js";
+import { berlinStunde, ABEND_AB } from "./tagWorte.js";
+import { plusTage } from "./tagWorte.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 

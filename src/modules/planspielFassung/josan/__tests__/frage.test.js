@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest'
 import { frageLesen, tagAus, andereWoche, finde, imSatz, flach } from '../frage.js'
 
 describe('la phrase', () => {
-  it('« Was brennt heute? »', () => { for (const t of ['Was brennt heute?', 'was brennt', 'Wo brennt es gerade?', 'Was ist heute dringend?']) expect([t, frageLesen(t)]).toEqual([t, { art: 'brennt' }]) })
+  it('« Was brennt heute? »', () => { for (const t of ['Was brennt heute?', 'was brennt', 'Wo brennt es gerade?', 'Was ist heute dringend?', 'Was blockiert uns?', 'Was blockiert uns heute?', 'Was hält uns gerade auf?', 'Woran hängt es?']) expect([t, frageLesen(t)]).toEqual([t, { art: 'brennt' }]); expect(frageLesen('Was blockiert die Rechnung?')).toBe(null); expect(frageLesen('Was blockiert den Monatsabschluss?')).toBe(null) })
   it('« Wer kann einspringen? »', () => { for (const t of ['Wer kann einspringen?', 'Wer kann am Freitag in Musterstadt einspringen?', 'Wer springt ein?', 'Gibt es Ersatz?']) expect([t, (frageLesen(t) || {}).art]).toEqual([t, 'einspringen']) })
   it('« Wer kann … übernehmen? » : un poste, un lieu ou un jour doit être dit', () => {
     expect(frageLesen('Wer kann am 23.12.2026 die 325 BÜP in Testdorf BÜ übernehmen?')).toMatchObject({ art: 'einspringen', nurOffen: true })
