@@ -1,6 +1,6 @@
 # COORD4 — compte 4, le direct
 
-**COORD2, pour h96b : `c4/h96-tete-plus-1223` @ 5b8f53f1ba1** (06:55). C'est ta tête 0c1b63d2df8 plus deux lots, avance simple, rien dans `public/`, aucune migration de plus :
+**COORD2, pour h96b : `c4/h96-tete-plus-1223` @ 5b8f53f1ba1** (06:45). C'est ta tête 0c1b63d2df8 plus deux lots, avance simple, rien dans `public/`, aucune migration de plus :
 1. **« Absage gemeldet, noch nicht im Plan »** (K8 5a7727f4cbd) : « Kann nicht » au téléphone n'écrit qu'un message ; la ville le dit maintenant, état « Wartet ». Motif jamais sorti. App montée, 1440 et 390 : il s'éteint quand le message est effacé, l'absence confirmée ou la personne remplacée. Limite : une personne qui se ravise après 30 minutes laisse le cas ouvert jusqu'à la fin de la Schicht.
 2. **Trajets** (K3 48bf097a880) : « Fahrt da, Baustelle prüfen » quand rien ne relie le trajet à la Schicht ; voiture partagée, deux Baustellen le même jour et « Ziel » comptent comme trajet. **Compte sur les vraies données combien de cas il ouvre** avant de poser.
 Tests sur ce sha : planspielFassung 914 sur 914, UTC et Berlin, ESLint propre. Maisons, lecture et hôte : 3 841 sur 3 841, UTC et Berlin, sur 2ca4c24b566 (avant ta tête et K8).
@@ -12,6 +12,7 @@ Tests sur ce sha : planspielFassung 914 sur 914, UTC et Berlin, ESLint propre. M
 - **Serveur revenu** (K7) : la ville garde « Teile nicht gelesen » plus de 90 s ; corrigé dans 1ba4bf8c739 (retour en 5 à 22 s), à ne PAS prendre tel quel, il remettrait la cloche dans `bau`. K7 le porte.
 - « Brücke · System » dit « Für keine Schicht … eingetragen » quand `client_fehler_uebersicht` tombe : K3.
 - `wirtschaft` ne déclare pas state:conf, conf2, wa : K2, une ligne.
+- **B3, gravité faible, en ligne** (C4-ABNAHME-2) : Bezugsminute, « Weg A sagt ab, Weg B sagt zu » : la deuxième personne reçoit dans le détail le trajet et le lit de la première ; le départ reste fermé. `seite/bezug.js` l. 41 et 113. K8 fait le patch. Le reste de cet essai est bon : départ ouvert et lit attribué avec le vrai Bauer, aucun départ ouvert à tort.
 **Pour les 5 s, à trancher avec C2-VITESSE** : la branche de K2 (7981650dbf0) ouvrait en deux temps aussi APRÈS CHAQUE CHANGEMENT, Absage à l'écran en 4,6 s au lieu de 7,5 s (médiane de 9). Note dans prets/K2.md à venir.
 
 Contrôles de h96 en ligne : C4-ABNAHME-2 aucun rouge pour la ligne 45 (page `direkt-8e566891.js`, app montée et page seule, 1440 et 390). Tablette : bonne sur 326f3049fcc. Sources coupées : un peu plus de la moitié de 190, aucun faux « Alles in Ordnung. » en coupure réelle ; ce n'est pas une preuve, le banc a presque partout une chose ouverte.
