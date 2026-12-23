@@ -157,6 +157,7 @@ let letzte = null
 export const teil = {
   name: 'bew', braucht: ['D1', 'KENN', 'IQ', 'AS'], liefert: ['Z_bew'],
   tabellen: ['plan_wochen', 'schichten', 'schicht_zeilen', 'app_state', 'kv_zeilen', 'unterkunft_kv_eintraege', 'uhr'],
+  schluessel: ['state:unterkunft_entscheidung_regeln'],   // tout le reste vient d'AS, D1 et IQ
   async rechne(K) {
     const [{ rechnen }, { weltLesen }, { berlinTeile }, { kandidatPruefen, ENTSCHEIDUNG_PARAMETER_STANDARD: standard }, { sGet }, { fakten }, { aktionenNachspielen }, { gesamtPruefen }] = await Promise.all([import('../../../planspiel1215/host/plan1222/simkern/index.js'), import('../../../planspiel1215/host/plan1222/simkern/lesen.js'), import('../../../v2/kern/zeit.js'), import('../../../unterkunft/entscheidung.js'), import('../../../../lib/storage.js'),
       import('../../../planspiel1215/host/plan1222/simkern/ereignisse.js'), import('../../../planspiel1215/host/plan1222/simkern/nachspielen.js'), import('../../../v2/szenario/gesamt.js')])

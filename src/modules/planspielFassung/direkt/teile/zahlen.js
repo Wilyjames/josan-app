@@ -7,6 +7,7 @@ const BELEGT = new Set(['akzeptiert', 'unterschrieben', 'abgeleitet'])   // ange
 export const teil = {
   name: 'zahlen', braucht: ['Q', 'AS'], liefert: ['ZAHLEN'],
   tabellen: ['plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'app_state', 'kv_zeilen', 'projekte'],
+  schluessel: ['state:rechnreg'],   // tout le reste vient de Q et d'AS
   async rechne(K) {
     const [W, IX, EI, WL, EF, LO] = await Promise.all([import('../../../../lib/woche.js'), import('../../../planspiel1215/host/plan1222/simkern/index.js'),
       import('../../../planspiel1215/host/plan1222/simkern/eingang.js'), import('../../../planspiel1215/host/innenFinanzenLesen1220.js'), import('../../../../lib/einFenster1222.js'), import('../../../../lib/lohn.js')]), { betraegeSicht } = await import('../../../planspiel1215/host/wirtschaftGeld1222.js')
