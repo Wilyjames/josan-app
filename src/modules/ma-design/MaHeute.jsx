@@ -379,7 +379,7 @@ export function AllesZurSchichtKarte({ ms, zu = null, chatUngelesen = 0, ueberga
 }
 
 export function WocheKarte({ tage = [], kw = "", frei = false, onTag = null, onPlan = null }) {
-  const n = tage.reduce((s, t) => s + t.schichten.length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable
+  const n = tage.reduce((s, t) => s + t.schichten.filter((x) => x.zaehlt !== false).length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable
   // « BS-014 · Nordring · Gleis 3 » → « 014 » : le code vit dans le premier segment (palette : 014 / 021 / 040).
   const kurz = (b) => { const kopf = String(b || "").split(" · ")[0]; const m = /(\d{3})\D*$/.exec(kopf); return m ? m[1] : (kopf || "—"); };
   return (

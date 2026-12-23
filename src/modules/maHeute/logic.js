@@ -1,6 +1,7 @@
 // ============================================================
 //  07.11.2026 · LAUF 4 · fenêtre MA — la logique pure du câblage MA (maquette v22).
 // ============================================================
+import { zaehltImKopf } from "../maDesign2/plan/vorbei.js";   // MA-1 23.12 : Heute et Plan comptent la semaine pareil
 import { weekIndexForDate, weekEinsaetze, sakraOf } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js"; import { zeitBerlinMaAn, berlinLokalMittag, schichtTagBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { gleicherName, clean } from "../../lib/format.js";
@@ -123,7 +124,7 @@ export function wocheMoSo(data, name, jetzt = new Date(), maId = "") {
     const iso = isoDay(d);
     const drin = week ? eins.filter((e) => { if (berlin) return schichtTagBerlin(week.monday, e.tag) === iso; const x = dayDate(week.monday, e.tag); return x && isoDay(x) === iso; }) : [];
     return { tag: iso, idx: i, kurz, nr: d.getDate(), heute: iso === heute, weekTag: week ? week.tag : null,
-      schichten: drin.map((e) => ({ block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "" })), ...(ohneId ? { ohneId: true } : {}) };
+      schichten: drin.map((e) => ({ block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "", ...(zaehltImKopf(e, week, jetzt) ? {} : { zaehlt: false }) })), ...(ohneId ? { ohneId: true } : {}) };
   });
 }
 
