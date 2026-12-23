@@ -86,7 +86,7 @@ describe("④ l'écran, la clé, le droit", () => {
   });
   it("sans le droit aux montants : la phrase de la règle, aucun euro, aucune lecture", () => { let n = 0; const t = h({ profil: "teamleiter", start: d, lesen: () => { n += 1; } }); expect(t).toContain('data-wirt-stand="verborgen"'); expect(t).not.toMatch(/\d €/); expect(n).toBe(0); });
   it("clé AUS : la porte est fermée ; les deux bâtiments seulement", () => {
-    expect(Pied.an()).toBe(false); expect(Pied.an((k) => k === "planspiel:wirtschaft_1222")).toBe(true);
+    expect(Pied.an()).toBe(false); expect(Pied.an((k) => k === "planspiel:wirtschaft_1222")).toBe(false); expect(Pied.an((k) => k === "planspiel:geldweg_1223")).toBe(false); expect(Pied.an((k) => ["planspiel:wirtschaft_1222", "planspiel:geldweg_1223"].includes(k))).toBe(true);
     expect(Pied.passt("prof.statistiker")).toEqual({ ort: "statistiker" }); expect(Pied.passt("bau.1")).toBe(null); expect(Pied.passt("prof.fuhrpark")).toBe(null);
   });
   it("les lectures : portes témoins, un contrat tombé est nommé, rien de la paie n'est demandé", async () => {
