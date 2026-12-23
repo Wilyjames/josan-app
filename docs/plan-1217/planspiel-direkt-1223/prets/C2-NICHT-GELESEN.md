@@ -14,7 +14,7 @@ PRÊT · app_config pas lue : aucun automate n'écrit · c2/fix-app-config-ungel
 
 **Reste connu** : après une panne au démarrage, les automates repartent au plus 5 minutes après le retour (rythme de relecture d'`app_config`). Pendant la panne, le geste d'une personne écrit encore par l'ancien chemin, comme avant.
 
-**Lot A, lectures tombées** : c2/direkt-gefallen-1223 @ fc5d9900d3c. Une lecture muette trouvée et corrigée (`rpc/tagesbericht_stand`). 884/884 en UTC et Berlin. Le passage complet des 112 lectures n'est pas encore rejoué sur ce sha : pas encore FINI.
+**Lot A, lectures tombées : FINI** · c2/direkt-gefallen-1223 @ e6786feab439691da8a616659638485339e59583 (sur 504e3d03fb2). Deux lectures muettes trouvées et corrigées : `rpc/tagesbericht_stand` et `rpc/planspiel_signale_zahlen` (ses nombres disaient déjà « nicht gelesen », la tête de page ne la nommait pas). Les 112 lectures coupées une par une à fc5d9900d3c : seule la seconde restait muette ; corrigée, puis rejouée seule : 0 muette, au premier temps comme au second. App montée au sha final, 1440 et 390 : 46/46. 885/885 en UTC et Berlin.
 
 ---
 
