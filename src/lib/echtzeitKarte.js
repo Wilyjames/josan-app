@@ -335,6 +335,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "ln:ordre_zutun",
   "ln:pflicht_liste",
   "ln:pflicht_liste_typ",
+  "ln:postfach_je_baustelle_1223",
   "ln:rechnung_aufheben_nr_1206",
   "ln:sakra_aendern",
   "ln:struktur_1203",
