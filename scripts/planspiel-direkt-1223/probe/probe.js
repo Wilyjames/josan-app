@@ -17,5 +17,6 @@ const { teile, fehler } = await alleTeile(), passe = [], wahl = new URLSearchPar
 const netz = supabase.rest.fetch, latenz = +(wahl.get("latenz") || 0); let anfragen = 0; supabase.rest.fetch = async (u, o) => { anfragen++; if (latenz) await new Promise((r) => setTimeout(r, latenz)); return netz(u, o); };
 const zuerst = ersterStand(teile), offen = new Set(zuerst); let t0 = performance.now(), karte = null;
 const d = dauerlaufNeu({ teile, fenster: wahl.get("fenster") !== "0", melde: (e) => { offen.delete(e.name); if (!offen.size && karte == null) karte = Math.round(performance.now() - t0); }, gleichzeitig: +(new URLSearchParams(location.search).get("g") || 3), kontext: async (alt) => kontextNeu({ sb: supabase, profil, alt }),
+  stueck: (x) => { if (window.DIREKT && window.DIREKT.stuecke) window.DIREKT.stuecke.push([x.name, Math.round(performance.now() - window.DIREKT.t0)]); },
   fertig: (s) => { passe.push({ ms: s.ms, karte, zuerst: [...zuerst], anfragen, teilweise: s.teilweise, bericht: s.bericht, nichtGelesen: s.nichtGelesen, werte: [...s.K.werte.keys()] }); document.getElementById("stand").textContent = `fertig ${passe.length}`; } });
 t0 = performance.now(); window.DIREKT = { d, passe, lang, form: fehler, kette: ordnen(teile).fehler, wert: (n) => d.stand().K.werte.get(n) }; await d.start();
