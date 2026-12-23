@@ -17,14 +17,14 @@
 //  Bureau (≥ 1024 px) : 2 colonnes, comme la maquette (col. 1 : Foto … Unterweisungen
 //  puis Fahrzeug, Unterkunft, Fahrgemeinschaft ; col. 2 : Anzeige … Passwort, pied).
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { wortOderWartet } from "../../lib/ehrlicheRueckmeldung.js"; import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt, ttSatz } from "../../i18n.js"; import { fehlerKlartext } from "../../lib/fehlerKlartext.js"; import { linkAussenOeffnen } from "../../lib/dateiAusgabe.js";   // MOBIL-B : lien externe mesuré, avec repli
 import { kontoOhneAkteMelden } from "../diagnose/kontoOhneAkte.js";   // T44 · 42 C10 : l'avis Diagnose, ÉTEINT
 import { supabase } from "../../supabase.js";
 import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { compressImage, prepFile, getFile, dateiEntfernen, downloadDataUrl, anhangOderOhneNetz } from "../../lib/files.js";
-import { nachweisPruefung, NACHWEIS_OHNE_NETZ_TEXT, DATEI_NACHGEREICHT_TEXT, DATEI_NACHREICHEN_OHNE_NETZ_TEXT } from "./nachweisStand.js"; import { angeforderteKarten } from "./anforderungKarte.js"; import { nachweisEingangMelden } from "./nachweisEingangGlocke.js"; import { dateiNachreichenMoeglich, nachreichenZiel } from "./nachweisStand.js";   // M9 L5 (30.11) · C40 étape 2 · M9 L5-v2 : ma:nachreichen_unklar_1130
+import { dokumentAbgelaufen, nachweisDateiErlaubt, NACHWEIS_DATEI_TEXT, nachweisPruefung, NACHWEIS_OHNE_NETZ_TEXT, DATEI_NACHGEREICHT_TEXT, DATEI_NACHREICHEN_OHNE_NETZ_TEXT } from "./nachweisStand.js"; import { angeforderteKarten } from "./anforderungKarte.js"; import { nachweisEingangMelden } from "./nachweisEingangGlocke.js"; import { dateiNachreichenMoeglich, nachreichenZiel } from "./nachweisStand.js";   // M9 L5 (30.11) · C40 étape 2 · M9 L5-v2 : ma:nachreichen_unklar_1130
 import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js"; import { normalTitel } from "../../lib/titelV2_1222.js";   // css:v2_titel_normal_ma_1222 (AUS : t tel quel)
 import { frage } from "../../lib/frage.js"; import { profilGlockenTypen, lohnNeuFuer } from "./lohnNeuMarke.js";   // nuit 21.11 : bulletin A, clé ma:lohn_neu_marke_1121 (AUS)
 import { MA_ANSICHT_SPERRWORT, DROLE_LABEL } from "../../lib/roles.js";
@@ -34,7 +34,7 @@ import { qualisVon, qualisMit, qualisOhne, QUALIS_UNGELESEN_TEXT } from "../../l
 import { eigeneUnterweisungen } from "../../lib/eigene-unterweisungen.js";
 import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage } from "../../lib/unterweisung-zeilen.js";
 import { treffpunktTeile } from "../../lib/treffpunkt.js";
-import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../lohn/meineAbrechnungen.js";
+import { meineLohnabrechnungen, abrechnungenAnzeigen, abrechnungenUngelesen, ABRECHNUNGEN_UNGELESEN_TEXT } from "../lohn/meineAbrechnungen.js";
 import { meineDokumente, DOK_UNLESBAR } from "./meineDokumente.js";   // E7 433050 (K3 04-1) : SES pièces avec fichier, sous read_from[ma:meine_dokumente] AUS
 import { SCHRIFTEN, SCHRIFT_STUFEN, stufeVerschieben, normUi, lokaleAnzeigeLoeschen } from "../../lib/ui-schrift.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../notifications/push.js";
@@ -145,7 +145,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [maVorschau, setMaVorschau] = useState(null);
   const [p1, setP1] = useState(""); const [p2, setP2] = useState(""); const [showP, setShowP] = useState(false); const [busyPw, setBusyPw] = useState(false);
   const [meineUw, setMeineUw] = useState(null);
-  const [vomServer, setVomServer] = useState(null);
+  const [vomServer, setVomServer] = useState(null); const [lohnGefragt, setLohnGefragt] = useState(false);
   const [meineDok, setMeineDok] = useState(null);   // E7 433050 : null = je ne sais pas, [] = rien (AUS compris)
   const [push, setPush] = useState(null); const [pushBusy, setPushBusy] = useState(false);
   const [ns, setNs] = useState(null);
@@ -212,7 +212,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   useEffect(() => {
     if (!meId || viewAs) return undefined;
     let lebt = true;
-    meineLohnabrechnungen().then((r) => { if (lebt) setVomServer(r); }).catch(() => {});
+    meineLohnabrechnungen().then((r) => { if (lebt) { setVomServer(r); setLohnGefragt(true); } }).catch(() => { if (lebt) setLohnGefragt(true); });
     meineDokumente({ fehlerZeigen: true }).then((r) => { if (lebt) setMeineDok(r); }).catch(() => {});   // E7 433050 : la RPC se referme sur auth.uid() — jamais sous viewAs
     return () => { lebt = false; };
   }, [meId, viewAs]);
@@ -296,7 +296,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     const id0 = nachId; setNachId(null);
     if (nurLesen) return sperrHinweis();
     if (!f || !id0 || qLaeuft.current) return;
-    if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn");
+    if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn"); if (!nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn");
     qLaeuft.current = true;
     try {
       const pf = await prepFile(f, 1400); const fileId = uid(); const a = await anhangOderOhneNetz(fileId, pf);
@@ -329,10 +329,10 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     //  illisible » : les deux pas ont leur propre phrase. AUS : le catch unique.
     if (p57aAn()) {
       let d; try { d = await compressImage(f, 256, 0.85); } catch { toast(tt("Foto konnte nicht verarbeitet werden"), "err"); e.target.value = ""; return; }
-      try { await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt("Profilfoto gespeichert")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); }
+      try { await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt(wortOderWartet("Profilfoto gespeichert", "foto:" + me.id))); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); }
       e.target.value = ""; return;
     }
-    try { const d = await compressImage(f, 256, 0.85); await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt("Profilfoto gespeichert")); }
+    try { const d = await compressImage(f, 256, 0.85); await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt(wortOderWartet("Profilfoto gespeichert", "foto:" + me.id))); }
     catch { toast(tt("Foto konnte nicht verarbeitet werden"), "err"); }
     e.target.value = "";
   };
@@ -400,7 +400,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     try {
       await fp.fahrzeugAnfrageStellen({ maId: me.id, maName: me.name, grund: g, fahrzeugId: anfrage.fahrzeugId || null, clientRequestId: ruf(anfrageRufRef) });
       anfrageRufRef.current = null; setAnfrage(null);
-      toast("✓ " + tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));
+      toast(tt(wortOderWartet("✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich", FUHRPARK_KEY)));
     } catch (e) { setAnfrage((x) => x && { ...x, busy: false }); toast(tt(fehlerKlartext(e)), "err"); }
   };
   // ---------- Unterkunft (UK-01, UK-02), comme MaUnterkunftPanel ----------
@@ -522,7 +522,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </span>
           {l.fileId ? <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("Datei nicht mehr vorhanden")}</span>}
           {l.fileId ? <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button> : null}   {/* REV 1111 : Datei freigegeben (fileId leer) → keine toten Knöpfe */}
-        </div>) : <div className="mx-none">{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</div>}
+        </div>) : <div className="mx-none">{!viewAs && abrechnungenUngelesen({ gefragt: lohnGefragt, vomServer, anzahl: meine.length }) ? tt(ABRECHNUNGEN_UNGELESEN_TEXT) : tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</div>}
       </div>
     </section>);
   // E7 433050 (K3 04-1) : « Meine Dokumente » — un bloc DANS la carte « Meine Nachweise » (pas de 15e pastille, inventaire n°13),
@@ -533,7 +533,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       {meineDok.map((d) => <div className="mx-mat" key={d.id}>
         <span className="mx-tx">
           <b>{d.name}</b>
-          <small>{[d.ausgestellt ? tt("ausgestellt am") + " " + anzeigeTag(d.ausgestellt) : "", d.ablauf ? tt("gültig bis") + " " + anzeigeTag(d.ablauf) : ""].filter(Boolean).join(" · ") || d.fname}</small>
+          <small>{[d.ausgestellt ? tt("ausgestellt am") + " " + anzeigeTag(d.ausgestellt) : "", d.ablauf ? tt(dokumentAbgelaufen(d.ablauf) ? "abgelaufen am" : "gültig bis") + " " + anzeigeTag(d.ablauf) : ""].filter(Boolean).join(" · ") || d.fname}</small>
         </span>
         {d.fileId ? <button className="mx-mini" onClick={() => maAnsehen(d.fileId, d.fname || d.name)}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("keine Datei")}</span>}
       </div>)}
@@ -614,7 +614,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
               <small className="mx-prof-sm mx-prof-sm-m">{qf ? tt("bereit") : tt("Foto oder PDF")}</small>
             </span>
           </button>}
-          {!nurLesen && <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} onChange={(e) => { setQf(e.target.files?.[0] || null); e.target.value = ""; }} />}
+          {!nurLesen && <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} onChange={(e) => { const f = e.target.files?.[0] || null; e.target.value = ""; if (f && !nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn"); setQf(f); }} />}
           {!nurLesen && Array.isArray(meineQ) && meineQ.some((q) => q && dateiNachreichenMoeglich(q, verwMa ? nachweisPruefung(q, verwMa.verw, [...glocken, ...verwMa.eigene]) : null)) && <input type="file" accept="image/*,application/pdf" hidden ref={refNach} data-anker="nachweis-datei-nachreichen" onChange={(e) => { const f = e.target.files?.[0] || null; e.target.value = ""; return dateiNachreichen(f); }} />}
           {!nurLesen && <button className="mx-btn pri full" data-anker="mitarbeiter-nachweise" onClick={addQuali}>{tt("Speichern")}</button>}
         </div>

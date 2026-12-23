@@ -511,7 +511,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
           onClose={() => {setAktiv(null);setAktivEinheit(null);}} />
       )}
       {scan && (
-        <MaterialScan inventar={inventar} toast={toast} onBaustelle={(token) => { setScan(false); bsOeffnen(token); }}
+        <MaterialScan ohneCode inventar={inventar} toast={toast} onBaustelle={(token) => { setScan(false); bsOeffnen(token); }}
           onErkannt={(id,unit) => { setScan(false); const a = inventar.find((x) => x.id === id); if (a) {setAktivEinheit(unit);setAktiv(a);} }}
           onClose={() => setScan(false)} />
       )}{bsAusgabe && <BaustellenAusgabeSheet baustelle={bsAusgabe} inventar={inventar} bewegungen={bewegungen} mat={mat} maName={maName} maId={maId} gueltigeBaustellen={baustellen.length ? baustellen : undefined} toast={toast} nurLesen={nurLesen} onClose={() => setBsAusgabe(null)} />}
@@ -594,7 +594,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
         await saveFile(fotoId, pf);
         const rg = await mat.rueckgabeEinreichen({ artikelId: artikel.id, baustelle, menge, maId, maName,
           fotoId, fotoName: pf.name, notiz, zustand, einheitNr });
-        if (rg && rg.nichtGesendet) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT), "warn"); else if (rg && rg.wartetAufNetz) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT) + " — " + tt("die Rückgabe wird gesendet, sobald das Gerät wieder online ist"), "warn"); else toast && toast("✓ " + tt("Rückgabe zur Prüfung eingereicht"));   // K1-MATERIAL-FIX-2 : jamais « eingereicht » pour une saisie restée sur l'appareil
+        if (rg && rg.nichtGesendet) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT), "warn"); else if (rg && rg.wartetAufNetz) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT) + " — " + tt("die Rückgabe wird gesendet, sobald das Gerät wieder online ist"), "warn"); else toast && toast("✓ " + tt("Rückgabe zur Prüfung eingereicht") + " · " + menge + einheitZusatz(artikel));   // K1-MATERIAL-FIX-2 : jamais « eingereicht » pour une saisie restée sur l'appareil
       }
       buchRuf.current = null; rueckFotoId.current = null;
       onClose();
@@ -661,7 +661,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
 
           {modus === "nehmen" && (
             <div className="fp-form" style={{ marginTop: 10 }}>
-              {vorgabe&&<div className="okrow" style={{gridColumn:"1/-1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge}{einheitZusatz(artikel)}</span></div>}
+              {vorgabe&&Number(vorgabe.menge)>0&&<div className="okrow" style={{gridColumn:"1/-1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge}{einheitZusatz(artikel)}</span></div>}
               <label className="lbl">{tt("Für welche Baustelle?")} *
                 <input className="inp" list="ma-mat-baustellen" value={baustelle} onChange={(e) => setBaustelle(e.target.value)} />
                 <datalist id="ma-mat-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist></label>

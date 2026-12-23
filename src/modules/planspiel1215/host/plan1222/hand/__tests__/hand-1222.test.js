@@ -163,6 +163,7 @@ describe("hand — les gestes d'un objet", () => {
     expect(wocheText("21.12-27.12.26")).toBe("Woche 21.12. bis 27.12.2026"); expect(tagIso(new Date(2026, 11, 21), 1)).toBe("2026-12-22"); expect(tagIso(new Date(2026, 11, 21), 6)).toBe("2026-12-27"); expect(tagIso("", 1)).toBe("");   // la semaine réelle porte un objet Date
     expect(datumLesen("5.1.2027")).toBe("2027-01-05"); expect(datumLesen("31.02.2027")).toBe(null); expect(datumLesen("2027-01-05")).toBe(null);
     const g = { werte: {}, felder: [{ k: "bis", name: "Bis", art: "datum", pflicht: false, setzt: (o) => ({ bis: o.id }) }] };
+    const mg = { werte: {}, felder: [{ k: "menge", name: "Menge", art: "zahl", setzt: (v) => ({ menge: v.id }) }] }; expect(["1.250", "1.250,5", "2.5"].map((id) => werteAus(mg, { menge: { id } }).werte.menge)).toEqual([1250, 1250.5, 2.5]); expect(werteAus(mg, { menge: { id: "viel" } }).fehlt).toBe("Menge");   // P1 23.12
     expect(werteAus(g, { bis: { id: "morgen" } }).fehlt).toContain("TT.MM.JJJJ"); expect(werteAus(g, {})).toEqual({ werte: {}, fehlt: "" });
   });
   it("la valeur en vigueur d'un réglage ; pas lue → null, jamais 0", async () => {

@@ -32,7 +32,9 @@ vi.mock("../../koordination/sichten.js", async (orig) => {
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const LEGACY = path.resolve(HIER, "../../../legacy");
-const montag = (() => { const d = new Date(); const t = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - t); return d.toISOString().slice(0, 10); })();
+// S5-LAGE 23.12.2026 : seule une Schicht finie peut manquer. Les trois jours sont donc ceux de la semaine PASSÉE (avant : la semaine en cours, vrai seulement en fin de semaine).
+const montagVor = (wochen) => { const d = new Date(); const t = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - t - 7 * wochen); return d.toISOString().slice(0, 10); };
+const montag = montagVor(1);
 const STAMM = { mitarbeiter: [
   { id: "m-1", name: "Anna Muster", geburtstag: "1990-01-01", funktionen: ["300"] },
   { id: "m-2", name: "Bert Beispiel", geburtstag: "1991-02-02", funktionen: ["300"] }],
@@ -48,10 +50,10 @@ const ECHT = { st: "hochgeladen", fileId: "f-ln1", wer: "Anna Muster", ts: "2026
 let h, prerenderToNodeStream, QueryClient, QueryClientProvider, Dispo, unpackWeek, normSd, tmp;
 const noop = () => {};
 
-async function lnFehlt(lnState) {
+async function lnFehlt(lnState, woche = WOCHE) {
   welten.length = 0;
   const props = {
-    data: { weeks: [unpackWeek(WOCHE)], stammdaten: normSd(STAMM) }, wi: 0, drole: "master", droleList: ["master"],
+    data: { weeks: [unpackWeek(woche)], stammdaten: normSd(STAMM) }, wi: 0, drole: "master", droleList: ["master"],
     hinweise: {}, conf: {}, lohn: [], qualis: [], ist: {}, verf: {}, ui: {}, waState: {}, antraege: [], msgs: [],
     anwesen: {}, psaq: {}, lnState, dispoProfiles: {}, dispoMsgs: [], dpEintragRef: { current: null },
     toast: noop, setWi: noop, updateWeek: noop, addWeek: noop, copyWeek: noop, setAntraege: noop, setConf: noop,
@@ -103,5 +105,13 @@ describe("Disposition · lnOffen compte la coquille {} comme un Nachweis manquan
   }, 600000);
   it("③ témoin du montage : sans aucune clé, les trois jours manquent : lnFehlt = 3", async () => {
     expect(await lnFehlt({})).toBe(3);
+  }, 600000);
+  // S5-LAGE 23.12.2026 — un Nachweis ne peut manquer qu'après la Schicht (lnSchichtBeendet)
+  it("④ les jours à venir ne manquent pas encore : lnFehlt = 0", async () => {
+    expect(await lnFehlt({}, { ...WOCHE, monday: montagVor(-1) + "T00:00:00.000Z" })).toBe(0);
+  }, 600000);
+  it("⑤ un Nachweis refusé d'une Schicht finie reste compté ; accepté, il ne l'est plus", async () => {
+    expect(await lnFehlt({ "KW44|0|0": { st: "abgelehnt", motiv: "unleserlich", fileId: "f" } })).toBe(3);
+    expect(await lnFehlt({ "KW44|0|0": { st: "geprueft", fileId: "f" } })).toBe(2);
   }, 600000);
 });

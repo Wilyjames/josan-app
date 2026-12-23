@@ -18,7 +18,7 @@ import { verwaltungRepository, darfEinsatzFreigabe } from "../../verwaltung/repo
 import { frage } from "../../../lib/frage.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { prepFile, saveFile, downloadText } from "../../../lib/files.js"; import { csvMitBom } from "../../../lib/export/brand.js";
-import { uid } from "../../../lib/format.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { uid } from "../../../lib/format.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx";
 import { logEreignis } from "../../../lib/verlauf.js";
 // S05 (05.09.2026) — l'accusé de réception de l'AU. La relance partait déjà
 // d'ici (AbwesenheitWaechter) ; l'arrivée, elle, ne se disait à personne.
@@ -417,8 +417,8 @@ function AuFehlt({ antraege, setAntraege, toast, akteur, heuteTag = "" }) {
         <div className="hint">{tt("Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist.")}</div>
         {offen.map((f) => (
           <div key={f.id} className="kf-item" style={{ marginTop: 6 }}>
-            <b>🤒 {f.name || "—"}</b> · {tagLabel(f.von)} – {tagLabel(f.bis)}
-            {" · "}<b>{f.tage}</b> {tt(tageWort(f.tage))} {tt("ohne AU")}
+            <span><b>🤒 {f.name || "—"}</b> · {tagLabel(f.von)} – {tagLabel(f.bis)}
+            {" · "}<b>{f.tage}</b> {tt(tageWort(f.tage))} {tt("ohne AU")}</span>
             {f.stufe && !f.abgeschlossen && <span className="wchip" style={{ marginLeft: 6 }}>
               {tt("erinnert")} · {f.stufe.tage} {tt("Tage")}</span>}
             {/* Q12 (02.09.2026, agents) — RÈGLE DE PROPRIETAIRE : passé un mois
@@ -545,7 +545,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
               <option value="">{tt("Alle Mitarbeiter")}</option>
               {namen.map((n) => <option key={n} value={n}>{n}</option>)}
             </JosanWahl>
-            <input type="month" value={monatRoh} onChange={(e) => setFilterMonat(e.target.value)} aria-label={tt("Monat")} />
+            <MonatFeld className="inp" value={monatRoh} onChange={(e) => setFilterMonat(e.target.value)} aria-label={tt("Monat")} />
             {(filterName || monatRoh) && <button type="button" className="btn-ghost sm"
               onClick={() => { setFilterName(""); setFilterMonat(""); }}>{tt("Filter zurücksetzen")}</button>}
             <span className="grow" />
@@ -563,10 +563,10 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
         schreibRechte={schreibRechte} toast={toast} />
       <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} heuteTag={heuteTag} /> <UrlaubAenderungen antraege={antraege || []} data={data} akteur={akteur} toast={toast} nurLesen={!setAntraege} />
       <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} fam="urlaub" mitQuelle nurAktuelle={nurAkt} rest={rest} />
-      <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={gefiltert.krank} fam="krank" mitQuelle nurAktuelle={nurAkt} />
+      {(liste.krank.length > 0 || !liste.abwesend.length) && <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={gefiltert.krank} fam="krank" mitQuelle nurAktuelle={nurAkt} />}{/* A3 23.12 : Grund verdeckt → kein „Niemand krank“ */}
       {/* 27.10.2026 (W4) : l'absence d'un autre sans motif, pour qui ne lit pas la santé */}
       {liste.abwesend.length > 0 && (
-        <Familie icon="📅" titel={tt("ABWESEND (OHNE GRUND)")} zeilen={gefiltert.abwesend} fam="abwesend" mitQuelle nurAktuelle={nurAkt} />)}
+        <Familie icon="📅" titel={tt("ABWESEND (GRUND FÜR DEIN PROFIL NICHT SICHTBAR)")} zeilen={gefiltert.abwesend} fam="abwesend" mitQuelle nurAktuelle={nurAkt} />)}
       <Familie icon="⛔" titel={tt("NICHT VERFÜGBAR (SELBST GEMELDET)")} zeilen={gefiltert.nichtVerfuegbar} fam="nichtVerfuegbar" nurAktuelle={nurAkt} />
     </div>
   );

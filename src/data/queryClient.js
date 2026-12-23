@@ -17,6 +17,12 @@ export const queryClient = new QueryClient({
       retry: 2,
       retryDelay: (attempt) => Math.min(1_000 * 2 ** attempt, 30_000),
       refetchOnWindowFocus: false,
+      // MA-TELEFON 23.12.2026 — SANS RÉSEAU, L'ÉCRAN RELIT QUAND MÊME CE QUE LE TÉLÉPHONE GARDE. Le réglage d'usine
+      // (« online ») met toute relecture en pause hors ligne : un message envoyé dans un tunnel n'apparaissait pas,
+      // « Ich bin vor Ort » restait à cliquer, et la personne recommençait. « offlineFirst » : la lecture part une fois ;
+      // la file et le miroir (lib/storage.js) répondent ; une lecture qui a besoin du serveur attend, sans erreur,
+      // et repart au retour du réseau. En ligne, rien ne change. Banc : __tests__/ma-telefon-offline-lesen-1223.test.js
+      networkMode: "offlineFirst",
     },
     mutations: {
       // Jamais de rejeu automatique d'écriture (idempotence gérée côté RPC, P2+).

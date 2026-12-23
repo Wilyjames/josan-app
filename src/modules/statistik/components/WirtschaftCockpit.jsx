@@ -32,7 +32,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
 } from "../wirtschaft.js"; import { entscheidungFristPflichtAn } from "../wirtschaft.js";   /* ST-02 */ import { lohnPforteMarkiert } from "../firmenkosten.js";   // P038-1 : la porte de la paie marque ses Schichten
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
-import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
+import { defizitAnalyse, periodenKey, periodenTitel, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenVormerken, alarmGlockenGeste, alarmLotWennGelesen } from "../alarmGlocken.js"; import { BEREICH_WORT, wortAus, entscheidungenLeerWort } from "../kostenKategorien.js"; import { erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, wirtschaftRegelnAusForm } from "../wirtschaft.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
@@ -148,7 +148,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
   // des indicateurs « pro Mitarbeiterstunde ».
   // R3.3 : les deux se comptent sur la PÉRIODE affichée — avant, `geld.all`
   // entier (1.000 € d'octobre / 100 h de toujours = 10 €/h au lieu de 100 €/h).
-  const kennzahlen = useMemo(() => einsatzKennzahlenJeBaustelle({ einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker, netBy: geld.netBy, lohnZaehlt: geld.lohnNicht instanceof Set ? (e) => !geld.lohnNicht.has(e.id) : null }),   // P038-1 : la liste MARQUÉE par la porte de la paie · ba-07 F7 : + le juge de la paie, celui du Lohn affiché (union, train 33)
+  const zeitraum = periodenTitel(periodenKey(ctx.anker, ctx.periode), ctx.periode); /* A6 (23.12.) : kein Betrag ohne Zeitraum, der Umschalter steht weit unten */ const kennzahlen = useMemo(() => einsatzKennzahlenJeBaustelle({ einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker, netBy: geld.netBy, lohnZaehlt: geld.lohnNicht instanceof Set ? (e) => !geld.lohnNicht.has(e.id) : null }),   // P038-1 : la liste MARQUÉE par la porte de la paie · ba-07 F7 : + le juge de la paie, celui du Lohn affiché (union, train 33)
     [geld, ctx.periode, ctx.anker]);
   const unbestBy = kennzahlen.unbestaetigt;
   const stundenBy = kennzahlen.stunden;
@@ -352,7 +352,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
       {(alarme.length > 0 || doppel.length > 0) &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
-            <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} ({alarme.length + doppel.length})</span></div>
+            <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} · {zeitraum} ({alarme.length + doppel.length})</span></div>
           <div className="sec-b">
             {alarme.map((a, i) => {
               const ziel = alarmZiel(a.baustelle);
@@ -388,7 +388,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
       {/* ---------- §M : le tableau de pilotage ---------- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🎛")}</span>
-          <span className="sec-t">{tt("BAUSTELLEN-PILOTAGE")} — 🔴 {pilot.kennzahlen.rot} · 🟠 {pilot.kennzahlen.orange} · ⚪ {pilot.kennzahlen.unvollstaendig} · 🟢 {pilot.kennzahlen.gruen}</span>
+          <span className="sec-t">{tt("BAUSTELLEN-PILOTAGE")} · {zeitraum} — 🔴 {pilot.kennzahlen.rot} · 🟠 {pilot.kennzahlen.orange} · ⚪ {pilot.kennzahlen.unvollstaendig} · 🟢 {pilot.kennzahlen.gruen}</span>
           <span className="grow" />
           {pilot.kennzahlen.potenzialGesamt > 0 &&
             <span className="wchip green">{tt("Potenzial offen")}: {euro(pilot.kennzahlen.potenzialGesamt)}</span>}
@@ -583,7 +583,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             + (potenzial > 0 ? ` · ${tt("Potenzial")} ${euro(potenzial)}/${tt("Monat")}` : ""),
           details: rueckweg
             ? tt("Die Ablehnung wird aufgehoben — der alte Stand bleibt im Verlauf.")
-            : tt("Das Potenzial dieser Maßnahme zählt danach nicht mehr. Die Ablehnung lässt sich später mit « Ablehnung aufheben » wieder zurücknehmen."),
+            : tt("Das Potenzial dieser Maßnahme zählt danach nicht mehr. Die Ablehnung lässt sich später mit „Ablehnung aufheben“ wieder zurücknehmen."),
           eingabe: { label: rueckweg ? tt("Grund der Aufhebung (Pflicht)") : tt("Grund der Ablehnung (Pflicht)"), pflicht: true },
           okLabel: rueckweg ? tt("Ablehnung aufheben") : tt("Ablehnen") });
         if (!a || !a.ok) return;
@@ -822,7 +822,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             </div>))}
           {!meine.length && <div className="empty">
             <span className="empty-ic" aria-hidden="true">{lesung && lesung.data === undefined ? "…" : "✅"}</span>
-            {lesung && lesung.data === undefined ? tt(entscheidungenLeerWort(lesung)) : tt("Noch keine Entscheidung — bei Rot ist eine Pflicht (Regel 13).")}</div>}
+            {lesung && lesung.data === undefined ? tt(entscheidungenLeerWort(lesung)) : tt("Noch keine Entscheidung. Steht eine Baustelle auf Rot, ist eine Entscheidung Pflicht.")}</div>}
 
           {neuForm &&
             <div className="fgrid no-print" style={{ marginTop: "var(--sp-2)" }}>

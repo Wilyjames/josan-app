@@ -64,6 +64,13 @@ export async function meineLohnabrechnungen() {
   }
 }
 
+/** P7-LOHN (23.12.2026) — la question a-t-elle reçu une réponse ? `gefragt` : la porte étroite a fini.
+ *  `null` après elle, avec un serveur, et rien dans le magasin (fermé au compte `mitarbeiter`, il rend toujours vide) :
+ *  on NE SAIT PAS. L'écran le dit, au lieu d'affirmer « Noch keine Lohnabrechnungen abgelegt ». */
+export const ABRECHNUNGEN_UNGELESEN_TEXT = "Deine Lohnabrechnungen konnten gerade nicht gelesen werden. Bitte später erneut öffnen.";
+export const abrechnungenUngelesen = ({ gefragt, vomServer, anzahl }) =>
+  !!gefragt && !Array.isArray(vomServer) && !anzahl && !DEMO && !istGlobalDemo() && istTeamModus();
+
 /** Ce que l'écran affiche, quelle que soit la porte qui a répondu.
  *  `vomServer` : le rendu de `meineLohnabrechnungen()` (ou `null`).
  *  `ausMagazin` : la liste complète que la session a déjà, filtrée par l'appelant. */

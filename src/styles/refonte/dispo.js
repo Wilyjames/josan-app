@@ -236,6 +236,53 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan .wm .wm-zl{flex-wrap:wrap;row-gap:2px}
 .dispo-plan .wm .wm-zl .wm-zl-meta{white-space:nowrap}
 }
+/* 23.12.2026 · CSS-BUERO : LES NOMS SE LISENT EN ENTIER (« Enn… », « A.. » à 768 et 1024 ; « Dario … » à 1440).
+   La case garde la même taille pour toutes (clause 469), la grille ne défile pas, les sept jours restent visibles.
+   Case étroite (≤ 170 px) : les marges se resserrent et un nom trop long passe à la ligne, au mot.
+   Case très étroite (≤ 120 px, fenêtre de 621 à 1279 px) : la fonction et les repères sur une ligne, le nom entier dessous.
+   La hauteur commune grandit d'autant ; une équipe plus nombreuse défile toujours dans sa case. */
+@media screen and (min-width:621px){
+.dispo-plan .wm .wm-linien .wm-card{container:wm-karte/inline-size}
+.dispo-plan .wm .wm-linien .wm-mat>span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
+@media screen and (min-width:621px) and (max-width:1599px){
+.dispo-plan .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:204px}
+.dispo-plan .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:168px}
+}
+@media screen and (min-width:621px) and (max-width:1279px){
+.dispo-plan .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:276px}
+.dispo-plan .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:216px}
+.dispo-plan .wm-dichte-uebersicht .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:92px}
+.dispo-plan .wm .wm-linien .wm-kopf{gap:4px}
+.dispo-plan .wm .wm-linien .wm-kopf .wm-today{letter-spacing:0;font-size:var(--fs-3xs)}
+}
+@container wm-karte (max-width:170px){
+.dispo-plan .wm .wm-linien .wm-crew{padding-left:6px;padding-right:6px}
+.dispo-plan .wm .wm-linien .wm-crow{column-gap:4px;line-height:1.3;padding-bottom:3px;white-space:normal}
+.dispo-plan .wm .wm-linien .wm-crow .wm-fn{white-space:nowrap}
+.dispo-plan .wm .wm-linien .wm-crow b{overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.dispo-plan .wm .wm-linien .wm-mat{white-space:normal}
+.dispo-plan .wm .wm-linien .wm-mat>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:break-word;line-height:1.3}
+}
+@container wm-karte (max-width:120px){
+.dispo-plan .wm .wm-linien .wm-crew{padding-left:5px;padding-right:8px}
+.dispo-plan .wm .wm-linien .wm-crow{display:flex;flex-wrap:wrap;gap:0 3px;padding-bottom:4px;line-height:1.2}
+.dispo-plan .wm .wm-linien .wm-crow .wm-fn{flex:1 0 auto;max-width:none}
+.dispo-plan .wm .wm-linien .wm-crow b{order:2;flex:1 0 100%;letter-spacing:-.01em}
+.dispo-plan .wm .wm-linien .wm-crow>:not(.wm-fn,.wm-zusatz,b){order:3}
+}
+/* 23.12.2026 · CSS-BUERO : « Frage an Josan » et « Tausch-Anträge » collaient à la bande suivante ; le Filter empilait
+   son icône sur son mot ; sous 1700 px le champ « Datum wählen » restait seul à droite sur sa ligne. */
+@media screen and (min-width:621px){
+.dispo-plan>.card.ja,.dispo-plan>.v2e{margin-bottom:var(--sp-2)}
+.dispo-plan>.v2e ul:empty{display:none}
+.dispo-plan .fsearch-fbtn{display:inline-flex;align-items:center;gap:6px}
+}
+@media screen and (min-width:621px) and (max-width:1699px){
+.dispo-plan>.plan-toolbar::before{content:"";order:1;flex:0 0 100%;height:0;margin-bottom:-10px}
+.dispo-plan[data-anker="plan"]:has(>.wm)>.plan-toolbar>.conf-pill{order:2;margin-left:0}
+.dispo-plan>.plan-toolbar>.addweek{order:2;margin-left:auto;width:auto}
+}
 /* ⑤ Le Baustellenkasten ouvert (kasten-N) : pleine largeur comme la grille au-dessus (il était bridé à 980 px) ;
    « ⚠ Adresse unvollständig » passe sous l'adresse sur une seule ligne au lieu de s'enrouler sur quatre ;
    dans l'équipe, une pastille ne se coupe plus en deux (« ⚠ » sur une ligne, « >10h » sur l'autre) ;
@@ -300,6 +347,11 @@ ${alle(".kf-item", "padding:12px 14px")}
  .shell .wb-bilanz .kpis>.kpi{flex-basis:calc(50% - 1px)}
 }
 /* ---- fin ANKER-css-seite-wochenbilanz ---- */
+/* CSS-TELEFON 23.12 : les deux gestes du Datencenter sur une rangée, au lieu de deux rangées en escalier */
+@media (max-width:620px){
+ .shell .rf-dispo-datencenter .sec-h>.dz-kopf{flex:1 1 auto;margin:0;padding-inline:.5rem;justify-content:center}
+}
+
 /* 12.11.2026 · M2.reste-non-fait (403, /postfach coupé de 31 px à 1024 px / 160 %, relevé chef-preuves @6199a4bd13) :
    le label « Baustelle » (.lbl.grow) s'écrasait à 40 px sous son propre mot (97 px) — .feld-reihe>.lbl{min-width:0}
    + .grow{flex:1 1 0}. Il prend la base de son champ (24ch, comme .inp.w-text) : la barre passe à la ligne. */
@@ -320,4 +372,39 @@ ${alle(".kf-item", "padding:12px 14px")}
  .dispo-plan .pa2-zeile>.pa2-was{flex:0 0 auto;min-width:0}
 }
 /* ---- fin HOTFIX Planungsassistent ---- */
+/* 23.12 · CSS-BUERO lot 3 (Tagesübersicht, Wochen-Übersicht) : l'icône est au milieu de sa pastille (le retrait commun de .sec-n
+   à icône s'ajoutait aux 40) ; « ablehnen » reste à côté de « bestätigen » (le vide du milieu gardait 18 lettres) ;
+   la carte du Zwilling ne colle plus à la carte du dessus. */
+.shell :is(.dispo-cockpit,.dispo-quartal,.wb-bilanz,.rf-dispo-postfach,.rf-dispo-datencenter,.rf-dispo-notation) .sec-n:has(> .sec-ic){padding:0}
+.dispo-cockpit .drow>.grow:empty{min-width:0}
+@media(min-width:641px){.content>:is(.dispo-cockpit,.dispo-quartal){margin-bottom:var(--sp-4)}}
+/* 23.12 · CSS-BUERO lot 4. Datencenter : « Bearbeiten » et les autres gestes d'un document étaient coupés à droite à 1440 ; le
+   tableau tient (nom du fichier 200 au lieu de 260) et, plus étroit, la colonne des gestes reste visible pendant que le reste
+   glisse. Nachweis-Paket : « von » et « bis » ont leur cadre. */
+@media(min-width:641px){
+.kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>*>tr>:last-child{position:sticky;right:0;z-index:1;background:var(--flaeche)}
+.kf-lt.rf-dispo-datencenter .dz-tabelle{margin-top:10px}
+.kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>tbody>tr:nth-child(even)>:last-child{background:color-mix(in srgb,var(--tinte) 2%,var(--flaeche))}
+.kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>thead>tr>:last-child{background:var(--grund)}
+[data-anker="datencenter.nachweis-paket"] .datum-feld{padding:0 12px;border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche)}}
+@media(min-width:641px) and (max-width:1599px){
+.shell .kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>tbody>tr>td{padding-left:8px;padding-right:8px}
+.shell .kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>tbody>tr>td.b{min-width:200px}}
+/* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus ; Notation : les boutons décollés du cadre vide. */
+@media(min-width:641px){.content>.kf-lt.rf-dispo-notation{margin-bottom:var(--sp-4)}}
+.kf-lt.rf-dispo-notation :is(.hint,.st-akt)+.empty{margin-top:10px}
+/* 23.12 · CSS-BUERO lot 7. L'éditeur d'une Baustelle : ses marges automatiques annulaient l'étirement de la colonne, il prenait la
+   largeur de son contenu (1695 dans un écran de 768) et sa droite était coupée. Il a la largeur du plan ; le tableau de
+   l'équipe garde le nom entier, un seul cadre autour de la fonction, et l'avis de contrat en petit texte ; le nom de
+   l'unité ne passe plus sur sa puce, sans logement il n'y a plus d'ovale vide. */
+@media(min-width:641px){
+.dispo-plan>.k2-detail{width:100%;min-width:0;box-sizing:border-box}
+.dispo-plan .k2-teamwrap>.k2-team{min-width:0}
+.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(2){min-width:170px}
+.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(3){min-width:170px}
+.dispo-plan .k2-teamwrap>.k2-mat>tbody>tr>td:first-child{min-width:170px}
+.dispo-plan .k2-team .jw.k2-in{padding:0;border:0;background:transparent}
+.dispo-plan .k2-team .wchip.kontingent-marke{font-size:var(--t-klein);line-height:1.3;padding:4px 8px;border-radius:var(--r-s);white-space:normal}
+.dispo-plan .k2-team span.k2-in-uk{display:inline-block;width:auto;max-width:100%;box-sizing:border-box}
+.dispo-plan .k2-team span.k2-in-uk:empty{display:none}}
 `;

@@ -33,5 +33,13 @@
    remet donc tout à zéro et prend la hauteur de la rangée ; marge -8 px = rembourrage de la bande au téléphone. */
 .shell .content .zentrale:is([data-ueberlauf=start],[data-ueberlauf=mitte])::after,
 .shell .content .zentrale:is([data-ueberlauf=mitte],[data-ueberlauf=ende])::before{content:"";display:block;position:sticky;inset:auto;z-index:2;flex:0 0 24px;width:24px;min-width:0;max-width:none;height:auto;min-height:0;max-height:none;align-self:stretch;margin-block:-8px;padding:0;border:0;border-radius:0;box-shadow:none;opacity:1;transform:none;filter:none;animation:none;pointer-events:none}
-.shell .content .zentrale:is([data-ueberlauf=start],[data-ueberlauf=mitte])::after{right:0;margin-left:-24px;background:linear-gradient(90deg,transparent,var(--rf-nacht))}
-.shell .content .zentrale:is([data-ueberlauf=mitte],[data-ueberlauf=ende])::before{left:0;margin-right:-24px;background:linear-gradient(270deg,transparent,var(--rf-nacht))}
+.shell .content .zentrale:is([data-ueberlauf=start],[data-ueberlauf=mitte])::after{right:calc(-1*var(--sz-x));margin-left:-24px;background:linear-gradient(90deg,transparent,var(--rf-nacht))}
+.shell .content .zentrale:is([data-ueberlauf=mitte],[data-ueberlauf=ende])::before{left:calc(-1*var(--sz-x));margin-right:-24px;background:linear-gradient(270deg,transparent,var(--rf-nacht))}
+/* CSS-TELEFON 23.12 (Inhaber : « étiquettes à demi effacées ») — collé à 0, le voile s'arrêtait au rembourrage de la bande
+   (--sz-x) : le mot coupé réapparaissait en pleine couleur derrière lui (« F▒hrzeugpostfach »). Il va jusqu'au bord. Et la
+   bande s'arrête toujours au début d'un onglet (szene.js pose déjà scroll-snap-align:start sur chaque pastille). */
+.shell .content .zentrale[data-ueberlauf]{scroll-snap-type:x proximity;scroll-padding-inline:calc(var(--sz-x) + .5rem)}
+/* « Mein Konto » : la même bande, mais posée claire et sans rembourrage : voile couleur de page (il y faisait un carré bleu nuit) */
+.shell .content .konto-schirm>.zentrale[data-ueberlauf]{--sz-x:0rem}
+.shell .content .konto-schirm>.zentrale[data-ueberlauf]::after{background:linear-gradient(90deg,transparent,var(--grund))}
+.shell .content .konto-schirm>.zentrale[data-ueberlauf]::before{background:linear-gradient(270deg,transparent,var(--grund))}

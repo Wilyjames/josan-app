@@ -142,3 +142,36 @@ describe("relecture C.aud-droits (km7h) · la Schicht vient du plan", () => {
     expect(await als(MA1, () => fehler(() => melden(REF_STORNO, "unterwegs")))).toMatch(/Schicht findet nicht statt/);
   });
 });
+
+// MA-TELEFON 23.12.2026 (20261223560000) — le statut touché sans réseau garde l'heure du geste.
+describe("ma_status_nachmelden · le geste fait sans réseau", () => {
+  const nach = (ref, st, am) => wert("select public.ma_status_nachmelden($1, $2, $3::timestamptz)", [ref, st, am]);
+  const vor = (min) => new Date(Date.now() - min * 60000).toISOString();
+  const zeile = (ref) => als(MA2, () => q("select * from public.ma_checkin_status where zuweisung_ref = $1", [ref])).then((l) => l[0]);
+  it("arrivé après coup : l'heure du geste (à l'heure, pas en retard), marqué « nachgemeldet », premier geste gardé", async () => {
+    const am = vor(9);   // la Schicht a commencé il y a 7 min : il était là 2 min avant
+    const r = await als(MA2, () => nach(REF2, "vor_ort", am));
+    expect(r.minuten).toBeGreaterThanOrEqual(-3); expect(r.minuten).toBeLessThanOrEqual(-1);
+    expect(new Date(r.vorOrtAm).toISOString()).toBe(am);
+    await als(MA2, () => nach(REF2, "vor_ort", vor(1)));
+    expect(new Date((await zeile(REF2)).vor_ort_am).toISOString()).toBe(am);
+    expect((await zeile(REF2)).nachgemeldet_am).toBeTruthy();
+    await als(MA2, () => nach(REF2, "feierabend", vor(1)));
+    expect((await zeile(REF2)).feierabend_am).toBeTruthy();
+  });
+  it("mêmes gardes : autre personne, hors plan, sans « vor Ort », trop vieux, futur, sans compte", async () => {
+    expect(await als(MA1, () => fehler(() => nach(REF2, "unterwegs", vor(5))))).toMatch(/nur für die eigene Schicht/);
+    expect(await als(MA1, () => fehler(() => nach("02.11-08.11.26:9:5:MA-CS1", "unterwegs", vor(5))))).toMatch(/Schicht nicht im Plan/);
+    expect(await als(MA1, () => fehler(() => nach(REF_STORNO, "vor_ort", vor(5))))).toMatch(/findet nicht statt/);
+    expect(await als(MA1, () => fehler(() => nach(REF1, "vor_ort", vor(4 * 24 * 60))))).toMatch(/Zeitpunkt unbekannt/);
+    expect(await als(MA1, () => fehler(() => nach(REF1, "vor_ort", vor(-60))))).toMatch(/Zeitpunkt unbekannt/);
+    expect(await als(null, () => fehler(() => nach(REF1, "vor_ort", vor(1))), "anon")).toMatch(/permission denied/);
+  });
+  it("le retour (rollback) enlève la porte et la marque, les lignes restent", async () => {
+    const n = await wert("select count(*)::int from public.ma_checkin_status");
+    await db.exec("begin"); await db.exec(fs.readFileSync("supabase/rollback/20261223560000_ma_status_nachmelden_1223_inverse.sql", "utf8"));
+    expect(await wert("select count(*)::int from public.ma_checkin_status")).toBe(n);
+    expect(await wert("select count(*)::int from pg_proc where proname = 'ma_status_nachmelden'")).toBe(0);
+    await db.exec("rollback");
+  });
+});

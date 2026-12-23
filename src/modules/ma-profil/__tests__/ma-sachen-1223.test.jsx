@@ -87,6 +87,19 @@ describe("Anträge : Vorschuss et Tausch se voient", () => {
   });
 });
 
+describe("Aucun mot technique à l'écran du Mitarbeiter", () => {
+  it("Push au Plan : la cause en mots simples, jamais le code entre parenthèses", () => {
+    const plan = lies("modules/ma/MaPlan.jsx"); expect(plan).toContain("tt(pushGrundText(r.grund))"); expect(plan).not.toMatch(/"\s*\("\s*\+\s*r\.grund/);
+  });
+  it("Kamera : les deux scans du Mitarbeiter ne montrent pas « (NotFoundError) » ; le bureau garde le code", () => {
+    for (const f of ["modules/maB3/MaterialMa.jsx", "modules/material/components/MaterialMaBereich.jsx"]) expect(lies(f), f).toContain("<MaterialScan ohneCode");
+    expect(lies("modules/material/components/MaterialScan.jsx")).toContain("!ohneCode && kameraFehler.code"); expect(lies("modules/material/components/MaterialVerfolgung.jsx")).not.toContain("ohneCode");
+  });
+  it("Material nicht erhalten : plus d'« Eigentum der Maßnahme nicht gelesen » ni de « Zelle »", () => {
+    expect(lies("lib/entscheidungen.js")).not.toMatch(/Eigentum der Maßnahme nicht gelesen|Zusatz der Zelle wurde nicht gelesen/);
+  });
+});
+
 describe("Suche : les écrans du Mitarbeiter se trouvent", () => {
   it.each([["Urlaub", "Urlaub beantragen"], ["tank", "Kraftstoff"], ["Lohn", "Meine Lohnabrechnungen"], ["passw", "Passwort ändern"], ["Krank", "Krankmeldung"], ["unterkunft", "Meine Unterkunft"]])("« %s » trouve %s", (q, titel) => {
     expect(bereichTreffer(q).map((x) => x.titel)).toContain(titel);

@@ -136,18 +136,23 @@ export function beifahrerMitarbeiter({
   if (!vorschau || !Array.isArray(vorschau.dossiers)) {
     alle.push(satz("vorschau", BEIFAHRER_TEXT.VORSCHAU_NICHT_GELESEN, [], "heute"));
   } else {
+    // MA-2 (23.12.2026) : ABGELAUFEN se juge au jour de la SCHICHT (30 jours) ; une pièce encore valable aujourd'hui « läuft bald ab ».
+    // La même pièce lue deux fois (Nachweis et Akte) ne se dit qu'une fois.
+    const heuteIso = txt(vorschau.horizont && vorschau.horizont.von), gesagt = new Set();
+    const sage = (text, stueck) => { const k = `${text}|${stueck}`; if (stueck && gesagt.has(k)) return; gesagt.add(k); alle.push(satz("vorschau", text, [stueck], "heute")); };
     for (const d of vorschau.dossiers) {
       const stand = txt(d && d.stueck && d.stueck.stand);
       const stueck = txt(d && d.stueck && d.stueck.name);
+      const bis = txt(d && d.stueck && d.stueck.gueltigBis);
       if (stand === ABLAUF_STAND.ABGELAUFEN) {
-        alle.push(satz("vorschau", BEIFAHRER_TEXT.VORSCHAU_ABGELAUFEN, [stueck], "heute"));
+        sage(heuteIso && bis && bis >= heuteIso ? BEIFAHRER_TEXT.VORSCHAU_BALD : BEIFAHRER_TEXT.VORSCHAU_ABGELAUFEN, stueck);
       } else if (stand === ABLAUF_STAND.UNBEKANNT) {
-        alle.push(satz("vorschau", BEIFAHRER_TEXT.VORSCHAU_UNBEKANNT, [stueck], "heute"));
+        sage(BEIFAHRER_TEXT.VORSCHAU_UNBEKANNT, stueck);
       } else if (d && d.stueck && d.stueck.befristet) {
         //  Une pièce VALABLE qui entre dans l'horizon de la Vorschau est une
         //  pièce qui expire bientôt : l'horizon est déjà la borne, on ne
         //  recompte pas les jours ici.
-        alle.push(satz("vorschau", BEIFAHRER_TEXT.VORSCHAU_BALD, [stueck], "heute"));
+        sage(BEIFAHRER_TEXT.VORSCHAU_BALD, stueck);
       }
     }
   }

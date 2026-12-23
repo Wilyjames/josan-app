@@ -84,10 +84,17 @@ describe("T3 · la pastille de l'assistant", () => {
     expect(OHNE_KOMMENTAR).toMatch(/--t3-pille-unten:\s*calc\(var\(--t3-fuss\)[^;]*safe-area-inset-bottom/);
     expect(OHNE_KOMMENTAR).toMatch(/--t3-fuss:\s*max\(var\(--mobbar-h/);
   });
-  it("la place sous le contenu grandit de la pastille ; le bouton du chat s'empile au-dessus", () => {
+  it("23.12.2026 : DANS la barre du bas quand elle est là (elle couvrait « Öffnen » et « Fragen »), la barre lui garde sa place", () => {
+    const inBar = REGELN.find((r) => /:has\(\.mobbar\) \.jd-knopf\.jd-knopf\s*$/.test(r.kopf));
+    expect(inBar.innen).toMatch(/bottom:\s*calc\(\(var\(--t3-fuss\) - var\(--t3-pille\)\) \/ 2 \+ env\(safe-area-inset-bottom/);
+    expect(inBar.innen).toMatch(/z-index:\s*41/);
+    const bar = REGELN.find((r) => /:has\(\.jd-knopf\) \.mobbar\s*$/.test(r.kopf));
+    expect(bar.innen).toMatch(/padding-right:\s*calc\(var\(--t3-pille\)/);
+  });
+  it("la place sous le contenu suit la barre ; le bouton du chat se pose au-dessus d'elle", () => {
     const platz = REGELN.find((r) => /\.mobbar-platz\s*$/.test(r.kopf));
-    expect(platz.innen).toMatch(/--t3-pille/);
+    expect(platz.innen).toMatch(/--t3-fuss/);
     const fab = REGELN.find((r) => /\.chat-fab\.chat-fab\s*$/.test(r.kopf));
-    expect(fab.innen).toMatch(/bottom:\s*calc\(var\(--t3-pille-unten\) \+ var\(--t3-pille\)/);
+    expect(fab.innen).toMatch(/bottom:\s*var\(--t3-pille-unten\)/);
   });
 });

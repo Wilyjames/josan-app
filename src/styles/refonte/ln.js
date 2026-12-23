@@ -295,4 +295,6 @@ ${V} .lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .shell ${LN} .ln-bereiche>.ln-bereich .ln-card-t{white-space:nowrap}
 .shell ${LN} .ln-bereiche>.ln-bereich .ln-bereich-unter{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 }
+/* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
+@media(min-width:641px){.content>.ln-mgmt.rf-ln{margin-bottom:var(--sp-4)}}
 `;

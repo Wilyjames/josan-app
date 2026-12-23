@@ -41,6 +41,8 @@ export const FEIN_REGELN = Object.freeze([
   // D4 tablette et bureau (≥ 38.8125rem ; ordre du Chef « le CSS au niveau ordinateur aussi »), écrans V2 seulement : J flotte
   //   en bas à droite (src/styles.js, figé) ; une gouttière à droite lui est réservée — rien ne passe plus dessous.
   `@media screen and (min-width:38.8125rem){${SEITE} .shell .main>.content{padding-right:calc(3.5rem + 2rem)!important}}`,
+  // 23.12 · CSS-BUERO : la bande des modules va jusqu'au bord malgré la gouttière (elle s'arrêtait 62 avant), et la Lage ne réserve pas la place de J une deuxième fois.
+  `@media screen and (min-width:38.8125rem){${SEITE} .shell .main>.content>.zentrale:first-child{margin-right:calc(-3.5rem - 2rem)}${SEITE} .shell .main .sx.start-seite{padding-right:0}}`,
   // D6 — titres foncés (≥ 4,5:1) ; l'état reste en couleur secondaire dans la ligne d'état.
   ".v2e .v2e-karte .v2mz-satz[data-ton=ungemessen],.v2e .v2e-karte .v2e-satz[data-ton=ungemessen],.v2e .v2e-karte .v2l-gruppe h4,.v2e .v2e-karte h2,.v2e .v2e-karte h3{color:var(--tinte)}",
   // D7 — bouton inactif : la raison (déjà portée par title) devient visible sous le libellé, contraste plein.

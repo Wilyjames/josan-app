@@ -10,7 +10,7 @@
 export const STIL_ID = "planung-nach-vertrag-stil";
 
 export const PLANUNG_NACH_VERTRAG_CSS = [
-  ".pnv-wurzel{display:grid;gap:var(--sp-3)}",
+  ".pnv-wurzel{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}.pnv-wurzel>.pnv-teil{grid-template-columns:minmax(0,1fr)}",
   ".card.pnv-teil{display:grid;gap:var(--sp-2)}",
   ".pnv-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}",
   ".pnv-zeile>.pnv-name{font-weight:700;flex:1 1 220px;min-width:0}",

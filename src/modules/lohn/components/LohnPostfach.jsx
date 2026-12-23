@@ -31,5 +31,5 @@ export default function LohnPostfach({ onSeg = null }) {
     abwesenheitQuelle(antraegeQ.data ?? null, heute, fehlerText(antraegeQ)),
   ], [klaerungQ, abzugQ, abschlussQ, antraegeQ, heute]);
   return <Postfach titel="Lohn-Postfach" anker="lohn.postfach" quellen={quellen} quellenLabel={LABEL} heuteIso={heute}
-    onGeste={onSeg ? (g) => g && g.seg && onSeg(g.seg) : null} />;
+    onGeste={onSeg ? (g) => g && g.seg && onSeg(g.seg, g.monat || null) : null} />;
 }

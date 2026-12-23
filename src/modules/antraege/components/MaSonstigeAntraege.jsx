@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone 
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { prepFile, anhangOderOhneNetz } from "../../../lib/files.js";
-import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { SONSTIGE_KEY } from "../repository.js";
+import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { SONSTIGE_KEY } from "../repository.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx";
 // TERRAIN Tausch (M1.ba-04, 12.11.2026) — SANS RÉSEAU, L'ÉCRAN DIT CE QUI S'EST PASSÉ. Le dépôt et le « ja » du collègue partent en
 // file (storage n°404) : l'écran disait « gesendet ». Et un document joint sans réseau faisait jeter `saveFile` (n°416) : message
 // brut, demande NON déposée. Règle K1-OFFLINE : la demande part sans le document, et l'écran le dit.
@@ -60,6 +60,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
   const melden = async (s, key) => {
     const r = await statusMelden({ ref: s.ref, status: key, startIso: s.startIso, baustelle: s.baustelle });
     if (r.ok && r.zeile) setStatus((alt) => ({ ...alt, [s.ref]: r.zeile }));
+    if (r.wartet) setStatus((alt) => ({ ...alt, [s.ref]: { ...(alt[s.ref] || {}), [{ unterwegs: "unterwegsAm", vorort: "vorOrtAm", feierabend: "feierabendAm" }[key]]: new Date().toISOString() } }));   // MA-TELEFON 23.12 : sans réseau, le geste se voit tout de suite
     return r;
   };
   // ma-audit-fix-1208 CONFORT 6 (clé) : double appui — tant qu'un « vor Ort » court pour CETTE Schicht, le second ne part pas
@@ -83,7 +84,8 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     if (key === "vorort") { await check(s); return; }   // check dit déjà « Check-in gespeichert »
     const r = await melden(s, key);
     const st = CHECKIN_STATUS.find((x) => x.key === key);
-    if (r.ok) toast && toast(tt(st.toast));
+    if (r.wartet) toast && toast(tt("Kein Netz — wird automatisch gesendet, sobald Netz da ist."));
+    else if (r.ok) toast && toast(tt(st.toast));
     else toast && toast(tt(r.fehler || "Status nicht gespeichert"), "warn");
   };
   if (!schichten.length) return <div className="hint">{tt("Diese Woche keine eingeplanten Schichten.")}</div>;
@@ -534,7 +536,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, weeks =
                         « orange ») : une recette qui la lisait ne pouvait pas
                         les séparer. `data-status` porte la clé, jamais le mot
                         traduit — aucun changement visuel. */}
-                    <span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span></div>
+                    <WartetAufNetz schluessel={SONSTIGE_KEY} liste="antraege" id={a.id} klasse="kf-chip orange"><span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span></WartetAufNetz></div>
                   {antragWorum(a, mitarbeiter) && <div className="kf-item-z" data-testid="antrag-worum"><span>{antragWorum(a, mitarbeiter)}</span></div>}{/* MA-3 (23.12) : quelle Schicht, avec qui, demandé quand */}
                   {a.grund && <div className="kf-item-g">{a.grund}</div>}{a.typ === "vorschuss" && vorschussAbzugText(a) && <div className="kf-item-g" data-testid="ma-vorschuss-abzug">✂ {vorschussAbzugText(a, new Date(), tt)}</div>}{/* M1.ba-01 (12.11) : ce qui est retenu, et quand le reste est dû (antraege/logic.js vorschussAbzugText) */}
                   {a.bearbeitungNotiz && <div className="kf-item-g">📝 {a.bearbeitungNotiz}</div>}
