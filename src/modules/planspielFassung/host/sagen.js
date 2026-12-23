@@ -20,7 +20,7 @@ export function sagen(bericht, teile, wann, rechte = null, qstand = [], gefallen
   const aus = [...tief].map(([was, am]) => ({ was, grund: 'keine Antwort vom Server', ...(Number.isFinite(am) ? { stand: iso(am) } : {}) }))
   for (const x of nichtGelesenListe(b, teile, wann).filter((y) => !nurDaher(y.teil)).map((x) => {
     if (x.kurz === KEIN_RECHT) return { was: x.was, grund: KEIN_RECHT }
-    const fehlt = /Es fehlt: (.+?)\.(?: Letzter Stand|$)/.exec(x.satz), fw = fehlt ? worte(fehlt[1]) : '', g = fehlt ? (fw ? 'es fehlt: ' + fw : '') : nichtLesbar(grund.get(x.teil)).slice(NICHT_GELESEN.length).replace(/^: /, '')
+    const fehlt = /Es fehlt: (.+?)\.(?: Letzter Stand|$)/.exec(x.satz), fw = fehlt ? worte(fehlt[1]) : '', g = fehlt ? (fw && fw !== x.was ? 'es fehlt: ' + fw : '') : nichtLesbar(grund.get(x.teil)).slice(NICHT_GELESEN.length).replace(/^: /, '')
     return { was: x.was, ...(g ? { grund: g } : {}), ...(wann.has(x.teil) ? { stand: iso(wann.get(x.teil)) } : {}) }
   })) aus.push(x)
   // livré malgré une source tombée, ou tombé sans qu'aucun Teil le déclare : la source est nommée ; sans mot humain, elle se tait (un autre écran de l'app)
