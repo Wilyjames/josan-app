@@ -45,6 +45,8 @@
 /* ---- Funktionen in der Ansicht: eine Zeile je Funktion, links der Name, rechts der Wert von jetzt ---- */
 #tafelR .mvf{padding-top:var(--a2);padding-bottom:var(--a2)}
 #tafelR .mvf button{display:flex;align-items:center;justify-content:flex-start;gap:var(--a3);width:calc(100% + var(--a4));min-width:0;min-height:44px;padding:var(--a1) var(--a2);margin:0 calc(var(--a2) * -1);border:0;border-radius:var(--r1);background:none;color:var(--txt);font-size:14px;line-height:18px;font-weight:500;text-align:left;cursor:pointer}
+/* In den Ansichten mit data-m liegt das Feld in der Fläche von stil-zz3-modi.css: Dort füllen die Zeilen sie genau aus. */
+#tafelR.modi>.mvf button{width:100%;margin:0}
 #tafelR .mvf button+button{box-shadow:0 -1px 0 var(--haar)}
 #tafelR .mvf button:hover{background:var(--hauch)}
 #tafelR .mvf button.an{background:var(--p3)}
