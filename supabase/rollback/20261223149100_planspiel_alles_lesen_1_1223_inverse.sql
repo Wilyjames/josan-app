@@ -1,5 +1,5 @@
 -- UMKEHR von 20261223149100 : dieselben Stellen zurück, dann die Leseregel und die Funktion weg. Wiederholbar.
-do $do$ begin if to_regclass('public.ln_mail_einstellungen') is not null then drop policy if exists ln_mail_einstellungen_planspiel on public.ln_mail_einstellungen; end if; end $do$;
+do $do$ declare t text; begin foreach t in array array['ln_mail_einstellungen', 'ist_zeiten', 'kraftstoff_wochen'] loop if to_regclass('public.' || t) is not null then execute format('drop policy if exists %I on public.%I', t || '_planspiel', t); end if; end loop; end $do$;
 do $do$
 declare
   z record; o oid; n int; d text;
@@ -24,9 +24,17 @@ begin
     ('planspiel_motoren_lesen_1223', $a$if public.zwilling_regler_leitung(ich) is null and not public.planspiel_alles_lesen() /* 149100 */ then$a$, $a$if public.zwilling_regler_leitung(ich) is null then$a$),
     ('v2_erinnerungen_zurueckgezogen', $a$or (public.zwilling_regler_leitung(auth.uid()) is null and not public.planspiel_alles_lesen()) /* 149100 */ then$a$, $a$or public.zwilling_regler_leitung(auth.uid()) is null then$a$),
     ('planspiel_kom_lesen', $a$v_leitung := public.zwilling_regler_leitung(ich) is not null or public.planspiel_alles_lesen() /* 149100 */;$a$, $a$v_leitung := public.zwilling_regler_leitung(ich) is not null;$a$),
-    ('n3_ereignis_starts_lesen', $a$and (p.drole in ('chefin', 'master', 'einsatzleiter') or public.planspiel_alles_lesen()) /* 149100 */)$a$, $a$and p.drole in ('chefin', 'master', 'einsatzleiter'))$a$)
+    ('n3_ereignis_starts_lesen', $a$and (p.drole in ('chefin', 'master', 'einsatzleiter') or public.planspiel_alles_lesen()) /* 149100 */)$a$, $a$and p.drole in ('chefin', 'master', 'einsatzleiter'))$a$),
+    ('netz_eskalation_lesen', $a$v_wer uuid := case when public.netz_eskalation_an() and public.tagesbericht_ablauf_an() and public.planspiel_alles_lesen() /* 149100 */ then auth.uid() else public.netz_eskalation_leitung() end;$a$, $a$v_wer uuid := public.netz_eskalation_leitung();$a$),
+    ('netz_zwilling_verlauf', $a$v_wer uuid := case when public.netz_motor_an() and public.planspiel_alles_lesen() /* 149100 */ then auth.uid() else public.netz_motor_leitung() end;$a$, $a$v_wer uuid := public.netz_motor_leitung();$a$),
+    ('zwilling_messung_lesen', $a$if not (public.zwilling_messung_darf(p_profil) or (p_profil <> 'lohn' and public.planspiel_alles_lesen())) /* 149100 */ then$a$, $a$if not public.zwilling_messung_darf(p_profil) then$a$),
+    ('v2_selbst_faelle', $a$if not public.planspiel_alles_lesen() /* 149100 */ and (case when public.zwilling_selbst_recht_an()$a$, $a$if (case when public.zwilling_selbst_recht_an()$a$),
+    ('client_fehler_uebersicht', $a$if auth.uid() is null or not (public.authorize('config.write') or public.planspiel_alles_lesen()) /* 149100 */ then$a$, $a$if auth.uid() is null or not public.authorize('config.write') then$a$),
+    ('verlauf_seite', $a$v_alle := (public.app_state_lesbar('state:eventlog') and public.app_state_lese_recht('verlauf.alle_lesen')) or public.planspiel_alles_lesen() /* 149100 */;$a$, $a$v_alle := public.app_state_lesbar('state:eventlog') and public.app_state_lese_recht('verlauf.alle_lesen');$a$),
+    ('planspiel_zeit_lesen_1223', $a$or coalesce(public.authorize('ln.select'), false) or public.planspiel_alles_lesen() /* 149100 */;$a$, $a$or coalesce(public.authorize('ln.select'), false);$a$)
   ) t(fn, alt, neu) loop
-    select count(*), min(p.oid::bigint)::oid into n, o from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = z.fn;
+    select count(*), min(p.oid::bigint)::oid into n, o from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = z.fn
+       and (position(z.alt in p.prosrc) > 0 or position('/* 149100 */' in p.prosrc) > 0);
     if n = 0 then continue; end if;
     if n > 1 then raise exception 'Planspiel alles lesen : % gibt es %-mal ; nichts geändert', z.fn, n; end if;
     d := pg_catalog.pg_get_functiondef(o);

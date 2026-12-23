@@ -10,6 +10,7 @@ import { rechteLaden } from '../../../../lib/rechte.js'
 import { medizinProfilSetzen } from '../../../verwaltung/medizinUrteil.js'
 import { alleTeile } from '../lauf.js'
 import { kontextNeu, berlin } from '../kontext.js'
+import { lesesicht, leseAkteur } from '../lesesicht.js'
 import { VORRAT } from './klient.js'
 import { AUS_SCHALTER } from './vorrat.js'
 import { RUFE } from './vorrat.gen.js'
@@ -27,11 +28,11 @@ const leihe = (l) => leihen(l, { client: queryClient, speicher: localStorage })
 const VORAB_ROLLEN = ['chefin', 'master']
 export async function motorStarten({ profil, karte, akteur, geliehen, fragen, senden }) {
   // le profil de la session, comme la racine de l'app (useRechteStand) : sans lui, un Nachweis que le serveur ne montre pas à ce profil passerait pour « en ordre »
-  karteSetzen(karte); setVerlaufAkteur(akteur); medizinProfilSetzen(profil); leihe(geliehen)
+  karteSetzen(karte); setVerlaufAkteur(leseAkteur(akteur, profil)); medizinProfilSetzen(profil); leihe(geliehen)
   // ce que le moteur demande toujours part maintenant, d'un coup ; les Teile le trouvent en route ou déjà là (vorrat.js)
   VORRAT.an = () => !schalterAn(AUS_SCHALTER); const V = VORRAT.dieser, basis = String(supabase.rest.url).replace(/\/rest\/v1\/?$/, '')
   // nur für die Rollen, bei denen die Liste aufgenommen wurde: eine andere fragt, was sie braucht, der Reihe nach wie bisher
-  if (VORAB_ROLLEN.includes(profil)) V.vorholen({ rufe: RUFE, heute: berlin(Date.now()).tag, profil, schicken: (pfad, init) => supabase.rest.fetch(basis + pfad, init) }).catch((e) => console.error(e))
+  if (VORAB_ROLLEN.includes(lesesicht(profil))) V.vorholen({ rufe: RUFE, heute: berlin(Date.now()).tag, profil: lesesicht(profil), schicken: (pfad, init) => supabase.rest.fetch(basis + pfad, init) }).catch((e) => console.error(e))
   // les écouteurs de l'app (mémoires d'un écran) entendent ce que l'hôte transmet, comme sur le fil de l'écran
   const hoerer = new Set(); if (globalThis.window && window.storage) window.storage.subscribe = (f) => { hoerer.add(f); return () => hoerer.delete(f) }
   // les droits des profils : l'app les charge à son démarrage, ici personne d'autre ne le fait. Pas lus : les Teile le disent, comme à l'écran
@@ -42,7 +43,7 @@ export async function motorStarten({ profil, karte, akteur, geliehen, fragen, se
   const A = antriebNeu({
     teile: alleTeile, leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt: lebtNeu(supabase), inZweiZeiten: () => fragen('inZweiZeiten'),
     // ce que l'app garde 15 s est effacé chez elle par la sonnette ; ici, avant chaque passage
-    kontext: (alt) => { V.beginn(); frischEreignis(null); return kontextNeu({ sb: supabase, profil, alt }) },
+    kontext: (alt) => { V.beginn(); frischEreignis(null); setVerlaufAkteur(leseAkteur(akteur, profil)); return kontextNeu({ sb: supabase, profil: lesesicht(profil), wer: profil, alt }) },
     gib, gibAusfall: ruf('gibAusfall'), gibDran: ruf('gibDran'), gibWege: ruf('gibWege'), arbeitet: (an) => { if (!an) V.ende(); ruf('arbeitet')(an) }, fortschritt: (n, von) => senden({ art: 'fortschritt', n, von }),
     messung: (name, start, ende) => senden({ art: 'mess', name, start: performance.timeOrigin + start, ende: performance.timeOrigin + ende }),
   })

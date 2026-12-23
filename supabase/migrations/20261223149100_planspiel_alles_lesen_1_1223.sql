@@ -1,11 +1,14 @@
 -- =============================================================================
--- 20261223149100 · PLANSPIEL, ALLES LESEN, erster Teil (Chef, 23.12.2026, 14:53 ; docs/plan-1217/planspiel-direkt-1223/RECHTE-PLANSPIEL-1223.md)
--- Zwanzig LESENDE Funktionen, die nur der Leitung antworteten, antworten auch dem, der « planspiel.lesen » hat.
--- SCHALTER : app_config.read_from["planspiel:alles_lesen_1223"] = 'an'. Fehlt er : jede Funktion urteilt wie gestern.
+-- 20261223149100 · PLANSPIEL, ALLES LESEN (Chef, 23.12.2026, 14:53 ; docs/plan-1217/planspiel-direkt-1223/RECHTE-PLANSPIEL-1223.md)
+-- Wer « planspiel.lesen » hat, liest im Planspiel, was die Geschäftsführung dort liest : 27 lesende Funktionen, drei Tabellen ; vier Schlüssel kommen mit 20261223659100.
+-- SCHALTER : app_config.read_from["planspiel:alles_lesen_1223"] = 'an'. Fehlt er : alles urteilt wie gestern.
+-- NUR IM PLANSPIEL : die Anfrage muss sich als sein Rechner ausweisen (Kopfzeile x-client-info, direkt/arbeiter/klient.js). Kein Bildschirm der App zeigt dadurch mehr.
+--   Die Kopfzeile ist KEIN Schutz (jeder kann sie schicken), sie grenzt nur ein. Der Schutz ist das Recht, und was unten zu bleibt.
 -- DAS RECHT : planspiel_darf_fuer(…, 'planspiel.lesen') aus 20261223160000. Fehlt diese Funktion : zu.
 -- KEINE gemeinsame Wache wird weiter (tagesbericht_konto, netz_motor_leitung, zwilling_regler_garde … : durch sie gehen auch Schreibwege) ;
--- die Bedingung steht in der lesenden Funktion selbst, und nur in einer, die nicht schreiben kann (STABLE oder IMMUTABLE), sonst bricht die Migration ab.
--- WEITER ZU, für alle wie gestern : Lohn und Kosten je Person, Lohnsumme je Baustelle (lohnkosten_je_baustelle), Verbandbuch, geschützte Fakten.
+--   die Bedingung steht in der lesenden Funktion selbst, und nur in einer, die nichts schreibt (STABLE, oder ihr Text enthält kein insert, update, delete).
+-- WEITER ZU, wie gestern : Lohn und Kosten je Person, Lohnsumme je Baustelle (lohnkosten_je_baustelle), die Messung des Lohns, Verbandbuch, medizinische Dokumente,
+--   geschützte Fakten, private Gründe einer Abwesenheit (state:antraege und Stammdaten kommen weiter gekürzt, der Verlauf mit seinen Masken).
 -- Ein ausgeschalteter Bereich bleibt « ausgeschaltet ». Steht in einer Funktion etwas anderes als erwartet : Abbruch, nichts geändert. Wiederholbar.
 -- UMKEHR : supabase/rollback/20261223149100_planspiel_alles_lesen_1_1223_inverse.sql
 -- =============================================================================
@@ -15,7 +18,8 @@ as $f$
 declare
   v boolean;
 begin
-  if auth.uid() is null then return false; end if;
+  if strpos(coalesce(current_setting('request.headers', true), ''), 'josan-planspiel') = 0 then return false; end if;   -- der schnelle Weg jeder anderen Anfrage
+  if auth.uid() is null or left(coalesce(current_setting('request.headers', true)::jsonb ->> 'x-client-info', ''), 15) <> 'josan-planspiel' then return false; end if;
   if coalesce((select c.value ->> 'planspiel:alles_lesen_1223' from public.app_config c where c.key = 'read_from'), '') <> 'an' then return false; end if;
   if to_regprocedure('public.planspiel_darf_fuer(uuid, text)') is null then return false; end if;
   execute 'select public.planspiel_darf_fuer($1, $2)' into v using auth.uid(), 'planspiel.lesen'::text;
@@ -50,13 +54,24 @@ begin
     ('planspiel_motoren_lesen_1223', $a$if public.zwilling_regler_leitung(ich) is null then$a$, $a$if public.zwilling_regler_leitung(ich) is null and not public.planspiel_alles_lesen() /* 149100 */ then$a$),
     ('v2_erinnerungen_zurueckgezogen', $a$or public.zwilling_regler_leitung(auth.uid()) is null then$a$, $a$or (public.zwilling_regler_leitung(auth.uid()) is null and not public.planspiel_alles_lesen()) /* 149100 */ then$a$),
     ('planspiel_kom_lesen', $a$v_leitung := public.zwilling_regler_leitung(ich) is not null;$a$, $a$v_leitung := public.zwilling_regler_leitung(ich) is not null or public.planspiel_alles_lesen() /* 149100 */;$a$),
-    ('n3_ereignis_starts_lesen', $a$and p.drole in ('chefin', 'master', 'einsatzleiter'))$a$, $a$and (p.drole in ('chefin', 'master', 'einsatzleiter') or public.planspiel_alles_lesen()) /* 149100 */)$a$)
+    ('n3_ereignis_starts_lesen', $a$and p.drole in ('chefin', 'master', 'einsatzleiter'))$a$, $a$and (p.drole in ('chefin', 'master', 'einsatzleiter') or public.planspiel_alles_lesen()) /* 149100 */)$a$),
+    ('netz_eskalation_lesen', $a$v_wer uuid := public.netz_eskalation_leitung();$a$, $a$v_wer uuid := case when public.netz_eskalation_an() and public.tagesbericht_ablauf_an() and public.planspiel_alles_lesen() /* 149100 */ then auth.uid() else public.netz_eskalation_leitung() end;$a$),
+    ('netz_zwilling_verlauf', $a$v_wer uuid := public.netz_motor_leitung();$a$, $a$v_wer uuid := case when public.netz_motor_an() and public.planspiel_alles_lesen() /* 149100 */ then auth.uid() else public.netz_motor_leitung() end;$a$),
+    ('zwilling_messung_lesen', $a$if not public.zwilling_messung_darf(p_profil) then$a$, $a$if not (public.zwilling_messung_darf(p_profil) or (p_profil <> 'lohn' and public.planspiel_alles_lesen())) /* 149100 */ then$a$),
+    ('v2_selbst_faelle', $a$if (case when public.zwilling_selbst_recht_an()$a$, $a$if not public.planspiel_alles_lesen() /* 149100 */ and (case when public.zwilling_selbst_recht_an()$a$),
+    ('client_fehler_uebersicht', $a$if auth.uid() is null or not public.authorize('config.write') then$a$, $a$if auth.uid() is null or not (public.authorize('config.write') or public.planspiel_alles_lesen()) /* 149100 */ then$a$),
+    ('verlauf_seite', $a$v_alle := public.app_state_lesbar('state:eventlog') and public.app_state_lese_recht('verlauf.alle_lesen');$a$, $a$v_alle := (public.app_state_lesbar('state:eventlog') and public.app_state_lese_recht('verlauf.alle_lesen')) or public.planspiel_alles_lesen() /* 149100 */;$a$),
+    ('planspiel_zeit_lesen_1223', $a$or coalesce(public.authorize('ln.select'), false);$a$, $a$or coalesce(public.authorize('ln.select'), false) or public.planspiel_alles_lesen() /* 149100 */;$a$)
   ) t(fn, alt, neu) loop
-    select count(*), min(p.oid::bigint)::oid into n, o from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = z.fn;
-    if n = 0 then raise notice 'Planspiel alles lesen : % fehlt hier', z.fn; continue; end if;
+    select count(*), min(p.oid::bigint)::oid into n, o from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = z.fn
+       and (position(z.alt in p.prosrc) > 0 or position('/* 149100 */' in p.prosrc) > 0);
+    if n = 0 then
+      if not exists (select 1 from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = z.fn) then raise notice 'Planspiel alles lesen : % fehlt hier', z.fn; continue; end if;
+      raise exception 'Planspiel alles lesen : in % steht die Wache nicht wie erwartet ; nichts geändert', z.fn;
+    end if;
     if n > 1 then raise exception 'Planspiel alles lesen : % gibt es %-mal ; nichts geändert', z.fn, n; end if;
     d := pg_catalog.pg_get_functiondef(o);
-    if (select p.provolatile from pg_catalog.pg_proc p where p.oid = o) = 'v' then raise exception 'Planspiel alles lesen : % kann schreiben ; nichts geändert', z.fn; end if;
+    if (select p.provolatile = 'v' and p.prosrc ~* '\m(insert\s+into|update\s+public|delete\s+from|merge\s+into|nextval|truncate)' from pg_catalog.pg_proc p where p.oid = o) then raise exception 'Planspiel alles lesen : % kann schreiben ; nichts geändert', z.fn; end if;
     if position('/* 149100 */' in d) > 0 then continue; end if;   -- schon gesetzt
     if (length(d) - length(replace(d, z.alt, ''))) / length(z.alt) <> 1 then
       raise exception 'Planspiel alles lesen : in % steht die Wache nicht wie erwartet ; nichts geändert', z.fn;
@@ -66,9 +81,11 @@ begin
 end
 $do$;
 
--- Mail-Einstellungen der Leistungsnachweise : nur ansehen (die Schreibregeln der Tabelle bleiben)
-do $do$ begin
-  if to_regclass('public.ln_mail_einstellungen') is null then return; end if;
-  drop policy if exists ln_mail_einstellungen_planspiel on public.ln_mail_einstellungen;
-  create policy ln_mail_einstellungen_planspiel on public.ln_mail_einstellungen for select to authenticated using ((select public.planspiel_alles_lesen()));
+-- Drei Tabellen, die die Zeilenregel (RLS) ganz schließt : nur ansehen. Jede Schreibregel bleibt, wie sie ist.
+do $do$ declare t text; begin
+  foreach t in array array['ln_mail_einstellungen', 'ist_zeiten', 'kraftstoff_wochen'] loop
+    if to_regclass('public.' || t) is null then continue; end if;
+    execute format('drop policy if exists %I on public.%I', t || '_planspiel', t);
+    execute format('create policy %I on public.%I for select to authenticated using ((select public.planspiel_alles_lesen()))', t || '_planspiel', t);
+  end loop;
 end $do$;

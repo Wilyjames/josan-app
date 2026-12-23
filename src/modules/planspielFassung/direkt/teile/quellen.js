@@ -87,7 +87,7 @@ export const teil = {
     if (!durch && !QSTAND.some((x) => x.quelle === 'leitstand')) QSTAND.push({ quelle: 'durchfuehrung', name: 'Durchführung', zustand: 'nicht_gelesen', grund: 'fehler', gelesenAm: null })
     if (tor.e) QSTAND.push({ quelle: 'bestaetigung', name: 'Bestätigungen der Schichten', zustand: 'nicht_gelesen', grund: 'fehler', gelesenAm: null })
     // la somme de la paie déposée par Baustelle est à la direction seule (AFFECTATION-1223, COORD2) : aux autres profils, les lecteurs des maisons ne la demandent pas
-    if (!LEITUNG.includes(K.profil) && IQ && typeof IQ === 'object') IQ.ohneLohnSumme = true
+    if (!LEITUNG.includes(K.wer ?? K.profil) && IQ && typeof IQ === 'object') IQ.ohneLohnSumme = true
     return { Q, ST, I, IQ, QSTAND }
   },
 }

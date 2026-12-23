@@ -40,7 +40,7 @@ export const teil = {
   tabellen: ['app_state#state:fuelreq', 'app_state#state:fuhrpark', 'app_state#state:verwaltung', 'app_state#state:qualis', 'app_state#state:ln'],
   kopieSelbst: ['state:fuelreq'],   // il ne lit pas cette clé : la maison Kraftstoff la lit et le dit (teile/bau.js)
   async rechne(K) {
-    const ansichten = await schirmeLesen(K.profil)
+    const ansichten = await schirmeLesen('wer' in K ? K.wer : K.profil)
     const jetzt = dokumenteAus({ ansichten, BAU: K.BAU, schichten: Array.isArray(K.IQ.schichten) ? K.IQ.schichten : null, sperren: await sperrenLesen(K.IQ.mitarbeiter, K.heute), heute: K.heute, sonntag: plus(K.montag, 6) })
     // l'état de la Rechnung : seulement s'il vient d'être lu dans ce passage (`gern` met lnGeld avant), jamais celui d'avant
     const davor = K.werte.get('DOKUMENTE') || (('letzte' in K && K.letzte.get('DOKUMENTE')) || {}).wert || null, von = (h) => new Map(L(((K.BAU[h] || {}).m || {}).objekte).map((o) => [o.id, o]))
