@@ -46,7 +46,9 @@ export function GesteBlatt({ wahl, onStand, onZu, porten: gegeben = null }) {
   const neu = () => { setDa(null); setNr((n) => n + 1); };
   // pendant l'exécution, Escape ne ferme pas : le résultat et son « Rückgängig » seraient perdus
   const abbrechen = (e) => { e.preventDefault(); if (!ref.current || !ref.current.querySelector('[data-hand="liste"][aria-busy="true"]')) onZu(); };
-  const fertig = (erg) => onStand(["ganz", "teilweise", "nichts", "zurueck"].includes(erg.stand) ? erg.stand : "teilweise", erg.satz || "");
+  // un pas laissé à la main : la page n'entend jamais « tout est fait »
+  const fertig = (erg) => { const st = ["ganz", "teilweise", "nichts", "zurueck"].includes(erg.stand) ? erg.stand : "teilweise", n = da ? da.selbst.length : 0;
+    onStand(st === "ganz" && n ? "teilweise" : st, st === "ganz" && n ? `Die App hat ihre Schritte gemacht. ${zahl(n)} ${n === 1 ? "bleibt" : "bleiben"} von Hand.` : erg.satz || ""); };
   const zuKnopf = <Gesten><Knopf onClick={onZu}>Schließen</Knopf></Gesten>;
   return createPortal(
     <dialog ref={ref} className="pfg-dialog" aria-label={wahl.titel} onCancel={abbrechen} data-geste="">
