@@ -1601,6 +1601,16 @@
     ]
    ]
   },
+  "src/modules/ln/lnFrischNachUrteil.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Neuf, lu en entier le 23.12 : clé fix:ln_frisch_nach_urteil_1222 (AUS) : après une décision, l'écran relit la carte des LN au lieu de reposer son ancienne copie ; relecture impossible, rien n'est écrit."
+    ]
+   ]
+  },
   "src/modules/ln/lnMonatSperre.js": {
    "lignes": 85,
    "tranches": [
@@ -2263,6 +2273,16 @@
      1,
      33,
      "Neu, lu 23.12 : PUR : zeitbefundFaelle complète les cas de lnZeitbefundOffenQuelle par la première Schicht en attente (semaine, LN, nombre) ; undefined et null restent « pas lu » et « refusé » ; fallStand : offen, frei ou nicht_gelesen. Le statut seul, aucune heure."
+    ]
+   ]
+  },
+  "src/modules/ln/zielZeigen.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Neuf, lu en entier le 23.12 : amène la Baustelle visée par un lien en haut de l'écran et la suit quatre secondes ; le premier geste de la personne arrête tout ; aucune donnée."
     ]
    ]
   },
@@ -3033,6 +3053,16 @@
      1,
      40,
      "Garde d'écriture concurrente : fokusMerken/feldGeaendert n'écrivent au blur que si la valeur a changé depuis le focus (évite d'écraser la saisie d'un collègue), nurGeaendert pour « Bearbeiten » d'un Nachtrag ; zahlWort accorde le mot. Technique, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/handlungsbedarf.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Neuf, lu en entier le 23.12 : les mots du Handlungsbedarf d'un Los (trois positions au plus, première facture ouverte) et ses formats, sortis d'alarmZentrale.js pour rompre un cycle ; pur."
     ]
    ]
   },
@@ -7943,6 +7973,16 @@
      464,
      706,
      "G3 lernen_annehmen (l.471) et _ablehnen (l.487). D2 vertretungRpc (l.524) : lesen, plan, fenster_schreiben (l.527), kann_nicht (l.528) ; rangSetzen/geteiltSetzen (l.559/563) passent par stamm_schreiben. Canal Team : kanalVermerken deux essais (l.589, rpc l.594), teamSendenEcht → dispoNachrichtenRepository.senden (l.615, cloche du message direct). Ziele : ziele_schreiben (l.650), messpunkt (l.655), zielbezug (l.665), lectures jauge/auszuege. A+3 stufen_schwaerzen (l.700). Aucun niveau d'autonomie lu, aucun événement émis hors cloche Team. · Relu 23.12 (diff depuis 3ad4ba9ac80) : planLesen passe par vorabRpc (REGEL.LEITUNG) : un profil que le serveur refuserait ne demande pas. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/ruhigeSignale1223.jsx": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : redessine « Mein Zwilling » dans la Lage quand le Worker a compté le nouvel état ; éteinte, l'écran seul ; aucune écriture."
     ]
    ]
   },

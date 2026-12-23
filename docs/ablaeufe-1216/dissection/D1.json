@@ -3206,7 +3206,8 @@
    "id": "app.zwillingFertig",
    "titre_de": "Zwilling fertig — nur Geänderte benachrichtigen",
    "appels": [
-    "src/legacy/App.jsx:8909"
+    "src/legacy/App.jsx:8909",
+    "src/legacy/App.jsx:8910"
    ],
    "ecrit": [
     {
@@ -24548,6 +24549,14 @@
    ],
    "raison": "Cloche dérivée des gestes « Änderung beantragen » et « Änderung ablehnen » (abwesenheit:aenderung_glocke_1223, AUS) ; aucune donnée métier écrite",
    "teil": "abwma"
+  },
+  {
+   "id": "maDesign2.dochKommenGlocke",
+   "appels": [
+    "src/modules/maDesign2/plan/planGesten.js:47"
+   ],
+   "raison": "« Ich kann doch kommen » : retire la cloche de l'Absage devenue fausse ; le message lui-même part par setMsgs de l'hôte et maMeldungSenden (notifications.maMeldungSenden). Une panne laisse la cloche.",
+   "teil": "mab"
   }
  ],
  "nonEcritures": [
@@ -25091,6 +25100,13 @@
    ],
    "raison": "paie — hors dissection (Ist-Zeit nach Monatsabschluss → dispo:lohn, lohn_klaerung) ; ABL garde les titres existants",
    "teil": "abwma"
+  },
+  {
+   "appels": [
+    "src/modules/dispoteam/komm/ohneAntwort.js:36"
+   ],
+   "raison": "Map.delete en mémoire : un fil auquel le bureau a répondu n'attend plus (komm:ohne_antwort_1223)",
+   "teil": "dispoteam"
   }
  ],
  "ecrans": [

@@ -785,6 +785,26 @@
      "Neuf, lu en entier le 23.12 : la question avant la Freigabe d'un LN Büro : quoi, à qui, quand ; réglages illisibles = « nicht gelesen » ; sans oui en base, dit que rien ne part seul ; freigabeSperre refuse un document non lu, une Pflichtangabe ouverte ou l'absence de signature du bureau. Lit les réglages, n'écrit rien."
     ]
    ]
+  },
+  "src/modules/ln/lnFrischNachUrteil.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Neuf, lu en entier le 23.12 : clé fix:ln_frisch_nach_urteil_1222 (AUS) : après une décision, l'écran relit la carte des LN au lieu de reposer son ancienne copie ; relecture impossible, rien n'est écrit."
+    ]
+   ]
+  },
+  "src/modules/ln/zielZeigen.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Neuf, lu en entier le 23.12 : amène la Baustelle visée par un lien en haut de l'écran et la suit quatre secondes ; le premier geste de la personne arrête tout ; aucune donnée."
+    ]
+   ]
   }
  },
  "gestes": [

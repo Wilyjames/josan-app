@@ -1836,6 +1836,26 @@
     ]
    ]
   },
+  "src/modules/abwesenheit/components/ErsatzSuchenLinks.jsx": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Neuf, lu en entier le 23.12 : sous une absence, un lien par Schicht encore tenue (sept au plus, puis « + n weitere ») vers le Wochenplan ; navigation seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/ersatzSchichten.js": {
+   "lignes": 13,
+   "tranches": [
+    [
+     1,
+     13,
+     "Neuf, lu en entier le 23.12 : les Schichten d'une personne absente encore au plan, d'aujourd'hui à la fin de l'absence, triées ; pur."
+    ]
+   ]
+  },
   "src/modules/abwesenheit/zeitraumZusatz.js": {
    "lignes": 9,
    "tranches": [
@@ -2701,6 +2721,16 @@
     ]
    ]
   },
+  "src/modules/dispoteam/komm/OhneAntwort.jsx": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Neuf, lu en entier le 23.12 : la phrase « n Personen warten auf Antwort » et son filtre, rien si la liste est vide ; affichage seul."
+    ]
+   ]
+  },
   "src/modules/dispoteam/komm/PostfachAktionen.jsx": {
    "lignes": 101,
    "tranches": [
@@ -2981,6 +3011,26 @@
     ]
    ]
   },
+  "src/modules/dispoteam/komm/ohneAntwort.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 23.12 : clé komm:ohne_antwort_1223 (AUS) : depuis quand une personne attend, Notfall puis Problem puis le plus ancien, sept jours au plus, avis automatiques écartés ; Map en mémoire, aucune lecture ni écriture."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/ohneAntwortHook.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Neuf, lu en entier le 23.12 : ce que Team › Chats montre sous la même clé ; éteinte, les lignes telles quelles ; un fil archivé n'est pas compté."
+    ]
+   ]
+  },
   "src/modules/dispoteam/komm/postfachAktionen.js": {
    "lignes": 150,
    "tranches": [
@@ -3208,6 +3258,26 @@
      1,
      8,
      "Constante TEAM_RAIL du rail Team (Chats, Aufgaben, Anforderungen), gelée ; Anträge et Mitteilungen volontairement absents. Pure donnée d'UI, aucune écriture ni droit."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/components/LageZuerst.jsx": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/lageZuerst.js": {
+   "lignes": 124,
+   "tranches": [
+    [
+     1,
+     124,
+     "Neuf, lu en entier le 23.12 : clé durchfuehrung:lage_zuerst_1223 (AUS) : range chaque Einsatz ouvert dans une seule cause, nomme la suite pour la paie sans rien calculer en euros ; un mois clos ne va jamais dans le geste en lot ; pur."
     ]
    ]
   },
@@ -3741,6 +3811,16 @@
     ]
    ]
   },
+  "src/modules/einsatzsteuerung/kostenLuecken1223.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 23.12 : un poste de coût dont une partie manque perd son montant et gagne son motif ; un loyer de 0 saisi reste un vrai 0 ; une lecture pas finie n'est pas une saisie manquante ; pur."
+    ]
+   ]
+  },
   "src/modules/einsatzsteuerung/logic.js": {
    "lignes": 5464,
    "tranches": [
@@ -4258,6 +4338,16 @@
      640,
      835,
      "Fin de kopieZiele (aucun défaut, refuse liste vide ou réduite au jour d'origine), kopiePlan (id neuf par jour), détection par mots-clés MOTS/KRITISCH_MOTS, hinweisVorschlagen (toujours vorgeschlagen, quelle import, roh), eigentumVorschlag (« nicht von Josan » -> vœu fremd), einweisungVorschlag (pflicht seulement), aperçu d'import : zellenSchluessel, zellText, istUnbekannt, unbekannteZellen, unbekannteOhneEntscheidung, darfBestaetigen (garde du bouton de confirmation de l'écran 2), vorschauZusammenfassung, duplikateZellen. Pur, aucune écriture. Doute : les mots-clés sont cherchés par sous-chaîne (« box », « psa ») et peuvent classer à tort — sans effet persistant puisque seulement « vorgeschlagen »."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/zwillingAbschluss1223.js": {
+   "lignes": 73,
+   "tranches": [
+    [
+     1,
+     73,
+     "Neuf, lu en entier le 23.12 : retrouve les Kästen du Zwilling par leurs numéros de jour quand les positions changent, et dit case par case ce qui a changé et si seule l'heure a bougé ; pur."
     ]
    ]
   },
@@ -4901,6 +4991,16 @@
     ]
    ]
   },
+  "src/modules/ma-design/FeierabendHeute.jsx": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Neuf, lu en entier le 23.12 : « Feierabend » sur Heute, seulement une fois « Vor Ort » dit et la Schicht commencée, jamais en lecture seule ; passe par la même porte que le Plan (planGesten.js praesenz), aucune écriture propre."
+    ]
+   ]
+  },
   "src/modules/ma-design/MaKopfTor.jsx": {
    "lignes": 154,
    "tranches": [
@@ -4933,6 +5033,16 @@
      1,
      45,
      "Carte « Weitere Schichten heute » (palette) : composant Wert (« nicht angegeben »), Kopf (Kopfpunkte « Noch offen vor der Schicht », stumm = « Nicht gemessen ») et MaWeitereSchichten qui rend une <article> par autre Schicht du jour avec Baustelle, heure, Treffpunkt, Funktion/Zweitfunktion, Kunde, A-Nr. Lecture seule, aucune écriture ni signal, profil mitarbeiter. Doublon fonctionnel avec WeitereSchichten.jsx (deux implémentations de la même carte, libellés et ancres différents)."
+    ]
+   ]
+  },
+  "src/modules/ma-design/NichtGeladen.jsx": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Neuf, lu en entier le 23.12 : la phrase « nicht geladen » avec « Erneut laden » à la place d'un faux 0 ; affichage seul."
     ]
    ]
   },
@@ -4993,6 +5103,16 @@
      1,
      52,
      "Table IC des tracés SVG copiés de la maquette (heute, plan, stunden, team, tank, material, bell, pin, check, pen, …, archive, tool) et composant Ic({n,c}) qui injecte le tracé par dangerouslySetInnerHTML (contenu constant, pas de donnée utilisateur). Aucune écriture, aucun profil, aucun signal. Coexiste avec un autre Ic exporté par MaHeute.jsx (importé par MaKopfTor) : deux sources d'icônes."
+    ]
+   ]
+  },
+  "src/modules/ma-design/infoSatz.js": {
+   "lignes": 93,
+   "tranches": [
+    [
+     1,
+     93,
+     "Neuf, lu en entier le 23.12 : une phrase sous chaque demande du Mitarbeiter : depuis quand, chez qui, ce qui vaut sans réponse ; un champ absent se dit ou se tait, aucun montant calculé ; pur."
     ]
    ]
   },
@@ -5083,6 +5203,16 @@
      1,
      79,
      "Fonctions pures pour l'aperçu « Neu in Team » : constantes VORSCHAU_ZEILEN/TITEL/ZEICHEN, buendeln() (regroupe les entrées voisines du même expéditeur, garde le texte du plus récent), amWort (coupe au mot) et vorschau() (titre = première ligne, corps borné, indicateur gekuerzt et ellipse). Aucune écriture, aucun profil, aucun signal. buendeln compare les horodatages en chaîne (zeit) : correct seulement pour des ISO de même format."
+    ]
+   ]
+  },
+  "src/modules/ma-design/nichtGeladenStand.js": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Neuf, lu en entier le 23.12 : quand « nicht geladen » vaut et avec quels mots ; les Lohnabrechnungen : null du serveur veut dire « je ne sais pas » ; lecture pure."
     ]
    ]
   },
@@ -6518,6 +6648,26 @@
      1,
      41,
      "Store mémoire du reste de Team (team:pastille_vollstaendig_1121) : teamPastilleAn, teamRestSumme (alle non lus non miens, Gruppen max(ungelesen, offen), Sakra bilanz, Brett), teamRestSetzen/teamRestStand/abonnieren/useTeamRest via useSyncExternalStore. Variable module, aucune écriture persistante (l.39 citée dans D1)."
+    ]
+   ]
+  },
+  "src/modules/maHeute/useAnwesen.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Neuf, lu en entier le 23.12 : la copie de la présence tout de suite, puis state:anwesen relu une fois ; lecture tombée, la copie reste ; aucune écriture serveur."
+    ]
+   ]
+  },
+  "src/modules/maHeute/vorOrtAb.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Neuf, lu en entier le 23.12 : « Vor Ort » offert à partir de trois heures avant le début ; sans heure lisible, jamais « trop tôt » ; pur."
     ]
    ]
   },
