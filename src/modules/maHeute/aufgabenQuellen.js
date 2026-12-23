@@ -4,6 +4,7 @@
 //  « Heute frei » (HeuteFreiQuellen : le compte des Fristen du jour), plus
 //  la lecture des cartes Für dich. Hooks seuls (pas de composant).
 // ============================================================
+import { praesenzUngelesen } from "./praesenzUngelesen.js";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
@@ -132,7 +133,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
       if (s.binSakra && s.team.length) {
         const gemeldet = s.team.filter((t) => anwesen && anwesen[t.id]).length;
         if (gemeldet < s.team.length) schicht.push({ id: "praesenz-" + s.id, g: 0, ic: "team", ton: "gelb", verb: "Präsenz deines Teams melden",
-          sub: `${tt("Zeiterfassung — mein Team")} · ${gemeldet} ${tt("von")} ${s.team.length}`, due: "Schichtbeginn", tuer: onSchicht ? () => onSchicht(s) : null });
+          sub: `${tt("Zeiterfassung — mein Team")} · ${praesenzUngelesen(anwesen) ? tt("nicht geladen") : `${gemeldet} ${tt("von")} ${s.team.length}`}`, due: "Schichtbeginn", tuer: onSchicht ? () => onSchicht(s) : null });
         else done++;
       }
     }

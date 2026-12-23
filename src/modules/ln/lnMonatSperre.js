@@ -56,7 +56,7 @@ export function ersterZuMonat(monate, zu) {
 
 /** Lit une fois, par ensemble de mois, lesquels sont clos. `{}` tant que la
  *  réponse n'est pas revenue ; une lecture qui jette ne ferme rien. */
-export function useGeschlosseneMonate(monate) {
+export function useGeschlosseneMonate(monate, neu = null) {   // neu (MA-1, 23.12) : la lecture de la clôture est revenue → demander encore
   const schluessel = [...new Set((Array.isArray(monate) ? monate : []).filter(Boolean))].sort().join(",");
   const [zu, setZu] = useState({});
   useEffect(() => {
@@ -73,7 +73,7 @@ export function useGeschlosseneMonate(monate) {
       if (!ab) setZu(stand);
     })();
     return () => { ab = true; };
-  }, [schluessel]);
+  }, [schluessel, neu]);
   return zu;
 }
 
