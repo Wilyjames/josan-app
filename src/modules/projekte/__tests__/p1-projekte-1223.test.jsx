@@ -28,6 +28,8 @@ import MehrleistungenListe from "../components/MehrleistungenListe.jsx";
 import { MEHRLEISTUNG_QK } from "../nachtragTerrain.js";
 import { zoneDazu, zonenNorm } from "../projektDoku1214.js";
 import { preisLueckeText } from "../preisLuecke.js";
+import { mengenGenehmigtAnwenden, mengenFuerEntscheid } from "../trackerStatus.js";
+import { mehrleistungBauen } from "../nachtragTerrain.js";
 import { mengeDe } from "../trackerDaten.js";
 
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); });
@@ -201,4 +203,20 @@ it("une partie des heures sans prix se dit, à l'écran comme au PDF ; tout ou r
   expect(preisLueckeText({ ohnePreisStunden: 0, ohnePreis: false })).toBe(null); expect(preisLueckeText({ ohnePreisStunden: 8, ohnePreis: true })).toBe(null); expect(preisLueckeText(null)).toBe(null);
   const pdf = JSON.stringify(projektDokument({ projekt: { titel: "P" }, ist: { perioden: { kw: [] } }, budget: { gesamt: 1, verbraucht: 1, rest: 0, ohnePreisStunden: 4.5, ohnePreis: false } }));
   expect(pdf).toContain("4,5 Std. ohne Preis");
+});
+
+describe("un nombre tapé à l'allemande : « 1.250 » vaut mille deux cent cinquante", () => {
+  const n = (menge) => ({ positionen: [{ nr: "01.01.0010", preis: 1, menge }] });
+  it("Menge genehmigt", () => {
+    const g = (v) => mengenGenehmigtAnwenden(n(5000), { "01.01.0010": v })[0].mengeGenehmigt;
+    expect(g("1.250")).toBe(1250); expect(g("1.250,5")).toBe(1250.5); expect(g("7,25")).toBe(7.25); expect(g("7.5")).toBe(7.5); expect(g(0)).toBe(0);
+    expect(() => g("abc")).toThrow(); expect(() => g("-1")).toThrow();
+  });
+  it("la Menge demandée, proposée d'avance, revient telle quelle (trois décimales comprises)", () => {
+    for (const m of [1.125, 1000.5, 2520, 0.5]) expect(mengenGenehmigtAnwenden(n(m), mengenFuerEntscheid(n(m)))[0].mengeGenehmigt).toBe(m);
+  });
+  it("Mehrleistung depuis le Kasten", () => {
+    const b = (menge) => mehrleistungBauen({ menge, einheit: "h", beschreibung: "x", baustelle: "B" }, { id: "m" }).menge;
+    expect(b("1.250")).toBe(1250); expect(b("2,5")).toBe(2.5); expect(() => b("viel")).toThrow();
+  });
 });

@@ -17,7 +17,7 @@
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
-import { clean } from "../../lib/format.js";
+import { clean, zahlAusDe } from "../../lib/format.js";
 import { gehoertZuProjekt } from "./logic.js";
 
 export const NACHTRAG_TERRAIN_SCHALTER = "projekte:nachtrag_terrain_1208";
@@ -43,7 +43,7 @@ export function darfNachweisTerrain(drole, overrides = schreibRechteAktuell()) {
 
 const zahl = (v) => {
   if (v === "" || v == null) return NaN;
-  return Number(String(v).replace(",", "."));
+  return zahlAusDe(v) ?? NaN;   // P1 23.12 : « 1.250 » entrait comme 1,25
 };
 
 /** Le refus d'une déclaration, ou null. */
