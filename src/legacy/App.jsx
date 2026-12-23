@@ -424,7 +424,7 @@ import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js"; import
 // la maison l'exporte depuis `ln/logic.js` l.29 depuis longtemps. Avec elle,
 // `klassischNurLesen` (le motif de la lecture seule de Klassisch, décision 15)
 // et les deux portes du dossier.
-import { seedeDemoLn } from "../modules/ln/repository.js"; import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren } from "../modules/ln/index.js"; import { seedeDemoSakraKanal } from "../modules/ln/kanalRepository.js"; import { istSakra, istLnPflichtig, lnKey, lnRecMitInhalt } from "../modules/ln/logic.js"; import { istSakraRolle } from "../lib/sakraMaId.js"; import { sakraAushangMaIdAn } from "../modules/maHeute/sakraAushangMaId.js";   /* n°1038 (M3.w5) : les Aushänge jugent le Sakra au maId sous ma:sakra_aushang_maid_1122, AUS = istSakra(data,name) ; fiche docs/schalter/ma-sakra-aushang-maid-1122.md */ import { tankbelegDateien } from "../modules/ln/management.js"; import { rechnungRepository } from "../modules/ln/rechnungRepository.js"; import { klassischNurLesen } from "../modules/ln/dossier.js"; import { lnDossierRepository } from "../modules/ln/dossierRepository.js"; import { anschreibenGesperrt } from "../modules/ln/anschreibenSperre.js";
+import { seedeDemoLn } from "../modules/ln/repository.js"; import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren } from "../modules/ln/index.js"; import { seedeDemoSakraKanal } from "../modules/ln/kanalRepository.js"; import { istSakra, istLnPflichtig, lnKey, lnRecMitInhalt, lnSchichtBeendet } from "../modules/ln/logic.js"; import { istSakraRolle } from "../lib/sakraMaId.js"; import { sakraAushangMaIdAn } from "../modules/maHeute/sakraAushangMaId.js";   /* n°1038 (M3.w5) : les Aushänge jugent le Sakra au maId sous ma:sakra_aushang_maid_1122, AUS = istSakra(data,name) ; fiche docs/schalter/ma-sakra-aushang-maid-1122.md */ import { tankbelegDateien } from "../modules/ln/management.js"; import { rechnungRepository } from "../modules/ln/rechnungRepository.js"; import { klassischNurLesen } from "../modules/ln/dossier.js"; import { lnDossierRepository } from "../modules/ln/dossierRepository.js"; import { anschreibenGesperrt } from "../modules/ln/anschreibenSperre.js";
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js"; import { istGutschrift, gutschriftBezug } from "../modules/ln/rechnung.js"; /* R3.3 : Gutschrift im LN-Dossier */ import { registerVergleich, registerErsatzFrage } from "../modules/ln/registerErsatz.js"; /* EXT-05 : Vorschau vor dem Register-Ersatz */
 // 01.10.2026 · Wortlaut 305 (mission MENU-305) — les producteurs des sources du
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
@@ -4343,7 +4343,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
       if(!(tagGeplant(D)))continue;
       if(clean(D.status)==="Storniert")continue;
       if(isX(D.ln))continue;
-      if(box&&box.bestaetigt)continue;
+      if(box&&box.bestaetigt)continue;if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;
       const rec=lnRecMitInhalt((props.lnState||{})[lnKey(week.tag,bi,d)]);
       if(!rec||rec.st==="abgelehnt")n++;}});return n;})();
   // P2 : badge « Wer hat nicht bestätigt » — MA en attente + retours WhatsApp
