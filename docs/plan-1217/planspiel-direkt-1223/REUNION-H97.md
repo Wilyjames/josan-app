@@ -29,7 +29,8 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 | 21 | C2-INFO-FAELLE lots 1 à 20, `lage` : sept réponses par cas, lieu, interlocuteur, ordre et heures sans contradiction, Vorgänge avec lieu, heures et personne, une cause = une ligne, crise et mandat, adresse de compte masquée, Störungen avec nom et délai, Auskunft à part, la semaine suivante (`Z_kern.naechste`), une seule règle pour « réglé », « abgelaufen » à part et en rouge, le véhicule nommé, contient `c2/blockaden-1223` @ 67687e4151f et `c2/leere-raeume-1223` @ 50a043c9ade (`prets/C2-INFO-FAELLE.md`) ; reconstruire le kern de la page | c2/stufe4-1223 | fc7bd6aa7c0 | 20261223147300, puis 147400, puis 147500, puis 147600, puis 147700, 147800 et 147900 (147400 après 147200 et, pour sa clé, 143200) | – | `signale:ein_name_1223` : OUI après 147400 et un premier passage ; `zwilling:signal_fristen_1223` (AUS) pour régler les délais ; le reste sans clé : rien ne se voit tant que la page ne lit pas le champ |
 | 22 | Z5, un nouveau Mitarbeiter jusqu'à sa première Schicht finie ; **le mot de passe ne reste plus dans la porte après la fermeture automatique** (`prets/Z5-NEUER-MA.md`) | c4/neuer-ma-1223 | 0d54ec56111 | aucune | – | `ma:zeiten_nach_schicht_1223` éteinte ; le reste sans clé |
 | 23 | Z5, le mot de passe est vidé après la connexion, seul, depuis h96k (petite pose, demandé par COORD4) | c4/fix-anmelden-leer-1223 | 0725307663e | aucune | – | sans clé ; déjà contenu dans neuer-ma |
-| 24 | Z5, un Mitarbeiter retiré par la Verwaltung libère ses Schichten et l'Einsatzleitung l'apprend (`prets/Z5-MA-GEHT.md`) | c4/ma-geht-1223 | fd09ca11cf9 | aucune | – | `stammdaten:austritt_schichten_1223` éteinte ; le Verlauf corrigé sans clé |
+| 24 | Z5, un Mitarbeiter retiré : l'Einsatzleitung l'apprend, voit ses Schichten et les remplace ; **petite pose depuis h97a, le plan seul** (`prets/Z5-MA-GEHT.md`) | c4/fix-abgang-plan-1223 | **7bf530fc44f** (app réunie : c4/ma-geht-suite-1223 @ 983aae57d0f) | aucune | – | `stammdaten:austritt_schichten_1223` éteinte ; le Verlauf et la chaîne corrigés sans clé |
+| – | Z5, le conducteur est absent : ses passagers et la Dispo Fahrgemeinschaft l'apprennent ; petite pose depuis h97a (`prets/Z5-KRANK-MORGEN.md`) | c4/fix-fahrer-abwesend-1223 | **a3c2c1ebe2a** | aucune | – | `fahrgemeinschaft:fahrer_abwesend_1223` éteinte |
 | – | Serveur plus rapide | `c2/serveur-eins-1223`, en préparation chez C2-VITESSE-SERVEUR | – | une seule série | – | – |
 | – | Zwilling + Smart + Josan | `c4/zwilling-smart-tete-1223` : quand COORD4 la dit prête | – | – | – | – |
 
@@ -114,7 +115,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - Pas joué : la suite entière, l'écran sur cette branche (vu sur la branche d'A1).
 - C4 : la même correction est dans `c4/app-a1-wochenplan-1223` ; en cas de conflit, prendre le côté d'A1.
 - **MA-3, lot 2 : `c4/ma-sachen-1223` @ e64743534d0 (PRÊT À RÉUNIR dans c4/ma-tete-1223)**. Trois mots techniques retirés. 18 gardes rouges sur la tête 6e64e5631b2 elle-même, à régler par MA-1.
-- **MA-TELEFON, lots 1 à 6 : `c4/app-ma-1223c` @ 829b16a1689 (PRÊT)**, posé sur 128bb9fb1a7 ; remplace 84a467b1b72. Déjà réuni avec h97a : `c4/app-ma-1223d` @ 13ef81dd36e. Lot 4 : aucun geste du Mitarbeiter ne se perd plus sans réseau, ni migration ni clé nouvelle. Téléphone sans réseau : plus de 50 défauts notés, dont trois saisies perdues, R11 et le bouton 112. Quatre clés éteintes, Empfehlung: an (`ma:netz_stumm_1223`, `netz:wieder_lesen_1223`, `app:installieren_menue_1223`, `fix:ueberholt_neu_lesen_1223`). Une migration, 20261223560000, avec son retour. Détails : `prets/MA-TELEFON.md`. **Puis lot 7 : `c4/app-ma-1223d` @ 9b8e989f521** (heure de « Arbeitsunfall melden », CSS seul). **Production : `c4/fix-reserve-app-1223` @ 6519a3b089f.**
+- **MA-TELEFON, lots 1 à 6 : `c4/app-ma-1223c` @ 829b16a1689 (PRÊT)**, posé sur 128bb9fb1a7 ; remplace 84a467b1b72. Déjà réuni avec h97a : `c4/app-ma-1223d` @ 13ef81dd36e. Lot 4 : aucun geste du Mitarbeiter ne se perd plus sans réseau, ni migration ni clé nouvelle. Téléphone sans réseau : plus de 50 défauts notés, dont trois saisies perdues, R11 et le bouton 112. Quatre clés éteintes, Empfehlung: an (`ma:netz_stumm_1223`, `netz:wieder_lesen_1223`, `app:installieren_menue_1223`, `fix:ueberholt_neu_lesen_1223`). Une migration, 20261223560000, avec son retour. Détails : `prets/MA-TELEFON.md`. **Puis lot 7 : `c4/app-ma-1223d` @ 9b8e989f521** (heure de « Arbeitsunfall melden », CSS seul). **Production : `c4/fix-reserve-app-1223` @ 6519a3b089f.** **Aussi : `c4/fix-schale-1223` @ 5283fd8afe8 (contient fix-reserve), `c4/fix-wartet-netz-1223` @ 5a819c70445, tête `c4/app-ma-tete-1223` @ 879238b513c.**
 
 ## 15:10, C2-ROLLEN16
 - **`c2/rollen16-1223` @ 294bfbffac78256cd1588b0a69b4fdd884362d5c (PRÊT)**, base c0a636e28fb. 17 défauts des 16 profils : un geste refusé n'est plus offert, une demande refusée ne part plus, l'écran dit qui peut. Aucune clé. **Migration 20261223145000 à poser** (inverse fourni) ; l'app marche avant et après. Aucun droit changé.
@@ -252,6 +253,9 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 - Trois clés neuves, éteintes : `fix:profilziel_wirkt_1223`, `fix:hausregeln_wirken_1223`, `fix:stufe_loesen_1223` (cette dernière après 20261223150800). Les trois : à allumer.
 - Preuve et liste : `prets/C2-EINSTELLEN.md`, `prets/JOSAN-Einstellungen.xlsx`.
 
+## C2-JAHRESWECHSEL, FINI
+- **`c2/jahreswechsel-1223` @ 26a4bfb901d (PRÊT, remplace 5a22c057097 et 547fee037e4)**. En plus de 5a22c057097 : dd8e43b3cee (une Absage ne touche que son jour) et 26a4bfb901d (la Lage lit les confirmations). Aucune clé ni migration en plus de `20261223144000`. Fiche : `prets/C2-UEBUNG.md`, points ouverts O1 à O7.
+
 ## 17:35, C2-BAUSTELLE-GANZ
 - **Bandeau « Löschung unterbrochen » (PRÊT À RELIRE)**, seul, sans clé : `prets/c2-kein-loeschband-eb3640bce1d.patch` sur 3fa9753750d. Il disparaît pour de bon ; détails et décisions dans ma fiche.
 
@@ -261,3 +265,16 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 18:05, MA-CSS (CSS-TELEFON)
 - **`c4/css-telefon-1223b` @ c333367eba8 (PRÊT À RELIRE)**, remplace c648b94e750. App du Mitarbeiter, 320 à 1440 : 116 FAIT, 0 MANQUE. Contient CSS-BUERO et les menus du téléphone. Aucune clé, aucune migration. `prets/MA-CSS.md`.
+
+## 18:20, C2-ROLLEN16 : FINI
+- **`c2/rollen16-1223` @ d0febab2c8d48bb1f01d6275267bc617983d500f (PRÊT)**, remplace 48027e975cd et f188ef9811e, contient h97b @ 8eef81d18b0. Barre du bas par profil (clé `nav:mitte_je_profil_1223`, éteinte) ; un droit changé relu après 0,3 s (sans clé). Aucune migration de plus. `prets/C2-ROLLEN16.md`.
+
+## 18:27, CSS-TELEFON
+- **`c4/css-telefon-1223b` @ a391ff653fc (PRÊT À RELIRE)**, remplace c333367eba8, contient app-gesamt @ c638ec8f1d7. Menu du téléphone, version B : tout écran du menu à deux touches, 15 profils. Aucune clé, aucune migration. `inventaire/TEL-ZWEI-TIPPS.md`.
+- **`c4/app-css-buero-1223` @ b2e7b920999 (lot 17, PRÊT)** : base `c4/app-gesamt-1223` @ 7ca26743ee1, contient tout CSS-BUERO. Aucune clé, aucune migration. `prets/CSS-BUERO.md`.
+## 18:35, C2-BAUSTELLE-GANZ
+- **`c2/baustelle-ganz-1223` : 59164982bc0 puis 877dea0c7bb (PRÊT À RELIRE)**, base h98. Migrations 146000 et 146100 avec inverses ; messages que l’app montre d’elle-même. Détail et reste ouvert : `prets/C2-BAUSTELLE-GANZ.md`. Attention : les lots 2 à 5 (4958fb74b81) ne sont pas dans h98.
+
+## 18:50, C2-NICHT-GELESEN
+- **`c2/lage-klar-1223` @ 81dc765cf204cc2df33fa524fdc4bfcecaf13360**, base reprise/c2-h98-1223 @ dd54a2380d2, pour h98. La Lage sans « nicht gemessen », sans clé. Dernier lot de cette fenêtre.
+- **MA-2, lot 4 : `c4/ma-nachweise-suite2-1223` @ 997b3f596a1 (PRÊT À RELIRE)**, base app-gesamt @ 58e6160136e déjà fusionnée. M6, Bautagebuch et « Material erhalten » sans réseau (réponse perdue), cadre après « Öffnen » sur la vraie ligne. Aucune clé, aucune migration. Fiche `prets/MA-2-LAGE-KNOEPFE-DUNKEL.md` : 8 défauts de la Lage, 7 de Josan pour S5 et S1.

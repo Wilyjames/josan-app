@@ -1,5 +1,89 @@
 # Z1-MEIN · Mein digitaler Zwilling
 
+**PRÊT POUR LA RÉUNION · Droits du Planspiel** · `c4/z1-rechte-1223` @ 3500d32d183 · 23.12 · clé `planspiel:rechte_1223` seulement (éteinte : comme hier), aucune migration nouvelle.
+
+COORD2 porte déjà les gestes, le catalogue et l'envoi des droits à la page (`c2/rattrapage-1223`). Je lui ai laissé ces fichiers. Ici : Steuerpult, moteur du Netz, Stopp, onglet « Einstellen », Regelkreis, « Was wäre wenn », lectures ouvertes au bureau.
+
+**1. Vu dans l'app montée, 360 px, clé allumée, `c2/rattrapage-1223` + ma branche + mon patch, les 15 profils du bureau**
+
+| Profil | Lit la page | Übernehmen | Fristen, Vertretung | Ziele, Selbstständigkeit |
+|---|---|---|---|---|
+| Administrator | oui | oui | règle | règle |
+| Geschäftsführung | oui | oui | règle | « Nur ansehen. Freigeben kann der Administrator. », aucun bouton |
+| Einsatzleitung | oui, sauf 4 blocs | oui | règle | la phrase, aucun bouton |
+| Les 12 autres | oui, sauf 4 blocs | non | la phrase, aucun bouton | la phrase, aucun bouton |
+
+- **Sans `c2/rattrapage-1223`, la clé ne doit pas être allumée** : la page ne reçoit pas les droits, et la Geschäftsführung garde des réglages que le serveur refuse.
+- **« Chacun lit toute la page » n'est pas encore vrai pour 13 profils.** Quatre blocs disent « für dein Profil nicht sichtbar » : Abläufe, Einstellungen des Netzes, Frühere Änderungen, Uhr und Aufträge. De 285 Regeln und Fristen, ils en voient 33. C'est le serveur qui refuse (liste au point 3).
+- La Lohnbuchhaltung ne voit pas la liste des réglages (« Lohn stellst du im Lohnbereich ein »). À confirmer : voulu ou non ?
+- Pas joué : enregistrer vraiment un réglage dans cette page, et le bouton « Übernehmen » d'une Simulation. J'ai lu les droits et les boutons.
+
+**2. La phrase**
+- La même partout dans mes fichiers.
+- `Z1-RECHTE-REST.patch` (pour COORD2, à poser sur `c2/rattrapage-1223` réuni avec ma branche ; 6 fichiers) : le Stopp de la page dit encore « nur die Geschäftsführung » ; « Wieder starten » s'y ouvre à la Geschäftsführung, que le serveur refuse ; dans l'Autopilot de la ville, l'Administrator est refusé par l'écran alors que le serveur dit oui. Essayé sur la réunion : 478 tests verts.
+- Reste dans la page (sources de COORD2, onglet Überblick) : « Einstellen kann die Geschäftsführung oder der Administrator. » et « In der App setzt die Geschäftsführung diese Werte selbst. »
+- À trancher : COORD2 a trois phrases (« Nur ansehen … », « Soll, Abläufe und Motoren stellt nur der Administrator ein. », « Das stellt nur der Administrator ein. »). Les deux dernières disent la même chose que le serveur. Je n'y ai pas touché.
+
+**3. Le serveur refuse-t-il ce que l'écran cache ? Oui.**
+- 56 fonctions × 16 profils, sur le banc (vraies migrations, données inventées) : tout est vert. Soll, Abläufe, Schutzregler, moteurs (49) : Administrator seul. Fristen, Vertretung, Zuständigkeiten (5) et Szenarien (2) : aussi Geschäftsführung et Einsatzleitung. Clé éteinte : 1136 réponses identiques à hier.
+- **Écritures sans la garde des droits, encore ouvertes à la Geschäftsführung.** À trancher : réglage de fond, ou décision de tous les jours ?
+
+| Fonction | Ce qu'elle fait |
+|---|---|
+| `tagesbericht_draht_entscheiden` | autoriser une Verbindung |
+| `netz_leitung_entscheiden` | décider une ligne du Netz |
+| `netz_pause_fragt_setzen` | la question de la Pause du moteur |
+| `netz_motor_entscheiden` | décider une proposition du moteur (aucun écran ne l'appelle) |
+| `tagesbericht_stamm_schreiben`, `tagesbericht_frist_schreiben` | Stamm et Fristen du Tagesbericht |
+
+- **Lectures refusées aux 13 autres profils :** `tagesbericht_ablaeufe_lesen`, `netz_steuerung_versionen`, `netz_eskalation_lesen`, `netz_leitung_lesen`, `netz_motor_lesen`, `netz_verteilung_lesen`, `netz_profil_verteilung_lesen`, `zwilling_dossier_lesen`, `planspiel_regler_zahlen`, `planspiel_motoren_lesen_1223`, `v2_selbst_faelle`, `planspiel_fassung_fakten`. Pour que chacun lise tout, il faut les ouvrir au droit `planspiel.lesen`. Travail du serveur ; attention à `zwilling_dossier_lesen`, qui peut nommer des personnes.
+
+**4. BLOQUANT POUR UNE BASE NEUVE (COORD2)** : sur `c2/rattrapage-1223`, `20261223160000` (droits) passe avant `20261223213000` (Stopp), qui s'arrête : « zwilling_bereich_stopp_aufheben porte un corps inconnu ». Dans l'autre ordre, tout passe. Il faut donc poser 213000 avant 160000, ou donner à 160000 un numéro plus grand. Vérifier ce qui est déjà en production.
+
+**5. Fermé au passage** : ma réunion locale portait des marques de conflit dans `fichenIndex.json` ; réparé avant de pousser.
+
+**Tests :** 12467 verts, 16 rouges, les mêmes 16 sur la tête sans mon lot ; après avoir rendu les fichiers à COORD2, 3618 verts, 0 rouge. Suite complète : pas jouée.
+
+---
+
+**PRÊT POUR LA RÉUNION · Info et Lohn** · `c4/z1-info-1223` @ 27442d4def5 · 23.12 · clé `zwilling:nach_planspiel_1223` seulement (éteinte : comme hier), aucune migration nouvelle. Socle 20 dedans (f6dfbcd9bf3).
+
+**1. Les appels de la première ouverture** (app montée, page et Worker comptés ensemble)
+
+| Profil | Socle 16 | Maintenant |
+|---|---|---|
+| Direktion | 74 | 57 |
+| QM | 59 | 50 |
+| Einsatzleitung, Fuhrpark | 53 | 44 |
+| Lohn | 50 | 41 |
+
+- D'où ils viennent : 5 de l'écran (la file, la liste gardée, le miroir, le rangement, le tampon de la Verteilung) ; tout le reste du calcul des cas dans le Worker.
+- Enlevé : la question « quelle version ? » pour une clé que le Worker vient de lire ; dix clés de plus dans la lecture groupée.
+- FAELLE et DRAN identiques, ancien contre nouveau : 0 valeur différente chez les cinq profils. Pour la Direktion : trois paires jouées de suite, après une première paire faussée par une Schicht finie à 15:00 entre les deux essais.
+- **Le but de 16 n'est PAS atteint.** Le reste, ce sont une trentaine de fonctions différentes, lues une fois chacune. Pour descendre : une seule fonction du serveur qui les réunit, ou moins de sources dans le calcul (travail de Z0 ou SRV2).
+- **Première carte : pas une seconde à froid.** Sans liste gardée, environ 4 à 5 s chez l'Einsatzleitung et le Lohn dans cet essai (attente du banc comprise), pareil avant et après. Avec une liste gardée : 0,8 à 0,9 s.
+
+**2. INFO-STANDARD, l'écran**
+- La situation en une phrase : « 6 Sachen brauchen dich heute. Nächste Frist: heute. 2 Sachen liegen bei anderen. »
+- Un nombre par urgence : Passiert gerade, Heute zu klären, Diese Woche, Später oder ohne Termin. Le toucher ouvre ces lignes, et seulement elles.
+- « Alle ansehen » : un titre et un compte par groupe ; plus de 12 lignes : une recherche en haut. Le bouton disait « 13 Fälle » et ouvrait 8 cartes ; il dit « 8 Karten ».
+- Nombre = liste, vérifié en cliquant : 5 profils, à 390, 360 sombre et 1440, tous égaux.
+- Clics jusqu'à la liste d'une urgence : 1 (avant : impossible, il fallait lire toute la liste).
+
+**3. « Zwilling · Lohn »** (trouvé par A5)
+- Pas encore contrôlé dans cette session : « nicht gemessen », et un bouton qui ouvre la Prüfung. Plus jamais « 0, ruhig ».
+- Contrôlé : « Dezember 2026: 131 schwere Punkte verhindern den Abschluss », le même nombre que le Prüfassistent. Dit aussi dans Mein Zwilling, en haut pour la Lohnbuchhaltung.
+- Seulement un nombre et un mois, en mémoire de la session, par compte. Sans point grave, il dit les points encore ouverts (orange). Aucun nom, aucun montant. Aucun calcul de paie touché : l'écran de la paie dit le nombre qu'il affiche déjà.
+- Limite : le nombre n'existe qu'après l'ouverture du Lohn. Le dire dès le matin demande que le serveur le calcule.
+
+**4. PREMIUM** : une ligne fine, plus de boîtes en pointillé, un seul bouton plein. Planche : `compte4/captures/zwilling-1223/Z1-info-vorher-nachher.jpg`. C'est au Chef de dire si c'est beau.
+
+**5. Preuve du § 6 : les lignes elles-mêmes n'ont pas changé.** Dix cartes au hasard sur 36 : 42 réponses sur 70. Was 10, wen und wie viele 3, bis wann 9, warum 0, Folge 10, was tun und wer 10, woher 0. La ligne est chez Z0, je lui ai envoyé ce qui manque.
+
+**Tests :** 6389 verts ; après correction, les rouges restants sont tous déjà sur le socle sans mon lot. Suite complète : pas jouée.
+
+---
+
 **PRÊT POUR LA RÉUNION · quatre yeux joués dans l'app** · `c4/z1-tete-1223` @ 39b258d8ad8 · 23.12 · aucune clé, aucune nouvelle migration (20261223462000 reste à poser). Partie de la tête Zwilling @ 6b01803a7a9.
 
 - **Aucun faux zéro, aucun total qui bouge** : pas de nombre tant que les cartes ou une partie des lectures manquent.

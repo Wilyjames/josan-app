@@ -64,15 +64,57 @@ Cliqué = dans l'app montée ; posé = écrit dans la base du banc. Les lignes d
 
 Mon avis : M3 et M4 d'abord, ils tiennent un rouge faux tous les jours.
 
-## Ce qui n'est pas prouvé
-- La Tagesbericht : j'ai cliqué les Ist-Zeiten et « ✓ Durchgeführt », pas la rédaction d'un Tagesbericht.
-- L'Anfrage, le Projekt, la Schicht, l'Ersatz et la Fahrt sont posés dans la base, pas cliqués.
-- La ville est lue comme Chefin seulement. Les autres profils : par les tests, pas à l'écran.
+## Second passage : la même journée, tout cliqué, lue par sept profils
+Tête de branche : **26a4bfb901d**. Profils : Chefin, Einsatzleitung, Projektmanager, Fuhrpark, Lohn, QM, LN. L'Anfrage n'a pas de formulaire dans l'app : l'entrée est « Neues Projekt ».
+
+| Heure | Geste cliqué | L'app | La ville | Même chose ? |
+|---|---|---|---|---|
+| 12.01. 05:10 | Projektmanager : « Neues Projekt » | Projektmanager et Fuhrpark : « Neuer Auftrag, Baustelle vorbereiten » | seulement « Was folgt » chez le Projektmanager, rien au Fuhrpark | **NON** (O1) |
+| 05:22, 05:35 | Einsatzleitung : Baustelle, deux personnes, deux jours, puis « Senden » | 17 sur 17 envoyés, deux Schichten attendent au téléphone | « Bestätigt: 0 von 2 » chez tous | oui (avant l'envoi, la Lage ne dit pas « nicht gesendet ») |
+| 05:50 | deux « Wochenplan bestätigen » | bestätigt | vert | oui |
+| 06:14 | « Kann nicht » | une sonnerie ; la Lage reste « bestätigt » (M1) | cas à l'Einsatzleitung, 08:00 ; Lohn et LN ne le voient pas (pas le droit de lire les messages) | **NON** (M1) |
+| 06:24 | Ersatz au Wochenplan, renvoyé | l'ancien : « nicht mehr für dich eingeplant » ; le nouveau : « 1 Schicht wartet » [image](bilder-C2-UEBUNG/R2-0624-ersatz.jpg) | « Bestätigt: 1 von 2 » partout | oui ; mais le dialogue dit « hat diese Schicht bestätigt » d'une personne qui vient d'annuler (O2) |
+| 06:36 | l'Ersatz confirme | bestätigt ; Lage de la Chefin : « zu bestätigen » [avant](bilder-C2-UEBUNG/R2-lage-vorher.jpg) | vert | **NON**, puis oui (E10) [après](bilder-C2-UEBUNG/R2-lage-nachher.jpg) |
+| 06:45, 06:48 | Fahrt sans permis au dossier : refusée ; permis saisi, Fahrt créée, passagère montée | Fahrt au bureau [image](bilder-C2-UEBUNG/R2-0648-fahrt.jpg) ; **téléphones : « Keine Mitfahrt eingetragen »** [image](bilder-C2-UEBUNG/R2-0702-telefon.jpg) | rien de rouge | **NON**, l'app se contredit elle-même (O3) |
+| 07:55, 08:05 | « Ich bin vor Ort » ×2 | Vor Ort seit 07:55 | vert chez les sept | oui |
+| 16:01 à 16:20 | Feierabend, Ist-Zeiten | « wird geprüft », LN manque | « Durchgeführt festgestellt: 0 von 2 », LN manque [image](bilder-C2-UEBUNG/R2-1620-stadt-pm.jpg) | oui |
+| 16:32 | Einsatzleitung : Tagesbericht écrit, « Tag fertig » | « Gespeichert 16:32 » [image](bilder-C2-UEBUNG/R2-1632-tagesbericht.jpg) | pas regardé | non jugé |
+| 16:40 à 17:10 | LN déposé, « ✓ Durchgeführt » ×2, LN accepté | « geprüft » [image](bilder-C2-UEBUNG/R2-1700-ln.jpg) | Schicht et LN verts chez les sept | oui |
+| 18:00 | « RE setzen » | le jour quitte la liste [image](bilder-C2-UEBUNG/R2-1800-re.jpg) | aucune facture réclamée | oui |
+| 20:00 | aucun | Chefin : 13.01. « bereit » [image](bilder-C2-UEBUNG/R2-2000-chefin.jpg) | vert chez les sept | oui |
+| 13.01. 05:00 | aucun | prévu, bereit | vert chez les sept | oui |
+
+### Corrigé depuis le premier passage
+| N° | Défaut | Avant | Après | Commit |
+|---|---|---|---|---|
+| E8 (M4) | L'app réclame des factures sans LN accepté | 7 dans la Lage de la Chefin ; republiées pour tous par les profils sans droit LN | 0 fait faux après lecture par six profils. Règle unique : 1 Werktag après l'ACCEPTATION du LN | 6ab8edd3d03, 5a22c057097 |
+| E9 | Une Absage du 12.01. touchait aussi le 13.01. ; la Baustelle restait verte ailleurs | deux jours en attente | seulement le jour annoncé, Baustelle en attente partout | dd8e43b3cee |
+| E10 | « zu bestätigen » à 20:00 alors que tout le monde a confirmé | « Verfügbarkeit nicht erklärt », « 3 · Bestätigt: nicht gelesen » | « bereit », « 2 von 2 bestätigt » | 26a4bfb901d |
+
+Cause d'E10 : la Lage ne lisait que l'écran Verfügbarkeit, jamais la confirmation. Une Zusage vaut maintenant pour cette Schicht, à cette heure, pour cette personne ; un « nein » reste un « nein ». Relu à l'ouverture, puis au plus toutes les 5 minutes.
+
+M3 : la migration 20261223146000 ferme la facture dans le cas signalé (60 min, PGlite). Elle ne ferme pas si toutes les sessions qui l'ont signalée sont fermées avant qu'une relise ; `quelle='assistent'` n'est pas couvert. M7 : corrigé par C2-PLAN-BILD (9ba9c91682a).
+
+### Ce qui reste ouvert
+- **O3, le plus important** : une Fahrt créée par « Neue Fahrt » n'arrive pas au téléphone. Le bureau écrit `state:fahrgemeinschaft`, le téléphone lit `state:fahrgemeinschaften` (`src/modules/maHeute/maKette.js` l. 85, `aufgabenQuellen.js` l. 78).
+- O1 : le fait `neuer_auftrag` n'est pas un cas dans la ville pour le Fuhrpark et le Projektmanager, alors que l'app le met en premier.
+- O2 : le dialogue « Bestätigte Schicht ändern? » et la Lage ignorent l'Absage annoncée (même famille que M1).
+- O4 (M8) : `/wa` propose « jetzt erinnern » pour deux personnes à qui le plan n'est pas encore envoyé.
+- O5 : l'app compte personne × Schicht (« Schicht nicht bestätigt (10) »), la ville compte des Schichten (7).
+- O6 : la phrase « Alle Fahrgemeinschaften … passen zum aktuellen Plan » reste verte avec un véhicule au TÜV expiré ce jour-là ; le Fuhrpark, lui, le signale.
+- O7 : à la Führerschein-Datenbank, un nom passe par-dessus l'en-tête collant « Mitarbeiter » au défilement.
+- M1, M2, M5, M6 : donnés au compte 4.
+
+### Ce qui n'est pas prouvé
+- Le Tagesbericht est écrit et enregistré ; sa lecture par la Geschäftsführung et dans la ville n'est pas vérifiée.
 - La clôture du 13.01. après 08:05 n'est pas jouée.
-- Un « … Übungsheim, 13.01. zu bestätigen » vu à 20:00 dans la Lage de la Chefin, alors que c'était confirmé ; pas retrouvé le lendemain, cause inconnue.
+- Le banc n'a pas de temps réel : les écrans sont lus dans des sessions fraîches.
+- La suite entière n'est pas lancée.
 
 ## Tests
 Après la réunion avec h97c : 95 fichiers, 970 verts, 0 rouge, en UTC et à Berlin (`planspielFassung/direkt/__tests__`, `uebung-1223`, voisins de la sonnerie). Avant la réunion, 8 rouges, les mêmes que h97 seule. La suite entière n'est pas lancée. `eslint` sur `ueberall.js` : 4 erreurs, sur des lignes que je n'ai pas touchées.
+
+Pour 26a4bfb901d : `src/modules/v2`, `src/lib`, `uebung-1223`, `planspielFassung/direkt` en UTC : 16 rouges dans 11 fichiers, les mêmes 16 sans mon commit. À Berlin (V2 anschluss, personal, lage, uebung-1223) : 1 524 verts, 1 rouge, `src/modules/tagesbericht/repository.js`, dans les 16.
 
 ## Pose
 Migration `supabase/migrations/20261223144000_absage_einmal_je_person_1223.sql` (inverse dans `supabase/rollback/`), puis l'app, puis la page reconstruite depuis ce bus. Aucune clé.

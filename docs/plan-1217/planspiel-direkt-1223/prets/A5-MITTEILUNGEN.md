@@ -216,3 +216,23 @@ Essayé dans l'app montée, téléphone du passager :
 - cloches en `tables`, comme en production : « kommt mit » part chez le conducteur, la cloche du retrait arrive, aucun 403 ;
 - cloches en `kv`, l'ancien rangement qu'un banc prend par défaut : c'est là que tombe le 403 de `state:notifv2`.
 Le signalement de MA-3 venait donc du réglage du banc. Rien à demander à SRV2 ; les lignes plus haut qui le disent sont dépassées.
+
+## Lot 23, Lohn : une semaine d'un mois d'avant pose une question, elle ne ferme plus (relecture d'A6), sans clé
+**Remplace le lot 21 pour les mois d'avant.** Une semaine abîmée ne se lit jamais : le verrou du lot 21 aurait fermé tous les mois suivants pour toujours.
+
+| Où | sha |
+|---|---|
+| Branche courte sur la production 029389d24a4 | `c4/fix-lohn-plan-ungelesen-1223` @ 778e9377b99 |
+| Avec tout A5, sur c4/app-gesamt-1223 @ 59649526113 | `c4/app-a5-mitteilungen-1223` @ eed4e85c664 |
+
+| La semaine manque | Export, Freigabe, Abschluss |
+|---|---|
+| dans le mois lui-même | fermés, comme au lot 21 ; la phrase nomme la KW |
+| dans un mois d'avant | une question qui nomme la KW ; « Abbrechen » ne fait rien, « Trotzdem weitermachen » continue et laisse une trace au Verlauf (geste, semaine, nom) |
+
+Trouvé en route : « freigeben » pour tous les Mitarbeiter n'avait aucun verrou au lot 21. Il suit maintenant la même règle.
+Reste : si la semaine abîmée est dans le mois lui-même, ce mois reste fermé jusqu'à sa réparation. C'est voulu.
+
+Essayé dans l'app montée sur les deux branches, monde inventé, KW 42 abîmée, 1440 : octobre fermé et KW 42 nommée ; novembre avec la question pour l'export CSV (« Abbrechen » : aucun fichier ; oui : le fichier), la Freigabe de tous et l'Abschluss, clos après le oui. À 390, rien ne déborde. Traces relues dans `event_log` sur la branche courte. Images : `lot23-frage-1440.png`, `lot23-frueher-390.png`.
+
+Tests. Branche courte : 7 448 verts, 4 rouges, dont 3 réparés ensuite et 1 déjà sur la base (`k1676` ②). Branche A5 : 7 278 verts, 5 rouges, les mêmes 5 sur c4/app-gesamt-1223 sans ce lot (`agenten-fix-a9-ronde8` K-1926, `ist-gilt-bestaetigt`, `audit-schirm-rendu` ⑨ à cause de `fuhrpark/FsEintragen1223`, `hint-err-warn-paie-chromium` ⑥ deux fois). La grande série entière n'a pas tourné.

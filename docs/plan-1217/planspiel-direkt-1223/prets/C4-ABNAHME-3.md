@@ -519,3 +519,34 @@ Abwesenheiten : bon. Archiver demande une confirmation et se défait.
 - « Pflichten vor dem Einsatz » : Direction 56, QM 56, Administrator 56 ; **Teamleiter 2** s'il ouvre le premier (6 fois sur 6). ROUGE, chez Z0.
 - Liste, 8 ouvertures : une carte déjà montrée disparaît une fois (Einsatzleiter, première ouverture, « Offene Zusagen: 7 » à 4,4 s).
 - Ouvertures, bouton du Teamleiter, tous les boutons : en cours.
+
+Suite sur c638ec8f1d7 :
+- 15 profils, 360 : 70 boutons bons, 1 rouge, 3 pas jugés (la carte n'était plus là).
+- **Rectification** : « Nachweis öffnen » du Teamleiter avait été dit bon ; l'essai appuyait sur « Mehr dazu ». Le vrai bouton est ROUGE juste après « Status der Aufgabe setzen » : le Wochenplan file tout en bas. Seul, il est bon. Même chose sur 66975ecc891 (5 fois sur 5). Chez Z0.
+- Coupures une par une, Lage et 6 autres écrans : `state:ketten` → Lage « 0 läuft » (vrai 8), rien d'honnête à côté ; `app:stammdaten` → Dokumente « Wer ist nicht planbar (0) » (vrai 1), « Keine Mitarbeiter. ». `state:verwaltung`, `state:dokumente`, `state:projekte`, `state:unterkunft`, `tagesbericht_…` : aucun faux zéro.
+- Dokumente sans le plan : « Nachweise, die vor einer geplanten Schicht ablaufen (0) » est faux (vrai : 2).
+- h97c a déjà ces défauts, ou plus ; A et B sont chez Z3.
+- `state:chat` coupé : aucun faux zéro. La série une par une est finie sur c638ec8f1d7.
+
+### 66975ecc891, serveur coupé, écrans pas encore jugés : ROUGE (pas comparé avec h97c)
+
+| Coupure | Écran | Ce qui est écrit | Vrai |
+|---|---|---|---|
+| plan | Projekte (Direction, LN-Bearbeiter, Projektmanager) | « 0,0 / 3.600,0 Std. », « 0 % · Rest 3.600,0 Std. », 3 projets | 5.310 / 3.600, 147,5 %, dépassé |
+| plan | Lage, Direction | « Heute ist keine Schicht geplant. » (2 fois) | 10 |
+| plan et tout | Leistungsnachweise | « Keine Woche vorhanden. » | lecture manquante |
+| tout | Projekte | « Projekte & Nachträge (0) » | 3 |
+| tout | Entscheidungen, Direction | « Alle 0 », « Kritisch 0 », avec une phrase honnête à côté | 3 et 1 |
+
+Non fait : Nachrichten (l'adresse ouvre un autre écran), Finanzen.
+
+### b718e821fd3 (reprise/c2-h98-1223), « Mein digitaler Zwilling », clé allumée : trois défauts
+
+360 × 780 et 1440 × 900, 15 profils, données inventées.
+
+1. **Nombre faux** : « Pflichten vor dem Einsatz » 2 chez Teamleiter et QM, 56 chez Direction et Administrator. Rectification : le 56 du QM noté plus haut venait d'un profil qui avait calculé avant lui. Chez Z0.
+2. Teamleiter, « Nachweis öffnen » après « Status der Aufgabe setzen » : le Wochenplan file en bas (360 et 1440). Chez A2.
+3. Einsatzleiter, « Antrag öffnen » du Schichttausch : la page reste en haut, la demande est plus de 4300 px plus bas (360, 5 fois sur 5). Chez Z0.
+
+Bon : 69 boutons à chaque largeur, 1 rouge (n° 2), 2 pas jugés dans la série (le n° 3 rejoué à part ; « Woche öffnen » chez Unterkunft). Liste, ouvertures des Entscheidungen, rien qui déborde chez Direction, Teamleiter, QM.
+Non fait : clé éteinte contre la production ; temps avec appareil ralenti.

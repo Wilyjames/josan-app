@@ -44,7 +44,7 @@
 #zeit .marken button.li:only-child{visibility:hidden}
 #zband .zb2z .dles>span::before{content:none!important}
 @media(max-width:740px){#rahmen #zband .zb1~:is(.dng,.dnb){margin-left:6px}}
-@media(min-width:360px) and (max-width:740px){#rahmen #zband .zb1 .zchip,#rahmen #zband .zb1 .zchip>span,#rahmen #zband .zb1 .zchip>span *{font-size:12px;letter-spacing:-.1px}}
+@media(max-width:740px){#rahmen #zband .zb1 .zchip,#rahmen #zband .zb1 .zchip>span,#rahmen #zband .zb1 .zchip>span *{font-size:12px;letter-spacing:-.1px}}
 @media(max-width:950px) and (min-height:521px){.uebnav{top:24px}} /* unter dem Griff */
 /* Am Telefon stehen drei Werte untereinander: Wort links, Zahl rechts */
 @media(max-width:740px){#fenster .kz4.drei{display:block}#fenster .kz4.drei .kz{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;gap:var(--a4);padding:6px 0}#fenster .kz4.drei .kz b{font-size:18px;line-height:24px;white-space:nowrap}}
