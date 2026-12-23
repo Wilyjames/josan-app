@@ -19,4 +19,5 @@ export const PLANEN_COMMITS_APP = Object.freeze([
   "d9a41ada51b253588cf503815f59dbabcc496aa8",
   "6cd3e6fb080481294e00e9a893aae9e8d88625fb",
   "44b82bd94647ad209f0640d2afcd9d51744cbf8b",
+  "a1ab5ed38233cc503e67bd9107df442dcc9be777",
 ]);
