@@ -165,8 +165,11 @@ const LADEN = {
   async projekte(c) {
     const [w, lvDaten, V] = await Promise.all([c.projekte(), Promise.resolve().then(() => c.L.lvDaten()).catch(() => null), import("./projektVertrag1223.js")]);
     if (!w) return null;
-    const von = V.projektVertrag(w, { lvDaten, heute: c.tag });   // les chiffres de l'écran Projekte (Auftragswert du LV, abgerufen, Stunden Ist / Soll)
-    return A.projekteAuszug(w.projekte, (p) => { const v = von(p); return v ? { ...v, stunden: v.stundenIst } : null; });
+    const rechnen = () => {   // les chiffres de l'écran Projekte (Auftragswert du LV, abgerufen, Stunden Ist / Soll)
+      const von = V.projektVertrag(w, { lvDaten, heute: c.tag });
+      return A.projekteAuszug(w.projekte, (p) => { const v = von(p); return v ? { ...v, stunden: v.stundenIst } : null; });
+    };
+    return c.passage ? c.passage.einmal(`projekte|${c.passage.nr(w)}|${c.passage.nr(lvDaten)}|${c.tag}`, rechnen) : rechnen();
   },
   nachtraege: async (c) => { const w = await c.projekte(); return w ? A.nachtraegeAuszug(w.nachtraege, A.projekteAuszug(w.projekte, () => null)) : null; },
   // H.4 : les pièces reçues, par la lecture du Datencenter ; seulement les catégories du bâtiment ouvert
@@ -198,7 +201,7 @@ export async function innenW3Quellen1222(domaene, quellen, { rechte = null, prof
   const L = { ...W3_LESER, ...(leser || {}) }, merk = new Map();
   const einmal = (name, f) => () => { if (!merk.has(name)) merk.set(name, Promise.resolve().then(f)); return merk.get(name); };
   const lohnSumme = quellen.ohneLohnSumme !== true;   // C2-KONZEPT-RECHTE 1223 : le Planspiel en direct, hors direction, ne demande pas la somme de la paie par Baustelle
-  const c = { domaene, quellen, rechte, profil, lohnSumme, kw: g || null, tag: h || tag, jetzt, L, plan: einmal("plan", () => (passage ? passage.einmal(`plan|${passage.nr(quellen.weeks)}|${passage.nr(quellen.baustellen)}|${passage.nr(quellen.mitarbeiter)}`, () => planAus(quellen)) : planAus(quellen))), statistik: einmal("statistik", () => (tag ? (lohnSumme ? L.statistik(jahrVon(tag)) : L.statistik(jahrVon(tag), { lohnSumme })) : null)), projekte: einmal("projekte", () => L.projekte(null)),
+  const c = { domaene, quellen, rechte, profil, lohnSumme, kw: g || null, tag: h || tag, jetzt, L, passage, plan: einmal("plan", () => (passage ? passage.einmal(`plan|${passage.nr(quellen.weeks)}|${passage.nr(quellen.baustellen)}|${passage.nr(quellen.mitarbeiter)}`, () => planAus(quellen)) : planAus(quellen))), statistik: einmal("statistik", () => (tag ? (lohnSumme ? L.statistik(jahrVon(tag)) : L.statistik(jahrVon(tag), { lohnSumme })) : null)), projekte: einmal("projekte", () => L.projekte(null)),
     verwaltung: einmal("verwaltung", () => L.verwaltung()), stammdaten: einmal("stammdaten", () => L.schluessel("app:stammdaten")) };
   const namen = [...new Set(W3_QUELLEN[domaene])], neu = {};
   const werte = await Promise.all(namen.map((n) => {

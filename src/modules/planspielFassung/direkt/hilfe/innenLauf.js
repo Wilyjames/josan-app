@@ -30,7 +30,9 @@ export function jeMerken(jeLaden, { modellAn }) {
 }
 
 /** La mémoire de lecture de CE passage, une pour tous les Teile ; le suivant repart de zéro (un contexte neuf). */
-export const merkVon = (K) => K.einmal("leseMerk", async () => (await import("../../../planspiel1215/host/leseMerk1223.js")).leseMerkNeu());
+export const merkVon = (K) => K.einmal("leseMerk", async () => (await import("../../../planspiel1215/host/leseMerk1223.js")).leseMerkNeu({
+  // sous le même nom que `wirtschaft`, `kosten` et `kern` : un seul bilan par passage, qui n'arrête personne s'il tombe
+  wirtschaft: ({ heute, kosten = true }) => K.einmal(`wirtschaft:${kosten}`, async () => { try { return (await (await import("../../../planspiel1215/host/wirtschaftLesen1222.js")).wirtschaftLesen({ heute, kosten })) ?? null; } catch { return null; } }) }));
 
 /**
  * Les sources avec `meldungen` : la même lecture que la cloche du bureau, pour le profil et le compte connectés, jamais pour quelqu'un d'autre
