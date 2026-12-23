@@ -3,6 +3,7 @@
 //  portent un identifiant, un mot français ou « ae/oe/ue ». Ici seulement l'affichage : les ids et le catalogue ne changent pas.
 //  PUR.
 // ============================================================
+import { TITEL_1223 } from "./titel1223.js";
 const STAMM = ["ankuend", "bestaetig", "buero", "fuehr", "empfaeng", "pruef", "klaer", "luecke", "rueck", "konformitaet", "praesenz", "schaetz", "faell", "stoer", "taeglich", "traeger", "traegt", "tuer", "tuev",
   "kuerz", "vorschlaeg", "aender", "raeum", "loesch", "oeffn", "fuenf", "fuer", "laeuft", "naechst", "noetig", "stuend", "ueber", "knuepf", "waehl"];
 const uml = (s) => s.replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/ue/g, "ü").replace(/Ae/g, "Ä").replace(/Oe/g, "Ö").replace(/Ue/g, "Ü");
@@ -26,6 +27,6 @@ const FEST = Object.freeze({
 });
 /** Le texte du catalogue, en allemand simple ; déjà lisible → tel quel. */
 export function klarName(t) {
-  const s = String(t == null ? "" : t).trim(); if (Object.prototype.hasOwnProperty.call(FEST, s)) return FEST[s];
+  const s = String(t == null ? "" : t).trim(), hat = (o) => Object.prototype.hasOwnProperty.call(o, s); if (hat(FEST)) return FEST[s]; if (hat(TITEL_1223)) return TITEL_1223[s];
   return s.replace(STAMM_RE, uml).replace(/« ?/g, "„").replace(/ ?»/g, "“").replace(/\bschliessen\b/g, "schließen").replace(/ ?-> ?/g, " → ");
 }
