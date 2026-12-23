@@ -1,10 +1,31 @@
 # S1-FRAGEN : le catalogue des questions (V5 §4.2) et la grammaire (§6)
 
-- Branche `c4/smart-josan-fragen-1223` @ 578a0f6f9b7106d9811c465dcdb9067a79bb5d2b, posée sur `c4/zwilling-smart-tete-1223` @ 08dbe20cb62
+- Branche `c4/smart-josan-fragen-1223` @ 4c985a1e97fc410660bfa95dfdda9388e7c3f163, posée sur `c4/zwilling-smart-tete-1223` @ 08dbe20cb62
 - Base : `reprise/c2-h96-tete-1223` @ c8df5beecde, et S7-EINS (`c4/smart-josan-eins-1223` @ b5d402101da) réunie dedans : **poser S7 d'abord**. La tête actuelle (3ad4ba9ac80), S2, S3, S5 et S6 se réunissent sans conflit (essayé avec git, pas testé).
 - Clé : `josan:zwilling_eins_1223`, créée par S7, seulement lue ici. Aucune migration, aucune clé neuve, rien de posé ni d'allumé.
 
-## Dernier lot : la prochaine Schicht, et un seul nombre par sujet
+## Dernier lot : cinq profils de plus (4c985a1e97f)
+Les 44 questions d'ABNAHME, 360, clé allumée, jouées sur 578a0f6f9b7 :
+| Profil | Égales | Répondues, sans nombre à comparer | Refus de droit | Mal lues par l'outil | Non lisibles | Différentes |
+|---|---|---|---|---|---|---|
+| Teamleiter | 17 | 13 | 8 | 4 | 1 | 1 (« meins », voir plus bas) |
+| Verwaltung | 9 | 14 | 16 | 3 | 2 | 0 |
+| LN-Management | 7 | 9 | 23 | 3 | 2 | 0 |
+| Lohn | 9 | 12 | 19 | 2 | 2 | 0 |
+| Fuhrpark | 9 | 10 | 21 | 2 | 2 | 0 |
+
+« Non lisibles » : Stunden in Gefahr et la bilan ; Josan dit « nicht gelesen ».
+
+**Trouvé et corrigé : les refus nommaient les mauvaises personnes.**
+- « Was hat sich im Plan geändert? » envoyait vers l'Einsatzleitung, qui n'a pas ce droit elle-même. Maintenant : Geschäftsführung oder Teamleiter. « Soll ich fragen? » ne va plus qu'à ceux qui peuvent répondre.
+- Le métier vient d'abord : lits → Unterkunft, TÜV → Fuhrpark, matériel → Materialwirtschaft.
+- Un test passe toutes les questions du bureau et tous les profils : qui est nommé peut vraiment voir. Aucun droit changé.
+- Vu monté à 360 : trois questions, LN-Management et Einsatzleiter. Les 44 questions n'ont pas été rejouées après cette correction.
+- Reste : « Welche Projekte laufen gerade? » refuse sans la phrase « Sehen können es » (ancienne réponse) ; la ligne « Zuständig » en dessous nomme bien le Projektmanager.
+
+Tests sur 4c985a1e97f : 4645 verts, les 3 mêmes rouges que la tête sans moi, en UTC et à Berlin. Grande série pas jouée.
+
+## Lot d'avant : la prochaine Schicht, et un seul nombre par sujet
 
 **Prochaine Schicht (Mitarbeiter).** À 06:30, Josan dit celle de 07:00. Une vieille règle (`assistent/maHeute.js`) ne regardait qu'à partir de demain. Tenus par des tests : 06:30, 23:50, 00:10, une nuit commencée la veille (« läuft gerade, noch bis 06:00 »), les deux changements d'heure, six langues. Vu monté à 360 et 1440 pendant une Schicht en cours ; les autres heures seulement par les tests. **Clé éteinte, l'ancienne règle répond encore faux** : c'est l'écran d'hier, pas touché ; à corriger à part si la clé attend.
 
