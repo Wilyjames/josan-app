@@ -14,7 +14,7 @@
 import { PROFIL_FICHE } from "./fiche.js";
 import { RECHNER, plusTage } from "./rechner.js";
 import { SMART_KATALOG } from "../../../lib/smart/katalog.js";
-import { regelnAktiv, regelkreisLesen } from "../../../lib/entscheidungen.js";
+import { regelnAktiv, regelkreisLesen, regelVon } from "../../../lib/entscheidungen.js";
 import { signalGewicht } from "../../../lib/hotfixChiffresC1217.js";
 import { berlinTag, anzeigeTag } from "../../../lib/dates.js";
 import { abendBericht } from "../../../lib/assistent/abend.js";
@@ -93,7 +93,10 @@ export function profilTag(profil, k, { jetzt = new Date(), erlaubt = null, liste
   // L'ordre du §5 décide entre égaux ; ce qui est rouge passe devant, ce qui n'est qu'un état vient après.
   const rang = (z) => (z.art === "offen" && !z.stand ? TON[z.ton] : z.art === "offen" ? 4 : z.art === "gut" ? 5 : 6);
   const zeilen = alle.map((z, i) => [z, i]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(([z]) => z);
-  const gemeinsam = L(liste && liste.eintraege);
+  // Seulement SON travail : la file montre aussi à chacun ce qu'un autre métier tient (« Zuständig ist … ») ; cela reste dans la liste.
+  const seine = new Set([...fiche.morgen, ...fiche.abend].flatMap((z) => z.regeln || []));
+  const eigen = (e) => { const r = regelVon(e.regel); return seine.has(e.regel) || (r && r.besitzer ? r.besitzer === profil : !!txt(e.wo)); };   // sans métier et sans lieu : rien à dire en premier
+  const gemeinsam = L(liste && liste.eintraege).filter((e) => e && eigen(e));
   // La première chose de la liste commune : si une ligne de la fiche raconte déjà ce sujet, cette ligne passe devant et
   // porte sa conséquence et son endroit exact ; sinon la chose a sa propre ligne. Jamais deux fois.
   const g0 = gemeinsam[0] || null;
@@ -101,7 +104,7 @@ export function profilTag(profil, k, { jetzt = new Date(), erlaubt = null, liste
   if (treffer >= 0) { const [z] = zeilen.splice(treffer, 1); zeilen.unshift({ ...z, folge: txt(g0.folge) || null, ...(g0.ziel && g0.ziel.view ? { ziel: g0.ziel } : {}) }); }
   const erste = zeilen.find((z) => z.art === "offen" && !z.stand) || null;
   const zuerst = g0 && treffer < 0
-    ? { id: gemeinsam[0].id, was: gemeinsam[0].was, wo: gemeinsam[0].wo, wann: gemeinsam[0].wann, folge: gemeinsam[0].folge, ziel: gemeinsam[0].ziel, ton: gemeinsam[0].dringend ? "rot" : "gelb" }
+    ? { id: gemeinsam[0].id, was: gemeinsam[0].was, wo: gemeinsam[0].wo || gemeinsam[0].warum || null, wann: gemeinsam[0].wann, folge: gemeinsam[0].folge, ziel: gemeinsam[0].ziel, ton: gemeinsam[0].dringend ? "rot" : "gelb" }
     : null;
   const bericht = abendBericht(k.auftraege === undefined ? null : k.auftraege, null, { jetzt: zeit.toISOString() });
   const getan = abend ? RECHNER.heuteErledigt(welt, f) : null;

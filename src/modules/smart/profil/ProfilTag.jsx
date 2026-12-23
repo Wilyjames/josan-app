@@ -38,7 +38,7 @@ function Zeile({ z, erste, onGehZu }) {
 }
 
 /** Le rendu seul (bancs, Planspiel) : `t` = ce que rend `profilTag`. */
-export function ProfilTagAnsicht({ t, onGehZu = null, onAuftrag = null }) {
+export function ProfilTagAnsicht({ t, onGehZu = null, onAuftrag = null, oben = false }) {
   useInsertionEffect(() => { profilTagStil(); }, []);
   if (!t) return null;
   const abend = t.phase === "abend";
@@ -47,7 +47,7 @@ export function ProfilTagAnsicht({ t, onGehZu = null, onAuftrag = null }) {
   const e = t.erledigt, z0 = t.zuerst;
   const getan = e ? [...(e.aufgaben || []), ...(e.auftraege || [])] : [];
   return (
-    <section className="pt" data-anker="profil.tag" data-phase={t.phase} aria-labelledby="pt-t">
+    <section className="pt" data-anker="profil.tag" data-oben={oben ? "" : undefined} data-phase={t.phase} aria-labelledby="pt-t">
       <div className="pt-kopf">
         <h3 id="pt-t">{tt(abend ? "Dein Abend" : "Heute zuerst")}</h3>
         <span className="pt-leise">{abend ? `${tt("Blick auf")} ${tagKurz(t.tag)}` : tagKurz(t.tag)}</span>
@@ -91,15 +91,15 @@ function listeSicher(profil, jetzt) {
 export default function ProfilTag({ drole, lage, plan = null, radar, jetzt, onGehZu }) {
   const q = useProfilQuellen({ profil: drole, an: true });
   const { weeks, sd, antraege } = (typeof plan === "function" && plan()) || {};
-  const { welt, ketten, varianten } = lage.profilWelt || {};
+  const { welt, ketten, varianten, lektionen } = lage.profilWelt || {};
   const { kompass, auftraege } = lage;
   const minute = Math.floor(new Date(jetzt).getTime() / 6e4), offen = kompass && kompass.gelesen ? kompass.aufgaben.length : -1;
   const erlaubt = useMemo(() => ansichtenVon(drole), [drole]);
-  const t = useMemo(() => profilTag(drole, { ...q, welt, weeks, sd, antraege, ketten, varianten, kompass, radar,
+  const t = useMemo(() => profilTag(drole, { ...q, welt, weeks, sd, antraege, ketten, varianten, lektionen, kompass, radar,
     auftraege: auftraege && auftraege.gelesen ? auftraege.liste : null }, { jetzt: new Date(minute * 6e4), erlaubt, liste: listeSicher(drole, minute * 6e4) }),
   // la coque refait `kompass`, `ketten`… à chaque rendu : on recalcule quand le monde, le plan ou le nombre de tâches change
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  [q, welt, weeks, sd, antraege, erlaubt, drole, minute, radar && radar.score, offen, Array.isArray(ketten) ? ketten.length : -1, auftraege && auftraege.offen]);
+  [q, welt, weeks, sd, antraege, erlaubt, drole, minute, radar && radar.score, offen, Array.isArray(ketten) ? ketten.length : -1, auftraege && auftraege.offen, Array.isArray(lektionen) ? lektionen.length : -1]);
   const auftrag = onGehZu && erlaubt.includes("assistent") ? (satz) => { startFrageLegen(satz); onGehZu({ view: "assistent", anker: null }); } : null;
-  return <ProfilTagAnsicht t={t} onGehZu={onGehZu} onAuftrag={auftrag} />;
+  return <ProfilTagAnsicht t={t} onGehZu={onGehZu} onAuftrag={auftrag} oben={drole !== "chefin" && drole !== "master"} />;
 }
