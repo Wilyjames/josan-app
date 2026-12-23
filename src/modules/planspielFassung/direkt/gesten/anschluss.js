@@ -1,0 +1,37 @@
+// ============================================================
+//  PLANSPIEL-FASSUNG · L2 (23.12.2026) — LE CÔTÉ DE L'APP : la page touche un « Handgriff », l'app ouvre l'écran, placé sur l'objet.
+//  L'hôte (ligne 2) appelle `gestenAnschliessen({ rahmen: () => iframe.contentWindow })` à la pose de l'iframe, et la fonction rendue au départ.
+//  Aller  : { art: 'geste-oeffnen', nr, pfad, ln?: [lundi, Kasten, jour] }      Retour : { art: 'geste-antwort', nr, ok, grund? }
+//  Rien n'est écrit : un écran s'ouvre, par l'adresse de l'app ; le droit est jugé par l'app (`go`), comme pour un lien. Retour du navigateur → la page.
+// ============================================================
+import { adresseLesen, adresseNormal, kwSegment } from '../../../../lib/navigation/adresse.js'
+import { lnKey } from '../../../ln/logic.js'
+import { handFenster } from '../../../planspiel1215/host/plan1222/hand/fenster.js'
+
+export const GESTE = 'geste-oeffnen'
+export const ANTWORT = 'geste-antwort'
+
+/** Ouvre l'écran. '' = ouvert ; sinon la raison. */
+export function gesteOeffnen({ pfad, ln }, fenster, hand = handFenster) {
+  const a = typeof pfad === 'string' ? adresseLesen(pfad) : null; if (!a) return 'ziel_ungueltig'
+  // d'abord la porte de l'app (oeffneZiel) : elle vise la ligne d'un Leistungsnachweis, ce que l'adresse ne sait pas, et elle dit un refus de droit
+  const f = hand(), w = f && Array.isArray(f.weeks) && a.kw ? f.weeks.find((x) => x && kwSegment(x.monday) === a.kw) : null, o = a.objekt
+  if (f && typeof f.ziel === 'function' && (w || !a.kw) && (!o || o.art === 'kasten')) {
+    const genau = a.view === 'ln' && w && Array.isArray(ln) && ln.length === 3 && ln.slice(1).every(Number.isInteger) ? { lnKey: lnKey(w.tag, ln[1], ln[2]) } : {}
+    return f.ziel({ view: a.view, ...(w ? { weekTag: w.tag } : {}), ...(o ? { bi: o.bi } : {}), ...genau }) === false ? 'nicht_offen' : ''
+  }
+  try {
+    fenster.history.pushState(fenster.history.state, '', adresseNormal(a)); fenster.dispatchEvent(new fenster.PopStateEvent('popstate', { state: null })); return ''
+  } catch { return 'nicht_geoeffnet' }
+}
+/** Seuls comptent un message de NOTRE origine et venu de NOTRE iframe. */
+export function gestenAnschliessen({ rahmen, fenster = window, oeffnen = gesteOeffnen }) {
+  const hoeren = (e) => {
+    if (e.origin !== fenster.location.origin || !e.data || e.data.art !== GESTE) return
+    const seite = rahmen(); if (!seite || e.source !== seite) return
+    const grund = oeffnen(e.data, fenster)
+    try { seite.postMessage({ art: ANTWORT, nr: e.data.nr, ok: !grund, ...(grund ? { grund } : {}) }, fenster.location.origin) } catch { /* la page est déjà partie */ }
+  }
+  fenster.addEventListener('message', hoeren)
+  return () => fenster.removeEventListener('message', hoeren)
+}
