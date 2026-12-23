@@ -1,6 +1,6 @@
 # Z5-SERVER · le serveur des écrans du Zwilling
 
-`c4/zwilling-neu-server-1223` @ 9b4fff9765a · base c8df5beecde · clé `zwilling:nach_planspiel_1223`. À poser dans l'ordre, par COORD2 seul ; chaque migration a son inverse.
+`c4/zwilling-neu-server-1223` @ b192bd87dcd · base c8df5beecde · clé `zwilling:nach_planspiel_1223`. À poser dans l'ordre, par COORD2 seul ; chaque migration a son inverse.
 
 | Migration | Ce qu'elle apporte | Qui l'attend |
 |---|---|---|
