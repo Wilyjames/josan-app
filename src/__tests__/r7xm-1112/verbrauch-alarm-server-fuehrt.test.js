@@ -25,6 +25,7 @@ function miniReact() {
   const lager = { st: [], memo: [], eff: [], i: 0, m: 0, e: 0, offen: [] };
   const gleich = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, k) => Object.is(x, b[k]));
   const hooks = {
+    useSyncExternalStore: (_, lesen) => lesen(),   // 23.12 : la porte des automates (lib/automatikTor.js)
     useState: (init) => {
       const i = lager.i++;
       if (!(i in lager.st)) lager.st[i] = typeof init === "function" ? init() : init;
