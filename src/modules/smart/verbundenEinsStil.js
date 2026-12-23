@@ -1,7 +1,11 @@
 // S4-VERBUNDEN · 23.12.2026 — LA feuille du volet « Verbunden » neuf (`vbe-`), en jetons de l'app : clair et sombre suivent.
 // Une chaîne dans <style>, pas un .css de plus dans dist (MAX_ASSETS). Aucun px, sauf le trait de 1px.
 export const VERBUNDEN_EINS_CSS = `
-.vbe{display:grid;gap:var(--sp-3);container-type:inline-size;color:var(--tinte);font-size:var(--fs-sm);text-align:left;min-width:0}
+.vbe{display:grid;align-content:start;gap:var(--sp-3);container-type:inline-size;color:var(--tinte);font-size:var(--fs-sm);font-weight:400;text-align:left;min-width:0;max-width:64rem}
+td>.vbe{position:sticky;left:var(--sp-3)}
+.vbe-leiste{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-content:start;align-items:start;gap:var(--sp-3);width:100%;flex:1 1 100%;grid-column:1/-1;margin-top:var(--sp-2)}
+.vbe-leiste>.vbe,.vbe-leiste>p{width:100%}
+.vbe-kurz{white-space:nowrap}
 .vbe-stand{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin:0;color:var(--tx-muted)}
 .vbe-stand b{color:var(--tinte);font-variant-numeric:tabular-nums}
 .vbe-klaeren{min-height:var(--tap);padding:0 var(--sp-3);border:0;border-radius:var(--r-m);background:var(--st-gefahr-fl);color:var(--st-gefahr);font:inherit;font-weight:600;cursor:pointer}

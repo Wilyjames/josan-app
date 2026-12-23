@@ -23,7 +23,7 @@ import { tt } from "../../../i18n.js"; import { gemI } from "../../gemeinsam/emo
 import { verbundenFuer } from "../../../lib/smart/verbunden.js";
 import VerbundenPanel from "./VerbundenPanel.jsx";
 import { verbundenAlleAn } from "../verbundenSchalter.js";
-import VerbundenVolet from "./VerbundenVolet.jsx"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";   // S4-VERBUNDEN 23.12 : josan:zwilling_eins_1223 (AUS : le volet d'hier)
+import VerbundenEins from "./VerbundenEins.jsx"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";   // S4-VERBUNDEN 23.12 : josan:zwilling_eins_1223 (AUS : le volet d'hier)
 
 /** Le volet ouvert : calculé seulement quand il est monté (règle ②). */
 function OffenerVolet({ objekt, welt, profil, onGehZu }) {
@@ -50,11 +50,11 @@ export default function VerbundenKnopf({
   const eingeschaltet = an === undefined ? verbundenAlleAn() : !!an;
   if (!eingeschaltet || !objekt || !objekt.art) return null;
   return (
-    <div className="vb-leiste" data-anker="verbunden" data-objekt={objekt.art}>
+    <div className={offen && zwillingEinsAn() ? "vbe-leiste" : "vb-leiste"} data-anker="verbunden" data-objekt={objekt.art}>
       <button type="button" className="btn-ghost sm" data-anker="verbunden-oeffnen"
         aria-expanded={offen} title={tt("Was mit diesem Objekt verbunden ist")}
         onClick={() => setOffen((x) => !x)}>{gemI("🔗", { vor: true })}{tt("Verbunden")}</button>
-      {offen && (zwillingEinsAn() ? <VerbundenVolet objekt={objekt} welt={welt} profil={profil} /> : <OffenerVolet objekt={objekt} welt={welt} profil={profil} onGehZu={onGehZu} />)}
+      {offen && (zwillingEinsAn() ? <VerbundenEins objekt={objekt} welt={welt} profil={profil} /> : <OffenerVolet objekt={objekt} welt={welt} profil={profil} onGehZu={onGehZu} />)}
     </div>
   );
 }

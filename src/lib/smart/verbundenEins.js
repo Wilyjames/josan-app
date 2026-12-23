@@ -18,7 +18,8 @@
 //  Clé `josan:zwilling_eins_1223` (AUS : `verbunden.js` et le volet d'hier).
 // ============================================================
 import { verbundenFuer } from "./verbunden.js";
-import { weekEinsaetze, geplanteSchicht, zusatzZusammenfassen } from "../woche.js";
+import { geplanteSchicht, zusatzZusammenfassen } from "../woche.js";
+import { weekEinsaetzeGemerkt } from "../weekEinsaetzeCache.js";
 import { gleicherName, clean } from "../format.js";
 import { dayDate, isoDay, berlinTag } from "../dates.js";
 import { arbzgMessung, ARBZG_MINUTEN } from "../arbzg.js";
@@ -34,13 +35,16 @@ import { nkStatus } from "../audit/nichtkonformitaeten.js";
 import { ketteWartetAuf, KETTE_KOMPASS_DEFINITIONEN } from "../ketten/ketteKompass.js";
 import { SCHRITT_WORT, KETTE_STAND_WORT } from "../../modules/ketten/wortlaut.js";
 import { DROLE_LABEL } from "../roles.js";
+import { entscheidungenFuer } from "../entscheidungen.js";
+import { betrifftSchicht } from "../kompass.js";
+import { PRUEF_URSACHE } from "../../modules/lohn/pruefassistent.js";
 import { dossierFuer } from "./dossier.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 const klein = (v) => txt(v).toLowerCase();
 const liste = (v) => (Array.isArray(v) ? v : []);
 const da = (w, k) => !!w && w[k] !== undefined && w[k] !== null;
-const MAX = 6;
+const MAX = 4;
 
 /** Une ligne. `ton` : "rot" (à régler), "gelb" (à regarder), "ok", ou null. */
 const zeile = (text, { haupt = "", wann = "", neben = [], zahl = null, ton = null, ziel = null } = {}) => ({
@@ -73,7 +77,7 @@ export function planEinsaetze(weeks) {
   const out = [];
   for (const w of weeks) {
     if (!w) continue;
-    for (const e of weekEinsaetze(w)) {
+    for (const e of weekEinsaetzeGemerkt(w)) {
       if (!geplanteSchicht(e)) continue;
       const D = w.blocks && w.blocks[e.block] && w.blocks[e.block].days && w.blocks[e.block].days[e.tag];
       const d = w.monday ? dayDate(w.monday, e.tag) : null;
@@ -154,12 +158,15 @@ function antraegeVon(w, name) {
 }
 const ANTRAG_WORT = Object.freeze({ urlaub: "Urlaub", krank: "Krankmeldung", tausch: "Tausch", vorschuss: "Vorschuss" });
 
-function lnZeilen(w, trifft) {
-  const out = [];
+/** Les LN pas encore clos, la semaine la plus récente d'abord ; une semaine à venir ne doit encore aucun LN.
+ *  `vorab(block, woche)` écarte à bas prix : `lnDossier` redéplie toute la semaine à chaque Kasten (mesuré : 5 s à CPU ×4 sans ce tri). */
+function lnZeilen(w, vorab, trifft) {
+  const out = [], heute = heuteVon(w);
   for (const woche of liste(w.weeks)) {
+    if (woche && woche.monday && isoDay(dayDate(woche.monday, 0)) > heute) continue;
     liste(woche && woche.blocks).forEach((b, bi) => {
-      if (!b) return;
-      const d = lnDossier(woche, bi, w.lnState || {}, { stammdaten: w.stammdaten });
+      if (!b || !vorab(b, woche)) return;
+      const d = lnGemerkt(woche, bi, w);
       if (!d || !d.tageGesamt || !trifft(d)) return;
       const m = dossierMeta(d.status);
       if (m.zaehltAlsErledigt) return;
@@ -169,6 +176,23 @@ function lnZeilen(w, trifft) {
   }
   return kurz(out.reverse());
 }
+/** Le dossier d'un Kasten, gardé tant que la semaine, l'état des LN et les Stammdaten sont les mêmes objets. */
+const lnMerke = new WeakMap();
+function lnGemerkt(woche, bi, w) {
+  let m = lnMerke.get(woche);
+  if (!m || m.ln !== w.lnState || m.sd !== w.stammdaten) lnMerke.set(woche, m = { ln: w.lnState, sd: w.stammdaten, je: new Map() });
+  if (!m.je.has(bi)) m.je.set(bi, lnDossier(woche, bi, w.lnState || {}, { stammdaten: w.stammdaten }));
+  return m.je.get(bi);
+}
+/** La file du profil, gardée tant que le monde de la coque est le même objet. */
+let fileMerke = { file: null, profil: null, liste: null };
+function fileVon(c) {
+  const f = c.welt.file;
+  if (!f || typeof f !== "object") return entscheidungenFuer(c.profil, c.welt);
+  if (fileMerke.file !== f || fileMerke.profil !== c.profil) fileMerke = { file: f, profil: c.profil, liste: entscheidungenFuer(c.profil, f) };
+  return fileMerke.liste;
+}
+const imTeam = (b, name) => liste(b.pers).some((p) => liste(p && p.perDay).some((z) => z && (gleicherName(z.gemeldet, name) || gleicherName(z.abgerechnet, name))));
 const FASSUNG_WORT = Object.freeze({ hochgeladen: "eingereicht", digital: "digital eingereicht", eingereicht: "eingereicht",
   geprueft: "akzeptiert", excel: "akzeptiert", whatsapp: "akzeptiert", abgelehnt: "abgelehnt", angefordert: "angefordert",
   zeitraum_bestaetigt: "Zeitraum bestätigt", zeitraum_vorschlag: "Zeitraum vorgeschlagen", unterschrieben: "unterschrieben" });
@@ -193,10 +217,14 @@ const NK_ZU = ["geschlossen"];
 const BASIS_TON = Object.freeze({ "Voraussetzung fehlt": "rot", "Nachweis abgelaufen": "rot", "Nachweis nicht geprüft": "gelb",
   "TÜV abgelaufen": "rot", "TÜV läuft bald ab": "gelb", "TÜV gültig": "ok", "Alle Voraussetzungen erfüllt": "ok",
   "Prüfpunkt offen": "rot", "Prüfpunkt gedeckt": "ok", "Prüfpunkt nicht bewertet": "gelb", "Unterweisung zu prüfen": "gelb" });
+const BASIS_LIEST = Object.freeze({ "Ist-Zeiten": ["zeitbefunde", "weeks", "stammdaten"], Unterweisungen: ["unterweisungen"], Lektionen: ["lehren"], Material: ["materialVerlauf", "weeks"], "Auftrag & Machbarkeit": ["varianten"],
+  Marge: ["rentabilitaet"], "TÜV": ["fahrzeuge", "fzProtokolle", "fzEreignisse"], "Anomalien des Monats": ["lohnRes", "lohnabzuege", "lohnRegeln", "stammdaten", "statusMap", "vorschuesse"], "Personen des Monats": ["lohnRes"] });
 const TAG = /^\d{4}-\d{2}-\d{2}$/;
 function ausBasis(ctx, titel, zielFuer = null) {
-  if (!ctx.basis) ctx.basis = verbundenFuer(ctx.objekt, ctx.welt, { profil: ctx.profil });
-  const g = ctx.basis.gruppen.find((x) => x.titel === titel);
+  // Seulement ce que CE groupe lit : les autres groupes d'hier se taisent tout de suite, sans parcourir le plan.
+  const w = {};
+  for (const k of [...(BASIS_LIEST[titel] || []), "jetzt"]) if (da(ctx.welt, k)) w[k] = ctx.welt[k];
+  const g = verbundenFuer(ctx.objekt, w, { profil: ctx.profil }).gruppen.find((x) => x.titel === titel);
   if (!g || !g.gelesen) return null;
   return kurz(g.eintraege.map((e) => {
     const namen = liste(e.namen).map(txt).filter(Boolean);
@@ -211,7 +239,20 @@ function ausBasis(ctx, titel, zielFuer = null) {
 //  LES GROUPES, OBJET PAR OBJET : `[id, Titel, Dimension, Quellen, lies]`.
 //  `lies` rend une liste (lue), ou `null` (pas lisible).
 // ------------------------------------------------------------
-const aufgaben = ["aufgaben", "Offene Aufgaben", "kompass", ["file"], (c) => ausBasis(c, "Offene Aufgaben", (e) => (e.ziel && e.ziel.view ? { view: e.ziel.view } : null))];
+/** Les tâches qui NOMMENT cet objet. `betrifftPerson` rend aussi celles qui ne nomment personne : sous une personne, « LN fehlt 16 »
+ *  de toute la maison n'est pas relié à elle. Chacune ouvre son dossier. */
+const NENNT = Object.freeze({
+  person: (c, e) => !!txt(e.person) && gleicherName(e.person, c.objekt.name),
+  baustelle: (c, e) => klein(e.baustelle) === klein(c.objekt.name),
+  ln: (c, e) => klein(e.baustelle) === klein(c.objekt.baustelle),
+  schicht: (c, e) => { const E = dieseSchicht(c)[0]; return txt(e.sid) ? txt(e.sid) === c.objekt.sid : !!E && betrifftSchicht(e, { sid: c.objekt.sid, baustelle: E.baustelle, tag: E.iso }); },
+  monat: (c, e) => /^lohn/.test(txt(e.regel)),
+  dokument: (c, e) => { const d = dokument(c), n = d && personDes(c, d); return !!n && !!txt(e.person) && gleicherName(e.person, n); },
+});
+const aufgaben = ["aufgaben", "Offene Aufgaben", "kompass", ["file"], (c) => kurz(fileVon(c)
+  .filter((e) => e && !e.nichtGemessen && NENNT[c.objekt.art](c, e))
+  .map((e) => zeile(txt(e.text), { haupt: c.objekt.art === "person" ? e.baustelle : e.person, neben: [c.objekt.art === "monat" ? e.baustelle : ""], zahl: e.anzahl, ton: e.schwere === "rot" ? "rot" : "gelb",
+    ziel: txt(e.id) ? { dossierId: txt(e.id) } : { view: txt(e.ziel) } })))];
 const lohnLink = (monat) => ["lohn", "Lohn", "radar", ["recht:lohnauto"], () => [zeile("im Lohn ansehen", { ziel: { view: "lohnauto", tab: "monat", ...(monat ? { monat } : {}) } })]];
 const lektionen = ["lektionen", "Lektionen", "erfahrung", ["lehren"], (c) => ausBasis(c, "Lektionen", (e) => (e.ziel && e.ziel.view ? { view: e.ziel.view } : null))];
 
@@ -226,7 +267,7 @@ const GRUPPEN = Object.freeze({
     }],
     ["ketten", "Ketten", "kette", ["ketten"], (c) => ketten(c.welt, (x) => gleicherName(x.abwesender, c.objekt.name) || gleicherName(x.ersatz, c.objekt.name) || gleicherName(x.name, c.objekt.name))],
     ["antraege", "Anträge", "kette", ["antraege"], (c) => antraegeVon(c.welt, c.objekt.name)],
-    ["ln", "Offene Leistungsnachweise", "kette", ["weeks", "lnState"], (c) => lnZeilen(c.welt, (d) => d.empfaenger && gleicherName(d.empfaenger.name, c.objekt.name))],
+    ["ln", "Offene Leistungsnachweise", "kette", ["weeks", "lnState"], (c) => lnZeilen(c.welt, (b) => imTeam(b, c.objekt.name), (d) => d.empfaenger && gleicherName(d.empfaenger.name, c.objekt.name))],
     ["ist", "Ist-Zeiten", "zwilling", ["zeitbefunde"], (c) => ausBasis(c, "Ist-Zeiten", () => ({ view: "durchfuehrung" }))],
     ["unterkunft", "Unterkunft", "zwilling", ["unterkuenfte"], (c) => haeuserAm(c.welt, (b) => gleicherName(b.name, c.objekt.name), [heuteVon(c.welt)])
       .map(({ u }) => zeile("heute hier", { haupt: u.name, neben: [u.adresse], ziel: hausZiel(u.id) }))],
@@ -252,7 +293,7 @@ const GRUPPEN = Object.freeze({
       return kurz([...je.values()].map(({ e, namen }) => zeile("eingeplant", { wann: e.iso, haupt: [...namen].join(", "), neben: [e.zeit], zahl: namen.size, ziel: kasten(e) })));
     }],
     ["ketten", "Ketten", "kette", ["ketten"], (c) => ketten(c.welt, (x) => klein(x.baustelle) === klein(c.objekt.name))],
-    ["ln", "Leistungsnachweise", "kette", ["weeks", "lnState"], (c) => lnZeilen(c.welt, (d) => klein(d.titel) === klein(c.objekt.name))],
+    ["ln", "Leistungsnachweise", "kette", ["weeks", "lnState"], (c) => lnZeilen(c.welt, (b) => klein(liste(b.titles).find(Boolean)) === klein(c.objekt.name), (d) => klein(d.titel) === klein(c.objekt.name))],
     ["einweisung", "Einweisungen", "radar", ["weeks"], (c) => einweisungen(c.welt, c.objekt.name)],
     ["maengel", "Abweichungen", "radar", ["nichtkonformitaeten"], (c) => kurz(liste(c.welt.nichtkonformitaeten)
       .filter((n) => n && n.ziel && (klein(n.ziel.id) === klein(c.objekt.name) || klein(n.ziel.bezeichnung) === klein(c.objekt.name) || (c.objekt.key && txt(n.ziel.id) === c.objekt.key) || (c.objekt.anr && txt(n.ziel.id) === c.objekt.anr)))
@@ -282,16 +323,15 @@ const GRUPPEN = Object.freeze({
       }
       return out;
     }],
-    ["nachweise", "Nachweise an diesem Tag", "radar", ["weeks", "maDokumente", "dokumentTypen"], (c) => dieseSchicht(c).flatMap((e) => {
-      const s = planbarAm(c.welt, e.name, e.iso, e.funktion);
-      return s.gruende.length ? s.gruende.map((g) => grundZeile(g, { haupt: e.name, neben: [g.typName], ziel: personZiel(c.welt, e.name) }))
-        : [zeile("keine Sperre", { haupt: e.name, ton: "ok", ziel: personZiel(c.welt, e.name) })];
-    })],
+    ["nachweise", "Nachweise an diesem Tag", "radar", ["weeks", "maDokumente", "dokumentTypen"], (c) => { const out = [], frei = [];
+      for (const e of dieseSchicht(c)) { const s = planbarAm(c.welt, e.name, e.iso, e.funktion);
+        if (s.gruende.length) out.push(...s.gruende.map((g) => grundZeile(g, { haupt: e.name, neben: [g.typName], ziel: personZiel(c.welt, e.name) }))); else frei.push(e.name); }
+      return frei.length ? [...out, zeile("keine Sperre", { haupt: frei.join(", "), ton: "ok", ziel: { view: "dokumente" } })] : out; }],
     ["ruhe", "Ruhezeit davor und danach", "radar", ["weeks"], (c) => ruhezeiten(c)],
     ["kette", "Kette", "kette", ["ketten"], (c) => { const E = dieseSchicht(c); return ketten(c.welt, (x) => (txt(x.sid) ? txt(x.sid) === c.objekt.sid : E.some((e) => txt(x.weekTag) === txt(e.weekTag) && Number(x.block) === e.block && Number(x.tag) === e.tag))); }],
     ["ln", "Leistungsnachweis", "kette", ["weeks", "lnState"], (c) => {
       const e = dieseSchicht(c)[0]; if (!e) return [];
-      const d = lnDossier(e.w, e.block, c.welt.lnState || {}, { stammdaten: c.welt.stammdaten });
+      const d = lnGemerkt(e.w, e.block, c.welt);
       const t = d && d.tage.find((x) => x.d === e.tag); if (!t) return [];
       return [zeile(txt(dossierMeta(t.status).label), { haupt: d.titel, wann: e.iso, ton: t.status === "akzeptiert" ? "ok" : "gelb", ziel: { ...lnZiel(e.weekTag, e.block), such: `tag:${t.key}`, extra: { seg: "offen" } } })];
     }],
@@ -347,17 +387,21 @@ const GRUPPEN = Object.freeze({
       const kopf = zu ? zeile("Der Monat ist geschlossen", { wann: berlinTag(a.geschlossenAm) || "", ton: "ok", ziel: monatZiel(c) }) : zeile("Der Monat ist offen", { ziel: monatZiel(c) });
       const p = liste(c.welt.pruefung && c.welt.pruefung.punkte).filter((x) => x && x.offen > 0);
       return [kopf, ...(zu ? [] : p.map((x) => zeile(PRUEF_WORT[x.id] || x.label, { zahl: x.offen, ton: "rot", ziel: PRUEF_ZIEL[x.id] || monatZiel(c) })))]; }],
-    ["ist", "Fehlende Ist-Zeiten", "zwilling", ["zeitbefunde"], (c) => ausBasisIst(c)],
     ["belege", "Fehlende Tankbelege", "radar", ["kraftstoff"], (c) => kurz(liste(c.welt.kraftstoff).filter((a) => a && belegFehlt(a, new Date(c.welt.jetzt || Date.now())) && txt(a.datum || a.ts || a.createdAt).slice(0, 7) === c.objekt.monat)
       .map((a) => zeile("Beleg fehlt", { haupt: a.maName || a.name, wann: txt(a.datum).slice(0, 10) || berlinTag(a.ts || a.createdAt) || "", ton: "rot", ziel: { view: "fuel", such: `anfrage:${a.id}` } })))],
-    ["ln", "Offene Leistungsnachweise", "kette", ["weeks", "lnState"], (c) => lnZeilen(c.welt, (d) => liste(d.tage).some((t) => isoVon(t.datum).slice(0, 7) === c.objekt.monat))],
-    ["anomalien", "Auffälligkeiten", "radar", ["lohnRes"], (c) => ausBasis(c, "Anomalien des Monats", () => monatZiel(c))],
-    ["personen", "Personen", "zwilling", ["lohnRes"], (c) => ausBasis(c, "Personen des Monats", () => monatZiel(c))],
+    ["ln", "Offene Leistungsnachweise", "kette", ["weeks", "lnState"], (c) => lnZeilen(c.welt, (b, x) => !!x.monday && [0, 6].some((t) => isoDay(dayDate(x.monday, t)).slice(0, 7) === c.objekt.monat), (d) => liste(d.tage).some((t) => isoVon(t.datum).slice(0, 7) === c.objekt.monat))],
+    ["anomalien", "Auffälligkeiten", "radar", ["lohnRes"], (c) => { const r = ausBasis(c, "Anomalien des Monats", () => monatZiel(c));
+      return r && r.map((e) => (e.text === "Anomalie dieser Art" ? { ...e, text: (PRUEF_URSACHE[e.haupt] || {}).satz || "Auffälligkeit", haupt: "", ton: "gelb" } : e)); }],
+    ["personen", "Personen", "zwilling", ["lohnRes"], (c) => { const r = ausBasis(c, "Personen des Monats", () => monatZiel(c)); return r && r.map((e) => (e.text === "Personen mit Lohnzeilen" ? { ...e, text: "im Monat" } : e)); }],
   ],
   dossier: [
     ["ursprung", "Ursprung", "kompass", ["file"], (c) => ausBasis(c, "Ursprung", (e) => (e.ziel && e.ziel.view ? { view: e.ziel.view } : null))],
+    ["betrifft", "Wen und was es betrifft", "zwilling", ["file"], (c) => { const d = dossierVon(c), k = d && d.kopf; if (!k) return null;
+      const s = txt(k.sid) ? planEinsaetze(c.welt.weeks).find((e) => dieser(e, txt(k.sid))) : null, n = txt(k.person);
+      return [...(s ? [zeile("Schicht", { haupt: s.baustelle, wann: s.iso, neben: [s.zeit], ziel: kasten(s) })] : txt(k.baustelle) ? [zeile("Baustelle", { haupt: k.baustelle })] : []),
+        ...(n ? [zeile("Person", { haupt: n, ziel: personZiel(c.welt, n) })] : [])]; }],
     ["folgen", "Was es sonst berührt", "zwilling", ["file"], (c) => { const d = dossierVon(c); if (!d || !d.folgen || !d.folgen.gelesen) return null;
-      return kurz(d.folgen.gruppen.flatMap((g) => g.eintraege).map((x) => zeile(x.text, { haupt: x.baustelle || x.person, neben: [x.baustelle ? x.person : ""], zahl: x.anzahl, ton: x.schwere === "hoch" ? "rot" : null, ziel: x.ziel && x.ziel.view ? { view: x.ziel.view } : null }))); }],
+      return kurz(d.folgen.gruppen.flatMap((g) => g.eintraege).map((x) => zeile(x.text, { haupt: x.baustelle || x.person, neben: [x.baustelle ? x.person : ""], zahl: x.anzahl, ton: x.schwere === "rot" ? "rot" : null, ziel: x.ziel && x.ziel.view ? { view: x.ziel.view } : null }))); }],
     ["kette", "Kette", "kette", ["ketten"], (c) => { const d = dossierVon(c); const fertig = d && d.kette && d.kette.gelesen ? d.kette.schritte : null;
       if (fertig && fertig.length) return fertig.map((s) => zeile(SCHRITT_WORT[`kette.schritt.${s.code}`] || s.code, { neben: [s.zugewiesen ? DROLE_LABEL[s.zugewiesen] || s.zugewiesen : ""], ton: s.stand === "erledigt" ? "ok" : (s.stand === "fehlgeschlagen" ? "rot" : "gelb") }));
       const k = d && d.kopf; return k ? ketten(c.welt, (x) => (k.sid && txt(x.sid) === k.sid) || (k.person && gleicherName(x.abwesender, k.person))) : []; }],
@@ -399,8 +443,8 @@ function lnVon(c) {
   c.ln = null;
   for (const w of liste(c.welt.weeks)) {
     if (!w || txt(w.tag) !== c.objekt.weekTag) continue;
-    liste(w.blocks).forEach((b, bi) => { if (c.ln || !b) return;
-      const d = lnDossier(w, bi, c.welt.lnState || {}, { stammdaten: c.welt.stammdaten });
+    liste(w.blocks).forEach((b, bi) => { if (c.ln || !b || klein(liste(b.titles).find(Boolean)) !== klein(c.objekt.baustelle)) return;
+      const d = lnGemerkt(w, bi, c.welt);
       if (d && klein(d.titel) === klein(c.objekt.baustelle)) c.ln = d; });
   }
   return c.ln;
@@ -411,20 +455,13 @@ function dossierVon(c) {
   return c.dossier && c.dossier.gelesen ? c.dossier : null;
 }
 
-/** Les Ist-Zeiten incomplètes du mois : la clé d'un Zeitbefund ne porte pas de date, son jour vient du plan. */
-function ausBasisIst(c) {
-  const p = liste(c.welt.pruefung && c.welt.pruefung.punkte).find((x) => x && x.id === "ist");
-  if (!p) return null;
-  return p.offen > 0 ? [zeile("Ist-Zeiten ohne Entscheidung", { zahl: p.offen, ton: "rot", ziel: { view: "durchfuehrung" } })] : [];
-}
-
 /** Les leçons qui valent pour les chantiers où cette personne est PRÉVUE (jamais toute la mémoire de la maison). */
 function lektionenDerPerson(c) {
   const heute = heuteVon(c.welt); const orte = new Set();
   for (const e of planEinsaetze(c.welt.weeks)) if (e.iso >= heute && e.iso <= plusTage(heute, 14) && gleicherName(e.name, c.objekt.name) && e.baustelle) orte.add(e.baustelle);
   const out = []; const schon = new Set();
   for (const ort of orte) {
-    const r = verbundenFuer({ art: "ln", baustelle: ort, weekTag: "-" }, { ...c.welt, jetzt: c.welt.jetzt }, {}).gruppen.find((g) => g.titel === "Lektionen");
+    const r = verbundenFuer({ art: "ln", baustelle: ort, weekTag: "-" }, { lehren: c.welt.lehren, jetzt: c.welt.jetzt }, {}).gruppen.find((g) => g.titel === "Lektionen");
     for (const e of (r && r.gelesen ? r.eintraege : [])) {
       if (e.text !== "Lektion gilt hier") continue;
       const t = liste(e.namen)[1]; if (!t || schon.has(t)) continue; schon.add(t);
@@ -452,23 +489,25 @@ function einweisungen(w, name) {
   return kurz(out);
 }
 
-/** Le repos AVANT (le creux qui arrive ce jour-là) et APRÈS (le creux suivant), par personne. */
+/** Les personnes en règle tiennent en une ligne ; chaque repos trop court a la sienne. Le repos AVANT (le creux qui arrive ce jour-là) et APRÈS (le creux suivant), par personne. */
 function ruhezeiten(c) {
-  const out = []; let gemessen = false;
+  const out = [], gut = new Set(); let gemessen = false, erste = null;
   for (const e of dieseSchicht(c)) {
     const m = arbzgMessung(e.w, e.name);
     if (!m.gemessen) continue;
-    gemessen = true;
+    gemessen = true; erste = erste || e;
     const L = liste(m.ruheLuecken);
     const vor = L.find((l) => String(l.tag) === String(e.tag));
     const nach = L.find((l) => l.vonTag != null && String(l.vonTag) === String(e.tag) && l !== vor);
     for (const [l, wort] of [[vor, "davor"], [nach, "danach"]]) {
       if (!l) continue;
       const kurzRuhe = l.minuten < ARBZG_MINUTEN.ruhe;
-      out.push(zeile(kurzRuhe ? `Ruhezeit ${wort} zu kurz` : `Ruhezeit ${wort} eingehalten`, { haupt: e.name, neben: [ruheText(l.minuten)], ton: kurzRuhe ? "rot" : "ok", ziel: kasten(e) }));
+      if (kurzRuhe) out.push(zeile(`Ruhezeit ${wort} zu kurz`, { haupt: e.name, neben: [ruheText(l.minuten)], ton: "rot", ziel: kasten(e) })); else gut.add(e.name);
     }
   }
-  return gemessen ? out.sort((a, b) => (a.ton === "rot" ? 0 : 1) - (b.ton === "rot" ? 0 : 1)) : null;
+  const ohne = [...gut].filter((n) => !out.some((z) => z.haupt === n));
+  if (ohne.length) out.push(zeile("eingehalten", { haupt: ohne.join(", "), ton: "ok", ziel: kasten(erste) }));
+  return gemessen ? out : null;
 }
 
 /** L'Audit-Probe : celle que l'écran vient de tirer, sinon la dernière rangée au serveur (`audit_probe_lage`). */
@@ -479,9 +518,11 @@ function auditZeilen(c) {
   if (!Array.isArray(c.welt.auditProben)) return null;
   const r = c.welt.auditProben.find((x) => passt({ id: x.ziel_id, bezeichnung: x.bezeichnung }));
   return r ? [zeile("Prozent gedeckt", { zahl: Number(r.score), wann: berlinTag(r.gemessen_am) || "", ton: Number(r.luecken) ? "gelb" : "ok" }), ...(Number(r.luecken) ? [zeile("Lücken", { zahl: Number(r.luecken), ton: "rot" })] : [])]
-    : [zeile("noch keine Audit-Probe")];
+    : [zeile("noch nicht gemessen")];
 }
 
+/** Ce qu'un groupe peut lire en plus de ses sources déclarées (toujours donné par l'écran ou la coque). */
+const MITGELESEN = ["weeks", "stammdaten", "jetzt", "conf", "conf2", "pruefung", "dossier", "auditProbe", "maFunktionen", "lohnabzuege", "lohnRegeln", "statusMap", "vorschuesse", "rentabilitaet"];
 /** L'objet, nettoyé ; `null` quand il n'est pas reconnaissable. */
 export function objektEins(o) {
   const x = o && typeof o === "object" ? o : {};
@@ -508,9 +549,10 @@ export const EINS_ARTEN = Object.freeze(Object.keys(GRUPPEN));
  *  @param darf    (view) => boolean : ce profil a-t-il cet écran ? Un lien vers un écran fermé n'est pas offert.
  *  @param gesperrt  les sources que ce profil n'a pas le droit de lire.
  *  @param laedt     les sources encore en route.
+ *  @param merke     une Map gardée par le volet : un groupe ne se recalcule que si une source qu'il lit a changé.
  *  @returns `{ objekt, gruppen: [{ id, titel, dimension, stand, eintraege }] }` — `[]` si l'objet est illisible.
  */
-export function verbundenEins(objekt, welt, { profil = null, darf = () => true, gesperrt = [], laedt = [] } = {}) {
+export function verbundenEins(objekt, welt, { profil = null, darf = () => true, gesperrt = [], laedt = [], merke = null } = {}) {
   const o = objektEins(objekt);
   if (!o) return { objekt: null, gruppen: [] };
   const w = welt && typeof welt === "object" ? welt : {};
@@ -526,15 +568,20 @@ export function verbundenEins(objekt, welt, { profil = null, darf = () => true, 
       gruppen.push({ id, titel, dimension, eintraege: [], stand: offen.some((x) => gesperrt.includes(x)) ? "gesperrt" : offen.some((x) => laedt.includes(x)) ? "laedt" : "fehlt" });
       continue;
     }
+    const stand = [darf, ctx.profil, ...[...quellen, ...MITGELESEN].map((k) => w[k])];
+    const alt = merke && merke.get(id);
+    if (alt && alt.stand.length === stand.length && alt.stand.every((x, i) => x === stand[i])) { gruppen.push(alt.gruppe); continue; }
     let r = null;
     try { r = lies(ctx); } catch (e) { console.warn(`[verbunden] ${o.art}/${id}`, e); }
     const eintraege = Array.isArray(r) ? r.map((e) => (e.ziel && e.ziel.view && !darf(e.ziel.view) ? { ...e, ziel: null } : e)) : [];
-    gruppen.push({ id, titel, dimension, eintraege, stand: !Array.isArray(r) ? "fehlt" : eintraege.length ? "voll" : "leer" });
+    const gruppe = { id, titel, dimension, eintraege, stand: !Array.isArray(r) ? "fehlt" : eintraege.length ? "voll" : "leer" };
+    if (merke) merke.set(id, { stand, gruppe });
+    gruppen.push(gruppe);
   }
   return { objekt: o, gruppen };
 }
-// La file n'est lue que si l'hôte a passé SON monde (`file: true`, posé par la coque) : un monde partiel donnerait un faux « rien ».
-const hatFile = (w) => w.file === true || da(w, "dossier");
+// La file n'est lue que si l'hôte a passé SON monde (`file`, posé par la coque) : un monde partiel donnerait un faux « rien ».
+const hatFile = (w) => !!w.file || da(w, "dossier");
 
 /** Le compte pour l'écran : reliés (lignes), et combien de choses à régler. */
 export function einsStand(r) {

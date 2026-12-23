@@ -26,7 +26,7 @@ describe("la clé", () => {
     _readFromFuerBank({ "smart.verbunden_alle": "ein" });
     const aus = knopf(); expect(aus).toContain("vb-stand");
     _readFromFuerBank({ "smart.verbunden_alle": "ein", "josan:zwilling_eins_1223": "ein" }); expect(knopf()).toBe(aus);   // seul « an » allume
-    _readFromFuerBank({ "smart.verbunden_alle": "ein", "josan:zwilling_eins_1223": "an" }); expect(knopf()).not.toContain("vb-stand");
+    _readFromFuerBank({ "smart.verbunden_alle": "ein", "josan:zwilling_eins_1223": "an" }); const an = knopf(); expect(an).toContain("class=\"vbe\""); expect(an).not.toContain("vb-stand");
   });
 });
 

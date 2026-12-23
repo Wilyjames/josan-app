@@ -6,7 +6,7 @@
 //  comme partout. Les lectures parties ensemble se groupent (data/kvTabellenLesen.js).
 //  DROIT : une source ne se lit que si ce profil a un écran qui la montre déjà (`views`). Lecture tombée = « nicht gelesen ».
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
@@ -67,13 +67,20 @@ export function quellenPlan(noetig, welt, { darf, drole }) {
   return { laden, gesperrt };
 }
 
+const NICHTS = Object.freeze([]);
 const sammeln = (A) => ({ daten: A.map((a) => (a.isError ? null : a.data ?? null)), offen: A.map((a) => a.isPending) });
 
 /** @returns `{ welt, laedt, gesperrt, erneut }` — `welt` complété ; une source tombée y reste absente. */
 export function useVerbundenQuellen(noetig, basis, { darf, drole, objekt }) {
   const plan = useMemo(() => quellenPlan(noetig, basis, { darf, drole }), [noetig, basis, darf, drole]);
   // `combine` garde le même objet tant que rien n'a bougé : le volet ne se recalcule pas à chaque rendu.
-  const { daten, offen } = useQueries({ queries: plan.laden.map((q) => ({ queryKey: q.key, queryFn: () => lesen(q), retry: 1, staleTime: 30000 })), combine: sammeln }, queryClient);
+  const antwort = useQueries({ queries: plan.laden.map((q) => ({ queryKey: q.key, queryFn: () => lesen(q), retry: 1, staleTime: 30000 })), combine: sammeln }, queryClient);
+  // DEUX AFFICHAGES, PAS HUIT : ce que l'écran a déjà se montre tout de suite ; les réponses, qui arrivent groupées, d'un seul
+  // coup (ou après 2,5 s si l'une traîne). Chaque affichage remet en page l'écran entier sur un petit téléphone.
+  const [genug, setGenug] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setGenug(true), 2500); return () => clearTimeout(t); }, []);
+  const zeigen = genug || !antwort.offen.includes(true);
+  const daten = zeigen ? antwort.daten : NICHTS, offen = zeigen ? antwort.offen : null;
   const welt = useMemo(() => {
     const w = { ...basis };
     plan.laden.forEach((q, i) => {
@@ -83,6 +90,6 @@ export function useVerbundenQuellen(noetig, basis, { darf, drole, objekt }) {
     if (w.materialVerlauf == null && noetig.includes("materialVerlauf") && Array.isArray(w.weeks)) { try { w.materialVerlauf = materialVerlauf(w.weeks); } catch { /* plan illisible : « nicht gelesen » */ } }
     return w;
   }, [basis, plan, daten, noetig, objekt]);
-  return { welt, gesperrt: plan.gesperrt, laedt: plan.laden.flatMap((q, i) => (offen[i] ? q.fuer : [])),
+  return { welt, gesperrt: plan.gesperrt, laedt: plan.laden.flatMap((q, i) => (!offen || offen[i] ? q.fuer : [])),
     erneut: () => plan.laden.forEach((q) => { if (queryClient.getQueryState(q.key)?.status === "error") queryClient.refetchQueries({ queryKey: q.key, exact: true }); }) };
 }

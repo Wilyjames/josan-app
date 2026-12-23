@@ -91,3 +91,21 @@ describe("les droits", () => {
 });
 
 it("la date se lit TT.MM.JJJJ, avec son jour", () => { expect(tagWort("2026-12-23")).toBe("Mi 23.12.2026"); expect(tagWort("x")).toBe(""); });
+describe("le Dossier", () => {
+  const dossier = { gelesen: true, kopf: { sid: "s2", person: "Anna Muster" }, folgen: { gelesen: true, gruppen: [{ eintraege: [{ text: "LN fehlt", baustelle: "Musterbau Nord", person: "", anzahl: 1, schwere: "rot", ziel: { view: "ln" } }] }] },
+    kette: { gelesen: true, schritte: [{ code: "ersatz", stand: "offen", zugewiesen: "einsatzleiter" }] }, beteiligte: { profile: [{ label: "Einsatzleitung" }] }, abschluss: { bedingung: "Der Nachweis liegt vor.", geschlossen: false } };
+  it("folgen, chaîne, participants, et ce qui le ferme", () => {
+    const r = verbundenEins(OBJ.dossier, { ...VOLL, dossier }, { profil: "chefin", darf: alles });
+    expect(g(r, "folgen").eintraege[0]).toMatchObject({ text: "LN fehlt", haupt: "Musterbau Nord", ton: "rot", ziel: { view: "ln" } });
+    expect(g(r, "kette").eintraege).toHaveLength(1); expect(g(r, "beteiligte").eintraege[0].haupt).toBe("Einsatzleitung");
+    expect(g(r, "ende").eintraege[0].text).toBe("Der Nachweis liegt vor.");
+  });
+});
+it("une tâche de toute la maison n'est pas reliée à une personne", () => {
+  for (const o of [OBJ.person, OBJ.baustelle]) expect(g(verbundenEins(o, { ...VOLL, file: true, lnFehlt: 16 }, { profil: "master", darf: alles }), "aufgaben").stand).toBe("leer");
+});
+it("la mémoire : un groupe ne se recalcule que si une de ses sources a changé", () => {
+  const merke = new Map(), opt = { profil: "master", darf: alles, merke };
+  const a = verbundenEins(OBJ.person, VOLL, opt), b = verbundenEins(OBJ.person, { ...VOLL, ketten: [{ id: "k", kette: "x", stand: "offen", kontext: { abwesender: "Anna Muster" } }] }, opt);
+  expect(g(b, "schichten")).toBe(g(a, "schichten")); expect(g(a, "ketten").stand).toBe("leer"); expect(g(b, "ketten").stand).toBe("voll");
+});
