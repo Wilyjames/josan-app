@@ -41,7 +41,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   const dranSenden = (d) => { if (!d) return; dran = { ...d, h: [] }; post('dran', { dran: d }) }   // une passation se montre une fois ; après un rechargement, seulement chez qui c'est
   A = antrieb({
     // le serveur ne répond plus alors que le réseau est là : l'ancienne lecture garde son heure, et la page dit « Verbindung unterbrochen » (puls), pas « Direkt »
-    gibAusfall: (x) => { if (!lebt) return; if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: x.nichtGelesen }); if (x.weg) serverWeg = true; puls() },
+    gibAusfall: (x) => { if (!lebt || weg()) return; if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: x.nichtGelesen }); if (x.weg) serverWeg = true; puls() },
     // rien d'une lecture d'avant à l'écran : la ville s'ouvre dès qu'elle tient debout, le reste suit (direkt/oeffnen.js)
     inZweiZeiten: () => !jetzt && !letzte,
     gib: (p) => {

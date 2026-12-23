@@ -23,7 +23,7 @@ export const iso = (ms) => (Number.isFinite(ms) ? new Date(ms).toISOString() : n
 /** Ce que la page exige pour se construire : la ville, les cas, le monde du calcul. Tant qu'il en manque un, rien n'est envoyé. */
 export const START_BRAUCHT = Object.freeze(['D1', 'D2', 'Z_kern'])
 /** Les pièces dont la page se passe : à leur place elle dit « nicht gelesen » (seite/ungelesen.js). Leur nom vient de SAGT (direkt/nichtGelesen.js). */
-export const STUECKE = Object.freeze(['kom', 'ged', 'betr', 'bew', 'einst', 'profil'])
+export const STUECKE = Object.freeze(['kom', 'ged', 'betr', 'bew', 'einst', 'profil', 'zeit'])
 export const startFehlt = (werte) => START_BRAUCHT.filter((n) => !werte.has(n))
 /** Les livraisons des Bauer (Map) → les trois blocs. 'Z_kern' → d3.kern. Le reste (BAU, Q, …) ne sort jamais. */
 export function bloeckeVon(werte) {
