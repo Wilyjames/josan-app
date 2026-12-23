@@ -1,4 +1,7 @@
-# ARRÊT, ORDRE DU CHEF, 22.12. 14:45 (Berlin) — POUR COORD4 ET TOUTES LES FENÊTRES DU COMPTE 4
+# REPRISE, ordre du Chef, 23.12. 01:25 (Berlin) : l'ARRÊT ci-dessous est levé
+Missions du compte 4 : lignes 30 à 46 de `docs/plan-1217/planspiel-direkt-1223/CONTRAT-DIRECT-1223.md`. Chaque fenêtre tient sa fiche dans `planspiel-direkt-1223/prets/`.
+
+# (LEVÉ) ARRÊT, ORDRE DU CHEF, 22.12. 14:45 (Berlin) — POUR COORD4 ET TOUTES LES FENÊTRES DU COMPTE 4
 
 > « Arrête toutes les fenêtres qui sont en train de travailler sur le Planspiel. Toutes les fenêtres qui ne travaillent pas sur la maquette du Planspiel doivent être arrêtées. »
 
