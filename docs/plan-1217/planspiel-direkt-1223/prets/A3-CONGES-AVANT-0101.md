@@ -15,7 +15,7 @@ Pourquoi des commits posés un par un, et pas une fusion : 14b91a55001 repose su
 | 6 | clé `urlaub:dezember_korrektur_1223` | `an` | après 5, avant le premier « Jahreswechsel buchen » |
 | 7 | clé `urlaub:volles_jahr_1223` | `an` | avec 6 |
 | 8 | clé `verwaltung:ad4_urlaub_anteilig` | **`ein`** (la production porte « an », que le code ne lit pas) | après 5, avec 6 et 7 |
-| 9 | clé `urlaub:uebertrag_minus_1223` | `an` | après 5, quand le Chef veut |
+| 9 | clé `urlaub:uebertrag_minus_1223` | `an` | après 5, avec 6, 7 et 8 (décidé le 23.12., 16:04) |
 | 10 | clé `verlauf:personendaten_ohne_wert_1223` | `an` | après 4 ET 5 |
 
 **Ne jamais mettre `ein` (ligne 8) avant l'app (ligne 5)** : l'ancienne app calcule encore le prorata sous le minimum légal.

@@ -47,3 +47,4 @@ Clé du lot : `josan:zwilling_eins_1223` (AUS = hier). Base lue : `c8df5beecde`.
 | Décisions : même liste que l'écran, jamais un faux « nichts » | `wissen/fragen/leser/koordination.js`, `regelnVerdeckt` (`lib/entscheidungen.js`), `liste-gleich.mjs` |
 | Sans compte : dit avant le oui | migration 20261223306000, `ohne-konto-pglite.test.js`, `vor-dem-ja.mjs` |
 | Carte « wird geprüft », plus de « zulässig » | `AuftragKarte.jsx`, `planspielFassung/josan/antwort.js`, `worte-1223.test.jsx` |
+| « wenn … ausfällt » : une durée, une liste (a133db0f257) | `wissen/szenario.js`, `josan/kopf.js`, `ausfall-alle-1223.test.js`, `ausfall-alle.mjs` |
