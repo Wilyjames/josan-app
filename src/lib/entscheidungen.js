@@ -1822,3 +1822,11 @@ export const Q2_REGELN = Object.freeze([
     ursache: "Ein Mitarbeiter hat über „Problem melden“ ein Problem gemeldet; die Meldung ist noch ungelesen. Die Schicht ist die, auf der ihn der Plan an diesem Tag führt." }),
 ]);
 import { fuhrparkHorizontTage } from "./vorschau/fuhrpark.js"; import { ZB_LN_REGELN } from "../modules/ln/zeitbefundLnRegel1214.js";   /* MANQUE n°282 (14.12) : concept:zeitbefund_ln_1214 — import en bas (aucune ligne décalée) */   // HF2 Q1 #65 (zwilling:q1_konzept_1213 + fristen_wirken_1213) — import en bas (aucune ligne décalée)
+/** P1 (23.12.2026) — les sources demandées et pas encore arrivées (useC2Quellen) : un champ de service du monde, pas une source.
+ *  Sans lui, « rien trouvé » et « pas encore lu » se ressemblaient : la bande d'un écran disait « 0, ruhig » pendant la lecture. */
+export const WIRD_GELESEN = "wirdGelesen";
+/** Une règle active de cet écran attend-elle encore sa source ? */
+export function schirmLaedt(view, welt) {
+  const l = welt && Array.isArray(welt[WIRD_GELESEN]) ? welt[WIRD_GELESEN] : [];
+  return l.length > 0 && regelnMitSchalter().some((r) => r.ziel === view && (r.quellen || []).some((q) => l.includes(q)));
+}

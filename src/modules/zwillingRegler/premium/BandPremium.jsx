@@ -42,7 +42,7 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
   const lohn = s.schutz === "lohn";
   const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
   const sicht = alle ? s.faelle : s.faelle.slice(0, MAX);
-  const ruhig = !s.anzahl && !s.ungemessen;
+  const laedt = !!s.laedt && !s.anzahl; const ruhig = !s.anzahl && !s.ungemessen && !laedt;
   return (
     <section className="no-print" data-anker="zwilling.modul-band" data-view={view} aria-label={tt("Digitaler Zwilling")} style={{ margin: "0 0 14px" }}>
       <Zp>
@@ -53,8 +53,8 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
               <p className="zp-satz">{tt(s.satz)}{s.geplant && bandPremiumResteAn() ? <> <span className="zp-chip" data-ton="geplant" data-satz="geplant" title={tt(GEPLANT_IM_BAND_TITEL)}>{tt("geplant")}</span></> : null}</p>{prognose ? <p className="zp-satz" data-prognose={prognose.art} data-ton={prognose.ton} style={{ color: prognose.ton === "gefahr" ? "var(--st-gefahr)" : prognose.ton === "warn" ? "var(--st-warn)" : "var(--tx-body)", fontWeight: prognose.ton === "offen" ? 400 : 600 }}>{tt(prognose.text)}</p> : null}
             </div>
             <ZpZahlen label={tt("Stand dieses Bildschirms")}>
-              <ZpZahl label={tt(s.anzahl === 1 ? "Punkt wartet" : "Punkte warten")} wert={String(s.anzahl)} ton={!s.anzahl ? "ok" : SCHWERE[s.schwere] || "warn"} fuss={s.schwere && s.anzahl ? tt(SCHWERE_TEXT[s.schwere]) : ruhig ? tt("ruhig") : ""} anker="zwilling.modul-band.anzahl" />
-              {!lohn ? <ZpZahl label={tt("Stunden im Spiel")} wert={s.stunden != null ? String(s.stunden).replace(".", ",") : null} einheit="h" ton={s.stunden ? "warn" : "ok"} fuss={s.stundenBasis ? tt(s.stundenBasis) : undefined} anker="zwilling.modul-band.stunden" /> : null}
+              <ZpZahl label={tt(s.anzahl === 1 ? "Punkt wartet" : "Punkte warten")} wert={laedt ? "…" : String(s.anzahl)} ton={laedt ? "ungemessen" : !s.anzahl ? "ok" : SCHWERE[s.schwere] || "warn"} fuss={s.schwere && s.anzahl ? tt(SCHWERE_TEXT[s.schwere]) : laedt ? tt("wird geladen") : ruhig ? tt("ruhig") : ""} anker="zwilling.modul-band.anzahl" />
+              {!lohn && !laedt ? <ZpZahl label={tt("Stunden im Spiel")} wert={s.stunden != null ? String(s.stunden).replace(".", ",") : null} einheit="h" ton={s.stunden ? "warn" : "ok"} fuss={s.stundenBasis ? tt(s.stundenBasis) : undefined} anker="zwilling.modul-band.stunden" /> : null}
               {s.ungemessen ? <ZpZahl label={tt("nicht gemessen")} wert={String(s.ungemessen)} ton="ungemessen" fuss={tt("nichts wird angenommen")} /> : null}
             </ZpZahlen>
           </div>

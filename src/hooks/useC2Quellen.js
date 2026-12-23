@@ -10,7 +10,7 @@
 import { useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { readFromKarte } from "../data/backendFlag.js";
-import { C2_SCHALTER } from "../lib/entscheidungen.js";
+import { C2_SCHALTER, WIRD_GELESEN } from "../lib/entscheidungen.js";
 import { anforderungQuellen, tauschOffenQuelle, lvAlarmQuelle, bestandNiedrigQuelle, fahrzeugBedarfQuelle, rechnungFehltQuelle } from "../lib/c2Quellen.js";
 import { istProfil } from "../lib/roles.js";
 import { berlinTag } from "../lib/dates.js";
@@ -106,6 +106,7 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
   const tag = sig ? berlinTag(new Date()) : "";
   const anfD = stand(q.anf), tauschD = stand(q.tausch), lvD = stand(q.lv), matD = stand(q.mat), fpD = stand(q.fp); const zbIstD = stand(q.zbIst), zbLnD = stand(q.zbLn);
   const lnD = stand(q.ln), dokD = stand(q.dok), regD = stand(q.reg), zuoD = stand(q.zuo), vbD = q.vb && q.vb.isError ? undefined : stand(q.vb); const torD = q.tor && q.tor.isError && q.tor.error && q.tor.error.code === "42501" ? undefined : stand(q.tor); const msgsD = stand(q.msgs);   // 6.V5 : un compte dont le profil PRINCIPAL n'est ni Administrator ni GF se tait (le serveur juge)   // Z1 N3 : un Verbandbuch refusé se tait (jamais « nicht gemessen » chez un profil sans lesen.verbandbuch)
+  const vbTot = !!(q.vb && q.vb.isError), torTot = !!(q.tor && q.tor.isError);
   const c2W = useMemo(() => {
     if (!sig || !profil) return C2_LEER;
     const w = {}; const rfWoche = rechnungWoche(week, data && data.weeks, weekIndexForDate);   // hotfix:chiffres_einsatz_1215 : « Rechnung fehlt » mesurée sur la semaine EN COURS, pas sur celle ouverte à l'écran (AUS : `week`)
@@ -132,9 +133,9 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
     if (n3.ohneLv) w.stundenOhneLv = !data || lvD === undefined ? undefined : lvD === null ? null : stundenOhneLvPosition(lvD.projekte, { weeks: data.weeks || [], nachtraege: lvD.nachtraege, heute: tag });   // Z1 N3 MOYEN : heures sans position au LV
     if (n3.traeger) w.traegerOhneRecht = torD === undefined ? undefined : torD === null ? null : traegerOhneRechtListe(torD);   // Z1 N3 Q2 · 6.V5
     if (q2p) w.problemGemeldet = problemGemeldetQuelle(msgsD, data); if (zbLn) w.lnZeitbefundOffen = lnZeitbefundOffenQuelle({ weeks: data && data.weeks, status: zbIstD, ln: zbLnD, heute: tag });   /* MANQUE n°282 */   // Z1 Q2 6.K2 : le problème déclaré, lié à sa Schicht
-    for (const k of Object.keys(w)) if (w[k] === undefined) delete w[k];
+    const laden = Object.keys(w).filter((k) => w[k] === undefined && !(k === "bgAnzeigeFrist" && vbTot) && !(k === "traegerOhneRecht" && torTot)); for (const k of Object.keys(w)) if (w[k] === undefined) delete w[k]; if (laden.length) w[WIRD_GELESEN] = Object.freeze(laden);   // P1 23.12 : demandée, pas encore arrivée — la bande ne dit plus « 0, ruhig »
     return Object.keys(w).length ? Object.freeze(w) : C2_LEER;
-  }, [sig, profil, drole, ab.tausch, anfD, tauschD, lvD, lvDarf, matD, fpD, data, week, tag, lnD, dokD, regD, zuoD, vbD, torD, msgsD, zbIstD, zbLnD]); useChatEreignisse(c2W.problemGemeldet); return c2W;   /* V2 F16 · zwilling:chat_ereignis_1219 (AUS : aucun effet) */   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sig, profil, drole, ab.tausch, anfD, tauschD, lvD, lvDarf, matD, fpD, data, week, tag, lnD, dokD, regD, zuoD, vbD, torD, msgsD, zbIstD, zbLnD, vbTot, torTot]); useChatEreignisse(c2W.problemGemeldet); return c2W;   /* V2 F16 · zwilling:chat_ereignis_1219 (AUS : aucun effet) */   // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /** Z1 N3 : la fenêtre de « Rechnung fehlt » en jours (read_from["business:rechnung_fehlt_fenster_tage"], 7 à 730 ; défaut 90). */

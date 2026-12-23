@@ -143,7 +143,7 @@ function Band({ view = "", drole = "", welt = null, ansichten = [], go = null, a
   const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
   const satz = s.anzahl
     ? `${s.anzahl} ${tt(s.anzahl === 1 ? "Punkt wartet hier" : "Punkte warten hier")}${s.stunden != null ? ` · ${s.stunden} ${tt("Std. im Spiel")}` : ""}${s.ungemessen ? ` · ${s.ungemessen} ${tt("nicht gemessen")}` : ""}`
-    : tt(s.ungemessen ? "Noch nicht alles gemessen" : "Hier ist alles im grünen Bereich");
+    : tt(s.laedt ? "Wird geladen" : s.ungemessen ? "Noch nicht alles gemessen" : "Hier ist alles im grünen Bereich");
   const sicht = alle ? s.faelle : s.faelle.slice(0, MAX);
   return (
     <section className="zmb no-print" data-anker="zwilling.modul-band" data-view={view} aria-label={tt("Digitaler Zwilling")}>
@@ -152,7 +152,7 @@ function Band({ view = "", drole = "", welt = null, ansichten = [], go = null, a
         <span className="zmb-marke"><Ikon />{tt("Zwilling")}</span>
         <div className="zmb-stand">
           <b>{satz}{s.schwere && s.schwere !== "info" ? <> <span className="zmb-pille" data-ton={s.schwere}>{tt(SCHWERE_TEXT[s.schwere])}</span></> : null}
-            {!s.anzahl && !s.ungemessen ? <> <span className="zmb-pille" data-ton="ok">{tt("ruhig")}</span></> : null}</b>
+            {!s.anzahl && !s.ungemessen && !s.laedt ? <> <span className="zmb-pille" data-ton="ok">{tt("ruhig")}</span></> : null}</b>
           <span>{tt(s.modul)} · {tt(s.satz)}{s.geplant ? <> <span className="zmb-pille zmb-geplant" data-ton="geplant" data-satz="geplant" title={tt(GEPLANT_TITEL)}>{tt("geplant")}</span></> : null}</span>{prognose ? <span className="zmb-prognose" data-prognose={prognose.art} data-ton={prognose.ton} style={{ color: prognose.ton === "gefahr" ? "var(--st-gefahr)" : prognose.ton === "warn" ? "var(--st-warn)" : "var(--tx-body)", fontWeight: prognose.ton === "offen" ? 400 : 600 }}>{tt(prognose.text)}</span> : null}
         </div>
         <div className="zmb-gesten">
