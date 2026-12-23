@@ -24,7 +24,7 @@ describe("① le réseau revenu qui ne passe pas encore", () => {
   it("loin de tout retour du réseau : une seule relecture, puis le bandeau (comme avant)", async () => { await vi.advanceTimersByTimeAsync(60000); lf.leseFehlerMelden(KEY, kurz()); await vi.advanceTimersByTimeAsync(3100); expect(quelleFehltListe()).toContain(KEY); });
 });
 it("② l'étiquette part dès que la file est partie, sans attendre une relecture", () => {
-  WartetAufNetz({ schluessel: "state:msgs", id: "a" }); expect(bild.neu).toBeUndefined(); file.wartet = false; for (const f of file.rejeu) f("state:msgs", "[]"); expect(bild.neu(0)).toBe(1);   // elle se redessine
+  WartetAufNetz({ schluessel: "state:msgs", id: "a" }); expect(bild.neu).toBeUndefined(); file.wartet = false; for (const f of file.rejeu) f("state:msgs", "[]"); expect(bild.neu).toBe(1);   // elle se redessine
   expect(WartetAufNetz({ schluessel: "state:msgs", id: "a", children: "Absage gemeldet" })).toBe("Absage gemeldet"); expect(file.rejeu.size).toBe(2); bild.ab(); expect([file.rejeu.size, file.schreib.size]).toEqual([1, 1]);
 });
 it("③ Plan : un Leistungsnachweis encore sur le téléphone n'est pas « hochgeladen ✓ » (carte, feuille du jour, ancienne carte)", async () => {

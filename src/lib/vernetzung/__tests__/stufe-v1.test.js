@@ -21,6 +21,8 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   // + 18.12 (B, LOT 57-59 « pont ») : fin d'un Ablauf fait à la main, annoncée par pontEnde / pontGemeldet (pontHoerer.js, clé vernetzung:pont_1218, AUS : rien) — befehle.js, planSenden.js, unterkunft/planBedarf.js, unterkunft/repository.js
   "src/lib/befehle.js", "src/modules/einsatzsteuerung/planSenden.js", "src/modules/unterkunft/planBedarf.js", "src/modules/unterkunft/repository.js",
   // + 18.12 (B, LOT 60 « pont projekte ») : pontEnde explicite — anschlaege/hooks.js, projektierung/PlanungAusSipla.jsx, projektierung/ProjektierungBereich.jsx
+  // + 23.12 (P1) : projekte/vertragsdaten.js, même appel : la fin de « Projekt aufsetzen » après l'enregistrement, l'id du projet seulement
+  "src/modules/projekte/vertragsdaten.js",
   "src/modules/anschlaege/hooks.js", "src/modules/projektierung/components/PlanungAusSipla.jsx", "src/modules/projektierung/components/ProjektierungBereich.jsx",
   "src/lib/verlauf.js", "src/modules/v2/" + "ausfuehrung/tore.js", "src/modules/v2/" + "autonomie/zulaessigkeit.js",
   // + 18.12 (LOT E, fenêtre DOSSIER) : l'écran d'exécution des dossiers agit par l'exécuteur UNIQUE de la Vernetzung (ausfuehren.js, gesten.js) — clé concept:v2_ausfuehrung_1218
