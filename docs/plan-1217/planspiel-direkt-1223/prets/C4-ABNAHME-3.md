@@ -467,4 +467,4 @@ Le banc voit 193 ou 194 sources, dont app_config et profiles laissées de côté
   - `schluessel state:unterkunft_zahlungen`
 - **25 sources ferment toute la ville**, avec une phrase honnête : « Die Daten für die Stadt sind gerade nicht vollständig lesbar. Es wird gleich noch einmal gelesen. » Rien de faux, mais une petite source suffit (par exemple `state:fahrgemeinschaft_probleme`, `state:wa_ohne`, `verbandbuch_lesen`). À COORD2 de dire si c'est voulu.
 - `role_permissions` : la ville garde la dernière lecture. `tabelle app_state` : pas demandée cette fois.
-- Suite : les sources pas encore jouées et les 12 rouges sont en file sur h97a (9c343f137b7), qui doit porter la correction de COORD2.
+- Suite : les sources pas encore jouées et les 12 rouges sont en file sur h97c (d2f77775280). Lu dans le code : la correction de COORD2 y est ; elle n'est ni dans h97a (9c343f137b7), ni dans c4/app-gesamt-1223 @ 6e865f8669b.
