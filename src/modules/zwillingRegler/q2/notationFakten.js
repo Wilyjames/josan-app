@@ -64,7 +64,7 @@ export function faktVorschlaege({ maDokumente = [], dokumentTypen = [], anfragen
         && (!tag(x.ablaufAm) || tag(x.ablaufAm) >= h));
       if (erneuert) continue;
       nimm({ mitarbeiterId: d.mitarbeiterId, quelle: "dokument_verspaetung", refTabelle: "ma_dokumente", refId: d.id,
-        notiz: `${typ.name || "Nachweis"} abgelaufen, nicht erneuert`, seit: ab });
+        notiz: `${typ.name || "Nachweis"} abgelaufen, nicht erneuert — Punktabzug nach dem Bewertungsschema, kein Sperrgrund im Plan`, seit: ab });
     }
   }
   return raus.sort((a, b) => String(a.seit || "").localeCompare(String(b.seit || "")) || a.key.localeCompare(b.key));

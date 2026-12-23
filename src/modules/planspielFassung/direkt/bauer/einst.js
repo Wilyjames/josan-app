@@ -71,10 +71,12 @@ function auftraegeBauen(A, ablaeufe) {
     entschieden: A.entschieden, ausgefuehrt: A.ausgefuehrt, einspruchBis: zeit(A.einspruch && A.einspruch.bis) }
 }
 const AUTOPILOT = new Set(['zwilling:autopilot_1214', 'netz:motor_1201', 'netz:stufen_1201', 'netz:stufe3_vorschlag_1204', 'vernetzung:ausfuehrer_1217', 'concept:v2_ein_ausfuehrer_1219'])
-function schluesselBauen(rf) {
+/* Die Schalter hinter den sieben Verbindungen des Zwillings (Konzept 1213, Kapitel 7). Fehlt einer, ist er null: nicht gesetzt. */
+const ANSCHLUSS = ['zwilling:ein_zustand_1213', 'zwilling:alle_sinne_1213', 'zwilling:raccord_36_1213', 'zwilling:regler_1213', 'concept:v2_ein_ausfuehrer_1219', 'josan:wissen_voll_1213', 'josan:voll_handeln_1213']
+export function schluesselBauen(rf) {
   if (!rf) return null
   const w = Object.values(rf), an = (x) => x === 'an' || x === 'ein', aus = Object.keys(rf).filter((k) => rf[k] === 'aus').sort()
-  return { n: w.length, an: w.filter(an).length, aus: aus.length, andere: w.filter((x) => !an(x) && x !== 'aus').length, ausListe: aus, autopilot: Object.keys(rf).filter((k) => k.startsWith('autopilot:') || AUTOPILOT.has(k)).sort().map((k) => [k, rf[k]]) }
+  return { n: w.length, an: w.filter(an).length, aus: aus.length, andere: w.filter((x) => !an(x) && x !== 'aus').length, ausListe: aus, autopilot: Object.keys(rf).filter((k) => k.startsWith('autopilot:') || AUTOPILOT.has(k)).sort().map((k) => [k, rf[k]]), anschluss: ANSCHLUSS.map((k) => [k, rf[k] ?? null]) }
 }
 
 export const teil = {
