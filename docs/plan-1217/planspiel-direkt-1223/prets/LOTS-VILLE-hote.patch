@@ -1,0 +1,160 @@
+diff --git a/src/modules/planspielFassung/direkt/__tests__/bau-luecke-1223.test.js b/src/modules/planspielFassung/direkt/__tests__/bau-luecke-1223.test.js
+index 3d769cdf6fd..a151ef966a3 100644
+--- a/src/modules/planspielFassung/direkt/__tests__/bau-luecke-1223.test.js
++++ b/src/modules/planspielFassung/direkt/__tests__/bau-luecke-1223.test.js
+@@ -7,7 +7,9 @@ import { fallenFuer, wortFuer, lochIn } from '../hilfe/luecke.js'
+ import { mitMeldungen } from '../hilfe/innenLauf.js'
+ import { lesungFuerAutopilot } from '../autopilotLesung.js'
+ import { laufen } from '../lauf.js'
++import { dauerlaufNeu } from '../dauerlauf.js'
+ import { kontextNeu } from '../kontext.js'
++import { sagen } from '../../host/sagen.js'
+ import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
+ import { leseFehlerMelden, leseFehlerFrei, _leseFehlerVergessen } from '../../../../lib/leseFehler.js'
+ 
+@@ -71,6 +73,17 @@ describe('der Rest der Kette', () => {
+     const t = { name: 't', braucht: [], liefert: ['T'], tabellen: ['app_state#state:a', 'app_state#state:b'], rechne: async (K, { luecke }) => { for (const k of ['state:a', 'state:b']) leseFehlerMelden(k, { status: 503, message: 'aus' }); luecke(['state:a']); return { T: 1 } } }
+     expect((await laufen(K0(0), [t])).bericht[0]).toMatchObject({ zustand: 'fehler', kopie: ['state:a', 'state:b'] })
+   })
++  it('Dauerlauf: ein Haus mit Lücke wird von selbst nachgelesen, sobald der Schlüssel wieder da ist, und nur die Betroffenen', async () => {
++    const st = []; let min = 0; const d = dauerlaufNeu({ teile: [quelle, teil], kontext: async (alt) => K0(min++, alt), fertig: (s) => { st.push(s) }, wiederMs: [30, 30, 30], ruheMs: 0, atmen: null, fenster: false })
++    await d.start(); aus.add('state:fuelwk'); d.geaendert(['app_state#state:fuelwk']); await warte(60); expect(lochIn(d.stand().K.BAU)).toEqual(['Kraftstoff'])
++    d.geaendert(['app_state#state:dispomsgs']); await warte(60); expect(lochIn(d.stand().K.BAU)).toEqual(['Kraftstoff'])   // ein anderer Durchgang vergisst die Lücke nicht
++    aus.clear(); stand = 3; gelesen = []; await warte(120); expect(lochIn(d.stand().K.BAU)).toEqual([]); expect(d.stand().K.BAU.finanzen.m.stand).toBe(3); expect(gelesen).not.toContain('material')
++    const n = st.length; await warte(80); expect(st.length).toBe(n); d.halt()
++  })
++  it('die Seite nennt, was fehlt, mit der Uhr; ohne Lücke nichts', () => {
++    const e = { name: 'bau', zustand: 'fertig', kopie: ['state:fuelreq'], gehalten: { worte: ['Kraftstoff-Anfragen'], seit: J } }
++    expect(sagen([e], [teil], new Map([['bau', J + M]]))).toEqual([{ was: 'Kraftstoff-Anfragen', grund: 'keine Antwort vom Server', stand: new Date(J).toISOString() }]); expect(sagen([{ name: 'bau', zustand: 'fertig' }], [teil], new Map())).toEqual([])
++  })
+   it('der Autopilot entscheidet nichts auf einem Haus von vorhin', () => {
+     const t = [{ name: 'bau', braucht: [], liefert: ['BAU'], tabellen: [] }, { name: 'f', braucht: ['BAU'], liefert: ['FAELLE'], tabellen: [] }], K = K0(0); for (const [n, w] of [['BAU', { fuhrpark: { m: {}, fehlt: ['Tankanfragen'], seit: J } }], ['FAELLE', []]]) { K.werte.set(n, w); K.zeiten.set(n, J) }
+     expect(lesungFuerAutopilot(K, t, { braucht: { FAELLE: 'Fälle' } }).fehlt).toEqual(['Tankanfragen']); K.werte.set('BAU', { fuhrpark: { m: {} } }); expect(lesungFuerAutopilot(K, t, { braucht: { FAELLE: 'Fälle' } }).fehlt).toEqual([])
+diff --git a/src/modules/planspielFassung/direkt/__tests__/frisch.test.js b/src/modules/planspielFassung/direkt/__tests__/frisch.test.js
+index 4cc4075a51d..d15a552c666 100644
+--- a/src/modules/planspielFassung/direkt/__tests__/frisch.test.js
++++ b/src/modules/planspielFassung/direkt/__tests__/frisch.test.js
+@@ -110,6 +110,15 @@ describe('Kopie des Geräts im Dauerlauf', () => {
+     // nur die erste Zeit fällt, die zweite liest schon wieder
+     _leseFehlerVergessen(); let n2 = 0; netz.aus = () => ++n2 <= 3; const e = bau({ teile: t, wiederMs: [40], inZweiZeiten: () => true, lebt, lebtMs: 30 }); await e.d.start(); await warte(250); expect(e.st.at(-1).nichtGelesen).toEqual([]); e.d.halt()
+   })
++  it('ein alter Fehler, den der eigene Leser eines Teils nicht löscht: Die App liest den Schlüssel einmal nach, dann heilt der Teil ; danach ist Ruhe', async () => {
++    // „Dokumente“: eine eigene Liste, die gelingt, ohne den Fehler zu löschen ; das Haus fragt das Register und sagt „nicht gelesen“
++    const dok = T('dok', [], ['DOK'], ['app_state#state:dokumente'], async () => ({ DOK: leseFehlerListe().some((f) => f.key === 'state:dokumente') ? 'nicht gelesen' : 'Liste' })), alle = [...teile(), dok], gelesen = []
++    const { d, st } = bau({ teile: alle, wiederMs: [40], nachlesen: async (k) => { gelesen.push(...k); for (const x of k) await lies(x) } }); leseFehlerMelden('state:dokumente', { status: 503 }); await warte(3)
++    await d.start(); expect(st[0].K.DOK).toBe('nicht gelesen'); await warte(150); expect(st.at(-1).K.DOK).toBe('Liste'); expect(gelesen).toEqual(['state:dokumente']); const n = st.length; await warte(120); expect(st.length).toBe(n); d.halt()
++  })
++  it('… einen Schlüssel, den hier niemand nennt, liest er nicht nach', async () => {
++    const gelesen = [], { d, st } = bau({ wiederMs: [20], nachlesen: async (k) => { gelesen.push(...k) } }); leseFehlerMelden('state:fremd', { status: 503 }); await warte(3); await d.start(); await warte(80); expect([gelesen, st.length]).toEqual([[], 1]); d.halt()
++  })
+   it('nach dem Ende hört niemand mehr zu', async () => { const { d, st } = bau(); netz.aus = () => true; await d.start(); d.halt(); netz.aus = () => false; for (const k of Object.keys(netz.wert)) await lies(k); await warte(30); expect(st).toHaveLength(1) })
+   it('ohne Ausfall liest der Durchgang genau so oft wie vorher', async () => { const { d } = bau(); await d.start(); expect(netz.rufe).toBe(3); d.halt() })
+ })
+diff --git a/src/modules/planspielFassung/direkt/dauerlauf.js b/src/modules/planspielFassung/direkt/dauerlauf.js
+index 737d0f508d0..3555e5abf06 100644
+--- a/src/modules/planspielFassung/direkt/dauerlauf.js
++++ b/src/modules/planspielFassung/direkt/dauerlauf.js
+@@ -11,6 +11,8 @@
+ //   . ce qui a échoué est relu de lui-même (10 s, 30 s, 1 min, puis toutes les 5 min) ; un refus de droit n'est pas relu en boucle ;
+ //   . dans un passage, une même lecture ne part qu'une fois (leseFenster.js ; `fenster: false` pour mesurer sans), et la carte passe devant (vorn.js) ;
+ //   . une lecture tombée sur la copie de l'appareil (frisch.js) est relue dès que l'app relit de nouveau ces clés, sans attendre le délai ;
++//   . un Teil lu avec un trou (`luecke` : une maison sur trente) compte aussi : ses clés tombées repartent avec chaque passage, jusqu'à ce qu'elles se lisent ;
++//   . une vieille erreur qu'aucun lecteur n'efface (frisch.js#liegenGeblieben) est relue par l'app, puis les Teile qui la nomment : sinon une maison disait « nicht gelesen » bien après le retour ;
+ //   . le serveur entier est tombé : une petite question toutes les 15 s (`lebt`), et tout est relu dès qu'il répond, au lieu d'attendre jusqu'à 5 min ;
+ //   . `gelesen` n'est jamais plus frais que ce que la page montre : maisons (D1) ou reste (D2) non relus → l'heure dite au dernier passage où ils l'étaient ;
+ //   . à minuit (heure de Berlin) tout est relu : le jour, la semaine et les délais changent ;
+@@ -20,7 +22,7 @@ import { betroffen, laufen } from './lauf.js'
+ import { mitLeseFenster } from './leseFenster.js'
+ import { vorn } from './vorn.js'
+ import { ersteTeile, berichtEins, REST, WIEDER } from './oeffnen.js'
+-import { zeugeNeu, wiederDa } from './frisch.js'
++import { zeugeNeu, wiederDa, liegenGeblieben, nachlesenLassen } from './frisch.js'
+ import { aufLeseFehler } from '../../../lib/leseFehler.js'
+ 
+ export const WIEDER_MS = Object.freeze([10000, 30000, 60000, 300000]), GLEICH_MS = 1000
+@@ -29,10 +31,12 @@ export const LEBT_MS = 15000, LEBT_AB = 5
+ /** Une grande panne se demande jusqu'à la dernière chose relue, même s'il n'en reste que deux ; mais « il répond » trois fois sans que rien ne guérisse : ce n'est plus une panne du serveur, les délais ordinaires suffisent. */
+ export const LEBT_JA = 3
+ 
++/** Sous ce nom, dans les trous : les erreurs restées d'avant, qui ne sont à aucun Teil. */
++const ALT = ''
+ /** À relire : tombé, ou livré avec une source tombée (gefallen.js). */
+ const schadhaft = (e) => e.zustand === 'fehler' || !!(e.luecken && e.luecken.length)
+ 
+-export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, fenster = true, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa, inZweiZeiten = () => false, lebt = null, lebtMs = LEBT_MS } = {}) {
++export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, fenster = true, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa, inZweiZeiten = () => false, liegen = liegenGeblieben, nachlesen = nachlesenLassen, lebt = null, lebtMs = LEBT_MS } = {}) {
+   const teile = vorn(alle), lesend = (sb, fn) => (fenster ? mitLeseFenster(sb, fn) : fn())
+   let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, kopie = [], warKaputt = false, frageT = null, gross = false, ja = 0
+   const fragen = () => { clearTimeout(frageT); frageT = setTimeout(async () => {
+@@ -40,6 +44,7 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
+     if (!da()) return; if (ok) { ja++; clearTimeout(wieder); wieder = null; nochmal() } else { ja = 0; fragen() }
+   }, lebtMs) }
+   const luecken = new Map()   // Teil → les clés tombées qu'il a dites lui-même : sa valeur reste, avec son trou, jusqu'à ce qu'elles se lisent de nouveau
++  const loch = new Set()   // les Teile retenus sur une heure passée : leurs clés repartent avec CHAQUE passage
+   const halb = new Set()      // Teile qui rendent une réponse avec des sources à redemander (leur `nochmal(…)`)
+   const nochmal = () => { for (const l of luecken.values()) for (const k of l) tab.add('app_state#' + k); for (const n of halb) tab.add('nochmal:' + n); neuLesen = true; los() }
+   /**
+@@ -63,10 +68,11 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
+   async function passen() {
+     let letzter = null
+     while (!aus && (ganz || tab.size || neuLesen)) {
+-      const t = tab, g = ganz || ganzNachholen; tab = new Set(); ganz = false; ganzNachholen = false; neuLesen = false; clearTimeout(wieder); wieder = null
++      const t = new Set([...tab, ...[...loch].flatMap((n) => luecken.get(n) || []).map((k) => 'app_state#' + k)]), g = ganz || ganzNachholen; tab = new Set(); ganz = false; ganzNachholen = false; neuLesen = false; clearTimeout(wieder); wieder = null
+       steuer = new AbortController()
+       try {
+-        const neu = await kontext(K)
++        if (luecken.has(ALT)) { await nachlesen(luecken.get(ALT)); if (aus) break }
++        const von = Date.now(), neu = await kontext(K)
+         const alles = g || !K || neu.heute !== K.heute || neu.profil !== K.profil, nur = alles ? null : betroffen(teile, t), tabellen = alles ? null : [...t]
+         // rien de touché et rien à rattraper : pas de passage pour rien
+         if (nur && !nur.size && bericht && !bericht.some(schadhaft)) continue
+@@ -80,8 +86,9 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
+         })
+         if (aus || r.abgebrochen) break
+         K = neu; bericht = r.bericht; for (const e of bericht) if (e.zustand === 'fertig') reihe.set(e.name, e.ms)
+-        for (const e of bericht) if (e.luecke) luecken.set(e.name, e.luecke); else if (e.zustand !== 'behalten') luecken.delete(e.name)
++        for (const e of bericht) { const l = [...(e.luecke || []), ...(e.gehalten ? e.kopie : [])]; if (l.length) luecken.set(e.name, l); else if (e.zustand !== 'behalten') luecken.delete(e.name); if (e.gehalten) loch.add(e.name); else if (e.zustand !== 'behalten') loch.delete(e.name) }
+         for (const e of bericht) if (e.nochmal) halb.add(e.name); else if (e.zustand !== 'behalten') halb.delete(e.name)
++        if (zeuge) { const l = liegen(teile.filter((x) => bericht.some((e) => e.name === x.name && e.zustand === 'fertig')), von); if (l.length) luecken.set(ALT, l); else luecken.delete(ALT) }
+         kopie = [...new Set([...bericht.flatMap((e) => e.kopie || []), ...[...luecken.values()].flat()])]
+         letzter = standVon(r, !!nur)
+       } catch (e) {   // pas même un contexte (session fermée, module absent) : dit, et retenté
+diff --git a/src/modules/planspielFassung/host/antrieb.js b/src/modules/planspielFassung/host/antrieb.js
+index a8f36e6677a..d4741d67a9d 100644
+--- a/src/modules/planspielFassung/host/antrieb.js
++++ b/src/modules/planspielFassung/host/antrieb.js
+@@ -62,7 +62,7 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
+     const ng = nennen(); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })
+     if (s.offen) for (const x of nachgerechnet(s.offen, T, s.K)) if (!ng.some((y) => y.was === x.was)) ng.push({ was: x.was, grund: x.grund, ...(x.ausser ? { ausser: x.ausser } : {}), ...(x.gelesen != null ? { stand: iso(x.gelesen) } : {}) })   // la deuxième vague les apporte
+     const L = lesung ? lesung(s.K || null) : null
+-    for (const w of (L && L.fehlt) || []) if (!Object.values(AUTOPILOT_BRAUCHT).includes(w) && !ng.some((x) => x.was === w)) ng.push({ was: w, grund: 'keine Antwort vom Server' })
++    for (const w of (L && L.fehlt) || []) if (!Object.values(AUTOPILOT_BRAUCHT).includes(w) && !ng.some((x) => x.was === w || String(x.grund || '').includes(w))) ng.push({ was: w, grund: 'keine Antwort vom Server' })
+     // pour qui cherche la cause (console) : chaque racine une fois, tant qu'elle ne change pas
+     const w = [...zustand.values()].filter((e) => e.zustand === 'fehler' || e.zustand === 'gesperrt').map((e) => `${e.name}: ${e.grund}`).join(' | '); if (w !== gesagt) { gesagt = w; if (w) console.warn('[planspiel-fassung] nicht gelesen: ' + w) }
+     // un passage qui n'a rien lu n'a pas d'heure à lui : celle d'avant reste
+diff --git a/src/modules/planspielFassung/host/sagen.js b/src/modules/planspielFassung/host/sagen.js
+index 9572d9a215b..1b38b690268 100644
+--- a/src/modules/planspielFassung/host/sagen.js
++++ b/src/modules/planspielFassung/host/sagen.js
+@@ -5,6 +5,7 @@ import { nichtGelesenListe, nichtLesbar, SAGT, KEIN_RECHT, NICHT_GELESEN } from
+ import { berichtMitRechten } from '../direkt/rechte.js'
+ import { iso } from './protokoll.js'
+ import { wortFuer } from '../direkt/gefallen.js'
++import { wortFuer as wortSicher } from '../direkt/hilfe/luecke.js'
+ 
+ // un nom de livraison que personne ne livre (« AS ») devient son mot, ou se tait : jamais un code à l'écran
+ const worte = (t) => [...new Set(t.split(', ').map((w) => (/^[A-Z][A-Z0-9_]*$/.test(w) || /^Z_/.test(w) ? (SAGT[w] || [])[0] : w)).filter(Boolean))].join(', ')
+@@ -13,10 +14,11 @@ const worte = (t) => [...new Set(t.split(', ').map((w) => (/^[A-Z][A-Z0-9_]*$/.t
+ export function sagen(bericht, teile, wann, rechte = null, qstand = [], gefallen = []) {
+   const b = bericht.map((e) => (e.zustand === 'gesperrt' ? { ...e, zustand: 'fehler', grund: 'permission denied: ' + (e.grund || '') } : e)), grund = new Map(b.map((e) => [e.name, e.grund]))
+   // une source tombée se dit UNE fois, par son nom et avec l'heure de la plus vieille valeur qui en reste ; ni chaque Teil qui en vit, ni ce qui en dépend
+-  const quelleVon = (e) => e.quellen || (e.kopie && e.kopie.length && e.kopie.every((k) => wortFuer('app_state#' + k)) ? e.kopie.map((k) => 'app_state#' + k) : [])   // une clé sans mot, ou la session finie (« * ») : la ligne du Teil dit mieux
++  const quelleVon = (e) => e.quellen || (e.gehalten ? e.kopie.map((k) => 'app_state#' + k) : null) || (e.kopie && e.kopie.length && e.kopie.every((k) => wortFuer('app_state#' + k)) ? e.kopie.map((k) => 'app_state#' + k) : [])   // une clé sans mot, ou la session finie (« * ») : la ligne du Teil dit mieux
+   const vonQuelle = new Set(bericht.filter((e) => quelleVon(e).length).map((e) => e.name)), nach = new Map(teile.map((t) => [t.name, t])), liefert = new Map(teile.flatMap((t) => t.liefert.map((w) => [w, t.name]))), z = new Map(bericht.map((e) => [e.name, e]))
+   const nurDaher = (n, weg = new Set()) => { if (vonQuelle.has(n)) return true; const e = z.get(n); if (!e || e.zustand !== 'ausgelassen' || weg.has(n)) return false; weg.add(n); const w = ((nach.get(n) || {}).braucht || []).map((x) => liefert.get(x)).filter((x) => x && z.has(x) && ['fehler', 'gesperrt', 'ausgelassen'].includes(z.get(x).zustand)); return w.length > 0 && w.every((x) => nurDaher(x, weg)) }
+-  const tief = new Map(); for (const e of bericht) for (const q of quelleVon(e)) { const w = wortFuer(q) || 'Weitere Angaben', am = wann.get(e.name); tief.set(w, Math.min(tief.get(w) ?? Infinity, am ?? Infinity)) }
++  const tief = new Map(); for (const e of bericht) for (const q of quelleVon(e)) { // livré avec un trou (lauf.js `luecke`) : l'heure de ce qui est resté d'avant, pas celle du Teil, qui est neuf
++    const w = wortFuer(q) || (e.gehalten ? wortSicher(q.slice(10)) : 'Weitere Angaben'), am = e.gehalten ? e.gehalten.seit : wann.get(e.name); tief.set(w, Math.min(tief.get(w) ?? Infinity, am ?? Infinity)) }
+   const aus = [...tief].map(([was, am]) => ({ was, grund: 'keine Antwort vom Server', ...(Number.isFinite(am) ? { stand: iso(am) } : {}) }))
+   for (const x of nichtGelesenListe(b, teile, wann).filter((y) => !nurDaher(y.teil)).map((x) => {
+     if (x.kurz === KEIN_RECHT) return { was: x.was, grund: KEIN_RECHT }
