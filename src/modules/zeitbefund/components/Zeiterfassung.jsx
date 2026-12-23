@@ -837,13 +837,13 @@ export default function Zeiterfassung({
           // seulement au survol : au téléphone, un title ne se lit pas.
           const ailleurs = [nachweisKnopf ? wo("nachweis") : "", wo("lnw"),
             onMonatAbschliessen ? "" : ABSCHLUSS_OHNE_ZIEL].filter(Boolean);
-          return ailleurs.length && sicht !== "sakra" ? (
+          return ailleurs.length && sicht !== "sakra" && !rolleAus ? (   // MA-TELEFON 23.12 : les boutons cachés au Sakra n'ont plus de phrase qui les explique
             <p className="ze-wo" data-anker="ze-wo">
               {ailleurs.map((t) => <span key={t}>{tt(t)}</span>)}
             </p>
           ) : null;
         })()}
-      </header>{zeitLageAn() && !maSitzung && sicht !== "sakra" && alleZeilen && <LageZuerst lage={zeitLage(alleZeilen)} onListe={(f) => { setMarken([]); setWahl({ baustelle: "", person: "", kanal: "" }); setNur(f.eintraege); setTimeout(() => { const e = document.querySelector(".ze-filter"); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60); }} />}<ZeitbefundAbgleichPanel zeilen={alleZeilen} darf={darfFreigeben} refus={refusFreigeben} onFreigeben={rolleAus ? null : istFreigeben} sicht={sicht} />
+      </header>{zeitLageAn() && !maSitzung && sicht !== "sakra" && alleZeilen && <LageZuerst lage={zeitLage(alleZeilen, { darfFreigeben })} onListe={(f) => { setMarken([]); setWahl({ baustelle: "", person: "", kanal: "" }); setNur(f.eintraege); setTimeout(() => { const e = document.querySelector(".ze-filter"); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60); }} />}<ZeitbefundAbgleichPanel zeilen={alleZeilen} darf={darfFreigeben} refus={refusFreigeben} onFreigeben={rolleAus ? null : istFreigeben} sicht={sicht} />
 
       {/* ============================================================
           30.09.2026 · I1 (update 16, clause 222) — CE QUE LA CLÔTURE MONTRE

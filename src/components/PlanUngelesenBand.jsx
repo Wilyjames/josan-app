@@ -5,7 +5,7 @@
 //  das Angebot (`children`) kommt erst wieder, wenn der Plan gelesen ist.
 // ============================================================
 import { LeseFehlerHinweis } from "./LeseFehler.jsx";
-import { usePlanUngelesen, planNeuLesen, planWochenFehlen, planFehltText } from "../lib/planUngelesen.js";
+import { usePlanUngelesen } from "../lib/planUngelesenHook.js"; import { planNeuLesen, planWochenFehlen, planFehltText } from "../lib/planUngelesen.js";
 
 export default function PlanUngelesenBand({ weeks = [], children = null }) {
   usePlanUngelesen();

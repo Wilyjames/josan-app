@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { selbstPorten } from "../../zwillingRegler/selbst/selbst.js";
 import { v2SelbstAn } from "./schalter.js";
 import { selbstZeilen, stoppGeste } from "./selbst.js";
-import { V2Stil, NeuMarke } from "./Teile.jsx";
+import { V2Stil, NeuMarke } from "./Teile.jsx"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js";
 
 const zahl = (n) => (n == null ? <span className="v2e-ng">{tt("nicht gemessen")}</span> : <b>{n}</b>);
 
@@ -54,7 +54,7 @@ function Inhalt({ porten, nurLesen }) {
         <p className="v2e-ueber">{tt("Heute · was wirklich passiert ist")}</p>
         <h2>{tt("Losgeschickt, beantwortet, mit Nachweis geschlossen")}</h2>
         <p className="v2e-leise">{tt("Gezählt werden Fälle, nicht Versuche. Ein Stopp hält neue Starts an; was schon gesendet ist, bleibt nachprüfbar.")}</p>
-        {!m.darf ? <p className="v2e-leise" data-nur-gf="">{tt("Nur die Geschäftsführung kann einen Bereich stoppen.")}</p> : null}
+        {!m.darf ? <p className="v2e-leise" data-nur-gf="">{tt(nurAnsehen("Nur die Geschäftsführung kann einen Bereich stoppen."))}</p> : null}
         <div className="v2e-scroll"><table data-tabelle="selbst">
           <thead><tr><th scope="col">{tt("Bereich · Stufe")}</th><th scope="col">{tt("losgeschickt")}</th><th scope="col">{tt("beantwortet")}</th><th scope="col">{tt("mit Nachweis geschlossen")}</th><th scope="col"><span className="v2e-leise">{tt("Stopp")}</span></th></tr></thead>
           <tbody>

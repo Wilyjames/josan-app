@@ -209,8 +209,11 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
   }
   await fertig(r.ok, r);
   if (r.ok) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: String(b.id) });
-  if (r.ok && r1204.nummerPflicht) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: nrSchluessel });
-  if (r.ok && r1204.signaturPflicht) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: `signatur|${ctx.projekt.key}:${ctx.periode.schluessel}`.replace(/[^A-Za-z0-9_.:|-]/g, "_").slice(0, 200) });
+  const wartet: [string, string, string[]][] = [["ohne_nummer", nrSchluessel, v.ohneNummer || []], ["ohne_signatur", `signatur|${ctx.projekt.key}:${ctx.periode.schluessel}`.replace(/[^A-Za-z0-9_.:|-]/g, "_").slice(0, 200), v.ohneSignatur || []]];
+  if (r.ok) for (const [grund, s, ids] of wartet) if (ids.length) await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: s, p_titel: grund === "ohne_nummer" ? "LN ohne Nummer — wartet noch" : "LN ohne Unterschrift — wartet noch",   // clé ln:mail_einzeln_1223
+    p_text: `${ctx.projekt.name} · ${ctx.periode.zeitraum}: ${K.wartetMeldung(ids.length, grund)}`, p_daten: { projekt: ctx.projekt.key, periode: ctx.periode.schluessel, lns: ids.slice(0, 50) } });
+  if (r.ok && r1204.nummerPflicht && !(v.ohneNummer || []).length) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: nrSchluessel });
+  if (r.ok && r1204.signaturPflicht && !(v.ohneSignatur || []).length) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: `signatur|${ctx.projekt.key}:${ctx.periode.schluessel}`.replace(/[^A-Za-z0-9_.:|-]/g, "_").slice(0, 200) });
   if (r.ok && r1204.verlauf) {   // M10-C5 D-C3-10 (clé ln:mail_verlauf_1204) : Verlauf de l'app ET du document LN ; un échec de trace ne défait pas l'envoi, il se dit
     const { data: spur, error: se } = await sb.rpc("ln_mail_verlauf_eintragen", { p_versand_id: b.id });
     log({ ereignis: "verlauf", versand_id: b.id, ok: !se && !!spur?.ok, dokumente: spur?.dokumente ?? null, code: se?.code || null });
@@ -318,7 +321,7 @@ async function faellig(sb: SB, env: Obj, r1204: Obj = {}) {
           if (teil.length && teil.every((l: Obj) => ersetzt.has(`${l.id}:${l.version}`))) { await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: String(vid) }); continue; }
         }
         out.push({ projekt: projekt.key, periode: periode.schluessel, reprise: vid,
-          ...(await versenden(sb, env, { projekt, global, abs, periode, lns: lns.filter((l: Obj) => l.versand_id === vid), art: vk.art, r1204 })) });
+          ...(await versenden(sb, env, { projekt, global, abs, periode, lns: lns.filter((l: Obj) => l.versand_id === vid), art: vk.art, r1204: { ...r1204, einzeln: false } })) });   // une reprise garde son contenu exact : jamais une partie
       }
       const offen = lns.filter((l: Obj) => l.freigegeben && !l.versand);
       const { count } = await sb.from("ln_mail_versand").select("id", { count: "exact", head: true })

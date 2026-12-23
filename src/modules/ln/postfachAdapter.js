@@ -291,7 +291,9 @@ export function ausKlassisch(lnState, { kaesten = null, tafel = null } = {}) {
     const t = tafel instanceof Map ? tafel.get(e.kastenKey) : null;
     if (!t) return e.lesung;
     if (t.lnStatus === "akzeptiert") return TAFEL_AKZEPTIERT;
-    if (t.lnStatus === "abgelehnt") return KLASSISCH_LESUNG.abgelehnt;
+    // 23.12.2026 (S5-LAGE) : « abgelehnt » der Tafel heisst nur, dass EIN Tag der Woche abgelehnt ist. Ein anderer Tag, dessen
+    // Nachweis angenommen ist, bleibt angenommen ; sonst fehlte er im Radar (« LN fehlt »), in Josan und in der Lage.
+    if (t.lnStatus === "abgelehnt") return e.lesung && e.lesung.kontrolle === "klassisch_geprueft" && !e.zustaende.includes("abgelehnt") ? e.lesung : KLASSISCH_LESUNG.abgelehnt;
     return e.lesung;
   };
   const eintraege = [...gruppen.values()].map((e) => ({

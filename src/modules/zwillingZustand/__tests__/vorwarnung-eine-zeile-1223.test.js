@@ -66,8 +66,8 @@ describe("une seule ligne", () => {
   it("⑤ le cas n'est pas dans la file de ce profil : le préavis reste", () => {
     an(VORWARNUNG_SCHALTER); const f = zustandNurServer("einsatzleiter", new Set(), stand(fall("a"), vorw("kompass:a"))); expect(f.map((e) => e.text)).toEqual(["Frist heute: Rechnung fehlt"]); expect(f[0].regel).toBe("frist_droht");
   });
-  it("⑥ AUS : deux lignes comme hier, et la liste reçue telle quelle", () => {
-    const s = stand(fall("a"), vorw("kompass:a")); for (const k of [[], ["fix:vorwarnung_eine_zeile_1223 "]]) { an(...k); expect(zustandNurServer("einsatzleiter", ORT, s)).toHaveLength(2); }
+  it("⑥ AUS : la pré-alerte s'efface devant son fait (A1, 7453f0c98fa, sans clé : une cause, une ligne), et einzeilig rend la liste telle quelle", () => {
+    const s = stand(fall("a"), vorw("kompass:a")); for (const k of [[], ["fix:vorwarnung_eine_zeile_1223 "]]) { an(...k); expect(zustandNurServer("einsatzleiter", ORT, s)).toHaveLength(1); }
     const x = [{ id: "a" }]; expect(einzeilig(x, s.fakten)).toBe(x);
   });
 });

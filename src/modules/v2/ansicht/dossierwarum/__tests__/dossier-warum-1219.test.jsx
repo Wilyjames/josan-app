@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import { ohneBandPlan, HAND_APP } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";
 import { AUTOMATIK_KOMPLEMENTE } from "../../../../../__tests__/c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates (réglages pas lus = rien ne s'écrit seul), ses ajouts exacts
-import { vorParcours, PARCOURS_KOMPLEMENTE, P7_KOMPLEMENTE, SPERRE_APP, A1_APP, A6_APP, MA_APP, LN_APP, A5_APP, A2_APP, A3_APP, MA3_APP, CSS_STYLES } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
+import { vorParcours, PARCOURS_KOMPLEMENTE, P7_KOMPLEMENTE, SPERRE_APP, A1_APP, A6_APP, MA_APP, LN_APP, Z5_AUS_APP, A5_APP, A2_APP, A3_APP, MA3_APP, K11_APP, CSS_STYLES, Z5_NEUER_MA } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import { VERBUNDEN_HOTE } from "../../../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js";   // S4-VERBUNDEN (23.12, AUS)
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -191,7 +191,7 @@ describe("④ gardes", () => {
     for (const f of dateien.filter((x) => x !== NEU && x !== BAND && x !== FRAGE)) {
       const d = essaiDiff(WURZEL, f);
       expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
-      expect(diffFremd(d, f === "src/modules/planspiel1215/host/PlanspielTor.jsx" ? TOR_HEUTE : [...(AUTOMATIK_KOMPLEMENTE[f] || []), ...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(P7_KOMPLEMENTE[f] || []), ...(VERBUNDEN_HOTE[f] || []), ...(f === "src/styles.js" ? CSS_STYLES : []), ...(f === "src/legacy/App.jsx" ? [...SPERRE_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A2_APP, ...A3_APP, ...MA3_APP, ...A6_APP, [HAND_APP.imp, ""], [`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>"]] : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
+      expect(diffFremd(d, f === "src/modules/planspiel1215/host/PlanspielTor.jsx" ? TOR_HEUTE : [...(AUTOMATIK_KOMPLEMENTE[f] || []), ...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(P7_KOMPLEMENTE[f] || []), ...(Z5_NEUER_MA[f] || []), ...(VERBUNDEN_HOTE[f] || []), ...(f === "src/styles.js" ? CSS_STYLES : []), ...(f === "src/legacy/App.jsx" ? [...SPERRE_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...A5_APP, ...A2_APP, ...A3_APP, ...MA3_APP, ...K11_APP, ...A6_APP, [HAND_APP.imp, ""], [`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>"]] : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
     }
     expect(diffFremd("+// neu\n", [])).toEqual(["+ // neu"]);   // contre-épreuve : la moindre ligne rend ROUGE
   });

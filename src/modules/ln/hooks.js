@@ -895,7 +895,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // lisait donc « Sakra angeschrieben » tout court, impossible a rapprocher
     // de quoi que ce soit. On enregistre ce que le geste a REELLEMENT couvert.
     const anmahnen = async () => {
-      const offen = arbeitsliste(liste).filter((e) => e.needsLn);
+      const offen = arbeitsliste(liste).filter((e) => e.needsLn && e.lnStand !== "kommt" && e.lnStand !== "pruefen");   // S5 23.12 : seulement ce qui manque vraiment — ni une Schicht à venir, ni un Nachweis déjà reçu (lnZahlen1223.js)
       const { msgs: M, setMsgs: setM } = ref.current;
       const alle = [], orte = [], empf = [];
       for (const e of offen) {

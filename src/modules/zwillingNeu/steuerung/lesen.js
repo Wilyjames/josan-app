@@ -9,7 +9,7 @@ import { pupitreLesen } from "../../planspiel1215/lesen/pupitre.js";
 import { pupitreGen } from "../../planspiel1215/lesen/katalogD1Schalter1222.js";
 import { stoppAus, NETZ_MOTOR_SCHALTER } from "../../planspiel1215/host/pupitre/stopp.js";
 import { antrieb } from "./auskunft.js";
-import { tagVon, montagVon } from "./zeit.js";
+import { tagVon, montagVon } from "./zeit.js"; import { planspielRechteAn, tiefRecht } from "../../../lib/planspielRecht1223.js";
 
 export const FUNKTION = "zwilling_schirm_steuerung_lesen", TEILE = Object.freeze(["stopp", "stufen", "pult"]), OHNE = Object.freeze(["PGRST202", "42883", "22023"]), GRENZE = 200;
 const obj = (x) => (x && typeof x === "object" && !Array.isArray(x) && !x.fehler ? x : null);
@@ -19,16 +19,22 @@ async function rpcEcht(name, args = {}) {
   catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
 }
 
+/** RECHTE-1223. Clé AUS : un seul droit, celui d'hier. AN : la marque du serveur sur sa lecture, sinon le droit lu ici. */
+export function rechteAus(leitung, stufen, stopp) {
+  if (!planspielRechteAn()) return { darf: leitung, darfStopp: leitung };
+  const marke = (x) => (x && typeof x.darf === "boolean" ? x.darf : null), darf = marke(stufen) ?? tiefRecht();
+  return { darf, darfStopp: marke(stopp) ?? (leitung || darf) };
+}
 /** La réponse du serveur (form 1) → les parts, à plat. */
 export function flach(a) {
   const t = a.teile || {}, p = obj(t.pult) || {}, st = obj(t.stufen);
-  return { gelesen_am: a.gelesen_am, darf: !!a.ich && a.ich.leitung === "chefin", stufen: st && obj(st.stufen), stopp: obj(t.stopp), bereiche: p.bereiche, netz: p.netz, woche: p.woche, heute: p.heute, verlauf: p.verlauf };
+  return { gelesen_am: a.gelesen_am, ...rechteAus(!!a.ich && a.ich.leitung === "chefin", st, t.stopp), stufen: st && obj(st.stufen), stopp: obj(t.stopp), bereiche: p.bereiche, netz: p.netz, woche: p.woche, heute: p.heute, verlauf: p.verlauf };
 }
 /** Les parts → ce que l'écran lit. */
 export function ausServer(r, { karte = null, gen = null } = {}) {
   const pult = pupitreLesen({ gen, karte, ablaufStufen: obj(r.stufen) ? { stufen: r.stufen, darf: r.darf === true } : null, autopilot: obj(r.bereiche), auftraege: null,
     netzVerlauf: Array.isArray(r.netz) ? { stufen: r.netz } : null, namen: DROLE_LABEL });
-  return { pult, darf: r.darf === true, stopp: stoppAus(r.stopp), stoppRoh: r.stopp || null, woche: obj(r.woche), heute: obj(r.heute), verlauf: Array.isArray(r.verlauf) ? r.verlauf : null, gelesenAm: r.gelesen_am || null, ...motoren(karte) };
+  return { pult, darf: r.darf === true, darfStopp: r.darfStopp === true, stopp: stoppAus(r.stopp), stoppRoh: r.stopp || null, woche: obj(r.woche), heute: obj(r.heute), verlauf: Array.isArray(r.verlauf) ? r.verlauf : null, gelesenAm: r.gelesen_am || null, ...motoren(karte) };
 }
 /** Ce que d'autres clés disent : le moteur du Netz tourne-t-il à côté (un Stopp ne l'arrête pas) ; les Tankbelege partent-ils seuls. null = clés pas lues. */
 export const motoren = (karte) => ({ netzMotor: karte ? karte[NETZ_MOTOR_SCHALTER] === "an" : null, tankAllein: karte ? karte["autopilot:geld_1214"] === "an" : null, antrieb: antrieb(karte) });
@@ -63,5 +69,5 @@ export async function altLesen({ rpc = rpcEcht, karte, gen, jetzt }) {
   const { pultRohLesen } = await import("../../planspiel1215/host/pupitre/pupitreDaten.js");
   const [roh, stopp, regler] = await Promise.all([pultRohLesen({ profil: "chefin" }), rpc("zwilling_bereich_stopp_lesen", {}), rpc("zwilling_regler_lesen", {})]);
   const pult = pupitreLesen({ ...roh, karte, gen, namen: DROLE_LABEL }), v = obj(regler) && Array.isArray(regler.verlauf) ? regler.verlauf.filter((x) => x.art === "autonomie") : null;
-  return { pult, darf: pult.darf === true, stopp: stoppAus(stopp), stoppRoh: stopp, ...ausListe(roh.auftraege, jetzt), verlauf: v, gelesenAm: new Date(jetzt).toISOString(), ...motoren(karte) };
+  return { pult, ...rechteAus(pult.darf === true, pult, stopp), stopp: stoppAus(stopp), stoppRoh: stopp, ...ausListe(roh.auftraege, jetzt), verlauf: v, gelesenAm: new Date(jetzt).toISOString(), ...motoren(karte) };
 }

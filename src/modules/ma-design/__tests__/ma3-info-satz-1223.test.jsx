@@ -13,16 +13,22 @@ const U = (o) => ({ id: "a", typ: "urlaub", status: "eingereicht", erstellt: "20
 
 describe("Abwesenheit", () => {
   it("offener Urlaub : seit wann, und dass der Plan weiter gilt", () => {
-    expect(abwesenheitSatz(U(), J)).toEqual({ text: "Seit 5 Tagen beim Büro. Ohne Zusage gilt dein Plan.", fragen: true });
-    expect(abwesenheitSatz(U({ erstellt: "2026-12-23T07:00:00Z" }), J)).toEqual({ text: "Seit heute beim Büro. Ohne Zusage gilt dein Plan.", fragen: false });
+    expect(abwesenheitSatz(U(), J)).toEqual({ text: "Von dir vor 5 Tagen eingetragen, liegt beim Büro. Ohne Zusage gilt dein Plan.", fragen: true });
+    expect(abwesenheitSatz(U({ erstellt: "2026-12-23T07:00:00Z" }), J)).toEqual({ text: "Von dir heute eingetragen, liegt beim Büro. Ohne Zusage gilt dein Plan.", fragen: false });
   });
   it("Beginn in wenigen Tagen : gesagt, und Nachfragen sofort möglich", () => {
-    expect(abwesenheitSatz(U({ erstellt: "2026-12-23T07:00:00Z", von: "2026-12-24" }), J)).toEqual({ text: "Seit heute beim Büro. Beginn morgen. Ohne Zusage gilt dein Plan.", fragen: true });
+    expect(abwesenheitSatz(U({ erstellt: "2026-12-23T07:00:00Z", von: "2026-12-24" }), J)).toEqual({ text: "Von dir heute eingetragen, liegt beim Büro. Beginn morgen. Ohne Zusage gilt dein Plan.", fragen: true });
   });
   it("0 h 30 in Berlin zählt zum neuen Tag", () => expect(tageSeit("2026-12-22T23:30:00Z", J)).toBe(0));
   it("Ablehnung ohne Grund : es steht da, und man kann fragen ; mit Grund nicht", () => {
     expect(abwesenheitSatz(U({ status: "abgelehnt", entschieden: "2026-12-20T09:00:00Z" }), J)).toEqual({ text: "Abgelehnt am 20.12.2026. Ein Grund ist nicht eingetragen.", fragen: true });
     expect(abwesenheitSatz(U({ status: "abgelehnt", entschieden: "2026-12-20T09:00:00Z", grund: "Zu viele frei" }), J)).toEqual({ text: "Abgelehnt am 20.12.2026.", fragen: false });
+  });
+  it("sagt, woher die App es weiß : von dir, vom Büro, von der Baustelle ; unbekannte Quelle bleibt ungenannt", () => {
+    const k = (quelle) => abwesenheitSatz({ typ: "krank", status: "eingereicht", erstellt: "2026-12-22T09:00:00Z", quelle }, J).text;
+    expect(k()).toBe("Von dir gestern gemeldet. Vom Büro noch nicht bestätigt.");
+    expect(k("buero")).toContain("Vom Büro für dich gestern gemeldet."); expect(k("durchfuehrung")).toContain("Von der Baustelle gestern gemeldet.");
+    expect(k("sonstwas")).toBe("Gemeldet. Vom Büro noch nicht bestätigt.");
   });
   it("ohne Datum wird keines erfunden", () => {
     expect(abwesenheitSatz(U({ erstellt: null }), J).text).toBe("Liegt beim Büro. Ohne Zusage gilt dein Plan.");

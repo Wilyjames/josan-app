@@ -10,7 +10,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { verteilungAn, verteilungStandSetzen, verteilungAbonnieren, verteilungVersion } from "./stand.js";
 import { schalterAn } from "../../data/backendFlag.js";   // Z1-HF4 (13.12) : clé zwilling:verteilung_sofort_1213
 import { vorabGesperrt, refusMerken, zwillingBuero, freigabeTor } from "./freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : l'appel d'hier)
-import { zwillingEchtzeit } from "../zwillingZustand/echtzeit.js"; import { zustandAn } from "../zwillingZustand/zustand.js";   // HF1 ligne 11
+import { zwillingEchtzeit } from "../zwillingZustand/echtzeit.js"; import { zustandAn } from "../zwillingZustand/zustand.js"; import { nurAnsehen } from "../../lib/planspielRecht1223.js";   // HF1 ligne 11
 
 export const NEU_LESEN_MS = 5 * 60 * 1000;
 
@@ -90,7 +90,7 @@ export const REFUS = Object.freeze({
   "22023": "Diese Angabe ist nicht gültig — bitte die Auswahl prüfen.",
 });
 export const REFUS_SONST = "Nicht gespeichert — bitte erneut versuchen.";
-export const refusText = (r) => REFUS[String((r && r.code) || "")] || REFUS_SONST;
+export const refusText = (r) => { const c = String((r && r.code) || ""), t = REFUS[c] || REFUS_SONST; return c === "42501" ? nurAnsehen(t) : t; };
 
 async function tor(name, args, rpc = echtesRpc) {
   try { return await rpc(name, args); } catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }

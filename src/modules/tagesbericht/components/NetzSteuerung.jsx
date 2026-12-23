@@ -23,7 +23,7 @@ import { simulierenZerlegt, altCacheNeu } from "../../../lib/zwilling/reglerSimu
 import { steuerungTempoAn, TEMPO_TEXT, prozent } from "../steuerungTempo.js";   // M10 (04.12) lot P (hier : sans)
 import { drucken } from "../netzBerichtDruck.js";   // M10 (04.12) lot P-2 (q4) : « Drucken » sorti dans un module (eslint react-refresh) — mêmes octets (hier : ici)
 import SchrittSteuerung from "./SchrittSteuerung.jsx";   // M10-A9 (04.12) lot t8 : « Schritt steuern » (clé zwilling:schritt_steuerung_1204) (hier : sans)
-import { schrittSteuerungAn } from "../schrittSteuerung.js"; import { duSatz, glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216, hotfix:glossar_1216) ; AUS : tel quel */   // M10-A9 (04.12) lot t8 (hier : sans)
+import { schrittSteuerungAn } from "../schrittSteuerung.js"; import { duSatz, glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216, hotfix:glossar_1216) ; AUS : tel quel */ import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";   // M10-A9 (04.12) lot t8 (hier : sans)
 import { steuerungElemente, leererEntwurf, entwurfAuswerten, entwurfSchluessel, ergebnisKurz, ergebnisZeilen, wechselZeilen,
   versionZeilen, steuerungFehler, stufeOptionen, funktionSetzen, GLOBAL_FELDER, globalWert, globalSetzen, standardFrei, globalFeldText, globalOptionen, STEUERUNG_TEXT,
   STUFE_TEXT, GRUND_MIN, GRUND_MAX, gfSatz, zurueckZiel, berichtAnsichten, BERICHT_ECHT_TEXT } from "../netzSteuerung.js";   // M9 (01.12) netz-steuerung-4 (9)/(3) : + gfSatz, zurueckZiel ; M9 (01.12) netz-simulationsbericht : + berichtTabelle ; M9 (01.12) netz-simulationsbericht (echt) : berichtAnsichten, BERICHT_ECHT_TEXT à la place de berichtTabelle (hier : berichtTabelle)
@@ -49,7 +49,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
   const [grund, setGrund] = useState("");
   const [sim, setSim] = useState(null);                 // { ergebnis, schluessel, id, zurueck? }
   const [zurueckNoetig, setZurueckNoetig] = useState(null);   // M9 (01.12) netz-steuerung-4 (3) : la version dont le retour remonte (simulation exigée)
-  const [gesperrt, setGesperrt] = useState(false);
+  const [gesperrt, setGesperrt] = useState(false), nurSehen = tiefZu();
   const [lesefehler, setLesefehler] = useState(false);
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
@@ -332,8 +332,8 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
               <div className="tb-ablauf-aktion">
                 <button type="button" className="tb-knopf" data-steuerung-geste="simulieren" disabled={laeuft || !auswertung.anzahl || !grundOk}
                   title={!grundOk ? tt(STEUERUNG_TEXT.grund_fehlt) : warten} onClick={simulieren}>{tt("Simulieren")}</button>{" "}
-                <button type="button" className="tb-knopf" data-steuerung-geste="uebernehmen" disabled={laeuft || !simAktuell || !grundOk}
-                  title={!simAktuell ? tt("Erst simulieren.") : warten} onClick={uebernehmen}>{tt("Übernehmen")}</button>
+                {nurSehen ? <NurAnsehen klasse="tb-hinweis" /> : <button type="button" className="tb-knopf" data-steuerung-geste="uebernehmen" disabled={laeuft || !simAktuell || !grundOk}
+                  title={!simAktuell ? tt("Erst simulieren.") : warten} onClick={uebernehmen}>{tt("Übernehmen")}</button>}
               </div>
               {tempo ? <TempoFortschritt anmelden={anzeigeAnmelden} abbrechen={abbrechen} /> : null}{/* M10 (04.12) lot P : pendant le calcul seulement (hier : sans) */}
               {ergebnisBlock}
@@ -345,11 +345,11 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
                   <div key={v.version} className="tb-ablauf-schritt" data-steuerung-version={v.version}>
                     <div className="tb-ablauf-titel">{tt("Version")} {v.version} · {tt(v.art)}{v.zurueckAuf ? ` ${tt("auf")} ${v.zurueckAuf}` : ""}{v.aktuell ? ` · ${tt("gilt")}` : ""}</div>
                     <div className="tb-ablauf-name">{v.am.slice(0, 16).replace("T", " ")} · {tt("von")} {tt(v.von)}{v.grund ? ` · ${tt("Grund")}: ${v.grund}` : ""}</div>
-                    {v.kannZurueck ? (
+                    {v.kannZurueck && !nurSehen ? (
                       <button type="button" className="tb-knopf" data-steuerung-geste="zuruecksetzen" disabled={laeuft || !grundOk || (zurueckNoetig === v.version && !(sim && sim.zurueck === v.version && sim.id))}
                         title={!grundOk ? tt(STEUERUNG_TEXT.grund_fehlt) : warten} onClick={() => zuruecksetzen(v.version)}>{tt("Zurücksetzen")}</button>
                     ) : null}
-                    {v.kannZurueck && zurueckNoetig === v.version ? (
+                    {v.kannZurueck && !nurSehen && zurueckNoetig === v.version ? (
                       <button type="button" className="tb-knopf" data-steuerung-geste="zurueck-simulieren" disabled={laeuft || !grundOk}
                         title={!grundOk ? tt(STEUERUNG_TEXT.grund_fehlt) : warten} onClick={() => zurueckSimulieren(v.version)}>{tt("Zurücksetzen simulieren")}</button>
                     ) : null}

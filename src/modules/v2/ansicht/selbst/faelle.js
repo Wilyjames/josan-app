@@ -14,7 +14,7 @@ import { NIVEAU_TEXT } from "../../ausfuehrung/wirkung.js";
 import { NAME, AUSGESCHLOSSEN, STOPP_STUFE } from "../selbst.js";
 import { katalogStand } from "../../autonomie/katalog.js";
 import { selbstLibell } from "../libellen/modell.js";
-import { selbstGeldZeileAn, GELD_NAME, GELD_HINWEIS, GELD_NACH } from "./geldZeile1219.js";   // AUDIT-SELBST D3 (fix:selbst_geld_zeile_1219 ; AUS : à l'octet)
+import { selbstGeldZeileAn, GELD_NAME, GELD_HINWEIS, GELD_NACH } from "./geldZeile1219.js"; import { nurAnsehen } from "../../../../lib/planspielRecht1223.js";   // AUDIT-SELBST D3 (fix:selbst_geld_zeile_1219 ; AUS : à l'octet)
 
 /** L'ordre de la maquette (#selbst) et de la mission : les sept domaines, puis ce que la page lit en plus. */
 export const REIHE = Object.freeze(["planung", "terrain", "leistung", "ressourcen", "konformitaet", "kommunikation", "ablaeufe", "projekte", "zentral"]);
@@ -124,7 +124,7 @@ export const RUECK_NUR_GF = "Nur die Geschäftsführung kann einen Stopp zurück
 /** Le texte d'un « Rückgängig » refusé : PT409 (version bougée ; 40001 avant 20261219640000) → `inzwischen`, 42501 → RUECK_NUR_GF, sinon « Nicht gespeichert ». */
 export function rueckFehlerText(a, inzwischen) {
   const c = a && a.code;
-  return c === "40001" || c === "PT409" ? inzwischen : c === "42501" ? RUECK_NUR_GF : "Nicht gespeichert — bitte erneut versuchen.";
+  return c === "40001" || c === "PT409" ? inzwischen : c === "42501" ? nurAnsehen(RUECK_NUR_GF) : "Nicht gespeichert — bitte erneut versuchen.";
 }
 
 export function stoppPlan(z) {

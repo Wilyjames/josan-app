@@ -9,7 +9,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { verwaltungRepository } from "./repository.js"; import { lesefehlerMelden } from "./leseFehlerUrteil.js";   // VW-17
+import { verwaltungRepository } from "./repository.js"; import { lesefehlerMelden, lesestandMelden } from "./leseFehlerUrteil.js";   // VW-17
 import { urlaubFreigabenLesen, freigabenSicht } from "./urlaubFreigabenLesen.js"; import { personalLeseAn, personalLeseOptionen } from "./personalLeseReprise1122.js";
 
 const LEER = {
@@ -25,7 +25,7 @@ export function useVerwaltung() {
     queryKey: ["verwaltung", "uebersicht"],
     queryFn: () => verwaltungRepository.uebersicht(),
   });
-  const daten = q.data || LEER; lesefehlerMelden(q.isError);   // VW-17 : la lecture TOMBÉE ne se confond plus avec « aucune pièce » — `maPlanbar` la lit (leseFehlerUrteil.js, interrupteur AUS)
+  const daten = q.data || LEER; lesefehlerMelden(q.isError); lesestandMelden(q.data !== undefined ? null : q.isError ? "fehler" : "laedt");   // VW-17 : la lecture TOMBÉE ne se confond plus avec « aucune pièce » — `maPlanbar` la lit (leseFehlerUrteil.js, interrupteur AUS)
   // LAUF 4 · tour 5 (M1) : les urlaubFreigaben se lisent AVEC leur état de lecture
   // (un `{}` tombé n'est pas un `{}` lu) — même clé de cache « verwaltung », donc
   // le même `refresh`.

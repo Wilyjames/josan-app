@@ -4,9 +4,11 @@
 //  D'abord ce que l'app tient déjà (aucune lecture), puis les cas calculés dès qu'ils sont là (kern/faelle.js, comme useListe).
 // ============================================================
 import { listeAusApp } from '../../zwillingNeu/kern/teile.js'
-import { berechnetNeu } from '../../zwillingNeu/kern/faelle.js'
+import { berechnetNeu, gemerkt } from '../../zwillingNeu/kern/faelle.js'
+import { werVon } from '../../zwillingNeu/kern/konto.js'
 import { abgleichStand, zustandAbonnieren } from '../../zwillingZustand/zustand.js'
 
+const KERN = ['Abgleich mit dem Wochenplan', 'Berechnete Fälle der Woche', 'Laufende Abläufe', 'Aufgaben']
 export const WARTEN_MS = 45000, ZEIGEN = 6
 const L = (x) => (Array.isArray(x) ? x : []), Z = (n, e, v) => `${n.toLocaleString('de-DE')} ${n === 1 ? e : v}`, punkt = (t) => String(t).trim().replace(/[.\s]+$/, '') + '.'
 const zeile = (e) => [[e.wo, e.wann].filter(Boolean).join(' · '), e.bis ? `Bis: ${e.bis}` : '', e.warumDu, e.folge].filter(Boolean).map((t, i) => (i < 2 ? t : punkt(t))).join('\n')
@@ -15,8 +17,8 @@ const zeile = (e) => [[e.wo, e.wann].filter(Boolean).join(' · '), e.bis ? `Bis:
 export function liegtForm(l) {
   // le nombre est celui de la Lage (le bouton y mène) ; « von dir » : ce que ce profil porte (meins), le reste, il le voit seulement
   const n = l.eintraege.length, fremd = l.eintraege.filter((e) => e.meins === false).length, wessen = !fremd ? (n === 1 ? 'von dir' : 'alle von dir') : fremd === n ? 'keine von dir, du siehst sie nur' : `${n - fremd} von dir, ${fremd} bei anderen im Betrieb`, dringend = l.eintraege.filter((e) => e.dringend).length, vorn = L(l.vorn).length ? l.vorn : l.eintraege.slice(0, ZEIGEN), lohn = (l.zahlen || {}).lohn, rest = n - vorn.length
-  const nochAb = L(l.nichtGelesen).includes('Abgleich mit dem Wochenplan')   // ce poste a mesuré plus que la file n'en montre : un nombre provisoire se dit provisoire
-  const kopf = n ? `${nochAb ? 'Noch nicht alles gelesen. Bisher in deiner Lage:' : 'In deiner Lage:'} ${Z(n, 'Sache', 'Sachen')}, ${wessen}${dringend ? `, ${dringend} dringend` : ''}.` : (l.zahlen || {}).offen == null ? 'Was bei dir liegt, ist gerade nicht gelesen.' : 'Bei dir liegt gerade nichts.', wege = new Set()
+  const nochAb = L(l.laedt).length > 0 || L(l.nichtGelesen).some((x) => KERN.includes(x))   // une source entière manque ou arrive, ou ce poste a mesuré plus que la file n'en montre : un nombre provisoire se dit provisoire
+  const kopf = n ? `${nochAb ? 'Noch nicht alles gelesen. Bisher in deiner Lage:' : 'In deiner Lage:'} ${Z(n, 'Sache', 'Sachen')}, ${wessen}${dringend ? `, ${dringend} dringend` : ''}.` : (l.zahlen || {}).offen == null ? 'Was bei dir liegt, ist gerade nicht gelesen.' : nochAb ? 'Noch nicht alles gelesen. Bisher liegt nichts bei dir.' : 'Bei dir liegt gerade nichts.', wege = new Set()
   return { sprache: 'de', art: 'antwort', saetze: [
     { text: kopf, kopf: true }, ...vorn.map((e) => ({ text: '', block: 'zwilling_liegt', karte: { name: e.was, pastille: e.dringend ? 'dringend' : '', zeile: zeile(e) } })),
     ...[l.hinweis, rest > 0 ? `${Z(rest, 'weitere Sache steht', 'weitere Sachen stehen')} in deiner Liste.` : '', lohn ? `Dazu ${Z(lohn, 'Punkt', 'Punkte')} aus dem Lohn. Dazu sagt Josan hier nichts.` : '', L(l.andere).length ? `Eilig bei anderen: ${l.andere.length}. Zuerst: ${punkt(l.andere[0].was)}` : '', L(l.vertagt).length ? `Auf später gelegt: ${l.vertagt.length}.` : '',
@@ -28,13 +30,16 @@ export function liegtForm(l) {
 export const nurLesen = (p) => ({ ...p, ablage: p.ablage && { holen: p.ablage.holen, ablegen: async () => {} } })
 const PORTEN = async (profil) => (await import('../../zwillingNeu/kern/anschluss.js')).berechnetPorten(profil)
 const NOCH = { BERECHNET: { gelesen: null, frisch: false, rechnet: true } }
+const mit = (b) => (b ? { ...(b.FAELLE ? { FAELLE: b.FAELLE } : {}), ...(b.DRAN ? { DRAN: b.DRAN } : {}), BERECHNET: { gelesen: b.gelesen, frisch: b.frisch, rechnet: b.rechnet } } : NOCH)
 /** « Was brennt heute? », la première seconde : la liste que l'app tient déjà, et la phrase qui dit que la suite arrive (kopf.js). Aucune lecture. */
-export const liegtSofort = (profil, liste = listeAusApp) => { const f = liegtForm(liste(profil, { dazu: NOCH })); return { ...f, saetze: [...f.saetze, { text: 'Das ist deine Liste. Die Fälle im Betrieb werden noch gelesen, das dauert ein paar Sekunden.', grenze: true }] } }
+export const liegtSofort = (profil, liste = listeAusApp) => { const f = liegtForm(liste(profil, { dazu: mit(gemerkt(werVon(profil))) })); return { ...f, saetze: [...f.saetze, { text: 'Das ist deine Liste. Die Fälle im Betrieb werden noch gelesen, das dauert ein paar Sekunden.', grenze: true }] } }
 export async function liegtAntwort(profil, { zeig = () => {}, porten = PORTEN, liste = listeAusApp, wartenMs = WARTEN_MS } = {}) {
-  const aus = (b) => liegtForm(liste(profil, { dazu: b ? { ...(b.FAELLE ? { FAELLE: b.FAELLE } : {}), ...(b.DRAN ? { DRAN: b.DRAN } : {}), BERECHNET: { gelesen: b.gelesen, frisch: b.frisch, rechnet: b.rechnet } } : NOCH }))
-  zeig(aus(null)); let B = null, uhr = null, ab = null
+  // une nouvelle question relit : jusqu'au nouveau résultat, le dernier entier de cette session reste (C4-ABNAHME-2 : 29 → 24 → 29)
+  const alt = gemerkt(werVon(profil))
+  const aus = (b) => liegtForm(liste(profil, { dazu: mit(b) }))
+  zeig(aus(alt)); let B = null, uhr = null, ab = null
   try {
     B = berechnetNeu(nurLesen(await porten(profil)))
     return aus(await new Promise((gib) => { const sieh = () => { const s = B.stand(); if ((s.frisch || !s.rechnet) && abgleichStand() !== 'laeuft') return gib(s); if (s.gelesen != null) zeig(aus(s)) }; uhr = setTimeout(() => gib({ ...B.stand(), rechnet: false }), wartenMs); B.abonnieren(sieh); ab = zustandAbonnieren(sieh); sieh() }))
-  } catch { return aus({ FAELLE: null, DRAN: null, gelesen: null, frisch: false, rechnet: false }) } finally { clearTimeout(uhr); if (ab) ab(); if (B) B.halt() }
+  } catch { return aus({ FAELLE: null, DRAN: null, gelesen: null, ...alt, frisch: false, rechnet: false }) } finally { clearTimeout(uhr); if (ab) ab(); if (B) B.halt() }
 }
