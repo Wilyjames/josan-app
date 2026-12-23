@@ -107,6 +107,7 @@ export const LESER = {
   // ---- scripts --------------------------------------------------------------------------------------------
   "scripts/rechte/zurueck-auf-27-10.mjs": [1, "nennt", "liste"],
   "scripts/v10/balayage/excel-import-zuruecknehmen.mjs": [3, "nom", "SIDECAR_MAP_KEYS : retire « <tag>_… » ET « <tag>#… » (L1 30.11, l.229) : la clé « # » part avec la semaine retirée, plus orpheline (hier : limite signalée) ; ne lit pas la valeur — M9, fusion b6bis-l1-garde"],
+  "scripts/srv2-schnell/messen17.mjs": [1, "nennt", "23.12. (SRV2) : Zeitmessung in der erfundenen Welt ; nennt den Schlüssel in einer Liste, gibt den Wert weder aus noch weiter"],
   "scripts/v10/balayage/reset-september.mjs": [2, "nom", "par le nom (minuscules)"],
   "scripts/v10/balayage/staging-sol.mjs": [1, "nennt", "liste"],
   "scripts/v10/balayage/zeugen-wiederherstellen.mjs": [5, "nom", "tranche par clé de NOM (marker) : « # » ignorée"],
