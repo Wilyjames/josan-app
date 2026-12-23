@@ -1,5 +1,15 @@
 # Z1-MEIN · Mein digitaler Zwilling
 
+**PRÊT POUR LA RÉUNION · Qui décide (reste de C2-ROLLEN16)** · `c4/z1-entscheidet-1223` @ be45ecbff46bdaf95ec3b7615cdeaa170dcc9093 · 23.12 · contient `c4/app-gesamt-1223`, `c4/h98-mein-1223` et la version premium (eb0af02c74c). Aucune migration, aucune clé nouvelle.
+
+- « Mein digitaler Zwilling » lit `darf_entscheiden` et `entscheidet` (migration 20261223662000). Qui ne décide pas lit « Das entscheidet: … », sans bouton, et l'ordre passe chez « Noch offen bei anderen im Büro ».
+- Groupe mêlé : « Alle verwerfen » ouvre d'abord la liste, dit « Davon entscheidest du 3 Vorschläge. Die anderen bleiben, wie sie sind. » et n'envoie que ceux-là.
+- Champs absents (`zwilling:ja_nur_zustaendige_1223` éteinte, ou migration pas posée) : comme hier.
+- Joué dans l'app montée, 360 px, réunie avec `c2/rattrapage-1223`, données inventées : Statistik (clé éteinte, puis allumée), Fuhrpark, son remplaçant Material, Geschäftsführung. Trois ordres rejetés, les deux des autres intacts en base. Console propre. Image : `compte4/captures/zwilling-1223/Z1-wer-entscheidet.jpg` (hier, clé allumée, question).
+- **Trou au serveur, pour COORD2 avant d'allumer la clé** : `zwilling_auftrag_unklar_klaeren` (20261223211000) écrit l'état sans passer par `vernetzung_auftrag_schritt`. « Noch einmal ausführen » n'y est donc pas gardé par 662000 (lu dans le SQL, pas essayé). L'écran cache les deux boutons ; le serveur accepterait encore l'appel.
+
+**PRÊT · Trois corrections h98** · `c4/h98-mein-1223` @ 1d76f9f07eba : « Eilig bei anderen » avant « Das siehst du mit », aucun code de fonction dans les phrases, le bouton « Alle ansehen » compte les cartes. Réunion avec la version premium, conflit résolu : `c4/z1-info-1223` @ eb0af02c74c.
+
 **PRÊT POUR LA RÉUNION · Droits du Planspiel** · `c4/z1-rechte-1223` @ 3500d32d183 · 23.12 · clé `planspiel:rechte_1223` seulement (éteinte : comme hier), aucune migration nouvelle.
 
 COORD2 porte déjà les gestes, le catalogue et l'envoi des droits à la page (`c2/rattrapage-1223`). Je lui ai laissé ces fichiers. Ici : Steuerpult, moteur du Netz, Stopp, onglet « Einstellen », Regelkreis, « Was wäre wenn », lectures ouvertes au bureau.
