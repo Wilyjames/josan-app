@@ -147,7 +147,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   const monat = hz.find((h) => h && h.id === "monat") || null;
   const nw = monat && monat.nachweise;
   const ablauf = nw && nw.gelesen ? (nw.liste || []).map((dd) => ({ name: dd.stueck && dd.stueck.name, bis: dd.stueck && dd.stueck.gueltigBis,
-    schichtTage: (dd.schichten || []).map((x) => x && x.datum).filter(Boolean) })) : undefined;
+    schichtTage: (dd.schichten || []).map((x) => x && x.datum).filter(Boolean), sperrt: !!dd.stueck && dd.stueck.quelle === "maDokument" })) : undefined;   // `sperrt` : la porte du plan ferme (vorschauAblauf) ; un Schein libre ne ferme rien
   // Le permis qui expire alors qu'il ne conduit pas : une pièce comme les autres.
   if (Array.isArray(ablauf) && fuehrerschein && fuehrerschein.status === "laeuft_ab" && !(schicht && schicht.duFaehrst) && fsRoh && fsRoh.gueltigBis)
     ablauf.push({ name: "Führerschein", bis: fsRoh.gueltigBis, schichtTage: [] });

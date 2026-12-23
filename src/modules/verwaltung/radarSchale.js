@@ -15,6 +15,7 @@
 import { brauchtQuelle } from "../../lib/entscheidungen.js";
 import { nichtPlanbar } from "./logic.js";
 import { ablaufVorschau, vorschauQuelle } from "../../lib/vorschauAblauf.js";
+import { mitNachweisErinnerungen } from "../datencenter/deckungLage.js";
 
 export function radarQuellenFuerSchale({ drole, verwaltung, stammdaten, weeks, qualis, jetzt = new Date() } = {}) {
   const aus = {};
@@ -25,7 +26,7 @@ export function radarQuellenFuerSchale({ drole, verwaltung, stammdaten, weeks, q
   if (brauchtQuelle(drole, ["nachweisLaeuftAb"]) && Array.isArray(qualis)) {
     const q = vorschauQuelle(ablaufVorschau({ weeks: Array.isArray(weeks) ? weeks : null, sd: stammdaten,
       maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen, qualis, jetzt }));
-    if (q !== undefined) aus.nachweisLaeuftAb = q;
+    if (q !== undefined) aus.nachweisLaeuftAb = mitNachweisErinnerungen(q, { verwaltung: vw, stammdaten, weeks, jetzt });
   }
   return aus;
 }

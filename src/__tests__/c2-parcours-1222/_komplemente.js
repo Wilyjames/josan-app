@@ -228,6 +228,11 @@ const A6_ERST = Object.freeze([
   Object.freeze(["l=\"Wocheneinsätze mit Erlös\"", "l=\"mit Erlös\""]),
   Object.freeze(["l=\"Wocheneinsätze noch ohne Erlös\"", "l=\"noch ohne Erlös\""]),
 ]);
+/** C2-SPERRE (23.12.2026), sans clé, prouvé par c2-sperre-1223 : hors App.jsx (App.jsx : SPERRE_APP), [aujourd'hui, avant]. */
+export const SPERRE_1223 = Object.freeze({
+  "src/modules/zwillingRegler/verhalten/AppZwilling.jsx": Object.freeze([Object.freeze([" maFunktionen: (vw && vw.maFunktionen) || null,", ""])]),
+  "src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx": Object.freeze([Object.freeze([" maFunktionen: (vw && vw.maFunktionen) || null,", ""])]),
+});
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle, { p7 = true } = {}) {
   let s = vorAutomatik(pfad, quelle);
@@ -245,6 +250,11 @@ export function vorParcours(pfad, quelle, { p7 = true } = {}) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);
+  }
+  for (const [neu, alt] of SPERRE_1223[pfad] || []) {
+    const n = s.split(neu).length - 1;
+    if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément C2-SPERRE trouvé ${n} fois : ${neu.slice(0, 80)}`);
+    s = s.replace(neu, () => alt);
   }
   return s;
 }

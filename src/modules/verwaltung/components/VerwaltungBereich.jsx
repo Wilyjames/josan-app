@@ -507,7 +507,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
 
       {/* --- Dokumenttypen : registre par fonction (Scheine requis) --- */}
       <DokumentTypen vw={vw} toast={toast} einstellungen={einstellungen}
-        akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /> <PlansperreJeFunktion vw={vw} mitarbeiter={mitarbeiter} toast={toast} einstellungen={einstellungen} akteur={akteur} />{/* HOTFIX PLANSPERRE 11.11.2026 : le réglage de la Sperre Funktion par Funktion */}
+        akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /> <PlansperreJeFunktion vw={vw} mitarbeiter={mitarbeiter} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} />{/* HOTFIX PLANSPERRE 11.11.2026 : le réglage de la Sperre Funktion par Funktion */}
 
       {/* --- n°70 : l'UNTERLAGENKASTEN du Mitarbeiter choisi — tout est
            rangé, documenté, avec l'Ablaufdatum. --- */}

@@ -377,7 +377,7 @@ export function freiGeworden({ week = null, ctxFuer = null, gewichte = null, max
         //
         //  Les deux cotés se comparent désormais sur la MÊME forme.
         // ------------------------------------------------------------
-        const hinten = new Set((((bf.nachgereiht && bf.nachgereiht.namen) || []))
+        const hinten = new Set(((bf.ohneFunktion || []))
           .map((n) => clean(n).toLowerCase()).filter(Boolean));
         const ok = (bf.kandidaten || []).some((n) => clean(n).toLowerCase() === key) && !hinten.has(key);
         if (ok) vorschlaege.push(p);

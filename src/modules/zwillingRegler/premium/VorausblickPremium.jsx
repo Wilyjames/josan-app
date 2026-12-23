@@ -76,7 +76,7 @@ export default function VorausblickPremium({ d }) {
                     {sicht.map((x, i) => (
                       <ZpZeile key={x.id} erst={i === 0} data-ablauf={x.id} titel={x.stueck || tt("Nachweis")}
                         meta={x.gueltigBis ? `${tt("gültig bis")} ${kurzTag(x.gueltigBis)}` : ""}
-                        rechts={<ZpStatus stand={i === 0 ? "gefahr" : "warn"}>{x.schichten} {tt(x.schichten === 1 ? "Schicht" : "Schichten")}{x.ersteTag ? ` · ${tt("ab")} ${kurzTag(x.ersteTag)}` : ""}</ZpStatus>} />
+                        rechts={<ZpStatus stand={i === 0 && x.sperrt !== false ? "gefahr" : "warn"}>{x.schichten} {tt(x.schichten === 1 ? "Schicht" : "Schichten")}{x.ersteTag ? ` · ${tt("ab")} ${kurzTag(x.ersteTag)}` : ""}</ZpStatus>} />
                     ))}
                   </ZpListe>
                   {treffer.length > ZEIGEN ? <ZpAktion art="sek" breit onClick={() => setAlle(!alle)}>{tt(alle ? "Weniger zeigen" : `Alle ${treffer.length} zeigen`)}</ZpAktion> : null}
