@@ -1,16 +1,18 @@
 // Les coûts du moteur, en direct (script d'origine : bauer/welt-bauen.py, km, tarif, vertrag, huellen). Livre KOSTENWELT ; le Bauer `kern` y change
 // seulement les identifiants. Le calcul est dans ../kosten/kostenWelt.js. Lecture seule. Une lecture tombée est nommée dans `fehlt`, son montant reste null.
 import * as W from '../kosten/kostenWelt.js'
+import { torLaden } from './woche.js'
 
 export const teil = {
   name: 'kosten', braucht: [], liefert: ['KOSTENWELT'],
   tabellen: ['app_state', 'kv_zeilen', 'app_config', 'mitarbeiter', 'kraftstoff_kv_eintraege', 'fuhrpark_kv_eintraege', 'fahrzeuge', 'planung_kv_eintraege', 'unterkunft_kv_eintraege', 'unterkunft_entscheidungen', 'unterkunft_kandidaten',
-    'statistik_kv_eintraege', 'rechnung_kv_eintraege', 'rest_kv_eintraege', 'kraftstoff_wochen', 'ist_zeiten', 'lohnkosten_kv_perioden', 'bestaetigung_kv_eintraege', 'plan_wochen', 'schichten', 'schicht_zeilen'],
+    'statistik_kv_eintraege', 'rechnung_kv_eintraege', 'rest_kv_eintraege', 'kraftstoff_wochen', 'ist_zeiten', 'lohnkosten_kv_perioden', 'bestaetigung_kv_eintraege', 'schicht_bestaetigungen', 'plan_wochen', 'schichten', 'schicht_zeilen'],
   // les clés qu'il lit vraiment, relevées sur le monde inventé (gleich.mjs) et dans le code : une autre clé tombée ne le touche pas.
   // `state:lohnkosten` (somme par Baustelle) manque ici exprès : la garde de la paie (rechte.test.js) ne l'admet pas encore partout ; à décider par ses propriétaires
-  // `state:conf2` : sans les Zusagen, les coûts de Kraftstoff d'un chantier disparaissaient de `vertrag` sans un mot (r1-schnitt.mjs)
-  schluessel: ['app:stammdaten', 'plan:*', 'state:conf2', 'state:fuhrpark', 'state:unterkunft_entscheidung_regeln', 'state:distanzmatrix', 'state:nachtraege', 'state:kundenkataloge', 'state:statistik_entscheidungen', 'state:statistik_wirtschaftregeln', 'state:unterkunft_entscheidungen', 'state:projekte', 'state:fuelreq', 'state:rechnreg', 'state:rechnungzuordnung', 'state:verwaltung', 'state:material', 'state:finanzen', 'state:erloeszuordnung', 'state:statistik', 'state:tankbelegzuordnung', 'state:unterkunft', 'state:unterkunft_zuordnungen', 'state:unterkunft_vertraege', 'state:unterkunft_zahlungen', 'state:ist', 'state:fuelwk', 'state:personalakte'],
+  // les Zusagen (`state:conf`, `state:conf2`, `state:wa`) : les heures d'un chantier, donc sa part de Kraftstoff et d'Umlage, comptent d'après elles
+  schluessel: ['app:stammdaten', 'plan:*', 'state:conf', 'state:conf2', 'state:wa', 'state:fuhrpark', 'state:unterkunft_entscheidung_regeln', 'state:distanzmatrix', 'state:nachtraege', 'state:kundenkataloge', 'state:statistik_entscheidungen', 'state:statistik_wirtschaftregeln', 'state:unterkunft_entscheidungen', 'state:projekte', 'state:fuelreq', 'state:rechnreg', 'state:rechnungzuordnung', 'state:verwaltung', 'state:material', 'state:finanzen', 'state:erloeszuordnung', 'state:statistik', 'state:tankbelegzuordnung', 'state:unterkunft', 'state:unterkunft_zuordnungen', 'state:unterkunft_vertraege', 'state:unterkunft_zahlungen', 'state:ist', 'state:fuelwk', 'state:personalakte'],
   async rechne(K) {
+    await torLaden(K)   // la porte des Zusagen, partagée par le passage : sans elle le montant changeait selon que `quellen` était passé avant ou après ; non lue → erreur
     const [{ schluesselLesen, oder }, E, UR, UE, TG, ES, ER, BA, FR, KL, PL, WG, WL] = await Promise.all([
       import('../../../statistik/baustellenKosten1222.js'), import('../../../unterkunft/entscheidung.js'), import('../../../unterkunft/repository.js'), import('../../../unterkunft/erfahrung.js'), import('../../../unterkunft/tankgeld.js'),
       import('../../../einsatzsteuerung/logic.js'), import('../../../einsatzsteuerung/repository.js'), import('../../../../lib/baustellen-adresse.js'), import('../../../kraftstoff/fuelreqRein.js'), import('../../../kraftstoff/logic.js'),
