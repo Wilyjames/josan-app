@@ -8,7 +8,6 @@ import { LEITUNG } from '../rechte.js'
 import { trifft } from '../lauf.js'
 import { direktAn } from '../schalterDirekt.js'
 import { torLaden, kurzSpur } from './woche.js'
-import { direktAn } from '../schalterDirekt.js'
 const kv = (...k) => k.map((x) => 'app_state#' + (/^(app|plan):/.test(x) ? x : 'state:' + x))
 const ABWESEND = kv('antraege'), VERTRETUNG = ['zwilling_profil_traeger', 'zwilling_vertretung', 'tagesbericht_fenster', 'tagesbericht_tage', ...ABWESEND]
 const FUNKTIONEN = ['tagesbericht_ablaeufe', 'tagesbericht_funktionen', 'tagesbericht_funktion_abteilungen', 'tagesbericht_zuordnungen', 'tagesbericht_absagen']

@@ -7,7 +7,7 @@ import { merkVon } from '../hilfe/innenLauf.js'
 
 const SCHLUESSEL = ['app:stammdaten', 'plan:*', 'state:conf', 'state:conf2', 'state:wa', 'state:fuhrpark', 'state:unterkunft_entscheidung_regeln', 'state:distanzmatrix', 'state:nachtraege', 'state:kundenkataloge', 'state:statistik_entscheidungen', 'state:statistik_wirtschaftregeln', 'state:unterkunft_entscheidungen', 'state:projekte', 'state:fuelreq', 'state:rechnreg', 'state:rechnungzuordnung', 'state:verwaltung', 'state:material', 'state:finanzen', 'state:erloeszuordnung', 'state:statistik', 'state:tankbelegzuordnung', 'state:unterkunft', 'state:unterkunft_zuordnungen', 'state:unterkunft_vertraege', 'state:unterkunft_zahlungen', 'state:ist', 'state:fuelwk', 'state:personalakte']
 export const teil = {
-  name: 'kosten', braucht: [], liefert: ['KOSTENWELT'],
+  name: 'kosten', braucht: [], gern: ['Q'], liefert: ['KOSTENWELT'],   // `quellen` pose la Durchführung et la porte des confirmations (lib/woche.js) : calculés avant lui, les coûts sont faux
   tabellen: [...magasin(SCHLUESSEL), 'app_config', 'mitarbeiter', 'kraftstoff_kv_eintraege', 'fuhrpark_kv_eintraege', 'fahrzeuge', 'planung_kv_eintraege', 'unterkunft_kv_eintraege', 'unterkunft_entscheidungen', 'unterkunft_kandidaten',
     'statistik_kv_eintraege', 'rechnung_kv_eintraege', 'rest_kv_eintraege', 'kraftstoff_wochen', 'ist_zeiten', 'lohnkosten_kv_perioden', 'bestaetigung_kv_eintraege', 'schicht_bestaetigungen', 'plan_wochen', 'schichten', 'schicht_zeilen'],
   // les clés qu'il lit vraiment, relevées sur le monde inventé (gleich.mjs) et dans le code : une autre clé tombée ne le touche pas.
