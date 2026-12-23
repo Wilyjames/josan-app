@@ -10,15 +10,15 @@ Branche `c4/app-srv-schnell-1223`. Mesures sur PostgreSQL 17.6 local, monde inve
 | 4 | `zwilling_fakten_melden` écrit fait par fait | 623000 | 150 faits : 264 → 30 | FAIT |
 | 5 | Journal et profils du Zwilling refont leur plan | 624000 | Journal, 1 000 lignes : 120 → 14 | FAIT |
 | 6 | `plan_wochen_lesen` | Rien à gagner dans le calcul (7 à 25 ms) ; l'attente baisse avec 1 à 5 | sous charge, 95 % : 514 → 280 | FAIT |
-| 7 | `netz_zwilling_verlauf` : chaque verdict gardé dans un réglage à lui, reparcouru à chaque sortie de fonction | 625000 : 256 cases. Le verdict (paie) n'est pas touché | 987 → 662 | FAIT, bancs voisins en cours ; encore lent |
-| 8 | `netz_automatik_heute` refait le plan de petites fonctions 1 100 fois | 626000 | 151 → 87 | FAIT, bancs voisins en cours |
+| 7 | `netz_zwilling_verlauf` : chaque verdict gardé dans un réglage à lui, reparcouru à chaque sortie de fonction | 625000 : 256 cases. Le verdict (paie) n'est pas touché | 987 → 662 | FAIT ; encore lent |
+| 8 | `netz_automatik_heute` refait le plan de petites fonctions 1 100 fois | 626000 | 151 → 87 | FAIT |
 | 9 | `kv_zeilen_lesen` pour les documents | Part de 622000 faite | 202 → 119 | MANQUE |
 | 10 | `zwilling_autonomie_lesen` | | 75 → 73 | MANQUE |
 | 11 | `kv_tabellen_lesen` pour un Mitarbeiter | | environ 75 | MANQUE |
 | 12 | `netz_eskalation_lesen`, `zwilling_regler_lesen` | Part de 1 et 2 faite | 81 → 62 et 62 → 43 | MANQUE |
-| 13 | 95 % sous 300 ms pour tous les appels sous charge | | 2 188 → 551 | MANQUE |
-| 14 | `netz_dossier_profil_lesen` calcule chaque dossier deux fois | 628000 | 265 dossiers inventés : 1 407 → 347 | FAIT, bancs voisins en cours |
+| 13 | 95 % sous 300 ms pour tous les appels sous charge | | 1 987 → 619 (dernier essai) | MANQUE |
+| 14 | `netz_dossier_profil_lesen` calcule chaque dossier deux fois | 628000 | 265 dossiers inventés : 1 407 → 347 | FAIT |
 | 15 | `tagesbericht_netz_ereignisse_plan` : 15 000 appels de petites fonctions | Essayé (138 → 80), abandonné : il retirait le `search_path` vide que des bancs exigent | 138 | MANQUE |
-| 16 | `planspiel_fassung_platz` relit les rôles à chaque ligne des droits (trouvé par Z5-SERVER) | 629000 | 330 → 2,5 | FAIT, bancs voisins en cours |
+| 16 | `planspiel_fassung_platz` relit les rôles à chaque ligne des droits (trouvé par Z5-SERVER) | 629000 | 330 → 2,5 | FAIT |
 
 **Vérifié, pas un défaut :** au banc, un Mitarbeiter recevait `state:dokumente` en entier. Cela vient du monde inventé, où les portes (`app_state_c15_schalter`) sont ouvertes. Portes fermées : aucun document. La lecture pour COORD2 demande maintenant l'état des portes en production.
