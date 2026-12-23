@@ -112,7 +112,7 @@ export function schichtPhase(s, jetzt = new Date()) {
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 /** La semaine du LUNDI AU DIMANCHE (maquette v22), ses Schichten jour par jour. */
 export function wocheMoSo(data, name, jetzt = new Date(), maId = "") {
-  const berlin = zeitBerlinMaAn(); if (berlin) jetzt = berlinLokalMittag(jetzt) || jetzt; const week = aktuelleWoche(data, jetzt);   // clé AN : la semaine lundi–dimanche de Berlin
+  const nun = jetzt; const berlin = zeitBerlinMaAn(); if (berlin) jetzt = berlinLokalMittag(jetzt) || jetzt; const week = aktuelleWoche(data, jetzt);   // clé AN : la semaine lundi–dimanche de Berlin
   const heute = isoDay(jetzt);
   const montag = (() => { const d = new Date(jetzt); d.setHours(12, 0, 0, 0); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd); return d; })();
   const eins = week && name ? weekEinsaetze(week).filter((e) => meineSchicht(e, name, maId) && schichtFindetStatt(e)) : [];
@@ -124,7 +124,7 @@ export function wocheMoSo(data, name, jetzt = new Date(), maId = "") {
     const iso = isoDay(d);
     const drin = week ? eins.filter((e) => { if (berlin) return schichtTagBerlin(week.monday, e.tag) === iso; const x = dayDate(week.monday, e.tag); return x && isoDay(x) === iso; }) : [];
     return { tag: iso, idx: i, kurz, nr: d.getDate(), heute: iso === heute, weekTag: week ? week.tag : null,
-      schichten: drin.map((e) => ({ block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "", ...(zaehltImKopf(e, week, jetzt) ? {} : { zaehlt: false }) })), ...(ohneId ? { ohneId: true } : {}) };
+      schichten: drin.map((e) => ({ block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "", ...(zaehltImKopf(e, week, nun) ? {} : { zaehlt: false }) })), ...(ohneId ? { ohneId: true } : {}) };
   });
 }
 

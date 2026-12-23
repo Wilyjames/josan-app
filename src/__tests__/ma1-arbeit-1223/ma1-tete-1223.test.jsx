@@ -5,6 +5,7 @@ import { letzteMitfahrerAntwort, mitfahrerZurueckId } from "../../modules/notifi
 import { wocheMoSo } from "../../modules/maHeute/logic.js";
 import { offeneAndereWochen } from "../../modules/maDesign2/plan/andereWochen.js";
 import { setBestaetigungsTor } from "../../lib/woche.js";
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { ZEIT_BERLIN_MA } from "../../lib/zeitBerlinMa1218.js";
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const leer = () => Array.from({ length: 7 }, () => ({}));
 const woche = (tag, monday, tage) => ({ tag, monday, blocks: [{ titles: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? "Baustelle Nord" : "")),
@@ -32,6 +33,11 @@ describe("Heute et Plan comptent la semaine pareil", () => {
       const t = wocheMoSo({ weeks: [woche("21.12-27.12.26", "2026-12-21T00:00:00.000Z", [1, 3])], stammdaten: { mitarbeiter: [{ id: "a", name: "Anna Probe" }] } }, "Anna Probe", new Date(2026, 11, 23, 8, 0), "a").flatMap((x) => x.schichten);
       expect(t).toHaveLength(2); expect(t.filter((x) => x.zaehlt !== false)).toHaveLength(1);
     } finally { setBestaetigungsTor(null); }
+  });
+  it("le même jour, après la fin : elle ne compte plus — l'heure vraie, pas midi (clé Berlin AN)", () => {
+    setBestaetigungsTor({ conf: {}, conf2: {}, ab: "2026-08-04" }); schalterLeserSetzen(() => ({ [ZEIT_BERLIN_MA]: "an" }));
+    const n = (iso) => wocheMoSo({ weeks: [woche("21.12-27.12.26", "2026-12-21T00:00:00.000Z", [2, 3])], stammdaten: { mitarbeiter: [{ id: "a", name: "Anna Probe" }] } }, "Anna Probe", new Date(iso), "a").flatMap((x) => x.schichten).filter((x) => x.zaehlt !== false).length;
+    try { expect(n("2026-12-23T10:00:00+01:00")).toBe(2); expect(n("2026-12-23T17:00:00+01:00")).toBe(1); } finally { setBestaetigungsTor(null); schalterLeserSetzen(null); }
   });
 });
 
