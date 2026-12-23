@@ -65,6 +65,7 @@ export function GesteBlatt({ wahl, onStand, onZu, porten: gegeben = null }) {
   useEffect(() => { if (!wartet) return undefined; const t = setTimeout(() => { setDa(null); setNr((n) => n + 1); }, 1000); return () => clearTimeout(t); }, [wartet, nr]);
   const neu = () => { setDa(null); setNr((n) => n + 1); };
   // pendant l'exécution, Escape ne ferme pas : le résultat et son « Rückgängig » seraient perdus
+  // `accordAn` : tout est relu juste avant le Ja et avant « Rückgängig », sans dépendre de planspiel:ville_fristen_1222 (sinon un retour se dit fait alors qu'un collègue a changé la place)
   const laeuft = () => !!ref.current && !!ref.current.querySelector('.frage-bg,[data-hand]:not([data-hand="liest"])[aria-busy="true"]');
   const abbrechen = (e) => { e.preventDefault(); if (!laeuft()) onZu(); };
   const zuGeste = () => { if (!laeuft()) onZu(); };
@@ -82,7 +83,7 @@ export function GesteBlatt({ wahl, onStand, onZu, porten: gegeben = null }) {
             : da.nichtGelesen ? <Fehler titel={da.nichtGelesen}><Gesten><Knopf onClick={neu}>Neu lesen</Knopf></Gesten></Fehler>
               : <>
                 <Offen punkte={da.punkte} haelt={da.haelt} stand={uhr(wahl.stand)} />
-                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet />
+                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet accordAn />
                   : <p className="hd-satz" role="status">{da.selbst.length ? "Hier kann die App nichts von allein machen." : "Alles ist schon so eingetragen. Es gibt nichts zu tun."}</p>}
                 {da.selbst.length ? <Selbst liste={da.selbst} porten={porten} /> : null}
               </>}
