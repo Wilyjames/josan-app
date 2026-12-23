@@ -15,7 +15,7 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 | 5 · `17bdfb7e411` | Contrôle chaque heure, une cloche par jour à la Geschäftsführung, carte « Warum geht es nicht weiter? » ; retrait automatique des doublons et des faits disparus, avec la raison | `20261223142000` | `zwilling:warum_stau_1223`, `zwilling:selbst_aufraeumen_1223` |
 | 6 · `045d486da53` | 14 jours sans réponse : « abgelaufen », revient après 7 jours si le fait existe encore ; vieilles cloches d'information du bureau retirées ; fonction qui ferme les anciens dossiers | `20261223143000` | `zwilling:selbst_aufraeumen_1223`, `zwilling:meldungen_ablegen_1223` |
 | 7 · `ca641727a27` | La règle du lot 1 aux deux autres endroits (intérieur Signale, file dérivée) | – | aucune, défaut certain |
-| 8 · (commit suivant la fiche) | Le passage de l'heure reste court : 400 cloches de comptes désactivés et 1 000 vieilles informations au plus | `20261223143100` | aucune de plus |
+| 8 · `dc32ee4c4c7` | Le passage de l'heure reste court : 400 cloches de comptes désactivés et 1 000 vieilles informations au plus | `20261223143100` | aucune de plus |
 
 - Anciens dossiers : la migration ne ferme rien. Le geste est dans `docs/plan-1217/compte2/besoins/blockaden-1223-ALTE-DOSSIERS.sql` : d'abord compter, puis fermer. Le retour est écrit.
 - Montée après 7 jours : c'est la cloche du jour (lot 5), qui compte les Vorschläge de plus de 7 jours chez la Geschäftsführung.
