@@ -130,8 +130,8 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 | 10 | (fait : C2-SIM-FREI, tests 33-handy, 34-fahrt, 37-vorlieben ; app 65deb3c9173 ; pas encore vu dans la vraie app) Préférences du bureau, vue du téléphone du Mitarbeiter, trajets communs encore bons ? | A3 L12, L15 |
 | 11 | (calcul : C2-ANTWORTEN, affichage : C2-UEBERBLICK ; joué pour 7 profils par C2-PROFILE13 : cinq d'entre eux lisent 45 Std. offen au lieu de 202,5, voir `prets/C2-PROFILE13.md` ; l'exercice sur un chantier d'essai, AU 11.6, reste à PERSONNE) Les indicateurs de la tête de la ville : écart net, blocage principal, urgences uniques ; prévu contre réel ; exercice sur un chantier d'essai | AU 3.2 à 3.4, 9.3, 11.6 |
 | 12 | (fait sur la page : C2-SIM-FREI, `RECETTE-129-1223.md` : 64 oui, 42 en partie, 5 non ; 18 ne se jugent que dans la vraie app : reste à PERSONNE) Rejouer les 129 lignes sans verdict de la recette du 22.12. | A11 |
-| 13 | Mots techniques de la page, titres maladroits d'Abläufe | A9 |
-| 14 | « Entscheidung anlegen » invisible pour tous ; Abläufe pour les profils hors direction ; écrans V2 du Zwilling pas relus | B1.3, B1.5, B1.7 |
+| 13 | (fait : C2-EINSTELLEN, app e07480bd478 : 168 titres ; page : `prets/C2-EINSTELLEN-g13-seite.diff`, à appliquer et à jouer) Mots techniques de la page, titres maladroits d'Abläufe | A9 |
+| 14 | (pris : C2-EINSTELLEN) « Entscheidung anlegen » invisible pour tous ; Abläufe pour les profils hors direction ; écrans V2 du Zwilling pas relus | B1.3, B1.5, B1.7 |
 | 15 | Josan : phrases libres pas comprises, 8 profils incomplets, réponse sur la ville en 6 à 11 s | B2.2, B2.5, B2.13 |
 | 16 | Projekte : « 0 » au lieu de « nicht gemessen », cloche LV, bouton « als einen Nachtrag erfassen » (décidé oui) | B4.2, B4.3, B4.5 |
 | 17 | Lohn : une semaine entière avec de vrais clics ; trois questions pas tranchées | B5.4, B5.5 |
@@ -140,7 +140,7 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 | 20 | La page saute à 768 dans Aufgaben et Koordination ; Wochenplan à l'ordinateur | B12.7, B12.8 |
 | 21 | Vitesse mesurée en vraie production, sur un vrai téléphone ; essai sur un vrai iPhone | B16.4, E15 |
 | 22 | Page au téléphone : la carte retient peut-être le doigt et empêche de faire défiler ; tourner l'appareil sans perdre le sujet | 887, C3.3, B3.5 |
-| 23 | Tailles 320, 504, 768, 950, 951 et texte à 200 % ; parcours complet au clavier | 887, L1.2, C3.2 |
+| 23 | (tailles et zoom 200 % faits : C2-MOTOREN-VORNE, test-39 152/152 ; restent texte seul agrandi et test-30 clavier avec les données de l'app) Tailles 320, 504, 768, 950, 951 et texte à 200 % ; parcours complet au clavier | 887, L1.2, C3.2 |
 | 24 | (fait : C2-UEBERBLICK, `seite/haus-takt.js`, test-35 12/12 en 1440 et 390 ; pas encore vu dans la vraie app) Pause et vitesse : les mouvements dans les maisons continuent | 887, I4.2 |
 | 25 | Correction tardive : l'ancienne valeur est écrasée | 887, I3.1 |
 | 26 | Chaque maison à chacun des neuf instants ; cent événements d'un coup ; comparaison côte à côte avec la maquette du Chef | 887, L2.1, L2.2, L1.1 |

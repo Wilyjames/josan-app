@@ -11,6 +11,10 @@ _J=datetime.datetime.fromtimestamp(json.loads(r('echt/bau/zusatz-kern.json'))['j
 REIHE=[z.strip() for z in r('reihenfolge.txt').split('\n') if z.strip() and not z.startswith('#') and os.path.exists(D+z.strip())]
 KERNQ=[z.strip()[1:].strip() for z in r('reihenfolge.txt').split('\n') if z.startswith('!') and os.path.exists(D+z.strip()[1:].strip())]
 REIHE=[f for f in REIHE if not f.startswith('!')]
+# Die Seite baut sich unsichtbar auf, während die alte davor bedient wird: beide teilen sich einen Faden. Darum gibt der Aufbau ihn zwischen den großen Stücken frei (Klicks und Bilder gehen vor).
+# Nur VOR den Dateien, die beim Laden schon einen Zeitgeber stellen (dokumente.js, gesten.js …), und einmal ganz am Ende: die Reihenfolge des Aufbaus bleibt.
+ATME="let ATEM=performance.now();const atme=()=>performance.now()-ATEM<8?null:new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();ATEM=performance.now();r()};c.port2.postMessage(0)});"
+LUFT='\nawait atme();\n'; LUFTNACH={'wege.js','umlaute.js','echt.js','klar.js','stand.js','teile/a4-akteure.js','teile/b10-voraus.js','kosten.js','teile/c1-haus.js'}
 CSS=''.join(r(f[len(D):]) for f in sorted(glob.glob(D+'stil-*.css')) if not f.endswith('stil-neu.css'))
 ZUS={os.path.basename(f)[7:-5]:json.loads(open(f,encoding='utf-8').read()) for f in sorted(glob.glob(D+'echt/bau/zusatz-*.json'))}
 if 'vorab' in ZUS:
@@ -28,8 +32,8 @@ const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,
 for(let ende=0;!ende;){ende=hole(1);const art=hole(2);if(!art){bit=0;voll=0;let k=b[pos]|b[pos+1]<<8;pos+=4;platz(k);while(k--)aus[n++]=b[pos++];continue}let L,D;if(art===1){const l=[];for(let i=0;i<288;i++)l.push(i<144?8:i<256?9:i<280?7:8);L=baum(l);D=baum(Array(30).fill(5))}else{const hl=hole(5)+257,hd=hole(5)+1,hc=hole(4)+4,c=Array(19).fill(0);for(let i=0;i<hc;i++)c[RF[i]]=hole(3);const C=baum(c),l=[];while(l.length<hl+hd){const s=lies(C);if(s<16)l.push(s);else{const v=s===16?l[l.length-1]:0;let k=s===16?3+hole(2):s===17?3+hole(3):11+hole(7);while(k--)l.push(v)}}L=baum(l.slice(0,hl));D=baum(l.slice(hl))}for(;;){const s=lies(L);if(s<256){platz(1);aus[n++]=s}else if(s===256)break;else{const k=LB[s-257]+hole(LE[s-257]),d=lies(D),w=DB[d]+hole(DE[d]);platz(k);for(let i=0;i<k;i++,n++)aus[n]=aus[n-w]}}}return new TextDecoder().decode(aus.subarray(0,n))};
 const holen=async t=>{const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));let x='';try{x=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}catch(e){x=''}return JSON.parse(x||auspacken(b))};''',
  "let DATEN,REST,ZUSATZ;try{[DATEN,REST,ZUSATZ]=await Promise.all(['d1','d2','d3'].map(i=>holen(document.getElementById(i).textContent.trim())))}catch(e){document.getElementById('laden').textContent='Dieser Browser ist zu alt für den Entwurf. Bitte öffne die Datei in einem aktuellen Chrome, Edge, Firefox oder Safari.';return}",
- 'const STADT='+json.dumps(st,ensure_ascii=False)+';','const MODULE='+r('module.json')+';',f"const UM='{UM}',DATUM='{DATUM}',KWH={KWH};",'const VERSION="@@VERSION@@";',f"const LOGO='data:image/png;base64,{b('logo-gold.png')}';",*[r(f) for f in REIHE],
- "leute();$('laden').remove();profil('gf');Object.assign(window,{RE,"+','.join(GLOB)+'});window.FERTIG=1;','})();'])
+ 'const STADT='+json.dumps(st,ensure_ascii=False)+';','const MODULE='+r('module.json')+';',f"const UM='{UM}',DATUM='{DATUM}',KWH={KWH};",'const VERSION="@@VERSION@@";',f"const LOGO='data:image/png;base64,{b('logo-gold.png')}';",ATME,*[r(f)+(LUFT if f in LUFTNACH else '') for f in REIHE],
+ "leute();$('laden').remove();"+LUFT+"profil('gf');Object.assign(window,{RE,"+','.join(GLOB)+'});window.FERTIG=1;','})();'])
 kq='\n'.join(r(f) for f in KERNQ)
 h=f'''<!DOCTYPE html>
 <html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JOSAN Planspiel</title>
