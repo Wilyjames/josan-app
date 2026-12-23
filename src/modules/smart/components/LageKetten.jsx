@@ -9,7 +9,7 @@
 //  Trois états : non lu (« nicht gelesen », aucun chiffre), rien n'attend ce
 //  profil, ou la liste de ce qui l'attend avec la date depuis laquelle.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 import { anzeigeTag } from "../../../lib/dates.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { SCHRITT_WORT } from "../../ketten/wortlaut.js";
@@ -26,7 +26,8 @@ const ART_WORT = Object.freeze({
  * @param {Function} [p.onGehZu] ({view, anker}) => void
  */
 export default function LageKetten({ ketten, ziel = null, onGehZu = null }) {
-  const k = ketten || null;
+  // MA-3 23.12 : une liste vide dont la lecture est tombée n'est pas « 0 läuft » : elle n'est pas lue.
+  const k = ketten && ketten.gelesen && !ketten.laeuft && !ketten.wartetAufDich.length && nichtAllesGeladen(QUELLE.ketten) ? { ...ketten, gelesen: false } : ketten || null;
   if (!k) return null;
   const oeffnen = onGehZu && ziel ? () => onGehZu({ view: ziel, anker: null }) : null;
   return (

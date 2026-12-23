@@ -34,7 +34,7 @@ export function FaktenPrognoseKarte({ fp, option, onGehZu }) {
             </>
           ) : (
             <>
-              <b>{tt("Keine Prognose")}</b>
+              <b>{tt(leerSatz("Keine Prognose", QUELLE.plan))}</b>
               <small>{tt(leerSatz("Die nächste Woche ist noch nicht geplant — keine Zahl wird geschätzt.", QUELLE.plan))}</small>
             </>
           )}

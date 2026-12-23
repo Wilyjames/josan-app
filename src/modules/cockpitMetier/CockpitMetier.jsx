@@ -7,6 +7,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../i18n.js"; import GeleseneZahl from "../gemeinsam/GeleseneZahl.jsx";   // C4 23.12 : une source tombée → « – », pas 0
+import { tt } from "../../i18n.js"; import { zahlenUngewiss } from "../../lib/planUngelesen.js";
 import { isoDay } from "../../lib/dates.js";
 import { useMeineTodos } from "../todo/hooks.js";
 import { istMetier, metierKennzahlen, faelligeAufgaben } from "./logik.js";
@@ -26,7 +27,7 @@ export function CockpitMetierAnsicht({ kennzahlen, aufgaben, onGehZu, nichtGeles
   return (
     <div data-anker="lage.cockpit-metier" data-nur-lesen="1">
       <div className="kpis">
-        {(kennzahlen || []).map((k) => {
+        {(kennzahlen || []).map((k0) => { const k = k0.wert === 0 && zahlenUngewiss() ? { ...k0, wert: null } : k0;   /* MA-3 23.12 : une source tombée → « — », jamais 0 */
           const auf = onGehZu && k.ziel
             ? { className: "kpi klickbar", role: "button", tabIndex: 0, title: tt("Öffnen"),
               onClick: () => onGehZu({ view: k.ziel }),

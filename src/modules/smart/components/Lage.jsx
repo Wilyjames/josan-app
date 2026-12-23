@@ -41,7 +41,7 @@ import { useInsertionEffect, useState } from "react"; import { zieleStilEinsetze
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js"; import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "./StartIcon.jsx";
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
-import Kompass from "../../../components/Kompass.jsx";
+import Kompass from "../../../components/Kompass.jsx"; import { zahlOderStrich, zahlenUngewiss, nichtAllesGeladen, QUELLE, LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
 import { auftraegeLage } from "../../../lib/assistent/auftraege.js";
@@ -213,7 +213,7 @@ function Heute({ h, onPlan, onGehZu }) {
           {tt("Tagesplan öffnen")}<StartIcon name="pfeil" groesse={16} /></button> : null}
       </div>
       {!h.plan ? (
-        heutePlanUngelesen(h) ? <PlanNichtGelesen /> : <p className="sx-leer" data-anker="start.heute.ohne-plan">{tt("Für diese Woche ist noch kein Plan angelegt.")}</p>
+        heutePlanUngelesen(h) ? <PlanNichtGelesen /> : <p className="sx-leer" data-anker="start.heute.ohne-plan">{tt(nichtAllesGeladen(QUELLE.plan) ? "Der Wochenplan ist gerade nicht geladen." : "Für diese Woche ist noch kein Plan angelegt.")}</p>
       ) : !h.schichten && !h.baustellen.length ? (
         <p className="sx-leer" data-anker="start.heute.leer">{tt(leerSatz("Heute ist niemand eingeplant."))}</p>
       ) : (<>
@@ -310,7 +310,7 @@ function MorgenAbend({ ma, onGehZu, warnungen = [] }) {
         <h3 className="sx-h" id="sx-zuerst-t"><StartIcon name="sonne" />{tt(MORGEN_ABEND_TEXT.ZUERST)}</h3>
       </div>
       {!m.gelesen && !warnungen.length ? <p className="sx-leer" data-anker="lage.heute-zuerst.nicht-gelesen">{tt(m.laedt ? MORGEN_ABEND_TEXT.LAEDT : MORGEN_ABEND_TEXT.NICHT_GELESEN)}</p>
-        : !a && !warnungen.length ? <p className="sx-leer sx-leer-gut" data-anker="lage.heute-zuerst.nichts"><StartIcon name="kreishaken" />{tt(leerSatz(MORGEN_ABEND_TEXT.NICHTS))}</p>
+        : !a && !warnungen.length && zahlenUngewiss() ? <p className="sx-leer" data-anker="lage.heute-zuerst.luecke">{tt(LUECKE_TEXT)}</p> : !a && !warnungen.length ? <p className="sx-leer sx-leer-gut" data-anker="lage.heute-zuerst.nichts"><StartIcon name="kreishaken" />{tt(leerSatz(MORGEN_ABEND_TEXT.NICHTS))}</p>
           : <ul className="sx-tun">{a ? <li className="sx-tun-li" data-anker="lage.heute-zuerst.zeile" data-regel={a.regel}>
             {geh ? <button type="button" className="sx-tun-zeile" data-anker="lage.heute-zuerst.oeffnen" onClick={geh}>{inhalt}</button>
               : <div className="sx-tun-zeile">{inhalt}</div>}
@@ -472,7 +472,7 @@ export default function Lage({
                   </li>);
               })}
             </ul>
-          ) : <p className="sx-leer sx-leer-gut"><StartIcon name="kreishaken" />{tt(leerSatz("Keine offenen Aufgaben."))}</p>}
+          ) : zahlenUngewiss() ? <p className="sx-leer" data-anker="start.aufgaben.luecke">{tt(LUECKE_TEXT)}</p> : <p className="sx-leer sx-leer-gut"><StartIcon name="kreishaken" />{tt(leerSatz("Keine offenen Aufgaben."))}</p>}
         {entwuerfe && entwuerfe.length ? <EntwuerfeWartend liste={entwuerfe} onGehZu={lageSichtErlaubt(drole, "assistent") ? onGehZu : null} /> : null}
         {/* AUD-D19-G1-014 (04.11.2026) : une règle dont la source s'est tue ne
             disparaît pas de l'accueil — elle se NOMME « nicht gemessen », hors
@@ -488,7 +488,7 @@ export default function Lage({
           onToggle={(e) => setAlleAuf(!!(e && e.currentTarget && e.currentTarget.open))}>
           <summary className="start-alle-knopf sx-alle-knopf" data-anker="start.alle.oeffnen">
             <span>{tt(alleAuf ? "Aufgaben einklappen" : "Alle Aufgaben")}</span>
-            {offen !== null ? <span className="sm-chip">{offen}</span> : null}
+            {offen !== null ? <span className="sm-chip">{zahlOderStrich(offen)}</span> : null}
           </summary>
           <div data-anker="lage.kompass">
             <Kompass kompass={l.kompass} titel="Kompass" onGehZu={onGehZu ? (v, a, anker) => onGehZu({ view: v, anker: (zwillingEinsAn() ? anker : a) || null, ...reiterZu(v, a && a.regel) }) : null}
