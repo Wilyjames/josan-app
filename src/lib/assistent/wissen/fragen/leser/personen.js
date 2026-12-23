@@ -1,6 +1,6 @@
 // JOSAN · Fragen des Katalogs : PERSONEN UND VERWALTUNG (pers-f1 … pers-f8). Les calculs sont ceux de la Verwaltung (verwaltung/logic.js, abwesenheit/resturlaub.js).
 // SANTÉ : aucune pièce médicale n'est nommée ; un blocage médical se dit « ein weiterer Nachweis », jamais lequel.
-import { laeuftAbListe, nichtPlanbar, sperrGrundText, schulungenAngereichert, psaBestellungenSumme, istMedizinisch } from "../../../../../modules/verwaltung/logic.js";
+import { laeuftAbListe, nichtPlanbar, sperrGrundText, schulungenAngereichert, psaBestellungenSumme, istMedizinisch, dokumentPruefung } from "../../../../../modules/verwaltung/logic.js";
 import { resturlaubJeName } from "../../../../../modules/abwesenheit/resturlaub.js";
 import { abwesenheitUnentschieden } from "../../../../../modules/abwesenheit/logic.js";
 import { antraegeFuer, antragWartetAufEntscheidung, typInfo, sichtbarTyp, ANTRAG_TYP } from "../../../../../modules/antraege/logic.js";
@@ -32,6 +32,12 @@ export const PERSONEN = {
   "pers-f1": {
     titel: "Nachweise", quelle: "Verwaltung (Nachweise der Mitarbeiter)", braucht: ["verwaltung", "stammdaten"],
     leser(x) {
+      if (/untersuchung|vorsorge/i.test(x.f.text || "")) return { gemessen: false, kopf: "Untersuchungen nenne ich hier nicht.", zeilen: [], grenze: "Gesundheits-Nachweise zeigt nur die Verwaltung selbst, unter Dokumente & Scheine.", ziel: DOK };
+      if (/ungeprüft|nicht geprüft/i.test(x.f.text || "")) {   // la règle du Prüfbüro du Zwilling (dokumentPruefung), sans la santé, comme lui
+        const v0 = x.q.verwaltung, je = new Map(liste(v0.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)).map((t) => [t.id, t])), da = new Set(aktive(x).map((m) => txt(m.id)));
+        const l = liste(v0.maDokumente).filter((d) => lebt(d) && je.has(d.typId) && da.has(txt(d.mitarbeiterId)) && ["ungeprueft", "unklar"].includes(dokumentPruefung(d)) && istPerson(x, "", d.mitarbeiterId)).sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
+        return satz(l.length ? `${zahlWort(l.length, "Dokument ist", "Dokumente sind")} noch nicht geprüft.` : "Alle Dokumente der Mitarbeiter sind geprüft.", l.map((d) => ({ text: `${nameVon(x, d.mitarbeiterId)}: ${txt(je.get(d.typId).name)}${datum(d.createdAt) ? `, vom ${datum(d.createdAt)}` : ""}`, ziel: DOK })), { ziel: DOK, grenze: `Ohne Gesundheits-Nachweise.${l.length ? " Abgelaufene Dokumente, die niemand geprüft hat, zählen mit." : ""}` });
+      }
       const v = x.q.verwaltung, z = frist(x), aktiv = new Set(aktive(x).map((m) => txt(m.id)));
       // Tout ce qui a une échéance dans la fenêtre, avec la règle « un exemplaire plus long couvre » de la Verwaltung : laeuftAbListe reçoit une fenêtre d'alerte assez large.
       const typen = liste(v.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)).map((t) => ({ ...t, warnungTage: [400] }));
@@ -122,6 +128,10 @@ export const PERSONEN = {
       const jahr = (/^\d{4}/.exec(x.f.zeit.genannt === "monat" ? x.f.zeit.monat : x.heute) || [])[0], ziel = { view: "psakleidung" };
       const z = x.f.zeit.genannt === "monat" ? zeitraum(x.f) : { von: `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: `Im Jahr ${jahr}` };
       if (!Array.isArray(x.q.verwaltung.psaBestellungen)) return { gemessen: false, kopf: "Schutzausrüstung: nicht gelesen.", zeilen: [], ziel };
+      if (/brauch|offen|fehl/i.test(x.f.text || "")) {   // la commande ne nomme personne : qui en a besoin, l'app ne le sait pas
+        const auf = x.q.verwaltung.psaBestellungen.filter((b) => lebt(b) && b.status !== "geliefert").sort((a, b) => txt(a.datum || a.createdAt).localeCompare(txt(b.datum || b.createdAt)));
+        return satz(auf.length ? `${zahlWort(auf.length, "Bestellung", "Bestellungen")} für Kleidung und Schutzausrüstung ${auf.length === 1 ? "ist" : "sind"} noch nicht geliefert.` : "Keine Bestellung für Kleidung und Schutzausrüstung ist offen.", auf.map((b) => ({ text: `${txt(b.artikelName) || "ohne Namen"}${+b.menge ? `, ${zahl(+b.menge)} Stück` : ""}${datum(b.datum || b.createdAt) ? `, vom ${datum(b.datum || b.createdAt)}` : ""}`, ziel })), { ziel, grenze: "Wer noch etwas braucht, steht nicht in der App. Eine Bestellung nennt nur den Artikel." });
+      }
       const l = x.q.verwaltung.psaBestellungen.filter((b) => lebt(b) && inZeit(b.datum || b.bestelltAm || b.createdAt, z));
       const geliefert = psaBestellungenSumme(l, { nur: "geliefert" }), offen = psaBestellungenSumme(l.filter((b) => b.status !== "geliefert")), ohne = l.filter((b) => b.betrag == null || b.betrag === "").length;
       const je = new Map(); for (const b of l) je.set(txt(b.artikelName) || "ohne Namen", (je.get(txt(b.artikelName) || "ohne Namen") || 0) + (+b.betrag || 0));
@@ -136,6 +146,23 @@ export const PERSONEN = {
       const l = aktive(x), buero = l.filter((m) => istBuero(m)).length, ziel = { view: "stamm" };
       if (!l.length) return satz("In den Stammdaten steht kein aktiver Mitarbeiter.", [], { ziel });
       return satz(`${zahlWort(l.length, "Mitarbeiter ist", "Mitarbeiter sind")} aktiv.`, buero ? [{ text: `Für Baustellen: ${l.length - buero}`, ziel }, { text: `Im Büro: ${buero}`, ziel }] : [], { ziel });
+    },
+  },
+  "pers-f11": {
+    titel: "Telefonnummer", quelle: "Stammdaten", ansicht: "stamm", braucht: ["stammdaten"],
+    leser(x) {
+      const ziel = { view: "stamm" }; if (!x.f.person) return rueckfrage("Von welcher Person?");
+      const m = aktive(x).find((p) => gleicherName(p.name, x.f.person)); if (!m) return satz(`${x.f.person} steht nicht bei den aktiven Mitarbeitern.`, [], { ziel });
+      return satz(txt(m.tel) ? `${txt(m.name)}: ${txt(m.tel)}` : `${txt(m.name)}: Es ist keine Telefonnummer eingetragen.`, [], { ziel });
+    },
+  },
+  "pers-f10": {
+    titel: "Neue Mitarbeiter", quelle: "Stammdaten (Eintritt)", ansicht: "stamm", braucht: ["stammdaten"],
+    leser(x) {
+      const ziel = { view: "stamm" }, z = x.f.zeit.genannt ? zeitraum(x.f) : { von: plusTage(x.heute, -90), bis: plusTage(x.heute, 60), wort: "In den letzten 90 Tagen" }, alle = aktive(x), ohne = alle.filter((m) => !datum(m.eintritt)).length;
+      const l = alle.filter((m) => inZeit(m.eintritt, z)).sort((a, b) => txt(b.eintritt).localeCompare(txt(a.eintritt))), da = l.filter((m) => txt(m.eintritt) <= x.heute).length, kommt = l.length - da;
+      if (ohne === alle.length) return { gemessen: false, kopf: "Neue Mitarbeiter: nicht gelesen.", zeilen: [], ziel, grenze: "Bei niemandem ist der Eintritt eingetragen." };
+      return satz(`${z.wort}: ${da ? zahlWort(da, "Person hat", "Personen haben") : "Niemand hat"} neu angefangen${kommt ? `, ${kommt} ${kommt === 1 ? "kommt" : "kommen"} noch` : ""}.`, l.map((m) => ({ text: `${txt(m.name)}: ${txt(m.eintritt) <= x.heute ? "seit" : "ab"} ${datum(m.eintritt)}`, ziel })), { ziel, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Person", "Personen")} fehlt der Eintritt.` } : {}) });
     },
   },
   "pers-f8": {

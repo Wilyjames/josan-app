@@ -2920,7 +2920,7 @@
     [
      61,
      102,
-     "vorausblickRechnen: bedarfsprognose und ablaufVorschau auf Host-Daten, abdeckung4Wochen, ablaufGegenPlan, optional LV bis Ende, Abwesenheiten (q2An), O2 Machbarkeit/Kraftstoff (q3An), ungewoehnlich. echteFabriken importiert u.a. lib/woche.js (weekEinsaetze) — Lohn-geschützte Datei, nur importiert, nicht gelesen (Lohn — D-LOHN). · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "vorausblickRechnen: bedarfsprognose und ablaufVorschau auf Host-Daten, abdeckung4Wochen, ablaufGegenPlan, optional LV bis Ende, Abwesenheiten (q2An), O2 Machbarkeit/Kraftstoff (q3An), ungewoehnlich. echteFabriken importiert u.a. lib/woche.js (weekEinsaetze) — Lohn-geschützte Datei, nur importiert, nicht gelesen (Lohn — D-LOHN). · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1c4dd5390cf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 540d02060d3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      103,
@@ -2935,12 +2935,12 @@
    ]
   },
   "src/modules/zwillingRegler/etape6/vorausblick.js": {
-   "lignes": 97,
+   "lignes": 100,
    "tranches": [
     [
      1,
-     97,
-     "Reine Beobachter-Funktionen: abdeckung4Wochen (Bedarf/Kapazität/Defizit je KW, hotfix abdeckung_1214), ablaufGegenPlan (Nachweise vor geplanter Schicht), lvBisEnde (LV-Alarme je Projekt), ungewoehnlich (reiheMessen nur ab MINDEST_PUNKTE), lvMitSchaetzung, kwVon, planReihe (Schichten je Woche über übergebenes zaehlen). Erkennt, schreibt nichts, keine Stufe. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     100,
+     "Reine Beobachter-Funktionen: abdeckung4Wochen (Bedarf/Kapazität/Defizit je KW, hotfix abdeckung_1214), ablaufGegenPlan (Nachweise vor geplanter Schicht), lvBisEnde (LV-Alarme je Projekt), ungewoehnlich (reiheMessen nur ab MINDEST_PUNKTE), lvMitSchaetzung, kwVon, planReihe (Schichten je Woche über übergebenes zaehlen). Erkennt, schreibt nichts, keine Stufe. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1c4dd5390cf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 540d02060d3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -4460,17 +4460,17 @@
    ]
   },
   "src/modules/zwillingRegler/q2/bandPrognose.js": {
-   "lignes": 110,
+   "lignes": 111,
    "tranches": [
     [
      1,
      44,
-     "Ablage des letzten Vorausblick-Ergebnisses im Browser (vorausblickMelden, LETZTER, Hoerer), Zuordnung Ansicht -> Prognoseart (abdeckung, abwesenheit, ablauf, lv). Kein Server-Schreiben. · Nachgelesen 18.12 (Diff seit 4a832222b9): FIX-PROFILS G2 — vorausblickSicht auf die gemeldete Prognose. Rein. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Ablage des letzten Vorausblick-Ergebnisses im Browser (vorausblickMelden, LETZTER, Hoerer), Zuordnung Ansicht -> Prognoseart (abdeckung, abwesenheit, ablauf, lv). Kein Server-Schreiben. · Nachgelesen 18.12 (Diff seit 4a832222b9): FIX-PROFILS G2 — vorausblickSicht auf die gemeldete Prognose. Rein. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1c4dd5390cf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 540d02060d3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      45,
-     110,
-     "bandPrognose: Prognosesatz fuer das Modul-Band (Luecke KW, Abwesenheit trifft Schichten, Nachweise laufen vor Einsatz ab, LV-Budget erschoepft); schutz 'lohn' -> nichts (Lohn-Schutz), ohne Lage-Recht nichts; useBandPrognose abonniert Ablage. Reine Anzeige, kein Ablaufstart. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     111,
+     "bandPrognose: Prognosesatz fuer das Modul-Band (Luecke KW, Abwesenheit trifft Schichten, Nachweise laufen vor Einsatz ab, LV-Budget erschoepft); schutz 'lohn' -> nichts (Lohn-Schutz), ohne Lage-Recht nichts; useBandPrognose abonniert Ablage. Reine Anzeige, kein Ablaufstart. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1c4dd5390cf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 540d02060d3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -4725,7 +4725,7 @@
     [
      1,
      145,
-     "Pure Prognose-gegen-Ist-Logik (Schalter n3): Kalenderhelfer montagAusKw/isoJahrVon, schnappschuss baut Zeilen künftiger KW für Deckung (bedarf/kapazitaet/defizit/funktionen) und Abwesenheit (sicher/möglich); istAbdeckung rechnet Bedarfsprognose für vergangene Woche, istAbwesenheit über abwesenheitPrognose; prognoseWaehlen nimmt Foto 7-28 Tage vor Montag; Vergleichssätze Deckung/Abwesenheit."
+     "Pure Prognose-gegen-Ist-Logik (Schalter n3): Kalenderhelfer montagAusKw/isoJahrVon, schnappschuss baut Zeilen künftiger KW für Deckung (bedarf/kapazitaet/defizit/funktionen) und Abwesenheit (sicher/möglich); istAbdeckung rechnet Bedarfsprognose für vergangene Woche, istAbwesenheit über abwesenheitPrognose; prognoseWaehlen nimmt Foto 7-28 Tage vor Montag; Vergleichssätze Deckung/Abwesenheit. · Lignes réancrées le 23.12 (diff depuis 1c4dd5390cf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 540d02060d3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      146,

@@ -119,7 +119,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:338 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    }
   },
   {
@@ -2122,7 +2122,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:338 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2293,7 +2293,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:338 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2381,7 +2381,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:338 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2490,7 +2490,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:338 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -48031,20 +48031,14 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "fahrzeug_zuordnungen_beendet"
-    },
-    {
-     "profil": "verwaltung",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "absent"
     }
    ],
    "kontrollen": [
     "GOOD ACTOR",
     "DOUBLE CLICK",
     "AUDIT",
-    "IDEMPOTENCE",
     "NOTIFICATION",
+    "IDEMPOTENCE",
     "RÜCKWEG"
    ],
    "pruefungen": [
@@ -48070,11 +48064,19 @@
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1068",
+     "zeile": "src/modules/fuhrpark/repository.js:1061",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_zuordnungen_beendet",
      "quelle": "src/modules/fuhrpark/repository.js:1015"
+    },
+    {
+     "porte": "fuhrparkRepository.mitarbeiterEntfernt",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/modules/fuhrpark/repository.js:1074",
+     "erwartung": "le Gate Sweep dit NOTIFICATION gruen, mais FAKTEN n'a pas de `glocke` pour cette porte : à compléter (voir bericht.glockeManquante)",
+     "ergebnis": "ok"
     },
     {
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
@@ -48084,15 +48086,6 @@
      "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
      "ergebnis": "ok",
      "erwartung": "I0 : lancer la cascade deux fois pour m15, compter : une seule fermeture de période et une seule paire de lignes de Verlauf ; la seconde rend { perioden: 0, fahrzeuge: 0 }"
-    },
-    {
-     "porte": "fuhrparkRepository.mitarbeiterEntfernt",
-     "kontrolle": "NOTIFICATION",
-     "stand": "ohne",
-     "grund": "N0",
-     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "N0 : lancer la cascade pour m15 ; relire les cloches de fuhrpark, gf, kraftstoff, einsatzleiter et de m15 : le Fuhrpark n'envoie aucun avis de cette cascade"
     },
     {
      "porte": "fuhrparkRepository.mitarbeiterEntfernt",
@@ -48108,8 +48101,8 @@
     "kontrolle:fuhrparkRepository.mitarbeiterEntfernt|GOOD ACTOR",
     "kontrolle:fuhrparkRepository.mitarbeiterEntfernt|DOUBLE CLICK",
     "kontrolle:fuhrparkRepository.mitarbeiterEntfernt|AUDIT",
-    "kontrolle:fuhrparkRepository.mitarbeiterEntfernt|IDEMPOTENCE",
     "kontrolle:fuhrparkRepository.mitarbeiterEntfernt|NOTIFICATION",
+    "kontrolle:fuhrparkRepository.mitarbeiterEntfernt|IDEMPOTENCE",
     "kontrolle:fuhrparkRepository.mitarbeiterEntfernt|RÜCKWEG",
     "tor:fuhrparkRepository.mitarbeiterEntfernt"
    ],

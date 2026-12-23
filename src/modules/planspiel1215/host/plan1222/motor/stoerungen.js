@@ -11,6 +11,7 @@
 // ============================================================
 import { txt, obj, arr, zeitMs, zeitDe, datumDe, tagIso, tageZwischen, mehrzahl, platz, PLAETZE, REGEL_PLATZ, NICHT_GELESEN, titelRein } from "./_form.js";
 import { befundeAus, schirmVon, PLATZ_QUELLE } from "./befunde.js";
+import { REGEL_BESITZER } from "./besitzer.gen.js";
 
 export const ALARM_ARTEN = Object.freeze(["arbeitsunfall", "sicherheitsrisiko"]);
 export const EREIGNIS = Object.freeze({
@@ -64,6 +65,11 @@ export function istStundenEins(offen) {
   return [...offen.filter((f) => !alle.includes(f)), eins];
 }
 
+/** S2 (23.12.2026, COORD2 21:22 : 18 cas « Niemand zuständig ») : le profil que le CATALOGUE nomme pour une règle (`besitzer`, lib/entscheidungen.js).
+ *  Il dit qui agit quand ni la file, ni une liste courte, ni la place du schéma ne le disent. Aucun droit ne change : un nom sur une carte.
+ *  besitzer.gen.js : tiré du catalogue, comparé par motor-zustaendig-1223 (le catalogue entier tirerait toute l'app dans la planche). */
+export const besitzerVon = (regel) => (Object.prototype.hasOwnProperty.call(REGEL_BESITZER, txt(regel)) ? REGEL_BESITZER[txt(regel)] : null);
+
 const RANG = { rot: 0, orange: 1, info: 2 };
 const isoTag = (v) => (/^\d{4}-\d{2}-\d{2}/.test(txt(v)) ? txt(v).slice(0, 10) : null);
 const wannText = (n) => (n == null ? null : n < 0 ? `seit ${mehrzahl(-n, "Tag", "Tagen")} überfällig` : n === 0 ? "heute" : n === 1 ? "morgen" : `in ${n} Tagen`);
@@ -98,8 +104,10 @@ export function stoerungenModell(stand, { jetzt, namen = false, profilNamen = nu
   const schirmGilt = (r) => !!r && (jeSchirm.get(r) || 0) > (jeFile.get(r) || 0);   // garde:null-ok compteur
   const verantwortlich = (f, p) => {
     const d = obj(f.daten) ? txt(f.daten.handelt) : "", i = (arr(f.inhaber) || []).map(txt).filter(Boolean);
-    const l = d ? [d] : i.length > 0 && i.length <= 2 ? i : p && p.profil ? [p.profil] : i.slice(0, 1);   // une liste longue dit qui VOIT le constat, pas qui agit
-    return l.map(wer).filter(Boolean);
+    const eigner = besitzerVon((obj(f.daten) && f.daten.quelle_regel) || f.regel);
+    // une liste longue dit qui VOIT le constat, pas qui agit ; le premier qui donne un nom gilt
+    for (const l of [d ? [d] : [], i.length <= 2 ? i : [], [p && p.profil], [eigner], i.slice(0, 1)]) { const n = l.map(wer).filter(Boolean); if (n.length) return n; }
+    return [];
   };
   const fertig = (x) => { const tage = x.frist ? tageZwischen(heute, x.frist) : null; return { ereignis: null, seit: null, stunden: null, geschaetzt: false, objekt: null, neu: false, ...x, tage, fristText: x.frist ? datumDe(x.frist) : null, schirm: schirmVon(x.ziel, x.platz && x.platz.id, ansichten) }; };
 
@@ -119,7 +127,7 @@ export function stoerungenModell(stand, { jetzt, namen = false, profilNamen = nu
   const ausSchirm = B.liste.filter((b) => !b.regel || schirmGilt(b.regel)).map((b) => {
     const p = PLAETZE.find((x) => x.id === b.platz) || null, tage = b.frist ? tageZwischen(heute, b.frist) : null, profil = b.wer || (p && p.profil);
     return fertig({ id: b.id, art: "befund", titel: b.titel, quelle: (PLATZ_QUELLE[b.platz] || [null, "Qualitätsmanagement"])[1], platz: p, da: tage == null || tage <= 0, schwere: b.schwere, seitText: b.seit ? `seit ${datumDe(b.seit)}` : "Beginn nicht bekannt", frist: b.frist, wann: b.seit ? `seit ${datumDe(b.seit)}` : wannText(tage),
-      ursache: b.ursache || null, verantwortlich: [wer(profil)].filter(Boolean), ziel: b.ziel });
+      ursache: b.ursache || null, verantwortlich: [wer(profil) || wer(besitzerVon(b.regel))].filter(Boolean), ziel: b.ziel });
   });
   const eigen = (k) => Object.prototype.hasOwnProperty.call(ABLAUF_PLATZ, txt(k));
   const vorgang = (id, modell, o) => { const p = platz(...ABLAUF_PLATZ[modell]), tage = o.frist ? tageZwischen(heute, o.frist) : null;

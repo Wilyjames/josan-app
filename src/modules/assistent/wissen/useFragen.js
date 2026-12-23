@@ -23,6 +23,8 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn } = {}) {
   return {
     an,
     welt: (w) => (an() ? { ...(w || {}), fragen: vorrat.welt, fragenVorher: vorher } : w),
+    /** La réponse du jumeau arrive par étapes : la question en haut à l'envoi, puis une seule fois avec la première réponse ; après, l'écran ne bouge plus sous le doigt. */
+    zeigen: () => { let n = 0; const z = () => { if (an() && n++ < 2) zeigen(); }; z(); return z; },
     wartet: (e) => an() && (!fragenTuer() || !!(e && e.laedt && e.laedt.length)),
     /** Après chaque réponse : retient la question, lit ce qui manque, puis `nochmal()` la repose à la même place. */
     nach(e, { id, kontext, nochmal, welt = null }) {

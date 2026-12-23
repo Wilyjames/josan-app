@@ -35,6 +35,12 @@ describe("Direkt zu", () => {
       return [await d.springe(["#a", "#fehlt", "#b"], { takt: 10 }), klicks, document.activeElement.id]; });
     expect(r).toEqual([true, ["a", "b"], "b"]);
   });
+  it("ressourcen:platz_1223 : le but dans une ligne fermée s'ouvre (la première seulement) ; un autre dépliant ou une ligne cachée ne bouge pas", async () => {
+    expect(await p.evaluate(async () => { const z = neu('<div><details class="pz"><summary>1</summary><p class="z">a</p></details><details class="pz"><summary>2</summary><p class="z">b</p></details></div>');
+      return [await d.springe([".z"], { takt: 10 }), ...[...z.children].map((x) => x.open)]; })).toEqual([true, true, false]);
+    expect(await p.evaluate(async () => { const z = neu('<div><details><summary>1</summary><p class="y">a</p></details><div hidden><details class="pz"><summary>2</summary><p class="y">b</p></details></div></div>');
+      return [await d.springe([".y"], { takt: 10, frist: 60 }), ...[...z.querySelectorAll("details")].map((x) => x.open)]; })).toEqual([false, false, false]);
+  });
   it("déjà ouvert : rien n'est refermé, seulement montré ; <details> aussi", async () => {
     expect(await p.evaluate(async () => { neu('<button id="b" aria-expanded="true">B</button>'); return [await d.springe(["#a", "#b"], { takt: 10 }), klicks.length]; })).toEqual([true, 0]);
     expect(await p.evaluate(async () => { const x = neu('<details><summary id="s">S</summary><p>da</p></details>'); return [await d.springe(["#s"], { takt: 10 }), x.open, await d.springe(["#s"], { takt: 10 }), x.open]; })).toEqual([true, true, true, true]);

@@ -13,6 +13,13 @@ import { TEXTE_APP } from "../texte-1223/_komplemente.js";   // S2-HANDELN (23.1
 import { ASSISTENT_FRAGE } from "../smart-assistent-1223/_komplemente.gen.js";   // S1, S2, S7 (23.12) : AssistentFrage.jsx, liste générée
 import { vorAutomatik } from "../c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates, sa propre liste fermée
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
+  // fa24d6f58a3 (23.12, sans clé) : « Ursprung » en mots de tous les jours (« Gemeldet von », « Quelle »), rien de vide ; quatre morceaux, mot pour mot
+  "src/modules/smart/components/DossierSchirm.jsx": Object.freeze([
+    Object.freeze(["import { melderWort, quelleWort, schichtWort } from \"../../../lib/smart/quellenWorte.js\";", "import { quelleWort, schichtWort, herkunftTeile } from \"../../../lib/smart/quellenWorte.js\";"]),
+    Object.freeze(["import { DROLE_LABEL } from \"../../../lib/roles.js\"; import { berlinZeit, berlinDatum } from \"../../../lib/dates.js\";", "import { berlinZeit, berlinDatum } from \"../../../lib/dates.js\";"]),
+    Object.freeze(["  if (dossierLinkGesperrt(akte, profil)) return <DossierGesperrt onListe={onListe} />;   const { kopf, ursprung, folgen, kette, beteiligte, abschluss, verlauf, aufschub } = dossier; const herkunftOrt = ursprung.gelesen ? [...(ursprung.zustaendig ? [DROLE_LABEL[ursprung.zustaendig] || ursprung.zustaendig] : []), ...ursprung.quellen.map(quelleWort)] : [];   // AUDIT2-1113 A2-outils-08", "  if (dossierLinkGesperrt(akte, profil)) return <DossierGesperrt onListe={onListe} />;   const { kopf, ursprung, folgen, kette, beteiligte, abschluss, verlauf, aufschub } = dossier;   // AUDIT2-1113 A2-outils-08"]),
+    Object.freeze(["            {/* 23.12 : en mots de tous les jours, et rien de vide. La provenance d'une règle (« Konzept SMART, Lot J ») est l'affaire du code :\n                elle reste dans la file, plus à l'écran. L'heure n'existe que si l'objet la portait. */}\n            <dt>{tt(\"Gemeldet von\")}</dt><dd>{ursprung.autor || tt(melderWort(ursprung.gelesen_quelle))}</dd>\n            {herkunftOrt.length ? <><dt>{tt(herkunftOrt.length > 2 ? \"Quellen\" : \"Quelle\")}</dt><dd>{herkunftOrt.map((w) => tt(w)).join(\", \")}</dd></> : null}\n            {ursprung.schicht ? <><dt>{tt(\"Ebene\")}</dt><dd>{tt(schichtWort(ursprung.schicht))}</dd></> : null}\n            {ursprung.zeit ? <><dt>{tt(\"Gemeldet am\")}</dt><dd>{berlinZeit(ursprung.zeit)}</dd></> : null}", "            <dt>{tt(\"Ebene\")}</dt><dd>{ursprung.schicht ? tt(schichtWort(ursprung.schicht)) : \"—\"}</dd>\n            <dt>{tt(\"Herkunft\")}</dt>\n            <dd>{ursprung.herkunft\n              ? herkunftTeile(ursprung.herkunft).map((h, i) => (\n                <span key={i} className=\"ds-herkunft-teil\">{i ? \" · \" : \"\"}{tt(h.wort)}{h.zahl ? <> <span className=\"ds-zahl\">{h.zahl}</span></> : null}{h.zusatz ? ` ${h.zusatz}` : \"\"}</span>\n              ))\n              : \"—\"}</dd>\n            <dt>{tt(\"Quellen\")}</dt><dd>{ursprung.quellen.length ? ursprung.quellen.map((q) => tt(quelleWort(q))).join(\" · \") : \"—\"}</dd>\n            <dt>{tt(\"Gelesen aus\")}</dt><dd>{ursprung.gelesen_quelle ? tt(quelleWort(ursprung.gelesen_quelle)) : \"—\"}</dd>\n            {/* L'auteur et l'heure n'existent que si l'objet les portait :\n                aucune date n'est calculée à partir de rien. */}\n            <dt>{tt(\"Erfasst von\")}</dt><dd>{ursprung.autor || tt(\"nicht angegeben\")}</dd>\n            {/*  BUGS-947/S188-1 : l heure de la maison (Europe/Berlin), comme\n                 partout ailleurs sur cette page — et non l horodatage brut. */}\n            <dt>{tt(\"Erfasst am\")}</dt><dd>{ursprung.zeit ? berlinZeit(ursprung.zeit) : tt(\"nicht angegeben\")}</dd>"]),
+  ]),
   // ressourcen:info_1223 (23.12, AUS) : qui, combien et depuis quand sont dans la ligne du Zwilling ; éteinte, les mots d'hier au caractère
   "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": Object.freeze([
     Object.freeze([" import { infoAn } from \"../../zwillingRegler/verhalten/ressourcenInfo1223.js\"; /* ressourcen:info_1223 : qui, combien et depuis quand sont dans la ligne du Zwilling, une seule fois */", ""]),
@@ -51,12 +58,6 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
   ].map((p) => Object.freeze(p))),
   // PLAN 1222 T11 (6b81a9ad37d, « Im Planspiel zeigen » ; planLinkAn AUS : <Band/> seule, la bande d'avant) : l'import, le nom de la bande, l'enveloppe.
   // fix:planspiel_stand_heute_1222 (AUS : heuteLaden rend null) et PLAN 1222 T11 (plan_konzept AUS : planZielDa rend false, l'onglet « zwilling »).
-  // efd91f4cccb (Z1, zwilling:nach_planspiel_1223, AUS : zwillingNeuAn rend faux, la même liste qu'hier)
-  "src/modules/tagesbericht/components/MeinZwilling.jsx": Object.freeze([
-    ["import { zwillingNeuAn } from \"../../zwillingNeu/kern/schalter.js\"; ", ""],
-    [" = ms2An() && !zwillingNeuAn() ? <MeineSchritteV2", " = ms2An() ? <MeineSchritteV2"],
-    [" (AUS : null ; sous zwilling:nach_planspiel_1223 : null aussi, les nouveaux Abläufe le disent)", " (AUS : null)"],
-  ].map((p) => Object.freeze(p))),
   "src/modules/planspiel1215/host/PlanspielTor.jsx": Object.freeze([
     // 7920a623274 (Chef, 23.12) : « Leitwerk » remplace « Planspiel » dans ce qui se lit ; un seul mot dans ce fichier
     ["onClick={() => setReiter(\"planspiel\")}>{tt(\"Leitwerk\")}</button>", "onClick={() => setReiter(\"planspiel\")}>{tt(\"Planspiel\")}</button>"],
@@ -399,6 +400,14 @@ export const A3_APP = Object.freeze([
   Object.freeze([":\"\"}${grund?` — ${ttFor(L,\"Grund steht im Antrag\")}`:\"\"}`,", ":\"\"}${grund?`: ${grund}`:\"\"}`,"]),
   Object.freeze(["text:grund?msgA.text.replace(/ — [^—]*$/,()=>`: ${grund}`):msgA.text,ziel:{tab:\"antr\"}", "text:msgA.text,ziel:{tab:\"antr\"}"]),
 ]);
+// A4-RESSOURCEN (23.12, clé ressourcen:platz_1223, AUS) : Material, les Baustellen de la semaine en lignes au téléphone, permis par COORD4 ; prouvé par
+// material/__tests__/a4-woche-zeile-1223. Même règle que A1.
+export const A4_APP = Object.freeze([
+  Object.freeze([" import { Kurz } from \"../modules/gemeinsam/Platz1223.jsx\"; import { blockZeile, wochenTitel } from \"../modules/material/wocheZeile1223.js\";   /* ressourcen:platz_1223 */", ""]),
+  Object.freeze(["<Kurz {...wochenTitel(planBloecke,engpass,{week,tt})}>{planBloecke.map(", "{planBloecke.map("]),
+  Object.freeze(["return(<Kurz key={bi} {...blockZeile(b,title,engpass,{week,tt})}><Sec anker=\"mat.baustelle\"", "return(<Sec key={bi} anker=\"mat.baustelle\""]),
+  Object.freeze(["le droit Material) */}\n      </Sec></Kurz>);})}</Kurz>", "le droit Material) */}\n      </Sec>);})}"]),
+]);
 // A6-LEITUNG (23.12, c4/app-a6-leitung-1223) : corrections SANS clé de Trend, Monat & Statistik, Kosten & Erlöse et Wochenbilanz, prouvées par a6-leitung-1223/.
 // Même règle que A1 : absente, rien ; deux fois, elle lève.
 // RECHTE-1223 (23.12, clé planspiel:rechte_1223, AUS : les mêmes menus) : la vue « Wer darf was? », sa porte sous « Stammdaten », le menu qui la porte.
@@ -630,7 +639,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

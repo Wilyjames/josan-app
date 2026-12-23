@@ -100,10 +100,12 @@ describe("R58 · covoiturage du lendemain, conducteur changé — lecteur réel 
     expect(zeitDe("2026-07-01T22:15:00.000Z")).toBe("02.07.2026 00:15 Uhr");
     expect(zeitDe("kaputt")).toBeNull();
   });
-  it("app identique à l'octet : hors du Planspiel, un seul fichier de src (hors bancs) importe fgEcht.js — l'hôte nommé du patch I167c/03 (AUS : fgEchtLesen rend { aus: true }, FgEcht rend null) ; dans le Planspiel, deux fichiers nommés", () => {
+  it("app identique à l'octet : hors du Planspiel, l'hôte nommé du patch I167c/03 est seul à ouvrir le lecteur fgEcht.js, un fichier nommé d'A4 en prend une fonction pure (AUS : fgEchtLesen rend { aus: true }, FgEcht rend null) ; dans le Planspiel, deux fichiers nommés", () => {
     let out = "";
     try { out = execFileSync("git", ["grep", "-lE", "from ['\"][./]*.*fahrgemeinschaft/fgEcht", "--", "src", ...PAIE_AUSSCHLUSS, ":(exclude,glob)**/__tests__/**"], { cwd: W }).toString(); } catch (e) { if (e.status !== 1) throw e; }
     expect(out.trim().split("\n")).toEqual(["src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+      // A4 23.12 (ressourcen:platz_1223, AUS) : fgZeilen, fonction pure, seulement après une lecture faite par l'hôte sous la clé V2 ; il n'ouvre pas le lecteur
+      "src/modules/fahrgemeinschaft/components/FgEchtPlatz1223.jsx",
       // 22.12 : le Planspiel (derrière ses clés) n'en prend que des fonctions pures — zeitDe pour l'heure, fahrerAmTag et fgZeilen pour les lignes ; il n'ouvre pas le lecteur
       "src/modules/planspiel1215/host/FahrtAnalyse1222.jsx", "src/modules/planspiel1215/host/plan1222/ville-passation/fach.js"]);   // B pose n (19.12) : hôte posé par besoins/I167c/r58-fg/03 (I167d/I167e)
   });

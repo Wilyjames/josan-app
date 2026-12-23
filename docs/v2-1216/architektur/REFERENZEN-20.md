@@ -133,8 +133,8 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 
 | Réf. | Cible citée | Statut | Ligne approximative / indice |
 |---|---|---|---|
-| N01 | `src/lib/bedarfsprognose.js` · L344-L415 | vorhanden | heute ~L345-L416 (+1) · 51/55 Ankerzeilen |
-| N02 | `src/modules/zwillingRegler/etape6/vorausblick.js` · L17-L31 | vorhanden | heute ~L19-L33 (+2) · 13/13 Ankerzeilen |
+| N01 | `src/lib/bedarfsprognose.js` · L344-L415 | vorhanden | heute ~L346-L417 (+2) · 51/55 Ankerzeilen |
+| N02 | `src/modules/zwillingRegler/etape6/vorausblick.js` · L17-L31 | vorhanden | heute ~L22-L36 (+5) · 13/13 Ankerzeilen |
 | N03 | `src/modules/zwillingRegler/q3/vorausO2.js` · L29-L43 | vorhanden | an derselben Stelle · 10/12 Ankerzeilen |
 | N04 | `src/modules/zwillingRegler/q3/vorausO2Laden.js` · L10-L22 | vorhanden | an derselben Stelle · 11/12 Ankerzeilen |
 | N05 | `src/modules/zwillingRegler/q3/VorausO2.jsx` · L52-L54 | Auszug teilweise | an derselben Stelle · 1/3 Ankerzeilen |

@@ -14,7 +14,7 @@ import { aktionLabel } from "../../../../../modules/verlauf/aktionen.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
 import { stadtZeigen } from "../../../../../modules/planspielFassung/josan/oeffnen.js";
 import { BUERO_PROFILE } from "../../szenario.js";
-import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, wochenUm, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, uhr, txt, liste, lebt, einmal, zahl, zeitpunkt, tagVon, plusTage, rueckfrage, aktive, nichtGelesen, sehenKann, zeitraumDavor, bewegung } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, wochenUm, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, uhr, txt, liste, lebt, einmal, zahl, stunden, zeitpunkt, tagVon, plusTage, rueckfrage, aktive, nichtGelesen, sehenKann, zeitraumDavor, bewegung } from "../werkzeug.js";
 
 const PLAN = { view: "plan" };
 const nachTag = (a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von));
@@ -158,6 +158,16 @@ export const PLANUNG = {
       if (!l.length) return satz(`${wort}: Es ist keine Schicht geplant.`, [], { ziel: PLAN });
       const d = zeitraumDavor(x, z), alt = d ? schichtenIn(x, d).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)) : [], netAlt = alt.reduce((s, e) => s + (e.net || 0), 0), orteAlt = new Set(alt.map((e) => txt(e.baustelle) || "ohne Baustelle")).size;
       return satz(/stunde|std|heure|hour|saat|godzin|\bore/i.test(x.f.text || "") ? `${wort}: ${std(net)} sind geplant${bewegung(d, net, netAlt, std)}.` : `${wort}: ${zahlWort(je.size, "Baustelle ist", "Baustellen sind")} im Plan${bewegung(d, je.size, orteAlt)}.`, zeilen, { ziel: PLAN, max: 12 });
+    },
+  },
+  "plan-f12": {
+    titel: "Geplante Stunden einer Person", quelle: "Wochenplan (geplante Stunden ohne Pause)", ansicht: "plan", braucht: ["plan"],
+    leser(x) {
+      const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
+      if (!x.f.person) return rueckfrage(`${z.wort}: Für welche Person?`, einmal(schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)).map((e) => e.name)).sort((a, b) => a.localeCompare(b)));
+      const l = schichtenIn(x, z).filter((e) => istPerson(x, e.name, e.maId) && istOrt(x, e.baustelle)).sort(nachTag), ohne = l.filter((e) => !(e.net > 0)).length, net = l.reduce((s, e) => s + (e.net || 0), 0);
+      if (!l.length) return satz(`${z.wort}: ${x.f.person} hat keine Schicht im Plan.`, [], { ziel: PLAN });
+      return satz(`${z.wort}: ${x.f.person} ist für ${stunden(net)} geplant, in ${zahlWort(l.length, "Schicht", "Schichten")}.`, l.map((e) => ({ text: `${tagWort(e.iso)}: ${uhr(e) || "ohne Uhrzeit"}, ${txt(e.baustelle)}${e.net > 0 ? `, ${stunden(e.net)}` : ""}`, ziel: PLAN })), { ziel: PLAN, grenze: `Geplant, ohne Pause. Was wirklich gearbeitet wurde, steht in der Zeiterfassung.${ohne ? ` ${zahlWort(ohne, "Schicht hat", "Schichten haben")} keine Uhrzeit.` : ""}` });
     },
   },
   "plan-f10": {

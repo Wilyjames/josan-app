@@ -73,8 +73,8 @@ describe("V6.verw.1a · ② gestes et plafonds", () => {
     karte(ALLE);
     expect(await wirkungLaden()).toEqual(["verw"]);
     expect(VERW_GESTEN.length).toBe(11); expect(VERW_AUSLOESER.length).toBe(8);
-    expect(gestenAlle().length).toBe(181); // C2-ROUGES p14 (22.12.2026) : D1 réassemblé (488 gestes) — 180 → 181 (st.d1.wochenkontingentSetzen, plafond 1)
-    expect(ausloeserAlle().length).toBe(37);
+    expect(gestenAlle().length).toBe(182); // 23.12.2026 : 181 → 182 (st.wochenkontingentAlle, plafond 3) ; C2-ROUGES p14 (22.12.2026) : D1 réassemblé (488 gestes) — 180 → 181 (st.d1.wochenkontingentSetzen, plafond 1)
+    expect(ausloeserAlle().length).toBe(38); // 37 → 38 (idem)
     expect(new Set(VERW_GESTEN.map((g) => g.ablauf)).size).toBe(6);
     for (const a of ausloeserAlle()) { expect(a.domaene).toBe("verw"); expect(gesteVon(a.geste)).toBeTruthy(); }
   });

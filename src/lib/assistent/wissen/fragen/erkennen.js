@@ -94,7 +94,10 @@ export function istAuftrag(text) {
 const FUELL = new Set(["der", "die", "das", "den", "von", "und", "bei", "les", "des", "the", "and", "bahnhof", "baustelle", "strecke", "gleis", "haus", "nord", "sud", "sued", "west", "ost", "bruecke", "brucke", "tunnel", "strasse"]);
 /** Le nom de la liste dit par la phrase : tous ses mots, sinon UN mot qui n'appartient qu'à lui. → { wert, worte } | { mehrere } | null */
 export function nameFinden(worte, liste, { teil = true } = {}) {
-  const namen = [...new Set((liste || []).map((x) => String(x || "").trim()).filter(Boolean))].map((wert) => ({ wert, t: teile(wert) })).filter((x) => x.t.length);
+  const roh = [...new Set((liste || []).map((x) => String(x || "").trim()).filter(Boolean))], ohne = (w) => w.replace(/\([^)]*\)/g, " ").trim(), jeKern = new Map();
+  for (const w of roh) { const k = teile(ohne(w)).join(" "); jeKern.set(k, (jeKern.get(k) || 0) + 1); }
+  // « Bus 5 (Reserve) » se dit « Bus 5 » ; deux noms qui ne diffèrent que par la parenthèse la gardent.
+  const namen = roh.map((wert) => { const k = teile(ohne(wert)); return { wert, t: k.length && jeKern.get(k.join(" ")) === 1 ? k : teile(wert) }; }).filter((x) => x.t.length);
   const sitzt = (w) => worte.find((x) => x === w || (w.length >= 5 && (x === `${w}s` || x === `${w}n` || fastGleich(x, w))));
   const voll = namen.filter((n) => n.t.every(sitzt)).sort((a, b) => b.t.join("").length - a.t.join("").length);
   if (voll.length) return { wert: voll[0].wert, worte: voll[0].t.map(sitzt) };
@@ -122,6 +125,8 @@ const RE = {
   gestern: /\b(gestern|hier|yesterday|dun|dunden|wczoraj|ieri)\b/,
   tage: /\b(\d{1,3})\s*(?:tag|tage|tagen|jours?|days?|gun|dni|zile)\b/,
 };
+/** Une phrase au passé (allemand) : son jour de la semaine est derrière nous. */
+const VORBEI = /\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt)\b/;
 const montagVon = (iso) => { const d = mittag(iso); return berlinTagPlus(iso, -((d.getDay() + 6) % 7)); };
 const wocheAus = (montag) => { const d = mittag(montag); return { montag, sonntag: berlinTagPlus(montag, 6), kw: isoWeek(d), jahr: isoJahr(d) }; };
 /** L'année non dite : celle qui met le jour le plus près d'aujourd'hui ; la réponse écrit toujours la date entière. */
@@ -155,7 +160,7 @@ export function zeitLesen(text, jetzt) {
   else if (relativesDatum(text, jetzt)) setzeTag(relativesDatum(text, jetzt));
   else if (Number.isInteger(g.wochentag)) {
     // Un jour de la semaine : dans la semaine dite ; sans semaine dite, le prochain (aujourd'hui compris).
-    let iso = berlinTagPlus(z.woche.montag, g.wochentag); if (z.genannt !== "woche" && iso < heute) iso = berlinTagPlus(iso, 7);
+    let iso = berlinTagPlus(z.woche.montag, g.wochentag); if (z.genannt !== "woche") { if (VORBEI.test(n)) iso = iso >= heute ? berlinTagPlus(iso, -7) : iso; else if (iso < heute) iso = berlinTagPlus(iso, 7); }   // « Wer hat am Sonntag gearbeitet? » : le dimanche passé
     setzeTag(iso);
   } else if (!z.genannt) {
     if (RE.naechsterMonat.test(n) || RE.letzterMonat.test(n)) { const [j, m] = heute.split("-").map(Number), x = new Date(j, m - 1 + (RE.letzterMonat.test(n) ? -1 : 1), 15, 12); z.monat = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`; z.genannt = "monat"; }

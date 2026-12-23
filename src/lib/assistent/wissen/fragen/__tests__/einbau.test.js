@@ -1,5 +1,5 @@
 // S1-FRAGEN · l'intégration : clé AUS = l'assistant d'hier (jamais d'appel) ; clé AN = la question lit ce qu'il lui faut, puis répond, et la suite se comprend.
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { schalterLeserSetzen } from "../../../../schalterKarte.js";
 import { frageStellen, ansichtFuerFrage } from "../../../faktenraum.js";
 import { formulieren } from "../../../formulierung.js";
@@ -68,5 +68,15 @@ describe("S1-FRAGEN · Einbau", () => {
     const nah = formulieren(frageStellen("Nachweise irgendwas Baustelle offen", chefin, welt()), "de");
     for (const x of [f, nah]) if (x.art === "praezisierung") { expect(x.vorschlaege.length).toBeLessThanOrEqual(3); expect(x.vorschlaege.every((v) => v.ersetzen)).toBe(true); }
     for (const t of ["Wer ist Bundeskanzler?", "Wer hat Hunger?", "Wie groß ist Berlin?", "Hat jemand Geburtstag?"]) expect([t, (frageStellen(t, chefin, welt()).refus || {}).code]).toEqual([t, "nicht_erkannt"]);
+  });
+});
+describe("S1-FRAGEN · die Antwort des Zwillings", () => {
+  it("die Frage steht oben : beim Senden und mit der ersten Antwort, danach bewegt sich nichts ; AUS : nie", () => {
+    const zeilen = [{ scrollIntoView: vi.fn() }, { scrollIntoView: vi.fn() }], doc = globalThis.document, raf = globalThis.requestAnimationFrame;
+    globalThis.document = { querySelectorAll: () => zeilen }; globalThis.requestAnimationFrame = (f) => { f(); return 1; };
+    try {
+      const hoch = fragenFaden({ vorrat: {}, an: () => true }).zeigen(); hoch(); hoch(); hoch(); expect(zeilen[1].scrollIntoView).toHaveBeenCalledTimes(2); expect(zeilen[0].scrollIntoView).not.toHaveBeenCalled();
+      const aus = fragenFaden({ vorrat: {}, an: () => false }).zeigen(); aus(); expect(zeilen[1].scrollIntoView).toHaveBeenCalledTimes(2);
+    } finally { globalThis.document = doc; globalThis.requestAnimationFrame = raf; }
   });
 });
