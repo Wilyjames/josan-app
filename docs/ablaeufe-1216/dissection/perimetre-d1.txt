@@ -337,6 +337,7 @@ src/modules/ma-einreichen/krankEmpfaenger.js
 src/modules/ma-einreichen/ma-c2-verdrahtung.js
 src/modules/ma-einreichen/mq.js
 src/modules/ma-profil/ProfilMaquette.jsx
+src/modules/ma-profil/ProfilOhneAkte.jsx
 src/modules/ma-profil/ProfilTeamNachweise.jsx
 src/modules/ma-profil/anforderungKarte.js
 src/modules/ma-profil/meineDokumente.js

@@ -105,6 +105,16 @@
      "Neu, gelesen 23.12 : PUR : ukBedarf dit qui a besoin d'un lit, maHausStatus si la nuit est couverte ; un lit n'est prouvé que si la maison n'est pas trop pleine et que le lit nommé n'a pas un autre occupant ; une personne sur deux Kästen dort une fois ; bereit = chaque nuit nécessaire prouvée, jamais pour zéro besoin. Aucune écriture."
     ]
    ]
+  },
+  "src/modules/ma-profil/ProfilOhneAkte.jsx": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Neu, gelesen 23.12 : ma:profil_ohne_akte_1223 (AUS) : compte sans fiche : phrase « keine Mitarbeiter-Akte gefunden » et changement de son propre mot de passe (10 caractères, deux fois le même, un seul envoi à la fois, erreur dite) ; nurLesen : le formulaire n'est pas montré. Une écriture : supabase.auth.updateUser (l.12), citée dans ma-profil.passwortAendern."
+    ]
+   ]
   }
  },
  "manques": [],
