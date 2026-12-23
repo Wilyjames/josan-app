@@ -29,7 +29,7 @@ export function teileAusApp(profil, { jetzt = Date.now(), dazu = {}, stand: roh 
   const stand = standFuer(profil, roh);
   const f = faelleDesProfils(profil, stand, { jetzt: new Date(jetzt), speicher: null });   // la file entière : la liste met elle-même les reports à part
   f.faelle = mitQuelle(f.faelle, stand); const eigen = f.faelle && eigeneMessung(profil, stand);
-  return { SPAETER: aufschuebeLesen(speicher), ...dazu, FILES: { ...(dazu.FILES || {}), [profil]: { faelle: f.faelle, ...(eigen ? { teilweise: eigen.teilweise, offen: eigen.offen } : {}), am: f.am, grund: f.faelle ? null : "nicht gelesen", abgeglichen: gemesseneRegeln() !== null && !abgleichStand(), abgleicht: abgleichStand() === "laeuft" } } };
+  return { SPAETER: aufschuebeLesen(speicher), ...dazu, FILES: { ...(dazu.FILES || {}), [profil]: { faelle: f.faelle, ...(eigen ? { teilweise: eigen.teilweise, offen: eigen.offen, ohne: eigen.ohne } : {}), am: f.am, grund: f.faelle ? null : "nicht gelesen", abgeglichen: gemesseneRegeln() !== null && !abgleichStand(), abgleicht: abgleichStand() === "laeuft" } } };
 }
 /** La liste d'un profil depuis l'app, en un appel. */
 export const listeAusApp = (profil, { jetzt = Date.now(), personId = null, ...o } = {}) => wasLiegtBei({ profil, personId, jetzt, teile: profil === "mitarbeiter" ? o.dazu || {} : teileAusApp(profil, { jetzt, ...o }) });
