@@ -34,12 +34,14 @@ describe("eine Zeile je Sache", () => {
     await p.locator('[data-eintrag="e2"] .zn-knopf').click(); expect(await p.evaluate(() => window.auf)).toEqual([["/ziel", "e2", false]]);
     await p.locator('[data-eintrag="e2"] .zn-zeile-text').click(); const b = p.locator("dialog[open]"); await b.waitFor(); const t = await b.innerText(); for (const w of ["Sonst:", "Bis:", "Deine Aufgabe als Einsatzleiter.", "Mehr dazu", "Schicht besetzen", "06:00 Uhr"]) expect(t).toContain(w);
     await b.getByText("Schicht besetzen").click(); await p.waitForFunction(() => window.auf.length === 2); expect(await p.evaluate(() => window.auf[1])).toEqual(["/ziel", "e2", expect.any(Boolean)]);
-    await p.waitForFunction(() => !document.querySelector("dialog")); expect(await p.evaluate(() => !!(history.state && history.state.maB3Vue))).toBe(false);
+    await p.waitForFunction(() => !document.querySelector("dialog"));
   });
   it("Schließen, Escape, Hintergrund und Zurück schließen das Blatt", async () => {
     for (const zu of [() => p.getByText("Schließen").click(), () => p.keyboard.press("Escape"), () => p.mouse.click(180, 20), () => p.evaluate(() => history.back())]) {
       await p.locator('[data-eintrag="e3"] .zn-zeile-text').click(); await p.locator("dialog[open]").waitFor(); await zu(); await p.waitForFunction(() => !document.querySelector("dialog"));
     }
-    expect(await p.evaluate(() => window.auf.length)).toBe(2); expect(await p.evaluate(() => window.gehoert)).toBe(0); expect(p.fehler).toEqual([]);
+    // une seule entrée de plus, quel que soit le nombre de feuilles ; fermée par un bouton, « Zurück » en sort d'un coup
+    const vor = await p.evaluate(() => history.length); for (let i = 0; i < 3; i++) { await p.locator('[data-eintrag="e3"] .zn-zeile-text').click(); await p.getByText("Schließen").click(); } expect(await p.evaluate(() => history.length)).toBe(vor); expect(await p.evaluate(() => !!history.state.znBlatt)).toBe(true);
+    expect(await p.evaluate(() => window.auf.length)).toBe(2); expect(await p.evaluate(() => window.gehoert)).toBe(1); expect(p.fehler).toEqual([]);
   });
 });
