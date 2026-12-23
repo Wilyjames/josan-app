@@ -111,9 +111,9 @@ export function berichtMitRechten(bericht, teile, R) {
   for (const t of L(teile)) for (const w of L(t.liefert)) von.set(w, t.name)
   return L(bericht).map((e) => {
     const t = nach.get(e.name), aus = { ...e }
-    if (e.zustand === 'gesperrt') { aus.zustand = 'verborgen'; aus.text = NICHT_SICHTBAR }   // le socle l'a déjà reconnu (42501)
-    else if (e.zustand === 'fehler') {
-      const art = fehlerArt({ message: e.grund })
+    if (e.zustand === 'fehler' || e.zustand === 'gesperrt') {   // « gesperrt » : le socle a vu un 42501 ; une table fermée à tous n'en reste pas moins une faute du Teil
+      const wie = fehlerArt({ message: e.grund }), art = wie === 'fehler' && e.zustand === 'gesperrt' ? 'verborgen' : wie
+      aus.zustand = 'fehler'
       if (art === 'verborgen') { aus.zustand = 'verborgen'; aus.text = NICHT_SICHTBAR }
       else if (art === 'aus') { aus.zustand = 'aus'; aus.text = AUSGESCHALTET }
       else { aus.text = NICHT_GELESEN; if (art === 'tuer') aus.tuer = true }
