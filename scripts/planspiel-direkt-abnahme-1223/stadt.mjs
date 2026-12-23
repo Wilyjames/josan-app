@@ -62,7 +62,8 @@ export async function finden(f, name) {
 /** « Direkt · Stand HH:MM:SS » : l'heure écrite à l'écran, en ms (aujourd'hui, heure de l'appareil). null si elle n'est pas là. */
 export async function stand(f) {
   if (f.frisch) await f.frisch();
-  for (const k of f.page().frames()) { const m = /Stand\D{0,14}(\d{1,2}):(\d\d):(\d\d)/.exec(sauber(await k.evaluate(() => (document.body ? document.body.innerText : "")).catch(() => ""))); if (m && (k === f.cadre() || !(await k.evaluate(() => window.FERTIG === 1).catch(() => true)))) return k.evaluate(([h, mi, s]) => { const d = new Date(); d.setHours(+h, +mi, +s, 0); return d.getTime(); }, m.slice(1)); }
+  for (const k of f.page().frames()) { const m = /Stand\D{0,14}(\d{1,2}):(\d\d):(\d\d)/.exec(sauber(await k.evaluate(() => (document.body ? [document.body.innerText, ...[...document.querySelectorAll("#zband [title]")].map((e) => e.title)].join(" ") : "")).catch(() => "")));   // depuis la page réunie, les secondes sont dans le titre du bandeau « Live », l'écran montre HH:MM
+    if (m && (k === f.cadre() || !(await k.evaluate(() => window.FERTIG === 1).catch(() => true)))) return k.evaluate(([h, mi, s]) => { const d = new Date(); d.setHours(+h, +mi, +s, 0); return d.getTime(); }, m.slice(1)); }
   return null;
 }
 /** Tout ce qui se lit dans la fenêtre, bandeau de la scène compris (cadres cachés et app derrière exclus). */
