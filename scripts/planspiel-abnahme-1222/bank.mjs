@@ -95,10 +95,10 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
   const browser = await chromium.launch({ ...(fs.existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {}), args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 
   /** Une session : connexion réelle, puis Mein Zwilling › Planspiel, ville prête. `ort` : une autre adresse de l'app. */
-  async function sitzung({ drole = "chefin", person = null, breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600, stoerung = null } = {}) {
+  async function sitzung({ drole = "chefin", person = null, breite = 1440, hoehe, dunkel = false, planspiel = true, uhr = null, skala = 1, ruhig: ruheMs = 600, stoerung = null, zone = "Europe/Berlin" } = {}) {
     const konto = KONTEN.find((k) => (person ? k.person === person : k.drole === drole)); if (!konto) throw new Error("aucun compte pour " + (person || drole)); drole = konto.drole;   // person : le téléphone d'une personne précise (comptes de welt-voll.mjs)
     const rest = new PgRest(db, nutzer), mobil = breite <= 414;
-    const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe || (mobil ? 844 : 900) }, serviceWorkers: "block", timezoneId: "Europe/Berlin", locale: "de-DE", hasTouch: mobil, isMobile: mobil, deviceScaleFactor: skala, colorScheme: dunkel ? "dark" : "light" });
+    const ctx = await browser.newContext({ viewport: { width: breite, height: hoehe || (mobil ? 844 : 900) }, serviceWorkers: "block", timezoneId: zone, locale: "de-DE", hasTouch: mobil, isMobile: mobil, deviceScaleFactor: skala, colorScheme: dunkel ? "dark" : "light" });
     const page = await ctx.newPage();
     if (uhr) await page.clock.install({ time: uhr });
     const s = { page, ctx, konsole: [], http4: [], schreiben: [], rufe: [], fremd: [], zeiten: {}, stoerung };
