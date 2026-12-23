@@ -1,0 +1,9 @@
+#!/bin/bash
+# info.sh <port> <nom> : le compte INFO-STANDARD, module par module
+S=/tmp/claude-0/s/626725422917/scratchpad; cd $S; mkdir -p info/$2; : > info/$2/zeilen.jsonl
+python3 - "$2" <<'P' > info/$2/liste.txt
+import json
+M=[["Lage","einsatzleiter",1440,["/lage"]],["Wochenplan","einsatzleiter",1440,["/plan","/bilanz"]],["Bestaetigungen","einsatzleiter",1440,["/unbest","/durchfuehrung"]],["Leistungsnachweise","lnb",1440,["/ln"]],["Projekte","projektmanager",1440,["/projekte"]],["Projektierung","chefin",1440,["/projektierung"]],["Fuhrpark","fuhrpark",1440,["/fzliste","/fzwartung","/fzpostfach","/fzereignis"]],["Kraftstoff","kraftstoff",1440,["/fuel"]],["Material","material",1440,["/material","/matverfolgung"]],["Unterkunft","unterkunft",1440,["/unterkunft"]],["Fahrgemeinschaft","fahrgemeinschaft",1440,["/fahrgemeinschaft"]],["Personal","chefin",1440,["/stamm","/schulungen","/urlaubverw","/medizinisch"]],["QM","qm",1440,["/qmcockpit","/abweichungen"]],["Verwaltung","verwaltung",1440,["/dokumente"]],["Controlling","statistiker",1440,["/rentab"]],["Kosten","chefin",1440,["/finanzen","/statzuord","/defizit"]],["Kommunikation","einsatzleiter",1440,["/msgs","/antr","/abwesenheiten"]],["MeinZwilling","einsatzleiter",1440,["/mein_zwilling"]],["Entscheidungen","chefin",1440,["/entscheidungen"]],["Ablaeufe","chefin",1440,["/zwilling"]],["Mitarbeiter","mitarbeiter",390,["/ma/heute","/ma/plan","/ma/chat","/ma/tank","/ma/material","/ma/antr"]]]
+for m in M: print(json.dumps([m]))
+P
+while read -r l; do { echo "const MOD = $(python3 -c 'import json,sys;print(json.dumps(sys.argv[1]))' "$l"), AUS = '$S/info/$2/zeilen.jsonl', BILD = '$S/info/$2/';"; cat js/info.js; } > info/lauf.js; timeout 110 curl -s --data-binary @info/lauf.js http://127.0.0.1:$1/ | cut -c1-300; done < info/$2/liste.txt
