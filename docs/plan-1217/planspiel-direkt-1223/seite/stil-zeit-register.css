@@ -2,8 +2,8 @@
 
 /* ---- die drei Arten eines Eintrags: ein Wort, eine Farbe, eine Linie ---- */
 .zart{display:inline-block;font-style:normal;font-size:12.5px;font-weight:650;letter-spacing:.01em;border-radius:var(--r1);padding:1px 6px;margin-right:5px;line-height:1.5;white-space:nowrap;vertical-align:1px}
-.zart.a-fest{color:var(--gelb);border:1px solid var(--haar);background:color-mix(in srgb,var(--gelb) 13%,transparent)}
-.zart.a-rueck{color:var(--blau);border:1px solid var(--haar);background:color-mix(in srgb,var(--blau) 12%,transparent)}
+.zart.a-fest{color:var(--gelb);border:1px solid var(--haar);background:var(--p2)}
+.zart.a-rueck{color:var(--blau);border:1px solid var(--haar);background:var(--p2)}
 .zart.a-heute{color:var(--gelb);border:1px dotted var(--gelb);background:transparent}
 
 /* ---- Kopf: Vergleiche je Frist ---- */
@@ -31,7 +31,7 @@
 
 /* ---- was die Regel heute ansagt ---- */
 .zheutel{display:grid;gap:6px;margin:8px 0 6px}
-.zheute{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;border:1px dotted color-mix(in srgb,var(--gelb) 60%,transparent);border-radius:var(--r1);padding:7px 10px;background:var(--p2);min-width:0}
+.zheute{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;border:1px dotted var(--haar);border-radius:var(--r1);padding:7px 10px;background:var(--p2);min-width:0}
 .zheute span{font-size:12.5px;color:var(--txt)}
 .zheute b{font-size:14px;font-weight:640;white-space:nowrap}
 .zheute small{grid-column:1/-1;font-size:12.5px;line-height:1.35;color:var(--txt3);margin-top:2px}
@@ -72,7 +72,7 @@
 .ged-dt td small{font-size:12.5px;color:var(--txt3)}
 .ged-bed{display:inline-block}
 .ged-bed small{color:var(--txt2)}
-.breit .tab.zregtab{min-width:640px}
+
 .zregtab td,.zregtab th{padding:7px 6px;font-size:12.5px}
 
 /* ---- Autopilot: Alter der Kopie, Wiederaufnahme, Spur der Freigabe, Bindung ---- */
@@ -94,7 +94,7 @@
 
 /* ---- Wissen von damals: Probe der Regel (kein Vergleich) ---- */
 .zart.a-probe{background:transparent;border:1px solid var(--haar);color:var(--txt)}
-.zprobeT{display:block;margin-top:6px;padding:6px 8px;border-left:2px dashed color-mix(in srgb,var(--soft) 70%,transparent);background:var(--p2);border-radius:0 var(--r1) var(--r1) 0;font-size:12.5px;line-height:1.45;color:var(--txt2)}
+.zprobeT{display:block;margin-top:6px;padding:6px 8px;border-left:2px dashed var(--haar);background:var(--p2);border-radius:0 var(--r1) var(--r1) 0;font-size:12.5px;line-height:1.45;color:var(--txt2)}
 .zprobeT b{color:var(--txt);font-weight:600}
 .zregtab tr[data-art="probe"] td{color:var(--txt2)}
 .zregtab .zbel{color:var(--txt3)}

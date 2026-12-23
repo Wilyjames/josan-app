@@ -12,7 +12,7 @@
 .zchip.k-aus{--zc:var(--gelb);background:var(--p2)}
 .zchip.k-probe{--zc:var(--lila)}
 .zring{stroke-dasharray:3.3 3;stroke-width:2.4}
-.zprobe{font-style:normal;font-size:12.5px;font-weight:650;color:var(--lila);border:1px solid var(--haar);background:color-mix(in srgb,var(--lila) 12%,transparent);border-radius:var(--r1);padding:2px 6px;letter-spacing:.2px;white-space:nowrap}
+.zprobe{font-style:normal;font-size:12.5px;font-weight:650;color:var(--lila);border:1px solid var(--haar);background:var(--p2);border-radius:var(--r1);padding:2px 6px;letter-spacing:.2px;white-space:nowrap}
 .neben.zprobeK{border-color:var(--haar);color:var(--txt);background:var(--p2)}
 .neben.zprobeK .ico{color:var(--lila)}
 .ngl{color:var(--txt3);font-weight:500}
@@ -25,32 +25,32 @@
 
 /* Zustandszeile über der Karte */
 #zband{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap;min-height:30px;padding:3px 14px 3px 12px;background:var(--p0);border-bottom:1px solid var(--haar);font-size:11.500px;line-height:1.3;color:var(--txt2);min-width:0}
-#zband button{font-size:inherit;color:inherit;padding:3px 4px;border-radius:var(--r1);gap:7px;font-weight:500;min-width:0}
+#zband button{font-size:inherit;color:inherit;gap:7px;font-weight:500;min-width:0}
 #zband button:hover{background:var(--p3)}
-#zband .zb1{display:inline-flex;align-items:center;gap:7px;min-width:0}
-#zband .zb1 b{color:var(--txt);font-weight:640;white-space:nowrap}
+#zband .zb1{display:inline-flex;align-items:center;min-width:0}
+#zband .zb1 b{font-weight:640;white-space:nowrap}
 #zband .zb1 span{white-space:nowrap}
 #zband .zb1 span:before{content:"·";margin-right:7px;color:#5f788c}
 .zoff{width:9px;height:9px;border-radius:50%;border:1.600px solid #8fa5b6;flex:none}
 #zband .zb3{margin-left:auto;gap:8px}
 #zband .zb3 small{font-size:11px;color:var(--txt3);white-space:nowrap}
 #zband .zchip{padding:3px 8px}
-#zband.aus{background:var(--p2);border-bottom-color:var(--haar);color:#f1dfb4;padding-top:6px;padding-bottom:6px}
+#zband.aus{border-bottom-color:var(--haar);color:#f1dfb4}
 #zband.aus .zb1 b{color:#ffd98f;font-size:12.500px}
 #zband.aus .zb1 .ico{color:var(--gelb);width:16px;height:16px}
 #zband .zb2{min-width:0;flex:1 1 260px}
 #zband .zb2 b{color:var(--txt);font-weight:640}
 #zband .zb2 i{font-style:normal;opacity:.55;margin:0 3px}
-#zband .zbk{margin-left:auto;background:var(--gelb);color:#231a05;font-weight:660;padding:7px 12px;border-radius:var(--r1);font-size:12.500px;white-space:nowrap}
+#zband .zbk{margin-left:auto;background:var(--gelb);color:#231a05;font-weight:660;border-radius:var(--r1);font-size:12.500px;white-space:nowrap}
 #zband .zbk:hover{background:var(--gelb);filter:brightness(1.08)}
 #zband .zbk .ico{width:15px;height:15px}
-#zband.da{background:var(--p2);border-bottom-color:var(--haar);color:var(--txt);padding-top:6px;padding-bottom:6px}
+#zband.da{border-bottom-color:var(--haar);color:var(--txt)}
 #zband.da .zb1 b{color:var(--txt);font-size:12.500px}
 #zband.da .zb1 .ico{color:var(--mint);width:16px;height:16px}
 #zband.da .zbk{background:var(--mint);color:#06231d}
 @media(min-width:951px){#flaeche{grid-template-rows:auto minmax(0,1fr)}#zband{grid-column:1;grid-row:1}#stadt{grid-column:1;grid-row:2}#seite{grid-column:2;grid-row:1/3}}
-@media(min-width:741px) and (max-width:950px){#rahmen.voll #stadt{height:calc(100dvh - 90px)}}
-@media(max-width:740px){#zband{font-size:10.500px;padding:3px 8px 3px 6px;gap:2px 8px}#zband .zb3 small{font-size:10.500px}#zband .zb3 .zchip>span{display:none}#zband .zchip{font-size:10.500px}#zband .zbk{font-size:12px}#zband.aus .zb1 b,#zband.da .zb1 b{font-size:12px}#rahmen.voll #stadt{height:calc(100dvh - 136px)}}
+
+@media(max-width:740px){#zband .zb3 small{font-size:10.500px}#zband .zb3 .zchip>span{display:none}#zband .zchip{font-size:10.500px}#zband .zbk{font-size:12.5px}#zband.aus .zb1 b,#zband.da .zb1 b{font-size:12.5px}}
 
 /* Reiter über den Zahlen oben links: Welche Zeit zeigen sie? */
 #werte{top:20px}
@@ -72,8 +72,8 @@
 #zeit.zvor .marken button{display:block}
 #zeit.zvor .marken button.li:before{left:0}
 #zeit.zvor .marken button.re:before{left:auto;right:0}
-@media(max-width:740px){#zeit.zvor .schiene{margin-right:18px}#zeit.zvor .marken button,#zeit.zvor .marken button.li,#zeit.zvor .marken button.re{font-size:10px;transform:translateX(-50%);padding:4px 1px}#zeit.zvor .marken button.li:before,#zeit.zvor .marken button.re:before{left:50%;right:auto}}
-@media(max-width:380px){#zeit.zvor .marken button,#zeit.zvor .marken button.li,#zeit.zvor .marken button.re{font-size:9px;padding:4px 0;letter-spacing:-.1px}}
+@media(max-width:740px){#zeit.zvor .schiene{margin-right:18px}#zeit.zvor .marken button,#zeit.zvor .marken button.li,#zeit.zvor .marken button.re{font-size:11px;transform:translateX(-50%);padding:4px 1px}#zeit.zvor .marken button.li:before,#zeit.zvor .marken button.re:before{left:50%;right:auto}}
+@media(max-width:380px){#zeit.zvor .marken button,#zeit.zvor .marken button.li,#zeit.zvor .marken button.re{font-size:11px;padding:4px 0;letter-spacing:-.1px}}
 @media(max-width:345px){#zeit.zvor .marken button:not(.an):not(.li):not(.re){color:transparent;pointer-events:none}#zeit.zvor .marken:has(button:nth-child(2).an) button.li,#zeit.zvor .marken:has(button:nth-child(4).an) button.re{color:transparent}}
 
 /* Karte in der Vorschau: Die Spur ist gepunktet und steht, die Uhr steht bei 46 % des Weges */
@@ -88,7 +88,7 @@
 .hinw span{min-width:0}
 .teil>.hinw{margin-top:10px}
 .teil>.zchip+h2{margin-top:11px}
-.znach{border:1px solid var(--haar);background:color-mix(in srgb,var(--mint) 8%,transparent);border-radius:var(--r1);padding:9px 11px;margin:9px 0 4px}
+.znach{border:1px solid var(--haar);background:var(--p2);border-radius:var(--r1);padding:9px 11px;margin:9px 0 4px}
 .znach b{display:flex;gap:6px;align-items:center;color:var(--txt);font-size:12.5px}
 .znach b .ico{width:15px;height:15px;color:var(--mint)}
 .znach p{font-size:12.5px;margin-top:4px}
@@ -119,7 +119,7 @@
 .zbhf small.zf i{font-style:normal;color:var(--txt3);white-space:nowrap}
 .zbhf strong{font-size:14px;white-space:nowrap;font-weight:640;margin-top:2px}
 .zbhf.ohne{border-style:dashed;background:none}
-.zan{display:flex;gap:8px;align-items:flex-start;margin-top:9px;border:1px solid var(--haar);background:color-mix(in srgb,var(--lila) 8%,transparent);border-radius:var(--r1);padding:8px 10px;font-size:12.5px;line-height:1.42;color:var(--txt)}
+.zan{display:flex;gap:8px;align-items:flex-start;margin-top:9px;border:1px solid var(--haar);background:var(--p2);border-radius:var(--r1);padding:8px 10px;font-size:12.5px;line-height:1.42;color:var(--txt)}
 .zan.plan{border:1px solid var(--haar);background:none;color:var(--txt)}
 .zplanE{font-style:normal;font-size:12.5px;font-weight:650;color:var(--txt);border:1px solid var(--haar);border-radius:var(--r1);padding:2px 6px;letter-spacing:.2px;white-space:nowrap}
 .zwart{margin-top:9px}
@@ -150,7 +150,7 @@
 .ztab td,.ztab th{padding:7px 5px}
 .ztab th{font-size:12.5px}
 .ztab td:not(:first-child),.ztab th:not(:first-child){text-align:right;white-space:nowrap}
-.ztab .zneu{color:var(--txt);background:color-mix(in srgb,var(--gelb) 15%,transparent)}
+.ztab .zneu{color:var(--txt);background:var(--p2)}
 .zrueck{margin-top:10px}
 .zrueck td:first-child{white-space:nowrap}
 .zrueck td:nth-child(3),.zrueck th{white-space:normal!important}

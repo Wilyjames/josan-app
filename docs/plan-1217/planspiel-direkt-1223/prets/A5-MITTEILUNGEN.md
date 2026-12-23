@@ -62,3 +62,7 @@ Vérifié juste, rien à corriger : une cloche par personne pour un message de B
 ## Reste
 - Baustellen-Postfach : photo, cloche et clic regardés ; les LN qu'il contient sont à P4.
 - Les autres types de cloches n'ont été comparés au menu que par lecture automatique du code, sans clic.
+
+## Lot 11, une semaine de Lohn (ligne de la Réserve)
+Affichage seulement, sans clé ni migration. Bancs : `lohn/__tests__/a5-lohn-monat-erklaert-brutto-1223`, puis la série Lohn, Statistik et gardes : 6 881 verts, les deux rouges suivaient l'ancien texte du code et sont adaptés.
+Rouge qui n'est pas à A5 : `ma-optionen-1219` (④) à cause du commit 049bdae7342 (« Anträge », feuille du téléphone), à nommer dans la liste fermée de son auteur.
