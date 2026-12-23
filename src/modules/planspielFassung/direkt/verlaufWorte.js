@@ -139,13 +139,13 @@ export const NICHTS = { person: 'wessen Zugang, steht nicht im Verlauf', sache: 
 const ANTWORT = { schicht_bestaetigt: 'hat zugesagt', schicht_abgelehnt: 'hat abgesagt', woche_bestaetigt: 'hat die ganze Woche zugesagt', schicht_pendeln: 'pendelt und braucht kein Bett' }
 const OHNE_BS = 'Baustelle steht nicht im Verlauf'
 /** Les parties → la phrase. `wann` : le jour ou la semaine, déjà en mots. */
-export function satzAus(o, { akt, dom, wo, wann, extra, person, kopfPerson }) {
+export function satzAus(o, { akt, dom, wo, ohneBs = false, wann, extra, person, kopfPerson }) {
   if (o.satz) return o.satz
   if (o.zu) return `${o.wort}: ${o.was}`
   const ort = wo || o.bs || '', a = ANTWORT[akt], n = a && (person || kopfPerson)
   if (akt === 'plan_kasten_uebernommen' && kopfPerson) return ort ? `${kopfPerson} plant jetzt ${[ort, wann].filter(Boolean).join(', ')}` : `${kopfPerson} plant jetzt${wann ? ' die ' + wann : ': Baustelle steht nicht im Verlauf'}`
   if (akt === 'plan_kasten_freigegeben') return ort ? `${[ort, wann].filter(Boolean).join(', ')}: Planung abgegeben` : `Planung abgegeben: ${[OHNE_BS, wann].filter(Boolean).join(', ')}`
   if (akt === 'personenzeile_geloescht' && !ort) return `${o.wort}: ${[OHNE_BS, wann].filter(Boolean).join(', ')}`
-  const fahrt = o.vor ? [o.vor === 'Fahrt' && ort ? `Fahrt nach ${ort}` : o.vor] : [ort], teile = [n ? '' : o.was, n ? '' : o.wer, ...fahrt, wann, o.mo, extra, o.extra].filter((x, i, l) => x && l.indexOf(x) === i)
+  const fahrt = o.vor ? [o.vor === 'Fahrt' && ort ? `Fahrt nach ${ort}` : o.vor, !ort && ohneBs ? OHNE_BS : ''] : [ort || (ohneBs ? OHNE_BS : '')], teile = [n ? '' : o.was, n ? '' : o.wer, ...fahrt, wann, o.mo, extra, o.extra].filter((x, i, l) => x && l.indexOf(x) === i)
   return `${n ? `${n} ${a}` : o.wort}: ${teile.length ? teile.join(', ') : NICHTS[dom === 'zugaenge' ? 'person' : 'sache']}`
 }
