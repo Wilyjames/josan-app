@@ -9,7 +9,7 @@
 //
 //  AUS (clé absente ou ≠ "an") : zustandAn() faux → rien n'est lu, rien n'est publié, la file d'hier à l'octet.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { faktenFuer } from "./abweichungTitel.js";
 import { spaeterAn, spaeterOffen } from "../../lib/start1223/schlange.js"; import { REGEL_ANKER } from "../zwillingRegler/anker.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { objektFuerFakt } from "../zwillingRegler/conceptReste/objekte.js";   // Z1 C-reste (13.12) R7 — AUS : rien
 
 export const ZUSTAND_SCHALTER = "zwilling:ein_zustand_1213";
@@ -66,7 +66,7 @@ export function zustandMischen(profil, liste, erreichbar, stand = STAND) {
   if (!stand || !stand.ich.includes(profil)) return liste;
   const da = new Set(liste.map((e) => String(e.id).toLowerCase()));
   const plus = [];
-  for (const f of stand.fakten) {
+  for (const f of faktenFuer(profil, stand.fakten)) {   // S5 23.12 : le titre d'une Abweichung suit la règle de son registre
     if (!f || !f.id) continue;
     const lokal = f.quelle === "kompass" ? String(f.id).replace(/^kompass:/, "") : null;
     if (da.has(f.id) || (lokal && da.has(lokal))) continue;
@@ -85,7 +85,8 @@ export function zustandNurServer(profil, erreichbar, stand = STAND) {
   if (!stand || !stand.ich.includes(profil)) return null;
   const raus = [];
   const gesehen = new Set();
-  const eigen = eigeneMessung(profil, stand); for (const f of eigen ? eigen.fakten : stand.fakten) {
+  const eigen = eigeneMessung(profil, stand);
+  for (const f of faktenFuer(profil, eigen ? eigen.fakten : stand.fakten)) {   // S5 23.12 : le titre d'une Abweichung suit la règle de son registre
     if (!f || !f.id) continue;
     const lokal = f.quelle === "kompass" ? String(f.id).replace(/^kompass:/, "") : null;
     const id = String(lokal || f.id).toLowerCase();
