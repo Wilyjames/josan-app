@@ -98,7 +98,7 @@ Les autres : `compte4/CLES-ETEINTES-C4-1223.md` ; K7 donne la liste à jour.
 ## 4. Pas encore réuni : chaque branche, à réunir ou à écarter avec sa preuve
 Une branche d'essai, de page ou remplacée est ici aussi, pour que rien ne se perde. K7 a déjà jugé les plus anciennes (`compte4/INVENTAIRE-LOTS-1223.md`).
 
-**Verdicts de LOTS-RESTES (23.12., 23:30)**, comparés ligne à ligne avec `c4/h98-konto-1223` @ 0c26a5d4d41 et `c4/next-tout-1223` @ 8777f4795b3. RÉUNIE = manquait, maintenant dans `c4/lots-restes-1223` (app). PAGE = page du Leitwerk, dans `c4/lots-restes-seite-1223` ; elle n'a pas été construite ici, il manque les données de `echt/bau`. DONNÉE À UN AUTRE = pas jugée ici.
+**Verdicts de LOTS-RESTES (23.12., 23:30)**, comparés ligne à ligne avec `c4/h98-konto-1223` @ 0c26a5d4d41 et `c4/next-tout-1223` @ 8777f4795b3. RÉUNIE = manquait, maintenant dans `c4/lots-restes-1223` (app) ; les huit premiers lots sont déjà dans `c4/next-tout-1223` (3890d40edbd). PAGE = page du Leitwerk, dans `c4/lots-restes-seite-1223` ; elle n'a pas été construite ici, il manque les données de `echt/bau`. DONNÉE À UN AUTRE = pas jugée ici.
 
 | Branche | sha | Date | Dernier commit | Verdict | Où, ou par quoi |
 |---|---|---|---|---|---|
@@ -106,7 +106,7 @@ Une branche d'essai, de page ou remplacée est ici aussi, pour que rien ne se pe
 | `c4/abnahme-2-essai-1222` | e787c523db4 | 22.12-13:02 | Merge remote-tracking branch 'origin/c2/fix-ville-lente-1222' into c4/abnahme-2-essai-1222 | ESSAI | aucun code propre |
 | `c4/abnahme-profile-1222` | 53496599555 | 22.12-14:47 | EN PAUSE : AU-7.7, essai des quinze profils, constats pas encore reportés | DÉPASSÉE | essais ; son correctif de rechargement est remplacé par e9dfd467c38 (lib/neuladung.js) |
 | `c4/app-a1-baustelle-1223` | 5a3621e192b | 23.12-20:47 | Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour | RÉUNIE | manquait : la carte de la Baustelle (baustelle:karte_1223, éteinte) |
-| `c4/app-a3-nichtgelesen-1223` | 5fc134cab03 | 23.12-21:34 | Source tombée : plus de faux 0 ni de « keine » sur douze profils | DONNÉE À UN AUTRE | pas jugée ici |
+| `c4/app-a3-nichtgelesen-1223` | 5fc134cab03 | 23.12-21:34 | Source tombée : plus de faux 0 ni de « keine » sur douze profils | RÉUNIE | manquait en partie ; dans `c4/lots-restes-1223` @ 6342e785531, après les huit lots |
 | `c4/app-a4-ressourcen-1223` | 79381961d62 | 23.12-22:26 | Garde d'App.jsx : le commit d'A4 est nommé | DONNÉE À UN AUTRE | pas jugée ici |
 | `c4/app-a6-leitung-1223` | 49817e2dcfc | 23.12-21:43 | QM : les listes de choix d'une Abweichung n'ont plus deux cadres ; banc du téléphone | DÉJÀ LÀ | 2a0ab3a4dec est dans next-tout ; donnée à un autre |
 | `c4/app-css-buero-1223` | 7a288d54bcb | 23.12-22:39 | Merge branch 'c4/next-tout-1223' of https://github.com/Wilyjames/josan-app into c4/app-css-buero-1223 | DÉJÀ LÀ | 7a288d54bcb est dans next-tout |
@@ -175,7 +175,7 @@ Une branche d'essai, de page ou remplacée est ici aussi, pour que rien ne se pe
 | `c4/ma-tete-1223` | 6e64e5631b2 | 23.12-12:43 | MA-1 : une seule source pour « vor Ort », un seul nombre pour la semaine, la dernière réponse du passager | DÉJÀ LÀ | dans une forme plus récente |
 | `c4/ma-tete-1223b` | 9b95e052bd5 | 23.12-18:34 | MA-1 : présence ou Fahrgemeinschaft pas lues : Heute et Team le disent ; un geste en attente part aussi à la reconnexi | DÉJÀ LÀ | dans une forme plus récente |
 | `c4/ma2-josan-sieben-1223` | 1674b4b58a4 | 23.12-17:32 | Abnahme Smart + Josan: sieben weitere Büroprofile auf eec79b33092, 360 und 1440 | ESSAI | bancs seulement |
-| `c4/personalkosten-summe-1223` | 9d4df2c27ad | 23.12-21:56 | Banc de la chaîne (NACH) : la migration de ce lot y est inscrite | RÉUNIE | manquait : migration 20261223540100, clé éteinte ; question de droits au Chef avant d'allumer |
+| `c4/personalkosten-summe-1223` | 9d4df2c27ad | 23.12-21:56 | Banc de la chaîne (NACH) : la migration de ce lot y est inscrite | RÉUNIE | migration 20261223540100 ; le code part, la clé `planspiel:personalkosten_summe_1223` reste éteinte : le Chef veut lire et approuver chaque changement de droits |
 | `c4/qm-ville-1223` | 210b1d890e5 | 23.12-20:26 | Quality Manager : ce qui vient passe avant ce qui est passé, chaque cas porte son chemin, essai dans la vraie page | RÉUNIE | par seite-app-1223 |
 | `c4/s2-heute-lesen-1223` | e41cb997c77 | 23.12-19:20 | heute-lesen.sql lit les 36 réglages qui manquaient (Bewertung, Projekte, Standardwerte, Dokument-Typen, Netz, Tagesberi | RÉUNIE | manquait : un outil, 36 réglages de plus |
 | `c4/s2-kalender-1223` | 104b158322c | 23.12-21:06 | Leitwerk, page : les cartes ouvertes au toucher sont courtes ; en haut ce qui sert et un bouton, l'information fermée e | PAGE | contenue dans s2-tafeln-1223 (0fdf654f4bf) |
