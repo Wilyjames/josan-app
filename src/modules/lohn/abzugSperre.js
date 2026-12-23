@@ -38,7 +38,7 @@ export function abzugSperreVon(abfragen = []) {
 // ============================================================
 /** Les sources dont l'argent du mois dépend : retenues, absences payées, Sonderfälle, compte AZK. */
 export const LOHN_QUELLEN = Object.freeze(["state:sonstige_antraege", "state:fuelreq", "state:lohnabzug_fuhrpark",
-  "state:antraege", "state:lohnsonderfall", "state:azkeinstellungen", "state:azkkorrektur", "state:nachweis"]);
+  "state:antraege", "state:lohnsonderfall", "state:lohneinstellungen", "state:azkeinstellungen", "state:azkkorrektur", "state:nachweis"]);
 export const GRUNDLAGE_SPERRE_FEHLER = "Lohn-Grundlagen nicht geladen — Export, Abzug und Abschluss gesperrt, sonst wären Beträge falsch. Seite neu laden.";
 export const GRUNDLAGE_SPERRE_LAEDT = "Lohn-Grundlagen werden geladen — gleich noch einmal versuchen.";
 

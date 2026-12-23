@@ -102,6 +102,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   };
   const set = (f) => (e) => setForm({ ...form,
     [f]: f === "datevPersonalnr" ? datevPnrEingabe(e.target.value) : f === "nichtAbrechnen" ? e.target.checked : e.target.value });
+  const gueltig = (f) => (g) => setLesbar((x) => ({ offen, felder: { ...(x.offen === offen ? x.felder : {}), [f]: g } }));   // 23.12 : « 3.000 » se lit 3 000 € (hier : 3,00 €), une frappe illisible ferme « Speichern »
   const geaendert = (f) => String(form[f] ?? "") !== String(start[f] ?? "");
   const ficheFelder = () => {
     const out = {};
@@ -258,7 +259,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
             <label>{tt("Austritt")}<DatumFeld className="inp" value={form.austritt} disabled={ficheGesperrt} onChange={set("austritt")} /></label>
             <label>{tt("DATEV-PNr.")}<input className="inp" inputMode="numeric" maxLength={5} value={form.datevPersonalnr}
               disabled={ficheGesperrt || !pnr} title={pnr ? tt("DATEV-Personalnummer: 1–5 Ziffern, eindeutig") : tt(DATEV_PNR_RECHT_FEHLT)} onChange={set("datevPersonalnr")} /></label>
-            <label>{tt("Urlaubsanspruch (Tage/Jahr)")}<ZahlFeld className="inp" nachkomma={1} min="0" max="60" value={form.urlaubTage} placeholder={urlaubSaisieFestAn() ? (fiche && droitFest(fiche) != null ? String(droitFest(fiche)) : tt(URLAUB_NICHT_ERFASST)) : undefined} disabled={ficheGesperrt} onGueltig={(g) => setLesbar({ offen, felder: { urlaubTage: g } })} onChange={set("urlaubTage")} /></label>
+            <label>{tt("Urlaubsanspruch (Tage/Jahr)")}<ZahlFeld className="inp" nachkomma={1} min="0" max="60" value={form.urlaubTage} placeholder={urlaubSaisieFestAn() ? (fiche && droitFest(fiche) != null ? String(droitFest(fiche)) : tt(URLAUB_NICHT_ERFASST)) : undefined} disabled={ficheGesperrt} onGueltig={gueltig("urlaubTage")} onChange={set("urlaubTage")} /></label>
           </div>
           {urlaubRegelTageAn() && <ArbeitstageKaesten wert={form.arbeitstage} disabled={ficheGesperrt}
             onChange={(v) => setForm({ ...form, arbeitstage: v })} />}
@@ -272,11 +273,11 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
                 <option value="stunden">{tt("Stundenlohn (Grundlohn)")}</option>
               </JosanWahl></label>
             {form.modus === "fix"
-              ? <label>{tt("Fixgehalt (€/Monat)")}<input className="inp" inputMode="decimal" value={form.fixgehalt} disabled={!konditionen} onChange={set("fixgehalt")} /></label>
-              : <label>{tt("Stundenlohn (€/h)")}<input className="inp" inputMode="decimal" value={form.stundenlohn} disabled={!konditionen} onChange={set("stundenlohn")} />{form.stundenlohnAb && <span className="hint" data-anker="lohn.buero-personal.satz-ab">{tt("gilt ab")} {tag(form.stundenlohnAb)}</span>}</label>}
-            <label>{tt("Soll Tag (h)")}<input className="inp" inputMode="decimal" value={form.stundenTag} disabled={!konditionen} onChange={set("stundenTag")} /></label>
-            <label>{tt("Soll Woche (h)")}<input className="inp" inputMode="decimal" value={form.stundenWoche} disabled={!konditionen} onChange={set("stundenWoche")} /></label>
-            <label>{tt("Soll Monat (h)")}<input className="inp" inputMode="decimal" value={form.stundenMonat} disabled={!konditionen} onChange={set("stundenMonat")} /></label>
+              ? <label>{tt("Fixgehalt (€/Monat)")}<ZahlFeld className="inp" geld value={form.fixgehalt} disabled={!konditionen} onGueltig={gueltig("fixgehalt")} onChange={set("fixgehalt")} /></label>
+              : <label>{tt("Stundenlohn (€/h)")}<ZahlFeld className="inp" punktIstDezimal value={form.stundenlohn} disabled={!konditionen} onGueltig={gueltig("stundenlohn")} onChange={set("stundenlohn")} />{form.stundenlohnAb && <span className="hint" data-anker="lohn.buero-personal.satz-ab">{tt("gilt ab")} {tag(form.stundenlohnAb)}</span>}</label>}
+            <label>{tt("Soll Tag (h)")}<ZahlFeld className="inp" punktIstDezimal value={form.stundenTag} disabled={!konditionen} onGueltig={gueltig("stundenTag")} onChange={set("stundenTag")} /></label>
+            <label>{tt("Soll Woche (h)")}<ZahlFeld className="inp" punktIstDezimal value={form.stundenWoche} disabled={!konditionen} onGueltig={gueltig("stundenWoche")} onChange={set("stundenWoche")} /></label>
+            <label>{tt("Soll Monat (h)")}<ZahlFeld className="inp" punktIstDezimal value={form.stundenMonat} disabled={!konditionen} onGueltig={gueltig("stundenMonat")} onChange={set("stundenMonat")} /></label>
           </div>
           {fehler && <div className="hint" role="alert">{fehler}</div>}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
