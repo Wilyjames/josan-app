@@ -1,5 +1,6 @@
 // C2-KONZEPT-RECHTE · 23.12.2026 — LA PAGE AVEC LE VRAI PAQUET DE CHAQUE PROFIL. Paquets écrits par `profile.mjs --pakete <dossier>` (monde inventé, RLS du profil).
 //   node scripts/planspiel-direkt-1223/profile-pakete.mjs <dossier seite> <dossier public> <dossier pakete> [images]
+// Un « € » seul sur sa ligne est l’icône des Finanzen, pas un montant : le nombre et le signe doivent se suivre.
 // Le profil arrive chez lui, sans erreur ; toutes ses maisons et tous ses Fälle s'ouvrent ; aucun montant hors direction ; un refus se lit « nicht sichtbar ».
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'
 import { SEITE_VON } from '../../src/modules/planspielFassung/direkt/ich.js'
@@ -14,7 +15,7 @@ for (const [app, k] of Object.entries(SEITE_VON)) for (const [w, h] of [[1440, 9
   ok(N + 'die Stadt steht', da && da.art === 'gezeigt', JSON.stringify(da) + ' ' + fehler.join(' | ')); if (!da || da.art !== 'gezeigt') { await p.close(); continue }
   let f = null; for (const r of p.frames().slice(2)) { try { if (await r.evaluate(() => window.FERTIG === 1 && window.frameElement && window.frameElement.className === '')) f = r } catch { /* ancien cadre */ } }
   const r = await f.evaluate((k) => {
-    const aus = { profil: S.profil, haeuser: 0, faelle: 0, kaputt: [], geld: [], zu: [] }, GELD = /\d[\d.]*(,\d+)?\s?€/, text = () => document.body.innerText, pruef = (was) => { const t = text(); if (GELD.test(t)) aus.geld.push(was + ' ' + t.match(GELD)[0]) }
+    const aus = { profil: S.profil, haeuser: 0, faelle: 0, kaputt: [], geld: [], zu: [] }, GELD = /\d[\d.]*(,\d+)?[ \u00a0\u202f]?€/, text = () => document.body.innerText, pruef = (was) => { const t = text(); if (GELD.test(t)) aus.geld.push(was + ' ' + t.match(GELD)[0]) }
     pruef('Ankunft')
     for (const h of Object.keys(HAUS)) { try { act('haus:' + h); aus.haeuser++; pruef(h); if (/für dein Profil nicht sichtbar/i.test(text())) aus.zu.push(h) } catch (e) { aus.kaputt.push(h + ': ' + e.message) } }
     for (const x of faelle()) { try { act('fallId:' + x.id); aus.faelle++; pruef(x.id) } catch (e) { aus.kaputt.push(x.id + ': ' + e.message) } }
@@ -22,7 +23,7 @@ for (const [app, k] of Object.entries(SEITE_VON)) for (const [w, h] of [[1440, 9
     return aus
   }, k)
   ok(N + 'eigenes Profil', r.profil === k, r.profil); ok(N + 'Häuser und Fälle öffnen', r.haeuser > 15 && !r.kaputt.length, r.kaputt.slice(0, 3).join(' | ')); ok(N + 'keine Fehler', !fehler.length, fehler.slice(0, 3).join(' | '))
-  const leitung = ['gf', 'ad'].includes(k); if (k !== 'gf') ok(N + 'kein Betrag', !r.geld.length, r.geld.slice(0, 3).join(' | '))
+  const leitung = ['gf', 'ad'].includes(k); if (k !== 'gf') ok(N + 'kein Betrag', !r.geld.length, r.geld.slice(0, 3).join(' | ')); else ok(N + 'Gegenprobe: die Leitung sieht Beträge', r.geld.length > 0)
   ok(N + (leitung ? 'Einstellungen offen' : 'Einstellungen: nicht sichtbar'), leitung ? r.einst.length > 500 : /Für dein Profil nicht sichtbar/.test(r.einst), r.einst.slice(0, 80)); ok(N + (leitung ? 'nichts verborgen' : 'Verborgenes ist gesagt'), leitung ? !r.zu.length : r.zu.length > 0, r.zu.join(','))
   if (w === 1440) console.log(`${app}: ${r.haeuser} Häuser, ${r.faelle} Fälle, nicht sichtbar in: ${r.zu.join(', ') || '—'}`); if (BILD) await p.screenshot({ path: path.join(BILD, `${app}-${w}.png`) }); await p.close()
 }
