@@ -1,6 +1,6 @@
 # S4-VERBUNDEN : ce qui existe, ce qui manque (code lu le 23.12., tête c8df5beecde)
 
-> **23.12., après les trois lots :** tout ce qui est marqué MANQUE ci-dessous est fait, clé `josan:zwilling_eins_1223`, sauf « Was wäre, wenn » (toujours seulement dans la Lage). Détail et limites : `prets/S4-VERBUNDEN.md`. Le tableau reste l'état d'avant.
+> **23.12., après les trois lots :** les groupes, les clics, l'écran Audit-Probe et les « Warum? » marqués MANQUE ci-dessous sont faits, clé `josan:zwilling_eins_1223`, sauf « Was wäre, wenn » (toujours seulement dans la Lage). Détail et limites : `prets/S4-VERBUNDEN.md`. Le tableau reste l'état d'avant.
 
 **En une phrase : les huit boutons « Verbunden » existent et sont allumés en production (`smart.verbunden_alle` = ein), mais une bonne partie de ce qu'ils promettent n'arrive pas à l'écran, et le clic manque ou ne vise rien.**
 

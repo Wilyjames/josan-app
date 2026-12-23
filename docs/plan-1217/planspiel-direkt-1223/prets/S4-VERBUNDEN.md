@@ -20,7 +20,7 @@
 ## Vu dans l'app montée (base inventée, clés de la prod)
 - Direction : huit objets à 360 et 768 clair, 360 et 1440 sombre ; clics vérifiés ; aucun débordement, cibles d'au moins 44, aucune erreur de page. Clé éteinte à 360 : l'ancien volet. Audit-Probe : direction et QM, puis Projektmanager plus tôt dans la journée. Warum : 360 et 1440.
 - Fait sur 6151bac ; pas rejoué après la dernière réunion avec la tête (61f45ff), qui n'a apporté que le code des autres lots.
-- Vitesse, téléphone, CPU ×4 : volet lisible en 1,5 à 1,6 s joué seul ; une fois 2,01 s avec un second essai en parallèle. L'ancien volet, mesuré de la même façon : 1,2 s.
+- Vitesse, téléphone, CPU ×4 : volet lisible en 1,5 à 1,6 s joué seul ; une fois 2,01 s avec un second essai en parallèle. L'ancien volet : 1,2 s dans le même essai (avec un second en parallèle). Premières lignes, joué seul : 0,7 à 1,0 s pour les deux. Pas plus rapide que l'ancien, donc, mais bien plus complet.
 
 ## Tests
 - Garde de la maison, 1103 fichiers, UTC, sur 6151bac : **23 rouges, les 23 de la tête 1132842ae39 seule** : comparés un par un, messages identiques sauf le compte de `audit-schirm-rendu`, qui a un écran de plus des deux côtés (le mien, déclaré). Aucun n'est de ce lot.
@@ -41,4 +41,4 @@
 `App.jsx` (8 lignes complétées, aucune ajoutée), `AkteAnsicht`, `LohnBereich`, `BoxKarte`, `Lage`, `GfCockpit`, `StatistikBereich`, `VerbundenTiroir`. Bancs : liste fermée `src/__tests__/smart-verbunden-1223/`, et mes ajouts nommés dans ceux qui épinglent ces fichiers.
 
 ## Images
-`compte4/captures/zwilling-1223/S4-*` ; « vorher » = clé éteinte.
+`compte4/captures/zwilling-1223/S4-*` ; « vorher » : pour Verbunden, clé éteinte ; pour Audit-Probe, avant d'avoir lancé la probe.
