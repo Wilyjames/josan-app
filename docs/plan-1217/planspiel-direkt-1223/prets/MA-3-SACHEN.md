@@ -43,3 +43,9 @@ La suite entière ; la réunion avec MA-1, MA-2, MA-TELEFON ; un vrai téléphon
 - L'app du Mitarbeiter n'a pas de choix de langue ni d'entrée « App installieren » dans le menu. Voulu ?
 
 **Retour :** revenir au commit d'avant.
+
+## Lot 2, 23.12. : `c4/ma-sachen-1223` @ e64743534d0
+Construit sur `c4/ma-tete-1223` @ 6e64e5631b2. MA-RECETTE a jugé BON les trois points joués du lot 1.
+- Trois mots techniques retirés : Push au Plan, Kamera, « Eigentum der Maßnahme nicht gelesen » (`src/lib/entscheidungen.js`, le bureau lit aussi la nouvelle phrase).
+- Tests : 432 fichiers voisins, UTC, sans les pglite : 18 rouges, les 18 mêmes sur la tête sans mes lignes. Rien de rouge ne vient de MA-3.
+- Tableau : 21 FAIT, 20 MANQUE.

@@ -1,6 +1,6 @@
 # MA-3 · Meine Sachen : tableau des écrans et des gestes
 
-Branche `c4/ma-sachen-1223` @ 05e0694e241, base 630a1ddafe2 (h96e). Vraie app compilée, monde inventé, 23.12.
+Branche `c4/ma-sachen-1223` @ e64743534d0, construite sur la tête du Mitarbeiter `c4/ma-tete-1223` @ 6e64e5631b2. Les lignes 1 à 35 ont été jouées sur le lot 1 (05e0694e241) ; les lignes 36 à 41 sur la tête réunie. Vraie app compilée, monde inventé, 23.12.
 Image avant/après à 360 : `docs/plan-1217/compte4/captures/ma-sachen-1223/lot1-avant-apres-360.jpg` (noms inventés).
 
 **D'où vient la liste :** `scripts/ma-sachen-1223/inventar.mjs` la calcule depuis le code. Profil 41 boutons et 17 champs ; Anträge 44 et 18 ; Tank 41 et 9 ; Fahrzeug 12 et 16 ; Chat 54 et 8 ; Suche 3 et 1 ; Glocke 3 et 0. Les gestes ci-dessous regroupent ces boutons ; un geste absent du tableau vaut MANQUE.
@@ -8,7 +8,7 @@ Image avant/après à 360 : `docs/plan-1217/compte4/captures/ma-sachen-1223/lot1
 **Personnes :** Schicht aujourd'hui (Enno), aucune cette semaine (Kira), nuit avec Unterkunft (Elif), conducteur avec véhicule et Tank (Linus), compte neuf (Nele).
 **Rapide ? :** changement d'onglet à 360, processeur ×4, réseau 9 Mbit/s et 60 ms, trois passages : Stunden 0,3 à 1,8 s ; Team 0,6 s ; Tank 0,3 s ; Anträge 0,2 s ; Profil 0,4 s ; pareil avant et après. **Le démarrage à froid n'est pas mesuré.** Le serveur du banc est local : la vraie base peut être plus lente.
 **CSS :** Heute, Plan, Stunden, Team, Tank, Material, Anträge et Profil mesurés à 320, 360 (sombre), 390, 414, 768, 1024, 1440 (clair et sombre) : aucune page trop large. Les défauts de forme sont chez CSS-TELEFON ; tant qu'ils ne sont pas repris, l'écran reste MANQUE.
-**Console :** une erreur partout, le 403 `bautagebuch_liste` (corrigé par MA-2, pas dans ma branche). Une autre à « Zusage zurückziehen » (ligne 27).
+**Console :** sur la tête réunie, les gestes des lignes 36 à 41 sont sans erreur ; le 403 `bautagebuch_liste` n'y est plus. Reste le 403 à « Zusage zurückziehen » (ligne 27).
 **Ordinateur :** à 1024 et 1440 les huit écrans sont ouverts et mesurés, mais les gestes n'y sont pas joués.
 
 ## Écrans
@@ -55,5 +55,13 @@ Image avant/après à 360 : `docs/plan-1217/compte4/captures/ma-sachen-1223/lot1
 | 33 | App installieren | seulement sur la page de connexion | aucun | aucune | MANQUE |
 | 34 | Sprache | aucun choix de langue dans l'app du Mitarbeiter | aucun | écran | MANQUE : décision |
 | 35 | Lectures lentes de `state:unterkunft`, `state:antraege` | non regardé | aucun | aucune | MANQUE |
+| 36 | AU nachreichen, après une Krankmeldung sans AU | oui | aucun | écran | FAIT |
+| 37 | Urlaub genehmigt : « Änderung beantragen », verkürzen | oui | aucun | écran | FAIT |
+| 38 | Push aufs Handy, au Plan | « (kein_schluessel) » | la cause en mots simples | écran, test | FAIT |
+| 39 | Kamera du scan | « (NotFoundError) » | code caché au Mitarbeiter, gardé au bureau | écran, test | FAIT |
+| 40 | Chat : photo reçue, l'ouvrir en grand | oui | aucun | écran | FAIT |
+| 41 | Check-in depuis Anträge | les autres jours sont grisés | aucun | écran ouvert | MANQUE : bouton pas appuyé |
 
-**Compte : 16 FAIT, 19 MANQUE. Le lot n'est pas FINI.**
+**Compte : 21 FAIT, 20 MANQUE. Le lot n'est pas FINI.**
+
+Pas encore ouverts dans la liste de MA-RECETTE : Gespräch avec dates proposées, Stellungnahme, Erklärung zur Qualität, Beleg Tank ouvert, Sprachnachricht, Umfrage et Termin, Vollbild (ordinateur), installation.

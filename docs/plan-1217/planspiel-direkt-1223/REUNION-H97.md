@@ -104,3 +104,4 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - Banc `plan-gesendet-1223.test.js` : 3 rouges sur 7 avant, 7 verts après. Les 2 000 envois au hasard de RECETTE : 0 fausse marque, 0 oublié. 79 fichiers voisins, 684 verts à Berlin et en UTC, 1 rouge déjà présent sur 630a1ddafe2 (`b6bis-wa-leser-garde` : une ligne de `planspiel1215/host/plan1222/hand/handgriffe/plan.js` pas classée).
 - Pas joué : la suite entière, l'écran sur cette branche (vu sur la branche d'A1).
 - C4 : la même correction est dans `c4/app-a1-wochenplan-1223` ; en cas de conflit, prendre le côté d'A1.
+- **MA-3, lot 2 : `c4/ma-sachen-1223` @ e64743534d0 (PRÊT À RÉUNIR dans c4/ma-tete-1223)**. Trois mots techniques retirés. 18 gardes rouges sur la tête 6e64e5631b2 elle-même, à régler par MA-1.
