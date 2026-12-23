@@ -10,7 +10,7 @@
 //  AUS (clé absente ou ≠ "an") : zustandAn() faux → rien n'est lu, rien n'est publié, la file d'hier à l'octet.
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-import { REGEL_ANKER } from "../zwillingRegler/anker.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { objektFuerFakt } from "../zwillingRegler/conceptReste/objekte.js";   // Z1 C-reste (13.12) R7 — AUS : rien
+import { spaeterAn, spaeterOffen } from "../../lib/start1223/schlange.js"; import { REGEL_ANKER } from "../zwillingRegler/anker.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { objektFuerFakt } from "../zwillingRegler/conceptReste/objekte.js";   // Z1 C-reste (13.12) R7 — AUS : rien
 
 export const ZUSTAND_SCHALTER = "zwilling:ein_zustand_1213";
 export function zustandAn() { try { return schalterAn(ZUSTAND_SCHALTER) === true; } catch { return false; } }
@@ -140,7 +140,7 @@ export function zustandBeobachten(messung, { jetzt = Date.now(), planen = (f, ms
   const warte = Math.max(0, letzteZeit + MELDEN_MS - jetzt);
   if (!zustandBeobachten.geplant) {
     zustandBeobachten.geplant = true;
-    planen(() => { zustandBeobachten.geplant = false; zustandJetztMelden(); }, warte);
+    const los = () => { if (spaeterOffen()) { planen(los, 250); return; } zustandBeobachten.geplant = false; zustandJetztMelden(); }; planen(los, spaeterAn() ? Math.max(warte, 250) : warte);   // Z4 23.12 : perf:app_start_spaeter_1223 AN → la mesure entière part ; AUS : comme hier
   }
   return true;
 }

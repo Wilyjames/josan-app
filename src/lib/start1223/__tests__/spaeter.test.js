@@ -12,7 +12,9 @@ vi.mock("react", () => {
   return { ...api, default: api };
 });
 import { schalterLeserSetzen } from "../../schalterKarte.js";
-import { useSpaeter, zuEnde, SPAETER_SCHALTER, TRANCHE_MS } from "../spaeter.js";
+import { useSpaeter } from "../spaeter.js";
+import { zuEnde, SPAETER_SCHALTER, TRANCHE_MS, NACHLAUF_MS, spaeterOffen } from "../schlange.js";
+import { zustandBeobachten, zustandTorSetzen, _zustandZuruecksetzen } from "../../../modules/zwillingZustand/zustand.js";
 
 const Haken = useSpaeter;   // le crochet vrai, joué par le petit moteur
 let renders = 0;
@@ -60,5 +62,21 @@ describe("clé AN : la même valeur, après l'écran", () => {
     const lang = function* () { for (let i = 0; i < 6; i++) { yield; const bis = performance.now() + TRANCHE_MS; while (performance.now() < bis); } fertig = true; return "ok"; };
     rendern(lang, [1]); for (let i = 0; i < 400 && !fertig; i++) await new Promise((r) => setTimeout(r, 2)); await ruhe(); clearInterval(t);
     expect(dazwischen).toBeGreaterThan(2); expect(rendern(lang, [1])).toBe("ok");
+  });
+});
+
+describe("la file publiée au serveur attend les calculs rangés", () => {
+  const M = (regel) => ({ gemessen: [regel], fakten: [] }), warte = (ms) => new Promise((r) => setTimeout(r, ms));
+  beforeEach(async () => { await warte(NACHLAUF_MS + 20); _zustandZuruecksetzen(); }); afterEach(() => _zustandZuruecksetzen());
+  it("AN : part une fois, avec la mesure d'après le calcul, jamais avec celle d'avant", async () => {
+    an(true); const fort = []; zustandTorSetzen(async (n, a) => { fort.push(a.p_herkunft); });
+    zustandBeobachten(M("vorher")); let fertig = false;
+    rendern(function* () { for (let i = 0; i < 5; i++) { yield; const bis = performance.now() + 90; while (performance.now() < bis); } fertig = true; return 1; }, [1]);
+    while (!fertig) { expect(fort).toEqual([]); await warte(5); }
+    expect(spaeterOffen()).toBe(true); zustandBeobachten(M("nachher")); await warte(900); expect(fort).toEqual([["nachher"]]);
+  });
+  it("AUS : tout de suite, comme hier", async () => {
+    an(false); const fort = []; zustandTorSetzen(async (n, a) => { fort.push(a.p_herkunft); }); expect(spaeterOffen()).toBe(false);
+    zustandBeobachten(M("vorher")); await warte(15); expect(fort).toEqual([["vorher"]]);
   });
 });

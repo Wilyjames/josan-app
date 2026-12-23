@@ -10,6 +10,9 @@ plus entre deux arrêts possibles, et arrive en un seul nouveau rendu. D'ici là
 (« nicht gemessen » ou rien), jamais 0. Une donnée change : la valeur d'avant reste quelques instants, puis la neuve. Autre profil : la valeur du
 précédent n'est jamais montrée.
 
+**La liste publiée au serveur attend** (`zwillingZustand/zustand.js`) : la première publication part quand ces calculs sont finis. Sans cela elle partirait sans eux, et la
+suivante ne vient qu'une minute plus tard (vu à l'essai : « Rechnung fehlt » manquait une minute pour la Verwaltung et le Lohn).
+
 **Rückweg** : « aus » ou absente → `useMemo` comme hier, la même valeur au même moment.
 
 **Empfehlung: an** — après un essai sur un vrai téléphone.
