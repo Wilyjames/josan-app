@@ -1,0 +1,96 @@
+// ============================================================
+//  JOSAN · CHAQUE QUESTION DU CATALOGUE A SA RÉPONSE (S1-FRAGEN, 23.12.2026 ; V5 §4.2 et §6). Clé josan:zwilling_eins_1223, AUS : jamais appelé.
+//  fragenStellen(text, kontext, welt) → null (ce n'est pas une question du catalogue : le Faktenraum d'hier répond) ou un `ergebnis` au format de frageStellen :
+//   · le DROIT est celui de la ligne du catalogue (son `ansicht`), lu dans le menu vivant du profil : rien n'est élargi ;
+//   · les sources manquantes sont nommées dans `laedt` ; l'hôte les lit, puis repose la même question ;
+//   · une source refusée ou tombée : « nicht gelesen », jamais zéro ;
+//   · `verstanden` dit les cases comprises ; `frageStand` porte la question suivante (« und am Samstag? »).
+//  welt.fragen = { nom ou « nom|case » : { wert, stand } }, rempli par modules/assistent/wissen/fragenLaden.js. PUR ici.
+// ============================================================
+import { ansichtenVon } from "../../../roles.js";
+import { berlinTag } from "../../../dates.js";
+import { SMART_KATALOG } from "../../../smart/katalog.js";
+import { erkennen } from "./erkennen.js";
+import { LESER } from "./leser/index.js";
+import { txt, liste, zeitpunkt } from "./werkzeug.js";
+
+/** Une lecture vaut une minute ; après, la question la redemande. */
+export const FRISCH_MS = 60000;
+const KATALOG = new Map(SMART_KATALOG.map((e) => [e.id, e]));
+/** Les phrases du catalogue, telles que l'écran les envoie (allemand). */
+const SAETZE = SMART_KATALOG.filter((e) => e.art === "frage").map((e) => [e.id, e.satz]);
+
+/** Une source peut dépendre d'une case de la question (le jour, le mois, la Baustelle) : sa clé la porte. */
+export function quellenSchluessel(name, f) {
+  const z = f && f.zeit;
+  if (!z) return name;
+  if (name === "verlauf") return `${name}|${z.genannt === "tag" ? z.tag : z.genannt === "woche" ? z.woche.montag : "gestern"}`;
+  if (["kosten", "baustellenKosten", "lohnStand"].includes(name)) return `${name}|${z.genannt === "monat" ? [z.monat, ...(z.monate || [])].join("+") : ""}`;
+  if (name === "bauChat") return `${name}|${txt(f.baustelle)}`;
+  return name;
+}
+
+function woerterVon(welt) {
+  const weeks = weeksVon(welt) || [], sd = (welt.data && welt.data.stammdaten) || {}, orte = new Set();
+  for (const w of weeks) for (const b of liste(w && w.blocks)) for (const t of liste(b.titles)) if (txt(t)) orte.add(txt(t));
+  const fr = (n) => { const e = welt.fragen && welt.fragen[n]; return e ? e.wert : null; };
+  const fz = fr("fuhrpark"), mat = fr("material"), uk = fr("unterkunft");
+  return {
+    baustellen: [...orte], kunden: liste(sd.kunden).map((k) => txt(k && k.name ? k.name : k)), personen: liste(sd.mitarbeiter).map((m) => txt(m.name)),
+    fahrzeuge: liste(fz && fz.fahrzeuge).flatMap((v) => [txt(v.kennzeichen), txt([v.marke, v.modell].filter(Boolean).join(" "))]).filter(Boolean),
+    artikel: liste(mat && mat.inventar).map((a) => txt(a.name || a.bezeichnung)), haeuser: liste(uk && uk.liste).map((u) => txt(u.name)),
+  };
+}
+const weeksVon = (welt) => (welt.data && Array.isArray(welt.data.weeks) ? welt.data.weeks : Array.isArray(welt.maWochen) ? welt.maWochen : null);
+
+const menuVon = (drole) => { try { return ansichtenVon(drole) || []; } catch { return []; } };
+export function darfFrage(id, kontext) {
+  const L = LESER[id], k = KATALOG.get(id); if (!L) return false;
+  if (id.startsWith("ma-")) return !!(kontext && kontext.person && kontext.person.name);
+  const menu = menuVon(kontext && kontext.drole), ansicht = L.ansicht || (k && k.ansicht);
+  return [].concat(ansicht || []).some((a) => menu.includes(a)) && [].concat(L.auch || []).every((a) => menu.includes(a));
+}
+/** Les questions du catalogue que Josan sait vraiment répondre : pour l'écran du catalogue (« lesbar »). */
+export const frageHatLeser = (id) => !!LESER[id];
+
+/** Ce que la réponse a sous la main pour une source : undefined = pas encore lue, null = pas lisible. */
+function quelleLesen(name, f, welt, ms) {
+  if (name === "plan") return weeksVon(welt) || null;
+  if (name === "stammdaten") return (welt.data && welt.data.stammdaten) || null;
+  if (name === "antraege" && Array.isArray(welt.antraege)) return welt.antraege;
+  if (name === "file") return welt.file || null;
+  const e = welt.fragen && welt.fragen[quellenSchluessel(name, f)];
+  if (!e || (e.stand && ms - Date.parse(e.stand) > FRISCH_MS)) return undefined;
+  return e.wert === undefined ? null : e.wert;
+}
+
+export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null } = {}) {
+  const welt = welt0 || {}, ma = !(kontext && kontext.drole), jetzt = welt.jetzt ? new Date(welt.jetzt) : new Date();
+  const f = erkennen(text, { woerter: woerterVon(welt), jetzt, ma, vorher: vorher || welt.fragenVorher || null, saetze: SAETZE });
+  if (!f || !LESER[f.id]) return null;
+  return frageAntworten(f, kontext, welt, jetzt);
+}
+
+/** La réponse d'une question déjà comprise (le catalogue et le jumeau l'appellent aussi avec leurs propres cases). */
+export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
+  const L = LESER[f.id], k = KATALOG.get(f.id);
+  const kopf = { erkannt: true, spracheDerFrage: "de", frage: `wissen:frage_${f.id}`, parameter: { katalog: f.id }, fehlend: [], praezisierung: null, refus: null, antwort: null,
+    verstanden: f.verstanden, frageStand: { id: f.id, zeit: f.zeit, person: f.person, baustelle: f.baustelle, kunde: f.kunde, fahrzeug: f.fahrzeug, artikel: f.artikel, haus: f.haus, auftrag: f.auftrag } };
+  if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", text: `${L.titel} gehört nicht zu deinem Bereich.` } };
+  const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: `frage_${f.id}`, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
+  if (f.offen) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n })) });
+  const ms = jetzt.getTime(), q = {}, fehlt = [], tot = []; let stand = null;
+  for (const [namen, muss] of [[liste(L.braucht), true], [liste(L.gern), false]]) for (const n of namen) {
+    const w = quelleLesen(n, f, welt, ms);
+    if (w === undefined) fehlt.push(n); else if (w === null && muss) tot.push(n);
+    q[n] = w == null ? null : w;
+    const e = welt.fragen && welt.fragen[quellenSchluessel(n, f)]; if (e && e.stand && (!stand || e.stand < stand)) stand = e.stand;
+  }
+  if (fehlt.length) return { ...huelle({ gemessen: false, kopf: `${L.titel}: wird gelesen …`, zeilen: [] }), laedt: fehlt.map((name) => ({ name, schluessel: quellenSchluessel(name, f) })), frageGelesen: f };
+  if (tot.length) return huelle({ gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Die Daten dazu konnten gerade nicht gelesen werden. Das heißt nicht, dass es nichts gibt.", ...(k && k.ansicht ? { ziel: { view: k.ansicht } } : {}) });
+  const sd = (welt.data && welt.data.stammdaten) || {};
+  const x = { f, welt, kontext, drole: kontext && kontext.drole, person: (kontext && kontext.person) || null, q, weeks: weeksVon(welt) || [], sd, leute: liste(sd.mitarbeiter), jetzt, heute: berlinTag(jetzt), menu: menuVon(kontext && kontext.drole) };
+  let a;
+  try { a = L.leser(x); } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
+  return huelle(a, stand || jetzt.toISOString());
+}
