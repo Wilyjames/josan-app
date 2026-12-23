@@ -781,6 +781,12 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
 function NotfallBlatt({ k, onClose }) {
   const { data, name, me, setMsgs, toast, nurLesen } = k;
   const chef = data.stammdaten.chefTel;
+  // MA-TELEFON 23.12 : die Antwort steht IM Blatt. Als Toast lag sie genau auf dem Knopf « 112 » — die Meldung
+  // « Im Notfall 112 anrufen » verdeckte die 112. Ist das Blatt schon zu (Ortung dauert), bleibt es beim Toast.
+  const [antwort, setAntwort] = useState(null);
+  const offen = useRef(false);
+  useEffect(() => { offen.current = true; return () => { offen.current = false; }; }, []);
+  const sagen = (text, typ) => (offen.current ? setAntwort({ text, typ }) : toast(text, typ));
   return (
     <>
       <div className="mx-sh-h">
@@ -791,7 +797,8 @@ function NotfallBlatt({ k, onClose }) {
       <div className="mx-sh-b" data-anker="mitarbeiter-notfall">
         <a className="mx-btn gold full" href="tel:112">112</a>
         {chef && <a className="mx-btn line full" href={"tel:+" + normTel(chef)}>{tt("Geschäftsführung anrufen")}</a>}
-        <button className="mx-btn line full" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => standortSenden({ name, me, setMsgs, toast })}><Emo z="📍" /> {tt("Meinen Standort senden")}</button>
+        <button className="mx-btn line full" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => standortSenden({ name, me, setMsgs, toast: sagen })}><Emo z="📍" /> {tt("Meinen Standort senden")}</button>
+        {antwort && <p className="mx-info" role={antwort.typ === "err" ? "alert" : "status"} data-testid="notfall-antwort">{antwort.typ === "err" ? <b>{antwort.text}</b> : antwort.text}</p>}
       </div>
     </>
   );
