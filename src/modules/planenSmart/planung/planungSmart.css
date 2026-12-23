@@ -5,3 +5,8 @@
 .ps-nicht > summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; font-weight: 700; }
 .ps-nicht ul { margin: 0; padding-inline-start: var(--sp-5); display: grid; gap: var(--sp-1); }
 .ps-nicht b { color: var(--tinte); }
+/* Sous un bandeau du Wochenplan : une ligne entière, un bloc par chose qui manque. */
+.ps-luecken { flex-basis: 100%; display: grid; gap: var(--sp-3); justify-items: start; padding-block: var(--sp-2); }
+.ps-luecke { display: grid; gap: var(--sp-1); font-size: var(--fs-md); line-height: 1.5; color: var(--tinte); }
+.ps-klar { color: var(--tinte); }
+.ps-wer { font-size: var(--fs-sm); color: var(--tx-muted); }
