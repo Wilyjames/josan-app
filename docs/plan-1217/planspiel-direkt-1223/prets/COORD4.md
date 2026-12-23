@@ -19,6 +19,8 @@ PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 60bbcf54edf (base 3398
 Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEBERNEHMEN corrige, C4-ABNAHME-2 rejoue.** La page de h96 peut sortir sans ce geste : clé éteinte, le bouton n'existe pas.
 
 **À faire chez les autres**
+- **Parcours de chaque métier (C4-ABNAHME-3, 24 maisons, 1440 et 390, vrais Teile, monde inventé ; détail dans sa fiche)** : M1 Material manque mais l'Einsatzleitung dit « bereit » → C2-PS-INNEN-W1 ; M2 `bau`, `einzel`, `sakra` ne suivent pas l'heure, une nuit finie reste « en cours » (ajouter `'uhr'`) → C2-PLAN-BILD, C2-PS-INTERIEURS-3, C2-PS-INNEN-W2 ; M3 « 1 Sache wartet » alors que 3 pièces sur 4 ne sont pas lues → C2-NICHT-GELESEN ; **onglets couverts par le dessin, 55 pièces sur 144 à 1440**, remède d'une ligne essayé → C2-PLAN-DESIGN / COORD2.
+- **C2-PLAN-ABNAHME, pour tous les bancs** : `woche.mjs` écrit des statuts de Fahrgemeinschaft que l'app n'écrit jamais, d'où de faux « ohne Fahrt ».
 - **C2-PLAN-DESIGN** : la pièce « Bewohnt » contient aussi une ligne par maison (`domaenen/unterkunft.js:213`) ; ne pas compter ces lignes comme des personnes. `rest`, `verlauf` et `sakra` : aucun défaut sur cinq mondes, 64 modules sur 64 (C4-PROGNOSE).
 - **C2-VITESSE** : `ENT.nimm(K.werte.get('ENTSCHIEDEN'))` dès que le Teil est prêt ; **C2-UEBERNEHMEN** : une ligne, `weg={{ titel, grund }}`, sinon le choix entre sans sa raison (code dans K10.md).
 - **Question posée au Chef par COORD4, réponse attendue** : K10 ne montre jamais le texte de la raison donnée par une personne, seulement sa sorte (« Anfahrt », « persönlicher Grund » pour santé, famille, argent). Le Chef a dit « rien ne doit être anonymisé dans le Planspiel ». En attendant, on garde la version prudente.
@@ -61,4 +63,4 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 | 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | PRÊT, réuni ; raccord avec le Bauer `kern`, livré e98e6e2200f |
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | PRÊT, réuni ; R1 finie ; rejoue la chaîne entière avec chaque nouveau lot |
 | 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | départ (K8) accepté sur la page, 18/18 ; « übernehmen » : 6 défauts chez C2-UEBERNEHMEN, à rejouer |
-| 46 | C4-ABNAHME-3 | Le chemin de chaque métier | `haeuser` livré ; rejoue les parcours |
+| 46 | C4-ABNAHME-3 | Le chemin de chaque métier | parcours joués, 0 erreur de page, défauts distribués ; épreuves à écrire, puis en direct avec h96 |
