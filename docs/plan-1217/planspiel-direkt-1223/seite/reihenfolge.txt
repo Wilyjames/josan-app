@@ -49,6 +49,7 @@ geld-ende.js
 zwei-wege.js
 handy.js
 fahrt-noch.js
+vorlieben.js
 in-app.js
 einst-app.js
 stopp-app.js

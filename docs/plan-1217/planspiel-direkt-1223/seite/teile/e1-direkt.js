@@ -30,7 +30,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
       seite: $('seite').scrollTop, tabs: $('raumtabs').scrollLeft, y: ICH.scrollY, rahmen: $('rahmen').className.split(/\s+/).filter(c => c === 'menue'), fokus: a && a !== document.body ? (a.id ? '#' + CSS.escape(a.id) : a.dataset && a.dataset.do ? '[data-do="' + CSS.escape(a.dataset.do) + '"]' : '') : '' };
   }
   function stelle(v) {
-    let hin = ''; Object.assign(S, v.s); const f = FALLE(v.fall);
+    let hin = ''; Object.assign(S, v.s); VORLIEB.anwenden(); const f = FALLE(v.fall);
     if (f && (S.profil === 'lo' || faelle().includes(f))) { S.fall = f.id; const n = v.jetzt ? f.j : Math.min(v.stufe, f.s.length - 1); S.t = n * DAU + Math.min(v.bei, DAU - .03); }
     else { const l = faelle(); S.folgen = 0; if (l.length) { S.fall = l[0].id; S.t = l[0].j * DAU + .02; } if (v.fallN && ohneFaelle()) { hin = `Die Fälle sind gerade nicht gelesen. Wie es mit „${v.fallN}“ steht, ist im Moment nicht bekannt.`; if (!l.length) GESUCHT = { fall: v.fall, fallN: v.fallN, stufe: v.stufe, bei: v.bei, jetzt: v.jetzt }; } else if (v.fallN) hin = `„${v.fallN}“ steht nicht mehr in der Liste der offenen Fälle.` + (l.length ? ' Hier ist der nächste.' : ''); }
     S.vf = v.vf == null || rein('fakt', v.vf) < 0 ? NF - 1 : rein('fakt', v.vf); { const i = TAGL.findIndex((q, k) => k === TAGL.length - 1 || TAGL[k + 1].i > S.vf); S.tag = i; }
