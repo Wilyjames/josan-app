@@ -9,7 +9,7 @@ for (const d of ['echt/app', 'echt/roh', 'echt/bau', 'kern/daten', 'alt-beispiel
 const ZEITEN = process.env.UM ? process.env.UM.split(',').map((x) => new Date(x + ':00+01:00').getTime()) : [Date.now()]
 const bank = await bankNode(), lade = bank.lade
 const { kontextNeu } = await lade('/src/modules/planspielFassung/direkt/kontext.js'), { laufen } = await lade('/src/modules/planspielFassung/direkt/lauf.js')
-const { teil: quellen } = await lade('/src/modules/planspielFassung/direkt/teile/quellen.js'), { teil } = await lade('/src/modules/planspielFassung/direkt/bauer/bew.js')
+const { teil: quellen } = await lade('/src/modules/planspielFassung/direkt/teile/quellen.js'), { teil } = await lade('/src/modules/planspielFassung/direkt/bauer/bew.js'), { teil: kosten } = await lade('/src/modules/planspielFassung/direkt/teile/kosten.js')
 let K = kontextNeu({ sb: bank.sb }); await laufen(K, [quellen])
 
 /* ---------- D1 et KENN, par les scripts d'origine ---------- */
@@ -28,7 +28,7 @@ console.log(execFileSync('node', [FINAL + 'bauen.mjs'], { encoding: 'utf8' }).sp
 const FEST = new Map([...['Q', 'ST', 'I', 'IQ'].map((n) => [n, K[n]]), ['D1', J('echt/bau/haeuser.json')], ['KENN', J('echt/bau/kennung.json')], ['AS', globalThis.AS]])
 
 const GEWOLLT = [
-  [/^(ankunft|abfahrt|schicht\.bedingungen)/, 'neues Feld'], [/^schicht\.(obj|orte)/, 'Schicht einer anderen Woche: nicht das Ding der gleichen Nummer aus dieser Woche', (n) => n.quelle.gerechnetFuer.von !== K.montag],
+  [/^(ankunft|abfahrt|fahrtRegel|schicht\.bedingungen)/, 'neues Feld'], [/^schicht\.(obj|orte)/, 'Schicht einer anderen Woche: nicht das Ding der gleichen Nummer aus dieser Woche', (n) => n.quelle.gerechnetFuer.von !== K.montag],
   [/^stand$/, 'Lesezeit statt Bauzeit'], [/^uhr\.[0-6]\.1$/, 'Uhr folgt der Schicht statt 05:39'], [/^schicht\.personen\./, 'alle Personen der Schicht, nicht eine je Posten'],
   [/^optionen\.\d+\.(aktionen|handarbeit)/, 'echte Woche statt der leeren {tag:"x"} : die App kann den Schritt selbst eintragen'], [/^optionen\.\d+\.warum/, 'Rechenkern der App von heute nennt den Grund'],
 ]
@@ -37,7 +37,7 @@ K = kontextNeu({ sb: bank.sb, jetzt: UHR }); for (const [n, w] of FEST) K.werte.
 /* ---------- le Bauer ---------- */
 const stub = { name: 'vorher', braucht: [], liefert: ['D1', 'KENN', 'AS'], tabellen: [], rechne: async () => ({ D1: K.D1, KENN: K.KENN, AS: K.AS }) }
 bank.zaehl.tabellen.clear(); bank.zaehl.rufe = 0
-const { bericht } = await laufen(K, [quellen, stub, teil], { nur: new Set(['bew']) }), z = bericht.find((x) => x.name === 'bew')
+const { bericht } = await laufen(K, [quellen, stub, kosten, teil], { nur: new Set(['kosten', 'bew']) }), z = bericht.find((x) => x.name === 'bew')
 if (z.zustand !== 'fertig') { console.log(z); continue }
 const neu = JSON.parse(JSON.stringify(K.Z_bew)); const t1 = performance.now(); await teil.rechne(K); const zweite = Math.round(performance.now() - t1)
 if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(neu, null, 1))
