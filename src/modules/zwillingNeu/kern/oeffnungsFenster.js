@@ -6,7 +6,9 @@
 //  Vier Türen nach Schlüssel : app_state (mit Wert), kv_tabellen_lesen (auch versioniert), app_state_eigen_viele_lesen, plan_wochen_lesen ;
 //  jede andere Lesung nach genau gleichem Wortlaut, wie dort.
 //  Wie bei leseFenster.js wird vergessen : bei jeder Schreibung (vorher und nachher), bei jedem Echtzeit-Ereignis, nach 15 Sekunden ; ein Fehler wird nie
-//  aufgehoben ; die Sitzung ist Teil des Schlüssels. Nur in den ersten 20 Sekunden nach dem Öffnen. Nichts wird später gelesen als bisher.
+//  aufgehoben ; ein anderes Konto vergisst alles (das Zugangswort kommt erst unter diesem Fenster dazu, es steht also nicht im Schlüssel). Nur in den ersten 20 Sekunden nach dem Öffnen. Nichts wird später gelesen als bisher.
+//  Der Worker der Liste (rechner.js) hat einen eigenen Client und eigene Speicher : er las alles noch einmal (125 bis 148 statt 68 bis 79). Die Seite leiht ihm
+//  deshalb, was sie eben gelesen hat (`leihgabe`), mit seiner Uhrzeit ; bei ihm gelten dieselben Regeln.
 // ============================================================
 import { FENSTER_MS, SCHREIBT_NUR_AUFTRAG, leseSchluessel } from "../../planspielFassung/direkt/leseFenster.js";
 import { aufFrischEreignis } from "../../../lib/frische.js";
@@ -17,7 +19,7 @@ export const NUR_LESEN = Object.freeze(["tagesbericht_vorrat_ruhe", "audit_probe
 /** Schreiben, aber nie in den Speicher der App oder in den Plan : die vier Türen bleiben richtig, alles andere wird vergessen. */
 export const SCHREIBT_ANDERSWO = Object.freeze([...SCHREIBT_NUR_AUFTRAG, "zwilling_fakten_melden", "zwilling_neu_berechnet_ablegen", "zwilling_messung_stunden_setzen"]);
 /** Hängen von keiner Tabelle ab, die SCHREIBT_ANDERSWO ändert (auch das liest der Test im SQL nach). */
-export const BLEIBT = Object.freeze(["plan_wochen", "tagesbericht_vorrat_ruhe", "planbar_medizinisch", "verbandbuch_lesen", "zwilling_katalog_stand", "zwilling_katalog_lesen", "zwilling_fristen_wirksam"]);
+export const BLEIBT = Object.freeze(["plan_wochen", "rechte_katalog", "role_permissions", "tagesbericht_vorrat_ruhe", "planbar_medizinisch", "verbandbuch_lesen", "zwilling_katalog_stand", "zwilling_katalog_lesen", "zwilling_fristen_wirksam", "zwilling_ablauf_stufen_lesen", "zwilling_schutz_regler_lesen", "netz_signal_regler_waechter_tage", "dokumente_koepfe_stand_seit", "autopilot_stufen_lesen"]);
 const bleibt = new RegExp(`/rest/v1/(?:rpc/)?(?:${BLEIBT.join("|")})(?:[? ]|$)`);
 const SPALTEN = ["key", "value", "version", "updated_at"];
 const nur = (o, felder) => !!o && typeof o === "object" && Object.keys(o).length === felder.length && felder.every((f) => Array.isArray(o[f]) && o[f].length);
@@ -26,14 +28,19 @@ const wieObjekt = { lies: (d, keys) => new Map(keys.map((k) => [k, d && typeof d
 const inListe = (t) => [...t.matchAll(/"((?:[^"\\]|\\.)*)"|([^,]+)/g)].map((m) => (m[1] != null ? m[1].replace(/\\(.)/g, "$1") : m[2]));
 
 /** Welche Schlüssel eine Anfrage verlangt, oder null : dann geht sie unverändert hinaus. */
-export function zerlegen(u, o = {}) {
+export function zerlegen(u, o = {}, nurLesend = false) {
   const url = String(u || ""), art = String(o.method || "GET").toUpperCase(), tuer = /\/rest\/v1\/(?:rpc\/)?([A-Za-z0-9_]+)(?:\?|$)/.exec(url); if (!tuer) return null;
   if (art === "GET" && tuer[1] === "app_state" && !url.includes("/rpc/")) {
-    const q = new URL(url, "http://x").searchParams, namen = [...q.keys()]; if (namen.length !== 2 || !q.has("select") || !q.has("key")) return null;
+    const q = new URL(url, "http://x").searchParams, kopf = nurLesend && [...q.keys()].sort().join() === "key,select,value" && q.get("value") === "not.is.null" && q.get("select") === "version,updated_at" && q.get("key").startsWith("eq.");
+    // die Version allein : im Worker, der nichts schreibt, aus der bekannten Zeile ; in der Seite geht vor einer Schreibung immer der Server
+    if (kopf) return { art: "app_state", keys: [q.get("key").slice(3)], frage: true, gut: (_, z) => z === null || (!!z && "version" in z && "updated_at" in z), baue: (ks, w) => ks.filter((x) => w.get(x) && w.get(x).value != null).map((x) => ({ version: w.get(x).version, updated_at: w.get(x).updated_at })) };
+    const namen = [...q.keys()].filter((n) => n !== "version"), neq = /^neq\.(\d+)$/.exec(q.get("version") || ""); if (namen.length !== 2 || !q.has("select") || !q.has("key") || (q.has("version") && !neq)) return null;
     const spalten = q.get("select").split(","), k = q.get("key"), m = /^in\.\((.+)\)$/s.exec(k), keys = m ? inListe(m[1]) : k.startsWith("eq.") ? [k.slice(3)] : null;
     let nimmt; try { nimmt = new Headers(o.headers || {}).get("accept") || ""; } catch { return null; }
     // ohne den Wert ist es die Frage nach der Version vor einer Schreibung : die geht immer an den Server
     if (!keys || !spalten.includes("value") || spalten.some((s) => !SPALTEN.includes(s)) || nimmt.includes("vnd.pgrst")) return null;
+    // « nur wenn sie nicht mehr Version N hat » : aus dem Bekannten beantwortet ; unbekannt geht die Frage hinaus, und ein leeres Nein sagt nichts über die Zeile
+    if (neq) return { art: "app_state", keys, frage: true, gut: (_, z) => z === null || (!!z && z.version != null && spalten.every((s) => s === "key" || s in z)), baue: (ks, w) => ks.filter((x) => w.get(x) && String(w.get(x).version) !== neq[1]).map((x) => Object.fromEntries(spalten.map((s) => [s, s === "key" ? x : w.get(x)[s]]))) };
     return { art: "app_state", keys, lies: (d) => { const w = new Map(keys.map((x) => [x, null])); for (const z of Array.isArray(d) ? d : []) w.set(keys.length === 1 && !("key" in z) ? keys[0] : z.key, z); return w; },
       gut: (_, z) => z === null || spalten.every((s) => s === "key" || s in z),
       baue: (ks, w) => ks.filter((x) => w.get(x)).map((x) => Object.fromEntries(spalten.map((s) => [s, s === "key" ? x : w.get(x)[s]]))) };
@@ -41,6 +48,8 @@ export function zerlegen(u, o = {}) {
   if (art !== "POST" || !url.includes("/rpc/")) return null;
   let b = null; try { b = JSON.parse(o.body); } catch { return null; }
   if (tuer[1] === "app_state_eigen_viele_lesen") return nur(b, ["p_keys"]) ? { art: tuer[1], keys: b.p_keys, ...wieObjekt } : null;
+  // einzeln gefragt, dieselbe Form je Schlüssel wie in der Tür für viele (lib/kvEigen.js)
+  if (tuer[1] === "app_state_eigen_lesen") return b && typeof b.p_key === "string" && Object.keys(b).length === 1 ? { art: "app_state_eigen_viele_lesen", keys: [b.p_key], lies: (d) => new Map([[b.p_key, d === undefined ? null : d]]), baue: (ks, w) => w.get(ks[0]) ?? null, gut: () => true } : null;
   if (tuer[1] === "plan_wochen_lesen") return nur(b, ["p_tags"]) ? { art: tuer[1], keys: b.p_tags, ...wieObjekt } : null;
   const mitV = tuer[1] === "kv_tabellen_lesen_versioniert"; if (!mitV && tuer[1] !== "kv_tabellen_lesen") return null;
   if (!nur(b, mitV ? ["p_keys", "p_versionen"] : ["p_keys"]) || (mitV && b.p_versionen.length !== b.p_keys.length)) return null;
@@ -50,36 +59,43 @@ export function zerlegen(u, o = {}) {
     gut: (k, z) => z === null || z.quelle !== "unveraendert" || (v.get(k) != null && String(v.get(k)) === String(z.version)), baue: (ks, w) => ks.map((x) => w.get(x)).filter(Boolean) };
 }
 const sitzungVon = (h) => { try { const k = new Headers(h || {}); return `${k.get("authorization") || ""}|${k.get("prefer") || ""}`; } catch { return null; } };
+const name = (wer, art, k) => `${wer}\t${art}\t${k}`, schluesselAus = (n) => n.slice(n.lastIndexOf("\t") + 1);
 const antwortAus = (a) => new Response([204, 205, 304].includes(a.status) ? null : a.text, { status: a.status, statusText: a.statusText, headers: a.headers });
 
 /** Legt sich auf den Client der App. → { zu(), stand() } */
-export function schluesselFensterAuf(sb, { jetzt = Date.now } = {}) {
-  const rest = sb && sb.rest; if (!rest || typeof rest.fetch !== "function") return { zu() {}, stand: () => ({ netz: 0, geteilt: 0 }) };
+export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, nurLesend = false } = {}) {
+  const rest = sb && sb.rest; if (!rest || typeof rest.fetch !== "function") return { zu() {}, leihgabe: () => null, nehmen() {}, stand: () => ({ netz: 0, geteilt: 0 }) };
   const echt = rest.fetch, merk = new Map(), z = { netz: 0, geteilt: 0 }, vergessen = () => merk.clear(); let zu = false;
+  // Geliehen : [Name, gelesen um, Wert]. Was schon da und jünger ist, bleibt.
+  const nehmen = (l) => { for (const [n, seit, w] of l || []) { const e = merk.get(n); if (!zu && (!e || e.seit < seit)) merk.set(n, { seit, fertig: { w }, p: Promise.resolve(n.startsWith("= ") ? w : new Map([[schluesselAus(n), w]])) }); } };
+  const leihgabe = () => { const l = []; for (const [n, e] of merk) { if (!e.fertig || jetzt() - e.seit > FENSTER_MS) continue; const w = "w" in e.fertig ? e.fertig.w : n.startsWith("= ") ? e.fertig.a : e.fertig.m.get(schluesselAus(n)); if (w !== undefined) l.push([n, e.seit, w]); } return l; };
   async function hinaus(u, o, t, wer) {
-    const e = { seit: jetzt(), p: null }, namen = t.keys.map((k) => `${wer} ${t.art} ${k}`), weg = () => { for (const n of namen) if (merk.get(n) === e) merk.delete(n); };
+    const e = { seit: jetzt(), p: null }, frueher = new Map(t.keys.map((k) => { const v = merk.get(name(wer, t.art, k)), f = v && v.fertig; return [k, f ? ("w" in f ? f.w : f.m.get(k)) : null]; })), namen = t.keys.map((k) => name(wer, t.art, k)), weg = () => { for (const n of namen) if (merk.get(n) === e) merk.delete(n); };
     for (const n of namen) merk.set(n, e);
     // was ein Aufrufer abbricht, darf den anderen nicht fehlen : hinaus geht es ohne sein Signal
     const p = Promise.resolve(echt(u, { ...o, signal: undefined })).then(async (r) => ({ text: await r.text(), status: r.status, statusText: r.statusText, headers: [...r.headers] }));
-    e.p = p.then((a) => { if (a.status !== 200) { weg(); return null; } try { return t.lies(JSON.parse(a.text), t.keys); } catch { weg(); return null; } }, () => { weg(); return null; });
+    e.p = p.then((a) => { if (a.status !== 200) { weg(); return null; } try { const m = t.lies(JSON.parse(a.text), t.keys);
+      // « unveraendert » : der Wert von eben gilt, wenn er dieselbe Version trägt
+      if (t.art === "kv") for (const [k, z] of m) { const f = frueher.get(k); if (z && z.quelle === "unveraendert" && f && f.quelle !== "unveraendert" && f.value != null && String(f.version) === String(z.version)) m.set(k, f); }
+      e.fertig = { m }; return m; } catch { weg(); return null; } }, () => { weg(); return null; });
     z.netz++; return antwortAus(await p);
   }
   async function antworten(u, o, t, wer) {
-    const da = t.keys.map((k) => merk.get(`${wer} ${t.art} ${k}`));
+    const da = t.keys.map((k) => merk.get(name(wer, t.art, k)));
     if (da.every((e) => e && jetzt() - e.seit <= FENSTER_MS)) {
       const w = new Map(); let gut = true;
       for (let i = 0; i < da.length && gut; i++) { const m = await da[i].p, k = t.keys[i], x = m ? m.get(k) : undefined; gut = !!m && t.gut(k, x); w.set(k, x); }
       // zwischen Frage und Antwort vergessen (Schreibung, Ereignis) : neu lesen
-      if (gut && !zu && da.every((e, i) => merk.get(`${wer} ${t.art} ${t.keys[i]}`) === e)) { z.geteilt++; return new Response(JSON.stringify(t.baue(t.keys, w)), { status: 200, headers: { "content-type": "application/json; charset=utf-8" } }); }
+      if (gut && !zu && da.every((e, i) => merk.get(name(wer, t.art, t.keys[i])) === e)) { z.geteilt++; return new Response(JSON.stringify(t.baue(t.keys, w)), { status: 200, headers: { "content-type": "application/json; charset=utf-8" } }); }
     }
-    return hinaus(u, o, t, wer);
+    return t.frage ? wortgleich(u, o, `= ${leseSchluessel(u, o)}`) : hinaus(u, o, t, wer);
   }
   /** Genau dieselbe Frage : dieselbe Antwort, mit Status und Kopfzeilen. */
   async function wortgleich(u, o, k) {
     let e = merk.get(k); if (e && jetzt() - e.seit > FENSTER_MS) e = null;
     if (e) { const a = await e.p.catch(() => null); if (a && !zu && merk.get(k) === e) { z.geteilt++; return antwortAus(a); } }
     const n = { seit: jetzt(), p: null }, weg = () => { if (merk.get(k) === n) merk.delete(k); }; merk.set(k, n); z.netz++;
-    n.p = Promise.resolve(echt(u, { ...o, signal: undefined })).then(async (r) => { const a = { text: await r.text(), status: r.status, statusText: r.statusText, headers: [...r.headers] }; if (!r.ok) weg(); return a; }, (x) => { weg(); throw x; });
+    n.p = Promise.resolve(echt(u, { ...o, signal: undefined })).then(async (r) => { const a = { text: await r.text(), status: r.status, statusText: r.statusText, headers: [...r.headers] }; if (r.ok) n.fertig = { a }; else weg(); return a; }, (x) => { weg(); throw x; });
     return antwortAus(await n.p);
   }
   const mitSignal = (p, s) => (!s ? p : new Promise((ja, nein) => { const ab = () => nein(s.reason || new DOMException("Aborted", "AbortError")); if (s.aborted) { p.catch(() => {}); ab(); return; } s.addEventListener("abort", ab, { once: true }); p.then(ja, nein).finally(() => s.removeEventListener("abort", ab)); }));
@@ -89,23 +105,26 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now } = {}) {
     let k = leseSchluessel(u, o); if (k == null && NUR_LESEN.includes(rpc) && typeof o.body === "string" && wer != null) k = `POST ${url} ${o.body} ${wer}`;
     if (k == null) {
       if (/^(GET|HEAD|OPTIONS)$/i.test(String((u && u.method) || o.method || "GET"))) return echt(u, o);
+      if (nurLesend) return echt(u, o);   // der Client des Workers kann nichts schreiben : was er nicht kennt, weist er selbst ab
       const weg = SCHREIBT_ANDERSWO.includes(rpc) ? () => { for (const n of [...merk.keys()]) if (n.startsWith("= ") && !bleibt.test(n)) merk.delete(n); } : vergessen;
       weg(); const p = echt(u, o); if (p && typeof p.then === "function") p.then(weg, weg); return p;
     }
-    const t = zerlegen(u, o); if (t && wer != null) return mitSignal(antworten(u, o, t, wer), o.signal);
+    const t = zerlegen(u, o, nurLesend); if (t && wer != null) return mitSignal(antworten(u, o, t, wer), o.signal);
     // app_state ohne Wert oder mit Filter : die Frage nach der Version, immer an den Server
     return /\/rest\/v1\/app_state(\?|$)/.test(url) ? echt(u, o) : mitSignal(wortgleich(u, o, `= ${k}`), o.signal);
   };
-  const stumm = aufFrischEreignis(vergessen); rest.fetch = lesen;
-  return { stand: () => ({ ...z }), zu() { if (zu) return; zu = true; stumm(); merk.clear(); if (rest.fetch === lesen) rest.fetch = echt; } };
+  let wer = null, abKonto = null;
+  try { const { data } = sb.auth.onAuthStateChange((_e, s) => { const id = (s && s.user && s.user.id) || null; if (id !== wer) vergessen(); wer = id; }); abKonto = () => data.subscription.unsubscribe(); } catch { /* ein Client ohne Anmeldung (Bank) */ }
+  const stumm = aufFrischEreignis(vergessen); rest.fetch = lesen; nehmen(vorrat);
+  return { stand: () => ({ ...z }), leihgabe: () => (zu ? null : leihgabe()), nehmen, zu() { if (zu) return; zu = true; stumm(); if (abKonto) abKonto(); merk.clear(); if (rest.fetch === lesen) rest.fetch = echt; } };
 }
 
 /** Beim Öffnen ; nach 20 Sekunden ist alles wieder wie vorher. Zweimal rufen verlängert nichts. */
 let OFFEN = null;
-export function oeffnungsFenster(sb, { ms = OEFFNEN_MS } = {}) {
-  if (OFFEN) return OFFEN;
-  const a = schluesselFensterAuf(sb); let uhr = null;
-  OFFEN = { stand: a.stand, zu() { clearTimeout(uhr); a.zu(); OFFEN = null; } };
+export function oeffnungsFenster(sb, { ms = OEFFNEN_MS, vorrat = null, nurLesend = false } = {}) {
+  if (OFFEN) { OFFEN.nehmen(vorrat); return OFFEN; }
+  const a = schluesselFensterAuf(sb, { vorrat, nurLesend }); let uhr = null;
+  OFFEN = { stand: a.stand, leihgabe: a.leihgabe, nehmen: a.nehmen, zu() { clearTimeout(uhr); a.zu(); OFFEN = null; } };
   uhr = setTimeout(OFFEN.zu, ms); return OFFEN;
 }
 
@@ -120,3 +139,5 @@ export function vorherHolen(speicher) {
   for (const l of VORHER) Promise.resolve().then(() => speicher.getViele([...l])).catch(() => {});
   return true;
 }
+/** Für den Worker : was diese Seite in den letzten 15 Sekunden gelesen hat, oder null. */
+export const leihgabe = () => (OFFEN ? OFFEN.leihgabe() : null);
