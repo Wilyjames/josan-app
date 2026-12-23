@@ -43,3 +43,11 @@ with zu as (select m.key monat, m.value v from public.app_state s,
 select count(*) filter (where v ->> 'status' = 'geschlossen') mois_clos,
        count(*) filter (where coalesce(v ->> 'wiedergeoeffnetAm', '') <> '' or v -> 'verlauf' @> '[{"aktion":"geoeffnet"}]') mois_rouverts,
        max(monat) filter (where coalesce(v ->> 'wiedergeoeffnetAm', '') <> '' or v -> 'verlauf' @> '[{"aktion":"geoeffnet"}]') dernier_mois_rouvert from zu;
+
+-- F · « 2.750 » saisi au Büro-Personal a pu enregistrer 2,75 : les Fixgehalt au-dessus de 0 et sous 100, condition courante et conditions d'avant à part
+with k as (select e.value v from public.app_state s,
+             jsonb_each(case when jsonb_typeof(s.value::jsonb) = 'string' then (s.value::jsonb #>> '{}')::jsonb else s.value::jsonb end) e where s.key = 'state:buerokonfig'),
+alle as (select 'aktuell' stand, v from k union all
+         select 'frueher', f from k, jsonb_array_elements(case when jsonb_typeof(v -> 'frueher') = 'array' then v -> 'frueher' else '[]' end) f),
+z as (select stand, (v ->> 'fixgehalt')::numeric betrag, v ->> 'modus' = 'fix' fix from alle where v ->> 'fixgehalt' ~ '^\d+(\.\d+)?$')
+select stand, count(*) filter (where betrag > 0 and betrag < 100) fixgehalt_unter_100, count(*) filter (where betrag > 0 and betrag < 100 and fix) davon_modus_fix, count(*) fixgehalt_alle from z group by 1 order by 1;
