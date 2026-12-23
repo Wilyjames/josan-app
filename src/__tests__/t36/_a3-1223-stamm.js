@@ -18,6 +18,10 @@ export const A3_1223_STAMM_TEXT = [
     alt: ";", anzahl: 1 },
   { neu: "(sd.mitarbeiter||[]).some(m=>einladeStand(m).st===\"unbekannt\")?tt(\"Stand der Konten nicht gelesen — bitte die Seite neu laden.\"):(()=>{const n=(sd.mitarbeiter||[]).filter(m=>[\"ohne_mail\",\"doppelt\"].includes(einladeStand(m).st)).length;return n?`${tt(\"Niemand einladbar\")} · ${n} ${tt(\"ohne eigene E-Mail\")}`:tt(\"Alle eingeladen — niemand offen.\");})(",
     alt: "tt(\"Alle eingeladen — niemand offen.\"", anzahl: 1 },
+  { neu: "import { StammLage } from \"../verwaltung/components/PersonalLage.jsx\"; ",   // INFO-STANDARD : personal:lage_zuerst_1223, AUS = rien rendu
+    alt: "", anzahl: 1 },
+  { neu: "<StammLage sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis} kontaktLesbar={maDarf} drole={drole}/>",
+    alt: "", anzahl: 1 },
 ];
 /** L'écran sans ces corrections ; une correction absente ou double = erreur. */
 export function vorA3(s) {

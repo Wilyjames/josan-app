@@ -1,0 +1,128 @@
+// A3-PERSONAL · 23.12.2026 — die Lage zuerst (INFO-STANDARD) in Personal, Abwesenheiten und Stammdaten.
+// Clé personal:lage_zuerst_1223, AUS = rien rendu, rien calculé. Aucune lecture de plus dans Dokumente et Stammdaten ;
+// Urlaub relit la liste des Anträge par la même porte et la même clé de cache que le panneau du Zwilling.
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { tt } from "../../../i18n.js";
+import { heuteIso, isoDay, revDate } from "../../../lib/dates.js";
+import { useAntraegeLage } from "../personalLageLesen.js";
+import { adresseBauen } from "../../../lib/navigation/adresse.js";
+import LageZuerst from "../../gemeinsam/LageZuerst.jsx";
+import { zuSchirm } from "../../suche/ziel.js";
+import { antragSchluessel } from "../../antraege/sucheQuellen.js";
+import { kannBearbeiten } from "../../antraege/logic.js";
+import { ansichtenVon } from "../../../lib/roles.js";
+import { schreibWacheFehler } from "./schreibWache.js";
+import { planEinsaetze } from "../../zwillingRegler/verhalten/PersonalZwilling.jsx";
+import { nachweisZeilen, stammBefund } from "../../zwillingRegler/verhalten/personalZwilling.js";
+import { urlaubAnspruchStandardFest } from "../urlaubSaisieFest.js";
+import { urlaubAnspruchAnzeige, laeuftAbListe } from "../logic.js";
+import { personalLageAn, nachweisLage, urlaubLage, abwesenheitLage, stammLage } from "../personalLage.js";
+import { verwaltungRepository } from "../repository.js";
+import { krankOhneAU } from "../../abwesenheit/logic.js";
+import { adressStatus, darfBaustellenAdresseBearbeiten } from "../../stammdaten/baustellenAdressen.js";
+import { baustellenAdresseFelder } from "../../../lib/baustellen-adresse.js";
+import { clean } from "../../../lib/format.js";
+
+const uhrBerlin = () => new Date().toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
+
+/** Se pose sur un bloc de l'écran, l'ouvre s'il est replié, et y met le focus. */
+function hinZu(wahl) {
+  const el = typeof document === "undefined" ? null : document.querySelector(wahl);
+  if (!el) return false;
+  for (let d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  el.scrollIntoView({ block: "start", behavior: "smooth" });
+  if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+  el.focus({ preventScroll: true });
+  return true;
+}
+/** Le Wochenplan, à la semaine de ce jour (`/plan/kw52-2026`) ; la coque juge le droit. */
+function zumPlan(datum) {
+  const d = new Date(`${datum}T12:00:00`);
+  if (!Number.isNaN(d.getTime())) d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  try { window.history.pushState(window.history.state, "", adresseBauen({ view: "plan", montag: revDate(isoDay(d)) ? isoDay(d) : null })); } catch { return; }
+  window.dispatchEvent(new window.PopStateEvent("popstate", { state: null }));
+}
+
+/** Ce que CE profil peut faire de la ligne : le mot du bouton, ou null = aucun bouton (il lirait une porte fermée). */
+function wortFuer(t, { drole, freigabeDarf = false, auDarf = false, stammDarf = false }) {
+  const offen = (v) => ansichtenVon(drole).includes(v);
+  switch (t.art) {
+    case "antrag": return !offen("antr") ? null : kannBearbeiten(drole, t.typ) ? "Antrag entscheiden" : "Antrag ansehen";
+    case "plan": return !offen("plan") ? null : schreibWacheFehler("plan", "lage") ? "Im Wochenplan ansehen" : t.text;
+    case "freigabe": return freigabeDarf ? t.text : "Freigabe ansehen";
+    case "au": return auDarf ? t.text : "Liste öffnen";
+    case "konten": return schreibWacheFehler("urlaubkonto", "urlaubSpeichern") ? "Liste öffnen" : t.text;
+    case "adressen": return darfBaustellenAdresseBearbeiten(drole) ? t.text : "Adressen ansehen";
+    case "mitarbeiter": case "person": return stammDarf ? t.text : "Mitarbeiter ansehen";
+    case "akte": case "bald": return schreibWacheFehler("verwaltung", "dokumentSpeichern") ? (t.art === "akte" ? "Akte öffnen" : "Liste öffnen") : t.text;
+    default: return t.text;
+  }
+}
+
+/** Le geste d'une ligne. `Anfordern` : le bouton de la maison (sa question, son droit, son Verlauf). */
+function geste({ Anfordern, vw, toast, akteur, person, ...recht }) {
+  const akte = (maId) => { if (!person) return; person({ id: maId, t: Date.now() }); setTimeout(() => hinZu("[data-anker=\"verwaltung.unterlagenkasten\"]"), 60); };
+  return (f, erster) => {
+    const t = f.tun;
+    if (t.art === "anfordern" && Anfordern) return <>{!schreibWacheFehler("verwaltung", "dokumentAnfordern") && <Anfordern vw={vw} toast={toast} maId={t.maId} typId={t.typId} typName={t.typName} akteur={akteur} mitName />}
+      <button type="button" className="btn-ghost sm" data-anker="lage-akte" onClick={() => akte(t.maId)}>{tt("Akte öffnen")}</button></>;
+    const wort = wortFuer(t, recht); if (!wort) return <span className="fns">{tt("Dran")}: {t.dran}</span>;
+    const los = { akte: () => akte(t.maId), bald: () => hinZu("[data-anker=\"dokumente.bald\"]"),
+      antrag: () => zuSchirm("antr", antragSchluessel({ id: t.id })), plan: () => zumPlan(t.datum), au: () => hinZu("[data-anker=\"einsatzleiter-antr-au-fehlt\"]"),
+      freigabe: () => hinZu(`[data-anker="einsatzleiter-freigabe-decider"][data-id="${String(t.id).replace(/["\\]/g, "")}"]`) || hinZu("[data-anker=\"einsatzfreigaben\"]"), konten: () => hinZu("[data-anker=\"urlaub.konten\"]"),
+      adressen: () => hinZu("#stamm-adressen"), mitarbeiter: () => hinZu("[data-anker=\"stammdaten.mitarbeiter-suche\"]"), person: () => hinZu("[data-anker=\"stammdaten.onboarding-checkliste\"]") || hinZu("[data-anker=\"stammdaten.mitarbeiter-suche\"]") }[t.art];
+    return <button type="button" className={erster ? "bst-ok" : "btn-ghost sm"} data-anker="lage-tun" data-art={t.art} onClick={los}>{tt(wort)}</button>;
+  };
+}
+
+function Nachweise({ vw, mitarbeiter, weeks, einstellungen, vorsorge, ...rest }) {
+  const lage = useMemo(() => {
+    const heute = heuteIso(), schichten = planEinsaetze(weeks || []);
+    const zeilen = nachweisZeilen({ art: vorsorge ? "medizinisch" : "dokumente", mitarbeiter, maDokumente: vw.maDokumente || [], dokumentTypen: vw.dokumentTypen || [], maFunktionen: vw.maFunktionen || {}, einstellungen, schichten, heute });
+    return nachweisLage({ zeilen, schichten, heute, uhrzeit: uhrBerlin(), vorsorge, bald: vorsorge ? [] : laeuftAbListe(vw.maDokumente || [], vw.dokumentTypen || [], mitarbeiter, new Date()).filter((d) => d.kategorie !== "medizinisch" && d.kategorie) });
+  }, [vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, mitarbeiter, weeks, einstellungen, vorsorge]);
+  return <LageZuerst lage={lage} anker="personal.lage" knopf={geste({ vw, ...rest })} />;
+}
+
+function Urlaub({ vw, mitarbeiter, weeks, ...rest }) {
+  const q = useAntraegeLage();
+  const lage = useMemo(() => {
+    if (q.isLoading) return null;
+    const konten = vw.urlaubKonto || {}, aktiv = mitarbeiter.filter((m) => m && m.id && !m.deletedAt);
+    const ohneAnspruch = aktiv.filter((m) => { const k = konten[m.id] || {}; return urlaubAnspruchAnzeige(k, urlaubAnspruchStandardFest(m, k.jahr)).wert == null; });
+    return urlaubLage({ antraege: q.isError || rest.antraegeUngelesen ? null : q.data, schichten: planEinsaetze(weeks || []), ohneAnspruch, konten: aktiv.length, heute: heuteIso(), uhrzeit: uhrBerlin() });
+  }, [q.isLoading, q.isError, q.data, rest.antraegeUngelesen, vw.urlaubKonto, mitarbeiter, weeks]);
+  return <LageZuerst lage={lage} anker="personal.lage" knopf={geste({ vw, ...rest })} />;
+}
+
+/** Personal : Dokumente, Medizinische Unterlagen (Vorsorge, qui lit la santé seulement) et Urlaub. */
+export default function PersonalLage({ view, vw, med = false, mitarbeiter = [], ...rest }) {
+  if (!personalLageAn() || !vw || vw.laedt || vw.lesefehler || vw.leseOhneDaten === true) return null;
+  if (view === "urlaubverw") return <Urlaub vw={vw} mitarbeiter={mitarbeiter} {...rest} />;
+  if (view === "dokumente") return <Nachweise vw={vw} mitarbeiter={mitarbeiter} {...rest} />;
+  return view === "medizinisch" && med ? <Nachweise vw={vw} mitarbeiter={mitarbeiter} vorsorge {...rest} /> : null;
+}
+
+/** Abwesenheiten : tout vient de l'écran, aucune lecture de plus. */
+export function AbwesenheitenLage({ liste, heuteWeg, antraege, weeks, mitarbeiter = [], heute, gelesen = true, drole = "", freigabeDarf = false, auDarf = false }) {
+  const freigaben = useQuery({ queryKey: ["verwaltung", "einsatzfreigaben"], queryFn: () => verwaltungRepository.einsatzFreigaben(), enabled: personalLageAn() }).data || null;   // dieselbe Liste wie der Block darunter
+  const lage = useMemo(() => (personalLageAn() ? abwesenheitLage({ liste, heuteWeg, antraege: antraege || [], freigaben, gelesen, heute: heute || heuteIso(), uhrzeit: uhrBerlin(),
+    gesamt: mitarbeiter.filter((m) => m && !m.deletedAt).length, schichten: planEinsaetze(weeks || []), au: krankOhneAU(antraege || [], heute || new Date()) }) : null),
+  [liste, heuteWeg, antraege, weeks, mitarbeiter, freigaben, heute, gelesen]);
+  return <LageZuerst lage={lage} anker="abwesenheiten.lage" knopf={geste({ drole, freigabeDarf, auDarf })} />;
+}
+
+/** Stammdaten. `kontaktLesbar` : le profil écrit les fiches, rien ne lui est masqué. */
+export function StammLage({ sd, weeks = [], vw, qualis = null, kontaktLesbar = false, drole = "" }) {
+  const an = personalLageAn() && !!vw && !vw.laedt && !vw.lesefehler && !!sd;
+  const lage = useMemo(() => {
+    if (!an) return null;
+    const heute = heuteIso(), schichten = planEinsaetze(weeks);
+    const befund = stammBefund({ sd, weeks, schichten, heute, qualis: Array.isArray(qualis) ? qualis : null, maDokumente: vw.maDokumente || [], dokumentTypen: vw.dokumentTypen || [], maFunktionen: vw.maFunktionen || {}, einstellungen: sd });
+    return stammLage({ befundZeilen: befund.zeilen, mitarbeiter: sd.mitarbeiter || [], ohneAdresse: new Set([...new Set(schichten.filter((s) => s.datum >= heute).map((s) => clean(s.baustelle)))].filter((b) => b && b !== "—" && adressStatus(baustellenAdresseFelder(sd, b)) === "fehlt")), schichten, heute, uhrzeit: uhrBerlin(), kontaktLesbar });
+  }, [an, sd, weeks, vw, qualis, kontaktLesbar]);
+  if (!lage) return null;
+  return <div style={{ order: -15 }}><LageZuerst lage={lage} anker="stammdaten.lage" knopf={geste({ drole, stammDarf: kontaktLesbar })}
+    verweis={lage.verweis && ansichtenVon(drole).includes(lage.verweis.view) ? <button type="button" className="linkbtn no-print" data-anker="lage-verweis" onClick={() => zuSchirm(lage.verweis.view, "")}>{lage.verweis.text}</button> : null} /></div>;   // nach der Sprungleiste (-20), vor den Mitarbeitern (-10)
+}
