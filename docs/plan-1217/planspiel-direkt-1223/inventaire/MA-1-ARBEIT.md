@@ -17,9 +17,9 @@ Images : `inventaire/ma1/lot1-avant-apres-360.jpg` (avant / après à 360, noms 
 | Ouverture (arrive sur Plan) | 11:52 | oui | oui | processeur ×4 : prochaine Schicht à 0,8 s, Plan à 3,1 s | 403 à chaque ouverture → 0 | mesuré | un Mitarbeiter demandait la liste du bureau `bautagebuch_liste` → 43c10c48925 | 27 passages, 0 refus | MANQUE : 3,1 s au lieu de 3 ; premier chargement en 4G environ 9 s |
 | Heute | 11:52 | voir défauts 1 à 9 | oui | 2,6 s la première fois, 1,2 à 1,7 s ensuite | 0 | mesuré | défauts 1 à 9 | image et banc | MANQUE : CSS |
 | Plan, semaine | 11:52 | voir 6, 10, 11 | oui | 0,3 à 0,4 s | 0 | mesuré | défauts 6, 10, 11 | image et banc | MANQUE : CSS |
-| Semaine vide, compte neuf | 12:26 | oui | oui (« KW 52 · keine Einsätze ») | oui | 0 | 360 | aucun | image | MANQUE : six largeurs |
+| Semaine vide, compte neuf | 12:26 | oui | oui (« KW 52 · keine Einsätze ») | oui | 0 | 320, 360, 390, 414, 768, 1024, 1440 : rien ne déborde | aucun | mesuré, images à 320, 768 et 1440 | FAIT |
 | Schicht ouverte | 11:54 | oui | oui | 0,3 s | 0 | 360 | « Treffpunkt » écrit deux fois → b0fb348bb10 | relu | MANQUE : CSS, autres largeurs |
-| Nuit après minuit | 12:12 | la Schicht en cours s'appelait « bestätigt » | oui | oui | 0 | 360 | 11 → b0fb348bb10 | image | FAIT à 360, MANQUE ailleurs |
+| Nuit après minuit | 12:12 | la Schicht en cours s'appelait « bestätigt » | oui | oui | 0 | 320, 360, 390, 414, 768, 1024, 1440 : rien ne déborde | 11 → b0fb348bb10 ; deux de plus → ad4a85e5b5a | images à 320 et 1440 | FAIT |
 | Team | 12:08 | « Alles erledigt » alors que le Plan attend | oui | 0,9 à 1,2 s, puis 0,4 à 0,5 s | 0 | mesuré | 12 → 43c10c48925 | relu | MANQUE : CSS |
 | Teamleiter : Heute, Plan, Schicht | 12:26 et 13:20 | la question « Ich komme? » au conducteur ; noté absent, son collègue lisait « Anwesenheit gemeldet » | la partie « Zeiterfassung, mein Team » garde ses mots du bureau : A2 | oui | 0 | mesuré | 13 → 77d34f939b4 ; 16 → f3f041199d5 | image et banc | MANQUE : les mots de la Zeiterfassung (A2) |
 
@@ -144,4 +144,8 @@ D20 depuis Plan et D22 (« Schichten warten », « Wochenplan bestätigen », co
 
 Heute, Plan, Stunden, Team et une Schicht ouverte, pour un Mitarbeiter et un Sakra, à 320, 414, 768, 1024 et 1440 : rien ne déborde, aucun mot coupé (mesuré). Regardé en image pour le Sakra : les cinq écrans à 320, Heute et Plan à 1440, la Schicht à 768 et 1440, Heute à 768.
 Un défaut vu : sous « Feierabend », le bouton de message tombait seul, collé à 768. Corrigé dans 5aa0ee07861, revu à 320, 360, 768 (images) et 1440 (mesure), pendant et après la Schicht.
-MANQUE encore : semaine vide et nuit après minuit aux autres largeurs, ouverture (3,1 s), P6, Push, un vrai téléphone.
+MANQUE encore : ouverture (3,1 s), P6, Push, un vrai téléphone.
+
+## Nuit et semaine vide à toutes les largeurs (22:20)
+
+Deux défauts vus à 01:30, corrigés dans ad4a85e5b5a : à 1440, la moitié droite du Plan ouvrait la Schicht de ce soir au lieu de celle qui court ; à 320, « Fahrgemeinschaft: … fährt » sur deux lignes mordait sur la ligne d'après. Revus en image.

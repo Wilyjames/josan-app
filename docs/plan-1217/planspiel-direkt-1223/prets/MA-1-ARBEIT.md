@@ -95,3 +95,11 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
   - la ligne garde son délai (« läuft in 12 Tagen ab », « läuft am 01.01. ab ») ; un titre de plus de 44 signes est coupé, jamais le délai ;
   - « Leistungsnachweise offen » ouvre la Schicht sur le Leistungsnachweis.
   - Vu à 360 ; conversation aussi à 1440 ; Stunden après un geste : même mois, même hauteur. **Pas vu :** la ligne du Führerschein (banc seulement), un vrai téléphone.
+
+## La nuit (22:20)
+
+- `c4/h98-ma-nacht-1223` @ ad4a85e5b5ad0542668e0c4c7c8463b6c135a15c, un commit sur `c4/h98-konto-1223` @ 0e4f32a17ac. Pas de clé (défauts).
+- Plan sur grand écran, à 01:30, sans choix : la Schicht commencée hier et qui court encore s'ouvre à droite, plus celle de ce soir. Une Schicht qui attend une réponse passe toujours d'abord.
+- Heute à 320 : « Fahrgemeinschaft: … fährt » sur deux lignes ne couvre plus la ligne d'après. À 390, même hauteur qu'avant.
+- Bancs : 4 rouges sur 255 fichiers, les mêmes sans ce commit (`hint-err-warn-paie` ⑥ deux fois, `ma-optionen-1219` ④, `ma-telefon-netz-zurueck` ② qui vient de mon dossier de travail : React y est chargé deux fois).
+- **Pas vu :** un vrai téléphone.
