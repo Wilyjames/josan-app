@@ -1,4 +1,5 @@
 // Die erfundene Welt des Zählers anschluss-mittel.mjs : was die App füllt, und der Satz, an dem man es auf einer Karte erkennt. Kein echter Name, kein echter Betrag.
+import { createHash } from "node:crypto"; import { slug } from "../../src/lib/format.js";
 const lies = async (db, key, leer) => { const r = (await db.query("select value from public.app_state where key=$1", [key])).rows[0]; const v = r && r.value; return typeof v === "string" ? JSON.parse(v) : v ?? leer; };
 const legen = async (db, key, wert) => { const t = (await db.query("select data_type t from information_schema.columns where table_schema='public' and table_name='app_state' and column_name='value'")).rows[0].t; await db.query(`insert into public.app_state(key,value) values($1,$2::${t}) on conflict (key) do update set value=excluded.value`, [key, JSON.stringify(wert)]); };
 const FUNKTION = { 100: "Sicherungsposten", 150: "Sakra", 300: "Schaltantragsteller", 325: "Bahnübergangsposten" };
@@ -32,6 +33,39 @@ export async function weltMittel(db) {
     await db.query("insert into public.kraftstoff_lexoffice_belege(beleg_id,voucher_nummer,status,beleg_datum,gesendet_am) values($1,$2,$3,$4,$5) on conflict do nothing", [`am-b${i}`, `TB-${String(i).padStart(10, "0")}`, x.lex, tag(n), x.lex === "gesendet" ? iso(n) : null]);
   }
   await legen(db, "state:fuhrpark", F); await legen(db, "state:fuelreq", K);
+  // Lot 3 : Gründe der Entscheidungen zur Unterkunft, und das Lager
+  W.bett = []; W.artikel = [];
+  for (let i = 0; i < 12; i++) {
+    const m = sd.mitarbeiter[i], art = i < 6 ? "unterkunft" : i < 9 ? "zurueck" : "fahrt", x = { wer: m.name, art, grund: `Probegrund ${i}x wegen der Nachtschicht`, weg: `Rücknahme ${i}x` };
+    const d = { id: `am-u${i}`, mitarbeiterId: m.id, mitarbeiterName: m.name, baustelle: `Probefeld ${i}`, von: tag(40 + i), bis: tag(38 + i), wahl: art === "fahrt" ? "fahrt" : "unterkunft", notiz: x.grund, schritt: "beendet", ...(art === "zurueck" ? { zurueckgenommen: true, ruecknahmeGrund: x.weg } : {}) };
+    await db.query("insert into public.unterkunft_entscheidungen(id,baustelle,von,bis,wahl,zurueckgenommen,daten) values($1,$2,$3,$4,$5,$6,$7)", [d.id, d.baustelle, d.von, d.bis, d.wahl, art === "zurueck", d]); W.bett.push(x);
+  }
+  const M = await lies(db, "state:material", {}); M.inventar = (M.inventar || []).filter((a) => !a.geloescht); M.bewegungen = M.bewegungen || [];
+  for (let i = 0; i < 16; i++) {
+    const x = { name: `Probeartikel ${i}x`, bestand: 20 + i, draussen: i % 4 ? 3 + i : 0, mindest: i === 5 ? 15 : null };   // Artikel 5 : 25 Stück, 8 draußen, 17 frei ; Artikel 9 unter dem Mindestbestand
+    if (i === 9) x.mindest = 18; x.frei = x.bestand - x.draussen; x.knapp = x.mindest != null && x.frei < x.mindest;
+    M.inventar.push({ id: `am-m${i}`, name: x.name, einheit: "Stück", bestand: x.bestand, mindest: x.mindest });
+    if (x.draussen) M.bewegungen.push({ id: `am-x${i}`, typ: "ausgabe", artikelId: `am-m${i}`, artikel: x.name, menge: x.draussen, baustelle: `Probefeld ${i}`, ts: iso(1) }); W.artikel.push(x);
+  }
+  await legen(db, "state:material", M);
+  // Lot 4 : Nachweise, ihre Anforderungen, Rückmeldungen, Verträge, Kosten, Bewertungen
+  const L = await lies(db, "state:ln", {}), P = await lies(db, "state:projekte", []), woche = (n) => { const m = new Date(mo); m.setDate(m.getDate() - 7 * n); const s = new Date(m); s.setDate(s.getDate() + 6); const z = (x) => [x.getDate(), x.getMonth() + 1].map((y) => String(y).padStart(2, "0")).join("."); return `${z(m)}-${z(s)}.${String(s.getFullYear() % 100).padStart(2, "0")}`; };
+  W.ln = Object.entries(L).filter(([, r]) => r && r.fname && r.ts && /^(geprueft|hochgeladen)$/.test(r.st)).sort((a, b) => b[1].ts.localeCompare(a[1].ts)).slice(0, 55).map(([, r], i) => { r.fname = `Nachweis ${i}x.pdf`; if (r.st === "geprueft") { r.pruefer = `Prüfer ${i % 7}x`; r.pruefTs = r.ts; } return { datei: r.fname, pruefer: r.pruefer || null }; });
+  W.anfragen = [0, 1].map((i) => ({ titel: `Probefeld ${i}`, mahnungen: i + 1 })); W.rueck = []; W.kosten = []; W.noten = []; W.faelle = []; W.vertraege = [];
+  await legen(db, "state:lnanfragen", W.anfragen.map((x, i) => ({ id: `am-l${i}`, key: `${woche(1)}|${i}`, tag: woche(1), bi: i, titel: x.titel, von: tag(8), bis: tag(6), empfaenger: ["GEHEIM Eins"], status: "offen", mahnungen: x.mahnungen, letzteMahnung: iso(2), wer: "GEHEIM Zwei", createdAt: iso(5) })));
+  for (let i = 0; i < 77; i++) W.rueck.push({ wer: sd.mitarbeiter[i % 20].name, am: de(2 + Math.floor(i / 20)), nein: i % 3 === 0, tel: i % 2 === 1 });
+  await legen(db, "state:warueck", W.rueck.map((x, i) => ({ id: `am-r${i}`, tag: woche(0), name: x.wer, umfang: "woche", schichtKey: null, antwort: x.nein ? "abgelehnt" : "bestaetigt", grund: x.nein ? "GEHEIM Grund" : null, quelle: x.tel ? "telefon" : "whatsapp", empfangen_am: `${tag(2 + Math.floor(i / 20))}T10:00:00.000Z`, erfasst_am: iso(1), st: "validiert" })));
+  P.slice(0, 2).forEach((p, i) => { const x = { titel: p.titel, ag: `Probebahn ${i}x`, nr: `VG-${40 + i}x`, was: `Gleis ${i}x erneuern`, best: `BE-${i}x` }; p.vertrag = { auftraggeber: x.ag, auftraggeberStelle: "Stelle Probe", auftraggeberAdresse: "GEHEIM Weg 9", vergabeNr: x.nr, massnahme: x.was }; (p.lose || []).forEach((l) => { l.bestellNr = x.best; }); W.vertraege.push(x); });
+  V.kostenPositionen = V.kostenPositionen || []; for (let i = 0; i < 80; i++) { const x = `Probekosten ${i}x`; V.kostenPositionen.push({ id: `am-k${i}`, bezeichnung: x, kategorie: "Büro", betrag: 10 + i, datum: tag(3 + (i % 20)), wirkung: "global" }); W.kosten.push(x); }
+  const E = [], St = []; for (let i = 0; i < 33; i++) { const m = sd.mitarbeiter[i % 20]; E.push({ id: `am-e${i}`, mitarbeiterId: m.id, quelle: i % 2 ? "ln_verspaetung" : "dokument_verspaetung", delta: -2 - (i % 3), createdAt: `${tag(3 + i)}T10:00:00.000Z`, notiz: "GEHEIM Notiz" }); W.noten.push({ wer: m.name, punkte: 2 + (i % 3), am: de(3 + i) }); }
+  for (let i = 0; i < 4; i++) { const m = sd.mitarbeiter[i], da = i % 2 === 0; St.push({ id: `am-s${i}`, baustelle: "Musterstadt Gbf", betreff: `Vorfall ${i}x`, text: "GEHEIM Text", status: "offen", verursacher: [m.id], verteiler: [], antworten: da ? { [m.id]: { text: "GEHEIM Antwort", ts: iso(1) } } : {}, schuldfrage: {}, createdAt: iso(4) }); W.faelle.push({ wer: m.name, betreff: `Vorfall ${i}x`, da }); }
+  await legen(db, "state:notation", { bewertungEreignisse: E, stellungnahmen: St, notenVorschlaege: [] }); await legen(db, "state:ln", L); await legen(db, "state:projekte", P);
+  // Lot 5 : was die App schon auf der Karte hat: 17 Wohnorte, 3 Baustellen, jede zweite Strecke gemessen
+  const schluessel = (pr, r) => pr + createHash("sha256").update(`${pr}\u0000${r}`).digest("hex").slice(0, 32), P4 = (p) => `${p.lat.toFixed(4)},${p.lon.toFixed(4)}`, bsAdr = Object.entries(sd.baustellenAdr).slice(0, 3); W.wege = []; W.punkte = 0;
+  const heim = sd.mitarbeiter.slice(0, 17).map((m, i) => [m, { lat: 49 + i / 20, lon: 8 + i / 25 }]), ziel = bsAdr.map(([n, a], i) => [n, a, { lat: 50 + i / 7, lon: 9 - i / 9 }]);
+  for (const [a, p] of [...heim.map(([m, p]) => [m.start, p]), ...ziel.map(([, a, p]) => [a, p])]) { await legen(db, schluessel("geo:", slug(a)), p); W.punkte++; }
+  let nr = 0; for (const [m, a] of heim) for (const [ort, , b] of ziel) { const km = nr % 2 ? null : 21.5 + nr; if (km) await legen(db, schluessel("route:", `${P4(a)}_${P4(b)}`), km); W.wege.push({ id: m.id, wer: m.name, ort, km }); nr++; }
+  if (zeile) { const w = typeof zeile.value === "string" ? JSON.parse(zeile.value) : zeile.value, plan = new Set(); (w.blocks || []).forEach((b) => (b.p || []).forEach((r) => (r || []).forEach((p, d) => { if (p && p[1]) plan.add(`${p[1]}|${(b.t || [])[d]}`); }))); for (const x of W.wege) x.geplant = plan.has(`${x.wer}|${x.ort}`); W.plan = [...plan].map((x) => x.split("|")); }
   await legen(db, "state:psaq", psaq); await legen(db, "app:stammdaten", sd); await legen(db, "state:verwaltung", V);
   return W;
 }
@@ -52,4 +86,21 @@ export const FELDER = [
   { lot: 2, name: "Umweg und sein Grund", soll: (W) => W.tanken.map((x) => [x.wer, `${x.km} km Umweg, Grund: ${x.grund}`]) },
   { lot: 2, name: "Artikel und Menge vom Beleg", soll: (W) => W.tanken.map((x) => [x.wer, `Auf dem Beleg: Diesel, ${x.menge} Liter`]) },
   { lot: 2, name: "Übergabe an die Buchhaltung", soll: (W) => W.tanken.map((x) => [x.wer, new RegExp(`${x.tankstelle}.*${x.wort}`)]) },
+  { lot: 3, name: "Grund für das Bett", soll: (W) => W.bett.map((x) => [x.wer, x.grund]) },
+  { lot: 3, name: "Grund einer Rücknahme", soll: (W) => W.bett.filter((x) => x.art === "zurueck").map((x) => [x.wer, `Zurückgenommen, weil: ${x.weg}`]) },
+  { lot: 3, name: "Artikel mit eigener Karte", soll: (W) => W.artikel.map((x) => [null, `"n":"${x.name}"`]) },
+  { lot: 3, name: "im Lager und auf Baustellen", soll: (W) => W.artikel.map((x) => [x.name, `${x.frei} Stück im Lager, ${x.draussen} auf Baustellen`]) },
+  { lot: 3, name: "unter dem Mindestbestand (freier Bestand)", soll: (W) => W.artikel.filter((x) => x.knapp).map((x) => [x.name, `Nur ${x.frei} Stück frei im Lager, mindestens ${x.mindest}`]) },
+  { lot: 4, name: "Datei des Leistungsnachweises", soll: (W) => W.ln.map((x) => [null, x.datei]) },
+  { lot: 4, name: "Prüfer des Leistungsnachweises", soll: (W) => W.ln.filter((x) => x.pruefer).map((x) => [null, new RegExp(`${x.datei}[^"]*geprüft von ${x.pruefer}`)]) },
+  { lot: 4, name: "Anforderung eines Nachweises", soll: (W) => W.anfragen.map((x) => [`Nachweis angefordert: ${x.titel}`, `${x.mahnungen}-mal erinnert`]) },
+  { lot: 4, name: "Rückmeldung per WhatsApp oder Telefon", soll: (W) => W.rueck.map((x) => [x.wer, new RegExp(`Antwort per ${x.tel ? "Telefon" : "WhatsApp"} am ${x.am}: ${x.nein ? "abgelehnt" : "bestätigt"}`)]) },
+  { lot: 4, name: "Auftraggeber", soll: (W) => W.vertraege.map((x) => [x.titel, `Auftraggeber: ${x.ag}`]) },
+  { lot: 4, name: "Vergabe-Nummer und Maßnahme", soll: (W) => W.vertraege.map((x) => [x.titel, `Vergabe ${x.nr}, Maßnahme ${x.was}`]) },
+  { lot: 4, name: "Bestellnummer des Loses", soll: (W) => W.vertraege.map((x) => [x.titel, `Bestellung ${x.best}`]) },
+  { lot: 4, name: "Kosten ohne Baustelle in einer Karte", soll: (W) => W.kosten.map((x) => [null, new RegExp(`Kosten ohne Baustelle".*${x},`)]) },
+  { lot: 4, name: "Punkte der Bewertung", soll: (W) => W.noten.map((x) => [`Bewertung – ${x.wer}`, new RegExp(`−${x.punkte} Punkte: [^"]* am ${x.am}`)]) },
+  { lot: 4, name: "Stellungnahme liegt vor oder fehlt", soll: (W) => W.faelle.map((x) => [x.betreff, new RegExp(`${x.wer}: Note [^"]*Stellungnahme ${x.da ? "liegt vor" : "fehlt"}`)]) },
+  { lot: 5, name: "Entfernung zur geplanten Baustelle, mit ihrer Herkunft", soll: (W) => (W.plan || []).map(([wer, ort]) => [wer, new RegExp(`Fahrt nach ${ort}: [\\d.,]+ km einfach, (aus der Tankanfrage|in der App gemessen|auf der Karte gemessen|nur geschätzt)|Fahrt nach ${ort}: (Adresse|Entfernung)`)]) },
+  { lot: 5, name: "gemessene Strecke im Rechenkern", kern: true, soll: (W) => W.wege.filter((x) => x.km).map((x) => [x.id, x.ort, x.km]) },
 ];

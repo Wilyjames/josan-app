@@ -23,14 +23,14 @@ export function innenModell1222An(an = schalterAn) { try { return an(INNEN_MODEL
 /** Ce que lit chaque lieu ; un profil lit la réunion de ses domaines. */
 const DOM = {
   antraege: ["antraege", "abwesenheiten", "belege"], finanzen: ["rechnreg", "ergebnisse", "wirtschaft", "kostenOffen", "belege"], kommunikation: ["post", "postfach", "vonMitarbeitern", "antraege", "abwesenheiten", "unbestaetigt", "rueckzug", "belege", "meldungen"], verwaltung: ["verwaltung", "personen", "belege"],
-  qm: ["abweichungen", "einweisungen", "schulungen", "unfaelle", "auditmappen", "belege"], signale: ["meldungen"],
+  qm: ["abweichungen", "einweisungen", "schulungen", "unfaelle", "auditmappen", "belege", "noten"], signale: ["meldungen"],
   statistiker: ["kostenOffen", "ergebnisse", "befunde"], projektmanager: ["projekte", "nachtraege"], administrator: ["konten", "meldungen"],
 };
-export const W3_QUELLEN = Object.freeze({ ...DOM, master: DOM.administrator, chefin: [...DOM.antraege, ...DOM.finanzen, ...DOM.qm, ...DOM.signale, "nachtraege"].filter((n) => n !== "belege") });   // le Chefbüro décide ; les pièces sont dans leurs bâtiments
+export const W3_QUELLEN = Object.freeze({ ...DOM, master: DOM.administrator, chefin: [...DOM.antraege, ...DOM.finanzen, ...DOM.qm, ...DOM.signale, "nachtraege"].filter((n) => n !== "belege" && n !== "noten") });   // le Chefbüro décide ; les pièces sont dans leurs bâtiments
 /** L'écran qui ouvre chaque source (un seul suffit) ; null = la lecture juge elle-même. */
 //  Rechnungen : seulement les écrans qui montrent vraiment des factures ; Bilanz, Monat et Quartal n'en montrent aucune.
 export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab"], ergebnisse: ["rentab", "defizit"], wirtschaft: ["projekte"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null, postfach: ["showroom"], vonMitarbeitern: ["showroom"], unbestaetigt: ["unbest"], rueckzug: null,
-  verwaltung: ["dokumente"], personen: ["stamm", "dokumente"], abweichungen: ["abweichungen", "qmcockpit"], einweisungen: ["plan"], schulungen: ["schulungen"], unfaelle: null, auditmappen: ["auditmappe"], konten: ["stamm"], projekte: ["projekte"], nachtraege: ["projekte"], meldungen: null });
+  verwaltung: ["dokumente"], personen: ["stamm", "dokumente"], abweichungen: ["abweichungen", "qmcockpit"], einweisungen: ["plan"], schulungen: ["schulungen"], unfaelle: null, auditmappen: ["auditmappe"], noten: ["notation"], konten: ["stamm"], projekte: ["projekte"], nachtraege: ["projekte"], meldungen: null });
 /** Les droits d'écrire que les gestes demandent. */
 export const W3_BEREICHE = Object.freeze(["antraege", "abwesenheit", "nichtkonformitaet", "nichtkonformitaet_massnahme", "nichtkonformitaet_abschluss", "audit_mappe", "kosten", "ln", "nachtrag", "nachtrag_entscheiden", "projekte", "verwaltung", "plan", "nachrichten", "dateien"]);
 
@@ -172,6 +172,7 @@ const LADEN = {
   einweisungen: async (c) => (Array.isArray(c.quellen.weeks) ? (await c.plan()).einweisungen() : null),
   unfaelle: async (c) => (await c.L.qm()).unfaelle({ rechte: c.rechte }),
   auditmappen: async (c) => (await c.L.qm()).auditmappen({ rechte: c.rechte }),
+  noten: async () => (await import("./innenRueck1223.js")).notenLesen(),   // C2-ANSCHLUSS-MITTEL : les notes et Stellungnahmen, avec l'écran « Notation »
   async konten(c) {
     const [konten, sd] = await Promise.all([c.L.konten(), c.stammdaten()]);
     if (!konten || !sd || !Array.isArray(sd.mitarbeiter)) return null;

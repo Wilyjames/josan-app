@@ -34,6 +34,25 @@ export function personalDazu(K, x, u) {
   return { ...u, bedingungen: [...u.bedingungen, ...B], gesten: [...u.gesten, ...nurEchte(G)],
     fuenf: { ...u.fuenf, geplant: `${u.fuenf.geplant} ${sag("vertrag")}.`, beweise: n ? `${u.fuenf.beweise} ${sag("psa")}.` : u.fuenf.beweise === "Keine nötig." ? "Keine nötig: diese Woche ist keine Schicht geplant." : u.fuenf.beweise } };
 }
+const RUECK_STAND = { validiert: "übernommen", offen: "noch nicht übernommen", verworfen: "verworfen", zurueckgenommen: "zurückgenommen" }, RUECK_MAX = 12;
+/** Les réponses reçues par WhatsApp ou par téléphone et transcrites par le bureau ; jamais le motif d'un refus. Pas demandées (undefined) : rien n'est ajouté. */
+function rueckDazu(K, x, u) {
+  if (!x.maId || (K.q.rueckmeldungen === undefined && !istObj(K.q.quellenAm))) return u;
+  const z = istGelesen(K.q, "rueckmeldungen") ? K.q.rueckmeldungen.find((y) => istObj(y) && txt(y.ma) === x.maId) || null : null, l = z && Array.isArray(z.rueck) ? z.rueck : null;
+  const satz = (r) => `Antwort per ${/tel/i.test(txt(r.quelle)) ? "Telefon" : txt(r.quelle).toLowerCase() === "whatsapp" ? "WhatsApp" : "Nachricht"}${r.am ? ` am ${datum(r.am)}` : ""}: ${r.antwort === "abgelehnt" ? "abgelehnt" : "bestätigt"} für ${r.umfang === "schicht" ? "eine Schicht" : "die ganze Woche"}${r.montag ? ` ab ${datum(r.montag)}` : ""}, ${RUECK_STAND[r.stand] || "Stand unbekannt"}`;
+  const B = !z ? [`Antworten per WhatsApp und Telefon: ${NG}`] : z.zu ? [`Antworten per WhatsApp und Telefon: ${ZU}`] : !l || !l.length ? [] : [...l.slice(0, RUECK_MAX).map(satz), ...(l.length > RUECK_MAX ? [`${l.length - RUECK_MAX} ältere Antworten stehen hier nicht einzeln`] : [])];
+  return B.length ? { ...u, bedingungen: [...u.bedingungen, ...B.map((name, i) => ({ id: `rueck${i}`, name, zustand: "ohne" }))] } : u;
+}
+const WEG_ART = { anfrage: "aus der Tankanfrage", matrix: "in der App gemessen", karte: "auf der Karte gemessen", geschaetzt: "nur geschätzt, noch nicht gemessen" };
+const WEG_FEHLT = { start: "Adresse der Person nicht eingetragen", ziel: "Adresse der Baustelle nicht eingetragen", messung: "Entfernung noch nicht berechnet" };
+/** Les kilomètres vers chaque Baustelle de la semaine, avec leur origine ; inconnus : ce qui manque. Pas demandés (undefined) : rien n'est ajouté. */
+function wegeDazu(K, x, u) {
+  if (!x.maId || !x.einsaetze.length || (K.q.wege === undefined && !istObj(K.q.quellenAm))) return u;
+  const z = istGelesen(K.q, "wege") ? K.q.wege.find((y) => istObj(y) && txt(y.ma) === x.maId) || null : null, orte = [...new Map(x.einsaetze.map(([s]) => [txt(s.baustelle).toLowerCase(), txt(s.baustelle)])).entries()].filter(([k]) => k);
+  const satz = ([k, ort]) => { const w = z.wege.find((y) => txt(y.ort).toLowerCase() === k); return `Fahrt nach ${ort}: ${w && w.km != null ? `${h1(w.km)} km einfach, ${WEG_ART[w.art]}` : (w && WEG_FEHLT[w.fehlt]) || WEG_FEHLT.messung}`; };
+  const B = !z ? [`Entfernung zur Baustelle: ${NG}`] : z.zu ? [`Entfernung zur Baustelle: ${ZU}`] : Array.isArray(z.wege) ? orte.map(satz) : [];
+  return B.length ? { ...u, bedingungen: [...u.bedingungen, ...B.map((name, i) => ({ id: `weg${i}`, name, zustand: "ohne" }))] } : u;
+}
 /** Le jour où CETTE place a été confirmée ; null : pas de confirmation. */
 const psaTag = (psa, s, p) => { const y = psa.find((q) => q.montag === s.montag && q.bi === s.bi && q.d === s.d && q.pi === p.pi); return y ? { am: y.am } : null; };
 
@@ -67,7 +86,7 @@ export function modell(opt = {}) {
       u.fuenf.fehlt = weg.length ? "Nichts: die Abwesenheit ist genehmigt." : !K.sperren ? `Abwesenheiten: ${NG}.` : "Eine Schicht, wenn Personal gebraucht wird.";
       if (!weg.length) { u.gesten = nurEchte([geste(K, "einteilen", "In eine Schicht einteilen", { view: "plan", montag: K.g.von, bereich: "plan" }), ...u.gesten]); u.fuenf.geste = gesteSatz(u.gesten); }
     }
-    const raum = n ? personRaum(K, x, u.bedingungen) : weg.length ? "abwesend" : "frei", mehr = personalDazu(K, x, u);
+    const raum = n ? personRaum(K, x, u.bedingungen) : weg.length ? "abwesend" : "frei", mehr = rueckDazu(K, x, wegeDazu(K, x, personalDazu(K, x, u)));
     return { id: x.maId ? `mitarbeiter:${x.maId}` : `person:${x.key}`, art: "person", name: x.anzeige, ...(n ? {} : { kurz: weg.length ? "abwesend" : K.sperren ? "frei" : NG }), stufe: raum, ...mehr,
       links: nurEchte([...new Set(x.einsaetze.flatMap(([s]) => [s.id, s.bauId && `baustelle:${s.bauId}`]))]) };
   }).sort((a, b) => FOLGE.indexOf(a.stufe) - FOLGE.indexOf(b.stufe) || RANG[a.zustand] - RANG[b.zustand] || a.name.localeCompare(b.name, "de"));   // l'état puis l'alphabet : aucun rang de personne
@@ -101,7 +120,7 @@ function eine(K, id, S, stamm, nichtGelesen, alt) {
   const mein = `mitarbeiter:${id}`, objekte = [];
   const x = personenAus(S).find((p) => p.maId === id) || { key: id, maId: id, name: "", anzeige: titel, einsaetze: [] };
   const bett = bettVon(K, id), u = personUrteil(K, x, { bett: x.einsaetze.length ? bett : undefined });
-  objekte.push({ id: mein, art: "person", name: titel, stufe: x.einsaetze.length ? personRaum(K, x, u.bedingungen) : "besetzung", ...personalDazu(K, x, u), links: x.einsaetze.map(([s]) => s.id) });
+  objekte.push({ id: mein, art: "person", name: titel, stufe: x.einsaetze.length ? personRaum(K, x, u.bedingungen) : "besetzung", ...rueckDazu(K, x, wegeDazu(K, x, personalDazu(K, x, u))), links: x.einsaetze.map(([s]) => s.id) });
   for (const [s, p] of x.einsaetze) {
     // seulement SA place dans la Schicht : le manque des autres n'est pas le sien
     const o = schichtObjekt(K, { ...s, personen: [{ ...p }], soll: null, sollFehlt: [], material: [] });
