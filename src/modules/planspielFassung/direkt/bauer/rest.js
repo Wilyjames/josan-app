@@ -7,6 +7,9 @@ export const teil = {
  
   async rechne(K) {
     const { restForm } = await import('../form/rest.js'), da = (n) => (K.werte.has(n) ? K.werte.get(n) : null), { STUNDEOUT: STUNDE, KOMMTBAU: kommtH, SZENBAU: haltS, ...mehr } = Object.fromEntries(GERN.map((n) => [n, da(n)]))
-    return { D2: restForm({ D1: K.D1, KENN: K.KENN, mitarbeiter: K.IQ.mitarbeiter || [], heute: K.heute, kw: 'KW ' + K.kw, jetzt: K.jetzt, STUNDE, kommtH, haltS, ...mehr }) }
+    const D2 = restForm({ D1: K.D1, KENN: K.KENN, mitarbeiter: K.IQ.mitarbeiter || [], heute: K.heute, kw: 'KW ' + K.kw, jetzt: K.jetzt, STUNDE, kommtH, haltS, ...mehr })
+    /* Ohne K1 stehen die Horizonte und Szenarien der Häuser da: Das wird gesagt */
+    for (const [n, wo] of [['KOMMTBAU', 'motor kommt'], ['SZENBAU', 'motor halt']]) if (da(n) == null) (D2.ng ||= []).push([wo, 'von jetzt an nicht neu gerechnet'])
+    return { D2 }
   },
 }
