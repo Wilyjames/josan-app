@@ -32,9 +32,16 @@ function auskunft(l) {
 const vonSelbst = (l) => ({ ...l[0], name: l.length === 1 ? '1 Meldung hat sich heute von selbst erledigt' : `${l.length} Meldungen haben sich heute von selbst erledigt`, titel: null, unter: null, zustand: 'ok', grund: 'Der Fall ist gelöst. Niemand muss etwas tun.', verantwortlich: null, frist: null, links: [], bedingungen: [], gesten: [], fuenf: null,
   auch: l.map((o) => o.id), mitglieder: l.map((o) => [o.name, o.grund, null, o.id]) })
 
+/** Die App bündelt gleiche Kosten schon selbst (statistiker.js, ab vier) : dieselbe Zeile, kein Betrag im Kopf, die Kosten einzeln in der Liste. */
+const kostenGruppe = (o) => {
+  if (!/^kosten-gruppe:/.test(o.id)) return o
+  const eins = L(o.bedingungen).filter((b) => /^k:/.test(b.id)), kopf = (Array.isArray(o.grund) ? o.grund : String(o.grund || '').split(' · ')).filter((x) => x && !/€/.test(x)).join(' · ')
+  return { ...o, grund: kopf, fuenf: { ...(o.fuenf || {}), beweise: null }, bedingungen: L(o.bedingungen).filter((b) => !eins.includes(b)), mitglieder: eins.map((b) => { const [, n, rest] = /^(.*?), ((?:-?[\d.]+(?:,\d+)?\s*€|Betrag fehlt).*)$/.exec(b.name || '') || [null, b.name || '', '']; return [n, rest, null, b.id.replace(/^k:/, 'kosten:')] }) }
+}
+
 /** @returns die Objekte des Hauses ; gleiche Ursache in derselben Stufe zu einer Zeile mit `auch: [id]` und `mitglieder: [[Name, Grund, Frist, Kennung]]` */
 export function buendeln(objekte, haus) {
-  const A = ART[haus] || ART.signale, alle = L(objekte)   // dieselbe Meldung steht auch bei der Geschäftsführung, beim Administrator, beim Teamleiter : auch dort eine Zeile
+  const A = ART[haus] || ART.signale, alle = L(objekte).map(kostenGruppe)   // dieselbe Meldung steht auch bei der Geschäftsführung, beim Administrator, beim Teamleiter : auch dort eine Zeile
   const abseits = haus === 'signale' ? alle.filter((o) => o.stufe === 'auskunft') : [], wissen = abseits.filter((o) => o.zustand !== 'ok'), selbst = abseits.filter((o) => o.zustand === 'ok'), je = new Map()
   for (const o of alle) if (haus !== 'signale' || o.stufe !== 'auskunft') { const k = A.von(o) ? [o.stufe, o.zustand, A.ursache(o), geste(o)].join('||') : `id:${o.id}`; if (!je.has(k)) je.set(k, []); je.get(k).push(o) }
   return [...[...je.values()].map((l) => {
