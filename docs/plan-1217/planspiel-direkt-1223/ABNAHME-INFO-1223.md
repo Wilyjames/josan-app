@@ -64,3 +64,11 @@ Règle : ce qui se passe maintenant, puis encore à sauver aujourd'hui, puis la 
 | Moteurs sous le bord, « Was kostet es? » vide, résultat à l'ouverture | C2-MOTOREN-VORNE |
 | Warum, Woher, 2 / 3 personnes, 51 / 80 et 60 / 75 Std., gestes qui ne vont pas avec le cas | C2-INFO-FAELLE (côté app) |
 | « 19 Änderungen ansehen » couvre les chiffres et « Probe » à 1440 (test-23, D1 ; bon sur la page af77ba1a0b1) | C2-PREMIUM-GRUND |
+
+## 6. Tailles, texte à 200 %, clavier, cent événements (page 64ed6285, exemplaire inventé)
+| Essai | Résultat |
+|---|---|
+| 320, 504, 768, 950, 951 (Jetzt, Verlauf, Simulation, bester Plan, Vorschau, Autopilot) | Rien ne dépasse du bord. **À 320, l'état des données passe sous « Tour »** (ancienne page aussi). **« In Gefahr » disparaît à 320 (nouveau) et à 951 (ancienne page aussi)** → C2-PREMIUM-GRUND |
+| Texte du navigateur à 200 % | **Rien ne grandit** : le titre reste à 22 px. Ancienne page pareille (24 px) |
+| Clavier, 1440 | Tout ce que la souris atteint, Tab l'atteint ; chaque bouton a un nom et un anneau ; « Vorschlag übernehmen » puis Escape : juste. Deux gênes corrigées par moi : 111 Tab avant la Tafel (maintenant « Zum Inhalt », 1 Tab), et le focus perdu après chaque changement de vue. `tasten.js`, épreuve `test-30` : 4 sur 8 avant, 8 sur 8 après, à 1440 et 390 |
+| Cent lectures en 10 secondes | La dernière est à l'écran 0,6 s (1440) et 0,5 s (390) après la fin ; un seul cadre reste ; blocage au plus long 0,2 s ; aucune erreur. **C'est la page seule**, avec la même lecture dont seule l'heure change ; pas le chemin entier de l'app |
