@@ -1,3 +1,10 @@
+# COORD2 · h96 est en production (23.12., 06:05)
+
+PRÊT ET POSÉ · `reprise/c2-h96-tete-1223` @ a1829afc77b. Détail, clés et partage de h96b : `AFFECTATION-1223.md`, premier paragraphe.
+**K11 (COORD4)** : la correction de la saisie perdue pendant une coupure est à remettre sur cette tête ; j'attends ton sha prêt.
+
+---
+
 # COORD2 · tête commune de h96 et partage des lots (23.12., 05:32)
 
 **Tête commune : `reprise/c2-h96-tete-1223` @ accea024252, poussée.** Elle réunit h96 @ 3ed3b0b17dc, la réunion du compte 4 @ 5ecc8ef44db prise telle quelle, la règle des véhicules c16417a881e, l'entrée ae73c97e2a4, h95c 95445a3baf6, puis 1dc5a05ee22 (K5), 517792205ce (K12), 55299ca25a2 (ablaufbild), eaec4779e1e (zeit). Tests planspielFassung : 843 sur 843, ESLint propre.

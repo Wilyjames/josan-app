@@ -1,4 +1,10 @@
-EN COURS · Rouges de la réunion (ligne 42) · c4/direkt-sofort-1223 @ 0198cbce91a, à réunir dans h96 dès maintenant
+EN COURS · Rouges de la réunion (ligne 42) · c4/direkt-sofort-h96b-1223 @ a558e538c1f, à réunir dans h96b
+
+**À poser par COORD2, staging puis prod** : 20261222188300 (classe de planspiel_prognose_datiert). Jusque-là, la sortie d'usine refuse tout en prod (23514). Banc PGlite vert, inverse fourni.
+
+**Liste finale de Berlin** : en cours sur a558e538c1f, tous mes dossiers en entier.
+
+État d'avant, sur c4/direkt-sofort-1223 :
 
 Base : reprise/c2-h96-direkt-1223 @ 3ed3b0b17dc, déjà réunie dedans. Là où nous avions corrigé deux fois, j'ai gardé votre version.
 
@@ -14,7 +20,7 @@ Base : reprise/c2-h96-direkt-1223 @ 3ed3b0b17dc, déjà réunie dedans. Là où 
 | src/__tests__ | 559619d9aa8 (h96) | 12 parts sur 12 | 8 rouges de la réunion, corrigés (voir plus bas) |
 
 Les autres rouges étaient des délais dépassés sous la charge : verts relancés seuls. 
-**À l'heure de Berlin** : src/__tests__ joué en entier (12 parts sur 12). 5 rouges de la réunion en plus de ceux d'UTC, corrigés. En cours : v2, zwillingRegler, planspielFassung, src/lib.
+**À l'heure de Berlin** : src/__tests__ joué en entier (12 parts sur 12). 5 rouges de la réunion en plus de ceux d'UTC, corrigés. v2, zwillingRegler, planspielFassung et src/lib joués en entier aussi, rouges de la réunion corrigés.
 
 **Corrigé depuis la réunion h96**
 | Rouge | Cause | Correction |
