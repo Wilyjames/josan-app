@@ -67,7 +67,7 @@ export const teil = {
   nochmal: (r) => (r.QSTAND || []).some((x) => ['fehler', 'langsam', 'offline'].includes(x.grund)),
   // `welle` (wellen.js, première vague) : le Leitstand seul, il porte le plan ; les autres sources gardent leur réponse jusqu'au passage entier, qui suit
   async rechne(K, { geaendert = null, alt = null, welle = false } = {}) {
-    const sicht = sichtDesPasses(K)   // part tout de suite, attendue à la fin : ce que le serveur donne à cette personne
+    const sicht = sichtDesPasses(K).catch(() => null)   // tombée : rien n'est su, les sources se lisent quand même ; part tout de suite, attendue à la fin : ce que le serveur donne à cette personne
     glockeLesen(K).catch(() => {})   // la cloche ne dépend de rien d'ici ; les maisons l'attendent ensuite
     const [{ quellenLesen }, I, w] = await Promise.all([import('../../../planspiel1215/host/quellen.js'), import('../../../planspiel1215/host/innen.js'), leserOhneSchreiben(K)])
     // après un changement : seulement les sources qui en dépendent, et celles qui n'étaient pas lues ; les autres gardent leur réponse
