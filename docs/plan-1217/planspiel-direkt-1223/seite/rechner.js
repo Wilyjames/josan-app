@@ -81,6 +81,7 @@ var RECHNER = (() => {
       else { const b = anN(an), leer = !b.ab.length && !b.aus.length && !b.fz.length && !b.gen.length && !L(b.wenn).length; if (leer) r = KERN.rechnen(E, sp.ev, { anzahl: 3 }); else { const r0 = roh(f, AN0), ids = r0.gelesen ? r0._k.betroffen.map(x => x.engagementId) : []; r = KERN.rechnen(E, [...sp.ev, ...ev], { umfang: ids, anzahl: 3 }); } }
     } else if (f.art === 'woche') { const w = KERN.wocheHolen(E); r = w.gelesen ? KERN.rechnen(E, [.../* eine Absage am Montag danach zöge sonst die ganze nächste Woche mit herein */ KERN.schonAusgefallen(w.welt, w.jetzt).filter(x => x.von <= SONNTAG), ...ev], { umfang: 'alle', anzahl: 3 }) : { gelesen: false, grund: w.grund }; }
     else if (f.art === 'bau') { r = KERN.rechnen(E, ev, { umfang: f.ids, anzahl: 1 }); if (f.zid != null && r.gelesen) zielWeg(r, f, an); }
+    else if (f.art === 'person') r = KERN.rechnen(eingangPlus(an, Object.keys(maId).map(Number).filter(i => i !== f.p)), ev, { umfang: [f.sid], anzahl: 1 });   /* nur diese eine Person darf einspringen, die anderen behalten ihre Schichten */
     else if (f.art === 'punkt') r = KERN.rechnen(eingangPlus(an, f.ohne), [...ev, f.wie === 'fahrzeug' ? { art: 'panne', fahrzeugId: objFz[f.i], von: Z.heute, bis: SONNTAG } : { art: 'ausfall', personId: maId[f.i], von: Z.heute, bis: SONNTAG }], { anzahl: 2 });
     else r = { gelesen: false, grund: 'Unbekannte Frage.' };
     return r;
@@ -289,9 +290,14 @@ var RECHNER = (() => {
     if (o && o.f.length) { const an2 = { ...an, fz: [...new Set([...L(an.fz), ...o.f])] }, r3 = roh({ art: 'punkt', wie: f.wie, i: f.i }, an2), s3 = schlank(r3, an2); s.rueckFz = s3.gelesen ? { opt: s3.opt[0] || null, ohne: s3.ohne, off: s3.lage.d.off, f: o.f, voll: s3.suche.voll } : null; } else s.rueckFz = null;
     return s;
   }
+  /* Ein Mensch wählt die Person selbst: Darf sie, ist sie frei, was deckt sie? Derselbe Richter wie bei jedem Vorschlag ; k = sein Urteil je Platz, das beste zählt. */
+  function person(f, an) {
+    const r = roh(f, an), s = schlank(r, an); if (!s.gelesen) return s; const rg = { gewaehlt: 0, moeglich: 1, ausgeschlossen: 2 }, l = L(r._k && r._k.kandidaten).filter(k => k.engagementId === f.sid && k.personId === maId[f.p]).sort((a, b) => rg[a.stand] - rg[b.stand] || L(a.gruende).length - L(b.gruende).length);
+    s.k = l.length ? { stand: l[0].stand, fn: KERN.funktionName(l[0].funktion), gr: [...new Set(L(l[0].gruende).map(g => g.text))], codes: L(l[0].gruende).map(g => g.code) } : null; return s;
+  }
   const frage = (f, an, fort) => mitSchein(an, () => antwort(f, an, fort));
   function antwort(f, an, fort) {
-    switch (f.art) { case 'fall': return fall(f, an); case 'woche': return woche(f, an); case 'einzeln': return einzeln(f, an); case 'gegen': return gegen(f, an); case 'ziel': return ziel(f, an); case 'halt': return halt(f, an, fort); case 'punkt': return punkt(f, an); case 'bau': return schlank(roh(f, an), an); }
+    switch (f.art) { case 'fall': return fall(f, an); case 'woche': return woche(f, an); case 'einzeln': return einzeln(f, an); case 'gegen': return gegen(f, an); case 'ziel': return ziel(f, an); case 'halt': return halt(f, an, fort); case 'punkt': return punkt(f, an); case 'person': return person(f, an); case 'bau': return schlank(roh(f, an), an); }
     return { gelesen: false, grund: 'Unbekannte Frage.' };
   }
   /* Der Ausgangsstand (ohne Annahmen): was die Seite gleich zeigt, zuerst. Jede Antwort kann neue Fragen nennen (Ziele, Ausfälle). */

@@ -135,7 +135,8 @@ const SPIEL = (() => {
         + (falsch ? '' : TAEGLICH.folgen(q, a, z, /s/.test(w) ? kommt(r0).find(x => x.id === st.sid) : null, st.p, /s/.test(w) ? teamVon(st.sid) : [], kommt(r0)));
     }
     const rg = falsch || (a === 'nichts' && !q.tg) ? '' : regel(q);
-    return kopf + was + felder(w, r0) + mitte + (rg ? `<p class="spr" data-sp-regel><b>Regel der App:</b> ${rein(rg)}</p>` : '') + dran(q) + `<div class="spwer">${wen(q)}</div><p class="kleinp">${art !== 'geste' ? '' : genau(q) ? 'Welche Regel für diesen Handgriff gilt, ist in der App nachgesehen. ' : 'Was der Handgriff bewirkt, ist aus seinem Namen hergeleitet. Die App nennt es nicht. '}Gerechnet ab jetzt bis Sonntag, gegen den Plan von heute. Es wird nichts gesendet und nichts geschrieben.</p>`;
+    const s0 = /s/.test(w) && !falsch ? kommt(r0).find(x => x.id === st.sid) : null, selbst = !s0 ? '' : q.tg && q.tg.mehr ? SELBST.feld(q, s0, st.p) + SELBST.tage(q, s0, st.p, kommt(r0)) : a === 'einteil' && s0.off ? SELBST.feld(q, s0, null) : a === 'einmal' && st.p !== '' ? SELBST.feld(q, s0, st.p) : '';
+    return kopf + was + felder(w, r0) + selbst + mitte + (rg ? `<p class="spr" data-sp-regel><b>Regel der App:</b> ${rein(rg)}</p>` : '') + dran(q) + `<div class="spwer">${wen(q)}</div><p class="kleinp">${art !== 'geste' ? '' : genau(q) ? 'Welche Regel für diesen Handgriff gilt, ist in der App nachgesehen. ' : 'Was der Handgriff bewirkt, ist aus seinem Namen hergeleitet. Die App nennt es nicht. '}Gerechnet ab jetzt bis Sonntag, gegen den Plan von heute. Es wird nichts gesendet und nichts geschrieben.</p>`;
   }
   /* ---------- Die Liste ---------- */
   const zeile = q => `<button class="emz" data-do="spWahl:${q.k}"><span><strong>${q.n}</strong><small>${werT(q)}${q.warten ? ' · ' + zahl(q.warten, 'wartet', 'warten') + ' jetzt' : ''}</small></span>${ico('next')}</button>`;
