@@ -8,7 +8,7 @@
 //  La carte (« Heute automatisch erledigt » / « Wartet auf dich ») n'est PAS ici : RessourcenKarte.jsx, chez la GF, lit
 //  je_bereich de netz_automatik_heute (AUTO, 120600 ; Leitung seule) — pas de 2e compteur.
 // ============================================================
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react"; import { useAutomatikDarf } from "../../lib/automatikTor.js";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { autopilotRessourcenAn } from "./schalter.js";
 import { ressourcenPlanen } from "./planer.js";
@@ -34,17 +34,17 @@ export async function ressourcenLauf({ lage, haende, an, verlauf = verlaufStanda
 }
 
 export default function RessourcenAutopilot({ lage, haende, bereit = true, an = autopilotRessourcenAn(), verlauf = verlaufStandard }) {
-  const laeuft = useRef(false);
+  const automatik = useAutomatikDarf(); const laeuft = useRef(false);
   const signatur = useMemo(() => (an ? JSON.stringify(lage || null) : ""), [an, lage]);
 
   useEffect(() => {
-    if (!an || !bereit || laeuft.current) return;
+    if (!an || !automatik || !bereit || laeuft.current) return;
     laeuft.current = true;
     ressourcenLauf({ lage, haende, an, verlauf })
       .catch(() => {})
       .finally(() => { laeuft.current = false; });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- un passage par situation (signature), pas par rendu
-  }, [an, bereit, signatur]);
+  }, [an, bereit, signatur, automatik]);
 
   return null;
 }

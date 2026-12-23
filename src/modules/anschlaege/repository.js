@@ -14,7 +14,7 @@ import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { logEreignis, verlaufAkteur, akteurWirdErwartet, aufAkteur } from "../../lib/verlauf.js";
 import { darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.js";
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import { automatikDarf, automatikWarten } from "../../lib/automatikTor.js";
 import { dateienRepository } from "../dateien/repository.js"; import { schalterAn as schalterAnKarte } from "../../lib/schalterKarte.js";   // n°606 d3-09
 import { baueAnschlag, migriereBrett, lesungGueltig, brettMigrationErlaubt, anschlagText, kurzTitel, istGueltig } from "./logic.js"; import { signaturWert, lesungZeit } from "./versionSigniert.js";   // n°94 : la signature porte la version vue (clé AUS)
 import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
@@ -447,7 +447,7 @@ const _anschlaegeRepositoryRoh = {
     // (logic.js brettMigrationErlaubt) : la session suivante d'un ayant droit migre.
     // Le refus a le texte de torWache (mêmes surcharges vivantes) ; le
     // Mitarbeiter, que torWache laisse passer, est refusé ici.
-    const akteur = verlaufAkteur();
+    if (!automatikDarf()) return migrationNachDerKarte(); const akteur = verlaufAkteur();
     const drole = clean(akteur && akteur.drole);
     // R3.4 (27.10.2026, banc Wächter sans Vorlauf) : au démarrage le profil n'est pas
     // encore là — « acteur inconnu » laissait migrer TOUT le monde, le Mitarbeiter et
@@ -597,4 +597,15 @@ export async function seedeDemoAnschlaege() {
     invalidate();
     return neu;
   });
+}
+// 23.12.2026 · C4-ABNAHME-3 : réglages pas encore lus = la bascule attend la carte (lib/automatikTor.js), une seule attente
+// par page, puis repose la même question SILENCIEUSE du droit que le démarrage (App.jsx#bootVorab).
+let migrationKarteWartet = false;
+function migrationNachDerKarte() {
+  if (!migrationKarteWartet) {
+    migrationKarteWartet = true;
+    automatikWarten().then(() => { migrationKarteWartet = false; return brettMigrationErlaubt(verlaufAkteur()) ? anschlaegeRepository.migriereVomLegacy() : null; })
+      .catch((e) => console.warn("[anschlaege] Migration nach der Karte", e && e.message));
+  }
+  return { migriert: 0, wartet: true };
 }

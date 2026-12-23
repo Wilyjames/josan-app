@@ -20,7 +20,8 @@ vi.mock("react", async (orig) => {
   const useMemo = (f) => f();
   const useState = (i) => [typeof i === "function" ? i() : i, () => {}];
   const useEffect = (f) => { f(); };
-  return { ...r, default: { ...r.default, useMemo, useState, useEffect }, useMemo, useState, useEffect };
+  const useSyncExternalStore = (_, lesen) => lesen();   // 23.12 : la porte des automates (lib/automatikTor.js)
+  return { ...r, default: { ...r.default, useMemo, useState, useEffect, useSyncExternalStore }, useMemo, useState, useEffect, useSyncExternalStore };
 });
 vi.mock("@tanstack/react-query", async (orig) => {
   const r = await orig();
