@@ -8,7 +8,7 @@
 //  prévision (6.1), le retour par exception (6.4) et la cascade Storniert
 //  (6.5) se jouent dans les écrans où le geste a lieu — pas ici.
 // ============================================================
-import { useMemo, useState } from "react"; import VerlustMelden from "./VerlustMelden.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import VerlustMelden from "./VerlustMelden.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
@@ -115,7 +115,7 @@ export default function MaterialLage({ positionen = [], bestand = [], freigeword
         <div className="sec-h"><span className="sec-n">{secIkone("📦")}</span>
           <span className="sec-t">{tt("BESTANDSLAGE")}</span>
           <span className="sec-act fns">{lage.einheitenVollstaendig && lage.einheiten.gesamt.length
-            ? einheitenWort(lage.einheiten.gesamt) : `${lage.gesamt} ${tt("Einheiten")}`}</span>
+            ? einheitenWort(lage.einheiten.gesamt) : `${zahlOderStrich(lage.gesamt, QUELLE.material)} ${tt("Einheiten")}`}</span>
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht.")}</div>
@@ -126,9 +126,9 @@ export default function MaterialLage({ positionen = [], bestand = [], freigeword
                 <span>{tt(LAGE_WORT[l])}</span>
               </div>
             ))}
-            <div className="kf-zahl"><b className="tnum green">{zahlWort("frei")}</b>
+            <div className="kf-zahl"><b className="tnum green">{zahlOderStrich(zahlWort("frei"), QUELLE.material)}</b>
               <span>{tt("frei verfügbar")}</span></div>
-            <div className="kf-zahl"><b className="tnum amber">{zahlWort("gebunden")}</b>
+            <div className="kf-zahl"><b className="tnum amber">{zahlOderStrich(zahlWort("gebunden"), QUELLE.material)}</b>
               <span>{tt("gebunden")}</span></div>
           </div>
         </div>
@@ -153,7 +153,7 @@ export default function MaterialLage({ positionen = [], bestand = [], freigeword
           {wieder && (
             <div className="kf-liste" style={{ marginTop: 10 }}>
               {!wieder.quellen.length && (
-                <div className="hint">{clean(wieder.name)}: {tt("nichts wiederverwendbar — neu ausgeben")}</div>
+                <div className="hint">{clean(wieder.name)}: {tt(leerSatz("nichts wiederverwendbar — neu ausgeben", QUELLE.material))}</div>
               )}
               {wieder.quellen.map((q, i) => (
                 <div key={i} className="kf-item gruen">
@@ -177,7 +177,7 @@ export default function MaterialLage({ positionen = [], bestand = [], freigeword
       <section className="sec" data-anker="material-lage-cout-pour-rien">
         <div className="sec-h"><span className="sec-n">{secIkone("📉")}</span>
           <span className="sec-t">{tt("WAS DAS MATERIAL UMSONST KOSTET")}</span>
-          <span className="sec-act fns">{tt(analyse.text)}</span>
+          <span className="sec-act fns">{tt(leerSatz(analyse.text, QUELLE.material))}</span>
         </div>
         <div className="sec-b">
           {analyse.verlusteJeBaustelle.length > 0 && (
@@ -261,7 +261,7 @@ export default function MaterialLage({ positionen = [], bestand = [], freigeword
             </>
           )}
           {analyse.text === "nichts Auffälliges" && (
-            <div className="hint">{tt("Nichts Auffälliges — kein Verlust, nichts Liegengebliebenes.")}</div>
+            <div className="hint">{tt(leerSatz("Nichts Auffälliges — kein Verlust, nichts Liegengebliebenes.", QUELLE.material))}</div>
           )}
         </div>
       </section>

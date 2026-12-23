@@ -157,7 +157,7 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
                 </div>
               ) : <p className="zq7-klein">{tt("Kein Vorschlag: das Gesamt-Soll passt zum Erreichbaren.")}</p>}
             </>
-          ) : <p>{tt("Noch kein abgeschlossener Monat gemessen — die Monatsschleife wartet.")}</p>}
+          ) : <p>{tt(leerSatz("Noch kein abgeschlossener Monat gemessen — die Monatsschleife wartet."))}</p>}
         </div>
       </div>
     </section>

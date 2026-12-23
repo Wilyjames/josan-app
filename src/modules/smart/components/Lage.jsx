@@ -41,7 +41,7 @@ import { useInsertionEffect, useState } from "react"; import { zieleStilEinsetze
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js"; import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "./StartIcon.jsx";
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
-import Kompass from "../../../components/Kompass.jsx"; import { zahlOderStrich, zahlenUngewiss, nichtAllesGeladen, QUELLE, LUECKE_TEXT } from "../../../lib/planUngelesen.js";
+import Kompass from "../../../components/Kompass.jsx"; import { leerSatz, zahlOderStrich, zahlenUngewiss, nichtAllesGeladen, QUELLE, LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
 import { auftraegeLage } from "../../../lib/assistent/auftraege.js";
@@ -111,7 +111,7 @@ export function RadarKarte({ r, onGehZu }) {
       {!r.gelesen
         ? <p className="jd-leer" data-anker="lage.radar.stumm">{tt("Radar")}: {tt("nicht gemessen")}</p>
         : !r.gemessen
-          ? <p className="jd-leer" data-anker="lage.radar.leer">{tt("Radar")}: {tt("noch keine Audit-Probe")}</p>
+          ? <p className="jd-leer" data-anker="lage.radar.leer">{tt("Radar")}: {tt(leerSatz("noch keine Audit-Probe"))}</p>
           : <>
             <p data-anker="lage.radar.score">
               {tt("Radar")}: <b>{r.score} %</b>, <b>{r.luecken}</b> {tt(r.luecken === 1 ? "Lücke" : "Lücken")}
@@ -173,7 +173,7 @@ export function RelaisKarte({ r }) {
                   {" "}<span data-anker="lage.relais.antworten">{tt("Antworten in der Glocke")}</span>
                 </li>))}
             </ul>
-            : <p className="jd-leer" data-anker="lage.relais.leer">{tt("Keine Frage wartet auf dich.")}</p>}
+            : <p className="jd-leer" data-anker="lage.relais.leer">{tt(leerSatz("Keine Frage wartet auf dich."))}</p>}
           {r.meine.length ? <>
             <h3 className="lage-h">{tt("Deine Fragen")}</h3>
             <ul className="jd-liste lage-relais-liste">

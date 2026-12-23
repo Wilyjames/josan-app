@@ -9,7 +9,7 @@
 //     comme tel. Jamais une heure estimée.
 //   · radarKurz     — la carte courte du Radar pour la Lage, à partir de `radarZusammenfassung`.
 // ============================================================
-import { lehrenFuer, LEHRE_BEREICHE } from "../../../lib/erfahrung/lehren.js";
+import { lehrenFuer, LEHRE_BEREICHE } from "../../../lib/erfahrung/lehren.js"; import { leerSatz } from "../../../lib/planUngelesen.js";
 import { baustellenDerWoche } from "../../erfahrung/lageQuellen.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -97,7 +97,7 @@ export function gerettetText(g) {
 export function radarKurz(r, { recht = false } = {}) {
   if (!recht) return null;
   if (!r || !r.gelesen) return { stand: "ungemessen", text: "Radar: nicht gemessen", schwaechste: null };
-  if (!r.gemessen) return { stand: "leer", text: "Radar: noch keine Audit-Probe", schwaechste: null };
+  if (!r.gemessen) return { stand: "leer", text: leerSatz("Radar: noch keine Audit-Probe"), schwaechste: null };
   const l = `${r.luecken} ${r.luecken === 1 ? "Lücke" : "Lücken"}`;
   const s = Array.isArray(r.schwaechste) && r.schwaechste[0] ? r.schwaechste[0] : null;
   return { stand: r.luecken ? "luecken" : "ok", text: `Radar: ${r.score} % · ${l}`,

@@ -13,7 +13,7 @@
 //     `VerbrauchMeineWoche.jsx`, et reprend les trois cases d ici.
 //  Rien n est bloque : un depassement se voit, il ne refuse rien.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js"; import { restAn, abweichungRahmen, abweichungGrund, alarmKw, NICHT_GEMESSEN } from "../../../lib/hotfixRest1215.js";   /* REPRISE 15.12 hotfix:rest_1215 : l'Abweichung dit sa base, sa KW et son unité ; sans Schätzung complète « nicht gemessen » (AUS : hier) */
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -52,7 +52,7 @@ export function Quelle({ v }) {
 
 /** L estimation d une ligne : jamais 0 muet. */
 export function Schaetzung({ s }) {
-  if (!s.fahrten) return <span className="kfv-leer">{tt("keine Fahrt im Plan")}</span>;
+  if (!s.fahrten) return <span className="kfv-leer">{tt(leerSatz("keine Fahrt im Plan", QUELLE.kraftstoff))}</span>;
   // WORTLAUT 473, LOT H2 (08.10.2026), mesuré au navigateur (recette kfv-r1) : quand AUCUN trajet de
   // la semaine n'a de distance, la case écrivait « 0,00 € · 0 km · 0 l » à côté de « n × nicht
   // berechnet ». Un inconnu ne s'écrit pas zéro : sans un seul trajet calculé, la case dit le manque.
@@ -166,10 +166,10 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
           <button type="button" className="btn-ghost sm" aria-label={tt("Nächste Woche")}
             disabled={pos < 0 || pos >= sortiert.length - 1} onClick={() => setWahl(sortiert[pos + 1].tag)}>›</button>
         </div>
-        {!week && <div className="kfv-leer">{tt("Keine Woche im Plan.")}</div>}
+        {!week && <div className="kfv-leer">{tt(leerSatz("Keine Woche im Plan.", QUELLE.kraftstoff))}</div>}
         {week && laedt && !fehler && <div className="kfv-leer">{tt("Wird geladen …")}</div>}
         {week && fehler && <div className="kfv-leer">{tt("Die Schätzung konnte nicht gelesen werden.")}</div>}
-        {w && !w.zeilen.length && <div className="kfv-leer">{tt("Diese Woche fährt niemand mit Auto, und nichts wurde ausgezahlt.")}</div>}
+        {w && !w.zeilen.length && <div className="kfv-leer">{tt(leerSatz("Diese Woche fährt niemand mit Auto, und nichts wurde ausgezahlt.", QUELLE.kraftstoff))}</div>}
         {w && w.zeilen.length > 0 && (
           <div className="kfv-rahmen" data-anker="kraftstoff.verbrauch-tabelle">
             <table className="kfv-tab">

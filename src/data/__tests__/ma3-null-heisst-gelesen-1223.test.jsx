@@ -49,3 +49,13 @@ it("Plan nicht gelesen : weder « 0 Einsätze » noch « Keine Woche vorhanden. 
   leseFehlerMelden("plan:index", new Error("503"));
   expect(keineWocheText()).toBe("Der Wochenplan ist gerade nicht geladen."); expect(umfang()).toContain("Einsätze dieser Woche nicht gelesen"); expect(umfang()).not.toContain("0 Einsätze");
 });
+it("Fenster der Bereiche : jede Leere hängt an ihrer eigenen Lesung ; ein Haken steht nie neben einer Lücke", async () => {
+  const { materialArWorte } = await import("../../modules/material/ausgabeRueckgabe.js");
+  const { leitstandKopfSatz } = await import("../../modules/kraftstoff/leitstandKopf.js");
+  const ar = () => materialArWorte().leerAusgabe, kf = () => leitstandKopfSatz({}, (t) => t);
+  expect(ar()).toBe("In dieser Woche wurde nichts ausgegeben."); expect(kf()).toBe("Alles erledigt.");
+  leseFehlerMelden("state:material", new Error("503"));
+  expect(ar()).toBe(LUECKE_TEXT); expect(kf()).toBe("Alles erledigt.");
+  expect(leerSatz("Nichts offen — alle geladenen Quellen sind erledigt.", QUELLE.material)).toBe(LUECKE_TEXT);
+  leseFehlerMelden("state:fuelreq", new Error("503")); expect(kf()).toBe(LUECKE_TEXT);
+});
