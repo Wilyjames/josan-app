@@ -7,7 +7,7 @@
   const herkunft = location.origin, app = window.parent !== window ? window.parent : null, text = document.getElementById('buehneText');
   let bl = null, meta = { gelesen: null, quelle: 'letzte', verbunden: true, laeuft: false, takt: '', ng: [], puls: null }, jetzt = null, neu = null, offen = null, zuletzt = 0, zwang = 0, uhr = 0, auto = null, dran = null, recht = null, vorab = null;   // vorab { p, fertig }: eine Lesung, die schon aufgebaut wird, damit „Was ist neu?“ (neuer-stand.js) sie prüfen kann ; getauscht wird sie erst mit einem Ja
   const anApp = m => { if (app) app.postMessage({ von: 'josan-planspiel', ...m }, herkunft); };
-  const sag = t => { if (text) { text.textContent = t; text.hidden = !t; } };
+  const sag = t => { if (text) { text.textContent = t; text.hidden = !t; text.className = /…$/.test(t) ? 'baut' : ''; } };
   const melde = () => { if (jetzt && jetzt.api) jetzt.api.lage({ ...jetzt.meta, verbunden: meta.verbunden, laeuft: meta.laeuft, takt: meta.takt, puls: meta.puls }, offen ? { gelesen: offen.meta.gelesen } : null); };
   function weg(r) { clearTimeout(r.frist); r.el.remove(); }
   function lade(p) {

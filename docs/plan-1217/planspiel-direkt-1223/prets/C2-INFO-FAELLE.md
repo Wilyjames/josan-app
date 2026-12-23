@@ -335,3 +335,21 @@ Preuve : tout le Planspiel, 1 065 sur 1 065, UTC et Berlin. Pas vérifié : si c
 - Les 108 « Daten für die Statistik unvollständig » : une ligne. Rôle prévu : Statistiker. L'app ne mesure pas la durée du travail : aucune minute n'est donnée. La clé `statistik:alarm_glocken_raeumen_1121` retire les cloches dont la cause a disparu ; à vérifier si elle est allumée.
 - Requête de lecture : `prets/C2-INFO-FAELLE-offen-geregelt.sql`. `C2-INFO-FAELLE-zahlen-2.sql` suit les nouvelles listes ; elle ne lit pas la date des Absagen.
 - Pas vérifié : l'écran, les vraies données. Les Anträge encore ouverts restent à trancher par une personne.
+
+**Lot 18 (067276bab9a).** Demande de COORD2, 17:27.
+- **Mon erreur, corrigée** : la cloche d'un Antrag s'appelle « antrag:<id>:gf » à la direction. 147400 comparait le nom entier et ne fermait rien hors de la Verwaltung. Migration `20261223147700`, après 147600. Le banc passe par la vraie fonction de l'app, pour chaque profil.
+- Un Antrag mis à la corbeille ferme ses cloches. L'app le faisait déjà au geste ; le serveur le fait aussi, pour les anciennes.
+- Un Antrag introuvable se ferme (« es den Antrag nicht mehr gibt ») seulement si les deux livres se lisent, ne sont pas vides, et après sept jours.
+- Les 137 « Lohn vorläufig » : le texte entier dit « N Schichten nicht bestätigt — Lohn vorläufig ». Ma requête coupait le début. C'est donc une ligne « Schichten nicht bestätigt » avec le total, pour l'Einsatzleitung, qui ouvre « Offene Bestätigungen ». Pas de ligne Lohn.
+- Ces Meldungen se ferment quand leur mois est plus ancien que le mois dernier. Les Schichten, elles, restent non confirmées dans leur écran.
+- Un Notfall passé se ferme si un collègue du bureau l'a lu, ou si une personne du bureau a écrit à l'intéressé dans les trois jours. Un envoi automatique ne compte pas.
+- Ziel gemeldet et Nachweis de l'E-Mail, après 30 jours : Auskunft. Messages : le plus récent d'abord.
+- `C2-INFO-FAELLE-offen-geregelt.sql` corrigée : l'ancien résultat « in keinem Livre » (82) ne prouve rien.
+
+**Lot 19 (aabbf41e7be).** Demande de COORD2, 17:40, et relevé de C2-PLAN-ABNAHME.
+- **À poser avant la clé `zwilling:meldungen_ablegen_1223`** : `20261223147800`, puis `20261223147900`.
+- 147800 : jusqu'au 11.11. la cloche d'un Antrag s'appelait « antrag:<id>:<profil> ». 147700 prenait ces Anträge pour disparus et les aurait fermés. L'Antrag est maintenant le premier segment, comme dans le balai de l'app.
+- 147900 : un Notfall se ferme seulement si un destinataire du bureau l'a lu ou confirmé. Un mot du bureau à la même personne ne prouve rien. Remplace la règle du lot 18.
+- « 26 Anträge warten auf eine Entscheidung » : les sortes (Urlaub, Krankmeldung, Schichttausch …), l'âge du plus ancien, bouton « Anträge öffnen ». Ni nom, ni motif. **Un Vorschuss n'est pas compté** : la maison Störungen ne montre aucun type de paie. Le nombre peut donc être plus petit que dans la lecture.
+- « 37 ungelesene Nachrichten », la plus récente d'abord, bouton « Gespräche öffnen ».
+- `C2-INFO-FAELLE-zurueckgeben.sql` rend une cloche fermée à tort, clé éteinte.

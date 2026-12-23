@@ -156,3 +156,17 @@ Tests voisins : 3 024 verts, 0 rouge. Pas joué : la grande série sur ce sha. B
 
 ## Soir du 23.12. : reste chez A3
 Anträge avec h96g à l'écran ; profils et largeurs sur les écrans pas encore ouverts ; deux nombres de personnes dans Stammdaten ; corbeille des pièces médicales ; Fuhrpark, phrase et photo ; relire C2-SPERRE lots 3 et 5 après la réunion ; la grande série sur la tête finale.
+
+## Les deux décisions de 16:04, appliquées (`c4/app-a3-personal-1223` @ 97093dfbfda, réunie avec `c4/app-gesamt-1223` @ 897d6e0751c)
+
+Sans clé, puisqu'elles sont tranchées. Aucune migration.
+
+- **Unterweisung, « Gültig bis (optional) »** à la saisie. Le magasin gardait déjà cette date et ses lecteurs la lisaient (première vue, profil, Personalbuch, Josan). La liste la dit à côté du Zeitraum, en orange à 30 jours ou passée, jamais rouge : le plan ne bloque pas. Sans date, rien ne change. Corrigé : « Ablaufdatum liegt vor dem Kursdatum » ne se déclenchait jamais sur une nouvelle Schulung.
+  Limite : une Schulung d'un mois clos ne peut pas recevoir la date après coup, car un mois clos ne change jamais.
+- **Speicher** : le bouton de masse prenait les Leistungsnachweise d'office. Il y a maintenant une case, jamais cochée d'avance ; sans elle, ils restent. Les deux questions disent « Leistungsnachweise sind die Beweise für die Abrechnung. Das Löschen ist endgültig ». Aucun blocage ajouté.
+- Joué au banc, données inventées : date saisie, enregistrée, relue ; sans la case, rien d'effacé ; avec, la question compte les Leistungsnachweise.
+- Tests : 7 333 verts, 16 rouges : 15 sont les mêmes sur la base neuve, le 16e est vert trois fois sur trois joué seul. L'un des 15 (`e1-stammdaten`, « Reset ») est depuis réglé. Pas joué : la grande série.
+
+## Anträge, à l'écran, avec la base neuve
+360, 390, 768, 1024, 1440, 1906, clair et sombre ; Verwaltung, Teamleitung, Einsatzleitung. Rien ne dépasse, aucune carte à côté d'une rangée de boutons, 0 erreur.
+**Pour CSS-TELEFON :** de 360 à 768, les zones tactiles de « → ablehnen » et « → genehmigen » (`.antrag-btns .linkbtn`) se recouvrent de quelques points ; un doigt peut toucher la mauvaise. L'écart de 6 est écrit dans App.jsx.

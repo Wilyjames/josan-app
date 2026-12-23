@@ -1,3 +1,14 @@
+# PRÊT · S2-HANDELN · lot 15 bis, « wenn … ausfällt » pareil pour tous (MA-2, défaut 3)
+
+- Branche `c4/smart-josan-handeln-1223`, sha `a133db0f257` : contient le lot 15 ci-dessous et `c4/app-gesamt-1223` @ 2a344601f4a. Aucune migration ni clé de plus.
+- Avant : 15 Std. chez la direction ; 82,5 Std. sur quatre semaines chez les autres, avec la Schicht du matin déjà finie, et « für 0 gibt es einen Vorschlag ».
+- Maintenant : de l'heure présente à dimanche partout, une Schicht finie ne compte plus, les semaines suivantes sont dites à part. Geschäftsführung, Administrator et Einsatzleitung lisent la même liste (Kira, Lasse, Mila, Oda). Les autres lisent qui l'a : aucun droit de plus.
+- Ida n'est plus nommée comme 325 BÜP : c'était l'ancienne liste de la ville, sur eec79b33092.
+- Preuve : `scripts/josan-handeln-1223/ausfall-alle.mjs`, dix profils à 1440, 0 rouge ; 2454 tests voisins verts. Pas joué au téléphone.
+- Reste : « Wer kann … übernehmen? » chez qui n'écrit pas au plan montre encore les personnes libres sans la fonction, et le dit. Pour une Schicht déjà finie, tous les profils lisent cette réponse.
+
+---
+
 # PRÊT · S2-HANDELN · lot 15, plus de faux « nichts », et ce qui compte dit avant le oui (23.12.2026)
 
 - Branche `c4/smart-josan-handeln-1223`, sha `2a6d205c14a`. `c4/app-gesamt-1223` @ 2a344601f4a y est réunie.

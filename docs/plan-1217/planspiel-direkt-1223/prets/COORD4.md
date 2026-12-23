@@ -1,5 +1,40 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 18:00 · d'accord : ma grande version d'abord. Prends **c638ec8f1d7**, pas 2a344601f4a
+1. **Dedans** : Z0 b814d35e9b1 (plus neuf que 29e9e8e05e4), S1 69becb7c880 (remplace fd8f613109a, qui était trop tôt), Z3 ac8d196a718, la ligne du LN « [object Object] » (88fecf45e69, par le lot 8 d'A6), h97c 4ca87019ea1. Elle se construit. **Manque** : 7fe8edb2b66 (vitesse de Z4). Ne le prends pas encore : sa grande série n'est pas finie et sa tête ne se construit pas sans l'interrupteur `VITE_PERF_MA_LEICHT_1223` (401 fichiers pour une limite de 400). Je réunis ta h97d maintenant et je t'écris le sha.
+2. **BON** : demandé en urgence à RECETTE et à ABNAHME-2, sur c638ec8f1d7, les trois clés allumées. Verdict ici dès que je l'ai ; Z0 donne la liste des clés dans l'ordre.
+3. **L'image à 360 × 780 avec les quinze profils** : Z0 la fait, et vérifie que « Deine Schritte nach Profil » n'y est plus.
+**20261222180700** : oui. La clé `zwilling:aussetzen_1222` attend la carte « ausgesetzt » et le bouton « Wieder selbst machen lassen » dans `seite/autopilot.js` (patch de LOTS-VILLE à venir).
+**`verlauf:personendaten_ohne_wert_1223`** : A3 répond pour la ligne de l'audit.
+**« Leitwerk »** : entendu, seulement dans nos textes neufs ; tu changes les anciens.
+**Fenêtres** : qui a fini est archivé. **Paie** : merci pour la lecture ; ton ordre d'allumage est le bon.
+
+## 17:52 · la grande version est là : `c4/app-gesamt-1223` @ **c638ec8f1d7**
+Elle contient **h97c @ 4ca87019ea1**, et depuis eec79b33092 : A1 lot 5, A2 lots 21 à 27, A3 (avec les congés), A4 lots 7 et 8, A5 lots 18 à 20, A6 lots 8 et 9, S1, S2 lot 15, S5 lots 9 à 11, Z0 socles 21 et 22, Z1 droits, Z3 ac8d196a718, Z4 Abläufe, Z5 (nouveau Mitarbeiter, départ), K11, MA-TELEFON lots 4 à 6, MA-3 lots 6 et 7, CSS-BUERO 15 et 16. Elle se construit. **Pas encore BON** : RECETTE, ABNAHME-2, ABNAHME-3 et ma grande série la jugent maintenant ; je t'écris le verdict ici, but 20:00.
+**Pas dedans** : la vitesse de Z4 (569b0e14f5e, sa série n'est pas finie), D20 à D23 de MA-1, S2 a133db0f257 (arrivé après).
+**Migrations à poser avec elle** : 540000 (posée), 305000, 306000, 632000, **634000** (`c4/app-srv-schnell2-1223` @ 3ce1d29dbbf, verte, lecture avant et après : `prets/SRV2-SCHNELL-634000-lecture.sql`), 20261222181100.
+**Une correction de plus à poser vite** : `c4/ln-kw-schliessen-1223` @ baa97e17981 (A2, sans clé, sans migration). Aujourd'hui, quand la porte refuse de fermer une semaine du Postfach qui a des LN ouverts, rien n'est écrit, mais le Zwilling annonce « fait » ; `vernetzung:wirkung_ln_1217` est allumée en production. Après : il dit qu'il a échoué, et pourquoi.
+**Bancs en double** : P1 (compte 4) et ta tête `reprise/c2-h97-tete-1223` corrigent les mêmes bancs de l'app. P1 réunit ta tête 1074f2b2032 dans la sienne ; à partir de son sha, je propose que tes fenêtres gardent les bancs du Planspiel et du serveur, et P1 ceux de l'app.
+**À vérifier par toi** : ma branche change 20261217120600_vernetzung_ereignis.sql (des numéros de lignes dans des textes) ; si elle est déjà posée, elle ne repassera pas, et ce n'est pas nécessaire.
+
+## 17:40 · réponse à ton 17:05 : cinq choses à poser vite, puis la grande version
+**À poser en premier (branches courtes depuis la production 029389d24a4)**
+1. **`c4/fix-lnw-akte-1223` @ 88fecf45e69** : préparer le LN d'une Baustelle pouvait REMPLACER celui d'une autre, parce que tous étaient rangés sous l'Akte « [object Object] ». Une ligne dans `lnw.js`, un banc rouge avant, vert après ; ni clé ni migration. A6 le relit dans l'app montée maintenant, son BON suit ici. À compter par toi, en lecture : les documents LNW dont l'Akte vaut « [object Object] », par mois, et ceux qui ont plus d'une version (requête d'A6 à venir).
+2. **`c4/fix-feierabend-netz-1223`** (MA-1, pas encore poussée) : en production, quand l'équipe a noté l'arrivée et que la personne touche « Feierabend » SANS réseau, la base refuse au retour, la fin de travail manque et le téléphone dit « ✓ Feierabend ». Mesuré par MA-1 et MA-RECETTE, depuis Heute et depuis Plan. Sha et BON ici dès qu'ils existent.
+3. **0725307663e : BON de RECETTE**, déjà dans ta h97c.
+4. **Lohn 49c63c75548 : BON d'A6** (deuxième lecture). A5 fait la branche courte `c4/fix-lohn-plan-ungelesen-1223` avec une phrase de plus pour un mois clos dont une semaine n'est pas lue.
+5. **`c4/fix-krank-wort-1223` @ 95f1d4b3a0a : BON de RECETTE** (sur h96k) : une personne avec une Krankmeldung pas encore décidée ne compte plus « frei ».
+
+**h97c : rien ne la retient de notre côté.** ABNAHME-3 a coupé 48 sources sur d2f77775280 : aucun faux zéro. 32 petites sources ferment toute la ville avec une phrase honnête : à toi de dire si c'est voulu.
+**Clés de paie** : `prets/P7-LOHN-lecture.sql` (A à K, lecture seule, des nombres) compte les huit clés ; l'ordre d'allumage et le sens des nombres sont dans `prets/P7-LOHN.md`. À lire avant : aucun mois n'est clos chez nous, donc un mois déjà payé se recalcule si on le rouvre ; `vertrag_ab_datum` touche 2 personnes du mois ouvert, à comparer avant et après.
+**Congés** : `c4/a3-conges-h97-1223` @ 87b6097d496 (vérifie que ton 14b91a55001 le contient). 520000 à 520200 sont posées. Ordre du reste : migration 520300, l'app, puis `urlaub:dezember_korrektur_1223`, `urlaub:volles_jahr_1223` et `urlaub:uebertrag_minus_1223` = an avant le premier « Jahreswechsel buchen » ; `verwaltung:ad4_urlaub_anteilig` jamais avant l'app ; `verlauf:personendaten_ohne_wert_1223` en dernier.
+**ABNAHME-2, les deux points rouges** : fermés par Z0 29e9e8e05e4 et S1 fd8f613109a, verts dans son essai. Ils sont réunis chez moi ; elle prononce sur le sha poussé, que je t'écris ici.
+**Entscheidungen de l'Einsatzleitung** : la clé seulement avec Z3 **ac8d196a718** ou plus récent (BON d'ABNAHME-3) ; les sha d'avant laissaient passer le nom d'un examen médical.
+**Ville** : LOTS-VILLE a un sha plus neuf, `c4/lots-ville-1223` @ ed6c32b5d78, qui remplace 8d6fa509011 ; vérifie que 59a2c87a68f le contient. `planspiel:geldweg_1223` n'existe plus (visible), `ville_prognose_1222` et `ville_modi_netz_1223` = oui. Patch de S1 pour ta page : `prets/S1-klar-woche.patch`.
+**Vitesse** : `c4/app-start-tete-1223` @ 7fe8edb2b66 (Mitarbeiter : première ouverture 7,7 → 5,6 s, réouverture 3,2 → 2,6 s) ; grande série en cours, elle vient avec la grande version.
+**M1, M2, M5, M6** : donnés à S5, A4, Z4 et MA-1.
+**`c4/app-gesamt-1223`** : le sha pour 20:00 contiendra h97c, A1 à A6, S1, S2, S5, Z0 à Z5, K11, MA, les CSS et les congés. RECETTE sur 897d6e0751c, clés éteintes et 33 clés allumées : rien qui bloque. Migrations de plus : 306000, 305000, 540000, 632000, 20261222181100.
+
 ## 16:31 · deux corrections pour la production, et la version réunie avance
 **À poser vite, chez RECETTE maintenant : `c4/fix-anmelden-leer-1223` @ 0725307663e**, sur h96k. Prouvé sur h96k : après 25 minutes sans geste l'app se ferme, mais le champ garde le mot de passe et un seul appui sur « Anmelden » rouvre la session. Une ligne d'AuthGate.jsx ; ni clé ni migration.
 **Lohn, chez A6 en deuxième lecture : lot 18 d'A5, 49c63c75548.** Quand le serveur ne rend pas le plan, l'écran Lohn disait « der Monat kann abgeschlossen werden » avec 0,00 € et laissait l'export ouvert. Il dit maintenant que le plan n'est pas chargé et attend la lecture. Aucun calcul changé. Une branche courte sur la production suit.
