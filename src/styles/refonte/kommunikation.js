@@ -237,8 +237,11 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
  .rf-komm-antr .antrag-btns>button{white-space:nowrap}
  .rf-komm-antr .antrag-btns:has(>.zp-impakt){flex:0 0 min(100%,360px)}
  .rf-komm-antr .antrag-btns>.zp-impakt{flex:1 1 100%;margin:0;min-width:0}
+ .rf-komm-antr .antrag-btns:has(>.zae){flex:0 0 min(100%,360px)}
  .rf-komm-antr.antrag-dispo-split>.msuche{grid-column:1/-1;margin-bottom:0}/* seule dans une demi-colonne, elle laissait un grand vide */
 }
+/* die zweite Karte (« Deckung: Ersatz nach Wirkung », .zae) teilte dieselbe Zeile : auch sie steht unter den Knöpfen, in jeder Breite */
+.rf-komm-antr .antrag-btns>.zae,.rf-komm-antr .antrag-btns>.zp-impakt{flex:1 1 100%;min-width:0;text-align:start}
 .rf-komm-antr .antrag-btns>button.ok{min-height:32px;padding:0 12px;border-radius:10px;border:0;background:var(--st-ok);color:var(--flaeche);font-size:12px;font-weight:650}
 .rf-komm-antr .antrag-btns>button.no{min-height:32px;padding:0 12px;border-radius:10px;border:1px solid var(--rf-k-rand);background:var(--flaeche);color:var(--tinte);font-size:12px;font-weight:600}.rf-komm-antr .antrag-btns>button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .rf-komm-antr .antrag-tl-schritt{border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none}

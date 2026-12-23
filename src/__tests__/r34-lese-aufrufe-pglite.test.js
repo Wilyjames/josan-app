@@ -54,6 +54,13 @@ describe("R3.4 · Lese-Aufrufe", () => {
     }
   });
 
+  it("④ der Worker des Planspiels ruft nur, was hier nichts schreiben kann, und seine Liste ist vollständig (sonst: node scripts/planspiel-direkt-1223/lese-rufe.mjs)", async () => {
+    const [{ LESE_RUFE }, { leseRufe }, { LIEST_AUCH }] = await Promise.all([import("../modules/planspielFassung/direkt/arbeiter/leseRufe.gen.js"), import("../../scripts/planspiel-direkt-1223/lese-rufe.mjs"), import("../modules/planspielFassung/direkt/arbeiter/klient.js")]);
+    for (const n of LESE_RUFE) expect(["s", "i"], n).toContain(art.get(n));
+    expect([...LESE_RUFE]).toEqual(leseRufe(art));
+    for (const n of Object.keys(LIEST_AUCH)) expect(art.get(n), n).toBe("v");
+  });
+
   it("② was die App ruft und nach Hausregel/Liste „liest“, ist im Schema nicht volatil — außer den benannten Protokoll-Lesern", () => {
     const volatil = rpcsDerApp().filter((n) => istLeseRpc(n) && art.has(n) && art.get(n) === "v").sort();
     expect(volatil).toEqual(Object.keys(VOLATILE_LESER).sort());
