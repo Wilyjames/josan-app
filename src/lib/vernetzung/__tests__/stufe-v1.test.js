@@ -39,8 +39,6 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js",
   // + 23.12 (h96, le direct) : la page lit les niveaux réglés par la porte de lecture (leserRpc.js) et trois tables générées ; ged.js ne fait que nommer un fichier ; aucun
   //   ordre, aucun exécuteur — gardé ci-dessous
-  // Zwilling neu (23.12, zwilling:nach_planspiel_1223, AUS) : « Mein digitaler Zwilling » et la Steuerung ; ce qu'ils en prennent est épinglé plus bas
-  "src/modules/zwillingNeu/mein/MeinZwillingTor.jsx", "src/modules/zwillingNeu/steuerung/Host.jsx", "src/modules/zwillingNeu/steuerung/beginn.js",
   "src/modules/planspielFassung/direkt/bauer/ged.js", "src/modules/planspielFassung/direkt/teile/ablaufBild.js",
   // + 23.12 (Z1, Z2, compte 4, clé zwilling:nach_planspiel_1223 AUS : non chargés) : Mein digitaler Zwilling et la Steuerung agissent par l'exécuteur
   //   UNIQUE (ausfuehren.js, gesten.js, lauf.js) ; beginn.js lit deux tables générées, sans exécuteur
