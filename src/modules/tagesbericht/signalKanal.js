@@ -18,7 +18,7 @@
 //  LES PLAFONDS NE BOUGENT PAS (3 Glocken par personne et par jour, 10 par passage) : un Hinweis en digest ou muet prend sa
 //  place comme une Glocke — jamais plus de signalements qu'hier.
 // ============================================================
-import { berlinMitternacht, tagPlus } from "../../lib/zwilling/reglerSimulation.js";
+import { berlinMitternacht, tagPlus } from "../../lib/zwilling/reglerSimulation.js"; import { nurAnsehen } from "../../lib/planspielRecht1223.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
@@ -276,7 +276,7 @@ export function kanalZeilen(r) {
 /** La réponse d'erreur d'un dépôt ({ fehler, code }) en mots ; { text, gesperrt, neuLaden }. PT409 arrive en 40001 (fehlerAus). */
 export function kanalFehler(r) {
   const code = txt(r && r.code); const f = txt(r && r.fehler);
-  if (code === "42501") return { text: KANAL_TEXT.kein_recht, gesperrt: true, neuLaden: false };
+  if (code === "42501") return { text: nurAnsehen(KANAL_TEXT.kein_recht), gesperrt: true, neuLaden: false };
   if (code === "PT409" || code === "40001") return { text: KANAL_TEXT.konflikt, gesperrt: false, neuLaden: true };
   if (code === "55000" && (r.simulation === true || /Simulation/.test(f))) return { text: "Ohne aktuelle Simulation keine Übernahme — bitte erneut „Simulieren“.", gesperrt: false, neuLaden: false };
   if (code === "55000" && (r.nichtBereit === true || /Sammelmeldung/.test(f))) return { text: KANAL_TEXT.digest_nicht_bereit, gesperrt: false, neuLaden: true };

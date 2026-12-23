@@ -6,7 +6,7 @@
 //  jamais 0. PUR (l0 messung seulement). Recette : R53 (43/176 → 24 %, 133 offen ; file commune à part), R54 (sept
 //  justificatifs sans montant → total inconnu, sous-total et zéros identifiables).
 // ============================================================
-import { messwert, anteil, summe } from "../../l0/messung.js"; import { euroSatz } from "../../../../lib/format.js"; import { nichtLesbar } from "../../../../lib/nichtLesbar1223.js";
+import { nichtAllesGeladen } from "../../../../lib/planUngelesen.js"; import { messwert, anteil, summe } from "../../l0/messung.js"; import { euroSatz } from "../../../../lib/format.js"; import { nichtLesbar } from "../../../../lib/nichtLesbar1223.js";
 
 const ganz = (n) => Number.isInteger(n) && n >= 0;
 const de = (x, st = 1) => Number(x).toLocaleString("de-DE", { minimumFractionDigits: st === 2 ? 2 : 0, maximumFractionDigits: st });
@@ -35,7 +35,7 @@ export function machbarkeitLibell({ offen = null, gemeinsam = null, paar = true 
 
 /** Digitaler Zwilling (R53) : « 43 von 176 Berichtstagen erfasst · 24 % · 133 offen » ; geste « Fällige Berichte ». */
 export function berichteLibell({ erfasst = null, gesamt = null, faellig = null } = {}) {
-  if (!ganz(erfasst) || !ganz(gesamt)) return { satz: "Berichtstage nicht gemessen", zahl: "nicht gemessen", umfang: "", aktion: null, ton: "ungemessen" };
+  if (!ganz(erfasst) || !ganz(gesamt) || (!erfasst && nichtAllesGeladen())) return { satz: "Berichtstage nicht gemessen", zahl: "nicht gemessen", umfang: "", aktion: null, ton: "ungemessen" };
   const q = anteil(messwert({ wert: erfasst, einheit: "Tage" }), messwert({ wert: gesamt, einheit: "Tage" }), { bedarfFestgestellt: true });
   const proz = q.zustand === "gemessen" ? `${Math.round((erfasst / gesamt) * 100)} %` : "ohne Bezug";
   const rest = Math.max(0, gesamt - erfasst);

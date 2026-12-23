@@ -355,6 +355,7 @@ src/modules/ma-einreichen/krankDatumDe.js
 src/modules/ma-einreichen/krankEmpfaenger.js
 src/modules/ma-einreichen/ma-c2-verdrahtung.js
 src/modules/ma-einreichen/mq.js
+src/modules/ma-profil/PanneSofort.jsx
 src/modules/ma-profil/ProfilMaquette.jsx
 src/modules/ma-profil/ProfilOhneAkte.jsx
 src/modules/ma-profil/ProfilTeamNachweise.jsx
@@ -366,6 +367,7 @@ src/modules/ma-profil/nachweisFolgen.js
 src/modules/ma-profil/nachweisStand.js
 src/modules/ma-profil/profilStil.js
 src/modules/ma-profil/profilTexte1223.js
+src/modules/ma-profil/profilWarten.js
 src/modules/ma-profil/seedPalette.profil.js
 src/modules/ma-profil/spalten.js
 src/modules/ma-suche/MaC2Suche.jsx
@@ -476,6 +478,7 @@ src/modules/maHeute/tagesStand.js
 src/modules/maHeute/teamRest.js
 src/modules/maHeute/useAnwesen.js
 src/modules/maHeute/vorOrtAb.js
+src/modules/maHeute/zeitenNachSchicht1223.js
 src/modules/maTabbar/MaNav.jsx
 src/modules/maTabbar/MaTabIcon.jsx
 src/modules/maTabbar/maNavLogik.js
@@ -489,6 +492,7 @@ src/modules/maTeamB1/GesendetBlatt.jsx
 src/modules/maTeamB1/Ikon.jsx
 src/modules/maTeamB1/NachrichtText.jsx
 src/modules/maTeamB1/NeuNachrichtBlatt.jsx
+src/modules/maTeamB1/SchnellMelden.jsx
 src/modules/maTeamB1/SpracheInhalt.jsx
 src/modules/maTeamB1/TeamChats.jsx
 src/modules/maTeamB1/TeamFil.jsx
@@ -522,6 +526,7 @@ src/modules/maTeamB1/paletteLaden.js
 src/modules/maTeamB1/paletteTeam.js
 src/modules/maTeamB1/planChatZiel.js
 src/modules/maTeamB1/schichtOeffnen.js
+src/modules/maTeamB1/schnellMeldungen.js
 src/modules/maTeamB1/seedPalette.maTeamB1.js
 src/modules/maTeamB1/tauschGesperrt.js
 src/modules/maTeamB1/teamBreit.js

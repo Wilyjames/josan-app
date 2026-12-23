@@ -65,7 +65,7 @@ describe("R35 N1 — la box dit la remise la plus récente, et la montre", () =>
     expect((html.match(/data-anker="lnb-box-einreichung-oeffnen"/g) || []).length).toBe(2);
     expect(html).toContain("Diesen LN akzeptiert");
     const src = lmvQuelle();
-    expect(src).toMatch(/<LnEinreichungen box=\{box\} lnState=\{lnState\} onOeffnen=\{\(id, name\) => ansicht\.oeffnen\(id, name\)\} \/>/);
+    expect(src).toMatch(/<LnEinreichungen box=\{box\} lnState=\{lnState\} onOeffnen=\{\(id, name\) => \(dz \? dz\.lesen\(id, name\) : ansicht\.oeffnen\(id, name\)\)\} \/>/);
     expect(src).toMatch(/data-anker="lnb-box-akzeptieren" data-id=\{box\.key\} title=\{\(\(e\) => \(e \? `\$\{tt\("Akzeptiert diesen LN"\)\}: \$\{e\.fname/);
   });
 });

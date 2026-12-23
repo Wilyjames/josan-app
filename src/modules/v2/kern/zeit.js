@@ -55,7 +55,9 @@ export function schnitt(a, b) {
 
 /** Union d'une liste de segments : triée, sans recouvrement ; les segments contigus sont fusionnés. */
 export function vereinigung(liste = []) {
-  const s = (Array.isArray(liste) ? liste : []).filter(istSegment).map((x) => ({ von: x.von, bis: x.bis }))
+  if (!Array.isArray(liste)) return [];
+  if (liste.length < 2) return istSegment(liste[0]) ? [Object.freeze({ von: liste[0].von, bis: liste[0].bis })] : [];   // presque toujours une seule : rien à trier ni à fusionner
+  const s = liste.filter(istSegment).map((x) => ({ von: x.von, bis: x.bis }))
     .sort((a, b) => a.von - b.von || a.bis - b.bis);
   const out = [];
   for (const x of s) {
@@ -63,7 +65,7 @@ export function vereinigung(liste = []) {
     if (letzte && x.von <= letzte.bis) letzte.bis = Math.max(letzte.bis, x.bis);
     else out.push(x);
   }
-  return out.map((x) => segment(x.von, x.bis));
+  return out.map((x) => Object.freeze(x));
 }
 
 /** Intersection de deux listes (chacune lue comme son union). */
@@ -107,7 +109,14 @@ export function enthaelt(a, b) {
 //  Jours civils (chaînes ISO « YYYY-MM-DD », sans fuseau)
 // ------------------------------------------------------------
 
+const TAGE = new Map();   // 23.12.2026 : les mêmes quelques centaines de jours, demandés des centaines de milliers de fois
 export function istIsoTag(iso) {
+  if (typeof iso !== "string") return tagPruefen(iso);
+  let g = TAGE.get(iso);
+  if (g === undefined) { if (TAGE.size >= 5000) TAGE.clear(); TAGE.set(iso, g = tagPruefen(iso)); }
+  return g;
+}
+function tagPruefen(iso) {
   const m = ISO_TAG.exec(String(iso || ""));
   if (!m) return false;
   const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));

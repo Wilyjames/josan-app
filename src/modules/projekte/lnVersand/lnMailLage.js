@@ -109,11 +109,14 @@ export function projektLage({ projekt, global = {}, absender = [], perioden = nu
     if (hand) maengel.push(mangel("nur_hand", EINZAHL(hand, "1 freigegebener LN hat seinen Termin verpasst und geht nur von Hand raus.", "{n} freigegebene LN haben ihren Termin verpasst und gehen nur von Hand raus."), { ort: "ja_hand" }, false));
     if (abgewiesen) maengel.push(mangel("ohne_projekt", EINZAHL(abgewiesen, "1 LN ist keinem Projekt eindeutig zugeordnet.", "{n} LN sind keinem Projekt eindeutig zugeordnet."), { ort: "ln" }, false));
     const ohneNr = regeln.nummerPflicht ? lnsOhneNummer(wartend) : [];
+    // clé ln:mail_einzeln_1223 : les autres LN partent ; ceux-ci attendent seuls (AUS : toute la semaine attend)
+    const allein = (n) => regeln.einzeln === true && wartend.length > n;
+    const bis = (n) => (allein(n) ? (n === 1 ? "Er wartet, die anderen gehen raus." : "Sie warten, die anderen gehen raus.") : n === 1 ? "Bis dahin wartet sein ganzer Zeitraum." : "Bis dahin wartet ihr ganzer Zeitraum.");
     if (ohneNr.length) maengel.push(txt(projekt.lnBuchstabe)
-      ? { ...mangel("ohne_nummer", EINZAHL(ohneNr.length, "1 freigegebener LN hat keine Nummer. Bis dahin wartet sein ganzer Zeitraum.", "{n} freigegebene LN haben keine Nummer. Bis dahin wartet ihr ganzer Zeitraum."), { ort: "ln" }), lns: kurzLn(ohneNr) }
-      : { ...mangel("ohne_buchstabe", "Dem Projekt fehlt der LN-Buchstabe, darum haben seine LN keine Nummer. Bis dahin geht nichts raus.", { ort: "projekt" }), lns: kurzLn(ohneNr) });
+      ? { ...mangel("ohne_nummer", `${EINZAHL(ohneNr.length, "1 freigegebener LN hat keine Nummer.", "{n} freigegebene LN haben keine Nummer.")} ${bis(ohneNr.length)}`, { ort: "ln" }, !allein(ohneNr.length)), lns: kurzLn(ohneNr) }
+      : { ...mangel("ohne_buchstabe", allein(ohneNr.length) ? "Dem Projekt fehlt der LN-Buchstabe, darum haben neue LN keine Nummer und warten." : "Dem Projekt fehlt der LN-Buchstabe, darum haben seine LN keine Nummer. Bis dahin geht nichts raus.", { ort: "projekt" }, !allein(ohneNr.length)), lns: kurzLn(ohneNr) });
     const ohneSig = regeln.signaturPflicht && Array.isArray(signiert) ? lnsOhneSignatur(wartend, signiert, { pflicht: projekt.unterschriftVorFreigabe !== false }) : [];
-    if (ohneSig.length) maengel.push({ ...mangel("ohne_signatur", EINZAHL(ohneSig.length, "1 freigegebener LN ist vom LN-Management nicht unterschrieben. Bis dahin wartet sein ganzer Zeitraum.", "{n} freigegebene LN sind vom LN-Management nicht unterschrieben. Bis dahin wartet ihr ganzer Zeitraum."), { ort: "ln" }), lns: kurzLn(ohneSig) });
+    if (ohneSig.length) maengel.push({ ...mangel("ohne_signatur", `${EINZAHL(ohneSig.length, "1 freigegebener LN ist vom LN-Management nicht unterschrieben.", "{n} freigegebene LN sind vom LN-Management nicht unterschrieben.")} ${bis(ohneSig.length)}`, { ort: "ln" }, !allein(ohneSig.length)), lns: kurzLn(ohneSig) });
     if (zahlen.fehler) maengel.push(mangel("fehler", EINZAHL(zahlen.fehler, "1 LN: der Versand ist fehlgeschlagen.", "{n} LN: der Versand ist fehlgeschlagen."), V("verlauf"), false));
   }
   // le oui : « immer », « einmal » (les LN vus), ou aucun ; un LN qui ne part que de la main n'en a pas besoin

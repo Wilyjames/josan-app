@@ -1,8 +1,10 @@
 // « Was liegt bei mir? » : LA liste du socle, dite par Josan. Monde INVENTÉ (zwillingNeu/kern/beispiel.js).
 import { describe, it, expect, vi } from 'vitest'
-import { liegtForm, liegtAntwort } from '../liegt.js'
+import { liegtForm, liegtAntwort, liegtSofort } from '../liegt.js'
 import { frageLesen } from '../frage.js'
 import { wasLiegtBei } from '../../../zwillingNeu/kern/liste.js'
+import { vergessen } from '../../../zwillingNeu/kern/faelle.js'
+import { werVon } from '../../../zwillingNeu/kern/konto.js'
 import { BEISPIEL_TEILE as T, BEISPIEL_JETZT } from '../../../zwillingNeu/kern/beispiel.js'
 
 const liste = (profil, teile = T) => wasLiegtBei({ profil, teile, jetzt: BEISPIEL_JETZT })
@@ -20,5 +22,14 @@ describe('une seule liste', () => {
     const f = await liegtAntwort('einsatzleiter', { zeig, porten, liste: (p, { dazu }) => wasLiegtBei({ profil: p, jetzt: BEISPIEL_JETZT, teile: { FILES: T.FILES, ...dazu } }) })
     expect(zeig).toHaveBeenCalled(); expect(f.saetze.map((s) => s.text)).toEqual(liegtForm(wasLiegtBei({ profil: 'einsatzleiter', jetzt: BEISPIEL_JETZT, teile: { ...T, BERECHNET: { gelesen: BEISPIEL_JETZT, frisch: true, rechnet: false } } })).saetze.map((s) => s.text)); expect(halt).toHaveBeenCalledTimes(1); expect(ablegen).not.toHaveBeenCalled()   // une question n’écrit rien
     const g = await liegtAntwort('einsatzleiter', { porten: async () => { throw new Error('Netz') }, liste: (p, { dazu }) => wasLiegtBei({ profil: p, jetzt: BEISPIEL_JETZT, teile: { FILES: T.FILES, ...dazu } }) }); expect(g.saetze.some((s) => /Nicht gelesen: .*Berechnete Fälle/.test(s.text))).toBe(true)
+  })
+  it('une nouvelle question pendant la relecture : le nombre ne redescend pas ; sans rien de gardé, « Bisher » ; relecture tombée : l’ancien reste', async () => {
+    vergessen(); const K = { werte: new Map([['FAELLE', T.FAELLE], ['DRAN', T.DRAN]]), jetzt: BEISPIEL_JETZT }, l = (p, { dazu }) => wasLiegtBei({ profil: p, jetzt: BEISPIEL_JETZT, teile: { FILES: T.FILES, ...dazu } })
+    const porten = async () => ({ wer: werVon('einsatzleiter'), ablage: null, laden: async () => ({ teile: [] }), ruhe: (f) => { setTimeout(f, 0); return () => {} }, lauf: ({ fertig }) => ({ start: async () => fertig({ K }), geaendert() {}, halt() {} }) })
+    const zahl = (f) => Number(/: (\d+) Sach/.exec(f.saetze[0].text)[1]), erst = [], zweit = []
+    const a = await liegtAntwort('einsatzleiter', { zeig: (f) => erst.push(f), porten, liste: l }), b = await liegtAntwort('einsatzleiter', { zeig: (f) => zweit.push(f), porten, liste: l })
+    expect(erst[0].saetze[0].text).toMatch(/^Noch nicht alles gelesen\. Bisher /); expect(zahl(erst[0])).not.toBe(zahl(a)); expect(a.saetze[0].text).toMatch(/^In deiner Lage: /)
+    expect(zweit.map(zahl).concat(zahl(b), zahl(liegtSofort('einsatzleiter', l)))).toEqual(Array(zweit.length + 2).fill(zahl(a)))
+    expect(zahl(await liegtAntwort('einsatzleiter', { porten: async () => { throw new Error('Netz') }, liste: l }))).toBe(zahl(a)); vergessen()
   })
 })

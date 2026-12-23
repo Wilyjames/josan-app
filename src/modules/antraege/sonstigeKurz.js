@@ -13,7 +13,7 @@ const gestellt = (a) => { const d = new Date((a && (a.createdAt || a.updatedAt))
 export function antragWorum(a, mitarbeiter = []) {
   if (!a) return "";
   const mit = a.typ === "tausch" ? person(mitarbeiter, a.zielMitarbeiterId) : "";
-  return [a.typ === "tausch" && a.schichtRef ? a.schichtRef.label : "", mit ? "mit " + mit : "", gestellt(a) ? "gestellt am " + gestellt(a) : ""].filter(Boolean).join(" · ");
+  return [a.typ === "tausch" && a.schichtRef ? a.schichtRef.label : "", mit ? "mit " + mit : "", gestellt(a) ? "von dir gestellt am " + gestellt(a) : ""].filter(Boolean).join(" · ");
 }
 
 /** Les demandes d'un collègue qui attendent MA réponse d'abord, puis les miennes, la plus récente en tête. */

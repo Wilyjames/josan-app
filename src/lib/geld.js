@@ -4,7 +4,7 @@ import { clean, euro } from "./format.js";
 // sa semaine. Deux fabricants d'une même date finissent toujours par diverger.
 import { revDate, dayDate, isoDay, tagStart, tagEnde } from "./dates.js";
 import { lohnVoll, maByName, vmaRegelAm, vmaTagesSatz, mitUezTagesVorlauf, istEinsatz, konstatOffen } from "./lohn.js"; import { vmaVertragErlaubt } from "./vertrag.js";
-import { allEinsaetze, weekEinsaetze } from "./woche.js"; import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js";   // D1 (13.11) : lohn:uez_je_tag, AUS par défaut
+import { allEinsaetze, weekEinsaetze, allEinsaetzeGemerkt } from "./woche.js"; import { weekEinsaetzeGemerkt } from "./weekEinsaetzeCache.js";   /* 23.12 : `planGemerkt` (geldGeteilt1223.js) : les semaines inchangées ne se redéplient pas */ import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js";   // D1 (13.11) : lohn:uez_je_tag, AUS par défaut
 import { distanceKm } from "./geo.js";
 // R08 (02.09.2026, agents) : la SEULE porte autorisée vers une adresse de
 // chantier — elle rend "" quand l'adresse manque, jamais le nom du chantier.
@@ -281,11 +281,11 @@ export function buildGeld(data,fin,opts){
   const O=opts||{};
   const fuelwk=O.fuelwk||{};const istMap=O.ist||{};
   const reg=(O.rechnreg&&O.rechnreg.rows)||[];
-  const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date);
+  const all=(O.planGemerkt?allEinsaetzeGemerkt:allEinsaetze)(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date);
   const valid=all.filter(e=>e.wirk.zaehlt&&e.net>0);
   const rnProp={};
   data.weeks.forEach((w)=>{let we=null;w.blocks.forEach((b,bi)=>{const rn=clean(b.rechnr||"");if(!rn)return;   // statistik P1 (10.11.2026) : les Einsätze de la semaine se déplient UNE fois, plus une fois par Kasten numéroté
-    (we||(we=weekEinsaetze(w))).filter(e=>e.block===bi&&e.wirk.zaehlt).forEach(e=>{if(e.anr)rnProp[e.baustelle+"|"+e.anr]=rn;});});});
+    (we||(we=(O.planGemerkt?weekEinsaetzeGemerkt:weekEinsaetze)(w))).filter(e=>e.block===bi&&e.wirk.zaehlt).forEach(e=>{if(e.anr)rnProp[e.baustelle+"|"+e.anr]=rn;});});});
   const schichtNr=O.schichtRechnung||null;const wd=schichtNr&&Object.getOwnPropertyDescriptor(schichtNr,Symbol.for("josan.erloes.weitereNr"));const schichtWeitere=(wd&&wd.value)||null;const weitereOf=schichtWeitere?(e)=>schichtWeitere[e.weekTag+"|"+e.block+"|"+e.tag]||null:null;const rnOf=(e)=>{   /* HOTFIX 13.11 (propriétaire) : PLUSIEURS factures par Schicht — les numéros après le premier (erloesSchicht.js#schichtRechnungKarte, interrupteur rechnung.register_v5) indexent aussi l'Einsatz ; chaque facture se répartit UNE fois sur toutes ses Schichten */const b=data.weeks[e.wi]&&data.weeks[e.wi].blocks[e.block];const sn=schichtNr&&clean(schichtNr[e.weekTag+"|"+e.block+"|"+e.tag]||"");if(sn)return sn;   // QCM A1 (K1-ERLOES) : la Nr. posée sur la SCHICHT (`<weekTag>|<bi>|<d>`, modules/ln/erloesSchicht.js) passe devant celle du Kasten
     const own=clean((b&&b.rechnr)||"");return own||rnProp[e.baustelle+"|"+e.anr]||"";};
   // ------------------------------------------------------------

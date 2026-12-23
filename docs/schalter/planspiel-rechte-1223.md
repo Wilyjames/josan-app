@@ -1,0 +1,32 @@
+# planspiel:rechte_1223 — « Wer darf was im Planspiel » (compte 2, 23.12.2026)
+
+**Clé** : `read_from["planspiel:rechte_1223"] = "an"` — **livrée AUS** (absente). Lue par le serveur (`planspiel_rechte_an()`) et par l'écran des droits.
+**Migration** : `20261223160000_planspiel_rechte_1223.sql`, après les migrations 149xxx. Contrat : `RECHTE-PLANSPIEL-1223.md` (bus).
+**Profil** : tous. **Retour / Rückweg** : clé absente ou ≠ "an" → le jugement d'hier. SQL : `update public.app_config set value = value - 'planspiel:rechte_1223' where key = 'read_from';` Retour complet : `supabase/rollback/20261223160000_planspiel_rechte_1223_inverse.sql`.
+
+## Les quatre droits (« Rollen & Rechte », groupe Planspiel)
+| Droit | Au départ |
+|---|---|
+| `planspiel.lesen` | les 15 rôles du bureau |
+| `planspiel.simulieren` | Administrator, Geschäftsführung, Einsatzleitung |
+| `planspiel.einstellen` | Administrator, Geschäftsführung, Einsatzleitung |
+| `planspiel.tief` | Administrator ; la base refuse de le donner à une autre rôle |
+
+`planspiel_rechte()` rend `{lesen, simulieren, einstellen, tief}` pour la personne connectée. Sans `lesen`, les deux suivants ne valent pas.
+
+## Avec la clé, le serveur refuse vraiment
+- **Soll, Abläufe, Schutzregler, moteurs (49 fonctions)** : Administrator seul. Sinon : « Soll, Abläufe und Motoren stellt nur der Administrator ein. »
+- **Fristen, Vertretungen, Zuständigkeiten (5)** : `planspiel.einstellen`. Sinon : « Nur ansehen: … Freigeben kann der Administrator. »
+- **Reprendre un Szenario (2, plus l'enregistrement d'un brouillon)** : `planspiel.simulieren`.
+- Plusieurs de ces fonctions n'acceptaient que la Geschäftsführung, pas l'Administrator : avec la clé, elles l'acceptent.
+- Les marques « darf » des lectures disent la même chose que les gardes : l'écran n'ouvre pas un bouton que le serveur refuse.
+
+## Ce qui reste comme hier
+- Le serveur sans personne connectée (service_role, tâches planifiées) passe.
+- **Arrêter** un Bereich reste ouvert à la Geschäftsführung (un arrêt ne fait que freiner) ; le **relancer** est à l'Administrator.
+- Les Entwicklungsziele d'une personne restent à la Geschäftsführung et à la personne. Seuls les Ziele d'une Funktion comptent comme Soll.
+- Un remplaçant de l'Administrator ne reçoit pas le droit « tief ».
+
+**Empfehlung: an** — avec l'écran `/planspiel_freigabe`.
+
+Banc : `BANK_TMP=… KARTE=… node scripts/c2-rollen16/planspiel-rechte-bank.mjs` (16 profils × chaque fonction, clé AUS et AN, retour mot pour mot ; données inventées).

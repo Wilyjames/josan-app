@@ -918,7 +918,7 @@ header{grid-template-columns:auto minmax(0,1fr) auto auto;position:relative}
 #ebenen button.live.an{background:var(--blau);color:#06182b}
 #ebenen button.an .ico{color:inherit}
 /* Verlauf und Wiedergabe: Der letzte Tag steht am Ende der Leiste, sein Name endet dort und läuft nicht unter den Knopf daneben */
-#rahmen.zwdg .marken button:last-child,#rahmen:has(#modi button:nth-child(2).an) .marken button:last-child{transform:translateX(-100%);padding-right:0}
+#rahmen.zwdg .marken button:last-child,#rahmen #zeit.zverl .marken button:last-child{transform:translateX(-100%);padding-right:0}
 #ebenen{max-height:calc(100% - 82px);overflow:auto;scrollbar-width:thin}
 
 /* ---- Telefon ---- */
@@ -2596,7 +2596,7 @@ html,body{overscroll-behavior:none}
 /* Gleich neben „Live“, gleich groß: „vollständig“ oder „teilweise“. Das ganze Wort („vollständig gelesen“) liest die Stimme, und das Fenster nennt jede Quelle. */
 #rahmen #zband.direkt .zb2z .dz1 .dles{grid-column:3;grid-row:1;min-width:0;margin-left:-3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;line-height:16px;font-weight:500;letter-spacing:0;color:var(--txt2)}#rahmen #zband.direkt .zb2z .k-teil .dz1 .dles{color:var(--gelb)}
 #rahmen #zband .zb2z .dz1 .dles:before{margin-right:4px}#rahmen #zband .zb2z .dlk{display:inline}
-#rahmen #zband .zb2z .dlv{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#rahmen #zband .zb2z .dlv{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);font-size:1px}
 #rahmen #zband .zb1.zb2z{padding-right:0}
 #rahmen #zband.direkt .zb1 .zchip>span:not(.dz1),#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb1 .zchip>span:not(.dz1){display:block;grid-column:2/-1;grid-row:2;font-size:12px;line-height:15px;letter-spacing:0;color:var(--txt3);white-space:nowrap}#rahmen #zband .zb1 .zchip>span:before,#rahmen #zband .zb1 .zchip>.dz2>span:before{content:none!important}
 #rahmen #zband.direkt .zb2z .dz2 .dfe{display:none}
@@ -2761,7 +2761,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 #motoren [data-z=ruft] .mvs{color:var(--t)}
 #motoren .mvz{height:28px;line-height:18px;display:flex;align-items:baseline;gap:4px;font-size:14px;color:var(--txt2);white-space:nowrap;font-variant-numeric:tabular-nums}
 #motoren .mvz b{color:var(--txt);font-weight:600;font-size:24px;line-height:28px;letter-spacing:-.3px}
-#motoren .mvz em{font-style:normal;color:var(--txt3)}
+#motoren .mvz em{font-style:normal;color:var(--txt3)}#motoren .mvl{display:inline-flex;align-self:center}#motoren .mvl .ico{width:18px;height:18px}
 #motoren .mvt{color:var(--txt);overflow-wrap:break-word}
 /* Wo kein Platz für das Wort ist, sagen es Punkt und Strich ; die Stimme liest es immer. */
 @media(max-width:1839px){#motoren .mvs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
@@ -2819,7 +2819,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 .uebs .liste{margin-top:var(--a1)}
 .zeile.uebf{align-items:flex-start;padding:10px var(--a2)}.zeile.uebf .sym{margin-top:0}.zeile.uebf .st{line-height:20px;white-space:nowrap;color:var(--txt);font-variant-numeric:tabular-nums}
 .zeile.uebf small.uz{color:var(--txt2)}.zeile.uebf small b{color:var(--mode)}
-.zeile.uebf{position:relative}.zeile.uebf>.st{position:absolute;top:10px;right:var(--a2)}.uebpl{float:right;width:88px;height:20px}.uebpl.leer{width:28px}   /* der Text läuft unter der Zahl in voller Breite */
+.zeile.uebf{position:relative}.zeile.uebf>.st{position:absolute;top:10px;right:var(--a2)}.uebpl{float:right;width:88px;height:20px}.uebpl.kurz{width:28px}   /* der Text läuft unter der Zahl in voller Breite */
 .zeile.uebf small.uebto{display:flex;gap:6px;color:var(--mode)}.uebto .ico{width:16px;height:16px;flex:none}.zeile.uebf small.uebwa{color:var(--txt2)}.zeile.uebf small.uebqu{color:var(--txt3)}
 /* Eine Ursache mit mehreren Fällen: eine Zeile, die aufklappt */
 .uebgr{margin-top:var(--a1)}.uebgr>summary{display:flex;gap:var(--a3);list-style:none;cursor:pointer;align-items:flex-start;min-height:44px;padding:10px var(--a2);margin:0 calc(var(--a2)*-1)}.uebgr>summary::-webkit-details-marker{display:none}

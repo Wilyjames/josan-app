@@ -13,7 +13,7 @@
 //     de la notation (5), sinon « verspätet +n′ ». Le chiffre n'est pas copié.
 //  Une clef NEUVE : ni state:anwesen ni zeitbefund — rien ne va à la paie.
 // ============================================================
-import { DEMO } from "../../lib/storage.js"; import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { verlaufAkteur } from "../../lib/verlauf.js";   // P015-F5 · F-080-8
+import { dauerWort } from "./logic.js"; import { DEMO } from "../../lib/storage.js"; import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { verlaufAkteur } from "../../lib/verlauf.js";   // P015-F5 · F-080-8
 import { NOTATION_REGELN_STANDARD } from "../notation/logic.js";
 import { statusParken, statusNachsenden, statusWartende, netzFehlt } from "./statusWarteschlange.js";   // MA-TELEFON 23.12 : sans réseau, le geste attend avec son heure
 
@@ -28,7 +28,7 @@ export function checkinStatusStufe(minuten, toleranz = NOTATION_REGELN_STANDARD.
   const m = Number(minuten);
   if (!Number.isFinite(m) || m <= 0) return { stufe: "puenktlich", label: "pünktlich" };
   if (m <= toleranz) return { stufe: "knapp", label: "knapp" };
-  return { stufe: "verspaetet", label: `verspätet +${Math.round(m)}′` };
+  return { stufe: "verspaetet", label: `verspätet · ${dauerWort(m)}` };
 }
 
 /** Le statut courant d'une ligne serveur (le dernier geste fait). */
@@ -43,7 +43,7 @@ export function aktuellerStatus(z) {
 const FEHLER = {
   "erst vor Ort melden": "Bitte zuerst „vor Ort“ melden.",
   "nur für die eigene Schicht": "Nur für deine eigene Schicht.",
-  "nur für Mitarbeiter": "Nur für Mitarbeiter.",
+  "nur für Mitarbeiter": "Dein Konto ist noch nicht mit deiner Personalakte verbunden. Bitte sag der Verwaltung Bescheid.",
   "Schicht nicht im Plan": "Diese Schicht steht nicht im Plan.",
   "Schicht findet nicht statt": "Diese Schicht findet nicht statt.",
 };

@@ -38,6 +38,8 @@ export const LN_GRUENDE = Object.freeze({
   SELBST: "Läuft schon selbst (planFolger, Rücksprung der Rechnung); der Zwilling stellt hier nichts zusätzlich an",
 });
 const G = LN_GRUENDE;
+/** Das Postfach wirft nicht, es antwortet `{ refus }` : ein Nein ist nie „erledigt" (A2, 23.12 ; so machen es verwAudit, verwDatencenter, verwVerwaltungDok). */
+function pruefen(r) { if (r && r.refus) throw new Error(r.refus.text || r.refus.code || "refus"); return r; }
 const nur = (grund, deckel = 1) => ({ deckel, deckelGrund: grund });
 const drei = (entwurf, ausfuehren) => ({ entwurf, deckel: 3, deckelGrund: UNWIDERRUF, ausfuehren });
 const paar = (entwurf, ausfuehren, rueckgaengig) => ({ entwurf, ausfuehren, rueckgaengig });
@@ -54,23 +56,23 @@ export const LN_REPRISE = Object.freeze({
     async (e, ctx) => { await klaerungRepository.abschliessen(e.id, e.entscheidung, wer(ctx)); return { id: e.id }; }),
   // ---------- Postfach der Woche ----------
   "ln.ln.postfachWoche.postfachErwartungBestaetigen": paar((c) => ({ sid: txt(c.sid), datum: txt(c.datum) || null, baustelleKey: txt(c.baustelleKey) || null }),
-    async (e, ctx) => { await lnPostfachRepository.erwartungBestaetigen({ sid: e.sid, datum: e.datum, baustelleKey: e.baustelleKey, von: wer(ctx), grund: grundVon(ctx) }); return { sid: e.sid }; },
-    async (e, ctx) => { await lnPostfachRepository.erwartungZuruecknehmen({ sid: e.sid, von: wer(ctx), grund: RUECK }); }),
+    async (e, ctx) => { pruefen(await lnPostfachRepository.erwartungBestaetigen({ sid: e.sid, datum: e.datum, baustelleKey: e.baustelleKey, von: wer(ctx), grund: grundVon(ctx) })); return { sid: e.sid }; },
+    async (e, ctx) => { pruefen(await lnPostfachRepository.erwartungZuruecknehmen({ sid: e.sid, von: wer(ctx), grund: RUECK })); }),
   "ln.ln.postfachWoche.postfachErwartungZuruecknehmen": drei((c) => ({ sid: txt(c.sid) }),
-    async (e, ctx) => { await lnPostfachRepository.erwartungZuruecknehmen({ sid: e.sid, von: wer(ctx), grund: grundVon(ctx) }); return { sid: e.sid }; }),
+    async (e, ctx) => { pruefen(await lnPostfachRepository.erwartungZuruecknehmen({ sid: e.sid, von: wer(ctx), grund: grundVon(ctx) })); return { sid: e.sid }; }),
   "ln.ln.postfachWoche.postfachAusnahmeSetzen": paar((c) => ({ sid: txt(c.sid) }),
-    async (e, ctx) => { await lnPostfachRepository.ausnahmeSetzen({ sid: e.sid, von: wer(ctx), grund: grundVon(ctx) }); return { sid: e.sid }; },
-    async (e, ctx) => { await lnPostfachRepository.ausnahmeZuruecknehmen({ sid: e.sid, von: wer(ctx), grund: RUECK }); }),
+    async (e, ctx) => { pruefen(await lnPostfachRepository.ausnahmeSetzen({ sid: e.sid, von: wer(ctx), grund: grundVon(ctx) })); return { sid: e.sid }; },
+    async (e, ctx) => { pruefen(await lnPostfachRepository.ausnahmeZuruecknehmen({ sid: e.sid, von: wer(ctx), grund: RUECK })); }),
   "ln.ln.postfachWoche.postfachAusnahmeZuruecknehmen": paar((c) => ({ sid: txt(c.sid) }),
-    async (e, ctx) => { await lnPostfachRepository.ausnahmeZuruecknehmen({ sid: e.sid, von: wer(ctx), grund: grundVon(ctx) }); return { sid: e.sid }; },
-    async (e, ctx) => { await lnPostfachRepository.ausnahmeSetzen({ sid: e.sid, von: wer(ctx), grund: RUECK }); }),
+    async (e, ctx) => { pruefen(await lnPostfachRepository.ausnahmeZuruecknehmen({ sid: e.sid, von: wer(ctx), grund: grundVon(ctx) })); return { sid: e.sid }; },
+    async (e, ctx) => { pruefen(await lnPostfachRepository.ausnahmeSetzen({ sid: e.sid, von: wer(ctx), grund: RUECK })); }),
   "ln.ln.postfachWoche.postfachPrioritaetSetzen": drei((c) => ({ aufgabeId: txt(c.aufgabeId), stufe: txt(c.stufe) }),
-    async (e, ctx) => { await lnPostfachRepository.prioritaetSetzen({ aufgabeId: e.aufgabeId, stufe: e.stufe, von: wer(ctx), grund: grundVon(ctx) }); return { aufgabeId: e.aufgabeId }; }),
+    async (e, ctx) => { pruefen(await lnPostfachRepository.prioritaetSetzen({ aufgabeId: e.aufgabeId, stufe: e.stufe, von: wer(ctx), grund: grundVon(ctx) })); return { aufgabeId: e.aufgabeId }; }),
   "ln.ln.postfachWoche.postfachKwSchliessen": paar((c) => ({ kw: txt(c.kw) }),
-    async (e, ctx) => { await lnPostfachRepository.kwSchliessen({ kw: e.kw, von: wer(ctx), grund: grundVon(ctx) }); return { kw: e.kw }; },
-    async (e, ctx) => { await lnPostfachRepository.kwOeffnen({ kw: e.kw, von: wer(ctx), grund: RUECK }); }),
+    async (e, ctx) => { pruefen(await lnPostfachRepository.kwSchliessen({ kw: e.kw, von: wer(ctx), grund: grundVon(ctx) })); return { kw: e.kw }; },
+    async (e, ctx) => { pruefen(await lnPostfachRepository.kwOeffnen({ kw: e.kw, von: wer(ctx), grund: RUECK })); }),
   "ln.ln.postfachWoche.postfachKwOeffnen": drei((c) => ({ kw: txt(c.kw) }),
-    async (e, ctx) => { await lnPostfachRepository.kwOeffnen({ kw: e.kw, von: wer(ctx), grund: grundVon(ctx) }); return { kw: e.kw }; }),
+    async (e, ctx) => { pruefen(await lnPostfachRepository.kwOeffnen({ kw: e.kw, von: wer(ctx), grund: grundVon(ctx) })); return { kw: e.kw }; }),
   // ---------- Anfordern, Mahnen, Unterschrift ----------
   "ln.ln.anfordern.lnAnfordern": drei((c) => ({ key: txt(c.key), tag: txt(c.tag), bi: txt(c.bi), titel: txt(c.titel), anr: txt(c.anr), von: txt(c.von), bis: txt(c.bis), empfaenger: txt(c.empfaenger) }),
     async (e, ctx) => { await lnAnfrageRepository.anfordern({ key: e.key, tag: e.tag, bi: Number(e.bi), titel: e.titel, anr: e.anr, von: e.von, bis: e.bis, empfaenger: liste(e.empfaenger), wer: wer(ctx) }); return { key: e.key }; }),
