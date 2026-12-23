@@ -179,6 +179,14 @@ describe("concept 10.5 · ④ gardes", () => {
     const MA_OFFEN = [[" offen={{ liste, gelesen }} /> : null;", " /> : null;"],
       [" ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN", ""]];
     const maOhne = (rev) => [...MA1_HEUTE_PAARE /* MA-1 23.12, mot pour mot */, ...MA_OFFEN].reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`));
+    // 23.12 (gardes Z2) : ALLER-RETOUR. Un lot a touché App.jsx, puis l'a rendu tel quel : App.jsx et MaHeute.jsx sont, après le second commit, ceux d'avant
+    // le premier, à l'octet (prouvé ici, à chaque passage). Paires nommées une par une ; un reste d'un seul caractère → NON PROUVÉ, comme avant.
+    const HIN_UND_ZURUECK = [
+      ["f45b04402ab96ae92ec2ff3a3e7f76b891b43b1b", "049bdae73422511b477389a64d20c867bcfdfaf8"],   // Anträge : une transparence ôtée, puis rendue ; la correction vit dans la feuille du téléphone
+      ["0b99c101d6e43f2dfd81b06b351d7f144a9622d8", "ed85b34fd106a3fab29f0505e07fd4615a4f902b"],   // P6-MAIL-KONTO lot 1
+      ["ae1f0fa9d848c36df6955f3947e95b8f52a40ad7", "e808267100377397b16e365b28b08f51be42f434"],   // CSS-BUERO lots 1 et 2
+    ];
+    for (const [hin, zurueck] of HIN_UND_ZURUECK) expect(git("diff", "--name-only", `${hin}^`, zurueck, "--", ...EPINGLES).trim(), `aller-retour ${hin} … ${zurueck}`).toBe("");
     for (const c of fenster) {
       const eltern = git("rev-list", "--parents", "-n", "1", c).trim().split(" ").slice(1);
       // règle STRICTE (D5) : tout commit non-fusion de la fenêtre qui touche ces fichiers, sur la ligne principale OU apporté par le côté
@@ -191,6 +199,7 @@ describe("concept 10.5 · ④ gardes", () => {
       if (eltern.length === 1 && nurReiter(eltern)) continue;
       if (eltern.length === 1 && PLANEN_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S6-PLANEN 23.12 : commits nommés un par un, MaHeute.jsx intact ; l'état final d'App.jsx est prouvé à l'octet par la liste fermée
       if (eltern.length === 1 && VERBUNDEN_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S4-VERBUNDEN 23.12 : même règle
+      if (eltern.length === 1 && HIN_UND_ZURUECK.some((x) => x.includes(c))) continue;
       if (eltern.length === 1) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche MaHeute.jsx / App.jsx : ligne inattribuable`);
       if (eltern.length > 2) throw new Error(`NON PROUVÉ : la fusion ${c} a ${eltern.length} parents (pas de cas attendu)`);
       for (const par of eltern) {

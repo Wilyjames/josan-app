@@ -24,7 +24,7 @@ const woche = (tag, monday, titel, dMax, dErika) => ({ tag, monday, blocks: [{ t
 const WELT = { wissen: {}, file: {}, data: { stammdaten: { mitarbeiter: MA, kunden: [] }, weeks: [woche("KW51", "2026-12-14", "Hanau", 1, 2), woche("KW52", "2026-12-21", "Fulda", 0, 4), woche("KW53", "2026-12-28", "Hanau", 0, 1)] } };
 const JETZT = new Date("2026-12-23T09:00:00Z");
 const EL = { drole: "einsatzleiter", person: { name: "Eva Einsatz" } }; const M = { drole: "master", person: { name: "Mia Master" } };
-const karte = (satz, { kontext = M, welt = WELT, lesen = {}, jetzt = JETZT } = {}) => { const b = bueroBefehl(satz, { welt, kontext, jetzt }); return b && b.buero ? bueroLesen(b, { welt, kontext, jetzt, lesen: { ist: async () => ({}), ln: async () => ({}), ...lesen } }) : Promise.resolve(b); };
+const karte = (satz, { kontext = M, welt = WELT, lesen = {}, jetzt = JETZT } = {}) => { const b = bueroBefehl(satz, { welt, kontext, jetzt }); return b && b.buero ? bueroLesen(b, { welt, kontext, jetzt, lesen: { ohneKonto: async () => [], ist: async () => ({}), ln: async () => ({}), ...lesen } }) : Promise.resolve(b); };
 const gesendet = []; const geoeffnet = [];
 const T = () => mitBueroTueren({ sende: async (n) => { gesendet.push(n); return {}; }, gehZu: (z) => { geoeffnet.push(z); } });
 const ja = (b, kontext = M) => auftragAusfuehren(b.auftrag, { akteur: { name: kontext.person.name, rolle: kontext.drole }, tueren: T(), speicher: null, frage: "x" });
@@ -55,6 +55,13 @@ it("les phrases exactes du catalogue ont une carte qui dit quoi faire, jamais un
 });
 
 describe("demander ce qui manque", () => {
+  it("sans compte : dit avant le oui et pas demandé ; personne avec un compte : pas de oui ; pas lu : dit", async () => {
+    const mit = (ohneKonto) => karte("Fordere die fehlenden Ist-Zeiten an.", { kontext: EL, lesen: { ohneKonto } }); const texte = (b) => b.pruefungen.map((p) => p.text).join(" | ");
+    const b = await mit(async () => ["m1"]); expect(b.blockiert).toBe(false); expect(texte(b)).toContain("Ohne Konto in der App, bitte selbst ansprechen: Max Muster"); expect(b.entwurf.zeilen).toContainEqual(["An (1)", "Erika Beispiel"]); expect(b.auftrag.schritte[0].args.bitten.map((x) => x.an[0])).toEqual(["ma:m2"]);
+    const alle = await mit(async () => ["m1", "m2"]); expect(alle.blockiert).toBe(true); expect(grund(alle)).toContain("Es wird nichts gesendet");
+    for (const l of [async () => null, async () => { throw new Error("x"); }]) { const n = await mit(l); expect(n.blockiert).toBe(false); expect(texte(n)).toContain("ist nicht gelesen"); expect(n.entwurf.zeilen.find(([k]) => /^An/.test(k))[0]).toBe("An (2)"); }
+   
+  });
   it("Ist-Zeiten : seulement les Schichten finies, une demande par personne, et le retour retire les demandes", async () => {
     const b = await karte("Fordere die fehlenden Ist-Zeiten an.", { kontext: EL });
     expect(b.blockiert).toBe(false); expect(b.entwurf.zeilen).toContainEqual(["Woche", "KW 51, KW 52"]); expect(b.entwurf.zeilen).toContainEqual(["Beendete Schichten ohne Ist-Zeiten", "3"]);
