@@ -65,7 +65,7 @@ const AUFGABE_NEU = (quelle) => paar((c) => ({ titel: txt(c.titel), besitzerRoll
   async (e, ctx) => { const t = await koordinationRepository.todoSpeichern({ ...e, quelle, zugewiesenVon: wer(ctx) }); return { id: txt(t && t.id) }; },
   async (e, ctx, ergebnis = {}) => { if (ergebnis.id) await koordinationRepository.todoLoeschen(ergebnis.id, RUECK); });
 const ARCHIV_KONV = drei((c) => ({ konvId: txt(c.konvId), drole: txt(c.drole) || null }),
-  async (e, ctx) => { await chatRepository.archivieren(e.konvId, { akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); return { konvId: e.konvId }; });
+  async (e, ctx) => { const r = await chatRepository.archivieren(e.konvId, { akteur: wer(ctx), drole: e.drole, grund: grundVon(ctx) }); if (r && r.fehler) throw new Error("Faden fehlt: nichts archiviert"); if (r && r.nurAnsicht) throw new Error("Diesen Faden darfst du nur ansehen: nichts archiviert"); return { konvId: e.konvId }; });
 const ALLE_ENTFERNEN = drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await teamServer.alleEntfernen(e.id, grundVon(ctx)); return { id: e.id }; });
 
 export const KOMM_REPRISE = Object.freeze({

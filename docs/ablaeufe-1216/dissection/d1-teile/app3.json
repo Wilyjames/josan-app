@@ -66,7 +66,7 @@
      "cible": "updateWeek (case {block,tag,pi} via planErsatz.ersatzZelleUebernehmen)"
     }
    ],
-   "ecran": "PlanEdit › Ersatzkette-Fenster (src/legacy/App.jsx:12218 ; src/modules/ketten/components/ErsatzKetteHost.jsx:216)",
+   "ecran": "PlanEdit › Ersatzkette-Fenster (src/legacy/App.jsx:12218 ; src/modules/ketten/components/ErsatzKetteHost.jsx:214)",
    "bouton": null,
    "declencheur": "geste:ketten.ersatzBestaetigen",
    "suivants": [],

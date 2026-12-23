@@ -24,7 +24,7 @@
 // ============================================================
 //  n°266 — et elle sait SORTIR : l'AU enfin fournie retire ses propres
 //  relances, à tous ses destinataires. Voir `hinfaelligeMeldungIds`.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { nachAnzeige } from "../../../lib/motorReihe1223.js";
 //  24.09.2026 · n°453 — LA FABRIQUE DES RELANCES A QUITTÉ CE FICHIER.
 //  Même patron que le KoordinationWaechter (l.18-21) : « la RÈGLE vit dans le
 //  module, la FABRIQUE des cloches […] ; ce fichier ne fait que les rapprocher
@@ -38,7 +38,7 @@ import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 import FolgeWaechter from "../../zeitMeldung/components/FolgeWaechter.jsx";   // M3 L2 vague 2 (C09) : la suite d'une Nachmeldung/Reklamation accordée, sous zeit:meldung_folge_1130 (AUS : rien)
 
-export default function AbwesenheitWaechter({ antraege = [], mitarbeiter = [], aktiv = true }) {
+function AbwesenheitWaechter({ antraege = [], mitarbeiter = [], aktiv = true }) {   // eslint-disable-line react-refresh/only-export-components -- exporté en bas, par nachAnzeige
   const gesendet = useRef(new Set());
   // 26.10.2026 · PERF WP3 : un tour par soll NEUF, jamais deux en parallèle
   // (mesuré au repos : `raeumeAuf` relisait `state:notifv2` à chaque relecture).
@@ -82,4 +82,4 @@ export default function AbwesenheitWaechter({ antraege = [], mitarbeiter = [], a
 // 06.11.2026 · K3/fn-retours — le bouton « Antrag zurückziehen » du Mitarbeiter
 // voyage avec ce composant, que App.jsx importe déjà (l. 404) : MaAntraege le
 // monte par UNE ligne, sans ajouter d'import à App.jsx (22520 lignes constantes).
-AbwesenheitWaechter.Zurueckziehen = MaAntragZurueckziehen;
+AbwesenheitWaechter.Zurueckziehen = MaAntragZurueckziehen; export default nachAnzeige(AbwesenheitWaechter, "AbwesenheitWaechter");   // Z5 23.12 · perf:start_motoren_1223 (AUS : comme hier)

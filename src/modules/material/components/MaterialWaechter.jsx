@@ -6,7 +6,7 @@
 //  IDs déterministes → notificationsRepository.sende REMPLACE (pas de spam) ;
 //  un petit cache mémoire évite de réécrire le même lot à chaque render.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { useSinnMelden, materialKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as berlinHeuteSinn } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
+import { useEffect, useMemo, useRef, useState } from "react"; import { nachAnzeige } from "../../../lib/motorReihe1223.js"; import { useSinnMelden, materialKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as berlinHeuteSinn } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
 import { clean } from "../../../lib/format.js"; import { materialWaechterAktiv } from "../../../lib/waechterGate.js"; import { schreibRechteAktuell } from "../../../lib/roles.js"; import { useAkteurDrole } from "../../../lib/akteurDrole.js";   // fix:lesen_ohne_schreiben_1219 (AUS : toujours vrai)
 import { useMaterial } from "../hooks.js";
 import { artikelStand, baustellenMitMaterialbedarf, offeneRueckgaben, traegerAnteile } from "../logic.js";
@@ -18,7 +18,7 @@ import { rueckgabeFaelligNotifikationen, RUECKGABE_FAELLIG_PRAEFIX,
 import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js"; import { useVorratRuhe, ruheMeldungen } from "../../tagesbericht/vorratRuhe.js";
 import { waechterUhrLesen } from "../../notifications/waechterUhr.js"; import { materialRueckgabeServerSchalterAn, materialRueckgabeServerFuehrt } from "../rueckgabeServer.js"; import { materialBestandServerSchalterAn, materialBestandServerFuehrt } from "../bestandServer.js";   // M10 T4b (04.12) : le Mindestbestand au serveur sous sa clé (AUS : hier)   // vague 3 F2 (30.11, C14) : la passation au serveur
 
-export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
+function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {   // eslint-disable-line react-refresh/only-export-components -- exporté en bas, par nachAnzeige
   const mat = useMaterial(); const ruhe = useVorratRuhe(); useSinnMelden("material_nachbestell_radar", (m) => materialKonstate(m.inventar.map((a) => ({ id: a.id, name: a.name, mindest: a.mindest, verfuegbar: artikelStand(a, m.bewegungen).imLager })), berlinHeuteSinn()), !mat.laedt && mat.inventar.length ? mat : null);   /* Z1 fix 4 (zwilling:alle_sinne_1213, AUS : rien n'est bâti) */   /* C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : RUHE_LEER, mêmes objets) */
   // `null` et non `""` : une signature VIDE est un état légitime (« plus rien
   // n'est überfällig ») — c'est même celui du n°266. Partir de `""` faisait
@@ -221,4 +221,4 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
     mat.vorschlagEntscheidungen, mitarbeiter, weeks, ruhe]);
 
   return null;
-}
+} export default nachAnzeige(MaterialWaechter, "MaterialWaechter");   // Z5 23.12 · perf:start_motoren_1223 (AUS : comme hier)

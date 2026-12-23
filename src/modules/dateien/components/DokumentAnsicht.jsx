@@ -51,7 +51,7 @@
 //  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
 //  de 44 px, mode sombre complet. Chaque texte passe par `tt()` (cinq langues).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { ueberlaufSatz } from "../../../lib/dokument/ueberlaufSatz.js"; import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // V-C2-3 (M10-C2, 04.12) : les gestes portent les icônes au trait de la maison, plus d emoji
 import { tt, ttFor } from "../../../i18n.js"; import { fixGros2An } from "../../../lib/fixGros2.js";   // M3 fix-gros2 (08.12)
 // 08.10.2026 · Wortlaut 513 — la signature du Bauüberwacher, la plus simple
@@ -660,7 +660,7 @@ export default function DokumentAnsicht({
 
   // Un refus remonté par une porte s'AFFICHE. `null` = pas de refus.
   const melde = (r) => {
-    if (r && r.refus) { setRefusText(r.refus.text || ""); return true; }
+    if (r && r.refus) { const f = r.refus.code === "freigabe_pdf_laeuft_ueber" && Array.isArray(r.refus.felder) ? r.refus.felder : []; setRefusText(r.refus.text ? r.refus.text + (f.length ? " " + f.join(", ") : "") : ""); return true; }
     setRefusText("");
     return false;
   };
@@ -677,7 +677,7 @@ export default function DokumentAnsicht({
     if (melde(r)) return;
     // Un débordement MESURÉ se dit — il ne se découvre pas chez le destinataire.
     if (r && r.plan && r.plan.ueberlaeufe && r.plan.ueberlaeufe.length) {
-      toast && toast(tt("PDF erstellt — aber Text läuft über. Bitte die gemeldeten Felder kürzen."), "warn");
+      toast && toast(`${tt("PDF erstellt")} — ${ueberlaufSatz(r.plan)}`, "warn");
       return;
     }
     toast && toast(tt("PDF erstellt."));
@@ -693,7 +693,7 @@ export default function DokumentAnsicht({
     if (!r || !Array.isArray(r.seiten)) return;
     setAnsicht(r);
     if (r.plan && r.plan.ueberlaeufe && r.plan.ueberlaeufe.length) {
-      toast && toast(tt("PDF erstellt — aber Text läuft über. Bitte die gemeldeten Felder kürzen."), "warn");
+      toast && toast(`${tt("PDF erstellt")} — ${ueberlaufSatz(r.plan)}`, "warn");
     }
   });
   // La pièce vue descend, elle-même — pas une seconde fabriquée après coup.
@@ -851,7 +851,7 @@ export default function DokumentAnsicht({
     const r = onHerunterladen && await onHerunterladen(d.id);
     if (melde(r)) return;
     if (r && r.plan && r.plan.ueberlaeufe && r.plan.ueberlaeufe.length) {
-      toast && toast(tt("PDF heruntergeladen — aber Text läuft über. Bitte die gemeldeten Felder kürzen."), "warn");
+      toast && toast(`${tt("PDF heruntergeladen")} — ${ueberlaufSatz(r.plan)}`, "warn");
       return;
     }
     toast && toast(tt("PDF heruntergeladen."));

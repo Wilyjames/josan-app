@@ -802,12 +802,12 @@
    ]
   },
   "src/modules/stammdaten/StammKopf.jsx": {
-   "lignes": 38,
+   "lignes": 45,
    "tranches": [
     [
      1,
-     38,
-     "Sprungleiste des Stammdaten (scrollIntoView vers les sections) et ligne « Sie können hier ändern / Nur lesen » (stammRechteZeile) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     45,
+     "Sprungleiste des Stammdaten (scrollIntoView vers les sections) et ligne « Sie können hier ändern / Nur lesen » (stammRechteZeile) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -877,7 +877,7 @@
     [
      1,
      72,
-     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
+     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      73,
@@ -907,7 +907,7 @@
     [
      388,
      531,
-     "del (Austritt) : austrittMonatsKarte, austrittSchichten/offeneZusagen comptés avant ; frage avec LÖSCHEN ; l.456 mitarbeiterEntfernt nurPruefen (refus mois clos), l.457 mitarbeiterEntfernen sur app:stammdaten ; l.471 updateWeek(austrittZelleLeeren) + Verlauf aus_schicht_entfernt l.472 ; toasts ; Verlauf mitarbeiter_entfernt l.491 (sans taux) ; l.509 austrittLohnMelden (cloche paie) ; l.528 cascade verwaltungRepository.mitarbeiterEntfernt('Austritt') puis relecture state:qualis. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "del (Austritt) : austrittMonatsKarte, austrittSchichten/offeneZusagen comptés avant ; frage avec LÖSCHEN ; l.456 mitarbeiterEntfernt nurPruefen (refus mois clos), l.457 mitarbeiterEntfernen sur app:stammdaten ; l.471 updateWeek(austrittZelleLeeren) + Verlauf aus_schicht_entfernt l.472 ; toasts ; Verlauf mitarbeiter_entfernt l.491 (sans taux) ; l.509 austrittLohnMelden (cloche paie) ; l.528 cascade verwaltungRepository.mitarbeiterEntfernt('Austritt') puis relecture state:qualis. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      532,
@@ -927,7 +927,7 @@
     [
      754,
      821,
-     "Rendu : StammKopf, StammZwilling ; DEMO-MODUS (setDemoMode, isAdmin) ; Excel Export/Import (props onExport/onImport, garde importDarf) et « Einsatzplanung entfernen » (clearWeeks d'App, garde darfSchreiben plan) ; PARAMETER : Kraftstoff en lecture, chefTel l.796, zielStunden l.798 ; Soziale Medien l.802-806 ; PAUSENREGEL l.807-821 dans un fieldset TOUJOURS disabled : ses setStammdaten/setPausenregel ne partent jamais (code mort). · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
+     "Rendu : StammKopf, StammZwilling ; DEMO-MODUS (setDemoMode, isAdmin) ; Excel Export/Import (props onExport/onImport, garde importDarf) et « Einsatzplanung entfernen » (clearWeeks d'App, garde darfSchreiben plan) ; PARAMETER : Kraftstoff en lecture, chefTel l.796, zielStunden l.798 ; Soziale Medien l.802-806 ; PAUSENREGEL l.807-821 dans un fieldset TOUJOURS disabled : ses setStammdaten/setPausenregel ne partent jamais (code mort). · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      822,

@@ -42,7 +42,7 @@ export const MOBIL_A_CSS = `
  :where(.table-scroll,.tbl-wrap,.matrix-scroll):not(.tbl-karten)>table:not(.tbl-karten)>:where(thead,tbody,tfoot)>tr>:first-child{position:sticky;left:0;z-index:1}
  :where(.table-scroll,.tbl-wrap,.matrix-scroll):not(.tbl-karten)>table:not(.tbl-karten)>thead>tr>:first-child{z-index:3}
  :where(.table-scroll,.tbl-wrap,.matrix-scroll)>:where(table:not(.tbl-karten))>:where(thead,tbody,tfoot)>:where(tr)>:first-child{background-color:var(--tbl-grund,#fff)}
- :where(.table-scroll,.tbl-wrap,.matrix-scroll)>:where(table:not(.tbl-karten))>:where(tbody)>:where(tr:nth-child(even))>:first-child{background-color:var(--tbl-grund-zebra,#FAFAFA)}
+ :where(.table-scroll,.tbl-wrap,.matrix-scroll)>:where(table:not(.tbl-karten))>:where(tbody)>:where(tr:nth-child(even))>:where(td,th):first-child{background-color:var(--tbl-grund-zebra,#FAFAFA)}
  :where([data-theme=dark]) :where(.table-scroll,.tbl-wrap,.matrix-scroll)>:where(table:not(.tbl-karten))>:where(thead,tbody,tfoot)>:where(tr)>:first-child{background-color:var(--tbl-grund,#1B222D)}
 }
 

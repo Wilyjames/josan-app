@@ -142,6 +142,15 @@ describe("D3 · collision du carnet : refus ET fileindex inchangé", () => {
     expect(U.dateien()).toEqual(["file:" + r.dateiId]);
   });
 
+  it("③b senden sans serveur : la pièce est déposée, l'envoi rend le motif de la cloche, et le Verlauf le porte", async () => {   // A5 (23.12.2026)
+    const U = welt(); U.saeen(CARNET, { eintraege: [], zaehler: {} });
+    const { dokumentationRepository: doku } = await import("../repository.js"), { notificationsRepository: N } = await import("../../notifications/repository.js");
+    const s = stueck("Personalbuch November 2026"), sende = vi.spyOn(N, "sende").mockRejectedValue(new Error("Keine Verbindung zum Server: Die Meldung wurde nicht gesendet."));
+    try { const r = await doku.senden({ abteilungId: "verwaltung", spanne: SPANNE, an: "chefin", datei: s.datei, dok: s.dok, akteur: "Chefin", drole: "chefin", variante: "", clientRequestId: "d3-senden-2" });
+      expect(r.meldung).toBe(null); expect(r.meldungFehler).toMatch(/nicht gesendet/); expect(U.dateien()).toContain("file:" + r.dateiId); } finally { sende.mockRestore(); }
+    const ui = (await import("node:fs")).readFileSync("src/modules/dokumentation/components/DokumentationBereich.jsx", "utf8"); expect(ui).toContain("if (res.meldungFehler) sagen("); expect(ui).toContain("if (!res.meldungFehler) setVorschau(");
+  });
+
   it("④ monatArchivieren sous collision : l'Abteilung refusée est nommée, et aucune ligne de fileindex n'est sans pièce au carnet", async () => {
     const U = welt();
     U.saeen(CARNET, { eintraege: [], zaehler: {} });

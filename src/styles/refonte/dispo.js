@@ -384,7 +384,7 @@ ${alle(".kf-item", "padding:12px 14px")}
 @media(min-width:641px){
 .kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>*>tr>:last-child{position:sticky;right:0;z-index:1;background:var(--flaeche)}
 .kf-lt.rf-dispo-datencenter .dz-tabelle{margin-top:10px}
-.kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>tbody>tr:nth-child(even)>:last-child{background:color-mix(in srgb,var(--tinte) 2%,var(--flaeche))}
+.kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>tbody>tr:nth-child(even)>:where(td,th):last-child{background:color-mix(in srgb,var(--tinte) 2%,var(--flaeche))}
 .kf-lt.rf-dispo-datencenter .dz-tabelle .tbl>thead>tr>:last-child{background:var(--grund)}
 [data-anker="datencenter.nachweis-paket"] .datum-feld{padding:0 12px;border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche)}}
 @media(min-width:641px) and (max-width:1599px){
