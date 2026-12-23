@@ -15,7 +15,7 @@ import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { 
 // Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
-import { isoWeek, isoDay, tagStart } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
+import { isoWeek, isoDay, tagStart, monatZahl } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
 import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
 import { VERLAUF_EHRLICH_SCHALTER, WIRTSCHAFT_MINDEST_TAGE, wirtschaftVerlaufText } from "../../lib/zwilling/verlaufEhrlichText.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213, lue par le lecteur de la carte (AUS : la ligne d'hier)
 
@@ -66,7 +66,7 @@ export function doppelVerdacht(positionen = []) {
     const ids = [...new Set(liste.map((p) => p.id))];
     if (ids.length > 1)
       out.push({ typ: "gleiche_identitaet", quelle: ident, positionen: ids,
-        text: `${liste[0].kategorie} · ${euro(liste[0].betrag)} — ${ids.length} Buchungen mit derselben Herkunft, demselben Monat und derselben Baustelle — sicher doppelt.` });
+        text: `${liste[0].kategorie} · ${euro(liste[0].betrag)}${clean(liste[0].baustelle) ? ` · ${clean(liste[0].baustelle)}` : ""} · ${monatZahl(liste[0].datum)}: ${ids.length === 2 ? "zwei" : ids.length} Positionen aus derselben Quelle, für denselben Monat und dieselbe Baustelle — sicher doppelt.` });
   }
   const jeQuelle = new Map();
   for (const p of positionen || []) {

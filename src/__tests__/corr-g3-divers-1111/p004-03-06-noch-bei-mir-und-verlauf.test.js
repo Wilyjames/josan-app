@@ -59,6 +59,9 @@ describe("P004-03 · eine abgelehnte Übergabe im Verlauf", () => {
     const funk = meinVerlauf(S.bewegungen, S.rueckgaben, { maId: MA_ID, maName: MA }).filter((x) => x.artikelId === "art-funk" && !istAblehnungsGegenbuchung(x));
     expect(funk.map(maVerlaufWort).sort()).toEqual(["mitgenommen", "nicht angenommen"]);
   });
+  it("A4 23.12 : Verlust und Schaden heißen so, nie « mitgenommen »", () => {
+    expect([{ typ: "verlust" }, { typ: "schaden" }].map(maVerlaufWort)).toEqual(["als Verlust gebucht", "als Schaden gebucht"]);
+  });
   it("die alten Wörter bleiben : Storno, Fehlschlag, echte Rückgabe, echte Mitnahme", () => {
     expect([{ typ: "rueckgabe", quelle: "storno" }, { typ: "rueckgabe", quelle: "fehlschlag" }, { typ: "rueckgabe" }, { typ: "ausgabe" }].map(maVerlaufWort))
       .toEqual(["Ausgabe storniert", "Ausgabe fehlgeschlagen", "zurückgebracht", "mitgenommen"]);

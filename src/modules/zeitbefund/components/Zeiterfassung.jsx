@@ -33,7 +33,7 @@
 //  par carte), cibles de 44 px, actions au pouce en bas, focus visible, deux
 //  thèmes. Chaque texte passe par `tt()`.
 // ============================================================
-import { memo, useEffect, useLayoutEffect, useMemo, useState, useRef } from "react";
+import LageZuerst from "../../durchfuehrung/components/LageZuerst.jsx"; import { zeitLage, zeitLageAn } from "../zeitLage.js"; import { memo, useEffect, useLayoutEffect, useMemo, useState, useRef } from "react";
 import SichtbarBlock from "../../../components/SichtbarBlock.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
@@ -196,7 +196,7 @@ export default function Zeiterfassung({
   const heuteIso = useMemo(() => clean(heute), [heute]);
 
   // ---- l'état de l'écran ----
-  const [marken, setMarken] = useState([]);
+  const [marken, setMarken] = useState([]); const [nur, setNur] = useState(null);   // A2-TERRAIN 1223 : la liste exacte d'une cause (zeitLage.js)
   const [wahl, setWahl] = useState({ baustelle: "", person: "", kanal: "" });
   const [zelle, setZelle] = useState("");            // la case au clavier
   const [offen, setOffen] = useState("");            // la case dépliée
@@ -295,8 +295,8 @@ export default function Zeiterfassung({
   [befunde, klaerungen, sicht, heuteIso, eigenesTeam, saetzeCent]);
   const zahlen = useMemo(() => zaehler(alleZeilen), [alleZeilen]);
   const werte = useMemo(() => filterWerte(alleZeilen), [alleZeilen]);
-  const zeilen = useMemo(() => filtern(alleZeilen, { marken, ...wahl }),
-    [alleZeilen, marken, wahl]);
+  const zeilen = useMemo(() => { const l = filtern(alleZeilen, { marken, ...wahl }); return nur && l ? l.filter((z) => nur.includes(z.id)) : l; },
+    [alleZeilen, marken, wahl, nur]);
   const gruppen = useMemo(() => gruppieren(zeilen), [zeilen]);
   const flach = useMemo(() => flachAusGruppen(gruppen) || [], [gruppen]);
   const kastenNr = useMemo(() => {
@@ -843,7 +843,7 @@ export default function Zeiterfassung({
             </p>
           ) : null;
         })()}
-      </header><ZeitbefundAbgleichPanel zeilen={alleZeilen} darf={darfFreigeben} refus={refusFreigeben} onFreigeben={rolleAus ? null : istFreigeben} sicht={sicht} />
+      </header>{zeitLageAn() && !maSitzung && sicht !== "sakra" && alleZeilen && <LageZuerst lage={zeitLage(alleZeilen)} onListe={(f) => { setMarken([]); setWahl({ baustelle: "", person: "", kanal: "" }); setNur(f.eintraege); setTimeout(() => { const e = document.querySelector(".ze-filter"); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60); }} />}<ZeitbefundAbgleichPanel zeilen={alleZeilen} darf={darfFreigeben} refus={refusFreigeben} onFreigeben={rolleAus ? null : istFreigeben} sicht={sicht} />
 
       {/* ============================================================
           30.09.2026 · I1 (update 16, clause 222) — CE QUE LA CLÔTURE MONTRE
@@ -889,7 +889,7 @@ export default function Zeiterfassung({
           longue liste et on doit pouvoir la resserrer sans remonter. Chaque
           marque montre ce qu'elle retiendrait SEULE. */}
       <div className="ze-filter" data-anker="ze-filter" role="group"
-        aria-label={tt("Filter")}>
+        aria-label={tt("Filter")}>{nur && <button type="button" className="ze-f ze-f-an" aria-pressed="true" data-anker="ze-nur-weg" onClick={() => setNur(null)}>{tt("Alle Personentage zeigen")}</button>}
         {FILTER_MARKEN.map((f) => (
           <button key={f.id} type="button" data-anker={`ze-filter-${f.id}`}
             className={`ze-f${marken.includes(f.id) ? " ze-f-an" : ""}`}

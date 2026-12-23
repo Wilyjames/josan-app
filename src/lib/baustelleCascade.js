@@ -1112,7 +1112,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
     try { return await baustelleSidecarsLoeschen(plan, optionen, eigene); }
     finally { if (eigene.id) kaskadeLaeuftHier(eigene.id, false); }
   }
-  const { wer = "Disposition", grund = "Baustelle geloescht", drole: erklaerteRolle = null, wiederaufnahme = false,
+  const { wer = "Disposition", grund = "Baustelle gelöscht", drole: erklaerteRolle = null, wiederaufnahme = false,
     nurZweige = null, trocken = false } = optionen || {};
   // HOTFIX 06.11.2026 — `nurZweige` : la reprise EXPLICITE ne rejoue que les
   //  branches que `kaskadeWiederaufnahmeEntscheid` dit sûres (2 bis) ;
@@ -2855,7 +2855,7 @@ export async function kaskadeWiederaufnahmeVorschau(id, { weeks = null, akteur =
     const { plan, entscheid } = await wiederaufnahmeLage(eintrag, weeks);
     if (!entscheid.erlaubt) return nein(entscheid.grund);
     const t = await baustelleSidecarsLoeschen(plan, { wer: clean(akteur && akteur.name) || "System",
-      grund: clean(eintrag.grund) || "Baustelle geloescht", drole, wiederaufnahme: true, nurZweige: entscheid.nurZweige, trocken: true });
+      grund: clean(eintrag.grund) || "Baustelle gelöscht", drole, wiederaufnahme: true, nurZweige: entscheid.nurZweige, trocken: true });
     const zeilen = [`${KASKADE_UNTERBROCHEN}: ${(eintrag.ziele || []).join(", ")}`];
     for (const z of eintrag.zweige || []) {
       if ((eintrag.erledigt || {})[z] && !entscheid.nurZweige.includes(z)) zeilen.push(`· ${z}: erledigt`);
@@ -2890,7 +2890,7 @@ async function kaskadeEinmalWiederaufnehmen(id, { vorschau = null, weeks = null,
   if (!entscheid.erlaubt) throw nein(entscheid.grund);
   if (!vorschau || !vorschau.marke) throw nein(KASKADE_WIEDERAUFNAHME_OHNE_VORSCHAU);
   if (vorschau.marke !== vorschauMarke(eintrag, plan, entscheid.nurZweige)) throw nein(KASKADE_WIEDERAUFNAHME_VORSCHAU_ALT);
-  const ergebnis = await baustelleSidecarsLoeschen(plan, { wer: wer2, grund: clean(eintrag.grund) || "Baustelle geloescht",
+  const ergebnis = await baustelleSidecarsLoeschen(plan, { wer: wer2, grund: clean(eintrag.grund) || "Baustelle gelöscht",
     drole, wiederaufnahme: true, nurZweige: entscheid.nurZweige });
   // n°158 — une reprise est un ACTE : elle a un auteur, une cause et un
   // resultat. Sans cette ligne, la maison verrait une suppression finir

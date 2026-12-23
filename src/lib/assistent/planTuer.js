@@ -39,7 +39,7 @@ import { niemandVorOrt } from "../woche.js";
 import { zellenEntscheidung, maSuchen } from "../../modules/einsatzsteuerung/logic.js";
 import { schonEingeplantAmTag } from "../../modules/antraege/logic.js";
 import { schichtZuweisungNotif } from "../../modules/notifications/ereignisse.js";
-import { PLANUNG_IST_STILL } from "../../modules/einsatzsteuerung/planStille.js"; import { planBestaetigungFuer, bildschirmZurueck } from "../../modules/assistent/planBestaetigt.js"; import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";   // AUDIT-2 S1 · n°1021 (même ligne : ce fichier est cité par numéro de ligne)
+import { istTausch, planTauschVorbereiten, tauschSchreiben } from "./planTausch.js"; import { PLANUNG_IST_STILL } from "../../modules/einsatzsteuerung/planStille.js"; import { planBestaetigungFuer, bildschirmZurueck } from "../../modules/assistent/planBestaetigt.js"; import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";   // AUDIT-2 S1 · n°1021 (même ligne : ce fichier est cité par numéro de ligne)
 
 const R = (code, text) => Object.freeze({ code, text });
 
@@ -138,7 +138,7 @@ const gleicheFunktion = (a, b) => {
  */
 export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, darf, jetzt } = {}) {
   const a = args && typeof args === "object" ? args : {};
-  if (typeof darf !== "function") return nein(PLAN_REFUS.ohne_tuer);
+  if (typeof darf !== "function") return nein(PLAN_REFUS.ohne_tuer); if (istTausch(a)) return planTauschVorbereiten({ weeks, args: a, stammdaten, darf });   // S2 23.12 : « Tausche A und B » (josan:zwilling_eins_1223)
   if (clean(a.was) !== "plane") return nein(PLAN_REFUS.nur_plane);
 
   const personText = clean(a.person);
@@ -242,6 +242,7 @@ export function planSchreibenTuer(h = {}) {
     const darf = typeof h.darf === "function" ? h.darf : null;
     if (!darf) wirf(typeof h.darf === "undefined" ? PLAN_REFUS.ohne_tuer : PLAN_REFUS.nicht_gelesen);
 
+    if (istTausch(args)) return tauschSchreiben(h, args);
     const r = planSchichtVorbereiten({
       weeks: h.weeks ? h.weeks() : [], anzeige: h.anzeige ? h.anzeige() : 0,
       args, stammdaten: h.stammdaten ? h.stammdaten() : null, darf,

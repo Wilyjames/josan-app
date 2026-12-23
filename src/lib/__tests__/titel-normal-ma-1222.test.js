@@ -90,7 +90,15 @@ describe("③ les hôtes contre h90", () => {
       ['{!(c === "g" && pr && pr.status === "ungueltig") && <span className={"mx-mst " + c}>{lab}</span>}', '<span className={"mx-mst " + c}>{lab}</span>', 1],
       ['tt(dokumentAbgelaufen(d.ablauf) ? "abgelaufen am" : "gültig bis")', 'tt("gültig bis")', 1],
       [' if (!nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn");', "", 1],
-      ['const f = e.target.files?.[0] || null; e.target.value = ""; if (f && !nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn"); setQf(f); }}', 'setQf(e.target.files?.[0] || null); e.target.value = ""; }}', 1]],
+      ['const f = e.target.files?.[0] || null; e.target.value = ""; if (f && !nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn"); setQf(f); }}', 'setQf(e.target.files?.[0] || null); e.target.value = ""; }}', 1],
+      // c4/ma-nachweise-1223b, INFO-STANDARD : seit wann, wer ist dran (modules/ma/infoSatz.js)
+      [' import { nachweisSatz, unterweisungSatz } from "../ma/infoSatz.js";', "", 1],
+      ['{d.fileId ? null : <small className="mx-prof-sm">{tt("Die Verwaltung hat hier nur die Daten eingetragen. Brauchst du die Datei, frag sie im Team.")}</small>}', "", 1],
+      ['{k === 0 ? <small className="mx-prof-sm">{tt("Stimmt etwas nicht? Frag die Lohnbuchhaltung im Team.")}</small> : null}', "", 1],
+      // le motif de la Verwaltung et la suite écrasaient le nom à 1440 : mêmes phrases, sous la date
+      ["{nachweisSatz(q.ablauf) && <small className=\"mx-prof-sm\" data-anker=\"ma-profil.nachweis-satz\">{tt(nachweisSatz(q.ablauf))}</small>}{pr && pr.grund && <small className=\"mx-prof-sm\">{tt(\"Verwaltung\")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className=\"mx-prof-sm\" data-anker=\"ma-profil.nachweis-folge\">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}", "", 1],
+      ["            {dateiNachreichenMoeglich(q, pr) && ", "            {pr && pr.grund && <small className=\"mx-prof-sm\">{tt(\"Verwaltung\")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className=\"mx-prof-sm\" data-anker=\"ma-profil.nachweis-folge\">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}\n            {dateiNachreichenMoeglich(q, pr) && ", 1],
+      ['{unterweisungSatz(z.ablaufAm) ? <small className="mx-prof-sm">{tt(unterweisungSatz(z.ablaufAm))}</small> : null}', "", 1]],
     "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1],
       // MA-TELEFON (23.12.2026) : « App installieren » (app:installieren_menue_1223, AUS)
       [' import AppInstallieren from "../pwa/AppInstallieren.jsx";', "", 1], ['<AppInstallieren form="ma" icon={<Ic n="plus" />} />', "", 1]],

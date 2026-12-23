@@ -37,12 +37,12 @@
     [
      1,
      160,
-     "W1 clause 241 : la cloche de Schicht va à la personne EFFECTIVE (abgerechnet prime sur gemeldet). Définit effektivePerson (effektiveZelle + personDerZelle, maId seulement si résolution univoque), selbePerson (par id sinon par nom), empfaengerWechsel (neu/entfallen/wegen — changer gemeldet sous un abgerechnet posé n'émet rien) et la constante AKTION_EMPFAENGER_GEAENDERT. Pur, aucune écriture, aucun droit."
+     "W1 clause 241 : la cloche de Schicht va à la personne EFFECTIVE (abgerechnet prime sur gemeldet). Définit effektivePerson (effektiveZelle + personDerZelle, maId seulement si résolution univoque), selbePerson (par id sinon par nom), empfaengerWechsel (neu/entfallen/wegen — changer gemeldet sous un abgerechnet posé n'émet rien) et la constante AKTION_EMPFAENGER_GEAENDERT. Pur, aucune écriture, aucun droit. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      161,
      304,
-     "ENTZUG_GRUND/entzugGrund (motif du retrait, avec priorité au austragGrund de bestaetigteSchichtSchutz sous clé planung:bestaetigte_schicht_schutz_1119), empfaengerSpur : ÉCRITURE Verlauf logEreignis domaene plan / aktion schicht_empfaenger_geaendert (l.231, best-effort .catch), puis bestaetigteDerSchicht (bestätigt/geändert + informiert optionnel du lot E5) et zwillingNeuBestaetigen (Map maId -> block/tag des cellules changées, seulement le porteur actuel). Profil : appelant planificateur (garde dans App.jsx), aucune garde ici. Note : le motif « gemeldet » est volontairement neutre (texte précis non traduit, routé L02)."
+     "ENTZUG_GRUND/entzugGrund (motif du retrait, avec priorité au austragGrund de bestaetigteSchichtSchutz sous clé planung:bestaetigte_schicht_schutz_1119), empfaengerSpur : ÉCRITURE Verlauf logEreignis domaene plan / aktion schicht_empfaenger_geaendert (l.231, best-effort .catch), puis bestaetigteDerSchicht (bestätigt/geändert + informiert optionnel du lot E5) et zwillingNeuBestaetigen (Map maId -> block/tag des cellules changées, seulement le porteur actuel). Profil : appelant planificateur (garde dans App.jsx), aucune garde ici. Note : le motif « gemeldet » est volontairement neutre (texte précis non traduit, routé L02). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -117,7 +117,7 @@
     [
      1,
      60,
-     "Bandeau « Wirkung dieser Änderung » (clé zwilling:plan_wirkung_1213) : imports React/react-query/planWirkung.js et la feuille CSS pwb- complète (position fixe en bas, variantes téléphone ≤600 px, pointer coarse, impression masquée). Aucune logique ni écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Bandeau « Wirkung dieser Änderung » (clé zwilling:plan_wirkung_1213) : imports React/react-query/planWirkung.js et la feuille CSS pwb- complète (position fixe en bas, variantes téléphone ≤600 px, pointer coarse, impression masquée). Aucune logique ni écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      61,
@@ -307,12 +307,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/zwillingBlase.js": {
-   "lignes": 67,
+   "lignes": 73,
    "tranches": [
     [
      1,
-     67,
-     "Hotfix 06.11 : la bulle Zwilling ({tag, kaesten, d, seit, zahl}) vit dans un magasin de module doublé du stockage navigateur (clé locale josan:zwillingBlase) pour survivre au démontage et au rechargement. ÉCRITURE locale (navigateur, non serveur) localStorage.setItem/removeItem l.37-38 via zwillingBlaseSetzen ; hook useZwillingBlase (forme useState, useSyncExternalStore), zwillingBlaseVergessen pour les bancs. Seul « Zwilling fertig » (App.jsx zwillingFertig) l'éteint ; aucune garde de droit ici. Effet : tant que la bulle est armée, les cloches de planification sont retenues."
+     73,
+     "Hotfix 06.11 : la bulle Zwilling ({tag, kaesten, d, seit, zahl}) vit dans un magasin de module doublé du stockage navigateur (clé locale josan:zwillingBlase) pour survivre au démontage et au rechargement. ÉCRITURE locale (navigateur, non serveur) localStorage.setItem/removeItem l.37-38 via zwillingBlaseSetzen ; hook useZwillingBlase (forme useState, useSyncExternalStore), zwillingBlaseVergessen pour les bancs. Seul « Zwilling fertig » (App.jsx zwillingFertig) l'éteint ; aucune garde de droit ici. Effet : tant que la bulle est armée, les cloches de planification sont retenues. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

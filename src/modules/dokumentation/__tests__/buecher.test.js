@@ -89,6 +89,15 @@ describe("Ⓐ Bautagebuch — la Schicht de bout en bout, et la règle « Abgere
     expect(ohneAbrechnung, "plus rien n'est écarté").toBe(0);
   });
 
+  it("A6 23.12 · am Tag der Schicht steht in der Zeile, was im Kopf gezählt wird (auch beim Auftraggeber)", () => {
+    for (const sicht of ["einsatzleitung", "kunde"]) {
+      const { buch } = bautagebuch(welt(), { spanne: TAG, jetzt: new Date(2026, 8, 11, 14), schwellen: schwellen(), sicht });
+      const k = Object.fromEntries(buch.kennzahlen.map((x) => [x.label, String(x.wert)])), zeilen = JSON.stringify(buch.objekte[0].bloecke.find((b) => b.typ === "tabelle").zeilen);
+      expect(k["Leistungsnachweise fehlen"]).toBe("0"); expect(zeilen).toContain("noch nicht fällig"); expect(zeilen).not.toContain("fehlt");
+      expect(buch.objekte[0].untertitel).toContain("1 Einsatztag ·");
+    }
+  });
+
   it("les Kennzahlen sont celles du métier, sans un euro (⑪), et disent l'écart", () => {
     const { buch } = bautagebuch(welt(), { spanne: TAG, jetzt: JETZT, schwellen: schwellen() });
     const k = Object.fromEntries(buch.kennzahlen.map((x) => [x.label, String(x.wert)]));

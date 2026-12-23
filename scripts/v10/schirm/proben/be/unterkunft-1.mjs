@@ -11,7 +11,7 @@
 //   S135  unterkunft-loeschen  Unterkünfte › 🗑 Löschen
 //   S135  unterkunft-einquartieren  Unterkünfte › + einquartieren (loger une équipe)
 //   S136  unterkunft-belegung-datum  Unterkünfte › champs von/bis d'une Belegung (déplacer un séjour)
-//   S136  unterkunft-auszieht-heute  Unterkünfte › ↩ auszieht heute (freigeben)
+//   S136  unterkunft-auszieht-heute  Unterkünfte › ↩ zieht heute aus (freigeben)
 //   S136  unterkunft-auszug-zuruecknehmen  Unterkünfte › ↺ Auszug zurücknehmen
 //   S137  unterkunft-zahlung-erfassen-legacy  Unterkünfte › 💶 Zahlung erfassen (encaissement rapide)
 //   S137  unterkunft-zahlung-loeschen-legacy  Unterkünfte › × (Zahlung löschen, legacy)
@@ -97,7 +97,7 @@
 //     classe `wchip green|amber|red` (l.551), qu aucune langue ne traduit.
 //     C est la CLASSE qui tranche ; le mot n est que du materiau rendu dans
 //     `lu`. De meme, l etat d un sejour ne se lit pas dans le bouton qui
-//     PROPOSE le geste : « ↩ auszieht heute » et « ↺ Auszug zurücknehmen »
+//     PROPOSE le geste : « ↩ zieht heute aus » et « ↺ Auszug zurücknehmen »
 //     sont deux boutons exclusifs (l.514-531) dont la presence EST l etat.
 //
 //  7) UN GESTE QUI PASSE PAR UNE QUESTION SE PROUVE AVEC SA BOITE. Trois des
@@ -149,7 +149,7 @@ const IC = {
   geld: "\u{1F4B6}",      // 💶 Zahlung erfassen
   globus: "\u{1F30D}",    // 🌍 km berechnen
   korb: "\u{1F5D1}",      // 🗑  Löschen
-  aus: "↩",          // ↩  auszieht heute
+  aus: "↩",          // ↩  zieht heute aus
   kreis: "↺",        // ↺  Auszug zurücknehmen
   ort: "\u{1F4CD}",       // 📍 Adresse
   bau: "\u{1F3D7}",       // 🏗  Baustelle
@@ -1217,7 +1217,7 @@ async function einquartierenMessen(page, o, hausName, tag) {
   const bettWert = pose.gesetzt.bett && pose.gesetzt.bett.gewaehlt;
   // LA GRAMMAIRE DE LA LIGNE, telle que l app la declare (cellule d actions
   // de la ligne, UnterkunftHaeuser.jsx, ancre `{darfIchSchreiben && (!b.bis`) :
-  // terme vide ⇒ « ↩ auszieht heute » ; terme pose ⇒ « ↺ Auszug zurücknehmen ».
+  // terme vide ⇒ « ↩ zieht heute aus » ; terme pose ⇒ « ↺ Auszug zurücknehmen ».
   const pruefen = (z, wann) => {
     if (!z) return `${wann}, la carte « ${hausName} » ne porte aucune ligne pour « ${wer} »`;
     if (z.von !== tag) return `${wann}, la ligne relit « von = ${z.von} » au lieu du ${tag} saisi`;
@@ -1229,7 +1229,7 @@ async function einquartierenMessen(page, o, hausName, tag) {
     const aus = kn.some((t) => t.startsWith(IC.aus));
     const kreis = kn.some((t) => t.startsWith(IC.kreis));
     if (!kreis || aus) {
-      return `${wann}, le sejour porte un terme (${z.bis}) et sa ligne offre ${JSON.stringify(kn)} : la grammaire de l ecran veut « ↺ Auszug zurücknehmen » seul des qu un terme est pose (et « ↩ auszieht heute » seul quand il est vide)`;
+      return `${wann}, le sejour porte un terme (${z.bis}) et sa ligne offre ${JSON.stringify(kn)} : la grammaire de l ecran veut « ↺ Auszug zurücknehmen » seul des qu un terme est pose (et « ↩ zieht heute aus » seul quand il est vide)`;
     }
     if (!z.felder_editierbar) return `${wann}, les dates de la ligne sont rendues en TEXTE : le terme ne se corrige pas a l ecran pour ce compte`;
     return null;
@@ -1434,10 +1434,10 @@ export const GESTE = {
   //  RETRAIT (le 🗑 de la maison) et son absence apres rechargement.
   //
   //  24.09 — LE ROUGE DES TOURS 1 A 4 ETAIT UNE ASSERTION DE RECETTE, PAS UN
-  //  DEFAUT DE L APP. L ancienne ligne exigeait « ↩ auszieht heute » sur un
+  //  DEFAUT DE L APP. L ancienne ligne exigeait « ↩ zieht heute aus » sur un
   //  sejour pose AVEC un terme (31.10). La cellule d actions de la ligne
   //  (UnterkunftHaeuser.jsx, ancre `{darfIchSchreiben && (!b.bis`) rend
-  //  « ↩ auszieht heute » quand `b.bis` est VIDE, et « ↺ Auszug
+  //  « ↩ zieht heute aus » quand `b.bis` est VIDE, et « ↺ Auszug
   //  zurücknehmen » des qu il y a un terme — deux boutons exclusifs, dont la
   //  presence EST l etat (point 6). La fiche d `unterkunft-auszieht-heute`
   //  le dit aussi : « la Belegung doit avoir un `bis` vide ». Les quatre
@@ -1541,7 +1541,7 @@ export const GESTE = {
   },
 
   // ============================================================
-  //  S136 · ↩ auszieht heute — le depart, sans boite de confirmation.
+  //  S136 · ↩ zieht heute aus — le depart, sans boite de confirmation.
   //
   //  La porte pose `bis = aujourd hui`. DEUX preuves, parce qu une seule
   //  mentirait : ① le bouton de la ligne bascule de « ↩ » a « ↺ » — ces deux
@@ -1572,7 +1572,7 @@ export const GESTE = {
     if (!zeile || !zeile.id) return { statut: "BLOCKED", lu: { haus: haus.name, wer, karte }, grund: `la ligne de « ${wer} » n a pas d identifiant lisible : impossible de viser SON bouton de sortie` };
 
     const klick = await zeileKlick(page, haus.name, zeile.id, IC.aus);
-    if (!klick.ok) return { statut: "BLOCKED", lu: { haus: haus.name, wer, zeile, klick }, grund: `« ↩ auszieht heute » n est pas offert sur la ligne de « ${wer} » : ${klick.grund}` };
+    if (!klick.ok) return { statut: "BLOCKED", lu: { haus: haus.name, wer, zeile, klick }, grund: `« ↩ zieht heute aus » n est pas offert sur la ligne de « ${wer} » : ${klick.grund}` };
 
     // Ce geste ecrit DIRECTEMENT aujourd hui (freigeben, l.514-520). S il
     // gagnait une confirmation, la recette resterait plantee sur une boite :
@@ -1580,7 +1580,7 @@ export const GESTE = {
     const unerwartet = await frageFallsOffen(page, grundMitMarke("auszieht-heute", tag, "Auszug am Tag der Aufnahme, Ende der Belegung"));
     if (unerwartet && !unerwartet.valide) {
       return { statut: "BLOCKED", lu: { haus: haus.name, wer, zeile, klick, boite: unerwartet.boite, gefuellt: unerwartet.gefuellt },
-        grund: `« ↩ auszieht heute » ouvre desormais la boite « ${unerwartet.boite && unerwartet.boite.titel} » et sa validation reste fermee : ${unerwartet.grund}` };
+        grund: `« ↩ zieht heute aus » ouvre desormais la boite « ${unerwartet.boite && unerwartet.boite.titel} » et sa validation reste fermee : ${unerwartet.grund}` };
     }
 
     // ① l echange des boutons, relu sur la ligne.
@@ -1618,14 +1618,14 @@ export const GESTE = {
       return { statut: "BLOCKED", lu, grund: `apres le rechargement, l ecran Unterkünfte n a pas ete retrouve : ${zurueck.zurueck.grund}` };
     }
     if (!neueZeile) {
-      return { statut: "FAIL", lu, grund: `apres rechargement, la ligne de sejour ${zeile.id} n existe plus : « ↩ auszieht heute » a fait disparaitre l occupation au lieu de la borner` };
+      return { statut: "FAIL", lu, grund: `apres rechargement, la ligne de sejour ${zeile.id} n existe plus : « ↩ zieht heute aus » a fait disparaitre l occupation au lieu de la borner` };
     }
     if (neueZeile.bis !== tag) {
       return { statut: "FAIL", lu,
-        grund: `« ↩ auszieht heute » a ete clique et, apres rechargement, le terme du sejour vaut « ${neueZeile.bis || "offen"} » au lieu du ${tag} : freigeben pose le terme du jour par defaut (repository.js l.485-512)` };
+        grund: `« ↩ zieht heute aus » a ete clique et, apres rechargement, le terme du sejour vaut « ${neueZeile.bis || "offen"} » au lieu du ${tag} : freigeben pose le terme du jour par defaut (repository.js l.485-512)` };
     }
     if (!umschlag.ok) {
-      return { statut: "FAIL", lu, grund: "le terme est bien ecrit, mais la ligne n a jamais offert « ↺ Auszug zurücknehmen » a la place de « ↩ auszieht heute » : l ecran ne dit pas l etat qu il vient d ecrire" };
+      return { statut: "FAIL", lu, grund: "le terme est bien ecrit, mais la ligne n a jamais offert « ↺ Auszug zurücknehmen » a la place de « ↩ zieht heute aus » : l ecran ne dit pas l etat qu il vient d ecrire" };
     }
     return { statut: "PASS", lu };
   },
@@ -1664,7 +1664,7 @@ export const GESTE = {
       // On ferme d abord, par la porte voisine : la fiche exige une Belegung
       // CLOSE, sinon le geste est idempotent et ne trace rien (l.528).
       const zu = await zeileKlick(page, haus.name, zeile.id, IC.aus);
-      if (!zu.ok) return { statut: "BLOCKED", lu: { haus: haus.name, wer, zeile, schliessen: zu }, grund: `precondition absente — le sejour de « ${wer} » est ouvert et « ↩ auszieht heute » n est pas offert pour le clore : ${zu.grund}` };
+      if (!zu.ok) return { statut: "BLOCKED", lu: { haus: haus.name, wer, zeile, schliessen: zu }, grund: `precondition absente — le sejour de « ${wer} » est ouvert et « ↩ zieht heute aus » n est pas offert pour le clore : ${zu.grund}` };
       // Meme precaution que dans l ancre voisine : si la cloture gagne une
       // boite, la precondition resterait plantee dessus.
       vorbereitet.boite_beim_schliessen = await frageFallsOffen(page, grundMitMarke("auszug-zuruecknehmen", tag, "Belegung wird geschlossen, um den Auszug danach zurückzunehmen"));
@@ -1672,7 +1672,7 @@ export const GESTE = {
         const l = (k.belegungen || []).find((b) => b.id === zeile.id);
         return l && (l.knoepfe || []).some((x) => String(x.text || "").startsWith(IC.kreis));
       }, 25);
-      if (!geschlossen.ok) return { statut: "BLOCKED", lu: { haus: haus.name, wer, zeile, schliessen: zu, karte: geschlossen.karte }, grund: `precondition absente — « ↩ auszieht heute » a ete clique et la ligne de « ${wer} » n offre toujours pas « ↺ Auszug zurücknehmen » : le sejour n a pas ete clos` };
+      if (!geschlossen.ok) return { statut: "BLOCKED", lu: { haus: haus.name, wer, zeile, schliessen: zu, karte: geschlossen.karte }, grund: `precondition absente — « ↩ zieht heute aus » a ete clique et la ligne de « ${wer} » n offre toujours pas « ↺ Auszug zurücknehmen » : le sejour n a pas ete clos` };
       vorbereitet.geschlossen = true;
       await schreibungenAbwarten(page, 45);
       karte = geschlossen.karte;
@@ -1720,7 +1720,7 @@ export const GESTE = {
       return { statut: "FAIL", lu, grund: `la boite « ${boite.boite.titel} » a ete validee avec son motif et, apres rechargement, le sejour porte toujours un terme au ${neueZeile.bis} : la reouverture n a rien ecrit` };
     }
     if (!umschlag.ok) {
-      return { statut: "FAIL", lu, grund: "le terme est bien efface, mais la ligne n a jamais retrouve « ↩ auszieht heute » a la place de « ↺ Auszug zurücknehmen » : l ecran ne dit pas l etat qu il vient d ecrire" };
+      return { statut: "FAIL", lu, grund: "le terme est bien efface, mais la ligne n a jamais retrouve « ↩ zieht heute aus » a la place de « ↺ Auszug zurücknehmen » : l ecran ne dit pas l etat qu il vient d ecrire" };
     }
     return { statut: "PASS", lu };
   },

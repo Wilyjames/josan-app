@@ -174,7 +174,7 @@ export const SEITEN = Object.freeze({
     s(null, null, "Unterkunft: wer ein Bett braucht, und was du entscheidest."),
     s("unterkunft.kopf", "Kopf", "Oben steht der nächste Schritt, zum Beispiel „Bedarf entscheiden“."),
     s("unterkunft.bereiche", "Bereiche", "Die Bereiche: Entscheidung, Bestand, Baustellen und Verträge."),
-    s("unterkunft.neue-anfragen", "Neue Anfragen", "Neue Anfragen von Mitarbeitern, mit der Zahl."),
+    s("unterkunft.neue-anfragen", "Noch ohne Unterkunft", "Wer eingeplant ist und noch kein Bett hat, mit der Zahl."),
     s("unterkunft.seg-entscheidung", "Entscheidung oder Bedarf", "Hier wechselst du zwischen Entscheidung und Bedarf."),
     s("unterkunft-entscheidung.filter.alle", "Filter", "Die Filter ordnen die Fälle nach Prüfbedarf."),
     s("unterkunft-entscheidung.fall", "Ein Fall", "Ein Fall: Person, Baustelle, nächste Aktion. „Fakten und Entscheidung“ öffnet ihn."),

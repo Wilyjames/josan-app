@@ -65,7 +65,7 @@ export async function kannNicht({ e, dd, name, me, setMsgs, toast }, vorgabe = "
     toast(tt("Absage NICHT gespeichert — bitte erneut senden"), "err");
     return kannNicht({ e, dd, name, me, setMsgs, toast }, a.text || "");
   }
-  const ok = await maMeldungSenden(notificationsRepository, "absage", { msgId: m.id, text: m.text });
+  const ok = await maMeldungSenden(notificationsRepository, "absage", { msgId: m.id, text: m.text, von: name });
   if (wartetInSchlange("state:msgs")) return toast(tt(ABSAGE_WARTET), "warn");   // MA-TELEFON 23.12 : « Absage gemeldet — plant um » alors que rien n'était parti
   ok ? toast(tt("Absage gemeldet — die Einsatzleitung plant um"))
     : toast(tt("Absage im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
@@ -89,7 +89,7 @@ export function standortSenden({ name, me, setMsgs, toast }) {
       // PR-ma-c-04 : pas de cloche pour un message refusé (verdict de setMsgs : false = « NICHT gespeichert »).
       let urteil; try { urteil = await setMsgs((p) => [...(p || []), m]); } catch { urteil = false; }
       if (urteil === false) return toast(tt("Standort NICHT gespeichert — bitte erneut senden oder 112 anrufen"), "err");
-      const ok = await maMeldungSenden(notificationsRepository, "notfall", { msgId: m.id, text: m.text });
+      const ok = await maMeldungSenden(notificationsRepository, "notfall", { msgId: m.id, text: m.text, von: name });
       if (wartetInSchlange("state:msgs")) return toast(tt(STANDORT_WARTET), "err");   // MA-TELEFON 23.12 : jamais « gesendet » quand personne ne l'a reçu
       ok ? toast(tt("Standort an die Einsatzleitung gesendet"))
         : toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");

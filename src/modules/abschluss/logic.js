@@ -115,6 +115,11 @@ const anzahl = (n) => Math.max(0, +n || 0);
 /** Les points qui doivent être en ordre avant de fermer. Chacun est une
  *  question simple à laquelle on répond oui ou non — pas un score. */
 export const NICHT_BESTAETIGT_HINWEIS = "Nicht bestätigte Stunden werden nicht bezahlt, solange der Mitarbeiter sie nicht bestätigt hat — sie fehlen im Lohn dieses Monats.";
+/** Les Schichten que ce point compte (A6, 23.12 : la même liste est nommée par `offen.js`, pour le Prüfassistent). */
+export const nichtBestaetigt = (zaehlende, statusMap) => zaehlende.filter((e) => {
+  if (e.zusagePflicht === false) return false; const st = statusMap.get ? statusMap.get(e.id) : null;   // P058-1 : un Ausfall bezahlt n’a pas à être confirmé (comme lib/woche.js)
+  return !st || (st.st || st) !== "bestaetigt";
+});
 export function abschlussPruefung({
   einsaetze = [], statusMap = null, lnState = {}, offeneBelege = 0,
   offeneVorschlaege = 0, offeneIstZeiten = 0, monat = null,
@@ -187,10 +192,7 @@ export function abschlussPruefung({
   // Confirmations : une heure non confirmée est une heure qu'on paie sans
   // que personne n'ait dit qu'elle a été faite.
   const unbestaetigt = statusMap
-    ? zaehlende.filter((e) => {
-      if (e.zusagePflicht === false) return false; const st = statusMap.get ? statusMap.get(e.id) : null;   // P058-1 : un Ausfall bezahlt n’a pas à être confirmé (comme lib/woche.js)
-      return !st || (st.st || st) !== "bestaetigt";
-    }).length
+    ? nichtBestaetigt(zaehlende, statusMap).length
     : 0;
 
   // LN manquants : les chantiers du mois sans justificatif accepté.

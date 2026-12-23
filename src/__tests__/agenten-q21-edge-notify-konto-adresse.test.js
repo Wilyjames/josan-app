@@ -219,11 +219,11 @@ describe("Q21 KETTE — « Recht geändert » traverse maintenant les deux côt�
   it("le corps envoyé par le miroir porte bien `an` — le champ que la porte lit", () => {
     const repo = readFileSync(
       new URL("../modules/notifications/repository.js", import.meta.url), "utf8");
-    expect(repo).toMatch(/supabase\.functions\.invoke\("notify"/);
+    expect(repo).toMatch(/\(await sb\(\)\)\.functions\.invoke\("notify", \{ body \}\)/);   // A5 (23.12) : les cloches partent en lot, chaque corps reste celui de notifyForm.js
     // Lot 522 (08.10.2026) : le corps se bâtit dans notifyForm.js, une fois,
     // avec la forme que la porte exige ; le miroir l envoie tel quel.
     expect(repo).toMatch(/const koerper = notifyKoerper\(n\)/);
-    expect(repo).toMatch(/invoke\("notify", \{ body: koerper \}\)/);
+    expect(repo).toMatch(/return notifyRufen\(koerper, /);
     const form = readFileSync(
       new URL("../modules/notifications/notifyForm.js", import.meta.url), "utf8");
     expect(form).toMatch(/an: clean\(x\.an\)/);

@@ -17,3 +17,5 @@
 @media (min-width:1024px){.maapp.maapp .mx-sc-f{flex-wrap:wrap}.maapp.maapp .mx-sc-f .mx-sc-tp{white-space:normal;flex:0 1 auto}}
 /* « Uhrzeit wählen » entier dans le champ étroit de la Zeiterfassung */
 .maapp.maapp .ze-zeit>.zeit-feld.leer .zeit-anzeige{white-space:normal;line-height:1.2;overflow:visible}
+/* CSS-TELEFON 23.12 (scène pleine) : une longue Baustelle prend deux lignes au téléphone au lieu de « Musterstadt Gb… » ; la grille du 16.11 empêche l'écrasement */
+@media (max-width:599px){.maapp.maapp .mx-srow:not(.st) .mx-tx b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow-wrap:break-word}}
