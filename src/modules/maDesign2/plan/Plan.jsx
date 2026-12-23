@@ -31,7 +31,7 @@ import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.
 import { ablehnGrund } from "../stunden/gemeldet.js"; import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, schichtZuEnde, nachtLaeuft, laeuftWort, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
-import { Emo } from "../Emo.jsx"; import { tagesStand, absageOffen, anwesenMerken } from "../../maHeute/tagesStand.js"; import { useSonstigeAntraege } from "../../antraege/hooks.js"; import { checkinRef } from "../../antraege/logic.js"; import { offeneAndereWochen } from "./andereWochen.js";   // MA-1 23.12
+import { Emo } from "../Emo.jsx"; import { tagesStand, absageOffen, anwesenMerken } from "../../maHeute/tagesStand.js"; import { useSonstigeAntraege } from "../../antraege/hooks.js"; import { checkinRef } from "../../antraege/logic.js"; import { offeneAndereWochen } from "./andereWochen.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx";   // MA-1 23.12
 import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
 
 /** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */
@@ -408,7 +408,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
         {" "}
         <span className={"mx-sc-s" + (storno ? " x" : "")}>{e.baustelle}</span>{bst.zeile ? <span className="mx-q-ws-leer" data-anker="ma-plan.entzogen-karte">{bst.zeile}</span> : null}
         {" "}
-        {absage ? <span className="mx-sc-ch" data-anker="ma-plan.absage-offen">{tt("Absage gemeldet")} {statusUhr(absage.ts)} · {tt("die Einsatzleitung plant um")}</span> : null}
+        {absage ? <span className="mx-sc-ch" data-anker="ma-plan.absage-offen"><WartetAufNetz schluessel="state:msgs" id={absage.id} klasse="">{tt("Absage gemeldet")} {statusUhr(absage.ts)} · {tt("die Einsatzleitung plant um")}</WartetAufNetz></span> : null}
         {storno && nein ? (
           <span className="mx-sc-ch mx-q-leise">{tt("Du hast abgelehnt. Die Einsatzleitung plant um.")}</span>
         ) : storno ? (
@@ -760,10 +760,10 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
           </details>
         )}
         {binSakra && heute && k.sakraTeil}
-        {absage ? <div className="mx-sd-note" role="status" data-anker="ma-plan.absage-blatt">{INFO}<span>{tt("Absage gemeldet")} {statusUhr(absage.ts)} · {tt("die Einsatzleitung plant um")}</span></div> : null}
+        {absage ? <div className="mx-sd-note" role="status" data-anker="ma-plan.absage-blatt">{INFO}<span><WartetAufNetz schluessel="state:msgs" id={absage.id} klasse="">{tt("Absage gemeldet")} {statusUhr(absage.ts)} · {tt("die Einsatzleitung plant um")}</WartetAufNetz></span></div> : null}
         <div className="mx-sd-links mx-q-links">
           {geplant && !weg && <button disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { setProb({ baustelle: e.baustelle, tag: d, date: dd }); setPtxt(""); }}>{FAHNE}<span>{tt("Problem auf dieser Baustelle melden")}</span></button>}
-          {geplant && !weg && <button className="ma-kann-nicht" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}<span>{tt("Kann nicht — Einsatzleitung informieren").replace(" —", "\u00a0—")}</span></button>}
+          {geplant && !weg && !schichtZuEnde(e, week) && <button className="ma-kann-nicht" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => kannNicht({ e, dd, name, me, setMsgs, toast })}>{KREUZ}<span>{tt("Kann nicht — Einsatzleitung informieren").replace(" —", "\u00a0—")}</span></button>}
           <button onClick={onNotfall}>{TEL}{tt("Notfall")}</button>
         </div>
       </div>

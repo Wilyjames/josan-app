@@ -10,7 +10,8 @@ export const MA1_HEUTE_ZEILEN = Object.freeze([
   "        {tp && tp.text ? <span><Ic n=\"pin\" />{tt(\"Treffpunkt\")}: {treffpunktOhneWort(tp.text)}</span> : null}",
   "        {ph.phase !== \"nach\" || schicht.vortag ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} jetzt={jetzt} anwesen={anwesen} /> : null}",
   "  const daten = q ? q.data : null; useEffect(() => { anwesenMerken(meId, q && q.anwesen); }, [meId, q]);",
-  "    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} anwesen={q.anwesen} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen && zurUnterschrift.liste.length ? zuListe.length : null /* MA-1 : aucun document → on ne dit pas « Alles unterschrieben » */} zuWartet={zuWartetN}"
+  "    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} anwesen={q.anwesen} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen && zurUnterschrift.liste.length ? zuListe.length : null /* MA-1 : aucun document → on ne dit pas « Alles unterschrieben » */} zuWartet={zuWartetN}",
+  "  const n = tage.reduce((s, t) => s + t.schichten.filter((x) => x.zaehlt !== false).length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable",
 ]);
 export const SRV1_TEAM_ZEILEN = Object.freeze([
   "  const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length });   // B.ma2 t-1 ; SRV1 (23.12) : un fil sans message n'existe pas encore au serveur (403) et n'a ni Status, ni Umfrage, ni Termin : rien n'est demandé",
@@ -59,5 +60,9 @@ export const MA1_HEUTE_PAARE = Object.freeze([
   [
     "  // MA-1 (23.12) : « Vor Ort » ou « Feierabend » dit au Plan vaut ici aussi — Heute ne redemande pas « Ich bin vor Ort ».\n  const st = tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || \"\", maId: (me && me.id) || \"\" }) });\n  if (st && st.st !== \"unterwegs\") return <span className=\"mx-btn here\" data-anker=\"heute.checkin.plan\" role=\"status\"><Ic n=\"check\" />{tt(st.st === \"feierabend\" ? \"Feierabend\" : \"Vor Ort seit\")} {uhr(st.ts)}</span>;\n",
     ""
+  ],
+  [
+    "  const n = tage.reduce((s, t) => s + t.schichten.filter((x) => x.zaehlt !== false).length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable\n",
+    "  const n = tage.reduce((s, t) => s + t.schichten.length, 0); const ohneId = tage.some((t) => t && t.ohneId === true);   // R-MA1 (ma:sicht_nur_ich_1219) : semaine non attribuable\n"
   ]
 ]);

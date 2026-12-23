@@ -80,14 +80,14 @@ describe("③ les hôtes contre h90", () => {
     // MA-TELEFON (23.12.2026) : sans réseau, « gespeichert » et « gesendet » deviennent « Noch nicht gesendet » (wortOderWartet)
     "src/modules/ma-profil/ProfilMaquette.jsx": [['import { wortOderWartet } from "../../lib/ehrlicheRueckmeldung.js"; ', "", 1],
       ['toast(tt(wortOderWartet("Profilfoto gespeichert", "foto:" + me.id)));', 'toast(tt("Profilfoto gespeichert"));', 2],
-      ['toast(tt(wortOderWartet("✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich", FUHRPARK_KEY)));', 'toast("✓ " + tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));', 1]],
-    "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1]],
-    "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2]],
-    // c4/ma-nachweise-1223 : un Nachweis est une photo ou un PDF (contrôle au choix du fichier et à « Datei nachreichen »).
-    "src/modules/ma-profil/ProfilMaquette.jsx": [["import { dokumentAbgelaufen, nachweisDateiErlaubt, NACHWEIS_DATEI_TEXT, nachweisPruefung,", "import { nachweisPruefung,", 1],
+      ['toast(tt(wortOderWartet("✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich", FUHRPARK_KEY)));', 'toast("✓ " + tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));', 1],
+      // c4/ma-nachweise-1223 : un Nachweis est une photo ou un PDF
+      ["import { dokumentAbgelaufen, nachweisDateiErlaubt, NACHWEIS_DATEI_TEXT, nachweisPruefung,", "import { nachweisPruefung,", 1],
       ['tt(dokumentAbgelaufen(d.ablauf) ? "abgelaufen am" : "gültig bis")', 'tt("gültig bis")', 1],
       [' if (!nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn");', "", 1],
       ['const f = e.target.files?.[0] || null; e.target.value = ""; if (f && !nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn"); setQf(f); }}', 'setQf(e.target.files?.[0] || null); e.target.value = ""; }}', 1]],
+    "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1]],
+    "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2]],
   };
   const ohneFremd = (p) => {
     let t = ohneReiterEmoji(vorParcours(p, readFileSync(join(WURZEL, p), "utf8")), p);
