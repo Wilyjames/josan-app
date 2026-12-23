@@ -30,7 +30,7 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 22 | Papierkorb : « Lädt … » à côté d'une erreur | Vu | L'erreur seule | Lu dans le code | FAIT |
 | 23 | Recherche : même titre trompeur que la ligne 16 | Lu dans le code | Même phrase que l'écran | Lu dans le code | FAIT |
 | 24 | Cloche et dossier parlaient de « 1 Nachweise » | Vus | Singulier | Vu | FAIT |
-| 25 | **Motif privé rendu à qui n'a pas le droit de le lire** : liste des demandes, et Verlauf. Einsatzleiter, Lohn, Verwaltung et LN-Manager, chacun pour certains types | Rouge avant, PGlite, 15 profils | Migrations 20261223520000 et 20261223520100, écran et cloche. Branche à part `c4/fix-urlaubsgrund-1223` | Tests verts ; vu, `lot2-*` | FAIT, à poser |
+| 25 | **Motif privé rendu à qui n'a pas le droit de le lire** : liste des demandes, et Verlauf. Einsatzleiter, Lohn, Verwaltung et LN-Manager, chacun pour certains types | Rouge avant, PGlite, 15 profils | Migrations 20261223520000, 20261223520100 et 20261223520200, écran et cloche. Branche à part `c4/fix-urlaubsgrund-1223` | Tests verts ; vu, `lot2-*` | FAIT, à poser |
 | 26 | La cloche « Neu: Sonstiger Antrag » portait le texte privé entier | Lu dans le code (fonction neuve : le test ne peut pas passer avant) | Le motif seulement pour qui peut le lire | Test vert | FAIT |
 | 27 | Congé raccourci ou rouvert : la Freigabe de l'Einsatzleitung n'était plus redemandée ; la personne lisait « Urlaub storniert » | Rouge avant | Freigabe redemandée ; « Urlaub verkürzt » | Test vert | FAIT |
 | 28 | Relance d'AU envoyée à la mauvaise personne quand deux portent le même nom | Rouge avant | Par la fiche ; si on ne sait pas qui, rien ne part | Test vert | FAIT |
