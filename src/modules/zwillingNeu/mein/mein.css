@@ -112,6 +112,8 @@
 .zn-rolle .zn-hinweis:not(.zn-antwort){padding:.875rem 1rem;border:0;font-size:var(--fs-md);text-align:center}
 .zn-rolle .zn-platz{opacity:1}.zn-rolle .zn-platz::before{content:"";position:absolute;inset:1.125rem 9rem 1.125rem 1.125rem;border-radius:.5rem;background:var(--zn-kasten)}
 .zn-rolle>.zn-knopf{width:calc(100% - 2rem);margin:.625rem 1rem .75rem}
+/* nach Dringlichkeit gewählt : Zahlen, Suche und Titel stehen auf derselben Linie wie die Zeilen */
+.zn-rolle>.zn-lage{margin:.875rem 1rem .75rem}.zn-rolle>.zn-suche{margin:0 1rem}.zn-rolle .zn-gruppe-zeit{gap:.125rem}.zn-rolle .zn-gruppe-zeit h4{margin:.875rem 1rem 0}
 /* was darunter liegt : ein Bild, der Name, sein Stand ; das Wartende in Gold */
 .zn-symbol{display:grid;place-items:center;flex:none;width:2rem;height:2rem;border-radius:.5625rem;background:var(--zn-goldhell);color:var(--zn-gold)}
 .zn-fach{border-radius:.875rem;box-shadow:var(--zn-schatten);overflow:hidden}
