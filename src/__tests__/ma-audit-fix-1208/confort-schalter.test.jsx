@@ -50,7 +50,7 @@ function submitWelt(p = {}) {
     anhangOderOhneNetz: vi.fn(async (id, f, o) => ({ gespeichert: true, ...(o && o.einmal ? { id: "f-alt" } : {}) })), saveFile: vi.fn(async (id, f, o) => (o && o.einmal ? "f-alt" : id)),
     antragMitMaId: (a) => a, setAntraege: vi.fn(), setModal: vi.fn(), abwesenheitTor: { erfassen: vi.fn(async () => ({ ok: true })) },
     vorschussHeuteSchonText: () => "", teamServer: {}, EINGANG_ART: {}, logEreignis: vi.fn(async () => {}), luAn: () => false, LU_SCHALTER: {},
-    antragGlockenEmpfaenger: () => [], antragGlockeAuch: () => [], antragGlockenId: (a, b) => a + b, KRANK_AU_OHNE_NETZ_GLOCKE: "", KRANK_AU_OHNE_NETZ_TEXT: "",
+    antragGlockenEmpfaenger: () => [], antragGlockenMotiv: () => "", antragGlockeAuch: () => [], antragGlockenId: (a, b) => a + b, KRANK_AU_OHNE_NETZ_GLOCKE: "", KRANK_AU_OHNE_NETZ_TEXT: "",
     notificationsRepository: { sendeAlle: vi.fn(async () => {}) }, wartetInSchlange: () => false, WARTET_TEXT: "",
     ...Fix, maAuditFix1208An: Fix.auditFix1208An, ...p,   // M3 train-1208d : import MA renommé dans App.jsx
   };
