@@ -434,7 +434,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   }, [schirm, checklistenGruppe, weeks, aktenRegister, projekte, matQuelle]);
   const checklisteNachgefuehrt = useRef(""); const automatik = useAutomatikDarf();   // 23.12 · C4-ABNAHME-3 : réglages pas lus = rien ne s'écrit seul (lib/automatikTor.js)
   useEffect(() => {
-    if (!automatik || nachfuehrenAufKommandoAn()) return; if (!checklisteNachfuehrBereit({ darf: kannEntwurfLegen, live: checklisteLive, kette: checklistenKette, matQuelle, aktenRegister })) return; // R34 + R35 : sans Verbrauch NI registre des Akten lus, pas de suivi (sinon une version sans IST, ou sans Akte puis avec)
+    if (nachfuehrenAufKommandoAn()) return; if (!checklisteNachfuehrBereit({ darf: kannEntwurfLegen, live: checklisteLive, kette: checklistenKette, matQuelle, aktenRegister })) return; if (!automatik) return; // R34 + R35 : sans Verbrauch NI registre des Akten lus, pas de suivi (sinon une version sans IST, ou sans Akte puis avec)
     const letzte = checklistenKette[checklistenKette.length - 1];
     const u = nachfuehrEntscheid({ letzte, entwurf: checklisteLive, planStaende: planStaendeDerGruppe(weeks, checklistenGruppe) });
     if (u.art !== NACHFUEHRUNG.NACHZIEHEN) return;

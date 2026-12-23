@@ -144,7 +144,7 @@ export default function KontrolleVorbereiten({
     if (nachgefuehrt.current === zeichen) nachgefuehrt.current = "";
   };
   const automatik = useAutomatikDarf(); useEffect(() => {
-    if (!automatik || nachfuehrenAufKommandoAn()) return; if (!darfVorbereiten || !onVorbereiten || !freigabeGelesen || !entwurf || vorbereitung.refus) return;   // 17.11 · dokument:nachfuehren_auf_kommando : AN, plus de suivi seul — le bouton de la personne
+    if (nachfuehrenAufKommandoAn()) return; if (!darfVorbereiten || !onVorbereiten || !freigabeGelesen || !entwurf || vorbereitung.refus) return; if (!automatik) return;   // 17.11 · dokument:nachfuehren_auf_kommando : AN, plus de suivi seul — le bouton de la personne
     if (!aktuellesDokument || !schonDa.some((d) => d && d.id === aktuellesDokument.id)) return;
     const u = nachfuehrEntscheid({
       letzte: aktuellesDokument, entwurf: erfassungUebernehmen(entwurf, aktuellesDokument) /* R34 : la saisie suit, sans version de plus */, planStaende: planStaendeDesKastens(week, bi), ohneFelder: ["vorbereitet_von"],

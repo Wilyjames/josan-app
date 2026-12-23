@@ -26,6 +26,7 @@ vi.mock("react", async (orig) => {
   const echt = await orig();
   return {
     ...echt,
+    useSyncExternalStore: (_, lesen) => lesen(),   // 23.12 : la porte des automates (lib/automatikTor.js)
     useState: (anfang) => {
       const i = K.i++;
       if (!(i in K.zustaende)) K.zustaende[i] = typeof anfang === "function" ? anfang() : anfang;

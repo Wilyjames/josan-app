@@ -84,8 +84,8 @@ export const AUTOMATIK_KOMPLEMENTE = Object.freeze({
       "  useEffec"
     ],
     [
-      "    if(!automatik||nurLesen",
-      "    if(nurLesen"
+      "if(!automatik)return;",
+      ""
     ],
     [
       "nurLesen,automatik]);",
@@ -206,7 +206,7 @@ export const AUTOMATIK_KOMPLEMENTE = Object.freeze({
       ""
     ],
     [
-      "!automatik || ",
+      "if (!automatik) return; ",
       ""
     ],
     [
@@ -224,7 +224,7 @@ export const AUTOMATIK_KOMPLEMENTE = Object.freeze({
       ""
     ],
     [
-      "!automatik || ",
+      "if (!automatik) return; ",
       ""
     ],
     [

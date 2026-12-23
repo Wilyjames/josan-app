@@ -7629,7 +7629,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // Einsatzleitung notifiée (idempotent). Lecture seule exclue. T10 24.10 :
   // `best.statusMap` HORS dépendances — Map neuf à chaque refetch, dont le sien.
   const automatik=useAutomatikDarf();useEffect(()=>{
-    if(!automatik||nurLesen||!week||!week.tag||best.laedt)return;
+    if(nurLesen||!week||!week.tag||best.laedt)return;if(!automatik)return;
     const maId=(name)=>maByName(data.stammdaten,name)?.id;
     const istAbwesend=(name,id,isoTag)=>{
       if(!isoTag)return null;
