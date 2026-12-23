@@ -154,7 +154,7 @@ Essais sur 5aeb4a3c425, `planspielFassung` et `planspiel1215`, UTC et Berlin : 6
 Ce n'est pas une différence de droits. Le cas « Für 6 Baustellen-Wochen fehlt die Rechnung » naît dans la base pendant l'épreuve, et la direction y est lue en premier. Relue en dernier, la direction a 15 cas, comme les autres. `kopfzahlen-live.mjs --gleich 1` doit relire la direction à la fin et comparer à cette lecture. Je n'ai pas lancé ce banc moi-même : vu avec `alles-lesen-app.mjs --profile lohn,einsatzleiter,chefin`.
 
 ## Reste ouvert
-- **Responsable d'un cas** : quand le Fuhrpark est absent, la direction, Material et Fuhrpark lisent « Material » (sa Vertretung) ; les dix autres lisent « Fuhrpark ». Le serveur leur cache l'absence (`dran.js`). À ouvrir avec les jours d'absence.
+- **Responsable d'un cas** : pour les deux cas de véhicule, la direction, Material et Fuhrpark lisent « Material » ; les onze autres lisent « Fuhrpark ». Cause lue dans `dran.js`, pas prouvée : le serveur leur cache l'absence du jour, donc la Vertretung. À ouvrir avec les jours d'absence.
 - **Personalkosten** : les 13 profils ne voient aucune somme, donc « moins de trois personnes : caché » est tenu. Pas fait : montrer la somme à partir de trois personnes, et le texte « Personalkosten: nicht einzeln gezeigt » (la page dit « Kosten unvollständig »). Il faut une porte serveur : la photo `state:lohnkosten` ne compte pas les personnes.
 - **Décidé ouvert, pas fait** : heures du contrat, jours de congé et d'absence, points de la Notation (sans commentaires).
 - **Liste de C2-ANSCHLUSS-MITTEL** : ses lecteurs sont refusés dans le navigateur, avant toute demande ; `liestAlles` doit y arriver.
