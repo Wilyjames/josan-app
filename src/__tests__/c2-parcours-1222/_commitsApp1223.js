@@ -71,7 +71,6 @@ export const COMMITS_APP_1223 = Object.freeze([
   "440648f453c995d3c7dc1f2ceef52312b83bf3e5",   // Lage neuve sur la liste commune, bande et bouton J au même chiffre (clé josan:zwilling_eins_1223, éteinte)
   "5471929df07358f6fa468646edec07a87e4db3ff",   // Zwilling-Steuerung refaite : ce qu'il a le droit de faire seul, l'effet sur la semaine avant d'enregistrer, l'
   "0cc52854c69407f4f1baa5bbf5487af3a6487366",   // feat(v2): vier Wege verlängert (Konzept 4.2), concept:v2_parcours_1222 AUS (volle Garden laufen noch)
-  "305a18bc77a4e0945c2baa2e325104108949d6d9",   // Lage : la situation en une phrase, une cause = une ligne, rangée par urgence, chaque nombre ouvre sa liste (IN
   "d750272663e95a538ad19c50db409d8ad4d9b793",   // Papier: Plan als PDF nennt auf jeder Seite die Baustelle und zerschneidet keinen Tag; eine Tabelle sagt auf de
   "79637f60b28294749cb62bbfa21ff6f6d10c3b92",   // fix(deux postes): la relecture après un refus est entière, la porte connaissait déjà la dernière version
   "fb5c3124a89980a0e4d177b58413200bc1893ac7",   // feat(deux postes): déjà changé par quelqu'un d'autre, l'écran se relit seul (clé fix:ueberholt_neu_lesen_1223,
@@ -102,6 +101,13 @@ export const COMMITS_APP_1223 = Object.freeze([
   "a99802c6f462f9623780405583a9c4c674b4bcb3",   // Z5 : « Neue Fahrt » du bureau (reprise de aa73685ded6) réunie avec la branche ; les passagers d'une Fahrt saisie à la main apprennent aussi
   "f69f1683e7c04a097957cd9aa3973748edfbafbe",   // Z5 : Wochenplan : la case lit « Kann nicht », la question « Bestätigte Schicht ändern? » aussi
   "ce928b453d589d339c71d1686eccf3b4804b915a",   // Z5 : Wochenplan : la carte de la semaine dit aussi « kann nicht »
+  // Wochenplan : une saisie refusée revient à la valeur enregistrée, le choix entre deux saisies reste ouvert (réunis dans c4/h98-konto-1223)
+  "652b7bbffea3fbbfcd01198f03c0639a042b2521",   // Wochenplan : une saisie refusée (droit, mois clos, Plansperre) revient à la valeur enregistrée et ne repart pl
+  "3359b8861fd13a90b8d8fd99f57cd9f236e39a24",   // Wochenplan : la case remise à l'enregistré est nommée dans un message à part, après la raison
+  "b4cd6bd9b987758756439ecbdf7020bd6588edbd",   // Wochenplan : « Meine behalten / Die andere behalten » reste ouvert jusqu'à la réponse ; page rechargée, le ban
+  "17f82082d70eec92ad5a557636cbfac6f162b48a",   // Wochenplan : mêmes corrections, les lignes d'App.jsx que d'autres bancs citent restent mot pour mot
+  "2cccd3ca6e74a7e3615d1e1a7ce9d3b2fb35d200",   // Wochenplan : l'écriture d'une autre semaine ne ferme pas non plus la question « Meine behalten »
+  "9ef50f12b7a04765a0287ccb90d7f451aee73e95",   // Wochenplan : les imports du lot sur une ligne que d'autres bancs ne citent pas
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
