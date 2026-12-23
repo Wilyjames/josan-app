@@ -133,4 +133,13 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "b41e29191f72cd4a516dd3c9277b312d0f4ba04c",   // Réunion : app-a1-wochenplan @ 3c14b340e21
   "0889cb951f4030b9c2ac8ce8849c2155006d90cd",   // Réunion : a5-mitteilungen @ 01c36446730
   "8f82d759e4cb34d7904a237a6220f65824fee10c",   // Z5 : c4/app-gesamt-1223 @ f5824bffbae dans krank-morgen (« Dein Stand » : l'absence confirmée et la Krankmeldung en attente)
+  "5a3621e192b420b169c0018f6ab970312099744a",   // LOTS-RESTES : Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour
+  "b6d531eedb3653b2a0034d8ad37233112645a2fd",   // LOTS-RESTES : Carte de la Baustelle : une facture du Rechnungsausgang pas encore posée ici se dit ; lecteur d
+  "5a9e0df4d6de387e6be563e8a02886bfd30aa987",   // LOTS-RESTES : Carte de la Baustelle : sous l'en-tête du Kasten, le nom et la fermeture restent en haut
+  "2325d6d21fd3dd3645721deb42ac3f8d7e96d09f",   // LOTS-RESTES : Baustelle : une carte en tête du Kasten, où elle en est, ce qui manque et qui le fait (baustell
+  "7a74104f33d993fe487ff1bed9b1376e91d878bb",   // LOTS-RESTES : Réunion : c4/next-tout-1223, base réparée et ordre du Chef de 23:05
+  "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // LOTS-RESTES : Réunion : « Kann nicht » dans le Wochenplan, le Fahrer absent, les Fahrten saisies à la main (Z
+  "6690c0f5be756e76f419a0b939532eb69f7f34fd",   // LOTS-RESTES : Réunion : la carte de la Baustelle (A1, baustelle:karte_1223, éteinte)
+  "492d3c4ee39e2f875a549a79ba676aa8e7529c7c",   // LOTS-RESTES : Réunion : une panne ouverte redevient un cas (MA-TELEFON)
+  "d0121adca68c35622c0eee3a1576c66952392561",   // LOTS-RESTES : Réunion avec c4/app-gesamt-1223 (h98) : paires gardées des deux côtés, registres refaits
 ]);
