@@ -33,8 +33,9 @@ describe("18-K1 · le champ de l'année du compte dit son nom (clé AN)", () => 
   it("AN : à côté du champ, la date de déchéance qui découle de l'année saisie", () => {
     expect(an).toMatch(/uebertragVerfaelltAm\(entwurf\.jahr/);
   });
+  // A3 23.12 (R12) : le même champ ; changer l'année montre aussitôt les valeurs de cette année (kontoJahrFormular.js)
   it("AUS : la cellule d'aujourd'hui, à l'identique", () => {
-    expect(zeile).toContain(' : <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} />{luAn(LU_SCHALTER.JAHRESWECHSEL) && <>');   // P1 P37 : le champ « Hinweis » ne s'ajoute que clé urlaub:jahreswechsel_18h AN
+    expect(zeile).toContain(' : <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf(kontoJahrWaehlen(entwurf, vw.urlaubKonto[m.id], e.target.value, kontoOpts(m.id)))} />{luAn(LU_SCHALTER.JAHRESWECHSEL) && <>');   // P1 P37 : le champ « Hinweis » ne s'ajoute que clé urlaub:jahreswechsel_18h AN
   });
 });
 
