@@ -31,18 +31,18 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 23 | Recherche : même titre trompeur que la ligne 16 | Lu dans le code | Même phrase que l'écran | Lu dans le code | FAIT |
 | 24 | Cloche et dossier parlaient de « 1 Nachweise » | Vus | Singulier | Vu | FAIT |
 | 25 | **Motif privé lisible par qui n'en a pas le droit** : Änderung d'un congé, motif d'un refus, texte d'une Krankmeldung refusée. En production aujourd'hui | Rouge avant, test PGlite ⓪ | Migration 20261223520000 : le serveur ne donne plus ces champs. L'écran non plus | Vu, `lot2-*` : le motif n'est dans aucune réponse réseau d'Einsatzleiter et QM, il est chez Verwaltung | FAIT, à poser |
-| 26 | La cloche « Neu: Sonstiger Antrag » portait le texte privé entier | Rouge avant | Le motif seulement pour qui peut le lire | Test vert | FAIT |
+| 26 | La cloche « Neu: Sonstiger Antrag » portait le texte privé entier | Lu dans le code (fonction neuve : le test ne peut pas passer avant) | Le motif seulement pour qui peut le lire | Test vert | FAIT |
 | 27 | Congé raccourci ou rouvert : la Freigabe de l'Einsatzleitung n'était plus redemandée ; la personne lisait « Urlaub storniert » | Rouge avant | Freigabe redemandée ; « Urlaub verkürzt » | Test vert | FAIT |
 | 28 | Relance d'AU envoyée à la mauvaise personne quand deux portent le même nom | Rouge avant | Par la fiche ; si on ne sait pas qui, rien ne part | Test vert | FAIT |
-| 29 | Un fichier absent bloquait la décision d'un Tausch ou d'un Vorschuss | Lu dans le code | La décision passe | Test vert | FAIT |
+| 29 | Un fichier absent bloquait la décision d'un Tausch ou d'un Vorschuss | Lu dans le code | La décision passe | Lu dans le code | FAIT |
 | 30 | Demande de changement d'un congé accordé : aucun bureau n'est prévenu | Lu dans le code | Cloche derrière `abwesenheit:aenderung_glocke_1223`, AUS | Test vert | FAIT, clé éteinte |
 | 31 | Comptes : un état non lu passait pour « Eingeladen », et l'invitation en masse visait des personnes déjà actives | Rouge avant | « Stand nicht gelesen », ces personnes ne sont plus visées | Test vert | FAIT |
-| 32 | Mot de passe remis à zéro sans réponse du serveur : l'écran disait « échec » alors qu'il a pu changer | Rouge avant | Le message dit que ce n'est pas sûr | Test vert | FAIT |
+| 32 | Mot de passe remis à zéro sans réponse du serveur : l'écran disait « échec » alors qu'il a pu changer | Lu dans le code (fonction neuve : le test ne peut pas passer avant) | Le message dit que ce n'est pas sûr | Test vert | FAIT |
 | 33 | Tausch proposé avec un collègue absent, sans le dire | Rouge avant | « Abwesend », sans la raison ; rien n'est bloqué | Test vert | FAIT |
 | 34 | Resturlaub : deux écrans, deux calculs | Rouge avant | Même calcul ; « — » si non lu ou deux personnes du même nom | Test vert | FAIT |
 | 35 | Réimporter le même Excel doublait les lignes | Rouge avant | Pas de doublon | Test vert | FAIT |
-| 36 | Personnes parties encore dans « nicht planbar », « läuft ab » et le livre Verwaltung | Rouge avant | Hors des listes | Test vert | FAIT |
-| 37 | BG-Anzeige enregistrée sans date choisie | Lu dans le code | La date se choisit | Test vert | FAIT |
+| 36 | Personnes parties encore dans « nicht planbar », « läuft ab » et le livre Verwaltung | Rouge avant | Hors des listes | Test vert ; le livre : lu dans le code | FAIT |
+| 37 | BG-Anzeige enregistrée sans date choisie | Lu dans le code | La date se choisit | Lu dans le code | FAIT |
 | 38 | Lecture ratée affichée comme une liste vide (5 endroits, et les droits par compte) | Lu dans le code | L'écran dit que la lecture a échoué | Lu dans le code | FAIT |
 | 39 | Stammdaten : une saisie refusée restait à l'écran comme enregistrée | Lu dans le code | Le champ revient à sa valeur | Tests adaptés, verts | FAIT |
 | 40 | Protocole des check-ins : le jour sans l'heure ; une correction se lisait « 23.12 → 23.12 » | Rouge avant | « 23.12.2026, 07:10 → 23.12.2026, 06:00 » | Test vert | FAIT |
