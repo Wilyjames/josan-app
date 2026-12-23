@@ -47,7 +47,7 @@ function alteKiste(K, l) {
   const stunden = summe(l.map((s) => (s.je == null ? null : rund(s.je * s.personen.length)))), kw = `KW ${Number(s0.kw.slice(-2))}`;
   const nurPruefen = je("eingereicht").length === l.length, ab = je("abgelehnt").length > 0;
   const wer = nurPruefen ? "LN-Management" : lnVerantwortlich(l.find((s) => s.ln.st !== "eingereicht") || s0);
-  const zu = (id, name, bereich) => geste(K, id, name, { view: "ln", montag: s0.montag, bereich });
+  const zu = (id, name, bereich) => geste(K, id, name, { view: "ln", montag: s0.montag, bereich, objekt: { art: "kasten", bi: s0.bi } });
   const gesten = nurEchte([je("fehlt").length ? zu("ln_anfordern", "Leistungsnachweis anfordern", "ln_anforderung") : null, ab ? zu("ln_nachfassen", "Korrektur nachfassen", "ln_anforderung") : null, je("eingereicht").length ? zu("ln_pruefen", "Leistungsnachweis prüfen", "ln") : null, je("abgeleitet").length ? zu("ln_unterschrift", "Unterschrift einholen", "ln_anforderung") : null]);
   const text = zahlen.map(([st, n]) => `${zahlWort(n, "Tag", "Tage")} ${st === "fehlt" && n > 1 ? "fehlen" : LN_TEXT[st]}`).join(", ");
   const sorten = gruppeSorten(K.q, l.map((s) => (s.je == null || !s.personen.length ? null : s.je)));

@@ -57,7 +57,7 @@ function Pas({ s, weg, onWeg, onZurueck, porten, vorher, laeuft, accord, onDatum
 }
 
 /** props : signature dans _vertrag.js ; `porten` et `eingebettet` : bancs et HandGesten. */
-export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simuliertAm = null, erwartetStunden = null, weg: gewaehlt = null, onNeuRechnen = null, onFertig = null, onZu = null, porten: gegeben = null, eingebettet = false, accordAn = villeFristenAn(), tor = null }) {
+export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simuliertAm = null, erwartetStunden = null, weg: gewaehlt = null, onNeuRechnen = null, onFertig = null, onZu = null, porten: gegeben = null, eingebettet = false, zuWort = "Abbrechen", jaWort = "", accordAn = villeFristenAn(), tor = null }) {
   const wegTitel = (gewaehlt && gewaehlt.titel) || "", wegGrund = (gewaehlt && gewaehlt.grund) || "";   // weg : { titel, grund } du chemin choisi, gardé au Verlauf
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
   const [liste, setListe] = useState(aktionen), [seit, setSeit] = useState(simuliertAm);
@@ -96,11 +96,11 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
   const fuss = da ? <Gesten>
     {!erg && plan.veraltet ? <Knopf art="haupt" onClick={() => (onNeuRechnen ? onNeuRechnen() : neuLesen())}>{onNeuRechnen ? "Neu rechnen" : "Mit dem Stand von jetzt prüfen"}</Knopf>
       : !erg && plan.basisFehlt && !gesehen ? <Knopf art="haupt" onClick={() => setGesehen(true)}>Liste geprüft</Knopf>
-        : !erg && (accordAn || nimmt || laeuft || weg.length) ? <Knopf art="haupt" gesperrt={jaZu} onClick={ja} data-hand-ja="">{laeuft ? "Läuft …" : accordAn && !nimmt ? "Ja, übernehmen" : `Ja, ${nimmt === 1 ? "diesen Schritt" : `diese ${nimmt} Schritte`} übernehmen`}</Knopf> : null}
+        : !erg && (accordAn || nimmt || laeuft || weg.length) ? <Knopf art="haupt" gesperrt={jaZu} onClick={ja} data-hand-ja="">{laeuft ? "Läuft …" : jaWort ? jaWort : accordAn && !nimmt ? "Ja, übernehmen" : `Ja, ${nimmt === 1 ? "diesen Schritt" : `diese ${nimmt} Schritte`} übernehmen`}</Knopf> : null}
     {!erg && neuSatz && onNeuRechnen ? <Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => onNeuRechnen()}>Probe neu rechnen</Knopf> : null}
     {erg && nochZurueck > 1 ? <Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => zurueck(null)}>Alles rückgängig</Knopf> : null}
     {erg && offen.length && erg.stand !== "zurueck" ? <Knopf gesperrt={laeuft ? "Läuft gerade" : ""} onClick={() => neuLesen(offen.map((s) => s.aktion))}>Offene Schritte neu prüfen</Knopf> : null}
-    {onZu ? <Knopf onClick={onZu}>{erg ? "Schließen" : "Abbrechen"}</Knopf> : null}
+    {onZu ? <Knopf onClick={onZu}>{erg ? "Schließen" : zuWort}</Knopf> : null}
   </Gesten> : null;
   return (
     <Blatt titel={titel} unter={seit && !erg ? `Probe von ${uhr(seit)}` : plan && !erg ? `Stand von ${uhr(plan.gelesenAm)}` : ""} onZu={onZu && !eingebettet ? onZu : undefined} eingebettet={eingebettet} fuss={fuss}>

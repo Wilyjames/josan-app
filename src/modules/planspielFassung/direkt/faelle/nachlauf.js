@@ -54,7 +54,7 @@ export function rechnung({ K, FW, H }) {
     folgen: [start('berichte', 'Der Haken „Rechnung“ fehlt an der Woche.', null, 'wartet'), start('finanzen', 'Das Ergebnis der Baustelle ist unvollständig, solange die Rechnung fehlt.', null, 'offen'), start('projektmanager', 'Die Bilanz des Projekts bleibt unvollständig.', null, 'betroffen'), start('chefin', 'Das Ergebnis der Baustelle ist nur vermutet.', null, 'betroffen')], optionen: [], ohneOption: { text: 'Kein Vorschlag', gruende: ['Rechnungen schreibt ein Mensch in Lexoffice. Der Zwilling meldet nur, was fehlt.'] }, gesten: [{ name: 'RE-Haken (Rechnungsfreigabe) des Tages setzen', ziel: '/?ort=%2Fln' }], ereignisse: H.gemeldet(f) }
 }
 
-// 17 · l'absence sans réponse : commencée d'abord, puis le plus d'heures. Le motif n'est jamais lu ni montré.
+// 17 · l'absence sans réponse : commencée d'abord, puis le plus d'heures. Ses heures : ce que les Schichten perdent sans elle (Rechenkern, comme ses Wege), sinon les siennes. Le motif n'est jamais lu ni montré.
 /** « 04.01.2027 bis 06.01.2027 » (domaenen/antraege.js) → { von, bis } ; « bis offen » : bis = null. */
 const zeitraum = (o) => { const d = String((o.fuenf && o.fuenf.geplant) || '').match(/\d\d\.\d\d\.\d{4}/g) || []; return { von: d[0] ? isoAusDe(d[0]) : null, bis: d[1] ? isoAusDe(d[1]) : null } }
 export function antrag({ K, FW, H }) {

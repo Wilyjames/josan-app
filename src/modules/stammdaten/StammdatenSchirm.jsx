@@ -64,7 +64,7 @@ import { standardRollen } from "../../lib/rechteKatalog.js";
 import { supabase } from "../../supabase.js";
 import { tempPasswort } from "../../lib/bugs947/zufall.js";
 import { usePasstPlatzhalter } from "../../lib/feldPassung.js";
-import { useVerwaltung } from "../verwaltung/hooks.js"; import { StammZwilling } from "../zwillingRegler/verhalten/PersonalZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
+import { useVerwaltung } from "../verwaltung/hooks.js"; import { StammLage } from "../verwaltung/components/PersonalLage.jsx"; import { StammZwilling } from "../zwillingRegler/verhalten/PersonalZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
 import { vertragsAnspruch } from "../../lib/vertrag.js";
 import { zahlUrteil, zahlWert } from "../../lib/eingabeUrteil.js";
 import { BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug, rechteGesten } from "../../legacy/App.jsx";   // T36 : déclarations restées dans App.jsx (exportées sur leur ligne) — import en cycle, lues seulement au rendu
@@ -186,7 +186,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       text:tt(dokumentRegelLabel(r)),
       details:[r==="auch_fehlend"
         ?tt("Streng: ohne hinterlegten Nachweis keine Planung. Sperrt sofort alle Mitarbeiter mit unvollständiger Akte.")
-        :tt("Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis sperrt."),
+        :tt("Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis mit eingeschalteter Sperre sperrt."),
         zeile].filter(Boolean).join(" · "),
       okLabel:tt("Regel ändern")}))return;
     try{
@@ -751,7 +751,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       meldeZugangEntzug(acc.id,acc.name||acc.email||"",verlaufAkteur()?.name||"","geloescht");
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
-  return(<div className="stamm-schirm" style={{display:"flex",flexDirection:"column"}}><StammKopf tt={tt} darf={{stamm:stammDarf,mitarbeiter:maDarf,email:emailDarf,funktionen:funktionenDarf,betriebsregeln:darfRegelnAendern,dokRegel:darfDokRegel,rechte:darfRechteRegeln}}/><StammZwilling sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis}/>{/* 19-M2 : Flex-Spalte, `ordnung` setzt Mitarbeiter nach oben und den Demo-Modus (19-K2) ans Ende */}
+  return(<div className="stamm-schirm" style={{display:"flex",flexDirection:"column"}}><StammKopf tt={tt} darf={{stamm:stammDarf,mitarbeiter:maDarf,email:emailDarf,funktionen:funktionenDarf,betriebsregeln:darfRegelnAendern,dokRegel:darfDokRegel,rechte:darfRechteRegeln}}/><StammLage sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis} kontaktLesbar={maDarf} drole={drole}/><StammZwilling sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis}/>{/* 19-M2 : Flex-Spalte, `ordnung` setzt Mitarbeiter nach oben und den Demo-Modus (19-K2) ans Ende */}
     {isAdmin&&<Sec n="🎭" t="DEMO-MODUS" ordnung={STAMM_ORDNUNG.demo} sub="Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung.">
       <div className="rowbtns">
         {demoOn
@@ -1035,7 +1035,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         darfSchreiben={darfRegelnAendern} toast={toast}/>
     </Sec><Sec n="📍" t="BAUSTELLEN-ADRESSEN" sprung="adressen" sub="Eine Adresse je Baustelle (Straße, PLZ, Ort, Land) für die ganze App — Unterkunft, Fahrgemeinschaft, Kraftstoff, LN, Material, Karte. Auch aus dem Modul Unterkunft erreichbar. Kraftstoff › Adressen schreibt dieselbe Quelle."><BaustellenAdressenPanel weeks={data.weeks} stammdaten={sd} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast}/></Sec>{/* K1 30.10 (Inhaber 22:55) : le panneau central des adresses de chantier */}
     {darfDokRegel&&<Sec n="📋" t="NACHWEISE — SPERRREGEL FÜR DIE PLANUNG"
-      sub="Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nachweis (Standard), oder auch, wenn ein geforderter Nachweis gar nicht vorliegt.">
+      sub="Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nachweis mit eingeschalteter Sperre (Standard), oder auch, wenn ein geforderter Nachweis gar nicht vorliegt.">
       {DOKUMENT_REGELN.map(r=>(
         <label key={r} className="lbl" style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:6}}>
           <input type="radio" name="dokregel" data-anker={"verwaltung.dokumentregel."+r} checked={dokumentRegel(sd)===r}
@@ -1043,7 +1043,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           <span><b>{tt(dokumentRegelLabel(r))}</b><br/>
             <span className="fns">{r==="auch_fehlend"
               ? tt("Streng: ohne hinterlegten Nachweis keine Planung. Sperrt sofort alle Mitarbeiter mit unvollständiger Akte.")
-              : tt("Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis sperrt.")}</span></span>
+              : tt("Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis mit eingeschalteter Sperre sperrt.")}</span></span>
         </label>))}
       <div className="hint" style={{marginTop:6}}>{tt("Ein erneuerter Nachweis hebt die Sperre sofort auf — der alte, abgelaufene bleibt im Verlauf, bestraft aber nicht mehr.")}</div>
       {/* 01.10.2026 · G5 — L'AVANCEMENT DU REGISTRE, pour savoir QUAND la
@@ -1200,7 +1200,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
               {stand.st==="erneut"&&<button className="linkbtn" disabled={busyK===m.id||!!sammelLauf}
                 title={maAnlage?tt(LINK_ERSETZT):tt("Erneut senden: Die Person erhält einen Link, um ihr Passwort zu setzen.")}
                 onClick={()=>reinviteMA(m)}>{busyK===m.id?"…":tt("Erneut senden")}</button>}
-              {isAdmin&&a&&<button className="linkbtn" disabled={busyK===a.email} onClick={()=>resetPw(a)}>Reset</button>}
+              {isAdmin&&a&&<button className="linkbtn" disabled={busyK===a.email} onClick={()=>resetPw(a)}>{tt("Passwort zurücksetzen")}</button>}
               {isAdmin&&a&&<button className="linkbtn del" style={{color:"var(--st-gefahr)"}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}{isAdmin&&a&&<KontoUmhaengen konto={a} von={m} mitarbeiter={sd.mitarbeiter} konten={konten} callAdmin={callAdmin} frage={frage} toast={toast} nachher={loadKonten} gesperrt={busyK===a.email||!!sammelLauf} verborgen={verwaist/* M3 konto-fix 1208 (B2) : le compte d une fiche supprimée s umhängt par « Umhängen » direct, ci-dessus */}/>}</span>);})()}</td>}
           {/* SMART · lot E (§2.4) — le volet s'ouvre SOUS la ligne de l'homme :
               il répond de LUI, et une réponse posée loin de sa question oblige

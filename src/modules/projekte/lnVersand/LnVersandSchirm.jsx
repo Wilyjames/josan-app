@@ -195,7 +195,7 @@ function Absender({ d, scope, aktuell, darf, laeuft, schreiben, laden }) {
       {scope === "*" && einladungMsAn() && <div className="lnv-teil" data-anker="ln-versand.einladung-absender">
         <label className="lnv-feld">{tt("Absender für Einladungen")}
           <JosanWahl className="inp" disabled={!darf || laeuft} value={aktuell.einladung_absender || ""} onChange={(e) => schreiben(() => einstellungenSpeichern("*", { einladung_absender: e.target.value || null }), "Gespeichert.")}>
-            <option value="">{tt("— Standard (Supabase) —")}</option>
+            <option value="">{tt("— Standardversand —")}</option>
             {aktive.filter((a) => a.testmail_status === "ok").map((a) => <option key={a.id} value={a.adresse}>{a.adresse}</option>)}
           </JosanWahl></label>
         <p className="pa2-hinweis">{tt("Einladungen, erneute Einladungen und Passwort-Links gehen von dieser Adresse über Microsoft. Ohne Auswahl oder ohne Testmail: wie bisher.")}</p>

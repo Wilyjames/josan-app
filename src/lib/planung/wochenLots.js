@@ -20,7 +20,7 @@
 //  les invente pas : `km` et `naechte` valent `null`, « nicht berechnet ». Un
 //  zéro se lirait comme « aucun kilomètre », ce qui serait faux.
 // ============================================================
-import { wochenVorschlag, offenePosten, tagAktiv } from "./wochenVorschlag.js";
+import { vorschlagLauf, offenePosten, tagAktiv } from "./wochenVorschlag.js"; import { amStueck } from "./inRuhe.js";
 import { kandidatenBefund } from "../planungsAssistent.js";
 import { gewichteFuer, STRATEGIE } from "../../modules/einsatzsteuerung/logic.js";
 import { netMinutes } from "../lohn.js"; import { markenVon } from "../tagMarken.js";
@@ -125,7 +125,9 @@ export function fairness({ week = null, vorschlag = null } = {}) {
  *              Schicht, ses heures de la semaine avant et après. `km` et
  *              `naechte` valent `null` : non mesurés ici.
  */
-export function ersatzVorschlag({ week = null, ctxFuer = null, gewichte = null, punkt = null } = {}) {
+export function ersatzVorschlag(o = {}) { return amStueck(ersatzLauf(o)); }
+/** S6-PLANEN : le même, une étape par personne (inRuhe.js). `richter` : voir wochenVorschlag. */
+export function* ersatzLauf({ week = null, ctxFuer = null, gewichte = null, punkt = null, richter = null } = {}) {
   if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
   if (typeof ctxFuer !== "function") return { gemessen: false, grund: "kontext_ungelesen" };
   const b = punkt && week.blocks[punkt.bi];
@@ -138,7 +140,7 @@ export function ersatzVorschlag({ week = null, ctxFuer = null, gewichte = null, 
   const sim = kopie(week);
   const frei = sim.blocks[punkt.bi].pers[punkt.pi].perDay[punkt.d];
   frei.gemeldet = ""; frei.abgerechnet = ""; frei.maId = "";
-  const v = wochenVorschlag({ week: sim, ctxFuer, gewichte, tage: [punkt.d], ausgeschlossen: [ersetzt] });
+  const v = yield* vorschlagLauf({ week: sim, ctxFuer, gewichte, tage: [punkt.d], ausgeschlossen: [ersetzt], richter });
   if (!v.gemessen) return { gemessen: false, grund: v.grund };
   const zeile = v.zeilen.find((z) => z.bi === punkt.bi && z.pi === punkt.pi && z.d === punkt.d) || null;
   if (!zeile) return { gemessen: false, grund: "posten_nicht_offen" };
@@ -152,7 +154,7 @@ export function ersatzVorschlag({ week = null, ctxFuer = null, gewichte = null, 
       minuten: dauer,                                   // null = horaire illisible
       wocheVorher: vorher,
       wocheNachher: dauer == null ? null : vorher + dauer,
-      km: null, naechte: null,                          // non mesurés ici
+      km: kmVon(zeile), naechte: null,                  // km : la règle du Planspiel l'a lu (richter) ; sinon non mesuré ici
     } : null,
   };
 }
@@ -175,8 +177,18 @@ function kennzahlen(week, v) {
     personen: new Set(namen).size,
     minuten, ungemessen,
     spanne: f.gemessen && f.nachher ? f.nachher.spanne : null,
-    km: null, naechte: null,
+    ...wegUndNaechte(v),
   };
+}
+const kmVon = (z) => { const m = z && z.fakten && z.fakten.machbar; return m && m.km != null ? m.km : null; };
+/** Les km (aller simple, une fois par Schicht) et les nuits d'un brouillon jugé par la règle du Planspiel ; sans elle : `null`, non mesurés.
+ *  Une distance non lue ne compte jamais pour 0 : elle est comptée à part. */
+function wegUndNaechte(v) {
+  if (!v.machbarGelesen) return { km: null, naechte: null };
+  const z = v.zeilen.filter((x) => x.vorschlag && x.fakten && x.fakten.machbar), mit = z.filter((x) => kmVon(x) != null);
+  const bett = z.map((x) => x.fakten.machbar.unterkunft).filter(Boolean);
+  return { km: mit.length ? Math.round(mit.reduce((n, x) => n + kmVon(x), 0)) : null, kmUngelesen: z.length - mit.length,
+    naechte: bett.filter((b) => b.art === "belegt" || b.art === "frei" || b.art === "suchen").length, naechteUngelesen: bett.filter((b) => b.art === "nicht_gelesen").length + (z.length - bett.length) };
 }
 
 /**
@@ -188,13 +200,14 @@ function kennzahlen(week, v) {
  *  pas la même personne. Deux variantes identiques rendent `unterschiede: []`,
  *  et c'est une réponse : le choix de l'ordre ne change rien cette semaine.
  */
-export function variantenVergleich({ week = null, ctxFuer = null, eigene = null,
+export function variantenVergleich(o = {}) { return amStueck(variantenLauf(o)); }
+export function* variantenLauf({ week = null, ctxFuer = null, eigene = null, richter = null,
   strategien = [STRATEGIE.GUENSTIG, STRATEGIE.WENIGSTE_AENDERUNGEN] } = {}) {
   if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
   if (typeof ctxFuer !== "function") return { gemessen: false, grund: "kontext_ungelesen" };
   const varianten = [];
   for (const strategie of strategien) {
-    const v = wochenVorschlag({ week, ctxFuer, gewichte: gewichteFuer(strategie, eigene) });
+    const v = yield* vorschlagLauf({ week, ctxFuer, gewichte: gewichteFuer(strategie, eigene), richter });
     if (!v.gemessen) return { gemessen: false, grund: v.grund };
     varianten.push({ strategie, vorschlag: v, zahlen: kennzahlen(week, v) });
   }
@@ -217,7 +230,8 @@ export function variantenVergleich({ week = null, ctxFuer = null, eigene = null,
  *  elle est retirée de la proposition, et le brouillon dit qui reprend chacun
  *  de ses postes, ou pourquoi personne ne le peut.
  */
-export function wasWaereWenn({ week = null, ctxFuer = null, gewichte = null, ohne = "" } = {}) {
+export function wasWaereWenn(o = {}) { return amStueck(wasWaereLauf(o)); }
+export function* wasWaereLauf({ week = null, ctxFuer = null, gewichte = null, ohne = "", richter = null } = {}) {
   if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
   if (typeof ctxFuer !== "function") return { gemessen: false, grund: "kontext_ungelesen" };
   const name = clean(ohne);
@@ -260,7 +274,7 @@ export function wasWaereWenn({ week = null, ctxFuer = null, gewichte = null, ohn
       });
     });
   });
-  const v = wochenVorschlag({ week: sim, ctxFuer, gewichte, ausgeschlossen: [name] });
+  const v = yield* vorschlagLauf({ week: sim, ctxFuer, gewichte, ausgeschlossen: [name], richter });
   if (!v.gemessen) return { gemessen: false, grund: v.grund };
   const ihre = new Set(frei.map((x) => `${x.bi}|${x.pi}|${x.d}`));
   const zeilen = v.zeilen.filter((z) => ihre.has(`${z.bi}|${z.pi}|${z.d}`));
@@ -325,7 +339,7 @@ const effektiv = (z) => clean(z && z.abgerechnet) || clean(z && z.gemeldet);
  *  @returns `{ gemessen, personen:[{ name, von:{bi,d,baustelle}, vorschlaege:[posten…] }] }`
  *           ou `{ gemessen:false, grund }`.
  */
-export function freiGeworden({ week = null, ctxFuer = null, gewichte = null, max = 3 } = {}) {
+export function freiGeworden({ week = null, ctxFuer = null, gewichte = null, max = 3, jeNachRegler = false } = {}) {
   if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
   if (typeof ctxFuer !== "function") return { gemessen: false, grund: "kontext_ungelesen" };
   // S077-6 (BUGS-947) — SANS LUNDI, LE CONTEXTE ETAIT INTERROGE SUR UNE DATE
@@ -379,7 +393,7 @@ export function freiGeworden({ week = null, ctxFuer = null, gewichte = null, max
         // ------------------------------------------------------------
         const hinten = new Set(((bf.ohneFunktion || []))
           .map((n) => clean(n).toLowerCase()).filter(Boolean));
-        const ok = (bf.kandidaten || []).some((n) => clean(n).toLowerCase() === key) && !hinten.has(key);
+        const ok = (bf.kandidaten || []).some((n) => clean(n).toLowerCase() === key) && (jeNachRegler || !hinten.has(key));   // jeNachRegler (clé AN) : la règle du Chef, proposé sauf gesperrt par l'app
         if (ok) vorschlaege.push(p);
         if (vorschlaege.length >= max) break;
       }

@@ -20,7 +20,7 @@
 //  Regel selbst ist `baustellenFiltern` (baustellenSicht.js); ein Prop
 //  `filter` ersetzt den Zustand der Leiste (Bänke).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import ModulNavigation from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import { useBerlinJetzt } from "../hooks.js";
@@ -311,7 +311,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
       <div className="sec-b">
         {!filter && <ModulNavigation nav={nav} suche="Artikel, Nummer/QR, Baustelle, Person suchen" filter={navFilterDefs}
           gruppen={[{ id: "baustelle", label: "Baustelle" }]} kw={wirkFilter.zeitraum === "kw"}
-          zaehler={{ treffer, gesamt, einheit: ["Position", "Positionen"] }} leer="Kein Material in dieser Auswahl." />}
+          zaehler={{ treffer, gesamt, einheit: ["Position", "Positionen"] }} leer={oderLuecke("Kein Material in dieser Auswahl.", ["state:material"])} />}
         <div className="hint">{tt("Je Baustelle: was dort ist (ausgegeben, noch nicht zurück), wie viel, bei wem und seit wie vielen Tagen. Ausgabe und Rückgabe gehen Baustelle für Baustelle in einem Schritt; jede Position bleibt im Journal einzeln sichtbar.")}</div>
         {darfSchreiben && (
           <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap" }}>

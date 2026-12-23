@@ -698,7 +698,7 @@ function SelbstFormular({ onSave, onClose, toast = null }) {
           <JosanWahl className="inp" value={f.prioritaet} onChange={(e) => patch({ prioritaet: e.target.value })}>
             {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
           </JosanWahl></label>
-        <label className="lbl">{tt("Deadline")}
+        <label className="lbl">{tt("Frist")}
           <DatumFeld className="inp" value={f.deadline} onChange={(e) => patch({ deadline: e.target.value })} /></label>
         <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Titel")} *
           <input className="inp" value={f.titel} onChange={(e) => patch({ titel: e.target.value })} /></label>

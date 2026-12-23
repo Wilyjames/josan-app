@@ -12,7 +12,8 @@ const fragen = (was) => new Promise((ok) => { const id = ++nr; offen.set(id, ok)
 const los = async (d) => {
   if (d.huelle) self.Capacitor = { isNativePlatform: () => true, getPlatform: () => d.huelle }
   sitzungSetzen(d.sitzung); fragenSetzen(() => fragen('sitzung'))
-  const { motorStarten } = await import('./motor.js'); return motorStarten({ profil: d.profil, karte: d.karte, akteur: d.akteur, geliehen: d.geliehen, rechte: d.rechte, fragen, senden: (x) => self.postMessage(x) })
+  // `nur: 'liste'` : seulement « Was jetzt bei dir liegt » (zwillingNeu) ; le même Worker, le même client en lecture seule
+  const { motorStarten } = await (d.nur === 'liste' ? import('../../../zwillingNeu/kern/rechner.js') : import('./motor.js')); return motorStarten({ profil: d.profil, karte: d.karte, akteur: d.akteur, geliehen: d.geliehen, rechte: d.rechte, fragen, senden: (x) => self.postMessage(x) })
 }
 self.onmessage = (e) => {
   const d = e.data || {}

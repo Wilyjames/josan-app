@@ -68,8 +68,8 @@ export const teil = {
     const nur = vor && !(uhr && alt10) && vor.heute === jetzt.heute && vor.profil === jetzt.profil && (vor.IQ === jetzt.IQ || gleicherWert(vor.IQ, jetzt.IQ))
       ? zuLesen(NAMEN, { geaendert: grund, schlecht: NAMEN.filter((n) => schlecht(alt.BAU[n])), tor: vor.tor !== jetzt.tor || vor.AS !== jetzt.AS, leitstand: vor.Q !== jetzt.Q }) : null;
     jetzt.voll = nur ? vor.voll : K.jetzt;
-    const neu = await orteLesen(lesen, K.erst === true ? FRUEH : nur || NAMEN);
-    const BAU = Object.fromEntries(NAMEN.map((n) => [n, neu[n] || (K.erst === true ? { fehler: WIRD, offen: true } : alt.BAU[n])]));
+    const nurDiese = Array.isArray(K.erst) ? K.erst : null, neu = await orteLesen(lesen, nurDiese ? (nur ? nur.filter((n) => nurDiese.includes(n)) : nurDiese) : K.erst === true ? FRUEH : nur || NAMEN);   // une liste (zwillingNeu) : seulement ces maisons, et après un changement seulement celles qu'il touche
+    const BAU = Object.fromEntries(NAMEN.map((n) => [n, neu[n] || (K.erst === true || (nurDiese && !(nur && nurDiese.includes(n))) ? { fehler: WIRD, offen: true } : alt.BAU[n])]));
     for (const o of Object.values(neu)) LESER.set(o, lesen);
     // chaque lieu lu à l'instant : l'heure de ce passage ; les autres gardent la leur
     const quelle = alt ? alt.BAU : davorVon(K, "BAU").wert, her = quelle && WORAUS.get(quelle), gilt = !!her && her.heute === jetzt.heute && her.profil === jetzt.profil, tot = gefallen();

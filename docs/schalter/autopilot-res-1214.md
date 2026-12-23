@@ -20,7 +20,7 @@
 | unterkunft | Unterkunft › Bedarf offen / Leerstand / Freigabe | Nur wenn ein Profil mit schreiben.unterkunft online ist | Server-Familie unter dem Schlüssel (Lot 2) | unterkunft | waechter_uhr kann uk-bedarf, uk-leerstand, uk-freigabe führen |
 | psa | PSA-Ausgabe: Unterschrift des MA | Eine Erinnerung nach 7 Tagen, danach nichts | Server-Familie unter dem Schlüssel (Lot 2) | verwaltung | psa_ausgabe_erinnern_ticken existiert; nach der Erinnerung an die Verwaltung |
 | fuhrpark | Panne gemeldet → Fahrzeug bleibt „verfügbar“ | Schlüssel AUS | automatisch, sofort | fuhrpark | Fahrzeug auf „Werkstatt“, rücknehmbar |
-| unterkunft | Unterkunft › „auszieht heute“ (offener Aufenthalt nach Planende) | Manueller Klick | automatisch nach 24 Std. Einspruch | unterkunft | Bett frei nach Planende; Daten bleiben änderbar |
+| unterkunft | Unterkunft › „zieht heute aus“ (offener Aufenthalt nach Planende) | Manueller Klick | automatisch nach 24 Std. Einspruch | unterkunft | Bett frei nach Planende; Daten bleiben änderbar |
 | unterkunft | Unterkunft › „Noch aktuell?“ nach 168 Std. | Bestätigung | automatisch, sofort | unterkunft | Der Plan sagt, ob der Bedarf noch besteht |
 | material | Material › Miete bei Baustellenende abschließen | Schlüssel AUS | bleibt beim Menschen | material | Hängt am Projekt (Baustellenende): Projekte laufen nie automatisch (Inhaberin 14.12) — höchstens Vorschlag |
 | fuhrpark | Fuhrpark › Anfrage: Zuordnen & beantworten | Mensch wählt das Fahrzeug | automatisch, sofort | fuhrpark | Nur wenn genau EIN passendes freies Fahrzeug und gültiger Führerschein; Zuordnung beendbar |

@@ -45,7 +45,7 @@ export function ablaeufeBauen({ KH, ABL, stufen, deckel, folgen, fahrzeuge, prof
     schritte: m.schritte.map((s) => ({ nr: s.nr, titel: wort(s.titel), profil: erstesProfil(s), ort: s.lohn ? 'lohn' : PROFIL_ORT[erstesProfil(s)] || null, funktion: s.funktionName || null, frist: s.frist == null ? null : s.frist === 0 ? 'am selben Tag' : `${s.frist} ${s.frist === 1 ? 'Werktag' : 'Werktage'}`, endet: s.ende ? s.ende.text : null,
       stufe: s.niveau ? s.niveau.wert : null, grenze: s.niveau ? s.niveau.max : null, stufeText: s.niveau ? s.niveau.text : null, lohn: s.lohn || undefined })), laufend: L(ABL.punkte).filter((p) => p.ablauf === m.id).length }))
   // « nicht gelesen » : pas de dossiers lus = null, jamais une liste vide
-  const laufend = ABL.punkte ? ABL.punkte.map((p) => laufendVon(p, fahrzeugZu(p.id, fahrzeuge))) : null
+  const laufend = ABL.punkte ? ABL.punkte.map((p) => { const o = laufendVon(p, fahrzeugZu(p.id, fahrzeuge)); return { ...o, jetzt: wort(o.jetzt), schritte: o.schritte.map((x) => ({ ...x, titel: wort(x.titel) })) } }) : null
   const mName = new Map(modelle.map((m) => [m.id, m.name])), ART = { startet: 'startet einen Ablauf', meldet: 'meldet an einen Ablauf', ergaenzt: 'ergänzt eine Kette' }
   const links = ABL.links.map((x) => { const s = String(x.von || ''), i = s.indexOf(':'), nach = String(x.nach || '').split(':').pop(); return { id: x.id, art: x.art, artText: ART[x.art] || x.art, vonArt: i < 0 ? 'ablauf' : s.slice(0, i), von: x.text, vonAblauf: x.vonAblauf || null, nach, nachName: mName.get(nach) || null, wenn: x.wenn, stand: x.stand } })
   const kant = new Map(), einzeln = []

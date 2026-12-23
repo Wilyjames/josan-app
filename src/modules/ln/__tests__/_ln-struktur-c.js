@@ -9,7 +9,7 @@
 // ============================================================
 import { vorLn1208 } from "./_ln-offenbach-1208.js";   // M3-LN (08.12) : les deux lignes de ln:offenbach_signal_1208 retirées d'abord (exactes, _ln-offenbach-1208.js)
 import { vorParcours } from "../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
-import { vorM13 } from "./_ln-format-m13.js";   // M13 format LN 04.12, décision M3
+import { vorZielA2 } from "./_ln-ziel-a2-1223.js"; import { vorM13 } from "./_ln-format-m13.js";   // M13 format LN 04.12, décision M3
 const ohne = (s, paare, wo) => {
   for (const [jetzt, vorher] of paare) {
     const n = s.split(jetzt).length - 1;
@@ -117,7 +117,7 @@ export const PAARE_C_BOX = Object.freeze([
 export const vorPerson1223 = (s) => s.split("Der Haken wird auf der Baustelle gesetzt. Wer den Nachweis geschickt hat, wird benachrichtigt.").join("Der Haken wird auf der Baustelle gesetzt und der Sakra benachrichtigt.")
   .split("Wer den Nachweis geschickt hat, wird benachrichtigt und kann ihn korrigiert neu hochladen.").join("Der Sakra wird benachrichtigt und kann den Nachweis korrigiert neu hochladen.")
   .split("Notiz an die Person (was genau korrigieren?)").join("Notiz an den Sakra (was genau korrigieren?)");
-export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vorPerson1223(vue)))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
+export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vorPerson1223(vorZielA2(vue))))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
 /** BoxKarte d'avant C, à l'octet. */
 /** 23.12.2026 (C2-BAUSTELLE-GANZ) : un LN reçu, pas encore accepté, n'est pas « ohne LN ». */
 export const PAARE_BAUSTELLE_1223 = [

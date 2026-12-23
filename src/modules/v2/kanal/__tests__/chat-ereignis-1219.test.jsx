@@ -112,7 +112,8 @@ describe("④ clé AUS = app identique", () => {
   });
   it("useC2Quellen rend le même objet qu'avant (le useMemo), le crochet n'ajoute qu'un effet", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/hooks/useC2Quellen.js"), "utf8");
-    expect(src).toContain("const c2W = useMemo(() => {");
+    expect(src).toContain("const c2W = useSpaeter(() => {");   // Z4 23.12 : useSpaeter = le même useMemo, clé perf:app_start_spaeter_1223 éteinte (lib/start1223/spaeter.js)
+    expect(fs.readFileSync(path.join(process.cwd(), "src/lib/start1223/spaeter.js"), "utf8")).toMatch(/useMemo\(/);
     expect(src).toContain("useChatEreignisse(c2W.problemGemeldet); return c2W;");
     expect(src).not.toMatch(/return useMemo\(/);
   });

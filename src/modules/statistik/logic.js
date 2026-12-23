@@ -1258,11 +1258,12 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
 export const KOSTEN_QUELLE_WORT = { material_ausgabe: "Material-Ausgabe", material_defekt: "Material-Defekt", material_miete: "Mietmaterial", material_verlust: "Material-Verlust",
   kraftstoff_anfrage: "Kraftstoff-Anfrage", kraftstoff_belegdifferenz: "Belegdifferenz Kraftstoff", kraftstoff_postfach: "Kraftstoff-Postfach", kraftstoff_rueckzahlung: "Kraftstoff-Rückzahlung",
   fuhrpark_ereignis: "Fuhrpark-Ereignis", fuhrpark_kosten: "Fuhrpark-Kosten", fuhrpark_versicherung: "Kfz-Versicherung", unterkunft: "Unterkunft", schulung: "Schulung" };
+export const kostenQuelleWort = (q) => { const k = clean(q); return KOSTEN_QUELLE_WORT[k] || (/^[a-z]+(?:_[a-z]+)*$/.test(k) ? k.split("_").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("-") : k); };   // S2 : une quelle inconnue se lit aussi en mots
 export function kostenPositionLabel(kp) {
   if (!kp) return "—";
   // Regel 4 : une position DÉRIVÉE dit d'où elle vient — sa source fait
   // partie de son nom dans la file de validation.
-  const quelle = kp.abgeleitet && clean(kp.quelle) ? ` [${KOSTEN_QUELLE_WORT[clean(kp.quelle)] || clean(kp.quelle)}]` : "";
+  const quelle = kp.abgeleitet && clean(kp.quelle) ? ` [${kostenQuelleWort(kp.quelle)}]` : "";
   if (kp.bezeichnung) return clean(kp.bezeichnung) + quelle;
   if (kp.kategorie === "frei") return (clean(kp.kategorieFrei) || "Freie Kategorie") + quelle;
   return (kp.kategorie || "Kosten") + quelle;

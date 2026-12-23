@@ -221,11 +221,12 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   useEffect(() => { offHoeheFolgen(); }); useEffect(() => () => { setTimeout(offHoeheFolgen, 0); }, []);   // MA-TELEFON 23.12 : la hauteur du bandeau, pour que l'en-tête et « Zurück » restent visibles dessous
 
   if (modus() !== "team") return null;
+  const rollen = akteurRollen(verlaufAkteur()), nurMa = rollen.length > 0 && rollen.every((r) => r === "mitarbeiter");   // MA-3 23.12 : einfache Worte für den Mitarbeiter, seine Rechte sind kein Hinweis
   const fehltGeteilt = ohneProfil() ? { lesefehler: [], eingeschraenkt: [] } : quelleFehltGeteilt(quelleFehlt, akteurRollen(verlaufAkteur()));   /* HOTFIX 10.11 (Profil wählen) : ohne gewähltes Profil kein Urteil — die Rechte fehlen noch, und vor dem Profil gefallene Lesungen werden beim Profil neu gelesen (lib/leseFehlerProfil.js) */ const fehltHinweis = fehltGeteilt.lesefehler.length > 0 ? (   // K4-NOTATION-BAU : « Lesefehler » nur für wen GANZ lesen darf (Lesezeile der Matrix) — die Zeile hätte kommen müssen
     <div className={offKlasse} role="alert" style={leisteStil(C.amber)}>
       <span className="off-punkt" />
-      <b>{tt("Quelle fehlt")}</b>
-      <span>{quellenText(fehltGeteilt.lesefehler)} — {tt("die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.")} {tt("Die App liest von allein neu.")}</span>{mehrKnopf}
+      <b>{nurMa ? tt("Nicht alles geladen") : tt("Quelle fehlt")}</b>
+      <span>{nurMa ? tt("Einige Angaben fehlen gerade. Lade die Seite gleich noch einmal.") : <>{quellenText(fehltGeteilt.lesefehler)} — {tt("die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.")} {tt("Die App liest von allein neu.")}</>}</span>{mehrKnopf}
     </div>) : null;   // 23.12.2026 : « Eingeschränkte Sicht » ne lève plus de barre : c'est le droit du profil, ni une panne ni un geste à faire, et elle restait pour toujours
   // S86 : « rien à dire » inclut désormais la file d'un AUTRE compte — sinon
   // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.

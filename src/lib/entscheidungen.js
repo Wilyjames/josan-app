@@ -1067,7 +1067,16 @@ function berlinVersatz(ms) { if (!(ms >= 0 && Number.isInteger(ms))) return vers
   return alsWaereEsUtc - ms;
 }
 /** L instant du premier moment du jour donne, A BERLIN. */
+const MITTERNACHT = new Map();   // VITESSE 23.12 (Z4) : le même jour rend toujours le même instant ; mesuré 70 à 160 ms par tour de la file
 function berlinMitternacht(jahr, monat, tag) {
+  const k = `${jahr}|${monat}|${tag}`, da = MITTERNACHT.get(k);
+  if (da !== undefined) return da;
+  const ms = berlinMitternachtRechnen(jahr, monat, tag);
+  if (MITTERNACHT.size > 4000) MITTERNACHT.clear();
+  MITTERNACHT.set(k, ms);
+  return ms;
+}
+function berlinMitternachtRechnen(jahr, monat, tag) {
   const grob = Date.UTC(jahr, monat - 1, tag);
   const v1 = berlinVersatz(grob);
   let ms = grob - v1;
@@ -1839,3 +1848,5 @@ export function schirmUnterwegs(profil, view, welt) {
   if (!zustandAn() || !q2An()) return false;
   return zustandFehltNoch(entscheidungenFuerLokal(profil, welt).filter((e) => e && e.ziel === view && !e.nichtGemessen).map((e) => e.id));
 }
+/** S3-PROFILE (23.12) : les codes des règles ACTIVES (la table, plus celles dont la clé est « an ») — une règle éteinte n'est pas « nicht gelesen ». */
+export const regelnAktiv = () => new Set(regelnMitSchalter().map((r) => r.regel));

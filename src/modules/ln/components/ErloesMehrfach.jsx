@@ -17,7 +17,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean, euroOderStrich } from "../../../lib/format.js";
-import { DAYS_S, anzeigeTag } from "../../../lib/dates.js";
+import { DAYS_S, isoTageLesbar } from "../../../lib/dates.js";
 import { rechnungBetragText } from "../rechnung.js";
 import { isRegStorno } from "../../../lib/geld.js";
 import { schichtNummern } from "../erloesSchicht.js";
@@ -87,7 +87,7 @@ export default function ErloesMehrfach({ schichten = [], zuordnung = {}, rechnre
         {schichten.map((s) => {
           const nrs = schichtNummern(zuordnung[s.key]);
           return <tr key={s.key} data-anker={"erloes-schicht-" + s.key}>
-            <td data-lbl={tt("Tag")}>{`${DAYS_S[s.d] || ""} ${anzeigeTag(s.datum)}`}</td>
+            <td data-lbl={tt("Tag")}>{`${DAYS_S[s.d] || ""} ${isoTageLesbar(String(s.datum || ""))}`}</td>
             <td data-lbl={tt("Baustelle")}>{s.baustelle || "—"}</td>
             <td data-lbl={tt("A-Nr.")}>{s.anr || "—"}</td>
             <td data-lbl={tt("Rechnung (Kasten)")}>{s.kastenNr || "—"}</td>

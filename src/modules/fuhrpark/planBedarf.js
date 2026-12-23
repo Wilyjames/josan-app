@@ -71,7 +71,7 @@ export function bedarfSchluessel(b) {
 export function autoZeilen(data, montage = []) {
   if (!data || !Array.isArray(data.weeks)) return [];
   const wochen = new Set(montage.map((m) => clean(m).slice(0, 10)));
-  const alle = allEinsaetze(data).map((e) => {
+  const alle = allEinsaetze(!wochen.size ? data : { weeks: data.weeks.map((w) => (w && wochen.has(iso(w.monday)) ? w : null)) }).map((e) => {   // VITESSE 23.12 : seules les semaines demandées sont dépliées (le rang `wi` reste celui du plan)
     const d = dayDate(e.monday, e.tag);
     return d ? { ...e, datum: isoDay(d), montag: iso(e.monday) } : null;
   }).filter((e) => e && (!wochen.size || wochen.has(e.montag)));

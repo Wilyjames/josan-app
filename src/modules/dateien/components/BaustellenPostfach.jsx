@@ -748,7 +748,7 @@ export default function BaustellenPostfach(props) {
   }, [baustellen, suche]);
   const [sel, setSel] = useState(() => props.baustelleKey || postfachStartKey(baustellen));   // REV-DATEIEN 8 (parcours 083 F7) : la semaine en cours, pas la plus ancienne ; A5 (23.12) : le clic d'une cloche ouvre SA Baustelle (postfachZiel.js)
   useEffect(() => { if (props.baustelleKey) return undefined; const nehmen = () => { const k = postfachZielNehmen(baustellen); if (k) { setSuche(""); setSel(k); } }; nehmen(); window.addEventListener(POSTFACH_ZIEL, nehmen); return () => window.removeEventListener(POSTFACH_ZIEL, nehmen); }, [baustellen, props.baustelleKey]);
-  useEffect(() => postfachGesehen(sel, drole), [sel, drole]);   // A5 (23.12, clé glocke:erledigt_sieben_1223) : la Baustelle est ouverte, ses cloches « Foto hinzugefügt » sont réglées
+  const baustelleOeffnen = useMemo(() => (key) => { setSuche(""); setSel(key); setTimeout(() => document.querySelector('[data-anker="postfach"] .ln-card-t')?.scrollIntoView({ block: "center" }), 60); }, []); useEffect(() => postfachGesehen(sel, drole), [sel, drole]);   // A5 (23.12, clé glocke:erledigt_sieben_1223) : la Baustelle est ouverte, ses cloches « Foto hinzugefügt » sont réglées ; clé ln:postfach_je_baustelle_1223 : la ligne d'un LN attendu ouvre sa Baustelle
   const [vorschau, setVorschau] = useState(null); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste (l.1592)
   // Recherche active : si la sélection n'est plus dans les résultats, sauter au 1ᵉʳ match.
   useEffect(() => {
@@ -1249,7 +1249,7 @@ export default function BaustellenPostfach(props) {
     : "";
 
   const body = (
-    <div className="ln-mgmt rf-dispo-postfach" data-anker="postfach">{!embedded && <LnPostfachPanel data={data} lnState={lnState} />}
+    <div className="ln-mgmt rf-dispo-postfach" data-anker="postfach">{!embedded && <LnPostfachPanel data={data} lnState={lnState} oeffnen={baustelleOeffnen} />}
       {refusZeile}
       {/* Sélecteur de Baustelle (masqué quand ouvert pour une Baustelle précise) */}
       {!props.baustelleKey &&

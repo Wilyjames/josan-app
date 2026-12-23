@@ -222,3 +222,10 @@ describe("(6) die Kopfzeile und was sich wirklich bewegt", () => {
     expect(await ablaeufeQuellen({ leser: { messung: () => { throw new Error("x"); }, kettenDossiers: () => ({ fehler: "y" }) } })).toEqual({ messung: null, kettenDossiers: null });
   });
 });
+describe("eine vorbereitete Kette wartet auf das Ja (jaHaengt)", () => {
+  const K = (schritt) => ({ kettenDossiers: [{ id: "n", kette: "neuer_auftrag", kontext: {}, schritte: schritt ? [schritt] : [] }], dossiers: { ketten: [] } }), p = (schritt, jaHaengt) => ablaeufeLesen(K(schritt), null, { heute: PROBE_HEUTE, jaHaengt }).punkte[0];
+  it("AUS : wie heute, sie läuft ; AN : sie hängt, bis jemand Ja sagt", () => {
+    expect(p(null, false).zustand).toBe("gruen"); expect(p(null, true)).toMatchObject({ zustand: "rot", motive: [{ text: "Der Schritt wartet auf das Ja." }] });
+    const code = p(null, true).schritte[0].code; expect(p({ code, stand: "offen", freigabe: { am: `${PROBE_HEUTE}T08:00:00.000Z` } }, true).zustand).toBe("gruen");
+  });
+});

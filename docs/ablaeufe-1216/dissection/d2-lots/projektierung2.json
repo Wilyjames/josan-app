@@ -257,7 +257,7 @@
     [
      1,
      268,
-     "Outils purs de mise en page PDF : druckText (WinAnsi, lettres de base, « ? »), FARBEN, umbruch (coupure mesurée), zeichner (éléments rect/linie/text avec débordements notés), kopfzeile ENTWURF, fussElemente, seitenBauer (titres qui suivent leur tableau, paires, tableaux répétant l'en-tête) ; début de la table W du Wortlaut imprimé. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Outils purs de mise en page PDF : druckText (WinAnsi, lettres de base, « ? »), FARBEN, umbruch (coupure mesurée), zeichner (éléments rect/linie/text avec débordements notés), kopfzeile ENTWURF, fussElemente, seitenBauer (titres qui suivent leur tableau, paires, tableaux répétant l'en-tête) ; début de la table W du Wortlaut imprimé. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      269,
@@ -277,7 +277,7 @@
     [
      884,
      1074,
-     "regelSeiten (valeur, bornes, herkunft Standard/Haus/Plan/Dossier), unterschriftSeiten (noms et dates, cases vides), schriftenLaden et elementeZeichnen (seul traceur pdf-lib : rect, ligne, chemin, cercle, texte avec halo, symbole, page d'origine tournée), bedarfListen/bedarfSeiten (personnel par rôle, matériel par famille, « Angabe fehlt » jamais deviné), personalCsv. Aucune écriture ni signal."
+     "regelSeiten (valeur, bornes, herkunft Standard/Haus/Plan/Dossier), unterschriftSeiten (noms et dates, cases vides), schriftenLaden et elementeZeichnen (seul traceur pdf-lib : rect, ligne, chemin, cercle, texte avec halo, symbole, page d'origine tournée), bedarfListen/bedarfSeiten (personnel par rôle, matériel par famille, « Angabe fehlt » jamais deviné), personalCsv. Aucune écriture ni signal. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -427,7 +427,7 @@
     [
      1,
      110,
-     "« Heute zu tun » (pur) : range en une liste ce que tafel() et abgleichGesamt() disent (Besetzung abweicht/leer, plan à renouveler, à lire, Projektierung im Entwurf, wartet auf Planprüfung, Schicht ohne SiPla, Plan läuft ab), trié par date puis RANG, regroupé par plan/Kasten. C'est exactement la liste d'ÉVÉNEMENTS détectables du module — mais elle ne sert qu'à l'écran d'accueil, rien ne l'émet en cloche ni ne lance un Ablauf."
+     "« Heute zu tun » (pur) : range en une liste ce que tafel() et abgleichGesamt() disent (Besetzung abweicht/leer, plan à renouveler, à lire, Projektierung im Entwurf, wartet auf Planprüfung, Schicht ohne SiPla, Plan läuft ab), trié par date puis RANG, regroupé par plan/Kasten. C'est exactement la liste d'ÉVÉNEMENTS détectables du module — mais elle ne sert qu'à l'écran d'accueil, rien ne l'émet en cloche ni ne lance un Ablauf. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -847,7 +847,7 @@
    ],
    "autres_lieux": [
     "src/modules/projektierung/components/ProjektierungBereich.jsx:326",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:491",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:483",
     "src/modules/projektierung/components/ProjektierungBereich.jsx:395"
    ],
    "ecrit": [
@@ -856,7 +856,7 @@
      "cible": "KV projektierung:dossier:<id> + Index (projektierungRepository.speichern)"
     }
    ],
-   "ecran": "ProjektierungBereich src/modules/projektierung/components/ProjektierungBereich.jsx:709 (Reiter Übersicht, Tabelle, Kontrolle, Prüfliste, Unterschriften, Lageplan)",
+   "ecran": "ProjektierungBereich src/modules/projektierung/components/ProjektierungBereich.jsx:699 (Reiter Übersicht, Tabelle, Kontrolle, Prüfliste, Unterschriften, Lageplan)",
    "bouton": "chaque saisie (Option, Korrektur, « Quittieren », « Zur Prüfung geben », « Prüfung abschließen », Unterschrift) — enregistrement à la suite (kette) sans bouton Speichern",
    "declencheur": "clic",
    "suivants": [
@@ -914,7 +914,7 @@
     },
     "2": {
      "tut": "Bedarf aus dem Sicherungsplan gegen die Vorplanung im Zwilling-Panel (Schlüssel zwilling:modul_verhalten_1213)",
-     "pfad": "Regler ohne Wirkung (nur Schirm) — src/modules/projektierung/components/ProjektierungBereich.jsx:709 ProjektierungZwillingPanel, liest keine Stufe"
+     "pfad": "Regler ohne Wirkung (nur Schirm) — src/modules/projektierung/components/ProjektierungBereich.jsx:699 ProjektierungZwillingPanel, liest keine Stufe"
     },
     "3": {
      "tut": "Schritt nach einem Ja ausführen",
@@ -946,7 +946,7 @@
      "cible": "KV projektierung:dossier:<id> entfernt + Index (projektierungRepository.loeschen)"
     }
    ],
-   "ecran": "DossierListe src/modules/projektierung/components/ProjektierungBereich.jsx:789 (Übersicht ohne offenes Dossier)",
+   "ecran": "DossierListe src/modules/projektierung/components/ProjektierungBereich.jsx:779 (Übersicht ohne offenes Dossier)",
    "bouton": "« Löschen » + Grund",
    "declencheur": "clic",
    "suivants": [],
@@ -965,7 +965,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:795",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:785",
      "quoi": "Refus (Stand veraltet, Grund fehlt)",
      "devrait": false
     }
@@ -1034,7 +1034,7 @@
      "cible": "KV Regelwerk projektierung (projektierungRepository.regelwerkSpeichern / regelwerkZuruecksetzen, versionniert)"
     }
    ],
-   "ecran": "Reiter Hausregeln : RegelwerkEditor src/modules/projektierung/components/ProjektierungBereich.jsx:805, MaterialHausregeln src/modules/projektierung/components/ProjektierungBereich.jsx:818 (Schlüssel material_hausregeln), KiHilfeEinstellung src/modules/projektierung/components/ProjektierungBereich.jsx:826",
+   "ecran": "Reiter Hausregeln : RegelwerkEditor src/modules/projektierung/components/ProjektierungBereich.jsx:795, MaterialHausregeln src/modules/projektierung/components/ProjektierungBereich.jsx:808 (Schlüssel material_hausregeln), KiHilfeEinstellung src/modules/projektierung/components/ProjektierungBereich.jsx:816",
    "bouton": "« Speichern » (mit Grund) / « Zurücksetzen » / KI-Hilfe an-aus",
    "declencheur": "clic",
    "suivants": [],
@@ -1043,7 +1043,7 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\")) ; à l'écran darfAendern = Boolean(akteur) seulement (src/modules/projektierung/components/ProjektierungBereich.jsx:805)",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\")) ; à l'écran darfAendern = Boolean(akteur) seulement (src/modules/projektierung/components/ProjektierungBereich.jsx:795)",
    "signaux": [
     {
      "type": "verlauf",
@@ -1119,7 +1119,7 @@
      "cible": "state:weeks (updateWeek, wochenplanMutator)"
     }
    ],
-   "ecran": "WochenplanAbschnitt via src/modules/projektierung/components/ProjektierungBereich.jsx:664 (onWochenplan)",
+   "ecran": "WochenplanAbschnitt via src/modules/projektierung/components/ProjektierungBereich.jsx:654 (onWochenplan)",
    "bouton": "« In den Wochenplan übernehmen »",
    "declencheur": "clic",
    "suivants": [
@@ -1134,7 +1134,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:510",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:500",
      "quoi": "In den Wochenplan übernommen.",
      "devrait": false
     },
@@ -1215,11 +1215,11 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT, standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; updateWeek de la coque (src/legacy/App.jsx:6018 passe props.updateWeek) ; écran darfMelden src/modules/projektierung/components/ProjektierungBereich.jsx:602",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT, standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; updateWeek de la coque (src/legacy/App.jsx:6018 passe props.updateWeek) ; écran darfMelden src/modules/projektierung/components/ProjektierungBereich.jsx:592",
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:592",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:579",
      "quoi": "Der Materialbedarf steht in den Schichten des Wochenplans.",
      "devrait": false
     },
@@ -1244,7 +1244,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projektierung/kalkulation.js (Bedarf)",
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:577 (lignes par semaine)"
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:567 (lignes par semaine)"
      ],
      "schwelle": "dossier geprueft, Schichten du plan présentes, ligne de matériel pas encore dans blocks[].mat (même article)",
      "sichtbar": "lignes de matériel marquées dans la Schicht + cloche au profil material",
@@ -1668,7 +1668,7 @@
    },
    "endSignal": {
     "was": "dossier geprueft puis document au registre",
-    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:572",
+    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:562",
     "soll": "cloche au planificateur et au chantier : « Dossier geprüft und abgelegt »"
    },
    "weiter_ausloesung": [
@@ -1855,7 +1855,7 @@
    "brancher": "lire zwilling_autonomie_stufe('projekte') dans un Wächter de projektierung et exécuter les règles ci-dessus aux niveaux 3–4"
   },
   {
-   "wo": "src/modules/projektierung/components/ProjektierungBereich.jsx:709",
+   "wo": "src/modules/projektierung/components/ProjektierungBereich.jsx:699",
    "fall": "nur Schirm",
    "betrifft": [
     "projektierung.dossierSpeichern"
@@ -1898,7 +1898,7 @@
   }
  ],
  "stufen_befunde": [
-  "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:709, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau.",
+  "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:699, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau.",
   "Le niveau 1 réel du domaine pour la projektierung est la cloche du gardien côté navigateur (src/modules/projektierung/components/SchichtProjektierung.jsx:244), adressée aux profils plan (einsatzleiter) ou au compte Prüfer nommé, pas au projektmanager comme le dit la référence."
  ]
 }
