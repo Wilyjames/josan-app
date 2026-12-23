@@ -111,3 +111,10 @@ Page 53a2475a (bus 7170ec3e0ae) : test-08 C13 rouge une fois à 1440 sur la mach
 
 Presque partout : **« Seit wann, ist nicht eingetragen »** et **« Anderer Grund »**. Ce sont les deux trous à boucher en premier. À qui : C2-NICHT-GELESEN et C2-INFO-FAELLE (côté app).
 **Pas encore jugé** : les autres pièces, les 110 autres lieux, la recherche, les réglages, la Tour.
+
+### Suite, 16:10 (c2/stufe4-1223 @ f1df9034ab9, page cd263066)
+- **Ordre : juste.** Les quatre cas de demain matin sont dans « Heute oder bis morgen früh ». Reste : un Nachweis qui arrête la Schicht de ce soir est en place 5 → C2-UEBERBLICK.
+- **Störungen, cinq pièces : bon.** Reste : « TÜV wird fällig » ne nomme pas le véhicule.
+- **Materialwirtschaft, sept pièces** : le geste ne va pas avec le fait. « Bestand reicht nicht » → « Ausgabe buchen » ; pièce « Nachbestellen » → « Bestand anpassen » ; deux pièces disent « Was daraus folgt, ist nicht eingetragen ».
+- **QM, six pièces** : la fausse cause « Leistungsnachweis fehlt » est toujours là.
+- **Statistiker, cinq pièces** : 24 lignes devenues 11 ; manque depuis quand, et le total de ce qui n'est pas attribué.
