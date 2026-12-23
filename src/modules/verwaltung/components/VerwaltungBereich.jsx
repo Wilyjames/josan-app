@@ -10,7 +10,7 @@
 //    · kosten       — Kfz-/PSA-/Verpflegungs-/Ausbildungs-/Leasing-Kosten
 //    · medizinisch  — medizinische Unterlagen (Art. 9 DSGVO, accès loggé)
 // ============================================================
-import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
+import { oderLuecke, zahlOderStrich, wochenGelesen } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import GeleseneZahl, { LeereListeStattZahl } from "../../gemeinsam/GeleseneZahl.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
@@ -133,7 +133,7 @@ export function kommendeAnzahl(schulungen, mitarbeiter) {
       if (sch) gesehen.add(sch.id || sch);
   return gesehen.size;
 }
-const AUSSTAND_KEYS = [VERWALTUNG_KEY, PERSONALAKTE_KEY]; function VwLeer({ ic, text }) { const f = useLeseFehler(VERWALTUNG_KEY); return f ? <LeseFehlerHinweis quelle={VERWALTUNG_KEY} className="empty vw-leer" /> : <div className="empty vw-leer"><span className="empty-ic">{ic}</span>{tt(text)}</div>; }   // R29A-11 : lecture tombée ≠ liste vide
+const AUSSTAND_KEYS = [VERWALTUNG_KEY, PERSONALAKTE_KEY]; const VW_PERSON_KEYS = [VERWALTUNG_KEY, "app:stammdaten"]; function VwLeer({ ic, text }) { const f = useLeseFehler(VW_PERSON_KEYS); return f ? <LeseFehlerHinweis quelle={VW_PERSON_KEYS} className="empty vw-leer" /> : <div className="empty vw-leer"><span className="empty-ic">{ic}</span>{tt(text)}</div>; }   // R29A-11 : lecture tombée ≠ liste vide
 const stempelNehmen = () => ausstandStempel(ausstehendeSchreibungen(), AUSSTAND_KEYS); const offlineOderFile = () => (typeof navigator !== "undefined" && navigator.onLine === false) || wartetInSchlange(AUSSTAND_KEYS); const sagErfolg = (toast, erfolg) => toast && (offlineOderFile() ? toast("⚠ " + tt(WARTET_TEXT), "warn") : toast(erfolg)); const ehrlichMelden = (vorher, toast, erfolg) => { const wort = zurueckgehalten(vorher); if (wort) { toast && toast("⛔ " + wort, "err"); return false; } sagErfolg(toast, erfolg); return true; };   // R29A-7 : retenu → ⛔ ; resté sur l'appareil → ⚠ (P096-09) ; sinon le succès
 const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus."; // 14.10.2026 : plus d'OK à donner
 /** La phrase à montrer si CE geste a été retenu, sinon "". La session morte
@@ -281,7 +281,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
   //  retire — seulement la preselection silencieuse.
   // ============================================================
   const [maId, setMaId] = useState(""); const kastenOeffnen = useKastenZeigen(setMaId, suchPerson); const [suchT, setSuchT] = useState(null); if (suchPerson && suchPerson.t !== suchT) { setSuchT(suchPerson.t); if (mitarbeiter.some((m) => m && m.id === suchPerson.id)) setMaId(suchPerson.id); }   // SUCHE-MODULE L1 : un résultat de recherche nomme UNE personne (clic explicite, comme la ligne de l'Übersicht) ; ajusté pendant le rendu, au changement de `t`
-  const gesperrt = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now, einstellungen);
+  usePlanUngelesen(); const gesperrt = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now, einstellungen), vorschauOffen = !!vorschau && (!Array.isArray(vorschau.dossiers) || (Array.isArray(weeks) && !wochenGelesen(weeks, 180)));   // C4 23.12 : eine Woche der Vorschau (höchstens 180 Tage) nicht gelesen → « Nicht gelesen », nie (0)
   const baldAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, now), sperrt = nachweisSperrt(gesperrt);   // A3 23.12 : ohne Sperre nur eine Erinnerung (orange)
 
   return (
@@ -296,7 +296,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
       <div className="vw-grid2" data-anker="verwaltung-radare-dokumente">
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("🚫")}</span>
-            <span className="sec-t">{tt("WER IST NICHT PLANBAR")} ({gesperrt.length})</span></div>
+            <span className="sec-t">{tt("WER IST NICHT PLANBAR")} (<GeleseneZahl n={gesperrt.length} quelle={VW_PERSON_KEYS} />)</span></div>
           <div className="sec-b">
             {/* 05.09.2026, premium — UN ETAT VIDE EST UNE FORME, PAS UNE PHRASE
                 PERDUE. Le mot ne change pas (meme clef tt) : il prend le cadre
@@ -362,7 +362,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
 
         <section className="sec" data-anker="dokumente.bald">
           <div className="sec-h"><span className="sec-n">{secIkone("⏳")}</span>
-            <span className="sec-t">{tt(baldAb.some((d) => d.status === "abgelaufen") ? "ABGELAUFEN ODER BALD ABLAUFEND" : "LÄUFT DEMNÄCHST AB")} ({baldAb.length})</span></div>
+            <span className="sec-t">{tt(baldAb.some((d) => d.status === "abgelaufen") ? "ABGELAUFEN ODER BALD ABLAUFEND" : "LÄUFT DEMNÄCHST AB")} (<GeleseneZahl n={baldAb.length} quelle={VW_PERSON_KEYS} />)</span></div>
           <div className="sec-b">
             {!baldAb.length && <VwLeer ic="⏳" text="Kein Dokument in der Warnfenster-Zone (J-30/J-7)." />}
             <div className="kf-liste">
@@ -416,10 +416,10 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
           <div className="sec-h"><span className="sec-n">{secIkone("📅")}</span>
             <span className="sec-t">
               {tt("Nachweise, die vor einer geplanten Schicht ablaufen")}
-              {Array.isArray(vorschau.dossiers) ? ` (${vorschau.dossiers.length})` : ""}
+              {!vorschauOffen ? ` (${vorschau.dossiers.length})` : ""}
             </span></div>
           <div className="sec-b">
-            {!Array.isArray(vorschau.dossiers)
+            {vorschauOffen
               ? (
                 <div className="empty vw-leer" data-anker="vorschau.verwaltung.ungelesen">
                   <span className="empty-ic">❓</span>
@@ -636,7 +636,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellung
                     && <span className="kf-chip rot" data-anker="verwaltung.uebersicht.gesperrt">{sperrChipText(gesperrtJeMa.get(ma.id))}</span>}</span>{angefragt && <div className="kf-item-g" data-testid="uebersicht-angefragt-gesperrt">🔒 {angefragt}</div>}</td>
                 {vw.dokumentTypen.map((t) => <td key={t.id}>{zelle(jeTyp.get(t.id))}</td>)}
               </tr>))}
-            {!zeilen.length && <tr><td colSpan={1 + vw.dokumentTypen.length} className="fns">{tt("Keine Mitarbeiter.")}</td></tr>}
+            {!zeilen.length && <tr><td colSpan={1 + vw.dokumentTypen.length} className="fns"><LeereListeStattZahl quelle="app:stammdaten" leer>{tt("Keine Mitarbeiter.")}</LeereListeStattZahl></td></tr>}
           </tbody></table>
         </div>
       </div>
@@ -745,7 +745,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🗂️")}</span>
-        <span className="sec-t">{tt("DOKUMENTTYPEN — REGISTER")} ({vw.dokumentTypen.length})</span>
+        <span className="sec-t">{tt("DOKUMENTTYPEN — REGISTER")} (<GeleseneZahl n={vw.dokumentTypen.length} quelle={VERWALTUNG_KEY} />)</span>
         <span className="grow" />
         {!form && !wacheFehler && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
           onClick={() => setForm({ name: "", kategorie: "schein", pflicht: false,

@@ -159,7 +159,7 @@ import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.js
 //  (`setP` / « 1-Klick einplanen »), jamais par un chemin à lui.
 const AssistentPanel=faul(()=>import("../modules/einsatzsteuerung/components/AssistentPanel.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // 30.09.2026 · Wortlaut 254 — la marque « Eigentum der Maßnahme » du Kasten.
-import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleEigentum.jsx";
+import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleEigentum.jsx"; import { erstNachAntwort } from "../modules/ln/erstNachAntwort.js";
 //  W6 (clause 249) : aucune saisie ne refuse lettre par lettre. Le champ
 //  garde le texte, ne juge qu'une valeur COMPLÈTE — sortie, Entrée, choix
 //  dans la liste — et dit son refus UNE FOIS, sous lui, avec son motif.
@@ -4744,7 +4744,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
       :-1);
     if(idx>=0&&data.weeks[idx])setWi(idx);
     // Notif dynamique : au clic, ouvrir le Kasten concerné EN GRAND (deep-link PlanEdit)
-    if(z.view==="plan"&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});
+    if(z.view==="plan"&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});if(z.view==="plan"&&z.bi!=null&&view!=="plan"){const w=data.weeks[idx>=0?idx:wi];if(w&&w.blocks&&w.blocks[z.bi])ortObjektFolgt.current="plan";/* h98 Punkt 7 : un seul « Zurück » */}
     // S-082 : « ouvre PRECISEMENT le LN » — l'ecran seul laissait
     // le manager chercher sa ligne dans une liste de la semaine.
     // 30.09.2026 · E3 — `unteransicht` VOYAGE AVEC LA CIBLE. Le lien « Im
@@ -4955,7 +4955,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
   useEffect(()=>{if(typeof window==="undefined"||!window.history)return;
     const z=ortZiel.current;
     if(z){if(z.pfad===ortPfad){ortZiel.current=null;ortSchreiben(ortPfad,true);}return;}
-    const folgt=ortObjektFolgt.current,folgtHier=!!folgt&&(ortPfad+"/").startsWith("/"+folgt+"/"),folgtDa=folgtHier&&ortPfad.includes("/person-");if(folgt&&(!folgtHier||folgtDa))ortObjektFolgt.current=null;const ersetzen=!ortGeschrieben.current||ortErsetzenNaechst.current||folgtDa;ortErsetzenNaechst.current=false;   /* P100-12 : l adresse de la personne REMPLACE celle de l écran qu on vient d ouvrir pour elle */
+    const folgt=ortObjektFolgt.current,folgtHier=!!folgt&&(ortPfad+"/").startsWith("/"+folgt+"/"),folgtDa=folgtHier&&/\/(person|kasten)-/.test(ortPfad);if(folgt&&(!folgtHier||folgtDa))ortObjektFolgt.current=null;const ersetzen=!ortGeschrieben.current||ortErsetzenNaechst.current||folgtDa;ortErsetzenNaechst.current=false;   /* P100-12 : l adresse de la personne REMPLACE celle de l écran qu on vient d ouvrir pour elle */
     ortSchreiben(ortPfad,ersetzen);ortGeschrieben.current=true;
   },[ortPfad]);
   const linkKopieren=()=>{const url=window.location.origin+"/?ort="+encodeURIComponent(ortPfad);
@@ -9470,7 +9470,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     tageMitName.forEach(d=>{try{const eff=effektivePerson(row.perDay[d],data.stammdaten);meldeEntfernt(bi,pi,d,eff.name,eff.maId);meldeAenderung(bi,d,null,pi);}catch(err){console.warn("[plan] Änderungs-Notif",err);}});   // 27.10.2026 R3.3 : die geloeschte Zeile verliert ihre Glocken und bekommt kein « neu bestätigen »
     mut(w=>{w.blocks[bi].pers.splice(pi,1);});
     logEreignis({domaene:"plan",aktion:"personenzeile_geloescht",ref:week.tag,vorher:namen.join(", ")||null,nachher:null,
-      details:{bi,pi,grund:zeileGrund}}).catch(()=>{});
+      details:{bi,pi,grund:zeileGrund,baustelle:((week.blocks[bi]||{}).titles||[]).find(Boolean)||null}}).catch(()=>{});
     toast(tt("Zeile gelöscht"));
     // Wortlaut 456 ③ (08.10.2026) : les rangées sous `pi` sont remontées d'un
     // cran ; leurs Bestätigungen et leurs constats de Durchführung, clés par
@@ -9555,7 +9555,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           lnOffen:!!(b&&b.days&&b.days[d]&&clean(b.days[d].ln))}});
       logEreignis({domaene:"planung",aktion:"aus_schicht_entfernt",
         ref:{weekTag:week.tag,block:bi,tag:d,baustelle},nachher:clean(altName),
-        details:entferntMitMaId({wirkung:{bestaetigungenZurueck:1,betroffene:[clean(altName)],
+        details:entferntMitMaId({funktion:(((((b||{}).pers||[])[pi]||{}).perDay||[])[d]||{}).funktion||null,wirkung:{bestaetigungenZurueck:1,betroffene:[clean(altName)],
           fahrgemeinschaft:fgSt==="fahrer"||fgSt==="mitfahrer",
           material:(b&&b.mat?b.mat:[]).filter(m=>(+(m.tag??0))===d).length,
           notifikationen:1},folgen:imp.folgen},{maId:altId,name:altName,stammdaten:data.stammdaten})})   /* 22.11 (AUS) : + details.maId */
@@ -14397,7 +14397,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
     ziel.forEach(e=>{const m=maByName(data.stammdaten,e.name);if(!m)return;
       add.push({id:uid(),maId:m.id,name:e.name,from:"dispo",topic:"ln",
         text:`📄 LN fehlt: ${title} · ${dd?dateLabel(dd):""} — bitte den Leistungsnachweis in der App hochladen oder ein Foto an die Disposition senden. Danke!`,ts:now,rd:true,rm:false});});
-    if(add.length){setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));toast(ft3()?`${tt("Nachricht gesendet")}: ${sakName||add.length+" "+tt("Teammitglieder")}`:`Nachricht an ${sakName||add.length+" Teammitglieder"} gesendet`);}
+    if(add.length){erstNachAntwort(setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add)),toast,ft3()?`${tt("Nachricht gesendet")}: ${sakName||add.length+" "+tt("Teammitglieder")}`:`Nachricht an ${sakName||add.length+" Teammitglieder"} gesendet`);}
     else toast(tt("Kein Mitarbeiter gefunden"),"warn");};
   const sakraMsg=(r)=>sakraAn(r.title,r.dd,r.team,r.sak,r);
   // ============================================================
@@ -14600,7 +14600,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
       ziele.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m)return;
         add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"ln",
           text:`📄 LN fehlt · ${r.title} · ${tt(DAYS[r.d])}${r.dd?" "+dateLabel(r.dd):""} — bitte hochladen.`,ts:now,rd:true,rm:false});});});
-    setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt("Kein Mitarbeiter gefunden"),"warn");else toast(ft3()?`${add.length} ${tt("Erinnerung(en) gesendet")}`:`${add.length} Erinnerung(en) gesendet`);};
+    const lauf=setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt("Kein Mitarbeiter gefunden"),"warn");else erstNachAntwort(lauf,toast,ft3()?`${add.length} ${tt("Erinnerung(en) gesendet")}`:`${add.length} Erinnerung(en) gesendet`);};
   // 24.09.2026 — un rec SANS statut (st "") est un LN manquant, comme le dit
   // mapStatus (« angefordert ») : c'est l'état que laisse la reprise d'un LN
   // reçu hors app, qui garde sa trace `akzeptanzZurueck`. Mesuré sur le
@@ -19588,7 +19588,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
   const maDokumente=maAnzeige.dokumente;
   // QUI SIGNE : le nom du compte, son dossier et son profil. Jamais un
   // libellé de rôle — un rôle ne signe pas (Wortlaut 260).
-  const maPerson=useMemo(()=>({name,maId:me?me.id:null,drole:"mitarbeiter"}),[name,me]);const maUnterschreiber=useMemo(()=>unterschriftPerson(maPerson,{konto,mitarbeiter:data.stammdaten?.mitarbeiter||null}),[maPerson,konto,data.stammdaten]);/* QCM MSK.A (30.10.2026) — la carte « Heute » du démarrage allégé. JAMAIS sous nurLesen/viewAs : elle porte le compte CONNECTÉ, et en vue empruntée elle appartiendrait au mauvais — le cas « téléphone partagé ». Interrupteur ma:heute_karte, ÉTEINT : rien n'est posé tant qu'il l'est. */const maHeuteKonto=(nurLesen||viewAs)?null:kontoAktuell();const maHeuteAn=useMemo(()=>heuteKarteSchalterLesen(schalterAn),[]);   /* T44 · kastenKarte (16.11, DIAG) : kastenKarte(clé) était toujours faux ; schalterAn + clé de lecture ma:heute_karte_lesung (AUS) */useEffect(()=>{if(!maHeuteKonto||!maHeuteAn)return;heuteKarteSchreiben(heuteKarteBauen({zeilen:nextShifts(data,name).slice(0,15).map(e=>({tag:isoDay(e.start),ort:e.baustelle,zeit:e.uhrzeit})),konto:maHeuteKonto,heute:isoDay(new Date())}),undefined,{schalter:true});},[data,name,maHeuteKonto,maHeuteAn]);   // K1-BAU-SIGNATUR : die maId der Unterschrift wie am Server (Profil, E-Mail, dann Name — lib/dokument/unterschriftKennung.js)
+  const maPerson=useMemo(()=>({name,maId:me?me.id:null,drole:"mitarbeiter"}),[name,me]);const maUnterschreiber=useMemo(()=>unterschriftPerson(maPerson,{konto,mitarbeiter:data.stammdaten?.mitarbeiter||null}),[maPerson,konto,data.stammdaten]);/* QCM MSK.A (30.10.2026) — la carte « Heute » du démarrage allégé. JAMAIS sous nurLesen/viewAs : elle porte le compte CONNECTÉ, et en vue empruntée elle appartiendrait au mauvais — le cas « téléphone partagé ». Interrupteur ma:heute_karte, ÉTEINT : rien n'est posé tant qu'il l'est. */const maHeuteKonto=(nurLesen||viewAs)?null:kontoAktuell();const maHeuteAn=useMemo(()=>heuteKarteSchalterLesen(schalterAn),[]);   /* T44 · kastenKarte (16.11, DIAG) : kastenKarte(clé) était toujours faux ; schalterAn + clé de lecture ma:heute_karte_lesung (AUS) */useEffect(()=>{if(!maHeuteKonto||!maHeuteAn)return;heuteKarteSchreiben(heuteKarteBauen({zeilen:nextShifts(data,name,new Date(new Date().setHours(-18,0,0,0))).slice(0,15).map(e=>({tag:isoDay(e.start),ort:e.baustelle,zeit:e.uhrzeit,von:e.von,bis:e.bis})),konto:maHeuteKonto,heute:isoDay(new Date())}),undefined,{schalter:true});},[data,name,maHeuteKonto,maHeuteAn]);   // K1-BAU-SIGNATUR : die maId der Unterschrift wie am Server (Profil, E-Mail, dann Name — lib/dokument/unterschriftKennung.js)
   // 07.10.2026 · SMART v2 (concept V2 §4.2 dernier tableau, §5 ligne 1) — LA
   // VORSCHAU RESTREINTE À LUI : `vorschauFuerPerson` appelle la Vorschau de la
   // maison et ne garde que SES pièces et SES vacations, AVANT l'écran. La

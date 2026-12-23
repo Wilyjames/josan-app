@@ -186,8 +186,8 @@ describe("Abläufe nach dem Planspiel", () => {
     const l = ablaeufeSicht(Q, O).eintraege, h = renderToStaticMarkup(<Ablaeufe quellen={Q} heute={PROBE_HEUTE} />); expect(l.find((e) => e.id === "v3").tag).toMatch(/^(seit|bis) (Mo|Di|Mi|Do|Fr|Sa|So) \d\d\.\d\d\.$/);
     for (const e of l.slice(0, 5)) if (e.tag) expect(h).toContain(`<span class="abn-tag">${e.tag}</span> · `);
   });
-  it("ein persönliches Papier im freien Text: nur wer medizinische Unterlagen lesen darf", () => {
-    const D = probeDossiers(); D.ketten.find((x) => x.kette.id === "v3").kette.kontext.anlass = "Aufenthaltstitel abgelaufen";
-    for (const profil of ALLE_PROFILE) expect([profil, JSON.stringify(ablaeufeSicht({ ...Q, dossiers: D }, { ...O, profil })).includes("Aufenthaltstitel")]).toEqual([profil, ["master", "chefin", "verwaltung"].includes(profil)]);
+  it("eine Untersuchung im freien Text: nur wer medizinische Unterlagen lesen darf", () => {
+    const D = probeDossiers(); D.ketten.find((x) => x.kette.id === "v3").kette.kontext.anlass = "Bahnarzt-Untersuchung abgelaufen";
+    for (const profil of ALLE_PROFILE) expect([profil, JSON.stringify(ablaeufeSicht({ ...Q, dossiers: D }, { ...O, profil })).includes("Bahnarzt")]).toEqual([profil, ["master", "chefin", "verwaltung"].includes(profil)]);
   });
 });

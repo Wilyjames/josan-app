@@ -535,7 +535,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
         <div className="sec-b">
           <div className="hint">{tt("Genehmigte Urlaube und Krankmeldungen sowie „kann nicht“-Tage der Mitarbeiter. Alles hier WIRKT bereits: Abwesende erscheinen nicht im Planungs-Vorschlag, werden bei der Zuweisung markiert, das Cockpit warnt — und der Lohn folgt den Regeln (Konditionen).")}</div>
           <div className="abw-heute">
-            <b>{tt("Heute abwesend")} ({heute.length}):</b>
+            <b>{tt("Heute abwesend")} ({zahlOderStrich(heute.length, "state:antraege")}):</b>
             {!heute.length && abwUngelesen ? <span role="status">{tt("nicht gelesen — die Abwesenheiten konnten nicht geladen werden")}</span> : !heute.length && <span className="abw-alle-da">{tt("niemand — alle an Bord")} 💪</span>}
             {heute.map((h) => (
               <span key={h.name} className="abw-chip">{ART_IC[h.art] || "•"} {h.name}</span>))}

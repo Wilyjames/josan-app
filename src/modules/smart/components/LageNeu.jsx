@@ -80,7 +80,7 @@ function Auftraege({ auftraege, onAssistent }) {
 }
 
 /** Le jour du salut, court : « Mi 23.12. » (la semaine suit). */
-const kurzDatum = (d) => `${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][d.getDay()]} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`;
+const kurzDatum = (d) => (isNaN(d) ? "" : `${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][d.getDay()]} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`);
 const hatAnker = (a) => { try { return !!document.querySelector(`[data-anker="${CSS.escape(a)}"]`); } catch { return true; } };
 
 /** Un bloc fermé, sur une ligne de hauteur fixe ; ouvert, son contenu, sur place (monté seulement là). `laedt` : une petite marque à droite, sa place est toujours gardée. */
@@ -115,7 +115,7 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
   }); }, []);
   return (
     <Zn data-anker="lage.neu" className="zn lgn">
-      <header className="lgn-gruss"><h2>{tt(grussFuer(zeit))}{vn ? `, ${vn}` : ""}</h2><p title={startDatum(zeit)}>{kurzDatum(zeit)} · {startKw(zeit)}</p></header>
+      <header className="lgn-gruss"><h2>{tt(grussFuer(zeit))}{vn ? `, ${vn}` : ""}</h2><p title={startDatum(zeit)}>{[kurzDatum(zeit), startKw(zeit)].filter(Boolean).join(" · ")}</p></header>
       {alt ? alt("oben") : null}
       <Block anker="lage.liegt" knopf="lage.beidir" titel={<><b>{tt("Bei dir")}:</b> {stand}</>} rot={dringend > 0} laedt={nochNicht || !!(l.laedt && l.laedt.length)} auf={auf} setAuf={setAuf}>
         {l && l.hinweis ? <p className="zn-hinweis">{tt(l.hinweis)}</p> : null}

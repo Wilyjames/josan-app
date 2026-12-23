@@ -83,7 +83,7 @@ export function istAbdeckung(q, prognose, montag) {
   let b;
   try {
     b = prognose({ weeks: q.weeks, sd: q.sd || null, verf: q.verf || null, antraege: Array.isArray(q.antraege) ? q.antraege : null,
-      schulungen: Array.isArray(vw.schulungen) ? vw.schulungen : null, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen,
+      schulungen: Array.isArray(vw.schulungen) ? vw.schulungen : null, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen || null,
       qualis: Array.isArray(q.qualis) ? q.qualis : null, projekte: null, horizontKW: 1, jetzt: mittag(montag) });
   } catch { b = null; }
   const ab = abdeckung4Wochen(b, 1);

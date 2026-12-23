@@ -207,6 +207,9 @@ export const ROLLEN16_APP = Object.freeze([
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
+  Object.freeze(["if(add.length){erstNachAntwort(setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add)),toast,ft3()?`${tt(\"Nachricht gesendet\")}: ${sakName||add.length+\" \"+tt(\"Teammitglieder\")}`:`Nachricht an ${sakName||add.length+\" Teammitglieder\"} gesendet`);}", "if(add.length){setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));toast(ft3()?`${tt(\"Nachricht gesendet\")}: ${sakName||add.length+\" \"+tt(\"Teammitglieder\")}`:`Nachricht an ${sakName||add.length+\" Teammitglieder\"} gesendet`);}"]),
+  Object.freeze(["    const lauf=setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt(\"Kein Mitarbeiter gefunden\"),\"warn\");else erstNachAntwort(lauf,toast,ft3()?`${add.length} ${tt(\"Erinnerung(en) gesendet\")}`:`${add.length} Erinnerung(en) gesendet`);};", "    setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt(\"Kein Mitarbeiter gefunden\"),\"warn\");else toast(ft3()?`${add.length} ${tt(\"Erinnerung(en) gesendet\")}`:`${add.length} Erinnerung(en) gesendet`);};"]),
+  Object.freeze([" import { erstNachAntwort } from \"../modules/ln/erstNachAntwort.js\";", ""]),
   Object.freeze(["warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from \"../modules/einsatzsteuerung/karteGruende1223.js\"; import { ", ""]),
   Object.freeze(["import { useVorausNachholen } from \"../modules/zwillingRegler/q2/vorausNachholen1223.js\"; import { prognoseArt } from \"../modules/zwillingRegler/q2/bandPrognose.js\"; ", ""]),
   Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
@@ -307,6 +310,12 @@ export const LN_APP = Object.freeze([
   Object.freeze([" import { lnSchichtBeendet } from \"../modules/ln/logic.js\";", ""]),
   Object.freeze(["if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;", ""]),
 ]);
+// Z4 (23.12, c4/fix-ma-heute-6h-1223) : SANS clé, la carte « Heute » part d'hier 00:00 (la nuit qui court encore) — une Schicht commencée depuis plus de 6 h reste celle d'aujourd'hui ; banc ma-heute-6h-1223.
+export const Z4_HEUTE_APP = Object.freeze([
+  Object.freeze(["zeilen:nextShifts(data,name,new Date(new Date().setHours(-18,0,0,0))).slice(0,15).map(e=>({tag:isoDay(e.start),ort:e.baustelle,zeit:e.uhrzeit,von:e.von,bis:e.bis}))", "zeilen:nextShifts(data,name).slice(0,15).map(e=>({tag:isoDay(e.start),ort:e.baustelle,zeit:e.uhrzeit}))"]),
+]);
+/** Z4 : la première écriture (b414d6a07cd), seulement pour lire chaque commit à part. */
+const Z4_HEUTE_ERST = Object.freeze([Object.freeze(["zeilen:nextShifts(data,name,new Date(new Date().setHours(0,0,0,0))).slice(0,15)", "zeilen:nextShifts(data,name).slice(0,15)"])]);
 // Z5 (23.12, c4/ma-geht-1223) : la bande des Schichten d'une personne partie (stammdaten:austritt_schichten_1223, AUS : null) ; bancs austritt-plan-1223.
 export const Z5_AUS_APP = Object.freeze([
   Object.freeze(["conf2=null,zeitbefunde=null,setWi,", "conf2=null,zeitbefunde=null,"]),
@@ -320,6 +329,9 @@ const Z5_AUS_ERST = Object.freeze([
 ]);
 // A5-MITTEILUNGEN (23.12, c4/app-a5-mitteilungen-1223) : SANS clé, le message privé écrit depuis une Baustelle s'ouvre dans son fil ; prouvé par les bancs a5-mitteilungen.
 export const A5_APP = Object.freeze([
+  // C4 KLARE SÄTZE (23.12) : le Verlauf écrit la Baustelle d'une ligne de personne supprimée, et la fonction de qui quitte une Schicht
+  ["grund:zeileGrund,baustelle:((week.blocks[bi]||{}).titles||[]).find(Boolean)||null}", "grund:zeileGrund}"],
+  ["{funktion:(((((b||{}).pers||[])[pi]||{}).perDay||[])[d]||{}).funktion||null,wirkung:", "{wirkung:"],
   Object.freeze(["maTeamStart(z,n)", "maTeamStart(z)"]),
   Object.freeze(["dispo={dispoUnread} nurLesen={nurLesen}/>", "dispo={dispoUnread}/>"]),
   Object.freeze(["onTeamFaden:(z)=>{setTeamZiel(z);setTab(\"chat\");},", ""]),
@@ -546,7 +558,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

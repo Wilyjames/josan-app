@@ -37,7 +37,7 @@ describe("Ereignisse des Servers", () => {
     auf.liste = "[]"; const vor = fakt({ id: "vorwarnung:ab", regel: "frist_droht", schwere: "orange", titel: "Frist heute: Rechnung zur Woche fehlt", frist: "2030-01-09", daten: { quelle_fakt: "kompass:rechnung_fehlt:1", quelle_regel: "rechnung_fehlt", vor_der_abweichung: true } });
     const quelle = fakt({ id: "kompass:rechnung_fehlt:1", quelle: "kompass", regel: "rechnung_fehlt", titel: "R", frist: "2030-01-09", daten: { baustelle: "Musterstadt" } });
     setzen([vor]); const a = listeAusApp("einsatzleiter", { jetzt }); expect(a.eintraege.length).toBe(1);
-    expect(a.eintraege[0]).toMatchObject({ was: WORTE.rechnung_fehlt.was, folge: WORTE.rechnung_fehlt.folge, geste: WORTE.rechnung_fehlt.geste, bis: "heute", regel: "frist_droht" }); expect(a.eintraege[0].warum).toMatch(/Rechnungs-Nr/);
+    expect(a.eintraege[0]).toMatchObject({ was: WORTE.rechnung_fehlt.was, folge: WORTE.rechnung_fehlt.folge, geste: WORTE.rechnung_fehlt.geste, bis: "heute", regel: "frist_droht" }); expect(a.eintraege[0].warum).toMatch(/Rechnungs-Nr.*Nummer am Kasten/);
     setzen([quelle, vor]); const b = listeAusApp("einsatzleiter", { jetzt }); expect(b.eintraege.length).toBe(1); // A1 (23.12, zwillingZustand/zustand.js) : la file écarte déjà le préavis dont le fait est là, avec la clé ou sans : un seul point, plus deux
     expect(b.zahlen.offen).toBe(1); expect(b.eintraege[0]).toMatchObject({ regel: "rechnung_fehlt", wo: "Musterstadt", anzahl: 1, bis: "heute" }); expect(b.eintraege[0].ids).toEqual(["rechnung_fehlt:1"]);
     expect(b.gruppen.reduce((n, g) => n + g.anzahl, 0)).toBe(1);
@@ -52,7 +52,7 @@ describe("Ereignisse des Servers", () => {
     const FAELLE = { faelle: [fall("ln-b", "Leistungsnachweis fehlt", { zustaendig: "lnb", baustelle: "Spätort", fristIso: "2030-01-12" }), fall("ln-a", "Leistungsnachweis fehlt", { zustaendig: "lnb", baustelle: "Frühort", fristIso: "2030-01-10" }), fall("p", "Panne oder Schaden", { titel: "Bus 5 Panne: gemeldet" }), fall("s", "Stelle unbesetzt", { titel: "Testdorf: eine SI fehlt am 11.01.2030", baustelle: "Testdorf", fristIso: "2030-01-11T06:00" })], nichtGelesen: [] };
     const l = listeAusApp("einsatzleiter", { jetzt, dazu: { FAELLE } }).eintraege, von = (r) => l.find((e) => e.regel === r);
     expect(von("lv_waechter")).toMatchObject({ was: "Fast alles ist abgerufen", wo: "Projekt Übung, Los 1", geste: "Nachtrag prüfen" }); expect(von("ln_fehlt").wo).toMatch(/^zuerst: Frühort, bis Do 10\.01\.2030$/);
-    expect(von("panne")).toMatchObject({ was: "Bus 5 Panne: gemeldet", folge: WORTE.panne.folge, geste: "Fahrzeug öffnen" }); const s = l.find((e) => e.id === "s"); expect(s.was).toBe("Testdorf: eine SI fehlt"); expect(s.wann).toContain("11.01.2030");
+    expect(von("panne")).toMatchObject({ was: "Bus 5 Panne: gemeldet", folge: WORTE.panne.folge, geste: "Schicht prüfen" }); const s = l.find((e) => e.id === "s"); expect(s.was).toBe("Testdorf: eine SI fehlt"); expect(s.wann).toContain("11.01.2030");
   });
   it("dieselbe leere Schicht als Ereignis und als Fall: eine Zeile ; derselbe Tag, eine andere Baustelle: zwei", () => {
     auf.liste = "[]"; const W = "07.01-13.01.30", ref = (b, d) => `ereignis:ausfall:schicht:${kurzHash(`schicht:${W}|${b}|${d}`)}`, ereignis = (b, d) => fakt({ id: ref(b, d), regel: "ausfall", titel: "Schicht ohne Besetzung · 10.01.2030", daten: { tag: "2030-01-10", ziel: "plan" } });

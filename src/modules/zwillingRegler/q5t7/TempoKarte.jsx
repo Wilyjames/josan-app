@@ -9,7 +9,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
-import { schalterAn } from "../../../data/backendFlag.js";
+import { schalterAn } from "../../../data/backendFlag.js"; import { planTagUngelesen } from "../../../lib/planUngelesen.js";
 import { ketteVoll, anteileAusHistorie, sollJeGliederVoll } from "../leitstand/kette.js";
 import { zeitraumFenster } from "../leitstand/ausnahmen.js";
 import { istStandard } from "../eineSeite/sollZieleRein.js"; import { leitstandPorten, refusText } from "../leitstand/laden.js";
@@ -126,9 +126,9 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
               ))}
               {k.tag.basis_h > 0 && k.tag.profile.length ? k.tag.profile.map((p) => (
                 <li key={p.nr} data-stufe="tag" data-glied={p.nr}><span>{tt("Heute")} · {tt(p.label)}</span><b>{std(p.soll_h)}</b><small>{`${tt(DROLE_LABEL[p.profil] || p.profil)} · ${pz(p.anteil)} ${tt("von")} ${std(k.tag.basis_h)}`}</small></li>
-              )) : <li data-stufe="tag"><span>{tt("Heute")}</span><b>—</b><small>{tt("Heute ist keine Schicht geplant.")}</small></li>}
+              )) : <li data-stufe="tag"><span>{tt("Heute")}</span><b>—</b><small>{tt(planTagUngelesen([]) ? "Der Plan von heute ist nicht gelesen." : "Heute ist keine Schicht geplant.")}</small></li>}
               <li data-stufe="schicht"><span>{tt("Schichten bestätigen")}</span><b>{k.schicht.mussBestaetigt == null || !k.schicht.schichten ? "—" : `${k.schicht.bestaetigt} / ${k.schicht.mussBestaetigt}`}</b>
-                <small>{!k.schicht.schichten ? tt("Heute ist keine Schicht geplant.") : k.schicht.fehlen ? `${tt("Es fehlen")} ${k.schicht.fehlen} ${tt(k.schicht.fehlen === 1 ? "Bestätigung" : "Bestätigungen")} ${tt("für heute")}` : tt("Für heute erreicht")}</small></li>
+                <small>{!k.schicht.schichten ? tt(planTagUngelesen([]) ? "Der Plan von heute ist nicht gelesen." : "Heute ist keine Schicht geplant.") : k.schicht.fehlen ? `${tt("Es fehlen")} ${k.schicht.fehlen} ${tt(k.schicht.fehlen === 1 ? "Bestätigung" : "Bestätigungen")} ${tt("für heute")}` : tt("Für heute erreicht")}</small></li>
             </ul>
           ) : <p>{tt("Noch kein Soll — weder gesetzt noch ableitbar.")}</p>}
         </div>
