@@ -15,23 +15,57 @@ export function kwVon(tag) {
   const [j, m, t] = tag.split('-').map(Number), d = new Date(Date.UTC(j, m - 1, t)); d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7))
   return Math.ceil(((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86400000 + 1) / 7)
 }
+/** Rend la main au navigateur (dessin, doigts) : scheduler.yield s'il existe, sinon un tour de boucle. */
+export const durchatmen = () => (typeof scheduler !== 'undefined' && scheduler && typeof scheduler.yield === 'function' ? scheduler.yield() : new Promise((r) => setTimeout(r, 0)))
+/** Un calcul sur une longue liste, par tranches de quelques millisecondes : l'écran ne se fige pas. Même ordre, même résultat que `liste.map(fn)`. */
+export async function inScheiben(liste, fn, { ms = 12, atmen = durchatmen } = {}) {
+  const aus = []; let t = Date.now()
+  for (let i = 0; i < liste.length; i++) { aus.push(await fn(liste[i], i)); if (Date.now() - t >= ms) { await atmen(); t = Date.now() } }
+  return aus
+}
+const warte = (ms) => new Promise((r) => setTimeout(r, ms))
+/** L'erreur d'une lecture, en clair ; `gesperrt` = le serveur refuse (droit), ce n'est pas une panne. */
+function leseFehler(tabelle, error) {
+  const e = new Error(`${tabelle}: ${error.message || error.code || 'nicht gelesen'}`)
+  e.code = String(error.code || ''); e.gesperrt = e.code === '42501' || error.status === 401 || error.status === 403
+  return e
+}
+const NETZ = /fetch|network|timeout|load failed|kein Netz|50[234]/i
 /**
  * @param {object} o  sb : le client Supabase de l'app (src/supabase.js) ; jetzt : instant de la lecture (ms) ; profil : rôle de la session ('chefin' …)
+ *                    alt : le contexte du passage d'avant ; ses résultats sont repris (copiés), chacun avec l'heure de SA lecture
  */
-export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin' } = {}) {
-  const { tag, uhr } = berlin(jetzt), werte = new Map(), merk = new Map()
+export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', alt: vorher = null } = {}) {
+  const alt = vorher && vorher.profil === profil ? vorher : null   // un autre profil ne reprend rien : ce que l'un a lu, l'autre n'a peut-être pas le droit de le voir
+  const { tag, uhr } = berlin(jetzt), merk = new Map()
+  const werte = new Map(alt ? alt.werte : []), zeiten = new Map(alt ? alt.zeiten : []), letzte = new Map(alt ? alt.letzte : [])
   const K = {
     sb, jetzt, profil, heute: tag, uhr, montag: montagVon(tag), kw: kwVon(tag), werte,
-    /** Un calcul partagé par plusieurs Teile, fait une seule fois par passage. */
-    einmal(name, fn) { if (!merk.has(name)) merk.set(name, Promise.resolve().then(fn)); return merk.get(name) },
-    /** Toutes les lignes d'une table, par pages de 1000, avec la session de l'utilisateur. Une erreur est une erreur : le Teil est alors « nicht gelesen ». */
-    async alle(tabelle, spalten = '*', filter = (q) => q) {
-      const aus = []
-      for (let von = 0; ; von += 1000) {
-        const { data, error } = await filter(sb.from(tabelle).select(spalten)).range(von, von + 999)
-        if (error) throw new Error(`${tabelle}: ${error.message || error.code || 'nicht gelesen'}`)
-        aus.push(...(data || [])); if (!data || data.length < 1000) return aus
+    /** Par nom livré : l'instant de sa lecture. */
+    zeiten,
+    /** Ce qui n'est plus lu, avec sa dernière valeur et SON heure : { wert, gelesen }. À montrer seulement avec cette heure. */
+    letzte,
+    atmen: durchatmen, inScheiben,
+    /** Un calcul partagé par plusieurs Teile, fait une seule fois par passage. Un échec n'est pas gardé : le suivant réessaie. */
+    einmal(name, fn) { if (!merk.has(name)) { const p = Promise.resolve().then(fn); merk.set(name, p); p.catch(() => { if (merk.get(name) === p) merk.delete(name) }) } return merk.get(name) },
+    /**
+     * Toutes les lignes d'une table, par pages de 1000, avec la session de l'utilisateur. Une erreur est une erreur : le Teil est alors « nicht gelesen ».
+     * `ordnung` : la colonne unique qui range les pages (« id » par défaut). Sans ordre, deux pages peuvent se répéter ou sauter des lignes :
+     * dès qu'il y a plus d'une page, tout est relu rangé. Une coupure du réseau est retentée une fois.
+     */
+    async alle(tabelle, spalten = '*', filter = (q) => q, { ordnung = null } = {}) {
+      const seite = async (von, ord) => {
+        for (let versuch = 0; ; versuch++) {
+          let q = filter(sb.from(tabelle).select(spalten)); if (ord) q = q.order(ord)
+          let r; try { r = await q.range(von, von + 999) } catch (e) { r = { error: e } }
+          if (!r.error) return r.data || []
+          if (versuch === 0 && NETZ.test(`${r.error.message || ''} ${r.status || ''}`)) { await warte(400); continue }
+          throw leseFehler(tabelle, { message: r.error.message, code: r.error.code, status: r.status })
+        }
       }
+      const erste = await seite(0, ordnung); if (erste.length < 1000) return erste
+      const ord = ordnung || 'id', aus = ordnung ? erste : await seite(0, ord)
+      for (let von = 1000; ; von += 1000) { const d = await seite(von, ord); for (const z of d) aus.push(z); if (d.length < 1000) return aus }
     },
   }
   // K.BAU au lieu de K.werte.get('BAU') ; un nom inconnu est une faute de l'auteur du Teil, dite tout de suite
