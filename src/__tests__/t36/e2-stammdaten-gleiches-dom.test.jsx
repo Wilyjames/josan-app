@@ -66,10 +66,10 @@ describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => 
   // (tous les modules posés), sinon le HTML dépendrait de l'heure d'arrivée d'un import.
   beforeAll(async () => {
     let vorher = "";
-    for (let runde = 0; runde < 60; runde++) {
-      let jetzt = "";
-      for (const [, props] of FAELLE) jetzt += sha(await rendern(props));
-      if (jetzt === vorher) return;
+    for (let runde = 0; runde < 600; runde++) {
+      let jetzt = "", laedt = false;
+      for (const [, props] of FAELLE) { const html = await rendern(props); jetzt += sha(html); laedt = laedt || html.includes("skel-lade"); }
+      if (jetzt === vorher && !laedt) return;   // 23.12 : tant qu'un écran faul() montre son squelette, rien n'est posé (machine chargée)
       vorher = jetzt;
       await new Promise((r) => setTimeout(r, 50));
     }

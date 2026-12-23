@@ -1,0 +1,23 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/nehmen.js b/docs/plan-1217/planspiel-direkt-1223/seite/nehmen.js
+index dacd200..d76fd07 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/nehmen.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/nehmen.js
+@@ -44,14 +44,15 @@ const NEHMEN = (() => {
+     const pers = [...new Set(W.flatMap(s => s.bes.map(q => q.p)).filter(p => p >= 0))];
+     for (const p of pers) if (spaeter('aus', p) || spaeter('ab', p)) { const was = AN.aus[p] ? 'fällt bis Sonntag aus' : 'springt nicht mehr ein';
+       dazu({ key: 'person:' + p, name: 'Person', wer: NM(p), p, z: 'x', ids: idsVon(s => s.bes.some(q => q.p === p)), sig: '', nein: 'Schichten freigeben (Probe)', kurz: was, grund: was, text: NM(p) + ' ' + was + ': Diese Annahme kam nach der Übernahme. Der übernommene Vorschlag rechnet noch mit dieser Person.' }); }
+-    /* 3 · Qualifikation je Person: Die Verfügbarkeit klärt die Antwort der Person. Ein Nachweis, der nicht geprüft ist, bleibt auch nach der Zusage offen. */
++    /* 3 · Qualifikation je Person: Die Verfügbarkeit klärt die Antwort der Person. Ein Nachweis, der nicht geprüft ist, bleibt auch nach der Zusage offen.
++       Sagt die App „nicht gesperrt“ (keine Sperre eingeschaltet), ist es eine Erinnerung: Sie steht im Text und hält nichts auf (Chef, 23.12.). */
+     for (const p of pers) {
+       const bes = W.flatMap(s => s.bes.filter(q => q.p === p)), fn = [...new Set(bes.map(q => q.fn).filter(Boolean))];
+       const gruende = [...new Set(bes.filter(q => !q.sicher).flatMap(q => (q.gr && q.gr.length ? q.gr : ['noch zu bestätigen']).flatMap(t => String(String(t).split(/noch zu bestätigen:\s*/)[1] || t).split(/;\s*/))).map(t => t.trim()).filter(Boolean))];
+-      const verf = gruende.filter(t => /Verfügbarkeit/.test(t)), rest = gruende.filter(t => !/Verfügbarkeit/.test(t)), wartet = verf.length > 0 && antwortVon(p) !== 'ja', nachweis = /Nachweis/.test(rest.join(' '));
++      const verf = gruende.filter(t => /Verfügbarkeit/.test(t)), merk = gruende.filter(t => /laut App nicht gesperrt/.test(t)), rest = gruende.filter(t => !/Verfügbarkeit|laut App nicht gesperrt/.test(t)), wartet = verf.length > 0 && antwortVon(p) !== 'ja', nachweis = /Nachweis/.test(rest.join(' '));
+       const c = dazu({ key: 'quali:' + p, name: 'Qualifikation', wer: NM(p), p, z: rest.length ? 'w' : 'ok', ids: idsVon(s => s.bes.some(q => q.p === p)), sig: rest.join('|'), hebel: ['ab', p], grund: nachweis ? 'Nachweis fehlt' : 'Qualifikation nicht bestätigt',
+         ja: nachweis ? 'Nachweis geprüft (Probe)' : 'Geklärt (Probe)', nein: nachweis ? 'Nachweis fehlt (Probe)' : 'Scheitert (Probe)', los: 'Annahme lösen', kurz: rest.join('; ') });
+-      c.text = (fn.length ? 'Gebraucht: ' + fn.join(', ') + '. ' : '') + (rest.length ? (c.probe ? 'Angenommen (Probe): ' + rest.join('; ') + ' ist geklärt.' : 'Offen: ' + rest.join('; ') + '.') : 'Alle Nachweise gelten.') + (verf.length ? (wartet ? ' Verfügbarkeit: Sie klärt sich mit der Antwort der Person.' : ' Verfügbarkeit: mit der Zusage erklärt.') : '');
++      c.text = (fn.length ? 'Gebraucht: ' + fn.join(', ') + '. ' : '') + (rest.length ? (c.probe ? 'Angenommen (Probe): ' + rest.join('; ') + ' ist geklärt.' : 'Offen: ' + rest.join('; ') + '.') : merk.length ? '' : 'Alle Nachweise gelten.') + (merk.length ? ' Erinnerung: ' + [...new Set(merk.map(t => t.replace(/\s*[–-]\s*laut App nicht gesperrt.*$/, '')))].join('; ') + '. Die Verwaltung kümmert sich, kein Sperrgrund.' : '') + (verf.length ? (wartet ? ' Verfügbarkeit: Sie klärt sich mit der Antwort der Person.' : ' Verfügbarkeit: mit der Zusage erklärt.') : '');
+       if (wartet) { c.wartet = true; if (c.z === 'ok') { c.z = 'w'; c.roh = 'w'; c.nurAntwort = true; c.kurz = 'Antwort fehlt'; } }
+     }
+     /* 4 · je Person und Baustelle: der Weg (Anreise), der Platz für die Fahrt und das Bett */

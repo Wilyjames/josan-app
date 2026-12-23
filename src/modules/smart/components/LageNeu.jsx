@@ -27,7 +27,7 @@ const AUFTRAG = { offen: ["Wartet auf dein Ja", "gelb"], erledigt: ["Erledigt", 
 // ici, le premier groupe ne tient que des échéances dépassées : une facture impayée depuis samedi ne « passiert » pas « gerade »
 const TITEL = Object.freeze({ jetzt: "Schon überfällig" });
 // `seit` d'une Meldung est toujours une Frist dépassée ; celui d'un Vorgang, son début
-const ueberfaellig = (e) => !!e.seit && (e.seit === e.tag || e.art === "meldung");
+const ueberfaellig = (e) => !!e.vorbei || (!!e.seit && (e.seit === e.tag || e.art === "meldung"));
 // un cas que l'app calcule seule n'a pas de dossier (« Der Fakt steht nicht mehr in der Liste ») : « Fall öffnen » déplie ses réponses ici
 const ohneDossier = (e) => e.art === "fall" && e.ids.length === 1 && e.ziel.view === "lage";
 /** Une cause, la ligne riche : quoi, qui, jusqu'à quand, sinon quoi, un geste. Une seule chose : son bouton l'ouvre tout de suite. Plusieurs : chacune a sa ligne, deux d'abord, le reste d'un toucher. */

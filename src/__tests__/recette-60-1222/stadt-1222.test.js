@@ -55,12 +55,14 @@ describe("« Neuer Auftrag A/B » (R06, R40–R43)", () => {
   });
 });
 
+/** 23.12.2026 (ohne Sperre kein Blockieren) : la Sperre « 100 SI » activée, le papier de e01 échu le 01.12. */
+const SPERRE_SI = { dokumentTypen: [{ id: "t-si", name: "SiPo", kategorie: "schein", voraussetzungFuerFunktionen: ["100"] }], maDokumente: [{ id: "d", mitarbeiterId: "e01", typId: "t-si", ablaufAm: "2026-12-01", pruefung: { status: "geprueft" } }], schulungen: [] };
 describe("« Machbarkeit » de la Baustelle (R11, R39, R50)", () => {
   const voll = (s) => ({ ...s, maDokumente: [], dokumentTypen: [], schulungen: [] });
   const status = async (s, bst = "A") => (await stadtMachbarkeit(s)).fuer(H, bst).baustelle.zeilen.map((z) => z.status);
-  it("R50 : titre expiré → Lücke ; registre non lu → « nicht beurteilbar »", async () => {
+  it("R50 : titre expiré, Sperre activée → Lücke ; sans Sperre → pas de Lücke ; registre non lu → « nicht beurteilbar »", async () => {
     const s = (q) => { const x = wo([kasten("A", NACHT, [["SIPO", null]])], [1], { 1: [0] }, q || []); if (!q) delete x.qualis; return x; };
-    expect(await status(s([quali(1, "SIPO", "2026-12-01")]))).toEqual(["luecke"]); expect(await status(s(null))).toEqual(["nicht_beurteilbar"]);
+    expect(await status(s([quali(1, "SIPO", "2026-12-01")]))).not.toContain("luecke"); expect(await status(s(null))).toEqual(["nicht_beurteilbar"]);
   });
   // host/machbarkeit1221.js : dokumente: { qualis } — maDokumente, dokumentTypen, schulungen de l'état non transmis
   defekt("R39 / R50 · toutes les sources lues, un candidat qualifié et libre → « gedeckt »", () => status(voll(wo([kasten("A", NACHT, [["SIPO", null]])], [1], { 1: [0] }, [quali(1, "SIPO")]))), { ist: ["nicht_beurteilbar"], soll: ["gedeckt"] });

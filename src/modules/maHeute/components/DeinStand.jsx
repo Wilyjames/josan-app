@@ -20,7 +20,7 @@
 //   · Aucun montant, aucune Krankmeldung détaillée : la ligne vient de la liste de Heute, qui n'en porte pas.
 //  AUS : rien (Heute d'aujourd'hui au caractère près).
 // ============================================================
-import { useEffect } from "react"; import { einStandAn, teilSetzen, useBeiDirStand } from "../../zwillingMa/beiDir1222.js"; import { BeiDirLeser, NichtGelesen } from "../../zwillingMa/EinStand1222.jsx";
+import { useEffect } from "react"; import { createPortal } from "react-dom"; import { einStandAn, teilSetzen, useBeiDirStand } from "../../zwillingMa/beiDir1222.js"; import { BeiDirLeser, NichtGelesen } from "../../zwillingMa/EinStand1222.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { villeTerrainAn } from "../../planspiel1215/host/plan1222/ville-terrain/schalter.js";
 import { tt } from "../../../i18n.js";
@@ -152,7 +152,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   const monat = hz.find((h) => h && h.id === "monat") || null;
   const nw = monat && monat.nachweise;
   const ablauf = nw && nw.gelesen ? (nw.liste || []).map((dd) => ({ name: dd.stueck && dd.stueck.name, bis: dd.stueck && dd.stueck.gueltigBis,
-    schichtTage: (dd.schichten || []).map((x) => x && (/^\d{4}-/.test(String(x.tag || "")) ? x.tag : x.datum instanceof Date ? isoDay(x.datum) : x.datum)).filter(Boolean) })) : undefined;
+    schichtTage: (dd.schichten || []).map((x) => x && (/^\d{4}-/.test(String(x.tag || "")) ? x.tag : x.datum instanceof Date ? isoDay(x.datum) : x.datum)).filter(Boolean), sperrt: !!dd.stueck && dd.stueck.quelle === "maDokument" })) : undefined;   // `sperrt` : la porte du plan ferme (vorschauAblauf) ; un Schein libre ne ferme rien
   // Le permis qui expire alors qu'il ne conduit pas : une pièce comme les autres.
   if (Array.isArray(ablauf) && fuehrerschein && fuehrerschein.status === "laeuft_ab" && !(schicht && schicht.duFaehrst) && fsRoh && fsRoh.gueltigBis)
     ablauf.push({ name: "Führerschein", bis: fsRoh.gueltigBis, schichtTage: [] });
@@ -164,12 +164,23 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
 const ZP_STAND = { ok: "ok", info: "info", offen: "offen", warn: "warn", gefahr: "gefahr", ungemessen: "ungemessen" };
 
 /** La carte, pure : la chaîne calculée + la prochaine action (même forme que `jetzt` de DeinStandKarte). */
-export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}, nurLesen = false, ungelesen = false, ein = null }) {
+export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}, nurLesen = false, ungelesen = false, ein = null, platz = false, unten = null }) {
   if (nurLesen || !kette) return null;
   const jetzt = ein ? ein.naechste : naechsterSchritt(kette, fuerDich, tueren);   // Z1 13.12 : le maillon le plus grave passe avant la tâche de « Für dich »
   const erst = jetzt && jetzt.verb ? (
     <ZpErst anker="dein-stand.jetzt" ueber="Als Nächstes" titel={`${jetzt.zahl ? `${jetzt.zahl} ` : ""}${tt(jetzt.verb)}`} grund={ohneBetrag(jetzt.sub)}
       knopf={typeof jetzt.tuer === "function" ? <ZpAktion onClick={jetzt.tuer} data-geste="dein-stand.jetzt">{tt(jetzt.knopf || "Öffnen")}</ZpAktion> : null} />) : ein && ein.nichtGelesen.length ? <NichtGelesen ein={ein} /> : null;
+  if (platz && maZwillingSichtbarAn()) {   // ma:platz_1223 : en haut ce qui demande un geste, tout le reste en bas de Heute ; rien n'est caché
+    const jetztDran = kette.glieder.filter((g) => ["offen", "warn", "gefahr"].includes(g.stand));
+    return (<>
+      {jetztDran.length || erst ? (
+        <Zp anker="dein-stand-jetzt"><ZpKarte anker="dein-stand-jetzt.karte" label={tt(MZ_TITEL)}>
+          {jetztDran.length ? <ZpListe label={tt(MZ_TITEL)}>{jetztDran.map((g) => <GliedZeile key={g.id} g={g} anker={`dein-stand-jetzt.${g.id}`} />)}</ZpListe> : null}
+          {erst}
+        </ZpKarte></Zp>) : null}
+      {unten ? createPortal(<MeinZwillingSichtbar kette={kette} erst={null} offen={!!erst} ungelesen={ungelesen} />, unten) : null}
+    </>);
+  }
   if (maZwillingSichtbarAn()) return <MeinZwillingSichtbar kette={kette} erst={erst} ungelesen={ungelesen} />;   // DOK 14.12 : jamais caché, tout visible
   return (
     <Zp anker="dein-stand" data-bereit={kette.bereit ? "ja" : "nein"}>
@@ -201,8 +212,14 @@ export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}
  *  « Mein digitaler Zwilling » : TOUS les maillons, toujours (même quand tout est prêt : la ligne « Alles bereit » vient
  *  EN PLUS, jamais à la place), la prochaine action, et « Alles ansehen » qui ouvre la vue complète (menu de l'avatar).
  *  Jamais « Alles bereit / Alles erledigt » quand une chose reste à faire (passation Z1 1d8fbd5a8f) : alors « Dein Stand für … ». */
-function MeinZwillingSichtbar({ kette, erst, ungelesen = false }) {
-  const fertig = kette.bereit && !erst && !ungelesen;   // AU-4.2c : jamais « bereit » tant que la liste « Noch offen » n'est pas toute lue
+const GliedZeile = ({ g, anker }) => (
+  <ZpZeile anker={anker} data-stand={g.stand}
+    vorne={<ZpStatus stand={ZP_STAND[g.stand] || "offen"} />}
+    titel={<>{tt(g.wort)}{STAND_WORT[g.stand] && g.stand !== "ungemessen" ? <span className="zp-zeile-meta" style={{ display: "inline", marginLeft: "var(--sp-2)" }}>{tt(STAND_WORT[g.stand])}</span> : null}</>}
+    meta={g.hinweis ? `${g.wert} — ${g.hinweis}` : g.wert} />
+);
+function MeinZwillingSichtbar({ kette, erst, offen = false, ungelesen = false }) {
+  const fertig = kette.bereit && !erst && !offen && !ungelesen;   // AU-4.2c : jamais « bereit » tant que la liste « Noch offen » n'est pas toute lue
   return (
     <Zp anker="dein-stand" data-bereit={kette.bereit ? "ja" : "nein"} data-sichtbar="ja">
       <ZpKarte anker="dein-stand.karte" label={tt(MZ_TITEL)}>
@@ -211,12 +228,7 @@ function MeinZwillingSichtbar({ kette, erst, ungelesen = false }) {
           {fertig ? <><ZpStatus stand="ok" />{tt(kette.titel)}</> : tt(kette.tag ? `Dein Stand für ${kette.tag}` : "Dein Stand")}
         </p>
         <ZpListe label={tt(MZ_TITEL)}>
-          {kette.glieder.map((g) => (
-            <ZpZeile key={g.id} anker={`dein-stand.${g.id}`} data-stand={g.stand}
-              vorne={<ZpStatus stand={ZP_STAND[g.stand] || "offen"} />}
-              titel={<>{tt(g.wort)}{STAND_WORT[g.stand] && g.stand !== "ungemessen" ? <span className="zp-zeile-meta" style={{ display: "inline", marginLeft: "var(--sp-2)" }}>{tt(STAND_WORT[g.stand])}</span> : null}</>}
-              meta={g.hinweis ? `${g.wert} — ${g.hinweis}` : g.wert} />
-          ))}
+          {kette.glieder.map((g) => <GliedZeile key={g.id} g={g} anker={`dein-stand.${g.id}`} />)}
         </ZpListe>
         {erst}
         {maErweitertAn() ? <ZpAktion art="sek" breit onClick={meinZwillingOeffnen} data-geste="mein-zwilling.alles" data-anker="mein-zwilling.alles">{tt("Alles ansehen")}</ZpAktion> : null}
@@ -227,7 +239,7 @@ function MeinZwillingSichtbar({ kette, erst, ungelesen = false }) {
 
 const NICHT_BEREIT = Object.freeze({ bereit: false, naechste: null, zeilen: [], anzahl: 0, nichtGelesen: [] });
 /** Le montage dans Heute (clé allumée seulement). */
-export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen, offen = null }) {
+export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen, offen = null, platz = false, unten = null }) {
   const S = useBeiDirStand(), meId = (q && q.me && q.me.id) || "";
   const ein = !einStandAn() || nurLesen ? null : S.stand && S.aktiv && S.person === meId ? S.stand : NICHT_BEREIT;
   const dRoh = useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe }), d = dRoh.schicht === null && q && q.data ? { ...dRoh, heuteFertig: heuteSchichten(q.data, name, meId, zeit).length > 0 } : dRoh;
@@ -239,7 +251,7 @@ export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge
   const mitWeg = villeTerrainAn() && !nurLesen, mitListe = mitWeg && !ein ? offen : null;
   // Au retour sur Heute, un Nachweis envoyé depuis le Plan est relu : la liste et « Als Nächstes » en dépendent (même règle que la Unterweisung, aufgabenQuellen.js n°39).
   const qc = useQueryClient(); useEffect(() => { if (mitWeg) qc.invalidateQueries({ queryKey: ["ln", "state"] }, { cancelRefetch: false }); }, [qc, mitWeg]);
-  const karte = <DeinStandKetteKarte kette={maKette(d)} jetzt={ersteOffene(mitListe) || jetzt} tueren={tueren} nurLesen={nurLesen} ungelesen={ein ? !ein.bereit : !!mitListe && mitListe.gelesen === false} ein={ein} />;
+  const karte = <DeinStandKetteKarte kette={maKette(d)} jetzt={ersteOffene(mitListe) || jetzt} tueren={tueren} nurLesen={nurLesen} ungelesen={ein ? !ein.bereit : !!mitListe && mitListe.gelesen === false} ein={ein} platz={platz} unten={unten} />;
   return ein ? <>{karte}<BeiDirLeser daten={q && q.data} meId={meId} name={name} /></> : karte;
 }
 export { NICHT_BEKANNT };

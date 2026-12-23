@@ -29,9 +29,8 @@ describe("die Worte hängen an der Sperre", () => {
     expect(b.kandidaten).toContain("Anna Muster");
   });
   it("Karte : ohne Sperre eine Erinnerung zum Erneuern", () => {
-    const g = (gesperrt) => [{ art: "nachweis", name: "Anna Muster", text: "SiPo abgelaufen", gesperrt }];
-    expect(warnTitel(g(false))).toContain("nicht gesperrt; der Nachweis muss erneuert werden");
-    expect(warnTitel(g(false))).not.toContain("darf");
+    const t = warnTitel([{ art: "nachweis", name: "Anna Muster", text: "SiPo abgelaufen", sperre: "" }]);
+    expect(t).toContain("Erinnerung: erneuern, kein Sperrgrund"); expect(t).not.toContain("⛔");
   });
   it("Senden : ein fehlender Nachweis heißt nicht « abgelaufen »", () => {
     const n = (...f) => ({ grund: "", treffer: f.map((fehlt, i) => ({ name: "Anna Muster", datum: `2026-12-2${4 + i}`, scheine: ["SiPo"], fehlt })) });

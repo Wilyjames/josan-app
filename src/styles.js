@@ -12674,7 +12674,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
       la charte 4B interdit d en ecrire une nouvelle pour la battre. Un bloc vide
       sous le contenu coute une ligne de JSX et ne dispute rien a personne.
       Il est aria-hidden : il n existe que pour la mise en page. -- */
-.mobbar-platz{display:none}@media screen and (min-width:431px) and (max-width:620px){.mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))} html[data-komm-voll] .mobbar-platz{display:none}}
+.mobbar-platz{display:none}@media screen and (min-width:431px) and (max-width:620px){.mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))} body:has(.mobbar) .ja-gross .ja-eingabe{bottom:calc(64px + var(--sicher-unten))} html[data-komm-voll] .mobbar-platz{display:none}}
 @media(max-width:430px){
  /* La hauteur de la barre plus la zone sure : le contenu s arrete au-dessus. */
  .mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))} html[data-komm-voll] .mobbar-platz{display:none}

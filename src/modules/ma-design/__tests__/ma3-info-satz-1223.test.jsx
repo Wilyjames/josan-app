@@ -55,7 +55,7 @@ describe("Vorschuss und Tausch", () => {
 
 describe("Tank", () => {
   it("eingereicht, Geld da, Beleg fehlt, Beleg geprüft", () => {
-    expect(tankSatz({ status: "eingereicht", createdAt: "2026-12-22T09:00:00Z" }, J)).toBe("Wird seit gestern geprüft. Das Geld kommt erst, wenn sie angenommen ist.");
+    expect(tankSatz({ status: "eingereicht", createdAt: "2026-12-22T09:00:00Z" }, J)).toBe("Von dir gestern gestellt, wird geprüft. Das Geld kommt erst, wenn sie angenommen ist.");
     expect(tankSatz({ status: "angenommen", transaktion: { betrag: 20, gesendetAm: "2026-12-18T09:00:00Z" } }, J)).toBe("Geld gesendet am 18.12.2026, vor 5 Tagen. Ohne Beleg kann die Tankfüllung nicht abgerechnet werden.");
     expect(tankSatz({ status: "beleg_erhalten", transaktion: { betrag: 20 }, beleg: { status: "eingereicht" } }, J)).toBe("Dein Beleg wird geprüft. Du musst nichts tun.");
     expect(tankSatz({ status: "eingereicht", zurueckgezogen: true }, J)).toBe("");

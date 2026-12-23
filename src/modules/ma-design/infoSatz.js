@@ -65,7 +65,7 @@ export function tankSatz(a, jetzt = new Date()) {
   if (!a || a.zurueckgezogen) return "";
   if (a.offlineWartend) return "Noch auf deinem Telefon. Sie geht raus, sobald du Netz hast.";
   const n = tageSeit(a.createdAt, jetzt), geld = tag(a.transaktion && a.transaktion.gesendetAm);
-  if (a.status === "eingereicht") return satz(n != null ? `Wird seit ${seitWort(n)} geprüft.` : "Wird geprüft.", "Das Geld kommt erst, wenn sie angenommen ist.");
+  if (a.status === "eingereicht") return satz(n != null && n >= 0 ? `Von dir ${wann(n)} gestellt, wird geprüft.` : "Wird geprüft.", "Das Geld kommt erst, wenn sie angenommen ist.");
   if (a.status === "abgelehnt") return a.ablehnungsgrund ? "" : "Ein Grund ist nicht eingetragen. Frag im Chat Kraftstoff nach.";
   if (belegFehlt(a, jetzt)) {
     const t = belegFehltSeitTagen(a, jetzt), seit = belegFehltSeit(a, jetzt);

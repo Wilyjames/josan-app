@@ -11,7 +11,7 @@
 //    · ziele         — Tages-/Wochenziele (« erreicht ? ») + anlegen
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
-import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
+import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { KoordZwillingPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import ZieleZwillingPanel from "../../zwillingRegler/verhalten/ZieleZwilling.jsx";
@@ -39,7 +39,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx"; import KostenJeAbteilung from "./KostenJeAbteilung.jsx"; import { ueberwachungKostenAn } from "../kostenAbteilung.js";   // n°1020 (22.11) : Kosten je Abteilung, sous ueberwachung:kosten_abteilung_1122 (AUS : non rendu, rien lu)
 import { useVerwaltung } from "../../verwaltung/hooks.js";
-import { belegFehlt } from "../../kraftstoff/logic.js"; import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { pflichtVorEinsatzFuerSchale } from "../../datencenter/deckungLage.js";   // P016-F2
+import { belegFehlt } from "../../kraftstoff/logic.js"; import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { pflichtVorEinsatzFuerSchale, mitNachweisErinnerungen } from "../../datencenter/deckungLage.js";   // P016-F2
 import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js"; import { nurUeberfaellige, anfragenLage, aufgabeUnterKreuz, aufgabeUnterDazu, aufgabeDateiDazu } from "../schirmRegeln.js";   // 11.11.2026 · mod-koordination 11-13
 import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js"; import { lnZahlenSatz } from "../../ln/lnZahlen1223.js";
 import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
@@ -145,7 +145,7 @@ export function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen, w
       // papiers périmés — `npl` est la liste rendue par `nichtPlanbar`.
       maNichtPlanbar: npl.map((x) => ({ title: x.name, person: x.name, id: x.id })),   // 066-F3 : la liste NOMMÉE, comme le Cockpit GF
       lnOffen: lnBil.fehlen + lnBil.pruefen, lnSatz: lnZahlenSatz(lnBil), lnAbgelehnt,
-      todosUeberfaellig, todosBlockiert, nachweisLaeuftAb: Array.isArray(qualis) && Array.isArray(weeks) ? vorschauQuelle(ablaufVorschau({ weeks, sd: einstellungen || null, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, qualis, jetzt: new Date() })) : undefined, pflichtVorEinsatz: Array.isArray(weeks) ? pflichtVorEinsatzFuerSchale({ verwaltung: { maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen }, mitarbeiter, weeks, stammdaten: einstellungen || null, jetzt: new Date() }) : undefined,   // P016-F2 : les deux sources que le GfCockpit mesure déjà (mêmes fonctions) ; sans `weeks`/`qualis`, la clé reste ABSENTE (« nicht gemessen »)
+      todosUeberfaellig, todosBlockiert, nachweisLaeuftAb: Array.isArray(qualis) && Array.isArray(weeks) ? mitNachweisErinnerungen(vorschauQuelle(ablaufVorschau({ weeks, sd: einstellungen || null, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, qualis, jetzt: new Date() })), { verwaltung: { maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen }, mitarbeiter, weeks, stammdaten: einstellungen || null, jetzt: new Date() }) : undefined, pflichtVorEinsatz: Array.isArray(weeks) ? pflichtVorEinsatzFuerSchale({ verwaltung: { maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen }, mitarbeiter, weeks, stammdaten: einstellungen || null, jetzt: new Date() }) : undefined,   // P016-F2 : les deux sources que le GfCockpit mesure déjà (mêmes fonctions) ; sans `weeks`/`qualis`, la clé reste ABSENTE (« nicht gemessen »)
       // S-075 : les Schichten marquées « Problem » de la semaine affichée.
       problemSchichten: week ? problemSchichten(week) : [],
       // 29.09.2026 · D4 — LE COMPTE DES CONFIRMATIONS, OU RIEN.
@@ -294,7 +294,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
             rapport de chaque Abteilung. L'en-tete annoncait donc « (34) » au
             dessus de neuf lignes, et le bouton « Alle Berichte » n'expliquait
             pas l'ecart. Un compte nomme ce qu'on voit. */}
-        <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({zeigen.length})</span>
+        <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({zahlOderStrich(zeigen.length, QUELLE.aufgaben)})</span>
         <span className="grow" />
         <button className="btn-ghost sm no-print" onClick={() => setAlle((o) => !o)}>
           {alle ? tt("Nur die letzten") : tt("Alle Berichte")}</button>
@@ -455,7 +455,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
 
       <section className="sec" data-anker={D4_ANKER.koordination}>
         <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
-          <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({radar.gesamt})</span>
+          <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({zahlOderStrich(radar.gesamt, QUELLE.aufgaben)})</span>
           {istErreichbar("entscheidungen") &&
             <div className="sec-act no-print">
               <button className="btn-ghost sm" onClick={() => goto("entscheidungen")}
@@ -1100,7 +1100,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
       {ansicht === "kalender" && selIso &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">•</span>
-            <span className="sec-t">{tt("Aufgaben am")} {tagLbl(selIso)} ({tagListe.length})</span>
+            <span className="sec-t">{tt("Aufgaben am")} {tagLbl(selIso)} ({zahlOderStrich(tagListe.length, QUELLE.aufgaben)})</span>
             <span className="grow" />
             <button className="btn-ghost sm no-print" onClick={() => setSelIso(null)}>✕ {tt("Filter")}</button>
           </div>
@@ -1224,7 +1224,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
-        <span className="sec-t">{tt(titel)} ({ziele.length})</span>
+        <span className="sec-t">{tt(titel)} ({zahlOderStrich(ziele.length, QUELLE.aufgaben)})</span>
         <span className="grow" />
         {p.quote != null && <span className={"kf-chip " + (p.quote >= 100 ? "gruen" : p.quote >= 50 ? "orange" : "rot")}>{p.erreicht}/{p.gesamt} · {p.quote}%</span>}
       </div>
@@ -1594,7 +1594,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
       return (
         <section className="sec" data-anker={D4_ANKER.abteilungen}>
           <div className="sec-h"><span className="sec-n">{secIkone("🏢")}</span>
-            <span className="sec-t">{tt("ÜBERWACHUNG — ALLE ABTEILUNGEN")} ({zeilen.length})</span></div>
+            <span className="sec-t">{tt("ÜBERWACHUNG — ALLE ABTEILUNGEN")} ({zahlOderStrich(zeilen.length, QUELLE.aufgaben)})</span></div>
           <div className="sec-b">
             {!zeilen.length &&
               <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
@@ -1692,7 +1692,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
     })()}
     <section className="sec" data-anker={D4_ANKER.zugewiesen}>
       <div className="sec-h"><span className="sec-n">{secIkone("👁️")}</span>
-        <span className="sec-t">{tt("ÜBERWACHUNG — ZUGEWIESENE AUFGABEN")} ({liste.length})</span></div>
+        <span className="sec-t">{tt("ÜBERWACHUNG — ZUGEWIESENE AUFGABEN")} ({zahlOderStrich(liste.length, QUELLE.aufgaben)})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Fortschritt der Aufgaben, die zugewiesen wurden: die Abteilung schlägt eine Organisation mit Frist vor, du akzeptierst — und überwachst bis alles erledigt ist.")}</div>
         {!liste.length &&

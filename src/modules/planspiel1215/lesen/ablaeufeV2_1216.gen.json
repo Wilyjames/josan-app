@@ -50421,9 +50421,9 @@
      ],
      "profil": "chefin",
      "gesteId": "leitstand.bilanzAnzeigen",
-     "geste": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
-     "schirm": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:37",
-     "rechtZeile": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
+     "geste": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52",
+     "schirm": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:44",
+     "rechtZeile": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52",
      "ausloeser": {
       "art": "ereignis"
      },

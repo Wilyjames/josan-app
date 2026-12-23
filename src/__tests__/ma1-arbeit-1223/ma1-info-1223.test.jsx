@@ -22,7 +22,7 @@ describe("INFO-STANDARD", () => {
     const m = { sap: "", shareId: "", anr: "9001" }; expect(nummern(m).map((x) => x[0])).toEqual(["A-Nr."]); expect(nummern(m, true).map((x) => x[0])).toEqual(["SAP-Nr.", "Share-ID", "A-Nr."]);
   });
   it("la pièce qui expire nomme le jour de la PREMIÈRE Schicht, aussi quand le dossier donne des Date", () => {
-    const k = maKette({ heute: "2026-12-23", dokumente: { unterschreiben: 0, aushaenge: 0, ablauf: [{ name: "Übungsschein", bis: "2027-01-01", schichtTage: [new Date(2027, 0, 5), new Date(2027, 0, 4)] }] } });
+    const k = maKette({ heute: "2026-12-23", dokumente: { unterschreiben: 0, aushaenge: 0, ablauf: [{ name: "Übungsschein", bis: "2027-01-01", schichtTage: [new Date(2027, 0, 5), new Date(2027, 0, 4)], sperrt: true }] } });
     expect(k.glieder.find((g) => g.id === "dokumente").wert).toContain("am Mo 04.01.");
   });
   it("« Als Nächstes » dit jusqu'à quelle heure", () => {

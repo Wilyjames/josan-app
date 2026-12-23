@@ -12,8 +12,14 @@ describe("un signe sur la carte dit sa raison", () => {
     const g = warnGruende(team, DD, 2, { qualis: [{ maId: "t2", name: "SiPo-Schein", ablauf: "2026-12-18" }], arbzg: { [arbzgSchluessel("Testa Eins", 2)]: ["<11h Ruhe"] } });
     expect(g.map((x) => `${x.name}: ${x.text}`)).toEqual(["Testa Eins: weniger als 11 Std. Ruhe", "Testo Zwei: SiPo-Schein abgelaufen"]);
     expect(warnWort(g)).toBe("Arbeitszeit + Nachweis");
-    expect(warnTitel(g)).toContain("Die Schicht ist nicht gesperrt");
-    expect(warnTitel(g.map((x) => ({ ...x, gesperrt: x.art === "nachweis" })))).toContain("Mit ⛔ darf die Person diese Schicht nicht machen");
+    expect(warnTitel(g)).toContain("Erinnerung: erneuern, kein Sperrgrund");
+    // ⛔ : la raison vient de la porte, jamais du papier qui n'est qu'un rappel
+    const zu = warnGruende(team.map((t) => (t.maId === "t2" ? { ...t, sperre: "Aufsicht-Schein (abgelaufen)" } : t)), DD, 2, { qualis: [{ maId: "t2", name: "SiPo-Schein", ablauf: "2026-12-18" }] });
+    expect(warnTitel(zu)).toBe("Testo Zwei: SiPo-Schein abgelaufen — Erinnerung: erneuern, kein Sperrgrund — ⛔ Testo Zwei: Aufsicht-Schein (abgelaufen)");
+    // A3 23.12 : le MÊME papier ferme → une seule phrase, celle de la Sperre ; un autre papier de la même personne reste un rappel
+    const selbst = team.map((t) => (t.maId === "t2" ? { ...t, sperre: "SiPo-Schein (abgelaufen · 18.12.2026) — nicht planbar als SI" } : t)), sipo = { maId: "t2", name: "SiPo-Schein", ablauf: "2026-12-18" };
+    expect(warnTitel(warnGruende(selbst, DD, 2, { qualis: [sipo] }))).toBe("⛔ Testo Zwei: SiPo-Schein (abgelaufen · 18.12.2026) — nicht planbar als SI");
+    expect(warnTitel(warnGruende(selbst, DD, 2, { qualis: [sipo, { maId: "t2", name: "Erste Hilfe", ablauf: "2026-12-01" }] }))).toBe("Testo Zwei: Erste Hilfe abgelaufen — Erinnerung: erneuern, kein Sperrgrund — ⛔ Testo Zwei: SiPo-Schein (abgelaufen · 18.12.2026) — nicht planbar als SI");
     expect(warnGruende(team, DD, 2, { qualis: [], arbzg: {} })).toEqual([]);
   });
   it("« fehlt » nomme le manque unique et compte les autres", () => {

@@ -94,7 +94,7 @@ export const POSTFACH_TELEFON_CSS = `
 
   /* ---- ligne de contact : elle ne sort jamais de sa pilule ---- */
   html[data-schirm-postfach] .team-pill{max-width:100%;min-width:0;overflow:hidden;flex-wrap:nowrap}
-  html[data-schirm-postfach] .team-pill .bp-name{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html[data-schirm-postfach] .team-pill .bp-name{min-width:0;flex:1 1 auto;overflow-wrap:break-word;white-space:normal}
   html[data-schirm-postfach] .team-pill .kontakt-akt{flex:0 0 auto;display:inline-flex;gap:4px}
   html[data-schirm-postfach] .team-pill .kontakt-akt>*{position:relative;width:40px;height:40px;min-width:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-3xl);line-height:1}
   html[data-schirm-postfach] .team-pill .kontakt-akt>*::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);pointer-events:none}

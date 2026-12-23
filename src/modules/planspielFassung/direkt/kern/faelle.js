@@ -22,6 +22,7 @@ export function kernFaelle({ faelle, welt, wk, heute, sonntag, jetzt, tagVon }) 
     const g = f.rechnung; if (g && (L(g.ids).length || L(g.ev).length)) { const { wenn, ...r } = g; aus[f.id] = typeof wenn === 'string' && wenn ? { ...r, wenn } : r; continue }   // `wenn` est une phrase affichée telle quelle
     const s = schichten(f), kand = naechste(s)
     if (PLATZ.has(f.sorte)) { if (s.length) aus[f.id] = { ids: s, ...(f.sorte === 'Kein passendes Fahrzeug' ? {} : { kand }) }; continue }
+    if (f.sorte === 'Nachweis abgelaufen' && f.zustand !== 'blockiert') continue   // 23.12. : sans Sperre activée la personne travaille, rien à calculer
     if (PERSON.has(f.sorte)) {
       const pid = f.personId == null ? '' : String(f.personId); if (!pid) continue
       const absage = f.sorte === 'Zusage abgelehnt', eigene = L(welt.personal.zuteilungen).filter((z) => String(z.ressourceId) === pid && E.has(z.engagementId)).map((z) => z.engagementId)

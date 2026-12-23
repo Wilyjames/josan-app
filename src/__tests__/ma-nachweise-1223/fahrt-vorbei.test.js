@@ -9,8 +9,10 @@ it("vor der Schicht wie bisher ; danach steht die Fahrt nicht mehr auf dem Spiel
   for (const fs of ["fehlt", "abgelaufen"]) { const g = fahrt(k(um(12), fs)); expect(g.stand).toBe("gefahr"); expect(g.hinweis + g.aktion.sub).not.toMatch(/fällt/); expect(naechsterSchritt(k(um(12), fs)).sub).toBe("Bevor du wieder fährst"); }
 });
 it("die laufende Schicht fällt nicht mehr weg, die nächste schon", () => {
-  const ab = (t) => [{ name: "Sehtest", bis: "2026-12-22", schichtTage: t }], dok = (x) => x.glieder.find((g) => g.id === "dokumente").wert;
+  const ab = (t, sperrt = true) => [{ name: "Sehtest", bis: "2026-12-22", schichtTage: t, sperrt }], dok = (x) => x.glieder.find((g) => g.id === "dokumente").wert;
   expect(dok(k(um(6), "gueltig", ab(["2026-12-23", "2026-12-24"])))).toContain("am Mi 23.12. fällt weg (und 1 weitere Schicht)");
   expect(dok(k(um(12), "gueltig", ab(["2026-12-23", "2026-12-24"])))).toContain("am Do 24.12. fällt weg"); expect(dok(k(um(12), "gueltig", ab(["2026-12-23"])))).not.toContain("fällt weg");
+  // C2-SPERRE (23.12.) : ohne eingeschaltete Sperre fällt keine Schicht weg
+  const ohne = dok(k(um(6), "gueltig", ab(["2026-12-23", "2026-12-24"], false))); expect(ohne).toContain("deine Schicht bleibt geplant"); expect(ohne).not.toContain("fällt");
 });
 it("Nachtschicht und fehlende Uhrzeit", () => { expect(schichtBegonnen({ datum: "2026-12-23", von: "22:00" }, um(12))).toBe(false); expect(schichtBegonnen({ datum: "2026-12-23", von: "22:00" }, um(2, 24))).toBe(true); expect(schichtBegonnen({ datum: "2026-12-23", von: "" }, um(12))).toBe(false); });

@@ -51,6 +51,10 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     const [a, b, c] = LISTE.vorn, h = bild({ liste: { ...LISTE, vorn: [{ ...a, meins: true }, { ...b, meins: false }], andere: [{ ...c, id: "eilig-1", bei: "einsatzleiter" }] } }), o = [`data-eintrag="${a.id}"`, "Eilig bei anderen", 'data-eintrag="eilig-1"', "zuständig sind andere", `data-eintrag="${b.id}"`].map((x) => h.indexOf(x));
     expect(o.every((x) => x > 0)).toBe(true); expect([...o].sort((x, y) => x - y)).toEqual(o); expect(zahl(h, /Eilig bei anderen/g)).toBe(1); expect(zahl(h, /data-art="haupt"/g)).toBe(1);
   });
+  it("« Alle ansehen » nennt die Karten, die es öffnet, dieselbe Zahl wie oben", () => {
+    const h = bild({ liste: { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }], eintraege: [...LISTE.vorn, ...LISTE.vorn, ...LISTE.vorn], laedt: [] } }), n = LISTE.vorn.length;
+    expect(h).toContain(`${n} von ${n + 1} Karten`); expect(h).toContain(`Alle ansehen: ${n + 1} Karten`);
+  });
   it("LV-Wächter in einem einfachen Satz; eine Sammelkarte sagt, wo man anfängt", () => {
     expect(lvSatz("LV-Wächter · Projekt Muster · Los 9: LV fast verbraucht (geleistet, LN, offene RE) — Nachtrag prüfen")).toEqual({ wo: "Projekt Muster, Los 9", was: "Fast alles ist abgerufen", geste: "Nachtrag prüfen" });
     expect(lvSatz("LV-Wächter · Muster · Los 9: Leistung über dem LV — Nachtrag beantragen")).toMatchObject({ geste: "Nachtrag beantragen" }); expect(lvSatz("LV-Wächter · etwas anderes")).toBeNull();
@@ -115,5 +119,12 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   it("Stil: keine px außer 1px, keine Farbe im Klartext", () => {
     const css = fs.readFileSync(new URL("../mein.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     expect((css.match(/[\d.]+px/g) || []).filter((x) => x !== "1px")).toEqual([]); expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+  });
+  it("ordre que ce profil ne décide pas : la phrase du serveur à la place des boutons ; clé éteinte : comme hier", () => {
+    const E = "Das entscheidet: Fuhrpark, Einsatzleitung, Geschäftsführung.", g = (p) => bild({ vorschlaege: { mindestens: false, gruppen: [{ id: "g", geste: "g", thema: "Thema", status: "vorschlag", sammel: "nein", meins: true, anzahl: 2, ids: ["1", "2"], bis: null, auftraege: null, ...p }] } });
+    expect(g({ darf: false, meins: false, entscheidet: E })).toContain(E); expect(g({ darf: false, meins: false, entscheidet: E })).not.toContain("Alle verwerfen"); expect(g({ darf: false, meins: false, entscheidet: E })).toContain("Ansehen");
+    expect(g({ darf: true })).toBe(g({})); expect(g({})).toContain("Alle verwerfen"); expect(g({ darf: "teils" })).toContain("Alle verwerfen");
+    const u = (a) => bild({ onKlaeren: nichts, unklar: unklareVon({ anzahl: 1, zeilen: [{ id: "u", geste: "x", status: "fehler", entwurf: {}, ...a }] }) });
+    expect(u({ darf_entscheiden: false, entscheidet: E })).toContain(E); expect(u({ darf_entscheiden: false, entscheidet: E })).not.toContain("Noch einmal ausführen"); expect(u({ darf_entscheiden: true, entscheidet: E })).toBe(u({}));
   });
 });

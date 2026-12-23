@@ -19,7 +19,7 @@
 //  La file : `welt` = le menueWelt de la coque (docs/tagesbericht/C-APP-PATCH.md) lu pour le PROFIL PRINCIPAL
 //  (`drole`) ; sans lui, en démo, le petit monde de vorratDemo.js ; sinon « Vorrat nicht gemessen ».
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react"; import { zustandAbonnieren, zustandVersion } from "../../zwillingZustand/zustand.js";
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { entscheidungenFuer, uebernahmeAufgabe } from "../../../lib/entscheidungen.js";
@@ -100,7 +100,8 @@ export default function WochenVorrat({ bericht = null, heute: heuteProp, datum: 
   const demo = !welt && sicher(() => demoAktiv(), false);
   const profil = demo ? DEMO_VORRAT_PROFIL : drole;
   const quelle = welt || (demo ? demoVorratWelt(heute) : null);
-  const file = useMemo(() => (quelle && profil ? sicher(() => entscheidungenFuer(profil, quelle), null) : null), [quelle, profil]);
+  const stand = useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion);   // la file du serveur change sans que le monde change
+  const file = useMemo(() => (quelle && profil ? sicher(() => entscheidungenFuer(profil, quelle), null) : null), [quelle, profil, stand]);   // eslint-disable-line react-hooks/exhaustive-deps
   const faktIndex = useMemo(() => new Map((file || []).map((e) => [e.id, e])), [file]);
   const todos = ko && ko.gelesen ? ko.todos : null;
   const r = useMemo(() => wochenvorrat({ vorrat, bericht, file, todos, heute, datum, planMontag }), [vorrat, bericht, file, todos, heute, datum, planMontag]);

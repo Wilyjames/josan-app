@@ -42,7 +42,7 @@ export const HEUTE1221_CSS = [
   `${S} .v2hz1221-punkt{border-top:1px solid var(--linie-weich);min-width:0}`,
   `${S} .v2hz1221-punkt>details>summary{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.125rem .75rem;padding:.3125rem 0;cursor:pointer;list-style:none}`,
   `${S} .v2hz1221-punkt>details>summary::-webkit-details-marker{display:none}`,
-  `${S} .v2hz1221-titel{flex:1 1 14rem;min-width:0;color:var(--tinte);font-size:var(--fs-sm);font-weight:600;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}`,
+  `${S} .v2hz1221-titel{flex:1 1 14rem;min-width:0;color:var(--tinte);font-size:var(--fs-sm);font-weight:600;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:break-word}`,
   `${S} .v2hz1221-punkt>details[open] .v2hz1221-titel{-webkit-line-clamp:unset;display:block}`,
   `${S} .v2hz1221-frist{flex:0 0 auto;color:var(--tx-muted);font-size:var(--fs-xs);font-variant-numeric:tabular-nums;white-space:nowrap}`,
   `${S} .v2hz1221-detail{margin:0 0 .375rem;color:var(--tx-muted);font-size:var(--fs-xs);line-height:1.4;overflow-wrap:anywhere}`,
