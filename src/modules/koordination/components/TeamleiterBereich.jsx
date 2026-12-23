@@ -21,7 +21,7 @@ import { clean, prozent } from "../../../lib/format.js";
 // rapports des Abteilungen exactement comme la GF les lit.
 import { frage } from "../../../lib/frage.js";
 import { problemSchichten } from "../../../lib/woche.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js"; import { werSchreibt } from "../../../lib/werDarf.js";
 // 03.09.2026 — Q7 bis : l'acteur de session, pour NOMMER qui tranche un Ziel.
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { useKoordination } from "../hooks.js";
@@ -1378,10 +1378,10 @@ function ZieleTab({ ko, toast, akteur = "teamleiter", mitarbeiter = [] }) {
               neuf — et un objectif date d'hier naît deja hors de sa periode.
               Le champ est modifiable, mais une valeur par defaut fausse se
               valide sans qu'on la relise. Le jour se lit AU CLIC. */}
-          {!form && <button data-anker="teamleiter-ziel-anlegen" className="btn-ghost sm no-print koo-sec-btn" onClick={() => setForm({ ...LEER_ZIEL, datum: isoDay(new Date()) })}>＋ {tt("Ziel anlegen")}</button>}
+          {!form && darfSchreiben("ziele", akteur, schreibRechteAktuell()) && <button data-anker="teamleiter-ziel-anlegen" className="btn-ghost sm no-print koo-sec-btn" onClick={() => setForm({ ...LEER_ZIEL, datum: isoDay(new Date()) })}>＋ {tt("Ziel anlegen")}</button>}
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Der Teamleiter sorgt dafür, dass die Tages- und Wochenziele erreicht werden — hier festhalten und abhaken.")}</div>
+          <div className="hint">{tt("Der Teamleiter sorgt dafür, dass die Tages- und Wochenziele erreicht werden — hier festhalten und abhaken.")}</div>{!darfSchreiben("ziele", akteur, schreibRechteAktuell()) && <div className="hint" data-anker="teamleiter-ziel-nur-lesen">{tt("Nur ansehen.")} {werSchreibt("ziele", schreibRechteAktuell())}</div>}
           {form && (
             <div className="kf-item blau koo-form">
               <div className="fp-form">
