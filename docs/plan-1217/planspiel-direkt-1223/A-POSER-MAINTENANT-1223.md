@@ -12,7 +12,7 @@ Chaque ligne est écrite et poussée. « BON » : jugée par une fenêtre de rec
 | 6 | **LN par e-mail, avant lundi 28.12., 08:00** | `c4/app-ln-auto-1223` @ 7ece663f0a6, BON | contrôle avant, 20261223440000, Edge `ln-mail`, app, contrôle 15 minutes après. Jamais 20261223420000 |
 | 7 | Cloches : 106 appels → 2 à 4, et la carte des clés | `c4/app-notify-einmal-k5-1223` @ 7b0672105e2 | contient K5, BON |
 | 8 | Coupure de réseau | `c4/fix-start-wiederholt-1223` @ a5b38332920 | puis `start_wiederholt_1223` et `fix:plan_funkloch_1223`, ensemble |
-| 9 | Oublis retrouvés, et « Art des Auftrags » complet | `c2/rattrapage-1223` @ 5a922e8bacb, posé sur h97 | 20261223180000 puis 181000 ; clés `fix:v2_graph_uk_id_1219`, `ma:profil_ohne_akte_1223`, `css:v2_ueberschriften_1222`, `planspiel:konzept_auftrag_daten_1222`, `fix:ln_frisch_nach_urteil_1222` |
+| 9 | Oublis retrouvés, et « Art des Auftrags » complet | `c2/rattrapage-1223` @ 6a82c989a78, posé sur h97 | 20261223180000 puis 181000 ; clés `fix:v2_graph_uk_id_1219`, `ma:profil_ohne_akte_1223`, `css:v2_ueberschriften_1222`, `planspiel:konzept_auftrag_daten_1222`, `fix:ln_frisch_nach_urteil_1222` |
 | 10 | (la page réunie est passée à la ligne 4) | | |
 | 11 | Les gestes de la ville | déjà en production | allumer `planspiel:fassung_geste_1223` et `planspiel:fassung_einstellen_1223`. `compte4/DECISIONS-1223.md` veut la geste avec le Stopp : si on suit cette phrase, attendre le Stopp. `planspiel:fassung_stopp_1223` après les migrations 205000 à 213000 de Z5 |
 | 12 | Controlling | `c4/controlling-jahreslohn-h96d-1223` @ bf2f1650248 | clé `fix:controlling_jahreslohn_1223`, décidée oui |
