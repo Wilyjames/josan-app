@@ -1,0 +1,14 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/klar.js b/docs/plan-1217/planspiel-direkt-1223/seite/klar.js
+index 9ae213cb2aa..2135bb0160c 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/klar.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/klar.js
+@@ -48,7 +48,8 @@ const KLAR = (() => {
+     FALL.forEach(f => { const so = SORTE(f.id); if (!EINSATZ.test(so)) return; offen(f).forEach(s => { const x = m.get(k(s)), gr = so === 'posten' ? (stelle(f).n > 1 ? stelle(f).n + ' Personen fehlen' : (stelle(f).fn || 'eine Person') + ' fehlt') : GRUND[so]; if (x) { if (!x.f) { x.f = f.id; if (so === 'posten') x.gr = gr; } } else m.set(k(s), { ...s, gr, f: f.id }); }); });
+     /* dieselbe Baustelle, derselbe Grund: Der Fall dazu ist auch der Fall der anderen Tage */
+     m.forEach(s => { if (!s.f) { const f = FALL.find(q => EINSATZ.test(SORTE(q.id)) && offen(q).some(y => y.bn === s.bn) && (/niemand/i.test(s.gr) ? /^niemand/ : /TÜV/.test(s.gr) ? /^tuev/ : /fehl/.test(s.gr) ? /^posten/ : /^$/).test(q.id)); if (f) s.f = f.id; } });
+-    return (GEF = [...m.values()].sort((a, b) => a.von - b.von || (a.bn < b.bn ? -1 : 1)));
++    /* eine Woche, Montag bis Sonntag: Ein Fall kann eine Schicht vom nächsten Montag nennen; sie bleibt im Fall, zählt hier aber nicht */ const so = KERN.plusTage(HEUTE(), (7 - new Date(HEUTE() + 'T12:00:00Z').getUTCDay()) % 7);
++    return (GEF = [...m.values()].filter(s => s.tag <= so).sort((a, b) => a.von - b.von || (a.bn < b.bn ? -1 : 1)));
+   }
+   /* ---------- Funktion einer Schicht (aus dem Plan des Rechenkerns) ---------- */
+   function fnVon(d) { if (!EOI) { EOI = new Map(Object.entries(ZUSATZ.kern.eo || {}).map(([id, x]) => [x, id])); EOI.e = new Map(L((ZUSATZ.kern.welt || {}).engagements).map(e => [e.engagementId, e])); } const e = EOI.e.get(EOI.get(d)); return e ? L(e.posten).map(p => (p.anzahl > 1 ? p.anzahl + ' × ' : '') + (FN[p.funktion] || p.funktion)).join(' und ') : ''; }
