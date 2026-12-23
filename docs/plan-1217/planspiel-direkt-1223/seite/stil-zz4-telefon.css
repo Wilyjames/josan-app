@@ -194,3 +194,6 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 .ruhig #seite{transition:none!important}
 /* ganz schmal: Ohne Verbindung geht der Satz vor, die Tour steht weiter in „Ebenen“ */
 @media(max-width:380px){header:has(#zband.d-aus) #rechts .tour:not(.an){display:none}}
+
+/* 23.12. (CSS-BUERO): am niedrigen Telefon nimmt die Zeile „Einsatzleitung, Wochenplan“ der Zeichnung zu viel Höhe */
+@media(max-width:950px) and (max-height:760px){#rahmen #innenKopf:has(.haustabs)+#schnitt{margin-top:-12px}}

@@ -17,7 +17,9 @@
 .dkq{margin:0!important;font-size:12.5px;line-height:18px;color:var(--txt3)}
 .dkmehr{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin:var(--a2) 0 0;padding:0;border:0;border-top:1px solid var(--haar);background:none;color:var(--txt2);font-size:14px;font-weight:500;cursor:pointer}.dkmehr:hover{color:var(--txt)}.dkmehr .ico{width:16px;height:16px;transition:transform var(--ruhig)}.dkmehr[aria-expanded=true] .ico{transform:rotate(90deg)}
 .dkrest[hidden]{display:none}#seite .dkz{margin-bottom:var(--a2);color:var(--mode)}
-@media(max-width:740px){.dkl{min-height:32px;align-items:center}.dkl:after{inset:0 -6px}.dkl+.dkl{margin-top:0}.dkwo>*{min-height:48px}.dktun button{min-height:48px!important}#seite .dkz{min-height:44px}}
+/* 23.12. (CSS-BUERO): Plan, Paket und Werkzeug sind breiter als ihr Bildfeld und waren unten abgeschnitten */
+.dkopf svg.stueck{overflow:visible}
+@media(max-width:950px){.dkl{min-height:44px;align-items:center}.dkl:after{inset:0 -6px}.dkl+.dkl{margin-top:0}.dkwo>*{min-height:48px}.dktun button{min-height:48px!important}#seite .dkz{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.dkl,.dkmehr .ico{transition:none}}
 .dk dl>div{align-items:baseline}.dk dl>div:has(.dkwo){grid-template-columns:minmax(0,1fr);gap:var(--a1)}.dkwo{margin:0 0 4px}
 .dkt+.dkt{margin-top:var(--a3);padding-top:var(--a3);border-top:1px solid var(--haar)}.dkt>.dkl{color:var(--txt2);font-variant-numeric:tabular-nums}.dkt .dkb{margin-top:2px}

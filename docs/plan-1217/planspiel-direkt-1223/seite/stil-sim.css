@@ -8,7 +8,7 @@
 .warte small{display:block;color:var(--txt2);font-size:12.5px;margin-top:3px}.warte i{flex:none;width:20px;height:20px;border-radius:50%;border:3px solid var(--haar);border-top-color:#c7a6ff;animation:dreh 1s linear infinite}
 @keyframes dreh{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.warte i{animation:none}}
 .nblock{margin:10px 0;padding:11px 12px;border-radius:var(--r2);border:1px solid var(--t);background:var(--p2)}.nblock p{margin:6px 0 8px;font-size:12.5px;color:var(--txt)}
-.paar.eng{margin-top:8px;gap:8px}.paar.eng button{min-height:36px;font-size:12.5px}
+.paar.eng{margin-top:8px;gap:8px}.paar.eng button{min-height:36px;font-size:12.5px}@media(max-width:950px){.paar.eng button{min-height:44px}}
 .sperre{display:flex;gap:12px;align-items:center;padding:13px;border-radius:var(--r2);border:1px solid var(--haar);background:var(--p2);margin:4px 0 10px}.sperre .ico{width:26px;height:26px;color:#ff8974;flex:none}.sperre small{display:block;color:var(--txt);margin-top:2px}
 .probe{margin:12px 0 4px;padding:11px 12px;border-radius:var(--r2);border:1px solid var(--haar)}.probe h3{margin:0 0 4px;color:#c7a6ff}
 .genau{margin:-2px 0 10px;padding:11px 12px;border-radius:0 0 var(--r2) var(--r2);border:1px solid var(--haar);border-top:0;background:var(--p2)}.genau p{margin:8px 0 0;font-size:12.5px}

@@ -147,7 +147,7 @@
 .wahl.zvk.zgen{border-style:solid;border-color:var(--haar)}
 @media(max-width:740px){.zvkn .mini{min-height:40px}}
 .ztab{font-size:12.5px}
-.ztab td,.ztab th{padding:7px 5px}
+.ztab td,.ztab th{padding:7px 5px}#fenster .breit .ztab :is(td,th):not(:first-child){padding-left:12px}
 .ztab th{font-size:12.5px}
 .ztab td:not(:first-child),.ztab th:not(:first-child){text-align:right;white-space:nowrap}
 .ztab .zneu{color:var(--txt);background:var(--p2)}
