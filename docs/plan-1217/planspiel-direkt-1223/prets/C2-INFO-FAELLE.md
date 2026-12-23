@@ -1,0 +1,72 @@
+# C2-INFO-FAELLE · ce que le direct donne à la page pour chaque cas (session C2-STUFE4)
+
+PRÊT, lot 1 · branche `c2/stufe4-1223` @ 91863d10559 (réunie avec h96j @ 2be00040a3f)
+
+## Lot 1 : `lage`, sept réponses par cas
+
+Champs : `CONTRAT-DIRECT-1223.md`, dernière section. Ni migration, ni clé, ni lecture de plus : tout vient de ce que le passage avait déjà. Rien ne se voit tant que la page ne l'affiche pas.
+
+**Avant 134 réponses sur 182, après 170.** Compté sur une semaine inventée où chaque sorte existe (26 cas ; Lohn n'est pas compté, il est fermé). Les 12 qui restent n'existent pas dans ce monde : la Lage le dit, avec le geste qui complète.
+« Avant » est compté large : un champ rempli vaut une réponse, même vague. « Zeit » demande le début ET la limite.
+
+| Sorte | Avant (/7) | Manquait | Après (/7) | Dit « nicht eingetragen » |
+|---|---|---|---|---|
+| Niemand eingeteilt | 5 | wen, quelle | 7 | – |
+| Stelle unbesetzt | 4 | wen, zeit, quelle | 6 | zeit |
+| Stelle unbesetzt | 5 | wen, quelle | 5 | zeit, warum |
+| Kein passendes Fahrzeug | 5 | wen, quelle | 6 | zeit |
+| Pflicht vor dem Einsatz | 5 | folge, quelle | 7 | – |
+| Zusage fehlt | 5 | folge, quelle | 7 | – |
+| Zusage abgelehnt | 4 | zeit, folge, quelle | 6 | zeit |
+| Absage gemeldet | 5 | folge, quelle | 7 | – |
+| TÜV abgelaufen | 3 | zeit, folge, tun, quelle | 7 | – |
+| Leistungsnachweis fehlt | 6 | quelle | 7 | – |
+| Nachweis abgelaufen | 5 | folge, quelle | 7 | – |
+| Antrag offen | 4 | warum, folge, quelle | 7 | – |
+| Unterkunft | 6 | quelle | 7 | – |
+| Material nicht bereit | 6 | quelle | 7 | – |
+| Fahrzeug benötigt | 6 | quelle | 7 | – |
+| Panne oder Schaden | 3 | wen, zeit, folge, quelle | 6 | zeit |
+| Schicht nicht beendet | 6 | quelle | 7 | – |
+| Leistungsnachweis zu prüfen | 6 | quelle | 7 | – |
+| Planänderung | 6 | quelle | 7 | – |
+| Tankbeleg fehlt | 6 | quelle | 7 | – |
+| Tankanfrage offen | 6 | quelle | 7 | – |
+| Rechnung fehlt | 6 | quelle | 7 | – |
+| Aufgabe überfällig | 6 | quelle | 7 | – |
+| Stunden ohne LV-Position | 5 | warum, quelle | 5 | zeit, warum |
+| Dokument-Auffälligkeit | 5 | warum, quelle | 5 | zeit, warum |
+| Rolle ohne Recht | 5 | warum, quelle | 5 | zeit, warum |
+
+## Ce qui se perdait en route, et passe maintenant
+- L'heure et la raison d'une place vide (personne retirée du plan), pour « Niemand eingeteilt » : l'historique l'avait, le cas ne le disait pas.
+- La vraie date d'une demande (Antrag, Tankanfrage) : on montrait la première mesure du Zwilling.
+- La date de déclaration d'un fait (`gemeldet_am`).
+- La vraie limite d'un papier expiré : le début de la prochaine Schicht, pas la date déjà passée.
+- Schicht en cours : dit « läuft seit », rang 1.
+- Le nombre de personnes eingeteilt dans les Schichten touchées, les relances déjà parties, le meilleur remplaçant et ce qui reste à clarifier pour lui.
+- La raison notée sur une tâche bloquée, et le profil qui la porte.
+
+## Un défaut de sens corrigé pour la Lage seulement
+Pour une place vide, le champ ancien `seit` prend le dernier événement de la Schicht, même sans rapport (une Zusage). La Lage n'accepte qu'un retrait ou un refus ; sinon « Beginn nicht eingetragen ». L'ancien champ n'est pas touché : **la page doit afficher `lage.seit`**.
+
+## Ce qui n'existe nulle part
+- Une Frist pour : Panne sans délai, Stunden ohne LV, Dokument, Rolle ohne Recht.
+- L'heure à laquelle une absence a été inscrite au plan, quand la Schicht n'a pas d'événement.
+- Pour la paie : rien, voulu.
+
+## Preuve
+- `lage.test.js` 13/13 en UTC et à Berlin : chaque sorte, deux dates dont une autre année, droits, montants, motifs, même résultat vingt minutes plus tard, panne dite.
+- Temps ajouté au calcul des cas : 1,5 à 3 ms par passage (médiane de 60, avec 3 500 objets et 3 000 faits). Taille : 19 ko pour 26 cas.
+- Tout le Planspiel (98 fichiers) : 1 026 tests sur 1 027, en UTC et à Berlin. Le rouge, `kern-seite.test.js`, venait de la réunion avec h96j ; avec le fichier de h97-tete il est vert, rejoué avec les cinq bancs des cas.
+- Pas vérifié : les vraies données, et l'affichage (fenêtres C2-UEBERBLICK et C2-PREMIUM-GRUND).
+
+## Lot 2 : `lage.vorort` · PRÊT · `c2/stufe4-1223` @ 90b1270f5b3
+
+Le point de rendez-vous et l'interlocuteur du poste, que `ANSCHLUSS-1223.md` dit perdus à 100 %, arrivent dans les cas de Schicht. 258 tests sur 258 (cas, forme de la page, hôte), UTC et Berlin.
+
+Décisions prises :
+- L'Ansprechpartner est un contact du client : son nom va à la Geschäftsführung, à l'Administrator, à l'Einsatzleitung et au Leistungsnachweis-Büro. Son téléphone et son e-mail ne partent jamais vers la page.
+- Les notes libres du plan ne passent **pas** : elles peuvent porter un motif privé, et rien dans la donnée ne permet de le savoir.
+
+Hors de ce lot : les 121 postes dans les maisons de la ville (`form/haeuser.js`). Ici, seulement les cas.
