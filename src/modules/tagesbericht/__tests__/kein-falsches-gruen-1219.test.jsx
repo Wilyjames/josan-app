@@ -177,7 +177,7 @@ describe("⑦ clé AUS · chaque fichier touché, ligne à ligne contre 1ec2cda5
     "src/modules/fuhrpark/components/FahrzeugBedarf.jsx", "src/modules/fuhrpark/components/FahrzeugAkte.jsx",
   ];
   // une ligne changée porte la clé, ou la valeur que seule la clé allume (false / null / [] sous AUS).
-  const TRAEGER = /keinFalschesGruen|dossierAudit|PROJEKTE_NICHT_GELESEN|durchUngelesen|nichtGelesen|versucht|gelesenZahl|stammUnbekannt|stammLage|teilGelesen|gesamtText|ohne === null|funktionen === null|fehler|A1 23\.12 : 55/;   // A1 : la bande « Wirkung » passe sous les fenêtres
+  const TRAEGER = /keinFalschesGruen|dossierAudit|PROJEKTE_NICHT_GELESEN|durchUngelesen|nichtGelesen|versucht|gelesenZahl|stammUnbekannt|stammLage|teilGelesen|gesamtText|ohne === null|funktionen === null|fehler|A1 23\.12 : 55|usePrivatFaeden|nurLesen = false|abteilungen: abt, privat,/;   // A5 lot 2 : les messages privés dans « Neu in Team » (trois lignes, sans clé) ; A1 : la bande « Wirkung » passe sous les fenêtres
   for (const d of DATEIEN) it(d, () => {
     const alt = execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8").split("\n");
     const neu = lies(d).split("\n");
