@@ -8,7 +8,7 @@ Fenêtre C2-SIM-FREI, compte 2. Page : `seite/` (bus). App : branche `c2/sim-fre
 | L6 « Als Projekt vorbereiten » | fait, clé éteinte | page `projekt-vor.js` ; app `src/modules/planspielFassung/projekt/` | `abnahme/test-26-projekt.mjs` 9/9 (PS_DIREKT) ; app `projekt-1223.test.js` |
 | L1b réglages d'essai dans la panne | fait | `proben.js` (« Dieser Fall » et « Was wäre wenn? ») | `test-27-proben.mjs` : 0/1 avant, 15/15 après |
 | L11 jusqu'au résultat | fait | `geld-ende.js` (« Alle Folgen » et « Was wäre wenn? ») | `test-28-geldende.mjs` : 0/1 avant, 13/13 après |
-| L17 deux choix à 30 et 90 jours | fait | `zwei-wege.js` (Vorschau, onglet « Zwei Wege ») | `test-29-zwei-wege.mjs` : 0/1 avant, 18/18 après |
+| L17 deux choix à 30 et 90 jours | fait | `zwei-wege.js` (Vorschau, onglet « Zwei Wege » en tête) | `test-29-zwei-wege.mjs` : 0/1 avant, 18/18 après |
 
 ## Décisions
 

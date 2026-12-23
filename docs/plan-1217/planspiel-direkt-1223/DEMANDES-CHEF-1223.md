@@ -118,15 +118,15 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 
 | Ordre | Travail | Vient de |
 |---|---|---|
-| 1 | (pris : C2-PROFILE13) Ouvrir la nouvelle page aux 13 autres profils | A18 |
-| 2 | La fiche d'une Schicht se ferme quand son heure change (3 fois sur 3) | A11b |
-| 3 | « Quelle fehlt » reste environ 15 s après le retour du réseau | B3.2 |
+| 1 | (pris : C2-PROFILE13, groupe A prêt) Ouvrir la nouvelle page aux 13 autres profils | A18 |
+| 2 | (pris : C2-SIM-FREI) La fiche d'une Schicht se ferme quand son heure change (3 fois sur 3) | A11b |
+| 3 | (pris : C2-SIM-FREI) « Quelle fehlt » reste environ 15 s après le retour du réseau | B3.2 |
 | 4 | (pris : C2-STUFE4) Compter les étapes d'Abläufe qui n'écrivent rien sans fenêtre ouverte (243 au relevé du 22.12.), puis les relier : « automatique jusqu'au niveau 4 ». **PRIS : C2-STUFE4** (compté : 360 étapes aux niveaux 2 à 4, 322 sans déclencheur ; 2 lots prêts, `prets/C2-STUFE4.md` ; la suite en cours) | E5 |
-| 5 | (pris : C2-SIM-FREI) Simulation libre : Baustelle, délai, Nachweis, nouveau chantier ; puis en faire un vrai projet | A3 L5, L6 |
+| 5 | (fait : C2-SIM-FREI) Simulation libre : Baustelle, délai, Nachweis, nouveau chantier ; puis en faire un vrai projet | A3 L5, L6 |
 | 6 | (pris : C2-ANTWORTEN) Répondre Ja, Nein ou Einspruch aux propositions depuis la page | A3 L3b |
-| 7 | Les réglages essayés comptent dans la panne simulée | A3 L1b |
-| 8 | La crise jusqu'au Storno et au paiement | A3 L11 |
-| 9 | Comparer deux choix à 30 et 90 jours | A3 L17 |
+| 7 | (fait : C2-SIM-FREI) Les réglages essayés comptent dans la panne simulée | A3 L1b |
+| 8 | (fait : C2-SIM-FREI) La crise jusqu'au Storno et au paiement | A3 L11 |
+| 9 | (fait : C2-SIM-FREI) Comparer deux choix à 30 et 90 jours | A3 L17 |
 | 10 | Préférences du bureau, vue du téléphone du Mitarbeiter, trajets communs encore bons ? | A3 L12, L15 |
 | 11 | Les indicateurs de la tête de la ville : écart net, blocage principal, urgences uniques ; prévu contre réel ; exercice sur un chantier d'essai | AU 3.2 à 3.4, 9.3, 11.6 |
 | 12 | Rejouer les 129 lignes sans verdict de la recette du 22.12. | A11 |

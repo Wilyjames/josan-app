@@ -41,7 +41,7 @@ Rouge de la tête, pas à moi : `audit-schirm-rendu` ⑨, l'écran `smart/Relais
 Captures (×2, sans la bulle) : `compte4/captures/zwilling-1223/steuerung-*` ; nouvelles : 9 (Rückgängig) et 10 (Stopp depuis le Planspiel).
 
 ## INFO-STANDARD (ordre du Chef, 23.12)
-Branche `c4/zwilling-steuerung-info-1223` @ 8e4429db6d6, base c3b02919a46, même clé. Bancs de l'écran 39/39 ; app montée et bancs voisins : en cours.
+Branche `c4/zwilling-steuerung-info-1223` @ 8e4429db6d6, base c3b02919a46, même clé. Bancs de l'écran 39/39, bancs voisins 824/824, app montée (clés de prod, base inventée, 360, 768 et 1440) 48/48. Pas essayé : la vraie base, un build de production posé.
 Chaque Bereich et chaque Ablauf ouvert répond, sous le choix du niveau : **was** (les Abläufe par leur nom), **für wen** (qui donne le Ja, d'après la table de « Mein digitaler Zwilling »), **seit wann** (date, qui, valeur d'avant, raison), **wann er handelt**, **wenn du ihn anhältst** (qui fait le travail, combien de cas cette semaine, combien attendent).
 | Ligne | Avant | Après |
 |---|---|---|

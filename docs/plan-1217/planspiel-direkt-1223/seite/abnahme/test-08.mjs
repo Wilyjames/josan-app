@@ -13,7 +13,7 @@ import { probe, probeUhr, wieKopie, direktDa } from './lib.mjs';
 const gut = await probe('test-08', process.argv[2], async (T) => {
   const zeig = async (sel, wo = 'start', re = '') => { await T.js(([s, w, r]) => { const l = [...document.querySelectorAll(s)], e = (r ? l.find((x) => new RegExp(r).test(x.innerText)) : l[0]) || document.getElementById('tafelR'); if (e) e.scrollIntoView({ block: w }); if (innerWidth > 950) window.scrollTo(0, 0); }, [sel, wo, re]); await T.p.waitForTimeout(150); };
   const bild = async (name, sel = '#tafelR', wo = 'start', re = '') => { await zeig(sel, wo, re); const f = await T.bild(name); const s = await T.js(() => { const e = document.getElementById('fassung'), r = e && e.getBoundingClientRect(); return !!(e && r.width > 40 && r.bottom <= innerHeight + 1 && r.top >= 0 && /V2 · /.test(e.textContent)); }); T.pruefe('Bild „' + name + '“ trägt die Fassung', s); return f; };
-  const tafel = async () => wieKopie(await T.text('#tafelR')), zahlDe = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE');
+  const tafel = async () => { await T.js(() => document.querySelectorAll('#tafelR details.ap-a').forEach(d => { d.open = true; })); return wieKopie(await T.text('#tafelR')); } /* jede Aktion steht jetzt zum Aufklappen */, zahlDe = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE');
   T.pruefe('Die Fassung ist gesetzt', /^V2 · \d\d\.\d\d\.\d{4} \d\d:\d\d · [0-9a-f]{8}$/.test(T.fassung), T.fassung);
   T.pruefe('GED, AUTO, PROT und AN sind da', await T.js(() => typeof GED === 'object' && typeof AUTO === 'object' && typeof PROT === 'object' && typeof AN === 'object'));
 
