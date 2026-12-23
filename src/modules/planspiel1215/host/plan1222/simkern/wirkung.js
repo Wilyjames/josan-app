@@ -27,7 +27,7 @@ export function ketteBauen(vor, nach) {
 const RANG = { gut: 0, achtung: 1, rot: 2 };
 const schlimmste = (l) => l.filter((x) => x != null).reduce((a, x) => (a == null || RANG[x] > RANG[a] ? x : a), null);
 /** Les 8 conditions avant et après. `gelesen` : { [key]: bool } ; non lue = null, jamais « gut ». */
-export function bedingungenBauen(vorher, danach, { gelesen }) {
+export function bedingungenBauen(vorher, danach, { gelesen, hinweis = {} }) {
   return BEDINGUNGEN.map((b) => {
     const vor = gelesen[b.key] ? schlimmste(vorher.map((s) => s.bed[b.key])) || "gut" : null;
     const nachRoh = schlimmste(danach.map((s) => s.bed[b.key]));
@@ -35,7 +35,7 @@ export function bedingungenBauen(vorher, danach, { gelesen }) {
     const alt = new Map(vorher.map((s) => [s.id, s]));
     const neu = danach.filter((s) => s.bed[b.key] === "rot" && !(alt.has(s.id) && alt.get(s.id).bed[b.key] === "rot"));
     const minuten = neu.reduce((n, s) => n + s.minutenOffen, 0);
-    return { key: b.key, label: b.label, profil: b.profil, vorher: vor, danach: nach, neuRot: neu.length > 0, minuten, faelle: neu.length,
+    return { key: b.key, label: b.label, profil: b.profil, vorher: vor, danach: nach, neuRot: neu.length > 0, minuten, faelle: neu.length, ...(nach == null && hinweis[b.key] ? { hinweis: hinweis[b.key] } : {}),
       saetze: [...new Set(neu.flatMap((s) => s.gruende.filter((g) => g.bedingung === b.key).map((g) => `${s.baustelle}: ${g.text}.`)))] };
   });
 }

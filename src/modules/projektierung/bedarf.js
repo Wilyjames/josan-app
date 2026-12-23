@@ -34,6 +34,7 @@ import { kennzifferText } from "./lfSchema.js";
 import { kmText } from "./schema.js";
 import { EINHEIT_WORT, FAMILIE_WORT, POSITION_WORT, POSTEN_WORT, QUELLE } from "./hinweisTextBedarf.js";
 import { materialHausregelnAn } from "./schalter.js";
+import { ueberwachungspostenZahl } from "./besetzung.js";
 
 const istZahl = (x) => typeof x === "number" && Number.isFinite(x);
 const EPS = 1e-9;
@@ -339,9 +340,7 @@ export function postenZahlen(plan, blaetter) {
   const plaene = w.postenplaene || [];
   const sicherung = summe(plaene.filter((p) => !p.fehler).flatMap((p) => [p.anzahl.aussenposten, p.anzahl.zwischenposten, p.anzahl.innenposten])
     .concat(plaene.some((p) => p.fehler) ? [null] : []));
-  // Le nombre d'Überwachungsposten se saisit une fois : la mesure le porte, sinon le plan de postes.
-  const ueberwachung = (w.ueberwachung || []).length ? summe(w.ueberwachung.map((u) => u.anzahl))
-    : summe(plaene.filter((p) => !p.fehler).map((p) => p.anzahl.ueberwachungsposten));
+  const ueberwachung = ueberwachungspostenZahl(plan);
   const absperr = summe((w.absperrposten || []).map((a) => (a.fehler ? null : a.anzahl)));
   const handschalter = summe((blaetter || []).filter((b) => b.stueckliste).map((b) => b.stueckliste.handschalter));
   return { sicherungsposten: sicherung, ueberwachungsposten: ueberwachung, absperrposten: absperr, handschalterposten: handschalter };
@@ -446,9 +445,9 @@ export function bedarfVon(plan, { optionen = {}, modell = null, lfPlan = null, s
     let quelle = p.quelle;
     // Ce que le plan ne chiffre pas, le planificateur peut le saisir ; une quantité calculée ne se remplace pas.
     if (menge == null && istZahl(einstellungen.mengen[p.schluessel])) { menge = einstellungen.mengen[p.schluessel]; fehlt = null; eingabe = true; quelle = QUELLE.eingabe; }
-    const reserve = p.mass || menge == null ? 0 : reserveVon(menge, p.einheit, einstellungen);
+    const reserve = p.mass || p.einheit === "Person" || menge == null ? 0 : reserveVon(menge, p.einheit, einstellungen);
     return {
-      ...p, quelle, menge, bekannt: offen && p.herkunft.some((h) => h.menge != null) ? bekannt : null, fehlt, eingabe,
+      ...p, person: p.einheit === "Person", quelle, menge, bekannt: offen && p.herkunft.some((h) => h.menge != null) ? bekannt : null, fehlt, eingabe,
       reserve, mengeMitReserve: menge == null ? null : rund2(menge + reserve),
     };
   }).sort((a, b) => BEDARF_FAMILIEN.indexOf(a.familie) - BEDARF_FAMILIEN.indexOf(b.familie));
@@ -466,7 +465,7 @@ export function bedarfVon(plan, { optionen = {}, modell = null, lfPlan = null, s
     if (schichtTeil.ohneDatum > 0) hinweise.push({ code: "bedarf_schicht_ohne_datum" });
   }
 
-  const gezaehlt = positionen.filter((p) => p.menge != null && !p.mass);
+  const gezaehlt = positionen.filter((p) => p.menge != null && !p.mass && !p.person);
   const summeVon = (einheit, feld) => rund2(gezaehlt.filter((p) => p.einheit === einheit).reduce((a, p) => a + p[feld], 0));
   return {
     positionen,

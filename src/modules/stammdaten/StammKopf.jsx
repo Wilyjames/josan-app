@@ -28,7 +28,7 @@ export default function StammKopf({ darf, tt = (s) => s }) {
       {rechte && (
         <div className="hint" data-stamm="rechte-zeile" style={{ marginTop: 8 }}>
           {rechte.aendern.length
-            ? <>{tt("Sie können hier ändern:")} {rechte.aendern.map(tt).join(", ")}. </>
+            ? <>{tt("Du kannst hier ändern:")} {rechte.aendern.map(tt).join(", ")}. </>
             : null}
           {tt("Nur lesen:")} {rechte.lesen.map(tt).join(", ")}.
         </div>

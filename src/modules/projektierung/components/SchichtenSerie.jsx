@@ -20,7 +20,7 @@ import { kontrolleSatz } from "../hinweisTextKontrolle.js";
 import { datumDe } from "../hinweisTextWochenplan.js";
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-const GRUND_KURZ = { [SERIE_GRUND.SCHON]: "schon angelegt", [SERIE_GRUND.WOCHE]: "Woche fehlt im Wochenplan" };
+const GRUND_KURZ = { [SERIE_GRUND.SCHON]: "schon angelegt", [SERIE_GRUND.WOCHE]: "Woche fehlt im Wochenplan", [SERIE_GRUND.GELTUNG]: "außerhalb der Gültigkeit" };
 
 /**
  * @param {object} p

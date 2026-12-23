@@ -73,6 +73,6 @@ describe("525 · le Lohn-Postfach (lohnPostfach.js)", () => {
     expect(lohnPostfachAn({ "postfach:lohn": "an" })).toBe(true);
     const src = readFileSync(new URL("../../modules/lohn/components/LohnBereich.jsx", import.meta.url), "utf8");
     expect(src).toMatch(/\{lohnPostfachAn\(readFromKarte\(\)\) && <button[^\n]{0,200}setSeg\("postfach"\)/);
-    expect(src).toMatch(/seg === "postfach" && !nurSuivi && lohnPostfachAn\(readFromKarte\(\)\) && <LohnPostfach onSeg=\{setSeg\} \/>/);
+    expect(src).toMatch(/seg === "postfach" && !nurSuivi && lohnPostfachAn\(readFromKarte\(\)\) && <LohnPostfach onSeg=\{\(s, m\) => \{ if \(m\) setLohnMonat\(m\); setSeg\(s\); \}\} \/>/);
   });
 });

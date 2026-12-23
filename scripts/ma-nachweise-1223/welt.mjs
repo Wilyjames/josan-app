@@ -13,6 +13,8 @@ export const welt = async (db) => {
   await db.query("update public.app_state set value = $1, version = version + 1 where key = 'app:stammdaten'", [JSON.stringify(st)]);
   for (const k of KONTEN.filter((x) => Object.values(P).includes(x.person))) { await db.query("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [k.id, k.email]);
     await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, aktiv) values ($1, $2, 'mitarbeiter', null, $3, true) on conflict (id) do update set role = excluded.role, mitarbeiter_id = excluded.mitarbeiter_id", [k.id, k.email, k.person]); }
+  // relevé par RECETTE : comme en production, la cloche va dans ses tables (bank.mjs ne garde que « an » et « ein »)
+  await db.query("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify({ notifications: "tables", "notifications:kv": "aus", "chat:bilanz": "server" })]);
   const sp = (await db.query("select value from public.app_config where key = 'kv_spiegel'")).rows[0], f = [];
   for (const k of Object.keys((sp && sp.value) || {})) await db.query("select public.kv_spiegel_angleichen($1, true)", [k]).catch((e) => f.push(k + ": " + e.message.slice(0, 80)));
   return `MA-2 : ${Object.keys(P).length} personnes${f.length ? " — " + f.join(" | ") : ""}`;

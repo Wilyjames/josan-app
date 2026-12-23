@@ -28,5 +28,6 @@ export function ding(o, haus, lk) {
     a: figur(o, haus, o.stufe), n: name, u: s(o.unter) || (titel && titel !== name ? titel : ''), z: zc(o.zustand), g: s(o.grund), v: s(o.verantwortlich), f: s(o.frist),
     s: typeof o.stunden === 'number' ? Math.round(o.stunden * 100) / 100 : null, k: s(o.kurz), b, w, q: q.some(Boolean) ? q : null,
     h: (o.gesten || []).map((g) => s(g.name)).filter(Boolean).slice(0, 6), l: [...new Set((o.links || []).map(linkId).map(lk).filter(Boolean))].slice(0, 14),
+    ...(o.mitglieder ? { m: o.mitglieder.map(([n, g, f]) => [s(n), s(g), s(f)]) } : {}),   // eine Ursache, eine Zeile : die ganze Liste (form/buendeln.js)
   }
 }

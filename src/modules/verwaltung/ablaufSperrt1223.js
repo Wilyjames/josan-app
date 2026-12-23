@@ -14,7 +14,7 @@ export const NUR_ERINNERUNG = "Erinnerung, kein Sperrgrund";
 export function ablaufSperrtFrage(S, mitarbeiter, now) {
   const jeMa = new Map();
   return (d) => {
-    const ma = String((d && d.mitarbeiterId) || ""); if (!ma) return false;
+    const ma = String((d && d.mitarbeiterId) || ""); if (!ma || d.maFehlt) return false;   // fiche disparue : personne à planifier
     if (!jeMa.has(ma)) {
       const m = (mitarbeiter || []).find((x) => x && String(x.id) === ma), eigene = S.maFunktionen && S.maFunktionen[ma];
       const fn = mitStandardFunktion(Array.isArray(eigene) && eigene.length ? eigene : (m && m.funktionen) || []);

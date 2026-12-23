@@ -139,6 +139,9 @@ function kastenTitel(weeks, wi, bi, tag) {
   return String(titel[tag] || "").trim() || titel.find(Boolean) || `Baustelle ${bi + 1}`;
 }
 
+/** Ce Kasten porte-t-il un vrai titre ? Sans titre, « Baustelle 1 » est un numéro de rang : deux semaines le partagent. */
+const mitTitel = (weeks, wi, bi) => (((((weeks || [])[wi] || {}).blocks || [])[bi] || {}).titles || []).some((t) => String(t || "").trim());
+
 /**
  * Le rapprochement de la liste avec le Lager.
  *
@@ -176,7 +179,7 @@ export function lagerAbgleich(liste, lager, { weeks = [], tabelle = ZUORDNUNG_ST
   const verlauf = lagerBekannt && weeks && weeks.length ? materialVerlauf(weeks) : [];
   const meinKasten = (v) => bloecke.has(`${v.wi}|${v.bi}`);
   for (const v of verlauf) if (meinKasten(v)) namen.add(plie(v.baustelle));
-  const meine = (v) => meinKasten(v) || namen.has(plie(v.baustelle));
+  const meine = (v) => meinKasten(v) || (mitTitel(weeks, v.wi, v.bi) && namen.has(plie(v.baustelle)));
   const leser = { weeks, ohneAusgang: keinMaterialAusgang, mengeZahl };
 
   // ── Ce que les Kästen du dossier demandent déjà, par article ──
@@ -276,8 +279,10 @@ const deZahl = (x) => (x == null ? "" : String(x).replace(".", ","));
  * Une ligne par position et par Schicht ; quand le matériel reste posé
  * (`bleibtLiegen`), une seule ligne par Kasten, au jour de sa première
  * Schicht. La même quantité sur plusieurs jours d'une Baustelle ne s'additionne
- * pas au Lager (Vorhaltung = le plus gros jour, `lagerBedarf.js`). Ce que le
- * Kasten demande déjà pour l'article est déduit.
+ * pas au Lager (Vorhaltung = le plus gros jour, `lagerBedarf.js`). Ce que CE
+ * Kasten demande déjà pour l'article (ce jour-là, ou n'importe quel jour quand
+ * le matériel reste posé) est déduit : redemander ne double rien, et une
+ * Schicht ajoutée plus tard reçoit sa part.
  *
  * @param {object} abgleich  rendu par lagerAbgleich()
  * @param {object} liste     rendu par bedarfVon() (les Schichten et le réglage `bleibtLiegen`)
@@ -296,6 +301,20 @@ export function lagerMeldung(abgleich, liste, { weeks = [] } = {}) {
     gesehen.add(k);
     ziele.push(s);
   }
+  /** Ce que le Kasten de cette Schicht demande déjà pour cette position ; null = Kasten pas lu. */
+  const schonDa = (s, p) => {
+    const b = weeks && weeks[s.wi] && weeks[s.wi].blocks && weeks[s.wi].blocks[s.bi];
+    if (!b || !Array.isArray(b.mat)) return null;
+    const jeTag = new Map();
+    for (const m of b.mat) {
+      if (!m || (!bleibt && +(m.tag ?? 0) !== s.tag)) continue;
+      const gleich = m.artikelId && p.artikel ? String(m.artikelId) === String(p.artikel.id)
+        : gleichesMaterial(m.name, p.bezeichnung) || Boolean(p.artikel && gleichesMaterial(m.name, p.artikel.name));
+      if (!gleich || (m.einheit && einheitFamilie(m.einheit) !== einheitFamilie(p.einheit))) continue;
+      jeTag.set(+(m.tag ?? 0), (jeTag.get(+(m.tag ?? 0)) || 0) + (mengeZahl(m.menge) || 0));
+    }
+    return Math.max(0, ...jeTag.values());
+  };
   const zeilen = [];
   const miete = [];
   const ausgelassen = [];
@@ -305,9 +324,11 @@ export function lagerMeldung(abgleich, liste, { weeks = [] } = {}) {
     if (p.einheitKonflikt) { ausgelassen.push({ schluessel: p.schluessel, grund: "einheit_passt_nicht" }); continue; }
     // Une mesure (la longueur avertie) n'est une demande que rattachée à un article du Lager.
     if (p.mass && !p.artikel) { ausgelassen.push({ schluessel: p.schluessel, grund: "nicht_zugeordnet" }); continue; }
-    const menge = p.nochZuMelden;
-    if (!(menge > 0)) { ausgelassen.push({ schluessel: p.schluessel, grund: "schon_im_plan" }); continue; }
-    for (const s of ziele) {
+    // Une personne ne se commande pas au Lager.
+    if (p.person) { ausgelassen.push({ schluessel: p.schluessel, grund: "personal" }); continue; }
+    const jeZiel = ziele.map((s) => { const da = schonDa(s, p); return [s, da == null ? p.nochZuMelden : rund2(Math.max(0, p.bedarf - da))]; }).filter(([, menge]) => menge > 0);
+    if (!jeZiel.length) { ausgelassen.push({ schluessel: p.schluessel, grund: "schon_im_plan" }); continue; }
+    for (const [s, menge] of jeZiel) {
       zeilen.push({
         wi: s.wi, bi: s.bi, wochenTag: (weeks[s.wi] && weeks[s.wi].tag) || null, tag: s.tag, datum: s.datum, baustelle: s.baustelle, schluessel: p.schluessel,
         zeile: { tag: s.tag, artikelId: p.artikel ? p.artikel.id : "", name: p.artikel ? p.artikel.name : p.bezeichnung, menge: deZahl(menge), einheit: p.artikel ? p.artikel.einheit : p.einheit, status: "", standort: "" },

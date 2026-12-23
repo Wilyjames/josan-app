@@ -82,8 +82,8 @@ describe("Betrag laut Beleg — OBLIGATOIRE (sinon toute l'avance devenait une f
     expect(formularFehler({ ...voll, belegBetrag: "40,00" })).toEqual([]);
     expect(formularFehler({ ...voll, belegBetrag: "39.5", liter: "" })).toEqual([]);
     expect(betragZahl("40,50")).toBe(40.5);
-    expect(betragZahl(12)).toBe(12);
-    for (const x of [0, "0", "", null, undefined, -1, NaN, "1.234,56"]) expect(betragZahl(x), String(x)).toBeNull();
+    expect(betragZahl(12)).toBe(12); expect(betragZahl("1.234,56")).toBe(1234.56); expect(betragZahl("1.250")).toBe(1250);   // P1 23.12 : lu à l'allemande (hier : refusé, et « 1.250 » valait 1,25)
+    for (const x of [0, "0", "", null, undefined, -1, NaN, "1,234.56"]) expect(betragZahl(x), String(x)).toBeNull();
   });
   it("dialogue : sans Betrag, le bouton est fermé et la faute est affichée ; le champ porte « * »", () => {
     const html = renderToStaticMarkup(<BelegStellvertretendDialog a={a} />);

@@ -220,7 +220,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
           onTag={(t, sch) => { if (sch && q.onSchicht) q.onSchicht({ weekTag: t.weekTag, block: sch.block, tag: sch.tag }); else if (onPlan) onPlan(); }} /> : null}
       {q && planGelesen && q.mappe && Array.isArray(q.mappe.schichten) && ohneHomonymSchichten(q.mappe.schichten, q.data, name, (q.me && q.me.id) || "")[0]
         ? <AllesZurSchicht ms={ohneHomonymSchichten(q.mappe.schichten, q.data, name, (q.me && q.me.id) || "")[0]} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={q.onDokument || null} /> : null}
-      {q ? <NeuInTeamQuellen data={q.data} name={name} me={q.me} msgs={q.msgs} dispoUngelesen={q.teamUngelesen || 0} onTeam={q.onTab ? () => q.onTab("chat") : null} /> : null}
+      {q ? <NeuInTeamQuellen nurLesen={q.nurLesen} data={q.data} name={name} me={q.me} msgs={q.msgs} dispoUngelesen={q.teamUngelesen || 0} onTeam={q.onTab ? () => q.onTab("chat") : null} /> : null}
       {!q && woche ? (
         <section className="sx-karte sx-woche" data-anker="start.ma.woche" aria-labelledby="sx-ma-woche">
           <div className="sx-karte-kopf">

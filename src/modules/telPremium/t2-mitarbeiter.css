@@ -217,6 +217,28 @@
   /* Stunden : le solde du compte garde sa ligne, il se resserre avec l'écran */
   html[data-tel-premium] .maapp .mx-kpi.mx-kpi.mx-kpi b.mx-q-saldo { font-size: clamp(1.05rem, 4.7vw, 1.1875rem); }
 
-  /* questions (Bestätigen) : le dernier bouton touchait le bord de l'écran */
-  html[data-tel-premium][data-maapp] .frage-bg .frage-box { padding-bottom: calc(var(--tp-s4) + env(safe-area-inset-bottom, 0rem)); }
+  /* ---------- MA-CSS 23.12 : rien de coupé de 320 à 640 ---------- */
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) :is(.mx-row, .mx-task, .mx-mat, .mx-ntf) .mx-tx small { -webkit-line-clamp: unset; line-clamp: unset; }
+  html[data-tel-premium] .maapp.maapp .mx-sec-h { flex-wrap: wrap; }
+  html[data-tel-premium] .maapp.maapp .mx-sec-h small { white-space: normal; overflow: visible; }
+  html[data-tel-premium] .maapp.maapp .mx-kpi.mx-kpi.mx-kpi span { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; overflow-wrap: break-word; }
+  html[data-tel-premium] .maapp .mx-wk-c b i { display: inline-block; white-space: nowrap; }
+  html[data-tel-premium] .maapp .mx-mt-scan > span { min-width: 0; white-space: normal; }
+  html[data-tel-premium] .maapp.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team, .mx-team-dk) .mx-trow .mx-l1 b { white-space: normal; line-height: 1.25; }
+  html[data-tel-premium] .maapp.maapp .mx-sc-f .mx-sc-tp { white-space: normal; overflow: visible; }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-seg:has(> button:nth-of-type(5)) { display: flex; flex-wrap: wrap; max-width: 100%; border-radius: var(--tp-r-gross); }
+  html[data-tel-premium] .maapp.maapp.maapp .mx-top:has(.mx-einr) .mx-hi small { white-space: normal; overflow: visible; }
+  html[data-tel-premium] .maapp .datum-anzeige { white-space: normal; line-height: 1.2; }
+  html[data-tel-premium] .maapp .mx-kpis:has(b.mx-q-saldo) { grid-template-columns: repeat(3, minmax(min-content, 1fr)); }
+  html[data-tel-premium] .maapp .mx-kpi b.mx-q-saldo { white-space: nowrap; }
+  html[data-tel-premium] .maapp .jw-knopf > .jw-wert { white-space: normal; }
+  /* la phrase de Josan : deux lignes sur quatre étaient cachées */
+  html[data-tel-premium] .maapp.maapp .jd-zeile-knopf .jd-zeile-text { display: block; -webkit-line-clamp: unset; line-clamp: unset; white-space: normal; }
+  html[data-tel-premium] .maapp .zwma-karte summary { padding-block: var(--tp-s3); }
+  /* étapes de la demande et frise du ticket : des mots entiers à 12, sans se toucher */
+  html[data-tel-premium] .maapp .mc-frise { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--tp-s2); }
+  html[data-tel-premium] .maapp.maapp .kfs .kfs-dot span { letter-spacing: 0; text-transform: none; }
+  /* le salut (« Hallo, … 👋 ») se posait sur les boutons du bas : il se laisse traverser et s'efface sous une feuille ouverte */
+  html[data-tel-premium] .app-bg:has(.maapp) > .wtoast { pointer-events: none; }
+  html[data-tel-premium] .app-bg:has(.maapp :is(.mx-sheet.on, .mx-sheet.offen, .modal-bg, [role="dialog"])) > .wtoast { visibility: hidden; }
 }

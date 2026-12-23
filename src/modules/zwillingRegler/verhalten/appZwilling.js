@@ -308,13 +308,13 @@ export function verhindertBefund({ bilanz = null, einsaetze = [], recht = true }
   const verschwunden = bilanz.verschwunden && bilanz.verschwunden.gelesen ? bilanz.verschwunden.liste.length : null;
   const RANG = { ok: 0, orange: 1, info: 2 };
   zeilen.sort((x, y) => (RANG[x.ton] - RANG[y.ton]) || (y._h - x._h));
-  const zr = `${kurz(bilanz.zeitraum.von)}–${kurz(bilanz.zeitraum.bis)}`;
+  const zr = bilanz.zeitraum.von === bilanz.zeitraum.bis ? kurz(bilanz.zeitraum.bis) : `${kurz(bilanz.zeitraum.von)}–${kurz(bilanz.zeitraum.bis)}`;
   return {
     titel: verhindert ? `${fmtH(stunden)} Stunden verhindert — ${plural(verhindert, "Fall", "Fälle")} vor der Schicht gelöst` : "Diese Woche noch nichts vor seiner Schicht gelöst",
     sub: `${zr}: Verhindert heißt: ein Fall der Warteschlange stand auf der Momentaufnahme, wurde mit einer Geste im Verlauf geschlossen, und zwar vor Beginn seiner Schicht. Die Stunden sind die der Schicht im Plan.${verschwunden ? ` ${plural(verschwunden, "Fall ist", "Fälle sind")} ohne Geste verschwunden — Ursache nicht gemessen, nicht gezählt.` : ""}`,
     ruhig: !zeilen.length,
     ruhigText: "Diese Woche wurde noch nichts vor seiner Schicht gelöst",
-    ruhigSub: `Woche ${zr}.${verschwunden ? ` ${plural(verschwunden, "Fall", "Fälle")} ohne Geste verschwunden — Ursache nicht gemessen.` : ""}`,
+    ruhigSub: `Momentaufnahme: ${zr}${verschwunden ? ` ${plural(verschwunden, "Fall", "Fälle")} ohne Geste verschwunden — Ursache nicht gemessen.` : ""}`,
     zahlen: [
       { n: `${fmtH(stunden)} Std.`, text: "verhindert", ton: stunden ? "ok" : "info" },
       { n: verhindert, text: "vor Beginn", ton: verhindert ? "ok" : "info" },

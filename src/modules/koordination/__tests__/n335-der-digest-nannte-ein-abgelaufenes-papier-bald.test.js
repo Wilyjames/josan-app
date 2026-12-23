@@ -158,7 +158,7 @@ describe("n°335 · la ligne du Morgen-Digest", () => {
 
   it("⑨ la ligne ne promet plus « bald ab » et nomme les deux etats", () => {
     expect(dokZeile, "la ligne des documents a disparu du digest").toBeTruthy();
-    expect(dokZeile.text).toBe("Dokument(e) laufen ab oder sind abgelaufen");
+    expect(dokZeile.text).toBe("Dokumente laufen ab oder sind abgelaufen");
     for (const z of DIGEST_AUSSERHALB)
       expect(z.text, z.schluessel).not.toMatch(/laufen bald ab/);
     expect(GF_SOURCE).not.toMatch(/text:\s*"Dokument\(e\) laufen bald ab"/);

@@ -155,7 +155,7 @@ export function unnoetigeFahrzeuge(fahrzeuge = [], daten = {}, regeln = null, { 
     if ((+d.alleinFahrten || 0) > 0)
       out.push({ typ: "allein_gefahren", fahrzeugId: f.id, kennzeichen: label,
         anzahl: +d.alleinFahrten,
-        text: `${label}: ${d.alleinFahrten} Fahrt(en) mit einer einzigen Person`,
+        text: `${label}: ${d.alleinFahrten} ${d.alleinFahrten === 1 ? "Fahrt" : "Fahrten"} mit einer einzigen Person`,
         empfehlung: "Fahrgemeinschaft prüfen" });
 
     // ④ capacité largement inutilisée

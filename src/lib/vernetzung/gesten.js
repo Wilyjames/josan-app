@@ -8,6 +8,10 @@
 //  le niveau 4 agit seul et doit pouvoir être défait. Stufe 5 : V12 seulement.
 //  V6 (17.12) : `deckel` (0–4) + `deckelGrund` (allemand) pour un acte qui reste humain par nature (signature, parole du
 //  Mitarbeiter, acte légal) ; `deckelFuer(ctx)` → 0–4 pour un plafond qui dépend du fait (p. ex. « seul pour un cas gering »).
+//  P4 (23.12) : `vorJa(entwurf, ctx)` → { ja: true } ou { ja: false, grund, text } — ce que la personne doit LIRE avant que son Ja
+//  compte (jaSagen, ausfuehren.js : les deux écrans passent par là). Absent : le Ja d'hier.
+//  Vier Augen (23.12) : `vierAugen: true` = ce geste valide le travail d'un autre ; il ne compte que décidé par une personne, dans SA session
+//  (ausfuehren.js) ; jamais seul (niveau 3 au plus).
 //  Fichier PUR : un registre en mémoire, ni I/O, ni horloge.
 // ============================================================
 export const GESTE_TEXT = Object.freeze({
@@ -27,7 +31,8 @@ export function gesteRegistrieren(g) {
   const deckel = Number.isInteger(g.deckel) && g.deckel >= 0 && g.deckel <= 4 ? g.deckel : null;
   const f = Object.freeze({ id: txt(g.id), ablauf: txt(g.ablauf) || null, schritt: txt(g.schritt) || null, text: txt(g.text),
     entwurf: g.entwurf, ausfuehren: g.ausfuehren || null, rueckgaengig: g.rueckgaengig || null, einspruchStunden: h,
-    deckel, deckelGrund: deckel != null ? txt(g.deckelGrund) || null : null, deckelFuer: g.deckelFuer || null });
+    deckel, deckelGrund: deckel != null ? txt(g.deckelGrund) || null : null, deckelFuer: g.deckelFuer || null,
+    ...(typeof g.darf === "function" ? { darf: g.darf } : {}), ...(typeof g.vorJa === "function" ? { vorJa: g.vorJa } : {}), ...(g.reservieren === true ? { reservieren: true } : {}), ...(g.wiederholbar === true ? { wiederholbar: true } : {}), ...(g.vierAugen === true ? { vierAugen: true } : {}) });   // P3 (23.12) : le droit de la session ; jamais sans réservation ; rejouable sans second effet (ausfuehren.js)
   registre.set(f.id, f);
   return f;
 }
@@ -39,6 +44,7 @@ export const gestenAlle = () => [...registre.values()];
  *  fait donné (`ctx`), son `deckelFuer(ctx)`. Geste inconnu → 1 (signal seul). */
 export function gesteDeckel(g, ctx = undefined) {
   if (!g) return 1;
+  const h = hebung ? hebung(g, ctx) : null; if (h != null) return h;   // C2-PLAFONDS 23.12. (plafonds1223.js ; clé AUS : null, rien ne change)
   let d = !g.ausfuehren ? 2 : !g.rueckgaengig ? 3 : 4;
   if (g.deckel != null) d = Math.min(d, g.deckel);
   if (ctx !== undefined && typeof g.deckelFuer === "function") {
@@ -53,5 +59,8 @@ export function gesteGrenzeText(g) {
   const d = gesteDeckel(g);
   return d === 2 ? GESTE_TEXT.ohneAusfuehrer : d === 3 ? GESTE_TEXT.ohneRueckweg : "";
 }
+let hebung = null;
+/** C2-PLAFONDS (23.12.) : le seul endroit qui peut relever un plafond ; f(geste, ctx) → 0–4 ou null (= celui du code). */
+export function hebungSetzen(f) { hebung = typeof f === "function" ? f : null; }
 /** Bancs seulement. */
 export function _bancGestenLeeren() { registre.clear(); }

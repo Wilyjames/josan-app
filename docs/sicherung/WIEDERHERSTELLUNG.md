@@ -71,3 +71,22 @@ shred -u "${T:?}/restore.sql"; ls -l "${T:?}/s.jsc"
 (c) durée de restauration et la NOTICE ; (d) `IDENTIQUE` ; plus `select pg_size_pretty(pg_total_relation_size('public.sicherung_tabellen'))`
 avant/après (a), pour chiffrer la croissance par photo.
 Si `set local session_replication_role` est refusé au rôle utilisé : le dire (il faut le rôle postgres de la connexion directe).
+
+## 6. L'ancien magasin, les comptes et les réglages (SRV3-GRUND, 23.12.2026, migration 20261223650000)
+Avant cette migration, la photo de nuit ne prenait que les tables de saisie. `app_state` (LN, Projekte, Lohn, Stammdaten,
+Nachrichten) n'y était pas, les comptes, droits et réglages non plus. Essayé pour de vrai : après une restauration, ces clés restaient perdues.
+Après la pose, la nuit les prend aussi. Le rendu de `sicherung_taeglich()` porte `kv` et `einstellungen`.
+
+Tout se fait en SQL, rôle `service_role` ou `postgres`. **D'abord les tables (§ 1 à 4), ensuite le magasin.**
+```sql
+-- ce qui diffère entre la photo et aujourd'hui ; n'écrit rien, ne montre aucune valeur
+select * from public.wiederherstellung_kv('<photo>') where stand <> 'gleich';
+-- remettre les clés nommées ; leur état du moment est gardé d'abord dans une photo « vor_wiederherstellung »
+select * from public.wiederherstellung_kv('<photo>', array['state:ln'], false);
+-- comptes, droits, réglages : lire et comparer ; rien ne les réécrit tout seul
+select * from jsonb_populate_recordset(null::public.role_permissions, public.sicherung_einstellung_lesen('<photo>', 'role_permissions'));
+```
+- Toutes les gardes d'`app_state` restent actives : un mois clos refuse aussi la restauration.
+- Une clé de paie se remet seulement avec le oui du propriétaire.
+- Pas pris : `backup:*` (des photos de photos), `event_log` (le journal), `auth` (mots de passe, chez Supabase), les fichiers de Storage.
+- **Ces photos vivent dans la même base. Si la base entière est perdue, elles le sont aussi** : il faut la copie extérieure du § 3.

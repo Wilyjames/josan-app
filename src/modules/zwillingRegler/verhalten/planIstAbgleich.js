@@ -91,7 +91,7 @@ export function zeitbefundAbgleich({ zeilen = [], istOk = "ok", toleranz = TOLER
   const freigeben = [], abweichungen = [], ohneBeleg = [];
   const ci = checkinIndex(checkins);
   for (const z of Array.isArray(zeilen) ? zeilen : []) {
-    if (!z) continue;
+    if (!z || z.zukunft) continue;   // A2-TERRAIN 1223 : avant le jour de la Schicht, il n'y a pas d'Ist à comparer au plan
     const r = feldBelege(z, planIstAbgleich(z, { toleranz }), { ci, ln, toleranz });
     if (r.art === "widerspruch") { abweichungen.push({ z, gruende: r.widersprueche }); continue; }
     const ist = hm(z.ist);

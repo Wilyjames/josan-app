@@ -57,7 +57,7 @@ describe("② une clé AN", () => {
   });
   it("une source pas encore lue (requête) reste absente du monde : la règle se tait", () => {
     F._readFromFuerBank({ [C2_SCHALTER.bestand_niedrig]: "an", [C2_SCHALTER.tausch_offen]: "an" });
-    expect(lauf({ drole: "chefin", week: WEEK }).raus[0]).toBe(C2_LEER);
+    expect(lauf({ drole: "chefin", week: WEEK }).raus[0]).toEqual({ wirdGelesen: ["tauschOffen", "bestandNiedrig"] });   // P1 23.12 : aucune source ; la bande sait que ça se lit
   });
 });
 

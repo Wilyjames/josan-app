@@ -134,7 +134,13 @@ const behandeln = async (req: Request): Promise<Response> => {
       const { data: alle } = await admin.from("profiles")
         .select("id,email,role,drole,rolle,mitarbeiter_id,mitarbeiter_uuid,aktiv");
       const aktiv = (alle || []).filter((p: any) => p.aktiv !== false);
-      const { data: perms } = await admin.from("role_permissions").select("rolle,permission");
+      // SRV3 (23.12.2026) : nur das eine gefragte Recht. Die ganze Tabelle (rund 1 900 Zeilen) schnitt die API bei 1 000 ab —
+      // ein berechtigtes Profil galt dann als « ohne plan.select ». Eine Panne ist keine leere Antwort.
+      const { data: perms, error: permsFehler } = await admin.from("role_permissions").select("rolle,permission").eq("permission", "plan.select");
+      if (permsFehler) {
+        console.error("konfig role_permissions:", permsFehler.message);
+        return json({ error: "Rechte konnten nicht gelesen werden (Details im Server-Protokoll)." }, 500);
+      }
       const mitPerm = (r: string, p: string) => (perms || []).some((x: any) => x.rolle === r && x.permission === p);
 
       const ohneRolle = aktiv.filter((p: any) => !p.rolle);

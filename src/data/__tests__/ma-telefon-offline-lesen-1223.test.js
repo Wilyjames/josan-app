@@ -2,10 +2,10 @@
 // ① une lecture locale est refaite et rendue ; ② une lecture du serveur attend sans erreur et garde l'ancienne donnée, puis repart.
 import { describe, it, expect, afterEach } from "vitest";
 import { onlineManager, QueryObserver } from "@tanstack/react-query";
-import { queryClient } from "../queryClient.js";
+import { queryClient } from "../queryClient.js"; import { spiegelLesungenNachholen } from "../spiegelLesung.js"; import { readFileSync } from "node:fs";
 
 const warte = async (f, ms = 3000) => { const bis = Date.now() + ms; while (!f() && Date.now() < bis) await new Promise((r) => setTimeout(r, 10)); };
-queryClient.mount();   // comme le Provider : écoute le retour du réseau
+spiegelLesungenNachholen(queryClient); queryClient.mount();   // comme le Provider : écoute le retour du réseau
 afterEach(() => { onlineManager.setOnline(true); queryClient.clear(); });
 
 describe("Hors ligne, relire ce que le téléphone garde", () => {
@@ -46,4 +46,5 @@ describe("Hors ligne, relire ce que le téléphone garde", () => {
     netz = true; onlineManager.setOnline(true); await warte(() => a.getCurrentResult().data === 3); await new Promise((r) => setTimeout(r, 100));
     expect(rufe).toEqual({ a: 3, b: 1 }); ab(); bb();
   });
+  it("⑥ main.jsx le branche", () => { expect(readFileSync(new URL("../../main.jsx", import.meta.url), "utf8")).toContain("spiegelLesungenNachholen(queryClient);"); });
 });

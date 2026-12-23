@@ -40,7 +40,8 @@ export function umfrageFehler(u) {
 }
 
 /** Le texte du message posé dans le fil (aperçu, cloche, anciens clients). */
-export const umfrageText = (frage) => "📊 Umfrage: " + ganzSchnitt(eineZeile(frage), UMFRAGE_FRAGE_MAX);
+//  A5 (23.12) : avec ses réponses — la cloche et le bureau (qui n'a pas la carte) lisaient une question sans rien à choisir.
+export const umfrageText = (frage, optionen = []) => { const o = umfrageNormal({ frage, optionen }).optionen; return "📊 Umfrage: " + ganzSchnitt(eineZeile(frage), UMFRAGE_FRAGE_MAX) + (o.length ? " (" + o.join(" / ") + ")" : ""); };
 
 /** Lignes du serveur → Map id → Umfrage. */
 export function umfragenKarte(zeilen) {

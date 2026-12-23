@@ -39,7 +39,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, vormonate = null,
   // Clause 419 ④ : les semaines payees au-dela du seuil sur leur estimation
   // (`verbrauchPruefPunkte`), deja sous la forme d une anomalie « mittel ».
-  kraftstoffVerbrauch = [], konstatOffen = 0, bstStand = null, abschluss = null }) {   // R35 W2′ : le mois clos (abschlussRepository.fuerMonat)
+  kraftstoffVerbrauch = [], konstatOffen = 0, bstStand = null, abschluss = null, auszahlungBisher = null }) {   // R35 W2′ : le mois clos (abschlussRepository.fuerMonat)
   const [erklaertFuer, setErklaertFuer] = useState(null);
   // §7.5.3 — « au choix d'un onglet » : par cause, ou par personne.
   const [nach, setNach] = useState("ursache");
@@ -55,8 +55,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   // annonçait « abschlussbereit » sur un mois contenant des Schichten à venir.
   const anomalien = useMemo(() => [...lohnAnomalien(zeilen, null, heuteIso()),
     ...(Array.isArray(kraftstoffVerbrauch) ? kraftstoffVerbrauch : [])], [zeilen, kraftstoffVerbrauch]);
-  const sim = useMemo(() => lohnSimulation({ zeilen, anomalien, vormonatBrutto }),
-    [zeilen, anomalien, vormonatBrutto]);
+  const sim = useMemo(() => lohnSimulation({ zeilen, anomalien, vormonatBrutto, auszahlungBisher }),
+    [zeilen, anomalien, vormonatBrutto, auszahlungBisher]);
   const vergleich = vormonatVergleich({ monat, heute: heuteIso(), veraenderung: sim.veraenderung, veraenderungProzent: sim.veraenderungProzent });
   const jeMa = useMemo(() => {
     const m = new Map();

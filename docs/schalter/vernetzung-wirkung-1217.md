@@ -126,3 +126,23 @@ Ordre de la Chefin : « tous les Abläufe reliés, paie comprise… quand on par
 - **Rückweg** : Clé auf « aus » setzen oder entfernen — die App von vorher; siehe Abschnitt Retour/Rollback dieser Fiche.
 - **Standardwerte** : Keine einstellbaren Werte: die Clé schaltet nur ein oder aus.
 - **Lohn/Projekte : manuell, auf Wunsch des Chefs.**
+
+## P3-PROJEKT-AUTO (23.12.2026) : `vernetzung:wirkung_projekte_1217`, ce qui se passe à l'allumage
+
+**Empfehlung: an**, après les migrations `20261223205000` (réservation de Z5-SERVER, obligatoire), `20261223421000` et `20261223422000` (niveaux).
+
+**AN** (avec `concept:vernetzung_1217` et `vernetzung:ausfuehrer_1217`), dans une session du bureau qui a le droit « nachtrag » :
+1. **Gemeldete Mehrleistung d'un projet connu → Nachtrag « erfasst » à 0 €** : ce que fait le bouton « Als Nachtrag erfassen ». Niveau 4 : annoncé dans « Aufträge des Zwillings », 24 h d'Einspruch, puis exécuté. Niveau 3 : après un Ja. Niveau 2 : proposition seule. Rückgängig : Nachtrag storniert et Mehrleistung de nouveau « gemeldet », refusé dès qu'une personne y a travaillé.
+2. **Nachtrag « erfasst » avec montant et Nachweis → « in Prüfung »** : jamais seul, toujours après un Ja (niveau 3 au plus). Retour à la main : « zurück zu erfasst ».
+3. **LV-Alarm d'un Los (une position au moins) → Nachtrag « erfasst » chiffré** (lot 2) : ce que fait le bouton « Nachtrag beantragen » de « LV & Lose », mêmes Positionen, même montant. Jamais seul, toujours après un Ja (niveau 3 au plus, migration `20261223422000`). Recalculé après le Ja : alarme éteinte ou Nachtrag déjà en cours → rien n'est écrit. Rien si une source n'est pas lue, si l'alarme ne porte que sur le budget, ou si le projet suit le Nachtrag-Modell. Un Nein vaut jusqu'au prochain Nachtrag de ce Los. Rückgängig : storniert, refusé dès qu'une personne y a travaillé.
+4. **Un Nachtrag qui dort** (lot 3 ; genehmigt et pas abgerechnet depuis 7 jours, in Prüfung ou erfasst depuis 14 jours, la règle de l'écran) → une proposition « Nachtrag liegt: bitte weiterführen » dans « Aufträge des Zwillings ». Rien n'est écrit, aucune cloche. Verworfen → plus redit tant que l'état ne change pas. Une proposition déjà affichée reste jusqu'à « Verwerfen », même si le Nachtrag a avancé.
+5. **Trois lignes « schau hier »** (lot 4, niveau 2, sans exécuteur) : Aushang en vigueur, publié ou changé il y a 3 à 30 jours, pas confirmé par tous (droit « anschlaege », migration `20261223423000`) ; Nachtrag avec montant, in Prüfung ou eingereicht, sans Nachweis ; Behinderung du Bautagebuch des 14 derniers jours, candidate à un Nachtrag (droits « nachtrag » et « baustellen », clé `n3:q2_reste_1213`). Aucun message à une personne, aucune écriture. La ligne ne porte ni nom, ni titre, ni texte, ni montant.
+6. **La carte « Aufträge des Zwillings »** apparaît dans « Mein Zwilling » (page Fokus, clé `zwilling:mein_fokus_1208`, AN en production), avec les ordres des projets seulement : Ja, Nein, Einspruch, Verwerfen, Rückgängig. Avant, cette page ne la montrait pas : personne n'aurait pu s'opposer à temps.
+
+**Ne se passe jamais** : envoi hors de l'app, montant posé sans Ja, einreichen, décision, facture, paie. Les suites d'un Ablauf fini laissent une ligne de journal, aucun ordre (au plus une proposition de Freigabe quand la fin nomme l'élément). Un brouillon incomplet ne crée aucun ordre. Freigabe pour l'Auftraggeber : proposition au plus.
+
+**Un seul poste exécute** : l'ordre est réservé au serveur ; sans la migration `20261223205000`, même clé `fix:vernetzung_einmal_1223` éteinte, les ordres des projets restent « faellig » et rien n'est écrit.
+
+**Rückweg** : clé absente → rien n'est lu ni créé. Un ordre déjà là qui arrive à échéance est marqué « Fehler » (geste inconnu) et n'écrit rien ; un Nachtrag déjà créé reste, il se storniert à la main.
+
+**Bancs** : `src/__tests__/p3-projekt-auto-1223/`.
