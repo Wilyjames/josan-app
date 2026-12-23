@@ -74,15 +74,8 @@ export const ZIELE = Object.freeze({
     z("miete", "Miete: Buchhaltung", "miete", [g("material.miete"), A("material-miete-buchhaltung")]),
   ]),
   leistungsnachweise: Object.freeze([
-    z("eingang", "Neu im Postfach", "pruefen", [g("leistungsnachweise.pruefen"), `${A("ln.struktur.postfach-eingang")} summary`]),
-    z("erledigt", "Diese Woche erledigt", "pruefen", [g("leistungsnachweise.pruefen"), `${A("ln.struktur.erledigt-pruefen")} summary`]),
-    z("hilfe", "Womit anfangen?", "pruefen", [g("leistungsnachweise.pruefen"), `${A("ln.struktur.pruefhilfe")} summary`]),
-    z("aufraeumen", "Nachweise aufräumen", "fehlend", [g("leistungsnachweise.fehlend"), `${A("ln.struktur.menage")} summary`]),
-  ]),
-  fuhrpark: Object.freeze([
-    z("ansteht", "Was bei der Zuordnung ansteht", "fzzuord", [g("fuhrpark.fzzuord"), LISTE]),
-    z("rueckblick", "Fahrten der letzten Woche", "fzzuord", [g("fuhrpark.fzzuord"), `${A("fzbedarf")} [role="tab"] + [role="tab"]`]),
-    z("scheine", "Was bei Führerscheinen ansteht", "fzfuehrerschein", [g("fuhrpark.fzfuehrerschein"), LISTE]),
+    z("zeitraum", "Archiv nach Zeitraum", "archiv", [g("leistungsnachweise.archiv"), A("ln-postfach.sicht-zeitraum")]),
+    z("deckung", "Woche abschließen", "archiv", [g("leistungsnachweise.archiv"), A("ln-postfach.sicht-deckung")]),
   ]),
 });
 
