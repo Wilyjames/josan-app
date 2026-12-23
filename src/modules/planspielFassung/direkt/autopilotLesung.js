@@ -3,6 +3,7 @@
 // Ein Bauer, der neu rechnet, weil EINE Tabelle sich geändert hat, trägt die Uhr dieses Durchgangs ; seine anderen Zutaten können viel älter sein.
 // Deshalb zählt die älteste Lesung in der ganzen Kette seines Bedarfs, nicht die Uhr des letzten Bauers.
 import { ordnen } from './lauf.js'
+import { schluesselVon, deckt } from './frisch.js'
 
 /** Worauf er steht. Fälle und Abläufe sind eigens genannt: Der Bauer „rest“ liefert D2 auch ohne sie (`gern`), dann fehlt dem Autopiloten trotzdem der Boden. */
 export const AUTOPILOT_BRAUCHT = Object.freeze({ FAELLE: 'Fälle', ABLAEUFE: 'Abläufe', D2: 'Stand der Seite', Z_kern: 'Rechenkern', Z_ged: 'Rechte und Regeln' })
@@ -60,19 +61,22 @@ export function lesungFuerAutopilot(K, teile, { braucht = AUTOPILOT_BRAUCHT, gut
   Object.keys(braucht).forEach(geh)
   return { gelesen: alt === Infinity ? null : alt, fehlt: [...fehlt] }
 }
+/** Kann dieser gefallene Schlüssel in diesem Bauer stecken? Es gilt, was er in `tabellen` und `schluessel` nennt (dieselbe Regel wie frisch.js); wer nichts aus app_state nennt, steht über seine Zutaten in der Kette. */
+const beruehrt = (t, key) => { if (!t) return true; const { namen, weit } = schluesselVon(t); return weit || namen.some((n) => deckt(n, key)) }
 /**
  * Ein Buch je Dauerlauf, mit der Fehlerliste der App: `const lesung = autopilotLesungNeu(teile, { liste: leseFehlerListe, auf: aufLeseFehler })`, dann nach JEDEM Durchgang `AUTO.lesung(lesung(K))`.
  * Es merkt sich je Name, welche Lesungen beim Rechnen gefallen waren. Ein behaltener Bauer behält diese Lücke, auch wenn das Netz inzwischen wieder da ist: Er steht noch auf der Kopie.
  * `auf` hört mit: Die App liest einen Fehler nach 15 Sekunden selbst nach und löscht ihn, ein langer Durchgang sähe ihn am Ende nicht mehr.
  */
 export function autopilotLesungNeu(teile, { liste, auf = null, ...wahl }) {
-  let gefallen = new Map(); const seither = new Map()
+  let gefallen = new Map(); const seither = new Map(), { von } = ordnen(teile)
   if (auf) auf((l) => { for (const f of l || []) seither.set(String(f.key), Number(f.am) || 0) })   // die Meldung nennt auch alte, noch offene Fehler: Ihre Zeit entscheidet
   return (K) => {
     if (!K) return lesungFuerAutopilot(K, teile, wahl)
-    const offen = (liste() || []).map((f) => String(f.key)), waehrend = [...seither].filter(([, am]) => am >= K.jetzt).map(([k]) => k); seither.clear()
-    const jetzt = [...new Set([...offen, ...waehrend].map(wort).filter(Boolean))], neu = new Map()
-    for (const n of K.werte.keys()) { const w = K.zeiten.get(n) === K.jetzt ? jetzt : gefallen.get(n); if (w && w.length) neu.set(n, w) }
+    // ein Fehler von vor diesem Durchgang zählt nicht: Wer den Schlüssel jetzt liest, meldet ihn neu. Sonst bliebe „nicht gelesen“ stehen, obwohl alles wieder da ist
+    const offen = (liste() || []).filter((f) => !(Number(f.am) < K.jetzt)).map((f) => String(f.key)), waehrend = [...seither].filter(([, am]) => am >= K.jetzt).map(([k]) => k); seither.clear()
+    const jetzt = [...new Set([...offen, ...waehrend])].filter(wort), neu = new Map()
+    for (const n of K.werte.keys()) { const w = K.zeiten.get(n) === K.jetzt ? [...new Set(jetzt.filter((k) => beruehrt(von.get(n), k)).map(wort))] : gefallen.get(n); if (w && w.length) neu.set(n, w) }
     gefallen = neu; return lesungFuerAutopilot(K, teile, { ...wahl, gefallen })
   }
 }
