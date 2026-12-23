@@ -364,22 +364,6 @@ describe("⑤ garde statique", () => {
 function git(...a) { try { return execFileSync("git", a, { cwd: process.cwd(), encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64 * 1024 * 1024 }); } catch { return null; } }
 function hintFehlerPaieUnveraendert() { const b = git("show", `${BASIS}:src/styles/refonte/hintFehlerPaie.js`); return b == null || b === lies("src/styles/refonte/hintFehlerPaie.js"); }
 
-// A3-PERSONAL lot 1 (23.12.2026, commit 0bd05a4f61e) : ses lignes d'AbwesenheitenView.jsx, mot pour mot [aujourd'hui, avant] ; aucune ne touche un calcul
-// de paie. Chacune se trouve exactement une fois, sinon l'aide lève. Un mot de plus reste un écart et rougit.
-const A3_ABW = Object.freeze([
-  Object.freeze(["import { uid } from \"../../../lib/format.js\"; import JosanWahl from \"../../gemeinsam/JosanWahl.jsx\"; import MonatFeld from \"../../../components/MonatFeld.jsx\";", "import { uid } from \"../../../lib/format.js\"; import JosanWahl from \"../../gemeinsam/JosanWahl.jsx\";"]),
-  Object.freeze(["            <span><b>🤒 {f.name || \"—\"}</b> · {tagLabel(f.von)} – {tagLabel(f.bis)}", "            <b>🤒 {f.name || \"—\"}</b> · {tagLabel(f.von)} – {tagLabel(f.bis)}"]),
-  Object.freeze(["            {\" · \"}<b>{f.tage}</b> {tt(tageWort(f.tage))} {tt(\"ohne AU\")}</span>", "            {\" · \"}<b>{f.tage}</b> {tt(tageWort(f.tage))} {tt(\"ohne AU\")}"]),
-  Object.freeze(["            <MonatFeld className=\"inp\" value={monatRoh} onChange={(e) => setFilterMonat(e.target.value)} aria-label={tt(\"Monat\")} />", "            <input type=\"month\" value={monatRoh} onChange={(e) => setFilterMonat(e.target.value)} aria-label={tt(\"Monat\")} />"]),
-  Object.freeze(["      {(liste.krank.length > 0 || !liste.abwesend.length) && <Familie icon=\"🤒\" titel={tt(\"KRANK (BESTÄTIGT)\")} zeilen={gefiltert.krank} fam=\"krank\" mitQuelle nurAktuelle={nurAkt} />}{/* A3 23.12 : Grund verdeckt → kein „Niemand krank“ */}", "      <Familie icon=\"🤒\" titel={tt(\"KRANK (BESTÄTIGT)\")} zeilen={gefiltert.krank} fam=\"krank\" mitQuelle nurAktuelle={nurAkt} />"]),
-  Object.freeze(["        <Familie icon=\"📅\" titel={tt(\"ABWESEND (GRUND FÜR DEIN PROFIL NICHT SICHTBAR)\")} zeilen={gefiltert.abwesend} fam=\"abwesend\" mitQuelle nurAktuelle={nurAkt} />)}", "        <Familie icon=\"📅\" titel={tt(\"ABWESEND (OHNE GRUND)\")} zeilen={gefiltert.abwesend} fam=\"abwesend\" mitQuelle nurAktuelle={nurAkt} />)}"]),
-]);
-const A3_COMMIT = "0bd05a4f61e";   // le seul commit qui les porte : ses autres fichiers de src ne sont pas le lot M9
-function ohneA3(rel, quelle) {
-  if (rel !== ABW) return quelle;
-  return A3_ABW.reduce((t, [neu, alt]) => { const x = t.split(`\n${neu}\n`); if (x.length !== 2) throw new Error(`A3 : ${x.length - 1} fois, attendu une fois : ${neu.slice(0, 90)}`); return x.join(`\n${alt}\n`); }, quelle);
-}
-
 // ---------------------------------------------------------------- ⑥ la garde d'invariance de la paie
 const JSX = [ZS, ZRZ, LAT, ABW, UAH];
 const basisDa = [BASIS, M9_SPITZE, BASIS_NEU].every((c) => git("cat-file", "-e", `${c}^{commit}`) != null);
@@ -402,7 +386,7 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
   it("le diff des cinq JSX contre la base : une seule ligne chacun, et seuls le className et le commentaire changent", (ctx) => {
     if (!basisDa) return ctx.skip(`une des bases ${BASIS}, ${M9_SPITZE}, ${BASIS_NEU} n'est pas dans ce dépôt`);
     nurKlasse(BASIS, M9_SPITZE, (rel) => git("show", `${M9_SPITZE}:${rel}`));   // (a) le lot M9
-    nurKlasse(BASIS_NEU, "pointe", (rel) => ohneA3(rel, lies(rel)));                                          // (c) depuis la base déplacée
+    nurKlasse(BASIS_NEU, "pointe", lies);                                          // (c) depuis la base déplacée
   });
   it("(b) entre la pointe M9 et la base déplacée, les cinq JSX n'ont changé QUE par les commits nommés (audit Lohn 1208)", (ctx) => {
     if (!basisDa) return ctx.skip(`une des bases ${BASIS}, ${M9_SPITZE}, ${BASIS_NEU} n'est pas dans ce dépôt`);
@@ -417,7 +401,7 @@ describe("⑥ garde d'invariance de la paie (condition de la coordination)", () 
     if (!basisDa) return ctx.skip(`une des bases ${BASIS}, ${M9_SPITZE}, ${BASIS_NEU} n'est pas dans ce dépôt`);
     // 10.12 (rot-d) : (a) le lot M9 (BASIS..M9_SPITZE) et (c) tout ce qui vient après la base déplacée (BASIS_NEU..HEAD) ;
     // les trois commits de l'audit Lohn 1208 entre les deux sont nommés en (b), ils ne sont pas le lot M9.
-    const eigene = [`${BASIS}..${M9_SPITZE}`, `${BASIS_NEU}..HEAD`].map((r) => git("log", "--no-merges", "--format=%H", r, "--", ...JSX)).join("\n").trim().split("\n").filter((c) => c && !c.startsWith(A3_COMMIT)); const geaendert = [...new Set(eigene.flatMap((c) => git("show", "--format=", "--name-only", c, "--", "src").trim().split("\n").filter(Boolean)))];   // M9 (30.11) : relecture M3 — les fichiers des SEULS commits P5 (ceux qui touchent les cinq JSX), pour qu'une fusion de P2/P3/train ne rougisse pas (hier : git diff de l'arbre contre la base, 34/35 sur l'union)
+    const eigene = [`${BASIS}..${M9_SPITZE}`, `${BASIS_NEU}..HEAD`].map((r) => git("log", "--no-merges", "--format=%H", r, "--", ...JSX)).join("\n").trim().split("\n").filter(Boolean); const geaendert = [...new Set(eigene.flatMap((c) => git("show", "--format=", "--name-only", c, "--", "src").trim().split("\n").filter(Boolean)))];   // M9 (30.11) : relecture M3 — les fichiers des SEULS commits P5 (ceux qui touchent les cinq JSX), pour qu'une fusion de P2/P3/train ne rougisse pas (hier : git diff de l'arbre contre la base, 34/35 sur l'union)
     const erlaubt = [...JSX, "src/styles/refonte/__tests__/hint-err-warn-paie-chromium.test.js", "src/styles/refonte/__tests__/hint-fehler-paie-chromium.test.js"];
     expect(geaendert.filter((f) => !erlaubt.includes(f)), "rien d'autre dans src").toEqual([]);
   });
