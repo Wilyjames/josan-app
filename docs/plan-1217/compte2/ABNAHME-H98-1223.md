@@ -19,7 +19,7 @@ App montée et base d'essai, données inventées, cartes de clés de la producti
 ## Ce qui est bon
 - Le build passe, et les cas calculés de la semaine arrivent (c'étaient les deux points de c22b3c0af98).
 - Chaque carte : quoi, « Sonst », la date quand il y en a une, un bouton. Aucun « undefined », aucun débordement, plus rien de « Deine Schritte nach Profil » ni « trägst du … Schritte ».
-- 21 boutons touchés (Einsatzleitung 11, Geschäftsführung 10) : chacun ouvre la bonne chose, aucune page blanche.
+- 20 boutons touchés (Einsatzleitung 10, Geschäftsführung 10) : chacun ouvre la bonne chose, aucune page blanche.
 - Einsatzleitung sur cette tête ; Fuhrpark, Lohn et LN sur les têtes juste avant, avec la correction : clairs.
 - Zwilling-Steuerung (Administrator) : s'ouvre, phrases simples.
 - « Alle Funktionen und Abläufe » : s'ouvre et montre l'ancien contenu.
