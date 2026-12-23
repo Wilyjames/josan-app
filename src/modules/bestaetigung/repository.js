@@ -44,7 +44,7 @@ import { ficheSchluessel, ficheNameVon, ficheFelder } from "./zellnameFiche.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { istSchrittBestaetigung } from "../zeitbefund/istSchritte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { nurAblehnungenBehalten } from "./zuruecknehmenRefus.js";   // n°181 (M8 nuit 21.11) : sous clé AUS, la reprise garde les refus
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
-import { tt } from "../../i18n.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004
+import { tt } from "../../i18n.js"; import { nachLadefenster } from "../../lib/sentinelle.js"; import { glockenErledigt } from "../notifications/erledigtSieben1223.js";   // AUD-D19-G1-004
 import { ausfallRepoAnmelden } from "../zwillingZustand/ausfall.js";   // rouge-t3 (13.12) : sans effet au chargement
 
 /** Trace best-effort (Bloc 2, mission 48) : une confirmation/refus DOIT
@@ -968,6 +968,7 @@ const _rueckRepositoryRoh = {
         vorher: alt.status || "offen", nachher: "entschieden",
         ref: { tag: alt.tag, name: alt.name, fallId: id },
         details: { quelle: alt.quelle || null, schichtKey: alt.schichtKey || null } });
+    if (alt.quelle === "abwesenheit") glockenErledigt([`abwesenheit-konflikt:${alt.tag}:${alt.schichtKey}`]);   // A5 (23.12, clé glocke:erledigt_sieben_1223) : le cas est tranché
   },
 
   /** A2 — réconcilie les absences avec les Zuweisungen VERTES d'une semaine :

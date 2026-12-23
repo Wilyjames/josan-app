@@ -8,7 +8,7 @@
 // ============================================================
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
-import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from "./dispoFaden.js"; import { maNachrichtLaeuten, maNachrichtWeg } from "../notifications/maNachrichtGlocke.js";
+import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from "./dispoFaden.js"; import { erledigtSiebenAn, problemGlockeWeg } from "../notifications/erledigtSieben1223.js"; import { maNachrichtLaeuten, maNachrichtWeg } from "../notifications/maNachrichtGlocke.js";
 import { frage } from "../../lib/frage.js"; import { dossierAuditGefallen } from "../../lib/dossierAudit1219.js";
 import { absageZurueckAn, istAbsageNachricht, absageGlockeZurueck } from "../notifications/absageZurueck1124.js";   // n°1065e (clé AUS)
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
@@ -75,11 +75,11 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     if (nurLesen || !setMsgs) return;
     if (!(await frage({ titel: tt("Diese Nachricht löschen?"), text: String(m.text || "").slice(0, 140) }))) return;
     // n°1065e (glocke:absage_zurueckziehen_1124, AUS) : une Absage supprimée retire sa cloche chez l'Einsatzleitung, après le verdict
-    const absage = absageZurueckAn() && istAbsageNachricht(m); const merk = {};
+    const absage = (absageZurueckAn() || erledigtSiebenAn()) && istAbsageNachricht(m); const merk = {};
     const r = aendernGeste(msgs, absage ? (u) => (merk.urteil = setMsgs(u)) : setMsgs, (p) => loeschen(p, m.id));
     if (!r.ok && r.grund) toast(tt(r.grund), "warn");
     if (r.ok && zitat && zitat.id === m.id) setZitat(null);   // mod-mateam 3 : on ne répond pas à un message qu'on vient de supprimer
-    if (r.ok) maNachrichtWeg([m]);
+    if (r.ok) { maNachrichtWeg([m]); problemGlockeWeg(m); }
     if (r.ok && absage) void absageGlockeZurueck(m, { an: true, urteil: merk.urteil });
   };
   return (
