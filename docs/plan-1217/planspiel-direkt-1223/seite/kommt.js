@@ -39,7 +39,7 @@ function zband() {
   const b = $('zband'); if (!b) return; const L = S.live, a = L && L.aus, z = zustand(); let h, cl = '';
   if (a && !a.da) { cl = 'aus'; h = `<span class="zb1">${ico('warn')}<b>Verbindung zur App unterbrochen</b><em class="zprobe">Probe</em></span><span class="zb2">Letzte empfangene Angabe: <b id="zbLetzt">${tagZeit(a.bei)}</b> <i>·</i> <span id="zbSeit" aria-hidden="true">${seitText(a.s || 0)}</span> <i>·</i> Neueres kann fehlen</span><button class="zbk" data-do="verbinden">${ico('radio')}Wieder verbinden</button>`; }
   else if (a) { const n = a.echt - a.bei; cl = 'da'; h = `<span class="zb1">${ico('check')}<b>Wieder verbunden</b><em class="zprobe">Probe</em></span><span class="zb2">Es gibt Neueres: <b id="zbNeu">${zahl(n, 'Eintrag', 'Einträge')}</b> bis ${tagZeit(a.echt)} <i>·</i> Die Stadt zeigt noch <b id="zbLetzt">${tagZeit(a.bei)}</b></span><button class="zbk" data-do="nachholen">${ico('next')}${zahl(n, 'Eintrag', 'Einträge')} nachholen</button>`; }
-  else h = zeile(z, 'Nicht verbunden', 'Kopie vom ' + KOPIE(), 'Kopie', 'Woher kommen die Daten, und welche Zeit sehe ich?', 'zstand', '<i class="zoff"></i>');
+  else h = zeile(z, 'Nicht verbunden', '<i class="lw">Kopie vom </i>' + KOPIE().replace(/^(\d\d\.\d\d\.)(\d{4})/, '$1<i class="lw">$2</i>').replace(/ Uhr$/, '<i class="lw"> Uhr</i>'), 'Kopie', 'Woher kommen die Daten, und welche Zeit sehe ich?', 'zstand', '<i class="zoff"></i>');
   if (b._h !== h) { b.innerHTML = h; b._h = h; } b.className = cl;
 }
 

@@ -75,12 +75,16 @@
 | 48 | PDF, liste vide ; Verbandbuch | des « — » partout ; date « 2026-12-23 » | — | « Keine Einträge » ; « 23.12.2026 » | FAIT |
 | 49 | Rentabilität | « Prognose » a deux sens | — | « Prognose bis Projektende » au Pilotage | FAIT |
 | 50 | Recherche | aucune tolérance aux fautes | comportement neuf | clé `suche:tippfehler_1223`, **éteinte** ; mêmes droits, jamais sur un numéro | FAIT |
+| 51 | Toutes les listes PDF longues | le total général revenait en bas de chaque page | réglage par défaut | une seule fois, à la fin | FAIT |
+| 52 | Nachtrags-Antrag, PDF | la marque « ▶ » des positions demandées disparaissait | signe inconnu de la police | « » » et sa légende | FAIT |
+| 53 | Nachtrags-Antrag, PDF | case de signature trop basse pour signer | ligne vide ordinaire | hauteur de signature | FAIT |
 
 ## MANQUE, trouvés et pas encore corrigés
 | Écran | Défaut |
 |---|---|
 | Kosten-Zuordnung, 1024 | libellés de choix coupés (« Pauschal auf alle Baustellen (nach Einsatztagen) ») : CSS-SOCLE, `.jw-wert` doit pouvoir passer à la ligne |
 | DATEV Buchungsstapel | une dépense saisie avec les mots de Finanzen (« PSA/Kleidung », « Verpflegung »…) n'a jamais de compte, même réglé : la correspondance est à décider avec le Steuerberater |
+| Lohn-Grundlage, « Drucken » | en portrait, la feuille coupe toutes les colonnes de chiffres (tableau 1 087 px pour 644) ; en paysage tout y est : CSS-SOCLE, `@media print` |
 | Lohn-Grundlage, CSV et DATEV | sort aussi les personnes non libérées, sans le dire (le DATEV du Lohn-Monat, lui, le dit) : P7-LOHN |
 
 ## Pour d'autres fenêtres

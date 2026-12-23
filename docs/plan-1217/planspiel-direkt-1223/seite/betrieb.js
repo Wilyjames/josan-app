@@ -10,7 +10,7 @@ const BETR = (() => {
   const W = Z.w, G = Z.gr, ZU = Z.zust, n0 = v => Number(v || 0).toLocaleString('de-DE'), esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const st = { offen: '' }, P = { app: 0 };   /* Probe: 0 = mit dem Standard der App rechnen · 1 = mit den Werten, die in der App stehen */
   const KERN = new Map(W.filter(w => w[8]).map(w => [w[8].k, w[8]]));
-  const darf = () => ['gf', 'ad'].includes(S.profil);
+  const darf = () => RECHTP.tief();
   const FARBE = ['mint', 'blau', 'rot', 'gelb', 'gelb', 'soft', 'lila'], MK = ['Standard', 'eigener Wert', 'kein Wert', 'auffällig', 'zwei Werte', 'Lohn', 'Annahme'];
   const anders = [...KERN.values()].filter(q => q.app != null && q.std != null && q.app !== q.std);   /* Werte, bei denen App und Standard verschieden sind */
   /* der Wert, mit dem die Motoren rechnen */

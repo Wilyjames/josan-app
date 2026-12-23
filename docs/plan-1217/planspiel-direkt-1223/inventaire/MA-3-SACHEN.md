@@ -67,8 +67,11 @@ Image avant/après à 360 : `docs/plan-1217/compte4/captures/ma-sachen-1223/lot1
 | 45 | Umfrage et Termin dans un chat ; Vollbild | on ne pouvait pas répondre depuis le chat ouvert | boutons « Abstimmen » et « Zusagen » (5236ee4e45c) | écran : créés par l'un, répondus par l'autre ; test | FAIT |
 | 46 | Lecture tombée : Tank, Material, Profil, bandeau | disait 0, 0,00 €, « kein Material bei dir » | « konnte gerade nicht geladen werden », « Erneut laden » ; revient seul au retour du serveur (6f2d6daaf43) | écran, coupé puis revenu ; test | FAIT |
 | 47 | Lecture tombée : Heute, Plan, Stunden, Team | disait « Heute frei » à une personne en Schicht | le signal est prêt ; le plan revient seul, sur la semaine du jour | écran ; test | MANQUE : la phrase pendant la panne (MA-1) |
+| 48 | Anträge, Tank, Lohnabrechnungen, Chat : une ligne se comprend seule | « eingereicht », sans date, motif ni suite | depuis quand, motif, ce qui vaut entre-temps, « Nachfragen » (edf9849ef99) | écran 360, 390, 1440 ; test ; compte dans prets, lot 5 | FAIT |
+| 49 | « Antworten » sous une question de la Disposition | ouvrait la liste du chat | ouvre la conversation (edf9849ef99) | écran : même chemin que « Nachfragen » ; test | FAIT |
+| 50 | Même ligne : d'où l'app le sait | pas dit | pas dit | 0 ligne sur 10 | MANQUE |
 
-**Compte : 35 FAIT, 12 MANQUE. Le lot n'est pas FINI.**
+**Compte : 37 FAIT, 13 MANQUE. Le lot n'est pas FINI.**
 
 
 Pas encore ouverts dans la liste de MA-RECETTE : Gespräch avec dates proposées, Stellungnahme, Erklärung zur Qualität, Beleg Tank ouvert, Sprachnachricht, Umfrage et Termin, Vollbild (ordinateur), installation.

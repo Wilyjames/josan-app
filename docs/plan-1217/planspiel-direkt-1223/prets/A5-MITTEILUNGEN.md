@@ -96,3 +96,19 @@ Pas couvert : 23 sortes sont décrites, sur environ 190 ; les autres n'ont que �
 Lohn-Einstellungen, « Ändern » propose le mois en cours (accord de COORD4). Aucun montant enregistré ne change.
 Gardes de forme rouges à cause de mes lots 1, 2 et 12, nommées ou rétablies : `sim5-schulung` (deux fichiers), `dossier-audit-1219-lot2`, `ba01-app-heute-tueren`, `audit-schirm-rendu`.
 Rouges d'autres fenêtres, vus dans la grande série : `ma-optionen-1219` ④, `praefixliste-faellt-nicht…` (clé `josan-planspiel-stopp-an`), `keine-nativen-felder` (AbwesenheitenView, 0bd05a4f61e), `q8-ma-app-1213/ma-krank-empfaenger`.
+
+## Lot 14 (b5e7fe9716d), INFO-STANDARD pour le Chat, clé `komm:ohne_antwort_1223`, éteinte
+Fiche : `docs/schalter/komm-ohne-antwort-1223.md` (dans l'app). Team › Chats, au bureau : une phrase en haut, « 3 Personen warten auf Antwort, zuerst … » ; un clic montre ces personnes. Sous chacune : depuis quand elle attend et sa Schicht du jour. Notfall d'abord, puis Problem, puis le plus ancien.
+Avant : un message lu mais resté sans réponse ne se voyait plus dans la liste.
+
+Preuve du § 6 :
+1. Une ligne répondait à deux questions (Wen, Was) ; elle répond à trois (avec « seit wann »), plus la Schicht. Folge, Warum et Woher ne sont pas dans la ligne : l'app ne les sait pas d'un message libre. Trois lignes regardées, pas dix : le monde inventé n'a que trois personnes qui attendent. Le compte est le même pour chaque ligne.
+2. Nombre annoncé = lignes montrées : 3 = 3, à 1440 et à 390.
+3. Clics pour voir qui attend : 1. Avant, il fallait ouvrir les fils un par un.
+4. Images : `prets/bilder-A5-MITTEILUNGEN/lot14-nach-1440.png` et `lot14-nach-390.png`.
+5. Ouvrir la liste, 24 fois : milieu 95 ms sans la clé, 99 ms avec.
+
+Limite : l'app ne sait pas si un message demande une réponse. « Plan gesehen, passt. » compte jusqu'à une réponse.
+
+Gardes rougies par mes lots 9, 11 et 13, nommées : `t36/e1-maplan`, `t36/e1-msgs`, `hint-err-warn-paie` (les espaces devant « ; » dans ZuschlagSaetze ; mon commit du lot 11 y est nommé, donc cette garde ne le regarde plus), `hint-fehler-paie`.
+Encore rouges, pas à A5 : `hint-err-warn-paie` ⑥ (deux cas, AbwesenheitenView, 0bd05a4f61e, A3), `t36/e2-stammdaten` (six cas, à dire à A6), `n301-das-kreuz` ④ (StoppEmpfang.jsx, un portail de plus), `s97-zwei-haende` (supabase.js), `audit-g2/g2-app-quelle`.

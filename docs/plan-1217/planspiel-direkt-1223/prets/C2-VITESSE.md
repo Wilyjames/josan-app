@@ -75,3 +75,28 @@ Contient h96 @ 77d1bd000a4 entier (h95 et la page de 03:16 compris) et c2/direkt
 Vraie base et vrai temps réel de Supabase, données de taille réelle, vrai téléphone.
 
 Rejouer : `node scripts/planspiel-fassung/host-bank.mjs --bauen <dist>` puis `--dist <dist> --karte <CLES.tsv> --breiten 1440,390 [--drole master] [--bilder <d>]`.
+
+## 23.12.2026 — Vitesse de toute l'app (branche `c2/app-tempo-1223` @ 812a65bc755, base h96c c8df5beecde)
+
+| Commit | Clé | Ce que ça fait |
+|---|---|---|
+| 812a65bc755 | aucune | `weekEinsaetze` lit la confirmation d'une personne une fois par semaine (`torBestaetigt` 685 → 314 ms sur 30 s) |
+| 56355b2b59c, ae73dfe7423 | `perf:app_tempo_1223` | Lage V2, Tafel, Einsatzleitung, « Josan : … », signaux de Mein Zwilling : le calcul de la semaine au Worker, plus pendant le dessin |
+| 369a9c35b75 | aucune | Vorausblick calculé une fois par passage au lieu de deux |
+| bb55f57b5f1 | aucune (répare `perf:lauf_worker_1218`) | le Worker recevait deux fonctions, l'envoi échouait à chaque fois : tout se calculait sur le fil principal |
+| dc51e6f0a2f | aucune | une conf relue au même contenu ne vide plus le calcul des semaines |
+| ee3a2d612c8, 7f6b81798ba | `VITE_PERF_CSS_ENTFALTEN_1223` (build) + `perf:app_tempo_1223` | un ajout dans la page ne refait plus le style de tout |
+| 5a1975bf6b8, a62598f8721, d940f75bfc3 | `perf:app_tempo_1223` | les chiffres de la Lage d'abord, le reste après |
+
+Banc : `scripts/c2-vitesse/start-telefon.mjs`, 360×780, processeur ×4, monde inventé. La machine du banc varie de ±1 s d'un passage à l'autre.
+
+| Phase | Mesure au dernier état, clés AN | But |
+|---|---|---|
+| (a) app visible | 2,9 à 4,6 s | 4 s |
+| (b) Lage avec chiffres | 7 à 11 s (le matin, clés AUS : 18 s) | 6 s, pas atteint |
+| (c) après les chiffres | le plus long blocage 0,4 à 0,8 s (avant : 0,7 à 1,3 s) | 0,2 s, pas atteint |
+
+Reste connu : le tic de chaque minute redessine toute la Lage (0,7 à 0,8 s) ; menu de la Disposition avant les chiffres (≈ 1 s en tout, dans App.jsx) ;
+trois `plan_wochen_lesen` identiques partent ensemble juste après les chiffres ; le Vorausblick encore d'un seul bloc (≈ 0,3 à 0,5 s).
+Essayé et retiré : compteurs du menu après les chiffres (−0,6 s avant, +1,5 s après).
+Style avec la clé CSS : 0 différence, comptes Geschäftsführung et Mitarbeiter ; la page Tagesbericht n'a pas été ouverte. Suite entière et tests navigateur non lancés.
