@@ -100,7 +100,7 @@ describe("Selbstständigkeit · l'écran", () => {
     const p = "src/modules/zwillingRegler/etape7/ReglerSeite.jsx";
     const basis = execFileSync("git", ["show", `5c0eafa262:${p}`], { cwd: WURZEL, encoding: "utf8" });
     const WC = (s) => (s.match(/\n/g) || []).length;
-    expect(WC(lies(p))).toBe(WC(basis));
+    expect(WC(lies(p))).toBe(WC(basis) + 2);   // Z1-RECHTE d132fa7c007 (23.12) : deux lignes, « seul l’Administrator règle » ; ce lot-ci n’en ajoute aucune
     expect(lies(p)).toContain("<V2Selbst nurLesen={!!P.uebung} />");
     expect(lies(p)).toContain("<V2Krise />");
   });
