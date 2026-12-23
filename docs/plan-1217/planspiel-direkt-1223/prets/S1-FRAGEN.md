@@ -1,12 +1,13 @@
 # S1-FRAGEN : le catalogue des questions (V5 §4.2) et la grammaire (§6)
 
-- Branche `c4/smart-josan-fragen-1223` @ f77980307fedfe107ed54ddd50517ffde17a44ac
+- Branche `c4/smart-josan-fragen-1223` @ 308330605ac22aba3f0dfbe762e3dfa3b317a1b2 (30e52e59eb5, déjà réunie, est dedans ; il manque les lots 17 et 18)
 - Base : `reprise/c2-h96-tete-1223` @ c8df5beecde, et S7-EINS (`c4/smart-josan-eins-1223` @ b5d402101da) réunie dedans : **poser S7 d'abord**. La tête actuelle (3ad4ba9ac80), S2, S3, S5 et S6 se réunissent sans conflit (essayé avec git, pas testé).
 - Clé : `josan:zwilling_eins_1223`, créée par S7, seulement lue ici. Aucune migration, aucune clé neuve, rien de posé ni d'allumé.
 
 ## Ce qui est fait
 - **Les 107 questions du catalogue ont une réponse courte**, avec sa source et l'heure de lecture. Plus deux nouvelles : « Wie steht die DB-Erklärung? » et « Wie mache ich …? ».
 - Ce qui n'est pas lu se dit « nicht gelesen », jamais zéro. Ce qui ne peut pas se mesurer se dit aussi (« lässt sich noch nicht sagen »).
+- Quatre questions de plus depuis la mesure : Baustellen der Woche, Mitarbeiter, « Was muss ich noch bestätigen? », « Welche Belege fehlen von mir? ».
 - Une réponse ne lit que ce qu'il lui faut, au moment où on la demande.
 - Jour, semaine, mois, personne, Baustelle, client, véhicule, matériel : compris et montrés, corrigeables d'un clic. « Und am Samstag? » suit la question d'avant.
 - Pas compris : jusqu'à trois questions proches à toucher.
@@ -43,5 +44,43 @@
 ## Poids
 Les questions : 72 Ko et 7 Ko compressés, chargés seulement avec la clé. Au démarrage : +5 Ko bruts. Pour cela `scripts/lib/chunk-plan.mjs` a un groupe de plus, `geteilt-josan` (sans lui : +420 Ko bruts pour tout le monde, même clé éteinte).
 
+
+## Après la mesure d'ABNAHME-2 (lots 16 à 18)
+Rejouée avec les 44 questions, Geschäftsführung, 360, clé allumée, sur 308330605ac :
+- **Outil tel quel : 23 bonnes, 9 « moins bien ».** Il lit mal les réponses où le nombre a sa propre ligne (« 2 | Betten sind frei »).
+- **Outil qui lit aussi cette forme : 36 bonnes sur 44, 1 « moins bien »** (LN, voir plus bas). C'est moi qui ai élargi sa lecture : `S1-FRAGEN-abnahme2-lesart.patch`, à relire par ABNAHME-2.
+- Einsatzleitung (sur 7d4626c54ce, lecture élargie) : 40 sur 44, 10 refus de droit compris, aucune moins bonne.
+- Clé éteinte : la LN « moins bien » vient de ma lecture corrigée du compteur de l'écran, pas de la réponse.
+
+Corrigé :
+| Question | Avant | Maintenant |
+|---|---|---|
+| Unvollständige Schichten | 13, « ab heute » | 19 comme l'écran, « davon 13 ab heute » |
+| Nicht bestätigt | 3 | 4 comme l'écran, « davon 3 ab heute, dazu 1 abgelehnt » |
+| Geplante Stunden | 180 | 435 |
+| Heute abwesend | 2, « diese Woche » | 3, et 1 demande à part |
+| Anträge offen | 4 / 3 | 3 ; l'avance sur salaire est de la paie : comptée à part, sans nom |
+| Bett zu klären | 0 | 6 |
+| Untergebracht / Betten belegt | 9 | 7 |
+| Nachbestellen | 2 | 3 |
+| Entscheidungen der Geschäftsführung | keine | 3 |
+| « Mit dem besten Ersatz bleiben … offen » | toute la semaine, heures passées comprises | seulement à partir de maintenant, même filtre que la ville |
+| Baustellen, Mitarbeiter, Personen heute | pris pour un ordre ou pas compris | 6, 24, 11 |
+| « Was brennt heute? » sans accès à la ville | un ordre | la liste de ce profil |
+| « Wer kann … übernehmen? » | sans chemin vers la ville | même réponse stricte, avec le bouton |
+
+Pour cela, j'ai touché à la zone de S7 (`planspielFassung/josan/` : zahlen, frage, antwort, kopf). Sept questions n'y sont plus : une pièce de la ville montre où en est une chose, elle ne compte pas des personnes ni des articles.
+
+**Encore différent, et pourquoi**
+- Abwesend 3 contre 2, nicht bestätigt 4 contre 2, Mindestbestand 3 contre 2 : Josan dit le nombre de l'écran. La pièce de la ville en montre moins, parce que chaque chose n'est que dans une seule pièce. COORD4 demandait le nombre du Planspiel ; j'ai gardé celui de l'écran, à confirmer.
+- LN fehlen 2 contre 6 : l'écran compte des Baustellen, jours à venir compris. La réponse le dit.
+- « Was ist heute meins? » 3 contre 2 : Josan dit la liste commune, Mein Zwilling compte les étapes.
+- Stunden in Gefahr : 135 chez qui ouvre la ville ; « nicht gelesen » pour les autres.
+- Ville et Planungsassistent se contredisent sur 325 BÜP (rouge 4) : pas résolu. La carte dit maintenant « Vor dem Einteilen prüfen ».
+- Mitarbeiter : Treffpunkt et bestätigen répondent. « Welche Belege fehlen von mir? » dit « nicht gelesen » (avant : « fehlt dir nichts ») ; la vraie lecture reste à faire.
+
+**Le bandeau de Josan** (tête 83c46a5cf1a, 4 profils, 7 écrans, 360) : clé allumée, plus jamais « nichts zu entscheiden », et le bouton J dit le nombre de la Lage. Pendant le chargement ce nombre peut encore monter (Geschäftsführung : 2, 3, puis 7), partout ensemble. Clé éteinte, la phrase est toujours là : c'est l'écran d'hier, non touché.
+
+**Tests sur 308330605ac** : 4457 verts en UTC, 4456 en Europe/Berlin. À Berlin, un test de `lage-schnell2-1220` a dépassé ses 20 s pendant la série ; seul, il passe 3 fois sur 3. Le banc du navigateur 1248 ne démarre toujours pas ici. Découpage : 4 verts dans les deux fuseaux (seulement les deux fichiers que j'ai touchés). La grande série entière n'est pas jouée.
 
 **FINI** : tout est poussé, rien ne tourne.
