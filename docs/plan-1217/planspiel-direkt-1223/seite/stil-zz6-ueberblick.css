@@ -14,7 +14,7 @@
 .uebs .liste{margin-top:var(--a1)}
 .zeile.uebf{align-items:flex-start;padding:10px var(--a2)}.zeile.uebf .sym{margin-top:0}.zeile.uebf .st{line-height:20px;white-space:nowrap;color:var(--txt);font-variant-numeric:tabular-nums}
 .zeile.uebf small.uz{color:var(--txt2)}.zeile.uebf small b{color:var(--mode)}
-.zeile.uebf{position:relative}.zeile.uebf>.st{position:absolute;top:10px;right:var(--a2)}.uebpl{float:right;width:88px;height:20px}.uebpl.leer{width:28px}   /* der Text läuft unter der Zahl in voller Breite */
+.zeile.uebf{position:relative}.zeile.uebf>.st{position:absolute;top:10px;right:var(--a2)}.uebpl{float:right;width:88px;height:20px}.uebpl.kurz{width:28px}   /* der Text läuft unter der Zahl in voller Breite */
 .zeile.uebf small.uebto{display:flex;gap:6px;color:var(--mode)}.uebto .ico{width:16px;height:16px;flex:none}.zeile.uebf small.uebwa{color:var(--txt2)}.zeile.uebf small.uebqu{color:var(--txt3)}
 /* Eine Ursache mit mehreren Fällen: eine Zeile, die aufklappt */
 .uebgr{margin-top:var(--a1)}.uebgr>summary{display:flex;gap:var(--a3);list-style:none;cursor:pointer;align-items:flex-start;min-height:44px;padding:10px var(--a2);margin:0 calc(var(--a2)*-1)}.uebgr>summary::-webkit-details-marker{display:none}

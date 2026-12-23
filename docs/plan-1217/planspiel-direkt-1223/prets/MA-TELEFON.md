@@ -32,12 +32,18 @@
 - Huit copies de tests (`.basis-*`), parties par erreur dans mes commits, sont retirées.
 - Le Sakra ne lit plus de phrases de bureau dans « Zeiterfassung — mein Team » (même clé que les boutons déjà cachés, `ze:sakra_rolle_knoepfe_aus`).
 - Rejoué par MA-RECETTE : 803007aa326 et d295b78c0cc BON hors ligne ; 180 vues sans recul. Venues après : les phrases du Sakra (test navigateur : 7 verts).
-- **Reste connu, corrigé au lot suivant** : réseau annoncé mais mort, puis revenu sans que le téléphone le sache : cloche au bureau, « vor Ort » et photo de profil ne partent qu'à la réouverture de l'app. Rien n'est perdu.
+- Reste connu de ce lot : corrigé par le lot 5.
 - Tests : trois séries, la suite entière n'a pas été jouée.
   - 1 306 fichiers sur 4cb994bd671 : 15 945 verts, 14 rouges.
   - 503 fichiers sur d295b78c0cc, pour ce qui a changé après : 5 131 verts, 6 rouges.
   - 230 fichiers sur le contenu de 84a467b1b72 : 2 980 verts, 4 rouges.
   - Rouges : un seul venait de moi (`titel-normal-ma-1222`), corrigé. `rueckweg-im-passage` a manqué de temps ; rejoué seul, 4 verts. Tous les autres tombent aussi sur 128bb9fb1a7 sans mon travail ; liste envoyée à COORD4.
+
+**Lot 5 : `7c8dbdc77b6`** (même branche, un seul commit de plus ; aucune migration, aucune clé) :
+- Tunnel où le téléphone se croit en ligne : au retour, la cloche au bureau, « vor Ort », la photo de profil et toutes les listes d'attente partent en 15 s environ. Avant, il fallait rouvrir l'app. Rien n'attend : aucune demande de plus au serveur.
+- Tests : 179 fichiers, 1 797 verts, 5 rouges, les mêmes que sur 128bb9fb1a7 (`praefixliste`, `ablaeufe-v2-1216`). La cloche elle-même reste à rejouer par MA-RECETTE.
+
+**Pour la réunion h97a : `c4/app-ma-1223d` @ 17da3323127** = 3def845e4f2 + lots 4 et 5, les 8 conflits réglés. Tests de cette tête : en cours.
 
 **Ce qui change sans réseau** (lot 1)
 - Une saisie n'est plus refusée au retour, même sur un écran jamais ouvert avant. Trois étaient perdues : photo du LN, « Schaden melden », message à « Alle Mitarbeiter ».
