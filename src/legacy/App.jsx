@@ -18,7 +18,7 @@ import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, l
 // La logique vit hors de l ecran (`lib/menue.js`) : App.jsx n appelle que des
 // fonctions nommees, et chacune est mesuree par un banc sans React.
 import { menueAnsichtNorm, menueZuSchalten, istGruppeZu, menueZaehler, zaehlerAnzeige,
-  gruppenZaehler, ohneKlammer, gruppenOrdnen, mobbarAnsichten } from "../lib/menue.js"; import { verlaufNutzungLesen } from "../lib/verlaufNutzung.js"; // r3638 TEMPO : le compteur du menu vient du serveur (même ligne)
+  gruppenZaehler, ohneKlammer, gruppenOrdnen, mobbarAnsichten } from "../lib/menue.js"; import { mitteFuer, verdraengt } from "../lib/mobbarMitte1223.js"; import { verlaufNutzungLesen } from "../lib/verlaufNutzung.js"; // r3638 TEMPO : le compteur du menu vient du serveur (même ligne)
 // La file unique (F5, D1) : un chiffre par module, une seule source.
 import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.js"; import { wmOhneGriff } from "../modules/einsatzsteuerung/wmGriffSchalter.js"; import { bandMitVorwarnen } from "../modules/assistent/bandVorwarnen.js"; import { kastenFlussStattSprung } from "../modules/einsatzsteuerung/kastenFluss1121.js";   /* n°70 (planung:kasten_fluss_1121, AUS) */   // P37 (train 44) : la poignee du Wochenplan, derriere sa cle ; SM-04 (train 44) : la bande de l ecran vise porte aussi les Vorwarnungen (josan.vorwarnen, AUS)
 // Clause 407 (N1, N3) : la file du profil, pour retrouver un dossier par son empreinte et pour la loupe.
@@ -4236,12 +4236,12 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
   // 08.10.2026 · Wortlaut 474 : au téléphone en portrait, sur le Wochenplan, la
   // bande « Josan denkt mit » descend dans la rangée des dépliants, APRÈS la
   // grille. La même requête que PlanEdit (lib/planung/dispoReihenfolge.js).
-  const telefonHoch=useTelefonHoch();
+  const telefonHoch=useTelefonHoch(); const mitte=mitteFuer(drole);   // nav:mitte_je_profil_1223
   /** ⑤ La barre du téléphone : quatre entrées choisies par l'usage, plus
    *  « Mehr » qui ouvre le tiroir complet. La vue ouverte en fait toujours
    *  partie — sinon la barre s'annoncerait sur « Mehr » pendant qu'un autre
    *  écran est affiché, et ce serait le faux vert du pictogramme, en bas. */
-  const MOBBAR=useMemo(()=>mobbarAnsichten(NAVS,nutzung,{aktuell:view,
+  const MOBBAR=useMemo(()=>mobbarAnsichten(NAVS,nutzung,{aktuell:view,mitte,
     // 01.10.2026 · décision « Q-barre mobile » (clause 301) : TROIS boutons
     // plus « Mehr ». À 375 px quatre cases font 71 px, et « Entscheidungen »
     // (93 px) cassait au milieu du mot ; à trois cases chaque bouton reçoit
@@ -4256,7 +4256,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     // téléphone, la barre porte DEUX entrées plus « Mehr »
     // (103 px utiles), et aucune taille ne change.
     anzahl:mobbarSchmal?2:3}),
-    [NAVS,nutzung,view,mobbarSchmal]);
+    [NAVS,nutzung,view,mobbarSchmal,mitte]); const menueVorn=useMemo(()=>{if(!mobbarSchmal||!mitte)return[];const o={aktuell:"lage",anzahl:2};return verdraengt(mobbarAnsichten(NAVS,nutzung,o),mobbarAnsichten(NAVS,nutzung,{...o,mitte}));},[NAVS,nutzung,mobbarSchmal,mitte]);   // nav:mitte_je_profil_1223
   // P5 : au changement de rôle (démo DemoRolePicker), la vue courante peut ne
   // plus être autorisée — on la ramène sur la 1re vue du rôle (pas de contenu
   // d'un autre profil, ex. Zahlen-Cockpit GF chez le Teamleiter).
@@ -5290,7 +5290,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
               title={tt("Nach oben")} aria-label={tt("Nach oben")} onClick={()=>merkSetzen(favoritHoch(merk,f.pfad))}>▲</button>}
           </div>))}</div>
       </div>}
-      {NAVS.map(([grp,items])=>{
+      {menueVorn.map(([id,lbl,ic])=><button key={"vorn-"+id} type="button" className="tut-tor no-print" style={{order:0}} data-anker={"menue-vorn-"+id} onClick={()=>{if(go(id))setMenuOpen(false);}}>{ic}<span>{tt(ohneKlammer(lbl).name)}</span></button>)}{NAVS.map(([grp,items])=>{
         const go=menueGoStabil;const zugeklappt=istGruppeZu(menueGeraet,grp);   /* PERF 03.11 : chaque groupe est un GemerkterTeil ; go est ici la porte STABLE (menueGoStabil) qui appelle le go du dernier rendu */
         const gopen=!zugeklappt&&openGrp===grp;
         const gz=gruppenZaehler(gruppeSichtbareAnsichten(items.map(it=>it[0]),NAV),fileZaehler,altZaehler);
