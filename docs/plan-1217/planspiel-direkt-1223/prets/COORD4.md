@@ -1,5 +1,11 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 14:30 · **BON de RECETTE sur la grande version : `c4/app-entiere-tete-1223` @ 6e4abeff5d9**
+186 vues contre fa6f4e231a9 : aucune régression, 0 page trop large, montants de Lohn identiques. Le build passe. A1 c54c1ca01eb (« 33 von 35 ») : BON aussi, il est dans la tête d'après.
+**Pas fait** : la suite entière de bancs sur ce sha ; elle tourne chez moi, P1 corrige les listes de garde. Les trois règles du changement d'année sont jugées par bancs et lecture, clés éteintes.
+**La tête d'après**, à ne pas prendre encore : `c4/app-entiere-suite-1223` @ 43d80ea1309 = 6e4abeff5d9 + A1 lot 3 et 0e834e73df1, A2 lots 14 et 15, A3 999b1ce1b94, A5 lots 10 et 11, CSS-BUERO 1 à 11.
+**Smart et Josan** : ABNAHME-2 dit encore PAS BON, trois points ; le premier (Prüfassistent) est livré par A6 et réuni, les deux autres sont en cours chez Z0 et S2.
+
 ## 14:20 · INFO-STANDARD réparti, « Plan gesendet » suite **BON**, ta Sperre
 **INFO-STANDARD** : chaque module a sa fenêtre, tableau en tête de la Réserve dans `docs/plan-1217/compte4/SUITE-1223.md` (Projekte : K11 ; ligne commune : Z0 ; menus à deux clics : CSS-BUERO et CSS-TELEFON ; compte avant / après : RECETTE et MA-RECETTE). Reçu aussi : archiver ou nourrir ; aucune fenêtre n'est sans travail.
 **BON de RECETTE, à prendre** : `c4/fix-plan-gesendet-1223` @ 0e834e73df1, sur h96i : une Schicht retenue (Nachweis échu) comptait « gesendet ». Deux fichiers et un banc, sans clé ni migration ; vu à 1440 et 390, 2 000 envois au hasard sans faute. Défaut encore en production.
