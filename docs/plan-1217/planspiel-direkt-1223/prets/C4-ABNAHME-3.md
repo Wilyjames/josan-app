@@ -468,3 +468,54 @@ Le banc voit 193 ou 194 sources, dont app_config et profiles laissées de côté
 - **25 sources ferment toute la ville**, avec une phrase honnête : « Die Daten für die Stadt sind gerade nicht vollständig lesbar. Es wird gleich noch einmal gelesen. » Rien de faux, mais une petite source suffit (par exemple `state:fahrgemeinschaft_probleme`, `state:wa_ohne`, `verbandbuch_lesen`). À COORD2 de dire si c'est voulu.
 - `role_permissions` : la ville garde la dernière lecture. `tabelle app_state` : pas demandée cette fois.
 - Suite : les sources pas encore jouées et les 12 rouges sont en file sur h97c (d2f77775280). Lu dans le code : la correction de COORD2 y est ; elle n'est ni dans h97a (9c343f137b7), ni dans c4/app-gesamt-1223 @ 6e865f8669b.
+
+### Suite : tous les profils (eec79b33092) et clé éteinte (6e865f8669b)
+
+- Clé allumée, eec79b33092, 360, 15 profils : 69 boutons bons, 1 rouge (Teamleiter « Nachweis öffnen », Probeheim 1700 px au-dessus, vu une fois), 4 pas jugés. Liste, 8 ouvertures : aucune carte perdue.
+- Même titre, deux nombres : « Pflichten vor dem Einsatz » 56 chez Direction et Administrator, 97 chez QM (question à Z0).
+- Clé éteinte, 6e865f8669b contre h97a (9c343f137b7), Mein Zwilling et Entscheidungen, 93 vues : bon pour le Zwilling. 81 mêmes textes ; 9 vues avec une étape de plus dans le catalogue (1392 → 1393, 39 → 40) ; 3 vues du Mitarbeiter avec la ligne neuve « Fahrgemeinschaft: du fährst › », sans la clé du Zwilling, à confirmer par COORD4.
+
+### Coupures sur h97c d2f77775280 : aucun faux zéro dans les pièces
+
+- 48 sources coupées une à une, dont les 12 rouges de h96k. Partout où une pièce perd son contenu, elle dit « Wird gelesen. ». La correction de COORD2 tient : 12 sur 12.
+- Aucun faux « Alles in Ordnung. » (le banc n'en montre aucun sans panne : pas une preuve).
+- 7 autres sources ferment toute la ville, avec la phrase honnête : `app:stammdaten`, `state:anwesen`, `state:conf`, `state:fahrgemeinschaft`, `state:nachtraege`, `state:nichtkonformitaeten`, `state:unterkunft_probleme`.
+- Avec les deux passages, 193 sources ont été coupées au moins une fois : 157 sur h96k, 48 sur h97c, dont 12 sur les deux. Les 145 qui n'étaient pas rouges sur h96k ne sont PAS rejouées sur h97c.
+- Pas couvert : `app_config` et `profiles` (laissées de côté : sans elles l'app ne s'ouvre pas comme il faut), `tabelle app_state` (pas demandée), `role_permissions` (la ville garde sa dernière lecture).
+- Z3 @ ac8d196a718 : bon ; le cas ouvert ne saute plus, QM ne lit plus le nom d'un examen médical.
+
+### Coupures sur h97c : la série est finie
+
+- Les 143 autres sources sont rejouées : aucun faux zéro. 119 laissent la ville juste, 24 la ferment avec la phrase honnête. Avec les 48 premières : 191 sources sur h97c. Non rejouées : `rpc zwilling_frist_wirkung`, `tabelle planspiel_fassung`. Laissées de côté : `app_config`, `profiles`.
+
+### c638ec8f1d7, écrans de l'app hors de la ville, serveur coupé : ROUGE
+
+1440 × 900, clés de la prod, données inventées. Outil : `scripts/planspiel-direkt-wege-1223/schirm-null.mjs`. (Une première lecture donnait trois faux rouges « 0 / 1 » de l'outil ; corrigé, tout est rejugé.)
+
+**A · Seul le plan n'est pas lu (`plan_wochen`, `plan:week`, `plan:index`) — le cas réaliste.** Mêmes phrases sur h97c : pas nouveau.
+
+| Écran | Ce qui est écrit | Vrai |
+|---|---|---|
+| Lage, Einsatzleiter | « Für diese Woche ist noch kein Plan angelegt. » (`Lage.jsx:216`) | 10 Schichten aujourd'hui |
+| Lage, les deux | « Kein Nachweis läuft vor einem geplanten Einsatz ab. » (`Vorausblick.jsx:177`) | 2 (Einsatzleiter) |
+| Lage, les deux | « Kein Bedarf in den nächsten 4 Wochen geplant. » (`Vorausblick.jsx:168`) | il manque 5, 12 et 17 Posten |
+| Lage, Einsatzleiter | « 11 Tage · 0 Schichten betroffen » | 3 |
+| Lage, Verwaltung | « Fristen, die eine Kette brauchen 0 », « Keine Frist verlangt eine Kette. » | 2 |
+| Dokumente, Verwaltung | « Nichts läuft in diesem Horizont ab. » | à relire |
+| Stammdaten, Verwaltung | « 0 » Einsätze à chaque Baustelle, à côté de « Archivieren » (`BaustellenAdressenPanel.jsx:114`) ; « 0 Wochen insgesamt » | 104 à 390 ; 26 |
+
+Abwesenheiten : bon. Archiver demande une confirmation et se défait.
+
+**B · Tout le serveur coupé, appareil vide — cas extrême.**
+- Faux zéros : Lage (Aufgaben, Anträge, Nachrichten, « läuft », Fristen ; Verwaltung aussi « nicht planbar » et « Pflicht vor Einsatz »), Abwesenheiten « Heute abwesend (0) », Aufgaben « Wochenziele (0) » (Einsatzleiter), Dokumente « Wer ist nicht planbar (0) », « Dokumenttypen (0) », « Keine Mitarbeiter. », Stammdaten « Büro-Personal (0) », « Noch keine Baustellen ».
+- Bons : Anträge, Projektierung, Fahrzeug-Wartung, Zuordnung, Führerscheine, Schulungen, Wochenplan, Unbesetzt, Material, Fahrzeugkosten, Tagesbericht ; Unterkunft dit « unvollständig gelesen ».
+- Progrès depuis h97c chez Einsatzleiter : Aufgaben 8 faux zéros → 1, Unterkunft 5 → 0, Abwesenheiten 3 → 1.
+- Pas jugés (l'adresse n'a pas ouvert l'écran) : Leistungsnachweise, Nachrichten, Projekte, Finanzen, Entscheidungen.
+
+**Vrai zéro caché : aucun.** Bon serveur, 9 écrans comparés à h97c : les 49 vrais zéros sont toujours écrits 0, aucun trait nouveau, aucun « nicht gelesen ».
+
+### c638ec8f1d7, clé allumée, 360 × 780
+
+- « Pflichten vor dem Einsatz » : Direction 56, QM 56, Administrator 56 ; **Teamleiter 2** s'il ouvre le premier (6 fois sur 6). ROUGE, chez Z0.
+- Liste, 8 ouvertures : une carte déjà montrée disparaît une fois (Einsatzleiter, première ouverture, « Offene Zusagen: 7 » à 4,4 s).
+- Ouvertures, bouton du Teamleiter, tous les boutons : en cours.

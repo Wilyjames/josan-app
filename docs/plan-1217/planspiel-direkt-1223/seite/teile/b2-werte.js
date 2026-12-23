@@ -12,11 +12,13 @@ function profilWerte(p) { const l = faelleVon(p), of = l.length || UNGELESEN.has
 /* Der Zeitraum steht neben der Zahl: ab jetzt, bis zum letzten Tag der Woche. Josan sagt dieselbe Zahl mit demselben Zeitraum (src/modules/planspielFassung/josan/gefahr.js).
    „In Gefahr“ zählt der Wochenplan UND die Fälle. Fehlen die Fälle, ist die Zahl nur ein Teil: beim Öffnen „wird gelesen“, nach einem Ausfall „mindestens“.
    Ist nichts in Gefahr, aber jemand hat noch nicht zugesagt, steht das da (gelb) und nicht „nichts“. */
+/* Was dieses Profil nicht liest und eine Schicht noch aufhalten kann (REST.kz, gerechnet in der App): Dann ist jede Summe nur ein Teil, und die Seite nennt, was fehlt. */
+const kopfFehlt = () => { const l = ((REST.kz || {}).luecke || {}).ng; return (Array.isArray(l) ? l : []).map(x => (typeof x === 'string' ? x : x.name)); };
 function gefahrWert(g, h, ohne) {
   const n = zahl(g.length, 'Schicht', 'Schichten');
   const ab = 'In Gefahr ab jetzt';
-  if (ohne && (BALD || !g.length)) return [ab, NGW, C.gelb, '', 'gefahr'];
-  if (g.length) return [ab, (ohne ? 'mind. ' : '') + komma(h) + ' Std.', C.rot, n, 'gefahr'];
+  if ((ohne && (BALD || !g.length)) || (!g.length && kopfFehlt().length)) return [ab, NGW, C.gelb, '', 'gefahr'];
+  if (g.length) return [ab, (ohne || kopfFehlt().length ? 'mind. ' : '') + komma(h) + ' Std.', C.rot, n, 'gefahr'];
   const z = KLAR.wartet(); return z.length ? ['Zusage fehlt', KLAR.hs(KLAR.summe(z)) || zahl(z.length, 'Schicht', 'Schichten'), C.gelb, zahl(z.length, 'Schicht', 'Schichten'), 'gefahr'] : [ab, 'nichts', C.mint, '', 'gefahr'];
 }
 /* Zu eng? Am Telefon haben die Zahlen eine eigene Zeile (dann bricht sie um), sonst stoßen sie an die Werkzeuge. */
@@ -29,7 +31,7 @@ function werte() {
   if (lv >= 0 && UNGELESEN.has('verlauf')) m = [['Verlauf', NGW, C.gelb]];
   else if (lv >= 0 && typeof VERLAUFK !== 'undefined') m = VERLAUFK.kopf().werte;
   else if (lv >= 0) m = [['Bestätigt', zugesagt(lv), C.mint, '/ ' + GES + ' Schichten'], ['Einträge', NE ? lv + 1 : 0, C.blau, '/ ' + NE], ['Geändert', ZK.pl[lv], C.gelb]];
-  else if (S.modus === 2) { const RW = [['Rechnung', 'läuft …', C.lila]];
+  else if (S.modus === 2) { const RW = S.sim === 0 && UNGELESEN.has('faelle') ? [['Fälle', NGW, C.gelb]] : S.sim === 0 && !hatFall() ? [['Fälle', 'keine', C.mint]] : [['Rechnung', 'läuft …', C.lila]];
     if (S.sim === 0) { const r = RF(), l = opts(), o = l[S.opt] || l[0], gW = typeof NEHMEN !== 'undefined' && NEHMEN.werte ? NEHMEN.werte(S.fall, o, l.indexOf(o)) : null;   /* ist ein Weg übernommen, zählen seine Stunden: zugesagt und gesichert getrennt */
       /* Manche Fälle haben gar keine Stunden (ein Tankbeleg fehlt): Dann steht das da, nicht „nicht gelesen“. */
       m = gW || (!r ? RW : o && o.std == null ? [['Vorschlag', ABC(l.indexOf(o)), C.lila], ['Stunden', 'keine betroffen', C.ink]] : o ? [['Vorschlag', ABC(l.indexOf(o)), C.lila], [o.std - o.si > .04 ? 'Zu retten' : 'Gerettet', std(o.std), o.std ? C.mint : C.rot, r.st ? 'von ' + komma(Math.max(r.st / 60, o.std)) : ''], ['Zugesagt', o.si ? std(o.si) : 'noch nichts', o.si ? C.mint : C.ink]] : [['Vorschlag', 'keiner', C.gelb]]); }

@@ -355,6 +355,8 @@ const AUTO = (() => {
     const weiter = kn('apLauf', 'Nächster Durchgang · +' + RG.taktMin + ' Min.', 'next', 'haupt'), frei1 = st.z === 2 && reif() && darfSteuern(),
       /* steht er, führt der große Knopf aus dem Halt hinaus: erst neu lesen, dann wieder freigeben. Ein Durchgang führt jetzt nichts aus und steht darunter */
       gross = st.z !== 2 ? weiter : frei1 ? kn('apFrei', 'Wieder freigeben', 'check', 'haupt') : kn('apLesen', 'Neu lesen', 'undo', 'haupt'), steuer = st.z === 2 ? `<div class="paar">${frei1 ? kn('apLesen', 'Neu lesen', 'undo', 'neben') : kn('apFrei', 'Wieder freigeben', '', 'neben', darfSteuern() ? '' : 'disabled')}${kn('apLauf', 'Nur rechnen', 'next', 'neben')}</div>` : `<div class="paar">${kn('apHand', 'Von Hand übernehmen', '', 'neben', darfSteuern() ? '' : 'disabled')}${kn('apLesen', 'Neu lesen', 'undo', 'neben')}</div>`;
+    /* Wer die Regeln des Autopiloten nicht lesen darf, dem sagt diese Seite nicht, ob er steht: Sie weiß es nicht. */
+    if (ZUA && !st.tab) return kopfT.replace(chip(zw[0], C[zw[1]]), () => chip('nicht freigegeben', C.soft)) + teil(`<h3>Zustand</h3><p class="hinw">${ico('lock')}<span>Ob der Autopilot gerade arbeitet, was er tut und was auf ein Ja wartet, ist für dich nicht freigegeben. Das sehen Geschäftsführung und Administrator.</span></p><p class="hinw">${ico('info')}<span>Lohn bleibt geschlossen: Ihn rührt der Autopilot nie an.</span></p>`, 'eng fuell') + `<div class="tun">${kn('mauto:2', 'Seine Rechte ansehen', 'lock')}</div>`;
     if (st.tab === 1) return kopfT + band('neu') + tAkt(l, s) + `<div class="tun">${gross}${steuer}</div>`;
     if (st.tab === 2) return kopfT + band('echt') + STOPPAPP.block() + tRecht() + `<div class="tun">${kn('einstAlle:4', NURLESEN.einstellen() ? 'Stufen ansehen' : 'Stufen einstellen', 'gear')}</div>`;
     if (st.tab === 3) return kopfT + band('neu') + tProt(s) + `<div class="tun">${gross}${steuer}</div>`;
@@ -407,7 +409,7 @@ const AUTO = (() => {
   }
   AN.hoerer.push(() => { const v = st.akt && st.akt.some(a => ['bereit', 'frist', 'fehler'].includes(a.s) && a.fassung !== AN.nr); annahmen(); if (v && S.auto) setTimeout(() => { if (S.auto) tafelR(); }, 0); });
   const satz = () => { const s = stand(); return `${ZW[st.z][2]}${st.z !== 2 ? '' : st.hand ? ', von Hand übernommen' : WARUM[st.selbst] ? ': ' + WARUM[st.selbst] : ''}. ${sindAlt()}. In dieser Probe: ${s.zahl.selbst} selbst ausgeführt, ${s.zahl.hand} von Hand erledigt, ${s.zahl.vorgeschlagen} vorgeschlagen, ${s.zahl.verzoegert} verzögert, ${s.zahl.blockiert} blockiert.`; };
-  const api = { st, stand, satz, abgleich, tafel, lauf, hand, frei, lesen, zustand, ja, nein, selbst, neuRechnen, stoerung, sprung, frische, alter, zeit, akt, rechteNeu, regel: RG, lesung, vorfaelle, mensch: menschIst, datenNeu, fragen: null, leser: null, kopieNeu, freigaben, verbunden: () => !!UHR.echt, MENSCH, bindung, deckel };
+  const api = { verdeckt: ZUA, st, stand, satz, abgleich, tafel, lauf, hand, frei, lesen, zustand, ja, nein, selbst, neuRechnen, stoerung, sprung, frische, alter, zeit, akt, rechteNeu, regel: RG, lesung, vorfaelle, mensch: menschIst, datenNeu, fragen: null, leser: null, kopieNeu, freigaben, verbunden: () => !!UHR.echt, MENSCH, bindung, deckel };
   return api;
 })();
 window.AUTO = AUTO;

@@ -110,3 +110,66 @@ Aucun nouvel échec causé par l'Überblick. 04, 07, 09, 14, 20, 22b, 24 et 26 o
 - Reste le plus lent : le premier affichage au téléphone et l'ouverture d'une maison. Les deux passent surtout par la carte (`a3-karte.js`, à C2-PLAN-BILD), où je n'écris pas.
 - À relire, fichier commun : `abnahme/lib.mjs`. Dans les essais, tout l'Überblick est calculé d'emblée, sinon le texte pas encore affiché serait lu vide.
 - Essais sur la fusion du soir : 02, 22b, 24, 28, 35-haustakt, 36-liegt, 37, 41-hundert au téléphone et 24, 28, 37, 41 à 1440 passent. test-23 reste à 25/28 (A1, A2, A3), exactement pareil sans ce changement, à 1440 et 390. Attention : test-23 sort avec le code 0 même quand il est rouge, il faut lire le décompte.
+- Réponse au doigt : au téléphone, l'éclat du navigateur est coupé (`stil-zz4-telefon.css`) et la plupart des boutons de la Tafel ne montraient rien avant la fin du calcul. Maintenant le bouton pressé s'éclaire aussitôt (Tafel et nombres du haut ; `test-28` point U11, 481/481 en 1440 et 390).
+- Mesuré avec de vrais clics sur les boutons (médiane de 6 après un premier tour, 390 ralenti 4 fois) : jusqu'à l'image suivante, 103 à 202 ms pour dossier, retour, maison, ville, Simulation, profil ; Verlauf 234, Vorschau 236, « Jetzt » 311. D'une série à l'autre, un même clic varie de 50 % : « Jetzt » a aussi donné 197 et 241. Ordinateur 1440 : 26 à 57 ms, but de 60 ms atteint.
+- `tempo-klick.mjs` ouvre la maison par commande et non par clic : il compte donc tout le dessin d'un coup, alors qu'au téléphone un vrai tape montre d'abord le nom et les pièces.
+- Essayé, sans gain, pas gardé : grouper les mesures de la feuille du téléphone (`blatt.js`), remettre la Tafel en haut avant de la remplir, retirer les règles `:has()`.
+- Pas atteint : premier dessin au téléphone, 1,35 à 1,70 s (médiane 1,5) pour 1,2 s voulu. Environ 45 % est du travail du navigateur hors du programme ; le reste est réparti, sans gros morceau : déballer les données 170 ms, dessiner deux fois 325 ms. Le deuxième dessin vient du calcul de la semaine, qui finit avant que la page se montre.
+
+## Après la relecture de C2-PLAN-ABNAHME (page gelée, 17:00)
+
+- **Ce qui bloque une Schicht passe devant** dans « Zuerst bei dir », dans le titre et sous le bouton : SEITE l'a fait en même temps que moi (3caa3728204). Sa version, déjà en ligne, est gardée ; la mienne est retirée.
+- **« 1 von 14 » au lieu de « 6 von 14 »** : les flèches suivent maintenant toujours l'ordre de la liste. Avant, sans `lage` de l'app, elles gardaient l'ancien ordre.
+- **Téléphone** : le cas le plus pressant est écrit avec son nom et son heure dès l'ouverture (Leitung et Einsatzleitung ; les autres profils l'ont déjà dans le titre).
+- **Trouvé en route, réparé** : le filtre « Wer ist dran? » ne s'ouvrait plus du tout depuis l'arrivée de `uebung.js`, qui utilise la même commande `uebW`. La mienne s'appelle maintenant `uebWahl`. J'ai cherché les autres commandes portant deux fois le même nom : aucune autre.
+- La barre grise vide du Fuhrpark ne se voit plus dans la page actuelle (1440, deux jeux de données). Je ne l'ai pas reproduite ; elle est à revoir dans l'app avec un profil « Nur ansehen ».
+- Essais, données inventées `muster/` et `muster-bew/`, 1440 et 390 : test-28 484, 487, 453, 456 sur autant ; test-37 79 et 71 sur autant, après réunion avec la version de SEITE. Avant cette réunion, à 1440, 02, 08, 20 et 22b donnent le même résultat avant et après.
+
+## Les nombres de la première page s'accordent (COORD2, 17:13)
+
+- **« Ohne Auto oder Fahrer: 1 Schicht, 0 Std. »** à côté de « Ja, jede Schicht ist machbar » : la case comptait toute la semaine, même les Schichten déjà finies ; le moteur 2 ne regarde que la suite. Les quatre cases « Ohne … » ne comptent plus que ce qui court ou vient (« ab jetzt in KW 52 »). Le 0 : la page additionnait des heures absentes comme des zéros. Elle écrit maintenant « Stunden nicht eingetragen ». Je n'ai pas vu la Schicht de l'app d'essai elle-même.
+- **Une phrase relie les nombres** : « 8 Fälle betreffen dich: Bei 4 bist du dran, bei 4 andere. Dazu 15 Einträge in deinem Haus. » Le 8 est « Deine Fälle », le 4 est « Du bist dran », le 15 est la somme des lignes du Haus sous « Zuerst bei dir ». Je n'écris pas « haben Zeit » : la page ne le sait pas.
+- **Bester Vorschlag** (C2-PLAN-ABNAHME) : pour un cas de voiture, l'autre voiture est nommée d'abord, puis la personne (« XX-UE 107 fährt stattdessen, … springt ein »). Un TÜV abgelaufen sans autre voiture ne s'appelle plus « Vorschlag ».
+- `abnahme/test-49-ein-bild.mjs`, 16 profils (tous sauf Lohn, qui n'a pas de cas) : 84/84 en 1440 et 390, sur `muster/` et `muster-bew/`. test-28 : 485, 488, 454, 457 sur autant.
+- La ligne du moteur 2 est corrigée par C2-MOTOREN-VORNE (6e79967d032) : « Ja » seulement si aucune Schicht n'est en danger et qu'aucune Zusage ne manque. Lu dans le code ; les deux jeux d'essai n'arrivent pas à ce cas, parce que le plan proposé y a encore des points ouverts.
+
+## Chaque maison à chacun des neuf instants (liste G, n° 26)
+
+- `abnahme/test-50-neun-uhrzeiten.mjs` : 127 bâtiments × 9 instants (21:39 à 06:02) × 2 issues de la Probe (personne ne peut venir ; le remplaçant arrive). 18/18 en 1440 et 390, sur `muster-bew/`, données inventées. Chaque vue a son dessin, l'heure de la Probe, la bonne pièce ouverte ; aucune ne revient en arrière, rien ne déborde.
+- Trouvé et corrigé (`bezug.js`, une ligne) : quand l'absence est déjà dans l'app, on lisait « 0 Std. bleiben bis dahin in Gefahr » et « 0 Std. sind verloren » pour une Schicht de 22 Std. 30 Min. La phrase prenait le changement de la semaine au lieu des heures de la Schicht.
+- Hors de mon lot, vu avec `muster-bew/` : test-27-proben 14/15 (l'objectif 50 % reste « verfehlt » parce que ces données n'atteignent que 38,9 % ; c'est l'essai qui suppose d'autres nombres) ; test-12-bezug s'arrête sur un bouton qui n'existe pas dans ces données (`bezugH:km:mittel`). Pas corrigés.
+
+## Côte à côte avec la maquette du Chef (liste G, n° 26)
+
+Comparées à l'œil : `maquette-1222/JOSAN-Planspiel-interactif.html` et la page d'aujourd'hui, première vue seulement, 1440 et 390. Même construction : quatre modes, ville, ligne de temps, panneau à droite, grand bouton vert, feuille en bas au téléphone.
+
+- **Corrigé chez moi** : la maquette ouvre sur l'absence qui arrête la Schicht. Chez nous, le titre disait « 1 braucht heute noch eine Lösung » et le premier cas était une demande d'absence sans réponse. Le cas de la Schicht de ce soir (un Nachweis périmé) n'était que quatrième. L'ordre est maintenant : ce qui arrête une Schicht à coup sûr, puis les réponses qui manquent, puis les papiers. Le Nachweis compte s'il est la raison écrite sous « in Gefahr », et la ligne dit alors « Beginn heute, 22:00 Uhr ». Épreuve : `test-28`, point U14.
+- **À voir par d'autres** :
+  - Ligne de temps : la maquette écrit des heures (05:39, 05:43, 05:48) ; chez nous « Schritt 1 » à « Schritt 5 », qui ne disent rien.
+  - Carte : la maquette montre environ 28 noms et un seul trajet rouge. Chez nous il y a en plus des points rouges, trois étiquettes d'état et des trajets de plusieurs couleurs : on cherche plus longtemps ce qui presse.
+  - Téléphone : la maquette laisse plus de place à la ville ; chez nous la bande des moteurs et les trois nombres prennent le haut.
+- Pas comparé : les vues Historique, Simulation, Prévision, la visite et l'intérieur des maisons.
+
+## FINI (23.12., 17:55)
+
+État réuni 100ee908c82, rejoué sur deux jeux de données inventées, 1440 et 390 : test-28, 35-haustakt, 36-liegt, 37-zuerst, 41-hundert, 49-ein-bild, 50-neun-uhrzeiten, 20 passages, tous complets. Rien de cela n'est rejoué avec de vraies données.
+
+Reste ouvert, une ligne par point :
+
+- Premier dessin au téléphone ralenti 4 fois : 1,5 s pour 1,2 s voulu (mesuré vers 17:00) ; ouvrir une maison par commande prend 240 à 335 ms.
+- test-23-stadt : A2 et A3 rouges avec les données d'essai, déjà avant ce lot ; sort avec le code 0 même rouge.
+- test-12-bezug et test-27-proben : ne passent pas avec `muster-bew/` (l'essai suppose d'autres données).
+- La même personne est proposée dans plusieurs cas ; chaque cas le dit, mais pas le haut de la page.
+- « Kein anderes Auto gefunden » pour un TÜV sans autre voiture : écrit, jamais vu à l'écran.
+- La barre grise vide du Fuhrpark : pas reproduite ici ; C2-PLAN-ABNAHME ne la voit plus.
+- Maquette du Chef : seule la première vue est comparée ; ligne de temps « Schritt 1 à 5 » sans heure, carte plus chargée.
+- Le nom « Leitwerk » : mes textes à l'écran n'écrivent pas « Planspiel » ; le reste est à SEITE.
+
+### Vitesse au doigt : pistes laissées par C2-PREMIUM-TELEFON (17:55), pas travaillées
+
+Ses mesures, pas les miennes : 360 × 780, ralenti 4 fois, données d'exemple, un à trois essais par geste, ± 50 ms.
+
+- Au-dessus de 150 ms : Verlauf 150–300, Simulation 280–300 (490 la première fois), Vorschau 190–300, Jetzt 150–340, maison 215–310, Vollbild 295–330, Legende 230–255.
+- Changer de mode : `kopf()` force le calcul de toute la page (30 à 60 ms). Garder les quatre boutons au lieu de les refaire : essayé, aucun gain. Piste pas vérifiée : `--mode` est posé sur la racine à chaque clic.
+- Fenêtres : `showModal()` seul prend 90 à 110 ms.
+- Après le premier passage dans un mode, un deuxième dessin complet (170 à 290 ms) peut retarder le clic suivant.

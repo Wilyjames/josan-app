@@ -60,3 +60,30 @@ Vieilles règles de style à retirer.
 Vertes à 1440 et 390 : 07, 08, 10, 19, 23, 25-was-waere, 27, 29-zwei-wege, 30, 31, 33-nur-ansehen (119/119, bloc « gestes » vide), 38-rechte.
 Rouges : 11 à 390 (Legende, 17 éléments dépassent), 24 à 390 (des maisons disent « nicht gelesen » au lieu de « wird gelesen »).
 Pas repassées sur cette tête, rouges sur a02630669df : 06, 12, 13, 21 (A3, A16), 09 (M3 : l'épreuve compte les lignes ajoutées par L11).
+
+## Suite du 23.12., 16:44 (trois points de COORD2)
+- **Chiffres en tête** : dans « Vom Ziel her » et « Der beste Plan », les quatre chiffres du plan sont sous le titre, puis les fonctions en trois groupes, deux colonnes. À 1440 × 900 et au téléphone, les groupes sont repliés : une fonction y demande un clic de plus. Ouverts dès 1000 de haut. Une fonction nouvelle tombe dans le dernier groupe.
+- **« Nur ansehen »** : une seule fois, en tête ; plus rien en bas.
+- **Réglages selon les droits** : plus de liste de profils dans `einstell.js`, `b11-einst.js`, `proben.js`. Même partage que `tiefe.json` : frist, vertretung, traeger, verteilung sont simples, tout le reste est à l'Administrator (« Nur der Administrator »).
+- **À faire côté app pour l'Einsatzleitung** : `direkt/bauer/einst.js` rend `Z_einst: null` quand le Steuerpult n'est pas lu, donc la page n'a pas les clés des réglages. La page accepte maintenant la clé dans le champ 18 de chaque ligne de `ei.g[…].l`. `teile/einstellen.js` connaît cette clé (`id`), il faut la transmettre. Sans elle, pas de bouton « In der App übernehmen » pour ce profil.
+- Planche : `captures/premium/modi-6-chiffres-droits.jpg`.
+
+## Rundgang (visite guidée refaite, 23.12.)
+`seite/rundgang.js`, `seite/stil-zz9-rundgang.css`. Huit stations, 72 secondes, avec les nombres du moment. Les quatre visites d'avant restent dessous, sous « Mehr Touren ».
+- Pause, suite, retour, arrêt : boutons, flèches, espace, Esc, balayage. À la fin, la vue d'avant revient.
+- « Ohne Bewegung » : rien n'avance seul, la caméra ne vole pas.
+- L'invitation d'une ligne vient une fois par profil et par appareil : l'app ne donne pas de compte à la page.
+- Un profil sans liste « Das brennt » (Lohnbuchhaltung) lit une autre phrase à la station 3.
+- Épreuve : `abnahme/test-50-rundgang.mjs`, vertes à 1440, 1906, 390, 360 (tous les profils, en « nur ansehen »).
+- Vertes aussi, 1440 et 390 : 07, 15, 23-stadt, 28, 28-menues, 33-handy, 33-nur-ansehen, 38-rechte, 40-faden.
+- Pas vérifiables ici : 06 et 12, les données d'exemple n'ont pas `ZUSATZ.bew`. Même arrêt avant le Rundgang. L'épreuve 50 démarre les quatre visites d'avant, sans plus. `pruefen-direkt.mjs` pas relancé.
+- Planche : `captures/premium/modi-7-rundgang.jpg`.
+
+## Reste ouvert à la fermeture (23.12.)
+- Rundgang : à parcourir une fois dans l'app, à travers la page directe ; `pruefen-direkt.mjs` à relancer.
+- Épreuves 06 et 12 : à passer avec des données qui portent `ZUSATZ.bew`.
+- 07, 23-stadt, 28, 33-handy, 33-nur-ansehen, 38-rechte, 40-faden : vertes juste avant la dernière fusion, pas repassées après.
+- Épreuve 09, points M3 : à adapter par C2-SIM-FREI.
+- Champ 18 (clé du réglage pour l'Einsatzleitung) : chez C2-ANTWORTEN.
+- Vieilles règles de style remplacées : à retirer.
+- Nom « Leitwerk » : les textes du Rundgang ne nomment nulle part « Planspiel », rien à changer là.

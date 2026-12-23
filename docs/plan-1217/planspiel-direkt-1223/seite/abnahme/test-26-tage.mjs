@@ -1,11 +1,12 @@
 // Abnahme 26 · Der Tag im Verlauf: eine Zeile und ein Monat statt eines Knopfs je Tag (Meldung vom 23.12.2026, 13:42: eine Wand aus 55 Knöpfen).
+// Seit dem Abend des 23.12. (Meldung 16:20: „ein Kalender ultra premium“) ist der Monat von selbst offen und bleibt es ; wer ihn zuklappt, findet ihn auf dem Gerät zu. Jeder Tag sagt ohne Antippen, was war.
 // Erwartet: höchstens 12 Knöpfe zur Wahl des Tags, solange der Monat zu ist ; jeder Tag mit Einträgen ist im Monat wählbar, kein anderer ; Pfeile, Tastatur (Pfeile, Bild, Pos1, Ende, Enter, Esc) ;
 //           nichts ragt über den Rand, kein Text ist abgeschnitten, jeder Knopf ist mit dem Finger zu treffen ; die Zeile „Fassung …“ steht im Blatt des Knopfs ⓘ und nicht mehr auf dem Schirm.
 import { probe } from './lib.mjs';
 const gut = await probe('test-26-tage', process.argv[2], async (T) => {
   const P = T.pruefe, taste = async (k) => { await T.p.keyboard.press(k); await T.p.waitForTimeout(120); };
   P('Unten auf dem Schirm steht keine Zeile mit der Fassung', await T.js(() => { document.documentElement.classList.remove('beweis'); const e = document.getElementById('fassung'); return !!e && !e.getClientRects().length && /V2 · /.test(e.textContent); }));
-  await T.js(() => { S.ruhig = true; act('modus:1'); }); await T.p.waitForTimeout(400);
+  await T.js(() => { S.ruhig = true; act('modus:1'); }); await T.p.waitForTimeout(300); P('Der Kalender ist von selbst offen', await T.js(() => !!document.getElementById('vkal'))); await T.js(() => act('kal')); P('Zugeklappt merkt er es sich auf dem Gerät', await T.js(() => !document.getElementById('vkal') && localStorage.getItem('josan-ps-kal') === '0')); await T.p.waitForTimeout(400);
   const n = await T.js(() => ({ tage: TAGL.length, wahl: document.querySelectorAll('#tafelR .vtag button').length, alt: document.querySelectorAll('.vtage').length, text: document.querySelector('.vtn').innerText.replace(/\s+/g, ' ') }));
   P('Statt eines Knopfs je Tag steht da eine Zeile', !n.alt && n.wahl === 4, `${n.tage} Tage, ${n.wahl} Knöpfe: „${n.text}“`); P('Der gewählte Tag steht in Worten da', /^(Heute|Gestern|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag) /.test(n.text) && /\d\d\.\d\d\.\d{4}$/.test(n.text), n.text);
   await T.bild('zeile');
@@ -18,17 +19,17 @@ const gut = await probe('test-26-tage', process.argv[2], async (T) => {
   const alle = await T.js(() => { const da = new Set(), sehen = () => document.querySelectorAll('.vkg button').forEach(b => da.add(b.dataset.t)); sehen(); for (let i = 0; i < 24; i++) { const b = document.querySelector('[data-do="kalm:-1"]'); if (b.disabled) break; act('kalm:-1'); sehen(); } return { da: da.size, soll: TAGL.length }; });
   P('Über die Monate ist jeder Tag des Verlaufs erreichbar', alle.da === alle.soll, `${alle.da} von ${alle.soll}`);
   /* wählen: der Monat schließt sich, die Liste gehört zu diesem Tag */
-  const w = await T.js(() => { const b = document.querySelector('.vkg button'), t = b.dataset.t; b.click(); return { t, iso: TAGWAHL.plan().iso[S.tag], zu: !document.getElementById('vkal'), text: document.querySelector('.vtn').innerText.replace(/\s+/g, ' '), verl: S.verl }; });
-  P('Ein Tipp auf einen Tag wählt ihn, und der Monat schließt sich', w.t === w.iso && w.zu && !w.verl && w.text.endsWith(w.t.split('-').reverse().join('.')), w.text);
+  const w = await T.js(() => { const b = document.querySelector('.vkg button'), t = b.dataset.t; b.click(); return { t, iso: TAGWAHL.plan().iso[S.tag], zu: !!document.querySelector('.vkg .an[data-t="' + t + '"]'), text: document.querySelector('.vtn').innerText.replace(/\s+/g, ' '), verl: S.verl }; });
+  P('Ein Tipp auf einen Tag wählt ihn, er ist voll, und der Monat bleibt offen', w.t === w.iso && w.zu && !w.verl && w.text.endsWith(w.t.split('-').reverse().join('.')), w.text);
   /* die beiden Pfeile */
   const pf = await T.js(() => { act('tag:' + (TAGL.length - 1)); const zu = document.querySelector('[data-do="tagw"]').disabled, a = S.tag; act('tagz'); const b = S.tag; act('tagw'); const c = S.tag; act('tag:0'); return { zu, a, b, c, erster: document.querySelector('[data-do="tagz"]').disabled }; });
   P('Die Pfeile gehen einen Tag zurück und vor, am Ende sind sie aus', pf.zu && pf.b === Math.max(0, pf.a - 1) && pf.c === pf.a && pf.erster, JSON.stringify(pf));
   /* 24 Stunden */
-  const v = await T.js(() => { act('kal'); act('verl:1'); return { t: document.querySelector('.vtn').innerText.trim(), zu: !document.getElementById('vkal'), verl: S.verl, vor: document.querySelector('[data-do="tagw"]').disabled }; });
+  const v = await T.js(() => { act('verl:1'); return { t: document.querySelector('.vtn').innerText.trim(), zu: !!document.getElementById('vkal'), verl: S.verl, vor: document.querySelector('[data-do="tagw"]').disabled }; });
   P('„Letzte 24 Stunden“ gilt und steht in der Zeile', v.t === 'Letzte 24 Stunden' && v.zu && v.verl === 1 && v.vor, v.t); { const r = await rand(); P('24 Stunden: nichts ist abgeschnitten', !r.length, r.join(', ')); }
   if (!T.klein) {
     /* Tastatur */
-    await T.js(() => { act('tag:' + (TAGL.length - 1)); document.querySelector('.vtk').focus(); }); await taste('Enter');
+    await T.js(() => { act('tag:' + (TAGL.length - 1)); if (S.kal) act('kal'); document.querySelector('.vtk').focus(); }); await taste('Enter');
     const f = () => T.js(() => { const a = document.activeElement; return { t: a && a.dataset ? a.dataset.t || a.dataset.do || '' : '', auf: !!document.getElementById('vkal'), i: a && a.dataset && a.dataset.t ? TAGWAHL.plan().iso.indexOf(a.dataset.t) : -1 }; });
     const a = await f(); P('Enter öffnet den Monat, der gewählte Tag hat den Fokus', a.auf && a.i === await T.js(() => TAGL.length - 1), a.t);
     await taste('ArrowLeft'); const b = await f(); P('Pfeil links: der Tag davor, an dem etwas steht', b.i === a.i - 1, b.t);
@@ -36,11 +37,42 @@ const gut = await probe('test-26-tage', process.argv[2], async (T) => {
     await taste('ArrowDown'); await taste('ArrowRight'); const d = await f(); P('Pfeil runter und rechts gehen vor', d.i > c.i, d.t);
     await taste('Home'); const e = await f(); await taste('End'); const g = await f(); P('Pos1 und Ende: erster und letzter Tag des Monats', e.i <= g.i && e.t.slice(0, 7) === g.t.slice(0, 7), `${e.t} bis ${g.t}`);
     await taste('PageUp'); const h = await f(); P('Bild auf: ein Monat zurück', h.i <= g.i && h.auf, h.t);
-    await taste('Enter'); const j = await T.js(() => ({ iso: TAGWAHL.plan().iso[S.tag], zu: !document.getElementById('vkal'), f: (document.activeElement.dataset || {}).do || '' })); P('Enter wählt den Tag, der Fokus steht wieder auf dem Kalenderknopf', j.iso === h.t && j.zu && j.f === 'kal', JSON.stringify(j));
-    await taste('Enter'); await taste('Escape'); const k = await T.js(() => ({ zu: !document.getElementById('vkal'), f: (document.activeElement.dataset || {}).do || '', modus: S.modus })); P('Esc schließt nur den Monat', k.zu && k.f === 'kal' && k.modus === 1, JSON.stringify(k));
+    await taste('Enter'); const j = await T.js(() => ({ iso: TAGWAHL.plan().iso[S.tag], zu: !!document.getElementById('vkal'), f: (document.activeElement.dataset || {}).t || '' })); P('Enter wählt den Tag, der Fokus bleibt auf ihm', j.iso === h.t && j.zu && j.f === h.t, JSON.stringify(j));
+    await taste('Escape'); const k = await T.js(() => ({ zu: !document.getElementById('vkal'), f: (document.activeElement.dataset || {}).do || '', modus: S.modus })); P('Esc schließt nur den Monat', k.zu && k.f === 'kal' && k.modus === 1, JSON.stringify(k));
   }
-  /* ein Druck auf Esc ohne Fokus, und wer den Verlauf verlässt, findet den Monat zu */
-  const z = await T.js(() => { act('kal'); act('modus:0'); act('modus:1'); return !document.getElementById('vkal'); }); P('Wer weggeht und wiederkommt, findet den Monat zu', z);
+  /* Der Tag spricht: Woche, Feiertage, Füllung, Punkte, Worte */
+  await T.js(() => { if (!S.kal) act('kal'); act('tag:' + (TAGL.length - 1)); });
+  const o = await T.js(() => { const p = TAGWAHL.plan(), k = document.getElementById('vkal'), kw = [...k.querySelectorAll('.vkg small.kw')].slice(1).map(e => +e.textContent), f = []; let rot = 0, gelb = 0;
+    const FE = [...k.querySelectorAll('.vkfe span')].map(e => e.textContent), fuell = n => { const e = k.querySelector('.vkg .s' + n + ':not(.an):not(.heute)'); return e ? +getComputedStyle(e, '::before').opacity : null; };
+    k.querySelectorAll('.vkg [data-w]').forEach(e => { const i = e.dataset.t ? p.nr.get(e.dataset.t) : -1, w = e.dataset.w; if (!/^(Mo|Di|Mi|Do|Fr|Sa|So) \d\d\.\d\d\.\|./.test(w)) f.push('ohne Worte ' + e.textContent); if (i >= 0) { const ab = VERLAUFK.kurz(VERLAUFK.vonTag(i)).ab, r = !!e.querySelector('i .r'); if (ab && !r) f.push(w + ': roter Punkt fehlt'); if (r) rot++; if (ab && !/Absage/.test(w)) f.push(w + ': sagt die Absage nicht'); } const g = !!e.querySelector('i .g'); if (g) gelb++; if (g !== /offen geblieben/.test(w)) f.push(w + ': gelber Punkt und Worte passen nicht'); if (e.classList.contains('ungel') && !/nicht gelesen/.test(w)) f.push(w + ': sagt „nicht gelesen“ nicht'); });
+    return { kw, FE, f, rot, gelb, st: [1, 2, 3, 4].map(fuell).filter(x => x != null), dez: k.querySelector('.vkk b').textContent.startsWith('Dezember 2026') }; });
+  P('Links steht die Kalenderwoche', !o.dez || o.kw.join() === '49,50,51,52,53', o.kw.join()); P('Feiertage tragen ihren Namen', !o.dez || ['24. Heiligabend', '25. 1. Weihnachtstag', '26. 2. Weihnachtstag'].every(x => o.FE.includes(x)), o.FE.join(' · '));
+  P('Mehr Änderungen, kräftigere Füllung', o.st.length > 1 && o.st.every((x, i) => !i || x > o.st[i - 1]), o.st.join(' < ')); P(`Jeder Tag sagt in Worten, was seine Punkte zeigen (${o.rot} rot, ${o.gelb} gelb)`, !o.f.length && o.rot > 0 && o.gelb > 0, o.f.slice(0, 4).join(' | '));
+  /* die Blase: Maus oder langes Drücken */
+  const mitte = sel => T.js(s => { const e = document.querySelector(s); if (e.getBoundingClientRect().top < 120 || e.getBoundingClientRect().bottom > innerHeight - 170) e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, sel);
+  const cdp = T.klein ? await T.p.context().newCDPSession(T.p) : null, finger = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x == null ? [] : [{ x, y }] });
+  const tz = await T.js(() => { const p = TAGWAHL.plan().iso; return [p[0], p[Math.min(4, p.length - 1)]]; }), A = `#tafelR .vkg [data-t="${tz[0]}"]`, B = `#tafelR .vkg [data-t="${tz[1]}"]`;
+  await T.js(() => document.querySelector('#vkal').scrollIntoView({ block: 'center' })); await T.p.waitForTimeout(200); let a = await mitte(A);
+  if (T.klein) { await finger('touchStart', ...a); await T.p.waitForTimeout(550); } else { await T.p.mouse.move(...a); await T.p.waitForTimeout(150); }
+  const bs = await T.js(s => { const b = document.querySelector('.vkb'), r = b.getBoundingClientRect(), k = document.getElementById('vkal').getBoundingClientRect(); return { zu: b.hidden, t: b.innerText.replace(/\s+/g, ' '), w: document.querySelector(s).dataset.w.replace('|', ' '), drin: r.left >= k.left && r.right <= k.right + .5 && r.top >= k.top && r.bottom <= k.bottom }; }, A);
+  P(T.klein ? 'Langes Drücken zeigt die Blase mit dem Tag in Worten' : 'Unter der Maus sagt die Blase den Tag in Worten', !bs.zu && bs.t === bs.w && bs.drin, bs.t); await T.bild('blase');
+  /* ziehen: mehrere Tage */
+  let b = await T.js(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, B); a = await T.js(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, A);
+  if (T.klein) { for (let q = 1; q <= 6; q++) await finger('touchMove', a[0] + (b[0] - a[0]) * q / 6, a[1] + (b[1] - a[1]) * q / 6); } else { await T.p.mouse.down(); await T.p.mouse.move(...b, { steps: 8 }); }
+  await T.p.waitForTimeout(150); const zi = await T.js(() => ({ n: document.querySelectorAll('.vkg .im').length, t: document.querySelector('.vkb').innerText.replace(/\s+/g, ' '), zu: document.querySelector('.vkb').hidden })); await T.bild('ziehen');
+  if (T.klein) await finger('touchEnd'); else await T.p.mouse.up(); await T.p.waitForTimeout(250);
+  const zr = await T.js(() => { const z = TAGWAHL.zr(); return z && { S: [...S.zr], k: document.querySelector('.vtn').innerText.replace(/\s+/g, ' ').trim(), satz: document.querySelector('#tafelR h2 + p').innerText, vf: S.vf, soll: z.bau[0], n: z.bau.length, im: document.querySelectorAll('.vkg .im').length }; });
+  P('Ziehen wählt mehrere Tage, ein Band zeigt sie', zi.n >= 2 && !zi.zu && zr && zr.S.join() === tz.join() && zr.im === zi.n, zr ? `${zr.k} | ${zi.t}` : 'kein Zeitraum'); P('Titel und Satz nennen den Zeitraum, die Stadt beginnt mit seiner ersten Änderung', zr && / bis /.test(zr.k) && /^Vom \d+\. bis |^Vom \d+\.\d+\. bis /.test(zr.satz) && zr.vf === zr.soll, zr ? zr.satz : '');
+  const lz = await T.js(() => { const z = TAGWAHL.zr(), l = [S.vf]; for (let q = 0; q < 9999; q++) { const w = TAGWAHL.weiter(); if (w < 0) break; S.vf = w; l.push(w); } const ok = l.length === z.bau.length && l.every((v, i) => v === z.bau[i]), tage = new Set(l.map(i => FAKT[i].tag)).size; S.vf = z.bau[0]; act('tag:' + (TAGL.length - 1)); return { ok, tage, weg: !S.zr }; });
+  P('Die Stadt spielt die Tage nacheinander ab und hält am Ende', lz.ok && lz.tage > 1, lz.tage + ' Tage'); P('Ein Tipp auf einen Tag beendet den Zeitraum', lz.weg);
+  if (!T.klein) { await T.js(() => { document.querySelector('.vkg button.an').focus(); }); await T.p.keyboard.press('Shift+ArrowLeft'); await T.p.keyboard.press('Shift+ArrowLeft'); await T.p.keyboard.press('Enter'); await T.p.waitForTimeout(100); const kz = await T.js(() => { const r = S.zr && [...S.zr], p = TAGWAHL.plan().iso; act('tag:' + (TAGL.length - 1)); return { r, s: [p[p.length - 3], p[p.length - 1]] }; }); P('Tastatur: Umschalt und Pfeile, dann Enter wählt den Zeitraum', kz.r && kz.r.join() === kz.s.join(), JSON.stringify(kz)); }
+  /* Blättern: Hier reicht der Verlauf für die Probe bis in den November zurück */
+  const bl = await T.js(() => { const p = TAGWAHL.plan(); p.nr.delete(p.iso[0]); p.iso[0] = '2026-11-12'; p.nr.set('2026-11-12', 0); act('tag:' + (TAGL.length - 1)); S.ruhig = false; document.getElementById('rahmen').classList.remove('ruhig'); const wo = () => document.querySelector('.vkk b').textContent, a = wo(), g = document.querySelector('.vkg').getBoundingClientRect(), y = g.top + 60;
+    const wisch = dx => { const z = document.querySelector('.vkg'), P0 = x => new Touch({ identifier: 1, target: z, clientX: x, clientY: y }); if (typeof Touch === 'undefined') return; z.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [P0(200)], changedTouches: [P0(200)] })); z.dispatchEvent(new TouchEvent('touchend', { bubbles: true, cancelable: true, touches: [], changedTouches: [P0(200 + dx)] })); };
+    wisch(90); const b = wo(), an = getComputedStyle(document.querySelector('.vkg')).animationName, d = parseFloat(getComputedStyle(document.querySelector('.vkg')).animationDuration); wisch(-90); const c = wo(); wisch(-20); const e = wo(); act('kalm:-1'); const h = wo(); S.ruhig = true; act('kalm:1'); return { a, b, c, e, h, an, d }; });
+  P('Wischen und Pfeile wechseln den Monat, ein kleiner Ruck nicht', bl.a === 'Dezember 2026' && bl.b === 'November 2026' && bl.c === bl.a && bl.e === bl.a && bl.h === bl.b, JSON.stringify(bl)); P('Der Wechsel gleitet 180 bis 240 ms', bl.an === 'vkl' && bl.d >= .18 && bl.d <= .24, `${bl.an} ${bl.d}`);
+  /* wer weggeht und wiederkommt, findet ihn, wie er ihn verlassen hat */
+  const z = await T.js(() => { act('modus:0'); act('modus:1'); const a = !!document.getElementById('vkal'); act('kal'); act('modus:0'); act('modus:1'); const b = !document.getElementById('vkal'); localStorage.removeItem('josan-ps-kal'); return a && b; }); P('Wer weggeht und wiederkommt, findet den Kalender, wie er ihn verlassen hat', z);
   /* die Fassung steht im Blatt des Knopfs ⓘ */
   await T.tu('legende'); P('Die Fassung steht im Blatt des Knopfs ⓘ', await T.js(() => { const e = document.querySelector('#fenster .fassz'); return !!e && e.getClientRects().length > 0 && /^Fassung V2 · \d\d\.\d\d\.\d{4}.*(Stand|Kopie vom) \d\d\.\d\d\.\d{4}, \d\d:\d\d Uhr$/.test(e.textContent); }), await T.js(() => (document.querySelector('#fenster .fassz') || {}).textContent || ''));
 });

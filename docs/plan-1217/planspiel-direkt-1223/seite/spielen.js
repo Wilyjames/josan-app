@@ -40,14 +40,14 @@ const SPIEL = (() => {
     ['Panne melden', 'fahrzeug'], ['Neues TÜV-Datum eintragen', 'fahrzeug'], ['Fahrzeug einem Mitarbeiter zuordnen / entziehen (sofort)', 'fahrzeug'], ['Mitarbeiter einquartieren (Bett, von–bis)', 'bett'], ['Material ausgeben (Empfänger, Baustelle, Menge; persönlich oder abgelegt mit Foto)', 'lager'], ['Fahrt von Hand anlegen / bearbeiten', 'fahrt']]);
   const JEART = { person: 'abwesend', einmal: 'absage', nachweis: 'nachweis', fz: 'fahrzeug', tuev: 'fahrzeug', zusage: 'zusage', einteil: 'person', ln: 'ln' }, JEBED = { unterkunft: 'bett', material: 'lager', fahrt: 'fahrt', plan: 'plan', fahrzeug: 'fahrzeug' };
   const FEST = { zusage: ['zusage', '', 1], absage: ['einmal', '', 0], plan: ['zusage', '', 1], person: ['einteil', '', 1], sakra: ['einteil', '', 1], durch: ['ln', '', 1], ln: ['ln', '', 1], nachweis: ['nachweis', '', 1], bett: ['haengt', 'unterkunft', 1], lager: ['haengt', 'material', 1], fahrt: ['haengt', 'fahrt', 1] };
-  const genau = q => (q.k[0] === 'k' ? HAEUFIG.get(roh(q.x.q[1])) || '' : ''), regel = q => (RAUML.FOLGE[genau(q) || (q.a === 'haengt' ? JEBED[q.b] : JEART[q.a]) || ''] || '');
+  const genau = q => (q.tg ? q.tg.r || '' : q.k[0] === 'k' ? HAEUFIG.get(roh(q.x.q[1])) || '' : ''), regel = q => (RAUML.FOLGE[genau(q) || (q.a === 'haengt' ? JEBED[q.b] : JEART[q.a]) || ''] || '');
   /* ---------- Die Zeilen ---------- */
   let ALLES = null; const NACH = new Map();
   function zeilen() {
     if (ALLES) return ALLES; const e = EMPF.alle(), s = [], g = [];
     for (const x of e) { if (x.art === 0) { const q = SI.l[+x.k.slice(1)], z = SIGNALW.heute[roh(q[0])] || []; const [a, b] = ausApp(...z); s.push({ k: x.k, n: x.n, x, a, b, hilft: 0, warten: q[8] || 0, such: x.n }); } else if (x.art === 2) { const m = handW(x), f = FEST[HAEUFIG.get(roh(x.q[1]))], [a, b, h] = f && m[0] === 'nichts' ? f : m; g.push({ k: x.k, n: x.n, x, a, b, hilft: h, such: x.n }); } }
     for (const [c, n, p, a0, gl, bd] of SIGNALW.regeln) { const [a, b] = ausApp(a0, gl, bd); s.push({ k: 'r' + c, n: klar(n), x: null, p, a, b, hilft: 0, warten: 0, such: n }); }
-    ALLES = { signal: s, geste: g }; s.concat(g).forEach(q => NACH.set(q.k, q)); return ALLES;
+    ALLES = { signal: s, geste: g, tag: TAEGLICH.zeilen(g) }; s.concat(g, ALLES.tag).forEach(q => NACH.set(q.k, q)); return ALLES;
   }
   const nimm = k => (zeilen(), NACH.get(k)), ORDN = Object.keys(ARTW), wer = q => (q.x ? [...new Set(q.x.w.map(y => y[0]))] : [q.p]).filter(Boolean).map(c => PN[c] || EMPF.pname(c)), werT = q => { const l = wer(q); return l.length ? l.slice(0, 3).join(', ') + (l.length > 3 ? ` und ${l.length - 3} weitere` : '') : 'Empfänger nicht genannt'; };
   /* ---------- Was man wählen kann ---------- */
@@ -81,13 +81,13 @@ const SPIEL = (() => {
   function schlecht(q, a, r0) {
     const s = kommt(r0).find(x => x.id === st.sid), leer = { off: r0.off, rest: r0.rest, sch: 0, tage: 0, leute: 0, ohneRe: 0, l: [] }, tagV = x => KERN.tagVon(x.von);
     if (a === 'nichts') return leer; if (!kommt(r0).length) return { grund: 'In dieser Woche steht keine Schicht mehr im Plan.' };
-    if (a === 'einteil') { if (!s.off) return { ...leer, voll: 1 }; const w = r0.o && r0.o.wahl.find(x => x.id === s.id); return { ...leer, sch: 1, tage: 1, leute: koepfe(s.off, s), eint: s.off, ers: w ? WW.planText(r0.o, s.id) : '', l: [[s, s.off, '']] }; }
+    if (a === 'einteil') { if (!s.off) return { ...leer, voll: 1 }; const w = r0.o && r0.o.wahl.find(x => x.id === s.id); return { ...leer, o: r0.o, sch: 1, tage: 1, leute: koepfe(s.off, s), eint: s.off, ers: w ? WW.planText(r0.o, s.id) : '', l: [[s, s.off, '']] }; }
     if (['haengt', 'weg', 'ln'].includes(a)) { const m = s.min - s.off; if (!m) return { ...leer, unbesetzt: 1, l: [[s, 0, '']] }; return a === 'ln' ? { ...leer, sch: 1, tage: 1, leute: teamVon(s.id).length, ohneRe: m, l: [[s, m, '']] } : a === 'weg' ? { ...leer, off: r0.off - s.off, rest: r0.rest - ((r0.T.l || []).filter(x => x.id === s.id).reduce((n, x) => n + x.off - x.mach - x.wartet, 0)), sch: 1, tage: 1, leute: teamVon(s.id).length, wegM: s.min, l: [[s, s.min, '']] } : { ...leer, off: r0.off + m, rest: r0.rest + m, sch: 1, tage: 1, leute: teamVon(s.id).length, l: [[s, m, '']] }; }
     if ((ARTW[a].w === 'f' ? st.f : /p/.test(ARTW[a].w) ? st.p : 0) === '') return { grund: ARTW[a].w === 'f' ? 'Keinem Fahrzeug ist ein Fahrer zugeordnet.' : 'In dieser Schicht ist niemand eingeteilt.' };
     if (a === 'zusage' && !teamVon(st.sid).length) return { ...leer, unbesetzt: 1, l: [[s, 0, '']] };
     const r = WW.lese(frage(a, st.p, st.f, st.sid)); if (!r) return null; if (!r.gelesen) return { grund: r.grund };
     const l = WW.anders(r0, r).filter(x => x.wie === 'offen');
-    return { off: r.off, rest: r.rest, sch: l.length, tage: new Set(l.map(x => tagV(x.s))).size, leute: l.reduce((n, x) => n + koepfe(x.m, x.s), 0), ohneRe: 0, l: l.map(x => [x.s, x.m, WW.planText(r.o, x.s.id)]) };
+    return { o: r.o, off: r.off, rest: r.rest, sch: l.length, tage: new Set(l.map(x => tagV(x.s))).size, leute: l.reduce((n, x) => n + koepfe(x.m, x.s), 0), ohneRe: 0, l: l.map(x => [x.s, x.m, WW.planText(r.o, x.s.id)]) };
   }
   const std = m => stdM(m), dinge = (q, a) => { const w = ARTW[a].w; return w === 'f' ? FZN(+st.f) : w === 'p' || w === 'sp' ? NM(+st.p) : ''; };
   /** Was passiert: ein Satz mit Schichten, Tagen, Stunden und dem, was der Plan auffängt */
@@ -111,7 +111,7 @@ const SPIEL = (() => {
     return `<table class="tab wwtab"><thead><tr><th></th>${sp.map(x => `<th>${x[0]}</th>`).join('')}</tr></thead><tbody>${re.map(([t, k, m]) => `<tr data-sp-zeile="${k}"><td>${t}</td>${sp.map((x, i) => `<td data-min="${x[1][k]}"${i && x[1][k] !== sp[0][1][k] ? ' class="anders"' : ''}>${m ? zell(x[1][k]) : x[1][k]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
   /* Ein Handgriff lässt sich an einer Schicht oder an einem Fahrzeug spielen, auch wenn er dort nichts bewirkt: Dann steht genau das da. */
-  function ding(q) { const w = ARTW[q.a].w; return q.k[0] !== 'k' ? w : (st.was || (w === 'f' ? 'f' : 's')) === 'f' ? 'f' : w === 'f' || !w ? 's' : w; }
+  function ding(q) { const w = ARTW[q.a].w; return q.tg ? q.tg.w || w || 's' : q.k[0] !== 'k' ? w : (st.was || (w === 'f' ? 'f' : 's')) === 'f' ? 'f' : w === 'f' || !w ? 's' : w; }
   const passt = (q, w) => !(w === 'f' ? ARTW[q.a].w !== 'f' && !(q.a === 'haengt' && q.b === 'fahrzeug') : ARTW[q.a].w === 'f');
   function wen(q) {
     if (!q.x) return `<h4>Wer bekommt es</h4>${EMPF.wer1(q.p)}<p class="kleinp">Dieser Fall steht in den Regeln des Zwillings. Er ist heute noch kein eigenes Signal: Er erscheint in der Liste dieses Profils und klingelt nicht.</p>`;
@@ -123,18 +123,20 @@ const SPIEL = (() => {
     const r0 = WW.ohne(), art = q.k[0] === 'k' ? 'geste' : 'signal', w = ding(q);
     const kopf = `<div class="split spk"><h3 id="spName" tabindex="-1">${q.n}</h3><button class="mini" data-do="spZu">${ico('back')}${art === 'geste' ? 'Anderer Handgriff' : 'Anderes Signal'}</button></div><p class="spw">${ico('users')}<span>Bekommen: ${werT(q)}</span></p>`;
     if (!r0) return kopf + warteT('Die Woche wird gerechnet …'); if (!r0.gelesen) return kopf + `<p>${r0.grund}</p>` + wen(q);
-    vorwahl({ ...q, w }, r0); const was = art === 'geste' ? `<div class="chips spwas"><button class="${w !== 'f' ? 'an' : ''}" data-do="spWas:s" aria-pressed="${w !== 'f'}">An einer Schicht</button><button class="${w === 'f' ? 'an' : ''}" data-do="spWas:f" aria-pressed="${w === 'f'}">An einem Fahrzeug</button></div>` : '';
+    vorwahl({ ...q, w }, r0); const was = art === 'geste' && !q.tg ? `<div class="chips spwas"><button class="${w !== 'f' ? 'an' : ''}" data-do="spWas:s" aria-pressed="${w !== 'f'}">An einer Schicht</button><button class="${w === 'f' ? 'an' : ''}" data-do="spWas:f" aria-pressed="${w === 'f'}">An einem Fahrzeug</button></div>` : '';
     let a = q.a, mitte; const falsch = art === 'geste' && a !== 'nichts' && !passt(q, w); if (falsch) a = 'nichts'; if (w === 'f' && q.a === 'haengt' && !falsch) a = 'fz';
     const z = schlecht(q, a, r0);
     if (!z) mitte = warteT('Die Woche wird mit diesem Fall gerechnet …'); else if (z.grund) mitte = `<p>${z.grund}</p>`;
     else {
       const vor = art === 'geste' && a !== 'nichts' ? (q.hilft ? 'Bleibt er liegen: ' : 'Machst du ihn: ') : '';
-      mitte = `<p class="sps" data-sp-art="${a}" role="status">${falsch ? `Dieser Handgriff ändert ${w === 'f' ? 'an einem Fahrzeug' : 'an einer Schicht'} nichts. ${w === 'f' ? 'Er wirkt an einer Schicht.' : 'Er wirkt an einem Fahrzeug.'}` : (vor ? `<b>${vor}</b>` : '') + satz(q, a, z, r0)}</p>` + (a === 'nichts' ? '' : tabelle(q, a, z, r0))
+      mitte = `<p class="sps" data-sp-art="${a}" role="status">${falsch ? `Dieser Handgriff ändert ${w === 'f' ? 'an einem Fahrzeug' : 'an einer Schicht'} nichts. ${w === 'f' ? 'Er wirkt an einer Schicht.' : 'Er wirkt an einem Fahrzeug.'}` : (vor ? `<b>${vor}</b>` : '') + (q.tg && q.tg.s ? q.tg.s : satz(q, a, z, r0))}</p>` + (a === 'nichts' ? '' : tabelle(q, a, z, r0))
         + (z.l.length > 1 || (z.l[0] && z.l[0][2]) ? z.l.slice(0, 5).map(([s, m, e]) => `<p class="kleinp"><b>${rein(schichtT(s))}</b>: ${std(m)}. ${e ? 'Ersatz: ' + rein(e) : 'Kein Ersatz gefunden.'}</p>`).join('') + (z.l.length > 5 ? `<p class="kleinp">und ${z.l.length - 5} weitere</p>` : '') : '')
-        + (['person', 'fz', 'tuev', 'schein', 'nachweis', 'einmal', 'zusage'].includes(a) && z.sch && RECHTP.sim() ? `<div class="paar eng">${kn('spDazu:' + a, 'Als Annahme dazunehmen', 'plus', 'neben')}</div>` : '');
+        + (['person', 'fz', 'tuev', 'schein', 'nachweis', 'einmal', 'zusage'].includes(a) && z.sch && RECHTP.sim() ? `<div class="paar eng">${kn('spDazu:' + a, 'Als Annahme dazunehmen', 'plus', 'neben')}</div>` : '')
+        + (falsch ? '' : TAEGLICH.folgen(q, a, z, /s/.test(w) ? kommt(r0).find(x => x.id === st.sid) : null, st.p, /s/.test(w) ? teamVon(st.sid) : [], kommt(r0)));
     }
-    const rg = falsch || a === 'nichts' ? '' : regel(q);
-    return kopf + was + felder(w, r0) + mitte + (rg ? `<p class="spr" data-sp-regel><b>Regel der App:</b> ${rein(rg)}</p>` : '') + dran(q) + `<div class="spwer">${wen(q)}</div><p class="kleinp">${art !== 'geste' ? '' : genau(q) ? 'Welche Regel für diesen Handgriff gilt, ist in der App nachgesehen. ' : 'Was der Handgriff bewirkt, ist aus seinem Namen hergeleitet. Die App nennt es nicht. '}Gerechnet ab jetzt bis Sonntag, gegen den Plan von heute. Es wird nichts gesendet und nichts geschrieben.</p>`;
+    const rg = falsch || (a === 'nichts' && !q.tg) ? '' : regel(q);
+    const s0 = /s/.test(w) && !falsch ? kommt(r0).find(x => x.id === st.sid) : null, selbst = !s0 ? '' : q.tg && q.tg.mehr ? SELBST.feld(q, s0, st.p) + SELBST.tage(q, s0, st.p, kommt(r0)) : a === 'einteil' && s0.off ? SELBST.feld(q, s0, null) : a === 'einmal' && st.p !== '' ? SELBST.feld(q, s0, st.p) : '';
+    return kopf + was + felder(w, r0) + selbst + mitte + (rg ? `<p class="spr" data-sp-regel><b>Regel der App:</b> ${rein(rg)}</p>` : '') + dran(q) + `<div class="spwer">${wen(q)}</div><p class="kleinp">${art !== 'geste' ? '' : genau(q) ? 'Welche Regel für diesen Handgriff gilt, ist in der App nachgesehen. ' : 'Was der Handgriff bewirkt, ist aus seinem Namen hergeleitet. Die App nennt es nicht. '}Gerechnet ab jetzt bis Sonntag, gegen den Plan von heute. Es wird nichts gesendet und nichts geschrieben.</p>`;
   }
   /* ---------- Die Liste ---------- */
   const zeile = q => `<button class="emz" data-do="spWahl:${q.k}"><span><strong>${q.n}</strong><small>${werT(q)}${q.warten ? ' · ' + zahl(q.warten, 'wartet', 'warten') + ' jetzt' : ''}</small></span>${ico('next')}</button>`;
@@ -143,7 +145,7 @@ const SPIEL = (() => {
     if (!A.length) return `<p>${art === 'geste' ? 'Die Handgriffe' : 'Die Signale'} sind nicht gelesen.</p>`; if (!l.length) return '<p class="leersuche"><b>Nichts gefunden.</b> Versuche nur einen Teil des Wortes oder den Namen eines Profils.</p>';
     let rest = st.auf; const gr = ORDN.map(a => [ARTW[a].n, l.filter(q => q.a === a)]).filter(x => x[1].length), zus = new Map(); gr.forEach(([n, x]) => zus.set(n, [...(zus.get(n) || []), ...x]));
     const h = [...zus].map(([n, x]) => { x.sort((a, b) => (b.warten || 0) - (a.warten || 0)); const je = Math.min(rest, w.length ? x.length : Math.max(st.auf > 40 ? st.auf : 6, 0)), t = x.slice(0, je); rest -= t.length; return t.length ? `<h4 class="spg">${n} <small>${x.length}</small></h4>${t.map(zeile).join('')}` : ''; }).join('');
-    const gez = (h.match(/class="emz"/g) || []).length; return `<p class="kleinp">${zahl(l.length, art === 'geste' ? 'Handgriff' : 'Signal', art === 'geste' ? 'Handgriffe' : 'Signale')}${w.length ? ' gefunden' : ''}</p>${h}${l.length > gez ? `<button class="mini emm" data-do="spMehr">Mehr zeigen, noch ${(l.length - gez).toLocaleString('de-DE')}</button>` : ''}`;
+    const gez = (h.match(/class="emz"/g) || []).length; const tag = art === 'geste' ? ALLES.tag.filter(q => w.every(x => um(q.such).includes(x))) : []; return `${TAEGLICH.gruppe(tag)}<p class="kleinp">${zahl(l.length, art === 'geste' ? 'Handgriff' : 'Signal', art === 'geste' ? 'Handgriffe' : 'Signale')}${w.length ? ' gefunden' : ''}</p>${h}${l.length > gez ? `<button class="mini emm" data-do="spMehr">Mehr zeigen, noch ${(l.length - gez).toLocaleString('de-DE')}</button>` : ''}`;
   }
   function form(art) {
     if (st.k) { const q = nimm(st.k); if (q && (st.k[0] === 'k') === (art === 'geste')) return `<div class="spiel" data-spiel="${rein(q.k)}">${ergebnis(q)}</div>`; st.k = ''; }

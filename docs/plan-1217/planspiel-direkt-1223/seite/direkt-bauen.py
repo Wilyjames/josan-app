@@ -6,6 +6,7 @@
 #   (2) Uhr, Tag und Woche kommen aus der Lesung (ZUSATZ.kern), nicht aus dem Programm,
 #   (3) Sätze, die „Kopie“ und „nicht verbunden“ sagen, sagen den Stand der Lesung.
 import sys, os, re, hashlib
+from name import setzen   # der Name auf dem Bildschirm steht an EINEM Ort: name.py
 if len(sys.argv) != 2: sys.exit('Aufruf: python3 direkt-bauen.py <ordner-oeffentlich>')
 HIER, ZIEL, PFAD = os.path.dirname(os.path.abspath(__file__)) + '/', sys.argv[1].rstrip('/') + '/', '/planspiel-fassung/'
 lies = lambda f: open(f, encoding='utf-8').read()
@@ -22,7 +23,7 @@ def tausch(alt, neu, was):
 tausch("const CODE='", "const BUEHNE=(()=>{try{return window.parent!==window&&window.parent.PSBUEHNE||null}catch(e){return null}})();if(!BUEHNE){location.replace('" + PFAD + "direkt.html');return}addEventListener('unhandledrejection',e=>BUEHNE.kaputt(window,e.reason));addEventListener('error',e=>BUEHNE.kaputt(window,e.message));const CODE='", 'Anfang')
 i, j = prog.index('let PAKET=null;try{'), prog.index('let DATEN,REST,ZUSATZ;try{')
 prog = prog[:i] + prog[j:]
-tausch('holen(PAKET[i])', "(t=>t.trim()[0]==='{'?JSON.parse(t):holen(t.trim()))(BUEHNE.block(window,i))", 'Daten lesen')
+tausch('holen(PAKET[i])', "(t=>t.trim()[0]==='{'?JSON.parse(wortS(t)):holen(t.trim()))(BUEHNE.block(window,i))", 'Daten lesen')
 # (2) Uhr, Tag, Woche aus der Lesung
 m = re.search(r"const UM='\d\d:\d\d'(?:,DATUM='[\d.]*',KWH=\d+)?;", prog)   # die Seite trägt Uhr, Tag und Woche selbst aus der Lesung ein
 if not m: sys.exit('ABBRUCH: Die Uhr (UM) ist nicht gefunden')
@@ -60,18 +61,20 @@ WORTE = [
 KOMM = re.compile(r'/\*.*?\*/|(?<!:)//[^\n\'"`]*$', re.S | re.M)
 fehlt = [a for a, _ in WEICH if not re.search(a, prog)]
 for a, n in WEICH: prog = re.sub(a, lambda m, n=n: n, prog)
-for a, n in WORTE: prog = re.sub(a, n, prog)
+for a, n in WORTE: prog = re.sub(setzen(a), setzen(n), prog)
+prog = setzen(prog)
 rest = KOMM.sub('', prog)
 offen = [rest[max(0, m.start() - 40):m.end() + 30].replace('\n', ' ') for m in re.finditer(r"icht verbunden|\bKopie\b|\bEntwurfs?\b|\b2026\b|\bKW 5[0-9]\b|\b121\b", rest)]
-kern = lies(HIER + 'direkt-kern.js'); buehne = kern + lies(HIER + 'buehne-direkt.js')
+kern = lies(HIER + 'direkt-kern.js'); buehne = setzen(kern + lies(HIER + 'buehne-direkt.js'))
 nProg, nBuehne = f'direkt-{k8(prog)}.js', f'buehne-{k8(buehne)}.js'
 for alt in os.listdir(ZIEL):
     if re.fullmatch(r'(direkt|buehne)-[0-9a-f]{8}\.js|direkt\.html|stadt\.html|direkt-[0-9a-f]{8}\.css', alt): os.remove(ZIEL + alt)
 stadt = seite.replace(PFAD + ps[0], PFAD + nProg)
-css = 'html,body{margin:0;height:100%;background:#07121d;color:#b4c8d8;font:15px/1.5 Inter,system-ui,sans-serif}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1}iframe.kommt{visibility:hidden;z-index:0;pointer-events:none}iframe.geht{z-index:2;pointer-events:none;opacity:0;transition:opacity .22s ease-out}#buehneText{position:fixed;inset:0;display:grid;place-items:center;padding:2rem;text-align:center}#buehneText[hidden]{display:none}@media(prefers-reduced-motion:reduce){iframe.geht{transition:none}}'
+css = 'html,body{margin:0;height:100%;background:#07121d;color:#b4c8d8;font:15px/1.5 Inter,system-ui,sans-serif}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1}iframe.kommt{visibility:hidden;z-index:0;pointer-events:none}iframe.geht{z-index:2;pointer-events:none;opacity:0;transition:opacity .22s ease-out}#buehneText{position:fixed;inset:0;display:grid;place-items:center;padding:2rem;text-align:center}#buehneText{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:14px;color:#a9bccb}#buehneText::before{content:"JOSAN";color:#ffcf80;font-size:20px;font-weight:600;letter-spacing:.2em;text-indent:.2em}#buehneText.baut::after{content:"";width:180px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#61ebc5,transparent) 0 0/90px 2px no-repeat #ffffff14;animation:baut 1.4s ease-in-out infinite}@keyframes baut{from{background-position:-90px 0}to{background-position:270px 0}}@media(prefers-reduced-motion:reduce){#buehneText.baut::after{animation:none;background-position:45px 0}}#buehneText[hidden]{display:none}@media(prefers-reduced-motion:reduce){iframe.geht{transition:none}}'
 nCss = f'direkt-{k8(css)}.css'
 huelle = ('<!DOCTYPE html>\n<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>JOSAN Planspiel</title>'
-  f'<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{PFAD}{nCss}"></head><body><div id="buehneText" role="status">Die Stadt wird aufgebaut …</div><script src="{PFAD}{nBuehne}"></script></body></html>\n')
+  f'<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{PFAD}{nCss}"></head><body><div id="buehneText" class="baut" role="status">Die Stadt wird aufgebaut …</div><script src="{PFAD}{nBuehne}"></script></body></html>\n')
+huelle = setzen(huelle)
 for f, t in ((nProg, prog), (nBuehne, buehne), (nCss, css), ('stadt.html', stadt), ('direkt.html', huelle)): open(ZIEL + f, 'w', encoding='utf-8').write(t)
 print('direkt:', ', '.join(f'{f} {os.path.getsize(ZIEL + f) // 1024} KB' for f in (nProg, nBuehne, nCss, 'stadt.html', 'direkt.html')))
 if fehlt: print('Hinweis, nicht mehr gefunden (Quelle geändert?):', *fehlt, sep='\n  ')

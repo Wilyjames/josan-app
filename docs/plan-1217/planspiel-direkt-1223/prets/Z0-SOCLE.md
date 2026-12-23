@@ -163,9 +163,31 @@ PRÊT · socle 1 et 2 · c4/zwilling-neu-socle-1223 @ 4c7e87b72e8 · base c8df5b
 |---|---|---|
 | QM | 22 | 1 (« Liste schließen », un bouton de fermeture) |
 | Abläufe | 31 sur 161 vues | 2 sur 210 vues |
-| Controlling | 17 sur 100 | 8 sur 100 (7 : la liste « Baustelle » du Kostenmodell, il manque une ancre, chez A6 ; 1 : un second Beleg) |
+| Controlling | 17 sur 100 | 1 sur 104 (un second Beleg), avec les trois ancres d’A6, version commune |
 
 Mesuré avec l'outil de RECETTE, complété d'un clic par bouton « Direkt zu », monde inventé, clés du banc (`nach_planspiel_1223` allumée : d'où 31 et non 48, 17 et non 40). Compté sur le code final. Reste dans Abläufe : « Zielgespräch planen » (une ligne par personne) et un bouton de fermeture.
 3. **Début des cas calculés** : la carte lit `lage.seit` (et bis, wen, warum, folge, quelle) de C2-INFO-FAELLE ; écrit dans leur fiche. Visible seulement quand `c2/stufe4-1223` sera réunie : pas vu ensemble à l'écran.
 
 Tests : 7 874 joués, 18 rouges, les mêmes que sur la tête 4b0ff78be59 sans mon travail (épingles sur App.jsx, PilotPult, ProjektierungBereich, buildGeld …). Vu : 1440 et 360, clair ; Controlling 360 en sombre. Pas vu : Safari, vrai téléphone.
+
+## Socle 21 · `c4/zwilling-neu-socle-1223` @ 29e9e8e05e4 (contient la tête 1592b2542ac)
+
+1. **Josan, 29 → 24 → 29 (ABNAHME-2)** : chaque question repartait de la liste sans les cas calculés. Le dernier résultat de la session reste jusqu'au nouveau ; si une lecture tombe, il reste aussi. Un nombre partiel se dit « Noch nicht alles gelesen. Bisher … ». Rejoué avec `zahl-frueh.mjs` : Einsatzleiter 29 sans bouger, 100 s ; Lohn « Bisher … 1 », puis 11.
+2. **Mein digitaler Zwilling à 768** : saut 0,28 → 0,06 (chefin), 0,09 → 0,06 (Einsatzleiter). La place des cinq cartes est tenue pendant la lecture. Le 0,06 qui reste vient de l'en-tête de l'app au changement d'écran.
+3. **Direkt zu, Controlling** : les trois lignes d'A6. Elles ont besoin de ses ancres, déjà dans `c4/app-gesamt-1223`.
+4. **`c2/stufe4-1223` : pas réunie.** Six fichiers en conflit dans le moteur des cas (kern-seite.test, faelle/buero, faelle/nachlauf, teile/faelle, faelle_a, faelle_werkzeug), avec de vraies différences de calcul. À réunir par C2-INFO-FAELLE. La carte garde ses réponses d'aujourd'hui en attendant.
+
+Tests : dossiers touchés, 375 verts ; série entière pas rejouée.
+
+## Socle 22 · `c4/zwilling-neu-socle-1223` @ b814d35e9b1 (contient `c4/app-gesamt-1223` avec le socle 20 et A6)
+
+1. **« Pflichten vor dem Einsatz » 56 ou 97 (ABNAHME-3)** : la carte comptait 41 préavis en plus des 56 choses qu'ils annoncent. Maintenant 56 sur la carte et au thème, chez Direction, Administrator et QM (vu). Le total des points ouverts ne change pas.
+2. **Direkt zu, les autres modules** (clé `ui:direkt_zu_1223`, éteinte), au-delà de deux clics, clé éteinte → allumée :
+
+| Disposition | Kraftstoff | Material | Leistungsnachweise |
+|---|---|---|---|
+| 44 → 3 | 22 → 8 | 15 → 3 | 20 → 11 |
+
+Ce qui reste : surtout des choix sur une ligne précise (une Baustelle, un LN, un Fahrzeug) et les filtres de Kraftstoff. **Fuhrpark reste à 31, Personal à 2** : essayé pour Fuhrpark, aucun gain, retiré. Là, il faut changer l'écran lui-même (le détail et le choix du Fahrer sont sur chaque ligne).
+
+Tests : dossiers touchés, série entière pas rejouée. Boutons essayés un par un à 360, sauf les deux de l'archive LN, seulement à 1440.

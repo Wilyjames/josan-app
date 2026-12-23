@@ -182,6 +182,59 @@ Même branche @ 48f0c874c89, même clé `ressourcen:info_1223`, éteinte.
 
 Vu à l'écran à 1440 et 390 : les deux premiers, avec un protocole inventé posé dans la base du banc. La carte Werkstatt : par test seulement.
 
-**Führerschein absent : rien changé, question au Chef.** COORD2 (14:46) écrit « pas saisi = rappel fort, ne bloque pas ». Le code porte l'ordre inverse du Chef : « pas de Zuordnung sans permis valable », 07.08., confirmé le 26.08. Aucun autre papier du conducteur trouvé qui bloque dans Fuhrpark ou Fahrgemeinschaft.
+**Führerschein absent : tranché, voir lot 7. Ce qui suit est l'ancienne question.** COORD2 (14:46) écrit « pas saisi = rappel fort, ne bloque pas ». Le code porte l'ordre inverse du Chef : « pas de Zuordnung sans permis valable », 07.08., confirmé le 26.08. Aucun autre papier du conducteur trouvé qui bloque dans Fuhrpark ou Fahrgemeinschaft.
 
 **Reste :** la raison du besoin de lit est dite en mots courts (« Adresse fehlt »), pas en phrase ; les sous-pages chez Teamleiter, Einsatzleiter et Geschäftsführung.
+
+## Lot 7 · stock libre, Führerschein, voiture bloquée
+Même branche @ daf0bf16a5c. **Sans clé** : ce sont des erreurs, et l'ordre de COORD4 pour le Führerschein.
+
+**1 · Mindestbestand : le stock libre (« frei »), plus le total.** Libre = au dépôt, sans ce qui est sorti ni ce qui est défekt.
+
+| Endroit | Avant | Maintenant |
+|---|---|---|
+| Tableau, Nachbestell-Radar, Zwilling, cloche (écran et serveur), Bestellvorschlag, livre du Material, Assistent | libre | inchangé, déjà juste |
+| Material-Postfach | total | libre : « 4 Stück von mindestens 6 (8 draußen) » |
+| Chiffre de l'onglet « Lager & Bestand » | libre ; total si les mouvements manquaient | libre ; « nicht gelesen » si les mouvements manquent. Aucun écran n'est dans ce cas aujourd'hui |
+| Planspiel, intérieur du dépôt et liste des constats | total | libre |
+| Planspiel, `modell1222/domaenen/material.js` | total | **pas touché** : C2 l'a corrigé dans `c2/stufe4-1223`, pas encore dans la suite @ bbc89628a69 |
+
+`repository.js:146`, cité par C2, était juste : ses quatre appels lui donnent déjà le libre. La PSA garde son total : une remise le diminue.
+Monde inventé : 5 articles avec un Mindestbestand ; **3 sont dessous au lieu de 2, donc 1 article change**. Banc `a4-mindest-frei-1223` : 3 rouges sur 4 avec l'ancien code, 4 verts maintenant.
+
+**2 · Führerschein pas enregistré : le refus reste.**
+
+| Avant | Maintenant |
+|---|---|
+| « Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen. » | « In der Akte ist keiner eingetragen. Fuhrpark oder Geschäftsführung können ihn im Fuhrpark unter „Führerscheine“ eintragen, danach geht es weiter. » |
+| Fahrgemeinschaft : « … hinterlegen (Wortlaut 170). » | la même phrase, sans le numéro interne |
+| message qui disparaît, aucun bouton | la phrase reste sous le choix du conducteur, avec « Führerschein eintragen: Name » : numéro, Klasse, date, Speichern |
+
+Le bouton n'apparaît qu'avec le droit « Führerscheine pflegen ». Essayé à l'écran dans « Auto ↔ Mitarbeiter » : enregistré, le refus disparaît, rien ne déborde à 390. Dans le protocole de remise : par test seulement. Dans la Fahrgemeinschaft : la phrase, pas le bouton (fichier épinglé).
+
+**3 · Fahrgemeinschaft : « Alle … passen » alors que la voiture du jour n'a plus de TÜV.** Le Zwilling ne regardait que le plan. Il dit maintenant « Fahrzeug gesperrt » et la raison. Si le Fuhrpark n'est pas lu, il dit que le TÜV n'est pas vérifié. Vu chez Einsatzleiter et Geschäftsführung : 3 trajets, le premier aujourd'hui.
+
+**Sous-pages chez trois profils** (Fahrgemeinschaft, Unterkunft, Material, Kraftstoff et le menu) : aucun « undefined », aucune page vide.
+- Teamleiter : l'entrée « Controlling » s'ouvre, mais le serveur lui refuse `lohnkosten_je_baustelle` (403). Domaine Finanzen, pas touché.
+- Geschäftsführung : quatre lectures en échec sur mon banc (`admin-accounts`, `ln-mail`, `papierkorb`, `josan_rueckmeldung_lesen`). Pas cherché si c'est le banc ou l'app.
+
+**Reste :** les fonctions à 3 clics (faites, voir lot 8), la raison du besoin de lit, les profils Verwaltung, Lohn, QM et Projektmanager.
+
+## Lot 8 · deux clics au plus
+Branche courte `c4/a4-direkt-zu-1223` @ 08230a2c844, posée sur `c4/zwilling-neu-socle-1223` @ 7eff5570717 : la rangée « Direkt zu » de Z0, avec mes trois modules. Même clé, `ui:direkt_zu_1223`, éteinte. Trois fichiers changés.
+
+Compté avec l'outil de RECETTE, plus un clic par bouton « Direkt zu » :
+
+| Module | Fonctions à plus de 2 clics, avant | Avec la clé | Ce qui reste |
+|---|---|---|---|
+| Kraftstoff | 22 | 0 | – |
+| Material | 15 | 4 | le bouton qui replie une Baustelle, une fois par Baustelle |
+| Fuhrpark | 31 | 31 | 25 lignes des panneaux du Zwilling (résumés d'autres modules, faits du jour) ; 6 choix dans la liste des conducteurs |
+
+**Fuhrpark : le nombre ne bouge pas.** Chaque onglet était déjà à deux clics. Le défaut était la distance : « Aktueller Fahrer » est 3 175 px plus bas que l'écran d'arrivée. « Fahrer wechseln », « Wer noch ein Fahrzeug braucht » et « Übergabe unterschreiben » y mènent directement.
+
+- Les 17 boutons : 15 cliqués un par un au dernier état du code de saut, chacun arrive au bon endroit, en 0,1 à 1,2 seconde. Les 2 derniers ajoutés (« Fahrten und Kosten je Fahrzeug », « Wochenrückblick und Export ») : vus par le compteur seulement.
+- Un défaut du saut corrigé : dans le Fuhrpark, une boîte qui débordait un peu arrêtait le défilement, et la page restait en haut. Vaut aussi pour les modules de Z0 ; leurs boutons n'ont pas été recliqués un par un.
+- Rien ne déborde à 1440 et 390. Images `a4/direkt-zu-1440.jpg` et `a4/direkt-zu-390.jpg`.
+- À 1440 la bande fait 153 px de haut, trois rangées de boutons. Pour les fenêtres CSS, si c'est trop.
+- La bulle « Neue Benachrichtigung » couvre un bouton de la bande tant qu'elle est là. Pour A5.

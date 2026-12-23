@@ -16,7 +16,7 @@ Branche `c2/baustelle-ganz-1223`, base `reprise/c2-h96h-1223` (c0a636e28fb). Don
 | 10 | Wochenplan | Le bandeau Wirkung couvre les champs sans rien dire | Le bandeau tient en une ligne | 46689315848 | PRÊT, prouvé à l'écran |
 | 11 | RE setzen | La Baustelle n'est pas nommée | Nommée | fea36cce364 | PRÊT |
 | 12 | Erlös | Dates 2026-12-21 | TT.MM.JJJJ | fea36cce364 | PRÊT |
-| 13 | Plan / Vorschau | 8 Std. ici, 7,5 Std. là | | | À FAIRE |
+| 13 | Plan / Vorschau | 8 Std. ici, 7,5 Std. là | « 8 Std. laut Plan mit Pause » : on lit d'où vient l'écart | d4eb410932b | PRÊT |
 | 14 | Unterkunft | « Tage in Folge am Steuer » pour des passagers | Rien changé : les passagers connus sont déjà distingués | — | VU, RIEN À FAIRE |
 | 15 | LV | « von der Kunde Vier » | Déjà corrigé par P1 (`firmaMit`) | — | VU, RIEN À FAIRE |
 | 16 | Rechnung | Refus R9 avec un code technique « 21.12-27.12.26\|4 » | Nom de la Baustelle, semaine, Kasten | fea36cce364 | PRÊT |
@@ -38,6 +38,17 @@ Branche `c2/baustelle-ganz-1223`, base `reprise/c2-h96h-1223` (c0a636e28fb). Don
 | 32 | Cloche · Nachtrag | Elle ouvre la liste, pas le Projekt ; un nouvel envoi reste muet | Elle ouvre son Projekt ; « 3. Einreichung » sonne | 9b8003b12b5 | PRÊT, prouvé à l'écran |
 | 33 | Nachtrag sans Position, genehmigt | Le Budget du LV ne bouge pas (18.700 €, Auftragswert 18.984 €) | Les deux disent 18.984 € | 9b8003b12b5 | PRÊT, prouvé à l'écran |
 | 34 | Wochenplan · Wirkung | Mon bandeau court (n° 10) pouvait dire « Keine Folgen … LV » sans avoir lu les projets ; au téléphone, la phrase était cachée | Il ne parle que si les projets sont lus ; phrase visible | 657de2213c8 | PRÊT, bancs verts |
+| 35 | **GF-Cockpit, Erlös je Schicht, Wochenplan, Dossier** | Une Rechnung payée au LN-Management y restait « offen » | Tous lisent le paiement de la même façon | dd30eb55a69 | PRÊT, prouvé à l'écran (Wochenplan = Finanzen = 1.900,00 €) |
+| 36 | Wochenplan · Geld | Une Gutschrift ne diminuait pas l'argent de la semaine | Elle le diminue, comme dans Finanzen | dd30eb55a69 | PRÊT, prouvé à l'écran |
+| 37 | Finanzen | Une Gutschrift était proposée comme Rechnung à encaisser | Plus proposée | dd30eb55a69 | PRÊT |
+| 38 | LV · Storno après paiement | Le LV disait encore « bezahlt » | « Rechnung … ist storniert », RE fehlt ; la nouvelle Rechnung est nommée ; une fois inscrite, « Rechnungen offen » puis « bezahlt » | dd30eb55a69 | PRÊT, prouvé à l'écran jusqu'à la nouvelle Rechnung |
+| 39 | Baustellen-Postfach | « 0,00 € » pour une Rechnung ouverte | Montant netto | dd30eb55a69 | PRÊT |
+| 40 | **Verwaltung · Lage** | Une Schicht avec trois preuves manquantes comptait trois fois : « 405 Std. » à la Lage, « 135 Std. » dans la bande | Une Schicht compte une fois, comme sur les tuiles (clé `hotfix:stunden_einmal_1215`, déjà « an ») : 105 en retard + 30 dans les temps = 135 | 4958fb74b81 | PRÊT, prouvé à l'écran |
+| 41 | Personal · Dokumente | « Falk … öffnen », « Erneuerung prüfen » et les lignes ouvrent l'Unterlagenkasten 3.000 pixels plus bas, sans rien montrer | Les six portes amènent le dossier sous les yeux, focus dedans | 4958fb74b81 | PRÊT, prouvé à l'écran |
+| 42 | **Nachweis renouvelé et contrôlé** | L'aperçu disait toujours « Die Erneuerung ist nicht dokumentiert » et proposait de chercher un remplaçant pour 10 Schichten | Un document contrôlé ferme le cas, comme à la porte du plan ; pas encore contrôlé : « Eine Erneuerung liegt vor — sie ist noch nicht geprüft » (phrase écrite, jamais affichée) | 4958fb74b81 | PRÊT, prouvé à l'écran |
+| 43 | Dossier du personnel pas lu | Lecture tombée : « 24 Mitarbeiter nicht planbar », partagé avec tous | Source laissée de côté, « nicht gemessen » | 4958fb74b81 | PRÊT, bancs verts |
+| 44 | **Zwilling · fait partagé** | Un cas réglé restait en tête de la Lage tant qu'un autre compte, parti depuis des heures, l'avait signalé | **Migration 20261223146000** : un témoin muet depuis 45 min ne retient plus un cas qu'un autre témoin a vu réglé ; s'il revient et le voit encore, il le rouvre | 4958fb74b81 | PRÊT À POSER, prouvé à l'écran et au banc |
+| 45 | Personal · Kosten | « 0 € vorhergesagt » alors que chaque ligne dit « keine Prognose » | « Prognose noch nicht möglich », mêmes mots que pour les véhicules | 4958fb74b81 | PRÊT, banc vert |
 
 ## Vus, non corrigés
 - **Droits** : une personne krank garde son lit « utile ». Le profil Unterkunft ne lit pas les absences ; il faudrait lui donner « abwesend » sans le motif. Pas fait seul.
@@ -49,7 +60,7 @@ Branche `c2/baustelle-ganz-1223`, base `reprise/c2-h96h-1223` (c0a636e28fb). Don
 - Confirmation de la Krankmeldung sans lien vers les Schichten touchées.
 
 ## Rouges de la base, pas à nous
-keine-quelle-1221 (4), w4-rechte-listen-gleich-katalog, motor-id-1217, c3-dossier-audit-3-1219 ③, dossier-warum-1219, ma-optionen-1219, d1-premium-1213.
+keine-quelle-1221 (4), w4-rechte-listen-gleich-katalog, motor-id-1217, c3-dossier-audit-3-1219 ③, dossier-warum-1219, ma-optionen-1219, d1-premium-1213, k713-1215 ⑥, ueberwachung-r8 (registre), c2-nach-vollstaendig (14 lignes manquaient déjà à NACH ; ajouter aussi `20261223146000_zwilling_stiller_zeuge_1223.sql` à la pose).
 
 ## Décisions prises
 - Un jour sans LN reste sans RE, la Rechnung est quand même attribuée. La règle R9 du serveur ne change pas.
@@ -57,6 +68,8 @@ keine-quelle-1221 (4), w4-rechte-listen-gleich-katalog, motor-id-1217, c3-dossie
 - « Krank von » reste vide : prérempli à aujourd'hui, un jour travaillé pouvait être marqué absent.
 - Une Rechnung sans Leistungszeitraum couvre tous les jours du Kasten, comme au geste « zuordnen ». Une Rechnung absente du Rechnungsausgang ne pose aucun RE seule.
 - Fusion avec `c4/app-entiere-tete-1223` essayée : un seul conflit, la ligne `heuteQuellen` d'App.jsx. Garder la leur et y ajouter `abs`.
+- Témoin muet : 45 minutes, car un navigateur ouvert se redit toutes les 30. `zwilling_fakten_melden` (SRV2) n'est pas touchée : deux déclencheurs et deux petites tables.
+- Fusion avec la tête du compte 4, en plus : `lib/vorschauAblauf.js`, bloc « ③ LES TITRES » : garder leur boucle A3 et y passer `gedeckt` en dernier argument de `scheineJeStueck`.
 - L'Erlös se compte en netto. Si la colonne « offen » du registre est déjà en netto, elle est reprise telle quelle.
 - Un paiement saisi au LN-Management vaut pour tous les écrans d'argent ; l'import Excel, lui, compare et remplace toujours le registre brut.
 
@@ -64,4 +77,43 @@ keine-quelle-1221 (4), w4-rechte-listen-gleich-katalog, motor-id-1217, c3-dossie
 Demande et LV, Nachtrag jusqu'à genehmigt, Bedarf, Wochenplan, équipe, Fahrt, lit (deux personnes logées, prévenues, visible au téléphone), matériel, envoi et confirmation, Schicht au téléphone, LN accepté / refusé / repris, Rechnung / stornée / corrigée / payée, LV, rentabilité, archivage.
 
 ## Reste à jouer
-Verwaltung ; défaut 13 (8 Std. contre 7,5) ; une Rechnung qui couvre plusieurs Baustellen.
+Rien de prévu sur la chaîne d'une Baustelle ; la Verwaltung est jouée (AU, preuve renouvelée, contrôle).
+
+## Bandeau « Löschung unterbrochen – prüfen » (23.12., lot seul, sans clé)
+Patch : `prets/c2-kein-loeschband-eb3640bce1d.patch`, parent `reprise/c2-h97c-1223` @ 3fa9753750d (`git am` vérifié : même arbre).
+
+| Cas, relu dans le plan, les listes et les tables | Avant | Après |
+|---|---|---|
+| Partie partout | bandeau jusqu'à une main humaine | fermée seule « erledigt », une ligne au Verlauf |
+| Restée entière | bandeau, « Prüfen » refusait | fermée seule « nicht gelöscht, die Baustelle bleibt », une ligne au Verlauf |
+| À moitié | bandeau pour Administrator et GF | une ligne calme pour l'Administrator, dans « Mein Zwilling », sept réponses, « Fertig löschen » ou « Behalten » |
+| Une source n'a pas répondu | — | rien n'est conclu, relu à l'ouverture suivante ; aucun message |
+
+Décisions prises :
+- Jamais un effacement tout seul. Une suppression de moins de 15 minutes n'est pas jugée : un autre appareil efface peut-être encore.
+- Si des Chats ou des heures ont déjà été décalés, l'entrée n'est **pas** fermée seule, même si la Baustelle est encore au plan : c'est elle qui empêche un second décalage (06.11.). « Behalten » la ferme et garde cette borne tant que la Baustelle est au plan. **À savoir si tu fermes les sept de préproduction à la main.**
+- « Fertig löschen » ne marche que si la Baustelle est déjà hors du plan ; sinon l'écran dit quoi faire. Avant, il refusait toujours dans ce cas.
+- La clé `ui:kaskade_leiste_kompakt` n'est plus lue ; le repli de l'ancien bandeau et ses deux bancs sont retirés avec lui.
+
+Preuves : `loeschreste-fakten-1223` 20/20 ; 353 verts sur les bancs touchés ; joué dans l'app montée avec les vraies fonctions du serveur, 1440 et 390 (quatre entrées : deux réglées seules, deux en ligne, les deux gestes faits). Berlin pas encore passé. Deux rouges de la base h97c vus au passage : `app-kopplung` (empreinte d'AuthGate.jsx) et `beiseite-verweigert-ui-angebot` (ligne de notifications/hooks.js).
+
+## La barre du haut, message par message (point 3)
+Dans `c2/baustelle-ganz-1223`, déjà réunie avec h97c. Fermée, la barre fait 2,5 rem, soit 40 px mesurés à 1440 et à 390.
+
+| Message | Quand, et est-ce vrai ? | Se règle seul ? | Avant | Après |
+|---|---|---|---|---|
+| Löschung unterbrochen | suppression coupée ; souvent faux, il n'y avait plus rien à faire | oui, sauf à moitié faite | toujours là | parti (lot ci-dessus) |
+| Eingabe vom Server abgelehnt | refus de droit ; vrai | non, la saisie serait perdue | plusieurs lignes | une ligne, **la première** ; « Kopieren » et « Verstanden » visibles |
+| Eingabe konnte nicht gesendet werden | refus au rejeu ; vrai | seulement si la cause disparaît | plusieurs lignes | une ligne, « Erneut versuchen » visible |
+| Plan-Woche nicht übernommen | semaine rejouée non prise ; vrai | non | plusieurs lignes | une ligne, gestes sous « Mehr » |
+| Quelle fehlt | lecture tombée en ligne ; vrai | oui, l'app relit déjà seule | ne le disait pas | une ligne, elle le dit |
+| Keine Verbindung zum Server | plan servi par l'appareil ; vrai | oui | une ligne | une ligne, la dernière |
+| Eingeschränkte Sicht | le droit du profil ; vrai, mais permanent et sans geste | non, ce n'est pas un défaut | toujours là | **plus de barre** |
+| Kein Netz / Netz antwortet nicht | hors ligne ; vrai | oui | jusqu'à 99 px au téléphone | une ligne |
+
+- Avant, plusieurs barres s'empilaient. Maintenant une seule paraît, la plus grave ; la suivante vient quand elle est réglée.
+- **À relire** : enlever « Eingeschränkte Sicht » revient sur une décision d'octobre (K4). Si tu veux la garder, dis-le, je la remets en dernière.
+- Bancs adaptés parce que la règle change : `quelle-fehlt-lesematrix`, `quelle-fehlt-recht`, `beiseite-verweigert-ui-angebot`, `dark-inline-styles`, `hotfix-anzeige-1214`. Neuf : `off-eine-zeile-1223`.
+
+## Réunion avec h97c : 7b5379294bc
+Douze conflits tranchés, 1 114 verts sur les 39 fichiers concernés. Ma branche d'avant est passée à Berlin : 17 787 verts, 6 rouges, tous de la base. La suite réunie à Berlin tourne encore.

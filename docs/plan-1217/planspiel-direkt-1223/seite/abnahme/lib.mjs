@@ -9,6 +9,8 @@ const NUR = +(process.env.PS_NUR || 0); export const GROESSEN = [[1440, 900], [3
 //   PS_APP_URL=http://127.0.0.1:<port>/planspiel-fassung/ PS_APP_DATEN=<daten.json> PS_BILDER=<ordner> node abnahme/test-0X.mjs
 // Und an der DIREKTEN Seite, so wie sie in der App steht (App → Bühne direkt.html → stadt.html). Die Daten kommen als Nachricht der App, die Uhr des Browsers steht auf der Zeit der Lesung:
 //   PS_DIREKT=<ordner-oeffentlich> PS_APP_DATEN=<daten.json> PS_BILDER=<ordner> node abnahme/test-0X.mjs
+/** Der Name auf dem Bildschirm und sein Wesfall (name.py): Eine Probe, die einen Satz mit dem Namen sucht, nimmt ihn von hier. */
+export const NAME = (m => (m ? [m[1], m[2]] : ['', '']))(fs.existsSync(path.join(WURZEL, 'name.py')) && /WORT, WESFALL = '([^']+)', '([^']+)'/.exec(fs.readFileSync(path.join(WURZEL, 'name.py'), 'utf8')));
 const DIREKT = process.env.PS_DIREKT || '', APP_URL = DIREKT ? '' : process.env.PS_APP_URL || '', APP_DATEN = APP_URL || DIREKT ? fs.readFileSync(process.env.PS_APP_DATEN, 'utf8') : '';
 export const direktDa = !!DIREKT;
 /** In der App heißt die „Kopie“ des Entwurfs „Lesung“ (direkt-bauen.py, WORTE). Diese Proben vergleichen mit den Sätzen des Hefts: Hier kommen die Worte der Seite zurück in die der Kopie. */
@@ -16,12 +18,13 @@ export const wieKopie = t => (direktDa ? String(t == null ? '' : t).replace(/Der
 const auspacken = t => { const s = String(t).trim(); return JSON.parse(s[0] === '{' ? s : zlib.inflateRawSync(Buffer.from(s, 'base64')).toString('utf8')); };
 const IM_RAHMEN = new Set(['evaluate', 'evaluateHandle', 'waitForFunction', 'waitForSelector', '$', '$$', '$eval', '$$eval', 'locator', 'click', 'dblclick', 'tap', 'fill', 'hover', 'focus', 'press', 'type', 'check', 'textContent', 'innerText', 'innerHTML', 'isVisible', 'dispatchEvent', 'getAttribute']);
 let SERVER = null;
+/* Teile des Überblicks unter dem Rand rechnet der Browser erst beim Hinkommen (stil-zz6-ueberblick.css) ; innerText wäre dort leer. Die Proben lesen alles, deshalb hier sichtbar, auf der direkten Seite und auf dem Muster. Die echte Seite prüft test-28, U10. */
+const ALLES_LESBAR = () => { try { const s = new CSSStyleSheet(); s.replaceSync('.uebers>.teil,.uebers .uebs{content-visibility:visible!important}'); document.adoptedStyleSheets = [s]; } catch (e) { /* nur für die Probe */ } };
 async function oeffneDirekt(p) {
   if (!SERVER) SERVER = await (await import('../direkt-pruefstand.mjs')).start(path.resolve(DIREKT));
   const P = JSON.parse(APP_DATEN), K = ['d1', 'd2', 'd3'].map(k => auspacken(P[k])).find(b => b.kern && b.kern.jetzt), ms = K.kern.jetzt * 6e4, gelesen = new Date(ms).toISOString();
   await p.addInitScript(t0 => { const D = Date, v = t0 - D.now(); window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + v); } static now() { return D.now() + v; } }; }, ms + 3000);
-  /* Teile des Überblicks unter dem Rand rechnet der Browser erst beim Hinkommen (stil-zz6-ueberblick.css) ; innerText wäre dort leer. Die Proben lesen alles, deshalb hier sichtbar. Die echte Seite prüft test-28, U10. */
-  await p.addInitScript(() => { try { const s = new CSSStyleSheet(); s.replaceSync('.uebers>.teil{content-visibility:visible!important}'); document.adoptedStyleSheets = [s]; } catch (e) { /* nur für die Probe */ } });
+  await p.addInitScript(ALLES_LESBAR);
   let r = null;
   const suche = async () => { for (let i = 0; i < 900; i++) { for (const f of p.frames()) { if (!/\/stadt\.html$/.test(f.url().split('?')[0])) continue; try { if (await f.evaluate(() => window.FERTIG === 1 && window.frameElement.className === '')) return (r = f); } catch (e) { /* der alte Rahmen geht gerade */ } } await p.waitForTimeout(100); } throw new Error('die direkte Seite ist nicht aufgegangen'); };
   const auf = async () => { await p.waitForFunction(() => window.POST && POST.some(m => m.art === 'bereit'), null, { timeout: 30000 }); await p.evaluate(m => schick(m), { art: 'stand', gelesen, quelle: 'direkt', d1: P.d1, d2: P.d2, d3: P.d3, nichtGelesen: [] }); return suche(); };
@@ -38,7 +41,7 @@ export const alsFn = f => (typeof f === 'string' ? new Function('return (' + f +
 /** Öffnet die Seite und gibt zurück, womit die Probe weiterarbeitet: die Seite selbst, bei PS_DIREKT dieselbe Seite mit dem Blick in den Rahmen der Stadt. */
 export async function oeffne(p, html) {
   if (DIREKT) return oeffneDirekt(p);
-  if (!APP_URL) { await p.goto('file://' + html); return p; }
+  if (!APP_URL) { await p.addInitScript(ALLES_LESBAR); await p.goto('file://' + html); return p; }
   await p.addInitScript(d => { try { if (location.pathname.startsWith('/planspiel-fassung')) sessionStorage.setItem('josan-planspiel-fassung', d); } catch (e) { /* ohne Ablage zeigt die Seite ihre Meldung */ } }, APP_DATEN);
   await p.goto(APP_URL); return p;
 }

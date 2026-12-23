@@ -312,3 +312,67 @@ Preuve : tout le Planspiel, 1 065 sur 1 065, UTC et Berlin. Pas vérifié : si c
 **Relevé de C2-PLAN-ABNAHME, corrigé** : « TÜV wird fällig » nomme son véhicule. La marque « (Standard) » manque exprès quand le plan des signaux avait déjà son délai.
 **Pas fait** : la Sammelmeldung ne prend toujours que les dernières 24 heures, et l'unité (cas ou messages) reste différente entre la Lage et la cloche.
 **Pas vérifié** : l'écran, les vraies données.
+
+**Lot 16, les deux corrections de 16:36 (b1e4f896ecc).** Sans clé : le défaut est en production.
+- Un véhicule est toujours nommé : « TÜV wird fällig – WI-AB 1, bis 30.01.2027 », puis « Gilt noch bis 30.01.2027. Bis Sonntag fährt damit: Muster A, Muster B. » Sans plan lu : « Wer damit fährt, ist nicht gelesen. » Une ligne groupée nomme les trois premiers.
+- « TÜV abgelaufen » a son nom, son groupe, devant et en rouge : « 2 × TÜV abgelaufen: WI-AB 2, WI-AB 3 ». La date décide aussi : une Meldung envoyée avant l'échéance change de nom le lendemain.
+- Même règle pour 18 sortes : TÜV, ADAC, Versicherung, Führerschein, Nachweis, Unterweisung, contrat et paiement d'une Unterkunft, matériel loué (`signale1216/signalAblauf.js`). Un banc refuse une sorte à échéance oubliée.
+- La Frist d'une telle ligne est la vraie date d'échéance, plus « arrivée + 7 jours ». Les paliers 30, 7 et 0 d'un même véhicule ne font qu'une ligne.
+- Où l'app ne connaît que la sorte (le compte par sorte de `kom.js`), le nom dit les deux : « TÜV läuft ab oder ist abgelaufen ».
+- Sammelmeldung : migration `20261223147500`, après 147400, avec inverse. Aucune clé, aucune donnée touchée. Le banc compare serveur et app cas par cas.
+- Réunion avec `c2/leere-raeume-1223` @ 50a043c9ade, accord écrit de C2-NICHT-GELESEN.
+- Limite : « qui y roule » va jusqu'à dimanche, car le Fuhrpark ne lit que la semaine en cours.
+- `C2-INFO-FAELLE-zahlen-2.sql` suit la nouvelle règle (contrôlé contre la page sur 600 Meldungen inventées).
+- Bancs, deux horloges : restent rouges 4 bancs de fichiers générés et « modul-verhalten-f5b », rouge aussi sur `c2/leere-raeume-1223`. « bau-luecke » a été rouge une fois sous charge, puis vert trois fois seul. Pas vérifié : l'écran, les vraies données, le kern reconstruit.
+
+**Lot 17, « moins de 15 choses le matin » (191f17300cb).** Demande de COORD2, 16:52.
+- 178 Meldungen en retard et 110 sans Frist font 9 lignes regroupées, plus la ligne « Auskünfte ». Calcul sur les nombres de 16:48, pas vu à l'écran.
+- Un message lu est réglé (chat, équipe, WhatsApp). C'était l'intention de l'app ; le lot 15 était trop strict.
+- « Unterschrift zurückgenommen » était un nom faux. C'est « Unterschriebenes Dokument ist zurück », une Auskunft.
+- Absage et Notfall sont devant : « Absage eines Mitarbeiters – chantier, date ». La raison de l'Absage n'est jamais lue ni montrée. Un Notfall nomme la personne et sa Schicht du jour, si le Wochenplan de la semaine l'a.
+- Migration `20261223147600`, sous `zwilling:meldungen_ablegen_1223`, chaque heure (minute 28). Elle ferme avec la raison : Gespräch où le destinataire de la Meldung a répondu lui-même (la relance de l'auteur ou la réponse d'un autre profil ne ferme rien ; corrigé après le relevé de C2-PLAN-ABNAHME), Ziel jugé, Notfall lu dont le jour est passé.
+- **Décision prise** : un Notfall que personne n'a lu ne se ferme jamais seul.
+- Les 108 « Daten für die Statistik unvollständig » : une ligne. Rôle prévu : Statistiker. L'app ne mesure pas la durée du travail : aucune minute n'est donnée. La clé `statistik:alarm_glocken_raeumen_1121` retire les cloches dont la cause a disparu ; à vérifier si elle est allumée.
+- Requête de lecture : `prets/C2-INFO-FAELLE-offen-geregelt.sql`. `C2-INFO-FAELLE-zahlen-2.sql` suit les nouvelles listes ; elle ne lit pas la date des Absagen.
+- Pas vérifié : l'écran, les vraies données. Les Anträge encore ouverts restent à trancher par une personne.
+
+**Lot 18 (067276bab9a).** Demande de COORD2, 17:27.
+- **Mon erreur, corrigée** : la cloche d'un Antrag s'appelle « antrag:<id>:gf » à la direction. 147400 comparait le nom entier et ne fermait rien hors de la Verwaltung. Migration `20261223147700`, après 147600. Le banc passe par la vraie fonction de l'app, pour chaque profil.
+- Un Antrag mis à la corbeille ferme ses cloches. L'app le faisait déjà au geste ; le serveur le fait aussi, pour les anciennes.
+- Un Antrag introuvable se ferme (« es den Antrag nicht mehr gibt ») seulement si les deux livres se lisent, ne sont pas vides, et après sept jours.
+- Les 137 « Lohn vorläufig » : le texte entier dit « N Schichten nicht bestätigt — Lohn vorläufig ». Ma requête coupait le début. C'est donc une ligne « Schichten nicht bestätigt » avec le total, pour l'Einsatzleitung, qui ouvre « Offene Bestätigungen ». Pas de ligne Lohn.
+- Ces Meldungen se ferment quand leur mois est plus ancien que le mois dernier. Les Schichten, elles, restent non confirmées dans leur écran.
+- Un Notfall passé se ferme si un collègue du bureau l'a lu, ou si une personne du bureau a écrit à l'intéressé dans les trois jours. Un envoi automatique ne compte pas.
+- Ziel gemeldet et Nachweis de l'E-Mail, après 30 jours : Auskunft. Messages : le plus récent d'abord.
+- `C2-INFO-FAELLE-offen-geregelt.sql` corrigée : l'ancien résultat « in keinem Livre » (82) ne prouve rien.
+
+**Lot 19 (aabbf41e7be).** Demande de COORD2, 17:40, et relevé de C2-PLAN-ABNAHME.
+- **À poser avant la clé `zwilling:meldungen_ablegen_1223`** : `20261223147800`, puis `20261223147900`.
+- 147800 : jusqu'au 11.11. la cloche d'un Antrag s'appelait « antrag:<id>:<profil> ». 147700 prenait ces Anträge pour disparus et les aurait fermés. L'Antrag est maintenant le premier segment, comme dans le balai de l'app.
+- 147900 : un Notfall se ferme seulement si un destinataire du bureau l'a lu ou confirmé. Un mot du bureau à la même personne ne prouve rien. Remplace la règle du lot 18.
+- « 26 Anträge warten auf eine Entscheidung » : les sortes (Urlaub, Krankmeldung, Schichttausch …), l'âge du plus ancien, bouton « Anträge öffnen ». Ni nom, ni motif. **Un Vorschuss n'est pas compté** : la maison Störungen ne montre aucun type de paie. Le nombre peut donc être plus petit que dans la lecture.
+- « 37 ungelesene Nachrichten », la plus récente d'abord, bouton « Gespräche öffnen ».
+- `C2-INFO-FAELLE-zurueckgeben.sql` rend une cloche fermée à tort, clé éteinte.
+
+**Lot 20 (e2fbae40ca0). La semaine suivante.** Demande de COORD2, 17:40, avec C2-SIM-FREI. Pas de migration, pas de clé.
+- Où : `direkt/bauer/kern.js` (`naechsteWoche`) et `direkt/kern/faelle.js` (`faelleDanach`, `ohneSchichten`).
+- Champ nouveau : `Z_kern.naechste = { montag, sonntag, schichten, kern, grund }`.
+- `kern` a la forme complète de `Z_kern` : `welt`, `schein`, `km`, `huellen`, `faelle`, `eo`, `p`, `f`, etc. Son `heute` est le lundi suivant ; `jetzt` reste l'heure réelle.
+- Dans la page : `los({ kern: Z.naechste.kern, ma, bs })`. `rechner.js` trouve le dimanche tout seul, car il le tire de `kern.heute`. **Reste à faire dans la page (C2-SIM-FREI)** : le bouton « Nächste Woche » et cet appel.
+- **Les identifiants courts ne sont pas ceux de la semaine en cours.** On retrouve la personne et le véhicule par `p` et `f`.
+- Si `kern` est vide, la page montre `grund` : « Für die nächste Woche gibt es noch keinen Plan. » ou « Die nächste Woche ist nicht gelesen. » Jamais une semaine vide dite « en ordre ».
+- `eo` est vide : ces Vorgänge parlent des Schichten de cette semaine. Dans `faelle` restent Pflicht, Nachweis et TÜV, qui valent encore la semaine suivante.
+- Preuve : le vrai moteur de la page donne les mêmes chiffres que celui de l'app pour chaque personne absente ; la semaine en cours ne change pas. 1489 bancs verts, en UTC et à Berlin.
+- Pas vérifié : l'écran, les vraies données, le poids du kern en plus. Il faut reconstruire le kern.
+
+**FINI.** Rien d'autre commencé. Reste pour les autres :
+- COORD2 : poser 147800 et 147900, relire `offen-geregelt.sql`, puis seulement allumer `zwilling:meldungen_ablegen_1223`. S'il reste des Anträge « in keinem Livre », regarder la table « form ».
+- C2-PLAN-ABNAHME : juger 147700, 147800 et 147900 ensemble, le Ziel, la raison de l'Absage à l'écran, le TÜV, et ce lot.
+- La série de numéros 147000 à 147900 est pleine.
+
+**Dernier sha : fc7bd6aa7c0** (lot 20 plus un banc, aucun changement de l'app).
+- Demande de C2-SIM-FREI : le repos de 11 heures entre dimanche et lundi. C'est déjà jugé : `naechste.kern.welt` contient les Schichten du dimanche d'avant et du lundi d'après. Le banc le prouve avec le moteur de la page.
+- La page peut donc montrer une Schicht de ce dimanche. `naechste.schichten` ne compte que la semaine suivante.
+- **La page n'a personne** : C2-SIM-FREI est fermé. Avec `los({ kern: Z.naechste.kern, … })`, les lignes 20, 54, 82 et 85 de `rechner.js` ne changent pas, car `heute` y est déjà le lundi suivant. Il reste le bouton et le choix d'une Schicht (`selbst-waehlen.js`, `taeglich.js`).
+- Poids : `naechste.kern` est un second kern complet, donc à peu près le poids du premier. Pas mesuré sur les vraies données.
+- C2-PLAN-ABNAHME, 17:51 : 147700, 147800 et 147900 ensemble, BON, 40 cas sur 42. Les deux rouges : un numéro d'Antrag qui contient « : ». L'app n'en fabrique pas. À corriger au prochain passage : compter tous les Anträge du même premier segment, pas seulement les tranchés. La série de numéros est pleine, donc pas fait ici.
