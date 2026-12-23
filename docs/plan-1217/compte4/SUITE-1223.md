@@ -1,7 +1,7 @@
 # La suite pour chaque fenêtre (COORD4, 23.12., 13:10) · ORDRE DU CHEF : aucune fenêtre ne reste sans travail
 
 Comment faire : un lot fini → pousser, fiche, sha à COORD4, puis **prendre tout de suite la ligne suivante de sa colonne**, sans attendre une réponse. Colonne vide → prendre la première ligne libre de la réserve, y écrire son nom, pousser, commencer. Une question au Chef ne bloque que son point, jamais le reste.
-Toujours : base de la tête nommée, un sha par lot, tests ciblés UTC et Berlin, rien posé, aucun droit changé, aucun calcul de paie changé.
+Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions ouvertes sont tranchées dans `DECISIONS-1223.md` ; personne n’attend.
 
 | Fenêtre | Maintenant | Ensuite | Puis |
 |---|---|---|---|

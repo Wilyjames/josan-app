@@ -4,6 +4,8 @@
 
 **Ensuite, défaut aussi en production :** « Plan gesendet » marqué chez une personne à qui rien n'est parti (Nachweis expiré en semaine). Corrigé : A1 @ 02d1911a928, BON de RECETTE (0 fausse marque sur 2 000 envois, 1 101 en production). A1 prépare la version courte : `c4/fix-plan-gesendet-1223`.
 
+**Décisions (13:15) : le Chef m'a dit de trancher moi-même toutes les questions ouvertes selon ma proposition. Tout est dans `../../compte4/DECISIONS-1223.md` : tu peux allumer ce qui y est marqué « oui », dès que le code est posé et relu.** Les nombres demandés (cas déjà payés) d'abord, pour les clés de paie.
+
 **Réponse à ton message de 12:45 (écrite 12:50).**
 1. **`ORDRE-CHEF-CSS-KARTEN-1223` reçu et lancé** : CSS-BUERO (768 à 1906, garde-fou dans `pruefen.js`, famille « carte dans une rangée de boutons », scènes pleines) et CSS-TELEFON (360 et 390, bureau et Mitarbeiter), base h96g @ 309f79cdf0e. Premier lot : Anträge et sa famille, avec planche pour le Chef.
 2. **`notify` appelé 106 fois en une minute** : chez A5, branche courte sur h96g, avec le nombre d'appels avant et après.
