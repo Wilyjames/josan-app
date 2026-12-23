@@ -50,6 +50,8 @@ function merken(tag, liste) {
   for (const k of liste) if (k && k.pfad != null) m.set(k.pfad, k);
   _umbasiert.set(tag, m);
 }
+/** K11 23.12.2026 (fix:plan_funkloch_1223) : les conflits d'une écriture qui a attendu le réseau restent ouverts, eux aussi, jusqu'au choix. */
+export const konflikteOffenHalten = merken;
 /** `liste` (les conflits d'une fusion), complétée des conflits du rebasage
  *  encore ouverts pour ce tag — un même chemin n'y figure qu'une fois. */
 export function umbasierteKonflikte(tag, liste = []) {

@@ -903,7 +903,7 @@ const _planungRepositoryRoh = {
     else { [w, ausKv] = await Promise.all([tabellenLesen(tag), kv.readWeek(tag)]); }
     const kvPanne = (ausKv || kvUebergehen) ? null : kvPanneFuer(tag);   /* P122 : une copie KV NON RELUE n'est pas une copie tombee */  if (kvPanne && !w) throw kvPanne; if (kvPanne && !w[GERAETE_KOPIE]) { planAusGeraetVorbei(tag); if (basis) basisMerken(tag, w, { vomServer: !_kvOffen.has(tag) }); return w; } if (w && w[GERAETE_KOPIE]) { if (!ausKv) throw w.fehler; planAusGeraetMelden(tag); if (basis) basisMerken(tag, ausKv); return ausKv; } planAusGeraetVorbei(tag);   // 26.10.2026 W2 P03 — la RPC et la copie KV partent ensemble (avant : en série, 2 allers par semaine).   // F23 : copie KV illisible — les tables seules répondent, sans rapprochement ; ni tables ni KV → jamais « absente »
     if (w && !kvUebergehen) _elGleichMerken(tag, w, ausKv); const raus = (w && kvUebergehen) ? w : (w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv);   // P122 : sans copie KV relue, il n'y a rien a rapprocher   // S02 : le rapprochement est un pas NOMMÉ, coupable par domaine au registre
-    if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
+    if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) }); if (w) funklochNachholen(tag);   // K11 23.12 : une saisie d'avant le rechargement, si l'appareil en garde une
     return raus;
   },
 
@@ -945,7 +945,7 @@ const _planungRepositoryRoh = {
     // l'intérieur, le second essai partirait de la version que le PREMIER
     // essai vient de lire — et tout ce que le collègue avait enregistré entre
     // les deux passerait pour une saisie à moi, donc serait défait.
-    const basis = planBasis(tag);
+    const basis = gehalteneBasis(tag) || planBasis(tag);   // K11 23.12 : après une coupure, la base du moment de la saisie (planFunkloch.js)
     // SANS BASE DE CONFIANCE, PAS DE FUSION. n°428 : une page périmée ne
     // réécrit pas sans condition — et la condition, c'est la base.
     if (!basis && !ausServer) {   // K4-DUPLIKAT : avec `ausServer`, la condition EST la relecture
@@ -953,7 +953,7 @@ const _planungRepositoryRoh = {
       return { gespeichert: true, zusammengefuehrt: false, woche: geschrieben || week, uebernommen: [], konflikte: [], hinweise: kvHinweise(tag) };
     }
     return _efGeste(tag, () => sSeriell("plan:week:" + tag, async () => {   // M3 22.11 (fin du fichier) : AN → la même file par semaine que writeWeek
-      const server = await this.readWeek(tag, { ohneKv: true });   /* P122 : sous EIN, la sauvegarde ne relit pas la copie KV */ const meins = ausServer ? ausServer(server) : week; if (!meins) { basisZurueck(tag, basis); return { gespeichert: false, zusammengefuehrt: false, abgelehnt: true, woche: null, uebernommen: [], konflikte: [], hinweise: [] }; }   // K4-DUPLIKAT : deux postes dupliquent → le second ne fusionne pas sa copie par-dessus celle de l'autre
+      const server = await this.readWeek(tag, { ohneKv: true }); if (planFunklochAn() && _ausGeraet.has(tag)) { basisZurueck(tag, basis); throw new Error("Keine Verbindung zum Server. Bitte warten, bis das Netz wieder da ist."); }   /* K11 23.12 */   /* P122 : sous EIN, la sauvegarde ne relit pas la copie KV */ const meins = ausServer ? ausServer(server) : week; if (!meins) { basisZurueck(tag, basis); return { gespeichert: false, zusammengefuehrt: false, abgelehnt: true, woche: null, uebernommen: [], konflikte: [], hinweise: [] }; }   // K4-DUPLIKAT : deux postes dupliquent → le second ne fusionne pas sa copie par-dessus celle de l'autre
       // Le second enregistrement qui ne change rien ne part pas : il ne ferait
       // que consommer une version et réveiller le CAS du voisin (K1690).
       // Wortlaut 410 ① : les dates des Schichten sortent de la comparaison.
@@ -1142,7 +1142,7 @@ const _planungRepositoryRoh = {
   //  dernier souffle qui lève ferait tomber la page sur sa propre sortie.
   // ------------------------------------------------------------
   vormerkenWeek(tag, week) {
-    try { return schreibungVormerken("plan:week:" + tag, packWeek(week)); }
+    try { funklochAblegen(tag, week); return schreibungVormerken("plan:week:" + tag, packWeek(week)); }
     catch (e) { console.warn("[planung] Vormerken", e); return false; }
   },
 
@@ -1321,7 +1321,7 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
       je.set(tag, raus);
     } catch (e) { if (werfen) throw e; je.set(tag, null); }
   }));
-  return tags.map((t) => (je.has(t) ? je.get(t) : null));
+  if (tables) funklochAlleNachholen(); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12
 }
 import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
 /** Banc : la porte groupée est-elle à nouveau à essayer. */
@@ -1393,7 +1393,7 @@ export async function rejeuInDieTabellen(key, json) {
   return true;
 }
 aufRejeu(rejeuInDieTabellen);
-import { umbasierteKonflikte, umbasierterKonfliktErledigt } from "../../lib/planAntwortUebernehmen.js";   // K07.1 — import en bas : les lignes du haut sont citées par numéro
+import { konflikteOffenHalten, umbasierteKonflikte, umbasierterKonfliktErledigt } from "../../lib/planAntwortUebernehmen.js";   // K07.1 — import en bas : les lignes du haut sont citées par numéro
 
 // ============================================================
 //  30.10.2026 · K1-OFFLINE — Audit GESAMT Nr. 12 (G35, G36).
@@ -1458,7 +1458,7 @@ export const PLAN_REJEU_TEXT = Object.freeze({
 });
 function rejeuGrund(e) {
   const code = String((e && e.code) || "");
-  if (code === "kv_aermer") return { grund: "kv_aermer", text: PLAN_REJEU_TEXT.kv_aermer, erneut: false };  if (istNichtPlanbar(e)) return { grund: "nicht_planbar", text: PLAN_TABELLEN_REFUS.nicht_planbar, erneut: false };   // Plansperre (20261111429900) : rejouer la même semaine se refuserait encore — dit, jamais « Erneut versuchen »
+  if (code.startsWith("funkloch_")) return { grund: code, text: String(e.message), erneut: false }; if (code === "kv_aermer") return { grund: "kv_aermer", text: PLAN_REJEU_TEXT.kv_aermer, erneut: false };  if (istNichtPlanbar(e)) return { grund: "nicht_planbar", text: PLAN_TABELLEN_REFUS.nicht_planbar, erneut: false };   // Plansperre (20261111429900) : rejouer la même semaine se refuserait encore — dit, jamais « Erneut versuchen »
   if (istNetzAusfall(e)) return { grund: "netz", text: PLAN_REJEU_TEXT.netz, erneut: true };
   if (code === "ueberholt") return { grund: "ueberholt", text: PLAN_REJEU_TEXT.ueberholt, erneut: false }; if (code === "monat_geschlossen") return { grund: code, text: String((e && e.message) || PLAN_TABELLEN_REFUS.monat_geschlossen), erneut: false };   // T14 : un mois clos ne se rejoue pas
   if (istRechtRefus(e)) return { grund: "recht", text: PLAN_REJEU_TEXT.recht, erneut: false };
@@ -2283,3 +2283,36 @@ import { wochenplanGleichzeitigAn } from "../../lib/wochenplanGleichzeitig.js"; 
 const _r7Rejeu = new Set();
 aufRejeu((key) => { const k = String(key || ""); if (k.startsWith("plan:week:") && wochenplanGleichzeitigAn()) _r7Rejeu.add(k.slice("plan:week:".length)); });
 planGeschriebenAbonnieren((tag) => { if (!_r7Rejeu.delete(tag)) return; setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); });
+import { funklochAblegen, funklochAlleNachholen, funklochBleibtText, funklochNachholen, funklochStreitText, gehalteneBasis, planFunklochAn, planFunklochAnschliessen } from "../../lib/planFunkloch.js"; import { vormerkungErledigt } from "../../lib/storage.js";
+// K11 23.12.2026 · fix:plan_funkloch_1223 (src/lib/planFunkloch.js) : ce que la règle emprunte au dépôt.
+const FUNKLOCH_NEIN = new Set(["nicht_planbar", "recht", "monat_geschlossen", "spalten_recht", "kv_aermer", "woche_ohne_montag"]);
+/** `wurf` ne garde que la phrase du serveur (ni code ni statut) : le droit et le mois clos se reconnaissent donc aussi au texte. */
+function funklochGrund(e) {
+  const g = rejeuGrund(e), text = String((e && e.message) || "");
+  if (g.grund !== "unbekannt") return g;
+  if (/monat_geschlossen/.test(text)) return { grund: "monat_geschlossen", text: PLAN_TABELLEN_REFUS.monat_geschlossen };
+  return /permission denied|row-level security/i.test(text) ? { grund: "recht", text: PLAN_REJEU_TEXT.recht } : g;
+}
+/** Au bandeau (OfflineLeiste, « Verstanden »). Deux saisies de la même semaine : les deux phrases restent. */
+function funklochMelden(tag, art, pMeins, text) {
+  const da = rejeuMeine().find((x) => x.tag === tag && String(x.e.grund).startsWith("funkloch_") && x.e.grund !== "funkloch_wartet");
+  rejeuOffenMerken(tag, JSON.stringify(pMeins), { code: da && art === "wartet" ? da.e.grund : "funkloch_" + art, message: !da ? text : da.e.text.includes(text) ? da.e.text : `${da.e.text} ${text}` });
+}
+planFunklochAnschliessen({
+  basis: planBasis, konto: () => kontoAktuell(), packen: packWeek, erledigt: (tag, w) => vormerkungErledigt("plan:week:" + tag, packWeek(w)),
+  konflikte: konflikteOffenHalten,
+  ohneBasis: (tag, w) => schreibungVormerken("plan:week:" + tag, packWeek(w)),
+  endgueltig: (e) => FUNKLOCH_NEIN.has(funklochGrund(e).grund),
+  sagen: (tag, art, pBasis, pMeins, e) => funklochMelden(tag, art, pMeins, funklochBleibtText(art, unpackWeek(pBasis), unpackWeek(pMeins), e ? funklochGrund(e).text : "")),
+  async nachholen(tag, pBasis, pMeins) {
+    const fenster = planBasis(tag); let streit = [], woche = null;
+    // ce qui ne se contredit pas part ; pour le reste la valeur enregistrée reste, et la mienne est DITE au bandeau (jamais tranchée en silence).
+    // La base de l'écran reste la sienne : il n'a pas encore vu ce qui part ici, sa prochaine saisie ne doit pas le défaire.
+    try { await planungRepository.writeWeekZusammengefuehrt(tag, null, { ausServer: (jetzt) => { if (!jetzt) return null; const g = planZusammenfuehren(unpackWeek(pBasis), unpackWeek(pMeins), ohneStand(jetzt)); streit = g.konflikte; woche = g.ergebnis; return g.ergebnis; } }); }
+    finally { if (fenster) basisZurueck(tag, fenster); }
+    if (!woche) return null;
+    vormerkungErledigt("plan:week:" + tag, pMeins); if (rejeuMeine().some((x) => x.tag === tag && x.e.grund === "funkloch_wartet")) rejeuOffenErledigt(tag);
+    if (streit.length) funklochMelden(tag, "streit", pMeins, funklochStreitText(woche, streit));
+    setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); return streit.length ? "strittig" : "gesendet";
+  },
+});
