@@ -1,3 +1,37 @@
+# PRÊT · S2-HANDELN · FINI, lot 11 (23.12.2026)
+
+- Branche `c4/smart-josan-handeln-1223`, sha `f5bddcdca56` (la tête `9e00eb3b0ba` y est réunie).
+- Clé `josan:zwilling_eins_1223`, livrée AUS. Rien n'est posé, aucune clé n'est allumée. Pas de nouvelle migration.
+
+## Neuf gestes de plus : 27 en tout
+Fahrt bestätigen, Wochenziel, Maßnahme, Schulung, Pflichtunterweisung, Ausgabe, Bedarf, Wochenbericht, Einladung zur App. La carte avant le oui, la porte de l'écran du module, les droits d'aujourd'hui, six langues.
+- Retour partout, sauf l'Einladung : l'e-mail est parti, la carte le dit avant le oui.
+- Schulung : les Kosten restent à la personne, et la carte le dit.
+- Bedarf : c'est une Aufgabe au Material. Le plan ne change pas.
+- Pflichtunterweisung : seulement les groupes que la personne gère elle-même.
+
+## À décider par la Geschäftsführung
+« Aufgabe zuweisen » et « Fahrzeug zuordnen » sont à la Stufe 1 au départ. À ce niveau, Josan prépare et ouvre l'écran, il n'écrit pas. Six des neuf gestes suivent la ligne « Aufgabe » (Wochenziel, Maßnahme, Schulung, Unterweisung, Ausgabe, Einladung), et le Bedarf aussi. Pour qu'il exécute après le oui, il faut monter ces lignes à la Stufe 3 dans la Zwilling-Steuerung. Fahrt bestätigen a sa propre ligne. Le Wochenbericht part dès le départ.
+
+## Essai dans l'app entière (`scripts/josan-handeln-1223/app-bank.mjs`)
+Monde inventé, clé allumée dans le banc seulement, clés de production du 23.12. Compte Geschäftsführung, lignes montées à la Stufe 3 dans le banc.
+- Dix gestes : Nachricht, Erinnerung, Ist-Zeiten, Leistungsnachweise, Aufgabe, Frage an Lohn, Fahrzeug, Schulung, Abweichung, Wochenbericht. Puis un retour.
+- 360 et 1440 : 57 contrôles sur 57 chacun, sur ce sha. 360 sombre (57/57) et clé éteinte (12/12) : verts juste avant la dernière réunion.
+- Ist-Zeiten : les quatre personnes du monde d'essai n'ont pas de compte. Josan le dit et n'envoie rien. L'envoi réussi est couvert par les bancs, pas par cet essai.
+- Einladung : regardée sans oui. Aucun e-mail n'est parti.
+
+Trouvé et corrigé pendant l'essai : au téléphone, la carte écrivait un nom lettre par lettre à côté d'un long libellé ; le mot « durchgeführt » était à moitié effacé.
+
+## Tests
+- Sur `f5bddcdca56` : `josan-handeln-1223` + `lib/assistent` + `modules/assistent` : 2263/2263.
+- Juste avant la dernière réunion : ces trois plus `lib/smart` 2309/2309 ; `planspielFassung` + `planenSmart` 1130/1130 ; `smart` + `notifications` + `einsatzsteuerung` 2519/2519.
+- Pas joué : la suite entière ; pg_cron réel ; sept des neuf nouveaux gestes (tous sauf Schulung et Wochenbericht) n'ont pas eu leur oui dans le navigateur (vraies portes seulement).
+
+## Vu, pas à moi
+À 360, la bulle « J » couvre une partie du bouton « Fragen ».
+
+---
+
 # PRÊT · S2-HANDELN · suite, lots 6 à 10 (23.12.2026)
 
 - Branche `c4/smart-josan-handeln-1223`, sha `a8c743910a8`. S6 (`5c4be68b391`) et S7 (`b5d402101da`) y sont réunis.
