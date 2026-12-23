@@ -80,6 +80,10 @@ export const WORTE = Object.freeze({
   anforderung_ueberfaellig_verfuegbarkeit: ANFORDERUNG, anforderung_ueberfaellig_anschlaege: ANFORDERUNG, anforderung_ueberfaellig_checkliste: ANFORDERUNG,
 });
 const LEER = w("Weitere Hinweise", null, null, "Öffnen");
+/** Le préavis du serveur : une autre chose de la file, dont l'échéance est aujourd'hui ou demain. */
+export const VORWARNUNG = "frist_droht";
+/** Ces mots de la coque ne disent rien à personne (zwillingZustand/zustand.js) : la liste ne les montre pas. */
+export const LEERE_URSACHE = /^(Gemeldet im gemeinsamen Zustand|Ereignis — betrifft dich)$/;
 /** Ces règles n'ont pas de phrase à elles : le titre du fait dit déjà de quoi il s'agit (l'étape, l'échéance, l'ordre donné). */
 export const EIGENER_TEXT = new Set(["kette_schritt_wartet", "frist_droht", "auftrag_offen"]);
 /** Un titre de l'app, lisible : la partie après « — » et les points de liaison partent au deuxième niveau (`warum`). */
