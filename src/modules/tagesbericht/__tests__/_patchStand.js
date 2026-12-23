@@ -151,12 +151,13 @@ let gerechnet = null;
 export function patchStand() { gerechnet = gerechnet || patchStandRechnen(); return structuredClone(gerechnet); }
 function patchStandRechnen() {
   const fehler = [];
+  let appLive = null; const appZeilen = () => (appLive = appLive || ohneReiterEmoji(lies(...DATEIEN.app.pfad.split("/")), DATEIEN.app.pfad).split("\n"));   // 23.12 : App.jsx se relit une fois, pas une fois par couche (25 s → 5 s)
   const B = {};
   for (const s of SCHICHTEN) {
     if (!s.extrait) { B[s.wer] = bloeckeAus(lies("docs", "tagesbericht", s.doc)); continue; }
     const k = SCHICHTEN.indexOf(s);
     const frueher = (n) => { for (const t of SCHICHTEN.slice(0, k).reverse()) { const b = (B[t.wer] || []).find((x) => x.datei === "app" && x.n === n); if (b) return b.nachher; } return null; };
-    const r = extraitBloecke(lies("docs", s.dir || "tagesbericht", s.doc), frueher, s.doc, ohneReiterEmoji(lies(...DATEIEN.app.pfad.split("/")), DATEIEN.app.pfad).split("\n"));   // M9 B6bis-2 (30.11) : le doc de la couche sous docs/<dir> (hier : docs/tagesbericht seul)
+    const r = extraitBloecke(lies("docs", s.dir || "tagesbericht", s.doc), frueher, s.doc, appZeilen());   // M9 B6bis-2 (30.11) : le doc de la couche sous docs/<dir> (hier : docs/tagesbericht seul)
     B[s.wer] = r.bloecke; fehler.push(...r.fehler);
   }
   for (const s of SCHICHTEN) {

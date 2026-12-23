@@ -548,7 +548,7 @@
    ]
   },
   "src/modules/abwesenheit/wirkung.js": {
-   "lignes": 345,
+   "lignes": 350,
    "tranches": [
     [
      1,
@@ -567,8 +567,8 @@
     ],
     [
      275,
-     345,
-     "abwesenheitUebergang (an/ab de genehmigt) ; abwesenheitWirkung : selon le passage, Urlaub verbucht/storniert, Krank im Urlaub + Schichten, Krank zurück ; suite Nachmeldung/Reklamation (zeitMeldung/folge.js) ; message au MA (nachrichtSicher) + cloche ma:<id> antrag_entschieden ; feiertageFuerKonto (années du compte). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     350,
+     "abwesenheitUebergang (an/ab de genehmigt) ; abwesenheitWirkung : selon le passage, Urlaub verbucht/storniert, Krank im Urlaub + Schichten, Krank zurück ; suite Nachmeldung/Reklamation (zeitMeldung/folge.js) ; message au MA (nachrichtSicher) + cloche ma:<id> antrag_entschieden ; feiertageFuerKonto (années du compte). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): le conducteur malade ou en congé : ses passagers l'apprennent par fahrerAbwesendFolge, avec le `sage` du même geste ; clé éteinte : null, comme avant."
     ]
    ]
   },
@@ -1033,17 +1033,17 @@
     [
      434,
      542,
-     "Page MaHeute : `vorgabe` réservé au seed DEV ; absences accordées masquent la Schicht ; filtre des lignes déjà en carte ; Fahrgemeinschaft lue (useQuery) ; Dein Stand derrière maEinfachAn, v2TerrainHeld, MeinZwillingPlatz et GespraechTermin en imports statiques AUS=null ; « Ab morgen » le dimanche via getDay() de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Page MaHeute : `vorgabe` réservé au seed DEV ; absences accordées masquent la Schicht ; filtre des lignes déjà en carte ; Fahrgemeinschaft lue (useQuery) ; Dein Stand derrière maEinfachAn, v2TerrainHeld, MeinZwillingPlatz et GespraechTermin en imports statiques AUS=null ; « Ab morgen » le dimanche via getDay() de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): la carte « Morgen » se place sous la Schicht ; sans elle, la page d'hier. Affichage seul."
     ]
    ]
   },
   "src/modules/ma-design/MaHeuteTor.jsx": {
-   "lignes": 100,
+   "lignes": 101,
    "tranches": [
     [
      1,
-     100,
-     "Porte Heute avec repli alt : construit basis/naechste/josanHinweis, deineLageSetzen, UnterwegsLeiste ; Kopf, demoSaatKette et palettePastille statiques ; aucune écriture hors des portes de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     101,
+     "Porte Heute avec repli alt : construit basis/naechste/josanHinweis, deineLageSetzen, UnterwegsLeiste ; Kopf, demoSaatKette et palettePastille statiques ; aucune écriture hors des portes de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « Geändert » reste au-dessus de Heute, la carte du soir passe sous la Schicht (josan:zwilling_eins_1223). Affichage seul."
     ]
    ]
   },

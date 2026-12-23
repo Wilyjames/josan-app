@@ -20,7 +20,7 @@ export default function ErsatzPlanSenden({ lage = { name: "" }, senden = null, l
       {lage.zweiGleiche
         ? <div className="kf-item-g">{tt("Zwei Personen tragen diesen Namen. Bitte im Wochenplan unter „Plan senden“ senden.")}</div>
         : <div className="kf-lt-akt no-print" style={{ marginTop: 6 }}>
-          <button type="button" className="btn-prim" disabled={los || laeuft} onClick={klick}>{tt("Plan senden an")} {lage.name}</button>
+          <button type="button" className="btn-prim" disabled={los || laeuft} title={los || laeuft ? tt("Der Plan wird gerade gesendet.") : undefined} onClick={klick}>{tt("Plan senden an")} {lage.name}</button>
         </div>}
     </div>);
 }

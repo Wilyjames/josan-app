@@ -107,7 +107,7 @@ describe("Leitstand › Lage · tuiles chiffrées claires et cliquables (hotfix:
         expect(k.fuellt, `${wo} : ① ${k.anker} remplit la tuile`).toBeLessThan(1.5);
         expect(k.h, `${wo} : ① ${k.anker} ≥ --tap`).toBeGreaterThanOrEqual(m.tap - 0.5);
         expect(k.title.length, `${wo} : ① ${k.anker} dit où il mène`).toBeGreaterThan(10);
-        if (k.disabled) { expect(k.title).toMatch(/^Nichts zu öffnen — /); expect(k.pfeil).toBe("Nichts zu öffnen"); }
+        if (k.disabled) { expect(k.title).toMatch(/^Nichts zu öffnen — /); expect(k.pfeil).toBe(null); }   // LAGE KLAR 23.12 (d898b1f2907) : sans cible, la raison est dans le title ; plus de « Nichts zu öffnen » écrit sur la tuile
         else expect(k.pfeil).toMatch(/ ›$/);
         expect(k.text, `${wo} : ② ${k.anker} sans jargon`).not.toMatch(/\b(Lücke|Engpass|Soll|Glied|Bedingungen|Ausnahmen|Std\.)(?![\p{L}])/u);
       }
