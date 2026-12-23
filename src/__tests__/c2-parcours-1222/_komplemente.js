@@ -44,7 +44,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
   Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
-  Object.freeze(["import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
+  Object.freeze(["import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
   Object.freeze(["     verankerRef.current=weeks;setWi", "     setWi"]),
   Object.freeze(["    verankerRef.current=weeks;setWi(weeks.findIndex(x=>x.tag===t", "    setWi(weeks.findIndex(x=>x.tag===t"]),
   Object.freeze(["const abwC=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday}),SZ=useMemo(()=>schichtZahlen(week,(e)=>abwC(e)||(bestC.statusMap&&(bestC.statusMap.get(e.id)||{}).st===\"abgelehnt\")),[week,abwC,bestC.statusMap]);   /* A1 23.12 : les mêmes nombres que la Wochenbilanz */", ""]),
@@ -77,6 +77,7 @@ export const A1_APP = Object.freeze([
   Object.freeze(["[uv.rest,k.betrag!=null?`${tt(\"bisher bekannt\")} ${euro(k.betrag)}`:\"\"].filter(Boolean).join(\" · \")", "`${tt(\"ohne\")} ${k.fehlend.map(f=>tt(f.name)).join(\", \")}`"]),
   Object.freeze(["{oeffneZiel&&tk.luecken.satz.length>0&&<button type=\"button\" className=\"btn ghost sm\" data-anker=\"kasten.satz-eingeben\" title={tk.luecken.satz.join(\", \")} onClick={()=>oeffneZiel({view:\"loehne\",name:tk.luecken.satz[0]})}>{tt(\"Satz eingeben\")}</button>}", ""]),
   Object.freeze(["wegSumme.fehlend.length?tt(\"mindestens\")+\" \":\"\"}${", ""]),
+  Object.freeze(["t,data.weeks)", "t)"]),
   Object.freeze(["const ohneSatz=new Set(EV.filter(x=>x.net>0&&statusWirkung(x.status).lohn&&!(rateFor(data.stammdaten,personDerZelle(data.stammdaten,{gemeldet:x.name,maId:x.maId}).ma?.id,x.funktion,dayDate(week.monday,x.tag))>0)).map(x=>namensSchluessel(x.name))).size;   /* A1 23.12 : une personne sans Stundensatz compte 0 € dans l estimation ; le montant ne change pas, le bandeau le DIT */", ""]),
   Object.freeze(["ohneSatz?<span data-anker=\"wochenplan.lohn-ohne-satz\" style={{color:\"var(--st-warn)\"}}> {tt(\"· nicht vollständig: Stundensatz fehlt bei\")} {ohneSatz} {ohneSatz===1?tt(\"Person\"):tt(\"Personen\")}</span>:null}{", ""]),
   Object.freeze(["ebene+\"|\"+z.code+\"|\"+z.text", "code"]),
@@ -91,6 +92,9 @@ export const A1_APP = Object.freeze([
   Object.freeze([",SZ=useMemo(()=>schichtZahlen(week,abwP),[week,abwP])", ""]),
   Object.freeze(["{`${tt(\"Schichten\")} ${tt(\"geplant\")} · ${SZ.bestaetigt} ${tt(\"bestätigt\")}`}", "\"Schichten\""]),
   Object.freeze(["{`${tt(\"Netto-Stunden\")} ${tt(\"geplant\")} · ${fmtH(SZ.nettoBestaetigt)} ${tt(\"bestätigt\")}`}", "\"Netto-Stunden\""]),
+  Object.freeze([",wochen=null", ""]),
+  Object.freeze(["const mat=materialDesTages(week,b,d,wochen,tt).map(esc).join(\" · \");", ""]),
+  Object.freeze(["(mat?\"<div class=logi style=margin-top:5px>📦 \"+tt(\"Material\")+\": \"+mat+\"</div>\":\"\")+", ""]),
 ]);
 // A1 ENDE
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */

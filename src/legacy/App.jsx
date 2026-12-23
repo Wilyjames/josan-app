@@ -245,7 +245,7 @@ import { fadenBauen, kwText } from "../lib/navigation/faden.js";
 import NavFaden from "../modules/navigation/NavFaden.jsx";
 // Clause 407, lot N4 : les récents et les favoris, sur l'appareil.
 // Clause 407, lot N5 : le jeu court de raccourcis et sa feuille.
-import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";import { schichtZahlen } from "../lib/schichtZahlen1223.js";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from "../modules/einsatzsteuerung/kostenLuecken1223.js";
+import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";import { schichtZahlen } from "../lib/schichtZahlen1223.js";import { materialDesTages } from "../lib/planMaterial1223.js";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from "../modules/einsatzsteuerung/kostenLuecken1223.js";
 import Tastenblatt from "../modules/navigation/Tastenblatt.jsx";
 import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";import { merkSpeicher } from "../lib/geraete-konto.js";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
@@ -11143,7 +11143,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           est la porte unique de cet écran (U0.2), figée sur le contexte mémoïsé. */}
       {!nurLesen&&<button className="btn-ghost" onClick={()=>copyWeek(wi,tuerFuerName)}>{I.copy}<span>{tt("Woche kopieren → +7")} {tt("Tage")}</span></button>}
       <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>{tt("Drucken")}</span></button>
-      <button className="btn-ghost" onClick={()=>printEinsatzplan(week,toast)}><LinienIcon name="doc" size={18}/><span>{tt("Plan als PDF")}</span></button>
+      <button className="btn-ghost" onClick={()=>printEinsatzplan(week,toast,data.weeks)}><LinienIcon name="doc" size={18}/><span>{tt("Plan als PDF")}</span></button>
       {!nurLesen&&<button className="btn-ghost" onClick={async()=>{if(!auditFix1208An()){const {exportBaukastenExcel}=await import("../lib/excel.js");exportBaukastenExcel(data,toast);return;}try{const {exportBaukastenExcel}=await import("../lib/excel.js");await exportBaukastenExcel(data,toast);}catch(e){toast((e&&e.message)||tt("Export fehlgeschlagen"),"err");}}}><LinienIcon name="chart" size={18}/><span>{tt("Excel (Baukasten)")}</span></button>}
       <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {best.bilanz.gruen}/{best.bilanz.gesamt} {tt("Leute bestätigt")} · {fmtH(best.bilanz.minuten)} h</div>
       {!nurLesen&&<div className="addweek"><DatumFeld className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
@@ -16075,7 +16075,7 @@ function ZuschlagConfig({sd,setStammdaten,drole=null,toast=null}){   // K1-LOHN-
 // Prestige-Dokument: Einsatzplan der Woche als brandiertes PDF (Baukasten-Format)
 // n°124 : `sagen` porte le message à l'écran (toast) au lieu d'une fenêtre
 // système. Repli sur console si l'appelant n'en fournit pas — jamais `alert`.
-function printEinsatzplan(week,sagen){
+function printEinsatzplan(week,sagen,wochen=null){
   const dire=(m)=>{ if(sagen)sagen(m,"warn"); else console.warn("[pdf]",m); };
   if(!week||!(week.blocks||[]).length){dire(tt("Keine Baustellen in dieser Woche."));return;}
   const mon=revDate(week.monday);const kw=mon?isoWeek(mon):"";
@@ -16096,8 +16096,8 @@ function printEinsatzplan(week,sagen){
       // faisait exploser la ligne. Le texte reste, le lien devient un mot.
       const tpT=treffpunktTeile(D.tp);
       const tpU=sichereUrl(tpT.url);const tpTxt=[esc(tpT.text),tpU?`<a href="${tpU}">🗺 ${esc(treffpunktLinkLabel(tpT.host))}</a>`:""].filter(Boolean).join(" ");
-      const logi=[tpTxt?"📍 "+tpTxt:"",D.ap?"👤 "+esc(D.ap):""].filter(Boolean).join(" &nbsp;·&nbsp; ");
-      return "<div class=kd><div class=kdh><b>"+tt(DAYS[d])+"</b> <span>"+[D.uhrzeit,D.kunde,D.anr].filter(Boolean).map(esc).join(" · ")+"</span>"+(D.status?" <span class=stt>"+esc(D.status)+"</span>":"")+"</div>"+(logi?"<div class=logi>"+logi+"</div>":"")+(rows?"<table class=tm><thead><tr><th>Funktion</th><th>Gemeldet als</th><th>Abgerechnet als</th><th class=c>🚗</th></tr></thead><tbody>"+rows+"</tbody></table>":"")+"</div>";
+      const logi=[tpTxt?"📍 "+tpTxt:"",D.ap?"👤 "+esc(D.ap):""].filter(Boolean).join(" &nbsp;·&nbsp; ");const mat=materialDesTages(week,b,d,wochen,tt).map(esc).join(" · ");
+      return "<div class=kd><div class=kdh><b>"+tt(DAYS[d])+"</b> <span>"+[D.uhrzeit,D.kunde,D.anr].filter(Boolean).map(esc).join(" · ")+"</span>"+(D.status?" <span class=stt>"+esc(D.status)+"</span>":"")+"</div>"+(logi?"<div class=logi>"+logi+"</div>":"")+(rows?"<table class=tm><thead><tr><th>Funktion</th><th>Gemeldet als</th><th>Abgerechnet als</th><th class=c>🚗</th></tr></thead><tbody>"+rows+"</tbody></table>":"")+(mat?"<div class=logi style=margin-top:5px>📦 "+tt("Material")+": "+mat+"</div>":"")+"</div>";
     }).join("");
     return "<div class=k><div class=kh><span class=kn>"+esc(title)+"</span>"+span+"</div>"+days+"</div>";
   }).join("");
