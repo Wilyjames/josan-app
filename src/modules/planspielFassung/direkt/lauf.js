@@ -128,7 +128,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
     const namen = t.behaelt === true ? t.liefert : L(t.behaelt); if (!namen.length || !kopie.length || kopie.includes('*')) return false
     const da = namen.map((w) => (K.werte.has(w) ? { wert: K.werte.get(w), gelesen: K.zeiten.get(w) } : K.letzte.get(w))); if (!da.every((x) => x && typeof x.gelesen === 'number' && berlin(x.gelesen).tag === K.heute)) return false
     const worte = worteFuer(kopie), ganz = namen.length === t.liefert.length; if (!ganz) weg(t)
-    namen.forEach((w, i) => { if (!K.werte.has(w)) { K.werte.set(w, da[i].wert); neuWert.add(w) } K.zeiten.set(w, da[i].gelesen); K.letzte.delete(w); nurKopie.delete(w); gehalten.set(w, worte) })
+    namen.forEach((w, i) => { if (!K.werte.has(w)) { K.werte.set(w, da[i].wert); neuWert.add(w) } K.zeiten.set(w, da[i].gelesen); K.letzte.delete(w); nurKopie.delete(w); warten.delete(w); gehalten.set(w, worte) })
     if (ganz) setz(t, { zustand: 'fertig', ms, stau, kopie, gehalten: { worte, seit: Math.min(...da.map((x) => x.gelesen)) } }); return ganz ? true : 'teils'
   }
   const einer = async (t, m) => {
