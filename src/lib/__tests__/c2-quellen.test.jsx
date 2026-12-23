@@ -53,8 +53,12 @@ describe("② une clé AN", () => {
   it("rechnung_fehlt : la source de la semaine ouverte, rien d'autre", () => {
     F._readFromFuerBank({ [C2_SCHALTER.rechnung_fehlt]: "an" });
     const w = lauf({ drole: "lnb", week: WEEK }).raus[0];
-    expect(w).toEqual({ rechnungFehlt: [{ id: "48|0", baustelle: "Nord", tag: "2026-11-23" }] });
+    expect(w).toMatchObject({ rechnungFehlt: [{ id: "48|0", baustelle: "Nord", tag: "2026-11-23", woche: "KW 48" }] }); expect(Object.keys(w)).toEqual(["rechnungFehlt"]);
     expect(lauf({ drole: "lnb", week: null }).raus[0]).toBe(C2_LEER);
+  });
+  it("toutes les semaines : un profil sans LN ne mesure pas sa part (6 au lieu de 79), avec ou sans file commune (C2-UEBUNG M4)", () => {
+    const k = { [C2_SCHALTER.rechnung_fehlt]: "an", "business:rechnung_fehlt_alle_wochen_1213": "an" };
+    for (const z of [{}, { "zwilling:ein_zustand_1213": "an" }]) { F._readFromFuerBank({ ...k, ...z }); expect((lauf({ drole: "unterkunft", week: WEEK }).raus[0] || {}).rechnungFehlt).toBe(undefined); }
   });
   it("une source pas encore lue (requête) reste absente du monde : la règle se tait", () => {
     F._readFromFuerBank({ [C2_SCHALTER.bestand_niedrig]: "an", [C2_SCHALTER.tausch_offen]: "an" });

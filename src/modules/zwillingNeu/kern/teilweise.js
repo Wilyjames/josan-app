@@ -1,12 +1,12 @@
-// ZWILLING NEU — CE QU'UN PROFIL NE MESURE QU'EN PARTIE (COORD4 et C4-ABNAHME-3, 23.12.2026).
-// Le serveur garde ce que n'importe quel poste a mesuré. Un profil sans l'écran des Leistungsnachweise ne compte que la semaine ouverte : il lisait « Fehlende
-// Rechnungen: 6 », et 79 dès qu'un autre profil avait ouvert l'app avant lui. Son nombre ne dépend plus que de lui : sa propre mesure, et la carte dit « mindestens ».
-// Aucun droit n'est élargi ; rien de plus n'est lu. PUR.
-// « Pflichten vor dem Einsatz » n'en est pas : 2 au lieu de 56 venait d'une base neuve sans les Dokumenttypen de base, que la direction complète à sa première ouverture.
+// ZWILLING NEU — LA FILE DU SERVEUR, SANS CE QUI Y EST DIT DEUX FOIS NI À MOITIÉ (COORD4, C4-ABNAHME-3 et A2, 23.12.2026).
+// « Rechnung fehlt » : la règle part du Leistungsnachweis angenommen (C2-UEBUNG M4). Un profil sans l'écran des LN ne peut pas la mesurer : ses « 6 » de la semaine ouverte
+// n'étaient ni le vrai nombre, ni un minimum. Il ne mesure plus et ne publie plus ; il lit le nombre complet qu'un autre a mesuré, sans « mindestens ». Personne n'a
+// mesuré : « nicht gelesen », jamais un 0 ni un chargement sans fin. Aucun droit n'est élargi : le serveur choisit les faits qu'il donne. PUR.
 import { ansichtenVon } from "../../../lib/roles.js";
 
 const OHNE_LN = (p) => { const a = ansichtenVon(p); return !(a.includes("ln") && a.includes("plan")); };   // la même porte que useC2Quellen (toutes les semaines)
-const GRENZE = Object.freeze({ rechnung_fehlt: OHNE_LN });
+/** Les règles que ce profil ne mesure pas lui-même. `alleWochen` : la clé « toutes les semaines » ; sans elle, chacun mesure la même semaine. */
+export const fremdGemessen = (profil, alleWochen) => (alleWochen && OHNE_LN(profil) ? ["rechnung_fehlt"] : []);
 const klein = (id) => String(id || "").toLowerCase().replace(/^kompass:/, "");
 
 /**
@@ -21,17 +21,11 @@ export function ohneErsatzzahl(fakten, messung) {
 }
 
 /**
- * @param roh      la file du serveur, brute (zwillingZustand) ; un préavis (daten.quelle_regel) suit la chose qu'il annonce
+ * @param roh      la file du serveur, brute (zwillingZustand)
  * @param messung  { gemessen: [regel], fakten: [{ id, regel }] } de ce navigateur ; null : rien encore
- * @returns { fakten, teilweise: [regel], offen: [regel], ohne: [regel] } — `offen` : le serveur en connaît, et ce navigateur n'a encore rien mesuré ; `ohne` : il a mesuré, mais pas
- *   cette règle (sans le droit LN un profil n'en mesure rien, C2-UEBUNG M4) : elle ne viendra pas, l'attendre laissait « wird geladen » à l'écran pour toujours
+ * @returns { fakten, ungelesen: [regel] } — `ungelesen` : ni ce profil ne la mesure, ni un autre ne l'a fait savoir
  */
-export function eigeneSicht(profil, roh, messung) {
+export function eigeneSicht(profil, roh, messung, { alleWochen = false } = {}) {
   const fakten = ohneErsatzzahl(roh, messung);
-  const regeln = Object.keys(GRENZE).filter((r) => GRENZE[r](profil)); if (!regeln.length) return { fakten, teilweise: [], offen: [], ohne: [] };
-  const da = new Set(((messung && messung.fakten) || []).filter((f) => regeln.includes(f.regel)).map((f) => klein(f.id)));
-  const von = (f) => (!f ? null : regeln.includes(f.regel) ? [f.regel, f.id] : f.daten && regeln.includes(f.daten.quelle_regel) ? [f.daten.quelle_regel, f.daten.quelle_fakt] : null);
-  const bleibt = fakten.filter((f) => { const x = von(f); return !x || da.has(klein(x[1])); }), kennt = new Set((messung && messung.gemessen) || []);
-  const fehlt = regeln.filter((r) => !kennt.has(r) && fakten.some((f) => f && f.regel === r));
-  return { fakten: bleibt, teilweise: regeln.filter((r) => bleibt.some((f) => f && f.regel === r)), offen: messung ? [] : fehlt, ohne: messung ? fehlt : [] };
+  return { fakten, ungelesen: fremdGemessen(profil, alleWochen).filter((r) => !fakten.some((f) => f && f.regel === r)) };
 }

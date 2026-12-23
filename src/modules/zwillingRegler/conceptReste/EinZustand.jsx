@@ -11,7 +11,7 @@
 //  File non lue (clé de la file éteinte, serveur muet) : rien n'est affirmé, l'écran d'hier. Aucune donnée de paie :
 //  le serveur filtre (faits protégés servis aux seuls titulaires), et seuls titre, Frist et sorte sont montrés.
 // ============================================================
-import { useSyncExternalStore, useState } from "react";
+import { AELTER_STAND, wocheKurz } from "../../ln/rechnungWochen1223.js"; import { useSyncExternalStore, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { zustandAn, zustandStand, zustandVersion, zustandAbonnieren, faktAlsEintrag } from "../../zwillingZustand/zustand.js";
 import { conceptResteAn } from "./schalter.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; const v2A53An = () => { try { return schalterAn("fix:v2_a53_rueckweg_1219") === true; } catch { return false; } }; import { gemeinsamFiltern } from "./gemeinsamFilter.js";   // A53-2 · E-9 « für mein Profil » : fix:v2_a53_rueckweg_1219 (AUS : la liste d'hier)
@@ -26,7 +26,7 @@ export function gemeinsamOffen(stand) {
   if (!stand || !Array.isArray(stand.fakten)) return null;
   return stand.fakten.filter((f) => f && f.id && f.quelle !== "netz")
     .map((f) => ({ ...faktAlsEintrag(f, new Set()), quelle: f.quelle, ...(v2A53An() && typeof f.fuer_mich === "boolean" ? { fuerMich: f.fuer_mich } : null) }))
-    .sort((a, b) => (RANG[a.schwere] ?? 3) - (RANG[b.schwere] ?? 3) || String(a.frist || "9").localeCompare(String(b.frist || "9")));
+    .sort((a, b) => (RANG[a.schwere] ?? 3) - (RANG[b.schwere] ?? 3) || (a.stand === AELTER_STAND) - (b.stand === AELTER_STAND) || String(a.frist || "9").localeCompare(String(b.frist || "9")));
 }
 
 function useGemeinsam(stand) {
@@ -49,6 +49,7 @@ const CSS = `
 .zgl li[data-schwere=rot] i{background:var(--st-gefahr)}.zgl li[data-schwere=orange] i{background:var(--st-warn)}
 .zgl li b{font-size:var(--fs-md);font-weight:650;overflow-wrap:anywhere}
 .zgl li small{grid-column:2/-1;font-size:var(--fs-sm);color:var(--tx-muted)}
+.zgl li details{grid-column:2/-1;font-size:var(--fs-sm);color:var(--tx-body)}.zgl li summary{cursor:pointer;padding:.4rem 0;font-weight:650}
 .zgl li em{font-style:normal;font-size:var(--fs-sm);font-weight:650;white-space:nowrap;color:var(--tx-body)}
 .zgl-mehr{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
 .zgl-filter{display:flex;flex-wrap:wrap;gap:.4rem}.zgl-filter button{font:inherit;font-size:var(--fs-sm);font-weight:650;padding:.4rem .75rem;border:1px solid var(--linie-weich);border-radius:99rem;background:var(--grund);color:var(--tx-body);cursor:pointer}.zgl-filter button[aria-pressed=true]{border-color:var(--akzent);color:var(--tinte)}
@@ -76,6 +77,7 @@ export function GemeinsameListe({ stand = undefined }) {
             <b>{tt(e.text)}</b>
             <em>{e.frist ? `${tt("Frist")} ${datumDe(e.frist)}` : ""}</em>
             <small>{tt(QUELLE[e.quelle] || e.quelle)}{e.baustelle ? ` · ${e.baustelle}` : ""}</small>
+            {e.regel === "rechnung_fehlt" && wocheKurz(e.ursache) ? <details><summary>{wocheKurz(e.ursache)}</summary>{e.ursache}</details> : null}
           </li>
         ))}
       </ul> : null}
