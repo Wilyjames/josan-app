@@ -7,6 +7,7 @@
 import { buendel, glockeTot, innenLeser, grundVon, vorlesen, GLEICHZEITIG, tankSelbst } from "../hilfe/innenLauf.js";
 import { zuLesen } from "../hilfe/orte.js";
 import { fallenFuer, gehalten, worteFuer, davorVon } from "../hilfe/luecke.js";
+import { nurNebensache } from "../gefallen.js";
 import { gleicherWert } from "../vergleich.js";
 import { REST, WIRD } from "../oeffnen.js";
 
@@ -74,10 +75,11 @@ export const teil = {
     const quelle = alt ? alt.BAU : davorVon(K, "BAU").wert, her = quelle && WORAUS.get(quelle), gilt = !!her && her.heute === jetzt.heute && her.profil === jetzt.profil, tot = gefallen();
     jetzt.am = { ...(nur ? vor.am : {}), ...Object.fromEntries(Object.keys(neu).map((n) => [n, K.jetzt])) };
     const weg = !tot.length || tot[0] === "*" ? [] : Object.keys(neu).map((n) => [n, fallenFuer(n, tot)]).filter(([n, keys]) => keys.length && BAU[n].art !== "verweigert");
-    // seules les Tankanfragen sont tombées, et rien d'avant à montrer : les lecteurs des maisons disent eux-mêmes ce trou (K7) ; sauf là où comptent aussi les coûts, jamais un demi-compte
+    // seules les Tankanfragen sont tombées, et rien d'avant à montrer : les lecteurs des maisons disent eux-mêmes ce trou (K7) ; sauf là où comptent aussi les coûts, jamais un demi-compte.
+    // De même quand il ne manque que des photos, des dossiers ou des statistiques (gefallen.js#NEBENSACHE) : la maison se montre et nomme ce trou
     const selbst = weg.length > 0 && await tankSelbst(tot);
     for (const [n, keys] of weg) {
-      const davor = gilt ? quelle[n] : null; if (selbst && !(davor && davor.m) && !KOSTEN_HAEUSER.includes(n)) { if (BAU[n].m && !sagtTank(BAU[n].m)) { BAU[n] = { ...BAU[n], ohne: worteFuer(keys) }; LESER.set(BAU[n], lesen); } continue; } BAU[n] = gehalten({ keys, davor, am: gilt && her.am ? her.am[n] : null, gilt }); jetzt.am[n] = BAU[n].seit ?? null;
+      const davor = gilt ? quelle[n] : null; if (!(davor && davor.m) && ((selbst && !KOSTEN_HAEUSER.includes(n)) || nurNebensache(teil, keys))) { if (BAU[n].m && !(selbst && sagtTank(BAU[n].m))) { BAU[n] = { ...BAU[n], ohne: worteFuer(keys) }; LESER.set(BAU[n], lesen); } continue; } BAU[n] = gehalten({ keys, davor, am: gilt && her.am ? her.am[n] : null, gilt }); jetzt.am[n] = BAU[n].seit ?? null;
       if (BAU[n].m && leserVon(davor)) LESER.set(BAU[n], leserVon(davor));   // « glocke » refait ses compteurs sur les sources de CETTE lecture
     }
     // la cloche est tombée : la maison « Signale » ne vit que d'elle et garde sa dernière lecture ; les autres le disent par le Teil « glocke »

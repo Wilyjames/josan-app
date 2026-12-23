@@ -71,7 +71,8 @@ export function raumInhalt(h, objekte) {
 const tagVon = (x) => { const d = /(\d{2})\.(\d{2})\.(\d{4})/.exec(s(x)), i = /^(\d{4})-(\d{2})-(\d{2})/.exec(s(x)); return d ? `${d[3]}-${d[2]}-${d[1]}` : i ? i[0] : '9999' }
 const deutsch = (x) => { const t = tagVon(x); return t === '9999' ? '' : t.split('-').reverse().join('.') }
 const punkt = (t) => t.replace(/[\s.]+$/, '') + '.'
-const schritt = (o) => s((L(o.gesten).find((g) => g && s(g.name)) || {}).name)
+/** Der nächste Handgriff. « Ablehnen » allein ist kein Rat: Die andere Wahl steht dabei. */
+const schritt = (o) => { const [a = '', b] = L(o.gesten).map((g) => s(g && g.name)).filter(Boolean); return !/ablehnen$/i.test(a) ? a : b ? `${a} oder ${b}` : `${a} oder den Grund beheben` }
 /** Das Dringendste zuerst, mit Ursache, Zuständigem, Handgriff und Frist, soweit die App sie kennt (INFO-STANDARD: was, warum, wer, was tun, bis wann). */
 function zuerst(l, h) {
   const o = [...l].sort((a, b) => (tagVon(a.frist) < tagVon(b.frist) ? -1 : tagVon(a.frist) > tagVon(b.frist) ? 1 : 0))[0]

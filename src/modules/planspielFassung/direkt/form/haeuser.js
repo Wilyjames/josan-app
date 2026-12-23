@@ -11,6 +11,7 @@ import { ANSCHLUSS_NAME, NICHT_FREI } from '../anschluss/dinge.js'
 import { HAUS_LISTE } from './hausListe.js'
 import { mitRecht, trennen } from '../rechteHaus.js'
 import { antwortMitDingen, raumInhalt } from './raumInhalt.js'
+import { leerSatz } from './leerGrund.js'
 import { standSatz } from '../hilfe/luecke.js'
 import { mitPlus } from './raeumePlus.js'
 import { baustellenSetzen, personenSetzen } from './plaetze.js'
@@ -104,7 +105,7 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
     if (!m) { const bald = !!(BAU[PROFIL[h] || h] || {}).offen, satz = bald ? BALD : NICHT, was = !bald && lu.fehlt.length ? lu.fehlt.map((x) => `${x}: nicht gelesen`) : [`${a.n}: ${bald ? 'wird gelesen' : 'nicht gelesen'}`]; ng.push([h, was.join(', ')]); H[h] = { r: a.r.map(([n]) => ({ n, t: '', l: satz, d: [], i: null })), q: '', a: satz, kw: '', x: [], ng: was, fehlt: 1 }; def[h] = { ...a }; continue }
     const inhalt = raumInhalt(h, alleVon(m, h))
     const nie = (t) => verdeckt(t, h), selbst = L(m.nichtGelesen).map((x) => txt(x) || s(x && x.name)).filter(Boolean), fehlt = trennen(eindeutig([...lu.fehlt, ...selbst, ...L(lu.ohne).filter((w) => ![...selbst, ...L(m.hinweise).map(s)].some((x) => x.startsWith(w)))]), nie)   // refus ≠ panne, aussi pour une seule pièce de la maison
-    const r = zimmer(m, h).map((x) => ({ ...x, l: mitRecht(x.l, nie) })), mehr = [fehlt.satz, ohneRaum(m)].filter(Boolean)
+    const r = zimmer(m, h).map((x, i) => ({ ...x, l: x.d.length ? mitRecht(x.l, nie) : leerSatz(h, st[i].id, mitRecht(x.l, nie), { objekte: alleVon(m, h), schichten: leit.objekte, heute }) })), mehr = [fehlt.satz, ohneRaum(m)].filter(Boolean)
     for (const x of L(ANSCHLUSS && ANSCHLUSS.luecken)) if (x.haus === h) { if (x.zu) mehr.push(`${x.was}: ${NICHT_FREI}.`); else fehlt.ng.push(x.was) }
     H[h] = { r, q: s(m.frage), a: (haltSatz(lu, h) + (antwortMitDingen(txt(m.antwort), eindeutig(st.flatMap((q) => inhalt(q.id).zahl)), h) || (r.every((x) => !x.d.length) && fehlt.satz) || '')).trim(), kw: s(m.kw), x: [...mehr, ...L(m.hinweise).map((x) => mitRecht(s(x), nie)).slice(0, 6)], ng: fehlt.ng }
     const neu = PLUS && PLUS[h] ? PLUS[h].stufen.length : 0, eigen = st.length - neu, raumVon = (q) => [s((q.raum && q.raum.name) || q.name), MOEBEL[(q.raum && q.raum.moebel) || q.moebel] || 'buero']; def[h] = { ...a, r: eigen === a.r.length ? [...a.r, ...st.slice(eigen).map(raumVon)] : st.map(raumVon) }
@@ -123,13 +124,13 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   })
   // Une Schicht à venir déjà rouge à l'Einsatzleitung (véhicule sans TÜV …) : sa Baustelle ne dit plus « Ja, mit … » à côté d'elle (C2-UEBUNG 23.12.)
   for (const x of roteSchichten(leit.objekte, { heute, uhr })) for (const b of bs) if (b.j && b.z !== 'x' && b.n.toLowerCase() === s(x.name).toLowerCase() && /^(Ja|Noch nicht sicher)\b/.test(b.a)) { b.z = 'x'; b.a = txt(`Nein: ${s(x.grund).replace(/\.$/, '')}, am ${x.tag}.`) }
-  const achse = (o) => { const m = Object.values(o).find((x) => x && x.achse); return L(m && m.achse.stufen).map((q) => [s(q.name), s(q.text), s(q.leer)]) }
-  const achseBs = achse(EINZEL.bs)
+  const achse = (o, art) => { const m = Object.values(o).find((x) => x && x.achse); return L(m && m.achse.stufen).map((q) => [s(q.name), s(q.text), leerSatz(art, q.id, q.leer)]) }
+  const achseBs = achse(EINZEL.bs, 'bs')
 
   /* je Person ein Haus */
   const leute = L((modell('mitarbeiter') || {}).objekte), vonId = new Map(); for (const o of leute) if (!vonId.has(o.id)) vonId.set(o.id, o)
   const ma = MA.map((p) => { const m = EINZEL.ma[p.id] || {}, v = vonId.get('mitarbeiter:' + p.id); return { n: s(p.name), st: v ? v.stufe : '', z: v ? zc(v.zustand) : 's', k: v ? s(v.kurz) : '', g: v ? s(v.grund) : '', r: dinge(m, 'mitarbeiter'), a: m.achse ? haltSatz(luM, 'mitarbeiter') + txt(m.antwort) : NICHT, sch: L(m.objekte).filter((o) => o.art === 'schicht').length } })
-  const achseMa = achse(EINZEL.ma)
+  const achseMa = achse(EINZEL.ma, 'ma')
   /* Wer im Wochenplan steht, aber nicht in der Stammdatei, bekommt trotzdem sein Haus */
   const platzVon = new Map()
   for (const o of leute.filter((x) => /^person:name:/.test(x.id))) {

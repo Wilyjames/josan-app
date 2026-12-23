@@ -48,4 +48,10 @@ describe('planspielFassung · direkt · raumInhalt', () => {
     const ab = (id, tag) => d(id, 'blockiert', { name: 'Musterort Bf', grund: 'Eine Person ist abwesend', frist: tag })
     expect(antwortMitDingen('2 von 9 Schichten kommen nicht weiter', [ab('schicht:2', '2026-12-24'), ab('schicht:1', '2026-12-23')], 'einsatzleitung')).toBe('2 von 9 Schichten kommen nicht weiter. Zuerst Musterort Bf: Eine Person ist abwesend (betrifft 2 Schichten). Frist: 23.12.2026.')
   })
+  it('« ablehnen » steht nie allein als nächster Schritt', () => {
+    const o = (gesten) => [{ id: 'anfrage:1', name: 'A', grund: 'Der TÜV endet vorher.', zustand: 'blockiert', verantwortlich: 'Kraftstoff', gesten: gesten.map((name) => ({ name })) }]
+    expect(antwortMitDingen('', o(['Anfrage ablehnen', 'Neue Anfrage']), 'kraftstoff')).toContain('Nächster Schritt: Anfrage ablehnen oder Neue Anfrage.')
+    expect(antwortMitDingen('', o(['Anfrage ablehnen']), 'kraftstoff')).toContain('Nächster Schritt: Anfrage ablehnen oder den Grund beheben.')
+    expect(antwortMitDingen('', o(['Annehmen', 'Anfrage ablehnen']), 'kraftstoff')).toContain('Nächster Schritt: Annehmen.')
+  })
 })
