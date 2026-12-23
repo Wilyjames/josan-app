@@ -1,6 +1,6 @@
 # PRÊT · S2-HANDELN · lot 12, les quatre rouges d'ABNAHME-2 (23.12.2026)
 
-- Branche `c4/smart-josan-handeln-1223`, sha `fb46bd760dd`. Y sont réunies la tête de COORD4 et `c4/tete-gardes-1223` (Z2).
+- Branche `c4/smart-josan-handeln-1223`, sha `a23462a8efa`. Y sont réunies la tête de COORD4 du 23.12. et `c4/tete-gardes-1223` (Z2). Sur ce sha : 3057 tests voisins verts, banc `--teil rest` 47/47 à 360 ; les nombres plus bas viennent d'avant cette dernière réunion (`fb46bd760dd`).
 - Clé `josan:zwilling_eins_1223`, livrée AUS. Rien n'est posé, aucune clé n'est allumée, aucune migration neuve.
 
 ## Les quatre rouges
