@@ -86,6 +86,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   // COORD2, réunion h98c (23.12. au soir)
   "80909030e0e1a04f28aaf6fef54e11a7aca047a7",   // Lage : l'ordre du Chef (19:40), la Lage connue en haut, « Bei dir » en une ligne
   "127e0e8d7196328c91378a72383e6f450e3c0d12",   // Ersatzkette : le remplaçant reçoit son plan, puis il peut confirmer
+  "834737721563579851ad9c17c41fe7160ed052e1",   // Wochenplan : une saisie faite pendant une panne du serveur (5xx) reste gardée, se dit et repart
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
