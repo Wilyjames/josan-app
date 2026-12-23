@@ -101,9 +101,9 @@ async function fahrzeuge(wahl, p, f, selbst, halten) {
     if (je.has(t[0].id)) { if (je.get(t[0].id) !== wer.maId) nein("Das Fahrzeug geht in diesem Weg später an eine andere Person. Diese Übergabe machst du an dem Tag."); continue; }
     je.set(t[0].id, wer.maId);
     if (txt(t[0].mitarbeiterId) === wer.maId) continue;   // il l'a déjà
-    // le Fuhrpark le refusera (TÜV, permis, deuxième véhicule) : l'équipe ne doit pas recevoir un plan sans véhicule
+    // le Fuhrpark le refusera (droit, TÜV, permis, deuxième véhicule) : l'équipe ne doit pas recevoir un plan sans véhicule
     const w = { fahrzeugId: t[0].id, mitarbeiterId: wer.maId, mitarbeiterName: wer.name }, lage = await fzGriff.lesen(w, { ...p, accord: true }).catch(() => null), refus = lage ? fzGriff.pruefen(w, lage) : "nicht gelesen";
-    if (refus) halten(s.weekTag, `Fahrzeug ${q.name} kann nicht übergeben werden`);
+    if (refus || !p.darf("fuhrpark", p.wer().drole)) halten(s.weekTag, `Fahrzeug ${q.name} kann nicht übergeben werden`);
     aus.push({ art: ART.fahrzeug, objekt: { typ: "fahrzeug", id: t[0].id, name: q.name }, werte: w, basis: { maId: txt(t[0].mitarbeiterId) } });
   }
   return aus;

@@ -107,6 +107,7 @@ describe("Vom Weg zum Schritt", () => {
   it("ein Fahrzeug, das der Fuhrpark ablehnt, hält den Plan ; die Werkstatt wird nur gesagt", async () => {
     const x = welt([{ titel: titel(1), z: { 1: [["Anton Beispiel", "150"]] } }]), los = async () => uebersetzen(lies(M({ schichten: [S({ fahrzeug: { name: "B-XX 1", fahrer: "Berta Muster" } })] })), x.p);
     expect(arten(await los())).toEqual(["plan.ersatz", "fahrzeug.zuordnen", "plan.senden"]);
+    const darf = x.p.darf; x.p.darf = (b, d) => b !== "fuhrpark" && darf(b, d); const o = await los(); expect(arten(o)).toEqual(["plan.ersatz", "fahrzeug.zuordnen"]); expect(o.haelt[0]).toContain("kann nicht übergeben werden"); x.p.darf = darf;   // sans le droit « Fuhrpark », le véhicule ne part pas : le plan non plus
     x.welt.fz[0].tuevBis = "2026-01-01"; const r = await los(); expect(arten(r)).toEqual(["plan.ersatz", "fahrzeug.zuordnen"]); expect(r.haelt[0]).toContain("kann nicht übergeben werden");
     x.welt.fz[0].tuevBis = ""; x.welt.fz[0].status = "werkstatt"; const y = await los(); expect(arten(y)).toContain("plan.senden");
     const plan = await handPlan(y.aktionen, { porten: x.p }); expect(plan.schritte.find((q) => q.art === "fahrzeug.zuordnen")).toMatchObject({ stand: "bereit", satz: expect.stringContaining("Achtung: Fahrzeug in der Werkstatt") });
