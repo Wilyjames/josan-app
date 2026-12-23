@@ -29,11 +29,14 @@ export const WORTE = Object.freeze({
   // fonctions serveur (refusées par un 42501 : voir refusHoeren)
   netz_eskalation_lesen: 'Eskalation', netz_profil_verteilung_lesen: 'Verteilung auf die Profile', netz_zwilling_verlauf: 'Verlauf des Zwillings', netz_motor_lesen: 'Netz-Motor', netz_leitung_lesen: 'Netz-Leitung',
   netz_automatik_heute: 'Automatik', netz_messung: 'Messung', netz_steuerung_versionen: 'Netz-Steuerung', zwilling_dossier_lesen: 'Dossier des Zwillings', zwilling_ueberwachung_stand: 'Überwachung', v2_selbst_faelle: 'Fälle je Bereich',
+  planspiel_fassung_fakten: 'Fakten des Zwillings', planspiel_motoren_lesen_1223: 'Motoren', planspiel_signale_zahlen: 'Zahlen der Signale', tagesbericht_vertretungsplan: 'Vertretungen', zwilling_frist_wirkung: 'Wirkung der Fristen',
+  ln_mail_einstellungen: 'Mail-Einstellungen der Leistungsnachweise', profiles: 'Konten',
 })
 /** Les clés que les lectures du Planspiel demandent et que la base ne donne pas à tous. Un Teil qui en lit d'autres les nomme : `schluessel: ['state:…']`. */
 export const SCHLUESSEL = Object.freeze(Object.keys(WORTE).filter((k) => k.includes(':')))
 const L = (x) => (Array.isArray(x) ? x : [])
-export const wort = (name) => WORTE[name] || String(name).replace(/^(state|app):/, '').replace(/_/g, ' ')
+/** Une source sans nom humain ne montre jamais son nom technique. */
+export const wort = (name) => WORTE[name] || 'weitere Angaben'
 
 /**
  * Une erreur de lecture, rangée : 'verborgen' (le profil n'a pas le droit) | 'aus' (la fonction est éteinte) | 'tuer' (AUCUN compte ne lit
@@ -51,7 +54,7 @@ export function fehlerArt(e) {
 export function bedarf(teile) {
   const tabellen = new Set(), schluessel = new Set(SCHLUESSEL)
   for (const t of L(teile)) { for (const x of L(t.tabellen)) if (/^[a-z][a-z0-9_]*$/.test(x)) tabellen.add(x); for (const x of L(t.schluessel)) schluessel.add(x) }
-  for (const x of ['app_state', 'kv_zeilen']) tabellen.delete(x)   // jugés clé par clé
+  for (const x of tabellen) if (x === 'app_state' || x === 'kv_zeilen' || /_kv_/.test(x)) tabellen.delete(x)   // le dépôt derrière une clé : jugé clé par clé, par la porte que l'app emprunte
   return { tabellen: [...tabellen].sort(), schluessel: [...schluessel].sort() }
 }
 
