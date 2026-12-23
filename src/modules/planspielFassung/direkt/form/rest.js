@@ -40,7 +40,7 @@ function faelleTeil(F, EV, KENN, { bsI, maI }, DRAN) {
   const option = (o) => {
     const st = (o.schritte || []).map((q) => { const [p, id] = person(q), fz = q.fahrzeug ? (typeof q.fahrzeug === 'string' ? q.fahrzeug : q.fahrzeug.name) : ''; return [s(q.text), s(p), maI(p, id), s(fz), (q.zuBestaetigen || (q.fahrzeug && q.fahrzeug.text ? [q.fahrzeug.text] : [])).map(s), typeof q.stunden === 'number' ? q.stunden : null] })
     const P = [...new Set(st.map((q) => q[1]).filter(Boolean))], W = [...new Set(st.map((q) => q[3]).filter(Boolean))]
-    const titel = s(o.titel) || [P.length ? (P.length === 1 ? P[0] + ' springt ein' : P.length + ' Personen springen ein') : '', W.length ? (W.length === 1 ? W[0] : W.length + ' Fahrzeuge') : ''].filter(Boolean).join(', ') || 'Weg ' + 'ABCD'[(o.rang || 1) - 1]
+    const titel = s(o.titel) || [P.length ? (P.length === 1 ? P[0] + ' springt ein' : P.length + ' Personen springen ein') : '', W.length ? (W.length === 1 ? W[0] : W.length + ' Fahrzeuge') : ''].filter(Boolean).join(', ') || 'Vorschlag ' + 'ABCD'[(o.rang || 1) - 1]
     return { n: titel, t: s(o.satz), std: o.gerettet ?? null, si: o.sicher ?? 0, of: o.offen ?? null, w: (o.warum || []).map(s), s: st, p: P, f: W, neb: (o.nebenwirkungen || []).map((q) => [s(typeof q === 'string' ? q : q.text), typeof q === 'object' ? q.stunden ?? null : null]) }
   }
   return F.map((x) => {
