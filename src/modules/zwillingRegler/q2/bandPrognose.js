@@ -24,7 +24,7 @@ export function vorausblickMelden(r, am = Date.now()) {
 }
 export const vorausblickLetzter = () => LETZTER;
 export function _vorausblickZuruecksetzen() { LETZTER = null; }
-function abonnieren(f) { HOERER.add(f); return () => { HOERER.delete(f); }; }
+function abonnieren(f) { HOERER.add(f); return () => { HOERER.delete(f); }; } export const vorausAbonnieren = abonnieren;
 
 // --- quelle part pour quel écran -----------------------------------------------------------------------------------
 const ART = Object.freeze({
