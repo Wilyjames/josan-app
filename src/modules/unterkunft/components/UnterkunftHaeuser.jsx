@@ -648,7 +648,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                       {/* 04.09.2026, R6 : de l'ARGENT ENCAISSÉ. Le rôle décide,
                           le motif est Pflicht, le mois clos refuse. */}
                       {darfIchSchreiben &&
-                      <button className="edp-del no-print" style={{ marginLeft: 4 }}
+                      <button aria-label={tt("Zahlung löschen — Grund ist Pflicht")} className="edp-del no-print" style={{ marginLeft: 4 }}
                         title={tt("Zahlung löschen — Grund ist Pflicht")}
                         onClick={async () => {
                           const a = await frage({ titel: tt("Zahlung löschen — warum? (Pflicht, bleibt im Verlauf)"),
