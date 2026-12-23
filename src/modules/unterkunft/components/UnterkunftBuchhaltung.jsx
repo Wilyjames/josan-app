@@ -65,8 +65,8 @@ export default function UnterkunftBuchhaltung({ unterkuenfte = [], vertraege = [
         {" "}<button className="btn ghost sm" data-anker="unterkunft.buchhaltung.prognose-csv" onClick={() => csvDownload(prognoseCsv(prog), `unterkunft-prognose-${monat}.csv`)}>⬇ CSV</button></div>
       <table className="tbl"><thead><tr><th>KW</th><th>{tt("Plan-Nächte")}</th><th>{tt("Prognose")}</th><th>{tt("Ist-Nächte")}</th><th>{tt("Ist")}</th><th>{tt("Abweichung")}</th></tr></thead>
         <tbody>{prog.wochen.map((w) => (
-          <tr key={w.kw}><td>{w.label}</td><td>{w.planNaechte}</td><td>{euro(w.prognose)}</td><td>{w.istNaechte}</td><td>{euro(w.istKosten)}</td>
-            <td>{euro(w.abweichung)}{w.abweichungPz != null && ` (${w.abweichungPz.toLocaleString("de-DE")} %)`}</td></tr>))}</tbody></table>
+          <tr key={w.kw}><td>{w.label}</td><td>{w.planNaechte}</td><td>{euro(w.prognose)}</td><td>{w.istNaechte}{w.stand !== "vorbei" && w.istNaechte > 0 ? ` ${tt("gebucht")}` : ""}</td><td>{euro(w.istKosten)}</td>
+            <td>{w.stand === "kommt" ? tt("noch nicht begonnen") : w.stand === "laeuft" ? tt("läuft noch") : euro(w.abweichung)}{w.abweichungPz != null && ` (${w.abweichungPz.toLocaleString("de-DE")} %)`}</td></tr>))}</tbody></table>
     </div>
   );
 }

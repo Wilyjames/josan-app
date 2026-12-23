@@ -201,7 +201,11 @@ export function faelleAusPlan({
     //  qu'il a ailleurs, d'où part sa route — se prend au premier jour qui
     //  en porte un : c'est de là qu'il partira.
     // ============================================================
-    const bettTage = (tage.length ? tage : [tag])
+    // A4 23.12 : la question « a-t-il un lit ? » porte sur les jours qui viennent. Le plan garde les mois passés, et
+    // un homme logé depuis lundi restait « Unterkunft prüfen » à cause d'un jour d'août. Mission entièrement passée :
+    // ses jours, comme avant.
+    const abHeute = tage.filter((t) => t >= tag);
+    const bettTage = (abHeute.length ? abHeute : tage.length ? tage : [tag])
       .map((t) => bettFuerBaustelle(haeuser, (ma && ma.id) || e.name, t, e.baustelle));
     const mitBett = bettTage.filter((x) => x && x.hier).length;
     const vollHier = bettTage.length > 0 && mitBett === bettTage.length;
