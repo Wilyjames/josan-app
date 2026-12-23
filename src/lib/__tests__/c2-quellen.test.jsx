@@ -53,7 +53,7 @@ describe("② une clé AN", () => {
   it("rechnung_fehlt : la source de la semaine ouverte, rien d'autre", () => {
     F._readFromFuerBank({ [C2_SCHALTER.rechnung_fehlt]: "an" });
     const w = lauf({ drole: "lnb", week: WEEK }).raus[0];
-    expect(w).toEqual({ rechnungFehlt: [{ id: "48|0", baustelle: "Nord", tag: "2026-11-23" }] });
+    expect(w).toMatchObject({ rechnungFehlt: [{ id: "48|0", baustelle: "Nord", tag: "2026-11-23", woche: "KW 48" }] }); expect(Object.keys(w)).toEqual(["rechnungFehlt"]);
     expect(lauf({ drole: "lnb", week: null }).raus[0]).toBe(C2_LEER);
   });
   it("une source pas encore lue (requête) reste absente du monde : la règle se tait", () => {
