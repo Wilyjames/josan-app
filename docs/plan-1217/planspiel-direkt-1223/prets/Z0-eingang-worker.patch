@@ -1,0 +1,130 @@
+diff --git a/src/modules/planspielFassung/direkt/__tests__/hintergrund.test.js b/src/modules/planspielFassung/direkt/__tests__/hintergrund.test.js
+index a72fd7cbcf5..ac1e3aa9bee 100644
+--- a/src/modules/planspielFassung/direkt/__tests__/hintergrund.test.js
++++ b/src/modules/planspielFassung/direkt/__tests__/hintergrund.test.js
+@@ -1,6 +1,6 @@
+ // Die 16 Szenen im Worker: dieselbe Rechnung wie in der Seite; ohne Worker, bei einer Panne oder nach dem Abbruch nie ein Loch.
+ import { afterEach, describe, it, expect, vi } from 'vitest'
+-import { szenenImHintergrund, _workerFabrik } from '../hintergrund.js'
++import { szenenImHintergrund, sucheImHintergrund, _workerFabrik } from '../hintergrund.js'
+ import { teil } from '../teile/szenen.js'
+ import { laufen } from '../lauf.js'
+ import { kontextNeu } from '../kontext.js'
+@@ -29,4 +29,11 @@ describe('direkt · hintergrund', () => {
+     await vi.waitFor(() => expect(los).toEqual(['a'])); frei.a(); await vi.waitFor(() => expect(los).toEqual(['a', 'w', 'b'])); frei.b(); await vi.waitFor(() => expect(los).toEqual(['a', 'w', 'b', 'c'])); frei.c(); frei.w()
+     expect((await p).bericht.map((e) => e.zustand)).toEqual(['fertig', 'fertig', 'fertig', 'fertig'])
+   })
++  it('die drei Suchen von `eingang`: derselbe Worker, eigene Aufgabe; halbe Antwort = keine; ohne Worker dasselbe Ergebnis wie einzeln gerechnet', async () => {
++    const ganz = { VORSCHLAG: { gelesen: true }, HEUTEROT: { gelesen: true }, ZIELE: { gelesen: true } }; const da = mit((w) => w.onmessage({ data: { nr: 1, wert: ganz } }))
++    expect(await sucheImHintergrund(EIN())).toEqual(ganz); expect(da[0].m.art).toBe('suche'); zurueck(); mit((w) => w.onmessage({ data: { nr: 1, wert: { VORSCHLAG: {} } } })); expect(await sucheImHintergrund(EIN())).toBe(null); zurueck()
++    const OZ = await import('../../../planspiel1215/host/plan1222/optimum/zwillingModell.js'), { merkNeu } = await import('../../../planspiel1215/host/plan1222/simkern/index.js'), { sucheRechnen } = await import('../kommt/sucheRechnen.js'), W = await import('../../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js')
++    const E = { stand: W.voll(), heute: W.MO, jetzt: Math.floor(Date.parse(W.MO + 'T05:00:00Z') / 60000) }, r = await sucheRechnen(E, { OZ, merk: merkNeu() }); expect(r.VORSCHLAG.gelesen && r.HEUTEROT.gelesen && r.ZIELE.gelesen).toBe(true)
++    expect(structuredClone(r)).toEqual({ VORSCHLAG: OZ.vorschlagen(E), HEUTEROT: OZ.heuteLesen(E), ZIELE: OZ.zieleVon(E) })
++  })
+ })
+diff --git a/src/modules/planspielFassung/direkt/hintergrund.js b/src/modules/planspielFassung/direkt/hintergrund.js
+index 57aff1d516f..7459d4df702 100644
+--- a/src/modules/planspielFassung/direkt/hintergrund.js
++++ b/src/modules/planspielFassung/direkt/hintergrund.js
+@@ -15,16 +15,19 @@ export function _workerFabrik(f) { const alt = fabrik; fabrik = f; return () =>
+ const ausgefallen = (wert) => Object.values(wert).some((x) => x && x.r && String(x.r.grund || '').startsWith('Nicht gerechnet:'))
+ 
+ /** Les scènes de cet état → leur valeur, ou null (à calculer dans la page). Un passage abandonné : l'erreur du signal. */
+-export function szenenImHintergrund(EIN, { signal = null, maxMs = WORKER_MAX_MS } = {}) {
++export const szenenImHintergrund = (EIN, o) => rufen(EIN, null, (w) => !ausgefallen(w), o)
++/** Les trois recherches d'`eingang` → { VORSCHLAG, HEUTEROT, ZIELE }, ou null (à calculer dans la page). */
++export const sucheImHintergrund = (EIN, o) => rufen(EIN, 'suche', (w) => !!(w.VORSCHLAG && w.HEUTEROT && w.ZIELE), o)
++function rufen(EIN, art, gut, { signal = null, maxMs = WORKER_MAX_MS } = {}) {
+   let w = null, uhr = null, ab = null
+   const p = new Promise((ja, nein) => {
+     try {
+       if (signal && signal.aborted) throw null
+       if (!fabrik) return ja(null)
+-      w = fabrik(); w.onmessage = (e) => { const d = e.data || {}; if (d.nr === 1) ja(d.fehler || !d.wert || ausgefallen(d.wert) ? null : d.wert) }; w.onerror = () => ja(null); w.onmessageerror = () => ja(null)
++      w = fabrik(); w.onmessage = (e) => { const d = e.data || {}; if (d.nr === 1) ja(d.fehler || !d.wert || !gut(d.wert) ? null : d.wert) }; w.onerror = () => ja(null); w.onmessageerror = () => ja(null)
+       if (signal) signal.addEventListener('abort', ab = () => nein(signal.reason || new Error('abgebrochen')), { once: true })
+       uhr = setTimeout(() => ja(null), maxMs)
+-      w.postMessage({ nr: 1, EIN, karte: { ...readFromKarte() }, werkzeuge: Object.keys(v2Werkzeuge()) })
++      w.postMessage({ nr: 1, ...(art ? { art } : {}), EIN, karte: { ...readFromKarte() }, werkzeuge: Object.keys(v2Werkzeuge()) })
+     } catch { if (signal && signal.aborted) nein(signal.reason || new Error('abgebrochen')); else ja(null) }
+   })
+   return p.finally(() => { clearTimeout(uhr); if (ab) signal.removeEventListener('abort', ab); if (w) try { w.terminate() } catch { /* déjà parti */ } })
+diff --git a/src/modules/planspielFassung/direkt/kommt/sucheRechnen.js b/src/modules/planspielFassung/direkt/kommt/sucheRechnen.js
+new file mode 100644
+index 00000000000..ffb40e5d048
+--- /dev/null
++++ b/src/modules/planspielFassung/direkt/kommt/sucheRechnen.js
+@@ -0,0 +1,8 @@
++// Les trois recherches d'`eingang` : le meilleur plan de la semaine, ce qui est rouge aujourd'hui, les buts possibles. Un seul code pour la page et pour le Worker
++// (../szenen.worker.js) : un seul résultat. `pause` : dans la page, l'écran respire entre deux ; la semaine d'abord, dans la mémoire du passage, les trois l'y trouvent.
++export async function sucheRechnen(EIN, { OZ, merk = null, pause = async () => {} }) {
++  if (merk) { OZ.wocheHolen(EIN, merk); await pause() }
++  const VORSCHLAG = OZ.vorschlagen(EIN, { merk }); await pause()
++  const HEUTEROT = OZ.heuteLesen(EIN, { merk }); await pause()
++  return { VORSCHLAG, HEUTEROT, ZIELE: OZ.zieleVon(EIN, { merk }) }
++}
+diff --git a/src/modules/planspielFassung/direkt/szenen.worker.js b/src/modules/planspielFassung/direkt/szenen.worker.js
+index cddf4bbcd5b..44e7f0fa3b9 100644
+--- a/src/modules/planspielFassung/direkt/szenen.worker.js
++++ b/src/modules/planspielFassung/direkt/szenen.worker.js
+@@ -1,5 +1,5 @@
+ // ============================================================
+-//  PLANSPIEL-FASSUNG, DIRECT : LES 16 SCÈNES HORS DU FIL DE L'ÉCRAN (C2-PLAN-BILD, 23.12.2026 ; essai et mesure de K2). Même forme que v2/anschluss/laufWorker.js.
++//  PLANSPIEL-FASSUNG, DIRECT : LES 16 SCÈNES ET LES TROIS RECHERCHES D'`eingang` (art « suche ») HORS DU FIL DE L'ÉCRAN (C2-PLAN-BILD, 23.12.2026 ; essai et mesure de K2). Même forme que v2/anschluss/laufWorker.js.
+ //  Reçoit l'état déjà lu par la page, sa carte des clés et les noms des outils des métiers qu'elle a posés ; rend le résultat du même code que la page.
+ //  Aucun réseau, aucune écriture, aucune clé de session.
+ // ============================================================
+@@ -11,15 +11,17 @@ import { v2WerkzeugeSetzen } from '../../v2/anschluss/werkzeugTor.js'
+ import { schalterLeserSetzen } from '../../../lib/schalterKarte.js'
+ import * as SZ from '../../planspiel1215/host/plan1222/simkern/szenarien.js'
+ import { rechnen, merkNeu } from '../../planspiel1215/host/plan1222/simkern/index.js'
++import * as OZ from '../../planspiel1215/host/plan1222/optimum/zwillingModell.js'
+ import { szenenRechnen } from './kommt/szenenRechnen.js'
++import { sucheRechnen } from './kommt/sucheRechnen.js'
+ 
+ const WERKZEUGE = { fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, artikelStand, materialVerlauf, suchLinks, suchFiche }
+ self.onmessage = async (e) => {
+-  const { nr, EIN, karte, werkzeuge } = e.data || {}
++  const { nr, art = null, EIN, karte, werkzeuge } = e.data || {}
+   try {
+     schalterLeserSetzen(() => karte || {})
+     // un outil que la page n'a pas (encore) reste absent ici aussi : « nicht gelesen », comme chez elle
+     v2WerkzeugeSetzen(Object.fromEntries(Object.entries(WERKZEUGE).filter(([n]) => (werkzeuge || []).includes(n))))
+-    self.postMessage({ nr, wert: await szenenRechnen(EIN, { SZ, rechnen, merk: merkNeu() }) })
++    self.postMessage({ nr, wert: art === 'suche' ? await sucheRechnen(EIN, { OZ, merk: merkNeu() }) : await szenenRechnen(EIN, { SZ, rechnen, merk: merkNeu() }) })
+   } catch (f) { self.postMessage({ nr, fehler: String((f && f.message) || f).slice(0, 200) }) }
+ }
+diff --git a/src/modules/planspielFassung/direkt/teile/eingang.js b/src/modules/planspielFassung/direkt/teile/eingang.js
+index d3849747c21..a5cc9772fc8 100644
+--- a/src/modules/planspielFassung/direkt/teile/eingang.js
++++ b/src/modules/planspielFassung/direkt/teile/eingang.js
+@@ -5,10 +5,12 @@ export const SCHWER_MS = 250
+ let schwer = 0   // la durée des trois, au dernier calcul
+ const pause = () => new Promise((ok) => setTimeout(ok, 0))   // l'écran respire entre deux calculs, et avant le premier : l'état déposé par `appstand` fait redessiner les pages ouvertes
+ import { kernMerk } from '../kern/merk.js'
++import { sucheImHintergrund } from '../hintergrund.js'
++import { sucheRechnen } from '../kommt/sucheRechnen.js'
+ export const teil = {
+-  name: 'eingang', braucht: ['AS'], liefert: ['EIN', 'SK', 'OZ', 'KATALOG', 'VORSCHLAG', 'HEUTEROT', 'ZIELE'],
++  name: 'eingang', daneben: true, braucht: ['AS'], liefert: ['EIN', 'SK', 'OZ', 'KATALOG', 'VORSCHLAG', 'HEUTEROT', 'ZIELE'],
+   tabellen: ['uhr'],   // l'heure (ce qui est encore à venir) ; un changement du plan passe par AS
+-  async rechne(K, { alt = null, spaeter = null } = {}) {
++  async rechne(K, { alt = null, spaeter = null, signal = null } = {}) {
+     const [EI, SK, OZ, KG] = await Promise.all([import('../../../planspiel1215/host/plan1222/simkern/eingang.js'), import('../../../planspiel1215/host/plan1222/simkern/index.js'),
+       import('../../../planspiel1215/host/plan1222/optimum/zwillingModell.js'), import('../../../planspiel1215/lesen/ablaeufeKatalog1217.gen.json')])
+     const KATALOG = KG.default || KG, stand = K.AS.appStand()
+@@ -16,11 +18,9 @@ export const teil = {
+     await pause(); const EIN = EI.eingangAusApp({ stand, katalog: KATALOG, jetzt: K.jetzt })
+     // première vague, et c'était long la dernière fois : la réponse d'avant reste, et `spaeter` le dit ; le passage entier la refait
+     if (spaeter && schwer > SCHWER_MS && alt && ['VORSCHLAG', 'HEUTEROT', 'ZIELE'].every((w) => alt[w])) { for (const w of ['VORSCHLAG', 'HEUTEROT', 'ZIELE']) spaeter.add(w); return { EIN, SK, OZ, KATALOG, VORSCHLAG: alt.VORSCHLAG, HEUTEROT: alt.HEUTEROT, ZIELE: alt.ZIELE } }
+-    const merk = await kernMerk(K); await pause(); let ms = 0; const mass = (f) => { const t = performance.now(), r = f(EIN, { merk }); ms += performance.now() - t; return r }
+-    if (merk) { mass((e) => OZ.wocheHolen(e, merk)); await pause() }   // la semaine d'abord, dans la mémoire du passage : les trois recherches l'y trouvent, et l'écran répond entre les deux
+-    const VORSCHLAG = mass(OZ.vorschlagen); await pause()
+-    const HEUTEROT = mass(OZ.heuteLesen); await pause()
+-    const ZIELE = mass(OZ.zieleVon); schwer = ms
++    // hors du fil de l'écran quand un Worker est là ; sinon ici, en morceaux. Le même code, le même résultat.
++    const t0 = performance.now(), { VORSCHLAG, HEUTEROT, ZIELE } = await sucheImHintergrund(EIN, { signal }) || await sucheRechnen(EIN, { OZ, merk: await kernMerk(K), pause })
++    schwer = performance.now() - t0
+     return { EIN, SK, OZ, KATALOG, VORSCHLAG, HEUTEROT, ZIELE }
+   },
+ }
