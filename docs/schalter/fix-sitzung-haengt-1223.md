@@ -5,7 +5,7 @@
 **Pourquoi** : la bibliothèque de session (auth-js) partage un seul renouvellement entre tous ses appelants, sans échéance. Si le réseau ne tranche jamais la
 requête, l'écran « Die Sitzung ließ sich noch nicht laden » reste, même serveur revenu ; « Erneut versuchen » n'aide pas, seul un rechargement en sort.
 
-**Ce que fait la clé** (`src/lib/sitzungErneuern.js`, posé sur le `fetch` du client dans `src/supabase.js`) : la requête suspendue est coupée au bout de 20 s, puis
+**Ce que fait la clé** (`src/lib/sitzungErneuern.js`, posé sur le `fetch` de la partie session du client, dans `src/supabase.js`) : la requête suspendue est coupée au bout de 20 s, puis
 30, 45 et 60 s, et renvoyée 2 à 5 s après. auth-js ne voit qu'une seule demande, plus longue : rien n'est effacé, personne n'est déconnecté.
 - **Un seul renouvellement à la fois, tous onglets compris** : verrou du navigateur, tenu jusqu'à ce que le nouveau jeton soit enregistré. Un onglet qui attend
   relit la session enregistrée et la prend : il n'envoie rien.
