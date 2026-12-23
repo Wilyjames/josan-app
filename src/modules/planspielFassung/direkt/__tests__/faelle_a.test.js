@@ -15,6 +15,11 @@ describe('faelle_a', () => {
     expect(f.tuev).toMatchObject({ titel: 'XX-AB 1: der TÜV ist abgelaufen', person: 'Vera Wagen', objekte: ['fahrzeug:f1', 'schicht:4-4'], baustelle: 'Wagenau', stunden: 1.5 }); expect(f.tuev.was).toMatch(/an einem Tag vergeben/)
   })
   it('kein Befund, kein Fall: eine Abwesenheit ist keine Absage', async () => { expect((await faelleLauf(faelleWelt('2026-12-23', { leer: true }))).FAELLE_A).toEqual([]) })
+  it('ein nicht gelesenes Haus nimmt nur seine Sorten mit, und sagt es', async () => {
+    const w = faelleWelt('2026-12-23'); w.werte.BAU.fuhrpark = { m: null }; const r = await faelleLauf(w)
+    expect(r.FAELLE_A.map((x) => x.sorteId)).toEqual(['niemand', 'posten', 'abgesagt', 'zusage']); expect(r.nichtGelesen).toEqual([{ sorte: 'TÜV abgelaufen', grund: 'Fuhrpark: nicht gelesen' }])
+    expect((await faelleLauf(faelleWelt('2026-12-23'))).nichtGelesen).toEqual([])
+  })
   it('ein Fahrzeug-Punkt von heute geht vor dem Vorschlag der Woche; ohne beides kein Fall', async () => {
     const w = faelleWelt('2026-12-23'); w.werte.VORSCHLAG = { optionen: [{ schritte: [{ schichtId: `${w.wk}|4|4`, fahrzeugId: 'f1' }] }] }
     expect(je((await faelleLauf(w)).FAELLE_A).fahrzeug).toMatchObject({ baustelle: 'Wagenau', weitere: '1 Schicht der Woche braucht dafür ein anderes Fahrzeug' })
