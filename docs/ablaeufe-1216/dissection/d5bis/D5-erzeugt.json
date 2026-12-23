@@ -4553,6 +4553,13 @@
    "wo": [
     "src/modules/planspiel1215/host/plan1222/ville-uploads/hoeren.js:28"
    ]
+  },
+  {
+   "titel": "P.zurueck in hoeren (wirtschaft/frisch.js)",
+   "grund": "hört, wenn die Seite wieder sichtbar wird (visibilitychange), und liest die Kosten neu ; schreibt nichts, nur der Name gleicht einer Porte",
+   "wo": [
+    "src/modules/planspiel1215/host/plan1222/wirtschaft/frisch.js:47"
+   ]
   }
  ],
  "zaehlung_gestes": {
