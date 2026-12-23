@@ -7,7 +7,8 @@
 --      · chaque compte du bureau ne range et ne lit que LE SIEN ; personne d'autre, pas même la direction ;
 --      · la place porte l'état des droits (rôles, matrice, droits par compte, profil actif) : un droit changé, et l'ancien résultat n'est plus lisible ;
 --      · tout ou rien (FAELLE et DRAN ensemble), jamais en arrière, l'heure est celle de la LECTURE, 2 Mo au plus.
---   ③ zwilling_schirm_mein_lesen rend en plus `direkt` : { FAELLE, DRAN, gelesen_am } ou { …null, grund }.
+--   ③ zwilling_schirm_mein_lesen rend en plus `direkt` : { inhalt: { FAELLE, DRAN }, gelesen } ; les deux à null = rien de rangé.
+--   Noms et forme : ceux de zwillingNeu/kern/anschluss.js (Z0) : zwilling_neu_berechnet_lesen() → null ou { inhalt, gelesen } ; zwilling_neu_berechnet_ablegen(p_gelesen, p_inhalt).
 -- Table neuve : RLS allumée, aucune politique, aucun droit : seules les deux fonctions y touchent.
 -- Inverse : supabase/rollback/20261223207000_zwilling_schirm_fuer_dich_inverse.sql
 -- =============================================================================
@@ -15,7 +16,7 @@ create table if not exists public.zwilling_schirm_ablage (
   konto uuid primary key references public.profiles(id) on delete cascade,
   rechte text not null,
   gelesen_am timestamptz not null,
-  teile jsonb not null check (jsonb_typeof(teile) = 'object')
+  inhalt jsonb not null check (jsonb_typeof(inhalt) = 'object')
 );
 alter table public.zwilling_schirm_ablage enable row level security;
 revoke all on table public.zwilling_schirm_ablage from public, anon, authenticated;
@@ -36,7 +37,7 @@ $$;
 revoke all on function public.zwilling_schirm_rechte_stand(uuid) from public, anon, authenticated;
 grant execute on function public.zwilling_schirm_rechte_stand(uuid) to service_role;
 
-create or replace function public.zwilling_schirm_ablegen(p_gelesen timestamptz, p_teile jsonb)
+create or replace function public.zwilling_neu_berechnet_ablegen(p_gelesen timestamptz, p_inhalt jsonb)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   ich uuid := public.zwilling_schirm_konto();
@@ -44,35 +45,33 @@ declare
   v_r text := public.zwilling_schirm_rechte_stand(ich);
   v_n int;
 begin
-  if p_gelesen is null or p_gelesen < now() - interval '1 day' or p_teile is null or jsonb_typeof(p_teile) <> 'object' or octet_length(p_teile::text) > 2097152 then
+  if p_gelesen is null or p_gelesen < now() - interval '1 day' or p_inhalt is null or jsonb_typeof(p_inhalt) <> 'object' or octet_length(p_inhalt::text) > 2097152 then
     raise exception 'Ungültige Angabe' using errcode = '22023';
   end if;
-  if (select count(*) from jsonb_object_keys(p_teile)) <> 2 or jsonb_typeof(p_teile -> 'FAELLE') is distinct from 'object' or jsonb_typeof(p_teile -> 'DRAN') is distinct from 'object' then
+  if (select count(*) from jsonb_object_keys(p_inhalt)) <> 2 or jsonb_typeof(p_inhalt -> 'FAELLE') is distinct from 'object' or jsonb_typeof(p_inhalt -> 'DRAN') is distinct from 'object' then
     raise exception 'FAELLE und DRAN gehören zusammen' using errcode = '22023';
   end if;
-  insert into public.zwilling_schirm_ablage as a (konto, rechte, gelesen_am, teile) values (ich, v_r, v_am, p_teile)
-  on conflict (konto) do update set rechte = excluded.rechte, gelesen_am = excluded.gelesen_am, teile = excluded.teile
+  insert into public.zwilling_schirm_ablage as a (konto, rechte, gelesen_am, inhalt) values (ich, v_r, v_am, p_inhalt)
+  on conflict (konto) do update set rechte = excluded.rechte, gelesen_am = excluded.gelesen_am, inhalt = excluded.inhalt
    where a.rechte <> excluded.rechte or a.gelesen_am < excluded.gelesen_am;
   get diagnostics v_n = row_count;
   if v_n = 0 then return jsonb_build_object('ok', false, 'grund', 'aelter'); end if;
-  return jsonb_build_object('ok', true, 'gelesen_am', v_am);
+  return jsonb_build_object('ok', true, 'gelesen', v_am);
 end;
 $$;
-revoke all on function public.zwilling_schirm_ablegen(timestamptz, jsonb) from public, anon;
-grant execute on function public.zwilling_schirm_ablegen(timestamptz, jsonb) to authenticated, service_role;
+revoke all on function public.zwilling_neu_berechnet_ablegen(timestamptz, jsonb) from public, anon;
+grant execute on function public.zwilling_neu_berechnet_ablegen(timestamptz, jsonb) to authenticated, service_role;
 
-create or replace function public.zwilling_schirm_ablage_lesen()
+create or replace function public.zwilling_neu_berechnet_lesen()
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare
   ich uuid := public.zwilling_schirm_konto();
-  r jsonb;
 begin
-  select a.teile || jsonb_build_object('gelesen_am', a.gelesen_am) into r from public.zwilling_schirm_ablage a where a.konto = ich and a.rechte = public.zwilling_schirm_rechte_stand(ich);
-  return coalesce(r, jsonb_build_object('FAELLE', null, 'DRAN', null, 'gelesen_am', null, 'grund', 'noch_nicht_hinterlegt'));
+  return (select jsonb_build_object('inhalt', a.inhalt, 'gelesen', a.gelesen_am) from public.zwilling_schirm_ablage a where a.konto = ich and a.rechte = public.zwilling_schirm_rechte_stand(ich));
 end;
 $$;
-revoke all on function public.zwilling_schirm_ablage_lesen() from public, anon;
-grant execute on function public.zwilling_schirm_ablage_lesen() to authenticated, service_role;
+revoke all on function public.zwilling_neu_berechnet_lesen() from public, anon;
+grant execute on function public.zwilling_neu_berechnet_lesen() to authenticated, service_role;
 
 create or replace function public.zwilling_schirm_getan_heute()
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
@@ -137,7 +136,7 @@ begin
     v_t := v_t || jsonb_build_object('entscheidungen', null); v_n := v_n || public.zwilling_schirm_weil('entscheidungen', sqlstate);
   end;
   begin
-    v_t := v_t || jsonb_build_object('direkt', public.zwilling_schirm_ablage_lesen());
+    v_t := v_t || jsonb_build_object('direkt', coalesce(public.zwilling_neu_berechnet_lesen(), jsonb_build_object('inhalt', null, 'gelesen', null)));
   exception when others then
     v_t := v_t || jsonb_build_object('direkt', null); v_n := v_n || public.zwilling_schirm_weil('direkt', sqlstate);
   end;

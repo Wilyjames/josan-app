@@ -32,15 +32,15 @@ try {
   let [n, d] = zahl("alt"); sag(n > d && d === N, `ohne Reservierung: ${d} Aufträge, ${n} mal geschrieben (der Fehler von heute zeigt sich)`);
   // avec : réserver ; écrire seulement si on a la marque ; conclure avec elle
   neu("neu"); I = ids("neu"); t = start();
-  await Promise.all(Array.from({ length: S }, (_, k) => sitzung(t + I.map((id) => `select r ->> 'marke' as m, coalesce((r ->> 'reserviert')::boolean, false) as da from (select public.zwilling_auftrag_reservieren('${id}') r) x \\gset
+  await Promise.all(Array.from({ length: S }, (_, k) => sitzung(t + I.map((id) => `select r ->> 'marke' as m, coalesce((r ->> 'reserviert')::boolean, false) as da from (select public.zwilling_auftrag_einmal_reservieren('${id}') r) x \\gset
 \\if :da
-insert into public.geschrieben values ('${id}', ${k}, 'neu'); select pg_sleep(0.002); select 1 from public.zwilling_auftrag_abschliessen('${id}', :'m', true);
+insert into public.geschrieben values ('${id}', ${k}, 'neu'); select pg_sleep(0.002); select 1 from public.zwilling_auftrag_einmal_abschliessen('${id}', :'m', true);
 \\endif`).join("\n"))));
   [n, d] = zahl("neu"); const wer = +sql("select count(distinct sitzung) from public.geschrieben where wie = 'neu'"), fertig = +sql("select count(*) from public.zwilling_auftraege where schluessel like 'neu%' and status = 'ausgefuehrt' and reserviert_mal = 1");
   sag(n === N && d === N && fertig === N, `mit Reservierung: ${d} Aufträge, ${n} mal geschrieben, ${fertig} fertig, ${wer} von ${S} Sitzungen haben welche bekommen`);
   // l'appareil meurt : expiré, douze sessions le veulent, une seule l'a, et elle sait que c'est une reprise
-  neu("tot"); I = ids("tot").slice(0, 20); for (const id of I) sql(`select public.zwilling_auftrag_reservieren('${id}')`); sql("update public.zwilling_auftraege set reserviert_bis = clock_timestamp() - interval '1 second' where schluessel like 'tot%'"); t = start();
-  await Promise.all(Array.from({ length: S }, (_, k) => sitzung(t + I.map((id) => `insert into public.geschrieben select '${id}', ${k}, 'tot' from (select public.zwilling_auftrag_reservieren('${id}') r offset 0) x where (r ->> 'reserviert')::boolean and (r ->> 'wiederholt')::boolean;`).join("\n"))));
+  neu("tot"); I = ids("tot").slice(0, 20); for (const id of I) sql(`select public.zwilling_auftrag_einmal_reservieren('${id}')`); sql("update public.zwilling_auftraege set reserviert_bis = clock_timestamp() - interval '1 second' where schluessel like 'tot%'"); t = start();
+  await Promise.all(Array.from({ length: S }, (_, k) => sitzung(t + I.map((id) => `insert into public.geschrieben select '${id}', ${k}, 'tot' from (select public.zwilling_auftrag_einmal_reservieren('${id}') r offset 0) x where (r ->> 'reserviert')::boolean and (r ->> 'wiederholt')::boolean;`).join("\n"))));
   [n, d] = zahl("tot"); sag(n === 20 && d === 20, `nach Ablauf der Frist: ${d} Aufträge, ${n} mal neu reserviert, als Wiederholung gemeldet`);
 } finally { try { los(BIN + "/pg_ctl", ["-D", D + "/d", "-m", "immediate", "stop"]); } catch { /* pas démarré */ } fs.rmSync(D, { recursive: true, force: true }); }
 process.exit(gut ? 0 : 1);

@@ -13,7 +13,7 @@ import { wocheBauen } from "../../../scripts/planspiel-abnahme-1222/woche.mjs";
 import { grossMachen } from "../../../scripts/zwilling-neu-1223/gross.mjs";
 
 const NEU = "zwilling:nach_planspiel_1223", J = JSON.stringify;
-const DATEIEN = ["20261223200000_zwilling_schirm_socle", "20261223201000_zwilling_schirm_mein", "20261223202000_zwilling_schirm_steuerung", "20261223203000_zwilling_schirm_entscheidungen", "20261223204000_zwilling_schirm_ablaeufe", "20261223207000_zwilling_schirm_fuer_dich", "20261223208000_zwilling_steuerung_lesen"];
+const DATEIEN = ["20261223200000_zwilling_schirm_socle", "20261223201000_zwilling_schirm_mein", "20261223202000_zwilling_schirm_steuerung", "20261223203000_zwilling_schirm_entscheidungen", "20261223204000_zwilling_schirm_ablaeufe", "20261223207000_zwilling_schirm_fuer_dich", "20261223208000_zwilling_schirm_pult", "20261223209000_zwilling_schirm_echtzeit", "20261223210000_zwilling_schirm_ablaeufe_mehr", "20261223212000_zwilling_schirm_lage"];
 const AN = ["zwilling:regler_1213", "zwilling:mein_zwilling_1205", "zwilling:katalog_verteilung_1213", "zwilling:q2_konzept_1213", "zwilling:ein_zustand_1213", "zwilling:nur_hauptprofil_1213", "zwilling:leitstand_voll_1213", "zwilling:autopilot_1214",
   "zwilling:bereich_stopp_1218", "zwilling:mein_profil_schritte_1208", "netz:profil_empfang_1206", "netz:profil_teile_1206", "netz:frist_mindest_1208", "tagesbericht:modul", "tagesbericht:ablauf", "perf:zwilling_regler_lesen_1222", "concept:jumeau_ablaeufe_1216", "netz:motor_1201", "netz:stufen_1201"];
 const BUERO = KONTEN.filter((k) => !["mitarbeiter", "sakra"].includes(k.drole)).map((k) => k.drole);
@@ -43,7 +43,7 @@ afterAll(async () => { if (db) await db.close(); });
 
 describe("zwilling:nach_planspiel_1223 · les lectures d'écran", () => {
   it("① clé AUS : fermé ; Mitarbeiter et visiteur : refusés ; « Mein Zwilling » d'aujourd'hui ne change pas", async () => {
-    const S = ["zwilling_schirm_mein_lesen()", "zwilling_schirm_steuerung_lesen()", "zwilling_schirm_entscheidungen_lesen()", "zwilling_schirm_ablaeufe_lesen()"];
+    const S = ["zwilling_schirm_lage_lesen()", "zwilling_schirm_mein_lesen()", "zwilling_schirm_steuerung_lesen()", "zwilling_schirm_entscheidungen_lesen()", "zwilling_schirm_ablaeufe_lesen()"];
     await karte({}); for (const s of S) expect((await ruf("chefin", s)).code, s).toBe("55000");
     const vorher = {}; for (const p of BUERO) vorher[p] = [await ruf(p, "tagesbericht_mein_zwilling_lesen()"), ohneZeit(await ruf(p, "zwilling_mein_zwilling_profil_lesen()"))];
     // le profil actif seul (mein_fokus) ou tous mes profils : un compte à quatre profils, clé AUS contre clé AN
@@ -104,17 +104,36 @@ describe("zwilling:nach_planspiel_1223 · les lectures d'écran", () => {
   it("⑥ les chaînes en cours avec leurs tâches ; le détail d'une chaîne et d'un Ablauf", async () => {
     const r = await ruf("einsatzleiter", "zwilling_schirm_ablaeufe_lesen()"), l = r.teile.laufend, K = JSON.parse((await q("select value from public.app_state where key='state:ketten'"))[0].value), T = JSON.parse((await q("select value from public.app_state where key='state:koordination'"))[0].value).todos;
     const auf = K.filter((k) => !k.abgebrochen && (k.kette === "funktion_folge" ? k.kontext.folge.schritte.some((s) => !T.some((t) => t.id === `kette:${k.id}:folge_${s.nr}` && ["erledigt", "geprueft"].includes(t.status))) : (k.schritte || [{}]).some((s) => s.stand !== "erledigt")));
-    expect(l.gesamt).toBe(K.length); expect(l.offen).toBe(auf.length); expect(l.ketten).toEqual(auf); expect(l.todos).toEqual(T.filter((t) => auf.some((k) => String(t.id).startsWith(`kette:${k.id}:`))));
+    expect(l.gesamt).toBe(K.length); expect(l.offen).toBe(auf.length); expect(l.ketten).toEqual(auf); expect(l.fertig_heute.ketten.every((k) => !auf.includes(k))).toBe(true); expect(l.todos).toEqual(T.filter((t) => auf.some((k) => String(t.id).startsWith(`kette:${k.id}:`))));
     expect(r.teile.netz).toBeNull(); expect(weil(r, "netz")).toBe("kein_recht"); expect(Array.isArray((await ruf("chefin", "zwilling_schirm_ablaeufe_lesen()")).teile.netz)).toBe(true);
     const e = await ruf("chefin", `zwilling_schirm_ablaeufe_lesen('${auf[0].id}')`); expect(e.teile.laufend.ketten).toEqual([auf[0]]);
     const a = await ruf("chefin", "zwilling_schirm_ablaeufe_lesen('d1_app_woche_anlegen')"); expect(a.teile.auftraege).toHaveLength(50); expect(a.teile.auftraege.every((x) => x.ablauf === "d1_app_woche_anlegen")).toBe(true);
   }, 120000);
 
+  it("⑥b finies aujourd'hui, modèle vivant, qui manque aujourd'hui : = les fonctions et la règle d'aujourd'hui", async () => {
+    const lies = async (k) => JSON.parse((await q("select value from public.app_state where key = $1", [k]))[0].value), K = await lies("state:ketten"), S = await lies("state:koordination"), heute = new Intl.DateTimeFormat("sv", { timeZone: "Europe/Berlin" }).format(new Date()), F = K.filter((k) => k.kette === "funktion_folge" && !k.abgebrochen && k.kontext.folge.schritte.length).slice(0, 4), alt = J(S), vor = (await ruf("chefin", "zwilling_schirm_ablaeufe_lesen()")).teile.laufend;
+    F.forEach((k, i) => { S.todos = S.todos.filter((t) => !String(t.id).startsWith(`kette:${k.id}:`)); k.kontext.folge.schritte.forEach((s, n, a) => S.todos.push({ id: `kette:${k.id}:folge_${s.nr}`, titel: "Probe", status: n % 2 ? "geprueft" : "erledigt", erledigtAm: i === 1 ? "2030-01-01T10:00:00.000Z" : i === 2 ? null : n === a.length - 1 ? new Date().toISOString() : "2026-01-05T10:00:00.000Z" })); });   // 0 et 3 : aujourd'hui ; 1 : un autre jour ; 2 : sans heure
+    await db.query("update public.app_state set value = $1 where key = 'state:koordination'", [J(S)]); const r = await ruf("chefin", "zwilling_schirm_ablaeufe_lesen()"), l = r.teile.laufend, soll = [F[0], F[3]].map((k) => k.id).sort();
+    expect(l.fertig_heute.ketten.map((k) => k.id).filter((x) => F.some((k) => k.id === x)).sort()).toEqual(soll); expect(l.fertig_heute.todos.filter((t) => t.id.startsWith(`kette:${F[0].id}:`))).toHaveLength(F[0].kontext.folge.schritte.length); expect(l.ketten.some((k) => F.some((x) => x.id === k.id))).toBe(false); expect(l.gesamt).toBe(vor.gesamt); expect(l.offen).toBeLessThan(vor.offen);
+    for (const k of l.fertig_heute.ketten) expect(l.fertig_heute.todos.filter((t) => t.id.startsWith(`kette:${k.id}:`)).map((t) => t.erledigtAm).filter(Boolean).map((x) => new Intl.DateTimeFormat("sv", { timeZone: "Europe/Berlin" }).format(new Date(x))).sort().pop()).toBe(heute);
+    await karte({ [NEU]: "an", "netz:dossier_profil_aktuell_1208": "an", "netz:zwilling_verlauf_1201": "an" }); const c = await ruf("chefin", "zwilling_schirm_ablaeufe_lesen()"), v = await ruf("chefin", "netz_zwilling_verlauf(1)"), dm = await ruf("chefin", "netz_dossier_profil_lesen(null)"); expect(c.teile.dossier_modell).toEqual(dm); expect(dm.ketten).toBeTruthy();
+    const nurHeute = v.funktionen.map((f) => ({ id: f.id, ohne_traeger: f.ohne_traeger.filter((d) => d === v.stichtag), ohne_vertretung: f.ohne_vertretung.filter((d) => d === v.stichtag) })); expect(c.teile.funktionen).toEqual(nurHeute); expect(nurHeute.length).toBeGreaterThan(3); expect(new Set(nurHeute.map((f) => f.ohne_vertretung.length)).size + new Set(nurHeute.map((f) => f.ohne_traeger.length)).size).toBeGreaterThan(2);
+    const e = await ruf("einsatzleiter", "zwilling_schirm_ablaeufe_lesen()"); expect(e.teile.funktionen).toBeNull(); expect(weil(e, "funktionen")).toBe("kein_recht"); await karte({ [NEU]: "an", "netz:dossier_profil_aktuell_1208": "aus" }); expect(weil(await ruf("chefin", "zwilling_schirm_ablaeufe_lesen()"), "dossier_modell")).toBe("aus");
+    await karte({ [NEU]: "an" }); await db.query("update public.app_state set value = $1 where key = 'state:koordination'", [alt]);
+  }, 120000);
+
+  it("⑥c la Lage : la file = zwilling_fakten_lesen, profil par profil, sans rien marquer ; les listes du compte et le dernier calcul", async () => {
+    await karte({ [NEU]: "an" }); const klingel = async () => (await q("select count(*)::int n from public.zwilling_fakt_klingel"))[0].n; await ruf("chefin", "zwilling_fakten_lesen()", true); let n = 0, neu = 0;   // les faits du Netz recopiés d'abord
+    for (const p of BUERO) { const v = await klingel(), r = await ruf(p, "zwilling_schirm_lage_lesen()", true); expect(await klingel(), p).toBe(v); const { netz_gelesen, ...a } = await ruf(p, "zwilling_fakten_lesen()"), o = (x) => [...x].sort((u, w) => (u.id < w.id ? -1 : 1)); expect(netz_gelesen).toBe(true); expect(o(r.teile.fakten.fakten), p).toEqual(o(a.fakten)); expect([r.teile.fakten.ich, r.teile.fakten.vertreten]).toEqual([a.ich, a.vertreten]); n += a.fakten.length; neu += a.fakten.filter((f) => f.neu).length; expect(r.teile.direkt).toEqual({ inhalt: null, gelesen: null }); expect(weil(r, "konto")).toBe("aus"); }
+    expect(n).toBeGreaterThan(100); expect(neu).toBeGreaterThan(0); expect(neu).toBeLessThan(n);
+    await db.exec("create function public.josan_konto_lesen() returns jsonb language sql stable as $f$ select jsonb_build_object('auftraege', jsonb_build_object('wer', auth.uid())) $f$"); expect((await ruf("qm", "zwilling_schirm_lage_lesen()")).teile.konto.auftraege.wer).toBe(KONTEN.find((k) => k.drole === "qm").id); await db.exec("drop function public.josan_konto_lesen()");
+  }, 300000);
+
   it("⑦ rien n'est écrit : les quatre lectures sont STABLE et la base est la même après", async () => {
     const stand = async () => (await q("select (select sum(hashtext(z::text)::bigint) from public.zwilling_fakten z)::text || (select sum(hashtext(a::text)::bigint) from public.zwilling_auftraege a)::text || (select count(*) from public.zwilling_fakt_klingel)::text s"))[0].s, vor = await stand();
-    for (const s of ["mein", "steuerung", "entscheidungen", "ablaeufe"]) await ruf("chefin", `zwilling_schirm_${s}_lesen()`, true); expect(await stand()).toBe(vor);
+    for (const s of ["lage", "mein", "steuerung", "entscheidungen", "ablaeufe"]) await ruf("chefin", `zwilling_schirm_${s}_lesen()`, true); expect(await stand()).toBe(vor);
     const f = await q("select proname, provolatile, prosecdef, proconfig::text c, has_function_privilege('anon', oid, 'execute') anon from pg_proc where proname ~ '^zwilling_schirm_|profil_schritte_1223$' and pronamespace = 'public'::regnamespace");
-    expect(f.length).toBeGreaterThan(15); for (const x of f) expect([x.provolatile === "v", x.prosecdef, x.c, x.anon], x.proname).toEqual([x.proname === "zwilling_schirm_ablegen", true, '{"search_path=\\"\\""}', false]);
+    expect(f.length).toBeGreaterThan(15); for (const x of f) expect([x.provolatile === "v", x.prosecdef, x.c, x.anon], x.proname).toEqual([x.proname === "zwilling_schirm_echtzeit", true, '{"search_path=\\"\\""}', false]);
   }, 120000);
 
   it("⑧ le retour rend l'état d'avant au caractère ; la pose se rejoue", async () => {
