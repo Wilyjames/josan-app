@@ -185,7 +185,7 @@ Correction : j'avais d'abord annoncé « six rouges, comme la base ». C'était 
 `c4/h98-lage-wahr2-1223` @ 2a0e8271839, base konto 22a016a88b2 + (c) 555fb7f396e. Remplace `c4/h98-lage-wahr-1223` (à ne pas réunir).
 - Clé josan:zwilling_eins_1223 : une Absage envoyée en message se voit dans « Heute im Einsatz » (sans le motif) ; « LN fehlt » ouvre l'onglet « Fehlend » ; dans la Lage, « Ansehen » au lieu de « Zur Lage » ; la tuile « ohne LN » dit combien manquent, sont à prüfen, viennent encore.
 - « nicht alles geladen » : la version C4 (lageEhrlich.js) est gardée ; ajouté là où elle ne passait pas.
-- Clé ln:lage_zuerst_1223 (éteinte) : la situation en haut des Leistungsnachweise. Pas regardée de nouveau sur cette base.
+- Clé ln:lage_zuerst_1223 (éteinte) : la situation en haut des Leistungsnachweise. Vue sur cette base : 360 clair et sombre, 1440 clair ; 4 + 3 + 2 + 13 = 22 Einsatztage. Captures S5-LN-LAGE-ZUERST-H98.jpg, S5-LAGE-LN-FEHLEND.jpg.
 - Tests : 2 791 verts, 6 rouges au premier passage ; ma-optionen réparé (deux commits de S5 n'étaient pas nommés : ce rouge de konto venait de moi). Cinq restent, dans des fichiers non touchés ici : entlasten-1215, ma-karten-1222, titel-normal-ma-1222, puls-1218, krise-selbst-1217. Les tests de navigateur n'ont pas été joués.
 - Clé éteinte, 360 : lohn identique au pixel ; chefin et einsatzleiter : mêmes mots que konto, seul change l'ordre d'une liste de Nachweise, qui change aussi entre deux passages de konto lui-même.
 - Clé allumée : vu à 360 clair (chefin, einsatzleiter), « LN fehlt » arrive bien sur « Fehlend 3 ».
