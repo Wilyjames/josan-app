@@ -31,7 +31,7 @@ import { clean } from "../../lib/format.js";
 // calendaire de la maison. Cet écran s'en écrivait un second (getFullYear /
 // getMonth / getDate), qui lit le fuseau de l'APPAREIL, et ailleurs il passait
 // une Date à `clean`, qui en rend « Mon Sep 07 2026 ».
-import { berlinTag } from "../../lib/dates.js";
+import { anzeigeTag, berlinTag, isoDay } from "../../lib/dates.js";
 import { aktenRegisterAus, akteZuordnen } from "../../lib/akte.js";
 // Les compteurs d'AKTE vivent au carnet des documentations (`akte|<année>`,
 // lib/akte.js l.14) : la clé « dienste » lue ici jusqu'au 29.09 n'existait
@@ -950,7 +950,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
                   aria-pressed={a.anr === gewaehlteAnr ? "true" : "false"}
                   title={`${tt("Checkliste für")} ${a.anr} · ${a.text}`}
                   onClick={() => setAnrWahl({ fuer: zielKennung, anr: a.anr })}>
-                  <b>{a.anr}</b> <span>{a.text}</span>
+                  <b>{a.anr}</b> <span>{a.von && a.bis ? `${anzeigeTag(isoDay(a.von))} – ${anzeigeTag(isoDay(a.bis))} · ${a.tage} ${tt(a.tage === 1 ? "Einsatztag" : "Einsatztage")}` : a.text}</span>
                 </button>
               ))}
             </div>

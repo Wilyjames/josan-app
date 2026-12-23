@@ -293,9 +293,9 @@ function NachfassUrlaub({ profil, antraege = null }) {
                 data-anfrage={a.id}>
                 <span className="qmu-f-n">{a.name || a.maName || a.maId}</span>
                 {a.von ? <span className="qmu-f-n">{anzeigeTag(a.von)}{a.bis && a.bis !== a.von ? ` → ${anzeigeTag(a.bis)}` : ""}</span> : null}
-                <span>{tt("wartet seit (Arbeitsstunden)")}</span>
-                <span className="qmu-z" data-anker="qm.nachfassen-urlaub.alter">
-                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>
+                <span>{tt(antragZeit(a) == null ? "Antragsdatum für dein Profil nicht sichtbar" : "wartet seit (Arbeitsstunden)")}</span>
+                {antragZeit(a) == null ? null : <span className="qmu-z" data-anker="qm.nachfassen-urlaub.alter">
+                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>}
                 {lage.ueberfaellig
                   ? <span className="qmu-z qmu-z-stumm" data-anker="qm.nachfassen-urlaub.ueberfaellig">
                     {tt("Überfällig")}</span>

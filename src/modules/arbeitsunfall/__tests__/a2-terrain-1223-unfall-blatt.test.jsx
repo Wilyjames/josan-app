@@ -21,6 +21,7 @@ describe("Arbeitsunfall melden", () => {
 });
 describe("Bautagebuch für Josan", () => {
   it("der Mitarbeiter fragt nicht an der Bürotür ; das Büro liest wie bisher", async () => {
+    expect(await QUELLEN.betriebBautagebuch({ drole: null, person: { name: "Testperson (erfunden)" } })).toBeNull();   // la forme réelle : drole vide
     expect(await QUELLEN.betriebBautagebuch({ drole: "mitarbeiter" })).toBeNull(); expect(LISTE).not.toHaveBeenCalled();
     expect(await QUELLEN.betriebBautagebuch({ drole: "einsatzleiter" })).toEqual([]); expect(LISTE).toHaveBeenCalledTimes(1);
   });
