@@ -698,7 +698,7 @@ const QmUebersicht=faul(()=>import("../modules/audit/components/QmUebersicht.jsx
 // 08.10.2026 · clause 396 (lot Q6) — l Audit-Mappe : preparer un audit de la DB.
 const AuditMappe=faul(()=>import("../modules/audit/components/AuditMappe.jsx")); const KennzahlenSchirm=faul(()=>import("../modules/kennzahlenSchirm/KennzahlenSchirm.jsx"));   /* T45 (M3, 12.11) : Kennzahlen + Zuständigkeiten unter der Audit-Mappe, GF/Admin, derrière read_from["audit:kennzahlen_schirm"] AUS */
 const AssistentFrage=faul(()=>import("../modules/assistent/components/AssistentFrage.jsx")); const AssistentFrageSpaet=faul(()=>import("../modules/assistent/components/AssistentFrageSpaet.jsx"));   /* M3.perf-plan 11.11 : Wochenplan — le vrai AssistentFrage (64 Ko gz) au premier geste */ const MeineUnterschriften=faul(()=>import("../modules/ma/MeineUnterschriften.jsx"));   /* Q6 (04.11.2026) : « Meine Unterschriften » im MA-Profil */
-const PlanungsPanel=faul(()=>import("../modules/einsatzsteuerung/components/PlanungsPanel.jsx"));
+const BaustelleKarte=faul(()=>import("../modules/einsatzsteuerung/components/BaustelleKarte.jsx"));const PlanungsPanel=faul(()=>import("../modules/einsatzsteuerung/components/PlanungsPanel.jsx"));
 const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
 // 30.09.2026 · D5 (clause 219) — L'AUFGABE-PANEL (F6, section 5 n°10) ENTRE
 // DANS LA VUE « MEINE AUFGABEN ». Il est monté par `AufgabeSchirm`, qui lit le
@@ -10047,7 +10047,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         const kr=clean(D.kritisch).toUpperCase()==="JA";
         const stC=kr?C.red:D.status==="Erfolgreich"?C.green:D.status==="Ausfallschicht bezahlt"?C.amber:String(D.status||"").startsWith("Ausfallschicht")?C.red:D.status==="Problem"?C.amber:D.status==="Storniert"?C.slate:C.line;
         const dd=dayDate(week.monday,d);
-        return(<div key={d} className="k2-day" style={{borderLeft:`4px solid ${stC}`}}>
+        return(<div key={d} data-tag-i={d} className="k2-day" style={{borderLeft:`4px solid ${stC}`}}>
           {/* Wortlaut 374/375 : ce qui manque à CETTE Schicht, nommé là où on
               le remplit, et les deux réponses qui valent information
               (« Kein Material nötig », « Ohne Fahrzeug »). */}
@@ -12180,7 +12180,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         setPlanKonflikte&&setPlanKonflikte(r&&r.offen&&r.offen.length?{tag:week.tag,liste:r.offen}:null);
         if(r&&r.gesetzt===false&&r.grund)throw new Error(r.grund);})}
       onSchliessen={()=>{umbasierteKonflikteVerwerfen(week.tag);setPlanKonflikte&&setPlanKonflikte(null);}}/></div>}{/* QCM PK.1 : « seulement la liste des remplaçants » — une LECTURE, au plan, qui ne rend rien si personne n'a remplace personne */}{qcmP1SchirmAn()&&<ErsatzListe woche={week}/>}
-    {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{renderKasten(week.blocks[openBi],openBi)}</div>}
+    {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{schalterAn("baustelle:karte_1223")&&<BaustelleKarte week={week} bi={openBi} data={data} drole={drole} statusMap={best.statusMap} statusLaedt={best.laedt} nichtGesendet={mae&&vw.urlaubFreigabenStand!=="laedt"?nichtGesendet:null} ausser={planAusser} waState={waState} lnState={lnState} oeffneZiel={oeffneZiel} tagZeigen={()=>setKastenTag(null)} zusatzOeffnen={(d)=>setZDetail({bi:openBi,d})} toast={toast}/>}{renderKasten(week.blocks[openBi],openBi)}</div>}
     {/* 01.10.2026 · LE GARDE-FOU QUI CACHAIT LE MANQUE (mesuré par l'agent L3).
         `lnState||{}` transformait « le flux classique n'a pas été lu » en « lu,
         aucune entrée », et plus aucun code de module ne pouvait retrouver la

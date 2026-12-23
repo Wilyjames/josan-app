@@ -182,6 +182,9 @@ export const SPERRE_APP = Object.freeze([
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
+  Object.freeze(["<div className=\"k2-detail\" id=\"k2-detail\">{schalterAn(\"baustelle:karte_1223\")&&<BaustelleKarte week={week} bi={openBi} data={data} drole={drole} statusMap={best.statusMap} statusLaedt={best.laedt} nichtGesendet={mae&&vw.urlaubFreigabenStand!==\"laedt\"?nichtGesendet:null} ausser={planAusser} waState={waState} lnState={lnState} oeffneZiel={oeffneZiel} tagZeigen={()=>setKastenTag(null)} zusatzOeffnen={(d)=>setZDetail({bi:openBi,d})} toast={toast}/>}{", "<div className=\"k2-detail\" id=\"k2-detail\">{"]),
+  Object.freeze(["data-tag-i={d} className=\"k2-day\"", "className=\"k2-day\""]),
+  Object.freeze(["const BaustelleKarte=faul(()=>import(\"../modules/einsatzsteuerung/components/BaustelleKarte.jsx\"));", ""]),
   Object.freeze(["warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from \"../modules/einsatzsteuerung/karteGruende1223.js\"; import { ", ""]),
   Object.freeze(["import { useVorausNachholen } from \"../modules/zwillingRegler/q2/vorausNachholen1223.js\"; import { prognoseArt } from \"../modules/zwillingRegler/q2/bandPrognose.js\"; ", ""]),
   Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
