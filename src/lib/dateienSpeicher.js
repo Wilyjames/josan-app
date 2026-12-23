@@ -94,6 +94,17 @@ export function objektText(valueText) {
   return valueText == null ? "null" : String(valueText);
 }
 
+/** 637000 (23.12.2026) · LE RENVOI. Quand le serveur a sorti les octets d'app_state (kv_dateien_auslagern), la ligne ne porte
+ *  plus que { name, type, …, ausgelagert: { sha256, bytes } } : le contenu est l'objet du bucket, prouvé par cette empreinte.
+ *  Même règle que `kv_datei_zeiger` au serveur. Rend { sha256, bytes } ou null. */
+export function dateiZeiger(valueText) {
+  if (typeof valueText !== "string" || valueText.length > 4096 || !valueText.includes('"ausgelagert"')) return null;
+  try {
+    const o = JSON.parse(valueText), z = o && !("data" in o) && o.ausgelagert;
+    return z && typeof z === "object" && /^[0-9a-f]{64}$/.test(z.sha256) ? { sha256: z.sha256, bytes: z.bytes } : null;
+  } catch { return null; }
+}
+
 /** sha256 hexadécimal des octets UTF-8 d'un texte (WebCrypto ; null sans lui). */
 export async function sha256Hex(text) {
   const c = globalThis.crypto && globalThis.crypto.subtle;
@@ -157,6 +168,7 @@ export function dateienAnbinden(speicher, {
   };
 
   const ablegen = async (key, valueText) => {
+    if (dateiZeiger(valueText)) { if (nachholen.delete(key)) lokalSchreiben(ls, nachholen); return true; }   // 637000 : un renvoi n'est jamais un contenu — déposé, il écraserait le seul exemplaire
     try {
       const text = objektText(valueText);
       const { error } = await bucket().upload(key, new Blob([text], { type: "application/json" }),
@@ -247,6 +259,35 @@ export function dateienAnbinden(speicher, {
     return { treffer, nachKv };
   };
 
+  // 637000 : une ligne du KV qui n'est qu'un renvoi → le contenu, pris au bucket et prouvé par son empreinte, dans TOUS les modes
+  // (`kv` et `dual` compris : il n'est plus ailleurs). Injoignable ou d'une autre empreinte : la lecture ÉCHOUE, comme un réseau
+  // tombé — jamais un fichier vide, jamais « absent ».
+  const zeigerFolgen = async (key, zeile, opts) => {
+    const z = zeile && dateiZeiger(zeile.value);
+    if (!z) return zeile;
+    const c = ausCache(z.sha256);
+    if (c != null) { zaehler.cacheTreffer += 1; return { ...zeile, value: c }; }
+    let grund = "nicht erreichbar";
+    for (let versuch = 0; versuch < 2; versuch += 1) {
+      try {
+        const url = (await urlsFuer([key], { [key]: z }))[key];
+        const text = url ? await holen(url, opts) : null;
+        if (text != null && (await hash(text)) === z.sha256) { merken(z.sha256, text); zaehler.ausBucket += 1; return { ...zeile, value: text }; }
+        grund = text == null ? "nicht erreichbar" : "andere Prüfsumme";
+      } catch (e) { if (opts && opts.signal && opts.signal.aborted) throw e; grund = "nicht erreichbar"; }
+      urlCache.delete(key);   // jeton neuf : l'origine, pas le CDN
+    }
+    throw new Error("Die Datei konnte nicht aus dem Dateispeicher gelesen werden (" + grund + ")");
+  };
+  const zeigerFolgenViele = async (zeilen, opts) => {
+    const ziele = Object.keys(zeilen || {}).filter((k) => dateiSchluessel(k) && zeilen[k] && dateiZeiger(zeilen[k].value));
+    if (!ziele.length) return zeilen;
+    const aus = { ...zeilen };
+    try { await urlsFuer(ziele, Object.fromEntries(ziele.map((k) => [k, dateiZeiger(zeilen[k].value)]))); } catch { /* chaque clé resignera seule */ }
+    await inGruppen(ziele, async (k) => { aus[k] = await zeigerFolgen(k, zeilen[k], opts); });
+    return aus;
+  };
+
   // Les lectures isolées d'un même instant (une vignette par ligne : Material,
   // Postfach, Chat) partent EN UN lot : une requête d'empreintes, une signature.
   let fenster = null;
@@ -261,26 +302,28 @@ export function dateienAnbinden(speicher, {
   };
 
   speicher.get = async function get(key, frisch, opts) {
-    if (!dateiSchluessel(key) || m(key) !== "storage") return orig.get.call(speicher, key, frisch, opts);
+    if (!dateiSchluessel(key)) return orig.get.call(speicher, key, frisch, opts);
+    const ausKv = async () => zeigerFolgen(key, await orig.get.call(speicher, key, frisch, opts), opts);
+    if (m(key) !== "storage") return ausKv();
     let r;
-    try { r = await imLos(key); } catch { zaehler.ausKv += 1; return orig.get.call(speicher, key, frisch, opts); }
+    try { r = await imLos(key); } catch { zaehler.ausKv += 1; return ausKv(); }
     if (r.treffer[key]) return r.treffer[key];   // une ligne effacée (`null`) EXISTE et garde sa version : le CAS en dépend
     if (!r.nachKv.includes(key)) return null;    // absente au KV : absente tout court
     zaehler.ausKv += 1;
-    return orig.get.call(speicher, key, frisch, opts);
+    return ausKv();
   };
 
   speicher.getViele = async function getViele(keys, opts) {
     const liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))];
     const datei = liste.filter((k) => dateiSchluessel(k) && m(k) === "storage");
-    if (!datei.length) return orig.getViele.call(speicher, keys, opts);
+    if (!datei.length) return liste.some(dateiSchluessel) ? zeigerFolgenViele(await orig.getViele.call(speicher, keys, opts), opts) : orig.getViele.call(speicher, keys, opts);
     const rest = liste.filter((k) => !datei.includes(k));
-    const aus = rest.length ? await orig.getViele.call(speicher, rest, opts) : {};
+    const aus = rest.length ? { ...(await zeigerFolgenViele(await orig.getViele.call(speicher, rest, opts), opts)) } : {};
     let r;
     try { r = await ausBucket(datei, opts); } catch { r = null; }
-    if (!r) { zaehler.ausKv += datei.length; return { ...aus, ...(await orig.getViele.call(speicher, datei, opts)) }; }
+    if (!r) { zaehler.ausKv += datei.length; return { ...aus, ...(await zeigerFolgenViele(await orig.getViele.call(speicher, datei, opts), opts)) }; }
     Object.assign(aus, r.treffer);
-    if (r.nachKv.length) { zaehler.ausKv += r.nachKv.length; Object.assign(aus, await orig.getViele.call(speicher, r.nachKv, opts)); }
+    if (r.nachKv.length) { zaehler.ausKv += r.nachKv.length; Object.assign(aus, await zeigerFolgenViele(await orig.getViele.call(speicher, r.nachKv, opts), opts)); }
     return aus;
   };
 
