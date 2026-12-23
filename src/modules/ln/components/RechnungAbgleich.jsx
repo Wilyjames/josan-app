@@ -16,7 +16,7 @@ import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, abgelehntListe, offenListe,
   ausgangNummern, baustellenImZeitraum, rechnungZeitraum, zeitraumAlsTage,
   anrDerWoche, baustellenNachAnr, rechnungAuswahl, erloesZeile, rechnungBetragText, baustelleZurRechnung, rowAnrs } from "../rechnung.js";
-import { wochenTage } from "../management.js";
+import { wochenTage } from "../management.js"; import { lnStrukturAn } from "../lnStruktur.js"; import { reFehltText } from "../rechnungInsPlan.js"; import { bezahltTag } from "../rechnungBezahlt.js";
 import { lesbar } from "../../../lib/farbeLesbar.js";
 import { ErledigtHuelle } from "./LnErledigt.jsx";   // M9 (03.12) LN-STRUKTUR C-2
 
@@ -194,6 +194,37 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
       {`Nr. ${r.nr} · ${rechnungBetragText(r)} · ${r.kunde || "—"} · ${r.status || "—"}${r.baustelle ? " · " + r.baustelle : ""}`}
     </option>);
 
+  const reOffene = lnStrukturAn() ? zugeordnet.filter((e) => !e.reGesetzt) : [], fertig = reOffene.length ? zugeordnet.filter((e) => e.reGesetzt) : zugeordnet;
+  const zugeordnetZeile = (e) => (
+          <div key={e.key} className="drow">
+            <span className="b w150">{e.title}</span>
+            <span className="wchip green" style={{ fontFamily: "var(--jf-mono)" }}>{tt("Nr.")} {e.rechnr}</span>
+            {/* n°279 : l'euro s'affiche AUSSI quand la recette a été saisie à la
+                main — et l'écart reste nommé. Deux écrans montraient 250,00 €,
+                celui-ci montrait un numéro et rien d'autre. */}
+            <span className="grow fns">{bezahltTag(e.zrec && e.zrec.bezahltAm) && e.reg ? `${rechnungBetragText(e.reg)}${+e.reg.offen > 0 ? ` · ${tt("im Rechnungsausgang noch offen geführt")}` : ""} · ` : e.betrag != null ? `${eur(e.betrag)}${e.reg ? " " + tt("eingegangen") : ""}${e.reg && +e.reg.offen > 0 ? ` · ${tt("offen")} ${eur(e.reg.offen)}` : ""} · ` : ""}{/* audit 10.11 (ln m6) : l'encaissé se nomme, et le reste dû se dit */}
+              {e.imRegister ? tt("im Register")
+                : e.manuellErfasst ? `${tt("manuell erfasst")} · ${tt("nicht im Register")}`
+                  : tt("nicht im Register")}
+              {e.bestaetigt && e.zrec
+                ? (e.manuellErfasst ? ` · ${e.zrec.von}`
+                  : ` · ${e.zrec.manuell ? tt("manuell") : tt("bestätigt")} · ${e.zrec.von}`)
+                : ""}</span>
+            {/* n°274 : le montant ci-dessus est celui de la FACTURE, pas la part de
+                ce chantier. Tant que deux chantiers la portent, le dire. */}
+            {(e.doppeltMit || []).length > 0 &&
+              <span className="wchip red">⚠ {tt("Dieselbe Rechnung liegt auch auf:")} {e.doppeltMit.join(", ")} — {tt("Betrag wird pro-rata geteilt")}</span>}
+            {/* EXT-05b (28.10.2026) — l'argent que ce Kasten porte VRAIMENT
+                (buildGeld) : la Teilrechnung voisine, la Gutschrift qui mindert. */}
+            {erloesZeile(e.erloes, e.rechnr) && <span className="fns">{erloesZeile(e.erloes, e.rechnr)}</span>}
+            {e.reGesetzt ? <span className="wchip green">{tt("RE ✓")}</span>
+              : <span className="wchip amber">{reFehltText(week, e, rechnreg)}</span>}
+            {/* Audit 10.11.2026 (baustelle-ln M5) : le geste que le sous-titre promet (« Hier nachsetzen »). */}
+            {darfSchreiben && !e.reGesetzt && rechnungReNachsetzen &&
+              <button className="btn-mini green no-print" data-a="reNachsetzen" onClick={() => rechnungReNachsetzen(e)}>✓ {tt("RE setzen")}</button>}
+            <ZahlungseingangFeld e={e} toast={toast} darfSchreiben={darfSchreiben} />{/* L3 v2 (C12) : rechnung:bezahlt_1130 */}{darfSchreiben && <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("aufheben")}</button>}
+          </div>
+  );
   return (
     <div className="ln-mgmt" data-anker="lnb-rechnung-abgleich">
       {/* ---------- Contrôle de Zuordnung — TROIS modes distincts (Wortlaut
@@ -463,38 +494,13 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
       </Sec>
 
       {/* ---------- Déjà zugeordnet ---------- */}
-      <ErledigtHuelle n={zugeordnet.length} anker="ln.struktur.erledigt-rechnung"><Sec n="✓" t={`Zugeordnet (${zugeordnet.length})`}
+      {/* 23.12.2026 : une facture dont un jour attend encore son RE n'est pas « erledigt » — elle reste au-dessus, les jours nommés. */}
+      {reOffene.length > 0 && <Sec n="€" t={`${tt("Zugeordnet, RE noch offen")} (${reOffene.length})`} sub="Rechnung bestätigt. An diesen Tagen fehlt noch das RE.">
+        {reOffene.map(zugeordnetZeile)}
+      </Sec>}
+      <ErledigtHuelle n={fertig.length} anker="ln.struktur.erledigt-rechnung"><Sec n="✓" t={`Zugeordnet (${fertig.length})`}
         sub="Baustellen mit bestätigter Rechnung. RE-Haken fehlt? Hier nachsetzen.">
-        {zugeordnet.length ? zugeordnet.map((e) => (
-          <div key={e.key} className="drow">
-            <span className="b w150">{e.title}</span>
-            <span className="wchip green" style={{ fontFamily: "var(--jf-mono)" }}>{tt("Nr.")} {e.rechnr}</span>
-            {/* n°279 : l'euro s'affiche AUSSI quand la recette a été saisie à la
-                main — et l'écart reste nommé. Deux écrans montraient 250,00 €,
-                celui-ci montrait un numéro et rien d'autre. */}
-            <span className="grow fns">{e.betrag != null ? `${eur(e.betrag)}${e.reg ? " " + tt("eingegangen") : ""}${e.reg && +e.reg.offen > 0 ? ` · ${tt("offen")} ${eur(e.reg.offen)}` : ""} · ` : ""}{/* audit 10.11 (ln m6) : l'encaissé se nomme, et le reste dû se dit */}
-              {e.imRegister ? tt("im Register")
-                : e.manuellErfasst ? `${tt("manuell erfasst")} · ${tt("nicht im Register")}`
-                  : tt("nicht im Register")}
-              {e.bestaetigt && e.zrec
-                ? (e.manuellErfasst ? ` · ${e.zrec.von}`
-                  : ` · ${e.zrec.manuell ? tt("manuell") : tt("bestätigt")} · ${e.zrec.von}`)
-                : ""}</span>
-            {/* n°274 : le montant ci-dessus est celui de la FACTURE, pas la part de
-                ce chantier. Tant que deux chantiers la portent, le dire. */}
-            {(e.doppeltMit || []).length > 0 &&
-              <span className="wchip red">⚠ {tt("Dieselbe Rechnung liegt auch auf:")} {e.doppeltMit.join(", ")} — {tt("Betrag wird pro-rata geteilt")}</span>}
-            {/* EXT-05b (28.10.2026) — l'argent que ce Kasten porte VRAIMENT
-                (buildGeld) : la Teilrechnung voisine, la Gutschrift qui mindert. */}
-            {erloesZeile(e.erloes, e.rechnr) && <span className="fns">{erloesZeile(e.erloes, e.rechnr)}</span>}
-            {e.reGesetzt ? <span className="wchip green">{tt("RE ✓")}</span>
-              : <span className="wchip amber">{tt("RE fehlt")}</span>}
-            {/* Audit 10.11.2026 (baustelle-ln M5) : le geste que le sous-titre promet (« Hier nachsetzen »). */}
-            {darfSchreiben && !e.reGesetzt && rechnungReNachsetzen &&
-              <button className="btn-mini green no-print" data-a="reNachsetzen" onClick={() => rechnungReNachsetzen(e)}>✓ {tt("RE setzen")}</button>}
-            <ZahlungseingangFeld e={e} toast={toast} darfSchreiben={darfSchreiben} />{/* L3 v2 (C12) : rechnung:bezahlt_1130 */}{darfSchreiben && <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("aufheben")}</button>}
-          </div>
-        )) : <div className="empty">{tt("Noch keine bestätigten Rechnungen.")}</div>}
+        {fertig.length ? fertig.map(zugeordnetZeile) : <div className="empty">{tt("Noch keine bestätigten Rechnungen.")}</div>}
       </Sec></ErledigtHuelle>{/* M9 (03.12) LN-STRUKTUR C-2 : sous ln:struktur_1203, les factures confirmées descendent dans « ✓ Erledigt » (replié) ; AUS : la section d'hier */}
 
       {/* ---------- Sans facture au registre ---------- */}

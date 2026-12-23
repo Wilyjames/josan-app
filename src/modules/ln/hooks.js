@@ -41,7 +41,7 @@ import { sakraKanalMitglieder, istKanalRolle,
   kanalSichtFuerLeser } from "./kanal.js";
 import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js"; import { zuruecknehmenAn, darfZuruecknehmen } from "./kanalRepository.js";   // T49
 import { subscribeBroadcast } from "../../data/broadcast.js"; import { reOhneLnGrund } from "./rechnungLnPflicht.js";
-import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, rechnungImPlanSetzen, reTageJeZiel, reOffenText, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
+import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, rechnungImPlanSetzen, lnSetzenMitRe, reTageJeZiel, reOffenText, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
 
 /** Ce qui reste à faire en LN pour CE salarié — le même compte que la
  *  bilan de son écran Anträge (lnOffenFuerMa). `null` tant que rien n'est lu. */
@@ -234,7 +234,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const sync = (ln) => { if (ref.current.setLnState) ref.current.setLnState(ln); };
     const setHaken = (e, feld, on) => {
       const { updateWeek: uw, wi: w } = ref.current;
-      if (uw) uw(w, (ww) => { ww.blocks[e.bi].days[e.d][feld] = on ? "X" : ""; });
+      if (uw) uw(w, (ww) => { if (feld === "ln") lnSetzenMitRe(ww, e.bi, [e.d], on, rechnreg); else ww.blocks[e.bi].days[e.d][feld] = on ? "X" : ""; });   // 23.12.2026 : LN et RE d'un Kasten facturé marchent ensemble
     };
     // R3.3 — eine zurückgenommene/abgelehnte Entscheidung nimmt den Haken auf
     // ALLEN Tagen zurück, die `akzeptieren` über den Zeitraum gesetzt hat.
@@ -441,10 +441,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const { updateWeek: uw, wi: w } = ref.current;
       if (!uw) return;
       uw(w, (ww) => {
-        const b = ww.blocks[bi];
-        if (!b) return;
-        cochen.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; });
-        loeschen.forEach((d) => { if (b.days[d]) b.days[d].ln = ""; });
+        lnSetzenMitRe(ww, bi, cochen, true, rechnreg);
+        lnSetzenMitRe(ww, bi, loeschen, false);
       });
     };
     // Audit 23.07 : toISOString() bascule en UTC — une date locale à minuit
@@ -564,9 +562,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       }
       if (uw) uw(w, (ww) => {
         covered.forEach((box) => {
-          const b = ww.blocks[box.bi];
-          if (!b) return;
-          box.gedeckteTage.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; });
+          lnSetzenMitRe(ww, box.bi, box.gedeckteTage, true, rechnreg);
         });
       });
       sync(r.ln);
@@ -627,9 +623,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
       });
       const { updateWeek: uw, wi: w } = ref.current;
       if (uw) uw(w, (ww) => {
-        const bs = ww.blocks[box.bi], bz = ww.blocks[zielBox.bi];
-        (box.zaehlendTage || []).forEach((d) => { if (bs && bs.days[d]) bs.days[d].ln = ""; });
-        (zielBox.zaehlendTage || []).forEach((d) => { if (bz && bz.days[d]) bz.days[d].ln = "X"; });
+        lnSetzenMitRe(ww, box.bi, box.zaehlendTage, false);
+        lnSetzenMitRe(ww, zielBox.bi, zielBox.zaehlendTage, true, rechnreg);
       });
       sync(r.ln);
       verlaufQ.refetch();

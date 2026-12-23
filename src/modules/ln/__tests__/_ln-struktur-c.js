@@ -115,4 +115,10 @@ export const PAARE_C_BOX = Object.freeze([
 /** La vue d'avant C, à l'octet. */
 export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vue))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
 /** BoxKarte d'avant C, à l'octet. */
-export const boxVorC = (box) => ohne(vorM13(box), PAARE_C_BOX, "BoxKarte");   // M13 format LN 04.12, décision M3 : idem
+/** 23.12.2026 (C2-BAUSTELLE-GANZ) : un LN reçu, pas encore accepté, n'est pas « ohne LN ». */
+export const PAARE_BAUSTELLE_1223 = [
+  ["{box.needsLn && (box.lnStatus === \"eingereicht\" ? <span className=\"wchip amber\">{tt(\"LN noch nicht angenommen\")}</span> : <span className=\"wchip red\">{tt(\"ohne LN\")}</span>)}",
+    "{box.needsLn && <span className=\"wchip red\">{tt(\"ohne LN\")}</span>}"],
+  ["{box.needsLn && box.lnStatus !== \"eingereicht\" && <span", "{box.needsLn && <span"],
+];
+export const boxVorC = (box) => ohne(vorM13(ohne(box, PAARE_BAUSTELLE_1223, "BoxKarte")), PAARE_C_BOX, "BoxKarte");   // M13 format LN 04.12, décision M3 : idem

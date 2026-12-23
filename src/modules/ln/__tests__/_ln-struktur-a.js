@@ -59,7 +59,7 @@ const vorEingereicht = (karte, v) => karte
   .replace(`{${v}.needsLn && (${v}.lnStatus === "eingereicht" ? <span className="wchip amber">{tt("LN noch nicht angenommen")}</span> : <span className="wchip red">{tt("ohne LN")}</span>)}`, `{${v}.needsLn && <span className="wchip red">{tt("ohne LN")}</span>}`)
   .replace(`{${v}.needsLn && ${v}.lnStatus !== "eingereicht" && <span className="fns"> · {tt("Kontakt`, `{${v}.needsLn && <span className="fns"> · {tt("Kontakt`);
 /** La vue d'avant A, à l'octet. */
-export function lmvVorA(vue = lmvVorC(lmvDateien().vue), eintrag = vorM13(vorEingereicht(lmvDateien().eintrag, "e")), box = boxVorC(vorEingereicht(lmvDateien().box, "box"))) {   // M13 format LN 04.12, décision M3 : EintragKarte sans le format de M13 (paires exactes)
+export function lmvVorA(vue = lmvVorC(lmvDateien().vue), eintrag = vorM13(vorEingereicht(lmvDateien().eintrag, "e")), box = boxVorC(lmvDateien().box)) {   // M13 format LN 04.12, décision M3 : EintragKarte sans le format de M13 (paires exactes)
   let s = vue.replace(IMPORT_A, "");
   for (const [jetzt, vorher] of IMPORTE) s = s.replace(jetzt, vorher);
   s = s.replace(/\(e\) => eintragKarte\(e, \{[^}]*\}\)/, () => `(e) => {${koerper(eintrag)}}`);

@@ -52,7 +52,7 @@ describe("S158-4 · la porte d'abord, le plan ensuite", () => {
   it("DÉFAUT · zeitraumAufAlleAnwenden", () => {
     const k = korpus("const zeitraumAufAlleAnwenden = async (vonD, bisD, anr = null) => {");
     expect(k).not.toBe("");
-    porteAvantPlan(k, "lnManagementRepository.zeitraumAlleZuordnen(", "b.days[d].ln = \"X\"");
+    porteAvantPlan(k, "lnManagementRepository.zeitraumAlleZuordnen(", "lnSetzenMitRe(ww, box.bi, box.gedeckteTage, true, rechnreg)");
   });
 
   it("DÉFAUT · rechnungBestaetigen", () => {
