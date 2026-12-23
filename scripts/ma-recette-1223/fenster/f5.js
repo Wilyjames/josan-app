@@ -1,0 +1,7 @@
+// PSA signer, Tank Beleg, NK, langue
+await sql("insert into public.psa_ausgaben (mitarbeiter_id, artikel_ref, artikel_name, menge, ausgegeben_am, ausgegeben_von) values ('pa-ma-02','psa-helm','Schutzhelm (Übung)',1, now() - interval '1 day','Lager (erfunden)')").catch((e) => log("psa", e.message));
+const nk = await kv("state:nichtkonformitaeten"); nk[0].erklaerungen = [{ id: "erk1", maId: "pa-ma-02", name: "Bruno Probst-Probe", frage: "Warum war die Absperrung nicht vollständig? (Übung)", angefordertAm: new Date().toISOString() }]; await setz("state:nichtkonformitaeten", nk);
+const s = await neu("m", "schicht"), p = s.page; await s.geh("/ma/profil"); await p.waitForTimeout(4000);
+const b = p.locator("[data-anker='ma-profil.psa-ausgabe.unterschreiben']"); log("psa n", await b.count()); if (await b.count()) { await b.first().scrollIntoViewIfNeeded(); await zeig(s, "psa-vor"); await b.first().click(); await p.waitForTimeout(1500); await zeig(s, "psa-nach"); log(await p.evaluate(() => document.body.innerText.split("\n").filter((x) => /PSA|unterschr/i.test(x)))); log(await sql("select unterschrieben_am, unterschrieben_von from public.psa_ausgaben where mitarbeiter_id='pa-ma-02'")); }
+log("selects", await p.evaluate(() => [...document.querySelectorAll("select,[lang],[data-anker*=sprache]")].map((e) => e.outerHTML.slice(0, 160))));
+await s.geh("/ma/antr"); await p.waitForTimeout(3500); log("ANTR", await zeig(s, "nk", 1500)); log(s.http4);

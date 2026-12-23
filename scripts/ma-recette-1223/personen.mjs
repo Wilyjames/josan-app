@@ -1,7 +1,7 @@
 // MA-RECETTE · 23.12.2026 — les quatre personnes de l'ordre du Chef, plus un compte neuf. Tout est inventé (monde de woche.mjs) ; rien n'est écrit dans woche.mjs.
 //  schicht : une Schicht aujourd'hui · frei : aucune Schicht cette semaine · nacht : Schicht de nuit avec Unterkunft · fahrer : véhicule et Tank · neu : compte neuf, aucune donnée
 import { HEUTE, NEUE } from "../planspiel-abnahme-1222/woche.mjs"; import { KONTEN } from "../r33/boot-bank/welt.mjs";
-export const PERSONEN = { schicht: NEUE[1], frei: NEUE[10], nacht: NEUE[4], fahrer: { id: "joris-fernbach", name: "Joris Fernbach" }, neu: { id: "neu-neuling-1223", name: "Nova Neuling" }, sakra: { id: "linus-tannreich", name: "Linus Tannreich" } };   // sakra : seulement pour les gestes réservés au Sakra
+export const PERSONEN = { schicht: NEUE[1], frei: NEUE[10], nacht: NEUE[4], fahrer: { id: "joris-fernbach", name: "Joris Fernbach" }, neu: { id: "neu-neuling-1223", name: "Nova Neuling" }, sakra: { id: "linus-tannreich", name: "Linus Tannreich" }, chauffeur: { id: "enno-sandmark", name: "Enno Sandmark" } };   // sakra : seulement pour les gestes réservés au Sakra
 Object.values(PERSONEN).forEach((p, i) => { if (!KONTEN.some((k) => k.person === p.id)) KONTEN.push({ id: `00000000-0000-4000-8000-00000000fa${10 + i}`, email: `ma-${p.id}@bank.test`, rolle: "Mitarbeiter", drole: "mitarbeiter", role: "mitarbeiter", person: p.id }); });
 export const maWelt = async (db) => {
   await db.query("select set_config('request.jwt.claims', '', false)");

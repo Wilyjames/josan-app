@@ -1,0 +1,4 @@
+const s = S.m, p = s.page; const T = async () => (await p.evaluate(() => document.querySelector(".macontent").innerText)).replace(/\n+/g, " | ").slice(120, 800);
+await p.getByPlaceholder("z. B. Sicherheitsunterweisung").fill("Abfahrt (Übung)"); await p.getByRole("button", { name: /^Senden$/ }).filter({ visible: true }).first().click(); await p.waitForTimeout(2200); await zeig(s, "termin-weg"); log("TERMIN", await T());
+await p.locator(".macontent button,.macontent label").filter({ hasText: /Ja/ }).filter({ visible: true }).first().click().catch((e) => log("wahl", e.message.slice(0, 200))); await p.waitForTimeout(1500); await zeig(s, "wahl"); log("WAHL", await T()); log(s.http4, s.konsole.slice(-4));
+const f = await kv("state:fuelreq"); log(JSON.stringify(f).slice(0, 900)); const m = await kv("state:material"); log(Object.keys(m), JSON.stringify(m.uebergaben || null).slice(0, 700));
