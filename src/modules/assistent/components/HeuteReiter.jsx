@@ -18,7 +18,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { DAUER_STAND } from "../../../lib/assistent/dauerauftraege.js";
 import { rhythmusWorte, WOCHENTAGE } from "../../../lib/assistent/heute.js";
 // Clause 459 : la liste de choix de la maison, jamais un select natif.
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VorbereitungenServer from "./VorbereitungenServer.jsx"; import { dauerauftragServerAn } from "../dauerauftragServer.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { assistentPremiumAn } from "../premium/Stil.jsx";   // N2 13.12 : champ de la maison, plus de champ natif   // Z1 · AP-A (13.12) : josan:assistent_premium_1213 — AN : deux attributs pour la feuille (zéro, état) ; AUS : rien
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VorbereitungenServer from "./VorbereitungenServer.jsx"; import { dauerauftragServerAn } from "../dauerauftragServer.js"; import DauerKonto from "./DauerKonto.jsx"; import { dauerKontoAn } from "../handelnKonto.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { assistentPremiumAn } from "../premium/Stil.jsx";   // N2 13.12 : champ de la maison, plus de champ natif   // Z1 · AP-A (13.12) : josan:assistent_premium_1213 — AN : deux attributs pour la feuille (zéro, état) ; AUS : rien
 
 const datum = (iso) => {
   const d = new Date(String(iso || ""));
@@ -38,7 +38,7 @@ function Rhythmus({ r }) {
  * @param {Function} p.onNeu       ({ satz, rhythmus }) => refus | null
  * @param {Function} p.onStand     (id, stand) => void
  */
-export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = null, onNeu = null, onStand = null, busy = false }) {
+export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = null, onNeu = null, onStand = null, busy = false, person = null, onKonto = null }) {
   const [satz, setSatz] = useState("");
   const [tag, setTag] = useState("4");
   const [uhrzeit, setUhrzeit] = useState("15:00");
@@ -86,7 +86,7 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
         </ul>
       </section>
 
-      <section className="jah-teil" data-anker="assistent.heute.dauer">
+      {dauerKontoAn() ? <DauerKonto person={person} onVorbereiten={onKonto} busy={busy} /> : <section className="jah-teil" data-anker="assistent.heute.dauer">
         <h4 className="jah-h">{tt("Daueraufträge")}</h4>
         <p className="jah-sub">{tt("Josan bereitet zur Zeit vor und wartet jedes Mal auf dein Ja.")}</p>
         {dauer === null ? <p className="ja-stumm">{tt("Die Daueraufträge dieses Geräts sind nicht lesbar.")}</p> : null}
@@ -139,7 +139,7 @@ export default function HeuteReiter({ lage, dauerListe = null, onVorbereiten = n
           </div>
         ) : null}
         {dauerauftragServerAn() ? <VorbereitungenServer dauerListe={dauerListe} onVorbereiten={onVorbereiten} busy={busy} /> : null}
-      </section>
+      </section>}
     </div>
   );
 }

@@ -1,0 +1,178 @@
+// JOSAN · Fragen des Katalogs : PLANUNG (plan-f4 … plan-f10). Les calculs sont ceux du Wochenplan (woche.js, wochePruefen.js, schichtVollstaendig.js, arbzg.js).
+// plan-f1 à plan-f3, un jour : la famille « tageslage » du Faktenraum répond (cartes, fonctions, disponibilités) ; ici, seulement la semaine, le mois et la Baustelle dits.
+import { ruheVerstoesse } from "../../../../woche.js";
+import { offenePosten } from "../../../../../modules/einsatzsteuerung/wochePruefen.js";
+import { sollLueckenDerWoche } from "../../../../../modules/einsatzsteuerung/sollZuTun.js";
+import { wocheLuecken, lueckeKurz } from "../../../../schichtVollstaendig.js";
+import { nachtMinutenImDienst, ARBZG_NACHT_MINUTEN } from "../../../../arbzg.js";
+import { dayDate, isoDay, isoWeek } from "../../../../dates.js";
+import { parseHM, namensSchluessel, gleicherName } from "../../../../format.js";
+import { istBuero } from "../../../../einsatzbereich.js";
+import { funktionsLabel } from "../../../../funktionen.js";
+import { wochenStatus } from "../../../../../modules/bestaetigung/logic.js";
+import { aktionLabel } from "../../../../../modules/verlauf/aktionen.js";
+import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
+import { stadtZeigen } from "../../../../../modules/planspielFassung/josan/oeffnen.js";
+import { BUERO_PROFILE } from "../../szenario.js";
+import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, wochenUm, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, uhr, txt, liste, lebt, einmal, zahl, zeitpunkt, tagVon, plusTage, rueckfrage, aktive, nichtGelesen, sehenKann } from "../werkzeug.js";
+
+const PLAN = { view: "plan" };
+const nachTag = (a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von));
+const ohneWoche = (x, z) => (wochenIn(x, z).length ? null : satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: PLAN }));
+const ortWort = (x) => (x.f.baustelle ? ` auf ${x.f.baustelle}` : "");
+/** « davon 3 ab heute » : le nombre est celui de la période entière, comme à l'écran ; ce qui se règle encore est dit à part. Rien, si toute la période est devant ou derrière. */
+const davonAbHeute = (x, z, l) => { if (!(z.von < x.heute && z.bis >= x.heute) || !l.length) return ""; const n = l.filter((e) => e.iso >= x.heute).length; return n === l.length ? ", alle ab heute" : `, davon ${n} ab heute`; };
+/** D'abord ce qui vient, puis ce qui est passé. */
+const erstKommend = (x, l) => [...l.filter((e) => e.iso >= x.heute), ...l.filter((e) => e.iso < x.heute)];
+/** Une semaine en cours se regarde à partir d'aujourd'hui, sauf si elle a été nommée. */
+const abHeute = (x, z) => (x.f.zeit.genannt || z.von >= x.heute ? z : { ...z, von: x.heute, wort: `${z.wort}, ab heute` });
+
+const weit = (f) => f.zeit.genannt === "woche" || f.zeit.genannt === "monat";
+export const PLANUNG = {
+  "plan-f1": {
+    titel: "Wer arbeitet", quelle: "Wochenplan", braucht: ["plan"], familie: true, nurWenn: (f) => weit(f) || !!f.baustelle,
+    leser(x) {
+      const z = zeitraum(x.f, "tag"), leer = ohneWoche(x, z); if (leer) return leer;
+      const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), je = new Map();
+      for (const e of l) { const k = `${e.iso}|${e.baustelle}|${uhr(e)}`; if (!je.has(k)) je.set(k, { e, wer: [] }); je.get(k).wer.push(`${e.name}${txt(e.funktion) ? ` (${funktionsLabel(e.funktion)})` : ""}`); }
+      const wer = einmal(l.map((e) => e.name));
+      if (!wer.length) return satz(`${z.wort}${ortWort(x)}: Niemand ist eingeplant.`, [], { ziel: PLAN });
+      return satz(`${z.wort}${ortWort(x)}: ${zahlWort(wer.length, "Person arbeitet", "Personen arbeiten")}.`,
+        [...je.values()].sort((a, b) => nachTag(a.e, b.e)).map(({ e, wer: w }) => ({ text: `${[z.von === z.bis ? "" : tagWort(e.iso), e.baustelle, uhr(e)].filter(Boolean).join(", ")}: ${einmal(w).join(", ")}`, ziel: PLAN })), { ziel: PLAN });
+    },
+  },
+  "plan-f2": {
+    titel: "Wer ist frei", quelle: "Wochenplan, Stammdaten, genehmigte Abwesenheiten", braucht: ["plan", "stammdaten", "antraege"], familie: true, nurWenn: weit,
+    leser(x) {
+      const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
+      const drin = new Set(schichtenIn(x, z).map((e) => namensSchluessel(e.name)));
+      const weg = new Set(x.q.antraege.filter((a) => lebt(a) && ["urlaub", "krank"].includes(a.typ) && txt(a.status) === "genehmigt" && beruehrt(a.von, a.bis, z)).map((a) => namensSchluessel(a.name)));
+      const frei = aktive(x).filter((m) => !istBuero(m) && !drin.has(namensSchluessel(m.name)) && !weg.has(namensSchluessel(m.name))).map((m) => txt(m.name)).sort((a, b) => a.localeCompare(b));
+      return satz(frei.length ? `${z.wort}: ${zahlWort(frei.length, "Person hat", "Personen haben")} keine Schicht und keine Abwesenheit.` : `${z.wort}: Niemand ist die ganze Zeit frei.`, frei.map((n) => ({ text: n, ziel: PLAN })), { ziel: PLAN, max: 20 });
+    },
+  },
+  "plan-f3": { titel: "Wer kann", quelle: "Wochenplan, Funktionen, Verfügbarkeit", braucht: ["plan"], familie: true, nurWenn: () => false, leser: () => null },
+  "plan-f4": {
+    titel: "Schicht-Bestätigungen", quelle: "Wochenplan, Zusagen der Mitarbeiter", braucht: ["plan"], gern: ["bestStand"],
+    leser(x) {
+      const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
+      const alle = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)), ziel = PLAN;
+      if (!alle.length) return satz(`${z.wort}${ortWort(x)}: keine Schicht geplant.`, [], { ziel });
+      // « 4 offen » und « 1 abgelehnt » stehen im Schirm Bestätigungen getrennt : ein Nein ist keine fehlende Antwort.
+      const B = x.q.bestStand, je = new Map(), nein = (e) => { if (!B) return false; if (!je.has(e.week)) je.set(e.week, wochenStatus(e.week, B.conf, B.conf2)); return (je.get(e.week).get(e.id) || {}).st === "abgelehnt"; };
+      const wartet = erstKommend(x, alle.filter((e) => e.unbestaetigt).sort(nachTag)), abgesagt = wartet.filter(nein), offen = wartet.filter((e) => !abgesagt.includes(e));
+      const dazu = abgesagt.length ? `, dazu ${abgesagt.length} abgelehnt` : "";
+      if (!offen.length && !abgesagt.length) return satz(`${z.wort}${ortWort(x)}: alle ${alle.length} geplanten Schichten sind bestätigt.`, [], { ziel });
+      const wer = einmal(offen.map((e) => e.name));
+      return satz(offen.length ? `${z.wort}${ortWort(x)}: ${zahlWort(offen.length, "Schicht ist", "Schichten sind")} noch nicht bestätigt (${zahlWort(wer.length, "Person", "Personen")})${davonAbHeute(x, z, offen)}${dazu}.` : `${z.wort}${ortWort(x)}: ${zahlWort(abgesagt.length, "Schicht ist", "Schichten sind")} abgelehnt, sonst fehlt keine Antwort.`,
+        [...offen, ...abgesagt].map((e) => ({ text: `${e.name}: ${tagWort(e.iso)}, ${[uhr(e), e.baustelle].filter(Boolean).join(", ")}${abgesagt.includes(e) ? " (abgelehnt)" : ""}`, ziel })), { ziel });
+    },
+  },
+  "plan-f5": {
+    titel: "Ruhezeit", quelle: "Wochenplan (Zeiten der Schichten, 11 Stunden Ruhe nach dem Arbeitszeitgesetz)", braucht: ["plan"],
+    leser(x) {
+      const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
+      const [vj, vm, vt] = z.von.split("-").map(Number), [bj, bm, bt] = z.bis.split("-").map(Number);
+      const l = ruheVerstoesse({ weeks: wochenUm(x, z.von, z.bis) }, new Date(vj, vm - 1, vt), new Date(bj, bm - 1, bt, 23, 59, 59)).filter((r) => istPerson(x, r.name, r.zuE && r.zuE.maId) && istOrt(x, r.zuE && r.zuE.baustelle));
+      const wann = (e) => `${datum(isoDay(dayDate(e.monday, e.tag)))} ${uhr(e)}`;
+      if (!l.length) return satz(`${z.wort}: Niemand hat weniger als 11 Stunden Ruhe zwischen zwei Schichten.`, [], { ziel: PLAN, grenze: "Schichten ohne Uhrzeit kann ich nicht prüfen." });
+      const wer = einmal(l.map((r) => r.name));
+      return satz(`${z.wort}: ${zahlWort(wer.length, "Person hat", "Personen haben")} zu wenig Ruhe.`,
+        l.map((r) => ({ text: `${r.name}: ${r.ueberschneidung ? "zwei Schichten überschneiden sich" : `nur ${zahl(r.gap, Number.isInteger(r.gap) ? 0 : 1)} Stunden Ruhe`}, ${wann(r.vonE)}, dann ${wann(r.zuE)}`, ziel: PLAN })), { ziel: PLAN });
+    },
+  },
+  "plan-f6": {
+    titel: "Offene Posten", quelle: "Wochenplan (offene Posten, Sollbesetzung)", braucht: ["plan"],
+    leser(x) {
+      const z = abHeute(x, zeitraum(x.f)), leer = ohneWoche(x, z); if (leer) return leer;
+      const W = wochenIn(x, z);
+      const posten = W.flatMap((w) => offenePosten(w) || []).filter((p) => inZeit(p.iso, z) && istOrt(x, p.baustelle));
+      const soll = W.flatMap((w) => sollLueckenDerWoche(w) || []).filter((p) => inZeit(p.datum, z) && istOrt(x, p.baustelle));
+      const n = posten.reduce((s, p) => s + p.offen.reduce((t, o) => t + o.anzahl, 0), 0), m = soll.reduce((s, p) => s + (Number(p.fehlt) || 0), 0);
+      if (!n && !m) return satz(`${z.wort}${ortWort(x)}: Alle geplanten Posten sind besetzt.`, [], { ziel: PLAN });
+      const zeilen = [
+        ...posten.map((p) => ({ iso: p.iso, text: `${tagWort(p.iso)}, ${p.baustelle || "ohne Baustelle"}${p.uhrzeit ? `, ${p.uhrzeit}` : ""}: ${p.offen.map((o) => `${o.anzahl} × ${funktionsLabel(o.code)}`).join(", ")} ohne Person`, ziel: PLAN })),
+        ...soll.map((p) => ({ iso: p.datum, text: `${tagWort(p.datum)}, ${p.baustelle || "ohne Baustelle"}: ${p.fehlt} × ${p.funktion} fehlt laut Sollbesetzung`, ziel: PLAN })),
+      ].sort((a, b) => txt(a.iso).localeCompare(txt(b.iso))).map(({ text, ziel }) => ({ text, ziel }));
+      return satz(`${z.wort}${ortWort(x)}: ${zahlWort(n, "Posten ist", "Posten sind")} ohne Person${m ? `, dazu ${m} unter der Sollbesetzung` : ""}.`, zeilen, { ziel: PLAN });
+    },
+  },
+  "plan-f7": {
+    titel: "Unvollständige Schichten", quelle: "Wochenplan (fehlende Angaben je Schicht)", braucht: ["plan"],
+    leser(x) {
+      const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
+      const alle = wochenIn(x, z).flatMap((w) => (wocheLuecken(w) || []).map((e) => {
+        const b = w.blocks[e.bi] || {}, T = b.titles || [];
+        return { ...e, iso: isoDay(dayDate(w.monday, e.d)), baustelle: txt(T[e.d]) || txt(T.find(Boolean)) };
+      })).filter((e) => inZeit(e.iso, z) && istOrt(x, e.baustelle)).sort((a, b) => a.iso.localeCompare(b.iso)), l = erstKommend(x, alle);
+      if (!l.length) return satz(`${z.wort}${ortWort(x)}: Alle Schichten sind vollständig.`, [], { ziel: PLAN });
+      return satz(`${z.wort}${ortWort(x)}: ${zahlWort(l.length, "Schicht ist", "Schichten sind")} unvollständig${davonAbHeute(x, z, l)}.`,
+        l.map((e) => ({ text: `${tagWort(e.iso)}, ${e.baustelle || "ohne Baustelle"}: ${einmal(e.luecken.map((y) => lueckeKurz(y))).join(", ")}`, ziel: PLAN })), { ziel: PLAN });
+    },
+  },
+  "plan-f8": {
+    titel: "Abwesenheiten", quelle: "Abwesenheiten (genehmigte und selbst gemeldete)", braucht: ["antraege"], gern: ["maVerfuegbar"],
+    leser(x) {   // la liste et le compte de l'écran « Abwesenheiten » (abwesenheitsListe, heuteAbwesend), pour le jour ou la période dite
+      const f = x.f.zeit.genannt ? x.f : { ...x.f, zeit: { ...x.f.zeit, ...naechsteWoche(x) } };
+      const z = zeitraum(f), ziel = { view: "abwesenheiten" }, tag = z.art === "tag", V = x.q.maVerfuegbar;
+      const A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: V || {}, mitarbeiter: x.leute, heute: `${z.von}T12:00:00` });
+      const fest = [...A.urlaub, ...A.krank, ...A.abwesend, ...A.nichtVerfuegbar].filter((a) => beruehrt(a.von, a.bis, z) && istPerson(x, a.name, a.maId)).sort((a, b) => a.von.localeCompare(b.von) || txt(a.name).localeCompare(txt(b.name)));
+      const beantragt = x.q.antraege.filter((a) => lebt(a) && ["urlaub", "krank", "abwesend"].includes(a.typ) && ["beantragt", "eingereicht", "offen"].includes(txt(a.status)) && beruehrt(a.von, a.bis, z) && istPerson(x, a.name, a.maId || a.mitarbeiterId));
+      const wer = einmal(fest.map((a) => a.name)), geplant = (n) => tag && schichtenIn(x, z).some((e) => gleicherName(e.name, n)), doppelt = wer.filter(geplant), wo = x.f.person ? "" : " im ganzen Betrieb";
+      const grenze = [doppelt.length ? `${zahlWort(doppelt.length, "davon steht", "davon stehen")} an dem Tag noch im Wochenplan.` : "", V ? "" : "Selbst gemeldete freie Tage: nicht gelesen.", "Den Grund einer Abwesenheit nenne ich nicht."].filter(Boolean).join(" ");
+      const zeile = (a, dazu) => ({ text: `${txt(a.name)}: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}${dazu}`, ziel });
+      if (!fest.length && !beantragt.length) return satz(`${z.wort}: Niemand ist abwesend gemeldet.`, [], { ziel, grenze });
+      return satz(`${z.wort}: ${zahlWort(wer.length, "Person ist", "Personen sind")}${wo} abwesend${beantragt.length ? `, ${zahlWort(beantragt.length, "Antrag wartet", "Anträge warten")} noch auf Entscheidung` : ""}.`,
+        [...fest.map((a) => zeile(a, geplant(a.name) ? ", steht noch im Wochenplan" : "")), ...beantragt.map((a) => zeile(a, " (beantragt)"))], { ziel, grenze });
+    },
+  },
+  "plan-f9": {
+    titel: "Nächte", quelle: "Wochenplan (mehr als zwei Stunden zwischen 23 und 6 Uhr)", braucht: ["plan"],
+    leser(x) {
+      const z = zeitraum(x.f, "monat");
+      const nacht = schichtenIn(x, z).filter((e) => {
+        const a = parseHM(e.von || ""), b = parseHM(e.bis || ""); if (a == null || b == null) return false;
+        const s = e.tag * 1440 + a, en = e.tag * 1440 + b + (b <= a ? 1440 : 0);
+        return nachtMinutenImDienst(e.week.monday, e.tag, s, en) > ARBZG_NACHT_MINUTEN.nachtarbeit;
+      }).filter((e) => istOrt(x, e.baustelle)).sort(nachTag);
+      if (x.f.person) {
+        const l = nacht.filter((e) => istPerson(x, e.name, e.maId)), n = einmal(l.map((e) => e.iso)).length;
+        return satz(`${x.f.person} hat im Zeitraum ${z.wort} ${n ? zahlWort(n, "Nacht", "Nächte") : "keine Nacht"} im Plan.`, l.map((e) => ({ text: `${tagWort(e.iso)}: ${uhr(e)}, ${e.baustelle}`, ziel: PLAN })), { ziel: PLAN });
+      }
+      const je = new Map(); for (const e of nacht) { if (!je.has(e.name)) je.set(e.name, new Set()); je.get(e.name).add(e.iso); }
+      const l = [...je].map(([name, t]) => [name, t.size]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      return satz(l.length ? `${z.wort}: ${zahlWort(l.length, "Person hat", "Personen haben")} Nächte im Plan.` : `${z.wort}: Keine Nacht im Plan.`, l.map(([name, n]) => ({ text: `${name}: ${zahlWort(n, "Nacht", "Nächte")}`, ziel: PLAN })), { ziel: PLAN });
+    },
+  },
+  "plan-f11": {
+    titel: "Die Woche in Zahlen", quelle: "Wochenplan (geplante Schichten)", ansicht: "plan", braucht: ["plan"],
+    leser(x) {
+      const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
+      const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)), wort = `${z.wort}${ortWort(x)}`;
+      const je = new Map(); for (const e of l) { const k = txt(e.baustelle) || "ohne Baustelle"; if (!je.has(k)) je.set(k, { net: 0, wer: [] }); const g = je.get(k); g.net += e.net || 0; g.wer.push(e.name); }
+      if (/gefahr|gefähr|risiko|danger|risk|zagro|tehlike|pericol/i.test(x.f.text || "")) return nichtGelesen("Stunden in Gefahr", `Das ist keine Null: Diese Zahl rechnet nur das Planspiel. ${sehenKann(BUERO_PROFILE.filter((p) => stadtZeigen(p)), x.drole)}`, PLAN);
+      const std = (min) => `${zahl(min / 60, Number.isInteger(min / 60) ? 0 : 1)} Std.`, net = l.reduce((s, e) => s + (e.net || 0), 0);
+      const zeilen = [...je].sort((a, b) => b[1].net - a[1].net || a[0].localeCompare(b[0])).map(([k, g]) => ({ text: `${k}: ${std(g.net)}, ${zahlWort(einmal(g.wer).length, "Person", "Personen")}`, ziel: PLAN }));
+      if (!l.length) return satz(`${wort}: Es ist keine Schicht geplant.`, [], { ziel: PLAN });
+      return satz(/stunde|std|heure|hour|saat|godzin|\bore/i.test(x.f.text || "") ? `${wort}: ${std(net)} sind geplant.` : `${wort}: ${zahlWort(je.size, "Baustelle ist", "Baustellen sind")} im Plan.`, zeilen, { ziel: PLAN, max: 12 });
+    },
+  },
+  "plan-f10": {
+    titel: "Änderungen im Plan", quelle: "Verlauf (Bereich Einsatzplanung)", braucht: ["verlauf"], auch: ["verlauf"],
+    leser(x) {
+      const z = seitWann(x), ziel = { view: "verlauf" };
+      const l = liste(x.q.verlauf).filter((e) => ["plan", "planung"].includes(txt(e.domaene)) && tagVon(e.ts) >= z).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts)));
+      if (!l.length) return satz(`Seit ${datum(z)} steht im Verlauf keine Änderung am Plan.`, [], { ziel });
+      return satz(`Seit ${datum(z)}: ${zahlWort(l.length, "Änderung", "Änderungen")} am Plan.`, l.map((e) => ({ text: verlaufZeile(e), ziel })), { ziel });
+    },
+  },
+};
+export const seitWann = (x) => (x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.f.zeit.genannt === "woche" ? x.f.zeit.woche.montag : plusTage(x.heute, -1));
+export const verlaufZeile = (e) => [zeitpunkt(e.ts), aktionLabel(e.aktion) || txt(e.aktion), txt(e.ref), txt(typeof e.akteur === "string" ? e.akteur : (e.akteur || {}).name)].filter(Boolean).join(", ");
+function naechsteWoche(x) {
+  const montag = plusTage(x.f.zeit.woche.montag, 7), d = new Date(`${montag}T12:00:00`);
+  return { woche: { ...x.f.zeit.woche, montag, sonntag: plusTage(montag, 6), kw: kwVon(d) }, genannt: "woche" };
+}
+const kwVon = (d) => isoWeek(d);
+/** « Welche Person? » : la réponse demande au lieu de deviner. */
+export const welchePerson = (was) => rueckfrage(`Für welche Person soll ich ${was}?`);

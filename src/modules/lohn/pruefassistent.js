@@ -109,7 +109,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       baustelle: e.baustelle || "", stunden: h2(e.L && e.L.netMin), von: (e.L && e.L.von) || e.von || "", bis: (e.L && e.L.bis) || e.bis || "",   // R3.3 : la plage, pour distinguer une Schicht coupée d une double saisie (③)
       // ce qui n'est pas SU reste undefined : une absence de constat ne
       // vaut pas un constat négatif (sinon tout le monde serait suspect).
-      bestaetigt: statusMap ? (statusMap.get(e.id) || {}).st === "bestaetigt" : undefined,
+      bestaetigt: statusMap && e.zusagePflicht !== false ? (statusMap.get(e.id) || {}).st === "bestaetigt" : undefined,   // A6 (23.12) : un Ausfall bezahlt n'a pas à être confirmé (P058-1), comme à la clôture
       // Le constat de l'Einsatzleitung, porté par l'Einsatz (`lib/woche.js`).
       // Sans lui, la règle ① ci-dessous était morte depuis sa naissance.
       durchgefuehrt: typeof e.durchgefuehrt === "boolean" ? e.durchgefuehrt : undefined,

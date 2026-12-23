@@ -92,27 +92,27 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/AssistentPanel.jsx": {
-   "lignes": 647,
+   "lignes": 657,
    "tranches": [
     [
      1,
-     170,
-     "En-tête du panneau « Planungs-Assistent » (W4) : il n'écrit rien lui-même, les gestes sortent vers l'appelant. Imports (tapSperre anti-double-tap, useSinnMelden/planungHerkunft du Zwilling, planungsErklaerung, planungsVorschlaege, sperrText, interrupteurs r36/q3), constantes TAGE, ART_TON/ART_WORT (Offene Funktion, Sakra, Stammteam, Person, Hinweis), AUSNAHME_WORT (motifs de la Bedarfsprognose), HINDERNIS_WORT (« Monat abgeschlossen », « Nur lesen », « Keine freie Zeile »), basisText (« 7 von 9 Wochen » ou « nicht bekannt »), GrundZeile (une raison de rang), début de la signature du composant (props du jour, candidats, pruefe, nurLesen…). Aucune écriture dans la tranche."
+     171,
+     "En-tête du panneau « Planungs-Assistent » (W4) : il n'écrit rien lui-même, les gestes sortent vers l'appelant. Imports (tapSperre anti-double-tap, useSinnMelden/planungHerkunft du Zwilling, planungsErklaerung, planungsVorschlaege, sperrText, interrupteurs r36/q3), constantes TAGE, ART_TON/ART_WORT (Offene Funktion, Sakra, Stammteam, Person, Hinweis), AUSNAHME_WORT (motifs de la Bedarfsprognose), HINDERNIS_WORT (« Monat abgeschlossen », « Nur lesen », « Keine freie Zeile »), basisText (« 7 von 9 Wochen » ou « nicht bekannt »), GrundZeile (une raison de rang), début de la signature du composant (props du jour, candidats, pruefe, nurLesen…). Aucune écriture dans la tranche. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, l'hôte donne `machbar` et useTagUrteile juge les candidats (véhicule, trajet, lit) ; qui ne peut pas venir sort de la liste et sa raison se lit dessous (KommtNicht) ; AUS, machbar = null, la liste d'hier. Aucune écriture nouvelle, onEinplanen reste le seul geste."
     ],
     [
-     170,
-     329,
-     "Fin des props (kopfExtra, barem, bedarf) et corps : ligne 195 useSinnMelden(planungHerkunft…) qui, sous la clé zwilling:alle_sinne_1213, publie les constats du Planungsassistent vers le Zwilling (assistentAbgleichen → rpc zwilling_fakten_melden, écriture serveur NON citée dans D1). États offen/sektion, fenêtre de 10 bloqués, tapSperre ; uebernehmen() est gardé par nurLesen et darfTippen, mais ablehnen() (l.222) ne vérifie ni nurLesen ni double tap. Filtre par fonction (boutons « Alle » + chips), onglets Vorschläge/Kandidaten/Warum/Bedarf/Wirkung, début des cartes de propositions. Profil : celui qui planifie (plan, einsatzleiter/teamleiter) — aucune garde lue ici, nurLesen vient de l'appelant."
+     172,
+     336,
+     "Fin des props (kopfExtra, barem, bedarf) et corps : ligne 195 useSinnMelden(planungHerkunft…) qui, sous la clé zwilling:alle_sinne_1213, publie les constats du Planungsassistent vers le Zwilling (assistentAbgleichen → rpc zwilling_fakten_melden, écriture serveur NON citée dans D1). États offen/sektion, fenêtre de 10 bloqués, tapSperre ; uebernehmen() est gardé par nurLesen et darfTippen, mais ablehnen() (l.222) ne vérifie ni nurLesen ni double tap. Filtre par fonction (boutons « Alle » + chips), onglets Vorschläge/Kandidaten/Warum/Bedarf/Wirkung, début des cartes de propositions. Profil : celui qui planifie (plan, einsatzleiter/teamleiter) — aucune garde lue ici, nurLesen vient de l'appelant. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, l'hôte donne `machbar` et useTagUrteile juge les candidats (véhicule, trajet, lit) ; qui ne peut pas venir sort de la liste et sa raison se lit dessous (KommtNicht) ; AUS, machbar = null, la liste d'hier. Aucune écriture nouvelle, onEinplanen reste le seul geste."
     ],
     [
-     330,
-     489,
-     "Cartes de propositions : pastille d'art, titre, noms, base « Grundlage » et « Vertrauen % », motif de refus ; boutons « ✓ Übernehmen » (désactivé si nurLesen/inapplicable, l.366 → uebernehmen l.221) et « Nicht vorschlagen » (l.370 → ablehnen l.222, visible et actif même en lecture seule). Section Kandidaten : bloqués ⛔ (10 montrés, reste compté, « ohne genannten Grund »), état vide motivé, chaque candidat avec « ⓘ Warum » (déplie kandidatErklaerung) et « ＋ einplanen » (l.468, onEinplanen via darfTippen, désactivé par le verdict pruefe). Les gestes sont cités D1 aux l.221/222/468. Défaut : key={n} des candidats = le nom seul (les homonymes partagent une clé React, défaut corrigé pour les bloqués mais pas ici)."
+     337,
+     499,
+     "Cartes de propositions : pastille d'art, titre, noms, base « Grundlage » et « Vertrauen % », motif de refus ; boutons « ✓ Übernehmen » (désactivé si nurLesen/inapplicable, l.366 → uebernehmen l.221) et « Nicht vorschlagen » (l.370 → ablehnen l.222, visible et actif même en lecture seule). Section Kandidaten : bloqués ⛔ (10 montrés, reste compté, « ohne genannten Grund »), état vide motivé, chaque candidat avec « ⓘ Warum » (déplie kandidatErklaerung) et « ＋ einplanen » (l.468, onEinplanen via darfTippen, désactivé par le verdict pruefe). Les gestes sont cités D1 aux l.221/222/468. Défaut : key={n} des candidats = le nom seul (les homonymes partagent une clé React, défaut corrigé pour les bloqués mais pas ici). · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, l'hôte donne `machbar` et useTagUrteile juge les candidats (véhicule, trajet, lit) ; qui ne peut pas venir sort de la liste et sa raison se lit dessous (KommtNicht) ; AUS, machbar = null, la liste d'hier. Aucune écriture nouvelle, onEinplanen reste le seul geste."
     ],
     [
-     490,
-     647,
-     "Section « Warum » (barème : part % ou « nicht begrenzt », poids par unité, emplacement BaremEditor), onglet « Wirkung » sous r36An (WirkungsRang qui reçoit onEinplanen/pruefe/nurLesen, et LehrenNebenan), section « Bedarf » : états rechnet/« Nicht gelesen »/« Kein Bedarf für diesen Zeitraum gefunden », tableau KW/Funktion/Bestätigter Bedarf/Mobilisierbare Kapazität/Defizit avec le détail dépliable des exclus et incertains (AUSNAHME_WORT) et la formation. Aucune écriture, aucun signal ; lecture seule de valeurs déjà calculées."
+     500,
+     657,
+     "Section « Warum » (barème : part % ou « nicht begrenzt », poids par unité, emplacement BaremEditor), onglet « Wirkung » sous r36An (WirkungsRang qui reçoit onEinplanen/pruefe/nurLesen, et LehrenNebenan), section « Bedarf » : états rechnet/« Nicht gelesen »/« Kein Bedarf für diesen Zeitraum gefunden », tableau KW/Funktion/Bestätigter Bedarf/Mobilisierbare Kapazität/Defizit avec le détail dépliable des exclus et incertains (AUSNAHME_WORT) et la formation. Aucune écriture, aucun signal ; lecture seule de valeurs déjà calculées. · Nachgelesen 23.12 (Diff seit 630a1ddafe2): clé josan:zwilling_eins_1223 : AN, l'hôte donne `machbar` et useTagUrteile juge les candidats (véhicule, trajet, lit) ; qui ne peut pas venir sort de la liste et sa raison se lit dessous (KommtNicht) ; AUS, machbar = null, la liste d'hier. Aucune écriture nouvelle, onEinplanen reste le seul geste."
     ]
    ]
   },
@@ -344,8 +344,8 @@
  },
  "manques": [
   {
-   "ort": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:195",
-   "ecrit": "rpc:zwilling_fakten_melden (via useSinnMelden → assistentAbgleichen → assistentMelden, src/modules/zwillingZustand/laden.js:48)",
+   "ort": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:196",
+   "ecrit": "rpc:zwilling_fakten_melden (via useSinnMelden → assistentAbgleichen → assistentMelden, src/modules/zwillingZustand/laden.js:56)",
    "ecran": "Einsatztabelle › Planungs-Assistent (panneau ouvert sur un jour)",
    "bouton": null,
    "profil": "einsatzleiter",
@@ -389,7 +389,7 @@
  "bugs": [
   "src/lib/befehle.metier.js:102 — rechte.fehler sans overrides pour fahrgemeinschaft/unterkunft(l.168)/nachtrag(l.221-222)/kosten(l.276)/entscheidung(l.334) : une surcharge Stammdaten › Schreibrechte accordée à l'écran est refusée par la commande (ou l'inverse), contrairement à schichtAendern/materialAusgeben qui la transmettent.",
   "src/lib/befehle.metier.js:123 — tankAnfrageEinreichen déclare rechte=OHNE : aucune vérification que le demandeur demande pour LUI-MÊME (anfrage.maId n'est pas comparé à l'acteur) ; n'importe quel profil peut déposer une demande au nom d'un autre Mitarbeiter.",
-  "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:222 — ablehnen() n'est gardé ni par nurLesen ni par tapSperre : le bouton « Nicht vorschlagen » (l.370) reste actif en lecture seule et peut écrire le refus d'une proposition chez l'appelant.",
+  "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:224 — ablehnen() n'est gardé ni par nurLesen ni par tapSperre : le bouton « Nicht vorschlagen » (l.370) reste actif en lecture seule et peut écrire le refus d'une proposition chez l'appelant.",
   "src/modules/einsatzsteuerung/components/GeoLauf.jsx:248 — le bouton « Matrix füllen » lance des écritures distanzRepository.setzenViele (l.213) sans aucun contrôle darfSchreiben('plan', …), alors que la correction manuelle du même magasin (l.58) l'exige ; la trace porte l'acteur 'geo' et non la personne qui a lancé la course."
  ]
 }

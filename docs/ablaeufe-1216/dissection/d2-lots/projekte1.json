@@ -4440,6 +4440,12 @@
      "geste": "projekte.machbarkeitVarianteVerwerfen",
      "profil": "projektmanager",
      "tut": "Variante verwerfen"
+    },
+    {
+     "geste": "projekte.vertragsdatenSpeichern",
+     "profil": "projektmanager",
+     "ecran": "ProjektAuftrag",
+     "tut": "Art des Auftrags und Priorität"
     }
    ],
    "endSignal": {

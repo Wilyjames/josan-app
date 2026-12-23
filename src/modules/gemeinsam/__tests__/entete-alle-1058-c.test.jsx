@@ -10,7 +10,7 @@ import { renderToStaticMarkup as r } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { lmvVorA, lmvQuelle } from "../../ln/__tests__/_ln-struktur-a.js"; import { lmvVorC } from "../../ln/__tests__/_ln-struktur-c.js";   // M9 (03.12) LN-STRUKTUR A : la vue est en trois fichiers (vue + EintragKarte + BoxKarte)
-
+import { ohneVerbunden } from "../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js"; import { ohneProjektierungNeu } from "../../projektierung/__tests__/_komplementeNach1058c.js";
 const AN = { "ui:entete_alle_1123": "an" };
 const md5 = (s) => createHash("md5").update(s, "utf8").digest("hex");
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
@@ -22,7 +22,7 @@ const BASIS_MD5 = {   // git show de1b1cdadb:<fichier> | md5sum
   "../../mitteilungen/components/MitteilungenZentrale.jsx": "730ec5c363e8cf220d74acdbc738fc90",
 };
 /** Retire exactement les ajouts de n°1058-c ; ce qui reste doit être la base. */
-function ohne1058c(rel, s) {
+function ohne1058c(rel, s) { s = ohneVerbunden(s, rel.replace(/^(\.\.\/)+/, "src/modules/"));   // S4-VERBUNDEN (23.12) : ses compléments (liste fermée) ne sont pas de 1058-c
   if (rel.endsWith("LnManagementView.jsx")) {
     s = s.replace(/ {2}const lnBandAn = enteteVueAn\("ln"\);[^\n]*/, "");   // posée sur la ligne vide d'hier : LnManagementView a un nombre de lignes figé (hf15/hf16)
     s = s.replace(', LN_BEREICHE } from "../lnBereiche.js"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */', ' } from "../lnBereiche.js";');
@@ -44,6 +44,22 @@ function ohne1058c(rel, s) {
     { const n = s.split("=\"button\" className=\"sx-zeile\" onClick={() => { const z = baustelleZiel(h, b); return z ? onGehZu(z) : onPlan(); }} title={b.namen.join(\", \")}>{inhalt}</b").length - 1; if (n !== 1) throw new Error(`A2 Lage.jsx : trouvé ${n} fois`); s = s.replace("=\"button\" className=\"sx-zeile\" onClick={() => { const z = baustelleZiel(h, b); return z ? onGehZu(z) : onPlan(); }} title={b.namen.join(\", \")}>{inhalt}</b", () => "=\"button\" className=\"sx-zeile\" onClick={onPlan} title={b.namen.join(\", \")}>{inhalt}</b"); }
     { const n = s.split("te ? <Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} /> : null}").length - 1; if (n !== 1) throw new Error(`A2 Lage.jsx : trouvé ${n} fois`); s = s.replace("te ? <Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} /> : null}", () => "te ? <Heute h={heute} onPlan={planTuer} /> : null}"); }
     { const n = s.split("import { lageSichtErlaubt, baustelleZiel } from \"../lageTuer.js\";   // audit mod").length - 1; if (n !== 1) throw new Error(`A2 Lage.jsx : trouvé ${n} fois`); s = s.replace("import { lageSichtErlaubt, baustelleZiel } from \"../lageTuer.js\";   // audit mod", () => "import { lageSichtErlaubt } from \"../lageTuer.js\";   // audit mod"); }
+    // S2-HANDELN (23.12, josan:zwilling_eins_1223, AUS : RelaisKarte comme hier) : le relais des deux côtés n'est pas de 1058-c ; retiré aussi (paires exactes).
+    for (const [neu, alt] of [
+      ["relaisLageLesen, josanRelaisAn } from \"../relaisRepository.js\"; import RelaisVoll from \"./RelaisVoll.jsx\";", "relaisLageLesen } from \"../relaisRepository.js\";"],
+      ["{josanRelaisAn() ? <RelaisVoll r={relais} onGehZu={onGehZu} /> : <RelaisKarte r={relais} />}", "<RelaisKarte r={relais} />"],
+    ]) s = s.replace(neu, () => alt);
+    // S3-PROFILE et S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : « Dein Tag » n'est pas de 1058-c ; retiré aussi (paires exactes).
+    for (const [neu, alt] of [
+      ["enAbend.js\"; import ProfilTag from \"../profil/ProfilTag.jsx\";   // S3-PROFILE (23.12) : josan:zwilling_eins_1223 (AUS : « Heute zuerst » d'hier)", "enAbend.js\";"],
+      ["  ohneTag = false, vorausblick ", "  vorausblick "],
+      ["/header></>}{l.profilWelt && !ohneTag ? <ProfilTag drole={drole} lage={l} plan={vorausblick} radar={radar} jetzt={zeit} onGehZu={onGehZu} /> : null}", "/header></>}"],
+      ["      {(ma && !l.profilWelt) || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend ma={l.profilWelt ? null : ma} onGehZu=", "      {ma || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend ma={ma} onGehZu="],
+    ]) s = s.replace(neu, () => alt);
+    // S3-PROFILE (23.12, clé josan:zwilling_eins_1223) : « Dein Tag » du profil à la place de « Heute zuerst » — pas de 1058-c : retiré aussi (paires exactes).
+    s = s.replace(' import ProfilTag from "../profil/ProfilTag.jsx";   // S3-PROFILE (23.12) : josan:zwilling_eins_1223 (AUS : « Heute zuerst » d\'hier)', "");
+    s = s.replace("{(ma && !l.profilWelt) || (", "{ma || ("); s = s.replace("{l.profilWelt ? <ProfilTag drole={drole} lage={l} plan={vorausblick} radar={radar} jetzt={zeit} onGehZu={onGehZu} /> : null}\n", "\n");
+    s = s.replace("<MorgenAbend ma={l.profilWelt ? null : ma} ", "<MorgenAbend ma={ma} ");
     // C2-VITESSE (23.12, clé perf:app_tempo_1223, AUS : l'enfant tel quel) : <NachZahlen> autour des blocs sous les chiffres — pas de 1058-c : retiré aussi.
     s = s.replaceAll('<NachZahlen an={drole === "chefin" || drole === "master"}>', "").replaceAll("</NachZahlen>", "").replace(' import NachZahlen from "../../../components/NachZahlen.jsx";', "");
     // N4 (13.12, clé zwilling:warum_erstes_1213, ligne 208) : « Seit wann » sur la Herkunft des comptes de la file — pas de 1058-c : retiré (paires exactes).
@@ -89,6 +105,7 @@ function ohne1058c(rel, s) {
     s = s.replace(/\n\n\/\/ M3 c3ox \(29\.11\) : un instant SANS fuseau[^\n]*\nfunction c3oxUtc\(x\) \{[^\n]*\}\n$/, "\n");
   }
   if (rel.endsWith("ProjektierungBereich.jsx")) {
+    s = ohneProjektierungNeu(s);   // 23.12 : les ajouts voulus de la Projektierung, liste fermée mot pour mot
     // Z1 audit-fix 13.12 (audit B MOYEN) : liste non lue → la kennzahl dit « — » — pas de 1058-c : retiré aussi (paire exacte).
     s = s.replace('kennzahl={{ wert: listeNichtGelesen ? "—" : liste.length, label: "Projektierungen" }}   /* Z1 audit-fix 13.12 : liste non lue → « — », pas « 0 » */', 'kennzahl={{ wert: liste.length, label: "Projektierungen" }}');
     s = s.replace(' import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-c · ui:entete_alle_1123 */', "");

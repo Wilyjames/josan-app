@@ -22,6 +22,11 @@ export function nurNichtGeprueft(urteil) {
   return !!g && g.length > 0 && g.every((x) => !!x && (x.nichtMoeglich === true || x.lesefehler === true));
 }
 
+/** Y a-t-il au dossier une pièce (même périmée, même pas contrôlée) d'un type exigé pour `code` ? */
+export function stueckDa(docs, dokumentTypen, code) {
+  const ks = funktionsSchluessel([code]), typen = new Set((dokumentTypen || []).filter((t) => t && !t.deletedAt && voraussetzungsFunktionen(t).some((k) => ks.includes(k))).map((t) => t.id));
+  return (docs || []).some((d) => d && !d.deletedAt && typen.has(d.typId));
+}
 /** Une pièce au dossier, d'un type exigé pour `code`, valable le jour `iso` et contrôlée. */
 export function pruefungDeckt(docs, dokumentTypen, code, iso) {
   if (!Array.isArray(docs) || !docs.length || !Array.isArray(dokumentTypen)) return false;

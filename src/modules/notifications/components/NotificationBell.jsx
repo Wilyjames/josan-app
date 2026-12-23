@@ -17,7 +17,7 @@ import { notificationsRepository, notifKey } from "../repository.js"; import { d
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
 import { gruppeEntscheiden } from "../schichtGruppe.js";   /* notif-bout-en-bout A12 */ import { telefonAufraeumen } from "../telefonAufraeumen.js";   /* A10 */
 import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
-import { relaisBeantworten } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11) : la réponse ferme aussi la ligne de la Lage (AUS : aucun appel)
+import { relaisBeantworten, josanRelaisAn, josanRelaisBeantworten } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11) : la réponse ferme aussi la ligne de la Lage (AUS : aucun appel)
 
 // Wortlaut 531 : combien de temps la carte d'arrivée reste sous la cloche.
 const RUF_MS = 9000; /* audit 11.11 : la marque « lu » d'un clic qui OUVRE échoue sans bruit (l'écran s'ouvre quand même), mais plus jamais en rejet non attrapé */ const leise = (p) => { Promise.resolve(p).catch((e) => console.warn("[glocke] Lesemarke", e)); };
@@ -218,6 +218,13 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
         eingabe: { label: tt("Antwort"), pflicht: true, mehrzeilig: true },
         okLabel: tt("Antwort senden") });
       if (!a || !a.ok) return;
+      if (josanRelaisAn()) {   // JOSAN HANDELN 2 : le serveur ferme la question, retire sa cloche chez tous et envoie la réponse, une seule fois
+        try {
+          const r = await josanRelaisBeantworten(n.id, a.text); refresh();
+          if (toast) toast(tt(r.gesendet ? "Antwort gesendet ✓" : "Diese Frage ist schon beantwortet.") + (r.schon ? " " + r.schon : ""), r.gesendet ? undefined : "warn");
+          return;
+        } catch (e) { if (e.code !== "22023") { if (toast) toast(tt(e.message), "err"); return; } }   // 22023 : une question d'avant la clé, le serveur ne la connaît pas → le chemin d'hier
+      }
       const antwort = relaisAntworten(n, a.text, { profil: who && who.drole });
       if (!antwort) { if (toast) toast(tt("Die Nachricht konnte nicht gesendet werden."), "err"); return; }
       try {
