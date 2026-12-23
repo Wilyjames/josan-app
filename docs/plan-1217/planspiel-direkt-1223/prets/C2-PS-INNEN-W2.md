@@ -18,3 +18,6 @@ FINI · contrôle maison par maison, 2 : 18 chiffres sur 18 égaux à l'écran (
 **Pas vérifié** : la base réelle (pas d'accès d'ici).
 
 **Les 5 rouges de la base (pour C2-ROUGES-SUITE)** : `flux-lesen-1221` ⑤, `flux-sinn-1221` ⑧, `planspiel-flux-1221` ⑦ (les trois attendent l'ancien texte de `spaet.js`, `appDatenLaden`) ; `wenn-eins-hand-1222` ② (`p.fenster is not a function`, hand/handgriffe/plan.js:27) ; `inventar.test.js` (le module `planspielFassung` manque à l'inventaire généré : `node scripts/planspiel-inventar-1222/inventar.mjs`).
+
+FINI · Réserve R3 : dates et noms en dur dans `direkt/`, sur les 147 fichiers (hors tests) de toutes les branches `c2/direkt-*`, `c4/direkt-*` et h96, état du 23.12. : **aucun trouvé** (dates, semaines, années, identifiants, plaques, montants, noms de personne ou de Baustelle, restes `‹ORT-…›`). Les `Date.now()` ne servent qu'à mesurer des durées ou à fixer l'heure de lecture dans `kontext.js`. Limite : recherche par motifs dans `direkt/` ; les modules de l'app appelés par les Teile n'y sont pas.
+Fusion à blanc de c2/direkt-sakra-1223 avec h96 (f032e84fca6) : sans conflit. Le Bauer `haeuser` (c2/direkt-einzel-1223) lit `SAKRA` sous cette forme.
