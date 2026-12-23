@@ -11,36 +11,38 @@ import { medizinProfilSetzen } from '../../../verwaltung/medizinUrteil.js'
 import { alleTeile } from '../lauf.js'
 import { kontextNeu, berlin } from '../kontext.js'
 import { lesesicht, leseAkteur } from '../lesesicht.js'
-import { VORRAT } from './klient.js'
 import { AUS_SCHALTER } from './vorrat.js'
 import { nurOffene } from './vorratTor.js'
 import { RUFE } from './vorrat.gen.js'
 import { antriebNeu } from '../../host/antrieb.js'
 import { queryClient } from '../../../../data/queryClient.js'
-import { leihen } from '../../host/leihe.js'
+import { leihen, rechteGeliehen } from '../../host/leihe.js'
 import { BRAUCHT } from '../../host/protokoll.js'
+import { packe } from '../../host/texte.js'
 import { lebtNeu } from '../../host/lebt.js'
 import { ALLES } from '../../host/horchen.js'
+import { fensterNurLesend } from '../leseFenster.js'
+import { istLesen, unterwegsVergessen, VORRAT } from './klient.js'
 
 /** Une copie peut partir ? Une fonction ou un Proxy ne traverse pas : la page reçoit de toute façon du JSON. */
 export const klar = (x) => { try { return structuredClone(x) } catch { return x === undefined ? undefined : JSON.parse(JSON.stringify(x)) } }
 
 const leihe = (l) => leihen(l, { client: queryClient, speicher: localStorage })
 const VORAB_ROLLEN = ['chefin', 'master']
-export async function motorStarten({ profil, karte, akteur, geliehen, fragen, senden }) {
+export async function motorStarten({ profil, karte, akteur, geliehen, rechte: schonGelesen, fragen, senden }) {
   // le profil de la session, comme la racine de l'app (useRechteStand) : sans lui, un Nachweis que le serveur ne montre pas à ce profil passerait pour « en ordre »
-  karteSetzen(karte); setVerlaufAkteur(leseAkteur(akteur, profil)); medizinProfilSetzen(profil); leihe(geliehen)
+  fensterNurLesend(istLesen); karteSetzen(karte); setVerlaufAkteur(leseAkteur(akteur, profil)); medizinProfilSetzen(profil); leihe(geliehen)
   // ce que le moteur demande toujours part maintenant, d'un coup ; les Teile le trouvent en route ou déjà là (vorrat.js)
   VORRAT.an = () => !schalterAn(AUS_SCHALTER); const V = VORRAT.dieser, basis = String(supabase.rest.url).replace(/\/rest\/v1\/?$/, '')
   // nur für die Rollen, bei denen die Liste aufgenommen wurde: eine andere fragt, was sie braucht, der Reihe nach wie bisher
   if (VORAB_ROLLEN.includes(lesesicht(profil))) V.vorholen({ rufe: nurOffene(RUFE, schalterAn), heute: berlin(Date.now()).tag, profil: lesesicht(profil), schicken: (pfad, init) => supabase.rest.fetch(basis + pfad, init) }).catch((e) => console.error(e))
   // les écouteurs de l'app (mémoires d'un écran) entendent ce que l'hôte transmet, comme sur le fil de l'écran
   const hoerer = new Set(); if (globalThis.window && window.storage) window.storage.subscribe = (f) => { hoerer.add(f); return () => hoerer.delete(f) }
-  // les droits des profils : l'app les charge à son démarrage, ici personne d'autre ne le fait. Pas lus : les Teile le disent, comme à l'écran
-  const rechte = () => rechteLaden(supabase).catch((e) => console.warn('[planspiel-fassung] Worker: Rechte nicht gelesen', e)); let rechteDa = rechte()
+  // les droits des profils : prêtés par l'app au départ, sinon lus ici ; relus à chaque réveil complet et quand ils changent. Pas lus : les Teile le disent, comme à l'écran
+  const rechte = () => rechteLaden(supabase).catch((e) => console.warn('[planspiel-fassung] Worker: Rechte nicht gelesen', e)); let rechteDa = rechteGeliehen(schonGelesen) ? null : rechte()
   const schicken = (x) => { try { senden(x) } catch { senden(klar(x)) } }, ruf = (name) => (x) => schicken({ art: 'ruf', name, x })
-  let gerufen = 0; const da = new Map()   // nom → la dernière valeur envoyée : une valeur inchangée ne traverse pas deux fois
-  const gib = (p) => { const neu = []; for (const [n, w] of p.werte) if (BRAUCHT(n) && (!da.has(n) || da.get(n) !== w)) { da.set(n, w); neu.push([n, w]) } schicken({ art: 'gib', neu, p: { ...p, werte: null } }) }
+  let gerufen = 0; const da = new Map()   // nom → la dernière valeur envoyée et son texte : une valeur inchangée ne traverse pas deux fois
+  const gib = (p) => { const neu = []; for (const [n, w] of p.werte) if (BRAUCHT(n)) { const v = da.get(n); if (v && v.w === w) continue; const x = packe(n, w); da.set(n, { w, t: x.t }); if (!v || v.t !== x.t) neu.push(x) } schicken({ art: 'gib', neu, p: { ...p, werte: null } }) }
   const A = antriebNeu({
     teile: alleTeile, leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt: lebtNeu(supabase), inZweiZeiten: () => fragen('inZweiZeiten'),
     // ce que l'app garde 15 s est effacé chez elle par la sonnette ; ici, avant chaque passage
@@ -53,7 +55,7 @@ export async function motorStarten({ profil, karte, akteur, geliehen, fragen, se
       if (d.art === 'karte') return karteSetzen(d.karte)
       if (d.art === 'geliehen') return leihe(d.geliehen)
       if (d.art === 'tabellen') return A.tabellen().then((t) => senden({ art: 'tabellen', t }), (e) => senden({ art: 'tabellen', fehler: String((e && e.message) || e).slice(0, 300) }))
-      if (d.art === 'wecken') { const t = d.tabellen ? new Set(d.tabellen) : undefined; for (const n of t || []) if (n.startsWith('app_state#')) for (const f of [...hoerer]) { try { f({ key: n.slice(10) }) } catch (e) { console.error(e) } } if (gerufen++ && (!t || t.has(ALLES) || t.has('role_permissions'))) rechteDa = rechte(); await rechteDa; return A.wecken(t) }
+      if (d.art === 'wecken') { unterwegsVergessen(); const t = d.tabellen ? new Set(d.tabellen) : undefined; for (const n of t || []) if (n.startsWith('app_state#')) for (const f of [...hoerer]) { try { f({ key: n.slice(10) }) } catch (e) { console.error(e) } } if (gerufen++ && (!t || t.has(ALLES) || t.has('role_permissions'))) rechteDa = rechte(); await rechteDa; return A.wecken(t) }
     },
   }
 }
