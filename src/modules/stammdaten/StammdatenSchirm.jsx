@@ -751,7 +751,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       meldeZugangEntzug(acc.id,acc.name||acc.email||"",verlaufAkteur()?.name||"","geloescht");
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
-  return(<div className="stamm-schirm" style={{display:"flex",flexDirection:"column"}}><StammKopf tt={tt} darf={{stamm:stammDarf,mitarbeiter:maDarf,email:emailDarf,funktionen:funktionenDarf,betriebsregeln:darfRegelnAendern,dokRegel:darfDokRegel,rechte:darfRechteRegeln}}/><StammZwilling sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis}/>{/* 19-M2 : Flex-Spalte, `ordnung` setzt Mitarbeiter nach oben und den Demo-Modus (19-K2) ans Ende */}
+  return(<div className="stamm-schirm" style={{display:"flex",flexDirection:"column"}}><StammKopf sd={sd} tt={tt} darf={{stamm:stammDarf,mitarbeiter:maDarf,email:emailDarf,funktionen:funktionenDarf,betriebsregeln:darfRegelnAendern,dokRegel:darfDokRegel,rechte:darfRechteRegeln}}/><StammZwilling sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis}/>{/* 19-M2 : Flex-Spalte, `ordnung` setzt Mitarbeiter nach oben und den Demo-Modus (19-K2) ans Ende */}
     {isAdmin&&<Sec n="🎭" t="DEMO-MODUS" ordnung={STAMM_ORDNUNG.demo} sub="Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung.">
       <div className="rowbtns">
         {demoOn

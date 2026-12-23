@@ -71,7 +71,10 @@ describe("T36 · E2 — MaPlan : même DOM pour les mêmes données (rendu par M
     const { prelude } = await prerenderToNodeStream(h(QueryClientProvider, { client: new QueryClient() }, h(MA, fall(basis()))));
     let html = "";
     for await (const t of prelude) html += t;
-    return html;
+    // Z5 23.12 : l'Ersteinrichtung (FirstLogin, hors de MaPlan) cache le salut, qui couvrait ses boutons. Cette balise-là, une fois, rien d'autre.
+    const SALUT = "<style>.wtoast{display:none}</style>";
+    if (html.split(SALUT).length > 2) throw new Error("la balise du salut est là plus d'une fois");
+    return html.replace(SALUT, "");
   };
 
   // Les écrans `faul()` (lazy) se chargent au premier rendu : on rend tous les cas jusqu'à ce que plus rien ne change.

@@ -28,4 +28,6 @@ export const MA_ANLAGE_1218_STAMM_TEXT = [
     alt: "return(<button className=\"btn-ghost sm\" disabled={busyK===m.id||!!sammelLauf}\n                title={busyK===m.id?tt(\"Die Einladung läuft gerade.\"):", anzahl: 1 },
   { neu: "title={maAnlage?tt(LINK_ERSETZT):tt(\"Erneut senden: Die Person erhält einen Link, um ihr Passwort zu setzen.\")}",
     alt: "title={tt(\"Erneut senden: Die Person erhält einen Link, um ihr Passwort zu setzen.\")}", anzahl: 1 },
+  { neu: "<StammKopf sd={sd} tt={tt} darf=",   // Z5 23.12 : l en-tête nomme les Kunden sans LNW-Typ que le menu compte
+    alt: "<StammKopf tt={tt} darf=", anzahl: 1 },
 ];

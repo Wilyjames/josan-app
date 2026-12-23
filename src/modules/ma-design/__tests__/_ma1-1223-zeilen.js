@@ -2,6 +2,7 @@
 // « Alles unterschrieben » sans document) et celles que SRV1 a changées dans les fichiers de Team (refus vorab, 15930535216).
 // Référence exacte : toute AUTRE ligne changée doit toujours porter la clé du lot dossier-audit.
 export const MA1_HEUTE_ZEILEN = Object.freeze([
+  "  const quellen = { basis, ist: (q && q.ist) || null, me: q && q.me, name, sd: daten ? daten.stammdaten || null : null, zusatzFuer, verf: q && q.verf, psaq: q && q.psaq, anwesen: q && q.anwesen, heute, mappe: q && q.mappe, istSakra: q && q.istSakra,",   // Z5 23.12 : ma:zeiten_nach_schicht_1223
   "import { treffpunktTeile, treffpunktRoute, treffpunktOhneWort } from \"../../lib/treffpunkt.js\";",
   "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\";   // MA-1 23.12",
   "function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null, anwesen = null }) {",
@@ -21,6 +22,7 @@ export const SRV1_TEAM_ZEILEN = Object.freeze([
 /** Les mêmes ajouts en paires exactes [aujourd'hui, avant] (la dernière : la première forme, trois lignes, de de35fc94cb9) :
  *  ma-optionen-1219 ramène MaHeute.jsx à son texte d'avant ce lot ; un autre mot → l'écart reste. */
 export const MA1_HEUTE_PAARE = Object.freeze([
+  ["  const quellen = { basis, ist: (q && q.ist) || null, me: q && q.me,", "  const quellen = { basis, me: q && q.me,"],   // Z5 23.12
   [
     "import { treffpunktTeile, treffpunktRoute, treffpunktOhneWort } from \"../../lib/treffpunkt.js\";\n",
     "import { treffpunktTeile, treffpunktRoute } from \"../../lib/treffpunkt.js\";\n"

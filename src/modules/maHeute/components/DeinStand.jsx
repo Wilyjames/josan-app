@@ -30,7 +30,7 @@ import { nextShifts, weekEinsaetze } from "../../../lib/woche.js";
 import { schichtModell } from "../../../lib/planNachricht.js";
 import { isoDay } from "../../../lib/dates.js";
 import { ZU_ART } from "../../../lib/sakra-mappe.js";
-import { fgDerSchicht } from "../logic.js";
+import { fgDerSchicht, heuteSchichten } from "../logic.js";
 import { maKette, naechsterSchritt, ersteOffene, STAND_WORT, NICHT_BEKANNT } from "../maKette.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { meinFahrzeug, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
@@ -146,7 +146,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   const monat = hz.find((h) => h && h.id === "monat") || null;
   const nw = monat && monat.nachweise;
   const ablauf = nw && nw.gelesen ? (nw.liste || []).map((dd) => ({ name: dd.stueck && dd.stueck.name, bis: dd.stueck && dd.stueck.gueltigBis,
-    schichtTage: (dd.schichten || []).map((x) => x && x.datum).filter(Boolean) })) : undefined;
+    schichtTage: (dd.schichten || []).map((x) => x && (/^\d{4}-/.test(String(x.tag || "")) ? x.tag : x.datum instanceof Date ? isoDay(x.datum) : x.datum)).filter(Boolean) })) : undefined;
   // Le permis qui expire alors qu'il ne conduit pas : une pièce comme les autres.
   if (Array.isArray(ablauf) && fuehrerschein && fuehrerschein.status === "laeuft_ab" && !(schicht && schicht.duFaehrst) && fsRoh && fsRoh.gueltigBis)
     ablauf.push({ name: "Führerschein", bis: fsRoh.gueltigBis, schichtTage: [] });
@@ -224,7 +224,7 @@ const NICHT_BEREIT = Object.freeze({ bereit: false, naechste: null, zeilen: [], 
 export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen, offen = null }) {
   const S = useBeiDirStand(), meId = (q && q.me && q.me.id) || "";
   const ein = !einStandAn() || nurLesen ? null : S.stand && S.aktiv && S.person === meId ? S.stand : NICHT_BEREIT;
-  const d = useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe });
+  const dRoh = useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe }), d = dRoh.schicht === null && q && q.data ? { ...dRoh, heuteFertig: heuteSchichten(q.data, name, meId, zeit).length > 0 } : dRoh;
   const tueren = { chat: q && q.onTab ? () => q.onTab("chat") : null, profil: (q && q.onProfil) || null };   // les portes de l'app (aufgabenQuellen : Team = onTab("chat"), Profil = onProfil(anker))
   // PLAN 22.12 (AU-4.2c) : `ein`, la liste commune ; sa première ligne est la prochaine action, la même partout. AUS : null, celle d'hier.
   const glieder = ein ? maKette(d).glieder.filter((g) => g.aktion) : null;
