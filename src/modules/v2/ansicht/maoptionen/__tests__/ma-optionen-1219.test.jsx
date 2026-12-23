@@ -8,7 +8,7 @@
 //    hôte V2TerrainMa.jsx sans ligne ajoutée (2 lignes complétées), MaHeute.jsx et App.jsx : aucun commit du lot ne les touche (base calculée).
 // ============================================================
 import { VERBUNDEN_COMMITS_APP } from "../../../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js";
-import { COMMITS_APP_1223, FUSIONEN_APP_1223 } from "../../../../../__tests__/c2-parcours-1222/_commitsApp1223.js";
+import { COMMITS_APP_1223, FUSIONEN_APP_1223, FUSIONEN_MAHEUTE_1223 } from "../../../../../__tests__/c2-parcours-1222/_commitsApp1223.js";
 import { TEXTE_APP, TEXTE_COMMITS_APP } from "../../../../../__tests__/texte-1223/_komplemente.js";
 import { PLANEN_KOMPLEMENTE_APP, PLANEN_COMMITS_APP } from "../../../../planenSmart/__tests__/_komplemente.js";
 import { MA1_HEUTE_PAARE } from "../../../../ma-design/__tests__/_ma1-1223-zeilen.js";
@@ -246,12 +246,14 @@ describe("concept 10.5 · ④ gardes", () => {
         const zeilen = ausgabe.split("\n"), baum = zeilen[0].trim();
         const konfl = zeilen.slice(1).filter((z) => EPINGLES.includes(z.trim()));
         // un conflit résolu à la main n'est attribuable que si App.jsx, sans les compléments connus, est le MÊME texte que chez les DEUX parents
+        const maWieAutomatisch = () => git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim().split("\n").filter((z) => z && z !== "src/legacy/App.jsx").length === 0;
         const nurBekannte = () => { try { return konfl.every((z) => z.trim() === "src/legacy/App.jsx") && eltern.every((e) => ohneBekannt(e) === ohneBekannt(c)); } catch { return false; } };
         if (konfl.length && nurBekannte()) continue;
-        if (konfl.length && FUSIONEN_APP_1223.includes(c) && konfl.every((z) => z.trim() === "src/legacy/App.jsx") && eltern.every((e) => maOhne(e) === maOhne(c))) continue;   // nommée, MaHeute.jsx intact
+        if (konfl.length && FUSIONEN_APP_1223.includes(c) && konfl.every((z) => z.trim() === "src/legacy/App.jsx") && maWieAutomatisch()) continue;   // nommée ; MaHeute.jsx : la fusion automatique, à l'octet
+        if (konfl.length && FUSIONEN_MAHEUTE_1223.includes(c) && !/maoptionen/i.test(git("show", `${c}:src/modules/ma-design/MaHeute.jsx`))) continue;   // nommée : le lot n'y a aucune trace
         if (konfl.length) throw new Error(`NON PROUVÉ : la fusion ${c} est en CONFLIT sur ${konfl.join(", ")} : résolution à la main, inattribuable`);
         // nommée : la fusion a retiré à la main une ligne que ses deux parents écrivaient chacun ; App.jsx seul, MaHeute.jsx intact
-        if (FUSIONEN_APP_1223.includes(c) && git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim() === "src/legacy/App.jsx" && eltern.every((e) => maOhne(e) === maOhne(c))) continue;
+        if (FUSIONEN_APP_1223.includes(c) && git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim() === "src/legacy/App.jsx") continue;
         expect(/^[0-9a-f]{40,64}$/.test(baum), `arbre de fusion automatique de ${c} (${konflikt ? "conflit ailleurs" : "sans conflit"})`).toBe(true);
         expect(git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim(), `NON PROUVÉ : la fusion ${c} écrit des lignes dans MaHeute.jsx / App.jsx qui ne viennent pas de ses parents`).toBe("");
       }

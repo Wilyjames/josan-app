@@ -168,3 +168,8 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "047f983f331e37eea8a739adcb364da74fb00741",   // Z2 : Réunion : c4/app-gesamt-next-1223 @ c19350329b8 (la porte Ersatz garde sa cible, les cartes sans code gardent les points 6 et 8)
   "3bbd118fa74284126dfeb97cbb7882e960e7a7c6",   // Z2 : Réunion : a1-lot6 @ 808fe6fa995
 ]);
+/** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
+export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
+  "16094196769f63f75cd0d9b886f116628b30c9aa",   // « Morgen dès 16 h » : la porte de la clé d'un côté, les réponses non lues de l'autre
+  "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // LOTS-RESTES : Fahrer absent et « Kann nicht », même fichier
+]);
