@@ -419,7 +419,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               // (une autre Übergabe attend : la carte Übergabe ; sinon « bei mir », où l'article vient d'arriver).
               onFertig={() => setTimeout(() => springe(uebergaben.length > 1 ? "mt-ueb" : "mt-bei"), 60)} />) : null; })()}
         </Blatt>
-      )}{scan && !nurLesen && <MaterialScan inventar={inventar} toast={toast} onClose={scanZu} onErkannt={(id, einheit) => { setScan(false); setAlt({ id, einheit }); }} onBaustelle={(token) => { setScan(false); setAlt({ id: "bs." + token }); }} />}
+      )}{scan && !nurLesen && <MaterialScan einfach inventar={inventar} toast={toast} onClose={scanZu} onErkannt={(id, einheit) => { setScan(false); setAlt({ id, einheit }); }} onBaustelle={(token) => { setScan(false); setAlt({ id: "bs." + token }); }} />}
     </div>
   );
 }
