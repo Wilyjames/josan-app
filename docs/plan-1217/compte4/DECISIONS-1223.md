@@ -97,3 +97,11 @@ Les 14 clés que le Chef veut éteintes restent éteintes.
 - `zwilling:entscheidungen_einsatzleitung_1223` : mon « oui » est retiré. La clé élargit ce qu'un profil voit : c'est au Chef. Éteinte.
 - `komm:ohne_antwort_1223`, `ma:zeiten_nach_schicht_1223` : oui après le BON.
 - L'Abgleich des absences ne se lance pas tout seul au démarrage (il écrit) ; la liste dit ce qui vient de s'ajouter.
+
+## 16:03 · le Chef : « Tranche toutes les questions selon ton Vorschlag. Ne me pose plus rien. »
+- `zwilling:entscheidungen_einsatzleitung_1223` : oui (remplace la ligne de 15:21), avec `zwilling:nach_planspiel_1223`.
+- Führerschein pas saisi : le refus d'aujourd'hui reste.
+- LOTS-VILLE : les quatre pièces neuves partent visibles, `planspiel:ville_prognose_1222` oui.
+- Congés avant le 01.01. : les trois clés oui, après les migrations.
+- « Mehr dazu » reste un lien au-dessus du bouton.
+- `personal:lage_zuerst_1223`, `ressourcen:info_1223`, `ln:postfach_je_baustelle_1223`, `zeiterfassung:lage_zuerst_1223` : oui après le BON.

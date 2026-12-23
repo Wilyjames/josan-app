@@ -109,3 +109,9 @@ Sur 4f59cabeaca, avec les voisins : 15 337 verts, 4 rouges, tous déjà rouges s
 
 ## Pas essayé
 La suite entière ; un vrai téléphone ; la phrase d'une Reklamation à l'écran ; un motif de refus de la Verwaltung à l'écran.
+
+# Lot 3, suite : les pires lignes de MA-RECETTE
+
+`c4/ma-nachweise-1223b` @ 37d1325646d, un commit après 4f59cabeaca. Les cinq lignes que `INFO-MA-1223.md` donne à MA-2 : inventaire 49 et 50. Pas ajouté, parce que l'app ne le sait pas ou n'a pas à le calculer ici : une échéance pour un LN, les heures payées d'une Abrechnung.
+Tests autour (LN, Profil, Team) : 2 489 verts, un rouge déjà connu (MaKopfTor). La preuve comptée du § 6 et la vitesse n'ont pas été refaites pour ce commit.
+Réunion avec MA-TELEFON (c4/app-ma-1223) : garder les deux appels dans `src/main.jsx` et les deux ajouts dans `PsaAusgabeUnterschreiben.jsx`.

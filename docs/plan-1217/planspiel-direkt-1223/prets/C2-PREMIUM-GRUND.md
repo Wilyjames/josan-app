@@ -1,4 +1,4 @@
-EN COURS · pièces, tête, ville, « Jetzt » et fiche d'un cas sont sur le bus @ 4cdfc7438af · épreuves complètes en route sur cette version, pas encore de résultat
+EN COURS · fiche d'un cas, retour vers l'Überblick et geste de l'app sur le bus · série complète jouée sur 3d7304ed4da (tout vert sauf 10, 21, 23, rouges d'avant ; 30 et 31, verts depuis)
 
 ## Ce qui est là
 - `stil-zz0-grund.css` : les mesures de PREMIUM.md et toutes les pièces, posées sur les classes qui existent. Chargé après tous les vieux fichiers.
@@ -62,3 +62,9 @@ Ordre : titre (Was), conséquence en couleur, Wen, Wann, Warum, le meilleur gest
 ## Reste à faire
 - Texte du navigateur à 200 % : sans effet aujourd'hui.
 - `stil-was-waere.css` écrit encore ses mesures en dur.
+
+## Ajouté à la fiche d'un cas
+- Hors cas qui coûtent une Schicht : `lage.tun` est la carte, `lage.geste` le grand bouton (ouvre `lage.ziel`), le remplaçant vient dessous. Un seul responsable : « Dran ».
+- Quand l'app dit quoi faire, la page ne dit pas autre chose à côté ; elle ajoute seulement ses raisons.
+- Véhicule : si la page ne trouve rien, c'est une réserve. Son calcul s'arrête au dimanche ; pour une Schicht d'après, elle dit « noch nicht nachgerechnet ».
+- Pas essayé : l'ouverture réelle de `lage.ziel` dans l'app.
