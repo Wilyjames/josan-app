@@ -78,7 +78,9 @@ export function mitEilweg({ teile, kontext, kontextEil = kontext, fertig, melde 
       if (k && !s.gescheitert && letzter && k.jetzt < letzter.K.jetzt) { const r = await lauf(k, null); if (r) { letzter = r; voll = k; return zeigen({ ...s, K: r.K, eil: true, ...(r.offen ? { offen: r.offen } : {}) }) } }
       if (k && !s.gescheitert) { voll = k; gesagt = new Set() } return zeigen(s)
     }); return kette } })
-  const eile = () => { uhr = null; const namen = [...offen]; offen = new Set(); for (const n of namen) gesagt.add(n); kette = kette.then(async () => { if (aus) return; const b = basis(), r = b && await lauf(b, namen); if (r) { letzter = r; await zeigen(zustand(r)) } if (!aus) d.geaendert(namen) }) }
+  // le passage entier ne part qu'une fois l'image dessinée : ses premiers Teile n'attendent pas `atmen`
+  const danach = async (namen) => { while (vorrang) await vorrang; if (!aus) d.geaendert(namen) }
+  const eile = () => { uhr = null; const namen = [...offen]; offen = new Set(); for (const n of namen) gesagt.add(n); kette = kette.then(async () => { if (aus) return; const b = basis(), r = b && await lauf(b, namen); if (r) { letzter = r; await zeigen(zustand(r)) } danach(namen) }) }
   return {
     ...d,
     geaendert(namen) {

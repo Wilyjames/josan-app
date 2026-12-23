@@ -53,6 +53,10 @@ describe('planspielFassung · direkt · zwei Wellen', () => {
     await fertig({ K, erst: true }); d.geaendert([CONF]); expect(aus).toHaveLength(1); expect(lief).toEqual([]); expect(gemeldet).toEqual([[CONF]])
     await fertig({ K }); d.geaendert([CONF]); await bis(() => lief.length === 1); expect(lief[0]).toBe(K); d.halt()
   })
+  it('der ganze Durchgang beginnt erst, wenn die erste Welle gezeichnet ist (bildMs)', async () => {
+    const gemeldet = []; let fertig, gezeigt = 0; const K = { jetzt: 1, werte: new Map() }, d = mitEilweg({ teile: [], kontext: async () => K, fertig: (s) => { if (s.eil) gezeigt = Date.now() }, ruheMs: 0, bildMs: 120, eil: async () => ({ K: { jetzt: 2, werte: new Map() }, bericht: [] }), istEilig: () => true }, (o) => { fertig = o.fertig; return { start: async () => {}, geaendert: (n) => gemeldet.push([Date.now(), ...n]), halt() {}, stand: () => ({}) } })
+    await fertig({ K }); d.geaendert([CONF]); await bis(() => gezeigt); expect(gemeldet).toEqual([]); await bis(() => gemeldet.length === 1); expect(gemeldet[0][0] - gezeigt).toBeGreaterThanOrEqual(100); expect(gemeldet[0][1]).toBe(CONF); d.halt()
+  })
   it('die Namen gibt es wirklich, und was die erste Welle offen lässt und die Seite zeigt, hat ein Wort', async () => {
     const { teile } = await alleTeile(), namen = new Set(teile.map((t) => t.name)); for (const n of WELLE_TEILE) expect(namen.has(n), n).toBe(true)
     const zeigt = new Set(['kern', 'rest', 'ged', 'bew'].flatMap((n) => { const t = teile.find((x) => x.name === n); return [...t.braucht, ...(t.gern || [])] })), still = new Set(['APPSTAND', 'AS', 'IQ', 'CONF2', 'WA', 'WIRT', 'KOMMTBAU', 'SZENBAU', 'D1', 'KENN'])   // WIRT, KOMMTBAU, SZENBAU: gehören zu „Motoren“ und „Kosten“ ; der Rest ist in der ersten Welle neu
