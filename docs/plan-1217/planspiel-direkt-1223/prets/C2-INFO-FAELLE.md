@@ -61,5 +61,28 @@ Pour une place vide, le champ ancien `seit` prend le dernier événement de la S
 - Tout le Planspiel (98 fichiers) : 1 026 tests sur 1 027, en UTC et à Berlin. Le rouge, `kern-seite.test.js`, venait de la réunion avec h96j ; avec le fichier de h97-tete il est vert, rejoué avec les cinq bancs des cas.
 - Pas vérifié : les vraies données, et l'affichage (fenêtres C2-UEBERBLICK et C2-PREMIUM-GRUND).
 
-## Suite
-`ANSCHLUSS-1223.md` (premier état lu) nomme l'interlocuteur et le point de rendez-vous des postes, perdus à 100 %, et les notes du plan, à 75 % : lot 2, dès que ses fichier:ligne sont là.
+## Lot 2 : `lage.vorort` · PRÊT · `c2/stufe4-1223` @ 90b1270f5b3
+
+Le point de rendez-vous et l'interlocuteur du poste, que `ANSCHLUSS-1223.md` dit perdus à 100 %, arrivent dans les cas de Schicht. 258 tests sur 258 (cas, forme de la page, hôte), UTC et Berlin.
+
+Décisions prises :
+- L'Ansprechpartner est un contact du client : son nom va à la Geschäftsführung, à l'Administrator, à l'Einsatzleitung et au Leistungsnachweis-Büro. Son téléphone et son e-mail ne partent jamais vers la page.
+- Les notes libres du plan ne passent **pas** : elles peuvent porter un motif privé, et rien dans la donnée ne permet de le savoir.
+
+Hors de ce lot : les 121 postes dans les maisons de la ville (`form/haeuser.js`). Ici, seulement les cas.
+
+## Lot 3 : contradictions, ordre, gestes · PRÊT · `c2/stufe4-1223` @ 505578108da
+
+Liste de travail : `ABNAHME-INFO-1223.md`, section 5.
+- **Lit** : des personnes distinctes ; le total de la semaine est dit à part (« Mit den anderen Baustellen dieser Woche sind es N Personen »). Fini « 2 Personen » puis « 3 Personen ».
+- **Heures** : un geste ne « rettet » que les heures du cas. Celles qui étaient déjà ouvertes avant l'événement sont nommées à part (« … Std. davon waren schon vorher offen »). C'était l'origine de 51 / 80 et de 60 / 75.
+- **Ordre** : `dringend`, puis les heures (plus grand d'abord), puis la limite. `rang` suit.
+- **Fahrzeug fehlt** : dit s'il manque la voiture, si elle est bloquée, ou si personne n'a de permis valable.
+- **Gestes** : Antrag → décider la demande ; Zusage → rappeler les personnes ; Planänderung → le geste du changement lui-même.
+- **Woher** : `lage.quelle` répond dans toutes les sortes du tableau ci-dessus.
+- **Mindestbestand** (constat de COORD4) : comparé à ce qui est au dépôt, plus au stock total.
+
+Preuve : 217 tests sur 217 sur les 11 bancs concernés, UTC et Berlin. La série complète du Planspiel n'a pas été rejouée après la dernière retouche.
+
+**À faire par qui construit la page** : relancer `scripts/planspiel-fassung/kern-bauen.mjs`. Sans cela, le calcul fait dans la page garde les anciennes heures, sans la phrase « schon vorher offen ».
+Reste ailleurs dans l'app, non touché : `material/materialPostfach.js:41`, `material/repository.js:146` et le repli de `matBereiche.js:48` comparent encore le stock total au Mindestbestand.

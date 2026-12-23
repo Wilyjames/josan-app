@@ -11,6 +11,7 @@ umlaute.js
 stau.js
 echt.js
 klar.js
+lage.js
 teile/a1-grund.js
 stand.js
 teile/a2-szene.js
@@ -43,6 +44,9 @@ nehmen.js
 krise.js
 was-waere.js
 projekt-vor.js
+proben.js
+geld-ende.js
+zwei-wege.js
 in-app.js
 einst-app.js
 stopp-app.js
@@ -52,6 +56,7 @@ legende-mehr.js
 josan.js
 uebung.js
 suche-mehr.js
+raum-lage.js
 teile/c1-haus.js
 teile/c2-malen.js
 teile/c3-bild.js
@@ -77,8 +82,11 @@ teile/d4-eingabe.js
 tasten.js
 uebergabe.js
 entschieden.js
+ueberblick.js
+antwort-jetzt.js
 direkt-kern.js
 neuer-stand.js
 teile/e1-direkt.js
 weg.js
+motoren-vorn.js
 ende.js

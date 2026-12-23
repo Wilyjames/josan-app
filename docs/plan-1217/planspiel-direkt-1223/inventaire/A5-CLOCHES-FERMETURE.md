@@ -3,17 +3,17 @@
 Lu dans le code de l'app (69db723a635) et dans les migrations, 23.12.2026. « Fermée » veut dire : retirée chez tout le monde parce que l'affaire est réglée. Une cloche seulement lue reste dans la liste.
 Les deux premières tables sont vérifiées à la main. La dernière liste vient d'une lecture automatique : elle peut se tromper, à relire avant toute correction.
 
-## Rien ne la ferme, et elle demande quelque chose
+## Rien ne la fermait, et elle demande quelque chose (fait au lot 12, clé éteinte)
 
-| Sorte | Va à | Ce qui la ferme aujourd'hui | Proposition |
+| Sorte | Va à | Ce qui la ferme aujourd'hui | Ce qui la ferme maintenant |
 |---|---|---|---|
-| Absage d'une Schicht (`ma_absage`) | Einsatzleitung | seulement si la personne supprime son message | la fermer quand un Ersatz est posé, ou quand la Schicht est storniert ou passée |
-| Problem auf der Baustelle (`ma_problem`) | Einsatzleitung | rien | la fermer quand le problème est réglé dans son dossier |
-| Abwesenheit kollidiert mit Zuweisung (`abwesenheit_konflikt`) | Einsatzleitung et la personne | rien ; elle porte pourtant l'identifiant de la Schicht | la fermer quand la personne n'est plus sur cette Schicht, quand la Schicht est storniert ou passée |
-| AU eingegangen (`au_eingegangen`) | bureau | rien | la fermer quand l'AU est vérifiée |
-| Kraftstoff, Belegverlust (`kraftstoff_belegverlust`) | Kraftstoff | rien | la fermer avec la décision sur la perte |
-| QM-Freigabe (`qm_freigabe`) | selon l'étape | rien | la fermer quand l'étape suivante est faite ; l'identifiant contient déjà la version |
-| Foto im Baustellen-Postfach (`postfach_eingang`) | Einsatzleitung | rien | information : la fermer quand la Baustelle est ouverte dans le Postfach |
+| Absage d'une Schicht (`ma_absage`) | Einsatzleitung | seulement si la personne supprime son message | **lot 12** : la personne n'est plus sur cette Schicht, elle l'a confirmée après coup, le jour est passé, ou elle supprime son message |
+| Problem auf der Baustelle (`ma_problem`) | Einsatzleitung | rien | **lot 12** : la Disposition a répondu à la personne, ou elle supprime son message (aucun dossier « Problem » avec un état n'existe dans l'app) |
+| Abwesenheit kollidiert mit Zuweisung (`abwesenheit_konflikt`) | Einsatzleitung et la personne | rien ; elle porte pourtant l'identifiant de la Schicht | **lot 12** : la personne n'est plus au plan ce jour-là, le jour est passé, ou le cas est « entschieden ». Chez la personne : seulement quand le jour est passé, pour qu'elle puisse lire « du musst nicht antreten » |
+| AU eingegangen (`au_eingegangen`) | bureau | rien | **lot 12** : la Verwaltung a ouvert la pièce, ou l'Antrag est tranché après son arrivée (aucun geste « AU geprüft » n'existe) |
+| Belegverlust zurückgenommen (`kraftstoff_belegverlust`) | la personne (« der Tankbeleg wird wieder erwartet »), pas Kraftstoff comme écrit d'abord | rien | **lot 12** : le Tankbeleg est déposé, ou la perte est de nouveau reconnue |
+| QM-Freigabe (`qm_freigabe`) | selon l'étape | rien | **lot 12** : l'étape suivante du même modèle |
+| Foto im Baustellen-Postfach (`postfach_eingang`) | Einsatzleitung | rien | **lot 12** : l'Einsatzleitung a ouvert cette Baustelle dans le Postfach |
 
 ## Rien ne la ferme, et c'est une simple information
 
@@ -58,7 +58,7 @@ Pour ces sortes, une règle suffit : une information n'attend pas de réponse. L
 ## Qui fait quoi
 
 C2-BLOCKADEN a annoncé le retrait automatique de neuf sortes : réponses au plan, Tankfreigabe, Unterkunft, Anträge, statistique, protocole, évaluation, Absage, Nachweis reçu. Je n'y touche pas.
-Je peux prendre les autres de la première table : `ma_problem`, `abwesenheit_konflikt`, `au_eingegangen`, `kraftstoff_belegverlust`, `qm_freigabe`, `postfach_eingang`. J'attends seulement que COORD2 dise si C2 les a déjà commencées.
+Les sept de la première table sont faites au lot 12 (COORD4, 23.12.), clé `glocke:erledigt_sieben_1223` éteinte, fiche `docs/schalter/glocke-erledigt-sieben-1223.md`.
 Pour toutes : la cloche doit nommer l'objet (identifiant fixe), sinon rien ne peut la retrouver ; les vieilles cloches de la production ne sont pas touchées sans le oui du Chef.
 
 ## À relire : la lecture automatique n'a pas trouvé de fermeture

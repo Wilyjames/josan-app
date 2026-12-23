@@ -57,6 +57,5 @@ const ANTWAPP = (() => {
   ACT.antw = (n, v, w) => senden(n, w); ACT.antwAuf = () => zeigen(); ACT.antwLesen = () => { lesen(); malenT(); };
   ACT.antwOrt = n => { const g = Z && Z.gruppen[n]; if (g && g.ort) { zuF(); GESTEN.hin([g.ort.pfad, g.ort.name, 0]); } };
   { const alt = pHaus; pHaus = () => { const h = alt(), r = S.haus === 'zwilling' && HAUS.zwilling.r[S.raum]; if (!r || r[0] !== RAUM || !da()) return h; const i = h.indexOf('<div class="teil', 1); return i < 0 ? h + block() : h.slice(0, i) + block() + h.slice(i); }; }
-  { const alt = pJetzt; pJetzt = () => { const h = alt(), z = hinweis(); return z ? h.replace('<div class="fuell"></div>', () => z + '<div class="fuell"></div>') : h; }; }
   return { da, lesen, senden, block, inhalt, zeigen, hinweis, entscheidet: (t) => da() && /^In „Mein Zwilling“ entscheiden\.?$/.test(t || ''), get stand() { return Z; }, get fehlt() { return fehlt; }, get letzte() { return L; } };
 })();
