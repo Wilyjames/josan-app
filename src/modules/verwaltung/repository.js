@@ -214,7 +214,7 @@ import {
   istMedizinisch,
   // 11.09.2026 (pupitre) — le semis v3 dérive les exemplaires par fonction du
   // Prüfungsschein générique : il lit les fonctions d'un homme et leur clef.
-  funktionenVon, funktionsSchluessel,
+  funktionenVon, funktionsSchluessel, istVoraussetzung,
   jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken, urlaubOpVeraltet, urlaubOpMerkenNr } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen, anforderungErledigtAn } from "./anforderungGlocke.js"; import { q2An } from "../zwillingRegler/q2/schalter.js"; import { anforderungErfuellen } from "../zwillingRegler/q2/anforderungErfuellt.js";   /* Z1 Q2 6.V2 */ import { pruefungGlockeErledigen, pruefungGlockeErledigtAn } from "./pruefungGlocke.js"; import { lesungOhneSpiegelMelden } from "./leseFehlerUrteil.js"; import { entferntGlockeErledigen, wiederhergestelltGlockeAn } from "./wiederhergestelltGlocke.js"; import { nichtPlanbarRueckzugAn, nichtPlanbarNachPruefung } from "./nichtPlanbarRueckzug.js";   // M10-B4 (04.12) : clé AUS verwaltung:nicht_planbar_rueckzug_1204
@@ -2062,7 +2062,7 @@ const kv = {
       if (saisie == null) return 0;
       if (!basis) return saisie;
       const b = zahlOderNull(basis[name]);
-      if (b == null) return saisie;
+      if (b == null || (ueb.gewechselt && saisie !== b)) return saisie;   // A3 23.12 : `basis` ist das ALTE Jahr — eine getippte Zahl gilt fürs neue, sie wird nicht auf den Übertrag addiert
       return Math.max(0, (+frisch || 0) + (saisie - b));
     };
     // ------------------------------------------------------------
@@ -2653,7 +2653,7 @@ const kv = {
     const gesendet = [];
     const anMitarbeiter = []; const lot = [];   // 26.10.2026 perf WP1c : tout part en UN lot (voir la fin)
     for (const d of liste) {
-      const weg = d.status === "abgelaufen";
+      const weg = d.status === "abgelaufen"; const fnA3 = funktionenVon((mitarbeiter || []).find((m) => m && m.id === d.mitarbeiterId) || { id: d.mitarbeiterId }, S.maFunktionen) || []; const sperrt = weg && !d.maFehlt && istVoraussetzung((S.dokumentTypen || []).find((t) => t && t.id === d.typId), fnA3.length ? fnA3 : null);   // A3 23.12 : „nicht mehr planbar“ nur, wenn dieser Nachweis die Einplanung wirklich sperrt
       const stufe = d.stufe == null ? (weg ? "abgelaufen" : "0") : String(d.stufe);
       const id = `dok-ablauf:${d.id}:${d.ablaufAm || ""}:${stufe}`;
       // Le texte dit la DATE, jamais un compte à rebours : un nombre qui
@@ -2664,9 +2664,9 @@ const kv = {
         {
           lot.push({ an: "dispo:verwaltung", typ: "dokument_ablauf",
             prioritaet: weg ? "hoch" : "wichtig", id,
-            titel: weg ? "Dokument ABGELAUFEN" : "Dokument läuft ab", textTeile: [{ v: d.maName || "" }, ...(d.maFehlt ? [{ v: "(" }, { t: "nicht mehr vorhanden" }, { v: ")" }] : []), { v: "·" }, { v: d.typName || "" }, { v: "—" }, ...(weg ? [{ t: "seit" }, { v: d.ablaufAm ? berlinDatum(d.ablaufAm) : "?" }, { t: "abgelaufen" }, { v: "—" }, { t: "nicht mehr planbar" }] : [{ t: "bis" }, { v: d.ablaufAm ? berlinDatum(d.ablaufAm) : "?" }])],   // RETEST l.261 (M1.ba-06, 11.11.2026) : titre allemand de source + textTeile traduits chez le LECTEUR (n°163, S22) — `tt` chez l'écrivain figeait la cloche du bureau dans sa langue ; `text` reste la retombée plate (push)
+            titel: weg ? "Dokument ABGELAUFEN" : "Dokument läuft ab", textTeile: [{ v: d.maName || "" }, ...(d.maFehlt ? [{ v: "(" }, { t: "nicht mehr vorhanden" }, { v: ")" }] : []), { v: "·" }, { v: d.typName || "" }, { v: "—" }, ...(weg ? [{ t: "seit" }, { v: d.ablaufAm ? berlinDatum(d.ablaufAm) : "?" }, { t: "abgelaufen" }, ...(sperrt ? [{ v: "—" }, { t: "nicht mehr planbar" }] : [])] : [{ t: "bis" }, { v: d.ablaufAm ? berlinDatum(d.ablaufAm) : "?" }])],   // RETEST l.261 (M1.ba-06, 11.11.2026) : titre allemand de source + textTeile traduits chez le LECTEUR (n°163, S22) — `tt` chez l'écrivain figeait la cloche du bureau dans sa langue ; `text` reste la retombée plate (push)
             text: weg
-              ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
+              ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"} ${tt("abgelaufen")}${sperrt ? ` — ${tt("nicht mehr planbar")}` : ""}`
               : `${wer} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"}`,   // r29c-04 (11.11.2026) : TT.MM.JJJJ comme chez le porteur (S22) ; l'id garde l'ISO, aucun palier ne resonne
             ziel: { view: "dokumente" } });
         }
@@ -2692,11 +2692,11 @@ const kv = {
             // ALLEMAND de source — traduit chez le lecteur (n°163, S22).
             titel: weg ? "Dein Dokument ist abgelaufen" : "Dein Dokument läuft ab",
             text: weg
-              ? `${d.typName || ""} — abgelaufen seit ${datum} · nicht mehr planbar`
+              ? `${d.typName || ""} — abgelaufen seit ${datum} · ${sperrt ? "nicht mehr planbar" : "Bitte lade das neue Dokument in deiner Personalakte hoch."}`
               : `${d.typName || ""} — gültig bis ${datum} · Bitte lade das neue Dokument in deiner Personalakte hoch.`,
             textTeile: weg
               ? [{ v: d.typName || "" }, { v: "—" }, { t: "abgelaufen seit" }, { v: datum },
-                { v: "·" }, { t: "nicht mehr planbar" }]
+                { v: "·" }, { t: sperrt ? "nicht mehr planbar" : "Bitte lade das neue Dokument in deiner Personalakte hoch." }]
               : [{ v: d.typName || "" }, { v: "—" }, { t: "gültig bis" }, { v: datum },
                 { v: "·" }, { t: "Bitte lade das neue Dokument in deiner Personalakte hoch." }],
             ziel: { tab: "profil" } });
@@ -2780,7 +2780,7 @@ const kv = {
         if (maId) await melde({ an: "ma:" + maId, typ: "urlaub_storniert",
           id: `urlaub-storno:${antragId}`, prioritaet: "wichtig",
           titel: "Urlaub storniert",
-          text: `${offen0.von || "?"} → ${offen0.bis || "?"} — ${clean(grund)}`,
+          text: `${zeitraumDe(offen0.von, offen0.bis)} — ${clean(grund)}`,
           ziel: { view: "konto" } });
         await spure({ aktion: "urlaub_storniert", akteur: akteur || null,
           ref: { mitarbeiterId: maId, antragId, von: offen0.von, bis: offen0.bis },
@@ -2853,7 +2853,7 @@ const kv = {
     if (maId) await melde({ an: "ma:" + maId, typ: "urlaub_storniert",
       id: `urlaub-storno:${antragId || maId}`, prioritaet: "wichtig",
       titel: "Urlaub storniert",
-      text: `${eintrag.von || "?"} → ${eintrag.bis || "?"} — ${clean(grund)}`,
+      text: `${zeitraumDe(eintrag.von, eintrag.bis)} — ${clean(grund)}`,
       ziel: { view: "konto" } });
     // n°210 : le compteur bouge — le Verlauf le dit, comme pour la Vorlage.
     // BUGS-947 · annexe B-006 — …ET IL DIT POURQUOI. `grund` est obligatoire à
@@ -3237,10 +3237,10 @@ const kv = {
       quelle: "psa_bestellung", quelleId: id, createdAt: new Date().toISOString(),
     };
     const psaArtikel = b.artikelId
-      ? S.psaArtikel.map((a) => (a.id === b.artikelId ? { ...a, bestand: (+a.bestand || 0) + (+b.menge || 0), rev: (+a.rev || 0) + 1 } : a))
+      ? S.psaArtikel.map((a) => (a.id === b.artikelId ? { ...a, bestand: (+a.bestand || 0) + Math.max(0, (+b.menge || 0) - (+b.stornoFehlbestand || 0)), rev: (+a.rev || 0) + 1 } : a))
       : S.psaArtikel;
     const psaBestellungen = S.psaBestellungen.map((x) =>
-      (x.id === id ? { ...x, status: "geliefert", geliefertAm: new Date().toISOString(), kostenId } : x));
+      (x.id === id ? { ...x, stornoFehlbestand: null, status: "geliefert", geliefertAm: new Date().toISOString(), kostenId } : x));
     await sSet(VERWALTUNG_KEY, { ...S, psaArtikel, psaBestellungen, kostenPositionen: [...S.kostenPositionen, kosten] });
     await spure({ aktion: "psa_bestellung_geliefert", ref: id, vorher: "offen", nachher: "geliefert",
       details: { artikelName, menge: b.menge, betrag: +b.betrag || 0, kostenId, artikelId: b.artikelId || null } });
@@ -3268,13 +3268,13 @@ const kv = {
     if (!b) throw new Error("Bestellung nicht gefunden");
     if (b.status !== "geliefert") throw new Error("Nicht geliefert — nichts zurückzunehmen");
     const kosten = b.kostenId ? S.kostenPositionen.find((k) => k.id === b.kostenId) || null : null;
-    await monatsWache((kosten && kosten.datum) || b.datum);
+    await monatsWache((kosten && kosten.datum) || b.datum); const bestandVorS = b.artikelId ? (+((S.psaArtikel.find((a) => a.id === b.artikelId) || {}).bestand) || 0) : 0; const zurueckS = b.artikelId ? Math.min(Math.max(0, bestandVorS), +b.menge || 0) : 0;   // A3 23.12 : was wirklich aus dem Lager ging — der Rest war schon ausgegeben und kommt bei der nächsten Lieferung nicht noch einmal dazu
     const psaArtikel = b.artikelId
       ? S.psaArtikel.map((a) => (a.id === b.artikelId
         ? { ...a, bestand: Math.max(0, (+a.bestand || 0) - (+b.menge || 0)), rev: (+a.rev || 0) + 1 } : a))
       : S.psaArtikel;
     const psaBestellungen = S.psaBestellungen.map((x) => (x.id === id
-      ? { ...x, status: "bestellt", geliefertAm: null, kostenId: null,
+      ? { ...x, status: "bestellt", geliefertAm: null, kostenId: null, stornoFehlbestand: b.artikelId ? (+b.menge || 0) - zurueckS : 0,
         lieferungStorniertVon: akteur || null,
         lieferungStorniertAm: new Date().toISOString(), lieferungStorniertGrund: g }
       : x));
@@ -3283,7 +3283,7 @@ const kv = {
     await spure({ aktion: "psa_lieferung_storniert", akteur: akteur || null, ref: id,
       vorher: "geliefert", nachher: "bestellt", grund: g,
       details: { artikelName: b.artikelName || null, menge: b.menge, betrag: b.betrag,
-        kostenId: b.kostenId || null, bestandZurueck: b.artikelId ? (+b.menge || 0) : 0,
+        kostenId: b.kostenId || null, bestandZurueck: zurueckS,
         rolle: clean(drole) } });
     try {
       await notificationsRepository.sende({ an: "dispo:verwaltung",
