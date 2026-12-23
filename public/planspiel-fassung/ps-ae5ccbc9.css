@@ -1376,7 +1376,7 @@ button.stauk:hover b,button.stauk:hover span,button.stauu:hover span,.staur:hove
 .vkg .s1::before{opacity:.12}.vkg .s2::before{opacity:.22}.vkg .s3::before{opacity:.34}.vkg .s4::before{opacity:.5}
 .vkg .s0::before{background:#fff;opacity:.04}
 .vtag .vkg button:hover{background:none}.vkg button:hover::before{box-shadow:inset 0 0 0 1.5px #fff}.vkg button.s0:hover::before{opacity:.14}.vkg button:active::before{transform:scale(.94)}
-.vkl{color:#8299ab;cursor:default}.vkl.kommt,.vkl.ungel{color:#6f8799}
+.vkl{color:#8299ab;cursor:default}.vkl.kommt,.vkl.ungel,.vtag .vkg button.vkl.ungel{color:#6f8799}.vtag .vkg button.vkl.ungel{cursor:pointer;font-weight:400}.vtag .vkg button.vkl.ungel:hover{color:#eef6fc}.vkjm>em{pointer-events:none}
 .vkl em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .vkg .vkl.we{color:#6f8799}.vtag .vkg button:is(.s0,.s1,.s2).we:not(.an){color:#b9cddc}.vkg .vkl.fest,.vtag .vkg button.fest:not(.an){color:#ffcf80}
 /* die Punkte: Absage oder Notfall rot, noch offen gelb */
