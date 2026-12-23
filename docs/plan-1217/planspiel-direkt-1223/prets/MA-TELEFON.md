@@ -120,9 +120,9 @@ Aucune clé, aucune migration, rien posé.
 
 `c4/fix-schale-1223` @ 5283fd8afe8 : BON de MA-RECETTE. `c4/fix-reserve-app-1223` est en production (h97f, 18:32).
 
-## Ordre du Chef de 19:40 sur les écrans du Mitarbeiter (23.12.2026, 21:00)
+## Ordre du Chef de 19:40 sur les écrans du Mitarbeiter (23.12.2026, 20:40)
 
-`c4/ma-platz-ecrans-1223` @ 8036fd18588, posé sur `c4/app-gesamt-next-1223` @ 6a34d38bd87. Clé neuve `ma:platz_1223`, **éteinte**, Empfehlung: an, fiche `docs/schalter/ma-platz-1223.md`. Aucune migration, aucun droit changé. Images avant et après : `compte4/captures/ma-platz-1223/vorher-nachher-360.png`.
+`c4/ma-platz-ecrans-1223` @ 4cc6d44037a, réuni avec `c4/app-gesamt-next-1223` @ a16ea1150f7. Clé neuve `ma:platz_1223`, **éteinte**, Empfehlung: an, fiche `docs/schalter/ma-platz-1223.md`. Aucune migration, aucun droit changé. Images avant et après : `compte4/captures/ma-platz-1223/vorher-nachher-360.png`.
 
 | Écran (360 × 780) | Hauteur avant → après | Ce qui change |
 |---|---|---|
@@ -135,4 +135,4 @@ Aucune clé, aucune migration, rien posé.
 
 **Sans clé** : « Einsatzleitung prüft deine Zeit · seit heute » à 1 px du bord dans la carte du Plan → passe à la ligne, 14 px (texte posé à la main dans la page pour la mesure).
 **Gardé** : l'ordre « Alles zur Schicht », « Diese Woche » (propriétaire, 11.11.) ; tous les maillons visibles (14.12.) ; menu et barre du bas.
-**Tests** : 4 124, dont 4 101 verts et 12 rouges, déjà rouges sans ce lot (11 rejoués sur la base ; le 12e, `FahrzeugBedarf.jsx`, est un fichier non touché). Pas joué : les tests de navigateur du dépôt, un vrai téléphone, la suite entière.
+**Tests** : 4 124, dont 4 101 verts et 12 rouges, déjà rouges sans ce lot (les 12 rejoués sur la base), série faite avant la dernière réunion ; après elle : 618 verts, 1 rouge connu, et les cinq écrans s'ouvrent. Pas joué : les tests de navigateur du dépôt, un vrai téléphone, la suite entière.

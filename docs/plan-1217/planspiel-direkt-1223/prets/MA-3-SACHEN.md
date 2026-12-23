@@ -148,3 +148,18 @@ Au bureau, une lecture tombée ne montre plus « 0 » ni « keine ». Affichage 
 
 **Écran :** les cinq ouverts à 360 et 1440 (conducteur) et à 360 (sans véhicule), Panne aussi à 390 ; une seule ligne à 360, 44 px de haut, rien ne déborde. Rien n'a été envoyé. Images : `captures/ma3-schnell/`. Les durées sont prouvées par le test, pas revues à l'écran.
 **Tests :** 481 fichiers voisins, 20 tests rouges, les mêmes rejoués sans mon lot. Nouveau : `ma3-schnell-melden-1223`. Suite entière pas jouée. `t40-regel-graph-rein` reste rouge pour `urlaubAnteilig.js`, pas à moi.
+
+## Lot 8 : `c4/ma-sachen-next-1223` @ d03056d4a67, tête `c4/app-gesamt-next-1223` d4aa082984e intégrée (PRÊT À REPRENDRE)
+Affichage seulement : aucun calcul, droit, clé ou migration. Remplace `c4/ma-sachen-suite-1223`.
+1. **Un vrai 0 reste un 0** quand c'est une autre lecture qui est tombée. `QUELLE` dans `lib/planUngelesen.js` dit de quoi un nombre est fait : plan, Anträge, Aufgaben, Abwesenheiten, Personal, Projektierung, Unterkunft, Abweichungen, Notation, Kosten, Rechnungen, Lohn. Chat, Brett, cloche et Verlauf ne changent plus un nombre. Les écrans sans source nommée (Kosten-Inventar, Wirtschaft, cartes du Zwilling) gardent la règle large.
+2. **Restes des pannes** : Cockpit, matrice des Tagesberichte, Prüfassistent, Finanzen, Dokumente, Abwesenheiten, Ziele, GF-Cockpit, cartes du Zwilling, dont la liste d'ABNAHME-3 hors de la Lage.
+3. **Unterkunft** : sans le plan lu, l'écran ne propose plus « Buchung beenden? » (preuve par test, pas revu à l'écran).
+4. **Mitarbeiter** : Tank « Von dir gestern gestellt, wird geprüft », Lohnabrechnung « Vom Büro bereitgestellt am … ».
+5. **D25** : toucher Team montre les chats, même après un formulaire laissé ouvert.
+
+**Attention pour la suite :** ne pas écrire une clé en toutes lettres dans `planUngelesen.js`. `echtzeit-karte.mjs` prendrait ce fichier pour un lecteur, et chaque écran qui l'importe se rechargerait pour rien.
+
+**Mesure, lectures en 500, 1440 :** Einsatzleiter, Verwaltung, Lohn, Fuhrpark, LN-Management et direction, mêmes écrans avec et sans panne. Certaines adresses ne s'ouvrent pas chez un profil : ces écrans-là ne sont pas mesurés. Les cinq profils ont été joués avant la réunion ; après elle, seulement Lohn (sur f488c3d6fc5) et le GF-Cockpit. Plan seul coupé : Einsatzleiter.
+**Reste faux :** la Lage (fichiers de S5, liste envoyée) ; « Keine Woche vorhanden. » dans le LN-Management (fichier figé) ; « Umfang: 0 Einsätze » dans le GF-Cockpit (fichier figé) ; « 0 Wochen insgesamt » dans Stammdaten (fichier figé).
+
+**Tests :** 4 489 fichiers sur f488c3d6fc5, puis 2 108 sur d03056d4a67. 50 rouges, dont 49 aussi sur ta tête ; le dernier (`regler-1213-schirm`) est vert joué seul. Suite entière pas jouée.

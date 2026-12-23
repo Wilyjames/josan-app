@@ -111,6 +111,8 @@ Lot 14 : remplir et enregistrer (`prets/A6-LOT14-SPEICHERN.md`) ; 4 trouvés, 4 
 
 Total : 81 trouvés, 81 réglés, dont 1 par A5.
 
+LN d'octobre qui mélangent deux Baustellen : script de séparation et retour écrits et essayés, remis à COORD2, pas joués (`prets/A6-LN-AKTE-TRENNEN.md`).
+
 ## Pour d'autres fenêtres
 - **MA-TELEFON** : la recherche du Mitarbeiter ne trouve ni « Lohn », ni « Urlaub », ni « Einstellungen » ; une Baustelle y donne une longue liste de Schichten répétées.
 - **SRV1** : dans l'app montée, l'Einsatzleiter reçoit un refus 403 sur `tagesbericht_vertretungsplan` en ouvrant ses écrans ; la direction reçoit un 400 sur `app_state?select=version`. À vérifier sur l'essai : le banc peut y être pour quelque chose.

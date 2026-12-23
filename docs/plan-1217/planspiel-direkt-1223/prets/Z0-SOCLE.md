@@ -219,7 +219,7 @@ Le tri se fait à la source commune (`zwillingZustand/zustand.js`, sous `zwillin
 
 **`c4/h98-pflichten-1223` @ 5153e2e0069** (remplace 456e411ea9b) : « Bestätigte Schichten ohne Leistungsnachweis » 3 ou 9. L'Einsatzleiter et Unterkunft publient un total de repli (6), les autres les Schichten nommées (3) ; la file additionnait. La liste précise l'emporte. Vu : 3 chez Direction, QM, LN-Management après l'Einsatzleiter. Les compteurs calculés au serveur (cloche, SQL) lisent encore les deux faits : pas touchés, pas vérifiés.
 
-## Une ligne par chose · `c4/h98-zeile-1223` @ 652dad5ced5 (ordre du Chef, 23.12., 19:40) · remplace 5f5a57012df et 8b85b739729
+## Une ligne par chose · `c4/h98-zeile-1223` @ 9bdb8c6354b (ordre du Chef, 23.12., 19:40) · remplace 5f5a57012df et 8b85b739729
 - `ZnEintrag`, `ZnListe` : la ligne (titre · jour · lieu, trait rouge = urgent, bouton court) ; toucher la ligne ouvre la feuille avec la carte d'hier entière. Cinq lignes, puis « Alle zeigen (n) ». Mêmes props.
 - « Zurück » après la feuille revient à la liste (`kern/blattWeg.js`).
 - Verwaltung : une ligne par Baustelle et jour ; la feuille donne chaque personne et son document. **Le nom du document n'est donné qu'aux profils qui ont `dokumente.medizinisch.select`** (il peut être une visite médicale) : 5f5a57012df et 8b85b739729 le montraient à tous, ne pas les poser.
