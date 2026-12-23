@@ -12,12 +12,13 @@ import { useStatistik } from "./lesen/statistik.js";
 import { useDurch } from "./lesen/durch.js";
 import { useTodos } from "./lesen/todos.js";
 import { useBefunde } from "./lesen/befunde.js";
+import { useVerlauf } from "./lesen/verlauf.js";
 import { useUkRoh } from "./lesen/ukRoh.js";
 
 /** Les caches lus au passage : nom → clé. */
 export const CACHES = Object.freeze({
   fuhrpark: ["fuhrpark", "uebersicht"], material: ["material", "inventar"], unterkuenfte: UNTERKUNFT_QK,
-  fahrgemeinschaften: ["fahrgemeinschaft", "bestaetigt"], kraftstoff: ["kraftstoff", "leitstand"],
+  fahrgemeinschaften: ["fahrgemeinschaft", "bestaetigt"], kraftstoff: ["kraftstoff", "leitstand"], ukLauf: ["unterkunft", "pruefung-lauf"],   // le dernier tour du veilleur (UNTERKUNFT_LAUF_QK), qui vit dans le cache seul
 });
 /** D'où vient chaque donnée : `sGet` rend un repli vide quand la lecture tombe. Clé tombée = « nicht gelesen », jamais 0. */
 export const MAGAZIN = Object.freeze({
@@ -36,7 +37,7 @@ export function ohneTote(roh, tot = leseFehlerFuer) {
 /** Les registres demandés par métier, en plus : aucun profil n'en lit plus de deux. */
 export const EIGENE = Object.freeze({
   lv: ["projektmanager", "chefin"], statistik: ["statistiker"], durch: ["teamleiter", "lohn"], todos: ["teamleiter"],
-  befunde: ["statistiker"], ukRoh: ["unterkunft"],
+  befunde: ["statistiker"], ukRoh: ["unterkunft"], verlauf: ["master"],
 });
 const liest = (was, profil) => EIGENE[was].includes(profil);
 const daten = (q) => (q && q.isSuccess ? q.data : undefined);
@@ -59,6 +60,7 @@ export function useProfilQuellen({ profil, an }) {
   const durch = daten(useDurch(an && liest("durch", profil)));
   useTodos(an && liest("todos", profil));
   const befunde = daten(useBefunde(an && liest("befunde", profil)));
+  const verlauf = daten(useVerlauf(an && liest("verlauf", profil)));
   const ukRoh = daten(useUkRoh(an && liest("ukRoh", profil)));
   return useMemo(() => {
     const t = cache.todos;
@@ -66,6 +68,6 @@ export function useProfilQuellen({ profil, an }) {
     if (an && profil === "master") { try { ladeDiagnose(); fehler = getFehler(); } catch { fehler = null; } }
     return ohneTote({ fuhrpark: cache.fuhrpark, material: cache.material, unterkuenfte: cache.unterkuenfte, fahrgemeinschaften: cache.fahrgemeinschaften,
       kraftstoff: cache.kraftstoff, todos: t && !t.leseFehler && Array.isArray(t.todos) ? t.todos : null,
-      projekte: lv, lvStand: lv === undefined ? undefined : lvCockpitStand(lv), statistik: st, durchfuehrung: durch, fehler, befunde, ukRoh });
-  }, [cache, lv, st, durch, befunde, ukRoh, profil, an, tot]);   // eslint-disable-line react-hooks/exhaustive-deps
+      projekte: lv, lvStand: lv === undefined ? undefined : lvCockpitStand(lv), statistik: st, durchfuehrung: durch, fehler, befunde, ukRoh, verlauf, ukLauf: cache.ukLauf });
+  }, [cache, lv, st, durch, befunde, ukRoh, verlauf, profil, an, tot]);   // eslint-disable-line react-hooks/exhaustive-deps
 }

@@ -25,6 +25,8 @@ export const roh = { weeks, sd,
   lvStand: { lose: 2, alarmLose: 1, ueber: 0, knappster: { projekt: "Auftrag Muster", los: "7", restQuote: 0.12 } },
   statistik: { alleKosten: [{ id: "c1" }], zuordnungen: {} }, durchfuehrung: {}, ketten: [], varianten: [],
   lektionen: [{ id: "l1", bereich: "ln", baustelle: "Musterstadt Nord", text: "Kunde A will die Uhrzeit auf dem LN", stand: "treffen" }, { id: "l2", bereich: "material", baustelle: "Probedorf", text: "Zweites Funkgerät", stand: "treffen" }, { id: "l3", bereich: "ln", text: "unklar", stand: "unklar" }],
+  ukLauf: { gelesen: true, bericht: [{ grund: "wohnort_unbekannt", text: "Wohnort unbekannt", anzahl: 2, namen: ["Bo Muster", "Cem Vorlage"] }, { grund: "wohnt_in_der_naehe", text: "wohnt in der Nähe", anzahl: 5, namen: [] }] },
+  verlauf: [["fuhrpark", 23], ["fuhrpark", 22], ["ln", 22], ["ln", 21]].map(([domaene, t]) => ({ domaene, ts: `2026-12-${t}T10:00:00.000Z` })),
   befunde: [{ id: "s1", titel: "Fahrkosten zu hoch", baustelle: "Probedorf", status: "offen", frist: "2026-12-20" }, { id: "s2", titel: "Alt", status: "abgeschlossen" }],
   ukRoh: { entscheidungen: [{ id: "e1", baustelle: "Probedorf", mitarbeiterName: "Bo Muster", wahl: "unterkunft" }, { id: "e2", baustelle: "Musterstadt Nord", mitarbeiterName: "Ada Beispiel", zurueckgenommen: true }],
     kandidaten: [{ id: "q1", baustelle: "Probedorf", mitarbeiterName: "Bo Muster", von: "2026-12-23", bis: "2026-12-24" }, { id: "q2", baustelle: "Musterstadt Nord", mitarbeiterName: "Ada Beispiel", von: "2026-12-24", bis: "2026-12-26" }, { id: "q3", baustelle: "Alt", mitarbeiterName: "Cem Vorlage", von: "2026-11-01", bis: "2026-11-02" }] }, fehler: [], radar: { gelesen: true, gemessen: false } };
