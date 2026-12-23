@@ -28,7 +28,8 @@ export function antriebNeu({ teile, kontext, gib, gibDran = () => {}, gibWege = 
   const melde = (e, t) => {
     messen(e)
     if (!lebt || e.zustand === 'abgebrochen' || (e.zustand === 'behalten' && zustand.has(e.name))) return
-    zustand.set(e.name, e); if (!stand) fortschritt(zustand.size, T.length); if (e.zustand !== 'fertig') return
+    zustand.set(e.name, e); if (e.zustand === 'fehler') console.warn(`[planspiel-fassung] Teil ${e.name}: ${String(e.grund || '').slice(0, 300)}`)   // la page dit « nicht gelesen » ; la cause exacte reste dans la console
+    if (!stand) fortschritt(zustand.size, T.length); if (e.zustand !== 'fertig') return
     wann.set(e.name, jetzt.jetzt); for (const w of t.liefert) gut.set(w, jetzt.werte.get(w))
     if (t.liefert.includes('DRAN')) ruf(gibDran, { dran: gut.get('DRAN'), faelle: gut.get('FAELLE') || null })
     if (t.liefert.includes('WEGE')) ruf(gibWege, gut.get('WEGE'))
