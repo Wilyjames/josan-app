@@ -36,6 +36,13 @@ describe.each([[false], [true]])("titre 100 SI échu, Sperre activée : %s", (an
     const q = echteQuellen({ qualis: [quali(1)], antraege: [], maDokumente: [echu(1)], dokumentTypen: typen(an), sd: { mitarbeiter: PERSONEN } }, () => true);
     expect(q.richter.qualifikationFuer(q.qualis, PERSONEN[1].name, "100", new Date("2026-12-23T12:00:00"), PERSONEN[1].id)).toBe(an ? "abgelaufen" : "ja");
   });
+  it("« Vom Ziel her » : la fonction est sur la fiche, le papier manque → à confirmer, sauf « sperrt auch wenn fehlt »", () => {
+    schalterLeserSetzen(() => ({ "plansperre.je_funktion": "ein" })); F._readFromFuerBank({ "plansperre.je_funktion": "ein" });
+    const T = typen(true).map((t) => ({ ...t, ...(an ? { fehltSperrtFuerFunktionen: ["100"] } : {}) })), leute = [{ ...PERSONEN[1], funktionen: ["100 SI"] }, { ...PERSONEN[2], funktionen: ["200 HELFER"] }];
+    const f = echteQuellen({ qualis: [], antraege: [], maDokumente: [], dokumentTypen: T, sd: { mitarbeiter: leute } }, () => true).richter.qualifikationFuer, am = new Date("2026-12-23T12:00:00");
+    expect(f([], leute[0].name, "100", am, leute[0].id)).toBe(an ? "fehlt" : "offen");
+    expect(f([], leute[1].name, "100", am, leute[1].id)).toBe("fehlt");   // ni papier ni fonction : reste dehors
+  });
   it("les Störungen du Planspiel : rouge et « gesperrt » seulement avec Sperre", () => {
     const innen = Object.fromEntries(BEFUND_DOMAENEN.map((d) => [d, { domaene: d, objekte: [], nichtGelesen: [] }]));
     innen.verwaltung.objekte = [{ id: "d1", art: "dokument", zustand: "abgelaufen", zustandText: "abgelaufen", titel: "Muster", stand: "", werte: { ablaufAm: "2026-12-10", sperrt: an } }];

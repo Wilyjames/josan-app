@@ -429,7 +429,7 @@ export const sperrGrundText = (g) => {
   const als = alsFunktionText(g);
   if (g && g.fehlt) return `${typ} (${tt("fehlt")})${als}`;
   // « ungueltig » est un CODE de la base, pas une phrase : `PRUEF_LABEL`.
-  if (g && g.pruef) return `${typ} (${tt(PRUEF_LABEL[g.pruef] || g.pruef)})${als}`;
+  if (g && g.pruef) return `${typ} (${tt(g.pruef === "ungeprueft" ? "liegt vor, noch nicht geprüft" : PRUEF_LABEL[g.pruef] || g.pruef)})${als}`;
   const bis = g && g.ablaufAm ? " " + berlinDatum(g.ablaufAm) : "";
   return `${typ} (${tt("abgelaufen")}${bis})${als}`;
 };
