@@ -50,7 +50,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     expect(lvSatz("LV-Wächter · Muster · Los 9: Leistung über dem LV — Nachtrag beantragen")).toMatchObject({ geste: "Nachtrag beantragen" }); expect(lvSatz("LV-Wächter · etwas anderes")).toBeNull();
     const x = (id, baustelle, fristIso, mehr = {}) => ({ id, sorte: "Leistungsnachweis fehlt", zustaendig: "lnb", zustand: "offen", baustelle, fristIso, titel: "x", ...mehr });
     const l = wasLiegtBei({ profil: "chefin", jetzt: BEISPIEL_JETZT, teile: { FILES: { chefin: { faelle: [{ id: "ln_fehlt:alle", regel: "ln_fehlt", text: "LN fehlen", anzahl: 16, schwere: "orange" }] } }, FAELLE: { faelle: [x("a", "Beispielheim", "2030-01-08T06:00"), x("b", "Musterstadt", "2030-01-07T06:00"), x("c", "Altdorf", "2030-01-01T06:00", { zustand: "geschlossen" })], nichtGelesen: [] } } });
-    expect(l.eintraege[0]).toMatchObject({ anzahl: 16, wo: "zuerst: Musterstadt, Mo 07.01.2030" });
+    expect(l.eintraege[0]).toMatchObject({ anzahl: 16, wo: "zuerst: Musterstadt, bis Mo 07.01.2030" });
   });
   it("Schlüssel AUS, ohne Büroprofil: genau der Schirm von gestern, nichts wird gelesen", () => {
     const Alt = (p) => <i>{JSON.stringify(p)}</i>, porten = new Proxy({}, { get: () => { throw new Error("gelesen"); } });

@@ -11,8 +11,8 @@
 @container zn (min-width:64rem){.zn-zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:start}}
 @container zn (max-width:63.99rem){.zn-zwei{display:contents}}
 /* Le bouton « Bisherige Ansicht » (la ville d'hier, einstieg/Direkt.jsx) passe sous l'écran : la première chose utile vient avant. Rien n'est retiré. */
-.ps1215-tor:has(>.zn[data-schirm=mein]){display:flex;flex-direction:column}
-.ps1215-tor:has(>.zn[data-schirm=mein])>[data-anker="planspiel-1215.fassung"]{order:9;margin:1rem 0 0!important}
+.ps1215-tor:has(>.zn-wurzel){display:flex;flex-direction:column}
+.ps1215-tor:has(>.zn-wurzel)>[data-anker="planspiel-1215.fassung"]{order:9;margin:1rem 0 0!important}
 /* Un groupe d'ordres : sa ligne, la question avant le geste commun, puis les ordres un par un. */
 .zn-ordnung{display:flex;flex-direction:column;gap:.375rem;min-width:0}
 .zn-ordnung .zn-gruppe>b>small{display:block;font-size:.6875rem;font-weight:600;color:var(--zn-leise)}
@@ -25,6 +25,8 @@
 .zn[data-schirm=ma] .zn-knopf.zn-knopf{border:1px solid var(--zn-linie);font-weight:600}
 .zn[data-schirm=ma] .zn-knopf.zn-knopf:not([data-art=haupt]){background:var(--zn-flaeche)}
 .zn[data-schirm=ma] .zn-knopf.zn-knopf[data-art=haupt]{border-color:var(--zn-knopf)}
-.zn-zwischen{margin:.5rem 0 0;font-size:.8125rem;font-weight:600;color:var(--zn-leise)}
+.zn-zwischen{margin:.25rem 0 0;font-size:.8125rem;font-weight:600;color:var(--zn-leise)}
 /* Le bouton rond de Josan flotte en bas à droite du téléphone : les boutons larges lui laissent la place. */
 @container zn (max-width:34rem){.zn[data-schirm=mein] :is(.zn-karte,.zn-gruppe)>.zn-knopf{width:calc(100% - 3.25rem)}}
+.zn-wurzel{min-width:0}
+.zn[hidden]{display:none}

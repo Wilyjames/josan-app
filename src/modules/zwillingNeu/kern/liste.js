@@ -187,7 +187,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   // « Fehlende Leistungsnachweise: 16 » ne dit pas par où commencer : le plus proche des cas du même sujet, son lieu et son jour (jamais une personne)
   for (const e of [...jede, ...vertagt]) if (e.anzahl > 1 && !e.wo && !e.wann && !SCHUTZ.has(e.regel)) {
     const z = (F ? L(F.faelle) : []).filter((x) => x && x.zustand !== "geschlossen" && (SORTE[x.sorte] || [])[0] === e.regel && s(x.baustelle)).sort((a, b) => s(a.fristIso || "9").localeCompare(s(b.fristIso || "9")))[0];
-    if (z) e.wo = `zuerst: ${[s(z.baustelle), tagWort(isoTag(z.fristIso))].filter(Boolean).join(", ")}`;
+    if (z) e.wo = `zuerst: ${[s(z.baustelle), isoTag(z.fristIso) ? `bis ${tagWort(isoTag(z.fristIso))}` : ""].filter(Boolean).join(", ")}`;
   }
   for (const e of [...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])]) e.ziel = { ...e.ziel, text: e.geste };
   const alles = [...faelle, ...jede.filter((f) => !weg.has(f)), ...vorgaenge].sort(nachRang);

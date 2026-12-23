@@ -5,21 +5,25 @@
 //  undefined = on lit encore, null = nicht gelesen (`weil` dit pourquoi). `getan` = { zeilen, andere, mehr } ; andere null = le serveur ne range
 //  pas encore par personne : ce sont les ordres de tout le bureau, et l'écran le dit.
 // ============================================================
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Zn, ZnTitel, ZnAbschnitt, ZnKnopf, ZnListe, ZnGruppen, ZnUngelesen, ZnAndere, ZnEintrag, ZnZeit } from "../kern/Karten.jsx";
 import Auftraege from "./Auftraege.jsx";
 import { Hinweis, Laedt, Reihe } from "./Reihe.jsx";
+import { flaecheVon } from "./rollen.js";
 import "./mein.css";
 
 const L = (x) => (Array.isArray(x) ? x : []);
 const Fehlt = ({ weil }) => (weil ? <Hinweis>{tt("Aufträge des Zwillings")}: {tt(weil)}</Hinweis> : <ZnUngelesen nichtGelesen={["Aufträge des Zwillings"]} />);
 
+/** Le dossier d'une étape : celui du Teil DRAN, ou celui que la file nomme « netz:<dossier>#<étape> ». */
+const ablaufVon = (e) => { if (!e || e.art !== "ablauf") return null; if (e.regel === "ablauf") return e.id; const m = /^netz:(.+)#[^#]*$/.exec(L(e.ids)[0] || e.id); return m ? m[1] : null; };
+
 /** D'abord ce que cette personne porte ; ce qu'elle ne fait que voir vient dessous, sous son propre titre. */
 function Jetzt({ eintraege, oeffnen }) {
   const mein = eintraege.filter((e) => e.meins !== false), sicht = eintraege.filter((e) => e.meins === false);
-  return <>{mein.length ? <ZnListe eintraege={mein} oeffnen={oeffnen} /> : <Hinweis data-anker="zn.keins">{tt("Dir selbst ist gerade nichts zugeteilt.")}</Hinweis>}
-    {sicht.length ? <><p className="zn-zwischen">{tt("Das siehst du mit, zuständig sind andere")}</p><ul className="zn-liste">{sicht.map((e) => <ZnEintrag key={e.id} eintrag={e} oeffnen={oeffnen} />)}</ul></> : null}</>;
+  return <>{mein.length ? <ZnListe eintraege={mein} oeffnen={oeffnen} /> : null}
+    {sicht.length ? <><p className="zn-zwischen">{tt(mein.length ? "Das siehst du mit, zuständig sind andere" : "Dir selbst ist nichts zugeteilt. Das siehst du mit, zuständig sind andere")}</p><ul className="zn-liste">{sicht.map((e, i) => <ZnEintrag key={e.id} eintrag={e} erste={!mein.length && i === 0} oeffnen={oeffnen} />)}</ul></> : null}</>;
 }
 
 function Getan({ getan, laeuft, onRueck }) {
@@ -37,12 +41,16 @@ function Getan({ getan, laeuft, onRueck }) {
 export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, entscheidungen = null, weiteres = null }) {
   const [einzeln, setEinzeln] = useState(null), [entAuf, setEntAuf] = useState(false);
   // une étape d'un Ablauf s'ouvre ici même, dans son Ablauf ; tout le reste à son endroit dans l'app
-  const oeffnen = (ziel, e) => (ablauf && e && e.art === "ablauf" && e.regel === "ablauf" ? setEinzeln(e.id) : onZiel(ziel, e));
+  const oeffnen = (ziel, e) => { const id = ablauf && ablaufVon(e); if (!id) { onZiel(ziel, e); return; } const f = flaecheVon(wurzel.current); zurueck.current = f ? f.scrollTop : 0; setEinzeln(id); };
+  // le détail prend la place de l'écran, depuis le haut ; « Zurück » ramène à la carte d'où l'on vient
+  const wurzel = useRef(null), zurueck = useRef(null);
+  useLayoutEffect(() => { if (zurueck.current === null) return; const f = flaecheVon(wurzel.current); if (f) f.scrollTop = einzeln ? 0 : zurueck.current; if (!einzeln) zurueck.current = null; }, [einzeln]);
   const [alle, setAlle] = useState(false), [mehrOffen, setMehrOffen] = useState(false);
   const eintraege = L(liste && liste.eintraege), vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), zeig = alle ? eintraege : vorn, neben = tt(jeProfil && !leitung ? "für dich" : "im ganzen Büro");
   return (
-    <Zn data-schirm="mein" data-anker="mein-zwilling-neu">
-      {einzeln ? <div data-anker="zn.ablauf">{ablauf(einzeln, () => setEinzeln(null))}</div> : null}
+    <div ref={wurzel} className="zn-wurzel">
+    {einzeln ? <div data-anker="zn.ablauf">{ablauf(einzeln, () => setEinzeln(null))}</div> : null}
+    <Zn data-schirm="mein" data-anker="mein-zwilling-neu" hidden={!!einzeln}>
       <ZnAbschnitt data-anker="zn.jetzt" titel={<ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>} neben={eintraege.length > zeig.length ? `${zeig.length} ${tt("von")} ${eintraege.length}` : null}>
         {meldung ? <Hinweis role={meldung.fehler ? "alert" : "status"}>{tt(meldung.text)}</Hinweis> : null}
         {liste && liste.hinweis ? <Hinweis data-anker="zn.vertretung">{tt(liste.hinweis)}</Hinweis> : null}
@@ -69,6 +77,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
       {entscheidungen ? <details className="zn-mehr" data-anker="zn.entscheidungen" onToggle={(e) => { if (e.currentTarget.open) setEntAuf(true); }}><summary>{tt("Entscheidungen")}{entscheidungen.offen ? `: ${entscheidungen.offen} ${tt("offen")}` : ""}</summary><div>{entAuf ? entscheidungen.zeigen() : null}</div></details> : null}
       {weiteres ? <details className="zn-mehr" data-anker="zn.weiteres" onToggle={(e) => { if (e.currentTarget.open) setMehrOffen(true); }}><summary>{tt("Alle Funktionen und Abläufe")}</summary><div>{mehrOffen ? weiteres() : null}</div></details> : null}
     </Zn>
+    </div>
   );
 }
 
