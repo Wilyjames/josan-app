@@ -1,4 +1,52 @@
-EN COURS · c4/direkt-abnahme3-1223 @ d21ab057116 · **h96c (c8df5beecde) : rien contre la pose jusqu'ici** ; Handgriffe à 390 et coupures des sources en cours · **app_config : 84bcfdff1c5 bonne pour les documents, notifications chez K5**
+EN COURS · c4/direkt-abnahme3-1223 · **h96c (c8df5beecde) : rien contre la pose jusqu'ici** · **fausses cloches : 8b711216d6e (COORD2) comme base, plus la relance de K5** · mesure « avant » du Zwilling faite en images, temps en cours
+
+# Fausses cloches : deux corrections jugées (schreibt-in-der-panne.mjs, app montée, clés H96, base inventée)
+
+| Cas | 8b711216d6e (COORD2) | 1461f6e7c38 (K5) |
+|---|---|---|
+| app_config coupée | Direction, Projektmanager, Verwaltung, Mitarbeiter : 0 cloche, 0 document | Direction, Mitarbeiter : pareil |
+| pareil, sur cinq écrans de modules | Direction, Material : pareil | Material : pareil |
+| serveur muet 20 s, puis « Erneut versuchen » | Direction : 0 ; ensuite 11 appels, la carte n'est pas redemandée | Direction : 0 ; ensuite 106 appels, l'app travaille |
+| app_config revient après 25 s, sans recharger | Direction : 0 ; les automates restent muets | Direction : ils repartent ; 64 ordres du Zwilling |
+
+- Les 64 ordres ne sont pas un défaut : une ouverture normale de 7 minutes, sans panne, en crée aussi 64, à la 291e seconde (passage voulu toutes les 5 minutes).
+- À ajouter à COORD2 : redemander la carte après 15 à 30 s, et au clic. Lu dans le code, pas vu à l'écran : MaterialVerfolgung.jsx n'attend pas la carte.
+- Non fini : les autres profils sur 8b711216d6e.
+
+# Écrans du Zwilling, mesure « avant » (zwilling-mass.mjs, h96c, clés H96, base inventée)
+
+Place en px du premier bouton utile (dans une carte qui nomme une Baustelle, une personne, un véhicule ou un jour ; pour la Steuerung, aussi un bouton qui règle ou arrête). **Gras** = visible sans défiler. « – » = pas d'accès.
+
+| Mein Zwilling (Mitarbeiter : Heute) | 360 × 780 | 768 × 1024 | 1440 × 900 | hauteur à 360 |
+|---|---|---|---|---|
+| master | 2690 | 2125 | 2185 | 3533 |
+| chefin | 3637 | 2740 | 2650 | 7229 |
+| teamleiter | 2267 | 1830 | 1644 | 5721 |
+| einsatzleiter | 3877 | 2859 | 2866 | 7999 |
+| statistiker | 4513 | 3109 | 2760 | 5540 |
+| kraftstoff | 2763 | 2130 | 2136 | 3790 |
+| fuhrpark | 891 | **766** | **511** | 4475 |
+| verwaltung | 857 | **766** | **540** | 4535 |
+| lohn | 1937 | 1514 | 1543 | 3031 |
+| material | 941 | **766** | **540** | 7755 |
+| lnb | 5453 | 3825 | 3112 | 6547 |
+| projektmanager | 2319 | 1821 | 1626 | 6363 |
+| unterkunft | 881 | **789** | **534** | 7411 |
+| fahrgemeinschaft | 2146 | 1717 | 1554 | 3790 |
+| qm | 2603 | 2049 | 1985 | 3697 |
+| mitarbeiter | **345** | **343** | **185** | 4033 |
+
+| Écran | 360 × 780 | 768 × 1024 | 1440 × 900 | hauteur à 360 | appels au serveur |
+|---|---|---|---|---|---|
+| master · steuerung | aucun | aucun | aucun | 7195 | 34 |
+| chefin · steuerung | aucun | aucun | aucun | 7195 | 34 |
+| master · entscheidungen | 1001 | **640** | **472** | 1187 | 8 |
+| chefin · entscheidungen | 1041 | **656** | **472** | 1187 | 8 |
+| qm · entscheidungen | aucun | aucun | aucun | 780 | 6 |
+| master · ablaeufe | 2037 | 1533 | 1221 | 10667 | 35 |
+| chefin · ablaeufe | 2037 | 1533 | 1221 | 10667 | 35 |
+
+Images : compte4/captures/zwilling-1223/VOR-*.jpg. Temps (processeur ×4) : non fait, en cours.
 
 # h96c, c8df5beecde (23.12.2026, 08:55), direction, base inventée
 
