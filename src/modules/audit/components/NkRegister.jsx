@@ -644,7 +644,7 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
           id, warum: warum.map((w) => w.trim()).filter(Boolean), ergebnis,
         })}>
         {warum.map((w, i) => (
-          <Feld key={i} label="Warum?" anker={`nk.panel.warum.${i + 1}`}>
+          <Feld key={i} label={`${i + 1}. ${tt("Warum?")}`} anker={`nk.panel.warum.${i + 1}`}>
             <input className="nk-inp" type="text" value={w}
               onChange={(e) => setWarum(warum.map((x, j) => (j === i ? e.target.value : x)))} />
           </Feld>
