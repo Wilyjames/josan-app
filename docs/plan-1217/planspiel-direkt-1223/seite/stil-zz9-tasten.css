@@ -1,0 +1,4 @@
+/* Der Weg für die Tastatur (tasten.js): erst zu sehen, wenn er den Fokus hat */
+#zumInhalt{position:fixed;left:var(--a2);top:var(--a2);z-index:99;width:auto;min-height:44px;padding:0 var(--a4);border-radius:var(--r2);background:var(--p3);color:var(--txt);font-size:14px;transform:translateY(-200%);transition:none}
+#zumInhalt:focus{transform:none}
+#tafelR:focus{outline:none}

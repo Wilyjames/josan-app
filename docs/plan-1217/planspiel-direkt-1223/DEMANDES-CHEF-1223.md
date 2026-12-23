@@ -26,10 +26,11 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 | A15 | Ouvrir la production avec le compte test, regarder comme lui | PERMANENT | COORD2, C2-PLAN-ABNAHME | après chaque pose | ordre permanent |
 | A16 | Très lent, au téléphone et à l'ordinateur ; bugs et erreurs serveur en changeant d'onglet | EN TRAVAIL | C2-PLAN-BILD | h96f en prod (écran bloqué 22,1 → 0,9 s) ; la suite est dans h97 | h96f en prod à 12:13 ; reste mesuré au banc seulement |
 | A17 | « Übernehmen » : ce qui est choisi dans la ville se fait vraiment dans l'app | PRÊT | COORD2 | allumer les deux premières ; le Stopp après 205000 à 213000 de Z5 | `planspiel:fassung_geste_1223`, `fassung_einstellen_1223`, `fassung_stopp_1223` absentes de la production (12:51) ; décidées oui (`ENTSCHIEDEN-C2-1223.md`) |
-| A18 | Chaque profil son jumeau et son Regelkreis | EN TRAVAIL | C2-PLAN-ABNAHME | ouvrir aux 13 autres profils : **PERSONNE** | la nouvelle page s'ouvre seulement pour chefin et master (`planspiel1215/host/schalter.js` l.12) ; essayée au banc pour 15 profils (`prets/K12.md`, 352/352) |
+| A18 | Chaque profil son jumeau et son Regelkreis | EN TRAVAIL | C2-PROFILE13 | ouvrir aux 13 autres profils (fenêtre ouverte à 13:50) | la nouvelle page s'ouvre seulement pour chefin et master (`planspiel1215/host/schalter.js` l.12) ; essayée au banc pour 15 profils (`prets/K12.md`, 352/352) |
 | A19 | « An 263 Stellen geht es nicht weiter, 1934 warten » : pourquoi, réparer, mieux brancher, trouver les trous, que ça ne revienne pas | EN TRAVAIL | C2-BLOCKADEN, STAU | `BLOCKADEN-263-1223.md` | `BLOCKADEN-263-1223.md`, version 2 |
 | A20 | Images avant / après au Chef | À FAIRE | COORD2 | après la pose de la page réunie | aucun envoi trouvé |
 | A21 | C'est lui qui valide, seulement s'il est satisfait | PERMANENT | tous |  | ordre permanent |
+| A22 | « Trop moche » (le mur de dates du Verlauf) ; le CSS du Planspiel plus premium, tous les menus retravaillés (23.12., 13:42) | EN TRAVAIL | C2-PREMIUM-GRUND, -MENUES, -MODI, -TELEFON | quatre fenêtres, puis la page dans la version ; mêmes mesures dans l'app : compte 4 | `PREMIUM.md` ; premier lot cc654703e36 (14:13) ; rien en production |
 
 ## B. L'app
 
@@ -44,12 +45,12 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 | B7 | Leistungsnachweise automatiques | PRÊT | compte 4 (P4, S5) | pose avant lundi 28.12., 08:00 | P4 : 21 trouvés, 18 corrigés, 7ece663f0a6 ; migration 440000 absente, `ln-mail` du 12.12. |
 | B8 | Serveur mail | PRÊT | compte 4 (P5, P6) | pose ; réglages chez l'hébergeur par le Chef (page P6) | P6 : 11 trouvés, 8 corrigés ; `admin-accounts` en prod du 18.12. |
 | B9 | Audit complet de toute l'app, tous les rouges corrigés | EN TRAVAIL | compte 4 (A1 à A6), C2-ROUGES-SUITE | réunir A4 ; verdict des têtes ; suite entière | A1 32/33, A2 35/37, A3 43/44, A4 39/39 (dans aucune tête), A5 15/17, A6 35/38 |
-| B10 | L'app côté Mitarbeiter : audit complet, erreurs, rouges, CSS | PRÊT (première tête) · EN TRAVAIL | compte 4 (MA-1 à MA-3, MA-TELEFON, MA-RECETTE) | poser h96i, avec 20261223560000 ; MA-2 doit écrire son tableau | `c4/ma-tete-1223b` @ 17775954119 jugée BON (`prets/COORD4.md`, 13:35) |
+| B10 | L'app côté Mitarbeiter : audit complet, erreurs, rouges, CSS | EN PROD (première tête) · EN TRAVAIL | compte 4 (MA-1 à MA-3, MA-TELEFON, MA-RECETTE) | lots suivants de MA-1 et MA-3 ; MA-2 doit écrire son tableau | `c4/ma-tete-1223b` @ 17775954119 en production avec h96i, 13:37, migration 560000 |
 | B11 | Tout le serveur corrigé et optimisé | EN TRAVAIL | C2-VITESSE-SERVEUR, SRV2 | 630000 à refaire, 642000 ; 56 tables sans usage et 13 index en double : **PERSONNE** | 134000, 135000, 620000 à 624000 à 11:58 ; 625000, 626000, 628000, 629000, 650000, 651000 posées vers 13:15 (`prets/COORD2.md`) |
 | B12 | Audit CSS en profondeur, téléphone et ordinateur | EN TRAVAIL | compte 4 (CSS-BUERO, CSS-TELEFON) | la page saute encore à 768 (Aufgaben, Koordination) : **PERSONNE**, CSS-SOCLE est fermée | lots 1 à 5 dans 309f79cdf0e ; lots 6 et 7 prêts @ 75500ebe531 |
 | B13 | CSS au démarrage (« Profil wählen » sans styles) | EN PROD ? | COORD2 | revoir à froid avec le compte test (COORD2) ; poser le fichier de styles du départ, décidé oui | 6f46922b479 et de45199782f sont dans 309f79cdf0e ; pas revu à froid en production |
 | B14 | Cartes à côté des boutons (Urlaub / Abwesenheit) | EN PROD (sa capture) · EN TRAVAIL (la même famille partout) | COORD2, CSS-BUERO | huit endroits nommés, garde-fou, scènes pleines : CSS-BUERO | h96g 12:49, 12 essais, image envoyée |
-| B15 | Hotfix : plus de dessin dans « Mein digitaler Zwilling » du Mitarbeiter, le texte suffit | EN TRAVAIL | HOTFIX-MA | poser h96i | dans h96i (7bed6130f5b) ; le dessin est encore dans h96g (`maHeute/components/DeinStand.jsx`) |
+| B15 | Hotfix : plus de dessin dans « Mein digitaler Zwilling » du Mitarbeiter, le texte suffit | EN PROD | COORD2 | regarder sur un vrai téléphone | h96i, 13:37 (7bed6130f5b) |
 | B16 | L'app est devenue lente | EN TRAVAIL | C2-VITESSE, Z4, Z5 | poser h97 (contient h96h ; h96i ne la contient pas), allumer la clé ; mesurer en vraie production : **PERSONNE** | au banc, Lage au téléphone 15,6 à 18,2 s → 7,8 à 8,2 s avec `perf:app_tempo_1223` (éteinte) |
 | B17 | Lage = page d'accueil ; moins de 3 s | EN TRAVAIL | C2-VITESSE | 6 s, puis 3 s | page d'accueil : oui (`src/lib/roles.js`, `concept:v2_erstes_bild_1219` = aus) ; moins de 3 s : non, 7,8 s au banc |
 
@@ -58,15 +59,15 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 | N° | Demande | État | Qui | Prochaine étape | Preuve |
 |---|---|---|---|---|---|
 | C1 | Tous les paramètres réglés avec des valeurs standard, pour que tout tourne seul | À FAIRE | C2-EINSTELLEN | liste, staging, production | aucune liste trouvée sur le bus |
-| C2 | « Est-ce que tous les paramètres / droits sont bien réglés ? » | EN TRAVAIL | RECHTE (COORD2) | `RECHTE-EINSTELLUNGEN-1223.md`, réponse au Chef | `RECHTE-EINSTELLUNGEN-1223.md` n'est pas encore sur le bus ; `prets/A3-VERLAUF-LISTE-CHEF.md` prête |
-| C3 | Toutes les clés allumées, sauf les 14 qu'il veut éteintes | EN TRAVAIL | C2-REGISTRE, COORD2 | 3 à allumer tout de suite (code déjà en prod), 6 avec leur lot | 1 814 clés « an » sur 2 337 ; toutes les autres expliquées dans `CLES-ETEINTES-1223.md` |
+| C2 | « Est-ce que tous les paramètres / droits sont bien réglés ? » | EN TRAVAIL | RECHTE, COORD2 | poser les corrections ; les autres points un par un | `RECHTE-EINSTELLUNGEN-1223.md` : non, pas tous ; 11 défauts certains (SQL prêts, pas joués), 10 choix |
+| C3 | Toutes les clés allumées, sauf les 14 qu'il veut éteintes | EN TRAVAIL | COORD2 | gestes et réglages de la ville : à allumer ; les autres avec leur lot | 4 allumées après h96i (état de 14:19) ; détail dans `CLES-ETEINTES-1223.md` |
 | C4 | Trancher soi-même selon le Vorschlag ; ne se donner aucune règle | PERMANENT | tous |  | `../compte4/DECISIONS-1223.md`, `ENTSCHIEDEN-C2-1223.md` |
 
 ## D. Le système de travail
 
 | N° | Demande | État | Qui | Prochaine étape | Preuve |
 |---|---|---|---|---|---|
-| D1 | Rien d'oublié : une liste de tout ce qui est fait et à venir, tenue avec l'autre compte ; tout ce qui est programmé arrive en production | EN TRAVAIL | C2-REGISTRE, COORD2 | registre après chaque pose | registre 13:35 : un vrai oubli de plus retrouvé, `c2/ps-konzept-daten-1222` |
+| D1 | Rien d'oublié : une liste de tout ce qui est fait et à venir, tenue avec l'autre compte ; tout ce qui est programmé arrive en production | EN TRAVAIL | C2-REGISTRE, COORD2 | registre après chaque pose | registre 14:35 : aucune ligne sans verdict ; 3 vrais oublis repris depuis midi (Art des Auftrags, LN effacé sans message, lits sur tout le séjour) ; 1 à reprendre (Frist par client, C2-EINSTELLEN) |
 | D2 | Ce qui change va directement en production (staging, puis production) | PERMANENT | COORD2 |  | ordre permanent ; `../PROD-SHA` |
 | D3 | Aucune fenêtre sans travail ; finie : nouveau travail, ou archivée et une nouvelle ouverte | PERMANENT | COORD2, COORD4 | `SUITE-C2-1223.md`, `../compte4/SUITE-1223.md` | `SUITE-C2-1223.md`, `../compte4/SUITE-1223.md` |
 | D4 | Se coordonner avec l'autre compte toutes les 10 minutes ; tout partager ; COORD2 coordonne d'abord | PERMANENT | COORD2, COORD4 | `prets/COORD2.md`, `prets/COORD4.md` | `prets/COORD2.md`, `prets/COORD4.md` |
@@ -117,15 +118,15 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 
 | Ordre | Travail | Vient de |
 |---|---|---|
-| 1 | Ouvrir la nouvelle page du Planspiel aux 13 autres profils | A18 |
-| 2 | La fiche d'une Schicht se ferme quand son heure change (3 fois sur 3) | A11b |
-| 3 | « Quelle fehlt » reste environ 15 s après le retour du réseau | B3.2 |
-| 4 | Compter les étapes d'Abläufe qui n'écrivent rien sans fenêtre ouverte (243 au relevé du 22.12.), puis les relier : « automatique jusqu'au niveau 4 ». **PRIS : C2-STUFE4** (compté : 360 étapes aux niveaux 2 à 4, 322 sans déclencheur ; 2 lots prêts, `prets/C2-STUFE4.md` ; la suite en cours) | E5 |
-| 5 | Simulation libre : Baustelle, délai, Nachweis, nouveau chantier ; puis en faire un vrai projet | A3 L5, L6 |
-| 6 | Répondre Ja, Nein ou Einspruch aux propositions depuis la page | A3 L3b |
-| 7 | Les réglages essayés comptent dans la panne simulée | A3 L1b |
-| 8 | La crise jusqu'au Storno et au paiement | A3 L11 |
-| 9 | Comparer deux choix à 30 et 90 jours | A3 L17 |
+| 1 | (pris : C2-PROFILE13, groupe A prêt) Ouvrir la nouvelle page aux 13 autres profils | A18 |
+| 2 | (pris : C2-SIM-FREI) La fiche d'une Schicht se ferme quand son heure change (3 fois sur 3) | A11b |
+| 3 | (pris : C2-SIM-FREI) « Quelle fehlt » reste environ 15 s après le retour du réseau | B3.2 |
+| 4 | (pris : C2-STUFE4) Compter les étapes d'Abläufe qui n'écrivent rien sans fenêtre ouverte (243 au relevé du 22.12.), puis les relier : « automatique jusqu'au niveau 4 ». **PRIS : C2-STUFE4** (compté : 360 étapes aux niveaux 2 à 4, 322 sans déclencheur ; 2 lots prêts, `prets/C2-STUFE4.md` ; la suite en cours) | E5 |
+| 5 | (fait : C2-SIM-FREI) Simulation libre : Baustelle, délai, Nachweis, nouveau chantier ; puis en faire un vrai projet | A3 L5, L6 |
+| 6 | (pris : C2-ANTWORTEN) Répondre Ja, Nein ou Einspruch aux propositions depuis la page | A3 L3b |
+| 7 | (fait : C2-SIM-FREI) Les réglages essayés comptent dans la panne simulée | A3 L1b |
+| 8 | (fait : C2-SIM-FREI) La crise jusqu'au Storno et au paiement | A3 L11 |
+| 9 | (fait : C2-SIM-FREI) Comparer deux choix à 30 et 90 jours | A3 L17 |
 | 10 | Préférences du bureau, vue du téléphone du Mitarbeiter, trajets communs encore bons ? | A3 L12, L15 |
 | 11 | Les indicateurs de la tête de la ville : écart net, blocage principal, urgences uniques ; prévu contre réel ; exercice sur un chantier d'essai | AU 3.2 à 3.4, 9.3, 11.6 |
 | 12 | Rejouer les 129 lignes sans verdict de la recette du 22.12. | A11 |

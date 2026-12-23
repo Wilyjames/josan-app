@@ -1,6 +1,27 @@
 # Z1-MEIN · Mein digitaler Zwilling
 
-**PRÊT POUR LA RÉUNION · UN SEUL SHA** · `c4/z1-tete-1223` @ beada3bd6c9 · 23.12 · aucune clé.
+**PRÊT POUR LA RÉUNION · quatre yeux joués dans l'app** · `c4/z1-tete-1223` @ 39b258d8ad8 · 23.12 · aucune clé, aucune nouvelle migration (20261223462000 reste à poser). Partie de la tête Zwilling @ 6b01803a7a9.
+
+- **Aucun faux zéro, aucun total qui bouge** : pas de nombre tant que les cartes ou une partie des lectures manquent.
+- **`unteransicht`** transmis à `gesteOeffnen` (copie exacte d'A2, 26edf5c1cde). L'onglet du LN ne s'ouvre qu'avec sa ligne d'`App.jsx` : pas vu dans l'app.
+- **Quatre yeux, app montée, 360 px, geste « Aufgabe prüfen »**
+
+| Cas | Résultat |
+|---|---|
+| Ja sur l'Aufgabe d'un autre | geprüft, au nom de la personne |
+| Ja sur sa propre Aufgabe | « Wer eine Aufgabe gemeldet hat, prüft sie nicht selbst » ; rien d'écrit, l'ordre reste ouvert pour une autre personne |
+| Ja donné, page fermée, même personne plus tard | exécuté à son nom |
+| Ja donné par une autre personne | rien d'écrit, l'ordre attend |
+| Personne connue | refusé : « Diese Prüfung braucht eine Person, die Ja sagt … » |
+
+- **Deux défauts trouvés en cliquant, corrigés :** la phrase du refus était remplacée par « Nicht gelungen » ; un Ja sur son propre travail usait l'ordre. La ligne dit maintenant le titre de l'Aufgabe.
+- **POUR COORD2, `laufTakt1221.js`, pas touché :** à l'ouverture, le premier passage des ordres ne part pas. La carte des clés arrive avant que l'app sache qui est connecté ; avec `fix:auftrag_nur_buero_1222` allumée, le passage est sauté, et le suivant part à 5 min environ (mesuré : 291 s la carte, 312 s les ordres). Une session plus courte n'exécute aucun ordre dû.
+- **Relevés des Abläufe** : dissection réancrée sur P3, P4 et h96i ; `ablaeufe-v2-1216` vert. Restent 4 rouges dans `tests/ablaeufe-1216` (preuves de lecture intégrale), déjà rouges avant.
+- **Tests :** grande série UTC 12755 verts ; ses 8 rouges : 4 anciens, 4 dus aux lignes déplacées. Après correction, séries ciblées : 5803 et 3260 verts, il ne reste que les 4 anciens. Berlin 652 verts. Suite complète : pas jouée.
+
+---
+
+**CONTENU DANS LE SHA CI-DESSUS** · `c4/z1-tete-1223` @ beada3bd6c9 · 23.12 · aucune clé.
 
 Partie de c4/zwilling-smart-tete-1223 @ dec4af9e6d6 (descend de 0c8c3f479e9, socle 11 dedans). Contient tout le lot ci-dessous (quatre yeux et R14, bandeau, Stopp) et P3 c4a45c68277. **Migration à poser par COORD2 :** 20261223462000.
 

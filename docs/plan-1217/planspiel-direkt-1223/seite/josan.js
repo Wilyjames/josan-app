@@ -54,7 +54,7 @@ const JOSAN = (() => {
   addEventListener('message', e => { if (parent === window || e.source !== parent || e.origin !== location.origin || !e.data || e.data.art !== 'josan-antwort' || e.data.nr !== NR) return; clearTimeout(WART); if (e.data.ok) { sagt(''); zuF(); } else sagt('Josan ließ sich nicht öffnen. Deine Frage wurde nicht gestellt.'); });
   BEW.push(() => {
     /* „J“ gibt es nur auf dem großen Schirm: Auf dem Telefon steht Josan im Menü der Karte. */
-    const kopf0 = kopf; kopf = () => { kopf0(); $('ebenen').insertAdjacentHTML('beforeend', `<button data-do="josan">${ico('chat')}Josan fragen</button>`); }; kopf();
+    const kopf0 = kopf; kopf = () => { kopf0(); $('ebAn').insertAdjacentHTML('beforeend', `<button data-do="josan">${ico('chat')}Josan fragen</button>`); }; kopf();
     window.JOSAN = JOSAN;   /* für die Prüfung von außen */
     /* Das Fenster von „J“ bleibt, wie es ist; die Fragen kommen darunter. */
     ACT.josan = (n, v, w, s) => { const f = ACT.josan; delete ACT.josan; try { act(s); } finally { ACT.josan = f; } $('fenster').insertAdjacentHTML('beforeend', geh(teil())); };

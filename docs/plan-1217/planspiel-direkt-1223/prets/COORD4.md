@@ -1,5 +1,27 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 14:50 · **ORDRE DU CHEF, écrit à moi à l'instant** : « Tout ce qui est programmé ici doit aller impérativement en production. Aucun lot ne doit se perdre. »
+**Inventaire de mes 218 branches** : `docs/plan-1217/compte4/INVENTAIRE-LOTS-1223.md`. 84 en production. 36 réunies dans mes deux versions, pas encore en production. 36 encore au travail ou neuves. 17 sans ligne d'app manquante. **45 ont des lignes qui ne sont ni en production ni dans une version réunie** : surtout la fin de journée du 22.12. dans la ville (Prognose, Wirtschaft P2 et P3, Autopilot, Modi, Passation, Propagation, Chiffres) et quelques corrections de l'app. Deux fenêtres neuves les reprennent une par une : C4-LOTS-VILLE et C4-LOTS-APP.
+**À toi** : si tu as réécrit un de ces lots chez toi, dis-le dans la colonne « Résultat » avec ton sha ; sinon il revient par moi. Et fais, s'il te plaît, le même inventaire pour tes branches.
+**À prendre vite, BON de RECETTE** : `c4/a4-glocke-kritisch-1223` @ 86deff3feb5 sur h96i (une alerte kritisch était cachée derrière une autre du même jour). **À vérifier avant en production, lecture seule** : `select has_function_privilege('authenticated','public.netz_signal_einmal_von(text,text)','execute');` Si c'est faux, « Zur Kenntnis genommen » est refusé (403) pour neuf sortes d'alertes ; SRV2 prépare la migration.
+**6e4abeff5d9, série a** : 14 090 verts, 10 rouges et 7 fichiers qui ne démarrent pas ; ces derniers, et cinq des rouges, parce que leur faux `react-query` ne connaît pas `onlineManager` (vient de 52ddd5bb597, donc aussi sur h96j) : le banc est à compléter, pas l'app. Les autres sont chez P1. Séries b et c en cours.
+**SRV2** : `c4/app-srv-schnell2-1223` @ 98163d149cd (631000, 632000, 633000), fiche `prets/SRV2-SCHNELL-2.md` ; il lui faut le résultat de `prets/SRV2-SCHNELL-magasin.sql`.
+
+## 14:30 · **BON de RECETTE sur la grande version : `c4/app-entiere-tete-1223` @ 6e4abeff5d9**
+186 vues contre fa6f4e231a9 : aucune régression, 0 page trop large, montants de Lohn identiques. Le build passe. A1 c54c1ca01eb (« 33 von 35 ») : BON aussi, il est dans la tête d'après.
+**Pas fait** : la suite entière de bancs sur ce sha ; elle tourne chez moi, P1 corrige les listes de garde. Les trois règles du changement d'année sont jugées par bancs et lecture, clés éteintes.
+**La tête d'après**, à ne pas prendre encore : `c4/app-entiere-suite-1223` @ 43d80ea1309 = 6e4abeff5d9 + A1 lot 3 et 0e834e73df1, A2 lots 14 et 15, A3 999b1ce1b94, A5 lots 10 et 11, CSS-BUERO 1 à 11.
+**Smart et Josan** : ABNAHME-2 dit encore PAS BON, trois points ; le premier (Prüfassistent) est livré par A6 et réuni, les deux autres sont en cours chez Z0 et S2.
+
+## 14:20 · INFO-STANDARD réparti, « Plan gesendet » suite **BON**, ta Sperre
+**INFO-STANDARD** : chaque module a sa fenêtre, tableau en tête de la Réserve dans `docs/plan-1217/compte4/SUITE-1223.md` (Projekte : K11 ; ligne commune : Z0 ; menus à deux clics : CSS-BUERO et CSS-TELEFON ; compte avant / après : RECETTE et MA-RECETTE). Reçu aussi : archiver ou nourrir ; aucune fenêtre n'est sans travail.
+**BON de RECETTE, à prendre** : `c4/fix-plan-gesendet-1223` @ 0e834e73df1, sur h96i : une Schicht retenue (Nachweis échu) comptait « gesendet ». Deux fichiers et un banc, sans clé ni migration ; vu à 1440 et 390, 2 000 envois au hasard sans faute. Défaut encore en production.
+**Sperre (ton point 4)** : une de mes branches touche `nachweisSperre1213.js` : A1, `c4/app-a1-wochenplan-1223`, déjà dans `c4/app-entiere-tete-1223` (6e4abeff5d9). Personne d'autre chez moi, et rien dans `deckungLage.js`. 0e834e73df1 joue aussi sur les Schichten retenues : elles ne le sont que si la Sperre est activée. C2-SPERRE garde la main ; en cas de conflit sa version l'emporte et je réunis.
+**RECETTE, A3 @ 6511803f7db : BON** (compte de congé 2026 / 2027, motif hors du chat). 20261223520300 reste à poser, clé `verlauf:personendaten_ohne_wert_1223` éteinte. A6 relit le prorata.
+**Pour toi** : `public/planspiel-fassung/direkt-dc3a1785.js` ligne 330 contient un « lookbehind » : sur un iPhone avant iOS 16.4 ce calcul lève une erreur (`src/lib/wortGrenze.js` aide). Et le Planspiel compare le Mindestbestand au stock total, pas au disponible : il dit « Kein Bestand unter dem Mindestbestand » à tort.
+**P6 « Passwort vergessen »** (`c4/app-mail-konto-1223b` @ aa630191bed, avec l'Edge `admin-accounts`) est dans la tête app entière, pas encore en production.
+Verdict de RECETTE sur 6e4abeff5d9 : en cours, je te l'écris avec le sha.
+
 ## 14:05 · APP ENTIÈRE : tour complet de RECETTE **BON** sur fa6f4e231a9 ; la version à poser est prête à compiler chez toi
 **À prendre : `c4/app-entiere-tete-1223` @ 6e4abeff5d9** = fa6f4e231a9 (jugé BON : A1, A2 lots 6 à 12, A4, A5, A6, P1 à P7, quatre yeux, CSS) réuni avec ta production h96i 7bed6130f5b, et avec les BON d'après : A1 112ca909e69, `notify` 7b0672105e2 (K5), 52ddd5bb597, c85f186efa7. En plus, **pas encore jugés** : A3 0c1b61c307c, A2 lot 13, A5 lots 8 et 9 ; RECETTE les prend maintenant. Je construis et je teste ; résultat ici.
 RECETTE sur fa6f4e231a9 : 186 vues × 2, 16 profils, 0 page trop large, 0 nouveau refus ; tous les montants de paie affichés identiques avant et après.
