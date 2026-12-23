@@ -17,3 +17,47 @@ export const SRV1_TEAM_ZEILEN = Object.freeze([
   "  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V2",
   "  const ter = useTermine(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V3"
 ]);
+/** Les mêmes ajouts en paires exactes [aujourd'hui, avant] (la dernière : la première forme, trois lignes, de de35fc94cb9) :
+ *  ma-optionen-1219 ramène MaHeute.jsx à son texte d'avant ce lot ; un autre mot → l'écart reste. */
+export const MA1_HEUTE_PAARE = Object.freeze([
+  [
+    "import { treffpunktTeile, treffpunktRoute, treffpunktOhneWort } from \"../../lib/treffpunkt.js\";\n",
+    "import { treffpunktTeile, treffpunktRoute } from \"../../lib/treffpunkt.js\";\n"
+  ],
+  [
+    "import { checkinAusfuehren } from \"../maHeute/checkin.js\"; import { tagesStand, anwesenZeile, anwesenMerken } from \"../maHeute/tagesStand.js\";   // MA-1 23.12\n",
+    "import { checkinAusfuehren } from \"../maHeute/checkin.js\";\n"
+  ],
+  [
+    "function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null, anwesen = null }) {\n",
+    "function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null }) {\n"
+  ],
+  [
+    "  } const st = tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || \"\", maId: (me && me.id) || \"\" }) }); if (st && st.st !== \"unterwegs\") return <span className=\"mx-btn here\" data-anker=\"heute.checkin.plan\" role=\"status\"><Ic n=\"check\" />{tt(st.st === \"feierabend\" ? \"Feierabend\" : \"Vor Ort seit\")} {uhr(st.ts)}</span>;   /* MA-1 (23.12) : « Vor Ort » ou « Feierabend » dit au Plan vaut ici aussi — Heute ne redemande pas « Ich bin vor Ort ». */\n",
+    "  }\n"
+  ],
+  [
+    "export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null, zuUnterschrift = null, zuWartet = 0, onUnterschrift = null, onFahrgemeinschaft = null, onChat = null, fgText = \"\", anr = \"\", anwesen = null }) {\n",
+    "export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null, zuUnterschrift = null, zuWartet = 0, onUnterschrift = null, onFahrgemeinschaft = null, onChat = null, fgText = \"\", anr = \"\" }) {\n"
+  ],
+  [
+    "        {tp && tp.text ? <span><Ic n=\"pin\" />{tt(\"Treffpunkt\")}: {treffpunktOhneWort(tp.text)}</span> : null}\n",
+    "        {tp && tp.text ? <span><Ic n=\"pin\" />{tt(\"Treffpunkt\")}: {tp.text}</span> : null}\n"
+  ],
+  [
+    "        {ph.phase !== \"nach\" || schicht.vortag ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} jetzt={jetzt} anwesen={anwesen} /> : null}\n",
+    "        {ph.phase !== \"nach\" || schicht.vortag ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} jetzt={jetzt} /> : null}\n"
+  ],
+  [
+    "  const daten = q ? q.data : null; useEffect(() => { anwesenMerken(meId, q && q.anwesen); }, [meId, q]);\n",
+    "  const daten = q ? q.data : null;\n"
+  ],
+  [
+    "    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} anwesen={q.anwesen} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen && zurUnterschrift.liste.length ? zuListe.length : null /* MA-1 : aucun document → on ne dit pas « Alles unterschrieben » */} zuWartet={zuWartetN}\n",
+    "    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} zuWartet={zuWartetN}\n"
+  ],
+  [
+    "  // MA-1 (23.12) : « Vor Ort » ou « Feierabend » dit au Plan vaut ici aussi — Heute ne redemande pas « Ich bin vor Ort ».\n  const st = tagesStand({ anw: anwesenZeile(anwesen, { id: schicht.id, name: (me && me.name) || \"\", maId: (me && me.id) || \"\" }) });\n  if (st && st.st !== \"unterwegs\") return <span className=\"mx-btn here\" data-anker=\"heute.checkin.plan\" role=\"status\"><Ic n=\"check\" />{tt(st.st === \"feierabend\" ? \"Feierabend\" : \"Vor Ort seit\")} {uhr(st.ts)}</span>;\n",
+    ""
+  ]
+]);
