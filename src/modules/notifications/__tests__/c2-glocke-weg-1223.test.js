@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { ansichtenVon, ALLE_PROFILE } from "../../../lib/roles.js";
 import { sicheresZiel } from "../logic.js";
-import { glockeWeg, glockeOeffnen, glockeWegAn, niemandText, checkinSchicht, zielNachWechsel, zielNachWechselMerken, GLOCKE_WEG_SCHALTER } from "../glockeWeg.js";
+import { glockeWeg, glockeOeffnen, glockeWegAn, niemandText, checkinSchicht, glockeNachWechsel, glockeNachWechselMerken, GLOCKE_WEG_SCHALTER } from "../glockeWeg.js";
 
 const NAMEN = { fuel: "Kraftstoff", dokumente: "Dokumente & Befähigungen", loehne: "Stundenlöhne" };
 const wer = (drole, o = {}) => ({ drole, menu: ansichtenVon(drole), droles: [drole], hauptprofil: drole, name: (v) => NAMEN[v], ...o });
@@ -71,14 +71,14 @@ describe("K2 · le geste", () => {
     const x = g(); await glockeOeffnen(n, w, x);
     expect(x.frage.mock.calls[0][0].text).toBe("„Kraftstoff“ gehört zu deinem Profil Kraftstoff.");
     expect(x.wechsle).toHaveBeenCalledWith("kraftstoff");
-    expect(zielNachWechsel("material")).toBe(null);
-    expect(zielNachWechsel("kraftstoff")).toEqual({ view: "fuel", id: 7 });
-    expect(zielNachWechsel("kraftstoff")).toBe(null);
+    expect(glockeNachWechsel("material")).toBe(null);
+    expect(glockeNachWechsel("kraftstoff")).toBe(n);
+    expect(glockeNachWechsel("kraftstoff")).toBe(null);
     const y = g({ frage: async () => false }); await glockeOeffnen(n, w, y);
-    expect(y.wechsle).not.toHaveBeenCalled(); expect(zielNachWechsel("kraftstoff")).toBe(null);
+    expect(y.wechsle).not.toHaveBeenCalled(); expect(glockeNachWechsel("kraftstoff")).toBe(null);
   });
   it("une cible trop vieille ne s'ouvre plus", () => {
-    zielNachWechselMerken("lohn", { view: "lohn" }, 1000); expect(zielNachWechsel("lohn", 20000)).toBe(null);
+    glockeNachWechselMerken("lohn", { view: "lohn" }, 1000); expect(glockeNachWechsel("lohn", 20000)).toBe(null);
   });
   it("clé AUS : le chemin d'A5, le check-in d'hier va à la Durchführung", () => {
     expect(sicheresZiel({ ziel: { view: "dispo" } }, { art: "dispo", drole: "einsatzleiter", menu: ansichtenVon("einsatzleiter") }).view).toBe("durchfuehrung");

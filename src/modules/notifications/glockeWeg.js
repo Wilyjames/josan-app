@@ -62,15 +62,15 @@ export function niemandText({ profile = [], drole, name = null, tt = (x) => x })
   return `${kopf} ${tt("Das kann")}: ${l.map((p) => tt(DROLE_LABEL[p] || p)).join(", ")}.`;
 }
 
-// Le profil vient de changer : l'écran voulu attend que la coque ait le nouveau menu.
+// Le profil vient de changer : la cloche cliquée attend que la coque ait le nouveau menu, puis prend le chemin d'un clic ordinaire.
 let wartend = null;
 const WARTE_MS = 15000;
-export function zielNachWechselMerken(drole, ziel, jetzt = Date.now()) { wartend = { drole, ziel, t: jetzt }; }
+export function glockeNachWechselMerken(drole, n, jetzt = Date.now()) { wartend = { drole, n, t: jetzt }; }
 /** Une seule fois, et seulement pour CE profil. */
-export function zielNachWechsel(drole, jetzt = Date.now()) {
+export function glockeNachWechsel(drole, jetzt = Date.now()) {
   if (!wartend || wartend.drole !== drole) return null;
   const w = wartend; wartend = null;
-  return jetzt - w.t > WARTE_MS ? null : w.ziel;
+  return jetzt - w.t > WARTE_MS ? null : w.n;
 }
 
 /** La ligne visée se montre dès que l'écran l'a peinte (6 s au plus) ; absente, l'écran ouvert suffit. */
@@ -92,7 +92,7 @@ export async function glockeOeffnen(n, who, gesten) {
   if (w.art === "wechseln" && typeof wechsle === "function") {
     const name = ansichtName(w.ziel.view, who), profil = tt(DROLE_LABEL[w.profil] || w.profil);
     const a = typeof frage === "function" ? await frage({ titel: tt("Profil wechseln?"), text: `${name ? `„${tt(name)}“` : tt("Dieser Bildschirm")} ${tt("gehört zu deinem Profil")} ${profil}.`, okLabel: tt("Profil wechseln") }) : true;
-    if (a === true) { zielNachWechselMerken(w.profil, w.ziel); wechsle(w.profil); }
+    if (a === true) { glockeNachWechselMerken(w.profil, n); wechsle(w.profil); }
     return w;
   }
   if (w.art === "niemand" && toast) toast(niemandText({ ...w, drole: who.drole, name: ansichtName(w.view, who), tt }), "warn");
