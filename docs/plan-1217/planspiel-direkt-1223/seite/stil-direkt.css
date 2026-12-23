@@ -31,3 +31,17 @@
 @media(max-width:700px){#zband.direkt .zb3{display:none}#zband .dda{flex:1 1 100%;order:3}#zband .dda .zbk{margin-left:auto;min-height:36px}#zband .dwas,#zband .dng{min-height:32px}}
 /* Der Schatten des Hauses (#schnitt) ragt über die Reiter der Räume: Sie liegen darüber, sonst trifft die Maus sie nicht (gemessen von C2-PLAN-ABNAHME) */
 #raumtabs{position:relative;z-index:2}
+/* Vollbild: Das Band liegt auf der Stadt, jeder Teil bekommt seinen ruhigen Grund */
+#rahmen.voll #zband.direkt{gap:8px;flex-wrap:nowrap}
+#rahmen.voll #zband.d-aus{background:none;border:0}
+#rahmen.voll #zband.d-aus .zb1{background:#2a2008f2!important;border:1px solid #7b642f}
+#rahmen.voll #zband .dng,#rahmen.voll #zband .dda,#rahmen.voll #zband .dwas{background:#081421db;border-radius:8px;padding:3px 9px;text-shadow:none;white-space:nowrap;pointer-events:auto;flex:0 0 auto}
+#rahmen.voll #zband .dda{padding:2px 3px 2px 9px}
+@media(max-width:700px){#rahmen.voll #zband.direkt{flex-wrap:wrap}#rahmen.voll #zband.dwartet,#rahmen.voll #zband.d-aus{position:absolute;top:var(--kopf)}}
+@media(max-width:740px){
+#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb1 span{display:inline}
+#rahmen.voll #zband.direkt{min-height:0;gap:4px;padding-top:1px}
+#rahmen.voll #zband.direkt .zb1,#rahmen.voll #zband.direkt .dwas{padding:1px 8px;min-height:0}
+/* Die Stadt geht auch oben bis an den Rand: nur ein leichter Schleier unter den Zahlen, kein schwarzer Streifen */
+#rahmen.voll #stadt #szene:before{background:linear-gradient(#07131eb8 0,#07131e7a 150px,#07131e00 260px,#07131e00 76%,#04101dcc 100%)}
+}
