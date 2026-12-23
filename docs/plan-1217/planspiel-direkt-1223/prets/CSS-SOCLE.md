@@ -41,7 +41,7 @@ La feuille critique (`VITE_PERF_CSS_KRITISCH_1221`) avait encore un trou : les p
 - **`ui:responsive_gesamt`** : reste éteinte, et elle est verrouillée dans l'app (`src/lib/gesperrteSchalter.js`). Son effet, simulé sur 15 écrans à 390 et 1440 : aucun texte coupé de moins ; les titres de chiffres rétrécissent (13 → 12 au téléphone, 11,5 → 11 au bureau) ; quelques pastilles bougent. Rien ne justifie de l'allumer. Deux écrans à 1440 (Cockpit, Lohn-Automatik) chargeaient encore pendant la mesure : leur ligne ne compte pas.
 - **Saut sur « Schulungen »** : 0,08 à 390, 0,00 à 1440. Le contenu est plus court qu'une page, la fin remonte une fois. Laissé.
 - **Assistent** : la page descend seule à l'ouverture, c'est voulu (fin de la conversation).
-- **Règles mortes** : 905 candidates, 13 Ko sur 353. La preuve écran par écran manque, donc rien ne part. La feuille critique, elle, évite presque toute l'attente : c'est là qu'est le gain.
+- **Règles mortes** : 905 candidates, 13 Ko sur 353. La preuve écran par écran manque, donc rien ne part. Le gain est du côté de la feuille critique : environ 1 s à froid au téléphone, mesuré par C2-VITESSE, pas par moi.
 
 ## Chez d'autres
 - Bouton « J » au téléphone : il couvre du texte, et la moitié de « Fragen » dans l'Assistent. Cause et correction dans `inventaire/CSS.md`, chez CSS-TELEFON.
