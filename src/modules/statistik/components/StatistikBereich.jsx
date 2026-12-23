@@ -52,7 +52,7 @@ import {
   wirkungFuer, wirkungMeta, kostenmodell,
   // n°88 : le CSV se fabrique dans le moteur, testable, et se télécharge par
   // le même chemin que le DATEV (BOM UTF-8).
-  rentabilitaetCsv, seauExportZeilen, rentabilitaetExportSicht,   // GF-10
+  rentabilitaetCsv, seauExportZeilen, sonstigeMitSeauen, rentabilitaetExportSicht,   // GF-10
   kostenQuelleLabel,
   // 03.09.2026 · K-1677 (vague de rejeu) — le mot du régime a UN domicile :
   // le moteur. Cet écran ne le recopie plus, il le lit (et le re-exporte
@@ -1136,7 +1136,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
               prozent(r.marge)]),
             summe: [tt("Summe"), "", exEuro(summeRow.erloes), exU(summeRow.lohn),
               exEuro(summeRow.kraftstoff), exEuro(summeRow.material),
-              exEuro(summeRow.unterkunft || 0), exEuro(summeRow.sonstige), exEuro(summeRow.pauschalUmlage),
+              exEuro(summeRow.unterkunft || 0), exEuro(sonstigeMitSeauen(summeRow)), exEuro(summeRow.pauschalUmlage),
               exU(summeRow.kosten), exU(summeRow.gewinn),
               prozent(summeRow.marge)],
           }),
@@ -1165,7 +1165,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
           zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
             r.material, r.unterkunft || 0, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn, r.marge ?? null]),
           summe: [tt("Summe"), "", summeRow.erloes, summeRow.lohn, summeRow.kraftstoff,
-            summeRow.material, summeRow.unterkunft || 0, summeRow.sonstige, summeRow.pauschalUmlage,
+            summeRow.material, summeRow.unterkunft || 0, sonstigeMitSeauen(summeRow), summeRow.pauschalUmlage,
             summeRow.kosten, summeRow.gewinn, summeRow.marge ?? null],
         }],
       });
@@ -1406,7 +1406,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                       sont plus les siennes. */}
                   <td className="r tnum" data-lbl={tt("Material")}>{eur(res.summe.material)}</td>
                   <td className="r tnum" data-lbl={tt("Unterkunft")}>{eur(res.summe.unterkunft || 0)}</td>
-                  <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(res.summe.sonstige)}</td>
+                  <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(sonstigeMitSeauen(res.summe))}</td>
                   <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(res.summe.pauschalUmlage)}</td>
                   <td className="r tnum" data-lbl={tt("Kosten")}><b>{eur(res.summe.kosten)}{lohnUnbekannt ? " *" : ""}</b></td>
                   <td data-lbl={tt("Gewinn")} className={"r tnum " + (res.summe.gewinn < 0 ? "st-rot" : "st-gruen")}>

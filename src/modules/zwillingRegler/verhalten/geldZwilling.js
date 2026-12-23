@@ -13,7 +13,7 @@
 //  AUCUN montant de paie : la colonne Lohn n'est jamais lue seule ni montrée ; une position de catégorie Lohn est
 //  écartée des listes de coûts.
 // ============================================================
-import { kostenPositionLabel, KOSTEN_QUELLE_WORT } from "../../statistik/logic.js"; import { wirtschaftBefund1215, defizitBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";
+import { prozent } from "../../../lib/format.js"; import { kostenPositionLabel, KOSTEN_QUELLE_WORT } from "../../statistik/logic.js"; import { wirtschaftBefund1215, defizitBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";
 
 export const PROGNOSE_TAGE = 56;
 const LOHN = /lohn|gehalt|paie/i;
@@ -188,11 +188,11 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
     else if (pt > 0 && erloes <= 0 && kosten > 0) { ton = "orange"; grund = "Kosten laufen, kein Erlös zugeordnet — keine Prognose"; }
     else if (pt > 0 && z.lohnkostenFehlen) { ton = "info"; grund = "Lohn nicht hinterlegt — Prognose wäre zu hoch"; }
     else if (pt > 0 && !mt) { ton = "info"; grund = "Noch nicht gemessen — keine Prognose"; }
-    else if (prog != null) grund = `Prognose ${eur0(prog)} · Marge ${String(progMarge).replace(".", ",")}\u00a0%`;
+    else if (prog != null) grund = `Prognose ${eur0(prog)} · Marge ${prozent(progMarge)}`;
     else grund = pt ? "Keine Prognose" : "Kein Einsatztag geplant";
     return {
       key: b, _w: Math.abs(prog || 0), tag: String(pt), klein: pt === 1 ? "Tag geplant" : "Tage geplant", wer: b,
-      was: erloes > 0 ? `gemessen: ${eur0(erloes - kosten)} · Marge ${String(Math.round(((erloes - kosten) / erloes) * 1000) / 10).replace(".", ",")}\u00a0%` : `gemessen: Kosten ${eur0(kosten)}, kein Erlös`,
+      was: erloes > 0 ? `gemessen: ${eur0(erloes - kosten)} · Marge ${prozent(((erloes - kosten) / erloes) * 100)}` : `gemessen: Kosten ${eur0(kosten)}, kein Erlös`,
       grund, ton,
       warum: [
         `Gemessen bis ${kurz(ende)}: ${mt} Einsatztag${mt === 1 ? "" : "e"}, Erlös ${eur0(erloes)}, Kosten ${eur0(kosten)}.`,
@@ -251,7 +251,7 @@ export function defizitBefund({ zeilen = [] } = {}) {
     ...defizite.map((z) => {
       const u = defizitUrsache(z, { erloesJeTag, anteil });
       return { key: z.baustelle, _w: -zahl(z.gewinn), tag: u.glied, klein: "Glied der Kette", wer: z.baustelle,
-        was: `Verlust ${eur0(z.gewinn)}${z.marge != null ? ` · Marge ${String(z.marge).replace(".", ",")}\u00a0%` : ""}`, grund: `Ursache: ${u.text}`,
+        was: `Verlust ${eur0(z.gewinn)}${z.marge != null ? ` · Marge ${prozent(z.marge)}` : ""}`, grund: `Ursache: ${u.text}`,
         warum: [u.warum, "Kette: Plan → Einsatz → Kosten → Rechnung."], ton: "rot" };
     }),
     ...ohneErloes.map((z) => ({ key: `e|${z.baustelle}`, _w: zahl(z.kosten), tag: "Rechnung", klein: "Glied der Kette", wer: z.baustelle,

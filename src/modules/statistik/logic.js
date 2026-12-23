@@ -1793,11 +1793,14 @@ const CSV_SEAU_WORT = {
 /** R3.3 — les seaux « ohne Baustelle » comme LIGNES d'export, aux colonnes de
  *  la Rentabilität : la Summe les contient, les lignes doivent les porter
  *  (CSV, PDF et Excel lisent ce même helper). */
+/** A6 (23.12.2026) — « Sonstige » der Summe samt Gemeinkosten ohne Baustelle : die Spalten der Summe ergeben ihre Kosten. */
+export const sonstigeMitSeauen = (summe) => eur2(rundCt(+((summe || {}).sonstige) || 0) + seauExportZeilen({ summe }).reduce((s, z) => s + rundCt(z.sonstige), 0));
+const rundCt = (x) => Math.round((+x || 0) * 100);
 export function seauExportZeilen(res) {
   return ((res && res.summe && res.summe.seaue) || []).map((x) => {
     const b = +x.betrag || 0;
     return { baustelle: CSV_SEAU_WORT[x.art] || x.art, art: x.art, erloes: 0,
-      lohn: CSV_LOHN_SEAUE.has(x.art) ? b : 0, kraftstoff: 0, material: 0, unterkunft: 0, sonstige: 0,
+      lohn: CSV_LOHN_SEAUE.has(x.art) ? b : 0, kraftstoff: 0, material: 0, unterkunft: 0, sonstige: CSV_LOHN_SEAUE.has(x.art) ? 0 : b,   // A6 (23.12.) : Gemeinkosten standen nur in « Kosten », die Spalten ergaben die Summe nicht
       pauschalUmlage: 0, kosten: b, gewinn: -b, marge: null };
   });
 }
@@ -1815,7 +1818,7 @@ export const OHNE_LOHN_WORT = "(ohne Lohn)"; export function rentabilitaetCsv(re
     [z.baustelle, "", z.erloes, z.lohn, z.kraftstoff, z.material, z.unterkunft, z.sonstige, z.pauschalUmlage,
       z.kosten, z.gewinn, ""].map(csvFeld).join(";"));
   // La somme du fichier est celle de l'écran — sinon l'export ne se vérifie pas.
-  const summe = res && res.summe ? [zeile({ ...res.summe, kunde: "" }, "Summe")] : [];
+  const summe = res && res.summe ? [zeile({ ...res.summe, sonstige: sonstigeMitSeauen(res.summe), kunde: "" }, "Summe")] : [];
   return rentabilitaetCsvMitVma(res, [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe], ohneLohn).concat(hinweis ? [["Hinweis", hinweis].map(csvFeld).join(";")] : []).join("\r\n") + "\r\n";   // GF-10 : sans hinweis (AUS), le fichier d'avant
 }
 
