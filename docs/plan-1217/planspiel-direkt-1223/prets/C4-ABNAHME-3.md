@@ -662,3 +662,19 @@ Non fait : Mitarbeiter, Steuerung, Leitwerk, clés éteintes, Lage après les co
 - Six entrées arrivent sur un autre sous-écran : Administrator (Controlling, Qualitätsmanagement, Fuhrpark), Geschäftsführung, Teamleiter, QM (Koordination). Pas jugé : essai strict en cours.
 - Non fait : clés éteintes (en cours) ; les 27 clés allumées à 20:40.
 Outils : `navigation-gleich.mjs`, `menue-zahlen.mjs`.
+
+### Mein digitaler Zwilling, bureau (23:05) : BON sur les choses et les gestes
+e9632bbc734 contre 3e990376b56, trois clés allumées des deux côtés.
+
+| Profil | Choses avant | après | Ordre | Endroits, ligne et feuille |
+|---|---|---|---|---|
+| Direction | 31 | 31 | gleich | mêmes |
+| Einsatzleitung | 14 | 14 | gleich | mêmes |
+| Verwaltung | 65 | 65 | gleich | mêmes |
+| QM | 21 | 21 | gleich | mêmes |
+
+- Une chose de chaque sorte est ouverte, pas les 131.
+- Deux changements voulus : « Abwesenheit » ouvre Anträge (5eb013596a0) ; Verwaltung, Abweichung : « Das entscheidet: Qualitätsmanagement » sans bouton (b2c81cbe238).
+- Direction, second relevé d'avant : 26 ; les autres faits arrivent du serveur plus tard.
+- Restent : le jour coupé à 360 (Z0), « 5 von 21 » (Z1).
+- Six entrées du menu : file vide, Administrator et Geschäftsführung ouvrent les mêmes endroits en production et avec deux clés. File remplie : en cours.
