@@ -1,4 +1,4 @@
-**Épreuve à lancer avant la pose** : `npx vitest run --config src/__tests__/c2-blockaden-1223/epreuve.config.js` (21 essais, environ 30 s ; une fois avec `TZ=UTC`, une fois avec `TZ=Europe/Berlin`)
+**Épreuve à lancer avant la pose** : `npx vitest run --config src/__tests__/c2-blockaden-1223/epreuve.config.js` (34 essais, environ 1 minute ; une fois avec `TZ=UTC`, une fois avec `TZ=Europe/Berlin`)
 
 # C2-BLOCKADEN — « An 263 Stellen geht es nicht weiter » (23.12.2026)
 
@@ -75,3 +75,8 @@ Joué en UTC et en Berlin : `c2-plafonds-1223`, `c2-blockaden-1223`, `plan1222`,
 ## La recherche des Zuordnungen au serveur (COORD2 17:10)
 Migration 20261223144100 (après 140000 et 141000), clé `zuordnung:suchen_server_1223`, éteinte. Le serveur propose chaque heure une Baustelle pour les Tankbelege et les pièces des demandes ; une personne décide. Détails : `C2-ZUORDNUNG-SUCHEN.md`.
 Joué : `zuordnung-pglite` 11/11, `datencenter`, `r355-p20`, `t10-gs` en UTC et en Berlin ; en UTC aussi `m2-s-droits`, `zwillingRegler`, `lib/vernetzung`, `hygiene-base`. Restent rouges sans ce lot aussi : `dossier-warum-1219`, `ueberwachung-r8` (une ligne citée), `regler-1213-schirm` (délai de 20 s). Pas joué : une vraie base, l'écran dans un navigateur.
+
+## Une vieille information n'est pas un travail (COORD2 17:43)
+Migration 20261223144200, après 143200 ; aucune clé nouvelle (`zwilling:meldungen_ablegen_1223`). Les sortes et les règles sont dans `docs/schalter/zwilling-meldungen-ablegen-1223.md`.
+Une différence voulue avec l'ordre : un rappel `netz_motor` dont l'étape est encore ouverte reste, même après 14 jours. Le retirer cacherait un travail.
+Joué avec le lanceur du haut de cette fiche : 34/34 en UTC et en Berlin. Pas joué : une vraie base.

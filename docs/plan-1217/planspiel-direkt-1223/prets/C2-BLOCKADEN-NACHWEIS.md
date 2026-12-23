@@ -38,7 +38,18 @@ Les messages ne disparaissent pas : ils ont leur propre ligne, « 22 Meldungen a
 | 10 · retirés seuls, avec la raison | 0 | monte d'autant | – |
 | 11 · clés allumées sur 5 | 0 | 5 | – |
 
-**Ligne 2, 35 au lieu de 22** : la cause n'est pas encore connue. `blockaden-1223-ZEILE2.sql` (lecture seule) donne les sortes et les nombres. La lecture de 13:00 disait 22.
+**Ligne 2, 35 au lieu de 22** : ce ne sont pas 13 messages nouveaux. Le « 22 » avait été compté sur le compte du **Chef** (1 959 ouverts) ; la requête prend le compte **le plus chargé** (2 006 ouverts). Presque sûrement deux comptes différents : un seul des 35 messages date d'aujourd'hui. Pour comparer, garder 35 comme départ.
+
+Les 35 (COORD2, 17:35) et ce qu'ils deviennent après 143100, 143200 et 144200 avec `meldungen_ablegen` allumée :
+| Sorte | Nombre | Après |
+|---|---|---|
+| recht_geaendert, baustelle_geloescht, schicht_problem (octobre) | 11 | 0 |
+| schicht_aenderung (30.10.) | 1 | 0, si sa semaine se lit |
+| netz_motor (14. au 17.12.) | 7 | 0 à 7 : retiré quand l'étape est finie |
+| aufgabe_zugewiesen (30.10.) | 1 | 0 si la tâche est finie |
+| antrag_neu, ma_notfall, dispo_nachricht | 14 | réglés par C2-INFO-FAELLE |
+| tagesbericht_erinnerung | 1 | reste : elle est d'aujourd'hui |
+**Attendu avec ma règle seule : entre 15 et 24.** Le reste dépend de C2-INFO-FAELLE.
 
 ## 3. Ce que la requête ne peut pas dire
 - Les lignes de l'écran (partie 1) sont comptées par l'app, pas par la base. Elles se vérifient sur la page, après la pose de l'app.
