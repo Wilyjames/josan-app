@@ -853,8 +853,7 @@ function ErfassenPanel({ vorlage = null, baustellen, mitarbeiter, busy, onAbbrec
   const [start] = useState(() => felderAus(vorlage, baustellen));   // A2 1223 : « Als Abweichung festhalten » arrive rempli ; rien n'est écrit avant « Erfassen »
   const [herkunft, setHerkunft] = useState(start.herkunft);
   const [zielArt, setZielArt] = useState(start.zielArt), [zielId, setZielId] = useState(start.zielId);
-  const [titel, setTitel] = useState(start.titel);
-  const [beschreibung, setBeschreibung] = useState(start.beschreibung);
+  const [titel, setTitel] = useState(start.titel), [beschreibung, setBeschreibung] = useState(start.beschreibung);
 
   // S094-2 (BUGS-947) : `id: b.id || b.name` donnait le NOM comme identifiant
   //  aux entrees qui n en ont pas. Deux chantiers sans identifiant et de meme

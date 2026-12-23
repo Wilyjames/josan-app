@@ -18,7 +18,7 @@ import { mappeQuellenLaden } from "../mappeQuellen.js";
 import { qmAudit, qmKontrollen, qmWoche } from "../qmTeile2.js";
 import { nachfassSehen, nachfassWeg, vorlageLegen } from "../abweichungVorlage.js";
 import QmNachfassen from "./QmNachfassen.jsx";
-import { kannNachfassen, zeileVon } from "../qmTafel.js";
+import { kannNachfassen, zeilenVon } from "../qmTafel.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 
 const WARTEN_MS = 20 * 1000;
@@ -43,7 +43,7 @@ export function QmTafelSicht({ leitwerk: q, heute, profil = "qm", laedt = false,
 function Teil({ t, auf, heute, profil, laedt, nachfassen, oeffnen }) {
   const neben = t.zahl ? `${laedt ? `${tt("bisher")} ` : ""}${t.zahl} ${tt(t.zahl === 1 ? "Fall" : "Fälle")}${t.ue ? `, ${t.ue} ${tt("überfällig")}` : ""}` : laedt ? tt("wird gelesen") : t.gelesen ? tt("nichts offen") : tt("nicht gelesen");
   const inhalt = !t.gelesen || (laedt && !t.zahl) ? <p className="zn-hinweis">{tt(laedt ? "Wird noch gelesen …" : "Nicht gelesen")}</p>
-    : t.zahl ? <ZnListe eintraege={t.faelle.map((f) => zeileVon(f, heute, profil, nachfassen))} oeffnen={oeffnen} /> : <p className="zn-satz">{tt(t.leer)}</p>;
+    : t.zahl ? <ZnListe eintraege={zeilenVon(t.faelle, heute, profil, nachfassen)} oeffnen={oeffnen} /> : <p className="zn-satz">{tt(t.leer)}</p>;
   return auf ? <ZnAbschnitt data-anker={`qm.teil.${t.teil}`} titel={tt(t.name)} neben={neben}>{inhalt}</ZnAbschnitt> : <Zu nr={t.teil} name={t.name} neben={neben}>{inhalt}</Zu>;
 }
 const Zu = ({ nr, name, neben, children }) => <details className="zn-mehr zn-zu" data-anker={`qm.teil.${nr}`}><summary><span>{tt(name)}</span>{neben ? <small>{neben}</small> : null}</summary><div>{children}</div></details>;

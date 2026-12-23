@@ -325,7 +325,7 @@ const BeiAnderen = ({ n }) => (n ? <p className="qmu-leer" data-anker="qm.bei-an
 /** Sous la clé : la question et ses cas d'abord ; les phases et les espaces, qui comptent autrement les mêmes faits, sont dessous, fermés. */
 const falten = (zu, risiko, inhalt) => (zu ? <details className="qmu-rest" data-anker="qm.weitere"><summary className="qmu-rest-t">{tt("Nach Risiko, Phasen und Räumen")}</summary>{risiko}{inhalt}</details> : inhalt);
 /** Sous la clé : les demandes que d'autres décident, fermées, avec leur nombre (le même tri que les deux listes) ; pas encore lues : dit, jamais 0. */
-const wartend = (l, art, zeit) => (l || []).filter((a) => { const x = antwortLage({ art, status: a && a.status, ts: zeit(a) }, { jetzt: new Date() }); return x.offen && x.wartetAuf === "haus"; }).length;
+const wartend = (l, art, zeit, jetzt = new Date()) => (l || []).filter((a) => { const x = antwortLage({ art, status: a && a.status, ts: zeit(a) }, { jetzt }); return x.offen && x.wartetAuf === "haus"; }).length;
 function AntraegeZu({ anfragen, antraege, children }) {
   const n = anfragen == null || antraege == null ? null : wartend(anfragen, "tankanfrage", (a) => a && a.createdAt) + wartend(antraege.filter((a) => a && a.typ === "urlaub" && abwesenheitUnentschieden(a.status)), "antrag", antragZeit);
   return <details className="qmu-rest" data-anker="qm.antraege"><summary className="qmu-rest-t">{tt("Anträge, die andere entscheiden")}: {n === null ? tt("wird gelesen") : n ? `${n} ${tt("offen")}` : tt("keine")}</summary>{children}</details>;
@@ -333,7 +333,7 @@ function AntraegeZu({ anfragen, antraege, children }) {
 
 export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
   anfragen = null, antraege = null, parcours = null }) {
-  const neu = qmInfoAn(), kennzahlenAn = parcours === null ? auditParcoursAn() : !!parcours;const stand = useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion); const lage = useMemo(() => qmLage(welt, { profil, stand }), [welt, profil, stand]);   /* A2 1223 : la file du serveur arrive après l'écran ; sans abonnement il gardait la première lecture */   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
+  const risiko = <QmRisikoPanel welt={welt} profil={profil} oeffnen={typeof onGehZu === "function" ? () => onGehZu("abweichungen") : null} />, neu = qmInfoAn(), kennzahlenAn = parcours === null ? auditParcoursAn() : !!parcours;const stand = useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion); const lage = useMemo(() => qmLage(welt, { profil, stand }), [welt, profil, stand]);   /* A2 1223 : la file du serveur arrive après l'écran ; sans abonnement il gardait la première lecture */   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
 
   return (
     <div className="qmu" data-anker="qm.schirm"><SucheKopf modulId="qm" quellen={suchQuellen} views={["qmcockpit"]} view="qmcockpit" label={tt("QM-Übersicht durchsuchen")} platzhalter={tt("Fakt, Baustelle, Person oder Raum suchen")} kurz={tt("QM durchsuchen")} />
@@ -353,9 +353,9 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
             <span>{tt("nicht gemessen")}</span>
           </div>
           : null}
-      </header>{neu ? <QmTafel welt={welt} profil={profil} /> : null}{neu ? null : <QmRisikoPanel welt={welt} profil={profil} oeffnen={typeof onGehZu === "function" ? () => onGehZu("abweichungen") : null} />}{/* Z1 F5b (13.12) : Kontrollen nach Risiko (AUS : rien) */}
+      </header>{neu ? <QmTafel welt={welt} profil={profil} /> : null}{neu ? null : risiko}{/* Z1 F5b (13.12) : Kontrollen nach Risiko (AUS : rien) */}
 
-      {falten(neu, <QmRisikoPanel welt={welt} profil={profil} oeffnen={typeof onGehZu === "function" ? () => onGehZu("abweichungen") : null} />, !lage
+      {falten(neu, risiko, !lage
         ? <div className="qmu-stumm" data-anker="qm.ungelesen">
           <span className="qmu-stumm-t">{tt("QM-Übersicht")}</span>
           <em className="qmu-stumm-w">{tt("nicht gemessen")}</em>

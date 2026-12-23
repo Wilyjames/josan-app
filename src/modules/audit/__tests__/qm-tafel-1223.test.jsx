@@ -15,7 +15,7 @@ import ZwillingModulBand from "../../zwillingRegler/etape5/ZwillingModulBand.jsx
 import { qmInfoAn, QM_INFO_SCHALTER } from "../qmInfo.js";
 import { qmLeitwerk } from "../qmLeitwerk.js";
 import { qmLage } from "../qmLage.js";
-import { nachfassBlatt, nachfassVon, vorlageVon, zeileVon } from "../qmTafel.js";
+import { nachfassBlatt, nachfassVon, vorlageVon, zeilenVon, zeileVon } from "../qmTafel.js";
 
 const fehlt = vi.hoisted(() => ({ noch: false }));
 vi.mock("../../zwillingZustand/zustand.js", async (orig) => ({ ...(await orig()), zustandFehltNoch: (ids) => (fehlt.noch && ids.length > 0 ? "unterwegs" : false) }));
@@ -55,6 +55,11 @@ it("à moitié lu : un « Nein » trouvé se dit déjà, avec « noch gelesen »
 
 it("un délai passé ne « läuft » plus « ab »", () => {
   const t = (frist) => zeileVon(qmLeitwerk([f("t", "fahrzeug_tuev_laeuft_ab", { frist, objekt: "XX-UE 101" })], { heute: HEUTE }).teile[0].faelle[0], HEUTE).was; expect(t("2026-12-17")).toBe("TÜV ist abgelaufen"); expect(t("2026-12-30")).toBe("TÜV läuft ab");
+});
+
+it("deux cas que rien ne distingue : « 1 von 2 », « 2 von 2 » ; les autres sans numéro", () => {
+  const t = qmLeitwerk([f("a", "ln_ruecklauf_zu_pruefen", { baustelle: "Modellingen Hbf" }), f("b", "ln_ruecklauf_zu_pruefen", { baustelle: "Modellingen Hbf" }), f("c", "ln_ruecklauf_zu_pruefen", { baustelle: "Ort 3" })], { heute: HEUTE }).teile.find((x) => x.teil === 5);
+  expect(zeilenVon(t.faelle, HEUTE, "qm", null).map((x) => x.wo)).toEqual(["Modellingen Hbf, 1 von 2", "Modellingen Hbf, 2 von 2", "Ort 3"]);
 });
 
 describe("la QM-Übersicht", () => {

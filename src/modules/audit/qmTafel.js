@@ -29,6 +29,13 @@ export function zeileVon(f, heute, profil = "qm", nachfassen = null) {
   };
 }
 
+/** Les lignes d'une partie. Deux cas que rien de ce qu'on sait ne distingue (même sorte, même lieu, même jour) : « 1 von 2 », pas deux fois la même ligne. */
+export function zeilenVon(faelle, heute, profil, nachfassen) {
+  const z = faelle.map((f) => zeileVon(f, heute, profil, nachfassen)), wie = (e) => [e.was, e.wo, e.wann, e.bis].join("|"), n = new Map(), lauf = new Map(), plus = (m, k) => m.set(k, (m.get(k) || 0) + 1).get(k);
+  for (const e of z) plus(n, wie(e));
+  return z.map((e) => { const k = wie(e), m = n.get(k); return m > 1 ? { ...e, wo: [e.wo, `${plus(lauf, k)} von ${m}`].filter(Boolean).join(", ") } : e; });
+}
+
 /** La feuille « Bei … nachfassen? ». `zuletzt` : l'instant du dernier rappel, "" = aucun, null = pas encore lu. */
 export function nachfassBlatt(f, zuletzt) {
   const wer = DROLE_LABEL[f.wer] || f.wer, j = zuletzt ? berlinJetzt(Date.parse(zuletzt)) : null;
