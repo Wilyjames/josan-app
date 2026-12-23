@@ -1,7 +1,7 @@
 // Die Karten der Sachen (dingkarte.js): zuerst jetzt und als Nächstes, dann wer, wann, womit ; was fehlt, steht als fehlend da ; jede genannte Sache öffnet ihre Karte, und der Weg zurück stimmt.
-//   node abnahme/test-33-dingkarte.mjs [datei.html]
+//   node abnahme/test-35-dingkarte.mjs [datei.html]
 import { probe } from './lib.mjs';
-await probe('test-33-dingkarte', '', async T => {
+await probe('test-35-dingkarte', '', async T => {
   const { js, pruefe } = T, ruhe = (ms = 300) => T.p.waitForTimeout(ms); await js(() => { S.spielt = false; S.ruhig = true; });
   /* jede Karte der Seite lässt sich bauen, keine leere Zeile, kein Rechenrest */
   const A = await js(() => { const f = [], t0 = performance.now(); let n = 0; const alle = OBJ.map((_, i) => i).concat(MA.map((_, i) => 'ma.' + i), BS.map((_, i) => 'bs.' + i)); for (const r of alle) { let k; try { k = DK.von(r); if (!k) continue; n++; const h = DK.html(r, k), t = document.createElement('template'); t.innerHTML = h; const T = t.content.textContent; if (!k.jetzt) f.push(r + ' ohne ersten Satz'); if (/undefined|NaN|\[object|Invalid/.test(T)) f.push(r + ' ' + T.slice(0, 90)); t.content.querySelectorAll('dd').forEach(d => { if (!d.textContent.trim()) f.push(r + ' leere Zeile'); }); t.content.querySelectorAll('[data-do^="dk:"]').forEach(b => { const v = b.dataset.do.slice(3); if (/^\d+$/.test(v) ? !OBJ[+v] : !HAUS[v]) f.push(r + ' Weg ins Leere ' + v); }); } catch (e) { f.push(r + ' ' + e.message); } } return { f, n, ms: (performance.now() - t0) / n, art: ['schicht', 'wagen', 'bau', 'ausweis', 'beleg', 'brief', 'schlaf', 'plan', 'blatt', 'mensch'].filter(a => OBJ.some((o, i) => o.a === a) && !OBJ.some((o, i) => o.a === a && DK.von(i))) }; });

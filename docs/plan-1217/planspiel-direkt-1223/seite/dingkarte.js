@@ -158,4 +158,4 @@ const DK = (() => {
   const haus = h => (/^(ma|bs)\.\d+$/.test(h) ? html(h) : '');
   return { von, html, haus, zurueck: () => (/^(ma|bs)\./.test(S.haus) && !S.ding && S.karte < 0 ? zurueck() : ''), idx, ordne };
 })();
-window.DK = DK;   // für die Probe (abnahme/test-32)
+window.DK = DK;   // für die Probe (abnahme/test-35)

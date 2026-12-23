@@ -67,7 +67,7 @@ Images : `menues-5-raeume.jpg`, `menues-6-raeume-telefon.jpg` (avant à gauche, 
 Ouvert, `#leiste` passe en `position:fixed` et sort de la grille ; la tête et `#flaeche` glissent alors dans sa colonne étroite. Le remède est de fixer leur place : `#rahmen.menue>header{grid-column:2;grid-row:1}` et `#rahmen.menue>#flaeche{grid-column:2;grid-row:2}`. Il est dans `stil-zz2-menues.css`, section 10. Si ta nouvelle barre reste dans la grille, enlève ces deux lignes. `leiste.js` est à toi, je n'y touche pas.
 
 ## Troisième lot : la carte de chaque chose
-`seite/dingkarte.js`, `seite/stil-zz7-dingkarte.css`, épreuve `test-33-dingkarte.mjs`. Images : `karten-1-gross.jpg`, `karten-2-telefon.jpg` (avant à gauche, après à droite).
+`seite/dingkarte.js`, `seite/stil-zz7-dingkarte.css`, épreuve `test-35-dingkarte.mjs`. Images : `karten-1-gross.jpg`, `karten-2-telefon.jpg` (avant à gauche, après à droite).
 
 La même Schicht existe dans plusieurs maisons, et chacune en sait un morceau. La carte les réunit. Elle dit dans l'ordre : une phrase sur maintenant ou la suite ; ce qui bloque, la suite si personne n'agit, qui et la Frist ; les lignes utiles ; les Handgriffe ; ce qui n'est pas lu, avec le geste pour le compléter ; la source. L'ancienne carte entière reste derrière « Alles dazu ».
 

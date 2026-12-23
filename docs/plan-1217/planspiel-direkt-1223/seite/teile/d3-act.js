@@ -5,7 +5,7 @@ function act(s) {
   const [a, v, w] = s.split(':'), n = +v; if (a !== 'ebenen') $('ebenen').hidden = true; if (ACT[a]) return ACT[a](n, v, w, s);
   if (S.tour && ['modus', 'fall', 'fallId', 'stufe', 'haus', 'raus', 'profil', 'raumWeiter', 'weiter', 'einst', 'suche', 'live', 'organ', 'sim', 'folgen'].includes(a)) { S.tour = null; tourKopf(); kopf(); }
   switch (a) {
-    case 'modus': return modus(n); case 'menue': $('rahmen').classList.toggle('menue'); return; case 'menue0': $('rahmen').classList.remove('menue'); return toast('Das Menü gehört zur App. Dieser Entwurf zeigt nur das Planspiel.');
+    case 'modus': return modus(n);
     case 'zu': return zuF(); case 'raus': S.haus = ''; S.ding = ''; S.einst = ''; S.nah = 0; S.auto = 0; return malen({ oben: true, alles: true }); case 'haus': zuF(); return oeffnen(s.slice(5));
     case 'zeitR': zuF(); oeffnen('ort.zeit', n); S.nah = 1; return malen({ oben: true }); case 'nah': S.nah = 1; return malen(); case 'haus0': S.nah = 0; return malen();
     case 'seite': S.seite = Math.max(0, S.seite + n); S.ding = ''; return malen({ innen: false }); case 'inh': S.inh = S.inh === n ? -1 : n; return tafelR();
