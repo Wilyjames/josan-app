@@ -80,9 +80,7 @@ describe("① le fichier", () => {
     expect([...code.matchAll(/interval '(\d+) minutes'/g)].map((m) => Number(m[1]))).toEqual([GRENZE_MINUTEN]);
     expect([...code.matchAll(/'grenze_minuten', (\d+)/g)].map((m) => Number(m[1]))).toEqual([GRENZE_MINUTEN, GRENZE_MINUTEN]);
   });
-  it("contre-épreuve paie : lies() refuse un chemin de paie AVANT lecture", () => {
-    for (const p of ["src/lib/woche.js", "src/modules/lohn/x.js", "supabase/rollback/20261113433000_ld7_lohnfreigabe_brutto_recht_inverse.sql"]) expect(() => lies(p), p).toThrow(/paie/);
-  });
+  // la contre-épreuve « lies() refuse un chemin de paie » est retirée : la garde de paie l'est depuis le 21.12.2026, ordre du Chef (comme tafel-quellen-frische-1219, 61b194d00d6)
 });
 
 describe("② clé AUS", () => {

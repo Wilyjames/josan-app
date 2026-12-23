@@ -17,8 +17,8 @@ export const LOT_DATEIEN = Object.freeze({
   "src/modules/v2/anschluss/echt.js": Object.freeze([
     ["import { fehlDomaenen, domaenenAlleAn, mittelGruende } from \"./domaenenAlle1219.js\";   // K-R5 (concept:v2_domaenen_alle_1219, AUS : [\"personal\"] comme hier)\n",
      ""],
-    ["const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || \"\"), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn(), fahrerEchtAn(), domaenenAlleAn()];\n",
-     "const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || \"\"), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn(), fahrerEchtAn()];\n"],
+    ["const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || \"\"), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn(), fahrerEchtAn(), domaenenAlleAn(), rueckkehrEcranAn()];",
+     "const laufSchluessel = (s, heute, stand, von) => [...FELDER.map((f) => s[f] ?? null), String(heute || \"\"), !!stand, hfAbdeckungAn(), sperrSchalterStand(), v2WerkzeugVersion(), von, v2ModellAn(), fahrerEchtAn(), rueckkehrEcranAn()];"],
     ["  const vg = p ? verdiktGesamt(v, je, p, { artikelName: (id) => { const x = artikel.find((y) => y.id === id); return x ? x.name : null; }, mittel: mittelGruende(l, v.engagementId) }) : v;   // K-R5b : AUS → []\n",
      "  const vg = p ? verdiktGesamt(v, je, p, { artikelName: (id) => { const x = artikel.find((y) => y.id === id); return x ? x.name : null; } }) : v;\n"],
     ["  return { von, bis, zeilen, quellen: { ...a.quellen }, stand: a.stand, fehlend: fehlendeQuellen(a, fehlDomaenen()), nichtGeprueft: nichtGeprueftText(l),\n",
