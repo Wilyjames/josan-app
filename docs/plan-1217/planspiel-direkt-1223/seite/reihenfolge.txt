@@ -4,6 +4,7 @@
 !wenn-welt.js
 !rechner.js
 ungelesen.js
+nur-lesen.js
 figuren.js
 haus.js
 wege.js
@@ -89,6 +90,7 @@ tasten.js
 uebergabe.js
 entschieden.js
 ueberblick.js
+liegt.js
 antwort-jetzt.js
 direkt-kern.js
 neuer-stand.js
