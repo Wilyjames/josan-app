@@ -27,7 +27,7 @@ Base `reprise/c2-h96h-1223` @ c0a636e28fb, branche `c2/rollen16-1223`. Aucun dro
 | 13 | LN-Management | voir le plan de la semaine | plan | `planbar_medizinisch` refuse (403 à chaque ouverture) | ❌ | ne pas donner (santé) ; l'app n'envoie plus la demande |
 | 14 | Materialwirtschaft | Bestand, sortie, retour, contrôle | material, matverfolgung | schreiben.material, `material.status`, `material.katalog.write` | ✅ | rien |
 | 15 | Materialwirtschaft | déposer un fichier | postfach | schreiben.dateien manque, `dateien.write` présent | ❌ | donner `schreiben.dateien` (bons de livraison) |
-| 16 | Teamleiter | tâches, buts, décisions, urgences | koord, todosall, ziele, entscheidungen | schreiben.ziele, entscheidung, kette | ✅ | rien |
+| 16 | Teamleiter | tâches, buts, décisions, urgences | koord, todosall, ziele | schreiben.ziele, entscheidung, kette | ✅, mais **pas d'écran `entscheidungen`** au menu (erreur de ma première version) | rien : `koord` montre la file ; ouvrir `entscheidungen` seulement si le Chef le veut |
 | 17 | Teamleiter | Lohn : libérer, exporter, Bürostunden | lohn, lohnauto, lohnmonat | schreiben.lohn, buero, lohn_export donnés ; `lohn.write` et la lecture manquent | ❌ 13 clés refusées | ne pas ouvrir la paie ; retirer les trois droits sans effet, ou les laisser : l'app se met en lecture dans les deux cas |
 | 18 | Teamleiter | rentabilité par Baustelle | rentab | `personalkosten.select` manque (403) | ❌ | donner `personalkosten.select` : somme par Baustelle seulement, aucun montant par personne |
 | 19 | Teamleiter | clôture du mois | monat | schreiben.abschluss donné, lecture refusée | ❌ | retirer : c'est le Lohn et la Geschäftsführung |
@@ -39,14 +39,70 @@ Base `reprise/c2-h96h-1223` @ c0a636e28fb, branche `c2/rollen16-1223`. Aucun dro
 | 25 | Geschäftsführung | décider les autres Anträge | antr | `antraege.sonstige.write` manque (aussi Teamleiter) | ❌ côté tables | donner aux deux : ils ont sonder.antrag_sonstige |
 | 26 | Administrator | tout | tous | complet | ✅ | rien |
 
-## Défauts dans l'app (à corriger par moi)
-| # | Profil | Écran | Défaut | État |
-|---|---|---|---|---|
-| D1 | Teamleiter | Lohn | boutons offerts, serveur refuse les 13 clés | en cours |
-| D2 | LN-Management | start, plan | 403 `planbar_medizinisch` | en cours |
-| D3 | Teamleiter | rentab | 403 `lohnkosten_je_baustelle` | en cours |
-| D4 | Verwaltung, Einsatzleitung | fuhrpark | « kannst aber nichts ändern », sans dire qui peut | en cours |
-| D5 | Einsatzleitung, Teamleiter, Verwaltung | stamm | « Diese Ansicht ist für dein Profil nicht freigegeben » au milieu de l'écran | en cours |
-| D6 | tous sauf direction et Einsatzleitung | tagesbericht | 403 `netz_cockpit_teil` si le profil ne porte aucune fonction (au banc ; en production à vérifier) | à voir |
+## Table 2 · les autres profils du bureau
+Mêmes droits lus (22.11.). Seuls les droits de table (`….write`) qui manquent « dorment » : l'app écrit encore ailleurs, aucun refus n'est visible aujourd'hui.
 
-Pas encore fait : 390 pour tous, les neuf autres profils, chaque bouton pressé. Aucun écran vide sans raison trouvé à 1440 chez Einsatzleitung, Verwaltung, LN, Material, Teamleiter.
+| # | Profil | Travail à faire | Écran | Droit | État | Proposition |
+|---|---|---|---|---|---|---|
+| 27 | Lohn | calculer, libérer, exporter, clore le mois | lohn, lohnauto, lohnmonat, loehne | schreiben.lohn, lohn_export, abschluss, buero ; `lohn.write` | ✅ | rien |
+| 28 | Lohn | heures réelles, Urlaubskonto | durchfuehrung, urlaubverw | schreiben.durchfuehrung, urlaubkonto ; `durchfuehrung.write`, `urlaub.write` manquent | ✅ dans l'app ; ❌ tables | donner les deux avant que ces tables prennent la main |
+| 29 | Projektmanager | projets, Nachträge, Katalog | projekte | schreiben.projekte, nachtrag ; `projekte.write`, `nachtrag.write`, `katalog.write` | ✅ | rien |
+| 30 | Projektmanager | décider un Nachtrag | projekte | nachtrag_entscheiden manque | lecture | laisser : la Geschäftsführung décide |
+| 31 | QM | écarts, mesures, Audit-Mappe, Freigabe | qmcockpit, abweichungen, auditmappe | schreiben.nichtkonformitaet, qm_freigabe, audit_mappe | ✅ | rien |
+| 32 | QM | documentation | dokumentation | schreiben.dokumentation ; `dokumentation.write` manque | ✅ dans l'app ; ❌ table | donner |
+| 33 | QM | 26 domaines en lecture | presque tous | lecture voulue (27.10., 29.10.) | ✅ | rien ; les boutons refusés sont retirés (D10) |
+| 34 | Fahrgemeinschaft | former les groupes, règles | fahrgemeinschaft | schreiben et table présents | ✅ | rien (C3 de RECHTE : la personne ne porte pas le profil) |
+| 35 | Fuhrpark | véhicules, coûts, Führerschein | fz… | schreiben.fuhrpark, `fuhrpark.kosten.write`, sonder.fuehrerschein_pflegen | ✅ | rien |
+| 36 | Fuhrpark | matériel | pas d'écran | schreiben.material donné, tables manquent | ⚠️ | retirer : c'est la Materialwirtschaft ; sans effet aujourd'hui |
+| 37 | Kraftstoff | Tankbelege, Anfragen | fuel | schreiben.kraftstoff, `kraftstoff.bearbeiten`, tankbeleg_zuordnung | ✅ | rien |
+| 38 | Unterkunft | logements, contrats, lits | unterkunft | schreiben.unterkunft, `unterkunft.write` | ✅ | rien |
+| 39 | Statistiker | coûts et recettes par Baustelle | statzuord, statkosten, finanzen | schreiben.kosten, erloes_zuordnung ; `kosten.zuordnen` | ✅ | rien |
+| 40 | Statistiker | projets | projekte | schreiben.projekte donné, `projekte.write` manque | ⚠️ | laisser jusqu'à la bascule des tables, puis choisir : lecture seule |
+| 41 | Fahrgemeinschaft, Projektmanager, QM, Unterkunft | Interne Post, Mitteilungen | postfach, msgs | schreiben.nachrichten ; `interne_post.write`, `mitteilungen.write` manquent | ✅ dans l'app ; ❌ tables | donner aux quatre |
+| 42 | Material, Projektmanager, Unterkunft | Anschläge | showroom | schreiben.anschlaege ; `anschlaege.write` manque | ✅ dans l'app ; ❌ table | donner aux trois |
+| 43 | Einsatzleitung, Fahrgemeinschaft, Lohn, Unterkunft | présence et absence | abwesenheiten | schreiben.abwesenheit ; `presence.write` manque | ✅ dans l'app ; ❌ table | donner aux quatre |
+
+## Lot 1 : `c2/rollen16-1223` @ 75d1e1b860a (base c0a636e28fb)
+
+Migration `20261223145000` et son inverse : **à poser par COORD2** ; l'app marche avant et après.
+
+| # | Profil | Écran | Défaut (preuve au banc) | Correction | État |
+|---|---|---|---|---|---|
+| D1 | Teamleiter | Lohn | boutons offerts, 13 clés refusées par le serveur | sans `lohn.write`, lecture seule ; vaut avant et après C5 de RECHTE | FAIT |
+| D2 | LN, Material … | start, plan | 403 `planbar_medizinisch` à chaque ouverture | la demande ne part plus | FAIT |
+| D3 | Teamleiter | rentab | 403 `lohnkosten_je_baustelle` | la demande ne part plus ; l'écran dit « Keine Berechtigung » | FAIT |
+| D4 | Verwaltung, Einsatzleitung | fuhrpark | « kannst nichts ändern », sans dire qui peut | l'écran nomme les profils (table vivante des droits) | FAIT |
+| D5 | Einsatzleitung, Teamleiter, Verwaltung | stamm | la phrase 💶 ne disait pas qui a le droit | idem. Les deux autres « portes fermées » que je voyais sur cet écran étaient une fausse alerte | FAIT |
+| D6 | profils sans fonction au Tagesbericht | tagesbericht | 403 `netz_cockpit_teil` | migration : résultat vide avec son motif | MIGRATION À POSER |
+| D7 | Einsatzleitung, Verwaltung | « Was wäre wenn? » | 403 `tagesbericht_ablaeufe_lesen` | cette sorte n'est proposée qu'à la direction | FAIT |
+| D8 | tous ceux qui lisent seulement | unterkunft | une lecture jugée comme une écriture, « Zugriff verweigert » au journal | déclarée comme lecture | FAIT |
+| D9 | LN, Verwaltung, Material, Teamleiter | plan, Matrix | « Matrix füllen » lançait la course vers le service public, puis « Geo-Lauf abgebrochen » | pas de bouton ; l'écran dit qui peut | FAIT |
+| D10 | QM | ln | « LN anfordern » offert puis refusé | pas de bouton ; l'écran dit qui peut | FAIT |
+| D11 | Einsatzleitung, Material | postfach › Akte | 403 `audit_probe_ablegen` à chaque Audit-Probe | la demande ne part plus ; la probe s'affiche comme avant | FAIT |
+| D12 | profils sans l'écran `dokumente` | alerte « Nachweis läuft ab » | menait à un écran absent du menu | mène à `stamm` | FAIT |
+
+## Lots 2 et 3 : même branche @ 19e21bfd51d
+| # | Profil | Défaut | Correction | État |
+|---|---|---|---|---|
+| D13 | Material et autres | « Jetzt öffnen » et « Erledigen » menaient à un écran fermé (Auto ↔ Mitarbeiter, TÜV & Wartung) | le pas reste dans la Lage et dit « Zuständig: … » | FAIT |
+| D14 | Teamleiter | Prüfassistent : la ligne ouvrait Stundenlöhne, fermé pour lui | la ligne se lit, sans clic | FAIT |
+| D15 | Teamleiter | Unterkunft « Nur Lesen », sans dire qui peut | l'écran nomme les profils | FAIT |
+| D16 | LN, Geschäftsführung | « RE setzen ✓ » sans LN du jour : l'écran disait « RE gesetzt », le serveur refusait (R9) | bouton gris avec son motif | FAIT |
+| D17 | six profils | Datencenter : « nicht gelesen: state:verwaltung » | le nom du domaine | FAIT |
+
+## À décider par COORD2
+- Sans `ansicht.unterkunft` ou `ansicht.material`, le Zwilling écrit « 1 × Unterkunft: nicht freigegeben fehlt ». Le manque est réel, mais la phrase se lit comme un logement refusé. Pour la Geschäftsführung, W4 de RECHTE le règle ; pour les autres je propose « Unterkunft (Einzelheiten nur für dieses Profil) ». Le texte sert aussi de clé dans `wennEinsModell1222.js`, donc pas touché ici.
+
+## Pour COORD2 : trois objets que l'app appelle et qu'aucune migration du dépôt ne crée
+Clés allumées dans `CLES-PROD-1223-H96.tsv`, donc 404 ou 400 au banc. **Je n'ai pas lu la production : à vérifier chez toi.**
+- `v2_praeferenzen_lesen` (clés `concept:v2_praeferenzen_1220`, `planspiel:v2_praeferenzen_1221`)
+- table `v2_pilot_passage_validierung` (clé `concept:v2_pilot_passage_1220`)
+- `v2_unterkunft_storno_rest_lesen` (clé `concept:v2_unterkunft_storno_1220`)
+
+## Limites
+- Droits du relevé du 22.11. ; les clics ne remplissent aucun formulaire et sont plafonnés par écran (15 à 25). « 0 refus » veut dire : pas de refus sur ce qui a été pressé.
+- Vus à 1440 : 15 profils du bureau. À 390 : les mêmes, sauf l'Administrator. Clics : Einsatzleitung, Verwaltung, LN, Material en entier ; Teamleiter 2/3, Geschäftsführung 2/5. Le reste tourne sur le nouveau build.
+- Pas encore fait : l'app du Mitarbeiter et du Sakra.
+- Le succès de `netz_cockpit_teil` pour un porteur de fonction n'a pas été rejoué ; le banc `netz-t11-1204-pglite` est sur la liste des exclus.
+- Déjà rouges sur la base sans moi : `beiseite-verweigert-ui-angebot`, `constats-repli-1219`, `audit-schirm-rendu` ⑨ (`ProjektAuftrag`), et `k713-1215` (connu de C2-JAHRESWECHSEL).
+- Chaque règle de la file (33) a un responsable qui peut ouvrir son écran, avec les droits du 22.11.
