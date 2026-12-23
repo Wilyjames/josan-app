@@ -128,7 +128,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
             {lesFehler && <p className="mx-sd-warn sm" role="alert" data-anker="bautagebuch.lesefehler">{tt("Der Eintrag dieses Tages konnte nicht gelesen werden — erst nach dem Lesen kann gespeichert werden.")} {lesFehler} <button type="button" className="mx-lnk" onClick={() => setLesRunde((n) => n + 1)}>{tt("Erneut versuchen")}</button></p>}
             {abg && <p className="mx-sd-warn sm" role="alert">{tt("Vom Server abgelehnt")}: {abg.grund} <button type="button" className="mx-lnk" onClick={() => abgelehntVerstanden(k)}>{tt("Verstanden")}</button></p>}
             <div className="mx-fld"><span>{tt("Wetter")}</span>
-              <div className="mx-seg" role="radiogroup" aria-label={tt("Wetter")}>
+              <div className="mx-seg" style={{ flexWrap: "wrap", borderRadius: 16 }} role="radiogroup" aria-label={tt("Wetter")}>
                 {WETTER.map((w) => <button key={w} type="button" className={"mx-lnk" + (f.wetter === w ? " on" : "")} aria-pressed={f.wetter === w} data-wetter={w} onClick={() => patch({ wetter: f.wetter === w ? "" : w })}>{tt(w)}</button>)}
               </div></div>
             <label className="mx-fld"><span>{tt("Temperatur °C (optional)")}</span>
