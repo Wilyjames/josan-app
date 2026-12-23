@@ -180,7 +180,7 @@ Aucune clé, aucune migration, rien posé.
 
 ## « Betroffene Schichten bis zur Erneuerung absichern » · PRÊT À RELIRE
 
-- **Où** : `c4/rouges-2-1223` @ 6f2093f7352 (sur h98-konto 4494228e4d4) ; seule, `c4/fix-nachweis-1223` @ be7c3bd515f sur 425c6f4b61d.
+- **Où** : `c4/rouges-2-1223` @ de1d0f1288b (sur h98-konto 4494228e4d4) ; seule, `c4/fix-nachweis-1223` @ be7c3bd515f sur 425c6f4b61d.
 - **Avant** : l'Einsatzleitung voyait l'échéance parmi « Das siehst du mit », avec un bouton « Nachweis öffnen » qui ouvrait en fait le Wochenplan.
 - **Après** : 1re ligne, à elle, bouton « Prüfen » qui ouvre le Wochenplan. La Verwaltung garde « Nachweis öffnen ». Si la Schicht est passée : comme avant.
 - **La ligne courte** dit le Nachweis (« Abgelaufen: SiPo-Schein ») ; la phrase entière est dans la feuille ouverte.
