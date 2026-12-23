@@ -1,3 +1,4 @@
+import { postfachZielMerken } from "../dateien/postfachZiel.js";
 import { glockenFaden } from "../chat/privatFaeden.js"; import { zustandNeuLesen } from "../../lib/leseFehler.js"; import { schalterAn } from "../../data/backendFlag.js";   // NUIT-1121 : notifications:ma_ziel_unterkunft_1121 (plus bas) ======================
 //  05.11.2026 · Lot E5 — LE LIEN PROFOND D'UNE CLOCHE DU MITARBEITER OUVRE
 //  TOUJOURS UN ONGLET QUI EXISTE.
@@ -29,7 +30,8 @@ export function maZielTab(z) {
 /** A5 (23.12) — le clic d'une cloche de message RELIT le fil qu'il ouvre. La cloche peut être là avant le message (temps réel coupé :
  *  le relevé passe toutes les 20 s) : le fil s'ouvrait alors sans le message annoncé. Les deux portes existent déjà ; rien n'est écrit. */
 export function glockeNeuLesen(n, { zustand = zustandNeuLesen, abfragen = null } = {}) {
-  if (n && n.typ === "mitteilung") return void zustand(["state:msgs"]);
+  postfachZielMerken(n && n.ziel);   // A5 : « Foto hinzugefügt » ouvre SA Baustelle, plus la première de la semaine
+  if (n && (n.typ === "mitteilung" || String(n.id || "").startsWith("ma-nachricht:"))) return void zustand(["state:msgs"]);
   const f = glockenFaden(n);
   if (f && abfragen) abfragen.invalidateQueries({ queryKey: ["chat", f.konvId] });
 }
