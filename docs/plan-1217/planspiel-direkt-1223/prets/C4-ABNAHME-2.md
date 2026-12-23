@@ -10,6 +10,10 @@
 
 **Correctif de K8 (`prets/K8-h95.patch`, version bbc0a27a7ef) : ACCEPTÉ, à poser.** M1, M2, B1 et le vrai trou F1 corrigés, vus à 1440 et 390 (section « Correctif de K8 »).
 
+**Les quatre correctifs ensemble : BON, avec un reste à poser, `prets/ABNAHME2-bett-seite.patch`** (`bezug.js`). La page du bus porte encore la première version du correctif de K8 (section « Les quatre ensemble »).
+
+**h95b (d34c380c434, programme ps-83191921) : M1, M2 et B1 y sont corrigés**, 44 contrôles sur 44 qui la concernent.
+
 FINI pour la ligne 45, sauf la section « Non fait ».
 
 ## 0. La page de 02:50 (h95)
@@ -91,6 +95,34 @@ App montée : c4/direkt-k8-1223 @ 90ccb8919d6 (= h96-essai b4ef4e81d69 + B2). Pa
 - Relu dans le code : si les logements entiers ne sont pas lus, le départ reste fermé (« Bett nicht gelesen »). `bew.test.js` 17/17.
 - **Question de règle, pour le Chef** : la règle de l'Unterkunft demande aussi deux jours de suite. K8 ne la suit pas ici : après 3 heures de route, la personne dort sur place même pour un seul jour. C'est le choix prudent, et la page fait déjà pareil.
 - **Pas vu dans l'app montée** : un départ ouvert avec le vrai Bauer, un lit déjà attribué. La base inventée reste fermée pour une autre raison (Nachweis, Verfügbarkeit). Ces deux cas ne sont vus qu'en test (`bew.test.js`). Le verdict ouvert, lui, est vu sur la page seule.
+
+### Les quatre ensemble (K8, ABNAHME3, K9, M3)
+COORD2 les a déjà posés à la main (2cd18d6d685, puis 374ed7e8c00) : les patchs ne s'appliquent donc plus sur la tête du bus. J'ai comparé sa page avec les quatre patchs posés sur f9e61230ae8.
+- **Un seul reste : `bezug.js`.** COORD2 a pris la version afa0bd5d03b de K8, pas celle de bbc0a27a7ef. La page croit donc encore le verdict de l'app sur le lit, et n'utilise pas `bett.vergeben`. `h95-probe` : 46/48.
+- **Gravité : faible si `bew` @ 90ccb8919d6 est là**, car ce Bauer ferme lui-même ce départ. Avec un Bauer plus ancien, l'équipe part sans lit. La branche reprise/c2-h96-direkt-1223 @ 3ed3b0b17dc a B2, et cette page-là (`direkt-9af83755.js`).
+- **Remède** : `git apply docs/plan-1217/planspiel-direkt-1223/prets/ABNAHME2-bett-seite.patch` (le code de K8, rien d'autre), puis rebâtir la page.
+
+Résultats de la page du bus @ 0691d8fe4b9 + ce reste, `vorab.mjs` recalculé (V2 · 04:52 · ef740a47), données inventées. Épreuves @ 1a30513efbd.
+
+| Épreuve | 1440 et 390 |
+|---|---|
+| `h95-probe` | 48/48 |
+| `abfahrt`, `abfahrt-uebernahme` | 16/16, 11/11 |
+| `besuch-live`, app montée (h96-essai @ c39c79d8ea4) | 7/7 et 7/7 |
+| `neue-daten-live`, app montée | 6/6 et 6/6 |
+
+Jouées juste avant, sur f292860f022 + ce reste + M3 (V2 · 04:33 · 57399715), **pas rejouées** après E1 et L14 :
+
+| Épreuve | 1440 et 390 |
+|---|---|
+| `test-11-machbar` | 129/129 et 129/129 |
+| `test-12-bezug` | 73/76 et 73/76 : les 3 mêmes manques qu'avant, dus aux données inventées |
+| `pruefen.mjs`, parties 1 à 5 | 0 erreur, 0 constat |
+| `pruefen-direkt` | 223/223 |
+| `pruefen-dokumente` ; `pruefen-ablauf` (un parcours sur six) | vert |
+| `pruefen-gesten` | **non jugé** : il faut `d3.gesten`, absent des données inventées |
+
+h95b servie (d34c380c434) : 44/48. Les 4 autres contrôles ne la concernent pas : ils donnent de nouvelles données à une page ouverte, ce que h95b ne sait pas faire.
 
 ## 1. ANCIENNE page (avant 02:50), remplacée par la section 0 · Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
 
