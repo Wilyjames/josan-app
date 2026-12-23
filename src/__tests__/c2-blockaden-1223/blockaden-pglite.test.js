@@ -1,5 +1,5 @@
 // ============================================================
-//  C2-BLOCKADEN (23.12.2026) — 20261223140000, 141000 et 142000 dans le monde PGlite (toutes les migrations).
+//  C2-BLOCKADEN (23.12.2026) — 20261223140000 à 143000 dans le monde PGlite (toutes les migrations).
 //  L'ÉPREUVE : aucun ordre, fait, étape ou cloche ne peut attendre sans personne d'actif et sans moyen d'être fermé.
 //   A ordres : doublon, fait disparu, fait revenu, Vorschlag pris, erreur reprise, plus de 200 ordres lus ; la paie et la main d'une personne intactes
 //   B profil sans compte : un remplaçant voit le fait et reçoit l'étape ; jamais la paie, jamais un fait protégé
@@ -11,7 +11,7 @@ import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, code, KONTEN, DROLES } from "../m2-s-droits/_welt.js";
 
-const NAMEN = ["20261223140000_zwilling_auftrag_pflege_1223", "20261223141000_zwilling_niemand_ohne_person_1223", "20261223142000_zwilling_stau_waechter_1223"];
+const NAMEN = ["20261223140000_zwilling_auftrag_pflege_1223", "20261223141000_zwilling_niemand_ohne_person_1223", "20261223142000_zwilling_stau_waechter_1223", "20261223143000_zwilling_frist_und_altes_1223"];
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const HIN = NAMEN.map((n) => lies(`supabase/migrations/${n}.sql`)), ZURUECK = NAMEN.map((n) => lies(`supabase/rollback/${n}_inverse.sql`));
 const AUF = "zwilling:selbst_aufraeumen_1223", JA = "zwilling:vorschlag_ja_1223", ERSATZ = "zwilling:ersatz_person_1223", WARUM = "zwilling:warum_stau_1223";
@@ -206,6 +206,50 @@ describe("C · le contrôle", () => {
     await rufe("chefin", "public.zwilling_auftrag_fehler_klaeren($1, 'verwerfen')", [f]);
     expect(await tick("2027-01-05T08:38:00Z")).toMatchObject({ anzahl: 0 }); expect((await n())[0].offen).toBe(false);
     expect(await q("select tag::text t, anzahl from public.zwilling_stau_tage order by tag")).toEqual([{ t: "2027-01-04", anzahl: 1 }, { t: "2027-01-05", anzahl: 0 }]);
+  });
+});
+
+describe("E · rien n'attend sans fin", () => {
+  it("14 jours sans réponse : abgelaufen ; revient après 7 jours si le fait existe encore, avec 14 jours neufs ; la paie, un dossier et le niveau 4 restent", async () => {
+    await leer(); await schalter(ALLE_AN);
+    const alt = await auftrag("x:1", { tage: 15 }), jung = await auftrag("x:2", { tage: 13 }), lohn = await auftrag("x:3", { tage: 40, ablauf: "D1.lohn.probe" }), dossier = await auftrag("v2dossier:a", { stufe: 3, tage: 40 }), vier = await auftrag("x:4", { stufe: 4, status: "einspruch_frist", tage: 40 });
+    expect(await eins("select public.zwilling_auftrag_frist(now()) r")).toBe(1);
+    expect(await stand(alt)).toMatchObject({ status: "verworfen", ergebnis: { selbst_zu: "abgelaufen" }, entschieden_von: null });
+    expect([(await stand(jung)).status, (await stand(lohn)).status, (await stand(dossier)).status, (await stand(vier)).status]).toEqual(["vorschlag", "vorschlag", "wartet_ja", "einspruch_frist"]);
+    const sehen = () => rufe("chefin", "public.zwilling_auftraege_gesehen($1::text[])", [["x:1"]]);
+    expect(await sehen()).toMatchObject({ zurueck: 0 });
+    await q("update public.zwilling_auftraege set entschieden_am = now() - interval '8 days' where id = $1", [alt]);
+    expect(await sehen()).toMatchObject({ zurueck: 1 }); expect((await stand(alt)).status).toBe("vorschlag");
+    expect(await eins("select public.zwilling_auftrag_frist(now()) r")).toBe(0);
+    expect(await eins("select public.zwilling_auftrag_frist(now() + interval '14 days 1 hour') r")).toBe(2);
+    await schalter({ [AUF]: "aus" }); expect(await eins("select public.zwilling_auftrag_frist(now() + interval '90 days') r")).toBe(0);
+  });
+  it("une vieille information du bureau est retirée, jamais effacée ; ce qui demande un geste, le Mitarbeiter, le récent et kritisch restent ; clé AUS : rien", async () => {
+    await leer(); await schalter(ALLE_AN); const ABL = "zwilling:meldungen_ablegen_1223";
+    await glocke("chefin", { id: "a", typ: "zuweisung_status", tage: 20 }); await glocke("chefin", { id: "b", typ: "zuweisung_status", tage: 10 }); await glocke("chefin", { id: "c", typ: "ma_absage", tage: 20 });
+    await glocke("chefin", { id: "d", typ: "zuweisung_status", prio: "kritisch", tage: 20 }); await glocke("ma", { id: "e", typ: "antrag_entschieden", tage: 20, an: "ma:1" });
+    expect(await eins("select public.zwilling_meldungen_ablegen(now()) r")).toBe(0);
+    await schalter({ [ABL]: "an" }); expect(await eins("select public.zwilling_stau_aufraeumen(now()) r")).toMatchObject({ abgelegt: 1, abgelaufen: 0 }); await schalter({ [ABL]: "aus" });
+    expect(await q("select quelle_id i, zurueckgezogen_am is not null z, daten ->> 'zurueck_grund' g from public.notifications order by quelle_id")).toEqual([
+      { i: "a", z: true, g: "info_abgelegt" }, ...["b", "c", "d", "e"].map((i) => ({ i, z: false, g: null }))]);
+  });
+  it("les dossiers des Abläufe supprimés : compter, fermer avec la raison, revenir à l'identique ; un dossier d'aujourd'hui et la paie restent", async () => {
+    const d = (m) => ({ id: `funktion_folge:${m}:a1`, kette: "funktion_folge", schritte: [], abgebrochen: null, kontext: { folge: { modell: { id: m }, schritte: [{ nr: 1 }] } } });
+    const auf = (m, n, status = "offen") => ({ id: `kette:funktion_folge:${m}:a1:folge_${n}`, status, titel: "Probe" });
+    const ketten = [d("arbeitsunfall"), d("d9_heute"), d("monatsabschluss_lohn")], koord = { todos: [auf("arbeitsunfall", 1, "erledigt"), auf("arbeitsunfall", 2), auf("d9_heute", 1), { id: "frei", status: "offen" }], rest: { a: 1 } };
+    const setzen = (k, v) => q("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value", [k, JSON.stringify(v)]);
+    await setzen("state:ketten", ketten); await setzen("state:koordination", koord);
+    const les = async (k) => JSON.parse((await q("select value from public.app_state where key = $1", [k]))[0].value), nur = async () => [await les("state:ketten"), await les("state:koordination")];
+    const vorher = await nur();
+    await schalter({ "hotfix:alt_weg_1217": "aus" }); expect(await code(q("select public.zwilling_alte_dossiers_schliessen(true)"))).toBe("55000"); await schalter({ "hotfix:alt_weg_1217": "an" });
+    expect(await eins("select public.zwilling_alte_dossiers_schliessen() r")).toEqual({ ausgefuehrt: false, dossiers: 1, aufgaben: 1, offen_vorher: 3 }); expect(await nur()).toEqual(vorher);
+    expect(await eins("select public.zwilling_alte_dossiers_schliessen(true) r")).toEqual({ ausgefuehrt: true, dossiers: 1, aufgaben: 1, offen_vorher: 3, offen_nachher: 2 });
+    const [k, t] = await nur();
+    expect(k[0].abgebrochen).toMatchObject({ grund: "Ablauf entfernt am 17.12.2026" }); expect(k.slice(1)).toEqual(vorher[0].slice(1));
+    expect(t.todos.map((x) => x.status)).toEqual(["erledigt", "storniert", "offen", "offen"]); expect(t.rest).toEqual({ a: 1 });
+    expect(await eins("select public.zwilling_alte_dossiers_schliessen(true) r")).toMatchObject({ ausgefuehrt: false, dossiers: 0 });
+    expect(await eins("select public.zwilling_alte_dossiers_zurueck() r")).toEqual({ dossiers: 1, aufgaben: 1 }); expect(await nur()).toEqual(vorher);
+    for (const f of ["zwilling_alte_dossiers_schliessen(true)", "zwilling_alte_dossiers_zurueck()", "zwilling_meldungen_ablegen(now())", "zwilling_auftrag_frist(now())"]) expect(await code(rufe("master", `public.${f}`)), f).toBe("42501");
   });
 });
 

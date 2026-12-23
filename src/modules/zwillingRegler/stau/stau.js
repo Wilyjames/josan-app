@@ -9,23 +9,23 @@ export const stauAn = (an = schalterAn) => { try { return an(STAU_SCHALTER) === 
 
 const MEIN = Object.freeze({ knopf: "In „Mein Zwilling“ entscheiden", ziel: linkAdresse("/mein_zwilling") });
 const LISTE = Object.freeze({ knopf: "Aufträge ansehen", ziel: linkAdresse("/mein_zwilling") });
-/** Chaque cause : ce qui ne va pas, ce qu'il faut faire, et le bouton. `selbst` : le serveur le range seul quand sa clé est allumée. */
+/** Chaque cause : ce qui ne va pas, la suite si personne n'agit, ce qu'il faut faire, et le bouton. `selbst` : le serveur le range seul quand sa clé est allumée. */
 export const URSACHEN = Object.freeze({
-  schritt_ohne_person: { eins: "Schritt in einem Ablauf hat keine zuständige Person", viele: "Schritte in Abläufen haben keine zuständige Person", tun: "Eine Person oder eine Vertretung bestimmen", ...MEIN, knopf: "Abläufe öffnen" },
-  schritt_ueberfaellig: { eins: "Schritt in einem Ablauf ist überfällig", viele: "Schritte in Abläufen sind überfällig", tun: "Erledigen oder weitergeben", ...MEIN, knopf: "Abläufe öffnen" },
-  schritt_wartet_ja: { eins: "Vorschlag zu einem Ablauf wartet auf ein Ja", viele: "Vorschläge zu Abläufen warten auf ein Ja", tun: "Ja oder Nein sagen", ...MEIN },
-  auftrag_wartet_ja: { eins: "Auftrag des Zwillings wartet auf ein Ja", viele: "Aufträge des Zwillings warten auf ein Ja", tun: "Ja oder Nein sagen", ...MEIN },
-  auftrag_vorschlag: { eins: "Vorschlag des Zwillings liegt seit über einer Woche", viele: "Vorschläge des Zwillings liegen seit über einer Woche", tun: "Übernehmen oder verwerfen", ...MEIN },
-  auftrag_doppelt: { eins: "Auftrag ist doppelt", viele: "Aufträge sind doppelt", tun: "Der ältere wird zurückgezogen", selbst: true, ...LISTE },
-  auftrag_fehler: { eins: "Auftrag konnte nicht ausgeführt werden", viele: "Aufträge konnten nicht ausgeführt werden", tun: "Noch einmal ausführen oder verwerfen", ...LISTE },
-  auftrag_liegt: { eins: "Auftrag ist freigegeben, aber noch nicht ausgeführt", viele: "Aufträge sind freigegeben, aber noch nicht ausgeführt", tun: "„Mein Zwilling“ öffnen, dann laufen sie", ...LISTE },
-  fakt_ohne_person: { eins: "Hinweis gehört zu einem Profil, das niemand benutzt", viele: "Hinweise gehören zu einem Profil, das niemand benutzt", tun: "Das Profil einer Person geben", knopf: "Zwilling-Steuerung öffnen", ziel: linkAdresse("/zwilling_regler") },
-  fakt_alt: { eins: "Hinweis wurde seit 7 Tagen nicht mehr gemeldet", viele: "Hinweise wurden seit 7 Tagen nicht mehr gemeldet", tun: "Sie werden geschlossen", selbst: true, ...LISTE, knopf: "„Mein Zwilling“ öffnen" },
-  ereignis_offen: { eins: "Gemeldetes Ereignis ist seit 14 Tagen offen", viele: "Gemeldete Ereignisse sind seit 14 Tagen offen", tun: "Unten schließen, was erledigt ist" },
-  glocke_konto_zu: { eins: "Meldung liegt bei einem deaktivierten Konto", viele: "Meldungen liegen bei einem deaktivierten Konto", tun: "Sie gehen an die heute zuständige Person", selbst: true, ...LISTE, knopf: "„Mein Zwilling“ öffnen" },
-  glocke_kritisch: { eins: "Kritische Meldung ist seit 3 Tagen nicht zur Kenntnis genommen", viele: "Kritische Meldungen sind seit 3 Tagen nicht zur Kenntnis genommen", tun: "In der Glocke „Zur Kenntnis genommen“ drücken" },
+  schritt_ohne_person: { folge: "Niemand wird daran erinnert, der Ablauf steht", eins: "Schritt in einem Ablauf hat keine zuständige Person", viele: "Schritte in Abläufen haben keine zuständige Person", tun: "Eine Person oder eine Vertretung bestimmen", ...MEIN, knopf: "Abläufe öffnen" },
+  schritt_ueberfaellig: { folge: "Die nächsten Schritte beginnen nicht", eins: "Schritt in einem Ablauf ist überfällig", viele: "Schritte in Abläufen sind überfällig", tun: "Erledigen oder weitergeben", ...MEIN, knopf: "Abläufe öffnen" },
+  schritt_wartet_ja: { folge: "Der Schritt bleibt offen und wird weiter angemahnt", eins: "Vorschlag zu einem Ablauf wartet auf ein Ja", viele: "Vorschläge zu Abläufen warten auf ein Ja", tun: "Ja oder Nein sagen", ...MEIN },
+  auftrag_wartet_ja: { folge: "Der Zwilling führt nichts davon aus", eins: "Auftrag des Zwillings wartet auf ein Ja", viele: "Aufträge des Zwillings warten auf ein Ja", tun: "Ja oder Nein sagen", ...MEIN },
+  auftrag_vorschlag: { folge: "Der Zwilling führt nichts davon aus", eins: "Vorschlag des Zwillings liegt seit über einer Woche", viele: "Vorschläge des Zwillings liegen seit über einer Woche", tun: "Übernehmen oder verwerfen", ...MEIN },
+  auftrag_doppelt: { folge: "Dieselbe Frage steht mehrmals in der Liste", eins: "Auftrag ist doppelt", viele: "Aufträge sind doppelt", tun: "Der ältere wird zurückgezogen", selbst: true, ...LISTE },
+  auftrag_fehler: { folge: "Was erledigt werden sollte, ist nicht erledigt", eins: "Auftrag konnte nicht ausgeführt werden", viele: "Aufträge konnten nicht ausgeführt werden", tun: "Noch einmal ausführen oder verwerfen", ...LISTE },
+  auftrag_liegt: { folge: "Freigegeben, aber noch nichts geschrieben", eins: "Auftrag ist freigegeben, aber noch nicht ausgeführt", viele: "Aufträge sind freigegeben, aber noch nicht ausgeführt", tun: "„Mein Zwilling“ öffnen, dann laufen sie", ...LISTE },
+  fakt_ohne_person: { folge: "Niemand sieht sie", eins: "Hinweis gehört zu einem Profil, das niemand benutzt", viele: "Hinweise gehören zu einem Profil, das niemand benutzt", tun: "Das Profil einer Person geben", knopf: "Zwilling-Steuerung öffnen", ziel: linkAdresse("/zwilling_regler") },
+  fakt_alt: { folge: "Sie zählen mit, obwohl sie vielleicht erledigt sind", eins: "Hinweis wurde seit 7 Tagen nicht mehr gemeldet", viele: "Hinweise wurden seit 7 Tagen nicht mehr gemeldet", tun: "Sie werden geschlossen", selbst: true, ...LISTE, knopf: "„Mein Zwilling“ öffnen" },
+  ereignis_offen: { folge: "Der Zwilling rechnet weiter damit", eins: "Gemeldetes Ereignis ist seit 14 Tagen offen", viele: "Gemeldete Ereignisse sind seit 14 Tagen offen", tun: "Unten schließen, was erledigt ist" },
+  glocke_konto_zu: { folge: "Dort liest sie niemand", eins: "Meldung liegt bei einem deaktivierten Konto", viele: "Meldungen liegen bei einem deaktivierten Konto", tun: "Sie gehen an die heute zuständige Person", selbst: true, ...LISTE, knopf: "„Mein Zwilling“ öffnen" },
+  glocke_kritisch: { folge: "Vielleicht weiß noch niemand davon", eins: "Kritische Meldung ist seit 3 Tagen nicht zur Kenntnis genommen", viele: "Kritische Meldungen sind seit 3 Tagen nicht zur Kenntnis genommen", tun: "In der Glocke „Zur Kenntnis genommen“ drücken" },
 });
-const OHNE = Object.freeze({ eins: "Punkt geht nicht weiter", viele: "Punkte gehen nicht weiter", tun: "" });
+const OHNE = Object.freeze({ eins: "Punkt geht nicht weiter", viele: "Punkte gehen nicht weiter", tun: "", folge: "" });
 
 /** « 23.12.2026 » (Berlin) ou null si illisible. */
 export function tagBerlin(iso) {
@@ -37,7 +37,7 @@ export function stauZeilen(d) {
   if (!d || typeof d !== "object" || !Array.isArray(d.ursachen)) return null;
   return d.ursachen.filter((u) => u && Number(u.anzahl) > 0).map((u) => {
     const w = URSACHEN[u.id] || OHNE, n = Number(u.anzahl);
-    return { id: u.id, anzahl: n, was: n === 1 ? w.eins : w.viele, tun: w.selbst && d.raeumt_selbst === false ? "Das Aufräumen ist ausgeschaltet" : w.tun, knopf: w.knopf || null, ziel: w.ziel || null,
+    return { id: u.id, anzahl: n, was: n === 1 ? w.eins : w.viele, tun: w.selbst && d.raeumt_selbst === false ? "Das Aufräumen ist ausgeschaltet" : w.tun, folge: w.folge, knopf: w.knopf || null, ziel: w.ziel || null,
       seit: tagBerlin(u.aelteste), profil: u.profil || null, wer: Array.isArray(u.wer) ? u.wer.filter(Boolean) : [] };
   });
 }

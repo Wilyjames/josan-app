@@ -9,6 +9,7 @@
 - **Serveur, chaque heure à la minute 38** (job `zwilling-stau-waechter`) :
   - un ordre remplacé par un plus récent pour la même chose est retiré ;
   - un ordre dont le fait n'est plus vu depuis 5 jours est retiré (14 jours si ce geste n'a plus aucun fait), seulement si l'app a tourné dans les 48 dernières heures ;
+  - un ordre sans réponse depuis 14 jours est « abgelaufen » (migration 20261223143000) ; il ne revient qu'après 7 jours, si son fait existe encore ;
   - un fait du Kompass qu'aucun navigateur ne redit depuis 7 jours est fermé ;
   - une cloche de bureau restée chez un compte désactivé est retirée ; si aucun compte actif ne l'a eue, une copie part d'abord à la personne qui porte ce profil aujourd'hui (30 jours au plus, jamais une simple info).
 - La raison est gardée à chaque fois. Un ordre retiré dont le fait revient est rouvert. Un « Nein » d'une personne ne l'est jamais.

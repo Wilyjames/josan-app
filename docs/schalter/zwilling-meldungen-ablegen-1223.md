@@ -1,0 +1,14 @@
+# zwilling:meldungen_ablegen_1223 — Alte reine Informationen verlassen die Glocke (23.12.2026)
+
+**Clé** : `read_from["zwilling:meldungen_ablegen_1223"] = "an"` — **livrée AUS** (absente). **Empfehlung: an**, après la pose de la migration 20261223143000 (et de 20261223142000, qui porte la tâche de l'heure).
+
+**Pourquoi** : 7 763 messages ouverts du bureau ont plus de 14 jours ; la plupart ne demandent rien. Décision relayée par COORD2 le 23.12.2026.
+
+## Ce que fait la clé AN
+- Chaque heure, une cloche du bureau de plus de 14 jours qui ne fait qu'informer est retirée : réponses au Wochenplan, Tankfreigabe, protocole de véhicule, attribution d'un logement, Antrag tranché, statistique. 5 000 par passage.
+- Retirée, jamais effacée ; la raison est gardée (`daten.zurueck_grund = "info_abgelegt"`).
+- Jamais : une cloche kritisch, la paie, un Mitarbeiter, une sorte qui demande un geste (Absage, Nachweis reçu, Bewertung).
+
+**Rückweg** : « aus » ou absente → plus rien n'est retiré ; ce qui l'a été reste retiré. Inverse dans `supabase/rollback/`.
+
+**Banc** : `src/__tests__/c2-blockaden-1223/`.

@@ -9,7 +9,7 @@ import { stauAn, stauZeilen, tagBerlin, STAU_PORTEN } from "./stau.js";
 const ZEIGE = 5;
 function Ursache({ z }) {
   const wer = z.profil ? `${tt(profilName(z.profil))}${z.wer.length ? ` (${z.wer.join(", ")})` : ""}` : "";
-  const meta = [tt(z.tun), wer ? `${tt("Zuständig")}: ${wer}` : "", z.seit ? `${tt("Ältester Punkt vom")} ${z.seit}` : ""].filter(Boolean).join(" · ");
+  const meta = [z.folge ? tt(z.folge) : "", z.tun ? `${tt("Was tun")}: ${tt(z.tun)}` : "", wer ? `${tt("Dran")}: ${wer}` : "", z.seit ? `${tt("Ältester Punkt vom")} ${z.seit}` : ""].filter(Boolean).join(" · ");
   return <ZpZeile rang={z.anzahl} titel={tt(z.was)} meta={meta} data-ursache={z.id} rechts={z.ziel ? <a className="zp-aktion" data-art="sek" href={z.ziel}>{tt(z.knopf)}</a> : null} />;
 }
 

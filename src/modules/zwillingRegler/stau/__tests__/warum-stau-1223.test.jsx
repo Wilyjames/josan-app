@@ -25,7 +25,7 @@ describe("stauZeilen", () => {
   });
   it("chaque cause du serveur a ses mots, et chaque mot a sa cause", () => {
     const sql = fs.readFileSync("supabase/migrations/20261223142000_zwilling_stau_waechter_1223.sql", "utf8");
-    for (const id of Object.keys(URSACHEN)) expect(sql, id).toContain(`'${id}'`);
+    for (const id of Object.keys(URSACHEN)) { expect(sql, id).toContain(`'${id}'`); expect(URSACHEN[id].folge && URSACHEN[id].tun, id).toBeTruthy(); }
     const imServer = [...sql.matchAll(/'((?:schritt|auftrag|fakt|ereignis|glocke)_[a-z_]+)'/g)].map((m) => m[1]).filter((x) => /_(ohne_person|ueberfaellig|wartet_ja|vorschlag|doppelt|fehler|liegt|alt|offen|konto_zu|kritisch)$/.test(x));
     expect([...new Set(imServer)].sort()).toEqual(Object.keys(URSACHEN).sort());
   });
