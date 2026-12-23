@@ -121,7 +121,7 @@ describe("doppelrolle · profilEinstieg — où entre un compte Disposition", ()
 describe("doppelrolle · App.jsx est câblé sur la règle, pas sur une copie", () => {
   const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
   it("① le routeur Disposition attend les fiches et passe par `profilEinstieg`", () => {
-    expect(APP).toContain("if(!data)return;\n      const ein=profilEinstieg({droleList,akte:eigeneFiche,gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});");
+    expect(APP).toContain("if(!data)return;\n      const ein=profilEinstieg({droleList:droleListEigen,akte:eigeneFiche,gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});");
     expect(APP).toContain('if(ein.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:ein.name,maId:(eigeneFiche&&eigeneFiche.id)||null});setScreen("ma");');
   });
   it("② la validation du choix dispo (chooseDrole) n'a pas bougé d'un octet", () => {

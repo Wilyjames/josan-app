@@ -1,0 +1,18 @@
+# zwilling:lohn_kette_1223 — le mois de paie comme Ablauf du nouveau Zwilling (compte 4, Z4, 23.12.2026)
+
+**Clé** : `read_from["zwilling:lohn_kette_1223"] = "an"` — livrée AUS (absente). Lue par `src/modules/zwillingNeu/ablaeufe/lohnSchalter.js`, nulle part ailleurs. Demande `zwilling:nach_planspiel_1223` (l'écran « Abläufe »).
+**Profil** : qui a l'écran « Lohn (automatisch) » dans son menu, sauf Einsatzleitung et QM (ils n'y ont que le suivi du Büro). Aucun droit élargi : montants par personne seulement pour qui les lit déjà (`siehtLohnJePerson`).
+**Retour / Rückweg** : clé absente ou ≠ "an" → rien n'est chargé ni montré. SQL : `update public.app_config set value = value - 'zwilling:lohn_kette_1223' where key = 'read_from';`
+
+## Ce qu'elle montre
+Une ligne « Lohn-Monat MM.JJJJ » dans « Abläufe » ; sa feuille montre dix étapes : Nachweise und Stunden, Urlaub und Krankheit, Abzüge, Vorschuss, Arbeitszeitkonto, Prüfung, Freigabe je Person, Monatsabschluss, Export für DATEV, Abrechnung an die Mitarbeiter.
+Chaque étape dit son état, ce qui manque, ce qu'elle attend, qui est dran, qui est concerné, et le bouton ouvre l'endroit de l'écran Lohn. Rien ne s'écrit d'ici.
+
+## Règles
+- Même recette et mêmes contrôles que l'écran Lohn-Monat (`lohnMonatRezept.js`, `abschlussPruefung`, `lohnAnomalien`) : aucun second calcul.
+- Une source tombée : « nicht gelesen », jamais 0 ni « Fertig ».
+- Le mois montré : le mois d'avant tant qu'il n'est pas clos, sinon le mois en cours. Après le 15 (jour du salaire), une étape encore ouverte « hängt ».
+- Rien de la paie n'est gardé sur l'appareil.
+
+Bancs : `src/modules/lohn/kette1223/__tests__/`, `src/modules/zwillingNeu/ablaeufe/__tests__/`.
+**Empfehlung: an** — après la réception.

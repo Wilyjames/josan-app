@@ -15,7 +15,7 @@ import { PROFIL_FICHE } from "./fiche.js";
 import { ABEND_AB, berlinStunde } from "./tagWorte.js"; export { ABEND_AB, berlinStunde };
 import { RECHNER, plusTage, schichtenNach } from "./rechner.js";
 import { SMART_KATALOG } from "../../../lib/smart/katalog.js";
-import { regelnAktiv, regelkreisLesen, regelVon } from "../../../lib/entscheidungen.js";
+import { regelnAktiv, regelkreisLesen, regelVon, reiterFuer } from "../../../lib/entscheidungen.js";
 import { signalGewicht } from "../../../lib/hotfixChiffresC1217.js";
 import { berlinTag, anzeigeTag } from "../../../lib/dates.js";
 import { abendBericht } from "../../../lib/assistent/abend.js";
@@ -67,11 +67,12 @@ export function zeileRechnen(z, k, f, erlaubt, aktiv = regelnAktiv()) {
   let r;
   try { r = z.regeln ? ausRegeln(z, k, aktiv) : RECHNER[z.rechner](k, f); } catch { r = null; }   // une source abîmée se dit « nicht gelesen »
   if (r === undefined) return null;
-  const basis = { id: z.id, wort: z.wort, ziel: z.sicht ? { view: z.sicht } : null, stand: !!z.stand, ...(z.regeln ? { regeln: z.regeln } : {}) };
+  const reiter = z.sicht === "ln" && z.regeln && reiterFuer(z.regeln[0]) ? { unteransicht: reiterFuer(z.regeln[0]) } : {};   // « LN fehlt » öffnet « Fehlend » (A2, 23.12)
+  const basis = { id: z.id, wort: z.wort, ziel: z.sicht ? { view: z.sicht, ...reiter } : null, stand: !!z.stand, ...(z.regeln ? { regeln: z.regeln } : {}) };
   if (r === null) return { ...basis, art: "nicht", zahl: null, punkte: [], ton: "info" };
   const offen = r.zahl > 0;
   return { ...basis, art: offen ? "offen" : "gut", zahl: r.zahl, punkte: r.punkte, ton: offen ? r.ton : "ok", ...(r.mindestens ? { mindestens: true } : {}), ...(r.fremd ? { fremd: r.fremd } : {}),
-    ...(r.aktion ? { ziel: { view: r.aktion.view, anker: r.aktion.anker || null } } : {}),
+    ...(r.aktion ? { ziel: { view: r.aktion.view, anker: r.aktion.anker || null, ...(r.aktion.view === "ln" ? reiter : {}) } } : {}),
     ...(!offen && z.gut && !r.fremd ? { satz: z.gut } : {}) };
 }
 

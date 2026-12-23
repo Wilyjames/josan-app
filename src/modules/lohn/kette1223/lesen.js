@@ -1,0 +1,93 @@
+// ZWILLING-LOHN 1223 (Z4) — CE QUE LA CHAÎNE DU MOIS LIT : les mêmes magasins, la mêmes fonctions du mois (monatSchritte1223.js) et les mêmes contrôles que l'écran
+//  Lohn-Monat. LECTURE SEULE. Droits d'aujourd'hui : sans l'écran Lohn dans son menu, rien n'est demandé au serveur (`darf: false`) ; les montants par
+//  personne seulement pour qui les lit déjà (siehtLohnJePerson). Une source tombée rend null ici, et « nicht gelesen » dans kette.js — jamais 0.
+import { sGet } from "../../../lib/storage.js";
+import { leseFehlerFuer } from "../../../lib/leseFehler.js";
+import { siehtLohnJePerson } from "../../../lib/roles.js";
+import { berlinTag } from "../../../lib/dates.js";
+import { schalterAn } from "../../../lib/schalterKarte.js";
+import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
+import { monatDran, vorigerMonat } from "./kette.js";
+
+export { darfLohnKette };
+
+/** Une valeur, ou null si une de ses clés n'a pas pu être lue. */
+const sicher = (keys, wert) => (leseFehlerFuer(keys) ? null : wert);
+const atem = () => new Promise((r) => setTimeout(r, 0));   // entre deux calculs : l'écran reste vivant
+const PLAN = ["plan:index", "plan:week:*"];
+const RECHNEN = ["app:stammdaten", "state:lohnsaetze", "state:lohnkonfig", "state:ist", "state:antraege", "state:conf", "state:conf2", "state:anwesen", "state:durchfuehrung", "state:zeitbefunde", "state:azkeinstellungen", "state:nachweis", "state:azkkorrektur", "state:monatsabschluss", "state:lohnsonderfall", "state:verwaltung", ...PLAN];
+
+/** Les semaines et les Stammdaten avec les Sätze — ou celles que l'app tient déjà (`welt`). */
+async function planUndStamm(welt) {
+  const [{ normSd }, sd, saetze] = await Promise.all([import("../../../lib/lohn.js"), welt && welt.stammdaten ? welt.stammdaten : sGet("app:stammdaten", null), sGet("state:lohnsaetze", null)]);
+  let weeks = welt && Array.isArray(welt.weeks) ? welt.weeks : null;
+  if (!weeks) { const { planungRepository, wochenLesen } = await import("../../../data/repositories/planung.js"); const tags = (await planungRepository.listWeeks()) || []; weeks = []; for (let i = 0; i < tags.length; i += 60) weeks.push(...((await wochenLesen(tags.slice(i, i + 60))) || []).filter(Boolean)); }
+  return { weeks, sd: normSd({ ...(sd || {}), ...(saetze || {}) }) };
+}
+
+/**
+ * LIRE LE MOIS.
+ * @param o { monat (absent : le mois dont il s'agit), profil, heute, welt: { weeks, stammdaten } si l'app les tient déjà }
+ * @returns { darf: false } | { darf: true, jePerson, monat, sd, res, zeilen, anomalien, blocker, pruefung, offen, klaerungen, antraege, vorschussBeantragt,
+ *   vorschuesseOffen, kraftstoffOffen, fuhrparkOffen, azk, freigaben, abschluss, abweichung, exporte, abrechnungen, konditionen, vormonatBrutto }
+ */
+export async function lohnKetteLesen({ monat = null, profil = null, heute = berlinTag(new Date()), welt = null, jetztMs = Date.now() } = {}) {
+  if (!darfLohnKette(profil)) return { darf: false };
+  const [L, rezept, quelle, istGilt, woche, dates, pruef, abLogik, offenM, klaer, LN, planbar] = await Promise.all([import("../logic.js"), import("../lohnMonatRezept.js"), import("../lohnMonatQuelle.js"), import("../istGilt.js"), import("../../../lib/woche.js"), import("../../../lib/dates.js"),
+    import("../pruefassistent.js"), import("../../abschluss/logic.js"), import("../../abschluss/offen.js"), import("../klaerung.js"), import("../../ln/repository.js"), import("../../verwaltung/logic.js")]);
+  const [{ verwaltungRepository }, { sonstigeAntraegeRepository }, { sonderfallRepository }, { kraftstoffRepository }, { fuhrparkAbzugRepository }, { lohnExportRepository }, { lohnRepository, gearbeiteteFunktionen }, azkM, schritte, { monatPlatz }, { inSchritten }, { befundKarte }, { schluesselKarteNormalisieren }] = await Promise.all([import("../../verwaltung/repository.js"), import("../../antraege/repository.js"), import("../sonderfall.js"),
+    import("../../kraftstoff/repository.js"), import("../fuhrparkAbzug.js"), import("../../dateien/lohnexport.js"), import("../repository.js"), import("../azkAuszahlungMonat.js"), import("../monatSchritte1223.js"), import("../lohnGeteilt1223.js"), import("../../../lib/inSchritten1223.js"), import("../../zeitbefund/leser.js"), import("../../../lib/format.js")]);
+  const oder = (p) => Promise.resolve().then(p).catch((e) => { console.warn("[lohn-kette]", String((e && e.message) || e).slice(0, 160)); return null; });
+  const M = rezept.LOHN_MONAT_LAGER;
+  const [{ weeks, sd }, konfigRoh, ist, antraege, conf, conf2, anwesen, durchfuehrung, zeitbefunde, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle, verwaltung, sonstigeU, kraftstoffAlle, fuhrpark, exporte, freigaben, klaerRoh, lnState, abrechnungen, konditionen] = await Promise.all([
+    planUndStamm(welt), sGet("state:lohnkonfig", {}), sGet(M.ist, {}), sGet(M.antraege, []), sGet("state:conf", {}), sGet(M.conf2, {}), sGet(M.anwesen, {}), sGet(M.durchfuehrung, {}), sGet(M.zeitbefunde, null), sGet(M.azkEinstellungen, []), sGet(M.merk, {}), sGet(M.azkKorrekturen, []), sGet(M.abschluesse, {}),
+    oder(() => sonderfallRepository.alle()), oder(() => verwaltungRepository.uebersicht()), oder(() => sonstigeAntraegeRepository.uebersicht()), oder(() => kraftstoffRepository.lohnabzuege(null)), oder(() => fuhrparkAbzugRepository.uebersicht()), oder(() => lohnExportRepository.liste()), oder(() => lohnRepository.freigaben()),
+    oder(() => sGet(klaer.LOHN_KLAERUNG_KEY, [])), sGet(LN.LN_KEY, {}), sGet("state:lohn", []), oder(() => lohnRepository.konditionen())]);
+  const abschluss = sicher("state:monatsabschluss", abschluesse || {}), m = monat || monatDran(abschluss, heute);
+  const antr = sicher("state:antraege", antraege || []), sonst = sonstigeU && !leseFehlerFuer("state:sonstige_antraege") ? sonstigeU.antraege || [] : null;
+  const kraft = kraftstoffAlle && !leseFehlerFuer("state:fuelreq") ? kraftstoffAlle.filter((l) => l && l.monat === m) : null;
+  const fuhr = fuhrpark && !leseFehlerFuer(["state:fuhrpark", "state:lohnabzug_fuhrpark"]) ? fuhrpark : null;
+  const D = { darf: true, jePerson: !!siehtLohnJePerson(profil), monat: m, sd, abschluss, antraege: antr, freigaben: freigaben && !leseFehlerFuer("state:lohnfreigabe") ? freigaben : null,
+    exporte: exporte && !leseFehlerFuer("state:lohnexporte") ? exporte : null, abrechnungen: sicher("state:lohn", abrechnungen || []), konditionen: konditionen || null,
+    klaerungen: klaerRoh && !leseFehlerFuer(klaer.LOHN_KLAERUNG_KEY) ? klaer.offeneFaelleImMonat(klaer.nummeriert(klaerRoh), m) : null,
+    vorschussBeantragt: sonst && sonst.filter((a) => a && a.typ === "vorschuss" && !a.deletedAt && a.status === "beantragt"), vorschuesseOffen: sonst && sonst.filter((a) => a && a.typ === "vorschuss" && a.status === "genehmigt"),
+    kraftstoffOffen: kraft && kraft.filter((l) => l.status === "vorgeschlagen"), fuhrparkOffen: fuhr && (fuhr.offen || []).filter((x) => !x.monat || x.monat <= m),
+    sperren: null, res: null, zeilen: null, anomalien: null, blocker: null, pruefung: null, offen: null, azk: null, abweichung: null, vormonatBrutto: null };
+  if (leseFehlerFuer(RECHNEN) || !verwaltung) return D;   // une source du calcul manque : aucun montant à moitié
+  await atem();
+  const konfig = quelle.lohnMonatKonfig(konfigRoh || {}, heute, jetztMs), map = L.statusMapAlle({ weeks }, conf || {}, conf2 || {});
+  const statusMap = konfig.nurBestaetigt ? istGilt.statusMapMitAbrechnung(istGilt.statusMapMitIst(map, ist || {}), zeitbefunde || {}, { weeks }) : null;
+  const roheE = [];
+  for (let i = 0; i < weeks.length; i += 4) { roheE.push(...quelle.lohnEinsaetzeAus({ weeks: weeks.slice(i, i + 4), stammdaten: sd }).map((e) => ({ ...e, wi: (e.wi || 0) + i }))); await atem(); }
+  const einsaetze = quelle.lohnZaehltMarkiert(roheE, konfig, statusMap);
+  await atem();
+  // les fonctions du mois de l'écran, une étape à la fois (monatSchritte1223.js) : le mois, et celui d'avant pour la comparaison
+  const befund = befundKarte({ anwesen: anwesen ?? null, ist: ist || {}, antraege: antraege || [], conf: conf2 || {}, zusatz: zeitbefunde ?? null, durchfuehrung: durchfuehrung == null ? null : schluesselKarteNormalisieren(durchfuehrung) });
+  const kategorienJeMaFuer = quelle.kategorienJeMaBauer({ antraege: antraege || [], verwaltung, sd, einsaetze, ist: ist || {}, befund });
+  const azkAuszahlungFuer = azkM.azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist: ist || {}, befund, azkEinstellungen: azkEinstellungen || [], merk: merk || {}, azkKorrekturen: azkKorrekturen || [] });
+  const q = { abschluesse: abschluesse || {}, antraege: antraege || [], verwaltung, einsaetze, sd, konfig, ist: ist || {}, statusMap, kategorienJeMaFuer, befund, sonderfaelle: sonderfaelle || undefined, azkAuszahlungFuer }, vor = vorigerMonat(m);
+  const inRuhe = (gen) => inSchritten(gen, { ms: 12 });
+  await inRuhe(schritte.monatSchritte({ monate: D.jePerson ? [m, vor] : [m], ...q }));
+  const ausgleichFuer = schritte.monatAusgleich(q), rechne = (monat) => monatPlatz([monat, einsaetze, sd, konfig, q.ist, statusMap, kategorienJeMaFuer, befund, q.sonderfaelle, azkAuszahlungFuer, ausgleichFuer],
+    () => L.berechneLohnMonat(quelle.lohnMonatArgumente({ einsaetze, sd, konfig, ist: q.ist, monat, statusMap, kategorienJeMaFuer, befund, sonderfaelle: q.sonderfaelle, azkAuszahlungFuer, ausgleichFuer })));
+  const roh = rechne(m);
+  D.res = sonst && kraft && fuhr ? L.mitAbzuegen(roh, L.abzuegeJeMitarbeiter({ antraege: sonst, kraftstoff: kraft, monat: m, fuhrpark: (fuhr.entscheidungen || []).filter((d) => d && d.status === "bestaetigt"), sd })) : null;
+  D.sperren = new Set((sd.mitarbeiter || []).filter((x) => x && (roh.rows || []).some((r) => r.maId === x.id)).filter((x) => !planbar.maPlanbarFuerEinsaetze((verwaltung.maDokumente || []).filter((d) => d && d.mitarbeiterId === x.id && !d.deletedAt), verwaltung.dokumentTypen, gearbeiteteFunktionen(roh, x.id, x.name), sd, new Date(jetztMs), { maId: x.id }).planbar).map((x) => x.id));   // la même règle que lohnSperren (LohnBereich.jsx)
+  if (D.vorschuesseOffen && D.kraftstoffOffen) {
+    D.zeilen = pruef.lohnZeilenAus({ res: roh, vorschuesse: D.vorschuesseOffen, kraftstoff: D.kraftstoffOffen, statusMap, sd });
+    D.anomalien = pruef.lohnAnomalien(D.zeilen, null, heute); D.blocker = pruef.lohnBlocker(roh, D.anomalien);
+  }
+  D.offen = offenM.offenImMonat({ einsaetze, monat: m, statusMap: statusMap || map, ist: ist || {}, befund: befund, jetztMs });
+  if (D.blocker && D.klaerungen && !leseFehlerFuer(LN.LN_KEY)) {
+    const nachweisTage = weeks.flatMap((w) => woche.blockDays(w).filter((x) => String(x.status || "").trim() !== "Storniert").map((x) => ({ key: `${w.tag}|${x.block}|${x.tag}`, date: dates.dayDate(w.monday, x.tag) })).filter((x) => x.date));
+    const { lnVorbereitetNurAufWunsch } = await import("../../../lib/lnPapier.js");
+    D.pruefung = abLogik.abschlussPruefung({ einsaetze, statusMap, monat: m, offeneIstZeiten: (D.offen.istOffen || []).length, lnState: lnState || {}, lohnBlocker: D.blocker.gesamt, offeneKlaerungen: D.klaerungen.length, nachweisTage, nurBestaetigt: !!konfig.nurBestaetigt,
+      wochen: lnVorbereitetNurAufWunsch() ? weeks : null, offeneKonstate: L.konstatOffenImMonat({ einsaetze, konfig, ist, befund: befund, monat: m, statusMap }), konstatPflicht: schalterAn(abLogik.KONSTAT_PFLICHT_SCHALTER) === true });
+  }
+  await atem();
+  D.azk = await inRuhe(azkM.azkEntscheidImLauf({ monat: m, sd, einsaetze, kategorienJeMaFuer, ist: q.ist, befund, azkEinstellungen: azkEinstellungen || [], azkKorrekturen: azkKorrekturen || [], merk: merk || {} }));
+  const satz = abschluss && abschluss[m];
+  if (satz && satz.schnappschuss && D.res) D.abweichung = abLogik.abweichungZumSchnappschuss(satz.schnappschuss, D.res);
+  if (D.jePerson) { const v = rechne(vor); D.vormonatBrutto = v && v.summe ? v.summe.brutto ?? null : null; }
+  return D;
+}
