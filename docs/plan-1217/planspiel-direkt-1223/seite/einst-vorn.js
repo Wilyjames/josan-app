@@ -19,7 +19,7 @@ const EINVORN = (() => {
     [...box.querySelectorAll(':scope > h3')].forEach(x => x.remove()); box.insertBefore(anker, w[0]);
     const setze = (z, ids) => { const m = new Map(); ids.forEach(i => { const n = zweck(l[i][0]); if (!m.has(n)) m.set(n, []); m.get(n).push(i); }); m.forEach((x, n) => { const g = document.createElement('section'); g.className = 'ezw'; g.innerHTML = `<h3><small>Das soll gelten</small>${n}</h3>`; x.forEach(i => g.append(w[i])); z.append(g); }); };
     setze(anker, nah); if (fern.length) { const r = document.createElement('div'); r.className = 'ezrest'; r.hidden = !offen; setze(r, fern); anker.after(r); r.insertAdjacentHTML('beforebegin', `<button class="dkmehr" data-do="ezMehr" aria-expanded="${offen}">${offen ? 'Weniger' : `Mehr: ${zahl(fern.length, 'weitere Stelle', 'weitere Stellen')}`}${ico('next')}</button>`); }
-    const p = t.content.querySelector('h2 + p'); if (p) p.innerHTML = p.innerHTML.replace(/ Hier stehen die \d+ wichtigsten, mit ihrer gerechneten Wirkung\./, ` Zuerst das Ziel, darunter ${nah.length === 1 ? 'die Stelle, an der' : `die ${nah.length === 2 ? 'zwei' : 'drei'} Stellen, an denen`} du es am ehesten erreichst.`);
+    const p = t.content.querySelector('h2 + p'); if (p) p.innerHTML = p.innerHTML.replace(/ Hier stehen die \d+ wichtigsten, mit ihrer gerechneten Wirkung\./, ` Zuerst das Ziel, darunter ${nah.length === 1 ? 'die Stelle, an der' : `die ${nah.length === 2 ? 'zwei' : 'drei'} Stellen, an denen`} du es am ehesten erreichst.`) + (RE.ei && RE.ei.o ? ' <b role="status">Die Wirkung wird gerade gerechnet.</b> Danach kann sich die Reihenfolge ändern.' : '');
     return t.innerHTML;
   }
   { const alt = pEinst; pEinst = () => { const h = alt(); try { return vorn(h); } catch (x) { return h; } }; }
