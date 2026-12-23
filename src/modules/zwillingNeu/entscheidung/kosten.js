@@ -18,7 +18,7 @@ export function rechnerNeu(welt, regel) {
   const strecke = (p, b) => { const k = `${p}|${klein(b)}`; return eigen.has(k) ? { km: eigen.get(k) } : gemessen.has(k) ? { km: gemessen.get(k) } : je.has(klein(b)) ? { km: mitte(je.get(klein(b))), geschaetzt: true } : { km: null }; };
   const tarifFehlt = !T.regel ? "Regel der Fahrtkosten" : satz ? (T.kmSatz == null ? "Betrag je Kilometer" : "") : T.preis == null ? "Kraftstoffpreis" : T.verbrauch == null ? "Verbrauch" : T.toleranz == null ? "Zuschlag für Umwege" : "";
   const betrag = (km) => (tarifFehlt ? null : satz ? r2(km * T.kmSatz) : r2(km * (1 + T.toleranz / 100) * T.verbrauch / 100 * T.preis));
-  return (schichten) => {
+  const rechne = (schichten) => {
     const G = new Map(), wagen = new Set();
     for (const s of L(schichten)) { for (const p of L(s.personen)) { const k = `${p.id || p.name}|${klein(s.baustelle)}`; if (!G.has(k)) G.set(k, { p: p.id, b: s.baustelle, n: 0 }); G.get(k).n += 1; } if (s.fahrzeug) wagen.add(s.fahrzeug.id || s.fahrzeug.name); }
     let eur = 0, km = 0, fahrten = 0, naechte = 0, ohneKm = 0, ohnePreis = 0, ohneBett = 0, geschaetzt = 0;
@@ -33,4 +33,11 @@ export function rechnerNeu(welt, regel) {
     if (!fahrten && !wagen.size) return { eur: 0, unvoll: false, zahl: "keine Fahrt, kein Bett", dazu: "" };
     return { eur, unvoll: !!fehlt.length, zahl: fehlt.length ? (eur ? `mindestens ${euro(eur)}` : "nicht gelesen") : euro(eur), dazu: [teile.join(", "), fehlt.length ? `es fehlt: ${fehlt.join(", ")}` : "", "ohne Lohn"].filter(Boolean).join(" · ") };
   };
+  /** Le trajet aller, d'après les MÊMES distances que les Mehrkosten : « 35 km, etwa 42 Min. » ; plusieurs personnes : avec leur nom. distances lues mais absentes : dit, jamais 0 km ; "" = personne à amener. */
+  rechne.fahrt = (schichten) => {
+    const G = new Map(); for (const s of L(schichten)) for (const p of L(s.personen)) G.set(`${p.id || p.name}|${klein(s.baustelle)}`, { name: p.name, ...strecke(p.id, s.baustelle) });
+    const l = [...G.values()]; if (!l.length) return ""; if (!l.some((g) => g.km != null)) return "Entfernung nicht bekannt";
+    return l.map((g) => { const t = g.km == null ? "Entfernung nicht bekannt" : `${(Math.round(g.km * 10) / 10).toLocaleString("de-DE")} km, etwa ${regel.fahrMinuten(g.km)} Min.${g.geschaetzt ? " (geschätzt nach den Kollegen)" : ""}`; return l.length > 1 ? `${g.name}: ${t}` : t; }).sort().join("; ");
+  };
+  return rechne;
 }
