@@ -53,3 +53,4 @@ Clé du lot : `josan:zwilling_eins_1223` (AUS = hier). Base lue : `c8df5beecde`.
 | Diagnose connaît la page du Leitwerk | `diagnose/sammler.js`, `praefix-seite-1223.test.js` |
 | L'Einsatzleitung règle depuis le Leitwerk (a73f82831e2) | `regler/lesen.js`, `form/rest.js`, `einsatz-uebernehmen-live.mjs` |
 | Les 36 réglages lus (e41cb997c77) | `heute-lesen.sql`, `heute-lesen-pglite.test.js` |
+| « Nächste Woche » dans la simulation (patch de `seite/`) | `S2-HANDELN-naechste-woche-seite.diff`, `test-54`, `test-54b` |
