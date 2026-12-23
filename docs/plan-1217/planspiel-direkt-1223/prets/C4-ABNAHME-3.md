@@ -2,7 +2,7 @@ EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ 3
 
 # h95, la première mise en ligne : ce qui empêche un métier de travailler (23.12.2026, 03:30)
 
-Page de COORD2 (02:50) et corrections jusqu'à 03:14, montée seule, hors de l'app, avec l'exemplaire anonyme puis avec les vrais Bauer. 24 maisons de métier, chaque pièce, une chose par couleur, 1440×900 et 390×844, **avec et sans vrai plein écran** : 0 erreur de page, aucune maison injoignable, aucun onglet couvert. Le plein écran s'ouvre, tient tout le parcours et se ferme.
+Parcours joué sur la page de COORD2 (02:50, corrections jusqu'à 03:14) ; V1, V2, M3 et D1 rejoués ensuite sur la page de 03:19 (bus af29996d03e), même résultat. Page montée seule, hors de l'app, avec l'exemplaire anonyme puis avec les vrais Bauer. 24 maisons de métier, chaque pièce, une chose par couleur, 1440×900 et 390×844, **avec et sans vrai plein écran** : 0 erreur de page, aucun onglet couvert. Avec l'exemplaire, toutes les maisons s'atteignent. **Avec les vrais Bauer, 27 relevés « verdeckt von toast »** (26 en plein écran, 1 sans) : « Ganze Stadt » couvert par le message, et trois maisons sans enseigne propre que la loupe, couverte aussi, n'ouvrait pas. Le message part après environ 6,5 s. Je l'attribue au défilement forcé de mon outil, **mais je ne l'ai pas prouvé au doigt** : à revoir une fois V1 et V2 corrigés. Le plein écran s'ouvre, tient tout le parcours et se ferme.
 
 | N° | Ce qui bloque ou gêne | Remède essayé | Pour |
 |---|---|---|---|
