@@ -4,6 +4,7 @@
 export const SCHWER_MS = 250
 let schwer = 0   // la durée des trois, au dernier calcul
 const pause = () => new Promise((ok) => setTimeout(ok, 0))   // l'écran respire entre deux calculs
+import { kernMerk } from '../kern/merk.js'
 export const teil = {
   name: 'eingang', braucht: ['AS'], liefert: ['EIN', 'SK', 'OZ', 'KATALOG', 'VORSCHLAG', 'HEUTEROT', 'ZIELE'],
   tabellen: ['uhr'],   // l'heure (ce qui est encore à venir) ; un changement du plan passe par AS
@@ -15,9 +16,9 @@ export const teil = {
     const EIN = EI.eingangAusApp({ stand, katalog: KATALOG, jetzt: K.jetzt })
     // première vague, et c'était long la dernière fois : la réponse d'avant reste, et `spaeter` le dit ; le passage entier la refait
     if (spaeter && schwer > SCHWER_MS && alt && ['VORSCHLAG', 'HEUTEROT', 'ZIELE'].every((w) => alt[w])) { for (const w of ['VORSCHLAG', 'HEUTEROT', 'ZIELE']) spaeter.add(w); return { EIN, SK, OZ, KATALOG, VORSCHLAG: alt.VORSCHLAG, HEUTEROT: alt.HEUTEROT, ZIELE: alt.ZIELE } }
-    let ms = 0; const mass = (f) => { const t = performance.now(), r = f(EIN); ms += performance.now() - t; return r }
+    const merk = await kernMerk(K); let ms = 0; const mass = (f) => { const t = performance.now(), r = f(EIN, { merk }); ms += performance.now() - t; return r }
     const VORSCHLAG = mass(OZ.vorschlagen); await pause()
-    const HEUTEROT = mass((e) => OZ.heuteLesen(e)); await pause()
+    const HEUTEROT = mass(OZ.heuteLesen); await pause()
     const ZIELE = mass(OZ.zieleVon); schwer = ms
     return { EIN, SK, OZ, KATALOG, VORSCHLAG, HEUTEROT, ZIELE }
   },

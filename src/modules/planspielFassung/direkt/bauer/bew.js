@@ -5,6 +5,7 @@
 //   . personnes et Baustellen sont des indices de D1 ; dans les textes du moteur, leur nom devient {MA:i} ou {BS:i} (la page le remet à l'écran).
 // Lecture seule. Le motif d'une absence n'est jamais lu ni montré.
 import { magasin } from '../schluessel.js'
+import { kernMerk } from '../kern/merk.js'
 import { montagVon } from '../kontext.js'
 import { abwesenheitInKraft } from '../../../abwesenheit/regeln.js'
 
@@ -276,7 +277,7 @@ export const teil = {
   schluessel: SCHLUESSEL,   // tout le reste vient d'AS, D1, IQ et KOSTENWELT
   kopieSelbst: ['state:fahrgemeinschaften', 'state:fahrgemeinschaft'],   // lies() le dit déjà : « nicht gelesen » dans les Lücken du trajet
   async rechne(K) {
-    const [{ rechnen }, { weltLesen, scheinVon, fahrerSetzen }, { berlinTeile, berlinMinuten }, { kandidatPruefen, entfernungLesen, ENTSCHEIDUNG_PARAMETER_STANDARD: standard }, { sGet, sGetStand }, { fakten }, { aktionenNachspielen }, { gesamtPruefen }, { FAHRT_REGEL: fahrtRegel, fahrMinuten, vorlaufMinuten }, { schichtenLesen, nettoMinuten, plaetzeVon }, { optionAnwenden }, { bettenPruefen }] = await Promise.all([import('../../../planspiel1215/host/plan1222/simkern/index.js'), import('../../../planspiel1215/host/plan1222/simkern/lesen.js'), import('../../../v2/kern/zeit.js'), import('../../../unterkunft/entscheidung.js'), import('../../../../lib/storage.js'),
+    const [{ rechnen }, { weltGemerkt, scheinVon, fahrerSetzen }, { berlinTeile, berlinMinuten }, { kandidatPruefen, entfernungLesen, ENTSCHEIDUNG_PARAMETER_STANDARD: standard }, { sGet, sGetStand }, { fakten }, { aktionenNachspielen }, { gesamtPruefen }, { FAHRT_REGEL: fahrtRegel, fahrMinuten, vorlaufMinuten }, { schichtenLesen, nettoMinuten, plaetzeVon }, { optionAnwenden }, { bettenPruefen }] = await Promise.all([import('../../../planspiel1215/host/plan1222/simkern/index.js'), import('../../../planspiel1215/host/plan1222/simkern/lesen.js'), import('../../../v2/kern/zeit.js'), import('../../../unterkunft/entscheidung.js'), import('../../../../lib/storage.js'),
       import('../../../planspiel1215/host/plan1222/simkern/ereignisse.js'), import('../../../planspiel1215/host/plan1222/simkern/nachspielen.js'), import('../../../v2/szenario/gesamt.js'), import('../../../fahrgemeinschaft/fahrzeit.js'),
       import('../../../planspiel1215/host/plan1222/simkern/lage.js'), import('../../../planspiel1215/host/plan1222/optimum/weltStoerung.js'), import('../../../v2/ressourcen/betten.js')])
     const stand = K.AS.appStand(); if (!stand || !Array.isArray(stand.weeks)) throw new Error('Der Wochenplan ist nicht gelesen.')
@@ -287,7 +288,7 @@ export const teil = {
     const D = { stand, D1: K.D1, KENN: K.KENN, mitarbeiter: K.IQ.mitarbeiter, regel, jetzt: K.jetzt, fahrt }, von = [stand, K.D1, K.KENN, K.IQ, K.heute, JSON.stringify([regel, fahrt])]
     if (letzte && letzte.jetzt <= K.jetzt && K.jetzt <= letzte.bis && letzte.von.every((x, i) => x === von[i])) return { Z_bew: letzte.wert }
     await new Promise((r) => setTimeout(r, 0))   // le calcul du moteur est d'un seul bloc : l'écran respire avant
-    const wert = bezugRechnen({ rechnen, weltLesen, berlinTeile, kandidatPruefen, entfernungLesen, bettenPruefen, standard, fakten, aktionenNachspielen, gesamtPruefen, berlinMinuten, fahrMinuten, vorlaufMinuten, fahrtRegel, schichtenLesen, nettoMinuten, plaetzeVon, scheinVon, fahrerSetzen, optionAnwenden }, D)
+    const merk = await kernMerk(K), wert = bezugRechnen({ rechnen: (e, x, o) => rechnen(e, x, { ...o, merk }), weltLesen: (s, m) => weltGemerkt(s, m, merk), berlinTeile, kandidatPruefen, entfernungLesen, bettenPruefen, standard, fakten, aktionenNachspielen, gesamtPruefen, berlinMinuten, fahrMinuten, vorlaufMinuten, fahrtRegel, schichtenLesen, nettoMinuten, plaetzeVon, scheinVon, fahrerSetzen, optionAnwenden }, D)
     letzte = { von, wert, jetzt: K.jetzt, bis: wert.quelle ? wert.quelle.jetzt * 60000 : Infinity }
     return { Z_bew: wert }
   },

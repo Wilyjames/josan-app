@@ -74,8 +74,10 @@ export const teil = {
     // les positions que le Leitstand sait rejouer ; une semaine rendue pour une autre est refusée, jamais montrée
     const lage = (montag, i) => (i === 0 ? 'woche' : i > 0 ? 'naechste' : i === -1 ? 'vorwoche' : 'woche:' + montag)
     // le Leitstand ne connaît que la prochaine semaine : la suivante est la « prochaine » d'un jour plus tard (un plan à venir ne dépend pas du jour)
-    const stand = (montag, i) => { EF._uhrSetzen(() => jetzt)
-      try { const s = B.standBauen({ daten: Q.leitstand, faelle: f.faelle, faelleAm: f.am, regelStand: f.regelStand, bestaetigungen: true, wirdGelesen: [], heute: i > 1 ? plus(K.heute, 7 * (i - 1)) : K.heute, jetzt, zeitraum: lage(montag, i), conf2: K.CONF2, wa: K.WA }); return s && s.fenster && s.fenster.montag === montag ? s : null } finally { EF._uhrSetzen(null) } }
+    // les mesures qui ne dépendent pas de la semaine montrée sont faites une fois par jour de calcul (stand.js, `gemerkt`), et oubliées avec ce passage
+    const merk = new Map(), gemerktAm = (tag) => (name, fn) => { const k = tag + '|' + name; if (!merk.has(k)) merk.set(k, fn()); return merk.get(k) }
+    const stand = (montag, i) => { const heute = i > 1 ? plus(K.heute, 7 * (i - 1)) : K.heute; EF._uhrSetzen(() => jetzt)
+      try { const s = B.standBauen({ daten: Q.leitstand, faelle: f.faelle, faelleAm: f.am, regelStand: f.regelStand, bestaetigungen: true, wirdGelesen: [], heute, gemerkt: gemerktAm(heute), jetzt, zeitraum: lage(montag, i), conf2: K.CONF2, wa: K.WA }); return s && s.fenster && s.fenster.montag === montag ? s : null } finally { EF._uhrSetzen(null) } }
     // lu, et il n'y a pas de feuille : un vrai 0, jamais « nicht gelesen »
     const ohneBlatt = !!Q.leitstand && !da.has(S.fenster.montag) && !gefallen.has(S.fenster.montag) && !S.schichten.length, KEIN_BLATT = `Für ${kwText(S.fenster.montag)} ist noch kein Wochenplan angelegt.`
     const wochen = [], vorher = welle && alt && alt.STUNDEOUT && Array.isArray(alt.STUNDEOUT.wochen) ? alt.STUNDEOUT.wochen : null

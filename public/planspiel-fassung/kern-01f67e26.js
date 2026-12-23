@@ -67,6 +67,9 @@ var RECHNER = (() => {
   /* ---------- Klein machen: Personen als MA-Index, Fahrzeuge und Schichten als OBJ-Index, Baustellen als BS-Index ---------- */
   const lageS = (l, spaet = 0) => ({ gef: l.minutenGefordert, ged: l.minutenGedeckt - spaet, off: l.minutenOffen + spaet, zub: l.minutenZuBestaetigen, n: l.schichten, no: l.schichtenOffen });
   const ketteS = k => L(k).map(g => ({ nr: g.nr, key: g.key, label: g.label, profil: g.profil, min: g.minuten, text: g.text }));
+  /* Was ein Weg an jedem Bahnhof bringt, gemessen an „Ohne Handeln“. Die Kette des Kerns misst am Plan vor dem Ereignis: Macht ein Weg eine Absage ganz wett, steht dort überall 0,
+     und seine Folgen bis zum Nachweis und zur Rechnung fehlten. */
+  const wirkS = (k, ohne) => { const o = new Map(L(ohne).map(g => [g.nr, g.minuten])); return ketteS(k).map(g => ({ ...g, min: g.min - (o.get(g.nr) || 0) })); };
   const bedS = b => L(b).map(q => ({ key: q.key, label: q.label, profil: q.profil, v: q.vorher, d: q.danach, neuRot: q.neuRot, min: q.minuten, faelle: q.faelle, saetze: q.saetze }));
   /* Das Material je Schicht dieses Weges. Der Kern nennt nur den schlechtesten Stand der ganzen Woche: Ist der in Ordnung (oder nicht gelesen), gilt er für jede Schicht.
      Sonst liest der Kern die Woche mit diesem Weg noch einmal, Schicht für Schicht: Ein Teil, das auf einer anderen Baustelle fehlt, hält diesen Weg nicht auf. ohne = für diese Schicht ist keines eingetragen. */
@@ -80,7 +83,7 @@ var RECHNER = (() => {
       bes: x.besetzung.filter(q => q.neu).map(q => ({ p: mi(q.personId), fn: KERN.funktionName(q.funktion), sicher: !!q.sicher, gr: L(q.gruende).map(g => g.text), fahrt: q.fahrt ? { art: q.fahrt.art, min: q.fahrt.minuten == null ? null : q.fahrt.minuten, text: q.fahrt.text || '' } : null, uk: q.unterkunft ? { art: q.unterkunft.art, text: q.unterkunft.text || '' } : null })),
       fz: x.fahrzeug ? { f: fi(x.fahrzeug.fahrzeugId), fahrer: mi(x.fahrzeug.fahrerId), art: x.fahrzeug.art, sicher: !!x.fahrzeug.sicher, text: x.fahrzeug.text || '' } : null }));
     const p = [...new Set(wahl.flatMap(x => x.bes.map(q => q.p)))].filter(i => i >= 0), f = [...new Set(wahl.filter(x => x.fz && x.fz.art !== 'bleibt' && x.fz.f >= 0).map(x => x.fz.f))];
-    return { rang: o.rang, titel: o.titel, satz: o.satz, ger: o.minutenGerettet, sic: o.minutenSicher, off: o.minutenOffen + spaet, lage: lageS(o.lage, spaet), kette: ketteS(o.kette), bed: bedS(o.bedingungen),
+    return { rang: o.rang, titel: o.titel, satz: o.satz, ger: o.minutenGerettet, sic: o.minutenSicher, off: o.minutenOffen + spaet, lage: lageS(o.lage, spaet), kette: ketteS(o.kette), wirk: wirkS(o.kette, r && r.kette), bed: bedS(o.bedingungen),
       schritte: o.schritte.map(s => ({ id: s.schichtId, o: oi(s.schichtId), text: s.text, p: s.personId ? mi(s.personId) : -1, f: s.fahrzeugId ? fi(s.fahrzeugId) : -1, zb: L(s.zuBestaetigen) })),
       eff: L(o.effekte).map(e => ({ art: e.art, text: e.text, min: e.minuten == null ? null : e.minuten, profil: e.profil || '', o: L(e.schichtIds).map(oi) })), hand: L(o.handarbeit).map(h => ({ text: h.text, profil: h.profil || '' })), akt: L(o.aktionen).length,
       warum: L(o.warum), wahl, p, f, fp: wahl.map(x => x.id + '=' + x.bes.map(q => q.p).sort((a, b) => a - b).join('+') + '/' + (x.fz && x.fz.art !== 'bleibt' ? x.fz.f : '')).sort().join(';') };

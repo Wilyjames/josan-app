@@ -98,7 +98,7 @@ export function standBauen({ daten = null, faelle = null, faelleAm = null, heute
   if (!bestaetigungen) return leererStand({ gelesenAm: daten.stand || null, quelle: "Bestätigungen", wirdGelesen });
   const fl = Array.isArray(faelle) ? faelle : null;
   const zr = zeitraum || zeitraumHotfix("woche", heute), jetztBis = einFensterAn();   // fix:ein_fenster_1222 : jusqu'à maintenant (Schichten finies) ; AUS : jours clos
-  const w = wocheQuelle(daten, fl || [], heute, zr);
+  const w = wocheQuelle(daten, fl || [], heute, zr, { gemerkt });
   if (!w) return leererStand({ gelesenAm: daten.stand || null, wirdGelesen });
   const r = w.modell, k = r.kette, fenster = r.fenster, zeit = daten.stand || null;
   const gemessen = r.gemessen, basis = w.basis;
