@@ -41,7 +41,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   const dranSenden = (d) => { if (!d) return; dran = { ...d, h: [] }; post('dran', { dran: d }) }   // une passation se montre une fois ; après un rechargement, seulement chez qui c'est
   A = antrieb({
     // le serveur ne répond plus alors que le réseau est là : l'ancienne lecture garde son heure, et la page dit « Verbindung unterbrochen » (puls), pas « Direkt »
-    gibAusfall: (x) => { if (!lebt) return; if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: x.nichtGelesen }); if (x.weg) serverWeg = true; puls() },
+    gibAusfall: (x) => { if (!lebt || weg()) return; if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: x.nichtGelesen }); if (x.weg) serverWeg = true; puls() },
     gib: (p) => {
       if (!lebt || weg()) return; serverWeg = !!p.weg   // le « puls » qui suit chaque passage (arbeitet) le dit
       if (p.gelesen == null || startFehlt(p.werte).length) { console.warn(`[planspiel-fassung] die Stadt braucht noch: ${startFehlt(p.werte).join(', ')} · ${(p.nichtGelesen || []).map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(' · ')}`); if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: p.nichtGelesen }); return }

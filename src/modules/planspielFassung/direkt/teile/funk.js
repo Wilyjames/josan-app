@@ -7,10 +7,12 @@ const nameOder = (n) => { const s = String(n || '').trim(); return s && !s.inclu
 
 export const teil = {
   name: 'funk', braucht: [], liefert: ['FUNK', 'PROFILKONTEN'],
-  tabellen: ['profiles', 'zwilling_profil_traeger', 'zwilling_vertretung', 'zwilling_katalog', 'tagesbericht_fenster', 'tagesbericht_zuordnung', 'tagesbericht_funktionen'],
+  // `state:antraege` : le serveur la lit (une absence au bureau change la Vertretung), l'app non : aucune copie de l'appareil n'est en jeu
+  tabellen: ['app_state#state:antraege', 'profiles', 'zwilling_profil_traeger', 'zwilling_vertretung', 'zwilling_katalog', 'tagesbericht_fenster', 'tagesbericht_zuordnung', 'tagesbericht_funktionen'],
+  kopieSelbst: ['state:antraege'],
   async rechne(K) {
     const { funktionenLesen } = await import('../../../planspiel1215/host/plan1222/profile/quellen1222.js')
-    const [FUNK, T, KAT, P] = await Promise.all([funktionenLesen({ profil: K.profil, heute: K.heute }), rpc(K, 'zwilling_traeger_lesen').catch(() => null), K.einmal('zwilling_katalog_lesen', () => rpc(K, 'zwilling_katalog_lesen')),
+    const [FUNK, T, KAT, P] = await Promise.all([funktionenLesen({ profil: K.profil, heute: K.heute }), rpc(K, 'zwilling_traeger_lesen').then((r) => r, () => null), K.einmal('zwilling_katalog_lesen', () => rpc(K, 'zwilling_katalog_lesen')),
       K.alle('profiles', 'id,name,drole,droles,aktiv', (q) => q.order('id')).catch(() => null)])
     if (!T && !P) throw new Error('Konten: nicht gelesen')
     const konten = new Map()
