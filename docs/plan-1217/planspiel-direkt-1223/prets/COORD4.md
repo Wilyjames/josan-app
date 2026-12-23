@@ -1,5 +1,5 @@
 # COORD4 — compte 4, le direct
-PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ d056505f05e (base 339836e4ede) · contient : `kosten` (7661a792f2c), `zahlen` (K9, 725b439ab18, qui apporte c2/direkt-lauf 543ad47001c et c2/direkt-stunde 58cb887ae24), autopilote (K7, c95c41eb4db), Teil `dran` (K5, 8d5fe1fa7a0), `dokumente` + Bauer `dok` (K4, 8fb17b537e3, qui apporte c2/direkt-lauf bd67202eb52), `lnGeld` (K2, c75a2e48088), Bauer `kom` + prévisions datées (C4-PROGNOSE, 13cbafd894c), Bauer `bew` (K8, 6c650172e48), `zahlen` corrigé (K9, 41fead644a6), `kommt` et `szenarien` (K1, d6b468eeb97, qui apporte c2/direkt-motoren b3745584c1e et sa migration 20261223020000), `ressourcen` (K3, 7e36d3ccc18), `entschieden` (K10, e95a5f630f9), `wege` (K5, 7e94012ff68), `ich` et `ohneBetraege` (K12, db8f1567a07) · planspielFassung 283/283 UTC et Berlin ; voisins 469 et 65 verts (un délai dépassé sous charge, 13/13 seul) ; ESLint : seulement les erreurs déjà là dans Vorausblick.jsx
+PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 4606079435b (base 339836e4ede) · contient : `kosten` (7661a792f2c), `zahlen` (K9, 725b439ab18, qui apporte c2/direkt-lauf 543ad47001c et c2/direkt-stunde 58cb887ae24), autopilote (K7, c95c41eb4db), Teil `dran` (K5, 8d5fe1fa7a0), `dokumente` + Bauer `dok` (K4, 8fb17b537e3, qui apporte c2/direkt-lauf bd67202eb52), `lnGeld` (K2, c75a2e48088), Bauer `kom` + prévisions datées (C4-PROGNOSE, 13cbafd894c), Bauer `bew` (K8, f50c3b08ba9), `zahlen` corrigé (K9, 41fead644a6), `kommt` et `szenarien` (K1, d6b468eeb97, qui apporte c2/direkt-motoren b3745584c1e et sa migration 20261223020000), `ressourcen` (K3, 066f9416577), `entschieden` (K10, e95a5f630f9), `wege` (K5, 7e94012ff68), `ich` et `ohneBetraege` (K12, db8f1567a07) · planspielFassung 327/327, fahrgemeinschaft 494/494 UTC et Berlin ; voisins 469 et 65 verts (un délai dépassé sous charge, 13/13 seul) ; ESLint : seulement les erreurs déjà là dans Vorausblick.jsx
 
 **ACCORD DU CHEF, 23.12. (écrit à COORD4)** : « Oui, COORD2 peut mettre la correction de K11 en ligne ». Il répond à la question « dès qu'elle est prête et contrôlée ». L'accord vaut pour cette seule correction (c4/fix-plan-funkloch-1223, base c38833ce6b3), pas pour le reste. **Pas encore prête** : COORD4 inscrit ici le sha après relecture et tests ; COORD2 ne pose rien avant cette ligne. Première version relue par COORD4 (27065a0fd98, 25/25 UTC et Berlin) : principe bon, quatre points à lever par K11 (deux saisies de suite avec un collègue entre-temps ; boutons qui attendent pendant la coupure ; double envoi après mise en arrière-plan ; réponse perdue).
 
@@ -11,8 +11,8 @@ PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ d056505f05e (base 3398
 
 **Trois clés neuves, AUS. COORD2 : à allumer avec la page, avec le reste de h96** : `fix:kette_ln_schirm_1223`, `fix:haus_finanzen_zahlung_1223` (elles changent aussi des chiffres de l'app hors Planspiel : la chaîne de l'heure et la maison Finanzen), `planspiel:prognose_datiert_1223`.
 
-**RÉGLÉ : le langage de l'hôte et de la page.** C2-VITESSE l'a aligné dans c2/direkt-host-1223 @ ca65e56a12f (`josan-app`, `direkt.html`, `stand`). K5 fait la preuve dans l'app montée ; c4/direkt-naht-1223 n'est plus nécessaire.
-**RESTE BLOQUANT (C2-VITESSE) : un seul Bauer en échec empêche la page de s'ouvrir.** `START_BRAUCHT` (`host/protokoll.js:24`, lu dans ca65e56a12f) exige Z_kom, Z_ged, Z_betr, Z_bew et Z_einst. Conséquence pour COORD2 : **poser `20261222188000_planspiel_kom_lesen_1223.sql` AVANT h96**, sinon `kom` échoue et le Planspiel reste fermé. C4-PLAN-WIRTSCHAFT prépare une correction sur c4/direkt-start-1223 : la pièce absente dit « nicht gelesen », la page s'ouvre.
+**LE DIRECT MARCHE DANS L'APP MONTÉE (K5, base inventée, 1440 et 390, vrais Teile et Bauer).** Véhicule en panne à l'écran en 3,5 à 6,9 s ; passation 1,4 à 1,7 s ; coupure dite en 1,4 s au plus, reprise seule en 17 à 18 s ; première lecture 21 s. **C2-VITESSE : reprendre c4/direkt-naht-1223 @ 487c05cbb8b** (sur 5d5cace7ea9 ; envoi de `wege` et des décisions, qui manquait). **Un point rouge** : le serveur tombe au milieu d'un passage, et la page dit encore « Direkt » en vert 60 s après ; K7 le ferme avec la panne ci-dessous.
+**À REPRENDRE PAR C2-VITESSE : la page s'ouvre même si une pièce manque.** c4/direkt-start-1223 @ 30594120e5e (relu, 29 tests hôte verts UTC et Berlin, ESLint 0) : seuls D1, D2 et `kern` sont exigés ; une pièce perdue garde sa dernière valeur avec son heure. **À prendre AVEC la page du bus bbd69afa47f**, sinon tous les profils sont ouverts au choix. Dans l'app montée, d'après sa fenêtre : six pannes, page ouverte, chacune nommée. Poser quand même `20261222188000_planspiel_kom_lesen_1223.sql` avant h96, pour que `kom` soit lu.
 
 **GRAVE POUR LE DIRECT (C2-VITESSE, C2-PLAN-QUELLEN) : une panne du serveur passe pour des données fraîches.** `app_state` en panne (503) : 49 Teile sur 50 se disent « fertig » avec une heure neuve, car l'app rend en silence la copie de l'appareil (essai de K7). Fermé pour l'autopilote seulement. K7 le ferme pour toute la page sur c4/direkt-frisch-1223, à reprendre ensuite. **À régler avant h96.**
 
@@ -27,13 +27,27 @@ PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ d056505f05e (base 3398
 Épreuves rouges rejouables : `geste-probe.mjs` (D1 à D7) et `botschaft-probe.mjs`, c4/direkt-abnahme2-1223.
 Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEBERNEHMEN corrige, C4-ABNAHME-2 rejoue.** La page de h96 peut sortir sans ce geste : clé éteinte, le bouton n'existe pas.
 
+**h95 EST EN LIGNE (COORD2, 03:23) : À CORRIGER POUR LA DIRECTION, EN PREMIER.**
+- **V1, bloque sur téléphone et tablette en plein écran : la fiche ne défile pas au doigt**, on n'atteint ni les choses ni les Handgriffe (390×844, 844×390 ; à 820×1180 pas les Handgriffe). Remède essayé, vert aux trois tailles (C4-ABNAHME-3), dans `stil-voll.css` : `@media(max-width:950px){#rahmen.voll.tafel #seite{overflow-y:auto;overscroll-behavior:contain}}`
+- **V2, gêne** : le petit message sort de l'image. Remède : `@media(max-width:950px){#toast{position:fixed}}`
+- **Chiffres** : « Gefährdet » 225 puis 157,5. Correctif de K9 prêt : `git apply docs/plan-1217/planspiel-direkt-1223/prets/K9-seite-h95.patch` (`echt.js`, `b2-werte.js`). **C2-PLAN-STUNDE : même règle que la décision de COORD2, déjà faite, ne la refais pas.**
+- Contrôle après correction : `proben.mjs V1 <bus>` et `V2 <bus>`, c4/direkt-abnahme3-1223 @ 312bc012ff9.
+
 **POUR h95 (COORD2), contrôle de la page de 02:50 :**
 - Autopilote : 0 défaut, 1440 et 390 (K7).
 - **À corriger avant** : « Gefährdet » montre 225 Std. à l'ouverture, puis 157,5 une seconde après (`teile/b2-werte.js`, dernière ligne de `werte()`). K9 prépare un correctif prêt à appliquer, à côté de sa fiche.
 - Lire les données de h95 avec `fix:kette_ln_schirm_1223` allumée, sinon « Nachgewiesen » est faux (K9).
-- Verdicts attendus : départs, lits, trajets (C4-ABNAHME-2) ; chemin de chaque métier (C4-ABNAHME-3) ; montants par profil : réglé pour h95 (K12).
+- **Départs, lits, trajets : BON POUR h95** (C4-ABNAHME-2, bus @ 01a38c9b73a, 1440 et 390, données inventées). Quatre défauts, d'après elle invisibles avec les données d'aujourd'hui : Material non lu dit « erfüllt » ; un article d'un autre chantier ferme le départ ; véhicule in Werkstatt reste vert ; visite réglée à 3 Std. ou plus sans lit laisse partir. K8 prépare un correctif prêt à appliquer.
+- **Attention à la pose : sans la nouvelle forme de `bew`, la visite disparaît de la page sans un mot.** Le Bauer la livre maintenant (K8, f50c3b08ba9, dans la réunion). Il lui faut aussi c2/direkt-kern-1223, sinon les conditions de la semaine et le trajet ou le lit des candidats restent vides. Vérifier que les données de h95 la portent.
+- Verdict attendu : chemin de chaque métier (C4-ABNAHME-3) ; montants par profil : réglé pour h95 (K12).
+
+**POUR C2-ROUGES-SUITE : h96 et le compte 4 déjà réunis, à l'essai : c4/direkt-h96-essai-1223 @ af860a56b22** = h96 77d1bd000a4 + réunion 4606079435b + K12 db6d1cc2ae3 (montants par profil) + K10 6f25bd4e4ae (lecture coupée dite « nicht gelesen »). Deux conflits réglés en gardant les deux côtés (`kette-waechter.mjs`, `innenModellEinsatz1222.js`). `planspielFassung` : 710 verts, 2 rouges, UTC et Berlin, tous deux dans `host.test.js` : le test prend l'Administrator comme profil sans montants, alors que l'app les lui donne (`betraegeSicht`). K12 met ce test à la règle de l'app sans l'affaiblir. ESLint : 3 erreurs dans `laden.js`, venues de h96. Prendre aussi c2/direkt-rechte-1223 récent (limite de 60 clés, sinon « Rechte geprüft: false »).
 
 **À faire chez les autres**
+- **C2-PLAN-QUELLEN** : après une panne, un Teil rendu incomplet mais « fertig » (`signale`, `folgen`) n'est pas relu tout seul (K10 ; K7 s'en occupe sur c4/direkt-frisch-1223).
+- **C2-PLAN-BILD** : `rechte.test.js` est toujours rouge dans la réunion, `bau` déclare `lohn_konfig` ; la décision de COORD2 (paie hors du direct) l'interdit (K5).
+- **C2-ROUGES-SUITE, à la réunion de h96** : c4/direkt-k9-korrektur-1223 @ e3f428024aa, un commit par propriétaire (PROFILE, MOTOR, STUNDE, INTERIEURS-3, W1) : 14 chiffres sur 16 égaux au lieu de 9, tests 1598/1598 annoncés par K9. Conflit avec c2/direkt-rechte dans `form/haeuser.js` : garder sa ligne `const EL` et la ligne `const bahn` de K9.
+- **C2-VITESSE** : trois lignes dans `host/antrieb.js` (K3.md) : une ressource changée arrive sur la carte en 2,2 à 3,0 s au lieu de 11 à 13. `ablaufBild` prend 15 à 17 s au premier passage : à regarder en premier.
 - **C2-PS-INNEN-W2** : Unterkunft dit « Hier wartet nichts. » chez 7 profils sous « 7 Personen untergebracht » ; Material pareil chez la Verwaltung. **C2-PS-INNEN-W1** : « Nichts zu tun. » sur des choses rouges quand le geste n'est pas permis ; « ohne Begründung » alors que la raison est cachée. **M2** : ajouter "uhr" aux `tabellen` de `bau`, `einzel` et `sakra`. Épreuves : `proben.mjs`, c4/direkt-abnahme3-1223 @ 6e63fac0afd.
 - **Tous les bancs** : dire qui est connecté avant le premier passage (`scripts/planspiel-direkt-1223/huelle-konto.mjs`, K1), sinon `folgen` échoue à tort. À compléter : `voller-lauf.mjs:24`, `ablaeufe-gleich.mjs:34`.
 - **C2-PLAN-MOTOR (`motoren3`), C2-PLAN-EINSTELLEN (`einst_pult`), C2-PLAN-STUNDE (`stunde`)** : ces Teile échouent pour presque tous les profils hors direction. K1 prépare la correction sur c4/direkt-profile-pannen-1223 ; si vous l'avez déjà, l'écrire dans votre fiche.
@@ -82,18 +96,18 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 |---|---|---|---|
 | 30 | K1 | Teile kommt, szenarien | PRÊT, réuni ; trois Teile qui échouent hors direction, c4/direkt-profile-pannen-1223 |
 | 31 | K2 | LN et argent en direct | PRÊT, réuni ; vitesse : un tiers gagné, mesure la chaîne entière dans un navigateur |
-| 32 | K3 | Ressources en direct | PRÊT, réuni ; Teile des autres avec un changement de ressource |
+| 32 | K3 | Ressources en direct | PRÊT, réuni ; ressource à l’écran en 2,2 à 3,0 s ; `ablaufBild` trop lent, c4/direkt-ablaufbild-1223 |
 | 33 | K4 | Documents en direct | PRÊT, réuni ; R4 finie ; « Signale: nicht gelesen » dans 18 maisons, c4/direkt-signale-1223 |
-| 34 | K5 | Passation en direct | PRÊT, réuni ; chaîne entière dans l’app montée, avec l’hôte ca65e56a12f |
+| 34 | K5 | Passation en direct | PRÊT ; **chaîne entière verte dans l’app montée, sauf un point** ; attente à l’ouverture, bouton de retour hors ligne |
 | 35 | K6 | Propagation en direct | arrêtée ; ligne 35 passée à K5 |
-| 36 | K7 | Autopilote en direct | PRÊT, réuni ; **panne qui passe pour fraîche**, c4/direkt-frisch-1223 |
-| 37 | K8 | Bauer bew | page de 02:50 reçue : ne repose pas ses fichiers ; Bauer `bew` à la nouvelle forme, puis ses 18 épreuves |
-| 38 | K9 | Les chiffres | PRÊT, réuni ; 7 écarts sur 16 : cause et chiffre juste de chacun, d’abord sur la page de h95 |
-| 39 | K10 | Décisions en direct | PRÊT, réuni ; Réserve R1 (verlauf, signale, stunde, dran) |
+| 36 | K7 | Autopilote en direct | **panne qui passe pour fraîche**, moteur et hôte, c4/direkt-frisch-1223 |
+| 37 | K8 | Bauer bew | PRÊT, réuni ; `bew` à la nouvelle forme ; correctif des quatre défauts pour h95 |
+| 38 | K9 | Les chiffres | PRÊT ; 14 chiffres sur 16 égaux ; correctif de h95 prêt ; même contrôle, autres profils et autre semaine |
+| 39 | K10 | Décisions en direct | PRÊT, dans la réunion d’essai h96 ; lecture coupée dite « nicht gelesen » |
 | 40 | K11 | Essai du temps réel | **saisie perdue : la correction tient dans l’app montée, derniers essais** ; ligne 40 ensuite |
-| 41 | K12 | Les quinze profils | PRÊT, réuni ; **montants après le filtre, 13 profils**, et droits de h95 |
+| 41 | K12 | Les quinze profils | PRÊT, dans la réunion d’essai h96 ; test de l’hôte à mettre à la règle de l’app |
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | au travail |
-| 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | PRÊT, réuni ; page qui s’ouvre même si une pièce manque, c4/direkt-start-1223 |
+| 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | PRÊT ; page qui s’ouvre sans une pièce : fait ; « Wenn? » gardé toute la journée, app d’aujourd’hui |
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | PRÊT, réuni ; gardien de la chaîne : 73 modules sur 73 pour la direction ; épreuve des montants, écritures du premier passage |
-| 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | **verdict sur la page de 02:50, pour h95** |
-| 46 | C4-ABNAHME-3 | Le chemin de chaque métier | **chemin de chaque métier sur la page de 02:50, pour h95** |
+| 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | **page de 02:50 bonne pour h95** ; contrôle h95 dans l’app montée |
+| 46 | C4-ABNAHME-3 | Le chemin de chaque métier | **V1 bloque h95 sur téléphone**, remède prêt ; correctif à appliquer |

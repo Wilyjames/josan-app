@@ -1,10 +1,14 @@
 /* ---------- Wer sitzt davor? ----------
-   ZUSATZ.profil.ich = { k: 'el', darf: ['el'] } kommt aus der App: das angemeldete Profil und die Profile, die es ansehen darf
-   (die Geschäftsführung: alle ; der Administrator: alle außer ihr ; jedes andere Profil: nur sich selbst).
+   ZUSATZ.profil.ich = { k: 'el', darf: ['el'], geld: false, tank: false } kommt aus der App (direkt/ich.js): das angemeldete Profil, die Profile,
+   die es ansehen darf (Geschäftsführung und Administrator: alle ; jedes andere: nur sich selbst), ob es Beträge sieht (Recht sonder.gewinn_sehen)
+   und ob es die Beträge der Tankanfragen sieht (wer in der App den Bildschirm Kraftstoff hat).
    Fehlt „ich“, bleibt die Fassung wie im Entwurf: Alle Profile sind wählbar. Die App muss „ich“ also legen, bevor sie die Seite einem
    anderen Profil als der Leitung öffnet. Das hier ist die Ansicht: Was ein Profil nicht lesen darf, gehört schon nicht in seine Daten.
    Eine Sperre an EINER Stelle: Suche, Vorschau, Gedächtnis und Tour setzten S.profil sonst selbst still auf die Geschäftsführung
    und zeigten damit Beträge und fremde Einstellungen. */
+const WERICH = () => (ZUSATZ.profil && ZUSATZ.profil.ich && ZUSATZ.profil.ich.k === S.profil ? ZUSATZ.profil.ich : null);
+function GELDSICHT() { const i = WERICH(); return i && typeof i.geld === 'boolean' ? i.geld : S.profil === 'gf' || S.profil === 'ad'; }
+function TANKSICHT() { const i = WERICH(); return i && typeof i.tank === 'boolean' ? i.tank : ['tl', 'lo', 'kr', 'qm'].includes(S.profil); }
 const WER = (() => {
   const ich = (ZUSATZ.profil && ZUSATZ.profil.ich) || null; if (!ich || !PN[ich.k]) return { da: false, darf: () => true, ich: null };
   const frei = new Set([ich.k, ...(ich.darf || [])]), darf = p => frei.has(p); let jetzt = ich.k, begonnen = false, frisch = true;

@@ -1,11 +1,11 @@
 /* ---------- Zeichnen ---------- */
-/* Beträge sieht nur die Geschäftsführung */
+/* Wer Beträge sieht, sagt die App: GELDSICHT() und TANKSICHT() in wer.js */
 /* vor dem Zeigen: kein doppelter Punkt nach „Std.“ ; und außerhalb der Geschäftsführung kein Betrag */
 /* Zahl und Einheit bleiben auf einer Zeile (12,5 Std. · 1.011,25 € · 55,8 km · 14:03 Uhr): nur im Text, nie in einem Tag. Der Text selbst bleibt Zeichen für Zeichen gleich. */
 const EINH = /(\d{1,2}:\d{2}|\d[\d.]*(?:,\d+)?|•••) (€|Std\.|km|Min\.|%|Uhr)(?![\p{L}\p{N}])/gu;
 /* Eine Zeichnung (svg) bleibt unberührt. In einem Knopf mit mehreren Teilen wäre „80 €“ sonst ein eigenes Stück: Deshalb umschließt <nb-t> das ganze Textstück und <nb-z> die Zahl darin. */
 const kleb = h => { let svg = 0; return h.replace(/<[^>]*>|[^<]+/g, m => { if (m[0] === '<') { if (/^<svg[\s>]/i.test(m)) svg += /\/>$/.test(m) ? 0 : 1; else if (/^<\/svg/i.test(m)) svg--; return m; } if (svg > 0) return m; const n = m.replace(EINH, '<nb-z>$1 $2</nb-z>'); return n === m || /^<nb-z>[^<]*<\/nb-z>$/.test(n) ? n : '<nb-t>' + n + '</nb-t>'; }); };
-const geh = h => { h = String(h).replace(/(Std|Min|Uhr)\.((?:<\/(?:b|strong|em|span)>)*)\.(?!\.)/g, (m, w, z) => w + '.' + z); return kleb(S.profil === 'gf' ? h : h.replace(/[−-]?\d[\d.]*(?:,\d+)?\s?€/g, '••• €')); };
+const geh = h => { h = String(h).replace(/(Std|Min|Uhr)\.((?:<\/(?:b|strong|em|span)>)*)\.(?!\.)/g, (m, w, z) => w + '.' + z); return kleb(GELDSICHT() ? h : h.replace(/(Vorschlag |Freigegeben: )?[−-]?\d[\d.]*(?:,\d+)?\s?€/g, (m, tank) => (tank && TANKSICHT() ? m : (tank || '') + '••• €'))); };
 /* TAFEL: [wann(), zeichne()] – das erste, das zutrifft, stellt die rechte Tafel. SIGX: () => Text – ändert er sich, wird die Karte neu gezeichnet. */
 function tafelR(oben) { const a = $('seite'), y = a.scrollTop, x = TAFEL.find(q => q[0]()); let h = x ? x[1]() : S.einst ? pEinst() : S.auto ? pAuto() : S.haus ? pHaus() : S.live ? pLive() : S.folgen && S.modus === 0 && hatFall() ? pFolgen() : [pJetzt, pVerlauf, pSim, pVoraus][S.modus](); if (AN.zahl() && !h.includes('class="anband')) h = anBand(S.modus === 3 && !S.haus && !S.einst && !S.auto ? 'neu' : 'echt') + h; $('tafelR').innerHTML = geh(h); a.scrollTop = oben ? 0 : y; }
 let LETZT = '';
