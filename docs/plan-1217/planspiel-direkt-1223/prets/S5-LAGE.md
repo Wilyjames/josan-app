@@ -85,7 +85,24 @@ Tout est derrière `josan:zwilling_eins_1223` ; clé éteinte, rien ne change.
 - **Pas fait** : l'écran d'hier (Kompass, menu) dit toujours « LN fehlt » pour l'alarme. Une alarme rouge pour des jours à venir reste discutable : ne compter que les Schichten finies demande de toucher `lnOffen`, donc App.jsx, pour tout le monde. À décider. La maison « Anträge » de la ville ne dit pas « ohne Vorschuss » : ce texte se verrait aussi clé éteinte (COORD2).
 - Tests : 896 fichiers (les modules touchés et les gardes qui lisent App.jsx, AssistentFrage ou le découpage), 10 160 essais verts sur 7529b6bf569. Le seul essai rouge était cette vue ; corrigé et rejoué vert avec ses voisins. Quatre fichiers ne démarrent pas ici (navigateur du banc absent). Vu dans l'app montée chez la direction, 360, 768 et 1440. La grande série entière n'a pas été rejouée.
 
-### Suite du lot 8 · 4d3e28501c3
+### Suite du lot 8 · 4f9936bd4ad
 - Le point 1 (« J ») est retiré d'ici : CSS-TELEFON l'a réglé dans sa feuille (4b58fb45439). Sans sa branche, « J » couvre encore « Fragen » à 360. La capture S5-L8 montre ma version, retirée.
-- « Schön, dass du da bist. » : la couleur du texte courant. Contraste mesuré sur les pixels de l'app montée, le pire point : 7,5 en clair, 6,3 en sombre (360 et 1440). L'ancienne couleur donnait ici 5,3 au plus bas, pas 4,14. Ce changement se voit aussi clé éteinte.
+- « Schön, dass du da bist. » : rien de changé. Le contraste mesuré sur les pixels de l'app montée est de 5,3 au plus bas, au-dessus de 4,5.
 - `q9-textes-garde-1213` reste rouge sur cette branche seule ; Z0 l'a corrigé chez lui (521aafc1f88). Les deux branches se réunissent sans conflit avec celle-ci (essayé avec git, pas testé).
+- « J », vu dans l'app montée avec 4f9936bd4ad et 4b58fb45439 réunis, à 360 : dans la barre du bas, avec son nombre ; « Fragen » et la ligne de saisie sont libres.
+
+## À part · l'alarme « LN fehlt » ne compte que les Schichten finies · c4/ln-offen-beendet-1223 @ e80f86c92b1
+Base c66425ea737. **SANS CLÉ : dès la mise en ligne, tout le monde voit un nombre plus petit.**
+- **Avant et après, même base inventée, app montée (direction et LN-Manager)** : menu, Lage et file du Zwilling disaient 16 ; ils disent **3** (2 manquants, 1 refusé).
+- `lnOffen` (App.jsx) passe par `lnSchichtBeendet` (`ln/logic.js`) : la fin de la Schicht, nuit comprise, celle qui sert déjà à demander le Nachweis au Sakra. Un banc tient qu'elle répond comme la ville (`schichtZeit1223.js`), minute par minute.
+- Refusé : reste compté. Accepté ou déposé : non, comme avant. Ausfall : reste compté, comme avant.
+- Lecteurs qui suivent tout seuls : menu, badge, Tagesstart, `lnFehlt` de la file, fait publié au Zwilling.
+- App.jsx garde ses lignes ; les deux ajouts sont nommés mot pour mot dans `c2-parcours-1222/_komplemente.js` (`LN_APP`).
+- Tests : banc rouge puis vert. 1 948 fichiers joués sur le premier commit : 20 rouges, dont 2 de ma faute (la ligne d'import figée), corrigés et rejoués verts sur e80f86c92b1 ; les 18 autres sont rouges aussi sur la base sans mon commit. `coquille-app-lnoffen` prend maintenant la semaine passée : ses trois jours étaient ceux de la semaine en cours.
+
+### À DÉCIDER PAR LE CHEF avant de poser
+**Le LN-Management compte lui aussi les jours à venir** (`mgmtBilanz`, « Ohne LN »), et les cockpits de la direction et du Teamleiter avec lui. Ce n'est pas un oubli : décision du 07.11.2026 (m-L1 (i), `ln/logic.js`), « ne pas aligner sans décision du propriétaire ». Je n'y ai pas touché. Si l'on pose seulement l'alarme, le menu dira 3 et ces écrans un nombre plus grand.
+- Ma proposition : dans ces écrans, deux nombres (« 3 fehlen · 13 kommen noch »), sans changer la liste ni la facturation.
+
+### Vu, pas touché
+Quand le Postfach est lu, son radar remplace ce nombre par une ligne par Schicht confirmée : 4 ici, toutes passées. La quatrième est Probeheim Strecke, 21.12., dont le Nachweis est pourtant accepté dans la base inventée. Cause pas cherchée.
