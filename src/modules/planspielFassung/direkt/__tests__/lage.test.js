@@ -1,0 +1,51 @@
+// La Lage d'un cas : sept réponses par sorte, dites même quand l'app ne les a pas ; ni montant, ni motif, ni mot médical ; la même au passage suivant.
+import { describe, it, expect } from 'vitest'
+import { lageWelt } from './_lageWelt.js'
+import { lageBauer, rein, WER, GRUND_VERDECKT } from '../faelle/lage.js'
+import { LAGE } from '../teile/faelle.js'
+import { restForm, ROLLE } from '../form/rest.js'
+import { d2Fuer } from '../form/ohneRecht.js'
+const TEXTE = ['was', 'wen', 'seit', 'bis', 'warum', 'folge', 'tun', 'wer', 'quelle'], je = (r) => Object.fromEntries(r.faelle.map((f) => [f.sorteId === 'abwesend' ? 'abwesend' : f.sorte, f.lage]))
+const seite = (r, k, DRAN = null) => restForm({ D1: { bs: [], ma: [{ n: 'Person p1' }], o: [], bahn: [[], [], [[], [], []]], h: {} }, KENN: {}, mitarbeiter: [{ id: 'p1' }], heute: k.K.heute, kw: 'KW', jetzt: k.w.jetzt, FAELLE: r, DRAN }).f
+
+describe('planspielFassung · direkt · Lage', () => {
+  for (const heute of ['2026-12-23', '2027-02-10']) it(`alle Sorten, jede mit allen Antworten, ${heute}`, async () => {
+    const r = await (await lageWelt(heute)).rechne(); expect(r.nichtGelesen).toEqual([])
+    const da = new Set(r.faelle.map((f) => f.sorte)); expect([...LAGE.keys()].filter((s) => !da.has(s)), 'die Woche zeigt jede Sorte').toEqual([])
+    for (const f of r.faelle) { for (const k of TEXTE) expect(f.lage[k], `${f.sorte}: ${k}`).toMatch(/\S{2}/); expect([1, 2, 3, 4]).toContain(f.lage.dringend); expect(f.lage.ursache, f.sorte).toMatch(/^[\w-]+(:\S+)?$/) }
+    const t = JSON.stringify(r.faelle.map((f) => f.lage)); expect(t).not.toMatch(/undefined|NaN|\[object|€|null Uhr|\bInvalid\b/); if (heute[3] === '7') expect(t).not.toMatch(/12\.2026|2026-12/)
+  })
+  it('die erste Ursache mit ihrer Stunde, die letzte Stunde, was schon versucht wurde', async () => {
+    const l = je(await (await lageWelt()).rechne())
+    expect(l['Niemand eingeteilt']).toMatchObject({ seit: 'seit 22.12.2026, 16:40 Uhr', warum: 'Person aus der Schicht entfernt. Das war am 22.12.2026, 16:40 Uhr.', bis: 'bis morgen, 06:00 Uhr: dann beginnt die Schicht', bisUm: '2026-12-24T06:00', dringend: 3, zahl: { schichten: 3, personen: 0, std: 24 } })
+    expect(l['Kein passendes Fahrzeug']).toMatchObject({ dringend: 1, bis: 'Die Schicht läuft seit 06:00 Uhr und endet um 14:00 Uhr', warum: 'Der einzige Wagen steht in der Werkstatt.' }); expect(l['Leistungsnachweis fehlt'].dringend).toBe(2); expect(l['Dokument-Auffälligkeit'].dringend).toBe(4)
+    expect(l['Zusage fehlt'].versucht).toBe('Letzte Erinnerung an das Team (3 Meldungen in 30 Tagen), 20.12.2026, 18:00 Uhr, durch den Zwilling.'); expect(l['Absage gemeldet'].seit).toBe('seit heute, 05:12 Uhr')
+    expect([l['Antrag offen'].seit, l['Tankanfrage offen'].seit, l['TÜV abgelaufen'].seit, l['Fahrzeug benötigt'].seit]).toEqual(['gestellt am 20.12.2026', 'gestellt am 21.12.2026', 'seit 02.12.2026', 'gemeldet am 22.12.2026, 10:00 Uhr'])
+    expect(l['Stelle unbesetzt'].fehlt.map((x) => x.frage)).toEqual(['seit', 'warum'])   // une Zusage plus récente dans cette Schicht n'explique pas la place vide
+  })
+  it('was die App nicht weiß, wird gesagt, mit der Geste, die es ergänzt', async () => {
+    const l = je(await (await lageWelt()).rechne())['Dokument-Auffälligkeit']; expect(l).toMatchObject({ bis: 'Keine Frist eingetragen', warum: 'Grund nicht eingetragen' }); expect(l.fehlt).toEqual(['bis', 'warum'].map((frage) => ({ frage, was: frage === 'bis' ? 'Frist' : 'Grund', geste: 'Dokument einem Ziel zuordnen', ziel: '/?ort=%2Fdatencenter' })))
+  })
+  it('dieselbe Person, dasselbe Fahrzeug: dieselbe Ursache', async () => {
+    const l = je(await (await lageWelt()).rechne()); expect(l['Absage gemeldet'].ursache).toBe(l['Fahrzeug benötigt'].ursache); expect(l['Pflicht vor dem Einsatz'].ursache).toBe(l['Nachweis abgelaufen'].ursache); expect(l['TÜV abgelaufen'].ursache).toBe('fahrzeug:f1')
+  })
+  it('der bereite Ersatz steht im Schritt, mit dem, was noch zu klären ist', () => {
+    const b = lageBauer({ jetzt: Date.UTC(2026, 11, 23, 7), heute: '2026-12-23', sonntag: '2026-12-27' }), f = (gruende, x = {}) => b({ sorte: 'Stelle unbesetzt', titel: 'T', zustaendig: 'einsatzleiter', ersatz: { geprueft: 9, moeglich: 2, personen: [{ person: 'Max Muster', personId: 'm', funktion: 'SI', stand: 'vorgeschlagen', gruende }] }, optionen: [{ gerettet: 7.5, schritte: [{ personen: [{ personId: 'm' }] }] }], ...x })
+    expect(f([]).tun).toBe('Ersatz anfragen: Max Muster (SI), nichts steht dagegen, rettet 7,5 Std.'); expect(f(['Zusage fehlt noch.']).tun).toBe('Ersatz anfragen: Max Muster (SI), noch zu klären: zusage fehlt noch, rettet 7,5 Std.'); expect(f([]).versucht).toBe('9 Personen geprüft, 2 möglich.')
+    expect(f(['Hat Urlaub beantragt']).tun).not.toMatch(/Urlaub/); expect(f([], { optionen: [{ gerettet: 4, schritte: [{ personId: 'andere' }] }] }).tun).not.toMatch(/rettet/)
+  })
+  it('nie ein Betrag, ein Grund einer Abwesenheit oder ein medizinisches Wort, wo auch immer es steht', async () => {
+    expect([rein('Vorschlag 45,00 €'), rein('Krank seit Montag'), rein('AU fehlt'), rein('Lohn bleibt außen'), rein(' '), rein(null)]).toEqual([null, GRUND_VERDECKT, GRUND_VERDECKT, 'Lohn bleibt außen', null, null])
+    const k = await lageWelt('2026-12-23', { vor: (w) => { for (const f of w.antwort.fakten) if (f.regel !== 'lohn_ist_abweichung') f.daten = { ...f.daten, ursache: 'Krankmeldung liegt vor, Miete 850,00 €' }; for (const e of w.werte.VERLAUF.ereignisse) e.text += ', Urlaub genehmigt' } }), r = await k.rechne(), t = JSON.stringify([r.faelle.map((f) => f.lage), seite(r, k).map((f) => f.lage)])
+    expect(t).not.toMatch(/krank|urlaub|€|850/i)
+  })
+  it('ein Lohn-Fall sagt nur, dass er geschlossen ist', async () => { expect(je(await (await lageWelt()).rechne()).Lohn).toMatchObject({ bis: 'geschlossen', wer: 'Lohnbüro', zahl: { std: null }, fehlt: [] }) })
+  it('später gelesen, nichts geändert: dieselbe Lage, damit die Seite nichts neu malt', async () => { const a = await (await lageWelt('2026-12-23', { uhr: '08:00' })).rechne(), b = await (await lageWelt('2026-12-23', { uhr: '08:20' })).rechne(); expect(b.faelle.map((f) => f.lage)).toEqual(a.faelle.map((f) => f.lage)) })
+  it('eine Lage, die bricht, wird genannt; der Fall bleibt', async () => { const k = await lageWelt(); k.K.werte.set('FAKT', [null]); await expect(k.rechne()).rejects.toThrow(); k.K.werte.set('FAKT', null); const b = k.K.werte.get('FAELLE_B'); b.faelle[0].titel = { toString() { throw new Error('kaputt') } }; const r = await k.rechne(); expect(r.faelle.filter((f) => !f.lage)).toHaveLength(1); expect(r.nichtGelesen.at(-1).grund).toBe('Lage: kaputt') })
+  it('ohne Welt und ohne Fakten sagt sie weniger, nie etwas Falsches', async () => { const k = await lageWelt(); k.K.werte.delete('WO'); k.K.werte.delete('FAKT'); const l = je(await k.rechne()); expect(l['Niemand eingeteilt'].wen).toBe('3 Schichten'); expect(l['Rechnung fehlt'].quelle).not.toMatch(/bestätigt/) })
+  it('auf der Seite: dieselben Felder, die Person als Platz, der Mensch von heute; für ein Profil ohne Beträge gleich', async () => {
+    const k = await lageWelt(), r = await k.rechne(), S = seite(r, k), i = r.faelle.findIndex((f) => f.sorte === 'Antrag offen'); expect(S).toHaveLength(r.faelle.length); expect(S[i].lage).toMatchObject({ ursache: 'person:0', seit: 'gestellt am 20.12.2026', bisUm: '2026-12-25T06:00', wer: 'Verwaltung', dringend: 3 })
+    expect(seite(r, k, { vorgaenge: [], vertretung: { verwaltung: 'teamleiter' }, verdeckt: [] })[i].lage.wer).toBe('Teamleitung (für Verwaltung)'); expect(d2Fuer({ f: S, m: {} }, 'einsatzleiter').f.map((f) => f.lage)).toEqual(S.map((f) => f.lage)); expect(seite({ faelle: [{ id: 'x', titel: 'X' }] }, k)[0].lage).toBeNull()
+  })
+  it('jedes Profil der Seite hat ein Wort', () => { expect(Object.keys(ROLLE).filter((p) => !WER[p] && p !== 'sakra')).toEqual([]) })
+})

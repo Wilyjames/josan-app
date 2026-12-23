@@ -2,6 +2,7 @@
 // Jeder Abschnitt steht für sich: Fehlt sein Teil oder bricht seine Form, ist er `null` und steht mit seinem Grund in `ng` („nicht gelesen“). Nie eine erfundene Null.
 import { s, zc } from './worte.js'
 import { dranFuerFall } from '../dran.js'
+import { WER } from '../faelle/lage.js'
 
 /** Häuser der App → Kürzel der Stadt */
 export const ORT = { einsatzleitung: 'el', wochenplan: 'el', mitarbeiter: 'mi', sakra: 'sa', berichte: 'ln', projektmanager: 'pm', projekte: 'pm', teamleiter: 'tl', antraege: 'tl', fuhrpark: 'fp', fahrgemeinschaft: 'fg', kraftstoff: 'kr', unterkunft: 'uk', material: 'ma', verwaltung: 'vw', qm: 'qm', kommunikation: 'ko', finanzen: 'st', statistiker: 'st', chefin: 'gf', signale: 'rs', administrator: 'ad', lohn: 'lo', zwilling: 'zw' }
@@ -32,6 +33,12 @@ function verlaufTeil(V, D1, KENN, { bsI, maI }, kw, jetzt) {
 }
 
 /* ---------- Fälle ---------- */
+/** Die sieben Antworten (faelle/lage.js) für die Seite: jeder Text durch s(), eine Person in `ursache` als Platz statt Kennung, `wer` nach der Hand von heute. */
+function lageSeite(x, DRAN, maI) {
+  const g = x.lage; if (!g) return null
+  const d = dranFuerFall(x, DRAN), wer = d && d.profil && d.profil !== (x.traegerRolle || x.zustaendig) && d.profil !== x.zustaendig && WER[d.profil] ? WER[d.profil] + (d.fuer && WER[d.fuer] ? ` (für ${WER[d.fuer]})` : '') : g.wer, text = Object.fromEntries(['was', 'wen', 'seit', 'bis', 'warum', 'folge', 'tun', 'geste', 'quelle', 'versucht', 'seitUm', 'bisUm', 'ziel'].map((k) => [k, g[k] == null ? null : /Um$|^ziel$/.test(k) ? String(g[k]) : s(g[k])]))
+  return { ...text, wer: s(wer), dringend: g.dringend, ursache: String(g.ursache).replace(/^(person|nachweis):(.+)$/, (m, a, id) => (maI(null, id) >= 0 ? `${a}:${maI(null, id)}` : m)), zahl: g.zahl, fehlt: g.fehlt.map((q) => ({ frage: q.frage, was: s(q.was), geste: q.geste ? s(q.geste) : null, ziel: q.ziel })) }
+}
 /** Bei wem der Fall jetzt liegt: die Hand des laufenden Vorgangs oder die Vertretung von heute (DRAN) ; ohne DRAN das zuständige Profil. */
 const beiWem = (x, DRAN) => ROLLE[(dranFuerFall(x, DRAN) || {}).profil] || ROLLE[x.zustaendig]
 function faelleTeil(F, EV, KENN, { bsI, maI }, DRAN) {
@@ -50,7 +57,7 @@ function faelleTeil(F, EV, KENN, { bsI, maI }, DRAN) {
     const ab = x.ablauf && x.ablauf.name ? { n: s(x.ablauf.name), a: s(x.ablauf.art), j: x.ablauf.schritt, v: x.ablauf.von, s: (x.ablauf.schritte || []).map((q) => [s(q.titel), ort(q.ort, b), q.stand, s(q.frist), s(q.ende), ROLLE[q.profil] || 'zw', q.stufe ?? null, q.ort]) } : null
     const fo = (x.folgen || []).map((q) => [ort(q.ort, b), s(q.was), q.stunden ?? null, FZ[q.zustand] || 'w', q.ort, q.objekt && KENN[q.objekt] ? KENN[q.objekt][0][2] : -1])
     const wer = beiWem(x, DRAN), pr = new Set(['gf', wer, ROLLE[x.zustaendig], ...fo.map((q) => q[0]).filter((q) => q !== 'gf'), ...(ab ? ab.s.map((q) => q[5]) : [])].filter((q) => q && !/^(g\d|bs)/.test(q)))
-    return { id: x.id, n: s(x.sorte), ti: s(x.titel), x: s(x.was), u: s(x.ursache), haus: x.ort === 'baustelle' && b >= 0 ? 'bs.' + b : x.ort, ort: ort(x.ort, b), b, ob: ob.slice(0, 40), ro, st: x.stunden ?? null, stt: s(x.stundenText), bis: s(x.frist), wer: wer || 'zw', seit: s(x.seitDe || x.seitText || ''), z: x.zustand === 'geschlossen' ? 's' : zc(x.zustand), sig: s(x.signal), bed: (x.bedingungen || []).map((q) => [s(q.titel), s(q.text), zc(q.zustand)]), fo, er, opt: (x.optionen || []).slice(0, 4).map(option), oo: x.ohneOption ? (x.ohneOption.gruende || []).map(s) : [], g: (x.gesten || []).map((q) => s(typeof q === 'string' ? q : q.name)).filter(Boolean), ev, ab, bh: x.bahnhof || '', br: x.bruecke ? x.bruecke.replace('bed.', '') : '', p: [...pr], lt: (x.personen || []).map((q) => [s(q.name), s(q.stand || String(q.nachweis || '').split(' – ')[0]), q.stunden, maI(q.name)]), li: (x.eintraege || []).map((q) => { const o = q.objekt && KENN[q.objekt]; return [s(q.name), s(q.neben), zc(q.zustand), o ? o[0][2] : -1] }), wt: s(x.weitere || ''), pn: x.person ? [s(x.person), maI(x.person, x.personId)] : null }
+    return { id: x.id, n: s(x.sorte), ti: s(x.titel), x: s(x.was), u: s(x.ursache), haus: x.ort === 'baustelle' && b >= 0 ? 'bs.' + b : x.ort, ort: ort(x.ort, b), b, ob: ob.slice(0, 40), ro, st: x.stunden ?? null, stt: s(x.stundenText), bis: s(x.frist), wer: wer || 'zw', seit: s(x.seitDe || x.seitText || ''), z: x.zustand === 'geschlossen' ? 's' : zc(x.zustand), sig: s(x.signal), bed: (x.bedingungen || []).map((q) => [s(q.titel), s(q.text), zc(q.zustand)]), fo, er, opt: (x.optionen || []).slice(0, 4).map(option), oo: x.ohneOption ? (x.ohneOption.gruende || []).map(s) : [], g: (x.gesten || []).map((q) => s(typeof q === 'string' ? q : q.name)).filter(Boolean), ev, ab, bh: x.bahnhof || '', br: x.bruecke ? x.bruecke.replace('bed.', '') : '', p: [...pr], lt: (x.personen || []).map((q) => [s(q.name), s(q.stand || String(q.nachweis || '').split(' – ')[0]), q.stunden, maI(q.name)]), li: (x.eintraege || []).map((q) => { const o = q.objekt && KENN[q.objekt]; return [s(q.name), s(q.neben), zc(q.zustand), o ? o[0][2] : -1] }), wt: s(x.weitere || ''), pn: x.person ? [s(x.person), maI(x.person, x.personId)] : null, lage: lageSeite(x, DRAN, maI) }
   })
 }
 
