@@ -1,6 +1,6 @@
-PRÊT · `faelle_b` (cas 7 à 25), `faelle` (assemblage → FAELLE) · c2/direkt-faelle2-1223 @ c7ac997188bd4a418f96846768eb4ef0a8c9bc62 · égalité : `faelle_b` 18 sortes sur 19 comparées à l'original, écarts tous voulus (ci-dessous) ; `faelle` 655 champs sur 657 · 438 ms et 3 ms · tests 46/46 (dossier direkt, UTC et Berlin), eslint vert
+PRÊT · `faelle_b` (cas 7 à 25), `faelle` (assemblage → FAELLE) · c2/direkt-faelle2-1223 @ b97858fd006eb212c7d370dbd63963521e3b49e4 · égalité : `faelle_b` 18 sortes sur 19 comparées à l'original, écarts tous voulus (ci-dessous) ; `faelle` 655 champs sur 657 · 438 ms et 3 ms · tests 61/61 (dossier direkt, UTC et Berlin), eslint vert
 
-Attend de C2-LUECKEN-A : FW (`faelle_werkzeug`) et FAELLE_A (`faelle_a`). Prouvé avec un FW fait du script d'origine f0/f2/f4 ; à rejouer sur leur Teil dès qu'il est poussé. FAELLE_A peut être une liste, ou { faelle, nichtGelesen }.
+Réuni avec C2-LUECKEN-A (c2/direkt-luecken-a-1223 @ 8e5e023a620, fusionné dans ma branche, sans conflit) : la chaîne `faelle_werkzeug` → `faelle_a` → `faelle_b` → `faelle` tourne par `laufen()` sur le monde inventé : 22 cas, 0 non lu, 658 ms ; mes 19 cas sont les mêmes qu'avec le script d'origine. Elle a besoin de la migration 20261222160100 (fonction `planspiel_fassung_fakten`, chez C2-LUECKEN-A). BAU, ABL, WO, SK et EIN venaient encore des scripts d'origine.
 
 Écarts voulus, `faelle_b` :
 - le lieu, la personne, le jour et l'objet écrits à la main sont remplacés par la règle de tri écrite à côté de chaque cas ; une sorte sans rien à dire n'a pas de cas ;
