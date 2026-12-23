@@ -79,7 +79,7 @@ export function satzAus(e, { anderswo = false } = {}) {
 
 /**
  *  LA BANDE D'UN ÉCRAN. D'abord ce qui se règle ICI, dans l'ordre de la liste ; `zusatz` (les phrases du plan et de
- *  l'Erfahrung que seul cet écran connaît) ensuite. Rien ici : la chose la plus urgente d'ailleurs, avec son bouton,
+ *  l'Erfahrung que seul cet écran connaît) ensuite, s'il reste une place ; elles ne sont pas dans la liste, donc dans aucun nombre. Rien ici : la chose la plus urgente d'ailleurs, avec son bouton,
  *  au lieu de « in deiner Lage wartet etwas ». Rien nulle part : elle se tait. La Lage porte déjà la liste.
  */
 export function bandVon(liste, view, { zusatz = [], stumm = false } = {}) {
@@ -88,7 +88,7 @@ export function bandVon(liste, view, { zusatz = [], stumm = false } = {}) {
   const alle = L(liste.eintraege), hier = alle.filter((e) => e.ziel && e.ziel.view === view), da = new Set(hier.map((e) => e.id));
   if (stumm) return { ...leer, grund: BEIFAHRER_GRUND.KOMPASS_HIER, anderswo: alle.length };
   const reihe = [...hier.map((e) => satzAus(e)), ...L(zusatz).filter((x) => x && !da.has(x.id))];
-  if (reihe.length) return { ...leer, saetze: reihe.slice(0, BEIFAHRER_MAX), weitere: Math.max(0, reihe.length - BEIFAHRER_MAX), anderswo: alle.length - hier.length };
+  if (reihe.length) return { ...leer, saetze: reihe.slice(0, BEIFAHRER_MAX), weitere: Math.max(0, hier.length - BEIFAHRER_MAX), anderswo: alle.length - hier.length };
   if (alle.length) return { ...leer, saetze: [satzAus(alle[0], { anderswo: true })], weitere: 0, anderswo: alle.length };
   return { ...leer, grund: BEIFAHRER_GRUND.NICHTS };
 }
@@ -99,12 +99,10 @@ export function zusatzVon(view, { planSaetze, lektionen, baustellen } = {}) {
   return gleicheZusammen([...(view === "plan" ? L(planSaetze) : []), ...(e.gelesen ? e.saetze : [])].map(fremderSatz).filter((x) => x.id));
 }
 
-/** Le bouton J : ce que la bande de cet écran a à dire ; sur la Lage, toute la liste. Pas lu : pas de nombre. */
+/** Le bouton J : le compte de la liste, le même sur chaque écran que dans la Lage. `anderswo` : combien ne se règlent pas ici. Pas lu : pas de nombre. */
 export function knopfVon(liste, band) {
   if (!band || !band.gelesen) return { gelesen: false, zahl: null, dringend: null, anderswo: null, beifahrer: band };
-  if (band.grund === BEIFAHRER_GRUND.KOMPASS_HIER) return { gelesen: true, zahl: liste.eintraege.length, dringend: liste.eintraege.filter((e) => SCHWERE(e) === "rot").length, anderswo: 0, beifahrer: band };
-  const hier = band.saetze.filter((x) => !x.anderswo);
-  return { gelesen: true, zahl: hier.length + band.weitere, dringend: hier.filter((x) => x.schwere === "rot").length, anderswo: band.anderswo, beifahrer: band };
+  return { gelesen: true, zahl: liste.eintraege.length, dringend: liste.eintraege.filter((e) => SCHWERE(e) === "rot").length, anderswo: band.grund === BEIFAHRER_GRUND.KOMPASS_HIER ? 0 : band.anderswo, beifahrer: band };
 }
 
 /** « Später » : un report par fait que la ligne couvre (Z0, `eintrag.spaeter`) ; un fait qui change fait revenir la chose. */

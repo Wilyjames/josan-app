@@ -23,11 +23,11 @@ describe("la bande d'un écran", () => {
     expect(b.saetze.length + b.weitere).toBe(hier.length);
     expect(b.anderswo).toBe(liste.eintraege.length - hier.length);
   });
-  it("rien ici : la chose la plus urgente d'ailleurs est nommée, avec son bouton ; le bouton J ne la compte pas ici", () => {
+  it("rien ici : la chose la plus urgente d'ailleurs est nommée, avec son bouton ; le bouton J porte le même nombre que la Lage", () => {
     const b = bandVon(liste, "kosten"), html = renderToStaticMarkup(<JosanBand beifahrer={b} kompakt onGehZu={() => {}} />);
     expect(b.saetze.map((x) => x.id)).toEqual([liste.eintraege[0].id]);
     expect(html).toContain("Am dringendsten"); expect(html).toContain(`+${liste.eintraege.length - 1}`); expect(html).not.toContain("Hier ist nichts zu entscheiden");
-    expect(knopfVon(liste, b)).toMatchObject({ gelesen: true, zahl: 0, anderswo: liste.eintraege.length });
+    expect(knopfVon(liste, b)).toMatchObject({ gelesen: true, zahl: liste.eintraege.length, anderswo: liste.eintraege.length });
   });
   it("rien nulle part : elle se tait ; pas lu : elle le dit, sans nombre", () => {
     expect(bandVon(leer, "plan").grund).toBe(BEIFAHRER_GRUND.NICHTS);
@@ -40,10 +40,10 @@ describe("la bande d'un écran", () => {
     expect(b.saetze).toEqual([]); expect(knopfVon(liste, b).zahl).toBe(liste.eintraege.length);
     expect(malen(liste)).toContain(`${liste.eintraege.length} offen`);
   });
-  it("les phrases que seul le plan connaît viennent après, jamais deux fois", () => {
+  it("les phrases que seul le plan connaît viennent après, jamais deux fois, et ne gonflent aucun nombre", () => {
     const eins = liste.eintraege.find((e) => e.ziel.view === "plan"), zusatz = zusatzVon("plan", { planSaetze: [{ id: "plan|x", text: "Schicht ohne Pause", schwere: "orange" }, { id: eins.id, text: "doppelt" }], lektionen: null });
     const b = bandVon(liste, "plan", { zusatz }), n = liste.eintraege.filter((e) => e.ziel.view === "plan").length;
-    expect(b.saetze.length + b.weitere).toBe(n + 1);
+    expect(b.weitere).toBe(Math.max(0, n - 3)); expect(b.saetze.length).toBe(Math.min(3, n + 1)); expect(knopfVon(liste, b).zahl).toBe(liste.eintraege.length);
     expect(zusatzVon("ln", { planSaetze: [{ id: "plan|x", text: "y" }] })).toEqual([]);
   });
 });
