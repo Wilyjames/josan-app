@@ -93,6 +93,11 @@ describe("du téléphone au bureau : la même Schicht, et la suite de celle d'av
     expect(f({ checkins: [], anwesen: { [di.id]: { st: "vorort", ts: "2026-12-22T05:52:00.000Z" } } })).toBe("Di 22.12. · Musterstadt Gbf · läuft · vor Ort seit 06:52 · Anwesenheit gemeldet");
     expect(f({ anwesen: {}, checkins: [{ zuweisungRef: "KW52:0:1:m2", am: "2026-12-22T05:52:00.000Z" }] })).toBe("Di 22.12. · Musterstadt Gbf · läuft · vor Ort seit 06:52");
   });
+  it("MA-1 23.12 : noté absent par le Sakra : le dire, jamais « Anwesenheit gemeldet » ni « noch nicht »", () => {
+    const di = eins().find((x) => x.maId === "m2" && x.datum === "2026-12-22"), f = (st, t, w) => feld(wegB({ checkins: [], anwesen: { [di.id]: { st, ts: "2026-12-22T09:05:00.000Z", von: "sakra" } } }, t), w), um9 = new Date(2026, 11, 22, 9, 0);
+    expect(f("abwesend", um9, "Schicht jetzt")).toBe("Di 22.12. · Musterstadt Gbf · läuft · vom Sakra als abwesend gemeldet");
+    expect(f("abwesend", undefined, "Letzte Schicht")).toMatch(/· vom Sakra als abwesend gemeldet · Nachweis/); expect(f("anwesend", um9, "Schicht jetzt")).toMatch(/Anwesenheit gemeldet$/);
+  });
   it("quelqu'un de l'équipe n'est pas gemeldet aujourd'hui : la même première action au bureau qu'au téléphone ; tous gemeldet ou pas lu : rien d'inventé", () => {
     const b = eins().find((x) => x.maId === "m2" && x.datum === "2026-12-22"), f = (anwesen) => wegSakra({ person: A, q: Q({ ln: { "KW52|0|0": { st: "geprueft" }, "KW52|0|1": { st: "geprueft" } }, anwesen }), k, jetzt: JETZT });
     expect(f({})).toMatchObject({ bereit: false, naechste: { verb: "Präsenz deines Teams melden", sub: "Heute · 0 von 1", halt: "vorort" } }); expect(f({ [b.id]: { st: "vorort" } }).naechste).toBeNull(); expect(f(undefined).naechste).toBeNull();

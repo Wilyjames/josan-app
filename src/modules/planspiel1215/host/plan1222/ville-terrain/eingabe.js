@@ -46,8 +46,10 @@ const LN_WORT = { angefordert: "Nachweis fehlt noch", abgelehnt: "Nachweis abgel
 const istGemeldet = (q, x) => { if (!q.anwesen || typeof q.anwesen !== "object") return undefined; const a = q.anwesen[x.id]; return !!(a && txt(typeof a === "object" ? a.st : a)); };
 /** « Ich bin vor Ort » de cette personne pour cette Schicht (Anträge › Check-in, antraege/logic.js#checkinRef). undefined : pas lu. */
 const ankunft = (q, x, person) => (!Array.isArray(q.checkins) ? undefined : q.checkins.find((c) => c && txt(c.zuweisungRef) === `${x.weekTag}:${x.block}:${x.tag}:${txt(person.maId) || txt(x.maId)}`) || null);
+/** MA-1 (23.12) : le Sakra l'a noté absent — le dire, au lieu de « Anwesenheit gemeldet ». */
+export const ABWESEND_GEMELDET = "vom Sakra als abwesend gemeldet";
 /** MA-1 (23.12) : « Vor Ort » / « Feierabend » dit au Plan (state:anwesen), la même lecture que l'en-tête de Heute. "" : rien de tel. */
-const amTagStand = (q, x) => { const a = q.anwesen && typeof q.anwesen === "object" ? q.anwesen[x.id] : null; if (!a || typeof a !== "object" || !a.ts) return "";
+const amTagStand = (q, x) => { const a = q.anwesen && typeof q.anwesen === "object" ? q.anwesen[x.id] : null; if (!a || typeof a !== "object") return ""; if (a.st === "abwesend") return ABWESEND_GEMELDET; if (!a.ts) return "";
   return a.st === "vorort" ? `vor Ort seit ${uhrBerlin(a.ts)}` : a.st === "feierabend" ? `Feierabend ${uhrBerlin(a.ts)}` : ""; };
 const uhrBerlin = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }); };
 export function letzteSchicht({ eins, person, q, k, jetzt }) {
@@ -55,8 +57,8 @@ export function letzteSchicht({ eins, person, q, k, jetzt }) {
   const t = jetzt.getTime(), heute = k.isoDay(jetzt), x = eins.filter((e) => istDiese(e, person) && (e.startMs <= t || (e.datum === heute && !!ankunft(q, e, person))) && daAm(person, q.antraege, e.datum, k)).pop(); if (!x) return [];
   const da = istGemeldet(q, x), vorbei = x.endeMs <= t, laeuft = !vorbei && x.startMs <= t, l = vorbei ? lnStatus(q.ln, x, k, jetzt) : null, an = ankunft(q, x, person), stand = amTagStand(q, x), amTag = x.datum === heute;
   return [[vorbei ? "Letzte Schicht" : laeuft ? "Schicht jetzt" : "Schicht heute", [tagKurz(x.datum), ortVon(x), laeuft ? "läuft" : "",
-    stand && (amTag || laeuft) ? stand : an ? `vor Ort seit ${uhrBerlin(an.am)}` : !amTag ? "" : an === undefined ? "Ankunft nicht gelesen" : "noch nicht vor Ort gemeldet",
-    (!laeuft && !vorbei) || (!vorbei && an && !da) ? "" : da === undefined ? "Anwesenheit nicht gelesen" : da ? "Anwesenheit gemeldet" : "Anwesenheit noch nicht gemeldet",
+    stand && (amTag || laeuft || stand === ABWESEND_GEMELDET) ? stand : an ? `vor Ort seit ${uhrBerlin(an.am)}` : !amTag ? "" : an === undefined ? "Ankunft nicht gelesen" : "noch nicht vor Ort gemeldet",
+    (!laeuft && !vorbei) || (!vorbei && an && !da) || stand === ABWESEND_GEMELDET ? "" : da === undefined ? "Anwesenheit nicht gelesen" : da ? "Anwesenheit gemeldet" : "Anwesenheit noch nicht gemeldet",
     !vorbei || l === null ? "" : l === undefined ? "Nachweis nicht gelesen" : LN_WORT[l.status] || "Nachweis nicht gelesen"].filter(Boolean).join(" · ")]];
 }
 /** Ses pièces qui expirent avant une de ses Schichten, 30 jours (la Vorschau du Mitarbeiter, comme sur son téléphone) ; une source manque et rien trouvé → undefined. */
