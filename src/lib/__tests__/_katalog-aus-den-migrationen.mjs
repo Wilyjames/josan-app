@@ -192,7 +192,8 @@ export function migrationsBild() {
       // M3 train62 (01.12) : l'insert gardé par « to_regclass » (20261201001000, Netz-Motor) se lit comme l'insert nu ;
       //  seule cette forme exacte est déballée, tout autre bloc « do » vers le catalogue lève toujours (hier : levait).
       //  (anweisungen() ne connaît que « $$ » : un bloc « $kl$ » arrive coupé au premier « ; », l'insert en est la fin)
-      const gekapselt = /^do \$[a-z_]+\$ begin if to_regclass\('public\.tabellen_klassen'\) is not null then (insert into public\.tabellen_klassen\b[\s\S]*)$/i.exec(norm);
+      //  C2-VITESSE-SERVEUR (23.12) : le même « if » plus loin dans le bloc (après un create table) arrive sans l'en-tête « do … begin »
+      const gekapselt = /^(?:do \$[a-z_]+\$ begin )?if to_regclass\('public\.tabellen_klassen'\) is not null then (insert into public\.tabellen_klassen\b[\s\S]*)$/i.exec(norm);
       const ins = /^insert\s+into\s+public\.tabellen_klassen\s*\(([^)]*)\)\s*values\s*(.*)$/i.exec(gekapselt ? gekapselt[1] : norm) || auswahlWerte(norm);   // C24b : + la forme « select … from (values …) v(…) where to_regclass » de 20261217200600
       if (ins) {
         const cols = ins[1].split(",").map((s) => s.trim().toLowerCase());

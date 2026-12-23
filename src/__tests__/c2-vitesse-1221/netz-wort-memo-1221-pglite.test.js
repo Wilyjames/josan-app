@@ -61,7 +61,7 @@ const eskalation = async () => {
 };
 
 beforeAll(async () => {
-  W = await weltAufbauen();
+  W = await weltAufbauen({ ohne: ["20261223652000_schutz_karte_gemerkt_1223.sql"] });   // 652000 garde les verdicts : la durée mesurée ici est celle du juge
   await q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value`, [J(PROD)]);
   await weltGross(W, 1);
   // les titres pièges : un Ablauf inventé de plus, un pas par titre (fonctions de la fixture)

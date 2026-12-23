@@ -25,7 +25,7 @@ const SCHRITTE = [
 const lesen = async (sch) => als(W, 'chefin', async () => (await q(`select ${sch}.netz_eskalation_lesen() r`))[0].r)
 beforeAll(async () => {
   W = await weltAufbauen(); await W.exec('create schema alt; grant usage on schema alt to authenticated')
-  await W.exec(I.match(/execute \$c2alt\$([\s\S]*?)\$c2alt\$;/)[1].replace('FUNCTION public.', 'FUNCTION alt.'))
+  await W.exec(I.match(/\$c2alt\$([\s\S]*?)\$c2alt\$/)[1].replace('FUNCTION public.', 'FUNCTION alt.'))
   await W.exec("insert into public.app_config (key, value) values ('read_from', '{}') on conflict (key) do nothing"); for (const k of ['zwilling:eskalation_1204', 'tagesbericht:modul', 'tagesbericht:ablauf']) await schalter(k, 'an')
   await W.exec('set session_replication_role = replica; insert into public.netz_motor_einstellungen (id, werte) values (1, \'{}\') on conflict (id) do nothing')
   // die Welt bringt keine Modelle mit : vierzehn erfundene, die Hälfte frei gestellt
@@ -37,7 +37,7 @@ beforeAll(async () => {
 afterAll(async () => { if (W) await W.close() })
 describe('20261223652000 : gemerkt, aber dieselbe Antwort', () => {
   it('die Migration sitzt, ist wiederholbar ; die Inverse gibt den Körper zurück', async () => {
-    const neu = await md(); await W.exec(M); expect(await md()).toBe(neu); await W.exec(I); const alt = await md(); expect(alt).not.toBe(neu); expect((await q("select to_regclass('public.netz_schutz_karte_gemerkt_1223') t, to_regprocedure('public.netz_schutz_karte_1223()') f"))[0]).toEqual({ t: null, f: null }); await W.exec(I); expect(await md()).toBe(alt); await W.exec(M); expect(await md()).toBe(neu)
+    const neu = await md(); await W.exec(M); expect(await md()).toBe(neu); await W.exec(I); const alt = await md(); expect(alt).not.toBe(neu); expect((await q("select to_regclass('public.netz_schutz_karte_gemerkt_1223') t, to_regprocedure('public.netz_schutz_karte_1223(text)') f"))[0]).toEqual({ t: null, f: null }); await W.exec(I); expect(await md()).toBe(alt); await W.exec(M); expect(await md()).toBe(neu)
   })
   it('nach jeder Änderung dieselbe Antwort ; ohne Änderung wird nicht geurteilt', async () => {
     let gemerkt = 0; const arten = new Set(), stand = async () => J(await q('select stand, am from public.netz_schutz_karte_gemerkt_1223'))
@@ -51,10 +51,19 @@ describe('20261223652000 : gemerkt, aber dieselbe Antwort', () => {
       const vor = await stand(); await lesen('public'); expect(await stand(), t).toBe(vor); const name = t.split(' ')[0], sp = (await q("select attname a from pg_attribute where attrelid = ('public.' || $1)::regclass and attnum = 1", [name]))[0].a
       await W.exec(`update public.${name} set ${sp} = ${sp} where ctid = (select ctid from public.${t} limit 1)`); await lesen('public'); expect(await stand(), t).not.toBe(vor)
     }
-    await W.exec("update public.netz_motor_einstellungen set version = version + 1"); const vor = await stand(); await W.exec('begin transaction read only'); await q('select public.netz_schutz_karte_1223()'); await W.exec('commit'); expect(await stand()).toBe(vor)
+    await W.exec("update public.netz_motor_einstellungen set version = version + 1"); const vor = await stand(); await W.exec('begin transaction read only'); await q('select public.netz_schutz_karte_1223(\'^[1-8]$\')'); await W.exec('commit'); expect(await stand()).toBe(vor)
+  })
+  it('mit dem weiten Filter (jumeau_nr_filter_setzen) : Schritt 9 erscheint, Hin und Zurück der Migration behalten den Filter', async () => {
+    const W9 = '([1-9]|[1-3][0-9]|40)', src = async () => (await q("select prosrc p from pg_proc where proname = 'netz_eskalation_lesen' and pronamespace = 'public'::regnamespace"))[0].p, eng = await src()
+    await W.exec('alter table public.tagesbericht_ablaeufe drop constraint tagesbericht_ablaeufe_schritte_check')   // hier zählt der Filter, nicht die Länge
+    await W.query("insert into public.tagesbericht_ablaeufe (id, name, schritte) values ('probe_lang', 'Langer Ablauf', $1)", [J(Array.from({ length: 9 }, (_, k) => ({ nr: k + 1, funktion_id: 'probe_f0', titel: 'Material packen' })))])
+    expect(Object.keys((await lesen('public')).schutz)).not.toContain('probe_lang#9')
+    await schalter('concept:jumeau_ablaeufe_1216', 'an'); await W.exec('select public.jumeau_nr_filter_setzen(true)'); expect((await src()).split(W9).join('[1-8]')).toBe(eng); expect(Object.keys((await lesen('public')).schutz)).toContain('probe_lang#9')
+    const weit = await src(); await W.exec(I); expect(await src()).toContain(W9); expect(await src()).not.toContain('20261223652000'); expect(Object.keys((await lesen('public')).schutz)).toContain('probe_lang#9'); await W.exec(M); expect(await src()).toBe(weit)
+    await W.exec('select public.jumeau_nr_filter_setzen(false)'); expect(await src()).toBe(eng); expect(Object.keys((await lesen('public')).schutz)).not.toContain('probe_lang#9')
   })
   it('die Rechte bleiben : andere Profile werden weiter abgewiesen ; der Merker ist von aussen zu', async () => {
     for (const p of ['ma', 'teamleiter', 'lohn']) { const c = async (sch) => als(W, p, () => q(`select ${sch}.netz_eskalation_lesen()`)).then(() => '', (e) => e.code); const b = await c('public'); expect(b, p).toBe(await c('alt')); expect(b, p).not.toBe('') }
-    expect(await q("select has_table_privilege(r, 'public.netz_schutz_karte_gemerkt_1223', 'select') t, has_function_privilege(r, 'public.netz_schutz_karte_1223()', 'execute') f from unnest(array['anon', 'authenticated']) r")).toEqual([{ t: false, f: false }, { t: false, f: false }])
+    expect(await q("select has_table_privilege(r, 'public.netz_schutz_karte_gemerkt_1223', 'select') t, has_function_privilege(r, 'public.netz_schutz_karte_1223(text)', 'execute') f from unnest(array['anon', 'authenticated']) r")).toEqual([{ t: false, f: false }, { t: false, f: false }])
   })
 })
