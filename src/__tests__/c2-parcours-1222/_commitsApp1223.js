@@ -3,6 +3,16 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "652b7bbffea3fbbfcd01198f03c0639a042b2521",   // Wochenplan : une saisie refusée (droit, mois clos, Plansperre) revient à la valeur enregistrée et ne repart pl
+  "3359b8861fd13a90b8d8fd99f57cd9f236e39a24",   // Wochenplan : la case remise à l'enregistré est nommée dans un message à part, après la raison
+  "b4cd6bd9b987758756439ecbdf7020bd6588edbd",   // Wochenplan : « Meine behalten / Die andere behalten » reste ouvert jusqu'à la réponse ; page rechargée, le ban
+  "17f82082d70eec92ad5a557636cbfac6f162b48a",   // Wochenplan : mêmes corrections, les lignes d'App.jsx que d'autres bancs citent restent mot pour mot
+  "2cccd3ca6e74a7e3615d1e1a7ce9d3b2fb35d200",   // Wochenplan : l'écriture d'une autre semaine ne ferme pas non plus la question « Meine behalten »
+  "9ef50f12b7a04765a0287ccb90d7f451aee73e95",   // Wochenplan : les imports du lot sur une ligne que d'autres bancs ne citent pas
+  "92b10aa45e1117efabed205a778553d4c95a16ea",   // Baustelle : une carte en tête du Kasten, où elle en est, ce qui manque et qui le fait (baustelle:karte_1223, é
+  "fcca8cab6a7c56a75d36bd8b626323fedb6a8e79",   // Carte de la Baustelle : sous l'en-tête du Kasten, le nom et la fermeture restent en haut
+  "26822aa4798a364b25aea73ee3fc2e01c33c03fb",   // Carte de la Baustelle : une facture du Rechnungsausgang pas encore posée ici se dit ; lecteur du registre d'en
+  "6341421f3a843b4401bfdb244930323ccc40d463",   // Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour
   "f73658eae6d5d0eb6a3054156b02918d41eff5e3",   // S5 : Absage, « Fehlend », jamais « nichts » sans avoir lu (clé josan:zwilling_eins_1223)
   "80909030e0e1a04f28aaf6fef54e11a7aca047a7",   // S5 : la Lage dans l'ordre du Chef (clé josan:zwilling_eins_1223)
   "d750272663e95a538ad19c50db409d8ad4d9b793",   // Papier: Plan als PDF nennt auf jeder Seite die Baustelle und zerschneidet keinen Tag; eine Tabelle sagt auf de
@@ -116,6 +126,8 @@ export const COMMITS_APP_1223 = Object.freeze([
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
+  "bc6e82bf3f25f00e5c34bd37dfb21be4de52b6e5",   // Réunion h99-konto : h99 avec la version de 19:40 (c4/h98-konto-1223)
+  "a8aecfcfb4a8e619f0d0bc78e8dd28f9d66625e1",   // essai de réunion h98 et h99 : une ligne de la Lage écrite des deux côtés, les deux gardées
   "a2e2b35bbcbb92401090ab6ba9b1efb40e319843",   // h98 réuni dans h97b, tête dd54a2380d2
   "3c290560f22cd1fef2a9060da543c8ed29a617d4",   // h98 réuni dans h97b (c22b3c0af98)
   "7b5379294bc9a7020cac2b5135d43c4b21dd893b",   // Réunion avec h97c (3fa9753750d) et le lot du bandeau
