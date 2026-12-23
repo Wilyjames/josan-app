@@ -5,5 +5,5 @@ import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { zwillingNeuAn } from "../kern/schalter.js";
 
 export const EntscheidungenNeu = faul(() => import("./Anschluss.jsx"));
-// eslint-disable-next-line react-refresh/only-export-components
+ 
 export const entscheidungenNeuAn = (view, an = zwillingNeuAn) => view === "entscheidungen" && an() === true;
