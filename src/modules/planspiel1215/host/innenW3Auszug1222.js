@@ -82,7 +82,7 @@ export function ergebnisseAuszug(rent, rechnungen, { stufen, luecken, vollstaend
   return liste(rent.zeilen).filter((z) => txt(z.baustelle) && txt(z.baustelle) !== "—").map((z) => {
     const kostenFehlen = !!(z.lohnkostenFehlen || z.kosten == null), v = vollstaendigkeit({ luecken: luecken({ zeile: z, stufen: stufen({ zeile: z, forderungen }) }) });
     const u = urteil({ ergebnis: zahl(z.gewinn), vollstaendig: v }), minus = zahl(z.gewinn) != null && zahl(z.gewinn) < 0;
-    return { baustelle: txt(z.baustelle), zeitraum, kosten: zahl(z.kosten), erloes: zahl(z.erloes), gewinn: zahl(z.gewinn), erloesFehlt: !!z.erloesFehlt, kostenFehlen, sicher: v.darfDefizitHeissen === true && !kostenFehlen,
+    return { baustelle: txt(z.baustelle), zeitraum, kosten: zahl(z.kosten), erloes: zahl(z.erloes), gewinn: zahl(z.gewinn), erloesFehlt: !!z.erloesFehlt, kostenFehlen, ...(z.arbeitVerborgen ? { nichtEinzeln: true } : {}), sicher: v.darfDefizitHeissen === true && !kostenFehlen,
       urteil: u.urteil === "unbekannt" ? "unbekannt" : !minus ? (kostenFehlen ? "unbekannt" : "kein_defizit") : u.darfDefizitHeissen && !kostenFehlen ? "defizit" : "defizit_vermutet" };
   });
 }
@@ -93,7 +93,7 @@ export function wirtschaftAuszug(bild) {
   if (!istObj(bild) || !Array.isArray(bild.projekte)) return null;
   const jahr = zeitVon(bild);
   return bild.projekte.filter((k) => txt(k.projektId)).map((k) => ({ id: txt(k.projektId), titel: k.titel, baustellen: k.projektBaustellen, von: tag(k.zeitraum && k.zeitraum.von), bis: tag(k.zeitraum && k.zeitraum.bis), jahr, vertrag: k.vertrag, geteilt: k.geteilt.length > 0,
-    gebucht: (bild.jahre || []).length ? k.baustellen.length > 0 : null, kosten: k.kosten ? k.kosten.betrag : null, erloes: k.erloes ? k.erloes.betrag : null, gewinn: k.ergebnis, erloesFehlt: k.erloesFehlt, kostenFehlen: !!k.kosten && (k.kosten.betrag == null || bild.wochenFehlen > 0),
+    gebucht: (bild.jahre || []).length ? k.baustellen.length > 0 : null, kosten: k.kosten ? k.kosten.betrag : null, erloes: k.erloes ? k.erloes.betrag : null, gewinn: k.ergebnis, erloesFehlt: k.erloesFehlt, kostenFehlen: !!k.kosten && (k.kosten.betrag == null || bild.wochenFehlen > 0), ...(k.kosten && k.kosten.nichtEinzeln && !(bild.wochenFehlen > 0) ? { nichtEinzeln: true } : {}),
     nachtragOffen: k.nachtraege ? { anzahl: k.nachtraege.nOffen, betrag: k.nachtraege.offen > 0 ? k.nachtraege.offen : null } : null, urteil: (k.urteil && URTEIL[k.urteil.urteil]) || "unbekannt" }));
 }
 /** La file de la Kosten-Zuordnung : ce que personne n'a encore rangé, hors paie. */
