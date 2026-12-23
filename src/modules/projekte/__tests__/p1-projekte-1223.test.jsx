@@ -21,6 +21,8 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import ProjektDokumentation from "../components/ProjektDokumentation.jsx";
 import { PROJEKT_DOKU_QK } from "../projektDokuRepository.js";
+import MehrleistungenListe from "../components/MehrleistungenListe.jsx";
+import { MEHRLEISTUNG_QK } from "../nachtragTerrain.js";
 import { zoneDazu, zonenNorm } from "../projektDoku1214.js";
 import { mengeDe } from "../trackerDaten.js";
 
@@ -136,5 +138,16 @@ describe("Dokumentation : les zones de signature", () => {
     const html = renderToStaticMarkup(<QueryClientProvider client={queryClient}><ProjektDokumentation projekt={pj} drole="chefin" /></QueryClientProvider>);
     queryClient.setQueryDefaults(qk, {}); queryClient.clear();
     expect(html).toContain("konnte nicht geladen werden"); expect(html).toContain("Erneut versuchen"); expect(html).not.toContain("pd-noch-nichts"); expect(html).not.toContain("pd-erzeugen");
+  });
+});
+
+describe("Mehrleistungen vom Einsatz", () => {
+  it("lecture tombée : la panne se dit ; lue et vide : rien", async () => {
+    _readFromFuerBank({ "projekte:nachtrag_terrain_1208": "an" });
+    const zeige = () => renderToStaticMarkup(<QueryClientProvider client={queryClient}><MehrleistungenListe projekt={{ id: "p1", titel: "P" }} /></QueryClientProvider>);
+    queryClient.setQueryDefaults(MEHRLEISTUNG_QK, { retryOnMount: false });
+    await queryClient.fetchQuery({ queryKey: MEHRLEISTUNG_QK, queryFn: () => { throw new Error("Netz weg (erfunden)"); }, retry: false }).catch(() => null);
+    expect(zeige()).toContain("konnten nicht gelesen werden");
+    queryClient.setQueryDefaults(MEHRLEISTUNG_QK, {}); queryClient.clear(); queryClient.setQueryData(MEHRLEISTUNG_QK, []); expect(zeige()).toBe(""); queryClient.clear();
   });
 });
