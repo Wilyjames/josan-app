@@ -6,12 +6,10 @@ import { entscheidungFuerMitarbeiter, regelMitKraftstoff } from "../../../../../
 import { prognoseAusDossier, bekannteUnterkuenfte, preisProNachtAus } from "../../../../../modules/unterkunft/erfahrung.js";
 import { gleicherName } from "../../../../format.js";
 import { satz, zahlWort, zeitraum, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, wocheWort, txt, liste, lebt, einmal, euro, plusTage, rueckfrage, schichtenIn } from "../werkzeug.js";
-import { isoWeek, isoJahr } from "../../../../dates.js";
 
 const UK = { view: "unterkunft" };
 const nacht = (n) => zahlWort(n, "Nacht", "Nächte");
 const mittag = (iso) => new Date(`${iso}T12:00:00`);
-const wocheAb = (montag) => { const d = mittag(montag); return { montag, sonntag: plusTage(montag, 6), kw: isoWeek(d), jahr: isoJahr(d) }; };
 const haeuser = (x) => x.q.unterkunft.liste.filter((u) => lebt(u) && !u.archiviert);
 const offeneKandidaten = (x) => x.q.unterkunftPruefung.kandidaten.filter((k) => k && !k.entfernt && !entschieden(x, k));
 const entschieden = (x, k) => x.q.unterkunftPruefung.entscheidungen.some((e) => e && !e.zurueckgenommen && gleicherName(e.baustelle, k.baustelle) && beruehrt(e.von, e.bis, { von: txt(k.von), bis: txt(k.bis) || txt(k.von) })
@@ -38,13 +36,13 @@ export const UNTERKUNFT = {
   "unt-f1": {
     titel: "Betten-Bedarf", quelle: "Wochenplan, Adressen und Unterkünfte (Bedarf der Woche)", braucht: ["plan", "stammdaten", "unterkunft"],
     leser(x) {
-      const w = x.f.zeit.genannt ? x.f.zeit.woche : wocheAb(plusTage(x.f.zeit.woche.montag, 7)), wort = wocheWort(w);
+      const w = x.f.zeit.woche, ab = !x.f.zeit.genannt || x.f.zeit.genannt === "woche" ? x.heute : "", laeuft = !!ab && w.montag < ab && w.sonntag >= ab, wort = `${wocheWort(w)}${laeuft ? ", ab heute" : ""}`;   // une nuit passée ne se réserve plus
       const lage = ukBedarf({ kw: { jahr: w.jahr, kw: w.kw }, weeks: x.weeks, unterkuenfte: haeuser(x), mitarbeiter: x.leute, baustellenAdr: x.sd.baustellenAdr || {}, regeln: x.q.unterkunft.regeln });
-      const P = lage.personen.filter((p) => istOrt(x, p.baustelle) && istPerson(x, p.name, p.maId) && (x.f.zeit.genannt !== "tag" || p.tage.includes(x.f.zeit.tag)));
+      const P = lage.personen.filter((p) => istOrt(x, p.baustelle) && istPerson(x, p.name, p.maId) && (x.f.zeit.genannt !== "tag" || p.tage.includes(x.f.zeit.tag)) && (!laeuft || p.tage.some((t) => t >= ab)));
       if (!P.length) return satz(`${wort}: Es ist niemand eingeplant.`, [], { ziel: UK });
       const offen = P.filter((p) => p.status === "offen"), unklar = P.filter((p) => p.status === "pruefen");
       if (!offen.length && unklar.length === P.length) return satz(`${wort}: Ob jemand ein Bett braucht, lässt sich nicht sagen, bei ${unklar.length === 1 ? "einer Person" : `allen ${unklar.length} Einträgen`} fehlt eine Adresse.`, unklar.map((p) => ({ text: `${p.name}: ${p.baustelle}, es fehlt: ${p.fehlt.join(", ") || "Adresse"}`, ziel: UK })), { ziel: UK });
-      return satz(`${wort}: ${offen.length ? zahlWort(einmal(offen.map((p) => p.name)).length, "Person braucht", "Personen brauchen") : "Niemand braucht"} noch ein Bett${unklar.length ? `, bei ${unklar.length} fehlt eine Adresse` : ""}.`,
+      return satz(`${wort}: ${offen.length ? zahlWort(einmal(offen.map((p) => p.name)).length, "Person braucht", "Personen brauchen") : "Niemand braucht"} noch ein Bett${unklar.length ? `, bei ${zahlWort(einmal(unklar.map((p) => p.name)).length, "Person", "Personen")} ist der Bedarf zu klären` : ""}.`,
         [...offen.map((p) => ({ text: `${p.name}: ${p.baustelle}, ${spanne(p.von, p.bis)}, ${nacht(p.naechte)}${p.andereBaustelle ? ", hat ein Bett auf einer anderen Baustelle" : ""}`, ziel: UK })),
           ...unklar.map((p) => ({ text: `${p.name}: ${p.baustelle}, nicht zu beurteilen, es fehlt: ${p.fehlt.join(", ") || "Adresse"}`, ziel: UK }))], { ziel: UK });
     },
@@ -59,7 +57,12 @@ export const UNTERKUNFT = {
       // Une période : le plus petit nombre de places libres sur ses jours.
       const l = H.map((u) => ({ u, kap: +u.plaetze || 0, zu: tage.map((t) => unterkunftStatus(u, U.zuordnungen, mittag(t))).find((s) => s !== "Aktiv" && s !== "Voll"), frei: Math.min(...tage.map((t) => kapazitaetsBilanz(u, U.zuordnungen, mittag(t)).frei)) }));
       const frei = l.filter((h) => !h.zu && h.frei > 0).sort((a, b) => b.frei - a.frei), ohne = l.filter((h) => !h.kap), summe = frei.reduce((s, h) => s + h.frei, 0);
-      return satz(frei.length ? `${z.wort}: ${zahlWort(frei.length, "Haus hat", "Häuser haben")} Platz, zusammen ${zahlWort(summe, "freies Bett", "freie Betten")}.` : `${z.wort}: Kein Haus hat ein freies Bett.`,
+      const belegt = H.map((u) => ({ u, kap: +u.plaetze || 0, n: Math.max(...tage.map((t) => kapazitaetsBilanz(u, U.zuordnungen, mittag(t)).tatsaechlich)) }));
+      if (/(?<!un)belegt|occup|zajet|zajęt|ocupat|dolu/i.test(x.f.text || "") && !/\bfrei/i.test(x.f.text || "")) {
+        const n = belegt.reduce((s, h) => s + h.n, 0), kap = belegt.reduce((s, h) => s + h.kap, 0);
+        return satz(`${z.wort}: ${zahlWort(n, "Bett ist", "Betten sind")} belegt${kap ? ` von ${kap}` : ""}.`, belegt.map((h) => ({ text: `${h.u.name}: ${h.n}${h.kap ? ` von ${h.kap}` : ""} belegt`, ziel: UK })), { ziel: UK, ...(ohne.length ? { grenze: `Ohne eingetragene Plätze: ${ohne.map((h) => h.u.name).join(", ")}.` } : {}) });
+      }
+      return satz(frei.length ? `${z.wort}: ${zahlWort(summe, "Bett ist", "Betten sind")} frei, in ${zahlWort(frei.length, "Haus", "Häusern")}.` : `${z.wort}: Kein Haus hat ein freies Bett.`,
         [...frei.map((h) => ({ text: `${h.u.name}${txt(h.u.baustelle) ? ` (${txt(h.u.baustelle)})` : ""}: ${h.frei} von ${h.kap} frei`, ziel: UK })), ...l.filter((h) => h.zu).map((h) => ({ text: `${h.u.name}: ${h.zu}`, ziel: UK }))],
         { ziel: UK, ...(ohne.length ? { grenze: `Ohne eingetragene Plätze: ${ohne.map((h) => h.u.name).join(", ")}.` } : {}) });
     },

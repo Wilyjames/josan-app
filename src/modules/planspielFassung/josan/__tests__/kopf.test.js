@@ -30,7 +30,9 @@ describe('la porte', () => {
     const f = await zwillingAntwort(q, CHEFIN, { alt, werk: W, zeig: (x) => bilder.push(x.saetze.at(-1).text), lesung: { holen: async (_p, zeig) => { zeig({ ...b, quelle: 'letzte' }); await new Promise((r) => setTimeout(r, 20)); return b } } }); expect(bilder).toEqual(['Stand 22.12.2026 14:03 Uhr. Ich lese gerade neu.']); expect(f.saetze.at(-1).text).toBe('Gelesen 22.12.2026 14:03 Uhr.')
     const spaet = []; await zwillingAntwort(q, CHEFIN, { alt, werk: W, zeig: () => spaet.push(1), lesung: { holen: async (_p, zeig) => { zeig({ ...b, quelle: 'letzte' }); return b } } }); await new Promise((r) => setTimeout(r, 20)); expect(spaet).toEqual([])
     // ce que la ville ne sait pas : la réponse d'hier, sans rien ajouter
-    expect(await zwillingAntwort({ q: { art: 'wenn', wer: 'niemandsname' }, fall: null }, CHEFIN, { alt, werk: W, lesung: { holen: async () => b } })).toEqual(alt()); W.halt()
+    expect(await zwillingAntwort({ q: { art: 'wenn', wer: 'niemandsname' }, fall: null }, CHEFIN, { alt, werk: W, lesung: { holen: async () => b } })).toEqual(alt())
+    // « Wer kann … übernehmen? » sans Schicht ouverte : la réponse de Josan, et le chemin vers la semaine de la ville
+    const w = await zwillingAntwort({ q: { art: 'einspringen', text: 'Wer kann am 01.02.2031 die 325 übernehmen?', nurOffen: true }, fall: null }, CHEFIN, { alt, werk: W, lesung: { holen: async () => b } }); expect([w.saetze, w.gesten.map((g) => g.ziel)]).toEqual([alt().saetze, [{ haus: 'wochenplan' }]]); expect(zielRein(w.gesten[0].ziel)).toBeTruthy(); W.halt()
   })
 })
 describe('la lecture', () => {

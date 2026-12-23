@@ -17,6 +17,9 @@ const buero = (kontext) => zwillingEinsAn() && !!kontext && BUERO_PROFILE.includ
 const heuteBerlin = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
 export const WARTET = Object.freeze({ sprache: 'de', art: 'antwort', saetze: [{ text: 'Ich schaue in den Zwilling …', kopf: true }], gesten: [] })
 
+/** « Wer kann … übernehmen? » sans Schicht ouverte : Josan dit qui est libre, et un doigt mène à la semaine dans la ville. */
+const mitWeg = (f, q) => (q && q.nurOffen && f && f.art === 'antwort' ? { ...f, gesten: [...(f.gesten || []), { id: 'zwilling', art: 'zwilling', ziel: { haus: 'wochenplan' }, text: 'Im Planspiel öffnen: Wochenplan' }] } : f)
+
 /** null : la question d'hier, la réponse d'hier. Sinon { q, fall } ; q null : seulement le cas apporté par la page, dit après la réponse d'hier. */
 export function zwillingFragt(text, kontext) {
   if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && q.art === 'liegt' ? { q, fall: null } : null }   // LA liste est à chaque profil du bureau ; le reste, à qui ouvre la ville
@@ -32,7 +35,7 @@ export async function zwillingAntwort(v, kontext, { alt, zeig = () => {}, lesung
   let nr = 0, M = null
   const bau = async (b) => {
     const { antwortAus, mitFall, mitStand } = M, rechne = (f) => (werk || M.werk).frage(b, f), heute = (b.kern && b.kern.heute) || heuteBerlin(jetzt()), stadt = v.q ? await antwortAus(v.q, b, rechne, { heute, echt: heuteBerlin(jetzt()), fallOffen: v.fall || fallNehmen(jetzt()) }) : null
-    const f = await mitFall(stadt || alt(), v.fall, b, rechne); return stadt || v.fall ? mitStand(f, b) : f
+    const f = await mitFall(stadt || mitWeg(alt(), v.q), v.fall, b, rechne); return stadt || v.fall ? mitStand(f, b) : f
   }
   try {
     M = await teile(); const b = await (lesung || M.lesung).holen(kontext.drole, (b0) => { const n = ++nr; bau(b0).then((f) => { if (n === nr) zeig(f) }, () => {}) })
