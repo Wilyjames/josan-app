@@ -7,7 +7,7 @@ export const JOSAN_CSS = `
 .jf-logo{height:52px;width:auto}
 .jf-firma{display:flex;flex-direction:column;align-items:flex-end;font-size:var(--fs-sm);text-align:right;gap:1px}
 .jf-titel{margin:6px 0 0;font-size:var(--fs-2xl)}
-.jf-unter{margin:2px 0 8px;font-size:var(--fs-md);color:var(--mute,#64748b)}
+.jf-unter{margin:2px 0 8px;font-size:var(--fs-md);color:var(--tx-muted)}
 .jf-ab{border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:10px 12px;margin:10px 0}
 .jf-ab h4{margin:0 0 8px;font-size:var(--fs-md)}
 .jf-zeile{display:grid;grid-template-columns:230px 1fr;gap:6px 12px;align-items:center;padding:4px 0}

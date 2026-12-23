@@ -103,7 +103,7 @@ export const BLATT_RAND = 16;
 /** Ce qu une ligne coute autour de son texte : le rembourrage de la feuille
  *  (4 + 4), ses bords (1 + 1), le rembourrage de la ligne (8 + 8), l ecart
  *  et la coche (8 + 16), le defileur fin (10). */
-export const ZEILE_ZUGABE = 60;
+export const ZEILE_ZUGABE = 72;   // 23.12 CSS-BUERO : 60 + 12, la feuille premium (refonte/menues.js) a plus de marge
 
 /** @param {number} knopfBreite  la largeur du bouton
  *  @param {number} inhaltBreite la largeur de la ligne la plus longue (texte seul)

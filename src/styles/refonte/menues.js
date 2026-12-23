@@ -51,6 +51,7 @@ ${F}>.modal-h .antrag-ic{width:36px;height:36px;border-radius:12px;font-size:16p
 ${F}>.modal-h .m-x{width:36px;height:36px;border-radius:12px;color:var(--tx-muted);font-size:20px}
 ${F}>.modal-h .m-x:hover{background:var(--me-wahl);color:var(--tinte)}
 ${F}>.m-actions,[data-theme=dark] ${F}>.m-actions{margin-top:24px;padding:16px 24px;border-top:1px solid var(--linie-weich);background:transparent}
+${F} table button{white-space:nowrap}
 /* ── 4 · la recherche dans toute l'app : une liste, plus des boîtes ── */
 .modal.suche-modal>.suche-feld{width:calc(100% - 48px);min-height:48px;margin:4px 24px 0;font-size:15px}
 .modal.suche-modal>:is(.suche-hinweis,.suche-leer){margin:8px 24px 0;padding:0;border:0;background:transparent;color:var(--tx-muted);font-size:12.5px}
