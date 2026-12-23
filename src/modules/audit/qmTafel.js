@@ -26,7 +26,7 @@ export function zeileVon(f, heute, profil = "qm", nachfassen = null) {
     folge: f.sonst, bis, seit: f.ueberfaellig ? f.bis : null, tag: f.ueberfaellig ? f.bis : f.tag || f.bis, warumDu: wer && wer === profil ? "Dran bist du." : wer ? `Dran ist ${DROLE_LABEL[wer] || wer}.` : "Wer dran ist, ist nicht eingetragen.",
     geste: f.tun, ziel, regel: f.regel, schwere: f.schwere, dringend: f.ueberfaellig, anzahl: 1, dran: wer || null, person: f.wen, warum: f.warum, quelle: f.quelle, such: ziel.anker === "nk.dossier" && f.ziel.nk ? [`nk:${f.ziel.nk}`] : [],
     lage: { wen: [f.wen, f.wo, f.objekt !== f.wen ? f.objekt : null, f.stueck > 1 ? `${f.stueck} Stück` : ""].filter(Boolean).join(" · "), seit, bis: f.ueberfaellig ? `überfällig seit ${bis}` : bis || "", warum: f.warum || "", quelle: f.regel === "abweichung" ? "aus dem Abweichungsregister" : "aus der gemeinsamen Lage" },
-    ...(f.teil === 3 ? {} : { auch: [...(nachfassen && kannNachfassen(f, profil) ? [{ geste: `Bei ${DROLE_LABEL[wer]} nachfassen`, tun: () => nachfassen(f) }] : []), { geste: "Als Abweichung festhalten", ziel: { view: QM_REGISTER, anker: "nk.panel.erfassen", reiter: null, pfad: `/${QM_REGISTER}` }, vorlage: vorlageVon(f) }] }),
+    ...(f.teil === 3 ? {} : { auch: [...(nachfassen && kannNachfassen(f, profil) ? [{ geste: `Bei ${DROLE_LABEL[wer]} nachfassen`, tun: () => nachfassen(f) }] : []), { geste: "Als Abweichung festhalten", such: ["nk.panel.erfassen"], ziel: { view: QM_REGISTER, anker: "nk.panel.erfassen", reiter: null, pfad: `/${QM_REGISTER}` }, vorlage: vorlageVon(f) }] }),
   };
 }
 

@@ -878,7 +878,7 @@ function ErfassenPanel({ vorlage = null, baustellen, mitarbeiter, busy, onAbbrec
       onSenden={() => onErfassen({
         herkunft, ziel: { art: zielArt, id: zielId, bezeichnung }, titel, beschreibung,
       })}>
-      <Feld label="Herkunft" anker="nk.panel.herkunft">
+      {vorlage && !herkunft ? <p className="nk-d-grund" role="status" data-anker="nk.panel.fehlt">{tt("Wähle noch die Herkunft, dann „Erfassen“.")}</p> : null}<Feld label="Herkunft" anker="nk.panel.herkunft">
         <JosanWahl className="nk-inp" value={herkunft} onChange={(e) => setHerkunft(e.target.value)}>
           <option value="">{tt("Bitte wählen")}</option>
           {Object.keys(NK_HERKUNFT).map((h) => (
