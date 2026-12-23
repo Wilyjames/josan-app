@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { startDatum, startKw } from "../../../lib/smart/startseite.js";
 import { HORIZONT } from "../../../lib/smart/lage.js";
-import { Zn, ZnAbschnitt, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen } from "../../zwillingNeu/kern/Karten.jsx";
+import { Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
 import { tonVon } from "../../zwillingNeu/kern/ton.js";
 import { dimensionenVon, horizonteVon } from "../lageListe.js";
 import "../lage-neu.css";
@@ -96,11 +96,14 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
       <div className="lgn-raster">
         <div className="lgn-spalte">
           <ZnAbschnitt titel={tt("Was jetzt bei dir liegt")} neben={nochNicht ? null : `${l.eintraege.length} ${tt("offen")}`} data-anker="lage.liegt">
+            {l && l.hinweis ? <p className="zn-hinweis">{tt(l.hinweis)}</p> : null}
             {nochNicht ? <p className="zn-hinweis" role="status">{tt("Wird gelesen …")}</p>
               : da ? <ZnListe eintraege={l.vorn} oeffnen={oeffnen} />
                 : <p className="zn-hinweis" data-leer="">{tt(l.nichtGelesen.length ? "Soweit gelesen, liegt nichts bei dir." : "Bei dir liegt gerade nichts.")}</p>}
             {!nochNicht && l.vertagt.length ? <p className="zn-satz">{tt("Auf später gelegt")}: {l.vertagt.length}</p> : null}
+            {nochNicht ? null : <ZnZeit stand={l.stand} />}
           </ZnAbschnitt>
+          {nochNicht ? null : <ZnAndere andere={l.andere} oeffnen={oeffnen} />}
           {tag}
           {rest > 0 ? <ZnAbschnitt titel={tt("Nach Thema")} data-anker="lage.themen">
             <ZnGruppen gruppen={themen ? l.gruppen : l.gruppen.slice(0, THEMEN)} oeffnen={oeffnen} />

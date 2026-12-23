@@ -1,16 +1,12 @@
-// S5-LAGE · 23.12.2026 — la liste commune, vivante : refaite quand le serveur a donné un nouvel état, quand un « Später »
-//  s'écrit, et avec l'heure (`takt`). Clé éteinte : null, aucun calcul. Aucune lecture de plus.
-import { useMemo, useSyncExternalStore } from "react";
-import { zustandAbonnieren, zustandVersion } from "../zwillingZustand/zustand.js";
-import { geraeteSpeicher } from "./speicher.js";
-import { lageListe } from "./lageListe.js";
+// S5-LAGE · 23.12.2026 — la liste commune, vivante, pour la coque (lageQuelle.js). Clé éteinte : null, aucun calcul, aucun abonnement.
+import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { lageQuelle } from "./lageQuelle.js";
 
-export function useLageListe({ an, drole, takt = 0, spaeter = 0, dazu = null }) {
-  const version = useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion);
-  return useMemo(() => {
-    if (!an || !drole) return null;
-    try { return lageListe({ drole, speicher: geraeteSpeicher(), dazu: dazu || {} }); } catch (e) { console.error("[lage]", e); return null; }
-    // version, takt et spaeter : les trois raisons de refaire la liste, jamais lues dans le calcul
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [an, drole, version, takt, spaeter, dazu]);
+const RUHE = () => () => {}, NICHTS = () => null;
+/** `takt`, `spaeter` : la minute et les « Später » de la coque ; la liste est relue, et l'écran refait seulement si elle a changé. */
+export function useLageListe({ an, drole, takt = 0, spaeter = 0 }) {
+  const q = useMemo(() => (an && drole && drole !== "mitarbeiter" ? lageQuelle(drole) : null), [an, drole]);
+  const liste = useSyncExternalStore(q ? q.abonnieren : RUHE, q ? q.stand : NICHTS, q ? q.stand : NICHTS);
+  useEffect(() => { if (q) q.neu(); }, [q, takt, spaeter]);
+  return liste;
 }
