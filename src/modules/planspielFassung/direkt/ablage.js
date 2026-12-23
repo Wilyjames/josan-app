@@ -10,7 +10,7 @@ export const ABLAGE_ABSTAND_MS = 5 * 60_000   // un passage direct toutes les qu
 /** → { teile: { d1: …, … }, gelesen: ms } ; { teile: null, grund } si rien n'est rangé, si c'est refusé ou illisible. */
 export async function letzteLesung(sb, fassung, namen = null) {
   try {
-    let q = sb.from("planspiel_fassung").select("teil,inhalt,hinterlegt_am").like("fassung", `${fassung}.%`)
+    let q = sb.from("planspiel_fassung").select("teil,inhalt,hinterlegt_am").like("fassung", `${fassung}.*`)
     if (namen) q = q.in("teil", namen)
     const { data, error } = await q
     if (error) return { teile: null, grund: error.code === "42501" ? "für dein Profil nicht sichtbar" : "nicht gelesen" }

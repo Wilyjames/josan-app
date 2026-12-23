@@ -77,7 +77,7 @@ describe('letzte Lesung', () => {
     expect(await letzteNeu({}, { code: async () => { throw new Error('x') } }).holen()).toBe(null)
   })
   it('holt sie zurück: d1 und d2 gepackt, d3 offen, damit die Bühne einsetzt, wer davor sitzt', async () => {
-    const p = (t) => zlib.deflateRawSync(Buffer.from(t)).toString('base64'), z = ['d1', 'd2', 'd3'].map((teil) => ({ teil, inhalt: p(`{"ä":"${teil}"}`), hinterlegt_am: '1970-01-01T00:00:11.000Z' })), sb = { from: () => ({ select: () => ({ like: (_, m) => ({ in: async () => ({ data: m === '0a1b2c3d.%' ? z : [] }) }) }) }) }
+    const p = (t) => zlib.deflateRawSync(Buffer.from(t)).toString('base64'), z = ['d1', 'd2', 'd3'].map((teil) => ({ teil, inhalt: p(`{"ä":"${teil}"}`), hinterlegt_am: '1970-01-01T00:00:11.000Z' })), sb = { from: () => ({ select: () => ({ like: (_, m) => ({ in: async () => ({ data: m === '0a1b2c3d.*' ? z : [] }) }) }) }) }
     expect(await letzteNeu(sb, { code: async () => '0a1b2c3d' }).holen()).toEqual({ d1: p('{"ä":"d1"}'), d2: p('{"ä":"d2"}'), d3: '{"ä":"d3"}', gelesen: 11000 })
   })
   it('eine Quelle, die diesem Konto zu ist, hindert das Hinterlegen nicht und bleibt benannt ; eine Panne hindert es', async () => {
