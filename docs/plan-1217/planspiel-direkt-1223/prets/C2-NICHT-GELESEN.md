@@ -1,6 +1,26 @@
+PRÊT · app_config pas lue : aucun automate n'écrit · c2/fix-app-config-ungelesen-1223 @ 0c42e57d161692585df71fbea52a003617962004 · base 95cbba9b7a7, contient 84bcfdff1c5 (COORD4)
+
+**La cause** : quand `app_config` tombe, `schalterAn` répond « non » à tout. `ln:auf_kommando` et `dokument:nachfuehren_auf_kommando`, allumées en production, retiennent justement « Wochenplan (automatisch) ». Non lues, elles passaient pour éteintes, et l'automate écrivait au nom de la personne connectée.
+**La réparation** : une seule porte, `src/lib/automatikTor.js`. Tant qu'aucune carte n'a été lue, aucun automate n'écrit ; il repart seul quand la carte arrive. Les clés déjà lues gardent leur valeur si une relecture tombe. Les gestes d'une personne passent toujours. Liste complète : `docs/plan-1217/AUTOMATIK-TOR-1223.md`.
+**Derrière la porte** : toutes les sentinelles de la coque (Material, Fuhrpark, Kraftstoff, Abwesenheit, Unterkunft, Koordination, Übertrag), alertes d'échéance, types standard, dossiers, absences, photo hebdomadaire du Bilanz, bascule du Schwarzes Brett, Autopilote Ressourcen, bande du Zwilling, Kraftstoff, Fahrgemeinschaft, Statistik, Projektierung. `komm_autopilot` ne fait que lire côté navigateur : rien à retenir.
+**Ce qui va plus loin que 84bcfdff1c5** : `planFolger.js` et `nachfuehrenAufKommando.js` restent ceux de COORD4. En plus, App.jsx relance le passage du plan dès que la carte arrive.
+
+**Essai de C4-ABNAHME-3** (`ohne-schalter.mjs`) : avant 9 documents, 9 lignes au Verlauf, 5 lots de cloches ; après 0, 0, 0.
+**503 au démarrage, retour, 503 pendant l'usage** (`scripts/automatik-tor-1223/app-config-503.mjs`, 14 écrans) : chefin, verwaltung, kraftstoff, lohn, einsatzleiter, unterkunft, material en 1440 ; chefin et mitarbeiter en 390. 0 document, 0 cloche, 0 ligne au Verlauf. Au retour, les 6 documents attendus naissent seuls, sans recharger.
+**À savoir sur cet essai** : 2 démarrages de chefin sur 12 ont montré une écriture d'état isolée (`anschlag_lesungen`, puis `verwaltung`), jamais revue ensuite. Explication la plus probable : une écriture que l'ancienne page avait laissée sur l'appareil. Le mécanisme est prouvé (`HALTEN=1`), et les appels automatiques de ces deux écritures sont tous derrière la porte ; ces deux cas-là n'ont pas pu être rejoués.
+**Tests** : 2763 fichiers voisins joués ; les rouges de ce lot sont corrigés, puis 238 fichiers touchés rejoués en UTC et Berlin. Restent 3 rouges qui ne viennent pas de ce lot (fichiers de planspielFassung et leitstandPremium) : `b6bis-wa-leser-garde`, `k713-1215`, `k436-gemeldet`.
+
+**Production, comptages seulement, rien changé ni effacé** : les deux clés sont allumées depuis le 16.11.2026 au moins. Depuis, 7 documents portent « Wochenplan (automatisch) » : 4 LNW-INFRAGO le 12.12.2026 à 00:45, puis 2 Baustellen-Checklisten et 1 LNW-INFRAGO le 19.12.2026 à 15:34. Pour ceux du 19.12, c'est presque sûrement cette panne ; ceux du 12.12 peuvent avoir été commandés. Aucun lot de cloches anormal. **Le Chef décide de ce qu'on en fait.**
+
+**Reste connu** : après une panne au démarrage, les automates repartent au plus 5 minutes après le retour (rythme de relecture d'`app_config`). Pendant la panne, le geste d'une personne écrit encore par l'ancien chemin, comme avant.
+
+**Lot A, lectures tombées** : c2/direkt-gefallen-1223 @ fc5d9900d3c. Une lecture muette trouvée et corrigée (`rpc/tagesbericht_stand`). 884/884 en UTC et Berlin. Le passage complet des 112 lectures n'est pas encore rejoué sur ce sha : pas encore FINI.
+
+---
+
 PRÊT · Teile `folgen` (ROH, VORG), `wochenwelt` (WO, KO, FUNKNAME), `signale` (SIGNALE) + `nichtGelesen.js` · c2/direkt-signale-1223 @ 0fbbeb5693f · égalité 3/3, monde plein et monde sans cas · 23 + 23 + 70 ms
 PRÊT · la page dit « nicht gelesen » pour chaque partie manquante : `seite/abnahme/ausfall.mjs` 18/18 (1440), `ausfall-direkt.mjs` 10/10, `pruefen-direkt.mjs` 223/223 sur la page réunie du 23.12.
-FINI · une lecture tombée n'est plus un zéro : `direkt/gefallen.js` · c2/direkt-gefallen-1223 @ 297cc70f8f4, sur h96b @ 95cbba9b7a7 · 881/881 en UTC et Berlin
+ANCIEN ÉTAT (voir Lot A en tête) · une lecture tombée n'est plus un zéro : `direkt/gefallen.js` · c2/direkt-gefallen-1223 @ 297cc70f8f4, sur h96b @ 95cbba9b7a7 · 881/881 en UTC et Berlin
 
 **Épreuve dans l'app montée** (`ausfall-app.mjs`, 1440 et 390, clés fassung_1223 et v2_fahrzeug_kette_1223) : 34/34. Trois sources coupées pendant que la ville est ouverte : la page nomme la source, garde l'ancienne valeur, donne son heure, revient seule en 9 à 33 s. Deux coupées dès la première ouverture : « nicht gelesen », aucun 0 en haut de la page.
 **Épreuve des lectures** (`ausfall-lesungen.mjs`) : les 111 lectures coupées une par une, 0 muette. Joué avant les deux dernières retouches (relance seule dans le même passage, `rest`), pas rejoué en entier depuis.
