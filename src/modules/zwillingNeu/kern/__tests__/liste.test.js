@@ -145,7 +145,7 @@ describe("die Karten bleiben liegen", () => {
 describe("die Direktion und der Stand", () => {
   const T = { ...teile, FILES: { chefin: { faelle: teile.FILES.fuhrpark.faelle } } }, gf = (t = T) => wasLiegtBei({ profil: "chefin", teile: t, jetzt });
   it("Eilig bei anderen steht für sich, nicht unter den eigenen, und nichts steht zweimal", () => {
-    const r = gf(); expect(r.andere.map((e) => e.id)).toEqual(["niemand-musterstadt-nord", "zusage-fehlt"]); expect(r.andere[0].warumDu).toBe("Zuständig ist Einsatzleitung. Noch niemand hat es übernommen."); expect(r.eintraege.some((e) => e.bei)).toBe(false); expect(r.andere.every((e) => e.ziel.text)).toBe(true);
+    const r = gf(); expect(r.andere.map((e) => e.id)).toEqual(["niemand-musterstadt-nord", "zusage-fehlt"]); expect(r.andere[0].warumDu).toBe("Zuständig ist Einsatzleitung. Noch niemand hat es übernommen."); expect(r.andere.every((e) => e.dran === e.bei)).toBe(true); expect(r.eintraege.some((e) => e.bei)).toBe(false); expect(r.andere.every((e) => e.ziel.text)).toBe(true);
     expect(el().andere).toBe(null); expect(gf({ FILES: T.FILES }).andere).toBe(null);
   });
   it("was jemand übernommen hat, ist nicht mehr dabei", () => {
