@@ -91,7 +91,7 @@ export const MODUL_KARTE = Object.freeze({
   assistent: m("Zwilling", "Josan", "", { ohneBand: true }),
   konto: m("Zwilling", "Mein Konto", "", { ohneBand: true }),
   showroom: m("Zwilling", "Showroom", "", { ohneBand: true }),
-  mein_zwilling: m("Zwilling", "Mein Zwilling", "", { ohneBand: true }),
+  mein_zwilling: m("Zwilling", "Mein Überblick", "", { ohneBand: true }),
   tagesbericht: m("Zwilling", "Mein Tagesbericht", "", { ohneBand: true }),
   tagesberichte_team: m("Zwilling", "Leitwerk", "", { ohneBand: true }),
   tagesbericht_stand: m("Zwilling", "Tagesbericht · Stand", "", { ohneBand: true }),

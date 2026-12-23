@@ -206,11 +206,17 @@ function Zuletzt({ v, jetzt, darf, laeuft, onZurueck }) {
   );
 }
 
+const LEER = Object.freeze({ mein: null, sicht: null, liste: [], h: null, v: null });
+/** Ce que CE profil voit : les données sans ce qui n'est pas à lui, ses Bereiche (le plus d'Abläufe d'abord), son jour, ce qui a été réglé chez lui. `mein` null : la direction, tout. */
+function sichtVon(d, profil) {
+  if (!d || d.fehler) return LEER;
+  const zustaendig = mitLohn(d.zustaendig, d.pult), mein = eigeneVon(zustaendig, profil), sicht = { ...d, zustaendig, pult: pultFuer(d.pult, mein), heute: heuteFuer(d.heute, mein) };
+  const alle = bereiche(sicht).filter((b) => b.id !== "lohn" || siehtLohn(profil)), liste = mein ? [...alle].sort((a, b) => b.ablaeufe - a.ablaeufe) : alle, verlauf = verlaufSicht(sicht.verlauf, sicht.pult);
+  return { mein, sicht, liste, h: heuteSicht(sicht.heute, sicht.pult), v: verlauf && mein ? verlauf.filter((x) => x.fuer.some((id) => id === "global" || liste.some((b) => b.id === id))) : verlauf };
+}
+
 export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, onUebernehmen, onAlles, onZurueck, onAuftragZurueck, onNeu, kannZurueck = () => false, meinsAuf = null, onMehr = null, profil = null }) {
-  // chaque profil : ses Bereiche, ses Abläufe (fuerWen.js) ; la direction : tout
-  const mein = useMemo(() => (d && !d.fehler ? eigeneVon(mitLohn(d.zustaendig, d.pult), profil) : null), [d, profil]), sicht = useMemo(() => (d && !d.fehler ? { ...d, pult: pultFuer(d.pult, mein), heute: heuteFuer(d.heute, mein), zustaendig: mitLohn(d.zustaendig, d.pult) } : null), [d, mein]);
-  const liste = useMemo(() => { if (!sicht) return []; const l = bereiche(sicht).filter((b) => b.id !== "lohn" || siehtLohn(profil)); return mein ? l.sort((a, b) => b.ablaeufe - a.ablaeufe) : l; }, [sicht, mein, profil]);
-  const h = useMemo(() => (sicht ? heuteSicht(sicht.heute, sicht.pult) : null), [sicht]), v = useMemo(() => { const l = sicht ? verlaufSicht(sicht.verlauf, sicht.pult) : null; return l && mein ? l.filter((x) => x.fuer.some((id) => id === "global" || liste.some((b) => b.id === id))) : l; }, [sicht, mein, liste]);
+  const { mein, sicht, liste, h, v } = useMemo(() => sichtVon(d, profil), [d, profil]);   // chaque profil : ses Bereiche, ses Abläufe (fuerWen.js) ; la direction : tout
   if (!d) return <Zn className="zn zst"><header className="zst-lage" data-wartet=""><SignalBild /><div className="zst-lage-text"><h2 role="status">{tt("Wird gelesen …")}</h2></div></header></Zn>;
   if (d.fehler) return <Zn className="zn zst"><div className="zst-nichtda"><p role="alert">{tt(d.code === "42501" ? "Diese Seite ist für dein Profil nicht offen." : "Die Steuerung ist gerade nicht gelesen. Ob dein Zwilling arbeitet, ist hier nicht bekannt.")}</p>{d.code === "42501" ? null : <Knopf onClick={onNeu}>{tt("Noch einmal lesen")}</Knopf>}</div>{onMehr ? <Knopf art="text" onClick={onMehr}>{tt("Alle weiteren Einstellungen")}</Knopf> : null}</Zn>;
   const darf = d.darf === true, darfStopp = planspielRechteAn() ? d.darfStopp === true : darf;

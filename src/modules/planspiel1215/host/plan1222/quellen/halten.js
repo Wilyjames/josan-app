@@ -27,7 +27,7 @@ const SAMMELN_MS = 400;
 /** Le mot allemand de chaque source (l'écran ne montre jamais une clé de code). */
 export const QUELLE_NAME = Object.freeze({
   leitstand: "Leitstand mit Wochenplan", soll: "Soll der Leitung", regler: "Regler und Fristen", selbst: "Selbstständigkeit",
-  autonomie: "Stufe je Signal", meinZwilling: "Mein Zwilling", dossiers: "Laufende Dossiers", modelle: "Modelle der Abläufe",
+  autonomie: "Stufe je Signal", meinZwilling: "Mein Überblick", dossiers: "Laufende Dossiers", modelle: "Modelle der Abläufe",
   eskalation: "Eskalation", draehte: "Verbindungen", netzVerlauf: "Verlauf der Vernetzung", verteilung: "Verteilung der Aufgaben",
   ereignisStarts: "Automatisch gestartete Abläufe", katalog: "Katalog der Signale", verteilungLesung: "Verteilung je Profil",
   autopilotStufen: "Stufen des Autopiloten", baustellenNamen: "Baustellen der Stammdaten", innenStamm: "Mitarbeiter der Stammdaten", einstellenStamm: "Namen der Funktionen",
