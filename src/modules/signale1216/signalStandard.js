@@ -58,6 +58,7 @@ const HAUS = {
     tausch_zurueckgezogen | Schichttausch zurückgezogen | auskunft`,
   "wochenplan plan": `
     schicht_kritisch | Schicht in Gefahr | vortag
+    austritt_schichten_offen | Schichten nach einem Austritt neu besetzen | vortag | plan
     schicht_bestaetigung | Antwort zu einer Schicht | auskunft
     schicht_uhrzeit_geaendert | Uhrzeit einer Schicht geändert | auskunft
     schicht_nicht_durchgefuehrt | Schicht nicht durchgeführt | person | durchfuehrung

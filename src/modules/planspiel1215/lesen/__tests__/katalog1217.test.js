@@ -38,7 +38,7 @@ describe("D1 · catalogue 1217 pour la ville", () => {
     const ids = V2_1216.ablaeufe.map((a) => a.id);
     // 23.12.2026 : KATALOG_1217 est la copie figée du 22.12. (clé D1 absente). Les gestes nés depuis n'y sont pas ; chacun est nommé ici
     // et doit avoir sa ligne dans le catalogue du jour, celui que lit la production.
-    const SEITHER = ["projekte_vertragsdaten"];   // le seul que la base reçoit aussi (20261223181000) ; les trois autres sont dans les dissections D1 et D2
+    const SEITHER = [];   // « Vertragsdaten speichern » (20261223181000) est rangé au pas 7 de « Projekt aufsetzen » (20261223652000) : plus d'Ablauf à part
     const HEUTE = JSON.parse(fs.readFileSync("src/modules/planspiel1215/lesen/ablaeufeKatalog1217.gen.json", "utf8"));
     expect(Object.keys(HEUTE.passage).sort()).toEqual([...ids].sort());
     expect([...Object.keys(KATALOG_1217.passage), ...SEITHER].sort()).toEqual([...ids].sort());

@@ -25,9 +25,9 @@ export const BILANZ_CSS = `
 .zq1b-zeile[data-urteil="haelt"] .zq1b-marke{background:color-mix(in oklab,var(--tbd-ok,var(--st-ok)) 14%,var(--tbd-card,var(--flaeche)));color:var(--tbd-ok,var(--st-ok))}
 .zq1b-zahlen{font-size:var(--tbd-t-sm,var(--fs-sm));color:var(--tbd-body,var(--tx-body));font-variant-numeric:tabular-nums}
 .zq1b-text{margin:0;font-size:var(--tbd-t-sm,var(--fs-sm));line-height:1.45;color:var(--tbd-body,var(--tx-body))}
-.zq1b-grund{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s2,8px) var(--tbd-s3,12px);min-width:0}
+.zq1b-grund{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s2,.5rem) var(--tbd-s3,.75rem);min-width:0}
 .zq1b-grund>p{flex:1 1 20rem;min-width:0}
-.zq1b-knopf{min-height:2.375rem;padding:0 var(--tbd-s4,16px);border:1px solid var(--tbd-line,var(--linie));border-radius:999rem;background:var(--tbd-card,var(--flaeche));color:var(--tbd-ink,var(--tinte));font:inherit;font-size:var(--tbd-t-sm,var(--fs-sm));font-weight:600;cursor:pointer}
+.zq1b-knopf{min-height:2.375rem;padding:0 var(--tbd-s4,1rem);border:1px solid var(--tbd-line,var(--linie));border-radius:999rem;background:var(--tbd-card,var(--flaeche));color:var(--tbd-ink,var(--tinte));font:inherit;font-size:var(--tbd-t-sm,var(--fs-sm));font-weight:600;cursor:pointer}
 @media(pointer:coarse){.zq1b-knopf{min-height:2.75rem}}
 .zq1b-leer{margin:0;font-size:var(--tbd-t-sm,var(--fs-sm));color:var(--tbd-muted,var(--tx-muted))}
 `;
