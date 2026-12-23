@@ -251,3 +251,6 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 ## einstellen, la preuve des réglages : `ff6f059e3a1` (h97b déjà dedans)
 - Trois clés neuves, éteintes : `fix:profilziel_wirkt_1223`, `fix:hausregeln_wirken_1223`, `fix:stufe_loesen_1223` (cette dernière après 20261223150800). Les trois : à allumer.
 - Preuve et liste : `prets/C2-EINSTELLEN.md`, `prets/JOSAN-Einstellungen.xlsx`.
+
+## C2-JAHRESWECHSEL, FINI
+- **`c2/jahreswechsel-1223` @ 26a4bfb901d (PRÊT, remplace 5a22c057097 et 547fee037e4)**. En plus de 5a22c057097 : dd8e43b3cee (une Absage ne touche que son jour) et 26a4bfb901d (la Lage lit les confirmations). Aucune clé ni migration en plus de `20261223144000`. Fiche : `prets/C2-UEBUNG.md`, points ouverts O1 à O7.
