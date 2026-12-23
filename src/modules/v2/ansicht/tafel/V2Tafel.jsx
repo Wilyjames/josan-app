@@ -14,7 +14,7 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js"; import { datumAnzeige } from "../datumAnzeige.js";   /* I146c : fix:datum_anzeige_1219 (AUS : valeur telle quelle, à l'octet) */
 import { V2Stil, NeuMarke, KopieBand } from "../Teile.jsx";
 import { datenWahl, v2EchteDatenAn } from "../../anschluss/schalter.js"; import { ohneKopieAn } from "../ohnekopie/schalter.js";   /* C2-SANS-KOPIE (I159) : fix:v2_sans_kopie_1219 + echte_daten AN → lecture cassée = rien lu, jamais la copie ; AUS : à l'octet */
-import { v2LageFuerLeser } from "../../anschluss/lageTor.js";
+import { v2LageFuerLeser } from "../../anschluss/lageTor.js"; import { useLaufRuhig } from "../../anschluss/laufRuhig1223.js";   /* perf:app_tempo_1223 : le calcul au Worker (AUS : l'état tel quel) */
 import { useLeser } from "../../anschluss/leserHook.js";
 import { useAppStand, heuteIso } from "../../anschluss/QuellenBand.jsx";
 import { appStandZeiten } from "../../anschluss/appStand.js";
@@ -87,7 +87,7 @@ export function TafelAnsicht({ bild }) {
 
 /** Monté par tafelHost.jsx (clés AN). La source : la même que la Lage (copie 17.2 ou réel filtré par les droits). */
 export function V2Tafel() {
-  const stand = useAppStand();
+  const stand = useLaufRuhig(useAppStand(), heuteIso());
   const an = v2EchteDatenAn();
   const leser = useLeser();
   // C2-RELECTURE-ECRANS : l'horloge avance (une minute) et l'heure de lecture vient du relais — une valeur lue il y a

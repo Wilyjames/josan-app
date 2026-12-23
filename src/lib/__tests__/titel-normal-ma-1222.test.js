@@ -76,8 +76,32 @@ describe("③ les hôtes contre h90", () => {
   // fois dit (sinon la garde tombe) ; une fois retirés, le fichier est celui de h90 plus les seules lignes de ce lot.
   //  · css:v2_ma_karten_1222 (e6142b04ce9) dans MaKopfTor.jsx ; fix:datum_jjjj_1222 (65889f6fc74) dans DatencenterView.jsx ;
   //  · css:v2_reiter_ohne_emoji_1222 (95832b2c3b4) dans App.jsx, par sa propre liste fermée (ohneReiterEmoji lève sur un inconnu).
+  //  · ma:profil_ohne_akte_1223 (23.12., registre) dans ProfilMaquette.jsx : l'import et la garde devant « Profil nicht gefunden. ».
   const FREMD = {
-    "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1]],
+    "src/modules/ma-profil/ProfilMaquette.jsx": [
+      [', ohneAkteHilfeAn } from "../../ma/profilHilfen.js"; import { ProfilOhneAkte } from "./ProfilOhneAkte.jsx";', ' } from "../../ma/profilHilfen.js";', 1],
+      ['if (!me && ohneAkteHilfeAn()) { kontoOhneAkteMelden("ma-profil", meId); return <ProfilOhneAkte toast={toast} nurLesen={!!viewAs} />; } /* ma:profil_ohne_akte_1223 */ ', "", 1],
+    // MA-TELEFON (23.12.2026) : sans réseau, « gespeichert » et « gesendet » deviennent « Noch nicht gesendet » (wortOderWartet)
+      ['import { wortOderWartet } from "../../lib/ehrlicheRueckmeldung.js"; ', "", 1],
+      ['toast(tt(wortOderWartet("Profilfoto gespeichert", "foto:" + me.id)));', 'toast(tt("Profilfoto gespeichert"));', 2],
+      ['toast(tt(wortOderWartet("✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich", FUHRPARK_KEY)));', 'toast("✓ " + tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));', 1],
+      // c4/ma-nachweise-1223 : un Nachweis est une photo ou un PDF
+      ["import { dokumentAbgelaufen, nachweisDateiErlaubt, NACHWEIS_DATEI_TEXT, nachweisPruefung,", "import { nachweisPruefung,", 1],
+      ['{!(c === "g" && pr && pr.status === "ungueltig") && <span className={"mx-mst " + c}>{lab}</span>}', '<span className={"mx-mst " + c}>{lab}</span>', 1],
+      ['tt(dokumentAbgelaufen(d.ablauf) ? "abgelaufen am" : "gültig bis")', 'tt("gültig bis")', 1],
+      [' if (!nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn");', "", 1],
+      ['const f = e.target.files?.[0] || null; e.target.value = ""; if (f && !nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn"); setQf(f); }}', 'setQf(e.target.files?.[0] || null); e.target.value = ""; }}', 1],
+      // c4/ma-nachweise-1223b, INFO-STANDARD : seit wann, wer ist dran (modules/ma/infoSatz.js)
+      [' import { nachweisSatz, unterweisungSatz } from "../ma/infoSatz.js";', "", 1],
+      ['{d.fileId ? null : <small className="mx-prof-sm">{tt("Die Verwaltung hat hier nur die Daten eingetragen. Brauchst du die Datei, frag sie im Team.")}</small>}', "", 1],
+      ['{k === 0 ? <small className="mx-prof-sm">{tt("Stimmt etwas nicht? Frag die Lohnbuchhaltung im Team.")}</small> : null}', "", 1],
+      // le motif de la Verwaltung et la suite écrasaient le nom à 1440 : mêmes phrases, sous la date
+      ["{nachweisSatz(q.ablauf) && <small className=\"mx-prof-sm\" data-anker=\"ma-profil.nachweis-satz\">{tt(nachweisSatz(q.ablauf))}</small>}{pr && pr.grund && <small className=\"mx-prof-sm\">{tt(\"Verwaltung\")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className=\"mx-prof-sm\" data-anker=\"ma-profil.nachweis-folge\">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}", "", 1],
+      ["            {dateiNachreichenMoeglich(q, pr) && ", "            {pr && pr.grund && <small className=\"mx-prof-sm\">{tt(\"Verwaltung\")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className=\"mx-prof-sm\" data-anker=\"ma-profil.nachweis-folge\">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}\n            {dateiNachreichenMoeglich(q, pr) && ", 1],
+      ['{unterweisungSatz(z.ablaufAm) ? <small className="mx-prof-sm">{tt(unterweisungSatz(z.ablaufAm))}</small> : null}', "", 1]],
+    "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1],
+      // MA-TELEFON (23.12.2026) : « App installieren » (app:installieren_menue_1223, AUS)
+      [' import AppInstallieren from "../pwa/AppInstallieren.jsx";', "", 1], ['<AppInstallieren form="ma" icon={<Ic n="plus" />} />', "", 1]],
     "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2]],
   };
   const ohneFremd = (p) => {

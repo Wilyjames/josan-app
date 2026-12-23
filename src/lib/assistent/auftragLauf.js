@@ -31,6 +31,7 @@ import {
   STUFE, STAND, auftragNeu, auftragMerken, auftragSetzen, auftragPerson, auftraegeLesen,
 } from "./auftraege.js";
 import { TUER } from "./auftragKatalog.js";
+import { ausgangVon, ausgangZurueck } from "./auftragWahl.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -257,7 +258,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
         akteur: name,
         rolle: opt.akteur && typeof opt.akteur === "object" ? txt(opt.akteur.rolle) || null : null,
         ref: { auftrag: eintrag.id, aufgabe: opt.aufgabe || null, frage: opt.frage || null },
-        details: { titel: a.titel, schritte: bericht.map((b) => ({ porte: b.porte, stand: b.stand })) },
+        details: { titel: a.titel, schritte: bericht.map((b) => ({ porte: b.porte, stand: b.stand })), ...(opt.wahl === true ? { stufe: a.stufe || null, ausgang: ausgangVon(bericht) } : {}) },
       });
       spur = true;
     } catch { spur = false; }
@@ -276,7 +277,7 @@ const WIDERRUF = Object.freeze({
   [TUER.VEILLE]: { porte: "veilleZuruecknehmen", text: "Die gesetzte Wache zurücknehmen" },
   [TUER.KETTE]: { porte: "ketteAbbrechen", text: "Die begonnene Kette abbrechen" },
   [TUER.PLAN]: { porte: "planZuruecknehmen", text: "Die Änderung im Plan zurücknehmen" },
-  [TUER.UNTERKUNFT]: { porte: "unterkunftZuruecknehmen", text: "Die vorbereitete Entscheidung zurücknehmen" }, szenarioSpeichern: { porte: "szenarioVerwerfen", text: "Das gespeicherte Szenario verwerfen" },   // Z1 josan:voll_handeln_1213 : la porte n'existe que sous la clé (vollHandelnTueren.js)
+  [TUER.UNTERKUNFT]: { porte: "unterkunftZuruecknehmen", text: "Die vorbereitete Entscheidung zurücknehmen" }, bittenStellen: { porte: "bittenZurueck", text: "Die neu gestellten Anfragen zurückziehen" }, lnAnmahnen: { porte: "lnAnmahnenZurueck", text: "Die neu gestellten Anforderungen schließen" }, aufgabeAnlegen: { porte: "aufgabeWeg", text: "Die Aufgabe wieder löschen, solange niemand daran arbeitet" }, aufgabeFrist: { porte: "aufgabeFristZurueck", text: "Die alte Frist wieder setzen" }, abteilungFragen: { porte: "abteilungFragenZurueck", text: "Die Frage zurückziehen, solange sie offen ist" }, fahrzeugPeriode: { porte: "fahrzeugPeriodeWeg", text: "Den Eintrag für dieses Fahrzeug wieder löschen" }, szenarioSpeichern: { porte: "szenarioVerwerfen", text: "Das gespeicherte Szenario verwerfen" }, dauerAnlegen: { porte: "dauerBeenden", text: "Den Dauerauftrag beenden" }, dokumentAnfordern: { porte: "dokumentAnfordernZurueck", text: "Die Anforderung des Dokuments zurückziehen" }, aufgabeAblehnen: { porte: "aufgabeAblehnenZurueck", text: "Die Aufgabe wieder öffnen" }, fahrtBestaetigen: { porte: "fahrtBestaetigenZurueck", text: "Die Bestätigung der Fahrt zurücknehmen" }, wochenzielSetzen: { porte: "wochenzielWeg", text: "Das Wochenziel wieder löschen" }, massnahmeAnlegen: { porte: "massnahmeWeg", text: "Die Maßnahme zurückziehen" }, schulungAnlegen: { porte: "schulungWeg", text: "Die Schulung wieder löschen" }, unterweisungZuweisen: { porte: "unterweisungWeg", text: "Die Person wieder aus den Unterweisungen nehmen" }, materialAusgeben: { porte: "materialAusgabeStorno", text: "Die Ausgabe stornieren" }, wochenberichtSenden: { porte: "wochenberichtWeg", text: "Den Wochenbericht wieder löschen" }, werkstattTermin: { porte: "werkstattTerminWeg", text: "Den Werkstatt-Termin wieder löschen" }, josanWache: { porte: "josanWacheWeg", text: "Josan achtet nicht mehr darauf" },   // Z1 josan:voll_handeln_1213 : la porte n'existe que sous la clé (vollHandelnTueren.js)
 });
 
 /**
@@ -339,6 +340,15 @@ export async function rueckgaengigAusfuehren(lauf, opt = {}) {
         refus: { code: "tuer_verweigert", text: txt(err && err.message) || LAUF_REFUS.ohne_tuer.text },
       });
     }
+  }
+  //  S2 (23.12) `opt.wahl` : le retour est aussi une décision ; elle se lit dans ENTSCHIEDEN à côté de l'ordre (auftragWahl.js). Sans elle : hier.
+  const ausgang = opt.wahl === true && lauf && lauf.auftragId ? ausgangZurueck(bericht, vorschlaege.length) : null;
+  if (ausgang && typeof tueren.logEreignis === "function") {
+    try {
+      await tueren.logEreignis({ domaene: "assistent", aktion: "assistent_auftrag_zurueckgenommen", akteur: auftragPerson(opt.akteur) || null,
+        rolle: opt.akteur && typeof opt.akteur === "object" ? txt(opt.akteur.rolle) || null : null, ref: { auftrag: lauf.auftragId, aufgabe: null, frage: null },
+        details: { schritte: bericht.map((b) => ({ porte: b.porte, stand: b.stand })), ausgang } });
+    } catch { /* le retour est fait ; seule sa ligne manque */ }
   }
   if (typeof tueren.jaMessen === "function" && plan.some((p) => p.art !== "nichts")) Promise.resolve().then(() => tueren.jaMessen({ lauf: lauf && lauf.auftragId, ausgang: "korrigiert" })).catch(() => {});   // Z1 J3 josan:voll_handeln_1213 : l'humain défait (ou reprend par un second message) ce que Josan a fait → « korrigiert »
   return { bericht, vorschlaege, ok: bericht.every((b) => b.stand !== SCHRITT_STAND.GESCHEITERT) };

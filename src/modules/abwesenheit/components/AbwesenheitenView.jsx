@@ -7,7 +7,7 @@
 //  paie passe par les mécanismes existants (Vorschlag, Zuweisung, Cockpit,
 //  bascule « pendeln », règles n°64/n°104).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { abwesenheitSuchQuellen, abwSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */ import { darfResturlaubLesen, resturlaubJeName } from "../resturlaub.js"; import { sGet } from "../../../lib/storage.js"; import { luAn, LU_SCHALTER } from "../luSchalter.js";   // P1 P40 · QCM ABW.1
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { AbwesenheitenLage } from "../../verwaltung/components/PersonalLage.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { abwesenheitSuchQuellen, abwSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */ import { darfResturlaubLesen, resturlaubJeName } from "../resturlaub.js"; import { sGet } from "../../../lib/storage.js"; import { luAn, LU_SCHALTER } from "../luSchalter.js";   // P1 P40 · QCM ABW.1
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js"; import { feiertageZeitraum } from "../wirkung.js";
@@ -22,7 +22,7 @@ import { uid } from "../../../lib/format.js"; import JosanWahl from "../../gemei
 import { logEreignis } from "../../../lib/verlauf.js";
 // S05 (05.09.2026) — l'accusé de réception de l'AU. La relance partait déjà
 // d'ici (AbwesenheitWaechter) ; l'arrivée, elle, ne se disait à personne.
-import { notificationsRepository } from "../../notifications/repository.js"; import UrlaubArbeitHinweis from "./UrlaubArbeitHinweis.jsx"; import UrlaubAenderungen from "./UrlaubAenderungen.jsx";   // audit 10.11 Urlaub B1 (décision A) ; T06 (12.11) : les Änderungen d'Urlaub à trancher
+import { notificationsRepository } from "../../notifications/repository.js"; import UrlaubArbeitHinweis from "./UrlaubArbeitHinweis.jsx"; import UrlaubAenderungen from "./UrlaubAenderungen.jsx"; import { useIstFuerUrlaub } from "../useIstFuerUrlaub.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { allEinsaetze } from "../../../lib/woche.js";   // audit 10.11 Urlaub B1 (décision A) ; T06 (12.11) : les Änderungen d'Urlaub à trancher
 
 // dateLabel attend un OBJET Date — nos périodes sont des chaînes ISO.
 // (Bug vu en direct le 06.08 : colonnes von/bis vides dans l'Übersicht.)
@@ -179,7 +179,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
 
   if (q.isError) return <div className="hint orange" role="status" data-testid="einsatzfreigaben-nicht-geladen">⚠ {tt("Einsatz-Freigaben nicht geladen — offene Konflikte werden hier nicht angezeigt.")} <button type="button" className="btn-ghost sm" onClick={() => q.refetch()}>{tt("Erneut laden")}</button></div>;   /* rev 1111 D3 : une lecture ratée ne se lit pas comme « rien à trancher » */ if (!offen.length && !entschieden.length) return null;   // M9 (30.11) : hint orange, l'avertissement de la maison, comme la couche HINTORANGE (hier : hint warn, sans règle)
   return (
-    <section className="sec">
+    <section className="sec" data-anker="einsatzfreigaben">
       <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
         <span className="sec-t">{tt("EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT")} ({offen.length})</span>
       </div>
@@ -507,12 +507,12 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
   // comptes (vue « urlaubverw »). Sans ce droit, rien n'est lu.
   const darfRest = luAn(LU_SCHALTER.RESTURLAUB_SPALTE) && darfResturlaubLesen(drole);   // P1 P40 : sous abwesenheit:resturlaub_spalte ; AUS = rien lu, pas de colonne
   const vwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht(), enabled: darfRest });
-  const bueroQ = useQuery({ queryKey: ["lohn", "buero", "fuer-rest"], queryFn: () => sGet("state:buero", []), enabled: darfRest });   // sous BUERO_QK (lohn/buero.js:70) : chaque écriture Büro l'invalide aussitôt (n°39)
-  const rest = useMemo(() => (darfRest && vwQ.data ? resturlaubJeName({
+  const bueroQ = useQuery({ queryKey: ["lohn", "buero", "fuer-rest"], queryFn: () => sGet("state:buero", []), enabled: darfRest }); const istRest = useIstFuerUrlaub(); const abwUngelesen = useLeseFehler("state:antraege"), restUngelesen = useLeseFehler(["state:antraege", "state:buero", "state:verwaltung"]);   // A3-PERSONAL 23.12 : le même reste que Personal › Urlaub (plan et heures compris), et jamais un chiffre tiré d'une lecture tombée   // sous BUERO_QK (lohn/buero.js:70) : chaque écriture Büro l'invalide aussitôt (n°39)
+  const rest = useMemo(() => (darfRest && vwQ.data && !restUngelesen ? resturlaubJeName({ einsaetze: data && Array.isArray(data.weeks) ? allEinsaetze(data) : null, ist: istRest,
     mitarbeiter: (data && data.stammdaten && data.stammdaten.mitarbeiter) || [],
     urlaubKonto: vwQ.data.urlaubKonto || {}, antraege: antraege || [],
     buero: Array.isArray(bueroQ.data) ? bueroQ.data : [], schulungen: vwQ.data.schulungen || [],
-    sd: (data && data.stammdaten) || null }) : null), [darfRest, vwQ.data, bueroQ.data, antraege, data]);
+    sd: (data && data.stammdaten) || null }) : null), [darfRest, vwQ.data, bueroQ.data, antraege, data, istRest, restUngelesen]);
   const exportieren = () => {
     const name = `Abwesenheiten_${filterMonat || "alle"}.csv`;
     downloadText(name, csvMitBom(name, abwesenheitenCsv(gefiltert)), "text/csv;charset=utf-8");
@@ -522,7 +522,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
      (`hoch474-abwesenheiten`, 1 cit., V3 ; décision ④, forme K16), comme
      `BilanzSchirm.jsx:39`. */
   return (
-    <div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">{suchKopf}
+    <div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">{suchKopf}<AbwesenheitenLage liste={liste} heuteWeg={heute} antraege={antraege} weeks={(data && data.weeks) || null} mitarbeiter={(data && data.stammdaten && data.stammdaten.mitarbeiter) || undefined} heute={heuteTag} gelesen={!abwUngelesen} drole={drole} freigabeDarf={darfEntscheiden} auDarf={!!setAntraege} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📅")}</span>
           <span className="sec-t">{tt("ABWESENHEITEN — WER FEHLT WANN")}</span>
@@ -536,7 +536,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
           <div className="hint">{tt("Genehmigte Urlaube und Krankmeldungen sowie „kann nicht“-Tage der Mitarbeiter. Alles hier WIRKT bereits: Abwesende erscheinen nicht im Planungs-Vorschlag, werden bei der Zuweisung markiert, das Cockpit warnt — und der Lohn folgt den Regeln (Konditionen).")}</div>
           <div className="abw-heute">
             <b>{tt("Heute abwesend")} ({heute.length}):</b>
-            {!heute.length && <span className="abw-alle-da">{tt("niemand — alle an Bord")} 💪</span>}
+            {!heute.length && abwUngelesen ? <span role="status">{tt("nicht gelesen — die Abwesenheiten konnten nicht geladen werden")}</span> : !heute.length && <span className="abw-alle-da">{tt("niemand — alle an Bord")} 💪</span>}
             {heute.map((h) => (
               <span key={h.name} className="abw-chip">{ART_IC[h.art] || "•"} {h.name}</span>))}
           </div>
@@ -561,7 +561,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
       </section>}
       <UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
         schreibRechte={schreibRechte} toast={toast} />
-      <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} heuteTag={heuteTag} /> <UrlaubAenderungen antraege={antraege || []} data={data} akteur={akteur} toast={toast} nurLesen={!setAntraege} />
+      <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} heuteTag={heuteTag} /> <UrlaubAenderungen drole={drole} antraege={antraege || []} data={data} akteur={akteur} toast={toast} nurLesen={!setAntraege} />
       <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} fam="urlaub" mitQuelle nurAktuelle={nurAkt} rest={rest} />
       {(liste.krank.length > 0 || !liste.abwesend.length) && <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={gefiltert.krank} fam="krank" mitQuelle nurAktuelle={nurAkt} />}{/* A3 23.12 : Grund verdeckt → kein „Niemand krank“ */}
       {/* 27.10.2026 (W4) : l'absence d'un autre sans motif, pour qui ne lit pas la santé */}

@@ -171,7 +171,7 @@
     [
      1,
      58,
-     "Eine Hand (Schalter zwilling:alle_sinne_1213): Ketten/Dauerauftraege/Netz folgen der Stufe der Katalogzeile (zwilling_autonomie, im Regler gesetzt). HAND_NOETIG_SAMMEL 3 (Schritt vom gemeinsamen Ja gedeckt), HAND_NOETIG_ALLEIN 4 (ohne Ja). eineHandLesen ruft RPC zwilling_eine_hand_lesen (Cache 2 min), liefert kette['<code>#<nr>'].stufe/grenze/katalog_id; AUS/Fehler -> null. Stufe 5 wird nicht von 4 unterschieden."
+     "Eine Hand (Schalter zwilling:alle_sinne_1213): Ketten/Dauerauftraege/Netz folgen der Stufe der Katalogzeile (zwilling_autonomie, im Regler gesetzt). HAND_NOETIG_SAMMEL 3 (Schritt vom gemeinsamen Ja gedeckt), HAND_NOETIG_ALLEIN 4 (ohne Ja). eineHandLesen ruft RPC zwilling_eine_hand_lesen (Cache 2 min), liefert kette['<code>#<nr>'].stufe/grenze/katalog_id; AUS/Fehler -> null. Stufe 5 wird nicht von 4 unterschieden. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      59,

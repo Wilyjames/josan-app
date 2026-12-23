@@ -13,3 +13,5 @@
 
 Fichiers : `src/modules/einsatzsteuerung/nachweisSperre1213.js`, `src/modules/einsatzsteuerung/planSenden.js` (une ligne ajoutée, deux filtres étendus, un import en bas).
 Banc : `src/__tests__/n3-circuits-1213/b-nachweis-abgelaufen-sperre.test.js`.
+
+**23.12.2026 (ordre du Chef : « sans la Sperre il ne doit y avoir aucun blocage »)** : la garde ne lit plus `state:qualis`. Elle demande `sperreAktiv` (`src/modules/verwaltung/sperreFrage1223.js`) : une Schicht n'est retenue que si une Sperre est activée pour ce papier et la fonction de cette Schicht, au jour de la Schicht. Un papier absent ne retient que si la case dit « sperrt auch wenn fehlt » ; un papier pas encore contrôlé ne retient jamais.

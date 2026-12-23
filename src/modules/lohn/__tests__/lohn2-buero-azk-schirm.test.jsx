@@ -120,14 +120,14 @@ describe("lohn2 · A-1 — « gültig ab » s'ouvre sur le mois de BERLIN", () =
     vi.setSystemTime(new Date("2026-10-31T23:30:00Z"));
     const qc = frisch(); qc.setQueryData(["nachweis", "azk-einstellungen"], []);
     const m = rendre(qc, createElement(AzkEinstellungen, { sd: { mitarbeiter: [] }, toast: null, drole: "lohn" }));
-    expect(m).toContain("Gilt im Monat 2026-11");
-    expect(m).not.toContain("Gilt im Monat 2026-10");
+    expect(m).toContain("Gilt im Monat November 2026");
+    expect(m).not.toContain("Gilt im Monat Oktober 2026");
   });
   it("témoin : en plein mois, les deux horloges disent pareil", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-11-11T10:00:00Z"));
     const qc = frisch(); qc.setQueryData(["nachweis", "azk-einstellungen"], []);
-    expect(rendre(qc, createElement(AzkEinstellungen, { sd: { mitarbeiter: [] }, toast: null, drole: "lohn" }))).toContain("Gilt im Monat 2026-11");
+    expect(rendre(qc, createElement(AzkEinstellungen, { sd: { mitarbeiter: [] }, toast: null, drole: "lohn" }))).toContain("Gilt im Monat November 2026");
   });
 });
 

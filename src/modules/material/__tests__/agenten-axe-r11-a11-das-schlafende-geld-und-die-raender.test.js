@@ -181,7 +181,7 @@ describe("R11 · A5 — les bords du magasin", () => {
     expect(lagerInventar([], [], { bewegungen: [] })).toEqual([]);
     expect(inventarKennzahlen([])).toEqual({ artikel: 0, draussen: 0, unterMindest: 0, wert: 0 });
     expect(inventarRadar([])).toEqual([]);
-    expect(inventarArtikelFehler({ name: "", bestand: "" })).toBe("Name ist Pflicht");
+    expect(inventarArtikelFehler({ name: "", bestand: "" })).toBe("Bezeichnung ist Pflicht");
   });
 
   it("le retour groupe d'une seule piece solde la position et ne laisse pas de reste", async () => {

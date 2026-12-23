@@ -51,6 +51,6 @@ export function lohnEntscheidAn(schluessel) {
   if (BANK.has(schluessel)) an = BANK.get(schluessel);
   else if (QUELLE) { try { an = QUELLE(schluessel) === true; } catch { an = false; } }
   // AUS ist der Ausgangsstand : kein Wechsel, kein Neurechnen
-  if ((ZULETZT.has(schluessel) ? ZULETZT.get(schluessel) : false) !== an) { ZULETZT.set(schluessel, an); einsatzWeltGeaendert("lohnEntscheid:" + schluessel, an); }
+  if (!ZULETZT.has(schluessel)) ZULETZT.set(schluessel, an); else if (ZULETZT.get(schluessel) !== an) { ZULETZT.set(schluessel, an); einsatzWeltGeaendert("lohnEntscheid:" + schluessel, an); }   // C2-TEMPO 1223 : lu pour la première fois, aucune rechnung gemerkte n'en dépend encore — rien à jeter
   return an;
 }

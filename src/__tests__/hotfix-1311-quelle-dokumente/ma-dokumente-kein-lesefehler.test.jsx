@@ -50,7 +50,7 @@ describe("hotfix 13.11 · Quelle fehlt — Dokumente sur l'app MA", () => {
   it("② MA : une AUTRE clé tombée reste un Lesefehler (rien n'est caché)", () => {
     setVerlaufAkteur(MA);
     leseFehlerMelden("app:stammdaten", fall());
-    expect(band()).toMatch(/Quelle fehlt/);
+    expect(band()).toMatch(/Nicht alles geladen/);   // MA-3 23.12 : dieselbe Meldung, in einfachen Worten
     expect(quelleFehltGeteilt(["app:stammdaten"], akteurRollen(MA)).lesefehler).toEqual(["app:stammdaten"]);
   });
   it("③ Dispo : state:dokumente tombée reste « Quelle fehlt — Dokumente » (vraie panne)", () => {

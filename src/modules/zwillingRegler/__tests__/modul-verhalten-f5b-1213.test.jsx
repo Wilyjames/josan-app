@@ -197,7 +197,7 @@ describe("③ LN : préparé, contrôlé avant envoi, Rücklauf prévu, Postfach
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
     aufBestehenderZeile(pp, 'import { LnZwillingPanel } from "../../zwillingRegler/verhalten/LnZwilling.jsx";');
     expect(lies("src/modules/ln/components/LnManagementView.jsx")).not.toContain("zwillingRegler/verhalten");
-    aufBestehenderZeile("src/modules/dateien/components/BaustellenPostfach.jsx", "{!embedded && <LnPostfachPanel data={data} lnState={lnState} />}");
+    aufBestehenderZeile("src/modules/dateien/components/BaustellenPostfach.jsx", "{!embedded && <LnPostfachPanel data={data} lnState={lnState} oeffnen={baustelleOeffnen} />}");
     for (const v of ["ln", "postfach"]) { expect(satzStand(v, { an: false })).toBe("geplant"); expect(satzStand(v, { an: true })).toBe("fait"); }
   });
 });

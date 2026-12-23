@@ -566,8 +566,8 @@ import { notificationsRepository } from "../notifications/repository.js"; import
 // module PUR ; l emetteur et le retrait composent leurs ids avec les memes
 // fonctions (n°266).
 import { slugig, fgAbgelehntGlockenId, fgAbgelehntGlockenIds, fgProblemGlockenId,
-  fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId, fgStornoGlockenId, fgVorschlagGlockenIds, fgVorschlagNochOffen } from "./glocken.js"; import { fgRetraitsNachWechsel, fgEntferntMerken, fgEmpfangWeg } from "./retraits1121.js"; export const FG_VORSCHLAG_GLOCKE_WEG_SCHALTER = "fahrgemeinschaft:vorschlag_glocke_weg_1121"; function vorschlagGlockeWeg() { try { return schalterAn(FG_VORSCHLAG_GLOCKE_WEG_SCHALTER) === true; } catch { return false; } }   // NUIT 21.11 (n°188) : Schalter neuf, Standard AUS (= hier) ; fiche docs/schalter/fahrgemeinschaft-vorschlag-glocke-weg-1121.md
-import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler } from "./logic.js"; import { tagDe, werPruefen, ohnePrivatadressen, simulationPruefen, entscheidungsRejeu, fgIstDabei, FG_NICHT_DABEI } from "./fgTueren1111.js";   // audit du domaine 11.11.2026
+  fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId, fgStornoGlockenId, fgVorschlagGlockenIds, fgVorschlagNochOffen } from "./glocken.js"; import { mitfahrerZurueckId } from "../notifications/mitfahrerZurueck.js"; import { fgRetraitsNachWechsel, fgEntferntMerken, fgEmpfangWeg } from "./retraits1121.js"; export const FG_VORSCHLAG_GLOCKE_WEG_SCHALTER = "fahrgemeinschaft:vorschlag_glocke_weg_1121"; function vorschlagGlockeWeg() { try { return schalterAn(FG_VORSCHLAG_GLOCKE_WEG_SCHALTER) === true; } catch { return false; } }   // NUIT 21.11 (n°188) : Schalter neuf, Standard AUS (= hier) ; fiche docs/schalter/fahrgemeinschaft-vorschlag-glocke-weg-1121.md
+import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler, berlinUhr } from "./logic.js"; import { tagDe, werPruefen, ohnePrivatadressen, simulationPruefen, entscheidungsRejeu, fgIstDabei, FG_NICHT_DABEI } from "./fgTueren1111.js";   // audit du domaine 11.11.2026
 
 // ------------------------------------------------------------
 //  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
@@ -630,11 +630,11 @@ function mitfahrTextFuer(fg) {
 
 /** ⑦ — le conducteur, chaque passager, l'Einsatzleitung, le Fuhrpark (véhicule concerné). Personne d'autre (§21).
  *  EXT-02 (28.10.2026) : `ausser` = l'auteur du geste n'a pas la cloche de son geste ; `ohneDispo` = la Dispo l'apprend par le cas. */
-async function meldeTeilnehmer(fg, typ, titel, extra = "", { ausser = null, ohneDispo = false } = {}) {
+async function meldeTeilnehmer(fg, typ, titel, extra = "", { ausser = null, ohneDispo = false, zurueck = null } = {}) {
   const text = mitfahrTextFuer(fg) + (extra ? ` — ${extra}` : ""); const nichtEr = (p) => !ausser || !p || !((ausser.maId && p.maId === ausser.maId) || (clean(ausser.name) && gleicherName(p.name, ausser.name)));
   if (fg.fahrer && fg.fahrer.maId && nichtEr(fg.fahrer))
-    await melde({ an: "ma:" + fg.fahrer.maId, typ, prioritaet: "wichtig",
-      titel: `${titel} — du fährst`, ziel: { view: "plan" },
+    await melde({ an: "ma:" + fg.fahrer.maId, typ, prioritaet: "wichtig", ...(zurueck ? { id: mitfahrerZurueckId(fg.id, zurueck.wer, zurueck.ts) } : {}),
+      titel: zurueck ? `${zurueck.name} fährt doch nicht mit` : `${titel} — du fährst`, ziel: { view: "plan" },   // MA-1 23.12 : la dernière réponse compte
       text: `${text} · Mitfahrer: ${(fg.mitfahrer || []).map((m) => m.name).join(", ") || "—"}` });
   for (const m of fg.mitfahrer || [])
     if (m.maId && nichtEr(m)) await melde({ an: "ma:" + m.maId, typ, prioritaet: "wichtig",
@@ -1222,7 +1222,7 @@ const _fahrgemeinschaften = {
     // vendredi se marquait « durchgeführt » le mercredi, et son économie
     // passait en « BESTÄTIGT REAL » (simulation s.174 ACHTUNG). Même règle que
     // Check-in/Ist : le jour même (Europe/Berlin) ou après.
-    if (ja) { const fehler = fgDurchfuehrungFehler(fg, berlinTag(new Date())); if (fehler) throw new Error(fehler); }
+    if (ja) { const fehler = fgDurchfuehrungFehler(fg, berlinTag(new Date()), berlinUhr()); if (fehler) throw new Error(fehler); }
     // §15 / règle 16 : une Ausfallschicht ou un Storno ne produit JAMAIS
     // d'économie réelle — l'écran fournit le statut de la Schicht.
     if (ja && schichtStatus != null && !fgWirksam({ ...fg, status: "Bestätigt" }, schichtStatus))
@@ -1314,7 +1314,7 @@ const _fahrgemeinschaften = {
     invalidiereAlles(); await fgEmpfangWeg(id, wer, zieheZurueck);   // n°188 C · n°8
     // L'équipage l'apprend : le conducteur n'attend plus quelqu'un qui ne vient pas.
     await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Zusage zurückgezogen",
-      `${clean(name) || wer} — ${clean(grund)}`, { ausser: { maId, name } }); // EXT-02 ②
+      `${clean(name) || wer} — ${clean(grund)}`, { ausser: { maId, name }, zurueck: { wer, name: clean(name) || wer, ts: neu.empfangZurueckgezogen[wer].ts } }); // EXT-02 ②
     return neu;
   },
 
@@ -1370,7 +1370,7 @@ const _fahrgemeinschaften = {
       details: { wer: name || maId, datum: fg.datum, baustelle: fg.baustelle } });
     invalidiereAlles(); await fgProblemRepository.melden({ fgId: id, typ: "passagier_offen", text: `${clean(name) || wer} (${fg.baustelle} ${textTag(fg.datum)}): ${clean(grund)}` }, akteur); // EXT-02 (28.10.2026) : UNE GESTE, UN APPEL — la porte pose le cas (von = le MA, eigen name:von), la Dispo a UNE cloche (celle du cas), l'auteur aucune
     await fgEmpfangWeg(id, wer, zieheZurueck); await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Absage — Fahrgemeinschaft zu überarbeiten",
-      `${clean(name) || wer} kann nicht mitfahren — ${clean(grund)}`, { ausser: { maId, name }, ohneDispo: true });
+      `${clean(name) || wer} kann nicht mitfahren — ${clean(grund)}`, { ausser: { maId, name }, ohneDispo: true, zurueck: { wer, name: clean(name) || wer, ts: neu.absagen[wer].ts } });
     return neu;
   },
 

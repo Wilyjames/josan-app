@@ -6,6 +6,7 @@
 //  pied du héros, bouton flottant) : team-b1.css, écrit à la main, jetons MA seulement.
 //  Aucune feuille de team.html. Données : chatsZeilen.js (inchangé) ; comportements : props.
 // ============================================================
+import { abteilungWofuer } from "../ma-design/infoSatz.js";
 import { useState } from "react"; import { useWurzelMarke } from "../gemeinsam/wurzelMarke.js";
 import "./team-b1.css";
 import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
@@ -133,9 +134,9 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
               <span className="mx-site">{held.ort}</span>
             </button>
             <div className="mx-acts">
-              {!nurLesen && !held.keinEinsatz && <button type="button" className={held.da ? "mx-btn here" : "mx-btn gold"} data-a="w-checkin" onClick={onCheckin} disabled={held.da || held.busy}
-                title={held.da ? "Du bist für heute schon vor Ort gemeldet." : held.busy ? "Die Meldung wird gerade gesendet …" : ""}>
-                <I d={P.haus} />{held.da ? "Vor Ort gemeldet" : "Ich bin da"}
+              {!nurLesen && !held.keinEinsatz && <button type="button" className={held.da ? "mx-btn here" : "mx-btn gold"} data-a="w-checkin" onClick={onCheckin} disabled={held.da || held.busy || !!held.frueh}
+                title={held.da ? "Du bist für heute schon vor Ort gemeldet." : held.frueh ? held.frueh.text : held.busy ? "Die Meldung wird gerade gesendet …" : ""}>
+                <I d={P.haus} />{held.da ? "Vor Ort gemeldet" : held.frueh ? `Beginn ${held.frueh.beginn}` : "Ich bin da"}
               </button>}
               {held.keinEinsatz ? <button type="button" className="mx-btn glass" data-a="w-open" data-v="dispo" onClick={() => onOeffne({ art: "dispo" })}>{"Chat Disposition"}</button>
                 : <button type="button" className="mx-btn glass" data-a="w-open" data-v={held.konvId} onClick={() => onOeffne({ art: "bau", konvId: held.konvId })}><I d={P.chat} />{"Chat"}</button>}
@@ -143,7 +144,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
             {/* FIX-TEAM 09.11 (ordre de Proprietaire, maquette) : le pied est TOUJOURS là — offene Punkte, sinon Anträge en attente, sinon « Keine offenen Punkte » */}
             {fuss && (
               <button type="button" className="mx-team-held-fuss" data-a="w-tab" data-v="todo" data-anker="ma-team-b1.held-fuss" onClick={() => onTab("todo")}>
-                {fuss.zahl > 0 && <i className="mx-ub">{fuss.zahl}</i>}<span>{fuss.text}</span>
+                {fuss.zahl > 0 && <i className="mx-ub">{fuss.zahl}</i>}<span>{fuss.text}{fuss.text === "Keine offenen Punkte" ? " im Team" : "" /* MA-1 : ce pied ne compte que Team ; Plan a sa pastille */}</span>
                 {fuss.ueberfaellig > 0 && <em className="mx-team-ueber">{`${fuss.ueberfaellig} überfällig`}</em>}
                 <span aria-hidden="true">{"›"}</span>
               </button>
@@ -179,7 +180,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
             {verzeichnis.map((r) => (
               <button type="button" key={r.id} className="mx-row" data-a="w-open" data-v={r.id} data-verz="1" onClick={() => onOeffne(r)} style={{ "--c": r.farbe }}>
                 <span className="mx-cav" data-ikone={r.motiv} style={{ "--c": r.farbe }}><I d={r.ikone || IKONE.gruppe} /></span>
-                <span className="mx-tx"><b>{r.titel}</b><small>{r.art === "dispo" ? "Einsatzplan, Schichten, Verfügbarkeit" : "Direkt an die Abteilung"}</small></span>
+                <span className="mx-tx"><b>{r.titel}</b><small>{r.art === "dispo" ? "Einsatzplan, Schichten, Verfügbarkeit" : abteilungWofuer(r.schluessel)}</small></span>
                 {r.ungelesen > 0 && <i className="mx-ub">{r.ungelesen}</i>}
               </button>
             ))}

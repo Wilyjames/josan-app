@@ -8,7 +8,7 @@
 import { klartextBreit } from "../../lib/klartextBreit.js"; import { useRef, useState } from "react";
 import { tt } from "../../i18n.js"; import DatumFeld from "../../components/DatumFeld.jsx";   // 37 (ba-21) : le champ de date de la maison (agenten-datumfeld ③)
 import { fmtH } from "../../lib/format.js"; import { prepFile } from "../../lib/files.js"; import { meldungAngenommen, meldungFehler, auditFix1208An, sitzungsMaIdFuer } from "../ma/auditFix1208.js";   // ma-audit-fix-1208 B1/G1
-import { stdEinheit } from "../../lib/hotfixEcranRegeln1219.js"; /* I162 (hotfix:ecran_std_1219, AUS = octet) */ import { NACHMELDUNG, REKLAMATION, nachmeldungFehler, reklamationFehler, nachmeldungPayload, reklamationPayload, meineZeitMeldungen, zeitMeldungStatus, ZEIT_MELDUNG_META } from "./logic.js";
+import { meldungSatz } from "../ma/infoSatz.js"; import { stdEinheit } from "../../lib/hotfixEcranRegeln1219.js"; /* I162 (hotfix:ecran_std_1219, AUS = octet) */ import { NACHMELDUNG, REKLAMATION, nachmeldungFehler, reklamationFehler, nachmeldungPayload, reklamationPayload, meineZeitMeldungen, zeitMeldungStatus, MELDUNG_OFFEN_TEXT, ZEIT_MELDUNG_META } from "./logic.js";
 
 const neueId = () => "a" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
 
@@ -29,7 +29,7 @@ export function NachmeldenForm({ heuteIso, vorschlag = null, monatZu = () => fal
   return (
     <div className="mx-sh-b" data-anker="ma-stunden-nachmelden">
       <div className="mx-info mx-q-klein">{tt("Du hast an einem Tag gearbeitet, der nicht im Plan steht? Melde ihn hier. Die Disposition prüft ihn; erst nach ihrer Freigabe wird der Tag eingeplant und gezählt.")}</div>
-      <label className="mx-fld">{tt("Datum")}<DatumFeld value={f.datum} max={heuteIso || undefined} onChange={set("datum")} data-testid="nachmelden-datum" /></label>
+      <label className="mx-fld">{tt("Datum")}<DatumFeld className="mx-q-datum" value={f.datum} max={heuteIso || undefined} onChange={set("datum")} data-testid="nachmelden-datum" /></label>
       <label className="mx-fld">{tt("Baustelle")}<input type="text" value={f.baustelle} onChange={set("baustelle")} data-testid="nachmelden-baustelle" /></label>
       <label className="mx-fld">{tt("Stunden (netto)")}<input type="text" inputMode="decimal" placeholder="8 / 7:30" value={f.stunden} onChange={set("stunden")} data-testid="nachmelden-stunden" /></label>
       <label className="mx-fld">{tt("Begründung")}<textarea rows={3} value={f.motiv} onChange={set("motiv")} data-testid="nachmelden-motiv" /></label>
@@ -77,7 +77,7 @@ export function MeineMeldungen({ antraege, name, maId }) {   // CONFORT 8 (clé)
         return (
           <div key={a.id} className="mx-srow st" data-testid="ma-meldung-zeile">
             <span className="mx-tx"><b>{tt(a.art === "ist_bestreiten" ? "Zeiten bestritten" : ZEIT_MELDUNG_META[a.typ].label)} · {tag.slice(8, 10)}.{tag.slice(5, 7)}.</b>
-              <small>{[a.baustelle || (a.bezug && a.bezug.baustelle) || "", a.gemeldetMin ? fmtH(a.gemeldetMin) + " " + stdEinheit() : "", st.grund ? tt("Grund") + ": " + st.grund : ""].filter(Boolean).join(" · ")}</small></span>
+              <small>{[a.baustelle || (a.bezug && a.bezug.baustelle) || "", a.gemeldetMin ? fmtH(a.gemeldetMin) + " " + stdEinheit() : "", st.grund ? tt("Grund") + ": " + st.grund : ""].filter(Boolean).join(" · ")}</small>{st.text === MELDUNG_OFFEN_TEXT ? <small data-testid="ma-meldung-satz">{tt(meldungSatz(a))}</small> : null}</span>
             <span className={"mx-mst " + st.c} data-testid="ma-meldung-status">{tt(st.text)}</span>
           </div>
         );

@@ -404,8 +404,8 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
         ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Wem das Material gehört, ist in den Daten der Baustelle nicht hinterlegt: wer bereitstellen muss, ist damit offen.",
       },
       eigentum_ungemessen: {
-        text: "Material nicht erhalten — Eigentum der Maßnahme nicht gelesen",
-        ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Der Zusatz der Zelle wurde nicht gelesen, also ist nicht bekannt, ob Josan oder eine Fremdfirma bereitstellt.",
+        text: "Material nicht erhalten — wem es gehört, konnte nicht gelesen werden",
+        ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Die Angabe dazu konnte nicht gelesen werden, also ist nicht bekannt, ob Josan oder eine Fremdfirma bereitstellt.",
       },
     },
   },
@@ -1055,8 +1055,8 @@ const BERLIN_FMT = new Intl.DateTimeFormat("en-CA", {
   year: "numeric", month: "2-digit", day: "2-digit",
   hour: "2-digit", minute: "2-digit", second: "2-digit",
 });
-/** Le decalage de Berlin, en millisecondes, a l instant donne. */
-function berlinVersatz(ms) {
+/** Le decalage de Berlin, en millisecondes, a l instant donne. */ const VERSATZ = new Map();   // C2-TEMPO 1223 : il ne change qu'a une heure pleine UTC ; une lecture d'Intl par heure, pas par ligne
+function berlinVersatz(ms) { if (!(ms >= 0 && Number.isInteger(ms))) return versatzLesen(ms); const h = Math.floor(ms / 3600000); let v = VERSATZ.get(h); if (v === undefined) { if (VERSATZ.size > 5000) VERSATZ.clear(); VERSATZ.set(h, v = versatzLesen(h * 3600000)); } return v - (ms % 1000); } function versatzLesen(ms) {
   const p = {};
   for (const x of BERLIN_FMT.formatToParts(new Date(ms))) if (x.type !== "literal") p[x.type] = x.value;
   // Certaines versions d ICU ecrivent minuit « 24 » : le modulo le ramene.
@@ -1835,3 +1835,5 @@ export function schirmUnterwegs(profil, view, welt) {
   if (!zustandAn() || !q2An()) return false;
   return zustandFehltNoch(entscheidungenFuerLokal(profil, welt).filter((e) => e && e.ziel === view && !e.nichtGemessen).map((e) => e.id));
 }
+/** S3-PROFILE (23.12) : les codes des règles ACTIVES (la table, plus celles dont la clé est « an ») — une règle éteinte n'est pas « nicht gelesen ». */
+export const regelnAktiv = () => new Set(regelnMitSchalter().map((r) => r.regel));

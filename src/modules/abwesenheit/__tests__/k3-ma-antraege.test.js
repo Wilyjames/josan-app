@@ -36,7 +36,7 @@ describe("02-M2 · Grund und Rückfrage", () => {
   });
   it("MaAntraege trägt MaAntragAktionen, und « Antworten » öffnet den Chat zur Disposition (s'allume quand M4 a posé la ligne)", () => {
     expect(APP).toMatch(/<MaAntragAktionen antrag=\{a\}[^>]*zumChat=\{zumChat\}/);
-    expect(APP).toMatch(/zumChat=\{\(\)=>\{setChatStart\(\{seg:"dispo"[^}]*\}\);setTab\("chat"\);\}\}/);
+    expect(APP).toMatch(/zumChat=\{\(\)=>\{setChatStart\(\{seg:"dispo"[^}]*\}\);setTeamZiel\(\{dispo:true\}\);setTab\("chat"\);\}\}/);
     expect(APP).toMatch(/<MaChat [^>]*start=\{chatStart\}/);
     expect(APP).toMatch(/useEffect\(\(\)=>\{if\(start&&start\.seg==="dispo"\)setSeg\("dispo"\);\},\[start\]\)/);
     expect(APP).toMatch(/useEffect\(\(\)=>\{if\(tab!=="chat"\)setChatStart\(null\);\},\[tab\]\)/);

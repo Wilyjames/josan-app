@@ -8,9 +8,10 @@
 //  ④ hotfix h93c (22.12.2026, AU-8.2) — la 2e liste fermée AU82_HOTE : six compléments d'App.jsx, mot pour mot, rien de plus large ;
 //     contre-épreuves ROUGES : une 7e ligne changée, un complément en double, cinq sur six, un complément réécrit.
 // ============================================================
+import { MA_TELEFON_APP } from "../ma-telefon-1223/_komplementeApp.js";   // MA-TELEFON 23.12
 import { LESEJOURNAL_APP } from "../c2-konzept-rechte-1222/_komplementeLesejournal.js";
 import { vorParcours } from "../c2-parcours-1222/_komplemente.js";   // concept:v2_parcours_1222 : ses compléments nommés
-import { describe, it, expect } from "vitest";
+import { ohneVerbunden } from "../smart-verbunden-1223/_komplementeVerbunden.js"; import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
@@ -95,7 +96,7 @@ describe("④ PLAN 22.12 — les deux compléments de « Übernehmen » dans App
 
 describe("⑤ hotfix h93c (AU-8.2) : la 2e liste fermée, six compléments d'App.jsx", () => {
   const p = "src/legacy/App.jsx";
-  const t = lies(p);
+  const t = ohneVerbunden(lies(p), p);   // S4-VERBUNDEN 23.12 : sa liste fermée se défait d'abord
   const L = AU82_HOTE[p];
   const ZEILEN = [96, 377, 2411, 3062, 6936, 12232];
   it("un seul hôte, six compléments ; chacun est une insertion pure, présente UNE fois dans le fichier d'aujourd'hui", () => {
@@ -151,7 +152,7 @@ describe("⑤ hotfix h93c (AU-8.2) : la 2e liste fermée, six compléments d'App
   });
   it("la liste K-R8 d'App.jsx : l'import, les onglets, puis les six compléments AU-8.2, dans cet ordre", () => {
     const l = reiterKomplementListe(p);
-    expect(l).toHaveLength(1 + new Set(REITER_HOTE[p].reiter).size + LESEJOURNAL_APP.length + 6);
+    expect(l).toHaveLength(1 + new Set(REITER_HOTE[p].reiter).size + LESEJOURNAL_APP.length + MA_TELEFON_APP.length + 6);
     expect(l.slice(-6)).toEqual(L.map(([neu, alt]) => [neu, alt]));
     expect(reiterKomplementListe("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx").some(([neu]) => /wocheNach/.test(neu))).toBe(false);
   });

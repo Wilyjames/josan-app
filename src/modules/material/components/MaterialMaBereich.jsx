@@ -5,7 +5,7 @@
 //  EXACTEMENT — il rescanne pour rendre. Verlauf personnel de tous ses scans.
 //  Deep-link ?mat=<id> (appareil photo natif iPhone/Android) ouvre l'article ici.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { heldSatz } from "../heldSatz.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { kartenPuces } from "../maKartenPuces.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
@@ -222,7 +222,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
       <section className="ma-mat-hero">
         <div className="ma-mat-hero-copy">
           <span className="ma-mat-eyebrow">{secIkone("📦")} {tt("Mein Material")}</span>
-          <h2>{tt("Alles im Blick. Alles sauber zurück.")}</h2>
+          <h2>{tt("Alles im Blick.")} {tt(heldSatz({ gelesen: mat.gelesen, bei: mein.length, unterwegs: uebergaben.length, pruefung: pruefung.length }))}</h2>
           <p>{tt("Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.")}</p>
         </div>
         <button className="ma-mat-scan no-print" disabled={nurLesen} data-anker="ma-material-scan"
@@ -457,7 +457,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                         <strong className="ma-mat-qty">{m.menge}{einheitWortAuf(a)}</strong></div>
                       <div className="ma-mat-meta"><span>🚧 {m.baustelle}</span><span>🕒 {tt("seit")} {zeit(m.seit)}</span>
                         {kartenPuces(m).map((c) => <span key={c.art} className={"ma-mat-puce " + c.art} data-anker={"material-ma-puce-" + c.art}>{c.art === "frist" ? "🔔" : "🚗"} {tt(c.text)}</span>)}</div>
-                      {anz.ungesendet > 0 && <div className="ma-mat-ungesendet" role="status"><span className="ma-mat-ungesendet-ico" aria-hidden="true">⚠</span><span><b>{anz.ungesendet} · {tt(NICHT_GESENDET_WORT)}</b><small>{tt("Bitte erneut zurückgeben — der Server hat diese Rückgabe nie erhalten.")}</small></span></div>}
+                      {anz.ungesendet > 0 && <div className="ma-mat-ungesendet" role="status"><span className="ma-mat-ungesendet-ico" aria-hidden="true">⚠</span><span><b>{anz.ungesendet} · {tt(NICHT_GESENDET_WORT)}</b><small>{tt(nichtGesendetHinweisIds(geparkt).size ? "Bitte erneut zurückgeben — der Server hat diese Rückgabe nie erhalten." : "Sie geht von selbst hinaus, sobald Netz da ist. Nicht noch einmal zurückgeben.")}</small></span></div>}
                       {pending > 0 && <div className="okrow warte">⏳ <span>{pending.toLocaleString("de-DE")} {tt("zur Prüfung eingereicht — Bestand noch unverändert")}</span></div>}
                       {a && <button className="ma-mat-qr-preview no-print" onClick={() => setAktiv(a)}
                         aria-label={`${tt("QR-Code")} ${m.name}`}>
@@ -511,7 +511,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
           onClose={() => {setAktiv(null);setAktivEinheit(null);}} />
       )}
       {scan && (
-        <MaterialScan inventar={inventar} toast={toast} onBaustelle={(token) => { setScan(false); bsOeffnen(token); }}
+        <MaterialScan einfach inventar={inventar} toast={toast} onBaustelle={(token) => { setScan(false); bsOeffnen(token); }}
           onErkannt={(id,unit) => { setScan(false); const a = inventar.find((x) => x.id === id); if (a) {setAktivEinheit(unit);setAktiv(a);} }}
           onClose={() => setScan(false)} />
       )}{bsAusgabe && <BaustellenAusgabeSheet baustelle={bsAusgabe} inventar={inventar} bewegungen={bewegungen} mat={mat} maName={maName} maId={maId} gueltigeBaustellen={baustellen.length ? baustellen : undefined} toast={toast} nurLesen={nurLesen} onClose={() => setBsAusgabe(null)} />}
@@ -594,7 +594,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
         await saveFile(fotoId, pf);
         const rg = await mat.rueckgabeEinreichen({ artikelId: artikel.id, baustelle, menge, maId, maName,
           fotoId, fotoName: pf.name, notiz, zustand, einheitNr });
-        if (rg && rg.nichtGesendet) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT), "warn"); else if (rg && rg.wartetAufNetz) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT) + " — " + tt("die Rückgabe wird gesendet, sobald das Gerät wieder online ist"), "warn"); else toast && toast("✓ " + tt("Rückgabe zur Prüfung eingereicht"));   // K1-MATERIAL-FIX-2 : jamais « eingereicht » pour une saisie restée sur l'appareil
+        if (rg && rg.nichtGesendet) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT), "warn"); else if (rg && rg.wartetAufNetz) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT) + " — " + tt("die Rückgabe wird gesendet, sobald das Gerät wieder online ist"), "warn"); else toast && toast("✓ " + tt("Rückgabe zur Prüfung eingereicht") + " · " + menge + einheitZusatz(artikel));   // K1-MATERIAL-FIX-2 : jamais « eingereicht » pour une saisie restée sur l'appareil
       }
       buchRuf.current = null; rueckFotoId.current = null;
       onClose();
@@ -661,7 +661,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
 
           {modus === "nehmen" && (
             <div className="fp-form" style={{ marginTop: 10 }}>
-              {vorgabe&&<div className="okrow" style={{gridColumn:"1/-1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge}{einheitZusatz(artikel)}</span></div>}
+              {vorgabe&&Number(vorgabe.menge)>0&&<div className="okrow" style={{gridColumn:"1/-1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge}{einheitZusatz(artikel)}</span></div>}
               <label className="lbl">{tt("Für welche Baustelle?")} *
                 <input className="inp" list="ma-mat-baustellen" value={baustelle} onChange={(e) => setBaustelle(e.target.value)} />
                 <datalist id="ma-mat-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist></label>
@@ -680,6 +680,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                   onClick={() => buchen("nehmen")}>✓ {tt("Mitnehmen")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
               </div>
+              {(!clean(baustelle) || !(mengeNum > 0)) && <div className="hint ma-mat-form-error" data-anker="ma-material-nehmen-fehlt">{tt(!clean(baustelle) ? "Zuerst die Baustelle angeben" : "Zuerst eine Menge größer als 0 angeben")}</div>}
               {mengeNum > stand.imLager && <div className="hint ma-mat-form-error">{tt("Diese Menge ist nicht im Lager verfügbar.")}</div>}
             </div>
           )}
@@ -717,6 +718,8 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                  salarié voyait un bouton gris et une astérisque, sans savoir
                  lequel des quatre champs le retenait. C'est la règle posée le
                  même jour pour les refus : nommer le motif, toujours. */}
+              {/* A4 (23.12) : « 1,5 » ou un champ vide ne le disaient que dans l'infobulle, invisible au doigt. */}
+              {(!(mengeNum > 0) || halbesStueck) && !(rueckMax <= 0 && schonPruefung > 0) && <div className="hint ma-mat-form-error" data-anker="ma-material-rueck-menge">{tt(!(mengeNum > 0) ? "Zuerst eine Menge größer als 0 angeben" : "Stückzahl muss eine ganze Zahl sein")}</div>}
               {!foto && !rueckUngueltig &&
                 <div className="hint ma-mat-form-error">{tt("Noch ein Foto des Materials — ohne Foto kann die Rückgabe nicht geprüft werden.")}</div>}
               {rueckMax <= 0 && schonPruefung > 0

@@ -134,7 +134,7 @@ const monatFehler = (monat) => {
 const rolleFehler = (rolle, schreibRechte) => (!rolle
   ? tt("Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt")
   : !darfSchreiben("abschluss", rolle, schreibRechte)
-  ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schliessen einen Monat")}`
+  ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schließen einen Monat")}`
   : null);
 
 // 03.09.2026 (R05) : le mois où l'on est — le mois par défaut d'une condition
@@ -1435,6 +1435,7 @@ export const VIER_AUGEN_TEXT = "Vier-Augen-Prinzip: Wer Büro-Stunden erfasst od
 export function vierAugenFehler(e, akteur) {
   const wer = String(akteur || "").trim().toLowerCase();
   if (!wer || wer === "lohnbüro") return null;
+  if (wer === "zwilling") return tt("Vier-Augen-Prinzip: Der Zwilling ist keine zweite Person. Bitte prüft eine Person.");   // 23.12.2026
   const autoren = [e && e.akteur, e && e.korrigiert && e.korrigiert.von]
     .map((x) => String(x || "").trim().toLowerCase()).filter((x) => x && x !== "lohnbüro");
   return autoren.includes(wer) ? VIER_AUGEN_TEXT : null;

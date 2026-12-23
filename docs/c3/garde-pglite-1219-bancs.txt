@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 571, via une aide : 1146, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 574, via une aide : 1168, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -15,6 +15,9 @@ src/__tests__/anrufen/anrufen-glocke-server-pglite.test.js
 src/__tests__/anrufen/glocke-zwei-masken-pglite.test.js
 src/__tests__/antraege-eigene-1112/antraege-eigene-pglite.test.js
 src/__tests__/antraege-motiv-1117/motiv-nur-entscheider-pglite.test.js
+src/__tests__/antraege-motiv-1117/motiv-restfelder-1223-pglite.test.js
+src/__tests__/antraege-motiv-1117/verlauf-motiv-1223-pglite.test.js
+src/__tests__/antraege-motiv-1117/verlauf-personendaten-1223-pglite.test.js
 src/__tests__/audit-1111/material-429305-schalter-form-pglite.test.js
 src/__tests__/audit-a2-plan-1113/arbzg-client-serveur-pglite.rouge.test.js
 src/__tests__/audit-a2perf/aud-d04-g2-002-kasten-eine-schreibung-pglite.test.js
@@ -679,11 +682,16 @@ src/__tests__/c14-securite-1217/3-hand-beweis-pglite.test.js
 src/__tests__/c19-sperre-1217/sperre-folgt-pglite.test.js
 src/__tests__/c2-besoins-i166c-1219/prognose-ist-felder-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-ablegen-pglite.test.js
+src/__tests__/c2-direkt-serveur-1223/fassung-alle-profile-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-je-konto-pglite.test.js
+src/__tests__/c2-dokumente-1223/ln-signatur-konto-schnell-pglite.test.js
 src/__tests__/c2-ersatz-schicht-1222/ersatz-schicht-1222-pglite.test.js
 src/__tests__/c2-garde-ausfuehrung-ma-1219/garde-ausfuehrung-ma-pglite.test.js
+src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js
 src/__tests__/c2-konzept-rechte-1222/baustelle-rechte-pglite.test.js
 src/__tests__/c2-konzept-rechte-1222/lesejournal-pglite.test.js
+src/__tests__/c2-netz-verlauf-1223/schritt-aufgaben-einmal-pglite.test.js
+src/__tests__/c2-netz-verlauf-1223/traeger-einmal-pglite.test.js
 src/__tests__/c2-nicht-gelesen-p6b-1221/vier-daten-basis-pglite.test.js
 src/__tests__/c2-patchs-sql/f39-b1-ueberwachung-pglite.test.js
 src/__tests__/c2-patchs-sql/f39-b2-marken-pglite.test.js
@@ -816,6 +824,13 @@ src/__tests__/hotfix-team-glocke-1111/team-glocke-pglite.test.js
 src/__tests__/hotfix-team-glocke-an-1118/team-glocke-an-pglite.test.js
 src/__tests__/hotfix-team-glocke-ziel-1118/team-glocke-ziel.test.js
 src/__tests__/hotfix5-ma-einfach-1213/ma-kette-lesen-pglite.test.js
+src/__tests__/josan-handeln-1223/dauer-pglite.test.js
+src/__tests__/josan-handeln-1223/handeln-browser.test.js
+src/__tests__/josan-handeln-1223/lauf-pglite.test.js
+src/__tests__/josan-handeln-1223/relais-pglite.test.js
+src/__tests__/josan-handeln-1223/stufe-zuweisen-pglite.test.js
+src/__tests__/josan-handeln-1223/wachen-fakten-pglite.test.js
+src/__tests__/josan-handeln-1223/wachen-pglite.test.js
 src/__tests__/jumeau-nr-filter-1217/jumeau-nr-filter-1217-pglite.test.js
 src/__tests__/k1-uka/uka-adresse-recht-pglite.test.js
 src/__tests__/k2-mein-zwilling-ma-1205/rechte-ma-pglite.test.js
@@ -1199,7 +1214,9 @@ src/__tests__/smart-srv/audit-probe-ablage-pglite.test.js
 src/__tests__/smart-srv/auftragsbuch-pglite.test.js
 src/__tests__/smart-srv/dauerauftrag-anon-pglite.test.js
 src/__tests__/smart-srv/dauerauftrag-pglite.test.js
+src/__tests__/smart-srv/josan-band-messung-1223-pglite.test.js
 src/__tests__/smart-srv/josan-gedaechtnis-pglite.test.js
+src/__tests__/smart-srv/josan-konto-lesen-1223-pglite.test.js
 src/__tests__/smart-srv/josan-rueckmeldung-pglite.test.js
 src/__tests__/smart-srv/staffelstab-lage-pglite.test.js
 src/__tests__/srv-app-state-declencheurs/ausloeser-nur-wenn-noetig-pglite.test.js
@@ -1211,9 +1228,11 @@ src/__tests__/srv2-schnell-1223/fakten-melden-auf-einmal-pglite.test.js
 src/__tests__/srv2-schnell-1223/kv-zeilen-ein-gang-pglite.test.js
 src/__tests__/srv2-schnell-1223/lesbar-plan-behalten-pglite.test.js
 src/__tests__/srv2-schnell-1223/rollen-einmal-pglite.test.js
-src/__tests__/srv2-schnell-1223/schritt-aufgaben-pglite.test.js
 src/__tests__/srv2-schnell-1223/schutz-faecher-pglite.test.js
 src/__tests__/srv2-schnell-1223/verlauf-hp-plan-pglite.test.js
+src/__tests__/srv2-schnell2-1223/cockpit-ohne-403.test.js
+src/__tests__/srv2-schnell2-1223/oeffnung-buendel.test.js
+src/__tests__/srv2-schnell2-1223/verlauf-gezielt.test.js
 src/__tests__/srv3-grund-1223/dok-ablauf-schnell-pglite.test.js
 src/__tests__/srv3-grund-1223/sicherung-kv-pglite.test.js
 src/__tests__/start-rpc-1218/start-rpc-pglite.test.js
@@ -1380,6 +1399,10 @@ src/__tests__/zero-tausch-1111/tausch-nur-entscheider-pglite.test.js
 src/__tests__/zwei-tabs-c1/ausfuehrung-zwei-tabs.test.js
 src/__tests__/zwei-tabs-c1/dossier-r6-zwei-tabs-pglite.test.js
 src/__tests__/zwei-tabs-c1/selbst-stopp-zwei-tabs.test.js
+src/__tests__/zwilling-schirm-1223/zwilling-direkt-1223-pglite.test.js
+src/__tests__/zwilling-schirm-1223/zwilling-einmal-1223-pglite.test.js
+src/__tests__/zwilling-schirm-1223/zwilling-schirm-1223-pglite.test.js
+src/__tests__/zwilling-schirm-1223/zwilling-stopp-haelt-1223-pglite.test.js
 src/lib/__tests__/alt-weg-1217-pglite.test.js
 src/lib/audit/__tests__/nk-rang-mitarbeiter-kollision-pglite.test.js
 src/lib/autopilot/__tests__/autopilot-1214-glocken-pglite.test.js
@@ -1516,6 +1539,7 @@ src/modules/planspielFassung/direkt/__tests__/motorenlesen-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/rechte-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/regler-zahlen-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/signale-zahlen-pglite.test.js
+src/modules/planspielFassung/direkt/__tests__/vorratTor-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/zeit-pglite.test.js
 src/modules/projekte/__tests__/nachtrag-motiv-server-pglite.test.js
 src/modules/projekte/__tests__/offenbach-tracker-1204-pglite.test.js
@@ -1679,6 +1703,7 @@ src/modules/zwillingRegler/__tests__/katalog-geld-titulaire-1213-pglite.test.js
 src/modules/zwillingRegler/__tests__/katalog-ueberall-1213-pglite.test.js
 src/modules/zwillingRegler/__tests__/katalog-verteilung-1213-pglite.test.js
 src/modules/zwillingRegler/__tests__/l7-grenzen-1213-pglite.test.js
+src/modules/zwillingRegler/__tests__/nachtrag-quelle-1223-pglite.test.js
 src/modules/zwillingRegler/__tests__/q1-soll-garde-1213-pglite.test.js
 src/modules/zwillingRegler/__tests__/q2-frist-rejeu-1213-pglite.test.js
 src/modules/zwillingRegler/__tests__/q3-netz-wirkung-pglite.test.js

@@ -38,7 +38,7 @@ describe("la trace nomme la personne", () => {
   });
   it("④ pas de nom ou pas de profil : rien n'est inventé", () => { sitzung = null; expect(wer({ mensch: true })).toBe("Zwilling"); sitzung = { name: "", drole: "lnb" }; expect(wer({ mensch: true })).toBe("Zwilling"); });
   it("⑤ Vier-Augen : ses propres heures de bureau ne passent plus par le Zwilling", () => {
-    const e = { akteur: ANNA }; expect(vierAugenFehler(e, wer({ mensch: true }))).toBeTruthy(); expect(vierAugenFehler(e, "Zwilling")).toBeNull(); expect(vierAugenFehler({ akteur: "Bernd Probe" }, wer({ mensch: true }))).toBeNull();
+    const e = { akteur: ANNA }; expect(vierAugenFehler(e, wer({ mensch: true }))).toBeTruthy(); expect(vierAugenFehler(e, "Zwilling")).toMatch(/keine zweite Person/); expect(vierAugenFehler({ akteur: "Bernd Probe" }, wer({ mensch: true }))).toBeNull();
   });
   it("⑥ aucun geste n'écrit « Zwilling » en dur ; chaque wer(ctx) est dans une fonction qui reçoit ctx", () => {
     const d = new URL("../wirkung/", import.meta.url);

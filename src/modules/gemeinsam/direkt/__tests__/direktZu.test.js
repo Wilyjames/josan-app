@@ -1,0 +1,44 @@
+/* global d, neu, klicks */   // posés dans la page du banc
+// « Direkt zu » : un clic refait le chemin (onglet puis panneau), ne touche jamais un geste, ne montre que ce que le profil a déjà. Vrai Chromium, page inventée.
+import { describe, it, expect, beforeAll, beforeEach, afterAll } from "vitest";
+import fs from "node:fs";
+import { createRequire } from "node:module";
+import { DIREKT_ZU, ZIELE, zieleFuer } from "../direktZu.js";
+
+const { chromium } = createRequire(import.meta.url)("playwright"), CODE = fs.readFileSync(new URL("../direktZu.js", import.meta.url), "utf8");
+let b, ctx, p; const fehler = [];
+beforeAll(async () => { b = await chromium.launch(); ctx = await b.newContext();
+  await ctx.route("**/*", (r) => r.fulfill(r.request().url().endsWith("/d.js") ? { contentType: "text/javascript", body: CODE } : { contentType: "text/html", body: "<!doctype html><body></body>" })); }, 60000);
+afterAll(async () => { if (b) await b.close(); expect(fehler).toEqual([]); });
+beforeEach(async () => {
+  if (p) await p.close(); p = await ctx.newPage(); p.on("pageerror", (e) => fehler.push(String(e))); await p.goto("https://app.invalid/x");
+  await p.addScriptTag({ type: "module", content: 'import * as d from "/d.js"; Object.assign(window, { d, klicks: [], neu: (h) => { const x = document.createElement("div"); x.innerHTML = h; document.body.append(x); const e = x.firstElementChild; e.addEventListener("click", () => window.klicks.push(e.id)); return e; } });' });
+  await p.waitForFunction(() => !!window.d);
+});
+const g = (...v) => ({ glieder: v.map((view) => ({ view })) });
+
+describe("Direkt zu", () => {
+  it("la table : des mots simples, sans doublon, des chemins lisibles ; seulement les onglets que le profil a", async () => {
+    expect(DIREKT_ZU).toBe("ui:direkt_zu_1223");
+    for (const l of Object.values(ZIELE)) { expect(new Set(l.map((x) => x.id)).size).toBe(l.length); for (const x of l) { expect(x.wort).not.toMatch(/Netz|;|—/); expect(x.weg.length).toBeGreaterThan(1); } }
+    expect(await p.evaluate((w) => w.every((x) => { try { document.querySelector(x); return true; } catch { return false; } }), Object.values(ZIELE).flat().flatMap((x) => x.weg))).toBe(true);
+    expect(zieleFuer({ id: "tagesbericht", ...g("ziele", "cockpit") }).map((x) => x.id)).toEqual(["ziel", "entwicklung"]);
+    for (const z of [{ id: "qualitaet", ...g("abweichungen") }, { id: "lohn", ...g("lohn") }, null]) expect(zieleFuer(z)).toEqual([]);
+  });
+  it("onglet, puis panneau qui arrive plus tard ; chaque pas une seule fois ; un pas absent est sauté", async () => {
+    const r = await p.evaluate(async () => { const a = neu('<button role="tab" id="a" aria-selected="false">A</button>');
+      a.addEventListener("click", () => { a.setAttribute("aria-selected", "true"); setTimeout(() => { const x = neu('<button id="b" aria-expanded="false">B</button>'); x.addEventListener("click", () => x.setAttribute("aria-expanded", "true")); }, 150); });
+      return [await d.springe(["#a", "#fehlt", "#b"], { takt: 10 }), klicks, document.activeElement.id]; });
+    expect(r).toEqual([true, ["a", "b"], "b"]);
+  });
+  it("déjà ouvert : rien n'est refermé, seulement montré ; <details> aussi", async () => {
+    expect(await p.evaluate(async () => { neu('<button id="b" aria-expanded="true">B</button>'); return [await d.springe(["#a", "#b"], { takt: 10 }), klicks.length]; })).toEqual([true, 0]);
+    expect(await p.evaluate(async () => { const x = neu('<details><summary id="s">S</summary><p>da</p></details>'); return [await d.springe(["#s"], { takt: 10 }), x.open, await d.springe(["#s"], { takt: 10 }), x.open]; })).toEqual([true, true, true, true]);
+  });
+  it("la ligne ouverte laisse sa place à sa liste : l'endroit est quand même montré", async () => {
+    expect(await p.evaluate(async () => { document.body.style.height = "9000px"; const x = document.createElement("div"); x.style.cssText = "position:absolute;top:4000px"; x.innerHTML = '<button id="z" aria-expanded="false">Zeile</button>'; document.body.append(x); x.firstElementChild.addEventListener("click", () => { x.innerHTML = "<ul><li>Liste</li></ul>"; }); return [await d.springe(["#z"], { takt: 10 }), scrollY > 3000]; })).toEqual([true, true]);
+  });
+  it("jamais un geste ; introuvable ou personne partie : faux, sans rien toucher", async () => {
+    expect(await p.evaluate(async () => { neu('<button id="b">Speichern</button>'); return [await d.springe(["#a", "#b"], { takt: 10 }), await d.springe(["#x"], { takt: 5, frist: 40 }), await d.springe(["#b"], { ab: () => true }), klicks.length]; })).toEqual([false, false, false, 0]);
+  });
+});

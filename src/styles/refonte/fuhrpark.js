@@ -206,4 +206,12 @@ ${k(".kf-lt-betraege>.kf-lt-b:first-child")}{border-left:0}
 @media(min-width:641px) and (max-width:820px){
 .shell .rf-fuhrpark .sec>.sec-b>.table-scroll{max-width:calc(100% + 36px)}
 .shell .rf-fuhrpark .sec>.sec-b>.table-scroll .tbl :is(td,th):not(:first-child):not(:last-child){padding-left:7px;padding-right:7px}}
+/* 23.12 · CSS-BUERO lot 8. L'icône d'un bouton d'or prend l'encre du bouton (or sur or, invisible en sombre) ; le vide du milieu
+   d'une ligne ne garde plus 18 lettres : la date du TÜV reste sur la ligne. */
+.shell .rf-fuhrpark .btn-prim>.linien-icon.zeile-ic{color:inherit}
+@media(min-width:641px){.shell .rf-fuhrpark .kf-item-h>.grow:empty{min-width:0}}
+/* 23.12 · CSS-BUERO lot 11, tablette. En-tête d'une carte : ce qui passe à la ligne garde le retrait du titre (il collait au bord). */
+@media(min-width:641px) and (max-width:1024px){
+.shell .rf-fuhrpark-bedarf .sec-h:has(>.sec-n:first-child){padding-left:18px}
+.shell .rf-fuhrpark-bedarf .sec-h>.sec-n:first-child{padding-left:0}}
 `;

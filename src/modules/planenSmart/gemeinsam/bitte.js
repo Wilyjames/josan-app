@@ -1,0 +1,53 @@
+// ============================================================
+//  S6-PLANEN — « JOSAN FRAGT NACH » : une demande par personne, avec SES Schichten et rien d'autre. PUR (l'heure est passée).
+//  Rien ne part d'ici : l'écran montre le texte, une personne clique, et la porte existante des Anforderungen envoie
+//  (modules/anforderungen : délai obligatoire, réponse suivie, relances ; le serveur juge le droit).
+//  Type du serveur « erinnerung » : il ne coche rien à la place de la personne, elle répond dans son écran habituel.
+//  La même demande, le même jour, a la même id : un double clic ne demande pas deux fois.
+// ============================================================
+import { schichtSegment, berlinTeile, berlinMinuten, plusTage } from "../../v2/kern/zeit.js";
+
+export const BITTE = Object.freeze({
+  ist: { kurz: "ist", titel: "Ist-Zeiten anfordern", text: "Bitte trage deine Arbeitszeiten ein:" },
+  bestaetigung: { kurz: "bst", titel: "An Bestätigung erinnern", text: "Bitte bestätige diese Schichten:" },
+  beleg: { kurz: "tank", titel: "Belege anfordern", text: "Bitte schick den fehlenden Tankbeleg.", typ: "tankbeleg_anfordern" },
+});
+export const datumDe = (iso) => { const [y, m, d] = String(iso || "").slice(0, 10).split("-"); return d ? `${d}.${m}.${y}` : ""; };
+const rein = (s) => String(s == null ? "" : s).trim();
+
+/** « heute + 1, 18:00 Uhr » de Berlin, en ISO : le délai proposé, dit à l'écran. */
+export function fristVorschlag(jetztMs) {
+  const morgen = plusTage(berlinTeile(Math.floor(jetztMs / 60000)).tag, 1);
+  return { iso: new Date(berlinMinuten(morgen, "18:00") * 60000).toISOString(), text: `${datumDe(morgen)}, 18:00 Uhr` };
+}
+
+/** personen : [{ maId, name, schichten: [{ datum, baustelle }] }] → une demande par personne ; sans maId : à part, jamais perdue. */
+export function bittenBauen({ art, personen = [], jetztMs }) {
+  const B = BITTE[art], frist = fristVorschlag(jetztMs), heute = berlinTeile(Math.floor(jetztMs / 60000)).tag.replaceAll("-", "");
+  const ohneAkte = personen.filter((p) => p && !rein(p.maId)).map((p) => rein(p.name));
+  const bitten = personen.filter((p) => p && rein(p.maId)).map((p) => {
+    const l = [...(p.schichten || [])].sort((a, b) => String(a.datum).localeCompare(String(b.datum))), zeilen = [...new Set(l.map((s) => [datumDe(s.datum), rein(s.baustelle)].filter(Boolean).join(" · ")))];
+    const erste = l[0] ? String(l[0].datum).slice(0, 10).replaceAll("-", "") : "0";
+    return { name: rein(p.name), id: `josan-${B.kurz}-${heute}-${erste}-${rein(p.maId).replace(/[^A-Za-z0-9._:-]/g, "")}`.slice(0, 80), typ: B.typ || "erinnerung", frist: frist.iso, an: [`ma:${rein(p.maId)}`],
+      details: { text: zeilen.length ? `${B.text}\n${zeilen.join("\n")}` : B.text } };
+  });
+  return { bitten, ohneAkte, frist };
+}
+
+/** Envoie l'une après l'autre ; ce qui échoue est nommé. → { gesendet:[name], schon:[name], ohneKonto:[name], fehler:[{name, text}] } */
+export async function bittenSenden(bitten, stellen) {
+  const r = { gesendet: [], schon: [], ohneKonto: [], fehler: [] };
+  for (const { name, ...a } of bitten) {
+    try {
+      const x = await stellen(a);
+      if (x && Array.isArray(x.ohne_konto) && x.ohne_konto.length) r.ohneKonto.push(name);
+      else (x && x.neu === false ? r.schon : r.gesendet).push(name);
+    } catch (e) { const t = rein(e && e.message); if (/Kein Empfänger mit Konto/.test(t)) r.ohneKonto.push(name); else r.fehler.push({ name, text: t || "Nicht gesendet" }); }
+  }
+  return r;
+}
+
+/** La Schicht est-elle finie ? null quand son heure ne se lit pas : ni « offen », ni « gelaufen ». */
+export function schichtVorbei(datum, von, bis, jetztMs) {
+  try { return schichtSegment(datum, von, bis).bis * 60000 <= jetztMs; } catch { return null; }
+}

@@ -53,8 +53,8 @@ export function appBauen({ dist = path.join(TMP, "dist"), neu = false, zusatz = 
 /** Une colonne `date` sort comme chez PostgREST (« 2026-12-28 »), pas comme un instant JS : sans cela, un Teil juste échoue ici et marche en ligne. */
 const ausDatei = (datei) => new PGlite({ extensions: { pgcrypto }, parsers: { 1082: (v) => v }, loadDataDir: new Blob([fs.readFileSync(datei)]) });
 /** Le monde inventé, gardé dans un fichier par (migrations, boot-bank, woche.mjs, jour). */
-async function weltHolen({ neu = false } = {}) {
-  const h = crypto.createHash("sha1").update(new Date().toDateString());
+export async function weltHolen({ neu = false } = {}) {
+  const h = crypto.createHash("sha1").update(new Date().toDateString() + (process.env.BANK_WELT || ""));
   for (const f of fs.readdirSync("supabase/migrations").sort()) h.update(f + fs.statSync(path.join("supabase/migrations", f)).size);
   for (const f of ["scripts/r33/boot-bank/welt.mjs", "scripts/planspiel-abnahme-1222/woche.mjs", "src/lib/demoData.js"]) h.update(fs.readFileSync(f));
   const datei = path.join(TMP, `welt-${h.digest("hex").slice(0, 12)}.tar`);

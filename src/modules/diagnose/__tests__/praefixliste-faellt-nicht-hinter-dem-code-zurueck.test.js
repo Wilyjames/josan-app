@@ -225,6 +225,7 @@ const DYNAMISCHE_STELLEN = [
   // 16.10.2026 (BUGS-947) : le magasin hors ligne du LN (platteLesen/
   //  platteLoeschen) lit et retire par la clef de son appelant — lu, sain.
   "lib/unterwegs-mappe.js  key",
+  "lib/warteliste.js  vor + uid",   // MA-TELEFON 23.12.2026 : `vor` est l’un des deux préfixes nommés au sammler (Schaden, Kanal), `uid` la session
   // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et
   // `platteLoeschen` ne reçoivent que les trois clés UNTERWEGS_* de
   // lib/geraete-schluessel.js, toutes sous le préfixe admis « unterwegs: ».
@@ -297,8 +298,14 @@ const DYNAMISCHE_STELLEN = [
   //  « josan-planspiel-einstellen-an »), préfixes admis ; valeurs : « 1 », ou les identifiants d'un choix, pris une fois — lu, sain.
   "modules/planspielFassung/geste/GesteEmpfang.jsx  AN_MARKE",
   "modules/planspielFassung/geste/vertrag.js  ABLAGE",
+  // 23.12.2026 (0929b54b349, le moteur du Planspiel dans un Worker) : `speicherVon(s)` lit `s.getItem(k)` pour des clés qu'il vient d'énumérer
+  //  dans le même magasin, filtrées par la liste fermée SPEICHER du fichier ; `leihen` ne pose ou ne retire que ces noms-là, et dans la mémoire
+  //  du Worker (jamais localStorage : un Worker n'en a pas). Aucun nom neuf — lu, sain.
+  "modules/planspielFassung/host/leihe.js  k",
   "modules/planspielFassung/regeln/EinstellenEmpfang.jsx  AN_MARKE",
   "modules/projektierung/faTelefon.js  k",
+  // 23.12.2026 (h96h) : `k` est une des deux marques nommées juste au-dessus (DATEI_MARKEN), lues seulement, dans le sessionStorage de cet onglet — lu, sain.
+  "modules/pwa/rueckkehr.js  k",
   // 12.11.2026 (SMART CH3, union smart-f1) : le magasin de l'Auftragsbuch par compte. `getItem/setItem(key)`
   //  transmettent la clé de leur appelant (auftraege.js / aufschub.js : « josan:assistent:auftraege »,
   //  AUFSCHUB_KEY) ; `kontoSchluessel(key, id)` et `lk` valent « <cette clé>@konto:<id> », SEULEMENT pour
@@ -329,9 +336,13 @@ const DYNAMISCHE_STELLEN = [
   //  et GROESSE_KEY (« tagesbericht:schriftgroesse ») du même fichier, dans schriftLesen() — lu, sain.
   //  Les deux noms eux-mêmes sont jugés par le cas « chaque clé que l'app écrit », pas ici.
   "modules/tagesbericht/schrift.js  key",
+  // 23.12.2026 (Z3) : la même ABLAGE de geste/vertrag.js (« josan-planspiel-geste », admise), déposée par la feuille d'une Entscheidung et prise une fois — lu, sain.
+  "modules/zwillingNeu/entscheidung/anschluss.js  ABLAGE",
   // 13.12.2026 (Z1 fusion, Q6 l.166) : q6/weitere.js `setzen(k, v)` / `nehmen(k)` ne reçoivent que PROJEKT_KEY
   //  « zwilling:projekt_vorlage » et NETZ_KEY « zwilling:netz_reiter » (sessionStorage, lus une fois puis ôtés) — lu, sain.
   "modules/zwillingRegler/q6/weitere.js  k",
+  // 23.12 (K11, fix:sitzung_haengt_1223) : LECTURE seule de la session qu'auth-js garde déjà (sb-<projet>-auth-token) ; aucun magasin nouveau.
+  "supabase.js  a.storageKey",
 ];
 
 describe("Le contrôle des clés suit le code, pas une photo", () => {

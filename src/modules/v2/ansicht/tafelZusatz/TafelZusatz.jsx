@@ -13,7 +13,7 @@
 //  Données réelles seulement : sur la copie 17.2 (echte_daten AUS), rien n'est calculé ni rendu.
 //  Toutes les clés AUS : `useTafelZusatz` rend null (bild inchangé) et `ZusatzTeile` rend null → écran identique à l'octet.
 // ============================================================
-import { useMemo } from "react";
+import { useMemo } from "react"; import { useSpaeter } from "../../../../hooks/useSpaeter1223.js";   // perf:app_tempo_1223 : chaque gros calcul dans sa propre tâche (AUS : tout de suite)
 import { tt } from "../../../../i18n.js";
 import { distinktKlickAn, distinktKlick } from "./distinktKlick.js";
 import { reserveSollAn, rahmenTafel } from "./rahmenTafel.js";
@@ -28,10 +28,10 @@ export function useTafelZusatz({ quelle, stand, an, leser }) {
   const klick = distinktKlickAn();
   const distinkt = useMemo(() => (klick && quelle && !quelle.kopie ? distinktKlick(quelle.verdikte) : null), [klick, quelle]);
   const darfPlan = !!(leser && leser.darf && leser.darf.plan === true);
-  const rahmenAn = reserveSollAn();
-  const rahmen = useMemo(() => (rahmenAn && darfPlan && an ? rahmenTafel(stand, { heute: heuteIso() }) : null), [rahmenAn, darfPlan, an, stand]);
+  const rahmenAn = reserveSollAn(), standR = useSpaeter(stand, 0), standG = useSpaeter(stand, 1);
+  const rahmen = useMemo(() => (rahmenAn && darfPlan && an ? rahmenTafel(standR, { heute: heuteIso() }) : null), [rahmenAn, darfPlan, an, standR]);
   const gewinnAn = gewinnMarginalAn();
-  const gewinn = useMemo(() => (gewinnAn && darfPlan && an ? gewinnTafel(stand, { heute: heuteIso() }) : null), [gewinnAn, darfPlan, an, stand]);
+  const gewinn = useMemo(() => (gewinnAn && darfPlan && an ? gewinnTafel(standG, { heute: heuteIso() }) : null), [gewinnAn, darfPlan, an, standG]);
   const art = messwertArtAn() && !!quelle && !quelle.kopie;
   const lageP2 = useLageFuerTafel();   // C2-NICHT-GELESEN P2 : « Bestätigung des Plans » lue sur les Schichten de la Lage (AUS : null)
   const quelleV = useNachweisQuelle(useVerlustQuelle(quelle, darfPlan, stand), darfPlan); const bestaetigung = useMemo(() => bestaetigungTafelBild(quelleV, lageP2) || verlustTafelBild(quelleV), [quelleV, lageP2]);   // recalculée dès que la Lage change

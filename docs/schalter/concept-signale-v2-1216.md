@@ -25,3 +25,8 @@ reprise ou fondue avec sa raison ; les signaux de paie restent tels quels, non l
 aucun type de notification inconnu de la source n'est touché, aucune donnée de paie n'est lue.
 
 **Bancs** : `src/modules/signale1216/__tests__/signalPlan-1216.test.js`, en `TZ=UTC` et en `TZ=Europe/Berlin`.
+
+**23.12.2026 (A4), défaut corrigé, sans clé neuve** : la Glocke ne retire plus rien de la liste. Les cloches « einmal am Tag
+gesammelt » non lues du même signal et du même jour font une ligne qui s'ouvre (« und N weitere », la plus urgente en tête).
+Une alerte kritisch garde toujours sa ligne. Lire une cloche ne marque qu'elle. Banc :
+`src/modules/notifications/__tests__/a4-glocke-kritisch-sichtbar-1223.test.jsx`.

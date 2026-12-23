@@ -20,14 +20,14 @@
 //  Regel selbst ist `baustellenFiltern` (baustellenSicht.js); ein Prop
 //  `filter` ersetzt den Zustand der Leiste (Bänke).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import ModulNavigation from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import { useBerlinJetzt } from "../hooks.js";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
-import { artikelStand, normName } from "../logic.js";
+import { artikelStand, matKategorieLabel, normName } from "../logic.js";
 import {
   baustellenGruppen, baustellenZaehler, baustellenFiltern, navFilter,
   sammelRueckgabePlan, sammelAusgabePlan, sammelAusfuehren,
@@ -84,7 +84,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     return [
       { id: "baustelle", label: "Baustelle", mehrfach: true, optionen: gruppenAlle.map((g) => ({ wert: g.baustelle, label: g.baustelle, anzahl: g.positionenOffen })) },
       { id: "status", label: "Status", optionen: [{ wert: "offen", label: tt("offen"), anzahl: zaehlerAlle(gruppenAlle, "positionen") }, { wert: "zurueck", label: tt("zurück"), anzahl: zaehlerAlle(gruppenAlle, "zurueck") }, { wert: "ueberfaellig", label: tt("überfällig"), anzahl: gruppenAlle.reduce((s, g) => s + (g.ueberfaellig || 0), 0) }] },
-      { id: "kategorie", label: "Kategorie", optionen: [...kat.entries()].sort((a, b) => a[0].localeCompare(b[0], "de")).map(([wert, anzahl]) => ({ wert, label: tt(wert), anzahl })) },
+      { id: "kategorie", label: "Kategorie", optionen: [...kat.entries()].sort((a, b) => a[0].localeCompare(b[0], "de")).map(([wert, anzahl]) => ({ wert, label: tt(matKategorieLabel(wert)), anzahl })) },
       { id: "zeitraum", label: "Zeitraum", optionen: [{ wert: "kw", label: tt("gewählte KW") }, { wert: "7", label: tt("letzte 7 Tage") }, { wert: "30", label: tt("letzte 30 Tage") }] },
     ];
   }, [gruppenAlle]);
@@ -311,7 +311,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
       <div className="sec-b">
         {!filter && <ModulNavigation nav={nav} suche="Artikel, Nummer/QR, Baustelle, Person suchen" filter={navFilterDefs}
           gruppen={[{ id: "baustelle", label: "Baustelle" }]} kw={wirkFilter.zeitraum === "kw"}
-          zaehler={{ treffer, gesamt, einheit: ["Position", "Positionen"] }} leer="Kein Material in dieser Auswahl." />}
+          zaehler={{ treffer, gesamt, einheit: ["Position", "Positionen"] }} leer={oderLuecke("Kein Material in dieser Auswahl.", ["state:material"])} />}
         <div className="hint">{tt("Je Baustelle: was dort ist (ausgegeben, noch nicht zurück), wie viel, bei wem und seit wie vielen Tagen. Ausgabe und Rückgabe gehen Baustelle für Baustelle in einem Schritt; jede Position bleibt im Journal einzeln sichtbar.")}</div>
         {darfSchreiben && (
           <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap" }}>
@@ -339,13 +339,13 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                       ? <span className="kf-chip grau" data-anker="material-baustelle-nur-plan">{planListeFuer(planListe, g.baustelle).length} {tt("Artikel geplant · noch nichts draußen")}</span>
                       : <span className={"kf-chip " + (g.positionenOffen ? "orange" : "gruen")} data-anker="material-baustelle-offen-mengen"
                         title={((g.mengenJeEinheit || []).length > 1) ? tt("Mehrere Einheiten — jede für sich; eine Summe wäre erfunden") : undefined}>
-                        {g.positionenOffen} {tt("Position(en) offen")}{mengenWort(g) ? ` · ${mengenWort(g)}` : ""}</span>}
+                        {g.positionenOffen} {tt(g.positionenOffen === 1 ? "Position offen" : "Positionen offen")}{mengenWort(g) ? ` · ${mengenWort(g)}` : ""}</span>}
                     {g.ueberfaellig > 0 && <span className="kf-chip rot">⚠ {g.ueberfaellig} {tt("überfällig")}</span>}
                     <span data-anker="material-baustelle-bilanz-chips" style={{ display: "contents" }}>
                       {bil.zaehler.zuGeben > 0 && <span className="kf-chip blau">↗ {bil.zaehler.zuGeben} {tt("zu geben")}</span>}
                       {bil.zaehler.fehlt > 0 && <span className="kf-chip rot">✖ {bil.zaehler.fehlt} {tt("fehlt")}</span>}
                       {bil.zaehler.defekt > 0 && <span className="kf-chip orange">🔧 {bil.zaehler.defekt} {tt("defekt")}</span>}
-                      {bil.zaehler.probleme > 0 && <span className="kf-chip orange">❗ {bil.zaehler.probleme} {tt("Problem(e)")}</span>}
+                      {bil.zaehler.probleme > 0 && <span className="kf-chip orange">❗ {bil.zaehler.probleme} {tt(bil.zaehler.probleme === 1 ? "Problem" : "Probleme")}</span>}
                     </span>
                     {g.aeltesteTage != null && <span className="kf-chip grau">{tt("seit")} {seitTageText(g.aeltesteTage)}</span>}
                     {g.personen.length > 0 && <span className="fns">👷 {g.personen.join(", ")}</span>}

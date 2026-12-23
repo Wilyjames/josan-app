@@ -25,6 +25,7 @@ import { rechteGeladen, schreibListeSetzen } from "../../rechte.js";
 import { schreibRollen, schreibRechteFehler } from "../../roles.js";
 import { berlinTag } from "../../dates.js";
 import { grundVon, wer } from "../wer.js";
+import { aufgabePruefbar } from "./aufgabePruefbar1223.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const GRUND = "Vorschlag des Zwillings";
@@ -83,7 +84,7 @@ export const PLAN_REPRISE = Object.freeze({
   "pl.koordination.aufgabeZuweisenUndPruefen.aufgabeKommentieren": {
     entwurf: (c) => ({ id: txt(c.id), text: txt(c.text) }), deckel: 3, deckelGrund: UNWIDERRUF,
     ausfuehren: async (e, ctx) => { await koordinationRepository.todoNachricht({ id: e.id, von: wer(ctx), text: e.text }); return { id: e.id }; } },
-  "pl.koordination.aufgabeZuweisenUndPruefen.aufgabePruefen": {
+  "pl.koordination.aufgabeZuweisenUndPruefen.aufgabePruefen": { vierAugen: true, vorJa: aufgabePruefbar,   // « Wer eine Aufgabe gemeldet hat, prüft sie nicht selbst »
     entwurf: (c) => ({ id: txt(c.id) }),
     ausfuehren: async (e, ctx) => { await koordinationRepository.todoStatus({ id: e.id, status: "geprueft", wer: wer(ctx) }); return { id: e.id }; },
     rueckgaengig: async (e, ctx) => { await koordinationRepository.todoPruefungAufheben({ id: e.id, wer: wer(ctx), grund: RUECK }); } },

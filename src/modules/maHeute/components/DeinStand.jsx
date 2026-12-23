@@ -20,8 +20,8 @@
 //   · Aucun montant, aucune Krankmeldung détaillée : la ligne vient de la liste de Heute, qui n'en porte pas.
 //  AUS : rien (Heute d'aujourd'hui au caractère près).
 // ============================================================
-import { Suspense, useEffect } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx"; import { einStandAn, teilSetzen, useBeiDirStand } from "../../zwillingMa/beiDir1222.js"; import { BeiDirLeser, NichtGelesen } from "../../zwillingMa/EinStand1222.jsx";
-import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react"; import { einStandAn, teilSetzen, useBeiDirStand } from "../../zwillingMa/beiDir1222.js"; import { BeiDirLeser, NichtGelesen } from "../../zwillingMa/EinStand1222.jsx";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { villeTerrainAn } from "../../planspiel1215/host/plan1222/ville-terrain/schalter.js";
 import { tt } from "../../../i18n.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
@@ -30,8 +30,8 @@ import { nextShifts, weekEinsaetze } from "../../../lib/woche.js";
 import { schichtModell } from "../../../lib/planNachricht.js";
 import { isoDay } from "../../../lib/dates.js";
 import { ZU_ART } from "../../../lib/sakra-mappe.js";
-import { fgDerSchicht } from "../logic.js";
-import { maKette, naechsterSchritt, STAND_WORT, NICHT_BEKANNT } from "../maKette.js";
+import { fgDerSchicht } from "../logic.js"; import { schichtZuEnde } from "../../maDesign2/plan/vorbei.js";
+import { maKette, naechsterSchritt, ersteOffene, STAND_WORT, NICHT_BEKANNT } from "../maKette.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { meinFahrzeug, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
 import { maUnterkunftAm } from "../../unterkunft/logic.js";
@@ -40,7 +40,7 @@ import { mappeSchichtVon } from "../../ma-design/mappeSchicht.js";
 import { eigeneEinsaetze, eigeneUnterkuenfte, eigeneFahrgemeinschaften, eigenesFahrzeug } from "../nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
 import { Zp, ZpKarte, ZpListe, ZpZeile, ZpStatus, ZpErst, ZpAktion } from "../../zwillingRegler/premium/Teile.jsx"; import { maErweitertAn, maZwillingSichtbarAn, MZ_TITEL, meinZwillingOeffnen } from "../../zwillingMa/schalter.js";   // DOK 14.12 (ma:mein_zwilling_sichtbar_1214)
 
-const MeinWeg = faul(() => import("../../planspiel1215/host/plan1222/ville-terrain/MeinWeg.jsx"), { still: true });   // PLAN 22.12 · K8 : chargé clé AN seulement
+// 23.12.2026, ordre du Chef : « la version text est suffisante ». Chez le Mitarbeiter la carte est en TEXTE : aucun dessin, aucun morceau de la ville chargé.
 export const MA_EINFACH_SCHALTER = "ma:zwilling_einfach_1213";
 export function maEinfachAn() {
   try { return schalterAn(MA_EINFACH_SCHALTER) === true; } catch { return false; }
@@ -116,7 +116,8 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   let schicht, e = null;
   if (!daten || !Array.isArray(daten.weeks)) schicht = undefined;
   else {
-    e = (eigeneEinsaetze(nextShifts(daten, name, zeit) || [], meId) || []).find((x) => x && x.start instanceof Date && isoDay(x.start) >= heute) || null;
+    // MA-1 (23.12) : la Schicht d'aujourd'hui jusqu'à sa vraie fin, la nuit comprise (avant : dès 6 h après le début, « Stand für » passait à demain).
+    e = (eigeneEinsaetze(nextShifts(daten, name, new Date(zeit.getTime() - 18 * 36e5)) || [], meId) || []).find((x) => x && x.start instanceof Date && !schichtZuEnde(x, { monday: x.monday }, zeit)) || null;
     // La carte du Plan (schichtModell) : qui conduit (« du », ou le collègue) et le matériel de la Schicht ce jour-là.
     const woche = e ? daten.weeks.find((w) => w && w.tag === e.weekTag) || null : null;
     let sm = null;
@@ -158,13 +159,13 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
 const ZP_STAND = { ok: "ok", info: "info", offen: "offen", warn: "warn", gefahr: "gefahr", ungemessen: "ungemessen" };
 
 /** La carte, pure : la chaîne calculée + la prochaine action (même forme que `jetzt` de DeinStandKarte). */
-export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}, nurLesen = false, weg = null, ein = null }) {
+export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}, nurLesen = false, ungelesen = false, ein = null }) {
   if (nurLesen || !kette) return null;
   const jetzt = ein ? ein.naechste : naechsterSchritt(kette, fuerDich, tueren);   // Z1 13.12 : le maillon le plus grave passe avant la tâche de « Für dich »
   const erst = jetzt && jetzt.verb ? (
     <ZpErst anker="dein-stand.jetzt" ueber="Als Nächstes" titel={`${jetzt.zahl ? `${jetzt.zahl} ` : ""}${tt(jetzt.verb)}`} grund={ohneBetrag(jetzt.sub)}
       knopf={typeof jetzt.tuer === "function" ? <ZpAktion onClick={jetzt.tuer} data-geste="dein-stand.jetzt">{tt(jetzt.knopf || "Öffnen")}</ZpAktion> : null} />) : ein && ein.nichtGelesen.length ? <NichtGelesen ein={ein} /> : null;
-  if (maZwillingSichtbarAn()) return <MeinZwillingSichtbar kette={kette} erst={erst} weg={weg} />;   // DOK 14.12 : jamais caché, tout visible
+  if (maZwillingSichtbarAn()) return <MeinZwillingSichtbar kette={kette} erst={erst} ungelesen={ungelesen} />;   // DOK 14.12 : jamais caché, tout visible
   return (
     <Zp anker="dein-stand" data-bereit={kette.bereit ? "ja" : "nein"}>
       <ZpKarte anker="dein-stand.karte" label={tt("Dein Stand")}>
@@ -195,15 +196,15 @@ export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}
  *  « Mein digitaler Zwilling » : TOUS les maillons, toujours (même quand tout est prêt : la ligne « Alles bereit » vient
  *  EN PLUS, jamais à la place), la prochaine action, et « Alles ansehen » qui ouvre la vue complète (menu de l'avatar).
  *  Jamais « Alles bereit / Alles erledigt » quand une chose reste à faire (passation Z1 1d8fbd5a8f) : alors « Dein Stand für … ». */
-function MeinZwillingSichtbar({ kette, erst, weg = null }) {
+function MeinZwillingSichtbar({ kette, erst, ungelesen = false }) {
+  const fertig = kette.bereit && !erst && !ungelesen;   // AU-4.2c : jamais « bereit » tant que la liste « Noch offen » n'est pas toute lue
   return (
     <Zp anker="dein-stand" data-bereit={kette.bereit ? "ja" : "nein"} data-sichtbar="ja">
       <ZpKarte anker="dein-stand.karte" label={tt(MZ_TITEL)}>
         <h3 className="zp-titel" data-anker="mein-zwilling.titel" style={{ margin: 0 }}>{tt(MZ_TITEL)}</h3>
-{(() => { const kopf = (
-        <p className="zp-zeile-titel" data-anker={kette.bereit && !erst ? "dein-stand.bereit" : "dein-stand.tag"} style={{ margin: 0, display: "flex", alignItems: "center", gap: "var(--sp-2)" }}>
-          {kette.bereit && !erst ? <><ZpStatus stand="ok" />{tt(kette.titel)}</> : tt(kette.tag ? `Dein Stand für ${kette.tag}` : "Dein Stand")}
-        </p>), liste = (
+        <p className="zp-zeile-titel" data-anker={fertig ? "dein-stand.bereit" : "dein-stand.tag"} style={{ margin: 0, display: "flex", alignItems: "center", gap: "var(--sp-2)" }}>
+          {fertig ? <><ZpStatus stand="ok" />{tt(kette.titel)}</> : tt(kette.tag ? `Dein Stand für ${kette.tag}` : "Dein Stand")}
+        </p>
         <ZpListe label={tt(MZ_TITEL)}>
           {kette.glieder.map((g) => (
             <ZpZeile key={g.id} anker={`dein-stand.${g.id}`} data-stand={g.stand}
@@ -211,9 +212,8 @@ function MeinZwillingSichtbar({ kette, erst, weg = null }) {
               titel={<>{tt(g.wort)}{STAND_WORT[g.stand] && g.stand !== "ungemessen" ? <span className="zp-zeile-meta" style={{ display: "inline", marginLeft: "var(--sp-2)" }}>{tt(STAND_WORT[g.stand])}</span> : null}</>}
               meta={g.hinweis ? `${g.wert} — ${g.hinweis}` : g.wert} />
           ))}
-        </ZpListe>);
-          const gestern = <>{kopf}{liste}{erst}</>;
-          return weg ? weg(gestern, liste) : gestern; })()}   {/* PLAN 22.12 · ville-terrain (planspiel:ville_terrain_1222) : le même chemin, dessiné dans la ville ; AUS : la liste d'hier */}
+        </ZpListe>
+        {erst}
         {maErweitertAn() ? <ZpAktion art="sek" breit onClick={meinZwillingOeffnen} data-geste="mein-zwilling.alles" data-anker="mein-zwilling.alles">{tt("Alles ansehen")}</ZpAktion> : null}
       </ZpKarte>
     </Zp>
@@ -230,8 +230,11 @@ export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge
   // PLAN 22.12 (AU-4.2c) : `ein`, la liste commune ; sa première ligne est la prochaine action, la même partout. AUS : null, celle d'hier.
   const glieder = ein ? maKette(d).glieder.filter((g) => g.aktion) : null;
   useEffect(() => { if (glieder) teilSetzen("glieder", glieder); });
-  const kette = maKette(d), weg = villeTerrainAn() && !nurLesen ? (gestern, liste) => <Suspense fallback={gestern}><MeinWeg q={q} name={name} zeit={zeit} kette={kette} tueren={tueren} gestern={gestern} liste={liste} ein={ein} offen={offen} /></Suspense> : null;
-  const karte = <DeinStandKetteKarte kette={kette} jetzt={jetzt} tueren={tueren} nurLesen={nurLesen} weg={weg} ein={ein} />;
+  // AU-4.2c (planspiel:ville_terrain_1222) : « Als Nächstes » suit la liste « Noch offen » de Heute, en mots ; AUS : le maillon de sa chaîne seul.
+  const mitWeg = villeTerrainAn() && !nurLesen, mitListe = mitWeg && !ein ? offen : null;
+  // Au retour sur Heute, un Nachweis envoyé depuis le Plan est relu : la liste et « Als Nächstes » en dépendent (même règle que la Unterweisung, aufgabenQuellen.js n°39).
+  const qc = useQueryClient(); useEffect(() => { if (mitWeg) qc.invalidateQueries({ queryKey: ["ln", "state"] }, { cancelRefetch: false }); }, [qc, mitWeg]);
+  const karte = <DeinStandKetteKarte kette={maKette(d)} jetzt={ersteOffene(mitListe) || jetzt} tueren={tueren} nurLesen={nurLesen} ungelesen={ein ? !ein.bereit : !!mitListe && mitListe.gelesen === false} ein={ein} />;
   return ein ? <>{karte}<BeiDirLeser daten={q && q.data} meId={meId} name={name} /></> : karte;
 }
 export { NICHT_BEKANNT };

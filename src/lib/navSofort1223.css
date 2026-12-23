@@ -1,0 +1,11 @@
+/* perf:nav_sofort_1223 : la ligne qui court pendant que l'écran suivant se prépare. Seulement « transform » : elle bouge même
+   quand le calcul occupe la page. Elle attend 0,12 s : un écran rapide ne la montre pas. */
+html[data-nav-laeuft] body::after {
+  content: ""; position: fixed; inset: 0 0 auto 0; block-size: .1875rem; z-index: 9999; pointer-events: none;
+  background: var(--gold);
+  transform: translateX(-100%); animation: nav-laeuft 1.1s linear .12s infinite;
+}
+@keyframes nav-laeuft { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+/* animations réduites : la ligne est là tout de suite, immobile (un départ différé ne s'affiche pas tant que le calcul occupe la page) */
+@media (prefers-reduced-motion: reduce) { html[data-nav-laeuft] body::after { animation: none; transform: none; } }
+@media print { html[data-nav-laeuft] body::after { display: none; } }
