@@ -1,0 +1,13 @@
+diff --git a/scripts/planspiel-abnahme-1222/bank.mjs b/scripts/planspiel-abnahme-1222/bank.mjs
+index 8da20612a9b..e7cb36b376f 100644
+--- a/scripts/planspiel-abnahme-1222/bank.mjs
++++ b/scripts/planspiel-abnahme-1222/bank.mjs
+@@ -82,7 +82,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
+   });
+   await new Promise((r) => server.listen(0, "127.0.0.1", r));
+   const APP = `http://bank.staging.localhost:${server.address().port}`;
+-  const db = await weltHolen({ neu: neueWelt });
++  const db = await weltHolen({ neu: neueWelt }); if (process.env.WELT) await (await import('../../welt2.mjs')).umbauen(db, process.env.WELT);
+   const erwartet = ((await db.query("select value from public.app_config where key = 'abnahme_erwartet'")).rows[0] || {}).value || null;   // ce que woche.mjs a posé : l'écran doit dire la même chose
+   const welt0 = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0].value;
+   const kartePosen = async (mehr = an, weg = ohne) => {

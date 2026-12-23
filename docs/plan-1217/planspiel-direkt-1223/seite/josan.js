@@ -1,0 +1,50 @@
+/* ---------- Josan fragen (Zeile 28, L7) ----------
+   Eine Frage zum Ort oder zum Ding, das gerade offen ist, oder eine eigene. Die Seite schickt nur den Satz an die App (postMessage, gleiche Adresse);
+   die App öffnet ihren Assistenten, der Satz steht im Feld, ein Mensch liest ihn und schickt ihn ab. Hier wird nichts beantwortet und nichts erfunden.
+   Gegenstück: src/modules/planspielFassung/josan/anschluss.js. Ohne App (Datei allein geöffnet) sagt die Seite das. */
+const JOSAN = (() => {
+  const B = {
+    1: ['Welche Projekte laufen gerade?', 'Welche Baustellen sind aktiv?'], 2: ['Welche Schichten sind diese Woche unbesetzt?', 'Warum ist Besetzt rot?'], 3: ['Welche Schichten sind noch nicht bestätigt?', 'Warum ist Bestätigt rot?'],
+    4: ['Welche Schichten sind noch nicht als durchgeführt bestätigt?', 'Welche Ist-Zeiten sind offen?'], 5: ['Wie viele Leistungsnachweise fehlen?', 'Warum ist Nachgewiesen rot?'], 7: ['Welche Baustellen haben noch keine Rechnung?'],
+    person_regel: ['Welche Scheine sind abgelaufen?', 'Welche Dokumente laufen bald ab?'], einweisung: ['Was ist im QM offen?'], fahrzeug: ['Wer fährt welches Fahrzeug?', 'Welche Fahrer haben keinen gültigen Führerschein?'],
+    fahrt: ['Wo ist der Treffpunkt der Fahrgemeinschaft morgen?'], unterkunft: ['Wer hat für den Plan noch keine Unterkunft?', 'Wie viele Betten sind heute frei?'], material: ['Wie viel Material ist im Lager?', 'Was muss nachbestellt werden?'],
+    kraftstoff: ['Wie viele Kraftstoff-Anfragen sind offen?'], system: ['Wie aktuell ist der Zwilling?'] };
+  const ALLG = ['Was ist der Engpass?', 'Welche Bedingungen blockieren Stunden?', 'Was droht?'];
+  /* Haus → die Fragen der Bahnhöfe und Brücken, die dort zählen */
+  const H = { einsatzleitung: [2, 3, 4], wochenplan: [2, 3], baustelle: [1, 2], mitarbeiter: [3, 'person_regel'], sakra: [5, 4], berichte: [5], projektmanager: [1, 7], projekte: [1, 7], teamleiter: [3, 2], antraege: [3], fuhrpark: ['fahrzeug'], fahrgemeinschaft: ['fahrt', 'fahrzeug'],
+    kraftstoff: ['kraftstoff'], unterkunft: ['unterkunft'], material: ['material'], verwaltung: ['person_regel'], qm: ['einweisung', 'person_regel'], finanzen: [7], statistiker: [7, 5], administrator: ['system'], zwilling: ['system'] };
+  const zu = k => k === 'lohn' || k === 'g6' || k === 'mod.lohn' || k === 'mod.abschluss';
+  /* Eine Schicht: wer an dem Tag arbeitet. Tag aus dem Text des Dings; ohne Tag keine Frage dazu. */
+  const vomDing = o => { const t = o && o.a === 'schicht' && /(\d\d\.\d\d\.\d{4})/.exec((o.u || '') + ' ' + (o.f || '')); return t ? [`Wer arbeitet am ${t[1]}?`] : []; };
+  function fragen(haus, ding) {
+    if (zu(haus)) return [];
+    const l = /^g\d$/.test(haus) ? [+haus[1]] : /^bed\./.test(haus) ? [haus.slice(4)] : /^bs\./.test(haus) ? [1, 2] : /^ma\./.test(haus) ? [3, 'person_regel'] : H[haus] || [];
+    return [...new Set([...vomDing(ding), ...l.map(k => (B[k] || [])[0]), ...l.map(k => (B[k] || [])[1]), ...ALLG].filter(Boolean))].slice(0, 3);
+  }
+  const offenesDing = () => { if (S.karte >= 0) return OBJ[S.karte]; if (!S.haus || !S.ding) return null; const [r, i] = S.ding.split(':').map(Number), q = HAUS[S.haus] && HAUS[S.haus].r[r]; return q && q[3][i] != null ? OBJ[q[3][i]] : null; };
+  let LISTE = [], NR = 0, WART = null;
+  const teil = () => {
+    if (zu(S.haus)) return `<h3 class="grp">Josan fragen</h3><p>Zum Lohn beantwortet Josan hier keine Fragen.</p>`;
+    LISTE = fragen(S.haus, offenesDing());
+    return `<h3 class="grp">Josan fragen${S.haus && HAUS[S.haus] ? ': ' + HAUS[S.haus].n : ''}</h3><div class="pl">${LISTE.map((f, i) => `<button data-do="josanFrage:${i}">${sym('chat', C.mint)}<span>${f}</span>${ico('next')}</button>`).join('')}</div><div class="josan-feld"><input id="josanText" type="text" maxlength="300" placeholder="Eigene Frage …" aria-label="Eigene Frage an Josan" autocomplete="off"><button class="haupt" data-do="josanFrage:eigen">Fragen</button></div><p class="hinw">${ico('info')}Die App öffnet Josan, deine Frage steht schon im Feld. Du liest sie und schickst sie ab.</p><p id="josanSagt" role="status"></p>`;
+  };
+  const sagt = t => { const e = $('josanSagt'); if (e) e.textContent = t; else toast(t); };
+  function schicken(text) {
+    const t = String(text || '').replace(/\s+/g, ' ').trim(); if (!t) return sagt('Schreib zuerst eine Frage.');
+    if (parent === window) return sagt('Josan antwortet in der App. Diese Seite ist ohne die App geöffnet.');
+    clearTimeout(WART); const nr = ++NR; sagt('Josan wird geöffnet …');
+    WART = setTimeout(() => { if (nr === NR) sagt('Die App hat nicht geantwortet. Deine Frage wurde nicht gestellt.'); }, 3000);
+    parent.postMessage({ art: 'josan-frage', nr, text: t }, location.origin);
+  }
+  addEventListener('message', e => { if (parent === window || e.source !== parent || e.origin !== location.origin || !e.data || e.data.art !== 'josan-antwort' || e.data.nr !== NR) return; clearTimeout(WART); if (e.data.ok) { sagt(''); zuF(); } else sagt('Josan ließ sich nicht öffnen. Deine Frage wurde nicht gestellt.'); });
+  BEW.push(() => {
+    /* „J“ gibt es nur auf dem großen Schirm: Auf dem Telefon steht Josan im Menü der Karte. */
+    const kopf0 = kopf; kopf = () => { kopf0(); $('ebenen').insertAdjacentHTML('beforeend', `<button data-do="josan">${ico('chat')}Josan fragen</button>`); }; kopf();
+    window.JOSAN = JOSAN;   /* für die Prüfung von außen */
+    /* Das Fenster von „J“ bleibt, wie es ist; die Fragen kommen darunter. */
+    ACT.josan = (n, v, w, s) => { const f = ACT.josan; delete ACT.josan; try { act(s); } finally { ACT.josan = f; } $('fenster').insertAdjacentHTML('beforeend', geh(teil())); };
+    ACT.josanFrage = (n, v) => schicken(v === 'eigen' ? ($('josanText') || {}).value : LISTE[n]);
+    document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'josanText' && !e.isComposing) { e.preventDefault(); schicken(e.target.value); } });
+  });
+  return { fragen, alle: [...new Set([...Object.values(B).flat(), ...ALLG])] };
+})();

@@ -1,0 +1,37 @@
+// Script d'origine : ausfuhr/f/f9.js. Les compléments des Fälle, une fois qu'ils existent tous : événements par type, « et si la personne ne
+// pouvait pas travailler », conséquences du matériel manquant. Livré comme une fonction : le Teil qui réunit les Fälle (f8) l'applique à sa liste.
+//   const liste = K.FAELLE_NACH([...K.FAELLE1, …])     → la même liste, complétée ; rien n'est modifié sur place
+// Le script nommait sept Fälle par leur identifiant ; ici la SORTE décide, donc autant de Fälle qu'il y en a.
+// MELD (les lignes brutes) n'est plus livré : seul ce Teil le lisait ; il reste MELDTYP (nombre et dernière date par type).
+import { iso } from '../faelle/regeln.js'
+const plus = (tag, n) => new Date(Date.parse(tag + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10)
+/** De demain au dimanche ; un dimanche, la semaine suivante. */
+export function restDerWoche(heute) { const von = plus(heute, 1), wt = new Date(von + 'T12:00:00Z').getUTCDay() || 7; return { von, bis: plus(von, 7 - wt) } }
+const start = (ort, was, stunden, zustand) => ({ ort, was, stunden, zustand })
+export const ohneO = (r) => (r.ohneOption ? { text: r.ohneOption.text, gruende: r.ohneOption.gruende } : r.optionen && r.optionen.length ? null : { text: 'Kein Vorschlag', gruende: [r.grund].filter(Boolean) })
+
+export function nachBauen({ FW, FAKT, MELDTYP, SK, EIN, WO, wann, heute, kw }) {
+  const { vl, optVon, folgenVon } = FW, nachZeit = (l) => l.filter((x) => x.t).sort((a, b) => a.t.localeCompare(b.t)), eng = new Map(WO.welt.engagements.map((e) => [e.engagementId, e])), w = restDerWoche(heute)
+  const kernR = (e) => { try { return SK.rechnen(EIN, e) } catch (x) { return { gelesen: false, grund: String((x && x.message) || x), optionen: [] } } }
+  const mt = (typ, text) => (MELDTYP[typ] ? [{ t: iso(MELDTYP[typ].letzte), text: `${text} (${MELDTYP[typ].n} ${MELDTYP[typ].n === 1 ? 'Meldung' : 'Meldungen'} in 30 Tagen)`, wer: 'Zwilling' }] : [])
+  const wenn = (f, satz) => { if (!f.personId) return f; const r = kernR([{ art: 'ausfall', personId: f.personId, von: w.von, bis: w.bis }]), optionen = optVon(r); return { ...f, optionen, optionenHinweis: satz, ohneOption: optionen.length ? null : ohneO(r), folgen: [f.folgen[0], ...folgenVon(r, f.folgen[0]).slice(1)] } }
+  const JE = {
+    'Zusage fehlt': (f) => { const v = FAKT.find((x) => x.regel === 'schicht_unbestaetigt'); return { ...f, ereignisse: nachZeit([...vl((x) => /plan_woche_ersetzt/.test(x.art)).slice(-2), ...(v ? [{ t: iso(v.erste_am), text: 'Vom Zwilling gemeldet: Schicht nicht bestätigt', wer: 'Zwilling' }] : []), ...mt('bestaetigung_erinnerung', 'Letzte Erinnerung an das Team'), ...vl((x) => /schicht_bestaetigt/.test(x.art) && x.kw === 'KW ' + kw).slice(-4), ...(v ? [{ t: iso(v.letzte_am), text: 'Zuletzt geprüft, weiter offen', wer: 'Zwilling' }] : [])]) } },
+    'Tankbeleg fehlt': (f) => ({ ...f, ereignisse: nachZeit([...(f.ereignisse || []).filter((e) => !/Mitteilungen/.test(e.text)), ...mt('tankbeleg_mahnung', 'Letzte Erinnerung an den Tankbeleg')]) }),
+    'Pflicht vor dem Einsatz': (f) => wenn(f, 'Gerechnet für den Fall, dass die Person ohne Prüfungsschein nicht arbeiten darf.'),
+    'Nachweis abgelaufen': (f) => wenn(f, 'Gerechnet für den Fall, dass die Person ohne gültigen Nachweis nicht arbeiten darf.'),
+    'Material nicht bereit': (f) => { const s = /^schicht:(\d+)-(\d+)$/.exec((f.objekte || []).find((x) => /^schicht:/.test(x)) || ''), e = s && eng.get(`${FW.WK}|${s[1]}|${s[2]}`), m = (/: (.+) (?:ist|sind) nicht bereit/.exec(f.titel) || [])[1] || 'das Material'
+      return { ...f, ohneOption: null, folgen: [f.folgen[0], start('einsatzleitung', `${f.baustelle}${e ? ', ' + wann(e.segment) : ''}: die Schicht läuft ohne ${m}.`, null, 'betroffen'), start('qm', 'Die Ausrüstung der Schicht ist nicht nachgewiesen.', null, 'betroffen')] } },
+    'Aufgabe überfällig': (f) => ({ ...f, aufgaben: (f.aufgaben || []).map((x) => ({ ...x, titel: String(x.titel || '').replace('Krankmeldung des Mitarbeiters erfassen und AU-Bescheinigung anfordern', 'Abwesenheit des Mitarbeiters erfassen und Bescheinigung anfordern') })) }),
+    Lohn: (f) => ({ ...f, fristText: 'geschlossen' }),
+  }
+  return (liste) => liste.map((f) => (JE[f.sorte] ? JE[f.sorte](f) : f))
+}
+
+export const teil = {
+  name: 'faelle_nach', braucht: ['FW', 'FAKT', 'MELDTYP', 'SK', 'EIN', 'WO'], liefert: ['FAELLE_NACH'], tabellen: [],
+  async rechne(K) {
+    const ZT = await import('../../../v2/kern/zeit.js'), { wannSg } = await import('./faelle_niemand_posten.js')
+    return { FAELLE_NACH: nachBauen({ FW: K.FW, FAKT: K.FAKT, MELDTYP: K.MELDTYP, SK: K.SK, EIN: K.EIN, WO: K.WO, wann: wannSg(ZT), heute: K.heute, kw: K.kw }) }
+  },
+}
