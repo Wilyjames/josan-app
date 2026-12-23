@@ -4,6 +4,8 @@ import { kontingentFall, kontingentAlleSetzen, kontingentAlleZurueck, kontingent
 import { VERW_STAMM_AUSLOESER, VERW_STAMM_GESTEN } from "../../../lib/vernetzung/wirkung/verwStamm.js";
 import { gesteDeckel } from "../../../lib/vernetzung/gesten.js";
 import { inhaltVon } from "../../zwillingNeu/mein/auftraege.js";
+import { pupitreLesen } from "../../planspiel1215/lesen/pupitre.js";
+import GEN from "../../planspiel1215/lesen/pupitre.gen.json";
 
 const HEUTE = "2030-01-09", MA = (id, m = {}) => ({ id, name: `Probe ${id}`, funktionen: [], ...m });
 let S, log;
@@ -25,6 +27,12 @@ describe("die Frage", () => {
     expect(kontingentEinmalAn(() => false)).toBe(false); expect(kontingentEinmalAn((k) => k === KONTINGENT_EINMAL_SCHALTER)).toBe(true); expect(kontingentEinmalAn(() => { throw new Error("x"); })).toBe(false);
     const c = () => new Map([["stamm", Promise.resolve(S)]]), f = (id) => VERW_STAMM_AUSLOESER.find((a) => a.id === id).finden(c(), new Date(`${HEUTE}T10:00:00Z`));
     expect(await f("st.wochenkontingentAlle")).toEqual([]); expect((await f("st.wochenkontingent")).length).toBe(3);
+  });
+});
+describe("die Stufe im Regler", () => {
+  it("Schlüssel aus : wie gestern höchstens 2 ; an : höchstens 3, nie allein", () => {
+    const schritt = (karte) => pupitreLesen({ gen: GEN, karte }).domaenen.flatMap((d) => d.ablaeufe).find((a) => a.id === "D4.stammdaten.planungNachVertrag").schritte.find((x) => x.id === "stammdaten.wochenkontingentSetzen");
+    expect(schritt({})).toMatchObject({ deckel: 2, ausfuehrer: false }); expect(schritt({ [KONTINGENT_EINMAL_SCHALTER]: "aus" }).deckel).toBe(2); expect(schritt({ [KONTINGENT_EINMAL_SCHALTER]: "an" })).toMatchObject({ deckel: 3, ausfuehrer: true, rueckweg: true });
   });
 });
 describe("nach dem Ja", () => {
