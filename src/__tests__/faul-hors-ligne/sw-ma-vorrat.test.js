@@ -167,7 +167,7 @@ describe("maVorratListe / plugin — scripts/lib/ma-vorrat.mjs", () => {
       "src/modules/maB3/KraftstoffEinstieg.jsx", "src/modules/maB3/MaterialMaEinstieg.jsx", "src/modules/chat/maKanaele/MaTeamKanaele.jsx",
       "src/modules/chat/components/AlleMitarbeiterKanal.jsx", "src/modules/ma-profil/ProfilMaquette.jsx", "src/modules/smart/components/LageMitarbeiter.jsx",
       // MA-TELEFON (23.12.2026) : le protocole de véhicule et les preuves de groupe, rendus par le MA et absents du vorrat
-      "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx", "src/modules/chat/components/TeamGruppen.jsx"]);
+      "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx", "src/modules/chat/components/TeamGruppen.jsx", "src/modules/zeitbefund/components/Zeiterfassung.jsx"]);
     // chaque écran de la liste existe, et App.jsx le charge bien par `faul(() => import(…))` (un écran statique n'aurait pas de chunk à lui)
     const app = fs.readFileSync("src/legacy/App.jsx", "utf8");
     for (const q of MA_FAUL) {
