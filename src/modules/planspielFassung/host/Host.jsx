@@ -13,6 +13,7 @@ import { kontextNeu } from '../direkt/kontext.js'
 import { ichVon } from '../direkt/ich.js'
 import { josanAnschliessen } from '../josan/anschluss.js'
 import { gestenAnschliessen } from '../direkt/gesten/anschluss.js'
+import { rechteAnschliessen, planspielRechte } from '../rechte/planspielRechte.js'
 import { leseFehlerListe, aufLeseFehler } from '../../../lib/leseFehler.js'
 import { zwillingEchtzeit } from '../../zwillingZustand/echtzeit.js'
 import { readFromKarte } from '../../../data/backendFlag.js'
@@ -83,13 +84,14 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
   useEffect(() => updateBegleiten(), [])   // eine neue Fassung der App: nie mitten in einer Simulation, und danach wieder hier
   useEffect(() => {
     const ruhig = { schluessel: konto ? `${konto}|${profil}` : null, antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher }, M = porten.halten ? porten.halten(ruhig) : ruhig
-    const X = B.current = buehneNeu({ antrieb: M.antrieb, horcher: M.horcher, letzte: porten.letzte(konto, profil), lebt: porten.lebt, wer: konto, werJetzt: porten.wer, ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
+    const X = B.current = buehneNeu({ antrieb: M.antrieb, horcher: M.horcher, letzte: porten.letzte(konto, profil), lebt: porten.lebt, wer: konto, werJetzt: porten.wer, ich: ichVon(profil), rechte: () => planspielRechte(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
     if (ref.current) X.rahmenSetzen(ref.current)
     const josanAb = josanAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })
     const gestenAb = gestenAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })   // ein Handgriff der Stadt öffnet seinen Bildschirm
+    const rechteAb = rechteAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow, profil })   // RECHTE.planspiel, aussi quand l'Administrator le change
     window.addEventListener('message', X.nachricht); X.los()
     const h = document.documentElement, alt = h.style.overflow; h.style.overflow = 'hidden'
-    return () => { window.removeEventListener('message', X.nachricht); josanAb(); gestenAb(); X.stop(); h.style.overflow = alt }
+    return () => { window.removeEventListener('message', X.nachricht); josanAb(); gestenAb(); rechteAb(); X.stop(); h.style.overflow = alt }
   }, [profil, konto, porten])
   const rahmen = (el) => { ref.current = el; if (el && B.current) B.current.rahmenSetzen(el) }   // la page parle avant la fin de son chargement
   const zurueck = <button type="button" data-geste="planspiel-fassung-zu" onClick={() => onZu && onZu()}>{tt('Zurück zur App')}</button>

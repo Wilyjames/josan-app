@@ -14,6 +14,7 @@ import { auftraegeGruppieren, ortVon, OFFEN } from "../../zwillingNeu/mein/auftr
 import { gesteGrenzeText } from "../../../lib/vernetzung/gesten.js";
 import { istAbwesenheit, istLohnAblauf } from "../../planspiel1215/host/plan1222/motor/_form.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
+import { NUR_ANSEHEN } from "../rechte/planspielRechte.js";
 export { OFFEN };
 export const AN_MARKE = "josan-planspiel-antwort-an", TUN = Object.freeze(["ja", "nein", "einspruch"]);
 const text = (v, n) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : ""), nein = (grund) => ({ ok: false, grund }), L = (x) => (Array.isArray(x) ? x : []);
@@ -49,14 +50,14 @@ export function werVon(auftraege, zustaendig) {
   return (p.length ? p : ["chefin"]).map((k) => DROLE_LABEL[k] || k);
 }
 export const WARUM = Object.freeze({ aus: "Die Ausführung des Zwillings ist in der App ausgeschaltet.", 55000: "Die Ausführung des Zwillings ist am Server aus.", 42501: "Für dein Profil ist das nicht offen.", FREIGABE: "Für dein Profil ist das nicht offen." });
-/** Le résultat de `lesen` (tun.js) → le message pour la page. */
-export function standNachricht(r, ruf, um) {
+/** Le résultat de `lesen` (tun.js) → le message pour la page. `darf` faux (sans planspiel.simulieren) : les questions se lisent, sans réponse, et la raison est dite. */
+export function standNachricht(r, ruf, um, darf = true) {
   const kopf = { kanal: KANAL, v: VERSION, art: "antwort-stand", ruf: text(ruf, 80) };
   if (!r || !r.gelesen) return { ...kopf, gelesen: false, satz: WARUM[r && r.code] || "" };
   return { ...kopf, gelesen: true, um: new Date(um).toISOString(), lohn: r.lohn, gruppen: r.gruppen.map((x) => ({
-    k: x.id, status: x.status, anzahl: x.anzahl, mindestens: x.mindestens, seit: x.seit, bis: x.bis, wer: x.wer, darf: x.darf, rueck: !!(x.g && x.g.rueckgaengig),
+    k: x.id, status: x.status, anzahl: x.anzahl, mindestens: x.mindestens, seit: x.seit, bis: x.bis, wer: x.wer, darf: darf ? x.darf : [], rueck: !!(x.g && x.g.rueckgaengig),
     thema: x.auftraege.some((a) => istAbwesenheit(a.ablauf, a.schritt, a.geste)) ? "Schritt einer Abwesenheit" : x.thema,
-    grenze: x.status === "vorschlag" && !x.darf.includes("ja") ? (x.g && x.g.deckelGrund) || (x.g ? gesteGrenzeText(x.g) : "") : "", ort: ortVon(x.auftraege[0].ablauf) || ortMehr(x.auftraege[0].ablauf) })) };
+    grenze: !darf ? NUR_ANSEHEN : x.status === "vorschlag" && !x.darf.includes("ja") ? (x.g && x.g.deckelGrund) || (x.g ? gesteGrenzeText(x.g) : "") : "", ort: ortVon(x.auftraege[0].ablauf) || ortMehr(x.auftraege[0].ablauf) })) };
 }
 /** Un module que la table de Z1 ne nomme pas, et dont l'écran est sûr. */
 const ortMehr = (ablauf) => (/^D4\.verwaltung\./.test(String(ablauf || "")) ? { pfad: "/dokumente", name: "Dokumente" } : null);

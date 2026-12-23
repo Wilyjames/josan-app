@@ -126,13 +126,17 @@ describe('antrieb', () => {
 
 describe('bühne', () => {
   const voll = (x = 1) => new Map([...START_BRAUCHT, ...STUECKE.map((k) => 'Z_' + k)].map((n) => [n, { n }]).concat([ ['D1', { x, t: '1.250,50 € offen' }], ['BAU', { geheim: 1 }]]))
-  function welt({ letzte = null, wer = 'konto-1', k = 'gf', werJetzt, lebt } = {}) {
+  function welt({ letzte = null, wer = 'konto-1', k = 'gf', werJetzt, lebt, rechte } = {}) {
     const W = { bilder: [], post: [], G: null, zu: vi.fn(), holen: vi.fn(async () => letzte), ablegen: vi.fn(async () => null) }, A = W.A = { wecken: vi.fn(async () => {}), tabellen: async () => ['schichten'], stop: vi.fn() }; W.H = { zustand: () => ({ netz: W.netz || 'live' }), stop: vi.fn() }
-    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzte: { holen: W.holen, ablegen: W.ablegen }, ursprung: 'https://a.de', wer, ...(werJetzt ? { werJetzt } : {}), ...(lebt ? { lebt } : {}), ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
+    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzte: { holen: W.holen, ablegen: W.ablegen }, ursprung: 'https://a.de', wer, ...(werJetzt ? { werJetzt } : {}), ...(lebt ? { lebt } : {}), ...(rechte ? { rechte } : {}), ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
     W.fenster = { PSBUEHNE: {}, postMessage: (d, o) => { expect(o).toBe('https://a.de'); W.post.push(d) } }; W.el = { contentWindow: W.fenster }; W.B.rahmenSetzen(W.el)
     W.von = (art, x) => W.B.nachricht({ origin: 'https://a.de', source: W.fenster, data: { ...x, von: 'josan-planspiel', art } }); W.b = () => W.bilder.at(-1); W.art = (a) => W.post.filter((d) => d.art === a); W.pass = (werte, gelesen, ng = []) => { W.G.arbeitet(true); W.G.gib({ gelesen, werte, nichtGelesen: ng, lesung: { gelesen, fehlt: [] } }); W.G.arbeitet(false) }; return W
   }
   const L = { d1: 'a', d2: 'b', d3: '{"x":1,"profil":{"liste":[],"ich":{"k":"gf","darf":["gf"]}}}', gelesen: 11000 }, L3 = (k) => JSON.stringify({ x: 1, profil: { liste: [], ich: { k, darf: [k], geld: true, tank: true } } })
+  it('wer was darf, reist mit den Daten: schon in der Stadt von vorher, und immer nach dem Stand von jetzt', async () => {
+    let R = { lesen: true, simulieren: true }; const W = welt({ letzte: L, rechte: () => R }), r = () => JSON.parse(W.art('stand').at(-1).d3).planspielRechte; await W.B.los(); W.von('bereit'); expect(r()).toEqual(R); R = { lesen: true, simulieren: false }; W.pass(voll(), 50000); expect(r()).toEqual(R); W.B.stop()
+    const O = welt({ letzte: L }); await O.B.los(); O.von('bereit'); expect(JSON.parse(O.art('stand').at(-1).d3)).not.toHaveProperty('planspielRechte'); O.B.stop()
+  })
   it('gelesen wird sofort, wenn nichts da ist ; eine Stadt von vorher steht zuerst, höchstens 5 Sekunden lang', async () => {
     const leer = welt(); await leer.B.los(); expect(leer.A.wecken).toHaveBeenCalledTimes(1); leer.B.stop()
     const W = welt({ letzte: L }); await W.B.los(); W.von('bereit'); expect(W.A.wecken).not.toHaveBeenCalled(); vi.advanceTimersByTime(4999); expect(W.A.wecken).not.toHaveBeenCalled(); vi.advanceTimersByTime(1); expect(W.A.wecken).toHaveBeenCalledTimes(1); W.B.stop()

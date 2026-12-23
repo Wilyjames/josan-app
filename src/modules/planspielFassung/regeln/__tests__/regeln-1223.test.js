@@ -18,7 +18,7 @@ function welt() {
     soll: { sollSetzen: async (a) => { rufe.push(["soll", a]); if (w.weist) throw new Error(w.weist); q.soll.soll = q.soll.soll.filter((z) => z.ziel !== a.ziel); if (a.geste !== "zuruecksetzen") q.soll.soll.push({ ziel: a.ziel, wert: a.wert, einheit: "anteil", art: "ersetzt" }); return { ok: true }; } },
     regler: { fristSetzen: async (a) => { rufe.push(["frist", a]); q.regler.fristen = q.regler.fristen.filter((f) => !(f.element === a.element && f.portee === a.portee)); if (a.wert != null) q.regler.fristen.push({ art: a.art, element: a.element, portee: a.portee, portee_ref: a.ref, wert: a.wert, einheit: a.einheit, aktiv: true }); return { ok: true }; } } };
   w.R = { ...REGLER, reglerLesen: (o) => REGLER.reglerLesen({ ...o, leser }), reglerUebernehmen: (r, x, o) => REGLER.reglerUebernehmen(r, x, { ...o, porten }), reglerZurueck: (b, o) => REGLER.reglerZurueck(b, { ...o, porten }) };
-  w.vor = (werte, mehr, o) => vorbereiten(lies(M(werte, mehr)), { R: w.R, profil: "chefin", jetzt: Date.UTC(2026, 11, 23, 9), stand: null, ...o });
+  w.vor = (werte, mehr, o) => vorbereiten(lies(M(werte, mehr)), { R: w.R, profil: "master" /* le seul à qui aucun réglage n'est fermé (rechte-1223.test.js juge le droit) */, recht: async () => "", jetzt: Date.UTC(2026, 11, 23, 9), stand: null, ...o });
   w.frist = () => q.regler.fristen.find((f) => f.element === "ln_3t" && f.portee === "firma").wert;
   return w;
 }

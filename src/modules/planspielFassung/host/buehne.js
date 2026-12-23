@@ -29,11 +29,13 @@ export const sitzungVergessen = () => { SITZUNG = null }
 export const sitzungDa = (wer) => !!(SITZUNG && wer && SITZUNG.wer.startsWith(wer + '|'))
 
 /** @param o.ich  { k, darf } (direkt/ich.js) : le profil connecté dans la langue de la page
+ *  @param o.rechte    () => { lesen, simulieren, einstellen, tief } (../rechte/planspielRechte.js) : part avec les données (d3.planspielRechte), donc juste dès le premier affichage
  *  @param o.lebt      () => Promise<boolean> : le serveur répond-il ? (Host.jsx) ; sans lui, cinq clés tombées suffisent à dire « unterbrochen »
  *  @param o.werJetzt  () => le compte connecté MAINTENANT : une lecture finie sous un autre compte (changé dans un autre onglet) n'est ni montrée ni gardée */
-export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, wer = null, werJetzt = () => wer, ich, mensch = null, zeige, schliessen = () => {}, lebt: serverLebt = null, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
+export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, wer = null, werJetzt = () => wer, ich, mensch = null, zeige, schliessen = () => {}, rechte = null, lebt: serverLebt = null, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
   // le droit se relit à chaque fois : retiré dans la matrice, la ville gardée avec les montants ne revient pas
-  const werIch = () => { if (!wer) return null; const { geld, tank } = ichVonSeite(ich.k); return `${wer}|${ich.k}|${geld}|${tank}` }
+  const werIch = () => { if (!wer) return null; const { geld, tank } = ichVonSeite(ich.k); return `${wer}|${ich.k}|${geld}|${tank}${rechte ? '|' + JSON.stringify(rechte()) : ''}` }
+  const mitR = (d3) => (rechte ? { ...d3, planspielRechte: rechte() } : d3)
   const fremd = () => { if (!wer) return false; let k; try { k = werJetzt() } catch { k = null } return k !== wer }
   let lebt = true, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, misch = null, jetzt = null, dran = null, serverWeg = false, gutAm = 0, antwortAm = 0, frage = null
   let recht = werIch()
@@ -83,7 +85,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
       const b = fuerProfil(bloeckeVon(p.werte), ich.k), { geld, tank } = b.d3.profil.ich; if (!p.werte.has('Z_profil')) delete b.d3.profil   // le filtre pose toujours `profil` : pas lu, il doit rester absent, donc nommé
       const w = werIch(), { d3, ng, rang } = stueckeFuellen({ d1: b.d1, d3: b.d3, ng: p.nichtGelesen, alt: w === recht ? jetzt || letzte : null }); recht = w   // ein anderes Recht seit der letzten Lesung: kein altes Stück
       const ent = p.werte.get('ENTSCHIEDEN')
-      b.d3 = { ...d3, ...(ent ? { entschieden: fuerProfil({ d1: null, d2: null, d3: { entschieden: ent } }, ich.k).d3.entschieden } : {}), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
+      b.d3 = { ...mitR(d3), ...(ent ? { entschieden: fuerProfil({ d1: null, d2: null, d3: { entschieden: ent } }, ich.k).d3.entschieden } : {}), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
       jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang, ...(p.erst ? { erst: true } : {}) }; misch = null; for (const k of BLOECKE) jetzt[k] = JSON.stringify(b[k])
       if (w && !p.erst) SITZUNG = { wer: w, stand: jetzt, von: p, dran }
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })
@@ -95,7 +97,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
     arbeitet: (an) => { liest = an; puls(); if (!an && !jetzt && !letzte && bild.phase === 'laden') setz({ phase: 'fehler', grund: 'daten' }) },   // le premier passage est fini et il manque de quoi dessiner : dit, et relu tout seul
   })
   // eine Lesung aus der Datenbank trägt den Namen dessen, der sie hinterlegt hat: hier gilt, wer jetzt davor sitzt ; nicht lesbar, nicht gezeigt
-  const unter = (l) => { if (!l || !l.d3) return null; const d3 = JSON.parse(l.d3), { geld, tank } = ichVonSeite(ich.k); return { ...l, d3: JSON.stringify({ ...d3, profil: { ...d3.profil, ich: { ...ich, geld, tank } } }) } }
+  const unter = (l) => { if (!l || !l.d3) return null; const d3 = JSON.parse(l.d3), { geld, tank } = ichVonSeite(ich.k); return { ...l, d3: JSON.stringify({ ...mitR(d3), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }) } }
   const anfangen = () => { if (!lebt) return; A.tabellen().then((t) => { if (lebt && !H) H = horcher({ tabellen: t, wecken: (s) => A.wecken(s), zustand: puls }) }, (e) => console.error(e)); A.wecken() }   // beides lädt die Teile: nie, während sich eine Stadt von vorher aufbaut
   const lesen = () => { if (erstT === null) return; abbrechen(erstT); erstT = null; anfangen() }
   const warten = () => { if (geduldT !== null) abbrechen(geduldT); geduldT = planen(() => { geduldT = null; if (!bereit) setz({ phase: 'fehler', grund: 'seite', src: null }) }, GEDULD_MS) }
