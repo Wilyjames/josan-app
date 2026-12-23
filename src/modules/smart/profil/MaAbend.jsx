@@ -4,7 +4,7 @@ import { tt } from "../../../i18n.js";
 import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";
 import { maAbend, maGeaendert } from "./maAbend.js";
 import { profilTagStil } from "./stil.js";
-import { tagKurz } from "./rechner.js";
+import { tagKurz } from "./tagWorte.js";
 
 export function MaAbendAnsicht({ a, onPlan = null }) {
   useInsertionEffect(() => { profilTagStil(); }, []);

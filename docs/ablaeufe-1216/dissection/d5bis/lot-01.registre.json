@@ -306,7 +306,7 @@
     [
      151,
      302,
-     "handelnde, darfBereichFuer (Matrix darfSchreiben/schreibRechteAktuell; ohne Profil laesst alles durch), spure Verlauf domaene kette, ketteId deterministisch (Schicht+abwesender bzw. Aufgaben-id), definitionVon mit mitLektionSchritten/mitSendePflicht/folgeDefinition, KETTEN_REFUS. lageLesen (nur abwesenheit): abwesenheit_belegt aus abwesenheitTor.liste (abgelehnt/storniert/geloescht ausgenommen), ersatz_planbar ueber darfEingeplantWerden, plan_basis_frisch, plan_geschrieben, kundenregel_geprueft nur durch Menschen, optional ersatz_plan_gesendet."
+     "handelnde, darfBereichFuer (Matrix darfSchreiben/schreibRechteAktuell; ohne Profil laesst alles durch), spure Verlauf domaene kette, ketteId deterministisch (Schicht+abwesender bzw. Aufgaben-id), definitionVon mit mitLektionSchritten/mitSendePflicht/folgeDefinition, KETTEN_REFUS. lageLesen (nur abwesenheit): abwesenheit_belegt aus abwesenheitTor.liste (abgelehnt/storniert/geloescht ausgenommen), ersatz_planbar ueber darfEingeplantWerden, plan_basis_frisch, plan_geschrieben, kundenregel_geprueft nur durch Menschen, optional ersatz_plan_gesendet. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      303,

@@ -13957,6 +13957,7 @@
    "id": "bestaetigung.planungsfallErledigen",
    "titre_de": "Planungs-Fall als entschieden markieren",
    "appels": [
+    "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520",
     "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886",
     "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:903",
     "src/modules/bestaetigung/repository.js:963"
@@ -14848,7 +14849,7 @@
      "cible": "state:anwesen (écrit par l'hôte MaPlan, hors part)"
     }
    ],
-   "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:131 — hors part",
+   "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:135 — hors part",
    "bouton": "⭐ Team melden (Sakra)",
    "declencheur": "clic",
    "suivants": [
@@ -17650,8 +17651,8 @@
    "id": "maDesign2.sakraTeamMelden",
    "titre_de": "Sakra: Anwesenheit des Teams melden",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:128",
-    "src/modules/maDesign2/plan/planGesten.js:131",
+    "src/modules/maDesign2/plan/planGesten.js:132",
+    "src/modules/maDesign2/plan/planGesten.js:135",
     "src/modules/maDesign2/plan/Plan.jsx:705"
    ],
    "ecrit": [
@@ -17686,9 +17687,9 @@
    "id": "maDesign2.lnEntfernen",
    "titre_de": "Leistungsnachweis entfernen",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:152",
-    "src/modules/maDesign2/plan/planGesten.js:154",
-    "src/modules/maDesign2/plan/planGesten.js:157",
+    "src/modules/maDesign2/plan/planGesten.js:156",
+    "src/modules/maDesign2/plan/planGesten.js:158",
+    "src/modules/maDesign2/plan/planGesten.js:161",
     "src/modules/maDesign2/plan/Plan.jsx:736"
    ],
    "ecrit": [
@@ -17713,7 +17714,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/maDesign2/plan/planGesten.js:155",
+     "ou": "src/modules/maDesign2/plan/planGesten.js:159",
      "quoi": "ln_entfernt (seulement mois clos)",
      "devrait": false
     },
@@ -17853,7 +17854,7 @@
    "id": "maDesign2.fgIchKomme",
    "titre_de": "Fahrgemeinschaft: Ich komme (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:163",
+    "src/modules/maDesign2/plan/planGesten.js:167",
     "src/modules/maDesign2/plan/Plan.jsx:524"
    ],
    "ecrit": [
@@ -17884,7 +17885,7 @@
    "id": "maDesign2.fgMitfahrtAbsagen",
    "titre_de": "Fahrgemeinschaft: Kann nicht mitfahren (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:171",
+    "src/modules/maDesign2/plan/planGesten.js:175",
     "src/modules/maDesign2/plan/Plan.jsx:525"
    ],
    "ecrit": [
@@ -17917,7 +17918,7 @@
    "id": "maDesign2.fgProblemMelden",
    "titre_de": "Fahrgemeinschaft: Problem melden (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:178",
+    "src/modules/maDesign2/plan/planGesten.js:182",
     "src/modules/maDesign2/plan/Plan.jsx:528"
    ],
    "ecrit": [

@@ -133,9 +133,9 @@ describe("③ la feuille", () => {
   it("toute règle ciblée sur lage.schirm, aucun px hors 1px, aucune liste déroulante", () => { expect(pruefen(DESKTOP_CSS)).toEqual([]); });
   it("hors média : seulement les deux règles « une seule fois » (Umfang, Kette) — le téléphone ne bouge pas autrement", () => {
     const ohne = regeln(DESKTOP_CSS).filter((r) => !r.medien.length);
-    expect(ohne.length).toBe(2);
-    expect(ohne[0].sel).toContain(".v2l-umfang");
-    expect(ohne[1].sel).toContain("zwilling.leitstand.kette");
+    expect(ohne.length).toBe(3);   // 23.12 : la règle Umfang en deux temps (le bloc pose --v2l-umfang, le texte la lit) — sous un :has(), « + span » visait toute la page
+    expect(ohne[0].sel).toContain(".v2l-umfang"); expect(ohne[1].sel).toContain("[data-v2l-stand]+span");
+    expect(ohne[2].sel).toContain("zwilling.leitstand.kette");
     for (const r of regeln(DESKTOP_CSS).filter((x) => x.medien.length)) expect(r.medien.join(" ")).toMatch(/min-width:\s*(64|90)rem/);
   });
   it("tailles des titres par les jetons de l'app (var(--fs-*)) seulement", () => {

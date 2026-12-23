@@ -2152,6 +2152,15 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 .rs{font-weight:650;font-variant-numeric:tabular-nums}#schnitt .leer small,.leerz small{display:block;margin-top:4px;font-size:12.5px;line-height:18px;color:var(--txt2)}
 .sl path{stroke:#ffffff66;stroke-width:.9;pointer-events:none}
 @media(max-width:740px){#schnitt .leer{width:auto;max-width:270px;padding:10px 14px;font-size:13px;line-height:18px}}
+/* „In Stunden“ am schmalen Telefon: der Bahnhof steht über seinen fünf Zahlen, nichts ragt hinaus */
+@media(max-width:389px){
+#fenster .breit .std7,#fenster .breit .std7 :is(thead,tbody){display:block}
+#fenster .breit .std7 tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--haar);padding:var(--a2) 0}
+#fenster .breit .std7 :is(thead tr,tr.klein){border:0;padding:0}
+#fenster .breit .std7 tr :is(td,th){border:0;padding:2px 0;text-align:right}
+#fenster .breit .std7 tr :is(td,th):first-child{grid-column:1/-1;text-align:left;font-size:14px}
+#fenster .breit .std7 tr.klein td:first-child{font-size:12.5px;color:var(--txt3);padding:0 0 var(--a2)}
+}
 /* ---------- Leiste links: das Menü der App (leiste.js). Maße: PREMIUM.md, mit Ersatzwert, wo die Datei der Maße noch fehlt. Alles über #leiste steht hier. ---------- */
 #leiste{grid-row:1/3;background:var(--p1,#0b1724);border-right:1px solid var(--haar,#ffffff14);display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px 0;z-index:9;overflow:hidden}
 /* Offen liegt die Leiste über der Seite. Kopf und Stadt behalten ihren Platz: Vorher rutschten sie in die schmale Spalte, und die Stadt war weg. */
@@ -2303,6 +2312,8 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 /* 8 · Protokoll- und Schrittzeilen */
 #tafelR.modi .log{display:grid;grid-template-columns:42px 7px minmax(0,1fr);gap:0 var(--a3);align-items:baseline;padding:var(--a2) 0;font-size:14px;line-height:20px;color:var(--txt2);border-radius:0}
 #tafelR.modi .log.oz{grid-template-columns:7px minmax(0,1fr)}
+/* Die Spalten richten sich nach dem, was in der Zeile steht: ohne Uhrzeit keine Spalte dafür, mit Uhrzeit eine. Der Text steht immer in der breiten Spalte, nie in der des Punkts (Foto vom 23.12.2026, 17:55: ein Buchstabe je Zeile). */
+:is(#tafelR,#fenster) .log:not(.prot):not(:has(>time,>.ico)){grid-template-columns:8px minmax(0,1fr)}:is(#tafelR,#fenster) .log.oz:has(>time){grid-template-columns:42px 8px minmax(0,1fr)}:is(#tafelR,#fenster) .log>span:last-child{grid-column:-2/-1;min-width:0}
 #tafelR.modi .log time{font-size:12.5px;font-weight:500;color:var(--txt3)}
 #tafelR.modi .log b{font-weight:600;color:var(--txt)}
 #tafelR.modi .log .pkt{width:7px;height:7px;align-self:start;margin-top:7px;justify-self:center}
@@ -2639,6 +2650,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 #rahmen #werte .wert small{font-size:12px;line-height:15px;margin:0;color:var(--txt3)}
 #rahmen #werte .wert b{font-size:17px;line-height:21px;font-weight:600;letter-spacing:-.2px}
 #rahmen #werte .wert em{font-size:12px;margin-left:5px;color:var(--txt3)}
+#rahmen #werte .wert{padding-inline:clamp(5px,calc(10vw - 31px),var(--a2))}
 /* Werkzeuge: in der dunklen Ecke über der Stadt, ohne Kasten */
 #rahmen #werkzeug,#rahmen.voll #werkzeug{top:calc(var(--ob,0px) + 52px);right:var(--a1);left:auto;display:flex;padding:0;gap:0;border:0;background:none;box-shadow:none}
 #rahmen #werkzeug i,#rahmen #werkzeug .zoomk{display:none}
@@ -2841,6 +2853,10 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 @media(max-width:740px){.uebnav .bascule button{min-height:44px}.uebzur .mini,.uebfil{min-height:44px}}
 /* „Wo es hängt“ (liegt.js) */
 .liegF{display:flex;align-items:flex-start;gap:var(--a3)}.liegF strong{flex:1;min-width:0}.liegF small{display:block}.liegF .st{white-space:nowrap}.liegB .uebgr .uebgr>summary{margin:0}
+/* Was unter dem Rand liegt, rechnet der Browser erst, wenn man hinkommt: Der Klick zurück ist am Telefon dadurch schneller */
+.uebers:not(.ganz)>.teil~.teil{content-visibility:auto;contain-intrinsic-size:auto 560px}
+/* Auch innerhalb der langen Fall-Liste: Stufe für Stufe */
+.uebers:not(.ganz) .uebs~.uebs{content-visibility:auto;contain-intrinsic-size:auto 600px}
 /* Die Karte einer Sache (dingkarte.js, C2-PREMIUM-MENUES): zuerst ein Satz, dann Zeilen, keine Kästen in Kästen */
 .dk{display:grid;gap:var(--a3);margin-top:var(--a3);font-size:14px;line-height:20px;color:var(--txt)}
 .dkj{margin:0!important}.dkj b{display:block;font-size:15px;line-height:21px;font-weight:600;color:var(--txt);text-wrap:balance}

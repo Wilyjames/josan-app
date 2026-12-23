@@ -5,17 +5,19 @@
 //  Vers la page ne partent que les valeurs que l'écran montre, en données seules. Les montants ne sont demandés que si le profil les voit (quelle.js).
 // ============================================================
 import { dauerlaufNeu } from "../../planspielFassung/direkt/dauerlauf.js";
-import { ausgangLaden, kostenLaden, NACH } from "./laden.js";
+import { ausgangLaden, kostenLaden, KOSTEN_VORHER, NACH } from "./laden.js";
 
-const GRUPPEN = { kosten: { laden: kostenLaden, werte: ["KOSTENWELT", "BETTREGEL"] }, ausgang: { laden: ausgangLaden, werte: ["ENTSCHIEDEN"] } };
+const GRUPPEN = { kosten: { laden: kostenLaden, werte: ["KOSTENWELT", "BETTREGEL"], vorher: KOSTEN_VORHER }, ausgang: { laden: ausgangLaden, werte: ["ENTSCHIEDEN"] } };
 const PORTEN = { gruppen: GRUPPEN, dauer: {} };
 
 export function gruppenNeu({ E, senden, porten = {} }) {
   const p = { ...PORTEN, ...porten }, L = new Map();
   const bauen = async ({ gruppe, nr }) => {
-    const { laden, werte } = p.gruppen[gruppe], teile = await laden();
+    const { laden, werte, vorher = null } = p.gruppen[gruppe], teile = await laden(); let erst = true;
     const fertig = (r) => { const w = r.K ? r.K.werte : new Map(); E.schicken({ art: "gruppe_fertig", nr, werte: Object.fromEntries(werte.filter((n) => w.get(n)).map((n) => [n, w.get(n)])), nichtGelesen: r.nichtGelesen || [] }); };
-    return { teile, D: dauerlaufNeu({ ...NACH[gruppe], ...p.dauer, teile, fertig, kontext: E.kontext }) };
+    // der erste Lauf folgt der Liste : er vergisst nicht, was sie eben las, und holt den Rest auf einmal ; jeder weitere liest frisch
+    const kontext = async (alt) => { const weiter = erst; erst = false; if (weiter && vorher && E.vorher) await E.vorher(vorher); return E.kontext(alt, weiter); };
+    return { teile, D: dauerlaufNeu({ ...NACH[gruppe], ...p.dauer, teile, fertig, kontext }) };
   };
   const machen = async (d) => {
     if (d.art === "gruppe_halt") { const g = L.get(d.nr); L.delete(d.nr); if (g) (await g).D.halt(); return; }

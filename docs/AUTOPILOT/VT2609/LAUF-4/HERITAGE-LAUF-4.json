@@ -27279,7 +27279,7 @@
         },
         {
           "datei": "src/components/OfflineLeiste.jsx",
-          "symbol": "kaskadenLesen"
+          "symbol": "resteLesen"
         }
       ],
       "pruefen": "À l'écran, sous mitarbeiter ; ancre einsatzleiter-plan-baustelle-supprimer : Après plusieurs chargements de page de suite, l'audit des suppressions et le journal des cascades ne gagnent plus une ligne par chargement, et la garde de chargement (S1) ne constate plus d'écriture au chargement sous des profils qui n'ont rien supprimé.",

@@ -36,7 +36,7 @@
 //  SESSION (ce que cet onglet a déjà tenté ne se retente pas), et le refus de
 //  doublon de la PORTE (le dernier mot, même entre deux onglets).
 // ============================================================
-import { useEffect, useRef, useState } from "react"; import { offeneSignatur } from "../schirmRegeln.js";
+import { useEffect, useRef, useState } from "react"; import { nachAnzeige } from "../../../lib/motorReihe1223.js"; import { offeneSignatur } from "../schirmRegeln.js";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import {
@@ -70,7 +70,7 @@ import { torWache } from "../../../lib/torwache.js"; import { sinnAbgleichen, un
  *  touche qu'à ses propres avis (§11.1 de la maison). */
 export const UK_PRUEFUNG_PRAEFIX = "uk-pruefung:";
 
-export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbeiter = null,
+function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbeiter = null,   // eslint-disable-line react-refresh/only-export-components -- exporté en bas, par nachAnzeige
   baustellenAdr = null, kraftstoffWerte = null }) {
   // LES HUIT LECTURES, ÉCRITES EN CLAIR. Mon premier jet les posait par une
   // petite fonction auxiliaire : le linter l'a refusé, et il avait raison —
@@ -327,4 +327,4 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
   }, [aktiv, kreis, weeks, qEnt.isSuccess, qEnt.data, qEm.isSuccess, qEm.data, qU.isSuccess, qU.data]);
 
   return null;
-}
+} export default nachAnzeige(UnterkunftWaechter, "UnterkunftWaechter");   // Z5 23.12 · perf:start_motoren_1223 (AUS : comme hier)

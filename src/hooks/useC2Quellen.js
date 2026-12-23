@@ -7,7 +7,7 @@
 //  la nouvelle est celle des Anforderungen (team_anforderungen_lesen), seulement sous sa clé.
 //  Pas encore lu → `undefined` (la règle se tait, nurWennGefragt) ; refusé/illisible → `null` (« nicht gemessen »).
 // ============================================================
-import { useMemo } from "react";
+import { useSpaeter } from "../lib/start1223/spaeter.js";
 import { useQueries } from "@tanstack/react-query";
 import { readFromKarte } from "../data/backendFlag.js";
 import { C2_SCHALTER, WIRD_GELESEN } from "../lib/entscheidungen.js";
@@ -32,7 +32,7 @@ import { lvUrsacheAn, lvUrsachen } from "../lib/lvUrsache1220.js"; const lvKarte
 import { mitVerbrauch } from "../modules/projekte/lvVerbrauch1213.js"; import { N3_SCHALTER, n3An } from "../lib/business1213.js";   // Z1 N3 (13.12)
 import { ansichtenVon } from "../lib/roles.js"; import { sGet, sGetStand } from "../lib/storage.js"; import { lnRepository } from "../modules/ln/repository.js"; import { rechnungRepository, RECHNUNG_QK } from "../modules/ln/rechnungRepository.js"; import { dokumenteListeAbfrage } from "../lib/dokument/listenLeser.js"; import { arbeitsunfallRepository } from "../modules/arbeitsunfall/repository.js";
 import { q2An } from "../modules/zwillingRegler/q2/schalter.js"; import { problemGemeldetQuelle } from "../modules/zwillingRegler/q2/chatProblem.js"; import { themenVon } from "../lib/roles.js"; import { zeitbefundLnAn, zeitbefundStatusAus, lnZeitbefundOffenQuelle } from "../modules/ln/zeitbefundLn1214.js";   /* MANQUE n°282 (14.12) */   // Z1 Q2 6.K2
-import { rechnungFehltAlleWochen, rechnungFehltVereint, rechnungUeberfaelligListe } from "../modules/ln/rechnungKreis1213.js"; import { bgFristListe } from "../modules/arbeitsunfall/bgFrist1213.js"; import { stundenOhneLvPosition } from "../modules/projekte/ohneLvPosition1213.js"; import { torDarf, TOR_QK, traegerOhneRechtLesen, traegerOhneRechtListe } from "../lib/n3TraegerOhneRecht1213.js";   // Z1 N3 Q2 (13.12) · 6.V5
+import { zwillingEinsAn } from "../modules/planspielFassung/josan/schalter.js"; import { rechnungFehltAlleWochen, rechnungFehltVereint, rechnungUeberfaelligListe } from "../modules/ln/rechnungKreis1213.js"; import { bgFristListe } from "../modules/arbeitsunfall/bgFrist1213.js"; import { stundenOhneLvPosition } from "../modules/projekte/ohneLvPosition1213.js"; import { torDarf, TOR_QK, traegerOhneRechtLesen, traegerOhneRechtListe } from "../lib/n3TraegerOhneRecht1213.js";   // Z1 N3 Q2 (13.12) · 6.V5
 
 /** Z1 N3 (13.12) — les lectures des règles N3 : chacune sous SA clé ET pour un profil qui a la vue de la règle (sinon rien monté). */
 export function n3Abfragen(drole = null) {
@@ -107,7 +107,7 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
   const anfD = stand(q.anf), tauschD = stand(q.tausch), lvD = stand(q.lv), matD = stand(q.mat), fpD = stand(q.fp); const zbIstD = stand(q.zbIst), zbLnD = stand(q.zbLn);
   const lnD = stand(q.ln), dokD = stand(q.dok), regD = stand(q.reg), zuoD = stand(q.zuo), vbD = q.vb && q.vb.isError ? undefined : stand(q.vb); const torD = q.tor && q.tor.isError && q.tor.error && q.tor.error.code === "42501" ? undefined : stand(q.tor); const msgsD = stand(q.msgs);   // 6.V5 : un compte dont le profil PRINCIPAL n'est ni Administrator ni GF se tait (le serveur juge)   // Z1 N3 : un Verbandbuch refusé se tait (jamais « nicht gemessen » chez un profil sans lesen.verbandbuch)
   const laeuft = ergebnisse.some((e) => e.isPending);
-  const c2W = useMemo(() => {
+  const c2W = useSpaeter(() => {
     if (!sig || !profil) return C2_LEER;
     const w = {}; const rfWoche = rechnungWoche(week, data && data.weeks, weekIndexForDate);   // hotfix:chiffres_einsatz_1215 : « Rechnung fehlt » mesurée sur la semaine EN COURS, pas sur celle ouverte à l'écran (AUS : `week`)
     if (an.anforderung_ueberfaellig) Object.assign(w, anforderungQuellen(anfD));
@@ -125,9 +125,9 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
         : fahrzeugBedarfQuelle(fahrzeugBedarf({ data, montage: bedarfWochen(new Date(`${tag}T12:00:00`)), mitarbeiter: (data.stammdaten && data.stammdaten.mitarbeiter) || [],
           fahrzeuge: fpD.fahrzeuge || [], zuordnungen: fpD.zuordnungen || [], fuehrerscheine: fpD.fuehrerscheine || {}, vorschlagMax: 0 }));
     }
-    if (an.rechnung_fehlt && !n3.fehlt) w.rechnungFehlt = rfWoche ? rechnungFehltQuelle(rechnungOffenListe(rfWoche)) : undefined;
+    if (an.rechnung_fehlt && !n3.fehlt) w.rechnungFehlt = rfWoche ? rechnungFehltQuelle(rechnungOffenListe(rfWoche), { heute: zwillingEinsAn() ? tag : null }) : undefined;
     if (n3.fehlt) w.rechnungFehlt = !data || lnD === undefined || dokD === undefined || regD === undefined ? undefined : lnD === null ? null   // Z1 N3 HAUT 6 + storno : toutes les semaines à LN accepté
-      : rechnungFehltQuelle(rechnungFehltVereint(rfWoche ? rechnungOffenListe(rfWoche) : [], rechnungFehltAlleWochen(data.weeks || [], { lnState: lnD || {}, dokumente: dokD, rechnreg: regD, heute: tag, fensterTage: rechnungFehltFenster() })));
+      : rechnungFehltQuelle(rechnungFehltVereint(rfWoche ? rechnungOffenListe(rfWoche) : [], rechnungFehltAlleWochen(data.weeks || [], { lnState: lnD || {}, dokumente: dokD, rechnreg: regD, heute: tag, fensterTage: rechnungFehltFenster() })), { heute: zwillingEinsAn() ? tag : null });
     if (n3.ueber) w.rechnungUeberfaellig = regD === undefined || zuoD === undefined ? undefined : regD === null || zuoD === null ? null : rechnungUeberfaelligListe(regD, zuoD, tag);   // Z1 N3 HAUT 5
     if (n3.bg) w.bgAnzeigeFrist = vbD === undefined ? undefined : bgFristListe(vbD, tag);   // Z1 N3 HAUT 9
     if (n3.ohneLv) w.stundenOhneLv = !data || lvD === undefined ? undefined : lvD === null ? null : stundenOhneLvPosition(lvD.projekte, { weeks: data.weeks || [], nachtraege: lvD.nachtraege, heute: tag });   // Z1 N3 MOYEN : heures sans position au LV
@@ -135,7 +135,7 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
     if (q2p) w.problemGemeldet = problemGemeldetQuelle(msgsD, data); if (zbLn) w.lnZeitbefundOffen = lnZeitbefundOffenQuelle({ weeks: data && data.weeks, status: zbIstD, ln: zbLnD, heute: tag });   /* MANQUE n°282 */   // Z1 Q2 6.K2 : le problème déclaré, lié à sa Schicht
     const laden = laeuft ? Object.keys(w).filter((k) => w[k] === undefined) : []; for (const k of Object.keys(w)) if (w[k] === undefined) delete w[k]; if (laden.length) w[WIRD_GELESEN] = Object.freeze(laden);   // P1 23.12 : demandée, pas encore arrivée — la bande ne dit plus « 0, ruhig »
     return Object.keys(w).length ? Object.freeze(w) : C2_LEER;
-  }, [sig, profil, drole, ab.tausch, anfD, tauschD, lvD, lvDarf, matD, fpD, data, week, tag, lnD, dokD, regD, zuoD, vbD, torD, msgsD, zbIstD, zbLnD, laeuft]); useChatEreignisse(c2W.problemGemeldet); return c2W;   /* V2 F16 · zwilling:chat_ereignis_1219 (AUS : aucun effet) */   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sig, profil, drole, ab.tausch, anfD, tauschD, lvD, lvDarf, matD, fpD, data, week, tag, lnD, dokD, regD, zuoD, vbD, torD, msgsD, zbIstD, zbLnD, laeuft], { leer: C2_LEER, bereit: !!(sig && profil), wer: drole }); useChatEreignisse(c2W.problemGemeldet); return c2W;   /* V2 F16 · zwilling:chat_ereignis_1219 (AUS : aucun effet) */   // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /** Z1 N3 : la fenêtre de « Rechnung fehlt » en jours (read_from["business:rechnung_fehlt_fenster_tage"], 7 à 730 ; défaut 90). */

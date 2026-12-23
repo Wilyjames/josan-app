@@ -72,20 +72,34 @@ const code = (f) => { try { return funktionsCode(f); } catch { return null; } };
 export const istSakraFunktion = (f) => CODE_SAKRA.has(code(f));
 const traegtNachweis = (f) => istSakraFunktion(f) || CODE_BUEP.has(code(f));
 
+/* C2-PROFILE13 (23.12.2026) : 96 Baustellen et 106 personnes sont ouvertes l'une après l'autre avec la MÊME lecture (direkt/innenViele.js). Chacune relisait
+ * toutes les semaines du plan. `merk` : un objet vide que l'appelant garde le temps de cette lecture ; ce qui ne dépend que d'elle n'est calculé qu'une
+ * fois. Sans `merk` : comme toujours. Avec : le même résultat, octet pour octet (__tests__/merk-1223.test.js). */
+const merkFuer = (merk, q) => { if (!merk) return null; if (merk.q !== q) { for (const k of Object.keys(merk)) delete merk[k]; merk.q = q; merk.schichten = new Map(); } return merk; };
+/** Les personnes nommées par des Schichten, dans l'ordre : assez pour rejouer K.anzeige (qui apprend les noms et compte « Mitarbeiter n »). */
+function folgeAus(K, schichten) {
+  const stamm = new Map(liste(K.q.mitarbeiter).filter((m) => istObj(m) && txt(m.id) && txt(m.name)).map((m) => [txt(m.id), txt(m.name)]));
+  const alle = schichten.flatMap((s) => s.personen.map((p) => [p.maId, p.name])), kurz = new Map();
+  for (const [id, n] of alle) { const w = txt(n) || stamm.get(txt(id)); if (!w) return alle; kurz.set(txt(id) || `name:${norm(n)}`, [id, w]); }   // le dernier nom gagne, la première place reste
+  return [...kurz.values()];
+}
+const kopieVon = (l) => l.map((s) => ({ ...s, personen: s.personen.map((p) => ({ ...p })) }));
+
 /**
  * Le contexte d'un domaine. `profil` et `selbst` règlent les noms (namenRegel, la règle de l'app) ; sans profil du bureau, une
  * personne s'appelle « Mitarbeiter n ».
  */
-export function kontext({ gelesen, heute = null, uhr: uhr0, kw = null, rechte = null, profil = null, selbst = null } = {}) {
-  const q = istObj(gelesen) ? gelesen : {};
+export function kontext({ gelesen, heute = null, uhr: uhr0, kw = null, rechte = null, profil = null, selbst = null, merk = null } = {}) {
+  const q = istObj(gelesen) ? gelesen : {}, M = merkFuer(merk, q);
   const tag = isoTag(heute) || null;
   // l'heure : reçue, sinon celle de la LECTURE (`quellenAm`), pour qui appelle le modèle sans passer par l'hôte (direkt/innenViele.js) ; ni l'une ni l'autre : la règle du jour
   const am = istObj(q.quellenAm) ? Date.parse(q.quellenAm.durchfuehrung || q.quellenAm.bestaetigungen || q.quellenAm.lnStaende || "") : NaN;
   const uhr = uhr0 !== undefined ? uhr0 : tag && Number.isFinite(am) ? uhrVon(tag, am) : null;
   const g = kwGrenzen(kw || (tag ? kwVon(tag) : null));
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
-  const nr = new Map();
+  const nr = new Map(); let gefragt = false;
   const anzeige = (maId, name = "") => {
+    gefragt = true;
     const id = txt(maId) || (txt(name) ? `name:${norm(name)}` : "");
     if (!id) return "Mitarbeiter";
     N.add(id, name);
@@ -95,19 +109,22 @@ export function kontext({ gelesen, heute = null, uhr: uhr0, kw = null, rechte = 
     return `Mitarbeiter ${nr.get(id)}`;
   };
   const idx = (n) => (Array.isArray(q[n]) ? new Map(q[n].filter(istObj).map((x) => [`${isoTag(x.montag)}|${x.bi}|${x.d}${n === "bestaetigungen" || n === "durchfuehrung" ? `|${x.pi}` : ""}`, x])) : null);
-  const lnListe = new Map();
-  for (const x of liste(q.lnStaende)) if (istObj(x)) { const k = `${isoTag(x.montag)}|${x.bi}`; if (!lnListe.has(k)) lnListe.set(k, []); lnListe.get(k).push(x); }
+  const lnListe = (M && M.index && M.index.lnListe) || new Map();
+  if (!lnListe.size) for (const x of liste(q.lnStaende)) if (istObj(x)) { const k = `${isoTag(x.montag)}|${x.bi}`; if (!lnListe.has(k)) lnListe.set(k, []); lnListe.get(k).push(x); }
   const sichten = Array.isArray(rechte) ? rechte : [];
-  return {
-    q, heute: tag, uhr, g, kwText: g ? `KW ${Number(g.kw.slice(-2))}` : "Woche", profil, sichten,
-    darf: (view, bereich = null) => sichten.includes(view) && (!bereich || schreibt(q, bereich)),
-    anzeige, sieht: txt(profil) ? nurSelbst(profil, selbst) : () => true,   // sans profil : les droits d'écran (`rechte`) décident, et aucun nom ne sort
+  const index = (M && M.index) || {
     bauId: baustellenIndex(q.baustellen) || (() => null), idVonName: idVonNameEindeutig(q.mitarbeiter),
     sperren: Array.isArray(q.sperren) ? new Set(q.sperren.filter(istObj).map((s) => `${txt(s.maId)}|${isoTag(s.datum)}`)) : null,
     // les personnes dont un Nachweis ne tient pas pour une Schicht (host/nachweisGilt1223.js) ; null : demandé, pas lu ; undefined : ce lieu ne le demande pas
     nachweise: Array.isArray(q.nachweise) ? new Map(q.nachweise.filter(istObj).map((x) => [`${isoTag(x.montag)}|${x.bi}|${isoTag(x.datum)}|${txt(x.ma)}`, x.st])) : q.nachweise === null ? null : undefined,
-    bestaetigungen: idx("bestaetigungen"), durchfuehrung: idx("durchfuehrung"), lnDigital: idx("lnDigital"),
-    lnGelesen: Array.isArray(q.lnStaende), lnListe,
+    bestaetigungen: idx("bestaetigungen"), durchfuehrung: idx("durchfuehrung"), lnDigital: idx("lnDigital"), lnListe,
+  };
+  if (M) M.index = index;
+  return {
+    q, heute: tag, uhr, g, kwText: g ? `KW ${Number(g.kw.slice(-2))}` : "Woche", profil, sichten,
+    darf: (view, bereich = null) => sichten.includes(view) && (!bereich || schreibt(q, bereich)),
+    anzeige, merk: M, unberuehrt: () => !gefragt, wer: `${txt(profil)}|${txt(selbst)}`, sieht: txt(profil) ? nurSelbst(profil, selbst) : () => true,   // sans profil : les droits d'écran (`rechte`) décident, et aucun nom ne sort
+    ...index, lnGelesen: Array.isArray(q.lnStaende),
   };
 }
 
@@ -164,7 +181,21 @@ export const materialDerSchicht = (b, d) => liste(b.mat).filter((m) => istObj(m)
   .map((m) => ({ name: txt(m.name) || "Material", menge: txt(m.menge), einheit: txt(m.einheit), status: txt(m.status), offen: MAT_OFFEN.test(txt(m.status)) }));
 
 /** Les Schichten des semaines du plan retenues par `passt(g)` (défaut : la KW du contexte) ; null si le Wochenplan n'est pas lu. */
-export function schichtenLesen(K, passt = (w) => !!K.g && w.kw === K.g.kw) {
+export function schichtenLesen(K, passt = null) {
+  if (passt || !K.merk || !K.g || !K.unberuehrt()) return schichtenNeu(K, passt || ((w) => !!K.g && w.kw === K.g.kw));
+  const k = `${K.wer}|${K.heute}|${K.uhr}|${K.g.kw}`, da = K.merk.schichten.get(k);
+  if (da) { for (const [id, n] of da.folge) K.anzeige(id, n); return kopieVon(da.schichten); }
+  const l = schichtenNeu(K, (w) => w.kw === K.g.kw); if (l) K.merk.schichten.set(k, { schichten: kopieVon(l), folge: folgeAus(K, l) });
+  return l;
+}
+/** Les Kästen d'une Baustelle dans toutes les semaines lues : Set « montag|bi ». Seulement quand le plan est lu. */
+export function kaestenVon(K, bauId) {
+  const lies = () => schichtenNeu(K, () => true), je = (l) => { const m = new Map(); for (const s of l) { if (!m.has(s.bauId)) m.set(s.bauId, new Set()); m.get(s.bauId).add(`${s.montag}|${s.bi}`); } return m; };
+  if (!K.merk) return je(lies()).get(bauId) || new Set();
+  if (K.merk.kaesten) for (const [id, n] of K.merk.kaesten.folge) K.anzeige(id, n); else { const l = lies(); K.merk.kaesten = { je: je(l), folge: folgeAus(K, l) }; }
+  return K.merk.kaesten.je.get(bauId) || new Set();
+}
+function schichtenNeu(K, passt) {
   if (!Array.isArray(K.q.weeks)) return null;
   const aus = [];
   for (const w of K.q.weeks) {
