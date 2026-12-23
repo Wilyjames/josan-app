@@ -706,8 +706,8 @@ export default function Checkliste({
       {/* ---------------- LE GESTE ---------------- */}
       {darfSchreiben && onEntwurfSpeichern && abgleich.stand !== ABGLEICH.MEHRDEUTIG && (
         <div className="ckl-akt" data-anker="checkliste.aktionen">
-          <button className="ckl-akt-btn" type="button" data-anker="checkliste.entwurf-speichern"
-            title={kette && kette.length
+          <button className="ckl-akt-btn" type="button" data-anker="checkliste.entwurf-speichern" disabled={!registerDa}
+            title={!registerDa ? tt(ohneAkteWort) : kette && kette.length
               ? tt("Neue Version aus dem aktuellen Plan erzeugen")
               : tt("Entwurf in das Baustellen-Postfach legen")}
             onClick={() => geste(() => onEntwurfSpeichern(entwurf, abgleich.akte || null))}>

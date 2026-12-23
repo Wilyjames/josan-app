@@ -37,6 +37,12 @@ describe("Checkliste", () => {
     Q.antworten.delete(AKTEN); const h = checkliste();
     expect(h).toContain("Die Akten werden noch gelesen."); expect(h).not.toContain('data-anker="checkliste.akte-anlegen"');
   });
+  it("le brouillon ne part pas sans son Aktennummer : bouton fermé tant que le registre n'est pas lu, ouvert ensuite", () => {
+    const knopf = (h) => /<button[^>]*data-anker="checkliste.entwurf-speichern"[^>]*>/.exec(h)[0];
+    expect(knopf(checkliste())).not.toContain("disabled");
+    Q.antworten.delete(AKTEN); expect(knopf(checkliste())).toMatch(/disabled=""[^>]*title="Die Akten werden noch gelesen\."/);
+    Q.gefallen.add(AKTEN); expect(knopf(checkliste())).toContain('title="Die Akten konnten nicht gelesen werden."');
+  });
 });
 
 it("la clé partagée : un `null` rangé par un autre écran pendant une panne n'est pas « lu et vide »", async () => {
