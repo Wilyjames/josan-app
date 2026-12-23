@@ -318,6 +318,9 @@ const Z5_AUS_ERST = Object.freeze([
 ]);
 // A5-MITTEILUNGEN (23.12, c4/app-a5-mitteilungen-1223) : SANS clé, le message privé écrit depuis une Baustelle s'ouvre dans son fil ; prouvé par les bancs a5-mitteilungen.
 export const A5_APP = Object.freeze([
+  // C4 KLARE SÄTZE (23.12) : le Verlauf écrit la Baustelle d'une ligne de personne supprimée, et la fonction de qui quitte une Schicht
+  ["grund:zeileGrund,baustelle:((week.blocks[bi]||{}).titles||[]).find(Boolean)||null}", "grund:zeileGrund}"],
+  ["{funktion:(((((b||{}).pers||[])[pi]||{}).perDay||[])[d]||{}).funktion||null,wirkung:", "{wirkung:"],
   Object.freeze(["maTeamStart(z,n)", "maTeamStart(z)"]),
   Object.freeze(["dispo={dispoUnread} nurLesen={nurLesen}/>", "dispo={dispoUnread}/>"]),
   Object.freeze(["onTeamFaden:(z)=>{setTeamZiel(z);setTab(\"chat\");},", ""]),
