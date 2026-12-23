@@ -26,15 +26,18 @@ const SIEBEN = (() => {
   }
   /** Die Antworten: { was: { t, fehlt? }, … } ; ruhig = es wartet nichts. a = was die Karte selbst schon weiß (dingkarte.js) */
   function von(d, k) {
-    const a = k.a || {}, o = k.sorge && offen(d) ? { ...OBJ[d], ...k.sorge } : null, f = o && fall(d), G = f && f.lage, quelle = (G && G.quelle) || [k.q, `Stand ${UM} Uhr`].filter(Boolean).join(', '), E = t => (t ? { t: gross(/(Std|Min|\d)\.$/.test(t) ? t : ohneP(t)) } : { fehlt: 1 });
+    const a = k.a || {}, o = k.sorge && offen(d) ? { ...OBJ[d], ...k.sorge } : null, f = o && fall(d), G = f && f.lage, quelle = (G && G.quelle) || [k.q, `Stand ${UM} Uhr`].filter(Boolean).join(', '), E = t => (t ? { t: gross(/(Std|Min|\d)\.$/.test(t) && !/\d{4}\.$/.test(t) ? t : ohneP(t)) } : { fehlt: 1 });
     if (!o) return { ruhig: 1, was: { t: k.jetzt }, wen: E(a.wen), wann: E(a.wannR || a.wann), woher: { t: quelle } };
     const u = STAU.von(d), was = (G && G.was) || (o.g || o.k || '').replace(OBJ[d].n + ': ', ''), g = griff(d), tun = (G && G.tun) || (g && g.t) || (/^(nichts|hier ist gerade nichts)/i.test(L(o.q)[4] || '') ? '' : L(o.q)[4]) || (u && u.u !== 'anders' && STAU.U[u.u][2]), w = (G && G.wer) || o.v;
     return { was: E(was), wen: E((G && G.wen) || a.wen), wann: E(G ? [G.seit, G.bis].filter(Boolean).join(', ') : a.wann || wann(o)), warum: E((G && G.warum) || a.warum || warum(d, was)), folge: E((G && G.folge) || (o.a === 'schlaf' ? 'Ohne diesen Eintrag steht nirgends, wo die Person schläft' : '') || (u && RAUML.FOLGE[o.a === 'schicht' && /abgelehnt/.test(o.g || '') ? 'absage' : u.u])), tun: { ...E(tun), wer: w === 'Du' ? 'Dran bist du' : w ? 'Dran: ' + w : 'Dran: niemand eingetragen' }, woher: { t: quelle }, versucht: G && G.versucht, g };
   }
   const feld = (ref, k, x) => (x.fehlt ? `<button class="dkl dkfehl" data-do="dkFehlt:${ref}:${k}">nicht eingetragen</button>` : x.t);
-  function html(ref, d, k) {
-    const A = von(d, k), z = A.ruhig ? '' : OBJ[d].z, dopp = gleich(A.was.t, k.jetzt), R = (n, h) => `<div data-q="${n}"><dt>${NAME[n]}</dt><dd>${h}</dd></div>`, kl = t => (t ? `<small>${t}</small>` : '');
-    return `<dl class="dk7"${z ? ` style="--t:${TC[z]}"` : ''}${dopp ? ' data-oben="was"' : ''}>${dopp ? '' : R('was', `<strong>${feld(ref, 'was', A.was)}</strong>`)}${A.wen.fehlt && A.ruhig ? '' : R('wen', feld(ref, 'wen', A.wen))}${A.wann.fehlt && A.ruhig ? '' : R('wann', feld(ref, 'wann', A.wann))}${A.ruhig ? '<div data-q="warum folge tun"><dt>Tun</dt><dd>Hier wartet nichts, du musst nichts tun</dd></div>' : R('warum', feld(ref, 'warum', A.warum)) + R('folge', feld(ref, 'folge', A.folge)) + R('tun', feld(ref, 'tun', A.tun) + kl(A.tun.wer) + kl(A.versucht && 'Schon versucht: ' + ohneP(A.versucht)))}${R('woher', `<span class="dkw">${A.woher.t}</span>`)}</dl>${A.g ? knopf(A.g, ref) : ''}`;
+  /** Oben: was klemmt, seit wann und wer dran ist, dazu der eine Knopf. Die sieben Antworten im Ganzen (alle) liegen in ihrer Gruppe darunter */
+  function teile(ref, d, k) {
+    const A = von(d, k), z = A.ruhig ? '' : OBJ[d].z, dopp = gleich(A.was.t, k.jetzt), R = (n, h) => `<div data-q="${n}"><dt>${NAME[n]}</dt><dd>${h}</dd></div>`, kl = t => (t ? `<small>${t}</small>` : ''), n = A.ruhig ? 0 : ['wen', 'wann', 'warum', 'folge', 'tun'].filter(q => A[q].fehlt).length;
+    const was = A.ruhig ? '' : `<p class="dkwas" style="--t:${TC[z]}">${dopp ? '' : `<strong>${feld(ref, 'was', A.was)}</strong>`}${kl([A.wann.t, A.tun.wer].filter(Boolean).join(' · '))}${A.g || A.tun.fehlt ? '' : kl('Zu tun: ' + A.tun.t)}</p>`;
+    const alle = `<dl class="dk7"${z ? ` style="--t:${TC[z]}"` : ''} data-oben="was">${A.wen.fehlt && A.ruhig ? '' : R('wen', feld(ref, 'wen', A.wen))}${A.wann.fehlt && A.ruhig ? '' : R('wann', feld(ref, 'wann', A.wann))}${A.ruhig ? '<div data-q="warum folge tun"><dt>Tun</dt><dd>Hier wartet nichts, du musst nichts tun</dd></div>' : R('warum', feld(ref, 'warum', A.warum)) + R('folge', feld(ref, 'folge', A.folge)) + R('tun', feld(ref, 'tun', A.tun) + kl(A.tun.wer) + kl(A.versucht && 'Schon versucht: ' + ohneP(A.versucht)))}${R('woher', `<span class="dkw">${A.woher.t}</span>`)}</dl>`;
+    return { was, alle, knopf: A.g ? knopf(A.g, ref) : '', titel: A.ruhig ? 'Stand und Quelle' : 'Warum und Folge', wert: A.ruhig ? 'nichts zu tun' : n ? `${n} nicht eingetragen` : '' };
   }
   /* Der eine volle Knopf. „Ja oder Nein“ fragt die App an der offenen Karte selbst */
   const knopf = (g, ref) => `<button class="haupt dkeins" data-do="${GESTEN.da() && g.d === ref && typeof ANTWAPP !== 'undefined' && ANTWAPP.entscheidet(g.t) ? 'antwAuf' : `geste:${g.d}:${g.i}`}">${ohneP(g.t)}${ico('next')}</button>`;
@@ -46,6 +49,6 @@ const SIEBEN = (() => {
   ACT.dkFehlt = (n, v, w) => { const ref = /^\d+$/.test(v) ? +v : v, k = DK.von(ref); if (!k) return; const d = k.sd ?? (typeof ref === 'number' ? ref : null); if (/^f\d+$/.test(w)) { const q = DK.luecken(k)[+w.slice(1)]; return q && blatt(`${q.l.join(', ')}: nicht eingetragen`, d, `${q.wo}. Danach steht es auch hier.`); } const f = d != null && fall(d), x = f && f.lage && L(f.lage.fehlt).find(y => y.frage === w); return blatt(`${FEHLT[w]}: nicht eingetragen`, d, 'Die App hat dazu nichts gelesen. Sobald es dort steht, steht es auch hier.', x && x.geste); };
   /** Ein Ort der App aus D1.inf („/?ort=…“): über den Weg der App, nie als roher Link */
   ACT.dkOrt = (n, v, w) => { const x = L(L(DATEN.inf)[+v])[+w], m = x && /[?&]ort=([^&]+)/.exec(String(x[3] || '').replace(/&amp;/g, '&')); if (m) GESTEN.hin([decodeURIComponent(m[1]), { note: 'Notation', sipla_stand: 'Sicherungsplan', worum: 'die Sache selbst' }[x[0]] || 'Wochenplan', 1]); };
-  return { von, html, info, fall, griff, NAME };
+  return { von, teile, info, fall, griff, NAME };
 })();
 window.SIEBEN = SIEBEN;   // für die Probe (abnahme/test-35)

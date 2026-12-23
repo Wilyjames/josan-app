@@ -12,6 +12,7 @@ await probe('test-40-faden', '', async T => {
   pruefe(`Die Einträge gehören zur Sache (${B.s} an Schichten geprüft)`, B.s > 50 && !B.f.length, B.f.slice(0, 4).join(' | '));
   /* Auf der Schicht: Geschichte öffnen, einen Moment antippen */
   const d = await js(() => OBJ.findIndex((o, i) => FADEN.dran(i) && o.z === 'x' && SIEBEN.fall(i) && FADEN.von(i).l.length)); await T.tu('dk:' + d); await ruhe();
+  await js(() => document.querySelectorAll('#seite details.dkg').forEach(e => { e.open = true; }));   /* seit 23.12. in geschlossenen Gruppen (test-56) */
   pruefe('Die Zeilen stehen vor „Alles dazu“', await js(() => { const a = document.querySelector('.dkarte .fad, #seite .fad'), b = document.querySelector('.dkmehr'); return !!a && !!b && !!(a.compareDocumentPosition(b) & 4); }));
   const gr = await js(() => { const t = document.querySelector('#seite').innerText; return ['Warum', 'Folge', 'Std.', 'Zuletzt', 'Der Zwilling', 'Was wäre, wenn'].filter(x => !t.includes(x)); }); pruefe('Die sechs Griffe stehen auf der Karte', !gr.length, gr.join());
   await js(() => document.querySelector('#seite .fad').scrollIntoView({ block: 'center' })); await T.bild('karte');
