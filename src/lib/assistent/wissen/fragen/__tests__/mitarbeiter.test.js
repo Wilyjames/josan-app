@@ -33,6 +33,14 @@ describe("S1-FRAGEN · Mitarbeiter", () => {
     for (const t of ["Meine Schicht heute und morgen", "ma vacation aujourd'hui et demain", "my shift today and tomorrow", "bugün ve yarın vardiyam", "moja zmiana dziś i jutro", "tura mea azi și mâine"]) { const e = frag(t); expect([t, e.antwort.kopf]).toEqual([t, "Heute und morgen: Du hast 3 Schichten."]); expect(e.antwort.zeilen).toHaveLength(3); }
     expect(frag("Meine Schicht heute Morgen").antwort.kopf).toMatch(/^Heute arbeitest du/);
   });
+  it("kurze Frage mit eigenem Thema ist keine Fortsetzung; « und am Samstag? » schon", () => {
+    const vor = frag("Wo arbeite ich morgen?").frageStand, nach = (t) => fragenStellen(t, ich, { ...welt(), fragenVorher: vor }).frageStand.id;
+    expect(nach("Wer fährt morgen?")).toBe("ma-f8"); expect(nach("und am Samstag?")).toBe("ma-f1"); expect(nach("Am Samstag?")).toBe("ma-f1"); expect(frag("Schicht heute und morgen").verstanden.map((v) => v.text)).toContain("heute und morgen");
+  });
+  it("ma-f8: ohne bestätigte Fahrgemeinschaft sagt der Plan, wer mit Auto eingetragen ist", () => {
+    const lauf = (name) => { const w = welt(); w.fragen = mit("maFahrten", { fahrten: [], hand: [] }).fragen; for (const b of w.maWochen[1].blocks) for (const p of b.pers) for (const d of p.perDay) if (d.gemeldet === name) d.auto = "x"; return frag("Wer fährt am Donnerstag?", ich, w); };
+    expect(lauf("Max Muster").antwort.kopf).toBe("Morgen laut Plan: du fährst selbst."); const b = lauf("Beispiel Ben"); expect(b.antwort.kopf).toBe("Morgen laut Plan: mit Auto ist Beispiel Ben eingetragen."); expect(b.antwort.grenze).toContain("Fahrgemeinschaft"); expect(lauf("").antwort.kopf).toContain("in keiner bestätigten Fahrgemeinschaft");
+  });
   it("ma-f12: die fehlenden Belege wie auf « Tanken »; nicht gelesen ist keine Null", () => {
     for (const t of ["Welche Belege fehlen von mir?", "Welche Tankbelege fehlen von mir?"]) { const e = frag(t); expect([t, e.frageStand.id, e.antwort.kopf]).toEqual([t, "ma-f12", "Von dir fehlt noch 1 Tankbeleg."]); expect(text(e)).toContain("14.12.2026: Bahnhof Muster, Beleg fehlt"); expect(text(e)).toContain("Gleis Beispiel, du kannst den Beleg schon schicken"); expect(text(e)).not.toContain("01.12.2026"); expect(e.antwort.ziel).toEqual({ tab: "tank" }); }
     expect(frag("Welche Belege fehlen von mir?", ich, mit("maBelege", null)).antwort.gemessen).toBe(false); expect(frag("Welche Belege fehlen von mir?", ich, mit("maBelege", [])).antwort.kopf).toContain("keine Tankanfrage");

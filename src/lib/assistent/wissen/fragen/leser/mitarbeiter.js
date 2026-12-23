@@ -18,6 +18,7 @@ import { urlaubAnspruchStandardFest } from "../../../../../modules/verwaltung/ur
 import { urlaubMaKonto } from "../../../../../modules/verwaltung/urlaubMaAnzeige.js";
 import { handbuchSuche } from "../../../handbuch.js";
 import { kapitelFuer } from "../../../../tutorial/kapitel/index.js";
+import { HEUTE_UND_MORGEN } from "../erkennen.js";
 import { satz, zahlWort, datum, tagWort, monatWort, txt, liste, einmal, plusTage, stunden, zahl, uhr, zeitraum, wochenIn, schichtenIn, rueckfrage, nichtGelesen } from "../werkzeug.js";
 
 const HEUTE = { tab: "heute" }, PLAN = { tab: "plan" }, STUNDEN = { tab: "stunden" }, PROFIL = { tab: "profil" }, TANK = { tab: "tank" }, ANTRAEGE = { tab: "chat" };
@@ -45,9 +46,7 @@ const LEER = new Set(("was bedeutet bedeuten heisst heissen ist sind ein eine ei
   + "what does mean the my how do can to is of nasil yaparim ne demek nedir bir jak co oznacza zrobic moge cum fac ce inseamna pot sa").split(" "));
 /** Un titre médical (Tauglichkeit, Sehtest, G25 …) garde son nom pour son Profil : Josan dit la date, pas la sorte. */
 const GESUND = /tauglich|sehtest|hortest|gesund|arzt|medizin|untersuchung|impf|drogen|\bg ?\d{2}\b/;
-/** « heute und morgen », dans les six langues (pas « heute Morgen », qui est ce matin). */
-const BEIDE = /\b(heute|aujourd'?hui|today|bugun|dzis|dzisiaj|azi|astazi)\s*(und|et|and|ve|i|si|,|\+|&|\/)\s*(morgen|demain|tomorrow|yarin|jutro|maine)\b/;
-const beide = (x) => (BEIDE.test(glatt(x.f.text)) ? { art: "tage", von: x.heute, bis: plusTage(x.heute, 1), wort: "Heute und morgen" } : null);
+const beide = (x) => (HEUTE_UND_MORGEN.test(glatt(x.f.text)) ? { art: "tage", von: x.heute, bis: plusTage(x.heute, 1), wort: "Heute und morgen" } : null);
 const worte = (t) => glatt(t).split(/[^a-z0-9-]+/).filter((w) => w.length > 1 && !LEER.has(w));
 
 /** Le glossaire du Handbuch Mitarbeiter (docs/handbuch/mitarbeiter-de.html, Abschnitt 16), mot pour mot ; le banc compare. */
