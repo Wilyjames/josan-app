@@ -29,7 +29,7 @@ import { ficheLuecken, ficheAktiv } from "../../../modules/stammdaten/ficheLueck
 import { maOhneVertrag } from "../../planung/vertragsKontingent.js";
 import { verwaltungRepository } from "../../../modules/verwaltung/repository.js";
 import { berlinTag } from "../../dates.js";
-import { kontingentEinmalAn, kontingentFall, kontingentAlleSetzen, kontingentAlleZurueck } from "../../../modules/stammdaten/kontingentAlle1223.js";   // S2 23.12.
+import { kontingentEinmalAn, kontingentFall, kontingentAlleSetzen, kontingentAlleZurueck, maText } from "../../../modules/stammdaten/kontingentAlle1223.js";   // S2 23.12.
 import { rechteSetzen, jeKontoGeben, jeKontoBeenden } from "../../rechte.js";   // V6.reprise
 import { fensterZurueck, baustellenArchivieren } from "../fensterServer1223.js";   // C2-PLAFONDS lot 4
 import { frischLesen as pnvLesen, regelungSetzen as pnvSetzen } from "../../../modules/stammdaten/planungNachVertragQuellen.js";   // V6.reprise
@@ -123,7 +123,7 @@ export const VERW_STAMM_GESTEN = Object.freeze([
     entwurf: (c) => ({ ma: c.ma }), deckel: 2, deckelGrund: "Den Wert kennt nur ein Mensch" },
   // S2 (23.12.2026, clé zwilling:kontingent_einmal_1223) : 79 fiches sans contrat = UNE question, avec la valeur que l'app suppose déjà. Seul un Ja écrit.
   { id: "st.wochenkontingentAlle", ablauf: S("planungNachVertrag"), schritt: "stammdaten.wochenkontingentSetzen", text: "Wochenkontingent für alle ohne Vertrag setzen",
-    entwurf: (c) => ({ Personen: c.ma.length, "Stunden je Woche": c.stunden, ma: c.ma }), deckel: 3, deckelGrund: "Den Wert bestätigt ein Mensch, für alle zusammen",
+    entwurf: (c) => ({ Personen: c.ma.length, "Stunden je Woche": c.stunden, maId: maText(c.ma) }), deckel: 3, deckelGrund: "Den Wert bestätigt ein Mensch, für alle zusammen",
     ausfuehren: (e) => kontingentAlleSetzen(e), rueckgaengig: (e, ctx, ergebnis) => kontingentAlleZurueck(ergebnis) },
   nur("st.freigeben", S("planungNachVertrag"), "stammdaten.kontingentFreigeben", "Überschreitung des Kontingents freigeben", PLAN),
 ]);
