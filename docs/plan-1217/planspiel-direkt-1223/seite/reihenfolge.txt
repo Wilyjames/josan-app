@@ -30,6 +30,7 @@ teile/b6-live.js
 teile/b7-folgen.js
 korrektur.js
 teile/b8-verlauf.js
+nachlesen.js
 teile/b8k-tagwahl.js
 teile/b9-sim.js
 teile/b10-voraus.js

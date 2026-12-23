@@ -41,7 +41,7 @@
     if (a) { a.el.className = 'geht'; setTimeout(() => weg(a), SAUM); }
     if (recht) n.el.contentWindow.postMessage(recht, herkunft); if (dran) n.api.nachricht({ ...dran, h: [], dran: { ...dran.dran, h: [] } }); if (auto) n.api.nachricht(auto); else ersatz(n);
     if (n.fragen && app) n.fragen.splice(0).forEach(d => app.postMessage(d, herkunft));
-    melde(); anApp({ art: 'gezeigt', gelesen: n.meta.gelesen, ms: Math.round(performance.now() - n.ab) }); schau();
+    melde(); anApp({ art: 'gezeigt', fragt: 1, gelesen: n.meta.gelesen, ms: Math.round(performance.now() - n.ab) }); schau();
   }
   /* Eine Runde: Was ist zu tun? */
   function schau() {
@@ -65,7 +65,7 @@
     const vor = offen || jetzt && jetzt.p; if (vor && K.ms(m.gelesen) < K.ms(vor.meta.gelesen)) return;       // eine ältere Lesung überholt nie eine neuere
     const b = { ...(bl || {}), ...m.b }; if (!K.BLOECKE.every(k => b[k])) { if (!jetzt) sag('Es fehlt noch ein Teil der Daten …'); return; }
     bl = b; meta.verbunden = true; meta.laeuft = false; const p = { nr: ++nr, b, meta: { gelesen: m.gelesen, quelle: m.quelle, ng: m.ng } };
-    /* nur die Uhr lief weiter: kein zweiter Rahmen ; nach einer Viertelstunde doch, damit auch „die nächste Stunde“ wieder stimmt */ if (jetzt && (Date.now() - zuletzt < UHRALT || K.BLOECKE.every(k => jetzt.p.b[k] === b[k])) && K.gleich(jetzt.p.b, b)) { offen = null; vorab = null; jetzt.p.b = b; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); if (auto) jetzt.api.nachricht(auto); else ersatz(jetzt); anApp({ art: 'gezeigt', gelesen: m.gelesen, ms: 0 }); return schau(); }
+    /* nur die Uhr lief weiter: kein zweiter Rahmen ; nach einer Viertelstunde doch, damit auch „die nächste Stunde“ wieder stimmt */ if (jetzt && (Date.now() - zuletzt < UHRALT || K.BLOECKE.every(k => jetzt.p.b[k] === b[k])) && K.gleich(jetzt.p.b, b)) { offen = null; vorab = null; jetzt.p.b = b; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); if (auto) jetzt.api.nachricht(auto); else ersatz(jetzt); anApp({ art: 'gezeigt', fragt: 1, gelesen: m.gelesen, ms: 0 }); return schau(); }
     offen = p; melde(); schau();
   });
   const von = w => [neu, jetzt].find(r => r && r.el.contentWindow === w);
