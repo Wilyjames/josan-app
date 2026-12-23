@@ -7,7 +7,7 @@ const UNGELESEN = new Set((REST.ng || []).map(q => q[0]).filter(k => !/^(motor |
 if (!REST.e && REST.ng) UNGELESEN.add('verlauf');
 /* Nur was D2 selbst als fehlend nennt (ng). Eine kaputte Lesung nennt nichts: Sie soll scheitern, dann bleibt die letzte gute Seite stehen. */
 if ((REST.ng || []).length) {
-  const N = 'Nicht gelesen.', O = '–', D = REST, m = D.m || (D.m = {}), leg = (k, form) => { if (D[k] == null) { D[k] = form; return UNGELESEN.add(k); } };
+  const N = 'Nicht gelesen.', O = '–', D = REST, m = D.m || (D.m = {}), NAME = { f: 'faelle', sh: 'stunde', pr: 'profile', si: 'signale', ab: 'ablaeufe', ei: 'einstellen' }, leg = (k, form) => { if (D[k] == null) { D[k] = form; return UNGELESEN.add(k).add(NAME[k]); } };   /* beide Namen gelten: der des Stücks und der seines Teils in REST.ng */
   const motor = (id, name, k, form) => { const q = m[id] || (m[id] = { n: name, macht: '', wort: 'nicht gelesen', satz: N, um: '' }); if (q[k] == null) { q[k] = form; UNGELESEN.add('motor ' + id); } };
   leg('f', []);
   motor('ziel', 'Vom Ziel her rechnen', 'z', []); if (!m.ziel.w) m.ziel.w = { ma: [], va: [], x: N, hw: [], ng: [] };
@@ -25,5 +25,14 @@ if ((REST.ng || []).length) {
   leg('pr', { l: Object.fromEntries('gf pm el tl ln lo st vw qm fp fg uk ma kr ad mi sa'.split(' ').map(c => [c, PRO()])), eng: [], su: {}, fu: [], fs: [] });
   leg('si', { n: O, o: O, l: [], oh: [] });
   leg('ab', { z: { katalog: O, bereiche: O, schritte: O, modelle: O, laufend: O, links: O, folgen: O }, be: [], k: [], m: [], l: [], f: [] });
-  leg('ei', { z: { einstellungen: O, jeGruppe: {}, geaendert: O, gezeigt: O }, st: {}, g: {} });
+  leg('ei', { z: { einstellungen: O, jeGruppe: {}, geaendert: O, gezeigt: O }, st: {}, g: { zwilling: { m: null, h: 'Die Einstellungen sind nicht gelesen.', l: [] } } });
 }
+/* Die Zusätze (D3) können genauso fehlen (C2-NICHT-GELESEN, 23.12.2026). „kom“, „ged“, „betr“, „bew“ und „einst“ fragt jede Ansicht selbst ab; ohne „profil“ oder „kern“ bliebe die Seite schwarz. */
+if (!ZUSATZ.profil || !ZUSATZ.profil.liste) { ZUSATZ.profil = { liste: 'gf el pm tl ln fp fg uk ma kr vw qm st ad mi sa lo'.split(' ').map(c => { const f = c === 'lo' ? null : REST.f.find(x => (x.p || []).includes(c)); return [c, f ? f.id : null]; }) }; UNGELESEN.add('profil'); }
+if (!ZUSATZ.kern) { ZUSATZ.kern = { ohne: 1, heute: '', jetzt: null, wk: '', welt: { engagements: [], personal: { ressourcen: [], zuteilungen: [] }, fahrzeug: { fahrzeuge: [] }, betten: { unterkuenfte: [] }, material: {} }, p: [], f: [], eo: {}, km: [], tarif: {}, faelle: {}, nichtGelesen: ['Wochenplan'] }; UNGELESEN.add('kern'); }
+for (const k of ['kom', 'ged', 'betr', 'bew', 'einst']) if (!ZUSATZ[k]) UNGELESEN.add(k);
+/* Dasselbe für die Stücke von D3. Nur D1, D2 und der Rechenkern sind nötig ; fehlt eines der anderen, bleibt die Seite offen und sagt es an seiner Stelle.
+   UNGELESEN.has('stück bew'): nicht gelesen. Das ist etwas anderes als gelesen und leer. */
+for (const k of ['kom', 'ged', 'betr', 'bew', 'einst', 'profil']) if (!ZUSATZ[k] || (k === 'profil' && !Array.isArray(ZUSATZ.profil.liste))) UNGELESEN.add('stück ' + k);
+/* Ohne die Startfälle beginnt jedes Profil mit seinem ersten offenen Fall. „ich“ (wer.js) bleibt, wie die App es gelegt hat. */
+if (UNGELESEN.has('stück profil')) { const f = REST.f || [], z = c => f.find(q => q.wer === c) || f.find(q => (q.p || []).includes(c)) || (c === 'gf' ? f[0] : null); ZUSATZ.profil = { ...ZUSATZ.profil, liste: 'gf pm el tl ln lo st vw qm fp fg uk ma kr ad mi sa'.split(' ').map(c => [c, c === 'lo' || !z(c) ? null : z(c).id]) }; }

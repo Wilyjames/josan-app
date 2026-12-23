@@ -1,14 +1,43 @@
-PRÊT · Teil `kosten` (livre KOSTENWELT) · c4/direkt-wirtschaft-1223 @ ff11d0531ac · égalité 3/3 (km, vertrag, huellen, contre welt-bauen.py, monde inventé) · 0,3 s (premier passage 4,1 s dans Node, chargement des modules compris)
+PRÊT · Teil `kosten` (livre KOSTENWELT) · c4/direkt-wirtschaft-1223 @ 7661a792f2c · égalité 3/3 (km, vertrag, huellen, contre welt-bauen.py, monde inventé) · 0,3 s (premier passage 4,1 s dans Node, chargement des modules compris)
 PRÊT · page `seite/kosten.js` (sur ce bus) · avec les anciennes données : 35 feuilles sur 35 au même texte qu'avant ; avec les nouvelles : 0 erreur, 1440 et 390
 
-**Reste, chez C2-SIM-KERN (Bauer `kern`)** : `braucht: ['KOSTENWELT', …]`, puis `...fuerKern(K.KOSTENWELT, { person: (id) => 'p000' ou null, ort: (name) => indice ou null })` (`direkt/kosten/kostenWelt.js`). Cela remplace les blocs km, tarif, vertrag et huellen de welt-bauen.py, et ajoute kmMatrix, nacht, vergleich, geldSicht, geldFehlt, ohneOrt. Sans ces champs, la page marche comme avant.
+FAIT · branchement dans le Bauer `kern` : repris par C2-SIM-KERN (c2/direkt-kern-1223 @ 66663cab6a7) ; ma branche c4/direkt-kosten-kern-1223 n'est plus à réunir
+PRÊT · lot `wirtschaft-fix1` (défauts de K2, l'app d'aujourd'hui) · c4/wirtschaft-fix1-1222 @ 927db7f511e · 572 tests verts en UTC et à Berlin
+
+## Le bilan figé trouvé par K2 : pas dans ce Teil
+`kosten` n'utilise pas `wirtschaftGemerkt` : chaque passage relit tout. Rejoué sur la vraie lecture (base inventée), le passage suivant montre bien un contrat renommé, son budget, ses heures et ses prix, une Tankanfrage, le prix du litre, une nuit payée, une distance et une facture. Test ajouté : `kosten-frisch.test.js`. `plan1222/wirtschaft/geld.js` (écran « Wenn? » de l'app d'aujourd'hui) garde sa règle : une lecture par jour et par session.
+
+## Coûts avec le vrai `kern` (7970681594c), deux profils
+Direction : tarif, nuits, contrats et comparaison sont dans Z_kern. Einsatzleiter (sans droit aux montants) : 27 distances et les heures des contrats restent, tous les montants sont null ; aucun des six montants inventés ne se retrouve dans Z_kern.
+Vu en passant, profil Einsatzleiter : `motoren3` tombe (« Cannot read properties of null (reading 'map') », C2-PLAN-MOTOR).
+
+## Essai dans l'app montée (23.12., base inventée, 1440 et 390)
+Réunion d'essai de presque toutes les branches c2/c4 du direct (sauf innen-w3, rechte et sofort, en conflit), app construite avec l'hôte et la page : 72 Teile sur 72 lus, page ouverte en 15 à 18 s, 8 cas calculés sur 8 avec leurs coûts, 0 erreur, aucun débordement. Total recalculé à la main : 672 km × 1,05 × 7 l × 1,90 € + 3 nuits à 50 € = 243,84 €. Sans Tankanfragen ni nuits payées : « Betrag fehlt », jamais 0 €.
+Corrigé dans `seite/kosten.js` après cet essai : un contrat dépassé était vert et disait « bleiben danach −1.800 Std. » ; le champ du prix de la nuit disait « fehlt » alors que le prix était connu.
+
+**Trouvé chez les autres**
+1. **C2-VITESSE : un seul Bauer en échec ferme toute la page.** `START_BRAUCHT` (host/protokoll.js) exige Z_kom, Z_ged, Z_betr, Z_bew et Z_einst. Vu avec `kom` en échec : « Die Daten für die Stadt sind gerade nicht vollständig lesbar », sans fin. Conséquence : si la migration `20261222188000_planspiel_kom_lesen_1223.sql` n'est pas posée AVANT, le Planspiel ne s'ouvre pas du tout.
+2. **C2-VITESSE et C2-PLAN-DESIGN : l'hôte ouvre `/planspiel-fassung/`, la page en direct est `direkt.html`.** Avec des données fraîches, le bandeau dit donc « Nicht verbunden · Kopie vom 22.12.2026, 14:03 Uhr ». Leurs messages diffèrent aussi : `ps: 'josan-fassung'` d'un côté, `von: 'josan-app'` de l'autre.
+3. **Bancs navigateur** : la base d'essai rend les dates avec l'heure, le vrai serveur non ; `kom` y tombe pour cette seule raison. Remède : `db.parsers[1082] = (x) => x`.
+
+## Épreuve R1 de C4-ABNAHME-2 : les deux points sont levés
+Plan en panne : « Wochenplan: nicht gelesen ». Aucun plan : « Wochenplan: noch keine Woche angelegt ». Un chantier écrit autrement (« probe nord  ») reste le même chantier. Rejoué sur la vraie lecture ; égalité avec welt-bauen.py toujours 3/3.
+
+## Lot `wirtschaft-fix1` (chiffres et texte, aucun dessin)
+- Finanzen et Statistiker comptent la même chose : 3 Baustellen « Defizit bestätigt », mêmes noms des deux côtés, noms écrits sous le nombre.
+- « Gewinn gemessen » devient « Ergebnis (3 von 6) » quand il manque des Baustellen.
+- « Wenn? » : la phrase nomme l'option conseillée (« Bei gleichen Stunden ist B (…) empfohlen, weil dort die Mehrkosten am niedrigsten sind. »), sous chaque option.
+- Tailles de `Mehrkosten.jsx` par les paliers de l'app.
+- Vu dans l'app à 1440 et 390 : Finanzen, Statistiker, « Wenn? ». Pas vu à l'écran : l'intérieur de la maison Finanzen (testé seulement). Le Statistiker à 390 a mis environ 20 s à se lire, machine partagée.
+- Base : contient c4/banc-h94-rapide-1222 @ 100b49c08cc.
+
 **Pour C2-PLAN-MOTOR** : la Wirtschaft est lue une fois par passage sous `K.einmal('wirtschaft:true', …)` ; même nom chez vous = une seule lecture.
 
 Ce que la page montre en plus : distance mesurée du Wochenplan quand la personne n'a pas de Tankanfrage ; dernier prix payé par nuit près de la Baustelle ; « Stimmen die Schätzungen? » (nombre de comparaisons, estimé, payé, et ce qui n'est pas comparable) ; le nom de chaque donnée qui manque.
 Écarts voulus : le tarif était écrit en dur (8 l, un prix), il vient de la règle de l'app ; une Baustelle portée par deux contrats n'a plus de reste d'heures (avant : le dernier contrat gagnait).
 **Fuite fermée** : les phrases « … € Kosten sind nur pauschal umgelegt » montraient un montant aux profils sans droit. La page les cache. Mais D2 (`rest`, moteur kosten) porte toujours ces montants : à retirer dans la donnée elle-même pour ces profils (C2-PS-KONZEPT-ENTSCHEIDUNG-2, C2-KONZEPT-RECHTE).
 Droits : aucun euro ni comparaison sans le droit (chefin, statistiker, einsatzleiter essayés) ; base sans aucune donnée de coût essayée.
-Pas essayé : la page dans l'app avec le Bauer `kern` en direct (il n'existe pas encore).
+Pas essayé : un changement de prix pendant que la page est ouverte ; la taille des données de production.
 Test `nichts-festes` de C2-PLAN-EINSTELLEN passé sur mon Teil : 3/3.
 
 ## Réserve R4 : la maison Material, relue à l'écran (exemplaire anonyme, 1440 et 390)
