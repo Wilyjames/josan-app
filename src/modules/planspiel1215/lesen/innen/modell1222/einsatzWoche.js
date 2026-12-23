@@ -14,6 +14,7 @@ import { schichtZeit } from "./schichtZeit1223.js";
 import { txt, liste, istObj, isoTag, namenRegel, baustellenIndex } from "../_innen.js";
 import { kwGrenzen, kwVon } from "../kw.js";
 import { lnStand } from "./lnStand.js";
+import { namenWorte, planAuskunft } from "../../../../../lib/planAuskunft1223.js";
 import { fahrtRegel } from "./fahrtRegel1223.js";
 import { adresseBauen, linkAdresse } from "../../../../../lib/navigation/adresse.js";
 
@@ -128,6 +129,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
   for (const e of liste(q.einsaetze)) { const k = `${e.kasten}-${e.tag}`; if (!jeKastenTag.has(k)) jeKastenTag.set(k, []); jeKastenTag.get(k).push(e); }
   const fahrten = [...liste(FG).map((f) => ({ f, vorschlag: false })), ...liste(VS).map((f) => ({ f, vorschlag: true }))].filter(({ f }) => g.tage.includes(isoTag(f.datum)) && !/abgelehnt/i.test(txt(f.status)));   // « Beendet » se juge à la Schicht, plus bas
 
+  const worte = namenWorte(q.mitarbeiter);
   liste(woche && woche.blocks).forEach((b, bi) => {
     if (!istObj(b)) return;
     for (let d = 0; d < 7; d++) {
@@ -150,6 +152,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
       const fl = istObj(q.fehlen) && Array.isArray(q.fehlen[`${bi}-${d}`]) ? q.fehlen[`${bi}-${d}`] : null, fehlt = fl ? fl.reduce((a, x) => a + x.fehlt, 0) : Math.max(0, (soll || 0) - leute.length), fehltWas = fl && fl.length ? fl.map((x) => `${x.fehlt} × ${x.funktion}`).join(", ") : null;
       const s = { id, art: "schicht", titel: name, kasten: bi, tag: d, datum, baustelle: voie.id, spur, von, bis, nacht: spur ? spur === "Nacht" : !!(von && (von >= "18:00" || von < "04:00")),
         netto, status, storniert, vergangen: zeit.vorbei, istHeute: zeit.imGang, leute, soll, fehlt, fehltWas, fahrzeuge: [], haeuser: [], fahrt: [], auftrag: !!txt(day.anr), pfad: planPfad(bi) };
+      s.auskunft = planAuskunft(b, d, { profil, namen: worte, ziel: darf("plan") ? linkAdresse(s.pfad) : null, vorbei: zeit.vorbei || storniert });
       const rec = LN ? LN[`${txt(woche.tag)}|${bi}|${d}`] : null;
       s.ln = !LN ? NG : lnStand(rec) || ((E.length > 0 && E.every((e) => e.lnHaken)) ? "akzeptiert" : null);
       s.abruf = istObj(q.abruf) ? q.abruf[`${bi}-${d}`] || (E.length ? "ohne" : null) : null;

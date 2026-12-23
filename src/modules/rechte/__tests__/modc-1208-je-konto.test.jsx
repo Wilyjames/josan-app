@@ -10,7 +10,7 @@
 //   ⑤ un double appui ne part qu'une fois.
 //  CAS INVENTÉS.
 // ============================================================
-import { describe, it, expect, afterEach, afterAll } from "vitest";
+import { describe, it, expect, afterEach, afterAll, vi } from "vitest";
 import { createElement, Children, isValidElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import RechteJeKonto from "../RechteJeKonto.jsx";
@@ -19,6 +19,7 @@ import { setJeKontoSchalterLeser, JE_KONTO_SCHALTER } from "../../../lib/rechte.
 import { setRechteZeilen } from "../../../lib/rechteSpeicher.js";
 import { _readFromFuerBank, readFromKarte } from "../../../data/backendFlag.js";
 import { berlinTag } from "../../../lib/dates.js";
+vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-10T10:00:00+01:00") }); afterAll(() => vi.useRealTimers());   // C2-JAHRESWECHSEL 23.12 : les dates de ce banc sont de 2026 — l'horloge aussi, sinon il devient rouge au 01.01.2027
 
 const RECHT = "baustellen.adresse_bearbeiten";
 const ICH = "00000000-0000-4000-8000-0000000000d4";

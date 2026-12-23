@@ -13,6 +13,9 @@ import { zuSchirm } from "../../../../suche/ziel.js";
 import { standAus, zwillingLesen, darfAnsicht } from "./quellen.js";
 import { lageBild, marken, orteLast, lastText, abhaengigkeiten, imHorizont, abdruck, zaehlen, istModus, FRAGEN, KNOTEN, SIMULATION_SATZ, STUFEN } from "./modell.js";
 import { zustand, setzen, obenSetzen, modusSetzen, abonnieren, merken, zurueckholen } from "./zustand.js";
+import { netzLesen, netzBild, teilLesen } from "./netz.js";
+import { modiNetzAn } from "./tor.js";
+import { herkunft, herkunftVergessen, zurueckZumPlan } from "./fallZiel.js";
 import { stilSetzen } from "./stil.js";
 import Modi, { Leiste } from "./Modi.jsx";
 import Platz from "./Platz.jsx";
@@ -29,7 +32,7 @@ function besuch(profil, dienste) {
   Object.assign(VORHER, { profil, wert: v }); return v;
 }
 
-let APP = null, STADT = null, WURZEL = null, HAUS = null, KOPF = null, SIM = null, WACHE = null, BAU = null, EXTRA = null, S = null, GEMALT = false, RAF = 0, GEPLANT = false, MEIN = null, LIEST = false, LINK = null, SEIT = { q: null, wert: null };
+let APP = null, STADT = null, WURZEL = null, HAUS = null, KOPF = null, SIM = null, WACHE = null, BAU = null, EXTRA = null, S = null, GEMALT = false, RAF = 0, GEPLANT = false, MEIN = null, LIEST = false, LINK = null, SEIT = { q: null, wert: null }, NETZ = null, TEIL = null;
 const seite = () => window.PL_SEITE;
 const stand = () => { try { return seite().stand(); } catch { return null; } };
 
@@ -49,6 +52,7 @@ const T = {
   meinZwilling: () => { const k = document.querySelector('[data-geste="planspiel-reiter-zwilling"]'); if (k) k.click(); },
   neu: () => { EXTRA = null; MEIN = null; const f = APP.quellenNeuLesen || APP._relesen; if (typeof f !== "function") return; LIEST = true; planen(); const fertig = () => { LIEST = false; planen(); }; Promise.resolve(f.call(APP)).then(fertig, fertig); },
   link: (d) => fallAdresse(d, S.heute).then((a) => (a ? navigator.clipboard.writeText(a).then(() => "Link kopiert: er öffnet Tag, Baustelle und Schicht.") : "Für diesen Dienst gibt es keinen Link: er liegt nicht im geöffneten Wochenplan.")).catch(() => "Der Link konnte nicht kopiert werden.").then((text) => setzen({ hinweis: { text, zeilen: [] } })),
+  zumPlan: () => { setzen({ plan: null }); zurueckZumPlan(); },
   simNeu: () => simulationLesen(S.heute, { neu: true }).then(() => { SEIT.wert = null; planen(); }),
   weg: (f) => { if (f.weg.innen) T.innen(f.weg.innen); else if (f.weg.ansicht) T.ansicht(f.weg.ansicht); else if (f.weg.frage === frageVon("szenarien")) { const n = HAUS.nextElementSibling; if (n) n.scrollIntoView({ block: "start", behavior: "smooth" }); } else seite().frage(f.weg.frage, true); },
 };
@@ -63,12 +67,20 @@ function lesen() {
     const e = (EXTRA = { q: APP._q, k, wert: EXTRA ? EXTRA.wert : null });
     zwillingLesen(S).then((w) => { e.wert = w; }, (f) => { console.error(f); e.wert = {}; }).then(planen);
   }
+  const z0 = zustand(); S.mehr = modiNetzAn();
+  if (S.mehr && z0.modus === "organisation" && z0.netz && z0.auswahl && (!NETZ || NETZ.q !== APP._q || NETZ.wahl !== z0.auswahl)) {
+    const n = (NETZ = { q: APP._q, wahl: z0.auswahl, bild: undefined }), d = (b.alle || []).find((x) => x.id === z0.auswahl);
+    netzLesen(APP).then((m) => { n.bild = d && m.graph ? netzBild(m.graph, d, { ...m, namen: S.namen }) : null; }, (f) => { console.error(f); n.bild = null; }).then(() => { if (NETZ === n) planen(); });
+  }
+  S.netz = NETZ && NETZ.wahl === z0.auswahl ? NETZ.bild : undefined;
+  if (S.mehr && z0.modus === "lage" && S.heute && (!TEIL || TEIL.q !== APP._q)) { const e = (TEIL = { q: APP._q, wert: TEIL ? TEIL.wert : null }); teilLesen(APP, S).then((w) => { e.wert = w; planen(); }, (f) => console.error(f)); }
+  S.teil = TEIL ? TEIL.wert : null;
   S.liest = LIEST; S.seitSim = SEIT.wert;
   if (zustand().modus === "szenarien" && S.heute && SEIT.q !== APP._q) { SEIT.q = APP._q; simulationLesen(S.heute).then((w) => { SEIT.wert = w; planen(); }, (f) => console.error(f)); }
   // un lien ?v2fall= : à l'arrivée, ou pendant que la ville est ouverte ; revenir d'un écran rend d'abord l'état gardé
   const suche = window.location.search; if (/mein_zwilling/.test(window.location.pathname) && hatFall(suche) && fallIn(suche) !== zustand().fall && (!LINK || LINK.suche !== suche)) LINK = { suche, offen: true, q: null };
   if (LINK && LINK.offen && b.gelesen && LINK.q !== APP._q) {
-    LINK.q = APP._q; fallOeffnen(LINK.suche, b.alle, S.heute).then((r) => { if (!r) return; LINK = null; T.modus("lage"); setzen({ auswahl: r.auswahl, hinweis: r.hinweis, horizont: r.vorbei ? "rueck" : zustand().horizont }); }, (f) => { if (LINK) LINK.offen = false; console.error(f); });
+    LINK.q = APP._q; fallOeffnen(LINK.suche, b.alle, S.heute).then((r) => { if (!r) return; LINK = null; T.modus("lage"); const h = herkunft(), plan = !!h && h.link === r.link && !!r.auswahl; if (!plan) herkunftVergessen(); setzen({ auswahl: r.auswahl, plan: plan ? r.auswahl : null, hinweis: plan ? null : r.hinweis, horizont: r.vorbei ? "rueck" : zustand().horizont }); if (S.mehr) { const pl = STADT.querySelector(".pl"); if (pl && pl.getBoundingClientRect().top < 0) pl.scrollIntoView({ block: "start" }); } }, (f) => { if (LINK) LINK.offen = false; console.error(f); });
   }
   const daten = APP._q ? APP._q.meinZwilling : null;
   if (amPlatz() && S.heute && (!MEIN || MEIN.q !== APP._q)) {
@@ -122,13 +134,15 @@ function haeuserMalen(m, wahl) {
 }
 /** Le nombre d'un lieu sur SA pastille (la ville n'écrit pas de chiffre dans ses états) : lu à chaque peinture, vide hors mode. */
 let ZAHL = {};
-function chipUm(PL) {
+export function chipUm(PL) {
   if (!PL || !PL.app || PL.app.vmChip) return; PL.app.vmChip = true;
   const chip = PL.app.chip, bau = PL.bauChip;
-  PL.app.chip = (id, o, I) => { chip(id, o, I); if (ZAHL[id] && I) I.zeilen = [ZAHL[id]]; };
+  PL.app.chip = Object.assign((id, o, I) => { chip(id, o, I); if (ZAHL[id] && I) I.zeilen = [ZAHL[id]]; }, chip);   // les marques des autres enveloppes passent : aucune ne se pose deux fois
   if (bau) PL.bauChip = () => { const c = bau(); return c && ZAHL["bs.B"] ? { ...c, zeilen: [ZAHL["bs.B"]] } : c; };
 }
-let KAMERA = "";
+let KAMERA = "", KAMS = {};
+/** L'endroit regardé est gardé par vue : revenir à une vue (ou refermer le mode) rend le même cadrage. */
+function kameraWechsel(K, wo) { if (!modiNetzAn()) { KAMERA = wo; return null; } const c = K.kamera(); if (c) KAMS[KAMERA || "frei"] = { x: c.x, y: c.y, k: c.k }; KAMERA = wo; return KAMS[wo] || null; }
 const ZEILE = { rot: "z-rot", gold: "z-gelb", ok: "z-wert" };
 const TONWORT = { rot: "offen", gold: "zu prüfen", ok: "geprüft" };
 const ORTTON = { offen: "rot", pruefen: "gold", ok: "ok" };
@@ -138,14 +152,14 @@ function platzMalen(K) {
   const alle = [...b.oben, ...b.rest], a = alle.find((x) => x.key === z.auswahl) || null, je = {}; (a ? [a] : alle).forEach((x) => { if (x.bau) je[x.bau] = (je[x.bau] || 0) + 1; });
   if (Object.keys(ZAHL).length) { ZAHL = {}; K.neuZeichnen(); }
   haeuserMalen(Object.fromEntries(Object.entries(je).map(([o, n]) => [o, { stufe: "fragil", anzahl: n, text: n === 1 ? "1 Aufgabe für dich" : `${n} Aufgaben für dich` }])), a ? a.bau : null); GEMALT = true;
-  const wo = `platz|${a ? a.key : ""}`; if (!a || wo === KAMERA) { KAMERA = wo; return; } KAMERA = wo;
+  const wo = `platz|${a ? a.key : ""}`; if (!a || wo === KAMERA) { KAMERA = wo; return; } kameraWechsel(K, wo);
   const orte = [a.ort, ...(a.bau ? ["bs.B"] : [])]; K.fokus(orte); K.bezuege(a.bau ? [{ von: a.ort, nach: "bs.B", art: "fehlt", text: "" }] : null);
   setTimeout(() => { if (KAMERA === wo) K.zeigen(orte, { kMax: 0.95, rand: 190 }); }, 180);
 }
 function karteMalen(aktiv) {
   const K = window.PL && window.PL.karte; if (!K) return;
   if (aktiv && !zustand().modus) { platzMalen(K); return; }
-  if (!aktiv) { if (GEMALT) { GEMALT = false; ZAHL = {}; KAMERA = ""; haeuserMalen(null); const st = stand(); if (st && !st.karte && st.zeile == null && !st.spielt && st.frage === "ueberblick") { K.zustand({}); K.fokus(null); K.bezuege(null); } K.neuZeichnen(); } return; }
+  if (!aktiv) { if (GEMALT) { GEMALT = false; ZAHL = {}; if (KAMS.frei && !(stand() || {}).karte) K.fliegen(KAMS.frei); KAMS = {}; KAMERA = ""; haeuserMalen(null); const st = stand(); if (st && !st.karte && st.zeile == null && !st.spielt && st.frage === "ueberblick") { K.zustand({}); K.fokus(null); K.bezuege(null); } K.neuZeichnen(); } return; }
   const z = zustand(), b = lageBild(S, z), jetzt = S.bezug.jetzt, woche = b.gelesen ? (jetzt ? imHorizont(b.alle, "t7", S.jetzt) : b.alle) : [];
   let sicht = z.modus === "lage" ? b.dienste : z.modus === "unternehmen" && b.gelesen && jetzt ? imHorizont(b.alle, "h24", S.jetzt) : woche, Z = {}, F = null, L = null, wahl = null;
   const last = (l, nurOffen) => Object.fromEntries(Object.entries(orteLast(l)).filter(([, v]) => v.offen || !nurOffen).map(([o, v]) => [o, [lastText(v), v.offen ? "rot" : "gold"]]));
@@ -155,6 +169,7 @@ function karteMalen(aktiv) {
     Z = Object.fromEntries(Object.entries(je).map(([o, l]) => { const s = l.find((x) => x.zustand === "offen") || l.find((x) => x.zustand === "pruefen") || l[0]; return [o, [`${s.knoten}: ${s.text}`, ORTTON[s.zustand]]]; }));
     L = Object.keys(je).map((o) => ({ von: "bs.B", nach: o, art: Z[o][1] === "rot" ? "fehlt" : Z[o][1] === "gold" ? "liefert" : "haelt", text: "" })); F = ["bs.B", ...Object.keys(je)];
   } else if (z.modus === "szenarien") { F = [...new Set(FRAGEN.flatMap((f) => f.orte))]; Z = { "org.sim": ["Hier wird durchgespielt", "probe"], "rk.stoerung": ["Mehrere Störungen", "probe"], "zw.tuerme": ["Ziel suchen", "probe"] }; sicht = [];
+  } else if (z.modus === "organisation" && z.netz && S.netz) { const d = b.alle.find((x) => x.id === z.auswahl); L = S.netz.linien; F = S.netz.orte; sicht = d ? [d] : []; wahl = d ? d.bau : null;
   } else if (z.modus === "organisation") { const o = {}; woche.forEach((d) => d.offen.forEach((x) => { (o[`prof.${x.profil}`] ||= new Set()).add(d.id); })); Z = Object.fromEntries(Object.entries(o).map(([k, v]) => [k, [lastText({ offen: v.size }), "rot"]])); F = [...S.profile.map((p) => `prof.${p}`), "netz", "ort.zeit", "zw.tuerme", "org.gedaechtnis"];
   } else { const d = b.gewaehlt; Z = last(d ? [d] : sicht.filter((x) => !x.vorbei || z.horizont === "rueck"), !d); wahl = d ? d.bau : null;
     if (d) { const orte = [...new Set(d.bedingungen.map((x) => KNOTEN[x.knoten].ort))]; L = orte.map((o) => ({ von: "bs.B", nach: o, art: d.offen.some((x) => x.ort === o) ? "fehlt" : "liefert", text: "" })); F = ["bs.B", ...orte]; sicht = [d]; } }
@@ -164,7 +179,7 @@ function karteMalen(aktiv) {
   if (z.modus !== "szenarien") Z = Object.fromEntries(Object.entries(Z).map(([o, v]) => [o, [o === "bs.B" ? (n.blockiert ? "blockiert" : n.fragil ? "fragil" : "bereit") : TONWORT[v[1]], v[1]]]));
   K.zustand(Z); K.fokus(F); K.bezuege(L); haeuserMalen(marken(sicht), wahl); GEMALT = true;
   // la caméra attend que le panneau ouvert ait sa place
-  const wo = `${z.modus}|${z.auswahl}|${z.bau}`; if (wo !== KAMERA) { KAMERA = wo; const orte = F || Object.keys(Z); setTimeout(() => { if (KAMERA === wo && orte.length) { seite().einsatz(); setTimeout(() => { if (KAMERA === wo) K.zeigen(orte, { kMax: 0.95, rand: 190 }); }, 60); } }, 120); }
+  const wo = `${z.modus}|${z.auswahl}|${z.bau}|${z.netz && S.netz ? "netz" : ""}`; if (wo !== KAMERA) { const alt = kameraWechsel(K, wo); if (alt) { K.fliegen(alt); return; } const orte = F || Object.keys(Z); setTimeout(() => { if (KAMERA === wo && orte.length) { seite().einsatz(); setTimeout(() => { if (KAMERA === wo) K.zeigen(orte, { kMax: 0.95, rand: 190 }); }, 60); } }, 120); }
 }
 
 function planen() { if (RAF) return; RAF = requestAnimationFrame(() => { RAF = 0; if (!STADT || !STADT.isConnected) return; lesen(); const an = einsetzen(); flushSync(zeichnen); if (an && !GEPLANT) { GEPLANT = true; HAUS.parentElement.scrollTop = zustand().oben; } bauWache(); karteMalen(an); }); }

@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 575, via une aide : 1175, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 576, via une aide : 1201, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -67,6 +67,7 @@ src/__tests__/ba09/ba09-umbenennen-warueck-verwaltung-pglite.test.js
 src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js
 src/__tests__/bugs947/l15/sim5-o6-nachfassen-im-serverseitigen-semis.test.js
 src/__tests__/bugs947/l15/t2-app-state-lesen-sensible-schluessel.test.js
+src/__tests__/c2-einstellen-1223/glocke-ziele-pglite.test.js
 src/__tests__/c2-migrations-aller-retour-1219/c2-migrations-aller-retour-1219-pglite.test.js
 src/__tests__/c2-pglite-berlin-1219/bascules-berlin-pglite.test.js
 src/__tests__/c27-material-rattacher-pglite.test.js
@@ -569,6 +570,7 @@ src/modules/notifications/__tests__/ma-nicht-stoeren-pglite.test.js
 src/modules/notifications/__tests__/w2-glocke-rueckzug-auch-in-der-tabelle.test.js
 src/modules/planspielFassung/direkt/__tests__/fakten-1223-pglite.test.js
 src/modules/projekte/__tests__/m3-lv-db-laden.test.js
+src/modules/signale1216/__tests__/signal-ablauf-1223.test.js
 src/modules/tagesbericht/__tests__/glocke-erneut-pglite.test.js
 src/modules/unterkunft/__tests__/aud-g4a-tote-tabellen-pglite.test.js
 src/modules/unterkunft/__tests__/uk-plan-kreis-1208-pglite.test.js
@@ -682,15 +684,29 @@ src/__tests__/c14-securite-1217/2-krank-datum-pglite.test.js
 src/__tests__/c14-securite-1217/3-hand-beweis-pglite.test.js
 src/__tests__/c19-sperre-1217/sperre-folgt-pglite.test.js
 src/__tests__/c2-besoins-i166c-1219/prognose-ist-felder-pglite.test.js
+src/__tests__/c2-blockaden-1223/blockaden-pglite.test.js
+src/__tests__/c2-blockaden-1223/tempo-pglite.test.js
+src/__tests__/c2-blockaden-1223/zuordnung-pglite.test.js
+src/__tests__/c2-conf2-version-1223/conf2-version-schnell-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-ablegen-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-alle-profile-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-je-konto-pglite.test.js
+src/__tests__/c2-dok-kaesten-1223/dok-kaesten-index-pglite.test.js
 src/__tests__/c2-dokumente-1223/ln-signatur-konto-schnell-pglite.test.js
+src/__tests__/c2-einstellen-1223/buero-abwesenheit-pglite.test.js
+src/__tests__/c2-einstellen-1223/einstellung-wirkt-server.test.js
+src/__tests__/c2-einstellen-1223/einstellung-wirkt-zwilling.test.js
+src/__tests__/c2-einstellen-1223/ln-mail-ersatz-pglite.test.js
+src/__tests__/c2-einstellen-1223/sakra-recht-pglite.test.js
+src/__tests__/c2-einstellen-1223/standardwerte-pglite.test.js
+src/__tests__/c2-einstellen-1223/stufe-loesen-pglite.test.js
+src/__tests__/c2-einstellen-1223/ziele-standard-pglite.test.js
 src/__tests__/c2-ersatz-schicht-1222/ersatz-schicht-1222-pglite.test.js
 src/__tests__/c2-garde-ausfuehrung-ma-1219/garde-ausfuehrung-ma-pglite.test.js
 src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js
 src/__tests__/c2-konzept-rechte-1222/baustelle-rechte-pglite.test.js
 src/__tests__/c2-konzept-rechte-1222/lesejournal-pglite.test.js
+src/__tests__/c2-kvl-form-1223/kvl-form-einmal-pglite.test.js
 src/__tests__/c2-netz-verlauf-1223/schritt-aufgaben-einmal-pglite.test.js
 src/__tests__/c2-netz-verlauf-1223/traeger-einmal-pglite.test.js
 src/__tests__/c2-nicht-gelesen-p6b-1221/vier-daten-basis-pglite.test.js
@@ -702,13 +718,20 @@ src/__tests__/c2-patchs-sql/f40-s2-r10-pglite.test.js
 src/__tests__/c2-patchs-sql/f40-s3-l2-pglite.test.js
 src/__tests__/c2-patchs-sql/f44-ereignis-frist-pglite.test.js
 src/__tests__/c2-patchs-sql/r33-ereignis-frist-tor-pglite.test.js
+src/__tests__/c2-plafonds-1223/alarm-vertretung-pglite.test.js
+src/__tests__/c2-plafonds-1223/fenster-server-pglite.test.js
+src/__tests__/c2-plafonds-1223/plafonds-pglite.test.js
 src/__tests__/c2-relecture-m/relecture-migrations-m-pglite.test.js
 src/__tests__/c2-relecture-pose-l/relecture-pose-l-pglite.test.js
 src/__tests__/c2-relecture-pose-m/relecture-pose-m-pglite.test.js
 src/__tests__/c2-serveur-eins-1223/ensemble-pglite.test.js
 src/__tests__/c2-sicht-ma/sicht-ma-pglite.test.js
+src/__tests__/c2-sperre-1223/ablauf-glocken-pglite.test.js
+src/__tests__/c2-sperre-1223/haupt-serveur-pglite.test.js
 src/__tests__/c2-sql-eing-1221/1-eingestellt-real-pglite.test.js
 src/__tests__/c2-sql-eing-1221/2-draehte-ja-pglite.test.js
+src/__tests__/c2-stufe4-1223/abgleich-pglite.test.js
+src/__tests__/c2-stufe4-1223/lauf-pglite.test.js
 src/__tests__/c2-vitesse-1221/autopilot-heute-1221-pglite.test.js
 src/__tests__/c2-vitesse-1221/netz-wort-memo-1221-pglite.test.js
 src/__tests__/c2-vitesse-1221/zwilling-satz-1221-pglite.test.js
@@ -1317,6 +1340,7 @@ src/__tests__/team-t2k/anforderungen-fuite-pglite.test.js
 src/__tests__/team-t2k/anforderungen-pglite.test.js
 src/__tests__/team-t2k/zurueckziehen-genau-pglite.test.js
 src/__tests__/u-roles-1111/r6-koordination-ein-rollenname-je-entscheid.test.js
+src/__tests__/uebung-1223/absage-einmal-server-pglite.test.js
 src/__tests__/ultra-uploads-1214/uploads-zwilling-pglite.test.js
 src/__tests__/umbenennen-plan-1118/umbenennen-rpc-plan-server-pglite.test.js
 src/__tests__/umzug-d5/d5-regeln-pglite.test.js
@@ -1539,6 +1563,7 @@ src/modules/planspiel1215/gesten/__tests__/gesten-autopilot-netz-a3-1217-pglite.
 src/modules/planspiel1215/gesten/__tests__/gesten-soll-a2-1217-pglite.test.js
 src/modules/planspiel1215/host/plan1222/regler/__tests__/frist-wirkung-1222-pglite.test.js
 src/modules/planspiel1215/host/plan1222/regler/__tests__/serveur-1222-pglite.test.js
+src/modules/planspiel1215/host/plan1222/ville-autopilot/__tests__/aussetzen-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/erinnerungen-zurueck-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/ged-zahlen-pglite.test.js
 src/modules/planspielFassung/direkt/__tests__/kom-pglite.test.js
@@ -1553,6 +1578,7 @@ src/modules/projekte/__tests__/offenbach-tracker-1204-pglite.test.js
 src/modules/projekte/__tests__/projektdoku-1214-pglite.test.js
 src/modules/projekte/__tests__/r34-checkliste-abzeichnen-vor-ort-pglite.test.js
 src/modules/projekte/__tests__/r35-akte-anlegen-server-pglite.test.js
+src/modules/projekte/lnVersand/__tests__/c2-ln-ersatz-1223-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/ln-mail-einzeln-1223-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/ln-offenbach-signal-1208-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/ln-versand-vorschau-voll-1212-pglite.test.js
@@ -1568,6 +1594,9 @@ src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-regeln-aus-pglite.t
 src/modules/projekte/lnVersand/__tests__/p5-mail-ln-1223-pglite.test.js
 src/modules/projektierung/__tests__/app-1223-vier-augen-pglite.test.js
 src/modules/projektierung/__tests__/droit-serveur-pglite.test.js
+src/modules/signale1216/__tests__/signal-erledigt-server-1223-pglite.test.js
+src/modules/signale1216/__tests__/signal-faelle-zu-2-1223-pglite.test.js
+src/modules/signale1216/__tests__/signal-name-server-1223-pglite.test.js
 src/modules/signale1216/__tests__/signale-v2-1216-pglite.test.js
 src/modules/signale1216/__tests__/signale-v2-verteilung-1217-pglite.test.js
 src/modules/signale1216/__tests__/tagesbericht-erinnerung-buero-1217-pglite.test.js
@@ -1639,6 +1668,7 @@ src/modules/tagesbericht/__tests__/netz-vorgang-frist-1208-pglite.test.js
 src/modules/tagesbericht/__tests__/netz-vorschlaege-rechte-pglite.test.js
 src/modules/tagesbericht/__tests__/ohne-gf-beenden-pglite.test.js
 src/modules/tagesbericht/__tests__/ohne-gf-pglite.test.js
+src/modules/tagesbericht/__tests__/planspiel-kurz-1223-pglite.test.js
 src/modules/tagesbericht/__tests__/purge-ablauf-aufgaben-pglite.test.js
 src/modules/tagesbericht/__tests__/purge-ablauf-pglite.test.js
 src/modules/tagesbericht/__tests__/purge-ablauf-verlauf-pglite.test.js

@@ -111,7 +111,7 @@ describe("hand — ce qui ne part pas, et pourquoi", () => {
 });
 
 describe("hand — le résultat dit la vérité", () => {
-  it("un refus au milieu : « nur teilweise », la suite n'est pas commencée, et le Verlauf le note sans nom", async () => {
+  it("un refus au milieu : „nur teilweise“, la suite n'est pas commencée, et le Verlauf le note sans nom", async () => {
     const w = falscheWelt({ kaputt: { zuordnen: "Kein gültiger Führerschein" } }), p = await plan(w, [A.aufgabe, A.fahrzeug, A.ln], { simuliertAm: "2026-12-22T07:00:00Z" }), gesehen = [];
     const e = await ja(w, p, { onSchritt: (s) => gesehen.push(s.stand) });
     expect(e.schritte.map((s) => s.stand)).toEqual(["erledigt", "fehler", "ausgelassen"]); expect(e.stand).toBe("teilweise"); expect(e.satz).toBe("Nur teilweise übernommen: 1 von 3 erledigt, 2 offen."); expect(e.schritte[1].grund).toBe("Kein gültiger Führerschein");
@@ -119,17 +119,17 @@ describe("hand — le résultat dit la vérité", () => {
     const v = w.ruf.find((r) => r[0] === "verlauf")[1]; expect(v).toMatchObject({ aktion: "szenario_uebernommen", nachher: "teilweise" }); expect(JSON.stringify(v.details)).not.toMatch(/Beispiel|Muster/);
   });
   it("un refus de la chaîne garde sa phrase", async () => { const w = falscheWelt({ refus: "Die Abwesenheit ist nicht belegt." }); expect((await ja(w, await plan(w, [A.ersatz]))).schritte[0]).toMatchObject({ stand: "fehler", grund: "Die Abwesenheit ist nicht belegt." }); });
-  it("envoi annulé dans la boîte de l'app : pas « erledigt »", async () => { const w = falscheWelt({ sendenNein: true }); expect((await ja(w, await plan(w, [A.senden]))).schritte[0]).toMatchObject({ stand: "fehler", grund: "Abgebrochen" }); });
-  it("envoi où l'app a écarté quelqu'un : « zum Teil », et la personne est nommée", async () => {
+  it("envoi annulé dans la boîte de l'app : pas „erledigt“", async () => { const w = falscheWelt({ sendenNein: true }); expect((await ja(w, await plan(w, [A.senden]))).schritte[0]).toMatchObject({ stand: "fehler", grund: "Abgebrochen" }); });
+  it("envoi où l'app a écarté quelqu'un : „zum Teil“, et la personne est nommée", async () => {
     const w = falscheWelt({ gesperrt: ["Berta Muster"] }), e = await ja(w, await plan(w, [A.senden]));
     expect(e.schritte[0]).toMatchObject({ stand: "zum_teil", grund: "Gesendet an 1 von 2. Nicht gesendet an: Berta Muster." }); expect(e.satz).toBe("Nur teilweise übernommen: 0 von 1 erledigt, 1 nur zum Teil.");
   });
-  it("hors ligne : « wartet », jamais « erledigt », et pas de Rückgängig", async () => { const w = falscheWelt({ wartet: true }), e = await ja(w, await plan(w, [A.fahrzeug])); expect(e.schritte[0].stand).toBe("wartet"); expect(e.stand).toBe("teilweise"); expect(kannZurueck(e.schritte[0])).toBe(false); });
+  it("hors ligne : „wartet“, jamais „erledigt“, et pas de Rückgängig", async () => { const w = falscheWelt({ wartet: true }), e = await ja(w, await plan(w, [A.fahrzeug])); expect(e.schritte[0].stand).toBe("wartet"); expect(e.stand).toBe("teilweise"); expect(kannZurueck(e.schritte[0])).toBe(false); });
   it("un pas laissé de côté ou réservé à un écran rend le résultat partiel", async () => {
     const w = falscheWelt(), p = await plan(w, [{ ...A.aufgabe, id: "x" }, A.fahrzeug, { art: "rechnung.lexoffice", werte: {} }]);
     const e = await ja(w, p, { ohne: ["x"] }); expect(e.schritte.map((s) => s.stand)).toEqual(["ausgelassen", "erledigt", "nur_bildschirm"]); expect(e.stand).toBe("teilweise");
   });
-  it("nos propres pas ne rendent pas la suite « geändert » : Ersatz puis Plan senden, deux séjours dans la même maison", async () => {
+  it("nos propres pas ne rendent pas la suite „geändert“ : Ersatz puis Plan senden, deux séjours dans la même maison", async () => {
     const w = falscheWelt(), e = await ja(w, await plan(w, [A.ersatz, A.senden, A.belegen, { ...A.belegen, werte: { ...A.belegen.werte, maId: "m3", name: "Carl Probe" } }])); expect(e.stand, JSON.stringify(e.schritte.map((s) => s.grund))).toBe("ganz");
   });
   it("Rückgängig : le dernier d'abord ; un refus s'arrête et se dit", async () => {

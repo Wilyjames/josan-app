@@ -61,8 +61,9 @@ export function seitText(iso) {
  *  → { art: "pausiert" | "pausierbar" | "testbetrieb" | "fragt_schon", satz, seit } */
 export function pauseSicht(r) {
   if (!r || typeof r !== "object" || Array.isArray(r) || typeof r.fehler === "string" || typeof r.aktiv !== "boolean") return null;
-  if (r.aktiv) return Object.freeze({ art: "pausiert", satz: PAUSE_FRAGT_TEXT.pausiert, seit: seitText(r.seit) });
-  if (r.pausierbar === true) return Object.freeze({ art: "pausierbar", satz: "", seit: "" });
+  const zu = r.darf === false ? { zu: String(r.entscheidet || "Das entscheidet: Administrator.") } : {};   // planspiel:rechte_1223 : lesen ja, einstellen nur der Administrator
+  if (r.aktiv) return Object.freeze({ art: "pausiert", satz: PAUSE_FRAGT_TEXT.pausiert, seit: seitText(r.seit), ...zu });
+  if (r.pausierbar === true) return Object.freeze({ art: "pausierbar", satz: "", seit: "", ...zu });
   if (r.grund === "testbetrieb" || r.testmodus === true) return Object.freeze({ art: "testbetrieb", satz: PAUSE_FRAGT_TEXT.testbetrieb, seit: "" });
   return Object.freeze({ art: "fragt_schon", satz: PAUSE_FRAGT_TEXT.fragt_schon, seit: "" });
 }

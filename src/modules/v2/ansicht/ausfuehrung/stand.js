@@ -61,7 +61,7 @@ export function ausfuehrungsZustand(d) {
   if (d.effekt === "signal") return r("ohne_wirkung", "Stufe 1: nur ein Hinweis, kein Auftrag");
   const a = d.auftrag;
   if (!a || !AUS_AUFTRAG[a.status]) return r("nicht_gelesen", "Auftrag nicht gelesen");
-  return r(AUS_AUFTRAG[a.status], GRUND_TEXT[a.status] || "", a.status);
+  return r(AUS_AUFTRAG[a.status], (AUS_AUFTRAG[a.status] === "wartet" && a.darf_entscheiden === false && a.entscheidet) || GRUND_TEXT[a.status] || "", a.status);   // zwilling:ja_nur_zustaendige_1223 : statt « dein Ja » der Satz, wer entscheidet
 }
 
 /**
@@ -72,6 +72,7 @@ export function ausfuehrungsZustand(d) {
 export function erlaubteAktionen(d, geste = null) {
   const z = ausfuehrungsZustand(d);
   const s = z.auftragStatus;
+  if (d && d.auftrag && d.auftrag.darf_entscheiden === false && AUS_AUFTRAG[s] === "wartet") return [];
   if (s === "wartet_ja") return ["ja", "nein"];
   if (s === "einspruch_frist") return ["einspruch"];
   if (s === "vorschlag") return ["verwerfen"];

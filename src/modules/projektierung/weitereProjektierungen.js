@@ -66,6 +66,7 @@
 import { annaeherungsstrecke, kmZahl } from "./regeln.js";
 import { PARAMETER, regelwerk } from "./regelwerk.js";
 import { festeAbsperrung } from "./festeAbsperrung.js";
+import { hausregelnWirkenAn } from "./schalter.js";
 
 // ── Les libellés de source (affichés à côté d'un réglage) ──────────────
 const Q_ANHANG1 = "DGUV Regel 101-024 (Fassung Januar 2008), Anhang 1 und 2.7";
@@ -401,7 +402,7 @@ export function absperrposten(gleis, optionen = {}) {
   const hinweise = [];
   if (je > 1) hinweise.push("absperrposten_zuordnung_begruenden");
   const v = fahrtenV(gleis);
-  if (v != null && v > PARAMETER.vMaxAbsperrpostenKmh.wert) hinweise.push("absperrposten_ueber_160");
+  if (v != null && v > (hausregelnWirkenAn() ? (optionen.werte || regelwerk(optionen.haus, optionen).werte).vMaxAbsperrpostenKmh ?? PARAMETER.vMaxAbsperrpostenKmh.wert : PARAMETER.vMaxAbsperrpostenKmh.wert)) hinweise.push("absperrposten_ueber_160");
   if (optionen.aglGesperrt === false) hinweise.push("absperrposten_agl_nicht_gesperrt");
   const seitlich = istZahl(optionen.seitlicherGleisbereichM) ? optionen.seitlicherGleisbereichM : istZahl(gleis.seitlicherGleisbereichM) ? gleis.seitlicherGleisbereichM : null;
   if (seitlich != null && seitlich < w.absperrpostenGleisbereichM - EPS) hinweise.push("absperrposten_gleisbereich_unter_2_50");
@@ -668,8 +669,9 @@ export function selbstsicherung(eingabe = {}, optionen = {}) {
   const n = versicherteZahl(eingabe.versicherte);
   if (n == null || n < 1) return { fehler: "versicherte_fehlen" };
   if (!istZahl(eingabe.raeumzeitS) || eingabe.raeumzeitS < 0) return { fehler: "raeumzeit_fehlt" };
-  const zuschlag = (optionen.werte || regelwerk(optionen.haus, optionen).werte).sicherheitszuschlagS;
-  const fristS = Math.max(w.kleingruppeFristMinS, eingabe.raeumzeitS + zuschlag);
+  const regeln = optionen.werte || regelwerk(optionen.haus, optionen).werte;
+  const zuschlag = regeln.sicherheitszuschlagS;
+  const fristS = Math.max(w.kleingruppeFristMinS, hausregelnWirkenAn() ? regeln.fristMinBisDreiVersicherteS || 0 : 0, eingabe.raeumzeitS + zuschlag);
   const as = annaeherungsstrecke(eingabe.vKmh, fristS);
   if (as.fehler) return { fehler: as.fehler };
   const hinweise = [];

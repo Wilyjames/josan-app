@@ -17,6 +17,7 @@
 //   · LE POIDS du profil dans la boucle générale (profilSollAusGesamt de kette.js).
 //  Pur. Aucune donnée de paie, aucune donnée de santé.
 // ============================================================
+import { profilzielErlaubt } from "../eineSeite/sollZieleRein.js";
 import { PROFIL_REGELKREISE, STUNDEN_JE_FALL, zielMitZeitbefund } from "../etape4/profilRegelkreis.js";   /* MANQUE n°282 (14.12) : + zielMitZeitbefund, concept:zeitbefund_ln_1214 (AUS : les règles d'hier) */
 import { faktTrifft } from "../stundenKette.js"; import { wahrheitAn } from "../kettePremium/wahrheit.js";   // ligne 44 (HF1)
 import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 49
@@ -244,7 +245,7 @@ export function zieleDefinition(profil) {
 /**
  * @param profil   code du profil
  * @param kompass  sa file (kompassFuerProfil) : { gelesen, aufgaben, stumm }
- * @param ctx      { heute, jetzt, fristen, quellen: { ziele, befunde, vorschuss, lv_erschoepft }, einsaetze, gewicht, katalogGibt, gesamt }
+ * @param ctx      { profilSoll (Map « profil:ziel » → { wert }, facultatif), heute, jetzt, fristen, quellen: { ziele, befunde, vorschuss, lv_erschoepft }, einsaetze, gewicht, katalogGibt, gesamt }
  *   gesamt (Q4) : regelkreisLesen(profil, règles, monde) → une règle donnée à un autre profil se mesure sur la file entière.
  *   katalogGibt(regel) → false : la règle n'est plus donnée au profil par le catalogue → l'objectif est « nicht gemessen ».
  * @returns null | { profil, rolle, gelesen, ziele:[{id,text,stand,faelle,spaet,imTakt,unbekannt,stunden,stundenArt,schwelle,grund}],
@@ -307,7 +308,7 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
       else { faelle.push(...m.faelle); messbar = true; basis.gesten = offeneGesten(m.faelle); }
     }
     if (!messbar) return { ...basis, stand: "nicht_gemessen" };
-    let spaet = 0, imTakt = 0, unbekannt = 0, stunden = null, art = null;
+    let spaet = 0, imTakt = 0, unbekannt = 0, stunden = null, art = null; const einmal = {};   // C2-BAUSTELLE-GANZ 23.12. : une Schicht une seule fois, comme les tuiles (hotfix:stunden_einmal_1215)
     const RANG = { gemessen: 0, plan: 1, geschaetzt: 2 };
     // Ligne 198 : sous la clé, un profil de condition juge chaque cas relié au plan sur la Frist DESCENDUE du plan.
     const ausPlan = !!(M && PROFIL_REGELKREISE[profil] && PROFIL_REGELKREISE[profil].bedingung && zl.regeln.length);
@@ -321,18 +322,20 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
       if (!s.spaet) { imTakt += n; continue; }
       spaet += n; if (s.unbekannt) unbekannt += n;
       const hh = stundenVoll(f, einsaetze);
-      if (hh) { stunden = R1((stunden || 0) + hh.h); art = art == null || RANG[hh.art] > RANG[art] ? hh.art : art; if (f.id) gezaehlt.set(f.id, { f, hh }); }
+      if (hh) { stunden = stundenEinmalAn() ? ausnahmeDazu(einmal, f, einsaetze, hh) : R1((stunden || 0) + hh.h); art = art == null || RANG[hh.art] > RANG[art] ? hh.art : art; if (f.id) gezaehlt.set(f.id, { f, hh }); }
     }
     if (ausPlan && planN) {
       const fz = `Frist aus dem Plan: 1 Werktag vor der ersten betroffenen Schicht (${planN} ${planN === 1 ? "Fall" : "Fälle"})${festN ? ` · feste Frist des Konzepts (${festN} ${festN === 1 ? "Fall" : "Fälle"} ohne Schicht)` : ""}`;
       basis.grund = basis.grund ? `${fz} · ${basis.grund}` : fz;
       basis.sollQuelle = "plan";
     }
-    return { ...basis, stand: spaet ? "abweichung" : "erreicht", faelle: spaet + imTakt, spaet, imTakt, unbekannt, stunden, stundenArt: art };
+    const erlaubt = profilzielErlaubt(ctx.profilSoll, profil, zl.id);   // fix:profilziel_wirkt_1223 : le Soll du profil ; AUS ou rien de réglé : 0, d'hier
+    if (erlaubt) basis.erlaubt = erlaubt;
+    return { ...basis, stand: spaet > erlaubt ? "abweichung" : "erreicht", faelle: spaet + imTakt, spaet, imTakt, unbekannt, stunden, stundenArt: art };
   });
   if (q1KonzeptAn()) for (const z of ziele) { const zl = d.ziele.find((x) => x.id === z.id); z.hebel = zielHebel(profil, z.id, { profilHebel: HEBEL[profil], regeln: zl ? zl.regeln : [] }); z.ohneHebel = !z.hebel.length; }   // Q1 #22 : les leviers de CET objectif ; AUS : rien — N2 13.12 : un objectif de la MESURE (extraZiele, regeln: []) n'est pas dans d.ziele (q1 + messung allumées : TypeError, écran d'erreur)
-  let stunden = null, stundenArt = null;
-  for (const { hh } of gezaehlt.values()) { stunden = R1((stunden || 0) + hh.h); if (stundenArt !== "geschaetzt") stundenArt = hh.art === "geschaetzt" ? "geschaetzt" : (stundenArt || hh.art); }
+  let stunden = null, stundenArt = null; const einmalAlle = {};
+  for (const { f, hh } of gezaehlt.values()) { stunden = stundenEinmalAn() ? ausnahmeDazu(einmalAlle, f, einsaetze, hh) : R1((stunden || 0) + hh.h); if (stundenArt !== "geschaetzt") stundenArt = hh.art === "geschaetzt" ? "geschaetzt" : (stundenArt || hh.art); }
   const faelle = aufgaben.reduce((s, a) => s + anzahl(a), 0);
   // MESURE (Z1 13:45, suite de la ligne 198 ; clé zwilling:messung_alles_1213) : « Jetzt zuerst » range d'abord les cas en
   // retard ou dont la Frist tombe — Frist du plan (0), puis Frist fixe (1) —, puis ceux encore dans les temps (2) ; ensuite
@@ -368,7 +371,7 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
     ...(M ? { messung: true } : {}),
     ...(ordnungAn ? { ordnungRegel: ordnungRegelText({ messung: !!M, engpass: !!(ctx.engpass && q1KonzeptAn()) }) } : {}) };   // lot 9 n°105 ; AUS : rien
 }
-import { hebelMitGeste, zielHebel, zielSollGrund } from "../q1Konzept/aktoren.js";   // Q1 #17 (zwilling:q1_konzept_1213) : le levier vers un geste ; AUS : rien
+import { stundenEinmalAn, ausnahmeDazu } from "./stundenEinmal.js"; import { hebelMitGeste, zielHebel, zielSollGrund } from "../q1Konzept/aktoren.js";   // Q1 #17 (zwilling:q1_konzept_1213) : le levier vers un geste ; AUS : rien
 /** Q1 #22 (zwilling:q1_konzept_1213) : le refus de poser un Soll (Frist « objektiv ») sur un objectif sans levier. AUS ou autre sorte : null. */
 export function zielOhneHebelGrund(art, element) {
   if (!q1KonzeptAn() || art !== "objektiv") return null;

@@ -383,3 +383,16 @@ export function uebPostenFuer(original, aktuell, von, posten) {
     return p;
   });
 }
+
+/** 23.12.2026 — « Übertragen 9 » restait affiché après le transfert : les marques « zuletzt geändert » ne se vidaient
+ *  jamais. Rend les marques que `posten` vient de régler (le matériel est marqué par son NOM, voir uebZuletzt). */
+export function erledigteMarken(marken, posten, block) {
+  const da = marken instanceof Set ? marken : new Set(marken || []);
+  const aus = new Set();
+  for (const p of posten || []) {
+    if (da.has(p)) aus.add(p);
+    if (p.startsWith("materialweg:")) aus.add("matweg:" + p.slice("materialweg:".length));
+    else if (p.startsWith("material:")) { const m = ((block && block.mat) || [])[+p.split(":")[1]]; if (m) aus.add("matname:" + clean(m.name).toLowerCase()); }
+  }
+  return [...aus].filter((x) => da.has(x));
+}

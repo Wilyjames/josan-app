@@ -21,6 +21,7 @@ import { tt } from "../../../i18n.js";
 import { PARAMETER } from "../regelwerk.js";
 import { PARAMETER_WORT, WAHL_WORT } from "../hinweisTextDossier.js";
 import { JaNein, TextFeld, ZahlFeld } from "./felder.jsx";
+import { hausregelnWirkenAn } from "../schalter.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 export const ART = Object.freeze({ ZAHL: "zahl", WAHL: "wahl", SCHALTER: "schalter" });
@@ -58,6 +59,12 @@ export function wertPruefen(def, wert) {
   if (def.max != null && wert > def.max) return { fehler: "ueber_max", satz: REGEL_REFUS.UEBER, grenze: mitEinheit(def.max, def.einheit) };
   return { ok: true };
 }
+
+/** C2-EINSTELLEN (23.12.2026, clé fix:hausregeln_wirken_1223) : une règle que le calcul ne lit pas n'a pas de champ, une phrase le dit. */
+export const REGEL_OHNE_WIRKUNG = Object.freeze({
+  warngeberJeRichtungMin: "Hier gibt es nichts einzustellen. Die Zahl der Warngeber folgt aus der Zählweise, dem Abstand und der Länge der Arbeitsstelle.",
+});
+export const regelOhneWirkung = (k) => (hausregelnWirkenAn() && Object.hasOwn(REGEL_OHNE_WIRKUNG, k) ? REGEL_OHNE_WIRKUNG[k] : null);
 
 /** Une ligne par paramètre : standard, maison, bornes, source, et s'il s'écarte du standard. */
 export function regelZeilen(haus, standard = PARAMETER) {
@@ -149,11 +156,11 @@ export default function RegelwerkEditor({ haus, standard = PARAMETER, onSpeicher
               <td>{tt(z.wort)}{z.einheit && <span className="fns">{" ["}{z.einheit}{"]"}</span>}
                 {z.abweichend && <div><span className="kf-chip orange" data-anker={`projektierung-regelwerk-marke-${z.k}`}>{tt("weicht vom Standard ab")}</span></div>}</td>
               <td className="r tnum">{z.art === ART.WAHL && z.standard != null ? tt(regelWertText(z.def, z.standard)) : regelWertText(z.def, z.standard)}</td>
-              <td>
+              <td>{regelOhneWirkung(z.k) ? <span className="fns" data-anker={`projektierung-regelwerk-fest-${z.k}`}>{tt(regelOhneWirkung(z.k))}</span> : <>
                 {z.art === ART.ZAHL && <ZahlFeld anker={`projektierung-regelwerk-${z.k}`} wert={z.haus ?? undefined} platzhalter={z.standard == null ? "—" : zahl(z.standard)} gesperrt={gesperrt} onWert={(v) => setzen(z.k, v)} />}
                 {z.art === ART.SCHALTER && <JaNein anker={`projektierung-regelwerk-${z.k}`} wert={z.haus ?? undefined} gesperrt={gesperrt} worte={[tt("ja"), tt("nein")]} onWert={(v) => setzen(z.k, v)} />}
                 {z.art === ART.WAHL && <JosanWahl className="inp" data-anker={`projektierung-regelwerk-${z.k}`} disabled={gesperrt} value={z.haus ?? ""} onChange={(e) => setzen(z.k, e.target.value || undefined)}>
-                  <option value="">{tt("Standard")}</option>{z.def.werte.map((w) => <option key={String(w)} value={w}>{tt(WAHL_WORT[w] || String(w))}</option>)}</JosanWahl>}
+                  <option value="">{tt("Standard")}</option>{z.def.werte.map((w) => <option key={String(w)} value={w}>{tt(WAHL_WORT[w] || String(w))}</option>)}</JosanWahl>}</>}
               </td>
               <td className="tnum">{z.grenzen}</td><td className="fns">{z.quelle}</td>
               <td className="no-print">{z.abweichend && !gesperrt && <button className="linkbtn" data-anker={`projektierung-regelwerk-standard-${z.k}`} onClick={() => setzen(z.k, undefined)}>{tt("Auf Standard zurücksetzen")}</button>}</td>

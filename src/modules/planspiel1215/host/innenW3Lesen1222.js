@@ -11,9 +11,12 @@
 //  pas posée → « nicht gelesen » (jamais 0). Une source dont le profil n'a pas l'écran n'est pas lue.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { feldZu, sichtWort } from "./serverSicht1223.js";
 import { darfInnen, baustellenIndex, isoTag } from "../lesen/innen/_innen.js";
 import { kwGrenzen, kwVon } from "../lesen/innen/kw.js";
 import * as A from "./innenW3Auszug1222.js";
+import { EIN_NAME_SCHALTER } from "../../signale1216/einName1223.js"; import { berlinTag } from "../../../lib/dates.js";
+import { SIGNAL_FRISTEN_SCHALTER } from "../../signale1216/signalStandard.js";
 
 export const INNEN_MODELL_1222_SCHALTER = "planspiel:innen_modell_1222";   // littérale : scripts/messung-schalter-manifest.mjs la lit
 export function innenModell1222An(an = schalterAn) { try { return an(INNEN_MODELL_1222_SCHALTER) === true; } catch { return false; } }
@@ -21,14 +24,14 @@ export function innenModell1222An(an = schalterAn) { try { return an(INNEN_MODEL
 /** Ce que lit chaque lieu ; un profil lit la réunion de ses domaines. */
 const DOM = {
   antraege: ["antraege", "abwesenheiten", "belege"], finanzen: ["rechnreg", "ergebnisse", "wirtschaft", "kostenOffen", "belege"], kommunikation: ["post", "postfach", "vonMitarbeitern", "antraege", "abwesenheiten", "unbestaetigt", "rueckzug", "belege", "meldungen"], verwaltung: ["verwaltung", "personen", "belege"],
-  qm: ["abweichungen", "einweisungen", "schulungen", "unfaelle", "auditmappen", "belege"], signale: ["meldungen"],
+  qm: ["abweichungen", "einweisungen", "schulungen", "unfaelle", "auditmappen", "belege", "noten"], signale: ["meldungen"],
   statistiker: ["kostenOffen", "ergebnisse", "befunde"], projektmanager: ["projekte", "nachtraege"], administrator: ["konten", "meldungen"],
 };
-export const W3_QUELLEN = Object.freeze({ ...DOM, master: DOM.administrator, chefin: [...DOM.antraege, ...DOM.finanzen, ...DOM.qm, ...DOM.signale, "nachtraege"].filter((n) => n !== "belege") });   // le Chefbüro décide ; les pièces sont dans leurs bâtiments
+export const W3_QUELLEN = Object.freeze({ ...DOM, master: DOM.administrator, chefin: [...DOM.antraege, ...DOM.finanzen, ...DOM.qm, ...DOM.signale, "nachtraege"].filter((n) => n !== "belege" && n !== "noten") });   // le Chefbüro décide ; les pièces sont dans leurs bâtiments
 /** L'écran qui ouvre chaque source (un seul suffit) ; null = la lecture juge elle-même. */
 //  Rechnungen : seulement les écrans qui montrent vraiment des factures ; Bilanz, Monat et Quartal n'en montrent aucune.
 export const W3_ANSICHTEN = Object.freeze({ antraege: ["antr"], abwesenheiten: ["abwesenheiten"], rechnreg: ["finanzen", "rentab"], ergebnisse: ["rentab", "defizit"], wirtschaft: ["projekte"], belege: ["datencenter"], kostenOffen: ["statzuord"], befunde: ["rentab"], post: null, postfach: ["showroom"], vonMitarbeitern: ["showroom"], unbestaetigt: ["unbest"], rueckzug: null,
-  verwaltung: ["dokumente"], personen: ["stamm", "dokumente"], abweichungen: ["abweichungen", "qmcockpit"], einweisungen: ["plan"], schulungen: ["schulungen"], unfaelle: null, auditmappen: ["auditmappe"], konten: ["stamm"], projekte: ["projekte"], nachtraege: ["projekte"], meldungen: null });
+  verwaltung: ["dokumente"], personen: ["stamm", "dokumente"], abweichungen: ["abweichungen", "qmcockpit"], einweisungen: ["plan"], schulungen: ["schulungen"], unfaelle: null, auditmappen: ["auditmappe"], noten: ["notation"], konten: ["stamm"], projekte: ["projekte"], nachtraege: ["projekte"], meldungen: null });
 /** Les droits d'écrire que les gestes demandent. */
 export const W3_BEREICHE = Object.freeze(["antraege", "abwesenheit", "nichtkonformitaet", "nichtkonformitaet_massnahme", "nichtkonformitaet_abschluss", "audit_mappe", "kosten", "ln", "nachtrag", "nachtrag_entscheiden", "projekte", "verwaltung", "plan", "nachrichten", "dateien"]);
 
@@ -78,6 +81,13 @@ export const W3_LESER = Object.freeze({
   // les relances retirées après une réponse : totaux par jour, sept jours ; le serveur juge le droit (la direction). Aucune identité
   async rueckzug(jetzt) { const { rueckzugLesen, rueckzugZeitraum } = await import("./KanalOrt1221.jsx"), r = await rueckzugLesen(rueckzugZeitraum(jetzt)); return r && r.gelesen === true ? r.zeilen : null; },
   belege: async (nur) => { const { belegeLesen } = await import("./innenW3Belege1222.js"); return belegeLesen(nur); },
+  // ce que le serveur a retiré depuis hier parce que l'affaire est réglée : ses propres lignes, sans titre ni texte (clé signale:ein_name_1223)
+  async selbstErledigt(jetzt) {
+    const [{ supabase }, { kontoAktuell }] = await Promise.all([import("../../../supabase.js"), import("../../../lib/storage.js")]), uid = kontoAktuell();
+    if (!uid) return null;
+    const { data, error } = await supabase.from("notifications").select("id,typ,created_at,zurueckgezogen_am,daten").eq("empfaenger_id", uid).gte("zurueckgezogen_am", new Date(jetzt - 864e5).toISOString()).in("daten->>zurueck_grund", ["erledigt", "vorbei"]).order("zurueckgezogen_am", { ascending: false }).limit(100);
+    return error ? null : data;
+  },
   meldungen: async (profil) => { const { innenMeldungenLesen, sitzungsWer } = await import("./innenMeldungen1220.js"); return innenMeldungenLesen(sitzungsWer(profil)); },
 });
 
@@ -150,7 +160,9 @@ const LADEN = {
   // `gesperrt` (23.12.) : les documents à cause desquels l'app n'einplant pas cette personne ce jour-là (./nachweisGilt1223.js) ; illisible : pas de champ
   verwaltung: async (c) => {
     const [v, N] = await Promise.all([c.verwaltung(), Promise.resolve().then(async () => (c.L.nachweise ? c.L.nachweise(c.quellen) : c.passage ? c.passage.w1.nachweise(c.quellen, c.rechte, c.profil) : (await import("./nachweisGilt1223.js")).nachweisLesen(c.quellen))).catch(() => null)]);
-    return v ? { typen: v.typen, dokumente: v.dokumente, ...(Array.isArray(N) ? { gesperrt: N.flatMap((x) => x.dok.map((dok) => ({ dok, ma: x.ma, datum: x.datum, kasten: x.bi }))) } : {}) } : null;
+    // l'interrupteur général « Plansperre » (23.12., ordre du Chef) : éteint, aucun papier n'arrête personne, et la carte le dit
+    const haupt = await import("../../verwaltung/plansperreHaupt1223.js").then((m) => m.plansperreHauptAn(), () => null);
+    return v ? { typen: v.typen, dokumente: v.dokumente, ...(haupt === false ? { sperreAus: true } : {}), ...(Array.isArray(N) ? { gesperrt: N.flatMap((x) => x.dok.map((dok) => ({ dok, ma: x.ma, datum: x.datum, kasten: x.bi }))) } : {}) } : null;
   },
   schulungen: async (c) => { const v = await c.verwaltung(); return v && Array.isArray(v.schulungen) ? v.schulungen : null; },
   personen: async (c) => A.personenAuszug(await c.stammdaten()),
@@ -161,6 +173,7 @@ const LADEN = {
   einweisungen: async (c) => (Array.isArray(c.quellen.weeks) ? (await c.plan()).einweisungen() : null),
   unfaelle: async (c) => (await c.L.qm()).unfaelle({ rechte: c.rechte }),
   auditmappen: async (c) => (await c.L.qm()).auditmappen({ rechte: c.rechte }),
+  noten: async (c) => (await import("./innenRueck1223.js")).notenLesen({ basis: c.quellen }),   // C2-ANSCHLUSS-MITTEL : les notes et Stellungnahmen, avec l'écran « Notation »
   async konten(c) {
     const [konten, sd] = await Promise.all([c.L.konten(), c.stammdaten()]);
     if (!konten || !sd || !Array.isArray(sd.mitarbeiter)) return null;
@@ -216,6 +229,10 @@ export async function innenW3Quellen1222(domaene, quellen, { rechte = null, prof
   namen.forEach((n, i) => { delete out[n]; if (werte[i] != null) neu[n] = werte[i]; });   // une forme d'un autre lecteur (même nom) ne passe jamais pour la nôtre
   if (Array.isArray(quellen.weeks)) { const p = await c.plan().catch(() => null); if (p && Array.isArray(p.schichten)) neu.schichten = p.schichten; }
   if (namen.includes("meldungen") && tag) { const F = await import("../../../lib/feiertageLand.js").catch(() => null), j = +tag.slice(0, 4); if (F) neu.feiertage = [j - 1, j, j + 1].flatMap((x) => F.feiertageLand(x, "RP")); }
+  if (namen.includes("meldungen") && an(SIGNAL_FRISTEN_SCHALTER) === true) { const l = await import("../../zwillingRegler/leitstand/fristenWirken.js").then((F) => F.fristenGelesen()).catch(() => null); if (Array.isArray(l)) neu.signalFristen = l; }   // les délais que l'Administrator a posés ; non lus : le standard
+  if (domaene === "signale" && neu.meldungen && an(EIN_NAME_SCHALTER) === true) { const l = await Promise.resolve().then(() => L.selbstErledigt(jetzt)).catch(() => null); if (Array.isArray(l)) neu.selbstErledigt = l.filter((m) => berlinTag(m.zurueckgezogen_am) === berlinTag(new Date(jetzt))); }
+  // le serveur donne la Verwaltung « en partie » : sans ses coûts, la liste est plus courte que la vraie, et la carte le dit (C2-ANSCHLUSS-MITTEL)
+  if (Array.isArray(neu.kostenOffen) && ["teil", "zu"].includes(sichtWort(quellen, "state:verwaltung")) && feldZu(quellen, "state:verwaltung", await Promise.resolve().then(() => L.schluessel("state:verwaltung")).catch(() => null), "kostenPositionen")) neu.kostenTeil = true;
   const darf = await rechteKarte(profil).catch(() => null);
   // sans le droit de les traiter, l'écran ne rend que ses propres Abweichungen (lib/audit/nichtkonformitaeten.js#nkSichtbarFuer) : la maison le dit
   const teilweise = neu.abweichungen && darf && darf.nichtkonformitaet === false && darf.nichtkonformitaet_massnahme === false ? ["abweichungen"] : [];

@@ -65,7 +65,7 @@ export function letzteSchicht({ eins, person, q, k, jetzt }) {
 export function ablaufVon({ person, q, k, jetzt }) {
   const p = q.papiere; if (!p || !Array.isArray(q.weeks)) return undefined;
   const v = k.vorschauFuerPerson({ ...p, weeks: q.weeks, sd: q.sd || null, person, jetzt, horizontTage: 30 }); if (!v) return undefined;
-  const liste = v.dossiers.filter((d) => d.stueck && txt(d.stueck.gueltigBis)).map((d) => ({ name: d.stueck.name, bis: d.stueck.gueltigBis, schichtTage: (d.schichten || []).map((x) => x && x.datum).filter(Boolean) }));
+  const liste = v.dossiers.filter((d) => d.stueck && txt(d.stueck.gueltigBis)).map((d) => ({ name: d.stueck.name, bis: d.stueck.gueltigBis, schichtTage: (d.schichten || []).map((x) => x && x.datum).filter(Boolean), sperrt: d.stueck.quelle === "maDokument" }));
   return liste.length || !((v.stand && v.stand.fehlendeQuellen) || []).length ? liste : undefined;
 }
 /** Pourquoi quelque chose n'est pas lu : l'écran que ce profil n'a pas. */
@@ -121,7 +121,7 @@ export function lnStatus(ln, e, k, jetzt) {
   const rec = k.lnRecMitInhalt(ln[key]) || (deckt && deckt.rec) || null;
   if (!rec && k.lnGrund(e, { datum: dd, jetzt })) return null;
   const status = k.mapStatus(rec, !!e.ln);
-  return { status, motiv: status === "abgelehnt" ? txt(rec && rec.motiv) : "" };
+  return { status, motiv: status === "abgelehnt" ? txt(rec && rec.motiv) : "", ...(status === "abgelehnt" && txt(rec && rec.note) ? { note: txt(rec.note) } : {}) };
 }
 const OFFEN = new Set(["angefordert", "abgelehnt"]);
 /** Les Schichten dont cette personne porte le Nachweis (Sakra ou BÜP désigné). */

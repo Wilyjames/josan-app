@@ -60,11 +60,12 @@
 //    .fall.rueckblick, .fall.rueckblick.<wieder|nicht-wieder>, .fall.rueckblick.speichern,
 //    .fall.neubewertung, .fall.neubewertung.historie, .fall.neubewertung.ungeprueft
 // ============================================================
+import { fahrtMitStandard } from "../../standardwerte/katalog.js"; import { useStandardwerte } from "../../standardwerte/repository.js";   // C2-EINSTELLEN W8
 import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { anreiseAbreise, dossierMitVorabend, angebotAnlegbar, unterkunftAusAngebot } from "../angebotZurUnterkunft.js"; import { unterkunftRepository } from "../repository.js"; import { frage } from "../../../lib/frage.js";   // M1.ba-01 12.11 · T42
 import { FALL_SEITE, FALL_GESTEN, fallGleich } from "../fallListe.js";   // perf 03.11 : la liste des cas
 import { useQuery } from "@tanstack/react-query";
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { werSchreibt } from "../../../lib/werDarf.js";
 import { tt, ttSatz } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 // 01.10.2026 : aucun écran ne rend un champ de date natif nu (banc
@@ -240,7 +241,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
           const eintrag = festgehaltenFuer(d);
           const wahl = wahlen[k] || "";
           // perf 03.11 : les trois calculs de l'offre, une fois par dossier et par offre.
-          const { ukNeu, grenze, ers } = useMemo(() => {
+          const { ukNeu, grenze, ers, geschaetzt } = useMemo(() => {
           const ukNeu = unterkunftKosten({
             naechte: d.naechte.naechte,
             preisProNachtEuro: preisJeNacht(ang, d.tageInFolge.laenge, false, d.naechte.naechte),
@@ -251,10 +252,12 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
           });
           const grenze = wirtschaftlichkeitsGrenze({ budgetEuro: budgetVon(d), naechte: d.naechte.naechte,
             preisProNachtEuro: preisJeNacht(ang, d.tageInFolge.laenge, false, d.naechte.naechte) });
+          // W8 : sans offre, l'estimation du dossier au prix standard ; `ukNeu` reste vide, l'offre reste à saisir
+          const geschaetzt = ukNeu.betrag == null && ukNeu.grund === "preis_unbekannt" && regeln && regeln.standardNacht && d.unterkunft && d.unterkunft.betrag != null ? d.unterkunft : null;
           const ers = ersparnisRechnen({ fahrtEuro: d.fahrt && d.fahrt.betrag,
-            unterkunftEuro: ukNeu.betrag,
+            unterkunftEuro: geschaetzt ? geschaetzt.betrag : ukNeu.betrag,
             anAbreiseEuro: d.anAbreise ? d.anAbreise.betrag : null, regeln });
-          return { ukNeu, grenze, ers };
+          return { ukNeu, grenze, ers, geschaetzt };
           }, [d, angK, regeln]);   // eslint-disable-line react-hooks/exhaustive-deps
           // Le refus dit pourquoi, et le `title` le porte (règle de la maison).
           const warumNicht = !wahl ? tt("Zuerst die Entscheidung wählen")
@@ -467,7 +470,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                         )}
                         <span className="hint">
                           {d.kostenQuelle === "regel"
-                            ? tt("geschätzt: Entfernung × Fahrtregel (noch keine Tank-Anfrage)")
+                            ? tt(regeln && regeln.regelQuelle === "standard" ? "geschätzt: Entfernung × Standardwert je Kilometer" : "geschätzt: Entfernung × Fahrtregel (noch keine Tank-Anfrage)")
                             : `${tt("aus bisherigen Tank-Anfragen")}: ${d.tankTage} ${tt(+d.tankTage === 1 ? "Tag" : "Tage")}`}
                         </span>
                       </>
@@ -477,8 +480,9 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                 <div data-anker="unterkunft-entscheidung.fall.unterkunft">
                   <dt>{tt("Unterkunft")}</dt>
                   <dd>
-                    <span className="num">{geldOder(ukNeu.betrag, "prüfen")}</span>
-                    <span className="uke-formel">{ttSatz(ukNeu.formel)}</span>
+                    <span className="num">{geldOder(geschaetzt ? geschaetzt.betrag : ukNeu.betrag, "prüfen")}</span>
+                    <span className="uke-formel">{ttSatz((geschaetzt || ukNeu).formel)}</span>
+                    {geschaetzt && <span className="hint" data-anker="unterkunft-entscheidung.fall.standardwert">{`${regeln.standardNacht.quelle}. ${tt("Ein Angebot eintragen ersetzt ihn.")}`}</span>}
                     {/* TROIS ÉTATS, et jamais un quatrième par défaut : sans
                         plafond fixé (clause 224 ⑥) on le DIT, et sans prix à
                         comparer on ne prétend pas être dans la limite. */}
@@ -913,7 +917,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
 
               {!darfIchSchreiben && (
                 <footer className="uke-akt"><span className="hint" data-anker="unterkunft-entscheidung.fall.nur-lesen">
-                  {tt("Nur Lesen — dieses Profil darf im Bereich Unterkunft nicht schreiben.")}</span></footer>
+                  {tt("Nur Lesen — dieses Profil darf im Bereich Unterkunft nicht schreiben.")} {werSchreibt("unterkunft")}</span></footer>
               )}
               {darfIchSchreiben && <footer className="uke-akt">
                 {!eintrag && d.manuell && (
@@ -1028,8 +1032,11 @@ export default function UnterkunftEntscheidung({
   // WORTLAUT 273 ② : sans règle dite dans les paramètres, le Tankgeld avec
   // les valeurs de Kraftstoff. Une seule source, aucun second calcul.
   // perf 03.11 : la même règle d'un rendu à l'autre — sans cela `dossiers` se recalculait à CHAQUE rendu.
-  const regeln = useMemo(() => (qP.isSuccess ? regelMitKraftstoff(qP.data, kraftstoffWerte) : null),
-    [qP.isSuccess, qP.data, kraftstoffWerte]);
+  // C2-EINSTELLEN W8 (standardwerte:rechnen_1223 ; clé éteinte : satz null, la règle d'hier) : un taux ou un prix absent prend le Standardwert,
+  // et l'écran le dit. Le prix standard de la nuit voyage avec la règle ; il n'est jamais enregistré comme le prix d'une offre.
+  const satz = useStandardwerte()?.satz || null;
+  const regeln = useMemo(() => { const R = qP.isSuccess ? regelMitKraftstoff(qP.data, kraftstoffWerte) : null; return R && satz ? { ...fahrtMitStandard(R, satz), standardNacht: satz.nacht } : R; },
+    [qP.isSuccess, qP.data, kraftstoffWerte, satz]);
 
   // WORTLAUT 322 — LE DERNIER TOUR DE LA PRUFUNG AUTOMATIQUE, LU ET MONTRE.
   // Sans cette ligne, un ecran vide ne dit pas s il n y a rien a examiner ou
@@ -1128,7 +1135,7 @@ export default function UnterkunftEntscheidung({
             naechteRechnen({ tage: tageInFolge(f.tage).laenge,
               nachtSchicht: f.nachtSchicht === true,
               anreiseVorabend: vorabend,
-              abreiseFolgetag: folgetag }).naechte),
+              abreiseFolgetag: folgetag }).naechte) ?? (regeln && regeln.standardNacht ? regeln.standardNacht.wert : null),
           fixkostenEuro: zahlOderNull(ang.fix) || 0,
           lokaleFahrtenEuro: zahlOderNull(ang.lokal) || 0,
           stornoEuro: zahlOderNull(ang.storno) || 0,

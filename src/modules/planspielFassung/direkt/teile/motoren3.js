@@ -31,7 +31,7 @@ export function selbstOhneStufen(K, M, warum) {
 }
 
 export const teil = {
-  name: 'motoren3', braucht: ['MOTTEIL', 'MOTTEIL2', 'WERTE', 'MOTORENZ'], gern: ['MOTM', 'AUTO', 'MOTLES', 'PROFIL15'], liefert: ['MOTSELBST', 'MOTOREN'], tabellen: [],
+  name: 'motoren3', behaelt: true, braucht: ['MOTTEIL', 'MOTTEIL2', 'WERTE', 'MOTORENZ'], gern: ['MOTM', 'AUTO', 'MOTLES', 'PROFIL15'], liefert: ['MOTSELBST', 'MOTOREN'], tabellen: [],
   async rechne(K) {
     const { BEREICH_WORT } = await import('../../../planspiel1215/lesen/fiche.js'), { MOTTEIL: A, MOTTEIL2: B } = K, [MOTM, AUTO, MOTLES, PROFIL15] = teil.gern.map((n) => (K.werte.has(n) ? K.werte.get(n) : null)), zusammen = (MOTSELBST) => ({ MOTSELBST, MOTOREN: { stand: new Date(K.jetzt).toISOString(), heute: K.heute, kw: 'KW ' + K.kw, quelle: K.MOTORENZ.quelle || 'Die neun Motoren der App', motoren: [A.ziel, A.geht, A.folgen, A.plan, A.halt, B.kommt, B.kosten, B.gelernt, MOTSELBST] } })
     // ohne das Modell des Motors: die acht anderen bleiben, dieser hat kein Ergebnis (die Seite sagt dann „nicht gelesen“)

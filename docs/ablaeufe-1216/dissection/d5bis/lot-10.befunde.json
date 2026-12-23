@@ -1222,7 +1222,7 @@
     },
     {
       "id": "ln.glocke",
-      "beleg": "supabase/functions/ln-mail/index.ts:134",
+      "beleg": "supabase/functions/ln-mail/index.ts:158",
       "schreibt": "RPC ln_mail_glocke",
       "profil": "system",
       "rechtZeile": "supabase/functions/ln-mail/index.ts:400"

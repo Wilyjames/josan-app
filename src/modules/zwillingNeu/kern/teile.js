@@ -5,7 +5,7 @@ import { aufschuebeLesen } from "../../../lib/smart/aufschub.js";
 import { VORWARNUNG } from "./worte.js";
 import { faelleDesProfils } from "../../planspiel1215/host/plan1222/stunde/anschluss.js";
 import { geraeteSpeicher } from "../../smart/speicher.js";
-import { abgleichStand, gemesseneRegeln, messungJetzt, zustandStand } from "../../zwillingZustand/zustand.js"; import { verlaufAkteur } from "../../../lib/verlauf.js";
+import { abgleichStand, eigeneMessung, gemesseneRegeln, messungJetzt, zustandStand } from "../../zwillingZustand/zustand.js"; import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { wasLiegtBei } from "./liste.js";
 
 /** Un préavis (« Frist morgen: … ») est l'ombre d'un autre fait : le serveur le nomme, la file de la coque ne garde pas ce nom. Il lui est rendu ici, avec le lieu et la personne de ce fait. */
@@ -28,8 +28,8 @@ export function standFuer(profil, stand, { messung = messungJetzt(), akteur = ve
 export function teileAusApp(profil, { jetzt = Date.now(), dazu = {}, stand: roh = zustandStand(), speicher = geraeteSpeicher() } = {}) {
   const stand = standFuer(profil, roh);
   const f = faelleDesProfils(profil, stand, { jetzt: new Date(jetzt), speicher: null });   // la file entière : la liste met elle-même les reports à part
-  f.faelle = mitQuelle(f.faelle, stand);
-  return { SPAETER: aufschuebeLesen(speicher), ...dazu, FILES: { ...(dazu.FILES || {}), [profil]: { faelle: f.faelle, am: f.am, grund: f.faelle ? null : "nicht gelesen", abgeglichen: gemesseneRegeln() !== null && !abgleichStand(), abgleicht: abgleichStand() === "laeuft" } } };
+  f.faelle = mitQuelle(f.faelle, stand); const eigen = f.faelle && eigeneMessung(profil, stand);
+  return { SPAETER: aufschuebeLesen(speicher), ...dazu, FILES: { ...(dazu.FILES || {}), [profil]: { faelle: f.faelle, ...(eigen ? { teilweise: eigen.teilweise, offen: eigen.offen } : {}), am: f.am, grund: f.faelle ? null : "nicht gelesen", abgeglichen: gemesseneRegeln() !== null && !abgleichStand(), abgleicht: abgleichStand() === "laeuft" } } };
 }
 /** La liste d'un profil depuis l'app, en un appel. */
 export const listeAusApp = (profil, { jetzt = Date.now(), personId = null, ...o } = {}) => wasLiegtBei({ profil, personId, jetzt, teile: profil === "mitarbeiter" ? o.dazu || {} : teileAusApp(profil, { jetzt, ...o }) });

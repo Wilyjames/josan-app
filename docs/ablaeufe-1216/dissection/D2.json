@@ -4920,9 +4920,9 @@
    "declencheur": "clic",
    "id": "ln.tankbelegDateiWiederherstellen",
    "titre_de": "Tankbeleg-Datei wiederherstellen",
-   "fichier_ligne": "src/modules/ln/hooks.js:953",
+   "fichier_ligne": "src/modules/ln/hooks.js:952",
    "appels": [
-    "src/modules/ln/hooks.js:953",
+    "src/modules/ln/hooks.js:952",
     "src/modules/ln/managementRepository.js:1109"
    ],
    "ecrit": [
@@ -11409,7 +11409,7 @@
    "ereignis": {
     "art": "db",
     "was": "e-mail de retour reçue (ln_mail_eingang status vorschlag avec dok_id, ou zuordnen)",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandDaten.js:56 (lecture) — eingang classé par l'edge",
+    "erkannt": "src/modules/projekte/lnVersand/lnVersandDaten.js:68 (lecture) — eingang classé par l'edge",
     "brancher": ""
    },
    "signal_aus": "badge LN « vollständig » ; PDF signé au document",
@@ -17998,13 +17998,13 @@
   {
    "id": "tagesbericht.zielbezugSetzen",
    "titre_de": "Bezug zu Ziel und Hindernis einer Tagesaufgabe setzen",
-   "fichier_ligne": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:150",
+   "fichier_ligne": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:46",
    "appels": [
     "src/modules/tagesbericht/repository.js:668",
     "src/modules/tagesbericht/hooks.js:494"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/ZielBezugWahl.jsx:153",
+    "src/modules/tagesbericht/components/ZielBezugWahl.jsx:49",
     "src/modules/tagesbericht/repository.js:668",
     "src/modules/tagesbericht/components/ZielBezugWahl.jsx:49"
    ],
@@ -18041,7 +18041,7 @@
    "signaux": [
     {
      "type": "texte",
-     "ou": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:156",
+     "ou": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:52",
      "quoi": "« Gespeichert »",
      "devrait": false
     }
@@ -18049,7 +18049,7 @@
    "ereignis": {
     "art": "geste",
     "was": "une tâche du jour reçoit un texte",
-    "erkannt": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:161"
+    "erkannt": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:57"
    },
    "signal_aus": "compte de Bezüge dans la jauge GF (par fonction)",
    "auto": {
@@ -18069,7 +18069,7 @@
    "stufen": {
     "1": {
      "tut": "la personne choisit",
-     "pfad": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:167"
+     "pfad": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:63"
     },
     "ref": "keiner",
     "regler": "aucun"
@@ -27623,7 +27623,7 @@
   },
   {
    "was": "écriture du Brett réservée au droit anschlaege (darfVerwalten)",
-   "beleg": "src/modules/anschlaege/components/MsgsView.jsx:151",
+   "beleg": "src/modules/mitteilungen/MsgsView.jsx:151",
    "lot": "anschlaege1"
   },
   {

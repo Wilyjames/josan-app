@@ -68,8 +68,18 @@ describe("zwilling_frist_wirkung", () => {
     expect(await code(wirkung("blockiert_2t", 1, null, null))).toBe("42501");
     for (const [e, w] of [["vorschuss_2t", 2], ["x", 1], ["blockiert_2t", 15], ["blockiert_2t", -1], ["blockiert_2t", null]]) expect(await code(wirkung(e, w)), `${e} ${w}`).toBe("22023");
     await an("planspiel:plan_konzept_1222", "aus");
-    expect(await code(wirkung("blockiert_2t", 1))).toBe("55000");
+    // 20261223655000 : éteinte = une réponse (200), dans la forme que l'app donne elle-même ; un profil sans droit reste refusé
+    expect(await wirkung("blockiert_2t", 1)).toEqual({ fehler: true, code: "55000", aus: true });
+    expect(await code(wirkung("blockiert_2t", 1, null, "lnb"))).toBe("42501");
     await an("planspiel:plan_konzept_1222", "an");
+  });
+  it("20261223655000 : deux fois sans effet, l'inverse rend le corps d'avant (55000), droits inchangés", async () => {
+    const lies = (d) => readFileSync(new URL(`../../../../../../../supabase/${d}`, import.meta.url), "utf8"), M = lies("migrations/20261223655000_frist_wirkung_aus_200_1223.sql"), I = lies("rollback/20261223655000_frist_wirkung_aus_200_1223_inverse.sql");
+    const st = async () => (await W.query("select md5(prosrc) m, proacl::text a, prosecdef d, provolatile v, proconfig::text c from pg_proc where proname = 'zwilling_frist_wirkung'")).rows[0];
+    const neu = await st(); await W.exec(M); expect(await st()).toEqual(neu);
+    await W.exec(I); const alt = await st(); expect(alt).toEqual({ ...neu, m: "5cfa88871585d45429380bedc00a0fb4" });
+    await an("planspiel:plan_konzept_1222", "aus"); expect(await code(wirkung("blockiert_2t", 1))).toBe("55000"); await an("planspiel:plan_konzept_1222", "an");
+    await W.exec(I); await W.exec(M); expect(await st()).toEqual(neu);
   });
   it("inverse deux fois, puis la migration de nouveau", async () => {
     const lies = (d) => readFileSync(new URL(`../../../../../../../supabase/${d}`, import.meta.url), "utf8");

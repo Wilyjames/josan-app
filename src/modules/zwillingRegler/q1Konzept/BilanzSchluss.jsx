@@ -9,7 +9,7 @@ import { tt } from "../../../i18n.js";
 import { BILANZ_GRUND, beginntSatz, projektStandSatz } from "../leitstand/lageKlar1223.js";
 
 export const BILANZ_CSS = `
-.zq1b{display:flex;flex-direction:column;gap:var(--tbd-s3,12px);margin:0;padding:var(--tbd-s4,16px);border:1px solid var(--tbd-line-weich,var(--linie-weich));border-radius:var(--tbd-r-l,18px);background:var(--tbd-card,var(--flaeche));min-width:0;container-type:inline-size;container-name:zq1b}
+.zq1b{display:flex;flex-direction:column;gap:var(--tbd-s3,12px);margin:0;padding:var(--tbd-s4,1rem);border:1px solid var(--tbd-line-weich,var(--linie-weich));border-radius:var(--tbd-r-l,18px);background:var(--tbd-card,var(--flaeche));min-width:0;container-type:inline-size;container-name:zq1b}
 .zq1b-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--tbd-s2,8px)}
 .zq1b-kopf h3{margin:0;font-size:var(--tbd-t-lg,var(--fs-lg));font-weight:700;color:var(--tbd-ink,var(--tinte))}
 .zq1b-kopf p{margin:0;font-size:var(--tbd-t-sm,var(--fs-sm));color:var(--tbd-muted,var(--tx-muted))}

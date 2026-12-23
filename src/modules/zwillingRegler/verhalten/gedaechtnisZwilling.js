@@ -17,6 +17,7 @@
 //  Tour 2 (13.12) : AUCUNE porte de restauration n'existe pour une Datei freigegeben (sSet file:… à null ; le Papierkorb
 //  serveur ne dépose que les fiches de liste, pas les binaires ; aucun *Wiederherstellen* ne vise state:fileindex) → dit.
 // ============================================================
+import { nachWoche } from "../../../lib/dates.js";
 import { refText, istKorrektur } from "../../../lib/konsequenzen.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
 import { werName } from "../../verlauf/wer.js";
@@ -84,7 +85,7 @@ export function speicherBefund({ lnState = {} } = {}) {
     if (!wochen.has(tag)) wochen.set(tag, { tag, alle: 0, offen: 0 });
     const w = wochen.get(tag); w.alle++; if (rec.st !== "geprueft") w.offen++;
   }
-  const l = [...wochen.values()].sort((a, b) => (b.offen - a.offen) || a.tag.localeCompare(b.tag));
+  const l = [...wochen.values()].sort((a, b) => (b.offen - a.offen) || nachWoche(a.tag, b.tag));
   const offen = l.filter((w) => w.offen), bereit = l.filter((w) => !w.offen);
   const ungeprueft = offen.reduce((s, w) => s + w.offen, 0);
   const zeilen = [

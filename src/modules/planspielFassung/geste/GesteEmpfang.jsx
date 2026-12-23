@@ -13,8 +13,10 @@ import { handStilSetzen } from "../../planspiel1215/host/plan1222/hand/stil.js";
 import HandUebernehmen from "../../planspiel1215/host/plan1222/hand/HandUebernehmen.jsx";
 import { echtePorten } from "../../planspiel1215/host/plan1222/hand/porten.js";
 import FrageHost from "../../../components/FrageHost.jsx";
-import { wahlLesen, ablageNehmen, vonDerSeite, antwort, KANAL, AN_MARKE } from "./vertrag.js";
+import { wahlLesen, ablageNehmen, vonDerSeite, antwort, KANAL, AN_MARKE, wegFuerVerlauf } from "./vertrag.js";
 import { uebersetzen } from "./uebersetzen.js";
+import { darfPlanspiel, markeFolgen, rechtJetzt, NUR_ANSEHEN, ENTZOGEN } from "../rechte/planspielRechte.js";
+import { useRecht } from "../rechte/useRecht.js";
 
 // les jetons et les pièces de design/, sans la retouche de l'ancienne ville (ALTBAU) : cette clé ne change rien autour de la feuille
 const CSS = `${PLAN_DESIGN_CSS.slice(0, PLAN_DESIGN_CSS.length - ALTBAU_CSS.length)}
@@ -50,13 +52,14 @@ function Offen({ punkte, haelt, stand }) {
   return <Teil titel="Vor deinem Ja noch offen"><ul className="pfg-selbst" data-geste-offen="">{[...gr].map(([k, l]) => (
     <li className="hd-pas" key={k} data-z={l[0].z}><div className="hd-pas-kopf"><strong>{l.length === 1 || l[0].z !== "w" ? l[0].titel : `${l[0].name}: ${l.length} Punkte`}</strong><Zustand zustand={Z_WORT[l[0].z][0]} wort={l[0].hand && l[0].z === "w" ? "zu tun" : Z_WORT[l[0].z][1]} /></div>
       {l.map((q, i) => { const t = [l.length > 1 && l[0].z === "w" ? q.titel : "", q.text].filter(Boolean).join(". "); return t ? <p className="hd-neben" key={i}>{t}</p> : null; })}</li>))}</ul>
-    {haelt.length ? <p className="hd-grund" data-geste-haelt="">« Plan senden » wartet. {haelt.join(" · ")}. Danach sendest du ihn im Wochenplan.</p> : null}
+    {haelt.length ? <p className="hd-grund" data-geste-haelt="">„Plan senden“ wartet. {haelt.join(" · ")}. Danach sendest du ihn im Wochenplan.</p> : null}
     {stand ? <p className="hd-neben">Nach dem Stand des Leitwerks von {stand}.</p> : null}</Teil>;
 }
 const uhr = (iso) => { const d = new Date(iso); return iso && !Number.isNaN(d.getTime()) ? d.toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : ""; };
 
-export function GesteBlatt({ wahl, onStand, onZu, porten: gegeben = null }) {
+export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJetzt, porten: gegeben = null }) {
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
+  const weg = useMemo(() => wegFuerVerlauf(wahl), [wahl]);   // le journal des décisions garde le chemin et sa raison
   const [da, setDa] = useState(null), [nr, setNr] = useState(0), ref = useRef(null);
   useEffect(() => { handStilSetzen(); const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } return () => { if (d && d.open && d.close) d.close(); }; }, []);
   useEffect(() => { let lebt = true; uebersetzen(wahl, porten).then((r) => { if (lebt) setDa(r); }, (e) => { console.warn("[geste]", e); if (lebt) setDa({ nichtGelesen: "Der Stand der App konnte nicht gelesen werden.", aktionen: [], selbst: [], punkte: [], haelt: [] }); }); return () => { lebt = false; }; }, [wahl, porten, nr]);
@@ -67,6 +70,10 @@ export function GesteBlatt({ wahl, onStand, onZu, porten: gegeben = null }) {
   // pendant l'exécution, Escape ne ferme pas : le résultat et son « Rückgängig » seraient perdus
   // `accordAn` : tout est relu juste avant le Ja et avant « Rückgängig », sans dépendre de planspiel:ville_fristen_1222 (sinon un retour se dit fait alors qu'un collègue a changé la place)
   const laeuft = () => !!ref.current && !!ref.current.querySelector('.frage-bg,[data-hand]:not([data-hand="liest"])[aria-busy="true"]');
+  // « planspiel.simulieren » : relu juste avant le Ja et avant « Rückgängig » ; retiré pendant que la feuille est ouverte, elle se ferme
+  const ergebnis = () => !!ref.current && !!ref.current.querySelector('[data-hand]:not([data-hand="liste"]):not([data-hand="liest"])'), fest = () => laeuft() || ergebnis();
+  useRecht("simulieren", onWeg, fest);
+  const tor = async () => { const n = await recht("simulieren"); if (n === ENTZOGEN && onWeg && !ergebnis()) onWeg(n); return n; };
   const abbrechen = (e) => { e.preventDefault(); if (!laeuft()) onZu(); };
   const zuGeste = () => { if (!laeuft()) onZu(); };
   // un pas laissé à la main : la page n'entend jamais « tout est fait »
@@ -83,7 +90,7 @@ export function GesteBlatt({ wahl, onStand, onZu, porten: gegeben = null }) {
             : da.nichtGelesen ? <Fehler titel={da.nichtGelesen}><Gesten><Knopf onClick={neu}>Neu lesen</Knopf></Gesten></Fehler>
               : <>
                 <Offen punkte={da.punkte} haelt={da.haelt} stand={uhr(wahl.stand)} />
-                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet accordAn />
+                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" weg={weg} onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet accordAn tor={tor} />
                   : <p className="hd-satz" role="status">{da.selbst.length ? "Hier kann die App nichts von allein machen." : "Alles ist schon so eingetragen. Es gibt nichts zu tun."}</p>}
                 {da.selbst.length ? <Selbst liste={da.selbst} porten={porten} /> : null}
               </>}
@@ -102,6 +109,7 @@ export default function GesteEmpfang({ porten = null }) {
   useEffect(() => {
     const hoeren = (e) => {
       if (!e.data || e.data.kanal !== KANAL || e.data.art !== "uebernehmen" || !vonDerSeite(e)) return;
+      if (!darfPlanspiel("simulieren")) return void e.source.postMessage(antwort(typeof e.data.ruf === "string" ? e.data.ruf : "", "abgelehnt", NUR_ANSEHEN), window.location.origin);
       const r = wahlLesen(e.data), ruf = typeof e.data.ruf === "string" ? e.data.ruf : "";
       if (offen.current) return void e.source.postMessage(antwort(ruf, "abgelehnt", "In der App ist schon eine Liste offen. Bitte zuerst dort abschließen."), window.location.origin);
       if (!r.ok) return void e.source.postMessage(antwort(ruf, "abgelehnt", r.grund), window.location.origin);
@@ -109,15 +117,16 @@ export default function GesteEmpfang({ porten = null }) {
     };
     window.addEventListener("message", hoeren);
     let sp; try { sp = window.sessionStorage; } catch { sp = null; }
-    try { if (sp) sp.setItem(AN_MARKE, "1"); } catch { /* sans mémoire : la page garde son bouton caché */ }
+    const marke = markeFolgen(AN_MARKE, "simulieren");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- une boîte du navigateur, lue une fois au montage
-    const r = sp && ablageNehmen(sp); if (r) oeffnen(r, null);   // la page pleine est revenue dans l'app avec son choix
-    return () => window.removeEventListener("message", hoeren);
+    const r = sp && ablageNehmen(sp); if (r) oeffnen(darfPlanspiel("simulieren") ? r : { ok: false, grund: NUR_ANSEHEN }, null);   // la page pleine est revenue dans l'app avec son choix
+    return () => { marke(); window.removeEventListener("message", hoeren); };
   }, [oeffnen]);
   const zu = () => { const x = offen.current; offen.current = null; setAuf(null); if (x && x.wahl && stand.current === "offen") melden(x.an, x.ruf, "zu", "Die Liste ist geschlossen. Nichts wurde geändert."); };
+  const weg = (satz) => { const x = offen.current; if (!x || x.nein) return; melden(x.an, x.ruf, "abgelehnt", satz); offen.current = { nein: satz }; setAuf({ nein: satz }); };
   if (!auf) return null;
   if (auf.nein) return <NurSatz satz={auf.nein} onZu={zu} />;
-  return <GesteBlatt wahl={auf.wahl} porten={porten} onZu={zu} onStand={(st, satz) => melden(auf.an, auf.ruf, st, satz)} />;
+  return <GesteBlatt wahl={auf.wahl} porten={porten} onZu={zu} onWeg={weg} onStand={(st, satz) => melden(auf.an, auf.ruf, st, satz)} />;
 }
 function NurSatz({ satz, onZu }) {
   const ref = useRef(null);

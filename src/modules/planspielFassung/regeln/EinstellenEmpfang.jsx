@@ -14,6 +14,8 @@ import { useLage } from "../../planspiel1215/host/einstellen/einfach1222/useLage
 import { KANAL, vonDerSeite, antwort } from "../geste/vertrag.js";
 import { werteLesen, ablageNehmen, AN_MARKE } from "./vertrag.js";
 import { vorbereiten } from "./vorbereiten.js";
+import { darfPlanspiel, markeFolgen, NUR_ANSEHEN } from "../rechte/planspielRechte.js";
+import { useRecht } from "../rechte/useRecht.js";
 
 const CSS = `${PLAN_DESIGN_CSS.slice(0, PLAN_DESIGN_CSS.length - ALTBAU_CSS.length)}${E22_CSS}
 .pfe-dialog{border:0;padding:0;margin:auto;background:transparent;color:inherit;width:min(42rem,calc(100vw - 1.5rem));max-width:none;max-height:calc(100dvh - 1.5rem);overflow:visible}
@@ -49,11 +51,12 @@ function useMelden(da, onStand) {
 }
 const STILL = {}, LEER = { abonnieren: () => () => {}, stand: () => STILL };
 
-export function EinstellenBlatt({ wahl, onStand, onZu, laden = vorbereiten }) {
+export function EinstellenBlatt({ wahl, onStand, onZu, onWeg = null, laden = vorbereiten }) {
   const [da, setDa] = useState(null), [nr, setNr] = useState(0), ref = useRef(null);
   useEffect(() => { const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } return () => { if (d && d.open && d.close) d.close(); }; }, []);
   useEffect(() => { let lebt = true; laden(wahl).then((r) => { if (lebt) setDa(r); }, (e) => { console.warn("[einstellen]", e); if (lebt) setDa({ nichtGelesen: "Die Einstellungen der App konnten nicht gelesen werden." }); }); return () => { lebt = false; }; }, [wahl, laden, nr]);
   useMelden(da && da.lage ? da : null, onStand);
+  useRecht("einstellen", onWeg, () => !!(da && da.lage && (da.lage.stand().laeuft || da.lage.stand().letzte)));   // retiré entre-temps : la feuille se ferme ; le Ja relit le droit au serveur (vorbereiten.js)
   const zu = () => { if (!(da && da.lage && da.lage.stand().laeuft)) onZu(); };   // pendant l'enregistrement : le résultat et son « Rückgängig » seraient perdus
   return createPortal(
     <dialog ref={ref} className="pfe-dialog" aria-label="Einstellungen übernehmen" data-pfe="" onCancel={(e) => { e.preventDefault(); zu(); }}>
@@ -80,18 +83,21 @@ export default function EinstellenEmpfang({ laden = vorbereiten }) {
     const hoeren = (e) => {
       if (!e.data || e.data.kanal !== KANAL || e.data.art !== "einstellen" || !vonDerSeite(e)) return;
       const r = werteLesen(e.data), ab = (satz) => e.source.postMessage(antwort(typeof e.data.ruf === "string" ? e.data.ruf : "", "abgelehnt", satz), window.location.origin);
+      if (!darfPlanspiel("einstellen")) return void ab(NUR_ANSEHEN);
       if (offen.current) ab("In der App sind schon Einstellungen offen. Bitte zuerst dort abschließen."); else if (!r.ok) ab(r.grund); else oeffnen(r, e.source);
     };
     window.addEventListener("message", hoeren);
-    let sp; try { sp = window.sessionStorage; sp.setItem(AN_MARKE, "1"); } catch { sp = null; }   // sans mémoire : la page garde son bouton caché
+    let sp; try { sp = window.sessionStorage; } catch { sp = null; }
+    const marke = markeFolgen(AN_MARKE, "einstellen");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- une boîte du navigateur, lue une fois au montage
-    const r = sp && ablageNehmen(sp); if (r) oeffnen(r, null);
-    return () => window.removeEventListener("message", hoeren);
+    const r = sp && ablageNehmen(sp); if (r) oeffnen(darfPlanspiel("einstellen") ? r : { ok: false, grund: NUR_ANSEHEN }, null);
+    return () => { marke(); window.removeEventListener("message", hoeren); };
   }, [oeffnen]);
   const onStand = useCallback((st, satz) => { const x = offen.current; if (x) melden(x.an, x.ruf, st, satz); }, [melden]);
   const zu = () => { const x = offen.current; offen.current = null; setAuf(null); if (x && x.wahl && stand.current === "offen") melden(x.an, x.ruf, "zu", "Die Einstellungen sind geschlossen. Nichts wurde geändert."); };
+  const weg = (satz) => { const x = offen.current; if (!x || x.nein) return; melden(x.an, x.ruf, "abgelehnt", satz); offen.current = { nein: satz }; setAuf({ nein: satz }); };
   if (!auf) return null;
-  return auf.nein ? <NurSatz satz={auf.nein} onZu={zu} /> : <EinstellenBlatt wahl={auf.wahl} laden={laden} onZu={zu} onStand={onStand} />;
+  return auf.nein ? <NurSatz satz={auf.nein} onZu={zu} /> : <EinstellenBlatt wahl={auf.wahl} laden={laden} onZu={zu} onWeg={weg} onStand={onStand} />;
 }
 function NurSatz({ satz, onZu }) {
   const ref = useRef(null);

@@ -22,6 +22,7 @@ export function kernFaelle({ faelle, welt, wk, heute, sonntag, jetzt, tagVon }) 
     const g = f.rechnung; if (g && (L(g.ids).length || L(g.ev).length)) { const { wenn, ...r } = g; aus[f.id] = typeof wenn === 'string' && wenn ? { ...r, wenn } : r; continue }   // `wenn` est une phrase affichée telle quelle
     const s = schichten(f), kand = naechste(s)
     if (PLATZ.has(f.sorte)) { if (s.length) aus[f.id] = { ids: s, ...(f.sorte === 'Kein passendes Fahrzeug' ? {} : { kand }) }; continue }
+    if (f.sorte === 'Nachweis abgelaufen' && f.zustand !== 'blockiert') continue   // 23.12. : sans Sperre activée la personne travaille, rien à calculer
     if (PERSON.has(f.sorte)) {
       const pid = f.personId == null ? '' : String(f.personId); if (!pid) continue
       const absage = f.sorte === 'Zusage abgelehnt', eigene = L(welt.personal.zuteilungen).filter((z) => String(z.ressourceId) === pid && E.has(z.engagementId)).map((z) => z.engagementId)
@@ -43,5 +44,11 @@ export function kernFaelle({ faelle, welt, wk, heute, sonntag, jetzt, tagVon }) 
   }
   return aus
 }
+/** Les Fälle qui valent encore la semaine d'après : un TÜV ou un Nachweis passé. Ce qui nomme une Schicht de cette semaine (place vide, Absage, matériel) n'y va pas :
+ *  « schicht:0-3 » y serait une autre Schicht. */
+const DANACH = new Set(['Pflicht vor dem Einsatz', 'Nachweis abgelaufen', 'TÜV abgelaufen'])
+export const faelleDanach = (faelle) => L(Array.isArray(faelle) ? faelle : faelle && faelle.faelle).filter((f) => f && DANACH.has(f.sorte)).map((f) => ({ ...f, rechnung: null, objekt: /^schicht:/.test(String(f.objekt || '')) ? null : f.objekt, objekte: L(f.objekte).filter((o) => !/^schicht:/.test(String(o))) }))
+/** Les adresses des Schichten ne valent que pour la semaine en cours : la suivante n'a pas de chose dans les maisons (`eo` vide), jamais celle d'une autre Schicht. */
+export const ohneSchichten = (kennung) => Object.fromEntries(Object.entries(kennung || {}).filter(([id]) => !/^schicht:/.test(id)))
 /** Les mêmes demandes avec les identifiants courts de la page. */
 export const faelleKurz = (faelle, k) => Object.fromEntries(Object.entries(faelle).map(([id, f]) => [id, !f.ev ? f : { ...f, ev: f.ev.map((e) => ({ ...e, ...(e.personId != null ? { personId: k.P.get(String(e.personId)) || e.personId } : {}), ...(e.fahrzeugId != null ? { fahrzeugId: k.F.get(String(e.fahrzeugId)) || e.fahrzeugId } : {}), ...(e.artikelId != null ? { artikelId: String(e.artikelId).length === 36 ? k.A.get(String(e.artikelId)) || e.artikelId : e.artikelId } : {}) })) }]))
