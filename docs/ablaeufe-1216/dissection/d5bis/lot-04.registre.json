@@ -66,7 +66,7 @@
     [
      1,
      69,
-     "Kopf, lokales CSS zwma- mit Haus-Tokens, zwmaStilEinsetzen setzt Style-Tag, geheZu navigiert per pushState+popstate zum Schirm einer Geste (Shell prüft Recht). Kein Datenschreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Kopf, lokales CSS zwma- mit Haus-Tokens, zwmaStilEinsetzen setzt Style-Tag, geheZu navigiert per pushState+popstate zum Schirm einer Geste (Shell prüft Recht). Kein Datenschreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      70,
@@ -76,7 +76,7 @@
     [
      134,
      185,
-     "MeinStand (MA-Sicht) und ZwillingMaFiche (Bürosicht) bauen die Kette via useZwillingQuellen+ketteBauen; useKonten liest Kontenliste aus Cache oder Edge-Funktion admin-accounts action list (nur Lesen). Kein Schreibgeste, kein Autonomie-Regler. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "MeinStand (MA-Sicht) und ZwillingMaFiche (Bürosicht) bauen die Kette via useZwillingQuellen+ketteBauen; useKonten liest Kontenliste aus Cache oder Edge-Funktion admin-accounts action list (nur Lesen). Kein Schreibgeste, kein Autonomie-Regler. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -91,7 +91,7 @@
     [
      116,
      215,
-     "Faden-Bauer Schichten (fällig/geändert/abgelehnt, gesperrt=wartet auf Freigabe), Tausch/Ersatz aus Anträgen sonstige (Status kollege/rueckfrage/genehmigt/umgesetzt/abgelehnt/entfallen), Zeiten (Ist fehlt, Nachmeldung/Reklamation; Reklamation an Lohnbuchhaltung), LN (angefordert/eingereicht/abgelehnt, Anfragen mit Mahnungen). Nur Anzeige-Fäden mit Link-Gesten, kein Schreiben."
+     "Faden-Bauer Schichten (fällig/geändert/abgelehnt, gesperrt=wartet auf Freigabe), Tausch/Ersatz aus Anträgen sonstige (Status kollege/rueckfrage/genehmigt/umgesetzt/abgelehnt/entfallen), Zeiten (Ist fehlt, Nachmeldung/Reklamation; Reklamation an Lohnbuchhaltung), LN (angefordert/eingereicht/abgelehnt, Anfragen mit Mahnungen). Nur Anzeige-Fäden mit Link-Gesten, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      216,
@@ -151,7 +151,7 @@
     [
      149,
      274,
-     "useMemo baut je Bereich eine Lesung: Schichten (weekEinsaetze), Anträge, Zeiten (Ist fehlt 14 Tage), LN (lnEintraege), Kraftstoff inkl. Lohnabzüge des MA, Fuhrpark (Bußgeld nur Büro), Material, Unterkunft mit Kaution, Netz, Glocken, Dokumente aus Cache; Büro: Konten, Stammdaten, Abläufe, Monate, Träger. maAusStamm nach ID. Schreibt nichts, keine Stufe. · Nachgelesen 19.12d (Diff seit 884df560b8): I156/I157c ma:sicht_nur_ich_1219 (AUS : rien) : vue MA, une ligne n'est la mienne que par l'id (meineId), jamais par le nom ; eigeneEinsaetze/eigeneUnterkuenfte. Lecture seule."
+     "useMemo baut je Bereich eine Lesung: Schichten (weekEinsaetze), Anträge, Zeiten (Ist fehlt 14 Tage), LN (lnEintraege), Kraftstoff inkl. Lohnabzüge des MA, Fuhrpark (Bußgeld nur Büro), Material, Unterkunft mit Kaution, Netz, Glocken, Dokumente aus Cache; Büro: Konten, Stammdaten, Abläufe, Monate, Träger. maAusStamm nach ID. Schreibt nichts, keine Stufe. · Nachgelesen 19.12d (Diff seit 884df560b8): I156/I157c ma:sicht_nur_ich_1219 (AUS : rien) : vue MA, une ligne n'est la mienne que par l'id (meineId), jamais par le nom ; eigeneEinsaetze/eigeneUnterkuenfte. Lecture seule. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -401,17 +401,17 @@
    ]
   },
   "src/modules/zwillingRegler/conceptReste/EinZustand.jsx": {
-   "lignes": 102,
+   "lignes": 104,
    "tranches": [
     [
      1,
      37,
-     "Ein-Zustand-Anbindung (Schlüssel concept_reste + zwilling:ein_zustand_1213): gemeinsamOffen filtert offene Fakten der einheitlichen Datei außer Netz, sortiert nach Schwere/Frist; useGemeinsam abonniert zustand.js. Lohnfakten filtert der Server. Nur Lesen. · Nachgelesen 19.12 (Diff seit 93edc60ba5): A53-2 · E-9 (fix:v2_a53_rueckweg_1219, Leser v2A53An lokal seit A53-3 (c0b0b26225) : schalterAn(\"fix:v2_a53_rueckweg_1219\") aus lib/schalterKarte.js, try/catch → false (vorher Import aus v2/a53/schalter.js)) : gemeinsamOffen trägt fuerMich nur wenn AN und f.fuer_mich boolesch ; GemeinsameListe filtert über gemeinsamFiltern (conceptReste/gemeinsamFilter.js) mit useState nurMeins=true : zwei Knöpfe « Für mein Profil · n » / « Alle · n » (aria-pressed, kein <select>), leere Profilliste sagt « Für dein Profil ist nichts offen — n Punkte aus Vertretungen » ; ohne Filter (AUS) dieselbe Liste wie vorher. CSS .zgl-filter nur rem und 1px. Nur Ansicht, kein Schreiben, keine Paie."
+     "Ein-Zustand-Anbindung (Schlüssel concept_reste + zwilling:ein_zustand_1213): gemeinsamOffen filtert offene Fakten der einheitlichen Datei außer Netz, sortiert nach Schwere/Frist; useGemeinsam abonniert zustand.js. Lohnfakten filtert der Server. Nur Lesen. · Nachgelesen 19.12 (Diff seit 93edc60ba5): A53-2 · E-9 (fix:v2_a53_rueckweg_1219, Leser v2A53An lokal seit A53-3 (c0b0b26225) : schalterAn(\"fix:v2_a53_rueckweg_1219\") aus lib/schalterKarte.js, try/catch → false (vorher Import aus v2/a53/schalter.js)) : gemeinsamOffen trägt fuerMich nur wenn AN und f.fuer_mich boolesch ; GemeinsameListe filtert über gemeinsamFiltern (conceptReste/gemeinsamFilter.js) mit useState nurMeins=true : zwei Knöpfe « Für mein Profil · n » / « Alle · n » (aria-pressed, kein <select>), leere Profilliste sagt « Für dein Profil ist nichts offen — n Punkte aus Vertretungen » ; ohne Filter (AUS) dieselbe Liste wie vorher. CSS .zgl-filter nur rem und 1px. Nur Ansicht, kein Schreiben, keine Paie. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      38,
-     102,
-     "GemeinsameListe 'Auch in deiner Liste' (max. 9 Einträge) unter Mein digitaler Zwilling, mitGemeinsamerListe-HOC, NetzLeerWahr ersetzt 'Nichts wartet auf dich' wenn Liste nicht leer oder Netz nicht alles erledigt. Reine Anzeige, keine Stufe. · Nachgelesen 19.12 (Diff seit 93edc60ba5): A53-2 · E-9 (fix:v2_a53_rueckweg_1219, Leser v2A53An lokal seit A53-3 (c0b0b26225) : schalterAn(\"fix:v2_a53_rueckweg_1219\") aus lib/schalterKarte.js, try/catch → false (vorher Import aus v2/a53/schalter.js)) : gemeinsamOffen trägt fuerMich nur wenn AN und f.fuer_mich boolesch ; GemeinsameListe filtert über gemeinsamFiltern (conceptReste/gemeinsamFilter.js) mit useState nurMeins=true : zwei Knöpfe « Für mein Profil · n » / « Alle · n » (aria-pressed, kein <select>), leere Profilliste sagt « Für dein Profil ist nichts offen — n Punkte aus Vertretungen » ; ohne Filter (AUS) dieselbe Liste wie vorher. CSS .zgl-filter nur rem und 1px. Nur Ansicht, kein Schreiben, keine Paie."
+     104,
+     "GemeinsameListe 'Auch in deiner Liste' (max. 9 Einträge) unter Mein digitaler Zwilling, mitGemeinsamerListe-HOC, NetzLeerWahr ersetzt 'Nichts wartet auf dich' wenn Liste nicht leer oder Netz nicht alles erledigt. Reine Anzeige, keine Stufe. · Nachgelesen 19.12 (Diff seit 93edc60ba5): A53-2 · E-9 (fix:v2_a53_rueckweg_1219, Leser v2A53An lokal seit A53-3 (c0b0b26225) : schalterAn(\"fix:v2_a53_rueckweg_1219\") aus lib/schalterKarte.js, try/catch → false (vorher Import aus v2/a53/schalter.js)) : gemeinsamOffen trägt fuerMich nur wenn AN und f.fuer_mich boolesch ; GemeinsameListe filtert über gemeinsamFiltern (conceptReste/gemeinsamFilter.js) mit useState nurMeins=true : zwei Knöpfe « Für mein Profil · n » / « Alle · n » (aria-pressed, kein <select>), leere Profilliste sagt « Für dein Profil ist nichts offen — n Punkte aus Vertretungen » ; ohne Filter (AUS) dieselbe Liste wie vorher. CSS .zgl-filter nur rem und 1px. Nur Ansicht, kein Schreiben, keine Paie. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

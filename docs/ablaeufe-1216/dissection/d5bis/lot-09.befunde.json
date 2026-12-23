@@ -207,7 +207,7 @@
       "id": "D5.zustand.sinneFaktenMelden",
       "titel_de": "Sinne und Kompass melden gemessene Fakten in die gemeinsame Warteschlange",
       "ereignis": { "art": "signal", "text_de": "Ein Assistent oder der Kompass misst eine Abweichung (Unterkunft fehlt, Leerstand, Material unter Minimum, Statistik-Maßnahme fällig, Notation offen, Besetzung weicht ab, Planung Sakra/Funktion offen, Kraftstoff unplausibel, Fahrgemeinschaft).", "beleg": "src/modules/zwillingZustand/assistenten.js:409" },
-      "erkennung": { "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:135", "fehlt_de": "Serverseitige Messung ohne geöffnete App (Cron), heute nur wenn ein Schirm offen ist." },
+      "erkennung": { "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:136", "fehlt_de": "Serverseitige Messung ohne geöffnete App (Cron), heute nur wenn ein Schirm offen ist." },
       "signal": { "name": "zwilling_fakten_melden", "beleg": "src/modules/zwillingZustand/laden.js:58" },
       "schritte": [
         {
@@ -334,7 +334,7 @@
   ],
   "schreibgesten": [
     { "id": "zustand.faktenMelden", "beleg": "src/modules/zwillingZustand/laden.js:58", "schreibt": "RPC zwilling_fakten_melden (p_quelle assistent)", "profil": "angemeldetes Dispositions-Profil", "rechtZeile": "src/modules/zwillingZustand/laden.js:51" },
-    { "id": "zustand.kompassMelden", "beleg": "src/modules/zwillingZustand/zustand.js:156", "schreibt": "RPC zwilling_fakten_melden (p_quelle kompass)", "profil": "angemeldetes Dispositions-Profil", "rechtZeile": "src/modules/zwillingZustand/zustand.js:151" },
+    { "id": "zustand.kompassMelden", "beleg": "src/modules/zwillingZustand/zustand.js:157", "schreibt": "RPC zwilling_fakten_melden (p_quelle kompass)", "profil": "angemeldetes Dispositions-Profil", "rechtZeile": "src/modules/zwillingZustand/zustand.js:152" },
     { "id": "zustand.ereignisMelden", "beleg": "src/modules/zwillingZustand/laden.js:66", "schreibt": "RPC zwilling_ereignis_melden", "profil": "angemeldetes Profil", "rechtZeile": "src/modules/zwillingZustand/laden.js:64" },
     { "id": "zustand.ausfallMelden", "beleg": "src/modules/zwillingZustand/laden.js:77", "schreibt": "RPC zwilling_ausfall_melden", "profil": "einsatzleiter", "rechtZeile": "src/modules/zwillingZustand/laden.js:75" },
     { "id": "ln.planUploadVerbinden", "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:136", "schreibt": "Glocke ln_eingereicht + Anforderung schliessen", "profil": "mitarbeiter", "rechtZeile": "src/modules/zwillingZustand/uploadsVerbunden1214.js:131" },
