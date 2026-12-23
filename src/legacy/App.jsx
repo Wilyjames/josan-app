@@ -405,7 +405,7 @@ import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWa
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import NachfassMarke from "../modules/audit/components/NachfassMarke.jsx"; import { useNachfassRegarde } from "../modules/audit/nachfassRegarde.js"; const MaNkErklaerungen=faul(()=>import("../modules/audit/components/MaNkErklaerungen.jsx")); // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
 import { startpunktGeaendertNotif, startpunktMeldungAn } from "../modules/notifications/startpunktMeldung.js"; import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js"; import { zuweisungStill } from "../modules/einsatzsteuerung/planStille.js"; import { uhrzeitAenderungNotif } from "../modules/notifications/uhrzeitGlocke.js"; // 24.10 hotfix : la planification est SILENCIEUSE — l'avis d'affectation part du bouton, pas du geste qui ecrit (import pose sur une ligne existante, App.jsx est cite par numero de ligne)
-import { sicheresZiel, empfaengerMaAdresse } from "../modules/notifications/logic.js"; import { maMeldungSenden } from "../modules/notifications/maMeldung.js"; import { anrufHref } from "../lib/kontakt.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // W1-g 30.10 (Audit 01-B2) : Notfall, Problem, Absage läuten Glocke und Push
+import { sicheresZiel, empfaengerMaAdresse } from "../modules/notifications/logic.js"; import { glockeWegAn, glockeOeffnen, glockeNachWechsel, glockeNachWechselMerken } from "../modules/notifications/glockeWeg.js"; import { useVertretungHeute, mitVertretung } from "../modules/vertretung/vertretungHeute.js"; import VertretungStreifen from "../modules/vertretung/VertretungStreifen.jsx"; import { maMeldungSenden } from "../modules/notifications/maMeldung.js"; import { anrufHref } from "../lib/kontakt.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // W1-g 30.10 (Audit 01-B2) : Notfall, Problem, Absage läuten Glocke und Push
 import { useBestaetigung, useUnbestaetigt } from "../modules/bestaetigung/hooks.js"; import SchichtBestaetigung from "../modules/bestaetigung/components/SchichtBestaetigung.jsx"; import GanzeWocheLeiste from "../modules/bestaetigung/components/GanzeWocheLeiste.jsx"; import UnbestaetigtBoard from "../modules/bestaetigung/components/UnbestaetigtBoard.jsx"; import BestaetigungsStand from "../modules/bestaetigung/components/BestaetigungsStand.jsx"; import { seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/repository.js"; import { sKey as bstKey, wKey, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz, zaehlungVon, unbestaetigteVon, uhrzeitMarke } from "../modules/bestaetigung/logic.js"; import { schnappschuss as bstSchnappschuss } from "../lib/woche.js"; import { antwortFehlerMeldung } from "../modules/bestaetigung/kollisionGehalten.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
 // 03.09.2026 (14 h) — le §3.4 relu du SNAPSHOT, pour la garde de `tauschAnwenden`.
 // `index.js` n'en réexporte pas encore la variante « ausSnap » (renvoi « offen ») :
@@ -594,7 +594,7 @@ import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../module
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/repository.js"; import AushangWarnung from "../modules/anschlaege/components/AushangWarnung.jsx"; import { brettMigrationErlaubt, dispoLeser } from "../modules/anschlaege/logic.js";
-import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/logic.js"; import { useMaterial } from "../modules/material/hooks.js"; import { seedeDemoMaterial } from "../modules/material/repository.js"; import MaterialWaechter from "../modules/material/components/MaterialWaechter.jsx"; import { planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/bewegung.js"; const LagerAbgleich=faul(()=>import("../modules/material/components/LagerAbgleich.jsx")); import { artikelZuName, einheitlicherName } from "../modules/material/materialName.js"; import { engpassKurz, engpassDetail } from "../modules/material/lagerBedarf.js";
+import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; import { budgetStandard } from "../modules/standardwerte/katalog.js"; import { useStandardwerte } from "../modules/standardwerte/repository.js"; import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/logic.js"; import { useMaterial } from "../modules/material/hooks.js"; import { seedeDemoMaterial } from "../modules/material/repository.js"; import MaterialWaechter from "../modules/material/components/MaterialWaechter.jsx"; import { planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/bewegung.js"; const LagerAbgleich=faul(()=>import("../modules/material/components/LagerAbgleich.jsx")); import { artikelZuName, einheitlicherName } from "../modules/material/materialName.js"; import { engpassKurz, engpassDetail } from "../modules/material/lagerBedarf.js";
 // 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
 // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
 // lisent : une seule écriture de « ce que le plan demande », jamais deux.
@@ -1209,7 +1209,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // rôles. Après la page d'accueil (login), une PAGE DE CHOIX DU PROFIL s'affiche
   // pour ces comptes ; le choix est mémorisé pour la session (pas de re-demande
   // à chaque navigation). « Profil wechseln » (Mein Konto) y revient.
-  const droleList=useMemo(()=>droleListe(account),[account]);
+  const droleListEigen=useMemo(()=>droleListe(account),[account]);const vertretungHeute=useVertretungHeute(account,droleListEigen);const droleList=useMemo(()=>mitVertretung(droleListEigen,vertretungHeute),[droleListEigen,vertretungHeute]);
   const droleKey=account&&account.email?("josan_drole:"+emLow(account.email)):"josan_drole";
   // Choisit un profil → entre dans l'app avec ce rôle (et le mémorise).
   const chooseDrole=(d)=>{if(!droleList.includes(d))return;
@@ -1256,7 +1256,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // salarié — et la coquille dispo ne se dessine de toute façon pas sans
       // `data` (l.~3261). L'effet repasse quand `data` arrive.
       if(!data)return;
-      const ein=profilEinstieg({droleList,akte:eigeneFiche,gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});
+      const ein=profilEinstieg({droleList:droleListEigen,akte:eigeneFiche,gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});
       // Plusieurs mondes + aucun choix mémorisé → page de choix du profil.
       if(ein.ziel==="wahl"){setScreen("profilwahl");routedRef.current=true;return;}
       // Sa propre fiche (choix mémorisé, ou seul monde qui soit le sien).
@@ -3282,7 +3282,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         écran servait le trousseau de l'Administrator ; il sert désormais
         KEIN_PROFIL — 0 vue, l'écran « Mein Konto » et KEIN_PROFIL_TEXT. */}
     {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||KEIN_PROFIL} account={account}
-      droleList={droleList} onProfilwahl={(droleList.length>1||eigeneFiche)?zurProfilwahl:null} eigeneAkte={akteDesKontos}
+      droleList={droleList} onProfilWaehlen={chooseDrole} vertretung={vertretungHeute} onProfilwahl={(droleList.length>1||eigeneFiche)?zurProfilwahl:null} eigeneAkte={akteDesKontos}
       dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} dpEintragRef={dpEintragRef}
       dispoMsgs={dispoMsgs} setDispoMsgs={setDispoMsgs} dispoMsgsAnzeigen={setDispoMsgsS} showroom={showroom} setShowroom={setShowroom}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
@@ -4761,7 +4761,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     // la REGLE (`z.name`), jamais devine ici.
     if(z.view==="loehne"&&z.name)setSatzZiel({name:z.name,t:Date.now()});if(z.view&&z.tab)setTabZiel(tabZielFuer(z.view,z,allow));
     // Wortlaut 454 : un dossier passé par la cloche (le relais) s'ouvre lui-même.
-    if(z.dossierId){setDossierStapel(null);setSmartDossier(z.dossierId);}};
+    if(z.dossierId){setDossierStapel(null);setSmartDossier(z.dossierId);}};const glockeKlick=(n)=>glockeWegAn()?glockeOeffnen(n,{drole,menu:allow,droles:props.droleList,hauptprofil:props.account&&props.account.drole,name:(v)=>NAVG.flatMap(g=>g[1]).find(x=>x[0]===v)?.[1]},{oeffne:oeffneZiel,wechsle:props.onProfilWaehlen,toast:props.toast,frage,tt}):(glockeNeuLesen(n,{abfragen:queryClient}),oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow})));useEffect(()=>{const n=glockeNachWechsel(drole);if(n)glockeKlick(n);},[drole]);
   // ============================================================
   //  07.10.2026 · CLAUSE 407, LOT N1 — CHAQUE ENDROIT A UNE ADRESSE.
   //  (docs/KONZEPT-NAVIGATION-2026-10-07.md §3.1 ; clause 417 : 1A, 2B.)
@@ -5578,7 +5578,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={glockeWer} toast={props.toast} stammdaten={data&&data.stammdaten} wochen={data&&data.weeks}
-            onOpen={(n)=>{glockeNeuLesen(n,{abfragen:queryClient});return oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}));}}/>
+            onOpen={glockeKlick} droles={props.droleList} onAnderes={(n,p)=>{if(n)glockeNachWechselMerken(p,n);props.onProfilWaehlen(p);}}/>
           <button className="mbt" data-anker="schale-suche-oeffnen" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}><LinienIcon name="suche" size={18}/></button>
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
@@ -5590,7 +5590,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
       {/* Clause 407, lots N1 et N2 : le fil d'Ariane, toujours sous le titre, et
           « Link kopieren » au bout de sa ligne (dans la barre du haut il la
           faisait déborder à 1024 px, mesuré au navigateur). */}
-      <NavFaden teile={navFaden} onTeil={fadenGeste} onLink={linkKopieren} nav={NAV}
+      <VertretungStreifen vertretung={props.vertretung} drole={drole} eigenes={props.account&&(props.droleList||[]).includes(props.account.drole)?props.account.drole:(props.droleList||[])[0]} onWechsel={props.onProfilWaehlen}/><NavFaden teile={navFaden} onTeil={fadenGeste} onLink={linkKopieren} nav={NAV}
         favorit={istFavorit(merk,ortPfad)} onFavorit={favoritGeste}/>
       {/* n°281 : `fin` porte les factures SAISIES A LA MAIN — sans lui la loupe
           ne relit qu'une des deux portes par lesquelles l'argent entre. */}
@@ -15180,7 +15180,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
   const altRegelHinweis=(s)=>s&&s.altRegel
     ?`${s.altRegel} ${tt("Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.")}`
     :"";
-  const budget=+sd.fuelBudget||0;
+  const budgetStd=+sd.fuelBudget?0:budgetStandard(monthSum,selM),budget=+sd.fuelBudget||budgetStd;
   const copy=async(msg)=>{try{await navigator.clipboard.writeText(msg);}catch{
     const ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
     toast(tt("Bericht kopiert"));};
@@ -15241,7 +15241,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
         +(tage<tageGesamt?` (${tage}/${tageGesamt} ${tt("Tage in diesem Monat")})`:"")+`\n`;});
     t+=`\n*${tt("Summe")}: ${String(s.km.toFixed(1)).replace(".",",")} km · ${String(s.l.toFixed(1)).replace(".",",")} l · ${euro(s.eur)}*`;
     if(s.altRegel)t+=`\n⚠ ${s.altRegel} ${tt("Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.")}`;
-    if(budget)t+=`\n${tt("Budget")} ${euro(budget)}: ${Math.round(s.eur/budget*100)} % ${tt("verbraucht")}`;
+    if(budget)t+=`\n${tt("Budget")}${budgetStd?" (Standardwert)":""} ${euro(budget)}: ${Math.round(s.eur/budget*100)} % ${tt("verbraucht")}`;
     if(cmp!=null)t+=`\n${tt("Vergleich Vormonat")}: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`;
     t+=`\n\nJosan-Bahnbetrieb · ${tt("Kraftstoff")}`;return t;};
   const sendWA=(msg)=>{if(!msg)return toast(tt("Erst berechnen — keine Daten"),"warn");
@@ -15308,7 +15308,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
           <Kpi l={"km "+monthLabel(selM)} v={s.km.toFixed(0)}/>
           <Kpi l="Liter" v={String(s.l.toFixed(1)).replace(".",",")}/>
           <Kpi l="Kosten" v={euro(s.eur)} c={C.prim}/>
-          <Kpi l={budget?`Budget ${euro(budget)}`:"Budget (Parameter)"} v={budget?Math.round(s.eur/budget*100)+" %":"–"} c={budget&&s.eur>budget?C.red:C.slate}/>
+          <Kpi l={budget?`Budget ${euro(budget)}${budgetStd?" (Standardwert)":""}`:"Budget (Parameter)"} v={budget?Math.round(s.eur/budget*100)+" %":"–"} c={budget&&s.eur>budget?C.red:C.slate}/>
         </div>:<Empty>{tt("Für")} {monthLabel(selM)} {tt("noch keine Woche berechnet.")}</Empty>;})()}
       {canParam&&<div className="fin-form" style={{marginTop:10}}>
         <label className="lbl" style={{margin:0}}>{tt("Monats-Budget €")}<ZahlFeld className="inp" data-anker="kraftstoff-parametres" data-wert="budget" style={{width:110}} value={sd.fuelBudget||""}
@@ -15501,7 +15501,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
   // `offeneRueckgaben` — inventaire × mouvements QR —, jamais du Verlauf.
   // Alerte Engpass : matériel planifié absent/insuffisant au Lager (Einsatzplaner).
   const engpass=useMemo(()=>materialEngpass(mat.inventar,mat.bewegungen,data.weeks,{now:heute}),[mat.inventar,mat.bewegungen,data.weeks,heute]);
-  const inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{bewegungen:mat.bewegungen}),[mat.inventar,mat.bewegungen,verlauf]);
+  const stdWerte=useStandardwerte(),inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{bewegungen:mat.bewegungen}),[mat.inventar,mat.bewegungen,verlauf,stdWerte]);
   const radarW=radarWertDraussen(radar,inventar);   // 11-M1 : menge × preis par ligne, pas un preis par article
   const invNach=useMemo(()=>inventarRadar(inventar),[inventar]);
   const invK=useMemo(()=>inventarKennzahlen(inventar),[inventar]);
@@ -15892,8 +15892,8 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
               croire que le cas est couvert. Le cas, lui, est desormais dit
               ailleurs : `unterMindest` (rouge) et le Nachbestell-Radar. */}
           <td className="r mono b" style={{color:a.unterMindest?kvFarbe(C.red):undefined}}>{a.verfuegbar}</td>
-          <td className="r mono">{a.mindest??"–"}</td>
-          <td className="r mono">{a.preis?euro(a.preis):"–"}</td>
+          <td className="r mono">{a.mindest??(a.mindestStandard?`${a.mindestStandard} (Standardwert)`:"–")}</td>
+          <td className="r mono">{a.preis?euro(a.preis):a.preisStandard?`${euro(a.preisStandard)} (Standardwert)`:"–"}</td>
           <td className="fns">{a.standort||"–"}</td>
           <td className="no-print">{kannMaterial&&<><button className="linkbtn" aria-label={tt("Bearbeiten")} onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis,_basis:a})}>✎</button> <button className="linkbtn" aria-label={tt("Löschen")} data-anker="material-artikel-supprimer" data-id={a.id} onClick={()=>invLoeschen(a)}>🗑</button></>}</td>
         </tr>))}

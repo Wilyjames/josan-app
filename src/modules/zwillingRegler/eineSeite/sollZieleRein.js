@@ -10,12 +10,16 @@ export function eineSeiteSollAn() {
 }
 
 const liste = (v) => (Array.isArray(v) ? v : []);
+/** C2-EINSTELLEN W9 (23.12) : une valeur posée comme Standardwert (20261223150300), pas encore choisie par une personne. */
+export const istStandard = (s) => !!s && (s.standard === true || !!(s.abgeleitet && s.abgeleitet.standard === true));
+/** D'où vient un Soll : « Standardwert » | « von der Leitung » | « Startwert » (rien de posé). */
+export const sollHerkunftText = (s) => (!s ? "Startwert" : istStandard(s) ? "Standardwert" : "von der Leitung");
 
 /** La lecture des objectifs de profil → Map « profil:ziel » → { wert, stand } (vide si refus ou rien). */
 export function profilSollKarte(lesung) {
   const m = new Map();
   if (!lesung || lesung.fehler) return m;
-  for (const s of liste(lesung.soll)) if (s && s.profil && s.ziel && Number.isFinite(Number(s.wert))) m.set(`${s.profil}:${s.ziel}`, { wert: Number(s.wert), stand: s.stand || null });
+  for (const s of liste(lesung.soll)) if (s && s.profil && s.ziel && Number.isFinite(Number(s.wert))) m.set(`${s.profil}:${s.ziel}`, { wert: Number(s.wert), stand: s.stand || null, ...(istStandard(s) ? { standard: true } : null) });
   return m;
 }
 

@@ -3,6 +3,7 @@
 // + congés + m2/fix-conges), et chacun de ses noms libres se résout vers la MÊME source (même fichier, même export).
 // Neutre avant le déplacement (lit App.jsx), il doit rester vert après (lit src/modules/stammdaten/StammdatenSchirm.jsx).
 // T36_FIXTURE=schreiben réécrit la fixture — à ne faire QUE sur la base, jamais après le déplacement.
+import { WAS_FEHLT_1223_STAMM_TEXT } from "./_1223-was-fehlt-stamm.js";   // C2-EINSTELLEN 8 (AUS)
 import { describe, it, expect } from "vitest";
 import { readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
@@ -12,7 +13,7 @@ const MODUL = "src/modules/stammdaten/StammdatenSchirm.jsx";
 const FIX = new URL("./fixtures/stammdaten-e1.json", import.meta.url);
 // Décision A (12.11 09:54Z) : rechtUmschalten et rechteStandard restent dans App.jsx l.18485–18493 (le drehbuch les cite).
 const ERSATZ = [{ aufruf: "  const {rechtUmschalten,rechteStandard}=rechteGesten(", von: 18485, bis: 18493 }];
-const a = analyse("Stammdaten", MODUL, ERSATZ, [...A3_1223_STAMM_TEXT, ...P6_MAIL_1223_STAMM_TEXT, ...MA_ANLAGE_1218_STAMM_TEXT, ...KONTEN_HOTFIX_1213_STAMM_TEXT, ...KONTO_GROS1_1208_STAMM_TEXT, ...nomsDerRueckgabe(MODUL), ...G2_STAMM_TEXT, ...noms4Rueck(MODUL), ...DESIGN_STAMM_5_TEXT]);   // rot-j 10.12 : les correctifs du 08.12 (t36/_1208-stamm.js) défaits en premier   // design-stamm-5 : les 5 corrections voulues, ramenées à leur forme d'avant (t36/_design-stamm-5.js)
+const a = analyse("Stammdaten", MODUL, ERSATZ, [...WAS_FEHLT_1223_STAMM_TEXT, ...A3_1223_STAMM_TEXT, ...P6_MAIL_1223_STAMM_TEXT, ...MA_ANLAGE_1218_STAMM_TEXT, ...KONTEN_HOTFIX_1213_STAMM_TEXT, ...KONTO_GROS1_1208_STAMM_TEXT, ...nomsDerRueckgabe(MODUL), ...G2_STAMM_TEXT, ...noms4Rueck(MODUL), ...DESIGN_STAMM_5_TEXT]);   // rot-j 10.12 : les correctifs du 08.12 (t36/_1208-stamm.js) défaits en premier   // design-stamm-5 : les 5 corrections voulues, ramenées à leur forme d'avant (t36/_design-stamm-5.js)
 if (process.env.T36_FIXTURE === "schreiben") writeFileSync(FIX, JSON.stringify({ sha: a.sha, zeilen: a.text.split("\n").length, aufloesung: a.aufloesung }, null, 1) + "\n");
 const soll = JSON.parse(readFileSync(FIX, "utf8"));
 

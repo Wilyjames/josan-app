@@ -26,7 +26,8 @@ export const teil = {
     const [regeln, sd, fp, tank, uk, matrix, projekte, wirt] = await Promise.all([oder(() => UR.unterkunftEntscheidungRegelnRepository.lesen()), kv('app:stammdaten', null), kv('state:fuhrpark', {}), kv('state:fuelreq', {}),
       kv(UR.UNTERKUNFT_ENTSCHEIDUNG_KEY, {}), kv(ER.DISTANZ_KEY, {}), kv(PL.PROJEKTE_KEY, []), K.einmal(`wirtschaft:${sicht}`, () => oder(async () => WL.wirtschaftLesen({ heute: K.heute, gleich: (await merkVon(K)).gleich, kosten: sicht })))])
     const S = sd || {}, einst = (fp && fp.einstellungen) || {}, adressen = S.baustellenAdr || {}, eintraege = (matrix && matrix.eintraege) || null
-    const R = regeln ? E.regelMitKraftstoff(regeln, { verbrauchL100: Number(einst.verbrauchAuto) > 0 ? einst.verbrauchAuto : S.verbrauch, preisEurL: S.preis }) : null
+    const satz = await oder(async () => (await import('../../../standardwerte/repository.js')).standardLaden())
+    const gelesen = regeln ? E.regelMitKraftstoff(regeln, { verbrauchL100: Number(einst.verbrauchAuto) > 0 ? einst.verbrauchAuto : S.verbrauch, preisEurL: S.preis }) : null, R = satz ? (await import('../../../standardwerte/katalog.js')).fahrtMitStandard(gelesen, satz) : gelesen
     const anfragen = tank ? FR.leitstandAus(FR.norm(tank)).anfragen : null, entscheidungen = uk ? liste(uk.entscheidungen) : null
     const orte = [...new Set([...Object.keys(adressen), ...liste(projekte).flatMap((p) => liste(p && p.baustellen))].map((x) => String(x).trim()).filter(Boolean))]
     const km = W.kmAusAnfragen(anfragen), tarif = W.tarifAus(R, { toleranzGelesen: !!tank }), vertrag = W.vertraegeAus(projekte, wirt && wirt.bild)
@@ -40,7 +41,8 @@ export const teil = {
       vergleich: { fahrt: W.vergleichFahrt(anfragen, { genehmigt: KL.istGenehmigt, ortVon: TG.tankBaustelle }), nacht: W.vergleichNacht(entscheidungen) },
       fehlt: [...[[tank, 'Tankanfragen'], [sd, 'Stammdaten'], [fp, 'Fuhrpark'], [matrix, 'Gemessene Strecken'], [uk, 'Entscheidungen zur Unterkunft'], [projekte, 'Projekte'], [wirt, 'Kosten der Projekte']].filter(([x]) => x == null).map(([, w]) => `${w}: nicht gelesen`), ...W.wirtschaftFehlt(wirt && wirt.bild, { sicht, plan }), ...tarif.fehlt],
     }
-    return { KOSTENWELT: sicht ? welt : W.ohneBetraege(welt) }
+    // C2-EINSTELLEN W8 : prix standard d'une nuit et d'un véhicule, à part (jamais mêlés à `nacht`, les prix payés) ; clé éteinte : rien de plus
+    return { KOSTENWELT: !sicht ? W.ohneBetraege(welt) : satz ? { ...welt, standard: { nacht: satz.nacht.wert, fahrzeug: satz.fahrzeug.wert } } : welt }
   },
 }
 const liste = (x) => (Array.isArray(x) ? x : [])
