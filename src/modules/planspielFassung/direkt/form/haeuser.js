@@ -16,7 +16,7 @@ const eindeutig = (l) => [...new Set(l)]
 
 /**
  * @param {object} e  BAU, EINZEL, STAMM (Pflicht) ; SAKRA, BSALT (oder null = nicht gelesen) ; heute = JJJJ-MM-TT
- * @returns {{ D1: object, KENN: object }}  KENN: Kennung der App → [[Haus, Raum, Ding], …]
+ * @returns {{ D1: object, KENN: object, DINGE: object[][] }}  KENN: Kennung der App → [[Haus, Raum, Ding], …] ; DINGE[i]: die Objekte der App hinter dem Ding i, je Haus (für die Handgriffe: gesten/form.js)
  */
 export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, heute }) {
   const modell = (h) => { const m = h === 'sakra' ? SAKRA && SAKRA.sakra : h === 'unterkunft' ? SAKRA && SAKRA.unterkunft : (BAU[PROFIL[h] || h] || {}).m; return m && m.achse ? m : null }
@@ -33,12 +33,13 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   const lk = (id) => { const [a] = id.split(':', 1), z = id.slice(a.length + 1); return a === 'baustelle' && bsNr.has(z) ? 'bs.' + bsNr.get(z) : a === 'mitarbeiter' && maNr.has(z) ? 'ma.' + maNr.get(z) : id }
 
   /* Dinge: jedes nur einmal */
-  const O = [], OM = new Map(), NUM = new Map(), KENN = {}
+  const O = [], OM = new Map(), NUM = new Map(), KENN = {}, DINGE = []
   const merke = (id, h, r, i) => { if (!id) return; const l = KENN[id] = KENN[id] || []; if (!l.some((x) => x[0] === h)) l.push([h, r, i]); const k = /^schicht:\d{4}-\d\d-\d\d:(\d+-\d+)$/.exec(id); if (k) merke('schicht:' + k[1], h, r, i) }
   const nimm = (o, h) => {
     const d = ding(o, h, lk)
     if (o.art === 'schicht') { const z = bsNam.get(d.n.toLowerCase()); if (z) { d.l = d.l.filter((x) => !/^baustelle:/.test(x)); if (!d.l.includes(z)) d.l.unshift(z) } }
-    const k = JSON.stringify(d); let i = OM.get(k); if (i == null) { i = O.length; O.push(d); OM.set(k, i) }
+    const k = JSON.stringify(d); let i = OM.get(k); if (i == null) { i = O.length; O.push(d); OM.set(k, i); DINGE.push([]) }
+    if (!DINGE[i].some((x) => x.o === o)) DINGE[i].push({ o, h })
     if (o.id && !NUM.has(o.id)) NUM.set(o.id, i)
     return i
   }
@@ -114,5 +115,5 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   const fz = H.fuhrpark.r.flatMap((r, ri) => r.d.map((i) => [i, ri])).filter(([i]) => /wagen|bus/.test(O[i].a)).map(([i, r], k) => ({ i, r, k }))
   for (let i = 0; i < N.length; i++) N[i] = N[i].replace(/^Bildschirm (\w+)$/, (_, x) => FENSTER[x] || x)
   const inh = L((modell('zwilling') || {}).inhalte), bauStand = [inh.filter((x) => x.stand === 'gebaut' && ['ablauf', 'signal', 'geste', 'schirm', 'haus'].includes(x.art)).length, inh.filter((x) => x.stand === 'noch nicht gebaut').map((x) => s(x.name))]
-  return { D1: { bauStand, o: O, n: N, h: H, def, bs, ma, fz, achseBs, achseMa, bahn, bruecke, ...(ng.length ? { ng } : {}) }, KENN }
+  return { D1: { bauStand, o: O, n: N, h: H, def, bs, ma, fz, achseBs, achseMa, bahn, bruecke, ...(ng.length ? { ng } : {}) }, KENN, DINGE }
 }
