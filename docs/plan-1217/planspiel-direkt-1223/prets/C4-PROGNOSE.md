@@ -1,5 +1,22 @@
 FINI · Bauer `kom` + prévisions datées · c4/direkt-prognose-1223 @ 8d844b828b0 · égalité 3/3 · 12 à 31 ms (base du banc)
-EN COURS (23.12., ordre de COORD4) · Bauer `zeit` (`Z_zeit` : heures prévues, heures réelles, carburant, registre des prévisions) · C2-PLAN-STUNDE : ne pas le faire, c’est chez moi
+FINI · Bauer `zeit` (`Z_zeit`) + page · c4/direkt-zeit-1223 @ eaec4779e1e (= essai h96 @ 31d3d7ef1dd + mon lot) · 15 profils et tous les mondes rejoués : 0 montant interdit
+
+## Bauer `zeit` → Z_zeit : FINI
+- Code : `direkt/bauer/zeit.js` + `direkt/form/zeit.js`. **Migration à poser avant** : `20261222188200_planspiel_zeit_lesen_1223.sql` (lecture seule, droits du compte, inverse fourni). Sans elle, `zeit` est « nicht gelesen ».
+- Contenu : heures prévues et déclarées par semaine, réponses par semaine, demandes de plein, logement (nombres), ce que l'app a retenu. Ni nom, ni motif, ni paie.
+- **Une source manque → `null`** et sa raison dans `nichtGelesen` : « nicht gelesen » ou « für dein Profil nicht sichtbar ». Jamais un faux 0. Chaque profil vérifié contre ce que la base lui montre.
+- **Calculs de l'app** : heures nettes par `lib/pauseRegel.js` (la règle du serveur), réponses par la fonction du Gedächtnis, demandes par `fuelreqRein.js`.
+- **Égalité avec `zeit-bauen.py`** (`gleich-zeit.mjs`, monde du banc dérangé exprès) : tout égal, sauf les heures prévues (l'app retire 60 minutes dès 10 heures, l'original 45) et un arrondi d'un dixième. `app.kette.bis` n'est pas livré : la page ne le lit pas.
+- Différence voulue : l'original compte toutes les lignes de `state:fuelreq` ; ici seulement les demandes.
+- **Page** (bus, `seite/kommt.js` et `teile/b10-voraus.js`) : supporte chaque série absente. Bâtie dans cinq états (sans `zeit`, plein, vide, tout refusé, sans plan ni carburant), à 1440 et 390 : aucun « undefined », aucune erreur, rien ne déborde. **À rebâtir par C4-PLAN-WIRTSCHAFT.**
+- **À relire par K12** : `direkt/ohneBetraege.js`, une ligne de plus dans `fuerProfil`. Les montants des demandes sont des nombres nus dans une liste, le filtre ne pouvait pas les reconnaître : `zeit.tank` part à `null` sans droit au Tankgeld.
+- **Pour l'hôte (COORD2)** : `STUECKE` (`host/protokoll.js:26`) ne contient pas `zeit` : si sa lecture échoue plus tard, la page perd la dernière valeur au lieu de la garder. Pas changé.
+- Réuni par COORD4 dans 401a36d27bf. Reste à prendre : e1c2c0a17a8, seulement le script d'essai `zeit-app.mjs`.
+- **Dans l'app montée** (`zeit-app.mjs`, essai 401a36d27bf, page bâtie depuis le bus @ 493ddd14b15, direction, 1440 et 390, vrais clics) : 70/70. Avec la migration : 24 semaines prévues et déclarées, toutes les séries là. **Sans la migration** : « Zeitachse: nicht gelesen » en haut, « Messreihen: nicht gelesen » dans le registre ; 127 maisons, 13 Fälle et les quatre modes vivent, aucune erreur de page, rien de nouveau écrit.
+- Trouvé par cet essai et corrigé (493ddd14b15) : sans `zeit`, l'en-tête disait « Rückrechnung: 0 » et les Bahnhöfe disparaissaient. **La page est donc à rebâtir une dernière fois.**
+- Environ 0,3 s sur le banc. Pas essayé : la vraie base.
+- Tests de `planspielFassung` : 834 verts en UTC (31d3d7ef1dd), 831 en heure de Berlin (739fd6004e3). `rechte.test.js:30` (C2-KONZEPT-RECHTE) a été rouge une fois pendant que le banc chargeait la machine, puis vert trois fois de suite, seul : pas reproduit, cause non établie.
+- ESLint : rien dans mes fichiers ; 4 erreurs ailleurs (`einstieg/Direkt.jsx:14`, `laden.js:26, 36, 39`), à l'hôte.
 
 ## 1. Bauer `kom` → Z_kom
 - `direkt/bauer/kom.js` ; égal au script d'origine (joué tel quel dans le test) sur trois mondes inventés : semaine courante, nuit du Nouvel An (KW 53), été.
@@ -60,20 +77,20 @@ La chaîne entière produit les entrées ; les scripts d'origine du bus lisent e
 - `r1-welten.mjs` de K8 garde son nom ; le mien s'appelle maintenant `r1-schreibprobe.mjs`.
 
 ## Gardien de la chaîne (tenu à jour) · état du 23.12.2026, essai h96
-**Verdict : `c4/direkt-h96-essai-1223` @ 934624dc212 : aucun montant interdit ne sort vers la page (15 profils sur 15 en sortie 0), aucun échec avec des données.**
-Outil : `scripts/planspiel-direkt-1223/kette-waechter.mjs` (c4/direkt-prognose-1223 @ 18ba3a9ad3c ou plus récent), à jouer dans la réunion. Arbre : l'essai seul, sans autre lot, aucun conflit.
+**Verdict : essai h96 @ 31d3d7ef1dd + `zeit` (eaec4779e1e) : aucun montant interdit ne sort vers la page (15 profils sur 15 en sortie 0), aucun échec avec des données.**
+Outil : `scripts/planspiel-direkt-1223/kette-waechter.mjs` (c4/direkt-zeit-1223), à jouer dans la réunion. Arbre : l'essai et mon lot, aucun conflit.
 
 | Monde (direction) | Finis | Un passage |
 |---|---|---|
-| Semaine courante | 75/75 | 23,7 s, puis 15,6 et 15,4 s |
-| Nouvel An | 75/75 | 19,5 s |
-| Sans plan | 75/75 | 15,6 s |
-| Aucun véhicule | 75/75 | 21,0 s |
-| Base sans données | 31 finis, 5 en échec, 39 non lancés | 7,1 s |
+| Semaine courante | 76/76 | 25,9 s, puis 18,4 et 18,0 s |
+| Nouvel An | 76/76 | 24,9 s |
+| Sans plan | 76/76 | 18,6 s |
+| Aucun véhicule | 76/76 | 24,1 s |
+| Base sans données | 31 finis, 5 en échec, 40 non lancés | 8,7 s |
 
-- Aucune valeur malade. Droits vérifiés à chaque passage. Durées du banc, deux essais à la fois. Lectures d'un passage : 418, contre 501 à 997eca7f20e.
-- **Les plus lents** : 1er passage `szenen` 4,7 s, `bau` 4,5 s, `quellen` 3,3 s ; ensuite `szenen` 4,1 à 4,3 s, `bau` 2,4 s, `quellen` 1,0 s.
-- **Profils** : `chefin` et `master` 75 finis ; les 13 autres 73 finis et 2 « für dein Profil nicht sichtbar » (`einst_pult`, `netzv`).
+- Aucune valeur malade. Droits vérifiés à chaque passage. Durées du banc, deux essais à la fois. Lectures d'un passage : 422 au premier, 387 ensuite.
+- **Les plus lents** : 1er passage `szenen` 4,8 s, `bau` 4,1 s, `quellen` 3,9 s ; ensuite `szenen` 5,1 à 5,3 s, `bau` 2,6 à 2,7 s, `quellen` 1,2 s.
+- **Profils** : `chefin` et `master` 76 finis ; les 13 autres 74 finis et 2 « für dein Profil nicht sichtbar » (`einst_pult`, `netzv`).
 - **Base sans données** : les cinq échecs disent « nicht gelesen » : `appstand`, `woche` (C2-PLAN-QUELLEN), `einzel` (C2-PS-INTERIEURS-3), `vergangen` (C2-LUECKEN-A), `lnGeld` (K2).
 
 ### `kom` et « Invalid time value » (vu par K2)

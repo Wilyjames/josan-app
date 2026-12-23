@@ -42,3 +42,8 @@ Arbre local = c2/direkt-lauf + dinge + einstellen + sakra + stunde (72/72 tests)
 - quellen, eingang, graph, faden, einst_katalog, einst_auswahl, einst_wirkung, einstellen, sakra : « fertig » partout. Aucun NaN, `undefined` ni « Invalid Date » dans leurs résultats. La semaine passe à KW 53 juste après minuit.
 - Semaine vide : somme null et « Wochenplan nicht gelesen ». La semaine n'est simplement pas dans la fenêtre lue ; pour la semaine en cours sans plan, le mot juste serait « kein Plan ». À voir avec C2-NICHT-GELESEN.
 - `stunde` : pas joué (il lui manque BAU, FILES, PROFIL15, MOTTEIL2, pas encore livrés).
+
+## Ajouté par C4-ABNAHME-3 (à la demande de COORD4) : G1, corrigé
+« An den Tagesbericht erinnern » ouvrait « Berichte », qui renvoie lui-même ailleurs. Il ouvre maintenant « Tagesbericht · Stand » : la personne en retard y est, avec « Erinnern ». « Tagesberichte ansehen » ouvre « Tagesberichte Team » (testé en Node seulement).
+c4/direkt-g1-tagesbericht-1223 @ 8ab3a813d1a, un commit sur 2e7c3276b4d : `gesten/tabelle.js`, `gesten/form.js`, un test. Pour ces deux noms, la table passe avant l'adresse du modèle (`TABELLE_ZUERST`). Vu dans l'app montée à 390 et 1440, direction, Retour compris.
+Reste à vous, G2 : « Problem klären » (Fahrzeug nicht nutzbar) ouvre l'onglet « Vorschläge » ; « Leistung abrechnen » et « Offene Leistungsnachweise ansehen » ouvrent la semaine sans le projet.

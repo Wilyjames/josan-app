@@ -1,0 +1,37 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/bezug.js b/docs/plan-1217/planspiel-direkt-1223/seite/bezug.js
+index 68f4a059f2d..58b791565c0 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/bezug.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/bezug.js
+@@ -62,8 +62,8 @@ const BEZUG = (() => {
+     const b = h.antwort === 'b' && ersB >= 0 ? 1 : 0, p = b ? ersB : ers, S3 = strecken(p), wahl = h.fahrt === 'ohne' || h.fahrt === 'app' ? null : S3.find(q => q.k === h.km) || S3[0] || null, v = h.fahrt === 'fuss' ? Zt.fussKmh : kmh();
+     const app = h.fahrt === 'app';
+     const N = h.fahrt === 'ohne' ? null : app ? (b ? null : FA.minuten) : h.min != null ? h.min : wahl && v ? Math.max(1, Math.round(wahl.km / v * 60)) : null, fahrtDa = N != null, eigen = fahrtDa && !app && h.min != null;
+-    /* Die Fahrt allein genügt nicht: Braucht sie nach der Regel ein Bett und ist keines vergeben, fährt niemand ab. Das Urteil der App (app) hat das Bett schon geprüft. */
+-    const bettZu = fahrtDa && !app && bettNoetig({ N, app, eigen, wahl }) && !(KA[b] && KA[b].bett && KA[b].bett.art === 'belegt'), machbar = fahrtDa && !bettZu;
++    /* Die Fahrt allein genügt nicht: Braucht sie nach der Regel ein Bett und ist keines vergeben, fährt niemand ab. Das gilt auch, wenn die App die Abfahrt schon freigibt. */
++    const bettZu = fahrtDa && bettNoetig({ N, app, eigen, wahl }) && !bettDa(b), machbar = fahrtDa && !bettZu;
+     const zus = nah(zuMin(b ? Zt.antwortB : Zt.antwortA)), abf = machbar ? zus : null, ank = machbar ? abf + N : null, spaet = ank == null ? null : Math.max(0, ank - Zt.von), kommt = machbar && spaet < Zt.dauer && ank < ENDUHR;
+     const gerettet = kommt ? Zt.gerettet[spaet] : 0, verloren = MIN - gerettet, ausgang = !kommt ? 'gescheitert' : b ? 'ausweich' : spaet > 0 ? 'verspaetet' : 'gelungen';
+     /* die Karte: Sekunde der Zusage (Weg A 36 s, Weg B 45 s), der Ankunft, des Schichtbeginns und des Wechsels vom Auto auf die letzten Meter zu Fuß */
+@@ -108,8 +108,10 @@ const BEZUG = (() => {
+   const FZS = () => (fz != null ? 'Eingetragen ist das Fahrzeug ' + OBJ[fz].n + '.' : 'Für die Schicht ist kein Fahrzeug eingetragen.');
+   const FUNKS = () => { const a = D.funk.baustelle.length, l = D.funk.lager.length; return (a ? zahl(a, 'Funkgerät ist', 'Funkgeräte sind') + ' schon auf der Baustelle' : 'Auf der Baustelle ist kein Funkgerät eingetragen') + (l ? ', ' + zahl(l, 'liegt', 'liegen') + ' im Lager bereit.' : ', im Lager liegt keins für sie bereit.'); };
+   const bettNoetig = L => { const g = typeof KOSTEN !== 'undefined' && KOSTEN.bettRegel ? KOSTEN.bettRegel() : { km: 400, min: 180 }; return L.N >= g.min || (L.app && FA.km != null && FA.km >= g.km) || (!L.eigen && !!L.wahl && L.wahl.km >= g.km); };
+-  const bettWort = () => { const L = lauf(); if (!L.fahrtDa) return D.bett.stand === 'pruefen' ? 'zu prüfen (' + D.bett.gruende.join(', ') + ')' : D.bett.kandidat ? 'nach der Regel der App nötig' : 'nach der Regel der App nicht nötig';
+-    const g = typeof KOSTEN !== 'undefined' && KOSTEN.bettKurz ? KOSTEN.bettKurz() : 'Fahrt über 3 Std. oder 400 km'; return bettNoetig(L) ? `zu suchen (${g})` : `nicht nötig (${L.h.fahrt === 'fuss' ? 'Weg' : 'Fahrt'} ${L.N} Min. in der Probe; ein Bett braucht es erst bei: ${g})`; };
++  /* vergeben: vom Rechenkern belegt oder, für den ersten Weg, von der App nachgewiesen (D.bett.vergeben) */
++  const bettDa = b => (!!KA[b] && !!KA[b].bett && KA[b].bett.art === 'belegt') || (!b && !!D.bett && D.bett.vergeben === true);
++  const bettWort = () => { const L = lauf(); if (!L.fahrtDa) return D.bett.stand === 'pruefen' ? 'zu prüfen (' + D.bett.gruende.join(', ') + ')' : D.bett.kandidat ? 'nach der Regel der App nötig, ' + (D.bett.vergeben ? 'vergeben' : 'nicht vergeben') + ' (' + D.bett.gruende.join(', ') + ')' : 'nach der Regel der App nicht nötig';
++    const g = typeof KOSTEN !== 'undefined' && KOSTEN.bettKurz ? KOSTEN.bettKurz() : 'Fahrt über 3 Std. oder 400 km'; return bettNoetig(L) ? (bettDa(L.b) ? `vergeben (nötig: ${g})` : `zu suchen, nötig (${g})`) : `nicht nötig (${L.h.fahrt === 'fuss' ? 'Weg' : 'Fahrt'} ${L.N} Min. in der Probe; ein Bett braucht es erst bei: ${g})`; };
+   const stdA = () => stdM(D.summe.minuten);
+ 
+   /* ---------- der Zustand zu einer Sekunde der Karte: folgt allein aus der Rechnung und der Zeit ---------- */
+@@ -132,7 +134,7 @@ const BEZUG = (() => {
+       ['einweisung', LB('einweisung'), 'ng', 'App', 'Für diese Schicht liest der Rechenkern keine Einweisung.'],
+       ['fahrzeug', LB('fahrzeug'), tr, L.fahrtDa && !L.app ? 'Probe' : 'App', L.app && L.machbar ? 'Die App hat zum Fahrzeug nichts offen. ' + FZS() : L.fahrtDa ? (auto ? 'Eigenes Auto, Führerschein bestätigt (Probe). In der App ist für die Schicht kein Fahrzeug eingetragen.' : 'Zu Fuß: kein Fahrzeug nötig (Probe).') : `${FZS()} Führerschein von ${nP}: ${kand.schein === 'gueltig' ? 'gültig' : 'nicht eingetragen'}.`],
+       ['fahrt', LB('fahrt'), tr, L.fahrtDa && !L.app ? 'Probe' : 'App', L.bettZu ? `${artW(L, 1)} (Probe): ${L.N} Min. (${herkunft(L)}). Die Abfahrt ist gesperrt: ${zuGrund(L)}.` : L.machbar ? fahrtWort(L) : URT && URT.fahrt ? 'Fahrzeit: ' + fahrtApp() + '. Die Abfahrt ist trotzdem gesperrt: ' + zuGrund() + '.' : 'Die Fahrzeit ist nicht gelesen. Keine Fahrt ist bestätigt.'],
+-      ['unterkunft', LB('unterkunft'), L.bettZu ? (tot ? 'aus' : 'fehlt') : L.machbar ? (bettNoetig(L) ? 'offen' : 'okP') : 'offen', L.fahrtDa ? 'Probe' : 'App', 'Bett: ' + bettWort() + '.' + (kand.bett ? ' Rechenkern: ' + kand.bett.text + '.' : '')],
++      ['unterkunft', LB('unterkunft'), L.bettZu ? (tot ? 'aus' : 'fehlt') : L.machbar ? (bettNoetig(L) ? 'ok' : 'okP') : 'offen', L.fahrtDa ? 'Probe' : 'App', 'Bett: ' + bettWort() + '.' + (kand.bett && kand.bett.art !== 'nicht_noetig' ? ' Rechenkern: ' + kand.bett.text + '.' : '')],
+       ['material', LB('material'), 'ng', 'App', 'Für diese Schicht prüft der Rechenkern kein Material. ' + FUNKS()],
+     ];
+     const br = {}; if (i >= 3) bed.forEach(([k, , w]) => { if (BRK[k]) { if (w === 'aus' || (w === 'fehlt' && zus)) br[k] = 'x'; else if (w === 'fehlt' || w === 'offen') br[k] = 'w'; } });

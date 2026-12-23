@@ -1,4 +1,43 @@
-EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ 46661506072 · **h95 en ligne : V1 et V2 confirmés dans l'app même ; corrigés dans la page du bus à 04:22, à remettre en ligne** · M3 et E1 : `prets/ABNAHME3-M3-seite.patch`, `ABNAHME3-E1-h95.patch` · h96 : Handgriffe rejoués sur la réunion d'essai, en cours
+EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ efdb0c9ff11 · **h95b en ligne (d34c380c434) : BON** · **h96, réunion d'essai 31d3d7ef1dd : direction et Einsatzleiter joués, rien ne bloque** ; à corriger : G1, G2 (direction), P1 à P3 (Einsatzleiter, avant de lui ouvrir la page)
+
+# h96, tête 31d3d7ef1dd : l'Einsatzleiter en entier (23.12.2026, 05:40)
+
+La porte est ouverte pour lui **dans ma copie seulement** ; la vraie reste à la direction et à l'Administrator (décision H2). App montée, base inventée, page du bus.
+
+- **Il entre maintenant** : ville ouverte en 12 à 13 s, 24 maisons à 1440 et 390, 0 erreur de page. `motoren3` et `einst_pult` ne l'arrêtent plus (H2 levé).
+- **0 montant** dans les données de sa page (direction : 90).
+- Handgriffe à 390, un par maison : 12 sur 13 ouvrent l'écran prévu et le Retour rend la même pièce ; le 13e est P3. Onze maisons n'ont rien d'ouvert pour lui.
+- Direction, même tête, à 390 : 23 sur 23 (Teamleiter n'a rien d'ouvert).
+- Les Frist manquantes ont disparu pour l'Einsatzleiter. Restent 15 choses sans l'une des cinq réponses, 5 sans Handgriff, et toutes les cinq disent pourquoi (« Dein Profil hat hier keinen Handgriff »).
+
+| N° | Vu par l'Einsatzleiter | Pour |
+|---|---|---|
+| **P1, trompe** | Finanzen dit « **Alles in Ordnung.** » alors que six pièces sur sept sont « für dein Profil nicht sichtbar ». Chez la direction : « An 1 Stelle geht es nicht weiter, 11 warten. » Piste, non essayée : la règle du vert dans `echt.js` cherche « nicht gelesen », pas « nicht sichtbar ». | COORD2 / C2-KONZEPT-RECHTE |
+| **P2, trompe** | Katalog der Signale : en haut « Die offenen Fälle sind nicht gelesen. », mais trois pièces disent « Hier liegt gerade nichts. » | C2-NICHT-GELESEN |
+| **P3, petit** | Der Zwilling lui propose « In „Abläufe“ klären », puis répond « Dieses Fenster ist für dein Profil nicht offen. » : vrai, mais le bouton ne devrait pas être là. | C2-PLAN-DINGE |
+
+À éclaircir (C2-KONZEPT-RECHTE) : la ville lui dit « QM : für dein Profil nicht sichtbar », alors que le menu de l'app lui montre « Qualitätsmanagement ». Pas creusé.
+
+# h95b EN LIGNE, vérifiée dans son app (23.12.2026, 05:05)
+
+d34c380c434, page 83191921, direction, base inventée, données anonymes, Chromium complet : 390×844, 844×390, 820×1180, 1440×900, avec et sans plein écran, **tout vert**. La fiche se tire au doigt jusqu'aux Handgriffe, le message reste dans l'image. 24 maisons à 1440 et 390, avec et sans plein écran : 0 erreur de page. Comparées à la page d'avant (20c5b6b5), sans plein écran : mêmes pièces, mêmes choses, mêmes manques, aucun écart. Pas essayé : un vrai téléphone, un iPhone, les vraies données.
+
+# h96 : chaque sorte de Handgriff, à 390 (réunion d'essai 2aa408dab43)
+
+« Est-ce l'écran de la chose choisie ? » 91 sortes (nom + écran visé), un vrai toucher pour chacune, puis le Retour. **91 sur 91 : l'écran est celui prévu, et le Retour rend la même maison et la même pièce.**
+
+| La chose choisie, dans l'écran ouvert | Combien |
+|---|---|
+| dans l'image tout de suite (Wochenplan ouvert sur la case, Leistungsnachweis sur le jour) | 38 |
+| sur l'écran, mais plus bas ; la page dit « suchst du dort: … » | 39 |
+| son nom n'y est pas ; la page dit aussi de chercher | 14 |
+
+(Comptes après un second essai de 14 gestes, avec un découpage des noms plus juste. Parmi les 14, trois visent une chose que le second essai a trouvée avec un autre geste (« Genehmigen », « Ablehnen », « Vorschlag ablehnen ») ; sept autres sont des messages ou des groupes, « TÜV wird fällig », « 3 Personen », sans nom propre à trouver. Restent G1 et G2.)
+
+- **G1, mauvais écran (C2-PLAN-DINGE)** : « An den Tagesbericht erinnern » ouvre « Berichte », qui dit lui-même : « Die täglichen Berichte der Büros stehen unter „Digitaler Zwilling“. » Remède proposé, non essayé : `tagesberichte_team` dans `gesten/tabelle.js`. Le modèle de l'app donne la même mauvaise adresse (`berichte.js`, `mitarbeiter.js`, `baustelle.js`).
+- **G2, à améliorer** : « Problem klären » (Fahrzeug nicht nutzbar) ouvre l'onglet « Vorschläge », où ce problème n'est pas. « Leistung abrechnen » et « Offene Leistungsnachweise ansehen » (un projet) ouvrent la liste de la semaine, sans le projet.
+
+**À savoir, pas un défaut du Planspiel** : après « Leistung abrechnen », l'app a envoyé une demande de Leistungsnachweis (« LN angefordert → … »). C'est l'automate de l'app (`zwilling:band_handeln_1213`, acteur « Zwilling »), qui agit quand l'écran des Leistungsnachweise s'ouvre. Rejoué **sans** le Planspiel, sur une base neuve : la même demande part après Wochenplan, Leistungsnachweise, Lage, Leistungsnachweise ; pas en ouvrant l'écran une seule fois. Dans la ville, avant le Handgriff, 20 s sans rien toucher : aucune écriture. Épreuve : `schreibt.mjs`.
 
 # h95 EN LIGNE, jouée dans son app (23.12.2026, 04:20)
 
@@ -15,7 +54,7 @@ Aux quatre tailles : la page s'ouvre en moins d'une seconde, le plein écran s'o
 
 **V1 et V2 : posés par COORD2 dans la page du bus (2cd18d6d685, 04:22)**, mes deux épreuves y sont vertes. Mon correctif, inutile maintenant, est retiré du bus. La version en ligne garde le défaut jusqu'à la prochaine mise en ligne.
 
-**À poser encore (COORD2)**, à la racine, sur la page de 04:22 :
+**Posés par COORD2 à 04:49 (374ed7e8c00)** ; les deux fichiers sont retirés du bus. Ils contenaient :
 - `git apply …/prets/ABNAHME3-M3-seite.patch` : M3, `echt.js` seul, refait sur cette base. La maison ajoute ce qui manque : « An 4 Stellen geht es nicht weiter, 5 warten. Nicht gelesen: Konten. ». Épreuve verte.
 - `git apply …/prets/ABNAHME3-E1-h95.patch` : E1, `teile/d3-act.js` seul. « Das machst du in der App, im Bildschirm „Wochenplan“. Von hier aus öffnet er sich nicht. » L'écran est nommé pour les 72 sortes de Handgriff de l'exemplaire, d'après la table de l'app (`direkt/gesten/tabelle.js`). Ne se voit que si la page n'a pas reçu les gestes : en h96, `gesten.js` répond avant.
 

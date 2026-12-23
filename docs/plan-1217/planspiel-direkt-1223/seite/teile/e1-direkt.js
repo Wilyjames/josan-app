@@ -42,7 +42,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   /* ---------- Der Abdruck: woran man eine Änderung erkennt ---------- */
   function abdruck() {
     const z = r => r.map(q => { const n = { ok: 0, w: 0, x: 0, s: 0 }; for (const d of q[3]) n[OBJ[d].z] = (n[OBJ[d].z] || 0) + 1; return n.ok + '.' + n.w + '.' + n.x + '.' + n.s; }).join('/');
-    const a = { fall: {}, haus: {}, ding: {}, fakt: FAKT.map((f, i) => ({ k: f.tag + '|' + f.z + '|' + f.l, l: f.l, z: f.tag + ' ' + f.z + ' Uhr', ort: ortRaus(f.b >= 0 ? 'bs.' + f.b : HORT(f.nach)) })), zahl: {} };
+    const a = { bald: BALD, fall: {}, haus: {}, ding: {}, fakt: FAKT.map((f, i) => ({ k: f.tag + '|' + f.z + '|' + f.l, l: f.l, z: f.tag + ' ' + f.z + ' Uhr', ort: ortRaus(f.b >= 0 ? 'bs.' + f.b : HORT(f.nach)) })), zahl: {} };
     for (const f of FALL) a.fall[f.id] = { n: f.karte[0], z: f.z, w: f.wer, s: f.j + '/' + f.s.length, ort: ortRaus(f.f.b >= 0 ? 'bs.' + f.f.b : oid(f.ort)) };
     for (const h in HAUS) { if (HAUS[h].modul) continue; const k = ortRaus(/^(bs|ma)\./.test(h) ? h : HAUS[h].o); a.haus[k] = (a.haus[k] || '') + h.replace(/\.\d+$/, '') + ':' + z(HAUS[h].r) + ';'; }
     OBJ.forEach((o, i) => { const w = WOLIEGT.get(i); a.ding[SL.obj[i]] = { n: o.n, u: o.u, z: o.z, ort: ortRaus(w ? (/^(bs|ma)\./.test(w[0]) ? w[0] : HAUS[w[0]].o) : ''), i: SL.obj[i] }; });
@@ -74,11 +74,14 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   }
   const tafelAlt = tafelR; tafelR = function (oben) { tafelAlt(oben); const q = nachHier(); if (q) $('tafelR').insertAdjacentHTML('afterbegin', `<p class="dnach" role="status"><i></i><span><b>${q.was}: ${K.NACH}</b>${q.stand ? ' Du siehst noch den Stand von ' + K.stand(q.stand) + ' Uhr.' : ''}</span></p>`); };
   /* ---------- Das Band ---------- */
+  const ZU = 'für dein Profil nicht sichtbar', fehlt = () => K.ohneNach(M.ng).filter(q => q.grund !== ZU), zuP = () => M.ng.filter(q => q.grund === ZU);   // kein Recht ist kein Ausfall: das Band warnt nur vor Ausfällen, das Fenster nennt beides
+  /* Alles, was fehlt, ist schon unterwegs (erste Öffnung) */
+  const wird = () => { const F = fehlt(); return F.length > 0 && F.every(q => q.grund === 'wird gelesen'); };
   const zbandAlt = zband; zband = function () {
     const b = $('zband'); if (!b) return; if (S.live && S.live.aus) { b._h = ''; return zbandAlt(); }   // die Probe „Verbindung trennen“ behält ihr eigenes Band
-    const l = K.lage(M), z = zustand(), ng = K.ohneNach(M.ng), n = ng.length, nr = K.nach(M.ng).length, da = NEUES && probe(), w = WAS && WAS.l.length;
+    const l = K.lage(M), z = zustand(), F = fehlt(), n = F.length, nr = K.nach(M.ng).length, da = NEUES && probe(), w = WAS && WAS.l.length;
     const h = `<button class="zb1" data-do="dstand" title="${l.x}"><i class="dpkt"></i><b>${l.n}</b><span>${l.s}</span></button>`
-      + (n ? `<button class="dng" data-do="dstand">${ico('warn')}${n === 1 ? ng[0].was + ': nicht gelesen' : n + ' Teile nicht gelesen'}</button>` : '')
+      + (n ? `<button class="dng" data-do="dstand">${ico('warn')}${wird() ? 'Der Rest wird gelesen' : n === 1 ? F[0].was + ': nicht gelesen' : n + ' Teile nicht gelesen'}</button>` : '')
       + (nr ? `<button class="dnb" data-do="dstand"><i></i>Rest wird nachgerechnet</button>` : '')
       + (FEHL ? `<span class="dng">${ico('warn')}Stand ${K.stand(FEHL)} konnte nicht gezeigt werden</span>` : '')
       + (da ? `<span class="dda">${ico('bell')}<b>Neue Daten sind da</b><button class="zbk" data-do="dneu">Jetzt zeigen</button></span>` : w ? `<button class="dwas" data-do="dwas">${zahl(w, 'Änderung', 'Änderungen')} ansehen</button>` : '')
@@ -87,7 +90,8 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   };
   ACT.dstand = () => { const l = K.lage(M), z = zustand(); return fenster('Woher kommen die Daten?', `<div class="dzeile d-${l.k}"><i class="dpkt"></i><span><b>${l.n}</b><small>${M.quelle === 'direkt' || l.k === 'aus' ? 'Gelesen am ' : 'Zuletzt gelesen am '}${K.tag(M.gelesen)}, ${K.uhr(M.gelesen)} Uhr</small></span></div><p>${l.x}</p>`
     + (K.nach(M.ng).length ? `<h3 class="grp">Wird nachgerechnet</h3><p>Eine Änderung ist gerade angekommen. Diese Teile zeigen noch die Zahlen von vorher, bis sie fertig gerechnet sind:</p><p>${K.nach(M.ng).map(q => q.was).join(' · ')}</p>` : '')
-    + (K.ohneNach(M.ng).length ? `<h3 class="grp">Nicht gelesen</h3>${K.ohneNach(M.ng).map(q => `<div class="dzeile d-alt"><i class="dpkt"></i><span><b>${q.was}</b><small>${[q.grund && q.grund.replace(/\.?$/, '.'), q.stand ? 'Du siehst dort den Stand von ' + K.stand(q.stand) + ' Uhr.' : 'Dort steht „nicht gelesen“.'].filter(Boolean).join(' ')}</small></span></div>`).join('')}` : K.nach(M.ng).length ? '' : '<p>Alle Teile sind gelesen.</p>')
+    + (fehlt().length ? `<h3 class="grp">${wird() ? 'Wird gerade gelesen' : 'Nicht gelesen'}</h3>${fehlt().map(q => `<div class="dzeile d-alt"><i class="dpkt"></i><span><b>${q.was}</b><small>${q.grund === 'wird gelesen' ? 'Kommt in wenigen Sekunden.' : [q.grund && q.grund.replace(/\.?$/, '.'), q.stand ? 'Du siehst dort den Stand von ' + K.stand(q.stand) + ' Uhr.' : 'Dort steht „nicht gelesen“.'].filter(Boolean).join(' ')}</small></span></div>`).join('')}` : K.nach(M.ng).length ? '' : `<p>${zuP().length ? 'Alles, was dein Profil sehen darf, ist gelesen.' : 'Alle Teile sind gelesen.'}</p>`)
+    + (zuP().length ? `<h3 class="grp">Für dein Profil nicht sichtbar</h3><p>${zuP().map(q => q.was).join(', ')}.</p>` : '')
     + `<p class="hinw">${ico('info')}<span>Hier wird nur gelesen. Eine Probe rechnet mit diesem Stand und ändert in der App nichts. Gerade siehst du: ${ZST[z.k]}, ${z.t}.</span></p><div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`); };
   ACT.dneu = () => { const l = []; if (AN.genommen.length) l.push(AN.genommen.length === 1 ? 'Dein übernommener Weg wird gelöst: Er war mit dem alten Stand geprüft.' : AN.genommen.length + ' übernommene Wege werden gelöst: Sie waren mit dem alten Stand geprüft.'); if (typeof AUTO !== 'undefined' && AUTO.st && AUTO.st.lauf > 0) l.push('Die Probe des Autopiloten beginnt von vorn.'); if (S.live) l.push('Die Wiedergabe endet.'); if (S.tour || S.bezug) l.push('Die Führung endet.');
     if (!l.length) return ACT.dnimm(); return fenster('Neue Daten zeigen?', `<p>Die App hat einen neueren Stand${NEUES ? ' von ' + K.stand(NEUES.gelesen) + ' Uhr' : ''}.</p>${l.map(t => `<p>${t}</p>`).join('')}${Object.keys(AN.ab).length + Object.keys(AN.aus).length + Object.keys(AN.fz).length ? '<p>Deine Annahmen bleiben und werden neu gerechnet.</p>' : ''}<div class="paar" style="margin-top:14px">${kn('zu', 'Bei meiner Probe bleiben', '', 'neben')}${kn('dnimm', 'Neue Daten zeigen', 'check')}</div>`); };
@@ -102,7 +106,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
     alterSetzen: () => alterSetzen(), frei, sicht, abdruck: () => { const a = abdruck(); return VOR && K.nach(M.ng).length ? { ...VOR, neu: a } : a; },
     lage: (m, neues) => { const vor = K.nach(M.ng).length; M = m; NEUES = neues; if (!window.FERTIG) return; zband(); if (vor !== K.nach(m.ng).length) { werte(); tafelR(); } },
     zeig: (v, war) => { M = BUEHNE.meta(ICH); let hin = ''; if (v) { hin = stelle(v); if (typeof VOLL !== 'undefined' && VOLL.echt()) VOLL.war = true;   /* Escape führt auch nach dem Tausch hinaus */ kopf(); malen({ alles: true });
-      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war) { const { neu, ...alt } = war, n = abdruck(), u = K.unterschied(alt, n), h = neu ? K.unterschied(neu, n) : u; VOR = alt; WAS = u; if (h.hell.length || h.zahl.length) leuchten(h); } zband(); if (hin) toast(hin); wecken(); },
+      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war && !war.bald) { /* was beim Öffnen nachkommt, ist keine Änderung */ const { neu, ...alt } = war, n = abdruck(), u = K.unterschied(alt, n), h = neu ? K.unterschied(neu, n) : u; VOR = alt; WAS = u; if (h.hell.length || h.zahl.length) leuchten(h); } zband(); if (hin) toast(hin); wecken(); },
     fokus: q => { const x = q && document.querySelector(q); if (x) x.focus({ preventScroll: true }); },
     gescheitert: g => { FEHL = g; zband(); }, nachricht: d => {
       if (d.art === 'autopilot' && typeof AUTO !== 'undefined' && AUTO.lesung) { AUTO.fragen = () => { BUEHNE.anApp({ art: 'lesen' }); }; if (d.mensch) AUTO.mensch(d.mensch); if (d.lesung) AUTO.lesung(d.lesung); return; }

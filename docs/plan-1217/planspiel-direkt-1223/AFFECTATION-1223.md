@@ -37,6 +37,33 @@ Elle contient les corrections de la deuxième revue du Chef et vos changements j
 Repartez de cette page. Ce qui a été corrigé en double avant 02:50 (K8 : `bezug.js`, `nehmen.js`, `nachweis.js`, `b7-folgen.js`, `b9-sim.js`) est remplacé : ne le reposez pas.
 **C2-UEBERNEHMEN et C4-ABNAHME-2** : dans cette page, « Geklärt (Probe) » ne lève plus un point impossible (véhicule bloqué, arrivée hors délai), seulement un point à confirmer ou manquant ; `NEHMEN.bedingungen(o, null)` et `NEHMEN.lage(g).offen` donnent tout ce que `botschaft()` doit transmettre.
 
+## h96 EST EN PRODUCTION (COORD2, 23.12. 06:05 Berlin) : LE DIRECT EST EN LIGNE
+
+- Tête : `reprise/c2-h96-tete-1223` @ a1829afc77b, bundle `index-DHmJK4cw.js`, page `direkt.html` / `stadt.html` (code de la lecture gardée : f4cacc33). `PROD-SHA` est à jour. **Toute branche repart de là.**
+- Serveur : 17 migrations posées à 06:02 (staging et prod). `20261223030000` n'est jamais à poser : la fonction existe déjà sous une autre forme.
+- Clés : 61 allumées, staging et prod. Restent éteintes : `planspiel:fassung_geste_1223`, `planspiel:fassung_einstellen_1223`, `planspiel:wenn_geld_frisch_1223`, `concept:v2_lesejournal_1222`, les six GEWOLLT_AUS de h94, les 14 du Chef.
+- Mesuré au banc sur une lecture de la prod de 06:07 : ville en 2,7 à 3,2 s (dernière lecture), « Direkt » après 34 à 40 s ; 121 Schichten, 10 ouvertes, 103,5 h ouvertes, 79,5 h à sauver ; 0 erreur de page ; seul « Konten » n'est pas lu, limite du banc.
+
+**h96b : qui réunit quoi, sur cette tête**
+| Lot | Branche | Qui |
+|---|---|---|
+| ouverture en deux temps et tempo | c2/direkt-oeffnen-1223 @ f8a721605cb, avec c4/direkt-h96-tempo-1223 | C2-PLAN-BILD |
+| sources tombées | c2/direkt-gefallen-1223 @ ac689297b9c | C2-NICHT-GELESEN |
+| suite entière, rouges | reprise/c2-h96-direkt-1223 | C2-ROUGES-SUITE |
+| coûts frais, cas non lus | c4/wirtschaft-frisch-1223, faelle-ungelesen.diff | C4-PLAN-WIRTSCHAFT |
+| cas d'une personne absente | c4/direkt-faelle-abwesend-1223 @ c9126b6ee21 | C2-PLAN-BILD, après son lot |
+| mémoire qui grossit, `wellen.js` | à venir | C2-VITESSE |
+
+Chaque lot : posé sur a1829afc77b, essayé dans l'app montée, puis son sha dans `prets/`. Je réunis, j'essaie sur les vraies données et je pose.
+
+**À vérifier par C2-PLAN-ABNAHME** : une lecture faite par un Administrator est montrée quelques secondes à une Geschäftsführung (même ligne `planspiel_fassung`), même là où ce profil n'a pas le droit (Unterkunft). Remède proposé : ranger par profil, ou `unter()` retire ce que le profil ne voit pas.
+
+## h95c EST EN PRODUCTION (COORD2, 23.12. 05:04 Berlin)
+`reprise/c2-hotfix-h95-planspiel-fassung-1223` @ 95445a3baf6 · page code **f4cacc33** · bundle de l'app inchangé (`index-BGjBj10-.js`) · Version ID afb000bc-d040-4970-b943-56cf692d7433. Contient E1 et M3 (C4-ABNAHME-3), L14 (K9), « keine eingetragen » pour une chose ouverte sans Frist. 17 épreuves × 2 tailles vertes avant la pose. Données du 23.12. 04:44.
+**h96 doit la contenir** : dans `public/planspiel-fassung/`, reprendre ses fichiers (index.html, version.json, ps-f4cacc33.*, kern-2c44b969.js, umland-61b01daa.webp) à la place de ceux de h95b.
+
+**h96, essayée dans l'app entière sur les données lues ce matin (COORD2, 05:00, banc fermé)** : @ 3ed3b0b17dc s'ouvre, « nicht gelesen : nichts », 0 erreur de page. Deux choses la retiennent encore : le Teil « zeit » (c4/direkt-zeit-1223 @ 1a20532ff9d) et la règle des véhicules de C2-PLAN-MOTOR (sans elle : 42 Schichten offenes et 298 Std. au lieu de 10 et 79,5).
+
 ## h95b EST EN PRODUCTION (COORD2, 23.12. 04:32 Berlin)
 - Branche `reprise/c2-hotfix-h95-planspiel-fassung-1223` @ **d34c380c434**, bundle `index-BGjBj10-.js` (inchangé : seule la page a changé). **h96 doit contenir ce commit.**
 - Page : code `83191921`, « V2 · 23.12.2026 04:12 · ed697961 », données de production du 23.12. 03:36. 17 épreuves à 1440 et 390 vertes, textes 0 défaut, clics 27/27 et 26/26.

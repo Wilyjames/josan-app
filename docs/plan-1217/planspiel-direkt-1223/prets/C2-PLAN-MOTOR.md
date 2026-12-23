@@ -1,3 +1,33 @@
+PRÊT · règle des véhicules (fiche COORD2-fahrzeug-kette) · c2/fix-fahrzeug-kette-1223 @ c16417a881e, h96 @ 3ed3b0b17dc compris · clé `fix:v2_fahrzeug_kette_1223`, éteinte · `seite/kern/kern.js` rebâti, règle toujours active
+
+## Véhicules : une semaine tenue jour et nuit
+- `nachruecken` est dans `v2/ressourcen/kette1223.js`, appelé juste avant le bloc plaetze, qui ne cherche plus que pour qui n'est pas servi. Clé éteinte : le code n'est pas appelé.
+- **Changé par rapport au patch** : sur 420 Schichten pour 21 véhicules, où beaucoup restent ouvertes, le patch mettait **47 s** par appel. Maintenant 0,5 s. Sur 3 000 petits mondes tirés au hasard : aucun véhicule donné deux fois ; 40 fois un autre choix ; 8 928 Schichten ouvertes au lieu de 8 927.
+- Page : `KERN_IMMER` dans `direkt/kern/schalter.js`. Tant que la clé de l'app est éteinte, la page et l'app ne disent pas la même chose sur une semaine de nuit.
+- **À faire par qui pose la page** : le `kern-….js` de `public/planspiel-fassung` dans h96 est encore l'ancien.
+
+### Ce que l'app montre de différent (monde inventé, 40 Schichten avec véhicule, 6 utilisables, nuit et soir les sept jours)
+| | éteinte | allumée |
+|---|---|---|
+| « Alle zulässigen Fahrzeuge sind schon vergeben » | 22 | 0 |
+| Schichten nicht möglich, tous domaines | 27 (570,3 Std.) | 5 (120 Std.) |
+| Schichten ouvertes dans l'état du Planspiel | 27 (542,25 Std.) | 7 (158,25 Std.) |
+| Cockpit (Geschäftsführung) | 20 blockiert, 1 zu prüfen | 5 blockiert, 16 zu prüfen |
+| Mein digitaler Zwilling (GF, Einsatzleitung) | « zulässiges Fahrzeug fehlt », « Posten besetzen » | « Plan zulässig, Bestätigung fehlt », « Bestätigung nachfassen » ; dringend chez l'Einsatzleitung : 3 puis 1 |
+| Wochenplan (Disposition), Wochen-Übersicht | — | aucun changement dû à la règle |
+| Fuhrpark | — | identique : cet écran n'appelle pas ce juge |
+
+Les 5 qui restent n'ont vraiment aucun véhicule admis (TÜV, panne, ou voiture tenue par une autre équipe).
+**À savoir pour le choix des clés** : `fix:v2_fahrzeug_plaetze_1222` seule donne déjà 0 « vergeben » et 5 blockiert ici, en passant par « plusieurs véhicules » avec un seul (elle ne sait pas échanger). Avec elle, allumer la nouvelle ne change aucun écran de ce monde.
+Digitaler Zwilling (Geschäftsführung) : écran pas toujours fini de charger au moment du relevé, donc pas comparé.
+
+### Vérifié
+- Égalité, clé allumée, véhicules lus : moteurs 6226/6234 (éteinte 6091/6099), les 8 écarts déjà connus et voulus. `stunde` et `eingang` : égaux, éteinte et allumée ; dans ce banc-là je n'ai pas contrôlé que les véhicules sont lus.
+- Tests : v2, planspielFassung, planspiel1215, fuhrpark en UTC : 15 601 verts, 9 rouges, les mêmes 9 sur h96 nu. Berlin (dossiers touchés et leurs lecteurs) : 4 809 verts, 1 rouge qui passe seul (`perf-lauf-worker-1218`, machine chargée). eslint 0 sur les fichiers changés.
+- Mesures d'écran et égalité faites sur h96 @ 48fd4451927 ; après la reprise de 3ed3b0b17dc : ressourcen, szenario, optimum, simkern, planspielFassung 1 694 sur 1 694.
+- Pas joué : la suite entière, la page montée avec le nouveau kern.js, la lecture de prod (chez COORD2).
+
+---
 PRÊT · szenen, motorenlesen, motoren, motoren2, motoren3 (→ MOTOREN) · c2/direkt-motoren-1223 @ 80ae77dab21 (remplace bc8e90fbc67) · égalité 6034/6040 (22.12.), 5804/5813 (vendredi 25.12.), 5730/5747 (29.12.), 5498/5516 (01.01.2027), chaque écart voulu · 0,2 à 0,3 s, plus szenen 2 à 3 s
 
 ## Corrigé avant h96 (relevés de K9, K7, COORD4)

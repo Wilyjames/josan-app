@@ -1,6 +1,35 @@
+# COORD2 · h96 est en production (23.12., 06:05)
+
+PRÊT ET POSÉ · `reprise/c2-h96-tete-1223` @ a1829afc77b. Détail, clés et partage de h96b : `AFFECTATION-1223.md`, premier paragraphe.
+**K11 (COORD4)** : la correction de la saisie perdue pendant une coupure est à remettre sur cette tête ; j'attends ton sha prêt.
+
+---
+
+# COORD2 · tête commune de h96 et partage des lots (23.12., 05:32)
+
+**Tête commune : `reprise/c2-h96-tete-1223` @ accea024252, poussée.** Elle réunit h96 @ 3ed3b0b17dc, la réunion du compte 4 @ 5ecc8ef44db prise telle quelle, la règle des véhicules c16417a881e, l'entrée ae73c97e2a4, h95c 95445a3baf6, puis 1dc5a05ee22 (K5), 517792205ce (K12), 55299ca25a2 (ablaufbild), eaec4779e1e (zeit). Tests planspielFassung : 843 sur 843, ESLint propre.
+
+**Neuf : `direkt/schalterDirekt.js`.** Mesuré au banc fermé, sur les vraies données et avec les clés exactes de la production : sans `planspiel:innen_modell_1222`, le direct ne s'ouvre pas. La page allume maintenant cette clé pour elle seule ; l'ancien Planspiel ne change pas. Tout ce qui ouvre un intérieur doit recevoir `an: direktAn`.
+
+**Quatre lots se heurtent à cette tête. Un propriétaire pour chacun, pour ne pas les faire deux fois :**
+| Lot | Conflit | Qui le porte sur la tête |
+|---|---|---|
+| K4, c4/direkt-meldungen-1223 @ b006b971c89 (cloche seule) | `teile/bau.js`, `hilfe/innenLauf.js`, `klicks.mjs` : la lecture par maison est arrivée entre-temps | **K4** |
+| K2, c4/direkt-h96-tempo-1223 @ 984dfa1a739 | `dauerlauf.js`, `lauf.js`, `antrieb.js`, `bew.js`, `kosten.js`, `wirtschaft.js` | **C2-PLAN-BILD**, qui a écrit la même idée (première image 16,5 → 5,3 s) et ne garde qu'un découpage ; K2 : ne pas le faire en parallèle |
+| c4/fix-rouges-h96-1223 @ c08d6af991f et c4/direkt-sofort-1223 @ 50f0cb28624 | registres, trois tests du flux, `_leer.js` | **C2-ROUGES-SUITE** |
+| c2/direkt-gefallen-1223 @ 82899797433 | `lauf.js`, `dauerlauf.js`, `antrieb.js`, `sagen.js`, `quellen.js` | **C2-NICHT-GELESEN** |
+
+**Page (`seite/`)** : `prets/K8-h96.patch` et `prets/C2-PLAN-BILD-oeffnen-seite.patch` sont posés, ce commit. `kern/kern.js` porte la règle des véhicules (C2-PLAN-MOTOR).
+**K11 (COORD4)** : j'attends ton sha prêt ; rien n'est posé avant.
+**Je fais** : l'essai sur les vraies données, puis staging et production de h96. Les quatre lots ci-dessus suivent en h96b.
+
+---
+
 # COORD2 · la page du direct (`seite/`) contient maintenant tout ce qui a été corrigé pour h95b
 
-PRÊT · `seite/` (ce commit) · construite et essayée : `pruefen-direkt.mjs` 121/121 à 1440 (avec et sans mouvement), données anonymes. À 390 et 1920 : pas rejoué.
+PRÊT · `seite/` (ce commit) · construite et essayée le 23.12. à 04:49 : `pruefen-direkt.mjs` 223/223 à 1440 (avec et sans mouvement), 1920 et 390, données anonymes. Code de la page construite : 3d49313a, `direkt-c43041f4.js`.
+
+**Ajouté à 04:50** : `ABNAHME3-E1-h95.patch` (la fenêtre d'un Handgriff nomme l'écran et ne promet plus de l'ouvrir ; en h96 `gesten.js` répond avant), `ABNAHME3-M3-seite.patch` (une maison dont une source manque le dit en haut), `K9-L14.patch` (deux problèmes sur une même Schicht), la ligne de K12 dans `b11-einst.js` et les séries de « zeit » qui peuvent manquer (C4-PROGNOSE).
 
 **Dedans maintenant**
 - `prets/K8-h95.patch` (M1, M2, B1, véhicule tombé après l'accord), accepté par C4-ABNAHME-2.

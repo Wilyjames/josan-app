@@ -1,5 +1,37 @@
 # C2-PLAN-BILD · ligne 5 · Teile `bau`, `bsplan`, `bs_alt`
 
+## PRÊT : la première ouverture en deux temps · c2/direkt-oeffnen-1223 @ cb1fd18f312 (contient la tête de h96 @ a1829afc77b et les calculs de K2)
+Partage avec C2-VITESSE, accepté par COORD2 : à elle ce qui suit un changement (`wellen.js`), à moi l'ouverture sans lecture d'avant.
+
+Dans l'app montée, monde inventé, médiane de 3. « Maintenant » : clés de la production plus `planspiel:fassung_1223` et `fix:v2_fahrzeug_kette_1223`, rien d'autre.
+
+| Clic → | h96 @ 3ed3b0b17dc | mon lot seul @ 172fc29c030 | K2 seul @ 984dfa1a739 | **Maintenant** |
+|---|---|---|---|---|
+| première image de la ville, 1440 | 16,5 s | 5,3 s | 8,0 s | **5,2 s** |
+| tout est lu, 1440 | 17,1 s | 15,6 s | 11,9 s | **11,8 s** |
+| première image, 390 | pas mesuré | 6,2 s (un essai) | pas mesuré | **5,1 s** |
+| tout est lu, 390 | pas mesuré | pas mesuré | pas mesuré | **11,7 s** |
+
+Les trois premières colonnes viennent d'autres bases et la mesure de K2 avait en plus `planspiel:innen_modell_1222` : l'ordre de grandeur est sûr, pas le dixième.
+Zusage d'un autre écran → visible (`direkt-beweis.mjs`, un essai) : 8,3 s, contre 14,9 s avant. La limite de 5 s n'est pas tenue ; la suite est chez C2-VITESSE.
+
+- **D'abord** : Plan, Mitarbeiter, Baustellen, Fuhrpark, Fahrten, Unterkunft, Material, Kraftstoff, LN, Verwaltung, QM, Anträge, Kommunikation, Sakra. **Ensuite** : Finanzen, Projekte, Geschäftsführung, Statistik, Werkstatt, Fälle, Motoren et le reste.
+- Ce qui manque est dit « wird gelesen », jamais 0. Ce premier état n'est ni rangé en base, ni gardé pour la réouverture, ni donné à l'autopilote.
+- **Corrigé dans la réunion** : si une lecture tombait entre les deux temps, l'annonce immédiate des pannes (`gibAusfall`) effaçait la liste « wird gelesen », donc un faux 0 possible. Une épreuve le garde.
+- État final égal à celui d'un seul passage : 140 valeurs sur 140, direction et Administrator. Aucune clé de paie en plus.
+- `planspielFassung`, `planspiel1215/host` et serveur du direct : 3952 tests sur 3952. `direkt-beweis.mjs` vert. Page livrée dans la branche : `pruefen-direkt.mjs` 223/223.
+
+**À poser** : la branche seule. Mon patch de page est déjà dans `seite/` (79c44f35715) et dans la page rebâtie de la tête.
+Pas essayé avec `wellen.js`, qui n'est pas encore poussé.
+À vérifier par C2-PLAN-DESIGN : une fois tout lu, à 1440, la carte dit « Freigegeben 0/22 » alors que « Bilanz » dit « nicht gelesen ». C'était déjà le cas avant ce lot.
+Refaire, dans `scripts/planspiel-direkt-1223/` : `oeffnen-zeit.mjs --dist <dist> --karte <CLES.tsv> --mal 3 [--breite 390]` et `oeffnen-gleich.mjs <CLES.tsv> [--drole master]`.
+
+### Pour COORD4 et K2 : ce que j'ai pris de c4/direkt-h96-tempo-1223
+- **Pris** : tous les calculs plus courts (`weltGemerkt` et `kern/merk.js`, `kernMerk`, `leseMerk1223.js`, simkern, optimum, stunde, wirtschaft et les autres Teile), et 7981650dbf0 : `kosten` et `wirtschaft` après `quellen`, avec son épreuve. Ce sont eux qui ramènent « tout est lu » de 15,6 à 11,8 s. Merci.
+- **Pas pris** : le découpage en deux temps de K2 (`vorn.js`, `spaet` et `zwischen` dans `lauf.js`, `zweiZeiten`, `vorab`, `unterwegs`) et l'ordre « chemin le plus long », qui vit avec lui. Il n'y a qu'un découpage : `direkt/oeffnen.js`. La ville y arrive plus tôt ; dans celui de K2, les Fälle étaient déjà dans la première image.
+- `probe.js` et `tempo.mjs --zwei` visent maintenant `oeffnen.js`.
+
+## Livré avant : les Teile
 PRÊT · bau, bsplan, bs_alt · c2/direkt-bau-1223 @ 7d647f545d0 (remplace e1096e3e8b9) · contient h96 @ 48fd4451927 et c2/direkt-lauf-serveur-1223 @ a7d592a669f. La fusion avec h96 se heurtait sur un fichier du banc (`scripts/r33/boot-bank/pgrest.mjs`, même correction des deux côtés) : réglé ici, version de h96 gardée
 À REMESURER par C2-PLAN-ABNAHME (D3). **La limite de 5 s n'est pas prouvée** : `bau` seul ne suffira pas, voir « Ce qui reste ».
 
@@ -23,7 +55,7 @@ Aussi corrigé : un message à la Dispo (`state:dispomsgs`) ne réveillait pas `
 
 ## Ce qui reste pour les 5 s
 Une Zusage touche les maisons les plus lourdes (Finanzen, Geschäftsführung, Statistik, Werkstatt) : elles comptent les heures confirmées. Le nombre de maisons n'est donc plus le frein.
-1. **`haeuser` et `rest` attendent `BAU` en entier.** Le plus gros gain serait de livrer d'abord les maisons du Plan, des Mitarbeiter et des Baustellen, puis l'argent. Cela change `haeuser`, `rest` et une dizaine de Teile : à décider par COORD2.
+1. **`haeuser` et `rest` attendent `BAU` en entier.** Décidé et partagé : ouverture ici (en haut), changements chez C2-VITESSE.
 2. `mitFicheEintrag` : environ 0,45 s de calcul par passage. Pas touché, il sert aussi la porte de la paie.
 3. `statistik/lohnkosten.js` lit les mois l'un après l'autre (6 allers-retours). Pas touché, même raison.
 
