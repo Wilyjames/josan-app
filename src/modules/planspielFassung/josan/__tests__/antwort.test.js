@@ -43,6 +43,13 @@ describe('le cas ouvert et l’heure', () => {
     expect(text(await mitFall(alt, { id: 'weg', titel: 'Alter Fall' }, B, rechne))).toMatch(/„Alter Fall“ steht nicht mehr/)
     const fremd = B.D2.f.find((x) => !x.p.includes('lo') && !x.p.includes('ma')), f = await mitFall(alt, { id: fremd.id, titel: 'T' }, { ...B, k: 'ma' }, rechne); expect(text(f)).not.toContain(fremd.x); expect(f.gesten).toEqual([])
   })
+it('« … ausfällt? » : ce qui est déjà passé ne compte pas dans les heures qui restent ouvertes', async () => {
+  const b = { D1: { ma: [{ n: 'Mia Beispiel' }], o: [], bs: [] }, kern: { f: [], jetzt: 1000 } }, o = { off: 13500, ger: 900, p: [0], f: [], wahl: [], satz: 'x' }
+  const r = (woche) => async (f) => (f.art === 'woche' ? woche : { gelesen: true, schichten: [{ bn: 'Baustelle X', wann: 'Di' }], summe: 900, opt: [o] }), q = { art: 'wenn', wer: 'mia beispiel' }
+  const t = async (w) => (await antwortAus(q, b, r(w), { heute: '2026-12-23' })).saetze[0].text
+  expect(await t({ gelesen: true, woche: [{ bis: 900, off: 5400 }, { bis: 1200, off: 8100 }] })).toContain('bleiben ab jetzt bis Sonntag 135 Std. offen')
+  const ng = await t({ gelesen: false }); expect(ng).toContain('nicht gelesen'); expect(ng).not.toContain('225')
+})
   it('l’heure de la lecture, une ancienne se nomme', () => { expect(mitStand(alt, B).saetze.at(-1).text).toBe('Gelesen 22.12.2026 14:03 Uhr.'); expect(mitStand(alt, { ...B, quelle: 'letzte' }).saetze.at(-1).text).toBe('Stand 22.12.2026 14:03 Uhr. Ich lese gerade neu.') })
 })
 

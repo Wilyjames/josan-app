@@ -11,7 +11,7 @@ import { istBuero } from "../../../../einsatzbereich.js";
 import { funktionsLabel } from "../../../../funktionen.js";
 import { wochenStatus } from "../../../../../modules/bestaetigung/logic.js";
 import { aktionLabel } from "../../../../../modules/verlauf/aktionen.js";
-import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, wochenUm, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, uhr, txt, liste, lebt, einmal, zahl, zeitpunkt, tagVon, plusTage, rueckfrage, aktive } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, wochenUm, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, uhr, txt, liste, lebt, einmal, zahl, zeitpunkt, tagVon, plusTage, rueckfrage, aktive, nichtGelesen } from "../werkzeug.js";
 
 const PLAN = { view: "plan" };
 const nachTag = (a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von));
@@ -147,6 +147,7 @@ export const PLANUNG = {
       const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
       const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)), wort = `${z.wort}${ortWort(x)}`;
       const je = new Map(); for (const e of l) { const k = txt(e.baustelle) || "ohne Baustelle"; if (!je.has(k)) je.set(k, { net: 0, wer: [] }); const g = je.get(k); g.net += e.net || 0; g.wer.push(e.name); }
+      if (/gefahr|gefähr|risiko|danger|risk|zagro|tehlike|pericol/i.test(x.f.text || "")) return nichtGelesen("Stunden in Gefahr", "Diese Zahl rechnet nur das Planspiel. Das ist keine Null.", PLAN);
       const std = (min) => `${zahl(min / 60, Number.isInteger(min / 60) ? 0 : 1)} Std.`, net = l.reduce((s, e) => s + (e.net || 0), 0);
       const zeilen = [...je].sort((a, b) => b[1].net - a[1].net || a[0].localeCompare(b[0])).map(([k, g]) => ({ text: `${k}: ${std(g.net)}, ${zahlWort(einmal(g.wer).length, "Person", "Personen")}`, ziel: PLAN }));
       if (!l.length) return satz(`${wort}: Es ist keine Schicht geplant.`, [], { ziel: PLAN });
