@@ -22084,7 +22084,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
    }
   },
   {
@@ -22154,7 +22154,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
    }
   },
   {
@@ -22225,7 +22225,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -30957,7 +30957,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -31025,7 +31025,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    }
   },
   {
@@ -31096,7 +31096,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -31170,7 +31170,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
    }
   },
   {
@@ -33193,7 +33193,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -33689,7 +33689,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:323 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"

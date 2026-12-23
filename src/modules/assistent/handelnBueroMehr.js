@@ -5,7 +5,7 @@
 //  Abweichung erfassen. Quatre restent une DÉCISION de la personne dans son écran (argent, congé, maladie, matériel : l'écran fait des
 //  suites que Josan ne refait pas) : Josan rassemble les faits, les montre, et ouvre l'écran. Il ne dit jamais « genehmigt ».
 // ============================================================
-import { personenImSatz } from "./handelnEmpfaenger.js";
+import { personenImSatz } from "./handelnEmpfaenger.js"; import { laufIdNeu } from "./handelnKonto.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { anzeigeTag, berlinTag, dayDate, isoDay } from "../../lib/dates.js";
@@ -58,7 +58,7 @@ async function ablehnenLesen(o) {
   const text = `Aufgabe „${txt(t.titel)}“ abgelehnt: ${grund}`;
   return { zeilen: [...zeilen, ["Grund", grund], ["Danach", "Die Aufgabe steht auf blockiert, mit deinem Grund"]],
     schritte: [{ porte: MEHR_TUER.ABLEHNEN, args: { id: t.id, grund, vorher: t.status || "offen", profil: ich }, text: "Die Aufgabe mit deinem Grund auf blockiert setzen" },
-      { porte: "sende", args: { an: `dispo:${t.zugewiesenVon}`, anName: von, typ: "mitteilung", titel: "Aufgabe abgelehnt", text, betreff: text }, text: `${von} den Grund mitteilen` }] };
+      { porte: "sende", args: { id: `josan-aufgabe-abgelehnt:${laufIdNeu()}:${t.id}`, an: `dispo:${t.zugewiesenVon}`, anName: von, typ: "mitteilung", titel: "Aufgabe abgelehnt", text, betreff: text }, text: `${von} den Grund mitteilen` }] };
 }
 
 // ---- 3. un rendez-vous à l'atelier -----------------------------------------------

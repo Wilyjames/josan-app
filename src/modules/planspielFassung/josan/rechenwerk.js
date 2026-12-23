@@ -14,7 +14,7 @@ export async function kernAdresse(hole = (u, o) => fetch(u, o)) {
   const m = /src="(\/planspiel-fassung\/kern-[0-9a-f]{8}\.js)"/.exec(await r.text()); return m ? m[1] : null
 }
 /** @param o.adresse () => Promise<string|null> ; o.arbeiter (url) => Worker. Un seul Worker, arrêté après deux minutes sans question. */
-export function rechenwerkNeu({ adresse = kernAdresse, arbeiter = (u) => new Worker(u), maxMs = MAX_MS, ruheMs = RUHE_MS } = {}) {
+export function rechenwerkNeu({ adresse = kernAdresse, arbeiter = (u) => new globalThis.Worker(u) /* celui du navigateur, pas un processus de Node */, maxMs = MAX_MS, ruheMs = RUHE_MS } = {}) {
   let W = null, holt = null, stand = 0, welt = null, nr = 0, ruhe = null; const wartet = new Map()
   const alle = (r) => { for (const q of wartet.values()) { clearTimeout(q.uhr); q.gib(r) } wartet.clear() }
   const halt = () => { clearTimeout(ruhe); if (W) W.terminate(); W = null; holt = null; welt = null; alle(nicht('Die Rechnung ist abgebrochen.')) }

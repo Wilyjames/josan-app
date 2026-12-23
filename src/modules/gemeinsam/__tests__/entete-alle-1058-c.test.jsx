@@ -37,6 +37,11 @@ function ohne1058c(rel, s) { s = ohneVerbunden(s, rel.replace(/^(\.\.\/)+/, "src
     s = s.replace(/ import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*?\*\//, "");
   }
   if (rel.endsWith("Lage.jsx")) {
+    // S2-HANDELN (23.12, josan:zwilling_eins_1223, AUS : RelaisKarte comme hier) : le relais des deux côtés n'est pas de 1058-c ; retiré aussi (paires exactes).
+    for (const [neu, alt] of [
+      ["relaisLageLesen, josanRelaisAn } from \"../relaisRepository.js\"; import RelaisVoll from \"./RelaisVoll.jsx\";", "relaisLageLesen } from \"../relaisRepository.js\";"],
+      ["{josanRelaisAn() ? <RelaisVoll r={relais} onGehZu={onGehZu} /> : <RelaisKarte r={relais} />}", "<RelaisKarte r={relais} />"],
+    ]) s = s.replace(neu, () => alt);
     // S3-PROFILE et S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : « Dein Tag » n'est pas de 1058-c ; retiré aussi (paires exactes).
     for (const [neu, alt] of [
       ["enAbend.js\"; import ProfilTag from \"../profil/ProfilTag.jsx\";   // S3-PROFILE (23.12) : josan:zwilling_eins_1223 (AUS : « Heute zuerst » d'hier)", "enAbend.js\";"],
