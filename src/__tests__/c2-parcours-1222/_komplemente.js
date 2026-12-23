@@ -79,6 +79,7 @@ export const A1_APP = Object.freeze([
   Object.freeze(["(gelungen,", "(v,"]),
   Object.freeze(["// `form` : la forme stockée, sans la date du dernier changement (rueckgaengig/gsmrGleich.js, A1 23.12).", "const form=(w,b)=>JSON.stringify(packWeek({tag:w.tag,monday:w.monday,blocks:[b]}).blocks[0]);"]),
   Object.freeze(["![e.nachher,nachGsmrAbgleich(e.vorher,e.nachher,planMat.inventar)].some(x=>form(w,x)===form(w,jetzt)", "form(w,jetzt)!==form(w,e.nachher"]),
+  Object.freeze(["if(!soll&&!week.blocks.some((b,i)=>b&&b.soll&&(i===bogen.bi||(zl&&clean(b.zeile)===zl)))){setSollBogen(null);return;}   /* A1 23.12 : rien avant, rien après : ni écriture ni « entfernt » */", ""]),
   Object.freeze(["tp:\"\",ap:\"\",pnr:\"\",shareId:\"\",sap:\"\"});delete z", "tp:\"\",ap:\"\"});delete z"]),
   Object.freeze(["tp:\"\",ap:\"\",pnr:\"\",shareId:\"\",sap:\"\"});delete D", "tp:\"\",ap:\"\"});delete D"]),
   Object.freeze(["lk.length===1?tt(\"fehlt\"):", ""]),
@@ -124,6 +125,11 @@ export const A3_APP = Object.freeze([
   Object.freeze(["+antragGlockenMotiv(an,typ,payload.grund)+glockeNz,", "+(payload.grund?` — ${payload.grund}`:\"\")+glockeNz,"]),
   Object.freeze([":\"\"}${grund?` — ${ttFor(L,\"Grund steht im Antrag\")}`:\"\"}`,", ":\"\"}${grund?`: ${grund}`:\"\"}`,"]),
   Object.freeze(["text:grund?msgA.text.replace(/ — [^—]*$/,()=>`: ${grund}`):msgA.text,ziel:{tab:\"antr\"}", "text:msgA.text,ziel:{tab:\"antr\"}"]),
+]);
+// A2-TERRAIN (23.12, c4/app-a2-terrain-1223, demande de COORD4) : SANS clé, un onglet du LN-Management visé sans Leistungsnachweis précis
+//  (« Leistungsnachweise öffnen » du Zwilling) ; prouvé par src/__tests__/a2-terrain-1223-ln-reiter-ohne-ln.test.js.
+export const A2_APP = Object.freeze([
+  Object.freeze(["else if(z.view===\"ln\"&&z.unteransicht)setLnZiel({key:\"\",weekTag:z.weekTag||null,unteransicht:z.unteransicht,t:Date.now()});", ""]),
 ]);
 // A6-LEITUNG (23.12, c4/app-a6-leitung-1223) : corrections SANS clé de Trend, Monat & Statistik, Kosten & Erlöse et Wochenbilanz, prouvées par a6-leitung-1223/.
 // Même règle que A1 : absente, rien ; deux fois, elle lève.
@@ -183,7 +189,7 @@ export function vorParcours(pfad, quelle, { p7 = true } = {}) {
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A3_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A2_APP, ...A3_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

@@ -40,7 +40,7 @@ import { darfSchreiben, SCHREIB_BEREICHE, DROLE_LABEL } from "../../../lib/roles
 import { berlinDatum, isoTageLesbar } from "../../../lib/dates.js";
 import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, NK_HERKUNFT, NK_SCHWERE,
-  NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet, nkSchritteVorAbschluss, NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkSichtbareMassnahmen, nkWirksamkeitWort,
+  NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet, nkSchritteVorAbschluss, nkFehlendeSchritte, NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkSichtbareMassnahmen, nkWirksamkeitWort,
 } from "../../../lib/audit/nichtkonformitaeten.js";
 import { NK_BEREICH } from "../rechte.js";
 import { stilEinsetzen as nkInfoZielStil } from "./nkInfoZielStil.js";   // M3.css-cibles-2 (12.11.2026, wagon W5c) : la zone de 44 px du « ⓘ », posée dans <head> (aucun fichier de plus dans dist/assets)
@@ -562,7 +562,7 @@ function Feld({ label, children, anker = null }) {
 //  manquait. Chaque appelant nomme donc son motif, et le motif n'apparaît que
 //  pour le refus de RÈGLE : l'attente d'un envoi en cours (`busy`) est
 //  passagère, et une attente n'est pas un refus.
-function PanelRahmen({ anker, titel, busy, onAbbrechen, onSenden, senden, kannSenden = true, grund = "", children }) {
+const NK_ERST_WIRKSAMKEIT = "Noch nicht zu schließen: Erst muss geprüft und bestätigt sein, dass die Maßnahme gewirkt hat. Eine Ausnahme ersetzt das nicht."; function PanelRahmen({ anker, titel, busy, onAbbrechen, onSenden, senden, kannSenden = true, grund = "", children }) {
   return (
     <div className="nk-panel" data-anker={anker}>
       <b className="nk-panel-t">{tt(titel)}</b>
@@ -578,7 +578,7 @@ function PanelRahmen({ anker, titel, busy, onAbbrechen, onSenden, senden, kannSe
   );
 }
 
-function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, onPorte }) {
+export function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, onPorte }) {
   const [schwere, setSchwere] = useState("");
   const [wesentlich, setWesentlich] = useState("");
   const [begruendung, setBegruendung] = useState("");
@@ -795,24 +795,24 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
   if (geste === "schliessen") {
     // AUD-D15-002 (04.11.2026) : les étapes R13 manquantes se nomment ICI, et la
     // clôture sans elles exige une Ausnahme motivée (la porte `schliessen` la refuse sinon).
-    const offen = nkSchritteVorAbschluss(n);
+    const offen = nkSchritteVorAbschluss(n); const wirkt = !!(n.wirksamkeit && n.wirksamkeit.wirksam === true) && !nkFehlendeSchritte(n).includes("wirksamkeit");   // A2 1223 : la porte refuse toujours sans Wirksamkeit bestätigte ; l'écran le dit avant, il ne demande plus une Ausnahme pour rien
     return (
       <PanelRahmen anker="nk.panel.schliessen" titel="Dossier schließen" senden="Schließen"
         busy={busy} onAbbrechen={onAbbrechen}
-        kannSenden={!offen.length || !!begruendung.trim()}
-        grund="Begründung der Ausnahme fehlt."
+        kannSenden={wirkt && (!offen.length || !!begruendung.trim())}
+        grund={wirkt ? "Begründung der Ausnahme fehlt." : NK_ERST_WIRKSAMKEIT}
         onSenden={() => onPorte("schliessen", { id, text: eins, ausnahme: offen.length ? begruendung : "" })}>
         <p className="nk-panel-hinweis">
-          {tt(fixGros3An() ? "Geschlossen wird mit bestätigter Wirksamkeit. Fehlt ein Schritt, schließt nur eine begründete Ausnahme." : "Geschlossen wird nur mit bestätigter Wirksamkeit. Fehlt sie, nennt die Ablehnung den Grund.")}
+          {tt(!wirkt ? NK_ERST_WIRKSAMKEIT : fixGros3An() ? "Geschlossen wird mit bestätigter Wirksamkeit. Fehlt ein Schritt, schließt nur eine begründete Ausnahme." : "Geschlossen wird nur mit bestätigter Wirksamkeit. Fehlt sie, nennt die Ablehnung den Grund.")}
         </p>
         {offen.length
           ? <p className="nk-panel-hinweis" data-anker="nk.panel.schliessen-offen">
             {offen.map((k) => tt(NK_FEHLT_WORT[k] || k)).join(" · ")}</p>
           : null}
-        <Feld label="Anmerkung" anker="nk.panel.schliessen-text">
+        {wirkt ? <Feld label="Anmerkung" anker="nk.panel.schliessen-text">
           <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
-        </Feld>
-        {offen.length
+        </Feld> : null}
+        {wirkt && offen.length
           ? <Feld label="Begründung der Ausnahme" anker="nk.panel.schliessen-ausnahme">
             <textarea className="nk-inp" rows={2} value={begruendung} onChange={(e) => setBegruendung(e.target.value)} />
           </Feld>
