@@ -31,7 +31,7 @@ Regardés sans défaut : Stundennachweis (62 lignes), Nachweis Büro, Verlauf, L
 - La page Lohn automatisch charge ses derniers blocs tard : imprimée trop tôt, « Monatsabschluss » manque sur le papier (vu deux fois dans le banc).
 
 ## Tests
-8c59751c809 : Export, styles, Audit-Mappe et bancs des compléments, 589 verts ; Netz, 281 verts, plus son banc navigateur (UTC). Tous les fichiers qui nomment App.jsx : en cours.
+8c59751c809 : Export, styles, Audit-Mappe et bancs des compléments, 589 verts ; Netz, 281 verts, plus son banc navigateur (UTC). Tous les fichiers qui nomment App.jsx (1709 fichiers, UTC) : 17 087 verts, 25 fichiers rouges. Ces 25 rejoués seuls, avec et sans les impressions (6e4abeff5d9, juste avant mon premier commit) : exactement les mêmes rouges. Berlin pas joué pour cette série.
 
 Avant, sur les sha plus anciens :
 
