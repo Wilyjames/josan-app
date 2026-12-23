@@ -10,6 +10,9 @@ Unterkunft und Fahrgemeinschaft sagt, war zu arm. Dieselbe Ursache stand in mehr
   Was, Wen, Seit wann bis wann, Warum, Wenn nichts geschieht, Was tun, Woher.
 - Reihenfolge: was zuerst gefahren, gebraucht oder geschlafen wird, steht oben. Bei leeren Betten das teuerste zuerst.
 - Zahlen stehen mit ihrer Gesamtzahl („9 von 24 Fahrtagen“) und öffnen die Namen dahinter.
+- Fahrzeugliste: jede Karte sagt den km-Stand, den Tank und die Mängel aus dem letzten Übergabe-Protokoll, oder dass es
+  noch keines gibt.
+- Unterkunft, „Eingeplant, noch ohne Unterkunft“: eine Person ist eine Zeile, nicht eine je Woche; die erste Nacht zuerst.
 - Fahrgemeinschaft: der Grund aus dem Reiter „Probleme“ steht in der Zeile.
 - Material: die Baustelle und der Tag, an dem das Material fehlt.
 - Kraftstoff: fehlende Tankbelege mit Summe und ältestem Tag; Anfragen ohne berechneten Weg mit Grund. „Neu von
@@ -25,4 +28,5 @@ Unterkunft und Fahrgemeinschaft sagt, war zu arm. Dieselbe Ursache stand in mehr
 - Wirkt nur mit `zwilling:modul_verhalten_1213`.
 
 ## Bank
-`src/modules/zwillingRegler/__tests__/a4-info-1223.test.jsx`.
+`src/modules/zwillingRegler/__tests__/a4-info-1223.test.jsx`, `src/modules/fuhrpark/__tests__/a4-letzte-uebergabe-1223.test.js`,
+`src/modules/unterkunft/__tests__/a4-anfragen-je-person-1223.test.js`.

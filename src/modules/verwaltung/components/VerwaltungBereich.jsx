@@ -31,7 +31,7 @@ import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY, verwaltun
 import { haltGrundSatz, ausstandStempel, neuZurueckgehalten } from "../../../lib/kollisionsText.js"; import { useDokumentAnfordernAuto } from "../autopilot/dokumentAnfordernAuto.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js"; import { useSchreibWache } from "./schreibWache.js"; import { zeigtSchulungsEuro, SCHULUNG_EURO_VERBORGEN } from "../schulungBetraege.js";
 import { ortMelden } from "../../../lib/navigation/ort.js"; import { pflegeErlaubt } from "../oeffnenPflege.js"; import { VerwaltungKostenZwilling } from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx"; import PersonalZwilling from "../../zwillingRegler/verhalten/PersonalZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
+import DatumFeld from "../../../components/DatumFeld.jsx"; import PersonalZwilling from "../../zwillingRegler/verhalten/PersonalZwilling.jsx"; import PersonalLage from "./PersonalLage.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
 // 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
 // au clavier sont écrites UNE seule fois dans la maison (koordination/logic.js).
 import { klickbar } from "../../koordination/logic.js"; import { uebertragJahrVon } from "../uebertragJahr.js";   // AD-2 : la date de Verfall d'un report se lit sur SON année
@@ -360,7 +360,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
           </div>
         </section>
 
-        <section className="sec">
+        <section className="sec" data-anker="dokumente.bald">
           <div className="sec-h"><span className="sec-n">{secIkone("⏳")}</span>
             <span className="sec-t">{tt(baldAb.some((d) => d.status === "abgelaufen") ? "ABGELAUFEN ODER BALD ABLAUFEND" : "LÄUFT DEMNÄCHST AB")} ({baldAb.length})</span></div>
           <div className="sec-b">
@@ -2037,7 +2037,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
         {/* 05.09.2026, premium — le compte de conges se lit en CARTES sous
             620 px : sept colonnes de chiffres, chacune nommee par son
             `data-lbl`. Un solde sans son etiquette n est pas un solde. */}
-        {urlaubQuelleOffen && <LeseFehlerHinweis fehler className="hint" onErneut={async () => { await quelleNeuLaden(["state:antraege", "state:buero"]); setUrlaubTakt((t) => t + 1); }} text={tt("Anträge oder Bürotage nicht gelesen — Genommen und Rest sind nicht berechnet.")} />}{luAn(LU_SCHALTER.JAHRESWECHSEL) && <UrlaubJahreswechselKnopf vw={vw} mitarbeiter={mitarbeiter} now={now} kontoOpts={kontoOpts} faktenDa={faktenDa} faktenFehler={faktenFehler} wacheFehler={wacheFehler} toast={toast} akteur={akteur} />}<div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
+        {urlaubQuelleOffen && <LeseFehlerHinweis fehler className="hint" onErneut={async () => { await quelleNeuLaden(["state:antraege", "state:buero"]); setUrlaubTakt((t) => t + 1); }} text={tt("Anträge oder Bürotage nicht gelesen — Genommen und Rest sind nicht berechnet.")} />}{luAn(LU_SCHALTER.JAHRESWECHSEL) && <UrlaubJahreswechselKnopf vw={vw} mitarbeiter={mitarbeiter} now={now} kontoOpts={kontoOpts} faktenDa={faktenDa} faktenFehler={faktenFehler} wacheFehler={wacheFehler} toast={toast} akteur={akteur} />}<div data-anker="urlaub.konten" className="table-scroll ts-karten" style={{ marginTop: 10 }}>
           <table className="tbl tbl-karten vw-tbl">
             <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Anspruch")}</th><th className="r">{tt("Genommen")}</th>
               <th className="r">{tt("Übertrag")}</th><th className="r">{tt("Rest")}</th><th>{tt("Übertrag verfällt")}</th><th /></tr></thead>
@@ -3109,5 +3109,5 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     case "dokumente":
     default:             return <div className="jt-tor rf-personal-root rf-personal-dok" data-anker="dokumente"><DokumenteTab vw={medizinSicht(vw, rolle)} suchPerson={suchPerson} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
       unterzeichner={unterzeichner} weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} /><PapierkorbAnsicht drole={rolle} toast={toast} /></div>;
-  } })(); return <><ZentraleKopf anker="personal-zentrale" titel="Personal" />{suchKopf}<PersonalZwilling view={view} vw={vw} mitarbeiter={ma} weeks={weeks} einstellungen={einstellungen} med={liestGesundheit(rolle)} akte={setAkteMaId} person={setSuchPerson} />{schirm}</>;
+  } })(); return <><ZentraleKopf anker="personal-zentrale" titel="Personal" />{suchKopf}<PersonalLage view={view} vw={medizinSicht(vw, rolle)} med={liestGesundheit(rolle)} mitarbeiter={ma} weeks={weeks} einstellungen={einstellungen} drole={rolle} Anfordern={AnfordernKnopf} toast={toast} akteur={akteur} person={setSuchPerson} /><PersonalZwilling view={view} vw={vw} mitarbeiter={ma} weeks={weeks} einstellungen={einstellungen} med={liestGesundheit(rolle)} akte={setAkteMaId} person={setSuchPerson} />{schirm}</>;
 }
