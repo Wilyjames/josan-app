@@ -141,6 +141,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 **Pour COORD4 :** la tête du Mitarbeiter contenait sept fichiers temporaires de banc (`src/**/.basis-entlasten-16598-*`, ajoutés par faaba13460c). Ôtés ici ; à ôter aussi dans tes autres têtes.
 
 **Joué sur cette tête, à Berlin :** les bancs changés par ces lots, verts (98 fichiers puis les suivants : 1 467 et 1 024 essais). Quatre bancs réglés par des listes nommées mot pour mot (feuille commune CSS-SOCLE, deux retouches d'App.jsx rendues à l'identique). `dauerlauf` et `einstellen`, seuls : 33 verts. Build sans hôte réel. Preuve à deux navigateurs **verte** : ouverture 7,0 s, un changement visible 5,5 s après le clic (3,9 s après la base).
+**Sur le sha final** : 466 fichiers liés aux derniers lots, 5 589 verts, 5 rouges, tous vieux.
 **Pas joué :** la suite entière (UTC lancée à 13:50, puis Berlin) ; le relevé des liens à part.
 
 **Dehors, et pourquoi :**
@@ -335,7 +336,8 @@ Edge : `ln-mail` change aussi, à poser après 150200.
 | `entlasten-1215` | vieux (h98a aussi) | MaKopfTor.jsx a 7 lignes de plus que sa base |
 | `ma-optionen-1219` ④ | vieux (h98 aussi) | sa liste de commits d'App.jsx ne connaît pas les réunions |
 | `hint-err-warn-paie-chromium` ⑥, 2 épreuves | vieux (h98 aussi) | AbwesenheitenView a changé depuis sa base ; aucun calcul de paie relu ici |
-| `c2-regles-ecran-app-1219` | vieux et de nous | des titres généraux contiennent « Urlaub » ou « Krank » (aide de Josan, titres d'Abläufe) ; c'est le mot, pas la raison d'une personne : à décider |
+| `ma-karten-1222` ④, `titel-normal-ma-1222` ③ | vieux (h98a aussi) | même cause : MaKopfTor.jsx |
+| `ma-telefon-netz-zurueck-1223` ② | vieux (h98a aussi) | le banc lui-même tombe (`useRef` de null) ; pas cherché plus loin |
 | `wochen-vorrat` ⑤ | de nous, durée seulement | dépasse son délai de 20 s ; vert avec un délai plus long ; h98 tient encore dans les 20 s |
 
 **Joué :** 913 fichiers de tests sur d06d18899e7 (9 891 verts, 17 rouges et un fichier arrêté, corrigés sauf la liste ci-dessus), puis les bancs des sept derniers commits (2 389 verts, 1 rouge, le premier de la liste) et la construction (351 fichiers pour 460), rejouée sur le sha final. ESLint : aucun nom non défini.

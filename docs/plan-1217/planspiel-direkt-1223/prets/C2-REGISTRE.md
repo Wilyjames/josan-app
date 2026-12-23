@@ -22,7 +22,8 @@ Edge : `ln-mail` change aussi, à poser après 150200.
 | `entlasten-1215` | vieux (h98a aussi) | MaKopfTor.jsx a 7 lignes de plus que sa base |
 | `ma-optionen-1219` ④ | vieux (h98 aussi) | sa liste de commits d'App.jsx ne connaît pas les réunions |
 | `hint-err-warn-paie-chromium` ⑥, 2 épreuves | vieux (h98 aussi) | AbwesenheitenView a changé depuis sa base ; aucun calcul de paie relu ici |
-| `c2-regles-ecran-app-1219` | vieux et de nous | des titres généraux contiennent « Urlaub » ou « Krank » (aide de Josan, titres d'Abläufe) ; c'est le mot, pas la raison d'une personne : à décider |
+| `ma-karten-1222` ④, `titel-normal-ma-1222` ③ | vieux (h98a aussi) | même cause : MaKopfTor.jsx |
+| `ma-telefon-netz-zurueck-1223` ② | vieux (h98a aussi) | le banc lui-même tombe (`useRef` de null) ; pas cherché plus loin |
 | `wochen-vorrat` ⑤ | de nous, durée seulement | dépasse son délai de 20 s ; vert avec un délai plus long ; h98 tient encore dans les 20 s |
 
 **Clés, après la pose :** oui pour `fix:aufgabe_wer_kann_1223`, `zuordnung:suchen_server_1223`, `zwilling:auftrag_klartext_1223`, `fix:profilziel_wirkt_1223`, `fix:hausregeln_wirken_1223`, `fix:stufe_loesen_1223` (après 150800). Attendre : `zwilling:meldungen_ablegen_1223` (après 147800 et une nouvelle lecture), `zwilling:ja_nur_zustaendige_1223` (après avoir compté en production), `verlauf:personendaten_ohne_wert_1223` (mot de COORD4). À décider par COORD2 : `nav:mitte_je_profil_1223`.
