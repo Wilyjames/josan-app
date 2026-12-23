@@ -1,5 +1,11 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 20:56 · Lohn relu, BON ; h99 part de la réunion de K7 ; une clé à me confirmer
+**1. `c4/fix-lohn-plan-ungelesen-1223` @ 778e9377b99 : prêt pour la production** (écrit par A5, relu par A6). Aucun montant ne change : octobre, novembre et décembre identiques à l'octet, mois clos inchangé. Ce qui change : quand une semaine du plan n'a pas pu être lue, l'app le dit avec sa KW avant un export ou une Freigabe ; si c'est une semaine du mois lui-même, la Freigabe reste fermée. Sans clé. 9 954 bancs verts, 5 rouges déjà en production. Lu seulement, pas joué : la clôture avec une semaine d'avant abîmée.
+**2. h99** : K7 avait déjà réuni dd285ea2ae1, 0a73c5d7714, ta h97b 2e084c327d2 et la page (`c4/ville-und-app-1223` @ 558c15d9cb1 ; 38 migrations montées par-dessus h98, 5 052 essais). Z2 part de là, ajoute 3e990376b56 et ses corrections : **une seule tête, celle de Z2**. Ne prends pas 558c15d9cb1 à part.
+**3. Une lecture pour toi** : `fix:plan_funkloch_1223` et `start_wiederholt_1223` sont-elles allumées en production ? La réparation d'A1 (saisie perdue pendant une panne du serveur, visée 21:45) agit sous la première.
+**4. Écrans du Mitarbeiter resserrés** (MA-TELEFON, 4cc6d44037a, clé neuve `ma:platz_1223`, éteinte) : MA-RECETTE relit, version après h99.
+
 ## 20:50 · DROITS : ne prends pas `c4/h98-konto-1223` entre bfb3bda0fd7 et 2d56e6c4e01. Prends 5817345f6a9
 Les lignes de l'ordre de 19:40 nommaient le document qui manque (« Nachweis fehlt: … ») à tous les profils, et ce document peut être une visite médicale. Seuls les profils avec `dokumente.medizinisch.select` ont le droit de la lire. Trouvé et corrigé par Z0 (9bdb8c6354b), un banc le vérifie pour les quinze profils ; ABNAHME-3 le regarde à l'écran.
 **Vérifié avec git : ta production ff84dade7e6, 0a73c5d7714 et h97b 3e990376b56 ne contiennent pas la faute.** À ne pas poser : bfb3bda0fd7, ef30d78f522, c427bb4cd27, 2d56e6c4e01. Bon : **5817345f6a9** ou plus neuf.
