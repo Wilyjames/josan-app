@@ -3,7 +3,7 @@
 // Seulement ce qui attend vraiment ; aucun type du catalogue sans Meldung. Jamais le texte d'une Meldung ; une absence est comptée, jamais reliée ;
 // un signal de paie n'existe pas ici.
 import { signalVon, neuVon, BUERO } from "../../../../../signale1216/signalPlan.js";
-import { istPaie } from "../../signale.js";
+import { istPaie, erledigt } from "../../signale.js"; export { erledigt };
 import { txt, liste, istObj, isoTag, deDatum, tageBis, tagPlus, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
 
 /** Les pièces, de l'entrée à la sortie : l'ordre du travail. */
@@ -38,13 +38,6 @@ export function freieMeldung(m) {
   const t = txt(m.typ), titel = txt(m.titel);
   if (!t || signalVon(t) || neuVon(`glocke:${t}`) || PAIE.test(`${t} ${titel}`)) return null;
   return { typ: `frei:${t}`, name: /unfall|mediz|krank/i.test(`${t} ${titel}`) || !titel ? "Meldung" : titel, frist: null, an: [] };
-}
-/** Réglé, comme la cloche le dit (notifications/logic.js, istOffen et zaehleUngelesen) : « kritisch » attend l'accusé ; « wichtig » et « info »
- *  sont réglés dès qu'ils sont lus, l'app ne leur offre aucun autre geste. Priorité inconnue : seul l'accusé règle (rien n'est caché). */
-export function erledigt(m) {
-  if (m.bestaetigt_am) return true;
-  const p = txt(m.prioritaet).toLowerCase();
-  return !!m.gelesen_am && !!p && p !== "kritisch";
 }
 /** Une « info » ne bloque jamais : elle attend d'être lue, sans échéance. */
 const nurInfo = (m) => txt(m.prioritaet).toLowerCase() === "info";
