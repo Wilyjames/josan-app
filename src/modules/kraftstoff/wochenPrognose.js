@@ -30,7 +30,7 @@
 //  (motif hors plan connu), `nicht_zugeordnet` (aucun type : on ne devine
 //  pas, le Tank-Manager classe).
 // ============================================================
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
 import { berlinTag } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { istGenehmigt, betragDerAnfrage, schichtKoordinaten, betragVorschlag, anfrageZeitpunkt } from "./logic.js";
