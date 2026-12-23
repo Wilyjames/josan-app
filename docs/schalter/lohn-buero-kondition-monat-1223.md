@@ -16,6 +16,7 @@ Qui : le personnel du Büro. Sens : les mois après la correction gardent le mon
 - Nachweis Büro : la chaîne AZK et son journal comptent un jour d'absence au Soll par jour de la condition, comme le mois affiché (hier : 8 h). L'AZK Büro n'est pas payé.
 - « Kondition entfernen » : retirée à partir du mois affiché ; les mois d'avant encore ouverts gardent leur condition (hier : ils la perdaient).
 - PDF du Mitarbeiter-Verlauf : le Soll de chaque page est celui de son mois.
+- Formulaire Büro : quand on change de mois à l'écran, il reprend la condition de ce mois.
 
 ## Avant et après (données inventées)
 Octobre 2 000 €, décembre 3 000 € déjà posé ; on corrige novembre à 2 200 €.
