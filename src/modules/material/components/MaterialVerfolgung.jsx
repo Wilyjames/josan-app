@@ -8,7 +8,7 @@
 //    · Artikel     — grille QR, Ausgeben / Zurücknehmen, étiquettes.
 //  Accès : Admin, Teamleiter, Chef, Einsatzplaner, Material-Manager.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-a · ui:entete_alle_1123 */ import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { nichtAllesGeladen, oderLuecke } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   /* n°1058-a · ui:entete_alle_1123 */ import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";   // §17.20 : la barre de recherche de la maison (décision « a » de A, 09.11)
 import { tt } from "../../../i18n.js"; import MaterialZwillingPanel from "../../zwillingRegler/verhalten/MaterialZwilling.jsx"; /* Z1 F5b (13.12) : Rückgaben am Baustellenende, clé zwilling:modul_verhalten_1213 (AUS : rien) */ import { uebergabeWort } from "../ausgabeArtWort.js"; import { keinFalscherNullAn } from "../../../lib/keinFalscherNull.js"; import NichtGelesenZustand from "../../../components/NichtGelesenZustand.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // HOTFIX ausgabe-art (Inhaber 13.11.) : Persönlich / Abgelegt + Ort im Verlauf
 import { frage } from "../../../lib/frage.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
@@ -1022,7 +1022,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               </div>
             )}
             {!offen.length
-              ? <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Alles zurück im Lager — nichts offen.")}</span></div>
+              ? <div className="okrow" style={{ marginTop: 8 }}>{nichtAllesGeladen() ? "" : "✓"} <span>{tt(oderLuecke("Alles zurück im Lager — nichts offen."))}</span></div>
               : <div className="kf-liste" style={{ marginTop: 10 }}>
                   {offen.map((o) => {
                     const a = artById.get(o.artikelId);

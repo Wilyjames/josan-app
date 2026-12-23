@@ -32,7 +32,7 @@ import { LOGO } from "../lib/logo.js"; import LinienLogo from "../components/Lin
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse, adressSchluessel } from "../lib/baustellen-adresse.js";
-import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js"; import PlanUngelesenBand from "../components/PlanUngelesenBand.jsx"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT } from "../lib/planUngelesen.js"; import { fehlerzustandAn } from "../modules/gemeinsam/FehlerZustand.jsx";   // 30.10 G7/G6
+import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js"; import PlanUngelesenBand from "../components/PlanUngelesenBand.jsx"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, oderLuecke } from "../lib/planUngelesen.js"; import { fehlerzustandAn } from "../modules/gemeinsam/FehlerZustand.jsx";   // 30.10 G7/G6
 import { supabase } from "../supabase.js"; import { rechnungSchonErfasst, rechnungDoppeltText } from "../lib/rechnungDoppelt.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
 import { DAYS, DAYS_S, isoWeek, isoJahr, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit, anzeigeTag, quartalLabel } from "../lib/dates.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ function tranche1Fix(){try{return schalterAn("app:fix_tranche1_1208");}catch{return false;}}   /* M3 08.12 (lecture complète, App.jsx l.1-5650) : read_from["app:fix_tranche1_1208"] = "an" allume ; AUS = l app d hier. Fiche docs/schalter/app-fix-tranche1-1208.md */
@@ -917,9 +917,9 @@ const kvFarbe=(f)=>(typeof CSS!=="undefined"&&CSS&&CSS.supports&&!CSS.supports("
     onClick:onOpen,onKeyDown:(ev)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();onOpen();}}}
     :{className:"kpi"};
   return(<div {...auf}><div className="ka" style={{background:c||C.ink}}/>
-  <div className="kpi-row"><div className={"kv"+(String(v??"").length>10?" long":"")} style={c?{color:kvFarbe(c===C.prim?C.primDeep:c)}:undefined}>{v}</div>{ic&&<span className="kic" style={{color:c?kvFarbe(c===C.prim?C.primDeep:c):kvFarbe(C.slate)}}>{ic}</span>}</div>
+  <div className="kpi-row"><div className={"kv"+(String(v??"").length>10?" long":"")} style={c?{color:kvFarbe(c===C.prim?C.primDeep:c)}:undefined}>{zahlOderStrich(v)}</div>{ic&&<span className="kic" style={{color:c?kvFarbe(c===C.prim?C.primDeep:c):kvFarbe(C.slate)}}>{ic}</span>}</div>
   <div className="kl">{tt(l)}</div></div>);}
-function Empty({children,quelle:q=null,schalterQuelle=null,onErneut=null}){const inhalt=typeof children==="string"?tt(children):children;const quelle=q||(schalterQuelle&&fehlerzustandAn()?schalterQuelle:null);return quelle?<LeerOderFehler quelle={quelle} onErneut={onErneut}>{inhalt}</LeerOderFehler>:<div className="empty">{inhalt}</div>;}   // G6 (30.10) : `quelle` = la clef lue ; tombée, le vide se dit « nicht geladen »   // T28 (12.11) : `schalterQuelle`, lue SEULEMENT sous read_from["ui:fehlerzustand"]="an" (AUS : comme avant)
+function Empty({children,quelle:q=null,schalterQuelle=null,onErneut=null}){const inhalt=typeof children==="string"?tt(children):children;const quelle=q||(schalterQuelle&&fehlerzustandAn()?schalterQuelle:null);return quelle?<LeerOderFehler quelle={quelle} onErneut={onErneut}>{inhalt}</LeerOderFehler>:<div className="empty">{leerSatz(inhalt)}</div>;}   // G6 (30.10) : `quelle` = la clef lue ; tombée, le vide se dit « nicht geladen »   // T28 (12.11) : `schalterQuelle`, lue SEULEMENT sous read_from["ui:fehlerzustand"]="an" (AUS : comme avant)
 // n°105 : un état vide n'est jamais un cul-de-sac — il mène à la Planung,
 // où la semaine se crée DIRECTEMENT dans l'app.
 function KeineWoche({go}){if(planWochenFehlen([]))return <PlanUngelesenBand/>;return(<Empty>
@@ -6341,7 +6341,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   return(<div className="dispo-cockpit" data-anker="cockpit">
     <div className="cock-head">
       <div><div className="cock-date">{now.toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</div>
-        <div className="cock-sub">{week?weekLabel(week):tt("Keine Woche für heute angelegt")}</div></div>
+        <div className="cock-sub">{week?weekLabel(week):tt(leerSatz("Keine Woche für heute angelegt"))}</div></div>
       {/* 05.09 (design premium) : l'étiquette de l'anneau était le SEUL texte
           visible de cet en-tête qui ne passait pas par tt() — « bestätigt »
           restait allemand dans les cinq langues. Le mot est déjà au dictionnaire. */}
@@ -6374,7 +6374,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
             return<span className="wchip green">{tt(l)}</span>;})()}
           {e.auto&&<span className="hm-auto" title={tt("Fahrzeug")}>🚗</span>}{e.kritisch&&<span className="wchip red">{tt("kritisch")}</span>}{e.nurPersonen&&<span className="wchip red">{tt("ohne Uhrzeit")}</span>}</span></span>
         </div>)):<Empty><span className="empty-ic" aria-hidden="true">☀</span>
-          {week?tt("Heute keine Einsätze."):tt("Für heute ist keine Woche angelegt.")}</Empty>}
+          {tt(leerSatz(week?"Heute keine Einsätze.":"Für heute ist keine Woche angelegt."))}</Empty>}
       </Sec>
       <Sec n="⚠" t="WARNUNGEN & KONFLIKTE">
         {uw.length?uw.map((w,i)=><div key={i} className="warnrow klickbar" style={{borderLeftColor:w.c}}
@@ -12724,7 +12724,7 @@ function QuartalView({data,openWeek,anlegen,zurQuartalsbilanz=null}){   // GF-06
   const qn=q.trim().replace(/\s+/g," ").toLowerCase();const rows=grid.rows.filter(r=>String(r.name||"").replace(/\s+/g," ").toLowerCase().includes(qn));
   return(<div className="dispo-quartal" data-anker="quartal">
     <div className="plan-toolbar"><FilterSuche label={tt("Mitarbeiter suchen")} platzhalter={tt("Mitarbeiter suchen …")} wert={q} setzen={setQ}/>
-      <div className="conf-pill">{tt("Übersicht ·")} {rows.length} {tt("MA ·")} {grid.weeks.length} {tt("Wochen")}</div>{zurQuartalsbilanz&&<button className="btn-ghost sm" data-anker="quartal.zur-quartalsbilanz" onClick={zurQuartalsbilanz}>📊 {tt("Quartalsbilanz")}</button>}
+      <div className="conf-pill">{tt("Übersicht ·")} {zahlOderStrich(rows.length)} {tt("MA ·")} {zahlOderStrich(grid.weeks.length)} {tt("Wochen")}</div>{zurQuartalsbilanz&&<button className="btn-ghost sm" data-anker="quartal.zur-quartalsbilanz" onClick={zurQuartalsbilanz}>📊 {tt("Quartalsbilanz")}</button>}
       {grid.archivAnzahl>0&&<button className={"btn-ghost sm"+(mitArchiv?" on":"")} onClick={()=>{archivAbrufen();setMitArchiv(v=>!v);}}
         title={tt("Wochen älter als 8 Wochen — automatisch archiviert, vollständig konsultierbar, nichts geht verloren")}>
         🗄 {tt("Archiv")} ({grid.archivAnzahl})</button>}</div>

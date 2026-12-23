@@ -7,7 +7,7 @@
 //  paie passe par les mécanismes existants (Vorschlag, Zuweisung, Cockpit,
 //  bascule « pendeln », règles n°64/n°104).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { abwesenheitSuchQuellen, abwSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */ import { darfResturlaubLesen, resturlaubJeName } from "../resturlaub.js"; import { sGet } from "../../../lib/storage.js"; import { luAn, LU_SCHALTER } from "../luSchalter.js";   // P1 P40 · QCM ABW.1
+import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { abwesenheitSuchQuellen, abwSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */ import { darfResturlaubLesen, resturlaubJeName } from "../resturlaub.js"; import { sGet } from "../../../lib/storage.js"; import { luAn, LU_SCHALTER } from "../luSchalter.js";   // P1 P40 · QCM ABW.1
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js"; import { feiertageZeitraum } from "../wirkung.js";
@@ -43,9 +43,9 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle, fam, rest = null
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{icon}</span>
-        <span className="sec-t">{titel} ({sichtbar.length})</span></div>
+        <span className="sec-t">{titel} ({zahlOderStrich(sichtbar.length)})</span></div>
       <div className="sec-b">
-        {!sichtbar.length && <div className="hint">{tt("Niemand — zurzeit keine Einträge.")}</div>}
+        {!sichtbar.length && <div className="hint">{tt(oderLuecke("Niemand — zurzeit keine Einträge."))}</div>}
         {/* 04.09.2026, ronde RESPONSIVE — CINQ COLONNES NE TIENNENT PAS DANS
             390 px. Le cadre garde `.table-scroll` (loi L3, et les sondes lisent
             `.table-scroll table`) et prend en plus la forme carte : sous 620 px

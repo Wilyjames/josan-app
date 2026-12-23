@@ -26,7 +26,7 @@
 //  ne fait que les montrer. C'est ce qui permet aux bancs de mesurer la règle
 //  sans monter un DOM.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { tt } from "../../../i18n.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import {
@@ -59,7 +59,7 @@ export function BerichtFilterLeiste({ f, setF, abteilungen = [], rolleLabel = (r
           {BERICHT_STATUS.filter((s) => zaehler[s] > 0).map((s) => (
             <span key={s}>{zaehler[s]} {tt(berichtStatusMeta(s).label)} </span>
           ))}
-          {!BERICHT_STATUS.some((s) => zaehler[s] > 0) && tt("Keine Berichte.")}
+          {!BERICHT_STATUS.some((s) => zaehler[s] > 0) && tt(oderLuecke("Keine Berichte."))}
         </span>
       )}
       <label className="lbl">{tt("Status")}
