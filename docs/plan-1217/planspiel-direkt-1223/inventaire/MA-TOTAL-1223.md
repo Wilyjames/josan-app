@@ -33,7 +33,11 @@
 
 Le tour des 180 vues a été refait sur les trois lots, sans régression vue : aucune erreur de page, aucune page trop large. Bancs rejoués ici sur les premiers commits : MA-1 13 verts (de35fc94cb9), MA-2 16 verts (821cf1db41d).
 
-**Pas rejoués :** les autres points de ces lots (Panne, Push, Unterkunft, Tutorial, nuit après minuit, Dokumente am anderen Kasten, Übergabe, PSA signée), et les commits arrivés pendant l'essai (MA-1 77d34f939b4, MA-2 d462826b148). MA-TELEFON et MA-CSS : pas encore rejoués par cette fenêtre.
+**Deuxième passage, 12:36.** RECETTE a signalé que le banc commun écrivait la cloche dans l'ancien magasin : un refus ne se serait pas vu. Banc corrigé, mêmes gestes rejoués sur la production, MA-1 @ 4c0edfec7ec, MA-2 @ 29a0c612be0 et MA-3 : tous les verdicts tiennent, aucun nouveau refus. Les 180 vues et les essais de boutons, eux, datent d'avant cette correction.
+
+**Ne pas prendre MA-2 @ d462826b148 :** d'après MA-2, le Plan y tombe à partir de 1024 ; corrigé dans 29a0c612be0. La production et ad2eb54d182 ne sont pas touchés.
+
+**Pas rejoués :** les autres points de ces lots (Panne, Push, Unterkunft, Tutorial, nuit après minuit, Dokumente am anderen Kasten, Übergabe, PSA signée), et les points nouveaux des commits arrivés depuis (« Ich komme? » du conducteur, raison d'une Ist refusée, 8-h-Minimum, mes accidents déclarés). MA-TELEFON et MA-CSS : pas encore rejoués par cette fenêtre.
 
 ## Défauts trouvés ici, en production
 | # | Défaut | Pour | État |
