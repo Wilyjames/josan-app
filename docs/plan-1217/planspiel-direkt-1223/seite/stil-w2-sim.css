@@ -7,10 +7,12 @@
 .simz{padding-left:0;margin-top:8px;display:inline-flex;align-items:center;gap:6px}
 .simh{align-items:center;margin-bottom:2px}.simh h3{margin:0}.simh .mini{padding-right:0;white-space:nowrap}
 
-.wahl.simw .split{align-items:flex-start;gap:10px}
-.wahl.simw .split .row{align-items:flex-start;min-width:0}
+/* 23.12. (CSS-BUERO): Ein langer Satz statt eines Betrags („Kosten offen: 1 Fahrt ohne Entfernung, …“) drückte den Namen auf null Punkte, ein Buchstabe je Zeile. Der Name behält seine Breite, der Satz rutscht darunter und bricht um. */
+.wahl.simw .split{flex-wrap:wrap;align-items:flex-start;gap:4px 10px}
+.wahl.simw .split .row{flex:1 1 11em;align-items:flex-start;min-width:0}
 .wahl.simw .split b{line-height:1.3;overflow-wrap:anywhere}
-.wahl.simw .split strong{white-space:nowrap;font-size:15px;line-height:1.3;color:var(--txt);font-variant-numeric:tabular-nums}
+.wahl.simw .split>strong:last-child{margin-left:0;flex-shrink:1;min-width:0;white-space:normal;text-wrap:pretty}
+.wahl.simw .split strong{font-size:15px;line-height:1.3;color:var(--txt);font-variant-numeric:tabular-nums}
 .wahl.simw .split strong.leise{font-size:12.5px;font-weight:500;color:var(--txt2);padding-top:2px}
 .wahl.simw p{margin:6px 0 0}
 .wahl.simw p.gr{color:var(--mint);font-weight:560}.wahl.simw p.ge{font-weight:560}

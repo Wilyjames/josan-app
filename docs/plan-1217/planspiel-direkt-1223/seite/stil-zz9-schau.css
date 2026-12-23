@@ -43,7 +43,7 @@
 /* Eine Marke am Anfang der Zeitleiste ragt nicht hinaus */
 #zeit .marken button.li:only-child{visibility:hidden}
 #zband .zb2z .dles>span::before{content:none!important}
-@media(max-width:740px){#rahmen #zband .zb1~:is(.dng,.dnb){margin-left:6px}}
+@media(max-width:740px){#rahmen #zband:not(.d-aus) .zb1~:is(.dng,.dnb){margin-left:6px}}
 @media(max-width:740px){#rahmen #zband .zb1 .zchip,#rahmen #zband .zb1 .zchip>span,#rahmen #zband .zb1 .zchip>span *{font-size:12px;letter-spacing:-.1px}}
 @media(max-width:950px) and (min-height:521px){.uebnav{top:24px}} /* unter dem Griff */
 /* Am Telefon stehen drei Werte untereinander: Wort links, Zahl rechts */

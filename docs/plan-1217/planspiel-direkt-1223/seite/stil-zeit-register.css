@@ -104,4 +104,4 @@
 .zregtab td:last-child small{display:block;line-height:1.35;margin-top:2px}
 .breit .tab.zregtab{min-width:780px}
 /* das Fenster des Registers ist breiter als die anderen, damit die Tabelle auf einem breiten Bildschirm ohne Schieben zu lesen ist (sonst: schieben) */
-#fenster:has(.zregtab){max-width:min(1060px,94vw);width:min(1060px,94vw)}
+@media(min-width:951px){#fenster:has(.zregtab){max-width:min(1060px,94vw);width:min(1060px,94vw)}}
