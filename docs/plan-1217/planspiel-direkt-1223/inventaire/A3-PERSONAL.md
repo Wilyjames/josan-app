@@ -70,5 +70,5 @@ Les profils un par un sur tous les écrans, les largeurs, la vitesse, les bouton
 2. Un congé de décembre corrigé après le changement d'année ne corrige pas le report. Faut-il le corriger ?
 3. Un report peut devenir négatif. Est-ce voulu ?
 4. L'Anspruch d'une année incomplète est recopié tel quel l'année suivante. Faut-il repartir de l'année entière ?
-5. Le Verlauf garde en clair l'anniversaire, l'adresse, le téléphone et l'e-mail d'avant et d'après. Est-ce voulu ?
+5. Le Verlauf garde en clair l'anniversaire, l'adresse, le téléphone et l'e-mail d'avant et d'après. Est-ce voulu ? Liste et choix : `prets/A3-VERLAUF-LISTE-CHEF.md`.
 6. Le message de refus dans le chat porte le motif, et tout le bureau peut lire le chat. Faut-il l'enlever du message ?

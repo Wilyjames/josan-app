@@ -1,0 +1,52 @@
+# La suite pour chaque fenêtre (COORD4, 23.12., 13:10) · ORDRE DU CHEF : aucune fenêtre ne reste sans travail
+
+Comment faire : un lot fini → pousser, fiche, sha à COORD4, puis **prendre tout de suite la ligne suivante de sa colonne**, sans attendre une réponse. Colonne vide → prendre la première ligne libre de la réserve, y écrire son nom, pousser, commencer. Une question au Chef ne bloque que son point, jamais le reste.
+Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions ouvertes sont tranchées dans `DECISIONS-1223.md` ; personne n’attend.
+
+| Fenêtre | Maintenant | Ensuite | Puis |
+|---|---|---|---|
+| MA-1 | tête `c4/ma-tete-1223b` (h96g) | conducteur : la bonne date et « fährt nicht mit » | ses lignes MANQUE |
+| MA-2 | bouton « Sturm » hors écran, son tableau | signatures et photos sans réseau | ses lignes MANQUE |
+| MA-3 | ses 20 lignes MANQUE | gestes à 414 et 768 | réserve |
+| MA-TELEFON | f37676075ce puis R11 | heure du geste « vor Ort », file d'attente au bureau | installation et vieux téléphones |
+| MA-RECETTE | verdict sur `c4/ma-tete-1223b` | les 23 écrans jamais ouverts | deuxième tour après chaque lot |
+| CSS-BUERO | ordre du Chef : cartes dans une rangée, garde-fou | 1906 et sombre, tous les profils | fenêtres ouvertes |
+| CSS-TELEFON | Anträge et Lohnabrechnungen à 360 | cinq points du Mitarbeiter | garde-fou sur tous les écrans |
+| P1 (gardes) | suite entière de la tête « app entière » | rouges un par un | même chose après chaque réunion |
+| Z2 (gardes) | suite entière de la tête Zwilling et Josan | rouges un par un | même chose après chaque réunion |
+| Z0 | `vorschlagen` sans blocage, « TÜV & Wartung » ouvre en haut | TÜV jour par jour, clé éteinte | points d'ABNAHME-3 |
+| Z1 | « neue anzeigen », « wird geladen » | trois rouges d'ablaeufe-v2 | quatre yeux cliqués dans l'app |
+| Z3 | feuille Ja des Abläufe, chaque bouton | points d'ABNAHME-3 | réserve |
+| Z4 | une seule tête de vitesse `c4/app-start-tete-1223` | premier chargement du Mitarbeiter plus léger | mesures de contrôle |
+| Z5 | aide Z4, vieux moteurs | les nombres du menu, tous les profils | réserve |
+| S1 | Schicht de 07:00, nombres de Josan = écran | cinq profils de plus | réserve |
+| S2 | « kein Konto » avant le oui, Tausch joué en entier | suite entière avec Z2 | réserve |
+| S5 | LN : un seul nombre partout | lectures avec SRV2 | réserve |
+| A1 | copie envoyée sur une Schicht retenue, R8, R13 | neuf corrections à l'écran | Zwilling d'un Kasten, vitesse |
+| A2 | lots 7 à 10, onglet « Fehlend », Teamleiter | écrans pas encore regardés | réserve |
+| A3 | grande série, PRÊT | Anträge avec h96g à l'écran | Verlauf : qui lit quoi (liste pour le Chef) |
+| A4 | tests, PRÊT | vers la tête réunie | défauts restants |
+| A5 | `notify`, avis perdus | Baustellen-Postfach, réglages | vitesse des Mitteilungen |
+| A6 | Prüfassistent | exports Excel, CSV, PDF ouverts vraiment | réserve |
+| SRV2 | une lecture groupée pour la Lage | 403 restants | appels lents, tables qui grossissent |
+| K7 | retour du serveur dans le Planspiel | rouges de h96g dans la ville | réserve |
+| K11 | R1 sur la page du Planspiel | retour du réseau avec 40 appareils | réserve |
+| RECETTE | « Plan gesendet », A1 | A5 lots 3 à 7, A6 lots 2 à 4 | A2, A3, A4, puis tour complet |
+| ABNAHME-2 | rouges de S2 | 44 questions pour quatre profils de plus | verdict de l'ordre 2 |
+| ABNAHME-3 | liste sous le doigt, 15 profils | écran de Z1 | verdict de l'ordre 1 |
+
+## Réserve (prendre la première ligne libre, écrire son nom)
+
+| Travail | Pris par |
+|---|---|
+| Une journée entière d'un Einsatzleiter dans l'app montée, de 06:00 à 18:00 : tout ce qui bloque, qui ment ou qui demande deux fois | A2 |
+| Une semaine de Lohn, du Nachweis à la clôture (lecture et affichage seulement) : messages, états, impressions | |
+| Une Baustelle entière, de la Projektanfrage à la Rechnung : chaque passage d'un écran à l'autre, rien à taper deux fois | C2-BAUSTELLE-GANZ (compte 2, 13:17) |
+| Un nouveau Mitarbeiter, de l'invitation à sa première Schicht finie, au téléphone | |
+| Lectures lentes et tombées : chaque écran avec le serveur coupé, « nicht gelesen » jamais montré comme 0 | |
+| Droits : 16 profils × tous les écrans, aucun bouton vers une porte fermée, aucun 403 en console | C2-ROLLEN16 (compte 2, 13:17) |
+| Textes : mots techniques, français ou anglais restés dans l'app, umlauts, dates et nombres allemands | |
+| Clavier et lecteur d'écran au bureau : Tab, Esc, focus, noms des boutons | |
+| Deux personnes modifient la même chose en même temps : plan, Antrag, LN, Fahrzeug | |
+| Impressions et PDF : chaque document à l'impression A4, longues listes, pages coupées | |
+| Changement d'année : KW 53, 31.12. et 01.01., Schicht de nuit, Urlaub reporté, clôture de décembre | C2-JAHRESWECHSEL (compte 2, 13:17) |

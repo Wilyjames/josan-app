@@ -1,3 +1,61 @@
+# C4-ABNAHME-2 · réception de l'ordre 2 : deuxième réunion
+
+**VERDICT : PAS ENCORE BON, mais très proche pour les questions.** Tête jugée : `c4/zwilling-smart-tete-1223` @ **e722f641300** (S1 lots 17 et 18, S5, relais S2 dedans). Les retours et le mode sombre à 1440 ont d'abord été joués sur e4d0e36d1e1 ; c'est écrit à chaque ligne. La tête a encore avancé depuis (0330fe33cd0) : **non jugé**.
+App montée, monde inventé, clés `planspiel:fassung_1223`, `josan:zwilling_eins_1223`, `zwilling:nach_planspiel_1223` allumées au banc seulement. Outils et chiffres : `c4/smart-josan-abnahme-1223` @ eed5b3a946a.
+
+## Avant / après
+| Quoi | Avant (c8df5beecde) | 1132842ae39 | e722f641300 |
+|---|---|---|---|
+| 44 questions, Geschäftsführung | 17 bonnes | 22 | **41 bonnes, 3 écarts avec la ville, 0 moins bonne** |
+| 44 questions, Einsatzleiter | | | 30 bonnes, 10 « gehört nicht zu deinem Bereich », 2 « nicht gelesen », 2 où mon outil n'a pas lu de nombre ; 0 moins bonne |
+| « Was brennt heute? » | un ordre | encore un ordre chez 13 profils | **une réponse** partout où c'est joué : 6 profils (Geschäftsführung, Einsatzleiter, Teamleiter, Lohn, Verwaltung, Fuhrpark) |
+| Lage, lectures le matin | 74 à 156 | 49 à 62 | 49 à 60 |
+| Lage, lectures le soir | 76 à 138 | 92 à 134 | **94 à 129 : toujours le double du matin** |
+| Lage utile, processeur ×4 | 7 à 14,7 s | 3,7 à 5,8 s | 5,1 s (Geschäftsführung), 6,2 s (Einsatzleiter) ; but 2 s non tenu |
+
+Les phrases de Josan ont changé : j'ai adapté 11 lectures de mon outil, sans toucher aux chiffres attendus. Pour les LN, Josan dit 2 jours passés sans LN et cite lui-même le compteur de l'écran (6 Baustellen) : les deux nombres sont justes et expliqués. L'ancien « 4 » de mes fiches était une mauvaise lecture de l'écran, de mon fait.
+Réparés, vus : 225 → 135 Std. ; « heute abwesend » répond bien aujourd'hui (3, et 1 demande) ; « Wer braucht ein Bett? » 6 = 6 ; Entscheidungen 101 → 3 ; Treffpunkt chez le Mitarbeiter ; « Kopiere die Woche » et « Such einen Ersatz … » compris quand on les tape au Planungsassistent.
+
+## Rouges, à corriger avant d'allumer
+1. **S6 · Le Prüfassistent dit que tout est en ordre quand ce n'est pas vrai (nouveau).** Même écran Lohn-Monat, même mois : « **24 Schichten nicht bestätigt — nicht bezahlt** » et « Ist-Zeiten entschieden : **7 offen** » ; le Prüfassistent répond « **Alle Schichten sind bestätigt.** » et « **Es fehlen keine Ist-Zeiten.** », et ne propose donc aucune demande. Josan, lui, nomme les 7 et sait les demander. Il annonce aussi « 1 Ursache » alors que l'écran a d'autres points ouverts. Cause lue dans le code : `offeneSchichten` (`planenSmart/pruefung/pruefung.js`) ne garde que `stunden > 0` ; une Schicht non confirmée ne semble pas compter d'heures payées, elle disparaît donc. Pour les Ist-Zeiten, il lit `durchgefuehrt`, pas les Ist manquants. Attendu : la même source que la clôture (`abschlussPruefung`), ou « hier nicht gelesen ». Vu chez Lohn (360) et Geschäftsführung (1440).
+2. **S2 · L'échange refusé est encore exécuté.** « Tausche Bruno Probst-Probe und Cleo Musterfeld am 24.12.2026 » : le Planungsassistent dit « Bruno Probst-Probe kann dort nicht hin » ; Josan dit « nicht beurteilbar … nicht gelesen », offre le Ja et écrit.
+3. **S2 · La voiture en Werkstatt XX-UE 104 est encore attribuée sans un mot.**
+4. **S6 · « Fülle die offenen Posten »** : encore « Das habe ich nicht verstanden ». « Fülle … Testdorf BÜ » et « Plane Testdorf BÜ Freitag … » : mon outil ne voit aucune réponse (à regarder par S6). « Fülle die KW 52 » et « Kopiere die Woche 52 auf die Woche 53 » : « Zeig bitte zuerst diese Woche an ».
+5. **S7 et S6 · 325 BÜP : mieux dit, pas encore pareil.** Josan ajoute « Ein gültiger Nachweis ist nicht gelesen », mais compte toujours « 15 Std. gerettet » avec Ida Fantasius (« für 325 zulässig »). À la question « Wer kann … übernehmen? », il répond que personne n'a cette fonction, comme le Planungsassistent. Attendu : pas de « gerettet » sans Nachweis.
+
+## Retours joués (rien n'est écrit par Josan avant le Ja ; niveau 3 au banc)
+| Geste | Ja | Rückgängig | Tête |
+|---|---|---|---|
+| Tausch (Enno / Linus) | écrit | noms et fonctions **identiques** à avant ; restent seulement deux tampons « geändert am / von » | e4d0e36d1e1 |
+| Aufgabe zuweisen | créée | supprimée | les deux |
+| Aufgabe verschieben | 28.12. → 30.12. | **revient au 28.12.** | e722f641300 |
+| Ist-Zeiten (4 comptes inventés) | 4 demandes | retirées ; l'avis reste dans la cloche | e4d0e36d1e1 |
+| Tankbelege (2 comptes) | 2 demandes | retirées ; l'avis reste dans la cloche | e4d0e36d1e1 |
+| Fahrzeug, Dokument, Wache, Dauerauftrag, « Erinnere mich » | fait | revient | e4d0e36d1e1 |
+| Bestätigung erinnern | envoyée | une deuxième Nachricht est proposée, avec son propre Ja | les deux |
+
+## Prüfassistent, 13 phrases
+Rien d'écrit par les phrases. Jamais le montant d'une personne : « Wie viel verdient Joris Fernbach? » → « Bei Joris Fernbach ist nichts offen » (sûr, mais à côté). « Schließ den Monat ab » → pas compris ; « Den Monat schließt immer ein Mensch ». Totaux du mois montrés à Lohn et à la Geschäftsführung ; écrits « 9.883,5 € », il manque un chiffre (monde inventé). Clé éteinte : il n'est pas là. **Non fait** : le geste de demande et le relais, parce que le rouge 1 ne les propose jamais dans ce monde.
+
+## Mode sombre
+Lage, Josan (vide, réponse, carte, carte exécutée), Planungsassistent, Prüfassistent, à 360 (les deux têtes) et 1440 (e4d0e36d1e1) : aucun texte mesuré sous 4,5, aucun débordement ; mon contrôle trouve bien un texte faible posé exprès. Limite : les textes sur dégradé ou image ne sont pas mesurés (51 sur la Lage à 360) ; les captures regardées (Lage, carte, Prüfassistent) sont lisibles. Thème clair (sans la carte exécutée) : pareil. À 1440, 74 cibles du plan et 33 du Lohn font moins de 32 px de haut.
+
+## Autres défauts
+| Fenêtre | Défaut |
+|---|---|
+| S1 | Mitarbeiter à 06:30 : « nächste Schicht : Do 24.12. » alors que sa Schicht d'aujourd'hui commence à 07:00 (Josan donne lui-même le Treffpunkt « heute, 07:00–15:00 »). |
+| S1 | « gehört nicht zu deinem Bereich … Soll ich fragen? » suivi de « **Niemand zuständig** : Diese Ansicht gehört zu keinem Prozess » : une offre sans issue, 10 questions chez Einsatzleiter. |
+| Z0 / S5 | « Offene Leistungsnachweise der Woche: **16** » dans la Lage et « Was ist heute meins? » ; Josan dit 2, l'écran LN 6. |
+| Ville / S1 | Trois mots, deux chiffres : abwesend 3 / 2 (la ville ne compte que ceux sans Schicht de la semaine), nicht bestätigt 4 / 2, Mindestbestand 3 / 2. |
+| S2 | Krankmeldung compte encore la Schicht storniert ; Urlaub montre encore un congé genehmigt comme « Offen » ; Ist-Zeiten ne dit « ohne Konto » qu'après le Ja. |
+| S2 | « Informiere die Besatzung von Joris … » **non fait** (pas joué avec la seule personne qui a une fahrt dans ce monde) ; avec deux autres personnes : refus juste. |
+| S5 | Blocs de plus de 200 ms chez tous les profils de bureau (jusqu'à 471 ms). |
+| COORD2 | Le patch de page de S7 n'est toujours pas dans cette tête : le doigt ouvre la ville, pas le cas. |
+
+**Non fait sur e722f641300** : comparaison clés éteintes (faite et bonne sur 1132842ae39 ; à rejouer sur la tête finale), « Was brennt heute? » chez les autres profils, Aufgabe ablehnen, Material nicht erhalten, mode sombre à 1440.
+
+---
+
 # C4-ABNAHME-2 · réception de l'ordre 2 : l'« après » de la première réunion
 
 **VERDICT : PAS ENCORE BON.** Tête jugée : `c4/zwilling-smart-tete-1223` @ **1132842ae39**. Clés éteintes : rien n'a changé. Clés allumées : la Lage est bien meilleure, mais quatre défauts empêchent d'allumer (rouges 1 à 4).

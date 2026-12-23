@@ -1,0 +1,140 @@
+/* ---------- Jede Zahl führt zu genau dem, was sie zählt (Audit 23.12., Seite 5) ----------
+   Wer „Träger ohne Recht: 11“ antippte, stand in einem Gebäude mit 1.546 Sachen. Jetzt öffnet jede Zahl ihre eigene Liste:
+   genauso viele Zeilen wie die Zahl, das Dringende zuerst, darunter „Alle zeigen“ mit der Zahl des ganzen Gebäudes.
+   Eine Regel: Gibt es zu einer Zahl einen Fall, dann gelten seine Zahl und seine Liste überall, auf der Kachel, in den Mitteilungen und am Fall.
+   Die Liste eines Falls kommt aus der App (f.f.li). Fehlt sie (ältere Daten), gilt eine andere Liste nur, wenn sie genauso lang ist wie die Zahl ; sonst steht da, dass die Einträge fehlen. */
+const ZAHLEN = (() => {
+  const L = x => (Array.isArray(x) ? x : []), RANG = { x: 0, w: 1, b: 2, s: 3, ok: 4 }, PAG = 60, tsd = n => n.toLocaleString('de-DE'), rund1 = v => Math.round(v * 10) / 10;
+  const ausDing = d => { const o = OBJ[d]; return { t: o.n, u: o.k || o.u || '', z: o.z, d, s: o.s }; }, summeStd = l => rund1(l.reduce((n, d) => n + (OBJ[d].s || 0), 0));
+  /* Sorten, deren Titel mit ihrer Zahl beginnt ; die anderen zählen ihre Liste */
+  const MITZAHL = /^(zusage|ln-fehlt|ln-pruefen|planaenderung|tankbeleg|tankanfrage|aufgabe|dokument|traeger|feierabend|rechnung)$/;
+  const RAUM = { tankbeleg: ['kraftstoff', /^Tankbeleg fehlt/], tankanfrage: ['kraftstoff', /^Angefragt/], 'ln-fehlt': ['berichte', /^Nachweis einholen/], zusage: ['einsatzleitung', /^Bestätigung/], nachweis: ['verwaltung', /^Klärung/] };
+  /* Sorte → [ein Ding, viele Dinge, Titel des Fensters, Gebäude mit allem, Überschrift am Fall, eigener Satz] */
+  const SO = {
+    traeger: ['Aufgabe', 'Aufgaben', n => (n === 1 ? '1 Aufgabe, deren Träger kein Recht hat' : `${n} Aufgaben, deren Träger kein Recht hat`), 'administrator', 'Wem ein Recht fehlt', 'Der Träger ist für den Schritt zuständig, sein Konto öffnet den Bildschirm dafür aber nicht. Das Recht gibt der Administrator.'],
+    aufgabe: ['Aufgabe', 'Aufgaben', n => (n === 1 ? '1 Aufgabe ist überfällig' : `${n} Aufgaben sind überfällig`), 'teamleiter', 'Was überfällig ist'],
+    rechnung: ['Woche', 'Wochen', n => (n === 1 ? 'Für 1 Baustellen-Woche fehlt die Rechnung' : `Für ${n} Baustellen-Wochen fehlt die Rechnung`), 'finanzen', 'Welche Rechnung fehlt'],
+    nachweis: ['Nachweis', 'Nachweise', n => (n === 1 ? '1 Nachweis ist abgelaufen oder ungültig' : `${n} Nachweise sind abgelaufen oder ungültig`), 'verwaltung', 'Welcher Nachweis nicht mehr gilt'],
+    pflicht: ['Nachweis', 'Nachweise', n => (n === 1 ? '1 Nachweis fehlt vor dem Einsatz' : `${n} Nachweise fehlen vor dem Einsatz`), 'verwaltung', 'Welcher Nachweis fehlt'],
+    'ln-fehlt': ['Schicht', 'Schichten', n => (n === 1 ? '1 Leistungsnachweis fehlt' : `${n} Leistungsnachweise fehlen`) + ', KW ' + KWH, 'berichte', 'Welcher Nachweis fehlt'],
+    'ln-pruefen': ['Nachweis', 'Nachweise', n => (n === 1 ? '1 Leistungsnachweis wartet auf die Prüfung' : `${n} Leistungsnachweise warten auf die Prüfung`), 'berichte', 'Was zu prüfen ist'],
+    tankbeleg: ['Beleg', 'Belege', n => (n === 1 ? '1 Tankbeleg fehlt' : `${n} Tankbelege fehlen`), 'kraftstoff', 'Welcher Beleg fehlt'],
+    tankanfrage: ['Anfrage', 'Anfragen', n => (n === 1 ? '1 Tankanfrage wartet auf eine Entscheidung' : `${n} Tankanfragen warten auf eine Entscheidung`), 'kraftstoff', 'Welche Anfrage wartet'],
+    stunden: ['Funktion', 'Funktionen', n => (n === 1 ? '1 Funktion mit Stunden, aber ohne Auftrag' : `${n} Funktionen mit Stunden, aber ohne Auftrag`), 'projekte', 'Was im Auftrag fehlt'],
+    unterkunft: ['Person', 'Personen', n => (n === 1 ? '1 Person braucht ein Bett' : `${n} Personen brauchen ein Bett`) + ', KW ' + KWH, 'unterkunft', 'Wer ein Bett braucht'],
+    zusage: ['Schicht', 'Schichten', n => (n === 1 ? '1 Schicht ohne Zusage' : `${n} Schichten ohne Zusage`) + ', KW ' + KWH, 'einsatzleitung', 'Welche Zusage fehlt'],
+    dokument: ['Dokument', 'Dokumente', n => (n === 1 ? '1 Auffälligkeit in den Dokumenten' : `${n} Auffälligkeiten in den Dokumenten`), 'verwaltung', 'Was auffällt'],
+    feierabend: ['Schicht', 'Schichten', n => (n === 1 ? '1 Schicht ohne Feierabend' : `${n} Schichten ohne Feierabend`), 'einsatzleitung', 'Wo das Ende fehlt'],
+    planaenderung: ['Änderung', 'Änderungen', n => (n === 1 ? '1 Planänderung ist nicht geprüft' : `${n} Planänderungen sind nicht geprüft`) + ', KW ' + KWH, 'wochenplan', 'Was sich geändert hat'],
+    antrag: ['Antrag', 'Anträge', n => (n === 1 ? '1 Abwesenheit wartet auf eine Antwort' : `${n} Abwesenheiten warten auf eine Antwort`), 'antraege', 'Was auf Antwort wartet'],
+    material: ['Sache', 'Sachen', n => (n === 1 ? '1 Sache ist nicht bereit' : `${n} Sachen sind nicht bereit`), 'material', 'Was nicht bereit ist'],
+  };
+  const titelZahl = f => (MITZAHL.test(KLAR.sorte(f)) ? +((/\d+/.exec(f.f.ti || '') || [0])[0]) || null : null);
+  /** Die Zeilen hinter einem Fall: genau so viele, wie er zählt ; null = in dieser Lesung nicht dabei */
+  function ausFall(f) {
+    const li = L(f.f.li); if (li.length) return li.map(q => ({ t: q[0], u: KLAR.fkt(q[1]), z: q[2], d: q[3] >= 0 && OBJ[q[3]] ? q[3] : -1 }));
+    const so = KLAR.sorte(f), n = titelZahl(f) ?? (/^(unterkunft|nachweis|pflicht)$/.test(so) ? L(f.f.lt).length || null : null), ob = [...new Set(L(f.f.ob))].filter(d => OBJ[d]); if (n == null) return null; if (MITZAHL.test(so) && ob.length === n) return ob.map(ausDing);
+    const lt = L(f.f.lt).filter(q => q[0]); if (lt.length === n) return lt.map(q => ({ t: q[0], u: KLAR.fkt(q[1]), z: 'w', d: -1, p: q[3] }));
+    const r = RAUM[so] && HAUS[RAUM[so][0]].r.find(q => RAUM[so][1].test(q[0])); return r && r[3].length === n ? r[3].map(ausDing) : null;
+  }
+  const fallVon = so => FALL.find(f => KLAR.sorte(f) === so) || null, anzahl = f => { const l = ausFall(f); return l ? l.length : titelZahl(f); };
+  /* ---------- Gebäude: alles darin, und nur das Rote oder Wartende. Gezählt wie an den Räumen und im Satz des Gebäudes ---------- */
+  const imHaus = (h, z) => { const l = HAUS[h] ? HAUS[h].r.flatMap(r => r[3]) : []; return z ? l.filter(d => OBJ[d].z === z) : l; };
+  const raum = (h, rx) => { const i = HAUS[h] ? HAUS[h].r.findIndex(r => (rx instanceof RegExp ? rx.test(r[0]) : false)) : -1; return i; };
+  /* ---------- Das Fenster ---------- */
+  let Z = null;
+  const zeile = q => `<button class="zeile folge zz" ${q.b != null ? `data-do="haus:bs.${q.b}"` : q.d >= 0 ? `data-do="dingX:${q.d}"` : q.p >= 0 ? `data-do="haus:ma.${q.p}"` : q.do ? `data-do="${q.do}"` : 'disabled'} style="--t:${TC[q.z] || C.soft}">${sym(q.i || (q.d >= 0 ? DI[OBJ[q.d].a] || 'doc' : 'warn'), TC[q.z] || C.soft)}<strong>${q.t}${q.u ? `<small>${KLAR.kurzJahr(q.u)}</small>` : ''}</strong><span class="st">${q.r || ''}${q.b != null || q.d >= 0 || q.p >= 0 || q.do ? ico('next') : ''}</span></button>`;
+  function zeigen(neu) {
+    if (neu) { Z = { ...neu, s: 0 }; if (Z.l) Z.l = Z.l.map((q, i) => [q, i]).sort((a, b) => (Z.fest ? 0 : (RANG[a[0].z] ?? 5) - (RANG[b[0].z] ?? 5)) || a[1] - b[1]).map(q => q[0]); }
+    const l = Z.l, n = l ? l.length : Z.zahl || 0, s = Math.min(Z.s, Math.max(0, Math.ceil(n / PAG) - 1)), teilL = l ? l.slice(s * PAG, (s + 1) * PAG) : [], alle = Z.alle ? imHaus(Z.alle).length : 0, mehr = l && alle > n;
+    const blatt = l && n > PAG ? `<div class="blaett mitte"><button data-do="zahlS:-1" ${s ? '' : 'disabled'} aria-label="Zurück">${ico('prev')}</button>${s * PAG + 1} bis ${Math.min(n, (s + 1) * PAG)} von ${tsd(n)}<button data-do="zahlS:1" ${(s + 1) * PAG < n ? '' : 'disabled'} aria-label="Weiter">${ico('next')}</button></div>` : '';
+    const kn2 = [Z.knopf || (Z.fall ? kn('fallId:' + Z.fall, 'Zum Fall', 'next') : ''), mehr ? kn('zahlAlle', `Alle zeigen (${tsd(alle)})`, 'city', 'neben') : Z.alle && HAUS[Z.alle] ? kn('zahlAlle', 'Gebäude ansehen', 'city', 'neben') : '', Z.zusatz || ''].filter(Boolean);
+    fenster(Z.titel, `<p class="zsatz">${Z.satz || ''}</p>${l ? (n ? `<div class="liste zliste" data-n="${n}">${teilL.map(zeile).join('')}</div>${blatt}` : '') : `<p class="hinw">${ico('info')}Die einzelnen Einträge sind in dieser Lesung nicht dabei. Die Zahl kommt aus der App.</p>`}<div class="paar zpaar" style="margin-top:14px">${kn2.join('') || kn('zu', 'Schließen', 'check')}</div>`);
+  }
+  const stand = () => `Stand ${UM} Uhr`;
+  function fallListe(f) { const so = SO[KLAR.sorte(f)], l = ausFall(f), n = l ? l.length : titelZahl(f); if (!so || !n) return act('fallId:' + f.id); return zeigen({ titel: so[2](n), satz: `${stand()}. ${so[5] || KLAR.satz(f)}`, l, fall: f.id, alle: so[3] }); }
+  /* ---------- Kacheln der Profile: Name → woher Zahl und Liste kommen ---------- */
+  const BR = { 'Ohne Auto oder Fahrer': ['fahrzeug', 'Schicht wartet auf Auto oder Fahrer', 'Schichten warten auf Auto oder Fahrer'], 'Ohne Material': ['material', 'Schicht wartet auf Material', 'Schichten warten auf Material'], 'Ohne geklärte Fahrt': ['fahrt', 'Schicht ohne geklärte Fahrt', 'Schichten ohne geklärte Fahrt'], 'Ohne Einweisung': ['einweisung', 'Schicht ohne eingetragene Einweisung', 'Schichten ohne eingetragene Einweisung'] };
+  const VONFALL = { 'Träger ohne Recht': 'traeger', 'Aufgaben überfällig': 'aufgabe', 'Rechnung fehlt': 'rechnung', 'Ohne gültigen Nachweis': 'nachweis', 'LN fehlt': 'ln-fehlt', 'LN zu prüfen': 'ln-pruefen', 'Tankbeleg fehlt': 'tankbeleg', 'Tankanfragen offen': 'tankanfrage', 'Stunden ohne Auftrag': 'stunden', 'Bett gebraucht': 'unterkunft' };
+  const VONRAUM = { 'Ohne Fahrt': ['fahrgemeinschaft', /^Ohne Fahrt/, 0, 'Schicht ohne Fahrt', 'Schichten ohne Fahrt'], 'Noch offen im Lager': ['material', /^Im Lager bereit/, 1, 'Sache ist im Lager noch offen', 'Sachen sind im Lager noch offen'], 'Bett eingetragen, heute': ['unterkunft', /^Bewohnt/, 0, 'Person hat heute ein Bett', 'Personen haben heute ein Bett'], 'Heute vor Ort': ['sakra', /^Heute vor Ort/, 0, 'Person mit Sakra ist heute vor Ort', 'Personen mit Sakra sind heute vor Ort'], 'Nachweis fehlt': ['sakra', /^Nachweis einholen/, 0, 'Schicht ohne Nachweis', 'Schichten ohne Nachweis'], 'Ohne Sakra': ['sakra', /^Sakra bestimmen/, 0, 'Schicht ohne Sakra', 'Schichten ohne Sakra'] };
+  const BAHN = { 'Geplant seit Montag': [1, 1], 'Zugesagt seit Montag': [2, 1], 'Beauftragt seit Montag': [0, 1], 'Berechnet seit Montag': [6, 1], 'Noch nicht fertig': [-1, 3], 'Noch nicht bestätigt': [2, 2] };
+  const raumDinge = q => { const i = raum(q[0], q[1]); return i < 0 ? null : HAUS[q[0]].r[i][3].filter(d => !q[2] || OBJ[d].z !== 'ok'); };
+  /** Welche Schichten eine Brücke anhält ; ist zu keiner Schicht etwas eingetragen, sind es alle, und genau das steht da */
+  const brueckeVon = k => { const r = DATEN.bruecke[k] && DATEN.bruecke[k].r; if (!r) return null; const leer = !r[1].length && !r[2].length && r[0].length > 0; return { l: leer ? r[0] : r[1], leer, rest: r[0].length }; };
+  /** Eine Kachel [Name, Wert, Farbe, Zusatz, Befehl] bekommt die Zahl ihrer Liste und den Befehl, der sie öffnet */
+  function kachel(q, p) {
+    const [n, v, c, e, d] = q; if (d) return q; const name = /^Bett gebraucht/.test(n) ? 'Bett gebraucht' : n;
+    if (VONFALL[name]) { const f = fallVon(VONFALL[name]), k = f && anzahl(f); if (!k) return [n, v, c, e, 'zahl:nur:' + name]; const so = SO[VONFALL[name]]; return [n, zahl(k, so[0], so[1]), c, e, 'zahl:f:' + f.id]; }
+    if (VONRAUM[n]) { const l = raumDinge(VONRAUM[n]); return l ? [n, v.replace(/^[\d.]+/, tsd(l.length)), c, e, 'zahl:r:' + n] : q; }
+    if (BR[n]) { const b = brueckeVon(BR[n][0]); return b ? [n, zahl(b.l.length, 'Schicht', 'Schichten'), b.l.length && !b.leer ? C.gelb : C.ink, b.leer ? 'nichts eingetragen' : b.l.length ? komma(summeStd(b.l)) + ' Std., KW ' + KWH : 'KW ' + KWH, 'zahl:b:' + n] : q; }
+    if (BAHN[n]) return [n, v, c, e, 'zahl:w:' + n]; if (n === 'Mitarbeiter') return [n, tsd(imHaus('mitarbeiter').length), c, e, 'zahl:h:mitarbeiter'];
+    return [n, v, c, e, p === 'lo' ? 'zahl:lohn' : 'zahl:nur:' + n];
+  }
+  /* ---------- Befehle ---------- */
+  const auf = {
+    f: id => { const f = FALLE(id); return f ? fallListe(f) : undefined; },
+    r: n => { const q = VONRAUM[n], l = raumDinge(q) || []; return zeigen({ titel: zahl(l.length, q[3], q[4]).replace(/^\d+/, tsd(l.length)), satz: stand() + '.', l: l.map(ausDing), alle: q[0] }); },
+    /* zwei Zahlen im Menü links: der Raum im Gebäude */
+    m: h => { const i = { kraftstoff: 0, berichte: 3 }[h], f = fallVon({ kraftstoff: 'tankanfrage', berichte: 'ln-fehlt' }[h]); $('rahmen').classList.remove('menue'); return f && anzahl(f) === HAUS[h].r[i][3].length ? fallListe(f) : zeigen({ titel: `${HAUS[h].r[i][0]}: ${zahl(HAUS[h].r[i][3].length, 'Eintrag', 'Einträge')}`, satz: stand() + '.', l: HAUS[h].r[i][3].map(ausDing), alle: h }); },
+    b: n => { const q = BR[n], b = brueckeVon(q[0]), t = BRK[q[0]] || []; return zeigen({ titel: zahl(b.l.length, q[1], q[2]) + ', KW ' + KWH, satz: b.leer ? `${t[1] || ''} Für keine Schicht dieser Woche ist dazu etwas eingetragen.` : `${t[1] || ''} ${b.l.length ? `Zusammen ${komma(summeStd(b.l))} Std.` : 'Keine Schicht wartet darauf.'}${b.rest ? ` Bei ${zahl(b.rest, 'weiteren Schicht', 'weiteren Schichten')} ist nichts eingetragen.` : ''}`, l: b.l.map(d => ({ ...ausDing(d), u: grundVon(d, q[0]) || OBJ[d].k || OBJ[d].u, z: b.leer ? 's' : OBJ[d].z, r: OBJ[d].s ? komma(OBJ[d].s) + ' Std.' : '' })), alle: 'bed.' + q[0] }); },
+    h: (h, z) => { const l = imHaus(h, z), w = { x: ['blockiert', 'blockiert'], w: ['wartet', 'warten'] }[z]; if (!HAUS[h]) return; return zeigen({ titel: h === 'mitarbeiter' && !z ? zahl(l.length, 'Person', 'Personen') : w ? `${HAUS[h].n}: ${tsd(l.length)} ${l.length === 1 ? w[0] : w[1]}` : `${HAUS[h].n}: ${zahl(l.length, 'Eintrag', 'Einträge')}`, satz: `${stand()}. ${z ? 'Das Dringende steht oben.' : ''}`, l: l.map(ausDing), alle: h }); },
+    /* Baustellen dieser Woche, danach alle */
+    bs: alle => { const l = (alle ? BS.map((b, i) => i) : AKTIV).map(i => ({ t: BS[i].n, u: BS[i].j ? `KW ${KWH}: ${zahl(BS[i].sch, 'Schicht', 'Schichten')}, ${std(BS[i].std)}` : 'diese Woche keine Schicht', z: BS[i].j ? BS[i].z : 's', d: -1, b: i, i: 'site' })); return zeigen({ titel: alle ? `Alle ${zahl(l.length, 'Baustelle', 'Baustellen')}` : `${zahl(l.length, 'Baustelle', 'Baustellen')} in dieser Woche, KW ${KWH}`, satz: stand() + '.', l, knopf: alle ? kn('zahl:bs', `Nur diese Woche (${AKTIV.length})`, 'back', 'neben') : BS.length > l.length ? kn('zahl:bs:alle', `Alle zeigen (${tsd(BS.length)})`, 'site', 'neben') : '', zusatz: kn('zu', 'Schließen', 'check') }); },
+    /* „Bestätigt, KW 52: 741,5 von 1.155,6 Std.“: ganz zugesagte Schichten und der Teil der anderen, der schon zugesagt ist */
+    w52: () => {
+      const wo = RE.sh.wo, be = wo.bestaetigt === undefined ? g3erl[2] : wo.bestaetigt, r = DATEN.bahn[2], ganz = summeStd(r[2]), rest = [...r[0], ...r[1]], mehr = be == null ? null : rund1(be - ganz); if (be == null || mehr < 0) return marke('Bestätigt', [2, 1]);
+      const z = (t, u, h, i, c) => ({ t, u, z: c, d: -1, do: `zahlG:3:${i}`, i: 'check', r: komma(h) + ' Std.' });
+      return zeigen({ titel: `${komma(be)} von ${komma(wo.stunden)} Std. sind zugesagt, KW ${KWH}`, fest: 1, satz: `${stand()}. Gezählt sind die Stunden jeder Person, die zugesagt hat.`, l: [z(zahl(r[2].length, 'Schicht', 'Schichten') + ': alle haben zugesagt', 'ganze Teams', ganz, 2, 'ok'), ...(rest.length ? [z(zahl(rest.length, 'Schicht', 'Schichten') + ': es fehlt noch eine Zusage', `schon zugesagt; offen sind ${komma(rund1(wo.stunden - be))} Std.`, mehr, r[1].length ? 1 : 0, 'w')] : [])], knopf: kn('zahl:bahnhoefe', 'Der Weg der Stunde', 'route'), zusatz: kn('zu', 'Schließen', 'check', 'neben') });
+    },
+    w: n => marke(n, BAHN[n]), bahnhoefe: () => bahnhoefe(),
+    lohn: () => { const q = RE.pr.l.lo.z.find(x => /Abweichung/.test(x[0])); return fenster('Lohn: nur die Zahl', `<p>${q ? q[1].replace(/,.*$/, '') + ' Meldungen warten im Lohnbereich. ' : ''}Der Zwilling liest keine Abrechnung. Darum gibt es hier keine Liste.</p><div class="paar" style="margin-top:14px">${kn('haus:lohn', 'Gebäude ansehen', 'city', 'neben')}${kn('zu', 'Schließen', 'check')}</div>`); },
+    /* die App nennt hier nur die Zahl: genau das steht da, mit dem Grund und dem Gebäude, in dem man weiterkommt */
+    nur: n => { const h = NUR[n] ? NUR[n][1] : (HAUSVON[DEIN()] || ['zwilling'])[0], w = profilWerte(S.profil).find(q => q[0] === n || q[0].startsWith(n)); return zeigen({ titel: w ? `${w[0]}: ${w[1]}` : n, satz: `${stand()}.${NUR[n] ? ' ' + NUR[n][0] : ''}`, l: null, zahl: w ? +((/\d+/.exec(w[1]) || [0])[0]) : 0, alle: h }); },
+  };
+  const NUR = { 'Nicht einplanbar': ['Ein Nachweis fehlt, ist abgelaufen oder ist nicht geprüft.', 'verwaltung'] };
+  const grundVon = (d, k) => { const i = Object.keys(BRK).indexOf(k), b = L(OBJ[d].b)[i]; return b && b[0] ? (OBJ[d].k ? OBJ[d].k.split(' · ')[0] + ': ' : '') + b[0].replace(/^[^:]+: /, '') : ''; };
+  /* Stunden: der Weg der Stunde, die gemeinte Zahl ist markiert und steht oben noch einmal */
+  function marke(n, [i, j]) {
+    bahnhoefe(); const tr = [...$('fenster').querySelectorAll('.tab tbody tr:not(.klein)')], w = (profilWerte(S.profil).find(q => q[0] === n) || [])[1] || '', soll = String(w).replace(/ Std\..*$/, ''), zelle = (a, b) => (tr[a] ? tr[a].cells[b + 1] : null);
+    let c = i >= 0 ? zelle(i, j) : null; if (!c || (soll && c.textContent.trim() !== soll)) c = tr.map((r, a) => zelle(a, j)).find(x => x && x.textContent.trim() === soll) || c; if (!c) return;
+    c.classList.add('gemeint'); const h = $('fenster').querySelector('.breit'); if (h) h.insertAdjacentHTML('beforebegin', `<p class="gemeintT">${n}: <b>${c.textContent.trim()}${/\d$/.test(c.textContent.trim()) ? ' Std.' : ''}</b>, in der Tabelle umrandet.</p>`); $('fenster').querySelector('.gemeintT').scrollIntoView({ block: 'center' });
+  }
+  ACT.zahl = (n, v, w, s) => { const t = s.split(':'); return auf[t[1]] ? auf[t[1]](t[2], t[3]) : undefined; };
+  ACT.zahlS = n => { if (!Z) return; Z.s = Math.max(0, Z.s + n); return zeigen(); };
+  ACT.zahlAlle = () => { if (!Z || !Z.alle) return; zuF(); return oeffnen(Z.alle); };
+  ACT.zahlG = (n, v, w) => { zuF(); return oeffnen('g' + n, +w); };
+  /* ---------- Der Fall selbst zeigt die ersten vier, die anderen auf Wunsch ---------- */
+  function imFall(f) {
+    const so = SO[KLAR.sorte(f)], l = so && ausFall(f); if (!l || l.length < 2) return ''; const v = l.map((q, i) => [q, i]).sort((a, b) => (RANG[a[0].z] ?? 5) - (RANG[b[0].z] ?? 5) || a[1] - b[1]).map(q => q[0]).slice(0, l.length < 6 ? 5 : 4);
+    return teil(`<div class="split"><h3>${so[4]}</h3>${l.length > v.length ? `<button class="mini" data-do="zahl:f:${f.id}">Alle ${tsd(l.length)}${ico('next')}</button>` : `<small>${zahl(l.length, so[0], so[1])}</small>`}</div><div class="liste zkurz">${v.map(zeile).join('')}</div>`, 'eng t-leute');
+  }
+  const leute0 = leuteTeil; leuteTeil = f => leute0(f) || imFall(f);
+  const profil0 = profilWerte; profilWerte = p => profil0(p).map(q => kachel(q, p));
+  /* Die Leitung: „Bestätigt“ und „Baustellen“ öffnen ihre Liste ; der Administrator sieht dazu, wem ein Recht fehlt (seine eigene Zahl) */
+  const werte0 = werte; werte = function () {
+    werte0(); const W = $('werte'), jetzt = S.modus === 0 && !S.live;
+    if (jetzt && KLAR.leitung(S.profil)) {
+      const b = W.querySelector('[data-do="haus:baustelle"]'), g = W.querySelector('[data-do="bahnhoefe"]'); if (b) b.dataset.do = 'zahl:bs'; if (g && /^Bestätigt/.test(g.textContent)) g.dataset.do = 'zahl:w52';
+      const f = S.profil === 'ad' && fallVon('traeger'), k = f && anzahl(f), Zz = $('werkzeug'); if (k && !W.querySelector('[data-t]')) { W.insertAdjacentHTML('beforeend', `<button class="wert" data-t="1" data-do="zahl:f:${f.id}" title="Antippen zeigt, was dahinter steht"><small>Träger ohne Recht</small><b>${tsd(k)}</b> <em>${k === 1 ? 'Aufgabe' : 'Aufgaben'}</em></button>`); if (W.offsetLeft + W.offsetWidth > Zz.offsetLeft - 4 || W.scrollHeight > W.clientHeight + 4) W.lastElementChild.remove(); }
+    } else if (!jetzt) W.querySelectorAll('[data-do="bahnhoefe"]').forEach(x => { x.dataset.do = 'zahlT'; });   /* Verlauf, Probe, Vorschau: Die Einzelheiten stehen in der Tafel, nicht im Weg der Stunde */
+  };
+  ACT.zahlT = () => { const t = $('tafel'); t.scrollTo({ top: 0, behavior: S.ruhig ? 'auto' : 'smooth' }); if (t.getBoundingClientRect().top > innerHeight * .7) t.scrollIntoView({ block: 'start', behavior: S.ruhig ? 'auto' : 'smooth' }); t.classList.remove('schau'); void t.offsetWidth; t.classList.add('schau'); };
+  /* Ein Tag der Woche zeigt alle seine Schichten: zuerst die in Gefahr, dann die anderen */
+  const tagVon = v => { const [j, m, t] = v.split('-'), de = `${t}.${m}.${j}`, rot = new Set(KLAR.gefahr().filter(q => q.tag === v).map(q => q.d)); return { rot, l: [...new Set(Object.values(ZUSATZ.kern.eo || {}))].filter(d => OBJ[d] && OBJ[d].a === 'schicht' && String(OBJ[d].f || '').startsWith(de) && !rot.has(d)) }; };
+  /* Eine abgelehnte Schicht steht nicht mehr im Plan, muss aber besetzt werden: Sie zählt an ihrem Tag mit („7, davon 2 rot“ waren acht Schichten). */
+  const woche0 = KLAR.woche; let WO7 = null; KLAR.woche = () => { const w = woche0(); if (!WO7 || WO7.w !== w) WO7 = { w, l: w.map(q => { const t = tagVon(q.tag); return { ...q, n: Math.max(q.n, t.rot.size + t.l.length) }; }) }; return WO7.l; };
+  const gefahr0 = ACT.gefahr; ACT.gefahr = (n, v, w, s) => {
+    const r = gefahr0(n, v, w, s); if (!v) return r; const { rot, l } = tagVon(v); if (!l.length) return r;
+    const z = d => /^\d\d:\d\d–\d\d:\d\d Uhr/.exec(L(OBJ[d].q)[0] || ''), p = $('fenster').querySelector('.paar'), h = `<h3 class="grp">${rot.size ? 'Nicht in Gefahr' : 'Alle Schichten'} <small>${l.length}</small></h3><div class="liste">${l.map(d => [d, (z(d) || [''])[0]]).sort((a, b) => (a[1] < b[1] ? -1 : 1)).map(([d, u]) => zeile({ ...ausDing(d), u: [u, KLAR.fnVon(d)].filter(Boolean).join(' · ') || OBJ[d].k, r: OBJ[d].s ? komma(OBJ[d].s) + ' Std.' : '', i: 'site' })).join('')}</div>`;
+    if (p) p.insertAdjacentHTML('beforebegin', h); else $('fenster').insertAdjacentHTML('beforeend', h); return r;
+  };
+  /* Mitteilungen: Gibt es zum Signal einen Fall, steht seine Zahl da und sie öffnet seine Liste */
+  function nachGlocke() { $('fenster').querySelectorAll('.pl.zwei button[data-ziel]').forEach(b => { const i = SIO.indexOf(+b.dataset.ziel), f = i >= 0 && FALL.find(x => x.f.sig && x.f.sig === SI.l[i][0] && SO[KLAR.sorte(x)]), k = f && anzahl(f); if (!k) return; delete b.dataset.ziel; b.dataset.do = 'zahl:f:' + f.id; b.querySelector('.nrb').textContent = k; }); }
+  const act0 = act; act = s => { const r = act0(s); if (s === 'glocke') nachGlocke(); return r; };
+  /* Im Gebäude: wie viele blockiert sind und wie viele warten, jede Zahl öffnet genau diese */
+  const hausZeile = h => { if (!HAUS[h] || HAUS[h].modul || /^(bs\.|ma\.|bed\.|ort\.|g\d|netz|kat)/.test(h)) return ''; const x = imHaus(h, 'x').length, w = imHaus(h, 'w').length; return x || w ? `<div class="hzahl">${x ? `<button data-do="zahl:h:${h}:x" style="--t:${C.rot}"><b>${tsd(x)}</b> blockiert</button>` : ''}${w ? `<button data-do="zahl:h:${h}:w" style="--t:${C.gelb}"><b>${tsd(w)}</b> ${w === 1 ? 'wartet' : 'warten'}</button>` : ''}</div>` : ''; };
+  /* der Satz des Gebäudes ohne die beiden Zahlen, die jetzt als Knöpfe darunter stehen */
+  const hausSatz = h => { const a = HAUS[h].a || ''; return hausZeile(h) ? a.replace(/^(?:An \d+ Stellen? geht es nicht weiter(?:, (?:\d+ warten|\d+ Sachen sind noch offen|eine wartet))?|\d+ Sachen (?:warten|sind noch offen))\.? ?/, '') : a; };
+  return { ausFall, anzahl, fallVon, kachel, zeigen, hausZeile, hausSatz, imHaus, sorten: SO, get offen() { return Z; } };
+})();
+window.ZAHLEN = ZAHLEN;

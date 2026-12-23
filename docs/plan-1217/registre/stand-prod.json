@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T08:17:02.149Z",
- "paket": "index-JrnH5qRO.js",
+ "am": "2026-12-23T11:51:03.889Z",
+ "paket": "index-6fdANOPM.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1691,7 +1691,15 @@
   "20261223023000",
   "20261223110000",
   "20261223120000",
-  "20261223130000"
+  "20261223130000",
+  "20261223134000",
+  "20261223135000",
+  "20261223600000",
+  "20261223620000",
+  "20261223621000",
+  "20261223622000",
+  "20261223623000",
+  "20261223624000"
  ],
  "schalter": {
   "abschluss:lohnkosten_beim_abschluss": "an",
@@ -4034,24 +4042,24 @@
  },
  "funktionen": [
   {
-   "name": "push-dispatch",
-   "version": 15,
-   "am": "2026-11-11T17:02:08.000Z"
-  },
-  {
    "name": "kartenlink",
    "version": 6,
    "am": "2026-11-04T11:08:39.936Z"
   },
   {
-   "name": "konfig",
-   "version": 19,
-   "am": "2026-11-11T17:02:02.792Z"
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 5,
+   "am": "2026-11-28T15:04:02.708Z"
   },
   {
-   "name": "ln-mail",
-   "version": 5,
-   "am": "2026-12-12T15:42:26.603Z"
+   "name": "assistent-ki",
+   "version": 7,
+   "am": "2026-11-11T17:02:03.910Z"
+  },
+  {
+   "name": "push-dispatch",
+   "version": 15,
+   "am": "2026-11-11T17:02:08.000Z"
   },
   {
    "name": "backfill",
@@ -4064,21 +4072,6 @@
    "am": "2026-12-18T14:56:37.524Z"
   },
   {
-   "name": "assistent-ki",
-   "version": 7,
-   "am": "2026-11-11T17:02:03.910Z"
-  },
-  {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 5,
-   "am": "2026-11-28T15:04:02.708Z"
-  },
-  {
-   "name": "lexoffice-tankbeleg",
-   "version": 10,
-   "am": "2026-12-14T17:20:18.086Z"
-  },
-  {
    "name": "netz-vorschlaege",
    "version": 15,
    "am": "2026-12-14T20:15:57.840Z"
@@ -4087,6 +4080,21 @@
    "name": "notify",
    "version": 21,
    "am": "2026-11-11T23:08:33.174Z"
+  },
+  {
+   "name": "konfig",
+   "version": 19,
+   "am": "2026-11-11T17:02:02.792Z"
+  },
+  {
+   "name": "ln-mail",
+   "version": 5,
+   "am": "2026-12-12T15:42:26.603Z"
+  },
+  {
+   "name": "lexoffice-tankbeleg",
+   "version": 10,
+   "am": "2026-12-14T17:20:18.086Z"
   }
  ]
 }
