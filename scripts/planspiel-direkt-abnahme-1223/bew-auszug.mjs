@@ -1,0 +1,5 @@
+// C2-PLAN-ABNAHME · 23.12.2026 — der Teil « bew » (D3) aus der ERFUNDENEN Welt, so wie die App ihn der Seite schickt.   AUS=<datei.json> KARTE=… DIST=… node …/bew-auszug.mjs
+import { direktStarten } from "./bank-direkt.mjs"; import { stadtOeffnen, stand } from "./stadt.mjs"; import fs from "node:fs";
+const bank = await direktStarten({ karte: process.env.KARTE, an: ["planspiel:fassung_1223"], dist: process.env.DIST, bauen: false }), s = await bank.sitzung({ drole: "chefin", planspiel: false }), { f, grund } = await stadtOeffnen(s, 90000); if (!f) throw new Error(grund);
+while ((await stand(f)) == null) await s.page.waitForTimeout(300); await s.ruhig(60000, 3000); await s.page.waitForTimeout(6000);
+const b = await f.evaluate(() => ({ bew: ZUSATZ.bew || null, kern: ZUSATZ.kern && Object.keys(ZUSATZ.kern), alle: Object.keys(ZUSATZ) })); fs.writeFileSync(process.env.AUS, JSON.stringify(b.bew)); console.log("bew", b.bew && Object.keys(b.bew), "D3", b.alle.join(" ")); await bank.zu(); process.exit(0);
