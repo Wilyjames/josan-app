@@ -47,3 +47,7 @@ Base : c8df5beecde, puis 3ad4ba9ac80 ; socle Z0 5671be67b37 ; S3 c59d7ea2cd2 ; S
 - Dans le monde inventé, la liste grandit quand on ouvre les modules : chacun mesure ses faits et les donne au serveur. Le bouton J et la Lage montrent alors le même nouveau nombre.
 - À réunir : régénérer `docs/c3/garde-pglite-1219-bancs.txt` (deux bancs PGlite de plus).
 - Reste ailleurs : une même Schicht peut tenir deux lignes, l'événement du serveur et le cas calculé (Z0) ; 187 phrases du catalogue sont « geplant ».
+
+## Lot 6 · socle 6b de Z0 (e96d44d20c4) · 50386153a2d
+- La Lage partage le calcul des autres écrans : jamais deux à la fois. Ce qui arrive encore se dit « Wird geladen … ».
+- Tests : 1 991 verts (smart, zwillingNeu, planspielFassung/direkt, rendu des écrans, carte du direct) ; vrais clics chez la direction, 10 sur 10. La grande série entière n'a pas été rejouée.
