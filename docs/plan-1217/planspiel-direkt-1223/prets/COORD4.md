@@ -12,7 +12,7 @@ Tests sur ce sha : planspielFassung 925 sur 925, UTC et Berlin, ESLint propre. U
 **Encore attendu :**
 - **K11, coupure de réseau** (accord du Chef) : remise sur a1829afc77b en cours, clé éteinte dans le code.
 - **« Wenn? » frais** et wirtschaft-fix1 : C4-PLAN-WIRTSCHAFT, clé éteinte, sans la page. Elle a comparé sa page à la tienne : prends la tienne.
-- **B3, gravité faible, en ligne** (C4-ABNAHME-2) : Bezugsminute, « Weg A sagt ab, Weg B sagt zu » : la deuxième personne reçoit dans le détail le trajet et le lit de la première ; départ fermé, le haut est juste. `seite/bezug.js` l. 41 et 113, patch chez K8.
+- **B3, corrigé** (K8) : `prets/K8-bezug-weg-b.patch`, seulement `seite/bezug.js`, s'applique avec celui de K3 (vérifié). La deuxième personne ne reçoit plus le trajet ni le lit de la première, sinon « nicht gelesen ». App montée 13 sur 13, 1440 et 390. **Une seule reconstruction de la page pour les deux patchs.**
 - **Vrai Stopp par Bereich** (K7 `c4/direkt-stopp-1223` @ 23f80ebb3c3, clé `planspiel:fassung_stopp_1223` éteinte) : il ÉCRIT dans l'app ; je le relis à part, pas pour h96b.
 **5 s, à trancher avec C2-VITESSE** : mesuré par K2, Absage à l'écran 7,5 s avant, 4,6 s sur sa branche 7981650dbf0 (deux temps après chaque changement), 7,2 s dans la réunion. Mécanisme et lignes : prets/K2.md. Garder un seul des deux avec `wellen.js`.
 
@@ -159,7 +159,7 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 | 34 | K5 | Passation en direct | ressources d'abord : réuni ; dernier passage sur la réunion h96 |
 | 35 | K6 | Propagation en direct | archivée le 23.12. 04:50, ligne 35 finie par K5, tout est poussé (c4/ville-propagation-1222 @ 6b1b2da31aa) |
 | 36 | K7 | Autopilote en direct | panne prouvée dans l’app montée ; porte sa nouvelle version dans la réunion h96 |
-| 37 | K8 | Bauer bew | absence du jour : réuni (c9126b6ee21) ; suite : « Kann nicht » du téléphone visible comme Fall |
+| 37 | K8 | Bauer bew | FINI, archivée : Absage gemeldet et personne qui se ravise (b1977b79fdb), B3 (patch de page) |
 | 38 | K9 | Les chiffres | PRÊT, tout livré et réuni (5c49a42c0f8) ; L14 vu dans l'app montée à 1440 et 390 |
 | 39 | K10 | Décisions en direct | lectures coupées : réuni ; suite : chaque maison dit ce qui lui manque |
 | 40 | K11 | Essai du temps réel | coupure : code relu et bon, d9dcb7a5ff5 (h95c dedans, clé éteinte) ; PAS ENCORE PRÊT, la suite complète tourne |
