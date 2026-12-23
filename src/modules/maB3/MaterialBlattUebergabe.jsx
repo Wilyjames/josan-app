@@ -71,7 +71,7 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
       <div className="mx-sh-h">
         <span className="mx-tic" style={{ "--c": t.farbe[0], "--c-s": t.farbe[1] }}><Ic d={KISTE} /></span>
         <span>
-          <b>{tt(t.titel)}</b>
+          <b style={{ hyphens: "none" }}>{tt(t.titel)}</b>
           <small>{name + " · " + draussen + " " + (stk ? tt("Stück hingelegt") : String(einheit).trim() + " " + tt("hingelegt"))}</small>
         </span>
         <button className="mx-x mxb3-x" data-a="close" aria-label="Schließen" onClick={onClose}>
@@ -107,6 +107,7 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
         </label>
         {foto && <div className="mxb3-datei"><b>{foto.name}</b>
           <button type="button" className="mx-lnk r" onClick={() => setFoto(null)}>{tt("entfernen")}</button></div>}
+        {fehlt && <p className="hint" role="status" data-a="uebFehlt">{tt(fehlt)}</p>}{/* A4 (23.12) : le motif du bouton gris n'était que dans l'infobulle, invisible au doigt */}
       </div>
       <div className="mx-sh-f">
         <button type="button" className="mx-btn line" onClick={onClose}>{tt("Abbrechen")}</button>

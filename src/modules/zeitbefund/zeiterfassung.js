@@ -261,6 +261,9 @@ export function zeilenAus({ zeitbefunde = null, klaerungen = null,
       doppel: doppelwert(zb, { satzCentProStunde: satzFuer(saetzeCent, zb) }),
       korrekturen: Array.isArray(zb.korrekturen) ? zb.korrekturen : [],
       fehlt: wasFehlt(zb),
+      // A2-TERRAIN 1223 — une Schicht à venir n'est pas « à saisir » : ni présence, ni heures, ni constat n'existent encore
+      // (les portes les refusent, P022-1). La clôture du mois garde sa propre question (`abschlussHindernis`).
+      zukunft: tagInDerZukunft(zb.tag, heuteIso),
       klaerung: kl == null ? null : klaerungFuer(kl, zb.ort),
       klaerungUnbekannt: kl == null,
       kanaele: kanaeleVon(zb),
@@ -296,7 +299,7 @@ export const FILTER_MARKE_IDS = FILTER_MARKEN.map((f) => f.id);
 
 const MARKE_PRUEFUNG = {
   // « à saisir avant la clôture » : tout ce que `wasFehlt` nomme.
-  vor_abschluss: (z) => z.fehlt.length > 0,
+  vor_abschluss: (z) => !z.zukunft && z.fehlt.length > 0,
   // « absents sans constat » : la règle S05 — une absence sans motif n'est
   //   pas un constat. Elle se lit ici sur la ligne, pas dans un bouton.
   ohne_befund: (z) => z.praesenz.status === "abwesend" && !clean(z.praesenz.grund),
@@ -377,7 +380,7 @@ export function gruppieren(zeilen) {
   return [...gruppen.values()].map((g) => ({
     ...g,
     kaesten: [...g.kaesten.values()].sort((a, b) => String(a.tag || "").localeCompare(String(b.tag || ""))),
-    offen: g.zeilen.filter((z) => z.fehlt.length > 0).length,
+    offen: g.zeilen.filter(MARKE_PRUEFUNG.vor_abschluss).length,
   })).sort((a, b) => {
     if (a.ohneBaustelle !== b.ohneBaustelle) return a.ohneBaustelle ? 1 : -1;
     return String(a.baustelle || "").localeCompare(String(b.baustelle || ""));

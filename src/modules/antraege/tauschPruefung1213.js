@@ -13,7 +13,8 @@
 //       du catalogue, une case sans fonction, une personne absente des Stammdaten, des Stammdaten non lus, une liste de
 //       fonctions vide (sauf pour une Schicht Helfer, lue comme la maison lit une liste vide : `mitStandardFunktion`)
 //       → « nicht prüfbar », JAMAIS un faux OK et jamais un faux refus ;
-//   (b) aucun Nachweis échu CE JOUR-LÀ (`expiredCerts`, la règle de la maison, par identifiant : la personne est
+//   (b) 23.12.2026, ordre du Chef (« sans la Sperre il ne doit y avoir aucun blocage ») : une Sperre ACTIVÉE pour ce
+//       papier et cette fonction refuse (`sperreAktiv`) ; un papier échu sans Sperre n'est qu'un rappel (`expiredCerts`, la règle de la maison, par identifiant : la personne est
 //       résolue par son id) ; registre non lu → « nicht prüfbar » ;
 //   (c) Schicht « Einweisung ist Pflicht » (Zusatz du jour, `zusatz.js`) : il n'existe AUCUN registre par personne des
 //       Einweisungen, et le statut posé sur une Schicht passée ne dit pas QUI a été eingewiesen. On ne déduit donc
@@ -27,7 +28,9 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 import { funktionsCode, funktionsLabel, kombiAusText, funktionenTeilen, STANDARD_FUNKTION_CODE } from "../../lib/funktionen.js";
 import { funktionenVon } from "../verwaltung/logic.js";
 import { expiredCerts } from "../einsatzsteuerung/logic.js";
+import { sperreAktiv, nachweisWort, SPERRE_ORT } from "../verwaltung/sperreFrage1223.js";
 import { einweisungNormalisieren } from "../einsatzsteuerung/zusatz.js";
+import { antragInKraft, antragDecktTag } from "../zeitbefund/adapter.js";
 
 export const Q2_SCHALTER = "n3:q2_reste_1213";
 /** Le seul lecteur de la clé ; toute erreur de lecture = AUS. */
@@ -35,7 +38,7 @@ export function tauschPruefungAn(karte = null) {
   try { return ((karte || readFromKarte()) || {})[Q2_SCHALTER] === "an"; } catch { return false; }
 }
 
-export const STUFE = Object.freeze({ OK: "ok", GESPERRT: "gesperrt", EINWEISUNG: "einweisung", NICHT_PRUEFBAR: "nicht_pruefbar" });
+export const STUFE = Object.freeze({ OK: "ok", GESPERRT: "gesperrt", EINWEISUNG: "einweisung", ABWESEND: "abwesend", NICHT_PRUEFBAR: "nicht_pruefbar" });
 
 export const TEXT = Object.freeze({
   planUnlesbar: "Der Plan zu dieser Schicht ist nicht lesbar — Qualifikation und Einweisung sind nicht prüfbar.",
@@ -48,7 +51,10 @@ export const TEXT = Object.freeze({
   funktionOk: (n, fs) => `${n} hat die Funktion ${fs}.`,
   qualisUngelesen: "Die Nachweise sind nicht gelesen — abgelaufene Nachweise sind nicht prüfbar.",
   datumFehlt: "Der Tag der Schicht ist unbekannt — abgelaufene Nachweise sind nicht prüfbar.",
-  nachweisAbgelaufen: (n, d, s) => `Nachweis abgelaufen am ${d}: ${s} — ${n} darf die Schicht an diesem Tag nicht übernehmen.`,
+  nachweisGesperrt: (n, d, s) => `${n} ist am ${d} gesperrt: ${s} — die Sperre dafür ist eingeschaltet (${SPERRE_ORT}).`,
+  nachweisAbgelaufen: (n, d, s) => `Nachweis von ${n} am ${d} abgelaufen: ${s} — Verwaltung kümmert sich, kein Sperrgrund.`,
+  nachweisUngelesen: "Die Dokumente der Verwaltung sind nicht gelesen — ob eine Sperre greift, ist nicht prüfbar.",
+  abwesend: (n, d) => `${n} ist am ${d} als abwesend eingetragen — wer genehmigt, plant trotzdem ein.`,
   nachweiseOk: (d) => `Keine abgelaufenen Nachweise am ${d}.`,
   einweisungPflicht: (n) => `Für diese Schicht ist eine Einweisung Pflicht. Ein Einweisungsnachweis je Person wird nicht geführt — bitte bestätigen, dass ${n} eingewiesen ist.`,
   einweisungBestaetigt: (n, von) => `Einweisung von ${n} bestätigt${von ? ` (${von})` : ""}.`,
@@ -124,12 +130,14 @@ export function tauschSchichtLesen(week, ref, antrag = null) {
  *   stammdaten   — le blob app:stammdaten ({ mitarbeiter:[…] }), `null` = non lu
  *   maFunktionen — state:verwaltung.maFunktionen (`null` = pas de Zuordnung lue : la fiche parle seule)
  *   qualis       — state:qualis (`null` = non lu)
+ *   dokumente    — { dokumentTypen, maDokumente } de state:verwaltung (`null` = non lu)
+ *   abwesenheiten — state:antraege (`null` = non lu ; absent = la question n'est pas posée). Jamais la RAISON : « abwesend », rien d'autre
  *   bestaetigt   — { von } quand la Disposition a confirmé l'Einweisung, sinon null
  */
-export function tauschPruefen({ antrag, schicht, stammdaten = null, maFunktionen = null, qualis = null, bestaetigt = null } = {}) {
+export function tauschPruefen({ antrag, schicht, stammdaten = null, maFunktionen = null, qualis = null, dokumente = null, abwesenheiten = undefined, bestaetigt = null } = {}) {
   const a = antrag || {};
   const sperren = [], hinweise = [], gutes = [];
-  let nichtPruefbar = false;
+  let nichtPruefbar = false, abwesend = false;
   const ma = stammdaten && Array.isArray(stammdaten.mitarbeiter)
     ? stammdaten.mitarbeiter.find((m) => m && a.zielMitarbeiterId && m.id === a.zielMitarbeiterId) || null : null;
   const name = clean(ma && ma.name) || clean(a.zielName) || "Der Kollege";
@@ -158,19 +166,37 @@ export function tauschPruefen({ antrag, schicht, stammdaten = null, maFunktionen
     }
     // (b) les Nachweise, le jour même
     if (!s.datum) { nichtPruefbar = true; hinweise.push(TEXT.datumFehlt); }
-    else if (!Array.isArray(qualis)) { nichtPruefbar = true; hinweise.push(TEXT.qualisUngelesen); }
-    else if (a.zielMitarbeiterId) {
-      const scheine = expiredCerts(qualis, name, s.datum, a.zielMitarbeiterId, { nurId: true });
-      if (scheine.length) sperren.push(TEXT.nachweisAbgelaufen(name, deDatum(s.datum), [...new Set(scheine)].join(", ")));
-      else gutes.push(TEXT.nachweiseOk(deDatum(s.datum)));
+    else {
+      let zu = false;
+      if (!dokumente || !Array.isArray(dokumente.dokumentTypen)) { nichtPruefbar = true; hinweise.push(TEXT.nachweisUngelesen); }
+      else if (a.zielMitarbeiterId && (s.funktion || s.zweitfunktion)) {
+        // le Mitarbeiter reçoit sa part : midi du jour de la Schicht, comme la porte
+        const u = sperreAktiv({ maId: a.zielMitarbeiterId, ...dokumente, einstellungen: stammdaten,
+          funktionen: [s.funktion, s.zweitfunktion].filter(Boolean), datum: new Date(`${s.datum}T12:00:00`) });
+        zu = u.gesperrt;
+        if (zu) sperren.push(TEXT.nachweisGesperrt(name, deDatum(s.datum), u.gruende.map(nachweisWort).join(", ")));
+      }
+      if (!Array.isArray(qualis)) { nichtPruefbar = true; hinweise.push(TEXT.qualisUngelesen); }
+      else if (a.zielMitarbeiterId && !zu) {
+        const scheine = expiredCerts(qualis, name, s.datum, a.zielMitarbeiterId, { nurId: true });
+        if (scheine.length) hinweise.push(TEXT.nachweisAbgelaufen(name, deDatum(s.datum), [...new Set(scheine)].join(", ")));
+        else gutes.push(TEXT.nachweiseOk(deDatum(s.datum)));
+      }
     }
+  }
+  // (d) A3-PERSONAL (23.12.2026) : la carte disait « kann genehmigt werden » pour un collègue en congé ou malade ce jour-là.
+  if (s.gefunden && s.datum && abwesenheiten === null) { nichtPruefbar = true; hinweise.push(TEXT.abwesenheitUngelesen); }
+  else if (s.gefunden && s.datum && Array.isArray(abwesenheiten)) {
+    abwesend = abwesenheiten.some((x) => x && ["urlaub", "krank", "abwesend"].includes(x.typ) && antragInKraft(x) && antragDecktTag(x, s.datum)
+      && (x.maId && a.zielMitarbeiterId ? x.maId === a.zielMitarbeiterId : gleicherName(x.name, name)));
+    if (abwesend) hinweise.push(TEXT.abwesend(name, deDatum(s.datum)));
   }
   // (c) l'Einweisung
   const einweisungPflicht = !!(s.gefunden && s.einweisungPflicht);
   const einweisungNoetig = einweisungPflicht && !bestaetigt;
   if (einweisungPflicht) hinweise.push(bestaetigt ? TEXT.einweisungBestaetigt(name, clean(bestaetigt.von)) : TEXT.einweisungPflicht(name));
-  const stufe = sperren.length ? STUFE.GESPERRT : einweisungNoetig ? STUFE.EINWEISUNG : nichtPruefbar ? STUFE.NICHT_PRUEFBAR : STUFE.OK;
-  return { ok: stufe === STUFE.OK, stufe, sperren, hinweise, gutes, einweisungPflicht, einweisungNoetig, nichtPruefbar,
+  const stufe = sperren.length ? STUFE.GESPERRT : einweisungNoetig ? STUFE.EINWEISUNG : abwesend ? STUFE.ABWESEND : nichtPruefbar ? STUFE.NICHT_PRUEFBAR : STUFE.OK;
+  return { ok: stufe === STUFE.OK, stufe, sperren, hinweise, gutes, einweisungPflicht, einweisungNoetig, nichtPruefbar, abwesend,
     name, datum: s.datum || "", baustelle: s.baustelle || "", funktion: s.funktion || "" };
 }
 

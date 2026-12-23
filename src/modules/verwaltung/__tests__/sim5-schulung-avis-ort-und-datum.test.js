@@ -200,7 +200,9 @@ describe("SIM5 · Schulung — les acquis de ma mesure ne bougent pas", () => {
     expect(n("../repository.js"), "verwaltung/repository.js").toBe(4122);
     expect(n("../logic.js"), "verwaltung/logic.js").toBe(1473);
     expect(n("../components/VerwaltungBereich.jsx"), "VerwaltungBereich.jsx").toBe(3114);
-    expect(n("../../notifications/ereignisse.js"), "notifications/ereignisse.js — PAS TOUCHÉ").toBe(2082);
+    // A5 (23.12.2026, 9563903711d) : +8 lignes, toutes dans `chatNotifBasis` (CHAT_KANAL_PLATZ et la fin de l'id d'un message privé trop long,
+    // au-delà de l.1729, donc après chaque citation) — le serveur coupait l'id à 160 signes et la cloche tombait. Rien d'autre.
+    expect(n("../../notifications/ereignisse.js"), "notifications/ereignisse.js").toBe(2090);
   });
 
     it("⑧⑧ le champ LIEU et le toast de l'avis sont BRANCHES sur l'ecran", () => {

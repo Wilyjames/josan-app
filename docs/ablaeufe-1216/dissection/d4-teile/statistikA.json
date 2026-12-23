@@ -132,7 +132,7 @@
     [
      211,
      301,
-     "KostenInventar : darf = darfSchreiben('kosten', drole, schreibRechte) (l.226), mois affiché pour le verrou, inventaire calculé par kostenInventar (logic.js) ; passe st.kostenmodellSetzen/kostenmodellZuruecksetzen à chaque ligne (l.289). Aucun signal (glocke) émis pour un changement qui déplace des milliers d'euros."
+     "KostenInventar : darf = darfSchreiben('kosten', drole, schreibRechte) (l.226), mois affiché pour le verrou, inventaire calculé par kostenInventar (logic.js) ; passe st.kostenmodellSetzen/kostenmodellZuruecksetzen à chaque ligne (l.289). Aucun signal (glocke) émis pour un changement qui déplace des milliers d'euros. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -142,7 +142,7 @@
     [
      1,
      100,
-     "Imports et utilitaires : kostenZuordnen (befehle.metier.js) l.26, statistikRepository/monatsWache l.37, DatevEinstellungen l.80 ; akteurName, zahl/kostenFormWerte/verteilungAnzeige (lecture du formulaire), tabSpeicher (sessionStorage). Aucune écriture."
+     "Imports et utilitaires : kostenZuordnen (befehle.metier.js) l.26, statistikRepository/monatsWache l.37, DatevEinstellungen l.80 ; akteurName, zahl/kostenFormWerte/verteilungAnzeige (lecture du formulaire), tabSpeicher (sessionStorage). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      101,
@@ -157,12 +157,12 @@
     [
      396,
      560,
-     "ZuordnungTab : darf = darfSchreiben('kosten') l.408 ; entscheide (l.436) → kostenZuordnen (befehle.metier.js:273, l.455) après monatsWache ; alleAnnehmen (l.469) boucle kostenZuordnen 'bestaetigt' (l.499) ; alleZuruecksetzen (l.520) motif obligatoire → statistikRepository.zuordnungenZuruecksetzen (l.543) ; l.434 n'est qu'un Set.delete de sélection."
+     "ZuordnungTab : darf = darfSchreiben('kosten') l.408 ; entscheide (l.436) → kostenZuordnen (befehle.metier.js:273, l.455) après monatsWache ; alleAnnehmen (l.469) boucle kostenZuordnen 'bestaetigt' (l.499) ; alleZuruecksetzen (l.520) motif obligatoire → statistikRepository.zuordnungenZuruecksetzen (l.543) ; l.434 n'est qu'un Set.delete de sélection. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      561,
      740,
-     "massenEntscheid (l.561) → zuordnungenEntscheiden (l.579) pour la sélection ou tout (bestätigt / abgelehnt avec motif) ; rendu des boutons de masse (l.601-620) si darfKosten et de la liste ; ZuordnungItem (l.662) : boutons Vorschlag annehmen / Manuell zuordnen / Ablehnen → pauschal / Zurücksetzen → onEntscheide."
+     "massenEntscheid (l.561) → zuordnungenEntscheiden (l.579) pour la sélection ou tout (bestätigt / abgelehnt avec motif) ; rendu des boutons de masse (l.601-620) si darfKosten et de la liste ; ZuordnungItem (l.662) : boutons Vorschlag annehmen / Manuell zuordnen / Ablehnen → pauschal / Zurücksetzen → onEntscheide. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      741,
@@ -177,12 +177,12 @@
     [
      1114,
      1240,
-     "Exports PDF/Excel (erzeugePremiumPdf/Excel, fichiers locaux), datevLohn (l.1195) ne fait que naviguer vers Lohn › Monat (paie, hors dissection), datevBuchungen (l.1215) construit le Buchungsstapel EXTF depuis state:finanzen/rechnreg/Kosten et le télécharge ; analyse (l.1237) pose DEFIZIT_SEL en sessionStorage (l.1238) puis goto('defizit')."
+     "Exports PDF/Excel (erzeugePremiumPdf/Excel, fichiers locaux), datevLohn (l.1195) ne fait que naviguer vers Lohn › Monat (paie, hors dissection), datevBuchungen (l.1215) construit le Buchungsstapel EXTF depuis state:finanzen/rechnreg/Kosten et le télécharge ; analyse (l.1237) pose DEFIZIT_SEL en sessionStorage (l.1238) puis goto('defizit'). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1241,
      1495,
-     "Rendu de l'onglet Rentabilität : RechnungZeitraumVorschlag (l.1244), barre d'export, DatevEinstellungen avec darf (l.1273), bandeau Pauschal-Umlage, NachtragErloesStreifen, avertissements Lohn/Miete, tableau par Baustelle avec bouton Analysieren (l.1391), KundenAuswertung, seaux ohne Baustelle, erreur de dépôt Lohnkosten ; sortLabel."
+     "Rendu de l'onglet Rentabilität : RechnungZeitraumVorschlag (l.1244), barre d'export, DatevEinstellungen avec darf (l.1273), bandeau Pauschal-Umlage, NachtragErloesStreifen, avertissements Lohn/Miete, tableau par Baustelle avec bouton Analysieren (l.1391), KundenAuswertung, seaux ohne Baustelle, erreur de dépôt Lohnkosten ; sortLabel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1496,
@@ -247,12 +247,12 @@
     [
      1,
      110,
-     "Imports (entscheidungUmsetzen befehle.metier l.20, entscheidungRepository/wirtschaftRegelnRepository, alarmGlocken, notificationsRepository) ; kraftstoffModusWort ; WirtschaftCockpit lit les décisions et les règles (useQuery l.80-81) et signale au jumeau les échéances de décisions par useSinnMelden('statistik_entscheidungen') l.82 (sous zwilling:alle_sinne_1213) ; lit state:projekte (l.101)."
+     "Imports (entscheidungUmsetzen befehle.metier l.20, entscheidungRepository/wirtschaftRegelnRepository, alarmGlocken, notificationsRepository) ; kraftstoffModusWort ; WirtschaftCockpit lit les décisions et les règles (useQuery l.80-81) et signale au jumeau les échéances de décisions par useSinnMelden('statistik_entscheidungen') l.82 (sous zwilling:alle_sinne_1213) ; lit state:projekte (l.101). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      111,
      254,
-     "Calculs : Verwaltungspauschale par règle (l.113), Kennzahlen non confirmées / heures, fehlendBy (Erlös manquant, Forderungen, Lohn vorläufig, Kraftstoff estimé), pilotUebersicht, wirtschaftsAlarme (l.203) ; l'effet l.238 bâtit un lot de cloches à id déterministe stat-alarm:<rôle>:<typ>:<baustelle> pour STATISTIK_ALARM_EMPFAENGER et le met de côté (alarmGlockenVormerken l.251)."
+     "Calculs : Verwaltungspauschale par règle (l.113), Kennzahlen non confirmées / heures, fehlendBy (Erlös manquant, Forderungen, Lohn vorläufig, Kraftstoff estimé), pilotUebersicht, wirtschaftsAlarme (l.203) ; l'effet l.238 bâtit un lot de cloches à id déterministe stat-alarm:<rôle>:<typ>:<baustelle> pour STATISTIK_ALARM_EMPFAENGER et le met de côté (alarmGlockenVormerken l.251). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      255,
@@ -262,17 +262,17 @@
     [
      349,
      498,
-     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491)."
+     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      499,
      656,
-     "BaustellenDetail : stufen d'Erlös, ursachenAusVergleich, Kennzahlen, simulation locale ; darfEntscheiden = 'entscheidung' (l.555), darfVorschlagen = 'entscheidung_vorschlag' (l.558) ; vorschlagen (l.559) → entscheidungRepository.vorschlagen (l.561) ; statusWechsel (l.566) motif si Abgelehnt/retour → entscheidungUmsetzen (l.592) ; korrigieren (l.638) → entscheidungRepository.korrigieren (l.644)."
+     "BaustellenDetail : stufen d'Erlös, ursachenAusVergleich, Kennzahlen, simulation locale ; darfEntscheiden = 'entscheidung' (l.555), darfVorschlagen = 'entscheidung_vorschlag' (l.558) ; vorschlagen (l.559) → entscheidungRepository.vorschlagen (l.561) ; statusWechsel (l.566) motif si Abgelehnt/retour → entscheidungUmsetzen (l.592) ; korrigieren (l.638) → entscheidungRepository.korrigieren (l.644). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      657,
      866,
-     "Rendu du détail : Kostenstruktur vs médiane, niveaux d'Erlös, Ursachen, Entscheidungscenter : boutons → nächster Status (l.781), 📏 Wirkung erfassen (l.785), ✗ Ablehnen (l.786), ↩ Ablehnung aufheben (l.789), ✏ Messung korrigieren (l.792) sous darfEntscheiden ; ✏ Vorschlag korrigieren (l.796) sous darfVorschlagen ; formulaires de proposition/correction (Vorschlagen l.861)."
+     "Rendu du détail : Kostenstruktur vs médiane, niveaux d'Erlös, Ursachen, Entscheidungscenter : boutons → nächster Status (l.781), 📏 Wirkung erfassen (l.785), ✗ Ablehnen (l.786), ↩ Ablehnung aufheben (l.789), ✏ Messung korrigieren (l.792) sous darfEntscheiden ; ✏ Vorschlag korrigieren (l.796) sous darfVorschlagen ; formulaires de proposition/correction (Vorschlagen l.861). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      867,

@@ -28,7 +28,7 @@
 // ============================================================
 import { STATUS, LN_STATUS, MOIS, statusVon, tagNr, isoVonTag, edate, kachelText, balken } from "./tracker.js";
 import { beantragtAmVon, verlaufTs, mengeGenehmigtVon } from "./trackerStatus.js";
-import { HANDLUNG, handlungsbedarf } from "./alarmZentrale.js";
+import { HANDLUNG, handlungsbedarf } from "./handlungsbedarf.js";
 import { trackerProjekt, trackerParam } from "./trackerDaten.js"; import { rechnungMehrereLnAn, budgetBestelltAn } from "./trackerSchalter1204.js";   // M10-C5 pt 33 / pt 34 (AUS)
 import { trackerParameter as w6Parameter } from "./trackerEinstellungen.js";
 import { verlaufEhrlichAn, PROJEKT_MINDEST_LN, projektVerlaufText } from "../../lib/zwilling/verlaufEhrlich.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : hier)

@@ -3150,7 +3150,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .fp-fahrt-route{min-width:0;overflow-wrap:anywhere}
 .fp-fahrt-strecke>.kf-chip{flex:0 0 auto}
 .fp-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.fp-form .lbl{display:flex;flex-direction:column;gap:4px;margin:0}
+.fp-form .lbl{display:flex;flex-direction:column;gap:var(--sp-2);margin:0}
 .fp-form .lbl:last-child{grid-column:1/-1}
 .fp-typ{display:flex;gap:8px;margin-top:4px}
 .fp-typ .btn-ghost.fp-typ-on{border-color:${C.prim};color:var(--tx-gold);background:${C.primPale};box-shadow:inset 0 0 0 1px ${C.prim}}
@@ -3982,7 +3982,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   .ma-mat-hero h2{font-size:var(--fs-3xl)}.ma-mat-stats>div{padding:9px 8px}.ma-mat-stats strong{font-size:var(--fs-2xl)}.ma-mat-stats span{font-size:var(--fs-3xs)}
   .ma-mat-grid{grid-template-columns:1fr}.ma-mat-open .sec-b,.ma-mat-history-sec .sec-b{padding:12px 10px}
   .ma-mat-history-row{grid-template-columns:auto minmax(0,1fr) auto}.ma-mat-history-doc{grid-column:2/4;max-width:none;margin-top:-5px}.ma-mat-history-value{grid-column:3;grid-row:1}
-  .ma-mat-card{padding:13px}.ma-mat-qr-preview{justify-content:flex-start}.ma-mat-return{min-height:46px;font-size:var(--fs-md)}.ma-mat-sheet{border-radius:22px 22px 0 0!important}
+  .ma-mat-card{padding:13px}.ma-mat-qr-preview{justify-content:flex-start}.ma-mat-return{min-height:46px;font-size:var(--fs-md)}.ma-mat-sheet{border-radius:22px!important}
   .antrag-dispo-split{grid-template-columns:1fr}.antrag-dispo-split>.sec:last-child{grid-column:auto}
 }
 .mat-pruef-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
@@ -17108,7 +17108,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
    rien tant que la bascule ne s ouvre pas. */
 .tut-anstoss{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);padding:0 var(--sp-2);border:1px solid var(--akzent);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer}
 .tut-anstoss:focus-visible{outline:none;box-shadow:var(--ring)}
-.tut-anstoss-stand{font-size:var(--fs-sm);font-weight:700;opacity:.85}
+.tut-anstoss-stand{font-size:var(--fs-sm);font-weight:700}
 @media print{.tut-schleier,.tut-halo,.tut-finger,.tut-karte,.tut-blatt,.tut-leiste,.tut-tor,.tut-anstoss,.tut-vitre{display:none}}
 /* 02.10.2026 · Wortlaut 360 ; Wortlaut 361 : LA FEUILLE DU TUTORIAL, PREMIUM. Une tete
    bleu nuit au filet d or, comme le menu de la maison ; le nom du profil en
@@ -21105,7 +21105,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
     « pas de Schicht » parle doucement — un filet, pas une boite. */
  .maapp .sm-kopf{row-gap:2px}
  .maapp .sm-frei{border:0;border-left:2px solid var(--linie-stark);border-radius:0;background:none;padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);color:var(--tx-muted)}
-}@media (min-width:621px) and (max-width:1024px){.maapp{--fs-3xs:11px;--fs-xxs:11.5px;--fs-xs:12px;--fs-sm:13px;--fs-md:14px;--t-display:var(--fs-3xl);--t-titel:var(--fs-2xl);--t-kopf:var(--fs-lg);--t-text:var(--fs-md);--t-klein:var(--fs-sm);--t-mikro:var(--fs-xs)/* EXT-11 28.10 (Koordinator, FRAGE 1) : la typographie du telephone (echelle sous 640 px, roles du bloc 495) etendue au Mitarbeiter jusqu a 1024 px ; a 768 px 56 textes de Heute et 77 du Profil etaient a 9 ou 10 px. Sous .maapp seulement : la Disposition ne bouge pas. Aucune taille nouvelle (banc ext11 6) */}.maapp .macontent :is(small,.fns,.kf-entry small,.ma-mat-meta span,.csk-meta,.ze-funktion,.ze-name,.lbl,.ma-an-item small,.antr-item small){font-size:var(--t-klein)}.maapp .macontent :is(.wchip,.tagfn,.vd-w,.vd-d,.csk-tag,.csk-ini,.st-chip,.kf-chip,.next-kick,.fs-wert,.today-dot,em){font-size:var(--t-mikro)}}
+}@media (min-width:621px) and (max-width:1024px){.maapp{--fs-3xs:12px;--fs-xxs:12px;--fs-xs:12px;--fs-sm:13px;--fs-md:14px;--t-display:var(--fs-3xl);--t-titel:var(--fs-2xl);--t-kopf:var(--fs-lg);--t-text:var(--fs-md);--t-klein:var(--fs-sm);--t-mikro:var(--fs-xs)/* EXT-11 28.10 (Koordinator, FRAGE 1) : la typographie du telephone (echelle sous 640 px, roles du bloc 495) etendue au Mitarbeiter jusqu a 1024 px ; a 768 px 56 textes de Heute et 77 du Profil etaient a 9 ou 10 px. Sous .maapp seulement : la Disposition ne bouge pas. Aucune taille nouvelle (banc ext11 6) */}.maapp .macontent :is(small,.fns,.kf-entry small,.ma-mat-meta span,.csk-meta,.ze-funktion,.ze-name,.lbl,.ma-an-item small,.antr-item small){font-size:var(--t-klein)}.maapp .macontent :is(.wchip,.tagfn,.vd-w,.vd-d,.csk-tag,.csk-ini,.st-chip,.kf-chip,.next-kick,.fs-wert,.today-dot,em){font-size:var(--t-mikro)}}
 /* ---- fin WORTLAUT 495 ---- */
 
 /* ============================================================

@@ -31,10 +31,13 @@ if (!auf) { console.log(await p.evaluate(() => document.querySelector('.pfh')?.i
 const stadt = async () => { for (const f of p.frames()) if (/\/stadt(\.html)?/.test(new URL(f.url(), bank.APP).pathname)) try { if (await f.evaluate(() => window.FERTIG === 1 && window.frameElement.className === '')) return f } catch { /* il part */ } return null }
 const warte = async (f, ms) => { const bis = Date.now() + ms; for (;;) { try { const x = await f(); if (x) return x } catch { /* le cadre change */ } if (Date.now() > bis) return null; await p.waitForTimeout(100) } }
 const meta = async () => { const f = await stadt(); return f ? f.evaluate(() => window.parent.PSBUEHNE.meta(window)) : null }, lies = async () => { const f = await stadt(); return f ? f.evaluate(() => ['d1', 'd2', 'd3'].map((k) => window.parent.PSBUEHNE.block(window, k)).join('\n')) : null }
-const m = await warte(async () => { const x = await meta(); return x && x.quelle === 'direkt' ? x : null }, 180000), text = await (await warte(stadt, 5000)).evaluate(() => document.body.innerText)
+const m = await warte(async () => { const x = await meta(); return x && x.quelle === 'direkt' ? x : null }, 180000)
+// h96k : la page s'ouvre par étapes et dit « Live wird gelesen … » tant qu'une étape manque ; l'état jugé est celui d'après la dernière étape
+const LIVE = /(Live|Direkt)[\s·]*(vollständig gelesen\s*)?(Stand\s*)?\d\d:\d\d/; let text = ''; const tLive = Date.now()
+await warte(async () => { const f = await stadt(); if (!f) return null; text = await f.evaluate(() => document.body.innerText); return LIVE.test(text) }, 60000)
 const zeiten = await p.evaluate(() => performance.getEntriesByType('measure').filter((e) => e.name.startsWith('psf:')).map((e) => [e.name.slice(4), Math.round(e.startTime), Math.round(e.duration)])); { const l = zeiten.slice().sort((a, b) => b[2] - a[2]).slice(0, 14); console.log('     längste Teile (ms):', l.map(([n, , d]) => `${n} ${d}`).join(' · '), '· Teile', zeiten.length) }
 // h96e : l'état s'appelle « Live · Stand hh:mm » (avant : « Direkt »)
-pruefe('sagt « Live » mit der Uhrzeit', !!m && /(Live|Direkt)[\s·]*(Stand\s*)?\d\d:\d\d/.test(text), `${(text.match(/[^\n]*(?:Live|Direkt)[^\n]*(\n[^\n]*){0,2}/) || [''])[0].replace(/\n/g, ' ')} · nicht gelesen: ${m ? m.ng.map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(', ') || 'nichts' : '?'}`)
+pruefe('sagt « Live » mit der Uhrzeit', !!m && LIVE.test(text), `${((Date.now() - tLive) / 1000).toFixed(1)} s nach der ersten Stufe · ${(text.match(/[^\n]*(?:Live|Direkt)[^\n]*(\n[^\n]*){0,2}/) || [''])[0].replace(/\n/g, ' ')} · nicht gelesen: ${m ? ((await meta()) || m).ng.map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(', ') || 'nichts' : '?'}`)
 await A.ruhig(20000); await p.waitForTimeout(2000); await bild(p, 'direkt')
 
 // ---- la sonnette : la base écrit app_state_signal elle-même ; le banc transmet chaque clé qui a bougé, comme Supabase

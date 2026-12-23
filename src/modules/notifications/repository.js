@@ -2523,7 +2523,7 @@ async function notifyAntwortLesen(error, data, { typ, an }) {
 const sammler = spiegelSammler({
   bereit: pushKetteEingerichtet, sonst: istVorlaeufig, melden: (e) => console.warn("[notifications] Spiegel push", e),
   senden: async (liste) => (await sb()).rpc("glocke_senden", { p_liste: liste }),
-  zurueckziehen: async (ids) => (await sb()).rpc("glocke_zurueckziehen", { p_ids: ids }),
+  zurueck: async (ids) => (await sb()).rpc("glocke_zurueckziehen", { p_ids: ids }),
   einzeln: (n) => spiegleNotifTabelle(n), einzelnZurueck: (ids) => notifyRufen({ aktion: "zurueckziehen", ids: ids.slice(0, 50) }, { typ: "zurueckziehen", an: null }),
   behalten: async (liste) => warteschlangeMerken(await eigeneId(), liste), vergessen: warteschlangeVergessen,
   nachher: () => { if (warteschlangeAnzahl()) glockenNachholen().catch(() => {}); },

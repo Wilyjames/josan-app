@@ -3,7 +3,7 @@
 --    projekte.ablauf.nachtragKreislauf : 4 (gemeldete Mehrleistung → Nachtrag sans montant, seul après 24 h d'Einspruch,
 --      avec Rückgängig ; les autres pas de cet Ablauf restent plafonnés par le client : statut au plus 3, après un Ja) ;
 --    D2.projektierung.pruefung : 3 (quatre yeux : jamais seul).
--- À poser APRÈS 20261223420000 et 20261222124200. SANS elle, la reprise d'une Mehrleistung attend un Ja (niveau 3) ou reste
+-- À poser APRÈS 20261222124200 (réservation : 20261223205000, Z5-SERVER). SANS elle, la reprise d'une Mehrleistung attend un Ja (niveau 3) ou reste
 -- une proposition (niveau 2) : rien ne casse.
 -- Clé vernetzung:auto_max_1217 AUS, ou tables absentes : aucune donnée écrite. Un niveau réglé par une PERSONNE
 -- (gesetzt_von) n'est jamais relevé ; il est rabattu s'il dépasse le plafond (règle du trigger 202000).

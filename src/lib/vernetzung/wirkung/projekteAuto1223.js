@@ -19,9 +19,9 @@ import { hatNachweis } from "../../../modules/projekte/nachtrag.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../roles.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 import { ich } from "../ich.js";
+import { wer } from "../wer.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
-const WER = "Zwilling";
 const RUECK = "Rückgängig (Zwilling)";
 const K = "pj.projekte.ablauf.nachtragKreislauf.";
 export const ML_GESTE = `${K}mehrleistungAlsNachtrag`;
@@ -54,6 +54,8 @@ const PFLICHT = Object.freeze({
   [`${K}nachtragNachweisSetzen`]: ["json"],
   [`${K}ntAntragDatumFestschreiben`]: ["id", "tag"],
   [STATUS_GESTE]: ["id", "status"],
+  [`${K}nachtragLiegt`]: ["id"],
+  "pj.projekte.ablauf.nachtragBeantragen.nachtragAusLosBeantragen": ["projektId", "losId"],
 });
 function vollstaendig(g, ctx) {
   let e; try { e = g.entwurf(ctx); } catch { return false; }
@@ -66,6 +68,9 @@ function vollstaendig(g, ctx) {
 /** Les suites qui peuvent faire une proposition (leur plafond fixe est 2). */
 const SUITE_VORSCHLAG = new Set(["pj.bautagebuch.freigabe.freigeben"]);
 
+/** Vérifiés un par un : refaits après un poste mort en route, ils n'écrivent rien de plus (clientRequestId, état relu, Nachtrag en cours relu). */
+const WIEDERHOLBAR = new Set([ML_GESTE, STATUS_GESTE, "pj.projekte.ablauf.nachtragBeantragen.nachtragAusLosBeantragen"]);
+
 /** Le geste tel qu'il est enregistré : plafonds sûrs, droit de la session, un seul poste à la fois. */
 export function projekteSichern(g) {
   if (!g) return g;
@@ -74,31 +79,31 @@ export function projekteSichern(g) {
   const vorher = g.deckelFuer;
   const deckelFuer = (ctx) => ((ctx && ctx.ereignis && !SUITE_VORSCHLAG.has(g.id)) || !vollstaendig(g, ctx || {}) ? 1 : vorher ? vorher(ctx) : 4);
   const nachtrag = g.ablauf === "projekte.ablauf.nachtragKreislauf" ? { darf: darfNachtrag } : {};
-  return Object.freeze({ ...g, ...fest, deckelFuer, ...nachtrag, ...(g.ausfuehren ? { reservieren: true } : {}) });
+  return Object.freeze({ ...g, ...fest, deckelFuer, ...nachtrag, ...(g.ausfuehren ? { reservieren: true } : {}), ...(WIEDERHOLBAR.has(g.id) ? { wiederholbar: true } : {}) });
 }
 
 // ---------- les deux gestes que leurs Auslöser appellent ----------
 const nachtragVon = async (id) => { const l = await projekteRepository.nachtraege(); return (Array.isArray(l) ? l : []).find((n) => n && n.id === id) || null; };
 
 /** Mehrleistung → Nachtrag : relue au moment d'agir ; déjà reprise (par la main) → rien n'est écrit. */
-export async function mehrleistungAusfuehren(e) {
+export async function mehrleistungAusfuehren(e, ctx) {
   const l = await nachtragTerrainRepository.mehrleistungen();
   const m = (Array.isArray(l) ? l : []).find((x) => x && x.id === e.mehrleistungId);
   if (!m) throw new Error("Mehrleistung nicht gefunden");
   if (m.status !== "gemeldet") return { schonVorhanden: true };
-  const n = await projekteRepository.nachtragErfassen(nachtragAusMehrleistung(m, txt(m.projektId)), WER);
-  await nachtragTerrainRepository.mehrleistungUebernehmen(m.id, { nachtragId: n.id, nachtragNr: n.nr }, WER);
+  const n = await projekteRepository.nachtragErfassen(nachtragAusMehrleistung(m, txt(m.projektId)), wer(ctx));
+  await nachtragTerrainRepository.mehrleistungUebernehmen(m.id, { nachtragId: n.id, nachtragNr: n.nr }, wer(ctx));
   return { id: txt(n.id), nr: txt(n.nr), schonVorhanden: !!n.schonVorhanden };
 }
 /** Le retour : seulement tant que personne n'a travaillé sur ce Nachtrag ; la Mehrleistung redevient « gemeldet ». */
-export async function mehrleistungZurueck(e, erg) {
+export async function mehrleistungZurueck(e, erg, ctx) {
   if (!erg || !erg.id || erg.schonVorhanden) return;
   const n = await nachtragVon(erg.id);
   if (n && n.status !== "storniert") {
     if (n.status !== "erfasst" || +n.betrag > 0) throw new Error("Der Nachtrag wurde schon bearbeitet: nur von Hand stornieren");
-    await projekteRepository.nachtragStatus(erg.id, "storniert", WER, RUECK);
+    await projekteRepository.nachtragStatus(erg.id, "storniert", wer(ctx), RUECK);
   }
-  await nachtragTerrainRepository.mehrleistungWiederOeffnen(e.mehrleistungId, { nachtragId: erg.id }, WER);
+  await nachtragTerrainRepository.mehrleistungWiederOeffnen(e.mehrleistungId, { nachtragId: erg.id }, wer(ctx));
 }
 /** Un pas du circuit demandé pour un état vu : l'état a changé entre-temps → rien n'est écrit. */
 export async function statusNochAktuell(e) {

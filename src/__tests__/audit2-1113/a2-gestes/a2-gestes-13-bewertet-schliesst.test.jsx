@@ -43,7 +43,7 @@ it("EIN : jugé → « bewertet », plus de champ, plus compté comme attendu", 
   expect(html).toContain("bewertet");
   expect(html).not.toContain("Antwort steht aus");
   expect(html).not.toContain("<textarea");
-  expect(html).toContain("(0)");
+  expect(html).toContain("Deine Stellungnahme"); expect(html).not.toContain("Stellungnahme erbeten");   // MA-3 23.12 : plus rien à attendre — le titre ne réclame plus « erbeten (0) »
 });
 it("EIN : pas encore jugé → la carte réclame toujours", async () => {
   _readFromFuerBank({ [BEWERTET_SCHLIESST_SCHALTER]: "an" });

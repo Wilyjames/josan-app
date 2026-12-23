@@ -37,7 +37,7 @@ export function NichtInAnsicht({ onZurueck, titel = "Gruppe" }) {
 
 function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
   const [uhr] = useState(() => jetzt || new Date().toISOString());
-  const { ansicht: ansicht0, fehler, bestaetigen, verlassen: verlassenGeste, senden } = useMaGruppe(id, { server, nurLesen, jetzt: uhr });
+  const { ansicht: ansicht0, fehler, bestaetigen, verlassen: verlassenGeste, senden, wartend } = useMaGruppe(id, { server, nurLesen, jetzt: uhr });
   const [volle, setVolle] = useState(null);
   const zahl = ansicht0 && Array.isArray(ansicht0.nachrichten) ? ansicht0.nachrichten.length : 0;
   useEffect(() => { if (nurLesen || !id || !zahl) return undefined; let aus = false; teamNamen.lesen("gruppe", id).then((r) => { if (!aus && r) setVolle(r.nachrichten); }); return () => { aus = true; }; }, [id, zahl, nurLesen]);
@@ -82,7 +82,7 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
     } catch { setGrund("Senden fehlgeschlagen. Bitte erneut versuchen."); } finally { setSendet(false); }
   };
   return (
-    <TeamGruppe ansicht={ansicht} nurLesen={nurLesen} infoOffen={info} laeuft={laeuft} hinweis={grund}
+    <TeamGruppe ansicht={ansicht} wartend={wartend} nurLesen={nurLesen} infoOffen={info} laeuft={laeuft} hinweis={grund}
       text={txt} onText={setTxt} onSenden={onSenden} sendet={sendet} zitat={zitat} onZitat={nurLesen ? null : setZitat}
       onZurueck={onZurueck} onInfo={() => setInfo(true)} onInfoZu={() => { setInfo(false); setVerlassen(null); }} onBestaetigen={onBestaetigen}
       verlassenHinweis={verlassen} onVerlassen={async () => {

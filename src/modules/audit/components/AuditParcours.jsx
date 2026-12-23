@@ -35,7 +35,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
-import { anzeigeTag, berlinTag, berlinZeit } from "../../../lib/dates.js";
+import { anzeigeTag, berlinTag, berlinZeit, isoTageLesbar } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js"; import { fixGros3An, verantwortlichNachId } from "../../../lib/fixGros31208.js";   /* M3 08.12 gros-3 n°7/n°8 (projekte:fix_gros3_1208, AUS = comme avant) */
 import { MAILLON_STAND, luecken, mappeFuerPaket } from "../../../lib/audit/auditMappe.js";
 import { DB_ANFORDERUNGEN } from "../../../lib/audit/db-anforderungen.js";
@@ -136,6 +136,10 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
   const ketten = useMemo(() => kettenFuerMappe({ mappe, baustellen, quellen, heute: tag }), [mappe, baustellen, quellen, tag]);
   const lueckenListe = useMemo(() => luecken(ketten), [ketten]);
   const nachweise = useMemo(() => nachweiseNachPhase(ketten), [ketten]);
+  // Le « Von » choisit les chantiers, il ne coupe pas leurs jours (REV-AUDIT 9) :
+  // sans cette phrase, « 118 von 118 Tagen » se lit comme la période choisie.
+  const zeitBis = mappe && mappe.auswahl && mappe.auswahl.zeitraum && mappe.auswahl.zeitraum.bis;
+  const zaehlSatz = mappe ? <p className="amp-satz" data-anker="parcours.zaehlzeit">{tt("Gezählt sind alle Einsatztage je Baustelle seit ihrem Beginn bis")} {anzeigeTag(zeitBis && zeitBis < tag ? zeitBis : tag)}{tt(", auch vor dem Beginn des gewählten Zeitraums.")}</p> : null;
   const paket = useMemo(() => (mappe ? mappeFuerPaket({ umfang: mappe.umfang, ketten }) : null), [mappe, ketten]);
   const bericht = useMemo(() => (mappe ? parcoursKennzahlen({
     nks, ids: nks ? mappeNkIds(nks, mappe) : null,
@@ -421,7 +425,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
           {aktiv === 3 && mitUmfang
             ? <section className="amp-teil" data-anker="parcours.nachweise">
               <h4 className="amp-h4"><span className="amp-n" aria-hidden="true">3</span>{tt("Nachweise übernehmen")}</h4>
-              <p className="amp-satz">{tt("Was die App schon belegt, wird übernommen — vor, auf und nach der Baustelle. Von Hand wird nur ergänzt, was keine Quelle gemessen hat.")}</p>
+              <p className="amp-satz">{tt("Was die App schon belegt, wird übernommen — vor, auf und nach der Baustelle. Von Hand wird nur ergänzt, was keine Quelle gemessen hat.")}</p>{zaehlSatz}
               <div className="amp-summe amp-summe-gross" data-anker="parcours.nachweise.summe">
                 {kopfZahl(nachweise.summe.gemessen, "amp-z-da", "aus den Quellen übernommen", "parcours.nachweise.gemessen")}
                 {kopfZahl(nachweise.summe.hand, "", "von Hand", "parcours.nachweise.hand")}
@@ -450,7 +454,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
                                   <span className="amp-glied-t">{tt(g.wort)}</span>
                                   <Stand stand={g.stand} kurz={g.kurz} />
                                   {g.herkunft ? <span className="amp-herkunft">{tt(g.herkunft === "hand" ? "von Hand" : "übernommen")}</span> : null}
-                                  {g.hinweis ? <span className="amp-herkunft">{g.hinweis}</span> : null}
+                                  {g.hinweis ? <span className="amp-herkunft">{isoTageLesbar(g.hinweis)}</span> : null}
                                   {darfHier && g.herkunft !== "gemessen"
                                     ? <JosanWahl className="amp-inp amp-inp-klein" value={g.stand} disabled={busy}
                                       data-anker="parcours.glied.setzen" aria-label={tt(g.wort)}
@@ -476,7 +480,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
 
           {aktiv === 4 && mitUmfang
             ? <section className="amp-teil" data-anker="parcours.luecken">
-              <h4 className="amp-h4"><span className="amp-n" aria-hidden="true">4</span>{tt("Lücken")}</h4>
+              <h4 className="amp-h4"><span className="amp-n" aria-hidden="true">4</span>{tt("Lücken")}</h4>{zaehlSatz}
               <div className="amp-summe amp-summe-gross" data-anker="parcours.luecken.summe">
                 {kopfZahl(lueckenListe.filter((l) => l.stand === MAILLON_STAND.FEHLT).length, "amp-z-fehlt", "fehlt", "parcours.luecken.fehlt")}
                 {kopfZahl(lueckenListe.filter((l) => l.stand === MAILLON_STAND.UNGEMESSEN).length, "amp-z-stumm", "nicht gemessen", "parcours.luecken.ungemessen")}
@@ -497,7 +501,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
                         <li key={l.glied} className={`amp-luecke amp-luecke-${l.stand}`} data-anker="parcours.luecke" data-glied={l.glied}>
                           <span className="amp-glied-t">{tt(l.wort)}</span>
                           <Stand stand={l.stand} />
-                          {l.hinweis ? <span className="amp-herkunft">{l.hinweis}</span> : null}
+                          {l.hinweis ? <span className="amp-herkunft">{isoTageLesbar(l.hinweis)}</span> : null}
                         </li>
                       ))}
                     </ul>
@@ -678,7 +682,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
                 {ketten.flatMap((k) => k.glieder.filter((g) => g.stand === MAILLON_STAND.DA).map((g) => (
                   <li key={`${k.aNummer}:${g.code}`} className="amp-glied" data-anker="parcours.pruefmappe.nachweis">
                     <b>{k.aNummer}</b><span className="amp-glied-t">{tt(g.wort)}</span>
-                    <span className="amp-herkunft">{tt(g.herkunft === "hand" ? "von Hand" : "übernommen")}{g.hinweis ? ` · ${g.hinweis}` : ""}</span>
+                    <span className="amp-herkunft">{tt(g.herkunft === "hand" ? "von Hand" : "übernommen")}{g.hinweis ? ` · ${isoTageLesbar(g.hinweis)}` : ""}</span>
                   </li>
                 )))}
               </ul>

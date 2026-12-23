@@ -24,7 +24,7 @@ export function grundlohnZeile(lohnkosten) {
   const g = (lohnkosten && lohnkosten.grundlohn) || { stunden: 0, satz: 0, summe: 0 };
   const bezahlt = Object.values((lohnkosten && lohnkosten.kategorien) || {}).filter((x) => x && x.bezahlt);
   return {
-    stunden: R2((+g.stunden || 0) - bezahlt.reduce((s, x) => s + (+x.stunden || 0), 0)),
+    stunden: R2((+g.stunden || 0) - bezahlt.reduce((s, x) => s + (+x.stunden || 0) - (+x.stundenUnbezahlt || 0), 0)),
     satz: g.satz,
     summe: R2((+g.summe || 0) - bezahlt.reduce((s, x) => s + (+x.summe || 0), 0)),
   };

@@ -1,7 +1,7 @@
 import { tagGeplant } from "./tagMarken.js";
 import * as XLSX from "xlsx";
 import { tt } from "../i18n.js"; import { dateiAusgeben } from "./dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune
-import { clean, isX, normTel, slug, fmtH } from "./format.js";
+import { clean, isX, normTel, slug, fmtH, gleicherName } from "./format.js";
 import { DAYS, DAYS_S, excelDate, isoDay, isoWeek, revDate, heuteIso, montagVonWeekTag } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { emptyBlock, weekEinsaetze, zusatzNormalisieren } from "./woche.js";
@@ -231,8 +231,11 @@ export function stammdatenZusammenfuehren(alt,neu,{blatt={},dateiName="Import",w
   const neueFiche=(m)=>({...ohnePin(m),sprache:clean(m&&m.sprache)||"de"});
   if(!alt||typeof alt!=="object"){const nOhne={...n};delete nOhne.dispoPin;return{...nOhne,mitarbeiter:(n.mitarbeiter||[]).map(neueFiche),imports:[eintrag]};}
   const byId=new Map((alt.mitarbeiter||[]).map(m=>[m.id,m]));
-  (n.mitarbeiter||[]).forEach(m=>{const o=byId.get(m.id);
-    byId.set(m.id,o?{...o,...ohneLeere(ohnePin(m))}:neueFiche(m));});
+  // A3-PERSONAL (23.12.2026) : le classeur ne connaît que le nom (id = nom raccourci) ; une personne créée dans l'app porte un autre id et
+  // revenait en DOUBLE. Un nom porté par UNE seule fiche la désigne ; porté par deux, on ne devine pas.
+  const nachName=(name)=>{const l=(alt.mitarbeiter||[]).filter(x=>x&&x.id&&gleicherName(x.name,name));return clean(name)&&l.length===1?l[0]:null;};
+  (n.mitarbeiter||[]).forEach(m=>{const o=byId.get(m.id)||byId.get((nachName(m.name)||{}).id);
+    byId.set(o?o.id:m.id,o?{...o,...ohneLeere(ohnePin(m)),id:o.id}:neueFiche(m));});
   const prevImp=Array.isArray(alt.imports)?alt.imports:[];
   const b=blatt||{};
   return{...alt,

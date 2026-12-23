@@ -234,7 +234,8 @@ describe("⑦ Recht", () => {
 });
 
 describe("⑧ Schirm, erster Rendu", () => {
-  const html = (drole) => renderToStaticMarkup(createElement(QueryClientProvider, { client: new QueryClient() }, createElement(LohnEinstellungen, { sd: {}, drole, onSeg: () => {} })));
+  const gelesen = () => { const c = new QueryClient(); c.setQueryData(["lohn-einstellungen"], []); return c; };   // P7-LOHN 23.12 : « Ändern » erst, wenn die Versionen GELESEN sind
+  const html = (drole) => renderToStaticMarkup(createElement(QueryClientProvider, { client: gelesen() }, createElement(LohnEinstellungen, { sd: {}, drole, onSeg: () => {} })));
   it("jede Katalogzeile steht, mit ihrer Quelle", () => {
     const h = html("lohn");
     expect((h.match(/data-einstellung="/g) || []).length).toBe(LOHN_EINSTELLUNGEN.length);
@@ -243,6 +244,11 @@ describe("⑧ Schirm, erster Rendu", () => {
     expect(h).not.toContain("Entscheidung offen");   // P1 P49 : die 7 Punkte sind entschieden
     expect(h).toContain("Code fest");
     expect(h).toContain("Anbindung folgt");
+  });
+  it("noch nicht gelesen : kein « Ändern », und keine Zeile behauptet « Standard »", () => {
+    const h = renderToStaticMarkup(createElement(QueryClientProvider, { client: new QueryClient() }, createElement(LohnEinstellungen, { sd: {}, drole: "lohn", onSeg: () => {} })));
+    expect(h).not.toMatch(/>Ändern</);
+    expect(h).toContain("wird gelesen");
   });
   it("« Ändern » nur an einer angebundenen Zeile (P1 P49 : A9) und nur mit dem Recht", () => {
     for (const r of ["master", "lohn"]) expect((html(r).match(/>Ändern</g) || []).length, r).toBe(LOHN_EINSTELLUNGEN.filter((e) => e.angebunden).length);   // P1 P49 : les réglages reliés au calcul — P1 P54 (c) : comptés sur le catalogue (l'inventaire est épinglé au ③), plus à la main
