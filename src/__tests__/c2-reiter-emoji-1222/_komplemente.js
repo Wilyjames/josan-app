@@ -8,6 +8,7 @@
 //  lève (« complément inconnu ») : la garde tombe. Rien n'est lu en base ; aucune paie.
 // ============================================================
 import { LESEJOURNAL_APP, ohneLesejournal } from "../c2-konzept-rechte-1222/_komplementeLesejournal.js";
+import { ohneVerbunden } from "../smart-verbunden-1223/_komplementeVerbunden.js";
 const IMP = (rel) => ` import { reiterEmoji } from "${rel}/ohneEmoji1222.js";`;
 export const REITER_HOTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze({ imp: IMP("../lib"), reiter: Object.freeze(["📍 ", "📷 ", "📉 ", "⚖️ ", "📄 ", "🏗 ", "🏢 "]) }),
@@ -98,7 +99,7 @@ export function au82Host(pfad) {
  *  complément → inchangé. Tout autre compte (cinq sur six, un doublon, un complément réécrit) → lève. */
 export function ohneAu82(text, pfad) {
   const l = au82Host(pfad);
-  const t = String(text);
+  const t = ohneVerbunden(text, pfad);   // S4-VERBUNDEN 23.12 : sa liste fermée se défait en premier
   if (!l) return t;
   const n = l.map(([neu]) => t.split(neu).length - 1);
   if (n.every((x) => x === 0)) return t;

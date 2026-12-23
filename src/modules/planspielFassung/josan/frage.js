@@ -36,7 +36,7 @@ export const andereWoche = (text) => / (nachste[nrs]?|kommende[nrs]?|ubernachste
 
 const BRENNT = /^(was|wo) brennt( es)?( (heute|jetzt|gerade|diese woche|bei uns|bei mir|am meisten|im plan))*$|^was ist (heute |jetzt |gerade )*(am )?(dringend|dringendsten|kritisch|wichtigsten)$|^welche falle sind (heute |gerade |jetzt )*(offen|dringend)$/
 const ENTSCHIEDEN = /^was (haben wir|wurde|ist|hast du|habe ich)( in den letzten (tagen|wochen)| zuletzt| heute| diese woche)* entschieden( worden)?( und was (wurde|ist) (daraus|dabei) ?(geworden|herausgekommen)?)?$|^was (wurde|ist) aus (den|unseren|meinen) (letzten )?entscheidungen( geworden)?$|^(haben|hat) (die|unsere) (letzten? )?entscheidung(en)? (etwas )?(geholfen|gebracht|gewirkt)$/
-const LIEGT = /^was (liegt|wartet|ist)( heute| jetzt| gerade)*( noch)? (bei|auf|fur) (mir|mich)( (heute|jetzt|gerade|offen|zu tun))*$|^was (muss|soll) ich (heute |jetzt |als nachstes |zuerst )*(tun|machen|erledigen)$|^was habe ich (heute |jetzt |noch )*zu tun$|^was ist meine nachste aufgabe$/
+const LIEGT = /^was (liegt|wartet|ist)( heute| jetzt| gerade)*( noch)? (bei|auf|fur) (mir|mich)( (heute|jetzt|gerade|offen|zu tun))*$|^was (muss|soll) ich (heute |jetzt |als nachstes |zuerst )*(tun|machen|erledigen)$|^was habe ich (heute |jetzt |noch )*zu tun$|^was ist meine nachste aufgabe$|^was ist (heute |jetzt )?(meins|von mir)( heute)?$/
 const SPRINGT = / (einspringen|springt ein|springen ein|aushelfen|einspringt) /, ERSATZ = /^(wer|welche[r]?|gibt es|haben wir|wen) .*\b(ersatz|ersetzen|vertreten)\b/
 const WENN = /^(?:was (?:passiert|geschieht|ist|ware|waere|wird)(?: denn)?|was wurde passieren|was machen wir|wie geht es weiter|und was) wenn (.+)$|^(?:und )?wenn (.+)$/
 const AUSFALL = / (ausfallt|ausfallen|ausfaellt|ausgefallen|fehlt|krank(?: ist| wird)?|krankmeldet|nicht kommt|nicht kommen kann|nicht da ist|absagt|kaputt(?: ist| geht)?|liegen bleibt|streikt|in die werkstatt muss) *$/
@@ -56,6 +56,8 @@ export function frageLesen(text) {
     return !wer || PROFIL.has(wer) ? null : { art: 'wenn', wer }   // un profil de bureau : le simulateur des Vertretungen d'hier répond (wissen/szenario.js)
   }
   if (/^(wer|welche[r]?) /.test(n) && SPRINGT.test(` ${n} `) || ERSATZ.test(n)) return { art: 'einspringen', text: String(text) }
+  // « Wer kann am … die 325 in … übernehmen? » : un poste, un lieu ou un jour doit être dit (« diese Aufgabe übernehmen » reste chez Josan) ; sans Schicht ouverte, Josan répond qui est libre
+  if (/^(wer|welche[r]?) .* (ubernehmen|ubernimmt)$/.test(n) && / (schicht|posten|dienst|\d{3}|am \d{1,2} \d{1,2}|heute|morgen) /.test(` ${n} `) && !/ (aufgabe|anfrage|antrag|kosten) /.test(` ${n} `)) return { art: 'einspringen', text: String(text), nurOffen: true }
   const z = zahlFrage(n); return z ? { art: 'zahl', id: z } : null
 }
 

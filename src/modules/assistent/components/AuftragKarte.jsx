@@ -11,7 +11,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { fehltWort } from "../../../lib/assistent/auftragAusSatz.js";
-import { rueckgaengigPlan, SCHRITT_STAND } from "../../../lib/assistent/auftragLauf.js";
+import { rueckgaengigPlan, SCHRITT_STAND } from "../../../lib/assistent/auftragLauf.js"; import { kontoHandelnAn } from "../handelnKonto.js";
 
 const STAND_WORT = Object.freeze({
   [SCHRITT_STAND.DURCH]: "durchgeführt",
@@ -19,14 +19,19 @@ const STAND_WORT = Object.freeze({
   [SCHRITT_STAND.NICHT_VERSUCHT]: "nicht versucht",
 });
 
+/** S2 (23.12) : le voile de fin de liste effaçait à moitié le résultat (« durchgeführt »), une ligne presque toujours seule. Clé AUS : la liste d'hier. */
+const GANZ = { maxHeight: "none", overflow: "visible", paddingBottom: 0, WebkitMaskImage: "none", maskImage: "none" };
+/** S2 (23.12) : un long mot à gauche (« Beispielhausen Bf, 14.12. bis 18.12. ») prenait toute la largeur du téléphone, le nom s'écrivait lettre par lettre. */
+const SPALTEN = { gridTemplateColumns: "min(37%, 12rem) minmax(0, 1fr)" };
 function Bericht({ bericht, anker }) {
   return (
-    <ol className="jab-bericht" data-anker={anker}>
+    <ol className="jab-bericht" data-anker={anker} style={kontoHandelnAn() ? GANZ : undefined}>
       {bericht.map((b, i) => (
         <li key={i} className={"jab-schritt jab-" + b.stand}>
           <span>{tt(b.text)}</span>
           <b className="jab-stand">{tt(STAND_WORT[b.stand] || b.stand)}</b>
           {b.refus && b.refus.text ? <span className="jab-grund">{tt(b.refus.text)}</span> : null}
+          {b.ergebnis && typeof b.ergebnis === "object" && b.ergebnis.hinweis ? <span className="jab-grund">{b.ergebnis.hinweis}</span> : null}
         </li>
       ))}
     </ol>
@@ -58,7 +63,7 @@ function pruefungZahl(p) {
 }
 
 export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stand = "offen", busy = false,
-  onJa = null, onNein = null, onZurueck = null }) {
+  onJa = null, onNein = null, onZurueck = null, gegen = null, onGegen = null }) {
   if (!befehl) return null;
   const a = befehl.auftrag;
   const retour = lauf && lauf.ok !== undefined ? rueckgaengigPlan(lauf) : [];
@@ -77,17 +82,19 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
             <div data-anker="assistent.befehl.entwurf" data-art={befehl.entwurf ? befehl.entwurf.art : ""}>
               <p className="jab-sub">{tt(befehl.blockiert ? "Entwurf — so nicht möglich" : "Entwurf — wartet auf dein Ja")}</p>
               {befehl.entwurf && befehl.entwurf.zeilen.length ? (
-                <dl>{befehl.entwurf.zeilen.map(([k, w]) => <div key={k}><dt>{tt(k)}</dt><dd>{w}</dd></div>)}</dl>
+                <dl>{befehl.entwurf.zeilen.map(([k, w], i) => <div key={`${i}:${k}`} style={kontoHandelnAn() ? SPALTEN : undefined}><dt>{tt(k)}</dt><dd>{w}</dd></div>)}</dl>
               ) : null}
               <ul data-anker="assistent.befehl.pruefungen">
-                {(befehl.pruefungen || []).map((p) => <li key={p.art} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}{pruefungZahl(p)}</li>)}
+                {(befehl.pruefungen || []).map((p, i) => <li key={`${i}:${p.art}`} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}{pruefungZahl(p)}</li>)}
               </ul>
             </div>
           ) : null}
-          <p className="jab-sub">{tt("Das passiert nach deinem Ja:")}</p>
-          <ol className="jab-vorschau" data-anker="assistent.befehl.vorschau">
-            {a.vorschau.map((v, i) => <li key={i}>{tt(v)}</li>)}
-          </ol>
+          {befehl.blockiert && befehl.buero ? null : <>
+            <p className="jab-sub">{tt("Das passiert nach deinem Ja:")}</p>
+            <ol className="jab-vorschau" data-anker="assistent.befehl.vorschau">
+              {a.vorschau.map((v, i) => <li key={i}>{tt(v)}</li>)}
+            </ol>
+          </>}
           {stand === "offen" ? (
             <div className="ja-gesten">
               {typeof onJa === "function" && !befehl.blockiert
@@ -103,7 +110,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
       )}
       {lauf ? (
         <>
-          <p className="jab-sub">{tt(lauf.ok ? "Ausgeführt. Was geschehen ist:" : "Nicht vollständig ausgeführt. Was geschehen ist:")}</p>
+          <p className="jab-sub">{tt(lauf.ok ? "Ausgeführt. Was geschehen ist:" : kontoHandelnAn() && !(lauf.bericht || []).length ? "Nicht ausgeführt." : "Nicht vollständig ausgeführt. Was geschehen ist:")}</p>
           <Bericht bericht={lauf.bericht || []} anker="assistent.befehl.bericht" />
           {lauf.refus && lauf.refus.text ? <p className="ja-hinweis">{tt(lauf.refus.text)}</p> : lauf.spur === false ? <p className="ja-hinweis">{tt("Die Spur im Verlauf konnte nicht geschrieben werden.")}</p> : null}
         </>
@@ -119,11 +126,20 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
       ) : null}
       {zurueck ? (
         <>
-          <p className="jab-sub">{tt(zurueck.ok ? "Zurückgenommen. Was geschehen ist:" : "Nicht vollständig zurückgenommen. Was geschehen ist:")}</p>
+          <p className="jab-sub">{tt(kontoHandelnAn() && zurueck.ok && !(zurueck.bericht || []).length ? "Zurückgenommen." : zurueck.ok ? "Zurückgenommen. Was geschehen ist:" : "Nicht vollständig zurückgenommen. Was geschehen ist:")}</p>
           <Bericht bericht={zurueck.bericht || []} anker="assistent.befehl.zurueck-bericht" />
           {(zurueck.vorschlaege || []).length
             ? <p className="ja-hinweis">{tt("Eine Nachricht ist schon unterwegs; sie wird nicht gelöscht.")}</p>
             : null}
+          {gegen ? (
+            <div className="jab-zurueck" data-anker="assistent.befehl.gegen">
+              <p className="jab-sub">{tt("Zweite Nachricht, wenn du Ja sagst:")}</p>
+              <ol className="jab-vorschau">{gegen.schritte.map((s, i) => <li key={i}>{s.args.text}</li>)}</ol>
+              {gegen.gesendet ? <p className="ja-stumm" data-anker="assistent.befehl.gegen-stand">{tt(gegen.gesendet.ok ? "Die zweite Nachricht ist gesendet." : "Die zweite Nachricht ist nicht gesendet.")}{gegen.gesendet.grund ? " " + tt(gegen.gesendet.grund) : ""}</p>
+                : <>{gegen.refus ? <p className="ja-hinweis" role="alert">{tt(gegen.refus.text)}</p> : null}
+                  <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.befehl.gegen-ja" disabled={busy} onClick={onGegen}>{tt("Ja, zweite Nachricht senden")}</button></>}
+            </div>
+          ) : null}
         </>
       ) : null}
     </section>

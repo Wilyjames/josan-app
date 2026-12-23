@@ -1,0 +1,93 @@
+// ============================================================
+//  JOSAN HANDELN (S2-HANDELN, 23.12.2026) — LES OUTILS COMMUNS DES GESTES DU BUREAU : lire un jour, une période, un service, un nom ; dire
+//  qui reçoit quoi. Rien n'est écrit ici. Les gestes : handelnBuero.js et handelnBueroMehr.js.
+// ============================================================
+import { wocheFinden } from "./handelnEmpfaenger.js";
+import { darfSchreiben } from "../../lib/roles.js";
+import { zeitpunkt } from "../../lib/assistent/wacheSatz.js";
+import { isoWeek, dayDate, berlinTag, berlinTagPlus } from "../../lib/dates.js";
+
+export const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+export const klein = (v) => txt(v).toLowerCase();
+export const nurZeichen = (v) => klein(v).replace(/[^a-z0-9äöü]+/g, "");
+/** Une carte, un geste : le double envoi de la même carte est reconnu par la porte. */
+export const rufNeu = () => `josan-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+export const VERLAUF = "Den Vorgang im Verlauf eintragen";
+export const homonym = (l) => `Mehrere Personen heißen so: ${l.join(", ")}. Bitte Vor- und Nachnamen nennen.`;
+export const ICH = /^(?:bitte\s+)?(?:erinner\S*|sag\S*|frag\S*)\s+(?:mich|mir)\b/iu;
+export const NICHT_GELESEN = "Das ist gerade nicht gelesen. Es wird nichts gesendet.";
+export const nein = (code, text) => ({ ok: false, refus: { code, text } });
+export const RUECKNAHME = "Über Josan zurückgenommen";
+/** L'écran le permet aussi : le même droit d'écriture que ses boutons (la porte et le serveur jugent encore après). */
+export const darf = (bereiche, kontext) => (bereiche || []).some((b) => { try { return darfSchreiben(b, kontext.drole, kontext.schreibRechte || undefined); } catch { return false; } });
+
+// ---- les petits lecteurs de phrase ------------------------------------------
+export const ABTEILUNG = Object.freeze([
+  ["lohn", /\blohn(?:buchhaltung|büro|abteilung)?\b/iu], ["verwaltung", /\bverwaltung\b/iu], ["einsatzleiter", /\beinsatzleit(?:ung|er)\b|\bdispo(?:sition)?\b/iu], ["fuhrpark", /\bfuhrpark(?:abteilung)?\b/iu],
+  ["kraftstoff", /\bkraftstoff(?:abteilung)?\b|\btankstelle\b/iu], ["material", /\bmaterial(?:wirtschaft|abteilung)?\b|\blager\b/iu], ["lnb", /\bln-?management\b|\bln-?abteilung\b/iu], ["projektmanager", /\bprojektmanage(?:r|ment)\b/iu],
+  ["unterkunft", /\bunterkunft(?:sabteilung)?\b/iu], ["fahrgemeinschaft", /\bfahrgemeinschaft(?:en)?\b/iu], ["qm", /\bqualitäts?management\b|\bqualitaetsmanagement\b|\bqm\b/iu], ["statistiker", /\bstatistik(?:er)?\b/iu],
+  ["teamleiter", /\bteamleit(?:er|ung)\b/iu], ["chefin", /\bgeschäftsführung\b|\bgeschaeftsfuehrung\b|\bchef(?:in)?\b/iu]]);
+/** Le service nommé, un seul ; deux services dans la tête de phrase : aucun. */
+export function abteilungIm(kopf) {
+  const l = ABTEILUNG.filter(([, re]) => re.test(kopf)).map(([p]) => p);
+  return l.length === 1 ? l[0] : null;
+}
+export const TAGWORT = "(?:heute|morgen|übermorgen|(?:nächsten?\\s+|kommenden?\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{2,4})?)";
+/** Un jour dit, en ISO, jamais passé ; sinon `null`. */
+export function tagLesen(wort, jetzt = new Date()) {
+  const z = zeitpunkt(`${txt(wort)} um 23:59`, jetzt);
+  return z.am ? berlinTag(new Date(z.am)) : null;
+}
+export const kwIm = (s) => { const m = /\bkw\s*(\d{1,2})\b/iu.exec(s); return m ? Number(m[1]) : null; };
+export const kwVon = (w) => { const d = dayDate(w && w.monday, 0); return d ? isoWeek(d) : null; };
+export const sdVon = (welt) => (welt && welt.data && welt.data.stammdaten) || null;
+export const maVon = (welt) => { const s = sdVon(welt); return s && Array.isArray(s.mitarbeiter) ? s.mitarbeiter : []; };
+/** La KW dite ; sinon cette semaine et la précédente. `null` : la semaine demandée n'est pas dans l'app. */
+export function wochenLesen(satz, welt, jetzt) {
+  const kw = kwIm(satz); if (kw != null) { const w = wocheFinden(welt, { kw }, jetzt); return w ? [w] : null; }
+  const l = [wocheFinden(welt, { kw: isoWeek(new Date(jetzt.getTime() - 7 * 864e5)) }, jetzt), wocheFinden(welt, {}, jetzt)].filter(Boolean);
+  return l.length ? l : null;
+}
+export const orteIm = (welt) => [...new Set(((welt && welt.data && welt.data.weeks) || []).flatMap((w) => ((w && w.blocks) || []).flatMap((b) => (b && b.titles) || [])).map(txt).filter(Boolean))].sort((a, b) => b.length - a.length);
+export const KEIN_NAME = /^(?:kw|woche|diese\w*|letzte\w*|heute|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|mitarbeiter\w*|person\w*|leuten?|team|kolleg\w*|baustellen?|alle\w*|fahrer\w*|ist|zeiten|kunden?)$/iu;
+/** Un nom dit après « von / bei / für » que l'app ne connaît pas. Sans ce mot, la demande partait à tout le monde. */
+export function unbekannt(satz, welt) {
+  const k = klein(satz); const orte = orteIm(welt).filter((x) => k.includes(klein(x))).map(klein); const leute = maVon(welt).flatMap((m) => klein(m && m.name).split(/[\s-]+/u));
+  for (const m of satz.matchAll(/(?:^|\s)(?:von|bei|für)\s+(?:(?:der|dem|den|die)\s+)?(?:(?:Baustelle|Herrn?|Frau)\s+)?(\p{Lu}[\p{L}'’]+)/gu)) { const w = klein(m[1]); if (!KEIN_NAME.test(w) && !leute.includes(w) && !orte.some((x) => x.includes(w))) return m[1]; }
+  return null;
+}
+export const unbekanntText = (w) => `Josan findet „${w}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.`;
+export const wochenWort = (l) => [...new Set(l.map((w) => `KW ${kwVon(w)}`))].join(", ");
+export async function stand(schluessel) {
+  const { sGetStand } = await import("../../lib/storage.js");
+  const x = await sGetStand(schluessel, null);
+  return x && !x.gefallen && x.wert && typeof x.wert === "object" ? x.wert : null;
+}
+
+export const PERIODE = new RegExp(`\\bvo[nm]\\s+(${TAGWORT})\\s+bis\\s+(?:zum\\s+)?(${TAGWORT})`, "iu");
+export const EIN_TAG = new RegExp(`\\b(?:am\\s+|für\\s+)?(${TAGWORT})`, "iu");
+/** La période dite : un jour, « von … bis … », une KW, « nächste Woche ». Toujours bornée : le conducteur courant ne change pas. */
+export function periodeLesen(satz, jetzt = new Date()) {
+  const p = PERIODE.exec(satz); if (p) { const von = tagLesen(p[1], jetzt); let bis = tagLesen(p[2], jetzt); if (von && bis && bis < von && !/\d/.test(p[2])) bis = berlinTagPlus(bis, 7); return von && bis && bis >= von ? { von, bis } : null; }
+  const heute = berlinTag(jetzt); const kw = kwIm(satz); const naechste = /\bnächste[rn]?\s+woche\b/iu.test(satz);
+  if (kw != null || naechste || /\bdiese[rn]?\s+woche\b/iu.test(satz)) {
+    let mo = heute; while (new Date(`${mo}T12:00:00Z`).getUTCDay() !== 1) mo = berlinTagPlus(mo, -1);
+    if (naechste) mo = berlinTagPlus(mo, 7); if (kw != null) { let n = 0; while (isoWeek(new Date(`${mo}T12:00:00Z`)) !== kw && n < 53) { mo = berlinTagPlus(mo, 7); n += 1; } if (n >= 53) return null; }
+    return { von: mo < heute ? heute : mo, bis: berlinTagPlus(mo, 6) };
+  }
+  const e = EIN_TAG.exec(satz); const t = e ? tagLesen(e[1], jetzt) : null; return t ? { von: t, bis: t } : null;
+}
+
+// ---- des nouvelles, une par personne (la cloche ; le retour propose une seconde nouvelle) ----
+/** leute : [{ maId, name, text }]. Sans adresse sûre : nommé, et rien ne lui part. */
+export function nachrichten(leute, { kontext, welt, erinnern = false, zeilen, mitText = true }) {
+  const wer = txt(kontext.person && kontext.person.name); const titel = erinnern ? "Erinnerung" : wer ? `Nachricht von ${wer}` : "Nachricht"; const da = new Map(); const ohne = [];
+  for (const p of leute) {
+    const gleich = maVon(welt).filter((m) => m && klein(m.name) === klein(p.name)); const id = txt(p.maId) || (gleich.length === 1 ? txt(gleich[0].id) : "");
+    if (!id) { if (!ohne.includes(p.name)) ohne.push(p.name || "ohne Namen"); } else if (!da.has(id)) da.set(id, { ...p, id });
+  }
+  const ziel = [...da.values()]; const offen = ohne.length ? [`Bekommt nichts, weil keine eindeutige Person gefunden ist: ${ohne.join(", ")}`] : [];
+  if (!ziel.length) return { halt: "Empfänger unbekannt: niemand bekäme die Nachricht.", zeilen, offen };
+  return { offen, zeilen: [...zeilen, ...(mitText ? [[ziel.length === 1 ? "An" : `An (${ziel.length})`, ziel.map((p) => p.name).join(", ")], ["Text", ziel[0].text]] : ziel.map((p) => [p.name, p.text]))],
+    schritte: ziel.map((p) => ({ porte: "sende", args: { an: `ma:${p.id}`, anName: p.name, typ: erinnern ? "erinnerung" : "mitteilung", titel, text: p.text, betreff: p.text }, text: `Senden an ${p.name}` })) };
+}

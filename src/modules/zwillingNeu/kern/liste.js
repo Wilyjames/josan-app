@@ -31,11 +31,13 @@ import { entscheidungRang, zielFuer, ENTSCHEIDUNG_ANKER, reiterFuer, regelVon } 
 import { aufschubFuer } from "../../../lib/kompass.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
+import { schichtKetteAusSchluessel } from "../../zwillingZustand/objektSchluessel1213.js";
+import { kurzHash } from "../../zwillingZustand/kurzHash.js";
 import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
 import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/direkt/profile/zaehlen.js";
 import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen1222.js";
-import { EIGENER_TEXT, SORTE, SORTE_BEI, kurzText, wortVon } from "./worte.js";
+import { EIGENER_TEXT, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon } from "./worte.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
 import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, wannText } from "./zeit.js";
 
@@ -84,19 +86,23 @@ function warumDu(profil, { fuer = null, traeger = null }) {
 const EREIGNIS_IMPAKT = Object.freeze({ ausfall: "sicherheit", arbeitsunfall: "sicherheit", sicherheitsrisiko: "sicherheit", panne: "termin", sperrpause: "termin" });
 
 function ausFakt(f, profil, vertretung, heute, jetzt) {
-  const w = wortVon(f.regel), r = regelVon(f.regel), schutz = SCHUTZ.has(f.regel), n = wieViel(f), netz = f.regel === "kette_schritt_wartet", impakt = f.impakt || (r && r.impakt) || EREIGNIS_IMPAKT[f.regel] || null, fahrt = !ohneAbfahrt(impakt);
+  // un préavis parle avec les mots de la chose dont l'échéance approche ; il garde sa règle, son numéro et son compte
+  const vor = f.regel === VORWARNUNG && f.quelle && f.quelle.regel ? f.quelle.regel : null, sache = vor || f.regel;
+  const w = wortVon(sache), r = regelVon(sache), schutz = SCHUTZ.has(sache) || istLohn(sache), n = wieViel(f), netz = f.regel === "kette_schritt_wartet", impakt = f.impakt || (r && r.impakt) || EREIGNIS_IMPAKT[sache] || null, fahrt = !ohneAbfahrt(impakt);
   const tag = isoTag(f.beginn) || isoTag(f.tag), frist = isoTag(f.frist), rang = rangVon({ ...f, impakt }, heute, jetzt) + (f.regel === "ausfall" ? 1 : 0);   // à poids égal, une Schicht vide passe devant une signature
   const traeger = r && r.besitzer ? r.besitzer : null, fuer = traeger && traeger !== profil && vertretung && vertretung[traeger] === profil ? traeger : null;
-  const titel = kurzText(f.text), was = !schutz && EIGENER_TEXT.has(f.regel) && titel ? titel : n > 1 && w.was ? `${w.thema}: ${n}` : w.was || titel;
+  const titelRoh = vor ? s(f.text).replace(/^Frist (heute|morgen): /, "") : s(f.text), titel = kurzText(titelRoh), lv = sache === "lv_waechter" && !schutz ? lvSatz(titelRoh) : null, was = lv ? lv.was : !schutz && EIGENER_TEXT.has(sache) && titel ? titel : n > 1 && w.was ? `${w.thema}: ${n}` : w.was || titel;
   return {
     id: s(f.id), art: netz ? "ablauf" : f.regel === "aufgabe_ueberfaellig" || f.regel === "aufgabe_blockiert" ? "aufgabe" : "meldung",
-    was, wo: schutz ? null : s(f.baustelle) || s(f.person) || L(f.objekte).slice(0, 2).map(s).filter(Boolean).join(", ") || null, wann: wannText(f.beginn, f.tag),
+    was, wo: schutz ? null : (lv && lv.wo) || s(f.baustelle) || s(f.person) || L(f.objekte).slice(0, 2).map(s).filter(Boolean).join(", ") || null, wann: wannText(f.beginn, f.tag),
     warumDu: warumDu(profil, { fuer, traeger: netz ? null : traeger }), folge: w.folge, bis: frist ? bisText(frist, heute) : fahrt && tag && tag >= heute ? bisText(f.beginn || f.tag, heute) : null,
-    dringend: f.schwere === "rot" || (!!frist && frist < heute) || (fahrt && !!tag && tag >= heute && tag <= tagePlus(heute, 1)), ziel: zielVon(f, profil), quelle: "Lage",
-    geste: w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : s(f.ursache) || (r && r.ursache) || null, fall: null, meins: netz || EIGENER_TEXT.has(f.regel) || !traeger || traeger === profil || !!fuer, spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
+    dringend: f.schwere === "rot" || (!!frist && frist < heute) || (fahrt && !!tag && tag >= heute && tag <= tagePlus(heute, 1)), ziel: zielVon(vor ? { ...f, regel: vor } : f, profil), quelle: "Lage",
+    geste: (lv && lv.geste) || w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : (LEERE_URSACHE.test(s(f.ursache)) ? null : s(f.ursache)) || (r && r.ursache) || null, fall: null, vor: vor ? f.quelle.id : null, meins: netz || EIGENER_TEXT.has(f.regel) || !traeger || traeger === profil || !!fuer, spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
   };
 }
 
+/** « Aort, Do 24.12.2026, 07:00–15:00 Uhr: Team nicht vollständig » : la carte dit déjà où et quand ; reste la conséquence. */
+const ohneKopf = (satz, ort) => (s(ort) && satz.startsWith(`${s(ort)}, `) ? satz.replace(/^.*? Uhr: /, "") : satz).replace(/^./, (c) => c.toUpperCase());
 function ausFall(x, profil, q, heute, jetzt) {
   const [regel] = SORTE[x.sorte] || [null], w = wortVon(regel), iso = s(x.fristIso) || null, tag = isoTag(iso), lohn = x.zustaendig === "lohn" || istLohn(regel);
   const schwere = x.zustand === "blockiert" ? "rot" : "orange", impakt = !regel && schwere === "rot" ? "sicherheit" : regel && regelVon(regel) ? regelVon(regel).impakt : "termin", rang = rangVon({ regel, beginn: iso, tag, impakt, schwere, baustelle: x.baustelle }, heute, jetzt);
@@ -105,8 +111,8 @@ function ausFall(x, profil, q, heute, jetzt) {
   const geste = L(x.gesten).map((g) => ({ g, z: zielAusGeste(g) })).find((y) => y.z && !/Netz/.test(y.g.name)) || null;   // « Vom Netz gestarteten Schritt … » : un mot du code, le bouton du sujet prend sa place
   const leute = L(x.personen).length;
   return {
-    id: s(x.id), art: "fall", was: lohn ? w.was : s(x.titel), wo: lohn ? null : s(x.baustelle) || (leute > 1 ? null : s(x.person)) || null, wann: wannText(iso, null),
-    warumDu: warumDu(profil, { fuer: q && q.fuer, traeger: q ? null : x.zustaendig }), folge: lohn ? null : w.folge || (folge ? s(folge.was) : null), bis: bisText(iso, heute) || s(x.frist) || null,
+    id: s(x.id), art: "fall", was: lohn ? w.was : (iso ? ohneTag(s(x.titel), deTag(tag)) : s(x.titel)), wo: lohn ? null : s(x.baustelle) || (leute > 1 ? null : s(x.person)) || null, wann: wannText(iso, null),
+    warumDu: warumDu(profil, { fuer: q && q.fuer, traeger: q ? null : x.zustaendig }), folge: lohn ? null : w.folge || (folge ? ohneKopf(s(folge.was), x.baustelle) : null), bis: bisText(iso, heute) || s(x.frist) || null,
     dringend: x.zustand === "blockiert" || (!ohneAbfahrt(impakt) && !!tag && tag <= tagePlus(heute, 1)), ziel: geste ? geste.z : zielVon({ regel, ziel: null }, profil), quelle: "Planspiel",
     geste: geste ? s(geste.g.name) : w.geste, regel: regel || s(x.sorteId) || s(x.sorte), schwere, anzahl: 1, rang, ids: [s(x.id)], person: lohn ? null : s(x.person) || null, tag, warum: lohn ? null : s(x.was) || s(x.ursache) || null,
     fall: lohn ? null : { stunden: x.stunden ?? null, stundenText: x.stundenText || null, optionen: L(x.optionen).length, weitere: x.weitere || null }, meins: true, spaeter: [{ id: s(x.id), stand: x.zustand ?? null, anzahl: null, schwere }],
@@ -169,7 +175,8 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     const q = D ? dranFuerFall(x, D) : null; if ((q && q.profil ? q.profil : x.zustaendig) !== p) continue;
     const e = ausFall(x, p, q, heute, zeit), [regel, ganz] = SORTE[x.sorte] || [null, false];
     if (istLohn(regel) || x.zustaendig === "lohn") continue;   // le nombre de la paie est dans `zahlen.lohn`, jamais une ligne
-    const passt = (l) => { const von = regel ? l.filter((f) => f.regel === regel && !weg.has(f)) : []; return ganz ? von : von.filter((f) => gleich(f, x)).slice(0, 1); }, deckt = passt(jede);
+    const leer = ausfaelleVon(x);
+    const passt = (l) => { const von = regel ? l.filter((f) => f.regel === regel && !weg.has(f)) : []; return [...(ganz ? von : von.filter((f) => gleich(f, x)).slice(0, 1)), ...(leer.size ? l.filter((f) => f.regel === "ausfall" && !weg.has(f) && leer.has(f.ids[0].toLowerCase())) : [])]; }, deckt = passt(jede);
     // remis lui-même, ou tous ses faits remis ailleurs : le cas attend avec eux ; un fait neuf garde sa ligne
     const eigen = vertagtBis(e.spaeter[0]), dort = passt(vertagt);
     if (eigen) { vertagt.push({ ...e, spaeterBis: eigen }); continue; }
@@ -178,21 +185,35 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     if (deckt.length) { e.anzahl = deckt.reduce((n, f) => n + f.anzahl, 0); e.rang = Math.max(e.rang, ...deckt.map((f) => f.rang)); e.dringend = e.dringend || deckt.some((f) => f.dringend); }
     faelle.push(e);
   }
+  // la direction : la Schicht vide est dans sa liste par l'événement, sans lieu ; le cas chez l'Einsatzleitung le connaît
+  for (const e of jede) if (e.regel === "ausfall" && !weg.has(e) && !e.wo) { const x = (F ? L(F.faelle) : []).find((y) => y && ausfaelleVon(y).has(e.ids[0].toLowerCase())); if (x) e.wo = s(x.baustelle) || null; }
+  const gruppen = gruppenVon(offen, jede, p);   // avant de réunir des lignes : le compte reste celui de chaque fait
+  // un préavis dont la chose est déjà dans la liste : une seule ligne, avec l'échéance ; les deux restent comptés
+  const jeId = new Map([...faelle, ...jede.filter((f) => !weg.has(f))].flatMap((e) => e.ids.map((i) => [i.toLowerCase(), e])));
+  for (const v of jede) {
+    const z = v.vor && !weg.has(v) ? jeId.get(v.vor.toLowerCase()) : null; if (!z || z === v) continue;
+    weg.add(v); z.ids.push(...v.ids); z.spaeter.push(...v.spaeter); z.anzahl += v.anzahl; z.rang = Math.max(z.rang, v.rang); z.dringend = z.dringend || v.dringend; if (!z.bis) z.bis = v.bis;
+  }
   const andere = istLeitung(p) && D && F && Array.isArray(F.faelle) ? L(F.faelle).filter((x) => x && x.id && x.zustand !== "geschlossen" && x.zustaendig !== "lohn" && !istLohn((SORTE[x.sorte] || [""])[0])).map((x) => ({ x, q: dranFuerFall(x, D) }))
     // chez un autre, pas pris (aucun Ablauf ni aucune Aufgabe en cours), et pas déjà dans ma liste par un de ses faits
-    .filter(({ x, q }) => q && q.profil && q.profil !== p && !q.gemessen && !jede.some((f) => { const [r, ganz] = SORTE[x.sorte] || [null]; return r && f.regel === r && (ganz || gleich(f, x)); }))
+    .filter(({ x, q }) => q && q.profil && q.profil !== p && !q.gemessen && !jede.some((f) => { if (f.regel === "ausfall" && ausfaelleVon(x).has(f.ids[0].toLowerCase())) return true; const [r, ganz] = SORTE[x.sorte] || [null]; return r && f.regel === r && (ganz || gleich(f, x)); }))
     .map(({ x, q }) => ({ ...ausFall(x, p, q, heute, zeit), warumDu: `Zuständig ist ${nameVon(q.profil)}. Noch niemand hat es übernommen.`, bei: q.profil })).filter((e) => e.dringend && !vertagtBis(e.spaeter[0])).sort(nachRang) : null;
   const da = new Set([...jede, ...vertagt].flatMap((e) => e.ids).map((i) => i.toLowerCase()));
   const gedeckt = (v) => { const id = s(v.id).toLowerCase(); return [...da].some((i) => i.startsWith(`netz:${id}#`) || i === `aufgabe_ueberfaellig:${id}` || i === `aufgabe_blockiert:${id}`); };
   const fallVorgang = new Set((F ? L(F.faelle) : []).map((x) => s(x && x.ablauf && x.ablauf.vorgang)).filter(Boolean));
   const vorgaenge = D ? L(D.vorgaenge).filter((v) => v && v.dran === p && v.rolle !== "lohn" && !gedeckt(v) && !fallVorgang.has(s(v.id))).map((v) => ausVorgang(v, p, heute, zeit)).filter((e) => { const b = vertagtBis(e.spaeter[0]); if (b) vertagt.push({ ...e, spaeterBis: b }); return !b; }) : [];
 
+  // « Fehlende Leistungsnachweise: 16 » ne dit pas par où commencer : le plus proche des cas du même sujet, son lieu et son jour (jamais une personne)
+  for (const e of [...jede, ...vertagt]) if (e.anzahl > 1 && !e.wo && !e.wann && !SCHUTZ.has(e.regel)) {
+    const z = (F ? L(F.faelle) : []).filter((x) => x && x.zustand !== "geschlossen" && (SORTE[x.sorte] || [])[0] === e.regel && s(x.baustelle)).sort((a, b) => s(a.fristIso || "9").localeCompare(s(b.fristIso || "9")))[0];
+    if (z) e.wo = `zuerst: ${[s(z.baustelle), isoTag(z.fristIso) ? `bis ${tagWort(isoTag(z.fristIso))}` : ""].filter(Boolean).join(", ")}`;
+  }
   for (const e of [...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])]) e.ziel = { ...e.ziel, text: e.geste };
   const alles = [...faelle, ...jede.filter((f) => !weg.has(f)), ...vorgaenge].sort(nachRang);
   const eintraege = alles.filter((e) => !spaeter(e, heute)), danach = alles.filter((e) => spaeter(e, heute)).sort((a, b) => a.tag.localeCompare(b.tag) || nachRang(a, b));
   const lohn = lohnF.length;
   return {
-    eintraege, vorn: vorneVon(eintraege), gruppen: gruppenVon(offen, jede, p), andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), danach, vertagt: vertagt.sort(nachRang),
+    eintraege, vorn: vorneVon(eintraege), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), danach, vertagt: vertagt.sort(nachRang),
     zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },
     nichtGelesen: [...new Set(nicht.filter(Boolean))], laedt,
   };
@@ -210,6 +231,9 @@ function standVon(b, heute) {
   return { gelesen: b.gelesen ?? null, frisch: b.frisch === true, rechnet: b.rechnet === true, text: t ? `Stand ${t.tag === heute ? "" : `${deTag(t.tag)}, `}${t.uhr}` : b.rechnet ? "Weitere Fälle werden geladen" : null };
 }
 
+/** L'événement « Schicht ohne Besetzung » ne porte que l'empreinte de sa Schicht ; un cas « personne » ou « place vide » connaît les siennes (rechnung.ids). Le jour seul ne suffit jamais. */
+const LEERE_SCHICHT = new Set(["Niemand eingeteilt", "Stelle unbesetzt"]), AUSFALL = "ereignis:ausfall:schicht:";
+const ausfaelleVon = (x) => new Set(LEERE_SCHICHT.has(x.sorte) ? L(x.rechnung && x.rechnung.ids).map((i) => schichtKetteAusSchluessel(i)).filter(Boolean).map((k) => AUSFALL + kurzHash(k)) : []);
 /** Le même objet : un numéro commun (véhicule, personne, tâche, projet, chantier avec le même jour), jamais des mots qui se ressemblent. */
 function gleich(e, x) {
   const id = e.ids[0].toLowerCase(), teile = id.split(":").slice(1);

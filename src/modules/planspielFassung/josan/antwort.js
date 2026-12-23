@@ -89,6 +89,7 @@ async function einspringen(q, b, rechne, { heute, fallOffen }) {
     const w = await wegeVon(f, b, rechne, 3)
     return fertig([satz(`${f.ti}: ${w.wege.length ? `Es gibt ${zahl(w.wege.length, 'Weg', 'Wege')}.` : ende(w.grund)}`), ...karten(w.wege, WEGE), ...karten([fallKarte(f, { wege: [], grund: '' })], 'zwilling_fall'), grenze(NUR_GERECHNET)], [fallKnopf(f)])
   }
+  if (!ids.length && q.nurOffen) return null
   if (!ids.length) return fertig([satz(`${wo ? wo[0].toUpperCase() + wo.slice(1) + ' ist' : 'Diese Woche ist'} keine Schicht ohne Person.`), grenze('Fällt jemand aus, frag mich: Was passiert, wenn … ausfällt?')])
   const r = await rechne({ art: 'fall', id: 'josan-schicht', ids }); if (!r.gelesen) return fertig([satz(`Den Ersatz ${wo} kann ich gerade nicht rechnen: ${ende(r.grund)}`)])
   return fertig([satz(r.opt.length ? `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es diese Wege.` : `Für ${zahl(ids.length, 'offene Schicht', 'offene Schichten')} ${wo} gibt es keinen Ersatz: ${ende((r.ohne && r.ohne.text) || 'kein Weg gefunden')}`), ...karten(r.opt.slice(0, 3).map((x, i) => wegKarte(x, i, b)), WEGE), grenze(NUR_GERECHNET)], [offnen({ haus: 'g2', raum: 'Hier hakt es' }, 'Im Planspiel öffnen: Besetzt')])

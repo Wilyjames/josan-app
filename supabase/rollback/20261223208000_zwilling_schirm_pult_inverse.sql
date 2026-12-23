@@ -103,3 +103,4 @@ $$;
 drop function if exists public.zwilling_schirm_pult();
 drop function if exists public.zwilling_schirm_netz_stufen();
 drop function if exists public.zwilling_schirm_auftraege_steuerung(text);
+drop function if exists public.zwilling_schirm_objekte(uuid[]);

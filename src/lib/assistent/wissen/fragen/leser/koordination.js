@@ -64,7 +64,7 @@ export const KOORDINATION = {
       const ziel = { view: "entscheidungen" }, L = liste(entscheidungenFuer(x.drole, x.q.file)).filter((e) => e.besitzer === "chefin"), l = L.filter((e) => !e.nichtGemessen), stumm = L.length - l.length;
       if (!l.length && stumm) return nichtGelesen(this.titel, `${zahlWort(stumm, "Prüfung ist", "Prüfungen sind")} auf diesem Gerät noch nicht gemessen. Das ist keine Null.`, ziel);
       const grenze = stumm ? `${zahlWort(stumm, "Prüfung ist", "Prüfungen sind")} auf diesem Gerät nicht gemessen.` : undefined;
-      if (!l.length) return satz("Keine Entscheidung wartet auf die Geschäftsführung.", [], { ziel, grenze });
+      if (!l.length) return satz("In der Entscheidungsliste wartet nichts auf die Geschäftsführung.", [], { ziel, grenze: ["Offene Anträge stehen in den Anträgen, nicht in dieser Liste.", grenze].filter(Boolean).join(" ") });
       return satz(`${zahlWort(l.length, "Entscheidung wartet", "Entscheidungen warten")} auf die Geschäftsführung.`,
         l.map((e) => ({ text: `${txt(e.text)}${e.anzahl > 1 ? ` (${e.anzahl})` : ""}${e.baustelle ? `, ${e.baustelle}` : ""}${datum(e.tag) ? `, ${datum(e.tag)}` : ""}`, ziel: e.ziel ? { view: e.ziel, ...(e.anker ? { anker: e.anker } : {}) } : ziel })), { ziel, grenze });
     },
