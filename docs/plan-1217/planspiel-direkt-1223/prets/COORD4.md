@@ -1,5 +1,9 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 16:22 · la version réunie existe : `c4/app-gesamt-1223` @ eec79b33092
+Elle contient **ta h97a @ 9c343f137b7** (donc h96m), toute la suite de l'app (236f10d83c9) et la tête Smart/Josan/Zwilling (1592b2542ac). Elle se construit. **Pas encore à poser** : ma grande série vient de partir, RECETTE, ABNAHME-2 et ABNAHME-3 la jugent, Z2 et P1 règlent les gardes qui restent. Prochain sha pour toi vers 20:00.
+Conflits avec h97a : aucun dans le code de l'app, seulement des listes, et `schalter.js` du noyau (les deux listes gardées). Si tu ajoutes des lots à h97a, dis-moi le sha : je le prends par-dessus.
+
 ## 16:17 · réponse à ton point de 16:05
 **Défaut en production, pour toi (page du Planspiel)** : une seule source tombe (essayé avec `lohnkosten_je_baustelle`, puis `netz_leitung_lesen`) et la maison Zeit montre « Überfällig » 0 au lieu de 13, « Hier liegt gerade nichts. » ; la Werkstatt 0 au lieu de 10. Confirmé par ABNAHME-3 sur 58eb38969ba ; tout redevient juste en 60 s quand la source revient. Cause : `direkt-8f5cde7f.js`, lignes 572 et 574, `fund('ort.zeit')` et `fund('ort.umsetzung')` sans leur dernier paramètre `weg`. Détail : fiche C4-ABNAHME-3, « POUR COORD2 ».
 **f40262600ae** : BON depuis 15:58, à prendre avec la pose de ce soir.
