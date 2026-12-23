@@ -1,0 +1,31 @@
+/* ---- Direkt: das Band und das einmalige Leuchten ---- */
+.dpkt{width:9px;height:9px;border-radius:50%;flex:none;background:var(--mint)}
+.d-alt .dpkt,.d-aus .dpkt{background:none;border:1.600px solid var(--gelb)}
+#zband.direkt .zb1 span{font-variant-numeric:tabular-nums}
+#zband.d-aus{background:#2a2008;border-bottom-color:#7b642f;color:#f1dfb4}
+#zband.d-aus .zb1 b{color:#ffd98f}
+#zband .dng{display:inline-flex;align-items:center;gap:6px;color:#ffd98f}
+#zband .dng .ico{width:14px;height:14px;color:var(--gelb)}
+#zband .dda{display:inline-flex;align-items:center;gap:8px;color:#e9defd}
+#zband .dda b{font-weight:640;color:#fff}
+#zband .dda .ico{width:14px;height:14px;color:var(--lila)}
+#zband .dda .zbk{margin-left:2px;background:var(--lila);color:#1c0f33;padding:5px 11px}
+#zband .dda .zbk:hover{background:var(--lila)}
+#zband .dwas{color:#cfe2ff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#4c6a86}
+.dzeile{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.dzeile b{display:block}
+.dzeile small{color:#a9bfd0;font-variant-numeric:tabular-nums}
+#dglanz{pointer-events:none}
+#dglanz ellipse{fill:none;stroke:#fff3cf;stroke-width:4;opacity:0;transform-box:fill-box;transform-origin:center}
+#dglanz .dg1{animation:dglanz 1.900s cubic-bezier(.2,.7,.2,1) 2}
+#dglanz .dg2{animation:dhalt 4s ease-out 1}
+@keyframes dglanz{0%{opacity:.95;transform:scale(.55)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes dhalt{0%,60%{opacity:.85}100%{opacity:0}}
+#werte .wert.dneu{animation:dwert 4s ease-out 1}
+@keyframes dwert{0%,50%{background:#ffe9b233}100%{background:transparent}}
+#dglanz.steht ellipse{animation:none}
+#dglanz.steht .dg2{opacity:.85}
+.ruhig #werte .wert.dneu{animation:none;background:#ffe9b22b}
+@media(prefers-reduced-motion:reduce){#dglanz ellipse{animation:none}#dglanz .dg2{opacity:.85}#werte .wert.dneu{animation:none;background:#ffe9b22b}}
+@media(max-width:950px){#zband.dwartet,#zband.d-aus{position:sticky;top:0;z-index:30}}
+@media(max-width:700px){#zband.direkt .zb3{display:none}#zband .dda{flex:1 1 100%;order:3}#zband .dda .zbk{margin-left:auto;min-height:36px}#zband .dwas,#zband .dng{min-height:32px}}
