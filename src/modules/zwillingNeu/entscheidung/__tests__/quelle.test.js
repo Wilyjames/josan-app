@@ -16,7 +16,7 @@ const teil = (name, liefert, rechne, tabellen = ["event_log"]) => ({ name, brauc
 function bank({ konto = () => "k1", geld = true } = {}) {
   const w = { entschieden: async () => ({ wahlen: [] }), kosten: async () => ({ sicht: true }), gelesen: [] }, R = rechnungNeu(), bilder = [], klingeln = [];
   const lade = (n, l) => async () => { w.gelesen.push(n); return l; };
-  const auf = () => quelleNeu({ profil: "einsatzleiter", zeige: (b) => bilder.push(b), dauer: { ruheMs: 0, wiederMs: [], zeuge: null, atmen: null }, porten: { konto, geld: () => geld, rechnung: async () => R, kontext: async (profil, alt) => kontextNeu({ sb: null, profil, alt }),
+  const auf = () => quelleNeu({ profil: "einsatzleiter", zeige: (b) => bilder.push(b), dauer: { ruheMs: 0, wiederMs: [], zeuge: null, atmen: null }, porten: { konto, geld: () => geld, rechnung: async () => R, dossiers: async () => { w.dossiers = (w.dossiers || 0) + 1; return w.dossier || null; }, kontext: async (profil, alt) => kontextNeu({ sb: null, profil, alt }),
     entschieden: lade("entschieden", [teil("entschieden", "ENTSCHIEDEN", () => w.entschieden())]), ausgang: lade("ausgang", [teil("entschieden", "ENTSCHIEDEN", async () => ({ ...(await w.entschieden()), ausgang: true }))]),
     kosten: lade("kosten", [teil("kosten", "KOSTENWELT", () => w.kosten()), teil("bettregel", "BETTREGEL", async () => ({ km: 1 }))]), horcher: async (o) => { klingeln.push(o.wecken); return { stop() {} }; } } });
   return { w, R, bilder, auf, letztes: () => bilder[bilder.length - 1], klingel: (t) => klingeln.forEach((f) => f(new Set([t]))) };
@@ -34,7 +34,7 @@ describe("la lecture", () => {
     const b = bank(), q = b.auf(); b.R.setz({ FAELLE: F(1), DRAN: {}, gelesen: 1, frisch: true, rechnet: false }); await q.fertig; expect(b.letztes().ENTSCHIEDEN).toEqual({ wahlen: [] });
     b.w.entschieden = async () => WAHL; b.klingel("event_log"); await bis(() => b.letztes().ENTSCHIEDEN.wahlen.length === 1);
     b.w.entschieden = async () => { throw new Error("weg"); }; await q.neu(); expect(b.letztes().ENTSCHIEDEN).toEqual(WAHL);
-    b.w.entschieden = async () => { throw Object.assign(new Error("zu"), { gesperrt: true }); }; await q.neu(); expect(b.letztes().ENTSCHIEDEN).toBeNull(); q.stop();
+    b.w.entschieden = async () => { throw Object.assign(new Error("zu"), { gesperrt: true }); }; await q.neu(); expect(b.letztes().ENTSCHIEDEN).toBeNull(); expect(b.w.dossiers).toBe(4); q.stop();
   });
   it("l'issue n'est cherchée que s'il y a une décision ; les Mehrkosten viennent après les cas", async () => {
     const b = bank(); b.w.entschieden = async () => WAHL; const q = b.auf(); await bis(() => b.letztes() && b.letztes().ENTSCHIEDEN); expect(b.w.gelesen).toEqual(["entschieden"]);
