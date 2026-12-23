@@ -12,22 +12,11 @@
 --   ③ kv_zeilen_domaene garde son plan.
 -- CE QUI NE CHANGE PAS : la réponse, au caractère ; les gardes (droit, interrupteur, version, empreinte), dans le même ordre ; signatures,
 --   droits, STABLE ; aucune table, aucun index, aucune donnée. Une fonction neuve, interne (service_role).
--- GARDE : chaque corps n'est remplacé que s'il est celui attendu (md5) ; sinon la migration s'arrête et rien n'est posé.
+-- GARDE : chaque corps n'est remplacé que s'il est celui attendu (md5) ; sinon il est laissé tel quel,
+--   avec un avertissement (chaque correction marche sans les autres).
 -- ROLLBACK : supabase/rollback/20261223622000_kv_zeilen_lesen_ein_gang_1223_inverse.sql
 -- BANC : src/__tests__/srv2-schnell-1223/kv-zeilen-ein-gang-pglite.test.js
 -- =============================================================================
-do $srv2$
-declare f record;
-begin
-  for f in select w.name, w.md5, (select p.prosrc from pg_catalog.pg_proc p where p.proname = w.name and p.pronamespace = 'public'::regnamespace) src
-             from (values ('kv_zeilen_lesen', 'e6333df2f14b863beacde2ff8f08118b'), ('kvl_zusammensetzen', 'ca6aa2caaaee1b82ff19e7a03f421937'), ('kv_zeilen_domaene', 'ea669c6ad9963255aae638932ccebedf')) w(name, md5) loop
-    if f.src is null or (md5(replace(f.src, E'\r', '')) <> f.md5 and position('SRV2 20261223622000' in f.src) = 0) then
-      raise exception 'SRV2 20261223622000 : % n''est pas le corps attendu (md5 %), rien n''est posé', f.name, md5(f.src);
-    end if;
-  end loop;
-end
-$srv2$;
-
 create or replace function public.kv_zeilen_wert_1223(p_key text, p_spec jsonb, p_form jsonb, out h text, out wert text)
 language plpgsql
 stable
@@ -87,6 +76,14 @@ $f$;
 revoke all on function public.kv_zeilen_wert_1223(text, jsonb, jsonb) from public, anon, authenticated;
 grant execute on function public.kv_zeilen_wert_1223(text, jsonb, jsonb) to service_role;
 
+do $srv2$
+declare v text := (select p.prosrc from pg_catalog.pg_proc p where p.proname = 'kv_zeilen_domaene' and p.pronamespace = 'public'::regnamespace);
+begin
+  if v is null or (md5(replace(v, E'\r', '')) <> 'ea669c6ad9963255aae638932ccebedf' and position('SRV2 20261223622000' in v) = 0) then
+    raise warning 'SRV2 20261223622000 : kv_zeilen_domaene n''est pas le corps attendu (md5 %), laissée telle quelle', md5(v);
+    return;
+  end if;
+  execute $def$
 CREATE OR REPLACE FUNCTION public.kv_zeilen_domaene(p_key text)
  RETURNS kv_zeilen_domaenen
  LANGUAGE plpgsql
@@ -110,8 +107,19 @@ begin
   if not found then return null; end if;
   return v;
 end;
-$function$;
+$function$
+$def$;
+end
+$srv2$;
 
+do $srv2$
+declare v text := (select p.prosrc from pg_catalog.pg_proc p where p.proname = 'kvl_zusammensetzen' and p.pronamespace = 'public'::regnamespace);
+begin
+  if v is null or (md5(replace(v, E'\r', '')) <> 'ca6aa2caaaee1b82ff19e7a03f421937' and position('SRV2 20261223622000' in v) = 0) then
+    raise warning 'SRV2 20261223622000 : kvl_zusammensetzen n''est pas le corps attendu (md5 %), laissée telle quelle', md5(v);
+    return;
+  end if;
+  execute $def$
 CREATE OR REPLACE FUNCTION public.kvl_zusammensetzen(p_spec jsonb, p_z jsonb, p_da boolean, p_form jsonb)
  RETURNS jsonb
  LANGUAGE sql
@@ -133,8 +141,19 @@ AS $function$
                               where w is not null), '{}'::jsonb)
             end as x) b)
   end
-$function$;
+$function$
+$def$;
+end
+$srv2$;
 
+do $srv2$
+declare v text := (select p.prosrc from pg_catalog.pg_proc p where p.proname = 'kv_zeilen_lesen' and p.pronamespace = 'public'::regnamespace);
+begin
+  if v is null or (md5(replace(v, E'\r', '')) <> 'e6333df2f14b863beacde2ff8f08118b' and position('SRV2 20261223622000' in v) = 0) then
+    raise warning 'SRV2 20261223622000 : kv_zeilen_lesen n''est pas le corps attendu (md5 %), laissée telle quelle', md5(v);
+    return;
+  end if;
+  execute $def$
 CREATE OR REPLACE FUNCTION public.kv_zeilen_lesen(p_keys text[])
  RETURNS TABLE(key text, value text, version bigint, am timestamp with time zone, da boolean, quelle text, grund text)
  LANGUAGE plpgsql
@@ -219,22 +238,25 @@ begin
       return next; continue;
     end if;
     -- SRV2 20261223622000 : formes simples (liste, objekt, wert), empreinte v2 : l'empreinte et le texte en une requête. Avant, chaque
-    -- PARTIE relisait deux fois toutes les lignes (app:stammdaten : 27 parties = 54 passages). Tout autre cas : le chemin d'hier, dessous.
+    -- PARTIE relisait deux fois toutes les lignes (app:stammdaten : 27 parties = 54 passages). Tout autre cas : le chemin d'hier (v_z).
+    v_h := null; v_t := null;
     if (f.form ->> 'h') like '2:%' and not (jsonb_typeof(f.form) = 'object' and f.form ? 'w') then
       select w.h, w.wert into v_h, v_t from public.kv_zeilen_wert_1223(k, v_dom.spec, f.form) w;
-      if v_h is not null and v_h is distinct from (f.form ->> 'h') then grund := 'abweichung'; if public.kv_blob_aus_an(v_dom.domaene) then quelle := 'fehler'; end if; return next; continue; end if;
-      if v_t is not null then
-        value := v_t; version := v_ver; am := v_am; da := true; quelle := 'zeilen'; grund := null;
-        return next; continue;
-      end if;
     end if;
-    select coalesce(jsonb_agg(jsonb_build_object('t', z.teil, 'i', z.eintrag_id, 'd', z.daten)), '[]'::jsonb) into v_z
-      from public.kv_zeilen z where z.schluessel = k and z.daten is not null;
+    if v_t is null then
+      select coalesce(jsonb_agg(jsonb_build_object('t', z.teil, 'i', z.eintrag_id, 'd', z.daten)), '[]'::jsonb) into v_z
+        from public.kv_zeilen z where z.schluessel = k and z.daten is not null;
+      v_h := public.kv_zeilen_abdruck_wie(v_z, f.form ->> 'h');
+    end if;
     -- PERF 03.11.2026 : der Abdruck in der Art der Form (v2 oder der md5 von gestern)
-    if public.kv_zeilen_abdruck_wie(v_z, f.form ->> 'h') is distinct from (f.form ->> 'h') then grund := 'abweichung'; if public.kv_blob_aus_an(v_dom.domaene) then quelle := 'fehler'; end if; return next; continue; end if;
-    value := public.kvl_zusammensetzen(v_dom.spec, v_z, true, f.form)::text;
+    if v_h is distinct from (f.form ->> 'h') then grund := 'abweichung'; if public.kv_blob_aus_an(v_dom.domaene) then quelle := 'fehler'; end if; return next; continue; end if;
+    value := coalesce(v_t, public.kvl_zusammensetzen(v_dom.spec, v_z, true, f.form)::text);
     version := v_ver; am := v_am; da := true; quelle := 'zeilen'; grund := null;
     return next;
   end loop;
 end;
-$function$;
+$function$
+$def$;
+end
+$srv2$;
+

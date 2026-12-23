@@ -82,6 +82,7 @@ describe("20261223623000 : tous les faits en une instruction", () => {
     await db.exec(MIG); expect(await def()).toBe(neu);
     await db.exec(INV); await db.exec(INV); expect(await def()).toBe(alt);
     await db.exec("create or replace function public.zwilling_fakten_melden(p_quelle text, p_herkunft text[], p_fakten jsonb) returns jsonb language sql security definer set search_path = '' as $$ select null::jsonb $$");
-    await expect(db.exec(MIG)).rejects.toThrow(/corps attendu/);
+    const fremd = (await q("select prosrc from pg_proc where proname = 'zwilling_fakten_melden'"))[0].prosrc;
+    await db.exec(MIG); expect((await q("select prosrc from pg_proc where proname = 'zwilling_fakten_melden'"))[0].prosrc).toBe(fremd);   // un corps inattendu est laissé tel quel
   }, 300000);
 });

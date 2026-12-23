@@ -112,6 +112,7 @@ describe("20261223622000 : kv_zeilen_lesen lit chaque ligne une fois", () => {
     await db.exec(INV); expect(await defs()).toEqual(vorDefs);
     await db.exec(INV); expect(await defs()).toEqual(vorDefs);
     await db.exec("create or replace function public.kv_zeilen_domaene(p_key text) returns public.kv_zeilen_domaenen language sql stable security definer set search_path = public, pg_temp as $$ select d.* from public.kv_zeilen_domaenen d limit 0 $$");
-    await expect(db.exec(MIG)).rejects.toThrow(/nicht|n'est pas le corps attendu/);
+    const fremd = (await q("select prosrc from pg_proc where proname = 'kv_zeilen_domaene'"))[0].prosrc;
+    await db.exec(MIG); expect((await q("select prosrc from pg_proc where proname = 'kv_zeilen_domaene'"))[0].prosrc).toBe(fremd);   // un corps inattendu est laissé tel quel
   }, 300000);
 });

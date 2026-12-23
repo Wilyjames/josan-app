@@ -10,7 +10,7 @@
 -- CE QUI NE CHANGE PAS : la réponse {neu, bestaetigt, geschlossen}, chaque ligne écrite, les erreurs, la garde, les faits protégés, droits.
 --   Le signal « geaendert » part une fois par passage, comme hier avec zwilling:echo_still_1216 allumée (la production) ; clé éteinte : deux
 --   signaux vides au lieu de 2 × N.
--- GARDE : posée seulement sur le corps attendu (md5 5b1a697cf2589d9c47f577598d2ee7f7) ; sinon arrêt.
+-- GARDE : posée seulement sur le corps attendu (md5 5b1a697cf2589d9c47f577598d2ee7f7) ; sinon il est laissé tel quel, avec un avertissement.
 -- ROLLBACK : supabase/rollback/20261223623000_zwilling_fakten_melden_auf_einmal_1223_inverse.sql
 -- BANC : src/__tests__/srv2-schnell-1223/fakten-melden-auf-einmal-pglite.test.js
 -- =============================================================================
@@ -18,11 +18,10 @@ do $srv2$
 declare v text := (select p.prosrc from pg_catalog.pg_proc p where p.oid = to_regprocedure('public.zwilling_fakten_melden(text,text[],jsonb)'));
 begin
   if v is null or (md5(replace(v, E'\r', '')) <> '5b1a697cf2589d9c47f577598d2ee7f7' and position('SRV2 20261223623000' in v) = 0) then
-    raise exception 'SRV2 20261223623000 : zwilling_fakten_melden n''est pas le corps attendu (md5 %), rien n''est posé', md5(v);
+    raise warning 'SRV2 20261223623000 : zwilling_fakten_melden n''est pas le corps attendu (md5 %), laissée telle quelle', md5(v);
+    return;
   end if;
-end
-$srv2$;
-
+  execute $def$
 CREATE OR REPLACE FUNCTION public.zwilling_fakten_melden(p_quelle text, p_herkunft text[], p_fakten jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -147,4 +146,7 @@ begin
   end if;
   return jsonb_build_object('neu', n_neu, 'bestaetigt', n_alt, 'geschlossen', n_zu);
 end;
-$function$;
+$function$
+$def$;
+end
+$srv2$;
