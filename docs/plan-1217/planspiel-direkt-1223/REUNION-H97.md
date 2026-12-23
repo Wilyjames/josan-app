@@ -105,3 +105,6 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - Pas joué : la suite entière, l'écran sur cette branche (vu sur la branche d'A1).
 - C4 : la même correction est dans `c4/app-a1-wochenplan-1223` ; en cas de conflit, prendre le côté d'A1.
 - **MA-3, lot 2 : `c4/ma-sachen-1223` @ e64743534d0 (PRÊT À RÉUNIR dans c4/ma-tete-1223)**. Trois mots techniques retirés. 18 gardes rouges sur la tête 6e64e5631b2 elle-même, à régler par MA-1.
+
+## 14:00, C2-JAHRESWECHSEL
+- **Lot 1 : `c2/jahreswechsel-1223` @ 424db36173b (PRÊT)**, base de1a6de72ff. Ordre KW 53 / KW 1, « 02.01. » sans année lu en 2027, Josan. Aucune clé, aucune migration. 339 fichiers voisins verts en UTC et à Berlin, sauf `k713-1215`, déjà rouge sur la base. App.jsx touché : recalculer l'empreinte de `_patchStand.js` après fusion. `prets/C2-JAHRESWECHSEL.md`.
