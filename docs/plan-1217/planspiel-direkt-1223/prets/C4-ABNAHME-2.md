@@ -126,6 +126,8 @@ Jouées avant ces deux changements, sur f292860f022 + ce reste + M3 (V2 · 04:33
 
 h95b (d34c380c434) et h95c (95445a3baf6), programmes tels que servis, données inventées : 44/48 chacune. Les 4 autres contrôles ne la concernent pas : ils donnent de nouvelles données à une page ouverte, ce que h95 ne sait pas faire.
 
+**`vorab.mjs`** : dans h96, rien à recalculer, le Bauer `vorab` rend un état vide et la page le calcule elle-même à chaque lecture. Dans `muster/`, l'état préparé est plus vieux que le Rechner (`bauen.py` le dit : « ACHTUNG ») ; mes épreuves l'ont recalculé. Pour h95, il est dans les données réelles, que je ne lis pas : COORD2 doit le recalculer avant de les poser, et `bauen.py` ne doit plus dire « ACHTUNG ».
+
 ## 1. ANCIENNE page (avant 02:50), remplacée par la section 0 · Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
 
 Page V2 · 23.12.2026 02:33 · 61f403e2, `muster` anonyme, 1440 et 390 : `abfahrt.mjs` **10/10**, `abfahrt-uebernahme.mjs` **8/8** (avant : 2/10 et 2/8). Lit, véhicule, trajet : « Abfahrt gesperrt » avec la raison, personne ne bouge, aucune heure ne revient ; tout est réuni : le départ s'ouvre.
