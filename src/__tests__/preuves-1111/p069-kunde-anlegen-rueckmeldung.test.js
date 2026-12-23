@@ -31,8 +31,10 @@ import K from ${JSON.stringify(path.join(WURZEL, "src/modules/verwaltung/compone
 window.__start = (stamm) => createRoot(document.getElementById("w")).render(createElement(K, { stammdaten: stamm, setStammdaten: () => {}, darfSchreiben: true, toast: () => {} }));`);
     const { rolldown } = await import("rolldown");
     writeFileSync(path.join(dir, "b.js"), await einSkript((zusatz) => rolldown({ input: eintrag, cwd: WURZEL, platform: "browser", logLevel: "silent",
-      define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production") },
-      moduleTypes: { ".js": "jsx" }, plugins: [...zusatz] })));   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
+      transform: { define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production") } },
+      moduleTypes: { ".js": "jsx" }, plugins: [{ name: "vite-reste-leer",   // 23.12 : ce que seul Vite sait charger (feuilles .css, « ?worker » de pdf.js) rend un module vide, comme dans _chromium.js
+        resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null),
+        load: (id) => (/\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null) }, ...zusatz] })));   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
     const { chromium } = await import("playwright");
     browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });

@@ -80,12 +80,6 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     [" import ZeitbefundZumLn from \"./ZeitbefundZumLn.jsx\";   // V2 §4.2 [T10] concept:v2_parcours_1222 (AUS : null)", ""],
     ["<ZeitbefundZumLn weeks={data && data.weeks} ist={props.ist} lnState={props.lnState} wi={wi} setWi={props.setWi} setSeg={setSeg} zumLn={(k) => { setSeg(\"offen\"); if (k) zuSchirm(\"ln\", \"tag:\" + k, { extra: { seg: \"offen\" }, aktuelleView: \"ln\" }); }} />", ""],
   ].map((p) => Object.freeze(p))),
-  // Z0 (23.12, clé zwilling:nach_planspiel_1223, éteinte) : « Mein digitaler Zwilling » ouvert depuis Plan, Stunden ou Team
-  "src/modules/ma-design/MaKopfTor.jsx": Object.freeze([
-    ["import { zwillingNeuAn } from \"../zwillingNeu/kern/schalter.js\"; import { MeinStandZeile", "import { MeinStandZeile"],
-    ["  // Z0 23.12 (zwilling:nach_planspiel_1223 ; AUS : comme hier) : la liste de cette feuille est CELLE que Heute calcule. Ouverte depuis Plan, Stunden ou Team, elle\n  // attendait pour toujours : Heute n'était pas monté. Il s'ouvre donc derrière la feuille, par la porte que la coque donne déjà (sans entrée de plus à ce geste).\n  const standAuf = () => {\n    const q = zwillingNeuAn() && tab !== \"heute\" && lageQuelle ? lageQuelle() : null;\n    if (!q || !q.onDimension) { setStandBlatt(true); return; }\n    q.onDimension(\"heute\"); setTimeout(() => setStandBlatt(true), 60);   // l'adresse d'abord, la feuille ensuite : le Retour ferme la feuille\n  };\n", ""],
-    ["zu(); standAuf(); }}", "zu(); setStandBlatt(true); }}"],
-  ].map((p) => Object.freeze(p))),
   "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": Object.freeze([
     // A3 (23.12) : la source tombée se dit, la phrase d'avant sinon
     Object.freeze([' import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";', ""]),
