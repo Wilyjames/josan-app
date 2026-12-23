@@ -27,6 +27,7 @@ async function rpc(name, args) {
 export const AUFTRAG_PORTEN = Object.freeze({
   anlegen: (a) => (sicherNichtBuero() ? Promise.resolve({ fehler: true, code: "FREIGABE" }) : rpc("zwilling_auftrag_anlegen", a)),
   lesen: (a = {}) => (sicherNichtBuero() ? Promise.resolve({ fehler: true, code: "FREIGABE" }) : rpc("zwilling_auftraege_lesen", a)),
+  bekannt: (a) => (sicherNichtBuero() ? Promise.resolve([]) : rpc("zwilling_auftraege_schluessel_lesen", a)),   // 23.12. : quels ordres existent déjà, en une fois (lauf.js)
   ja: (a) => rpc("zwilling_auftrag_ja", a),
   nein: (a) => rpc("zwilling_auftrag_nein", a),
   erledigt: (a) => rpc("zwilling_auftrag_erledigt", a),
