@@ -106,7 +106,7 @@ export const dokumentSatz = (d) => `${WORT[d.sorte]}${d.sorte === 'nachweis' && 
 /** Après un Leistungsnachweis accepté : où en est la Rechnung de cette Schicht (LNGELD, Teil `lnGeld` de K2). Réglée, inutile ou non lue : rien à dire. */
 export function rechnungSatz(h, geld) {
   const m = /^schicht:(\d{4}-\d\d-\d\d):(\d+-\d+)$/.exec(h.id || ''), s = m && geld && geld.montag === m[1] ? L(geld.schichten).find((x) => x.id === 'schicht:' + m[2]) : null
-  return !s || s.rechnung == null || s.zahlung === 'bezahlt' ? [] : [/^Rechnung /.test(s.rechnungText) ? s.rechnungText : `Rechnung: ${s.rechnungText}`]
+  return !s || s.rechnung == null || s.zahlung === 'bezahlt' ? [] : [`${h.name.replace(/^Die Stunden für /, '')}: ${s.rechnungText}`]
 }
 
 /**

@@ -78,7 +78,7 @@ describe('Dokumente: Ehrlichkeit', () => {
   it('ein angenommener Leistungsnachweis belegt seine Stunden und nennt den Stand der Rechnung', () => {
     const ln = (stufe, zustand) => ({ id: 'ln:2026-12-28:2-1', art: 'beleg', name: 'Probeheim', stufe, zustand, links: ['schicht:2026-12-28:2-1'], bedingungen: [] }), a = aus({ l: [ln('pruefung', 'offen')] }), c = aus({ l: [ln('fertig', 'ok')] })
     const geld = { montag: '2026-12-28', schichten: [{ id: 'schicht:2-1', rechnung: 'offen', rechnungText: 'keine Rechnung' }] }, [n] = folge(a, c, { offen: (h) => rechnungSatz(h, geld) })
-    expect([n.satz, n.frei[0].satz, n.wartet[0].satz]).toEqual(['Der Leistungsnachweis für Probeheim am 29.12.2026 ist angenommen.', 'Die Stunden für Probeheim am 29.12.2026: belegt.', 'Rechnung: keine Rechnung'])
+    expect([n.satz, n.frei[0].satz, n.wartet[0].satz]).toEqual(['Der Leistungsnachweis für Probeheim am 29.12.2026 ist angenommen.', 'Die Stunden für Probeheim am 29.12.2026: belegt.', 'Probeheim am 29.12.2026: keine Rechnung'])
     expect(rechnungSatz(a.liste[0].haelt[0], null)).toEqual([]); expect(rechnungSatz(a.liste[0].haelt[0], { ...geld, schichten: [{ id: 'schicht:2-1', rechnung: null, rechnungText: 'nicht gelesen' }] })).toEqual([]); expect(rechnungSatz(a.liste[0].haelt[0], { ...geld, montag: '2027-01-04' })).toEqual([])
   })
   it('am nächsten Tag beginnt die Liste der Ankünfte neu ; ein späterer Stand ersetzt den früheren', () => {
