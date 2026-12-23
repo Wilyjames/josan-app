@@ -213,3 +213,6 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 16:50, C2-PROFILE13
 - **`c2/h96l-1223` @ 2e42b325217 (PRÊT, clé éteinte)**, base h97a 029389d24a4 : tout lire pour les 13 profils, et la ville s'ouvre toujours. Migrations 20261223149100, puis 20261223659100 (après 621000) ; clé `planspiel:alles_lesen_1223` en dernier. Page du bus 75f6d7d0434 ou plus récente. `prets/C2-PROFILE13.md`.
+
+## 17:08, C2-BAUSTELLE-GANZ
+- **`c2/baustelle-ganz-1223` @ 4958fb74b81 (PRÊT À RELIRE)**, base c0a636e28fb, contient les lots d'avant. L'argent d'une Rechnung, le même partout (payée, en partie, deux Baustellen, Gutschrift, Storno après paiement) ; une preuve renouvelée et contrôlée ferme son cas partout ; l'Unterlagenkasten vient sous les yeux ; une Schicht compte une fois ; dossier non lu = « nicht gemessen ». **Une migration à poser : 20261223146000_zwilling_stiller_zeuge_1223** (inverse jointe, `zwilling_fakten_melden` non touchée) ; l'app marche sans elle, un cas réglé reste alors en tête tant que l'autre compte n'est pas revenu. Aucune clé. UTC vert hors rouges de la base ; Berlin tourne. Conflit de plus avec la tête du compte 4 : `lib/vorschauAblauf.js` ③ (garder leur boucle, y passer `gedeckt`). `prets/C2-BAUSTELLE-GANZ.md`.
