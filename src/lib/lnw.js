@@ -842,7 +842,9 @@ export function lnwEntwurf({
     entwurf: {
       vorlage: g.gabarit.id,
       vorlageVersion: g.gabarit.version,
-      akte: akte || null,
+      // A6 (23.12.2026) : l'écran passe la fiche de l'Akte, la fabrique son numéro. Rangée telle quelle, elle devenait
+      // « [object Object] », la même Akte pour tous : le LN d'une Baustelle remplaçait celui d'une autre.
+      akte: txt(akte && typeof akte === "object" ? akte.nummer : akte) || null,
       baustelle: baustelleKey || null,
       sids: [...new Set(zeilen.map((z) => z.sid).filter(Boolean))],
       zeitraum: { von: periode.von, bis: periode.bis, art: periode.art, label: periode.label },
