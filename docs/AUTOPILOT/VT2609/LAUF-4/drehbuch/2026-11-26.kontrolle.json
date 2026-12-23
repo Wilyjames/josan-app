@@ -119,7 +119,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    }
   },
   {
@@ -2122,7 +2122,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2293,7 +2293,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2381,7 +2381,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2490,7 +2490,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2639,7 +2639,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:99 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -2718,7 +2718,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:99 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -2820,7 +2820,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:99 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -3814,9 +3814,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:982)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:983)",
    "tor": "rueckRepository.abwesenheitAbgleichen",
-   "torOrt": "src/modules/bestaetigung/repository.js:982",
+   "torOrt": "src/modules/bestaetigung/repository.js:983",
    "eingabe": {
     "week": {
      "tag": "23.11-29.11.26",
@@ -3872,7 +3872,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1096",
+     "zeile": "src/modules/bestaetigung/repository.js:1097",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3880,7 +3880,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:999",
+     "zeile": "src/modules/bestaetigung/repository.js:1000",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3890,7 +3890,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1020",
+     "zeile": "src/modules/bestaetigung/repository.js:1021",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "seul le vert bascule et un fall offen (tag|nom|schichtKey) n'est pas recréé : rejouée, la porte n'écrit rien",
@@ -3900,7 +3900,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1058",
+     "zeile": "src/modules/bestaetigung/repository.js:1059",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "abwesenheit_abgeglichen",
@@ -3910,7 +3910,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1076",
+     "zeile": "src/modules/bestaetigung/repository.js:1077",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -3964,9 +3964,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:982)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:983)",
    "tor": "rueckRepository.abwesenheitAbgleichen",
-   "torOrt": "src/modules/bestaetigung/repository.js:982",
+   "torOrt": "src/modules/bestaetigung/repository.js:983",
    "eingabe": {
     "week": {
      "tag": "23.11-29.11.26",
@@ -3995,7 +3995,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1096",
+     "zeile": "src/modules/bestaetigung/repository.js:1097",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -4036,9 +4036,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:982)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:983)",
    "tor": "rueckRepository.abwesenheitAbgleichen",
-   "torOrt": "src/modules/bestaetigung/repository.js:982",
+   "torOrt": "src/modules/bestaetigung/repository.js:983",
    "eingabe": {
     "week": {
      "tag": "23.11-29.11.26",
@@ -4079,7 +4079,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1054",
+     "zeile": "src/modules/bestaetigung/repository.js:1055",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -19371,7 +19371,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -19459,7 +19459,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -19571,7 +19571,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -28264,7 +28264,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:99 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -28357,7 +28357,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:99 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -28439,7 +28439,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:99 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -40505,7 +40505,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:99 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:104 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -51771,7 +51771,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -51923,7 +51923,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -52009,7 +52009,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -52111,7 +52111,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -52192,7 +52192,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -52346,7 +52346,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -52435,7 +52435,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -52538,7 +52538,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -60741,7 +60741,16 @@
    "tor": "notificationsRepository.zurueckziehen",
    "torOrt": "src/modules/notifications/repository.js:2028",
    "eingabe": {
-    "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3"
+    "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:notifv2"
+     },
+     "quelle": "src/modules/notifications/repository.js:858"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -60811,14 +60820,14 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Kollision: {key}",
+    "motif": "Kollision: state:notifv2",
     "quelle": "src/supabase.js:386",
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
+      "wert": "Kollision: state:notifv2",
       "quelle": "src/supabase.js:386",
-      "lacune": "la porte écrit par une rpc du serveur (glocke_zurueckziehen) : la requête interdite est cet appel, et ses arguments se lisent à la main"
+      "clefQuelle": "src/modules/notifications/repository.js:858"
      },
      {
       "was": "état final",
@@ -60838,13 +60847,13 @@
      "zeile": "src/modules/notifications/repository.js:858",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
-     "motif": "Kollision: {key}",
+     "motif": "Kollision: state:notifv2",
      "quelle": "src/supabase.js:386",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
-      "motif": "Kollision: {key}",
-      "lacune": "la porte écrit par une rpc du serveur (glocke_zurueckziehen) : la requête interdite est cet appel, et ses arguments se lisent à la main"
+      "motif": "Kollision: state:notifv2",
+      "clefQuelle": "src/modules/notifications/repository.js:858"
      },
      "endzustand": "la cloche du premier onglet est retirée ; le retrait du second passe par kvSendeKette et non par sSeriell (repository.js:761-768), donc pas de rejeu après la Kollision : l'erreur remonte et sa cloche reste dans state:notifv2"
     }
@@ -76337,7 +76346,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"

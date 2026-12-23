@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-23T13:32:02.138Z",
+ "erzeugtAm": "2026-12-23T14:26:27.301Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -40,7 +40,7 @@
   "portesEcriture": 622,
   "chaines": 17,
   "portesCiteesInconnues": 54,
-  "lectures": 14211,
+  "lectures": 14210,
   "ancresIntrouvables": 212
  },
  "parJour": {
