@@ -162,3 +162,32 @@ Relevé dans `zwillingRegler`, `zwillingMa`, `zwillingZustand`, `tagesbericht`. 
 | Dieselbe Kennung wie in Lage und Wochenplan. | Derselbe Fall wie in Lage und Wochenplan. | v2/ansicht/mz/V2MeinZwilling.jsx:79, V2WochenplanBand.jsx:51 |
 | Vom Ausführer der Vernetzung erledigt | Vom Zwilling erledigt | v2/ansicht/ausfuehrung/stand.js:33 |
 Titres d'Abläufe : passer par `klarName()` (`planspiel1215/host/plan1222/heute/worte.js`), qui tient les 705 titres. Les ids ne changent pas.
+
+---
+
+## LAGE KLAR, le message du Chef de 16:15 (23.12, soir)
+
+PRÊT · la Lage sans « nicht gemessen » · c2/lage-klar-1223 @ 81dc765cf204cc2df33fa524fdc4bfcecaf13360 · base reprise/c2-h98-1223 @ dd54a2380d2 · sans clé (un défaut) · images avant et après : `captures/lage-klar/` (1440 et 390)
+
+| Mots sur la Lage (banc) | 1440 avant | 1440 après | 390 avant | 390 après |
+|---|---|---|---|---|
+| nicht gemessen | 15 | 1 | 11 | 1 |
+| noch keine Zahlen | 1 | 0 | 1 | 0 |
+| Nichts zu öffnen | 1 | 0 | 1 | 0 |
+| nicht gelesen | 8 | 0 | 8 | 0 |
+| Rückgabe nicht gelesen | 1 | 0 | 1 | 0 |
+
+Le « nicht gemessen » qui reste est dans le menu (« Nach Nutzung ordnen », App.jsx), pas dans la Lage. « Avant » compté sur 029389d24a4, « après » sur la page réunie avec h98.
+
+**415 et 1.155,6, la cause** : la Lage compte les Schichten finies depuis lundi, le Planspiel la semaine entière. L'écran le dit maintenant : « Bis jetzt zählen nur beendete Schichten: … Ganze Woche: … ».
+
+### Reste ouvert
+- « 5. Nachgewiesen » : après une première visite, la Lage montre une estimation (« ≈ … (geschätzt) ») au lieu de « 0 Std. ». Déjà ainsi avant ce lot.
+- Une seule fonction pour les heures de la semaine entière, lue par la Lage et par le Planspiel : pas faite. L'égalité des deux nombres n'est pas vérifiée.
+- Tableau Lage / Planspiel / module (Baustellen, Schichten, Engpass, LN fehlt, Tankanfragen, Absagen, Personen ohne Antwort) : pas fait. La réserve « mindestens » n'est pas accordée avec C2-ANTWORTEN.
+- Le compte des mots en production se mesure après la pose.
+- Fuhrpark « Im Einsatz » : 4 véhicules dont l'Übernahme n'est pas signée sont rangés sous « Versicherung, TÜV oder Werkstatt » (stau.js, raum-lage.js). Vu par C2-PLAN-ABNAHME.
+- LN-Management, Tagesberichte : « Am längsten seit 21.12. » au-dessus de personnes avec « 22 Tage offen ».
+- Kraftstoff « Angefragt » : le premier geste est encore « Anfrage ablehnen » seul. « Geld freigegeben » : « Außerdem geführt, ohne offene Aufgabe: 1 Fahrzeug » ne se comprend pas.
+- Material (`domaenen/material.js`) : « Bestand reicht nicht » propose « Ausgabe buchen » ; « Nachbestellen » propose « Bestand anpassen » ; « Auf der Baustelle » et « Rückgabe prüfen » ne disent pas la conséquence.
+- « Chaque nombre dit quoi, d'où, de quand », la comparaison 23-stadt et compte4/SUITE-1223.md : pas repris.

@@ -84,7 +84,7 @@ const FADEN = (() => {
   TAFEL.unshift([() => lichtAn() && !S.haus && !S.einst && !S.auto, lichtTafel]); SIGX.push(() => (S.licht == null ? '' : 'L' + S.licht));
   ACT.licht = (n, v, w, s) => { zuF(); act('modus:0'); Object.assign(S, { haus: '', ding: '', karte: -1, nah: 0, auto: 0, einst: '', folgen: 0, licht: rf(s) }); malen({ alles: true, oben: true }); };
   ACT.lichtZu = () => { const d = S.licht; S.licht = null; act('dk:' + d); };
-  const RAUS = new Set(['modus', 'fall', 'fallId', 'stufe', 'fakt', 'live', 'sim', 'sim2', 'profil', 'tourFall', 'tourMot', 'tour', 'motor', 'bezug', 'folgen', 'auto', 'autopilot', 'woche', 'faelltAus', 'wasWaere', 'los']);
+  const RAUS = new Set(['modus', 'fall', 'fallId', 'stufe', 'fakt', 'live', 'sim', 'sim2', 'profil', 'tourFall', 'tourStadt', 'tourMot', 'tour', 'motor', 'bezug', 'folgen', 'auto', 'autopilot', 'woche', 'faelltAus', 'wasWaere', 'los']);
   BEW.push(() => { const a = act; act = s => { if (S.licht != null && RAUS.has(s.split(':')[0])) S.licht = null; return a(s); }; });
   /* ---------- An jede Karte ---------- */
   const an = (h, ref) => { const x = html(ref); if (!x) return h; const i = h.indexOf('<button class="dkmehr"'); return i < 0 ? h + x : h.slice(0, i) + x + h.slice(i); };
