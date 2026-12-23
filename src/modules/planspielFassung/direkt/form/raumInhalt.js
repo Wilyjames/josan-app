@@ -67,14 +67,35 @@ export function raumInhalt(h, objekte) {
   }
 }
 
+/** Ein Tag, gleich ob TT.MM.JJJJ oder JJJJ-MM-TT ; ohne Tag ganz hinten. */
+const tagVon = (x) => { const d = /(\d{2})\.(\d{2})\.(\d{4})/.exec(s(x)), i = /^(\d{4})-(\d{2})-(\d{2})/.exec(s(x)); return d ? `${d[3]}-${d[2]}-${d[1]}` : i ? i[0] : '9999' }
+const deutsch = (x) => { const t = tagVon(x); return t === '9999' ? '' : t.split('-').reverse().join('.') }
+const punkt = (t) => t.replace(/[\s.]+$/, '') + '.'
+const schritt = (o) => s((L(o.gesten).find((g) => g && s(g.name)) || {}).name)
+/** Das Dringendste zuerst, mit Ursache, Zuständigem, Handgriff und Frist, soweit die App sie kennt (INFO-STANDARD: was, warum, wer, was tun, bis wann). */
+function zuerst(l, h) {
+  const o = [...l].sort((a, b) => (tagVon(a.frist) < tagVon(b.frist) ? -1 : tagVon(a.frist) > tagVon(b.frist) ? 1 : 0))[0]
+  if (!o || !s(o.name) || !s(o.grund)) return ''
+  const grund = s(o.grund), was = grund.startsWith(s(o.name)) ? grund : `${s(o.name)}: ${grund}`, gleich = l.filter((y) => s(y.grund) === grund), bis = deutsch(o.frist), tut = schritt(o)
+  return [`${l.length > 1 ? 'Zuerst ' : ''}${gleich.length > 1 ? `${was.replace(/[\s.]+$/, '')} (betrifft ${zaehlt(gleich, h)}).` : punkt(was)}`, s(o.verantwortlich) && `Dran: ${s(o.verantwortlich)}.`, tut && `Nächster Schritt: ${tut}.`, bis && `Frist: ${bis}.`].filter(Boolean).join(' ')
+}
+/** Was noch zu tun ist, nach dem nächsten Handgriff: « Führerschein eintragen (1 Führerschein) ». Die drei häufigsten, der Rest gezählt. */
+function zuTun(l, h) {
+  const je = new Map(); for (const o of l) { const t = schritt(o); je.set(t, [...(je.get(t) || []), o]) }
+  const mit = [...je].filter(([t]) => t).sort((a, b) => b[1].length - a[1].length), zeigen = mit.slice(0, 3), rest = [...mit.slice(3).flatMap(([, x]) => x), ...(je.get('') || [])]
+  return [zeigen.length && `Noch zu tun: ${reihe(zeigen.map(([t, x]) => `${t} (${zaehlt(x, h)})`))}.`, rest.length && `${zeigen.length ? 'Außerdem noch nicht erledigt' : 'Noch nicht erledigt'}: ${zaehlt(rest, h)}.`].filter(Boolean).join(' ')
+}
+
 /**
- * Die Antwort des Hauses in Dingen statt in « Stellen » und « Sachen ». Ersetzt wird nur die allgemeine oder fehlende Antwort ; eine, die ihre Dinge schon nennt, bleibt.
+ * Die Antwort des Hauses in Dingen statt in « Stellen » und « Sachen ». Ersetzt wird nur die allgemeine oder fehlende Antwort ; eine, die ihre Dinge schon nennt, bleibt
+ * und bekommt nur das Dringendste dazu, wenn etwas blockiert ist.
  * Der Zwilling ist ausgenommen : die Seite legt seinen Räumen noch Abläufe und Signale dazu und zählt sie selbst.
  * @param {string} antwort  die Antwort der App ; @param {object[]} zahl  was die Räume zählen, jedes einmal
  */
 export function antwortMitDingen(antwort, zahl, h) {
-  if (h === 'zwilling' ? true : antwort && !/^An \d+ Stellen? geht es nicht weiter|^\d+ Sachen? (ist|sind) noch offen/.test(antwort)) return antwort
+  if (h === 'zwilling') return antwort
   const da = new Set(), einmal = zahl.filter((o) => !da.has(o.id) && da.add(o.id))
   const x = einmal.filter((o) => o.zustand === 'blockiert'), w = einmal.filter((o) => o.zustand === 'offen')
-  return [x.length && `Geht nicht weiter: ${zaehlt(x, h)}.`, w.length && `Noch offen: ${zaehlt(w, h)}.`].filter(Boolean).join(' ') || antwort
+  if (antwort && !/^An \d+ Stellen? geht es nicht weiter|^\d+ Sachen? (ist|sind) noch offen/.test(antwort)) { const z = zuerst(x, h); return z ? `${punkt(antwort)} ${z}` : antwort }
+  return [x.length && `Geht nicht weiter: ${zaehlt(x, h)}.`, zuerst(x, h), zuTun(w, h)].filter(Boolean).join(' ') || antwort
 }

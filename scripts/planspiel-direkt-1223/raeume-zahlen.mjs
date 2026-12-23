@@ -15,6 +15,6 @@ for (const [h, H] of Object.entries(D.h)) {
   for (const r of H.r) { sagt(`  ${String(r.d.length).padStart(3)} ${r.n} · ${r.t || r.l}`); const g = new Map()
     for (const i of r.d) { const o = DI[i][0].o, s = `${/^bestand:|-ruhig$/.test(o.id) ? o.id + ' = ' + o.name : String(o.id).split(':')[0]} [${D.o[i].z}]`; g.set(s, (g.get(s) || 0) + 1) }
     for (const [s, n] of g) sagt(`        ${n} × ${s}`)
-    if (process.env.ALLES) for (const i of r.d) sagt(`          - ${DI[i][0].o.id} | ${D.o[i].n} | ${D.o[i].u} | ${D.o[i].z} | ${D.o[i].g} | ${(DI[i][0].o.links || []).map((x) => x.id || x).join(' ')}`) }
+    if (process.env.ALLES) for (const i of r.d) sagt(`          - ${DI[i][0].o.id} | ${D.o[i].n} | ${D.o[i].u} | ${D.o[i].z} | ${D.o[i].g} | ${D.o[i].f} | ${D.o[i].v} | ${D.o[i].h[0] || ""} | ${(DI[i][0].o.links || []).map((x) => x.id || x).join(' ')}`) }
 }
 await bank.zu(); process.exit(0)
