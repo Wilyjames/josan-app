@@ -43,7 +43,7 @@ export function aktuellerStatus(z) {
 const FEHLER = {
   "erst vor Ort melden": "Bitte zuerst „vor Ort“ melden.",
   "nur für die eigene Schicht": "Nur für deine eigene Schicht.",
-  "nur für Mitarbeiter": "Nur für Mitarbeiter.",
+  "nur für Mitarbeiter": "Dein Konto ist noch nicht mit deiner Personalakte verbunden. Bitte sag der Verwaltung Bescheid.",
   "Schicht nicht im Plan": "Diese Schicht steht nicht im Plan.",
   "Schicht findet nicht statt": "Diese Schicht findet nicht statt.",
 };

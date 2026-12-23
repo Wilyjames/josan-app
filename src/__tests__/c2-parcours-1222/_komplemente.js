@@ -380,9 +380,30 @@ const MA3_SUITE = Object.freeze({
     Object.freeze(["> : <span className=\"mx-mst p\" data-wert=\"ohne-datei\"", "> : <span className=\"mx-mst p\" data-wert=\"ohne-datei\" style={{ whiteSpace: \"normal\", display: \"inline-block\" }}"]),
   ]),
 });
+/** Z5 · le nouveau Mitarbeiter (23.12.) : paires exactes [aujourd'hui, avant] ; au plus une fois. */
+export const Z5_NEUER_MA = Object.freeze({
+  "src/legacy/App.jsx": Object.freeze([
+    Object.freeze(["mappe:maMappe,onDokument:setMaDokId,ist,", "mappe:maMappe,onDokument:setMaDokId,"]),
+    Object.freeze(["<button data-anker=\"mitarbeiter-erstlogin\" className=\"fl-cta\" onClick={()=>{const roh=String(nfTel||\"\").trim(),nt=normTel(nfTel);if(roh&&(nt.length<6||nt.length>15))return toast(tt(\"Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567\"),\"warn\");/* Z5 23.12 : un numéro illisible se dit et reste dans le champ ; il partait vide, sous « Profil eingerichtet ✓ » */save();}}>", "<button data-anker=\"mitarbeiter-erstlogin\" className=\"fl-cta\" onClick={save}>"]),
+    Object.freeze(["  return(<div className=\"modal-bg fl-bg\"><style>{\".wtoast{display:none}\"}</style><div className=\"fl-card\">", "  return(<div className=\"modal-bg fl-bg\"><div className=\"fl-card\">"]),
+  ]),
+  "src/AuthGate.jsx": Object.freeze([
+    Object.freeze(["ode: anmeldeFehler.code, message: anmeldeFehler.message })); else setPw(\"\");   // Z5 23.12 : le mot de passe ne reste pas derrière la porte — après 25 min sans geste (ou « Abmelden »), un seul appui rouvrait la session", "ode: anmeldeFehler.code, message: anmeldeFehler.message }));"]),
+    Object.freeze(["deFehler) { sitzungOertlichSchliessen(); setSession(null); } if (inaktiv) setInfo(tt(\"Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.\"));   // Z5 23.12 : 25 min sans geste — la porte dit pourquoi, app restée ouverte ou rechargée", "deFehler) { sitzungOertlichSchliessen(); setSession(null); }"]),
+    Object.freeze(["    const { data: neu, error } = await (async () => {", "    const { error } = await (async () => {"]),
+    Object.freeze(["    setRecovery(false); if (neu && neu.user && neu.user.email) setEmail(neu.user.email); setNp(\"\"); setNp2(\"\"); ankunftVergessen();   // Z5 23.12 : son adresse attend déjà à la porte · 04.11 : l'onglet oublie l'arr", "    setRecovery(false); setNp(\"\"); setNp2(\"\"); ankunftVergessen();   // 04.11 : l'onglet oublie l'arr"]),
+    Object.freeze(["ht: 900, fontSize: \"var(--fs-2xl)\", marginBottom: 10 }}>{tt(ankunftGemerkt().art === \"invite\" ? \"Willkommen bei Josan\" : \"Neues Passwort\")}<div data-anker=\"passwort.regel\" style={{ fontWeight: 400, fontSize: \"var(--fs-md)\", marginTop: 6 }}>{tt(ankunftGemerkt().art === \"invite\" ? \"Wähle dein Passwort: mindestens 10 Zeichen.\" : \"Mindestens 10 Zeichen.\")}</div></div>", "ht: 900, fontSize: \"var(--fs-2xl)\", marginBottom: 10 }}>{tt(\"Neues Passwort\")}</div>"]),
+  ]),
+});
+
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
   const ma3 = (MA3_SUITE[pfad] || []).reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);
+  for (const [neu, alt] of Z5_NEUER_MA[pfad] || []) {
+    const n = quelle.split(neu).length - 1;
+    if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément Z5 trouvé ${n} fois : ${neu.slice(0, 80)}`);
+    quelle = quelle.replace(neu, () => alt);
+  }
   let s = vorAutomatik(pfad, ma3);
   if (pfad === "src/styles.js") {   // CSS-SOCLE (23.12) : lignes entières de CSS_STYLES, une fois chacune ou absentes (fichier d'avant)
     const z = s.split("\n");

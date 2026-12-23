@@ -937,7 +937,7 @@ export default function AuthGate() {
     //  du magasin — puis on pose la session à terre nous-mêmes : l'écran
     //  de connexion revient, muet, comme il sied à un départ voulu.
     // ----------------------------------------------------------
-    if (abmeldeFehler) { sitzungOertlichSchliessen(); setSession(null); }
+    if (abmeldeFehler) { sitzungOertlichSchliessen(); setSession(null); } if (inaktiv) setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."));   // Z5 23.12 : 25 min sans geste — la porte dit pourquoi, app restée ouverte ou rechargée
   }; useEffect(() => { startSchluss.current = signOut; });   // 15.11 : la sortie, lue par lib/sitzungStartTor.js
   const forgot = async () => {
     // 02.09.2026, agents — « "Passwort vergessen?" n'est gardé par rien, et
@@ -974,11 +974,11 @@ export default function AuthGate() {
     // 6, un client forge contourne cette ligne. Les deux doivent bouger.
     if (np.length < 10) { setErr(tt("Passwort: mindestens 10 Zeichen.")); return; } const pruef = neuesPasswortPruefen(np, np2); if (pruef) { setErr(pruef); return; }   // M1.ba-08 (31 #14) : puis deux saisies identiques
     setErr(""); setBusy(true);
-    const { error } = await (async () => { const th = !session && ankunftTokenHash(); if (th) { const v = await supabase.auth.verifyOtp({ token_hash: th, type: ankunftGemerkt().art === "recovery" ? "recovery" : "invite" }); if (v.error) return v; } return supabase.auth.updateUser({ password: np }); })();   // HOTFIX 18.12 : le jeton du lien n'est échangé qu'ici, au clic (lib/ankunft.js)
+    const { data: neu, error } = await (async () => { const th = !session && ankunftTokenHash(); if (th) { const v = await supabase.auth.verifyOtp({ token_hash: th, type: ankunftGemerkt().art === "recovery" ? "recovery" : "invite" }); if (v.error) return v; } return supabase.auth.updateUser({ password: np }); })();   // HOTFIX 18.12 : le jeton du lien n'est échangé qu'ici, au clic (lib/ankunft.js)
     if (error) { setBusy(false); setErr(neuesPasswortFehlerText(error)); return; }   // M1.ba-08 (31 #6) : jamais « E-Mail oder Passwort falsch » sur un écran sans E-Mail
     // Sortie propre de la session "recovery" : on nettoie l'URL, on déconnecte,
     // puis l'utilisateur se reconnecte normalement avec son nouveau mot de passe.
-    setRecovery(false); setNp(""); setNp2(""); ankunftVergessen();   // 04.11 : l'onglet oublie l'arrivée
+    setRecovery(false); if (neu && neu.user && neu.user.email) setEmail(neu.user.email); setNp(""); setNp2(""); ankunftVergessen();   // Z5 23.12 : son adresse attend déjà à la porte · 04.11 : l'onglet oublie l'arrivée
     try { window.history.replaceState(null, "", "/");   /* 05.11 : nach dem neuen Passwort die Startseite */ } catch {}
     // 24.09.2026, DÉCISION DE PROPRIETAIRE (« Abmelden » : appareil courant) : CETTE
     // SORTIE-CI RESTE GLOBALE, ET LE DIT. Ce n'est pas le bouton « Abmelden »,
@@ -1063,7 +1063,7 @@ export default function AuthGate() {
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.8) 0%, rgba(8,16,28,.72) 50%, rgba(8,16,28,.9) 100%)" }} />
       <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(16px,3vh,32px) 20px clamp(32px,6vh,56px)", textAlign: "center" }}>
         <form onSubmit={setNewPassword} className="jg-in3" style={formStyle}>
-          <div style={{ color: "#fff", fontWeight: 900, fontSize: "var(--fs-2xl)", marginBottom: 10 }}>{tt("Neues Passwort")}</div>
+          <div style={{ color: "#fff", fontWeight: 900, fontSize: "var(--fs-2xl)", marginBottom: 10 }}>{tt(ankunftGemerkt().art === "invite" ? "Willkommen bei Josan" : "Neues Passwort")}<div data-anker="passwort.regel" style={{ fontWeight: 400, fontSize: "var(--fs-md)", marginTop: 6 }}>{tt(ankunftGemerkt().art === "invite" ? "Wähle dein Passwort: mindestens 10 Zeichen." : "Mindestens 10 Zeichen.")}</div></div>
           <div style={{ position: "relative" }}>
             {/* 04.09.2026, règle (3) : accessibilité seule — le champ est déjà à la
                 bonne mesure, mais son placeholder disparaît dès la première touche. */}

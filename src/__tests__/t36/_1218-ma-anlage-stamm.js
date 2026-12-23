@@ -35,4 +35,6 @@ export const MA_ANLAGE_1218_STAMM_TEXT = [
     alt: "", anzahl: 1 },
   { neu: "+(krankHinweis?\"\\n\"+krankHinweis:\"\")",
     alt: "", anzahl: 1 },
+  { neu: "<StammKopf sd={sd} tt={tt} darf=",   // Z5 23.12 : l en-tête nomme les Kunden sans LNW-Typ que le menu compte
+    alt: "<StammKopf tt={tt} darf=", anzahl: 1 },
 ];
