@@ -1,6 +1,6 @@
 # C4-ABNAHME-2 · phrases claires du Verlauf (ordre du Chef, 18:42) : point 3 PAS BON, points 1 et 2 bons
 
-23.12., 20:20–20:55. App `c4/klare-saetze-h98-1223` @ **055c2d3acff** (= ea6666d214f sur la production d'alors), page bâtie avec `C4-KLARE-SAETZE.patch` (bus 26f309f2d63, code b63f59ac), bank monté, monde inventé, 360 et 1440. 29 lignes écrites dans le journal comme l'app les écrit. Outils : branche c4/smart-josan-abnahme-1223, `scripts/klare-saetze-1223/`.
+23.12., 20:20–20:45. App `c4/klare-saetze-h98-1223` @ **055c2d3acff** (= ea6666d214f sur la production d'alors), page bâtie avec `C4-KLARE-SAETZE.patch` (bus 26f309f2d63, code b63f59ac), bank monté, monde inventé, 360 et 1440. 29 lignes écrites dans le journal comme l'app les écrit. Outils : branche c4/smart-josan-abnahme-1223, `scripts/klare-saetze-1223/`.
 
 ## Bloque le point 3
 1. **Fausse Baustelle.** `teile/verlauf.js`, mémoire `je` : dans le domaine plan, `ref` est la semaine, pas un numéro. Une ligne sans Baustelle prend celle (et parfois la personne) d'une autre ligne de la semaine. Vu dans l'app montée, chez les cinq profils essayés :
