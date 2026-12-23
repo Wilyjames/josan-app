@@ -1,10 +1,10 @@
-PRÊT · règle des véhicules (fiche COORD2-fahrzeug-kette) · c2/fix-fahrzeug-kette-1223 @ e11287587e9, posé sur h96 @ 48fd4451927 · clé `fix:v2_fahrzeug_kette_1223`, éteinte · `seite/kern/kern.js` rebâti, règle toujours active
+PRÊT · règle des véhicules (fiche COORD2-fahrzeug-kette) · c2/fix-fahrzeug-kette-1223 @ c16417a881e, h96 @ 3ed3b0b17dc compris · clé `fix:v2_fahrzeug_kette_1223`, éteinte · `seite/kern/kern.js` rebâti, règle toujours active
 
 ## Véhicules : une semaine tenue jour et nuit
 - `nachruecken` est dans `v2/ressourcen/kette1223.js`, appelé juste avant le bloc plaetze, qui ne cherche plus que pour qui n'est pas servi. Clé éteinte : le code n'est pas appelé.
 - **Changé par rapport au patch** : sur 420 Schichten pour 21 véhicules, où beaucoup restent ouvertes, le patch mettait **47 s** par appel. Maintenant 0,5 s. Sur 3 000 petits mondes tirés au hasard : aucun véhicule donné deux fois ; 40 fois un autre choix ; 8 928 Schichten ouvertes au lieu de 8 927.
 - Page : `KERN_IMMER` dans `direkt/kern/schalter.js`. Tant que la clé de l'app est éteinte, la page et l'app ne disent pas la même chose sur une semaine de nuit.
-- **À faire par qui pose la page** : `public/planspiel-fassung/kern-7d334914.js` de h96 est encore l'ancien.
+- **À faire par qui pose la page** : le `kern-….js` de `public/planspiel-fassung` dans h96 est encore l'ancien.
 
 ### Ce que l'app montre de différent (monde inventé, 40 Schichten avec véhicule, 6 utilisables, nuit et soir les sept jours)
 | | éteinte | allumée |
@@ -24,6 +24,7 @@ Digitaler Zwilling (Geschäftsführung) : écran pas toujours fini de charger au
 ### Vérifié
 - Égalité, clé allumée, véhicules lus : moteurs 6226/6234 (éteinte 6091/6099), les 8 écarts déjà connus et voulus. `stunde` et `eingang` : égaux, éteinte et allumée ; dans ce banc-là je n'ai pas contrôlé que les véhicules sont lus.
 - Tests : v2, planspielFassung, planspiel1215, fuhrpark en UTC : 15 601 verts, 9 rouges, les mêmes 9 sur h96 nu. Berlin (dossiers touchés et leurs lecteurs) : 4 809 verts, 1 rouge qui passe seul (`perf-lauf-worker-1218`, machine chargée). eslint 0 sur les fichiers changés.
+- Mesures d'écran et égalité faites sur h96 @ 48fd4451927 ; après la reprise de 3ed3b0b17dc : ressourcen, szenario, optimum, simkern, planspielFassung 1 694 sur 1 694.
 - Pas joué : la suite entière, la page montée avec le nouveau kern.js, la lecture de prod (chez COORD2).
 
 ---
