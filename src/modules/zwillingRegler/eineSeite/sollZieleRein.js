@@ -34,6 +34,18 @@ export function bedingungSollKarte(lesung) {
   return o;
 }
 
+/** C2-EINSTELLEN (23.12.2026) — le Soll d'un objectif de profil DÉCIDE « erreicht / Abweichung » (clé fix:profilziel_wirkt_1223 ; AUS : il
+ *  n'était qu'affiché dans la matrice du Regler, et chaque objectif tombait en « Abweichung » dès le premier cas en retard). */
+export const PROFILZIEL_WIRKT = "fix:profilziel_wirkt_1223";
+export const profilzielWirktAn = () => { try { return schalterAn(PROFILZIEL_WIRKT) === true; } catch { return false; } };
+/** Les cas en retard admis pour cet objectif ; clé AUS, Soll non lu ou rien de réglé : 0 (hier). */
+export function profilzielErlaubt(karte, profil, ziel) {
+  const s = profilzielWirktAn() && karte instanceof Map ? karte.get(`${profil}:${ziel}`) : null, n = s ? Number(s.wert) : 0;
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+/** Une condition qui ne bloque aucune heure (Kraftstoff, System) : son Soll n'agirait sur rien, on le dit au lieu de l'offrir. */
+export const BEDINGUNG_OHNE_STUNDEN = "Diese Bedingung blockiert keine Stunden. Ein Ziel würde hier nichts ändern.";
+
 /** Ce qu'un objectif de profil vaut contre son Soll : faelle (null = non mesuré) ≤ Soll → « erreicht ». */
 export function profilZielStand(faelle, soll) {
   if (faelle == null || !Number.isFinite(Number(faelle))) return null;

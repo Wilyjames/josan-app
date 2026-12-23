@@ -7,6 +7,7 @@
 //   · trois actions au plus, triées par heures ; les leviers du ch. 11 avec leur ligne du catalogue.
 //  « Alles erledigt » seulement si chaque objectif est mesuré et atteint.
 // ============================================================
+import { useProfilSoll, profilzielWirktAn } from "../eineSeite/sollZiele.js";
 import { einFenster, startZeitraum } from "../../../lib/einFenster1222.js";   // PLAN 1222 (fix:ein_fenster_1222)
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
@@ -186,7 +187,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
 export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = null, heute = "", lesen = null, regelkreisLesen = null } = {}) {
   const an = leitstandAn();   kompass = useStabil(kompass); regelkreisLesen = useStabil(regelkreisLesen);   // fix:v2_lage_schnell2_1220 : AN = l'objet précédent à contenu égal (App.jsx reconstruit `lage` à chaque rendu) ; AUS : tels quels
   const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole });
-  const P = useMemo(() => leitstandPorten(), []);
+  const P = useMemo(() => leitstandPorten(), []); const profilSoll = useProfilSoll(an && profilzielWirktAn());   // fix:profilziel_wirkt_1223 : le Soll de la Leitung décide « erreicht » ; AUS : rien n'est lu
   const r = useMemo(() => {
     if (!an) return null;
     const weeks = daten && Array.isArray(daten.weeks) ? daten.weeks : [];
@@ -199,8 +200,8 @@ export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = 
     const eq = eineQuelleAn() && daten ? wocheQuelle(daten, kompass && kompass.gelesen ? kompass.aufgaben : [], heute, startZeitraum(heute)) : null; const gewicht = daten ? (eq ? (eq.gewichte[drole] || null) : (profilSollAusGesamt(kw.kette, soll, eigene)[drole] || null)) : null;   /* FIX-CHIFFRES 16.12 G4 (hotfix:eine_quelle_1216) : le poids du Leitstand (même fenêtre, même Soll) ; AUS : le calcul d'hier */
     const stand = verteilungStand();
     const gibt = (regel) => !stand || katalogProfileFuerRegel(regel, stand) == null || katalogGibt(drole, regel, stand);
-    return profilZieleVoll(drole, kompass, { heute, jetzt: new Date().toISOString(), fristen: daten ? daten.fristen : null, quellen: daten ? daten.quellen : {}, ...(messungAn() && daten && daten.messung ? { messung: daten.messung } : {}), einsaetze: v.einsaetze, katalogGibt: gibt, gewicht, gesamt: regelkreisLesen, engpass: eq ? (eq.engpass ? eq.engpass.nr : null) : q1KonzeptAn() ? engpassNachSoll(kw.kette, soll).engpass : (kw.kette && kw.kette.engpass ? kw.kette.engpass : null) });   // Q1 #47 : lu sous zwilling:q1_konzept_1213 seulement — le goulot du Soll (décision Z1)
-  }, [an, daten, drole, kompass, heute, regelkreisLesen]);
+    return profilZieleVoll(drole, kompass, { profilSoll, heute, jetzt: new Date().toISOString(), fristen: daten ? daten.fristen : null, quellen: daten ? daten.quellen : {}, ...(messungAn() && daten && daten.messung ? { messung: daten.messung } : {}), einsaetze: v.einsaetze, katalogGibt: gibt, gewicht, gesamt: regelkreisLesen, engpass: eq ? (eq.engpass ? eq.engpass.nr : null) : q1KonzeptAn() ? engpassNachSoll(kw.kette, soll).engpass : (kw.kette && kw.kette.engpass ? kw.kette.engpass : null) });   // Q1 #47 : lu sous zwilling:q1_konzept_1213 seulement — le goulot du Soll (décision Z1)
+  }, [an, daten, drole, kompass, heute, regelkreisLesen, profilSoll]);
   if (!an) return null;
   return <ProfilZieleVollAnsicht drole={drole} r={r} onGehZu={onGehZu} porten={P} onMessungNeu={neu} />;
 }
