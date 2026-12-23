@@ -24,7 +24,10 @@ import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { EntscheidungenNeu } from "../entscheidung/tor.jsx";
 import { hatRecht } from "../../../lib/rechte.js";
 import { auftraegeGruppieren, dokumentWorte, fuerAlle, getanAusServer, getanHeute, gestopptAus, gruppenAusServer, inhaltVon, LESE_GRENZE, mitStopp, OFFEN, PARTENT, unklareVon, zahl } from "./auftraege.js";
+import { qmInfoAn } from "../../audit/qmInfo.js";
 import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
+
+const QmTafel = faul(() => import("../../audit/components/QmTafel.jsx"));   // A2 1223 : seulement chez le Quality Manager, sous sa clé
 
 // le détail d'un Ablauf (Z4) apporte le catalogue : seulement au clic
 const AblaufEinzeln = faul(() => import("../ablaeufe/AblaeufeHost.jsx").then((m) => ({ default: m.AblaufEinzelnHost })));
@@ -148,7 +151,7 @@ export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
   const alt = gelesenAm && porten.jetzt() - Date.parse(gelesenAm) > ALT_MS ? berlinJetzt(Date.parse(gelesenAm)) : null;
   const dossier = useMemo(() => (porten.dossier && porten.dossier.an() ? { hat: (e) => porten.dossier.hat(e, profil), zeigen: (id, zu) => porten.dossier.zeigen(id, profil, zu) } : null), [porten, profil]);
   const zeigen = porten.entscheidung ? porten.entscheidung(profil) : null;   // droit vérifié là-bas ; null : rien
-  return <MeinZwillingNeu {...A} liste={liste} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />;
+  return <MeinZwillingNeu {...A} vorne={profil === "qm" && qmInfoAn() ? <QmTafel /> : null} liste={liste} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />;
 }
 /** Dans la Lage : la Lage montre déjà ce qui attend. La carte ne dit que ce que le Zwilling a fait, combien d'ordres attendent, et ouvre la page. */
 export function MeinZwillingKarteLive({ profil, porten = PORTEN }) {

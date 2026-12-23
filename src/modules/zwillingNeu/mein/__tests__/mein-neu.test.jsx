@@ -53,7 +53,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("« Alle zeigen » nennt die Karten, die es öffnet, dieselbe Zahl wie oben", () => {
     const h = bild({ liste: { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }], eintraege: [...LISTE.vorn, ...LISTE.vorn, ...LISTE.vorn], laedt: [] } }), n = LISTE.vorn.length;
-    expect(h).toContain(`${n} von ${n + 1}`); expect(h).toContain(`Alle zeigen (${n + 1})`);
+    expect(h).toContain(`${n * 3} offen · ${n} von ${n + 1} Zeilen`); expect(h).toContain(`Alle zeigen (${n + 1})`);
   });
   it("LV-Wächter in einem einfachen Satz; eine Sammelkarte sagt, wo man anfängt", () => {
     expect(lvSatz("LV-Wächter · Projekt Muster · Los 9: LV fast verbraucht (geleistet, LN, offene RE) — Nachtrag prüfen")).toEqual({ wo: "Projekt Muster, Los 9", was: "Fast alles ist abgerufen", geste: "Nachtrag prüfen" });

@@ -2,6 +2,7 @@
 // document, « läuft ab » sur la ligne et « liegt nicht vor » dans « Warum »). L'état vient du fait (`stand`), jamais deviné. PUR.
 // Le nom d'une pièce médicale : seulement avec le droit de l'app (./nachweisName.js) ; les autres pièces restent nommées.
 import { darfMedizin, geheim, MARKE, NACHWEIS_REGELN } from "./nachweisName.js";
+import { nochGueltig } from "./nachweisWort.js";
 
 const s = (x) => String(x ?? "").trim();
 export const istNachweis = (regel) => NACHWEIS_REGELN.includes(regel);
@@ -17,7 +18,7 @@ export const allesFehlt = (teile) => teile.every((t) => /^(?:Fehlt: |Nachweis fe
 /** @returns { objekte, was, folge, mehr } — `objekte` : ce que ce profil peut lire ; `was` null : le mot de la règle ; `mehr` : pour un seul fait { kurz, wer, dokument } (`wer` : la personne, à côté du jour) */
 export function nachweisZeile(f, regel, profil, { heute, frist, n }) {
   const roh = s((Array.isArray(f.objekte) ? f.objekte : [])[0]), person = s(f.person), dok = roh && roh !== person ? nameVon(roh, profil) : "", stand = s(f.stand), laufend = regel === "nachweis_laeuft_ab";
-  const l = laufend ? LAUFEND[stand] || (frist && frist < heute ? LAUFEND.ab : LAUFEND.bald) : PFLICHT[stand] || PFLICHT.fehlt, eins = n < 2 && !!(dok || person);
+  const l = laufend ? LAUFEND[stand] || (frist && frist < heute ? LAUFEND.ab : LAUFEND.bald) : stand === "abgelaufen" && nochGueltig(frist, heute) ? LAUFEND.bald : PFLICHT[stand] || PFLICHT.fehlt, eins = n < 2 && !!(dok || person);
   return { objekte: [dok].filter(Boolean), was: laufend && n < 2 ? l[2] : null, folge: laufend && stand === "fehlt" ? "Die Person hat ihn am Schichttag nicht. Gesperrt ist sie nur, wenn die Sperre dafür eingeschaltet ist." : null,
     mehr: !eins ? {} : { kurz: dok && dok !== EIN ? `${l[0]}: ${dok}` : l[1], ...(person ? { wer: person } : {}), ...(laufend || !dok ? {} : { dokument: dok }) } };
 }

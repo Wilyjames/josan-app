@@ -25,6 +25,7 @@ describe("ein Nachweis fehlt oder läuft ab", () => {
   });
   it("läuft ab, abgelaufen, unbekannt, ohne Dokumentnamen: jedes mit seinem Wort", () => {
     const eins = (r, d = "Schein A") => karten("verwaltung", [f(1, "Alba Test", d, r)])[0];
+    const pf = (r) => eins({ id: "pflicht_vor_einsatz:9", regel: "pflicht_vor_einsatz", stand: "abgelaufen", ...r }).kurz; expect(pf()).toBe("Läuft ab: Schein A"); expect(pf({ frist: "2030-01-01" })).toBe("Abgelaufen: Schein A");
     expect(eins({ stand: "abgelaufen" }).kurz).toBe("Läuft ab: Schein A"); expect(eins({ stand: "abgelaufen", frist: "2030-01-01" })).toMatchObject({ kurz: "Abgelaufen: Schein A", was: "Ein Nachweis ist abgelaufen, eine Schicht ist geplant" });
     expect(eins({ stand: "unbekannt" }).kurz).toBe("Gültigkeit unbekannt: Schein A"); expect(eins({}, "Alba Test")).toMatchObject({ kurz: "Nachweis fehlt", wer: "Alba Test" });
   });

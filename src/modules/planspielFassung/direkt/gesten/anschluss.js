@@ -6,13 +6,18 @@
 // ============================================================
 import { adresseLesen, adresseNormal, kwSegment } from '../../../../lib/navigation/adresse.js'
 import { lnKey } from '../../../ln/logic.js'
+import { QM_AN_MARKE, nachfassLegen, vorlageLegen } from '../../../audit/abweichungVorlage.js'
 import { handFenster } from '../../../planspiel1215/host/plan1222/hand/fenster.js'
+
+import { qmInfoAn } from '../../../audit/qmInfo.js'
 
 export const GESTE = 'geste-oeffnen'
 export const ANTWORT = 'geste-antwort'
 
 /** Ouvre l'écran. '' = ouvert ; sinon la raison. */
-export function gesteOeffnen({ pfad, ln, unteransicht = null }, fenster, hand = handFenster) {
+export function gesteOeffnen({ pfad, ln, unteransicht = null, qm = null }, fenster, hand = handFenster) {
+  if (qm && qm.tun === 'nachfassen' && !nachfassLegen(qm.fall)) return 'ziel_ungueltig'
+  if (qm && qm.tun === 'abweichung' && !vorlageLegen(qm)) return 'ziel_ungueltig'   // la feuille arrive remplie ; rien n'est écrit avant « Erfassen »
   const a = typeof pfad === 'string' ? adresseLesen(pfad) : null; if (!a) return 'ziel_ungueltig'
   if (a.view === 'mein_zwilling') return 'schon_da'   // le Planspiel vit dans cet écran : l'ouvrir ne montrerait rien
   // d'abord la porte de l'app (oeffneZiel) : elle vise la ligne d'un Leistungsnachweis, ce que l'adresse ne sait pas, et elle dit un refus de droit
@@ -35,5 +40,6 @@ export function gestenAnschliessen({ rahmen, fenster = window, oeffnen = gesteOe
     try { seite.postMessage({ art: ANTWORT, nr: e.data.nr, ok: !grund, ...(grund ? { grund } : {}) }, fenster.location.origin) } catch { /* la page est déjà partie */ }
   }
   fenster.addEventListener('message', hoeren)
-  return () => fenster.removeEventListener('message', hoeren)
+  try { if (qmInfoAn()) fenster.sessionStorage.setItem(QM_AN_MARKE, '1'); else fenster.sessionStorage.removeItem(QM_AN_MARKE) } catch { /* sans mémoire : la ville garde ses boutons cachés */ }
+  return () => { fenster.removeEventListener('message', hoeren); try { fenster.sessionStorage.removeItem(QM_AN_MARKE) } catch { /* rien à ôter */ } }
 }

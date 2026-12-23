@@ -683,7 +683,7 @@ export const AKTION_LABEL = {
   // (modules/dateien/lohnexport.js). DEUX codes, parce que ce sont deux faits :
   // la pièce qui entre, et celle qu'un second export du même mois et du même
   // type remplace — cette dernière passe « archiviert », jamais détruite.
-  lohn_ausgleich_vorgemerkt: "Lohn-Ausgleich für den Folgemonat vorgemerkt", lohn_export_abgelegt: "Lohn-Export abgelegt",
+  lohn_ausgleich_vorgemerkt: "Lohn-Ausgleich für den Folgemonat vorgemerkt", lohn_export_abgelegt: "Lohn-Export abgelegt", lohn_trotz_fehlender_woche: "Lohn-Geste trotz nicht geladener früherer Woche",
   lohn_export_ersetzt: "Lohn-Export ersetzt",
   lohn_konfig_geaendert: "Lohn-Einstellungen geändert",
   lohn_monat_geschlossen: "Lohnmonat geschlossen",
@@ -1399,6 +1399,11 @@ export const AKTION_LABEL = {
   // de l'appareil, NETTOYÉE (sans stack ni donnée personnelle), remontée au
   // journal du serveur (domaene « system »). Le détail est dans `details`.
   client_fehler: "Fehler auf einem Gerät gemeldet",
+  // A5 (23.12.2026, relevé de S5) : ces codes ne s'écrivent que dans des fonctions du serveur ; ils s'affichaient tels quels, sans mot allemand.
+  abwesenheit_erfasst: "Abwesenheit im Büro erfasst", konto_verknuepft: "Konto mit der Person verknüpft", ln_mail_versendet: "Leistungsnachweis per E-Mail gesendet",
+  profile_ausgetreten: "Konto nach dem Austritt gesperrt", sicherheitsrisiko_gemeldet: "Sicherheitsrisiko gemeldet",
+  aufbewahrung_purge: "Alte Einträge nach der Aufbewahrungsfrist gelöscht", notifications_gelesen_purge: "Alte gelesene Meldungen gelöscht", v2_lesejournal_purge: "Altes Lesejournal gelöscht",
+  antraege_umbenannt: "Name in den Anträgen angepasst", sonstige_antraege_umbenannt: "Name in den sonstigen Anträgen angepasst",
   // `erneut_abgelehnt` (fahrgemeinschaft/repository.js · rejeuErledigt, rev F2
   // du 11.11.2026) : le MÊME équipage, déjà « Abgelehnt », est refusé une
   // seconde fois avec un AUTRE motif. La pièce refusée reste unique ; le motif
@@ -1437,6 +1442,9 @@ const AKTION_ANDERSWO = {
  *  meurt sans être déclaré ici fait rougir le banc, et un historique qui
  *  revit aussi. La dette est nommée, pas comptée. */
 export const AKTION_HISTORISCH = [
+  // A5 (23.12.2026) : écrits par des fonctions du serveur seulement ; aucun code de l'app ne les émet, le journal en porte.
+  "abwesenheit_erfasst", "konto_verknuepft", "ln_mail_versendet", "profile_ausgetreten", "sicherheitsrisiko_gemeldet",
+  "aufbewahrung_purge", "notifications_gelesen_purge", "v2_lesejournal_purge", "antraege_umbenannt", "sonstige_antraege_umbenannt",
   // 03.09.2026 (15 h 30) — les six de l'onglet Konditionen (LohnBereich.jsx).
   // Plus émises depuis le passage au souligné ; le journal du 17.08 en porte.
   "absenz-regel geaendert",

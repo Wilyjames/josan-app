@@ -204,7 +204,8 @@ function planbarAm(w, name, iso, funktion) {
   const fn = funktion ? [funktion] : funktionenVon(ma, w.maFunktionen);
   return maPlanbar(docs, liste(w.dokumentTypen), fn, new Date(`${iso}T12:00:00Z`), w.stammdaten || null, { maId: ma && ma.id });
 }
-const grundZeile = (g, extra) => zeile(g.fehlt ? "fehlt" : g.ablaufAm ? "abgelaufen" : "nicht geprüft", { haupt: g.typName, wann: g.ablaufAm, ton: "rot", ...extra });
+/** `heute` : le motif est jugé au jour de la Schicht ; une pièce encore valable aujourd'hui est « dann abgelaufen ». */
+const grundZeile = (g, heute, extra) => zeile(g.fehlt ? "fehlt" : g.ablaufAm ? (heute && txt(g.ablaufAm).slice(0, 10) >= heute ? "dann abgelaufen" : "abgelaufen") : "nicht geprüft", { haupt: g.typName, wann: g.ablaufAm, ton: "rot", ...extra });
 
 const ruheText = (min) => `${Math.floor(min / 60)}:${String(Math.round(min % 60)).padStart(2, "0")} h`;
 
@@ -263,7 +264,7 @@ const GRUPPEN = Object.freeze({
     ["unterlagen", "Unterlagen und Fristen", "radar", ["maDokumente", "dokumentTypen"], (c) => {
       const m = maVon(c.welt, c.objekt.name); const s = planbarAm(c.welt, c.objekt.name, heuteVon(c.welt), null);
       const z = m && m.id ? personZiel(c.welt, c.objekt.name) : { view: "dokumente" };
-      return s.gruende.length ? kurz(s.gruende.map((g) => grundZeile(g, { ziel: z }))) : [zeile("keine Sperre", { ton: "ok", ziel: z })];
+      return s.gruende.length ? kurz(s.gruende.map((g) => grundZeile(g, heuteVon(c.welt), { ziel: z }))) : [zeile("keine Sperre", { ton: "ok", ziel: z })];
     }],
     ["ketten", "Ketten", "kette", ["ketten"], (c) => ketten(c.welt, (x) => gleicherName(x.abwesender, c.objekt.name) || gleicherName(x.ersatz, c.objekt.name) || gleicherName(x.name, c.objekt.name))],
     ["antraege", "Anträge", "kette", ["antraege"], (c) => antraegeVon(c.welt, c.objekt.name)],
@@ -325,7 +326,7 @@ const GRUPPEN = Object.freeze({
     }],
     ["nachweise", "Nachweise an diesem Tag", "radar", ["weeks", "maDokumente", "dokumentTypen"], (c) => { const out = [], frei = [];
       for (const e of dieseSchicht(c)) { const s = planbarAm(c.welt, e.name, e.iso, e.funktion);
-        if (s.gruende.length) out.push(...s.gruende.map((g) => grundZeile(g, { haupt: e.name, neben: [g.typName], ziel: personZiel(c.welt, e.name) }))); else frei.push(e.name); }
+        if (s.gruende.length) out.push(...s.gruende.map((g) => grundZeile(g, heuteVon(c.welt), { haupt: e.name, neben: [g.typName], ziel: personZiel(c.welt, e.name) }))); else frei.push(e.name); }
       return frei.length ? [...out, zeile("keine Sperre", { haupt: frei.join(", "), ton: "ok", ziel: { view: "dokumente" } })] : out; }],
     ["ruhe", "Ruhezeit davor und danach", "radar", ["weeks"], (c) => ruhezeiten(c)],
     ["kette", "Kette", "kette", ["ketten"], (c) => { const E = dieseSchicht(c); return ketten(c.welt, (x) => (txt(x.sid) ? txt(x.sid) === c.objekt.sid : E.some((e) => txt(x.weekTag) === txt(e.weekTag) && Number(x.block) === e.block && Number(x.tag) === e.tag))); }],

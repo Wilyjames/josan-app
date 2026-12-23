@@ -262,9 +262,14 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
 
   // les cas du Planspiel qui sont chez ce profil : chacun prend la place du fait qu'il raconte, jamais une deuxième ligne
   const weg = new Set(), faelle = [];
-  for (const x of F ? L(F.faelle) : []) {
-    if (!x || !x.id || x.zustand === "geschlossen") continue;
-    const q = D ? dranFuerFall(x, D) : null; if ((q && q.profil ? q.profil : x.zustaendig) !== p) continue;
+  for (const y of F ? L(F.faelle) : []) {
+    let x = y; if (!x || !x.id || x.zustand === "geschlossen") continue;
+    let q = D ? dranFuerFall(x, D) : null;
+    if ((q && q.profil ? q.profil : x.zustaendig) !== p) {
+      // une panne qui touche une Schicht : le Fuhrpark la porte, l'Einsatzleitung (ou qui la remplace) la voit aussi, avec son propre bouton
+      const r = Object.keys(x.auchBei || {}).find((k) => k === p || (vertretung && vertretung[k] === p)); if (!r) continue;
+      x = { ...x, gesten: x.auchBei[r] }; q = { profil: p, fuer: r === p ? null : r };
+    }
     const e = ausFall(x, p, q, heute, zeit), [regel, ganz] = SORTE[x.sorte] || [null, false];
     if (istLohn(regel) || x.zustaendig === "lohn") continue;   // le nombre de la paie est dans `zahlen.lohn`, jamais une ligne
     const leer = ausfaelleVon(x);
@@ -291,7 +296,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const andere = istLeitung(p) && D && F && Array.isArray(F.faelle) ? L(F.faelle).filter((x) => x && x.id && x.zustand !== "geschlossen" && x.zustaendig !== "lohn" && !istLohn((SORTE[x.sorte] || [""])[0])).map((x) => ({ x, q: dranFuerFall(x, D) }))
     // chez un autre, pas pris (aucun Ablauf ni aucune Aufgabe en cours), et pas déjà dans ma liste par un de ses faits
     .filter(({ x, q }) => q && q.profil && q.profil !== p && !q.gemessen && !jede.some((f) => { if (f.regel === "ausfall" && ausfaelleVon(x).has(f.ids[0].toLowerCase())) return true; const [r, ganz] = SORTE[x.sorte] || [null]; return r && f.regel === r && (ganz || gleich(f, x)); }))
-    .map(({ x, q }) => ({ ...ausFall(x, p, q, heute, zeit), warumDu: `Zuständig ist ${nameVon(q.profil)}. Noch niemand hat es übernommen.`, bei: q.profil })).filter((e) => e.dringend && !vertagtBis(e.spaeter[0])).sort(nachRang) : null;
+    .map(({ x, q }) => ({ ...ausFall(x, p, q, heute, zeit), warumDu: `Zuständig ist ${nameVon(q.profil)}. Noch niemand hat es übernommen.`, bei: q.profil, dran: q.profil })).filter((e) => e.dringend && !vertagtBis(e.spaeter[0])).sort(nachRang) : null;
   const da = new Set([...jede, ...vertagt].flatMap((e) => e.ids).map((i) => i.toLowerCase()));
   const gedeckt = (v) => { const id = s(v.id).toLowerCase(); return [...da].some((i) => i.startsWith(`netz:${id}#`) || i === `aufgabe_ueberfaellig:${id}` || i === `aufgabe_blockiert:${id}`); };
   const fallVorgang = new Set((F ? L(F.faelle) : []).map((x) => s(x && x.ablauf && x.ablauf.vorgang)).filter(Boolean));

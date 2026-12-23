@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import PruefassistentPanel from "../components/PruefassistentPanel.jsx";
-import { lohnSperreVon, LOHN_QUELLEN, PLAN_SPERRE_FEHLER } from "../abzugSperre.js";
+import { lohnSperreVon, LOHN_QUELLEN, planSperreText } from "../abzugSperre.js";
 import { berechneLohnMonat } from "../logic.js";
 import { normSd } from "../../../lib/lohn.js";
 import { wocheUngelesenMelden, wocheGelesen, planZeitraumUngelesen, _planUngelesenVergessen } from "../../../lib/planUngelesen.js";
@@ -20,11 +20,11 @@ it("tout est lu : la phrase d'avant ; une lecture tombée : ni « abgeschlossen 
   const h = html(lohnSperreVon({ planFehlt: true })); expect(h).toMatch(/lohn-pruef-luecke/); expect(h).toContain("nicht vollständig geladen"); expect(h).not.toMatch(/abgeschlossen werden|abschlussbereit/);
 });
 it("le plan manquant ferme l'export et l'Abschluss ; une semaine qui n'est pas de ce mois, ou déjà tenue à l'écran, ne ferme rien", () => {
-  expect(lohnSperreVon({ planFehlt: true })).toMatchObject({ art: "fehler", text: PLAN_SPERRE_FEHLER }); expect(lohnSperreVon({})).toBe(null);
+  expect(lohnSperreVon({ planFehlt: true })).toMatchObject({ art: "fehler", text: planSperreText() }); expect(lohnSperreVon({})).toBe(null);
   wocheUngelesenMelden("09.11-15.11.26"); expect(dez([])).toBe(false);
   wocheUngelesenMelden("14.12-20.12.26"); expect(dez([])).toBe(true); expect(dez([{ tag: "14.12-20.12.26" }])).toBe(false); wocheGelesen("14.12-20.12.26"); expect(dez([])).toBe(false);
 });
 it("les Bestätigungen, la fiche et les taux comptent aussi ; l'écran branche la garde sur export, Freigabe et Abschluss", () => {
   for (const k of ["app:stammdaten", "state:lohnsaetze", "state:conf", "state:conf2"]) expect(LOHN_QUELLEN).toContain(k);
-  const L = readFileSync("src/modules/lohn/components/LohnBereich.jsx", "utf8"); expect(L).toContain("azk: azkSperre, planFehlt, planFrueher })"); expect(L).toContain("if (planUnvoll && abzugGesperrt()) return;"); expect(L).toContain("sperre={abzugSperre}");
+  const L = readFileSync("src/modules/lohn/components/LohnBereich.jsx", "utf8"); expect(L).toContain("azk: azkSperre, planFehlt, planKw: planFehlt ?"); expect(L).toContain("if (planFehlt && abzugGesperrt()) return;"); expect(L).toContain("sperre={abzugSperre || (planFrueher ?");
 });

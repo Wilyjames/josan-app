@@ -113,7 +113,7 @@ const REFUS_MAISON = fehlerAus({ message: "Keine Berechtigung — Tankbelege" })
 let U;
 const laden = () => import("../storage.js");
 beforeEach(() => { vi.resetModules(); U = welt(); });
-afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
+afterEach(async () => { await vi.dynamicImportSettled(); vi.unstubAllGlobals(); vi.resetModules(); });   // 23.12.2026 : l'envoi charge verlauf.js sans l'attendre ; vider les modules pendant ce chargement laissait l'import suivant de storage.js sans fin (le banc, pas l'app)
 
 /** Une saisie tapée dans le tunnel : elle attend dans la file sous `netz`. */
 async function imTunnelGetippt(S) {
