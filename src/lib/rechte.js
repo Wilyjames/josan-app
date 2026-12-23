@@ -156,10 +156,10 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
     if (maWelt && gelesenFuer !== konto) { ruhend = konto; setRechteBedarf(() => { if (ruhend === konto) { ruhend = null; setRechteBedarf(null); neu(konto); } }); return; }
     ruhend = null; setRechteBedarf(null); neu(konto);
   };
-  let uhr = null;
+  let uhr = null, zuletzt = -Infinity;   // C2-ROLLEN16 23.12. : un droit changé se relit après 0,3 s (hier 2 s) ; deux relectures restent espacées de `entprellen`
   const geaendert = () => {
     if (ruhend || uhr) return;
-    uhr = setTimeout(() => { uhr = null; (imFlug || Promise.resolve()).then(() => lesen(gelesenFuer)); }, entprellen);
+    uhr = setTimeout(() => { uhr = null; zuletzt = Date.now(); (imFlug || Promise.resolve()).then(() => lesen(gelesenFuer)); }, Math.max(Math.min(300, entprellen), zuletzt + entprellen - Date.now()));
   };
   try {
     supabase.auth.onAuthStateChange((evt, s) => { if (s) { if (nurMitSitzung) rtKanalAuf(supabase, geaendert); sitzung(s); } else { if (nurMitSitzung) rtKanalZu(supabase); gelesenFuer = null; ruhend = null; setRechteBedarf(null); setRechteZeilen([]); } });

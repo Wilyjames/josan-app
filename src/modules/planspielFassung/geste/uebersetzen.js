@@ -81,7 +81,7 @@ export async function uebersetzen(wahl, p) {
   for (const o of wahl.offen) if (o.sperrt) for (const t of o.ids && o.ids.length ? new Set(o.ids.map((i) => ort(i).weekTag)) : alle) halten(t, o.titel || o.text);
   // l'app sait elle-même qu'aucune de ces personnes n'a répondu à cette place : la demande part avec le plan
   const warten = [...new Set(fertig.map((x) => x.rein))];
-  if (warten.length) punkte.push({ z: "w", name: "Zusage", titel: `${warten.join(", ")} ${warten.length === 1 ? "hat" : "haben"} noch nicht zugesagt`, text: "Die Anfrage geht erst mit « Plan senden » hinaus." });
+  if (warten.length) punkte.push({ z: "w", name: "Zusage", titel: `${warten.join(", ")} ${warten.length === 1 ? "hat" : "haben"} noch nicht zugesagt`, text: "Die Anfrage geht erst mit „Plan senden“ hinaus." });
   punkte.push(...wahl.offen.map((o) => ({ z: o.z, hand: o.hand, name: o.name, titel: o.titel || o.text, text: o.titel && o.titel !== o.text ? o.text : "" })));
   for (const weekTag of new Set(fertig.map((x) => x.weekTag))) if (!sperre.has(weekTag)) aktionen.push({ art: ART.planSenden, objekt: { typ: "woche", id: weekTag }, werte: { weekTag }, basis: {} });
   const erst = Math.min(...wahl.schichten.map((s) => s.von).filter((v) => v != null)), frist = Number.isFinite(erst) && erst * 60000 > p.jetzt().getTime() ? new Date(erst * 60000).toISOString() : "";
@@ -89,7 +89,7 @@ export async function uebersetzen(wahl, p) {
   const zuTun = wahl.offen.filter((x) => x.hand || x.z === "f" || (x.z === "w" && x.profil === "unterkunft"));
   for (const profil of new Set(zuTun.map((x) => x.profil))) {
     const eigen = zuTun.filter((x) => x.profil === profil), l = [...new Set(eigen.map((x) => (x.titel && x.titel !== x.text ? `${x.titel}. ${x.text}` : x.text)))];
-    aktionen.push({ art: ART.aufgabe, objekt: { typ: "aufgabe", id: profil }, werte: { besitzerRolle: profil, titel: aufgabeTitel(wahl, wochen, eigen, l.length), beschreibung: `Aus dem Planspiel.\n${l.map((t) => `- ${t}`).join("\n")}`, prioritaet: "wichtig", ...(frist ? { deadline: frist } : {}) }, basis: {} });
+    aktionen.push({ art: ART.aufgabe, objekt: { typ: "aufgabe", id: profil }, werte: { besitzerRolle: profil, titel: aufgabeTitel(wahl, wochen, eigen, l.length), beschreibung: `Aus dem Leitwerk.\n${l.map((t) => `- ${t}`).join("\n")}`, prioritaet: "wichtig", ...(frist ? { deadline: frist } : {}) }, basis: {} });
   }
   aktionen.forEach((a, i) => { a.id = `f${i + 1}`; });
   return { aktionen, selbst, punkte, haelt: fertig.length ? [...new Set([...sperre].filter(([t]) => fertig.some((x) => x.weekTag === t)).flatMap(([, l]) => l))] : [] };

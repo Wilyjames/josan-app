@@ -10,7 +10,8 @@
 // ============================================================
 import { csvFeld } from "../../lib/export/datev.js";
 import { hinweiseVon } from "./dossier.js";
-import { hinweisBezug, hinweisText } from "./hinweisText.js";
+import { gleisInWorten, hinweisBezug, hinweisText } from "./hinweisText.js";
+import { berlinZeit } from "../../lib/dates.js";
 import { dossierExport, exportText } from "./austausch.js";
 
 const zahl = (v) => (typeof v === "number" && Number.isFinite(v) ? String(v).replace(".", ",") : v == null ? "" : String(v));
@@ -24,15 +25,18 @@ export function csvText(kopf, zeilen) {
 const KOPF_31 = ["Gleis", "Bezeichnung", "Sperrung", "Feste Absperrung", "Räumzeit [s]", "Sicherheitszuschlag [s]", "Sicherheitsfrist [s]",
   "Annäherungsstrecke [m]", "Warnsignal", "Arbeitsunterbrechung", "Nicht berechnet (Code)"];
 export function tabelle31Csv(plan) {
-  return csvText(KOPF_31, ((plan && plan.tabelle31) || []).map((s) => [s.gleis, s.name || "", s.sperrung || "", s.festeAbsperrung || "", s.raeumzeit,
+  return csvText(KOPF_31, ((plan && plan.tabelle31) || []).map((s) => [gleisInWorten(s.gleis), s.name || "", s.sperrung || "", s.festeAbsperrung || "", s.raeumzeit,
     s.zuschlag, s.frist, s.annaeherungsstrecke, s.signal || "", s.arbeitsunterbrechung || "", s.fehler || ""]));
 }
 
+// A6 (23.12.) : les mots du dossier (PDF), jamais le mot du code.
+const BLATT_WORT = { postenplan: "Postenplan", warnsystem: "Warnsystem" };
+const EINSCHALT_WORT = { handschalter: "Handschalter (HFE)", technisch: "technische Detektion (TD)", posten: "Sicherungsposten" };
 const KOPF_BLAETTER = ["Blatt", "Art", "Schutzgleise", "Einschaltung", "Arbeitsstelle von km", "Arbeitsstelle bis km", "Ausdehnung [m]",
   "Annäherungsstrecke links [m]", "Beginn links km", "Annäherungsstrecke rechts [m]", "Beginn rechts km", "Räumzeit [s]",
   "Sicherheitszuschlag [s]", "Sicherheitsfrist [s]", "Warngeber gesamt", "Warnsignalpegel [dB(A)]", "Quelle"];
 export function blaetterCsv(plan) {
-  return csvText(KOPF_BLAETTER, ((plan && plan.blaetter) || []).map((b, i) => [i + 1, b.blattArt || "", (b.schutzgleise || []).join(" / "), b.einschaltung || "",
+  return csvText(KOPF_BLAETTER, ((plan && plan.blaetter) || []).map((b, i) => [i + 1, BLATT_WORT[b.blattArt] || b.blattArt || "", (b.schutzgleise || []).join(" / "), EINSCHALT_WORT[b.einschaltArt] || b.einschaltung || "",
     km(b.kmKlein), km(b.kmGross), b.ausdehnungM, b.links && b.links.annaeherungsstreckeM, km(b.links && b.links.beginnKm),
     b.rechts && b.rechts.annaeherungsstreckeM, km(b.rechts && b.rechts.beginnKm), b.raeumzeitS, b.zuschlagS, b.fristS,
     b.warngeber ? b.warngeber.gesamt : null, b.warnsignalpegelDbA, b.quelle || ""]));
@@ -44,7 +48,7 @@ export function stuecklisteCsv(plan) {
   ((plan && plan.blaetter) || []).forEach((b, i) => {
     const s = b.stueckliste;
     if (!s) return;
-    const system = [b.system && b.system.hersteller, b.system && b.system.baureihe].filter(Boolean).join(" ") || s.profil || "";
+    const system = [b.system && b.system.hersteller, b.system && b.system.baureihe].filter(Boolean).join(" ") || (s.profil === "generisch" ? "kein Hersteller gewählt" : s.profil) || "";
     const pos = (name, anzahl, angabe = "") => { if (anzahl != null) zeilen.push([i + 1, system, name, anzahl, angabe]); };
     pos("Zentrale", s.zentralen);
     if (s.warngeber) {
@@ -69,7 +73,7 @@ const KOPF_HINWEISE = ["Code", "Art", "Bezug", "Hinweis", "Quittiert von", "Quit
 export function hinweiseCsv(hinweise, text = (h) => hinweisText(h)) {
   return csvText(KOPF_HINWEISE, (hinweise || []).map((h) => {
     const q = h.quittiert;
-    return [h.code, ART_WORT[h.art] || h.art || "", hinweisBezug(h), text(h), q && q.von ? q.von.name || "" : "", q ? q.zeit || "" : "", q ? q.bemerkung || "" : ""];
+    return [h.code, ART_WORT[h.art] || h.art || "", hinweisBezug(h), text(h), q && q.von ? q.von.name || "" : "", q && q.zeit ? berlinZeit(q.zeit) : "", q ? q.bemerkung || "" : ""];
   }));
 }
 

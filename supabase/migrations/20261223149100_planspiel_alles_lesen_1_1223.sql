@@ -34,7 +34,7 @@ comment on function public.planspiel_alles_lesen() is 'Darf diese Person das gan
 
 do $do$
 declare
-  z record; o oid; n int; d text;
+  z record; o oid; n int; d text; da text[] := '{}'; offen text[] := '{}';
 begin
   for z in select * from (values
     ('tagesbericht_ablaeufe_lesen', $a$if public.tagesbericht_ablauf_konto() <> 'leitung' then$a$, $a$if public.tagesbericht_ablauf_konto() <> 'leitung' and not public.planspiel_alles_lesen() /* 149100 */ then$a$),
@@ -55,6 +55,7 @@ begin
     ('planspiel_fassung_fakten', $a$not in ('chefin', 'master') then$a$, $a$not in ('chefin', 'master') and not public.planspiel_alles_lesen() /* 149100 */ then$a$),
     ('planspiel_motoren_lesen_1223', $a$if public.zwilling_regler_leitung(ich) is null then$a$, $a$if public.zwilling_regler_leitung(ich) is null and not public.planspiel_alles_lesen() /* 149100 */ then$a$),
     ('v2_erinnerungen_zurueckgezogen', $a$or public.zwilling_regler_leitung(auth.uid()) is null then$a$, $a$or (public.zwilling_regler_leitung(auth.uid()) is null and not public.planspiel_alles_lesen()) /* 149100 */ then$a$),
+    ('v2_erinnerungen_zurueckgezogen', $a$if not public.hat_recht('ansicht.plan') then raise$a$, $a$if not public.hat_recht('ansicht.plan') and not public.planspiel_alles_lesen() /* 149100 */ then raise$a$),
     ('planspiel_kom_lesen', $a$v_leitung := public.zwilling_regler_leitung(ich) is not null;$a$, $a$v_leitung := public.zwilling_regler_leitung(ich) is not null or public.planspiel_alles_lesen() /* 149100 */;$a$),
     ('n3_ereignis_starts_lesen', $a$and p.drole in ('chefin', 'master', 'einsatzleiter'))$a$, $a$and (p.drole in ('chefin', 'master', 'einsatzleiter') or public.planspiel_alles_lesen()) /* 149100 */)$a$),
     ('netz_eskalation_lesen', $a$v_wer uuid := public.netz_eskalation_leitung();$a$, $a$v_wer uuid := case when public.netz_eskalation_an() and public.tagesbericht_ablauf_an() and public.planspiel_alles_lesen() /* 149100 */ then auth.uid() else public.netz_eskalation_leitung() end;$a$),
@@ -72,17 +73,19 @@ begin
        and (position(z.alt in p.prosrc) > 0 or position('/* 149100 */' in p.prosrc) > 0);
     if n = 0 then
       if not exists (select 1 from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = z.fn) then raise notice 'Planspiel alles lesen : % fehlt hier', z.fn; continue; end if;
-      raise exception 'Planspiel alles lesen : in % steht die Wache nicht wie erwartet ; nichts geändert', z.fn;
+      offen := offen || z.fn; continue;   -- eine Funktion kann zwei Zeilen haben (alter und neuer Text): am Ende wird geprüft, dass eine gepasst hat
     end if;
     if n > 1 then raise exception 'Planspiel alles lesen : % gibt es %-mal ; nichts geändert', z.fn, n; end if;
     d := pg_catalog.pg_get_functiondef(o);
     if (select p.provolatile = 'v' and p.prosrc ~* '\m(insert\s+into|update\s+public|delete\s+from|merge\s+into|nextval|truncate)' from pg_catalog.pg_proc p where p.oid = o) then raise exception 'Planspiel alles lesen : % kann schreiben ; nichts geändert', z.fn; end if;
-    if position('/* 149100 */' in d) > 0 then continue; end if;   -- schon gesetzt
+    if position('/* 149100 */' in d) > 0 then da := da || z.fn; continue; end if;   -- schon gesetzt
     if (length(d) - length(replace(d, z.alt, ''))) / length(z.alt) <> 1 then
       raise exception 'Planspiel alles lesen : in % steht die Wache nicht wie erwartet ; nichts geändert', z.fn;
     end if;
-    execute replace(d, z.alt, z.neu);
+    execute replace(d, z.alt, z.neu); da := da || z.fn;
   end loop;
+  select string_agg(distinct x, ', ') into d from unnest(offen) x where x <> all (da);
+  if d is not null then raise exception 'Planspiel alles lesen : in % steht die Wache nicht wie erwartet ; nichts geändert', d; end if;
 end
 $do$;
 

@@ -13,7 +13,7 @@ const CSS = readFileSync("src/modules/dispoteam/komm/kommRahmen.css", "utf8");
 
 describe("KOMM-12 · qui est online dans Team Dispo", () => {
   it("① la rangée vit hors du bloc repliable, juste avant la liste des chats", () => {
-    const i = JSX.indexOf('className="km-online"'), kopf = JSX.indexOf('id="km-kopf"'), liste = JSX.indexOf('<div className="list" id="clist">\n      {!q && zeilenArchiv');
+    const i = JSX.indexOf('className="km-online"'), kopf = JSX.indexOf('id="km-kopf"'), liste = JSX.indexOf('<div className="list" id="clist">\n      {!q && ');
     expect(i).toBeGreaterThan(0);
     expect(liste).toBeGreaterThan(i);
     // le bloc #km-kopf est refermé AVANT la rangée

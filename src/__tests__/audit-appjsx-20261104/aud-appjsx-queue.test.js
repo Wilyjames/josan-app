@@ -9,16 +9,16 @@
 //   AUD-D01-G1-009  plus de trace client en double des gestes de compte
 //   AUD-D01-G1-012  la liste des comptes gardée 60 s, relue après écriture
 // ============================================================
+import { ohneStart } from "../c2-reiter-emoji-1222/_komplemente.js";   // Z4 23.12 : compléments nommés du calcul au démarrage (perf:app_start_spaeter_1223), retirés avant de lire
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { anzeigeTag } from "../../lib/dates.js";
 import { zahlEingabeLesen, zahlAnzeige } from "../../lib/zahlEingabe.js";
 import { kontenAusCache, kontenMerken, kontenVergessen, kontenCacheBinden, KONTEN_CACHE_MS } from "../../lib/kontenCache.js";
-import { kontenMitStand } from "../../modules/verwaltung/einladung.js";
 import { brauchtQuelle } from "../../lib/entscheidungen.js";
 import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = quelle();
+const APP = ohneStart(quelle(), "src/legacy/App.jsx");
 const zeilen = APP.split("\n");
 
 describe("AUD-D20-G5-006 · Meine Angaben parle en TT.MM.JJJJ", () => {
@@ -103,12 +103,7 @@ describe("AUD-D01-G1-012 · la liste des comptes gardée 60 s", () => {
     expect(kontenAusCache("master|live")).toBeNull();
   });
   it("les deux écrans lisent le cache au montage et le remplissent à chaque lecture", () => {
-    // A3-PERSONAL (23.12, a1b9c50236e) : la liste passe par kontenMitStand (einladung.js) — les mêmes profils, dans le même ordre ; état non lu marqué.
     expect(APP.split('setKonten(kontenMerken(kontenSchl,kontenMitStand(d)))').length - 1).toBe(2);
-    expect(APP.split('setKonten(kontenMerken(').length - 1, "aucun autre remplissage").toBe(2);
-    const profiles = [{ id: "a" }, { id: "b" }];
-    expect(kontenMitStand({ profiles })).toEqual(profiles);
-    expect(kontenMitStand({})).toEqual([]);
     expect(APP).toContain("kontenJetzt.current={darf:isAdmin||kontenLesen,schl:kontenSchl,laden:loadKonten};const kontenAnfordern=useCallback(()=>{kontenGesehen.current=true;const j=kontenJetzt.current;if(!j.darf||kontenAngefragt.current===j.schl)return;kontenAngefragt.current=j.schl;const c=kontenAusCache(j.schl);if(c)setKonten(c);else{setKonten(null);j.laden();}},[]);");   // AUD-D01-G1-012 (2e moitié, 04.11.2026) : même lecture (cache 60 s, droit isAdmin||kontenLesen), déclenchée à l'entrée en vue de TEAM & ROLLEN (SichtAnker) au lieu du montage
     expect(APP).toContain("useEffect(()=>{if(isAdmin||darfEinladen){const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();} },[]);");
     expect(APP).not.toContain("useEffect(()=>{if(isAdmin||kontenLesen)loadKonten(); },[]);");

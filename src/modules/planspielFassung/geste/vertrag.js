@@ -19,6 +19,8 @@ export const KANAL = "josan-planspiel", VERSION = 1, ABLAGE = "josan-planspiel-g
 export const PROFILE = Object.freeze(["einsatzleiter", "teamleiter", "projektmanager", "fuhrpark", "fahrgemeinschaft", "material", "lnb", "verwaltung", "qm", "unterkunft", "kraftstoff", "statistiker", "chefin"]);   // jamais la paie
 const MAX = 60, MAX_OFFEN = 300, SPERRT = ["unterkunft", "fuhrpark", "fahrgemeinschaft"], TAG = /^\d{4}-\d{2}-\d{2}$/;
 const text = (v, n = 200) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "");
+/** Trop long : coupé entre deux mots, et on le voit (« … » ; avant : « Mitarbei »). */
+export const ganzeWorte = (t, n) => (t.length <= n ? t : `${t.slice(0, n - 2).replace(/[\s,;:(]*\S*$/, "")} …`);
 const liste = (v, n = MAX) => (Array.isArray(v) ? v.slice(0, n) : []);
 const nein = (grund) => ({ ok: false, grund });
 
@@ -32,7 +34,7 @@ const person = (p) => (p && typeof p === "object" && text(p.name) ? { name: text
 /** Le message, relu champ par champ : rien d'inconnu ne passe. → { ok: true, wahl } | { ok: false, grund } */
 export function wahlLesen(roh) {
   if (!roh || typeof roh !== "object" || roh.kanal !== KANAL || roh.art !== "uebernehmen") return nein("Das ist keine Übernahme.");
-  if (roh.v !== VERSION) return nein("Das Planspiel ist eine andere Fassung als die App. Bitte neu laden.");
+  if (roh.v !== VERSION) return nein("Das Leitwerk ist eine andere Fassung als die App. Bitte neu laden.");
   const ruf = text(roh.ruf, 80);
   if (!ruf) return nein("Die Übernahme hat keine Kennung.");
   if (Array.isArray(roh.schichten) && roh.schichten.length > MAX) return nein(`Zu viele Schichten auf einmal (${roh.schichten.length}, höchstens ${MAX}).`);   // jamais une moitié en silence
@@ -50,14 +52,14 @@ export function wahlLesen(roh) {
     return { profil: x.profil, text: text(x.text, 500), z, hand, name: text(x.name, 60), titel: text(x.titel, 160), ids: Array.isArray(x.ids) ? x.ids.filter((i) => ort(i)) : null, sperrt: z === "x" || (z === "f" && SPERRT.includes(x.profil)) };
   });
   if (!schichten.length && !offen.length) return nein("Dieser Vorschlag hat keinen Schritt, den die App machen kann.");
-  return { ok: true, wahl: { ruf, titel: text(roh.titel, 120) || "Vorschlag aus dem Planspiel", grund: text(roh.grund, 400), stand: text(roh.stand, 60), schichten, faelltAus, offen } };
+  return { ok: true, wahl: { ruf, titel: text(roh.titel, 120) || "Vorschlag aus dem Leitwerk", grund: ganzeWorte(text(roh.grund, 2000), 400), stand: text(roh.stand, 60), schichten, faelltAus, offen } };
 }
 /** Le message d'une page pleine, gardé dans sessionStorage : pris UNE fois, et seulement s'il est récent (dix minutes). Le trouver dit toujours ce qu'il en est. */
 export function ablageNehmen(sp, jetzt = Date.now()) {
   let t; try { t = sp.getItem(ABLAGE); if (t) sp.removeItem(ABLAGE); } catch { return null; }
   if (!t) return null;
-  let o; try { o = JSON.parse(t); } catch { return nein("Die Übernahme aus dem Planspiel ist nicht lesbar."); }
-  if (!o || !(jetzt - o.am >= 0 && jetzt - o.am < ALT_NACH_MS)) return nein("Die Übernahme aus dem Planspiel ist älter als zehn Minuten. Bitte wähle den Vorschlag dort noch einmal.");
+  let o; try { o = JSON.parse(t); } catch { return nein("Die Übernahme aus dem Leitwerk ist nicht lesbar."); }
+  if (!o || !(jetzt - o.am >= 0 && jetzt - o.am < ALT_NACH_MS)) return nein("Die Übernahme aus dem Leitwerk ist älter als zehn Minuten. Bitte wähle den Vorschlag dort noch einmal.");
   return wahlLesen(o.geste);
 }
 /** Vient-il de NOTRE page, dans un cadre de cette fenêtre ? Même origine, et le chemin de la page. */
@@ -67,3 +69,10 @@ export function vonDerSeite(e, w = window) {
   try { return !!r && /^\/planspiel-fassung(\/|$)/.test(r.contentWindow.location.pathname); } catch { return false; }
 }
 export const antwort = (ruf, stand, satz = "") => ({ kanal: KANAL, v: VERSION, art: "stand", ruf: text(ruf, 80), stand, satz });
+/** Le chemin choisi et sa raison pour le journal des décisions (Verlauf) : les phrases avant la première énumération (« Davon … : Anna …, Ben … »), et le nom d'aucune personne. */
+export function wegFuerVerlauf(wahl) {
+  const namen = [...new Set([...wahl.schichten.flatMap((s) => [...s.personen.map((p) => p.name), ...(s.fahrzeug ? [s.fahrzeug.fahrer] : [])]), ...wahl.faelltAus.map((x) => x.name)])].filter((n) => n.length > 2).sort((a, b) => b.length - a.length);
+  const rein = (t) => namen.reduce((s, n) => s.split(n).join("die Person"), t);
+  const g = wahl.grund, k = g.indexOf(":"), kopf = k < 0 ? g : (/^.*(?<!Std)\.(?=\s+[A-ZÄÖÜ])/.exec(g.slice(0, k)) || [""])[0];
+  return { titel: rein(wahl.titel), grund: rein(kopf) };
+}

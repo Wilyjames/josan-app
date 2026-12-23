@@ -252,8 +252,8 @@ describe("S45 · le ROUGE de la confirmation, nommé pour ce qu'il est", () => {
     // le numéro d'avant et celui d'après. Un `ref` d'écran est un `uid()` de sept
     // signes : il tombe dans le cas où `bezugText` déplie `details`.
     const surEcran = bezugText({ ...seconde, ref: "a1b2c3d" });
-    expect(surEcran, "le numéro d'AVANT se lit").toContain("nummerVorher: F-2211-04");
-    expect(surEcran, "et celui d'APRÈS aussi").toContain("nummer: F-9033-26");
+    expect(surEcran, "le numéro d'AVANT se lit").toContain("Nummer vorher: F-2211-04");
+    expect(surEcran, "et celui d'APRÈS aussi").toContain("Nummer: F-9033-26");
     // Le rendu appelle bien cet afficheur sur chaque entrée.
     const VUE = readFileSync(new URL("../../verlauf/components/VerlaufView.jsx", import.meta.url), "utf8");
     expect(VUE).toContain('{bezugText(e) && <div className="fns vlf-ref">{bezugText(e)}</div>}');

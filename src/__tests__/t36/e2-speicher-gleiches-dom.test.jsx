@@ -51,7 +51,11 @@ describe("T36 · E2 — SpeicherView : même DOM pour les mêmes données", () =
 
   for (const [name, props] of FAELLE) {
     it(`${name} : le HTML est celui de la base`, () => {
-      const html = renderToString(h(SpeicherView, { setLnState: noop, setAntraege: noop, setLohn: noop, toast: noop, ...props }));
+      const roh = renderToString(h(SpeicherView, { setLnState: noop, setAntraege: noop, setLohn: noop, toast: noop, ...props }));
+      // A3-PERSONAL (23.12.2026, entschieden) : la case des Leistungsnachweise, jamais cochée d'avance, et les mots qui vont avec ; ramenés à la forme d'avant, le reste octet pour octet.
+      expect(roh).not.toMatch(/data-testid="speicher-mit-ln"[^>]*checked/);
+      const html = roh.replace(/<label class="chk"><input type="checkbox" data-testid="speicher-mit-ln".*?<\/label>/, "").replace("Empfangene Uploads löschen", "Alle empfangenen Uploads löschen")
+        .replace("Empfangene Dateien (Krankmeldungen und Lohn, Leistungsnachweise nur auf Wunsch) auf einmal", "Alle empfangenen Dateien (Krankmeldungen, Leistungsnachweise, Lohn) auf einmal");
       if (process.env.T36_FIXTURE === "schreiben") { neu[name] = { laenge: html.length, sha: sha(html) }; return; }
       const soll = JSON.parse(readFileSync(FIX, "utf8"))[name];
       if (sha(html) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-w1-e2-${name}.html`), html);   // l'écart se lit à côté

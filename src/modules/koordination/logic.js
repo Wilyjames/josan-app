@@ -978,7 +978,7 @@ export function anlageGroesse(bytes) {
   if (!(n > 0)) return "";
   if (n < 1024) return `${n} B`;
   if (n < 1024 * 1024) return `${Math.round(n / 1024)} KB`;
-  return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+  return `${(n / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`;
 }
 
 /** L'AUTEUR retire sa pièce TANT QUE le rapport n'est pas lu (Proprietaire :
@@ -1761,10 +1761,11 @@ export function abteilungsKacheln(d = {}) {
     rolle: "lnb", ic: abteilungIc("lnb"), titel: "LN-Management",
     haupt: `${num(ln.offen)} offen`,
     metriken: [
+      ...(ln.fehlen == null ? [] : [{ label: "davon fehlen", wert: num(ln.fehlen), alarm: num(ln.fehlen) > 0 }, { label: "kommen noch", wert: num(ln.kommen) }]),   // S5 23.12 : offen = fehlen + zu prüfen + kommen noch
       { label: "Baustellen-Tage mit LN-Pflicht", wert: num(ln.gesamt) },
       { label: "abgelehnt", wert: num(ln.abgelehnt), alarm: num(ln.abgelehnt) > 0 },
     ],
-    farbe: chip(num(ln.offen)),
+    farbe: chip(num(ln.fehlen ?? ln.offen)),
   });
 
   const mt = d.material || {};

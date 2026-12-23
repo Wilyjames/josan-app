@@ -33,17 +33,20 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   //   Schutz-Regler (stufe.js#netzDeckel, fichier pur) — lecteur pur du Planspiel, aucune écriture, aucun exécuteur
   // + 22.12 (C2-PLAN-1222 MOTOR, ee88d163ef3, clé planspiel:plan_konzept_1222 AUS : non chargé) : la ville lit la file des ordres par la
   //   porte existante (AUFTRAG_PORTEN.lesen, seulement si ausfuehrerAn()) — lecture seule, gardée ci-dessous
-  "src/modules/planspiel1215/host/plan1222/motor/lauf.js", "src/modules/planspiel1215/host/plan1222/motor/lesen.js",
+  "src/modules/planspiel1215/host/plan1222/motor/lesen.js",
   // + 22.12 (K7, compte 4, clé planspiel:ville_autopilot_1222 AUS : non chargé) : les traces de l'autopilote lisent la table générée
   //   ABLAUF_DOMAENE (domaenen.gen.js) pour nommer le domaine d'un ordre — fichier pur, aucun exécuteur ; gardé ci-dessous
   "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js",
   // + 23.12 (h96, le direct) : la page lit les niveaux réglés par la porte de lecture (leserRpc.js) et trois tables générées ; ged.js ne fait que nommer un fichier ; aucun
   //   ordre, aucun exécuteur — gardé ci-dessous
-  // G6 (23.12.2026) : la feuille « répondre aux propositions » ouverte depuis la ville : un humain y dit Ja, Nein ou Einspruch, par les fonctions de « Mein Zwilling »
-  "src/modules/planspielFassung/antwort/AntwortEmpfang.jsx", "src/modules/planspielFassung/antwort/vertrag.js",
   "src/modules/planspielFassung/direkt/bauer/ged.js", "src/modules/planspielFassung/direkt/teile/ablaufBild.js",
   // + 23.12 (C2-ANTWORTEN, clé planspiel:fassung_antwort_1223 AUS : non chargé) : l'oreille des réponses agit par l'exécuteur UNIQUE (jaSagen,
   //   neinSagen, rueckgaengigMachen), après le Ja d'une personne dans la feuille ; vertrag.js ne prend que le texte d'une limite — gardé ci-dessous
+  "src/modules/planspielFassung/antwort/AntwortEmpfang.jsx", "src/modules/planspielFassung/antwort/vertrag.js",
+  "src/modules/planspiel1215/host/plan1222/motor/lauf.js",   // 23.12 : la table des domaines seulement (domaenen.gen.js)
+  // + 23.12 (Z1, Z2, compte 4, clé zwilling:nach_planspiel_1223 AUS : non chargés) : Mein digitaler Zwilling et la Steuerung agissent par l'exécuteur
+  //   UNIQUE (ausfuehren.js, gesten.js, lauf.js) ; beginn.js lit deux tables générées, sans exécuteur
+  "src/modules/zwillingNeu/mein/MeinZwillingTor.jsx", "src/modules/zwillingNeu/steuerung/Host.jsx", "src/modules/zwillingNeu/steuerung/beginn.js",
   "src/modules/planspiel1215/lesen/zentrale.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
@@ -96,11 +99,6 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
     expect(t).toContain("ausfuehrerAn() ? AUFTRAG_PORTEN.lesen({}) : null");
     expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN\[/);
   });
-  it("plan1222/motor/lauf.js ne prend de la Vernetzung que la table des domaines", () => {
-    const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/motor/lauf.js"), "utf8");
-    expect([...t.matchAll(/lib\/vernetzung\/([\w./]+)/g)].map((m) => m[1])).toEqual(["domaenen.gen.js"]);
-    expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN/);
-  });
   it("plan1222/ville-autopilot/spuren.js ne prend de la Vernetzung que la table des domaines", () => {
     const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js"), "utf8");
     expect([...t.matchAll(/^import .*lib\/vernetzung\/.*$/gm)].map((m) => m[0])).toEqual(['import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";']);
@@ -119,10 +117,15 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
     const A = "src/modules/planspielFassung/antwort/", liest = (f) => fs.readFileSync(path.join(RACINE, A + f), "utf8");
     const e = liest("AntwortEmpfang.jsx"), v = liest("vertrag.js"), t = liest("tun.js");
     expect(e).toContain('import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen, vorschlagAnnehmen } from "../../../lib/vernetzung/ausfuehren.js";');
-    // Blockaden lot 3 (72f5a322a4c) : un Vorschlag se prend par le même exécuteur, passé dans les mêmes portes
-    expect([...new Set([...e.matchAll(/lib\/vernetzung\/([\w./]+)/g)].map((m) => m[1]))].sort()).toEqual(["ausfuehren.js", "gesten.js", "lauf.js", "leser.js", "pflege1223.js"]);
     expect([...v.matchAll(/lib\/vernetzung\/([\w./]+)/g)].map((m) => m[1])).toEqual(["gesten.js"]);
     for (const q of [e, v, t]) expect(q).not.toMatch(/stufeHandeln|auftragAusfuehren|faelligeAusfuehren|\.(insert|update|upsert|delete)\(|\bsSet\(/);
+  });
+  it("Zwilling neu : la Steuerung lit des tables et défait ; seul « Mein digitaler Zwilling » dit Ja ou Nein ; aucun ne pose d'ordre", () => {
+    const liest = (f) => fs.readFileSync(path.join(RACINE, "src/modules/zwillingNeu", f), "utf8"), aus = (t) => [...new Set([...t.matchAll(/lib\/vernetzung\/([\w./]+)/g)].map((m) => m[1]).filter((x) => /\.js$/.test(x)))].sort();
+    const beginn = liest("steuerung/beginn.js"), host = liest("steuerung/Host.jsx"), mein = liest("mein/MeinZwillingTor.jsx");
+    expect([...beginn.matchAll(/^import .*lib\/vernetzung\/([\w.]+)/gm)].map((m) => m[1])).toEqual(["ereignisse.gen.js", "luecken.gen.js"]);
+    expect(aus(host)).toEqual(["ausfuehren.js", "gesten.js", "lauf.js"]); expect(host).not.toMatch(/stufeHandeln|auftragAusfuehren|faelligeAusfuehren|vernetzungLauf|jaSagen|neinSagen|AUFTRAG_PORTEN/);
+    expect(aus(mein)).toEqual(["ausfuehren.js", "domaenen.gen.js", "gesten.js", "lauf.js"]);   /* domaenen.gen.js : une table (Ablauf → Bereich), pour dire « angehalten » */ expect(mein).not.toMatch(/stufeHandeln|AUFTRAG_PORTEN\.(?!lesen)\w+/);
   });
   it("domaenen.gen.js est à jour (généré par script)", () => {
     expect(() => execFileSync("node", ["scripts/vernetzung/domaenen-bauen.mjs", "--check"], { cwd: RACINE, encoding: "utf8" })).not.toThrow();

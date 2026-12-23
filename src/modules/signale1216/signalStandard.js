@@ -75,7 +75,7 @@ const HAUS = {
     dokument_angefordert | Dokument angefordert | person
     unterlage_angefordert | Unterlage angefordert | person
     dokument_unterschrieben | Dokument unterschrieben | auskunft
-    dokument_unterschrieben_zurueck | Unterschrift zurückgenommen | person
+    dokument_unterschrieben_zurueck | Unterschriebenes Dokument ist zurück | auskunft
     dokument_freigegeben | Dokument freigegeben | auskunft
     dokument_gesendet | Dokument gesendet | auskunft
     dokument_geloescht | Dokument gelöscht | auskunft

@@ -18,12 +18,13 @@
 //  Ce fichier est pur : aucun appel réseau, aucune écriture.
 // ============================================================
 import { normalisieren } from "../lesehilfe.js";
-import { ansichtenVon, DROLE_LABEL } from "../../roles.js";
+import { ansichtenVon, DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../roles.js";
 import { berlinTag, dayDate, isoDay } from "../../dates.js"; import { einFensterAn, wochenEinFenster } from "../../einFenster1222.js"; import { ketteLage, zeitWort } from "./ketteGemeinsam1222.js";
 import { GLIEDER, BEDINGUNGEN, ketteSumme, wochenMessen } from "../../../modules/zwillingRegler/stundenKette.js";
 import { montagVon } from "../../../modules/zwillingRegler/stundenKetteLaden.js";
 import { vollHandelnAn, darfAuftrag } from "./vollHandeln.js";
 import { wasWaereWenn } from "../../planung/wochenLots.js";
+import { zwillingEinsAn } from "../../../modules/planspielFassung/josan/schalter.js"; import { schichtVorbei } from "../../../modules/planenSmart/gemeinsam/bitte.js"; import { sehenKann } from "./fragen/werkzeug.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -273,6 +274,7 @@ export function personSzenario(person, welt, kontext = null) {
   const maId = ma ? txt(ma.id) : "";
   const seine = v.einsaetze.filter((x) => x.geplant && ((maId && txt(x.e && x.e.maId) === maId) || gleich(x.e && x.e.name, person)))
     .sort((a, b) => (a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0));
+  if (zwillingEinsAn()) return personBisSonntag({ seine, v, welt, kontext, titel });
   const stunden = seine.reduce((s, x) => s + x.stunden, 0);
   const baustellenZahl = new Set(seine.map((x) => txt(x.baustelle))).size;
   const zeilen = seine.slice(0, 4).map((x) => ({ text: `${tagText(x.iso)} · ${txt(x.baustelle)}${txt(x.e && x.e.funktion) ? ` · ${txt(x.e.funktion)}` : ""} · ${std(x.stunden)} zu besetzen`, ziel: { view: "plan" } }));
@@ -296,6 +298,22 @@ export function personSzenario(person, welt, kontext = null) {
     grenze: "Nur Planstunden: kein Grund, keine Gesundheitsangabe. Nichts wird geändert; die Abwesenheit selbst wird auf ihrem Bildschirm erfasst.",
     ...(ersatz ? { auftraege: ersatz } : {}),
   };
+}
+
+/** S2 (23.12, MA-2) : la même question donnait 15 Std. à la direction et 82,5 Std. aux autres. Clé AN : la même durée pour tous (de maintenant à dimanche, une Schicht finie ne
+ *  s'annule plus), la suite des quatre semaines dite à part. Les noms viennent du Planungsassistent, lu par qui a la ville : ici on dit qui les voit, jamais « 0 Vorschlag ». */
+const planer = (p) => { try { return darfSchreiben("plan", p, schreibRechteAktuell()); } catch { return false; } };
+function personBisSonntag({ seine, v, welt, kontext, titel }) {
+  const jetzt = welt.jetzt ? new Date(welt.jetzt).getTime() : Date.now(), d = new Date(`${v.heute}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + ((7 - d.getUTCDay()) % 7)); const sonntag = d.toISOString().slice(0, 10);
+  const da = seine.filter((x) => x.iso >= v.heute && schichtVorbei(x.iso, txt(x.e && x.e.von), txt(x.e && x.e.bis), jetzt) !== true), l = da.filter((x) => x.iso <= sonntag), danach = da.filter((x) => x.iso > sonntag);
+  const summe = (a) => std(a.reduce((s, x) => s + x.stunden, 0)), datum = (iso) => iso.split("-").reverse().join("."), bis = sonntag === v.heute ? `heute, ${datum(sonntag)}` : `von heute bis Sonntag, ${datum(sonntag)}`;
+  const zeilen = l.map((x) => ({ text: `${tagText(x.iso)} · ${txt(x.baustelle)}${txt(x.e && x.e.funktion) ? ` · ${txt(x.e.funktion)}` : ""} · ${std(x.stunden)} ohne Person`, ziel: { view: "plan" } }));
+  if (danach.length) zeilen.push({ text: `Danach bis ${ddmm(v.bis)}: ${eins(danach.length, "weitere Schicht", "weitere Schichten")}, ${summe(danach)}`, ziel: { view: "plan" } });
+  const ersatz = da.length && darfAuftrag("ersatz-suchen", kontext, "plan") ? [{ auftrag: "ersatz-suchen", label: "Ersatz suchen", lesart: { verb: "such", objekt: "kette", roh: "Ersatz suchen" }, ansicht: "plan" }] : null;
+  return { art: "wissen", domain: SZENARIO_DOMAIN, titel: "Wochenplan", quelle: "Wochenplan · Kette der Stunde", gemessen: true, zeilen, ziel: { view: "plan" },
+    kopf: l.length ? `${titel} (${bis}): ${summe(l)} fallen aus, in ${eins(l.length, "Schicht", "Schichten")}.` : `${titel} (${bis}): Dadurch wird keine Schicht offen.`,
+    grenze: [da.length ? `Wer einspringen kann, rechnet der Planungsassistent. ${planer(kontext && kontext.drole) ? "Du findest ihn im Wochenplan." : sehenKann(BUERO_PROFILE.filter(planer), kontext && kontext.drole, "plan")}` : "", "Nur gerechnet, nichts wird geändert. Den Grund nenne ich nicht."].filter(Boolean).join(" "),
+    ...(ersatz ? { auftraege: ersatz } : {}) };
 }
 
 /**

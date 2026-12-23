@@ -173,7 +173,7 @@ describe.skipIf(!DA)("V6.f ③ la clôture : constats ouverts (durchfuehrung_pfl
   });
   it("APRÈS : une clôture NON forcée n'a pas besoin de notiz ; qui peut fermer ne change pas (droit « abschluss »)", async () => {
     APRES();
-    await expect(zu({ rolle: "teamleiter" })).rejects.toThrow(/schliessen einen Monat/);
+    await expect(zu({ rolle: "teamleiter" })).rejects.toThrow(/schließen einen Monat/);
     await zu({});
     expect((await rec()).status).toBe("geschlossen");
   });

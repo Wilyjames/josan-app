@@ -11,7 +11,7 @@
 //  kautionOffenListe) : aucune seconde règle. PUR.
 // ============================================================
 import { mieteHinweiseVoll } from "./mieteEnde.js";
-import { istArchiviert } from "./miete.js";
+import { istArchiviert } from "./miete.js"; import { artikelStand, bewegungenJeArtikel } from "./logic.js";
 import { kautionOffenListe, kautionStand } from "./mieteKaution.js"; import { berlinTag } from "../../lib/dates.js";
 
 export const MATERIAL_POSTFACH_QUELLEN = Object.freeze([
@@ -36,12 +36,16 @@ export function materialPostfach({ mat = {}, heute = "", engpass = null, leser =
         was: [r.name, r.menge != null ? `${zahl(r.menge)}${r.einheit ? " " + r.einheit : ""}` : ""].filter(Boolean).join(" · "),
         datum: instantTag(r.createdAt), stand: "wartet auf Prüfung" });   // M3 c3ox (29.11) : le JOUR DE BERLIN du dépôt (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00)
     }
+  const teilVon = bewegungenJeArtikel(Array.isArray(m.bewegungen) ? m.bewegungen : []);
   if (Array.isArray(m.inventar))
     for (const a of m.inventar) {
-      if (!a || !(Number(a.mindest) > 0) || !(Number(a.bestand) < Number(a.mindest))) continue;
-      const ein = a.einheit ? ` ${a.einheit}` : "";
+      if (!a || !(Number(a.mindest) > 0)) continue;
+      // A4 23.12 (COORD2) : le LIBRE au Lager, comme la table, la cloche et le Bestellvorschlag — ce qui est dehors ou défekt ne couvre pas le Mindestbestand.
+      const st = artikelStand(a, teilVon(a.id));
+      if (!(st.imLager < Number(a.mindest))) continue;
+      const ein = a.einheit ? ` ${a.einheit}` : "", weg = [st.draussen > 0 ? `${zahl(st.draussen)} draußen` : "", st.defekt > 0 ? `${zahl(st.defekt)} defekt` : ""].filter(Boolean).join(", ");
       neu("unter_mindest", "bestand", { id: `mb:${a.id}`, titel: "Nachbestellen prüfen", wer: "Lager", was: a.name || "—",
-        datum: null, stand: `${zahl(a.bestand)}${ein} von mindestens ${zahl(a.mindest)}` });
+        datum: null, stand: `${zahl(st.imLager)}${ein} von mindestens ${zahl(a.mindest)}${weg ? ` (${weg})` : ""}` });
     }
   if (Array.isArray(engpass))
     for (const p of engpass) {

@@ -28,10 +28,10 @@ import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnFotoPdf
 import { WOCHENPLAN_KNOPF } from "../../ma/maPlanLogik.js";
 import { kannNicht, dochKommen, standortSenden, ablehnen, praesenz, statusUhr, sakraMelden, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund, anwesenVon } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
-import { ablehnGrund, lnAblehnText } from "../stunden/gemeldet.js"; import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, schichtZuEnde, nachtLaeuft, laeuftWort, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
+import { ablehnGrund, lnAblehnText } from "../stunden/gemeldet.js"; import { lnFehltSatz } from "../../ma/infoSatz.js"; import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, schichtZuEnde, nachtLaeuft, laeuftWort, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
-import { Emo } from "../Emo.jsx"; import { tagesStand, absageOffen, anwesenMerken } from "../../maHeute/tagesStand.js"; import { useSonstigeAntraege } from "../../antraege/hooks.js"; import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { offeneAndereWochen } from "./andereWochen.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx";   // MA-1 23.12
+import { Emo } from "../Emo.jsx"; import { tagesStand, absageOffen, anwesenMerken } from "../../maHeute/tagesStand.js"; import { useSonstigeAntraege } from "../../antraege/hooks.js"; import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { offeneAndereWochen } from "./andereWochen.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { StatusHaken, StatusWort } from "../../antraege/components/StatusOffen.jsx";   // MA-1 23.12
 import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
 
 /** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */
@@ -454,7 +454,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
           <div className="mx-sc-a" data-testid="mc-ln-nachweis">
             <span className="mx-quiet mx-q-voll">{/* rangée qui passe à la ligne (C.rel-css M1, 320–375 px) */}
             <span className={`mx-pc ${lnRec ? (lnRec.st === "abgelehnt" ? "r" : lnRec.st === "geprueft" ? "g" : "o") : "r"}`}>
-              {tt("LN")}{": "}{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnAblehnText(lnRec)}` : lnRec.st === "digital" ? tt("digital erfasst") : tt("hochgeladen ✓")) : tt("fehlt")}
+              {tt("LN")}{": "}{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnAblehnText(lnRec)}` : lnRec.st === "digital" ? tt("digital erfasst") : <WartetAufNetz schluessel="state:ln" id={lnKey(week.tag, e.block, d)} klasse="">{tt("hochgeladen ✓")}</WartetAufNetz>) : tt("fehlt")}
             </span>
             {(!lnRec || lnRec.st === "abgelehnt") && (
               <>
@@ -687,9 +687,9 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
               {[["unterwegs", AUTO, "Unterwegs"], ["vorort", PIN, "Vor Ort"], ["feierabend", FAHNE, "Feierabend"]].map(([s, z, l]) => { const an = !!(stand && stand.st === s), um = an ? statusUhr(stand.ts) : "", frueh = s === "vorort" && !stand ? vorOrtZuFrueh(schichtStartIso(iso, e.uhrzeit)) : null; return (   /* HF11 : icônes au trait, coche et heure sur l'actif */
                 <button key={s} aria-pressed={an} disabled={nurLesen || !!frueh} title={frueh ? tt(frueh.text) : lesenGrund(nurLesen)}
                   data-anker={"ma-anwesenheit-" + s} data-schicht={e.id} data-baustelle={e.baustelle || ""} data-uhrzeit={e.uhrzeit || ""}
-                  onClick={() => praesenz({ e, s, week, me, name, mutiereAnwesen, toast, anw })}>{an ? OK : z}<span>{tt(l)}</span>{(um || frueh) && <small className="mx-pres-um">{um || `${tt("ab")} ${frueh.ab}`}</small>}</button>
+                  onClick={() => praesenz({ e, s, week, me, name, mutiereAnwesen, toast, anw: anw || stand })}>{an ? <StatusHaken schichtRef={ref} status={s} ok={OK} /> : z}<span>{tt(l)}</span>{(um || frueh) && <small className="mx-pres-um">{um || `${tt("ab")} ${frueh.ab}`}</small>}</button>
               ); })}
-            </div>
+            </div>{stand ? <StatusWort schichtRef={ref} status={stand.st} klasse="mx-hint2" vor={stand.st === "feierabend" ? "Feierabend" : stand.st === "vorort" ? "Vor Ort" : "Unterwegs"} /> : null}
             {binSakra && heute && team.length > 0 && (   /* l'annonce Sakra reste au jour du calendrier (`heute` part au serveur) */
               <div data-anker="mitarbeiter-sakra-team">
                 <p className="mx-hint2"><Emo z="⭐" /> {tt("Team melden (Sakra):")} {tt("wer war wirklich da?")}</p>
@@ -728,9 +728,9 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
               </div>
             )}
             {darfLn && geplant ? (
-              <div className="mx-sd-r" data-testid="mc-ln-nachweis">
+              <><div className="mx-sd-r" data-testid="mc-ln-nachweis">
                 <span><small>{tt("Leistungsnachweis")}</small>
-                  <b>{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnAblehnText(lnRec)}` : lnRec.st === "digital" ? tt("digital erfasst") : tt("hochgeladen ✓")) : schichtZuEnde(e, week) ? tt("fehlt") : tt("nach der Schicht")}</b>
+                  <b>{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnAblehnText(lnRec)}` : lnRec.st === "digital" ? tt("digital erfasst") : <WartetAufNetz schluessel="state:ln" id={key} klasse="">{tt("hochgeladen ✓")}</WartetAufNetz>) : schichtZuEnde(e, week) ? tt("fehlt") : tt("nach der Schicht")}</b>
                   {lnZu ? <small><Emo z="🔒" /> {tt("Monat abgeschlossen")}</small> : null}</span>
                 {lnRec && (lnRec.st === "hochgeladen" || lnRec.st === "digital") && (
                   <button className="mx-mini" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => lnEntfernen({ e, d, dd, key, rec: lnRec, lnState, setLnState, name, toast })}>{tt("entfernen")}</button>
@@ -744,10 +744,10 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
                     }}>{tt("hochladen")}</button>
                   </>
                 )}
-              </div>
+              </div>{!lnRec && !lnZu && schichtZuEnde(e, week) ? <p className="mx-hint2" data-anker="ma-ln-fehlt-satz">{tt(lnFehltSatz({ datum: dd ? isoDay(dd) : "", von: e.von, bis: e.bis }))}</p> : null}</>
             ) : sak && geplant ? (
               <div className="mx-sd-r"><span><small>{tt("Leistungsnachweis")}</small><b>{tt("macht der Sakra")} {sak.name}</b></span></div>
-            ) : null}{binSakra && geplant ? <BautagebuchKnopf me={me} toast={toast} nurLesen={nurLesen} schicht={{ weekTag: week.tag, block: e.block, tag: d, binSakra, baustelle: e.baustelle, funktion: e.funktion, dd, team }} /> : null}{/* MA-2 (23.12) : le Heute neuf ne montre plus l'ancien héros qui portait ce bouton (doku:bautagebuch) */}
+            ) : null}{binSakra && geplant ? <BautagebuchKnopf me={me} toast={toast} nurLesen={nurLesen} schicht={{ weekTag: week.tag, block: e.block, tag: d, binSakra, baustelle: e.baustelle, funktion: e.funktion, von: e.von, bis: e.bis, dd, team }} /> : null}{/* MA-2 (23.12) : le Heute neuf ne montre plus l'ancien héros qui portait ce bouton (doku:bautagebuch) */}
           </div>
         )}
         {geplant && !weg && (

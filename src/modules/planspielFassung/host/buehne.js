@@ -89,11 +89,11 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
       const b = fuerProfil(bloeckeVon(p.werte, !!p.werte.roh && siehtBetraege(ich.k)), ich.k), { geld, tank } = b.d3.profil.ich; if (!p.werte.has('Z_profil')) delete b.d3.profil   // le filtre pose toujours `profil` : pas lu, il doit rester absent, donc nommé
       const w = werIch(), { d3, ng, rang } = stueckeFuellen({ d1: b.d1, d3: b.d3, ng: p.nichtGelesen, alt: w === recht ? jetzt || letzte : null }); recht = w   // ein anderes Recht seit der letzten Lesung: kein altes Stück
       const ent = p.werte.get('ENTSCHIEDEN')
-      b.d3 = { ...mitR(d3), ...(ent ? { entschieden: fuerProfil({ d1: null, d2: null, d3: { entschieden: ent } }, ich.k).d3.entschieden } : {}), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
+      b.d3 = { ...mitR(d3), ...(ent ? { entschieden: fuerProfil({ d1: null, d2: null, d3: { entschieden: ent } }, ich.k).d3.entschieden } : {}), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
       jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang, ...(p.erst ? { erst: true } : {}), ...(ohnePlan ? { ohnePlan: true } : {}) }; misch = null; for (const k of BLOECKE) jetzt[k] = textVon(b[k])
       if (w && !p.erst && !ohnePlan) SITZUNG = { wer: w, stand: jetzt, von: p, dran }
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })
-      senden(jetzt); if (ablage && !p.erst && !ohnePlan) ablage.ablegen(jetzt).catch(() => {})
+      senden(jetzt); if (ablage && !p.erst && !p.halb && !ohnePlan) ablage.ablegen(jetzt).catch(() => {})
     },
     fortschritt: (n, von) => { const a = von ? Math.floor((n / von) * 20) / 20 : 0; if (bild.phase === 'laden' && !letzte && a > bild.anteil) setz({ anteil: a }) },
     gibWege: (w) => { if (weg()) return; const wege = wegeSeite(w); if (wege) post('wege', { wege }) },   // une fois, avant le « stand » : la page retient l'échange pendant le parcours ; jamais répété

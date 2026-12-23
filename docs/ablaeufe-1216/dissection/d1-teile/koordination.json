@@ -37,7 +37,7 @@
         "koordination.aufgabeEskalationMelden"
       ],
       "profil": "teamleiter",
-      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen, qm exclu) + src/modules/koordination/repository.js:270 (garde GF-03)",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2301 (darfAufgabeZuweisen, qm exclu) + src/modules/koordination/repository.js:270 (garde GF-03)",
       "peutAussi": [
         "master",
         "chefin",
@@ -312,7 +312,7 @@
         "koordination.aufgabePruefungAufheben"
       ],
       "profil": "teamleiter",
-      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen : poseur ou chefin/master)",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen : poseur ou chefin/master)",
       "peutAussi": [
         "master",
         "chefin"
@@ -364,7 +364,7 @@
         "koordination.aufgabeStatusSetzen"
       ],
       "profil": "teamleiter",
-      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen)",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen)",
       "peutAussi": [
         "master",
         "chefin"
@@ -411,7 +411,7 @@
         "koordination.aufgabeStatusSetzen"
       ],
       "profil": "teamleiter",
-      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2048 (darfPruefungAufheben : sonder.pruefung_aufheben teamleiter/master, koordination_ueber)",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2049 (darfPruefungAufheben : sonder.pruefung_aufheben teamleiter/master, koordination_ueber)",
       "peutAussi": [
         "master",
         "chefin"
@@ -510,7 +510,7 @@
       "declencheur": "clic",
       "suivants": [],
       "profil": "teamleiter",
-      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen, seulement si Schalter koordination:loeschen_nur_poseur src/modules/koordination/hooks.js:105)",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2169 (darfAufgabePruefen, seulement si Schalter koordination:loeschen_nur_poseur src/modules/koordination/hooks.js:105)",
       "peutAussi": [
         "master",
         "chefin",
@@ -569,7 +569,7 @@
         "koordination.organisationAkzeptieren"
       ],
       "profil": "fuhrpark",
-      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2151 (darfAufgabeMelden, si rolle nommée)",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2152 (darfAufgabeMelden, si rolle nommée)",
       "peutAussi": [
         "master",
         "chefin",
@@ -676,7 +676,7 @@
         "koordination.organisationVorschlagen"
       ],
       "profil": "teamleiter",
-      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:1977 (darfOrganisationZuruecknehmen : zugewiesenVon ou chefin/master)",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:1978 (darfOrganisationZuruecknehmen : zugewiesenVon ou chefin/master)",
       "peutAussi": [
         "master",
         "chefin"
@@ -1114,7 +1114,7 @@
         "koordination.aufgabeStatusSetzen"
       ],
       "profil": "teamleiter",
-      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen)",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2301 (darfAufgabeZuweisen)",
       "peutAussi": [
         "master",
         "chefin"
@@ -1575,7 +1575,7 @@
         "koordination.aufgabeStatusSetzen"
       ],
       "profil": "chefin",
-      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen)",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2301 (darfAufgabeZuweisen)",
       "peutAussi": [
         "master"
       ],

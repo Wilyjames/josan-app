@@ -8,6 +8,7 @@
 import { isoTag, liste, istObj, txt } from "../lesen/innen/_innen.js";
 import { idVonNameEindeutig } from "../lesen/innen/_schichten.js";
 import { kwGrenzen } from "../lesen/innen/kw.js";
+import { sichtWort } from "./serverSicht1223.js";
 
 const kv = (key, leer) => import("../../../lib/storage.js").then((m) => m.sGetStand(key, leer)).then((r) => (istObj(r) && !r.gefallen ? r.wert ?? leer : null), () => null);
 const norm = (n) => txt(n).normalize("NFC").toLowerCase().replace(/\s+/g, " ");
@@ -36,9 +37,9 @@ export function rueckFlach(weeks, roh, mitarbeiter) {
   return [...je].map(([ma, rueck]) => ({ ma, rueck: rueck.sort((a, b) => txt(b.am).localeCompare(txt(a.am))) }));
 }
 /** Une ligne par personne ; sans l'écran : { ma, zu: true }. null : lecture tombée. */
-export async function rueckLesen({ weeks, mitarbeiter }, rechte, { lesen = kv } = {}) {
+export async function rueckLesen({ weeks, mitarbeiter, ...basis }, rechte, { lesen = kv } = {}) {
   if (!Array.isArray(mitarbeiter)) return null;
-  if (!RUECK_ANSICHTEN.some((v) => rechte.includes(v))) return mitarbeiter.filter((m) => istObj(m) && txt(m.id)).map((m) => ({ ma: txt(m.id), zu: true }));
+  if (!RUECK_ANSICHTEN.some((v) => rechte.includes(v)) || ["zu", "teil"].includes(sichtWort(basis, "state:warueck"))) return mitarbeiter.filter((m) => istObj(m) && txt(m.id)).map((m) => ({ ma: txt(m.id), zu: true }));
   return rueckFlach(weeks, await lesen("state:warueck", []), mitarbeiter);
 }
 
@@ -54,7 +55,14 @@ export function notenAus(S, N) {
     offen: liste(S.notenVorschlaege).filter((v) => istObj(v) && txt(v.id) && v.status === "vorgeschlagen").map((v) => ({ id: txt(v.id), ma: txt(v.mitarbeiterId), wort: N.quelleLabel(v.quelle), punkte: Number(v.delta) || 0, am: isoTag(v.am || v.createdAt) || null })),
   };
 }
-export async function notenLesen({ lesen = kv } = {}) {
+/** Le serveur ne donne la Notation entière qu'à certains : sinon les points viennent sans personne ni valeur, et les réponses manquent. `noteZu`, `antwortZu` : à dire, jamais « noch keine Note » ni « fehlt ». */
+export async function notenLesen({ lesen = kv, basis = null } = {}) {
+  const wort = sichtWort(basis, "state:notation");
+  if (wort === "zu") return { personen: [], faelle: [], offen: [], noteZu: true, antwortZu: true };
   const [S, N] = await Promise.all([lesen("state:notation", { bewertungEreignisse: [], stellungnahmen: [] }), import("../../notation/logic.js")]);
-  return notenAus(S, N);
+  const aus = notenAus(S, N);
+  if (!aus || wort !== "teil") return aus;
+  // en partie : les réponses manquent toujours ; les points seulement si le serveur n'a pas nommé la personne (20261223156000 la donne avec « alles lesen »)
+  const punkte = Array.isArray(S.notenVorschlaege) && S.bewertungEreignisse.every((e) => istObj(e) && txt(e.mitarbeiterId));
+  return { ...aus, ...(punkte ? {} : { personen: [], offen: [], noteZu: true }), antwortZu: true };
 }

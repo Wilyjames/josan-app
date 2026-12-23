@@ -16,6 +16,7 @@ import { normDokument } from "./objekt.js";
 import { DEMO, istTeamModus, ausstehendeSchreibungen, aufSchreiben } from "../storage.js";
 import { kopfStandLesen, kopfStandStoerung, istNetzStoerung } from "./kopfStand.js";
 
+import { perfSchalterAn } from "../imLeerlauf.js";
 export const DOKUMENTE_KOEPFE_QK = ["dokumente", "koepfe"];
 import { KOPF_FELDER } from "./kopfWache.js"; export { KOPF_FELDER };   // K3-SCHALTER-D2 : la liste vit dans kopfWache.js (ablage.js la lit sans cycle)
 
@@ -45,7 +46,8 @@ function kopfUnterschrift(u) {
 }
 
 let tuerFehlt = false;
-const standardRpc = async (name) => (await import("../../supabase.js")).supabase.rpc(name);
+// 23.12 · Z5 : `(name) => rpc(name)` perdait les arguments. Le « depuis » (p_zug, LOT B2) n'arrivait donc jamais au serveur, qui rendait la liste ENTIÈRE à chaque fois. AUS (perf:start_lesen_1223) : comme hier.
+const standardRpc = async (name, args) => { const { supabase } = await import("../../supabase.js"); return perfSchalterAn("perf:start_lesen_1223") ? supabase.rpc(name, args) : supabase.rpc(name); };
 
 // R3.5 · 28.10.2026 (perf, coordination (1) + Zusatz) — UNE lecture des têtes
 // au démarrage, partagée SANS attendre : chaque lecture se range dans `frisch`

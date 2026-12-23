@@ -121,6 +121,12 @@ const R8 = [
   ["o2 = { machbarkeit: machbarkeitJeKw({ wo", "o2 = { machbarkeit: grund ? { stand: NICHT_GEMESSEN, grund, wochen: [] } : machbarkeitJeKw({ wo"],
   ["        const r = vorausblickRechnen(q(), f); { if (lebt) setD(r)", "        const r = await medizinVorab(() => vorausblickRechnen(q(), f)); { if (lebt) setD(r)"],
   [" {ab.stand === NICHT_GEMESSEN ? <p className=\"z6v-hinweis\">{tt(\"Nicht gemessen — der Wochenplan ist nicht geladen.\")}</p", " {ab.stand === NICHT_GEMESSEN ? <p className=\"z6v-hinweis\">{nichtLesbar(ab) ? `${tt(gross(nichtLesbar(ab).kurz))} — ${tt(nichtLesbar(ab).satz)}` : tt(\"Nicht gemessen — der Wochenplan ist nicht geladen.\")}</p"],
+  // A1 (de152eec4da) : le dossier pas encore lu se dit, et le calcul se refait dès qu'il est là au lieu d'attendre cinq minutes
+  ["vorausblickMelden } from \"../../q2/bandPrognose.js\"; /*", "vorausblickMelden } from \"../../q2/bandPrognose.js\"; import { dossierDa, nochOffen } from \"../../q2/vorausNachholen1223.js\"; /*"],
+  ["{ abdeckung: abdeckung4Wochen(bedarf), ablauf", "{ abdeckung: vw.laedt === true ? { stand: NICHT_GEMESSEN, grund: \"laedt\", wochen: [] } : abdeckung4Wochen(bedarf), ablauf"],
+  ["    let lebt = true;\n    const rechne = async", "    let lebt = true, spaeter = 0; const nochmal = (ms) => { clearTimeout(spaeter); if (lebt) spaeter = setTimeout(() => (dossierDa(((quelleRef.current && quelleRef.current()) || {}).vw) ? rechne() : nochmal(1500)), ms); };   // 23.12 : le dossier pas encore lu → on refait dès qu'il est là, sans attendre 5 minutes\n    const rechne = async"],
+  ["vorausblickMelden(r); }", "vorausblickMelden(r); if (nochOffen(r)) nochmal(dossierDa((qv || {}).vw) ? 30000 : 1500); }"],
+  ["clearTimeout(t); clearInterval(iv)", "clearTimeout(t); clearTimeout(spaeter); clearInterval(iv)"],
 ];
 
 describe("③ clé AUS = l'octet de la prod 437ee538df", () => {

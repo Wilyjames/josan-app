@@ -14,7 +14,7 @@ import { clean } from "../../../lib/format.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { anhangOderOhneNetz } from "../../../lib/files.js";
 import { queryClient } from "../../../data/queryClient.js";
-import { materialRepository } from "../repository.js";
+import { materialRepository } from "../repository.js"; import { verlustWort } from "../verlustWort.js"; import { ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { normName, meinMaterial } from "../logic.js";
 import { auditFix1208An } from "../../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (C8, clé fuhrpark:audit_fix_1208)
 import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx";
@@ -64,7 +64,7 @@ export function VerlustMaBlatt({ maName, maId = null, weeks = [], toast, onClose
       await materialRepository.verlustMaMelden({ artikelId, baustelle: bsAnzeige, menge, grund, feststellungsDatum: feststellung || heute,
         fotoId, fotoName: foto ? foto.name : null, wer: maName, maId, clientRequestId: ruf });
       queryClient.invalidateQueries({ queryKey: ["material"] });
-      const wort = "✓ " + tt(VERLUST_MA_TEXTE.gesendet) + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");
+      const wort = verlustWort(ausstehendeSchreibungen(), tt) + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");
       setErfolg(wort);
       if (toast) { toast(wort, ohneNetz ? "warn" : undefined); onClose && onClose(); }
     } catch (e) { setFehler(klartextBreit(tt(e.message))); }

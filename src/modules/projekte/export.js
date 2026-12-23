@@ -150,8 +150,8 @@ export function ntAntragDokument({ projekt, antrag }) {
         ausrichtung: ["l", "r"],
         zeilen: [[tt("NACHTRAG NETTO"), exEuro(s.netto || 0)], [tt("MwSt") + " " + pctDe(s.mwstSatz), exEuro(s.mwst || 0)], [tt("NACHTRAG BRUTTO"), exEuro(s.brutto || 0)]],
       }),
-      textBlock(tt(a.hinweis || ""), "hinweis"),
-      tabelleBlock({ kopf: [tt("Ort, Datum"), tt("Auftragnehmer") + " (" + FIRMA.name + ")", tt("Auftraggeber")], ausrichtung: ["l", "l", "l"], zeilen: [["", "", ""]] }),
+      textBlock(tt(a.hinweis || ""), "hinweis"), ...((a.zeilen || []).some((z) => z.beantragt) ? [textBlock(tt("▶ = mit diesem Antrag beantragt"), "hinweis")] : []),
+      tabelleBlock({ kopf: [tt("Ort, Datum"), tt("Auftragnehmer") + " (" + FIRMA.name + ")", tt("Auftraggeber")], ausrichtung: ["l", "l", "l"], zeilen: [["", "", ""]], zeilenHoehe: 48 }),
     ],
   });
 }

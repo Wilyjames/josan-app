@@ -19,7 +19,9 @@ import { nachweisBefund, psaBefund, unterweisungBefund, bestaetigungBefund, urla
 import ZwillingBefund from "./ZwillingBefund.jsx";
 
 /** Les Schichten du plan, à plat, avec fonction et horaires : [{ maId, name, datum, funktion, zweitfunktion, von, bis, baustelle }]. */
+let planMerker = null;   // A3 23.12 : le plan déplié sert à tous les panneaux d'UN rendu (même objet weeks), puis s'oublie : une semaine changée sur place se relit
 export function planEinsaetze(weeks = []) {
+  if (planMerker && planMerker.weeks === weeks) return planMerker.out;
   const out = [];
   for (const w of Array.isArray(weeks) ? weeks : []) {
     let l = [];
@@ -29,6 +31,8 @@ export function planEinsaetze(weeks = []) {
       if (d) out.push({ maId: e.maId || "", name: e.name || "", datum: isoDay(d), funktion: e.funktion || "", zweitfunktion: e.zweitfunktion || "", von: e.von || "", bis: e.bis || "", baustelle: e.baustelle || "", weekTag: e.weekTag != null ? e.weekTag : (w.tag || null), block: e.block, tag: e.tag });
     }
   }
+  if (!planMerker) setTimeout(() => { planMerker = null; }, 0);
+  planMerker = { weeks, out };
   return out;
 }
 

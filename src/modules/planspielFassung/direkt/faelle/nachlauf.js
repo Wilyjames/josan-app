@@ -46,16 +46,15 @@ export function tankanfrage({ K, FW, H }) {
 
 // 16 · la semaine sans facture la plus ancienne
 export function rechnung({ K, FW, H }) {
-  // C2-UEBUNG 23.12. : dans la semaine en cours, une facture ne peut manquer qu'après un LN accepté (signalPlan : « 1 Werktag nach dem akzeptierten LN ») ; avant,
-  // une Baustelle qui n'avait pas commencé la réclamait déjà. Berichte non lus : rien n'est écarté.
-  const { startF: start, WK } = FW, name = (x) => L((x.daten || {}).objekte)[0] || (x.daten || {}).baustelle || null, glatt = (x) => String(x || '').trim().replace(/\s+/g, ' ').toLowerCase(), belege = linkHaus(K, 'berichte').filter((o) => o.art === 'beleg'), da = new Set(belege.filter((o) => o.zustand === 'ok').map((o) => glatt(o.name)))
-  const al = H.nachFrist(FW.fakten('rechnung_fehlt')).filter((x) => !belege.length || !String(x.id).toLowerCase().includes(WK.toLowerCase()) || !name(x) || da.has(glatt(name(x)))), f = al[0]; if (!f) return null
+  // la règle (LN accepté + 1 Werktag, jamais la semaine en cours) est celle de l'app : ln/rechnungKreis1213.js ; ici on compte ses faits, on n'en écarte aucun
+  const { startF: start, WK } = FW, name = (x) => L((x.daten || {}).objekte)[0] || (x.daten || {}).baustelle || null
+  const al = H.nachFrist(FW.fakten('rechnung_fehlt')), f = al[0]; if (!f) return null
   const bs = name(f), fin = linkHaus(K, 'finanzen').find((o) => o.id === `ergebnis:${bs}`) || null, dw = al.filter((x) => String(x.id).includes(WK.toLowerCase())).length, tag = H.faktTag(f)
   return { id: 'rechnung-fehlt', sorte: 'Rechnung fehlt', titel: al.length === 1 ? 'Für 1 Baustellen-Woche fehlt die Rechnung' : `Für ${al.length} Baustellen-Wochen fehlt die Rechnung`, was: `Die älteste ist ${bs || 'ohne Baustelle'}${tag ? ` vom ${FW.de(tag)}` : ''}. In dieser Woche ${dw === 1 ? 'ist es eine' : dw ? `sind es ${dw}` : 'ist keine dabei'}.`, ursache: (f.daten || {}).ursache || null, ort: 'finanzen', objekt: fin ? fin.id : bs ? `ergebnis:${bs}` : null, objekte: [...new Set(al.slice(0, 12).map(name).filter(Boolean).map((x) => `ergebnis:${x}`))], eintraege: al.map((x) => { const n = name(x), t = H.faktTag(x); return eintrag(n || 'ohne Baustelle', [t ? `Frist ${FW.de(t)}` : null], 'offen', n ? `ergebnis:${n}` : null) }), baustelle: bs, person: null, stunden: null, stundenText: 'nicht gelesen: die Rechnung ist keiner Stunde zugeordnet', frist: tag ? FW.de(tag) : null, fristIso: tag, zustaendig: 'lnb', seit: H.seitWann(al), zustand: 'offen', signal: 'Rechnung zur Woche fehlt', ablauf: FW.ablaufMod('einsatz_zur_rechnung', 4, '2 Werktage'),
     folgen: [start('berichte', 'Der Haken „Rechnung“ fehlt an der Woche.', null, 'wartet'), start('finanzen', 'Das Ergebnis der Baustelle ist unvollständig, solange die Rechnung fehlt.', null, 'offen'), start('projektmanager', 'Die Bilanz des Projekts bleibt unvollständig.', null, 'betroffen'), start('chefin', 'Das Ergebnis der Baustelle ist nur vermutet.', null, 'betroffen')], optionen: [], ohneOption: { text: 'Kein Vorschlag', gruende: ['Rechnungen schreibt ein Mensch in Lexoffice. Der Zwilling meldet nur, was fehlt.'] }, gesten: [{ name: 'RE-Haken (Rechnungsfreigabe) des Tages setzen', ziel: '/?ort=%2Fln' }], ereignisse: H.gemeldet(f) }
 }
 
-// 17 · l'absence sans réponse : commencée d'abord, puis le plus d'heures. Le motif n'est jamais lu ni montré.
+// 17 · l'absence sans réponse : commencée d'abord, puis le plus d'heures. Ses heures : ce que les Schichten perdent sans elle (Rechenkern, comme ses Wege), sinon les siennes. Le motif n'est jamais lu ni montré.
 /** « 04.01.2027 bis 06.01.2027 » (domaenen/antraege.js) → { von, bis } ; « bis offen » : bis = null. */
 const zeitraum = (o) => { const d = String((o.fuenf && o.fuenf.geplant) || '').match(/\d\d\.\d\d\.\d{4}/g) || []; return { von: d[0] ? isoAusDe(d[0]) : null, bis: d[1] ? isoAusDe(d[1]) : null } }
 export function antrag({ K, FW, H }) {

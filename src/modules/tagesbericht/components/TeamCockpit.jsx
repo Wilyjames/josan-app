@@ -15,7 +15,7 @@
 //  Aucun lien vers la paie : ces heures ne vont dans aucun calcul.
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- les fonctions de calcul de l'écran sont exportées pour le banc team-cockpit */
-import { useState } from "react";
+import { nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { heuteIso, MONATE } from "../../../lib/dates.js";
 import { ecranAbwesendAn } from "../../../lib/hotfixEcranRegeln1219.js"; /* I162 (hotfix:ecran_abwesend_1219, AUS = octet) */ import { STATUS_OHNE_BERICHT, STATUS_ERFASST_OHNE_TEXT, STATUS } from "../konstanten.js";
@@ -188,7 +188,7 @@ export function cockpitDaten({ team, von, bis, heute, namen = null, funktionsNam
 
 /** Les tuiles du classeur : la valeur d'équipe, la valeur d'une personne, et (si la règle
  *  le permet) la liste de ses dates. */
-export const KACHELN = Object.freeze([
+const NUR_PLAN = new Set(["mitarbeiter", "soll"]); const ungelesenLeer = (d) => nichtAllesGeladen() && !d.gesamt.erfasst; const teamWert = (k, d) => (ungelesenLeer(d) && !NUR_PLAN.has(k.key) ? "–" : k.team(d)); /* MA-3 23.12 : Berichte nicht gelesen und keiner da → nichts davon ist eine Zahl (auch « 192 offen » nicht) */ export const KACHELN = Object.freeze([
   { key: "mitarbeiter", label: "Mitarbeiter", team: (d) => zahlText(d.personen.length), person: (p) => p.funktionen.join(" · ") || tt("Keine Funktion") },
   { key: "erfasst", label: "erfasste Tage", team: (d) => zahlText(d.gesamt.erfasst), person: (p) => zahlText(p.k.erfasst), daten: "erfasst",
     hinweis: (d) => (d.gesamt.wochenende ? "+ " + zahlText(d.gesamt.wochenende) + " " + tt("am Wochenende") : "") },
@@ -308,10 +308,10 @@ function SektionKopf({ titel, meta, id }) {
 function TeamCockpitDesign({ daten: d, filter, onFilter, onPersonOeffnen, onMonatOeffnen }) {
   const kachel = (key) => {
     const k = KACHELN.find((x) => x.key === key);
-    const t = wertTeile(k.team(d));
-    return { key, label: tt(k.label), wert: k.team(d), zahl: t.zahl, einheit: t.einheit,
-      hinweis: k.hinweis ? k.hinweis(d) : (HAUPT_UNTER[key] && HAUPT_KACHELN.includes(key) ? HAUPT_UNTER[key](d) : ""),
-      balken: key === "quote" ? anteil(d.gesamt.quote) : null };
+    const t = wertTeile(teamWert(k, d));
+    return { key, label: tt(k.label), wert: teamWert(k, d), zahl: t.zahl, einheit: t.einheit,
+      hinweis: ungelesenLeer(d) ? "" : k.hinweis ? k.hinweis(d) : (HAUPT_UNTER[key] && HAUPT_KACHELN.includes(key) ? HAUPT_UNTER[key](d) : ""),
+      balken: key === "quote" && !ungelesenLeer(d) ? anteil(d.gesamt.quote) : null };
   };
   const bezug = d.monate[d.bezugIdx];
   const karten = d.personen.map((p) => {
@@ -357,7 +357,7 @@ function TeamCockpitDesign({ daten: d, filter, onFilter, onPersonOeffnen, onMona
 export function TeamCockpitAnsicht({ daten, filter = null, onFilter, onPersonOeffnen, onMonatOeffnen }) {
   if (designAn()) return <TeamCockpitDesign daten={daten} filter={filter} onFilter={onFilter} onPersonOeffnen={onPersonOeffnen} onMonatOeffnen={onMonatOeffnen} />;
   const d = daten;
-  const kacheln = KACHELN.map((k) => ({ key: k.key, label: tt(k.label), wert: k.team(d), hinweis: k.hinweis ? k.hinweis(d) : teamLesbarZusatz(k.key, d).replace(/^ · /, "") }));
+  const kacheln = KACHELN.map((k) => ({ key: k.key, label: tt(k.label), wert: teamWert(k, d), hinweis: ungelesenLeer(d) ? "" : k.hinweis ? k.hinweis(d) : teamLesbarZusatz(k.key, d).replace(/^ · /, "") }));
   const bezug = d.monate[d.bezugIdx];
   const karten = d.personen.map((p) => ({
     profil_id: p.profil_id, name: p.name, farbe: p.farbe, funktionen: p.funktionen,

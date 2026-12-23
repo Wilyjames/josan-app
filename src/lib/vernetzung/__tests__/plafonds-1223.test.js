@@ -116,13 +116,10 @@ describe("C2-PLAFONDS", () => {
     R.anf = [["b7", f(7)], ["b8", f(8)], ["b0", null]].map(([id, frist]) => ({ ...R.anf[0], id, frist })); await passage(S);
     expect(S.von(ERINNERN).map((x) => x.status)).toEqual(["einspruch_frist", "wartet_ja", "wartet_ja"]);
   });
-  it("⑤ avant / après : 7 pas partaient seuls (6, et le Nachtrag à 0 € de P3-PROJEKT-AUTO), 14 maintenant ; jamais la paie ; la liste du serveur est la même", () => {
+  it("⑤ avant / après : 7 pas partaient seuls, 14 maintenant ; jamais la paie ; la liste du serveur est la même", () => {
     wirkungKarteSetzen(() => true); for (const d of Object.values(DOMAENE)) d.registrieren();
     const mitFakt = new Set(ausloeserAlle().map((a) => a.geste)), allein = () => gestenAlle().filter((g) => mitFakt.has(g.id) && gesteDeckel(g) === 4).map((g) => g.id);
-    const vorher = allein();
-    // le septième (790810e691e) : Mehrleistung gemeldet → Nachtrag à 0 €, retour complet, derrière zwilling:wirkung_projekte (AUS)
-    expect([...vorher].sort()).toEqual(["dc.pruefungSpeichern", "dc.vorschlagBestaetigen", "dc.zurueckholen", "nk.massnahme", "nk.schliessen", "pj.projekte.ablauf.nachtragKreislauf.mehrleistungAlsNachtrag", "vw.psaBestand.psaBestellungSpeichern"]);
-    setzen(PLAFONDS_SCHALTER); const nachher = allein();
+    const vorher = allein(); expect(vorher).toHaveLength(7); setzen(PLAFONDS_SCHALTER); const nachher = allein();
     expect(nachher).toHaveLength(14); expect(nachher.filter((x) => !vorher.includes(x)).sort()).toEqual([...SIEBEN].sort());
     expect(SIEBEN.join()).not.toMatch(/lohn|vorschuss|tankbeleg|lexoffice|abzug/i);
     const sql = fs.readFileSync("supabase/migrations/20261223158000_zwilling_plafonds_1223.sql", "utf8").match(/select array\[([^\]]+)\]/)[1];

@@ -123,7 +123,7 @@ describe("Banc crise ch. 09 — une panne et un lit manquant", () => {
     expect(v.suche).toHaveLength(1);
     expect(v.suche[0]).toMatchObject({ anreise: "2026-12-15", abreise: "2026-12-16", personen: 1, bucht: false, externeSuche: "aus" });
     expect(v.suche[0].links.map((l) => l.key)).toEqual(["booking", "airbnb"]);
-    expect(v.suche[0].fiche).toContain("Anreise: 2026-12-15");
+    expect(v.suche[0].fiche).toContain("Anreise: 15.12.2026");
   });
   it("ensemble : A et B prêts, C à confirmer (location + lit) — aucune réservation, copie seulement", () => {
     const g = ressourcenPruefen({ fahrzeug: { ...krise(), quellen: Q }, betten: { bedarfe: [bettBedarfC], unterkuenfte: unterkuenfteC, werkzeuge: { suchLinks, suchFiche } } });

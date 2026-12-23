@@ -199,7 +199,7 @@ describe("R06 · le Monatsabschluss et la matrice réglable", () => {
     // mois quand même : la décision de l'administrateur était annulée.
     await expect(abschlussRepository.schliessen({
       monat: MONAT, akteur: "Lohn", rolle: "lohn", schreibRechte: OHNE_LOHN,
-    })).rejects.toThrow(/schliessen einen Monat/);
+    })).rejects.toThrow(/schließen einen Monat/);
     expect(await abschlussRepository.istGeschlossen(MONAT), "le mois est resté ouvert").toBe(false);
   });
 
@@ -207,7 +207,7 @@ describe("R06 · le Monatsabschluss et la matrice réglable", () => {
     // La Verwaltung n'est PAS dans la liste standard : sans surcharge, refus.
     await expect(abschlussRepository.schliessen({
       monat: MONAT, akteur: "Verwaltung", rolle: "verwaltung",
-    })).rejects.toThrow(/schliessen einen Monat/);
+    })).rejects.toThrow(/schließen einen Monat/);
     // Avec la surcharge que la GF a enregistrée, la porte s'ouvre.
     const a = await abschlussRepository.schliessen({
       monat: MONAT, akteur: "Verwaltung", rolle: "verwaltung", schreibRechte: MIT_VERWALTUNG,
@@ -267,7 +267,7 @@ describe("R06 · le Monatsabschluss et la matrice réglable", () => {
     await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Skript" }))
       .rejects.toThrow(/Rolle fehlt/);
     await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Verw", rolle: "verwaltung" }))
-      .rejects.toThrow(/schliessen einen Monat/);
+      .rejects.toThrow(/schließen einen Monat/);
     expect(await abschlussRepository.istGeschlossen(MONAT), "aucun des deux n'a figé le mois").toBe(false);
   });
 

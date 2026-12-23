@@ -102,14 +102,24 @@ export function zellEintrag(conf2, tag, zellName, maId) {
  *  sous `bestaetigung:zellname_fiche_1121` AN, l'entrée écrite sous la fiche pour CETTE cellule (même maId, même nom de
  *  cellule, `zelleFiche: true`) se fusionne Schicht par Schicht, la plus récente vaut, à égalité `basis`. AUS, ou sans
  *  maId, ou sans entrée de fiche : `basis` tel quel. Avant, la lecture A22 REMPLAÇAIT zellEintrag au lieu de s'y ajouter. */
-export function mitFicheEintrag(basis, conf2, tag, zellName, maId) {
+//  23.12 : le Wochenplan posait cette question une fois par Schicht, en relisant à chaque fois TOUTES les réponses de
+//  TOUTES les semaines (un sixième du changement de semaine). `merken` : la carte est celle de la porte (un objet neuf à
+//  chaque lecture, jamais changé en place) — ses entrées de fiche sont relevées une fois.
+const FICHEN = new WeakMap();
+function fichenSchluessel(karte, merken) {
+  if (!merken) return Object.keys(karte);
+  let l = FICHEN.get(karte);
+  if (!l) { l = Object.keys(karte).filter((k) => { const e = karte[k]; return e && typeof e === "object" && e.zelleFiche === true; }); FICHEN.set(karte, l); }
+  return l;
+}
+export function mitFicheEintrag(basis, conf2, tag, zellName, maId, merken = false) {
   if (!zellnameFicheAn() || !id(maId)) return basis;
   const karte = conf2 || {};
   let fiche = null;
   try {
     const keys = ficheKeys(karte); if (!keys.length) return basis;
     const praefix = `${tag}_`, zn = namensSchluessel(zellName), m = id(maId);
-    for (const kk of keys) {
+    for (const kk of merken ? fichenSchluessel(karte, merken) : keys) {
       if (!kk.startsWith(praefix)) continue;
       const e = karte[kk];
       if (e && e !== basis && typeof e === "object" && e.zelleFiche === true && id(e.maId) === m && namensSchluessel(e.zelle) === zn) { fiche = e; break; }

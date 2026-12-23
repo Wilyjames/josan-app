@@ -7,7 +7,7 @@
 //  paie passe par les mécanismes existants (Vorschlag, Zuweisung, Cockpit,
 //  bascule « pendeln », règles n°64/n°104).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { abwesenheitSuchQuellen, abwSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */ import { darfResturlaubLesen, resturlaubJeName } from "../resturlaub.js"; import { sGet } from "../../../lib/storage.js"; import { luAn, LU_SCHALTER } from "../luSchalter.js";   // P1 P40 · QCM ABW.1
+import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { AbwesenheitenLage } from "../../verwaltung/components/PersonalLage.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { abwesenheitSuchQuellen, abwSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */ import { darfResturlaubLesen, resturlaubJeName } from "../resturlaub.js"; import { sGet } from "../../../lib/storage.js"; import { luAn, LU_SCHALTER } from "../luSchalter.js";   // P1 P40 · QCM ABW.1
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js"; import { feiertageZeitraum } from "../wirkung.js";
@@ -43,9 +43,9 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle, fam, rest = null
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{icon}</span>
-        <span className="sec-t">{titel} ({sichtbar.length})</span></div>
+        <span className="sec-t">{titel} ({zahlOderStrich(sichtbar.length)})</span></div>
       <div className="sec-b">
-        {!sichtbar.length && <div className="hint">{tt("Niemand — zurzeit keine Einträge.")}</div>}
+        {!sichtbar.length && <div className="hint">{tt(oderLuecke("Niemand — zurzeit keine Einträge."))}</div>}
         {/* 04.09.2026, ronde RESPONSIVE — CINQ COLONNES NE TIENNENT PAS DANS
             390 px. Le cadre garde `.table-scroll` (loi L3, et les sondes lisent
             `.table-scroll table`) et prend en plus la forme carte : sous 620 px
@@ -141,7 +141,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
         antragId: f.antragId, status, grund: grund[f.antragId] || null, akteur,
         drole, schreibRechte,
       });
-      queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
+      queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); queryClient.invalidateQueries({ queryKey: ["vertretung"] });
     } catch (e) {
       // Le message de la porte, mot pour mot — « Monat 2026-08 ist
       // abgeschlossen … » nomme LE mois, et un refus muet ferait croire au clic.
@@ -169,7 +169,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
       await verwaltungRepository.einsatzFreigabeZurueckziehen({
         antragId: f.antragId, grund: (a.text || "").trim(), akteur, drole, schreibRechte,
       });
-      queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
+      queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); queryClient.invalidateQueries({ queryKey: ["vertretung"] });
       toast && toast(tt("Entscheidung zurückgenommen — die Freigabe ist wieder offen"));
     } catch (e) {
       toast && toast(tt((e && e.message) || "Zurücknehmen fehlgeschlagen"), "err");
@@ -179,7 +179,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
 
   if (q.isError) return <div className="hint orange" role="status" data-testid="einsatzfreigaben-nicht-geladen">⚠ {tt("Einsatz-Freigaben nicht geladen — offene Konflikte werden hier nicht angezeigt.")} <button type="button" className="btn-ghost sm" onClick={() => q.refetch()}>{tt("Erneut laden")}</button></div>;   /* rev 1111 D3 : une lecture ratée ne se lit pas comme « rien à trancher » */ if (!offen.length && !entschieden.length) return null;   // M9 (30.11) : hint orange, l'avertissement de la maison, comme la couche HINTORANGE (hier : hint warn, sans règle)
   return (
-    <section className="sec">
+    <section className="sec" data-anker="einsatzfreigaben">
       <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
         <span className="sec-t">{tt("EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT")} ({offen.length})</span>
       </div>
@@ -522,7 +522,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
      (`hoch474-abwesenheiten`, 1 cit., V3 ; décision ④, forme K16), comme
      `BilanzSchirm.jsx:39`. */
   return (
-    <div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">{suchKopf}
+    <div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">{suchKopf}<AbwesenheitenLage liste={liste} heuteWeg={heute} antraege={antraege} weeks={(data && data.weeks) || null} mitarbeiter={(data && data.stammdaten && data.stammdaten.mitarbeiter) || undefined} heute={heuteTag} gelesen={!abwUngelesen} drole={drole} freigabeDarf={darfEntscheiden} auDarf={!!setAntraege} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📅")}</span>
           <span className="sec-t">{tt("ABWESENHEITEN — WER FEHLT WANN")}</span>

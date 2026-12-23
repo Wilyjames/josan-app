@@ -95,9 +95,9 @@ function uebergabeZeilen(p) {
   ];
 }
 /** La police qui vaut aujourd'hui, sinon la dernière : échéance et numéro, puis le Beitrag. `darf` : l'écran « Versicherung » est ouvert à ce profil. */
-function policeZeilen(police, tag, darf) {
-  if (!police.length) return [];
-  if (!darf) return [bed("police", "Vertrag und Beitrag der Versicherung: für dein Profil nicht freigegeben", null)];
+function policeZeilen(police, tag, darf, zu) {
+  if (!police.length && !zu) return [];
+  if (!darf || zu) return [bed("police", "Vertrag und Beitrag der Versicherung: für dein Profil nicht freigegeben", null)];
   const gilt = (v) => !!tag && (!tagAus(v.von) || tagAus(v.von) <= tag) && (!tagAus(v.bis) || tagAus(v.bis) >= tag), bis = (v) => tagAus(v.bis) || "9999";
   const v = [...police].sort((a, b) => gilt(b) - gilt(a) || bis(b).localeCompare(bis(a)))[0], nr = txt(v.versicherungsnummer), b = zahl(v.beitrag), jan = zahl(v.beitragBisJanuar);
   return [
@@ -126,9 +126,9 @@ function fahrtZeilen(F, fid, tag) {
   ];
 }
 /** ADAC, coûts de l'année, événements, papiers : ce qui est écrit a sa ligne ; ce qui manque et ce que ce profil ne voit pas tiennent chacun en une. null : la partie n'a pas été lue. */
-function akteZeilen(f, { kosten, ereignisse, papiere }, tag, rechte) {
+function akteZeilen(f, { kosten, ereignisse, papiere }, tag, rechte, nurTeil) {
   const fid = txt(f.id), leer = [], zu = [], stumm = [], aus = [], jahr = txt(tag).slice(0, 4), R = liste(rechte);
-  const teil = (ansicht, wort, l, sagen) => { if (!R.includes(ansicht)) zu.push(wort); else if (!l) stumm.push(wort); else if (!l.length) leer.push(wort); else aus.push(sagen(l)); };
+  const teil = (ansicht, wort, l, sagen) => { if (!R.includes(ansicht) || nurTeil.includes(ansicht)) zu.push(wort); else if (!l) stumm.push(wort); else if (!l.length) leer.push(wort); else aus.push(sagen(l)); };
   const bis = tagAus(f.adacBis);
   teil("fzadac", "ADAC-Schutz", f.adac ? [f] : [], () => bed("adac", !bis ? "ADAC-Schutz eingetragen, Ende nicht eingetragen" : tag && bis < tag ? `ADAC-Schutz abgelaufen am ${datumDe(bis)}` : `ADAC-Schutz bis ${datumDe(bis)}`, null));
   teil("fzkosten", `Kosten ${jahr}`, kosten && kosten.filter((k) => txt(k.fahrzeugId) === fid && txt(k.datum).startsWith(jahr) && zahl(k.betrag) > 0), (l) => { const z = neueste(l, (k) => k.datum); return bed("kosten", `Kosten ${jahr}: ${euro(l.reduce((n, k) => n + zahl(k.betrag), 0))} in ${mehr(l.length, "Eintrag", "Einträgen")}, zuletzt ${KOSTENART[txt(z.art)] || "Sonstiges"} am ${datumDe(z.datum)}`, null); });
@@ -155,6 +155,8 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   const VS = teil("versicherungen", "Versicherungen"), PK = teil("protokolle", "Übernahme-Protokolle"), AN = teil("fahrzeugAnfragen", "Fahrzeug-Anfragen");
   const FS = U ? (istObj(U.fuehrerscheine) ? U.fuehrerscheine : L.fehlt("Führerscheine")) : null;
   const nurObj = (x) => (Array.isArray(x) ? x.filter(istObj) : null), akte = { kosten: nurObj(U && U.kfzKosten), ereignisse: E, papiere: nurObj(U && U.dokumente) };
+  // le serveur a donné la clé « en partie » : sans ces trois listes. Leur vide n'est pas « noch nicht eingetragen »
+  const nurTeil = ["teil", "zu"].includes(istObj(L.q.serverSicht) ? L.q.serverSicht["state:fuhrpark"] : null) ? ["fzkosten", "fzversicherung", "fzereignis"] : [];
   if (!tag) L.fehlt("Heutiger Tag");
   if (!g) L.fehlt("Kalenderwoche");
   const P = personen(profil, selbst, L.q.mitarbeiter), geste = gestenMacher(rechte);
@@ -215,8 +217,8 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         bed("fahrer", jetzt ? `Fahrer: ${nameVon(jetzt)}` : "Kein Fahrer", jetzt ? "ok" : null),
         jetzt && P.team && bed("schein", mitten ? `Führerschein nur bis ${datumDe(plusTage(mitten, -1))}` : fs === true ? "Führerschein gültig" : fs === "blockiert" ? "Führerschein abgelaufen" : fs === false ? "Führerschein fehlt" : "Führerschein", fs === false || mitten ? "blockiert" : fs),
         jetzt && bed("uebernahme", uebernommen ? "Übernahme unterschrieben" : "Übernahme nicht unterschrieben", uebernommen),
-        ...(P.team && letzte ? uebergabeZeilen(letzte) : []), ...(P.team ? policeZeilen(police, tag, liste(rechte).includes("fzversicherung")) : []),
-        ...(P.team ? [...fahrtZeilen(L.q.fahrten, fid, tag), ...akteZeilen(f, akte, tag, rechte)] : []),
+        ...(P.team && letzte ? uebergabeZeilen(letzte) : []), ...(P.team ? policeZeilen(police, tag, liste(rechte).includes("fzversicherung"), nurTeil.length > 0) : []),
+        ...(P.team ? [...fahrtZeilen(L.q.fahrten, fid, tag), ...akteZeilen(f, akte, tag, rechte, nurTeil)] : []),
         zahl(f.verbrauch) > 0 && bed("verbrauch", `Verbrauch: ${zahlDe(zahl(f.verbrauch))} Liter auf 100 km`, null),
       ],
       geplant: !Z ? null : wochen.length ? (wochen.some((x) => x.zustand === "vergeben") ? `Vergeben an ${wochen.filter((x) => x.zustand === "vergeben").length} von 7 Tagen: ${wochen.map((x, i) => (x.zustand === "vergeben" ? WOCHENTAG[i] : null)).filter(Boolean).join(", ")}.` : "Diese Woche niemandem zugeteilt.") : null,

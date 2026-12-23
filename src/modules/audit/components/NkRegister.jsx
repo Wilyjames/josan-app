@@ -31,7 +31,7 @@
 //  AUCUN NOMBRE DANS UNE PHRASE. Les comptes vivent dans leur pastille, à
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
-import { useCallback, useInsertionEffect, useMemo, useRef, useState } from "react";
+import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useCallback, useInsertionEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { NkWirksamkeitPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort, nkSchreibFehler } from "../nkGeste.js";   // R3.4 Q1 ; G20 (24 #7) : le refus du serveur en mots allemands
 import { tt } from "../../../i18n.js"; import NkFoto1214 from "./NkFoto1214.jsx";   // ULTRA 14.12 · zwilling:uploads_verbunden_1214
@@ -241,7 +241,7 @@ export default function NkRegister({
             >
               <span>{tt(f.wort)}</span>
               {zaehler
-                ? <span className="nk-f-z">{zaehler[f.code]}</span>
+                ? <span className="nk-f-z">{zahlOderStrich(zaehler[f.code])}</span>
                 : <span className="nk-f-z nk-f-stumm">{tt("nicht gemessen")}</span>}
             </button>
           ))}
@@ -304,7 +304,7 @@ export default function NkRegister({
             ))}
           </ul>
           : <p className="nk-leer" data-anker="nk.leer">
-            {tt("Das Register wurde gelesen: zu diesem Filter steht nichts offen.")}
+            {tt(oderLuecke("Das Register wurde gelesen: zu diesem Filter steht nichts offen."))}
           </p>}
     </div>
   );

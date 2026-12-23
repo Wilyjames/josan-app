@@ -1,0 +1,16 @@
+/* S6-PLANEN (23.12.2026) : le Prüfassistent smart, clé josan:zwilling_eins_1223. Couleurs et tailles de la maison (styles.js). */
+.psp-vorschau { display: grid; gap: var(--sp-1); padding: var(--sp-3); margin-block: var(--sp-3); border-radius: var(--r-s); background: var(--st-warn-fl); color: var(--tinte); font-size: var(--fs-md); }
+.psp-satz { margin: 0; font-size: var(--fs-md); line-height: 1.5; color: var(--tinte); overflow-wrap: anywhere; }
+.psp-leise { color: var(--tx-muted); }
+.psp-titel { margin: 0; font-size: var(--fs-md); font-weight: 700; line-height: 1.4; color: var(--tinte); }
+.psp-frage { display: grid; gap: var(--sp-2); margin-block: var(--sp-3); min-width: 0; }
+.psp-feld { display: flex; gap: var(--sp-2); min-width: 0; }
+.psp-feld > input { flex: 1; min-width: 0; }
+.psp-antwort { display: grid; gap: var(--sp-2); justify-items: start; padding: var(--sp-3); border: 1px solid var(--linie); border-radius: var(--r-s); min-width: 0; }
+.psp-liste { list-style: none; margin: 0; padding: 0; width: 100%; }
+.psp-zeile { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); width: 100%; padding: var(--sp-2) 0; border: 0; border-bottom: 1px solid var(--linie); background: none; color: var(--tinte); font: inherit; font-size: var(--fs-md); line-height: 1.5; text-align: start; overflow-wrap: anywhere; }
+button.psp-zeile { min-height: var(--tap); cursor: pointer; }
+.psp-akt { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }   /* eigene Klasse im Lohn : pa2-akt gehört den Plan-Schirmen (telPremium T4) */
+.psp-geste { display: grid; gap: var(--sp-2); justify-items: start; margin-top: var(--sp-2); min-width: 0; }
+.psp-mehr { width: 100%; font-size: var(--fs-md); }
+.psp-mehr > summary { display: flex; align-items: center; min-height: var(--tap); cursor: pointer; color: var(--tx-muted); font-weight: 700; }

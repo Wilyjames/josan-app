@@ -28,13 +28,14 @@ export function warteliste({ vor, id = "id", senden, verzug = 2000 }) {
     return true;
   };
   const ohne = (uid, x) => lesen(uid).filter((e) => e[id] !== x);
+  const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   async function nachholen() {
     const uid = await uidJetzt(); let da = 0;
     for (const e of lesen(uid)) {
-      try { await porte(e); da++; schreiben(uid, ohne(uid, e[id])); }
+      try { await porte(e); da++; schreiben(uid, lesen(uid).filter((x) => x[id] !== e[id] || !gleich(x, e))); }   // changé pendant l'envoi : la nouvelle réponse reste et part au tour suivant
       catch (err) {
         if (istNetzAusfall(err)) break;
-        schreiben(uid, lesen(uid).map((x) => (x[id] === e[id] ? { ...x, fehler: String((err && err.message) || "Nicht gespeichert").slice(0, 200) } : x)));
+        schreiben(uid, lesen(uid).map((x) => (gleich(x, e) ? { ...x, fehler: String((err && err.message) || "Nicht gespeichert").slice(0, 200) } : x)));
       }
     }
     return da;
@@ -42,7 +43,7 @@ export function warteliste({ vor, id = "id", senden, verzug = 2000 }) {
   const w = {
     /** Envoyer ; sans réseau, garder sur l'appareil → { wartet: true }. Si l'appareil ne peut rien garder, l'erreur remonte. */
     async sendenOderWarten(eintrag) {
-      try { return await porte(eintrag); }
+      try { const r = await porte(eintrag); const uid = eintrag[id] ? await uidJetzt() : null; if (lesen(uid).some((e) => e[id] === eintrag[id])) schreiben(uid, ohne(uid, eintrag[id])); return r; }   // arrivé : une réponse plus ancienne au même geste ne part plus
       catch (e) {
         if (!istNetzAusfall(e) || !eintrag[id]) throw e;
         const uid = await uidJetzt(); const sauber = Object.fromEntries(Object.entries(eintrag).filter(([, v]) => v != null));

@@ -11,6 +11,8 @@ const HIN = fs.readFileSync(`${SUPA}/migrations/20261223160000_planspiel_rechte_
 const ZURUECK = fs.readFileSync(`${SUPA}/rollback/20261223160000_planspiel_rechte_1223_inverse.sql`, "utf8");
 const SATZ = { tief: "Soll, Abläufe und Motoren stellt nur der Administrator ein.", einstellen: "Freigeben kann der Administrator.", simulieren: "Freigeben kann der Administrator." };
 const db = await weltHolen(); const q = async (s, p) => (await db.query(s, p)).rows;
+// die späteren Migrationen, die auf dieser stehen, zuerst zurück (in dieser Reihenfolge) : hier wird 160000 allein geprüft
+for (const n of ["20261223662000_zwilling_ja_nur_zustaendige_1223", "20261223160200_planspiel_stopp_saetze_1223"]) await db.exec(fs.readFileSync(`${SUPA}/rollback/${n}_inverse.sql`, "utf8"));
 const karte = { ...(await q("select value from public.app_config where key = 'read_from'"))[0].value, ...(process.env.KARTE ? kartelesen(process.env.KARTE) : {}) };
 const schalter = (an) => db.query("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify({ ...karte, "planspiel:rechte_1223": an ? "an" : "aus" })]);
 let rot = 0; const soll = (ok, was) => { if (!ok) rot += 1; console.log((ok ? "✓ " : "✗ ") + was); };
@@ -79,6 +81,6 @@ await db.exec(HIN); soll(JSON.stringify(await texte()) === JSON.stringify(mit), 
 await db.exec(ZURUECK); const ohneMig = await texte(); await schalter(false); const gestern = await alle();
 const anders = Object.keys(aus).filter((k) => aus[k] !== gestern[k]); soll(!anders.length, `AUS = vor der Migration : ${Object.keys(aus).length} Urteile`); anders.slice(0, 20).forEach((k) => console.log("    ", k, "|", gestern[k], "→", aus[k]));
 await db.exec(HIN); const wieder = await texte(); soll(JSON.stringify(wieder) === JSON.stringify(mit), "Umkehr, dann wieder hin : derselbe Stand"); 
-soll(!Object.values(ohneMig).some((d) => /planspiel_(tief|einstellen|simulieren|wer|darf)/.test(d)), "nach der Umkehr nennt keine Funktion mehr die Wachen");
+soll(!Object.values(ohneMig).some((d) => !/to_regprocedure\(.public\.planspiel_darf_fuer/.test(d) && /planspiel_(tief|einstellen|simulieren|wer|darf)/.test(d)), "nach der Umkehr nennt keine Funktion mehr die Wachen (149100 fragt nur, wenn es sie gibt)");
 if (process.env.VORHER) { const v = Object.fromEntries(JSON.parse(fs.readFileSync(process.env.VORHER, "utf8")).map((x) => [x.sig, x.def])); const u = Object.keys(v).filter((k) => ohneMig[k] !== undefined && ohneMig[k] !== v[k]); soll(!u.length, `nach der Umkehr wortgleich mit dem Stand davor (${Object.keys(v).length}) ${u.slice(0, 5)}`); }
 console.log(rot ? `${rot} ROT` : "alles grün"); process.exit(rot ? 1 : 0);

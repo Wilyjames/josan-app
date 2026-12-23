@@ -41,7 +41,7 @@
 //  LA TRACE VIENT APRÈS L'ÉCRITURE, jamais avant, et un échec de trace ne
 //  défait pas une écriture réussie (doctrine B : la file réessaie).
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository, versionVergessen } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -62,6 +62,9 @@ export const REGISTER_BEREICH = "dateien";
 function invalidateRegister() {
   try { queryClient.invalidateQueries({ queryKey: ["dokumentregister"] }); } catch { /* hors React */ }
 }
+
+/** C2-BLOCKADEN 23.12 : le serveur vient d'écrire les Zeiger lui-même ; la version connue ici est périmée, la prochaine lecture repart du serveur. */
+export async function registerNeuLesen() { versionVergessen(REGISTER_ZEIGER_KEY, false); await liesZeiger(); invalidateRegister(); }
 
 /** Les fiches du magasin. Un magasin jamais écrit rend `[]` — et c'est la
  *  vérité : il n'y a aucune fiche, pas « on ne sait pas ». Une valeur d'une

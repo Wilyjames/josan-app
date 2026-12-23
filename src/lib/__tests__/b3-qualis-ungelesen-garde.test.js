@@ -93,6 +93,12 @@ const ERLAUBT = {
   // Le livre « Verwaltung » déclare `qualis` dans sa forme mais ne le lit pas
   // (`buecher/verwaltung.js`) : famille 3, un `[]` n'y compte ni ne juge rien.
   "modules/dokumentation/repository.js": ["lecture-repli-liste-vide"],
+  // K1, 22.12 (planspiel:ville_module_planung_1222) : `kv(clé, [])` lit par sGetStand et LÈVE NichtGelesen quand la lecture est tombée
+  // (`r.gefallen`) ; `[]` n'est rendu que pour une clé LUE et vide. Vérifié plus bas dans son texte.
+  // S1-FRAGEN, 23.12 : `kv(clé, [])` est `schluesselLesen`, qui rend `null` quand la lecture est tombée ou pas fraîche ; `[]` seulement pour une
+  // clé LUE et vide. Vérifié plus bas dans son texte.
+  "modules/assistent/wissen/fragen-quellen/mitarbeiter.js": ["lecture-repli-liste-vide"],
+  "modules/assistent/wissen/fragen-quellen/projekte.js": ["lecture-repli-liste-vide"],
 };
 
 const quelltexte = () => {
@@ -205,7 +211,9 @@ export const HOTE_LIGNES = [
     nachher: `qualis={props.qualis}/>}` },
   { id: "vorschau",
     vorher: `qualis:qualis&&qualis.length?qualis:null,projekte:null,jetzt:new Date()}),`,
-    nachher: `qualis,projekte:null,jetzt:new Date(),maFunktionen:vw.maFunktionen}),` },
+    nachher: `qualis,projekte:null,jetzt:new Date(),maFunktionen:vw.maFunktionen}),`,
+    // C2-SPERRE lot 1 (23.12) a ajouté maFunktionen à la suite : la ligne posée est là, `qualis` tel quel (null = pas lu)
+    posee: (text) => text.includes("    qualis,projekte:null,jetzt:new Date(),maFunktionen:vw.maFunktionen}),") },
   { id: "cockpit",
     vorher: `(qualis||[]).forEach(qq=>{if(!qq.ablauf)return;const dl=Math.floor((revDate(qq.ablauf)-today0())/86400000);`,
     nachher: `if(!Array.isArray(qualis))warns.push({t:tt("Nachweise noch nicht gelesen — Ablaufdaten nicht geprüft"),c:C.amber,ziel:{view:"stamm"}});\n  (Array.isArray(qualis)?qualis:[]).forEach(qq=>{if(!qq.ablauf)return;const dl=Math.floor((revDate(qq.ablauf)-today0())/86400000);` },
@@ -309,6 +317,8 @@ describe("GARDE · B3 — aucune lecture de state:qualis ne transforme « pas lu
     }
     expect(fehler, fehler.join("\n")).toEqual([]);
     expect(dateien.find((d) => d.rel === "modules/planspiel1215/host/plan1222/ville-module-planung/quellen.js").text).toContain("if (!r || r.gefallen) throw new NichtGelesen(WORT[key] || key);\n    if (r.wert == null && !KANN_FEHLEN.includes(key)) throw new NichtGelesen(WORT[key] || key);");
+    expect(dateien.find((d) => d.rel === "modules/statistik/baustellenKosten1222.js").text).toContain("const v = await sGet(k, null); return !frischGelesen(k) || leseFehlerFuer(k) ? null : v ?? leer;");
+    expect(dateien.find((d) => d.rel === "modules/assistent/wissen/fragen-quellen/grund.js").text).toContain("return schluesselLesen(k, leer);");
   });
 
   it("chaque exception écrite est RÉELLE : elle sert encore (sinon on la retire)", () => {

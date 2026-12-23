@@ -25,7 +25,7 @@ import { NUR_SUIVI_ROLLEN } from "../lohn/rechte.js";
 import { PSA, PSA_BASE, SAFE, SAFE_BASE } from "../../lib/psa.js";
 import React from "react";
 import RechteMatrix from "../rechte/RechteMatrix.jsx";
-import { STAMM_ORDNUNG, zielStundenNormal } from "./stammSchirm.js"; import { faul } from "../../components/FaulerBildschirm.jsx"; import { wasFehltAn } from "../standardwerte/wasFehltRein.js";
+import { STAMM_ORDNUNG, zielStundenNormal } from "./stammSchirm.js"; import { faul } from "../../components/FaulerBildschirm.jsx"; import { wasFehltAn } from "../standardwerte/wasFehltRein.js"; import { darfListe, listeEinlesenAn } from "./listeEinlesen/schalter.js";
 import StammFaulBlock from "./StammFaulBlock.jsx"; import StammMaZeile from "./StammMaZeile.jsx"; import { stammMaZeileSofort } from "./stammMaZeilenSchalter.js";   // 18.11 LENTEUR : perf:stamm_ma_zeilen (AUS) — les lignes Mitarbeiter loin de l'écran attendent
 import StammKopf from "./StammKopf.jsx"; import { andererWeg, einladungSatz, serienWache, versandTon } from "./mailNichtRaus1223.js";   // P6 23.12 : le mail de connexion pas parti
 import { StundensatzAbweichungen } from "../lohn/components/StundensatzMatrix.jsx";
@@ -55,7 +55,7 @@ import { austrittLohnMelden } from "./austrittLohnGlocke.js";   // L8 v2 (30.11,
 import OnboardingCheckliste from "./OnboardingCheckliste.jsx";   // F4 vague 3 (30.11, C50) : verwaltung:onboarding_checkliste_1130 (AUS)
 import { rechteGeladen, schreibListeSetzen } from "../../lib/rechte.js";
 import { rechteKatalogEinmal } from "../../lib/rechteKatalogEinmal.js";
-import { sGet, schreibFehlerText } from "../../lib/storage.js"; import { krankAmAustrittHinweis } from "../lohn/krankAmAustritt.js";
+import { sGet, schreibFehlerText } from "../../lib/storage.js"; import { krankAmAustrittHinweis } from "../lohn/krankAmAustritt.js"; import { austrittPlanMelden, planBleibtSatz } from "./austrittPlan1223.js";
 import { stammNeueFiche } from "../verwaltung/neueFiche.js";
 import { schalterAn as stammSchalterAn } from "../../data/backendFlag.js";
 import { FIX_GROS1, kaskadeFehlerText, schichtenMitFunktion } from "../../lib/fixGros1.js"; import { geprueftSchreiben } from "../lohn/stammdatenRueckleser.js";   // gros-1 (08.12) : interrupteur read_from["stamm:fix_gros1_1208"], AUS = comme avant
@@ -64,11 +64,11 @@ import { standardRollen } from "../../lib/rechteKatalog.js";
 import { supabase } from "../../supabase.js";
 import { tempPasswort } from "../../lib/bugs947/zufall.js";
 import { usePasstPlatzhalter } from "../../lib/feldPassung.js";
-import { useVerwaltung } from "../verwaltung/hooks.js"; import { StammZwilling } from "../zwillingRegler/verhalten/PersonalZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
+import { useVerwaltung } from "../verwaltung/hooks.js"; import { StammLage } from "../verwaltung/components/PersonalLage.jsx"; import { StammZwilling } from "../zwillingRegler/verhalten/PersonalZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213, AUS = rien rendu ni lu */
 import { vertragsAnspruch } from "../../lib/vertrag.js";
 import { zahlUrteil, zahlWert } from "../../lib/eingabeUrteil.js";
 import { BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug, rechteGesten } from "../../legacy/App.jsx";   // T36 : déclarations restées dans App.jsx (exportées sur leur ligne) — import en cycle, lues seulement au rendu
-const {useEffect,useMemo,useState}=React; const WasFehlt=faul(()=>import("../standardwerte/WasFehlt.jsx"));   // C2-EINSTELLEN 8
+const {useEffect,useMemo,useState}=React; const ListeEinlesen=faul(()=>import("./listeEinlesen/ListeEinlesen.jsx")); const WasFehlt=faul(()=>import("../standardwerte/WasFehlt.jsx"));   // C2-EINSTELLEN 8
 
 export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drole,onZiel=null,startSuche="",toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,mitarbeiterUmbenennen}){
   const sd=data.stammdaten;
@@ -186,7 +186,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       text:tt(dokumentRegelLabel(r)),
       details:[r==="auch_fehlend"
         ?tt("Streng: ohne hinterlegten Nachweis keine Planung. Sperrt sofort alle Mitarbeiter mit unvollständiger Akte.")
-        :tt("Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis sperrt."),
+        :tt("Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis mit eingeschalteter Sperre sperrt."),
         zeile].filter(Boolean).join(" · "),
       okLabel:tt("Regel ändern")}))return;
     try{
@@ -408,7 +408,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     //  accepte quand même un juge (`gesperrt`) — le jour où un écran voudra
     //  purger autre chose que le futur, il n'aura pas à réinventer la règle.
     // ============================================================
-    const stichtag=heuteIso();const krankHinweis=await krankAmAustrittHinweis(m,stichtag);
+    const stichtag=heuteIso();const planDarf=darfSchreiben("plan",drole,schreibRechte);const krankHinweis=await krankAmAustrittHinweis(m,stichtag);
     const austrittMonate=await austrittMonatsKarte((data&&data.weeks)||[],m,stichtag);const planFolgen=austrittSchichten((data&&data.weeks)||[],
       {name:m&&m.name,maId:m&&m.id,stichtag,gesperrt:(d)=>austrittMonatGesperrt(austrittMonate,d)});
     // S34 — ET CE QUI RESTE SANS PROMESSE. Une Schicht gardée mais jamais
@@ -449,7 +449,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     // boîte, là où il ne s'interpose plus entre une question et sa conséquence.
     if(await frage({titel:tt("Mitarbeiter entfernen?"),text:m&&m.name,
       details:tt("Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben.")
-        +"\n"+`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`
+        +"\n"+`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`+(planFolgen.entfernen.length&&!planDarf?" — "+tt(planBleibtSatz(planDarf)):"")
         +"\n"+`${offeneZusagen.length} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`
         +"\n"+tt("Dieser Schritt ist unwiderruflich.")+(krankHinweis?"\n"+krankHinweis:""),
       wort:tt("LÖSCHEN")})){
@@ -461,7 +461,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       // ligne de Verlauf pour dix conséquences » parmi ses signatures
       // d'échec : `aus_schicht_entfernt` s'écrit par case, avec sa
       // Baustelle, son jour et le poste qui reste à repourvoir.
-      if(updateWeek)for(const e of planFolgen.entfernen){
+      if(!planDarf)austrittPlanMelden({maId:m&&m.id,name:m&&m.name,datum:stichtag,schichten:planFolgen.entfernen}).catch(e=>console.warn("[stamm] Austritt-Glocke Plan",e));if(updateWeek&&planDarf)for(const e of planFolgen.entfernen){
         const tag2=e.weekTag||"";
         if(!tag2)continue;
         // L'updater de `setData` peut être rejoué (React) : il ne rend donc
@@ -475,7 +475,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
             baustelle:e.baustelle,funktion:e.funktion,maId:(m&&m.id)||null}}).catch(()=>{});
       }
       austrittGesperrteMelden(planFolgen.gesperrt,m,toast);if(planFolgen.entfernen.length)
-        toast(`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`,"warn");
+        toast(`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`+(planDarf?"":". "+tt(planBleibtSatz(planDarf))),"warn");
       // S34 — le compte des promesses manquantes survit à la boîte : elle
       // disparaît au clic, l'argent qu'elle annonce, non.
       if(offeneZusagen.length)
@@ -751,7 +751,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       meldeZugangEntzug(acc.id,acc.name||acc.email||"",verlaufAkteur()?.name||"","geloescht");
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
-  return(<div className="stamm-schirm" style={{display:"flex",flexDirection:"column"}}><StammKopf tt={tt} darf={{stamm:stammDarf,mitarbeiter:maDarf,email:emailDarf,funktionen:funktionenDarf,betriebsregeln:darfRegelnAendern,dokRegel:darfDokRegel,rechte:darfRechteRegeln}}/><StammZwilling sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis}/>{/* 19-M2 : Flex-Spalte, `ordnung` setzt Mitarbeiter nach oben und den Demo-Modus (19-K2) ans Ende */}
+  return(<div className="stamm-schirm" style={{display:"flex",flexDirection:"column"}}><StammKopf sd={sd} tt={tt} darf={{stamm:stammDarf,mitarbeiter:maDarf,email:emailDarf,funktionen:funktionenDarf,betriebsregeln:darfRegelnAendern,dokRegel:darfDokRegel,rechte:darfRechteRegeln}}/><StammLage sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis} kontaktLesbar={maDarf} drole={drole}/><StammZwilling sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis}/>{/* 19-M2 : Flex-Spalte, `ordnung` setzt Mitarbeiter nach oben und den Demo-Modus (19-K2) ans Ende */}
     {isAdmin&&<Sec n="🎭" t="DEMO-MODUS" ordnung={STAMM_ORDNUNG.demo} sub="Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung.">
       <div className="rowbtns">
         {demoOn
@@ -785,7 +785,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
             <span className="fns">{im.n} {tt("Wochen")} · {(()=>{try{return new Date(im.ts).toLocaleDateString(activeLocale())}catch{return"";}})()}</span></div>))}
       </div>}
       <div className="hint" style={{marginTop:10}}>{tt("Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste.")}</div></Sec>
-    {/* C2-EINSTELLEN 8 (einstellungen:was_fehlt_1223 ; AUS : rien) */wasFehltAn()&&<Sec n="🧩" t="EINSTELLUNGEN: WAS FEHLT" anker="stammdaten.was_fehlt_abschnitt" sub="Was leer ist oder weit vom Standard liegt, was das bewirkt, und der Knopf dafür."><WasFehlt sd={sd} setStammdaten={setStammdaten} weeks={data.weeks} darf={stammDarf} drole={drole} onZiel={onZiel} toast={toast}/></Sec>}<Sec n="€" t="PARAMETER"><fieldset disabled={!stammDarf} className="nur-lesen param-grid">
+    {/* C2-EINSTELLEN 8 (einstellungen:was_fehlt_1223 ; AUS : rien) */wasFehltAn()&&<Sec n="🧩" t="EINSTELLUNGEN: WAS FEHLT" anker="stammdaten.was_fehlt_abschnitt" sub="Was leer ist oder weit vom Standard liegt, was das bewirkt, und der Knopf dafür."><WasFehlt sd={sd} setStammdaten={setStammdaten} weeks={data.weeks} darf={stammDarf} drole={drole} onZiel={onZiel} toast={toast}/></Sec>}{/* stammdaten:liste_einlesen_1223 ; AUS : rien */listeEinlesenAn()&&darfListe(drole)&&<Sec n="📥" t="AUSGEFÜLLTE LISTE EINLESEN" anker="stammdaten.liste_einlesen_abschnitt" sub="Die Excel-Liste „Fehlende Daten“ zurück in die App bringen."><ListeEinlesen sd={sd} drole={drole} mutiereStammdaten={mutiereStammdaten} onZiel={onZiel} toast={toast}/></Sec>}<Sec n="€" t="PARAMETER"><fieldset disabled={!stammDarf} className="nur-lesen param-grid">
       <label className="lbl">{tt("Verbrauch l/100 km")}<ZahlFeld className="inp" nachkomma={2} value={sd.verbrauch} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
         />{/* 27.10.2026 · ORDRE DE PROPRIETAIRE (« rien ne doit être redondant », choix « module Carburant ») : ces trois valeurs ne se modifient plus qu'au module Kraftstoff ; ici on les LIT */}</label>
       <label className="lbl">{tt("Verbrauch Bus l/100 km")}<ZahlFeld className="inp" nachkomma={2} value={sd.verbrauchBus??12} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
@@ -1035,7 +1035,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         darfSchreiben={darfRegelnAendern} toast={toast}/>
     </Sec><Sec n="📍" t="BAUSTELLEN-ADRESSEN" sprung="adressen" sub="Eine Adresse je Baustelle (Straße, PLZ, Ort, Land) für die ganze App — Unterkunft, Fahrgemeinschaft, Kraftstoff, LN, Material, Karte. Auch aus dem Modul Unterkunft erreichbar. Kraftstoff › Adressen schreibt dieselbe Quelle."><BaustellenAdressenPanel weeks={data.weeks} stammdaten={sd} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast}/></Sec>{/* K1 30.10 (Inhaber 22:55) : le panneau central des adresses de chantier */}
     {darfDokRegel&&<Sec n="📋" t="NACHWEISE — SPERRREGEL FÜR DIE PLANUNG"
-      sub="Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nachweis (Standard), oder auch, wenn ein geforderter Nachweis gar nicht vorliegt.">
+      sub="Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nachweis mit eingeschalteter Sperre (Standard), oder auch, wenn ein geforderter Nachweis gar nicht vorliegt.">
       {DOKUMENT_REGELN.map(r=>(
         <label key={r} className="lbl" style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:6}}>
           <input type="radio" name="dokregel" data-anker={"verwaltung.dokumentregel."+r} checked={dokumentRegel(sd)===r}
@@ -1043,7 +1043,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           <span><b>{tt(dokumentRegelLabel(r))}</b><br/>
             <span className="fns">{r==="auch_fehlend"
               ? tt("Streng: ohne hinterlegten Nachweis keine Planung. Sperrt sofort alle Mitarbeiter mit unvollständiger Akte.")
-              : tt("Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis sperrt.")}</span></span>
+              : tt("Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis mit eingeschalteter Sperre sperrt.")}</span></span>
         </label>))}
       <div className="hint" style={{marginTop:6}}>{tt("Ein erneuerter Nachweis hebt die Sperre sofort auf — der alte, abgelaufene bleibt im Verlauf, bestraft aber nicht mehr.")}</div>
       {/* 01.10.2026 · G5 — L'AVANCEMENT DU REGISTRE, pour savoir QUAND la
@@ -1200,7 +1200,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
               {stand.st==="erneut"&&<button className="linkbtn" disabled={busyK===m.id||!!sammelLauf}
                 title={maAnlage?tt(LINK_ERSETZT):tt("Erneut senden: Die Person erhält einen Link, um ihr Passwort zu setzen.")}
                 onClick={()=>reinviteMA(m)}>{busyK===m.id?"…":tt("Erneut senden")}</button>}
-              {isAdmin&&a&&<button className="linkbtn" disabled={busyK===a.email} onClick={()=>resetPw(a)}>Reset</button>}
+              {isAdmin&&a&&<button className="linkbtn" disabled={busyK===a.email} onClick={()=>resetPw(a)}>{tt("Passwort zurücksetzen")}</button>}
               {isAdmin&&a&&<button className="linkbtn del" style={{color:"var(--st-gefahr)"}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}{isAdmin&&a&&<KontoUmhaengen konto={a} von={m} mitarbeiter={sd.mitarbeiter} konten={konten} callAdmin={callAdmin} frage={frage} toast={toast} nachher={loadKonten} gesperrt={busyK===a.email||!!sammelLauf} verborgen={verwaist/* M3 konto-fix 1208 (B2) : le compte d une fiche supprimée s umhängt par « Umhängen » direct, ci-dessus */}/>}</span>);})()}</td>}
           {/* SMART · lot E (§2.4) — le volet s'ouvre SOUS la ligne de l'homme :
               il répond de LUI, et une réponse posée loin de sa question oblige
@@ -1226,7 +1226,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           onClick={alleEinladen}>
           ✉ <span>{tt("Alle einladbaren einladen (")}{einladbare.length})</span></button>
         {sammelLauf&&<span className="fns">{sammelLauf.fertig}/{sammelLauf.gesamt} · {sammelLauf.name}</span>}
-        {kontenFehler?<span className="fns" role="status" data-testid="stamm-konten-fehler">⚠ {kontenFehler}</span>:!einladbare.length&&konten!==null&&
+        {kontenFehler?<span className="fns" role="status" data-testid="stamm-konten-fehler">⚠ {tt("Konten nicht gelesen")}: {kontenFehler} <button type="button" className="btn-ghost sm" data-testid="stamm-konten-neu" disabled={!!busyK} onClick={async()=>{setBusyK("konten-neu");try{await loadKonten();}finally{setBusyK("");}}}>{tt("Erneut laden")}</button></span>:!einladbare.length&&konten!==null&&
           <span className="fns">{(sd.mitarbeiter||[]).some(m=>einladeStand(m).st==="unbekannt")?tt("Stand der Konten nicht gelesen — bitte die Seite neu laden."):(()=>{const n=(sd.mitarbeiter||[]).filter(m=>["ohne_mail","doppelt"].includes(einladeStand(m).st)).length;return n?`${tt("Niemand einladbar")} · ${n} ${tt("ohne eigene E-Mail")}`:tt("Alle eingeladen — niemand offen.");})()}</span>}
       </div>}
       {(isAdmin||darfEinladen)&&<div className="hint" style={{marginTop:8}}>{kontoFixAn()?tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Das Konto hängt an dieser Personalakte (nicht am Namen); ein späterer Namenswechsel ändert nichts. Hängt ein Konto nur über die E-Mail an der Akte, zeigt die Liste es an — dann „Umhängen“ bzw. „Verknüpfen“."):tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.")}

@@ -71,7 +71,7 @@ export function fzKostenBefund({ fahrzeuge = [], kfzKosten = [], ereignisse = []
     let ton = "ok", grund;
     if (x.satz != null && x.pt > 0 && genug && med > 0 && x.satz > 2 * med) { ton = "rot"; teuer += 1; grund = `${eur0(x.satz)} je Einsatztag — mehr als doppelt so viel wie der Schnitt (${eur0(med)})`; }
     else if (x.g > 0 && x.pt === 0) { ton = "orange"; ohnePlan += 1; grund = "Kostet weiter, aber kein Einsatztag in den nächsten 8 Wochen geplant"; }
-    else if (x.pt > 0 && x.satz == null) { ton = "info"; grund = x.g > 0 ? "Kosten ohne gemessenen Einsatztag — keine Prognose" : "Keine Kosten gemessen — keine Prognose"; }
+    else if (x.pt > 0 && x.satz == null) { ton = "info"; grund = x.g > 0 ? "Kosten ohne gemessenen Einsatztag — keine Prognose" : "Noch keine Kosten gebucht — Kosten für dieses Fahrzeug erfassen, dann kommt die Prognose"; }
     else grund = `Prognose aus ${eur0(x.satz)} je Einsatztag × ${x.pt} geplante Tage`;
     return {
       key: x.f.id, _w: x.prog || x.g, tag: String(x.pt), klein: x.ab ? `${x.pt === 1 ? "Tag" : "Tage"} ab ${kurz(x.ab)}` : "Tage geplant",
@@ -171,7 +171,7 @@ export function fzPostfachBefund({ fahrzeuge = [], dokumente = [], kfzKosten = [
       fehlt += 1;
       zeilenRoh.push({ key: `p|${f.id}`, _w: 1e13 - (Date.parse(`${geplant[0]}T12:00:00Z`) || 0), tag: kurz(geplant[0]), klein: "erste Fahrt", wer: k, was: `${geplant.length} Einsatztag${geplant.length === 1 ? "" : "e"} geplant`,
         grund: `${ohne.join(" und ")} ${ohne.length === 1 ? "fehlt" : "fehlen"} im Postfach`, ton: "rot",
-        warum: [`Laut Plan fährt ${k} ab ${kurz(geplant[0])}.`, `Im Postfach: ${eigen.length ? [...new Set(eigen.map((d) => DOK[d.art] || "Sonstiges"))].join(", ") : "kein Dokument"}.`] });
+        warum: [`Laut Plan fährt ${k} ab ${kurz(geplant[0])}`, `Im Postfach: ${eigen.length ? [...new Set(eigen.map((d) => DOK[d.art] || "Sonstiges"))].join(", ") : "kein Dokument"}.`] });
     }
     for (const d of eigen) {
       const t = iso(d.ts);

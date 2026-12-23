@@ -69,14 +69,12 @@ describe("20261223147400", () => {
   });
   it("personne n'appelle ces fonctions depuis l'app ; l'inverse, puis la reprise", async () => {
     for (const f of ["signale_faelle_zu_1223(timestamptz)", "signal_einsatz_tag(jsonb)", "signal_schicht_vorbei_typen()"]) for (const r of ["anon", "authenticated"]) expect((await q(`select has_function_privilege('${r}', 'public.${f}', 'execute') x`))[0].x, f).toBe(false);
-    const def = async () => (await q("select prosrc s from pg_proc where proname = 'signale_v2_digest_zustellen'"))[0].s;
+    const def = async () => (await q("select prosrc s from pg_proc where proname = 'signale_v2_digest_zustellen'"))[0].s.replace('{"view":"todos"}', '{"view":"notifications"}');   // 150100 change ce lien après coup ; à rejouer après toute reprise de 147500
     const lade = (p) => W.exec(__anwenden(() => fs.readFileSync(p, "utf8")));
-    const V = "20261223147500_signal_abgelaufen_1223", Z = "20261223150100_glocke_ziele_1223", ganz = await def();
-    await lade(`supabase/rollback/${Z}_inverse.sql`); const mit = await def();   // 150100 (les cibles des cloches), posée en dernier, part en premier
-    await lade(`supabase/rollback/${V}_inverse.sql`); const neu = await def(); expect(neu).not.toBe(mit);   // 147500, posée après, part d'abord
     await W.exec("create or replace function cron.unschedule(job_name text) returns boolean language sql as $f$ with d as (delete from cron.job where jobname = job_name returning 1) select exists (select 1 from d) $f$");
+    const V = "20261223147500_signal_abgelaufen_1223", mit = await def(); await lade("supabase/rollback/20261223147600_signale_faelle_zu_2_1223_inverse.sql"); await lade(`supabase/rollback/${V}_inverse.sql`); const neu = await def(); expect(neu).not.toBe(mit);   // 147500, posée après, part d'abord
     await lade(R); const alt = await def(); await lade(A3); expect(await def()).toBe(alt); expect((await q("select 1 from pg_proc where proname like 'signal_offen_1223' or proname = 'signale_faelle_zu_1223'")).length).toBe(0); expect((await q("select 1 from cron.job where jobname = 'signale-faelle-zu'")).length).toBe(0);
     await lade(M); expect(await def()).toBe(neu); await lade(M); expect((await q("select 1 from cron.job where jobname = 'signale-faelle-zu'")).length).toBe(1);
-    await lade(`supabase/migrations/${V}.sql`); expect(await def()).toBe(mit); await lade(`supabase/migrations/${Z}.sql`); expect(await def()).toBe(ganz); await lade(`supabase/rollback/${Z}_inverse.sql`); expect((await q("select has_function_privilege('authenticated', 'public.signal_vorbei_name_1223(text,text,text,text,date)', 'execute') x"))[0].x).toBe(false);
+    await lade(`supabase/migrations/${V}.sql`); expect(await def()).toBe(mit); expect((await q("select has_function_privilege('authenticated', 'public.signal_vorbei_name_1223(text,text,text,text,date)', 'execute') x"))[0].x).toBe(false);
   });
 });

@@ -6,7 +6,8 @@
 //    `Dispo` s'y abonne AVANT de calculer menu et écran, et le menu tombe ;
 //  ② 20-M1 · l'accueil vient du menu vivant : `ansicht.lage` (ou l'écran de
 //    métier) retiré n'est plus l'accueil ; sans table, rien ne change ;
-//  ③ 20-M7 · une rafale temps réel (40 lignes) = UNE relecture, après 2 s ;
+//  ③ 20-M7 · une rafale temps réel (40 lignes) = UNE relecture, après 0,3 s (23.12.2026,
+//    ordre de COORD2 : un droit changé se voit en moins de 3 s ; avant : 2 s) ; deux relectures restent espacées de 2 s ;
 //  ④ 20-M7 · la session « Mitarbeiter » ne lit pas la table au login ni au
 //    temps réel ; la première question d'un droit la lit, une fois ;
 //    la session « Disposition » lit au login, comme avant.
@@ -103,7 +104,7 @@ beforeEach(() => { SPEICHER.clear(); globalThis.localStorage = { getItem: (k) =>
 afterEach(() => { vi.useRealTimers(); delete globalThis.localStorage; });
 
 describe("W1-m · 20-M7 · moins de lectures de role_permissions", () => {
-  it("③ 40 événements temps réel → une relecture, au plus 2 s après le premier", async () => {
+  it("③ 40 événements temps réel → une relecture, 0,3 s après le premier ; la suivante pas avant 2 s", async () => {
     vi.resetModules(); vi.useFakeTimers();
     const { starteRechte } = await import("../../lib/rechte.js");
     const f = faux({ user: { id: "u1", email: "dispo@example.test" } });
@@ -111,12 +112,16 @@ describe("W1-m · 20-M7 · moins de lectures de role_permissions", () => {
     await vi.advanceTimersByTimeAsync(10);
     expect(f.lesungen, "login").toBe(1);
     for (let i = 0; i < 40; i++) f.rtCb();
-    await vi.advanceTimersByTimeAsync(1900);
+    await vi.advanceTimersByTimeAsync(250);
     expect(f.lesungen, "pas encore").toBe(1);
     await vi.advanceTimersByTimeAsync(200);
     expect(f.lesungen, "une seule relecture").toBe(2);
-    f.rtCb(); await vi.advanceTimersByTimeAsync(2100);
+    f.rtCb(); await vi.advanceTimersByTimeAsync(1500);
+    expect(f.lesungen, "espacées de 2 s").toBe(2);
+    await vi.advanceTimersByTimeAsync(600);
     expect(f.lesungen).toBe(3);
+    await vi.advanceTimersByTimeAsync(5000); f.rtCb(); await vi.advanceTimersByTimeAsync(350);
+    expect(f.lesungen, "au calme : tout de suite").toBe(4);
   });
 
   it("④ onglet « Mitarbeiter » : rien au login ni au temps réel ; la première question lit, une fois", async () => {

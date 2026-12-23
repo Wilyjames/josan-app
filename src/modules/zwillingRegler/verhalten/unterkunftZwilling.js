@@ -13,6 +13,7 @@
 //   · Unterkunft ou Tankgeld : pas de comparaison chiffrée ici (aucun montant dans le panneau) — la comparaison existe
 //     déjà sur l'écran (« Unterkunft-Entscheidung ») ; le panneau dit seulement la nuit vide qui coûte.
 // ============================================================
+import { unterkunftInfo } from "./ressourcenInfo1223.js";   // ressourcen:info_1223 (AUS : le Befund tel quel)
 import { namensSchluessel } from "../../../lib/format.js";
 import { kurzHash } from "../../zwillingZustand/assistenten.js"; import { unterkunftBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R4
 
@@ -59,7 +60,7 @@ function unterkunftFunde({ unterkuenfte = [], schichten = [], heute = "" } = {})
 }
 
 /** Le Befund de l'Unterkunft. */
-export function unterkunftBefund({ unterkuenfte = [], schichten = [], heute = "", oeffnen = null } = {}) {
+export function unterkunftBefund({ unterkuenfte = [], schichten = [], heute = "", oeffnen = null, kosten = null } = {}) {
   const nacht = Array.from({ length: HORIZONT }, (_, i) => plus(heute, i));
   const zeilen = [];
   let leereNaechte = 0, ohneSchicht = 0, ueber = 0;
@@ -68,18 +69,18 @@ export function unterkunftBefund({ unterkuenfte = [], schichten = [], heute = ""
     if (f.art === "kap") {
       const { plaetze, spitze } = f;
       ueber++;
-      zeilen.push({ key: `${u.id}|kap`, tag: kurz(spitze.t), klein: "Kapazität", wer: u.name || "Unterkunft", was: u.baustelle || "", grund: `${spitze.n} Personen gebucht, ${plaetze} ${plaetze === 1 ? "Platz" : "Plätze"} — überbelegt`, ton: "rot", rang: 0, haus: u });
+      zeilen.push({ key: `${u.id}|kap`, tag: kurz(spitze.t), klein: "Kapazität", wer: u.name || "Unterkunft", was: u.baustelle || "", grund: `${spitze.n} Personen gebucht, ${plaetze} ${plaetze === 1 ? "Platz" : "Plätze"} — überbelegt`, ton: "rot", rang: 0, haus: u, info: { art: "kap", zahl: spitze.n, plaetze, tag: spitze.t } });
     } else if (f.art === "ohne") {
       ohneSchicht++;
-      zeilen.push({ key: `${u.id}|${b.id || b.name}|ohne`, tag: kurz(nacht.find((t) => deckt(b, t))), klein: bezahlt && leer.length ? `${leer.length} ${leer.length === 1 ? "Nacht" : "Nächte"} offen` : "Buchung offen", wer: b.name || "Person", was: u.name || "", grund: "Keine Schicht mehr in den nächsten 14 Tagen — Buchung beenden?", warum: ["Die Buchung hat kein Ende und folgt dem Plan nicht mehr.", bezahlt ? "Das Bett wird weiter bezahlt." : ""].filter(Boolean), ton: "orange", rang: 1, haus: u });
+      zeilen.push({ key: `${u.id}|${b.id || b.name}|ohne`, tag: kurz(nacht.find((t) => deckt(b, t))), klein: bezahlt && leer.length ? `${leer.length} ${leer.length === 1 ? "Nacht" : "Nächte"} offen` : "Buchung offen", wer: b.name || "Person", was: u.name || "", grund: "Keine Schicht mehr in den nächsten 14 Tagen — Buchung beenden?", warum: ["Die Buchung hat kein Ende und folgt dem Plan nicht mehr.", bezahlt ? "Das Bett wird weiter bezahlt." : ""].filter(Boolean), ton: "orange", rang: 1, haus: u, info: { art: "ohne", name: b.name, leer, bezahlt, tag: nacht.find((t) => deckt(b, t)) } });
       if (bezahlt) leereNaechte += leer.length;
     } else {
       leereNaechte += leer.length;
-      zeilen.push({ key: `${u.id}|${b.id || b.name}|leer`, tag: kurz(leer[0]), klein: `${leer.length} ${leer.length === 1 ? "Nacht" : "Nächte"}`, wer: b.name || "Person", was: u.name || "", grund: `Bett bezahlt und leer: ${leer.length === 1 ? `Nacht ${kurz(leer[0])}` : `${leer.length} Nächte ab ${kurz(leer[0])}`}`, warum: ["An diesen Tagen und am Folgetag keine Schicht im Plan.", ...leer.slice(1, 6).map((t) => `auch ${kurz(t)}`)], ton: "orange", rang: 2, haus: u });
+      zeilen.push({ key: `${u.id}|${b.id || b.name}|leer`, tag: kurz(leer[0]), klein: `${leer.length} ${leer.length === 1 ? "Nacht" : "Nächte"}`, wer: b.name || "Person", was: u.name || "", grund: `Bett bezahlt und leer: ${leer.length === 1 ? `Nacht ${kurz(leer[0])}` : `${leer.length} Nächte ab ${kurz(leer[0])}`}`, warum: ["An diesen Tagen und am Folgetag keine Schicht im Plan.", ...leer.slice(1, 6).map((t) => `auch ${kurz(t)}`)], ton: "orange", rang: 2, haus: u, info: { art: "leer", name: b.name, leer, bezahlt } });
     }
   }
   zeilen.sort((a, b) => a.rang - b.rang);
-  return unterkunftBefund1215({
+  return unterkunftInfo(unterkunftBefund1215({
     titel: zeilen.length ? (leereNaechte ? `${leereNaechte} bezahlte ${leereNaechte === 1 ? "Nacht" : "Nächte"} ohne Schicht in den nächsten 14 Tagen` : ohneSchicht ? `${ohneSchicht} ${ohneSchicht === 1 ? "Buchung folgt" : "Buchungen folgen"} dem Plan nicht` : `${ueber} ${ueber === 1 ? "Unterkunft ist" : "Unterkünfte sind"} überbelegt`) : "Jedes gebuchte Bett hat seine Schicht",
     ruhig: !zeilen.length,
     ruhigText: "Jedes gebuchte Bett der nächsten 14 Tage hat seine Schicht, keine Unterkunft ist überbelegt",
@@ -92,7 +93,7 @@ export function unterkunftBefund({ unterkuenfte = [], schichten = [], heute = ""
     zeilen,
     listeLabel: "Buchungen gegen den Plan",
     aktion: zeilen[0] && typeof oeffnen === "function" ? { text: `${zeilen[0].haus.name || "Unterkunft"} öffnen`, anker: "zwilling.uk-oeffnen", los: () => oeffnen(zeilen[0].haus.id) } : null,
-  }, { haeuser: (Array.isArray(unterkuenfte) ? unterkuenfte : []).filter(aktiv).length, buchungen: (Array.isArray(unterkuenfte) ? unterkuenfte : []).filter(aktiv).reduce((n, u) => n + (u.belegungen || []).filter((b) => b && nacht.some((t) => deckt(b, t))).length, 0) });
+  }, { haeuser: (Array.isArray(unterkuenfte) ? unterkuenfte : []).filter(aktiv).length, buchungen: (Array.isArray(unterkuenfte) ? unterkuenfte : []).filter(aktiv).reduce((n, u) => n + (u.belegungen || []).filter((b) => b && nacht.some((t) => deckt(b, t))).length, 0) }), { heute, kosten, oeffnen });
 }
 
 // ------------------------------------------------------------------------------------------------

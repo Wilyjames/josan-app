@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { modell as statistiker } from '../../../planspiel1215/lesen/innen/modell1222/domaenen/statistiker.js'
 import { modell as chefin } from '../../../planspiel1215/lesen/innen/modell1222/domaenen/chefin.js'
 import { modell as signale } from '../../../planspiel1215/lesen/innen/modell1222/domaenen/signale.js'
-import { buendeln, mitFahrern } from '../form/buendeln.js'
+import { buendeln, mitFahrern, mitSchicht } from '../form/buendeln.js'
 import { ding } from '../form/ding.js'
 
 const kosten = [...Array.from({ length: 80 }, (_, i) => ({ id: 'k' + i, bezeichnung: 'Werkzeug ' + i, betrag: 10.5 + i, datum: '2027-01-04', vorschlag: null, ziel: 'alle' })), { id: 'x1', bezeichnung: 'Miete', betrag: 5, datum: '2027-01-04', vorschlag: null, ziel: 'fehlt' }]
@@ -51,9 +51,30 @@ describe('buendeln', () => {
     expect(bald.name).toBe('TÜV wird fällig – WI-AB 1, bis 30.01.2027'); expect(bald.grund).toMatch(/Bis Sonntag fährt damit: Muster A, Muster B\.$/); expect(bald.frist).toBe('30.01.2027')
     expect(mitFahrern(o, { objekte: [{ ...w('f1', []), woche: [] }] }, '2027-01-05')[0].grund).toMatch(/nicht gelesen/)
   })
+  it('Absage und Notfall stehen vorn, mit Baustelle, Tag und Schicht; der Grund der Absage wird nie gezeigt', () => {
+    const M = [meldung('a', 'ma_absage', '2027-01-04', { text: '✋ ABSAGE · Muster Nord · Mi 06.01.: bin krank' }), meldung('n', 'ma_notfall', '2027-01-04', { prioritaet: 'kritisch', text: '🚨 NOTFALL-STANDORT von Muster A: https://x' }), meldung('z', 'antrag_neu', '2027-01-04')]
+    const o = signale({ gelesen: { meldungen: M, baustellen: [], mitarbeiter: [{ id: 'm1', name: 'Muster A' }] }, heute: '2027-01-05', profil: 'chefin', rechte: ['plan', 'antr'] }).objekte
+    const b = mitSchicht(o, [{ art: 'schicht', name: 'Muster Süd', unter: '04.01.2027, 06:00–14:00', links: ['mitarbeiter:m1'] }, { art: 'schicht', name: 'Falscher Tag', unter: '05.01.2027, 06:00', links: ['mitarbeiter:m1'] }])
+    const a = b.find((x) => x.id === 'signal:a'), n = b.find((x) => x.id === 'signal:n')
+    expect(a.name).toBe('Absage eines Mitarbeiters – Muster Nord, 06.01.2027'); expect(JSON.stringify(b)).not.toMatch(/krank|maps|https/); expect(n.name).toBe('Notfall eines Mitarbeiters – Muster A'); expect(n.grund).toMatch(/Schicht an dem Tag: Muster Süd\.$/)
+    expect([a.vorn, n.vorn, b.find((x) => x.id === 'signal:z').vorn]).toEqual([true, true, undefined])
+  })
+  it('unbestätigte Schichten sind eine Zeile mit ihrer Summe; alte Rückmeldungen sind Auskünfte; Nachrichten: die neueste zuerst', () => {
+    const st = (i, n) => meldung('s' + i, 'statistik_daten_unvollstaendig', '2027-01-02', { prioritaet: 'info', text: `[2026-12] Muster ${i}: Datenqualität 40 % — ${n} Schichten nicht bestätigt — Lohn vorläufig.` })
+    const M = [st(1, 5), st(2, 1), meldung('z', 'ziel_rueckmeldung', '2026-11-01'), meldung('n1', 'chat_nachricht', '2027-01-02'), meldung('n2', 'chat_nachricht', '2027-01-04'), meldung('n3', 'chat_nachricht', '2027-01-03')]
+    const b = buendeln(signale({ gelesen: { meldungen: M, baustellen: [], mitarbeiter: [] }, heute: '2027-01-20', profil: 'chefin', rechte: ['plan', 'unbest'] }).objekte, 'signale')
+    expect(b.find((x) => /Schichten/.test(x.name))).toMatchObject({ name: '2 Baustellen: Schichten nicht bestätigt', grund: expect.stringMatching(/^6 Schichten warten auf eine Bestätigung/), verantwortlich: 'Einsatzleitung' }); expect(JSON.stringify(b)).not.toMatch(/Lohn/)
+    expect(b.find((x) => x.stufe === 'auskunft').name).toBe('1 Auskunft'); expect(b.find((x) => /Nachrichten/.test(x.name)).auch).toEqual(['signal:n2', 'signal:n3', 'signal:n1'])
+  })
+  it('Anträge: eine Zeile mit den Arten, der ältesten und dem Knopf zur Liste; Nachrichten: Knopf zu den Gesprächen; kein Name, kein Motiv, keine Lohnsache', () => {
+    const a = (id, titel, tag) => meldung(id, 'antrag_neu', tag, { titel, text: 'Muster A · GEHEIM', ziel: { view: 'antr' } }), M = [a('1', 'Neu: Urlaubsantrag', '2026-12-10'), a('2', 'Neu: Urlaubsantrag', '2026-12-20'), a('3', 'Neu: Krankmeldung', '2026-12-20'), a('4', 'Neu: Vorschuss-Antrag', '2026-12-20'), ...['n1', 'n2'].map((id) => meldung(id, 'chat_nachricht', '2027-01-04', { ziel: { view: 'msgs' } }))]
+    const b = buendeln(signale({ gelesen: { meldungen: M, baustellen: [], mitarbeiter: [] }, heute: '2027-01-05', profil: 'chefin', rechte: ['antr', 'msgs'] }).objekte, 'signale'), x = b.find((q) => /Anträge/.test(q.name)), n = b.find((q) => /Nachrichten/.test(q.name))
+    expect(x.name).toBe('3 Anträge warten auf eine Entscheidung'); expect(x.grund).toMatch(/^2 × Urlaub, 1 × Krankmeldung\. Der älteste ist seit \d+ Tagen überfällig$/); expect(x.gesten.map((g) => g.name)).toEqual(['Anträge öffnen']); expect(x.gesten[0].ziel).toBeTruthy()
+    expect(n.name).toBe('2 ungelesene Nachrichten'); expect(n.gesten.map((g) => g.name)).toEqual(['Gespräche öffnen']); expect(JSON.stringify(b)).not.toMatch(/GEHEIM|Vorschuss|Muster A/)
+  })
   it('auch bei der Geschäftsführung ist dieselbe Meldung eine Zeile', () => {
     const M = Array.from({ length: 40 }, (_, i) => meldung('s' + i, 'antrag_neu', '2026-12-30', { ziel: { view: 'antr', maId: 'm' + i } }))
     const o = chefin({ gelesen: { meldungen: M, baustellen: [], mitarbeiter: [] }, heute: '2027-01-05', profil: 'chefin', rechte: ['antr'] }).objekte, b = buendeln(o, 'chefin')
-    expect(o).toHaveLength(40); expect(b).toHaveLength(1); expect(b[0]).toMatchObject({ name: '40 × Neuer Antrag', zustand: 'blockiert' }); expect(b[0].auch).toHaveLength(40)
+    expect(o).toHaveLength(40); expect(b).toHaveLength(1); expect(b[0]).toMatchObject({ name: '40 Anträge warten auf eine Entscheidung', zustand: 'blockiert' }); expect(b[0].auch).toHaveLength(40)
   })
 })

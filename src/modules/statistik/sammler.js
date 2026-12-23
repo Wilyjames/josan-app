@@ -29,7 +29,7 @@
 //  par l'humain (Wortlaut 26-27) qui décide comment elle se répartit, pas ce
 //  fichier.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { berlinTag, dayDate } from "../../lib/dates.js"; import { schalterAn as leerSchalterAn } from "../../lib/schalterKarte.js";
+import { clean } from "../../lib/format.js"; import { berlinTag, dayDate, monatZahl } from "../../lib/dates.js"; import { schalterAn as leerSchalterAn } from "../../lib/schalterKarte.js";
 import { artikelStand } from "../material/logic.js"; import { artikelPreis, STANDARD_WORT } from "../standardwerte/katalog.js"; import { standardJetzt } from "../standardwerte/jetzt.js";   // C2-EINSTELLEN W8
 import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben, anfrageZeitpunkt } from "../kraftstoff/logic.js";
 import { groessteResteCt } from "./logic.js";   // ST-01 : la part d'un Tankbeleg multi-chantier
@@ -565,7 +565,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
         out.push({
           id: `${vorsatz}zuordnung:${t.zuordnungId}:${monat}`,
           kategorie: "unterkunft",
-          bezeichnung: `Unterkunft ${name} · ${monat} (${clean(t.baustelle)})${zusatz}`,
+          bezeichnung: `Unterkunft ${name} · ${monatZahl(monat)} (${clean(t.baustelle)})${zusatz}`,
           betrag: t.betrag,
           datum: monat + "-01", monatsposten: true,
           baustelle: clean(t.baustelle) || null, zuordnung: clean(t.baustelle) ? "automatisch" : null,   // R34 S3 : la Zuordnung nomme la Baustelle
@@ -577,7 +577,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
         out.push({
           id: `${vorsatz}leerstand:${u.id}:${monat}`,
           kategorie: "unterkunft",
-          bezeichnung: `Leerstand ${name} · ${monat}${zusatz}`,
+          bezeichnung: `Leerstand ${name} · ${monatZahl(monat)}${zusatz}`,
           betrag: teilung.leerstand.betrag,
           datum: monat + "-01", monatsposten: true,
           // Konzept Statistik §B.4 : le Leerstand se CLASSE (Gemeinkosten),
@@ -624,7 +624,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
         out.push({
           id: `${vorsatz}belegung:${clean(b.id) || clean(b.maId) || clean(b.name)}:${monat}`,
           kategorie: "unterkunft",
-          bezeichnung: `Unterkunft ${name} · ${monat} · ${n} ${n === 1 ? "Nacht" : "Nächte"}${zusatz}`,
+          bezeichnung: `Unterkunft ${name} · ${monatZahl(monat)} · ${n} ${n === 1 ? "Nacht" : "Nächte"}${zusatz}`,
           betrag: teilCt / 100,
           datum: monat + "-01", monatsposten: true,
           baustelle: clean(u.baustelle) || null,
@@ -640,7 +640,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
         out.push({
           id: `${vorsatz}leerstand:${u.id}:${monat}`,
           kategorie: "unterkunft",
-          bezeichnung: `Leerstand ${name} · ${monat}${zusatz}`,
+          bezeichnung: `Leerstand ${name} · ${monatZahl(monat)}${zusatz}`,
           betrag: leerCt / 100,
           datum: monat + "-01", monatsposten: true,
           baustelle: null, leerstand: true, wirkung: "nicht_umlegen",
@@ -660,7 +660,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
     out.push({
       id: `${vorsatz}${u.id}:${monat}`,
       kategorie: "unterkunft",
-      bezeichnung: `${eineRegel ? "Leerstand" : "Unterkunft"} ${name} · ${monat}${zusatz}`,
+      bezeichnung: `${eineRegel ? "Leerstand" : "Unterkunft"} ${name} · ${monatZahl(monat)}${zusatz}`,
       betrag: r2(eineRegel ? teilung.leerstand.betrag : betrag),
       datum: monat + "-01", monatsposten: true,   // 27.10.2026 R3.3 E2 (3) : tageweise anteilig
       baustelle: eineRegel ? null : (clean(u.baustelle) || null), ...(eineRegel ? { leerstand: true, wirkung: "nicht_umlegen", heimatBaustelle: clean(u.baustelle) || null } : {}),   // id inchangée : une Kosten-Zuordnung déjà prise garde son effet

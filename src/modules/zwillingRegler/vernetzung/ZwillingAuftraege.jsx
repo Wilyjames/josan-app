@@ -10,36 +10,26 @@ import { useEffect, useState } from "react"; import { linkAdresse } from "../../
 import { tt } from "../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung } from "../premium/Teile.jsx";
 import { gesteVon, gesteGrenzeText } from "../../../lib/vernetzung/gesten.js";
-import { AUFTRAG_PORTEN, faelligeAusfuehren, jaSagen, neinSagen, rueckgaengigMachen, vorschlagAnnehmen, fehlerKlaeren } from "../../../lib/vernetzung/ausfuehren.js"; import { zusatzGeste, vorschlagJaAn } from "../../../lib/vernetzung/pflege1223.js";   // C2-BLOCKADEN 23.12. (AUS : null)
+import { AUFTRAG_PORTEN, faelligeAusfuehren, jaSagen, neinSagen, rueckgaengigMachen, vorschlagAnnehmen, fehlerKlaeren, HALT_TEXT } from "../../../lib/vernetzung/ausfuehren.js"; import { zusatzGeste, vorschlagJaAn } from "../../../lib/vernetzung/pflege1223.js";   // C2-BLOCKADEN 23.12. (AUS : null)
 import { ausfuehrerAn } from "../../../lib/vernetzung/leser.js";
 import { AUFTRAG_STATUS_TEXT, uhrzeitBerlin } from "./auftragText.js";
 import { wirkungLaden, vernetzungLauf, vernetzungLaufAm, wirkungAn } from "../../../lib/vernetzung/lauf.js";
 import { TAKT_MS } from "../../../lib/vernetzung/laufTakt1221.js";
+import { klartextAn, klartextLaden, klartext } from "./auftragKlartext.js";
 
 const OFFEN = ["vorschlag", "wartet_ja", "einspruch_frist", "faellig", "ausgefuehrt", "fehler"];
 
 /** `porten` : bancs ; sinon le vrai serveur. */
 export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN, nur = "" }) {   /* P3 : `nur` = début de l'id des gestes montrés ("" : tous) */ const filtern = (l) => (nur ? l.filter((a) => a && String(a.geste || "").startsWith(nur)) : l);
-  const [liste, setListe] = useState(null);
-  const [meldung, setMeldung] = useState(null);
-  const [laeuft, setLaeuft] = useState(false); const [zeige, setZeige] = useState(20);
+  const [liste, setListe] = useState(null); const [meldung, setMeldung] = useState(null); const [laeuft, setLaeuft] = useState(false); const [zeige, setZeige] = useState(20); const [halt, setHalt] = useState([]);   // halt : les ordres qu'un Stopp retient (clé AUS : toujours vide)
   const lesen = async () => { const l = await porten.lesen({ p_status: OFFEN }); setListe(Array.isArray(l) ? filtern(l) : { fehler: true }); };
-  const automatik = useAutomatikDarf(); useEffect(() => {
-    let weg = false;
-    const zeigen = async () => { const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? filtern(l) : { fehler: true }); };
-    (async () => {
-      await zeigen(); if (!automatik) return;   // app_config pas lue : la liste se montre, rien ne s’exécute
-      const frisch = vernetzungLaufAm() > 0 && Date.now() - vernetzungLaufAm() < TAKT_MS; let neu = 0;
-      if (!frisch) { await wirkungLaden(); const r = await vernetzungLauf(porten); neu = (r && r.neu) || 0; }
-      const f = await faelligeAusfuehren({}, porten);
-      if (!weg && (neu || (f && f.gelesen))) await zeigen();
-    })();
-    return () => { weg = true; };
-  }, [automatik]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const automatik = useAutomatikDarf(); useEffect(() => { let weg = false; const zeigen = async () => { const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? filtern(l) : { fehler: true }); }; (async () => { await zeigen(); if (!automatik) return; /* app_config pas lue : la liste se montre, rien ne s’exécute */ const frisch = vernetzungLaufAm() > 0 && Date.now() - vernetzungLaufAm() < TAKT_MS; let neu = 0; if (!frisch) { await wirkungLaden(); const r = await vernetzungLauf(porten); neu = (r && r.neu) || 0; } const f = await faelligeAusfuehren({}, porten); if (!weg && f && f.angehalten) setHalt(f.angehalten); if (!weg && (neu || (f && f.gelesen))) await zeigen(); })(); return () => { weg = true; }; }, [automatik]);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f, gut) => {
     setLaeuft(true);
-    try { const r = await f(); setMeldung(r && r.lief ? { ton: "ok", text: gut } : { ton: r && r.grund === "abgebrochen" ? "ok" : "fehler", text: r && r.grund === "kein_recht" ? "Keine Berechtigung für diesen Schritt." : (r && r.text) || "Nicht ausgeführt — bitte erneut versuchen." }); await lesen(); } finally { setLaeuft(false); }
+    try { const r = await f(); setMeldung(r && r.lief ? { ton: "ok", text: gut } : { ton: r && ["abgebrochen", "stopp", "andere_person"].includes(r.grund) ? "ok" : "fehler", text: r && r.grund === "kein_recht" ? "Keine Berechtigung für diesen Schritt." : (r && r.text) || "Nicht ausgeführt — bitte erneut versuchen." }); await lesen(); } finally { setLaeuft(false); }
   };
+  const [karten, setKarten] = useState(null);   // C2-SIM-FREI : les noms que la liste cite (auftragKlartext.js)
+  useEffect(() => { let weg = false; if (klartextAn() && Array.isArray(liste) && liste.length) klartextLaden(liste).then((k) => { if (!weg) setKarten(k); }); return () => { weg = true; }; }, [liste]);
   if (!liste) return <ZpKarte anker="zwilling-auftraege"><ZpKopf titel={tt("Aufträge des Zwillings")} /><ZpLeer titel={tt("Wird geladen …")} neutral /></ZpKarte>;
   if (liste.fehler) return <ZpKarte anker="zwilling-auftraege"><ZpFehler titel={tt("Aufträge nicht gelesen")} onErneut={lesen} /></ZpKarte>;
   return (
@@ -51,18 +41,18 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN, nur = "" })
           {(vorschlagJaAn() ? liste.slice(0, zeige) : liste).map((a) => {
             const g = gesteVon(a.geste), mehr = zusatzGeste(a);
             const werte = Object.entries(a.entwurf || {}).filter(([k, v]) => v !== "" && !(nur && OHNE_NUTZEN.test(k))).map(([k, v]) => `${nur ? tt(WORT[k] || k) : k}: ${nur && k === "status" ? tt(WORT[v] || v) : v}`).join(" · ");
-            const meta = [tt(AUFTRAG_STATUS_TEXT[a.status] || a.status), a.status === "einspruch_frist" && a.einspruch_bis ? `${tt("Einspruch bis")} ${uhrzeitBerlin(a.einspruch_bis)}` : "", werte, g ? tt(gesteGrenzeText(g)) : tt("Geste unbekannt")].filter(Boolean).join(" — ");
+            const meta = [tt(a.status === "wartet_ja" && a.darf_entscheiden === false ? "Wartet auf ein Ja (Stufe 3)" : a.status === "faellig" && halt.includes(a.id) ? HALT_TEXT.stopp : AUFTRAG_STATUS_TEXT[a.status] || a.status), a.status === "einspruch_frist" && a.einspruch_bis ? `${tt("Einspruch bis")} ${uhrzeitBerlin(a.einspruch_bis)}` : "", klartextAn() ? klartext(a.entwurf, karten) : werte, g ? tt(gesteGrenzeText(g)) : tt("Geste unbekannt"), a.darf_entscheiden === false ? a.entscheidet : ""].filter(Boolean).join(" — ");
             return (
               <ZpZeile key={a.id} titel={g ? tt(g.text) : a.geste} meta={meta} data-auftrag={a.id} data-status={a.status}
                 rechts={(
                   <>
-                    {a.status === "wartet_ja" ? <ZpAktion disabled={laeuft} onClick={() => tun(() => jaSagen(a, {}, porten), "Ausgeführt.")}>{tt("Ja, ausführen")}</ZpAktion> : null}
-                    {mehr === "vorschlag_ja" ? <ZpAktion disabled={laeuft} onClick={() => tun(() => vorschlagAnnehmen(a, {}, porten), "Ausgeführt.")}>{tt("Ja, ausführen")}</ZpAktion> : null}
+                    {a.status === "wartet_ja" && a.darf_entscheiden !== false ? <ZpAktion disabled={laeuft} onClick={() => tun(async () => { const r = await jaSagen(a, {}, porten); if (r && r.grund === "stopp") setHalt((x) => [...x, a.id]); return r; }, "Ausgeführt.")}>{tt("Ja, ausführen")}</ZpAktion> : null}
+                    {mehr === "vorschlag_ja" && a.darf_entscheiden !== false ? <ZpAktion disabled={laeuft} onClick={() => tun(() => vorschlagAnnehmen(a, {}, porten), "Ausgeführt.")}>{tt("Ja, ausführen")}</ZpAktion> : null}
                     {mehr === "stammdaten" ? <a className="zp-aktion" data-art="sek" href={linkAdresse("/stamm")}>{tt("Stammdaten öffnen")}</a> : null}
-                    {mehr === "fehler" ? <ZpAktion disabled={laeuft} onClick={() => tun(() => fehlerKlaeren(a, "noch_einmal", {}, porten), "Ausgeführt.")}>{tt("Noch einmal")}</ZpAktion> : null}
-                    {mehr === "fehler" ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => fehlerKlaeren(a, "verwerfen", {}, porten), "Verworfen.")}>{tt("Verwerfen")}</ZpAktion> : null}
-                    {["vorschlag", "wartet_ja", "einspruch_frist"].includes(a.status) ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => neinSagen(a, "", porten), a.status === "einspruch_frist" ? "Einspruch eingelegt." : "Verworfen.")}>{tt(a.status === "einspruch_frist" ? "Einspruch" : a.status === "vorschlag" ? "Verwerfen" : "Nein")}</ZpAktion> : null}
-                    {a.status === "ausgefuehrt" && g && g.rueckgaengig ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => rueckgaengigMachen(a, {}, porten), "Rückgängig gemacht.")}>{tt("Rückgängig")}</ZpAktion> : null}
+                    {mehr === "fehler" && a.darf_entscheiden !== false ? <ZpAktion disabled={laeuft} onClick={() => tun(() => fehlerKlaeren(a, "noch_einmal", {}, porten), "Ausgeführt.")}>{tt("Noch einmal")}</ZpAktion> : null}
+                    {mehr === "fehler" && a.darf_entscheiden !== false ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => fehlerKlaeren(a, "verwerfen", {}, porten), "Verworfen.")}>{tt("Verwerfen")}</ZpAktion> : null}
+                    {(["vorschlag", "wartet_ja", "einspruch_frist"].includes(a.status) || (a.status === "faellig" && halt.includes(a.id))) && a.darf_entscheiden !== false ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => neinSagen(a, "", porten), a.status === "einspruch_frist" ? "Einspruch eingelegt." : "Verworfen.")}>{tt(a.status === "einspruch_frist" ? "Einspruch" : a.status === "vorschlag" ? "Verwerfen" : "Nein")}</ZpAktion> : null}
+                    {a.status === "ausgefuehrt" && g && g.rueckgaengig && !(a.ergebnis && a.ergebnis.geklaert) ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => rueckgaengigMachen(a, {}, porten), "Rückgängig gemacht.")}>{tt("Rückgängig")}</ZpAktion> : null}
                   </>
                 )} />
             );

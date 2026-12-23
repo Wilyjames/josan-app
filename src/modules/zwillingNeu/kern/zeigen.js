@@ -1,0 +1,67 @@
+// ZWILLING NEU — APRÈS « ÖFFNEN », LA CHOSE SOUS LES YEUX (réception C4-ABNAHME-3, 23.12.2026).
+// L'app garde la hauteur de la page quittée : « Neues TÜV-Datum eintragen » ouvrait la liste 3169 px trop bas. Ici : l'écran ouvert commence en haut,
+// puis la ligne qui porte le mot de la carte (Kennzeichen, Baustelle, Person) vient au milieu. Rien de trouvé : la page reste en haut.
+// La personne touche, roule ou tape : on arrête, la page ne bouge plus toute seule. Rien n'est lu ailleurs, rien n'est écrit.
+export const ZEIGEN_FRIST = 10000, RUHE = 1500, AUF_NACH = 1500;   // un <details> ne s'ouvre que si rien de visible ne porte le mot, la page déjà là
+const ZEILE = "[data-such-key], tr, li, article, [role='row'], [role='listitem']", STILL = "nav, header, option, script, style, template, [aria-hidden='true'], [data-josan-knopf]", GESTEN = ["wheel", "touchstart", "pointerdown", "keydown"];
+const glatt = (x) => String(x ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+
+const WAGEN = /(?:^|[^\p{L}])((?:[A-ZÄÖÜ]{1,3}-[A-ZÄÖÜ]{1,2} ?\d{1,4}|Bus \d+)(?!\d))/gu;   /* kein Lookbehind : iOS vor 16.4 */   // un cas de véhicule porte son nom dans son titre
+/** Les mots qui désignent la chose, du plus précis au plus large ; une tâche se retrouve par son titre. Une carte protégée n'a ni lieu ni personne : aucun mot. */
+export function sucheVon(e) {
+  const wo = String((e && e.wo) || "").replace(/^zuerst: /, "").replace(/, bis [^,]*$/, "").replace(/ und \d+ weitere .*$/, ""), wagen = Array.from(String((e && e.was) || "").matchAll(WAGEN), (m) => m[1]), titel = e && e.art === "aufgabe" ? [String(e.was || "")] : [], alle = [...titel, wo, ...wagen, ...wo.split(/,\s+|\s+·\s+/), (e && e.person) || ""].map((x) => x.trim()).filter((x) => glatt(x).length >= 3);
+  return [...new Set(alle)].slice(0, 5);
+}
+
+/** Un mot entier : « Bus 1 » ne se pose pas sur « Bus 12 ». */
+const traegt = (text, mot) => { for (let i = text.indexOf(mot); i >= 0; i = text.indexOf(mot, i + 1)) if (!/[\p{L}\p{N}]/u.test(text[i - 1] || " ") && !/[\p{L}\p{N}]/u.test(text[i + mot.length] || " ")) return true; return false; };
+
+/** Vraiment dans la page : ni caché, ni collé à l'écran (barre du bas, feuille fermée) — là, faire défiler ne montre rien. */
+function zuSehen(el) {
+  if (!el.getClientRects().length || (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true, opacityProperty: true }))) return false;
+  const stil = el.ownerDocument.defaultView.getComputedStyle; for (let x = el; x; x = x.parentElement) if (/fixed|sticky/.test(stil(x).position)) return false;
+  return true;
+}
+
+/** Rangé dans des <details> fermés dont le titre, lui, se voit : on peut les ouvrir. → ces details, ou [] */
+function zugeklappt(el) {
+  const l = []; for (let d = el.closest("details:not([open])"); d; d = d.parentElement && d.parentElement.closest("details:not([open])")) l.push(d);
+  return l.length && zuSehen(l[l.length - 1]) ? l : [];
+}
+
+/** La ligne qui porte le premier mot trouvé ; visible d'abord, une ligne de liste avant un titre ; sinon, avec `auf`, celle qu'un <details> fermé cache : il s'ouvre. */
+export function zeileMit(wurzel, mote, auf = false) {
+  if (!wurzel) return null;
+  const doc = wurzel.ownerDocument || wurzel;
+  for (const mot of mote.map(glatt)) {
+    const lauf = doc.createTreeWalker(wurzel, 4); let sonst = null, zu = null;
+    for (let n = lauf.nextNode(); n; n = lauf.nextNode()) {
+      const el = n.parentElement; if (!el || !traegt(glatt(n.data), mot) || el.closest(STILL)) continue;
+      if (!zuSehen(el)) { if (!zu && zugeklappt(el).length) zu = el; continue; }
+      const zeile = el.closest(ZEILE); if (zeile) return zeile; if (!sonst) sonst = el;
+    }
+    if (sonst) return sonst;
+    if (zu && auf) { for (const d of zugeklappt(zu)) d.open = true; return zu.closest(ZEILE) || zu; }
+  }
+  return null;
+}
+
+let laufend = null;
+/** @param mote  les mots de la carte (peut être vide) ; @param anker  l'app se pose elle-même sur un endroit : on ne remonte pas ; à appeler juste après l'ouverture. → la fonction qui arrête */
+export function zeigen(mote, { fenster = globalThis.window, anker = false, frist = ZEIGEN_FRIST, ruhe = RUHE } = {}) {
+  if (laufend) laufend(); if (!fenster || !fenster.document || !fenster.document.body) return () => {};
+  const doc = fenster.document, start = fenster.location.pathname, t0 = Date.now(); let oben = !!anker, seit = 0, el = null, uhr = null;
+  const halt = () => { fenster.clearInterval(uhr); for (const g of GESTEN) fenster.removeEventListener(g, halt, true); if (laufend === halt) laufend = null; };
+  const schritt = () => {
+    const t = Date.now(); if (t - t0 > frist || (seit && t - seit > ruhe)) { halt(); return; }
+    if (fenster.location.pathname === start || doc.querySelector(".zn-karte")) return;   // les cartes sont encore là : l'écran demandé n'est pas monté
+    if (!oben) { oben = true; fenster.scrollTo({ top: 0, behavior: "instant" }); }
+    // la liste se remplit au-dessus de la ligne : la même ligne se repose tant que la page n'est pas calme
+    const neu = el && el.isConnected ? el : zeileMit(doc.querySelector("main") || doc.body, mote, t - t0 > AUF_NACH); if (!neu) return;
+    const r = neu.getBoundingClientRect(), h = fenster.innerHeight; if (neu === el && r.top >= 0 && r.top < h * .8) return;
+    if (neu !== el) { seit = t; neu.setAttribute("data-suchziel", "an"); fenster.setTimeout(() => neu.removeAttribute("data-suchziel"), 2600); } el = neu;
+    neu.scrollIntoView({ block: r.height > h * .8 ? "start" : "center", behavior: "instant" });
+  };
+  for (const g of GESTEN) fenster.addEventListener(g, halt, { capture: true, passive: true });
+  uhr = fenster.setInterval(schritt, 120); laufend = halt; return halt;
+}

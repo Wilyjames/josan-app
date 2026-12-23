@@ -1,9 +1,9 @@
 // PLANSPIEL 1222 · VILLE-PROGNOSE — la feuille : ambre de la Vorschau (maquette B2, #FFCF80), jetons de la ville, rem. Aucune animation.
 export const PROGNOSE_CSS = `
-.ps1215 .pl-zeit:has(>.vpg-platz){display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch}
-.ps1215 .pl-zeit:has(>.vpg-platz)>:not(.vpg-platz){flex:1 1 0;min-width:0}
+.ps1215 .pl-zeit[data-vpg]{display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch}
+.ps1215 .pl-zeit[data-vpg]>:not(.vpg-platz){flex:1 1 0;min-width:0}
 .ps1215 .vpg-platz{flex:none;display:flex;min-width:0}
-.ps1215 .pl-zeit:has(>.vpg-platz){position:relative}
+.ps1215 .pl-zeit[data-vpg]{position:relative}
 .ps1215 .vpg-start[aria-expanded=true]{border-color:#FFCF80;color:#FFCF80}
 .ps1215 .vpg-platz .vpg-start,.ps1215 :is(.vpg,.vpg-platz) .vpg-knopf{min-height:2.75rem;padding:.25rem .875rem;border:1px solid var(--ps-rand,#223749);border-radius:.75rem;background:#0C1A28;color:#F3F8FC;font:inherit;font-size:var(--fs-md,.875rem);font-weight:600;cursor:pointer}
 .ps1215 .vpg-start span,.vpg-kopf b span{color:#FFCF80}

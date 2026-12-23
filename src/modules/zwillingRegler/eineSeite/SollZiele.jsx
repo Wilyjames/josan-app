@@ -10,7 +10,8 @@ import { tt } from "../../../i18n.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { PROFIL_REGELKREISE } from "../etape4/profilRegelkreis.js";
 import { BEDINGUNGEN } from "../stundenKette.js";
-import { sollHerkunftText, istStandard, sollZielePorten, profilSollKarte, bedingungSollKarte, faelleLesen, stundenLesen, profilSollNeu } from "./sollZiele.js"; import { duSatz, glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216, hotfix:glossar_1216) ; AUS : tel quel */ import { chiffresC1217An, deZahl } from "../../../lib/hotfixChiffresC1217.js";
+import { GETRENNT } from "../leitstand/ziele.js";
+import { BEDINGUNG_OHNE_STUNDEN, profilzielWirktAn, sollHerkunftText, istStandard, sollZielePorten, profilSollKarte, bedingungSollKarte, faelleLesen, stundenLesen, profilSollNeu } from "./sollZiele.js"; import { duSatz, glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216, hotfix:glossar_1216) ; AUS : tel quel */ import { chiffresC1217An, deZahl } from "../../../lib/hotfixChiffresC1217.js"; import { nurAnsehen, planspielRechteAn } from "../../../lib/planspielRecht1223.js";
 
 const zahl = (x) => String(Math.round(Number(x) * 10) / 10).replace(".", ",");
 const faelleText = (n) => (Number(n) === 0 ? tt("kein offener Fall") : `${n} ${tt(Number(n) === 1 ? "offener Fall" : "offene Fälle")}`);
@@ -82,10 +83,12 @@ export default function SollZiele({ daten, melden = () => {}, porten = null, sta
     return () => { lebt = false; };
   }, [P, start]);
 
-  const darf = (!!daten && daten.darf_regeln === true) || (!!lesung && lesung.darf_regeln === true);
+  const darf = (!planspielRechteAn() && !!daten && daten.darf_regeln === true) || (!!lesung && lesung.darf_regeln === true);
   const pSoll = profilSollKarte(lesung);
   const bSoll = bedingungSollKarte(bLesung);
   const def = PROFIL_REGELKREISE[profil];
+  // fix:profilziel_wirkt_1223 : les objectifs tels que « Meine Ziele » les juge (paires séparées) ; AUS : la liste d'hier
+  const wirkt = profilzielWirktAn(), zieleHier = wirkt ? def.ziele.flatMap((z) => GETRENNT[`${profil}:${z.id}`] || [z]) : def.ziele;
   const setWert = (k, v) => setEingabe((x) => ({ ...x, [k]: v }));
   const laufen = async (fn) => { setLaeuft(true); try { await fn(); } finally { setLaeuft(false); } };
 
@@ -109,7 +112,7 @@ export default function SollZiele({ daten, melden = () => {}, porten = null, sta
         <h3 id="zsz-titel">{tt(glossarWort("Soll je Regelkreis"))}</h3>
         <p className="zsz-satz">{tt(darf
           ? "Das Soll jedes Profilziels und jeder Bedingung — auf dieser Seite. Ohne Eingabe gilt der Startwert: kein offener Fall, keine blockierte Stunde."
-          : "Das Soll jedes Profilziels und jeder Bedingung. Einstellen kann nur die Leitung — du siehst den Stand.")}</p>
+          : `Das Soll jedes Profilziels und jeder Bedingung. ${nurAnsehen("Einstellen kann nur die Leitung — du siehst den Stand.")}`)}</p>
       </div>
       <div className="zsz-raster">
         <div className="zsz-teil" data-sz-teil="profilziele">
@@ -121,7 +124,7 @@ export default function SollZiele({ daten, melden = () => {}, porten = null, sta
           </ul>
           {lesung && lesung.fehler ? <span className="zsz-leise">{tt(glossarWort("Das Soll der Profilziele konnte nicht gelesen werden — es gilt der Startwert."))}</span> : null}
           <ul className="zsz-liste" aria-label={tt("Ziele")}>
-            {def.ziele.map((z) => {
+            {zieleHier.map((z) => {
               const s = pSoll.get(`${profil}:${z.id}`) || null;
               return (
                 <Zeile key={z.id} id={`p:${z.id}`} text={tt(z.text)} soll={s ? s.wert : null} darf={darf} laeuft={laeuft}
@@ -141,9 +144,9 @@ export default function SollZiele({ daten, melden = () => {}, porten = null, sta
               const s = bSoll[b.key] || null;
               const einheit = b.stunden === false ? "faelle" : "stunden";
               return (
-                <Zeile key={b.key} id={`b:${b.key}`} text={`${tt(b.label)} · ${tt(profilName(b.profil))}`} soll={s ? s.wert : null} darf={darf} laeuft={laeuft}
+                <Zeile key={b.key} id={`b:${b.key}`} text={`${tt(b.label)} · ${tt(profilName(b.profil))}`} soll={s ? s.wert : null} darf={darf && !(wirkt && einheit === "faelle")} laeuft={laeuft}
                   attr={{ "data-sz-bedingung": b.key, "data-herkunft": s ? "leitung" : "start" }}
-                  unter={<>{tt("Soll")}: <b>{s && s.wert > 0 ? `${tt("höchstens")} ${bedText(s.wert, s.einheit)}` : bedText(0, s ? s.einheit : einheit)}</b> · {s ? tt("von der Leitung") : tt("Startwert")}{b.regeln.length ? "" : ` · ${tt("noch nicht messbar")}`}</>}
+                  unter={wirkt && einheit === "faelle" ? tt(BEDINGUNG_OHNE_STUNDEN) : <>{tt("Soll")}: <b>{s && s.wert > 0 ? `${tt("höchstens")} ${bedText(s.wert, s.einheit)}` : bedText(0, s ? s.einheit : einheit)}</b> · {s ? tt("von der Leitung") : tt("Startwert")}{b.regeln.length ? "" : ` · ${tt("noch nicht messbar")}`}</>}
                   wert={eingabe[`b:${b.key}`]} setWert={setWert} lesen={einheit === "faelle" ? faelleLesen : stundenLesen}
                   speichern={(w) => bedSetzen(b, w)} zurueck={() => bedSetzen(b, null)} />
               );

@@ -37,8 +37,8 @@ const CSS = [
   `${P} .ja-antwort .ja-karte{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--grund)}`,
   `${P} .ja-antwort .ja-karte-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2);min-width:0}`,
   `${P} .ja-antwort .ja-name{font-size:var(--fs-md);font-weight:700;color:var(--tinte);overflow-wrap:anywhere;min-width:0}`,
-  `${P} .ja-antwort .ja-pille{flex:none;font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;color:var(--tx-muted);font-variant-numeric:tabular-nums}`,
-  `${P} .ja-antwort .ja-karte-z{font-size:var(--fs-sm);line-height:1.45;color:var(--tx-muted);overflow-wrap:anywhere}`,
+  `${P} .ja-antwort .ja-pille{flex:none;min-width:min-content;font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;color:var(--tx-muted);font-variant-numeric:tabular-nums}`,
+  `${P} .ja-antwort .ja-karte-z{font-size:var(--fs-sm);line-height:1.45;color:var(--tx-muted);overflow-wrap:anywhere}`, `${P} .ja-block[data-block^="zwilling_"] .ja-karten{grid-template-columns:minmax(0,1fr)}${P} .ja-block[data-block^="zwilling_"] .ja-karte-z{white-space:pre-line;max-width:72ch}`,   // EIN KOPF (S7-EINS, josan:zwilling_eins_1223) : un Weg par ligne ; clé éteinte, ces blocs n'existent pas
   `${P} .ja-antwort .ja-namen{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:0;padding:0;list-style:none}`,
   `${P} .ja-antwort .ja-nam{padding:var(--sp-1) var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-voll);background:var(--grund);font-size:var(--fs-sm);font-weight:600;color:var(--tinte)}`,
   `${P} .ja-antwort .ja-satz{margin:0;font-size:var(--fs-md);line-height:1.55;color:var(--tx-body);overflow-wrap:anywhere}`,

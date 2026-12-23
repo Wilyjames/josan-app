@@ -13,6 +13,12 @@ const geste = (o) => L(o.gesten).map((g) => g.name).join('|')
 const OHNE_FRIST = 'Für diese Art Meldung ist keine Frist festgelegt', OHNE_DATUM = 'Das Eingangsdatum fehlt, darum gibt es keine Frist'
 /** Ein Fahrzeug wird immer genannt, auch in einer Sammelzeile (die ersten drei). */
 const wen = (l) => { const w = l.filter((o) => FZ(o)).map((o) => hinten(o.name).replace(/, (seit|bis) .*$/, '')).filter(Boolean); return w.length ? `: ${w.slice(0, 3).join(', ')}${w.length > 3 ? ` und ${w.length - 3} weitere` : ''}` : '' }
+/** Unbestätigte Schichten : eine Zeile mit der Summe, nicht eine Aufgabe je Baustelle. */
+const WARTEN = /^(\d+) Schicht(?:en warten| wartet) auf eine Bestätigung/
+const wartenGrund = (l) => (l.every((o) => WARTEN.test(o.grund || '')) ? `${l.reduce((n, o) => n + +WARTEN.exec(o.grund)[1], 0)} Schichten warten auf eine Bestätigung` : null)
+/** Anträge und Nachrichten : wie viele von welcher Art, und ein Knopf, der die Liste öffnet. */
+const ANTRAG = /^Neuer Antrag/, POST = /^Neue Nachricht/, LISTE = { 'Antrag öffnen': 'Anträge öffnen', 'Mitteilung öffnen': 'Gespräche öffnen' }
+const artenSatz = (l) => { const je = new Map(); for (const o of l) { const a = hinten(o.name) || 'ohne Angabe der Art'; je.set(a, (je.get(a) || 0) + 1) } return [...je].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([a, n]) => `${n} × ${a}`).join(', ') + '. ' }
 /** Mehrere Fristen einer Art : der Satz nennt die früheste, nicht die erste der Liste. */
 const ablaufGrund = (l) => {
   const x = l.map((o) => /^(Abgelaufen seit|Schon abgelaufen|Gilt noch bis)(?: (\d\d\.\d\d\.\d{4}))?/.exec(o.grund || '')); if (!x.every(Boolean)) return null
@@ -22,8 +28,8 @@ const ablaufGrund = (l) => {
 const FZ = (o) => L(o.links).map((x) => (typeof x === 'string' ? x : (x && (x.id || x.ziel)) || '')).find((x) => x.startsWith('fahrzeug:'))
 const ART = {
   statistiker: { von: (o) => /^kosten:/.test(o.id), ursache: (o) => ohneBetrag(o.grund), name: (n) => `${n} Kosten ohne Baustelle`, grund: (l) => ohneBetrag(l[0].grund), zeile: (o) => [o.name, o.grund] },
-  signale: { von: (o) => /^signal:/.test(o.id), ursache: (o) => vorn(o.name), name: (n, l) => `${n} × ${vorn(l[0].name)}${wen(l)}`, zeile: (o) => [hinten(o.name) || o.name, o.grund],
-    grund: (l) => { const ab = ablaufGrund(l); if (ab) return ab; const seit = l.map((o) => +((/seit (\d+) Tag/.exec(o.grund || '') || [])[1] || 0)), m = Math.max(...seit); return m ? `Die älteste ist seit ${m === 1 ? '1 Tag' : `${m} Tagen`} ${l[0].stufe === 'ueberfaellig' ? 'überfällig' : 'offen'}` : l[0].grund } },
+  signale: { von: (o) => /^signal:/.test(o.id), ursache: (o) => vorn(o.name), name: (n, l) => (ANTRAG.test(l[0].name) ? `${n} Anträge warten auf eine Entscheidung` : POST.test(l[0].name) ? `${n} ungelesene Nachrichten` : WARTEN.test(l[0].grund || '') ? `${n} Baustellen: ${vorn(l[0].name)}` : `${n} × ${vorn(l[0].name)}${wen(l)}`), zeile: (o) => [hinten(o.name) || o.name, o.grund],
+    grund: (l) => { const ab = ablaufGrund(l) || wartenGrund(l); if (ab) return ab; const arten = ANTRAG.test(l[0].name) ? artenSatz(l) : ''; const seit = l.map((o) => +((/seit (\d+) Tag/i.exec(o.grund || '') || [])[1] || 0)), m = Math.max(...seit); return m ? `${arten}${arten ? 'Der älteste' : 'Die älteste'} ist seit ${m === 1 ? '1 Tag' : `${m} Tagen`} ${l[0].stufe === 'ueberfaellig' ? 'überfällig' : 'offen'}` : arten + l[0].grund } },
 }
 /** Ohne Frist : der Satz, der sagt warum. */
 const mitFristGrund = (o) => (o.stufe !== 'ohne_frist' || o.frist || !/^signal:/.test(o.id) ? o : { ...o, grund: [o.grund, /Ohne Datum/.test(o.grund || '') ? OHNE_DATUM : OHNE_FRIST].filter(Boolean).join('. ') + '.' })
@@ -61,6 +67,13 @@ export function mitFahrern(objekte, fuhrpark, heute, zu = false) {
   })
 }
 
+/** Ein Notfall nennt die Schicht, in der die Person an dem Tag stand (aus dem Wochenplan der Einsatzleitung) ; ohne Treffer steht nichts da. */
+export const mitSchicht = (objekte, schichten) => L(objekte).map((o) => {
+  const wer = o.einsatz && /^Notfall/.test(o.name) && L(o.links).find((x) => /^mitarbeiter:/.test(x)); if (!wer) return o
+  const [j, m, t] = o.einsatz.split('-'), da = L(schichten).filter((s) => s.art === 'schicht' && String(s.unter || '').includes(`${t}.${m}.${j}`) && L(s.links).includes(wer)).map((s) => s.name)
+  return da.length ? { ...o, grund: `${o.grund}. Schicht an dem Tag: ${[...new Set(da)].join(', ')}.` } : o
+})
+
 /** @returns die Objekte des Hauses ; gleiche Ursache in derselben Stufe zu einer Zeile mit `auch: [id]` und `mitglieder: [[Name, Grund, Frist, Kennung]]` */
 export function buendeln(objekte, haus) {
   const A = ART[haus] || ART.signale, alle = L(objekte).map(kostenGruppe)   // dieselbe Meldung steht auch bei der Geschäftsführung, beim Administrator, beim Teamleiter : auch dort eine Zeile
@@ -68,9 +81,10 @@ export function buendeln(objekte, haus) {
   for (const o of alle) if (haus !== 'signale' || o.stufe !== 'auskunft') { const k = A.von(o) ? [o.stufe, o.zustand, A.ursache(o), geste(o)].join('||') : `id:${o.id}`; if (!je.has(k)) je.set(k, []); je.get(k).push(o) }
   return [...[...je.values()].map((l) => {
     if (l.length === 1) return mitFristGrund(l[0])
+    if (POST.test(l[0].name)) l.sort((a, b) => String(b.eingang || '').localeCompare(String(a.eingang || '')))   // die neueste zuerst
     const [o] = l, wer = [...new Set(l.map((x) => x.verantwortlich).filter(Boolean))], fristen = l.map((x) => x.frist).filter(Boolean).sort((a, b) => String(iso(a)).localeCompare(String(iso(b)))), bed = new Map()
     for (const x of l) for (const b of L(x.bedingungen)) { const alt = bed.get(b.id); if (!alt || RANG[b.zustand] < RANG[alt.zustand]) bed.set(b.id, b) }
     return mitFristGrund({ ...o, name: A.name(l.length, l), titel: null, unter: null, grund: A.grund(l), verantwortlich: wer.length > 1 ? `${wer.slice(0, 2).join(', ')}${wer.length > 2 ? ` und ${wer.length - 2} weitere` : ''}` : wer[0] || null, frist: fristen[0] || null,
-      links: [...new Set(l.flatMap((x) => L(x.links)))], bedingungen: [...bed.values()], fuenf: { ...(o.fuenf || {}), getan: null, beweise: null }, auch: l.map((x) => x.id), mitglieder: l.map((x) => [...A.zeile(x), x.frist || null, x.id]) })
+      links: [...new Set(l.flatMap((x) => L(x.links)))], gesten: L(o.gesten).map((g) => (LISTE[g.name] ? { ...g, name: LISTE[g.name] } : g)), bedingungen: [...bed.values()], fuenf: { ...(o.fuenf || {}), getan: null, beweise: null }, auch: l.map((x) => x.id), mitglieder: l.map((x) => [...A.zeile(x), x.frist || null, x.id]) })
   }), ...(wissen.length ? [auskunft(wissen)] : []), ...(selbst.length ? [vonSelbst(selbst)] : [])]
 }

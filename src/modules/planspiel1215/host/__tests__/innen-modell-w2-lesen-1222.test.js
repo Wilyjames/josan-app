@@ -17,7 +17,7 @@ const REG = {
   "state:fahrgemeinschaft": [{ id: "f1", datum: "2026-12-23", baustelle: "BS Nord", fahrerId: "m1", fahrerName: "Anna Muster", fahrzeugId: "a", plaetze: 3, abfahrtZeit: "06:00", abfahrtOrt: "GEHEIM Weg 1", zielOrt: "GEHEIM", mehrfahrzeugGrund: "GEHEIM", mitfahrer: [{ maId: "m2", name: "Bert Beispiel", telefon: "GEHEIM" }] }],
   "state:fuhrpark": [{ id: "a", kennzeichen: "X-YZ 1", status: "werkstatt", tuevBis: "2027-05-01", notiz: "GEHEIM", kaufpreis: 98765 }],
 };
-const bau = (gelesen, an = () => true) => jeModellW2Bauen({ an, scheine: async () => ({ m1: { nummer: "GEHEIM", klasse: "B", gueltigBis: "2027-01-01", geprueftVon: "GEHEIM" }, m2: { nummer: "" } }), lesen: async (k) => { gelesen.push(k); return REG[k] ?? null; } });
+const bau = (gelesen, an = () => true) => jeModellW2Bauen({ wege: async () => [], an, scheine: async () => ({ m1: { nummer: "GEHEIM", klasse: "B", gueltigBis: "2027-01-01", geprueftVon: "GEHEIM" }, m2: { nummer: "" } }), lesen: async (k) => { gelesen.push(k); return REG[k] ?? null; } });
 const an = (...k) => (x) => k.includes(x);
 const beide = an(INNEN_MODELL_SCHALTER, INNEN_QUELLEN_SCHALTER);
 const o = (d, x = {}) => ({ an: beide, mod: { ANSICHTEN: [d] }, rechte: [d], je: {}, jeNeu: {}, jeQm: {}, je1220: {}, jetzt: () => "J", ...x });
@@ -72,7 +72,7 @@ describe("planspiel:innen_modell_1222 — les lectures de Unterkunft, Fahrgemein
     expect(await scheineLesen({ ports: ports(S, "state:verwaltung") })).toBe(null); expect(await scheineLesen({ ports: ports(S, "state:fuhrpark") })).toBe(null);
   });
   it("le Ziel d'une Fahrt sort seulement s'il est le nom d'une Baustelle du Wochenplan ; une adresse, ou un plan pas lu : rien", async () => {
-    const lesen = async () => ["bs  süd", "GEHEIM Weg 1", ""].map((zielOrt, i) => ({ id: `f${i}`, datum: "2026-12-23", baustelle: "BS Nord", zielOrt, fahrerId: "m1", mitfahrer: [] })), f = jeModellW2Bauen({ lesen }).fahrgemeinschaft.fahrten, x = (weeks) => f({ rechte: ["fahrgemeinschaft"], basis: { weeks } }).then((l) => l.map((y) => y.zielOrt));
+    const lesen = async () => ["bs  süd", "GEHEIM Weg 1", ""].map((zielOrt, i) => ({ id: `f${i}`, datum: "2026-12-23", baustelle: "BS Nord", zielOrt, fahrerId: "m1", mitfahrer: [] })), f = jeModellW2Bauen({ wege: async () => [], lesen }).fahrgemeinschaft.fahrten, x = (weeks) => f({ rechte: ["fahrgemeinschaft"], basis: { weeks } }).then((l) => l.map((y) => y.zielOrt));
     expect(await x([{ monday: "2026-12-21", blocks: [{ titles: ["BS Nord", "BS Süd"], days: [] }] }])).toEqual(["bs  süd", undefined, undefined]); expect(await x(null)).toEqual([undefined, undefined, undefined]);
   });
   it("aucune écriture, aucun rpc, aucune paie dans le fichier", () => {

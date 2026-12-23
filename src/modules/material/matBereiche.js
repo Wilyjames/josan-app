@@ -41,10 +41,10 @@ export const rueckgabenInPruefung = (rueckgaben) => (Array.isArray(rueckgaben) ?
 /** Artikel unter ihrem Mindestbestand (nur wo ein Mindestbestand gesetzt ist).
  *  BA-05 · C4 : mit `bewegungen` zählt das Abzeichen das VERFÜGBARE, genau wie die
  *  Tabelle (`lagerInventar(…, { bewegungen }).unterMindest`). Bestand 12, Mindest 6 und
- *  8 draußen : die Tabelle sagt 1, das Abzeichen sagte 0. Ohne `bewegungen` bleibt der
- *  alte, rohe Bestand — kein Aufrufer verliert seinen Wert. */
+ *  8 draußen : die Tabelle sagt 1, das Abzeichen sagte 0. A4 23.12 : ohne `bewegungen`
+ *  ist das Verfügbare unbekannt → null (« nicht gelesen »), nie der Gesamtbestand. */
 export const artikelUnterMindest = (inventar, bewegungen = null) => {
   const liste = (Array.isArray(inventar) ? inventar : []).filter((a) => a && (Number(a.mindest) > 0 || (Array.isArray(bewegungen) && a.mindest == null && standardJetzt())));   // W8 : sans Mindestbestand propre, le Standardwert
-  if (!Array.isArray(bewegungen)) return liste.filter((a) => Number(a.bestand) < Number(a.mindest)).length;
+  if (!Array.isArray(bewegungen)) return liste.length ? null : 0;
   return lagerInventar(liste, [], { bewegungen }).filter((z) => z.unterMindest).length;
 };
