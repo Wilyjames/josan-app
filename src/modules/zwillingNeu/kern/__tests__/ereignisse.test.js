@@ -44,4 +44,12 @@ describe("Ereignisse des Servers", () => {
     setzen([fakt({ id: "vorwarnung:l", regel: "frist_droht", titel: "Frist morgen: Lohn von Person X", frist: "2030-01-10", daten: { quelle_fakt: "kompass:lohn_ist_abweichung:9", quelle_regel: "lohn_ist_abweichung" } }), fakt({ id: "vorwarnung:o", regel: "frist_droht", titel: "Frist morgen: Schein", frist: "2030-01-10" })]);
     const l = listeAusApp("einsatzleiter", { jetzt }).eintraege, x = l.find((e) => e.id === "vorwarnung:l"), o = l.find((e) => e.id === "vorwarnung:o"); expect(JSON.stringify(x)).not.toMatch(/Person X/); expect(x.was).toBe(WORTE.lohn_ist_abweichung.was); expect(o.was).toBe("Frist morgen: Schein"); expect(o.warum).toBe(null);
   });
+  it("LV-Wächter: Ort und einfacher Satz ; eine Karte für mehrere sagt, wo man anfängt ; eine Panne sagt die Folge ; der Tag steht einmal da", () => {
+    auf.liste = "[]"; const fall = (id, sorte, o) => ({ id, sorte, zustand: "offen", zustaendig: "einsatzleiter", titel: sorte, objekte: [], folgen: [], gesten: [], personen: [], ...o });
+    setzen([fakt({ id: "ereignis:lv:1", regel: "lv_waechter", titel: "LV-Wächter · Projekt Übung · Los 1: LV fast verbraucht (geleistet) — Nachtrag prüfen" }), fakt({ id: "kompass:ln_fehlt:1", quelle: "kompass", regel: "ln_fehlt", titel: "L", daten: { anzahl: 16 } })]);
+    const FAELLE = { faelle: [fall("ln-b", "Leistungsnachweis fehlt", { zustaendig: "lnb", baustelle: "Spätort", fristIso: "2030-01-12" }), fall("ln-a", "Leistungsnachweis fehlt", { zustaendig: "lnb", baustelle: "Frühort", fristIso: "2030-01-10" }), fall("p", "Panne oder Schaden", { titel: "Bus 5 Panne: gemeldet" }), fall("s", "Stelle unbesetzt", { titel: "Testdorf: eine SI fehlt am 11.01.2030", baustelle: "Testdorf", fristIso: "2030-01-11T06:00" })], nichtGelesen: [] };
+    const l = listeAusApp("einsatzleiter", { jetzt, dazu: { FAELLE } }).eintraege, von = (r) => l.find((e) => e.regel === r);
+    expect(von("lv_waechter")).toMatchObject({ was: "Fast alles ist abgerufen", wo: "Projekt Übung, Los 1", geste: "Nachtrag prüfen" }); expect(von("ln_fehlt").wo).toMatch(/^zuerst: Frühort, bis Do 10\.01\.2030$/);
+    expect(von("panne")).toMatchObject({ was: "Bus 5 Panne: gemeldet", folge: WORTE.panne.folge, geste: "Fahrzeug öffnen" }); const s = l.find((e) => e.id === "s"); expect(s.was).toBe("Testdorf: eine SI fehlt"); expect(s.wann).toContain("11.01.2030");
+  });
 });
