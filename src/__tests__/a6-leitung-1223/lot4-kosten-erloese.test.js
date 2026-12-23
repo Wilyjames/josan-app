@@ -22,3 +22,17 @@ describe("Kosten & Erlöse : le Bericht et les onglets disent ce qu'ils savent",
     expect(APP).toContain('data-anker="finanzen.lohn-ohne-einsatz"');
   });
 });
+
+describe("Verlauf und Wirtschaft", () => {
+  it("die Rolle steht in Worten, nie als Name des Servers", async () => {
+    const { ROLLEN_WORT: w } = await import("../../modules/verlauf/wer.js");
+    expect([w.administrator, w.geschaeftsfuehrung, w.chefin, w.mitarbeiter])
+      .toEqual(["Administrator", "Geschäftsführung", "Geschäftsführung", "Mitarbeiter"]);
+  });
+  it("ein Budget von 0 ist kein Budget : keine Abweichung, der Grund steht da", async () => {
+    const { budgetAbweichung } = await import("../../modules/statistik/wirtschaft.js");
+    const lage = (g) => budgetAbweichung({ zeilen: [{ baustelle: "Musterstadt", kosten: 100 }], projekte: [{ id: "p", titel: "Muster", baustellen: ["Musterstadt"], budget: { gesamt: g } }] })[0];
+    expect(lage(0)).toMatchObject({ zustand: "regel_fehlt", budget: null, abweichung: null });
+    expect(lage(80)).toMatchObject({ zustand: "gemessen", budget: 80, abweichung: 20 });
+  });
+});
