@@ -109,6 +109,7 @@ motoren-vorn.js
 empfang.js
 bereiche.js
 einseite.js
+pruefgang.js
 achse.js
 alarm.js
 blatt.js
