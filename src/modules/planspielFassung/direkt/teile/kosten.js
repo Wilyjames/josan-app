@@ -2,6 +2,7 @@
 // seulement les identifiants. Le calcul est dans ../kosten/kostenWelt.js. Lecture seule. Une lecture tombée est nommée dans `fehlt`, son montant reste null.
 import * as W from '../kosten/kostenWelt.js'
 
+import { merkVon } from '../hilfe/innenLauf.js'
 export const teil = {
   name: 'kosten', braucht: [], liefert: ['KOSTENWELT'],
   tabellen: ['app_state', 'kv_zeilen', 'app_config', 'mitarbeiter', 'kraftstoff_kv_eintraege', 'fuhrpark_kv_eintraege', 'fahrzeuge', 'planung_kv_eintraege', 'unterkunft_kv_eintraege', 'unterkunft_entscheidungen', 'unterkunft_kandidaten',
@@ -16,7 +17,7 @@ export const teil = {
       import('../../../projekte/logic.js'), import('../../../planspiel1215/host/wirtschaftGeld1222.js'), import('../../../planspiel1215/host/wirtschaftLesen1222.js')])
     const sicht = WG.betraegeSicht(K.profil).darf === true, kv = (k, leer) => oder(() => schluesselLesen(k, leer))
     const [regeln, sd, fp, tank, uk, matrix, projekte, wirt] = await Promise.all([oder(() => UR.unterkunftEntscheidungRegelnRepository.lesen()), kv('app:stammdaten', null), kv('state:fuhrpark', {}), kv('state:fuelreq', {}),
-      kv(UR.UNTERKUNFT_ENTSCHEIDUNG_KEY, {}), kv(ER.DISTANZ_KEY, {}), kv(PL.PROJEKTE_KEY, []), K.einmal(`wirtschaft:${sicht}`, () => oder(() => WL.wirtschaftLesen({ heute: K.heute, kosten: sicht })))])
+      kv(UR.UNTERKUNFT_ENTSCHEIDUNG_KEY, {}), kv(ER.DISTANZ_KEY, {}), kv(PL.PROJEKTE_KEY, []), K.einmal(`wirtschaft:${sicht}`, () => oder(async () => WL.wirtschaftLesen({ heute: K.heute, gleich: (await merkVon(K)).gleich, kosten: sicht })))])
     const S = sd || {}, einst = (fp && fp.einstellungen) || {}, adressen = S.baustellenAdr || {}, eintraege = (matrix && matrix.eintraege) || null
     const R = regeln ? E.regelMitKraftstoff(regeln, { verbrauchL100: Number(einst.verbrauchAuto) > 0 ? einst.verbrauchAuto : S.verbrauch, preisEurL: S.preis }) : null
     const anfragen = tank ? FR.leitstandAus(FR.norm(tank)).anfragen : null, entscheidungen = uk ? liste(uk.entscheidungen) : null

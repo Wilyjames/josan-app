@@ -40,4 +40,12 @@ describe("leseMerk1223", () => {
   it("en direct, le bilan Wirtschaft est relu à chaque passage : la mémoire du jour ne sert pas", async () => {
     await leseMerkNeu().w3.wirtschaft({ heute: "2026-12-23", kosten: true }); expect(gemerkt).toHaveBeenCalledWith({ heute: "2026-12-23", kosten: true, neu: true });
   });
+  it("les heures des projets : une lecture pour la maison Projekte et les chantiers ; le même contenu lu à part (Wirtschaft) devient le même objet, un autre contenu jamais", async () => {
+    const lesung = () => ({ weeks: [{ tag: "KW52" }], projekte: [{ id: "p1" }], kataloge: { K: {} }, nachtraege: [] }), projekte = zaehler(lesung), stunden = vi.fn(async (_b, _r, _p, lesen) => [(await lesen(null)).projekte]);
+    const m = leseMerkNeu({ w1: { projektStunden: stunden }, w3: { projekte } }), w = await m.w3.projekte(null), b = { weeks: [], mitarbeiter: [] };
+    expect((await m.w1.projektStunden(b, ["projekte"], "chefin"))[0]).toBe(w.projekte); expect(projekte).toHaveBeenCalledTimes(1);
+    const x = lesung(); expect(m.gleich("weeks", x.weeks)).toBe(w.weeks); expect(m.gleich("projekte", x.projekte)).toBe(w.projekte);
+    const anders = [{ tag: "KW52", neu: 1 }]; expect(m.gleich("weeks", anders)).toBe(anders); expect(m.gleich("weeks", lesung().weeks)).toBe(w.weeks); expect(m.gleich("weeks", null)).toBe(null);
+    expect(leseMerkNeu({ w1: {}, w3: {} }).gleich("weeks", x.weeks)).toBe(x.weeks);   // le passage suivant ne connaît rien de celui-ci
+  });
 });
