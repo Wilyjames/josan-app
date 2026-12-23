@@ -5,21 +5,21 @@ const SIG = () => { const f = F(), d = f.s.find(q => q.art === 'danach'); return
 await probe('test-02', process.argv[2], async (T) => {
   await T.tu('profil:gf'); await T.tu('modus:2'); await T.tu('sim:0'); await T.rechnet(); await T.tu('opt:1'); await T.rechnet();
   const B = await T.js(() => { const o = opts()[1]; return o ? { n: o.n, std: o.std, stdT: std(o.std), si: o.si, p: o.x.p, fp: o.x.fp, schichten: o.x.wahl.length } : null; });
-  T.pruefe('Weg B ist gerechnet', !!B, B ? B.n : ''); await T.zeig('#tafelR'); await T.bild('weg-b-gewaehlt');
+  T.pruefe('Vorschlag B ist gerechnet', !!B, B ? B.n : ''); await T.zeig('#tafelR'); await T.bild('weg-b-gewaehlt');
   const davor = await T.js(SIG);
   const lauf = async (nn) => {
-    await T.tu('nehmen'); await T.pruefe('Fenster „Das passiert nach deinem Ja“ nennt Weg B', await T.hat('#fenster', 'Weg B: ' + B.n)); if (nn === 1) await T.bild('fenster-vor-dem-ja');
+    await T.tu('nehmen'); await T.pruefe('Fenster „Das passiert nach deinem Ja“ nennt Vorschlag B', await T.js((n) => { const t = document.getElementById('fenster').innerText; return /Vorschlag B: \S/.test(t) && t.includes(n); }, B.n)); if (nn === 1) await T.bild('fenster-vor-dem-ja');
     await T.tu('ja', 600); await T.rechnet();
     const D = await T.js(() => { const f = F(), d = f.s.find(q => q.art === 'danach'), g = AN.genommen[0], pv = PROT.l.filter(e => e.art === 'vorschlag').pop(), wege = szene().w.map(w => w.von); return { modus: S.modus, stufe: schritt().art, l: d.l, x: d.x, fp: d.fp, gfp: g && g.fp, gtitel: g && g.titel, prot: pv ? pv.titel : '', wege, tafel: document.getElementById('tafelR').innerText, meldung: document.getElementById('meldung').innerText, folgen: d.r.map(r => r.n + ' ' + r.e), sicher: NEHMEN.minuten(g).sicher, offen: NEHMEN.minuten(g).offen, wocheGen: (R.woche() || {}).gen }; });
     T.pruefe('Nach dem Ja steht die Stadt auf „Danach“', D.modus === 0 && D.stufe === 'danach');
-    T.pruefe('Text der Tafel: Weg B mit seinem Titel', D.tafel.includes('Weg B: ' + B.n), D.l);
+    T.pruefe('Text der Tafel: Vorschlag B mit seinem Titel', /(Weg|Vorschlag) B: /.test(D.tafel) && D.tafel.includes('B: ' + B.n), D.l);
     T.pruefe('Die Beschreibung nennt denselben Titel und dieselben Stunden', D.x.includes(B.n) && D.x.includes(B.stdT + ' gerettet') && D.tafel.includes(B.stdT), D.x.slice(0, 110));
-    T.pruefe('Meldung unter der Karte: Weg B', D.meldung.includes('Weg B: ' + B.n), D.meldung);
-    T.pruefe('Protokoll: derselbe Titel', D.prot.includes('Weg B') && D.prot.includes(B.n), D.prot);
-    T.pruefe('Der Schritt „Danach“, die Übernahme und Weg B sind derselbe gerechnete Weg', D.fp === B.fp && D.gfp === B.fp);
-    T.pruefe('Karte: genau die Personen von Weg B gehen los', B.p.every(p => D.wege.includes('ma.' + p)) && D.wege.filter(v => v.startsWith('ma.')).length === B.p.length, D.wege.filter(v => v.startsWith('ma.')).length + ' Personen-Wege');
+    T.pruefe('Meldung unter der Karte: Vorschlag B', /(Weg|Vorschlag) B: /.test(D.meldung) && D.meldung.includes('B: ' + B.n), D.meldung);
+    T.pruefe('Protokoll: derselbe Titel', D.prot.includes('Vorschlag B') && D.prot.includes(B.n), D.prot);
+    T.pruefe('Der Schritt „Danach“, die Übernahme und Vorschlag B sind derselbe gerechnete Vorschlag', D.fp === B.fp && D.gfp === B.fp);
+    T.pruefe('Karte: genau die Personen von Vorschlag B gehen los', B.p.every(p => D.wege.includes('ma.' + p)) && D.wege.filter(v => v.startsWith('ma.')).length === B.p.length, D.wege.filter(v => v.startsWith('ma.')).length + ' Personen-Wege');
     T.pruefe('Sichere Stunden sind 0, solange niemand zugesagt hat', D.sicher === 0 && D.offen > 0, 'angefragt ' + D.offen + ' Min.');
-    T.pruefe('Die Folgen kommen aus Weg B (bis Nachweis und Rechnung)', D.folgen.some(t => /Bahnhof 5/.test(t)) && D.folgen.some(t => /Bahnhof 7/.test(t)), D.folgen.join(' | ').slice(0, 160));
+    T.pruefe('Die Folgen kommen aus Vorschlag B (bis Nachweis und Rechnung)', D.folgen.some(t => /Bahnhof 5/.test(t)) && D.folgen.some(t => /Bahnhof 7/.test(t)), D.folgen.join(' | ').slice(0, 160));
     await T.zeig('#tafelR'); if (nn === 1) await T.bild('danach-weg-b'); const sig = await T.js(SIG);
     await T.tu('rueck', 500); await T.rechnet(); return sig;
   };

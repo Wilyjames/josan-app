@@ -62,11 +62,14 @@ const BESUCH = (() => {
 })();
 { const a = szene, b = boden, c = schilder, d = werte, e = zeitleiste, f = oeffnen, g = act, h = pVerlauf, l = leute, z = zustand;
   leute = () => WOCHE.mit(() => l()); zustand = () => (WOCHE.an() ? { k: 'wdg', t: 'KW ' + WOCHE.w().kw } : z());
-  szene = () => (WOCHE.an() ? WOCHE.sz() : a()); boden = (...x) => WOCHE.mit(() => b(...x)); schilder = (...x) => { WOCHE.mit(() => c(...x)); if (WOCHE.an()) WOCHE.schildZahl(); }; werte = () => (WOCHE.an() ? WOCHE.werte() : d()); zeitleiste = () => { e(); if (WOCHE.an()) $('zeit').hidden = true; };
+  szene = () => (WOCHE.an() ? WOCHE.sz() : (S.modus === 3 && !S.live && VORAUSK.szene()) || a());   /* Vorschau: vom Haus, das handeln muss, zur Baustelle in Gefahr */
+  boden = (...x) => WOCHE.mit(() => b(...x)); schilder = (...x) => { WOCHE.mit(() => c(...x)); if (WOCHE.an()) WOCHE.schildZahl(); }; werte = () => (WOCHE.an() ? WOCHE.werte() : d()); zeitleiste = () => { e(); if (WOCHE.an()) $('zeit').hidden = true; };
   oeffnen = (k, r) => { if (!WOCHE.an()) return f(k, r); S.wo = k; malen({ alles: true, oben: true }); };
   const RAUS = new Set(['modus', 'fall', 'fallId', 'stufe', 'fakt', 'live', 'sim', 'sim2', 'profil', 'tourFall', 'tourMot', 'tour', 'motor', 'bezug', 'pr', 'einst', 'einstAlle', 'folgen', 'autopilot', 'auto', 'ding', 'dingX', 'tag', 'verl', 'hor', 'los', 'vonvorn']);
-  act = s => { if (WOCHE.an() && RAUS.has(s.split(':')[0])) WOCHE.zurueck(1); return g(s); };
-  pVerlauf = () => { let t = h(); if (WOCHE.da()) t = t.replace(/(<button class="[^"]*" data-do="verl:2">[^<]*<\/button>)/, '$1<button class="" data-do="woche:0">Wochen davor</button>'); if (S.verl === 2) return t; const i = t.indexOf('<div class="fragen'); return i < 0 ? t : t.slice(0, i) + BESUCH.zeile() + t.slice(i); }; }
+  act = s => { if (WOCHE.an() && RAUS.has(s.split(':')[0])) WOCHE.zurueck(1); if (s === 'modus:1' && S.modus !== 1 && S.vf === NF - 1) S.vf = VERLAUFK.anfang(); return g(s); };   /* der Verlauf öffnet am letzten Tag, an dem sich auf einer Baustelle etwas geändert hat */
+  pVerlauf = () => { let t = h(); t = t.replace('<!--davor-->', WOCHE.da() ? '<button data-do="woche:0">Wochen davor</button>' : ''); return t.replace('<!--besuch-->', () => (BESUCH.neu().length ? BESUCH.zeile() : '')).replace('<!--besuch2-->', () => (BESUCH.neu().length ? '' : BESUCH.zeile())); }; }
+/* Verlauf am Telefon: Die Reihe der Tage rollt, der gewählte Tag bleibt in Sicht */
+{ const t = tafelR; tafelR = (...x) => { const r = t(...x), a = document.querySelector('#tafelR .vtage .an'), b = a && a.parentElement; if (b && b.scrollWidth > b.clientWidth + 2) b.scrollLeft = a.offsetLeft - b.offsetLeft - (b.clientWidth - a.offsetWidth) / 2; return r; }; }
 TAFEL.unshift([() => WOCHE.an() && !S.haus && !S.einst, () => WOCHE.tafel()]); SIGX.push(() => (WOCHE.an() ? 'W' + S.woche + (S.wo || '') : ''));
 BEW.push(() => { Object.assign(ACT, { woche: n => WOCHE.geh(n), wochZu: () => WOCHE.zurueck(), wochWo: (n, v, w, s) => { S.wo = s.slice(7); malen({ alles: true, oben: true }); }, besuch: () => BESUCH.zeig() }); if (WOCHE.da()) LEGX.push(({ pk }) => `<h3 class="grp">Vergangene Wochen</h3><div class="lg">${pk(C.mint, 'Fertig', 'Jede Schicht der Baustelle ist gearbeitet, ihr Leistungsnachweis angenommen.')}${pk(C.gelb, 'Noch offen', 'Etwas fehlt noch, zum Beispiel ein Leistungsnachweis.')}${pk(C.rot, 'Nicht gearbeitet', 'Bei mindestens einer Schicht steht: nicht durchgeführt.')}</div>`); });
 window.WOCHE = WOCHE; window.BESUCH = BESUCH;

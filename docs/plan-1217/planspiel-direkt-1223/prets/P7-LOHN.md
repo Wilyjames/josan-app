@@ -30,7 +30,8 @@ Montants avec les clés de la production : `P7_CLES=<fichier de clés> P7_MESURE
 
 ## Tests
 - **Lot 15 (0f0be5e8904) : la suite Lohn, UTC et les 489 voisins tournent. Résultat à venir ici.** Déjà joués : les bancs P7, 78/78 avec les clés de la production ; l'épreuve au hasard de RECETTE, 0 centime d'écart clés éteintes.
-- Pas de banc à part pour « un mois clos ne bouge pas » : aucun des lots n'écrit dans la photo d'un mois clos, c'est lu dans le code.
+- Douze mois de suite, toutes les personnes d'un monde inventé (40 années au hasard, 480 mois, 2 730 lignes de paie, DATEV et Büro compris), base c8df5beecde contre 0f0be5e8904, clés éteintes : 0 différence. Script : `compte4/captures/p7-lohn/douze-mois.test.js`.
+- Mois clos (banc ⑥ de `p7-austritt-abwesenheit`) : jamais rouvert, le mois suivant ne porte rien quand la clé s'allume. **Rouvert une fois**, l'Ausgleich qui existe déjà passe l'écart sur le mois suivant s'il est ouvert (exemple : 512 €). La requête E compte les mois rouverts : à lire avant d'allumer `lohn:austritt_abwesenheit_1223`.
 - Lot 14 (a0e663b9ebc), heure de Berlin : tout `lohn`, `antraege`, `dokumentation`, les gardes et `t41-le-a`, 5 242 tests, 5 239 verts, 3 rouges :
   - 2 de `agenten-axe-r05-transversal` : délai de 20 s dépassé pendant la suite ; 22/22 rejoués seuls ;
   - 1 `referenzen20` : déjà rouge sur la base.
