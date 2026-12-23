@@ -159,7 +159,7 @@ import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.js
 //  (`setP` / « 1-Klick einplanen »), jamais par un chemin à lui.
 const AssistentPanel=faul(()=>import("../modules/einsatzsteuerung/components/AssistentPanel.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // 30.09.2026 · Wortlaut 254 — la marque « Eigentum der Maßnahme » du Kasten.
-import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleEigentum.jsx";
+import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleEigentum.jsx"; import { erstNachAntwort } from "../modules/ln/erstNachAntwort.js";
 //  W6 (clause 249) : aucune saisie ne refuse lettre par lettre. Le champ
 //  garde le texte, ne juge qu'une valeur COMPLÈTE — sortie, Entrée, choix
 //  dans la liste — et dit son refus UNE FOIS, sous lui, avec son motif.
@@ -14397,7 +14397,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
     ziel.forEach(e=>{const m=maByName(data.stammdaten,e.name);if(!m)return;
       add.push({id:uid(),maId:m.id,name:e.name,from:"dispo",topic:"ln",
         text:`📄 LN fehlt: ${title} · ${dd?dateLabel(dd):""} — bitte den Leistungsnachweis in der App hochladen oder ein Foto an die Disposition senden. Danke!`,ts:now,rd:true,rm:false});});
-    if(add.length){setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));toast(ft3()?`${tt("Nachricht gesendet")}: ${sakName||add.length+" "+tt("Teammitglieder")}`:`Nachricht an ${sakName||add.length+" Teammitglieder"} gesendet`);}
+    if(add.length){erstNachAntwort(setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add)),toast,ft3()?`${tt("Nachricht gesendet")}: ${sakName||add.length+" "+tt("Teammitglieder")}`:`Nachricht an ${sakName||add.length+" Teammitglieder"} gesendet`);}
     else toast(tt("Kein Mitarbeiter gefunden"),"warn");};
   const sakraMsg=(r)=>sakraAn(r.title,r.dd,r.team,r.sak,r);
   // ============================================================
@@ -14600,7 +14600,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
       ziele.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m)return;
         add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"ln",
           text:`📄 LN fehlt · ${r.title} · ${tt(DAYS[r.d])}${r.dd?" "+dateLabel(r.dd):""} — bitte hochladen.`,ts:now,rd:true,rm:false});});});
-    setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt("Kein Mitarbeiter gefunden"),"warn");else toast(ft3()?`${add.length} ${tt("Erinnerung(en) gesendet")}`:`${add.length} Erinnerung(en) gesendet`);};
+    const lauf=setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt("Kein Mitarbeiter gefunden"),"warn");else erstNachAntwort(lauf,toast,ft3()?`${add.length} ${tt("Erinnerung(en) gesendet")}`:`${add.length} Erinnerung(en) gesendet`);};
   // 24.09.2026 — un rec SANS statut (st "") est un LN manquant, comme le dit
   // mapStatus (« angefordert ») : c'est l'état que laisse la reprise d'un LN
   // reçu hors app, qui garde sa trace `akzeptanzZurueck`. Mesuré sur le
