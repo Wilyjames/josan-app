@@ -76,10 +76,6 @@ describe("nie etwas Altes", () => {
     const g = (q) => nachfrage(`${B}app_state?${q}`, { headers: H }); expect(g("select=value,version&key=eq.a&version=gt.1")).toBe(null); expect(g("select=value,version&key=eq.a&owner=eq.1")).toBe(null); expect(g("select=value&key=eq.a")).toBe(null); expect(g("select=version&key=in.(a,b)&value=not.is.null")).toBe(null);
   });
   it("die Version vor einer Schreibung wird jedes Mal gefragt", async () => { const r = neu(); await app(r, "select=version&key=eq.state:a"); await app(r, "select=version&key=eq.state:a"); expect(rufe.length).toBe(2); });
-  it("« nur wenn sie nicht mehr Version N hat » : aus dem Bekannten ; unbekannt fragt es, und das leere Nein wird nicht zur Zeile", async () => {
-    const r = neu(), f = (n) => app(r, `${S4}eq.state:a&version=neq.${n}`); await f(9); expect(rufe.length).toBe(1); await app(r, S4 + "in.(state:a,state:leer)"); expect(rufe.length).toBe(2);
-    expect(await f(1)).toEqual([]); expect((await f(0))[0].value).toBe("A1"); expect(await app(r, S4 + "eq.state:leer&version=neq.4")).toEqual([]); expect(rufe.length).toBe(2);
-  });
   it("ein anderes Konto vergisst alles", async () => {
     let sag; const sb = { rest: { fetch: server }, auth: { onAuthStateChange: (f) => { sag = f; return { data: { subscription: { unsubscribe() {} } } }; } } }; rufe.length = 0; DB.clear(); DB.set("state:a", { w: "A1", v: 1 }); auf = schluesselFensterAuf(sb); sag("INITIAL_SESSION", { user: { id: "u1" } });
     await app(sb.rest, S4 + "in.(state:a)"); sag("TOKEN_REFRESHED", { user: { id: "u1" } }); await app(sb.rest, S4 + "in.(state:a)"); expect(rufe.length).toBe(1); sag("SIGNED_IN", { user: { id: "u2" } }); await app(sb.rest, S4 + "in.(state:a)"); expect(rufe.length).toBe(2);

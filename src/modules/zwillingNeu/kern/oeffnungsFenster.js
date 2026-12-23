@@ -28,19 +28,14 @@ const wieObjekt = { lies: (d, keys) => new Map(keys.map((k) => [k, d && typeof d
 const inListe = (t) => [...t.matchAll(/"((?:[^"\\]|\\.)*)"|([^,]+)/g)].map((m) => (m[1] != null ? m[1].replace(/\\(.)/g, "$1") : m[2]));
 
 /** Welche Schlüssel eine Anfrage verlangt, oder null : dann geht sie unverändert hinaus. */
-export function zerlegen(u, o = {}, schreibtNie = false) {
+export function zerlegen(u, o = {}) {
   const url = String(u || ""), art = String(o.method || "GET").toUpperCase(), tuer = /\/rest\/v1\/(?:rpc\/)?([A-Za-z0-9_]+)(?:\?|$)/.exec(url); if (!tuer) return null;
   if (art === "GET" && tuer[1] === "app_state" && !url.includes("/rpc/")) {
-    const q = new URL(url, "http://x").searchParams, kopf = schreibtNie && [...q.keys()].sort().join() === "key,select,value" && q.get("value") === "not.is.null" && q.get("select") === "version,updated_at" && q.get("key").startsWith("eq.");
-    // die Version allein : im Worker, der nichts schreibt, aus der bekannten Zeile ; in der Seite geht vor einer Schreibung immer der Server
-    if (kopf) return { art: "app_state", keys: [q.get("key").slice(3)], frage: true, gut: (_, z) => z === null || (!!z && "version" in z && "updated_at" in z), baue: (ks, w) => ks.filter((x) => w.get(x) && w.get(x).value != null).map((x) => ({ version: w.get(x).version, updated_at: w.get(x).updated_at })) };
-    const namen = [...q.keys()].filter((n) => n !== "version"), neq = /^neq\.(\d+)$/.exec(q.get("version") || ""); if (namen.length !== 2 || !q.has("select") || !q.has("key") || (q.has("version") && !neq)) return null;
+    const q = new URL(url, "http://x").searchParams, namen = [...q.keys()]; if (namen.length !== 2 || !q.has("select") || !q.has("key")) return null;
     const spalten = q.get("select").split(","), k = q.get("key"), m = /^in\.\((.+)\)$/s.exec(k), keys = m ? inListe(m[1]) : k.startsWith("eq.") ? [k.slice(3)] : null;
     let nimmt; try { nimmt = new Headers(o.headers || {}).get("accept") || ""; } catch { return null; }
     // ohne den Wert ist es die Frage nach der Version vor einer Schreibung : die geht immer an den Server
     if (!keys || !spalten.includes("value") || spalten.some((s) => !SPALTEN.includes(s)) || nimmt.includes("vnd.pgrst")) return null;
-    // « nur wenn sie nicht mehr Version N hat » : aus dem Bekannten beantwortet ; unbekannt geht die Frage hinaus, und ein leeres Nein sagt nichts über die Zeile
-    if (neq) return { art: "app_state", keys, frage: true, gut: (_, z) => z === null || (!!z && z.version != null && spalten.every((s) => s === "key" || s in z)), baue: (ks, w) => ks.filter((x) => w.get(x) && String(w.get(x).version) !== neq[1]).map((x) => Object.fromEntries(spalten.map((s) => [s, s === "key" ? x : w.get(x)[s]]))) };
     return { art: "app_state", keys, lies: (d) => { const w = new Map(keys.map((x) => [x, null])); for (const z of Array.isArray(d) ? d : []) w.set(keys.length === 1 && !("key" in z) ? keys[0] : z.key, z); return w; },
       gut: (_, z) => z === null || spalten.every((s) => s === "key" || s in z),
       baue: (ks, w) => ks.filter((x) => w.get(x)).map((x) => Object.fromEntries(spalten.map((s) => [s, s === "key" ? x : w.get(x)[s]]))) };
@@ -98,12 +93,12 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
       // zwischen Frage und Antwort vergessen (Schreibung, Ereignis) : neu lesen
       if (gut && !zu && da.every((e, i) => merk.get(name(wer, t.art, t.keys[i])) === e)) { z.geteilt++; return new Response(JSON.stringify(t.baue(t.keys, w)), { status: 200, headers: { "content-type": "application/json; charset=utf-8" } }); }
     }
-    return t.frage ? wortgleich(u, o, `= ${leseSchluessel(u, o)}`) : hinaus(u, o, t, wer);
+    return hinaus(u, o, t, wer);
   }
   /** Die Nachfrage aus der Zeile beantworten, die schon da ist ; sonst hinaus, wie bisher. */
   async function ausDerZeile(u, o, n, wer, k) {
-    const name = `${wer} app_state ${n.key}`, e = merk.get(name);
-    if (e && jetzt() - e.seit <= FENSTER_MS) { const m = await e.p, z0 = m ? m.get(n.key) : undefined; if (m && z0 !== undefined && n.gut(z0) && !zu && merk.get(name) === e) { z.geteilt++; return new Response(JSON.stringify(n.baue(z0)), { status: 200, headers: { "content-type": "application/json; charset=utf-8" } }); } }
+    const zeile = name(wer, "app_state", n.key), e = merk.get(zeile);
+    if (e && jetzt() - e.seit <= FENSTER_MS) { const m = await e.p, z0 = m ? m.get(n.key) : undefined; if (m && z0 !== undefined && n.gut(z0) && !zu && merk.get(zeile) === e) { z.geteilt++; return new Response(JSON.stringify(n.baue(z0)), { status: 200, headers: { "content-type": "application/json; charset=utf-8" } }); } }
     return wortgleich(u, o, k);
   }
   /** Genau dieselbe Frage : dieselbe Antwort, mit Status und Kopfzeilen. */
@@ -125,7 +120,7 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
       const weg = SCHREIBT_ANDERSWO.includes(rpc) ? () => { for (const n of [...merk.keys()]) if (n.startsWith("= ") && !bleibt.test(n)) merk.delete(n); } : vergessen;
       weg(); const p = echt(u, o); if (p && typeof p.then === "function") p.then(weg, weg); return p;
     }
-    const t = zerlegen(u, o, schreibtNie); if (t && wer != null) return mitSignal(antworten(u, o, t, wer), o.signal);
+    const t = zerlegen(u, o); if (t && wer != null) return mitSignal(antworten(u, o, t, wer), o.signal);
     // app_state ohne Wert oder mit Filter : die Frage nach der Version, immer an den Server
     // (`schreibtNie` : der Client des Workers schreibt nicht in den Speicher ; dort ist auch sie nur eine Lesung)
     const n = schreibtNie && wer != null ? nachfrage(u, o) : null; if (n) return mitSignal(ausDerZeile(u, o, n, wer, `= ${k}`), o.signal);
