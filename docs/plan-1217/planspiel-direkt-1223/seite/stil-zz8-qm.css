@@ -11,3 +11,5 @@
 @media(max-width:400px){.uebnav .bascule [data-do^="uebHin:q"]{font-size:12px;padding:5px 1px}}
 @media(max-width:740px){.qmd dd .mini{min-height:44px;margin:-10px 0}}
 .qmz strong,.qmz strong small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qmz{min-height:52px}
+.qmb{margin:0;padding:0;list-style:none}.qmb li+li{margin-top:6px}
+.qmw dt{flex:1 1 46%}.qmw dd{flex:1 1 54%}.qmw dd b{font-size:20px;line-height:24px;font-variant-numeric:tabular-nums}.qmw dd small{display:block;color:var(--txt3)}
