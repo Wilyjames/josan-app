@@ -121,7 +121,7 @@ function neuerKasten(weeks, e) {
  * @param alt     le monde d'avant (pour dire ce qui existait)
  * → { welt, stoerung, weg: Set(engagementId), geaendert: Set, neu: Set, haengt: [{ ereignis, engagementIds, glied, bedingung }], auchOffene: bool, saetze: [{…}], abgelehnt }
  */
-export function anwenden(welt, alt, ereignisse, { sonntag, ln = null, stand = null }) {
+export function anwenden(welt, alt, ereignisse, { sonntag, ln = null, stand = null, jetzt = null }) {
   let w = welt;
   const stoerung = { ohnePersonen: [], ohneFahrzeuge: [], ohneHaeuser: [] };
   const weg = new Set(), geaendert = new Set(), neu = new Set(), haengt = [], saetze = [], abgelehnt = [], fahrerPruefen = [];
@@ -140,10 +140,19 @@ export function anwenden(welt, alt, ereignisse, { sonntag, ln = null, stand = nu
       case EREIGNIS.krank: case EREIGNIS.unfall: case EREIGNIS.ausfall: {
         const bis = e.bis || sonntag;
         // la règle de la maison : le jour où la Schicht COMMENCE décide (une nuit commencée la veille est finie normalement)
-        const mein = [...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && ((tagVon(x.segment.von) >= e.von && tagVon(x.segment.von) <= bis) || x.engagementId === e.schichtId));
+        // et à la minute, quand l'horloge est donnée : une Schicht déjà commencée finit normalement, elle aussi (les heures faites ne se perdent pas)
+        const laeuft = (x) => jetzt != null && x.segment.von < jetzt;
+        const mein = [...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && ((tagVon(x.segment.von) >= e.von && tagVon(x.segment.von) <= bis && !laeuft(x)) || x.engagementId === e.schichtId));
         for (const x of mein) stoerung.ohnePersonen.push({ id: pid, von: x.segment.von, bis: x.segment.bis });
+        // « krank » écrit aussi une absence pour le jour entier, jugée au début de la Schicht : elle ne vaut qu'après celle qui tourne déjà
+        const weiter = [...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && laeuft(x) && x.engagementId !== e.schichtId && x.segment.bis > jetzt);
+        if (weiter.length) {
+          const vorher = new Set(liste(((liste(alt.personal && alt.personal.ressourcen).find((r) => String(r.id) === pid) || {}).eigenschaften || {}).sperren).map((q) => `${q.von}-${q.bis}`));
+          const kuerzen = (q) => (vorher.has(`${q.von}-${q.bis}`) ? q : weiter.reduce((y, x) => (y.von <= x.segment.von && x.segment.von < y.bis ? { ...y, von: Math.min(y.bis, x.segment.bis) } : y), q));
+          w = { ...w, personal: { ...w.personal, ressourcen: w.personal.ressourcen.map((r) => (String(r.id) !== pid ? r : { ...r, eigenschaften: { ...r.eigenschaften, sperren: liste(r.eigenschaften && r.eigenschaften.sperren).map(kuerzen).filter((q) => q.von < q.bis) } })) } };
+        }
         // hors de ses Schichten aussi : elle n'est candidate pour rien
-        const frei = { von: Math.max(tagSegment(e.von).von, ...mein.map((x) => x.segment.bis), ...[...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && tagVon(x.segment.von) < e.von).map((x) => x.segment.bis)), bis: tagSegment(bis).bis };
+        const frei = { von: Math.max(tagSegment(e.von).von, ...mein.map((x) => x.segment.bis), ...[...schichten(pid)].map((id) => e0.get(id)).filter((x) => x && (tagVon(x.segment.von) < e.von || (laeuft(x) && x.engagementId !== e.schichtId))).map((x) => x.segment.bis)), bis: tagSegment(bis).bis };
         if (frei.von < frei.bis) stoerung.ohnePersonen.push({ id: pid, ...frei });
         sag(e, e.art === EREIGNIS.unfall ? `Eine Person fällt nach einem Arbeitsunfall aus, ${spanne(e.von, bis)}${e.bis ? "" : " (Ende offen, gerechnet bis Sonntag)"}.`
           : `${e.art === EREIGNIS.krank ? "Eine Person ist krank" : "Eine Person ist nicht einsetzbar"}, ${spanne(e.von, bis)}${e.bis ? "" : " (Ende offen, gerechnet bis Sonntag)"}.`, e.art === EREIGNIS.unfall || mein.length > 0, mein.length ? null : "Sie ist in dieser Zeit nicht eingeteilt.");
@@ -168,7 +177,12 @@ export function anwenden(welt, alt, ereignisse, { sonntag, ln = null, stand = nu
         if (!w.fahrzeug.fahrzeuge.some((f) => String(f.id) === id)) { nein(e, "Dieses Fahrzeug steht nicht im Fuhrpark."); break; }
         const f = w.fahrzeug.fahrzeuge.find((x) => String(x.id) === id);
         if (e.art === EREIGNIS.tuevAb) stoerung.ohneFahrzeuge.push({ id: f.id, von: tagSegment(e.ab).von, bis: 9e12 });
-        else if (e.von) stoerung.ohneFahrzeuge.push({ id: f.id, von: tagSegment(e.von).von, bis: e.bis ? tagSegment(e.bis).bis : 9e12 });
+        else if (e.von) {
+          // la même règle pour le véhicule : la Schicht qui roule déjà avec lui finit normalement, la panne vaut pour les suivantes
+          const ab = tagSegment(e.von).von, halter = jetzt == null || ab >= jetzt ? [] : liste(w.fahrzeug.belegt).filter((z) => z && String(z.ressourceId) === id && z.personId != null && (!z.segment || (z.segment.von <= jetzt && z.segment.bis > jetzt))).map((z) => String(z.personId));
+          const rollt = halter.flatMap((p) => [...schichten(p)].map((x) => e0.get(x)).filter((x) => x && x.fahrzeug && x.segment.von < jetzt && x.segment.bis > jetzt).map((x) => x.segment.bis));
+          stoerung.ohneFahrzeuge.push({ id: f.id, von: Math.max(ab, ...rollt), bis: e.bis ? tagSegment(e.bis).bis : 9e12 });
+        }
         else stoerung.ohneFahrzeuge.push(f.id);
         const kz = txt(f.eigenschaften && f.eigenschaften.kennzeichen) || "Ein Fahrzeug";
         sag(e, e.art === EREIGNIS.tuevAb ? `${kz}: der TÜV ist ab ${datum(e.ab)} abgelaufen, das Fahrzeug bleibt stehen.` : `${kz} fällt aus${e.von ? `, ${e.bis ? spanne(e.von, e.bis) : `ab ${datum(e.von)}`}` : ""}.`);
