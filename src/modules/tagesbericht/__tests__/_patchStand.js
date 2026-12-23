@@ -79,7 +79,6 @@ export const SCHICHTEN = Object.freeze([
   { wer: "Z1L202", doc: "Z1L202-APP-PATCH.md", de: "de Z1L202", feld: "z1l202", extrait: true },   // Z1 ligne 202 (13.12) : l.5839 (urlaub_wirkung devant Abwesenheiten ; l.6101 rendue, gfcockpit reste à la GfKette de HF3) — après Q10A11Y (lignes disjointes)
   { wer: "Z1WIRKUNG", doc: "Z1WIRKUNG-APP-PATCH.md", de: "de Z1WIRKUNG", feld: "z1wirkung", extrait: true },   // Z1 ligne 202 ⑤ (13.12) : l.525 (import planWirkungMerken), 2410 (updateWeek annonce le geste) — clé zwilling:plan_wirkung_1213, après Z1L202 (lignes disjointes)
   { wer: "V394", doc: "V394-APP-PATCH.md", de: "de V394", feld: "v394", extrait: true }, { wer: "ENTLASTEN", doc: "ENTLASTEN-APP-PATCH.md", de: "d'ENTLASTEN", feld: "entlasten", extrait: true }, { wer: "WOCHENPLAN1215", doc: "WOCHENPLAN1215-APP-PATCH.md", de: "de WOCHENPLAN1215", feld: "wochenplan1215", extrait: true },   // Z1 V394 ligne 394 (13.12) : l.418 (import prognoseVerlauf), 15263, 15277, 15286 (Kraftstoff), 15718 (Material) — clé zwilling:verlauf_ehrlich_1213, après Z1WIRKUNG (lignes disjointes) ; couche déclarée à la fusion
-  { wer: "ZWSTEUERUNG", doc: "ZWSTEUERUNG-APP-PATCH.md", de: "de ZWSTEUERUNG", feld: "zwsteuerung", extrait: true, ueber: true },   // Z2 (23.12) : l.225 (le morceau de la page « Zwilling-Steuerung »), 6130 (sa porte vers « Mein digitaler Zwilling ») — clé zwilling:nach_planspiel_1223, après Z1LUECKEN
 ]);
 /** Les lignes que chaque patch nomme, par fichier (la forme des docs, épinglée). */
 export const GENANNT = Object.freeze({
@@ -110,7 +109,6 @@ export const GENANNT = Object.freeze({
   Z1L202: { app: [5839], entete: [], gate: [] },   // Z1 ligne 202 (13.12) : après Q10A11Y (lignes disjointes)
   Z1WIRKUNG: { app: [525, 2410], entete: [], gate: [] },   // Z1 ligne 202 ⑤ (13.12) : après Z1L202 (lignes disjointes)
   V394: { app: [418, 15263, 15277, 15286, 15718], entete: [], gate: [] }, ENTLASTEN: { app: [523, 4686], entete: [], gate: [] }, WOCHENPLAN1215: { app: [10, 6739, 6799], entete: [], gate: [] },   // Z1 V394 (13.12) : après Z1WIRKUNG (lignes disjointes)
-  ZWSTEUERUNG: { app: [225, 6130], entete: [], gate: [] },   // Z2 (23.12) : après Z1LUECKEN (deux de ses lignes)
   Z1LUECKEN: { app: [225, 5697, 6130], entete: [], gate: [] },   // Z1 étapes 6 et 7 (13.12) : après Z1MODULBAND   // Z1 étape 5 (13.12) : après RECHNUNGNR   // M10-L (06.12) : après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12) : après MOBILB (lignes disjointes)
 });
 
@@ -136,18 +134,6 @@ export function extraitBloecke(doc, frueher, name = "SIGNALE-APP-PATCH.md", live
     const fois = unter.split(vor).length - 1; if (fois !== 1) { fehler.push(`${name} : l'extrait « avant » est ${fois} fois dans la ligne ${n} (une seule attendue)`); continue; }
     bloecke.push({ datei: "app", n, vorher: unter, nachher: unter.replace(vor, nach), extrait: { vor, nach } }); }
   return { bloecke, fehler }; }
-/** Z2 (23.12) : une couche `ueber` se pose DANS l'« après » d'une couche à extraits qui, elle, se lit sur le fichier vivant : cette
- *  lecture se fait donc la couche `ueber` défaite (chaque « après » présent UNE fois rend son « avant »). Ce n'est que la lecture :
- *  l'aller et le retour mot pour mot, le nombre de lignes et l'empreinte de la base se vérifient plus bas, comme pour toute couche. */
-function ohneUeber(zeilen) {
-  const w = zeilen.slice();
-  for (const s of SCHICHTEN.filter((x) => x.ueber).reverse())
-    for (const t of lies("docs", s.dir || "tagesbericht", s.doc).split(/^(?=## Ligne \d+\n)/m)) {
-      const m = /^## Ligne (\d+)\n[\s\S]*?```js\n([^\n]+)\n```[\s\S]*?```js\n([^\n]+)\n```/.exec(t); if (!m) continue;
-      const i = Number(m[1]) - 1; if (w[i] != null && w[i].split(m[3]).length === 2) w[i] = w[i].replace(m[3], () => m[2]);
-    }
-  return w;
-}
 /** Remplacer des lignes (une pour une), en exigeant l'état d'arrivée de chacune : rend { zeilen, fehler }. */
 function ersetzen(zeilen, bloecke, von, nach, wer, pfad) {
   const w = zeilen.slice();
@@ -167,7 +153,7 @@ export function patchStand() {
     if (!s.extrait) { B[s.wer] = bloeckeAus(lies("docs", "tagesbericht", s.doc)); continue; }
     const k = SCHICHTEN.indexOf(s);
     const frueher = (n) => { for (const t of SCHICHTEN.slice(0, k).reverse()) { const b = (B[t.wer] || []).find((x) => x.datei === "app" && x.n === n); if (b) return b.nachher; } return null; };
-    const r = extraitBloecke(lies("docs", s.dir || "tagesbericht", s.doc), frueher, s.doc, (s.ueber ? (z) => z : ohneUeber)(ohneReiterEmoji(lies(...DATEIEN.app.pfad.split("/")), DATEIEN.app.pfad).split("\n")));   // M9 B6bis-2 (30.11) : le doc de la couche sous docs/<dir> (hier : docs/tagesbericht seul)
+    const r = extraitBloecke(lies("docs", s.dir || "tagesbericht", s.doc), frueher, s.doc, ohneReiterEmoji(lies(...DATEIEN.app.pfad.split("/")), DATEIEN.app.pfad).split("\n"));   // M9 B6bis-2 (30.11) : le doc de la couche sous docs/<dir> (hier : docs/tagesbericht seul)
     B[s.wer] = r.bloecke; fehler.push(...r.fehler);
   }
   for (const s of SCHICHTEN) {

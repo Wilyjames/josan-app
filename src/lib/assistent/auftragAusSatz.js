@@ -29,7 +29,7 @@ export const FEHLT_WORT = Object.freeze({
   ort: "Es fehlt eine Baustelle.",
   verb: "Es fehlt, was Josan tun soll.",
   auftrag: "Diesen Auftrag kennt Josan noch nicht.",
-  tuer: "Diese Tür gibt der Schirm nicht her.",
+  tuer: "Diese Tür gibt der Schirm nicht her.", wache_vorbei: "Dieser Zeitpunkt ist schon vorbei.", wache_text: "Es fehlt, woran Josan dich erinnern soll.", wache_ort: "Diese Baustelle steht nicht eindeutig im Plan. Nenn ihren ganzen Namen.", wache_art: "Darauf kann Josan noch nicht achten. Er kann dir sagen, wenn der Leistungsnachweis einer Baustelle da ist, und dich zu einer Uhrzeit erinnern.", tausch_namen: "Für einen Tausch braucht Josan genau zwei Namen, eindeutig geschrieben.", uhrzeit: "Es fehlt die Uhrzeit.", ein_tag: "Ein Dauerauftrag hat einen Tag. Leg für jeden Tag einen eigenen an.", dauer_satz: "Es fehlt, was Josan jedes Mal vorbereiten soll.",   // JOSAN HANDELN 1 (josan:zwilling_eins_1223)
 });
 
 /** Le mot d'un manque rendu par `zuAuftrag` (« person », « tuer:planSchreiben »). */
