@@ -57,9 +57,11 @@ const nameVon = (p) => DROLE_LABEL[p] || p;
 const GENAUER = Object.freeze({ panne: "fzereignis", lv_waechter: "projekte", abwesenheit_offen: "antr" });   // la demande sans réponse est chez « Anträge » ; « Abwesenheiten » ne montre que ce qui est accordé
 /** La clé de l'objet sur l'écran ouvert (kern/zeigen.js). Une absence est protégée : le fait n'en dit que le nombre, l'écran montre alors sa première demande sans réponse qui touche une Schicht. */
 const ANTRAG_IM_PLAN = "einsatzleiter-antr-krank-decider";
+const ANFRAGE_WARTET = "kraftstoff.anfrage.wartet";   // une Tankanfrage : le fait n'en dit aussi que le nombre
 export function suchVon(regel, id) {
   const nr = s(id).slice(s(regel).length + 1);
   if (regel === "tausch_offen") return nr && nr !== "gesamt" ? [`antrag:${nr}`] : [];
+  if (regel === "kraftstoff_offen") return [ANFRAGE_WARTET];
   return regel === "abwesenheit_offen" ? [ANTRAG_IM_PLAN] : [];
 }
 /** L'endroit exact dans l'app : { view, anker, reiter, pfad }. Une Schicht nommée ouvre son Kasten dans le Wochenplan. */
