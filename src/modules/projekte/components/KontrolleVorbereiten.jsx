@@ -63,7 +63,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js"; import { anzeigeTag } from 
 import {
   kontrolleVorbereiten, kontrollierbareTage, schonVorbereitet, versionsKonflikt,
   KONTROLLE_UMFANG, UMFANG_SCHICHT, UMFANG_BESUCH, UMFANG_WORT,
-  KONTROLLE_VORLAGE_ID,
+  KONTROLLE_VORLAGE_ID, KONTROLLE_INTERNE_VERSION,
 } from "../../../lib/kontrolle.js";
 
 export default function KontrolleVorbereiten({
@@ -322,7 +322,7 @@ export default function KontrolleVorbereiten({
           {/* UN STATUT SE LIT DANS SA PASTILLE, jamais dans la couleur d'un
               bouton (charte 4B point 6). Ambre tant que le QM n'a pas confirmé. */}
           <span className={"wchip " + (konflikt.freigegeben ? "green" : "amber")} data-testid="kvb-version">
-            {tt("Vorlage")} {konflikt.anzeige}
+            {tt("Vorlage")} {qmGelesen && !freigabeGefallen ? konflikt.anzeige : KONTROLLE_INTERNE_VERSION}
           </span>
         </div>
         <div className="kvb-meta">

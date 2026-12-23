@@ -75,7 +75,7 @@ describe("Kontrolle", () => {
   });
   it("Freigabe tombée : « konnte nicht gelesen werden », plus « offen » ; pas de bouton Freigeben", () => {
     Q.antworten.delete(QM); Q.gefallen.add(QM); const h = kontrolle();
-    expect(h.split('data-testid="kvb-freigabe-stand"')[1].split("</span>")[0]).toContain("konnte nicht gelesen werden"); expect(h).not.toContain('data-testid="kvb-freigeben"');
+    expect(h.split('data-testid="kvb-freigabe-stand"')[1].split("</span>")[0]).toContain("konnte nicht gelesen werden"); expect(h).not.toContain('data-testid="kvb-freigeben"'); expect(h).not.toContain("QM-Freigabe offen");   // l'en-tête non plus
   });
 });
 
