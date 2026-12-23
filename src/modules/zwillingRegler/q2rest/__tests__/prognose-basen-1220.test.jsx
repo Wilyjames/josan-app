@@ -135,7 +135,7 @@ describe("③ clé AUS = l'octet de la prod 437ee538df", () => {
     expect(prod(KARTE).length).toBeGreaterThan(5000);
     expect(aktuell(KARTE)).toBe(prod(KARTE));
   });
-  it("Vorausblick.jsx = la prod + quatre éditions nommées (deux imports, un « {null} » clé AUS, une carte de plus clé AUS)", () => {
+  it("Vorausblick.jsx = la prod + cinq éditions nommées (maFunktionen, deux imports, un « {null} » clé AUS, une carte de plus clé AUS)", () => {
     const a = 'import { prognoseIstAn } from "../../q2rest/prognoseIst.js"; import PrognoseIstKarte from "../../q2rest/PrognoseIstKarte.jsx";';
     const b = "<>{karte}<PrognoseIstKarte v={vg} /></>";
     const p = prod(VORAUS);
@@ -152,7 +152,9 @@ describe("③ clé AUS = l'octet de la prod 437ee538df", () => {
       // MA-3 23.12 : « Kein … » nur, wenn der Plan gelesen ist (lib/planUngelesen.js#leerSatz)
       .replace('import { useEffect, useRef, useState } from "react";', (x) => 'import { leerSatz } from "../../../../lib/planUngelesen.js"; ' + x)
       .replace('tt("Kein Bedarf in den nächsten 4 Wochen geplant.")', 'tt(leerSatz("Kein Bedarf in den nächsten 4 Wochen geplant."))').replace('tt("Kein Nachweis läuft vor einem geplanten Einsatz ab.")', 'tt(leerSatz("Kein Nachweis läuft vor einem geplanten Einsatz ab."))');
-    expect(aktuell(VORAUS)).toBe(mitR8);
+    // MA-TELEFON 23.12 (R24) : la Lage compte avec les fonctions du personnel, comme la carte du Wochenplan
+    const r24 = (x) => { const neu = " maFunktionen: vw.maFunktionen || null,", rem = "   // R24 : les fonctions du personnel, comme la carte du Wochenplan"; expect(x.split(neu)).toHaveLength(2); return x.replace(neu, "").replace(rem, ""); };
+    expect(r24(aktuell(VORAUS))).toBe(mitR8);
   });
   it("bildschirme.js = la prod + le paramètre « einheit » (défaut « Std. ») : aucune autre ligne ne change", () => {
     const p = prod(MOTOR);
