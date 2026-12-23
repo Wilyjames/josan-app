@@ -40,11 +40,11 @@ export function istVorlaeufig(error) {
 export function anzahl() { return lesen().length; }
 
 /** Das Lot merken — dasselbe Lot desselben Kontos nur einmal ; die ältesten fallen zuerst. */
-export function merken(uid, liste, jetzt = Date.now()) {
+export function merken(uid, liste, jetzt = Date.now(), mehr = null) {
   if (!uid || !Array.isArray(liste) || !liste.length) return;
   const sig = JSON.stringify(liste);
   const l = lesen().filter((e) => !(e.uid === uid && JSON.stringify(e.liste) === sig));
-  l.push({ uid, am: jetzt, liste });
+  l.push({ uid, am: jetzt, liste, ...(mehr || {}) });
   schreiben(l.slice(-WS_MAX));
 }
 
@@ -59,7 +59,7 @@ export async function abspielen({ uid, senden, jetzt = Date.now() } = {}) {
     if (e.uid !== uid) { bleibt.push(e); continue; }
     if (jetzt - Number(e.am || 0) > WS_FRIST_MS) { aus.verworfen++; continue; }
     let r;
-    try { r = await senden(e.liste); }
+    try { r = await senden(e.liste, e); }
     catch (err) { r = { error: { message: String((err && err.message) || err) } }; }
     if (!r || !r.error) { aus.gesendet++; for (const n of e.liste) if (ohneKennung(n)) nachgespieltMerk.set(inhalt(n), { am: Date.now(), n }); continue; }   // audit 11.11 (D2) : voir `nachgespielt`, en bas
     if (istVorlaeufig(r.error)) { aus.offen++; bleibt.push(e); continue; }
@@ -202,3 +202,5 @@ export async function rueckzugAbspielen({ uid, ruecknehmen, jetzt = Date.now() }
   rzSchreiben([...bleibt, ...neu]);
   return aus;
 }
+/** 23.12.2026 : liegt dieses Lot dieses Kontos wirklich in der Warteschlange ? (privates Fenster, Speicher voll : nein) */
+export function enthaelt(uid, liste) { const sig = JSON.stringify(liste); return lesen().some((e) => e.uid === uid && JSON.stringify(e.liste) === sig); }

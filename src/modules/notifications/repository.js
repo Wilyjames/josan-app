@@ -35,20 +35,20 @@ import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, ist
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
 import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";
 import { wochenEintrag } from "../../lib/wochenEintrag.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2 (HF 19.11 : maId d'abord sous A22, le nom sinon — wKey)
-import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt } from "./warteschlange.js"; import { rueckzugAn, rueckzugAnzahl, rueckzugMerken, rueckzugVergessen, rueckzugAbspielen } from "./warteschlange.js";   /* n°188 E (21.11) : le retrait hors réseau gardé, sous notifications:rueckzug_warteschlange_1121 */   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
+import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche, nachgespielt as warteschlangeNachgespielt, enthaelt as warteschlangeEnthaelt } from "./warteschlange.js"; import { rueckzugAn, rueckzugAnzahl, rueckzugMerken, rueckzugVergessen, rueckzugAbspielen } from "./warteschlange.js";   /* n°188 E (21.11) : le retrait hors réseau gardé, sous notifications:rueckzug_warteschlange_1121 */   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
 
 /** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
  *  Kontos nach. Ein Lauf zugleich ; ohne Sitzung, in der Demo : nichts. */
 let nachholenLaeuft = null;
 export function glockenNachholen() {
-  if (DEMO) return Promise.resolve(null);
+  if (DEMO) return Promise.resolve(null); if (karteNichtGelesen()) { nachDerKarte(); return Promise.resolve(null); }   // 23.12.2026 : app_config pas lue = le magasin de la cloche n'est pas connu ; la file part avec la carte (fin du fichier)
   if (nachholenLaeuft) return nachholenLaeuft;
   nachholenLaeuft = (async () => {
     await schichtSoldeNachholen().catch(() => {}); if (!warteschlangeAnzahl() && !rueckzugAnzahl()) return null;   // n°199 (bestaetigung:gehalten_glocke_erledigt_1121, AUS : rien) : d'abord les soldes « bitte bestätigen » tombés faute de réseau (fin du fichier)
     const uid = await eigeneId();
     if (!uid) return null;
     const supabase = await sb();
-    const r = await warteschlangeAbspielen({ uid, senden: (liste) => supabase.rpc("glocke_senden", { p_liste: liste }) }); const rz = await rueckzugAbspielen({ uid, ruecknehmen: (ids) => supabase.rpc("glocke_zurueckziehen", { p_ids: ids }) });
+    const r = await warteschlangeAbspielen({ uid, senden: (liste, e) => (e && e.karte ? nachDerKarteSenden(supabase, liste) : supabase.rpc("glocke_senden", { p_liste: liste })) }); const rz = await rueckzugAbspielen({ uid, ruecknehmen: (ids) => supabase.rpc("glocke_zurueckziehen", { p_ids: ids }) });
     if (r.gesendet || rz.gesendet) { tabelleGeaendert(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); }
     return r;
   })().finally(() => { nachholenLaeuft = null; });
@@ -2026,7 +2026,7 @@ const _notificationsRepositoryRoh = {
   // table (chez tous les destinataires, une transaction), puis à la copie du
   // magasin. Le push n'a plus de miroir à retirer : la ligne retirée ne part pas.
   async zurueckziehen(id) {
-    vergiss([id]);
+    vergiss([id]); if (karteNichtGelesen()) warteschlangeVergessen([id]);
     { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     if (be === "tables") {
       const n = await tables.tabelleZurueckziehen([id]);
@@ -2048,7 +2048,7 @@ const _notificationsRepositoryRoh = {
     return backends[be === "tables" ? "kv" : be].meldungenVomTyp(typen);
   },
   async zurueckziehenAlle(ids) {
-    vergiss(ids);
+    vergiss(ids); if (karteNichtGelesen()) warteschlangeVergessen(ids);
     { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     if (be === "tables") {
       const n = await tables.tabelleZurueckziehen(ids);
@@ -2126,7 +2126,7 @@ const _notificationsRepositoryRoh = {
     // part AUSSI dans la table `notifications` via l'Edge Function `notify`
     // (service_role : routage an:→profils + remplacement par quelle_id) —
     // quel que soit le backend de LECTURE (tables.sende est un no-op voulu).
-    { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
+    { const w = konfigBereit(); if (w) await w; } if (karteNichtGelesen()) return (await inDieSchlange([n]))[0]; const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite) · 23.12.2026 : jamais lue = la file de l'appareil
     // 10.10.2026 · Wortlaut 532 : en mode `tables`, la TABLE D'ABORD (elle fait
     // foi, et elle pousse d'elle-même), puis la copie du magasin, pour le temps
     // réel des autres navigateurs et les lecteurs directs de `state:notifv2`.
@@ -2176,7 +2176,7 @@ const _notificationsRepositoryRoh = {
     // règle que E1 juste en dessous : un refus dans le lot refuse le lot.
     for (const n of lot) { const m = nichtAvisMotif(n); if (m) throw new Error(m); }
     for (const n of lot) { pruefeEmpfaenger(n); const e1 = zielFehler(n); if (e1) throw new Error(e1); }   /* E1 : ein Refus im Lot refuse das Lot — eine verschwiegene Glocke wäre schlimmer (QCM 30.10.2026) */
-    { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
+    { const w = konfigBereit(); if (w) await w; } if (karteNichtGelesen()) return inDieSchlange(lot); const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite) · 23.12.2026 : idem sende
     if (be === "tables") {   // Wortlaut 532 : la table d'abord, puis la copie
       // 26.10.2026 (perf WP1b) : seuls les avis NEUFS ou CHANGÉS (par rapport
       // au dernier envoi réussi de cette session) partent ; l'ordre du retour
@@ -2647,4 +2647,34 @@ export async function schichtSoldeNachholen() {
   if (!paare.length) return 0;
   soldeSchreiben([]);
   return schichtenGlockenErledigen(paare);
+}
+
+// ============================================================
+//  23.12.2026 · C4-ABNAHME-3 — DIE CLOCHE EINER PERSON, WÄHREND app_config NICHT GELESEN IST.
+//  Ohne Karte antwortet `notificationsBackend()` « kv » : die Cloche ging allein nach state:notifv2, das in Produktion (« tables ») niemand
+//  liest, und kam nie an. Sie geht jetzt in die Warteschlange des Geräts (warteschlange.js : je Konto, 24 h, nur ein Mal je Kennung) und
+//  geht los, sobald die Karte da ist : im selben Fenster (automatikWarten), nach einem Neuladen (glockenNachholen beim Entstehen der Cloche).
+//  Die Kennung entsteht HIER : zwei Fenster, die dieselbe Warteschlange spielen, schreiben am Server eine einzige Zeile (quelle_id).
+//  Die Wächter kommen nie hierher : ohne Karte laufen sie nicht (lib/automatikTor.js, waechterTor.js).
+//  Ohne Sitzung oder ohne Speicher des Geräts : ein Fehler, den der Aufrufer sieht, nie ein stilles « gesendet ».
+// ============================================================
+import * as backendKarte from "../../data/backendFlag.js"; import { automatikWarten } from "../../lib/automatikTor.js";
+function karteNichtGelesen() { if (DEMO) return false; try { notificationsBackend(); return backendKarte.karteFehlt() === true; } catch { return false; /* banc sans cette porte : comme avant */ } }
+let karteWartet = false;
+function nachDerKarte() {
+  if (karteWartet) return; karteWartet = true;
+  automatikWarten().then(() => { karteWartet = false; return glockenNachholen(); }).catch((e) => { karteWartet = false; console.warn("[notifications] Glocken nach der Karte", e && e.message); });
+}
+async function inDieSchlange(lot) {
+  try { backendKarte.karteNachholen(); } catch { /* der Takt fragt selbst */ }
+  const uid = await eigeneId(); if (!uid) throw new Error("Keine Verbindung zum Server: Die Meldung wurde nicht gesendet.");
+  const ms = lot.map(ohneKvMeldung); warteschlangeMerken(uid, ms, Date.now(), { karte: true });
+  if (!warteschlangeEnthaelt(uid, ms)) throw new Error("Keine Verbindung zum Server: Die Meldung wurde nicht gesendet.");
+  nachDerKarte(); return ms;
+}
+/** Die Karte ist da : der Weg, den sie nennt. Die stabile Kennung (glocke:erledigt_raeumt_1123) war ohne Karte nicht bekannt. */
+async function nachDerKarteSenden(supabase, liste) {
+  const l = liste.map((n) => (glockeErledigtRaeumtAn() && /^nx-\d+-[a-z0-9]+$/.test(String(n.id)) && stabileGlockeId({ ...n, id: undefined }) ? { ...n, id: stabileGlockeId({ ...n, id: undefined }) } : n));
+  if (notificationsBackend() === "tables") return supabase.rpc("glocke_senden", { p_liste: l });
+  try { await kv.sendeAlle(l); return { data: null, error: null }; } catch (error) { return { error }; }
 }
