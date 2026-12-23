@@ -156,7 +156,7 @@ export function BetraAbschnitt({ plan, modell, optionen, setzen, haus, schichten
                 {[z.bezeichnung, z.richtung && `${tt("Fahrtrichtung")} ${z.richtung}`, z.laengeM != null && `${m(z.laengeM)} m`, z.vonDatum && spanneWort(z)].filter(Boolean).join(" · ")}
                 {(z.signale || []).map((x, k) => <div key={k}>{x.signal}{x.kennziffer != null ? ` (${tt("Kennziffer")} ${x.kennziffer})` : ""}: km {m(x.km)}{x.bemerkung ? `, ${x.bemerkung}` : ""}</div>)}</div>}</td>
               <td>{planGleis("langsamfahrstellen", i, z)}</td>
-              {["kmVon", "kmBis", "vKmh"].map((k) => <td key={k} className="r"><ZahlFeld anker={`projektierung-betra-langsamfahrstellen-${i}-${k}`} wert={z[k]} gesperrt={nurLesen} onWert={(v) => zeileSetzen("langsamfahrstellen", i, k, v)} /></td>)}
+              {["kmVon", "kmBis", "vKmh"].map((k) => <td key={k} className="r"><ZahlFeld km={k !== "vKmh"} anker={`projektierung-betra-langsamfahrstellen-${i}-${k}`} wert={z[k]} gesperrt={nurLesen} onWert={(v) => zeileSetzen("langsamfahrstellen", i, k, v)} /></td>)}
               <td>{weg("langsamfahrstellen", i)}</td></tr>))}
           {!betra.langsamfahrstellen.length && <tr><td colSpan={6} className="fns">{tt("Keine Langsamfahrstelle erfasst.")}</td></tr>}
           </tbody></table></div>

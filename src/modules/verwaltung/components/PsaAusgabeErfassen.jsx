@@ -10,7 +10,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { clean } from "../../../lib/format.js";
+import { clean, zahlAusDe } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { psaAusgabeAn, ausgabeFehler, ausgabenLesen, ausgabeAnlegen, ausgabeFehlerText, maKennung } from "../psaAusgabe.js"; import { psaAusgabeSchreibrecht } from "../psaAusgabe.js";   // M9 (30.11) : le bouton « Ausgabe » seulement avec psa.write (hier : pour tout lecteur de l'écran PSA) · M9 (30.11) : sans ausgabeZeile, remplacée par ausgabeZeileMitStorno (hier : importée)
 import { ausgabeZeileMitStorno } from "../psaAusgabe.js"; import { psaStornoAn, stornoGrundFehler, stornoFehlerText, ausgabeStornieren, bestandVon, zurueckOffen, bestandBuchenSicher, ausgabeMitBestandAnlegen, stornoMitBestand } from "../psaAusgabeBestand.js"; import { verwaltungRepository } from "../repository.js"; import { useSchreibWache } from "./schreibWache.js"; import { frage } from "../../../lib/frage.js";   // M9 (30.11) : storno + sortie de stock (psa:ausgabe_storno_bestand_1201), imports statiques (aucun chunk neuf)
@@ -140,7 +140,7 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
 /** Le stock de l'article choisi, et l'avertissement quand la quantité le dépasse (la remise s'enregistre quand même). */
 function BestandVorher({ bestand, menge }) {
   if (bestand == null) return null;
-  const m = Number(String(menge ?? "").replace(",", "."));
+  const m = zahlAusDe(menge) ?? NaN;
   const reicht = !(Number.isFinite(m) && m > bestand);
   return (
     <div className={"hint" + (reicht ? "" : " orange")} data-stand={reicht ? "bestand-reicht" : "bestand-reicht-nicht"}>
