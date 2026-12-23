@@ -7,12 +7,11 @@
 //  L'ordre ne porte ni montant ni texte. Après le Ja, tout est recalculé : alarme éteinte → rien n'est écrit.
 //  Un cas par épisode : la clé compte les Nachträge déjà faits pour ce Los ; un Nein vaut jusqu'au prochain Nachtrag.
 // ============================================================
-import { leseFehlerFuer } from "../../storage.js";
+import { sGetStand } from "../../storage.js";
 import { euro } from "../../format.js";
 import { NACHTRAG_KEY, PROJEKTE_KEY } from "../../../modules/projekte/logic.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../../modules/ln/rechnungRepository.js";
 import { projekteRepository } from "../../../modules/projekte/repository.js";
-import { lvCockpitLesen } from "../../../modules/projekte/lvCockpit.js";
 import { projektLvStand, nachtragVorschlagAusLos } from "../../../modules/projekte/lvLose.js";
 import { laufenderLosNachtrag } from "../../../modules/projekte/lvNachtragTuer.js";
 import { modellProjekt } from "../../../modules/projekte/nachtragModell.js";
@@ -26,15 +25,21 @@ const WER = "Zwilling";
 const RUECK = "Rückgängig (Zwilling)";
 export const LOS_ABLAUF = "projekte.ablauf.nachtragBeantragen";
 export const LOS_GESTE = `pj.${LOS_ABLAUF}.nachtragAusLosBeantragen`;
-const QUELLEN = [PROJEKTE_KEY, "state:rechnreg", RECHNUNG_ZUORDNUNG_KEY, NACHTRAG_KEY];
+/** Les quatre sources de l'écran (lvCockpitLesen). Une lecture tombée, même passagère ou session morte : exception, jamais une liste vide. */
+async function lesen() {
+  const l = await Promise.all([[PROJEKTE_KEY, []], ["state:rechnreg", { rows: [] }], [RECHNUNG_ZUORDNUNG_KEY, {}], [NACHTRAG_KEY, []]].map(([k, d]) => sGetStand(k, d)));
+  if (l.some((x) => x.gefallen)) throw new Error("LV-Abrechnung nicht gelesen");
+  const [projekte, reg, zuordnung, nachtraege] = l.map((x) => x.wert);
+  return { projekte: Array.isArray(projekte) ? projekte : [], reg: (reg && reg.rows) || [], zuordnung: zuordnung || {}, nachtraege: Array.isArray(nachtraege) ? nachtraege : [] };
+}
 
 /** Les Lose en alarme d'une position au moins, sans Nachtrag en cours. Une source non lue : exception (« fehler » du passage). */
 export async function loseImAlarm() {
-  const d = await lvCockpitLesen();
-  if (leseFehlerFuer(QUELLEN)) throw new Error("LV-Abrechnung nicht gelesen");
+  const d = await lesen();
   const projekte = d.projekte.filter((p) => p && txt(p.id) && !p.geloescht && !p.archiviert && Array.isArray(p.lose) && p.lose.length && !modellProjekt(p));
   if (!projekte.length) return [];
   const ln = projekte.some((p) => lnStandAktiv(p)) ? await lnStandLesen() : null;
+  if (ln && ln.gefallen) throw new Error("Leistungsnachweise nicht gelesen");
   const an = trackerAn();
   return projekte.flatMap((p) => {
     const recs = ln ? lnStandFuer(p, ln) : null;

@@ -3,7 +3,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 const { S } = vi.hoisted(() => ({ S: { kv: {}, trace: [], glocken: [], drole: "projektmanager", schalter: {} } }));
 vi.mock("../../lib/storage.js", async (orig) => ({ ...(await orig()),
-  sGet: async (k, d) => (k in S.kv ? structuredClone(S.kv[k]) : d), sSet: async (k, v) => { S.kv[k] = structuredClone(v); }, sSeriell: async (_k, f) => f(), leseFehlerFuer: () => (S.lesefehler ? { key: "x" } : null) }));
+  sGet: async (k, d) => (k in S.kv ? structuredClone(S.kv[k]) : d), sSet: async (k, v) => { S.kv[k] = structuredClone(v); }, sSeriell: async (_k, f) => f(), sGetStand: async (k, d) => ({ wert: k in S.kv && S.lesefehler !== k ? structuredClone(S.kv[k]) : d, gefallen: S.lesefehler === k ? "netz" : null }) }));
 vi.mock("../../lib/verlauf.js", async (orig) => ({ ...(await orig()), logEreignis: async (e) => { S.trace.push(e.aktion); } }));
 vi.mock("../../modules/notifications/repository.js", async (orig) => ({ ...(await orig()), notificationsRepository: { sendeAlle: async (l) => { S.glocken.push(...l); }, sende: async (n) => { S.glocken.push(n); }, zurueckziehenAlle: async () => {}, zurueckziehen: async () => {} } }));
 vi.mock("../../lib/akteurKarte.js", async (orig) => ({ ...(await orig()), verlaufAkteur: () => (S.drole ? { name: "Test Person", drole: S.drole } : null) }));
@@ -156,7 +156,10 @@ describe("P3 lot 2 · LV-Alarm → brouillon de Nachtrag, après un Ja", () => {
   it("pas d'alarme, archivé, Nachtrag-Modell, sans droit, source non lue → aucun ordre", async () => {
     for (const p of [{ ...P, lose: [{ ...LOS, abrufe: [] }] }, { ...P, archiviert: true }, { ...P, nachtragModell: true }]) { legen(p); const s = server(); await vernetzungLauf(s); expect(nurLos(s)).toEqual([]); }
     legen(); S.drole = "unterkunft"; let s = server(); await vernetzungLauf(s); expect(s.l).toEqual([]);
-    S.drole = "projektmanager"; S.lesefehler = true; s = server(); const r = await vernetzungLauf(s); S.lesefehler = false; expect(nurLos(s)).toEqual([]); expect(r.fehler).toBeGreaterThan(0);
+    S.drole = "projektmanager";
+    for (const k of ["state:projekte", "state:rechnreg", "state:rechnungzuordnung", "state:nachtraege"]) { S.lesefehler = k; s = server(); const r = await vernetzungLauf(s); S.lesefehler = null; expect(nurLos(s)).toEqual([]); expect(r.fehler).toBe(1); }
+    s = server(); await vernetzungLauf(s); S.kv["state:nachtraege"] = [{ id: "h", projektId: "p1", ref: "lv:l1", status: "eingereicht", betrag: 1 }]; S.lesefehler = "state:nachtraege";   // panne au moment du Ja : pas de second Nachtrag
+    expect(await jaSagen({ ...nurLos(s)[0] }, {}, s)).toMatchObject({ lief: false }); S.lesefehler = null; expect(nachtraege()).toHaveLength(1);
   });
 });
 
