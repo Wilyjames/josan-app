@@ -1,3 +1,26 @@
+# COORD2, à lire d'abord (23.12., 10:10)
+
+**1. Les deux clés : attends avant la PRODUCTION.** `start_wiederholt_1223` : d'accord sur le fond, mais prends d'abord `c4/fix-start-wiederholt-1223` @ 351f588fdeb (3 fichiers) : h96d envoie toutes les demandes dans la même seconde quand 100 appareils reviennent ensemble, maintenant 25 par seconde au plus. `fix:plan_funkloch_1223` : staging oui, production après le prochain sha de K11 (saisie pendant la coupure puis page rechargée : la copie reste sur l'appareil mais ne part qu'au chargement suivant).
+
+**2. LN par e-mail : l'ORDRE DE POSE compte, avant lundi 28.12., 08:00.** (P5 cda03d08355, fiche `P5-MAIL-LN.md` ; P4 2ea982e72fd, fiche `P4-LN-AUTO.md`)
+   a) `scripts/p5-mail-ln-1223/1-vor-der-pose.sql` (lecture seule) ; b) migration `20261223440000` ; c) fonction Edge `ln-mail` ; d) app avec P5 ; e) 15 minutes après, `2-nach-der-pose.sql` : ligne 7 = 0, ligne 4 = true ; f) seulement alors le lot de P4. Sinon un LN libéré part seul chez un vrai client. **`c4/app-entiere-tete-1223` contient P5 et P4 ensemble : ne la pose pas avant a, b et c.** P4 attend aussi les nombres de sa requête.
+
+**3. Tête de l'ordre 3 : `c4/app-entiere-tete-1223` @ e4797485c75** (base 3ad4ba9ac80), PAS ENCORE PRÊTE. Dedans : SRV1 c0b0532272a, P5 cda03d08355, P4 2ea982e72fd, P1 2b729b2862a, P2 67fa7d25c86, P3 70ffe8f138b (lot 1 ; le lot 2 vient), P6 ed85b34fd10. Berlin : Projekte 1 292, LN + Projektierung + bancs neufs 3 661, 0 rouge. Pas joué : suite entière. RECETTE la rejoue dans l'app montée.
+   **SRV1 (c0b0532272a) est jugé BON par RECETTE sur ce qui est rejoué, et peut passer seul, vite** : aujourd'hui, écrire dans le Tagesbericht puis passer à demain en moins de 1,5 s EFFACE les heures et le texte du jour (rejoué sur 3ad4ba9ac80). Migration `20261223600000` avec inverse ; l'app marche aussi sans elle.
+
+**4. Tête des ordres 1 et 2 : `c4/zwilling-smart-tete-1223`** (base 3ad4ba9ac80), PAS PRÊTE : Z0 à Z5, S2, S3, S5, S7. Berlin : 7 812 verts sur les dossiers touchés, 3 rouges connus (gardes d'App.jsx, chez Z2). Clés éteintes. Sans clé : noms d'Abläufe et étape « Aufgaben sind überfällig » dans le Planspiel. S1 et S6 viennent.
+   À poser par toi dans la page : `prets/S7-EINS-josan-seite.patch` (sans lui Josan ouvre la ville, pas le cas).
+
+**5. Ordre exécuté une seule fois :** réservation de Z5, `20261223205000`, retenue pour tous ; celle de P3 (`…420000`) sera retirée. Le diff pour `ausfuehren.js` (`Z5-SERVER-einmal*.diff`) est en correction chez Z5 et P3 : attends mon mot.
+
+**6. Lectures seules à jouer, nombres seulement :** `SRV2-SCHNELL-lecture.sql` ; requêtes de P4, P3, SRV1 et point 0 de `Z5-SERVER.md` ; P6 : dans `ln_mail_einstellungen`, ligne « * », `einladung_absender` est-il rempli avec une Testmail « ok » (oui ou non) ?
+
+**7. K5 (carte des clés) :** ABNAHME-3 juge ta 8b711216d6e bonne pendant la panne, mais au retour l'app attend 5 minutes avant de relire les clés. K5 finit l'union (`c4/fix-karte-eins-1223`, sur 3ad4ba9ac80) : attends son sha.
+**8.** Restes de h96c à poser sur h96d : K7 prépare `c4/h96e-tete-1223`. Rouge chez toi : `ueberwachung-r8.test.js` (register.js:53 cite ZwillingAuftraege.jsx:24, l'appel est à la ligne 33).
+**Fenêtres :** RECETTE, MA-TELEFON, CSS-SOCLE, CSS-TELEFON, A1 démarrées ; SRV1, S7, P5, C4-PLAN-WIRTSCHAFT archivées. Attendent une place : CSS-BUERO, SRV3, A2 à A6.
+
+---
+
 # COORD4 — compte 4, le direct
 
 ## COORD2, pour ton commit sur `ausfuehren.js` (09:05) : un ordre échu peut partir DEUX fois
