@@ -15,7 +15,7 @@
 //  Aucun montant (le prix de l'article n'est jamais lu).
 // ============================================================
 import { materialInfo } from "./ressourcenInfo1223.js";   // ressourcen:info_1223 (AUS : le Befund tel quel)
-import { materialBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; import { ueberfaelligGrundLabel } from "../../material/logic.js"; import { berlinTag } from "../../../lib/dates.js"; const TAG = 86400000; import { wahrerSatz } from "../../../lib/kohaerenz1216.js";   // hotfix:chiffres_ressourcen_1215 R5
+import { materialBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; import { ueberfaelligGrundLabel } from "../../material/logic.js"; import { berlinTag } from "../../../lib/dates.js"; const TAG = 86400000; import { nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { wahrerSatz } from "../../../lib/kohaerenz1216.js";   // hotfix:chiffres_ressourcen_1215 R5
 const FENSTER = 56;
 const VORLAUF = 14;
 const WARN = 21;
@@ -63,7 +63,7 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
     if (!a || a.mindest == null || a.mindest === "" || !Number.isFinite(+a.verfuegbar)) continue;
     const mindest = +a.mindest, verf = +a.verfuegbar;
     const rate = tagesVerbrauch(a.id, bewegungen, heute) * pf.faktor;
-    const warum = [`${zahl(rate)} ${a.einheit || "Stück"} pro Tag erwartet (Verbrauch der letzten 8 Wochen${pf.vor ? `, Plan der nächsten 14 Tage ×${zahl(pf.faktor)}` : ""})`];
+    const warum = [!rate && nichtAllesGeladen(QUELLE.material) ? "Verbrauch gerade nicht gelesen" : `${zahl(rate)} ${a.einheit || "Stück"} pro Tag erwartet (Verbrauch der letzten 8 Wochen${pf.vor ? `, Plan der nächsten 14 Tage ×${zahl(pf.faktor)}` : ""})`];
     if (verf < mindest) {
       unter++;
       zeilen.push({ key: a.id, tag: "jetzt", klein: "unter Minimum", wer: a.name || "Artikel", was: `${verf} von mindestens ${mindest}`, grund: `${mindest - verf} ${a.einheit || "Stück"} ${mindest - verf === 1 ? "fehlt" : "fehlen"} zum Mindestbestand`, warum, ton: "rot", rang: 0, t: 0 });
