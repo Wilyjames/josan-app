@@ -259,7 +259,7 @@
     {
       "id": "maB3.materialUebergabeAnnehmen",
       "titre_de": "Material-Übergabe: alles annehmen",
-      "appels": ["src/modules/maB3/MaterialBlattUebergabe.jsx:57", "src/modules/maB3/MaterialBlattUebergabe.jsx:58", "src/modules/maB3/MaterialMa.jsx:415"],
+      "appels": ["src/modules/maB3/MaterialBlattUebergabe.jsx:57", "src/modules/maB3/MaterialBlattUebergabe.jsx:58", "src/modules/maB3/MaterialMa.jsx:417"],
       "ecrit": [{"art": "datei", "cible": "saveFile (Foto/Dokument, optionnel)"}, {"art": "repository", "cible": "materialRepository.uebergabeBestaetigen annahme=voll (state:material)"}],
       "ecran": "Material · Feuille Übergabe (MaterialBlattUebergabe art voll) — src/modules/maB3/MaterialBlattUebergabe.jsx:32",
       "bouton": "Ja, alles erhalten",
@@ -334,7 +334,7 @@
     {
       "id": "maDesign2.schichtAblehnen",
       "titre_de": "Schicht ablehnen (mit Grund)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:93", "src/modules/maDesign2/plan/Plan.jsx:476", "src/modules/maDesign2/plan/Plan.jsx:772", "src/modules/ma/MaPlan.jsx:284"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:107", "src/modules/maDesign2/plan/Plan.jsx:476", "src/modules/maDesign2/plan/Plan.jsx:772", "src/modules/ma/MaPlan.jsx:284"],
       "ecrit": [{"art": "kv", "cible": "state:conf2 (abgelehnt)"}, {"art": "kv", "cible": "state:msgs (✕ ABGELEHNT)"}],
       "ecran": "Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:382",
       "bouton": "✕ Ablehnen",
@@ -364,7 +364,7 @@
     {
       "id": "maDesign2.kannNicht",
       "titre_de": "Kann nicht — Einsatzleitung informieren",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:48", "src/modules/maDesign2/plan/Plan.jsx:766"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:62", "src/modules/maDesign2/plan/Plan.jsx:766"],
       "ecrit": [{"art": "kv", "cible": "state:msgs (✋ ABSAGE)"}],
       "ecran": "Plan · Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:533",
       "bouton": "Kann nicht — Einsatzleitung informieren",
@@ -373,13 +373,13 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (bouton disabled nurLesen Plan.jsx:750)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/maDesign2/plan/planGesten.js:54", "quoi": "maMeldungSenden absage → rôles schreiben.plan (+ Sakra)", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/maDesign2/plan/planGesten.js:68", "quoi": "maMeldungSenden absage → rôles schreiben.plan (+ Sakra)", "devrait": false}],
       "doutes": "Refus de setMsgs → la boîte se rouvre avec le texte."
     },
     {
       "id": "maDesign2.notfallStandortSenden",
       "titre_de": "Notfall: meinen Standort senden",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:76", "src/modules/maDesign2/plan/planGesten.js:78", "src/modules/maDesign2/plan/Plan.jsx:800"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:90", "src/modules/maDesign2/plan/planGesten.js:92", "src/modules/maDesign2/plan/Plan.jsx:800"],
       "ecrit": [{"art": "kv", "cible": "state:msgs (🚨 NOTFALL-STANDORT)"}],
       "ecran": "Plan · Feuille Notfall (NotfallBlatt) — src/modules/maDesign2/plan/Plan.jsx:781",
       "bouton": "📍 Meinen Standort senden",
@@ -388,13 +388,13 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (disabled nurLesen Plan.jsx:778)",
       "peutAussi": [],
-      "signaux": [{"type": "cloche", "ou": "src/modules/maDesign2/plan/planGesten.js:78", "quoi": "maMeldungSenden notfall → rôles schreiben.plan", "devrait": false}],
+      "signaux": [{"type": "cloche", "ou": "src/modules/maDesign2/plan/planGesten.js:92", "quoi": "maMeldungSenden notfall → rôles schreiben.plan", "devrait": false}],
       "doutes": ""
     },
     {
       "id": "maDesign2.praesenzMelden",
       "titre_de": "Tagesstatus melden (Unterwegs / Vor Ort / Feierabend)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:97", "src/modules/maDesign2/plan/planGesten.js:99", "src/modules/maDesign2/plan/planGesten.js:104", "src/modules/maDesign2/plan/Plan.jsx:690"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:111", "src/modules/maDesign2/plan/planGesten.js:113", "src/modules/maDesign2/plan/planGesten.js:118", "src/modules/maDesign2/plan/Plan.jsx:690"],
       "ecrit": [{"art": "repository", "cible": "zeitbefundRepository via mutiereAnwesen (state:anwesen, App.jsx:2142)"}, {"art": "rpc", "cible": "ma_status_melden"}],
       "ecran": "Plan · Schichtblatt · « Heute · nur am Tag der Schicht » — src/modules/maDesign2/plan/Plan.jsx:683",
       "bouton": "Vor Ort",
@@ -409,7 +409,7 @@
     {
       "id": "maDesign2.sakraTeamMelden",
       "titre_de": "Sakra: Anwesenheit des Teams melden",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:114", "src/modules/maDesign2/plan/planGesten.js:117", "src/modules/maDesign2/plan/Plan.jsx:705"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:128", "src/modules/maDesign2/plan/planGesten.js:131", "src/modules/maDesign2/plan/Plan.jsx:705"],
       "ecrit": [{"art": "repository", "cible": "zeitbefundRepository via mutiereAnwesen (state:anwesen, von sakra)"}, {"art": "repository", "cible": "durchfuehrungRepository.sakraMeldung"}],
       "ecran": "Plan · Schichtblatt · « Team melden (Sakra) » — src/modules/maDesign2/plan/Plan.jsx:693",
       "bouton": "anwesend",
@@ -424,7 +424,7 @@
     {
       "id": "maDesign2.lnEntfernen",
       "titre_de": "Leistungsnachweis entfernen",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:138", "src/modules/maDesign2/plan/planGesten.js:140", "src/modules/maDesign2/plan/planGesten.js:143", "src/modules/maDesign2/plan/Plan.jsx:736"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:152", "src/modules/maDesign2/plan/planGesten.js:154", "src/modules/maDesign2/plan/planGesten.js:157", "src/modules/maDesign2/plan/Plan.jsx:736"],
       "ecrit": [{"art": "datei", "cible": "dateiEntfernen (fichier LN)"}, {"art": "kv", "cible": "state:ln (setLnState)"}],
       "ecran": "Plan · Schichtblatt · « Nach der Schicht » — src/modules/maDesign2/plan/Plan.jsx:716",
       "bouton": "entfernen",
@@ -433,7 +433,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (disabled nurLesen) ; mot LÖSCHEN (planGesten.js:124)",
       "peutAussi": [],
-      "signaux": [{"type": "verlauf", "ou": "src/modules/maDesign2/plan/planGesten.js:141", "quoi": "ln_entfernt (seulement mois clos)", "devrait": false}, {"type": "cloche", "ou": null, "quoi": "ein nach der Abgabe zurückgezogener LN benachrichtigt das LN-Management nicht, das ihn prüfen konnte", "devrait": true}],
+      "signaux": [{"type": "verlauf", "ou": "src/modules/maDesign2/plan/planGesten.js:155", "quoi": "ln_entfernt (seulement mois clos)", "devrait": false}, {"type": "cloche", "ou": null, "quoi": "ein nach der Abgabe zurückgezogener LN benachrichtigt das LN-Management nicht, das ihn prüfen konnte", "devrait": true}],
       "doutes": "state:ln = Leistungsnachweis (pas la paie)."
     },
     {
@@ -499,7 +499,7 @@
     {
       "id": "maDesign2.fgIchKomme",
       "titre_de": "Fahrgemeinschaft: Ich komme (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:149", "src/modules/maDesign2/plan/Plan.jsx:524"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:163", "src/modules/maDesign2/plan/Plan.jsx:524"],
       "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.empfangBestaetigen (state:fahrgemeinschaften)"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:500",
       "bouton": "✓ Ich komme",
@@ -514,7 +514,7 @@
     {
       "id": "maDesign2.fgMitfahrtAbsagen",
       "titre_de": "Fahrgemeinschaft: Kann nicht mitfahren (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:157", "src/modules/maDesign2/plan/Plan.jsx:525"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:171", "src/modules/maDesign2/plan/Plan.jsx:525"],
       "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.mitfahrtAbsagen"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft — src/modules/maDesign2/plan/Plan.jsx:500",
       "bouton": "↩ Kann nicht mitfahren",
@@ -529,7 +529,7 @@
     {
       "id": "maDesign2.fgProblemMelden",
       "titre_de": "Fahrgemeinschaft: Problem melden (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:164", "src/modules/maDesign2/plan/Plan.jsx:528"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:178", "src/modules/maDesign2/plan/Plan.jsx:528"],
       "ecrit": [{"art": "repository", "cible": "fgProblemRepository.melden (state:fahrgemeinschaft_probleme)"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft — src/modules/maDesign2/plan/Plan.jsx:500",
       "bouton": "Problem melden",
@@ -739,7 +739,7 @@
     {
       "id": "maTeamB2.unterweisungBestaetigen",
       "titre_de": "Unterweisung: Gelesen & verstanden",
-      "appels": ["src/modules/maTeamB2/useMaGruppe.js:188", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:68"],
+      "appels": ["src/modules/maTeamB2/useMaGruppe.js:195", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:68"],
       "ecrit": [{"art": "rpc", "cible": "team_gruppe_bestaetigen (team_gruppen_bestaetigungen)"}],
       "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:56",
       "bouton": "Gelesen & verstanden",
@@ -754,24 +754,24 @@
     {
       "id": "maTeamB2.gruppeNachrichtSenden",
       "titre_de": "Nachricht in Gruppe senden",
-      "appels": ["src/modules/maTeamB2/useMaGruppe.js:221", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:80"],
+      "appels": ["src/modules/maTeamB2/useMaGruppe.js:228", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:80"],
       "ecrit": [{"art": "rpc", "cible": "team_gruppe_senden / team_gruppe_zitat_senden"}],
-      "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:82",
+      "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:83",
       "bouton": null,
       "declencheur": "clic",
       "suivants": [],
       "profil": "mitarbeiter",
       "droit": "supabase/migrations/20261108260300_team_gruppe_unterweisung_glocke.sql:23 (grant authenticated l.69) ; jamais en Unterweisung (useMaGruppe.js:217)",
       "peutAussi": [],
-      "signaux": [{"type": "nachricht", "ou": "src/modules/maTeamB2/useMaGruppe.js:221", "quoi": "message dans le groupe", "devrait": false}],
+      "signaux": [{"type": "nachricht", "ou": "src/modules/maTeamB2/useMaGruppe.js:228", "quoi": "message dans le groupe", "devrait": false}],
       "doutes": "Bouton icône « Senden » (aria-label)."
     },
     {
       "id": "maTeamB2.gruppeVerlassen",
       "titre_de": "Gruppe verlassen",
-      "appels": ["src/modules/maTeamB2/useMaGruppe.js:203", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:93"],
+      "appels": ["src/modules/maTeamB2/useMaGruppe.js:210", "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:93"],
       "ecrit": [{"art": "rpc", "cible": "team_gruppe_verlassen"}],
-      "ecran": "Team · Gruppe · Info — src/modules/maTeamB2/TeamGruppe.jsx:109",
+      "ecran": "Team · Gruppe · Info — src/modules/maTeamB2/TeamGruppe.jsx:110",
       "bouton": "Gruppe verlassen",
       "declencheur": "clic",
       "suivants": [],
@@ -895,6 +895,7 @@
     ], "weiter": []}
   ],
   "techniques": [
+    {"id": "maDesign2.dochKommenGlockeZurueck", "appels": ["src/modules/maDesign2/plan/planGesten.js:47"], "raison": "Dérivée de « Ich kann doch kommen » (dochKommen) : retire la cloche de l'Absage après l'envoi du message neuf ; refusée, la cloche reste. Le geste lui-même (un message dans state:msgs et maMeldungSenden) n'est pas encore un geste de D1 : à inscrire au prochain relevé"},
     {"id": "maTeamB1.vollbildMerken", "appels": ["src/modules/maTeamB1/useTeamVollbild.js:18"], "raison": "préférence d'affichage (plein écran Team) en sessionStorage"},
     {"id": "maTeamB1.entwurfMerken", "appels": ["src/modules/maTeamB1/teamEntwurf.js:61"], "raison": "brouillon local par fil (sessionStorage)"},
     {"id": "maHeute.teamGruppenCacheInvalidieren", "appels": ["src/modules/maHeute/aufgabenQuellen.js:85"], "raison": "invalidation de cache react-query"},

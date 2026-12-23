@@ -5272,7 +5272,7 @@
    "titel_de": "Sakra meldet das Team vom Handy",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « ⭐ Team melden (Sakra) » — MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:117 — hors part",
+    "was": "clic · « ⭐ Team melden (Sakra) » — MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:131 — hors part",
     "beleg": "src/modules/durchfuehrung/repository.js:218",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -6877,7 +6877,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Kann nicht — Einsatzleitung informieren » — Plan · Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:533",
-    "beleg": "src/modules/maDesign2/plan/planGesten.js:48",
+    "beleg": "src/modules/maDesign2/plan/planGesten.js:62",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6885,12 +6885,12 @@
      "geste": "maDesign2.kannNicht",
      "profil": "mitarbeiter",
      "ecran": "Plan · Schichtblatt",
-     "beleg": "src/modules/maDesign2/plan/planGesten.js:48"
+     "beleg": "src/modules/maDesign2/plan/planGesten.js:62"
     }
    ],
    "endSignal": {
     "was": "cloche maMeldungSenden absage → rôles schreiben.plan (+ Sakra)",
-    "beleg": "src/modules/maDesign2/plan/planGesten.js:54",
+    "beleg": "src/modules/maDesign2/plan/planGesten.js:68",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -7027,7 +7027,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « ✓ Ich komme » — Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:500",
-    "beleg": "src/modules/maDesign2/plan/planGesten.js:149",
+    "beleg": "src/modules/maDesign2/plan/planGesten.js:163",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7035,7 +7035,7 @@
      "geste": "maDesign2.fgIchKomme",
      "profil": "mitarbeiter",
      "ecran": "Plan · Meine Fahrgemeinschaft",
-     "beleg": "src/modules/maDesign2/plan/planGesten.js:149"
+     "beleg": "src/modules/maDesign2/plan/planGesten.js:163"
     }
    ],
    "endSignal": {
@@ -7083,7 +7083,7 @@
      "geste": "maDesign2.praesenzMelden",
      "profil": "mitarbeiter",
      "ecran": "Plan · Heute",
-     "beleg": "src/modules/maDesign2/plan/planGesten.js:97"
+     "beleg": "src/modules/maDesign2/plan/planGesten.js:111"
     },
     {
      "geste": "maDesign2.istZeitErfassen",
@@ -7315,7 +7315,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Gelesen & verstanden » — Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:56",
-    "beleg": "src/modules/maTeamB2/useMaGruppe.js:24",
+    "beleg": "src/modules/maTeamB2/useMaGruppe.js:25",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7323,18 +7323,18 @@
      "geste": "maTeamB2.unterweisungBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Team · Gruppe",
-     "beleg": "src/modules/maTeamB2/useMaGruppe.js:24"
+     "beleg": "src/modules/maTeamB2/useMaGruppe.js:25"
     },
     {
      "geste": "maTeamB2.gruppeNachrichtSenden",
      "profil": "mitarbeiter",
      "ecran": "Team · Gruppe",
-     "beleg": "src/modules/maTeamB2/useMaGruppe.js:57"
+     "beleg": "src/modules/maTeamB2/useMaGruppe.js:60"
     }
    ],
    "endSignal": {
     "was": "nachricht message dans le groupe",
-    "beleg": "src/modules/maTeamB2/useMaGruppe.js:57",
+    "beleg": "src/modules/maTeamB2/useMaGruppe.js:60",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -11279,7 +11279,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le Mitarbeiter ouvre « Schicht-Tausch beantragen »",
-    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:461"
+    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:467"
    },
    "schritte": [
     {
@@ -11413,7 +11413,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "formulaire Vorschuss du Mitarbeiter",
-    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:513"
+    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:519"
    },
    "schritte": [
     {
@@ -12226,7 +12226,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Ouverture du fil Alle / anniversaire du jour (team_alle_geburtstage_heute)",
-    "beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:82"
+    "beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:83"
    },
    "schritte": [
     {
@@ -14143,13 +14143,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Absage / Notfall / Problem dans le plan MA",
-    "beleg": "src/modules/maDesign2/plan/planGesten.js:54"
+    "beleg": "src/modules/maDesign2/plan/planGesten.js:68"
    },
    "schritte": [
     {
      "geste": "notifications.maMeldungSenden",
      "profil": "mitarbeiter",
-     "ecran": "src/modules/maDesign2/plan/planGesten.js:54",
+     "ecran": "src/modules/maDesign2/plan/planGesten.js:68",
      "beleg": null
     },
     {
@@ -26108,7 +26108,7 @@
     {
      "art": "eingabe",
      "was": "le Mitarbeiter ouvre « Vorschuss beantragen »",
-     "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:507",
+     "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:513",
      "von": "D4.antraege.vorschuss"
     }
    ],

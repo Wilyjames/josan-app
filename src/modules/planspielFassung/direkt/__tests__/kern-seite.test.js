@@ -37,7 +37,7 @@ function beide(karte, ereignis, opt, mehr) {
 describe('planspielFassung · direkt · kern.js der Seite', () => {
   it('jeder Schalter, den die gebauten Dateien nennen, steht in der Liste (sonst rechnet die Seite anders als die App)', () => {
     const da = new Set()
-    for (const d of bau.dateien) { if (!/^src\//.test(d)) continue; for (const m of fs.readFileSync(d, 'utf8').matchAll(/(["'`])([a-z][a-z0-9_]*:[a-z][a-z0-9_]{3,}|(?:funktion|plan|plansperre)\.(?:sipo|sperre|je_)[a-z0-9_]*)\1/g)) if (!KEINE.test(m[2]) && !ANDERE.has(m[2])) da.add(m[2]) }
+    for (const d of bau.dateien) { if (!/^src\//.test(d)) continue; for (const m of fs.readFileSync(d, 'utf8').matchAll(/(["'`])([a-z][a-z0-9_]*:[a-z][a-z0-9_]{3,}|(?:funktion|plan|plansperre)\.(?:sipo|sperre|je_|haupt_)[a-z0-9_]*)\1/g)) if (!KEINE.test(m[2]) && !ANDERE.has(m[2])) da.add(m[2]) }
     expect([...da].filter((k) => !KERN_SCHALTER.includes(k))).toEqual([]); expect(KERN_SCHALTER.filter((k) => !da.has(k))).toEqual([])
   })
   it('in der Seite sind keine Namen, keine Adresse und keine Umgebung verbaut', () => { expect(bau.code).not.toMatch(/import\.meta|supabase\.co|sb_publishable|https?:\/\/(?!www\.w3\.org)/) })

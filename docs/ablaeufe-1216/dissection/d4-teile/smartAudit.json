@@ -112,17 +112,17 @@
    ]
   },
   "src/modules/audit/components/MaNkErklaerungen.jsx": {
-   "lignes": 92,
+   "lignes": 94,
    "tranches": [
     [
      1,
      50,
-     "Carte « Deine Erklärung ist gefragt » du Mitarbeiter : lit le registre (NK_QK), erklaerungenFuer(person {name, maId}) ; erreur de lecture → « nicht gelesen » (S093-4) au lieu du silence. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Carte « Deine Erklärung ist gefragt » du Mitarbeiter : lit le registre (NK_QK), erklaerungenFuer(person {name, maId}) ; erreur de lecture → « nicht gelesen » (S093-4) au lieu du silence. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      51,
-     92,
-     "senden l.52-63 : ÉCRITURE nichtkonformitaetenRepository.erklaerungAbgeben (l.55) → state:nichtkonformitaeten (lib/audit/nichtkonformitaeten.js:981, garde domaine nichtkonformitaet_melden l.1136 + darfErklaerungAbgeben sur la personne de session) ; refus affiché ; invalidation NK_QK ; bouton « Erklärung senden » fermé si texte vide ou nurLesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     94,
+     "senden l.52-63 : ÉCRITURE nichtkonformitaetenRepository.erklaerungAbgeben (l.55) → state:nichtkonformitaeten (lib/audit/nichtkonformitaeten.js:981, garde domaine nichtkonformitaet_melden l.1136 + darfErklaerungAbgeben sur la personne de session) ; refus affiché ; invalidation NK_QK ; bouton « Erklärung senden » fermé si texte vide ou nurLesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1476,8 +1476,8 @@
    "id": "audit.nkErklaerungAbgeben",
    "titre_de": "Erklärung abgeben (Mitarbeiter)",
    "appels": [
-    "src/modules/audit/components/MaNkErklaerungen.jsx:86",
-    "src/modules/audit/components/MaNkErklaerungen.jsx:55",
+    "src/modules/audit/components/MaNkErklaerungen.jsx:88",
+    "src/modules/audit/components/MaNkErklaerungen.jsx:57",
     "src/lib/audit/nichtkonformitaeten.js:981"
    ],
    "ecrit": [
@@ -3220,7 +3220,7 @@
       "5": "aucun apprentissage sur la parole d'une personne"
      },
      "ausfuehrung": {
-      "1": "src/modules/audit/components/MaNkErklaerungen.jsx:65 (carte affichée tant qu'une question attend)",
+      "1": "src/modules/audit/components/MaNkErklaerungen.jsx:67 (carte affichée tant qu'une question attend)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
