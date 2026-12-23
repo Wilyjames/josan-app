@@ -69,12 +69,10 @@ describe("① clé AN : retour, date de réemploi, capacité par intervalle, sur
     const rk = v2Lage(voll(), opt).rueckkehr;
     expect(rk.fahrzeuge).toEqual({ gelesen: true, zeilen: [
       { ab: expect.any(Number), text: "XX-1: wieder einsatzbereit ab 16.12.2026 (Reparatur erledigt, Zustand vor Fahrtantritt prüfen)" },
-      { ab: null, text: "ein Fahrzeug: in der Werkstatt · Rückkehr nicht gelesen" },
-    ] });
+    ], offen: { satz: "1 Fahrzeug steht in der Werkstatt, ohne Tag der Rückkehr. Der Fuhrpark trägt die Reparatur als erledigt ein.", zeilen: ["ein Fahrzeug"] } });   // LAGE KLAR 23.12 : une cause = une ligne, la liste derrière
     expect(rk.material).toEqual({ gelesen: true, zeilen: [
       { ab: expect.any(Number), text: "2 × Funkgerät von Baustelle Nord: wieder verfügbar ab 19.12.2026 (nach Kontrolle und Transport)" },
-      { ab: null, text: "1 × ein Artikel auf Baustelle Ost: Rückgabe nicht gelesen" },
-    ] });
+    ], offen: { satz: "1 Artikel liegt noch auf 1 Baustelle und ist dort ab heute nicht mehr eingeplant. Das Material-Team holt ihn zurück und trägt die Rückgabe ein.", zeilen: ["1 × ein Artikel auf Baustelle Ost"] } });
     // Nord 16.–17. (2), fin du séjour + 1 jour de contrôle/transport chevauche Süd le 18. (3) : 5 pièces pour 4
     expect(rk.kapazitaet).toEqual({ gelesen: true, zeilen: [
       { name: "Funkgerät", kapazitaet: 4, spitze: 5, ueber: 1, text: "Funkgerät: höchstens 5 von 4 gleichzeitig gebunden (mit Kontrolle und Transport) · 1 zu viel" },
@@ -124,7 +122,7 @@ describe("① clé AN : retour, date de réemploi, capacité par intervalle, sur
     expect(block.length).toBeGreaterThan(100);
     expect(block).not.toMatch(/F1|F2|F3|P1|A1|A2|e05|\d{4}-\d{2}-\d{2}/);   // le bloc du lot : aucun id, aucune date ISO
     const leer = teil({ [K]: "an" }, () => rueckkehrBlock(echt({ rueckkehr: null })));
-    expect(leer.match(/<p class="v2l-leer">nicht gelesen<\/p>/g)).toHaveLength(3);
+    expect(leer.match(/kein Stand vor\./g)).toHaveLength(1);   // trois sources tombées : une phrase
     expect(teil({ [K]: "an" }, () => rueckkehrBlock(echt({ rueckkehr: rk, kopie: true })))).toBe("");
     karte({ [K]: "an" });
     expect(rueckkehrDazu({ rueckkehr: rk })).toEqual({ rueckkehr: rk });
