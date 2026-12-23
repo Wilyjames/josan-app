@@ -5,7 +5,7 @@ import { RESSOURCEN_TABELLEN } from '../ressourcen.js'
 import { innenLeser, grundVon, tankZeuge } from '../hilfe/innenLauf.js'
 export const RESS_HAEUSER = Object.freeze(['fuhrpark', 'fahrgemeinschaft', 'unterkunft', 'material', 'kraftstoff', 'mitarbeiter', 'baustelle', 'profil/einsatzleiter'])
 export const teil = {
-  name: 'ressourcen', braucht: ['Q', 'I', 'IQ'], liefert: ['RESS'], tabellen: RESSOURCEN_TABELLEN,
+  name: 'ressourcen', eilig: true, braucht: ['Q', 'I', 'IQ'], liefert: ['RESS'], tabellen: RESSOURCEN_TABELLEN,
   kopieSelbst: ['state:fuelreq'],   // les lecteurs des maisons le disent eux-mêmes (tankZeuge)
   async rechne(K) {
     const tankGefallen = tankZeuge(K), lesen = await innenLeser(K), eins = async (k) => {

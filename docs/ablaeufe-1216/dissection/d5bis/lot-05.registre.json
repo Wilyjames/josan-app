@@ -21,22 +21,22 @@
    ]
   },
   "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx": {
-   "lignes": 195,
+   "lignes": 202,
    "tranches": [
     [
      1,
-     90,
-     "Kopf, Importe (modulBandAn, wasWaereUeberallAn, simAbsichtSetzen, ablaufSimSetzen, useBandHandeln, BandPremium), tagKurz-Format, CSS der Band, KETTE_WORT. Keine Schreibgeste außer den importierten Sim-Absicht-Setzern."
-    ],
-    [
      91,
-     135,
-     "Warum-Kette (warumKette), BandGehandelt zeigt 'Vom Zwilling erledigt' mit Rückgängig (h.rueckgaengig aus useBandHandeln — eigentliche Selbsthandlung lebt in verhalten/bandHandeln.js, nicht hier). ZwillingModulBand: bandStand berechnen, zwillingMelden legt Stand ab (KV im Speicher), useBandHandeln nur wenn bandAn und nicht Premium."
+     "Kopf, Importe (modulBandAn, wasWaereUeberallAn, simAbsichtSetzen, ablaufSimSetzen, useBandHandeln, BandPremium), tagKurz-Format, CSS der Band, KETTE_WORT. Keine Schreibgeste außer den importierten Sim-Absicht-Setzern. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
+     92,
      136,
-     195,
-     "Render: WasWaere-Knopf/Panel, Premium-Band-Weiche, Satz 'Punkte warten hier', beste Aktion öffnet Anker, Simulator-Knopf setzt simAbsicht/ablaufSim (lokaler Zustand) und navigiert; Liste der Fälle mit Warum/BandReste/VerbundenKnopf, AbwesenheitErsatz bei Regel ausfall. Lohn-Schutz blendet Anzahl/Baustelle aus."
+     "Warum-Kette (warumKette), BandGehandelt zeigt 'Vom Zwilling erledigt' mit Rückgängig (h.rueckgaengig aus useBandHandeln — eigentliche Selbsthandlung lebt in verhalten/bandHandeln.js, nicht hier). ZwillingModulBand: bandStand berechnen, zwillingMelden legt Stand ab (KV im Speicher), useBandHandeln nur wenn bandAn und nicht Premium. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+    ],
+    [
+     137,
+     202,
+     "Render: WasWaere-Knopf/Panel, Premium-Band-Weiche, Satz 'Punkte warten hier', beste Aktion öffnet Anker, Simulator-Knopf setzt simAbsicht/ablaufSim (lokaler Zustand) und navigiert; Liste der Fälle mit Warum/BandReste/VerbundenKnopf, AbwesenheitErsatz bei Regel ausfall. Lohn-Schutz blendet Anzahl/Baustelle aus. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -181,12 +181,12 @@
    ]
   },
   "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx": {
-   "lignes": 245,
+   "lignes": 246,
    "tranches": [
     [
      1,
      60,
-     "Vorausblick-Karte in der Lage (Schlüssel zwilling:ablauf_kontrolle_1213, Zusatz zwilling:alle_sinne_1213): Importe Prognose-Ist (n3:q2_reste_1213), Q2-Abwesenheitsprognose, Q3-O2; NEU_MS 5 Minuten, QUELLE_TEXT, CSS. Keine Schreibgeste."
+     "Vorausblick-Karte in der Lage (Schlüssel zwilling:ablauf_kontrolle_1213, Zusatz zwilling:alle_sinne_1213): Importe Prognose-Ist (n3:q2_reste_1213), Q2-Abwesenheitsprognose, Q3-O2; NEU_MS 5 Minuten, QUELLE_TEXT, CSS. Keine Schreibgeste. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      61,
@@ -195,12 +195,12 @@
     ],
     [
      103,
-     136,
-     "Vorausblick-Komponente: Rechnung nach erstem Render und alle 5 Minuten im Browser-Intervall, Ergebnis per vorausblickMelden an die Band (q2An); unter prognoseIstAn prognoseIstNachziehen (schreibt laut Kommentar eine Tagesaufnahme, Datei in q2rest, nicht in diesem Lot). Premium-Weiche."
+     137,
+     "Vorausblick-Komponente: Rechnung nach erstem Render und alle 5 Minuten im Browser-Intervall, Ergebnis per vorausblickMelden an die Band (q2An); unter prognoseIstAn prognoseIstNachziehen (schreibt laut Kommentar eine Tagesaufnahme, Datei in q2rest, nicht in diesem Lot). Premium-Weiche. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     137,
-     245,
+     138,
+     246,
      "Darstellung: Abdeckung je KW mit Defizit/Funktionen, fehlende Quellen 'teilweise gemessen', ablaufende Nachweise vor Einsatz, Abwesenheiten je KW, LV-Budget bis Projektende (geschätzt markiert), ungewöhnliche Planwerte. Reines Informieren (Stufe 1), keine Aktion, keine Autonomiestufe."
     ]
    ]
@@ -216,16 +216,16 @@
    ]
   },
   "src/modules/zwillingRegler/etape7/KettenZiele.jsx": {
-   "lignes": 118,
+   "lignes": 119,
    "tranches": [
     [
      1,
-     61,
-     "Ketten-Ziele im Regler (Schlüssel zwilling:regler_1213 und zwilling:stundenkette_1213): kettenZieleRechnen misst Ist je Glied 2–7 als Anteil der beauftragten Stunden (wochenMessen/ketteSumme), Soll aus sollJeGlieder; geste() schreibt über sollSetzen (RPC zwilling_soll_setzen, Tabelle zwilling_soll) ziel glied:N mit bestaetigen/ersetzen/zuruecksetzen; Fehler 23514 unter q1Konzept: kein Soll ohne Messung."
+     62,
+     "Ketten-Ziele im Regler (Schlüssel zwilling:regler_1213 und zwilling:stundenkette_1213): kettenZieleRechnen misst Ist je Glied 2–7 als Anteil der beauftragten Stunden (wochenMessen/ketteSumme), Soll aus sollJeGlieder; geste() schreibt über sollSetzen (RPC zwilling_soll_setzen, Tabelle zwilling_soll) ziel glied:N mit bestaetigen/ersetzen/zuruecksetzen; Fehler 23514 unter q1Konzept: kein Soll ohne Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     62,
-     118,
+     63,
+     119,
      "Darstellung der Glieder mit Balken, Engpass-Marke, Ist/Soll; Schreibknöpfe nur wenn Server darf_regeln=true liefert (Recht kommt vom Server, Leitung); Übernehmen/Wieder ableiten/Ersetzen (0–100 %). KettenZiele-Hülle nur unter stundenKetteAn. Soll ist ein Zielwert, keine Autonomiestufe; löst nichts aus."
     ]
    ]
@@ -266,7 +266,7 @@
    ]
   },
   "src/modules/zwillingRegler/etape7/stand.js": {
-   "lignes": 109,
+   "lignes": 116,
    "tranches": [
     [
      1,
@@ -275,12 +275,12 @@
     ],
     [
      48,
-     95,
-     "reglerPorten: RPCs zwilling_regler_lesen, zwilling_regler_ziel, zwilling_autonomie_lesen, zwilling_frist_setzen, zwilling_regler_soll_setzen, zwilling_autonomie_setzen (p_id, p_stufe — die Stufe je Katalogzeile), zwilling_szenario_vorschau/speichern/annehmen/uebernehmen/angewendet/verwerfen; jede Schreibung zusätzlich in Verlauf. Recht serverseitig (zwilling_regler_garde). · Nachgelesen 18.12 (Diff seit f3e643a62a): FIX-SERVEUR 16.12 B1 — lesen/autonomieLesen über freigabeTor (zwilling:freigabe_vorab_1216; AUS = der Aufruf von gestern); Refus FREIGABE. Nur Lesen."
+     102,
+     "reglerPorten: RPCs zwilling_regler_lesen, zwilling_regler_ziel, zwilling_autonomie_lesen, zwilling_frist_setzen, zwilling_regler_soll_setzen, zwilling_autonomie_setzen (p_id, p_stufe — die Stufe je Katalogzeile), zwilling_szenario_vorschau/speichern/annehmen/uebernehmen/angewendet/verwerfen; jede Schreibung zusätzlich in Verlauf. Recht serverseitig (zwilling_regler_garde). · Nachgelesen 18.12 (Diff seit f3e643a62a): FIX-SERVEUR 16.12 B1 — lesen/autonomieLesen über freigabeTor (zwilling:freigabe_vorab_1216; AUS = der Aufruf von gestern); Refus FREIGABE. Nur Lesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     96,
-     109,
+     103,
+     116,
      "STUFEN 1 Informieren, 2 Vorschlagen, 3 Nach Ja ausführen, 4 Selbst in Grenzen, 5 Lernt selbst ('Noch nicht verfügbar'); rejeuText. Definition der Stufen, keine Ausführung."
     ]
    ]
@@ -341,12 +341,12 @@
    ]
   },
   "src/modules/zwillingRegler/kettePremium/KettePremium.jsx": {
-   "lignes": 469,
+   "lignes": 470,
    "tranches": [
     [
      1,
      150,
-     "Kopf (Schlüssel zwilling:kette_premium_1213), Importe wahrheit.js, VertragListe, useMitLnFakten, lvZeileText, sollSetzen/refusText aus stundenKetteLaden; Formatierer; erster Teil der CSS-Zeichenkette (Kennzahlen, Glieder, Balken, Bedingungen). Keine Logik mit Wirkung."
+     "Kopf (Schlüssel zwilling:kette_premium_1213), Importe wahrheit.js, VertragListe, useMitLnFakten, lvZeileText, sollSetzen/refusText aus stundenKetteLaden; Formatierer; erster Teil der CSS-Zeichenkette (Kennzahlen, Glieder, Balken, Bedingungen). Keine Logik mit Wirkung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      151,
@@ -356,12 +356,12 @@
     [
      251,
      348,
-     "KettePremium: ketteBerechnen über Plan + LN-Fakten, Lücke, offen, Engpass; geste() schreibt Soll je Glied über sollSetzen (RPC zwilling_soll_setzen) bestaetigen/zuruecksetzen/ersetzen nur wenn darf (vom Host); Detail je Glied mit Teile je Baustelle, VertragListe, LnFaktenListe, PremiumDrill."
+     "KettePremium: ketteBerechnen über Plan + LN-Fakten, Lücke, offen, Engpass; geste() schreibt Soll je Glied über sollSetzen (RPC zwilling_soll_setzen) bestaetigen/zuruecksetzen/ersetzen nur wenn darf (vom Host); Detail je Glied mit Teile je Baustelle, VertragListe, LnFaktenListe, PremiumDrill. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      349,
-     469,
-     "Darstellung Kennzahlen (Beauftragt, Angekommen, Lücke, Engpass), Weg der Stunden mit 7 Gliedern, Verlust zwischen Gliedern, Soll-Marke; Bedingungen blockiert/nicht gemessen/in Ordnung der nächsten 4 Wochen. Erkennt Engpass, löst aber keinen Ablauf aus; kein Regler, keine Stufe."
+     470,
+     "Darstellung Kennzahlen (Beauftragt, Angekommen, Lücke, Engpass), Weg der Stunden mit 7 Gliedern, Verlust zwischen Gliedern, Soll-Marke; Bedingungen blockiert/nicht gemessen/in Ordnung der nächsten 4 Wochen. Erkennt Engpass, löst aber keinen Ablauf aus; kein Regler, keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -401,52 +401,52 @@
     [
      1,
      70,
-     "LV-Beobachter (zwilling:messung_alles_1213): Importe weekEinsaetze aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), planSchichten, totzeitMessen, beobachterSchaetzen, lvAbrufe; lvHuelle summiert LV+NT der Stundenpositionen und letzten Abruf ≤ heute; wochenEinmal dedupliziert Wochen. Rein, kein Schreiben."
+     "LV-Beobachter (zwilling:messung_alles_1213): Importe weekEinsaetze aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), planSchichten, totzeitMessen, beobachterSchaetzen, lvAbrufe; lvHuelle summiert LV+NT der Stundenpositionen und letzten Abruf ≤ heute; wochenEinmal dedupliziert Wochen. Rein, kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      71,
      160,
-     "lvBeobachtenSchichten schätzt je Projekt abgerufen + vergangen (Totzeit-Quote) + bestätigt geplant, Spanne, Rest und Ton ueber/knapp/ok, immer geschaetzt=true; lvBeobachten ordnet Schichten per gehoertZuProjekt Projekten zu; lvZeileText formuliert. Erkennt drohende LV-Überschreitung, löst aber nichts aus (kein Nachtrag, keine Stufe)."
+     "lvBeobachtenSchichten schätzt je Projekt abgerufen + vergangen (Totzeit-Quote) + bestätigt geplant, Spanne, Rest und Ton ueber/knapp/ok, immer geschaetzt=true; lvBeobachten ordnet Schichten per gehoertZuProjekt Projekten zu; lvZeileText formuliert. Erkennt drohende LV-Überschreitung, löst aber nichts aus (kein Nachtrag, keine Stufe). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
   "src/modules/zwillingRegler/kettePremium/vertrag.js": {
-   "lignes": 122,
+   "lignes": 123,
    "tranches": [
     [
      1,
      60,
-     "Vertrags-Soll für Glied 1 (fix:stundenkette_wahrheit_1213): Importe weekEinsaetze aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), sollLvGruppen, trackerParameter, gehoertZuProjekt/fnCode; Helfer werktage. Rein."
+     "Vertrags-Soll für Glied 1 (fix:stundenkette_wahrheit_1213): Importe weekEinsaetze aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), sollLvGruppen, trackerParameter, gehoertZuProjekt/fnCode; Helfer werktage. Rein. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      61,
-     122,
-     "sollPosten (Pools des LV einmal gezählt, eigene Funktions-Soll, sonst sollStunden), fensterAnteil nach Werktagen des Projektzeitraums, vertragFenster summiert Plan-Stunden je Projekt/Posten/Baustelle gegen anteiliges Soll. Reine Messung, kein Schreiben, keine Stufe."
+     123,
+     "sollPosten (Pools des LV einmal gezählt, eigene Funktions-Soll, sonst sollStunden), fensterAnteil nach Werktagen des Projektzeitraums, vertragFenster summiert Plan-Stunden je Projekt/Posten/Baustelle gegen anteiliges Soll. Reine Messung, kein Schreiben, keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
   "src/modules/zwillingRegler/kettePremium/wahrheit.js": {
-   "lignes": 454,
+   "lignes": 478,
    "tranches": [
     [
      1,
-     115,
-     "Kopf (fix:stundenkette_wahrheit_1213, zwilling:kette_premium_1213); Importe u.a. weekEinsaetze/geplanteSchicht/NICHT_DURCHGEFUEHRT aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), praesenzBrancheVon (zeitbefund), bedingungVorlauf; freigabeStufe Glied 6 liest nur Zeitbefund-Status 'ok' (Lohnnähe), nurAbschlussStatus Monatsabschluss nur Status; schichtWeg je Schicht ja/offen/nein für Glieder 1–5 aus Durchführung/Ist/Anwesenheit/LN."
+     117,
+     "Kopf (fix:stundenkette_wahrheit_1213, zwilling:kette_premium_1213); Importe u.a. weekEinsaetze/geplanteSchicht/NICHT_DURCHGEFUEHRT aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), praesenzBrancheVon (zeitbefund), bedingungVorlauf; freigabeStufe Glied 6 liest nur Zeitbefund-Status 'ok' (Lohnnähe), nurAbschlussStatus Monatsabschluss nur Status; schichtWeg je Schicht ja/offen/nein für Glieder 1–5 aus Durchführung/Ist/Anwesenheit/LN. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     116,
-     260,
-     "ketteWahrMessen summiert Stunden je Glied und Baustelle (Glied 6 nur mitFreigabe, abgeschlossene Stunden bei Monatsabschluss); bilanzEinrechnen Glied 7 aus LV-Abrufen bis zur Höhe des Glieds 5; LN_STUFEN und lnStufenMessen über Server-Lesung zwilling_messung_ln_stufen. Reine Messung, kein Schreiben."
+     118,
+     263,
+     "ketteWahrMessen summiert Stunden je Glied und Baustelle (Glied 6 nur mitFreigabe, abgeschlossene Stunden bei Monatsabschluss); bilanzEinrechnen Glied 7 aus LV-Abrufen bis zur Höhe des Glieds 5; LN_STUFEN und lnStufenMessen über Server-Lesung zwilling_messung_ln_stufen. Reine Messung, kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     261,
-     403,
-     "ketteWahrRechnen: Vertrags-Soll als Glied 1, Status je Glied, Verlust aus kumulierten gerundeten Verlusten, Lücke, Engpass; zeitraum (Vorwoche bis heute, Zukunft nach bedingungVorlauf), standText, zukunftSchichten, bedingungenWahr (blockierte Stunden je Bedingung aus Fakten, nicht_gemessen ohne Regel). Erkennung ohne Aktion."
+     264,
+     407,
+     "ketteWahrRechnen: Vertrags-Soll als Glied 1, Status je Glied, Verlust aus kumulierten gerundeten Verlusten, Lücke, Engpass; zeitraum (Vorwoche bis heute, Zukunft nach bedingungVorlauf), standText, zukunftSchichten, bedingungenWahr (blockierte Stunden je Bedingung aus Fakten, nicht_gemessen ohne Regel). Erkennung ohne Aktion. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     404,
-     454,
-     "bedingungenOrdnen; ketteBerechnen als einzige Rechnung: AUS alte Messung, AN wahre Messung mit Glied 6, Bilanz, Vertrag, LN-Fakten, LN-Stufen, LV-Beobachter (messungAn). Kein Ereignis, keine Autonomiestufe, kein Schreiben."
+     408,
+     478,
+     "bedingungenOrdnen; ketteBerechnen als einzige Rechnung: AUS alte Messung, AN wahre Messung mit Glied 6, Bilanz, Vertrag, LN-Fakten, LN-Stufen, LV-Beobachter (messungAn). Kein Ereignis, keine Autonomiestufe, kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -526,17 +526,17 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx": {
-   "lignes": 216,
+   "lignes": 218,
    "tranches": [
     [
      1,
-     102,
-     "Mein Regelkreis voll (zwilling:leitstand_voll_1213): Importe, STAND-Texte, schwelleText, CSS; ProfilZieleVollAnsicht: Klick auf erste Aktion ruft P.autonomieMelden(anker, id, 'ausgefuehrt') nur wenn lesbarAn() AUS (gleicher stiller Wegfall der Autonomie-Messung wie im Leitstand), danach Navigation; MessungGesten unter Messung-Schlüssel. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2)."
+     103,
+     "Mein Regelkreis voll (zwilling:leitstand_voll_1213): Importe, STAND-Texte, schwelleText, CSS; ProfilZieleVollAnsicht: Klick auf erste Aktion ruft P.autonomieMelden(anker, id, 'ausgefuehrt') nur wenn lesbarAn() AUS (gleicher stiller Wegfall der Autonomie-Messung wie im Leitstand), danach Navigation; MessungGesten unter Messung-Schlüssel. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     103,
-     216,
-     "Darstellung Ziele des Profils mit Stand, Frist (Schwelle), im Takt, Hebel aus Katalog ('Kein Hebel — nicht geregelt'), Jetzt zuerst nach freigegebenen Stunden (≤3 Aktionen, Navigation), Hebel; ProfilZieleVoll rechnet Kette, Soll, Bedingungen, Gewicht, katalogGibt; profilBedingungen. Informieren/Vorschlagen ohne Ausführung. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2)."
+     104,
+     218,
+     "Darstellung Ziele des Profils mit Stand, Frist (Schwelle), im Takt, Hebel aus Katalog ('Kein Hebel — nicht geregelt'), Jetzt zuerst nach freigegebenen Stunden (≤3 Aktionen, Navigation), Hebel; ProfilZieleVoll rechnet Kette, Soll, Bedingungen, Gewicht, katalogGibt; profilBedingungen. Informieren/Vorschlagen ohne Ausführung. · Nachgelesen 20.12 (Diff seit e5cf0cac0f): Lot 9 n°105 concept:v2_ordnung_regel_1220 (67b261da08, caf6ed0af8 ; AUS : jamais appelé) : « Jetzt zuerst » nennt die Regel seiner Ordnung (ordnungGrund, fix:v2_rot_datum_1220) ; Ansicht nur, kein neuer Schreibaufruf, Zeilen verschoben (+2). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -591,17 +591,17 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/ausnahmen.js": {
-   "lignes": 169,
+   "lignes": 170,
    "tranches": [
     [
      1,
-     93,
-     "OPTIONEN je Regel (2–3 echte App-Ansichten, z.B. schicht_problem → Ersatz vorschlagen/plan), Q1_OPTIONEN konto_fehlt; profileDerRegel (Katalog, sonst Bedingung, sonst Verantwortlicher); ausnahmen() gruppiert Fakten mit Aktion nach Regel, Stunden aus Plan/geschätzt im Fenster, Deckel auf Wochenstunden, sortiert (Engpass zuerst unter q1), erste Option 'Jetzt lösen', Q1 Wirkung/Gewicht. Nur Vorschlag mit Navigation, keine Ausführung."
+     94,
+     "OPTIONEN je Regel (2–3 echte App-Ansichten, z.B. schicht_problem → Ersatz vorschlagen/plan), Q1_OPTIONEN konto_fehlt; profileDerRegel (Katalog, sonst Bedingung, sonst Verantwortlicher); ausnahmen() gruppiert Fakten mit Aktion nach Regel, Stunden aus Plan/geschätzt im Fenster, Deckel auf Wochenstunden, sortiert (Engpass zuerst unter q1), erste Option 'Jetzt lösen', Q1 Wirkung/Gewicht. Nur Vorschlag mit Navigation, keine Ausführung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     94,
-     169,
-     "ausnahmenDeckel, zustandKacheln (Lücke, Engpass, Bedingungen, Ausnahmen; Fälle ohne Stunden; ungelesene Liste ergibt null), fallTag, fensterPruefer, ZEITRAEUME Vorwoche/Woche/Nächste, montagVon, zeitraumFenster (Hotfix 14.12 nur abgeschlossene Tage), wocheMitMontag; Importe q1. Rein."
+     95,
+     170,
+     "ausnahmenDeckel, zustandKacheln (Lücke, Engpass, Bedingungen, Ausnahmen; Fälle ohne Stunden; ungelesene Liste ergibt null), fallTag, fensterPruefer, ZEITRAEUME Vorwoche/Woche/Nächste, montagVon, zeitraumFenster (Hotfix 14.12 nur abgeschlossene Tage), wocheMitMontag; Importe q1. Rein. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -616,7 +616,7 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/fristenWirken.js": {
-   "lignes": 219,
+   "lignes": 228,
    "tranches": [
     [
      1,
@@ -625,8 +625,8 @@
     ],
     [
      79,
-     219,
-     "fristOrt (zwilling:fristen_portee_1213) liefert Projekt/Profil nur unter Schlüssel, sonst nur Firma-Reichweite; FRISTEN_KATALOG (11 Fristen, u.a. vorschuss_2t Ziel Lohn), F2B_FRISTEN (Relancen Netz/Bestätigung, TÜV/Führerschein-Stufen) unter zwilling:f2b_fristen_1213, Q1_FRISTEN; fristenKatalog, q1FristWirkt, q1Portee, BEDINGUNG_FRISTEN, bedingungVorlauf 1–90 Tage. Lesende Wirkung der Frist-Regler. · Nachgelesen 18.12 (Diff seit b94fbf8651): VERNETZUNG V6.netz.3 (vernetzung:frist_einheit_1217) — fristWirkt rechnet exakt um (Tage ↔ Std.), Werktage nie; fristEinheitenFuer/fristEinheitZumSpeichern: Einheit des Katalogs. Rein."
+     228,
+     "fristOrt (zwilling:fristen_portee_1213) liefert Projekt/Profil nur unter Schlüssel, sonst nur Firma-Reichweite; FRISTEN_KATALOG (11 Fristen, u.a. vorschuss_2t Ziel Lohn), F2B_FRISTEN (Relancen Netz/Bestätigung, TÜV/Führerschein-Stufen) unter zwilling:f2b_fristen_1213, Q1_FRISTEN; fristenKatalog, q1FristWirkt, q1Portee, BEDINGUNG_FRISTEN, bedingungVorlauf 1–90 Tage. Lesende Wirkung der Frist-Regler. · Nachgelesen 18.12 (Diff seit b94fbf8651): VERNETZUNG V6.netz.3 (vernetzung:frist_einheit_1217) — fristWirkt rechnet exakt um (Tage ↔ Std.), Werktage nie; fristEinheitenFuer/fristEinheitZumSpeichern: Einheit des Katalogs. Rein. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -636,12 +636,12 @@
     [
      1,
      98,
-     "Kopf volle Kette (zwilling:leitstand_voll_1213); Importe u.a. weekEinsaetze/geplanteSchicht aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), schichtWeg/freigabeStufe, sollLvGruppen, trackerParameter; projektSoll (LV-Hülle oder Soll je Funktion), wochenAnteil nach Werktagen. Rein."
+     "Kopf volle Kette (zwilling:leitstand_voll_1213); Importe u.a. weekEinsaetze/geplanteSchicht aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), schichtWeg/freigabeStufe, sollLvGruppen, trackerParameter; projektSoll (LV-Hülle oder Soll je Funktion), wochenAnteil nach Werktagen. Rein. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      99,
      221,
-     "wocheMessenVoll: je Schicht Projekt, Glieder 1–3, unter wahr die Wege 4–6 mit offen/beurteilt, Glied 6 nur Status 'ok' der Ist-Zeit (Lohnnähe, Status ohne Beträge), Monatsabschluss; Glied 1 aus LV-Hülle (oder huelle unter messungAn), Glied 7 aus LV-Abrufen begrenzt durch Glied 5; wochenMessenVoll summiert. Reine Messung."
+     "wocheMessenVoll: je Schicht Projekt, Glieder 1–3, unter wahr die Wege 4–6 mit offen/beurteilt, Glied 6 nur Status 'ok' der Ist-Zeit (Lohnnähe, Status ohne Beträge), Monatsabschluss; Glied 1 aus LV-Hülle (oder huelle unter messungAn), Glied 7 aus LV-Abrufen begrenzt durch Glied 5; wochenMessenVoll summiert. Reine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      222,
@@ -656,27 +656,27 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/laden.js": {
-   "lignes": 314,
+   "lignes": 330,
    "tranches": [
     [
      1,
-     72,
-     "Lesungen des Leitstands; REFUS (42501 nur Geschäftsführung/Administrator, 23514 Glied ohne Messung); leitstandPorten: RPCs zwilling_kette_woche_lesen/spanne, zwilling_hebel_rejeu, zwilling_ersatz_offene, zwilling_vorausblick_fakten, zwilling_vorwarnung_melden, zwilling_q6_titulare, zwilling_kette_woche_schreiben, zwilling_leitstand_soll_setzen (+App-Verlauf), zwilling_autonomie_melden (katalog_id, ref, ergebnis), zwilling_autonomie_einheitlich, zwilling_fristen_wirksam, zwilling_prognose_schreiben, zwilling_lernen_lesen."
-    ],
-    [
      73,
-     160,
-     "wochenLesen3/wochenLesenZwischen über planungRepository; nurFreigabeStatus reduziert state:ist auf Status, nurIstErfasst auf Zeugen; wahrLesenLeitstand liest state:durchfuehrung, state:ist, state:anwesen, state:monatsabschluss (Lohn-nahe Speicher, auf Status reduziert); ohneBetrag entfernt Vorschuss-Beträge; f2bQuellenLesen je Profil (Diagnose client_fehler_uebersicht, Konto ohne Akte, Fuhrpark-Ereignisse, Unterkunft, Material, Fahrgemeinschaft)."
+     "Lesungen des Leitstands; REFUS (42501 nur Geschäftsführung/Administrator, 23514 Glied ohne Messung); leitstandPorten: RPCs zwilling_kette_woche_lesen/spanne, zwilling_hebel_rejeu, zwilling_ersatz_offene, zwilling_vorausblick_fakten, zwilling_vorwarnung_melden, zwilling_q6_titulare, zwilling_kette_woche_schreiben, zwilling_leitstand_soll_setzen (+App-Verlauf), zwilling_autonomie_melden (katalog_id, ref, ergebnis), zwilling_autonomie_einheitlich, zwilling_fristen_wirksam, zwilling_prognose_schreiben, zwilling_lernen_lesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
+     74,
      161,
-     243,
-     "leitstandLesen: unter q6An ruft bei jedem Lesen porten.vorwarnungMelden() (Server-Vorwarnung ausgelöst durch Öffnen des Schirms, nicht durch Zeit); liest Plan, state:ln, state:ist (Leitung), LV-Cockpit, Soll, Historie, Fristen, Koordination, Befunde, Vorschuss-Anträge (profil lohn/chefin, ohne Betrag), Ersatz offen, Vorausblick-Fakten, Erreichbarkeit (q1), ln_mail_einstellungen (q1), Messung, LV-Alarme."
+     "wochenLesen3/wochenLesenZwischen über planungRepository; nurFreigabeStatus reduziert state:ist auf Status, nurIstErfasst auf Zeugen; wahrLesenLeitstand liest state:durchfuehrung, state:ist, state:anwesen, state:monatsabschluss (Lohn-nahe Speicher, auf Status reduziert); ohneBetrag entfernt Vorschuss-Beträge; f2bQuellenLesen je Profil (Diagnose client_fehler_uebersicht, Konto ohne Akte, Fuhrpark-Ereignisse, Unterkunft, Material, Fahrgemeinschaft). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     244,
-     314,
-     "vorwocheSichern schreibt die abgeschlossene Vorwoche einmal in zwilling_kette_woche (RPC zwilling_kette_woche_schreiben), prognoseSichern schreibt die Prognose der nächsten Woche (zwilling_prognose_schreiben) — beide nur wenn Profil chefin/master den Leitstand öffnet (kein Cron: ohne Öffnen keine Historie, keine fünfte Schleife); geteilteLesung entdoppelt; useLeitstandDaten mit Perioden-Jeton (hotfix 1215)."
+     162,
+     258,
+     "leitstandLesen: unter q6An ruft bei jedem Lesen porten.vorwarnungMelden() (Server-Vorwarnung ausgelöst durch Öffnen des Schirms, nicht durch Zeit); liest Plan, state:ln, state:ist (Leitung), LV-Cockpit, Soll, Historie, Fristen, Koordination, Befunde, Vorschuss-Anträge (profil lohn/chefin, ohne Betrag), Ersatz offen, Vorausblick-Fakten, Erreichbarkeit (q1), ln_mail_einstellungen (q1), Messung, LV-Alarme. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+    ],
+    [
+     259,
+     330,
+     "vorwocheSichern schreibt die abgeschlossene Vorwoche einmal in zwilling_kette_woche (RPC zwilling_kette_woche_schreiben), prognoseSichern schreibt die Prognose der nächsten Woche (zwilling_prognose_schreiben) — beide nur wenn Profil chefin/master den Leitstand öffnet (kein Cron: ohne Öffnen keine Historie, keine fünfte Schleife); geteilteLesung entdoppelt; useLeitstandDaten mit Perioden-Jeton (hotfix 1215). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },

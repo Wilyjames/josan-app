@@ -30,8 +30,8 @@ async function weg(k) {
   const texte = [], funde = [], z = { faelle: 0, schritte: 0, haeuser: 0, raeume: 0, tafeln: 0 }, warte = ms => new Promise(r => setTimeout(r, ms));
   const fund = (art, wo, was) => { const s = art + '|' + was; const a = funde.find(f => f.s === s); if (a) a.n++; else funde.push({ s, art, wo, was, n: 1 }); };
   const TECHNIK = /undefined|\bnull\b|NaN|\[object|Infinity|\b[a-z]+_[a-z_]+\b|\d{4}-\d\d-\d\d|\d{4}-W\d\d/;
-  // Bezahlung einer Person: nie, für kein Profil. „Lohn bleibt außen“ ist ein Hinweis und kein Betrag.
-  const LOHN = /(Brutto|Netto|Stundenlohn|Lohnart|Gehalt|Auszahlung|Vorschuss|Pfändung)[^.\n]{0,40}\d[\d.]*(,\d+)?\s?€|\d[\d.]*(,\d+)?\s?€[^.\n]{0,20}(Brutto|Netto|Stundenlohn|Gehalt)/i;
+  // Bezahlung einer Person: nie, für kein Profil. „Lohn bleibt außen“ ist ein Hinweis und kein Betrag ; „Besondere Fahrt (Vorschuss)“ ist die Art einer Tankanfrage, „… € brutto“ der Betrag einer Rechnung.
+  const LOHN = /(Brutto|Netto|Stundenlohn|Lohnart|Gehalt|Auszahlung|(?<!\()Vorschuss|Pfändung)[^.\n]{0,40}\d[\d.]*(,\d+)?\s?€|\d[\d.]*(,\d+)?\s?€[^.\n]{0,20}(Bruttolohn|Nettolohn|Stundenlohn|Gehalt)/i;
   const stellen = ['tafelR', 'innenKopf', 'raumtabs', 'schnitt', 'werte', 'meldung', 'schilder', 'marken', 'toast', 'fenster', 'rechts', 'welt'];
   // jeder Text für sich, mit Trenner zwischen Zeichnung und Satz ; das gezeichnete Zeichen „€“ (Münze, Rechnung) ist kein Betrag
   const textVon = e => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), l = []; for (let n; (n = w.nextNode());) { const q = n.parentElement, t = n.data.replace(/\s+/g, ' '); if (q.ownerSVGElement) { if (t.trim() !== '€') l.push(' | ' + t + ' | '); } else l.push((getComputedStyle(q).display === 'inline' ? '' : ' ¦ ') + t); } return l.join('').replace(/\s+/g, ' '); };
@@ -71,7 +71,9 @@ async function weg(k) {
   modus(0);
   // Einstellungen: ansehen darf jeder, ändern nur wer darf ; wer nicht darf, bekommt einen Satz dazu
   const einst = { schalter: 0, satz: false };
-  for (let i = 0; i < 8; i++) { tu('einstAlle:' + i, 'Einstellungen ' + (i + 1)); const e = document.getElementById('tafelR'); if (/nicht hier/.test(e.innerText)) einst.satz = true; [...e.querySelectorAll('.ezk')].slice(0, 6).forEach(b => { const d = b.dataset.do; tu(d, 'Einstellungen ' + (i + 1)); einst.schalter += e.querySelectorAll('[data-do^="eDreh:"]:not([disabled]),[data-do^="eWahl:"]:not([disabled]),[data-do^="eAusf:"]:not([disabled]),[data-do="eJa"]:not([disabled])').length; if (/Einstellen kann|nicht hier/.test(e.innerText)) einst.satz = true; }); }
+  // ohne die ganze Liste (kein Recht): kein Knopf dorthin ; die Einstellungen am Haus sagen es, und ihre Hebel sind die des Profils
+  z.hebel = 0; for (const h of haeuser) { S.einst = h; tafelR(true); lies('Einstellen am Haus ' + HAUS[h].n); const e = document.getElementById('tafelR'); z.hebel += e.querySelectorAll('[data-do^="dreh:"]:not([disabled]),[data-do^="wahlE:"]:not([disabled])').length; if (/für dein Profil nicht sichtbar/.test(e.innerText)) einst.satz = true; if (!EINST.da && e.querySelector('[data-do^="einstAlle"]')) fund('rechte', 'Einstellungen', 'Knopf zur ganzen Liste ohne Wirkung'); } S.einst = ''; tafelR(true);
+  if (EINST.da) for (let i = 0; i < 8; i++) { tu('einstAlle:' + i, 'Einstellungen ' + (i + 1)); const e = document.getElementById('tafelR'); if (/nicht hier|nicht sichtbar/.test(e.innerText)) einst.satz = true; [...e.querySelectorAll('.ezk')].slice(0, 6).forEach(b => { const d = b.dataset.do; tu(d, 'Einstellungen ' + (i + 1)); einst.schalter += e.querySelectorAll('[data-do^="eDreh:"]:not([disabled]),[data-do^="eWahl:"]:not([disabled]),[data-do^="eAusf:"]:not([disabled]),[data-do="eJa"]:not([disabled])').length; if (/Einstellen kann|nicht hier|nicht sichtbar/.test(e.innerText)) einst.satz = true; }); }
   if (einst.schalter && !['gf', 'ad'].includes(k)) fund('rechte', 'Einstellungen', einst.schalter + ' Schalter für ein Profil ohne Recht');
   if (!einst.schalter && !einst.satz) fund('rechte', 'Einstellungen', 'gesperrt ohne Erklärung');
   tu('eZu', 'Einstellungen zu');
@@ -106,7 +108,7 @@ for (const k of liste.map(q => q[0]).filter(k => !NUR.length || NUR.includes(k))
     for (const q of BETRAEGE[k]) r.funde.push({ art: 'daten', wo: 'Paket ' + q.block, was: 'Beträge im Browser lesbar: ' + q.orte.join(', '), n: q.n });
     if (process.env.TEXTE) fs.writeFileSync(path.join(aus, `${w}-${k}.txt`), r.texte.join('\n')); delete r.texte;
     fehler.forEach(x => r.funde.push({ art: 'seite', wo: '', was: x, n: 1 })); alles.push(r); rot += r.funde.length;
-    console.log(`${w} ${r.name}: ${r.funde.length ? r.funde.length + ' Funde' : 'in Ordnung'} · ${r.z.faelle} Fälle, ${r.z.schritte} Schritte, ${r.z.haeuser} Häuser, ${r.z.raeume} Räume, ${r.z.tafeln} Tafeln${r.z.tankgeld ? ', ' + r.z.tankgeld + '× Tankgeld' : ''} · ${r.ankunft.erster || 'ohne Fall'} · ${r.ms} ms`);
+    console.log(`${w} ${r.name}: ${r.funde.length ? r.funde.length + ' Funde' : 'in Ordnung'} · ${r.z.faelle} Fälle, ${r.z.schritte} Schritte, ${r.z.haeuser} Häuser, ${r.z.raeume} Räume, ${r.z.tafeln} Tafeln${r.z.hebel ? ', ' + r.z.hebel + ' Hebel' : ''}${r.z.tankgeld ? ', ' + r.z.tankgeld + '× Tankgeld' : ''} · ${r.ankunft.erster || 'ohne Fall'} · ${r.ms} ms`);
     for (const f of r.funde.slice(0, +process.env.ZEILEN || 12)) console.log(`   ${f.art} · ${f.wo} · ${f.was}${f.n > 1 ? ' (' + f.n + '×)' : ''}`);
     await p.close();
   }

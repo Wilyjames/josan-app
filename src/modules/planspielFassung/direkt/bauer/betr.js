@@ -4,6 +4,7 @@
 //    que dans supabase/migrations/20260718990000_seed_config.sql) ;
 //  . une source non lue fait dire « nicht gelesen » à SES lignes (état 7), sans toucher aux autres et sans devenir un standard ;
 //  . le Lohn n'est ni lu ni montré : seules les clés nommées dans CFG_STD sont demandées avec leur valeur.
+import { magasin } from '../schluessel.js'
 import { ENTSCHEIDUNG_PARAMETER_STANDARD, AUSWAHL_GRUENDE, auswahlGruendeVon, nieKandidatVon } from '../../../unterkunft/entscheidung.js'
 import { TANK_PRUEFUNG_STANDARD, TANK_PARAM_TEXT } from '../../../unterkunft/tankgeld.js'
 import { monatsKostenAm } from '../../../unterkunft/logic.js'
@@ -236,7 +237,7 @@ export async function betrQuellen(K, { lesen } = {}) {
 
 export const teil = {
   name: 'betr', braucht: [], liefert: ['Z_betr'],
-  tabellen: ['app_config', ...Object.values(SCHLUESSEL).map((k) => 'app_state#' + k), 'kv_zeilen', 'mitarbeiter', 'kraftstoff_kv_eintraege', 'unterkunft_kv_eintraege', 'planung_kv_eintraege', 'notation_kv_eintraege', 'ansicht_rechte'],
+  tabellen: ['app_config', ...magasin(Object.values(SCHLUESSEL)), 'mitarbeiter', 'kraftstoff_kv_eintraege', 'unterkunft_kv_eintraege', 'planung_kv_eintraege', 'notation_kv_eintraege', 'ansicht_rechte'],
   kopieSelbst: Object.values(SCHLUESSEL),   // doc() rend null, la ligne dit « nicht gelesen »
   async rechne(K) { return { Z_betr: betrBauen(await betrQuellen(K)) } },
 }

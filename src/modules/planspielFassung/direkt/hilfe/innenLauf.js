@@ -58,7 +58,7 @@ export const quellenVon = (K) => { const { IQ } = K; return K.einmal("quellenMit
 export async function innenLeser(K) {
   const [{ innenQuellenJe }, { innenModellAn }] = await Promise.all([import("../../../planspiel1215/host/innenQuellenJe.js"), import("../../../../lib/planspielInnenModell1222.js")]), merk = await merkVon(K);
   const jeLaden = jeMerken(innenQuellenJe, { modellAn: innenModellAn }), { I, Q } = K, IQ = await quellenVon(K);
-  return (ref, { kw = null } = {}) => I.innenLesen(ref, { profil: K.profil, heute: K.heute, q: Q, quellen: IQ, kw, jeLaden, merk });
+  return (ref, { kw = null } = {}) => I.innenLesen(ref, { profil: K.profil, heute: K.heute, uhr: K.uhr, q: Q, quellen: IQ, kw, jeLaden, merk });
 }
 /**
  * Pour un Teil qui déclare `kopieSelbst: ['state:fuelreq']` : à créer AVANT ses lectures ; appelé après, il dit si les Tankanfragen sont tombées depuis le début du passage.

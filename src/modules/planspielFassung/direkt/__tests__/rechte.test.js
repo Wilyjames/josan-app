@@ -46,6 +46,12 @@ describe('ein Passage mit Rechten', () => {
   })
 })
 describe('der Bestand', () => {
+  it('kein Teil zeigt seinen technischen Namen, wenn er fällt oder das Recht fehlt', async () => {
+    const { nichtGelesenListe, SAGT, TEIL_WORT } = await import('../nichtGelesen.js'), { teile } = await alleTeile(), l = (grund) => nichtGelesenListe(teile.map((t) => ({ name: t.name, zustand: 'fehler', grund })), teile)
+    expect(teile.filter((t) => !TEIL_WORT[t.name] && !t.liefert.some((w) => SAGT[w])).map((t) => t.name)).toEqual([])   // un Teil neuf dit son mot ici
+    for (const x of [...l('Keine Berechtigung'), ...l('Failed to fetch')]) expect(x.satz, x.teil).not.toMatch(/_|\b[a-z]+[A-Z]|weitere Angaben/)
+    expect(l('Keine Berechtigung').every((x) => x.kurz === R.NICHT_SICHTBAR)).toBe(true)
+  })
   it('bedarf: jede Tabelle einmal, app_state und kv_zeilen nur Schlüssel für Schlüssel', () => {
     const b = R.bedarf([T('a', [], ['A'], ['app_state', 'schichten', 'kv_zeilen']), T('b', [], ['B'], ['schichten', 'ist_zeiten'], null, { schluessel: ['state:neu'] })]); expect(b.tabellen).toEqual(['ist_zeiten', 'schichten']); expect(b.schluessel).toContain('state:neu')
   })

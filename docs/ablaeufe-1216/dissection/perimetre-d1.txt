@@ -216,6 +216,7 @@ src/modules/einsatzsteuerung/components/PlanungsPanel.jsx
 src/modules/einsatzsteuerung/components/PlanungsVergleich.jsx
 src/modules/einsatzsteuerung/components/SaatPanel.jsx
 src/modules/einsatzsteuerung/components/SchichtDetail.jsx
+src/modules/einsatzsteuerung/components/UnterkunftStand1222.jsx
 src/modules/einsatzsteuerung/components/WaZeileHinweis.jsx
 src/modules/einsatzsteuerung/components/WochePruefen.jsx
 src/modules/einsatzsteuerung/entferntMaId.js
@@ -249,6 +250,7 @@ src/modules/einsatzsteuerung/sendenHinweisSchalter.js
 src/modules/einsatzsteuerung/sollZuTun.js
 src/modules/einsatzsteuerung/strecke-holen.js
 src/modules/einsatzsteuerung/tapSperre.js
+src/modules/einsatzsteuerung/unterkunftStand1222.js
 src/modules/einsatzsteuerung/useTelefonHoch.js
 src/modules/einsatzsteuerung/useWaOhne.js
 src/modules/einsatzsteuerung/vorschlagZeilen.js

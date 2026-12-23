@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { restForm, fristen, MOTOREN_NAMEN } from '../form/rest.js'
 import { teil } from '../bauer/rest.js'
+import { d2Fuer, gedFuer } from '../form/ohneRecht.js'
 import { kontextNeu } from '../kontext.js'
 import { laufen } from '../lauf.js'
 const D1 = { bs: [{ n: 'Testdorf' }, { n: 'Testdorf Nord' }], ma: [{ n: 'Erika Beispiel' }, { n: 'Max Muster' }], o: [{ l: ['bs.1', 'ma.1'] }, { l: ['ma.0'] }], bahn: [[], [], [[], [], [0, 1]]], h: {} }
@@ -29,5 +30,15 @@ describe('planspielFassung · direkt · rest (D2)', () => {
   it('als Bauer: läuft auch ohne die anderen Teile und nimmt Tag und Woche aus dem Lauf', async () => {
     const K = kontextNeu({ jetzt: basis.jetzt }), g = { name: 'g', braucht: [], liefert: ['D1', 'KENN', 'IQ', 'VERLAUF'], tabellen: [], rechne: async () => ({ D1, KENN, IQ: { mitarbeiter }, VERLAUF: V }) }
     const { bericht, fehler } = await laufen(K, [teil, g]); expect(fehler).toEqual([]); expect(bericht.map((b) => b.zustand)).toEqual(['fertig', 'fertig']); expect(K.D2.zs).toEqual([0, 1]); expect(K.D2.ng.length).toBeGreaterThan(5)
+  })
+  it('wer ist dran: die Hand des laufenden Vorgangs, sonst die Vertretung, ohne DRAN das zuständige Profil', () => {
+    const FAELLE = [{ id: 'a', titel: 'A', ort: 'fuhrpark', zustaendig: 'fuhrpark', ablauf: { vorgang: 'k1' } }, { id: 'b', titel: 'B', ort: 'qm', zustaendig: 'qm' }], DRAN = { vorgaenge: [{ id: 'k1', dran: 'material' }], vertretung: null, verdeckt: [] }
+    expect(restForm({ ...basis, FAELLE }).f.map((q) => q.wer)).toEqual(['fp', 'qm']); const f = restForm({ ...basis, FAELLE, DRAN }).f; expect(f.map((q) => q.wer)).toEqual(['ma', 'qm']); expect(f[0].p).toEqual(expect.arrayContaining(['gf', 'ma', 'fp']))
+  })
+  it('kein Betrag in D2 und Z_ged außer mit dem Recht der App auf Beträge ; ein unbekanntes Profil hat kein Recht', () => {
+    const z = (einheit, wert, text) => ['Wert', 'Satz', 'Regeln', 'zahl', wert, text, einheit, 777, 7770, 77, [[777, '777 €', 0]], 'Standard', '', 777, 1, '', [[777, 'x', '', [], 777]], '']
+    const D2 = { f: [{ x: 'Rechnung 1.777,50 € offen, 12,5 Std.' }], m: { kosten: { c: { g: { erloes: 777 }, p: [[3, 'Projekt', 777, 0, null, '', 25, 'A: 777,20 € sind pauschal umgelegt', [777, 9000, 120.5, 8], [['Umlage', 777]]]], b: [] } } }, ei: { g: { h: { l: [z('€', 777, '777,00 €'), z('Tage', 5, '5 Tage')] } } } }
+    for (const p of ['einsatzleiter', 'lohn', 'mitarbeiter', '', undefined]) { const d = d2Fuer(D2, p), t = JSON.stringify([{ ...d, ei: d.ei.g.h.l[0] }, gedFuer({ a: ['kostet 777 €'] }, p)]); expect(t, String(p)).not.toMatch(/77/); expect(t).toContain('12,5 Std.'); expect(d.ei.g.h.l[1].slice(0, 10)).toEqual(D2.ei.g.h.l[1].slice(0, 10)); expect(d2Fuer(d, p)).toEqual(d) }
+    for (const p of ['chefin', 'master']) expect(d2Fuer(D2, p), p).toBe(D2)   // das Recht der App (sonder.gewinn_sehen, ich.js), nicht eine eigene Liste
   })
 })

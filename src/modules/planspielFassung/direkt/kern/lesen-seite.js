@@ -2,6 +2,7 @@
 // (direkt/bauer/kern.js). Mêmes noms, mêmes réponses que simkern/lesen.js ; à garder d'accord avec lui (banc : direkt/__tests__/kern-seite.test.js).
 import { tagVon, plusTage, istIsoTag } from '../../../v2/kern/zeit.js'
 import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
+import { KERN_IMMER } from './schalter.js'
 export const liste = (x) => (Array.isArray(x) ? x : [])
 export const txt = (v) => (v == null ? '' : String(v)).trim()
 export const gleich = (a, b) => txt(a).toLowerCase() === txt(b).toLowerCase()
@@ -10,7 +11,7 @@ export function montagDes(iso) { const [y, m, d] = iso.split('-').map(Number); r
 export function wochenZwischen(von, bis) { const out = []; for (let t = montagDes(von); t <= bis && out.length < MAX_WOCHEN; t = plusTage(t, 7)) out.push(t); return out }
 let WELT = null
 /** @param w { welt, fremd, schein, mehrdeutig, nichtGelesen, namen: Map } — Z_kern, avec les noms de D1. `welt.schalter` : les clés de l'app (kern/schalter.js) */
-export const weltSetzen = (w) => { WELT = w; const k = w && w.welt && w.welt.schalter; schalterLeserSetzen(k ? () => k : null) }
+export const weltSetzen = (w) => { WELT = w; const k = { ...((w && w.welt && w.welt.schalter) || {}), ...KERN_IMMER }; schalterLeserSetzen(() => k) }
 export const mitWochen = (stand) => stand
 /** `stand.welt` : un monde déjà changé par une option prise ; `stand.fremdPlus` : qui n'est proposé nulle part. */
 export function weltLesen(stand, montage) {

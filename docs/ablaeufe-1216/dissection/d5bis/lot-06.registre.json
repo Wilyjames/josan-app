@@ -51,7 +51,7 @@
     [
      1,
      46,
-     "Kopf, Importe (stundenKette, leitstand/laden leitstandPorten, q2/q6/q1-Karten, Hotfix-Schalter) und Huelle-Rahmen des Leitstand Ultra Premium (zwilling:leitstand_premium_1213). Keine Logik ausser Rahmen."
+     "Kopf, Importe (stundenKette, leitstand/laden leitstandPorten, q2/q6/q1-Karten, Hotfix-Schalter) und Huelle-Rahmen des Leitstand Ultra Premium (zwilling:leitstand_premium_1213). Keine Logik ausser Rahmen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      47,
@@ -66,7 +66,7 @@
     [
      126,
      236,
-     "Render: Held-Satz, Kennzahlen, BilanzSchluss/RegelSchleife (q1), FaktenPrognose/ErsatzOptionen/Vorausblick (q6), Sieben-Glieder-Liste mit Balken, Ausnahmen mit Optionen (nur Navigation + autonomieMelden), Profilgewichte, Bedingungen, KetteResteKarte/PremiumSeite hinter Schaltern; Nachimporte am Dateiende. Einzige DB-Schreibwege: sollSetzen und autonomieMelden ueber leitstandPorten."
+     "Render: Held-Satz, Kennzahlen, BilanzSchluss/RegelSchleife (q1), FaktenPrognose/ErsatzOptionen/Vorausblick (q6), Sieben-Glieder-Liste mit Balken, Ausnahmen mit Optionen (nur Navigation + autonomieMelden), Profilgewichte, Bedingungen, KetteResteKarte/PremiumSeite hinter Schaltern; Nachimporte am Dateiende. Einzige DB-Schreibwege: sollSetzen und autonomieMelden ueber leitstandPorten. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -131,7 +131,7 @@
     [
      1,
      21,
-     "gewichtBasis (hotfix:lesbar_1215): Text 'X von Y Std Luecke · KW' fuer Profilgewicht aus verlust_h + blockiert_h ueber Leitungs-Soll; unter chiffres Zusatz gewichtBasisZusatz. Reine Anzeige, schreibt nichts."
+     "gewichtBasis (hotfix:lesbar_1215): Text 'X von Y Std Luecke · KW' fuer Profilgewicht aus verlust_h + blockiert_h ueber Leitungs-Soll; unter chiffres Zusatz gewichtBasisZusatz. Reine Anzeige, schreibt nichts. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -141,7 +141,7 @@
     [
      1,
      53,
-     "leitstandRechnen: Fenster (fensterFrei), ketteVoll + chiffresV, q1Rechnen, bedingungenMessen (unter wahrheitAn kommende 4 Wochen), sollJeGliederVoll aus Leitungs-Soll und Historie, ketteMitSollEngpass, ausnahmen mit Katalogprofilen und Alter, profilSollAusGesamt, Kacheln. heldSatz: Anteil bewiesener Stunden, Engpass. Reines Modell, keine Schreibwirkung, kein Stufenbezug."
+     "leitstandRechnen: Fenster (fensterFrei), ketteVoll + chiffresV, q1Rechnen, bedingungenMessen (unter wahrheitAn kommende 4 Wochen), sollJeGliederVoll aus Leitungs-Soll und Historie, ketteMitSollEngpass, ausnahmen mit Katalogprofilen und Alter, profilSollAusGesamt, Kacheln. heldSatz: Anteil bewiesener Stunden, Engpass. Reines Modell, keine Schreibwirkung, kein Stufenbezug. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -341,12 +341,12 @@
     [
      1,
      73,
-     "Leitstand D1-Premium (zwilling:premium_ueberall_1213): Huelle, Zustand aus LeitstandAnsicht. geste() ruft P.sollSetzen({ziel glied:N, geste, wert anteil}) (Leitungs-Soll je Glied, nur wenn darf); option() meldet P.autonomieMelden(REGEL_ANKER.id, faktId, ausgefuehrt|korrigiert) bei Klick (ausser lesbarAn) und navigiert. Keine Stufenabfrage vor der Geste."
+     "Leitstand D1-Premium (zwilling:premium_ueberall_1213): Huelle, Zustand aus LeitstandAnsicht. geste() ruft P.sollSetzen({ziel glied:N, geste, wert anteil}) (Leitungs-Soll je Glied, nur wenn darf); option() meldet P.autonomieMelden(REGEL_ANKER.id, faktId, ausgefuehrt|korrigiert) bei Klick (ausser lesbarAn) und navigiert. Keine Stufenabfrage vor der Geste. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      74,
      149,
-     "Glieder-Pastillen (Stand ungemessen/gefahr/warn/ok, offen-Anzeige gliedAnzeige), Kopf mit Zeitraum-Umschalter, WocheNachspielen, Kacheln, BilanzSchluss/RegelSchleife unter q1, Detail des Glieds: Verlust je Projekt/Profil/Ursache, Soll mit Quelle, Soll-Datum/Hauptursache (q2), Vorschlag enger, Soll-Knoepfe (bestaetigen/zuruecksetzen/ersetzen) nur bei darf und messbar."
+     "Glieder-Pastillen (Stand ungemessen/gefahr/warn/ok, offen-Anzeige gliedAnzeige), Kopf mit Zeitraum-Umschalter, WocheNachspielen, Kacheln, BilanzSchluss/RegelSchleife unter q1, Detail des Glieds: Verlust je Projekt/Profil/Ursache, Soll mit Quelle, Soll-Datum/Hauptursache (q2), Vorschlag enger, Soll-Knoepfe (bestaetigen/zuruecksetzen/ersetzen) nur bei darf und messbar. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      150,
@@ -741,32 +741,32 @@
    ]
   },
   "src/modules/zwillingRegler/q1Konzept/q1Konzept.js": {
-   "lignes": 334,
+   "lignes": 337,
    "tranches": [
     [
      1,
-     105,
-     "Schalter zwilling:q1_konzept_1213 (q1KonzeptAn), Datumshelfer; #47 REGEL_GLIED (Regel -> entsperrtes Glied 2..7), engpassNachSoll (groesste gemessene Luecke unter Soll, nie geschaetzt), ketteMitSollEngpass, sollLuecken, nachEngpass (stabile Sortierung: Engpass-Regeln zuerst). Rein, keine Schreibung."
+     108,
+     "Schalter zwilling:q1_konzept_1213 (q1KonzeptAn), Datumshelfer; #47 REGEL_GLIED (Regel -> entsperrtes Glied 2..7), engpassNachSoll (groesste gemessene Luecke unter Soll, nie geschaetzt), ketteMitSollEngpass, sollLuecken, nachEngpass (stabile Sortierung: Engpass-Regeln zuerst). Rein, keine Schreibung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     106,
-     212,
+     109,
+     215,
      "#42 systemFaelle: geplante Schicht einer Person ohne App-Konto -> Fakt konto_fehlt (verantwortlich master, Aktion Ansicht konto, ohne Namen); #57 FRIST_HIER, faelligAm (Glied 3/4/5), fristenSoll (faelliger Anteil geplanter Stunden); gesamtAbgeleitet (Gesamt-Soll auf Glieder verteilt), verlustBudget. Glied 6 (Freigabe/Lohn) bekommt bewusst keine Frist. Rein."
     ],
     [
-     213,
-     334,
+     216,
+     337,
      "TEAMLEITER_REGELN; versandPlan/versandTermin (LN-Versandtermin wie Server ln-mail), vertragSoll (Glied 5 nach Vertrags-Termin), planLeser (ln_mail_einstellungen aktiv); #33 bilanzSchluss je Projekt: Prognose = verbraucht/Zeitanteil, Urteil nachtrag ab +5 % oder Rest < 0, Plafond Std./Woche, Text. Erkennt Nachtrag-Bedarf, startet aber keinen Ablauf. Rein."
     ]
    ]
   },
   "src/modules/zwillingRegler/q1Konzept/rechnen.js": {
-   "lignes": 94,
+   "lignes": 95,
    "tranches": [
     [
      1,
-     94,
-     "rechnen (q1): fristTage liest fristWirkt fuer plan_bestaetigt/ln_3t; q1SollOptionen (fristenSoll + vertragSoll aus ln_mail_einstellungen); organisationBedingung summiert Teamleiter-Regeln (kette_schritt_wartet, aufgabe_*) in Plan-Stunden; q1Rechnen fuegt konto_fehlt-Faelle in die Liste ein, liefert Engpass und bilanzSchluss; fristWirkungKette alt/neu. Rein, schreibt nichts."
+     95,
+     "rechnen (q1): fristTage liest fristWirkt fuer plan_bestaetigt/ln_3t; q1SollOptionen (fristenSoll + vertragSoll aus ln_mail_einstellungen); organisationBedingung summiert Teamleiter-Regeln (kette_schritt_wartet, aufgabe_*) in Plan-Stunden; q1Rechnen fuegt konto_fehlt-Faelle in die Liste ein, liefert Engpass und bilanzSchluss; fristWirkungKette alt/neu. Rein, schreibt nichts. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },

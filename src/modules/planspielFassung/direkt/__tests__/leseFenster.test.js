@@ -40,6 +40,10 @@ describe('planspielFassung · direkt · Lesefenster', () => {
     await get(sb, 'a'); frischEreignis({ key: 'state:ln' }); const alt = get(sb, 'a'); frischEreignis('rpc:'); const neuer = await (await get(sb, 'a')).json(); expect(neuer).toEqual([3]); los(); await alt
     expect(await (await get(sb, 'a')).json()).toEqual([3]); expect(rufe).toHaveLength(3); f.zu(); frischEreignis(null)
   })
+  it('legt sich jemand während des Durchgangs darüber (teamBuendel), so hält das geschlossene Fenster nichts mehr zurück', async () => {
+    const { sb, rufe } = neu(), f = leseFensterAuf(sb), innen = sb.rest.fetch; await get(sb, 'a'); sb.rest.fetch = (u, o) => innen(u, o); f.zu()
+    await get(sb, 'a'); await get(sb, 'a'); expect(rufe).toHaveLength(3); const g = leseFensterAuf(sb); await get(sb, 'a'); await get(sb, 'a'); expect(rufe).toHaveLength(4); g.zu(); await get(sb, 'a'); expect(rufe).toHaveLength(5)
+  })
   it('wer abbricht, bricht nur für sich ab', async () => {
     let los; const { sb } = neu(() => new Promise((r) => { los = () => r(new Response('[1]')) })); leseFensterAuf(sb); const ab = new AbortController()
     const a = get(sb, 'a', { signal: ab.signal }), b = get(sb, 'a'); ab.abort(); await expect(a).rejects.toThrow(); los(); expect(await (await b).json()).toEqual([1])

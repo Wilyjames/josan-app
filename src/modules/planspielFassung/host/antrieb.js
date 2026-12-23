@@ -3,10 +3,9 @@
 //  seulement les Teile touchés, relecture de ce qui a échoué, nouveau jour = tout. Ici, ce qui sort d'un passage :
 //   · tout d'un coup, à sa fin : la page ne mélange jamais un bloc neuf avec un bloc d'avant ;
 //   · la dernière bonne valeur de ce qui n'est plus lu reste, nommée et AVEC son heure (sagen.js) ;
+//   · deux exceptions : une passation (Teil « dran ») et le chemin d'un changement (Teil « wege ») partent dès qu'ils sont lus ;
 //   · une lecture qui ne donne plus que la copie de l'appareil (direkt/frisch.js) est dite TOUT DE SUITE, sans attendre la fin : un passage dans un serveur
 //     tombé dure une demi-minute. `weg` : assez de clés différentes sont tombées pour dire que c'est le serveur, pas une seule donnée ;
-//   · deux exceptions : une passation (Teil « dran ») et le chemin d'un changement (Teil « wege ») partent dès qu'ils sont lus ;
-//   · une lecture tombée que l'app a remplacée en silence par la copie de l'appareil est nommée (lib/leseFehler.js).
 // ============================================================
 import { dauerlaufNeu } from '../direkt/dauerlauf.js'
 import { autopilotLesungNeu, AUTOPILOT_BRAUCHT } from '../direkt/autopilotLesung.js'
@@ -38,9 +37,9 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
     messen(e)
     if (!lebt || e.zustand === 'abgebrochen' || (e.zustand === 'behalten' && zustand.has(e.name))) return
     for (const k of e.kopie || []) kopie.add(k)
-    zustand.set(e.name, e); if (e.zustand === 'fehler') console.warn(`[planspiel-fassung] Teil ${e.name}: ${String(e.grund || '').slice(0, 300)}`)   // la page dit « nicht gelesen » ; la cause exacte reste dans la console
-    if (e.kopie) ruf(gibAusfall, { nichtGelesen: nennen(), weg: weg() })
-    if (!stand) fortschritt(zustand.size, T.length); if (e.zustand !== 'fertig') return
+    zustand.set(e.name, e); if (e.kopie) ruf(gibAusfall, { nichtGelesen: nennen(), weg: weg() }); if (!stand) fortschritt(zustand.size, T.length)
+    if (e.zustand === 'fehler') console.warn(`[planspiel-fassung] Teil ${e.name}: ${String(e.grund || '').slice(0, 300)}`)   // la page dit « nicht gelesen » ; la cause exacte reste dans la console
+    if (e.zustand !== 'fertig') return
     wann.set(e.name, jetzt.jetzt); for (const w of t.liefert) gut.set(w, jetzt.werte.get(w))
     if (t.liefert.includes('DRAN')) ruf(gibDran, { dran: gut.get('DRAN'), faelle: gut.get('FAELLE') || null })
     if (t.liefert.includes('WEGE')) ruf(gibWege, gut.get('WEGE'))   // buehne.js ne montre que les vrais changements

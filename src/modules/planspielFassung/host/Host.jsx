@@ -29,7 +29,7 @@ const GRUND = {
 // « Kein Netz » de l'app couvrirait le bouton de retour de la page au téléphone ; la page dit elle-même la coupure et l'heure
 const CSS = `.pfh{position:fixed;inset:0;z-index:9000;background:#07121d;color:#dbe7f0;font-family:var(--jf)}
 .pfh iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#07121d}
-.pfh-mitte{position:absolute;inset:0;background:#07121d;display:grid;place-content:center;justify-items:center;gap:1rem;padding:2rem;text-align:center;font-size:1rem;line-height:1.5}
+.pfh-mitte{position:absolute;inset:0;background:#07121d;display:grid;place-content:center;justify-items:center;gap:1rem;padding:2rem;text-align:center;font-size:var(--fs-lg,1rem);line-height:1.5}
 .pfh-mitte p{margin:0;max-width:30rem}
 .pfh progress{width:14rem;height:.375rem;border:0;border-radius:1rem;overflow:hidden;background:#13283a;accent-color:#61ebc5}
 .pfh progress::-webkit-progress-bar{background:#13283a}
@@ -57,16 +57,17 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
   const ref = useRef(null), dach = useRef(null), B = useRef(null), zu = useRef(onZu)
   const [b, setB] = useState({ phase: 'laden', src: null, grund: null })
   useEffect(() => { zu.current = onZu }, [onZu])
+  const konto = porten.wer()   // un autre compte, même profil : une scène neuve, rien de l'ancienne
   useEffect(() => bandFolgen(dach.current), [])
   useEffect(() => {
-    const X = B.current = buehneNeu({ antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher, letzte: porten.letzte(), wer: porten.wer(), ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
+    const X = B.current = buehneNeu({ antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher, letzte: porten.letzte(), wer: konto, werJetzt: porten.wer, ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
     if (ref.current) X.rahmenSetzen(ref.current)
     const josanAb = josanAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })
     const gestenAb = gestenAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })   // ein Handgriff der Stadt öffnet seinen Bildschirm
     window.addEventListener('message', X.nachricht); X.los()
     const h = document.documentElement, alt = h.style.overflow; h.style.overflow = 'hidden'
     return () => { window.removeEventListener('message', X.nachricht); josanAb(); gestenAb(); X.stop(); h.style.overflow = alt }
-  }, [profil, porten])
+  }, [profil, konto, porten])
   const rahmen = (el) => { ref.current = el; if (el && B.current) B.current.rahmenSetzen(el) }   // la page parle avant la fin de son chargement
   const zurueck = <button type="button" data-geste="planspiel-fassung-zu" onClick={() => onZu && onZu()}>{tt('Zurück zur App')}</button>
   return (
