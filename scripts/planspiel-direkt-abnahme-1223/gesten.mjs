@@ -52,7 +52,7 @@ export async function gesten(f, { breite, fehler, app = false }) {
   await schritt("Vollbild : die Stadt nimmt mindestens 80 % des Bildschirms, dann zurück", async () => {
     const mass = () => f.evaluate(() => { const r = document.getElementById("stadt").getBoundingClientRect(); return Math.round((Math.min(innerWidth, r.width) * Math.min(innerHeight, r.height)) / (innerWidth * innerHeight) * 100); });
     const a = await mass(); let r = await tip(f, /vollbild/i, { in: "#stadt" }); if (r !== true) return r; await ruhe(1000); const b = await mass(); await p.screenshot({ path: path.join(BILD, `vollbild-${breite}.png`) });
-    r = await tip(f, /vollbild|verlassen|schließen/i, { in: "#stadt" }); if (r !== true) return "kein Weg aus dem Vollbild: " + r; await ruhe(1000); const c = await mass(); return (b >= 80 && b > a + 15 && c === a) || `${a} % → ${b} % → ${c} %`; });
+    r = await tip(f, /vollbild|verlassen/i); if (r !== true) return "kein Weg aus dem Vollbild: " + r; await ruhe(1000); const c = await mass(); return (b >= 80 && b > a + 15 && c === a) || `${a} % → ${b} % → ${c} %`; });
 
   // 6 · la frise du temps, à la main
   await schritt("Durch die Zeit gehen", async () => { const l = f.locator('input[type="range"]:visible').first(); if (!(await l.count())) return "keine Zeitleiste"; const uhr = () => text(f, "#zeit"), a = await uhr(); await l.focus(); for (let i = 0; i < 6; i++) await p.keyboard.press(i < 3 ? "End" : "Home"); await ruhe(500); return (await uhr()) !== a || (await l.evaluate((e) => +e.value === +e.min)) || "die Leiste bewegt nichts"; });
