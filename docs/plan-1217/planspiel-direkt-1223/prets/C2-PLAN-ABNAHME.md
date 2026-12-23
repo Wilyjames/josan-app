@@ -1,4 +1,20 @@
-PRÊT · ligne 29 · **c2/direkt-lesung-je-konto-1223 @ 35022e21a61 (sur h96b 95cbba9b7a7) : la dernière lecture gardée reste à son compte, migration 20261223120000 à poser** · page : c2/direkt-abnahme-seite-1223 @ 0d32d8fd157 · épreuves : c2/direkt-abnahme-1223 @ f05a764710f · le direct tient en 8 à 11 s au lieu de 5 : toujours rouge
+EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ a94d2b11cd8 · **h96d EN PRODUCTION (3ad4ba9ac80) : fuite de la dernière lecture fermée (6/6) ; changement → ville en 4,7 à 5,7 s, quatre mesures sur huit sous 5 s** · ouverts : D3 (de peu), D6, D9 à D12
+
+## h96d EN PRODUCTION @ 3ad4ba9ac80, clés de CLES-PROD-1223-H96.tsv (23.12., 09:21 à 09:55)
+| Quoi | 1440 (14/16, puis 15/16) | 390 (14/16, puis 15/16) |
+|---|---|---|
+| Zusage → lisible | **4,7 s**, puis 5,7 s | **4,8 s à 4,9 s** aux deux passages |
+| Absage → lisible | 5,5 s, puis **5,0 s** (4970 ms) | 5,4 s, puis 5,4 s |
+| « Neue Daten sind da » pendant une Probe, en moins de 5 s | vert, vert | vert, vert |
+| Panne dite par la page | 2,2 s, 3,3 s | 2,3 s, 2,6 s |
+| Tête de la ville libre pendant la panne | rouge, puis vert (voir plus bas) | rouge, puis vert |
+
+- **Les deux vagues ont divisé le délai par deux environ** (h96b : 7,8 à 10,8 s). Il manque au plus 0,7 s sur ce banc. Moteur seul : 24,2 s, 78 Teile, 238 requêtes ; une Zusage est relue en entier en 25,2 s, l'image change bien avant.
+- **Dernière lecture par compte : 6/6** dans les deux sens. Deuxième ouverture de la Geschäftsführung : 6,4 s (4,2 s sur ma branche, un seul passage chacune).
+- **Textes coupés : 0** à 1440, 820 et 390.
+- **D4 n'est pas revenu** : la page se replace sous le bandeau une fois par seconde (`host/band.js`), et mon essai regardait juste avant. Il attend maintenant 2,5 s au plus. La tête de la ville peut donc rester couverte jusqu'à une seconde environ.
+- **Fermés, vus à l'écran : D7 et D8** (carte du cas), et l'étiquette de version sur les boutons.
+- **Toujours là : D9** (« für Fuhrpark » absent), **D10, D11, D12** (comptes et phrase des pièces). D6 n'a pas été recherché.
 
 ## h96b EN PRODUCTION @ 95cbba9b7a7 (23.12., 07:10 à 07:45)
 **1 · Texte coupé** : aucun texte tronqué par sa boîte à 1440, 820 et 390 (quatre vues, cas, 22 maisons à chaque taille). La mesure ne voit pas ce qu'un autre élément couvre : l'étiquette de version sur les boutons, à 1440, est vue à l'œil et corrigée sur la branche de page.
@@ -160,8 +176,8 @@ Réunion d'ESSAI, locale, jamais poussée : h96 @ f0f9ce72ec4 + hôte c2/direkt-
 - D5 · Bestätigt 337,5 Std. sur la carte : même cause que l'écart 3 de K9 (heures comptées seulement si toute l'équipe a confirmé), à vérifier après sa correction.
 - D6 · Vollbild à 390 : une fois, le premier appui est resté sans effet ; pas reproduit en 24 appuis et 4 passages.
 
-- (corrigé sur ma branche) **D7 · une phrase s'arrête sur « : » dans la carte du cas** (« TÜV abgelaufen am …: », « Übernahme nicht unterschrieben: », « Heute gültig: »), à chaque condition sans texte. Cause : `seite/teile/b4-meldung.js` ligne 5 écrit toujours `${q[0]}: ${q[1]}`, même si `q[1]` est vide ; même chose dans `title` → page (C2-PLAN-DESIGN).
-- (corrigé sur ma branche) **D8 · les pictogrammes au-dessus ne correspondent pas à la condition** : même ligne, `BEDIC[i]` prend l'image par la place dans la liste. Un TÜV passé montre une PERSONNE en rouge, et la voiture est grise ; le bouton « TÜV abgelaufen » mène à `bed.person_regel`, « Führerschein gültig » à `bed.material` (lu sur la page ouverte) → page (C2-PLAN-DESIGN).
+- (FERMÉ, h96d) **D7 · une phrase s'arrête sur « : » dans la carte du cas** (« TÜV abgelaufen am …: », « Übernahme nicht unterschrieben: », « Heute gültig: »), à chaque condition sans texte. Cause : `seite/teile/b4-meldung.js` ligne 5 écrit toujours `${q[0]}: ${q[1]}`, même si `q[1]` est vide ; même chose dans `title` → page (C2-PLAN-DESIGN).
+- (FERMÉ, h96d) **D8 · les pictogrammes au-dessus ne correspondent pas à la condition** : même ligne, `BEDIC[i]` prend l'image par la place dans la liste. Un TÜV passé montre une PERSONNE en rouge, et la voiture est grise ; le bouton « TÜV abgelaufen » mène à `bed.person_regel`, « Führerschein gültig » à `bed.material` (lu sur la page ouverte) → page (C2-PLAN-DESIGN).
 - D9 · « Dran: Materialwirtschaft » pour un cas du Fuhrpark est juste (le Fuhrpark est absent, Material le remplace), mais « (für Fuhrpark) » ne s'affiche pas alors que `seite/uebergabe.js` sait l'écrire. Pistes non vérifiées : `dran` envoyé avant que les cas soient lus, ou au cadre qui va être échangé → hôte (C2-VITESSE).
 
 - D10 · Kraftstoff, pièce 2 : « Hier liegt das freigegebene Geld bis zur Fahrt. 1 Fahrzeug », sans dire lequel ni pourquoi, alors qu'aucune demande n'y attend. Le compte « 1 » se lit comme de l'argent en attente → contenu des maisons (`bau`, C2-PLAN-BILD).

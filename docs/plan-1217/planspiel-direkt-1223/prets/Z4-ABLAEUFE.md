@@ -1,6 +1,24 @@
 # Z4-ABLAEUFE (ordre 1, partie 4)
 
-**PRÊT, lot 3 (remplace le sha du lot 2)** · `c4/zwilling-neu-ablaeufe-1223` @ e6e433ff8eb96be756a76f27a6de869d41d21ea8 · base c8df5beecde + socle Z0 (`c4/zwilling-neu-socle-1223`) fusionné · même clé, éteinte
+**PRÊT, lot 4 (remplace le sha du lot 3)** · `c4/zwilling-neu-ablaeufe-1223` @ 81b5c957bc4e97dd53020e72304d5521297ad825 · base c8df5beecde + Z0 (socle ad7ab93f362) + Z5 (d9e0bf87425) fusionnés · même clé, éteinte
+
+- **Une lecture du serveur** (`schirmLesen("ablaeufe")`), le juge reste celui de l'app : même liste qu'avec les lectures d'aujourd'hui (test). Migration absente, partie refusée ou liste coupée : les lectures d'aujourd'hui prennent la suite.
+- **Pas encore une seule** : après la liste, quatre lectures restent (`netz_dossier_profil_lesen`, `tagesbericht_ablaeufe_lesen`, `netz_zwilling_verlauf`, `netz_schritt_ende_lesen`). Demandé à Z5 : `laufend.fertig_heute`, `dossier_modell`, `funktionen` ; les trois sont déjà lus par l'écran s'ils arrivent.
+- **Dernier résultat gardé** sur l'appareil, montré d'abord avec « Stand von HH:MM Uhr ». Même compte, même profil, même jour ; effacé à la déconnexion avec le miroir de l'app. Rien ne s'écrit depuis ce vieil état.
+- **« + Neu »** à côté de « Vorschläge » : le formulaire d'aujourd'hui, ouvert vide, en un clic. Aucun Ablauf enregistré dans l'essai.
+- **Bande du Ressort** : une ligne au téléphone, 80 px, seulement avec cet écran ouvert.
+- **« Heute erledigt »** en bas de la liste : les Abläufe finis aujourd'hui, qui ne comptent plus dans « Laufend ». Tant que Z5 ne donne pas `fertig_heute`, l'écran dit « nicht gelesen » quand il lit par le serveur.
+- **Pour Z1** : `AblaufEinzelnHost` (`ablaeufe/AblaeufeHost.jsx`), props `id`, `heute`, `onSchliessen` : le même détail et « Erledigt melden », sans geste de la Leitung. Testé en rendu, pas monté dans son écran.
+- **Le cas « Aufgaben sind überfällig »**, vu dans le Planspiel affiché : étape « Aufgabe als erledigt melden », et « Dran » nomme celui qui porte la tâche (LN-Management dans l'essai). Au lot 3 il nommait l'Einsatzleitung à tort. Sans clé.
+- **Essayé dans l'app montée** (PGlite avec les migrations de Z5, Geschäftsführung 360, 390, 1440 ; Administrator 360) : « Erledigt melden » cliqué, l'étape suivante apparaît ; « Weitergeben », « + Neu », « Vorschläge », « Vertretung » et 4 écrans ouverts.
+- **Mesuré**, processeur ×4 plus lent. Page calme : 0,6 à 0,9 s, plus long blocage 173 ms. Parcours complet : 1,3 à 1,5 s, avec des blocages de 326 et 394 ms dans deux passages, origine non mesurée.
+- **Les 2 s ne sont pas tenues à tous les coups juste après l'arrivée** : 0,5 à 3,0 s selon l'essai, une fois 5,5 s, même avec le résultat gardé. Le profil de ce passage montre l'app qui calcule environ 4 s d'un coup au démarrage (`App.jsx`), pas cet écran.
+- **Tests joués** : écran, socle, planspielFassung et Tagesbericht (Abläufe, TagesberichteTeam) : 2526 verts, 1 sauté, 0 rouge. Reste du dépôt non joué.
+- **Reste dans le Planspiel** : la maison « Der Zwilling », salle « Störungen », montre encore deux titres techniques (« Browser-Fehler erfassen … Ereignisjournal », « … aus der Zwilling-Bande »). Ils ne passent pas par `ablaufNamen.js` ; source pas trouvée.
+- **Pas essayé** : la vraie base, deux appareils en direct, les 11 autres profils.
+
+## Lot 3
+**Lot 3 (remplaçait le sha du lot 2)** · `c4/zwilling-neu-ablaeufe-1223` @ e6e433ff8eb96be756a76f27a6de869d41d21ea8 · base c8df5beecde + socle Z0 (`c4/zwilling-neu-socle-1223`) fusionné · même clé, éteinte
 
 - **L'ordre** : « Bei dir », puis « Es hängt » (le plus ancien d'abord), puis « Läuft gut », chacun sous son titre. Mêmes Abläufe, étapes et états que le Planspiel (test) ; seul l'ordre est propre à l'écran.
 - **Le bouton qui débloque, sur la carte** (`ablaeufe/gesten.js`) : « Weitergeben an … » (écrit au clic), « Vertretung bestimmen » (ouvre l'onglet), « Blockade klären » (Alle Aufgaben), sinon le travail de l'étape et l'écran où il se fait, par exemple « Termin vereinbaren, unter TÜV & Wartung ». Jamais vers la paie ; sans droit sur l'écran, le bouton ouvre le détail.
