@@ -6,7 +6,7 @@ import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'
 const D = '/src/modules/planspielFassung/direkt/'
 export default async ({ L, SB, S }) => {
   const { kontextNeu } = await L(D + 'kontext.js'), q = (await L(D + 'teile/quellen.js')).teil, B = await L(D + 'bauer/kern.js'), K = kontextNeu({ sb: SB, profil: 'chefin' })
-  for (const [k, v] of Object.entries(await q.rechne(K))) K.werte.set(k, v)
+  const as = (await L(D + 'teile/appstand.js')).teil; for (const x of [q, as]) for (const [k, v] of Object.entries(await x.rechne(K))) K.werte.set(k, v)
   // les maisons du Bauer « haeuser », réduites à ce que « kern » en lit
   const roh = await B.weltRoh(K), bs = [...new Map(K.IQ.baustellen.map((b) => [b.id, b])).values()], ma = K.IQ.mitarbeiter.map((m) => ({ n: String(m.name || m.n || '') }))
   const KENN = {}; roh.welt.engagements.forEach((e, i) => { const m = e.engagementId.startsWith(roh.wk + '|') && /\|(\d+)\|(\d+)$/.exec(e.engagementId); if (m) KENN[`schicht:${m[1]}-${m[2]}`] = [['baustelle', 0, i], ['einsatzleitung', 1, 500 + i]] })
@@ -18,8 +18,10 @@ export default async ({ L, SB, S }) => {
     kommt[0] && { id: 'f1', sorte: 'Niemand eingeteilt', objekt: sid(kommt[0]), objekte: kommt.slice(0, 4).map(sid) }, kommt[1] && { id: 'f2', sorte: 'Kein passendes Fahrzeug', objekt: sid(kommt[1]) }, per && { id: 'f3', sorte: 'Nachweis abgelaufen', personId: per.ressourceId }, per && { id: 'f4', sorte: 'Zusage abgelehnt', personId: per.ressourceId, objekt: sid(kommt.find((e) => e.engagementId === per.engagementId)) },
     W.fahrzeug.fahrzeuge[0] && { id: 'f5', sorte: 'TÜV abgelaufen', objekt: 'fahrzeug:' + W.fahrzeug.fahrzeuge[0].id }, kommt[2] && { id: 'f6', sorte: 'frei', rechnung: { ids: [kommt[2].engagementId], kand: kommt[2].engagementId } }].filter(Boolean)
   K.werte.set('FAELLE', faelle)
-  const t0 = performance.now(), { Z_kern: neu } = await B.teil.rechne(K); console.log('Teil', Math.round(performance.now() - t0), 'ms (nach dem Lesen der Woche) ·', Math.round(JSON.stringify(neu).length / 1024), 'KB'); const Z = JSON.parse(JSON.stringify(neu)); fs.writeFileSync(path.join(S, 'z_kern.json'), JSON.stringify(Z))
-  { const K2 = kontextNeu({ sb: SB, profil: 'chefin' }); for (const [k, v] of K.werte) K2.werte.set(k, v); const t = performance.now(); await B.teil.rechne(K2); console.log('Teil ganz (Woche neu gelesen)', Math.round(performance.now() - t), 'ms') }
+  const t0 = performance.now(), { Z_kern: neu } = await B.teil.rechne(K); console.log('Teil', Math.round(performance.now() - t0), 'ms (APPSTAND ist da) ·', Math.round(JSON.stringify(neu).length / 1024), 'KB'); const Z = JSON.parse(JSON.stringify(neu)); fs.writeFileSync(path.join(S, 'z_kern.json'), JSON.stringify(Z))
+  const nochmal = () => { const k = kontextNeu({ sb: SB, profil: 'chefin' }); for (const [n, v] of K.werte) k.werte.set(n, v); return k }
+  { const K2 = nochmal(), x = (await L(D + 'teile/wirtschaft.js')).teil; for (const [n, v] of Object.entries(await x.rechne(K2))) K2.werte.set(n, v); const t = performance.now(), z2 = (await B.teil.rechne(K2)).Z_kern; console.log('Teil ganz, mit WIRT', Math.round(performance.now() - t), 'ms · Verträge', z2.vertrag.length, '· nicht gelesen', JSON.stringify(z2.nichtGelesen)) }
+  { const f0 = globalThis.fetch; globalThis.fetch = async () => { throw new TypeError('kein Netz') }; const z3 = (await B.teil.rechne(nochmal())).Z_kern; globalThis.fetch = f0; console.log('C · Netz weg während „kern“: Verträge', z3.vertrag.length, '· Entfernungen', z3.km.length, '· nicht gelesen', JSON.stringify(z3.nichtGelesen)) }
   // ---- A : l'original
   const WE = await L(D + 'kern/welt.js'), O = path.join(S, 'original'), schreib = (f, x) => { fs.mkdirSync(path.dirname(path.join(O, f)), { recursive: true }); fs.writeFileSync(path.join(O, f), JSON.stringify(x)) }
   // le monde du banc n'a ni Tankanfrage ni contrat : on en invente, donnés aux deux
