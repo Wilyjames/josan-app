@@ -172,7 +172,7 @@ for z in sorted(lade('zz'), key=lambda x: (x['art'] != 'verteilung', x['katalog'
             assert z['beweis'] == 'gemessen'
             dazu('Aufgaben: wie viel allein', n, STUFE[w], her, b, GF, 'Was der Zwilling bei dieser Aufgabe allein darf', OK, f"Probe: auf „{STUFE[int(z['neu'])]}“ gestellt. Erlaubte Schritte geändert, danach zurück wie vorher.", 'autonomie.' + k['id'])
 # ---- ④ Lohn: nur die Namen ----
-for z in lade('lohn'): dazu('Lohn', z['name'], 'steht im Lohnbereich', 'nicht ausgelesen', z.get('satz') or 'Einstellung des Lohns.', 'nur im Lohnbereich', 'Lohn', 'nicht geprüft', 'Lohn ist hier nicht geprüft: nur aufgezählt.', 'lohn.' + z['id'])
+for z in lade('lohn'): dazu('Lohn', 'Lohnberechnung: Fassung beim Bauen der App' if z['name'].startswith('VITE_') else z['name'], 'steht im Lohnbereich', 'nicht ausgelesen', z.get('satz') or 'Einstellung des Lohns.', 'nur im Lohnbereich', 'Lohn', 'nicht geprüft', 'Lohn ist hier nicht geprüft: nur aufgezählt.', 'lohn.' + z['id'])
 assert len({z[9] for z in Z}) == len(Z), 'doppelte Kennung'
 
 # ================= das Buch =================
@@ -208,7 +208,7 @@ for r, (t, f) in enumerate([('davon wirken', f'=COUNTIF({sp("I")},"wirkt")'), ('
     u.cell(r, 2, t).font = norm; y = u.cell(r, 3, f); y.font = fett; y.number_format = '#,##0'
 u['B14'] = 'So wurde geprüft'; u['B14'].font = F(bold=True, size=12)
 u['B15'] = 'Jede Einstellung wurde in einer Testbasis auf einen anderen Wert gestellt, das Ergebnis gemessen und der alte Wert zurückgesetzt. Die Schalter des Zwillings waren dabei an. In der echten Datenbank wurde nichts geändert.'
-u['B16'] = 'Die Spalte „Heute“ zeigt die Werte der echten Datenbank.' if H else 'Achtung: Die Spalte „Heute“ zeigt noch den Standard der App, nicht die Werte der echten Datenbank. Diese kommen mit der nächsten Ausgabe.'
+u['B16'] = 'Die Spalte „Heute“ zeigt die Werte der echten Datenbank. Wo die Spalte „Woher der Wert kommt“ sagt „nicht ausgelesen“, steht der Standard der App.' if H else 'Achtung: Die Spalte „Heute“ zeigt noch den Standard der App, nicht die Werte der echten Datenbank. Diese kommen mit der nächsten Ausgabe.'
 for a in ('B15', 'B16'): u.merge_cells(f'{a}:G{a[1:]}'); u[a].alignment = oben; u[a].font = F(bold=(a == 'B16' and not H), color='9A3412' if a == 'B16' and not H else '000000'); u.row_dimensions[int(a[1:])].height = 32
 for c, t in enumerate(['Bereich', 'Anzahl', 'wirkt', 'wartet', 'fest', 'Lohn', 'gesetzt'], 2):
     y = u.cell(18, c, t); y.font = F(bold=True, color='FFFFFF'); y.fill = FUELL(DUNKEL); y.alignment = Alignment(horizontal='left' if c == 2 else 'right')
