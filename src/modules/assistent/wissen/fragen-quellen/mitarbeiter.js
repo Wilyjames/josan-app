@@ -82,6 +82,14 @@ export const QUELLEN = {
     const { meineLohnabrechnungen } = await import("../../../lohn/meineAbrechnungen.js"), l = await meineLohnabrechnungen();
     return Array.isArray(l) ? l.map((a) => ({ id: a.id, monat: a.monat, ts: a.ts, datei: !!a.fileId })) : null;
   },
+  /** Ses propres demandes de Vorschuss : le montant, l'état, les retenues. Rien d'un autre, pas le motif. */
+  async maVorschuss(ctx) {
+    const { id } = wer(ctx); if (!id) return null;
+    const { sonstigeAntraegeRepository } = await import("../../../antraege/repository.js"), s = await sonstigeAntraegeRepository.uebersicht();
+    if (!s || !Array.isArray(s.antraege) || leseFehlerFuer("state:sonstige_antraege")) return null;
+    return s.antraege.filter((a) => a && a.typ === "vorschuss" && !a.deletedAt && txt(a.mitarbeiterId) === id).map((a) => ({ typ: "vorschuss", status: a.status || "", betrag: a.betrag, createdAt: a.createdAt || "", erstellt: a.erstellt || "", entschiedenAm: a.entschiedenAm || "", updatedAt: a.updatedAt || "",
+      abzugFaellig: a.abzugFaellig || "", abzugBetrag: a.abzugBetrag ?? null, abzuege: (a.abzuege || []).filter(Boolean).map((z) => ({ monat: z.monat || "", betrag: z.betrag })) }));
+  },
   /** « Meine Nachweise » de son Profil : ses titres, le contrôle de la Verwaltung (sans le motif), son Führerschein. */
   async maNachweise(ctx) {
     const { id } = wer(ctx); if (!id) return null;
