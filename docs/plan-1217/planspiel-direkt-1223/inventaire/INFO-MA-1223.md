@@ -58,3 +58,36 @@ Le compte s'arrête quand la fonction est ouverte ; un texte à écrire et l'env
 
 - Touches : « Material verloren » revient, à 2 touches. Les cinq autres fonctions trop loin n'ont pas bougé.
 - Lignes : seule « Heute » change (Zwilling en texte, « Feierabend », « Beginn 22:00 · „Vor Ort“ ab 19:00 »). Aucune des quinze lignes ci-dessus n'est encore enrichie.
+
+## APRÈS les lots de MA-3 (7ab489a46aa) et de MA-2 (37d1325646d), 16:45, pas en production
+
+Même outil, même graine. Les écrans ont changé, donc les dix lignes tirées ne sont plus toutes les mêmes ; notées à la main comme avant.
+
+| Écran | Avant | Après | Encore absent |
+|---|---|---|---|
+| Anträge | 7 / 35 | 11 / 35 | quand la réponse arrive |
+| Tank | 18 / 70 | 25 / 70 | les tuiles à 0 et les lignes de titre ne disent rien de plus |
+| Chat | 17 / 70 | 23 / 70 | dernière nouvelle de chaque groupe |
+| Nachweise | 20 / 70 | 23 / 70 | l'échéance (l'app n'en a pas) |
+| Abrechnungen | 11 / 28 | 12 / 28 | heures payées (paie, pas touchée) |
+| Dokumente | 21 / 70 | 28 / 70 | le geste quand le papier est encore long |
+| **Ces six écrans** | **94 / 343 = 27 %** | **122 / 343 = 36 %** | |
+
+Les tirages tombent surtout sur des lignes répétées (88 LN acceptés, par exemple) : le chiffre monte moins que l'utilité. Les pires lignes, une par une :
+
+| Ligne d'avant | Aujourd'hui | État |
+|---|---|---|
+| LN « Abgelehnt » sans raison | la raison ; sinon « Das LN-Management hat keinen Grund eingetragen. Frag es im Team. Der Tag ist erst nachgewiesen, wenn das neue Blatt angenommen ist. » | FAIT |
+| LN « Angefordert » | « Das LN-Management wartet seit Di., 15.12., 14:00 Uhr darauf. Du bist dran: ein Foto vom Blatt genügt. » | FAIT, sans échéance |
+| « Nicht möglich · 4 Schichten » | « 1× Schicht noch nicht beendet · 3× Schicht liegt in der Zukunft » | FAIT |
+| « SiPo-Schein … keine Datei » | qui a saisi, à qui demander la pièce | FAIT |
+| Abrechnung de novembre | « Stimmt etwas nicht? Frag die Lohnbuchhaltung im Team. » | FAIT, sans les heures |
+| « Betrag noch nicht berechenbar » | « die Strecke ist noch nicht bekannt. Du kannst trotzdem anfragen. » | FAIT |
+| « 1 Beleg offen » | « seit 4 Tagen », le plein, la suite « kann nicht abgerechnet werden » | FAIT |
+| « Vorschuss · beantragt » | depuis quand, qui décide | FAIT, sans délai |
+| « Noch keine Anträge. » | quoi toucher, où viendra la réponse | FAIT |
+| « Kraftstoff · Direkt an die Abteilung » | « Tanken, Geld, Tankbelege », et de même pour les onze Abteilungen | FAIT |
+| « Ist wird geprüft » | Zeiten, feuille du jour : « Gemeldet am 23.12. um 06:00 Uhr. Das Büro ist dran. » ; la ligne du Plan reste nue | à moitié |
+| Les quatre autres lignes de MA-1 | pas encore livrées | MANQUE |
+
+À corriger après l'ordre du Chef sur la Sperre : Dokumente dit encore « Sonst fällt deine Schicht am Mo 04.01. weg » même si la Sperre n'est pas activée (MA-1, n° 14 de C2-SPERRE ; je n'ai pas vérifié la clé dans mon monde).

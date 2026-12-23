@@ -52,3 +52,8 @@ Branche `c2/einstellen-1223`, base `reprise/c2-h96h-1223` @ c0a636e28fb. Je n'ai
 - **À la pose** : ces cloches partent à la première ouverture par un profil qui a le droit. Il peut y en avoir plusieurs d'un coup. Pour l'éviter : éteindre la clé avant la pose.
 - Un banc refuse tout nouvel appel sans profil. Tests : 1537 verts à Berlin (V2, Vernetzung), Fuhrpark vert en UTC. Pas vu dans l'app montée.
 - Pas fait : l'écran « Abläufe » hors direction (B1.7) et la relecture de `v2/ansicht/zwilling/` (B1.3).
+
+## C1, « was fehlt » complété, cloches groupées (16:25)
+- **C1 @ 118e6efdc11** : 20261223150600 (la garde des documents signés demande `app_state_ma_sitzung()`, par une fonction intermédiaire car elle est fermée aux comptes), puis 150700 (la ligne `mitarbeiter`, `ln.sakra_aendern`, seulement si `ma:schutz_kontoart` est `an`). Inverses prêts. Banc 8/8. Ensuite, ne plus éteindre `ma:schutz_kontoart`.
+- **Page @ 269060174f8** : lits, heures de contrat, TÜV, Nachweise expirés, postes sans prix ; nombre, effet, qui saisit, liste, bouton. Bouton mort « Fuhrpark öffnen » réparé. Navigateur : 44 contrôles verts.
+- **Cloches du Fuhrpark @ 017300070ee** : une seule avec le nombre, puis une par cas neuf.

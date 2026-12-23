@@ -408,3 +408,63 @@ Avant = h96i (7bed6130f5b), clé éteinte. Après = 47983da278f, clé allumée. 
 | Lohn, Mein Zwilling | 0,6 s, hors de la vue / 398 ms / 18 | 3,3 s / 78 ms / 51 | rouge pour les 2 s |
 | Mitarbeiter, Heute | 1,8 s / 1082 ms / 16 | 1,8 s / 1205 ms / 16 | blocage déjà là avant |
 | Direction et Einsatzleiter, Mein Zwilling | 0,9 et 0,6 s | 0,6 et 0,4 s | écran déjà ouvert au démarrage, pas une ouverture à froid |
+
+### 4b0ff78be59, Z0 @ 19b83e1bde9, Z3 @ 1349002976f (clé allumée, 360 × 780)
+
+- Entscheidungen, Direction, processeur ×4, trois mesures contre h96k : utile à 1,4 / 1,6 / 1,9 s, plus long blocage 121 / 187 / 277 ms, 100 appels (h96k : 2,0 s une fois, rien trouvé deux fois ; 1005 / 419 / 422 ms ; 8 appels). BON.
+- Z0 : aucune carte perdue ; première ouverture 61 appels chez Direction, 41 chez Lohn. BON.
+- Z3 : Wege en double réunis, BON. À froid, le cas ouvert saute encore de demain au TÜV en retard ; COORD4 : ne bloque pas la pose, Z3 corrige.
+
+## POUR COORD2 : page du Planspiel, un zéro faux qui RESTE (h96k 58eb38969ba, en ligne)
+
+Quand une seule source tombe (503) et que la « Welt des Rechenkerns » n'est pas construite, 33 pièces disent honnêtement « Wird gelesen. », mais 7 disent « Hier liegt gerade nichts. » alors qu'elles sont pleines :
+
+| Maison › pièce | Vrai nombre au banc | Affiché |
+|---|---|---|
+| Zeit › Überfällig | 13 | 0, « Hier liegt gerade nichts. » |
+| Zeit › Die nächste Stunde / Heute | 2 / 9 | pareil |
+| Zeit › 7 / 30 / 90 Tage | 19 / 23 / 25 | pareil |
+| Werkstatt › Noch nicht gebaut | 10 | pareil ; en haut « 0 Teile sind gebaut, 0 noch nicht. » |
+
+- Prouvé seul, regardé à 0, 30, 60 et 120 s : `lohnkosten_je_baustelle` et `netz_leitung_lesen`. Le faux vide reste tant que la source est tombée. Elle revient : tout est juste en 60 s, sans recharger la page.
+- En haut, la maison Zeit dit « – Sachen sind überfällig » : pas faux, mais la pièce la contredit.
+- Cause, lue dans le code : dans `public/planspiel-fassung/direkt-8f5cde7f.js`, lignes 572 et 574, `fund('ort.zeit', …)` et `fund('ort.umsetzung', …)` sont appelés sans leur dernier paramètre `weg` ; c'est lui qui écrit « Wird gelesen. » dans une pièce vide (ligne 566). Correction à faire et à rejouer par le propriétaire de la page ; je n'ai rien changé.
+- Rejouer : `scripts/planspiel-direkt-wege-1223/panne-bleibt.mjs`.
+- Les 191 coupures continuent ; aucun faux « Alles in Ordnung. » jusqu'ici, mais le monde du banc n'en montre aucun même sans panne : ce n'est pas une preuve d'absence.
+
+## Ordre 1, sha unique eec79b33092 (c4/app-gesamt-1223) : BON sur les points demandés
+
+Clé `zwilling:nach_planspiel_1223` allumée, 360 × 780, base inventée. Aucun rouge bloquant.
+
+| Point | Résultat |
+|---|---|
+| « Fehlend » (LN-Management) | bon : Musterstadt Gbf sous les yeux |
+| « Korrektur nachfassen » | bon : KW 51, Probeheim Strecke sous les yeux |
+| Boutons LN-Management et Administrator | 15 bons sur 15 ; la carte « Offene Leistungsnachweise der Woche » ne s'est pas montrée |
+| Wege du TÜV | deux, plus de double |
+| Entscheidungen, processeur ×4 | utile à 1,5 / 1,8 / 1,6 s ; blocage 124 / 225 / 232 ms ; 101 appels |
+| Cas ouvert à froid | saute encore de demain au TÜV en retard ; COORD4 : ne bloque pas (Z3) |
+
+Petit point : à 360, dans le LN, « Vorschlag » est coupé « Vorschl / ag: ».
+Non rejoué sur ce sha : clé éteinte, 768 et 1440 ; les 13 autres profils et la liste sont en cours.
+
+### Coupures sur h96k 58eb38969ba, une source à la fois : 157 sources différentes jouées, il en reste
+
+Le banc voit 193 ou 194 sources, dont app_config et profiles laissées de côté. Mes 8 parts se sont recoupées : 157 noms différents, donc environ 35 pas encore joués. Aucun faux « Alles in Ordnung. » ; le banc n'en montre aucun sans panne, ce n'est pas une preuve d'absence.
+
+- **12 sources donnent le même faux zéro** (Zeit : 6 pièces ; Werkstatt : « Noch nicht gebaut »), rien d'autre de faux :
+  - `rpc lohnkosten_je_baustelle`
+  - `rpc netz_leitung_lesen`
+  - `rpc verlauf_gezielt`
+  - `rpc zwilling_auftraege_lesen`
+  - `schluessel state:finanzen`
+  - `schluessel state:kundenkataloge`
+  - `schluessel state:lohnkosten`
+  - `schluessel state:statistik_befunde`
+  - `schluessel state:statistik_entscheidungen`
+  - `schluessel state:statistik_wirtschaftregeln`
+  - `schluessel state:tankbelegzuordnung`
+  - `schluessel state:unterkunft_zahlungen`
+- **25 sources ferment toute la ville**, avec une phrase honnête : « Die Daten für die Stadt sind gerade nicht vollständig lesbar. Es wird gleich noch einmal gelesen. » Rien de faux, mais une petite source suffit (par exemple `state:fahrgemeinschaft_probleme`, `state:wa_ohne`, `verbandbuch_lesen`). À COORD2 de dire si c'est voulu.
+- `role_permissions` : la ville garde la dernière lecture. `tabelle app_state` : pas demandée cette fois.
+- Suite : les sources pas encore jouées et les 12 rouges sont en file sur h97a (9c343f137b7), qui doit porter la correction de COORD2.

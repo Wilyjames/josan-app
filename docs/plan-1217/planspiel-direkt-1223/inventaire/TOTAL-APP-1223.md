@@ -178,3 +178,18 @@ Reste : pendant que les Nachweise se chargent, le bureau peut encore voir « 32 
 - **INFO-STANDARD, état « avant »** : voir `INFO-STANDARD-AVANT-1223.md`. 2,2 réponses sur 7 en moyenne ; dans 10 modules sur 18 des fonctions sont à trois clics.
 - **R17 (moyen, ouvert)** : au bureau, « Kommunikation » ouvre le chat en plein écran et cache les onglets. Durchführung, Abwesenheiten et WhatsApp demandent trois clics. Pas mesuré sur h96i.
 - **R18 (petit, ouvert)** : Entscheidungen écrit « TÜV läuft ab » pour un TÜV fini depuis six jours, et la case AUSWIRKUNG reste vide sur les cartes.
+
+## Verdicts de 15:40 à 16:45
+| Tête | Contre | Verdict |
+|---|---|---|
+| c9b10720aae (suite) | h96j | BON : 186 vues, 0 trop large, aucun refus nouveau, Lohn identique ; 20 clés neuves allumées au banc, pareil |
+| 5cebb117ec1 (effacer une ligne) | h96k | BON : 403 et ligne restée avant, ligne effacée après ; droits inchangés |
+| f40262600ae (effacer une Baustelle) | h96k | BON : si le serveur dit non, plus rien ne bouge ; si oui, même résultat table par table |
+| 7ab489a46aa (suite) | h96k | tour propre, 0 trop large, Lohn identique ; les nouveautés restent à voir |
+| 9c343f137b7 (h97a) | h96m | rien vu qui bloque, AU BANC seulement (la vraie préproduction est fermée à mon réseau) ; l'app neuve marche aussi sur le serveur sans les 19 migrations, en lecture |
+
+- R16 : confirmé en production par COORD2 ; SRV2 livre la migration.
+- **R19 (petit, existant)** : les cas complets n'arrivent dans Entscheidungen et la Lage qu'environ 56 secondes après l'ouverture de l'app (8 règles, puis 46). Dans un monde neuf on lit 9 cas, puis 48 ou plus. Pareil avant et après.
+- **R20 (petit)** : Wochenplan « 435:00 h geplant », Tagesübersicht « 397:30 geplant », même semaine, même mot.
+- **Nombres qui changent sans clé** : Lage « 37,5 von 37,5 » → « 37,5 von 60 Std. Lücke » ; « 1 Person fehlt » ; « LN fehlt » 16 → 3 ; Aufstockung 8 h montrée à part dans le Lohn-Monat, Brutto identique.
+- **Pas vérifié** : perte des chats à l'écran (banc seulement), clavier, Kaution, « Einzug am », cloches qui se ferment, règles lohn: et planspiel: allumées, vraie préproduction, vitesse, fonctions Edge.
