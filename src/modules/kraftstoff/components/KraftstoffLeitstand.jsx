@@ -34,7 +34,7 @@ import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; impo
 // Clauses 416 et 419 : la semaine estimee, ce qui s en defalque, et l alerte.
 import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx"; import Wochenprognose from "./Wochenprognose.jsx"; // HOTFIX-FLOTTE K-PROGNOSE : collé, aucune ligne ne bouge
 import { leitstandKopfSatz } from "../leitstandKopf.js"; import KraftstoffDossier from "./KraftstoffDossier.jsx"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (collé)
-import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt, auszahlungenOhneBeleg } from "../logic.js"; import { kfDesignAttr } from "../kfDesign1211.js"; import "../kf-design-1211.css";   // HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut, rien ne change)
+import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt, auszahlungenOhneBeleg, belegFehltSeit } from "../logic.js"; import { infoAn, belegSatz, ohneDoppelteAnfragen } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; import { heuteIso } from "../../../lib/dates.js"; /* A4 23.12 : ressourcen:info_1223 (AUS : rien) */ import { kfDesignAttr } from "../kfDesign1211.js"; import "../kf-design-1211.css";   // HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut, rien ne change)
 // WORTLAUT 269 — le carburant regarde l'Unterkunft AVANT d'überweisen : les
 // maisons (un lit déjà là ?), les décisions de la Dispo (le contrôle déjà
 // fait ?) et les seuils confirmés par JOSAN. Trois lectures du module
@@ -86,7 +86,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
   const navZeilen = useMemo(() => (lt.laedt ? undefined : kraftstoffZeilen(lt.anfragen, { fahrzeuge })),
     [lt.laedt, lt.anfragen, fahrzeuge]);
 
-  const kannZuordnen = !!(onZuordnen && onAufheben); /* K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe (Geld/Karte) ↔ Rückgabe (Beleg/Geld zurück), je Baustelle und KW ; ein NEUER Reiter, nichts entfernt. */ const ar = useMemo(() => (lt.laedt || kfLeer ? null : kraftstoffAusgabeRueckgabe(lt.anfragen, { fahrzeuge })), [lt.laedt, kfLeer, lt.anfragen, fahrzeuge]);
+  const kannZuordnen = !!(onZuordnen && onAufheben); /* K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe (Geld/Karte) ↔ Rückgabe (Beleg/Geld zurück), je Baustelle und KW ; ein NEUER Reiter, nichts entfernt. */ const ar = useMemo(() => (lt.laedt || kfLeer ? null : kraftstoffAusgabeRueckgabe(lt.anfragen, { fahrzeuge })), [lt.laedt, kfLeer, lt.anfragen, fahrzeuge]); const neuVonMa = ar ? ohneDoppelteAnfragen(ar.maAnfragen, seg) : null;   /* ressourcen:info_1223 */
   // Bloc 17 : le cas « non exécutée » lit le constat de la Durchführung.
   const durchQ = useQuery({ queryKey: DURCH_QK, queryFn: () => sGet(DURCH_KEY, {}) }); const durchGelesen = !!durchQ.isSuccess && !leseFehlerFuer(DURCH_KEY), durchFehlt = !durchGelesen && (!!durchQ.isError || !!durchQ.isSuccess);   // N4 (13.12, app-B MOYEN) : lecture tombée = les cas « nicht durchgeführt » manquent — le compteur dit « — » et l'écran le dit ; en cours : aucun chiffre incomplet
   const durchfuehrungNicht = ({ tag, bi, d, pi, name }) => {
@@ -133,16 +133,16 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
         if (!ohneBeleg.length) return ruhendZeile;
         return (<>
           <div className="warn-gross" role="alert">
-            <LinienIcon name="alert" size={16} className="warn-ic" /> {ohneBeleg.length} {tt(ohneBeleg.length === 1 ? "Tankbeleg FEHLT — Tankgeld freigegeben (Auszahlung außerhalb der App):" : "Tankbelege FEHLEN — Tankgeld freigegeben (Auszahlung außerhalb der App):")} {" "}
+            <LinienIcon name="alert" size={16} className="warn-ic" /> {infoAn() ? tt(belegSatz(ohneBeleg, { seitVon: belegFehltSeit, betragVon: (a) => (a.transaktion && a.transaktion.betrag != null ? +a.transaktion.betrag : a.betragFreigegeben != null ? +a.betragFreigegeben : null), euro: euroText, heute: heuteIso() })) : <>{ohneBeleg.length} {tt(ohneBeleg.length === 1 ? "Tankbeleg FEHLT — Tankgeld freigegeben (Auszahlung außerhalb der App):" : "Tankbelege FEHLEN — Tankgeld freigegeben (Auszahlung außerhalb der App):")} {" "}
             {personen.slice(0, 4).join(", ")}
-            {personen.length > 4 ? " …" : ""}
+            {personen.length > 4 ? " …" : ""}</>}
             <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("belege")}>→ {tt("Belege & Konten")}</button>
           </div>{ruhendZeile}</>);
       })()}
       {/* Clause 419 ④ : au-dela du seuil, la Kraftstoff-Leitung le lit ici,
           en tete, sans ouvrir le volet. Rien n est bloque. */}
       <VerbrauchAlarm lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL}
-        onOeffnen={() => setSeg("verbrauch")} /><LeitstandDoppelbelege wer={wer} drole={drole} schreibRechte={schreibRechte} toast={toast} />{/* 27.10.2026 (R3.2) : les Belege refusés comme doublons, et la décision du Kraftstoff-Manager */} {ar && <KraftstoffMaEingang eintraege={ar.maAnfragen} titel={maEingangTitel(ar.maAnfragen)} leer="Keine neue Kraftstoff-Anfrage und kein neuer Beleg von Mitarbeitern." />}
+        onOeffnen={() => setSeg("verbrauch")} /><LeitstandDoppelbelege wer={wer} drole={drole} schreibRechte={schreibRechte} toast={toast} />{/* 27.10.2026 (R3.2) : les Belege refusés comme doublons, et la décision du Kraftstoff-Manager */} {ar && (neuVonMa === ar.maAnfragen || neuVonMa.length > 0) && <KraftstoffMaEingang eintraege={neuVonMa} titel={maEingangTitel(neuVonMa)} leer="Keine neue Kraftstoff-Anfrage und kein neuer Beleg von Mitarbeitern." />}
       <div className="seg2 wide no-print kf-reiter" role="tablist"> <button className={seg === "postfach" ? "on" : ""} data-gruppe="eingang" role="tab" data-anker="kraftstoff.reiter-postfach" aria-selected={seg === "postfach"} onClick={() => setSeg("postfach")}>{reiterEmoji("📥 ")}{tt("Postfach")}</button> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" role="tab" data-anker="kraftstoff.reiter-ausgabe-rueckgabe" aria-selected={seg === "ar"} onClick={() => setSeg("ar")}>{reiterEmoji("⇄ ")}{tt("Ausgabe · Rückgabe")}</button>
         <button className={seg === "anfragen" ? "on" : ""} data-gruppe="eingang" role="tab" data-anker="kraftstoff.reiter-anfragen" aria-selected={seg === "anfragen"}
           onClick={() => setSeg("anfragen")}>{reiterEmoji("⛽ ")}{tt("Anfragen")}{offen > 0 && <i className="seg-badge">{offen}</i>}</button>

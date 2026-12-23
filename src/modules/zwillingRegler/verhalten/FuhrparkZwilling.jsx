@@ -35,7 +35,7 @@ export default function FuhrparkZwillingPanel({ view, fp, data, mitarbeiter, akt
     };
     let lage;
     try { lage = fuhrparkLage({ data, mitarbeiter: mitarbeiter || [], fp, heute: heute || heuteIso() }); } catch { lage = null; }
-    return { lage, view, uebernehmen, darf: !nurLesen, flotte: flotteTuev1215(fp.fahrzeuge, heute || heuteIso()), ohneVersicherung: ohneVersicherungZahl(fp.fahrzeuge, fp.versicherungen) };
+    return { lage, view, heute: heute || heuteIso(), uebernehmen, darf: !nurLesen, flotte: flotteTuev1215(fp.fahrzeuge, heute || heuteIso()), ohneVersicherung: ohneVersicherungZahl(fp.fahrzeuge, fp.versicherungen) };
   }, [ein, fp, data, mitarbeiter, akteur, toast, nurLesen, view, heute]);
   if (GELD_VIEWS.has(view)) return schalter && !(fp && fp.geladen === false) ? <FuhrparkGeldPanel view={view} fp={fp} data={data} mitarbeiter={mitarbeiter} heute={heute} /> : null;
   if (!daten) return null;

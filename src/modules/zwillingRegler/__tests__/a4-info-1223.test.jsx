@@ -1,0 +1,102 @@
+// A4 · 23.12.2026 — ressourcen:info_1223 : une cause = une ligne, sept réponses, un nombre = sa liste. AUS : rien ne change.
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+const AN = vi.hoisted(() => new Set());
+vi.mock("../../../lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => AN.has(k) }));
+const { fuhrparkBefund } = await import("../verhalten/fuhrparkZwilling.js");
+const { fahrgemeinschaftBefund } = await import("../verhalten/fahrgemeinschaftZwilling.js");
+const { materialBefund } = await import("../verhalten/materialZwilling.js");
+const { unterkunftBefund } = await import("../verhalten/unterkunftZwilling.js");
+const { kraftstoffBefund } = await import("../verhalten/kraftstoffZwilling.js");
+const { default: ZwillingBefund } = await import("../verhalten/ZwillingBefund.jsx");
+const { wann, belegSatz, ohneDoppelteAnfragen } = await import("../verhalten/ressourcenInfo1223.js");
+const HEUTE = "2026-12-23", FRAGEN = ["Was", "Wen", "Seit wann, bis wann", "Warum", "Wenn nichts geschieht", "Was tun", "Woher"];
+const VERBOTEN = /^(Problem|Hinweis|prüfen|offen|blockiert|Details|Sonstiges)$/;
+const an = () => AN.add("ressourcen:info_1223");
+const reich = (r) => { for (const z of r.zeilen) { expect(z.antworten.map((a) => a.f)).toEqual(FRAGEN); for (const a of z.antworten) expect(a.t).not.toMatch(/undefined|null|NaN|Invalid/); expect(z.klein).not.toMatch(VERBOTEN); expect(`${z.was} ${z.grund}`).not.toMatch(/undefined|null|NaN/); } };
+beforeEach(() => AN.clear());
+
+const t = (...d) => d.map((datum) => ({ datum, baustelle: "Übungsbau" }));
+const need = (o) => { const tage = o.tage || t("2026-12-24", "2026-12-25"); return { schluessel: `${o.von}${o.maId}`, maId: "m1", name: "Test Eins", fahrzeugId: "f1", kennzeichen: "XX 1", von: tage[0].datum, bis: tage.at(-1).datum, tage, betroffen: tage, motive: ["tuev"], tuevBis: "2026-12-17", vorschlaege: [], baustellen: ["Übungsbau"], ...o }; };
+
+describe("Fuhrpark", () => {
+  const lage = [need({ tage: t("2026-12-28", "2026-12-29") }), need({}), need({ maId: "m2", name: "Test Zwei", fahrzeugId: "f1" }), need({ maId: "m3", name: "Test Drei", fahrzeugId: null, kennzeichen: "", motive: ["kein_fahrzeug"], tuevBis: "", vorschlaege: [{ fahrzeugId: "f9", kennzeichen: "XX 9", gruende: ["frei im Zeitraum"] }] })];
+  it("AUS: vier Zeilen wie bisher", () => { const r = fuhrparkBefund({ lage, heute: HEUTE }); expect(r.zeilen).toHaveLength(4); expect(r.zeilen[0].antworten).toBeUndefined(); });
+  it("AN: ein Auto ohne TÜV ist eine Zeile mit allen Fahrtagen und Fahrern", () => {
+    an(); const los = vi.fn(), l = [...lage]; Object.defineProperty(l, "fahrtage", { value: 20 });
+    const r = fuhrparkBefund({ lage: l, heute: HEUTE, uebernehmen: los });
+    expect(r.zeilen).toHaveLength(2); reich(r);
+    expect(r.zeilen[0]).toMatchObject({ wer: "XX 1", was: "TÜV abgelaufen · seit 17.12.", klein: "morgen", grund: "Test Eins, Test Zwei: 6 Fahrtage vom 24.12. bis 29.12. ohne zulässiges Fahrzeug" });
+    expect(r.titel).toBe("8 von 20 Fahrtagen der nächsten 8 Wochen sind nicht gesichert, der erste morgen");
+    for (const k of r.zahlen) expect(k.liste).toHaveLength(k.n);
+    r.zeilen[1].knoepfe.liste[0].los(); expect(los).toHaveBeenCalledWith(expect.objectContaining({ maId: "m3", von: "2026-12-24", bis: "2026-12-25" }), lage[3].vorschlaege[0]);
+  });
+  it("nur die Tage, an denen etwas fehlt, gehen in die Zuordnung", () => {
+    an(); const los = vi.fn(), tage = t("2026-12-28", "2026-12-29", "2026-12-31"), x = need({ tage, betroffen: tage.slice(2), tageJe: { tuev: tage.slice(2) }, tuevBis: "2026-12-30", vorschlaege: [{ fahrzeugId: "f9", kennzeichen: "XX 9" }] });
+    const zl = fuhrparkBefund({ lage: [x], heute: HEUTE, uebernehmen: los }).zeilen[0]; expect(zl.was).toBe("TÜV endet am 30.12.");
+    zl.knoepfe.liste[0].los(); expect(los.mock.calls[0][0]).toMatchObject({ von: "2026-12-31", bis: "2026-12-31" });
+  });
+  it("Nur lesen: der Knopf ist grau und sagt warum", () => { an(); const k = fuhrparkBefund({ lage, heute: HEUTE, uebernehmen: () => {}, darf: false }).zeilen[1].knoepfe.liste[0]; expect(k.los).toBeUndefined(); expect(k.title).toMatch(/Nur-Lese/); });
+});
+
+describe("Fahrgemeinschaft", () => {
+  const fg = (id, datum) => ({ id, datum, baustelle: "Übungsbau", status: "Problem", fahrzeugId: "f1", fahrer: { maId: "a", name: "Anna Übung" }, mitfahrer: [{ maId: "b", name: "Bert Übung" }] });
+  const fgs = [fg("1", "2026-12-24"), fg("2", "2026-12-25")], cas = (fgId) => ({ fgId, typ: "fahrzeug_problem", text: "TÜV abgelaufen", status: "offen", ts: "2026-12-22T23:30:00Z" });
+  const b = (o) => fahrgemeinschaftBefund({ weeks: null, fahrgemeinschaften: fgs, heute: HEUTE, ...o });
+  it("AN: der Grund steht in der Zeile, dasselbe Auto ist eine Zeile", () => {
+    an(); const zu = vi.fn(), r = b({ probleme: [cas("1"), cas("2")], zuSeg: zu });
+    expect(r.zeilen).toHaveLength(1); reich(r);
+    expect(r.zeilen[0]).toMatchObject({ was: "TÜV abgelaufen", klein: "morgen", grund: "2 Personen haben an 2 Tagen keine sichere Fahrt" });
+    expect(r.zeilen[0].antworten[2].t).toMatch(/gemeldet am 23\.12\./);   // Berliner Tag
+    expect(r.titel).toBe("2 Fahrgemeinschaften sind angehalten, die nächste Fahrt ist morgen");
+    r.zeilen[0].knoepfe.liste[0].los(); expect(zu).toHaveBeenCalledWith("probleme");
+  });
+  it("kein Grund und Grund nicht gelesen sind zwei Dinge", () => { an(); expect(b({ probleme: [] }).zeilen[0].was).toBe("Grund nicht eingetragen"); expect(b({ probleme: null }).zeilen[0].was).toBe("Grund noch nicht gelesen"); });
+  it("AUS: wie bisher", () => { const r = b({ probleme: [cas("1")] }); expect(r.zeilen).toHaveLength(2); expect(r.zeilen[0].grund).toBe("Problem gemeldet, noch nicht geklärt"); });
+});
+
+describe("Material", () => {
+  const inventar = [{ id: "x", name: "Leuchte", mindest: 6, verfuegbar: 1 }, { id: "y", name: "Bake", mindest: 8, verfuegbar: 0 }];
+  it("AN: Baustelle und Tag, das zuerst gebrauchte oben", () => {
+    an(); const r = materialBefund({ inventar, heute: HEUTE, engpass: [{ artikelId: "y", baustelle: "Nord", fehlt: 4, imBestand: true, dateIso: "2026-07-16", abTag: "2026-12-28" }], zuSeg: () => {},
+      rueckgaben: [{ artikelId: "x", name: "Leuchte", menge: 2, baustelle: "Süd", ueberfaellig: true, seit: "2026-12-11T10:00:00Z", grund: "alter" }] });
+    reich(r); expect(r.zeilen.map((x) => x.wer)).toEqual(["Bake", "Leuchte", "Leuchte"]);
+    expect(r.zeilen[0]).toMatchObject({ tag: "28.12.", klein: "in 5 Tagen", grund: "Für Nord fehlen 4 Stück ab 28.12." });
+    for (const k of r.zahlen) expect(k.liste).toHaveLength(k.n);
+  });
+});
+
+describe("Unterkunft", () => {
+  const haus = { id: "u", name: "Haus", plaetze: 2, kostenMonat: 1200, belegungen: [{ id: "b", maId: "m1", name: "Test Eins", von: HEUTE, bis: "2026-12-25" }, { id: "c", maId: "m2", name: "Test Zwei", von: HEUTE, bis: "2026-12-23" }] };
+  const b = (o) => unterkunftBefund({ unterkuenfte: [haus], schichten: [{ maId: "m1", datum: "2026-12-25" }], heute: HEUTE, ...o });
+  it("AN: Preis geschätzt, das teuerste zuerst", () => {
+    an(); const r = b({ kosten: () => 1200 }); reich(r);
+    expect(r.titel).toMatch(/^2 bezahlte Nächte .*, rund 40\s€ \(geschätzt\)$/); expect(r.zeilen).toHaveLength(1); expect(r.zeilen[0].grund).toMatch(/^rund 40\s€/); expect(r.zeilen[0].was).toBe("2 Nächte gebucht ohne Schicht · Test Eins, Test Zwei"); expect(r.zahlen[0].liste.map((x) => x.klein)).toEqual(["1 Nacht", "1 Nacht"]);
+    expect(b({ kosten: () => 1 }).zeilen[0].grund).toMatch(/^unter 1\s€/);
+  });
+  it("Verträge nicht gelesen: kein Betrag und nicht « Miete fehlt »", () => { an(); const r = b({}); expect(JSON.stringify(r)).not.toMatch(/€|Miete oder/); expect(JSON.stringify(b({ kosten: () => 0 }))).toMatch(/Miete oder Plätze fehlen/); });
+});
+
+describe("Kraftstoff", () => {
+  const a = { id: "k", name: "Test Eins", status: "eingereicht", betrag: 9, createdAt: "2026-12-22T10:00:00Z" };
+  it("AN: Anfragen ohne berechneten Weg sind eine Zeile mit Grund; AUS: keine", () => {
+    expect(kraftstoffBefund({ anfragen: [a] }).zeilen).toHaveLength(0);
+    an(); const r = kraftstoffBefund({ anfragen: [a, { ...a, id: "l", name: "Test Zwei" }] }); reich(r); expect(r.ruhig).toBe(false);
+    expect(r.zeilen).toHaveLength(1); expect(r.zeilen[0]).toMatchObject({ tag: "22.12.", wer: "Test Eins, Test Zwei", was: "2 Anfragen ohne Vergleich mit dem Plan" });
+    const s = kraftstoffBefund({ anfragen: [{ ...a, schichtId: "s" }], wochen: [{ zeilen: [{ fahrten: [{ schichtId: "s", eur: 5, km: 40, datumIso: HEUTE }] }] }] }); reich(s); expect(s.zeilen[0].antworten[0].t).toBe("Anfrage weicht +80 % vom geplanten Weg ab");
+  });
+  it("Neu von Mitarbeitern: die Anfragen stehen schon darunter, neue Belege bleiben", () => {
+    const l = [{ id: "ma:1" }, { id: "mb:2" }]; expect(ohneDoppelteAnfragen(l, "anfragen")).toBe(l);
+    an(); expect(ohneDoppelteAnfragen(l, "anfragen")).toEqual([{ id: "mb:2" }]); expect(ohneDoppelteAnfragen(l, "belege")).toBe(l);
+  });
+  it("Tankbelege: Summe, der älteste, Namen, ohne Betrag gezählt", () => {
+    const o = { seitVon: (x) => x.s, betragVon: (x) => x.e, euro: (n) => `${n} €`, heute: HEUTE };
+    expect(belegSatz([{ name: "A", s: "2026-12-20", e: 1.1 }, { name: "B", s: "2026-12-17", e: 2.2 }, { name: "A", s: "", e: null }], o)).toMatch(/^3 Tankbelege fehlen für 3\.3 € ausgezahltes Tankgeld \(1 ohne Betrag\), der älteste seit 6 Tagen \(17\.12\.\): B, A \(2\)\./);
+  });
+});
+
+it("wann: Tage in Worten", () => { expect(["2026-12-23", "2026-12-24", "2026-12-30", "2026-12-22", "2026-12-17", ""].map((d) => wann(d, HEUTE))).toEqual(["heute", "morgen", "in 7 Tagen", "seit gestern", "seit 6 Tagen", ""]); });
+it("Schirm: « Alles dazu » mit sieben Antworten", () => {
+  an(); const html = renderToStaticMarkup(<ZwillingBefund an rechne={fuhrparkBefund} daten={{ lage: [need({})], heute: HEUTE }} />);
+  expect((html.match(/<dt/g) || []).length).toBe(7); expect(html).toMatch(/Alles dazu/); expect(html).not.toMatch(/Warum\?/);
+});

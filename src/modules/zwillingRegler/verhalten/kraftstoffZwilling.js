@@ -19,7 +19,7 @@
 //     domicile, détours) ; sans elle → « ohne Begründung ».
 //   · Tankbeleg : un Beleg plus élevé que le montant versé (+10 %) est une anomalie.
 // ============================================================
-import { kraftstoffBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; const r2 = (n) => Math.round((+n || 0) * 100) / 100;   // hotfix:chiffres_ressourcen_1215 R3 (AUS : le Befund tel quel)
+import { kraftstoffInfo } from "./ressourcenInfo1223.js"; import { kraftstoffBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; const r2 = (n) => Math.round((+n || 0) * 100) / 100;   // hotfix:chiffres_ressourcen_1215 R3 (AUS : le Befund tel quel)
 const eur = (n) => `${r2(n).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
 export const STANDARD_SCHWELLE = 10;
@@ -58,11 +58,11 @@ export function kraftstoffBefund({ anfragen = [], wochen = [], schwelleProzent =
   const schwelle = +schwelleProzent > 0 ? +schwelleProzent : STANDARD_SCHWELLE;
   const fahrten = (Array.isArray(wochen) ? wochen : []).flatMap((w) => ((w && w.zeilen) || []).flatMap((z) => z.fahrten || []));
   const zeilen = [];
-  let passt = 0, begruendet = 0, ohne = 0, beleg = 0, geprueft = 0; const mx = { eingereicht: 0, vergleichbar: 0, ohnePlan: 0, belegZu: new Set() };   // R3 : ce qui a été mesuré (lu seulement sous la clé)
+  let passt = 0, begruendet = 0, ohne = 0, beleg = 0, geprueft = 0; const mx = { eingereicht: 0, vergleichbar: 0, ohnePlan: 0, belegZu: new Set(), ohneListe: [] };   // R3 : ce qui a été mesuré (lu seulement sous la clé)
   for (const a of Array.isArray(anfragen) ? anfragen : []) {
     if (!a || a.geloescht) continue;
     if (a.status === "eingereicht") {
-      const v = anfrageGegenPlan(a, fahrten, schwelle); mx.eingereicht++; if (v.stand === "ohnePlan") mx.ohnePlan++; else mx.vergleichbar++;
+      const v = anfrageGegenPlan(a, fahrten, schwelle); mx.eingereicht++; if (v.stand === "ohnePlan") { mx.ohnePlan++; mx.ohneListe.push(a); } else mx.vergleichbar++;
       if (v.stand === "passt") { passt++; continue; }
       if (v.stand !== "abweichung") continue;
       const mit = !!v.begruendung;
@@ -97,7 +97,7 @@ export function kraftstoffBefund({ anfragen = [], wochen = [], schwelleProzent =
       ton: "orange", rang: 3 });
   }
   zeilen.sort((x, y) => x.rang - y.rang);
-  return kraftstoffBefund1215({
+  return kraftstoffInfo(kraftstoffBefund1215({
     titel: ohne ? `${ohne} ${ohne === 1 ? "Anfrage weicht" : "Anfragen weichen"} ohne Begründung vom geplanten Weg ab` : begruendet ? `${begruendet} ${begruendet === 1 ? "Abweichung ist" : "Abweichungen sind"} begründet — zur Entscheidung` : beleg ? `${beleg} Tankbeleg${beleg === 1 ? "" : "e"} über der Auszahlung` : fzAuff ? `${fzAuff} ${fzAuff === 1 ? "Fahrzeug verbraucht" : "Fahrzeuge verbrauchen"} auffällig anders als geplant` : "Alle offenen Anfragen passen zum geplanten Weg",
     ruhig: !zeilen.length,
     ruhigText: passt ? `${passt} offene ${passt === 1 ? "Anfrage passt" : "Anfragen passen"} zum geplanten Weg — nichts zu begründen` : "Keine offene Anfrage weicht vom geplanten Weg ab",
@@ -110,7 +110,7 @@ export function kraftstoffBefund({ anfragen = [], wochen = [], schwelleProzent =
     zeilen,
     listeLabel: "Anfragen gegen den geplanten Weg",
     aktion: geprueft && typeof zuLexoffice === "function" ? { text: `${geprueft} geprüfte Belege an Lexoffice`, anker: "zwilling.kf-lexoffice", los: zuLexoffice } : null,
-  }, { ...mx, lexofficeZahl, fzGemessen: (Array.isArray(fahrzeugVerbrauch) ? fahrzeugVerbrauch : []).some((z) => z && z.istVerbrauch != null && z.sollVerbrauch > 0) });
+  }, { ...mx, lexofficeZahl, fzGemessen: (Array.isArray(fahrzeugVerbrauch) ? fahrzeugVerbrauch : []).some((z) => z && z.istVerbrauch != null && z.sollVerbrauch > 0) }), { anfragen, ohnePlan: mx.ohneListe, schwelle });
 }
 
 /** Pour la Kraftstoff-Anfrage du Mitarbeiter (SA demande) : le montant du trajet planifié et l'écart à justifier. */
