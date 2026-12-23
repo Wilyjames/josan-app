@@ -16,6 +16,7 @@ const namen = (l, f) => L(l).map(f).join('\n')
 /** Les listes dont une pièce cite les rangs ; '' : elle n'en cite aucun. */
 export function rangVon(k, d1) {
   if (k !== 'ged' && k !== 'bew') return ''
+  if (d1 && d1.rang) return d1.rang[k]   // le Worker les a déjà écrites (texte.js)
   const o = d1 || {}; return [namen(o.ma, (m) => m.n), namen(o.bs, (b) => b.n), k === 'bew' ? namen(o.o, (x) => x.a + '|' + x.n) : ''].join('\n\n')
 }
 

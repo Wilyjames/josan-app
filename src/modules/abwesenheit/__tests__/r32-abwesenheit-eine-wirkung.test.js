@@ -77,7 +77,7 @@ describe("R3.2 ① die Zeiterfassung löst dieselbe Wirkung aus wie das Antrag-F
       herkunft: "zeiterfassung", grund: "falsch erfasst" });
     expect(w.storno.tage).toBe(3);
     expect((await konto()).genommen).toBe(0);
-    expect(pf.liste()[0].text).toMatch(/storniert · falsch erfasst/);
+    expect(pf.liste()[0].text).toMatch(/storniert — Grund steht im Antrag/);
   });
 });
 

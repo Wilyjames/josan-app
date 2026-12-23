@@ -81,14 +81,17 @@ export function fzKostenBefund({ fahrzeuge = [], kfzKosten = [], ereignisse = []
     };
   }));
   const summe = liste.reduce((s, x) => s + x.g, 0), prog = liste.reduce((s, x) => s + (x.prog || 0), 0);
+  // A4 23.12 : sans aucun coût mesuré, « 0 € vorhergesagt » était un faux zéro (les lignes disent « nicht gemessen »).
+  const geplant = liste.filter((x) => x.pt > 0), mitProg = geplant.filter((x) => x.prog != null).length, ohneProg = geplant.length > 0 && !mitProg;
+  const teilProg = mitProg > 0 && mitProg < geplant.length ? ` (${mitProg} von ${geplant.length} Fahrzeugen)` : "";
   return {
-    titel: teuer || ohnePlan ? [teuer ? `${teuer} Fahrzeug${teuer === 1 ? "" : "e"} auffällig teuer` : "", ohnePlan ? `${ohnePlan} kostet ohne geplanten Einsatz` : ""].filter(Boolean).join(" · ") : `Kosten je Fahrzeug: ${eur0(summe)} gemessen, ${eur0(prog)} vorhergesagt`,
+    titel: teuer || ohnePlan ? [teuer ? `${teuer} Fahrzeug${teuer === 1 ? "" : "e"} auffällig teuer` : "", ohnePlan ? `${ohnePlan} ${ohnePlan === 1 ? "kostet" : "kosten"} ohne geplanten Einsatz` : ""].filter(Boolean).join(" · ") : `Kosten je Fahrzeug: ${eur0(summe)} gemessen, ${ohneProg ? "Prognose noch nicht möglich" : `${eur0(prog)} vorhergesagt${teilProg}`}`,
     ruhig: !liste.length,
     ruhigText: "Keine Kfz-Kosten gemessen und kein Fahrzeug im Plan",
     sub: `Gemessen: Kfz-Kosten und Ereignisse der letzten 12 Monate je Fahrzeug. Prognose aus den gemessenen Kosten je Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.${flotte > 0 ? ` ${eur0(flotte)} Flottenkosten ohne Fahrzeug sind nicht verteilt.` : ""}`,
     zahlen: [
       { n: eur0(summe), text: "gemessen 12 Monate", ton: "info" },
-      { n: eur0(prog), text: "Prognose 8 Wochen", ton: "info" },
+      { n: ohneProg ? "–" : eur0(prog), text: ohneProg ? "Prognose 8 Wochen — nicht gemessen" : `Prognose 8 Wochen${teilProg}`, ton: "info" },
       { n: ohnePlan, text: "ohne Einsatzplan", ton: ohnePlan ? "orange" : "ok" },
     ],
     zeilen,
@@ -167,7 +170,7 @@ export function fzPostfachBefund({ fahrzeuge = [], dokumente = [], kfzKosten = [
     if (ohne.length) {
       fehlt += 1;
       zeilenRoh.push({ key: `p|${f.id}`, _w: 1e13 - (Date.parse(`${geplant[0]}T12:00:00Z`) || 0), tag: kurz(geplant[0]), klein: "erste Fahrt", wer: k, was: `${geplant.length} Einsatztag${geplant.length === 1 ? "" : "e"} geplant`,
-        grund: `${ohne.join(" und ")} fehlt im Postfach`, ton: "rot",
+        grund: `${ohne.join(" und ")} ${ohne.length === 1 ? "fehlt" : "fehlen"} im Postfach`, ton: "rot",
         warum: [`Laut Plan fährt ${k} ab ${kurz(geplant[0])}`, `Im Postfach: ${eigen.length ? [...new Set(eigen.map((d) => DOK[d.art] || "Sonstiges"))].join(", ") : "kein Dokument"}.`] });
     }
     for (const d of eigen) {

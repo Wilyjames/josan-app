@@ -42,7 +42,7 @@
 //  encore dans cette base.
 // ============================================================
 import { useCallback, useInsertionEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { faktZeichen } from "../faktZeichen.js";
 import { tt } from "../../../i18n.js";
 import { quellenSchweigenText, quellenRohText, QUELLE_LABEL_SCHALTER } from "../quelleLabel.js";   /* BA07-F6 ; P24 : derrière le Schalter entscheidungen:quelle_label (Standard AUS) */ import { schalterAn } from "../../../data/backendFlag.js";
 import { clean } from "../../../lib/format.js";
@@ -258,12 +258,12 @@ function Zeile({
           pastille, et les noms se lisent tels quels — un chantier ne se
           traduit pas. */}
       <div className="ef-e-kopf">
-        <span className="ef-ic" aria-hidden="true">{({ blitz: "⚡", kette: "⛓", info: "ℹ" })[e.ic] || e.ic}</span>{/* Z1 N3 (13.12) : un fait du serveur porte le NOM de son pictogramme (zwillingZustand/zustand.js#faktAlsEintrag) — jamais « blitz » en clair */}
+        <span className="ef-ic" aria-hidden="true">{faktZeichen(e.ic)}</span>{/* Z1 N3 (13.12) : un fait du serveur porte le NOM de son pictogramme (zwillingZustand/zustand.js#faktAlsEintrag) — jamais « blitz » en clair */}
         <b className="ef-e-t">{tt(e.text)}</b>
         {e.anzahl > 1
           ? <span className="ef-zahl" title={tt("Betroffene Fälle")}>{e.anzahl}</span>
           : null}
-        <span className={`ef-chip ${chip.klasse}`}>{tt(chip.label)}</span>
+        <span className={`ef-chip ${chip.klasse}`}>{tt(e.schwere === "info" && !e.nichtGemessen ? "Hinweis" : chip.label)}</span>
       </div>
 
       {e.objekte.length

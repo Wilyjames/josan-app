@@ -105,7 +105,7 @@ export const PERSONEN = {
       const abw = x.q.antraege.filter((a) => lebt(a) && abwesenheitUnentschieden(a.status) && istPerson(x, a.name, a.maId || a.mitarbeiterId));
       const verdeckt = (p) => ANTRAG_TYP.some((t) => !sichtbarTyp(p, t)), zu = verdeckt(x.drole) ? `Andere Anträge, zum Beispiel Schicht-Tausch, siehst du nicht. ${sehenKann(BUERO_PROFILE.filter((p) => !verdeckt(p)), x.drole, "pers-f6")}` : "";
       const andere = vorn, grenze = ["Beträge und Gründe nenne ich hier nicht.", zu, lohn ? `Dazu ${zahlWort(lohn, "Antrag", "Anträge")} aus dem Lohn, hier nicht gezählt.` : ""].filter(Boolean).join(" ");
-      const wort = (a) => (["urlaub", "krank"].includes(a.typ) ? "Abwesenheit" : a.typ === "zeit" || a.typ === "zeitmeldung" ? "Zeitmeldung" : "Antrag");
+      const wort = (a) => (["urlaub", "krank", "abwesend"].includes(a.typ) ? "Abwesenheit" : a.typ === "zeit" || a.typ === "zeitmeldung" ? "Zeitmeldung" : "Antrag");
       // Pourquoi ça presse : la personne est encore au plan ces jours-là.
       const imPlan = (a) => { const von = txt(a.von).slice(0, 10), bis = txt(a.bis || a.von).slice(0, 10); if (!von) return ""; const n = einmal(schichtenIn(x, { von, bis }).filter((e) => (txt(e.maId) && txt(a.maId || a.mitarbeiterId) ? txt(e.maId) === txt(a.maId || a.mitarbeiterId) : gleicherName(e.name, a.name))).map((e) => e.iso)).length; return n ? `, steht an ${zahlWort(n, "Tag", "Tagen")} noch im Wochenplan` : ""; };
       const zeilen = [...abw.map((a) => ({ seit: txt(a.createdAt || a.ts), text: `${txt(a.name) || "ohne Namen"}: ${wort(a)}${a.von ? ` ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}` : ""}${imPlan(a)}` })),

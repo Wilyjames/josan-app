@@ -184,14 +184,14 @@ export function krankZurueckWirkung(a, { data = null, sage = stumm } = {}) {
  *  repris par la Zeiterfassung) : les jours reviennent au compte, la
  *  libération en attente devient « hinfällig ». Rend la phrase à dire —
  *  jamais avant de savoir (A7, 02.09.2026). */
-export async function urlaubStornoWirkung(a, { data = null, akteur = null, grund = "", korrektur = null } = {}) {
+export async function urlaubStornoWirkung(a, { data = null, akteur = null, grund = "", korrektur = null, kuerzung = null } = {}) {
   const m = maVonAntrag(a, data && data.stammdaten);
   if (!m) return { ok: false, tage: 0,
     satz: "Antrag storniert — kein Mitarbeiter zu diesem Namen: Konto NICHT geändert" };
   try {
     const r = await verwaltungRepository.urlaubStornieren({ maId: m.id, ma: m, antragId: a.id,
       akteur: akteur || "Verwaltung", grund: clean(grund) || "Antrag storniert — Urlaub zurückgebucht",
-      korrektur: korrektur && clean(korrektur.grund) ? korrektur : null });
+      korrektur: korrektur && clean(korrektur.grund) ? korrektur : null, ...(kuerzung ? { kuerzung } : {}) });
     return { ok: true, tage: r.tage || 0, satz: r.tage > 0
       ? `Antrag storniert — Tage zurückgebucht: ${r.tage}`
       : "Antrag storniert — 0 Tage zurückgebucht (nichts war abgezogen)" };
@@ -209,7 +209,8 @@ export async function urlaubStornoWirkung(a, { data = null, akteur = null, grund
  *  Rend { ok, zurueck, neu, delta, satz } — `delta` = jours rendus au solde. */
 export async function urlaubAenderungWirkung(alt, neu, { data = null, akteur = null } = {}) {
   const grund = neu && neu.aenderung && neu.aenderung.grund ? "Änderung angenommen — " + clean(neu.aenderung.grund) : "Änderung angenommen";
-  const s = await urlaubStornoWirkung(alt, { data, akteur, grund });
+  const rest = neu && neu.status !== "storniert" ? { von: neu.von, bis: neu.bis || neu.von } : null;
+  const s = await urlaubStornoWirkung(alt, { data, akteur, grund, kuerzung: rest });
   if (!s.ok) return { ok: false, zurueck: 0, neu: 0, delta: 0, satz: s.satz };
   if (!neu || neu.status === "storniert") return { ok: true, zurueck: s.tage, neu: 0, delta: s.tage, satz: s.satz };
   const sd = data && data.stammdaten;
@@ -217,6 +218,11 @@ export async function urlaubAenderungWirkung(alt, neu, { data = null, akteur = n
   try {
     const r = await verwaltungRepository.urlaubVerbuchen({ maId: m.id, ma: m, antragId: alt.id, von: neu.von, bis: neu.bis || neu.von,
       art: clean(alt.art) || null, feiertage: feiertageZeitraum(sd, neu.von, neu.bis || neu.von), akteur: akteur || "Verwaltung" });
+    // A3-PERSONAL (23.12.2026) : la libération encore ouverte est tombée avec l'ancienne période. Les Schichten des jours
+    // qui restent en demandent une neuve ; une libération déjà tranchée reste telle quelle (la porte la rend sans l'écrire).
+    const betroffen = data ? einsaetzeImZeitraum(data, alt.name, neu.von, neu.bis || neu.von) : [];
+    if (betroffen.length) await verwaltungRepository.einsatzFreigabeAnfordern({ antragId: alt.id, maId: m.id, maName: alt.name,
+      von: neu.von, bis: neu.bis || neu.von, schichten: betroffen }).catch((e) => console.warn("[urlaub] Freigabe nach Kürzung", e));
     const d = (s.tage || 0) - (r.tage || 0);
     return { ok: true, zurueck: s.tage || 0, neu: r.tage || 0, delta: d,
       satz: `Urlaub verkürzt — ${d} ${tt("Urlaubstag(e) zurückgebucht")}` };
@@ -231,11 +237,14 @@ export async function urlaubAenderungWirkung(alt, neu, { data = null, akteur = n
  *  Antrag et par statut : la clef est dérivée, un second passage ne double
  *  rien. `herkunft` : "telefon" | "zeiterfassung" | "entscheidung". */
 export function maNachricht(a, status, { sd = null, von = "Disposition", herkunft = "entscheidung",
-  grund = "", label = null, jetzt = null, schluessel = null } = {}) {
+  grund = "", label = null, jetzt = null, schluessel = null, mitGrund = false } = {}) {
   if (!a) return null;
   const m = maVonAntrag(a, sd);
   const L = (m && m.sprache) || "de";
   const lbl = label || (a.typ === "krank" ? "Krankmeldung (AU)" : a.typ === "urlaub" ? "Urlaub / Abwesenheit" : "Antrag");
+  // 23.12.2026 : das ganze Büro liest den Chat — der Grund eines Stornos steht im Antrag, nicht in der Nachricht (`mitGrund` : die Glocke, die nur die Person bekommt).
+  // Die Rückfrage bleibt ganz : ihre Frage IST die Nachricht.
+  const grundTeil = !grund ? "" : mitGrund ? " · " + grund : " — " + ttFor(L, "Grund steht im Antrag");
   let text;
   if (herkunft === "telefon" || herkunft === "zeiterfassung")
     text = (status === "genehmigt" ? "✅ " : "⏳ ") + ttFor(L, lbl) + " — "
@@ -244,10 +253,10 @@ export function maNachricht(a, status, { sd = null, von = "Disposition", herkunf
   else {
     const sm = antragStatusMeldung(status);
     text = sm.zeichen + " " + ttFor(L, lbl) + " — " + ttFor(L, sm.label)
-      + ((status === "rueckfrage" || status === "storniert") && grund ? " · " + grund : "");
+      + ((status === "rueckfrage" || status === "storniert") && grund ? (status === "rueckfrage" ? " · " + grund : grundTeil) : "");
   }
   if (herkunft === "zeiterfassung" && status !== "genehmigt" && status !== "eingereicht")
-    text = "↩ " + ttFor(L, lbl) + " — " + ttFor(L, "storniert") + (grund ? " · " + grund : "");
+    text = "↩ " + ttFor(L, lbl) + " — " + ttFor(L, "storniert") + grundTeil;
   // 04.11.2026 · AUD-D07-G2-008 / AUD-D06-G2-004 — l'expéditeur est une
   // fonction ou une personne, jamais l'adresse de connexion du compte (donnée
   // de compte, pas un nom) ; et le message dit QUELS jours (TT.MM.JJJJ).
@@ -314,9 +323,10 @@ export async function abwesenheitWirkung({ vorher = null, nachher = null, data =
     // de la maison), une par Antrag et par statut (id déterministe : un second
     // passage ne double rien). Best-effort : le message est déjà posé.
     if (msg && herkunft === "entscheidung" && msg.maId && msg.maId !== a.name) {
+      const glocke = maNachricht(a, nachher ? nachher.status : "storniert", { sd: data && data.stammdaten, herkunft, grund, label, schluessel, mitGrund: true });
       notificationsRepository.sende({ an: "ma:" + msg.maId, typ: "antrag_entschieden",
         prioritaet: nachher && nachher.status === "abgelehnt" ? "wichtig" : "normal",
-        id: msg.id, titel: msg.text.split(" · ")[0], text: msg.text,
+        id: msg.id, titel: glocke.text.split(" · ")[0], text: glocke.text,
         ziel: { tab: "antr" } }).catch(() => {});   // la cloche va au Mitarbeiter (ma:<id>) : son onglet « antr », pas une vue Dispo inexistante
     }
   }

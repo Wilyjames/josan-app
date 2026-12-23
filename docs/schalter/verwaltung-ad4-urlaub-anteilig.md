@@ -1,5 +1,26 @@
 # Schalter `verwaltung:ad4_urlaub_anteilig` (M2.verwaltung-ad4, 11.11.2026 — AUDIT-1111 AD-4, Entscheidung des Inhabers 11.11)
 
+## Regel seit dem 23.12.2026 : nie unter dem gesetzlichen Mindesturlaub (A3-PERSONAL)
+Der Mindesturlaub (§ 3 BUrlG : vier Wochen, 20 Tage bei fünf Tagen je Woche) wird nur in den drei Fällen des § 5 Abs. 1 BUrlG gezwölftelt :
+a) Eintritt nach dem 30.06. ; b) Austritt vor oder genau nach sechs Monaten Vertrag (der volle Anspruch entsteht erst NACH der Wartezeit) ; c) Austritt in der ersten Jahreshälfte.
+In jedem anderen Eintritts- oder Austrittsjahr kürzt sich nur der Teil ÜBER dem Mindesturlaub.
+
+| Person, 24 Tage im Jahr | Regel vom 11.11. | jetzt |
+|---|---|---|
+| Eintritt 15.03. | 18 | 23 (20 + 4 × 9/12) |
+| Eintritt 30.06. | 12 | 22 |
+| Eintritt 01.07. | 12 | 12 (Fall a) |
+| Austritt 15.08. nach Jahren | 14 | 22,33 |
+| Austritt 30.06. nach Jahren | 12 | 12 (Fall c) |
+| Eintritt 01.01., Austritt 30.06. desselben Jahres | 12 | 12 (Fall b) |
+| Eintritt 15.03., Austritt 14.09. | 10 | 10 (Fall b) |
+
+Liegt das eingetragene Austrittsdatum VOR dem Eintritt (Rückkehr), zählt es nicht.
+
+Niemand bekommt weniger als nach der Regel vom 11.11. Beispiele und Zahlen weiter unten, die davon abweichen, sind überholt.
+Bank : `src/modules/verwaltung/__tests__/a3-prorata-minimum-1223.test.js`. Vor dem Einschalten : `docs/plan-1217/planspiel-direkt-1223/prets/A3-PRORATA-ZAHLEN.sql` (Branch `reprise/plan-1217`) ; `unter_minimum` muss 0 sein.
+Der Wert heißt `"ein"`. In der Produktion steht heute `"an"` : das ist AUS.
+
 ## Worum es geht
 Der Urlaubsanspruch wurde nie anteilig gerechnet (`docs/AUDIT-1111/verwaltung.md` §3 AD-4). Wer am 15.03 eintritt
 oder am 30.06 austritt, bekam den vollen Jahresanspruch angezeigt und im Rest gerechnet. `ficheLuecken.js` nennt das

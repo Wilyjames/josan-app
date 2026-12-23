@@ -2,12 +2,14 @@ src/legacy/App.jsx
 src/lib/befehle.js
 src/lib/befehle.metier.js
 src/modules/abwesenheit/aenderung.js
+src/modules/abwesenheit/aenderungGlocke.js
 src/modules/abwesenheit/aenderungMaId.js
 src/modules/abwesenheit/aenderungSpur.js
 src/modules/abwesenheit/antragMaId.js
 src/modules/abwesenheit/arbeitStattUrlaub.js
 src/modules/abwesenheit/ausDurchfuehrung.js
 src/modules/abwesenheit/components/AbwesenheitWaechter.jsx
+src/modules/abwesenheit/components/ErsatzSuchenLinks.jsx
 src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx
 src/modules/abwesenheit/components/GespraechTerminDialog.jsx
 src/modules/abwesenheit/components/GespraechTerminEntscheiderZeile.jsx
@@ -21,6 +23,7 @@ src/modules/abwesenheit/components/UrlaubAenderungen.jsx
 src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx
 src/modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx
 src/modules/abwesenheit/deckung.js
+src/modules/abwesenheit/ersatzSchichten.js
 src/modules/abwesenheit/gespraechTermin.js
 src/modules/abwesenheit/gespraechTerminFrage.js
 src/modules/abwesenheit/krankDfSchalter.js
@@ -45,6 +48,7 @@ src/modules/abwesenheit/useUrlaubVorschau.js
 src/modules/abwesenheit/vorschussTag.js
 src/modules/abwesenheit/wirkung.js
 src/modules/abwesenheit/zeitMeldungFolgeTor.js
+src/modules/abwesenheit/zeitraumZusatz.js
 src/modules/abwesenheit/zurueckziehenMaId.js
 src/modules/bestaetigung/absenz.js
 src/modules/bestaetigung/befehle.js
@@ -129,6 +133,7 @@ src/modules/dispoteam/komm/MaFaden.jsx
 src/modules/dispoteam/komm/MarkierenEintrag.jsx
 src/modules/dispoteam/komm/NachrichtenInfo.jsx
 src/modules/dispoteam/komm/NeueGruppe.jsx
+src/modules/dispoteam/komm/OhneAntwort.jsx
 src/modules/dispoteam/komm/PostfachAktionen.jsx
 src/modules/dispoteam/komm/SakraZeilenQuelle.jsx
 src/modules/dispoteam/komm/WeiterleitenDialog.jsx
@@ -147,6 +152,7 @@ src/modules/dispoteam/komm/kommAudio.js
 src/modules/dispoteam/komm/kommIcons.js
 src/modules/dispoteam/komm/kommMenue.js
 src/modules/dispoteam/komm/kommNachStunden.js
+src/modules/dispoteam/komm/kommReiter1223.js
 src/modules/dispoteam/komm/kommRubriken.js
 src/modules/dispoteam/komm/kommTeile.jsx
 src/modules/dispoteam/komm/langDruck.js
@@ -155,6 +161,8 @@ src/modules/dispoteam/komm/markiert.js
 src/modules/dispoteam/komm/nachrichtBearbeiten.js
 src/modules/dispoteam/komm/nachrichtenInfo.js
 src/modules/dispoteam/komm/neueGruppe.js
+src/modules/dispoteam/komm/ohneAntwort.js
+src/modules/dispoteam/komm/ohneAntwortHook.js
 src/modules/dispoteam/komm/postfachAktionen.js
 src/modules/dispoteam/komm/postfachZahl.js
 src/modules/dispoteam/komm/sakraFaden.js
@@ -178,11 +186,13 @@ src/modules/durchfuehrung/abschluss.js
 src/modules/durchfuehrung/bestaetigenPruefung.js
 src/modules/durchfuehrung/checkinAbgleich.js
 src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx
+src/modules/durchfuehrung/components/LageZuerst.jsx
 src/modules/durchfuehrung/components/PraesenzKontrolle.jsx
 src/modules/durchfuehrung/differenz.js
 src/modules/durchfuehrung/hooks.js
 src/modules/durchfuehrung/kontrolle.js
 src/modules/durchfuehrung/krankZurueck.js
+src/modules/durchfuehrung/lageZuerst.js
 src/modules/durchfuehrung/logic.js
 src/modules/durchfuehrung/planTor.js
 src/modules/durchfuehrung/repository.js
@@ -193,6 +203,7 @@ src/modules/einsatzsteuerung/assistentOben1220.jsx
 src/modules/einsatzsteuerung/auditFix1208.js
 src/modules/einsatzsteuerung/avisEinePlanWoche.js
 src/modules/einsatzsteuerung/aviseNurOffen.js
+src/modules/einsatzsteuerung/bogenEscape1223.js
 src/modules/einsatzsteuerung/components/AdressenErfassen.jsx
 src/modules/einsatzsteuerung/components/AssistentPanel.jsx
 src/modules/einsatzsteuerung/components/BaremEditor.jsx
@@ -226,6 +237,7 @@ src/modules/einsatzsteuerung/fahrzeugTuevHinweis.js
 src/modules/einsatzsteuerung/kastenAuftrag.js
 src/modules/einsatzsteuerung/kastenFluss1121.js
 src/modules/einsatzsteuerung/kopieNurEigene.js
+src/modules/einsatzsteuerung/kostenLuecken1223.js
 src/modules/einsatzsteuerung/logic.js
 src/modules/einsatzsteuerung/maHeuteKarte.js
 src/modules/einsatzsteuerung/meineSchicht.js
@@ -257,7 +269,9 @@ src/modules/einsatzsteuerung/vorschlagZeilen.js
 src/modules/einsatzsteuerung/wmGriffSchalter.js
 src/modules/einsatzsteuerung/wocheKonflikt1215.jsx
 src/modules/einsatzsteuerung/wochePruefen.js
+src/modules/einsatzsteuerung/zuTunVorbei1223.js
 src/modules/einsatzsteuerung/zusatz.js
+src/modules/einsatzsteuerung/zwillingAbschluss1223.js
 src/modules/einsatzsteuerung/zwillingBlase.js
 src/modules/einsatzsteuerung/zwillingWocheSchalter.js
 src/modules/koordination/components/BerichtChips.jsx
@@ -277,6 +291,7 @@ src/modules/koordination/components/MeineZiele.jsx
 src/modules/koordination/components/TeamleiterBereich.jsx
 src/modules/koordination/components/entscheidungsfeldZielStil.js
 src/modules/koordination/eskalationServer.js
+src/modules/koordination/faktZeichen.js
 src/modules/koordination/faktenVerlauf.js
 src/modules/koordination/gfAbteilungSteuerung.js
 src/modules/koordination/gfCockpitSchnell1220.js
@@ -297,6 +312,7 @@ src/modules/koordination/sichten.js
 src/modules/koordination/stammZiel.js
 src/modules/koordination/sucheQuellen.js
 src/modules/ma-design/DeineLage.jsx
+src/modules/ma-design/FeierabendHeute.jsx
 src/modules/ma-design/MaHeute.jsx
 src/modules/ma-design/MaHeuteTor.jsx
 src/modules/ma-design/MaKopf.jsx
@@ -304,12 +320,14 @@ src/modules/ma-design/MaKopfSlot.jsx
 src/modules/ma-design/MaKopfTor.jsx
 src/modules/ma-design/MaLage.jsx
 src/modules/ma-design/MaWeitereSchichten.jsx
+src/modules/ma-design/NichtGeladen.jsx
 src/modules/ma-design/WeitereSchichten.jsx
 src/modules/ma-design/deineLageQuelle.js
 src/modules/ma-design/heuteAntraege.js
 src/modules/ma-design/heuteBasis.js
 src/modules/ma-design/heuteSchalter.js
 src/modules/ma-design/icons.jsx
+src/modules/ma-design/infoSatz.js
 src/modules/ma-design/josanOeffnen.js
 src/modules/ma-design/kopfLogik.js
 src/modules/ma-design/kopfMenu.js
@@ -319,6 +337,7 @@ src/modules/ma-design/mappeSchicht.js
 src/modules/ma-design/neuInTeamAnzeige.js
 src/modules/ma-design/neuInTeamDaten.js
 src/modules/ma-design/neuInTeamVorschau.js
+src/modules/ma-design/nichtGeladenStand.js
 src/modules/ma-design/paletteKopf.js
 src/modules/ma-design/paletteSaat.js
 src/modules/ma-design/patchs/ba01-app-heute-tueren.js
@@ -337,6 +356,7 @@ src/modules/ma-einreichen/krankEmpfaenger.js
 src/modules/ma-einreichen/ma-c2-verdrahtung.js
 src/modules/ma-einreichen/mq.js
 src/modules/ma-profil/ProfilMaquette.jsx
+src/modules/ma-profil/ProfilOhneAkte.jsx
 src/modules/ma-profil/ProfilTeamNachweise.jsx
 src/modules/ma-profil/anforderungKarte.js
 src/modules/ma-profil/meineDokumente.js
@@ -345,17 +365,20 @@ src/modules/ma-profil/nachweisEingangGlocke.js
 src/modules/ma-profil/nachweisFolgen.js
 src/modules/ma-profil/nachweisStand.js
 src/modules/ma-profil/profilStil.js
+src/modules/ma-profil/profilTexte1223.js
 src/modules/ma-profil/seedPalette.profil.js
 src/modules/ma-profil/spalten.js
 src/modules/ma-suche/MaC2Suche.jsx
 src/modules/ma-suche/MaC2SucheTor.jsx
 src/modules/ma-suche/auswahl.js
+src/modules/ma-suche/bereiche.js
 src/modules/ma-suche/mq.js
 src/modules/ma/MaPlan.jsx
 src/modules/ma/MeineUnterschriften.jsx
 src/modules/ma/PsaAusgabeUnterschreiben.jsx
 src/modules/ma/abgelehntZeile.js
 src/modules/ma/auditFix1208.js
+src/modules/ma/infoSatz.js
 src/modules/ma/lnZiel.js
 src/modules/ma/maPlanLogik.js
 src/modules/ma/maPlanSchirm.jsx
@@ -405,6 +428,7 @@ src/modules/maDesign2/mq.js
 src/modules/maDesign2/paletteVersen.js
 src/modules/maDesign2/plan/EntzogeneSchichten.jsx
 src/modules/maDesign2/plan/Plan.jsx
+src/modules/maDesign2/plan/andereWochen.js
 src/modules/maDesign2/plan/istOffen.js
 src/modules/maDesign2/plan/lnDigitalAn.js
 src/modules/maDesign2/plan/planGesten.js
@@ -448,7 +472,10 @@ src/modules/maHeute/planPastilleN1.js
 src/modules/maHeute/sakraAushangMaId.js
 src/modules/maHeute/stil.js
 src/modules/maHeute/tagWechsel.js
+src/modules/maHeute/tagesStand.js
 src/modules/maHeute/teamRest.js
+src/modules/maHeute/useAnwesen.js
+src/modules/maHeute/vorOrtAb.js
 src/modules/maTabbar/MaNav.jsx
 src/modules/maTabbar/MaTabIcon.jsx
 src/modules/maTabbar/maNavLogik.js

@@ -7,9 +7,10 @@ const s = (x) => String(x ?? "").trim(), QUELLE = Object.freeze({ Lage: "aus der
 const uhr = (iso) => { const ms = Date.parse(iso); if (!Number.isFinite(ms)) return ""; const j = berlinJetzt(ms); return `${deTag(j.tag)}, ${j.uhr} Uhr`; };
 const gruppe = (e, heute) => (e.dringend && e.tag && e.tag < heute ? "jetzt" : e.dringend ? "heute" : e.tag && e.tag > tagePlus(heute, 7) ? "spaeter" : "woche");
 
+/** Les réponses du Planspiel (`e.lage`) d'abord : elles connaissent le vrai début ; sinon celles de l'entrée. */
 export function punktVon(e, jetzt = Date.now()) {
-  const heute = berlinJetzt(jetzt).tag, f = e.fall || {}, leute = f.leute > 1 ? `${f.leute} Personen` : "", wer = s(e.dran), quelle = QUELLE[e.quelle] || s(e.quelle), seitUm = uhr(e.seitUm);
+  const heute = berlinJetzt(jetzt).tag, la = e.lage || {}, f = e.fall || {}, leute = f.leute > 1 ? `${f.leute} Personen` : "", wer = s(e.dran), quelle = QUELLE[e.quelle] || s(e.quelle), seitUm = uhr(e.seitUm);
   const wen = [e.anzahl > 1 ? `${e.anzahl} Fälle` : "", s(e.person) || leute, s(e.wo) === s(e.person) ? "" : s(e.wo)].filter(Boolean).join(" · ");
-  return { id: e.id, gruppe: gruppe(e, heute), was: e.was, wen, seit: e.seit ? deTag(e.seit) : "", ueberfaellig: !!e.seit && e.seit === e.tag, bis: s(e.bis), warum: s(e.warum), folge: [s(e.folge).replace(/\.$/, ""), s(f.stundenText)].filter(Boolean).join(" · "),
-    tun: { text: e.geste, dran: wer ? DROLE_LABEL[wer] || wer : "", ziel: e.ziel }, woher: quelle ? `${quelle}${seitUm ? `, zuerst gemeldet am ${seitUm}` : ""}` : "", anzahl: e.anzahl, stunden: Number.isFinite(f.stunden) ? f.stunden : undefined };
+  return { id: e.id, gruppe: la.jetzt ? "jetzt" : gruppe(e, heute), was: e.was, wen: la.wen || wen, seit: la.seit || (e.seit ? deTag(e.seit) : ""), ueberfaellig: !la.seit && !!e.seit && e.seit === e.tag, bis: la.bis || s(e.bis), warum: la.warum || s(e.warum), folge: la.folge || [s(e.folge).replace(/\.$/, ""), s(f.stundenText)].filter(Boolean).join(" · "),
+    tun: { text: e.geste, dran: wer ? DROLE_LABEL[wer] || wer : "", ziel: e.ziel }, woher: la.quelle || (quelle ? `${quelle}${seitUm ? `, zuerst gemeldet am ${seitUm}` : ""}` : ""), anzahl: e.anzahl, stunden: Number.isFinite(f.stunden) ? f.stunden : undefined };
 }

@@ -271,7 +271,7 @@ export function tankDerWoche({ anfragen = [], weeks = [], maId = "", maName = ""
   const woche = tagIso ? periodenKey(tagIso + "T12:00:00", "woche") : null;
   const bs = clean(baustelle).toLowerCase();
   const tage = new Set();
-  let summe = 0, anzahl = 0, km = 0, kmBekannt = true;
+  let summe = 0, anzahl = 0, km = 0, kmBekannt = true, ohneBetrag = 0;
   if (woche)
     for (const a of kandidaten(anfragen, maId, maName)) {   // r3638 TEMPO : nur, wer `derselbe` sein kann (Obermenge, Reihenfolge gleich)
       if (!zaehlt(a) || !derselbe(a, maId, maName)) continue;
@@ -280,13 +280,14 @@ export function tankDerWoche({ anfragen = [], weeks = [], maId = "", maName = ""
       if (!t || periodenKey(t + "T12:00:00", "woche") !== woche) continue;
       tage.add(t);
       summe = rund2(summe + betragDerAnfrage(a));
+      if (!(betragDerAnfrage(a) > 0)) ohneBetrag += 1;   // A4 (23.12) : montant pas encore connu ≠ 0 €
       anzahl += 1;
       const k = kmDerAnfrage(a);
       if (k == null) kmBekannt = false; else km = rund2(km + k);
     }
   const n = tage.size;
   return {
-    woche, summe, tage: n, tageListe: [...tage].sort(), anzahl,
+    woche, summe, ohneBetrag, tage: n, tageListe: [...tage].sort(), anzahl,
     km: kmBekannt ? km : null,
     proTag: n > 0 && summe > 0 ? rund2(summe / n) : null,
   };
@@ -615,7 +616,7 @@ export function tankUnterkunftPruefung({ anfrage = null, anfragen = [], weeks = 
   const betragBasis = Math.max(tank.summe, vergleich.pendelnEuro || 0);
 
   if (tank.tage > 0)
-    gruende.push(`Tank diese Woche: ${euro(tank.summe)} für ${tank.tage} Tag(e)`
+    gruende.push(`Tank diese Woche: ${!tank.ohneBetrag ? euro(tank.summe) : tank.summe > 0 ? `mindestens ${euro(tank.summe)}` : "Betrag noch nicht bekannt"} für ${anzahlText(tank.tage, "Tag", "Tage")}`
       + ` (${tank.anzahl} Anfrage${tank.anzahl === 1 ? "" : "n"})`);
   if (plan.quelle === "plan" && plan.tage > tank.tage && vergleich.bekannt)
     gruende.push(`bei ${plan.tage} geplanten Tagen täglich pendeln ≈ ${euro(vergleich.pendelnEuro)}`);

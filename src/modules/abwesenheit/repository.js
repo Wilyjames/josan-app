@@ -48,12 +48,12 @@
 //  le journal, avant la cloche : c'est ce que S25 et S36 exigent d'elle. Ce
 //  qu'elle perd, c'est le dernier mot.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { offenerVorschussGleicherTag } from "./vorschussTag.js";   // AUDIT2-1113 A2-ma-03 (ligne 51 : la l.54 est prêtée au T06 du 37)
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { zustandNeuLesen } from "../../lib/leseFehler.js"; import { offenerVorschussGleicherTag } from "./vorschussTag.js";   // AUDIT2-1113 A2-ma-03 (ligne 51 : la l.54 est prêtée au T06 du 37)
 import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js"; import { namensSchluessel } from "../../lib/format.js"; import { zurueckziehenFicheFremd } from "./zurueckziehenMaId.js"; import { aenderungFicheFremd } from "./aenderungMaId.js";   // audit ba-16 MA-05 · M3.w12c · ROUGES 1218 (fix:abwesenheit_fremd_maid_1218)
 import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden, auNachreichenFehler, mitAuNachgereicht } from "./logic.js"; import { luAn, LU_SCHALTER } from "./luSchalter.js";   // K3-FIX-MA-AU · 02-H1 : la règle de l'AU nachgereicht, lue par la porte ci-dessous ; P1 P58 (T42 LU) : luSchalter
 import { ueberschneidungVerdikt } from "../antraege/logic.js"; import { aenderungAn, aenderungFehler, entscheidFehler } from "./aenderung.js"; import { aenderungSpur } from "./aenderungSpur.js"; import { entscheidGlockenWegNach } from "./rueckzugGlocke.js"; import { gespraechTerminNach } from "./gespraechTermin.js";   /* M9 L5-v2 (30.11) · C20, C24 */   // T06 (12.11) : imports sur cette ligne, la porte et ses numéros de ligne ne bougent pas
 /** AUDIT FONCTIONS 09.11 ② : la demande n'existe plus sur l'état frais — le geste ne passe pas, et il le DIT. */
-export const ANTRAG_FEHLT_MELDUNG = "Antrag nicht mehr vorhanden — er wurde inzwischen geändert oder entfernt. Nichts wurde entschieden ; bitte die Liste neu laden."; export const ANTRAG_UEBERHOLT_MELDUNG = "Dieser Antrag wurde inzwischen auf einem anderen Gerät entschieden — nichts wurde geändert ; bitte die Liste neu laden.";   // P025-F7
+export const ANTRAG_FEHLT_MELDUNG = "Antrag nicht mehr vorhanden — er wurde inzwischen geändert oder entfernt. Nichts wurde entschieden. Die Liste wird neu geladen."; export const ANTRAG_UEBERHOLT_MELDUNG = "Dieser Antrag wurde inzwischen auf einem anderen Gerät entschieden — nichts wurde geändert. Die Liste wird neu geladen.";   // P025-F7
 
 /** Urlaub/Krank vivent ici — la cle que `setAntraege` ecrit (App.jsx). */
 export const ABWESENHEIT_KEY = "state:antraege";
@@ -161,8 +161,8 @@ const kv = {
   async entscheiden({ id, status, grund = null, jetzt = null, schreibe, erwartet = null } = {}, { vorher = erwartet } = {}) {   // P025-F7 : `vorher` = le statut que le décideur VOYAIT (absent : comportement d'avant, PWA en cache) ; PR-gf-c-15 : `erwartet` (1er argument) = même chose
     const frisch = await frischeListe();
     const a = frisch.find((x) => x && x.id === id) || null;
-    if (!a) return { ok: false, rueckfrage: false, verdikt: null, konflikt: null,
-      antrag: null, antraege: frisch, fehlt: true, meldung: ANTRAG_FEHLT_MELDUNG };   if (vorher != null && a.status !== vorher && a.status !== status) return { ok: false, ueberholt: true, veraltet: true, rueckfrage: false, verdikt: null, konflikt: null, antrag: a, antraege: frisch, fehlt: false, meldung: ANTRAG_UEBERHOLT_MELDUNG };   // P025-F7 : décidé ailleurs depuis le rendu — rien n'est écrit   // AUDIT 09.11 ② : le refus se DIT (App.jsx le montre)
+    if (!a || (vorher != null && a.status !== vorher)) zustandNeuLesen([ABWESENHEIT_KEY]);   // MA-TELEFON 23.12 : l'écran de ce poste a vieilli, il se relit au lieu de le demander à la personne
+    if (!a) return { ok: false, rueckfrage: false, verdikt: null, konflikt: null, antrag: null, antraege: frisch, fehlt: true, meldung: ANTRAG_FEHLT_MELDUNG };   if (vorher != null && a.status !== vorher && a.status !== status) return { ok: false, ueberholt: true, veraltet: true, rueckfrage: false, verdikt: null, konflikt: null, antrag: a, antraege: frisch, fehlt: false, meldung: ANTRAG_UEBERHOLT_MELDUNG };   // P025-F7 : décidé ailleurs depuis le rendu — rien n'est écrit   // AUDIT 09.11 ② : le refus se DIT (App.jsx le montre)
     const konflikt = abwesenheitUeberschneidung(frisch, alsAbwesenheit(a),
       { ignoriereId: a.id });
     // Re-poser le statut qu'une demande porte DEJA n'est pas une seconde

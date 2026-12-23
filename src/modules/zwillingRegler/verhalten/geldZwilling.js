@@ -13,7 +13,7 @@
 //  AUCUN montant de paie : la colonne Lohn n'est jamais lue seule ni montrée ; une position de catégorie Lohn est
 //  écartée des listes de coûts.
 // ============================================================
-import { kostenPositionLabel, kostenQuelleWort } from "../../statistik/logic.js"; import { wirtschaftBefund1215, defizitBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";
+import { prozent } from "../../../lib/format.js"; import { kostenPositionLabel, KOSTEN_QUELLE_WORT } from "../../statistik/logic.js"; import { wirtschaftBefund1215, defizitBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";
 
 export const PROGNOSE_TAGE = 56;
 const LOHN = /lohn|gehalt|paie/i;
@@ -66,8 +66,8 @@ export function zuordnungBefund({ liste = [], heute = "" } = {}) {
       grund: v.offen ? (v.label || "Direkt gewünscht — Baustelle fehlt") : ziel,
       warum: [
         v.offen ? "Das Kostenmodell will diese Kategorie direkt auf eine Baustelle buchen, aber keine Baustelle passt." : kp.zielBaustelle ? "Das Kostenmodell bucht diese Kategorie direkt auf die genannte Baustelle." : "Das Kostenmodell legt diese Kategorie auf alle Baustellen um.",
-        ...(kp.quelle ? [`Quelle: ${kostenQuelleWort(kp.quelle)}`] : []),
-        "Bestätigen, ändern oder ablehnen in der Liste unten.",
+        ...(kp.quelle ? [`Quelle: ${KOSTEN_QUELLE_WORT[kp.quelle] || kp.quelle}`] : []),
+        "Bestätigen, ändern oder ablehnen in der Liste „Vorschläge“ auf dieser Seite.",
       ],
       ton,
     };
@@ -77,7 +77,7 @@ export function zuordnungBefund({ liste = [], heute = "" } = {}) {
     ruhig: !offen.length,
     ruhigText: "Alle Kostenpositionen sind zugeordnet",
     ruhigSub: "Kein Vorschlag wartet auf eine Entscheidung.",
-    sub: "Der Vorschlag folgt dem eingestellten Kostenmodell: direkt auf die genannte Baustelle, sonst in die Umlage. Entschieden wird in der Liste unten.",
+    sub: "Der Vorschlag folgt dem eingestellten Kostenmodell: direkt auf die genannte Baustelle, sonst in die Umlage. Entschieden wird in der Liste „Vorschläge“ auf dieser Seite.",
     zahlen: [
       { n: offen.length, text: "Vorschläge offen", ton: offen.length ? "orange" : "ok" },
       { n: ohneZiel.length, text: "ohne Baustelle", ton: ohneZiel.length ? "rot" : "ok" },
@@ -136,7 +136,7 @@ export function kostenBefund({ posten = [], einsaetze = [], heute = "", von = ""
     if (x.satz != null && x.pt > 0 && genug && med > 0 && x.satz > 2 * med) { ton = "rot"; grund = `${eur0(x.satz)} je Einsatztag — mehr als doppelt so viel wie der Schnitt (${eur0(med)})`; }
     else if (x.letzte > 0 && x.pt === 0) { ton = "orange"; grund = `Kosten laufen weiter (${eur0(x.letzte)} in 14 Tagen), aber kein Einsatztag geplant`; }
     else if (x.pt > 0 && x.satz == null) { ton = "info"; grund = x.gem > 0 ? "Kosten ohne gemessenen Einsatztag — keine Prognose" : "Noch nicht gemessen — keine Prognose"; }
-    else if (x.satz != null) grund = `Prognose aus ${eur0(x.satz)} je Einsatztag × ${x.pt} geplante Tage`;
+    else if (x.satz != null) grund = `Prognose aus ${eur0(x.satz)} je Einsatztag × ${x.pt} ${x.pt === 1 ? "geplanter Tag" : "geplante Tage"}`;
     else grund = "Kein Einsatztag geplant — keine Prognose";
     if (ton === "rot" || ton === "orange") auffaellig += 1;
     return {
@@ -171,6 +171,15 @@ export function kostenBis(z, bis) {
   return Object.entries(k).reduce((s, [t, b]) => (!t || t <= bis ? s + zahl(b) : s), 0);
 }
 
+/** 23.12.2026 — la somme du travail déposée par période (`mitLohnkosten`) entre dans `kosten`, pas dans `kostenJeTag` : « gemessen » l'oubliait
+ *  et montrait un gain là où « Defizite » dit une perte. Le reste sans jour compte ici sous "" (même invariant que `kostenBewegungen`, statistik/wirtschaft.js).
+ *  Une seule règle pour deux appelants : le Planspiel (ville-module-ln-geld) et le Controlling (GeldZwilling.jsx, clé fix:controlling_jahreslohn_1223). */
+export function mitSummeOhneTag(z) {
+  if (!z || !z.kostenJeTag) return z;
+  const ct = (x) => Math.round(zahl(x) * 100), rest = ct(z.kosten) - Object.values(z.kostenJeTag).reduce((s, x) => s + ct(x), 0);
+  return rest ? { ...z, kostenJeTag: { ...z.kostenJeTag, "": (ct(z.kostenJeTag[""]) + rest) / 100 } } : z;
+}
+
 export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von = "", bis = "", ohneLohn = false } = {}) {
   const ende = bis && bis < heute ? bis : heute;
   const { mess, plan } = einsatzTage(einsaetze, { von, bis: ende, heute });
@@ -184,15 +193,15 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
     if (!z.lohnkostenFehlen && erloes > 0) gemGewinn += erloes - kosten;
     if (prog != null && !z.lohnkostenFehlen) progGewinn += prog;
     let ton = "ok", grund;
-    if (pt > 0 && prog != null && prog < 0 && !z.lohnkostenFehlen) { ton = "rot"; minus += 1; grund = `Prognose: ${eur0(prog)} in 8 Wochen (${pt} geplante Tage)`; }
+    if (pt > 0 && prog != null && prog < 0 && !z.lohnkostenFehlen) { ton = "rot"; minus += 1; grund = `Prognose: ${eur0(prog)} in 8 Wochen (${pt} ${pt === 1 ? "geplanter Tag" : "geplante Tage"})`; }
     else if (pt > 0 && erloes <= 0 && kosten > 0) { ton = "orange"; grund = "Kosten laufen, kein Erlös zugeordnet — keine Prognose"; }
     else if (pt > 0 && z.lohnkostenFehlen) { ton = "info"; grund = "Lohn nicht hinterlegt — Prognose wäre zu hoch"; }
     else if (pt > 0 && !mt) { ton = "info"; grund = "Noch nicht gemessen — keine Prognose"; }
-    else if (prog != null) grund = `Prognose ${eur0(prog)} · Marge ${String(progMarge).replace(".", ",")}\u00a0%`;
+    else if (prog != null) grund = `Prognose ${eur0(prog)} · Marge ${prozent(progMarge)}`;
     else grund = pt ? "Keine Prognose" : "Kein Einsatztag geplant";
     return {
       key: b, _w: Math.abs(prog || 0), tag: String(pt), klein: pt === 1 ? "Tag geplant" : "Tage geplant", wer: b,
-      was: erloes > 0 ? `gemessen: ${eur0(erloes - kosten)} · Marge ${String(Math.round(((erloes - kosten) / erloes) * 1000) / 10).replace(".", ",")}\u00a0%` : `gemessen: Kosten ${eur0(kosten)}, kein Erlös`,
+      was: erloes > 0 ? `gemessen: ${eur0(erloes - kosten)} · Marge ${prozent(((erloes - kosten) / erloes) * 100)}` : `gemessen: Kosten ${eur0(kosten)}, kein Erlös`,
       grund, ton,
       warum: [
         `Gemessen bis ${kurz(ende)}: ${mt} Einsatztag${mt === 1 ? "" : "e"}, Erlös ${eur0(erloes)}, Kosten ${eur0(kosten)}.`,
@@ -251,7 +260,7 @@ export function defizitBefund({ zeilen = [] } = {}) {
     ...defizite.map((z) => {
       const u = defizitUrsache(z, { erloesJeTag, anteil });
       return { key: z.baustelle, _w: -zahl(z.gewinn), tag: u.glied, klein: "Glied der Kette", wer: z.baustelle,
-        was: `Verlust ${eur0(z.gewinn)}${z.marge != null ? ` · Marge ${String(z.marge).replace(".", ",")}\u00a0%` : ""}`, grund: `Ursache: ${u.text}`,
+        was: `Verlust ${eur0(z.gewinn)}${z.marge != null ? ` · Marge ${prozent(z.marge)}` : ""}`, grund: `Ursache: ${u.text}`,
         warum: [u.warum, "Kette: Plan → Einsatz → Kosten → Rechnung."], ton: "rot" };
     }),
     ...ohneErloes.map((z) => ({ key: `e|${z.baustelle}`, _w: zahl(z.kosten), tag: "Rechnung", klein: "Glied der Kette", wer: z.baustelle,

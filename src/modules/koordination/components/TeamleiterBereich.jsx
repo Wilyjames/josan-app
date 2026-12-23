@@ -448,7 +448,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
             {anfragenAlleBeantwortet
               ? <div className="okrow">✓ <span>{tt("Alle Anfragen sind beantwortet — nichts offen.")}</span></div>
               : lage !== "offen" ? <div className="warnrow koo-warn" data-anker="koord-anfragen-ungelesen">{tt("Kraftstoff")} · {tt("LN offen")}: {lage === "laedt" ? tt("Wird geladen …") : tt("nicht gemessen")}</div> : <div className="warnrow koo-warn">
-                  {tt("Nicht alle Anfragen beantwortet")}: {kz.kraftstoffOffen} {tt("Kraftstoff")} · {kz.lnOffen} {tt("LN offen")}</div>}
+                  {tt("Nicht alle Anfragen beantwortet")}: {kz.kraftstoffOffen} {tt("Kraftstoff")} · {kz.lnOffen} {tt("LN offen diese Woche")}</div>}
           </div>
         </div>
       </section>
@@ -1286,7 +1286,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                       trace de ce qui avait été visé. Le patron est celui du 🗑
                       des Aufgaben (todo/TodoEcke.jsx:210), déjà utilisé dans ce
                       fichier l.510 — même geste, même question. */}
-                  <button data-anker="teamleiter-ziel-loeschen" data-id={z.id} className="linkbtn" title={tt("Löschen")}
+                  <button aria-label={tt("Löschen")} data-anker="teamleiter-ziel-loeschen" data-id={z.id} className="linkbtn" title={tt("Löschen")}
                     onClick={() => zielLoeschenMitFrage(z, loeschen, toast)}>🗑</button>
                 </div>
               </div>
@@ -1724,7 +1724,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                   {t.deadline && <span>📅 {tt("Frist")}: {tagLbl(t.deadline)}</span>}
                   {t.organisationStatus
                     ? <span>🗂 {tt("Organisation")}: {tt(t.organisationStatus)}{t.organisationDeadline ? ` (${tagLbl(t.organisationDeadline)})` : ""}</span>
-                    : <span className="koo-wartet">⏳ {tt("Organisation noch nicht vorgeschlagen")}</span>}
+                    : ["erledigt", "geprueft", "storniert"].includes(t.status) ? null : <span className="koo-wartet">⏳ {tt("Organisation noch nicht vorgeschlagen")}</span>}
                 </div>
                 {t.organisationStatus === "vorgeschlagen" &&
                   <div className="kf-lt-akt no-print">

@@ -60,7 +60,7 @@ describe("n°378 · chaque export laisse qui et quand", () => {
   it("④ LES SEPT PORTES : chaque export qui se déclare réussi a laissé sa trace", () => {
     const portes = LIGNES
       .map((l, i) => ({ i, l }))
-      .filter(({ l }) => /toast\(tt\("[^"]*(exportiert|Export erstellt)"\)\)/.test(l));
+      .filter(({ l }) => /(?:toast\(|exportGesagt\(toast, )tt\("[^"]*(exportiert|Export erstellt)"\)[,)]/.test(l));
     expect(portes.length).toBe(7);
     const muettes = portes.filter(({ i }) =>
       !LIGNES.slice(Math.max(0, i - 5), i).some((l) => /exportSpur\(/.test(l)));

@@ -1761,7 +1761,7 @@ export function abteilungsKacheln(d = {}) {
     rolle: "lnb", ic: abteilungIc("lnb"), titel: "LN-Management",
     haupt: `${num(ln.offen)} offen`,
     metriken: [
-      { label: "Baustellen gesamt", wert: num(ln.gesamt) },
+      { label: "Baustellen-Tage mit LN-Pflicht", wert: num(ln.gesamt) },
       { label: "abgelehnt", wert: num(ln.abgelehnt), alarm: num(ln.abgelehnt) > 0 },
     ],
     farbe: chip(num(ln.offen)),
@@ -2303,14 +2303,15 @@ export const darfAufgabeZuweisen = (rolle) => !NUR_VORSCHLAG_ROLLEN.includes(Str
 // a des Lose (lvCockpitStand rend null sinon). Alarme = un Los à ≤ 25 % de
 // reste (budget ou position) : il est temps de beantragen le Nachtrag.
 function lvKachel(lv) {
-  const k = lv.knappster;
+  const enge = lv.knappstePosition, b = lv.knappster;
+  const k = enge && (!b || enge.restQuote < b.restQuote) ? { ...enge, position: enge.nr } : b;   // A6 (23.12.) : le plus juste des deux, budget ou position
   return {
     rolle: "projektmanager", ic: abteilungIc("projektmanager"), titel: "LV & Nachträge",
     haupt: anzahlText(num(lv.alarmLose), "Los im Alarm", "Lose im Alarm"),
     metriken: [
       { label: "Positionen ≤ 25 % Rest", wert: num(lv.alarmPositionen), alarm: num(lv.alarmPositionen) > 0 },
       { label: "überschritten", wert: num(lv.ueber), alarm: num(lv.ueber) > 0 },
-      ...(k ? [{ label: `knappstes Los ${k.los}`, wert: `${Math.round(k.restQuote * 100)} % Rest`, alarm: k.restQuote <= 0.25 }] : []),
+      ...(k ? [{ label: `knappstes Los ${k.los}`, wert: `${Math.round(k.restQuote * 100)} % Rest${k.position ? ` (Position ${k.position})` : ""}`, alarm: k.restQuote <= 0.25 }] : []),
     ],
     farbe: num(lv.ueber) > 0 ? "rot" : num(lv.alarmLose) > 0 ? "orange" : "gruen",
   };

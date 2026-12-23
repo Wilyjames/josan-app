@@ -202,7 +202,7 @@ function Stat({ zahl, wort, anker }) {
 }
 
 /** HEUTE IM EINSATZ — die Tatsache des Tages, aus dem Wochenplan. */
-function Heute({ h, onPlan }) {
+function Heute({ h, onPlan, onGehZu }) {
   const MAX = 6;
   const liste = h.baustellen.slice(0, MAX);
   return (
@@ -214,7 +214,7 @@ function Heute({ h, onPlan }) {
       </div>
       {!h.plan ? (
         <p className="sx-leer" data-anker="start.heute.ohne-plan">{tt("Für diese Woche ist noch kein Plan angelegt.")}</p>
-      ) : !h.schichten ? (
+      ) : !h.schichten && !h.baustellen.length ? (
         <p className="sx-leer" data-anker="start.heute.leer">{tt("Heute ist niemand eingeplant.")}</p>
       ) : (<>
         <div className="sx-stats" data-anker="start.heute.zahlen">
@@ -230,13 +230,13 @@ function Heute({ h, onPlan }) {
               <span className="sx-zeit">{b.von ? <>{b.von}<span className="sx-zeit-bis">{b.bis ? `–${b.bis}` : ""}</span></> : b.ohneUhrzeit ? <span className="sx-ohne-uhrzeit">{tt("ohne Uhrzeit")}</span> : "—"}</span>
               <span className="sx-ort"><b>{b.name}</b>{b.kunde ? <span className="sx-ort-k">{b.kunde}</span> : null}{b.nacht ? <span className="sx-ort-k" data-anker="start.heute.nacht">{tt("Nachtschicht seit gestern")}</span> : null}</span>
               <span className="sx-wer"><StartIcon name="leute" groesse={16} /><span>{b.leute}</span></span>
-              {b.unbestaetigt
+              {b.fehlt ? <span className="sx-pille sx-pille-gelb" data-anker="start.heute.fehlt" title={tt("Abwesend gemeldet, noch kein Ersatz im Plan")}><i aria-hidden="true" />{b.fehlt} {tt(b.fehlt === 1 ? "Person fehlt" : "Personen fehlen")}{b.unbestaetigt ? <span data-anker="start.heute.unbestaetigt"> · {b.unbestaetigt} {tt("unbestätigt")}</span> : null}</span> : b.unbestaetigt
                 ? <span className="sx-pille sx-pille-gelb" data-anker="start.heute.unbestaetigt"><i aria-hidden="true" />{b.unbestaetigt} {tt("unbestätigt")}</span>
                 : <span className="sx-pille sx-pille-ok"><StartIcon name="haken" groesse={14} />{tt("bestätigt")}</span>}
             </>);
             return (
               <li key={b.id} className="sx-zeile-li" data-anker="start.heute.baustelle">
-                {onPlan ? <button type="button" className="sx-zeile" onClick={onPlan} title={b.namen.join(", ")}>{inhalt}</button>
+                {onPlan ? <button type="button" className="sx-zeile" onClick={() => { const z = baustelleZiel(h, b); return z ? onGehZu(z) : onPlan(); }} title={b.namen.join(", ")}>{inhalt}</button>
                   : <div className="sx-zeile" title={b.namen.join(", ")}>{inhalt}</div>}
               </li>);
           })}
@@ -438,7 +438,7 @@ export default function Lage({
 
       {(heute || zeilen.length) ? (
         <div className={"sx-raster" + (heute && zeilen.length ? "" : " sx-raster-eins")}>
-          {heute ? <Heute h={heute} onPlan={planTuer} /> : null}
+          {heute ? <Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} /> : null}
           {zeilen.length ? <Erledigen zeilen={zeilen} onGehZu={onGehZu} {...(wahr ? { ruhig } : {})} /> : null}
         </div>
       ) : null}
@@ -595,6 +595,6 @@ export function radarOeffnenErlaubt(drole, karte = null) {
 
 // M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
 function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; } import { heuteBueroDazu } from "../../v2/ansicht/heuteBuero/HeuteBuero.jsx";   // K-HEUTE-BUERO (D9) : concept:v2_heute_buero_1219 + concept:v2_echte_daten_1217 (AUS : l'élément tel quel) — import en bas
-import { lageSichtErlaubt } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
+import { lageSichtErlaubt, baustelleZiel } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
 import ZwillingAccueil from "../../zwillingRegler/raccord7/ZwillingAccueil.jsx"; import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js"; import EntlastenFalte, { EntlastenGruppe, EntlastenGruss } from "../../../components/EntlastenFalte.jsx";   // Z1 raccordement 7 (13.12) : import en bas (les lignes du haut sont citées par numéro)
 import Leitstand from "../../zwillingRegler/leitstand/Leitstand.jsx"; import ProfilZieleVoll from "../../zwillingRegler/leitstand/ProfilZieleVoll.jsx"; import { leitstandAn } from "../../zwillingRegler/leitstand/schalter.js"; import NachZahlen from "../../../components/NachZahlen.jsx";   // Z1 corrections après l'audit (13.12) : clé zwilling:leitstand_voll_1213 (AUS : la Lage d'hier) — import en bas

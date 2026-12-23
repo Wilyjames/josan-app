@@ -61,12 +61,12 @@
    ]
   },
   "src/modules/zwillingRegler/q2/zieleDesTages.js": {
-   "lignes": 55,
+   "lignes": 64,
    "tranches": [
     [
      1,
-     55,
-     "Pure Ableitung der Tagesziele: kompassFuerProfil + regelkreisLesen + profilRegelkreis für drole; liefert Ziele in Abweichung, Aktionen mit Zeilentext und erste Thema-ID; uebernehmbar nur wenn Tag nicht in Zukunft; schreibt nichts selbst, Übernahme in Geplant nur per menschlicher Geste (geplantZusatz)."
+     64,
+     "Pure Ableitung der Tagesziele: kompassFuerProfil + regelkreisLesen + profilRegelkreis für drole; liefert Ziele in Abweichung, Aktionen mit Zeilentext und erste Thema-ID; uebernehmbar nur wenn Tag nicht in Zukunft; schreibt nichts selbst, Übernahme in Geplant nur per menschlicher Geste (geplantZusatz). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -286,7 +286,7 @@
     [
      1,
      63,
-     "Anzeige Machbarkeit und Kraftstoff je kommender KW im Vorausblick: Kacheln aus machbarkeitKachel/kraftstoffKachel, Hinweis mit Nenner-Hotfix; reine Darstellung ohne Lese- oder Schreibzugriff."
+     "Anzeige Machbarkeit und Kraftstoff je kommender KW im Vorausblick: Kacheln aus machbarkeitKachel/kraftstoffKachel, Hinweis mit Nenner-Hotfix; reine Darstellung ohne Lese- oder Schreibzugriff. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -911,7 +911,7 @@
     [
      1,
      112,
-     "Startbildschirm Lage plus Mein Zwilling: GewichtKarte zeigt profilGewicht (eigene vs. gesamte blockierte Stunden/Fälle, Anteil), ProfilRegelkreis falls Etappe-4-Schalter aus, bettet MeinZwilling lazy per faul ein (dessen eigene Gesten); hier selbst keine Schreibung."
+     "Startbildschirm Lage plus Mein Zwilling: GewichtKarte zeigt profilGewicht (eigene vs. gesamte blockierte Stunden/Fälle, Anteil), ProfilRegelkreis falls Etappe-4-Schalter aus, bettet MeinZwilling lazy per faul ein (dessen eigene Gesten); hier selbst keine Schreibung. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

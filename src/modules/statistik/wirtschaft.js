@@ -472,7 +472,7 @@ export function wirtschaftsAlarme({ rows = [], nichtZugeordnet = 0,
         text: `${r.baustelle}: aktuell ${prozent(r.marge)} Marge, aber die Prognose fällt auf ${prozent(r.prognose.marge)} — Gegensteuern jetzt.` });
     if (r.status && r.status.stufe === "rot" && !r.entscheidungenOffen)
       alarme.push({ typ: "rot_ohne_entscheidung", baustelle: r.baustelle, prio: "wichtig",
-        text: `${r.baustelle} ist rot — und ohne offene Entscheidung (Regel 13).` });
+        text: `${r.baustelle} ist rot, aber es gibt keine offene Entscheidung dazu.` });
     if (r.erloesOffen > 0 && (!(r.erloes > 0) || r.erloesOffen >= r.erloes * 0.1))
       alarme.push({ typ: "erloes_offen", baustelle: r.baustelle, prio: "info",
         text: `${r.baustelle}: ${euro(r.erloesOffen)} Erlöse noch nicht gesichert.` });
@@ -944,8 +944,7 @@ export function budgetAbweichung({ projekte = [], zeilen = [] } = {}) {
     const anrs = new Set((p.anrs || []).map(norm).filter(Boolean));
     const zugeordnet = new Set((p.baustellen || []).map(norm).filter(Boolean));
     const titel = norm(p.titel);
-    const budget = p.budget && p.budget.gesamt != null && p.budget.gesamt !== ""
-      ? +p.budget.gesamt : null;
+    const budget = p.budget && +p.budget.gesamt > 0 ? +p.budget.gesamt : null;   // A6 (23.12.) : 0 € ist kein Budget, sondern ein leeres Feld
     for (const z of (Array.isArray(zeilen) ? zeilen : [])) {
       const k = norm(z && z.baustelle);
       if (!k) continue;

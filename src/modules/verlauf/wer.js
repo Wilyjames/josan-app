@@ -71,6 +71,12 @@ export function werMail(text) {
   return istNurMail(t) ? t : "";
 }
 
+// A6 (23.12.2026) : le serveur écrit « administrator », l'app dit « Administrator ». La table des rôles, avec aussi
+// les noms du serveur : le même mot à l'écran et dans le CSV.
 import { DROLE_LABEL } from "../../lib/roles.js"; import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
-/** Le profil d'une entrée, en mot d'écran : un drole de l'app, ou le nom de rôle du serveur (« geschaeftsfuehrung » → « Geschäftsführung »). */
-export const rolleWort = (r) => DROLE_LABEL[r] || DROLE_LABEL[ROLLE_ZU_DROLE[r]] || r;
+export const ROLLEN_WORT = Object.freeze({
+  ...Object.fromEntries(Object.entries(ROLLE_ZU_DROLE).map(([rolle, drole]) => [rolle, DROLE_LABEL[drole] || (drole === "mitarbeiter" ? "Mitarbeiter" : drole)])),
+  ...DROLE_LABEL,
+});
+/** Le profil d'une entrée, en mot d'écran (S2) : la même table. */
+export const rolleWort = (r) => ROLLEN_WORT[r] || r;

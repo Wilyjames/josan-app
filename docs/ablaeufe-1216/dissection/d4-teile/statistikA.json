@@ -77,17 +77,17 @@
    ]
   },
   "src/modules/statistik/components/DatevEinstellungen.jsx": {
-   "lignes": 74,
+   "lignes": 77,
    "tranches": [
     [
      1,
-     40,
-     "Brouillon local des réglages DATEV (Berater, Mandant, WJ-Beginn, Sachkontenlänge, SKR, comptes par catégorie) ; « Vorschlag » remplit les comptes vides par skrVorschlag sans écrire ; speichern (l.35) appelle statistikRepository.datevEinstellungenSetzen (l.37) → sSet state:statistik.einstellungen.datev + Verlauf datev_einstellungen_gesetzt (repository.js:996)."
+     43,
+     "Brouillon local des réglages DATEV (Berater, Mandant, WJ-Beginn, Sachkontenlänge, SKR, comptes par catégorie) ; « Vorschlag » remplit les comptes vides par skrVorschlag sans écrire ; speichern (l.35) appelle statistikRepository.datevEinstellungenSetzen (l.37) → sSet state:statistik.einstellungen.datev + Verlauf datev_einstellungen_gesetzt (repository.js:996). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     41,
-     74,
-     "Rendu du panneau <details> : champs désactivés si !darf (darf = darfSchreiben('kosten') passé par StatistikBereich.jsx:1273), liste des champs manquants (datevKopfFehlt) et boutons « Vorschlag … für leere Kategorien » / « Speichern » affichés seulement si darf ; aucun signal émis."
+     44,
+     77,
+     "Rendu du panneau <details> : champs désactivés si !darf (darf = darfSchreiben('kosten') passé par StatistikBereich.jsx:1273), liste des champs manquants (datevKopfFehlt) et boutons « Vorschlag … für leere Kategorien » / « Speichern » affichés seulement si darf ; aucun signal émis. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -122,7 +122,7 @@
     [
      1,
      109,
-     "Zeile.aendern (l.73) : changer le Kostenmodell d'une catégorie demande frage() (catégorie, ancienne/nouvelle règle, nb positions, montant) puis appelle setzen = st.kostenmodellSetzen (l.90) → statistikRepository.kostenmodellSetzen (repository.js:192) qui écrit state:statistik.einstellungen.kostenmodell + Verlauf kostenmodell_gesetzt ; refus → la liste reprend sa valeur."
+     "Zeile.aendern (l.73) : changer le Kostenmodell d'une catégorie demande frage() (catégorie, ancienne/nouvelle règle, nb positions, montant) puis appelle setzen = st.kostenmodellSetzen (l.90) → statistikRepository.kostenmodellSetzen (repository.js:192) qui écrit state:statistik.einstellungen.kostenmodell + Verlauf kostenmodell_gesetzt ; refus → la liste reprend sa valeur. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      110,
@@ -132,7 +132,7 @@
     [
      211,
      301,
-     "KostenInventar : darf = darfSchreiben('kosten', drole, schreibRechte) (l.226), mois affiché pour le verrou, inventaire calculé par kostenInventar (logic.js) ; passe st.kostenmodellSetzen/kostenmodellZuruecksetzen à chaque ligne (l.289). Aucun signal (glocke) émis pour un changement qui déplace des milliers d'euros."
+     "KostenInventar : darf = darfSchreiben('kosten', drole, schreibRechte) (l.226), mois affiché pour le verrou, inventaire calculé par kostenInventar (logic.js) ; passe st.kostenmodellSetzen/kostenmodellZuruecksetzen à chaque ligne (l.289). Aucun signal (glocke) émis pour un changement qui déplace des milliers d'euros. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -142,7 +142,7 @@
     [
      1,
      100,
-     "Imports et utilitaires : kostenZuordnen (befehle.metier.js) l.26, statistikRepository/monatsWache l.37, DatevEinstellungen l.80 ; akteurName, zahl/kostenFormWerte/verteilungAnzeige (lecture du formulaire), tabSpeicher (sessionStorage). Aucune écriture."
+     "Imports et utilitaires : kostenZuordnen (befehle.metier.js) l.26, statistikRepository/monatsWache l.37, DatevEinstellungen l.80 ; akteurName, zahl/kostenFormWerte/verteilungAnzeige (lecture du formulaire), tabSpeicher (sessionStorage). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      101,
@@ -157,12 +157,12 @@
     [
      396,
      560,
-     "ZuordnungTab : darf = darfSchreiben('kosten') l.408 ; entscheide (l.436) → kostenZuordnen (befehle.metier.js:273, l.455) après monatsWache ; alleAnnehmen (l.469) boucle kostenZuordnen 'bestaetigt' (l.499) ; alleZuruecksetzen (l.520) motif obligatoire → statistikRepository.zuordnungenZuruecksetzen (l.543) ; l.434 n'est qu'un Set.delete de sélection."
+     "ZuordnungTab : darf = darfSchreiben('kosten') l.408 ; entscheide (l.436) → kostenZuordnen (befehle.metier.js:273, l.455) après monatsWache ; alleAnnehmen (l.469) boucle kostenZuordnen 'bestaetigt' (l.499) ; alleZuruecksetzen (l.520) motif obligatoire → statistikRepository.zuordnungenZuruecksetzen (l.543) ; l.434 n'est qu'un Set.delete de sélection. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      561,
      740,
-     "massenEntscheid (l.561) → zuordnungenEntscheiden (l.579) pour la sélection ou tout (bestätigt / abgelehnt avec motif) ; rendu des boutons de masse (l.601-620) si darfKosten et de la liste ; ZuordnungItem (l.662) : boutons Vorschlag annehmen / Manuell zuordnen / Ablehnen → pauschal / Zurücksetzen → onEntscheide."
+     "massenEntscheid (l.561) → zuordnungenEntscheiden (l.579) pour la sélection ou tout (bestätigt / abgelehnt avec motif) ; rendu des boutons de masse (l.601-620) si darfKosten et de la liste ; ZuordnungItem (l.662) : boutons Vorschlag annehmen / Manuell zuordnen / Ablehnen → pauschal / Zurücksetzen → onEntscheide. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      741,
@@ -172,17 +172,17 @@
     [
      916,
      1113,
-     "NachtragErloesStreifen lit projekteRepository (lecture seule) ; RentabilitaetTab : vue export (rentabilitaetExportSicht), herkunftKnopf (état local), csv() téléchargement, modèle KPI/pauschalHinweis ; long commentaire sur le typage des toasts. Aucune écriture."
+     "NachtragErloesStreifen lit projekteRepository (lecture seule) ; RentabilitaetTab : vue export (rentabilitaetExportSicht), herkunftKnopf (état local), csv() téléchargement, modèle KPI/pauschalHinweis ; long commentaire sur le typage des toasts. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1114,
      1240,
-     "Exports PDF/Excel (erzeugePremiumPdf/Excel, fichiers locaux), datevLohn (l.1195) ne fait que naviguer vers Lohn › Monat (paie, hors dissection), datevBuchungen (l.1215) construit le Buchungsstapel EXTF depuis state:finanzen/rechnreg/Kosten et le télécharge ; analyse (l.1237) pose DEFIZIT_SEL en sessionStorage (l.1238) puis goto('defizit')."
+     "Exports PDF/Excel (erzeugePremiumPdf/Excel, fichiers locaux), datevLohn (l.1195) ne fait que naviguer vers Lohn › Monat (paie, hors dissection), datevBuchungen (l.1215) construit le Buchungsstapel EXTF depuis state:finanzen/rechnreg/Kosten et le télécharge ; analyse (l.1237) pose DEFIZIT_SEL en sessionStorage (l.1238) puis goto('defizit'). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1241,
      1495,
-     "Rendu de l'onglet Rentabilität : RechnungZeitraumVorschlag (l.1244), barre d'export, DatevEinstellungen avec darf (l.1273), bandeau Pauschal-Umlage, NachtragErloesStreifen, avertissements Lohn/Miete, tableau par Baustelle avec bouton Analysieren (l.1391), KundenAuswertung, seaux ohne Baustelle, erreur de dépôt Lohnkosten ; sortLabel."
+     "Rendu de l'onglet Rentabilität : RechnungZeitraumVorschlag (l.1244), barre d'export, DatevEinstellungen avec darf (l.1273), bandeau Pauschal-Umlage, NachtragErloesStreifen, avertissements Lohn/Miete, tableau par Baustelle avec bouton Analysieren (l.1391), KundenAuswertung, seaux ohne Baustelle, erreur de dépôt Lohnkosten ; sortLabel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1496,
@@ -192,7 +192,7 @@
     [
      1601,
      1740,
-     "Champs du formulaire (catégorie, libre, Kostenart Betrag/Satz, Einheit, Datum, Baustelle, Verteilung depuis KOSTEN_WIRKUNG, Aufteilung en % avec total vivant, Leistungszeitraum, Rhythmus) ; bouton Speichern/Korrektur visible si darf (l.1731). Saisie locale seulement."
+     "Champs du formulaire (catégorie, libre, Kostenart Betrag/Satz, Einheit, Datum, Baustelle, Verteilung depuis KOSTEN_WIRKUNG, Aufteilung en % avec total vivant, Leistungszeitraum, Rhythmus) ; bouton Speichern/Korrektur visible si darf (l.1731). Saisie locale seulement. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1741,
@@ -207,7 +207,7 @@
     [
      2059,
      2176,
-     "Routage StatistikBereich : periode mémorisée par periodeSchreiben en sessionStorage (l.2069), ctx avec setFin (prop App.jsx:5913), squelette/erreur de lecture ; statzuord = KostenInventar + ZuordnungTab, rentab = WirtschaftCockpit + RentabilitaetTab, statkosten = KostenTab, defizit = Wirtschaft + ErloesSchirm (ln) ; useFirmenKosten (calcul)."
+     "Routage StatistikBereich : periode mémorisée par periodeSchreiben en sessionStorage (l.2069), ctx avec setFin (prop App.jsx:5913), squelette/erreur de lecture ; statzuord = KostenInventar + ZuordnungTab, rentab = WirtschaftCockpit + RentabilitaetTab, statkosten = KostenTab, defizit = Wirtschaft + ErloesSchirm (ln) ; useFirmenKosten (calcul). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -247,32 +247,32 @@
     [
      1,
      110,
-     "Imports (entscheidungUmsetzen befehle.metier l.20, entscheidungRepository/wirtschaftRegelnRepository, alarmGlocken, notificationsRepository) ; kraftstoffModusWort ; WirtschaftCockpit lit les décisions et les règles (useQuery l.80-81) et signale au jumeau les échéances de décisions par useSinnMelden('statistik_entscheidungen') l.82 (sous zwilling:alle_sinne_1213) ; lit state:projekte (l.101)."
+     "Imports (entscheidungUmsetzen befehle.metier l.20, entscheidungRepository/wirtschaftRegelnRepository, alarmGlocken, notificationsRepository) ; kraftstoffModusWort ; WirtschaftCockpit lit les décisions et les règles (useQuery l.80-81) et signale au jumeau les échéances de décisions par useSinnMelden('statistik_entscheidungen') l.82 (sous zwilling:alle_sinne_1213) ; lit state:projekte (l.101). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      111,
      254,
-     "Calculs : Verwaltungspauschale par règle (l.113), Kennzahlen non confirmées / heures, fehlendBy (Erlös manquant, Forderungen, Lohn vorläufig, Kraftstoff estimé), pilotUebersicht, wirtschaftsAlarme (l.203) ; l'effet l.238 bâtit un lot de cloches à id déterministe stat-alarm:<rôle>:<typ>:<baustelle> pour STATISTIK_ALARM_EMPFAENGER et le met de côté (alarmGlockenVormerken l.251)."
+     "Calculs : Verwaltungspauschale par règle (l.113), Kennzahlen non confirmées / heures, fehlendBy (Erlös manquant, Forderungen, Lohn vorläufig, Kraftstoff estimé), pilotUebersicht, wirtschaftsAlarme (l.203) ; l'effet l.238 bâtit un lot de cloches à id déterministe stat-alarm:<rôle>:<typ>:<baustelle> pour STATISTIK_ALARM_EMPFAENGER et le met de côté (alarmGlockenVormerken l.251). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      255,
      348,
-     "regelnSpeichern (l.255) valide les seuils puis wirtschaftRegelnRepository.setzen (l.281) ; darfRegeln = darfSchreiben('kosten', drole) l.293 SANS la matrice réglée ; regelnZuruecksetzen (l.294) motif obligatoire → zuruecksetzen (l.311) ; alarmOeffnen défile vers la ligne du pilotage (navigation)."
+     "regelnSpeichern (l.255) valide les seuils puis wirtschaftRegelnRepository.setzen (l.281) ; darfRegeln = darfSchreiben('kosten', drole) l.293 SANS la matrice réglée ; regelnZuruecksetzen (l.294) motif obligatoire → zuruecksetzen (l.311) ; alarmOeffnen défile vers la ligne du pilotage (navigation). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      349,
      498,
-     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491)."
+     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      499,
      656,
-     "BaustellenDetail : stufen d'Erlös, ursachenAusVergleich, Kennzahlen, simulation locale ; darfEntscheiden = 'entscheidung' (l.555), darfVorschlagen = 'entscheidung_vorschlag' (l.558) ; vorschlagen (l.559) → entscheidungRepository.vorschlagen (l.561) ; statusWechsel (l.566) motif si Abgelehnt/retour → entscheidungUmsetzen (l.592) ; korrigieren (l.638) → entscheidungRepository.korrigieren (l.644)."
+     "BaustellenDetail : stufen d'Erlös, ursachenAusVergleich, Kennzahlen, simulation locale ; darfEntscheiden = 'entscheidung' (l.555), darfVorschlagen = 'entscheidung_vorschlag' (l.558) ; vorschlagen (l.559) → entscheidungRepository.vorschlagen (l.561) ; statusWechsel (l.566) motif si Abgelehnt/retour → entscheidungUmsetzen (l.592) ; korrigieren (l.638) → entscheidungRepository.korrigieren (l.644). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      657,
      866,
-     "Rendu du détail : Kostenstruktur vs médiane, niveaux d'Erlös, Ursachen, Entscheidungscenter : boutons → nächster Status (l.781), 📏 Wirkung erfassen (l.785), ✗ Ablehnen (l.786), ↩ Ablehnung aufheben (l.789), ✏ Messung korrigieren (l.792) sous darfEntscheiden ; ✏ Vorschlag korrigieren (l.796) sous darfVorschlagen ; formulaires de proposition/correction (Vorschlagen l.861)."
+     "Rendu du détail : Kostenstruktur vs médiane, niveaux d'Erlös, Ursachen, Entscheidungscenter : boutons → nächster Status (l.781), 📏 Wirkung erfassen (l.785), ✗ Ablehnen (l.786), ↩ Ablehnung aufheben (l.789), ✏ Messung korrigieren (l.792) sous darfEntscheiden ; ✏ Vorschlag korrigieren (l.796) sous darfVorschlagen ; formulaires de proposition/correction (Vorschlagen l.861). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ],
     [
      867,
@@ -779,8 +779,8 @@
    "id": "statistik.datevEinstellungenSetzen",
    "titre_de": "DATEV-Einstellungen (Buchungsstapel) speichern",
    "appels": [
-    "src/modules/statistik/components/DatevEinstellungen.jsx:37",
-    "src/modules/statistik/components/DatevEinstellungen.jsx:69",
+    "src/modules/statistik/components/DatevEinstellungen.jsx:40",
+    "src/modules/statistik/components/DatevEinstellungen.jsx:72",
     "src/modules/statistik/repository.js:996"
    ],
    "ecrit": [
@@ -1748,7 +1748,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1232"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1234"
    },
    "erkennung": {
     "heute": "src/modules/statistik/components/DatevEinstellungen.jsx:27 (datevKopfFehlt, « unvollständig » au rendu seulement)",
@@ -1775,7 +1775,7 @@
    "kette": "rien ne le démarre : l'export DATEV (StatistikBereich.jsx:1215) reste un téléchargement manuel",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1232",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1234",
      "plafond": "export refusé si l'en-tête manque",
      "quoi": "buchungsstapelExtf rend ok=false"
     }
@@ -1797,7 +1797,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
-      "daten": "skrVorschlag(d.skr) (src/modules/statistik/components/DatevEinstellungen.jsx:33) et DATEV_KATEGORIEN",
+      "daten": "skrVorschlag(d.skr) (src/modules/statistik/components/DatevEinstellungen.jsx:36) et DATEV_KATEGORIEN",
       "schwelle": "ne remplir seul que les comptes vides avec la proposition SKR ; Berater/Mandant restent humains",
       "sichtbar": "Verlauf datev_einstellungen_gesetzt avec vorher/nachher",
       "zurueck": "fehlt (aucun retour : on ressaisit)"

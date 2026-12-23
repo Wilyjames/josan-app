@@ -28,6 +28,7 @@ import { personalEingabeAusApp } from "../../modules/v2/personal/lesen/quellen.j
 import { antwortPruefen } from "../../modules/v2/personal/antwortTor.js";
 import { GELESEN, IMMER, person, bedarf } from "../../modules/v2/personal/__tests__/_welt.js";
 import { welt09 } from "../../modules/v2/szenario/__tests__/_welt09.js";
+import { _ladephaseSetzen } from "../../lib/ladephase.js";
 
 const geladen = () => { const m = globalThis.__vitest_worker__?.evaluatedModules?.fileToModulesMap; return m && typeof m.keys === "function" ? [...m.keys()].map(String) : []; };
 afterAll(() => { const l = geladen(); expect(l.length).toBeGreaterThan(3); expect(l.filter((f) => /lohn|backendFlag|lib\/woche\.js/i.test(f))).toEqual([]); });
@@ -86,7 +87,13 @@ describe("§5.5 · cartes terrain — jamais « Real festgestellt » sans source
     AUS(); expect(terrain()).toBe(an);
   });
   it("② source manquante : « Wochenplan: nicht gelesen », ni « Real festgestellt » ni « kein Einsatz », 0 [data-v2-kopie]", () => {
-    const t = terrain();
+    // 23.12 (e8232e07986) : au démarrage la première lecture court encore — « wird geladen … », et rien d'autre : ni « nicht gelesen », ni réel, ni vide.
+    _ladephaseSetzen(Date.now()); const start = terrain();
+    expect(start).toContain("Wochenplan: wird geladen …");
+    expect(start).not.toContain("nicht gelesen");
+    expect(start).not.toContain("Real festgestellt");
+    expect(start).not.toContain("Heute ist kein Einsatz");
+    _ladephaseSetzen(0); const t = terrain();   // démarrage passé
     expect(t).toContain('data-v2-arbeitsstand="nicht_gelesen"');
     expect(t).toContain("Wochenplan: nicht gelesen");
     expect(t).toContain("Wochenplan nicht gelesen: keine Aussage über die Einsätze von heute.");

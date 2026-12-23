@@ -25,7 +25,7 @@ const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && 
  */
 export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new Date(), aktionName = (c) => c } = {}) {
   const buch = neuesBuch({ abteilungId: "ln", spanne });
-  const stichtag = stichtagVon(spanne, jetzt);
+  const stichtag = stichtagVon(spanne, jetzt); const lnFehltAm = (t) => !t.ln && t.datum <= stichtag;   // A6 23.12 : la règle de la clôture (l. « ende ») vaut aussi pour les lignes et la tuile — un jour à venir ne manque pas
   const lnState = welt.lnState || {};
   const anfragen = (welt.anfragen || []).filter(Boolean);
   const klaerung = (welt.klaerung || []).filter(Boolean);
@@ -84,14 +84,14 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
     const tage = B.tage.sort((a, b) => a.datum.localeCompare(b.datum));
     const aktiv = tage.filter((t) => !t.storniert);
     tageN += aktiv.length; storniertN += tage.length - aktiv.length;
-    lnDa += aktiv.filter((t) => t.ln).length; lnFehlt += aktiv.filter((t) => !t.ln).length; reDa += aktiv.filter((t) => t.re).length;
+    lnDa += aktiv.filter((t) => t.ln).length; lnFehlt += aktiv.filter(lnFehltAm).length; reDa += aktiv.filter((t) => t.re).length;
     const bloecke = [];
     if (spanne.art === "jahr") {
-      const monate = nachMonat(tage, (t) => t.datum).map(([mo, l]) => { const a = l.filter((t) => !t.storniert); return { monat: monatLabelDe(mo), tage: a.length, ln: a.filter((t) => t.ln).length, fehlt: a.filter((t) => !t.ln).length, re: a.filter((t) => t.re).length, storniert: l.length - a.length }; });
+      const monate = nachMonat(tage, (t) => t.datum).map(([mo, l]) => { const a = l.filter((t) => !t.storniert); return { monat: monatLabelDe(mo), tage: a.length, ln: a.filter((t) => t.ln).length, fehlt: a.filter(lnFehltAm).length, re: a.filter((t) => t.re).length, storniert: l.length - a.length }; });
       bloecke.push(tabelle(buch, { titel: "Monat für Monat", spalten: [["Monat", "monat"], ["Einsatztage", "tage", "zahl"], ["LN vorhanden", "ln", "zahl"], ["LN fehlt", "fehlt", "zahl"], ["RE", "re", "zahl"], ["Storniert", "storniert", "zahl"]], objekte: monate }));
     } else {
       bloecke.push(tabelle(buch, { titel: "Tag für Tag", spalten: [["Datum", "datum", "datum"], ["ANR", "anr"], ["Uhrzeit", "uhrzeit"], ["Tag", "_tag"], ["Leistungsnachweis", "_ln"], ["Herkunft", "lnHerkunft"], ["Datei", "lnName"], ["Rechnung erwartet", "_re"], ["Rechnung", "rechnung"]],
-        objekte: tage.map((t) => ({ ...t, _tag: t.storniert ? "storniert" : (t.status || "geplant"), _ln: t.storniert ? "entfällt" : t.ln ? `vorhanden${t.lnStatus ? " (" + t.lnStatus + ")" : ""}` : "fehlt", _re: t.storniert ? "entfällt" : jaNein(t.re) })) }));
+        objekte: tage.map((t) => ({ ...t, _tag: t.storniert ? "storniert" : (t.status || "geplant"), _ln: t.storniert ? "entfällt" : t.ln ? `vorhanden${t.lnStatus ? " (" + t.lnStatus + ")" : ""}` : lnFehltAm(t) ? "fehlt" : "noch nicht fällig", _re: t.storniert ? "entfällt" : jaNein(t.re) })) }));
     }
     const meineAnfragen = anfragen.filter((a) => a && (clean(a.titel).toLowerCase() === B.titel.toLowerCase() || (a.anr && B.anr.has(a.anr)) || (a.key && B.keys.has(a.key))) && imZeitraum(dat(a, "createdAt", "ts"), spanne));
     if (meineAnfragen.length) bloecke.push(tabelle(buch, { titel: "Angeforderte Leistungsnachweise", spalten: [["Datum", "_datum", "datum"], ["ANR", "anr"], ["Status", "status"], ["Mahnungen", "_mahn", "zahl"], ["Empfänger", "_empf"], ["Angefordert von", "wer"], ["Erledigt am", "erledigtAm", "datum"]],
@@ -103,7 +103,7 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
       ["LN-Quote", aktiv.length ? Math.round(100 * aktiv.filter((t) => t.ln).length / aktiv.length) + " %" : "—"], ["Rechnungen erwartet", aktiv.filter((t) => t.re).length],
       ["Rechnungen zugeordnet", tage.filter((t) => t.rechnung).length], ["Anforderungen", meineAnfragen.length], ["Klärungsfälle", meineKl.length],
     ]));
-    objekte.push(objekt({ art: "baustelle", id: B.titel, titel: B.titel, untertitel: [B.anr.size ? "ANR " + [...B.anr].join(", ") : "", `${aktiv.length} Einsatztag(e)`].filter(Boolean).join(" · "), bloecke }));
+    objekte.push(objekt({ art: "baustelle", id: B.titel, titel: B.titel, untertitel: [B.anr.size ? "ANR " + [...B.anr].join(", ") : "", anzahlText(aktiv.length, "Einsatztag", "Einsatztage")].filter(Boolean).join(" · "), bloecke }));
     for (const t of aktiv) {
       if (t.ln) { if (t.lnDatei) anlagen.push(anlage({ name: t.lnName || `LN ${B.titel} ${tagLabel(t.datum)}`, art: "Leistungsnachweis", datum: t.datum, wer: t.lnHerkunft, dateiId: t.lnDatei, objekt: B.titel })); continue; }
       if (t.datum > stichtag) continue;

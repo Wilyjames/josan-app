@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { antriebImArbeiter, ANLAUF_MS } from '../arbeiter.js'
-import { leiheNeu, leihen, speicherVon } from '../leihe.js'
+import { leiheNeu, leihen, speicherVon, rechteLeihen, rechteGeliehen } from '../leihe.js'
+import { rechteRoh, setRechteZeilen, setRechteKatalog, liveRollen } from '../../../../lib/rechteSpeicher.js'
 import { Speicher, huelleAnziehen } from '../../direkt/arbeiter/huelle.js'
 import { jeton, sitzungSetzen, fragenSetzen, sitzungJetzt, ohneErneuern } from '../../direkt/arbeiter/zugang.js'
 import { istLesen, nurLesen, createClient } from '../../direkt/arbeiter/klient.js'
@@ -35,8 +36,8 @@ describe('der Motor im Worker, von der Seite gesehen', () => {
     w.karte({ a: 'aus' }); await w.A.wecken(new Set(['uhr'])); expect(w.art('karte')).toEqual([{ art: 'karte', karte: { a: 'aus' } }]); expect(w.W.post.at(-1).art).toBe('wecken'); w.A.stop()
   })
   it('ein Wert kommt einmal und bleibt ; „wird gelesen“ ist kein Stand', async () => {
-    const w = welt(); await ruhig(); w.sag({ art: 'gib', neu: [['D1', 1], ['D2', 2]], p: { gelesen: 5, erst: true, werte: null } }); expect(w.o.gib.mock.calls[0][0]).toMatchObject({ gelesen: 5, erst: true }); expect(w.A.stand()).toBe(null)
-    w.sag({ art: 'gib', neu: [['D2', 3]], p: { gelesen: 6, werte: null } }); const p = w.o.gib.mock.calls[1][0]; expect([...p.werte]).toEqual([['D1', 1], ['D2', 3]]); expect(w.A.stand()).toBe(p)
+    const w = welt(); await ruhig(); w.sag({ art: 'gib', neu: [{ n: 'D1', t: '1' }, { n: 'D2', t: '2' }], p: { gelesen: 5, erst: true, werte: null } }); expect(w.o.gib.mock.calls[0][0]).toMatchObject({ gelesen: 5, erst: true }); expect(w.A.stand()).toBe(null)
+    w.sag({ art: 'gib', neu: [{ n: 'D2', t: '3' }], p: { gelesen: 6, werte: null } }); const p = w.o.gib.mock.calls[1][0]; expect([...p.werte]).toEqual([['D1', 1], ['D2', 3]]); expect(w.A.stand()).toBe(p)
     w.sag({ art: 'ruf', name: 'gibDran', x: { dran: 1 } }); w.sag({ art: 'fortschritt', n: 1, von: 4 }); expect(w.o.gibDran).toHaveBeenCalledWith({ dran: 1 }); expect(w.o.fortschritt).toHaveBeenCalledWith(1, 4)
     w.sag({ art: 'frage', id: 1, was: 'inZweiZeiten' }); await ruhig(); expect(w.art('antwort')).toEqual([{ art: 'antwort', id: 1, wert: 'wieder' }]); const t = w.A.tabellen(); await ruhig(); w.sag({ art: 'tabellen', t: ['x'] }); expect(await t).toEqual(['x']); w.A.stop()
   })
@@ -52,6 +53,12 @@ describe('der Motor im Worker, von der Seite gesehen', () => {
     const w = welt(o), t = w.A.tabellen(); w.A.wecken(); w.A.wecken(new Set(['uhr'])); await ruhig(); kaputt(w); await ruhig()
     expect(w.hier).toHaveBeenCalledTimes(1); expect(w.H.wecken.mock.calls.map(([x]) => x && [...x])).toEqual([undefined, ['uhr']]); expect(await t).toEqual(['t']); expect(w.A.stand()).toBe('hier'); expect(console.warn.mock.calls.flat().join()).toMatch(/Worker geht nicht/)
     await w.A.wecken(new Set(['y'])); expect(w.H.wecken).toHaveBeenCalledTimes(3); w.A.stop(); expect(w.H.stop).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
+  })
+  it('die Rechte: was die App gelesen hat, geht beim Start mit ; nur die einer Rolle oder keine: der Worker liest selbst', async () => {
+    const zeilen = [{ rolle: 'geschaeftsfuehrung', permission: 'ansicht.stamm' }, { rolle: 'mitarbeiter', permission: 'ansicht.plan' }]
+    expect(rechteLeihen({ zeilen: null })).toBe(null); expect(rechteLeihen({ zeilen: zeilen.slice(1), katalog: ['a'] })).toBe(null); const r = rechteLeihen({ zeilen, katalog: ['ansicht.stamm', 'ansicht.x'] })
+    const w = welt({ rechte: () => r }); await ruhig(); expect(w.W.post[0].rechte).toEqual(r); w.A.stop(); const vorher = rechteRoh()
+    try { expect(rechteGeliehen(null)).toBe(false); expect(rechteGeliehen(r)).toBe(true); expect(liveRollen('ansicht.stamm')).toEqual(['chefin']); expect(liveRollen('ansicht.x')).toEqual([]) } finally { setRechteKatalog(vorher.katalog); setRechteZeilen(vorher.zeilen) }
   })
   it('ein Fehler NACH dem Start wirft den Worker nicht weg', async () => { const w = welt(); await ruhig(); w.sag({ art: 'bereit' }); w.W.onerror({ message: 'ein Teil' }); expect(w.hier).not.toHaveBeenCalled(); expect(w.W.zu).toBe(0); w.A.stop() })
 })

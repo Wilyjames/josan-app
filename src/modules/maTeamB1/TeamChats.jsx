@@ -6,6 +6,7 @@
 //  pied du héros, bouton flottant) : team-b1.css, écrit à la main, jetons MA seulement.
 //  Aucune feuille de team.html. Données : chatsZeilen.js (inchangé) ; comportements : props.
 // ============================================================
+import { abteilungWofuer } from "../ma-design/infoSatz.js";
 import { useState } from "react"; import { useWurzelMarke } from "../gemeinsam/wurzelMarke.js";
 import "./team-b1.css";
 import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
@@ -22,7 +23,7 @@ import { fadenFarben } from "./fadenFarbe.js";   // MA-13 (Proprietaire : « mul
 const SUCHE = "M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z";
 const ZURUECK = "M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6 4.6-4.6Z";
 // FIX-TEAM 09.11 (passe sombre) : groupe et Brett lisent la table partagée — --tx-muted / --mx-avatar-neu devenaient pâles en sombre (2,5 / 2,1:1)
-const AB = { bau: "var(--mx-team-bau)", alle: "var(--mx-team-alle)", gruppe: ABTEILUNG_IKONE_LEER.farbe, unterweisung: "var(--mx-team-unterweisung)", sakra: "var(--mx-team-sakra)", brett: ABTEILUNG_IKONEN.brett.farbe };
+const AB = { direkt: "var(--mx-team-alle)", bau: "var(--mx-team-bau)", alle: "var(--mx-team-alle)", gruppe: ABTEILUNG_IKONE_LEER.farbe, unterweisung: "var(--mx-team-unterweisung)", sakra: "var(--mx-team-sakra)", brett: ABTEILUNG_IKONEN.brett.farbe };
 
 const WAEHLE = (
   <div className="mx-tempty">
@@ -133,9 +134,9 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
               <span className="mx-site">{held.ort}</span>
             </button>
             <div className="mx-acts">
-              {!nurLesen && !held.keinEinsatz && <button type="button" className={held.da ? "mx-btn here" : "mx-btn gold"} data-a="w-checkin" onClick={onCheckin} disabled={held.da || held.busy}
-                title={held.da ? "Du bist für heute schon vor Ort gemeldet." : held.busy ? "Die Meldung wird gerade gesendet …" : ""}>
-                <I d={P.haus} />{held.da ? "Vor Ort gemeldet" : "Ich bin da"}
+              {!nurLesen && !held.keinEinsatz && <button type="button" className={held.da ? "mx-btn here" : "mx-btn gold"} data-a="w-checkin" onClick={onCheckin} disabled={held.da || held.busy || !!held.frueh}
+                title={held.da ? "Du bist für heute schon vor Ort gemeldet." : held.frueh ? held.frueh.text : held.busy ? "Die Meldung wird gerade gesendet …" : ""}>
+                <I d={P.haus} />{held.da ? "Vor Ort gemeldet" : held.frueh ? `Beginn ${held.frueh.beginn}` : "Ich bin da"}
               </button>}
               {held.keinEinsatz ? <button type="button" className="mx-btn glass" data-a="w-open" data-v="dispo" onClick={() => onOeffne({ art: "dispo" })}>{"Chat Disposition"}</button>
                 : <button type="button" className="mx-btn glass" data-a="w-open" data-v={held.konvId} onClick={() => onOeffne({ art: "bau", konvId: held.konvId })}><I d={P.chat} />{"Chat"}</button>}
@@ -179,7 +180,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
             {verzeichnis.map((r) => (
               <button type="button" key={r.id} className="mx-row" data-a="w-open" data-v={r.id} data-verz="1" onClick={() => onOeffne(r)} style={{ "--c": r.farbe }}>
                 <span className="mx-cav" data-ikone={r.motiv} style={{ "--c": r.farbe }}><I d={r.ikone || IKONE.gruppe} /></span>
-                <span className="mx-tx"><b>{r.titel}</b><small>{r.art === "dispo" ? "Einsatzplan, Schichten, Verfügbarkeit" : "Direkt an die Abteilung"}</small></span>
+                <span className="mx-tx"><b>{r.titel}</b><small>{r.art === "dispo" ? "Einsatzplan, Schichten, Verfügbarkeit" : abteilungWofuer(r.schluessel)}</small></span>
                 {r.ungelesen > 0 && <i className="mx-ub">{r.ungelesen}</i>}
               </button>
             ))}

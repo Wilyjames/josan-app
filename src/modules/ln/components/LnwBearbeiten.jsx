@@ -204,7 +204,7 @@ export default function LnwBearbeiten({
                     data-anker="lnw-bearbeiten.feld"
                     onChange={(e) => feldAendern(f, e.target.value)} />
                   {(f.bekannt || entwurf.has(feldSchluessel(f.feld))) &&
-                    <button type="button" className="btn-ghost lnwb-zurueck" disabled={laeuft}
+                    <button aria-label={tt("Diese Angabe wieder auf „zu ergänzen“ setzen — die ursprüngliche Angabe aus dem Plan kehrt damit nicht zurück.")} type="button" className="btn-ghost lnwb-zurueck" disabled={laeuft}
                       data-anker="lnw-bearbeiten.feld-zuruecksetzen"
                       title={tt("Diese Angabe wieder auf „zu ergänzen“ setzen — die ursprüngliche Angabe aus dem Plan kehrt damit nicht zurück.")}
                       onClick={() => feldZurueckAufUnbekannt(f)}>↺</button>}
@@ -272,7 +272,7 @@ export default function LnwBearbeiten({
                             data-anker="lnw-bearbeiten.zelle"
                             onChange={(e) => zelleAendern(t.tabelle, z, c, e.target.value)} />
                           {zelle && (zelle.bekannt || zelle.frei || entwurf.has(s)) &&
-                            <button type="button" className="btn-ghost lnwb-zurueck" disabled={laeuft}
+                            <button aria-label={tt("Diese Zelle wieder auf „zu ergänzen“ setzen — die ursprüngliche Angabe aus dem Plan kehrt damit nicht zurück.")} type="button" className="btn-ghost lnwb-zurueck" disabled={laeuft}
                               data-anker="lnw-bearbeiten.zelle-zuruecksetzen"
                               title={tt("Diese Zelle wieder auf „zu ergänzen“ setzen — die ursprüngliche Angabe aus dem Plan kehrt damit nicht zurück.")}
                               onClick={() => zurueckAufUnbekannt(t.tabelle, z, c)}>↺</button>}

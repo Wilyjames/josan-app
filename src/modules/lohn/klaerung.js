@@ -18,7 +18,7 @@
 //  `continue` muet, elle remonte ici. Voir le bloc « Datum unlesbar » plus bas.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";   // D1 (13.11) : lohn:glocken_nur_lohn
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import { sperrLesen, sperreFailClosedAn } from "../../lib/sperrLesung.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (S59) — la garde de rôle de ce module trace ses REFUS, comme
@@ -175,16 +175,18 @@ export function nummeriert(liste) {
 //  donne la MÊME lecture que `liste()` : le magasin, puis les numéros (26b),
 //  puis l'autorité. Pas un second filtre, pas une seconde vérité.
 //
-//  Elle ne JETTE jamais : un magasin muet (hors ligne, quota, 401) ne doit pas
-//  rendre la paie impossible — même prudence que `dokumentSperre`. Un cas qui
-//  n'a pas pu être lu ne bloque personne ; le bandeau rouge de l'écran, lui,
-//  continue de parler.
+//  23.12.2026 (P7-LOHN) : « elle ne jette jamais » laissait libérer une paie contestée quand la lecture tombait
+//  (500, 401 : `sGet` rend `[]`). Sous la règle de la maison `lohn:sperre_failclosed`, un verrou non lu ne s'ouvre
+//  pas : elle refuse avec sa raison. Hors ligne, le dernier état connu fait foi (`sperrSicher`), comme avant.
 // ============================================================
+export const KLAERUNG_UNLESBAR = "Lohn-Klärungen nicht lesbar — Freigabe und Abschluss warten, bis sie wieder gelesen werden können. Bitte neu laden.";
+export async function klaerungFaelleGelesen() {
+  const { wert, sicher } = await sperrLesen(LOHN_KLAERUNG_KEY, []);
+  if (!sicher && sperreFailClosedAn()) throw new Error(tt(KLAERUNG_UNLESBAR));
+  return Array.isArray(wert) ? wert : [];
+}
 export async function offeneFaelleLesen(monat, name = null) {
-  let l;
-  try { l = await sGet(LOHN_KLAERUNG_KEY, []); }
-  catch (e) { console.warn("[lohn-klaerung] Fälle unlesbar", e); return []; }
-  return offeneFaelleFuerPerson(nummeriert(Array.isArray(l) ? l : []), monat, name);
+  return offeneFaelleFuerPerson(nummeriert(await klaerungFaelleGelesen()), monat, name);
 }
 
 /** Le numéro qu'un cas NEUF de ce mois recevra, la liste courante étant celle-ci. */

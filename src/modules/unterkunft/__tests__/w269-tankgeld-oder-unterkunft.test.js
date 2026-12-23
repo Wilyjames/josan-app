@@ -76,7 +76,7 @@ describe("269 · UNIT — l'alerte, sur les exemples de la Chefin", () => {
     expect(p.vergleich.lohntBisEuro).toBe(350);
     expect(p.vergleich.naechte.naechte).toBe(4);
     expect(p.vergleich.lohntBisProNacht).toBe(87.5);
-    expect(p.gruende.join(" | ")).toContain("Tank diese Woche: 350,00 € für 4 Tag(e)");
+    expect(p.gruende.join(" | ")).toContain("Tank diese Woche: 350,00 € für 4 Tage");
     expect(p.gruende.join(" | ")).toContain("Eine Unterkunft lohnt sich bis 350,00 €");
   });
 

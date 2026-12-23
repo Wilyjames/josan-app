@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-23T13:50:00.531Z",
+ "erzeugtAm": "2026-12-23T14:39:05.064Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -170441,6 +170441,7 @@
     "src/data/backendFlag.js:236"
    ],
    "parCeQuElleAppelle": [
+    "automatikKarteGekommen",
     "autopilotKarteGekommen",
     "cacheQuelle",
     "edgeFehler",
