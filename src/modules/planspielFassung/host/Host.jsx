@@ -12,6 +12,7 @@ import { alleTeile } from '../direkt/lauf.js'
 import { kontextNeu } from '../direkt/kontext.js'
 import { ichVon } from '../direkt/ich.js'
 import { josanAnschliessen } from '../josan/anschluss.js'
+import { gestenAnschliessen } from '../direkt/gesten/anschluss.js'
 import { zwillingEchtzeit } from '../../zwillingZustand/echtzeit.js'
 import { antriebNeu } from './antrieb.js'
 import { horchen } from './horchen.js'
@@ -27,6 +28,11 @@ const CSS = `.pfh{position:fixed;inset:0;z-index:9000;background:#07121d;color:#
 .pfh iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#07121d}
 .pfh-mitte{position:absolute;inset:0;background:#07121d;display:grid;place-content:center;justify-items:center;gap:1rem;padding:2rem;text-align:center;font-size:1rem;line-height:1.5}
 .pfh-mitte p{margin:0;max-width:30rem}
+.pfh progress{width:14rem;height:.375rem;border:0;border-radius:1rem;overflow:hidden;background:#13283a;accent-color:#61ebc5}
+.pfh progress::-webkit-progress-bar{background:#13283a}
+.pfh progress::-webkit-progress-value{background:#61ebc5;transition:width .3s ease-out}
+.pfh progress::-moz-progress-bar{background:#61ebc5}
+@media (prefers-reduced-motion:reduce){.pfh progress::-webkit-progress-value{transition:none}}
 .pfh-reihe{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
 .pfh button{min-height:2.75rem;padding:0 1.125rem;border-radius:.75rem;border:1px solid #3a6280;background:#13283a;color:#f2f7fa;font:inherit;font-weight:700;cursor:pointer}
 .pfh button.haupt{background:#e9fbff;border-color:#e9fbff;color:#06141d}
@@ -51,9 +57,10 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
     const X = B.current = buehneNeu({ antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher, letzteHolen: porten.letzteHolen, wer: konto, werJetzt: porten.wer, ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
     if (ref.current) X.rahmenSetzen(ref.current)
     const josanAb = josanAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })
+    const gestenAb = gestenAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })   // ein Handgriff der Stadt öffnet seinen Bildschirm
     window.addEventListener('message', X.nachricht); X.los()
     const h = document.documentElement, alt = h.style.overflow; h.style.overflow = 'hidden'
-    return () => { window.removeEventListener('message', X.nachricht); josanAb(); X.stop(); h.style.overflow = alt }
+    return () => { window.removeEventListener('message', X.nachricht); josanAb(); gestenAb(); X.stop(); h.style.overflow = alt }
   }, [profil, konto, porten])
   const rahmen = (el) => { ref.current = el; if (el && B.current) B.current.rahmenSetzen(el) }   // la page parle avant la fin de son chargement
   const zurueck = <button type="button" data-geste="planspiel-fassung-zu" onClick={() => onZu && onZu()}>{tt('Zurück zur App')}</button>
@@ -61,7 +68,7 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
     <div className="pfh" role="dialog" aria-modal="true" aria-label={tt('Planspiel')} data-anker="planspiel-fassung.host" data-phase={b.phase}>
       <style>{CSS}</style>
       {b.src ? <iframe key={b.src} ref={rahmen} src={b.src} title={tt('JOSAN Planspiel')} allow="fullscreen; clipboard-write" inert={b.phase !== 'seite'} onLoad={(e) => B.current && B.current.geladen(e.currentTarget)} /> : null}
-      {b.phase === 'laden' ? <div className="pfh-mitte"><p role="status">{tt('Die Stadt wird aufgebaut …')}</p>{zurueck}</div> : null}
+      {b.phase === 'laden' ? <div className="pfh-mitte"><p role="status">{tt('Die Stadt wird aufgebaut …')}</p>{b.anteil > 0 ? <progress max="1" value={b.anteil} aria-label={tt('Daten der App gelesen')} /> : null}{zurueck}</div> : null}
       {b.phase === 'fehler' ? <div className="pfh-mitte"><p role="alert">{tt(GRUND[b.grund] || GRUND.start)}</p><div className="pfh-reihe"><button type="button" className="haupt" data-geste="planspiel-fassung-nochmal" onClick={() => B.current && B.current.nochmal()}>{tt('Noch einmal versuchen')}</button>{zurueck}</div></div> : null}
     </div>
   )

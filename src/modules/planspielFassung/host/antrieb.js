@@ -15,21 +15,29 @@ import { ALLES } from './horchen.js'
  * @param o.kontext    (alt) => K                             (kontext.js, avec le client et le profil)
  * @param o.gib        ({ gelesen, werte, nichtGelesen, lesung }) => void      à la fin de chaque passage
  * @param o.gibDran    ({ dran, faelle }) => void
+ * @param o.gibWege    (WEGE) => void
  * @param o.arbeitet   (bool) => void
+ * @param o.fortschritt (fertig, von) => void                 pendant le premier passage
  */
-export function antriebNeu({ teile, kontext, gib, gibDran = () => {}, arbeitet = () => {}, ...dauer }) {
-  let lebt = true, D = null, holt = null, T = [], jetzt = null, stand = null
+export function antriebNeu({ teile, kontext, gib, gibDran = () => {}, gibWege = () => {}, arbeitet = () => {}, fortschritt = () => {}, ...dauer }) {
+  let lebt = true, D = null, holt = null, T = [], jetzt = null, stand = null, gesagt = ''
   const gut = new Map(), zustand = new Map(), wann = new Map()   // gut : nom → dernière bonne valeur ; zustand : Teil → dernier état ; wann : Teil → dernière vraie lecture
   const ruf = (f, x) => { try { f(x) } catch (e) { console.error(e) } }
+  // la durée de chaque Teil, dans les mesures du navigateur (Performance › « psf: ») : aucune donnée, seulement un nom et des ms
+  const messen = (e) => { if (e.ms > 0) try { const n = performance.now(); performance.measure('psf:' + e.name, { start: Math.max(0, n - e.ms), end: n, detail: { stau: e.stau || 0 } }) } catch { /* ancien navigateur */ } }
   const melde = (e, t) => {
+    messen(e)
     if (!lebt || e.zustand === 'abgebrochen' || (e.zustand === 'behalten' && zustand.has(e.name))) return
-    zustand.set(e.name, e); if (e.zustand !== 'fertig') return
+    zustand.set(e.name, e); if (!stand) fortschritt(zustand.size, T.length); if (e.zustand !== 'fertig') return
     wann.set(e.name, jetzt.jetzt); for (const w of t.liefert) gut.set(w, jetzt.werte.get(w))
     if (t.liefert.includes('DRAN')) ruf(gibDran, { dran: gut.get('DRAN'), faelle: gut.get('FAELLE') || null })
+    if (t.liefert.includes('WEGE')) ruf(gibWege, gut.get('WEGE'))
   }
   const fertig = (s) => {
     if (!lebt) return
-    const ng = sagen([...zustand.values()], T, wann, gut.get('RECHTE') || null); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })
+    const ng = sagen([...zustand.values()], T, wann, gut.get('RECHTE') || null, gut.get('QSTAND') || []); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })
+    // pour qui cherche la cause (console) : chaque racine une fois, tant qu'elle ne change pas
+    const w = [...zustand.values()].filter((e) => e.zustand === 'fehler' || e.zustand === 'gesperrt').map((e) => `${e.name}: ${e.grund}`).join(' | '); if (w !== gesagt) { gesagt = w; if (w) console.warn('[planspiel-fassung] nicht gelesen: ' + w) }
     // un passage qui n'a rien lu n'a pas d'heure à lui : celle d'avant reste
     stand = { gelesen: s.gescheitert ? (stand ? stand.gelesen : null) : s.gelesen, werte: gut, nichtGelesen: ng, lesung: lesungFuerAutopilot(s.K || null, T) }
     ruf(gib, stand); arbeitet(false)

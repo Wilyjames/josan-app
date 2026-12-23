@@ -6,6 +6,7 @@ const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null)
 export const teil = {
   name: 'lnGeld', braucht: ['Q'], liefert: ['LNGELD'],
   tabellen: ['app_state', 'kv_zeilen', 'ln_kv_nachweise', 'rechnung_kv_eintraege', 'dokumentregister', 'plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'uhr'],
+  schluessel: ['app:stammdaten', 'state:finanzen', 'state:rechnreg', 'state:rechnungzuordnung'], kopieSelbst: ['app:stammdaten', 'state:finanzen', 'state:rechnreg', 'state:rechnungzuordnung'],
   async rechne(K) {
     const [{ sGet }, { leseFehlerFuer }, { queryClient }, { dokumenteListeAbfrage }, { dayDate, isoDay }] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/leseFehler.js'), import('../../../../data/queryClient.js'), import('../../../../lib/dokument/listenLeser.js'), import('../../../../lib/dates.js')])
     const kv = async (k) => { try { const w = await sGet(k, null); return leseFehlerFuer(k) ? null : w } catch { return null } }

@@ -55,7 +55,7 @@ async function weltHolen({ neu = false } = {}) {
   for (const f of fs.readdirSync("supabase/migrations").sort()) h.update(f + fs.statSync(path.join("supabase/migrations", f)).size);
   for (const f of ["scripts/r33/boot-bank/welt.mjs", "scripts/planspiel-abnahme-1222/woche.mjs", "src/lib/demoData.js"]) h.update(fs.readFileSync(f));
   const datei = path.join(TMP, `welt-${h.digest("hex").slice(0, 12)}.tar`);
-  if (!neu && fs.existsSync(datei)) return new PGlite({ extensions: { pgcrypto }, loadDataDir: new Blob([fs.readFileSync(datei)]) });
+  if (!neu && fs.existsSync(datei)) return new PGlite({ extensions: { pgcrypto }, parsers: { 1082: (v) => v }, loadDataDir: new Blob([fs.readFileSync(datei)]) })   /* une date reste « JJJJ-MM-TT », comme le vrai PostgREST */
   const { db, tags } = await weltBauen({ log, lesetuer: LESETUER_STAGING });
   const bericht = await wocheBauen(db, { tags, konten: KONTEN });
   for (const z of bericht) log(z);
