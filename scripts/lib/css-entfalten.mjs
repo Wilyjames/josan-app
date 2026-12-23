@@ -164,7 +164,7 @@ export function cssEntfaltenPlugin(env) {
     name: "josan-css-entfalten-1223", apply: "build",
     transform: { order: "post", handler(code, id) { if (!entfaltenFilter(id)) return null; const r = modulEntfalten(code); return r.regeln ? { code: r.code, map: null } : null; } },
     generateBundle: { order: "post", handler(_o, paket) {
-      for (const d of Object.values(paket)) if (d.type === "asset" && /\.css$/.test(d.fileName)) { const r = cssEntfalten(typeof d.source === "string" ? d.source : new TextDecoder().decode(d.source)); if (r.regeln) d.source = r.css; }
+      for (const d of Object.values(paket)) if (d.type === "asset" && /\.css$/.test(d.fileName) && !/^assets\/app-stil-/.test(d.fileName)) { /* app-stil (perf:css_datei_1223) : déjà passé module par module */ const r = cssEntfalten(typeof d.source === "string" ? d.source : new TextDecoder().decode(d.source)); if (r.regeln) d.source = r.css; }
     } },
   }];
 }

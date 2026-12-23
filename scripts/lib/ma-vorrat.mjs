@@ -101,7 +101,7 @@ export function maVorrat(ziele = [...MA_FAUL, ...MA_WERKZEUG]) {
     generateBundle(_o, bundle) {
       const r = maVorratListe(Object.values(bundle).filter((c) => c.type === "chunk"), ziele);
       if (r.ohne.length) this.error("ma-vorrat : écran sans chunk : " + r.ohne.join(", "));
-      liste = r.liste; alle = Object.values(bundle).map((c) => c && c.fileName).filter((f) => typeof f === "string" && f.startsWith("assets/")).sort().map((f) => "/" + f);
+      liste = [...r.liste, ...Object.keys(bundle).filter((f) => /^assets\/app-stil-[^/]+\.css$/.test(f)).map((f) => "/" + f)]; /* perf:css_datei_1223 : la feuille de l'app en fichier (absente sans l'interrupteur) */ alle = Object.values(bundle).map((c) => c && c.fileName).filter((f) => typeof f === "string" && f.startsWith("assets/")).sort().map((f) => "/" + f);
     },
     writeBundle(o) {
       const sw = path.join(o.dir || "dist", "sw.js");
