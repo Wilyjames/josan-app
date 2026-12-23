@@ -386,13 +386,14 @@ export async function baueDokument(dok) {
         startY: y,
         head: [block.kopf],
         body: block.zeilen.length ? block.zeilen.map((z) => z.map(betragGanz)) : [[{ content: tt("Keine Einträge"), colSpan: block.kopf.length, styles: { halign: "left" } }]],   // A6 23.12 : « — » partout ne disait pas si la liste est vide ou illisible
-        foot: block.summe ? [block.summe.map(betragGanz)] : undefined,
+        foot: block.summe ? [block.summe.map(betragGanz)] : undefined, showFoot: "lastPage",   // A6 23.12 : le total général revenait en bas de CHAQUE page, comme un total de page faux
         margin: { left: M, right: M, top: marginTopCont, bottom: FUSS_RES + 6 },
         tableWidth: contentW,
         styles: {
           font: "helvetica", fontSize: 8, cellPadding: { top: 4, right: 6, bottom: 4, left: 6 },
           textColor: rgb(FARBEN.ink), lineColor: rgb(FARBEN.line), lineWidth: 0.5, overflow: "linebreak",
         },
+        bodyStyles: block.zeilenHoehe ? { minCellHeight: block.zeilenHoehe } : {},   // A6 23.12 : une case à signer a la place d'une signature
         headStyles: {
           fillColor: rgb(block.akzent ? block.akzent.replace(/^#/, "") : FARBEN.navy),
           textColor: rgb(FARBEN.goldSoft), fontStyle: "bold", fontSize: 8, lineColor: rgb(FARBEN.navy2), lineWidth: 0.5,
