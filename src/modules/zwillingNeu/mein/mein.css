@@ -19,3 +19,5 @@
 .zn-frage{display:flex;flex-direction:column;gap:.5rem;padding:.75rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche)}
 .zn-frage p{margin:0;font-size:.875rem;line-height:1.4}
 .zn-link{align-self:flex-start;min-height:2.75rem;padding:0;border:0;background:none;font:inherit;font-size:.875rem;font-weight:600;color:var(--zn-blau);cursor:pointer}
+.zn[data-schirm=ma]{gap:1.25rem}
+.zn[data-schirm=ma] .zn-satz:empty{display:none}
