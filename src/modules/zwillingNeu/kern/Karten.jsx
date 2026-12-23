@@ -34,5 +34,11 @@ export const ZnGruppen = ({ gruppen, oeffnen }) => <ul className="zn-liste">{gru
 export const ZnAndere = ({ andere, oeffnen }) => (andere && andere.length ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={andere.length}><ul className="zn-liste">{andere.slice(0, 5).map((e) => <ZnEintrag key={e.id} eintrag={e} oeffnen={oeffnen} />)}</ul>{andere.length > 5 ? <p className="zn-satz">{andere.length - 5} {tt("weitere")}</p> : null}</ZnAbschnitt> : null);
 /** L'heure des cas calculés. */
 export const ZnZeit = ({ stand }) => (stand && stand.text ? <p className="zn-satz" data-stand={stand.frisch ? "frisch" : "alt"}>{tt(stand.text)}</p> : null);
-/** Ce qui manque, nommé. Rien ne manque : rien ne s'écrit. */
-export const ZnUngelesen = ({ nichtGelesen }) => (nichtGelesen.length ? <p className="zn-hinweis" data-ungelesen={nichtGelesen.length}>{tt("Nicht gelesen")}: {nichtGelesen.join(" · ")}</p> : null);
+/** Ce qui manque, nommé. Rien ne manque : rien ne s'écrit. `laedt` (liste.laedt) : ce qui est encore en route se dit « wird geladen », pas « nicht gelesen ». */
+export function ZnUngelesen({ nichtGelesen, laedt = [] }) {
+  const weg = nichtGelesen.filter((x) => !laedt.includes(x));
+  return <>
+    {laedt.length ? <p className="zn-satz" role="status" data-laedt={laedt.length}>{tt("Wird geladen …")} {laedt.join(" · ")}</p> : null}
+    {weg.length ? <p className="zn-hinweis" data-ungelesen={weg.length}>{tt("Nicht gelesen")}: {weg.join(" · ")}</p> : null}
+  </>;
+}

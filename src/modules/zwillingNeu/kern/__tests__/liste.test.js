@@ -125,3 +125,11 @@ describe("Worte, Ziele, Zeit, Schlüssel", () => {
     for (const [v, an] of [[undefined, false], ["aus", false], ["ein", false], ["an", true]]) { schalterLeserSetzen(() => ({ "zwilling:nach_planspiel_1223": v })); expect(zwillingNeuAn()).toBe(an); } schalterLeserSetzen(null);
   });
 });
+describe("wird geladen", () => {
+  const J = Date.parse("2030-01-09T09:00:00Z"), geh = (teile) => wasLiegtBei({ profil: "lnb", teile, jetzt: J });
+  it("was noch unterwegs ist, heißt « laedt » und bleibt « nicht gelesen », bis es da ist ; nie eine 0", () => {
+    const a = geh({ START: true, BERECHNET: { gelesen: null, frisch: false, rechnet: true } }); expect(a.laedt).toEqual(["Offene Fälle", "Laufende Abläufe", "Aufgaben", "Berechnete Fälle der Woche"]); expect(a.nichtGelesen).toEqual(expect.arrayContaining(a.laedt)); expect(a.zahlen.offen).toBe(null);
+    const b = geh({ START: false, BERECHNET: { gelesen: null, frisch: false, rechnet: false } }); expect(b.laedt).toEqual([]); expect(b.nichtGelesen).toEqual(a.nichtGelesen);
+    expect(geh({ START: true, FILES: { lnb: { faelle: null, grund: "keine Berechtigung" } } }).laedt).toEqual([]);   // un refus n'est pas un chargement
+  });
+});

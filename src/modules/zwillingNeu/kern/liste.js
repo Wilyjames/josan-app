@@ -7,6 +7,7 @@
 //    MA      la sortie de lageMitarbeiter()               pour profil « mitarbeiter »
 //    SPAETER la liste des reports (lib/smart/aufschub.js) ; null = pas lue ; absente = l'appelant les a déjà retirés
 //    BERECHNET { gelesen, frisch, rechnet }               d'où viennent FAELLE et DRAN (kern/faelle.js)
+//    START   true : l'app lit encore pour la première fois (lib/ladephase.js)
 //  kern/teile.js les réunit depuis ce que l'app tient déjà, sans lecture de plus.
 //
 //  Rend { eintraege, vorn, gruppen, danach, zahlen, nichtGelesen } :
@@ -21,6 +22,7 @@
 //    danach     ce qui vient plus tard, le plus proche d'abord ;
 //    zahlen     { offen, rot, lohn } : offen = PROFILE.dran.gesamt, `offen + lohn` = la Lage ; null = pas lu ;
 //    nichtGelesen  les mots de ce qui manque. Jamais un faux 0.
+//    laedt      ceux de nichtGelesen qui sont encore en route (l'app démarre, le calcul tourne) : « wird geladen », pas une panne.
 //  Un eintrag porte aussi ziel.text (= geste) et `spaeter` : ce qu'un « Später » doit écrire, un report par ligne (aufschubNeu({ aufgabe })), pour que la chose parte partout.
 //  Un eintrag : { id, art, was, wo, wann, warumDu, folge, bis, dringend, ziel, quelle } + { geste, regel, anzahl, rang, ids, person, tag, warum, fall }.
 //    id = celui du cas dans le Planspiel quand il y est, sinon celui du fait de la Lage ; ids = tous les numéros que cette ligne couvre.
@@ -141,13 +143,14 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const heute = berlinJetzt(ms).tag, zeit = new Date(ms).toISOString();
   if (p === MA) return mitarbeiterListe({ personId, ma: T.MA || null, faelle: T.FAELLE || null, heute, ms, vorneVon });
 
-  const nicht = [], file = T.FILES && T.FILES[p], alle = file && Array.isArray(file.faelle) ? file.faelle.filter(Boolean) : null;
-  if (!alle) nicht.push(file && file.grund && file.grund !== "nicht gelesen" ? `Offene Fälle: ${file.grund}` : "Offene Fälle");
+  const nicht = [], laedt = [], rechnet = !!(T.BERECHNET && T.BERECHNET.rechnet), file = T.FILES && T.FILES[p], alle = file && Array.isArray(file.faelle) ? file.faelle.filter(Boolean) : null;
+  if (!alle) { const fremd = file && file.grund && file.grund !== "nicht gelesen", wort = fremd ? `Offene Fälle: ${file.grund}` : "Offene Fälle"; nicht.push(wort); if (T.START === true && !fremd) laedt.push(wort); }
   else if (file.ungeprueft) nicht.push(`${file.ungeprueft === 1 ? "1 weiterer Fall" : `${file.ungeprueft} weitere Fälle`}: Stand nicht gelesen`);
   // une règle que personne n'a mesurée n'est pas un zéro : elle est nommée
   for (const f of alle || []) if (f.nichtGemessen) nicht.push(wortVon(f.regel).thema || s(f.text));
   const D = T.DRAN || null, F = T.FAELLE ? (Array.isArray(T.FAELLE) ? { faelle: T.FAELLE, nichtGelesen: [] } : T.FAELLE) : null, vertretung = (D && D.vertretung) || null;
   for (const x of D ? L(D.nichtGelesen) : ["Laufende Abläufe", "Aufgaben"]) nicht.push(s(x));
+  if (rechnet) laedt.push(...(D ? [] : ["Laufende Abläufe", "Aufgaben"]), ...(F && Array.isArray(F.faelle) ? [] : ["Berechnete Fälle der Woche"]));
   if (!F || !Array.isArray(F.faelle)) nicht.push("Berechnete Fälle der Woche"); else for (const x of L(F.nichtGelesen)) {
     const sorte = s(x && x.sorte ? x.sorte : x), bei = SORTE_BEI[sorte];
     if (!bei || istLeitung(p) || bei.some((q) => q === p || (vertretung && vertretung[q] === p))) nicht.push(sorte);
@@ -196,7 +199,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   return {
     eintraege, vorn: vorneVon(eintraege), gruppen: gruppenVon(offen, jede, p), andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), danach, vertagt: vertagt.sort(nachRang),
     zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },
-    nichtGelesen: [...new Set(nicht.filter(Boolean))],
+    nichtGelesen: [...new Set(nicht.filter(Boolean))], laedt,
   };
 }
 
