@@ -107,7 +107,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   // 05.11.2026 · LN-ABGLEICH : ein Monat der Liste « nach der alten Regel ausgezahlt » (`bezahltAlt`, sd.bereitsAusgezahltAlt)
   // photographiert beim ERSTEN Schließen « bereits ausgezahlt » = Brutto alt (`ausgleichEigen` = lohnAusgleichBauer(...).eigen(monat)),
   // sonst ginge der Ausgleich alt → neu mit der Photo verloren (lohnAusgleich.js#abschlussVorher).
-  ausgleichEigen = null, bezahltAlt = null, abzugSperre = null }) {   // M3 08.12 (audit Lohn n°11) : `abzugSperre` = { art, text, detail } tant que les retenues du mois ne sont pas lues (lohn/abzugSperre.js) — la photo partirait sans elles ; null = rien ne change
+  ausgleichEigen = null, bezahltAlt = null, abzugSperre = null, planTor = null, planHinweis = "" }) {   // M3 08.12 (audit Lohn n°11) : `abzugSperre` = { art, text, detail } tant que les retenues du mois ne sont pas lues (lohn/abzugSperre.js) — la photo partirait sans elles ; null = rien ne change
   const [busy, setBusy] = useState(false); const [archivStand, setArchivStand] = useState(null); // AUDIT 17-H2 : les livres du mois après la clôture (`archivFolgen`)
   const [grundSatz, setGrundSatz] = useState(null); const grund = feldFuerMonat(grundSatz, monat, ""); const setGrund = (wert) => setGrundSatz({ monat, wert });   // 11.11.2026 · mod-abschluss F5 : le motif et le formulaire appartiennent à LEUR mois (le panneau n'est pas remonté quand on change de mois)
   const [offenSatz, setOffenSatz] = useState(null); const oeffnenOffen = feldFuerMonat(offenSatz, monat, false); const setOeffnenOffen = (wert) => setOffenSatz({ monat, wert }); const geste = useRef(false);   // rev 11.11 : un double tap ne pose pas deux questions (busy ne tombe qu'APRÈS la question)
@@ -179,6 +179,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   // ============================================================
   const schliessen = async (erzwungen) => {
     if (monatLaeuftNoch(monat, heuteIso())) { toast && toast(`${tt("Monat schließen")} — ${tt("erst nach dem Monatsende möglich")}`, "err"); return; } if (abzugSperre) { toast && toast(tt(abzugSperre.text) + (abzugSperre.detail ? ` (${abzugSperre.detail})` : ""), abzugSperre.art === "fehler" ? "err" : undefined); return; }   // AUD-D16-G5-002 : la porte du geste, pas seulement le bouton · M3 08.12 n°11 : pas de photo sans les retenues
+    if (planTor && !(await planTor("Monatsabschluss"))) return;   // A5 (23.12) : une semaine d'avant non lue se demande, elle ne bloque pas
     const altStand = abschlussVorher({ monat, abschluss: ab, bezahltAlt, eigen: ausgleichEigen });   // LN-ABGLEICH 05.11.2026 : erster Abschluss eines Monats « alte Regel » → bereits ausgezahlt = Brutto alt ; ohne Stand : verweigert, mit Grund
     if (altStand.sperre) { toast && toast(tt(altStand.sperre), "err"); return; }
     const offen = (pruefung && pruefung.offenGesamt) || 0;
@@ -410,7 +411,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 bouger pendant que le versé bouge : un Abzug posé ou retiré
                 après la clôture ne touche que le second. Chaque ligne ne
                 s'affiche que si SON montant a bougé. */}
-            {ab.schnappschuss && abzugSperre && abzugSperre.art === "fehler" && <div className="hint" role="alert" data-testid="lohn-abschluss-nicht-vergleichbar">⚠ {tt("Der Abschluss-Stand gilt. Der Vergleich mit heute fehlt, weil nicht alles geladen ist.")}</div>}{abweichung && Math.abs(abweichung.differenz) >= 1 &&
+            {ab.schnappschuss && abzugSperre && abzugSperre.art === "fehler" && <div className="hint" role="alert" data-testid="lohn-abschluss-nicht-vergleichbar">⚠ {tt("Der Abschluss-Stand gilt. Der Vergleich mit heute fehlt, weil nicht alles geladen ist.")}</div>}{planHinweis && abweichung && abweichung.auffaellig && <div className="hint orange" role="alert" data-testid="lohn-abschluss-frueher">⚠ {tt("Eine frühere Woche ist nicht geladen. Der Unterschied kann davon kommen: erst neu laden, dann entscheiden.")}</div>}{abweichung && Math.abs(abweichung.differenz) >= 1 &&
               <div className="hint" style={{ color: lesbar(C.red), fontWeight: 700 }}>
                 ⚠ {tt("Der Monat hat sich seit dem Abschluss verändert")}:
                 {" "}{euro(abweichung.damals)} → {euro(abweichung.jetzt)}

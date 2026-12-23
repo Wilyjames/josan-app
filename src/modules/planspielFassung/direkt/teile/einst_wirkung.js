@@ -1,6 +1,7 @@
 // L'effet de quelques valeurs voisines pour chaque réglage montré (script d'origine : ausfuhr/f/e3.js). EWIRK : { id: [{ wert, berechenbar, … }] }.
 // Le calcul est celui de l'app (reglerWirkung, lecture seule). Plusieurs à la fois, avec deux limites : par valeur et pour l'ensemble ;
 // ce qui n'a pas tenu dans le temps le dit (« dauert zu lange »), jamais un zéro.
+import { GEFRAGT, OFFEN } from '../nachfrage.js'
 export const GLEICHZEITIG = 6, JE_WERT_MS = 8000, GESAMT_MS = 42000
 const LANG = { berechenbar: false, grund: 'dauert zu lange' }
 
@@ -34,6 +35,7 @@ export const teil = {
   name: 'einst_wirkung', braucht: ['EAUS', 'RQ', 'STUNDE'], liefert: ['EWIRK'],
   tabellen: ['app_config', 'zwilling_fakten', 'zwilling_frist', 'zwilling_regler_soll', 'tagesbericht_ablaeufe'],
   async rechne(K) {
+    if (!GEFRAGT.wirkung) return { EWIRK: OFFEN }
     const G = await import('../../../planspiel1215/host/plan1222/regler/index.js'), ids = new Map()
     for (const [b, l] of Object.entries(K.EAUS)) if (b !== 'lohn') for (const x of l.filter((y) => y.art !== 'traeger').slice(0, 12)) ids.set(x.id, x)
     return { EWIRK: await wirkungenRechnen([...ids.values()], (r, wert) => G.reglerWirkung(r, wert, { quellen: K.RQ, stand: K.STUNDE, jetzt: () => new Date(K.jetzt) })) }

@@ -66,7 +66,7 @@ export function vorausblickRechnen(q, f) {   // Q3 · O2 : `f` gardé entier (f.
   try {
     bedarf = prognose({ weeks: q && Array.isArray(q.weeks) ? q.weeks : null, sd: (q && q.sd) || null, verf: (q && q.verf) || null,
       antraege: q && Array.isArray(q.antraege) ? q.antraege : null, schulungen: Array.isArray(vw.schulungen) ? vw.schulungen : null,
-      maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, qualis: q && Array.isArray(q.qualis) ? q.qualis : null, projekte: null, jetzt });
+      maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen || null, qualis: q && Array.isArray(q.qualis) ? q.qualis : null, projekte: null, jetzt });   // R24 : les fonctions du personnel, comme la carte du Wochenplan
   } catch { bedarf = null; }
   try {
     abl = q && q.vw && !dossierGelesen(vw) ? null : vorschau({ weeks: q && Array.isArray(q.weeks) ? q.weeks : null, sd: (q && q.sd) || null, maDokumente: vw.maDokumente,

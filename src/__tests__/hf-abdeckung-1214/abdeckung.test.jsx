@@ -42,7 +42,7 @@ function welt(extra = {}) {
   return { weeks: [{ tag: "x", monday: mo.toISOString(), blocks: [b] }],
     sd: { mitarbeiter: [{ id: "m-a", name: "A. Muster" }, { id: "m-b", name: "B. Beispiel" }] },
     verf: { "m-a": { [iso(0)]: "ja", [iso(1)]: "ja" }, "m-b": { [iso(0)]: "ja", [iso(1)]: "ja" } },
-    antraege: [], schulungen: [], maDokumente: [], dokumentTypen: [BAHNARZT], qualis: null, horizontKW: 2, jetzt: new Date(), ...extra };
+    antraege: [], schulungen: [], maDokumente: [], dokumentTypen: [BAHNARZT], qualis: [], maFunktionen: { "m-a": ["150 SA"], "m-b": ["150 SA"] }, horizontKW: 2, jetzt: new Date(), ...extra };
 }
 const zeile = (p) => { const z = p.zeilen[0]; return { bedarf: z.bedarf, k: z.kapazitaet, u: z.unsicher, nach: z.detail.nachGrund }; };
 const ablauf = (w) => abdeckungBefund({ abdeckung: abdeckung4Wochen(bedarfsprognose(w)) });
@@ -114,7 +114,9 @@ describe("AN — une source non lue ou incomplète ne compte JAMAIS « 0 einsetz
   it("dossier non lu (maDokumente null) → unsicher sous AN ; AUS le comptait einsetzbar", () => {
     karte(false); expect(zeile(bedarfsprognose(welt({ maDokumente: null })))).toMatchObject({ k: 4, u: 0 });
     karte(true); expect(zeile(bedarfsprognose(welt({ maDokumente: null })))).toMatchObject({ k: 0, u: 4 });
-    expect(ablauf(welt({ maDokumente: null })).sub).toContain("Nicht gelesen: Nachweise");
+    // R24 (23.12.2026) : une source pas lue fait un nombre faux (« 32 von 35 ») ; l'écran n'en montre plus, il nomme la source
+    expect(ablauf(welt({ maDokumente: null }))).toMatchObject({ titel: "Abdeckung der nächsten Wochen: nicht gemessen", ruhigSub: "Die Nachweise konnten nicht geprüft werden.", zahlen: [], zeilen: [] });
+    expect(ablauf(welt({ qualis: null }))).toMatchObject({ ruhigSub: "Die Nachweise sind nicht geladen.", zahlen: [] });
   });
   it("effectif vide alors que le plan demande du monde → « nicht gemessen », pas « einsetzbar 0 »", () => {
     karte(false); expect(ablauf(welt({ sd: { mitarbeiter: [] } })).titel).toBe("1 Woche nicht gedeckt — 2 Personentage fehlen");
@@ -207,7 +209,7 @@ function prodWelt() {
   const tage = Object.keys(w.verf["m-a"]);
   return { ...w, weeks: [{ ...w.weeks[0], blocks: [{ ...b, pers: [...b.pers, p2] }] }], sd: { mitarbeiter: MA3, dokumentRegel: "nur_abgelaufen" },
     verf: Object.fromEntries(MA3.map((m) => [m.id, Object.fromEntries(tage.map((t) => [t, "ja"]))])),
-    dokumentTypen: [...PRUEF, ...MED], qualis: QUALIS7,
+    dokumentTypen: [...PRUEF, ...MED], qualis: QUALIS7, maFunktionen: null,
     maDokumente: [dok("m-a", "p-si"), dok("m-a", "p-sa"),
       dok("m-b", "p-si", { createdAt: "2026-05-01", pruefung: undefined })] };   // m-b : SI d'avant le 04.08 (Bestandsschutz) ; m-c : rien
 }

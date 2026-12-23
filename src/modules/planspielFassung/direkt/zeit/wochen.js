@@ -37,8 +37,9 @@ export function baustellenAus(einsaetze, { zaehlt, durch = null, ln = null }) {
  * null quand elle ne remonte pas jusque-là : le journal commence un jour précis, avant lui « aucun » serait faux.
  */
 export function ereignisseAus(verlauf, von, bis, berlinTag, hoechstens = 60) {
-  if (!verlauf || !Array.isArray(verlauf.ereignisse) || !verlauf.von) return null
-  const beginn = berlinTag(verlauf.von).tag; if (beginn > bis) return null
+  if (!verlauf || !Array.isArray(verlauf.ereignisse) || !(verlauf.von || verlauf.seit)) return null
+  const beginn = berlinTag(verlauf.seit ? new Date(verlauf.seit).toISOString() : verlauf.von).tag;   // `seit` : gelesen ist erst ab diesem Tag, davor steht vielleicht noch etwas
+  if (beginn > bis) return null
   // l'heure de Berlin coûte cher : elle n'est demandée que pour les entrées proches de cette semaine (e.t est en UTC, un jour de marge), pas douze fois pour tout le journal
   const l = [], tage = [0, 0, 0, 0, 0, 0, 0], haus = {}, ab = plusTage(von, -1), zu = plusTage(bis, 2)
   for (const e of verlauf.ereignisse) { if (e.t < ab || e.t >= zu) continue; const { tag, uhr } = berlinTag(e.t); if (tag < von || tag > bis) continue; tage[Math.round((Date.parse(tag) - Date.parse(von)) / 864e5)]++; haus[e.nach] = (haus[e.nach] || 0) + 1; l.push({ d: tag, z: uhr, l: e.text, wer: e.wer || null, von: e.von, nach: e.nach }) }

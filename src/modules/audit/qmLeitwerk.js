@@ -4,6 +4,7 @@
 import { regelVon } from "../../lib/entscheidungen.js";
 import { nkStatus, nkFehlendeSchritte, NK_STATUS_WORT, NK_FEHLT_WORT } from "../../lib/audit/nichtkonformitaeten.js";
 import { nachweisZusammen } from "./qmLage.js";
+import { darfMedizin, geheim, MARKE, NACHWEIS_REGELN } from "../zwillingNeu/kern/nachweisName.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), txt = (v) => String(v == null ? "" : v).trim(), tag10 = (v) => (/^\d{4}-\d\d-\d\d/.test(txt(v)) ? txt(v).slice(0, 10) : null);
 
@@ -73,17 +74,24 @@ export const qmTeilVon = (regel) => (regelZeile(txt(regel)) || [0])[0];
 /** Jamais la personne ni le motif : l'écran dit la sorte de cas, où et jusqu'à quand. */
 const OHNE_PERSON = new Set(["bg_anzeige_frist", "krankmeldung"]);
 const objektName = (e) => { const o = L(e.objekte)[0]; return txt(typeof o === "string" ? o : o && (o.titel || o.title || o.name || o.bezeichnung)) || null; };
+/** Le nom d'un document médical ne sort pas pour qui n'en a pas le droit (la garde commune de Z0, kern/nachweisName.js) ; les autres papiers restent nommés. `profil` inconnu : comme sans droit. */
+export const EIN_NACHWEIS = "Ein Nachweis";
+const PERSON_PAPIER = new Set([...NACHWEIS_REGELN, "ma_nicht_planbar"]);
+/** Pour tous, sans regarder qui est là : ce qui s'écrit dans le registre est lu à plusieurs. */
+export const objektFuerAlle = (name, regel) => (!txt(name) ? null : txt(name) === MARKE || geheim(txt(name), PERSON_PAPIER.has(txt(regel))) ? EIN_NACHWEIS : txt(name));
+/** Une phrase (la cause) qui nomme un examen ne se montre pas ; la sorte du cas la remplace. */
+const satzFuerAlle = (t) => (txt(t) && !geheim(txt(t), false) ? txt(t) : null);
 /** Les règles qui empêchent une Schicht de commencer. Une Schicht déjà passée n'est plus à empêcher : elle a eu lieu ainsi, et la phrase le dit. */
 const SPERRT = new Set(["pflicht_vor_einsatz", "einweisung_fehlt"]);
 /** Une entrée de la file → un cas. Ce qui manque reste null. */
-function fallAus(e, heute) {
+function fallAus(e, heute, offen) {
   const regel = txt(e.regel), z = regelZeile(regel), r = regelVon(regel), bis = tag10(e.frist) || tag10(e.tag);
-  const zu = OHNE_PERSON.has(regel);
+  const zu = OHNE_PERSON.has(regel); const name = objektName(e), rein = (t) => (offen || !PERSON_PAPIER.has(regel) ? txt(t) : satzFuerAlle(t)) || null, nenne = offen && name !== MARKE ? name : name === txt(e.person) ? name : objektFuerAlle(name, regel);
   return {
     id: txt(e.id), regel, teil: z ? z[0] : REST.teil, art: z ? z[1] : txt(r && r.text) || txt(e.text) || regel,
-    was: (!zu && txt(e.text)) || (z && z[1]) || regel, wen: (!zu && txt(e.person)) || null, wo: txt(e.baustelle) || null, objekt: zu ? null : objektName(e), sid: txt(e.sid) || null,
+    was: (!zu && rein(e.text)) || (z && z[1]) || regel, wen: (!zu && txt(e.person)) || null, wo: txt(e.baustelle) || null, objekt: zu ? null : nenne, sid: txt(e.sid) || null,
     tag: tag10(e.tag), seit: tag10(e.beleg && e.beleg.zeit), bis, ueberfaellig: !!bis && bis < heute,
-    warum: (!zu && (txt(e.ursache) || txt(e.grund))) || null, sonst: SPERRT.has(regel) && tag10(e.tag) && tag10(e.tag) < heute ? "Diese Schicht ist vorbei. Der Nachweis fehlt weiter." : z ? z[2] : null, wer: (z && z[3]) || txt(e.besitzer) || (r && r.besitzer) || null, tun: z ? z[4] : "Ansehen",
+    warum: (!zu && (rein(e.ursache) || rein(e.grund))) || null, sonst: SPERRT.has(regel) && tag10(e.tag) && tag10(e.tag) < heute ? "Diese Schicht ist vorbei. Der Nachweis fehlt weiter." : z ? z[2] : null, wer: (z && z[3]) || txt(e.besitzer) || (r && r.besitzer) || null, tun: z ? z[4] : "Ansehen",
     ziel: { view: txt(e.ziel) || "lage", anker: e.anker || null }, stueck: Number.isFinite(e.anzahl) && e.anzahl > 1 ? e.anzahl : 1, schwere: txt(e.schwere) || "info", quelle: "Entscheidungen",
   };
 }
@@ -126,15 +134,15 @@ function satzVon(teile, faelle, heute, ungelesen) {
 
 /**
  * @param {Array|null} eintraege  la file du QM (null = pas lue)
- * @param {{heute:string, abweichungen?:Array|null}} o  `abweichungen` : le registre (null ou absent = pas lu ; les règles nk_* de la file le remplacent alors)
+ * @param {{heute:string, abweichungen?:Array|null, profil?:string}} o  `profil` : qui regarde (le nom d'un document médical) ; `abweichungen` : le registre (null ou absent = pas lu ; les règles nk_* de la file le remplacent alors)
  */
-export function qmLeitwerk(eintraege, { heute, abweichungen = null } = {}) {
-  const T = tag10(heute); if (!T) throw new Error("qmLeitwerk: heute fehlt");
+export function qmLeitwerk(eintraege, { heute, abweichungen = null, profil = null } = {}) {
+  const offen = !!profil && darfMedizin(profil) === true, T = tag10(heute); if (!T) throw new Error("qmLeitwerk: heute fehlt");
   const file = Array.isArray(eintraege), register = Array.isArray(abweichungen), gesehen = new Set();
   // un préavis (« Frist morgen: … ») dont le cas est déjà dans la file ne compte pas deux fois
   const kennungen = new Set(L(eintraege).map((e) => txt(e && e.id).replace(/^kompass:/, "").toLowerCase()));
   const roh = nachweisZusammen(L(eintraege).filter((e) => e && !e.nichtGemessen && !(e.quelleFakt && kennungen.has(txt(e.quelleFakt).replace(/^kompass:/, "").toLowerCase()))));
-  const faelle = roh.map((e) => fallAus(e, T)).filter((f) => !(register && /^nk_/.test(f.regel)));
+  const faelle = roh.map((e) => fallAus(e, T, offen)).filter((f) => !(register && /^nk_/.test(f.regel)));
   if (register) for (const n of abweichungen) if (n && txt(n.id) && nkStatus(n) !== "geschlossen") faelle.push(fallAusNk(n, abweichungen, T));
   const einmal = faelle.filter((f) => !gesehen.has(f.id) && gesehen.add(f.id)).sort(ordnung);
   const teile = [...QM_TEILE, REST].map((t) => {

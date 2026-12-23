@@ -28,7 +28,7 @@ export const teil = {
       kraftstoff: w('kraftstoff', (x) => ({ ...x, anfragen: L(x.anfragen).map((a) => ({ ...a, fahrt: tagAusText(a.schichtInfo && a.schichtInfo.datum) })) })), unterkunft: w('unterkunft', (x) => L(x.unterkuenfte)), rueckgaben: w('material', (x) => L(x.rueckgaben)),
       abweichungen: w('abweichungen', L), rechnungen: w('rechnreg', (x) => L(x.rows)), projekte: L0 && Array.isArray(L0.projekte) ? L0.projekte : null, schichten,
       konstat: D ? (s) => frueh(s.leute.map((e) => { const x = D[dwKey(e.weekTag, e.name)], y = x && x.schichten && x.schichten[dsKey(e)]; return y && y.st ? y.ts : null })) : undefined,
-      nachweis: L0 && L0.lnState ? (s) => L0.lnState[`${s.wtag}|${s.b}|${s.d}`] || null : undefined, ersterEintrag: erst ? (s) => erst.get(`schicht:${s.b}-${s.d}`) || null : undefined,
+      nachweis: L0 && L0.lnState ? (s) => L0.lnState[`${s.wtag}|${s.b}|${s.d}`] || null : undefined, ersterEintrag: erst ? (s) => erst.get(`schicht:${s.b}-${s.d}`) || null : undefined, seit: VL && VL.seit ? berlin(VL.seit).tag : null,
     }, { berlinTag: berlin, heute: K.heute }) } }
   },
 }

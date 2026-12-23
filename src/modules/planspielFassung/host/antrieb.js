@@ -15,6 +15,7 @@ import { spaeter } from '../direkt/ressourcen.js'
 import { nochOffen, nochSpaet } from '../direkt/oeffnen.js'
 import { sagen } from './sagen.js'
 import { ALLES } from './horchen.js'
+import { nachfragen } from '../direkt/nachfrage.js'
 import { iso } from './protokoll.js'
 
 /**
@@ -83,7 +84,7 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
     /** Tout relire (défaut), ou seulement ce que ces tables touchent. */
     async wecken(tabellen = new Set([ALLES])) {
       try { await da() } catch (e) { console.error(e); if (lebt) fertig({ gescheitert: true }); return }
-      if (!lebt) return; if (tabellen.has(ALLES)) await D.start(); else { for (const t of tabellen) namen.add(t); D.geaendert(tabellen) }
+      if (!lebt) return; tabellen = nachfragen(tabellen); if (tabellen.has(ALLES)) await D.start(); else { for (const t of tabellen) namen.add(t); D.geaendert(tabellen) }
     },
     tabellen: async () => { await da(); return [...new Set(T.flatMap((t) => t.tabellen))] },
     /** Le dernier passage, pour une page qui vient de démarrer. null : aucun encore. */

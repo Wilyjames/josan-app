@@ -42,6 +42,7 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null }) {
       </div>
       {e.teile ? <ul className="zn-teile" aria-label={tt("Wen es trifft")}>{e.teile.map((x) => <li key={x.id}><span><strong>{x.dokument}</strong>{x.person ? <small>{x.person}</small> : null}</span>{tunTeil ? <ZnKnopf aria-label={[tt(x.geste), x.dokument, x.person].filter(Boolean).join(": ")} onClick={() => tunTeil(x)}>{kurzGeste(tt(x.geste))}</ZnKnopf> : null}</li>)}</ul> : null}
       {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : <ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>}
+      {e.auch && tunTeil ? e.auch.map((x) => <ZnKnopf key={x.geste} onClick={() => tunTeil(x)}>{tt(x.geste)}</ZnKnopf>) : null}
       {mehr && nur.length ? <InfoAntworten id={id} nur={nur} punkt={punktVon(e)} ohne={["folge"]} /> : null}
     </div>
   );
@@ -60,14 +61,14 @@ export function ZnBlatt({ eintrag: e, tun, tunTeil = null, onZu }) {
   );
 }
 
-/** Une chose à faire, en UNE ligne (Chef, 23.12., 19:40 : rien n'encombre la page) : titre court, jour, lieu ; trait rouge = urgent ; un bouton court.
+/** Une chose à faire, en UNE ligne (Chef, 23.12., 19:40 : rien n'encombre la page) : le titre court, dessous le jour (toujours entier) et le lieu ; trait rouge = urgent ; un bouton court.
  *  Toucher la ligne ouvre la feuille avec la grande carte. `erste` : son bouton est le bouton principal de l'écran. */
 export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
-  const [auf, setAuf] = useState(false), tunTeil = (x) => hin(oeffnen, x, sucheVon(x)), tun = () => tunTeil(e), neben = [kurzTag(e).replace(/ /g, "\u00a0"), ortVon(e)].filter(Boolean).map((x) => ` ·\u00a0${tt(x)}`).join(""), titel = tt(kurzTitel(e));
+  const [auf, setAuf] = useState(false), tunTeil = (x) => (x.tun ? x.tun() : hin(oeffnen, x, sucheVon(x))), tun = () => tunTeil(e), tag = tt(kurzTag(e)), wo = e.wo && !kurzTitel(e).includes(e.wo) ? e.wo : "", titel = tt(kurzTitel(e));
   return (
     <li className="zn-zeile" data-ton={tonVon(e)} data-eintrag={e.id}>
-      <button type="button" className="zn-zeile-text" aria-haspopup="dialog" onClick={() => setAuf(true)}><span><strong>{titel}</strong>{neben}</span></button>
-      {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : <ZnKnopf haupt={erste} aria-label={`${tt(e.geste)}: ${titel}${neben}`} onClick={tun}>{kurzGeste(tt(e.geste))}</ZnKnopf>}
+      <button type="button" className="zn-zeile-text" aria-haspopup="dialog" onClick={() => setAuf(true)}><strong>{titel}</strong>{tag || wo ? <small>{tag ? <b>{tag}</b> : null}{wo ? <span>{tag ? "· " : ""}{wo}</span> : null}</small> : null}</button>
+      {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : <ZnKnopf haupt={erste} aria-label={[`${tt(e.geste)}: ${titel}`, tag, wo].filter(Boolean).join(" · ")} onClick={tun}>{kurzGeste(tt(e.geste))}</ZnKnopf>}
       {auf ? <ZnBlatt eintrag={e} tun={tun} tunTeil={tunTeil} onZu={() => setAuf(false)} /> : null}
     </li>
   );

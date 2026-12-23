@@ -12,12 +12,13 @@ export const ZNE_CSS = `
 .zne-fall+.zne-fall{border-top:1px solid var(--linie-weich)}
 .zne-fall::before{content:"";position:absolute;inset:0 auto 0 0;width:.25rem;background:var(--st-warn)}
 .zne-fall[data-dringend]::before{background:var(--st-gefahr)}
-/* une ligne par chose : 44 à 56 px, deux lignes de texte au plus ; ouverte, le titre se lit en entier */
+/* une ligne par chose : 44 à 56 px, la chose puis le jour et le lieu ; ouverte, le titre se lit en entier */
 .zne-zeile{display:flex;align-items:center;gap:.625rem;width:100%;min-height:3rem;padding:.375rem .625rem .375rem .875rem;border:0;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer}
-.zne-titel{flex:1 1 auto;min-width:0;font-size:var(--fs-md);font-weight:650;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.zne-zeile[aria-expanded=true] .zne-titel{display:block}
+.zne-titel{flex:1 1 auto;min-width:0;font-size:var(--fs-md);font-weight:650;line-height:1.3}
+.zne-was{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zne-titel>small{display:flex;gap:.25rem;min-width:0;font-size:var(--fs-sm);font-weight:450;color:var(--tx-muted);white-space:nowrap}
+.zne-titel>small>b{flex:none;font-weight:600}.zne-titel>small>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .zne-tun{flex:none;display:inline-flex;align-items:center;min-height:2.125rem;padding:.25rem .625rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.625rem;font-size:var(--fs-sm);font-weight:650}
-.zne-tag{white-space:nowrap;font-weight:500;color:var(--tx-muted)}
 .zne-hoer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .zne-oben{display:flex;flex-wrap:wrap;gap:.125rem .75rem;font-size:var(--fs-sm);color:var(--tx-muted)}
 .zne-bis{display:inline-flex;align-items:center;gap:.375rem;font-weight:700;color:var(--tinte)}
