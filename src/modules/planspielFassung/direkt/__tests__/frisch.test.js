@@ -75,6 +75,13 @@ describe('Kopie des Geräts im Dauerlauf', () => {
     const { d, st } = bau(); await d.start(); let n = 0; const teil = (k) => k === 'state:conf' && n++ === 0; netz.aus = teil; const p = d.start(); await warte(4); leseFehlerFrei('state:conf'); await p
     expect(st[1].nichtGelesen.map((x) => x.name)).toContain('zusagen'); await warte(1150); expect(st).toHaveLength(3); expect(st[2].nichtGelesen).toEqual([]); d.halt()
   })
+  it('ein Feld, das der Teil selbst „nicht gelesen“ nennt, wird von selbst nachgelesen: sobald der Schlüssel wieder da ist, und sonst nach der Wartezeit', async () => {
+    for (const mitRuf of [true, false]) {
+      _leseFehlerVergessen(); const t = teile(); t[2].schluessel = ['state:fotos']; t[1] = { ...t[1], kopieSelbst: ['state:conf'], rechne: async () => { const v = await lies('state:conf'); return { ZUSAGEN: netz.aus('state:conf') ? null : v } } }; const { d, st } = bau({ teile: t, wiederMs: [mitRuf ? 100000 : 80] })
+      netz.aus = (k) => k === 'state:conf'; await d.start(); expect(st[0].nichtGelesen).toEqual([]); expect(st[0].bericht.find((e) => e.name === 'zusagen')).toMatchObject({ zustand: 'fertig', luecke: ['state:conf'] }); expect(st[0].K.werte.get('ZUSAGEN')).toBe(null)
+      netz.aus = () => false; if (mitRuf) await lies('state:conf'); await warte(250); expect(st.at(-1).K.werte.get('ZUSAGEN')).toBe('Ja 1'); expect(st.at(-1).K.werte.get('D2')).toBe('Ja 1'); const n = st.length; await warte(200); expect(st).toHaveLength(n); d.halt()
+    }
+  })
   it('nach dem Ende hört niemand mehr zu', async () => { const { d, st } = bau(); netz.aus = () => true; await d.start(); d.halt(); netz.aus = () => false; for (const k of Object.keys(netz.wert)) await lies(k); await warte(30); expect(st).toHaveLength(1) })
   it('ohne Ausfall liest der Durchgang genau so oft wie vorher', async () => { const { d } = bau(); await d.start(); expect(netz.rufe).toBe(3); d.halt() })
 })

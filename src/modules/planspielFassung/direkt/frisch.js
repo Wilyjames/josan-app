@@ -30,6 +30,8 @@ export function zeugeNeu({ liste = leseFehlerListe, auf = aufLeseFehler, sitzung
   const ab = auf(merken)
   return {
     schau, halt: () => { if (typeof ab === 'function') ab() },
+    /** Les clés tombées que ce Teil a dites lui-même (`kopieSelbst`) : il est lu, avec un trou ; dauerlauf.js le relit quand elles reviennent. */
+    selbst(t) { if (!L(t.kopieSelbst).length) return []; schau(); return [...gefallen.keys()].filter((k) => L(t.kopieSelbst).some((n) => deckt(n, k))).sort() },
     /** Les clés tombées qui touchent ce Teil ; `von` : quand il a commencé. Une session finie touche tout ce qui lit `app_state`. */
     fuer(t, von) {
       schau(); const { namen, weit } = schluesselVon(t); if (!namen.length && !weit) return []
