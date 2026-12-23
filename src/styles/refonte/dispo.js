@@ -412,7 +412,7 @@ ${alle(".kf-item", "padding:12px 14px")}
 /* 23.12 · CSS-BUERO : LE WOCHENPLAN COMMENCE PLUS HAUT à l'ordinateur (1950 avant le tableau). L'ordre des bandeaux vient d'ordres du Chef : il ne change pas.
    Les petits se mettent à deux, puis à trois par ligne ; la question à Josan tient sur une ligne ; l'assistant au repos est plus court et défile. Un mode actif (bord pointillé) ou une saisie ouverte (.gb-fokus) garde toute la ligne. */
 @media (min-width:1024px){
-.dispo-plan{flex-flow:row wrap;column-gap:8px;align-content:flex-start}
+.content .dispo-plan[data-anker="plan"]{flex-flow:row wrap;column-gap:8px;align-content:flex-start}
 .dispo-plan>*{flex:0 0 100%;min-width:0;max-width:100%;box-sizing:border-box}
 .dispo-plan>#geo-lauf:has(+.dist-korr>[data-anker="distanz.korrektur-auf"]){flex:1 1 0}
 .dispo-plan>#geo-lauf+.dist-korr:has(>[data-anker="distanz.korrektur-auf"]){flex:0 0 auto;margin:0 8px 8px}
