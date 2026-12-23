@@ -239,3 +239,28 @@ Voisins : 2 943 verts, 2 rouges. L'un était à moi (un test qui tenait l'ancien
 ## Le nombre du menu « Personal » : réglé par Z0
 Même parcours, profil Verwaltung, base d'essai. Sur `c4/sperre-next-1223` : 59 puis 57 après rechargement. Sur `c4/h98-pflichten-1223` @ 5153e2e0069 : 3 tout de suite, encore 3 sur six écrans et une minute plus tard. J'avais supposé une limite du banc : c'était faux, le défaut était dans l'app.
 **Pour Z0, pas prouvé en vrai :** quand la liste du serveur part vide, le menu ne montre aucun nombre pendant la première minute. L'app publie à 57 s et relit aussitôt, mais le nombre n'arrive qu'au rechargement suivant (vu jusqu'à 80 s). En production la liste n'est pas vide au départ.
+
+## Une source tombée ne dit plus « 0 » (23.12., soir) : `c4/app-a3-nichtgelesen-1223`
+
+Base `c4/app-gesamt-next-1223` @ 6a34d38bd87, avec les deux commits de Z3 (d152033adde, bf79ced13ce) réunis.
+
+**Comment c'est vu** : base d'essai, personnes inventées, le serveur répond 503 depuis le départ. Douze profils à 1440 : tous les écrans du menu, lus une fois avec le serveur, une fois sans, et les deux textes comparés. Deux coupures : « tout », et « les états seulement » (le plan arrive, pas les réponses, demandes, documents).
+
+| Écran | Avant | Après |
+|---|---|---|
+| Anträge | OFFEN (0), GENEHMIGT (0) | OFFEN (–) |
+| Dokumente, Plansperre | Heute gesperrt: 0 Personen | Gerade nicht gelesen … ; le bouton reste |
+| Dokumente, Medizin, Büro-Personal | Noch kein … | Gerade ist nicht alles geladen |
+| Bestätigungen | 0/5 · 5 offen pour chacun, « Alle erinnern » prêt à partir | Die Antworten … konnten nicht gelesen werden |
+| WhatsApp | « Noch nicht bestätigt » dans le texte envoyé, Unbestätigte erinnern (15) | la phrase et le bouton attendent |
+| Tagesübersicht, Zahlen-Cockpit | 0 von 255 Std. bestätigt ; 255 Std. fehlen | Bestätigung nicht gelesen |
+| LN-Postfach | 137 LN noch nicht da (liste inventée) | le panneau se tait, les comptes disent « — » |
+| Assistent | keine Abwesenheit an diesem Tag | Die Abwesenheiten wurden nicht gelesen |
+| Koordination, Entscheidungen, Kompass, QM, Datencenter, Verlauf, Kosten-Zuordnung, Tagesberichte | 0 | – |
+
+**Pas fait, chez d'autres**
+- Finanzen, Rentabilität, Wirtschaft (A6) : « kein Erlös », « 0 Tage geplant » quand les factures ou le plan ne sont pas lus.
+- Lohn-Monat (P7) : la ligne « Summe 0 · 0:00 · 0,00 € ».
+- Zahlen-Cockpit (Z) : « Umfang: 0 Einsätze dieser Woche », « 0 blockiert · 0 bereit », « Meine Aufgaben heute 0 » à côté de « noch nicht vollständig geprüft ».
+
+**Pas vu** : le téléphone du Mitarbeiter (MA-TELEFON) et les autres profils à 390 ; ces écrans partagent le même code.
