@@ -71,6 +71,18 @@ export function weltLesen(stand, montage) {
     nichtGelesen: Object.entries(welt.personal.quellen || {}).filter(([, q]) => q !== "gelesen").map(([q]) => q) };
 }
 
+/**
+ * Une mémoire pour plusieurs calculs sur le même état : la semaine lue y est rangée par l'OBJET `stand` et ses semaines. À n'employer que si cet état n'est pas
+ * modifié sur place, et à jeter après (en direct : une par passage). Ce qu'elle rend se LIT, ne se modifie jamais. Sans elle, tout est relu.
+ */
+export const merkNeu = () => new WeakMap();
+export function weltGemerkt(stand, montage, merk) {
+  if (!merk || !stand || typeof stand !== "object") return weltLesen(stand, montage);
+  const je = merk.get(stand) || merk.set(stand, new Map()).get(stand), k = `welt|${montage.join()}`;
+  if (!je.has(k)) je.set(k, weltLesen(stand, montage));
+  return je.get(k);
+}
+
 /** Le permis à `bis`, dit par l'outil du Fuhrpark. La règle de la maison (fuhrpark/logic.js, n° 332) : périmé est un fait → « ungueltig » ;
  *  pas saisi, ou sans numéro, est une lacune → « unbekannt », à confirmer. Une donnée absente ne coupe jamais une Schicht. */
 function scheinStand(akten, id, bis) {

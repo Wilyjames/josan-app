@@ -142,7 +142,7 @@ describe("les 16 scènes d'un seul coup (planspielFassung/direkt/teile/szenen.js
   });
   it("la mémoire du moteur : gelée après le premier calcul, elle rend le même résultat pour chaque événement, et un autre état a la sienne", () => {
     const e = E(), merk = merkNeu(), B = beispieleWaehlen(e), krank = [{ art: "krank", personId: B.personId, von: B.schicht.tag, bis: B.schicht.tag }], unfall = [{ art: "unfall", personId: B.personId, schichtId: B.schicht.schichtId, von: B.schicht.tag }];
-    rechnen(e, [], { merk }); for (const v of merk.get(e.stand).values()) { frieren(v.alt); frieren(v.stand0); for (const s of v.S0.values()) frieren(s); }
+    rechnen(e, [], { merk }); const da = [...merk.get(e.stand)]; expect(da.map(([k]) => k.split("|")[0]).sort()).toEqual(["vorher", "welt"]); for (const [k, v] of da) { if (k.startsWith("welt")) frieren(v); else { frieren(v.stand0); for (const s of v.S0.values()) frieren(s); } }
     for (const ev of [krank, unfall, [], krank]) expect(JSON.stringify(rechnen(e, ev, { merk }))).toBe(JSON.stringify(rechnen(e, ev)));
     const anders = E({ stand: { ...voll(), weeks: [] } }); expect(rechnen(anders, [], { merk }).gelesen).toBe(false);
     const leer = E({ stand: voll({ blocks: [] }) }); expect(JSON.stringify(rechnen(leer, [], { merk }))).toBe(JSON.stringify(rechnen(leer, [])));

@@ -9,7 +9,7 @@ import { berlinMinuten } from "../../../../v2/kern/zeit.js";
 import { vielleichtDa, NICHT_EINDEUTIG } from "../../../../v2/anschluss/personEindeutig1222.js";
 import { RUHE_STANDARD } from "../../../../v2/personal/motor.js";
 import { SIMKERN_VERTRAG, EREIGNIS } from "./_vertrag.js";
-import { liste, istIsoTag, weltLesen, mitWochen, wochenZwischen, fahrerSetzen, scheinVon } from "./lesen.js";
+import { liste, istIsoTag, weltLesen, weltGemerkt, mitWochen, wochenZwischen, fahrerSetzen, scheinVon } from "./lesen.js";
 import { ereignissePruefen, fensterTage, fakten, anwenden } from "./ereignisse.js";
 import { schichtenLesen, schneiden, lageVon, plaetzeVon, wagenVon, nettoMinuten } from "./lage.js";
 import { verlustJeGlied, ketteBauen, bedingungenBauen, profileBauen, markenBauen, vorzeichen } from "./wirkung.js";
@@ -17,6 +17,7 @@ import { optionLesen, nacharbeit, optionTitel } from "./optionen.js";
 import { segmentWort, stundenText, satzRein } from "./worte.js";
 
 export { EREIGNIS, FELDER, pflichtFelder, SIMKERN_VERTRAG } from "./_vertrag.js";
+export { merkNeu } from "./lesen.js";
 export { SIGNALE } from "./signale.js";
 export { signalVerzeichnis } from "./signale117.js";
 export { ablaufVerzeichnis } from "./ablaeufe.js";
@@ -28,15 +29,11 @@ const SCHNITT = {   // les causes que seul le moteur OPTIMUM voit : le conducteu
 const nichts = (grund, mehr = {}) => ({ vertrag: SIMKERN_VERTRAG, schreibt: false, gelesen: false, grund, gerechnetFuer: null, ereignisse: [], abgelehnt: [], lage: null, kette: [], bedingungen: [], profile: [],
   schichten: [], woche: [], optionen: [], ohneOption: null, alarm: null, marken: [], summe: null, nichtGelesen: [], suche: null, ...mehr });
 
-/**
- * La semaine d'avant l'événement est la même pour tous les événements joués sur le même état : `opt.merk` (merkNeu(), facultatif) la garde. Elle est rangée par
- * l'OBJET `stand` reçu : à n'employer que si cet état n'est pas modifié sur place, et à jeter avec lui. Sans `merk`, tout est recalculé.
- */
-export const merkNeu = () => new WeakMap();
+/** Ce qui ne dépend pas de l'événement : l'état avec ses semaines, la semaine lue et jugée. `merk` (opt.merk) : gardé pour les événements suivants (lesen.js, merkNeu). */
 function vorher(E, montage, merk) {
-  const je = merk ? merk.get(E.stand) || merk.set(E.stand, new Map()).get(E.stand) : null, k = montage.join();
+  const je = merk ? merk.get(E.stand) || merk.set(E.stand, new Map()).get(E.stand) : null, k = `vorher|${montage.join()}`;
   if (je && je.has(k)) return je.get(k);
-  const stand0 = mitWochen(E.stand, montage), alt = weltLesen(stand0, montage), v = { stand0, alt, geplant: new Map(), S0: null };
+  const stand0 = mitWochen(E.stand, montage), alt = weltGemerkt(stand0, montage, merk), v = { stand0, alt, geplant: new Map(), S0: null };
   if (alt.gelesen) {
     for (const z of liste(alt.welt.personal.zuteilungen)) v.geplant.set(z.engagementId, [...(v.geplant.get(z.engagementId) || []), { ressourceId: z.ressourceId, rolle: String(z.rolle || "") }]);
     if (je) { v.S0 = schichtenLesen(alt.welt, { geplant: v.geplant }); je.set(k, v); }

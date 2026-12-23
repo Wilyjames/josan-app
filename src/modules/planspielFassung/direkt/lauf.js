@@ -87,12 +87,16 @@ const mitFrist = (p, ms, steuer) => { let uhr; return Promise.race([p, new Promi
  * `spaet` : Set de noms de Teile qui passent dans un DEUXIÈME temps ; `zwischen({ bericht, spaeter })` est attendu entre les deux : ce qui est déjà là peut être
  *   montré. Au premier temps, qui se sert d'une valeur tardive prend celle d'avant ; sans elle il s'en passe (`gern`) ou attend le deuxième temps (`braucht`).
  *   Au deuxième, seuls sont refaits ceux dont une valeur tardive a vraiment changé : le résultat final est celui d'un passage d'un seul tenant.
+ *   Au premier temps, c'est le contraire de `reihe` : rien n'est montré avant sa fin, donc ce qui a la plus longue suite devant lui passe en premier.
  * `zeuge` : qui dit qu'une lecture est tombée sur la copie de l'appareil (frisch.js) ; null = ne pas demander.
  * Rend le compte rendu : par Teil { name, zustand, ms, stau, grund }, zustand = 'fertig' | 'fehler' | 'gesperrt' (pas le droit) |
  * 'ausgelassen' (il lui manque un résultat) | 'behalten' | 'abgebrochen'.
  */
 export async function laufen(K, teile, { nur = null, tabellen = null, reihe = null, melde = null, atmen = durchatmen, maxMs = TEIL_MAX_MS, gleichzeitig = 1, abbruch = null, zeuge = zeugeNeu, spaet = null, zwischen = null } = {}) {
   const { folge, fehler, von } = ordnen(teile), bericht = [], t0 = Date.now(), zuletzt = new Set(spaet ? folge.filter((t) => spaet.has(t.name)) : []), offen = folge.filter((t) => !zuletzt.has(t)), laeuft = new Map(), fertig = new Set(), neuWert = new Set(), neuSpur = new Set(), einmalDa = new Set(), neu2 = new Set(), tab = tabellen ? [...tabellen] : null
+  // premier temps : la durée de ce qui reste après un Teil, lui compris (le chemin le plus long), d'après le passage d'avant
+  const weit = new Map(); if (reihe && zuletzt.size) for (const t of [...folge].reverse()) if (!zuletzt.has(t)) weit.set(t, (reihe.get(t.name) ?? 0) + Math.max(0, ...folge.filter((x) => weit.has(x) && [...L(x.braucht), ...L(x.gern)].some((b) => von.get(b) === t)).map((x) => weit.get(x))))
+  const rang = (t) => (!zweite && weit.size ? -weit.get(t) : reihe.get(t.name) ?? 0)
   let zweite = false   // le deuxième temps a commencé
   const merken = (w) => { neuWert.add(w); if (zweite) neu2.add(w) }
   const setz = (t, e) => { const i = bericht.findIndex((x) => x.name === t.name), z = { name: t.name, ...e }; if (i >= 0) { z.ms += bericht[i].ms; bericht.splice(i, 1) } bericht.push(z); if (melde) try { melde(z, t, K) } catch { /* l'écran ne casse pas la lecture */ } }
@@ -145,7 +149,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
       if (zu()) { for (const t of offen.splice(0)) setz(t, { zustand: 'abgebrochen', ms: 0 }); break }
       while (laeuft.size < Math.max(1, gleichzeitig) && ![...laeuft.values()].some((m) => m.allein)) {
         // un cercle ne bloque pas la chaîne : sans rien de prêt ni en route, le premier est pris, et il lui manquera son besoin
-        const da = offen.filter((x) => bereit(x) && !(x.allein && laeuft.size)), t = (reihe && da.length > 1 ? da.sort((a, b) => (reihe.get(a.name) ?? 0) - (reihe.get(b.name) ?? 0)) : da)[0] || (!laeuft.size ? offen[0] : null)
+        const da = offen.filter((x) => bereit(x) && !(x.allein && laeuft.size)), t = (reihe && da.length > 1 ? da.sort((a, b) => rang(a) - rang(b)) : da)[0] || (!laeuft.size ? offen[0] : null)
         if (!t) break; nehmen(t)
       }
       if (laeuft.size) await Promise.race([...laeuft.values()].map((m) => m.p))

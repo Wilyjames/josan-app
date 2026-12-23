@@ -6,7 +6,7 @@
 // ============================================================
 import { rechnen } from "./index.js";
 import { EREIGNIS } from "./_vertrag.js";
-import { liste, txt, gleich, montagDes, plusTage, tagVon, weltLesen } from "./lesen.js";
+import { liste, txt, gleich, montagDes, plusTage, tagVon, weltGemerkt } from "./lesen.js";
 import { montagVon } from "../../../../v2/anschluss/echt.js";
 import { berlinTeile, berlinMinuten, ueberlappt } from "../../../../v2/kern/zeit.js";
 import { aktionenNachspielen } from "./nachspielen.js";
@@ -23,9 +23,9 @@ export const SZENARIEN = Object.freeze({
 const KEIN_FALL = "In dieser Woche gibt es dafür keinen Fall.";
 
 /** Les exemples pris dans la semaine réelle, toujours les mêmes pour le même état. null : rien de lisible. */
-export function beispieleWaehlen(eingang) {
+export function beispieleWaehlen(eingang, merk = null) {
   const { stand, heute } = eingang, jetzt = Number.isInteger(eingang.jetzt) ? eingang.jetzt : berlinMinuten(heute, "00:00");
-  const w = stand && Array.isArray(stand.weeks) && stand.weeks.length ? weltLesen(stand, [montagDes(heute)]) : null;
+  const w = stand && Array.isArray(stand.weeks) && stand.weeks.length ? weltGemerkt(stand, [montagDes(heute)], merk) : null;
   if (!w || !w.gelesen) return null;
   const zut = liste(w.welt.personal.zuteilungen), F = w.welt.fahrzeug || {};
   const schichten = w.welt.engagements.filter((e) => w.inFenster(e.segment) && e.segment.von >= jetzt).sort((a, b) => a.segment.von - b.segment.von || (a.engagementId < b.engagementId ? -1 : 1))
