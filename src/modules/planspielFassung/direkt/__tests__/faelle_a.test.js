@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { faelleWelt, faelleLauf } from './_faelleWelt.js'
 import { teil, kastenPfad } from '../teile/faelle_a.js'
+import { besteKombination } from '../../../planspiel1215/host/plan1222/optimum/kombination.js'
 import { berlinMinuten } from '../../../v2/kern/zeit.js'
 import { tageText, sonntagVon } from '../faelle/regeln.js'
 const je = (l) => Object.fromEntries(l.map((f) => [f.sorteId, f]))
@@ -8,8 +9,8 @@ describe('faelle_a', () => {
   for (const heute of ['2026-12-23', '2027-02-10']) it(`findet jede Sorte in den Daten, Tag ${heute}`, async () => {
     const w = faelleWelt(heute), { FAELLE_A } = await faelleLauf(w), f = je(FAELLE_A), D = (n) => w.tag(n).split('-').reverse().join('.')
     expect(FAELLE_A.map((x) => x.id)).toEqual(['niemand-groesserort', 'posten-testdorf', 'abgesagt-neinheim', 'zusage-fehlt', 'tuev-xxab1'])
-    expect(f.niemand).toMatchObject({ was: 'Drei Schichten von Donnerstag bis Samstag haben keine Person.', stunden: 24, weitere: '1 weitere Baustelle dieser Art', objekte: ['schicht:1-3', 'schicht:1-4', 'schicht:1-5'], frist: `${D(3)}, 06:00 Uhr`, rechnung: { ids: [3, 4, 5].map((d) => `${w.wk}|1|${d}`) } })
-    expect(f.posten).toMatchObject({ titel: `Testdorf: eine 100 SI fehlt am ${D(4)}`, was: 'Verlangt sind zwei 100 SI, eingeteilt ist eine Person.', stunden: 8 })
+    expect(f.niemand).toMatchObject({ was: 'Drei Schichten von Donnerstag bis Samstag haben keine Person.', stunden: 22.5, weitere: '1 weitere Baustelle dieser Art', objekte: ['schicht:1-3', 'schicht:1-4', 'schicht:1-5'], frist: `${D(3)}, 06:00 Uhr`, rechnung: { ids: [3, 4, 5].map((d) => `${w.wk}|1|${d}`) } })
+    expect(f.posten).toMatchObject({ titel: `Testdorf: eine 100 SI fehlt am ${D(4)}`, was: 'Verlangt sind zwei 100 SI, eingeteilt ist eine Person.', stunden: 22.5, stundenText: '22,5 Std. der ganzen Schicht, davon 7,5 Std. dieser Stelle' })
     expect(f.abgesagt).toMatchObject({ person: 'Nora Nein', titel: 'Neinheim: zwei Schichten abgelehnt', stunden: 15, was: `Zwei Schichten am ${D(3)} und ${D(5)} sind abgelehnt. Ein Ersatz fehlt.` })
     expect(f.abgesagt.rechnung.ev.map((e) => [e.von, e.bis])).toEqual([[w.tag(3), w.tag(3)], [w.tag(5), w.tag(5)]])   // deux jours séparés : jamais le jour du milieu
     expect(f.zusage).toMatchObject({ titel: '1 Person ohne Zusage', ursache: 'Keine Antwort', frist: `${D(4)}, 06:00 Uhr`, wennKeineAntwort: 'So wirkt es, wenn diese Person ab Donnerstag nicht kommt.' }); expect(f.zusage.rechnung.ev[0]).toMatchObject({ von: w.tag(3), bis: w.tag(6) })
@@ -51,5 +52,19 @@ describe('faelle_a', () => {
     expect(je((await faelleLauf(w)).FAELLE_A).fahrzeug).toMatchObject({ baustelle: 'Neinheim', was: 'Kein Fahrzeug.' })
   })
   it('am Sonntag rechnet „ab morgen“ in der nächsten Woche weiter', async () => { expect(sonntagVon('2026-12-27')).toBe('2026-12-27'); expect(sonntagVon('2026-12-28')).toBe('2027-01-03'); expect(tageText(['2026-12-22', '2026-12-24'])).toBe('Dienstag und Donnerstag'); expect(kastenPfad('2027-01-02', 'x|7|5')).toBe('/plan/kw53-2026/kasten-7') })
+  // Z3, 23.12. : un cas disait 7,5 (une personne) ou 8 (la Pause comprise), son Weg 22,5 (l'équipe). Le vrai Rechenkern compte ici à côté : les deux nombres sont les mêmes.
+  it('jeder Fall nennt die Stunden, die der Rechenkern für dieselben Schichten verloren gibt', async () => {
+    const w = sperren(faelleWelt('2026-12-23'), ['p4', 4]), id = (b, d) => `${w.wk}|${b}|${d}`, W = w.werte.WO.welt, P = [{ funktion: '100', anzahl: 3, pflicht: true }]
+    for (const e of W.engagements) if (e.engagementId === id(4, 4)) { e.posten = P; e.segment = { ...e.segment, von: e.segment.bis - 480 } }
+    for (const x of ['a1', 'a2']) { W.personal.zuteilungen.push({ engagementId: id(4, 4), ressourceId: x, rolle: '100' }) }
+    w.werte.VORSCHLAG = { optionen: [{ schritte: [{ schichtId: id(2, 4), fahrzeugId: 'f1' }] }] }
+    const f = je((await faelleLauf(w)).FAELLE_A), kern = (ids) => Math.round(besteKombination({ ...W, personal: { ...W.personal, ressourcen: [] } }, {}, { umfang: ids }).vorher.minutenVerloren / 6) / 10
+    expect(f.abwesend).toMatchObject({ baustelle: 'Wagenau', stunden: 22.5, stundenText: '22,5 Std. der ganzen Schicht, davon 7,5 Std. dieser Stelle' })
+    expect(f.fahrzeug).toMatchObject({ baustelle: 'Testdorf', stunden: 22.5 }); expect(f.tuev.stunden).toBe(22.5)
+    for (const k of ['niemand', 'abwesend', 'posten', 'fahrzeug']) expect([k, f[k].stunden]).toEqual([k, kern(f[k].rechnung.ids)])
+    // une Schicht partageable ne perd que ses places vides, comme dans le Rechenkern
+    for (const e of W.engagements) if (e.engagementId === id(4, 4)) e.teilbar = true
+    expect(je((await faelleLauf(w)).FAELLE_A).abwesend).toMatchObject({ stunden: 7.5, stundenText: '7,5 Std. dieser Stelle' })
+  })
   it('ist ein Teil des Vertrags', () => { expect(teil).toMatchObject({ name: 'faelle_a', liefert: ['FAELLE_A'], tabellen: [] }) })
 })
