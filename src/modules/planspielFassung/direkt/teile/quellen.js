@@ -54,7 +54,7 @@ export async function leserOhneSchreiben(K) {
 }
 
 export const teil = {
-  name: 'quellen', braucht: [], liefert: ['Q', 'ST', 'I', 'IQ', 'QSTAND'],
+  name: 'quellen', eilig: true, braucht: [], liefert: ['Q', 'ST', 'I', 'IQ', 'QSTAND'],
   tabellen: [...new Set([...FUER_ALLE, ...Object.values(HAENGT_AN).flat(), ...TOR, ...STAMM])],
   // l'heure de la lecture n'est pas un changement ; la porte de confirmation et la Durchführung, posées dans l'app, en sont un
   egal: ['Q.leitstand.stand', 'Q.leitstand.messung.seit', 'Q.leitstand.soll.gelesen_am', 'Q.meinZwilling.schlange.gelesen_am', 'Q.soll.gelesen_am', 'Q.verteilung.gelesenAm'],
@@ -70,7 +70,7 @@ export const teil = {
     const durch = Q.leitstand && Q.leitstand.wahr && Q.leitstand.wahr.durch
     if (durch) (await import('../../../../lib/woche.js')).setDurchfuehrung(durch)
     K.quellenSpur = `${tor.spur || '-'}|${kurzSpur(durch || null)}`
-    const IQ = I.innenQuellen(Q, { stammdatenMitarbeiter: ST.mitarbeiter || null, baustellenNamen: ST.carnet || null })
+    const IQ = I.innenQuellen(Q, { stammdatenMitarbeiter: ST.mitarbeiter || null, baustellenNamen: ST.carnet || null, an: direktAn })
     // ce qui manque, ou ne tient que par sa dernière valeur : dit avec son motif et, s'il y en a une, l'heure de cette valeur
     const gut = ['gelesen', 'leer'], stand = w.quellenHaltenAn() ? new Map(w.quellenStand().map((s) => [s.quelle, s])) : new Map()
     const QSTAND = Object.keys(w.leser).map((n) => {

@@ -5,6 +5,8 @@
 //    rechne() : gardé plus longtemps, le passage suivant montrerait les valeurs du précédent.
 // Rien n'est écrit. Deux lectures simultanées de la même clé partagent déjà leur requête (src/supabase.js) : lire ensemble les réunit.
 
+import { direktAn } from "../schalterDirekt.js";
+
 /** Combien d'intérieurs à la fois : au-delà de 8 le gain est faible (mesuré), et l'app doit garder des requêtes pour ses propres écrans. */
 export const GLEICHZEITIG = 8;
 const luft = () => new Promise((r) => setTimeout(r, 0));
@@ -56,7 +58,7 @@ export const quellenVon = (K) => { const { IQ } = K; return K.einmal("quellenMit
 export async function innenLeser(K) {
   const [{ innenQuellenJe }, { innenModellAn }] = await Promise.all([import("../../../planspiel1215/host/innenQuellenJe.js"), import("../../../../lib/planspielInnenModell1222.js")]), merk = await merkVon(K);
   const jeLaden = jeMerken(innenQuellenJe, { modellAn: innenModellAn }), { I, Q } = K, IQ = await quellenVon(K);
-  return (ref, { kw = null } = {}) => I.innenLesen(ref, { profil: K.profil, heute: K.heute, uhr: K.uhr, q: Q, quellen: IQ, kw, jeLaden, merk });
+  return (ref, { kw = null } = {}) => I.innenLesen(ref, { profil: K.profil, heute: K.heute, uhr: K.uhr, q: Q, quellen: IQ, kw, jeLaden, merk, an: direktAn });
 }
 /** Un échec, en clair et court (jamais une pile, jamais une valeur). */
 export const grundVon = (e) => String((e && e.message) || e || "nicht gelesen").slice(0, 150);

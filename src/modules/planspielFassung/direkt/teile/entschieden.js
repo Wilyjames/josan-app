@@ -1,12 +1,16 @@
 // K10 · « Décisions en direct » : les vraies Zusagen, Absagen et choix des 14 derniers jours, avec leur raison. Pas de script d'origine :
 // l'ancienne page ne lisait jamais la raison. Lecture seule ; les droits sont ceux du serveur pour ce profil.
+import { glocke } from '../schluessel.js'
 import { antwortenAus, stadtWahlen, unterkunftWahlen, zwillingWahlen, wahlenZusammen, VERLAUF_AKTIONEN, TAGE_ZURUECK } from '../entschieden.js'
 const VERLAUF_VOLL = ['chefin', 'master', 'teamleiter', 'qm']   // les autres profils reçoivent zéro ligne du Verlauf, sans erreur
+const SCHLUESSEL = ['app:stammdaten', 'state:conf2', 'state:unterkunft_entscheidungen']
+// Une décision prise depuis la ville sonne par la clé qu'elle change ; le Verlauf lui-même ne sonne pas. D'où les clés que les Handgriffe écrivent :
+// elles réveillent ce Teil, il ne les lit pas. Une décision d'ailleurs suit au battement ('uhr', une minute).
+const KLINGEL = ['plan:*', 'state:conf', 'state:wa', 'state:antraege', 'state:sonstige_antraege', 'state:ketten', 'state:koordination', 'state:fuhrpark', 'state:fahrgemeinschaft', 'state:fahrgemeinschaften', 'state:fahrgemeinschaft_vorschlaege', 'state:unterkunft', 'state:unterkunft_zuordnungen', 'state:material', 'state:projekte', 'state:nachtraege', 'state:lnanfragen', 'state:warueck', 'state:monatsabschluss']
 export const teil = {
   name: 'entschieden', braucht: [], gern: ['STUNDE', 'RECHTE'], liefert: ['ENTSCHIEDEN'],
-  // une décision prise depuis la ville sonne par la clé qu'elle change (plan, Aufgabe, véhicule …), le Verlauf lui-même ne sonne pas : d'où « app_state » entier, et l'heure en rattrapage
-  tabellen: ['app_state', 'event_log', 'zwilling_auftraege', 'schicht_bestaetigungen', 'unterkunft_entscheidungen', 'uhr'],
-  schluessel: ['app:stammdaten', 'state:conf2', 'state:unterkunft_entscheidungen'], kopieSelbst: ['state:conf2', 'state:unterkunft_entscheidungen'],
+  tabellen: [...glocke([...SCHLUESSEL, ...KLINGEL]), 'event_log', 'zwilling_auftraege', 'schicht_bestaetigungen', 'unterkunft_entscheidungen', 'uhr'],
+  schluessel: SCHLUESSEL, kopieSelbst: ['state:conf2', 'state:unterkunft_entscheidungen', ...KLINGEL],
   async rechne(K) {
     const [{ sGet }, { leseFehlerFuer }, { namensSchluessel }, V, { verlaufGanzAus }, H, { ablaufName, schrittName, istLohnAblauf }, { innenStammdatenLesen }] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/leseFehler.js'), import('../../../../lib/format.js'), import('../../../../lib/verlaufTabelle.js'), import('../../../../lib/verlaufGanzAus.js'),
       import('../../../planspiel1215/host/plan1222/hand/tagebuch.js'), import('../../../planspiel1215/host/plan1222/motor/_form.js'), import('../../../planspiel1215/host/innen.js')])
