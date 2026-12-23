@@ -103,7 +103,7 @@ html,body{overscroll-behavior:none}
 #rahmen[data-blatt=zeile] #griff{height:52px;flex-direction:column;justify-content:flex-start;padding:10px var(--a4) 0;gap:7px}
 #rahmen[data-blatt=zeile] #griff span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;line-height:22px;font-weight:600;color:var(--txt)}
 #rahmen[data-blatt=zeile] #seite{overflow:hidden}
-#rahmen[data-blatt=zeile] #tafelR>*:not(.tun),#rahmen[data-blatt=zeile] #tafelR .tun>*:not(.haupt){visibility:hidden}
+#rahmen[data-blatt=zeile] #tafelR{visibility:hidden}#rahmen[data-blatt=zeile] #tafelR .tun>.haupt{visibility:visible}
 #rahmen #tafelR{min-height:calc(100% - 24px)}
 #rahmen #tafelR>.teil:first-child{padding-top:var(--a1)}
 /* Das Haus: die Zeichnung in der freien Fläche, der Titel steht in der Tafel */
@@ -127,6 +127,8 @@ html,body{overscroll-behavior:none}
 #rahmen #tafelR .teil{padding:var(--a4) var(--rand)}
 #rahmen #tourBar{height:52px;padding:0 var(--a1) 0 var(--a3);gap:0}#rahmen #tourBar button{min-width:44px;height:44px;font-size:14px}
 #seite>#fassung{position:static;padding:var(--a4) var(--rand) var(--a3);border:0;background:none;font-size:12px;line-height:16px;color:var(--txt3);text-align:left;white-space:normal}
+/* „Überblick“ steht dicht über dem Fall, zu dem es gehört */
+#rahmen #tafelR>.uebzur{padding:0 var(--rand)}#rahmen #tafelR>.uebzur+.teil{padding-top:0}
 #rahmen #innenKopf h2,#rahmen #innenKopf .antw{display:none}
 #rahmen #innenKopf .split:nth-child(2){position:absolute;right:var(--a2);margin-top:0;z-index:3}
 #rahmen #innenKopf .knopf{width:44px;height:44px;padding:0;border:0;background:none;font-size:0;gap:0;color:var(--txt2)}#rahmen #innenKopf .knopf .ico{width:20px;height:20px}
