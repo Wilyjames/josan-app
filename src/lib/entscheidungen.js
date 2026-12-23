@@ -94,7 +94,7 @@ import { DAYS, berlinTag } from "./dates.js";
 import { rechtOderStandard } from "./rechteSpeicher.js";
 import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
 import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js"; import { rueckbauAn } from "../modules/zwillingRegler/etape8/schalter.js";   // Z1 étape 8 : zwilling:alt_rueckbau_1213 (AUS = l'étape 1)   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
-import { zustandAn, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
+import { zustandAn, zustandFehltNoch, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
 export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
 const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
 
@@ -1829,4 +1829,9 @@ export const WIRD_GELESEN = "wirdGelesen";
 export function schirmLaedt(view, welt) {
   const l = welt && Array.isArray(welt[WIRD_GELESEN]) ? welt[WIRD_GELESEN] : [];
   return l.length > 0 && regelnMitSchalter().some((r) => r.ziel === view && (r.quellen || []).some((q) => l.includes(q)));
+}
+/** Des points de cet écran, mesurés ici, manquent-ils encore à la file du serveur (la seule affichée) ? → false | "unterwegs" | "fehler". */
+export function schirmUnterwegs(profil, view, welt) {
+  if (!zustandAn() || !q2An()) return false;
+  return zustandFehltNoch(entscheidungenFuerLokal(profil, welt).filter((e) => e && e.ziel === view && !e.nichtGemessen).map((e) => e.id));
 }

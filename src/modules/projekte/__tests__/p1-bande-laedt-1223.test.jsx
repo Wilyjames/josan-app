@@ -51,3 +51,29 @@ it("Zahlungseingang d'un Nachtrag : « 1.250 » = 1250 ; un texte est refusé av
   expect((await sGet("state:nachtraege", []))[0].zahlungen.map((z) => z.betrag)).toEqual([1250, 1250.5, 1285.2]);
   expect(nachtragZahlungFehler({ betrag: "abc", datum })).toBe("Zahlungsbetrag angeben"); await expect(R.nachtragZahlung({ id: "n", betrag: "abc", datum }, "Bank")).rejects.toThrow("Zahlungsbetrag angeben");
 });
+
+describe("R5, la file du serveur seule : des points mesurés ici et pas encore revenus", () => {
+  const LV = { drole: "projektmanager", view: "projekte" };
+  const welt = () => weltFuerKoordination({ jetzt: "2026-12-23T08:00:00Z", lvAlarm: [{ id: "lv-1", name: "Los 1 (erfunden)" }] });
+  const band = (w) => bandStand({ profil: LV.drole, view: LV.view, welt: w, ansichten: ["projekte"] });
+  const Z = () => import("../../zwillingZustand/zustand.js");
+  const an = async () => { const z = await Z(); z._zustandZuruecksetzen(); vi.useFakeTimers(); _readFromFuerBank({ [C2_SCHALTER.lv_alarm]: "an", [z.ZUSTAND_SCHALTER]: "an", "zwilling:q2_konzept_1213": "an" }); z.zustandSetzen({ fakten: [], ich: ["projektmanager"] }); return z; };
+  afterEach(async () => { vi.useRealTimers(); (await Z())._zustandZuruecksetzen(); });
+
+  it("mesuré, pas encore envoyé : « wird geladen » ; envoyé et relu : le compte ; relu sans lui : « 0, ruhig »", async () => {
+    const z = await an(); let partis = null; z.zustandTorSetzen(async (n, a) => { partis = a.p_fakten; });
+    const s = band(welt()); expect([s.anzahl, s.laedt]).toEqual([0, true]); expect(bild(s)).toContain("wird geladen"); expect(bild(s)).not.toContain("ruhig");
+    z.zustandSetzen({ fakten: [], ich: ["projektmanager"] }); expect(band(welt()).laedt).toBe(true);   // une relecture d'AVANT l'envoi ne conclut rien
+    await z.zustandJetztMelden(); expect(partis).toHaveLength(1); expect(band(welt()).laedt).toBe(true);
+    z.zustandSetzen({ fakten: partis.map((f) => ({ ...f, id: `kompass:${f.id}`, quelle: "kompass" })), ich: ["projektmanager"] });
+    const da = band(welt()); expect([da.anzahl, da.laedt]).toEqual([1, undefined]);
+    z.zustandSetzen({ fakten: [], ich: ["projektmanager"] }); const weg = band(welt()); expect(weg.laedt).toBeUndefined(); expect(bild(weg)).toContain("ruhig");
+  });
+  it("l'envoi tombe : « nicht gelesen », ni 0 ni ruhig", async () => {
+    const z = await an(); z.zustandTorSetzen(async () => { throw new Error("weg"); }); band(welt()); await z.zustandJetztMelden();
+    const s = band(welt()); expect(s.ladeFehler || s.laedt).toBe(true); expect(bild(s)).not.toContain("ruhig");
+  });
+  it("rien à montrer sur cet écran : « 0, ruhig » tout de suite, même si d'autres points partent", async () => {
+    await an(); const s = band(weltFuerKoordination({ jetzt: "2026-12-23T08:00:00Z", lvAlarm: [] })); expect(s.laedt).toBeUndefined(); expect(bild(s)).toContain("ruhig");
+  });
+});

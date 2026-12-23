@@ -13,7 +13,7 @@
 //   · simulatorFuer — « Was wäre wenn? » : le simulateur existant de ce module, si le profil l'atteint.
 //  Écran de paie (`schutz: "lohn"`) : seuls le nombre et le libellé des blocages ; aucune personne, aucun objet.
 // ============================================================
-import { entscheidungenFuer, entscheidungRang, schirmLaedt } from "../../../lib/entscheidungen.js";
+import { entscheidungenFuer, entscheidungRang, schirmLaedt, schirmUnterwegs } from "../../../lib/entscheidungen.js";
 import { modulFuer } from "./modulKarte.js"; import { gemeinsamerSimulator } from "../q6/simAbsicht.js";   // Z1 · Q6 l.87 (13.12)
 import { REGEL_AUSLOESER } from "./regelAusloeser.js";
 import { satzStand } from "../verhalten/register.js";   // fix 5 : « geplant » tant que le comportement n'est pas codé
@@ -88,9 +88,17 @@ export function bandStand({ profil, view, welt, ansichten = [], jetzt = undefine
   return {
     modul: m.modul, bereich: m.bereich, satz: m.satz, schutz: m.schutz || null, faden: m.faden,
     faelle: hier, anzahl: gemessen.length, ungemessen: hier.length - gemessen.length,
-    ...(!Array.isArray(faelle) && schirmLaedt(view, welt) ? { laedt: true } : {}),   // P1 23.12
+    ...ladeStand(profil, view, welt, faelle),   // P1 23.12
     stunden: bekannt.length ? bekannt.reduce((a, b) => a + b, 0) : null,
     schwere, beste: gemessen[0] || null, simulator: simulatorFuer(view, ansichten),
     geplant: satzStand(view, typeof verhaltenAn === "boolean" ? { an: verhaltenAn } : {}) !== "fait",
   };
+}
+
+/** P1 (23.12.2026) : ce que cet écran attend encore — ses sources, ou ses propres points partis vers le serveur et pas revenus. */
+function ladeStand(profil, view, welt, faelle) {
+  if (Array.isArray(faelle)) return {};
+  let u;
+  try { u = schirmLaedt(view, welt) ? "unterwegs" : schirmUnterwegs(profil, view, welt || {}); } catch { u = false; }
+  return u ? { laedt: true, ...(u === "fehler" ? { ladeFehler: true } : {}) } : {};
 }
