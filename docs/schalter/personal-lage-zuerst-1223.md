@@ -13,6 +13,7 @@
 | PSA & Kleidung | une Quittung périmée ou absente avant une Schicht ; les articles sous le minimum, commandés ou non |
 | Urlaub | une demande sans réponse et ses Schichten ; les comptes sans droit inscrit |
 | Abwesenheiten | un absent encore dans le plan ; une demande sans réponse ; les Krankmeldungen sans AU |
+| System-Health | les contrôles automatiques qui trouvent quelque chose, avec leur suite ; ceux qui n'ont pas pu tourner sont comptés à part |
 | Stammdaten | un départ encore dans le plan ; une Aufnahme pas finie ; un chantier du plan sans adresse ; une personne du plan sans e-mail |
 
 **Santé** : la ligne d'un absent dit « ist abwesend », jamais pourquoi. Le mot Krankmeldung n'est que dans les lignes que le profil lit déjà en toutes lettres.

@@ -8,6 +8,7 @@ import { heuteIso, isoDay, revDate } from "../../../lib/dates.js";
 import { useAntraegeLage } from "../personalLageLesen.js";
 import { adresseBauen } from "../../../lib/navigation/adresse.js";
 import LageZuerst from "../../gemeinsam/LageZuerst.jsx";
+import { hinZu } from "../../gemeinsam/hinZu.js";
 import { zuSchirm } from "../../suche/ziel.js";
 import { antragSchluessel } from "../../antraege/sucheQuellen.js";
 import { kannBearbeiten } from "../../antraege/logic.js";
@@ -26,16 +27,6 @@ import { clean } from "../../../lib/format.js";
 
 const uhrBerlin = () => new Date().toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
 
-/** Se pose sur un bloc de l'écran, l'ouvre s'il est replié, et y met le focus. */
-function hinZu(wahl) {
-  const el = typeof document === "undefined" ? null : document.querySelector(wahl);
-  if (!el) return false;
-  for (let d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
-  el.scrollIntoView({ block: "start", behavior: "smooth" });
-  if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
-  el.focus({ preventScroll: true });
-  return true;
-}
 /** Le Wochenplan, à la semaine de ce jour (`/plan/kw52-2026`) ; la coque juge le droit. */
 function zumPlan(datum) {
   const d = new Date(`${datum}T12:00:00`);
