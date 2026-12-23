@@ -10,7 +10,7 @@ const opt = { wochenTag: WOCHE, stand: new Date(JETZT).toISOString(), ruf: "t1" 
 describe("Entscheidungen : le même objet que dans le Planspiel", () => {
   it("seulement les Fälle avec un choix ; l'échéance la plus proche d'abord, même sans Weg", () => {
     expect(alle().offen.map((e) => e.id)).toEqual(["tuev-bjo789", "posten-nordhafen", "abgesagt-lindenweg"]);
-    const W = { schritte: [{}] }, tage = { faelle: [{ id: "a", titel: "ohne Uhr", fristIso: "2026-12-24", optionen: [W] }, { id: "b", titel: "früher", fristIso: "2026-12-24T07:00", optionen: [W] }, { id: "c", titel: "ohne Frist", optionen: [W] }, { id: "d", sorte: "Tankbeleg fehlt", optionen: [{ titel: "An den Tankbeleg erinnern", ziel: "/?x" }], ohneOption: { text: "nicht gelesen" } }] };
+    const W = { schritte: [{}] }, tage = { faelle: [{ id: "a", sorte: "Antrag offen", titel: "ohne Uhr", fristIso: "2026-12-24", optionen: [W] }, { id: "b", sorte: "Antrag offen", titel: "früher", fristIso: "2026-12-24T07:00", optionen: [W] }, { id: "c", sorte: "Antrag offen", titel: "ohne Frist", optionen: [W] }, { id: "d", sorte: "Tankbeleg fehlt", optionen: [{ titel: "An den Tankbeleg erinnern", ziel: "/?x" }], ohneOption: { text: "nicht gelesen" } }] };
     expect(alle({ FAELLE: tage }).offen.map((e) => e.id)).toEqual(["b", "a", "c"]);
   });
   it("le jour de l'échéance n'est pas dit deux fois ; pas lu n'est pas « kein Weg »", () => {
@@ -18,6 +18,7 @@ describe("Entscheidungen : le même objet que dans le Planspiel", () => {
     expect(e({ ohneOption: { text: "nicht gelesen", gruende: [] } })).toMatchObject({ titel: "Ein Helfer fehlt", ohneWeg: { text: "Die Wege sind nicht gelesen." } });
     expect(e({ frist: "25.12.2026", ohneOption: { text: "Kein Vorschlag", gruende: ["Kein Fahrzeug frei"] } })).toMatchObject({ titel: "Ein Helfer fehlt am 24.12.2026", ohneWeg: { gruende: ["Kein Fahrzeug frei"] } });
   });
+  it("une Vertretung est dite", () => { const e = alle({ profil: "material", dran: new Map([["tuev-bjo789", { profil: "material", fuer: "fuhrpark" }]]) }).offen[0]; expect([e.profilName, e.meine]).toEqual(["Material (vertritt Fuhrpark)", true]); });
   it("un Weg impossible n'est pas offert, sa raison est dite", () => {
     const e = fall(0);
     expect(e.wege.map((w) => w.personen[0].name)).toEqual(["Tom Beispiel", "Mia Muster"]);

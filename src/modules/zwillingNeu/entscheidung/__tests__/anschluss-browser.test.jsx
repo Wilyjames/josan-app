@@ -1,7 +1,8 @@
 // L'écran branché (Anschluss.jsx) dans Chromium : le vrai bouton, qui peut décider, l'heure d'une vieille lecture. Données inventées, aucun réseau.
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { buendeln, chromiumOeffnen } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
-import { zielOeffnen } from "../anschluss.js";
+import { uebergeben, zielOeffnen } from "../anschluss.js";
+import { ablageNehmen } from "../../../planspielFassung/geste/vertrag.js";
 import { WOCHE } from "./beispiel.js";
 const EINGANG = `
 import { createElement as h } from "react";
@@ -11,12 +12,12 @@ import { FAELLE, ENTSCHIEDEN, JETZT } from "src/modules/zwillingNeu/entscheidung
 window.__auf = (profil, extra = {}) => {
   window.__z = { neu: 0, wahl: null, zeige: null }; const w = document.getElementById("wurzel"); if (window.__r) window.__r.unmount(); window.__r = createRoot(w);
   const Blatt = ({ wahl, onZu, onStand }) => { window.__z.wahl = wahl; return h("div", { role: "dialog" }, h("button", { id: "ja", onClick: () => { onStand("ganz", "Erledigt."); onZu(); } }, "Ja"), h("button", { id: "zu", onClick: onZu }, "Zu")); };
-  const quelle = ({ zeige }) => { const b = { FAELLE, ENTSCHIEDEN, DRAN: null, gelesen: { FAELLE: JETZT }, alt: {}, ...extra }; zeige(b); window.__z.weg = (id) => zeige({ ...b, FAELLE: { ...FAELLE, faelle: FAELLE.faelle.filter((f) => f.id !== id) } }); return { neu: () => { window.__z.neu++; }, stop() {} }; };
-  window.__r.render(h(EntscheidungenNeu, { profil, porten: { quelle, jetzt: () => JETZT, handDa: () => true, Blatt, oeffnen: () => false } }));
+  const quelle = ({ zeige }) => { const b = { FAELLE, ENTSCHIEDEN, DRAN: null, gelesen: JETZT, alt: false, ...extra }; zeige(b); window.__z.weg = (id) => zeige({ ...b, FAELLE: { ...FAELLE, faelle: FAELLE.faelle.filter((f) => f.id !== id) } }); return { neu: () => { window.__z.neu++; }, stop() {} }; };
+  window.__r.render(h(EntscheidungenNeu, { profil, porten: { quelle, jetzt: () => JETZT, handDa: () => window.__hand !== false, hier: () => window.__hier !== false, uebergeben: (m) => { window.__z.uebergeben = m; return true; }, Blatt, oeffnen: () => false } }));
 };
 window.__dossier = (profil, fallId) => { window.__z = { erledigt: 0, wahl: null }; if (window.__r) window.__r.unmount(); window.__r = createRoot(document.getElementById("wurzel"));
   const Blatt = ({ wahl, onZu, onStand }) => { window.__z.wahl = wahl; return h("button", { id: "ja", onClick: () => { onStand("ganz", "Erledigt."); onZu(); } }, "Ja"); };
-  window.__r.render(h("div", { id: "rahmen" }, h(EntscheidungDossier, { profil, fallId, FAELLE, gelesen: JETZT, onErledigt: () => { window.__z.erledigt++; }, porten: { jetzt: () => JETZT, handDa: () => true, Blatt, oeffnen: () => false } }))); };`;
+  window.__r.render(h("div", { id: "rahmen" }, h(EntscheidungDossier, { profil, fallId, FAELLE, gelesen: JETZT, onErledigt: () => { window.__z.erledigt++; }, porten: { jetzt: () => JETZT, handDa: () => window.__hand !== false, hier: () => window.__hier !== false, uebergeben: (m) => { window.__z.uebergeben = m; return true; }, Blatt, oeffnen: () => false } }))); };`;
 const UMGEBUNG = '({ VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "bank", VITE_SUPABASE_URL: "http://127.0.0.1:9", VITE_SUPABASE_KEY: "bank" })';
 let C, p;
 beforeAll(async () => { C = await chromiumOeffnen(); if (C.grund) return; p = await C.seite((await buendeln(EINGANG)).replace(/(\{\}|import_meta\w*(?:\$\d+)?)\.env\b/g, UMGEBUNG)); await p.waitForFunction(() => !!window.__auf || !!window.__buendelFehler); }, 120000);
@@ -30,6 +31,15 @@ describe("l'écran branché", () => {
     await auf("einsatzleiter"); expect(await p.locator("[data-anker='zne.kein-weg']").innerText()).toMatch(/klären mit Fuhrpark/); await zeile("posten-nordhafen"); await p.click(NEHMEN); await p.click("#zu"); expect(await p.evaluate(() => window.__z.neu)).toBe(0);
     await p.click(NEHMEN); expect(await p.evaluate(() => window.__z.wahl.schichten[0])).toMatchObject({ id: `${WOCHE}|3|3`, bau: "Nordhafen" });
     await p.click("#ja"); await p.waitForSelector("text=Erledigt."); expect(await p.evaluate(() => window.__z.neu)).toBe(1); expect(await p.locator("[role=dialog]").count()).toBe(0);
+  }, 60000);
+  it("hors de « Mein digitaler Zwilling », le choix y est porté au lieu d'ouvrir une feuille sans plan", async (ctx) => {
+    if (C.grund) return ctx.skip();
+    await auf("einsatzleiter"); await zeile("posten-nordhafen"); await p.evaluate(() => { window.__hier = false; }); await p.click(NEHMEN);
+    expect(await p.evaluate(() => [window.__z.uebergeben.schichten[0].bau, document.querySelectorAll("[role=dialog]").length])).toEqual(["Nordhafen", 0]); await p.evaluate(() => { delete window.__hier; });
+  }, 60000);
+  it("la clé du geste AUS : aucun bouton qui écrit, le Weg se lit et mène à l'écran", async (ctx) => {
+    if (C.grund) return ctx.skip();
+    await p.evaluate(() => { window.__hand = false; }); await auf("chefin"); await zeile("posten-nordhafen"); expect(await p.locator(NEHMEN).count()).toBe(0); expect(await text()).toMatch(/Diesen Weg trägst du selbst ein/); expect(await p.locator("[data-geste=zne-oeffnen]").first().innerText()).toBe("Schicht besetzen"); await p.evaluate(() => { delete window.__hand; });
   }, 60000);
   it("décidée ailleurs, elle disparaît ici", async (ctx) => {
     if (C.grund) return ctx.skip();
@@ -49,8 +59,14 @@ describe("l'écran branché", () => {
   }, 60000);
   it("une vieille lecture dit son heure ; pas lu se dit, jamais 0", async (ctx) => {
     if (C.grund) return ctx.skip();
-    await auf("einsatzleiter", { alt: { FAELLE: true } }); expect(await text()).toMatch(/Stand 23\.12\.2026, 09:30 Uhr/);
+    await auf("einsatzleiter", { alt: true }); expect(await text()).toMatch(/Stand 23\.12\.2026, 09:30 Uhr/);
     await auf("einsatzleiter", { FAELLE: null, ENTSCHIEDEN: null }); expect((await text()).match(/nicht gelesen/g)).toHaveLength(2); expect(p.fehler).toEqual([]);
   }, 60000);
 });
 it("un Kasten s'ouvre dans la semaine lue", () => { const ziel = vi.fn(); expect(zielOeffnen({ ziel: "/?ort=" + encodeURIComponent("/plan/kw52-2026/kasten-3") }, WOCHE, { ziel })).toBe(true); expect(ziel).toHaveBeenCalledWith({ view: "plan", weekTag: WOCHE, bi: 3 }); });
+it("le choix porté est pris une seule fois ; sans mémoire, rien n'est promis", () => {
+  const m = new Map(), sp = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) }, w = { sessionStorage: sp, history: { state: null, pushState: vi.fn() }, dispatchEvent: vi.fn(), PopStateEvent: class {} };
+  const g = { kanal: "josan-planspiel", v: 1, art: "uebernehmen", ruf: "z1", schichten: [{ id: `${WOCHE}|3|3`, bau: "Nordhafen", personen: [{ name: "Tom Beispiel" }] }] };
+  expect(uebergeben(g, w, 1000)).toBe(true); expect(w.history.pushState).toHaveBeenCalledWith(null, "", "/mein_zwilling"); expect(ablageNehmen(sp, 2000).wahl.schichten[0].bau).toBe("Nordhafen"); expect(ablageNehmen(sp, 2000)).toBeNull();
+  w.history.pushState = () => { throw new Error("zu"); }; expect(uebergeben(g, w, 1000)).toBe(false); expect(m.size).toBe(0);
+});

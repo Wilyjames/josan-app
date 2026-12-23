@@ -22,6 +22,7 @@ export const ZNE_CSS = `
 .zne-titel{font-size:var(--fs-lg);font-weight:700;line-height:1.3}
 .zne-kurz{font-size:var(--fs-sm);color:var(--tx-muted)}
 .zne-innen{display:flex;flex-direction:column;gap:.625rem;padding:0 .875rem .875rem}
+.zne-innen>.zne-knopf{align-self:stretch}
 .zne-satz{color:var(--tx-body)}
 .zne-weg{display:flex;flex-direction:column;gap:.5rem;min-width:0;padding:.75rem;border:1px solid var(--linie);border-radius:.75rem;background:var(--grund)}
 .zne-weg[data-erst]{border-color:var(--akzent)}
@@ -47,8 +48,8 @@ export const ZNE_CSS = `
 .zne-reihe time{display:block;font-size:var(--fs-sm);color:var(--tx-muted)}
 .zne-reihe b{display:block;font-weight:650}
 .zne-reihe small{display:block;font-size:var(--fs-sm);color:var(--tx-body)}
-.zne-ruhe{padding:.875rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche);color:var(--tx-body)}
-.zne-nicht{padding:.625rem .875rem;border:1px dashed var(--st-warn);border-radius:.875rem;color:var(--tx-body);font-size:var(--fs-sm)}
+.zne .zne-ruhe{padding:.875rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche);color:var(--tx-body)}
+.zne .zne-nicht{padding:.625rem .875rem;border:1px dashed var(--st-warn);border-radius:.875rem;color:var(--tx-body);font-size:var(--fs-sm)}
 @media (min-width:45rem){.zne-innen .zne-knopf[data-art=prim]{align-self:flex-start;min-width:14rem}}
 @media (min-width:75rem){.zne{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;gap:1.5rem}}
 `;

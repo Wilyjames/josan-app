@@ -27,7 +27,7 @@ function Weg({ w, erst, onNehmen }) {
 }
 
 export function Fall({ e, auf, onAuf, onNehmen, onZiel }) {
-  const [erst, ...andere] = e.wege, id = `zne-${e.id}`;
+  const [erst, ...andere] = e.wege, id = `zne-${e.id}`, nimm = erst ? onNehmen(e, erst) : null, selbst = !erst || typeof nimm === "string";
   return (
     <li className="zne-fall" data-fall={e.id} data-dringend={e.dringend ? "" : undefined}>
       <button type="button" className="zne-zeile" aria-expanded={auf} aria-controls={id} onClick={onAuf}>
@@ -39,10 +39,10 @@ export function Fall({ e, auf, onAuf, onNehmen, onZiel }) {
       {auf ? (
         <div className="zne-innen" id={id}>
           <p className="zne-satz">{e.was}</p>
-          {erst ? <Weg w={erst} erst onNehmen={onNehmen(e, erst)} /> : <div className="zne-nicht" data-anker="zne.kein-weg"><b>{tt(e.ohneWeg.text)}</b>
+          {erst ? <Weg w={erst} erst onNehmen={nimm} /> : <div className="zne-nicht" data-anker="zne.kein-weg"><b>{tt(e.ohneWeg.text)}</b>
             {e.ohneWeg.gruende.length ? <ul>{e.ohneWeg.gruende.map((t) => <li key={t}>{t}</li>)}</ul> : <p>{tt("Warum")}: {tt(NICHT)}</p>}
             <p>{tt("Das hilft jetzt")}: {e.ziele.length ? tt("selbst weitermachen, oder klären mit") : tt("klären mit")} {tt(e.profilName)}.</p></div>}
-          {erst ? null : e.ziele.map((z, i) => <Knopf key={z.ziel + z.name} art={i ? "sek" : "prim"} data-geste="zne-oeffnen" onClick={() => onZiel(z, e)}>{tt(z.name || "Öffnen")}</Knopf>)}
+          {!selbst ? null : e.ziele.map((z, i) => <Knopf key={z.ziel + z.name} art={i ? "sek" : "prim"} data-geste="zne-oeffnen" onClick={() => onZiel(z, e)}>{tt(z.name || "Öffnen")}</Knopf>)}
           {andere.length ? <details className="zne-mehr" data-anker="zne.andere"><summary>{tt("Andere Wege")} ({andere.length})</summary>{andere.map((w) => <Weg key={w.nr} w={w} onNehmen={onNehmen(e, w)} />)}</details> : null}
           {e.folge ? <p className="zne-satz"><b>{tt("Wenn nichts passiert")}:</b> {e.folge.text}{e.stunden != null ? ` · ${std(e.stunden)}` : ""}</p> : null}
           {e.warum || e.folgen.length > 1 || (erst && e.raus.length) ? (

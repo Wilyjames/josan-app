@@ -1,37 +1,36 @@
 // ============================================================
 //  ZWILLING NACH PLANSPIEL 1223 · Z3 — L'ÉCRAN BRANCHÉ : quelle.js lit, modell.js range, et « Diesen Weg nehmen » ouvre la feuille « Übernehmen »
 //  de l'app (planspielFassung/geste), celle-là même que la page du Planspiel appelle. Rien n'est écrit avant le Ja d'une personne dans cette feuille ;
-//  elle relit le plan, applique les droits, garde « Rückgängig ». La décision arrive ensuite dans la ville et ici par le direct.
+//  hors de « Mein digitaler Zwilling », le choix y est porté et la feuille s'y ouvre (anschluss.js#uebergeben). Elle relit le plan, applique les droits, garde « Rückgängig ». La décision arrive ensuite dans la ville et ici par le direct.
 //  Deux entrées : l'écran entier (défaut), et UN dossier seul pour « Mein digitaler Zwilling » (EntscheidungDossier), avec les mêmes Wege et le même bouton.
+//  Seule la clé planspiel:fassung_geste_1223 ouvre le bouton, comme dans la page ; AUS : les Wege se lisent, la personne les inscrit elle-même.
 //  Un profil ne prend que ce qui est chez lui ; la Geschäftsführung et l'Administrator peuvent prendre partout.
 // ============================================================
 import { Suspense, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { faul } from "../../../components/FaulerBildschirm.jsx";
-import { schalterAn } from "../../../lib/schalterKarte.js";
 import { berlinMinuten } from "../../v2/kern/zeit.js";
 import { berlin, montagVon } from "../../planspielFassung/direkt/kontext.js";
 import { wochenTag } from "../../planspielFassung/direkt/faelle/regeln.js";
 import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
 import { fassungGesteAn } from "../../planspielFassung/geste/schalter.js";
-import { handAn } from "../../planspiel1215/host/plan1222/hand/fenster.js";
 import Entscheidungen, { Fall } from "./Entscheidungen.jsx";
 import { entscheidungen, entschieden, nachricht } from "./modell.js";
 import { rechnerNeu, VERDECKT } from "./kosten.js";
 import { stilSetzen } from "./stil.js";
 import { quelleNeu } from "./quelle.js";
-import { geldSicht, zeitText, profilJetzt, zielOeffnen } from "./anschluss.js";
+import { geldSicht, imMeinZwilling, uebergeben, zeitText, profilJetzt, zielOeffnen } from "./anschluss.js";
 
 const GesteBlatt = faul(() => import("../../planspielFassung/geste/GesteEmpfang.jsx").then((m) => ({ default: m.GesteBlatt })));
 const LEITUNG = ["chefin", "master"];
-const ECHT = { quelle: quelleNeu, jetzt: () => Date.now(), handDa: () => fassungGesteAn() || handAn(schalterAn), oeffnen: zielOeffnen, geld: geldSicht, Blatt: GesteBlatt };
+const ECHT = { quelle: quelleNeu, jetzt: () => Date.now(), handDa: () => fassungGesteAn(), hier: imMeinZwilling, uebergeben, oeffnen: zielOeffnen, geld: geldSicht, Blatt: GesteBlatt };
 
 /** FAELLE, DRAN → les décisions rangées ; undefined = on lit encore, null = nicht gelesen. */
 function useStand({ FAELLE, DRAN, KOSTEN, profil, jetzt }) {
   return useMemo(() => {
     if (!profil || FAELLE === null) return null; if (!FAELLE) return undefined;
-    const dran = new Map(DRAN ? FAELLE.faelle.map((f) => { const d = dranFuerFall(f, DRAN); return [f.id, d && d.profil]; }) : []);
+    const dran = new Map(DRAN ? FAELLE.faelle.map((f) => { const d = dranFuerFall(f, DRAN); return [f.id, d]; }) : []);
     const kosten = KOSTEN === false ? VERDECKT : KOSTEN === undefined ? tt("wird gelesen …") : KOSTEN ? rechnerNeu(KOSTEN.welt, KOSTEN.regel) : null;
     return entscheidungen({ FAELLE, jetzt, profil, dran, minuteVon: berlinMinuten, kosten });
   }, [FAELLE, DRAN, KOSTEN, jetzt, profil]);
@@ -40,10 +39,11 @@ function useStand({ FAELLE, DRAN, KOSTEN, profil, jetzt }) {
 function useNehmen({ p, profil, gelesen, jetzt, nachJa }) {
   const [wahl, setWahl] = useState(null), [satz, setSatz] = useState(""), getan = useRef(false), wt = wochenTag(montagVon(berlin(gelesen || jetzt).tag));   // les places « schicht:b-t » sont celles de la semaine lue
   const nehmen = (e, w) => {
-    if (!p.handDa() || !(e.meine || LEITUNG.includes(profil))) return null;
+    if (!(e.meine || LEITUNG.includes(profil))) return null;
+    if (!p.handDa()) return "Diesen Weg trägst du selbst ein.";   // planspiel:fassung_geste_1223 AUS : ce geste écrit vraiment, aucune autre clé ne l'ouvre
     const m = nachricht(e, w, { wochenTag: wt, stand: gelesen ? new Date(gelesen).toISOString() : "", ruf: `z${jetzt.toString(36)}${w.nr}` }), r = m ? wahlLesen(m) : null;
     if (!r || !r.ok) return "Diesen Weg kann die App nicht selbst eintragen. Bitte im Wochenplan einteilen.";
-    return () => { getan.current = false; setSatz(""); setWahl(r.wahl); };
+    return () => { getan.current = false; setSatz(""); if (p.hier()) setWahl(r.wahl); else if (!p.uebergeben(m)) setSatz(tt("Die Liste ließ sich nicht öffnen. Bitte noch einmal versuchen.")); };
   };
   const ziel = (z) => { if (!p.oeffnen(z, wt)) setSatz(tt("Dieser Schirm ist für dein Profil nicht offen.")); };
   const zu = () => { setWahl(null); if (getan.current) nachJa(); };   // la sonnette le dirait aussi ; ici la personne attend le résultat
@@ -67,13 +67,13 @@ export function EntscheidungDossier({ fallId, FAELLE, DRAN = null, gelesen = nul
 export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECHT, weiteres = null, weiteresTitel = "Bisherige Ansicht" }) {
   const p = useMemo(() => ({ ...ECHT, ...porten }), [porten]), [profil] = useState(() => gegeben || profilJetzt()), Q = useRef(null), [bild, setBild] = useState(null), [mehr, setMehr] = useState(false), jetzt = useMinute(p);
   useEffect(() => { if (!profil) return undefined; const q = p.quelle({ profil, zeige: setBild }); Q.current = q; return () => q.stop(); }, [p, profil]);
-  const B = bild || {}, gelesen = (B.gelesen && B.gelesen.FAELLE) || null, stand = useStand({ ...B, profil, jetzt });
+  const B = bild || {}, gelesen = B.gelesen || null, stand = useStand({ ...B, profil, jetzt });
   const gemacht = useMemo(() => (!profil || B.ENTSCHIEDEN === null ? null : B.ENTSCHIEDEN ? entschieden(B.ENTSCHIEDEN, { zeit: zeitText }) : undefined), [B.ENTSCHIEDEN, profil]);
   const N = useNehmen({ p, profil, gelesen, jetzt, nachJa: () => { if (Q.current) Q.current.neu(); } });
   return (
     <>
       {N.meldung}
-      <Entscheidungen stand={stand} gemacht={gemacht} nehmen={N.nehmen} um={B.alt && B.alt.FAELLE && gelesen ? zeitText(gelesen) : ""} onZiel={N.ziel} />
+      <Entscheidungen stand={stand} gemacht={gemacht} nehmen={N.nehmen} um={B.alt && gelesen ? zeitText(gelesen) : ""} onZiel={N.ziel} />
       {weiteres ? <details className="zne-mehr" data-anker="zne.bisher" onToggle={(ev) => { if (ev.currentTarget.open) setMehr(true); }}><summary>{tt(weiteresTitel)}</summary>{mehr ? weiteres() : null}</details> : null}
       {N.blatt}
     </>
