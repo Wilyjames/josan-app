@@ -8,6 +8,8 @@ const KOSTEN = (() => {
   Z.km.forEach(([pid, b, km]) => { const p = Z.p[+String(pid).slice(1)]; KM.set(p + '|' + b, km); if (!JE.has(b)) JE.set(b, []); JE.get(b).push(km); });
   /* Strecke, die die App im Wochenplan schon gemessen hat: gilt, wo die Person selbst noch keine Tankanfrage zu dieser Baustelle hat */
   (Z.kmMatrix || []).forEach(([pid, b, km]) => KMM.set(Z.p[+String(pid).slice(1)] + '|' + b, km));
+  /* Die nächste Woche (naechste.js) bringt Personen und Orte mit, die diese nicht hat. Sie füllen nur Lücken: Was für diese Woche schon da ist, bleibt, auch das Mittel der Kollegen. */
+  const ZN = (Z.naechste && Z.naechste.kern) || null; if (ZN) { const war = new Set(JE.keys()), idx = pid => ZN.p[+String(pid).slice(1)]; (ZN.km || []).forEach(([pid, b, km]) => { const k = idx(pid) + '|' + b; if (!KM.has(k)) KM.set(k, km); if (!war.has(b)) { if (!JE.has(b)) JE.set(b, []); JE.get(b).push(km); } }); (ZN.kmMatrix || []).forEach(([pid, b, km]) => { const k = idx(pid) + '|' + b; if (!KMM.has(k)) KMM.set(k, km); }); (ZN.nacht || []).forEach(q => { if (!NACHT.has(q[0])) NACHT.set(q[0], q); }); }
   (Z.vertrag || []).forEach(v => v.bs.forEach(n => VB.set(String(n).trim().toLowerCase(), v)));
   const med = l => { const s = [...l].sort((a, b) => a - b); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
   const darf = () => GELDSICHT() && Z.geldSicht !== false, r2 = v => Math.round(v * 100) / 100, zahlE = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €', hT = v => (Math.round(v * 10) / 10).toLocaleString('de-DE') + ' Std.';
@@ -28,7 +30,7 @@ const KOSTEN = (() => {
   const strecke = (p, b) => (AN.geld.km[p + '|' + b] != null ? { km: AN.geld.km[p + '|' + b], art: 'annahme' } : KM.has(p + '|' + b) ? { km: KM.get(p + '|' + b), art: 'eigen' } : KMM.has(p + '|' + b) ? { km: KMM.get(p + '|' + b), art: 'gemessen' } : JE.has(b) ? { km: med(JE.get(b)), art: 'geschaetzt', n: JE.get(b).length } : { km: null, art: 'fehlt' });
   const kostenNie = () => !Z.geldFehlt || Z.geldFehlt.some(t => /^Kosten.*nicht gelesen/.test(t));
   /* Warum eine Entfernung fehlt: „nicht gelesen“ heißt es nur, wenn die Quelle wirklich nicht gelesen ist. Sonst steht da, was in der App noch einzutragen ist. */
-  const LU = Z.kmLuecken || null, ohneStart = new Set(((LU || {}).personen || []).map(p => Z.p[+String(p).slice(1)])), ohneAdr = new Set((LU || {}).orte || []);
+  const LU = Z.kmLuecken || null, LN = (ZN && ZN.kmLuecken) || {}, ohneStart = new Set([...((LU || {}).personen || []).map(p => Z.p[+String(p).slice(1)]), ...(LN.personen || []).map(p => ZN.p[+String(p).slice(1)])]), ohneAdr = new Set([...((LU || {}).orte || []), ...(LN.orte || [])]);
   const wegFehlt = (p, b) => (!LU ? { kurz: 'Entfernung nicht gelesen', grund: 'Für diese Person und diese Baustelle gibt es keine Tankanfrage und keine gemessene Strecke' } /* eine ältere App schickt den Grund nicht mit */ : !LU.gelesen ? { kurz: 'Entfernung nicht gelesen', grund: 'Die Tankanfragen oder die gemessenen Strecken sind nicht gelesen.' }
     : { kurz: 'Entfernung fehlt', grund: [ohneAdr.has(b) && 'für die Baustelle ist keine Adresse eingetragen', ohneStart.has(p) && 'für die Person ist keine Adresse eingetragen'].filter(Boolean).join(', und ') || 'die Strecke ist noch nicht gemessen, und niemand hat für sie eine Tankanfrage gestellt' });
   const wegFehltT = (p, b) => { const w = wegFehlt(p, b); return w.kurz + ': ' + w.grund.replace(/\.$/, '') + '.'; };
