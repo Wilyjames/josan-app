@@ -53,7 +53,7 @@ export function JosanSatz({ s, onGehZu = null, onSpaeter = null, onDossier = nul
 
 function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
   const d = dimension(s.dimension);
-  const namen = s.namen.map((n) => anzeigeTag(n));
+  const namen = s.namen.map((n) => anzeigeTag(n)).filter((n) => !String(tt(s.text)).includes(n));   // 23.12 : une date déjà dans la phrase ne se répète pas
   if (s.wochentag && !s.namen.length) namen.push(tt(s.wochentag));
   return (
     <li className={"jd-satz jd-" + (s.schwere || "info")} data-anker="josan-satz"
@@ -132,12 +132,12 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
   if (kompakt && (!b.gelesen || (b.saetze && b.saetze.length))) {
     const s0 = b.gelesen ? b.saetze[0] : null; const mehr = s0 ? b.saetze.length - 1 + (b.weitere || 0) : 0;
     const text = s0 ? String(tt(s0.text)).trim().replace(/[\s.…]+$/u, "") : tt("Josan hat die Warteschlange noch nicht gelesen.");
-    const arten = s0 && s0.namen && s0.namen.length ? s0.namen.map((n) => anzeigeTag(n)) : [];
+    const arten = s0 && s0.namen && s0.namen.length ? s0.namen.map((n) => anzeigeTag(n)).filter((n) => !text.includes(n)) : [];
     return (
       <section className={"jd-band jd-band-zeile no-print" + (s0 ? "" : " jd-band-stumm")} data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
         <button type="button" className="jd-zeile-knopf" data-anker="josan-band-zeile" aria-expanded="false" onClick={() => setAuf(true)}>
           <JosanMarke /><span className="jd-zeile-text" data-anker={s0 ? undefined : "josan-nicht-gelesen"}>{text}</span>
-          {arten.length ? <span className="jd-zeile-art" data-anker="josan-band-art">{arten[0]}</span> : null}
+          {arten.length ? <span className="jd-zeile-art" data-anker="josan-band-art">{(s0.kurz || arten.slice(0, 1)).join(" · ")}</span> : null}
           {mehr > 0 ? <span className="sm-chip" data-anker="josan-band-weitere">+{mehr}</span> : null}
           <span className="warn-zeile-pfeil" aria-hidden="true">›</span>
         </button>

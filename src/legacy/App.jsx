@@ -4,7 +4,7 @@
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
 import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen, tagMitPersonenSichtbarAn } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
-import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
+import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from "../modules/einsatzsteuerung/karteGruende1223.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js"; import { reiterEmoji } from "../lib/ohneEmoji1222.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS, uebPostenFuer } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js";   /* M10-P (06.12, mission 21 pts 1-2, oui de principe M3 06:00Z ; clés planung:rt_lesefehler_behalten_1206 et planung:uebertragen_material_index_1206, AUS = hier) */ import WirkungAuswahl from "../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx"; import { frischDann } from "../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js";
 import { zeilenBilden, spurenAnlegen, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { tagesDeckung, rundUmDieUhrAn, zuLinieFrei } from "../lib/hotfixRundUmDieUhr1215.js"; import RundDeckung1215 from "../modules/wochenplan/RundDeckung1215.jsx";   /* hotfix:rund_um_die_uhr_1215 : AUS, tagesDeckung d aujourd hui (schichtSpuren.js) à l octet */ import { abgelehntZeile, refusGlockeMsgsAn } from "../modules/ma/abgelehntZeile.js";   /* n°234 (M8 nuit 21.11) : ma:refus_glocke_msgs_1121 (AUS) — le refus par la cloche (MA › onEntscheidung) écrit au fil la même ligne que la carte (MaPlan) */
@@ -77,7 +77,7 @@ import { planBildBlob } from "../lib/planBild.js";
 // à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
 // monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
 import { verbundenFuer } from "../lib/smart/verbunden.js" ; import * as ZwVh from "../modules/zwillingRegler/f5bAppHosts.js";   /* Z1 F5b (13.12) : les comportements du ch. 6 sur les écrans d'App.jsx, clé zwilling:modul_verhalten_1213 (AUS : rien rendu, rien lu) */
-import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx" ; import ZwillingModulBand from "../modules/zwillingRegler/etape5/ZwillingModulBand.jsx";   /* Z1 étape 5 (13.12) : la bande Zwilling sur chaque écran, clé zwilling:modul_band_1213 (AUS : rien rendu) */
+import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx" ; import ZwillingModulBand from "../modules/zwillingRegler/etape5/ZwillingModulBand.jsx"; import { useVorausNachholen } from "../modules/zwillingRegler/q2/vorausNachholen1223.js"; import { prognoseArt } from "../modules/zwillingRegler/q2/bandPrognose.js";   /* Z1 étape 5 (13.12) : la bande Zwilling sur chaque écran, clé zwilling:modul_band_1213 (AUS : rien rendu) */
 import { urlaubsAnspruchStandard, vertragsAnspruch } from "../lib/vertrag.js"; import { urlaubAnspruchAusFiche, urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../modules/verwaltung/urlaubSaisieFest.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js"; import { mailGleich, mailAndererTraeger, kontoDerAdresse, einladungAnAlteAdresse } from "../modules/verwaltung/einladung.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZugaengeLesen } from "../modules/verwaltung/zugaengeLesen.js"; import { urlaubMaKonto } from "../modules/verwaltung/urlaubMaAnzeige.js";   /* T41 VW-18 */
@@ -245,7 +245,7 @@ import { fadenBauen, kwText } from "../lib/navigation/faden.js";
 import NavFaden from "../modules/navigation/NavFaden.jsx";
 // Clause 407, lot N4 : les récents et les favoris, sur l'appareil.
 // Clause 407, lot N5 : le jeu court de raccourcis et sa feuille.
-import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";
+import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";import { inSichtHalten } from "../lib/navigation/inSichtHalten.js";import ErsatzSuchenLinks from "../modules/abwesenheit/components/ErsatzSuchenLinks.jsx";import { schichtZahlen } from "../lib/schichtZahlen1223.js";import { materialDesTages } from "../lib/planMaterial1223.js";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from "../modules/einsatzsteuerung/kostenLuecken1223.js";
 import Tastenblatt from "../modules/navigation/Tastenblatt.jsx";
 import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";import { merkSpeicher } from "../lib/geraete-konto.js";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
@@ -520,7 +520,7 @@ const SaatPanel=faul(()=>import("../modules/einsatzsteuerung/components/SaatPane
 const GeoLauf=faul(()=>import("../modules/einsatzsteuerung/components/GeoLauf.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // 08.10.2026 · Wortlaut 474 : au telephone en portrait, la grille d abord, les panneaux
 // de la Dispo apres elle, replies en une rangee de depliants.
-import { DispoFalte, DispoFalten } from "../modules/einsatzsteuerung/components/DispoFalten.jsx"; import { useZwillingBlase } from "../modules/einsatzsteuerung/zwillingBlase.js"; import { faltenOeffnenFuer } from "../lib/hotfixEntlasten1215.js"; // 06.11 hotfix (ordre de Proprietaire) : le Zwilling ne s'arrête que sur « Zwilling fertig »
+import { DispoFalte, DispoFalten } from "../modules/einsatzsteuerung/components/DispoFalten.jsx"; import { useZwillingBlase, zwillingBlaseNachruecken } from "../modules/einsatzsteuerung/zwillingBlase.js"; import { kastenMerken, zwillingZellen } from "../modules/einsatzsteuerung/zwillingAbschluss1223.js"; import { faltenOeffnenFuer } from "../lib/hotfixEntlasten1215.js"; // 06.11 hotfix (ordre de Proprietaire) : le Zwilling ne s'arrête que sur « Zwilling fertig »
 import { useTelefonHoch } from "../modules/einsatzsteuerung/useTelefonHoch.js";
 import { blockReihenfolge, bandInDerReihe, bandGefaltet } from "../lib/planung/dispoReihenfolge.js"; import { wochenIndex } from "../modules/schale/wochenziel.js"; import { startadressenMutation, startadressenAnzahl } from "../modules/schale/startadressen.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE, GESPEICHERT_OHNE_NETZ } from "../modules/schale/mitteilung-themen.js"; import { START_PLAN_FELD, startPlanMoeglich, startPlanGewaehlt, startWahlAnsicht, startWahlSetzen, startAnsichtMitWahl } from "../modules/schale/startWahl.js"; import { qcmP1SchirmAn } from "../modules/schale/qcmP1Schirm.js" ; import { planWirkungMerken } from "../lib/planung/planWirkung.js";   /* Z1 ligne 202 ⑤ (13.12) : « Wirkung dieser Änderung », clé zwilling:plan_wirkung_1213 (AUS : rien) */   /* QCM F15 + la clef UNIQUE de la part ecran du QCM P1, ETEINTE (T44 41 P47) — imports poses sur une ligne existante */ // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
 import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
@@ -4491,7 +4491,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
   const wochenKaesten=useMemo(()=>baustellenDerWoche(week),[week]);const erfahrungLage=useErfahrungLageQuellen({baustellen:wochenKaesten});   /* F10a (rev-erfahrung H1) : la Lage reçoit les chantiers AVEC leur client — des noms seuls laissaient toute leçon « Kunde » en « unklar » */
   const automatik=useAutomatikDarf();const vwSchale=useVerwaltung();useEffect(()=>{if(!automatik||!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole,automatik]);   // eslint-disable-line react-hooks/exhaustive-deps -- audit 10.11 Écrans m2 : le catalogue des types (semis + Hausfunktionen nachziehen, idempotent) se pose au démarrage et plus seulement à l'ouverture d'un écran Personal — sinon la pastille « Personal » comptait la Pflicht-Deckung sur un catalogue incomplet (3, puis 29 à l'ouverture). Même porte, mêmes profils (pflegeErlaubt).
   const fzSchaleQ=useQuery({queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});const radarMenue=useMemo(()=>radarQuellenFuerSchale({drole,verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,qualis:props.qualis,jetzt:new Date()}),[drole,vwSchale.laedt,vwSchale.maDokumente,vwSchale.dokumentTypen,vwSchale.maFunktionen,data.stammdaten,data.weeks,props.qualis]);const pflichtMenue=useMemo(()=>brauchtQuelle(drole,["pflichtVorEinsatz"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks]);   // 04.11.2026 · AUD-D19-G1-014 : la Lage du propriétaire (Verwaltung) lit la source que le Cockpit GF lisait seul
-  const ukFehltMenue=useMemo(()=>unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
+  useVorausNachholen({weeks:data&&data.weeks,sd:data&&data.stammdaten,verf:props.verf,antraege:props.antraege,qualis:props.qualis,vw:vwSchale},view!=="lage"&&!!prognoseArt(view)&&allow.includes("lage")&&zwillingVorausblickAn());const ukFehltMenue=useMemo(()=>unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
       unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,
       baustellenAdr:(data.stammdaten&&data.stammdaten.baustellenAdr)||null,
       regeln:null,startVon:startVonMenue}),
@@ -5741,7 +5741,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
             `bestaetigung` (Stammdaten → Schreibrechte). Sans ce fil, la
             Geschäftsführung accordait le domaine au Teamleiter et l'écran
             n'en savait rien : le réglage était décoratif. */}
-        {view==="unbest"&&(week?<><BestaetigungsStand week={week} statusMap={ub.statusMap}/><UnbestaetigtBoard {...props} week={week} drole={drole}
+        {view==="unbest"&&(week?<><BestaetigungsStand week={week} statusMap={ub.statusMap} antraege={props.antraege}/><UnbestaetigtBoard {...props} week={week} drole={drole}
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/></>:<KeineWoche go={go}/>)}{/* SIM5 O1 23.10 — A16 du lot B (5c5c524c2) : lui ecrit le panneau, moi je le cable. Le `statusMap` vient du `ub` DEJA en portee (l.4372, meme fonction Dispo) : aucun second appel de useUnbestaetigt, parce que deux lectures du meme magasin donneraient deux comptes pour un seul fait. L import passe par le module (l.409) et non par un chemin profond — le lot B a ajoute sa ligne d export pour cela, et c est ce qui me laisse ETENDRE une liste au lieu d INSERER une ligne d import. */}
         {/* Wortlaut 24.07 : le constat APRÈS coup — le pendant du volet
             Bestätigung (promesse AVANT). */}
@@ -5828,7 +5828,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
               AUSSI les Urlaub/Krank (l'exclusion du 18.07 est levée). La
               DÉCISION Urlaub/Vorschuss appartient à la GF ou au Teamleiter
               (verrouillée dans le composant). */}
-          <Antraege {...props}/>
+          <Antraege {...props} oeffneZiel={allow.includes("plan")?oeffneZiel:null}/>
           <SonstigeAntraegeBereich drole={drole} toast={props.toast}
             mitarbeiter={data.stammdaten.mitarbeiter} tauschAnwenden={tauschAnwenden}/>
         </>}
@@ -6264,7 +6264,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   //  On demande désormais à la MÊME source que l'écran qui fait autorité.
   // ============================================================
   const bestC=useBestaetigung(week);
-  const bilC=useMemo(()=>wochenBilanz(week,bestC.statusMap),[week,bestC.statusMap]);
+  const abwC=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday}),bilC=useMemo(()=>wochenBilanz(week,bestC.statusMap,abwC),[week,bestC.statusMap,abwC]),SZ=useMemo(()=>schichtZahlen(week,(e)=>abwC(e)||(bestC.statusMap&&(bestC.statusMap.get(e.id)||{}).st==="abgelehnt")),[week,abwC,bestC.statusMap]);   /* A1 23.12 : les mêmes nombres que la Wochenbilanz */
   const confN=bilC.gruen, confGesamt=bilC.gesamt;
   const openA=(antraegeSicht||antraege||[]).filter(a=>a.status==="eingereicht");
   /* « unread » (Neue Mitteilungen) retiré de l'accueil — ordre de Proprietaire 08.11 23:52Z ; le non-lu est compté sur l'entrée Team (altZaehler.showroom) */
@@ -6349,8 +6349,8 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
     </div>
     <div className="kpis big">
       <Kpi l="Einsätze heute" v={heute.length} c={C.prim} ic={I.clock} onOpen={week?()=>goto("plan",twi):undefined}/>
-      <Kpi l={`${tt("Schichten Woche")} (${tt("zählend")})`} v={S?S.schichten:0} onOpen={week?()=>goto("plan",twi):undefined}/>
-      <Kpi l={`${tt("Netto-h Woche")} (${tt("zählend")})`} v={S?fmtH(S.net):"0:00"} c={C.prim} onOpen={week?()=>goto("plan",twi):undefined}/>
+      <Kpi l={`${tt("Schichten Woche")} ${tt("bestätigt")} · ${SZ.geplant} ${tt("geplant")}`} v={SZ.bestaetigt} onOpen={week?()=>goto("plan",twi):undefined}/>
+      <Kpi l={`${tt("Netto-h Woche")} ${tt("bestätigt")} · ${fmtH(SZ.nettoGeplant)} ${tt("geplant")}`} v={fmtH(SZ.nettoBestaetigt)} c={C.prim} onOpen={week?()=>goto("plan",twi):undefined}/>
       {/* C-2 : les deux `goto` existaient déjà quinze lignes plus bas — ce n'est
           pas une invention, c'est le même geste posé sur la tuile qui l'annonce. */}
       <Kpi l="Offene Anträge" v={openA.length} c={openA.length?C.amber:C.slate} ic={I.inbox} onOpen={()=>goto("antr")}/>
@@ -6544,7 +6544,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
         maId:effektiveZelle(pd).maId,   // n155 : l identifiant voyage avec le nom
         farbe:bestVon?bestVon(bi,d,pi):null,ng:ngVon?ngVon(bi,d,pi):null, /* LAUF 4 · D1 : nicht gesendet */ /* T7 23.10 (Proprietaire : « ça doit être bien visuel ») : le jeton 🏠 du jour, règle unique du parent (ukVon) */ sperre:sperreVon&&effektiveZelle(pd).name?sperreVon(pd,dayDate(week.monday,d)):null,uk:ukVon&&effektiveZelle(pd).name?ukVon(effektiveZelle(pd).name,dayDate(week.monday,d),b.addr,clean(b.titles&&b.titles[d])):null}));
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
-    const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||arbzgHinweise(arbzg,t.nm,d).length));
+    const warn=warnGruende(team,dd,d,{qualis,arbzg});
     // Wortlaut 374/375 : ce qui manque à la Schicht, NOMMÉ (lib/schichtVollstaendig.js).
     const luecken=schichtLuecken(b,d);
     const kv0=markenVon(D).kopiertVon;
@@ -6697,7 +6697,7 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
                     cette carte-là qui affiche encore « AUSFALL · UNBEZAHLT ». */}
                 {/* 15.11 : marque « corrigé » retirée (ordre du propriétaire) */}
                 {c.luecken.length>0&&<span className="wm-marke" data-anker="wochenplan.luecken"
-                  aria-label={tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", ")}>{c.luecken.length}<small>{tt("fehlt")}</small></span>}
+                  aria-label={tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", ")}>{lueckenWort(c.luecken,tt).zahl}<small>{lueckenWort(c.luecken,tt).wort}</small></span>}
                 {/* Wortlaut 374 : « dupliquer completement toutes ls infos du
                     baustellekasten pour le jour suivant ». */}
                 {onDuplizieren&&<button type="button" className="wm-dup" data-anker="wochenplan.duplizieren"
@@ -6730,8 +6730,8 @@ function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,quali
               <div className="wm-foot" data-anker="wochenplan.fuss">
                 <span className="wm-ticks"><span className={"wm-tick"+(c.ln?" on":"")}>LN</span><span className={"wm-tick"+(c.re?" on":"")}>RE</span><span className={"wm-tick"+(c.lo?" on":"")}>LO</span></span>
                 {/* Wortlaut 418 : l'alerte descend au pied, l'heure garde sa ligne. */}
-                {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
-                <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")} title={tt("bestätigt")}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
+                {c.warn.length>0&&<span className="wm-warn" title={warnTitel(c.warn,tt)}>⚠<small>{" "}{tt(warnWort(c.warn))}</small></span>}
+                <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")} title={confTitel(c.team,tt)}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
               </div>
             </div>);
   // Wortlaut 402 : le sommaire des lignes et les deux sauts, sans long défilement.
@@ -7107,7 +7107,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   //  « une correction administrative sans impact n'annule pas la
   //  confirmation »).
   // ============================================================
-  const[zwillingBlase,setZwillingBlase]=useZwillingBlase(); // {tag,kaesten:[bi],d|null,seit,zahl} — 06.11, ordre de Proprietaire : hors du composant (zwillingBlase.js), elle survit à la sortie du Kasten
+  const[zwillingBlase,setZwillingBlase]=useZwillingBlase();useEffect(()=>{zwillingBlaseNachruecken(week);},[week]); // {tag,kaesten:[bi],d|null,seit,zahl} — 06.11, ordre de Proprietaire : hors du composant (zwillingBlase.js), elle survit à la sortie du Kasten
   const entferntNotifiziert=useRef(new Set()); // dédup notif « aus Schicht entfernt » (weekTag:bi:d:pi:maId)
   // ============================================================
   //  05.09.2026 · S77 — LE KASTEN QUE LA CASCADE N'AVAIT PAS ENCORE EMPORTÉ.
@@ -7333,15 +7333,15 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // existent maintenant : la distance (U4.3), la consommation (U5.2) et le
     // prix au litre. Il en manque un, le poste sort du total en le disant.
     const preisL=+data.stammdaten.preis||0;
-    let kmS=0,fahrer=0,fzVerbrauch=null;const wege=[];
+    let kmS=0,fahrer=0,fzVerbrauch=null;const wege=[],ohneWeg=[],luecken=neueLuecken();   /* A1 23.12 : ce qui manque, nommé (kostenLuecken1223.js) */
     team.forEach(p=>{
-      const pd=(p.perDay||[])[d]||{};const m=personDerZelle(data.stammdaten,pd).ma;if(!m)return;
+      const pd=(p.perDay||[])[d]||{};const m=personDerZelle(data.stammdaten,pd).ma;if(!m){const wer=clean(pd.abgerechnet)||clean(pd.gemeldet);if(wer)luecken.satz.push(wer);return;}
       const satz=rateFor(data.stammdaten,m.id,pd.funktion,dd)||0;
-      if(satz>0)satzTreffer++;
+      if(satz>0)satzTreffer++;else luecken.satz.push(m.name);
       lohnS+=satz*(minB/60);
       if(minB>=(+vma.abStunden||8)*60)vmaS+=(+vma.satz||0);
       const t=maUnterkunftAm(unterkuenfte,m.id,dd);
-      if(t){ukTreffer++;ukS+=(kostenJeKopf(t.unterkunft,dd,ukZuordnungen)||0)/tageImMonat;}
+      if(t){ukTreffer++;ukS+=(kostenJeKopf(t.unterkunft,dd,ukZuordnungen,ukVertraege)||0)/tageImMonat;if(!mieteBekannt(t.unterkunft,ukVertraege,dd))lueckeMerken(luecken,"miete",t.unterkunft.name||"Unterkunft",ukVertragQ.isSuccess);}
       // SEULS CEUX QUI CONDUISENT consomment. Compter le trajet de chaque
       // passager multiplierait le carburant par la taille de l'equipe — et le
       // total aurait l'air precis. La colonne « mit Auto » existe depuis
@@ -7349,7 +7349,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       if(!isX(pd.auto))return;
       const dist=planungsDistanz(distanzMatrix,
         {art:MATRIX_ART.MA_BAU,von:m.start,nach:b.addr});
-      if(dist.km==null)return;
+      if(dist.km==null){lueckeMerken(luecken,"weg",m.name,distQ.isSuccess);ohneWeg.push({name:m.name,km:null,grund:dist.grund});return;}
       fahrer++;kmS+=dist.km*2;   // aller-retour : la personne rentre le soir
       wege.push({name:m.name,km:dist.km*2,lage:dist.lage,grund:dist.grund});
       // LA CONSOMMATION DU VEHICULE REEL D'ABORD. `verbrauchJe100` classe la
@@ -7382,8 +7382,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // PERSONNE, plutot que de tout mettre sur le conducteur.
     const insassen=team.map(p2=>{const m2=personDerZelle(data.stammdaten,p2.perDay[d]).ma;
       return m2?m2.id:null;}).filter(Boolean);
-    const strecken=wege;
-    return{team,insassen,strecken,kosten:schichtKosten({
+    const strecken=[...wege,...ohneWeg];
+    return{team,insassen,strecken,luecken,kosten:mitLuecken({
       // DEUX RAISONS DE NE PAS SAVOIR, DEUX MOTIFS DISTINCTS — et dans les deux
       // cas le poste sort du total en se faisant NOMMER, au lieu de valoir zero
       // (regle n°1 de U0.3, appliquee a mon propre code). Sans horaire :
@@ -7424,7 +7424,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         kmLage:wege.reduce((l,w)=>(LAGE_RANG[w.lage]??0)<(LAGE_RANG[l]??0)?w.lage:l,LAGE.GEMESSEN),/* F10c (11.11.2026) : le maillon le plus faible des trajets — une Luftlinie ne sort plus « berechnet » */verbrauch,preisJeLiter:preisL});
         return kp.betrag==null?{kraftstoff:{betrag:null,grund:kp.grund}}
           :{kraftstoff:{betrag:kp.betrag,lage:kp.lage,grund:kp.grund}};})():{}),
-    })};
+    },luecken)};
   };
   // Konzept 07.08 §7 : la 🏠 a QUATRE états — vorhanden · fehlt · Prüfung ·
   // nicht notwendig. Le seuil de « loin » vient des Regeln réglables.
@@ -8877,7 +8877,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     //  fertig » n'ecrira qu'aux personnes dont une case a change. Les avis
     //  des autres chantiers passent, intacts.
     const bl=zwillingBlase;const z=n&&n.ziel;
-    if(bl&&z&&n.typ!=="schicht_entfernt"&&n.typ!=="baustelle_storniert"&&z.weekTag===bl.tag&&bl.kaesten.includes(z.block)&&(bl.d==null||z.tag===bl.d)){   /* AUDIT3 A3-app-T3-03/T4-01 (13.11) : le RETRAIT et l'ANNULATION ne se retiennent pas — « Zwilling fertig » ne prévient que l'occupant actuel, le retiré n'aurait rien su */
+    if(bl&&z&&String(n.an||"").startsWith("ma:")&&n.typ!=="schicht_entfernt"&&n.typ!=="baustelle_storniert"&&z.weekTag===bl.tag&&bl.kaesten.includes(z.block)&&(bl.d==null||z.tag===bl.d)){   /* AUDIT3 A3-app-T3-03/T4-01 (13.11) : le RETRAIT et l'ANNULATION ne se retiennent pas — « Zwilling fertig » ne prévient que l'occupant actuel, le retiré n'aurait rien su */
       setZwillingBlase(s=>s?{...s,zahl:(s.zahl||0)+1}:s);
       return Promise.resolve(false);} /* 24.10, ordre de Proprietaire : TOUT commence par « Plan an alle senden » — une cloche de Schicht (zugewiesen/geaendert) vers un homme a qui la semaine A VENIR n'a pas ete envoyee ne part PAS (meme juge que le portail : schichtFreigegeben) ; la dette reste comptee par la ligne Plan senden, et l'envoi la solde. Pose sur une ligne existante : App.jsx est cite par numero de ligne. */ if((n&&(n.typ==="schicht_zuweisung"||n.typ==="schicht_aenderung"))&&z&&z.weekTag&&String(n.an||"").startsWith("ma:")){const w2=z.weekTag===(week&&week.tag)?week:((data&&data.weeks)||[]).find(x=>x&&x.tag===z.weekTag);const m2=(((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&x.id===String(n.an).slice(3)));if(w2&&m2&&!schichtFreigegeben({tag:w2.tag,monday:w2.monday,name:m2.name,maId:m2.id,waState})&&!wocheAnMaIdGesendet(waState,w2.tag,m2.id))return Promise.resolve(false);}
     return notificationsRepository.sende(n).then(()=>true,e=>{console.warn("[plan] notification",e);
@@ -8892,7 +8892,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     (b.pers||[]).forEach((p,pi)=>{for(let t2=0;t2<7;t2++){if(d!=null&&t2!==d)continue;
       const pd=(p.perDay||[])[t2]||{};const eff=effektivePerson(pd,data.stammdaten);const D=(b.days||[])[t2]||{};
       if(!eff.name&&!clean(D.uhrzeit))continue;
-      foto[bi+"|"+pi+"|"+t2]={name:clean(eff.name)||"",maId:eff.maId||null,uhrzeit:clean(D.uhrzeit)||"",funktion:clean(pd.funktion)||""};}});});
+      foto[bi+"|"+pi+"|"+t2]={name:clean(eff.name)||"",maId:eff.maId||null,uhrzeit:clean(D.uhrzeit)||"",funktion:clean(pd.funktion)||"",ort:clean(b.titles&&b.titles[t2])||clean((b.titles||[]).find(Boolean))||"",tp:clean(D.tp)||""};}});});
     return foto;};
   //  « Zwilling fertig » : le diff decide, et lui seul. Ceux qui avaient deja
   //  bestaetigt et que la simulation n'a pas touches ne recoivent RIEN.
@@ -8906,12 +8906,12 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       // (Die Entfernten bekommen ihren Rueckzug ueber setP -> meldeEntfernt.)
       const bst=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean))||"—";
       const nm9=((data.stammdaten.mitarbeiter||[]).find(m=>m&&m.id===id)||{}).name; /* 07.11, Proprietaire : plan pas envoye => le Zwilling n'ecrit a personne (meme juge que melde : schichtFreigegeben) */ if(!nm9||(!schichtFreigegeben({tag:week.tag,monday:week.monday,name:nm9,maId:id,waState})&&!wocheAnMaIdGesendet(waState,week.tag,id)))return; betroffen.set(id,{baustelle:bst,block:bi,tag:t2});});
-    betroffen.forEach((ctx,id)=>{notificationsRepository.sende(
-      schichtAenderungNotif(id,ctx.baustelle,{wi,weekTag:week.tag,block:ctx.block,tag:ctx.tag}))
-      .catch(e=>console.warn("[plan] zwilling fertig",e));});
-    toast(betroffen.size
+    const zellen=zwillingZellen(bl.seit,jetzt),post=[];bl.kaesten.forEach(b9=>{for(let t9=0;t9<7;t9++)if(bl.d==null||bl.d===t9)aendNotifiziert.current.delete(`${week.tag}:${b9}:${t9}`);}); /* 23.12 : ce que le Zwilling a retenu ne compte pas comme « déjà dit » */
+    betroffen.forEach((ctx,id)=>{zellen.filter(z=>z.maId===id).forEach(z=>{const bz=(week.blocks[z.block]||{}).titles||[],ort9=clean(bz[z.tag])||ctx.baustelle,ziel9={wi,weekTag:week.tag,block:z.block,tag:z.tag},dd9=dayDate(week.monday,z.tag);post.push(notificationsRepository.sende(z.nurZeit?uhrzeitAenderungNotif(id,ort9,ziel9,z,{tagText:tt(DAYS[z.tag])+(dd9?" "+dateLabel(dd9):"")}):
+      schichtAenderungNotif(id,ort9,ziel9)).then(()=>null,e=>{console.warn("[plan] zwilling fertig",e);return id;}));});});
+    Promise.all(post).then(rs=>{const offen=new Set(rs.filter(Boolean)).size;if(offen){toast(tt("Zwilling fertig")+" — "+offen+" "+tt("Person(en) nicht erreicht: bitte selbst Bescheid geben"),"err");return;}toast(betroffen.size
       ?tt("Zwilling fertig")+" — "+betroffen.size+" "+tt("Person(en) benachrichtigt — nur was sich geändert hat")
-      :tt("Zwilling fertig")+" — "+tt("nichts geändert, niemand benachrichtigt"));};
+      :tt("Zwilling fertig")+" — "+tt("nichts geändert, niemand benachrichtigt"));});};
   //  16.10.2026, Proprietaire (« je ne vois pas tjrs mon bouton bien visible pour
   //  chaque baustellekasten pour simuler ») : LA porte du Zwilling, une seule,
   //  appelee par la grille, par l en-tete du Kasten ouvert et par chaque jour
@@ -8920,14 +8920,14 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // « fertig » : la bulle se ferme et le diff decide qui est prevenu.
     if(aktion==="fertig"){zwillingFertig();return;}
     if(zwillingBlase&&week&&zwillingBlase.tag===week.tag){
-      toast(tt("Zwilling läuft — erst fertig stellen"),"warn");return;}
+      toast(tt("Zwilling läuft — erst fertig stellen"),"warn");return;}const wo9=zwillingBlase&&(data.weeks||[]).find(x=>x&&x.tag===zwillingBlase.tag);if(wo9){toast(tt("Ein Zwilling läuft noch in")+" "+weekLabel(wo9)+" — "+tt("dort zuerst fertig stellen"),"warn");return;}
     // Le nom de la Baustelle voyage avec l ordre, pour la phrase du panneau.
     const name=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean)||"");
     // La bulle s'arme sur le perimetre du brouillon : la LIGNE de la
     // Baustelle (Spuren comprises), ou la seule case du jour clique.
     const linie=zeilenBilden(week).find(L2=>L2.kaesten.some(k=>k.bi===bi));
     const kaesten=d!=null?[bi]:(linie?linie.kaesten.map(k=>k.bi):[bi]);
-    setZwillingBlase({tag:week.tag,kaesten,d:d==null?null:d,seit:zwillingFoto(kaesten,d==null?null:d),zahl:0});
+    setZwillingBlase({tag:week.tag,kaesten,d:d==null?null:d,seit:zwillingFoto(kaesten,d==null?null:d),zahl:0,kasten:kastenMerken(week,kaesten)});
     const tor=zwillingRef.current;
     if(tor)tor({bi,d:d==null?null:d,baustelle:name});
     try{const z=document.querySelector('[data-anker="planung.panel"]');if(z)z.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){console.warn("[plan] zwilling",e);}
@@ -10536,7 +10536,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   const k=tk.kosten;
                   const kraft=(k.posten||[]).find(x=>x&&x.name===KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF]);
                   const geteilt=fahrtKostenTeilen(kraft,tk.insassen);
-                  const wegSumme=streckenSumme(tk.strecken);
+                  const wegSumme=streckenSumme(tk.strecken);const uv=unvollstaendig(k,tk.luecken);
                   return<>
                   {/* UN FAIT, PAS UN JETON. `wchip` est uppercase / 900 /
                       nowrap : « CA. 165.00 EUR, OHNE FAHRZEUGANTEIL,
@@ -10546,12 +10546,12 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                       Le NOMBRE et ce qu'il IGNORE se separent : le nombre ne
                       bouge pas, le complement tronque. C'est l'inverse de ce
                       qui se passait — la phrase poussait le nombre dehors. */}
-                  <span className="wfakt" title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?" — "+z.grund:""}`).join(String.fromCharCode(10))}>
+                  <span className="wfakt" data-anker="kasten.tageskosten" title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.betrag==null?z.text:euro(z.betrag)}${z.grund?" — "+z.grund:""}`).concat(lueckenNamen(tk.luecken)).join(String.fromCharCode(10))}>
                     <span className="k">🧮</span>
-                    <span className="v">{k.betrag==null?tt("unbekannt"):euro(k.betrag)}</span>
-                    {k.fehlend.length>0&&<span className="r">
-                      {`${tt("ohne")} ${k.fehlend.map(f=>tt(f.name)).join(", ")}`}</span>}
-                  </span>
+                    <span className="v" style={uv?{color:"var(--st-warn)"}:undefined}>{uv?tt(uv.kurz):euro(k.betrag)}</span>
+                    {uv&&(uv.rest||k.betrag>0)&&<span className="r">
+                      {[uv.rest,k.betrag>0?`${tt("bisher bekannt")} ${euro(k.betrag)}`:""].filter(Boolean).join(" · ")}</span>}
+                  </span>{oeffneZiel&&tk.luecken.satz.length>0&&<button type="button" className="btn ghost sm" data-anker="kasten.satz-eingeben" title={tk.luecken.satz.join(", ")} onClick={()=>oeffneZiel({view:"loehne",name:tk.luecken.satz[0]})}>{tt("Satz eingeben")}</button>}
                   {/* U5.3 · CE QUE CHACUN PORTE, ET LE CHEMIN PARCOURU.
                       Le carburant est paye par le conducteur mais consomme par
                       l equipe. `fahrtKostenTeilen` refuse de diviser par 1 :
@@ -10568,7 +10568,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   {wegSumme.betrag!=null&&<span className="wfakt"
                     title={lageText(wegSumme,{tt,einheit:"km",dezimalen:1})}>
                     <span className="k">🛣</span>
-                    <span className="v">{`${String(wegSumme.betrag.toFixed(1)).replace(".",",")} km`}</span></span>}
+                    <span className="v">{`${wegSumme.fehlend.length?tt("mindestens")+" ":""}${String(wegSumme.betrag.toFixed(1)).replace(".",",")} km`}</span></span>}
                   </>;
                 })()}
                 <span className="wchip slate" data-anker="einsatzleiter-plan-material-auto" data-tag={d}>🚗 {autos}/{besetzt} {tt("mit Auto")}</span>
@@ -11143,7 +11143,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           est la porte unique de cet écran (U0.2), figée sur le contexte mémoïsé. */}
       {!nurLesen&&<button className="btn-ghost" onClick={()=>copyWeek(wi,tuerFuerName)}>{I.copy}<span>{tt("Woche kopieren → +7")} {tt("Tage")}</span></button>}
       <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>{tt("Drucken")}</span></button>
-      <button className="btn-ghost" onClick={()=>printEinsatzplan(week,toast)}><LinienIcon name="doc" size={18}/><span>{tt("Plan als PDF")}</span></button>
+      <button className="btn-ghost" onClick={()=>printEinsatzplan(week,toast,data.weeks)}><LinienIcon name="doc" size={18}/><span>{tt("Plan als PDF")}</span></button>
       {!nurLesen&&<button className="btn-ghost" onClick={async()=>{if(!auditFix1208An()){const {exportBaukastenExcel}=await import("../lib/excel.js");exportBaukastenExcel(data,toast);return;}try{const {exportBaukastenExcel}=await import("../lib/excel.js");await exportBaukastenExcel(data,toast);}catch(e){toast((e&&e.message)||tt("Export fehlgeschlagen"),"err");}}}><LinienIcon name="chart" size={18}/><span>{tt("Excel (Baukasten)")}</span></button>}
       <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {best.bilanz.gruen}/{best.bilanz.gesamt} {tt("Leute bestätigt")} · {fmtH(best.bilanz.minuten)} h</div>
       {!nurLesen&&<div className="addweek"><DatumFeld className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
@@ -11421,21 +11421,21 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           // lignes doit etre DANS la ligne.
           const ziel=`${clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`} · ${tt(DAYS_S[d])}`;
           const kp=(tk.kosten.posten||[]).find(x=>x&&x.name===KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF]);
-          if(kp&&kp.betrag!=null)posten2.push(fahrtPosten({ziel},kp));
+          if(kp&&(kp.betrag!=null||(tk.strecken||[]).length))posten2.push(fahrtPosten({ziel},kp));
           for(const w of (tk.strecken||[]))wege.push(w);
         }});
       if(!posten2.length&&!wege.length)return null;
-      const ges=summe(posten2);
-      const km=streckenSumme(wege);
-      return(<DispoFalte k="fahrten" telefon={telefon} titel={tt("Fahrten")} zahl={km.betrag!=null?`${String(km.betrag.toFixed(1)).replace(".",",")} km`:null}><div className="geld-banner no-print reihe">
+      const ges=summe(posten2),fehlt=ges.fehlend.length;
+      const km=streckenSumme(wege);if(km.betrag==null)return null;
+      return(<DispoFalte k="fahrten" telefon={telefon} titel={tt("Fahrten")} zahl={km.betrag!=null?`${km.fehlend.length?tt("mindestens")+" ":""}${String(km.betrag.toFixed(1)).replace(".",",")} km`:null}><div className="geld-banner no-print reihe">
         <b>{tt("Fahrten")}</b>
         {km.betrag!=null&&<span className="fns" style={{color:kvFarbe(C.slate)}}>
-          {`${String(km.betrag.toFixed(1)).replace(".",",")} km`}</span>}
+          {`${km.fehlend.length?tt("mindestens")+" ":""}${String(km.betrag.toFixed(1)).replace(".",",")} km`}</span>}
         {ges.betrag!=null&&<span className="wchip"
           title={ges.posten.map(p=>`${p.name}: ${p.betrag==null?tt("unbekannt"):euro(p.betrag)}`)
             .join(String.fromCharCode(10))}>
-          {kostenText(ges,{tt,einheit:"EUR",dezimalen:2,gruende:false})}</span>}
-        {!posten2.length&&<span className="fns" style={{color:ft3()?"var(--st-warn)":"#B0893C"}}>
+          {fehlt?`${tt("unvollständig: Kosten fehlen für")} ${fehlt} ${fehlt===1?tt("Schicht"):tt("Schichten")} · ${tt("bisher bekannt")} ${euro(ges.betrag)}`:kostenText(ges,{tt,einheit:"EUR",dezimalen:2,gruende:false})}</span>}
+        {ges.betrag==null&&<span className="fns" style={{color:ft3()?"var(--st-warn)":"#B0893C"}}>
           {tt("keine Fahrtkosten berechenbar")}</span>}
       </div></DispoFalte>);
     })()}
@@ -12346,7 +12346,7 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
   // n°116 : STORNIERT = STORNIERT PARTOUT. Les listes lisaient les données
   // BRUTES : un Schicht storniert restait visible et CONTREDISAIT le compteur
   // (qui, lui, l'excluait déjà). Ici, listes et compteurs voient la même chose.
-  const E=useMemo(()=>weekEinsaetze(week).filter(e=>geplanteSchicht(e)&&!abwP(e)),[week,abwP]);
+  const E=useMemo(()=>weekEinsaetze(week).filter(e=>geplanteSchicht(e)&&!abwP(e)),[week,abwP]),SZ=useMemo(()=>schichtZahlen(week,abwP),[week,abwP]);
   const EB=useMemo(()=>E.map(e=>({...e,name:e.ab||e.gm})),[E]);
   // Les jours : un Schicht STORNIERT sort des listes (n°55 : l'Ausfall reste
   // dû — il doit son LN et sa Rechnung, il reste donc listé).
@@ -12354,8 +12354,8 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
   const maxFn=Math.max(1,...Object.values(S.perFn).map(x=>x.net));
   return(<div className="wb-bilanz" data-anker="bilanz.schirm">
     {showSec("01")&&<Sec n="01" t="WOCHENÜBERSICHT"><div className="kpis big">
-      <Kpi l="Baustellen-Tage" v={S.bstTage}/><Kpi l="Schichten" v={S.schichten}/>
-      <Kpi l="Netto-Stunden" v={fmtH(S.net)} c={C.prim}/><Kpi l="Mitarbeiter" v={S.maCount}/>
+      <Kpi l="Baustellen-Tage" v={S.bstTage}/><Kpi l={`${tt("Schichten")} ${tt("geplant")} · ${SZ.bestaetigt} ${tt("bestätigt")}`} v={S.schichten}/>
+      <Kpi l={`${tt("Netto-Stunden")} ${tt("geplant")} · ${fmtH(SZ.nettoBestaetigt)} ${tt("bestätigt")}`} v={fmtH(S.net)} c={C.prim}/><Kpi l="Mitarbeiter" v={S.maCount}/>
       <Kpi l="Erfolgreich" v={S.status["Erfolgreich"]||0} c={C.green}/><Kpi l="Kritisch" v={S.kritisch} c={S.kritisch?C.red:C.slate}/>
       <Kpi l="ohne LN" v={ohneLnTage} c={ohneLnTage?C.amber:C.slate}/><Kpi l="Doppel (Gemeldet)" v={S.doppel.length} c={S.doppel.length?C.amber:C.slate}/>{abgelehntN>0&&<Kpi l="Abgelehnt (nicht gezählt)" v={abgelehntN} c={C.red}/>}{abwesendN>0&&<Kpi l="Abwesend (nicht gezählt)" v={abwesendN} c={C.amber}/>}</div></Sec>}
     {showSec("02")&&<Sec n="02" t="STUNDEN PRO FUNKTION">{Object.entries(S.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
@@ -13159,7 +13159,7 @@ const ANTRAG_META={urlaub:{label:"Urlaub / Abwesenheit",ic:"🏖",c:C.blue},abwe
   // n°214) → message au demandeur dans SA langue (`ttFor`) sont déjà ceux
   // des autres Anträge de cette famille.
   sonstige:{label:"Sonstiger Antrag",ic:"📝",c:C.slate},nachmeldung:{label:"Tag nachgemeldet",ic:"🕒",c:C.amber},reklamation:{label:"Stunden-Reklamation",ic:"⚠️",c:C.amber}};   /* T05 : demandes, jamais des heures (modules/zeitMeldung) */
-function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst,anwesen}){
+function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst,anwesen,oeffneZiel=null}){
   const limited=nurUrlaubKrank(drole);const urlaubVorschau=useUrlaubVorschau(data,antraege);/* W1-e (18-H2) */   /* Koordinator #36 6493013719 : wer Urlaub/Krank entscheidet, aber keine sonstigen Anträge (Standard: einsatzleiter, lohn) */
   // n°96 : la DÉCISION appartient à la GF (chefin) ou au Teamleiter (master
   // en secours). Exception : la KRANKMELDUNG reste décidable par
@@ -13555,9 +13555,9 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
                 if(!imp.anzahl)return null;
                 return(<div className="ln-panel" style={{marginTop:6}} data-anker="einsatzleiter-antr-krank-decider" data-id={a.id} data-anzahl={imp.anzahl}>
                   <div className="fns"><b>⚠ {tt("Auswirkungen")}:</b> {imp.betroffen.map(b=>tt(b.text)).join(" · ")}</div>
-                  {imp.vorschlaege.map((v,vi)=>(
+                  {imp.vorschlaege.filter(v=>!(oeffneZiel&&v.text==="Ersatz suchen oder Team umstellen")).map((v,vi)=>(
                     <div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>))}
-                </div>);})()}
+                </div>);})()}{(a.typ==="urlaub"||a.typ==="krank")&&st!=="abgelehnt"&&st!=="storniert"&&oeffneZiel&&(a.bis||a.von||"")>=ft3Heute(ft3())&&<ErsatzSuchenLinks antrag={a} einsaetze={gemerkt(data,"antraege.ersatz",(d=data)=>allEinsaetze(d))} wochen={data&&data.weeks} oeffneZiel={oeffneZiel}/>/* A1 23.12 : la ligne mène à la Schicht, et reste après la confirmation */}
               {/* 05.09.2026 · S37 — une pièce jointe n'est pas toujours une AU.
                   Le « sonstiger Antrag » porte la photo du pantalon déchiré :
                   l'étiquette nomme ce qu'on ouvre, sinon le Teamleiter croit
@@ -13951,7 +13951,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
   // du Bloc 11 — pas un second filtre qui divergerait — et on la rejoue à
   // chaque clic (`t`), y compris sur le même nom.
   useEffect(()=>{if(satzZiel&&satzZiel.name)setQ(satzZiel.name);
-  },[satzZiel&&satzZiel.t]);const sucheRef=React.useRef(null);useEffect(()=>{if(!(satzZiel&&satzZiel.name)||typeof requestAnimationFrame!=="function")return undefined;const raf=requestAnimationFrame(()=>{try{if(sucheRef.current&&sucheRef.current.scrollIntoView)sucheRef.current.scrollIntoView({behavior:"instant",block:"center"});}catch{/* un défilement refusé ne coûte jamais l arrivée */}});return()=>cancelAnimationFrame(raf);},[satzZiel&&satzZiel.t]); // EXT-08b (28.10) : le deep-link du Prüfassistent amène aussi la VUE à l homme — le bloc €/h est posé tout de suite (sofort), puis on y défile
+  },[satzZiel&&satzZiel.t]);const sucheRef=React.useRef(null);useEffect(()=>{if(!(satzZiel&&satzZiel.name)||typeof requestAnimationFrame!=="function")return undefined;const raf=requestAnimationFrame(()=>{try{if(sucheRef.current&&sucheRef.current.scrollIntoView)sucheRef.current.scrollIntoView({behavior:"instant",block:"center"});}catch{/* un défilement refusé ne coûte jamais l arrivée */}});return()=>cancelAnimationFrame(raf);},[satzZiel&&satzZiel.t]);useEffect(()=>satzZiel&&satzZiel.name?inSichtHalten(()=>sucheRef.current):undefined,[satzZiel&&satzZiel.t]); // EXT-08b (28.10) : le deep-link du Prüfassistent amène aussi la VUE à l homme — le bloc €/h est posé tout de suite (sofort), puis on y défile
   const[zOffen,setZOffen]=useState(null); // maId de l'éditeur ouvert
   // DÉCISION 08.08.2026 (Proprietaire) : « ceci est dependant du mitarbeiter..il
   // ya pas de cas general ». Le Zusatz par Mitarbeiter existait, mais il
@@ -16075,7 +16075,7 @@ function ZuschlagConfig({sd,setStammdaten,drole=null,toast=null}){   // K1-LOHN-
 // Prestige-Dokument: Einsatzplan der Woche als brandiertes PDF (Baukasten-Format)
 // n°124 : `sagen` porte le message à l'écran (toast) au lieu d'une fenêtre
 // système. Repli sur console si l'appelant n'en fournit pas — jamais `alert`.
-function printEinsatzplan(week,sagen){
+function printEinsatzplan(week,sagen,wochen=null){
   const dire=(m)=>{ if(sagen)sagen(m,"warn"); else console.warn("[pdf]",m); };
   if(!week||!(week.blocks||[]).length){dire(tt("Keine Baustellen in dieser Woche."));return;}
   const mon=revDate(week.monday);const kw=mon?isoWeek(mon):"";
@@ -16096,8 +16096,8 @@ function printEinsatzplan(week,sagen){
       // faisait exploser la ligne. Le texte reste, le lien devient un mot.
       const tpT=treffpunktTeile(D.tp);
       const tpU=sichereUrl(tpT.url);const tpTxt=[esc(tpT.text),tpU?`<a href="${tpU}">🗺 ${esc(treffpunktLinkLabel(tpT.host))}</a>`:""].filter(Boolean).join(" ");
-      const logi=[tpTxt?"📍 "+tpTxt:"",D.ap?"👤 "+esc(D.ap):""].filter(Boolean).join(" &nbsp;·&nbsp; ");
-      return "<div class=kd><div class=kdh><b>"+tt(DAYS[d])+"</b> <span>"+[D.uhrzeit,D.kunde,D.anr].filter(Boolean).map(esc).join(" · ")+"</span>"+(D.status?" <span class=stt>"+esc(D.status)+"</span>":"")+"</div>"+(logi?"<div class=logi>"+logi+"</div>":"")+(rows?"<table class=tm><thead><tr><th>Funktion</th><th>Gemeldet als</th><th>Abgerechnet als</th><th class=c>🚗</th></tr></thead><tbody>"+rows+"</tbody></table>":"")+"</div>";
+      const logi=[tpTxt?"📍 "+tpTxt:"",D.ap?"👤 "+esc(D.ap):""].filter(Boolean).join(" &nbsp;·&nbsp; ");const mat=materialDesTages(week,b,d,wochen,tt).map(esc).join(" · ");
+      return "<div class=kd><div class=kdh><b>"+tt(DAYS[d])+"</b> <span>"+[D.uhrzeit,D.kunde,D.anr].filter(Boolean).map(esc).join(" · ")+"</span>"+(D.status?" <span class=stt>"+esc(D.status)+"</span>":"")+"</div>"+(logi?"<div class=logi>"+logi+"</div>":"")+(rows?"<table class=tm><thead><tr><th>Funktion</th><th>Gemeldet als</th><th>Abgerechnet als</th><th class=c>🚗</th></tr></thead><tbody>"+rows+"</tbody></table>":"")+(mat?"<div class=logi style=margin-top:5px>📦 "+tt("Material")+": "+mat+"</div>":"")+"</div>";
     }).join("");
     return "<div class=k><div class=kh><span class=kn>"+esc(title)+"</span>"+span+"</div>"+days+"</div>";
   }).join("");

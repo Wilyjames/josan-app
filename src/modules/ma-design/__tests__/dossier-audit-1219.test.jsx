@@ -249,7 +249,7 @@ describe("④ AUS à l'octet · forme des fichiers touchés", () => {
       expect(neu.length, d).toBe(alt.length);
       const anders = neu.filter((z, i) => z !== alt[i]);
       expect(anders.length, d).toBeGreaterThan(0);
-      for (const z of anders) expect(/dossierAudit|dossier_audit|nichtGelesen|A1 23\.12 : 55/.test(z) || FREMDE_ZEILEN.includes(z), `${d} : ${z.slice(0, 120)}`).toBe(true);
+      for (const z of anders) expect(/dossierAudit|dossier_audit|nichtGelesen|A1 23\.12 : 49/.test(z) || FREMDE_ZEILEN.includes(z), `${d} : ${z.slice(0, 120)}`).toBe(true);
     }
   });
   it("ohneFn : les props AUS de Neu in Team n'ont que les trois clés d'hier", () => {

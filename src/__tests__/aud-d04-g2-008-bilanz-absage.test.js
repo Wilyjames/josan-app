@@ -34,7 +34,7 @@ describe("AUD-D04-G2-008 — refus à part dans la Bilanz", () => {
   });
   it("② la Bilanz lit les refus et les compte à part", () => {
     expect(APP).toContain('const bstB=useBestaetigung(week);const abgB=useMemo(()=>{const m=bstB.statusMap;return(e)=>!!(m&&e&&(m.get(e.id)||{}).st==="abgelehnt");},[bstB.statusMap]);const abwP=useMemo(()=>(e)=>abwP0(e)||abgB(e),[abwP0,abgB]);');
-    expect(APP).toContain("ausser:abwP}),[week,abwP]);");
+    expect(APP).toContain("ausser:abwP}),[week,abwP])");
     expect(APP).toContain('{abgelehntN>0&&<Kpi l="Abgelehnt (nicht gezählt)" v={abgelehntN} c={C.red}/>}');
   });
 });

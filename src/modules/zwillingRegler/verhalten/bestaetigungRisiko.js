@@ -125,11 +125,15 @@ export function risikoBild({ zeilen, conf2, waState = {}, monday, jetzt = new Da
     for (const e of z.abgelehnt || []) haeltNicht.push({ name: z.name, e, grund: "abgelehnt" });
     if (r.stufe === "hoch") for (const e of [...(z.offen || []), ...(z.pendeln || []), ...(z.geaendert || [])]) haeltNicht.push({ name: z.name, e, grund: "ohne Zusage, Risiko hoch" });
   }
+  // 23.12 : une Schicht déjà commencée ne se sauve plus — elle ne compte pas parmi celles qui « halten voraussichtlich nicht ».
+  const jetztMs = jetzt instanceof Date ? jetzt.getTime() : ms(jetzt);
+  const vorbei = haeltNicht.filter((x) => schichtBeginn(x.e, monday) < jetztMs);
+  for (const x of vorbei) haeltNicht.splice(haeltNicht.indexOf(x), 1);
   haeltNicht.sort((a, b) => (schichtBeginn(a.e, monday) || 0) - (schichtBeginn(b.e, monday) || 0) || (a.e.tag - b.e.tag));
   return {
     sortiert,
     risikoVon: (z) => je.get(z) || null,
-    haeltNicht,
+    haeltNicht, vorbei: vorbei.length,
     zahl: { hoch: sortiert.filter((z) => je.get(z).stufe === "hoch").length, mittel: sortiert.filter((z) => je.get(z).stufe === "mittel").length },
   };
 }

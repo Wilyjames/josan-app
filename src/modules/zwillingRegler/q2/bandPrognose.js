@@ -12,7 +12,7 @@
 //  Jamais de nom de personne, jamais de motif d'absence : des nombres et des KW.
 // ============================================================
 import { useEffect, useState } from "react";
-import { q2An } from "./schalter.js"; import { vorausblickSicht } from "../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS G2 : dans la bande aussi (AUS : le même objet)
+import { q2An } from "./schalter.js"; import { nichtLesbar } from "../../../lib/nichtLesbar1223.js"; import { vorausblickSicht } from "../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS G2 : dans la bande aussi (AUS : le même objet)
  import { chiffresEinsatzAn, prognoseAbdeckung, planAbdeckungLetzte, planAbdeckungAbonnieren } from "../../../lib/hotfixChiffresEinsatz1215.js";   // hotfix:chiffres_einsatz_1215 (AUS : rien)
 
 // --- le dépôt : le dernier résultat du Vorausblick (ce navigateur) -------------------------------------------------
@@ -24,7 +24,7 @@ export function vorausblickMelden(r, am = Date.now()) {
 }
 export const vorausblickLetzter = () => LETZTER;
 export function _vorausblickZuruecksetzen() { LETZTER = null; }
-function abonnieren(f) { HOERER.add(f); return () => { HOERER.delete(f); }; }
+function abonnieren(f) { HOERER.add(f); return () => { HOERER.delete(f); }; } export const vorausAbonnieren = abonnieren;
 
 // --- quelle part pour quel écran -----------------------------------------------------------------------------------
 const ART = Object.freeze({
@@ -51,6 +51,7 @@ export function bandPrognose(view, letzter, { schutz = null, ansichten = null } 
   const r = letzter.r;
   if (art === "abdeckung") {
     const a = r.abdeckung;
+    if (nichtLesbar(a)) return offen(`Prognose ${nichtLesbar(a).kurz}`);   // R13 (23.12.2026)
     if (!a || a.stand === NG) return offen("Prognose nicht gemessen — der Wochenplan ist nicht geladen.");
     const luecke = (a.wochen || []).filter((w) => w.defizit > 0);
     const teil = a.stand === "teilweise" ? " (teilweise gemessen)" : "";

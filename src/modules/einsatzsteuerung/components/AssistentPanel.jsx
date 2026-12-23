@@ -523,10 +523,10 @@ export default function AssistentPanel({
           ============================================================ */}
       {sektion === "wirkung" && r36An() ? <><WirkungsRang kandidaten={kandidaten} ctx={ctx} adresse={(erklaerungOpt && erklaerungOpt.adresse) || ""} baustelle={baustelle} onEinplanen={onEinplanen} pruefe={pruefe} nurLesen={lesen} /><LehrenNebenan ort="planungsassistent" baustelle={baustelle} kunde={kunde} funktion={funktion} /></> : null}{sektion === "bedarf" && bedarf && (
         <div className="w4a-liste" data-anker="vorschau.bedarf">
-          {bedarf.rechnet ? <div className="empty" data-anker="vorschau.bedarf.rechnet" aria-busy="true">{tt("Bedarf wird berechnet…")}</div> : !Array.isArray(bedarf.zeilen)
+          {bedarf.rechnet ? <div className="empty" data-anker="vorschau.bedarf.rechnet" aria-busy="true">{tt("Bedarf wird berechnet…")}</div> : !Array.isArray(bedarf.zeilen) || (bedarf.stand && bedarf.stand.medizin === "gesperrt")
             ? (
               <div className="empty" data-anker="vorschau.bedarf.ungelesen">
-                {tt("Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.")}
+                {tt(Array.isArray(bedarf.zeilen) ? "Nicht lesbar für dein Profil — die Vorschau braucht Nachweise, die dein Profil nicht lesen darf." : "Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.")}
                 {bedarf.stand && Array.isArray(bedarf.stand.fehlendeQuellen) && bedarf.stand.fehlendeQuellen.length
                   ? <span className="empty-grund">{bedarf.stand.fehlendeQuellen.join(" · ")}</span>
                   : null}

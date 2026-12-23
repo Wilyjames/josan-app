@@ -108,7 +108,7 @@ function torBestaetigt(weekTag,e,monday,tagPflichtig){   // l-woche 3 : `tagPfli
   // HF 19.11 (homonym-lesen) : sous A22 (ma:homonym_kein_namensrueckfall), l'entrée neuve vit sous
   // « <tag>_<maId> » — la porte la lit maId d'abord (lib/wochenEintrag.js). AUS : la clé par le nom, seule.
   const a22=a22LesenAn();
-  const wk=a22?mitFicheEintrag(wochenEintragFusion(TOR.conf2||{},weekTag,e.name,e.maId,true),TOR.conf2||{},weekTag,e.name,e.maId):zellnameFicheAn()?zellEintrag(TOR.conf2||{},weekTag,e.name,e.maId):(TOR.conf2||{})[`${weekTag}_${namensSchluessel(e.name)}`]; // CONF2-2 (21.11) : AUS = la clé d'aujourd'hui ; AN : + l'entrée sous la fiche (bestaetigung:zellname_fiche_1121) · HF 19.11 (A22 AN) : maId d'abord, avant CONF2-2
+  const wk=a22?mitFicheEintrag(wochenEintragFusion(TOR.conf2||{},weekTag,e.name,e.maId,true),TOR.conf2||{},weekTag,e.name,e.maId,true):zellnameFicheAn()?zellEintrag(TOR.conf2||{},weekTag,e.name,e.maId):(TOR.conf2||{})[`${weekTag}_${namensSchluessel(e.name)}`]; // CONF2-2 (21.11) : AUS = la clé d'aujourd'hui ; AN : + l'entrée sous la fiche (bestaetigung:zellname_fiche_1121) · HF 19.11 (A22 AN) : maId d'abord, avant CONF2-2
   const proSchicht=(wk&&wk.schichten)||{};
   const per=proSchicht[`b${e.block}:t${e.tag}:p${e.pi}`]||proSchicht[`b${e.block}:t${e.tag}`]||null;
   const legacyVal=a22?wochenEintrag(TOR.conf||{},weekTag,e.name,e.maId,true):(TOR.conf||{})[`${weekTag}_${namensSchluessel(e.name)}`];

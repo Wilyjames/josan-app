@@ -45,7 +45,7 @@ export function faktAlsEintrag(f, erreichbar) {
     ic: d.ic || (f.quelle === "netz" ? "kette" : f.quelle === "ereignis" ? "blitz" : "info"),
     impakt: null,
     text: String(f.titel || d.text || ""),
-    ursache: d.ursache || (f.quelle === "netz" ? `${d.name || "Ablauf"}${d.nr ? ` · Schritt ${d.nr}${d.anzahl ? `/${d.anzahl}` : ""}` : ""}` : f.quelle === "ereignis" ? "Ereignis — betrifft dich" : "Gemeldet im gemeinsamen Zustand"),
+    ursache: d.ursache || (f.quelle === "netz" ? `${d.name || "Ablauf"}${d.nr ? ` · Schritt ${d.nr}${d.anzahl ? `/${d.anzahl}` : ""}` : ""}` : f.quelle === "ereignis" ? "Ereignis — betrifft dich" : f.titel && d.text && d.text !== f.titel ? String(d.text) : "Gemeldet im gemeinsamen Zustand"),
     besitzer: null,
     baustelle: d.baustelle || null, sid: d.sid || null, tag: d.tag || null, wochentag: d.wochentag || null, beginn: d.beginn || null,
     frist,
@@ -56,7 +56,7 @@ export function faktAlsEintrag(f, erreichbar) {
     objekte: Array.isArray(d.objekte) ? d.objekte : [],
     person: d.person || null, grund: null, stand: d.stand || null, betroffen: null,
     nichtGemessen: false,
-    zwillingVia: "zustand", zustandQuelle: f.quelle, zustandNeu: f.neu === true,
+    zwillingVia: "zustand", zustandQuelle: f.quelle, zustandNeu: f.neu === true, ...(d.quelle_fakt ? { quelleFakt: String(d.quelle_fakt), quelleRegel: String(d.quelle_regel || "") } : null),   // 23.12 : une pré-alerte nomme le fait dont l'échéance approche
   };
 }
 
@@ -73,7 +73,7 @@ export function zustandMischen(profil, liste, erreichbar, stand = STAND) {
     if (f.quelle === "kompass" && !erreichbar.has("lage") && !(f.daten && erreichbar.has(f.daten.ziel))) continue;
     plus.push(faktAlsEintrag(lokal ? { ...f, id: lokal } : f, erreichbar));
   }
-  return plus.length ? [...liste, ...plus] : liste;
+  return plus.length ? ohneDoppelteWarnung([...liste, ...plus]) : liste;
 }
 
 /** Z1 · Q2 ligne 140 (13.12.2026, clé zwilling:q2_konzept_1213, avec zwilling:ein_zustand_1213) — UNE SEULE FILE : celle du
@@ -94,7 +94,7 @@ export function zustandNurServer(profil, erreichbar, stand = STAND) {
     gesehen.add(id);
     raus.push(faktAlsEintrag(lokal ? { ...f, id: lokal } : f, erreichbar));
   }
-  return raus;
+  return ohneDoppelteWarnung(raus);
 }
 
 /** Ce que ce navigateur a mesuré, prêt à publier : les règles dont une source a répondu, et leurs faits ouverts. */
@@ -177,4 +177,12 @@ export function zustandFehltNoch(ids, stand = STAND) {
   if (MELDUNG === "ruhig" || !stand) return false;
   const da = new Set(stand.fakten.filter((f) => f && f.id).map((f) => String(f.id).replace(/^kompass:/, "").toLowerCase()));
   return ids.some((id) => !da.has(String(id).toLowerCase())) && MELDUNG;
+}
+
+/** 23.12.2026 — UNE CAUSE, UNE LIGNE. « Frist heute: Rechnung fehlt » (pré-alerte du serveur) répète le fait qu'elle surveille,
+ *  sans dire le chantier ; la carte du fait dit déjà le jour et « heute ». Le fait est dans la file → la pré-alerte s'efface.
+ *  Il n'y est pas (droit, autre source) → elle reste. */
+export function ohneDoppelteWarnung(liste) {
+  const da = new Set(liste.map((e) => String(e.id).toLowerCase()));
+  return liste.filter((e) => !e.quelleFakt || !(da.has(e.quelleFakt.toLowerCase()) || da.has(e.quelleFakt.replace(/^kompass:/, "").toLowerCase())));
 }

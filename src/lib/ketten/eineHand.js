@@ -22,10 +22,10 @@ export const HAND_NOETIG_SAMMEL = 3;
 export const HAND_NOETIG_ALLEIN = 4;
 
 export const HAND_WORT = Object.freeze({
-  wartet: "Wartet auf Ja: die Katalogzeile erlaubt noch kein gemeinsames Ja (erst ab Stufe 3).",
-  gedeckt: "Vom gemeinsamen Ja gedeckt: die Katalogzeile steht auf Stufe 3 oder höher.",
-  ohneZeile: "Wartet auf Ja: dieser Schritt hat keine Katalogzeile.",
-  allein: "Wartet auf Ja: selbstständig erst ab Stufe 4 der Katalogzeile.",
+  wartet: "Braucht ein eigenes Ja: das gemeinsame Ja ist für diesen Schritt noch nicht freigegeben.",
+  gedeckt: "Vom gemeinsamen Ja gedeckt.",
+  ohneZeile: "Braucht ein eigenes Ja: für diesen Schritt ist kein gemeinsames Ja vorgesehen.",
+  allein: "Braucht ein eigenes Ja: dieser Schritt läuft noch nicht selbstständig.",
   stufe: "Stufe",
 });
 
