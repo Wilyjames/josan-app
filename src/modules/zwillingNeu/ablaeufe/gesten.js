@@ -1,6 +1,7 @@
 // ZWILLING NACH PLANSPIEL 1223 · Z4-ABLAEUFE : le geste qui débloque une étape, son bouton et où il mène. PUR : rien n'est ouvert ni écrit ici.
 //  art : « weitergeben » (écrit, sur le clic, avec les droits d'aujourd'hui) · « vertretung » (l'onglet) · « schirm » (l'écran où ce travail se fait) · « detail ».
 //  Suit gesteFuer du Planspiel (plan1222/ablaeufe/gesten.js) et les lieux de WO_FUNKTION / WO_PROFIL (tagesbericht/ablaufSicht.js), avec la vue exacte.
+//  Une chaîne se règle depuis « Lage › Ketten » : le bouton dit « ansehen », il ne promet pas le oui lui-même.
 //  La paie n'est jamais ouverte d'ici ; un écran sans droit non plus : il reste le détail de l'étape.
 import { DISPO_ALLOW } from "../../../lib/roles.js";
 
@@ -27,7 +28,7 @@ export function gesteFuer(e, drole = null) {
   const darf = (v) => !!v && (!drole || (DISPO_ALLOW[drole] || []).includes(v));
   const oder = (text, schirm) => (darf(schirm) ? { art: "schirm", text, schirm, ort: SCHIRM_NAME[schirm] } : { art: "detail", text: "Schritt ansehen" });
   if (e.lohn) return { art: "detail", text: "Schritt ansehen" };
-  if (e.kette) return oder(e.stand === "zu_genehmigen" ? "Ja geben oder ablehnen" : e.stand === "fehlgeschlagen" ? "Schritt wiederholen" : e.stand === "blockiert" ? "Vorbedingung prüfen" : "Ablauf öffnen", "lage");
+  if (e.kette) return oder(e.stand === "zu_genehmigen" ? "Freigabe ansehen" : e.stand === "fehlgeschlagen" ? "Fehler ansehen" : e.stand === "blockiert" ? "Vorbedingung ansehen" : "Ablauf öffnen", "lage");
   if (e.niemand) return { art: "vertretung", text: "Vertretung bestimmen" };
   if (e.wartet) return { art: "weitergeben", text: `Weitergeben an ${e.wer}` };
   if (e.stand === "storniert") return { art: "detail", text: "Entscheiden, wie es weitergeht" };

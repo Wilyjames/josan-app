@@ -38,7 +38,7 @@ describe("Abläufe nach dem Planspiel", () => {
     const l = ablaeufeSicht(Q, { ...O, profil: "chefin", darf: true }).eintraege, g = (id) => l.find((e) => e.id === id).geste;
     for (const e of l) expect(!!e.geste).toBe(e.beiMir || e.zustand !== "gruen");
     expect(g("v3")).toMatchObject({ art: "weitergeben" }); expect(g("v4")).toMatchObject({ art: "schirm", schirm: "todosall" });
-    expect(g("v5")).toEqual({ art: "vertretung", text: "Vertretung bestimmen" }); expect(g("k1")).toMatchObject({ text: "Ja geben oder ablehnen", schirm: "lage" });
+    expect(g("v5")).toEqual({ art: "vertretung", text: "Vertretung bestimmen" }); expect(g("k1")).toMatchObject({ text: "Freigabe ansehen", schirm: "lage" });
   });
   it("le bouton mène à l'écran du travail ; jamais à la paie, jamais sans droit", () => {
     const e = { jetzt: "Termin vereinbaren", name: "Fahrzeug: TÜV und Wartung", funktion: "lager_fuhrpark", profile: [], stand: "offen" };

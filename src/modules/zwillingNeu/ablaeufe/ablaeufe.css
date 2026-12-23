@@ -19,6 +19,7 @@
 .abn-satz b{font-weight:620;color:var(--zn-leise)}
 .abn-klein{font-size:.8125rem;color:var(--zn-leise);overflow-wrap:anywhere}
 .abn-name{font-size:1rem;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.zn.abn .zn-knopf{font-size:.875rem;font-weight:600}
 .abn .zn-knopf small{display:block;margin-top:.125rem;font-size:.75rem;font-weight:500;opacity:.85}
 .abn .zn-knopf[aria-pressed=true]{border-color:var(--zn-tinte);background:var(--zn-tinte);color:var(--zn-flaeche)}
 .abn .zn-knopf[data-art=text]{align-self:flex-start;border-color:transparent;background:transparent;color:var(--zn-mint);padding-inline:0}
