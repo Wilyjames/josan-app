@@ -539,6 +539,19 @@ export const Z5_NEUER_MA = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     // Z5 (23.12, ketten:ersatz_plan_senden_1223, AUS : rien) : de quoi envoyer son plan au remplaçant
     Object.freeze([" senden={nurLesen?null:{wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,setMsgs,setWaState,waState,statusMap:best.statusMap,...(mae?{freigabenStand:vw.urlaubFreigabenStand}:{})}}", ""]),
+    // Z5 (23.12, planung:absage_im_plan_1223, AUS : rien) : la case et la question du Wochenplan lisent « Kann nicht »
+    Object.freeze(["bestVon={(bi,d,pi)=>abgesagt.zelle(bi,d,pi)?\"rot\":best.farbeVonId(", "bestVon={(bi,d,pi)=>best.farbeVonId("]),
+    Object.freeze(["ngVon={mae||abgesagt.gibt?(bi,d,pi)=>abgesagt.zelle(bi,d,pi)||mae&&nichtGesendet.get(", "ngVon={mae?(bi,d,pi)=>nichtGesendet.get("]),
+    Object.freeze(["const bstFarbe=abgesagt.zelle(bi,d,pi)?\"rot\":best.farbeVonId(", "const bstFarbe=best.farbeVonId("]),
+    Object.freeze(["bestaetigt:!abgesagt.zelle(bi,d,pi)&&best.farbeVonId(", "bestaetigt:best.farbeVonId("]),
+    Object.freeze(["setQualis,msgs=null,setMsgs,setWaState,waState,", "setQualis,setMsgs,setWaState,waState,"]),
+    Object.freeze(["const abgesagt=useMemo(()=>absagePruefer({msgs,week,statusMap:best.statusMap,maIdVon:(n)=>(maByName(data.stammdaten,n)||{}).id}),[msgs,week,best.statusMap,data.stammdaten]);", ""]),
+    Object.freeze(["entfallen,frage,tt,weiter,abgesagt});const schutzMengeP", "entfallen,frage,tt,weiter});const schutzMengeP"]),
+    Object.freeze(["ziele,frage,tt,weiter,abgesagt});const schutzZusatzP", "ziele,frage,tt,weiter});const schutzZusatzP"]),
+    Object.freeze(["week,ziele,tt,vor,abgesagt});", "week,ziele,tt,vor});"]),
+    Object.freeze(["x.st===\"bestaetigt\"&&!abgesagt({name:clean(altName),maId:altMaId},bi,d,pi))||null:null;", "x.st===\"bestaetigt\")||null:null;"]),
+    Object.freeze(["<KannNichtMarke absage={abgesagt({name:nmC,maId:effektiveZelle(pd).maId},bi,d,pi)}/>", ""]),
+    Object.freeze([" import KannNichtMarke from \"../modules/bestaetigung/components/KannNichtMarke1223.jsx\"; import { absagePruefer } from \"../lib/planung/absageImPlan1223.js\";", ""]),
     Object.freeze(["mappe:maMappe,onDokument:setMaDokId,ist,", "mappe:maMappe,onDokument:setMaDokId,"]),
     Object.freeze(["<button data-anker=\"mitarbeiter-erstlogin\" className=\"fl-cta\" onClick={()=>{const roh=String(nfTel||\"\").trim(),nt=normTel(nfTel);if(roh&&(nt.length<6||nt.length>15))return toast(tt(\"Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567\"),\"warn\");/* Z5 23.12 : un numéro illisible se dit et reste dans le champ ; il partait vide, sous « Profil eingerichtet ✓ » */save();}}>", "<button data-anker=\"mitarbeiter-erstlogin\" className=\"fl-cta\" onClick={save}>"]),
     Object.freeze(["  return(<div className=\"modal-bg fl-bg\"><style>{\".wtoast{display:none}\"}</style><div className=\"fl-card\">", "  return(<div className=\"modal-bg fl-bg\"><div className=\"fl-card\">"]),
