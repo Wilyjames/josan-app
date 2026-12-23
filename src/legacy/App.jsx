@@ -7640,7 +7640,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     };
     rueckRepository.abwesenheitAbgleichen({week,istAbwesend,maId})
       .then(r=>{if(r&&r.faelle&&r.faelle.length&&toast)
-        toast(`${r.faelle.length} bestätigte Zuweisung(en) wegen Abwesenheit auf „noch unsicher" gesetzt — Einsatzleitung benachrichtigt.`,"err");})
+        toast(`${r.faelle.length} bestätigte Zuweisung(en) wegen Abwesenheit auf „noch unsicher“ gesetzt — Einsatzleitung benachrichtigt.`,"err");})
       .catch(e=>console.warn("[plan] abwesenheit-abgleich",e));
   },[week&&week.tag,best.laedt,abs,verf,nurLesen,automatik]);
   // Deep-link cloche : au clic sur une notif « plan », ouvrir le Kasten concerné
@@ -12166,8 +12166,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         se déplace aux flèches — `resizeTaste`, l. ~4030. L'étiquette est le
         mot du `title`, déjà traduit : un lecteur d'écran ne lit pas « div ». */}
     {openBi!=null&&!wmOhneGriff()&&<div className="wm-resize no-print" role="separator" aria-orientation="horizontal" tabIndex={0}
-      aria-label={tt("Ziehen, um die Grösse anzupassen")} onKeyDown={resizeTaste}
-      onMouseDown={startResize} onTouchStart={startResize} title={tt("Ziehen, um die Grösse anzupassen")}><span className="wm-resize-grip"/></div>}
+      aria-label={tt("Ziehen, um die Größe anzupassen")} onKeyDown={resizeTaste}
+      onMouseDown={startResize} onTouchStart={startResize} title={tt("Ziehen, um die Größe anzupassen")}><span className="wm-resize-grip"/></div>}
     {/* W5 · clause 241 ② — CE QUE LA FUSION N'A PAS TRANCHÉ. Le toast de
         collision ne disparaît pas (il reste la voix des VRAIS échecs
         d'écriture) : il cesse simplement d'être la réponse normale à deux
@@ -12194,7 +12194,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         « nicht gemessen ». Le montage non embarqué était déjà juste. */}
     {postfachBi!=null&&week.blocks[postfachBi]&&<BaustellenPostfach embedded data={data} lnState={lnState!=null?lnState:undefined} rechnreg={rechnreg}
       toast={toast} drole={drole} updateWeek={updateWeek} setLnState={setLnState} baustelleKey={`${week.tag}|${postfachBi}`} onClose={()=>setPostfachBi(null)}/>}
-    {!week.blocks.length&&<Empty schalterQuelle="plan:week:*">{tt("Noch keine Baustelle — oben „+ Baustelle\".")}</Empty>}
+    {!week.blocks.length&&<Empty schalterQuelle="plan:week:*">{tt("Noch keine Baustelle — oben „+ Baustelle“.")}</Empty>}
     </>),
   };
 
@@ -13125,7 +13125,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
               <span className={"wax-tagst st-"+z.st}>{tt(z.st==="bestaetigt"?"bestätigt":z.st==="abgelehnt"?"abgelehnt":"offen")}</span>
               <span className="grow"/>
               <button className="btn-ghost sm" disabled={z.st!=="bestaetigt"}
-                title={tt("Nur diesen Tag auf « offen » zurücksetzen — Grund Pflicht.")}
+                title={tt("Nur diesen Tag auf „offen“ zurücksetzen — Grund Pflicht.")}
                 onClick={()=>tagRuecknahme(z)}>{tt("↩ Tag zurücknehmen")}</button>
             </div>))}
         </div>}
@@ -18103,7 +18103,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
             </div></td>
             <td>{p.aktiv===false?tt("⛔ Deaktiviert"):p.statusUnbekannt?tt("Stand nicht gelesen"):p.confirmed?tt("✓ Aktiv"):tt("⏳ Eingeladen")}</td>
             <td style={{whiteSpace:"nowrap"}}>
-              <button className="linkbtn" disabled={busyK===p.email} onClick={()=>resetPw(p)}>{FIX4()?tt("Reset"):"Reset"}</button>
+              <button className="linkbtn" disabled={busyK===p.email} onClick={()=>resetPw(p)}>{tt("Passwort zurücksetzen")}</button>
               {!mine(p)&&<button className="linkbtn" disabled={busyK===p.id} onClick={()=>toggleActive(p)} style={{marginLeft:10}}>{p.aktiv===false?tt("Aktivieren"):tt("Deaktivieren")}</button>}
               {!mine(p)&&<button className="linkbtn del" style={{color:"var(--st-gefahr)",marginLeft:10}} disabled={busyK===p.id} onClick={()=>deleteAcc(p)}>{tt("Löschen")}</button>}
             </td></tr>)):
@@ -19859,7 +19859,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
               // salarie pouvait confirmer trois jours apres coup une Schicht qu'il
               // n'avait peut-etre pas faite. Meme famille que le n°75.
               if(!selbstAntwortErlaubt(e,w.monday)){
-                toast(tt("Die Schicht ist vorbei — nachtraeglich bestaetigt nur die Einsatzleitung."),"err");
+                toast(tt("Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung."),"err");
                 return false;}
               // Test final 09.08 §4 : un refus part DIRECTEMENT au niveau
               // « ersatz » — le motif est donc obligatoire. Le repository

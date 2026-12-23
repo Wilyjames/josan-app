@@ -8,6 +8,7 @@
 //    hôte V2TerrainMa.jsx sans ligne ajoutée (2 lignes complétées), MaHeute.jsx et App.jsx : aucun commit du lot ne les touche (base calculée).
 // ============================================================
 import { VERBUNDEN_COMMITS_APP } from "../../../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js";
+import { TEXTE_APP, TEXTE_COMMITS_APP } from "../../../../../__tests__/texte-1223/_komplemente.js";
 import { PLANEN_KOMPLEMENTE_APP, PLANEN_COMMITS_APP } from "../../../../planenSmart/__tests__/_komplemente.js";
 import { MA1_HEUTE_PAARE } from "../../../../ma-design/__tests__/_ma1-1223-zeilen.js";
 import fs from "node:fs";
@@ -189,8 +190,8 @@ describe("concept 10.5 · ④ gardes", () => {
     const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = ohneP7Vorhandene(A, ohneZwischen(git("show", `${rev}:${A}`))).replace(HAND_ERST, () => HAND_APP.auf);   // P7-LOHN 23.12 : sa liste fermée, à part
       const p = PARCOURS_KOMPLEMENTE[A]; if (!t.includes(p[0][0])) return ohneReiterEmoji(t, A);
       const lage = t.includes(LAGE_APP[0][0]) ? LAGE_APP : t.includes(LAGE_APP_LOT2[0][0]) ? LAGE_APP_LOT2 : [];
-      const liste = [...p.filter((x) => !LAGE_APP.some((y) => y[0] === x[0]) && !STEUERUNG_APP.includes(x) && !PLANEN_KOMPLEMENTE_APP.some((y) => y[0] === x[0])), ...lage,
-        ...(t.includes(STEUERUNG_APP[0][0]) ? STEUERUNG_APP : []), ...(PLANEN_KOMPLEMENTE_APP.every(([neu]) => t.includes(neu)) ? PLANEN_KOMPLEMENTE_APP : [])];
+      const liste = [...p.filter((x) => !LAGE_APP.some((y) => y[0] === x[0]) && !STEUERUNG_APP.includes(x) && ![...PLANEN_KOMPLEMENTE_APP, ...TEXTE_APP].some((y) => y[0] === x[0])), ...lage,
+        ...(t.includes(STEUERUNG_APP[0][0]) ? STEUERUNG_APP : []), ...(PLANEN_KOMPLEMENTE_APP.every(([neu]) => t.includes(neu)) ? PLANEN_KOMPLEMENTE_APP : []), ...(TEXTE_APP.every(([neu]) => t.includes(neu)) ? TEXTE_APP : [])];
       return ohneReiterEmoji(vorParcours(A, t, { p7: false, liste }), A); };
     // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.
     const MA_OFFEN = [[" offen={{ liste, gelesen }} /> : null;", " /> : null;"],
@@ -215,6 +216,7 @@ describe("concept 10.5 · ④ gardes", () => {
         && ohneBekannt(c) === ohneBekannt(x[0]); } catch { return false; } };
       if (eltern.length === 1 && nurReiter(eltern)) continue;
       if (eltern.length === 1 && PLANEN_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S6-PLANEN 23.12 : commits nommés un par un, MaHeute.jsx intact ; l'état final d'App.jsx est prouvé à l'octet par la liste fermée
+      if (eltern.length === 1 && TEXTE_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S2 · Texte 23.12 : même règle
       if (eltern.length === 1 && VERBUNDEN_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S4-VERBUNDEN 23.12 : même règle
       if (eltern.length === 1 && HIN_UND_ZURUECK.some((x) => x.includes(c))) continue;
       if (eltern.length === 1) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche MaHeute.jsx / App.jsx : ligne inattribuable`);

@@ -7,6 +7,7 @@
 import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : sa propre liste fermée
 import { STEUERUNG_APP } from "../zwilling-steuerung-1223/_komplemente.js";   // Z2-STEUERUNG (23.12, zwilling:nach_planspiel_1223, AUS) : sa propre liste fermée
 import { PLANEN_KOMPLEMENTE_APP } from "../../modules/planenSmart/__tests__/_komplemente.js";   // S6-PLANEN 23.12, mêmes règles
+import { TEXTE_APP } from "../texte-1223/_komplemente.js";   // S2-HANDELN (23.12) : cinq textes corrigés
 import { ASSISTENT_FRAGE } from "../smart-assistent-1223/_komplemente.gen.js";   // S1, S2, S7 (23.12) : AssistentFrage.jsx, liste générée
 import { vorAutomatik } from "../c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates, sa propre liste fermée
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
@@ -19,6 +20,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ...LAGE_APP,
     ...STEUERUNG_APP,
     ...PLANEN_KOMPLEMENTE_APP,
+    ...TEXTE_APP,
   ].map((p) => Object.freeze(p))),
   // PLAN 1222 T11 (6b81a9ad37d, « Im Planspiel zeigen » ; planLinkAn AUS : <Band/> seule, la bande d'avant) : l'import, le nom de la bande, l'enveloppe.
   // fix:planspiel_stand_heute_1222 (AUS : heuteLaden rend null) et PLAN 1222 T11 (plan_konzept AUS : planZielDa rend false, l'onglet « zwilling »).
@@ -358,7 +360,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     s = z.join("\n");
   }
   for (const [neu, alt] of [...liste, ...((p7 && P7_KOMPLEMENTE[pfad]) || [])]) {
-    if (ohnePlanen && PLANEN_KOMPLEMENTE_APP.some((p) => p[0] === neu)) continue;
+    if (ohnePlanen && [...PLANEN_KOMPLEMENTE_APP, ...TEXTE_APP].some((p) => p[0] === neu)) continue;
     const n = s.split(neu).length - 1;
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);

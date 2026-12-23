@@ -39,7 +39,7 @@ import {
   PERIODEN, OHNE_LOHN_WORT, datevLohnZiel, periodeLabel, periodenKey, periodenTitel, inPeriode,
   // S76, bord (3) : la periode choisie se souvient (sessionStorage).
   periodeLesen, periodeSchreiben,
-  zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
+  zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel, kostenQuelleWort,
   SORT_FELDER, defizitAnalyse,   // rentabilitaetJeBaustelle : par firmenkosten.js (26.10.2026)
   EIGEN_KATEGORIEN, eigeneKostenFehler, expandRecurring, RHYTHMUS, rhythmusLabel,
   EINHEIT, einheitLabel,
@@ -1427,7 +1427,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                   <li key={(h.id || "?") + ":" + i} data-beleg-id={h.id || ""}>
                     <span className="muted">{anzeigeTag(h.datum) || "—"}</span>{" · "}<b>{h.label}</b>
                     {" · "}{tt(KAT_LABEL[h.kategorie] || h.kategorie)}
-                    {h.quelle ? " · " + tt("Quelle") + ": " + h.quelle : ""}{h.id ? " · " + h.id : ""}
+                    {h.quelle ? " · " + tt("Quelle") + ": " + kostenQuelleWort(h.quelle) : ""}{h.id ? " · " + h.id : ""}
                     {" — "}{eur(h.betrag)}{h.fahrzeug ? <span className="muted">{" · "}{fahrzeugHerkunftText(h.fahrzeug)}</span> : null}
                   </li>))}
               </ul>

@@ -566,9 +566,10 @@ function werKannAntwort(p, welt) {
   }
   // Une seule règle pour proposer (Chef, 18.12. ; partout le 23.12.) : proposé sauf si l'app le dit gesperrt. Le titre qui manque est déjà dit
   // dans la phrase de la personne ; qui l'a passe devant. Sous josan:zwilling_eins_1223, sinon la règle d'hier.
-  if (einsAn()) for (const x of personen) if (x.frei && NUR_NACHWEIS.has(x.situation) && !(x.ruhe && x.ruhe.verstoss)) x.trotzNachweis = true;
-  const vorschlag = personen.find((x) => x.frei && x.situation === SITUATION.KOMPATIBEL) || personen.find((x) => x.trotzNachweis && x.verfuegbarkeit === "will_arbeiten") || null;
-  const zuFragen = personen.find((x) => x.frei && x.situation === SITUATION.VERFUEGBARKEIT_OFFEN) || personen.find((x) => x.trotzNachweis && x.verfuegbarkeit !== "will_arbeiten" && x.verfuegbarkeit !== "nicht_bewertet") || null;
+  if (einsAn()) for (const x of personen) if (x.frei && NUR_NACHWEIS.has(x.situation) && !(x.ruhe && x.ruhe.verstoss)) x.trotzNachweis = true; else if (x.frei && x.ruhe && x.ruhe.verstoss && x.ruhe.minuten > 0 && !wochentagSchalterAn("planung:arbzg_streng")) x.trotzNachweis = x.ruheKnapp = true;   // peu de repos : dit, proposé après tous les autres
+  const trotz = (wer) => { const l = personen.filter((x) => x.trotzNachweis && wer(x)); return l.find((x) => !x.ruheKnapp) || l[0] || null; };
+  const vorschlag = personen.find((x) => x.frei && x.situation === SITUATION.KOMPATIBEL) || trotz((x) => x.verfuegbarkeit === "will_arbeiten");
+  const zuFragen = personen.find((x) => x.frei && x.situation === SITUATION.VERFUEGBARKEIT_OFFEN) || trotz((x) => x.verfuegbarkeit !== "will_arbeiten" && x.verfuegbarkeit !== "nicht_bewertet");
   const anfrage = { datum: p.datum, von: p.von, bis: p.bis, funktion: p.funktion, ort: p.ort,
     weekTag: week.tag, tag };
   for (const x of personen) x.gesten = gestenFuerPerson(x, anfrage, welt);
