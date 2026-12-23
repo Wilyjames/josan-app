@@ -1686,7 +1686,7 @@ schirme.push({
 const QM3_QMU = [
   "qm.schirm", "qm.kopf", "qm.summe", "qm.summe.offen", "qm.summe.stumm",
   "qm.ungelesen", "qm.raeume", "qm.raum", "qm.raum.offen", "qm.raum.stumm",
-  "qm.raum.aufgaben", "qm.raum.leer", "qm.raum.ungelesen", "qm.raum.ohne-quelle",
+  "qm.raum.leer", "qm.raum.ungelesen", "qm.raum.ohne-quelle",
   "qm.raum.stumm-liste", "qm.stumm.punkt", "qm.fakt", "qm.fakt.anzahl",
   "qm.fakt.oeffnen", "qm.ausserhalb", "qm.ungeordnet", "qm.ungeordnet.punkt",
 ];
@@ -2212,7 +2212,7 @@ if (lageGemountet) schirme.push({
 
 if (qmUebersichtGemountet) schirme.push({
   id: "qm-uebersicht",
-  titel: "QM-Übersicht — les six espaces du concept, ranges depuis la file unique",
+  titel: "QM-Übersicht — die sechs Räume des Konzepts, geordnet aus der einen Aufgabenliste",
   geboren: "2026-10-01",
   klausel: "286 et 287 (le profil et ses limites), 311 (le telephone), 320 (l assistant)",
   phase: "QM3",
@@ -2229,7 +2229,7 @@ if (qmUebersichtGemountet) schirme.push({
   rezepte: [
     {
       id: "qm-ue-r1",
-      titel: "Un monde non lu n est pas un monde vide",
+      titel: "Eine nicht gelesene Welt ist keine leere Welt",
       // WORTLAUT 473, LOT H2 (08.10.2026) — LA PRÉMISSE ÉTAIT FAUSSE, ELLE EST CORRIGÉE ICI.
       // Comme pour la Lage (lage-r1), la coque passe toujours un monde (`menueWelt`, App.jsx) : la
       // branche qm.ungelesen (monde absent) ne naît d'aucun chargement réel et reste tenue au banc de
@@ -2244,17 +2244,16 @@ if (qmUebersichtGemountet) schirme.push({
     },
     {
       id: "qm-ue-r2",
-      titel: "Les six espaces du §8, dans l ordre du concept, avec leurs Aufgaben",
-      gesten: ["Ouvrir qm.schirm avec le profil Qualitatsmanagement, la file lue."],
+      titel: "Die sechs Räume aus §8, in der Reihenfolge des Konzepts",
+      gesten: ["qm.schirm mit dem Profil Qualitätsmanagement öffnen, die Liste ist gelesen."],
       lesen: [
-        "Six qm.raum, dans l ordre : einsatzbereitschaft, kontrollen, abweichungen, qualifikationen, audits, datenqualitaet.",
-        "Chaque qm.raum.aufgaben porte le ou les numeros d Aufgabe de son espace, chacun dans sa pastille.",
-        "Aucune phrase de qm.raum ne porte de chiffre : les comptes vivent dans qm.raum.offen et qm.raum.stumm.",
+        "Sechs qm.raum, in dieser Reihenfolge: einsatzbereitschaft, kontrollen, abweichungen, qualifikationen, audits, datenqualitaet.",
+        "Kein Satz in qm.raum nennt eine Zahl: die Zahlen stehen in qm.raum.offen und qm.raum.stumm.",
       ],
     },
     {
       id: "qm-ue-r3",
-      titel: "Un zero et un inconnu ne se disent pas avec la meme phrase",
+      titel: "Null und unbekannt stehen nicht im selben Satz",
       gesten: [
         "Rendre muette une source d un espace (ne pas lire kontrolleOffen), la file lue par ailleurs.",
       ],
@@ -2267,7 +2266,7 @@ if (qmUebersichtGemountet) schirme.push({
     },
     {
       id: "qm-ue-r4",
-      titel: "Un espace hors de portee du profil se nomme, il ne se tait pas",
+      titel: "Ein Raum außerhalb des Profils wird genannt, nicht verschwiegen",
       // WORTLAUT 473, LOT H2 (08.10.2026) — LA PRÉMISSE ÉTAIT FAUSSE, ELLE EST CORRIGÉE ICI.
       // Le témoin `lohn` n'a pas l'écran QM-Übersicht dans son menu, et les trois profils qui
       // l'ouvrent (qm, chefin, master) portent toutes les vues des six espaces (`ansichtenVon`,
@@ -2283,7 +2282,7 @@ if (qmUebersichtGemountet) schirme.push({
     },
     {
       id: "qm-ue-r5",
-      titel: "Ce que la file lui montre hors de ses six espaces, et les regles qu aucun espace ne range",
+      titel: "Was die Liste außerhalb der sechs Räume zeigt, und die Regeln ohne Raum",
       gesten: ["Ouvrir qm.schirm avec une file qui porte un fait hors des six espaces."],
       lesen: [
         "qm.ausserhalb porte ce fait : un rangement qui cache son reste est un rangement qui ment.",
@@ -2292,7 +2291,7 @@ if (qmUebersichtGemountet) schirme.push({
     },
     {
       id: "qm-ue-r6",
-      titel: "Un fait ouvert mene a l ecran ou il se traite",
+      titel: "Eine offene Sache führt zum Bildschirm, auf dem man sie bearbeitet",
       gesten: ["Cliquer qm.fakt.oeffnen sur un fait d un espace."],
       lesen: ["L ecran change pour la vue que la regle donne a CE profil, et le fait y est."],
     },

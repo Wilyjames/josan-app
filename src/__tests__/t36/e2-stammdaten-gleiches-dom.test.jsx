@@ -36,7 +36,8 @@ const FAELLE = [
 ];
 
 // C2-ROLLEN16 (23.12) : la phrase 💶 nomme qui a le droit — ce seul ajout, retiré avant de comparer à la base.
-const ohneWer = (html) => html.replace(/\)\. <!-- -->Ändern können: [^<]*\.<\/div>/, ")</div>");
+// MA-2 (23.12) : « Rechte öffnen » va droit à la ligne d'un droit — chaque ligne porte sa clé, invisible ; ces seuls attributs, retirés aussi.
+const ohneWer = (html) => html.replace(/<li data-such-key="recht\.[a-z0-9_.-]+"/g, "<li").replace(/\)\. <!-- -->Ändern können: [^<]*\.<\/div>/, ")</div>");
 
 describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => {
   let h, renderToString;

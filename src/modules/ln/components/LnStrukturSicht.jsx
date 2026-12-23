@@ -21,7 +21,7 @@ import { LnSec } from "./LnSec.jsx";
 import { mgmtBilanz } from "../management.js";
 import { nachBaustelle, ausDateien, erledigtWerWann, gleicheMenge, entscheidungFehlt } from "../lnStruktur.js";
 import { lnRecAkzeptiert } from "../logic.js"; import { lnOffenSatz } from "../lnZahlen1223.js";
-import { ErledigtHuelle } from "./LnErledigt.jsx";
+import { ErledigtHuelle } from "./LnErledigt.jsx"; import LnLage from "./LnLage.jsx"; import { lnLageAn } from "../lnLage1223.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js"; import LnIkon from "./LnIkon.jsx";   // M13 (04.12) format LN
 
 /** Le jour d'une entrée, comme la carte le dit (« Mo 09.11.26 »). */
@@ -107,6 +107,7 @@ export default function LnStrukturSicht({
     // revue M3 (03.12) ② : « angenommen » = le MÊME juge que LnZentrale (lnRecAkzeptiert) ; « abgelehnt » : la décision est prise
     const entschieden = L.filter((e) => (e.lnStatus === "akzeptiert" && lnRecAkzeptiert(e.rec)) || e.lnStatus === "abgelehnt");
     return (<>
+      {lnLageAn() ? <LnLage liste={L} file={f} gelesen={vollstaendig} onSeg={onSeg} /> : null}
       <LnSec n="📥" t={`Zu prüfen · ${wocheTag}`} anker="ln.struktur.pruefen"
         sub="Eingegangene Leistungsnachweise dieser Woche, je Baustelle und Tag, jeder einmal. Eine Zeile öffnet den Nachweis mit allen Werkzeugen: ansehen, annehmen, ablehnen, zuordnen.">
         {ziel ? <div data-anker="ln.struktur.ziel">{karte(ziel)}</div> : null}

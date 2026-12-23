@@ -100,6 +100,7 @@ describe("la Lage", () => {
     expect(html).toContain(`${liste.eintraege.length} offen · ${rot} dringend`); expect(html).not.toMatch(/zn-zeile|zn-karte|ALT-rest|Sonst:|Bis:|Mehr dazu|So denkt Josan mit|Deine Aufträge an Josan|Nicht gelesen/);
     expect(html.split(`${liste.eintraege.length} offen`)).toHaveLength(2);   // une seule ligne le dit
     const laedt = zu({ ...liste, laedt: ["Aufgaben"] }), text = (x) => x.replace(/<[^>]+>/g, ""); expect(laedt).toContain("data-laedt"); expect(text(laedt)).toBe(text(zu({ ...liste, laedt: [] })));   // la marque ne change aucun mot, donc aucune hauteur
+    { const k = (liste.karten || liste.eintraege).length, v = liste.vorn.length; if (k > v) expect(malen(liste)).toContain(`${liste.eintraege.length} offen · ${v} von ${k} Zeilen`); expect(html).not.toContain("Zeilen"); }   // ouverte : les mots de Mein digitaler Zwilling
     expect(zu(ungelesen)).toContain("wird gelesen"); expect(zu(ungelesen)).not.toMatch(/\d+ offen/);
   });
 });

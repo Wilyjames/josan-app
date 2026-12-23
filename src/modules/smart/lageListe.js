@@ -15,10 +15,13 @@ import { gruppeVon } from "../zwillingNeu/kern/info.js";
 import { berlinJetzt } from "../zwillingNeu/kern/zeit.js";
 import { GRUPPEN } from "../gemeinsam/info/info.js";
 import { zustandStand } from "../zwillingZustand/zustand.js";
+import { wocheMitTag } from "../../lib/smart/startTag.js";
 import { DIMENSION, DIMENSIONEN, dimensionVonRegel } from "../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND, BEIFAHRER_MAX, fremderSatz, gleicheZusammen } from "../../lib/smart/beifahrer.js";
 import { erfahrungSaetze } from "../../lib/smart/erfahrungSaetze.js";
 import { HORIZONT, horizontVon } from "../../lib/smart/lage.js";
+import { leerSatz, nichtAllesGeladen } from "../../lib/planUngelesen.js";
+import { absageText } from "./absageHeute.js";
 import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
 
 export const lageNeuAn = () => zwillingEinsAn();
@@ -33,6 +36,13 @@ const s = (x) => String(x ?? "").trim();
 export function lageListe({ drole, jetzt = Date.now(), speicher, dazu = {}, stand = zustandStand() }) {
   const l = wasLiegtBei({ profil: drole, teile: teileAusApp(drole, { jetzt, dazu, stand, speicher }), jetzt });
   return { ...l, gelesen: l.zahlen.offen !== null };
+}
+
+/** Un Leistungsnachweis s'ouvre dans l'onglet de sa règle (« Fehlend » pour « LN fehlt »), sur la semaine de la chose quand l'app la tient ; null = la porte ordinaire. */
+export function lnZielVon(ziel, e, weeks) {
+  if (!ziel || ziel.view !== "ln" || !ziel.unteransicht) return null;
+  const w = e && e.tag ? wocheMitTag(weeks, e.tag) : null;
+  return { view: "ln", unteransicht: ziel.unteransicht, ...(w ? { weekTag: w.tag } : {}) };
 }
 
 /** La dimension d'une chose : ce que la règle dit ; un cas que seul le Planspiel calcule est du Zwilling. */

@@ -54,7 +54,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("oben steht dieselbe Zahl wie in der Lage; « Alle zeigen » kommt erst nach achtzig Karten und nennt ihre Zahl", () => {
     const l = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }], eintraege: [...LISTE.vorn, ...LISTE.vorn, ...LISTE.vorn], laedt: [] }, h = bild({ liste: l });
-    expect(h).toContain(`<b>${l.eintraege.length}</b> offen`); expect(h).toContain('data-eintrag="mehr"'); expect(h).not.toContain("Alle zeigen");
+    expect(h).toContain(`<b>${l.eintraege.length}</b> offen`); expect(h).toContain('data-eintrag="mehr"'); expect(h).not.toContain('data-geste="zn-alle"');   // « Alle zeigen » d'un sujet déplie ses cas : un autre bouton
     const viele = Array.from({ length: 95 }, (_, i) => ({ ...LISTE.vorn[0], id: `k${i}` })), v = bild({ liste: { ...LISTE, karten: viele, eintraege: viele, vorn: viele.slice(0, 5), andere: [], laedt: [] } });
     expect(zahl(v, /data-eintrag="k/g)).toBe(80); expect(v).toContain("Alle zeigen (95)");
   });

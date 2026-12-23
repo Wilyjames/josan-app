@@ -194,7 +194,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                 </li>
               ))}
             </ul>
-          ) : <Leer ikon="leer" titel={tt("Keine Ausnahme mit Handlung offen")} text={tt("Was Stunden kostet, erscheint hier — nach Stunden geordnet, mit der Handlung dazu.")} />}
+          ) : <Leer ikon="leer" titel={tt(faelle == null ? "Die Fälle sind nicht gelesen — keine Ausnahme wird geschätzt." : "Keine Ausnahme mit Handlung offen")} text={tt("Was Stunden kostet, erscheint hier — nach Stunden geordnet, mit der Handlung dazu.")} />}
           {!onGehZu && aus.length ? <p className="zpl-leise">{tt("Für diese Schritte gibt es kein Ziel-Fenster in deinem Menü.")}</p> : null}{ausnahmenWeitere(aus) ? <p className="zpl-leise" data-fix1216="weitere">{tt(ausnahmenWeitere(aus))}</p> : null}{/* FIX-CHIFFRES 16.12 B5 : aus.alle n'existe que clé AN (hotfix:chiffres_1216) — AUS : "" , rien */}
         </section>
 
@@ -214,14 +214,14 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
             ) : <p className="zpl-leise">{tt(leerSatz("Noch kein Verlust zu verteilen."))}</p>}
           </section>
           <section className="zpl-karte" aria-label={tt("Bedingungen")} data-anker="zwilling.leitstand.bedingungen">
-            <Teil auge="Bedingungen" titel={bedOffen.length ? `${bedOffen.length} ${tt("offen")}` : tt("Alle in Ordnung")} />
+            <Teil auge="Bedingungen" titel={bedOffen.length ? `${bedOffen.length} ${tt("offen")}` : tt(faelle == null ? "nicht gelesen" : "Alle in Ordnung")} />
             <ul className="zls-bed">
               {bedOffen.map((b) => (
                 <li key={b.key} data-bedingung={b.key}><ZpStatus stand="gefahr">{tt(b.label)}</ZpStatus>
                   <b>{b.stunden != null ? `${std(b.stunden)} ${tt("blockiert")}` : `${b.faelle} ${tt(b.faelle === 1 ? "Fall" : "Fälle")}`}</b></li>
               ))}
             </ul>
-            {bedRuhig.length ? (
+            {bedRuhig.length && faelle != null ? (
               <p className="zls-bed-ruhig">{bedRuhig.map((b) => (
                 <span key={b.key} data-bedingung={b.key}><ZpStatus stand={b.key === "system" ? "ungemessen" : "ok"}>{tt(b.label)}</ZpStatus></span>
               ))}</p>

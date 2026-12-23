@@ -10,12 +10,14 @@
 export const LEITSTAND = "src/modules/zwillingRegler/leitstand/Leitstand.jsx";
 
 export const LEITSTAND_ERGAENZUNGEN = Object.freeze([
+  { lot: "K11-KETTE", zeile: 339, neu: ", zuerst: teil === \"oben\" });", alt: " });" },   // laden.js : la Kette entière dès que ses sources sont lues
   { lot: "S5-LAGE", zeile: 339, neu: " const zuerst = useZuerst(heute, drole, !!daten || teil !== \"oben\");", alt: "" },   // zuerst1223.js : ce qui est lu, d'abord
   { lot: "S5-LAGE", zeile: 350, neu: " import { useZuerst } from \"./zuerst1223.js\";", alt: "" },
   { lot: "S5-LAGE", zeile: 337, neu: ", teil = null } = {})", alt: " } = {})" },
   { lot: "S5-LAGE", zeile: 342, neu: " if (teil === \"oben\") return <Ansicht teil={teil} zuerst={zuerst} daten={daten} faelle={faelle} heute={heute} darf={darfR} neu={neu} onGehZu={kachelGehZu(onGehZu, { heute })} zeitraumStart={kachelRueckZeitraum() || undefined} />;   /* S5-LAGE 23.12 : en haut de la Lage, la Kette et ses tuiles ; « rest » : dans « Mehr zur Lage » ; null : l'écran entier */", alt: "" },
   { lot: "S5-LAGE", zeile: 343, neu: "{teil === \"rest\" && !leitstandPremiumAn() ? null : <Ansicht teil={teil} daten", alt: "<Ansicht daten" },
   { lot: "S5-LAGE", zeile: 343, neu: "|| undefined} />}{vuesAn()", alt: "|| undefined} />{vuesAn()" },
+  { lot: "S5-LAGE", zeile: 339, neu: ", zuerst: teil === \"oben\" })", alt: " })" },   // 1d860963cfb : la Kette en haut lit ses propres sources d'abord
   { lot: "MZ-A", zeile: 343, neu: " onGehZu={kachelGehZu(onGehZu, { heute })} zeitraumStart={kachelRueckZeitraum() || undefined} />", alt: " onGehZu={onGehZu} />" },
   { lot: "MZ-A", zeile: 348, neu: ' import { kachelGehZu, kachelRueckZeitraum } from "../../v2/ansicht/warum/kachelWeg.js";', alt: "" },
   { lot: "QUELLEN-L4", zeile: 318, neu: "{bedingungenLibellDazu(bed)}{/* QUELLEN L4 (concept:v2_bedingungen_libell_1218 ; AUS : rien) */}", alt: "" },
