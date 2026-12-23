@@ -38,7 +38,7 @@ Quand on ouvrait l'ancienne ville une deuxième fois (retour d'un autre écran),
 
 ## À faire par COORD2
 
-1. `prets/LOTS-VILLE-hote.patch` : **ne plus poser**, K7 l'a réuni dans 53a243044f3. À vérifier par COORD2 en fermant h97b : la part `host/` de K7 après 59a2c87a68f.
+1. `prets/LOTS-VILLE-hote.patch` : **ne plus poser**, K7 l’a réuni, et tout son code est dans h97b (vérifié ligne par ligne ; seules trois lignes de test y sont écrites autrement).
 2. `prets/LOTS-VILLE-seite-autopilot.patch` : **déjà posé** par COORD2 (d86e76c2148). Rien à faire.
 3. Clé `planspiel:ville_prognose_1222` : à allumer avec la pose (décision de COORD4, 23.12., 16:02 ; le Chef a dit de trancher).
 4. `zwilling:aussetzen_1222` et la migration `20261222180700_autopilot_aussetzen_1222.sql` (inverse à côté) : **oui de COORD4** (23.12.). Dans l'ordre : la migration, cette branche, le patch `prets/LOTS-VILLE-seite-weiter.patch` (`autopilot.js`, `stopp-app.js`, `gesten.js` ; page à reconstruire), puis la clé. Après deux erreurs de suite, l'action ne fait plus que proposer. La nouvelle page montre alors une pièce « Ausgesetzt » dans la maison Zwilling (elle n'existe que s'il y a quelque chose), avec deux boutons : « Wieder selbst machen lassen » et « Zwilling-Steuerung öffnen ». Le premier passe par la porte du vrai Stopp : il faut aussi `planspiel:fassung_stopp_1223`, sinon seul le second se voit. L'app relit, pose la question, et n'écrit qu'au Ja. Aucun droit ne change : la même fonction du serveur, Geschäftsführung seule.
