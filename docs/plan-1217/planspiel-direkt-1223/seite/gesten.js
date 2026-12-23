@@ -10,7 +10,8 @@ const GESTEN = (() => {
   /* ---------- wo du stehst ---------- */
   const name = d => (OBJ[d] ? OBJ[d].a + '|' + OBJ[d].n + '|' + OBJ[d].u : ''), offen = () => { const [r, k] = (S.ding || '').split(':').map(Number), q = S.haus && HAUS[S.haus] && HAUS[S.haus].r[r]; return q && q[3][k] != null ? q[3][k] : S.karte >= 0 ? S.karte : -1; };
   const hausName = h => (HAUS[h] || {}).n || '';
-  function merken() { try { sessionStorage.setItem(ORT, JSON.stringify({ am: Date.now(), b: buehne(), v: window.PSDIREKT ? PSDIREKT.sicht() : null, h: S.haus, hn: hausName(S.haus), r: S.raum, d: name(offen()), nah: S.nah, m: S.modus, f: S.fall, y: $('seite').scrollTop })); } catch (e) { /* ohne Speicher öffnet sich das Fenster trotzdem */ } }
+  function merken() { try { const v = window.PSDIREKT ? PSDIREKT.sicht() : null; if (v) v.rahmen = [];   /* Wer zurückkommt, sieht die Stadt, nicht das offene Menü */
+    sessionStorage.setItem(ORT, JSON.stringify({ am: Date.now(), b: buehne(), v, h: S.haus, hn: hausName(S.haus), r: S.raum, d: name(offen()), nah: S.nah, m: S.modus, f: S.fall, y: $('seite').scrollTop })); } catch (e) { /* ohne Speicher öffnet sich das Fenster trotzdem */ } }
   const vergessen = () => { try { sessionStorage.removeItem(ORT); } catch (e) { /* nichts gemerkt */ } };
   function zurueck() {
     let q = null; try { q = JSON.parse(sessionStorage.getItem(ORT) || 'null'); } catch (e) { q = null; }
@@ -29,7 +30,7 @@ const GESTEN = (() => {
   function hin(q, danach = null) {   /* q = [Pfad, Name, am Ding?, Stelle?] ; auch für Orte, die nicht in z stehen (antwort-app.js) */
     DANACH = danach; if (!q) return toast('Zu diesem Handgriff ist kein Fenster hinterlegt.'); if (q[4]) return toast(GRUND.nicht_offen); if (!netz()) return sagt(false, 'datei') || toast(`In der App öffnet sich hier: ${q[1]}. Diese Datei ist ohne die App geöffnet.`);
     merken(); if (!imRahmen()) { location.href = '/?ort=' + encodeURIComponent(q[0]); return; }
-    const nr = ++NR; clearTimeout(WART); WART = setTimeout(() => { WART = setTimeout(() => { if (nr === NR) { vergessen(); if (!sagt(false, 'still')) toast('Die App hat nicht geantwortet. Es ist nichts passiert.'); } }, 200); }, 4000);   /* zweimal: Hat die App so lange gerechnet, liegt ihre Antwort schon da und kommt zuerst */
+    const nr = ++NR; clearTimeout(WART); WART = setTimeout(() => { WART = setTimeout(() => { if (nr === NR) { vergessen(); if (!sagt(false, 'still')) toast('Die App hat nicht geantwortet. Es ist nichts passiert.'); } }, 200); }, 3800);   /* zusammen 4 Sekunden, zweimal: Hat die App so lange gerechnet, liegt ihre Antwort schon da und kommt zuerst */
     parent.postMessage({ art: 'geste-oeffnen', nr, pfad: q[0], ...(q[3] ? { ln: q[3] } : {}) }, location.origin);
   }
   addEventListener('message', e => { const d = e.data; if (!imRahmen() || e.source !== parent || e.origin !== location.origin || !d || d.art !== 'geste-antwort' || d.nr !== NR) return; clearTimeout(WART); if (!d.ok) vergessen(); if (!sagt(!!d.ok, d.grund) && !d.ok) toast(GRUND[d.grund] || 'Das Fenster ließ sich nicht öffnen. Es ist nichts passiert.'); });

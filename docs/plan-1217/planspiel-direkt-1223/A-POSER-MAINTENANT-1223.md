@@ -5,6 +5,8 @@ Chaque ligne est écrite et poussée. « BON » : jugée par une fenêtre de rec
 | Ordre | Quoi | Sha | Avant / après |
 |---|---|---|---|
 | 1 | ~~Quatre clés~~ | | FAIT, allumées (état de 14:19) |
+| 1b | **Trois clés oubliées**, code déjà en production | aucune pose | `fix:v2_fahrzeug_plaetze_1222`, `planspiel:ressource_grund_1222`, `ma:netz_stumm_1223` ; détail dans `CLES-ETEINTES-1223.md` |
+| 1c | **Deux clés de congé, avant le premier « Jahreswechsel buchen »** | `c4/app-entiere-suite-1223`, donc avant le 01.01. | `urlaub:dezember_korrektur_1223` et `urlaub:volles_jahr_1223`, ensemble ; avec elles `verwaltung:ad4_urlaub_anteilig` = « ein » (pas « an »), après la relecture d'A6 |
 | 2 | ~~Quatre fonctions Edge~~ | | FAIT à 13:38 |
 | 3 | ~~h96i~~ | 7bed6130f5b | FAIT à 13:37 |
 | 4 | **Page réunie du Planspiel (revue 05)** | bus 133ccfa2fe6 | elle n'est ni dans h96i ni dans h97 (d05236424fb) ; 15 des 17 points de l'audit en dépendent (`AUDIT-REVUE05-TABLEAU-1223.md`) |

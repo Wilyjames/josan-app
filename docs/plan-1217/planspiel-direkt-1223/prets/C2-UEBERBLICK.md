@@ -39,6 +39,14 @@ Fichiers : `seite/ueberblick.js`, `seite/stil-zz6-ueberblick.css`, `seite/abnahm
 Warum, le geste et la source sont pour la carte ouverte (INFO-STANDARD section 1) : je n'y ai pas touché.
 Clics jusqu'au 24e cas : 23 flèches (ou 2 par la liste) avant, 1 après.
 
+## Après le relevé de C2-PLAN-ABNAHME (section 7)
+- L'ordre suit l'app : `lage.dringend`, `lage.zahl.std` décroissant, `lage.bisUm` ; les flèches « 1 von 24 » vont dans le même ordre ; « dran » dit `lage.wer`. Sans `lage`, l'ordre d'avant. `test-28` : 429 sur 429 aux deux largeurs, avec une Lage inventée.
+- La carte d'un cas (geste de l'app d'abord, un seul responsable) : écrit à C2-PREMIUM-GRUND, son fichier `teile/b5-jetzt.js`.
+
+## Deuxième travail : la pause et la vitesse valent aussi dans les maisons (liste G, n° 24)
+`seite/haus-takt.js`, une ligne dans `reihenfolge.txt`. Le toit, les portes et la figure suivent l'horloge de la page : Pause les fige, « 4× » les accélère, une maison ouverte pendant la pause montre tout de suite l'état final.
+Trouvé en route et corrigé : quand un calcul finissait pendant l'entrée, la maison était redessinée et la figure sautait à l'arrivée. `test-35-haustakt` : 12 sur 12 à 1440 et à 390.
+
 ## Pas fait
 - « La même personne est proposée dans quatre à cinq cas », dit une fois en tête : pas fait. « Ein Plan für alle » (liste « in Gefahr ») répond en partie.
 - `kz` avec les vrais chiffres de l'app : à voir après la pose de C2-ANTWORTEN (prendre la tête de sa branche, l'heure des Schichten y est corrigée).

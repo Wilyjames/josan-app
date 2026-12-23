@@ -20,7 +20,7 @@ const STAU = (() => {
     niemand: ['Niemand zuständig', 'ist niemand zuständig', 'Die App nennt hier niemanden. Solange niemand zuständig ist, erledigt es auch niemand.'],
     person: ['Person fehlt', 'fehlt eine Person', 'Im Wochenplan eine Person einteilen.'],
     absage: ['Abgelehnt, Ersatz fehlt', 'hat jemand abgelehnt, der Ersatz fehlt', 'Ersatz einteilen. Der Fall dazu schlägt jemanden vor.'],
-    nachweis: ['Nachweis fehlt oder ist abgelaufen', 'fehlt ein gültiger Nachweis', 'Den neuen Nachweis anfordern und in der Personalakte hinterlegen.'],
+    nachweis: ['Nachweis fehlt oder ist abgelaufen', 'fehlt ein gültiger Nachweis', 'Den neuen Nachweis anfordern und in der Personalakte hinterlegen.', 'wartet'],   // Chef, 23.12., 14:00: Ein alter oder fehlender Nachweis hält allein niemanden auf. Steht deswegen eine Schicht ohne Person da, zählt die Schicht für sich.
     fahrzeug: ['Versicherung, TÜV oder Werkstatt', 'fehlt bei einem Fahrzeug Versicherung, TÜV oder ein Eintrag', 'Das neue Datum eintragen oder ein anderes Fahrzeug nehmen.'],
     ablauf: ['Ablauf ist über der Frist', 'ist ein Ablauf über der Frist', 'Den Schritt erledigen und in der App abschließen.'],
     antwort: ['Antwort fehlt, der Beginn war schon', 'fehlt die Antwort, und der Beginn war schon', 'Jetzt entscheiden: annehmen oder ablehnen.'],
