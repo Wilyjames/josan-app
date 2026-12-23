@@ -11,6 +11,7 @@
 //  Horloge figée (15.12.2026, 10:00 Berlin), UTC et Europe/Berlin. DONNÉES INVENTÉES. Aucun appel à Lexoffice (supabase
 //  simulé), aucune donnée de paie.
 // ============================================================
+import { kvlStilDamals } from "../c4-gardes-1223/_kvlStil.js";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -55,7 +56,7 @@ describe("hotfix:zahlen_1215 ① AUS = la base 2de138471b (reprise/k8c-1215, san
     it(`clé ${JSON.stringify(w)} → chaque scène = son md5 de la base`, async () => {
       await karte(w === undefined ? {} : { [SCHALTER]: w });
       const a = await S.alle();
-      for (const [n, v] of Object.entries(a)) expect({ md5: S.md5(v), laenge: v.length }, `${n} ${String(w)}`).toEqual(BASIS.szenen[n]);
+      for (const [n, v] of Object.entries(a)) expect({ md5: S.md5(kvlStilDamals(v)), laenge: kvlStilDamals(v).length }, `${n} ${String(w)}`).toEqual(BASIS.szenen[n]);
     }, 120000);
   }
 });

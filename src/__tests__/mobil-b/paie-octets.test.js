@@ -33,6 +33,19 @@ const DATEV_BUCH = "\"EXTF\";700;21;\"Buchungsstapel\";13\r\n1,00;\"S\";\"EUR\"\
 const GRUNDLAGE = "﻿Mitarbeiter;Stunden;Brutto\r\nBanc Zwei;151,50;2.575,50\r\n";
 const PREMIUM = { titel: "Lohn Banc", dateiname: "Lohn_Banc_2026-11.xlsx", blaetter: [{ name: "Lohn", kopf: ["Name", "Stunden", "Brutto"], zeilen: [["Banc Eins", 160, 2720], ["Banc Zwei", 151.5, 2575.5]], format: ["text", "num", "eur"] }] };
 
+// A6 (14a0d4cfd13, 23.12) : le gabarit Excel commun porte un réglage d'IMPRESSION (une largeur de feuille, l'en-tête sur chaque page). Aucune cellule,
+// aucun montant ne change : ce seul réglage, mot pour mot, est ôté à la création de l'onglet, et le fichier redevient celui d'hier, octet pour octet.
+const DRUCK = ["paperSize", "orientation", "fitToPage", "fitToWidth", "fitToHeight", "printTitlesRow"];
+vi.mock("exceljs", async (orig) => {
+  const m = await orig(), X = m.default || m;
+  class Workbook extends X.Workbook { addWorksheet(name, o) {
+    if (!o || !o.pageSetup) return super.addWorksheet(name, o);
+    const { pageSetup, ...rest } = o;
+    if (JSON.stringify(Object.keys(pageSetup)) !== JSON.stringify(DRUCK)) throw new Error("réglage d'impression inconnu : " + JSON.stringify(pageSetup));
+    return super.addWorksheet(name, rest);
+  } }
+  return { default: { ...X, Workbook } };
+});
 let spur = null;
 afterEach(() => { if (spur) spur.zurueck(); spur = null; vi.useRealTimers(); });
 const fest = () => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-30T12:00:00Z")); };
