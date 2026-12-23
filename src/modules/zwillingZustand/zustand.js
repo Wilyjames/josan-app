@@ -52,7 +52,7 @@ export function faktAlsEintrag(f, erreichbar) {
     beleg: { schicht: null, quelle: `zustand:${f.quelle}`, autor: null, zeit: f.erste_am || null },
     ziel,
     anker: d.anker || null,
-    anzahl: typeof d.anzahl === "number" ? d.anzahl : null,
+    anzahl: typeof d.anzahl === "number" && !(f.quelle === "netz" && netzSchrittEinsAn()) ? d.anzahl : null,   // netz : `anzahl` = les pas de l'Ablauf (« Schritt 2/7 »), pas des cas
     objekte: Array.isArray(d.objekte) ? d.objekte : [],
     person: d.person || null, grund: null, stand: d.stand || null, betroffen: null,
     nichtGemessen: false,
@@ -188,3 +188,6 @@ function nochEinmal(m) {
   if (!wartend) wartend = m;
   if (!zustandBeobachten.geplant) { zustandBeobachten.geplant = true; setTimeout(() => { zustandBeobachten.geplant = false; zustandJetztMelden(); }, MELDEN_MS); }
 }
+/** Z5 23.12 (AUS par défaut ; fiche docs/schalter/fix-netz-schritt-eins-1223.md) — un pas d'un Ablauf compte pour UN cas. AUS : pour autant que l'Ablauf a de pas, comme hier. */
+export const NETZ_EINS_SCHALTER = "fix:netz_schritt_eins_1223";
+const netzSchrittEinsAn = () => { try { return schalterAn(NETZ_EINS_SCHALTER) === true; } catch { return false; } };
