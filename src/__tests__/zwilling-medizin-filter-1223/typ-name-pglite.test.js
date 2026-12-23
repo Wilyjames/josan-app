@@ -53,7 +53,8 @@ describe("state:verwaltung: Name eines medizinischen Typs", () => {
     for (const d of DARF) expect(nach[d].v, d).toEqual(vor[d].v);
     for (const d of OHNE) {
       expect(J(nach[d]), d).not.toMatch(LECK); expect(nach[d].v.dokumentTypen.map((t) => t.name), d).toEqual([MASKE, MASKE, MASKE, "Aufenthaltstitel und Arbeitserlaubnis", "Führerschein"]);
-      const o = (x) => ({ ...x.v, dokumentTypen: x.v.dokumentTypen.map(({ name, ...t }) => t), ...(x.v.dokumentTypenPapierkorb ? { dokumentTypenPapierkorb: x.v.dokumentTypenPapierkorb.map(({ name, ...t }) => t) } : null) }); expect(o(nach[d]), d).toEqual(o(vor[d])); expect(nach[d].n).toBe(vor[d].n + 2);   // zweimal gespielt
+      expect(nach[d].v.dokumentTypen.map((t) => t.pflichtAusnahme), d).toEqual([true, true, undefined, undefined, undefined]);   // Bahnarzt und Psycho, sonst keiner
+      const o = (x) => ({ ...x.v, dokumentTypen: x.v.dokumentTypen.map(({ name, pflichtAusnahme, ...t }) => t), ...(x.v.dokumentTypenPapierkorb ? { dokumentTypenPapierkorb: x.v.dokumentTypenPapierkorb.map(({ name, ...t }) => t) } : null) }); expect(o(nach[d]), d).toEqual(o(vor[d])); expect(nach[d].n).toBe(vor[d].n + 2);   // zweimal gespielt
     }
     const m = nach.mitarbeiter.v; expect(m.dokumentTypen.map((t) => t.name)).toEqual(["Bahnarzt-Untersuchung", MASKE, MASKE, "Aufenthaltstitel und Arbeitserlaubnis", "Führerschein"]); expect(m.maDokumente).toEqual(vor.mitarbeiter.v.maDokumente);
   });
@@ -61,7 +62,10 @@ describe("state:verwaltung: Name eines medizinischen Typs", () => {
     let n = 0; for (const d of OHNE) {
       const r = await speichern(d, (v) => { v.schulungen = [...(v.schulungen || []), { id: "s2", mitarbeiterId: "p-fremd", thema: "Neu", datum: "2026-12-02" }]; }); if (r.code) { expect(r.code, d).toBe("42501"); continue; }   // kein Schreibrecht, wie gestern
       n += 1; expect(r.bank.schulungen.length, d).toBe(2); for (const k of ["dokumentTypen", "dokumentTypenPapierkorb", "maDokumente"]) expect(r.bank[k], `${d} ${k}`).toEqual(echt[k]);
-    } expect(n).toBeGreaterThanOrEqual(3);   // Teamleiter, Einsatzleitung, Lohn schreiben hier heute schon
+    }
+    const eigen = await speichern("einsatzleiter", (v) => { v.dokumentTypen.find((t) => t.id === "t-arzt").warnungTage = [45]; });   // am verdeckten Typ selbst : entweder nur dieses Feld, oder gar nichts
+    if (eigen.code) expect(eigen.code).toBe("42501"); else expect(eigen.bank.dokumentTypen).toEqual(echt.dokumentTypen.map((t) => (t.id === "t-arzt" ? { ...t, warnungTage: [45] } : t)));
+    expect(n).toBeGreaterThanOrEqual(3);   // Teamleiter, Einsatzleitung, Lohn schreiben hier heute schon
     const harmlos = await speichern("einsatzleiter", (v) => { v.dokumentTypen.find((t) => t.id === "t-fs").warnungTage = [60]; }); expect(harmlos.bank.dokumentTypen.map((t) => t.name)).toEqual(echt.dokumentTypen.map((t) => t.name)); expect(harmlos.bank.dokumentTypen[4].warnungTage).toEqual([60]);
   });
   it("④ kein Weg schreibt den Ersatznamen hinein", async () => {
