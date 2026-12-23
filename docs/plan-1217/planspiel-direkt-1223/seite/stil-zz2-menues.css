@@ -335,5 +335,3 @@
 #fenster .breit .std7 td.gemeint:not(:first-child){padding-right:5px;margin-right:-5px}
 #fenster .breit .std7 tr.klein td:first-child{font-size:12.5px;color:var(--txt3);padding:0 0 var(--a2)}
 }
-/* Legende: Was weiter unten steht, zeichnet der Browser erst, wenn man hinrollt. Sie öffnet sich dadurch schneller. */
-#fenster .fleib>.lg:nth-of-type(n+3){content-visibility:auto;contain-intrinsic-size:auto 400px}

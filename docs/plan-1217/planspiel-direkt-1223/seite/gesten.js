@@ -67,6 +67,6 @@ BEW.push(() => {
   ACT.lageGriff = () => LAGE.oeffnen(F());   /* der Handgriff, den der Fall selbst nennt (lage.js) */
   ACT.geste = (n, v, w, s) => { const i = GESTEN.ziel(n, +w); if (i != null) return GESTEN.auf(i); if (GESTEN.zu(n, +w)) return toast('Dieses Fenster ist für dein Profil nicht offen.'); const f = ACT.geste; delete ACT.geste; try { return act(s); } finally { ACT.geste = f; } };
   ACT.gschau = n => { const q = GESTEN.grund(n); if (q) GESTEN.auf(q[1]); };
-  const warte = () => (window.FERTIG ? GESTEN.zurueck() : setTimeout(warte, 60)); setTimeout(warte, 80);
+  const warte = () => (window.FERTIG ? GESTEN.zurueck() || VONAPP.nimm() /* von einem Bildschirm der App hierher (von-der-app.js) */ : setTimeout(warte, 60)); setTimeout(warte, 80);
 });
 window.GESTEN = GESTEN;
