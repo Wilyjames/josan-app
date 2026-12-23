@@ -1954,7 +1954,7 @@
   "D4.stammdaten.planungNachVertrag": {
    "domaene": "verw",
    "deckel": 4,
-   "gesten": 3,
+   "gesten": 4,
    "paie": false
   },
   "D4.stammdaten.schreibrechte": {
