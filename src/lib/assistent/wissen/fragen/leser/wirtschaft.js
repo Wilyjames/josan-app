@@ -126,7 +126,7 @@ export const WIRTSCHAFT = {
       if (!offen.length) return satz(`${wann}Alle Kosten sind zugeordnet.`, [], { ziel: ZUORD, grenze: OHNE_LOHN });
       const fest = offen.filter((k) => k.satzModus !== "satz"), s = runden(fest.reduce((t, k) => t + (Number(k.betrag) || 0), 0));
       return satz(`${wann}${zahlWort(offen.length, "Kostenposition ist", "Kostenpositionen sind")} noch nicht zugeordnet, zusammen ${euro(s)}.`,
-        offen.map((k) => ({ text: `${[kostenPositionLabel(k), k.satzModus === "satz" ? "nach Satz" : euro(Number(k.betrag) || 0), datum(k.datum), kostenQuelleLabel(k)].filter(Boolean).join(", ")}. Vorschlag: ${txt(k.vorschlag && k.vorschlag.label).replace(" — ", ", ") || "keiner"}`, ziel: ZUORD })),
+        offen.map((k) => ({ text: `${[txt(kostenPositionLabel(k)).replace(/\s*\[[a-z_]+\]/g, "").replace(/ — /g, ", "), k.satzModus === "satz" ? "nach Satz" : euro(Number(k.betrag) || 0), datum(k.datum), kostenQuelleLabel(k)].filter(Boolean).join(", ")}. Vorschlag: ${txt(k.vorschlag && k.vorschlag.label).replace(" — ", ", ") || "keiner"}`, ziel: ZUORD })),
         { ziel: ZUORD, grenze: [OHNE_LOHN, fest.length < offen.length ? "Positionen nach Satz stehen nicht in der Summe." : ""].filter(Boolean).join(" ") });
     },
   },
@@ -137,7 +137,7 @@ export const WIRTSCHAFT = {
       const erster = liste(x.q.wirtschaftKosten.positionen).map((k) => txt(k.datum).slice(0, 7)).filter((m) => /^\d{4}-\d{2}$/.test(m)).sort()[0];
       const monate = [-5, -4, -3, -2, -1, 0].map((n) => monatPlus(ziel, n)).filter((m) => erster && m >= erster), je = new Map(monate.map((m) => [m, monatKosten(x, m, eins)]));
       const arten = [...new Set([...je.values()].flatMap((m) => [...m.keys()]))];
-      if (monate.length < 5) return { gemessen: false, kopf: `${monatWort(ziel)}: Für einen Vergleich sind noch zu wenige Monate erfasst.`, zeilen: arten.map((k) => ({ text: `${kat(k)}: ${euro((je.get(ziel) || new Map()).get(k) || 0)}`, ziel: KOSTEN })), ziel: KOSTEN, grenze: "Josan braucht mindestens fünf Monate mit Kosten." };
+      if (monate.length < 5) return { gemessen: false, kopf: `${monatWort(ziel)}: Ob Kosten auffällig sind, lässt sich noch nicht sagen, es sind zu wenige Monate erfasst.`, zeilen: arten.map((k) => ({ text: `${kat(k)}: ${euro((je.get(ziel) || new Map()).get(k) || 0)} im ${monatWort(ziel)}`, ziel: KOSTEN })), ziel: KOSTEN, grenze: "Josan braucht mindestens fünf Monate mit Kosten." };
       const auff = arten.map((k) => { const r = reiheMessen(monate.map((m) => ({ titel: m, wert: je.get(m).get(k) || 0, gemessen: true }))), t = r.ausreisser.find((o) => o.titel === ziel); return t ? { k, ...t, median: r.median } : null; }).filter(Boolean).sort((a, b) => Math.abs(b.ueberMedian) - Math.abs(a.ueberMedian));
       const grenze = `Verglichen mit ${monatWort(monate[0])} bis ${monatWort(monate[monate.length - 1])}. ${OHNE_LOHN}`;
       if (!auff.length) return satz(`${monatWort(ziel)}: Keine Kostenart fällt auf.`, arten.filter((k) => je.get(ziel).get(k)).map((k) => ({ text: `${kat(k)}: ${euro(je.get(ziel).get(k))}`, ziel: KOSTEN })), { ziel: KOSTEN, grenze });

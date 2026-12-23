@@ -30,5 +30,6 @@ describe("S1-FRAGEN · Projekte", () => {
   });
   it("pro-f5: laufende Ketten der Baustelle, nie eine erledigte", () => {
     const e = frag("Welche Ketten laufen auf Gleis Beispiel?"); expect(e.antwort.kopf).toBe("Auf Gleis Beispiel läuft 1 Kette, 1 wartet auf jemanden."); expect(text(e)).toContain("wartet auf Teamleiter seit 14.12.2026"); expect(frag("Welche Ketten laufen auf Bahnhof Muster?").antwort.kopf).toContain("läuft keine Kette");
+    const a = frag("Welche Ketten laufen auf einer Baustelle?").antwort; expect(new Set(a.zeilen.map((z) => z.text)).size).toBe(a.zeilen.length);   // gleiche Zeilen stehen einmal, mit ihrer Zahl
   });
 });

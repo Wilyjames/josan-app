@@ -5,7 +5,7 @@ import { faelleAusPlan, signalFuerFall, motivText, motivListe } from "../../../.
 import { entscheidungFuerMitarbeiter, regelMitKraftstoff } from "../../../../../modules/unterkunft/entscheidung.js";
 import { prognoseAusDossier, bekannteUnterkuenfte, preisProNachtAus } from "../../../../../modules/unterkunft/erfahrung.js";
 import { gleicherName } from "../../../../format.js";
-import { satz, zahlWort, zeitraum, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, wocheWort, txt, liste, lebt, einmal, euro, plusTage, rueckfrage } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, inZeit, beruehrt, istOrt, istPerson, datum, spanne, tagWort, wocheWort, txt, liste, lebt, einmal, euro, plusTage, rueckfrage, schichtenIn } from "../werkzeug.js";
 import { isoWeek, isoJahr } from "../../../../dates.js";
 
 const UK = { view: "unterkunft" };
@@ -43,6 +43,7 @@ export const UNTERKUNFT = {
       const P = lage.personen.filter((p) => istOrt(x, p.baustelle) && istPerson(x, p.name, p.maId) && (x.f.zeit.genannt !== "tag" || p.tage.includes(x.f.zeit.tag)));
       if (!P.length) return satz(`${wort}: Es ist niemand eingeplant.`, [], { ziel: UK });
       const offen = P.filter((p) => p.status === "offen"), unklar = P.filter((p) => p.status === "pruefen");
+      if (!offen.length && unklar.length === P.length) return { gemessen: false, kopf: `${wort}: Ob jemand ein Bett braucht, lässt sich nicht sagen, bei ${unklar.length === 1 ? "einer Person" : `allen ${unklar.length} Einträgen`} fehlt eine Adresse.`, zeilen: unklar.map((p) => ({ text: `${p.name}: ${p.baustelle}, es fehlt: ${p.fehlt.join(", ") || "Adresse"}`, ziel: UK })), ziel: UK };
       return satz(`${wort}: ${offen.length ? zahlWort(einmal(offen.map((p) => p.name)).length, "Person braucht", "Personen brauchen") : "Niemand braucht"} noch ein Bett${unklar.length ? `, bei ${unklar.length} fehlt eine Adresse` : ""}.`,
         [...offen.map((p) => ({ text: `${p.name}: ${p.baustelle}, ${spanne(p.von, p.bis)}, ${nacht(p.naechte)}${p.andereBaustelle ? ", hat ein Bett auf einer anderen Baustelle" : ""}`, ziel: UK })),
           ...unklar.map((p) => ({ text: `${p.name}: ${p.baustelle}, nicht zu beurteilen, es fehlt: ${p.fehlt.join(", ") || "Adresse"}`, ziel: UK }))], { ziel: UK });
@@ -81,7 +82,7 @@ export const UNTERKUNFT = {
   "unt-f4": {
     titel: "Unterkunft gegen Fahrt", quelle: "Prüfung Unterkunft (Wochenplan, Tankgeld, Entfernungen, frühere Aufenthalte)", braucht: ["plan", "stammdaten", "unterkunft", "unterkunftPruefung"],
     leser(x) {
-      if (!x.f.baustelle) return rueckfrage("Für welche Baustelle soll ich Unterkunft und Fahrt vergleichen?", einmal(offeneKandidaten(x).map((k) => k.baustelle)));
+      if (!x.f.baustelle) return rueckfrage("Für welche Baustelle soll ich Unterkunft und Fahrt vergleichen?", einmal([...offeneKandidaten(x).map((k) => k.baustelle), ...schichtenIn(x, { von: x.heute, bis: plusTage(x.heute, 27) }).map((e) => txt(e.baustelle))].filter(Boolean)));
       const v = vergleich(x), nie = { gemessen: false, kopf: "Unterkunft gegen Fahrt: nicht gelesen.", zeilen: [], grenze: "Die Regeln für die Fahrtkosten konnten nicht gelesen werden.", ziel: UK };
       if (!v) return nie;
       if (!v.faelle.length) return satz(`${x.f.baustelle}: Ab heute gibt es keinen Fall zu vergleichen.`, [], { ziel: UK, grenze: "Verglichen werden nur Personen, die ab heute geplant sind und dort noch kein Bett haben." });

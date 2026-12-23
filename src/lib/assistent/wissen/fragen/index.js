@@ -86,7 +86,7 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   const L = LESER[f.id], k = KATALOG.get(f.id);
   const kopf = { erkannt: true, spracheDerFrage: "de", frage: `wissen:frage_${f.id}`, parameter: { katalog: f.id }, fehlend: [], praezisierung: null, refus: null, antwort: null,
     verstanden: f.verstanden, frageStand: standVon(f) };
-  if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", text: `${L.titel} gehört nicht zu deinem Bereich.` } };
+  if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", text: `„${L.titel}“ gehört nicht zu deinem Bereich.` } };
   const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: zielFuerId(f.id) || `frage_${f.id}`, katalog: f.id, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
   if (f.offen) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n })) });
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = []; let stand = null;

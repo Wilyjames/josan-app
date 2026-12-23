@@ -40,7 +40,8 @@ describe("S1-FRAGEN · Wirtschaft", () => {
   });
   it("wi-f5: auffällig gegen die sechs Monate, zu wenig Monate wird gesagt", () => {
     expect(text(frag("Welche Kosten sind auffällig?"))).toContain("900,00 €, üblich sind 402,50 €"); expect(frag("Welche Kosten sind im Oktober auffällig?").antwort.kopf).toContain("Keine Kostenart fällt auf");
-    const w = mit("wirtschaftKosten", { positionen: [{ id: "a", kategorie: "material", betrag: 5, datum: "2026-11-02" }], zuordnungen: {}, einstellungen: null }); expect(frag("Welche Kosten sind auffällig?", w).antwort.gemessen).toBe(false);
+    const w = mit("wirtschaftKosten", { positionen: [{ id: "a", kategorie: "material", betrag: 5, datum: "2026-11-02" }], zuordnungen: {}, einstellungen: null }); expect(frag("Welche Kosten sind auffällig?", w).antwort.gemessen).toBe(false); expect(frag("Welche Kosten sind auffällig?", w).antwort.kopf).toContain("lässt sich noch nicht sagen");
+    expect(text(frag("Welche Kosten sind keiner Baustelle zugeordnet?"))).not.toMatch(/\[[a-z_]+\]/);
   });
   it("wi-f6: Stunden eines Kunden in Woche und Monat", () => {
     expect(frag("Stunden für Muster AG in KW 50").antwort.kopf).toContain("bisher 37,5 h bekommen"); expect(frag("Wie viele Stunden haben wir für die Muster AG geleistet?").antwort.kopf).toContain("bisher 82,5 h bekommen. Geplant sind noch 45 h.");

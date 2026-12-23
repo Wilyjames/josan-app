@@ -1,5 +1,5 @@
 // S1-FRAGEN · 23.12.2026 — l'app montée (base inventée, clés de la prod) : des questions tapées dans l'écran de Josan, la réponse lue, l'image prise.
-//  KARTE=<cles.tsv> BANK_TMP=<dossier> [AN=cle1,cle2] node scripts/smart-fragen-1223/probe.mjs <sortie> <largeurs> <profil,…> <fichier de phrases | -> [dunkel]
+//  KARTE=<cles.tsv> BANK_TMP=<dossier> [AN=cle1,cle2] [BILD=0] node scripts/smart-fragen-1223/probe.mjs <sortie> <largeurs> <profil,…> <fichier de phrases | -> [dunkel]
 import fs from "node:fs";
 import path from "node:path";
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
@@ -11,9 +11,10 @@ const bericht = [];
 for (const B of breiten.split(",").map(Number)) for (const drole of profile.split(",")) {
   try {
     const s = await bank.sitzung({ drole, breite: B, hoehe: B === 360 ? 780 : B === 768 ? 1024 : 900, planspiel: false, dunkel: !!dunkel });
-    if (drole !== "mitarbeiter") await s.geh("/assistent");
+    if (drole !== "mitarbeiter") await s.geh("/assistent"); else await s.page.getByText("Heute", { exact: true }).first().click();
     await s.ruhig(15000, 900);
     const wieOft = {};
+    await s.page.evaluate(() => { window.__lang = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => window.__lang.push(Math.round(e.duration)))).observe({ entryTypes: ["longtask"] }); });
     for (const [i, q] of fragen.entries()) {
       const vor = s.rufe.length, feld = s.page.locator('[data-anker="assistent.feld"] textarea, [data-anker="assistent.feld"] input:not([type="checkbox"]):not([type="search"])').first();
       await feld.fill(q); await feld.press("Enter");
@@ -22,8 +23,8 @@ for (const B of breiten.split(",").map(Number)) for (const drole of profile.spli
       do { await s.page.waitForTimeout(150); r = await lesen(); } while ((/wird gelesen/.test(r) || !r) && Date.now() - t0 < 15000);
       const ms = Date.now() - t0; for (const [, p] of s.rufe.slice(vor)) wieOft[p] = (wieOft[p] || 0) + 1;
       const quer = await s.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      bericht.push({ drole, breite: B, frage: q, ms, rufe: s.rufe.length - vor, quer, antwort: r });
-      await s.bild(path.join(aus, `${drole}-${B}${dunkel ? "-dunkel" : ""}-${i + 1}.jpg`));
+      bericht.push({ drole, breite: B, frage: q, ms, rufe: s.rufe.length - vor, lang: await s.page.evaluate(() => Math.max(0, ...window.__lang.splice(0))), quer, antwort: r });
+      if (process.env.BILD !== "0") await s.bild(path.join(aus, `${drole}-${B}${dunkel ? "-dunkel" : ""}-${i + 1}.jpg`));
     }
     bericht.push({ drole, breite: B, konsole: s.konsole.splice(0).slice(0, 6), http4: s.http4.splice(0).slice(0, 6), rufe: Object.entries(wieOft).sort((a, b) => b[1] - a[1]).slice(0, 10) });
     await s.zu();

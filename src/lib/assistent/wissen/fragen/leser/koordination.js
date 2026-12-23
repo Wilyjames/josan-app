@@ -76,9 +76,9 @@ export const KOORDINATION = {
       for (const t of ueberwachung(x.q.kooListe.todos.filter(lebt), x.jetzt)) {
         if (!t.offen || !istVon(x, t)) continue; const k = traeger(t), a = je.get(k) || { k, offen: 0, spaet: 0 }; a.offen += 1; if (t.ueberfaellig) a.spaet += 1; je.set(k, a);
       }
-      const l = [...je.values()].sort((a, b) => b.spaet - a.spaet || b.offen - a.offen || a.k.localeCompare(b.k)), grenze = "Eine feste Grenze für « zu viele » gibt es nicht. Die Liste beginnt mit den meisten überfälligen Aufgaben.";
+      const l = [...je.values()].sort((a, b) => b.spaet - a.spaet || b.offen - a.offen || a.k.localeCompare(b.k)), grenze = "Eine feste Grenze für « zu viele » gibt es nicht. Die Liste beginnt mit den überfälligen Aufgaben.";
       if (!l.length) return satz(`Keine zugewiesene Aufgabe ist offen${wer(x)}.`, [], { ziel });
-      const a = l[0], spaet = a.spaet ? `, ${a.spaet} überfällig` : "";
+      const a = x.f.person ? l[0] : [...l].sort((p, q) => q.offen - p.offen || q.spaet - p.spaet)[0], spaet = a.spaet ? `, ${a.spaet} überfällig` : "";
       return satz(x.f.person ? `${x.f.person} hat ${zahlWort(a.offen, "offene Aufgabe", "offene Aufgaben")}${spaet}.` : `Am meisten hat ${a.k}: ${zahlWort(a.offen, "offene Aufgabe", "offene Aufgaben")}${spaet}.`,
         l.map((y) => ({ text: `${y.k}: ${y.offen} offen${y.spaet ? `, ${y.spaet} überfällig` : ""}`, ziel })), { ziel, grenze });
     },

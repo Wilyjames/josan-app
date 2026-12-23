@@ -154,7 +154,8 @@ export const PROJEKTE = {
       if (!l.length) return satz(wo ? `Auf ${wo} läuft keine Kette.` : "Im Moment läuft keine Kette.", [], { ziel: PROJEKTE_ZIEL });
       const zeile = (k) => { const w = warte.get(txt(k.id)), was = [KETTE_WORT[txt(k.kette)] || "Kette", wo ? "" : ort(k)].filter(Boolean).join(", ");
         return `${was}: ${w ? `${SCHRITT_WORT[`kette.schritt.${w.schritt}`] || txt(w.schritt).replace(/_/g, " ")}, wartet auf ${w.fuer.includes(x.drole) ? "dich" : w.fuer.map(profil).join(", ") || "eine Freigabe"}${w.zeit && datum(tagVon(w.zeit)) ? ` seit ${datum(tagVon(w.zeit))}` : ""}` : "läuft"}`; };
-      return satz(`${wo ? `Auf ${wo} ${l.length === 1 ? "läuft" : "laufen"}` : `Es ${l.length === 1 ? "läuft" : "laufen"}`} ${zahlWort(l.length, "Kette", "Ketten")}, ${zahlWort(warte.size, "wartet", "warten")} auf jemanden.`, l.map((k) => ({ text: zeile(k), ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL });
+      const je = new Map(); for (const k of l) { const t = zeile(k); je.set(t, (je.get(t) || 0) + 1); }
+      return satz(`${wo ? `Auf ${wo} ${l.length === 1 ? "läuft" : "laufen"}` : `Es ${l.length === 1 ? "läuft" : "laufen"}`} ${zahlWort(l.length, "Kette", "Ketten")}, ${warte.size ? zahlWort(warte.size, "wartet", "warten") : "keine wartet"} auf jemanden.`, [...je].map(([t, n]) => ({ text: n > 1 ? `${t} (${n}-mal)` : t, ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL });
     },
   },
 };

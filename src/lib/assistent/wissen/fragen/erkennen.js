@@ -21,7 +21,7 @@ const FERTIG = Object.entries(BEGRIFFE).map(([id, roh]) => [id, roh.split(/\s+/)
   const genau = w.startsWith("="), kern = teile(w.replace(/^=/, "").replace(/_/g, " "));
   return { genau, kern };
 }).filter((x) => x.kern.length)]);
-const trifftWort = (wort, stamm, genau, streng) => wort === stamm || (!genau && ((stamm.length >= 3 && wort.startsWith(stamm)) || (!streng && stamm.length >= 7 && fastGleich(wort, stamm))));
+const trifftWort = (wort, stamm, genau, streng) => wort === stamm || (!genau && ((stamm.length >= 3 && wort.startsWith(stamm)) || (!streng && stamm.length >= 7 && fastGleich(wort, stamm)) || (!streng && stamm.length >= 6 && wort.indexOf(stamm) >= 3)));   // « Korrekturmassnahme » : la fin d'un mot composé compte aussi
 function folge(worte, { genau, kern }, streng) {
   for (let i = 0; i + kern.length <= worte.length; i++) {
     if (kern.every((k, j) => (j === kern.length - 1 ? trifftWort(worte[i + j], k, genau, streng) : worte[i + j] === k))) return kern.join("").length;
@@ -61,9 +61,11 @@ function besteRegel(worte, ma) {
 
 /** Les mots de question et de temps : seuls, ils ne disent rien du sujet. */
 const LEER = new Set(["wer", "wo", "wann", "wieviel", "warum", "kann", "nicht", "heute", "morgen", "gestern", "woche", "monat", "vonwem", "fehlt", "meine", "meins", "baustelle", "person", "wasist", "wasda", "kommt", "komplett", "gegen", "hatgeraet", "braucht", "wenig", "viele", "offen", "letzter", "stehtwo", "laeuft", "machen", "andere", "fueruns", "system", "josan"]);
+/** « Was passiert, wenn … » est une hypothèse, pas une question du catalogue. */
+const waereWenn = (t) => /^(was ware wenn|was passiert wenn|wenn|et si|what if)\b/.test(teile(t).join(" "));
 /** « Meintest du … ? » : les questions les plus proches (au plus `max`), quand aucune n'est sûre. Un sujet doit être dit ; sinon rien. */
 export function naechste(text, { ma = false, max = 3 } = {}) {
-  if (istAuftrag(text) || /^(was ware wenn|was passiert wenn|wenn|et si|what if)\b/.test(teile(text).join(" "))) return [];
+  if (istAuftrag(text) || waereWenn(text)) return [];
   const da = ideen(teile(klar(text))), je = new Map();
   if (![...da.keys()].some((x) => !LEER.has(x))) return [];
   for (const r of REGELN) {
@@ -162,6 +164,7 @@ export function zeitLesen(text, jetzt) {
 }
 
 // ------------------------------------------------------------ la phrase entière
+const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const SUITE = /^(und|et|and|ve|si|i|a|was ist mit|et pour|what about|peki|co z|dar)\b/;
 const ORT_VOR = new Set(["auf", "in", "bei", "fur", "von", "nach", "sur", "a", "pour", "at", "on", "for", "na", "w", "dla", "pe", "la", "pentru", "icin", "baustelle", "chantier", "site"]);
 const RUECKBLICK = /^(ma-f5|lohn-|wi-|fuel-f4|fz-f5|pers-f7)/;
@@ -177,7 +180,7 @@ function katalogTreffer(text, saetze, ma) {
 export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher = null, saetze = null } = {}) {
   const alleWorte = teile(klar(text)); if (!alleWorte.length) return null;
   const wort = katalogTreffer(text, saetze, ma);
-  if (!wort && istAuftrag(text)) return null;
+  if (!wort && (istAuftrag(text) || waereWenn(text))) return null;
   const zeit = zeitLesen(text, jetzt);
   const f = { zeit, person: null, baustelle: null, kunde: null, fahrzeug: null, artikel: null, haus: null, auftrag: null, offen: null, verstanden: [], text: String(text) };
   const nr = /\ba[- ]?(\d{3,6})\b/i.exec(String(text)); if (nr) { f.auftrag = `A-${nr[1]}`; f.verstanden.push({ feld: "auftrag", wert: f.auftrag, text: nr[0] }); }
@@ -218,6 +221,6 @@ export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher 
     const da = ideen(alleWorte), art = KOSTENART.find(([k]) => da.has(k));
     f.kostenart = art ? art[1] : (f.suite && vorher.kostenart) || null; if (art) f.verstanden.push({ feld: "kostenart", wert: art[1], text: alleWorte.find((w) => ideen([w]).has(art[0])) || art[1] });
   }
-  if (f.zeit.genannt && !f.suite) { const w = f.zeit; f.verstanden.push({ feld: "zeit", wert: w.tag || w.monat, text: w.genannt === "tag" ? w.tag : w.genannt === "woche" ? `KW ${w.woche.kw}` : w.monat }); }
+  if (f.zeit.genannt && !f.suite) { const w = f.zeit; f.verstanden.push({ feld: "zeit", wert: w.tag || w.monat, text: w.genannt === "tag" ? w.tag : w.genannt === "woche" ? `KW ${w.woche.kw}` : `${MONATE[+w.monat.slice(5, 7) - 1]} ${w.monat.slice(0, 4)}` }); }
   return { id: idee.id, ...f };
 }

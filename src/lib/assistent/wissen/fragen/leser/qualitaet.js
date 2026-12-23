@@ -75,7 +75,7 @@ export const QUALITAET = {
       }
       const je = new Map(); for (const k of l) { const o = k.ort || "ohne Baustelle"; je.set(o, [...(je.get(o) || []), k]); }
       if (!l.length) return satz("Auf keiner Baustelle ist eine Abweichung offen.", [], { ziel: ABW });
-      return satz(`${zahlWort(l.length, "Abweichung ist", "Abweichungen sind")} offen, verteilt auf ${zahlWort(je.size, "Baustelle", "Baustellen")}.`, [...je].sort((p, q) => q[1].length - p[1].length).map(([o, k]) => ({ text: `${o}: ${k.length} offen (${k.map((n) => n.titel).join(", ")})`, ziel: ABW })), { ziel: ABW, grenze: "Nenne eine Baustelle für die Einzelheiten." });
+      return satz(`${zahlWort(l.length, "Abweichung ist", "Abweichungen sind")} offen${je.size > 1 && !je.has("ohne Baustelle") ? `, verteilt auf ${je.size} Baustellen` : ""}.`, [...je].sort((p, q) => q[1].length - p[1].length).map(([o, k]) => ({ text: `${o}: ${k.length} offen (${k.map((n) => n.titel).join(", ")})`, ziel: ABW })), { ziel: ABW, grenze: "Nenne eine Baustelle für die Einzelheiten." });
     },
   },
   "qm-f4": {

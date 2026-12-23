@@ -32,6 +32,7 @@ describe("S1-FRAGEN · Koordination", () => {
   });
   it("koo-f5: ordnet, erfindet keine Grenze", () => {
     const e = frag("Wer hat zu viele Aufgaben?"); expect(e.antwort.kopf).toBe("Am meisten hat Geschäftsführung: 3 offene Aufgaben, 1 überfällig."); expect(e.antwort.grenze).toContain("Eine feste Grenze");
+    const n = (z) => +(/: (\d+) offen/.exec(z.text) || [])[1]; expect(Math.max(...e.antwort.zeilen.map(n))).toBe(3);   // « am meisten » ist die größte Zahl der Liste
   });
   it("koo-f6: diese Woche und die letzte", () => {
     expect(frag("Wie stehen die Wochenziele?").antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 1 von 2 Wochenzielen erreicht, 1 noch offen.");
