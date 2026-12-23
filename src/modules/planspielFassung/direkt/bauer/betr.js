@@ -9,6 +9,7 @@ import { TANK_PRUEFUNG_STANDARD, TANK_PARAM_TEXT } from '../../../unterkunft/tan
 import { monatsKostenAm } from '../../../unterkunft/logic.js'
 import { WEG_TOLERANZ_STANDARD, wegToleranzWert } from '../../../kraftstoff/wegToleranz.js'
 import { DOKUMENT_REGEL_STANDARD, dokumentRegel } from '../../../verwaltung/logic.js'
+import { euro } from '../../../../lib/format.js'
 import { FIN_DEF } from '../../../../lib/geld.js'
 import { DROLE_LABEL } from '../../../../lib/roles.js'
 import { berlin } from '../kontext.js'
@@ -145,7 +146,7 @@ export function betrBauen(q) {
   E(['sd', 'cfg:kraftstoff_verbrauch_auto_l100'], 'kr.verbrauchAuto', 'kr', 'Verbrauch Auto (l je 100 km)', z(CFG_STD.kraftstoff_verbrauch_auto_l100) + ' l', () => [z(v0) + ' l', zweiV ? 4 : gleich(v0, CFG_STD.kraftstoff_verbrauch_auto_l100), zweiV ? `In den Stammdaten steht ${z(vS)} l, in der Datenbank ${z(vA)} l.` : '', '', v0], { k: 'verbrauch', std: CFG_STD.kraftstoff_verbrauch_auto_l100, e: 'l' })
   E(['cfg:kraftstoff_verbrauch_bus_l100'], 'kr.verbrauchBus', 'kr', 'Verbrauch Bus (l je 100 km)', z(CFG_STD.kraftstoff_verbrauch_bus_l100) + ' l', () => [z(vB) + ' l', gleich(vB, CFG_STD.kraftstoff_verbrauch_bus_l100), '', cfgSeit('kraftstoff_verbrauch_bus_l100')])
   E(['sd', 'cfg:kraftstoff_preis_eur_l'], 'kr.preis', 'kr', 'Kraftstoffpreis (€ je l)', z(CFG_STD.kraftstoff_preis_eur_l, 2) + ' € (Startwert)', () => [z(pS, 2) + ' €', zweiP ? 4 : gleich(pS, CFG_STD.kraftstoff_preis_eur_l),
-    zweiP ? `In den Stammdaten steht ${z(pS, 2)} €: Damit rechnet die Kraftstoff-Anfrage. In der Datenbank steht daneben noch ${+pC === CFG_STD.kraftstoff_preis_eur_l ? 'der Startwert ' : ''}${z(pC, 2)} €. Ein Preis an einer Stelle wäre klarer.` : '', '', pS], { k: 'preis', e: '€' })
+    zweiP ? `In den Stammdaten steht ${euro(+pS)}: Damit rechnet die Kraftstoff-Anfrage. In der Datenbank steht daneben noch ${+pC === CFG_STD.kraftstoff_preis_eur_l ? 'der Startwert ' : ''}${euro(+pC)}. Ein Preis an einer Stelle wäre klarer.` : '', '', pS], { k: 'preis', e: '€' })
   const vr = obj(da.fuel && q.fuel.verbrauchRegeln), wt = wegToleranzWert(vr), wtEigen = vr.wegToleranzProzent != null && vr.wegToleranzProzent !== ''
   E(['fuel'], 'kr.wegToleranz', 'kr', 'Umweg auf die Strecke (%)', z(WEG_TOLERANZ_STANDARD) + ' %', () => [z(wt) + ' %', gleich(wt, WEG_TOLERANZ_STANDARD), wtEigen ? '' : 'Kein eigener Wert gespeichert: Es gilt der Standard der App.', wtEigen ? tag(vr.wegToleranzAm) : '', wt], { k: 'toleranz', std: WEG_TOLERANZ_STANDARD, e: '%' })
   E(['sd'], 'kr.fuelBudget', 'kr', 'Budget für Kraftstoff', 'kein Budget gesetzt', () => [SD.fuelBudget ? 'gesetzt' : 'kein Budget gesetzt', SD.fuelBudget ? 1 : 0])
