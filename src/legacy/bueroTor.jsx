@@ -8,7 +8,7 @@
 import { createElement, useState } from "react";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { vorladenZiel } from "../lib/maSchlank.js";
-import { appDa } from "./nachApp.js";
+import { appDa, schirmDa } from "./nachApp.js";
 
 let teile = null, unterwegs = null;
 /** Les vrais composants, une seule fois ; un échec se réessaie au prochain appel. */
@@ -24,8 +24,9 @@ export function teil(key, gross = false) {
 
 /** `app` = la promesse du module App. Même règle que le préchargement : dernier profil « Mitarbeiter » (ou téléphone sans profil connu) → App seule. */
 export function mitBuero(app, ziel = vorladenZiel) {
-  Promise.resolve(app).then(appDa, appDa);
-  if (ziel() === "ma") return app;
+  const ma = ziel() === "ma";
+  Promise.resolve(app).then(ma ? () => schirmDa().then(appDa) : appDa, appDa);
+  if (ma) return app;
   // un échec du bureau ne retient pas l'app : la porte réessaie, écran par écran, sous son filet
   return Promise.all([app, bueroLaden().catch(() => null)]).then(([m]) => m);
 }

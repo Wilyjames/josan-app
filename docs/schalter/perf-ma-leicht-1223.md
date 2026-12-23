@@ -6,7 +6,9 @@
 
 **Ce que fait AN** (`scripts/lib/ma-leicht.mjs`, `chunk-plan.mjs`, `src/legacy/bueroTor.jsx`)
 - 27 modules rendus par les seuls écrans du bureau (Lage de la Direction, Stammdaten, recherche globale, Leitstand…) partent dans `geteilt-buero`. **Le bureau le demande en même temps que l'app** et attend les deux : rien n'apparaît plus tard. Le Mitarbeiter ne le demande pas.
-- Le moteur des Abläufe (`geteilt-lauf`) et l'assistant (`geteilt-frage`) partent dès que l'app est arrivée, plus en même temps qu'elle.
+- Le moteur des Abläufe (`geteilt-lauf`) et l'assistant (`geteilt-frage`) partent après l'app : au bureau dès son arrivée, chez le Mitarbeiter une fois son écran écrit (au plus 6 s après). 829 Ko ne passent plus avant son écran.
+- Un geste fait dans la première seconde, avant l'arrivée du moteur, n'est pas annoncé aux Abläufe : c'était déjà le cas, la fenêtre s'allonge d'environ une seconde en 4G.
+- La carte « Heute » de la coque et son calcul ont leur morceau (`geteilt-heute`, 66 Ko), voir `perf-ma-heute-sofort-1223.md`.
 - Ouvert quand même (double rôle, « ansehen als ») : le morceau se charge à cet instant, sous le filet habituel.
 - **Hors ligne** : ces trois morceaux entrent dans la réserve du Service Worker. La liste se calcule au build ; `public/sw.js` n'est pas touché.
 - **La garde** : un nom employé autrement que comme balise arrête le build et nomme la ligne.
@@ -22,9 +24,11 @@ Sans interrupteur, même lot : `ohneTechnik` a son propre fichier. Pour cette fo
 | AN | 6,5 et 6,8 s | 3,9 Mo, dont 0,75 demandé après l'app | 3,7 et 4,5 s |
 | AN + clé `perf:ma_vorlesen_1223` | 5,5 et 5,8 s | pareil | 2,5 et 3,1 s |
 
+Sur la tête réunie avec app-gesamt (deux séries alternées, toutes les clés du lot) : première ouverture 7,5 et 8,0 s → **5,7 et 5,9 s** ; réouverture 3,1 et 3,6 s → **2,8 et 2,9 s**. Sa Schicht du jour, elle, est visible à 1,5 et 1,7 s (`perf-ma-heute-sofort-1223.md`).
+
 « Heute » veut dire ici : l'écran d'ouverture est écrit. Le but de 3 s est tenu à la réouverture, **pas** à la première ouverture.
 
-Contenu comparé AUS / AN : Mitarbeiter (7 écrans), Direction et Verwaltung (21 adresses chacune) — mêmes textes, à l'heure affichée et à une notification près, mêmes erreurs de console.
+Contenu comparé AUS / AN : Mitarbeiter (7 écrans), Direction et Verwaltung (21 adresses chacune) — mêmes textes, à l'heure affichée et à une notification près, mêmes erreurs de console. Refait sur la tête réunie, avant la carte « Heute » : pareil.
 
 **Pas essayé** : vrai téléphone, vraie base.
 
