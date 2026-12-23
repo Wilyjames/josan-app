@@ -41,7 +41,7 @@
 //  existantes — `docs/DESIGN-PREMIUM.md` et ses jetons (P0) n'existent pas
 //  encore dans cette base.
 // ============================================================
-import { useCallback, useInsertionEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
+import { useCallback, useInsertionEffect, useMemo, useState, useSyncExternalStore } from "react"; import { zustandAbonnieren, zustandVersion } from "../../zwillingZustand/zustand.js"; import { fileUnterwegs } from "../../../lib/entscheidungen.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { faktZeichen } from "../faktZeichen.js";
 import { tt } from "../../../i18n.js";
 import { quellenSchweigenText, quellenRohText, QUELLE_LABEL_SCHALTER } from "../quelleLabel.js";   /* BA07-F6 ; P24 : derrière le Schalter entscheidungen:quelle_label (Standard AUS) */ import { schalterAn } from "../../../data/backendFlag.js";
@@ -516,7 +516,10 @@ export default function Entscheidungsfeld({
   const [busy, setBusy] = useState(false);
   const [fehler, setFehler] = useState("");
 
-  const liste = useMemo(() => entscheidungenFuer(profil, welt), [profil, welt]);
+  // S2-HANDELN 23.12 : la file vient du serveur, elle change SANS que le monde change. Sans `stand`, l'écran gardait « Alle 2 » alors que 173 faits étaient lus.
+  const stand = useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion);
+  const liste = useMemo(() => entscheidungenFuer(profil, welt), [profil, welt, stand]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const unterwegs = useMemo(() => fileUnterwegs(profil, welt), [profil, welt, stand]);   // eslint-disable-line react-hooks/exhaustive-deps
   const unvollstaendig = useMemo(() => zaehlerUnvollstaendig(profil, welt), [profil, welt]);   /* SUCHE-MODULE L5 : la recherche lit la file ENTIÈRE ; arrivée, elle ouvre le filtre où la carte vit. */ const suchQuellen = useMemo(() => entscheidungSuchQuellen({ faelle: liste, label: { text: tt, besitzer: (r) => tt(DROLE_LABEL[r] || r), schwere: (e) => (e.nichtGemessen ? tt("nicht gemessen") : e.schwere === "rot" ? tt("kritisch") : "") }, oeffnen: (k, e) => zuSchirm("entscheidungen", k, { extra: { stumm: !!e.nichtGemessen }, aktuelleView: "entscheidungen" }) }), [liste]);
 
   const zaehler = useMemo(() => ({
@@ -713,6 +716,8 @@ export default function Entscheidungsfeld({
           </div>
         )
         : null}
+
+      {unterwegs ? <div className="ef-hinweis" role="status" data-anker="entscheidungen-unterwegs">{tt("Weitere Punkte sind gefunden und werden gerade übertragen. Die Zahlen oben ändern sich noch.")}</div> : null}
 
       {unvollstaendig.length
         ? (

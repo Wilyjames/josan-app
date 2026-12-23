@@ -2,17 +2,17 @@
  "lot": "abwma2",
  "fichiers": {
   "src/modules/ma-design/MaKopfTor.jsx": {
-   "lignes": 154,
+   "lignes": 161,
    "tranches": [
     [
      1,
      84,
-     "En-tête de commentaire (porte de l'en-tête MA, repli localStorage « ma.kopf »=alt) et imports (Sheet/Ic de MaHeute, nichtStoeren, kopfLogik, grussAn, KopfSlotPlatz, josanOeffnen, paletteKopf, kopfMenu, TeamRestZaehler, DeineLage, zwillingMa). Définit rechtsVon (extrait les enfants .mahead-r de l'ancien header), istAnstoss/istDekoAvatar/istHaupt, MENU_ICON, le composant KopfGesten (lignes du menu avatar : rejoue LES MÊMES onClick des gestes d'avant, ligne « Diese Seite erklären », ligne « Deine Lage », bouton « Frag Josan » → josanUeberKnopf) et lageFuerMenu. Aucune écriture persistante : uniquement délégation d'onClick existants ; profil mitarbeiter (en-tête de l'app MA). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "En-tête de commentaire (porte de l'en-tête MA, repli localStorage « ma.kopf »=alt) et imports (Sheet/Ic de MaHeute, nichtStoeren, kopfLogik, grussAn, KopfSlotPlatz, josanOeffnen, paletteKopf, kopfMenu, TeamRestZaehler, DeineLage, zwillingMa). Définit rechtsVon (extrait les enfants .mahead-r de l'ancien header), istAnstoss/istDekoAvatar/istHaupt, MENU_ICON, le composant KopfGesten (lignes du menu avatar : rejoue LES MÊMES onClick des gestes d'avant, ligne « Diese Seite erklären », ligne « Deine Lage », bouton « Frag Josan » → josanUeberKnopf) et lageFuerMenu. Aucune écriture persistante : uniquement délégation d'onClick existants ; profil mitarbeiter (en-tête de l'app MA). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b57c5ce32333216952a8fb50bc0f6fe02958ef12) ; le contenu du changement n'est pas relu ici."
     ],
     [
      85,
-     154,
-     "Composant MaKopfTor : états locaux (ns, menu, lageBlatt, standBlatt), calcul de phase via heuteSchichten/heuteHauptSchicht, effet de lecture « Nicht stören » (sauté sous nurLesen/viewAs), effet glockePalette(glockeWer) à 0/4/10 s (écrit des avis démo seulement en monde palette DEV, voir paletteKopf.js:29), kopfMenuSetzen, paletteWeltMarkieren, écoute de l'événement MZ_OEFFNEN. Rendu : TeamRestZaehler sous interrupteur, header .mx-top (date/KW ou EntlastenMaGruss, salut prénom, cloche NotificationBell reprise de l'ancien header si saatBereit, bouton avatar « Menü »), feuilles Sheet du menu, de « Deine Lage » et de « Mein Stand ». Pas d'écriture propre au composant ; signal : la cloche est seulement réaffichée. Petite incohérence : glockeWer est recalculé à chaque rendu mais l'effet ne dépend que de werId (eslint-disable)."
+     161,
+     "Composant MaKopfTor : états locaux (ns, menu, lageBlatt, standBlatt), calcul de phase via heuteSchichten/heuteHauptSchicht, effet de lecture « Nicht stören » (sauté sous nurLesen/viewAs), effet glockePalette(glockeWer) à 0/4/10 s (écrit des avis démo seulement en monde palette DEV, voir paletteKopf.js:29), kopfMenuSetzen, paletteWeltMarkieren, écoute de l'événement MZ_OEFFNEN. Rendu : TeamRestZaehler sous interrupteur, header .mx-top (date/KW ou EntlastenMaGruss, salut prénom, cloche NotificationBell reprise de l'ancien header si saatBereit, bouton avatar « Menü »), feuilles Sheet du menu, de « Deine Lage » et de « Mein Stand ». Pas d'écriture propre au composant ; signal : la cloche est seulement réaffichée. Petite incohérence : glockeWer est recalculé à chaque rendu mais l'effet ne dépend que de werId (eslint-disable). · Lignes réancrées le 23.12 (diff depuis b57c5ce32333216952a8fb50bc0f6fe02958ef12) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
