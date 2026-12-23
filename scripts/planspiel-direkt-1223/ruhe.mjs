@@ -1,0 +1,15 @@
+// C2-PLAN-BILD · 23.12.2026 — WAS ÄNDERT SICH, WENN NICHTS GESCHIEHT? Offene Stadt, niemand arbeitet: welche Felder von D1, D2, D3 sind von einem Stand zum nächsten anders, und wie viele Rahmen baut die Seite dafür?
+//   BANK_TMP=<d> node scripts/planspiel-direkt-1223/ruhe.mjs --dist <dist> --karte <CLES.tsv> [--minuten 4] [--eintraege 0] [--drole chefin]      Ausgabe: Pfade und Zähler, keine Werte.
+import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs"; import { vieleEintraege } from "./viele-eintraege.mjs"; import { ohneAufgehobene, zeitachse } from "./zeitachse.mjs";
+const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, warte = (ms) => new Promise((r) => setTimeout(r, ms));
+const bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223", "planspiel:innen_modell_1222", "fix:v2_fahrzeug_kette_1223"], dist: arg("dist") }); await vieleEintraege(bank.db, +arg("eintraege", 0));
+const s = await bank.sitzung({ drole: arg("drole", "chefin"), breite: 1440, planspiel: false }), p = s.page; await ohneAufgehobene(s.ctx);
+await s.ctx.addInitScript(() => { if (!/direkt(\.html)?$/.test(location.pathname)) return; window.__st = []; window.__rahmen = 0;
+  addEventListener("message", (e) => { const m = e.data; if (m && m.von === "josan-app" && m.art === "stand") window.__st.push({ t: Date.now(), d1: m.d1, d2: m.d2, d3: m.d3 }); }, true);
+  new MutationObserver((l) => { for (const x of l) for (const n of x.addedNodes) if (n.tagName === "IFRAME") window.__rahmen++; }).observe(document, { childList: true, subtree: true }); });
+await s.geh("/mein_zwilling"); await p.waitForSelector('[data-geste="planspiel-reiter-planspiel"]', { timeout: 60000 }); await s.ruhig(15000); console.log((await zeitachse(p, { zeilen: 0 })).split("\n")[0]); await warte(+arg("minuten", 4) * 60000);
+const f = p.frames().find((x) => /\/direkt(\.html)?$/.test(new URL(x.url()).pathname)), r = await f.evaluate(() => {
+  const pfade = (a, b, w, o) => { if (Object.is(a, b)) return; if (a && b && typeof a === "object" && typeof b === "object" && Array.isArray(a) === Array.isArray(b)) { for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) pfade(a[k], b[k], w + "/" + (Array.isArray(a) ? "#" : k), o); return; } o[w] = (o[w] || 0) + 1; };
+  const lies = (t) => { try { return JSON.parse(t); } catch { return null; } }, vor = {}; return { rahmen: window.__rahmen, l: window.__st.map((x) => { const o = {}; for (const k of ["d1", "d2", "d3"]) if (x[k] !== undefined) { const n = lies(x[k]); if (vor[k]) pfade(vor[k], n, k, o); vor[k] = n; } return { t: x.t, was: ["d1", "d2", "d3"].filter((k) => x[k] !== undefined).join("+") || "nichts", o }; }) }; });
+console.log(`Stände ${r.l.length} · Rahmen gebaut ${r.rahmen}`); r.l.forEach((x, i) => console.log(`Stand ${i + 1} ${i ? "+" + Math.round((x.t - r.l[i - 1].t) / 1000) + " s" : ""} schickt ${x.was}\n   ${Object.entries(x.o).slice(0, 60).map(([k, n]) => k + (n > 1 ? " ×" + n : "")).join(" · ")}`));
+await s.zu(); await bank.zu(); process.exit(0);

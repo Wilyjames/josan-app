@@ -29,7 +29,8 @@ const DIREKTKERN = (() => {
     return { art: 'stand', gelesen: d.gelesen, quelle: d.quelle === 'letzte' ? 'letzte' : 'direkt', b, ng: liste(d.nichtGelesen) || OHNELISTE() };
   }
   /* Zwei Lesungen, in denen nur die Uhr weiterlief, sind dieselbe: Dann wechselt nur die Uhrzeit im Band. */
-  const ohneUhr = t => (t || '').replace(/"(stand|jetzt|um|gelesen|ms)":("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?)/g, '"$1":0');
+  const ohneUhr = t => (t || '').replace(/"(stand|jetzt|um|gelesen|ms|sUhr|hUhr)":("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?)/g, '"$1":0')
+    .replace(/"k":"1h"[^{}]*/g, s => s.replace(/"(von|bis)":"\d{4}-\d\d-\d\dT[^"]*"/g, '"$1":0'));   // „die nächste Stunde“ wandert mit der Uhr ; was darin beginnt oder endet, zählt weiter
   const gleich = (a, b) => BLOECKE.every(k => a[k] === b[k] || ohneUhr(a[k]) === ohneUhr(b[k]));
   /* Was das Band sagt. m = { gelesen, quelle, verbunden, laeuft, takt, puls (ms der letzten Nachricht) }
      Verbindung und Lesen sind zwei Dinge. „Verbindung unterbrochen“ steht nur da, wenn niemand antwortet: Die App sagt es selbst (kein Netz, der Server schweigt), oder sie schweigt, obwohl sie nichts zu tun hatte.
@@ -68,7 +69,7 @@ const DIREKTKERN = (() => {
    übernimmt die Ansicht des alten (Fall, Kamera, Haus, Annahmen) und tritt an seine Stelle. Bis dahin bleibt der alte stehen und bedienbar.
    Getauscht wird nie unter dem Finger und nie in einer Probe: teile/e1-direkt.js sagt, ob gerade frei ist. */
 (() => {
-  const K = DIREKTKERN, SEITE = 'stadt.html', PAUSE = 4000, GEDULD = 30000, SAUM = 260;
+  const K = DIREKTKERN, SEITE = 'stadt.html', PAUSE = 4000, UHRALT = 900000, GEDULD = 30000, SAUM = 260;
   const herkunft = location.origin, app = window.parent !== window ? window.parent : null, text = document.getElementById('buehneText');
   let bl = null, meta = { gelesen: null, quelle: 'letzte', verbunden: true, laeuft: false, takt: '', ng: [], puls: null }, jetzt = null, neu = null, offen = null, zuletzt = 0, zwang = 0, uhr = 0, auto = null, dran = null, recht = null, vorab = null;   // vorab { p, fertig }: eine Lesung, die schon aufgebaut wird, damit „Was ist neu?“ (neuer-stand.js) sie prüfen kann ; getauscht wird sie erst mit einem Ja
   const anApp = m => { if (app) app.postMessage({ von: 'josan-planspiel', ...m }, herkunft); };
@@ -120,7 +121,7 @@ const DIREKTKERN = (() => {
     const vor = offen || jetzt && jetzt.p; if (vor && K.ms(m.gelesen) < K.ms(vor.meta.gelesen)) return;       // eine ältere Lesung überholt nie eine neuere
     const b = { ...(bl || {}), ...m.b }; if (!K.BLOECKE.every(k => b[k])) { if (!jetzt) sag('Es fehlt noch ein Teil der Daten …'); return; }
     bl = b; meta.verbunden = true; meta.laeuft = false; const p = { nr: ++nr, b, meta: { gelesen: m.gelesen, quelle: m.quelle, ng: m.ng } };
-    if (jetzt && K.gleich(jetzt.p.b, b)) { offen = null; vorab = null; jetzt.p.b = b; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); if (auto) jetzt.api.nachricht(auto); else ersatz(jetzt); anApp({ art: 'gezeigt', gelesen: m.gelesen, ms: 0 }); return schau(); }
+    /* nur die Uhr lief weiter: kein zweiter Rahmen ; nach einer Viertelstunde doch, damit auch „die nächste Stunde“ wieder stimmt */ if (jetzt && (Date.now() - zuletzt < UHRALT || K.BLOECKE.every(k => jetzt.p.b[k] === b[k])) && K.gleich(jetzt.p.b, b)) { offen = null; vorab = null; jetzt.p.b = b; jetzt.p.meta = p.meta; jetzt.meta = p.meta; melde(); if (auto) jetzt.api.nachricht(auto); else ersatz(jetzt); anApp({ art: 'gezeigt', gelesen: m.gelesen, ms: 0 }); return schau(); }
     offen = p; melde(); schau();
   });
   const von = w => [neu, jetzt].find(r => r && r.el.contentWindow === w);
