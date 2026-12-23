@@ -27,7 +27,7 @@ describe("Zugänge : Stand nicht gelesen", () => {
 
 describe("Tausch : der Kollege ist an dem Tag abwesend", () => {
   const SD = { mitarbeiter: [{ id: "k", name: "Ina Beispiel", funktionen: ["300 SAS"] }, { id: "k2", name: "Ina Beispiel", funktionen: [] }] };
-  const p = (abwesenheiten) => tauschPruefen({ antrag: { zielMitarbeiterId: "k" }, schicht: { gefunden: true, funktion: "300 SAS", datum: "2026-12-16", baustelle: "Probe" }, stammdaten: SD, qualis: [], abwesenheiten });
+  const p = (abwesenheiten) => tauschPruefen({ antrag: { zielMitarbeiterId: "k" }, schicht: { gefunden: true, funktion: "300 SAS", datum: "2026-12-16", baustelle: "Probe" }, stammdaten: SD, qualis: [], dokumente: { dokumentTypen: [], maDokumente: [] }, abwesenheiten });
   const U = { typ: "krank", name: "Ina Beispiel", maId: "k", von: "2026-12-15", bis: "2026-12-17", status: "genehmigt", grund: "GEHEIM" };
   it("nicht mehr grün, ohne den Grund zu nennen ; entschieden wird weiter vom Büro", () => {
     expect(p([U]).stufe).toBe("abwesend"); expect(p([U]).ok).toBe(false); expect(genehmigenFehler(p([U]))).toBeNull();

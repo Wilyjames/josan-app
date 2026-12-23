@@ -172,6 +172,7 @@ export const LESER = {
   "src/modules/planspielFassung/direkt/teile/entschieden.js": [1, "nennt", "23.12. (h96c) : la liste des clés dont un changement fait relire le Teil ; ne lit pas la valeur"],
   "src/modules/planspielFassung/direkt/teile/kosten.js": [2, "nennt", "23.12. (h96c) : même liste, et le commentaire qui dit pourquoi elle y est ; ne lit pas la valeur"],
   "src/modules/planspielFassung/direkt/teile/profilstand.js": [1, "nennt", "23.12. (h96c) : même liste ; ne lit pas la valeur"],
+  "src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js": [2, "nennt", "23.12. : liste des clés que le moteur direct lit de toute façon à l'ouverture, demandées d'avance ; la valeur passe telle quelle au lecteur (Teile, classés) ; rien n'est interprété ici"],
   "src/modules/planspielFassung/direkt/teile/sakra.js": [1, "nennt", "23.12. (h96c) : même liste ; ne lit pas la valeur"],
   "src/modules/planspielFassung/direkt/teile/wirtschaft.js": [1, "nennt", "23.12. (h96c) : même liste ; ne lit pas la valeur"],
   "scripts/ma-arbeit-1223/welt.mjs": [1, "ganz", "23.12. (MA-1) : banc, monde inventé : pose deux réponses dans la banque locale"],

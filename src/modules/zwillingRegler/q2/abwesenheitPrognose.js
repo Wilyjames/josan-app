@@ -11,7 +11,7 @@
 // ============================================================
 import { abwesenheitInKraft } from "../../abwesenheit/regeln.js";
 import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
-import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
+import { geplanteSchicht } from "../../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../../lib/weekEinsaetzeCache.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { kwVon } from "../etape6/vorausblick.js"; import { prognoseKlarAn, wochenTage, abwesenheitZaehlen } from "../../../lib/hotfixPrognoseKlar1216.js";   // FIX-CHIFFRES 16.12 G19
 

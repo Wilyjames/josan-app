@@ -12,6 +12,9 @@ import { planAnAlleSenden } from "../planSenden.js";
 import { nachweisSperre, NACHWEIS_SPERRE_SCHALTER } from "../nachweisSperre1213.js";
 import { zuTunVorbeiAn, ZUTUN_VORBEI } from "../zuTunVorbei1223.js";
 
+// 23.12 (ordre du Chef, C2-SPERRE) : le papier vit au registre de la Verwaltung, et la Sperre « 100 SI » y est ACTIVÉE.
+const VW = (ablauf) => ({ dokumentTypen: [{ id: "t-sipo", name: "SiPo", kategorie: "schein", pflicht: false, voraussetzungFuerFunktionen: ["100"] }],
+  maDokumente: Object.entries(ablauf).map(([ma, ablaufAm]) => ({ id: `d-${ma}`, mitarbeiterId: ma, typId: "t-sipo", ablaufAm, pruefung: { status: "geprueft" } })) });
 const kasten = (tag, status, name = "Anna Muster", fn = "100 SI") => {
   const b = emptyBlock(); const z = leereZeile(); z.perDay[tag] = { ...z.perDay[tag], funktion: fn, gemeldet: name };
   b.titles[tag] = "Musterstadt"; b.pers = [z]; Object.assign(b.days[tag], { uhrzeit: "07:00-15:00", kunde: "Kunde", status }); return b;
@@ -31,11 +34,10 @@ describe("une Schicht annulée", () => {
 
 describe("la question « Nachweis abgelaufen » à l'envoi", () => {
   const WEEK = { tag: "21.12-27.12.26", monday: "2026-12-21", blocks: [] };
-  const E = (id, name, maId, tag, pi) => ({ id, name, maId, block: 0, tag, pi, baustelle: "B1", weekTag: WEEK.tag });
+  const E = (id, name, maId, tag, pi) => ({ id, name, maId, block: 0, tag, pi, baustelle: "B1", funktion: "100 SI", weekTag: WEEK.tag });
   const EINS = [E("a-mo", "Anna Muster", "ma-a", 0, 0), E("a-do", "Anna Muster", "ma-a", 3, 0), E("b-mo", "Bernd Beispiel", "ma-b", 0, 1), E("b-do", "Bernd Beispiel", "ma-b", 3, 1)];
   const STAMM = { mitarbeiter: [{ id: "ma-a", name: "Anna Muster" }, { id: "ma-b", name: "Bernd Beispiel" }] };
-  const QUALIS = ["ma-a", "ma-b"].map((maId) => ({ maId, name: "SiPo", ablauf: "2026-12-01" }));
-  beforeEach(async () => { vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-23T09:00:00Z") }); for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); await sSet("state:qualis", QUALIS);
+  beforeEach(async () => { vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-23T09:00:00Z") }); for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); await sSet("state:verwaltung", VW({ "ma-a": "2026-12-01", "ma-b": "2026-12-01" }));
     F._readFromFuerBank({ [NACHWEIS_SPERRE_SCHALTER]: "an" }); setVerlaufAkteur({ name: "Test GF", rolle: "Geschäftsführung", drole: "chefin" }); });
   afterEach(() => { vi.useRealTimers(); F._readFromFuerBank({}); setVerlaufAkteur(null); });
 
@@ -52,7 +54,7 @@ describe("la question « Nachweis abgelaufen » à l'envoi", () => {
   it("qui n'a plus que des Schichten retenues ne reçoit rien et n'est pas compté, même avec un jour passé dans la semaine", async () => {
     const boxen = [], gesagt = []; const marken = [];
     setVerlaufAkteur({ name: "Test EL", rolle: "Einsatzleitung", drole: "einsatzleiter" });
-    await sSet("state:qualis", [{ maId: "ma-b", name: "SiPo", ablauf: "2026-12-22" }]);   // Bernd : lundi valable et passé, jeudi retenu ; Anna : rien à redire
+    await sSet("state:verwaltung", VW({ "ma-b": "2026-12-22" }));   // Bernd : lundi valable et passé, jeudi retenu ; Anna : rien à redire
     await planAnAlleSenden({ week: WEEK, wi: 0, hinweise: {}, stammdaten: STAMM, wochen: [], eins: EINS, nurNeue: true, waState: {},
       setMsgs: () => {}, setWaState: (f) => marken.push(typeof f === "function" ? f({}) : f), toast: (t) => gesagt.push(t), antraege: [], freigaben: null, statusMap: new Map(), kopieSchreiben: async () => {},
       bestaetigen: async (o) => { boxen.push(o); return true; } });
@@ -60,7 +62,7 @@ describe("la question « Nachweis abgelaufen » à l'envoi", () => {
     expect(JSON.stringify(marken)).not.toMatch(/bernd/i);
   });
   it("avec une Schicht à venir encore valable, la personne reste destinataire : seule la Schicht échue manque", async () => {
-    const r = await nachweisSperre({ week: WEEK, eins: [...EINS, E("b-mi", "Bernd Beispiel", "ma-b", 2, 1)], abTag: "2026-12-23", stammdaten: STAMM, akteur: () => ({ drole: "einsatzleiter" }), qualisLesen: async () => [{ maId: "ma-b", name: "SiPo", ablauf: "2026-12-23" }] });
+    const r = await nachweisSperre({ week: WEEK, eins: [...EINS, E("b-mi", "Bernd Beispiel", "ma-b", 2, 1)], abTag: "2026-12-23", stammdaten: STAMM, akteur: () => ({ drole: "einsatzleiter" }), verwaltungLesen: async () => VW({ "ma-b": "2026-12-23" }) });
     expect(EINS.map((e) => r.gesperrt(e))).toEqual([false, false, false, true]);
   });
   it("sans `abTag`, la garde juge toute la semaine, comme hier", async () => {
