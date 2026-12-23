@@ -23,6 +23,7 @@ const ENTSCHEIDEN = (regeln) => Z("entscheiden", "Zu entscheiden", null, R(...re
 const EINSATZ = (sicht = "plan", wort = "Heute im Einsatz") => Z("einsatz", wort, sicht, C("einsatzAm"), STAND);
 const KETTEN = (sicht = "abwesenheiten") => Z("ketten", "Laufende Ketten", sicht, C("kettenLaufen"), STAND);
 const RADAR = (sicht) => Z("radar", "Lücken in der Audit-Probe", sicht, C("radar"));
+const LEKTION = (sicht) => Z("lektion", "Das haben wir hier gelernt", sicht, C("lektionen"), { stand: true, gut: "Keine Lektion für diese Baustellen" });
 const POSTEN = Z("posten", "Offene Posten in 72 Stunden", "plan", C("postenOffen"), { gut: "Alle Posten der nächsten 72 Stunden sind besetzt" });
 const UNBEST = Z("unbestaetigt", "Nicht bestätigt, Beginn in 24 Stunden", "unbest", C("unbestaetigt24"), { gut: "Alle haben bestätigt" });
 
@@ -35,7 +36,7 @@ export const PROFIL_FICHE = Object.freeze({
       Z("tausch", "Tausch zu entscheiden", "antr", R("tausch_offen")),
       Z("abwesend", "Abwesenheiten ungeklärt", "abwesenheiten", R("abwesenheit_offen")),
       Z("versorgung", "Material, Bett oder Fahrt fehlt", "plan", R("material_nicht_bereit", "unterkunft_fehlt", "fahrt_nach_planaenderung")),
-      KETTEN()],
+      KETTEN(), LEKTION("plan")],
     abend: [UNBEST, POSTEN, EINSATZ("plan", "Morgen im Einsatz")],
     auftraege: ["plan-a6", "plan-a8", "plan-a2"],
   },
@@ -45,7 +46,7 @@ export const PROFIL_FICHE = Object.freeze({
       Z("ueberfaellig", "Überfällige Aufgaben", "todosall", R("aufgabe_ueberfaellig")),
       Z("durchfuehrung", "Schichten ohne Rückmeldung „gemacht“", "durchfuehrung", C("durchfuehrungOffen"), { gut: "Jede Schicht der letzten 7 Tage ist geklärt" }),
       Z("abweichungen", "Abweichungen über der Frist", "abweichungen", R("nk_frist_ueberschritten")),
-      RADAR("projekte"), EINSATZ()],
+      RADAR("projekte"), LEKTION("projekte"), EINSATZ()],
     abend: [Z("durchfuehrung", "Schichten ohne Rückmeldung „gemacht“", "durchfuehrung", C("durchfuehrungOffen")), POSTEN, EINSATZ("plan", "Morgen im Einsatz")],
     // §5 nomme « Audit-Probe » et « Lektion » : leur écran (qmcockpit) ne lui est pas ouvert. Droits d'aujourd'hui, donc deux autres.
     auftraege: ["koo-a1", "qm-a2", "plan-a6"],
@@ -75,7 +76,7 @@ export const PROFIL_FICHE = Object.freeze({
   },
   verwaltung: {
     morgen: [Z("planbar", "Nicht planbare Mitarbeiter", "dokumente", R("ma_nicht_planbar", "pflicht_vor_einsatz")),
-      Z("nachweis", "Nachweise laufen ab", "dokumente", R("nachweis_laeuft_ab")),
+      Z("nachweis", "Nachweise laufen ab", "dokumente", R("nachweis_laeuft_ab"), { stufen: true }),
       Z("antraege", "Abwesenheiten zu beantworten", "antr", C("antraegeOffen"), { gut: "Alle Anträge sind beantwortet" }),
       Z("bg", "Unfallanzeige: Frist 3 Tage", "medizinisch", R("bg_anzeige_frist")),
       Z("neu", "Neu im Haus, 30 Tage davor und danach", "stamm", C("neueLeute"), STAND),
@@ -88,7 +89,8 @@ export const PROFIL_FICHE = Object.freeze({
     morgen: [Z("raus", "Heute auszugeben", "material", C("materialRaus"), { gut: "Heute geht nichts mehr raus" }),
       Z("bereit", "Material nicht bereit oder nicht erhalten", "material", R("material_nicht_bereit")),
       Z("zurueck", "Rückgabe überfällig", "matverfolgung", R("material_rueckgabe_ueberfaellig")),
-      Z("bestand", "Bestand unter der Mindestmenge", "material", R("bestand_niedrig"))],
+      Z("bestand", "Bestand unter der Mindestmenge", "material", R("bestand_niedrig")),
+      Z("naechste", "Bedarf der nächsten Woche", "material", C("materialNaechsteWoche"), { stand: true, gut: "Für die nächste Woche ist kein Material geplant" })],
     abend: [Z("raus", "Für morgen vorzubereiten", "material", C("materialRaus"), { gut: "Für morgen ist nichts vorzubereiten" }),
       Z("zurueck", "Rückgabe überfällig", "matverfolgung", R("material_rueckgabe_ueberfaellig"))],
     auftraege: ["mat-a1", "mat-a2", "mat-a3"],
@@ -109,13 +111,16 @@ export const PROFIL_FICHE = Object.freeze({
     morgen: [Z("eilig", "Tankanfragen für heute und morgen", "fuel", C("tankEilig"), { gut: "Keine eilige Anfrage" }),
       Z("anfragen", "Offene Tankanfragen", "fuel", R("kraftstoff_offen")),
       Z("belege", "Tankbelege fehlen", "fuel", R("beleg_fehlt")),
-      Z("salden", "Konten im Minus", "fuel", C("saldenOffen"), { gut: "Kein Konto ist im Minus" })],
+      Z("salden", "Konten im Minus", "fuel", C("saldenOffen"), { gut: "Kein Konto ist im Minus" }),
+      Z("tank_doppelt", "Tankgeld zweimal für dieselbe Schicht", "fuel", C("tankDoppelt"), { gut: "Jede Schicht hat nur ein Tankgeld" }),
+      Z("beleg_doppelt", "Tankbeleg sieht aus wie ein anderer", "fuel", C("belegDoppelt"), { gut: "Kein Beleg ist doppelt" })],
     abend: [Z("eilig", "Tankanfragen für heute und morgen", "fuel", C("tankEilig")), Z("belege", "Tankbelege fehlen", "fuel", R("beleg_fehlt"))],
     auftraege: ["fuel-a1", "fuel-a2", "fuel-a4"],
   },
   unterkunft: {
     morgen: [Z("bett", "Ein Bett fehlt", "unterkunft", R("unterkunft_fehlt"), { gut: "Alle haben ein Bett" }),
       Z("wechsel", "Heute Einzug oder Auszug", "unterkunft", C("bettenWechsel"), { gut: "Heute zieht niemand ein oder aus" }),
+      Z("kandidat", "Unterkunft vorgeschlagen, noch nicht entschieden", "unterkunft", C("bettenKandidaten"), { gut: "Jeder Vorschlag ist entschieden" }),
       Z("frei", "Freie Betten heute", "unterkunft", C("bettenFrei"), STAND)],
     abend: [Z("wechsel", "Morgen Einzug oder Auszug", "unterkunft", C("bettenWechsel"), { gut: "Morgen zieht niemand ein oder aus" }),
       Z("bett", "Ein Bett fehlt", "unterkunft", R("unterkunft_fehlt")),
@@ -133,6 +138,7 @@ export const PROFIL_FICHE = Object.freeze({
   statistiker: {
     morgen: [Z("kosten", "Kosten ohne Baustelle", "statzuord", C("kostenOffen"), { gut: "Alle Kosten sind zugeordnet" }),
       Z("ohne_lv", "Stunden ohne LV-Position", "projekte", R("stunden_ohne_lv")),
+      Z("befunde", "Offene Befunde", "finanzen", C("befundeOffen"), { gut: "Kein Befund ist offen" }),
       EINSATZ("plan")],
     abend: [Z("kosten", "Kosten ohne Baustelle", "statzuord", C("kostenOffen")), EINSATZ("plan", "Morgen im Einsatz")],
     auftraege: ["wi-a2", "wi-a3", "wi-a5"],
@@ -143,7 +149,7 @@ export const PROFIL_FICHE = Object.freeze({
       Z("ruecklauf", "Rücklauf zu prüfen", "ln", R("ln_ruecklauf_zu_pruefen", "ln_zuordnung_abweichung")),
       Z("scan", "Scans ohne Zuordnung", "ln", R("ln_scan_ohne_zuordnung")),
       Z("unterschrift", "Unterschrift oder Empfänger fehlt", "ln", R("ln_unterschrift_fehlt", "ln_freigabe_ohne_empfaenger")),
-      Z("rechnung", "Leistung ohne Rechnung", "plan", R("rechnung_fehlt"))],
+      Z("rechnung", "Leistung ohne Rechnung", "plan", R("rechnung_fehlt")), LEKTION("ln")],
     abend: [Z("fehlt", "Leistungsnachweise fehlen", "ln", R("ln_fehlt")), EINSATZ("plan", "Morgen im Einsatz")],
     auftraege: ["ln-a1", "ln-a2", "ln-a4"],
   },
@@ -154,6 +160,7 @@ export const PROFIL_FICHE = Object.freeze({
       Z("ohne_lv", "Stunden ohne LV-Position", "projekte", R("stunden_ohne_lv")),
       Z("varianten", "Varianten zu entscheiden", "projekte", C("variantenOffen")),
       Z("warten", "Nachträge beim Kunden", "projekte", C("nachtraegeWarten"), STAND),
+      Z("soll_ist", "Soll und Ist je Los", "projekte", C("sollIst"), { stand: true, gut: "Kein Auftrag mit LV" }),
       KETTEN("projekte"), RADAR("projekte")],
     abend: [Z("nachtrag", "Nachträge einzureichen", "projekte", C("nachtraegeOffen")), EINSATZ("plan", "Morgen im Einsatz")],
     auftraege: ["pro-a1", "pro-a2", "pro-a3"],

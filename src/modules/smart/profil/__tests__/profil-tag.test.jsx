@@ -12,8 +12,12 @@ import { regelVon } from "../../../../lib/entscheidungen.js";
 import { SMART_KATALOG } from "../../../../lib/smart/katalog.js";
 import { lageFuer } from "../../../../lib/smart/lage.js";
 import { WELT } from "../../../../__tests__/smart-mass/_welt.js";
-import { maAbend } from "../maAbend.js";
-import { MaAbendAnsicht } from "../MaAbend.jsx";
+import { maAbend, maGeaendert } from "../maAbend.js";
+import { MaAbendAnsicht, MaGeaendertAnsicht } from "../MaAbend.jsx";
+import { weekEinsaetze } from "../plan.js";
+import { schnappschuss, sKey } from "../../../../lib/schichtKern.js";
+import { fingerprint } from "../../../../lib/woche.js";
+import { wKey } from "../../../bestaetigung/logic.js";
 import { roh, MORGEN, ABEND } from "./_welt.js";
 
 const BUERO = Object.keys(DROLE_LABEL);
@@ -79,6 +83,48 @@ describe("les calculs du jour", () => {
   });
 });
 
+describe("lot 2 : ce qui manquait au §5", () => {
+  const r = (n, k = roh, ff = f) => RECHNER[n](k, ff);
+  it("Befunde, candidats, leçons : ce qui est ouvert, rien d'autre", () => {
+    expect(r("befundeOffen")).toMatchObject({ punkte: ["Fahrkosten zu hoch · Probedorf · bis So 20.12."], ton: "rot" });
+    expect(r("bettenKandidaten").punkte).toEqual(["Ada Beispiel · Musterstadt Nord · ab Do 24.12."]);   // décision reprise = de nouveau ouvert ; passé = parti
+    expect(r("lektionen").punkte).toEqual(["Musterstadt Nord · Kunde A will die Uhrzeit auf dem LN"]);
+    const anders = { ...roh, lehren: [{ ...roh.lehren[0], geltung: { kunde: "Kunde Z" } }] }; expect(r("lektionen", anders).zahl).toBe(0);
+  });
+  it("matériel de la semaine suivante", () => {
+    expect(r("materialNaechsteWoche").zahl).toBe(0);
+    const w = structuredClone(roh.weeks[0]); w.monday = "2026-12-28T00:00:00.000Z"; w.blocks[0].mat = [{ name: "Funkgerät", menge: "2", einheit: "Stück", tag: 2 }];
+    expect(r("materialNaechsteWoche", { ...roh, weeks: [...roh.weeks, w] }).punkte).toEqual(["Musterstadt Nord · 2 Stück Funkgerät"]);
+  });
+  it("Kraftstoff : deux Tankgelder pour une Schicht, deux Belege pareils, aucun montant dit", () => {
+    const bel = (id, x = {}) => ({ id, dateien: ["d1"], belegBetrag: 77.31, ...x }), a = (id, status, x = {}) => ({ id, status, name: "Bo Muster", maId: "m2", baustelle: "Probedorf", schichtId: "s1", ...x });
+    const k = (l) => ({ ...roh, kraftstoff: { anfragen: l, konten: {}, bewegungen: [] } });
+    expect(r("tankDoppelt", k([a("1", "ausgezahlt"), a("2", "eingereicht")])).punkte).toEqual(["Bo Muster · Probedorf"]);
+    expect(r("tankDoppelt", k([a("1", "ausgezahlt"), a("2", "eingereicht", { schichtId: "s2" })])).zahl).toBe(0);
+    const d = r("belegDoppelt", k([a("1", "abgeschlossen", { beleg: bel("b1") }), a("2", "beleg_erhalten", { schichtId: "s2", beleg: bel("b2") })]));
+    expect(d.zahl).toBe(1); expect(JSON.stringify(d)).not.toContain("77");
+    expect(r("belegDoppelt", k([a("1", "abgeschlossen", { beleg: bel("b1") }), a("2", "beleg_erhalten", { beleg: bel("b2", { dateien: ["d2"] }) })])).zahl).toBe(0);
+  });
+  it("Soll/Ist : une part, jamais un montant ; sans LV rien", () => {
+    expect(r("sollIst").zahl).toBe(0);
+    const p = { id: "p9", titel: "Auftrag LV", lose: [{ id: "l1", projektNr: "7", lv: [], positionen: [{ nr: "1", kurztext: "Std", mengeLV: 100, preis: 10 }] }] };
+    const e = r("sollIst", { ...roh, projekte: { projekte: [p], nachtraege: [], reg: [], zuordnung: {} } }); expect(e.punkte).toEqual(["Auftrag LV · Los 7 · noch 100 % übrig"]);
+  });
+  it("pas lu : null pour chacun", () => {
+    for (const n of ["befundeOffen", "bettenKandidaten", "lektionen", "materialNaechsteWoche", "tankDoppelt", "belegDoppelt", "sollIst"]) expect(r(n, { profil: "x" }), n).toBeNull();
+  });
+  it("Mitarbeiter : la Schicht changée est nommée ; porte non chargée : rien d'affirmé", () => {
+    const person = { name: "Ada Beispiel" }, w = roh.weeks[0], e = weekEinsaetze(w).find((x) => x.name === "Ada Beispiel" && x.tag === 3);
+    expect(maGeaendert({ data: roh, person, jetzt: MORGEN, tor: null })).toBeNull();
+    const tor = (u, b) => { const snap = { ...schnappschuss(e, w.monday), u, ...(b ? { b } : {}) }; return { conf: {}, conf2: { [wKey(w.tag, e.name)]: { ts: "2026-12-20T08:00:00.000Z", schichten: { [sKey(e)]: { st: "bestaetigt", ts: "2026-12-20T08:00:00.000Z", v: fingerprint(snap), snap } } } } }; };
+    expect(maGeaendert({ data: roh, person, jetzt: MORGEN, tor: tor("06:00-14:00") })).toEqual([]);
+    const l = maGeaendert({ data: roh, person, jetzt: MORGEN, tor: tor("08:00-16:00") });
+    expect(l).toHaveLength(1); expect(l[0].was[0]).toMatchObject({ alt: "08:00-16:00", neu: "06:00-14:00" });
+    expect(maGeaendert({ data: roh, person, jetzt: MORGEN, tor: tor("06:00-14:00", "Altdorf") })[0].was).toEqual([{ feld: expect.any(String), alt: "Altdorf", neu: "Musterstadt Nord" }]);
+    const h = renderToStaticMarkup(createElement(MaGeaendertAnsicht, { l })); expect(h).toContain("Do 24.12. · 06:00-14:00 · Musterstadt Nord"); expect(h).toContain("<s>08:00-16:00</s> → <b>06:00-14:00</b>");
+  });
+});
+
 describe("droits et honnêteté", () => {
   it("un écran que le profil n'ouvre pas n'a pas de ligne", () => {
     expect(zeileRechnen(PROFIL_FICHE.einsatzleiter.morgen[0], roh, f, ["ln"])).toBeNull();
@@ -96,6 +142,16 @@ describe("droits et honnêteté", () => {
     const t = profilTag("material", { ...roh, welt: WELT, kompass: { gelesen: false } }, { jetzt: MORGEN, erlaubt: ansichtenVon("material"),
       liste: { eintraege: [{ id: "x1", was: "Funkgerät fehlt", wo: "Musterstadt", wann: "heute 14:00", folge: "Schicht startet nicht", dringend: true, ziel: { view: "material" } }], nichtGelesen: ["Lager"] } });
     expect(t.zuerst.id).toBe("x1"); expect(html(t)).toContain("Schicht startet nicht"); expect(t.nichtGelesen).toContain("Lager");
+  });
+  it("la liste commune et la fiche parlent du même sujet : une seule ligne, en tête, avec sa conséquence", () => {
+    const e = { id: "ln1", regel: "ln_fehlt", was: "LN fehlt", folge: "Ohne Nachweis keine Rechnung.", ziel: { view: "ln", anker: "x" } };
+    const p = "chefin", welt = { ...WELT }, t = profilTag(p, { ...roh, welt, kompass: lageFuer(p, welt, { jetzt: MORGEN.toISOString(), erlaubt: ansichtenVon(p) }).kompass }, { jetzt: MORGEN, erlaubt: ansichtenVon(p), liste: { eintraege: [e] } });
+    expect(t.zuerst).toBeNull(); expect(t.zeilen[0]).toMatchObject({ id: "ln", folge: e.folge, ziel: e.ziel }); expect(t.zeilen.filter((z) => z.id === "ln")).toHaveLength(1); expect(t.ersteZeile).toBe("ln");
+  });
+  it("Verwaltung : les échéances en marches", () => {
+    const a = (frist) => ({ regel: "nachweis_laeuft_ab", schwere: "orange", frist, person: "X" });
+    const z = zeileRechnen(PROFIL_FICHE.verwaltung.morgen[1], { profil: "verwaltung", heute: f.heute, kompass: { gelesen: true, stumm: [], aufgaben: [a("2026-12-20"), a("2026-12-28"), a("2027-01-10"), a(null)] } }, f, ["dokumente"]);
+    expect(z.punkte[0]).toBe("1 heute oder schon abgelaufen · 1 in 7 Tagen · 1 danach · 1 ohne Datum"); expect(z.zahl).toBe(4);
   });
   it("le soir commence à 16 h de Berlin, où que soit l'appareil", () => {
     expect(berlinStunde(new Date("2026-12-23T14:59:00Z"))).toBe(15); expect(berlinStunde(new Date("2026-07-01T14:00:00Z"))).toBe(16);
