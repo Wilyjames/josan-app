@@ -95,10 +95,10 @@ describe("Zwilling-Steuerung : lire", () => {
   });
   it("une seule demande au serveur ; la fonction absente : les lectures d'hier ; refusée : dit", async () => {
     const { gelesen_am, stufen, stopp, darf, ...pult } = ROH(), form = { form: 1, gelesen_am, ich: { leitung: darf ? "chefin" : null }, teile: { stopp, stufen: { stufen, darf }, pult } };
-    const rpc = vi.fn(async () => form), alt = vi.fn(async () => ({ alt: true })), o = { karte: () => KARTE, alt };
+    const rpc = vi.fn(async () => form), alt = vi.fn(async () => ({ alt: true })), o = { karte: () => KARTE, alt, zustaendig: async () => null };
     const d = await steuerungLesen({ rpc, ...o }); expect(d.darf).toBe(true); expect(bereich(d, "plan")).toMatchObject({ stufe: 3, faelle: 14 }); expect(rpc).toHaveBeenCalledTimes(1);
     const ohne = await steuerungLesen({ rpc: async () => ({ ...form, teile: { stopp: null, stufen: null, pult: null } }), ...o }); expect(ohne.stopp.gelesen).toBe(false); expect(bereich(ohne, "plan").faelle).toBe(null); expect(ohne.verlauf).toBe(null);
-    expect(await steuerungLesen({ rpc: async () => ({ fehler: true, code: "PGRST202" }), ...o })).toEqual({ alt: true });
+    expect(await steuerungLesen({ rpc: async () => ({ fehler: true, code: "PGRST202" }), ...o })).toEqual({ alt: true, zustaendig: null });
     expect(await steuerungLesen({ rpc: async () => ({ fehler: true, code: "42501" }), ...o })).toEqual({ fehler: true, code: "42501" }); expect(alt).toHaveBeenCalledTimes(1);
   });
 });

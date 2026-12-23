@@ -12,6 +12,8 @@
 //  PUR : aucune horloge, aucun hasard, aucun DOM.
 // ============================================================
 
+import { v2GraphUkIdAn } from "./schalter.js";   // I175 : fix:v2_graph_uk_id_1219 (AUS : nœud `uk:<nom>`, le graphe d'hier à l'octet)
+
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const RANG = { bereit: 0, zu_bestaetigen: 1, nicht_moeglich: 2 };
 export const ZUSTAND_WORT = { bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" };
@@ -45,12 +47,20 @@ function imFilter(o) {
  * @param k  karteEcht (gelesen, non verweigert), éventuellement filtrée
  * @returns { knoten, kanten, hinweise } — hinweise : les sources non lues / non freigegeben, une ligne chacune
  */
-export function graphDaten(k) {
+export function graphDaten(k, { ukNachId = v2GraphUkIdAn() } = {}) {
   if (!k || !k.gelesen || k.verweigert) return { knoten: [], kanten: [], hinweise: [] };
   const knoten = new Map();
   const kanten = new Map();
   const hinweise = new Set();
   const orte = [...k.orte].sort((a, b) => ordne(a.id, b.id));
+  // I175 C2-GRAPH-UK-ID (D-2, clé fix:v2_graph_uk_id_1219) : une Unterkunft est identifiée par son id (reel.js `startpunkte[].id`),
+  // jamais par son nom (deux maisons « Monteurzimmer », ou toutes celles sans nom, dites « Unterkunft »). Sans id (entrée
+  // d'avant) : la maison de CE lieu, à sa place. Un nom porté par UNE seule maison garde le nœud `uk:<nom>` d'hier (même
+  // sortie) ; un nom porté par plusieurs maisons → `uk:<nom>#<id>`, un nœud par maison. Clé AUS : `uk:<nom>`, comme hier.
+  const ukId = (o, s, i) => txt(s.id) || `${o.id}:${i}`;
+  const ukJeName = new Map();
+  if (ukNachId) for (const o of orte) (o.startpunkte || []).forEach((s, i) => { const m = ukJeName.get(s.name) || new Set(); m.add(ukId(o, s, i)); ukJeName.set(s.name, m); });
+  const ukKnoten = (o, s, i) => (ukNachId && ukJeName.get(s.name).size > 1 ? `uk:${s.name}#${ukId(o, s, i)}` : `uk:${s.name}`);
   const add = (id, n) => { if (!knoten.has(id)) knoten.set(id, { id, ...n, orte: [] }); return knoten.get(id); };
   for (const o0 of orte) {
     const o = imFilter(o0);
@@ -68,10 +78,11 @@ export function graphDaten(k) {
     for (const p of o.personen) { add(`ma:${p}`, { art: "person", spalte: "ressource", name: p }); link(`ma:${p}`, "person"); }
     if (o.fahrzeuge) for (const f of o.fahrzeuge) { add(`fz:${f}`, { art: "fahrzeug", spalte: "ressource", name: f }); link(`fz:${f}`, "fahrzeug"); }
     else hinweise.add(knoten.get(oid).fahrzeugeText);
-    if (o.startpunkte) for (const s of o.startpunkte) {
-      add(`uk:${s.name}`, { art: "unterkunft", spalte: "start", name: s.name, fahrt: s.fahrt });
-      link(`uk:${s.name}`, "start");
-    } else hinweise.add(knoten.get(oid).startText);
+    if (o.startpunkte) o.startpunkte.forEach((s, i) => {
+      const uid = ukKnoten(o, s, i);
+      add(uid, { art: "unterkunft", spalte: "start", name: s.name, fahrt: s.fahrt });
+      link(uid, "start");
+    }); else hinweise.add(knoten.get(oid).startText);
   }
   const zust = new Map(orte.map((o) => [o.id, imFilter(o)]));
   for (const n of knoten.values()) {

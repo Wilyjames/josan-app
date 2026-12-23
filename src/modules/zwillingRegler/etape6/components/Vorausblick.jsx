@@ -90,14 +90,14 @@ async function echteFabriken() {
   const [{ bedarfsprognose }, { ablaufVorschau }] = await Promise.all([import("../../../../lib/bedarfsprognose.js"), import("../../../../lib/vorschauAblauf.js")]);
   if (!vbSinneAn()) return { prognose: bedarfsprognose, vorschau: ablaufVorschau };
   // Z1 fix 4 (clé AN) : la même lecture que la file C2 (lvCockpitLesen) et le même juge (tracker ou lvAlarme) ; le plan compté par weekEinsaetze.
-  const [{ lvCockpitLesen }, { lvAlarmeTracker }, { lvAlarme }, { trackerAn }, { weekEinsaetze }] = await Promise.all([
+  const [{ lvCockpitLesen }, { lvAlarmeTracker }, { lvAlarme }, { trackerAn }, { weekEinsaetzeGemerkt }] = await Promise.all([
     import("../../../projekte/lvCockpit.js"), import("../../../projekte/alarmZentrale.js"), import("../../../projekte/lvLose.js"),
-    import("../../../projekte/trackerEinstellungen.js"), import("../../../../lib/woche.js")]);
+    import("../../../projekte/trackerEinstellungen.js"), import("../../../../lib/weekEinsaetzeCache.js")]);
   let lvDaten = null;
   try { lvDaten = await lvCockpitLesen(); } catch { lvDaten = null; }
   let tracker = false;
   try { tracker = trackerAn() === true; } catch { tracker = false; }
-  return { prognose: bedarfsprognose, vorschau: ablaufVorschau, lvDaten, lvTracker: tracker ? lvAlarmeTracker : lvAlarme, zaehlen: (w) => weekEinsaetze(w).length };
+  return { prognose: bedarfsprognose, vorschau: ablaufVorschau, lvDaten, lvTracker: tracker ? lvAlarmeTracker : lvAlarme, zaehlen: (w) => weekEinsaetzeGemerkt(w).length };
 }
 
 /** @param {{ quellen?: Function|null, start?: object|null, fabriken?: Function, prognoseIstPorte?: object|null }} props */
@@ -118,9 +118,9 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = f
     const rechne = async () => {
       try {
         const f = await fabriken(); const q0 = quelleRef.current; if (!q0) return; let qv = null; const q = () => (qv = q0());   // Z1 fusion : `qv` garde la lecture pour N3
-        { const r = vorausblickRechnen(q(), f); if (lebt) setD(r); if (q2An()) vorausblickMelden(r); }   // Q2 ligne 83 (t2) : le résultat déposé pour la bande
+        const r = vorausblickRechnen(q(), f); { if (lebt) setD(r); if (q2An()) vorausblickMelden(r); }   // Q2 ligne 83 (t2) : le résultat déposé pour la bande
         if (piAn) {   // N3 point 4 : la photographie du jour (au mieux) puis la comparaison — un échec ne touche jamais le Vorausblick
-          try { const { prognoseIstNachziehen } = await import("../../q2rest/prognoseIstLaden.js"); const v = await prognoseIstNachziehen({ q: qv, f, d: vorausblickRechnen(qv, f), ...(prognoseIstPorte || {}) }); if (lebt) setVg(v || { fehler: true }); }
+          try { const { prognoseIstNachziehen } = await import("../../q2rest/prognoseIstLaden.js"); const v = await prognoseIstNachziehen({ q: qv, f, d: r, ...(prognoseIstPorte || {}) }); if (lebt) setVg(v || { fehler: true }); }
           catch { if (lebt) setVg({ fehler: true }); }
         }
       }

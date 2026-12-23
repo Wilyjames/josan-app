@@ -22,7 +22,9 @@ vi.mock("../../../supabase.js", () => ({
       return faux.antwort || { data: { ok: true }, error: null };
     } },
     rpc: async (nom) => (nom === "push_kette_bereit"
-      ? { data: { bereit: true, eingerichtet: true }, error: null } : { data: null, error: null }),
+      ? { data: { bereit: true, eingerichtet: true }, error: null }
+      // 23.12.2026 (A5) : le miroir part en lot par glocke_senden ; `notify` reste la voie d'une base sans cette porte, celle que ce banc juge.
+      : /^glocke_/.test(nom) ? { data: null, error: { code: "PGRST202", message: "Could not find the function" }, status: 404 } : { data: null, error: null }),
   },
 }));
 
@@ -91,7 +93,7 @@ describe("lot 522 · ② et ③ le refus se dit (vrai repository, miroir push)",
     F._notifyAbweisungVergessen();
   });
   afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); warn.mockRestore(); });
-  const attendre = () => new Promise((r) => setTimeout(r, 30));
+  const attendre = () => new Promise((r) => setTimeout(r, 1100));
 
   it("② une adresse konto: qui n'est pas un uuid ne part pas, et le refus est dit", async () => {
     await repository.notificationsRepository.sende({ id: "k-bad", an: "konto:u-17", typ: "recht", titel: "Recht geändert" });

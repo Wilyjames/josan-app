@@ -23,11 +23,12 @@ describe("ZF-04 · MonatTab avec une Ist-Zeit du mois (train 24)", () => {
   it("se rend sans ReferenceError", () => {
     expect(rendern).not.toThrow();
   });
-  it("l'import d'istUnentschieden est du CODE, pas un commentaire", () => {
+  // A6, 23.12.2026 : LohnBereich compte par `istOffenImMonat` (abschluss/offen.js), qui applique istUnentschieden ; l'import à garder vivant est celui-là.
+  it("l'import de la règle des Ist-Zeiten ouvertes est du CODE, pas un commentaire", () => {
     const src = readFileSync(new URL("../../modules/lohn/components/LohnBereich.jsx", import.meta.url), "utf8");
-    const zeile = src.split("\n").find((l) => l.includes('import { istUnentschieden }'));
+    const zeile = src.split("\n").find((l) => l.includes('import { istOffenImMonat, offenImMonat }'));
     expect(zeile).toBeTruthy();
-    expect(zeile.slice(0, zeile.indexOf('import { istUnentschieden }'))).not.toContain("//");
+    expect(zeile.slice(0, zeile.indexOf('import { istOffenImMonat, offenImMonat }'))).not.toContain("//");
   });
   // Le verrou date du correctif 1e5dfb9b13 (l'import sorti du commentaire SANS ajouter de ligne : 2807).
   // 08.12.2026, gros-1 (1304bed6b9, read_from["stamm:fix_gros1_1208"]) : +33 lignes délibérées dans

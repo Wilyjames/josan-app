@@ -37,7 +37,7 @@ describe("S014-7 · un tour saute se rattrape", () => {
   });
 
   it("le compteur est bien dans les dependances de l'effet", () => {
-    expect(APP).toContain("},[account,session&&session.role,session&&session.drole,data&&data.weeks,data&&data.stammdaten,planFolgerAnstoss]);");
+    expect(APP).toContain("},[account,session&&session.role,session&&session.drole,data&&data.weeks,data&&data.stammdaten,planFolgerAnstoss,automatik]);");
     expect(APP).toContain("const[planFolgerAnstoss,setPlanFolgerAnstoss]=useState(0);");
   });
 

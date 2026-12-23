@@ -77,6 +77,7 @@ export const SATZ = Object.freeze({
   wk_regel: "Die Regel: Weniger als elf Stunden Ruhe zwischen zwei Schichten.",
   wk_dokument: "{name}: ein Pflichtnachweis ist am gefragten Tag abgelaufen oder fehlt.",
   wk_dokument_grund: "{name}: ein Pflichtnachweis ist am gefragten Tag abgelaufen oder fehlt ({grund}).",
+  wk_schein_abgelaufen: "{name}: ein Nachweis für diese Funktion ist an diesem Tag abgelaufen. Gesperrt ist die Person nicht.",
   wk_schein_fehlt: "{name}: für diese Funktion ist kein passender Nachweis hinterlegt; steht deshalb hinten.",
   wk_verfuegbarkeit_offen: "{name}: Funktion passt; Verfügbarkeit nicht angegeben.",
   wk_verfuegbarkeit_ungelesen: "{name}: die Verfügbarkeit wurde nicht gelesen.",
@@ -254,7 +255,7 @@ export function formulieren(ergebnis, sprache = "de") {
       return [schl, { name: x.name, funktionen: fn || vm, abgelaufen: abg },
         { name: x.name, pastille: fn || (vm ? "" : t("nicht eingeordnet")), zeile }];
     };
-    const ohne = k.funktion ? k.personen.filter((x) => x.passt === "fehlt" || x.passt === "abgelaufen") : [];
+    const ohne = k.funktion ? k.personen.filter((x) => x.passt === "fehlt") : [];
     const kann = k.personen.filter((x) => !ohne.includes(x) && x.meldung !== MELDUNG.NEIN);
     const will = kann.filter((x) => x.meldung === MELDUNG.WILL);
     // Vu à l'écran le 01.10 : avec une fonction demandée, « niemand frei » était
@@ -422,6 +423,7 @@ export function formulieren(ergebnis, sprache = "de") {
           satz("wk_regel", null, "arbzg", true);
           break;
         case SITUATION.DOKUMENT: {
+          if (p.frei) { satz("wk_schein_abgelaufen", n, "planung"); break; }   // la porte du plan la laisse passer : aucune Sperre activée
           const g = sperrText(p.gruende, t);
           satz(g ? "wk_dokument_grund" : "wk_dokument", g ? { ...n, grund: g } : n, "planung");
           break;

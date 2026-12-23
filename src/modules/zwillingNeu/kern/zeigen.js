@@ -2,7 +2,7 @@
 // L'app garde la hauteur de la page quittée : « Neues TÜV-Datum eintragen » ouvrait la liste 3169 px trop bas. Ici : l'écran ouvert commence en haut,
 // puis la ligne qui porte le mot de la carte (Kennzeichen, Baustelle, Person) vient au milieu. Rien de trouvé : la page reste en haut.
 // La personne touche, roule ou tape : on arrête, la page ne bouge plus toute seule. Rien n'est lu ailleurs, rien n'est écrit.
-export const ZEIGEN_FRIST = 10000, RUHE = 1500;
+export const ZEIGEN_FRIST = 10000, RUHE = 1500, AUF_NACH = 1500;   // un <details> ne s'ouvre que si rien de visible ne porte le mot, la page déjà là
 const ZEILE = "[data-such-key], tr, li, article, [role='row'], [role='listitem']", STILL = "nav, header, option, script, style, template, [aria-hidden='true'], [data-josan-knopf]", GESTEN = ["wheel", "touchstart", "pointerdown", "keydown"];
 const glatt = (x) => String(x ?? "").replace(/\s+/g, " ").trim().toLowerCase();
 
@@ -23,17 +23,25 @@ function zuSehen(el) {
   return true;
 }
 
-/** La ligne visible qui porte le premier mot trouvé ; une ligne de liste passe devant un titre. */
-export function zeileMit(wurzel, mote) {
+/** Rangé dans des <details> fermés dont le titre, lui, se voit : on peut les ouvrir. → ces details, ou [] */
+function zugeklappt(el) {
+  const l = []; for (let d = el.closest("details:not([open])"); d; d = d.parentElement && d.parentElement.closest("details:not([open])")) l.push(d);
+  return l.length && zuSehen(l[l.length - 1]) ? l : [];
+}
+
+/** La ligne qui porte le premier mot trouvé ; visible d'abord, une ligne de liste avant un titre ; sinon, avec `auf`, celle qu'un <details> fermé cache : il s'ouvre. */
+export function zeileMit(wurzel, mote, auf = false) {
   if (!wurzel) return null;
   const doc = wurzel.ownerDocument || wurzel;
   for (const mot of mote.map(glatt)) {
-    const lauf = doc.createTreeWalker(wurzel, 4); let sonst = null;
+    const lauf = doc.createTreeWalker(wurzel, 4); let sonst = null, zu = null;
     for (let n = lauf.nextNode(); n; n = lauf.nextNode()) {
-      const el = n.parentElement; if (!el || !traegt(glatt(n.data), mot) || el.closest(STILL) || !zuSehen(el)) continue;
+      const el = n.parentElement; if (!el || !traegt(glatt(n.data), mot) || el.closest(STILL)) continue;
+      if (!zuSehen(el)) { if (!zu && zugeklappt(el).length) zu = el; continue; }
       const zeile = el.closest(ZEILE); if (zeile) return zeile; if (!sonst) sonst = el;
     }
     if (sonst) return sonst;
+    if (zu && auf) { for (const d of zugeklappt(zu)) d.open = true; return zu.closest(ZEILE) || zu; }
   }
   return null;
 }
@@ -49,7 +57,7 @@ export function zeigen(mote, { fenster = globalThis.window, anker = false, frist
     if (fenster.location.pathname === start || doc.querySelector(".zn-karte")) return;   // les cartes sont encore là : l'écran demandé n'est pas monté
     if (!oben) { oben = true; fenster.scrollTo({ top: 0, behavior: "instant" }); }
     // la liste se remplit au-dessus de la ligne : la même ligne se repose tant que la page n'est pas calme
-    const neu = el && el.isConnected ? el : zeileMit(doc.querySelector("main") || doc.body, mote); if (!neu) return;
+    const neu = el && el.isConnected ? el : zeileMit(doc.querySelector("main") || doc.body, mote, t - t0 > AUF_NACH); if (!neu) return;
     const r = neu.getBoundingClientRect(), h = fenster.innerHeight; if (neu === el && r.top >= 0 && r.top < h * .8) return;
     if (neu !== el) { seit = t; neu.setAttribute("data-suchziel", "an"); fenster.setTimeout(() => neu.removeAttribute("data-suchziel"), 2600); } el = neu;
     neu.scrollIntoView({ block: r.height > h * .8 ? "start" : "center", behavior: "instant" });

@@ -2,7 +2,7 @@
 import GEN from "../../../planspiel1215/lesen/pupitre.gen.json";
 import { ausServer } from "../lesen.js";
 export const JETZT = "2026-12-23T09:12:00Z";
-export const KARTE = Object.fromEntries(["concept:vernetzung_1217", "vernetzung:ausfuehrer_1217", "vernetzung:kette_1217", "vernetzung:ereignis_1217", "netz:motor_1201", ...["verw", "plan", "terrain", "res", "komm", "netz", "ln", "geld", "notation"].flatMap((d) => [`vernetzung:wirkung_${d}_1217`, `vernetzung:luecken_${d}_1217`])].map((k) => [k, "an"]).concat([["autopilot:geld_1214", "aus"]]));   // comme en production (clés H96)
+export const KARTE = Object.fromEntries(["concept:vernetzung_1217", "vernetzung:ausfuehrer_1217", "vernetzung:kette_1217", "vernetzung:ereignis_1217", "netz:motor_1201", "planspiel:ablaeufe_takt_1221", ...["verw", "plan", "terrain", "res", "komm", "netz", "ln", "geld", "notation"].flatMap((d) => [`vernetzung:wirkung_${d}_1217`, `vernetzung:luecken_${d}_1217`])].map((k) => [k, "an"]).concat([["autopilot:geld_1214", "aus"]]));   // comme en production (clés H96)
 /** Quelques vrais pas du catalogue : le i-ème Ablauf du Bereich dont un pas peut aller au moins à `deckel`. */
 export function pas(dom, i = 0, deckel = 4) {
   const l = Object.entries(GEN.ablaeufe).filter(([, a]) => a.d === dom && !a.p).flatMap(([id, a]) => a.s.filter((s) => s[1] && s[2] === deckel).slice(0, 1).map((s) => ({ ablauf: id, schritt: s[0] })));
@@ -16,4 +16,5 @@ export const ROH = () => ({
   heute: { zahl: { ausgefuehrt: 7, rueckgaengig: 1 }, wartet_ja: 4, liste: [tat("t1", "komm", 0, "8:52:00"), tat("t2", "res", 0, "8:31:00"), tat("t3", "res", 1, "7:58:00", { status: "rueckgaengig", rueckgaengig_am: "2026-12-23T08:05:00Z" }), tat("t4", "plan", 0, "7:40:00", { stufe: 3 }), tat("t5", "komm", 1, "7:12:00"), tat("t6", "komm", 2, "6:50:00"), tat("t7", "verw", 0, "6:41:00", { stufe: 3 }), tat("t8", "terrain", 0, "6:20:00", { stufe: 3 })] },
   verlauf: [{ am: "2026-12-18T14:05:00Z", ziel: "bereich:ressourcen", vorher: { stufe: 3 }, nachher: { stufe: 4, version: 3 }, von_profil: "chefin" }, { am: "2026-12-17T08:30:00Z", ziel: "bereich:leistung", vorher: { stufe: null }, nachher: { stufe: 2, version: 1 }, von_profil: "chefin" }, { am: "2026-12-16T10:00:00Z", ziel: "stopp:geld", vorher: { gestoppt: true }, nachher: { gestoppt: false }, von_profil: "chefin" }],
 });
-export const daten = (mehr = {}, karte = KARTE) => ausServer({ ...ROH(), ...mehr }, { karte, gen: GEN });
+import ZUST from "../../mein/zustaendig.gen.json";
+export const daten = (mehr = {}, karte = KARTE) => ({ ...ausServer({ ...ROH(), ...mehr }, { karte, gen: GEN }), zustaendig: ZUST });
