@@ -16,9 +16,9 @@
 // ============================================================
 import { tuevWartungInfo, WARTUNG_WARNUNG, fuehrerscheinStatus, fahrzeugFuerMitarbeiterAm }
   from "../../modules/fuhrpark/logic.js";
-import { allEinsaetzeGemerkt as allEinsaetze, geplanteSchicht } from "../woche.js"; import { wocheBeruehrt } from "../start1223/istWoche.js";   // VITESSE 23.12 (Z4) : une semaine inchangée ne se redéplie plus (cache du 03.11, copie par lecteur)
+import { allEinsaetzeGemerkt as allEinsaetze, geplanteSchicht } from "../woche.js";
 import { dayDate, isoDay } from "../dates.js";
-import { gleicherName } from "../format.js";
+import { gleicherName } from "../format.js"; import { wocheBeruehrt } from "../start1223/istWoche.js";   // VITESSE 23.12 (Z4) : seules les semaines de la fenêtre sont dépliées
 
 const txt = (v) => String(v == null ? "" : v).trim();
 

@@ -137,10 +137,23 @@ export const START_APP = Object.freeze([
     "[drole,vwSchale,data.stammdaten,data.weeks]);"
   ]
 ].map((p) => Object.freeze(p)));
+// Z5 · 23.12.2026 (fix:vorwarnung_eine_zeile_1223, AUS : la version vaut 0, rien ne se recalcule) — TROIS compléments de App.jsx, en
+// fin de ligne : le menu se recompte quand l'état écrit au serveur arrive. Les trois, chacun UNE fois, ou aucun ; sinon lève.
+export const MENUE_ZEILE_APP = Object.freeze([
+  ["import { zustandVersionMenue } from \"../modules/zwillingZustand/zustand.js\";", ""],
+  ["[drole,menueWelt,dokBadgeQ.data,zustandVersionMenue()]", "[drole,menueWelt,dokBadgeQ.data]"],
+  ["[drole,menueWelt,zustandVersionMenue()]", "[drole,menueWelt]"],
+].map((p) => Object.freeze(p)));
+const ohneMenueZeile = (t, pfad) => {
+  const n = MENUE_ZEILE_APP.map(([neu]) => t.split(neu).length - 1);
+  if (n.every((x) => x === 0)) return t;
+  if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de fix:vorwarnung_eine_zeile_1223 (${n.join(", ")})`);
+  return MENUE_ZEILE_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
+};
 const START_ERST = Object.freeze([["import { istOkInWoche } from \"../lib/start1223/istWoche.js\";", ""], START_APP[6]]);
 export function ohneStart(text, pfad) {
-  const t = String(text);
-  if (!norm(pfad).endsWith("src/legacy/App.jsx")) return t;
+  if (!norm(pfad).endsWith("src/legacy/App.jsx")) return String(text);
+  const t = ohneMenueZeile(String(text), pfad);
   if (t.includes(START_ERST[0][0]) && !t.includes(START_APP[0][0])) {   // la première écriture (6dfcb148d2c) : deux compléments seulement
     if (START_ERST.some(([neu]) => t.split(neu).length !== 2)) throw new Error(`${pfad} : complément inconnu de perf:app_start_spaeter_1223 (première écriture)`);
     return START_ERST.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
@@ -150,7 +163,7 @@ export function ohneStart(text, pfad) {
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de perf:app_start_spaeter_1223 (${n.join(", ")})`);
   return START_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
 }
-const zeileOhneStart = (zeile, pfad) => (norm(pfad).endsWith("src/legacy/App.jsx") ? START_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(zeile)) : zeile);
+const zeileOhneStart = (zeile, pfad) => (norm(pfad).endsWith("src/legacy/App.jsx") ? [...START_APP, ...MENUE_ZEILE_APP].reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(zeile)) : zeile);
 const RUF = /\{reiterEmoji\("([^"]*)"\)\}/g;
 /** L'hôte nommé par ce chemin (relatif ou absolu), ou null. */
 export function reiterHost(pfad) {
@@ -209,5 +222,5 @@ export function reiterKomplementListe(pfad) {
   const h = reiterHost(pfad);
   const au = (au82Host(pfad) || []).map(([neu, alt]) => [neu, alt]);   // hotfix h93c : les six compléments AU-8.2, même format [neu, alt]
   if (!h) return au;
-  return [[h.imp, ""], ...[...new Set(h.reiter)].map((e) => [`{reiterEmoji("${e}")}`, e]), ...(norm(pfad).endsWith("src/legacy/App.jsx") ? [...LESEJOURNAL_APP.map((k) => [k, ""]), ...START_APP] : []), ...au];
+  return [[h.imp, ""], ...[...new Set(h.reiter)].map((e) => [`{reiterEmoji("${e}")}`, e]), ...(norm(pfad).endsWith("src/legacy/App.jsx") ? [...LESEJOURNAL_APP.map((k) => [k, ""]), ...START_APP, ...MENUE_ZEILE_APP] : []), ...au];
 }

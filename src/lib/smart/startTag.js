@@ -19,7 +19,7 @@
 //  NICHT GELESEN ⇒ KEINE ZAHL (null), nie eine erfundene « 0 ». Ohne React,
 //  ohne DOM : eine Bank liest es ohne Browser.
 // ============================================================
-import { weekEinsaetzeSichtbar, geplanteSchicht } from "../woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../weekEinsaetzeCache.js";   // VITESSE 23.12 (Z4) : une semaine inchangée ne se redéplie plus (cache du 03.11, copie par lecteur)
+import { weekEinsaetze, weekEinsaetzeSichtbar, geplanteSchicht } from "../woche.js"; import { weekEinsaetzeGemerkt } from "../weekEinsaetzeCache.js";
 import { dayDate, isoDay, isoWeek } from "../dates.js";
 import { splitUhrzeit } from "../format.js";
 import { istKeinName } from "../dispo/wocheErsetzenPlan.js"; import { ungelesenMarkieren } from "../lesbarErledigt1215.js";
@@ -89,7 +89,7 @@ const tagIndex = (w, tagIso) => { for (let d = 0; d < 7; d++) { const dd = dayDa
 export function heuteEinsaetze(week, tagIndex) {
   if (!week) return [];
   // HOTFIX 1119 : `weekEinsaetzeSichtbar` = `weekEinsaetze` sous AUS ; sous AN, aussi les personnes d'un jour sans heure (`nurPersonen`).
-  return weekEinsaetzeSichtbar(week, weekEinsaetze(week)).filter((e) => e && e.tag === tagIndex && geplanteSchicht(e) && !istKeinName(e.name));
+  return weekEinsaetzeSichtbar(week, weekEinsaetzeGemerkt(week)).filter((e) => e && e.tag === tagIndex && geplanteSchicht(e) && !istKeinName(e.name));
 }
 /** P071-2 — die Nachtschichten von GESTERN (Ende nach Mitternacht), die um `now` noch laufen, mit `nacht: true`. */
 function nachtVonGestern(weeks, now) {

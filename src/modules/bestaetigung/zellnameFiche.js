@@ -26,27 +26,22 @@ export function zellnameFicheAn() {
 }
 const id = (x) => (x === 0 || x ? String(x).trim() : "");
 
-// VITESSE 23.12.2026 (Z4) — UNE LECTURE DE LA CARTE PAR SEMAINE DÉPLIÉE. `zellEintrag` et `mitFicheEintrag` parcouraient TOUTE la
-//  carte conf2 pour chaque personne et chaque jour (mesuré au démarrage : 5 257 parcours). Les entrées `zelleFiche` d'une semaine
-//  sont les mêmes pour toutes ses cellules : pendant `ficheLauf(fn)` — un calcul SYNCHRONE, où rien ne peut changer la carte —
-//  elles ne sont cherchées qu'une fois, dans l'ordre des clés. Hors d'un `ficheLauf`, rien n'est gardé : chaque appel relit.
-let LAUF = null;   // Map(carte → Map(tag → [[clé, entrée]])), le temps d'un seul calcul
+// TEMPO 1223 — les entrées écrites sous une fiche (`zelleFiche`) sont rares ; pourtant chaque Einsatz de chaque semaine
+// relisait TOUTES les clés de la carte (mesuré au téléphone ×4 : ≈ 1,6 s du démarrage). Pendant un passage (`ficheLauf`,
+// posé par weekEinsaetze : du code d'un seul tenant, la carte ne peut pas y changer), elles sont relevées une seule fois,
+// dans le même ordre. Hors passage : la lecture directe de la carte, comme avant.
+let LAUF = null;
 export function ficheLauf(fn) {
   if (LAUF) return fn();
   LAUF = new Map();
   try { return fn(); } finally { LAUF = null; }
 }
-function fichenDerWoche(karte, tag) {
-  const jeTag = LAUF && LAUF.get(karte), da = jeTag && jeTag.get(tag);
-  if (da) return da;
-  const praefix = `${tag}_`, aus = [];
-  for (const kk of Object.keys(karte)) {
-    if (!kk.startsWith(praefix)) continue;
-    const e = karte[kk];
-    if (e && typeof e === "object" && e.zelleFiche === true) aus.push([kk, e]);
-  }
-  if (LAUF) { if (jeTag) jeTag.set(tag, aus); else LAUF.set(karte, new Map([[tag, aus]])); }
-  return aus;
+const EIGEN = Object.prototype.hasOwnProperty;
+function ficheKeys(karte) {
+  if (!LAUF) return Object.keys(karte);
+  let l = LAUF.get(karte);
+  if (!l) { l = []; for (const k in karte) { if (!EIGEN.call(karte, k)) continue; const e = karte[k]; if (e && typeof e === "object" && e.zelleFiche === true) l.push(k); } LAUF.set(karte, l); }
+  return l;
 }
 
 /** La clé d'écriture sous la fiche, ou null (clé AUS, pas de maId, fiche inconnue, ou même nom : la clé d'aujourd'hui). */
@@ -80,10 +75,11 @@ export function zellEintrag(conf2, tag, zellName, maId) {
   if (!zellnameFicheAn() || !id(maId)) return zelle;
   let fiche = null;
   try {
-    const zn = namensSchluessel(zellName), m = id(maId);
-    for (const [kk, e] of fichenDerWoche(karte, tag)) {
-      if (kk === k) continue;
-      if (id(e.maId) === m && namensSchluessel(e.zelle) === zn) { fiche = e; break; }
+    const praefix = `${tag}_`, zn = namensSchluessel(zellName), m = id(maId);
+    for (const kk of ficheKeys(karte)) {
+      if (kk === k || !kk.startsWith(praefix)) continue;
+      const e = karte[kk];
+      if (e && typeof e === "object" && e.zelleFiche === true && id(e.maId) === m && namensSchluessel(e.zelle) === zn) { fiche = e; break; }
     }
   } catch { return zelle; }
   if (!fiche) return zelle;
@@ -105,9 +101,12 @@ export function mitFicheEintrag(basis, conf2, tag, zellName, maId) {
   const karte = conf2 || {};
   let fiche = null;
   try {
-    const zn = namensSchluessel(zellName), m = id(maId);
-    for (const [, e] of fichenDerWoche(karte, tag)) {
-      if (e !== basis && id(e.maId) === m && namensSchluessel(e.zelle) === zn) { fiche = e; break; }
+    const keys = ficheKeys(karte); if (!keys.length) return basis;
+    const praefix = `${tag}_`, zn = namensSchluessel(zellName), m = id(maId);
+    for (const kk of keys) {
+      if (!kk.startsWith(praefix)) continue;
+      const e = karte[kk];
+      if (e && e !== basis && typeof e === "object" && e.zelleFiche === true && id(e.maId) === m && namensSchluessel(e.zelle) === zn) { fiche = e; break; }
     }
   } catch { return basis; }
   if (!fiche) return basis;

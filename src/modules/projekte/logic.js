@@ -12,7 +12,7 @@
 //  « quand il y a le Ausfallschicht ça coupe toujours », budget 80/100 %) ;
 //  l'homme erfasst → eingereicht → genehmigt/abgelehnt → abgerechnet.
 // ============================================================
-import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";   // VITESSE 23.12 (Z4) : une semaine inchangée ne se redéplie plus (cache du 03.11, copie par lecteur)
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
 // n°260 : la question « du matériel sort-il ce jour-là ? » a UNE seule réponse
 // dans la maison — celle du module Material, sous son nom métier. On l'importe
 // plutôt que d'en réécrire une variante qui divergerait (le voisin `dateien`

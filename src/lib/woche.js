@@ -779,7 +779,7 @@ export function zeileUnvollstaendig(pd){return !!clean(pd&&pd.funktion)&&!effekt
 // (module neutre, sans paie) ; ce qui vit ICI (netMinutes de la paie, porte de confirmation, constat) lui est injecté : même résultat.
 const WOCHE_UMGEBUNG=Object.freeze({netMinutes:(a,b,c,d)=>netMinutes(a,b,c,d),statusWirkung:(s)=>statusWirkung(s),effektiveZelle,durchfuehrungStatus,istBestandGeschuetzt,torBestaetigt,
   tor:()=>TOR,durchfuehrungGeladen:()=>DURCHFUEHRUNG_GELADEN,nichtDurchgefuehrt:NICHT_DURCHGEFUEHRT,nichtBestaetigt:NICHT_BESTAETIGT,pflichtAb:BESTAETIGUNG_PFLICHT_AB});
-export function weekEinsaetze(week){return ficheLauf(()=>weekEinsaetzeKern(week,WOCHE_UMGEBUNG));}   // VITESSE 23.12 (Z4) : la carte des confirmations lue une fois par semaine, plus une fois par personne et par jour
+export function weekEinsaetze(week){return ficheLauf(()=>weekEinsaetzeKern(week,WOCHE_UMGEBUNG));}
 // ============================================================
 //  HOTFIX 19.11.2026 · « planung:tag_mit_personen_sichtbar_1119 » — LES
 //  EINSÄTZE QUE L'ÉCRAN MONTRE (Lage « Heute im Einsatz », Cockpit).
