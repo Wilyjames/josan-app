@@ -48,18 +48,6 @@ create table if not exists public.planspiel_prognose_datiert (
 comment on table public.planspiel_prognose_datiert is
   'C4 (23.12.2026) : les prévisions datées de la chaîne de l''heure (7, 30, 90 jours) avec leurs hypothèses. Écrites une fois par le serveur, jamais modifiées, jamais effacées.';
 
--- la classe, dans la migration qui crée la table : « system » comme audit_kette (jamais effacée). « betrieb » ferait échouer la sortie
--- d'usine, qui efface les tables de saisie : le déclencheur ci-dessous le refuse.
-do $kl$
-begin
-  if to_regclass('public.tabellen_klassen') is not null then
-    insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
-      ('planspiel_prognose_datiert', 'system', 'C4 (23.12.2026) : datierte Prognosen der Stundenkette mit ihren Annahmen, nur anhängen. Ein Nachweis : nie geändert, nie gelöscht.', null, 0)
-    on conflict (tabelle) do nothing;
-  end if;
-end
-$kl$;
-
 create or replace function public.planspiel_prognose_datiert_fest()
 returns trigger language plpgsql set search_path = '' as $$
 begin
