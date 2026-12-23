@@ -1,0 +1,81 @@
+// ============================================================
+//  A3-PERSONAL (23.12.2026) — DREI REGELN DES URLAUBSKONTOS ÜBER DEN JAHRESWECHSEL
+//  (Entscheide : docs/plan-1217/compte4/DECISIONS-1223.md). Jede hinter ihrem Schalter in
+//  `app_config.read_from`, Wert « an » ; fehlt er : wie gestern, auf den Tag genau.
+//   ① urlaub:dezember_korrektur_1223 : ein Dezember-Urlaub, der NACH dem Jahreswechsel storniert, verkürzt oder nachgetragen wird,
+//     korrigiert auch den Übertrag. Der Wechsel merkt sich dafür den Rest am 31.12. und die Tage, die er schon zurückgegeben hatte
+//     (`dezemberStand`) ; ein Konto, das ohne diesen Merker gewechselt hat, bleibt wie gestern — es wird nichts geraten.
+//   ② urlaub:volles_jahr_1223 : nach einem unvollständigen Jahr (Eintritt im Jahr) gilt wieder der ganze Jahresanspruch der Fiche.
+//     Nur wenn der erfasste Anspruch KLEINER ist : eine großzügigere Absprache wird nie gekürzt. Die alte Zahl bleibt in `anspruchJahre`.
+//   ③ urlaub:uebertrag_minus_1223 : ein negativer Übertrag (im Voraus genommen) wird gespeichert, zählt im Rest und verfällt nicht.
+//  Kein Import aus logic.js oder repository.js (sie importieren von hier). Fiche : docs/schalter/urlaub-jahresregeln-1223.md
+// ============================================================
+import { schalterAn } from "../../lib/schalterKarte.js";
+import { volleMonate } from "./urlaubAnteilig.js";
+
+export const DEZEMBER_KORREKTUR = "urlaub:dezember_korrektur_1223";
+export const VOLLES_JAHR = "urlaub:volles_jahr_1223";
+export const UEBERTRAG_MINUS = "urlaub:uebertrag_minus_1223";
+
+const forciert = new Map();
+/** Nur für Tests : true/false erzwingt, null gibt die Karte zurück. */
+export function jahresregelSetzen(k, an) { if (an == null) forciert.delete(k); else forciert.set(k, !!an); }
+const an = (k) => { if (forciert.has(k)) return forciert.get(k); try { return schalterAn(k) === true; } catch { return false; } };
+
+const leer = (v) => v == null || String(v).trim() === "";
+const rund = (n) => Math.round(n * 1e6) / 1e6;
+
+export const uebertragMinusAn = () => an(UEBERTRAG_MINUS);
+/** Der im Voraus genommene Teil : die negative Zahl, sonst 0. */
+export const uebertragMinus = (konto) => (konto && +konto.uebertrag < 0 && uebertragMinusAn() ? +konto.uebertrag : 0);
+
+/** ② Was der Bildschirm dem Wechsel mitgibt : der ganze Anspruch des Folgejahres, wenn `jahr` unvollständig war. */
+export function vollesJahrOpt(ma, jahr, standardFuer) {
+  if (!an(VOLLES_JAHR) || !ma || !(+jahr > 0)) return {};
+  const n = volleMonate(ma.eintritt, null, +jahr);
+  const voll = n != null && n < 12 ? standardFuer(ma, +jahr + 1) : null;
+  return leer(voll) || !Number.isFinite(+voll) ? {} : { vollesJahr: +voll };
+}
+
+/** Das Ergebnis von `jahresUebergangRechnen`, um die Merker ① und ② ergänzt. Rein. `verdraengteTage(konto, belegtDurch)`. */
+export function mitJahresregeln(erg, konto, opts, verdraengteTage) {
+  if (!erg || !erg.gewechselt) return erg;
+  const alt = konto || {}, von = +erg.vonJahr, nach = +erg.konto.jahr;
+  const k = { ...erg.konto };
+  if (nach < von) {   // Rückweg : das wiedergefundene Jahr bekommt seine Zahl zurück
+    delete k.dezemberStand;
+    const jahre = { ...(k.anspruchJahre || {}) };
+    if (jahre[String(nach)] == null) return "dezemberStand" in alt ? { ...erg, konto: k } : erg;
+    k.anspruch = jahre[String(nach)]; delete jahre[String(nach)]; k.anspruchJahre = jahre;
+    return { ...erg, konto: k };
+  }
+  let neu = false;
+  if (nach === von + 1 && an(DEZEMBER_KORREKTUR) && erg.restVorjahr != null) {
+    k.dezemberStand = { jahr: von, rest: rund(erg.restVorjahr), verdraengt: opts && opts.belegtDurch ? verdraengteTage(alt, opts.belegtDurch).map((x) => x.tag) : [] }; neu = true;
+  } else if ("dezemberStand" in k) { delete k.dezemberStand; neu = true; }
+  const voll = opts ? opts.vollesJahr : null;
+  if (nach === von + 1 && an(VOLLES_JAHR) && voll != null && !leer(alt.anspruch) && +alt.anspruch < +voll) {
+    k.anspruchJahre = { ...(k.anspruchJahre || {}), [String(von)]: alt.anspruch }; k.anspruch = ""; neu = true;
+  }
+  return neu ? { ...erg, konto: k } : erg;
+}
+
+/** Die Merker, die das Formular beim Speichern mitnimmt (es baut das Konto Feld für Feld). */
+export function jahresregelFelder(ueb, bisher = {}) {
+  if (!ueb || !ueb.gewechselt) return {};
+  const { dezemberStand, anspruchJahre } = ueb.konto;
+  return { ...(dezemberStand ? { dezemberStand } : bisher.dezemberStand ? { dezemberStand: null } : {}), ...(anspruchJahre ? { anspruchJahre } : {}) };
+}
+
+/** ① Nach dem Wechsel : `tage` = die Tage des Vorjahres, die zurückkommen (`richtung` +1) oder dazukommen (−1), `anteil` 1 oder 0,5.
+ *  Gibt die geänderten Felder des Kontos zurück, `{}` wenn nichts zu tun ist. Der Übertrag folgt dem Rest, nie unter 0. */
+export function uebertragNachDezember(konto, tage, richtung, anteil = 1) {
+  const st = konto && konto.dezemberStand;
+  if (!st || !an(DEZEMBER_KORREKTUR) || +st.jahr !== (+konto.jahr || 0) - 1) return {};
+  const schonZurueck = new Set(st.verdraengt || []);
+  const n = (tage || []).filter((t) => String(t).slice(0, 4) === String(st.jahr) && !schonZurueck.has(t)).length * anteil;
+  if (!n) return {};
+  const rest = rund(+st.rest + richtung * n);
+  const uebertrag = Math.max(0, rund((+konto.uebertrag || 0) + Math.max(0, rest) - Math.max(0, +st.rest)));
+  return { uebertrag, dezemberStand: { ...st, rest } };
+}

@@ -10,7 +10,7 @@ export function kontoJahrWaehlen(entwurf, konto, jahr, opts = {}) {
   if (!entwurf.basis || !/^2[01]\d\d$/.test(String(jahr))) return neu;   // beim Tippen („202“) noch nichts anfassen
   const ziel = (konto && konto.jahr ? jahresUebergang(konto, +jahr, opts).konto : konto) || {};
   neu.basis = { ...entwurf.basis, jahr: +jahr };
-  for (const f of ["genommen", "uebertrag"]) {
+  for (const f of ["anspruch", "genommen", "uebertrag"]) {
     const wert = ziel[f] ?? "";
     if (String(entwurf[f] ?? "") === String(entwurf.basis[f] ?? "")) neu[f] = wert;
     neu.basis[f] = wert;
