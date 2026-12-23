@@ -1,0 +1,379 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-06.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-06.mjs
+index 657003fbc0f..71164e67ee2 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-06.mjs
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-06.mjs
+@@ -149,7 +149,7 @@ const gut = await probe('test-06', process.argv[2], async (T) => {
+ 
+   /* ---------- C2 · dieselbe Tour mit Variante 2 (mit machbarer Fahrt): Die Annahme wird in der laufenden Tour gesetzt ---------- */
+   await tempo(1); await T.tu('tourBezug', 400); await T.klick('#tafelR [data-do="bezugVar:2"]', 400);
+-  const c0 = await T.js(() => ({ L: { N: BEZUG.lauf().N, tA: BEZUG.lauf().tA }, aA: ZUSATZ.bew.zeit.antwortA, v: BEZUG.variante(), a: BEZUG.lauf().ausgang, tour: !!S.tour && S.tour.art === 'bezug', n: S.tour ? S.tour.l.length : 0, d: S.tour ? S.tour.dauer : 0, prot: PROT.l.filter(e => /^Bezugsminute · Variante 2 gesetzt/.test(e.titel)).length }));
++  const c0 = await T.js(() => ({ L: { N: BEZUG.lauf().N, tA: BEZUG.lauf().tA }, aA: ZUSATZ.bew.zeit.antwortA, v: BEZUG.variante(), a: BEZUG.lauf().ausgang, tour: !!S.tour && S.tour.art === 'bezug', n: S.tour ? S.tour.l.length : 0, d: S.tour ? S.tour.dauer : 0, prot: PROT.l.filter(e => /^Probetag · Variante 2 gesetzt/.test(e.titel)).length }));
+   /* ob die kürzeste gemeldete Strecke rechtzeitig ankommt, entscheiden die Daten */
+   const zuMin = u => +u.slice(0, 2) * 60 + +u.slice(3, 5), SOLL2 = zuMin(c0.aA) + c0.L.N <= B.von ? 'gelungen' : 'verspaetet', tA = c0.L.tA;
+   T.pruefe('Variante 2 in der laufenden Tour gesetzt: Die Tour läuft weiter (sechs Halte, 88 s), die Annahme steht im Protokoll', c0.v === 2 && c0.a === SOLL2 && c0.tour && c0.n === 6 && Math.abs(c0.d - 88.02) < .01 && c0.prot === 1, `Variante ${c0.v}, Ausgang „${c0.a}“, ${c0.n} Halte, ${c0.d.toFixed(2)} s, ${c0.prot} Zeile im Protokoll`);
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-12-bezug.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-12-bezug.mjs
+index cc961e36af2..aabf4438cf5 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-12-bezug.mjs
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-12-bezug.mjs
+@@ -72,7 +72,7 @@ const gut = await probe('test-12-bezug', process.argv[2], async (T) => {
+         const f = BEZUG.fakten(); return { wechsel: l, ohne: l.filter(t => !f.some(q => Math.abs(q[0] - t) < .026)), zeilen: f.length, uhren: f.map(q => q[1]), sek: f.map(q => q[0]) };
+       },
+       sig() { const l = []; for (let k = 0; k <= 240; k++) { const Q = BEZUG.stand(k / 4); l.push(kern(Q) + '|' + Q.uhr); } return l.join('\n'); },
+-      prot() { return PROT.l.filter(e => /^Bezugsminute · /.test(e.titel || '')).map(e => [e.art, e.titel, e.wer || '', e.grund || '']); },
++      prot() { return PROT.l.filter(e => /^Probetag · /.test(e.titel || '')).map(e => [e.art, e.titel, e.wer || '', e.grund || '']); },
+       /* im laufenden Bild mitlesen: Zahlen, Kran, Schild am Weg, Stunden, Uhr. Ein Bild = eine Zeile. */
+       film(t0, t1) { return new Promise(res => { const l = []; act('bezugT:' + t0); if (!S.spielt) act('los');
+         const f = () => { const w = [...document.querySelectorAll('#werte .wert b')].map(tx), d = [...document.querySelectorAll('#tafelR .bz3 > span b')].map(tx), b = q('#tafelR .bzbed [data-bed="fahrt"]');
+@@ -217,7 +217,7 @@ const gut = await probe('test-12-bezug', process.argv[2], async (T) => {
+ 
+   /* ---------- D · alles lässt sich lösen ---------- */
+   const d0 = await lies(); await kl('bezugApp', 550); gesetzt++; const d1 = await zeit(ST[6]), sigD = await T.js(() => window.__b12.sig()), pd = await prot();
+-  T.pruefe('„Zurück auf den Stand der App“: Es gilt wieder Variante 1, jede Sekunde der Probe ist wie am Anfang, der Knopf ist weg', d0.zurueck && d0.eigen && !d1.zurueck && !d1.eigen && d1.varAn === 'bezugVar:1' && sigD === sigV1 && /^Bezugsminute · Annahmen gelöst: Es gilt wieder der Stand der App \(Variante 1\)\. Ausgang der Probe: gescheitert$/.test((pd[pd.length - 1] || [])[1] || '') && d1.werte[1].join(' ') === 'In Gefahr ' + ALLE, `241 Zeitpunkte verglichen: ${sigD === sigV1 ? 'gleich' : 'verschieden'} · ${zahl2(d1)}`);
++  T.pruefe('„Zurück auf den Stand der App“: Es gilt wieder Variante 1, jede Sekunde der Probe ist wie am Anfang, der Knopf ist weg', d0.zurueck && d0.eigen && !d1.zurueck && !d1.eigen && d1.varAn === 'bezugVar:1' && sigD === sigV1 && /^Probetag · Annahmen gelöst: Es gilt wieder der Stand der App \(Variante 1\)\. Ausgang der Probe: gescheitert$/.test((pd[pd.length - 1] || [])[1] || '') && d1.werte[1].join(' ') === 'In Gefahr ' + ALLE, `241 Zeitpunkte verglichen: ${sigD === sigV1 ? 'gleich' : 'verschieden'} · ${zahl2(d1)}`);
+   await kl('bezugH:fahrt:auto', 450); gesetzt++; const d2 = await lies(); await kl('bezugH:fahrt:ohne', 450); gesetzt++; const d3 = await lies(), sigD3 = await T.js(() => window.__b12.sig());
+   T.pruefe('Eine einzelne Annahme lösen: „mit dem Auto“ und zurück auf „nicht bestätigt“ gibt wieder Variante 1', d2.ausgang === A2 && d2.varAn === 'bezugVar:2' && d3.ausgang === 'gescheitert' && d3.varAn === 'bezugVar:1' && sigD3 === sigV1);
+   await kl('bezugVar:2', 450); gesetzt++; const pv = await prot(); await T.tu('anleer', 450); const d4 = await lies(), pn = await prot(); gesetzt++;
+@@ -225,7 +225,7 @@ const gut = await probe('test-12-bezug', process.argv[2], async (T) => {
+   /* ein Fall aus dem Vergleich in „Alles zeigen“ setzt die Annahmen ; das Fenster zeigt sofort den neuen Stand */
+   await T.tu('bezugAlles', 450); const e0 = await T.js(() => [...document.querySelectorAll('#fenster .bzfall')].map(e => [e.dataset.do, e.querySelector('.chip').textContent.trim(), e.classList.contains('an')])); const kB = e0.findIndex(q => q[1] === 'Ausweichlösung');
+   await T.klick(`#fenster .bzfall[data-do="bezugSetz:${kB}"]`, 550); gesetzt++; const e1 = await T.js(() => ({ offen: document.getElementById('fenster').open, an: [...document.querySelectorAll('#fenster .bzfall')].findIndex(e => e.classList.contains('an')), ausgang: (document.querySelector('#fenster .bza') || { dataset: {} }).dataset.ausgang, tafel: (document.querySelector('#tafelR .bza') || { dataset: {} }).dataset.ausgang })), pe = await prot();
+-  T.pruefe('Ein Fall aus „Die Ausgänge im Vergleich“ setzt die Annahmen: Fenster, Tafel und Protokoll zeigen ihn sofort', kB > 0 && e1.offen && e1.an === kB && e1.ausgang === 'ausweich' && e1.tafel === 'ausweich' && /^Bezugsminute · Annahmen gesetzt: Vorschlag B, .*\(Probe\)\. Ausgang der Probe: Ausweichlösung$/.test((pe[pe.length - 1] || [])[1] || ''), (pe[pe.length - 1] || [])[1] || '');
++  T.pruefe('Ein Fall aus „Die Ausgänge im Vergleich“ setzt die Annahmen: Fenster, Tafel und Protokoll zeigen ihn sofort', kB > 0 && e1.offen && e1.an === kB && e1.ausgang === 'ausweich' && e1.tafel === 'ausweich' && /^Probetag · Annahmen gesetzt: Vorschlag B, .*\(Probe\)\. Ausgang der Probe: Ausweichlösung$/.test((pe[pe.length - 1] || [])[1] || ''), (pe[pe.length - 1] || [])[1] || '');
+   await T.tu('zu', 300); await kl('bezugApp', 450); gesetzt++;
+   const pa = await prot(), ohneWort = pa.filter(q => !/\(Probe\)|so steht es in der App|Annahmen? gelöst/.test(q[1]) || !/Ausgang der Probe: (gelungen|verspätet|Ausweichlösung|gescheitert)$/.test(q[1]) || q[0] !== 'annahme' || q[2] !== 'du' || !q[3]);
+   T.pruefe('Jede Annahme steht im Protokoll: mit „(Probe)“ oder „so steht es in der App“, mit dem Ausgang und mit dem Satz dazu', pa.length === gesetzt && ohneWort.length === 0, `${gesetzt} Annahmen gesetzt oder gelöst, ${pa.length} Zeilen im Protokoll, ohne Kennzeichen: ${ohneWort.length}`);
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/bezug.js b/docs/plan-1217/planspiel-direkt-1223/seite/bezug.js
+index d7f9bf02891..b524e326021 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/bezug.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/bezug.js
+@@ -310,7 +310,7 @@ const BEZUG = (() => {
+     return [`In der Probe passiert hier um ${uhr(t)} Uhr nichts.`, ''];
+   }
+   /* über der Tafel eines Gebäudes, das du in der Probe von Hand öffnest */
+-  const hausTeil = h => { const [s, m] = hausText(h); return teil(`<div class="split">${chip('Probe · ' + uhr() + ' Uhr', C.lila)}<small>Bezugsminute</small></div><h3>${stand().X.n}</h3><p>${s}</p>${m}`, 'eng halt'); };
++  const hausTeil = h => { const [s, m] = hausText(h); return teil(`<div class="split">${chip('Probe · ' + uhr() + ' Uhr', C.lila)}<small>Probetag</small></div><h3>${stand().X.n}</h3><p>${s}</p>${m}`, 'eng halt'); };
+ 
+   /* ---------- die sechs Halte der Tour (Heft G). Ort und Sekunde bleiben fest ; was der Halt sagt, folgt aus dem Zustand. ---------- */
+   const HALTS = [
+@@ -326,7 +326,7 @@ const BEZUG = (() => {
+   /* Uhr, Farbe und Satz eines Halts werden erst beim Lesen bestimmt: Ändert sich eine Annahme mitten in der Tour, stimmt der nächste Halt sofort. */
+   const halte = () => D.halte.filter(q => HAUS[q[1]]).map(([z, h, r], k) => ({ z, h, r, t: HAUS[h].n, get uhr() { return uhr(z) + ' Uhr'; }, get c() { return C[stand(z).X.p]; }, get s() { return (HALTS[k] || (() => ''))(); }, mehr: () => hausText(h)[1] }));
+   const dauer = () => Math.round(TE - T0 + halte().length * HALTD);
+-  const kurz = () => `${WT} ${D.schicht.tag} · ${dauer()} Sekunden · ${zahl(halte().length, 'Halt', 'Halte')}`, titel = () => `Bezugsminute: der ${TAGN} als Probe`;
++  const kurz = () => `${WT} ${D.schicht.tag} · ${dauer()} Sekunden · ${zahl(halte().length, 'Halt', 'Halte')}`, titel = () => `Probetag: der ${TAGN} als Probe`;
+   const varName = () => ['Eigene Annahmen', 'Variante 1 · ' + S1W, 'Variante 2 · mit machbarer Fahrt'][variante()];
+ 
+   /* ---------- hinein und hinaus ---------- */
+@@ -344,7 +344,7 @@ const BEZUG = (() => {
+   /* ---------- Annahmen setzen und lösen: Jede steht im Protokoll, nach jeder wird alles neu gezeichnet ---------- */
+   function setze(neu, wort) {
+     Object.assign(HY, neu); if (HY.fahrt === 'ohne' || HY.fahrt === 'app') HY.min = null; LC = null; SZC = null; const L = lauf();
+-    if (typeof PROT !== 'undefined') PROT.neu({ art: 'annahme', titel: `Bezugsminute · ${wort}. Ausgang der Probe: ${AUSG[L.ausgang][0]}`, grund: ausgangSatz(L), wer: 'du' });
++    if (typeof PROT !== 'undefined') PROT.neu({ art: 'annahme', titel: `Probetag · ${wort}. Ausgang der Probe: ${AUSG[L.ausgang][0]}`, grund: ausgangSatz(L), wer: 'du' });
+     if (S.bezug) { malen({ alles: true }); stellen(true); wecken(); } if ($('fenster').open && $('fenster').querySelector('[data-bz="alles"]')) alles(); }
+   const variSetzen = n => { if (variante() === (n === 2 ? 2 : 1)) return; setze(n === 2 ? V2() : APP, n === 2 ? 'Variante 2 gesetzt: mit machbarer Fahrt (Probe)' : 'Variante 1 gesetzt: ' + S1W + ', so steht es in der App'); };
+   const HWORT = { antwort: { ja: 'Vorschlag A sagt zu (Probe)', b: 'Vorschlag A sagt ab, Vorschlag B sagt zu (Probe)' }, fahrt: { app: 'Fahrt laut App', ohne: 'Fahrt nicht bestätigt' + (FA ? ' (Probe)' : ', so steht es in der App'), auto: 'mit dem Auto (Probe)', fuss: 'zu Fuß (Probe)' }, km: { kurz: 'kürzeste gemeldete Fahrt (Probe)', mittel: 'Mittel der gemeldeten Fahrten (Probe)', lang: 'längste gemeldete Fahrt (Probe)' } };
+@@ -392,7 +392,7 @@ const BEZUG = (() => {
+   const ausgangTeil = L => `<div class="bza" style="--t:${C[AUSG[L.ausgang][1]]}" data-ausgang="${L.ausgang}"><small>Ausgang der Probe</small><b>${AUSG[L.ausgang][0]}</b><span>${ausgangSatz(L)}</span></div>`;
+   function tafel() {
+     const B = S.bezug, t = B.t, Q = stand(t), L = Q.L, i = Q.i, X = Q.X, T = S.tour, F = FAKTEN().filter(q => q[0] <= t + 1e-9).slice(-3).reverse(), vn = variante(), z2 = rechne(V2()), S3 = L.fahrtDa ? L.S3 : strecken(L.p);
+-    let h = teil(`<div class="split">${chip('Probe', C.lila)}<small>Bezugsminute · ${WT} ${D.schicht.tag}</small></div><div class="split bzk"><h2>${X.n}</h2>${chip(Q.uhr + ' Uhr', C[X.p])}</div><p class="bzwo">${ico(icV(X.o))}<span>${X.wo()}</span><small>Schritt ${i + 1} von ${ST.length}</small></p><p>${satz(Q)}</p><div class="kv"><span><small>Gedeckt (Woche)</small><b style="color:${C.mint}">${stdK(Q.gedeckt)}</b></span><span><small>${Q.zn}</small><b style="color:${C[Q.zc]}">${Q.zv}</b></span><span><small>Offen (Woche)</small><b>${stdK(Q.offen)}</b></span></div>${dreiTeil(Q)}${ausgangTeil(L)}`);
++    let h = teil(`<div class="split">${chip('Probe', C.lila)}<small>Probetag · ${WT} ${D.schicht.tag}</small></div><div class="split bzk"><h2>${X.n}</h2>${chip(Q.uhr + ' Uhr', C[X.p])}</div><p class="bzwo">${ico(icV(X.o))}<span>${X.wo()}</span><small>Schritt ${i + 1} von ${ST.length}</small></p><p>${satz(Q)}</p><div class="kv"><span><small>Gedeckt (Woche)</small><b style="color:${C.mint}">${stdK(Q.gedeckt)}</b></span><span><small>${Q.zn}</small><b style="color:${C[Q.zc]}">${Q.zv}</b></span><span><small>Offen (Woche)</small><b>${stdK(Q.offen)}</b></span></div>${dreiTeil(Q)}${ausgangTeil(L)}`);
+     const tun = T && T.art === 'bezug'
+       ? `<div class="tun">${kn('tourVor', T.fertig ? 'Fertig' : 'Weiter zum nächsten Halt', 'next')}<div class="paar">${tourKnopf2()}${kn('tourEnde', 'Tour beenden', 'close', 'neben')}</div></div>`
+       : `<div class="tun">${kn('tourBezug', `Geführt ansehen (${dauer()} Sekunden)`, 'play')}<div class="paar">${kn('los', S.spielt ? 'Pause' : S.ruhig ? 'Nächster Schritt' : 'Abspielen', S.spielt ? 'pause' : S.ruhig ? 'next' : 'play', 'neben')}${kn('bezugEnde', 'Probe beenden', 'close', 'neben')}</div></div>`;
+@@ -436,7 +436,7 @@ if (BEZUG.da) {
+   /* die vierte Tour: von 4,98 bis 60 Sekunden mit sechs Halten zu je 5,5 Sekunden (zusammen 88 Sekunden) */
+   TOUREN.bezug = () => {
+     BEZUG.an(BEZUG.T0, null);
+-    return { n: 'Bezugsminute', kurz: 'Bezugsminute', l: BEZUG.halte(), z0: BEZUG.T0, ze: BEZUG.TE,
++    return { n: 'Probetag', kurz: 'Probetag', l: BEZUG.halte(), z0: BEZUG.T0, ze: BEZUG.TE,
+       zeit(z, neu) { const B = S.bezug, v = BEZUG.phase(B.t); B.t = z; if (neu || BEZUG.phase(z) !== v) return true; stellen(); BEZUG.uhrZeigen(); return false; },
+       /* du bewegst den Regler selbst: Die Tour lässt los, du bleibst in der Probe ; „Probe beenden“ gibt später deine Ansicht von vorher zurück */
+       los(T) { if (S.bezug) S.bezug.vor = T.vor; KAM.an = 1; folgKnopf(); } };
+@@ -462,12 +462,12 @@ if (BEZUG.da) {
+     befHuelle('vonvorn', () => { if (S.bezug && !S.tour) { BEZUG.zug(0); return true; } });
+     /* alles, was die Ansicht wechselt, verlässt die Probe: erst kommt deine Ansicht von vorher zurück, dann gilt der Befehl */
+     ['modus', 'fall', 'fallId', 'stufe', 'profil', 'live', 'sim', 'sim2', 'folgen', 'mfolgen', 'mgelernt', 'mauto', 'motor', 'josanJa', 'josanF', 'fakt', 'tag', 'hor', 'verl', 'tourFall', 'tourAlle', 'tourMot'].forEach(k => befHuelle(k, () => { if (S.bezug && !S.tour) BEZUG.aus(true); }));
+-    PRUEF.push(['Bewegung, Touren und Bezugsminute', [
+-      ['Bezugsminute geführt: der Tag als Probe, ' + BEZUG.dauer() + ' Sekunden, ' + zahl(BEZUG.halte().length, 'Halt', 'Halte'), () => act('tourBezug')],
+-      ['Bezugsminute frei: Regler auf ' + BEZUG.uhr(45) + ' Uhr, dann Fuhrpark und Lager von Hand öffnen', () => BEZUG.frei(45)],
+-      ['Bezugsminute: alle Schritte, die Zeitfolge und woher die Zahlen kommen', () => { BEZUG.frei(BEZUG.T0); BEZUG.alles(); }],
+-      ['Bezugsminute, Variante 1 (so steht es in der App): Kontrolle um ' + BEZUG.uhr(45) + ' Uhr', () => { BEZUG.variSetzen(1); BEZUG.frei(46); }],
+-      ['Bezugsminute, Variante 2 (Probe): mit machbarer Fahrt, die Ankunft ist gerechnet', () => { BEZUG.variSetzen(2); BEZUG.frei(49); }],
++    PRUEF.push(['Bewegung, Touren und Probetag', [
++      ['Probetag geführt: der Tag als Probe, ' + BEZUG.dauer() + ' Sekunden, ' + zahl(BEZUG.halte().length, 'Halt', 'Halte'), () => act('tourBezug')],
++      ['Probetag frei: Regler auf ' + BEZUG.uhr(45) + ' Uhr, dann Fuhrpark und Lager von Hand öffnen', () => BEZUG.frei(45)],
++      ['Probetag: alle Schritte, die Zeitfolge und woher die Zahlen kommen', () => { BEZUG.frei(BEZUG.T0); BEZUG.alles(); }],
++      ['Probetag, Variante 1 (so steht es in der App): Kontrolle um ' + BEZUG.uhr(45) + ' Uhr', () => { BEZUG.variSetzen(1); BEZUG.frei(46); }],
++      ['Probetag, Variante 2 (Probe): mit machbarer Fahrt, die Ankunft ist gerechnet', () => { BEZUG.variSetzen(2); BEZUG.frei(49); }],
+       ['Tour „Dieser Fall“: Zähler und Dokument laufen mit derselben Uhr', () => { profil('gf'); tourStart('fall'); }],
+       ['Tour „Alle Gebäude“: zu Fuß auf den Straßen von Gebäude zu Gebäude', () => { profil('gf'); tourStart('alle'); }],
+       ['Tour „Die neun Motoren“: einer nach dem anderen', () => { profil('gf'); tourStart('motoren'); }],
+@@ -477,6 +477,6 @@ if (BEZUG.da) {
+ /* ---------- Legende: meine Zeichen ---------- */
+ BEW.push(() => {
+   LEGX.push(({ li, bi }) => `<h3 class="grp">Wege lesen: passiert oder noch nicht</h3><div class="lg">${li(C.mint, '', 'Durchgezogener Weg', 'ist passiert oder passiert gerade. Am Weg steht „Jetzt“, „Passiert“ oder „' + WDG + '“.')}${li(C.lila, 'stroke-dasharray="13 14"', 'Gestrichelter Weg, der fließt', 'ist noch nicht passiert. Am Weg steht „Probe“, „Vorschau“ oder „Kommt noch“.')}${li(C.gelb, 'stroke-dasharray="4 15"', 'Gepunkteter Weg', 'wartet: Hier ist noch nichts losgegangen.')}${li(C.soft, 'opacity=".46"', 'Blasser Weg', 'gehört dazu, ist aber gerade nicht die Hauptsache.')}</div>
+-<h3 class="grp">Geführte Tour und Kamera</h3><div class="lg">${bi('<rect x="-20" y="-18" width="40" height="20" rx="6" fill="#102537" stroke="#61ebc5" stroke-width="2"/><path d="M-12 -8H4" stroke="#61ebc5" stroke-width="3" stroke-linecap="round"/><path d="M9 -12V-4M13 -12V-4" stroke="#eef7ff" stroke-width="2.4" stroke-linecap="round"/>', 'Halt', 'Die Uhr der Karte steht, das Gebäude ist offen, der Halt zählt ' + String(HALTD).replace('.', ',') + ' Sekunden. Danach geht es am selben Augenblick weiter.')}${bi('<circle cy="-8" r="11" fill="none" stroke="#eef7ff" stroke-width="2.2"/><circle cy="-8" r="3.4" fill="#61ebc5"/><path d="M0 -23V-19M0 3V-1M-15 -8H-11M15 -8H11" stroke="#eef7ff" stroke-width="2.2" stroke-linecap="round"/>', 'Folgen und „Wieder folgen“', 'Die Kamera folgt dem, was unterwegs ist. Ziehen oder Zoomen gibt dir die Karte zurück, der Knopf holt die Kamera wieder.')}${bi('<rect x="-21" y="-17" width="26" height="12" rx="4" fill="#102537" stroke="#61ebc5" stroke-width="2"/><rect x="-3" y="-4" width="24" height="10" rx="4" fill="#102537" stroke="#8aa2b6" stroke-width="1.6" opacity=".45"/>', 'Ruhige Schilder', 'Ist ein Weg zu sehen, treten die anderen Schilder zurück. Keines verschwindet: Zeige darauf, und es ist wieder klar.')}${BEZUG.da ? bi('<circle cy="-8" r="12" fill="#102537" stroke="#c7a6ff" stroke-width="2.4"/><path d="M0 -15V-8L5 -4" fill="none" stroke="#c7a6ff" stroke-width="2.4" stroke-linecap="round"/>', 'Bezugsminute', 'Ein fester Tag als Probe, immer gleich: ' + BEZUG.kurz() + '. Gerechnet mit den echten Daten, nichts davon ist passiert.') : ''}</div>`);
+-  if (BEZUG.da) LEGX.push(({ pk }) => `<h3 class="grp">Bezugsminute: Zusage, Abfahrt, Stunden</h3><div class="lg">${pk(C.mint, 'gelungen', 'Die Person kommt vor Schichtbeginn an. Die Ankunft ist gerechnet: Abfahrt plus Fahrt.')}${pk(C.gelb, 'verspätet', 'Die Person kommt nach Schichtbeginn an. Die verlorenen Minuten stehen dabei.')}${pk(C.blau, 'Ausweichlösung', 'Die erste Person sagt ab, eine andere springt ein.')}${pk(C.rot, 'gescheitert', 'Niemand kann abfahren oder niemand kommt rechtzeitig. Die Stunden der Schicht sind verloren.')}${pk(C.gelb, 'zugesagt, noch nicht machbar', 'Die Person hat Ja gesagt, aber eine Fahrt ist nicht bestätigt. Eine Zusage ist keine Abfahrt.')}${pk(C.mint, 'gesichert, dann geleistet', 'Gesichert: Der Posten ist besetzt. Geleistet: Die Schicht ist zu Ende.')}${pk(C.lila, '(Probe)', 'Eine Annahme der Probe. Sie steht im Protokoll und lässt sich lösen.')}${pk(C.soft, 'nicht gelesen', 'Die App hat dazu nichts gelesen. Das ist kein Ja und kein Nein.')}</div>`);
++<h3 class="grp">Geführte Tour und Kamera</h3><div class="lg">${bi('<rect x="-20" y="-18" width="40" height="20" rx="6" fill="#102537" stroke="#61ebc5" stroke-width="2"/><path d="M-12 -8H4" stroke="#61ebc5" stroke-width="3" stroke-linecap="round"/><path d="M9 -12V-4M13 -12V-4" stroke="#eef7ff" stroke-width="2.4" stroke-linecap="round"/>', 'Halt', 'Die Uhr der Karte steht, das Gebäude ist offen, der Halt zählt ' + String(HALTD).replace('.', ',') + ' Sekunden. Danach geht es am selben Augenblick weiter.')}${bi('<circle cy="-8" r="11" fill="none" stroke="#eef7ff" stroke-width="2.2"/><circle cy="-8" r="3.4" fill="#61ebc5"/><path d="M0 -23V-19M0 3V-1M-15 -8H-11M15 -8H11" stroke="#eef7ff" stroke-width="2.2" stroke-linecap="round"/>', 'Folgen und „Wieder folgen“', 'Die Kamera folgt dem, was unterwegs ist. Ziehen oder Zoomen gibt dir die Karte zurück, der Knopf holt die Kamera wieder.')}${bi('<rect x="-21" y="-17" width="26" height="12" rx="4" fill="#102537" stroke="#61ebc5" stroke-width="2"/><rect x="-3" y="-4" width="24" height="10" rx="4" fill="#102537" stroke="#8aa2b6" stroke-width="1.6" opacity=".45"/>', 'Ruhige Schilder', 'Ist ein Weg zu sehen, treten die anderen Schilder zurück. Keines verschwindet: Zeige darauf, und es ist wieder klar.')}${BEZUG.da ? bi('<circle cy="-8" r="12" fill="#102537" stroke="#c7a6ff" stroke-width="2.4"/><path d="M0 -15V-8L5 -4" fill="none" stroke="#c7a6ff" stroke-width="2.4" stroke-linecap="round"/>', 'Probetag', 'Ein fester Tag als Probe, immer gleich: ' + BEZUG.kurz() + '. Gerechnet mit den echten Daten, nichts davon ist passiert.') : ''}</div>`);
++  if (BEZUG.da) LEGX.push(({ pk }) => `<h3 class="grp">Probetag: Zusage, Abfahrt, Stunden</h3><div class="lg">${pk(C.mint, 'gelungen', 'Die Person kommt vor Schichtbeginn an. Die Ankunft ist gerechnet: Abfahrt plus Fahrt.')}${pk(C.gelb, 'verspätet', 'Die Person kommt nach Schichtbeginn an. Die verlorenen Minuten stehen dabei.')}${pk(C.blau, 'Ausweichlösung', 'Die erste Person sagt ab, eine andere springt ein.')}${pk(C.rot, 'gescheitert', 'Niemand kann abfahren oder niemand kommt rechtzeitig. Die Stunden der Schicht sind verloren.')}${pk(C.gelb, 'zugesagt, noch nicht machbar', 'Die Person hat Ja gesagt, aber eine Fahrt ist nicht bestätigt. Eine Zusage ist keine Abfahrt.')}${pk(C.mint, 'gesichert, dann geleistet', 'Gesichert: Der Posten ist besetzt. Geleistet: Die Schicht ist zu Ende.')}${pk(C.lila, '(Probe)', 'Eine Annahme der Probe. Sie steht im Protokoll und lässt sich lösen.')}${pk(C.soft, 'nicht gelesen', 'Die App hat dazu nichts gelesen. Das ist kein Ja und kein Nein.')}</div>`);
+ });
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt b/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
+index 1f32b0f0a35..50335baa224 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
+@@ -8,6 +8,7 @@ nur-lesen.js
+ figuren.js
+ haus.js
+ wege.js
++titel-klar.js
+ umlaute.js
+ stau.js
+ echt.js
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b5-jetzt.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b5-jetzt.js
+index 0ae1f2f675b..a2f4aa2dd44 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b5-jetzt.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b5-jetzt.js
+@@ -3,7 +3,7 @@
+    Was man erst erklären müsste (Regelkreis, die sieben Organe, alle Folgen, Einstellungen), liegt vollständig unter „Mehr dazu“. */
+ const ZF = { x: C.rot, w: C.gelb, ok: C.mint, s: C.soft }, mini = (d, t) => `<button class="mini" data-do="${d}">${t}${ico('next')}</button>`;
+ /* Regelkreis eines Profils: Soll, Ist, Abweichung, Stellgröße */
+-const rkBlock = (pr, cl = 'eng') => pr && pr.rk && pr.rk.s.length ? teil(`<div class="split"><h3>Regelkreis: ${PN[S.profil]}</h3>${mini('regelkreis', 'Ansehen')}</div><div class="rk4">${pr.rk.s.map(q => `<button data-do="regelkreis" class="${q[3] === 'spaet' ? 'sp' : ''}"><small>${q[0]}</small><b>${String(q[1]).replace(/ F(all|älle)(?= |$)/, '')}</b></button>`).join('')}</div><p class="kleinp">${pr.rk.satz}</p>`, cl) : '';
++const rkBlock = (pr, cl = 'eng') => pr && pr.rk && pr.rk.s.length ? teil(`<div class="split"><h3>Ziel und Maßnahmen: ${PN[S.profil]}</h3>${mini('regelkreis', 'Ansehen')}</div><div class="rk4">${pr.rk.s.map(q => `<button data-do="regelkreis" class="${q[3] === 'spaet' ? 'sp' : ''}"><small>${q[0]}</small><b>${String(q[1]).replace(/ F(all|älle)(?= |$)/, '')}</b></button>`).join('')}</div><p class="kleinp">${pr.rk.satz}</p>`, cl) : '';
+ /* Eine Zeile der Liste: Zeichen, Titel, darunter wann oder wer ; antippen öffnet den Fall */
+ const fallZeile = f => { const c = f.z === 'x' ? C.rot : C.gelb, k = KLAR.karte(f), g = KLAR.gruppe(f); return `<button class="zeile folge" data-do="fallId:${f.id}" style="--t:${c}">${sym(icV(oid(f.ort)), c)}<strong>${KLAR.titel(f)}<small>${g < 2 ? k[1] : `${f.wer}, ${KLAR.frist(f).t}`}</small></strong><span class="st">${ico('next')}</span></button>`; };
+ /* Die Woche in sieben Säulen: wie viele Schichten, wie viele davon in Gefahr. Antippen zeigt die Schichten des Tages. */
+@@ -29,7 +29,7 @@ function leuteTeil(f) { const l = f.f.lt.filter(q => q[0]); if (!l.length) retur
+ /* Alles, was tiefer geht. Zugeklappt, bis man es will ; dann vollständig. */
+ function mehrTeil(f, pr) {
+   const an = !!S.mehr, r = f.f.r || [], wt = KLAR.fkt(f.f.wt || '');
+-  const kopfT = `<button class="mehrk" data-do="mehr" aria-expanded="${an}">${ico(an ? 'close' : 'plus')}<strong>${an ? 'Weniger zeigen' : 'Mehr dazu'}<small>${an ? '' : 'Folgen, Regelkreis, Einstellungen, wie der Zwilling arbeitet'}</small></strong></button>`; if (!an) return teil(kopfT, 'eng t-mehr');
++  const kopfT = `<button class="mehrk" data-do="mehr" aria-expanded="${an}">${ico(an ? 'close' : 'plus')}<strong>${an ? 'Weniger zeigen' : 'Mehr dazu'}<small>${an ? '' : 'Folgen, Ziele, Einstellungen, wie der Zwilling arbeitet'}</small></strong></button>`; if (!an) return teil(kopfT, 'eng t-mehr');
+   const s = schritt();
+   return teil(kopfT + `<p class="kleinp">${KLAR.kurzJahr(KLAR.fkt(f.f.ti))}. ${KLAR.kurzJahr(KLAR.fkt(f.f.x || ''))}${wt ? ' ' + wt.replace(/\.?$/, '.') : ''}</p>`, 'eng t-mehr') + teil(`<div class="split"><h3>Was daran hängt</h3>${mini('folgen', 'Alle Folgen')}</div>` + zeilen(s.r.slice(0, 6)) + bedz(f.f.bed), 'eng t-mehr') + rkBlock(pr, 'eng t-mehr')
+     + teil(kreis() + `<div class="liste"><button class="zeile folge" data-do="einst:${f.haus}" style="--t:${C.soft}">${sym('gear', C.soft)}<strong>Einstellungen: ${HAUS[f.haus].n}<small>Fristen, Grenzen, wer entscheidet</small></strong><span class="st">${ico('next')}</span></button><button class="zeile folge" data-do="mfolgen" style="--t:${C.lila}">${sym('sim', C.lila)}<strong>Ohne Handeln und mit jedem Vorschlag<small>vom Ereignis bis zur Rechnung</small></strong><span class="st">${ico('next')}</span></button></div>`, 'eng t-mehr');
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/c5-tour.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/c5-tour.js
+index 443a0a64ea3..ebadc9a6cd7 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/c5-tour.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/c5-tour.js
+@@ -121,7 +121,7 @@ function pRundgang() {
+ /* das Fenster „Geführte Tour“: vier Touren */
+ function tourMenue() {
+   const B = typeof BEZUG !== 'undefined' && BEZUG.da;
+-  fenster('Geführte Tour', `<p>Die Stadt führt dich. Unterwegs läuft die Szene wirklich weiter. An jedem Halt bleibt die Uhr stehen und das Gebäude öffnet sich, danach geht es am selben Augenblick weiter. Du kannst jederzeit anhalten, weitergehen oder beenden.</p><div class="pl"><button data-do="tourFall">${sym('play', C.mint)}<span>Dieser Fall<small>${hatFall() ? F().n + ', von Gebäude zu Gebäude' : 'der wichtigste Fall von heute'}</small></span></button><button data-do="tourAlle">${sym('city', C.blau)}<span>Alle Gebäude<small>${ALLE.length} Gebäude, in der Reihenfolge der Stunde</small></span></button><button data-do="tourMot">${sym('gear', C.lila)}<span>Die neun Motoren<small>einer nach dem anderen, mit den Zahlen von heute</small></span></button>${B ? `<button data-do="tourBezug">${sym('clock', C.lila)}<span>${BEZUG.titel()}<small>${BEZUG.kurz()}</small></span></button>` : ''}</div>${UNGELESEN.has('stück bew') ? '<p class="kleinp">Bezugsminute: nicht gelesen.</p>' : ''}`, 'menue:tour');
++  fenster('Geführte Tour', `<p>Die Stadt führt dich. Unterwegs läuft die Szene wirklich weiter. An jedem Halt bleibt die Uhr stehen und das Gebäude öffnet sich, danach geht es am selben Augenblick weiter. Du kannst jederzeit anhalten, weitergehen oder beenden.</p><div class="pl"><button data-do="tourFall">${sym('play', C.mint)}<span>Dieser Fall<small>${hatFall() ? F().n + ', von Gebäude zu Gebäude' : 'der wichtigste Fall von heute'}</small></span></button><button data-do="tourAlle">${sym('city', C.blau)}<span>Alle Gebäude<small>${ALLE.length} Gebäude, in der Reihenfolge der Stunde</small></span></button><button data-do="tourMot">${sym('gear', C.lila)}<span>Die neun Motoren<small>einer nach dem anderen, mit den Zahlen von heute</small></span></button>${B ? `<button data-do="tourBezug">${sym('clock', C.lila)}<span>${BEZUG.titel()}<small>${BEZUG.kurz()}</small></span></button>` : ''}</div>${UNGELESEN.has('stück bew') ? '<p class="kleinp">Probetag: nicht gelesen.</p>' : ''}`, 'menue:tour');
+ }
+ 
+ /* ---------- Befehle (ACT entsteht erst in teile/d3-act.js, deshalb spät) ---------- */
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/d1-fenster.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/d1-fenster.js
+index 8633b50e3df..b9e865315f6 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/d1-fenster.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/d1-fenster.js
+@@ -11,7 +11,7 @@ const msatz = id => (MSATZ[id] ? MSATZ[id]() : RE.m[id].satz) + (AN.zahl() && ['
+ function motoren() { fenster('Die neun Motoren', `<p>Alle neun arbeiten an derselben Woche und mit denselben Daten. Tippe einen an: Die Stadt zeigt, was er rechnet.</p><div class="pl">${MOTOR.map(([n, i, id], k) => { const m = RE.m[id]; return `<button data-do="motor:${k}">${sym(i, C.lila)}<span><b>${m.n}</b><small>${m.macht}</small><small class="hell">${msatz(id)}</small></span>${ico('next')}</button>`; }).join('')}</div><button class="neben" data-do="tourMot" style="margin-top:12px">${ico('play')}Alle neun nacheinander zeigen</button>`); }
+ function regelkreis() {
+   const p = RE.pr.l[S.profil], k = p && p.rk; if (!k) return; const w = p.dr && p.dr.ja ? p.dr.ja.slice(0, 5) : [], fb = { abweichung: C.gelb, blockiert: C.rot, still: C.soft, ok: C.mint, erreicht: C.mint, trifft: C.gelb, ohne_messung: C.soft };
+-  fenster('Regelkreis: ' + PN[S.profil], `<p>${k.satz}</p><div class="rk4 gr">${k.s.map((q, i) => `<div class="${q[3] === 'blockiert' ? 'x' : ''}"><small>${q[0]}</small><b>${q[1]}</b><span>${q[2]}</span></div>${i < k.s.length - 1 ? ico('next') : ico('undo')}`).join('')}</div><p class="kleinp">Danach beginnt der Kreis von vorn: Das Ergebnis wird das neue Soll. ${k.nb}.</p><h3 class="grp">Ziele: ${k.zt}</h3>${k.zi.map(q => `<div class="log oz" style="--t:${fb[q[2]] || C.soft}"><i class="pkt" style="color:${fb[q[2]] || C.soft}"></i><span>${q[0]}<br><small>${q[1]}${q[3] ? ' · ' + q[3] : ''}</small></span></div>`).join('')}<h3 class="grp">Störungen, auf die geachtet wird</h3>${k.st.map(q => `<div class="log oz" style="--t:${fb[q[2]] || C.soft}"><i class="pkt" style="color:${fb[q[2]] || C.soft}"></i><span>${q[0]}<br><small>${q[1] == null ? 'nicht gemessen' : q[1] ? zahl(q[1], 'Fall', 'Fälle') : 'heute keine'}</small></span></div>`).join('')}${w.length ? `<h3 class="grp">Wartet auf ein Ja (${p.dr.g})</h3>` + w.map(q => `<div class="balken" style="--p:${Math.round(q[1] / w[0][1] * 100)}%;--t:${C.gelb}"><span>${q[0]}</span><i></i><span>${q[1]}</span></div>`).join('') : ''}<div class="paar" style="margin-top:16px">${kn('haus:' + (HAUSVON[DEIN()] || ['zwilling'])[0], 'Zum Gebäude', 'arrow', 'neben')}${kn('zu', 'Schließen', 'check')}</div>`);
++  fenster('Ziel und Maßnahmen: ' + PN[S.profil], `<p>${k.satz}</p><div class="rk4 gr">${k.s.map((q, i) => `<div class="${q[3] === 'blockiert' ? 'x' : ''}"><small>${q[0]}</small><b>${q[1]}</b><span>${q[2]}</span></div>${i < k.s.length - 1 ? ico('next') : ico('undo')}`).join('')}</div><p class="kleinp">Danach beginnt der Kreis von vorn: Das Ergebnis wird das neue Soll. ${k.nb}.</p><h3 class="grp">Ziele: ${k.zt}</h3>${k.zi.map(q => `<div class="log oz" style="--t:${fb[q[2]] || C.soft}"><i class="pkt" style="color:${fb[q[2]] || C.soft}"></i><span>${q[0]}<br><small>${q[1]}${q[3] ? ' · ' + q[3] : ''}</small></span></div>`).join('')}<h3 class="grp">Störungen, auf die geachtet wird</h3>${k.st.map(q => `<div class="log oz" style="--t:${fb[q[2]] || C.soft}"><i class="pkt" style="color:${fb[q[2]] || C.soft}"></i><span>${q[0]}<br><small>${q[1] == null ? 'nicht gemessen' : q[1] ? zahl(q[1], 'Fall', 'Fälle') : 'heute keine'}</small></span></div>`).join('')}${w.length ? `<h3 class="grp">Wartet auf ein Ja (${p.dr.g})</h3>` + w.map(q => `<div class="balken" style="--p:${Math.round(q[1] / w[0][1] * 100)}%;--t:${C.gelb}"><span>${q[0]}</span><i></i><span>${q[1]}</span></div>`).join('') : ''}<div class="paar" style="margin-top:16px">${kn('haus:' + (HAUSVON[DEIN()] || ['zwilling'])[0], 'Zum Gebäude', 'arrow', 'neben')}${kn('zu', 'Schließen', 'check')}</div>`);
+ }
+ function bahnhoefe() {
+   const b = RE.sh.b, w = b[2].wf, B = ['Soll', 'Ist', 'Fehlt', 'Unterwegs', 'Verloren'];
+@@ -19,7 +19,7 @@ function bahnhoefe() {
+ }
+ const NGL = [...new Set([...RE.sh.b.map(q => q.j[5]), ...HALT.ng, ...RE.m.geht.g.ng].filter(Boolean).flatMap(t => t.split(/, (?=[A-ZÄÖÜ])/)))];
+ const go = f => () => { profil('gf'); f(); }, PRUEF = [
+-  ['Die Stadt', [['Ankunft: der wichtigste Fall von heute', () => profil('gf')], ['Wiedergabe: die letzten echten Einträge laufen noch einmal durch die Stadt', go(() => act('live'))], [FALL.length - 1 + ' echte Fälle von heute (Pfeile neben „Fall 1“)', go(() => act('fall:1'))], ['17 Profile, jedes mit eigener Ankunft', () => act('profile')], ['Alle ' + BS.length + ' Baustellen und alle ' + MA.length + ' Mitarbeiter, mit Namen', go(() => flug(O.bs, 3.4))], ['Legende: was jedes Zeichen bedeutet', legende], ['Der Weg der Stunde: sieben Bahnhöfe', () => act('bahnhoefe')], ['Regelkreis: Soll, Abweichung, Maßnahme, Ist', () => regelkreis()]]],
++  ['Die Stadt', [['Ankunft: der wichtigste Fall von heute', () => profil('gf')], ['Wiedergabe: die letzten echten Einträge laufen noch einmal durch die Stadt', go(() => act('live'))], [FALL.length - 1 + ' echte Fälle von heute (Pfeile neben „Fall 1“)', go(() => act('fall:1'))], ['17 Profile, jedes mit eigener Ankunft', () => act('profile')], ['Alle ' + BS.length + ' Baustellen und alle ' + MA.length + ' Mitarbeiter, mit Namen', go(() => flug(O.bs, 3.4))], ['Legende: was jedes Zeichen bedeutet', legende], ['Der Weg der Stunde: sieben Bahnhöfe', () => act('bahnhoefe')], ['Ziel, Abweichung, Maßnahme, Ergebnis', () => regelkreis()]]],
+   ['Die neun Motoren', MOTOR.map((m, i) => [RE.m[m[2]].n + ': ' + RE.m[m[2]].macht.replace(/\.$/, ''), go(m[3])])],
+   ['Die Gebäude', [['Fuhrpark: ' + DATEN.fz.length + ' Fahrzeuge', () => oeffnen('fuhrpark')], ['Materialwirtschaft', () => oeffnen('material')], ['Unterkunft', () => oeffnen('unterkunft')], ['Kraftstoff', () => oeffnen('kraftstoff')], ...(AKTIV.length ? [['Eine Baustelle dieser Woche: ' + BS[AKTIV[0]].n, () => oeffnen('bs.' + AKTIV[0])]] : []), ...(MA.length ? [['Eine Person mit allem, was zu ihr gehört', () => oeffnen('ma.' + Math.max(0, MA.findIndex(m => m.h)))]] : []), ['Bahnhof 3: Wer hat zugesagt, wer nicht?', () => oeffnen('g3')], ['Brücke: Fahrzeug und Fahrer', () => oeffnen('bed.fahrzeug')], ['Der Zwilling: ' + HAUS.zwilling.r.length + ' Räume', () => oeffnen('zwilling')], [UNGELESEN.has('ablaeufe') ? 'Abläufe: ' + NGW : AB.k.length + ' Abläufe', () => oeffnen('netz')], [UNGELESEN.has('signale') ? 'Signale: ' + NGW : SI.n + ' Signale', () => oeffnen('kat')], ['Alle Gebäude nacheinander', () => tourStart('alle')]]],
+   ['Damit arbeiten', [[NURLESEN.uebernehmen() ? 'Vorschläge vergleichen' : 'Vorschläge vergleichen und übernehmen', go(() => { S.sim = 0; modus(2); })], [NE ? 'Verlauf: ' + zahl(NE, 'echter Eintrag', 'echte Einträge') + ' seit ' + FAKT[0].tag : 'Verlauf: ' + FAKT[0].l, go(() => modus(1))], ['Einstellen und die Wirkung vorher sehen', () => { profil('gf'); oeffnen('einsatzleitung'); act('einst:einsatzleitung'); }], ['Alle Einstellungen: jeder Wert mit Herkunft und Standard, was fehlt', () => { profil('gf'); act('einstAlle:0'); }], ['Stufen: was der Zwilling allein macht, und warum nicht mehr', () => { profil('gf'); act('einstAlle:4'); }], ['Alles finden: jede Schicht, Person, Baustelle, jedes Fahrzeug', () => act('suche')]]]];
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/titel-klar.js b/docs/plan-1217/planspiel-direkt-1223/seite/titel-klar.js
+new file mode 100644
+index 00000000000..52982233872
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/titel-klar.js
+@@ -0,0 +1,170 @@
++/* Titel aus dem Katalog der App, die nach Programm klingen ; dieselbe Liste wie in der App (heute/titel1223.js, C2-EINSTELLEN G13). Diese Datei steht vor umlaute.js. */
++const TITEL_KLAR = Object.entries({
++  "ADAC-Schutz laeuft ab: Glocke an Tagestraeger und Netz-Fakt": "ADAC-Schutz läuft ab: Glocke an die zuständige Person",
++  "Abgeschlossene Vorwoche einmal in die Wochenhistorie schreiben": "Ergebnis der letzten Woche festhalten",
++  "Abo fehlt glocke": "Glocke: Benachrichtigungen sind aus",
++  "Abschluss vorbereiten (teamleiter)": "Abschluss vorbereiten (Teamleitung)",
++  "Adac glocke": "Glocke: ADAC läuft ab",
++  "Anforderung absender glocke": "Glocke an den Absender der Anforderung",
++  "Anforderung ma erinnern": "Mitarbeiter an die Anforderung erinnern",
++  "Anforderung verlauf": "Anforderung im Verlauf festhalten",
++  "Antr befund": "Antrag prüfen",
++  "App-Zugang einladen (master, unumkehrbar)": "Zur App einladen (Administrator, nicht umkehrbar)",
++  "Au fehlt glocke": "Glocke: Krankmeldung fehlt",
++  "Audit-Probe ziehen (qm, Kern)": "Audit-Probe ziehen (Qualität)",
++  "Aufbewahrung purgen": "Daten nach Ablauf der Aufbewahrung löschen",
++  "Aushang nicht gelesen + geplante Schicht in 14 Tagen -> Risiko sichtbar machen": "Aushang nicht gelesen, Schicht in 14 Tagen: Risiko zeigen",
++  "Ausnahme nach Stunden: Optionen vorschlagen, Wahl der Leitung als Autonomie-Verlauf melden": "Ausnahme bei den Stunden: Möglichkeiten zeigen, die Leitung wählt",
++  "Baustelle archiviert → Ereignis baustellenende": "Baustelle archiviert: Abschluss beginnt",
++  "Baustelle im Wochenplan anlegen (einsatzleiter, Kern)": "Baustelle im Wochenplan anlegen (Einsatzleitung)",
++  "Bedarf aufraeumen": "Erledigten Bedarf entfernen",
++  "Bestand glocke": "Glocke: Bestand niedrig",
++  "Beste Aktion der Bande läuft selbst (Fähigkeit 9 Handeln)": "Der beste Vorschlag des Zwillings läuft von selbst",
++  "Besten Hebel fuer das Engpass-Glied waehlen und anzeigen": "Beste Maßnahme für die schwächste Stelle zeigen",
++  "Bg frist glocke": "Glocke: Unfallanzeige an die BG ist fällig",
++  "Browser-Fehler erfassen, bereinigen und ans Ereignisjournal melden": "Fehler im Browser erfassen und melden",
++  "Brüche rot/orange in der Fiche anzeigen, Gesten als Link zum zuständigen Schirm": "Lücken beim Mitarbeiter zeigen, mit Link zum richtigen Bildschirm",
++  "Client fehler server": "Fehler der App melden",
++  "Dauerauftrag des Assistenten: Server bereitet zur Fälligkeit vor, wartet auf Ja": "Dauerauftrag des Assistenten: wird vorbereitet und wartet auf dein Ja",
++  "Dispatch": "Meldung verteilen",
++  "Dokument gespeichert -> offene Anforderung (Glocke) automatisch schliessen und im Verlauf verknuepfen": "Dokument gespeichert: die offene Anforderung schließt sich",
++  "Eintrag im lokalen Ringpuffer (diag:errors) und Benachrichtigung der Diagnose-Ansicht": "Fehler merken und in der Diagnose zeigen",
++  "Erfasster Fakt (abgelaufener Nachweis, fehlender Tankbeleg) -> Notenpunkt vorschlagen -> in Notation entscheiden": "Abgelaufener Nachweis oder fehlender Tankbeleg: Notenpunkt vorschlagen und entscheiden",
++  "Ersatz abgelehnt weiter": "Ersatz hat abgelehnt: nächsten Ersatz fragen",
++  "Ersatzkandidaten (Client) und drei Servervorschläge nach Wochenlast zeigen": "Passende Ersatzleute zeigen, die mit wenig Stunden zuerst",
++  "Fall in Ausnahmen/Bedingung System, Aktion oeffnet Ansicht 'konto'": "Fall bei den Ausnahmen anzeigen; der Knopf öffnet das Konto",
++  "Fiche ausgetreten — Mitarbeiter-Konto wird deaktiviert": "Mitarbeiter ausgetreten: das Konto wird deaktiviert",
++  "Folge schritt ausfuehren": "Folgeschritt ausführen",
++  "Frist glocke": "Glocke: Frist",
++  "Frist leeren": "Abgelaufene Frist entfernen",
++  "Fristen glocke": "Glocke: Fristen der Unterkunft",
++  "Fristen takt": "Fristen regelmäßig prüfen",
++  "Fs frist glocke": "Glocke: Frist beim Führerschein",
++  "Fs60glocke": "Glocke: Führerschein läuft in 60 Tagen ab",
++  "Fuehrerschein glocke": "Glocke: Führerschein läuft ab",
++  "Fuehrerschein laeuft ab (Server) -> Kontrolle": "Führerschein läuft ab: Kontrolle anlegen",
++  "Führerschein läuft ab — Serverglocken 30/7/abgelaufen": "Führerschein läuft ab: Glocke 30 und 7 Tage vorher und am Ende",
++  "Fünfte Schleife: neues Gesamt-Soll vorschlagen, Leitung übernimmt": "Neues Ziel vorschlagen, die Leitung entscheidet",
++  "Gebündelte Netz-Entscheidungen 'Alle bestätigen' (Entscheidungen & Abläufe)": "Gleiche Entscheidungen auf einmal bestätigen",
++  "Genehmigte Abwesenheit trifft bestätigte Schicht → Ausfall-Fakt an die Einsatzleitung": "Genehmigte Abwesenheit trifft eine bestätigte Schicht: Einsatzleitung bekommt den Ausfall",
++  "Geprüfter Tankbeleg wird als Beleg (Voucher) an Lexware Office übertragen": "Geprüfter Tankbeleg geht an Lexware Office",
++  "Glocke an Empfänger routen, speichern und als Push zustellen": "Glocke an die richtige Person zustellen",
++  "Grenzen Minimum/Maximum setzen (Stufe 5 aktivieren) oder Anpassung zurücknehmen": "Erlaubten Rahmen festlegen oder die Anpassung zurücknehmen",
++  "Katalogzeile oder Vertretung geändert — alle Arbeitsplätze verteilen sofort neu": "Zuständigkeit oder Vertretung geändert: Aufgaben werden sofort neu verteilt",
++  "Kette woche glocke": "Glocke: Woche ist nicht vollständig",
++  "Kettenbrüche eines Mitarbeiters erkennen (Konto, Homonym, Schritt ohne Empfänger, Monat zu, LN ohne Dokument, >14 Tage)": "Lücken bei einem Mitarbeiter erkennen (Konto, gleicher Name, fehlender Empfänger, fehlendes Dokument)",
++  "Kettenwoche nicht gesichert: Mahnung an Leitung": "Woche ist nicht vollständig: Hinweis an die Leitung",
++  "Konto ohne Push-Gerät — wöchentliche stille Glocke": "Benachrichtigungen sind aus: Hinweis jede Woche",
++  "Kontrollbogen in der App ausfüllen und speichern (Mängel → Nichtkonformitäten)": "Kontrollbogen in der App ausfüllen und speichern",
++  "Kontrolle erfassen: Mängel → Nichtkonformitäten, Audit-Probe": "Kontrolle erfassen: Mängel und Audit-Probe",
++  "Kraftstoff über der Wochenschätzung → Glocke vom Server": "Glocke: mehr Kraftstoff als für die Woche geschätzt",
++  "Krankmeldung ohne AU — Server-Erinnerungen 3/7/14 Tage": "Krankmeldung ohne AU: Erinnerung nach 3, 7 und 14 Tagen",
++  "Kw fehlt alle": "Fehlende Leistungsnachweise der Woche an alle Zuständigen melden",
++  "Kw fehlt buero": "Fehlende Leistungsnachweise der Woche an das Büro melden",
++  "LN-Ruecklauf bestaetigt -> Einsatz zur Rechnung": "Leistungsnachweis bestätigt: Einsatz geht zur Rechnung",
++  "Leistungsnachweise abschliessen (lnb, Kern)": "Leistungsnachweise abschließen (LN-Management)",
++  "Lexoffice abgleich": "Tankbelege mit Lexoffice abgleichen",
++  "Lexoffice bereit glocke": "Glocke: Rechnung bereit für Lexoffice",
++  "Lexoffice ticken": "Übertragung an Lexware Office regelmäßig prüfen",
++  "Lexoffice voucher senden": "Beleg an Lexoffice senden",
++  "Luecken schliessen (verwaltung)": "Lücken schließen (Verwaltung)",
++  "Ma erinnern": "Mitarbeiter erinnern",
++  "Machbarkeit eines Auftrags pruefen (Simulation)": "Machbarkeit eines Auftrags prüfen (Probe)",
++  "Machbarkeit pruefen und entscheiden (projektmanager)": "Machbarkeit prüfen und entscheiden (Projektleitung)",
++  "Mail glocke": "Glocke: Mail-Versand",
++  "Mail ticken": "Mail-Versand regelmäßig prüfen",
++  "Material planen (material)": "Material planen",
++  "Material zuruecknehmen (material)": "Material zurücknehmen",
++  "Melde eingereicht": "Eingereichten Leistungsnachweis melden",
++  "Meldung vorbereiten (qm, ohne Tuer)": "Meldung vorbereiten (Qualität), nichts wird gesendet",
++  "Miete ende glocke": "Glocke: Miete endet",
++  "Miete glocke": "Glocke: Mietmaterial",
++  "Mindestbestand unterschritten: stuendliche Glocke am Server": "Mindestbestand unterschritten: Glocke jede Stunde",
++  "Mitarbeiter-Akte angelegt → Ereignis aufnahme": "Neue Mitarbeiter-Akte: Aufnahme beginnt",
++  "Monatsschleife: Prognose gegen Ist, korrigierte Schwelle, Vorschlag neues Gesamt-Soll": "Jeden Monat Vorhersage und Ergebnis vergleichen, neues Ziel vorschlagen",
++  "Nachweis laeuft vor geplantem Einsatz ab -> Vorausblick und Band-Prognose": "Nachweis läuft vor dem Einsatz ab: früh warnen",
++  "Nachweis-Paket erstellen (qm)": "Nachweis-Paket erstellen (Qualität)",
++  "Nachweise und betroffene Schichten in Lage und Modul-Band zeigen": "Nachweise und betroffene Schichten zeigen",
++  "Natur alle tun": "Alle Punkte dieser Art bestätigen",
++  "Netz fakten": "Fakten an die Abläufe melden",
++  "Netz-Durchlauf: Fakten (Glocken, Kalender, Dossiers, D2-Ereignisse, T2-Ketten/Regeln) zu Ablauf-Vorschlaegen verdrahten": "Aus neuen Meldungen passende Abläufe vorschlagen",
++  "Netz-Motor: Abläufe beobachten, starten, weitergeben, erinnern, schließen (Kettenmotor)": "Abläufe von selbst starten, weitergeben, erinnern und schließen",
++  "Nt antrag datum festschreiben": "Datum des Nachtrags festschreiben",
++  "Objektiven Notenpunkt aus erfassten Fakten vorschlagen": "Notenpunkt aus dem Erfassten vorschlagen",
++  "Ohne ersatz eskalieren": "Fehlenden Ersatz an die Leitung melden",
++  "Ohne ersatz melden": "Fehlenden Ersatz melden",
++  "Option der Ausnahme wählen (Zwilling-Option oder andere)": "Möglichkeit für die Ausnahme wählen",
++  "PSA ausgegeben, nicht unterschrieben — Erinnerung J+7; Storno durch das Büro": "PSA ausgegeben, nicht unterschrieben: Erinnerung nach 7 Tagen",
++  "PSA unter Mindestbestand -> Materialbestellung": "PSA unter dem Mindestbestand: Material bestellen",
++  "Panne erinnerung": "An die Panne erinnern",
++  "Person startet den Hebel: Startluecke merken und Zielbildschirm oeffnen": "Maßnahme starten und den passenden Bildschirm öffnen",
++  "Plan aenderung melden": "Änderung im Plan melden",
++  "Plan gesendet: Module neu lesen, Mitgezogen-Karte und LV-Glocke an den Projektmanager": "Plan gesendet: alle Bereiche aktualisieren, Glocke an die Projektleitung",
++  "Plan lv melden": "Änderung am Leistungsverzeichnis melden",
++  "Plan oder Faktenliste aendert sich -> Stunden je Fakt automatisch an den Server melden": "Der Plan ändert sich: Stunden werden neu berechnet",
++  "Plan-Signale vom Server (Problem, Fahrzeug, Unterkunft, Fahrt, Material)": "Hinweise zum Plan (Problem, Fahrzeug, Unterkunft, Fahrt, Material)",
++  "Planbarkeit pruefen (einsatzleiter)": "Planbarkeit prüfen (Einsatzleitung)",
++  "Planungsfall erinnern": "An den Planungsfall erinnern",
++  "Planungsfall glocke": "Glocke: offener Planungsfall",
++  "Problem als fall": "Problem als Fall anlegen",
++  "Prognose der Glieder 1–3 der nächsten Woche festhalten": "Vorhersage für die nächste Woche festhalten",
++  "Prognose ist merken": "Prognose und Ist festhalten",
++  "Projekt verbraucht Stunden schneller als der Auftrag erlaubt -> 'Nachtrag noetig' anzeigen": "Projekt verbraucht zu viele Stunden: „Nachtrag nötig“ anzeigen",
++  "Purgen": "Alte Daten löschen",
++  "Regelkreis schliesst die Luecke: Engpass-Glied unter Soll -> Hebel vorschlagen -> nachmessen -> naechster Hebel": "Schwächste Stelle der Kette verbessern: Vorschlag, dann nachmessen",
++  "Rueckgabe glocke": "Glocke: Rückgabe fällig",
++  "Ruecklauf bestaetigt fakt": "Bestätigten Rücklauf festhalten",
++  "Ruecklauf glocke": "Glocke: Leistungsnachweis ist zurück",
++  "Schaetz glocke": "Glocke: mehr Kraftstoff als geschätzt",
++  "Schaetz glocke fuehren": "Glocke zum Kraftstoff aktuell halten",
++  "Schwellen lernen: Frist- und Soll-Vorschläge aus dem gemessenen Verlauf": "Bessere Fristen und Ziele aus dem Verlauf vorschlagen",
++  "Server-Rangliste der Ersatzleute holen und je Schicht (max. 3) zeigen": "Die drei besten Ersatzleute je Schicht zeigen",
++  "Sicherung rotieren": "Alte Sicherungen ersetzen",
++  "Sinne und Kompass melden gemessene Fakten in die gemeinsame Warteschlange": "Gemessene Auffälligkeiten sammeln und melden",
++  "Spiegel fehler melden": "Speicherfehler melden",
++  "Stammdaten anlegen (verwaltung, Kern)": "Stammdaten anlegen (Verwaltung)",
++  "Stellungnahme dispo melden": "Stellungnahme an die Disposition melden",
++  "Stellungnahme ma erinnern": "Mitarbeiter an die Stellungnahme erinnern",
++  "Stufe 5: Zwilling passt eigene Schwellen innerhalb der Grenzen an": "Der Zwilling passt seine Grenzwerte im erlaubten Rahmen an",
++  "Störung melden (Sperrpause entfällt, Panne, Sicherheitsrisiko) aus der Zwilling-Bande": "Störung melden (Sperrpause entfällt, Panne, Sicherheitsrisiko)",
++  "TUEV erneuern": "TÜV erneuern",
++  "Taegliche schlanke Sicherung mit Rotation": "Tägliche Sicherung",
++  "Tagesbericht mit dem Gemessenen des Tages vorbelegen": "Tagesbericht mit den Zahlen des Tages vorausfüllen",
++  "Tankbeleg-Zuordnung und Wochenarchiv automatisch (Client fuehrt aus, Server reserviert)": "Tankbelege von selbst zuordnen und die Woche archivieren",
++  "Team-Anforderung: Erinnerung an Mitarbeiter vor/nach Frist und Autopilot-Takt": "Anforderung an das Team: Mitarbeiter vor und nach der Frist erinnern",
++  "Todo speichern": "Aufgabe speichern",
++  "Tote Anforderung nicht mehr verfolgen (Ankuendigung, Einspruch 24 Std., Rueckzug)": "Erledigte Anforderung zurückziehen (24 Std. Zeit für Einspruch)",
++  "Tracker-Parameter speichern (Schwellen, MwSt, Ziel-Rest, Budget je Los)": "Einstellungen des Projekts speichern (Schwellen, MwSt, Budget je Los)",
++  "Tuev glocke": "Glocke: TÜV läuft ab",
++  "Tuev sortie": "Fahrzeug ohne TÜV aus dem Einsatz nehmen",
++  "Tuev60glocke": "Glocke: TÜV läuft in 60 Tagen ab",
++  "TÜV-Frist — Serverglocken 30/7/0/abgelaufen jeden Morgen": "TÜV läuft ab: Glocke 30 und 7 Tage vorher, am letzten Tag und danach",
++  "Tägliche Auto-Erinnerung: Unterweisung, LN zur Unterschrift, Todo fällig, Dokumentablauf": "Tägliche Erinnerung: Unterweisung, Unterschrift, fällige Aufgabe, ablaufendes Dokument",
++  "Tägliche md5-Kopie der Journal-Tagesscheiben; Auslagern nur von Hand": "Tägliche Kopie des Verlaufs; Auslagern nur von Hand",
++  "Täglicher Takt der MA-Fristen-Glocken (Dokument, Unterweisung, LN-Unterschrift)": "Tägliche Glocken zu Fristen der Mitarbeiter (Dokument, Unterweisung, Unterschrift)",
++  "Tägliches Prognosefoto (Deckung, Abwesenheit) speichern und mit Ist vergleichen": "Tägliche Vorhersage speichern und mit dem Ergebnis vergleichen",
++  "Uebergabe glocke": "Glocke: Übergabe offen",
++  "Unterkunft beenden (unterkunft)": "Unterkunft beenden",
++  "Unterkunft pruefen (unterkunft)": "Unterkunft prüfen",
++  "Unterkunft: Glocken Miete fällig/überfällig und Vertragsablauf/Kündigungsfrist täglich serverseitig": "Unterkunft: tägliche Glocken zu Miete, Vertragsende und Kündigungsfrist",
++  "Unterlagen nachfordern (verwaltung)": "Unterlagen nachfordern (Verwaltung)",
++  "Unterschriebener LN-Ruecklauf: Glocke bei Eingang, Fakt bei Bestaetigung": "Unterschriebener Leistungsnachweis ist zurück: Glocke und Bestätigung",
++  "Urlaub oder Ausfall ohne Grund -> Ersatzleute nach Wirkung zeigen": "Urlaub oder Ausfall: passenden Ersatz zeigen",
++  "Versand nachholen glocke": "Glocke: Versand nachholen",
++  "Versicherung glocke": "Glocke: Versicherung läuft ab",
++  "Vertretung glocke": "Glocke: Vertretung",
++  "Vertretung rang setzen": "Rang einer Vertretung festlegen",
++  "Verursacher delta": "Bewertung des Verursachers anpassen",
++  "Verwaiste Dateien markieren (Vorfilter)": "Verwaiste Dateien markieren",
++  "Vom Ereignis gestartet: Ereignis legt Ablauf-Vorschlag an, Netz startet je nach Stufe oder wartet auf Ja": "Ein Ereignis startet einen Ablauf oder wartet auf dein Ja",
++  "Vorgeschlagenes Gesamt-Soll übernehmen": "Vorgeschlagenes Ziel übernehmen",
++  "Vorschlaege schreiben": "Vorschläge speichern",
++  "Vorschlag zeile schreiben": "Vorschlag speichern",
++  "Waisen berechnen": "Verwaiste Dateien suchen",
++  "Was wäre wenn „Funktion fällt aus“: Entscheidung festhalten und zum Reiter Vertretung": "Eine Funktion fällt aus: durchspielen und die Vertretung festlegen",
++  "Weitergabe glocke erloeschen": "Glocke zur Weitergabe entfernen",
++  "Wochenabschluss: Vorwoche in die Historie, Prognose der nächsten Woche, fünfte Schleife schlägt ein Gesamt-Soll vor": "Woche abschließen: Ergebnis festhalten, nächste Woche vorhersagen, neues Ziel vorschlagen",
++  "Wochennetz: LN der abgelaufenen KW noch nicht erzeugt (Buero und alle Modi)": "Leistungsnachweise der abgelaufenen Woche fehlen noch",
++  "Wochenvorhersage festhalten und später gegen Ist legen": "Vorhersage der Woche festhalten und später mit dem Ergebnis vergleichen",
++  "Zuordnen periode": "Fahrzeug für den Zeitraum zuordnen",
++});
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/umlaute.js b/docs/plan-1217/planspiel-direkt-1223/seite/umlaute.js
+index 1dbe4e1cfd1..3e542aec1d4 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/umlaute.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/umlaute.js
+@@ -6,7 +6,7 @@ const UMLAUT = (() => {
+   const W = 'Ankündigung Bestätigung Büro Durchführung Empfänger Führerschein Geprüfte Klärung Lücke Lücken Materialrückgabe Nichtkonformität Präsenz Prüfung Rückfrage Rückgabe Rücklauf Rückzug Schätz Schließen Selbstprüfung Sonderfälle Startlücke Störung Täglich Tägliche Täglicher Tagesträger Träger Tür Übergabe Übernahme Übernehmen Urlaubskürzung Vorschläge Vorschlägen abschließbar abschließen ändern ändert ankündigen aufräumen ausführen bestätigt eröffnen erlöschen fällig führen führt fünf für läuft löschen nächster nötig öffnen öffnet prüfen schließen schließt stündliche tägliche trägt über überfällig übernehmen überschritten verknüpfen wählen wiederöffnen zurück zurücknehmen zurücksetzen zurückziehen'.split(' ');
+   const ohne = w => w.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ß/g, 'ss'), M = new Map(W.map(w => [ohne(w), w])); M.set('TUEV', 'TÜV'); M.set('Tuev', 'TÜV'); M.set('buero', 'Büro'); M.set('Paie-Signal', 'Lohn-Signal');
+   /* Schritte, die im Katalog nur mit ihrem technischen Namen stehen ; „Miete glocke“ heißt „Glocke: Miete“ */
+-  const GANZ = new Map([['fuehrerschein_erneuern (Kern)', 'Führerschein erneuern'], ['fuehrerschein_einsaetze_sichern (einsatzleiter)', 'Einsätze ohne gültigen Führerschein sichern'], ['materialrueckgabe_erneuern (Kern)', 'Materialrückgabe erneuern'], ['materialrueckgabe_einsaetze_sichern (einsatzleiter)', 'Einsätze bei der Materialrückgabe sichern'], ['nachweis_erneuern (Kern)', 'Nachweis erneuern'], ['nachweis_einsaetze_sichern (einsatzleiter)', 'Einsätze ohne gültigen Nachweis sichern'], ['tuev_erneuern (Kern)', 'TÜV erneuern'], ['tuev_einsaetze_sichern (einsatzleiter)', 'Einsätze ohne gültigen TÜV sichern'], ['ersatz_schichten_suchen (Kern)', 'Ersatz für die Schichten suchen'], ['ersatz_nachweis_pruefen (einsatzleiter)', 'Nachweise des Ersatzes prüfen'], ['Tuev60glocke', 'Glocke: TÜV in 60 Tagen'], ['Tuev sortie', 'TÜV: Meldung zurückziehen'], ['Kw fehlt buero', 'KW fehlt: Büro'], ['Plan aenderung melden', 'Planänderung melden']]);
++  const GANZ = new Map([...(typeof TITEL_KLAR !== 'undefined' ? TITEL_KLAR : []), ['fuehrerschein_erneuern (Kern)', 'Führerschein erneuern'], ['fuehrerschein_einsaetze_sichern (einsatzleiter)', 'Einsätze ohne gültigen Führerschein sichern'], ['materialrueckgabe_erneuern (Kern)', 'Materialrückgabe erneuern'], ['materialrueckgabe_einsaetze_sichern (einsatzleiter)', 'Einsätze bei der Materialrückgabe sichern'], ['nachweis_erneuern (Kern)', 'Nachweis erneuern'], ['nachweis_einsaetze_sichern (einsatzleiter)', 'Einsätze ohne gültigen Nachweis sichern'], ['tuev_erneuern (Kern)', 'TÜV erneuern'], ['tuev_einsaetze_sichern (einsatzleiter)', 'Einsätze ohne gültigen TÜV sichern'], ['ersatz_schichten_suchen (Kern)', 'Ersatz für die Schichten suchen'], ['ersatz_nachweis_pruefen (einsatzleiter)', 'Nachweise des Ersatzes prüfen'], ['Tuev60glocke', 'Glocke: TÜV in 60 Tagen'], ['Tuev sortie', 'TÜV: Meldung zurückziehen'], ['Kw fehlt buero', 'KW fehlt: Büro'], ['Plan aenderung melden', 'Planänderung melden']]);
+   /* ohne Blick zurück im Muster: Ein iPhone vor iOS 16.4 bricht an dieser Schreibweise ab, und die ganze Seite bleibt stehen */
+   const RE1 = new RegExp('(^|[^\\p{L}\\p{N}_.])(' + [...M.keys()].sort((a, b) => b.length - a.length).join('|') + ')(?![\\p{L}\\p{N}_])', 'gu');
+   const wort = t => t.replace(RE1, (_, v, w) => v + M.get(w));

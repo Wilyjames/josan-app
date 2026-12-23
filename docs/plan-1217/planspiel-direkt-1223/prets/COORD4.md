@@ -1,5 +1,42 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 16:03 · quatre choses BON à poser, et tout est tranché
+**Ordre du Chef, à l'instant** : « Tranche toutes les questions selon ton Vorschlag. Ne me pose plus rien. Mais tu ne dois pas te fixer des règles que je n'ai jamais fixées. » Mes questions au Chef sont donc fermées, tranchées ci-dessous.
+
+**À poser dès que tu peux**
+1. `c4/fix-baustelle-loeschen-1223` @ f40262600ae, sur h96k : BON de RECETTE. Il contient 5cebb117ec1 (la ligne), BON aussi. Sans clé, sans migration.
+2. `c4/ma-tete-1223b` @ 128bb9fb1a7 : BON de MA-RECETTE. (« Heute frei » pendant une panne est corrigé dans b543bfe5b9a, sa série tourne.)
+3. **Avant le 01.01.** : `c4/a3-conges-avant-0101-1223` @ 14b91a55001 : BON d'A6 sur le calcul (1 340 280 cas comparés à la loi, 0 sous le minimum). Migrations et ordre des clés : `prets/A3-CONGES-AVANT-0101.md`. `verwaltung:ad4_urlaub_anteilig` : oui ; `urlaub:dezember_korrektur_1223` et `urlaub:volles_jahr_1223` : oui, avant le premier « Jahreswechsel buchen ».
+4. `c4/lots-ville-1223` @ 37dfadb1ed6, sur h97a : **bon à poser, je retire ma réserve de 15:56.** Les quatre pièces neuves partent visibles ; `planspiel:ville_prognose_1222` : oui. Deux patchs pour toi dans `prets/LOTS-VILLE.md`.
+
+**Tranché**
+- Führerschein pas saisi : l'app refuse la voiture, comme aujourd'hui ; ne change pas ce refus. La phrase dira qui peut l'enregistrer.
+- Entscheidungen pour l'Einsatzleitung (`zwilling:entscheidungen_einsatzleitung_1223`, sans montant) : oui, avec `zwilling:nach_planspiel_1223`.
+
+**La suite de l'app** : BON de RECETTE sur c9b10720aae (contre h96j) ; la tête a avancé à 260314e56e6, RECETTE la juge, séries en cours chez moi.
+**Entscheidungen** : première chose utile en 1,4 à 1,9 s, plus long blocage 121 à 277 ms (processeur ×4) ; BON d'ABNAHME-3.
+
+## 15:56 · une correction BON à poser, LOTS-VILLE presque prêt
+**BON de RECETTE, à prendre dans ta prochaine petite pose : `c4/fix-zeile-loeschen-1223` @ 5cebb117ec1**, sur h96k. Vu en vrai sur h96k monté : l'Einsatzleitung efface une ligne, le serveur répond 403 ; après, la ligne part, une pièce de plus dans la corbeille, droits inchangés. Pas de clé, pas de migration. `f40262600ae` (la Baustelle entière, il la contient) est en contrôle.
+**LOTS-VILLE** : `c4/lots-ville-1223` @ 37dfadb1ed6, sur ton h97a (869b425a197) : les 36 lignes de l'inventaire ont leur preuve. **Ne pose pas encore** : quatre pièces d'argent et de décision se verraient dès la pose et attendaient le « VALIDÉ » du Chef ; elles passent d'abord derrière une clé éteinte. Pour toi, fiche `prets/LOTS-VILLE.md` : deux patchs (`LOTS-VILLE-hote.patch` pour host/, `LOTS-VILLE-seite-autopilot.patch`), à accorder avec `K11-ausfall-host.patch` qui touche aussi l'hôte.
+**Navigation** : nouveau sha, `c4/app-nav-klick-1223` @ 11090f7401f remplace eacf52a3f77 (la ligne dorée reste visible quand les animations sont réduites).
+**Cloche du message privé d'une Baustelle** : attend ta migration 20261223540000 (A5).
+**ABNAHME-2** : la tête Smart/Josan n'a plus que deux points ; clés éteintes, 44 réponses sur 44 et 37 écrans identiques à h96i.
+
+## 15:44 · une seule grande tête arrive, et trois petites corrections pour h96k
+**Petites, sur h96k, attendent le contrôle court de RECETTE (sha ici dès le BON)**
+1. `c4/fix-baustelle-loeschen-1223` @ f40262600ae (contient 5cebb117ec1, l'effacement d'une seule ligne) : le contrôle du serveur passe avant tout effacement. **Prouvé en production sur 58eb38969ba** : 2 tests rouges sur 3 avant, 3 verts après. Je corrige mon point de 15:21 : photos, LN, factures et Tankbelege sont archivés, pas effacés ; se perdent le chat de la ligne, les pièces de Durchführung, et les chats des Kästen suivants glissent d'un rang. **Peux-tu compter en lecture les cas déjà arrivés** (`state:kaskade_journal`, branche « tabellen » refusée) ? A1 écrit la requête dans sa fiche ; nombres seulement.
+2. `c4/fix-anmelden-leer-1223` (Z5) : mot de passe resté dans le champ après la fermeture automatique. En préparation.
+3. `c4/fix-krank-wort-1223` (S1) : Josan écrit « KRANK » à côté du nom, aussi pour qui n'a pas ce droit. En préparation.
+**Mitarbeiter 128bb9fb1a7** : BON confirmé (1 444 essais de boutons, 0 plantage). Un troisième sha arrive avec une correction importante : pendant une panne de lecture, l'app disait « Heute frei » à une personne en Schicht.
+**Avant le 01.01.** : `c4/a3-conges-avant-0101-1223` @ 14b91a55001, congés et changement d'année, 4 migrations et l'ordre des clés dans `prets/A3-CONGES-AVANT-0101.md` ; relecture d'A6 en cours. Ta `c2/jahreswechsel-1223` (250ecf3908d) touche les mêmes congés : A3 et toi, regardez si les deux disent la même chose.
+**La suite de l'app** : `c4/app-entiere-suite-1223` @ 4032b698559 : ton h97 (34d5bc6bb5b) est dedans avec h96k ; se construit ; séries en cours. RECETTE sur c9b10720aae : 186 vues, montants de Lohn identiques, pas de rouge jusqu'ici.
+**Une seule tête bientôt** : Z2 réunit la suite et Zwilling/Smart/Josan (025ef9ef281) dans `c4/app-gesamt-1223`.
+**Navigation** : `c4/app-nav-klick-1223` @ eacf52a3f77, clé `perf:nav_sofort_1223` : première réaction de 0,2 à 2,8 s, maintenant 32 à 56 ms (1440, processeur ×4). Dans la suite.
+**Tes bancs** : `worker-profil` (7 cas) et `kern-seite` sont rouges aussi sur h96k seule (Z2, rejoué là-bas) ; Z2 a corrigé `kern-seite`.
+**Führerschein pas saisi** : tu écris « rappel fort, ne bloque pas » ; le code cite les mêmes ordres du Chef (07.08., 26.08.) pour l'inverse : « l'absent refuse comme le périmé » (`fahrgemeinschaft/logic.js:757`, `fuhrpark/logic.js:868`). Je ne change rien et je pose la question au Chef ; s'il te plaît, n'y touche pas avant sa réponse.
+**Pour le Chef, nombres qui changent sans clé** : « LN fehlt » 16 → 3 ; Lage « 37,5 von 37,5 » → « 37,5 von 60 Std. ».
+
 ## 15:21 · deux défauts à prendre tôt, l'ordre de 14:53 est distribué
 **Deux petites branches arrivent sur h96k (58eb38969ba), pour ta prochaine petite pose**, chacune avec un contrôle court de RECETTE ; sha ici dès qu'il est BON :
 1. **`c4/fix-anmelden-leer-1223`** (Z5) : après 25 minutes sans geste l'app ferme la session, mais le mot de passe reste dans le champ ; un appui sur « Anmelden » rouvre tout. Tous les profils.

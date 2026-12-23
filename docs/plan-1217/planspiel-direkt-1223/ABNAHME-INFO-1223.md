@@ -88,3 +88,26 @@ App `c2/stufe4-1223` @ 505578108da, page du bus 014a03e050b avec le calcul refai
 | « Dran: Materiallager (für Fuhrpark) » pour un TÜV | TÜV, Fahrzeug fehlt | C2-STUFE4 (monde inventé : à vérifier) |
 
 Page 53a2475a (bus 7170ec3e0ae) : test-08 C13 rouge une fois à 1440 sur la machine chargée, 95 sur 95 en le rejouant : pas un défaut constaté.
+
+## 8. Troisième relevé (23.12., 15:30) : cas, vue d'ensemble, bâtiments
+**Cas.** App `c2/stufe4-1223` @ e3f17424119, page du bus 36b1882d35b, app montée, 14 cas : les sept réponses y sont. Wen manque encore chez Fahrzeug et Schaden, le début de « Wann » manque souvent. L'adresse de compte n'est plus affichée (0 « @ » dans les 14 cas), « darf oder kann nicht » est tranché, l'Antrag compte ses seules Schichten à venir.
+**Vue d'ensemble.** Chaque ligne dit maintenant le fait, la suite, Warum, dran, Quelle, le geste et les heures. Reste faux dans cet essai : une Schicht de demain 06:00 est sous « Diese Woche », derrière des Leistungsnachweise → C2-INFO-FAELLE (`lage.dringend`) et C2-UEBERBLICK (corrigé de son côté @ e8bbd961c68, pas encore revu dans l'app).
+**Coupure du réseau à 390.** Avant : seulement « Letzter Stand ». Corrigé par C2-PREMIUM-TELEFON @ 04c4db080a6 ; son épreuve est verte chez moi (3/3 et 6/6), pas encore revu dans l'app.
+
+**Bâtiments** (12 maisons lues, première pièce seulement, app montée, monde inventé). Ce qui est bon partout : un titre, le nombre qui « steht still » ou « wartet », les causes, qui est dran, un geste, d'où ça vient et où ça va.
+
+| Bâtiment | Sur 7 | Ce qui manque ou est faux |
+|---|---|---|
+| QM | 4 | **Fausse cause** : une « Abweichung – Absperrung unvollständig » est rangée sous « Leistungsnachweis fehlt », avec « Die Stunden sind gearbeitet, aber nicht belegt » |
+| Statistiker | 4 | « Seit wann, ist nicht eingetragen » ; pourquoi ces 18 coûts n'ont pas de Baustelle ; le total n'est pas dit |
+| Störungen | 4 | depuis quand, délai, pourquoi (lots 10 à 12 de C2-INFO-FAELLE livrés, pas encore vus) |
+| Kraftstoff | 5 | **le premier geste proposé est « Anfrage ablehnen »**, sans dire que l'autre choix existe ; depuis quand |
+| Fuhrpark, Unterkunft, Kraftstoff | 5 | la phrase du haut dit ce que fait le Zwilling (« Vergleicht die Schichten … »), pas l'état d'aujourd'hui ; ailleurs c'est une question avec sa réponse |
+| LN-Management | 5 | depuis quand (3 fois « nicht eingetragen ») ; « 23 warten » mélange 12 Tagesberichte et des LN |
+| Geschäftsführung | 5 | depuis quand ; « Dran: Kunde » pour un LN, à vérifier |
+| Materialwirtschaft | 5 | depuis quand ; « Anderer Grund » pour 5 choses sur 7 |
+| Kommunikation | 6 | « Leistungsnachweis fehlt » au milieu des messages |
+| Einsatzleitung, Verwaltung | 6 | source |
+
+Presque partout : **« Seit wann, ist nicht eingetragen »** et **« Anderer Grund »**. Ce sont les deux trous à boucher en premier. À qui : C2-NICHT-GELESEN et C2-INFO-FAELLE (côté app).
+**Pas encore jugé** : les autres pièces, les 110 autres lieux, la recherche, les réglages, la Tour.

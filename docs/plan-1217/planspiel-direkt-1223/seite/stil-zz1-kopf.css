@@ -42,7 +42,12 @@ header>nav{padding:3px;border-radius:var(--r2)}header>nav button{min-height:38px
 
 @media(max-width:1240px){.wert{padding:0 12px 0 14px}}
 /* „n Änderungen ansehen“ und „Neue Daten sind da“ stehen neben den Farben, unter den Zahlen: Sie verdecken nichts */
-@media(min-width:951px){#rahmen:not(.voll) #zband .dwas,#rahmen:not(.voll) #zband .dda{left:452px;top:calc(100% + 94px);border-radius:99px;border:1px solid var(--haar);background:var(--p1);box-shadow:var(--licht),var(--hebe1);font-size:12.5px;font-weight:500;color:var(--txt)}}
+@media(min-width:951px){#rahmen:not(.voll) #zband .dwas,#rahmen:not(.voll) #zband .dda{left:452px;top:calc(100% + var(--mvb,0px) + 94px);border-radius:99px;border:1px solid var(--haar);background:var(--p1);box-shadow:var(--licht),var(--hebe1);font-size:12.5px;font-weight:500;color:var(--txt)}#zband .dlk{display:none}}
+/* schmaler: Neben den Farben ist kein Platz bis zur Tafel, dann stehen sie eine Zeile tiefer */
+@media(min-width:951px) and (max-width:1240px){#rahmen:not(.voll) #zband .dwas,#rahmen:not(.voll) #zband .dda{left:var(--a4);top:calc(100% + var(--mvb,0px) + 122px)}}
+/* Vollbild: unter den Zahlen. Liegen die Farben noch oben links (bis 1399), eine Zeile tiefer. */
+@media(min-width:951px){#rahmen.voll #zband.direkt .dwas,#rahmen.voll #zband.direkt .dda{left:var(--a4);top:calc(100% + var(--mvh,0px) + 96px);border-radius:99px;border:1px solid var(--haar);background:var(--p1);box-shadow:var(--licht),var(--hebe1);font-size:12.5px;font-weight:500;color:var(--txt)}}
+@media(min-width:951px) and (max-width:1399px) and (min-height:521px){#rahmen.voll #zband.direkt .dwas,#rahmen.voll #zband.direkt .dda{top:calc(100% + var(--mvh,0px) + 140px)}}
 
 /* ---- Schilder der Stadt: Der Name steht leise da. Nur was jetzt zählt, hat eine Fläche und seine Farbe. ---- */
 .s,.s.neb{font-size:12.5px;font-weight:500;padding:6px 8px;border:0;border-radius:var(--r1);color:#c4d3df;background:#081521cc;box-shadow:none}.s .ico{color:color-mix(in srgb,var(--t) 72%,#7f95a6);stroke-width:1.8}

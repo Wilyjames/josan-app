@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T14:38:05.331Z",
- "paket": "index-DiB1QG9k.js",
+ "am": "2026-12-23T14:55:04.494Z",
+ "paket": "index-dy07Gxge.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -2413,6 +2413,7 @@
   "fix:v2_eskalation_katalog_1219": "an",
   "fix:v2_fahrer_echt_1219": "an",
   "fix:v2_fahrzeug_kette_1223": "an",
+  "fix:v2_fahrzeug_plaetze_1222": "an",
   "fix:v2_fermeture_1219": "an",
   "fix:v2_geld_sicht_1218": "an",
   "fix:v2_glossar_leer_1219": "an",
@@ -3154,6 +3155,7 @@
   "ma:meine_meldungen_profil": "an",
   "ma:nachreichen_unklar_1130": "an",
   "ma:nav_grossziel": "an",
+  "ma:netz_stumm_1223": "an",
   "ma:nur_ansicht_ohne_tuer": "an",
   "ma:plan_nur_echter_storno": "an",
   "ma:plan_pastille_n1_1121": "an",
@@ -3426,6 +3428,7 @@
   "planspiel:pupitre_stopp_1217": "an",
   "planspiel:quartier_autopilot_1218": "an",
   "planspiel:quartiere_echt_1218": "an",
+  "planspiel:ressource_grund_1222": "an",
   "planspiel:reste_orte_1222": "an",
   "planspiel:rundgang_recette_1221": "an",
   "planspiel:seit_blick_1218": "an",
@@ -4084,6 +4087,26 @@
  },
  "funktionen": [
   {
+   "name": "notify",
+   "version": 17,
+   "am": "2026-12-23T12:35:19.981Z"
+  },
+  {
+   "name": "admin-accounts",
+   "version": 23,
+   "am": "2026-12-18T14:56:07.220Z"
+  },
+  {
+   "name": "kartenlink",
+   "version": 6,
+   "am": "2026-12-23T12:35:11.492Z"
+  },
+  {
+   "name": "konfig",
+   "version": 17,
+   "am": "2026-12-23T12:35:15.103Z"
+  },
+  {
    "name": "backfill",
    "version": 19,
    "am": "2026-11-11T23:07:05.862Z"
@@ -4117,26 +4140,6 @@
    "name": "ln-mail",
    "version": 5,
    "am": "2026-12-12T15:37:33.968Z"
-  },
-  {
-   "name": "notify",
-   "version": 17,
-   "am": "2026-12-23T12:35:19.981Z"
-  },
-  {
-   "name": "admin-accounts",
-   "version": 23,
-   "am": "2026-12-18T14:56:07.220Z"
-  },
-  {
-   "name": "kartenlink",
-   "version": 6,
-   "am": "2026-12-23T12:35:11.492Z"
-  },
-  {
-   "name": "konfig",
-   "version": 17,
-   "am": "2026-12-23T12:35:15.103Z"
   }
  ]
 }

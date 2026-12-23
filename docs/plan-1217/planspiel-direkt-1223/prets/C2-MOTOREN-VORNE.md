@@ -34,3 +34,9 @@ Vorschau et Autopilot ont la rangée de C2-PREMIUM-MODI : la mienne n'y montre q
 - « Was hält es aus? » reste sur « rechnet » plus longtemps que les autres : 33 pannes se calculent une à une. Avec des hypothèses, il ne recalcule qu'à l'ouverture de sa vue.
 - « Stimmen die Schätzungen? » n'apparaît que si l'app livre la comparaison ; pas vu avec les données inventées.
 - Pas essayé sur un vrai téléphone ni avec les vraies données.
+
+# Point 23 : tailles et texte à 200 % (même fenêtre)
+- **Trouvé** : sous 420 de large, à 951 et à 200 % (720 × 450), le texte de l'état dans la tête (« nichts wird geändert », heure de la copie, « Nicht verbunden ») se posait sur « Tour » ou sur « Vorschau ». Rien ne sortait de l'écran sur le côté.
+- **Corrigé** dans un fichier à moi, `seite/stil-zz9-z-groessen.css`. Sous 345, l'heure de la copie n'est plus dans la tête : un doigt sur le point la montre, la voix la lit.
+- **Épreuve** `abnahme/test-39-groessen.mjs`, huit tailles et six vues : 132/152 avant, 152/152 après. `test-15` 54/54 et 36/36, `test-31` 156/156. Image : `captures/premium/groessen-kopf.jpg`.
+- **Pas prouvé** : 200 % est mesuré avec le zoom du navigateur ; l'agrandissement du texte seul (réglage du téléphone) n'a pas pu être simulé ici. Le parcours au clavier a déjà son épreuve (`test-30-tastatur`), qui demande les données de l'app et s'arrête ici ; pas rejoué. Pas vu dans la page reliée à l'app.

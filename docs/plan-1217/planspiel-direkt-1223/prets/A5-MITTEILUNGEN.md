@@ -136,3 +136,11 @@ Preuve du § 6 :
 
 Tests des lots 14 à 16 : 4 604 verts dans les 390 fichiers voisins, 6 840 dans les 386 qui balaient le code. Deux rouges venaient du lot 14 (`komm-12-hotfix-seiten`, `komm-12-online`), réparés.
 Rouges qui ne viennent pas d'A5 : `lauf4/kontrollen` (a825d49a23c), `n91-euro` (bueroNachweisPdf, 7728699bedd), `referenzen20` (1608e4489b7), `maxalter-1219` (echtzeitKarte, 502db54cf6f), `netz-p6-paie-an` (nombre de migrations de Lohn). `r355` et `verw-c-sondes` demandent un build que ce banc n'a pas.
+
+## Lot 17 (8fff6b90196), Team du Mitarbeiter, sans clé
+Dix Abteilungen disaient toutes « Direkt an die Abteilung ». Chacune dit maintenant pour quoi lui écrire (« Lohn, Abrechnung, Vorschuss »). Affichage seulement ; les destinataires ne changent pas.
+Vu à 390 dans l'app montée, aucun texte coupé : `lot17-ma-390.png`. Tests du Team, du Chat et de l'app du Mitarbeiter : 889 verts, un rouge déjà connu (`ma-krank-empfaenger`, pas à A5).
+
+## Où en est A5
+Tout est poussé, rien ne tourne. À faire par d'autres : RECETTE sur les cinq clés `glocke:ma_nachricht_buero_1223`, `glocke:erledigt_sieben_1223`, `glocke:info_standard_1223`, `komm:ohne_antwort_1223`, `ln:postfach_je_baustelle_1223` ; COORD2 pour la migration 20261223540000.
+Pas fait : environ 120 sortes de cloches sans suite ni geste, et l'arrivée d'un vrai push sur un vrai téléphone.
