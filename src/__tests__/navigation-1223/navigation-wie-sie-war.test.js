@@ -20,6 +20,9 @@ describe("la navigation reste comme elle était", () => {
       _readFromFuerBank({ "smart.radar_lage": "ein" }); const vorher = [...ansichtenVon(d)];
       _readFromFuerBank(NEU); expect(ansichtenVon(d), d).toEqual(vorher);
       expect(auditProbeNav(NAV, auditProbeMenue(vorher.length ? vorher : ["lage"], d).concat(AUDIT_PROBE_ANSICHT), null), d).toBe(NAV);
+      // L'entrée « Audit-Probe » d'hier garde sa place et son nom ; aucune entrée ni aucun groupe ne s'ajoute.
+      const HIER = [["COCKPIT", [["lage", "Lage"], ["auditmappe", "Audit-Probe"], ["datencenter", "Digitaler Zwilling"]]], ["QUALITÄT", [["auditmappe", "Audit-Mappe"]]]], namen = (n) => n.map((g) => [g[0], g[1].map((x) => x[1])]);
+      expect(namen(auditProbeNav(HIER, ["lage", AUDIT_PROBE_ANSICHT], null)), d).toEqual(namen(HIER));
     }
     _readFromFuerBank({});
   });

@@ -23,6 +23,9 @@ export const LAGE_JSX_S5 = Object.freeze([
   Object.freeze(["\" data-anker={teil ? \"lage.rest\" : \"lage.schirm\"}>\n      {teil ? null : enteteVueAn(\"lage\")", "\" data-anker=\"lage.schirm\">\n      {enteteVueAn(\"lage\")"]),
   Object.freeze(["     {teil && !obenSchon ? raster : null}\n      {teil ? heuteBueroDazu(drole, mitLeitstand && leitstandAn() ? <Leitstand teil=\"rest\" faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf drole={drole} onGehZu={onGehZu} /> : null) : heuteBueroDazu(drole, (", "     {heuteBueroDazu(drole, ("]),
   Object.freeze(["     {teil ? null : raster}", "     {(heute || zeilen.length) ? (\n        <div className={\"sx-raster\" + (heute && zeilen.length ? \"\" : \" sx-raster-eins\")}>\n          {heute ? <Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} onTag={tagTuer} /> : null}\n          {zeilen.length ? <Erledigen zeilen={zeilen} onGehZu={onGehZu} {...(wahr ? { ruhig } : {})} /> : null}\n        </div>\n      ) : null}"]),
+  // « Audit-Probe » (23.12, clé josan:zwilling_eins_1223) : son chemin est le Compliance-Radar de la Lage.
+  Object.freeze(["import { auditProbeAn } from \"../auditProbeMenue.js\"; import { useRadarLage, radarLageLesen, radarRecht } from", "import { useRadarLage, radarLageLesen, radarRecht } from"]),
+  Object.freeze(["{radar && auditProbeAn(drole) && onGehZu ? <button type=\"button\" className=\"jd-g\" data-anker=\"lage.radar.alle\" onClick={() => onGehZu({ view: \"auditprobe\", anker: null })}>{tt(\"Alle Audit-Proben\")}</button> : null}</EntlastenFalte></EntlastenGruppe></NachZahlen>", "</EntlastenFalte></EntlastenGruppe></NachZahlen>"]),
 ]);
 /** Défait une liste ; une paire absente ou double : erreur. */
 export const ohneS5 = (s, liste) => liste.reduce((t, [neu, alt]) => { const x = t.split(neu); if (x.length !== 2) throw new Error(`S5-LAGE : complément trouvé ${x.length - 1} fois : ${neu.slice(0, 80)}`); return x.join(alt); }, s);
