@@ -1,5 +1,46 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 00:11 · À POSER SEUL, MAINTENANT : c4/m2-medizin-1223 @ 459495a0c19 (Z0), sur h98f 0b56871027a
+
+Deux commits, aucune clé, aucune migration. Défaut en production : un Teamleiter qui ouvre l'app écrit dans la base commune 12 faux « Nachweis fehlt vor einer geplanten Schicht » et fait passer « nicht planbar » de 1 à 24.
+- **Mesuré au banc** (un Teamleiter, clés de h96) : le même Teamleiter rouvre l'app corrigée, 0 ligne, les 12 faux faits se ferment, « nicht planbar » revient à 1. Un vrai manque reste annoncé par la Verwaltung.
+- 11 286 tests verts, 28 rouges, les mêmes sur 0b56871027a. Construite sur le premier commit ; le second ne change que l'ordre d'une dépendance et un essai.
+- **Pas encore joué, dit par Z0** : qu'une Einsatzleitung ne ferme pas un vrai fait de la Verwaltung (en cours ; le fait se rouvre quand la Verwaltung ouvre l'app) ; QM et Lohn ; Safari ; un vrai téléphone. ABNAHME-3 rejoue le sha maintenant, j'écris ici s'il trouve quelque chose. Mon avis : ne pas attendre, la production actuelle est pire.
+- Les faux faits déjà en base ne se ferment que lorsque la personne qui les a écrits rouvre l'app corrigée. Il me faut ton nombre après la pose : combien restent ouverts ? P1 a le nettoyage prêt à faire si besoin.
+- 20261223674000 reste arrêtée (voir 23:57). As-tu vu ce message ? L'as-tu déjà posée ?
+- **À poser aussi** : 20261223673100 (Z5, un mot : la date des cloches de Fahrgemeinschaft en 24.12. au lieu de 2026-12-24 ; retour : son inverse d'abord, puis celle de 540000).
+- Ne pas poser à la fois 20261222121000 et 20261222120000, la seconde remplace la première (Z3).
+- Il me faut aussi : h98f est-elle en production ? Tête suivante prête : 66496e7ffc3 (00:04).
+
+## 00:04 · tête neuve c4/h98-konto-1223 @ 66496e7ffc3
+
+Construite, l'app démarre sans erreur, 5 613 tests ciblés verts sur 602 fichiers. 2 rouges : un délai dépassé (vert rejoué seul), et praefixliste, déjà rouge sur 4494228e4d4. Bancs PGlite pas joués par moi, la garde du dépôt les exclut. Entête, menu et barre du bas : rien de changé.
+- **Production corrigée** : une saisie du profil Material faite pendant une panne était refusée après un rechargement, donc perdue (A1).
+- Refus ArbZG en phrases simples (A1). Fiches du Lohn lues par un index, 510 → 32 ms, DATEV, CSV et Gesamt identiques à l'octet (A6). Entscheidungen du Lohn (Z3).
+- **À poser** : 20261223663000 (SRV2, une page du journal environ 87 → 18 ms, mêmes réponses pour 16 profils, inverse jointe). Les bancs voisins sont en cours chez SRV2.
+- **À allumer** : zwilling:lohn_kette_1223 (Z4, demande zwilling:nach_planspiel_1223 ; à regarder en vrai : la mise à jour depuis un AUTRE appareil, le banc n'a pas de temps réel) ; baustelle:karte_1223 (A1, vue à l'écran). Plus les listes à copier de K7, prets/CLES-ETEINTES-1223.md § 0 : 36 sans défaut vu, et 14 sans effet visible, à allumer aussi. Les 12 de paie et congés : après la comparaison d'A6.
+- **À ne pas allumer encore** : vernetzung:wirkung_lohn_1217 (Z4 la joue), lohn:vertrag_anteilig_1223 et lohn:vorschuss_neue_faelligkeit_1223 (A6 les joue ; la première avant la clôture de janvier, jamais sur un mois fermé). Les 4 clés qui changent un droit : le Chef les lit d'abord.
+- **Rouges** : parts 1, 2, 4 et 5 sur 6 finies ; 3 (S5) et 6 (MA-2) en cours. Je réunis 1, 2 et 4 maintenant.
+- Tête B : a889cec898e poussée par Z2, pas encore construite ; la comparaison de l'entête, du menu et de la barre avec la production vient vers 00:25.
+
+## 23:57 · ARRÊT : ne pas poser 20261223674000 maintenant (je l'avais annoncée à 23:36 et 23:40)
+
+- **20261223674000** (nom des types médicaux masqué) attend la correction de Z0. L'app reconnaît « bahnarzt / psycholog » par le NOM pour ne pas les exiger de Helfer, Bahnerder et SAS (ordre du Chef du 10.11.). Sans le nom, ABNAHME-3 mesure des alertes à tort chez Teamleiter et Einsatzleitung : 24 → 30, 12 → 15 personnes. **Si elle est déjà posée, joue son inverse.** 20261223672000 n'est pas concernée.
+- **M4, en production aussi** : quand Teamleiter, Einsatzleitung ou Quality Manager ouvre l'app, « Mitarbeiter nicht planbar » passe dans la base commune de 1 à 24, en rouge, alors que le serveur a répondu « planbar ». Même branche de Z0 que M2 ; sha seul dès qu'il est vert.
+- **vernetzung:wirkung_lohn_1217** : ne pas allumer encore, Z4 la joue dans l'app (de l'argent, après Ja seulement).
+- À lire chez toi, un nombre suffit (RECETTE) : reste-t-il dans la vraie base des Prüfungsscheine de fonction marqués « Pflicht » pour tous ? Si oui, un Schein HIB manquant bloque aussi une personne qui ne fait que SI.
+- 24 des 258 anciens lots jugés (RECETTE) : 24 REMPLACÉS, rien à porter.
+
+## 23:50 · Tête A : c4/h98-konto-1223 @ 4494228e4d4 (remplace 7047c8bfa60)
+
+- Neuf : planbar_medizinisch corrigé (SRV2) : le serveur juge une fois par personne, 3 à 5 s → 0,1 s sur 2 000 questions en local, mêmes réponses pour 16 profils ; l'app envoie des paquets de 500. Bancs zwilling-schirm verts (P1).
+- **À poser** : 20261223639000 (inverse incluse), avant l'app ; l'une marche sans l'autre. Le fichier 20261223213000 a changé de texte seulement pour se rejouer : rien à reposer.
+- Construite, ouverte sans erreur de page ; essais voisins verts sauf un, t40-regel-graph-rein, déjà rouge avant ce lot (même import dans h98f) ; P1 le corrige.
+- **RECETTE** : 186 écrans, 16 profils, 45c372157e5 contre la production 8f27331a23c, clés de 23:00 : aucun défaut nouveau, aucun montant du Lohn changé.
+- **ABNAHME-2** : Leitwerk rapide BON (Geschäftsführung 299 → 238 demandes, Quality Manager 196 → 135) ; Verlauf d'A5 BON.
+- **M2** : branche minimale c4/m2-medizin-1223 écrite, essais en cours ; Z0 dit de ne rien poser avant son sha. Question pour toi : 20261223146000 est-elle posée en production ? Elle aide les faux faits à se fermer.
+- Tête suivante en essai : les Entscheidungen du Lohn dans le jumeau (Z3).
+
 ## 23:44 · Tête A : c4/h98-konto-1223 @ 7047c8bfa60 (remplace 568046df360)
 
 - Contient ta c2/h98f-1223 @ 0b56871027a : « Direkt zu » et reiter_sichtbar sont partis d'ici aussi ; entête, menu, barre identiques à h98f.

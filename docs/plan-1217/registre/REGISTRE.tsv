@@ -1,32 +1,27 @@
 art	name	stand	depuis	ou	lignes	texte
-lot	c4/rouges-6-1223	EN COURS	23.12. 23:06	c4/rouges-6-1223 @ 56b3dfef7d0	11	Rouges 6/6 : neuf boutons grisés disent pourquoi, un message sans emoji en dur, gardes et numéros de ligne remis à jour
-lot	c4/h98-mein-platz-1223	EN COURS	23.12. 23:10	c4/h98-mein-platz-1223 @ ae474baad02	5	Leitwerk : la liste des comptes n'est plus demandée par un profil qui ne la reçoit pas (403 chez l'Einsatzleitung)
-lot	c4/z1-platz-gesamt-1223	TÊTE	23.12. 21:30	c4/z1-platz-gesamt-1223 @ 7067da51261	5	Liste : « Fehlende Rechnungen » ne reste plus « wird geladen » pour toujours chez un profil sans Leistungsnachweise
-lot	c4/app-gesamt-1223	EN COURS	23.12. 21:14	c4/app-gesamt-1223 @ 493e00334e5	6	h99 : trois écrans du Leitwerk avec leur filet, 520400 passe à la version suivante, dates du Cockpit nommées
-lot	c4/z1-entscheidet-1223	EN COURS	23.12. 19:42	c4/z1-entscheidet-1223 @ 1fc809d9af8	21	Mein digitaler Zwilling : seul qui décide voit Ja, Nein, Einspruch ; les autres lisent « Das entscheidet: … »
-lot	c4/ma-union-1223	EN COURS	23.12. 18:40	c4/ma-union-1223 @ 15ca5eec40d	363	MA-1 : INFO-STANDARD sur Heute, Plan et Schicht (c4/ma-info-1223 @ dd85f431bff), posé sur la réunion
-lot	c4/app-srv-schnell2-lage-1223	EN COURS	23.12. 18:20	c4/app-srv-schnell2-lage-1223 @ 3c6fc18b885	21	Droits prêtés : supabase.js lançait dans le Worker sa propre lecture à la connexion ; avec la table prêtée, elle tombe aussi
-lot	c4/zwilling-neu-socle-1223	EN COURS	23.12. 18:11	c4/zwilling-neu-socle-1223 @ 846e57c7400	12	« Direkt zu », Projekte : le fichier épinglé reste à l'octet
-lot	c4/app-srv-schnell2-1223	EN COURS	23.12. 18:10	c4/app-srv-schnell2-1223 @ a8746a224a8	31	SRV2 : 20261223635000 — la migration manquante de « Meine Signale » (Unterkunft storniert, Restkosten) ; plus de 404
-lot	c4/smart-josan-lage-1223	EN COURS	23.12. 17:47	c4/smart-josan-lage-1223 @ 46e8d918a39	88	Lage : la situation en une phrase, une cause = une ligne, rangée par urgence, chaque nombre ouvre sa liste (INFO-STANDARD) ; trois phrases fausses corrigées (Rechnung avant la fin du travail, « 0 unbesetzt », Tagesplan)
-lot	c4/css-telefon-1223b	EN COURS	23.12. 17:46	c4/css-telefon-1223b @ a391ff653fc	27	Mitarbeiter, lot 3 : les écrans rares (Verlust melden en feuille, Urlaub ändern avec un vrai bouton, réactions sur une rangée, titres longs, heure des bulles à 12, touches à 44)
-lot	c4/lots-restes-1223	EN COURS	23.12. 23:17	c4/lots-restes-1223 @ 7bcbd484071	6	Ordre du Chef (23:05) : l'en-tête, le menu et la barre du bas comme en production ; « Direkt zu » et les onglets de Kommunikation en plein écran supprimés ; K11 et la vue d'avance de la Kette ne s'écrasent plus
-lot	c4/css-tout-1223	EN COURS	23.12. 23:15	c4/css-tout-1223 @ f8cf8cd816a	128	CSS lot 4 : fenêtres avec de longs noms
+lot	c4/rouges-p1-1223	EN COURS	23.12. 23:41	c4/rouges-p1-1223 @ e66e03cb25b	8	Stopp : le retour de 20261223213000 se joue de nouveau ; les trois rouges de zwilling-schirm-1223 levés
+lot	c4/rouges-2-1223	EN COURS	23.12. 23:39	c4/rouges-2-1223 @ 3f19216767a	4	Kraftstoff : dans « Beleg stellvertretend hochladen », les quatre champs sont deux par deux, à la même hauteur
+lot	c4/srv2-planbar-medizin-1223	EN COURS	23.12. 23:38	c4/srv2-planbar-medizin-1223 @ 0d7ea6224ee	47	SRV2 : planbar_medizinisch ne dépasse plus le délai (20261223639000 : 2 000 questions 5,1 s → 0,1 s) ; l'app demande par paquets de 500
+lot	c4/emoji-kraft-1223	EN COURS	23.12. 23:17	c4/emoji-kraft-1223 @ 5a4b1d8de29	6	Ordre du Chef (23:05) : l'en-tête, le menu et la barre du bas comme en production ; « Direkt zu » et les onglets de Kommunikation en plein écran supprimés ; K11 et la vue d'avance de la Kette ne s'écrasent plus
+lot	c4/css-tout-1223	EN COURS	23.12. 23:51	c4/css-tout-1223 @ 68ba1a11afb	140	CSS lot 5 : Datencenter entier, recherche alignée, chiffres et filtres sur une rangée
 lot	c4/app-css-buero-1223	EN COURS	23.12. 23:12	c4/app-css-buero-1223 @ b9c19b9046b	253	Kosten & Erlöse : la place est gardée dès la première image
-lot	c4/smart-josan-fragen-1223	EN COURS	23.12. 23:28	c4/smart-josan-fragen-1223 @ 0f5b99e2fc1	554	Josan · Lohn avec montants : pourquoi un montant a changé, Lohnsumme, Vorschüsse, Freigaben, Stundensatz
 lot	c4/ma2-reste-1223	EN COURS	23.12. 22:55	c4/ma2-reste-1223 @ 2872ad19eb2	53	Als Nächstes : heute ohne Fahrzeug, das Fahrzeug vor der PSA (orange)
+lot	c4/app-a4-ressourcen-1223	EN COURS	23.12. 22:54	c4/app-a4-ressourcen-1223 @ 8fd04c0f34c	128	Fahrgemeinschaft : « Szenario übernehmen » ne s'offre plus à qui le serveur refuse ; le droit ne change pas
+lot	c4/smart-josan-fragen-1223	EN COURS	23.12. 23:45	c4/smart-josan-fragen-1223 @ bbe71d523f1	626	Josan · Kunden, Angebote, Projektanfragen, Reklamationen ; un Stundensatz manquant se dit en tête
 lot	c4/s2-zwilling-zustaendig-1223	EN COURS	23.12. 22:31	c4/s2-zwilling-zustaendig-1223 @ 66a8687b21b	69	Wochenkontingent, question unique : le Ja échouait dans l'app montée, réparé
 lot	c4/ma-nummern-1223	EN COURS	23.12. 22:31	c4/ma-nummern-1223 @ fda4fdc78b3	3	feat(ma-plan): un numéro qui manque dit qui le saisit (la Einsatzleitung) et quoi faire si ça presse
-lot	c4/app-a4-ressourcen-1223	EN COURS	23.12. 22:54	c4/app-a4-ressourcen-1223 @ 8fd04c0f34c	128	Fahrgemeinschaft : « Szenario übernehmen » ne s'offre plus à qui le serveur refuse ; le droit ne change pas
 lot	c4/ma-sachen-lage-1223	EN COURS	23.12. 22:09	c4/ma-sachen-lage-1223 @ da5e058c008	114	MA-3 : Fahrgemeinschaft, Material et Datencenter ne disent plus 0 quand la source n'est pas lue
 lot	c4/app-a6-leitung-1223	EN COURS	23.12. 21:43	c4/app-a6-leitung-1223 @ 2a0ab3a4dec	61	Unterkunft : comptabilité lisible au téléphone, « KW 51 » au lieu de « 2026-W51 », dates entières, l'onglet ouvert reste visible
+lot	c4/app-a3-nichtgelesen-1223	EN COURS	23.12. 21:34	c4/app-a3-nichtgelesen-1223 @ 5fc134cab03	116	Source tombée : plus de faux 0 ni de « keine » sur douze profils
+lot	c4/z1-platz-gesamt-1223	EN COURS	23.12. 21:30	c4/z1-platz-gesamt-1223 @ 7067da51261	5	Liste : « Fehlende Rechnungen » ne reste plus « wird geladen » pour toujours chez un profil sans Leistungsnachweise
 lot	c4/ma-platz-ecrans-1223	EN COURS	23.12. 21:27	c4/ma-platz-ecrans-1223 @ 732688279a4	68	ma:platz_1223, Stunden : la Schicht d'aujourd'hui reste visible, seuls les jours suivants se replient
 lot	c4/app-gardes-1223	EN COURS	23.12. 21:24	c4/app-gardes-1223 @ a22b7c61549	20	Boutons grisés : le motif se lit (Autopilot, Adressen, « Was fehlt ») ; feuille critique et renvois de RECETTE-60 refaits
+lot	c4/app-gesamt-1223	EN COURS	23.12. 21:14	c4/app-gesamt-1223 @ 493e00334e5	6	h99 : trois écrans du Leitwerk avec leur filet, 520400 passe à la version suivante, dates du Cockpit nommées
 lot	c4/ma2-lage-1223	EN COURS	23.12. 21:09	c4/ma2-lage-1223 @ c502f477c8d	82	Lage : chaque bouton s'arrête sur la chose de sa carte
 lot	c4/app-a1-baustelle-1223	EN COURS	23.12. 20:47	c4/app-a1-baustelle-1223 @ 5a3621e192b	209	Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour
 lot	c4/ma-sachen-panne3-1223	EN COURS	23.12. 20:25	c4/ma-sachen-panne3-1223 @ adf1f64717f	6	Abweichung : la Begründung saisie se relit ; le refus dit « Abweichung », le mot de l'écran
-lot	c4/app-a3-nichtgelesen-1223	EN COURS	23.12. 21:34	c4/app-a3-nichtgelesen-1223 @ 5fc134cab03	116	Source tombée : plus de faux 0 ni de « keine » sur douze profils
 lot	c4/k11-versetzt-1223	EN COURS	23.12. 20:09	c4/k11-versetzt-1223 @ 3d1f24fdb1b	35	Quarante appareils : ouverture et retour du réseau décalés d'un appareil à l'autre (clé perf:geraete_versetzt_1223, AUS)
+lot	c4/z1-entscheidet-1223	EN COURS	23.12. 19:42	c4/z1-entscheidet-1223 @ 1fc809d9af8	21	Mein digitaler Zwilling : seul qui décide voit Ja, Nein, Einspruch ; les autres lisent « Das entscheidet: … »
 lot	c4/app-ma-punkte-1223	EN COURS	23.12. 19:41	c4/app-ma-punkte-1223 @ 5cc9ffc76b7	20	h98 points 6 et 8 : une date passée dit « Überfällig seit » ; une panne ouvre l'écran où la personne peut agir, sans droit de plus
 lot	c4/ma-sachen-next-1223	EN COURS	23.12. 19:41	c4/ma-sachen-next-1223 @ d03056d4a67	50	Fuhrpark, Material, cloches : profil sans compte vers sa Vertretung (migration 530000, à poser par COORD2), voiture sans période suivie, « Ist zurück », manque du plan dit une fois, Vertretung avec le profil compétent
 lot	c4/s2-uebernehmen-1223	EN COURS	23.12. 19:41	c4/s2-uebernehmen-1223 @ c95657a5c03	6	L'Einsatzleitung règle pour de vrai depuis le Leitwerk : Zuständigkeit et Verteilung lues pour qui a le droit, chaque ligne d'une maison porte sa clé, la chaîne des bancs a un seul ordre
@@ -40,16 +35,24 @@ lot	c4/app-a3-personal-1223	EN COURS	23.12. 19:00	c4/app-a3-personal-1223 @ 817e
 lot	c4/z1-rechte-1223	EN COURS	23.12. 18:51	c4/z1-rechte-1223 @ 3500d32d183	68	RECHTE-1223, Planspiel : les gestes et le catalogue rendus à la branche de COORD2, qui les porte déjà
 lot	c4/krank-morgen-1223	EN COURS	23.12. 23:26	c4/krank-morgen-1223 @ 910a2dd7889	55	Fahrgemeinschaft au bureau : une Fahrt saisie à la main n'est plus « ohne Fahrt »
 lot	c4/ablauf-anlass-1223	EN COURS	23.12. 18:48	c4/ablauf-anlass-1223 @ b82b62f13e0	27	Abläufe : un Ablauf né d'un événement nomme son chantier et son client (M5)
+lot	c4/ma-union-1223	EN COURS	23.12. 18:40	c4/ma-union-1223 @ 15ca5eec40d	363	MA-1 : INFO-STANDARD sur Heute, Plan et Schicht (c4/ma-info-1223 @ dd85f431bff), posé sur la réunion
 lot	c4/app-ma-tete-1223	EN COURS	23.12. 18:36	c4/app-ma-tete-1223 @ 879238b513c	3	fix(ma-telefon): dans un chat ouvert, l'avis passe en haut et ne couvre plus le champ
+lot	c4/app-srv-schnell2-lage-1223	EN COURS	23.12. 18:20	c4/app-srv-schnell2-lage-1223 @ 3c6fc18b885	21	Droits prêtés : supabase.js lançait dans le Worker sa propre lecture à la connexion ; avec la table prêtée, elle tombe aussi
 lot	c4/ma-nachweise-suite2-1223	EN COURS	23.12. 18:20	c4/ma-nachweise-suite2-1223 @ 997b3f596a1	25	Material erhalten ohne Netz: die Antwort wartet, bis die Schalter geladen sind, statt am alten Weg verloren zu gehen
+lot	c4/zwilling-neu-socle-1223	EN COURS	23.12. 18:11	c4/zwilling-neu-socle-1223 @ 846e57c7400	12	« Direkt zu », Projekte : le fichier épinglé reste à l'octet
+lot	c4/app-srv-schnell2-1223	EN COURS	23.12. 18:10	c4/app-srv-schnell2-1223 @ a8746a224a8	31	SRV2 : 20261223635000 — la migration manquante de « Meine Signale » (Unterkunft storniert, Restkosten) ; plus de 404
 lot	c4/app-a1-union-1223	EN COURS	23.12. 18:10	c4/app-a1-union-1223 @ da40eef3c23	6	Plan senden : das Fenster sagt, wer zurückgehalten wird, welcher Tag und welcher Nachweis
-lot	c4/zwilling-lohn-1223	EN COURS	23.12. 23:35	c4/zwilling-lohn-1223 @ 009a8d45492	257	Lohn: der Zwilling bereitet den Monat vor (vernetzung:wirkung_lohn_1217)
-lot	c4/h98-ma-lohn-1223	EN COURS	23.12. 23:21	c4/h98-ma-lohn-1223 @ 314be967fb3	52	feat(ma-lohn): son Lohn dans « Alles, was über dich läuft » — Abrechnung da ou pas, l'état de ses heures, le mois abgeschlossen ou pas, qui est dran
-lot	c4/h98-lohn-entscheidungen-1223	EN COURS	23.12. 23:30	c4/h98-lohn-entscheidungen-1223 @ dc9f8b99af6	378	Entscheidungen du Lohn montées sur la page Entscheidungen : la chaîne de Z4, le détail par cause et par Vorschuss, lues au toucher
-lot	c4/srv-medizin-filter-1223	EN COURS	23.12. 23:32	c4/srv-medizin-filter-1223 @ fc9ca822dda	39	Nom d'un type de document médical : « Pflichtuntersuchung » dans state:verwaltung sans dokumente.medizinisch.select (20261223674000)
-lot	c4/recette-phrasen-1223	EN COURS	23.12. 23:28	c4/recette-phrasen-1223 @ 35b56196099	6	Drei Sätze oben: « 1 von 4 … ist » (Verbandbuch, Durchführung, Zeiterfassung) ; trotz Krankmeldung wird die Folge für den Lohn gesagt, auch wenn nur eine der Schichten zugesagt ist
-lot	c4/klare-saetze-drei-gesten-1223	EN COURS	23.12. 23:26	c4/klare-saetze-drei-gesten-1223 @ 0e5d2e99e82	22	Verlauf de la Stadt : trois gestes d'une personne reviennent avec leur phrase (Akte, document rattaché, feuille d'une Projektierung) ; un rang repris ne prête plus le nom de la nouvelle Baustelle (ABNAHME-2)
-lot	c4/qm-reste-1223	EN COURS	23.12. 23:26	c4/qm-reste-1223 @ 8a97dc434f7	3	QM : « 247,5 » avec une virgule, et « 7 ältere Wochen » dans la ligne « Rechnung fehlt »
+lot	c4/smart-josan-lage-1223	EN COURS	23.12. 17:47	c4/smart-josan-lage-1223 @ 46e8d918a39	88	Lage : la situation en une phrase, une cause = une ligne, rangée par urgence, chaque nombre ouvre sa liste (INFO-STANDARD) ; trois phrases fausses corrigées (Rechnung avant la fin du travail, « 0 unbesetzt », Tagesplan)
+lot	c4/css-telefon-1223b	EN COURS	23.12. 17:46	c4/css-telefon-1223b @ a391ff653fc	27	Mitarbeiter, lot 3 : les écrans rares (Verlust melden en feuille, Urlaub ändern avec un vrai bouton, réactions sur une rangée, titres longs, heure des bulles à 12, touches à 44)
+lot	c4/zwilling-lohn-1223	EN COURS	23.12. 23:47	c4/zwilling-lohn-1223 @ c12c6c96198	49	Lohn-Monat bei der Lohnbuchhaltung oben in Mein Zwilling
+lot	c4/seite-app-1223	EN COURS	23.12. 23:43	c4/seite-app-1223 @ 1a052c6700e	179	Haus Lohn : la ville reçoit le mois de paie (kette1223 de Z4), mêmes droits que l'écran Lohn, jamais rangé ; les gestes ouvrent l'endroit de l'écran
+lot	c4/srv2-verlauf-brut-1223	EN COURS	23.12. 23:50	c4/srv2-verlauf-brut-1223 @ 7d41ec5c198	37	Journal : verlauf_seite_brut ne relit plus tout le journal (663000)
+lot	c4/ma-sachen-fenster-1223	EN COURS	23.12. 23:40	c4/ma-sachen-fenster-1223 @ ec0a8f569cd	133	MA-3 : les fenêtres de Material, Tanken, Fuhrpark, Fahrgemeinschaft, Datencenter et Disposition ne disent plus 0 ni « keine » d'une source non lue
+lot	c4/lohn-korrektur-1223	EN COURS	23.12. 23:47	c4/lohn-korrektur-1223 @ 1cfcf7e783a	36	Vorschuss accordé de nouveau après une reprise : nouvelle échéance (lohn:vorschuss_neue_faelligkeit_1223, éteinte) ; registres des clés refaits
+lot	c4/h98-baustelle-karte-1223	EN COURS	23.12. 23:46	c4/h98-baustelle-karte-1223 @ 6341421f3a8	210	Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour
+lot	c4/fix-plan-worte-1223	EN COURS	23.12. 23:24	c4/fix-plan-worte-1223 @ ae2f843552d	11	ArbZG : un refus se dit en mots simples (« mehr als 10 Stunden am Tag », « weniger als 11 Stunden Ruhe »), celui du serveur aussi
+lot	c4/rouges-6-1223	EN COURS	23.12. 23:06	c4/rouges-6-1223 @ 56b3dfef7d0	11	Rouges 6/6 : neuf boutons grisés disent pourquoi, un message sans emoji en dur, gardes et numéros de ligne remis à jour
+lot	c4/h98-lohn-entscheidungen-1223	EN COURS	23.12. 23:35	c4/h98-lohn-entscheidungen-1223 @ a445c2afeb8	214	Verwaltung, Stammdaten non lues : « Name nicht gelesen », plus « nicht mehr vorhanden » ; la cloche du bureau attend
 lot	c4/srv2-leitwerk-1223	EN COURS	23.12. 23:16	c4/srv2-leitwerk-1223 @ 9d6fdec0ad9	79	SRV2 : 20261223638000 — « étape Lohn » jugée une fois par étape de modèle (netz_dossier_profil_lesen 530 → 300 ms)
 lot	c4/srv2-dateien-zeiger-1223	EN COURS	23.12. 23:10	c4/srv2-dateien-zeiger-1223 @ b385ad650a7	145	SRV2 : 20261223637000 — les fichiers quittent app_state, un petit renvoi reste (clé dateien:zeiger_1223, éteinte)
 lot	c4/app-start-tete-1223	EN COURS	23.12. 20:03	c4/app-start-tete-1223 @ c2b27bca75d	98	perf:css_datei_1223 (build, éteint) : la feuille de l'app en un vrai fichier
@@ -151,20 +154,21 @@ lot	z1/rouge-t3-1213	REMPLACÉ	13.12. 17:29	z1/rouge-t3-1213 @ 7ab5e05102f	6	Con
 lot	z1/n4-modules-1213	REMPLACÉ	13.12. 15:26	z1/n4-modules-1213 @ 39f406be681	5	Contenu déjà en prod (89 à 98 % des lignes), le reste réécrit depuis : LIVRAISON-COMPLETE, table des z1/, et LOTS-OUBLIES-1221 §3.
 lot	z1/hotfix-kette-1213	REMPLACÉ	13.12. 16:28	z1/hotfix-kette-1213 @ 22bb0a23ff0	10	Contenu déjà en prod (89 à 98 % des lignes), le reste réécrit depuis : LIVRAISON-COMPLETE, table des z1/, et LOTS-OUBLIES-1221 §3.
 lot	z1/rouge-t1-1213	REMPLACÉ	13.12. 10:00	z1/rouge-t1-1213 @ 9624a01aaa0	14	Contenu déjà en prod (89 à 98 % des lignes), le reste réécrit depuis : LIVRAISON-COMPLETE, table des z1/, et LOTS-OUBLIES-1221 §3.
-fiche	komm-reiter-sichtbar-1223	TÊTE	23.12. 17:44	c4/rouges-6-1223 @ 56b3dfef7d0		
-fiche	ui-direkt-zu-1223	TÊTE	23.12. 17:44	c4/rouges-6-1223 @ 56b3dfef7d0		
-fiche	zwilling-rechte-geliehen-1223	EN COURS	23.12. 18:20	c4/rouges-5-1223 @ d353c8665d1		
-fiche	antraege-ersatz-oben-1223	EN COURS	23.12. 19:52	c4/emoji-kraft-1223 @ 5a4b1d8de29		
-fiche	baustelle-karte-1223	EN COURS	23.12. 20:47	c4/emoji-kraft-1223 @ 5a4b1d8de29		
-fiche	css-info-unten-1223	EN COURS	23.12. 23:16	c4/emoji-kraft-1223 @ 5a4b1d8de29		
-fiche	ln-kopf-alle-baustellen-1223	EN COURS	23.12. 19:52	c4/emoji-kraft-1223 @ 5a4b1d8de29		
-fiche	ma-krank-heute-1223	EN COURS	23.12. 19:52	c4/emoji-kraft-1223 @ 5a4b1d8de29		
-fiche	ma-platz-1223	EN COURS	23.12. 20:56	c4/emoji-kraft-1223 @ 5a4b1d8de29		
-fiche	perf-geraete-versetzt-1223	EN COURS	23.12. 20:10	c4/emoji-kraft-1223 @ 5a4b1d8de29		
-fiche	planspiel-personalkosten-summe-1223	EN COURS	23.12. 21:56	c4/emoji-kraft-1223 @ 5a4b1d8de29		
-fiche	ressourcen-platz-1223	EN COURS	23.12. 21:12	c4/emoji-kraft-1223 @ 5a4b1d8de29		
-fiche	zwilling-kontingent-einmal-1223	EN COURS	23.12. 22:31	c4/emoji-kraft-1223 @ 5a4b1d8de29		
-fiche	zwilling-lohn-kette-1223	EN COURS	23.12. 23:33	c4/zwilling-lohn-1223 @ 009a8d45492		
+fiche	komm-reiter-sichtbar-1223	EN COURS	23.12. 17:44	c4/rouges-1-1223 @ a9e6b884bd7		
+fiche	ui-direkt-zu-1223	EN COURS	23.12. 17:44	c4/rouges-1-1223 @ a9e6b884bd7		
+fiche	antraege-ersatz-oben-1223	EN COURS	23.12. 19:52	c4/next-tout-1223 @ 0894e3259ee		
+fiche	baustelle-karte-1223	EN COURS	23.12. 20:47	c4/next-tout-1223 @ 0894e3259ee		
+fiche	css-info-unten-1223	EN COURS	23.12. 23:16	c4/next-tout-1223 @ 0894e3259ee		
+fiche	ln-kopf-alle-baustellen-1223	EN COURS	23.12. 19:52	c4/next-tout-1223 @ 0894e3259ee		
+fiche	ma-krank-heute-1223	EN COURS	23.12. 19:52	c4/next-tout-1223 @ 0894e3259ee		
+fiche	ma-platz-1223	EN COURS	23.12. 20:56	c4/next-tout-1223 @ 0894e3259ee		
+fiche	perf-geraete-versetzt-1223	EN COURS	23.12. 20:10	c4/next-tout-1223 @ 0894e3259ee		
+fiche	planspiel-personalkosten-summe-1223	EN COURS	23.12. 21:56	c4/next-tout-1223 @ 0894e3259ee		
+fiche	ressourcen-platz-1223	EN COURS	23.12. 21:12	c4/next-tout-1223 @ 0894e3259ee		
+fiche	zwilling-kontingent-einmal-1223	EN COURS	23.12. 22:31	c4/next-tout-1223 @ 0894e3259ee		
+fiche	zwilling-rechte-geliehen-1223	EN COURS	23.12. 18:20	c4/next-tout-1223 @ 0894e3259ee		
+fiche	lohn-vertrag-anteilig-1223	EN COURS	23.12. 23:47	c4/lohn-korrektur-1223 @ 1cfcf7e783a		
+fiche	lohn-vorschuss-neue-faelligkeit-1223	EN COURS	23.12. 23:47	c4/lohn-korrektur-1223 @ 1cfcf7e783a		
 fiche	dateien-zeiger-1223	EN COURS	23.12. 23:10	c4/srv2-dateien-zeiger-1223 @ b385ad650a7		
 fiche	perf-css-datei-1223	EN COURS	23.12. 22:07	c4/app-start-tete-1223 @ c2b27bca75d		
 fiche	perf-ma-heute-sofort-1223	EN COURS	23.12. 22:07	c4/app-start-tete-1223 @ c2b27bca75d		
@@ -246,13 +250,15 @@ migration	20261222122000_perf_zwilling_regler_lesen_1222.sql	POSÉE				Posée à
 migration	20261222123000_perf_plan_wochen_lesen_1222.sql	POSÉE				Posée à la main, sans ligne dans schema_migrations : compte3/ORDRES-C3.md l.1225, « staging puis prod » ; clé an. Je n'ai pas lu la base : COORD2 confirme et inscrit le numéro.
 migration	20261223030000_v2_erinnerungen_zurueckgezogen_1223.sql	REMPLACÉ				« N'est jamais à poser : la fonction existe déjà sous une autre forme » (AFFECTATION-1223.md l.73).
 migration	20261223150700_sakra_recht_1223.sql	CHEF				Refusé par le Chef le 23.12.2026 à 20:27 : le Sakra ne doit plus avoir le droit de corriger son Leistungsnachweis. Ne jamais poser. Droit retiré de la préproduction, jamais posé en production.
-migration	20261223635000_unterkunft_storno_rest_1223.sql	EN COURS	23.12. 18:10	c4/rouges-5-1223 @ d353c8665d1		
-migration	20261223307000_josan_vertretung_gedeckt_1223.sql	EN COURS	23.12. 22:31	c4/emoji-kraft-1223 @ 5a4b1d8de29		
-migration	20261223520400_verlauf_lohnsaetze_1223.sql	EN COURS	23.12. 18:48	c4/emoji-kraft-1223 @ 5a4b1d8de29		
-migration	20261223530000_glocke_ohne_konto_vertretung_1223.sql	EN COURS	23.12. 20:16	c4/emoji-kraft-1223 @ 5a4b1d8de29		
-migration	20261223540100_a5_planspiel_personalkosten_summe_1223.sql	EN COURS	23.12. 21:56	c4/emoji-kraft-1223 @ 5a4b1d8de29		
-migration	20261223674000_verwaltung_typ_name_medizin_1223.sql	EN COURS	23.12. 23:32	c4/h98-konto-1223 @ 568046df360		
-migration	20261223652000_jumeau_katalog_vertragsdaten_1223.sql	POSÉE	23.12. 19:52	c4/smart-josan-fragen-1223 @ 0f5b99e2fc1		
+migration	20261223540200_eskalation_dokument_nennt_1223.sql	SANS DÉCISION				dans le code en production, pas posée en production ; staging : non
+migration	20261223639000_planbar_medizin_tranchen_1223.sql	POSÉE	23.12. 23:38	c4/rouges-2-1223 @ 3f19216767a		
+migration	20261223307000_josan_vertretung_gedeckt_1223.sql	EN COURS	23.12. 22:31	c4/next-tout-1223 @ 0894e3259ee		
+migration	20261223520400_verlauf_lohnsaetze_1223.sql	EN COURS	23.12. 18:48	c4/next-tout-1223 @ 0894e3259ee		
+migration	20261223530000_glocke_ohne_konto_vertretung_1223.sql	EN COURS	23.12. 20:16	c4/next-tout-1223 @ 0894e3259ee		
+migration	20261223540100_a5_planspiel_personalkosten_summe_1223.sql	EN COURS	23.12. 21:56	c4/next-tout-1223 @ 0894e3259ee		
+migration	20261223635000_unterkunft_storno_rest_1223.sql	EN COURS	23.12. 18:10	c4/next-tout-1223 @ 0894e3259ee		
+migration	20261223663000_verlauf_seite_brut_schnell_1223.sql	EN COURS	23.12. 23:50	c4/srv2-verlauf-brut-1223 @ 7d41ec5c198		
+migration	20261223652000_jumeau_katalog_vertragsdaten_1223.sql	POSÉE	23.12. 19:52	c4/ma-sachen-fenster-1223 @ ec0a8f569cd		
 migration	20261223636000_netz_schutz_urteil_behalten_1223.sql	EN COURS	23.12. 23:16	c4/srv2-leitwerk-1223 @ 9d6fdec0ad9		
 migration	20261223638000_dossier_lohn_einmal_1223.sql	EN COURS	23.12. 23:16	c4/srv2-leitwerk-1223 @ 9d6fdec0ad9		
 migration	20261223637000_dateien_zeiger_1223.sql	EN COURS	23.12. 23:10	c4/srv2-dateien-zeiger-1223 @ b385ad650a7		
@@ -427,6 +433,7 @@ clé	plansperre.haupt_1223	ÉTEINTE EXPRÈS				Interrupteur que les personnes r�
 clé	lohn:ist_schritte_schreiben_1117	REMPLACÉ				Par lohn:ist_durchfuehrung_schreiben_1118 = an (fiche, ticket du 18.11.) : la Bestätigung reste au Disponent.
 clé	zeiterfassung:lage_zuerst_1223	À POSER				Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.
 clé	zeit:zf_mineurs	ÉTEINTE EXPRÈS				Verrouillée (gesperrteSchalter.js), effet de paie (EFZG).
+clé	zwilling:lohn_kette_1223	SANS DÉCISION				absente de la carte
 clé	ressourcen:info_1223	À POSER				Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.
 clé	ui:responsive_gesamt	ÉTEINTE EXPRÈS				Verrouillée ; changerait la feuille de style de toute l'app. ui:responsive_gesamt_fein, sa version prudente, est allumée.
 annonce	c4/app-a1-h98-1223	À POSER		c4/app-a1-h98-1223 @ 10df6e3602f		compte 4 : annoncé prêt après h98, entre quand COORD4 dit BON.
@@ -456,5 +463,5 @@ annonce	c3/croisement-r48-team-1219	REMPLACÉ		c3/croisement-r48-team-1219 @ 2a5
 annonce	c3/app-stand-relais-1220	ABANDONNÉ		c3/app-stand-relais-1220 @ 9800a4f7a8f		Mesuré le 20.12. : aucun gain (2,5–3,1 s sans, 2,5–3,5 s avec, un seul réveil). controle/destinations.tsv l.290, MESSAGES-C3.md l.4644.
 annonce	reprise/zwilling-vorrang-1219	ABANDONNÉ		reprise/zwilling-vorrang-1219 @ 4fefd5917ea		Voir lot c3/oubli-zwilling-vorrang-1221.
 annonce	c3/verdicts-a9-1219	MESURE		c3/verdicts-a9-1219 @ 76d2071abf1		Branche de bus (documents seuls), PRETS.md C3 17:51Z.
-fonction	backfill	ABANDONNÉ	12.11. 19:33			Seul un numéro de version a été ajouté : rien à poser.
 fonction	assistent-ki	ABANDONNÉ	13.11. 04:28			Seul un mot d'un commentaire a changé : rien à poser.
+fonction	backfill	ABANDONNÉ	12.11. 19:33			Seul un numéro de version a été ajouté : rien à poser.

@@ -87,3 +87,13 @@ COORD2 attend la requête de lecture « combien de cas changent, de combien » (
 **À ne pas faire revenir en réunissant :**
 - **20261223630000** est encore dans `app-a2-terrain-1223` et `app-a4-ressourcen-1223`. COORD2 l'a retirée : 643000 la remplace, et elle est posée.
 - **20261223420000** est encore dans `neuer-ma-1223`. P3 l'a retirée (518f59c49bb) : 205000 la remplace, et elle est posée.
+
+## Z5, 23.12. au soir
+
+| Clé | Ce que la personne voit | Décidé | Il manque |
+|---|---|---|---|
+| `ketten:ersatz_plan_senden_1223` | après le remplacement, le remplaçant reçoit son plan et peut confirmer | oui (COORD4, 20:01) | rien, BON d'ABNAHME-2 |
+| `fahrgemeinschaft:fahrer_abwesend_1223` | le conducteur est absent : ses passagers et la Dispo l'apprennent | **pas trouvé dans mes notes** | un oui ; BON de MA-RECETTE donné |
+| `fahrgemeinschaft:handfahrten_heute_1223` | « Neue Fahrt » du bureau se voit au téléphone | oui, après le BON | rien, BON donné |
+| `planung:absage_im_plan_1223` | « Kann nicht » se voit au Wochenplan | oui (COORD4, 23:14) | la pose |
+| `antraege:ersatz_oben_1223`, `ma:krank_heute_1223` | ce qui a besoin d'Ersatz en haut ; « Krank gemeldet » sur Heute | oui, après le BON | BON |
