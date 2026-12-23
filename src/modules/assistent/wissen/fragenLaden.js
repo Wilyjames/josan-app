@@ -1,5 +1,6 @@
 // JOSAN · lire ce qu'une question demande, une fois, puis la reposer (S1-FRAGEN). Deux questions en même temps partagent la même lecture.
-import { FRISCH_MS } from "../../../lib/assistent/wissen/fragen/index.js";
+/** Une lecture vaut une minute (la même durée que fragen/index.js, FRISCH_MS : le banc la tient). */
+export const FRISCH_MS = 60000;
 
 /** Le garde-manger d'un écran : `welt` se pose dans welt.fragen ; `holen(laedt, ctx, f)` lit ce qui manque et rend quand tout est arrivé. */
 export function fragenVorrat({ quellen, jetzt = () => new Date() } = {}) {

@@ -37,7 +37,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SMART_DOMAENEN, ART, STAND, MA_PROFIL, katalogFuer } from "../../../lib/smart/katalog.js";
 import { FRAGEN_NEU } from "../../../lib/smart/katalogNeu1223.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
-import { katalogLesbar as lesbarGestern } from "../../../lib/smart/katalogZiel1214.js"; import { fragenAn } from "../../../lib/assistent/wissen/fragen/schalter.js"; import { frageHatLeser } from "../../../lib/assistent/wissen/fragen/index.js";   // Z1 14.12 ; S1-FRAGEN
+import { katalogLesbar as lesbarGestern } from "../../../lib/smart/katalogZiel1214.js"; import { fragenAn } from "../../../lib/assistent/wissen/fragen/schalter.js"; import { frageHatLeser } from "../../../lib/assistent/wissen/fragen/tuer.js";   // Z1 14.12 ; S1-FRAGEN
 
 /** Le nom lisible d'un profil. Le Mitarbeiter n'est pas dans `DROLE_LABEL`
  *  (il n'est pas un profil de bureau) : il a son mot à lui. */

@@ -6,6 +6,9 @@ import { formulieren } from "../../../formulierung.js";
 import { fragenFaden } from "../../../../../modules/assistent/wissen/useFragen.js";
 import { fragenVorrat } from "../../../../../modules/assistent/wissen/fragenLaden.js";
 import { FRAGEN_SCHALTER } from "../schalter.js";
+import { fragenTuer, frageHatLeser } from "../tuer.js";
+import { FRISCH_MS, ALLE_FRAGEN } from "../index.js";
+import { FRISCH_MS as VORRAT_MS } from "../../../../../modules/assistent/wissen/fragenLaden.js";
 import { welt, quellen, JETZT } from "./welt.js";
 
 const chefin = { drole: "chefin", person: { name: "Muster Chefin" } };
@@ -14,6 +17,11 @@ afterEach(() => schalterLeserSetzen(() => ({})));
 const F1 = "Wer hat in dieser Woche zu wenig Ruhezeit?";
 
 describe("S1-FRAGEN · Einbau", () => {
+  it("die Frage vor dem Laden: sie wird danach noch einmal gestellt", async () => {
+    an(); expect(fragenTuer()).toBe(null); const faden = fragenFaden(); let n = 0;
+    expect(faden.wartet({ erkannt: false })).toBe(true); await faden.nach({ erkannt: false }, { id: "a1", nochmal: () => { n += 1; } }); expect([n, !!fragenTuer()]).toEqual([1, true]);
+    expect(VORRAT_MS).toBe(FRISCH_MS); expect(ALLE_FRAGEN.every((e) => frageHatLeser(e.id))).toBe(true);
+  });
   it("AUS: die Antwort von gestern, und das Monde bleibt dasselbe Objekt", () => {
     schalterLeserSetzen(() => ({ [FRAGEN_SCHALTER]: "ein" }));   // seul « an » exact allume
     const faden = fragenFaden(), w = welt();

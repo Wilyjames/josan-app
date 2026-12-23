@@ -53,8 +53,6 @@ export function darfFrage(id, kontext) {
   const menu = menuVon(kontext && kontext.drole), ansicht = L.ansicht || (k && k.ansicht);
   return [].concat(ansicht || []).some((a) => menu.includes(a)) && [].concat(L.auch || []).every((a) => menu.includes(a));
 }
-/** Les questions du catalogue que Josan sait vraiment répondre : pour l'écran du catalogue (« lesbar »). */
-export const frageHatLeser = (id) => !!LESER[id];
 /** La vue qui porte le droit d'une question (le Relais va au profil qui l'a). */
 export const frageAnsicht = (id) => [].concat((LESER[id] || {}).ansicht || (KATALOG.get(id) || {}).ansicht || [])[0] || null;
 

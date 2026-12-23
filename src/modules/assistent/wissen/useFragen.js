@@ -4,8 +4,9 @@
 //  AN  : la question comprise lit SEULEMENT ce qu'il lui faut (« wird gelesen … »), puis sa réponse prend la place de l'attente.
 //        La question d'avant reste en mémoire le temps de l'écran, pour « und am Samstag? ».
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { fragenAn } from "../../../lib/assistent/wissen/fragen/schalter.js";
+import { fragenTuer, fragenTuerLaden } from "../../../lib/assistent/wissen/fragen/tuer.js";
 import { fragenVorrat } from "./fragenLaden.js";
 
 /** Une source qui n'arrive jamais ne laisse pas l'écran en attente : au-delà, la réponse dit « nicht gelesen ». */
@@ -16,10 +17,11 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn } = {}) {
   return {
     an,
     welt: (w) => (an() ? { ...(w || {}), fragen: vorrat.welt, fragenVorher: vorher } : w),
-    wartet: (e) => an() && !!(e && e.laedt && e.laedt.length),
+    wartet: (e) => an() && (!fragenTuer() || !!(e && e.laedt && e.laedt.length)),
     /** Après chaque réponse : retient la question, lit ce qui manque, puis `nochmal()` la repose à la même place. */
     nach(e, { id, kontext, nochmal }) {
       if (!an() || !e) return null;
+      if (!fragenTuer()) return fragenTuerLaden().then(() => nochmal(), () => null);   // posée avant l'arrivée du morceau : reposée dès qu'il est là
       vorher = e.frageStand || null;
       if (!e.laedt || !e.laedt.length) { runden.delete(id); return null; }
       const n = (runden.get(id) || 0) + 1; if (n > RUNDEN) return null; runden.set(id, n);
@@ -28,4 +30,7 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn } = {}) {
     },
   };
 }
-export const useFragen = () => useMemo(() => fragenFaden(), []);
+export function useFragen() {
+  useEffect(() => { if (fragenAn()) fragenTuerLaden().catch(() => {}); }, []);
+  return useMemo(() => fragenFaden(), []);
+}
