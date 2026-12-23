@@ -115,7 +115,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
   // Valeur DÉRIVÉE et non un état initial : `bkonfig` qui change se voit.
   const maId = useMemo(() => {
     if (maWahl) return maWahl;
-    const mit = mitarbeiter.filter((m) => bkonfig[m.id]);
+    const mit = mitarbeiter.filter((m) => bkonfig[m.id] && !bkonfig[m.id].entfernt);
     return mit.length === 1 ? mit[0].id : "";
   }, [maWahl, mitarbeiter, bkonfig]);
   const ma = useMemo(() => mitarbeiter.find((m) => m.id === maId) || null, [mitarbeiter, maId]);

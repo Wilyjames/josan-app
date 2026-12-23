@@ -8,7 +8,8 @@ vi.mock("../../../lib/storage.js", async (echt) => ({ ...(await echt()),
 
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import { bueroKonditionAm, konditionStand, konfigImMonat } from "../bueroDatiert.js";
-import { bueroRepository, bueroStundenkonto } from "../buero.js";
+import { bueroRepository, bueroStundenkonto, bueroLohnMonat, bueroKetteStundenProTag } from "../buero.js";
+import { nachweisReihe, kategorienAusDaten } from "../nachweis.js";
 
 const L04 = { "lohn:buero_kondition_datiert": "an" }, AN = { ...L04, "lohn:buero_kondition_monat_1223": "an" };
 beforeEach(() => { lager.w = {}; _readFromFuerBank(L04); });
@@ -62,5 +63,48 @@ describe("les écrans lisent la condition du mois", () => {
     expect(konto()).toEqual([168, 184]);
     _readFromFuerBank(AN);
     expect(konto()).toEqual([84, 184]);
+  });
+});
+
+describe("retirer la condition à partir de décembre", () => {
+  const sd = { mitarbeiter: [{ id: "b1", name: "Bea Probe", einsatzbereich: "buero", vertrag: "vollzeit_168" }], loehne: { b1: { std: 20 } } };
+  const betrag = (konfig, m) => (bueroLohnMonat([], sd, m, konfig).b1 || {}).betrag ?? null;
+  const weg = async () => { lager.w["state:buerokonfig"] = { b1: { ...okt } }; await bueroRepository.konditionEntfernen("b1", "Lohn", "Probe", "2026-12"); return bueroRepository.konfigListe(); };
+  it("AUS : novembre encore ouvert perd ses 2 000 € (le défaut)", async () => {
+    const k = await weg();
+    expect([betrag(k, "2026-11"), betrag(k, "2026-12")]).toEqual([null, null]);
+  });
+  it("AN : novembre garde ses 2 000 €, décembre n'a plus de Fixgehalt", async () => {
+    _readFromFuerBank(AN);
+    const k = await weg();
+    expect([betrag(k, "2026-11"), betrag(k, "2026-12")]).toEqual([2000, null]);
+    expect(k.b1.entfernt).toBe(true);
+  });
+  it("AN : une nouvelle condition posée après repart propre ; retirer dès le premier mois efface tout", async () => {
+    _readFromFuerBank(AN);
+    await weg(); await bueroRepository.konditionSetzen("b1", { modus: "fix", fixgehalt: 2500 }, "Lohn", "2027-01");
+    const k = (await bueroRepository.konfigListe()).b1;
+    expect(k).not.toHaveProperty("entfernt");
+    expect(lohnJe(k)).toEqual([2000, 2000, null, 2500]);
+    lager.w["state:buerokonfig"] = { b1: { ...okt } }; await bueroRepository.konditionEntfernen("b1", "Lohn", "Probe", "2026-10");
+    expect(await bueroRepository.konfigListe()).toEqual({});
+  });
+});
+
+describe("Nachweis Büro : la chaîne AZK au Soll du mois", () => {
+  const ma = { id: "b1", name: "Bea Probe", einsatzbereich: "buero", vertrag: "vollzeit_168" }, sd = { mitarbeiter: [ma], loehne: { b1: { std: 20 } } };
+  const bkonfig = { b1: { modus: "stunden", stundenTag: 6, stundenMonat: 120 } };
+  const buero = [{ maId: "b1", datum: "2026-11-02", stunden: 6, geprueft: true }, { maId: "b1", datum: "2026-12-01", stunden: 6, geprueft: true }];
+  const antraege = [{ id: "u", typ: "urlaub", status: "genehmigt", name: "Bea Probe", maId: "b1", von: "2026-11-03", bis: "2026-11-30" }];
+  const vormonat = () => { const n = nachweisReihe({ name: ma.name, sd, maId: "b1", monate: ["2026-12"], bueroSoll: 120,
+    kategorienVon: (m) => kategorienAusDaten({ monat: m, ma, antraege, buero, sd, stundenProTag: bueroKetteStundenProTag(ma, bkonfig, m) }) }); return n[0].azk.vormonat; };
+  it("20 jours d'Urlaub à 6 h : décembre s'ouvre à 46 h sous AUS, à 6 h sous AN", () => {
+    expect(vormonat()).toBe(46);
+    _readFromFuerBank(AN);
+    expect(vormonat()).toBe(6);
+  });
+  it("série PDF : le Soll de chaque page est celui de son mois", () => {
+    const n = nachweisReihe({ name: ma.name, sd, maId: "b1", monate: ["2026-11", "2026-12"], bueroSoll: (m) => (m === "2026-11" ? 80 : 120), kategorienVon: (m) => kategorienAusDaten({ monat: m, ma, antraege: [], buero, sd }) });
+    expect(n.map((x) => x.azk.soll)).toEqual([80, 120]);
   });
 });

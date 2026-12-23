@@ -1101,7 +1101,7 @@ export function nachweisReihe({ name, sd, einsaetze = [], kategorienVon = () => 
       teile.push({ bereich: "baustelle", einsaetze, kategorien: auf.baustelleKategorien, soll: null });
     }
     if (auf.hatBuero) {
-      teile.push({ bereich: "buero", einsaetze: [], kategorien: auf.bueroKategorien, soll: bueroSoll });
+      teile.push({ bereich: "buero", einsaetze: [], kategorien: auf.bueroKategorien, soll: typeof bueroSoll === "function" ? bueroSoll(monat) : bueroSoll });   // P7-LOHN : la fonction rend le Soll du mois de la page
     }
     for (const t of teile) {
       const kats = katsFuer(t.bereich, auf.nurBuero);

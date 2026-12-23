@@ -14,7 +14,8 @@ Qui : le personnel du Büro. Sens : les mois après la correction gardent le mon
 - Poser une condition pour un mois passé : elle prend sa place dans l'histoire, une condition plus tardive reste. Les champs non saisis viennent de la condition de ce mois.
 - Formulaire, calendrier Büro, colonne Büro-Soll, Stundenkonto, Nachweis Büro : la condition du mois affiché, plus la courante.
 - Nachweis Büro : la chaîne AZK et son journal comptent un jour d'absence au Soll par jour de la condition, comme le mois affiché (hier : 8 h). L'AZK Büro n'est pas payé.
-- Pas encore : le PDF du Mitarbeiter-Verlauf garde le Soll courant pour toute la série.
+- « Kondition entfernen » : retirée à partir du mois affiché ; les mois d'avant encore ouverts gardent leur condition (hier : ils la perdaient).
+- PDF du Mitarbeiter-Verlauf : le Soll de chaque page est celui de son mois.
 
 ## Avant et après (données inventées)
 Octobre 2 000 €, décembre 3 000 € déjà posé ; on corrige novembre à 2 200 €.
@@ -23,6 +24,10 @@ Octobre 2 000 €, décembre 3 000 € déjà posé ; on corrige novembre à 2 2
 |---|---|---|---|---|
 | AUS | 2 000,00 € | 2 200,00 € | 2 200,00 € | 2 200,00 € |
 | AN | 2 000,00 € | 2 200,00 € | 3 000,00 € | 3 000,00 € |
+
+On retire en décembre un Fixgehalt de 2 000 € : novembre encore ouvert passe de 2 000 € à rien sous AUS, il garde 2 000 € sous AN ; décembre n'a plus de Fixgehalt dans les deux cas.
+
+Chaîne AZK, 20 jours d'Urlaub à 6 h par jour : décembre s'ouvre à 46 h sous AUS, à 6 h sous AN.
 
 Un mois clos est refusé dans les deux cas, comme avant.
 
