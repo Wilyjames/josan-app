@@ -4,6 +4,7 @@ import fs from "node:fs";
 import MeinZwillingNeu, { MeinZwillingKarte } from "../MeinZwillingNeu.jsx";
 import { mitZwillingNeu } from "../MeinZwillingTor.jsx";
 import { wasLiegtBei } from "../../kern/liste.js";
+import { getanHeute, inhaltVon, unklareVon } from "../auftraege.js";
 import { lvSatz } from "../../kern/worte.js";
 import { BEISPIEL_JETZT, BEISPIEL_TEILE } from "../../kern/beispiel.js";
 const nichts = () => {};
@@ -51,6 +52,13 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     const x = (id, baustelle, fristIso, mehr = {}) => ({ id, sorte: "Leistungsnachweis fehlt", zustaendig: "lnb", zustand: "offen", baustelle, fristIso, titel: "x", ...mehr });
     const l = wasLiegtBei({ profil: "chefin", jetzt: BEISPIEL_JETZT, teile: { FILES: { chefin: { faelle: [{ id: "ln_fehlt:alle", regel: "ln_fehlt", text: "LN fehlen", anzahl: 16, schwere: "orange" }] } }, FAELLE: { faelle: [x("a", "Beispielheim", "2030-01-08T06:00"), x("b", "Musterstadt", "2030-01-07T06:00"), x("c", "Altdorf", "2030-01-01T06:00", { zustand: "geschlossen" })], nichtGelesen: [] } } });
     expect(l.eintraege[0]).toMatchObject({ anzahl: 16, wo: "zuerst: Musterstadt, bis Mo 07.01.2030" });
+  });
+  it("unklarer Auftrag: was, worauf, warum, wo prüfen, zwei Knöpfe; ohne Ort kein Knopf ins Leere", () => {
+    const u = unklareVon({ anzahl: 3, zeilen: [{ id: "u1", geste: "x", ablauf: "D2.ln.probe", entwurf: { id: "7", Baustelle: "Musterstadt", bis: "2030-01-09" }, ausgefuehrt_am: "2030-01-09T07:35:00Z" }, { id: "u2", geste: "y", ablauf: "D4.unbekannt.z", entwurf: {} }, { id: "u3", geste: "y", ablauf: null }] }, () => ({ text: "Nachweis anfordern" }));
+    const h = bild({ unklar: u, onKlaeren: nichts }); for (const t of ["Ist das schon passiert?", "Nachweis anfordern", "Baustelle: Musterstadt · 09.01.2030", "09.01.2030, 08:35 Uhr", "Leistungsnachweise.", "Ist erledigt", "Noch einmal ausführen", "Alle unklaren ansehen"]) expect(h).toContain(t);
+    expect(zahl(h, /data-unklar=/g)).toBe(1); expect(zahl(h, /data-geste="zn-pruefen"/g)).toBe(1); expect(inhaltVon({ id: "7", stufe: 3, art: "ln_x", Zahl: 4 })).toBe("Zahl: 4");
+    expect(bild({ unklar: null })).toContain("Nicht gelesen: Unklare Aufträge"); expect(bild({ unklar: u, onKlaeren: nichts, liste: { ...LISTE, eintraege: [], vorn: [], nichtGelesen: [], laedt: [] } })).not.toContain("Gerade liegt nichts bei dir."); expect(bild()).not.toContain("zn.unklar");
+    expect(getanHeute([{ id: "g", geste: "x", status: "ausgefuehrt", ausgefuehrt_am: "2030-01-09T08:00:00Z", ergebnis: { geklaert: "erledigt" } }], "2030-01-09", () => ({ text: "t", rueckgaengig: nichts }))[0]).toMatchObject({ rueck: false, geklaert: true });
   });
   it("Schlüssel AUS, ohne Büroprofil: genau der Schirm von gestern, nichts wird gelesen", () => {
     const Alt = (p) => <i>{JSON.stringify(p)}</i>, porten = new Proxy({}, { get: () => { throw new Error("gelesen"); } });

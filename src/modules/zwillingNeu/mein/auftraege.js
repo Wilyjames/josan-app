@@ -41,7 +41,7 @@ export function getanHeute(liste, heute, gesteVon = () => null) {
   if (!Array.isArray(liste)) return null;
   return liste.filter((a) => a && a.status === "ausgefuehrt").map((a) => ({ a, t: teile(a.ausgefuehrt_am) })).filter((x) => x.t && x.t.tag === heute)
     .sort((x, y) => String(y.a.ausgefuehrt_am).localeCompare(String(x.a.ausgefuehrt_am)))
-    .map(({ a, t }) => { const g = gesteVon(a.geste); return { id: a.id, um: t.um, was: (g && g.text) || "Schritt ohne Beschreibung", rueck: !!(g && g.rueckgaengig), auftrag: a }; });
+    .map(({ a, t }) => { const g = gesteVon(a.geste); return { id: a.id, um: t.um, was: (g && g.text) || "Schritt ohne Beschreibung", rueck: !!(g && g.rueckgaengig) && !(a.ergebnis && a.ergebnis.geklaert), geklaert: !!(a.ergebnis && a.ergebnis.geklaert), auftrag: a }; });
 }
 /** Avec Z5 : ce qui touche cette personne, puis le reste du bureau, chacun avec son vrai nombre. → { zeilen, andere, mehr } ; mehr = faits aujourd'hui mais pas dans les 50 lus */
 export function getanAusServer(teil, heute, gesteVon, { profil = null, leitung = false } = {}) {
@@ -59,4 +59,23 @@ export async function fuerAlle(liste, f, { gleichzeitig = 1, weiter = null } = {
     if (r.includes(false)) return { fertig, offen: alle.length - fertig, gestoppt: true };
   }
   return { fertig, offen: 0, gestoppt: false };
+}
+
+// Où vérifier : le module de l'Ablauf (2e mot de son id) → l'écran et son nom. Un module sans écran sûr n'est pas ici : la carte le dit sans bouton.
+const ORT = Object.freeze({ ln: ["ln", "Leistungsnachweise"], projektierung: ["projekte", "Projekte"], projekte: ["projekte", "Projekte"], datencenter: ["datencenter", "Datencenter"], dateien: ["datencenter", "Datencenter"], antraege: ["antr", "Anträge"],
+  todo: ["todosall", "Aufgaben"], zeitbefund: ["durchfuehrung", "Durchführung"], zeitMeldung: ["durchfuehrung", "Durchführung"], notation: ["notation", "Notation"], dokumentation: ["dokumentation", "Dokumentation"], stammdaten: ["stamm", "Stammdaten"], papierkorb: ["speicher", "Papierkorb"], bestaetigung: ["plan", "Wochenplan"] });
+export function ortVon(ablauf) {
+  const [, modul = "", was = ""] = String(ablauf || "").split("."), o = was === "qmNachfassen" ? ["fuel", "Kraftstoff"] : modul === "audit" ? (/^nk/.test(was) ? ["abweichungen", "Abweichungen"] : ["auditmappe", "Audit"]) : Object.prototype.hasOwnProperty.call(ORT, modul) ? ORT[modul] : null;
+  return o && { pfad: `/${o[0]}`, name: o[1] };
+}
+/** Ce qu'un brouillon dit en mots. Un nom en minuscules est un mot du code (« fakt ») : la valeur seule, si elle parle ; un numéro interne ne sert pas à vérifier. */
+export const inhaltVon = (entwurf) => Object.entries(entwurf || {}).map(([k, v]) => {
+  const t = v == null || typeof v === "object" ? "" : String(v).trim(); if (!t || /^(id|.*_id|.*Id)$/.test(k) || /^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(t)) return "";
+  const wert = /^\d{4}-\d{2}-\d{2}$/.test(t) ? t.split("-").reverse().join(".") : t;
+  return /^[A-ZÄÖÜ]/.test(k) ? `${k}: ${wert}` : typeof v !== "string" || /[_:]/.test(t) ? "" : wert;
+}).filter(Boolean).join(" · ");
+/** Les ordres dont personne ne sait s'ils sont faits (zwilling_auftrag_unklar_lesen). null : nicht gelesen. */
+export function unklareVon(teil, gesteVon = () => null) {
+  if (!teil || !Array.isArray(teil.zeilen)) return null;
+  return { anzahl: teil.anzahl, zeilen: teil.zeilen.map((a) => { const g = gesteVon(a.geste), t = teile(a.ausgefuehrt_am || a.entschieden_am || a.erstellt_am); return { id: a.id, was: (g && g.text) || "Schritt ohne Beschreibung", worauf: inhaltVon(a.entwurf), wann: t ? `${t.tag.split("-").reverse().join(".")}, ${t.um} Uhr` : null, ort: ortVon(a.ablauf), auftrag: a }; }) };
 }

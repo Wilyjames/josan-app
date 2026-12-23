@@ -4,13 +4,13 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ZnKnopf } from "../kern/Karten.jsx";
 import { uhrzeitBerlin } from "../../zwillingRegler/vernetzung/auftragText.js";
+import { inhaltVon } from "./auftraege.js";
 import { Hinweis, Laedt, Reihe } from "./Reihe.jsx";
 
 const STAND = { einspruch_frist: "läuft von selbst", wartet_ja: "wartet auf ein Ja", vorschlag: "nur ein Vorschlag", faellig: "wird gleich ausgeführt", fehler: "nicht gelungen" };
 const ALLE = { ja: "Alle ausführen", nein: "Alle verwerfen", stopp: "Alle stoppen" };
 const FRAGE = { ja: "Alle auf einmal ausführen? Jeder lässt sich danach einzeln rückgängig machen.", nein: "Alle verwerfen? Das gilt für das ganze Büro und lässt sich nicht zurückholen.", stopp: "Alle stoppen? Der Zwilling führt sie dann nicht aus. Das gilt für das ganze Büro." };
 const EINER = { einspruch_frist: "Einspruch", wartet_ja: "Nein", vorschlag: "Verwerfen" };
-const inhalt = (a) => Object.entries(a.entwurf || {}).filter(([, v]) => v !== null && v !== "").map(([k, v]) => `${k}: ${v}`).join(" · ");
 
 function Gruppe({ g, mindestens, laeuft, laden, alle, einer }) {
   const [auf, setAuf] = useState(false), [frage, setFrage] = useState(false), [liste, setListe] = useState(undefined), [fertig, setFertig] = useState(0);
@@ -35,7 +35,7 @@ function Gruppe({ g, mindestens, laeuft, laden, alle, einer }) {
       {breit && !auf ? <button type="button" className="zn-link" data-geste="zn-ansehen" onClick={oeffnen}>{tt("Einzeln ansehen")}</button> : null}
       {viele && !breit && !frage ? <button type="button" className="zn-link" disabled={laeuft} data-geste={`zn-alle-${g.sammel}`} onClick={fragen}>{tt(ALLE[g.sammel])}</button> : null}
       {auf ? zeig === undefined ? <Laedt /> : zeig === null ? <Hinweis role="alert">{tt("Diese Aufträge ließen sich nicht lesen. Bitte noch einmal öffnen.")}</Hinweis> : <>
-        <ul className="zn-reihen">{zeig.map((a, i) => <Reihe key={a.id} data-auftrag={a.id} was={`${tt("Auftrag")} ${i + 1}`} unter={inhalt(a)}
+        <ul className="zn-reihen">{zeig.map((a, i) => <Reihe key={a.id} data-auftrag={a.id} was={`${tt("Auftrag")} ${i + 1}`} unter={inhaltVon(a.entwurf)}
           knopf={EINER[a.status] ? <span>{a.status === "wartet_ja" ? <ZnKnopf disabled={laeuft} data-geste="zn-ja" onClick={() => einer("ja", a)}>{tt("Ja, ausführen")}</ZnKnopf> : null} <ZnKnopf disabled={laeuft} data-geste="zn-nein" onClick={() => einer("nein", a)}>{tt(EINER[a.status])}</ZnKnopf></span> : null} />)}</ul>
         {zeig.length < g.anzahl ? <Hinweis>{zeig.length} {tt("von")} {g.anzahl} {tt("gelesen, die neuesten zuerst.")}</Hinweis> : null}
         <button type="button" className="zn-link" onClick={() => { setAuf(false); setListe(undefined); }}>{tt("Schließen")}</button></> : null}

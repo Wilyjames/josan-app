@@ -30,3 +30,6 @@
 @container zn (max-width:34rem){.zn[data-schirm=mein] :is(.zn-karte,.zn-gruppe)>.zn-knopf{width:calc(100% - 3.25rem)}}
 .zn-wurzel{min-width:0}
 .zn[hidden]{display:none}
+.zn-unklar{grid-template-columns:minmax(0,1fr)}
+.zn-paar{display:flex;flex-wrap:wrap;gap:.5rem}
+.zn-link.zn-inline{align-self:auto}

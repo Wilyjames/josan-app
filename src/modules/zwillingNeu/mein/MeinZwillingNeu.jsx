@@ -9,6 +9,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Zn, ZnTitel, ZnAbschnitt, ZnKnopf, ZnListe, ZnGruppen, ZnUngelesen, ZnAndere, ZnEintrag, ZnZeit } from "../kern/Karten.jsx";
 import Auftraege from "./Auftraege.jsx";
+import Unklar from "./Unklar.jsx";
 import { Hinweis, Laedt, Reihe } from "./Reihe.jsx";
 import { flaecheVon } from "./rollen.js";
 import "./mein.css";
@@ -27,7 +28,7 @@ function Jetzt({ eintraege, oeffnen }) {
 }
 
 function Getan({ getan, laeuft, onRueck }) {
-  const zeile = (g) => <Reihe key={g.id} data-getan={g.id} was={tt(g.was)} unter={`${g.um} ${tt("Uhr")}`} knopf={g.rueck ? <ZnKnopf disabled={laeuft} data-geste="zn-rueck" onClick={() => onRueck(g.auftrag)}>{tt("Rückgängig")}</ZnKnopf> : null} />;
+  const zeile = (g) => <Reihe key={g.id} data-getan={g.id} was={tt(g.was)} unter={`${g.um} ${tt("Uhr")}${g.geklaert ? ` · ${tt("von Hand als erledigt bestätigt")}` : ""}`} knopf={g.rueck ? <ZnKnopf disabled={laeuft} data-geste="zn-rueck" onClick={() => onRueck(g.auftrag)}>{tt("Rückgängig")}</ZnKnopf> : null} />;
   const andere = L(getan.andere);
   return <>
     {getan.zeilen.length ? <ul className="zn-reihen">{getan.zeilen.map(zeile)}</ul>
@@ -38,7 +39,7 @@ function Getan({ getan, laeuft, onRueck }) {
   </>;
 }
 
-export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, entscheidungen = null, weiteres = null }) {
+export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null }) {
   const [einzeln, setEinzeln] = useState(null), [entAuf, setEntAuf] = useState(false);
   // une étape d'un Ablauf s'ouvre ici même, dans son Ablauf ; tout le reste à son endroit dans l'app
   const oeffnen = (ziel, e) => { const id = ablauf && ablaufVon(e); if (!id) { onZiel(ziel, e); return; } const f = flaecheVon(wurzel.current); zurueck.current = f ? f.scrollTop : 0; setEinzeln(id); };
@@ -54,8 +55,10 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
       <ZnAbschnitt data-anker="zn.jetzt" titel={<ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>} neben={eintraege.length > zeig.length ? `${zeig.length} ${tt("von")} ${eintraege.length}` : null}>
         {meldung ? <Hinweis role={meldung.fehler ? "alert" : "status"}>{tt(meldung.text)}</Hinweis> : null}
         {liste && liste.hinweis ? <Hinweis data-anker="zn.vertretung">{tt(liste.hinweis)}</Hinweis> : null}
+        {unklar && unklar.zeilen.length ? <Unklar unklar={unklar} laeuft={laeuft} onKlaeren={onKlaeren} onZiel={onZiel} /> : null}
+        {unklar === null ? <ZnUngelesen nichtGelesen={["Unklare Aufträge"]} /> : null}
         {!liste ? <Laedt /> : eintraege.length ? <Jetzt eintraege={zeig} oeffnen={oeffnen} />
-          : <Hinweis data-anker="zn.nichts">{tt(laedt.length > 0 ? "Bisher liegt nichts bei dir. Weitere Fälle werden noch gelesen …" : nicht.length ? "Nichts offen, soweit gelesen." : "Gerade liegt nichts bei dir.")}</Hinweis>}
+          : <Hinweis data-anker="zn.nichts">{tt(laedt.length > 0 ? "Bisher liegt nichts bei dir. Weitere Fälle werden noch gelesen …" : nicht.length ? "Nichts offen, soweit gelesen." : unklar && unklar.zeilen.length ? "Sonst liegt gerade nichts bei dir." : "Gerade liegt nichts bei dir.")}</Hinweis>}
         {!alle && eintraege.length > vorn.length ? <ZnKnopf data-geste="zn-alle" onClick={() => setAlle(true)}>{tt("Alle ansehen")} ({eintraege.length})</ZnKnopf> : null}
         {von ? <Hinweis data-anker="zn.alt">{tt("Letzte Lesung")}: {von} {tt("Uhr")}</Hinweis> : <ZnZeit stand={liste && liste.stand} />}
         <ZnUngelesen nichtGelesen={nicht} laedt={laedt} />
