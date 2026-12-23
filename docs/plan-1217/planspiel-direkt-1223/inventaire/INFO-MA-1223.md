@@ -18,7 +18,7 @@ Les sept réponses : Was · Wen/wie viele · Wann · Warum · Folge · Was tun/w
 | Chat | 10 | 17 | 70 | à quoi sert l'Abteilung, dernière nouvelle |
 | **Total** | **89** | **174** | **623** | **28 %** |
 
-La cloche n'est pas comptée : le monde du banc n'y met aucune ligne au départ. Le Plan n'a que douze sortes de lignes, l'échantillon y est presque complet.
+La cloche n'est pas comptée : le monde du banc n'y met aucune ligne au départ. Le Plan n'a que onze sortes de lignes, l'échantillon y est presque complet.
 
 ## Les pires lignes, par fenêtre (à prendre dans cet ordre)
 
