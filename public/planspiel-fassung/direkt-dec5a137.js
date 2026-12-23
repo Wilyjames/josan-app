@@ -1,15 +1,19 @@
 (async()=>{
+const wortS=(a=>t=>t.includes(a)?t.replace(/\bPlan(?:)spiels(?![a-z])/g,'Leitwerks').replace(/\bPlan(?:)spiel/g,'Leitwerk'):t)('Plan'+'spiel');
 const auspacken=b=>{let aus=new Uint8Array(1<<22),n=0,pos=0,bit=0,voll=0;const hole=k=>{while(voll<k){bit|=b[pos++]<<voll;voll+=8}const v=bit&((1<<k)-1);bit>>>=k;voll-=k;return v},platz=k=>{if(n+k>aus.length){const g=new Uint8Array(aus.length*2);g.set(aus);aus=g}},baum=l=>{const z=new Uint16Array(16),o=new Uint16Array(16),s=new Uint16Array(l.length);for(const x of l)z[x]++;z[0]=0;for(let i=1;i<16;i++)o[i]=o[i-1]+z[i-1];for(let i=0;i<l.length;i++)if(l[i])s[o[l[i]]++]=i;return{z,s}},lies=t=>{let c=0,f=0,i=0;for(let k=1;k<16;k++){c|=hole(1);const z=t.z[k];if(c-z<f)return t.s[i+(c-f)];i+=z;f+=z;f<<=1;c<<=1}throw new Error('Daten')};
 const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],RF=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
 for(let ende=0;!ende;){ende=hole(1);const art=hole(2);if(!art){bit=0;voll=0;let k=b[pos]|b[pos+1]<<8;pos+=4;platz(k);while(k--)aus[n++]=b[pos++];continue}let L,D;if(art===1){const l=[];for(let i=0;i<288;i++)l.push(i<144?8:i<256?9:i<280?7:8);L=baum(l);D=baum(Array(30).fill(5))}else{const hl=hole(5)+257,hd=hole(5)+1,hc=hole(4)+4,c=Array(19).fill(0);for(let i=0;i<hc;i++)c[RF[i]]=hole(3);const C=baum(c),l=[];while(l.length<hl+hd){const s=lies(C);if(s<16)l.push(s);else{const v=s===16?l[l.length-1]:0;let k=s===16?3+hole(2):s===17?3+hole(3):11+hole(7);while(k--)l.push(v)}}L=baum(l.slice(0,hl));D=baum(l.slice(hl))}for(;;){const s=lies(L);if(s<256){platz(1);aus[n++]=s}else if(s===256)break;else{const k=LB[s-257]+hole(LE[s-257]),d=lies(D),w=DB[d]+hole(DE[d]);platz(k);for(let i=0;i<k;i++,n++)aus[n]=aus[n-w]}}}return new TextDecoder().decode(aus.subarray(0,n))};
-const holen=async t=>{const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));let x='';try{x=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}catch(e){x=''}return JSON.parse(x||auspacken(b))};
-const BUEHNE=(()=>{try{return window.parent!==window&&window.parent.PSBUEHNE||null}catch(e){return null}})();if(!BUEHNE){location.replace('/planspiel-fassung/direkt.html');return}addEventListener('unhandledrejection',e=>BUEHNE.kaputt(window,e.reason));addEventListener('error',e=>BUEHNE.kaputt(window,e.message));const CODE='9ddb7045';let DATEN,REST,ZUSATZ;try{[DATEN,REST,ZUSATZ]=await Promise.all(['d1','d2','d3'].map(i=>(t=>t.trim()[0]==='{'?JSON.parse(t):holen(t.trim()))(BUEHNE.block(window,i))))}catch(e){document.getElementById('laden').textContent='Dieser Browser ist zu alt für das Planspiel. Bitte öffne es in einem aktuellen Chrome, Edge, Firefox oder Safari.';return}
+const holen=async t=>{const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));let x='';try{x=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}catch(e){x=''}return JSON.parse(wortS(x||auspacken(b)))};
+const BUEHNE=(()=>{try{return window.parent!==window&&window.parent.PSBUEHNE||null}catch(e){return null}})();if(!BUEHNE){location.replace('/planspiel-fassung/direkt.html');return}addEventListener('unhandledrejection',e=>BUEHNE.kaputt(window,e.reason));addEventListener('error',e=>BUEHNE.kaputt(window,e.message));const CODE='02eb22b1';let DATEN,REST,ZUSATZ;try{[DATEN,REST,ZUSATZ]=await Promise.all(['d1','d2','d3'].map(i=>(t=>t.trim()[0]==='{'?JSON.parse(wortS(t)):holen(t.trim()))(BUEHNE.block(window,i))))}catch(e){document.getElementById('laden').className='';document.getElementById('laden').textContent='Dieser Browser ist zu alt für das Leitwerk. Bitte öffne es in einem aktuellen Chrome, Edge, Firefox oder Safari.';return}
 const STADT={"zw.tuerme": {"x": 1300, "y": 390, "aa": 46, "hh": 232, "f": "#9FEAFF", "art": "turm", "name": "Regler"}, "bed.gleis": {"x": 1300, "y": 689, "aa": 16, "hh": 14, "f": "#3FE0B0", "art": "sammel", "name": "Die nächsten 28 Tage"}, "prof.chefin": {"x": 468, "y": 325, "aa": 23, "hh": 82, "f": "#E8C468", "art": "profil", "name": "Geschäftsführung"}, "prof.projektmanager": {"x": 208, "y": 559, "aa": 23, "hh": 45, "f": "#6FB7FF", "art": "profil", "name": "Projektmanager"}, "prof.einsatzleiter": {"x": 780, "y": 1053, "aa": 23, "hh": 80, "f": "#56C2E6", "art": "profil", "name": "Einsatzleitung"}, "prof.verwaltung": {"x": 962, "y": 676, "aa": 20, "hh": 54, "f": "#FF9EB5", "art": "profil", "name": "Verwaltung"}, "prof.qm": {"x": 676, "y": 637, "aa": 20, "hh": 39, "f": "#C9E265", "art": "profil", "name": "QM"}, "prof.fuhrpark": {"x": 754, "y": 780, "aa": 20, "hh": 46, "f": "#FFB36B", "art": "profil", "name": "Fuhrpark"}, "prof.fahrgemeinschaft": {"x": 468, "y": 741, "aa": 20, "hh": 34, "f": "#8FE0A0", "art": "profil", "name": "Fahrgemeinschaft"}, "prof.unterkunft": {"x": 1638, "y": 676, "aa": 20, "hh": 42, "f": "#D6A5E8", "art": "profil", "name": "Unterkunft"}, "prof.material": {"x": 1924, "y": 637, "aa": 20, "hh": 46, "f": "#E3B27A", "art": "profil", "name": "Materialwirtschaft"}, "prof.kraftstoff": {"x": 1846, "y": 780, "aa": 20, "hh": 48, "f": "#FF8F7A", "art": "profil", "name": "Kraftstoff"}, "prof.master": {"x": 2132, "y": 741, "aa": 20, "hh": 64, "f": "#9FB4C8", "art": "profil", "name": "Administrator"}, "prof.statistiker": {"x": 2392, "y": 559, "aa": 23, "hh": 35, "f": "#7FD0FF", "art": "profil", "name": "Statistiker"}, "prof.lohn": {"x": 2236, "y": 923, "aa": 23, "hh": 46, "f": "#7D8590", "art": "profil", "name": "Lohnbuchhaltung"}, "prof.lnb": {"x": 1820, "y": 1053, "aa": 23, "hh": 51, "f": "#B79CFF", "art": "profil", "name": "LN-Management"}, "ort.kanal": {"x": 1300, "y": 793, "aa": 16, "hh": 118, "f": "#BFE3F5", "art": "kanal", "name": "Kommunikation"}, "prof.mitarbeiter": {"x": 1300, "y": 949, "aa": 44, "hh": 78, "f": "#FFD27A", "art": "mensch", "name": "Der Mitarbeiter"}, "prof.teamleiter": {"x": 1066, "y": 962, "aa": 23, "hh": 40, "f": "#9BD46A", "art": "profil", "name": "Teamleiter"}, "prof.sakra": {"x": 1534, "y": 962, "aa": 18, "hh": 28, "f": "#F5A66B", "art": "mensch", "name": "Sakra vor Ort"}, "bs.A": {"x": 1196, "y": 1131, "aa": 44, "hh": 84, "f": "#F2A33A", "art": "baustelle", "name": "Projekt der Woche 1"}, "bs.B": {"x": 1300, "y": 1157, "aa": 44, "hh": 84, "f": "#F2A33A", "art": "baustelle", "name": "Projekt der Woche 2"}, "bs.C": {"x": 1404, "y": 1131, "aa": 44, "hh": 84, "f": "#F2A33A", "art": "baustelle", "name": "Projekt der Woche 3"}, "g1": {"x": 234, "y": 702, "aa": 40, "hh": 14, "f": "#3FE0B0", "art": "bahnhof", "name": "Beauftragt"}, "g2": {"x": 520, "y": 845, "aa": 40, "hh": 14, "f": "#3FE0B0", "art": "bahnhof", "name": "Geplant"}, "g3": {"x": 910, "y": 1040, "aa": 40, "hh": 14, "f": "#3FE0B0", "art": "bahnhof", "name": "Bestätigt"}, "g4": {"x": 1300, "y": 1235, "aa": 40, "hh": 14, "f": "#3FE0B0", "art": "bahnhof", "name": "Durchgeführt"}, "g5": {"x": 1690, "y": 1040, "aa": 40, "hh": 14, "f": "#3FE0B0", "art": "bahnhof", "name": "Nachgewiesen"}, "g6": {"x": 2080, "y": 845, "aa": 40, "hh": 14, "f": "#3FE0B0", "art": "bahnhof", "name": "Freigegeben"}, "g7": {"x": 2366, "y": 702, "aa": 40, "hh": 14, "f": "#3FE0B0", "art": "bahnhof", "name": "Bilanz"}, "rk.stoerung": {"x": 468, "y": 1235, "aa": 20, "hh": 96, "f": "#7CC0FF", "art": "aussen", "name": "Störungen"}, "netz": {"x": 572, "y": 1560, "aa": 78, "hh": 18, "f": "#7FA0B8", "art": "boden", "name": "Netz der Abläufe"}, "kat": {"x": 936, "y": 1560, "aa": 78, "hh": 18, "f": "#7FA0B8", "art": "boden", "name": "Katalog"}, "ort.fenster": {"x": 1300, "y": 1560, "aa": 78, "hh": 18, "f": "#7FA0B8", "art": "boden", "name": "Fenster der App"}, "ort.zeit": {"x": 1664, "y": 1560, "aa": 78, "hh": 18, "f": "#7FA0B8", "art": "boden", "name": "Zeit"}, "ort.umsetzung": {"x": 2028, "y": 1560, "aa": 78, "hh": 18, "f": "#7FA0B8", "art": "boden", "name": "Werkstatt"}, "org.stimme": {"x": 1300, "y": 555, "aa": 21, "hh": 53, "f": "#9FEAFF", "art": "organ", "name": "Stimme"}, "org.sinne": {"x": 1042.1, "y": 492.9, "aa": 21, "hh": 68, "f": "#9FEAFF", "art": "organ", "name": "Sinne"}, "org.voraus": {"x": 978.3, "y": 353.2, "aa": 21, "hh": 44, "f": "#9FEAFF", "art": "organ", "name": "Vorausschau"}, "org.gedaechtnis": {"x": 1156.9, "y": 241.3, "aa": 21, "hh": 47, "f": "#9FEAFF", "art": "organ", "name": "Gedächtnis"}, "org.vorschlag": {"x": 1443.1, "y": 241.3, "aa": 21, "hh": 61, "f": "#9FEAFF", "art": "organ", "name": "Vorschläge"}, "org.sim": {"x": 1621.7, "y": 353.2, "aa": 21, "hh": 48, "f": "#9FEAFF", "art": "organ", "name": "Probe"}, "org.haende": {"x": 1557.9, "y": 492.9, "aa": 21, "hh": 63, "f": "#9FEAFF", "art": "organ", "name": "Hände"}, "bed.person_regel": {"x": 1144, "y": 767, "aa": 44, "hh": 26, "f": "#8FA6BC", "art": "bedingung", "name": "Person in Regel", "links": true, "reihe": 27.5}, "bed.einweisung": {"x": 1040, "y": 819, "aa": 44, "hh": 26, "f": "#8FA6BC", "art": "bedingung", "name": "Person eingewiesen", "links": true, "reihe": 31.5}, "bed.fahrzeug": {"x": 936, "y": 871, "aa": 44, "hh": 26, "f": "#8FA6BC", "art": "bedingung", "name": "Fahrzeug und Fahrer", "links": true, "reihe": 35.5}, "bed.fahrt": {"x": 832, "y": 923, "aa": 44, "hh": 26, "f": "#8FA6BC", "art": "bedingung", "name": "Fahrt", "links": true, "reihe": 39.5}, "bed.unterkunft": {"x": 1456, "y": 767, "aa": 44, "hh": 26, "f": "#8FA6BC", "art": "bedingung", "name": "Unterkunft", "links": false, "reihe": 27.5}, "bed.material": {"x": 1560, "y": 819, "aa": 44, "hh": 26, "f": "#8FA6BC", "art": "bedingung", "name": "Material", "links": false, "reihe": 31.5}, "bed.kraftstoff": {"x": 1664, "y": 871, "aa": 44, "hh": 26, "f": "#8FA6BC", "art": "bedingung", "name": "Kraftstoff", "links": false, "reihe": 35.5}, "bed.system": {"x": 1768, "y": 923, "aa": 44, "hh": 26, "f": "#8FA6BC", "art": "bedingung", "name": "System", "links": false, "reihe": 39.5}};
 const MODULE=[["einsatzsteuerung", "Einsatzsteuerung und Wochenplan", "prof.einsatzleiter", "Rechnet die Abdeckung der nächsten Wochen, sucht Ersatz für jeden Ausfall, prüft, ob die nächste Woche rechtzeitig fertig wird, und nennt freie Personen für eine neue Baustelle."], ["bestaetigung", "Bestätigung", "prof.einsatzleiter", "Stellt Bestätigungen mit Risiko nach vorn, nennt die Schichten, die bis Montag nicht halten, und den richtigen Zeitpunkt für die Erinnerung."], ["durchfuehrung", "Durchführung", "prof.einsatzleiter", "Vergleicht Plan und Ist, zeigt nur die Widersprüche und bereitet den Rest zur gemeinsamen Feststellung vor."], ["zeitbefund", "Zeitbefund", "prof.einsatzleiter", "Gleicht Plan, Präsenz, Check-in, Leistungsnachweis und gemeldete Stunden ab und schlägt die Freigabe vor, wenn alles übereinstimmt."], ["zeitMeldung", "Zeitmeldung", "prof.einsatzleiter", "Vergleicht jede gemeldete Zeit mit dem Plan des Tages und verfolgt sie, bis sie eingetragen ist."], ["abwesenheit", "Abwesenheit", "prof.einsatzleiter", "Zeigt zu jedem Antrag die betroffenen Schichten, die Stunden und mögliche Vertretungen, sucht Ersatz nach einer Krankmeldung und blickt vier Wochen voraus."], ["antraege", "Anträge: Tausch und Vorschuss", "prof.einsatzleiter", "Prüft bei einem Tausch Qualifikation, Einweisung und Wirkung vor der Entscheidung. Ein Vorschuss geht zum richtigen Profil, ohne Betrag."], ["dispoteam", "Dispo-Team und Nachrichten", "prof.einsatzleiter", "Hängt jede offene Anfrage an ihre nächste Schicht und stellt die dringendste nach vorn."], ["ma_heute", "Heute und Mein Zwilling", "prof.mitarbeiter", "Geht für jede Person die Schritte vor der nächsten Schicht durch und nennt nur den einen nächsten."], ["ma_einreichen", "Einreichen: Abwesenheit, Urlaub, Zeit", "prof.mitarbeiter", "Nennt zu jeder Einreichung, wer sie bearbeitet, seit wann sie wartet und welche Schichten sie berührt."], ["ma_profil", "Profil und Nachweise", "prof.mitarbeiter", "Warnt, bevor ein Nachweis abläuft, und nennt die Schichten, die daran hängen."], ["ma_kraftstoff", "Kraftstoff-Anfrage", "prof.mitarbeiter", "Rechnet den Betrag aus der geplanten Fahrt. Begründet werden muss nur eine Abweichung."], ["ma_fahrgemeinschaft", "Fahrgemeinschaft aus Sicht der Mitfahrer", "prof.mitarbeiter", "Setzt die Gruppe neu zusammen, wenn jemand nicht mitfahren kann, und nennt, wer Bescheid wissen muss."], ["ma_lesen", "Checkliste, Unterweisung, Aushang", "prof.mitarbeiter", "Macht aus jedem ungelesenen Aushang, jeder offenen Checkliste und jeder abgelaufenen Unterweisung eine rote Bedingung vor der Schicht."], ["anforderungen", "Anforderungen", "prof.mitarbeiter", "Verfolgt jede Anforderung an Mitarbeiter, bis alle geantwortet haben."], ["arbeitsunfall", "Arbeitsunfall", "prof.chefin", "Meldet einen Arbeitsunfall direkt an die Geschäftsführung: nur Tag und Baustelle, nie die Verletzung."], ["bautagebuch", "Bautagebuch", "prof.projektmanager", "Bringt jede gemeldete Behinderung zum Projekt, damit Mehrleistung oder Nachtrag rechtzeitig geprüft wird."], ["ln", "Leistungsnachweise", "prof.lnb", "Bereitet jeden Leistungsnachweis aus Plan und Durchführung vor, prüft ihn vor dem Versand und sagt, wann er zurückkommt."], ["postfach", "LN-Postfach", "prof.lnb", "Zeigt, welche Leistungsnachweise noch fehlen und wann Nachfassen wirkt."], ["projekte", "Projekte", "prof.projektmanager", "Rechnet voraus, ob die Stunden aus dem Leistungsverzeichnis bis zum Ende reichen, und meldet den Nachtrag rechtzeitig."], ["projektierung", "Projektierung", "prof.projektmanager", "Liest den Bedarf aus dem Sicherungsplan und vergleicht ihn mit dem Wochenplan."], ["anschlaege", "Anschläge", "prof.einsatzleiter", "Zeigt, wer einen Anschlag nicht gelesen hat und welche Schicht das gefährdet."], ["ablaeufe", "Abläufe", "prof.teamleiter", "Vergleicht jeden laufenden Ablauf mit seinem Modell: Verzug, übersprungene Schritte, wer aufhält."], ["ketten", "Ketten", "prof.teamleiter", "Zeigt, bei welchem Schritt eine Kette steht und warum der nächste nicht startet."], ["koordination", "Koordination", "prof.teamleiter", "Schlägt eine Aufgabe zur Abnahme vor, sobald ihre Ursache verschwunden ist."], ["aufgaben", "Aufgaben", "prof.teamleiter", "Reiht die Aufgaben nach ihrer Wirkung und misst, ob ihr Grund noch besteht."], ["tagesbericht", "Tagesbericht", "prof.teamleiter", "Füllt den Tagesbericht mit dem vor, was am letzten Arbeitstag wirklich getan wurde."], ["kraftstoff", "Kraftstoff", "prof.kraftstoff", "Vergleicht jede Tankanfrage mit der geplanten Fahrt und dem Verbrauch des Fahrzeugs."], ["zuordnung", "Kosten-Zuordnung", "prof.statistiker", "Schlägt für jede Kostenposition die Baustelle vor."], ["kosten", "Kosten je Baustelle", "prof.statistiker", "Rechnet die Kosten je Baustelle aus dem Gemessenen voraus."], ["wirtschaft", "Wirtschaftlichkeit", "prof.statistiker", "Zeigt je Baustelle, was sie bringt, gemessen und vorausgerechnet."], ["defizit", "Defizite", "prof.statistiker", "Sagt zu jedem Defizit, an welcher Stelle der Kette es entsteht."], ["monat", "Monat", "prof.statistiker", "Rechnet die Stunden des Monats bis zum letzten Tag voraus."], ["quartal", "Quartal", "prof.statistiker", "Rechnet die Stunden des Quartals bis zum letzten Tag voraus."], ["bilanz", "Bilanz", "prof.chefin", "Zählt die Stunden, die durch eine rechtzeitige Entscheidung gehalten wurden."], ["lohn", "Lohn", "g6", "Zeigt nur den Fortschritt: was die Freigabe noch aufhält. Kein Betrag, keine Person."], ["abschluss", "Monatsabschluss", "g6", "Nennt, was den Abschluss aufhält, wer es löst und an welchem Tag er möglich wird."], ["fuhrpark", "Fuhrpark", "prof.fuhrpark", "Vergleicht die Schichten der nächsten 8 Wochen mit TÜV, Führerschein und Schäden und schlägt freie Fahrzeuge vor."], ["fahrgemeinschaft", "Fahrgemeinschaft", "prof.fahrgemeinschaft", "Rechnet die Gruppen bei jeder Planänderung neu und sucht die wenigsten Kilometer."], ["material", "Material", "prof.material", "Leitet den Bedarf aus dem Plan ab, sieht den Mindestbestand voraus und holt Rückgaben am Baustellenende."], ["unterkunft", "Unterkunft", "prof.unterkunft", "Lässt Buchungen dem Plan folgen und meldet jedes bezahlte leere Bett."], ["stammdaten", "Stammdaten, Nachweise und Pflichten", "prof.verwaltung", "Hält Nachweise, Unterweisungen und Schutzausrüstung gegen den künftigen Plan. Ein Eintritt startet die Aufnahme, ein Austritt nennt die Schichten, die neu zu besetzen sind."], ["datencenter", "Datencenter und Dateien", "prof.verwaltung", "Hängt jedes neue Dokument an sein Objekt und findet die offene Anfrage, die es erfüllt."], ["audit", "Audit und Kontrollen", "prof.qm", "Misst, ob eine Abweichung nach ihrer Maßnahme wiederkommt, und schickt die Kontrolle dorthin, wo das Risiko am höchsten ist."], ["notation", "Notation", "prof.verwaltung", "Schlägt Punkte aus erfassten Fakten vor. Entschieden wird von Menschen."], ["rechte_konto", "Rechte und Konto", "prof.master", "Findet Konten ohne Personalakte und Zuständige, denen das nötige Recht fehlt."], ["verlauf", "Verlauf, Rückgängig, Papierkorb", "org.gedaechtnis", "Das Gedächtnis: nachspielen, belegen, zurücknehmen. Hier die letzten 7 Tage."], ["notifications", "Mitteilungen", "ort.kanal", "Eine Mitteilung je Ereignis und Profil, gleiche zusammengefasst, Dringendes zuerst. Ist die Abweichung erledigt, geht sie von allein aus. Du öffnest sie oben in der App über die Glocke."], ["chat", "Chat", "ort.kanal", "Hält eine Nachricht an ihrer Schicht. Ein gemeldetes Problem wird zum Ereignis, das eine Antwort braucht."], ["assistent", "Josan", "org.stimme", "Die Stimme: du fragst in eigenen Worten, er antwortet mit den Daten der App und führt erst nach deinem Ja aus."], ["erfahrung", "Smart und Erfahrung", "org.gedaechtnis", "Behält Entscheidungen und Lehren und erinnert daran, wenn dieselbe Lage wiederkommt."], ["diagnose", "Diagnose", "org.sinne", "Die Gesundheit von Josan selbst: frische Messungen, Fehler, Vorhersage gegen Ist."]];
 if(!ZUSATZ.kern){const j=Math.floor(Date.parse(BUEHNE.meta(window).gelesen)/6e4);ZUSATZ.kern={ohne:1,jetzt:j,heute:KERN.berlinTeile(j).tag}}/* Welt des Rechenkerns nicht gelesen: Die Uhr ist die der Lesung */const UM=KERN.berlinTeile(ZUSATZ.kern.jetzt).uhr,TAGH=ZUSATZ.kern.heute,TAGD=TAGH.slice(8,10)+'.'+TAGH.slice(5,7)+'.'+TAGH.slice(0,4),DATUM=TAGD,KWH=(d=>{d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5+1)/7)})(new Date(TAGH+'T00:00:00Z'));
-const VERSION="V2 · 23.12.2026 17:58 · b7cb6fe8";
+const VERSION="V2 · 23.12.2026 18:36 · bf546448";
 const LOGO='data:image/png;base64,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';
 let ATEM=performance.now();const atme=()=>performance.now()-ATEM<8?null:new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();ATEM=performance.now();r()};c.port2.postMessage(0)});
+const BAU={da:false,l:[],weg:new Set()},spaet=f=>(...a)=>{if(BAU.da)return f(...a);BAU.l.push([0,()=>f(...a)])};
+const setTimeout=(f,ms,...a)=>{const id=window.setTimeout(()=>{if(BAU.da)return f(...a);BAU.l.push([id,()=>f(...a)])},ms);return id},clearTimeout=id=>{if(!BAU.da)BAU.weg.add(id);window.clearTimeout(id)},setInterval=(f,ms,...a)=>window.setInterval(()=>{if(BAU.da)f(...a)},ms);
+const requestAnimationFrame=f=>window.requestAnimationFrame(spaet(f)),[MutationObserver,ResizeObserver,IntersectionObserver]=['MutationObserver','ResizeObserver','IntersectionObserver'].map(n=>window[n]&&class extends window[n]{constructor(f,o){super(spaet(f),o)}});
 /* ---------- Nicht gelesen: ein Teil fehlt, die Stadt bleibt offen ----------
    Fällt in der App ein Teil aus (Fälle, Motoren, Stunde, Profile, Signale, Abläufe …), kommt sein Stück von D2 leer an und steht mit seinem Grund in REST.ng.
    Hier bekommt jedes fehlende Stück seine leere Form: keine Zahl, sondern „–“, und als Satz „Nicht gelesen.“. Nie eine 0, die niemand gezählt hat.
@@ -52,8 +56,10 @@ for (const k of ['kom', 'ged', 'betr', 'bew', 'einst']) if (!ZUSATZ[k]) UNGELESE
    UNGELESEN.has('stück bew'): nicht gelesen. Das ist etwas anderes als gelesen und leer. */
 for (const k of ['kom', 'ged', 'betr', 'bew', 'einst']) if (!ZUSATZ[k]) UNGELESEN.add('stück ' + k);
 
-/* ---------- Nur ansehen: Wer darf was im Planspiel? ----------
-   Auftrag vom 23.12.2026, 14:53 (Vertrag: RECHTE-PLANSPIEL-1223.md): Jedes Profil des Büros liest das ganze Planspiel. Simulieren und übernehmen, einstellen, und das Tiefe (Soll, Abläufe, Schutzregler, Werte der Motoren, Stufen) sind eigene Rechte.
+await atme();
+
+/* ---------- Nur ansehen: Wer darf was im Leitwerk? ----------
+   Auftrag vom 23.12.2026, 14:53 (Vertrag: RECHTE-PLANSPIEL-1223.md): Jedes Profil des Büros liest das ganze Leitwerk. Simulieren und übernehmen, einstellen, und das Tiefe (Soll, Abläufe, Schutzregler, Werte der Motoren, Stufen) sind eigene Rechte.
    Die App sagt es mit den Daten:  ZUSATZ.planspielRechte = { lesen, simulieren, einstellen, tief }  (wahr oder falsch, am Server gelesen)
    und bei jeder Änderung durch den Administrator mit der Nachricht  { von: 'josan-app', art: 'rechte', planspiel: { … } }  : Sie gilt sofort und vor dem Stand der Daten.
    Fehlt ein Feld: Administrator, Geschäftsführung und Einsatzleitung wie bisher ; jedes andere Konto nur lesen, bis die App ihre Marke setzt. Ohne angemeldetes Konto (Entwurf) bleibt alles offen.
@@ -65,13 +71,15 @@ const NURLESEN = (() => {
   const zu = art => { const r = gemeldet(), i = ich(); if (r && typeof r[art] === 'boolean') return !r[art]; if (!i) return !!r; return !WER_BISHER[art].includes(i.k) && !marke(MARKE[art]); };
   const uebernehmen = () => zu('simulieren'), einstellen = () => zu('einstellen'), tief = () => zu('tief'), satz = 'Nur ansehen. Freigeben kann der Administrator.';
   /* Die Knöpfe fehlen schon in der Tafel ; käme ein Aufruf trotzdem an (Tasten, Suche), tut er nichts und sagt den Grund (wer.js). */
-  const TUER = { nehmen: uebernehmen, vorlMerk: uebernehmen, vorlWeg: uebernehmen, ja: uebernehmen, anSetz: uebernehmen, ketteAn: uebernehmen, wahlE: einstellen, dreh: einstellen, einstJa: einstellen, einstFertig: einstellen, eStd: einstellen, eStdAlle: einstellen, eDreh: einstellen, eWahl: einstellen, eAusf: einstellen, eJa: einstellen, eFertig: einstellen };
+  const TUER = { nehmen: uebernehmen, vorlMerk: uebernehmen, vorlWeg: uebernehmen, ja: uebernehmen, anSetz: uebernehmen, ketteAn: uebernehmen, wahlE: einstellen, dreh: einstellen, empNimm: einstellen, einstJa: einstellen, einstFertig: einstellen, eStd: einstellen, eStdAlle: einstellen, eDreh: einstellen, eWahl: einstellen, eAusf: einstellen, eJa: einstellen, eFertig: einstellen };
   const bild = () => [uebernehmen(), einstellen(), tief()].join();
   addEventListener('message', e => { const m = e.data; if (e.origin !== location.origin || e.source !== parent || !m || m.von !== 'josan-app' || m.art !== 'rechte' || !m.planspiel || typeof m.planspiel !== 'object') return;
     const vor = bild(); neu = Object.fromEntries(['lesen', 'simulieren', 'einstellen', 'tief'].filter(k => typeof m.planspiel[k] === 'boolean').map(k => [k, m.planspiel[k]])); if (bild() === vor || !window.FERTIG) return;
-    if ($('fenster').open && document.querySelector('#fenster :is([data-do="ja"],[data-do^="einApp"],[data-do="einstFertig"],[data-do="eFertig"])')) zuF(); tafelR(); BEI.forEach(f => { try { f(); } catch (x) { /* eine Ansicht darf die andere nicht aufhalten */ } }); toast('Der Administrator hat deine Rechte im Planspiel geändert.'); });
+    if ($('fenster').open && document.querySelector('#fenster :is([data-do="ja"],[data-do^="einApp"],[data-do="einstFertig"],[data-do="eFertig"])')) zuF(); tafelR(); BEI.forEach(f => { try { f(); } catch (x) { /* eine Ansicht darf die andere nicht aufhalten */ } }); toast('Der Administrator hat deine Rechte im Leitwerk geändert.'); });
   return { uebernehmen, einstellen, tief, satz, hinweis: `<p class="kleinp" data-nurlesen>${satz}</p>`, haelt: a => Object.hasOwn(TUER, a) && TUER[a](), BEI };
 })();
+
+await atme();
 
 /* Eine Bibliothek für Stadt und Gebäude: jede Sache sieht überall gleich aus. Bodenpunkt = 0,0. */
 const ART = { play: 'M7 4L20 12 7 20Z', pause: 'M6 5H10V19H6ZM14 5H18V19H14Z', back: 'M19 12H5M12 5L5 12 12 19', arrow: 'M5 12H19M12 5L19 12 12 19', next: 'M9 5L16 12 9 19', prev: 'M15 5L8 12 15 19', undo: 'M3 5V11H9M3 11A9 9 0 1 1 5 18', plus: 'M5 12H19M12 5V19', minus: 'M5 12H19', expand: 'M9 3H3V9M15 3H21V9M3 15V21H9M15 21H21V15', close: 'M6 6L18 18M6 18L18 6', layers: 'M12 3L22 8 12 13 2 8ZM2 12L12 17 22 12M2 16L12 21 22 16', city: 'M3 21V8H9V21M9 21V3H16V21M16 21V11H21V21M1 21H23M12 6H13M12 10H13M12 14H13', live: 'M3 12H7L10 4 14 20 17 12H21', past: 'M3 5V10H8M3 10A9 9 0 1 1 5 18M12 7V12L15 14', sim: 'M5 6H12C17 6 13 18 19 18M5 18H9M14 6H20M17 3L20 6 17 9M17 15L20 18 17 21', future: 'M2 17L9 10 13 14 22 5M15 5H22V12', user: 'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21V19Q4 14 12 14T20 19V21', users: 'M12 8A3.4 3.4 0 1 1 5.2 8A3.4 3.4 0 1 1 12 8M2 20V18.5Q2 14 8.6 14T15.2 18.500V20M15 4.900A3.400 3.400 0 0 1 15 11.200M17.500 14.400Q22 15.300 22 18.500V20', car: 'M3 17V11L6 5H18L21 11V17H3ZM3 11H21M6 14H8M16 14H18M5 17V20M19 17V20', bus: 'M4 5H20V17H4ZM4 11H20M9 5V11M15 5V11M7 17V20M17 17V20M7 14H8M16 14H17', bed: 'M3 5V20M21 13V20M3 16H21M3 12H21Q21 8 17 8H12V12M6 9A1.5 1.5 0 1 0 9 9A1.500 1.500 0 1 0 6 9', stock: 'M3 7L12 2 21 7 12 12 3 7V17L12 22 21 17V7M12 12V22M7 5L16 10', site: 'M3 16A9 9 0 0 1 9 7M15 7A9 9 0 0 1 21 16M9 12V5H15V12M2 16H22V19H2Z', doc: 'M5 3H14L19 8V21H5ZM14 3V8H19M9 12H15M9 16H14', flag: 'M5 21V4Q9 2 13 4T21 4V14Q17 16 13 14T5 14', clock: 'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 7V12L16 14', check: 'M4 12L10 18 20 6', focus: 'M3 8V3H8M16 3H21V8M3 16V21H8M16 21H21V16M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12', info: 'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V17M12 7V7.5', warn: 'M12 3L22 20H2ZM12 9V13M12 16V16.3', route: 'M7 6A2.5 2.5 0 1 1 2 6A2.5 2.5 0 1 1 7 6M7 6H17A3 3 0 0 1 17 12H7A3 3 0 0 0 7 18H17M22 18A2.5 2.5 0 1 1 17 18A2.5 2.5 0 1 1 22 18', flash: 'M14 2L4 14H11L10 22 20 10H13Z', search: 'M17 11A6 6 0 1 1 5 11A6 6 0 1 1 17 11M15.500 15.500L20 20', bell: 'M6 16V11A6 6 0 0 1 18 11V16L19.500 18H4.500ZM10 20.500A2 2 0 0 0 14 20.500', key: 'M11 9A4 4 0 1 1 3 9A4 4 0 1 1 11 9M10 11.500L20 20M17 17L19 14.800M14.500 15L16 13.300', mail: 'M3 5H21V19H3ZM3 6L12 13 21 6', phone: 'M7 2H17V22H7ZM11 18.500H13', money: 'M17 6.500A6.500 6.500 0 1 0 17 17.500M4 10.500H13M4 13.500H12', shield: 'M12 3L19 6V11.500C19 16 16 19.300 12 21 8 19.300 5 16 5 11.500V6ZM9 12L11.200 14.200 15.500 10', tool: 'M14 6A5 5 0 0 1 20 12L11 21A2.100 2.100 0 0 1 8 18L17 9M20 4L17 7 18 9 21 6', chat: 'M4 4H20V16H12L7 20V16H4Z', gear: 'M4 7H12M17 7H20M4 17H7M12 17H20M17 7A2.400 2.400 0 1 1 12.200 7A2.400 2.400 0 1 1 17 7M12 17A2.400 2.400 0 1 1 7.200 17A2.400 2.400 0 1 1 12 17', book: 'M4 5Q8 3 12 5Q16 3 20 5V19Q16 17 12 19Q8 17 4 19ZM12 5V19', chart: 'M4 20V4M4 20H20M8 16V12M12 16V8M16 16V10', camera: 'M4 8H8L10 5H14L16 8H20V19H4ZM15.500 13A3.500 3.500 0 1 1 8.500 13A3.500 3.500 0 1 1 15.500 13', receipt: 'M6 3H18V21L15 19 12 21 9 19 6 21ZM9 8H15M9 12H14', radio: 'M7 8H17V21H7ZM9 8V2M10 12H14M10 17H10.500M13.500 17H14', hand: 'M8 13V6.500a1.500 1.500 0 0 1 3 0V11m0-5.500a1.500 1.500 0 0 1 3 0V11m0-4a1.500 1.500 0 0 1 3 0v8a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.900-2.600L4.600 15a1.500 1.500 0 0 1 2.400-1.800L8 14.500', eye: 'M2 12S5.600 5.500 12 5.500 22 12 22 12 18.400 18.500 12 18.500 2 12 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12', memo: 'M19 6C19 7.600 15.900 8.800 12 8.800S5 7.600 5 6 8.100 3.200 12 3.200 19 4.400 19 6ZM5 6V12C5 13.500 8.100 14.800 12 14.800S19 13.500 19 12V6M5 12V18C5 19.500 8.100 20.800 12 20.800S19 19.500 19 18V12', cal: 'M4 5H20V20H4ZM8 3V7M16 3V7M4 10H20M8 14H11M14 14H16M8 17H10', idea: 'M3 4H21V20H3ZM7 9H17M7 13H12M14.500 14.500L16 16 19 13', lock: 'M5 10.500H19V20.500H5ZM8 10.500V8A4 4 0 0 1 16 8V10.500', gate: 'M6 20V8M3.500 20H8.500M6 10H20M10 10V13M14 10V13M18 10V13', menu: 'M4 6H20M4 12H20M4 18H20', home: 'M3 11L12 4 21 11M6 9.500V20H18V9.500', crown: 'M4 18H20M4 18L3 8 8 12 12 6 16 12 21 8 20 18', tower: 'M12 3V7M9 7H15L17 21H7ZM8.500 12H15.500M8 16H16M7 2A6 6 0 0 0 7 6M17 2A6 6 0 0 1 17 6', scale: 'M12 4V20M7 20H17M5 7H19M5 7L2.500 13H7.500ZM19 7L16.500 13H21.500Z', pin: 'M12 21S5 14.500 5 9.500A7 7 0 0 1 19 9.500C19 14.500 12 21 12 21ZM14.500 9.500A2.500 2.500 0 1 1 9.500 9.500A2.500 2.500 0 1 1 14.500 9.500', print: 'M7 9V3H17V9M5 9H19V17H5ZM7 14H17V21H7Z', fuel: 'M4 21V4H13V21M3 21H14M6 7H11V11H6ZM13 9L17 12V17A1.800 1.800 0 0 0 20.500 17V9L17 5.500' };
@@ -100,6 +108,8 @@ function Figur(art, c = FB.mint) {
     default: return schein('info');
   }
 }
+
+await atme();
 
 /* Das Gebäude im Schnitt: echte Räume, Möbel, Türen und Dinge. Eine Zeichnung für alle Häuser. */
 const Haus = (() => {
@@ -323,6 +333,8 @@ const Haus = (() => {
   return { zeichnen, stueck, TON };
 })();
 
+await atme();
+
 /* Die echten Straßen unserer Stadt: Raster 26 × 13, jede sechste Zeile ist Straße, der Fluss nur über die 8 Brücken. */
 const Wege = (() => {
   const A = 26, B = 13, MX = 1300, MY = 130, pt = (i, j) => [MX + (i - j) * A, MY + (i + j) * B], gitter = (x, y) => { const u = (x - MX) / A, v = (y - MY) / B; return [(u + v) / 2, (v - u) / 2]; };
@@ -530,6 +542,8 @@ const TITEL_KLAR = Object.entries({
   "Zuordnen periode": "Fahrzeug für den Zeitraum zuordnen",
 });
 
+await atme();
+
 /* ---------- Umlaute in den Abläufen ----------
    Der Katalog der App schreibt einen Teil seiner Namen ohne Umlaut („Buero“, „schliessen“). Hier steht jedes dieser Wörter einmal, richtig geschrieben.
    Ersetzt wird nur das ganze Wort und nur in einem Satz (mit Leerzeichen) oder in einem einzelnen Wort, das groß beginnt: Kennungen sind klein geschrieben oder tragen Punkte und bleiben, wie sie sind. Keine Regel „ue → ü“: ein Personenname bliebe sonst nicht, wie er ist.
@@ -714,15 +728,25 @@ const STAU = (() => {
   const NURZAHL = /^(?:An \d+ Stellen? geht es nicht weiter(?:, (?:\d+ warten|\d+ Sachen? (?:sind|ist) noch offen|eine wartet))?|\d+ Sachen? (?:warten|wartet|sind noch offen|ist noch offen))\.?$/, nurZahl = a => NURZAHL.test(String(a || '').trim());
   /** „Dran: Fuhrpark“, „Dran: du“, „Niemand ist genannt“ */
   const dran = o => (o.v ? 'Dran: ' + (o.v === 'Du' ? 'du' : o.v) : /[Bb]raucht deine? /.test(o.g || '') ? 'Dran: du' : 'Niemand ist genannt');
+  /* ---------- Was wird gezählt? „8 stehen still“ sagt nicht, wovon. Einerlei: „8 Schichten stehen still“ ; gemischt: „8 stehen still“ und klein darunter „6 Schichten, 2 Fahrzeuge“ ---------- */
+  const NACHU = { ln: 'Leistungsnachweis|Leistungsnachweise', bericht: 'Tagesbericht|Tagesberichte', abweichung: 'Abweichung|Abweichungen', unfall: 'Unfall|Unfälle', zuordnung: 'Kostenposten|Kostenposten', rechnung: 'Abrechnung|Abrechnungen' },
+    NACHA = { schicht: 'Schicht|Schichten', mensch: 'Person|Personen', helm: 'Person|Personen', schlaf: 'Person|Personen', wagen: 'Fahrzeug|Fahrzeuge', bus: 'Fahrzeug|Fahrzeuge', bau: 'Baustelle|Baustellen', beleg: 'Tankanfrage|Tankanfragen', brief: 'Anfrage|Anfragen', mappe: 'Dokument|Dokumente', ausweis: 'Dokument|Dokumente', paket: 'Artikel|Artikel', funk: 'Funkgerät|Funkgeräte', uhr: 'Ablauf|Abläufe', signal: 'Signal|Signale', plan: 'Projekt|Projekte', bett: 'Bett|Betten' };
+  const dingW = d => { const o = OBJ[d], q = von(d); return (/^(blatt|mappe|rechnung)$/.test(o.a) && q && NACHU[q.u]) || (/^Abwesenheit/.test(o.n || '') && 'Abwesenheit|Abwesenheiten') || (o.a === 'blatt' && /Nachweis/.test((o.q && o.q[0]) || '') && NACHU.ln) || NACHA[o.a] || 'Sache|Sachen'; };
+  /** { ein: „Schichten“ oder '' (gemischt), teile: „6 Schichten, 2 Fahrzeuge“ oder '' (einerlei) } */
+  function wovon(l) { const m = new Map(); l.forEach(d => { const w = dingW(d); m.set(w, (m.get(w) || 0) + 1); }); const t = [...m].sort((a, b) => b[1] - a[1]), w = (x, n) => x.split('|')[n === 1 ? 0 : 1]; return t.length === 1 ? { ein: w(t[0][0], t[0][1]), teile: '' } : { ein: '', teile: t.map(([x, n]) => `${tsd(n)} ${w(x, n)}`).join(', ') }; }
+  /** Der Text neben der großen Zahl: „Schichten stehen still“ ; eine Meldung und ein Hinweis nennen sich selbst */
+  const klT = (k, l) => { const t = KL[k][l.length === 1 ? 0 : 1]; if (/^(meldung|hinweis)$/.test(k)) return t; const v = wovon(l); return v.ein ? `${v.ein} ${t}` : `${t}<small>${v.teile}</small>`; };
   const wort = d => { const q = von(d), o = OBJ[d]; return !q ? '' : q.kl === 'meldung' ? (o.z === 'x' ? 'Frist vorbei' : 'nicht bestätigt') : q.kl === 'hinweis' ? 'Hinweis' : q.kl === 'termin' ? 'kommt noch' : ''; };
-  return { KL, KLR, U, von, haus, alle, einmal, raumMal, mal, malT, wer, dran, satz, sache, nurZahl, wort, gross, tsd, name: d => (von(d) ? U[von(d).u][0] : ''), hilft: d => (von(d) ? U[von(d).u][2] : '') };
+  return { KL, KLR, U, von, haus, alle, einmal, raumMal, mal, malT, wer, dran, satz, sache, nurZahl, wovon, klT, wort, gross, tsd, name: d => (von(d) ? U[von(d).u][0] : ''), hilft: d => (von(d) ? U[von(d).u][2] : '') };
 })();
 window.STAU = STAU;   // für die Proben (abnahme/test-25)
+
+await atme();
 
 /* Echte Daten der App → Häuser, Fälle, Verlauf und Motoren der Stadt. Reine Umformung, nichts Erfundenes. */
 /* OP: Die Schichten der Woche sind nicht gelesen (App: form/haeuser.js, ohnePlan). Dann sagt jeder leere Raum, der von ihnen lebt, „Nicht gelesen.“, nie „keine Schicht“. */
 const OP = DATEN.ohnePlan ? 'Nicht gelesen.' : '';
-const OBJ = DATEN.o, NAM = DATEN.n, BS = DATEN.bs, MA = DATEN.ma, RE = REST, EVT = REST.e || [], HAUS = {};
+const OBJ = DATEN.o, NAM = DATEN.n, BS = DATEN.bs, MA = DATEN.ma, RE = REST, EVT = (REST.e || []).filter(e => !/saat/i.test(REST.ar[e[6]] || '')) /* was die App nur für sich tut, ist keine Nachricht für Menschen */, HAUS = {};
 /* Eine stornierte oder ausgefallene Schicht zählt an keinem Bahnhof (wie im Wochenplan) ; sie steht weiter in der Einsatzleitung. Neuere Daten bringen sie hier gar nicht mehr mit. */
 DATEN.bahn.forEach(r => r.forEach((l, i) => { r[i] = l.filter(d => !(OBJ[d].a === 'schicht' && /^(storniert|Ausfall)$/.test((OBJ[d].w[0] || [])[1]))); }));
 /* Freigegeben: Hat die App die Freigaben nicht gelesen, steht das da und keine 0 */
@@ -789,7 +813,7 @@ const BRK = { person_regel: ['Person in Regel', 'Ist jede eingeteilte Person da 
 Object.entries(BRK).forEach(([k, [n, q, h]]) => { const { r, ng = 0, zu } = DATEN.bruecke[k], ngS = 'Bei ' + ng + ' von ' + DATEN.bahn[0].reduce((n, r) => n + r.length, 0) + ' Schichten nicht gelesen.'; HAUS['bed.' + k] = { n: 'Brücke · ' + n, q, o: 'bed.' + k, offen: 1, f: '#83baff', ein: h, aus: 'einsatzleitung', a: OP && !zu ? OP : r[1].length ? r[1].length + ' von ' + DATEN.bahn[0].reduce((n, r) => n + r.length, 0) + ' Schichten stehen vor der Schranke.' + (ng ? ' ' + ngS : '') : zu ? 'Für dein Profil nicht sichtbar.' : ng ? (r[2].length ? ngS : 'Nicht gelesen.') : r[2].length ? 'Alles frei.' : 'Für keine Schicht dieser Woche eingetragen.', r: [zim('Geprüft', 'pruef', zu ? 'Für dein Profil nicht sichtbar.' : ng ? ngS + ' Ob hier etwas fehlt, ist deshalb nicht bekannt.' : 'Hier ist nichts vorgeschrieben oder nichts eingetragen.', r[0], zu ? 'Für dein Profil nicht sichtbar.' : OP || 'Jede Schicht hat einen Eintrag.'), zim('Schranke', 'schranke', 'Fehlt etwas, bleibt die Schranke unten. Sie nennt den Grund und wer hilft.', r[1], zu ? 'Für dein Profil nicht sichtbar.' : OP ? OP : ng ? 'Nicht gelesen. Ob hier etwas liegt, ist deshalb nicht bekannt.' : 'Keine Schicht wird aufgehalten.'), zim('Frei', 'gleis', 'Diese Schichten dürfen über die Brücke.', r[2], zu ? 'Für dein Profil nicht sichtbar.' : OP ? OP : ng ? 'Nicht gelesen. Ob hier etwas liegt, ist deshalb nicht bekannt.' : 'Noch keine Schicht ist frei.')] }; HAUS['bed.' + k].r[1][5] = r[1].length ? 1 : 0; HAUS['bed.' + k].r[0][9] = 's'; HAUS['bed.' + k].r[2][9] = 'ok'; });
 /* Fundament: Abläufe, Signale, Fenster, Zeit, Werkstatt */
 const AB = RE.ab, SI = RE.si; let ABO = [], SIO = [];
-if (AB) { ABO = AB.k.map((q, i) => neu('uhr', q[0], zahl(q[2].length, 'Schritt', 'Schritte'), q[6] ? 's' : 'ok', { ab: i, k: '', g: q[6] ? 'Lohn bleibt geschlossen.' : '', w: q[2].slice(0, 9).map(([t, c]) => [t, PN[c] || 'Der Zwilling', 's']) })); }
+if (AB) { ABO = AB.k.map((q, i) => neu('uhr', q[0], zahl(q[2].length, 'Schritt', 'Schritte'), q[6] ? 's' : 'ok', { ab: i, k: '', g: q[6] ? 'Lohn bleibt geschlossen.' : '', w: q[2].slice(0, 9).map(([t, c, m]) => [t, PN[m] || PN[c] || 'Der Zwilling', 's']) })); }
 if (SI) { SIO = SI.l.map((q, i) => neu('signal', q[0], q[8] == null ? 'nicht gelesen' : q[8] ? zahl(q[8], 'offener Fall', 'offene Fälle') : 'heute still', q[8] ? 'w' : 's', { si: i, g: q[1], k: q[8] ? q[8] + ' offen' : '', v: q[3].map(c => PN[c]).filter(Boolean).join(', '), f: q[5] ? 'Frist: ' + q[5] : '' })); }
 const MODO = (AB ? AB.m : []).map(q => neu('uhr', q[0], zahl(q[3].length, 'Schritt', 'Schritte'), 'ok', { k: zahl(q[3].length, 'Schritt', 'Schritte'), g: q[1] ? 'Läuft bei: ' + q[1] + '.' : '', w: q[3].map(([t, c, f, e, st]) => [t, [PN[c] || 'Der Zwilling', f && 'Frist ' + f, st].filter(Boolean).join(' · '), 's']) }));
 const LAUF30 = (AB ? AB.l : []).map(q => neu('uhr', (q[1] >= 0 ? AB.m[q[1]][0].split(':')[0] : 'Ablauf') + (q[0] ? ' · ' + q[0].split(' · ')[0] : ''), 'Schritt ' + q[2] + ' von ' + q[3], 'x', { g: q[5].join(' '), v: q[6], k: 'Schritt ' + q[2] + ' von ' + q[3], ml: q[1], w: q[7].map(([t, c, st, f]) => [t, (PN[c] || 'Der Zwilling') + (f ? ' · ' + f : ''), st === 'fertig' ? 'ok' : st === 'jetzt' ? 'x' : 's']) }));
@@ -809,7 +833,7 @@ const fund = (id, n, q, a, r, weg) => { if (weg) r.forEach(x => { if (!x[3].leng
   fund('ort.zeit', 'Zeit', 'Was hat wann seine Frist?', ohneZeit ? 'Die Fristen sind nicht gelesen.' : K.ue + ' Sachen sind überfällig, ' + K.h[K.h.length - 1].n + ' Fristen kommen in den nächsten 90 Tagen.', [zim('Überfällig', 'schranke', 'Diese Fristen sind schon vorbei. Die älteste steht vorne.', [...new Set(fu)]), ...K.h.map(q => zim(q.t[0].toUpperCase() + q.t.slice(1), q.k === '1h' ? 'pult' : 'tafel', TX[q.k] + ' Grundlage: ' + q.gr + '.', [...new Set(q.k === '1h' ? q.rot.map(y => y[5] ? y[5][2] : neu('uhr', y[0], y[1], 'x', { s: y[4], g: y[3] })) : fr.slice(0, q.li.length))]))], () => ohneZeit); HAUS['ort.zeit'].r[0][9] = 'x'; }
 const NOCH = { 'bleibt ein NAME, nie geroutet': ['Direkter Weg von jedem Namen zu seinem Bildschirm', 'Einige Teile stehen nur mit ihrem Namen im Plan. Ein Klick führt noch nirgends hin.'], '„Lohn Prüfung“ (geschützt): Typ + Rolle, …': ['Signal „Lohn-Prüfung“, geschützt', 'Meldet nur, dass etwas zu prüfen ist. Nie einen Betrag.'], 'Befunde → Bedingungen': ['Befunde ändern die acht Bedingungen', 'Ein Befund soll die passende Brücke von allein schließen.'], 'Querwirkung einer Aktion': ['Wirkung einer Aktion auf alle anderen', 'Vor dem Ja soll man sehen, was sich an anderer Stelle ändert.'], 'Querwirkung auf die anderen Bahnhöfe': ['Wirkung auf die anderen Bahnhöfe', 'Eine Änderung an einem Bahnhof soll sofort an allen sieben sichtbar sein.'], 'Autopilot · LN': ['Autopilot für die Nachweise', 'Der Zwilling soll fehlende Nachweise selbst anfordern.'], 'Audit-Probe · Schritt': ['Audit-Probe, letzter Schritt', 'Die Probe für das Audit endet noch vor dem letzten Schritt.'], 'Geldschritte unter Rechte-Schloss': ['Geldschritte nur mit Recht', 'Schritte mit Geld sollen für andere Profile verschlossen sein.'], 'Stunden, Abwesenheit, Geld eines MA → …': ['Änderung an einer Person an alle Beteiligten', 'Stunden und Abwesenheit sollen von allein bei allen ankommen, die es brauchen.'], 'Erfahrung → Machbarkeit, Ketten': ['Erfahrung fließt in den Plan', 'Was schon einmal schiefging, soll bei der Planung mitzählen.'] };
 { const [g, nb] = DATEN.bauStand, ohneBau = !g && !nb.length;   // 0 gebaut und 0 offen gibt es nicht: Dann hat die App den Stand der Teile nicht gelesen
-  fund('ort.umsetzung', 'Werkstatt', 'Was läuft schon, und was wird noch gebaut?', ohneBau ? 'Der Stand der Teile ist nicht gelesen.' : g + ' Teile sind gebaut, ' + nb.length + ' noch nicht.', [zim('Noch nicht gebaut', 'werkstatt', 'Diese Teile stehen im Plan und fehlen noch in der App.', nb.map(n => neu('werkzeug', (NOCH[n] || [n])[0], 'noch nicht gebaut', 'w', { g: (NOCH[n] || ['', ''])[1] }))), zim('Wartet auf dein Ja', 'runde', 'Hier wartet, was du entscheiden musst.', [neu('plan', 'Neues Planspiel', 'wartet auf die Geschäftsführung', 'w', { k: 'dein Ja' })]), zim('In Betrieb', 'akten', ohneBau ? 'Diese Teile laufen schon.' : g + ' Teile laufen schon.', DATEN.h.zwilling.r.map(r => neu('mappe', r.n, (r.i || []).reduce((a, x) => a + x.length, 0) + ' Teile', 'ok')))], n => ohneBau && n !== 'Wartet auf dein Ja'); }
+  fund('ort.umsetzung', 'Werkstatt', 'Was läuft schon, und was wird noch gebaut?', ohneBau ? 'Der Stand der Teile ist nicht gelesen.' : g + ' Teile sind gebaut, ' + nb.length + ' noch nicht.', [zim('Noch nicht gebaut', 'werkstatt', 'Diese Teile stehen im Plan und fehlen noch in der App.', nb.map(n => neu('werkzeug', (NOCH[n] || [n])[0], 'noch nicht gebaut', 'w', { g: (NOCH[n] || ['', ''])[1] }))), zim('Wartet auf dein Ja', 'runde', 'Hier wartet, was du entscheiden musst.', [neu('plan', 'Neues Leitwerk', 'wartet auf die Geschäftsführung', 'w', { k: 'dein Ja' })]), zim('In Betrieb', 'akten', ohneBau ? 'Diese Teile laufen schon.' : g + ' Teile laufen schon.', DATEN.h.zwilling.r.map(r => neu('mappe', r.n, (r.i || []).reduce((a, x) => a + x.length, 0) + ' Teile', 'ok')))], n => ohneBau && n !== 'Wartet auf dein Ja'); }
 /* 52 Module: jedes zeigt die echten Dinge seines Gebäudes nach ihrem Stand */
 const MODIC = { einsatzsteuerung: 'clock', bestaetigung: 'user', durchfuehrung: 'check', zeitbefund: 'clock', zeitMeldung: 'clock', abwesenheit: 'user', antraege: 'chat', dispoteam: 'chat', ma_heute: 'user', ma_einreichen: 'doc', ma_profil: 'shield', ma_kraftstoff: 'fuel', ma_fahrgemeinschaft: 'car', ma_lesen: 'shield', anforderungen: 'check', arbeitsunfall: 'warn', bautagebuch: 'flag', ln: 'doc', postfach: 'doc', projekte: 'flag', projektierung: 'flag', anschlaege: 'shield', ablaeufe: 'clock', ketten: 'clock', koordination: 'check', aufgaben: 'check', tagesbericht: 'doc', kraftstoff: 'fuel', zuordnung: 'money', kosten: 'chart', wirtschaft: 'chart', defizit: 'warn', monat: 'clock', quartal: 'clock', bilanz: 'chart', lohn: 'lock', abschluss: 'lock', fuhrpark: 'car', fahrgemeinschaft: 'car', material: 'stock', unterkunft: 'bed', stammdaten: 'user', datencenter: 'doc', audit: 'shield', notation: 'check', rechte_konto: 'shield', verlauf: 'memo', notifications: 'bell', chat: 'chat', assistent: 'idea', erfahrung: 'memo', diagnose: 'eye' };
 const RAUM = (h, ...k) => (k.length ? k : HAUS[h].r.map((_, i) => i)).flatMap(i => HAUS[h].r[i] ? HAUS[h].r[i][3] : []), such = (l, x) => l.filter(i => x.test(OBJ[i].n + ' ' + OBJ[i].u + ' ' + OBJ[i].g)), sig = x => SIO.filter((_, i) => x.test(SI.l[i][0]));
@@ -831,6 +855,9 @@ const SAMMEL = (k, n) => { const u = [...new Set(k.filter(Boolean))], ab = u.map
 /* Eine Person steht in einem Raum nur einmal, auch wenn sie dort mehrere Schichten hat */
 const GLEICH = new Map(); { const RGF = { x: 3, w: 2, b: 1, ok: 0, s: -1 }; for (const h in HAUS) HAUS[h].r.forEach(r => { const m = new Map(); r[3].forEach(d => { const o = OBJ[d]; if (o.a !== 'mensch' && o.a !== 'helm') return; const k = o.n; if (/^abwesend/.test(o.k) && o.z === 'ok') o.z = 's'; m.has(k) ? m.get(k).push(d) : m.set(k, [d]); }); const weg = new Set(); m.forEach(l => { if (l.length < 2) return; const o = OBJ[l[0]], z = l.map(d => OBJ[d].z).sort((a, b) => RGF[b] - RGF[a])[0], lk = [...new Set(l.flatMap(d => OBJ[d].l))], n = neu(o.a, o.n, o.u, z, { ...o, z, l: lk, k: SAMMEL(l.map(d => OBJ[d].k), l.length) }); l.forEach(d => { GLEICH.set(d, n); weg.add(d); }); r[3][r[3].indexOf(l[0])] = n; weg.delete(l[0]); }); if (weg.size) r[3] = r[3].filter(d => !weg.has(d)); }); }
 /* Jetzt stehen alle Räume fest: der Satz jedes Gebäudes, das zählt (stau.js). zs = der gezählte Teil, danach steht, was nicht gelesen ist. */
+
+await atme();
+
 for (const h in HAUS) if (HAUS[h].a.startsWith(ZSATZ)) { HAUS[h].zs = STAU.satz(h) || 'Heute wartet hier nichts.'; HAUS[h].a = HAUS[h].zs + HAUS[h].a.slice(ZSATZ.length); }
 /* Vorschuss ist Lohn: Die Stadt zählt ihn nicht mit, das Modul „Anträge“ schon. Das steht da, sonst passen die beiden Zahlen nicht zusammen. */
 for (const h of ['antraege', 'mod.antraege']) if (HAUS[h]) HAUS[h].a = `${HAUS[h].a || ''} Ohne Vorschuss: Den zeigt nur das Modul „Anträge“.`.trim();
@@ -841,17 +868,25 @@ for (const h in HAUS) { if (/^bed\./.test(h)) HAUS[h].r[0][5] = HAUS[h].r[2][5] 
 const ZR = (r, d) => r[9] || OBJ[d].z;
 const WOLIEGT = new Map(); for (const h in HAUS) if (!/^(g\d|bed\.|mod\.|ort\.|netz|kat)/.test(h)) HAUS[h].r.forEach((r, i) => r[3].forEach((d, k) => { if (!WOLIEGT.has(d)) WOLIEGT.set(d, [h, i, k]); })); for (const h of ['netz', 'kat', 'ort.fenster', 'ort.zeit', 'ort.umsetzung']) HAUS[h].r.forEach((r, i) => r[3].forEach((d, k) => { if (!WOLIEGT.has(d)) WOLIEGT.set(d, [h, i, k]); }));
 GLEICH.forEach((n, d) => { if (WOLIEGT.has(n)) WOLIEGT.set(d, WOLIEGT.get(n)); });
+
+await atme();
+
 /* ---------- Verlauf: alle Einträge mit Weg ---------- */
 const HORT = h => /^(bs|ma)\./.test(h) ? h : HAUS[h] ? HAUS[h].o : P[h] || 'zw.tuerme';
-const ARTF = a => /bestaetigt|abgelehnt|pendeln/.test(a) ? 'brief' : /tank|kraftstoff|anfrage|archiviert/.test(a) ? 'beleg' : /fahrzeug|uebernahme/.test(a) ? 'wagen' : /unterkunft/.test(a) ? 'schluessel' : /material/.test(a) ? 'paket' : /nachricht|notification|push/.test(a) ? 'brief' : /passwort|zugang|konto/.test(a) ? 'schluessel' : /mitarbeiter/.test(a) ? 'mensch' : /noten/.test(a) ? 'mappe' : 'blatt';
+/* 20 000 Einträge haben nur wenige Dutzend Arten: Jede Antwort wird einmal gesucht und dann gemerkt */
+const MERKE = f => { const m = new Map(); return a => { let q = m.get(a); if (q === undefined) m.set(a, q = f(a)); return q; }; };
+const ARTF = MERKE(a => /bestaetigt|abgelehnt|pendeln/.test(a) ? 'brief' : /tank|kraftstoff|anfrage|archiviert/.test(a) ? 'beleg' : /fahrzeug|uebernahme/.test(a) ? 'wagen' : /unterkunft/.test(a) ? 'schluessel' : /material/.test(a) ? 'paket' : /nachricht|notification|push/.test(a) ? 'brief' : /passwort|zugang|konto/.test(a) ? 'schluessel' : /mitarbeiter/.test(a) ? 'mensch' : /noten/.test(a) ? 'mappe' : 'blatt');
 const ARTC = (a, t) => /abgelehnt|entfernt|fehlt/.test(a + t) ? 'rot' : /bestaetigt|angenommen|eingereicht|gemeldet|gebucht|gesetzt|freigegeben|zugewiesen/.test(a) ? 'mint' : /erinnert|geaendert|uebertragen/.test(a) ? 'gelb' : 'blau';
 /* Ein leerer oder nicht gelesener Verlauf hat EINE Zeile, die genau das sagt (leer: 1). Sie zählt nirgends mit: Gezählt wird NE. */
 const NE = EVT.length, FAKT = EVT.map((e, i) => { const a = RE.ar[e[6]], von = RE.hl[e[1]], nach = RE.hl[e[2]], t = evT[i]; return { i, z: t.hour + ':' + t.minute, tag: t.weekday.slice(0, 2) + ' ' + t.day + '.' + t.month + '.', l: RE.t[e[3]], wer: RE.w[e[4]] || '', von, nach, b: e[5], a, d: e[7], m: e[8], fig: ARTF(a), c: ARTC(a, RE.t[e[3]]) }; });
 if (!NE) { EVT.push([0]); FAKT.push({ i: 0, leer: 1, z: '', tag: 'Verlauf', l: UNGELESEN.has('verlauf') ? 'Der Verlauf ist nicht gelesen.' : 'Im Verlauf steht noch kein Eintrag.', wer: '', von: 'zwilling', nach: 'zwilling', b: -1, a: '', d: -1, m: -1, fig: 'blatt', c: 'gelb' }); }
 const zeitF = f => f.leer ? 'kein Eintrag' : f.tag + ' ' + f.z + ' Uhr';
 const TAGL = []; FAKT.forEach(f => { const q = TAGL[TAGL.length - 1]; if (q && q.t === f.tag) q.n++; else TAGL.push({ t: f.tag, i: f.i, n: f.leer ? 0 : 1 }); });
-const zaehl = (x) => { let n = 0; return FAKT.map(f => (x.test(f.a) ? ++n : n)); }, ZK = { zu: zaehl(/schicht_bestaetigt|woche_bestaetigt/), ab: zaehl(/schicht_abgelehnt/), pl: zaehl(/^(plan|schicht_(entfernt|zugewiesen|empfaenger)|aus_schicht|aenderung)/), be: zaehl(/tankbeleg_eingereicht|anfrage_eingereicht/) };
+const zaehl = (x) => { let n = 0; const ja = MERKE(a => x.test(a)); return FAKT.map(f => (ja(f.a) ? ++n : n)); }, ZK = { zu: zaehl(/schicht_bestaetigt|woche_bestaetigt/), ab: zaehl(/schicht_abgelehnt/), pl: zaehl(/^(plan|schicht_(entfernt|zugewiesen|empfaenger)|aus_schicht|aenderung)/), be: zaehl(/tankbeleg_eingereicht|anfrage_eingereicht/) };
 const zugesagt = i => RE.za - RE.zs.filter(k => k > i).length; /* zugesagte Schichten der Woche nach Eintrag i */
+
+await atme();
+
 /* ---------- Fälle: erst was passiert ist, dann jetzt, dann was noch nicht passiert ist ---------- */
 const NAMEORT = c => c.startsWith('bs.') ? BS[+c.slice(3)].n : /^g\d$/.test(c) ? BHF[c].n : c === 'bs' ? 'Baustellen' : PN[c] || 'Der Zwilling', HVON = { el: 'einsatzleitung', mi: 'mitarbeiter', sa: 'sakra', ln: 'berichte', pm: 'projektmanager', tl: 'teamleiter', fp: 'fuhrpark', fg: 'fahrgemeinschaft', kr: 'kraftstoff', uk: 'unterkunft', ma: 'material', vw: 'verwaltung', qm: 'qm', st: 'finanzen', gf: 'chefin', rs: 'signale', ad: 'administrator', ko: 'kommunikation', zw: 'zwilling' };
 const FOLGF = { mi: 'mensch', fp: 'wagen', fg: 'bus', uk: 'schluessel', ma: 'paket', ln: 'blatt', st: 'rechnung', sa: 'helm', el: 'blatt', gf: 'mappe', pm: 'mappe', qm: 'schild', vw: 'mappe', kr: 'beleg', ad: 'schluessel', tl: 'mappe', lo: 'blatt' };
@@ -995,9 +1030,13 @@ const KLAR = (() => {
     if (GERECHNET(f.id) && !RF()) return { stand: 'rechnet' }; const l = opts(), i = Math.max(0, rat()), o = l[i] || l[0]; if (!o) { const auto = /^(fahrzeug|tuev|fahrzeug-bedarf)$/.test(SORTE(f.id)), q = (RF() || {}).kand || {}, wn = L(q.w).filter(x => x && x[1]).slice(0, 2).map(x => `${x[1]} × ${fkt(x[0])}`); return { stand: 'keiner', auto, woran: auto ? '' : wn.join(', '), titel: auto ? 'Kein anderes Auto gefunden' : 'Kein Ersatz gefunden', grund: auto ? 'Unter den Autos und Fahrern von heute passt keines. Bitte von Hand zuordnen.' : q.g ? `${zahl(q.g, 'Person', 'Personen')} geprüft, keine passt${wn.length ? ': ' + wn.join(', ') : ''}.` : fkt(L(f.f.oo)[0] || '') || 'Niemand ist frei und hat alle Nachweise.' }; }
     if (!GERECHNET(f.id)) return { stand: 'handgriff', i, o, titel: fkt(o.n), zeilen: o.t ? [[fkt(o.t), 's']] : [] };
     const p = o.p, fz = o.f, x = o.x, w = L(x && x.wahl), n = w.length, da = p.filter(t => t && !/nicht gelesen/.test(t)); if (!p.length && !fz.length) return { stand: 'handgriff', i, o, titel: fkt(o.n), zeilen: [[fkt(o.t), 's']] };
-    const ti = da.length ? namen(da) + (da.length === 1 ? ' springt ein' : ' springen ein') : fz.length ? (fz.length === 1 ? fz[0] + ' fährt stattdessen' : fz.length + ' andere Fahrzeuge fahren') : fkt(o.n), r = RF(), alle = L(r && r.ids).length, z = [];
+    /* Fehlt ein Auto, steht das andere Auto zuerst da, dann die Person. Ein Weg ohne anderes Auto löst einen abgelaufenen TÜV nicht: Er heißt nicht „Vorschlag“. */
+    const umAuto = /^(fahrzeug|tuev|fahrzeug-bedarf)$/.test(SORTE(f.id)), pT = da.length ? namen(da) + (da.length === 1 ? ' springt ein' : ' springen ein') : '', fT = fz.length ? (fz.length === 1 ? fz[0] + ' fährt stattdessen' : fz.length + ' andere Fahrzeuge fahren') : '';
+    if (SORTE(f.id) === 'tuev' && !fz.length) return { stand: 'keiner', auto: true, woran: '', titel: 'Kein anderes Auto gefunden', grund: 'Unter den Autos und Fahrern von heute passt keines. Bitte von Hand zuordnen.' };
+    const ti = umAuto && fT ? fT + (pT ? ', ' + pT : '') : pT || fT || fkt(o.n), r = RF(), alle = L(r && r.ids).length, z = [];
     if (SORTE(f.id) === 'zusage') z.push([n > 1 ? `deckt die nächsten ${n} Schichten ab, ${hs(o.std)}` : `deckt die nächste Schicht ab, ${hs(o.std)}`, 'ok'], ...ANFAHRT.kartenZeilen(o, n, alle).slice(1)); else z.push(...ANFAHRT.kartenZeilen(o, n, alle)); if (o.std - o.si > .04) z.push([da.length ? (da.length === 1 ? 'Zusage fehlt noch' : 'Zusagen fehlen noch') : 'noch zu bestätigen', 'w']); else z.push(['alles bestätigt', 'ok']);
      const neg = L(x && x.eff).find(e => /verliert|fällt weg|fehlt dann/i.test(e.text)); if (neg) z.push([fkt(neg.text), 'x']);
+    if (!umAuto && pT && fT) z.push([fz.length === 1 ? `dazu ein anderes Auto: ${fz[0]}` : `dazu ${fz.length} andere Autos`, 'ok']);
     const mehrf = doppelt(f, x && x.p); if (mehrf) z.push([`${o.p.length === 1 ? 'dieselbe Person' : 'eine dieser Personen'} ist auch für ${mehrf === 1 ? 'einen anderen Fall' : mehrf + ' andere Fälle'} der Vorschlag`, 'w']);
     return { stand: 'da', i, o, titel: ti, zeilen: z, falls: SORTE(f.id) === 'zusage' };
   }
@@ -1060,9 +1099,9 @@ const LAGE = (() => {
     const a = f.f.lage || {}, so = KLAR.sorte(f), S = saetze(KLAR.satz(f)), fr = KLAR.frist(f), fo = S.filter(q => RXF.test(q)), rest = S.filter(q => !RXF.test(q)), s = KLAR.offen(f)[0], sT = seit(f);
     const ohneGrund = so === 'niemand' || (so === 'posten' && !/aus der Schicht genommen/.test(rest.join(' '))), w = wen(f), F = new Set((a.fehlt || []).map(q => q.frage)), k = t => (t ? KLAR.fkt(t) : '');
     let folge = fo.join(' ').replace('Ohne ihn darf sie ', 'Ohne ihn darf die Person ').replace('Ohne ihn gibt es', 'Ohne Nachweis gibt es').replace(/^Bis dahin sind/, 'Bis zur Antwort sind'); if (!folge && FOLGE[so]) folge = FOLGE[so](f); if (!folge && f.st) folge = `${KLAR.hs(f.st)} hängen daran.`;
-    const v = a.vorort || {};
+    const v = a.vorort || {}, h = typeof UEBER !== 'undefined' && UEBER.haelt ? UEBER.haelt(f)[0] : null;   /* h: Diese Schicht steht seinetwegen still. Ihr Beginn ist die Frist, wie im Überblick. */
     return { was: KLAR.titel(f), wen: k(a.wen) || w[0], dazu: [...(a.wen ? kurzOrt(f, w) : [w[1]]), v.treffpunkt ? 'Treffpunkt: ' + v.treffpunkt : '', v.kontakt ? 'Vor Ort: ' + v.kontakt : ''].filter(Boolean),
-      seit: k(a.seit) || sT, seitDa: !F.has('seit') && !!(a.seit || sT), bis: k(a.bis) || (fr.t === 'ohne Frist' ? '' : /^läuft seit/.test(sT) && fr.ue ? `überfällig, Ende um ${KLAR.uhr(s.bis)} Uhr` : fr.t), bisDa: !F.has('bis'), ue: !!fr.ue,
+      seit: k(a.seit) || sT, seitDa: !F.has('seit') && !!(a.seit || sT), bis: k(a.bis) || (h && h.von > J() ? `bis ${KLAR.tagName(h.tag)}, ${KLAR.uhr(h.von)} Uhr, dann beginnt die Schicht` : fr.t === 'ohne Frist' ? '' : /^läuft seit/.test(sT) && fr.ue ? `überfällig, Ende um ${KLAR.uhr(s.bis)} Uhr` : fr.t), bisDa: !F.has('bis'), ue: !!fr.ue,
       warum: k(a.warum) || rest.join(' '), grund: a.warum ? !F.has('warum') : !ohneGrund, versucht: k(a.versucht), folge: k(a.folge) || folge, tun: k(a.tun), wer: a.wer || f.wer, woher: k(a.quelle) || (QUELLE[so] ? `${QUELLE[so]}, Stand ${KLAR.uhr(J())} Uhr` : '') };
   }
   /* Die Karte: eine Liste ohne Kasten. Was fehlt, steht leise und in Worten da. */
@@ -1086,6 +1125,8 @@ const LAGE = (() => {
   return { von, block, tun, fuss, saetze, griff, oeffnen, vorn, spaeter };
 })();
 
+await atme();
+
 const $ = id => document.getElementById(id), C = { mint: '#61ebc5', rot: '#ff8974', gelb: '#ffcf80', blau: '#83baff', lila: '#c7a6ff', soft: '#a0b6c8', grau: '#a0b6c8', ink: '#eef7ff' };
 const TC = { ok: C.mint, w: C.gelb, x: C.rot, s: C.soft, b: C.blau, v: C.lila }, TW = { ok: 'in Ordnung', w: 'wartet', x: 'blockiert', s: 'ruht', b: 'Probe' };
 const MODI = [['Jetzt', 'live', C.mint], ['Verlauf', 'past', C.blau], ['Simulation', 'sim', C.lila], ['Vorschau', 'future', C.gelb]];
@@ -1106,6 +1147,8 @@ const FAR = h => HAUS[h].f || (O[HAUS[h].o] || {}).f || '#80d6fc';
 /* ---------- Zustand ---------- */
 const DAU = 6.4, FAHRT = 4.4, still = matchMedia('(prefers-reduced-motion: reduce)').matches, NF = FAKT.length, LIVEN = Math.min(60, FAKT.length);
 const S = { modus: 0, fall: PROFIL[0][2], t: 0, spielt: !still, tempo: 1, haus: '', raum: 0, nah: 0, inh: -1, ding: '', profil: 'gf', sim: 0, opt: 0, hyp: {}, zi: 0, zh: null, zk: 0, zd: null, fv: -1, wert: 0, art4: 0, schock: 0, szen: 0, sz: 0, hor: 0, verl: 0, tag: TAGL.length - 1, vf: NF - 1, zoom: 1, px: 0, py: 0, eb: { namen: 1, alle: 1, wege: 1, kette: 1, bruecken: 1, leute: 1, module: 0 }, ruhig: still, voll: 0, tafel: 0, einst: '', auto: 0, folgen: 0, karte: -1, seite: 0, szp: 0, fz: 0, ein: {}, tour: null, live: null, ph: 9, scale: 1, ox: 0, oy: 0 };
+
+await atme();
 
 /* ---------- Der eine geteilte Stand der Probe ----------
    AN   : die Annahmen. Sie gelten in ALLEN Ansichten zugleich (Fall, Woche, bester Plan, Ziel, Halt, Kosten, Vorschau).
@@ -1277,9 +1320,9 @@ function fallGleich() {
   for (const fall of FALL) { if (!GERECHNET(fall.id)) { const g = typeof NEHMEN !== 'undefined' ? NEHMEN.von(fall.id) : null, l = fall.f.opt.map(statO), i = g ? g.i : Math.min(AN.gewaehlt[fall.id] || 0, Math.max(0, l.length - 1)); danachBau(fall, l[i], i, g ? g.wort() : '', g); continue; } const r = R.fall(fall.id); if (!r) continue; const l = ALT(r), g = typeof NEHMEN !== 'undefined' ? NEHMEN.von(fall.id) : null;
     fall.f.opt = l; const i = g ? g.i : Math.min(AN.gewaehlt[fall.id] || 0, Math.max(0, l.length - 1)); danachBau(fall, g ? g.o : l[i], i, g ? g.wort() : '', g); }
 }
-const KOMB = () => { const w = R.woche(); if (!w || !w.gelesen) return []; const k = ANFAHRT.stand() + (R.ziel('woche') ? '+' : ''); if (!w.komb || w.kombK !== k) { w.komb = einmal(w.opt.map(altO)).map((a, i) => { const o = a.x.ur || a.x, zw = R.ziel('woche'), voll = a.anf.voll, mit = zw && zw.gelesen; return { ...a, ...(mit ? { std: (voll - a.anf.verl) / 60, voll: voll / 60 } : {}), w: o.warum.map(t => t.replace(/Option (\d)/g, (_, d) => 'Plan ' + ABC(d - 1))), t: 'Plan ' + ABC(i), u: o.satz, of: (mit ? STUNDEN.rechne(zw, o.wahl).off - voll + a.anf.verl : o.off + a.anf.verl) / 60, pl: w.plaene.filter(p => a.raenge.includes(p.rang)).map(p => p.titel) }; }); w.kombK = k; } return w.komb; }, HALT = RE.m.halt.h;
+const KOMB = () => { const w = R.woche(); if (!w || !w.gelesen) return []; const k = ANFAHRT.stand() + (R.ziel('woche') ? '+' : ''); if (!w.komb || w.kombK !== k) { w.komb = einmal(w.opt.map(altO)).map((a, i) => { const o = a.x.ur || a.x, zw = R.ziel('woche'), T = zw && zw.gelesen ? STUNDEN.rechne(zw, o.wahl) : null, ger = T ? T.mach + T.wartet : 0; /* dieselbe Rechnung wie der Streifen (STUNDEN): je Schicht nie mehr, als wirklich offen ist */ return { ...a, ...(T ? { std: ger / 60, voll: T.moeg / 60 } : {}), w: o.warum.map(t => t.replace(/Option (\d)/g, (_, d) => 'Plan ' + ABC(d - 1))), t: 'Plan ' + ABC(i), u: o.satz, of: (T ? T.off - ger : o.off + a.anf.verl) / 60, pl: w.plaene.filter(p => a.raenge.includes(p.rang)).map(p => p.titel) }; }); w.kombK = k; } return w.komb; }, HALT = RE.m.halt.h;
 /* Vom Ziel her: das gewählte Ziel, die gewünschten Stunden, und genau die Schritte, die dafür nötig sind. */
-const ZIELE = () => { const z = R.ziel('woche'); return z && z.gelesen ? z.ziele : null; }, ZIEL = () => { const l = ZIELE(); return l ? R.ziel((l[S.zi] || l[0]).id) : null; };
+const ZIELE = () => { const z = R.ziel('woche'); return z && z.gelesen ? z.ziele : null; }, ZIEL = () => { const l = ZIELE(); if (l) return R.ziel((l[S.zi] || l[0]).id); const z = R.ziel('woche'); return z && !z.gelesen ? z : null; };
 const MZ = () => { const l = ZIELE(); return l ? l[S.zi] || l[0] : { t: 'Die ganze Woche hält' }; };
 /* h = Stellung des Reglers in ganzen Stunden ; die letzte Stellung ist genau das Mögliche, auf die Minute (H = Ziel in Stunden, nicht abgeschnitten).
    Mit einer Obergrenze gibt es mehrere Auswahlen (q.deckel.wege) ; S.zk wählt eine, 0 = die erste. Die Suche wird gemerkt, bis sich Ziel, Grenze oder ein Preis ändert. */
@@ -1307,6 +1350,8 @@ function simSzene() {
 const ORGANE = ['org.sinne', 'org.voraus', 'org.vorschlag', 'org.sim', 'org.haende', 'org.stimme', 'org.gedaechtnis'], KREISN = ['Sehen', 'Vorausdenken', 'Vorschlagen', 'Durchspielen', 'Handeln', 'Melden', 'Lernen'];
 const phase = () => S.live ? 1 : S.modus === 0 ? (hatFall() ? schritt().q : 0) : S.modus === 1 ? 7 : S.modus === 2 ? 4 : 2;
 const kreis = () => { const q = phase(), c = MODI[S.modus][2]; return `<div class="kreis" style="--t:${c}"><div class="split"><small>So arbeitet der Zwilling</small><b>${KREISN[q - 1] || 'Ruht'}</b></div><div class="ring">${ORGANE.map((o, i) => `<button data-do="organ:${i}" class="${i + 1 === q ? 'an' : i + 1 < q ? 'war' : ''}" title="${KREISN[i]}" aria-label="${KREISN[i]}${i + 1 === q ? ', jetzt' : ''}">${ico(icV(o))}</button>`).join('')}</div></div>`; };
+
+await atme();
 
 /* ---------- Karte ---------- */
 const UNTEN = new Set(['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'prof.einsatzleiter', 'prof.lnb', 'rk.stoerung', 'bs']);
@@ -1416,6 +1461,7 @@ function schilder(w, h, kl, M = lageMass()) {
   { const l = $('legL'); if (l.offsetParent && l.offsetTop > h / 2) nutz.push([l.offsetLeft, l.offsetLeft + l.offsetWidth, l.offsetTop, l.offsetTop + l.offsetHeight]); }
   /* „n Änderungen ansehen“ und „Neue Daten sind da“ liegen auf der Stadt: Unter ihnen sitzt kein Schild. */
   { const l = document.querySelector('#zband .dwas, #zband .dda'); if (l && l.offsetWidth) { const a = l.getBoundingClientRect(), b = $('szene').getBoundingClientRect(); nutz.push([a.left - b.left, a.right - b.left, a.top - b.top, a.bottom - b.top]); } }
+  { const l = document.getElementById('rgEin'); if (l) nutz.push([l.offsetLeft, l.offsetLeft + l.offsetWidth, l.offsetTop, l.offsetTop + l.offsetHeight]); }   /* die Einladung zum Rundgang (rundgang.js) */
   { const l = $('folgK'); if (l && !l.hidden && l.offsetWidth) nutz.push([l.offsetLeft, l.offsetLeft + l.offsetWidth, l.offsetTop, l.offsetTop + l.offsetHeight]); }
   /* Zuerst das Wort am Weg (es hat Vorrang vor den Schildern). Es sagt, was der Strich bedeutet: Jetzt, Passiert, Wiedergabe (durchgezogen) ; Probe, Vorschau, Kommt noch (gestrichelt) ; wartet (gepunktet).
      Es steht NEBEN dem Weg, unterhalb, mit einem kurzen Stiel: So verdeckt es weder den Strich noch die Figur, die darauf fährt (sie steht über ihrem Bodenpunkt). */
@@ -1425,7 +1471,7 @@ function schilder(w, h, kl, M = lageMass()) {
     for (const u of q.r.ges < 120 ? [.5] : [.42, .6, .27, .76]) { const [x, y] = Wege.bei(q.r, u), [xa, ya] = Wege.bei(q.r, Math.max(0, u - .02)), [xb, yb] = Wege.bei(q.r, Math.min(1, u + .02)), ll = Math.hypot(xb - xa, yb - ya) || 1, tx = (xb - xa) / ll, ty = (yb - ya) / ll; let nx = -ty, ny = tx; if (ny < 0) { nx = -nx; ny = -ny; }
       const X0 = S.ox + x * S.scale, Y0 = S.oy + y * S.scale, d = b / 2 * Math.abs(ty) + Math.abs(tx) * (bh / 2 + 10); let ok = false;
       for (const [sx, sy, dd] of [[nx, ny, d], [-nx, -ny, d + (kl ? 34 : 44)]]) { const X = X0 + sx * dd, Y = Y0 + sy * dd; if (X < b / 2 + 6 || X > w - b / 2 - 6 || Y - bh / 2 < obenLh + 4 || Y + bh / 2 > h - unR - 4) continue; if ((Y - bh / 2 < obenRh && X + b / 2 > w - obenR) || (Y - bh / 2 < obenLh + 4 && X - b / 2 < obenL)) continue; if (nutz.some(([l, r, t, e]) => l < X + b / 2 + 2 && r > X - b / 2 - 2 && t < Y + bh / 2 + 2 && e > Y - bh / 2 - 2)) continue;
-        schon.add(wort); nutz.push([X - b / 2, X + b / 2, Y - bh / 2, Y + bh / 2]); out.push(`<i class="wls" style="left:${X0.toFixed(1)}px;top:${Y0.toFixed(1)}px;width:${dd.toFixed(1)}px;transform:rotate(${(Math.atan2(sy, sx) * 180 / Math.PI).toFixed(1)}deg);--t:${q.c}"></i><span class="wl ${stil}${wort === 'Jetzt' ? ' jz' : q.naechst ? ' nx' : ''}" style="left:${X.toFixed(1)}px;top:${Y.toFixed(1)}px;--t:${q.c}"><i></i>${wort}</span>`); ok = true; break; }
+        schon.add(wort); nutz.push([X - b / 2, X + b / 2, Y - bh / 2, Y + bh / 2, 1]); out.push(`<i class="wls" style="left:${X0.toFixed(1)}px;top:${Y0.toFixed(1)}px;width:${dd.toFixed(1)}px;transform:rotate(${(Math.atan2(sy, sx) * 180 / Math.PI).toFixed(1)}deg);--t:${q.c}"></i><span class="wl ${stil}${wort === 'Jetzt' ? ' jz' : q.naechst ? ' nx' : ''}" style="left:${X.toFixed(1)}px;top:${Y.toFixed(1)}px;--t:${q.c}"><i></i>${wort}</span>`); ok = true; break; }
       if (ok) break; } }); }
   for (const k of keys) {
     const o = O[k], X0 = S.ox + o.x * S.scale, Y0 = S.oy + o.y * S.scale; if (X0 < -40 || X0 > w + 40 || Y0 < -80 || Y0 > h + 80) continue; if (n > (kl ? 60 : 130)) break;
@@ -1440,7 +1486,8 @@ function schilder(w, h, kl, M = lageMass()) {
     for (let a = 0; a < 2 && !pos; a++) { const b = nurP ? (qu ? 17 : kl ? 24 : 26) : lang, kopf = k === dein ? 17 : 0, br = kopf && !tel ? Math.max(b, 64) : b; for (const [d, sx] of nurP && k !== dein ? [[0, 0], [1, 0], [2, 0], [3, 0]] : ma || bau ? PLAETZE.slice(0, 10) : hot || k === dein ? PLAETZE_W : PLAETZE) { const u = d % 2 ? !unten : unten, li = stiel + (d >= 10 ? 100 : d >= 8 ? 74 : d >= 6 ? 50 : d >= 4 ? 34 : d >= 2 ? 18 : 0), xx = Math.max(b / 2 + 6, Math.min(w - 6 - b / 2, X + sx * (b / 2 - 13))), yy = Y + (u ? li : -li), top = u ? yy : yy - bh; if (top < ob + 8 || top + bh + (u && k === dein ? 18 : 0) > h - unR) continue; { const t0 = top - (u ? 0 : kopf); if ((t0 < obenLh && xx - br / 2 < obenL) || (t0 < obenRh && xx + br / 2 > w - obenR)) continue; } if (k === dein && !u && top < ob + 26) continue;
       if (!nutz.some(([l, r, t, e]) => l < xx + br / 2 + 4 && r > xx - br / 2 - 4 && t < top + bh + 4 + (u ? kopf : 0) && e > top - 4 - (u ? 0 : kopf))) { pos = [xx, yy, li, Math.max(-b / 2 + 8, Math.min(b / 2 - 8, X - xx))]; seite = u; nutz.push([xx - br / 2, xx + br / 2, top - (u ? 0 : kopf), top + bh + (u ? kopf : 0)]); if (!nurP && li > stiel) nutz.push([X - 3, X + 3, u ? Y : yy, u ? yy : Y]); break; } } if (!pos) { if (ma || (bau && !hot)) break; nurP = true; } }
     /* Dein Platz fehlt nie: Ist nirgends Raum, sitzt sein Zeichen direkt am Haus. */
-    if (!pos && k === dein) { const xx = Math.max(18, Math.min(w - 18, X)), dach = xx - 32 < obenL ? Math.max(ob + 8, obenLh) : xx + 32 > w - obenR ? Math.max(ob + 8, obenRh) : ob + 8, hoch = Y - stiel - bh - 17 > dach; seite = !hoch; nurP = !hot; pos = [xx, Y + (hoch ? -stiel : stiel), stiel, 0]; nutz.push([xx - 32, xx + 32, hoch ? Y - stiel - bh - 17 : Y + stiel, hoch ? Y - stiel : Y + stiel + bh + 17]); }
+    if (!pos && k === dein) { const xx = Math.max(18, Math.min(w - 18, X)), dach = xx - 32 < obenL ? Math.max(ob + 8, obenLh) : xx + 32 > w - obenR ? Math.max(ob + 8, obenRh) : ob + 8, oben = Y - stiel - bh - 17 > dach, nah = [0, -6, 6, -12, 12, -18, 18, -24, 24], frei = nurW => ([o, d]) => xx + d > 18 && xx + d < w - 18 && !nutz.some(([l, r, t, e, wort]) => (wort || !nurW) && l < xx + d + 14 && r > xx + d - 14 && t < (o ? Y - stiel : Y + stiel + bh) && e > (o ? Y - stiel - bh : Y + stiel)), wohin = nah.map(d => [oben, d]).concat(oben && Y + stiel + bh + 17 < h - unR ? nah.map(d => [false, d]) : []), [hoch, ruck] = wohin.find(frei(0)) || wohin.find(frei(1)) || [oben, 0]; seite = !hoch; nurP = !hot;   /* liegt dort schon ein Wort, rückt das Zeichen ein Stück zur Seite, sonst sitzt es unter dem Haus ; ist es überall eng, weicht es wenigstens dem Wort aus */
+      pos = [xx + ruck, Y + (hoch ? -stiel : stiel), stiel, -ruck]; nutz.push([xx - 32, xx + 32, hoch ? Y - stiel - bh - 17 : Y + stiel, hoch ? Y - stiel : Y + stiel + bh + 17]); }
     if (!pos) continue; n++; if (!nurP) namen++;
     out.push(`<button data-ort="${k}" class="s${seite ? ' u' : ''}${hot ? ' h' : ''}${nurP ? ' p' : ''}${k === dein ? ' ich' : ''}${dran && !hot ? ' organ' : ''}${ma || bau ? ' kl' : ''}${qu ? ' g' : ''}${leise && !wichtig.has(k) && !(st && nr === z.n && z.a) ? ' neb' : ''}" style="left:${pos[0].toFixed(1)}px;top:${pos[1].toFixed(1)}px;--t:${c};--l:${pos[2]}px;--sx:${(pos[3] || 0).toFixed(1)}px" title="${text}${zus ? ': ' + zus : ''}${k === dein ? ' · dein Platz' : ''}" aria-label="${text}${zus ? ': ' + zus : ''}${k === dein ? ', dein Platz' : ''}">${st ? `<span class="nr">${nr}</span>` : ico(icV(k))}<span class="n">${kurz}</span>${rotp && !kl && !hot ? '<i class="zs"></i>' : ''}</button>`);
   }
@@ -1477,6 +1524,8 @@ function boden() {
   const jetzt = Z.kran ? new Set(Z.kran) : new Set(MA.filter(m => m.h).map(m => m.b)); if (!Z.kran && Z.an && F().f.b >= 0) jetzt.add(F().f.b);
   $('kraene').innerHTML = AKTIV.slice().sort((p, q) => BS[p].y - BS[q].y).map(i => { const o = O['bs.' + i], an = jetzt.has(i), c = an ? '#ffb547' : '#8a7447'; return `<g transform="translate(${o.x} ${o.y - 34})">${an ? '<ellipse cy="40" rx="42" ry="20" fill="url(#warm)" opacity=".75"/>' : ''}<path d="M10 4V-62M10 -62L-26 -44M10 -62L40 -47M10 -74L-26 -44M10 -74L40 -47M10 -74V-62" stroke="${c}" stroke-width="3.6" fill="none" stroke-linecap="round"/><g class="last${an ? (Z.kran ? ' js' : ' an') : ''}" data-bs="${i}"><path d="M-18 -47V-26" stroke="#dfe9f2" stroke-width="1.8"/><path d="M-25 -26L-18 -30 -11 -26V-18L-18 -14 -25 -18Z" fill="#d18e40" stroke="#152435"/></g><circle cx="10" cy="-78" r="5" fill="${TC[BS[i].z]}" stroke="#0a1d2a" stroke-width="1.5"/></g>`; }).join('');
 }
+
+await atme();
 
 /* Alle Baustellen, alle Mitarbeiter, alle Fahrzeuge: jedes hat seinen festen Platz */
 function leute() {
@@ -1542,20 +1591,24 @@ document.addEventListener('change', e => { if (e.target.dataset && 'tu' in e.tar
 /* eine Aufzählung in einem Satz: „A, B und C“ */
 const und = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' und ' + l[l.length - 1]);
 
+await atme();
+
 /* ---------- Rechte in den Modi: was nicht erlaubt ist, steht nicht da ----------
    Ob jemand darf, sagt allein NURLESEN (nur-lesen.js). Hier steht nur, wie es in Simulation, Vorschau, Autopilot und Einstellen aussieht:
    Knöpfe und Regler, die zu sind, blendet eine Regel aus ; derselbe Befehl von anderswo wird angehalten ; ein Satz im Kopf sagt den Grund ; Tiefes trägt ein kleines Schloss.
    Geprüft wird jeder Schritt am Server. */
 const RECHTP = (() => {
-  const SATZ = NURLESEN.satz, TIEFSATZ = 'stellt der Administrator ein', PFAD = '/planspiel_freigabe';
+  const SATZ = NURLESEN.satz, TIEFSATZ = 'Nur der Administrator', PFAD = '/planspiel_freigabe';
   const sim = () => !NURLESEN.uebernehmen(), ein = () => !NURLESEN.einstellen(), tief = () => ein() && !NURLESEN.tief();
+  /* Einfach oder tief? Der erste Teil der Kennung entscheidet, dieselbe Teilung wie in der App (regeln/tiefe.json) und am Server. Was hier nicht steht, ist tief. */
+  const EINFACH = new Set(['frist', 'vertretung', 'traeger', 'verteilung']), tiefId = id => !EINFACH.has(String(id || '').split('.')[0]);
   /* Was zu welchem Recht gehört: der Befehl allein (mit jedem Wert) oder genau mit diesem Wert. Ansehen, wählen, aufklappen und vergleichen stehen hier nicht: Das darf jeder. */
-  const SIM = ('nehmen ja rueck nzurueck antwort nweiter nbed nklar anSetz anleer anweg probeWeg geldLeer geldWeg ohnePreis kmh kp kf kb ke kette ketteAn wasWaere faelltAus wwArt wwFn wwFrist wwZu wwV wwPost wwNimm wwWeg wwGilt wwAend spAuf spWahl spWas spDazu '
+  const SIM = ('nehmen ja rueck nzurueck antwort nweiter nbed nklar anSetz anleer anweg probeWeg geldLeer geldWeg ohnePreis kmh kp kf kb ke kette ketteAn wasWaere faelltAus wwArt wwFn wwFrist wwZu wwV wwPost wwNimm wwWeg wwGilt wwAend wwTage wwTagNimm wsNimm wsWeg spAuf spWahl spWas spDazu '
     + 'zwDreh zwNach uebung uebS uebA uebG uebW inapp inappG projektVor antw antwAuf apLauf apHand apFrei apZ apJa apNein apSelbst apNeu apStoer apTag apKopie gedAb gedWeg bezugMin bezugSetz bezugFrei bezugVar bezugApp fahrtOhne sim:6 art4:2').split(' ');
   /* Felder der Motoren (motoren-vorn.js), die nur zu einem Regler führen: über den Namen, denn ihr Platz in der Liste wechselt */
   const NURPROBE = / (ändern|festlegen|setzen|proben)$/, felder = () => { try { return MOTV.FKT.flatMap((l, i) => l.flatMap((f, k) => (NURPROBE.test(f[1]) ? [f[3] || `mvz:${i}:${k}`] : []))); } catch (e) { return []; /* beim Laden gibt es die Motoren noch nicht */ } };
   const SIMA = () => [...SIM, ...felder()];
-  const EINS = 'eStd eStdAlle eStdAus eDreh eWahl eJa eFertig eRueck eLeer eWeg wahlE dreh einstJa einstFertig einstRueck einApp'.split(' '), TIEF = 'eAusf bApp'.split(' ');
+  const EINS = 'empNimm eStd eStdAlle eStdAus eDreh eWahl eJa eFertig eRueck eLeer eWeg wahlE dreh einstJa einstFertig einstRueck einApp'.split(' '), TIEF = 'eAusf bApp'.split(' ');
   const FSIM = ['geld', 'an', 'zielh', 'deckel', 'zw', 'ww', 'wv', 'wwk'];   /* Felder und Regler, die nur eine Probe ändern */
   const trifft = (l, s) => l.some(q => s === q || s.startsWith(q + ':')), zu = s => (!sim() && trifft(SIMA(), s)) || (!ein() && trifft(EINS, s)) || (!tief() && trifft(TIEF, s));
   const knopfW = l => l.flatMap(q => ['do', 'do-check'].flatMap(a => [`[data-${a}="${q}"]`, `[data-${a}^="${q}:"]`]));
@@ -1565,7 +1618,7 @@ const RECHTP = (() => {
   function regel() { const w = wahlS(); if (w === war) return; war = w; try { if (!BLATT) { BLATT = new CSSStyleSheet(); document.adoptedStyleSheets = [...document.adoptedStyleSheets, BLATT]; } BLATT.replaceSync(w ? `:is(${w}),label:has(:is(${w})){display:none!important}` : ''); } catch (e) { /* ohne die Regel hält der Wächter unten */ } }
   /* Der eine Satz im Kopf: nur, wo sonst etwas zu tun wäre */
   function satz() {
-    const t = $('tafelR'), f = S.einst ? t.querySelector('.fkt') : null, h = t.querySelector('h2'); if ((!h && !f) || t.textContent.includes(SATZ)) return; const w = wahlS(); if (!w || !(S.einst ? !ein() : t.querySelector(w))) return;
+    const t = $('tafelR'), f = S.einst ? t.querySelector('.fkt') : null, h = t.querySelector('h2'); if ((!h && !f) || t.textContent.includes(SATZ)) return; const w = wahlS(); if (!w || !(S.einst ? !ein() : (S.modus === 2 && !sim() && [0, 1, 3].includes(S.sim)) || t.querySelector(w))) return;
     const p = document.createElement('p'); p.className = 'nurA nurA-kopf'; p.innerHTML = ico('lock') + `<span>${SATZ}</span>`; if (f) return f.before(p); let a = h; while (a.nextElementSibling && a.nextElementSibling.matches('p')) a = a.nextElementSibling; a.after(p);
   }
   /* nach einer Änderung: Was nur zum Probieren da war, geht zu */
@@ -1574,14 +1627,16 @@ const RECHTP = (() => {
   function an() {
     const a0 = act, t0 = tafelR; act = s => { if (typeof s === 'string' && zu(s)) return toast(SATZ, null, 'x'); return a0(s); };
     tafelR = oben => { regel(); if (!sim()) { if (S.sim === 6) S.sim = 0; if (S.art4 === 2) S.art4 = 0; } t0(oben); satz(); };
-    ACT.rpFrei = () => { if (tief()) GESTEN.hin([PFAD, 'Planspiel: Wer darf was?', 0]); };
+    ACT.rpFrei = () => { if (tief()) GESTEN.hin([PFAD, 'Leitwerk: Wer darf was?', 0]); };
     for (const k of ['input', 'change']) document.addEventListener(k, e => { const w = wahlS(); if (w && e.target.matches && e.target.matches(w)) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 NURLESEN.BEI.push(neuMalen); regel();
   }
-  return { an, sim, ein, tief, zu, setze, SATZ, TIEFSATZ, schloss: () => `<p class="nurA">${ico('lock')}<span>${TIEFSATZ}</span></p>`, freigabe: () => (tief() ? [['rpFrei', 'Freigabe für Profile', 0, 'lock', 'Wer darf ansehen, simulieren und einstellen?']] : []) };
+  return { an, sim, ein, tief, tiefId, zu, setze, SATZ, TIEFSATZ, schloss: () => `<p class="nurA">${ico('lock')}<span>${TIEFSATZ}</span></p>`, freigabe: () => (tief() ? [['rpFrei', 'Freigabe für Profile', 0, 'lock', 'Wer darf ansehen, simulieren und einstellen?']] : []) };
 })();
 BEW.push(() => RECHTP.an());
 window.RECHTP = RECHTP;
+
+await atme();
 
 /* Kopf (F-KOM): Es passiert nichts Neues. Der Knopf heißt „Wiedergabe“ ; während sie läuft, ist keine der vier Ansichten „an“, und die Farbe ist das Blau des Vergangenen. */
 function kopf() {
@@ -1597,6 +1652,8 @@ function kopf() {
   zband();
 }
 
+await atme();
+
 const G3 = RE.sh.b[2], g3erl = G3.wo.find(q => q[0] === 'erledigt') || ['', 0, 0];
 /* Die Zahlen eines Profils: zuerst seine offenen Fälle (dieselbe Liste wie rechts), dann zwei Zahlen aus seinem Haus, mit einem Wort, das man nicht erst lernen muss. */
 const PWORT = { 'Heute untergebracht': 'Bett eingetragen, heute', 'Geplant bis jetzt': 'Geplant seit Montag', 'Bestätigt bis jetzt': 'Zugesagt seit Montag', 'Beauftragt bis jetzt': 'Beauftragt seit Montag', 'Bilanz bis jetzt': 'Berechnet seit Montag', 'Offen: Fahrzeug, Fahrer': 'Ohne Auto oder Fahrer', 'Offen: Material': 'Ohne Material', 'Offen: Person in Regel': 'Ohne gültigen Nachweis', Fahrt: 'Ohne geklärte Fahrt', Eingewiesen: 'Ohne Einweisung', 'Noch unterwegs': 'Noch nicht fertig', 'Nicht planbar': 'Nicht einplanbar', 'LN-Rücklauf zu prüfen': 'LN zu prüfen', 'Rechnung zur Woche fehlt': 'Rechnung fehlt', 'Anfrage offen': 'Tankanfragen offen', 'Stunden ohne LV-Position': 'Stunden ohne Auftrag' };
@@ -1611,11 +1668,13 @@ function profilWerte(p) { const l = faelleVon(p), of = l.length || UNGELESEN.has
 /* Der Zeitraum steht neben der Zahl: ab jetzt, bis zum letzten Tag der Woche. Josan sagt dieselbe Zahl mit demselben Zeitraum (src/modules/planspielFassung/josan/gefahr.js).
    „In Gefahr“ zählt der Wochenplan UND die Fälle. Fehlen die Fälle, ist die Zahl nur ein Teil: beim Öffnen „wird gelesen“, nach einem Ausfall „mindestens“.
    Ist nichts in Gefahr, aber jemand hat noch nicht zugesagt, steht das da (gelb) und nicht „nichts“. */
+/* Was dieses Profil nicht liest und eine Schicht noch aufhalten kann (REST.kz, gerechnet in der App): Dann ist jede Summe nur ein Teil, und die Seite nennt, was fehlt. */
+const kopfFehlt = () => { const l = ((REST.kz || {}).luecke || {}).ng; return (Array.isArray(l) ? l : []).map(x => (typeof x === 'string' ? x : x.name)); };
 function gefahrWert(g, h, ohne) {
   const n = zahl(g.length, 'Schicht', 'Schichten');
   const ab = 'In Gefahr ab jetzt';
-  if (ohne && (BALD || !g.length)) return [ab, NGW, C.gelb, '', 'gefahr'];
-  if (g.length) return [ab, (ohne ? 'mind. ' : '') + komma(h) + ' Std.', C.rot, n, 'gefahr'];
+  if ((ohne && (BALD || !g.length)) || (!g.length && kopfFehlt().length)) return [ab, NGW, C.gelb, '', 'gefahr'];
+  if (g.length) return [ab, (ohne || kopfFehlt().length ? 'mind. ' : '') + komma(h) + ' Std.', C.rot, n, 'gefahr'];
   const z = KLAR.wartet(); return z.length ? ['Zusage fehlt', KLAR.hs(KLAR.summe(z)) || zahl(z.length, 'Schicht', 'Schichten'), C.gelb, zahl(z.length, 'Schicht', 'Schichten'), 'gefahr'] : [ab, 'nichts', C.mint, '', 'gefahr'];
 }
 /* Zu eng? Am Telefon haben die Zahlen eine eigene Zeile (dann bricht sie um), sonst stoßen sie an die Werkzeuge. */
@@ -1628,7 +1687,7 @@ function werte() {
   if (lv >= 0 && UNGELESEN.has('verlauf')) m = [['Verlauf', NGW, C.gelb]];
   else if (lv >= 0 && typeof VERLAUFK !== 'undefined') m = VERLAUFK.kopf().werte;
   else if (lv >= 0) m = [['Bestätigt', zugesagt(lv), C.mint, '/ ' + GES + ' Schichten'], ['Einträge', NE ? lv + 1 : 0, C.blau, '/ ' + NE], ['Geändert', ZK.pl[lv], C.gelb]];
-  else if (S.modus === 2) { const RW = [['Rechnung', 'läuft …', C.lila]];
+  else if (S.modus === 2) { const RW = S.sim === 0 && UNGELESEN.has('faelle') ? [['Fälle', NGW, C.gelb]] : S.sim === 0 && !hatFall() ? [['Fälle', 'keine', C.mint]] : [['Rechnung', 'läuft …', C.lila]];
     if (S.sim === 0) { const r = RF(), l = opts(), o = l[S.opt] || l[0], gW = typeof NEHMEN !== 'undefined' && NEHMEN.werte ? NEHMEN.werte(S.fall, o, l.indexOf(o)) : null;   /* ist ein Weg übernommen, zählen seine Stunden: zugesagt und gesichert getrennt */
       /* Manche Fälle haben gar keine Stunden (ein Tankbeleg fehlt): Dann steht das da, nicht „nicht gelesen“. */
       m = gW || (!r ? RW : o && o.std == null ? [['Vorschlag', ABC(l.indexOf(o)), C.lila], ['Stunden', 'keine betroffen', C.ink]] : o ? [['Vorschlag', ABC(l.indexOf(o)), C.lila], [o.std - o.si > .04 ? 'Zu retten' : 'Gerettet', std(o.std), o.std ? C.mint : C.rot, r.st ? 'von ' + komma(Math.max(r.st / 60, o.std)) : ''], ['Zugesagt', o.si ? std(o.si) : 'noch nichts', o.si ? C.mint : C.ink]] : [['Vorschlag', 'keiner', C.gelb]]); }
@@ -1666,6 +1725,8 @@ function zahlenMessen() {
 { let t = 0; addEventListener('resize', () => { cancelAnimationFrame(t); t = requestAnimationFrame(zahlenPassen); }); }
 const f3 = v => Math.round(v * 1000) / 1000;
 
+await atme();
+
 /* Die Zeitleiste unter der Karte. Die Bezugsminute hat ihre eigene (0 bis 60 Sekunden, Uhr des Montags) ; beim Rundgang durch alle Gebäude zählt nur die Leiste der Tour. */
 function zeitleiste() {
   $('zeit').classList.toggle('zverl', S.modus === 1 && !S.live);   /* eine Klasse statt #rahmen:has(…): Das ließ bei jedem Klick die ganze Seite neu berechnen */
@@ -1682,10 +1743,12 @@ function takt() {
   const lf = S.live ? !S.live.halt : S.spielt; $('los').innerHTML = ico(m === 3 ? 'next' : lf ? 'pause' : 'play'); $('los').setAttribute('aria-label', m === 3 ? 'Weiter' : lf ? 'Pause' : 'Abspielen'); $('tempo').textContent = String(S.tempo).replace('.', ',') + '×'; $('tempo').hidden = m === 3; $('rahmen').classList.toggle('steht', !lf && m < 2);
 }
 
+await atme();
+
 /* „Vorschlag A: Abdel springt ein“ · „Einsatzleitung: Schicht besetzen“ */
 const vorschlagSatz = (o, i) => { const p = o.x && !o.x.statisch ? o.x.p : [], n = typeof simName === 'function' ? simName(o) : o.n; return `Vorschlag ${ABC(i)}: ${n}${p.length ? (p.length === 1 ? ' springt ein' : ' springen ein') : ''}`; };
 const werMuss = f => { const g = f && KLAR.griff(f), h = f && HAUS[f.haus]; return g && h ? `${h.n}: ${g[1]}` : ''; };
-function meldung() { let i, t, c; if (baldAn()) { t = BALDT[S.modus][0]; i = 'clock'; c = C.gelb; } else if (S.live || S.modus === 1) { const e = FAKT[S.live ? S.live.i : S.vf]; t = e.leer ? e.l : typeof VERLAUFK !== 'undefined' ? VERLAUFK.kopf().meldung : e.tag + ' ' + e.z + ' · ' + e.l; c = C[e.c]; i = e.c === 'rot' ? 'warn' : e.c === 'mint' ? 'check' : 'live'; } else if (S.modus === 2) { const l = opts(), o = l[S.opt] || l[0], k = KOMB()[S.wert] || KOMB()[0], h = R.halt(), p = h && h.gelesen ? h.p[S.schock] || h.p[0] : null; t = [!RF() ? 'Die Vorschläge werden neu gerechnet …' : o ? vorschlagSatz(o, l.indexOf(o)) : 'Für diesen Fall gibt es keinen gerechneten Vorschlag', 'Rückwärts vom Ziel: ' + MZ().t, 'Geht die ganze Woche auf?', k ? k.t + ': ' + k.n : R.woche() ? 'Die Woche braucht keinen Plan' : 'Der beste Plan wird gerechnet …', S.art4 === 2 ? KRISE.meldung() : S.art4 ? HALT.s[S.szen][0] : p ? (p.art === 'fahrzeug' ? FZN(p.i) : NM(p.i)) + ' fällt aus' : 'Was hält die Woche aus?', 'Was kostet welcher Vorschlag?', WW.meldung()][S.sim] + (AN.zahl() ? ' · Probe mit ' + zahl(AN.zahl(), 'Annahme', 'Annahmen') : ''); i = 'sim'; c = C.lila; } else if (S.modus === 3 && typeof VORAUSK !== 'undefined') { t = VORAUSK.kopf().meldung; i = 'future'; c = C.gelb; } else if (S.modus === 3) { const h = RE.m.kommt.k.h[S.hor]; t = h.t[0].toUpperCase() + h.t.slice(1) + ': ' + (h.k === '1h' ? h.n + ' sofort nötig' : zahl(h.n, 'Frist', 'Fristen')); i = 'future'; c = C.gelb; } else if (!hatFall()) { const lo = S.profil === 'lo', of = lo || UNGELESEN.has('faelle') ? null : ohneFall(S.profil); t = of ? of.t : lo ? 'Lohn bleibt außen: nur sichtbar' : KEINT[0]; i = lo ? 'lock' : BALD ? 'clock' : UNGELESEN.has('faelle') ? 'warn' : of ? 'home' : 'check'; c = of ? (of.k === 'steht' ? C.rot : C.gelb) : lo ? C.soft : UNGELESEN.has('faelle') ? C.gelb : C.mint; } else { const s = schritt(); t = s.art === 'jetzt' ? werMuss(F()) || KLAR.titel(F()) : s.art === 'echt' ? s.z + ' · ' + KLAR.logT(s) : 'Kommt noch · ' + KLAR.fkt(s.l); c = C[s.c]; i = s.art === 'plan' ? 'clock' : s.art === 'danach' ? 'sim' : s.c === 'rot' ? 'warn' : s.c === 'mint' ? 'check' : 'live'; } $('meldung').style.setProperty('--t', c); $('meldung').innerHTML = ico(i) + `<span>${baldW(t)}</span>`; $('meldung').style.bottom = S.modus === 2 ? '18px' : ''; }
+function meldung() { let i, t, c; if (baldAn()) { t = BALDT[S.modus][0]; i = 'clock'; c = C.gelb; } else if (S.live || S.modus === 1) { const e = FAKT[S.live ? S.live.i : S.vf]; t = e.leer ? e.l : typeof VERLAUFK !== 'undefined' ? VERLAUFK.kopf().meldung : e.tag + ' ' + e.z + ' · ' + e.l; c = C[e.c]; i = e.c === 'rot' ? 'warn' : e.c === 'mint' ? 'check' : 'live'; } else if (S.modus === 2) { const l = opts(), o = l[S.opt] || l[0], k = KOMB()[S.wert] || KOMB()[0], h = R.halt(), p = h && h.gelesen ? h.p[S.schock] || h.p[0] : null; t = [UNGELESEN.has('faelle') ? 'Die Fälle sind nicht gelesen' : !hatFall() ? 'Kein Fall offen. Probiere „Was wäre wenn?“' : !RF() ? 'Die Vorschläge werden neu gerechnet …' : o ? vorschlagSatz(o, l.indexOf(o)) : 'Für diesen Fall gibt es keinen gerechneten Vorschlag', 'Rückwärts vom Ziel: ' + MZ().t, 'Geht die ganze Woche auf?', k ? k.t + ': ' + k.n : R.woche() ? 'Die Woche braucht keinen Plan' : 'Der beste Plan wird gerechnet …', S.art4 === 2 ? KRISE.meldung() : S.art4 ? HALT.s[S.szen][0] : p ? (p.art === 'fahrzeug' ? FZN(p.i) : NM(p.i)) + ' fällt aus' : 'Was hält die Woche aus?', 'Was kostet welcher Vorschlag?', WW.meldung()][S.sim] + (AN.zahl() ? ' · Probe mit ' + zahl(AN.zahl(), 'Annahme', 'Annahmen') : ''); i = 'sim'; c = C.lila; } else if (S.modus === 3 && typeof VORAUSK !== 'undefined') { t = VORAUSK.kopf().meldung; i = 'future'; c = C.gelb; } else if (S.modus === 3) { const h = RE.m.kommt.k.h[S.hor]; t = h.t[0].toUpperCase() + h.t.slice(1) + ': ' + (h.k === '1h' ? h.n + ' sofort nötig' : zahl(h.n, 'Frist', 'Fristen')); i = 'future'; c = C.gelb; } else if (!hatFall()) { const lo = S.profil === 'lo', of = lo || UNGELESEN.has('faelle') ? null : ohneFall(S.profil); t = of ? of.t : lo ? 'Lohn bleibt außen: nur sichtbar' : KEINT[0]; i = lo ? 'lock' : BALD ? 'clock' : UNGELESEN.has('faelle') ? 'warn' : of ? 'home' : 'check'; c = of ? (of.k === 'steht' ? C.rot : C.gelb) : lo ? C.soft : UNGELESEN.has('faelle') ? C.gelb : C.mint; } else { const s = schritt(); t = s.art === 'jetzt' ? werMuss(F()) || KLAR.titel(F()) : s.art === 'echt' ? s.z + ' · ' + KLAR.logT(s) : 'Kommt noch · ' + KLAR.fkt(s.l); c = C[s.c]; i = s.art === 'plan' ? 'clock' : s.art === 'danach' ? 'sim' : s.c === 'rot' ? 'warn' : s.c === 'mint' ? 'check' : 'live'; } $('meldung').style.setProperty('--t', c); $('meldung').innerHTML = ico(i) + `<span>${baldW(t)}</span>`; $('meldung').style.bottom = S.modus === 2 ? '18px' : ''; }
 /* ---------- Rechte Tafel ---------- */
 const teil = (h, cl = '') => `<div class="teil ${cl}">${h}</div>`, zeileR = r => `<button class="zeile folge" data-ort="${oid(r.k)}" style="--t:${TC[r.a]}">${sym(icV(oid(r.k)), TC[r.a])}<strong>${r.n}<small>${r.t}</small></strong><span class="st">${r.e}${ico('next')}</span></button>`, zeilen = l => `<div class="liste">${l.map(zeileR).join('')}</div>`;
 const BEDIC = ['user', 'shield', 'car', 'bus', 'bed', 'stock', 'fuel', 'gear'], BEDK = Object.keys(BRK), BEDW = { ok: 'erfüllt', w: 'fehlt noch', x: 'blockiert', s: 'nichts eingetragen' };
@@ -1693,6 +1756,8 @@ const BEDIC = ['user', 'shield', 'car', 'bus', 'bed', 'stock', 'fuel', 'gear'], 
 const BEDNR = { 'Person einsatzbereit': 0, 'Person in Regel': 0, Eingewiesen: 1, 'Person eingewiesen': 1, 'Fahrzeug und Fahrer': 2, Fahrt: 3, Unterkunft: 4, Material: 5, Kraftstoff: 6, System: 7 }, BEDZ = { ok: 'check', w: 'clock', x: 'warn', s: 'info' }, bedT = q => q[0] + (q[1] ? ': ' + q[1] : '');
 const bedz = b => b.length ? `<div class="bedz">${b.map(q => { const n = BEDNR[q[0]]; return `<button ${n == null ? 'disabled' : `data-ort="bed.${BEDK[n]}"`} style="--t:${TC[q[2]]}" class="b${q[2]}" title="${bedT(q)}" aria-label="${q[0]}: ${q[1] || BEDW[q[2]]}">${ico(n == null ? BEDZ[q[2]] || 'info' : BEDIC[n])}</button>`; }).join('')}</div>${b.filter(q => q[2] === 'x' || q[2] === 'w').slice(0, 2).map(q => `<p class="kleinp" style="color:${TC[q[2]]}">${bedT(q)}</p>`).join('')}` : '';
 const JETZTD = Date.UTC(+TAGH.slice(0, 4), +TAGH.slice(5, 7) - 1, +TAGH.slice(8, 10), +UM.slice(0, 2), +UM.slice(3)), vorbei = t => { const m = /^(\d\d)\.(\d\d)\.(\d{4})(?:, (\d\d):(\d\d))?/.exec(t || ''); return m ? Date.UTC(m[3], m[2] - 1, m[1], m[4] ? +m[4] : 23, m[4] ? +m[5] : 59) < JETZTD : false; }, kurzD = t => t.replace('.' + TAGH.slice(0, 4), '.').replace(' Uhr', '');
+
+await atme();
 
 /* ---------- Jetzt: Was ist los, was hilft, was kommt als Nächstes ----------
    Aufbau wie die Vorlage des Chefs: wann · Titel · ein Satz · die Schicht · der Vorschlag · Zustand der Mittel · Knöpfe · Verlauf. Die Worte kommen aus klar.js.
@@ -1772,14 +1837,16 @@ ACT.gefahr = (n, v) => {
   const ohne = UNGELESEN.has('faelle'), tagT = v ? KLAR.tagName(v).replace(/^./, c => c.toUpperCase()) + (/^(heute|morgen)$/.test(KLAR.tagName(v)) ? ', ' + KLAR.tagKurz(v) : '') : '', zuK = (k = '') => `<div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check', 'neben')}${k}</div>`;
   if (ohne && BALD) return fenster(tagT || 'In Gefahr', `<p>Die Fälle werden gerade gelesen. In wenigen Sekunden steht hier, welche Schichten in Gefahr sind.</p><div class="baldz" role="status"><i></i><i></i><i></i></div>` + zuK());
   const alle = KLAR.gefahr(), l = v ? alle.filter(q => q.tag === v) : alle, wart = KLAR.wartet().filter(q => !v || q.tag === v), leer = v && KLAR.woche().find(q => q.tag === v), z = KLAR.summe(l), weg = RE.sh.b.map(b => (b.j || [])[4]).find(x => x > 0);
-  const kopf = l.length ? (v ? `${leer ? leer.n : l.length} Schichten im Plan, ${l.length} davon in Gefahr (${KLAR.hs(z)}).` : `Von jetzt bis ${KLAR.tagName(l.map(q => q.tag).concat(KERN.plusTage(ZUSATZ.kern.heute, (7 - new Date(ZUSATZ.kern.heute + 'T12:00:00Z').getUTCDay()) % 7)).sort().pop())}. ` + 'Diese Schichten fallen aus, wenn niemand handelt. Was schon vorbei ist, zählt hier nicht mit. Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten.')
-    : leer ? `${zahl(leer.n, 'Schicht', 'Schichten')} im Plan. Keine davon ist ${leer.vorbei ? 'noch offen: Der Tag ist vorbei.' : 'in Gefahr.'}` : ohne ? '' : 'Keine Schicht dieser Woche ist in Gefahr.';
-  fenster(tagT || (l.length ? 'In Gefahr ab jetzt: ' + zahl(l.length, 'Schicht', 'Schichten') + ', ' + KLAR.hs(z) : ohne ? 'In Gefahr' : wart.length ? 'Zusage fehlt: ' + zahl(wart.length, 'Schicht', 'Schichten') : 'Nichts in Gefahr'),
-    (ohne ? '<p>Die Fälle sind nicht gelesen. Diese Liste kommt nur aus dem Wochenplan: Es können mehr Schichten in Gefahr sein.</p>' : '') + (kopf ? `<p>${kopf}</p>` : '') + gefTage(l, q => gefZeile(q, C.rot, q.gr))
+  const kopf = l.length ? (v ? `${leer ? leer.n : l.length} Schichten im Plan, ${l.length} davon in Gefahr (${KLAR.hs(z)}).` : `Von jetzt bis ${KLAR.tagName(l.map(q => q.tag).concat(KERN.plusTage(ZUSATZ.kern.heute, (7 - new Date(ZUSATZ.kern.heute + 'T12:00:00Z').getUTCDay()) % 7)).sort().pop()).replace(/\.$/, '')}. ` + 'Diese Schichten fallen aus, wenn niemand handelt. Was schon vorbei ist, zählt hier nicht mit. Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten.')
+    : leer ? `${zahl(leer.n, 'Schicht', 'Schichten')} im Plan. Keine davon ist ${leer.vorbei ? 'noch offen: Der Tag ist vorbei.' : 'in Gefahr.'}` : ohne || kopfFehlt().length ? '' : 'Keine Schicht dieser Woche ist in Gefahr.';
+  fenster(tagT || (l.length ? 'In Gefahr ab jetzt: ' + (ohne || kopfFehlt().length ? 'mindestens ' : '') + zahl(l.length, 'Schicht', 'Schichten') + ', ' + KLAR.hs(z) : ohne || kopfFehlt().length ? 'In Gefahr' : wart.length ? 'Zusage fehlt: ' + zahl(wart.length, 'Schicht', 'Schichten') : 'Nichts in Gefahr'),
+    (ohne ? '<p>Die Fälle sind nicht gelesen. Diese Liste kommt nur aus dem Wochenplan: Es können mehr Schichten in Gefahr sein.</p>' : kopfFehlt().length ? `<p>${kopfFehlt().join(', ')}: ${NGW}. Es können mehr Schichten in Gefahr sein.</p>` : '') + (kopf ? `<p>${kopf}</p>` : '') + gefTage(l, q => gefZeile(q, C.rot, q.gr))
     + (wart.length ? `<h3>${l.length ? 'Dazu: ' : ''}Zusage fehlt noch</h3><p>${wart.length === 1 ? 'Diese Schicht ist besetzt, aber noch nicht zugesagt.' : 'Diese Schichten sind besetzt, aber noch nicht zugesagt.'}</p>` + gefTage(wart, q => gefZeile(q, C.gelb, 'wartet auf die Zusage')) : '')
     + zuK(v ? kn('gefahr', 'Ganze Woche', 'cal') : l.length ? kn('besterPlan', 'Ein Plan für alle', 'sim') : '')
     + (!v && weg ? `<p class="kleinp">Schon verloren sind diese Woche ${KLAR.hs(weg)} Diese Schichten sind vorbei, daran lässt sich nichts mehr ändern.</p>` : ''));
 };
+
+await atme();
 
 /* Tafel der Wiedergabe (F-KOM). Die letzten echten Einträge der App laufen noch einmal ab ; der Entwurf ist nicht verbunden.
    Probe „Verbindung trennen“: Es kommt nichts mehr an, die letzte empfangene Angabe bleibt stehen und wird so genannt ; nach dem Verbinden
@@ -1798,6 +1865,8 @@ function pLive() {
     + `<div class="tun">${a && !a.da ? kn('verbinden', 'Wieder verbinden', 'radio') + kn('live', 'Beenden', 'close', 'neben') : a ? kn('nachholen', zahl(a.echt - a.bei, 'Eintrag', 'Einträge') + ' nachholen', 'next') + kn('live', 'Beenden', 'close', 'neben') : `<div class="paar">${kn('livehalt', L.halt ? 'Weiter' : 'Anhalten', L.halt ? 'play' : 'pause')}${kn('live', 'Beenden', 'close', 'neben')}</div>${kn('trennen', 'Verbindung trennen (Probe)', 'sim', 'neben zprobeK')}`}</div>`;
 }
 const NAMEH = h => HAUS[h] ? HAUS[h].n : 'App';
+
+await atme();
 
 /* Was daran hängt: ohne Handeln und mit jedem gerechneten Weg, vom Ereignis bis zum Leistungsnachweis und zur Rechnung (Motor 3). */
 /* Die Abhängigkeiten EINES Ereignisses: Posten, Fahrzeug, Fahrt, Unterkunft, Material, Leistungsnachweis, Rechnung.
@@ -1863,13 +1932,47 @@ function pFolgen() {
 /* „Was folgt?“ öffnet auf dem übernommenen Weg, wenn es einen gibt: Sonst stünde nach der Übernahme zuerst „Ohne Handeln“ da, mit lauter offenen Abhängigkeiten. */
 ACT.mfolgen = () => { const gN = NEHMEN.von(S.fall), v = gN && !gN.verfallen ? gN.i : S.modus === 2 && S.sim === 0 ? S.opt : S.fv; modus(0); S.fv = v == null ? -1 : v; return act('folgen'); };
 
+await atme();
+
+/* ---------- Korrekturen: der alte Wert bleibt stehen ----------
+   Ändert jemand eine Uhrzeit, den Stand einer Schicht oder eine Meldung vor Ort, hält die App beide Werte fest, dazu wer und wann. Hier stehen sie nebeneinander.
+   Daten: EVT[i][9] = [was, alt, neu, Tage nach der Schicht] (App: direkt/korrektur.js). REST.kor = 1: Diese App liefert die alten Werte. Fehlt das, sagt die Seite es und zählt keine 0. */
+const KORREKTUR = (() => {
+  const von = q => (q && !q.leer && EVT[q.i] && EVT[q.i][9]) || null, da = () => !!(REST.kor || EVT.some(e => e[9]));
+  let L = null; const liste = () => L || (L = NE ? FAKT.filter(von) : []);
+  const spaet = k => (k[3] > 0 ? `nachträglich, ${k[3] === 1 ? 'einen Tag' : k[3] + ' Tage'} nach der Schicht` : ''), wert = k => `vorher ${k[1]}, jetzt ${k[2]}`;
+  /** für die Gruppen des Verlaufs: [Satz, Zusatz] */
+  function satz(l, bn, T) {
+    const wo = bn ? ' in ' + bn : ''; if (l.length === 1) { const k = von(l[0]); return [`${k[0]}${wo} geändert: ${wert(k)}`, [T, spaet(k), l[0].wer].filter(Boolean).join(' · ')]; }
+    const n = l.filter(q => von(q)[3] > 0).length; return [`${l.length} Korrekturen${wo}`, [T, n ? n + ' davon nachträglich' : '', und([...new Set(l.map(q => q.wer).filter(Boolean))])].filter(Boolean).join(' · ')];
+  }
+  const zeile = q => { const k = von(q); return k ? `<small class="korw">${k[0]}: <s>${k[1]}</s> ${k[2]}${k[3] > 0 ? ' · ' + spaet(k) : ''}</small>` : ''; };
+  /** eine Korrektur als Zeile: was, alt, neu, wer, wann */
+  const eintrag = (q, mitOrt) => { const k = von(q); return `<button class="korz" data-do="korrZu:${q.i}"><span class="korv"><small>vorher</small>${k[1]}</span>${ico('next')}<span class="korn"><small>jetzt</small>${k[2]}</span><span class="kort">${mitOrt && q.b >= 0 ? BS[q.b].n + ' · ' : ''}${k[0]}<small>${[`${q.tag} ${q.z} Uhr`, q.wer, spaet(k)].filter(Boolean).join(' · ')}</small></span></button>`; };
+  const OHNE = 'Die App liefert den Wert von vorher noch nicht. Darum steht hier keine Zahl.';
+  function fensterK() {
+    const l = [...liste()].reverse(), n = l.filter(q => von(q)[3] > 0).length;
+    fenster('Korrekturen', !NE ? `<p>${FAKT[0].l}</p>` : !da() ? `<p>${OHNE}</p>` : !l.length ? `<p>Seit ${FAKT[0].tag} hat niemand eine Uhrzeit, den Stand einer Schicht oder eine Meldung vor Ort geändert.</p>`
+      : `<p><b>${zahl(l.length, 'Korrektur', 'Korrekturen')}</b> seit ${FAKT[0].tag}${n ? `, ${n} davon nachträglich` : ''}. Der Wert von vorher geht nicht verloren.</p><div class="korl">${l.slice(0, 60).map(q => eintrag(q, true)).join('')}</div>${l.length > 60 ? `<p class="kleinp">Die letzten 60 von ${l.length}.</p>` : ''}<p class="kleinp">Lohn, Anträge und Daten einer Person stehen hier nicht.</p>`);
+  }
+  /** auf der Karte einer Schicht: jede Korrektur, die neueste zuerst */
+  const karte = d => { const l = liste().filter(q => q.d === d).reverse(); return l.length ? `<h4>Korrigiert</h4><div class="korl">${l.map(q => eintrag(q)).join('')}</div>` : ''; };
+  ACT.korrekturen = () => fensterK(); ACT.korrZu = i => { if ($('fenster').open) $('fenster').close(); act('fakt:' + i); };
+  return { von, da, liste, satz, zeile, karte, eintrag };
+})();
+window.KORREKTUR = KORREKTUR;
+
+await atme();
+
 /* ---------- VERLAUFK: was an einem Tag passiert ist, in klaren Sätzen ----------
    Aus den echten Einträgen (FAKT). Gleiche Sache, gleiche Baustelle, kurz hintereinander = eine Zeile („6 Personen aus der Schicht in Kaiserlei genommen“).
    Zuerst, was eine Baustelle ändert (Absagen, Zusagen, Team, Plan, vor Ort, Bett). Aufgaben, Belege und Technik stehen gesammelt unter „Büro und App“.
    Kein Eintrag verschwindet: Eine angetippte Zeile zeigt ihre einzelnen Einträge. */
 const VERLAUFK = (() => {
   const WAS = { schicht_abgelehnt: 'ab', schicht_bestaetigt: 'zu', woche_bestaetigt: 'wo', schicht_entfernt: 'ein', aus_schicht_entfernt: 'ein', schicht_zugewiesen: 'ein', schicht_empfaenger_geaendert: 'ein', aenderung_uebertragen: 'plan', plan_woche_ersetzt: 'neu', ist_gemeldet: 'ist', checkin_gebucht: 'da', praesenz_sakra_gemeldet: 'da', unterkunft_el_marke_gesetzt: 'bett', unterkunft_entscheidung_festgehalten: 'bett', schicht_pendeln: 'pendel' };
-  const FARBE = { ab: 'rot', zu: 'mint', wo: 'mint', ein: 'gelb', plan: 'gelb', neu: 'gelb', ist: 'blau', da: 'blau', bett: 'blau', pendel: 'blau' }, PAUSE = { ein: 240, plan: 240, neu: 240 }, VIEL = 12;   /* Pause in Minuten, nach der dieselbe Sache eine neue Zeile bekommt ; Zusagen und Absagen einer Baustelle: eine Zeile am Tag */
+  /* eine Korrektur trägt beide Werte (korrektur.js): Sie gehört auf die Baustelle, egal wie die App sie nennt */
+  const wasE = q => (KORREKTUR.von(q) ? 'kor' : WAS[q.a]);
+  const FARBE = { kor: 'gelb', ab: 'rot', zu: 'mint', wo: 'mint', ein: 'gelb', plan: 'gelb', neu: 'gelb', ist: 'blau', da: 'blau', bett: 'blau', pendel: 'blau' }, PAUSE = { ein: 240, plan: 240, neu: 240 }, VIEL = 12;   /* Pause in Minuten, nach der dieselbe Sache eine neue Zeile bekommt ; Zusagen und Absagen einer Baustelle: eine Zeile am Tag */
   /* Büro und App: [ein, mehrere] ; steht eine Art nicht hier, bleibt der Text der App */
   const BUERO = { tankbeleg_erinnert: ['An einen Tankbeleg erinnert', n => `${n} Mal an Tankbelege erinnert`], tankbeleg_eingereicht: ['Tankbeleg eingereicht', n => `${n} Tankbelege eingereicht`], doppelbeleg_abgelehnt: ['Doppelten Tankbeleg abgewiesen', n => `${n} doppelte Tankbelege abgewiesen`], anfrage_eingereicht: ['Tankanfrage gestellt', n => `${n} Tankanfragen gestellt`], anfrage_angenommen: ['Tankanfrage angenommen', n => `${n} Tankanfragen angenommen`], anfrage_abgelehnt: ['Tankanfrage abgelehnt', n => `${n} Tankanfragen abgelehnt`], anfrage_ma_korrigiert: ['Tankanfrage korrigiert', n => `${n} Tankanfragen korrigiert`], plan_kasten: ['Im Wochenplan gearbeitet', () => 'Im Wochenplan gearbeitet'], plan_material_zugeordnet: ['Material im Plan zugeordnet', n => `${n} Mal Material im Plan zugeordnet`], aufgabe_erinnert: ['An fällige Aufgaben erinnert', () => 'An fällige Aufgaben erinnert'], antrag_eingereicht: ['Antrag eingereicht', n => `${n} Anträge eingereicht`], nachricht: ['Nachricht gesendet', n => `${n} Nachrichten gesendet`], mitarbeiter_geaendert: ['Daten einer Person geändert', n => `${n} Mal Daten von Personen geändert`], mitarbeiter_angelegt: ['Neue Person angelegt', n => `${n} neue Personen angelegt`], zugang: ['Zugang zur App geändert', n => `${n} Zugänge zur App geändert`], lohn: ['Vorgang im Lohn, der Inhalt bleibt geschlossen', n => `${n} Vorgänge im Lohn, der Inhalt bleibt geschlossen`], technik: ['Technik der App', n => `Technik der App: ${n} Einträge`] };
   const BKEY = a => (/^plan_kasten/.test(a) ? 'plan_kasten' : /nachricht_gesendet$/.test(a) ? 'nachricht' : /^(zugang_|passwort_|rollen_)/.test(a) ? 'zugang' : /^(zeitbefund|lohn)/.test(a) ? 'lohn' : /^(notification|push_|dokumentregister|client_|bilanz_|dossier_|ausstand_|ausgangsdokument|notenvorschlag|vertrag_)/.test(a) ? 'technik' : a);
@@ -1887,6 +1990,7 @@ const VERLAUFK = (() => {
       if (r && !e) return [`${P(r, R0[0])} aus ${S0} in ${bn} genommen`, [T, r > 1 ? nam(R0) : ''].filter(Boolean).join(' · ')]; if (e && !r) return [`${P(e, E0[0])} für ${bn} eingeteilt`, [T, e > 1 ? nam(E0) : ''].filter(Boolean).join(' · ')];
       if (r && e) return [`Team in ${bn} geändert: ${zahl(r, 'Person', 'Personen')} heraus, ${e} neu`, [T, 'heraus: ' + nam(R0), 'neu: ' + nam(E0)].filter(Boolean).join(' · ')]; return [`Einteilung in ${bn} geändert`, T];
     }
+    if (g.k === 'kor') return KORREKTUR.satz(l, bn, T);
     if (g.k === 'plan') { const n = (/auf (\d+) Tage?/.exec(l[l.length - 1].l) || [])[1]; return [`Plan für ${bn} geändert${n ? `, gilt für ${zahl(+n, 'Tag', 'Tage')}` : ''}`, kw ? 'KW ' + kw : '']; }
     if (g.k === 'neu') return [`Wochenplan${kw ? ' der KW ' + kw : ''} neu eingespielt`, '']; if (g.k === 'ist') return [`${P(p, wer[0])} ${HAT(p)} die Arbeitszeit in ${bn} gemeldet`, [T, p > 1 ? nam(wer) : ''].filter(Boolean).join(' · ')];
     if (g.k === 'da') return [`${P(p, wer[0])} ${HAT(p)} in ${bn} eingecheckt`, [T, p > 1 ? nam(wer) : ''].filter(Boolean).join(' · ')]; if (g.k === 'pendel') return [`${P(p, wer[0])} pendelt nach ${bn}, kein Bett nötig`.replace(/^(\d+ Personen) pendelt/, '$1 pendeln'), T];
@@ -1897,7 +2001,7 @@ const VERLAUFK = (() => {
   function gruppiert(l) {
     const bau = [], bu = new Map(), offen = new Map();
     for (const q of l) {
-      const k = WAS[q.a]; if (!k) { const b = BKEY(q.a); if (!bu.has(b)) bu.set(b, { k: b, b: -1, l: [], c: 'soft' }); bu.get(b).l.push(q); continue; }
+      const k = wasE(q); if (!k) { const b = BKEY(q.a); if (!bu.has(b)) bu.set(b, { k: b, b: -1, l: [], c: 'soft' }); bu.get(b).l.push(q); continue; }
       const id = k + '|' + (/^(wo|neu)$/.test(k) ? '' : q.b) + '|' + q.tag; let g = offen.get(id); if (!g || min(q) - min(g.l[g.l.length - 1]) > (PAUSE[k] || 1440)) { g = { k, b: q.b, l: [], c: FARBE[k] }; offen.set(id, g); bau.push(g); } g.l.push(q);
     }
     /* die Uhrzeit links ist der Anfang ; dauerte es länger als eine Stunde, steht das Ende dabei */
@@ -1906,97 +2010,157 @@ const VERLAUFK = (() => {
   /** Ein Tag in einem Satz: „2 Absagen, 14 Zusagen, 9 Personen aus Schichten genommen, 7 neu eingeteilt“ */
   const KURZ = new WeakMap(), kurz = l => { let k = KURZ.get(l); if (!k) KURZ.set(l, k = gekuerzt(l)); return k; };
   function gekuerzt(l) {
-    const z = k => l.filter(q => WAS[q.a] === k), sch = x => eins(x.map(q => tagL(q) + '|' + q.b + '|' + q.d + '|' + q.wer)).length, ab = sch(z('ab')), zu = sch(z('zu')) + z('wo').length, raus = eins(l.filter(q => /entfernt$/.test(q.a)).map(ma)).length, rein = eins(l.filter(q => q.a === 'schicht_zugewiesen').map(ma)).length, da = eins(z('da').map(q => q.wer)).length;
+    const z = k => l.filter(q => wasE(q) === k), sch = x => eins(x.map(q => tagL(q) + '|' + q.b + '|' + q.d + '|' + q.wer)).length, ab = sch(z('ab')), zu = sch(z('zu')) + z('wo').length, raus = eins(l.filter(q => /entfernt$/.test(q.a)).map(ma)).length, rein = eins(l.filter(q => q.a === 'schicht_zugewiesen').map(ma)).length, da = eins(z('da').map(q => q.wer)).length;
     return { ab, zu, raus, rein, da, t: [ab ? zahl(ab, 'Absage', 'Absagen') : '', zu ? zahl(zu, 'Zusage', 'Zusagen') : '', raus ? zahl(raus, 'Person', 'Personen') + ' aus Schichten genommen' : '', rein ? `${rein} neu eingeteilt` : '', da ? `${da} vor Ort eingecheckt` : ''].filter(Boolean) };
   }
   const HEUTE = () => VORAUSK.tagD(KERN.tagVon(ZUSATZ.kern.jetzt)), GESTERN = () => VORAUSK.tagD(plusT(KERN.tagVon(ZUSATZ.kern.jetzt), -1)), tagW = t => (t === HEUTE() ? 'Heute' : t === GESTERN() ? 'Gestern' : t);
-  const zeile = (g, mitTag) => { const an = g.l.some(q => q.i === S.vf), auf = an && S.vz === g.i && g.l.length > 1; return `<button class="vc${an ? ' an' : ''}" style="--t:${C[g.c]}" data-do="vgr:${g.i}"${g.l.length > 1 ? ` aria-expanded="${auf}"` : ''}><time>${g.z}</time><i class="pkt"></i><span>${g.t}${g.x || mitTag ? `<small>${[mitTag ? tagW(g.tag) : '', g.x].filter(Boolean).join(' · ')}</small>` : ''}</span>${ico('next')}</button>${auf ? `<div class="vcd">${g.l.slice(-40).map(q => `<button class="${q.i === S.vf ? 'an' : ''}" data-do="fakt:${q.i}"><time>${q.z}</time><span>${VORAUSK.fkt(q.l)}${q.wer ? `<small>${q.wer}</small>` : ''}</span></button>`).join('')}${g.l.length > 40 ? `<p class="kleinp">Die letzten 40 von ${g.l.length}.</p>` : ''}</div>` : ''}`; };
+  const zeile = (g, mitTag) => { const an = g.l.some(q => q.i === S.vf), auf = an && S.vz === g.i && g.l.length > 1; return `<button class="vc${an ? ' an' : ''}" style="--t:${C[g.c]}" data-do="vgr:${g.i}"${g.l.length > 1 ? ` aria-expanded="${auf}"` : ''}><time>${g.z}</time><i class="pkt"></i><span>${g.t}${g.x || mitTag ? `<small>${[mitTag ? tagW(g.tag) : '', g.x].filter(Boolean).join(' · ')}</small>` : ''}</span>${ico('next')}</button>${auf ? `<div class="vcd">${g.l.slice(-40).map(q => `<button class="${q.i === S.vf ? 'an' : ''}" data-do="fakt:${q.i}"><time>${q.z}</time><span>${VORAUSK.fkt(q.l)}${KORREKTUR.zeile(q)}${q.wer ? `<small>${q.wer}</small>` : ''}</span></button>`).join('')}${g.l.length > 40 ? `<p class="kleinp">Die letzten 40 von ${g.l.length}.</p>` : ''}</div>` : ''}`; };
   /* Die Einträge stehen fest, solange diese Lesung da ist: einmal nach Tagen sortiert, einmal gruppiert. Bei tausenden Einträgen dauerte sonst jeder Klick auf „Verlauf“ spürbar länger. */
   let NT = null; const LEERT = [], vonTag = i => { if (!NT) { NT = new Map(); for (const q of FAKT) { const l = NT.get(q.tag); if (l) l.push(q); else NT.set(q.tag, [q]); } } return NT.get(TAGL[i].t) || LEERT; }, tag24 = () => FAKT.filter(q => EVT[q.i][0] > EVT[NF - 1][0] - 86400);
   /** für den Kopf der Karte: der ganze gewählte Tag ; läuft er gerade ab, gezählt bis zu dem Eintrag, den die Stadt zeigt */
   function kopf() { const e = FAKT[S.live ? S.live.i : S.vf] || FAKT[NF - 1], i = TAGL.findIndex(q => q.t === e.tag), k = NE && i >= 0 ? kurz(vonTag(i).filter(q => !(S.spielt || S.live) || q.i <= e.i)) : { ab: 0, zu: 0, raus: 0, rein: 0 }; return { werte: [S.live ? ['Eintrag', S.live.i - S.live.von + 1, C.blau, 'von ' + (NF - S.live.von)] : ['Tag', e.tag || '', C.blau], ['Zugesagt', k.zu, C.mint], ['Abgesagt', k.ab, k.ab ? C.rot : C.ink], ['Umgeteilt', Math.max(k.raus, k.rein), C.gelb]], meldung: e.leer ? e.l : `${e.tag} ${e.z} · ${eintrag(e)}`, farbe: C[e.c] }; }
   /** ein einzelner Eintrag als Satz */
-  const eintrag = q => { if (!q) return ''; const k = WAS[q.a], b = k || BKEY(q.a); return !k && (b === 'technik' || b === 'lohn' || b === 'zugang') ? VORAUSK.fkt(q.l) : satz({ k: b, b: q.b, l: [q] })[0]; };
+  const eintrag = q => { if (!q) return ''; const k = wasE(q), b = k || BKEY(q.a); return !k && (b === 'technik' || b === 'lohn' || b === 'zugang') ? VORAUSK.fkt(q.l) : satz({ k: b, b: q.b, l: [q] })[0]; };
   /** erste Änderung auf einer Baustelle an diesem Tag ; gibt es keine, der erste Eintrag */
-  const liste = (l, mitTag) => { const alles = l.length <= VIEL + 2 || S.vza === (S.verl === 1 ? 99 : S.tag) || l.findIndex(g => g.l.some(q => q.i === S.vf)) >= VIEL; return `<div class="vchron">${(alles ? l : l.slice(0, VIEL)).map(g => zeile(g, mitTag)).join('')}</div>${alles ? '' : `<button class="mini" data-do="vzalle">${l.length - VIEL} weitere zeigen${ico('next')}</button>`}`; };
-  const erste = i => { const q = vonTag(i).find(x => WAS[x.a]); return q ? q.i : TAGL[i].i; }, anfang = () => { for (let i = TAGL.length - 1; i >= 0; i--) { const q = vonTag(i).find(x => WAS[x.a]); if (q) return q.i; } return NF - 1; };
-  return { gruppen, kurz, zeile, liste, vonTag, tag24, kopf, eintrag, tagW, erste, anfang, istBau: q => !!WAS[q.a] };
+  const liste = (l, mitTag) => { const alles = l.length <= VIEL + 2 || S.vza === (S.verl === 1 ? 99 : S.zr ? 98 : S.tag) || l.findIndex(g => g.l.some(q => q.i === S.vf)) >= VIEL; return `<div class="vchron">${(alles ? l : l.slice(0, VIEL)).map(g => zeile(g, mitTag)).join('')}</div>${alles ? '' : `<button class="mini" data-do="vzalle">${l.length - VIEL} weitere zeigen${ico('next')}</button>`}`; };
+  const erste = i => { const q = vonTag(i).find(x => wasE(x)); return q ? q.i : TAGL[i].i; }, anfang = () => { for (let i = TAGL.length - 1; i >= 0; i--) { const q = vonTag(i).find(x => wasE(x)); if (q) return q.i; } return NF - 1; };
+  return { gruppen, kurz, zeile, liste, vonTag, tag24, kopf, eintrag, tagW, erste, anfang, istBau: q => !!wasE(q) };
 })();
 window.VERLAUFK = VERLAUFK;
 function pVerlauf() {
-  const V = VERLAUFK, de0 = n => n.toLocaleString('de-DE'), tabs = funktionen('Alles im Verlauf', [['verl:0', 'Was ist passiert?', S.verl !== 2, 'clock'], ['verl:2', 'Was die App gelernt hat', S.verl === 2, 'memo'], ['live', 'Noch einmal abspielen', false, 'play', 'Die letzten echten Einträge laufen noch einmal durch die Stadt'], ...(typeof WOCHE !== 'undefined' && WOCHE.da() ? [['woche:0', 'Wochen davor', false, 'cal', 'Vergangene Wochen, jede Baustelle mit ihrem Stand']] : [])]);
+  const V = VERLAUFK, de0 = n => n.toLocaleString('de-DE'), tabs = funktionen('Alles im Verlauf', [['verl:0', 'Was ist passiert?', S.verl !== 2, 'clock'], ['verl:2', 'Was die App gelernt hat', S.verl === 2, 'memo'], ['korrekturen', 'Korrekturen', false, 'undo', 'Was geändert wurde: der alte und der neue Wert, wer und wann', KORREKTUR.liste().length || ''], ['live', 'Noch einmal abspielen', false, 'play', 'Die letzten echten Einträge laufen noch einmal durch die Stadt'], ...(typeof WOCHE !== 'undefined' && WOCHE.da() ? [['woche:0', 'Wochen davor', false, 'cal', 'Vergangene Wochen, jede Baustelle mit ihrem Stand']] : [])]);
   if (S.verl === 2) return GED.tafel('');   /* Gelernt: Überblick, Entscheidungen, Antworten, Vorhersage (gelernt.js) */
   if (!NE) return teil(chip('Aufgezeichnet', C.blau) + `<h2>Was ist passiert?</h2><p>${FAKT[0].l}</p>` + tabs) + `<div class="tun vtun vgtun">${kn('modus:0', 'Zurück zu Jetzt', '', 'vgz')}</div>`;
   const wahl = TAGWAHL.zeile();   /* eine Zeile mit dem Tag und ein Monat zum Aufklappen (b8k-tagwahl.js) */
-  let d = S.verl === 1 ? V.tag24() : V.vonTag(S.tag), g = V.gruppen(d), wann = S.verl === 1 ? 'In den letzten 24 Stunden' : V.tagW(TAGL[S.tag].t).replace(/^(\w\w \d\d\.\d\d\.)$/, 'Am $1'), vor = '';
+  const zr = S.verl ? null : TAGWAHL.zr();   /* mehrere Tage gewählt */
+  let d = S.verl === 1 ? V.tag24() : zr ? zr.l : V.vonTag(S.tag), g = V.gruppen(d), wann = S.verl === 1 ? 'In den letzten 24 Stunden' : zr ? 'Vom ' + TAGWAHL.zrName(zr.a, zr.b) : V.tagW(TAGL[S.tag].t).replace(/^(\w\w \d\d\.\d\d\.)$/, 'Am $1'), vor = '';
   /* An einem Tag, der gerade erst anfängt, steht darunter der letzte Tag, an dem sich etwas geändert hat */
-  if (!g.bau.length && !S.verl) { let i = S.tag - 1; while (i >= 0 && !V.gruppen(V.vonTag(i)).bau.length) i--; if (i >= 0) { const g2 = V.gruppen(V.vonTag(i)), k2 = V.kurz(V.vonTag(i)); vor = teil(`<h3>Zuletzt: ${V.tagW(TAGL[i].t)}</h3>${k2.t.length ? `<p class="kleinp">${k2.t.join(', ')}.</p>` : ''}${V.liste(g2.bau)}`, 'eng'); } }
-  const ltz = TAGL.length - 1, ruhig = !S.verl && S.tag === ltz - 1 && V.tagW(TAGL[ltz].t) === 'Heute' && !V.gruppen(V.vonTag(ltz)).bau.length ? 'Heute hat sich auf den Baustellen noch nichts geändert. ' : '', k = V.kurz(d), v = FAKT[S.vf], satz = g.bau.length ? `${ruhig}${wann}: ${k.t.length ? k.t.join(', ') : zahl(g.bau.length, 'Änderung', 'Änderungen')}.` : `${wann} hat sich ${/^Heute/.test(wann) ? `bis ${UM} Uhr ` : ''}auf den Baustellen nichts geändert.`;
-  const buero = g.buero.length ? `<button class="vbuero" data-do="vbuero" aria-expanded="${!!S.vzb}"><span>Büro und App: ${zahl(g.buero.reduce((n, q) => n + q.l.length, 0), 'Eintrag', 'Einträge')}</span>${ico(S.vzb ? 'close' : 'next')}</button>${S.vzb ? `<div class="vchron">${g.buero.map(q => V.zeile(q, S.verl === 1)).join('')}</div><p class="kleinp">${zahl(d.length, 'echter Eintrag', 'echte Einträge')}${S.verl === 1 ? '' : ' an diesem Tag'}, ${de0(NE)} seit ${FAKT[0].tag.replace(/\.$/, '')}.</p><!--besuch2-->` : ''}` : '';
+  if (!g.bau.length && !S.verl && !zr) { let i = S.tag - 1; while (i >= 0 && !V.gruppen(V.vonTag(i)).bau.length) i--; if (i >= 0) { const g2 = V.gruppen(V.vonTag(i)), k2 = V.kurz(V.vonTag(i)); vor = teil(`<h3>Zuletzt: ${V.tagW(TAGL[i].t)}</h3>${k2.t.length ? `<p class="kleinp">${k2.t.join(', ')}.</p>` : ''}${V.liste(g2.bau)}`, 'eng'); } }
+  const ltz = TAGL.length - 1, ruhig = !S.verl && !zr && S.tag === ltz - 1 && V.tagW(TAGL[ltz].t) === 'Heute' && !V.gruppen(V.vonTag(ltz)).bau.length ? 'Heute hat sich auf den Baustellen noch nichts geändert. ' : '', k = V.kurz(d), v = FAKT[S.vf], satz = g.bau.length ? `${ruhig}${wann}: ${k.t.length ? k.t.join(', ') : zahl(g.bau.length, 'Änderung', 'Änderungen')}.` : `${wann} hat sich ${/^Heute/.test(wann) ? `bis ${UM} Uhr ` : ''}auf den Baustellen nichts geändert.`;
+  const buero = g.buero.length ? `<button class="vbuero" data-do="vbuero" aria-expanded="${!!S.vzb}"><span>Büro und App: ${zahl(g.buero.reduce((n, q) => n + q.l.length, 0), 'Eintrag', 'Einträge')}</span>${ico(S.vzb ? 'close' : 'next')}</button>${S.vzb ? `<div class="vchron">${g.buero.map(q => V.zeile(q, S.verl === 1 || !!zr)).join('')}</div><p class="kleinp">${zahl(d.length, 'echter Eintrag', 'echte Einträge')}${S.verl === 1 ? '' : zr ? ' an diesen Tagen' : ' an diesem Tag'}, ${de0(NE)} seit ${FAKT[0].tag.replace(/\.$/, '')}.</p><!--besuch2-->` : ''}` : '';
   return teil(chip('Aufgezeichnet', C.blau) + `<h2>Was ist passiert?</h2><p>${satz}</p>` + tabs + wahl + '<!--besuch-->')
-    + (g.bau.length ? teil(`<h3>Auf den Baustellen</h3><p class="kleinp">Tippe eine Zeile an: Die Stadt zeigt, was da passiert ist.</p>${V.liste(g.bau, S.verl === 1)}`, 'eng') : vor) + teil(buero, 'eng fuell')
+    + (g.bau.length ? teil(`<h3>Auf den Baustellen</h3><p class="kleinp">Tippe eine Zeile an: Die Stadt zeigt, was da passiert ist.</p>${V.liste(g.bau, S.verl === 1 || !!zr)}`, 'eng') : vor) + teil(buero, 'eng fuell')
     + `<div class="tun vtun vgtun">${kn('modus:0', 'Zurück zu Jetzt', '', 'vgz')}${v.d >= 0 && d.includes(v) ? kn('dingX:' + v.d, 'Diese Schicht ansehen', '', 'vga') : ''}</div>`;
 }
 
-/* ---------- TAGWAHL: den Tag im Verlauf wählen ----------
-   Eine ruhige Zeile („‹ Gestern · Di 22.12.2026 ›“) und darunter, auf Wunsch, ein Monat. Früher stand hier ein Knopf je Tag, zuletzt 55 Stück.
-   Wählbar ist jeder Tag, an dem im Verlauf etwas steht (TAGL). Der Strich unter der Zahl sagt, wie viel sich an dem Tag auf den Baustellen geändert hat.
+await atme();
+
+/* ---------- TAGWAHL: der Kalender im Verlauf ----------
+   Oben eine Zeile („‹ Gestern · Di 22.12.2026 ›“), darunter ein ganzer Monat. Er ist von selbst offen ; wer ihn zuklappt, findet ihn auf diesem Gerät zu.
+   Jeder Tag sagt ohne Antippen, was war: Die Füllung wird kräftiger, je mehr sich auf den Baustellen geändert hat. Roter Punkt: eine Absage oder ein Notfall. Gelber Punkt: ein Fall, der an dem Tag begann, ist noch offen.
+   Unter der Maus, mit dem Fokus oder nach langem Drücken sagt eine Blase den Tag in Worten. Wählbar ist jeder Tag, an dem im Verlauf etwas steht (TAGL).
+   Mehrere Tage: mit der Maus ziehen, mit dem Finger lange drücken und ziehen, mit der Tastatur Umschalt und Pfeile, dann Enter. Die Stadt spielt diese Tage ab (S.zr = [erster, letzter Tag]).
    S.kal = 1: der Monat ist offen ; S.kalM: der gezeigte Monat „2026-12“, leer = der Monat des gewählten Tags. Beides bleibt, wenn ein neuer Stand die Seite ablöst.
    „Wochen davor“ setzt vergangen.js an die Marke davor. */
-Object.assign(S, { kal: 0, kalM: '' });
+Object.assign(S, { kal: 1, kalM: '', zr: null }); try { if (localStorage.getItem('josan-ps-kal') === '0') S.kal = 0; } catch (e) { /* dieser Browser merkt sich nichts: Der Kalender ist offen */ }
 const TAGWAHL = (() => {
   const MONAT = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'], WT = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], LANG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
   const ISO = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }), de = t => t.split('-').reverse().join('.'), wt = t => new Date(t + 'T12:00:00Z').getUTCDay(), ZWEI = n => String(n).padStart(2, '0');
   const heute = () => KERN.tagVon(ZUSATZ.kern.jetzt), kurzT = t => WT[(wt(t) + 6) % 7] + ' ' + de(t), voll = t => LANG[wt(t)] + ', ' + de(t);
-  let P = null, frisch = 0, ziel = '';
+  let P = null, frisch = '', ziel = '';
   /* je Tag: sein Datum, sein Platz in TAGL, seine Stufe 0 bis 4 (0 = nur Büro und App, sonst Viertel der Tage mit Änderungen) */
   function plan() {
     if (P) return P; const n = new Map(); if (NE) FAKT.forEach(f => { if (VERLAUFK.istBau(f)) n.set(f.tag, (n.get(f.tag) || 0) + 1); });
     const iso = NE ? TAGL.map(q => ISO.format(RE.t0 + EVT[q.i][0] * 1000)) : [], l = [...n.values()].sort((a, b) => a - b), viertel = [.25, .5, .75].map(q => l[Math.floor(q * (l.length - 1))]);
     return (P = { iso, nr: new Map(iso.map((t, i) => [t, i])), stufe: TAGL.map(q => { const z = n.get(q.t) || 0; return z ? 1 + viertel.filter(v => z > v).length : 0; }) });
   }
-  const satz = i => { const k = VERLAUFK.kurz(VERLAUFK.vonTag(i)); return k.t.length ? k.t.join(', ') : plan().stufe[i] ? 'Änderungen auf den Baustellen' : 'auf den Baustellen nichts geändert'; };
+  const satzL = l0 => { const k = VERLAUFK.kurz(l0), u = Math.max(k.raus, k.rein), l = [k.zu ? zahl(k.zu, 'Zusage', 'Zusagen') : '', k.ab ? zahl(k.ab, 'Absage', 'Absagen') : '', u ? u + ' umgeteilt' : '', k.da ? k.da + ' eingecheckt' : ''].filter(Boolean); return l.length ? l.join(', ') : l0.some(VERLAUFK.istBau) ? 'Änderungen auf den Baustellen' : 'auf den Baustellen nichts geändert'; }, satz = i => satzL(VERLAUFK.vonTag(i));
+  /* Der Zeitraum: welche Tage mit Einträgen, welche Einträge, wie er heißt. Gemerkt, damit beim Abspielen nichts neu gerechnet wird. */
+  let ZR = { k: '' }; const zrVon = (a, b) => { const k = a + b; if (ZR.k === k) return ZR; const p = plan(), i = p.iso.map((t, n) => n).filter(n => p.iso[n] >= a && p.iso[n] <= b), l = i.flatMap(n => VERLAUFK.vonTag(n)); return (ZR = { k, a, b, i, l, bau: l.filter(VERLAUFK.istBau).map(q => q.i) }); };
+  const zr = () => { if (!S.zr) return null; const z = zrVon(...S.zr); return z.l.length ? z : (S.zr = null); };
+  const zrName = (a, b) => `${+a.slice(8)}.${a.slice(0, 7) === b.slice(0, 7) ? '' : +a.slice(5, 7) + '.'} bis ${+b.slice(8)}.${b.slice(5, 7)}.`, zrTage = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5) + 1;
+  /** der nächste Eintrag beim Abspielen, -1 = zu Ende. Im Zeitraum nur, was sich auf den Baustellen geändert hat. */
+  const weiter = () => { const z = zr(); if (!z) return S.vf < NF - 1 ? S.vf + 1 : -1; const v = (z.bau.length ? z.bau : z.l.map(q => q.i)).find(i => i > S.vf); return v == null ? -1 : v; };
+  /* Rot nur, wenn an dem Tag wirklich eine Absage oder ein Notfall eingetragen ist */
+  const notfall = i => VERLAUFK.vonTag(i).filter(q => /notfall|unfall/.test(q.a)).length, rot = i => VERLAUFK.kurz(VERLAUFK.vonTag(i)).ab > 0 || notfall(i) > 0;
+  /* Gelb: Fälle dieses Profils, die an dem Tag begonnen haben und noch offen sind. Ohne gelesene Fälle steht kein Punkt da. */
+  const tagAus = s => { const a = /^(\d{4}-\d\d-\d\d)/.exec(s || ''), b = /^(\d\d)\.(\d\d)\.(\d{4})/.exec(s || ''); return a ? a[1] : b ? `${b[3]}-${b[2]}-${b[1]}` : ''; };
+  const offene = () => { const m = new Map(); if (!UNGELESEN.has('faelle')) for (const f of faelleVon(S.profil)) { const t = tagAus((f.f.lage || {}).seit) || tagAus(f.f.seit); if (t) m.set(t, (m.get(t) || 0) + 1); } return m; };
+  /* Feiertage in Rheinland-Pfalz, dazu Heiligabend und Silvester. Ostern nach Gauß. */
+  const FEST = {}, feste = j => { if (FEST[j]) return FEST[j]; const a = j % 19, b = Math.floor(j / 100), c = j % 100, d = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30, e = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - d - (c % 4)) % 7, f = d + e - 7 * Math.floor((a + 11 * d + 22 * e) / 451) + 114, o = `${j}-${ZWEI(Math.floor(f / 31))}-${ZWEI(f % 31 + 1)}`;
+    return (FEST[j] = { [`${j}-01-01`]: 'Neujahr', [plusT(o, -2)]: 'Karfreitag', [plusT(o, 1)]: 'Ostermontag', [`${j}-05-01`]: 'Tag der Arbeit', [plusT(o, 39)]: 'Christi Himmelfahrt', [plusT(o, 50)]: 'Pfingstmontag', [plusT(o, 60)]: 'Fronleichnam', [`${j}-10-03`]: 'Tag der Deutschen Einheit', [`${j}-11-01`]: 'Allerheiligen', [`${j}-12-24`]: 'Heiligabend', [`${j}-12-25`]: '1. Weihnachtstag', [`${j}-12-26`]: '2. Weihnachtstag', [`${j}-12-31`]: 'Silvester' }); }, fest = t => feste(+t.slice(0, 4))[t] || '';
+  const kwVon = t => { const d = new Date(t + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7)); return Math.ceil(((d - Date.UTC(d.getUTCFullYear(), 0, 1, 12)) / 864e5 + 1) / 7); };
+  /** Ein Tag in Worten: [Datum, was war] */
+  function worte(t, of) {
+    const p = plan(), i = p.nr.get(t), H = heute(), n = of.get(t), F = fest(t), w = i != null ? [satz(i), notfall(i) ? zahl(notfall(i), 'Notfall', 'Notfälle') : ''].filter(Boolean).join(', ') : t > H ? 'kommt noch' : t < p.iso[0] ? 'nicht gelesen, der Verlauf beginnt am ' + de(p.iso[0]).slice(0, 6) : t === H ? 'noch nichts eingetragen' : 'nichts eingetragen';
+    return [WT[(wt(t) + 6) % 7] + ' ' + de(t).slice(0, 6), [F, w, n ? zahl(n, 'Fall', 'Fälle') + ' offen geblieben' : ''].filter(Boolean).join(' · ')];
+  }
   /* wohin die beiden Pfeile führen: immer zu einem Tag, an dem etwas steht */
-  const davor = () => (S.verl === 1 ? TAGL.length - 1 : S.tag - 1), danach = () => (S.verl === 1 ? TAGL.length : S.tag + 1), monate = () => { const l = plan().iso; return [l[0].slice(0, 7), [heute(), l[l.length - 1]].sort()[1].slice(0, 7)]; };
+  const davor = () => (S.verl === 1 ? TAGL.length - 1 : (zr() ? zr().i[0] : S.tag) - 1), danach = () => (S.verl === 1 ? TAGL.length : (zr() ? zr().i[zr().i.length - 1] : S.tag) + 1), monate = () => { const l = plan().iso; return [l[0].slice(0, 7), [heute(), l[l.length - 1]].sort()[1].slice(0, 7)]; };
   const plusM = (m, n) => { const [j, k] = m.split('-').map(Number), d = new Date(Date.UTC(j, k - 1 + n, 1)); return d.getUTCFullYear() + '-' + ZWEI(d.getUTCMonth() + 1); };
   function monat() {
-    const p = plan(), an = S.verl ? '' : p.iso[S.tag], [von, bis] = monate(), m = S.kalM || (an || p.iso[p.iso.length - 1]).slice(0, 7), [j, k] = m.split('-').map(Number), H = heute(), leer = (new Date(Date.UTC(j, k - 1, 1)).getUTCDay() + 6) % 7, n = new Date(Date.UTC(j, k, 0)).getUTCDate(), tage = Array.from({ length: n }, (_, i) => m + '-' + ZWEI(i + 1));
-    const da = tage.filter(t => p.nr.has(t)), rein = da.includes(ziel) ? ziel : da.includes(an) ? an : da[da.length - 1], neu = frisch; frisch = 0;
-    const tag = t => { const i = p.nr.get(t), h = t === H ? ' heute' : '', z = +t.slice(8); return i == null ? `<span class="vkl${h}${t > H ? ' kommt' : ''}"${h ? ' title="Heute steht noch nichts im Verlauf"' : ''}>${z}</span>` : `<button class="s${p.stufe[i]}${h}${t === an ? ' an' : ''}" data-do="tag:${i}" data-t="${t}" tabindex="${t === rein ? 0 : -1}"${t === an ? ' aria-current="date"' : ''} title="${voll(t)}: ${satz(i)}" aria-label="${voll(t)}: ${satz(i)}">${z}<i></i></button>`; };
+    const p = plan(), an = S.verl ? '' : p.iso[S.tag], [von, bis] = monate(), m = S.kalM || (an || p.iso[p.iso.length - 1]).slice(0, 7), [j, k] = m.split('-').map(Number), H = heute(), Z = S.verl ? null : zr(), leer = (new Date(Date.UTC(j, k - 1, 1)).getUTCDay() + 6) % 7, n = new Date(Date.UTC(j, k, 0)).getUTCDate(), tage = Array.from({ length: n }, (_, i) => m + '-' + ZWEI(i + 1));
+    const da = tage.filter(t => p.nr.has(t)), rein = da.includes(ziel) ? ziel : da.includes(an) ? an : da[da.length - 1], neu = frisch, of = offene(); frisch = '';
+    const tag = t => {
+      const i = p.nr.get(t), F = fest(t), kl = [t === H ? 'heute' : '', wt(t) % 6 ? '' : 'we', F ? 'fest' : '', t > H ? 'kommt' : '', i == null && t < p.iso[0] ? 'ungel' : '', Z && t >= Z.a && t <= Z.b ? 'im' + (t === Z.a ? ' ima' : '') + (t === Z.b ? ' ime' : '') : ''].filter(Boolean).join(' '), z = +t.slice(8), [d, x] = worte(t, of), pk = `<i>${i != null && rot(i) ? '<b class="r"></b>' : ''}${of.has(t) ? '<b class="g"></b>' : ''}</i>`;
+      return i == null ? `<span class="vkl ${kl}" data-d="${t}" data-w="${d}|${x}">${z}${pk}<em>${x}</em></span>` : `<button class="s${p.stufe[i]} ${kl}${t === an ? ' an' : ''}" data-do="tag:${i}" data-t="${t}" data-d="${t}" data-w="${d}|${x}" tabindex="${t === rein ? 0 : -1}"${t === an ? ' aria-current="date"' : ''} aria-label="${voll(t)}: ${x}">${z}${pk}</button>`;
+    };
+    const wochen = []; for (let i = -leer; i < n; i += 7) { const T = Array.from({ length: 7 }, (_, q) => tage[i + q] || ''), e = T.find(Boolean); wochen.push(`<small class="kw" title="Kalenderwoche ${kwVon(e)}">${kwVon(e)}</small>${T.map(t => (t ? tag(t) : '<span></span>')).join('')}`); }
+    const F = tage.filter(fest);
     const pfeil = (d, t, zu, l) => `<button class="vtp${l}" data-do="kalm:${d}" title="${t}" aria-label="${t}"${zu ? ' disabled' : ''}>${ico('next')}</button>`;
-    return `<div class="vkal${neu ? ' frisch' : ''}" id="vkal" role="group" aria-label="Kalender"><div class="vkk"><b aria-live="polite">${MONAT[k - 1]} ${j}</b>${pfeil(-1, 'Monat davor', m <= von, ' l')}${pfeil(1, 'Monat danach', m >= bis, '')}</div>`
-      + `<div class="vkg">${WT.map(t => `<small aria-hidden="true">${t}</small>`).join('')}${'<span></span>'.repeat(leer)}${tage.map(tag).join('')}</div>`
-      + `<p class="vkw"><span aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></span>wenig bis viel geändert</p>`
-      + `<div class="vkf"><button class="${!S.verl && S.tag === TAGL.length - 1 ? 'an' : ''}" data-do="tag:${TAGL.length - 1}">${p.nr.has(H) ? 'Heute' : 'Neuester Tag'}</button><button class="${S.verl === 1 ? 'an' : ''}" data-do="verl:1">Letzte 24 Stunden</button><!--davor--></div></div>`;
+    return `<div class="vkal${neu ? ' ' + neu : ''}" id="vkal" role="group" aria-label="Kalender"><div class="vkk"><b aria-live="polite">${MONAT[k - 1]} <span>${j}</span></b>${pfeil(-1, 'Monat davor', m <= von, ' l')}${pfeil(1, 'Monat danach', m >= bis, '')}</div>`
+      + `<div class="vkg"><small class="kw" title="Kalenderwoche">KW</small>${WT.map((t, i) => `<small aria-hidden="true"${i > 4 ? ' class="we"' : ''}>${t}</small>`).join('')}${wochen.join('')}</div>`
+      + (F.length ? `<p class="vkfe">${F.map(t => `<span><b>${+t.slice(8)}.</b> ${fest(t)}</span>`).join('')}</p>` : '')
+      + `<p class="vkw"><span><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i> mehr</span><span><i class="r"></i> Absage, Notfall</span><span><i class="g"></i> noch offen</span></p><p class="vkh">${matchMedia('(pointer:coarse)').matches ? 'Lange drücken und ziehen' : 'Ziehen'}: mehrere Tage abspielen</p>`
+      + `<div class="vkf"><button class="${!S.verl && !Z && S.tag === TAGL.length - 1 ? 'an' : ''}" data-do="tag:${TAGL.length - 1}">${p.nr.has(H) ? 'Heute' : 'Neuester Tag'}</button><button class="${S.verl === 1 ? 'an' : ''}" data-do="verl:1">Letzte 24 Stunden</button><!--davor--></div><div class="vkb" role="tooltip" hidden><b></b><span></span></div></div>`;
   }
   /** Die Zeile mit dem gewählten Tag, darunter der Monat, wenn er offen ist */
   function zeile() {
-    const p = plan(), H = heute(), t = p.iso[S.tag], v = davor(), d = danach(), [n, x] = S.verl === 1 ? ['Letzte 24 Stunden', ''] : [t === H ? 'Heute' : t === plusT(H, -1) ? 'Gestern' : LANG[wt(t)], t === H || t === plusT(H, -1) ? kurzT(t) : de(t)];
+    const p = plan(), H = heute(), t = p.iso[S.tag], v = davor(), d = danach(), Z = S.verl ? null : zr(), [n, x] = S.verl === 1 ? ['Letzte 24 Stunden', ''] : Z ? [zrName(Z.a, Z.b), zahl(zrTage(Z.a, Z.b), 'Tag', 'Tage')] : [t === H ? 'Heute' : t === plusT(H, -1) ? 'Gestern' : LANG[wt(t)], t === H || t === plusT(H, -1) ? kurzT(t) : de(t)];
     const pfeil = (a, i, wort, l) => { const da = i >= 0 && i < TAGL.length, w = da ? `${wort}: ${kurzT(p.iso[i])}` : l ? 'Weiter zurück steht nichts im Verlauf' : 'Das ist der neueste Tag'; return `<button class="vtp${l}" data-do="${a}" title="${w}" aria-label="${w}"${da ? '' : ' disabled'}>${ico('next')}</button>`; };
     return `<div class="vtag${S.kal ? ' auf' : ''}"><div class="vtz" role="group" aria-label="Tag wählen">${pfeil('tagz', v, 'Tag davor', ' l')}<button class="vtn" data-do="kal:1" title="${S.kal ? 'Kalender schließen' : 'Einen anderen Tag wählen'}"><b>${n}</b>${x ? `<span>${x}</span>` : ''}</button>${pfeil('tagw', d, 'Tag danach', '')}<i></i><button class="vtk${S.kal ? ' an' : ''}" data-do="kal" aria-expanded="${!!S.kal}" aria-controls="vkal" title="${S.kal ? 'Kalender schließen' : 'Kalender öffnen'}" aria-label="${S.kal ? 'Kalender schließen' : 'Kalender öffnen'}">${ico(S.kal ? 'close' : 'cal')}</button></div>${S.kal ? monat() : ''}</div>`;
   }
   const el = q => document.querySelector('#tafelR ' + q), hin = q => { const e = el(q); if (e) e.focus({ preventScroll: false }); return e; }, taste = () => { const f = document.activeElement; return !!(f && f.closest && f.closest('.vtag') && f.matches(':focus-visible')); };
-  function auf(an) { const k = taste(); S.kal = an; ziel = ''; if (an) { S.kalM = ''; frisch = 1; } tafelR(); if (k) hin(an ? '.vkg button[tabindex="0"]' : '.vtk'); else if (an) { const e = el('.vkal'); if (e) e.scrollIntoView({ block: 'nearest' }); } }
+  function auf(an) { const k = taste(); S.kal = an; ziel = ''; try { localStorage.setItem('josan-ps-kal', an ? '1' : '0'); } catch (e) { /* dann merkt er es sich nur bis zum Neuladen */ } if (an) { S.kalM = ''; frisch = 'frisch'; } tafelR(); if (k) hin(an ? '.vkg button[tabindex="0"]' : '.vtk'); else if (an) { const e = el('.vkal'); if (e) e.scrollIntoView({ block: 'nearest' }); } }
   /* Tastatur im Monat: links und rechts der Tag davor und danach, hoch und runter eine Woche, Bild auf und ab ein Monat. Immer nur zu Tagen, an denen etwas steht. */
   function lauf(t, taste2) {
     const l = plan().iso, i = l.indexOf(t), ab = z => { const k = l.findIndex(x => x >= z); return k < 0 ? l.length - 1 : k; }, bis = z => { let k = l.length - 1; while (k > 0 && l[k] > z) k--; return k; }, mt = l.map((x, k) => [x, k]).filter(q => q[0].slice(0, 7) === t.slice(0, 7)), gleich = n => plusM(t.slice(0, 7), n) + '-' + t.slice(8);
     const w = { ArrowLeft: () => i - 1, ArrowRight: () => i + 1, ArrowUp: () => bis(plusT(t, -7)), ArrowDown: () => ab(plusT(t, 7)), Home: () => mt[0][1], End: () => mt[mt.length - 1][1], PageUp: () => bis(gleich(-1)), PageDown: () => ab(gleich(1)) }[taste2]; if (!w) return false;
-    const n = Math.max(0, Math.min(l.length - 1, w())); ziel = l[n]; S.kalM = ziel.slice(0, 7); tafelR(); hin(`.vkg [data-t="${ziel}"]`); return true;
+    const n = Math.max(0, Math.min(l.length - 1, w())); ziel = l[n]; const M0 = (S.kalM || t).slice(0, 7); S.kalM = ziel.slice(0, 7); if (S.kalM !== M0) frisch = S.kalM < M0 ? 'vonl' : 'vonr'; tafelR(); if (anker) malZ(anker, ziel); hin(`.vkg [data-t="${ziel}"]`); return true;
   }
+  /* ---- die Blase und der Zeitraum ---- */
+  let anker = '', zieht = null, stumm = 0;
+  const sicht = e => { for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowY)) return p.getBoundingClientRect().top; return 0; };   /* der obere Rand dessen, was man vom Blatt sieht */
+  function blase(c, w) {
+    const k = document.getElementById('vkal'), b = k && k.querySelector('.vkb'); if (!b) return; if (!c) { b.hidden = true; return; } const i = w.indexOf('|'); b.firstChild.textContent = w.slice(0, i); b.lastChild.textContent = w.slice(i + 1).replace(/(\d) (?=\S)/g, '$1\u00a0'); b.hidden = false;
+    const K = k.getBoundingClientRect(), r = c.getBoundingClientRect(), mx = r.left - K.left + r.width / 2, x = Math.max(8, Math.min(K.width - b.offsetWidth - 8, mx - b.offsetWidth / 2)), o = r.top - K.top - b.offsetHeight - 6, u = r.top - b.offsetHeight - 6 < Math.max(K.top, sicht(k)) + 2; b.classList.toggle('u', u); b.style.left = x + 'px'; b.style.top = (u ? r.bottom - K.top + 6 : o) + 'px'; b.style.setProperty('--x', Math.max(14, Math.min(b.offsetWidth - 14, mx - x)) + 'px');
+  }
+  const zelle = t => el(`.vkg [data-d="${t}"]`), sort = (a, b) => (a <= b ? [a, b] : [b, a]);
+  function malZ(t, u) { const [a, b] = sort(t, u); document.querySelectorAll('#tafelR .vkg [data-d]').forEach(e => { const d = e.dataset.d; e.classList.toggle('im', d >= a && d <= b); e.classList.toggle('ima', d === a); e.classList.toggle('ime', d === b); }); const p = plan(), l = p.iso.flatMap((x, i) => (x >= a && x <= b ? [i] : [])); requestAnimationFrame(() => blase(zelle(u), `${a === b ? worte(a, offene())[0] : zrName(a, b)}|${l.length ? satzL(l.flatMap(i => VERLAUFK.vonTag(i))) : 'nichts eingetragen'}`)); }
+  const zuTag = (x, y) => { const e = document.elementFromPoint(x, y), q = e && e.closest('#tafelR .vkg [data-d]'); return q ? q.dataset.d : ''; };
+  function nimm(t, u) { const [a, b] = sort(t, u); anker = ''; act(`zeitraum:${a}:${b}`); }
   document.addEventListener('keydown', e => {
     const k = document.getElementById('vkal'), o = e.target.closest ? e.target.closest('.vtag') : null; if ((!o && !k) || $('fenster').open || e.ctrlKey || e.metaKey || e.altKey) return; const halt = () => { e.preventDefault(); e.stopPropagation(); };
-    if (e.key === 'Escape' && k) { halt(); const f = !!o; auf(0); if (f) hin('.vtk'); return; } if (!o) return;
-    const t = e.target.closest('.vkg button'); if (t) { if (lauf(t.dataset.t, e.key)) halt(); return; }
+    if (e.key === 'Escape' && anker) { halt(); const t0 = anker; anker = ''; ziel = t0; tafelR(); hin(`.vkg [data-t="${t0}"]`); return; } if (e.key === 'Escape' && k) { halt(); const f = !!o; auf(0); if (f) hin('.vtk'); return; } if (!o) return;
+    const t = e.target.closest('.vkg button'); if (t) { if (/^(Enter| )$/.test(e.key) && anker && anker !== t.dataset.t) { halt(); nimm(anker, t.dataset.t); return; } if (/^(Arrow|Page|Home|End)/.test(e.key)) anker = e.shiftKey ? anker || t.dataset.t : ''; if (lauf(t.dataset.t, e.key)) halt(); return; }
     if (!e.target.closest('.vtz')) return; if (e.key === 'ArrowDown') { halt(); if (!k) auf(1); hin('.vkg button[tabindex="0"]'); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { halt(); act(e.key === 'ArrowLeft' ? 'tagz' : 'tagw'); }
   }, true);
   BEW.push(() => {
-    Object.assign(ACT, { tagz: () => (davor() >= 0 ? act('tag:' + davor()) : undefined), tagw: () => (danach() < TAGL.length ? act('tag:' + danach()) : undefined), kal: () => auf(S.kal ? 0 : 1), kalm: n => { const [von, bis] = monate(), m = plusM(S.kalM || (S.verl ? bis : plan().iso[S.tag].slice(0, 7)), n); S.kalM = m < von ? von : m > bis ? bis : m; ziel = ''; return tafelR(); } });
-    /* Ist ein Tag gewählt oder geht es woandershin, schließt sich der Monat ; mit der Tastatur bleibt man auf seinem Knopf */
-    const a = act; act = s => { const zu = S.kal && /^(tag|verl|woche|modus|live|haus|ding|fall|tour|einst|auto|suche)/.test(s) && !/^tag[zw]$/.test(s), k = zu && taste(); if (zu) S.kal = 0; const r = a(s); if (k && S.modus === 1 && el('.vtk')) hin('.vtk'); return r; };
+    Object.assign(ACT, { tagz: () => (davor() >= 0 ? act('tag:' + davor()) : undefined), tagw: () => (danach() < TAGL.length ? act('tag:' + danach()) : undefined), kal: () => auf(S.kal ? 0 : 1), kalm: n => { const [von, bis] = monate(), m = plusM(S.kalM || (S.verl ? bis : plan().iso[S.tag].slice(0, 7)), n); const M0 = S.kalM || (S.verl ? bis : plan().iso[S.tag].slice(0, 7)); S.kalM = m < von ? von : m > bis ? bis : m; if (S.kalM === M0) return; frisch = S.kalM < M0 ? 'vonl' : 'vonr'; ziel = ''; return tafelR(); } });
+    /* Ein Zeitraum: Die Stadt beginnt mit der ersten Änderung des ersten Tags und spielt bis zur letzten des letzten */
+    ACT.zeitraum = (n, v, w) => { const k = taste(), z = zrVon(v, w); if (!z.l.length) { S.zr = null; tafelR(); return toast('An diesen Tagen ist nichts eingetragen.'); } if (v === w) return act('tag:' + z.i[0]); Object.assign(S, { zr: [v, w], verl: 0, vf: z.bau.length ? z.bau[0] : z.l[0].i, ph: 0, spielt: !still && !S.ruhig, haus: '', kalM: v.slice(0, 7) === w.slice(0, 7) ? '' : S.kalM }); tagNach(); malen({ oben: true }); if (k) hin('.vkg button.an'); };
+    /* Ist ein Tag gewählt, zeigt der Kalender seinen Monat und bleibt offen ; mit der Tastatur bleibt man auf dem Tag */
+    const a = act; act = s => { const w = /^(tag|verl):/.test(s), k = w && S.kal && taste(); if (s === 'los' && S.modus === 1 && !S.live && !S.spielt && zr() && weiter() < 0) { S.vf = (zr().bau[0] ?? zr().l[0].i); S.ph = 0; } if (w) { S.zr = null; anker = ''; S.kalM = ''; ziel = ''; } const r = a(s); if (k && S.modus === 1) hin('.vkg button.an') || hin('.vkf .an'); return r; };
+    /* Der Tag unter der Maus oder unter dem Fokus steht in Worten in der Blase */
+    const R = $('tafelR'), zeig = e => { if (zieht && zieht.an) return; const q = e.target.closest && e.target.closest('.vkg [data-w]'); blase(q, q ? q.dataset.w : ''); };
+    R.addEventListener('mouseover', zeig); R.addEventListener('focusin', e => { if (!anker && e.target.matches(':focus-visible')) zeig(e); }); R.addEventListener('focusout', () => { if (!zieht) blase(null); }); R.addEventListener('mouseleave', () => { if (!zieht) blase(null); });
+    /* Mit der Maus ziehen: mehrere Tage */
+    const fuehre = t => { if (!t || t === zieht.b) return; if (!zieht.an) { if (S.spielt) { S.spielt = false; takt(); } } zieht.an = 1; zieht.b = t; malZ(zieht.a, t); }, ende = () => { const z = zieht; zieht = null; if (!z || !z.an) return false; if (z.a !== z.b) { stumm = Date.now(); nimm(z.a, z.b); } return true; };
+    R.addEventListener('mousedown', e => { const q = !e.button && Date.now() - tipp > 800 && e.target.closest('.vkg [data-d]'); if (q) { if (!e.shiftKey) zieht = { a: q.dataset.d, b: q.dataset.d }; e.preventDefault(); } });
+    document.addEventListener('mousemove', e => { if (zieht && !zieht.f) { if (e.buttons & 1) fuehre(zuTag(e.clientX, e.clientY)); else ende(); } }); document.addEventListener('mouseup', () => { if (zieht && !zieht.f) ende(); });
+    R.addEventListener('click', e => { const q = e.target.closest('.vkg [data-d]'); if (Date.now() - stumm < 350 && e.target.closest('.vkg')) { e.preventDefault(); e.stopPropagation(); return; } if (q && e.shiftKey && !S.verl && plan().iso[S.tag]) { e.preventDefault(); e.stopPropagation(); nimm(plan().iso[S.tag], q.dataset.d); } }, true);
+    /* Mit dem Finger: kurz tippen wählt, lange drücken zeigt die Blase und beginnt einen Zeitraum, seitlich wischen wechselt den Monat */
+    let F0 = null, warte = 0, tipp = 0; const loesen = () => { clearTimeout(warte); warte = 0; };
+    R.addEventListener('touchstart', e => { loesen(); tipp = Date.now(); F0 = null; zieht = null; if (!e.target.closest('.vkg')) { blase(null); return; } if (e.touches.length !== 1) return; const f = e.touches[0], q = e.target.closest('[data-d]'); F0 = [f.clientX, f.clientY]; if (q) warte = setTimeout(() => { zieht = { a: q.dataset.d, b: q.dataset.d, f: 1 }; const c = zelle(q.dataset.d); if (c) blase(c, c.dataset.w); }, 380); }, { passive: true });
+    R.addEventListener('touchmove', e => { const f = e.touches[0]; if (zieht && zieht.f) { if (e.cancelable) e.preventDefault(); fuehre(zuTag(f.clientX, f.clientY)); } else if (F0 && Math.hypot(f.clientX - F0[0], f.clientY - F0[1]) > 9) loesen(); }, { passive: false });
+    R.addEventListener('touchend', e => { loesen(); tipp = Date.now(); if (zieht && zieht.f) { if (e.cancelable) e.preventDefault(); stumm = Date.now(); ende(); F0 = null; return; } if (!F0) return; const q = e.changedTouches[0], x = q.clientX - F0[0], y = q.clientY - F0[1]; F0 = null; if (Math.abs(x) > 44 && Math.abs(x) > Math.abs(y) * 1.6) { if (e.cancelable) e.preventDefault(); act('kalm:' + (x < 0 ? 1 : -1)); } });
+    R.addEventListener('touchcancel', () => { loesen(); zieht = null; F0 = null; }); R.addEventListener('contextmenu', e => { if (Date.now() - tipp < 3000 && e.target.closest('.vkg')) e.preventDefault(); });
   });
-  return { zeile, plan, auf };
+  return { zeile, plan, auf, zr, zrName, weiter };
 })();
 window.TAGWAHL = TAGWAHL;
+
+await atme();
 
 /* Motor 2 und 4: Was verliert, wer Baustelle für Baustelle zugreift, ohne neu zu rechnen? (R.einzeln().naiv) */
 const minT = m => Math.round(m).toLocaleString('de-DE') + ' Min.';
@@ -2055,7 +2219,7 @@ const simLage = (f, fn, wer) => ({ niemand: 'Niemand ist eingeteilt', posten: fn
 /* Alles Weitere, zum Aufklappen: Was offen ist, bleibt offen (S.dt) */
 const klapp = (k, t, wert, h) => `<details class="simd" data-dt="${k}" ${String(S.dt || '').split(',').includes(k) ? 'open' : ''}><summary><b>${t}</b><span>${wert}</span>${ico('next')}</summary><div>${h}</div></details>`;
 document.addEventListener('toggle', e => { const d = e.target; if (!d.dataset || !d.dataset.dt) return; const l = new Set(String(S.dt || '').split(',').filter(Boolean)); if (d.open) l.add(d.dataset.dt); else l.delete(d.dataset.dt); S.dt = [...l].join(','); }, true);
-const mehrR = (cl = '') => (cl ? '<div class="teil fuell leer0"></div>' : ''); /* alle neun Rechnungen stehen im Band oben (motoren-vorn.js) */
+const mehrR = (cl = '') => TAEGLICH.karte() + (cl ? '<div class="teil fuell leer0"></div>' : ''); /* alle neun Rechnungen stehen im Band oben (motoren-vorn.js) */
 const simKopf = (t, x) => teil(`<div class="simk">${chip('Probe · nichts wird geändert', C.lila)}<time>${heuteKw()}</time></div><h2>${t}</h2><p>${x}</p><div class="bahn">${[['Dieser Fall', 0, 'Wer oder was hilft genau hier?'], ['Was wäre wenn?', 6, 'Selbst wählen: Baustelle weg oder neu, Person, Fahrzeug, Frist.']].map(([n, i, x]) => `<button class="${S.sim === i ? 'an' : ''}"${S.sim === i ? ' aria-current="true"' : ''} data-do="sim:${i}" title="${x}">${n}</button>`).join('')}</div>`);
 /* Karte eines Vorschlags: wer oder was, wo es frei ist, wie weit, was fehlt */
 const kmKurz = v => (v < 10 ? komma(Math.round(v * 10) / 10) : Math.round(v).toLocaleString('de-DE')) + ' km';
@@ -2093,10 +2257,10 @@ function pSim() {
   const kopfT = simKopf, ende = a => `<div class="tun simend">${a}${kn('modus:0', 'Ohne Änderung zurück', 'back', 'neben')}</div>`, um = `<p class="kleinp">Gerechnet mit dem Wochenplan von ${AN.stand} Uhr${AN.zahl() ? ' und deinen Annahmen' : ''}. ${R.imHintergrund ? '' : 'Die Rechnung dauert hier etwas länger.'}</p>`;
   /* ---------- Dieser Fall ---------- */
   if (S.sim === 0) {
-    if (!hatFall()) return (UNGELESEN.has('faelle') ? kopfT(KEINT[0], 'Ohne die Fälle lässt sich hier nichts durchrechnen. ' + KEINT[1]) : kopfT('Hier ist nichts zu entscheiden', 'Für dieses Profil gibt es heute keinen Fall.')) + mehrR('fuell') + ende('');
+    if (!hatFall()) return (UNGELESEN.has('faelle') ? kopfT(KEINT[0], 'Ohne die Fälle lässt sich hier nichts durchrechnen. ' + KEINT[1]) : kopfT('Hier ist nichts zu entscheiden', 'Für dieses Profil gibt es heute keinen Fall. Du kannst aber ausprobieren, was wäre, wenn etwas passiert.')) + mehrR('fuell') + ende(UNGELESEN.has('faelle') ? '' : kn('sim:6', 'Was wäre wenn?', 'next'));
     const f = F().f, r = RF(), l = opts(), o = l[S.opt] || l[0], g = NEHMEN.von(S.fall), r0 = R.basis({ art: 'fall', id: S.fall }), l0 = ALT(r0), G = r && r.gelesen ? R.gegen(S.fall) : null, emp = rat(), frage = simFrage(f, l), fest = !!(g && !g.verfallen), iO = Math.max(0, l.indexOf(o)), inApp = INAPP.geht(), ziel = appZiel(f);
     const tun = (haupt, spiel, wort) => `<div class="tun simtun">${wort ? `<p class="kleinp">${wort}</p>` : ''}${haupt}<div class="paar${spiel ? '' : ' eins'}">${spiel}${kn('modus:0', 'Ohne Änderung zurück', '', 'neben')}</div></div>`;
-    const ja = fest ? kn('nehmenZeig:' + AN.genommen.indexOf(g), 'Stand ansehen', 'next') : NURLESEN.uebernehmen() ? '' : kn('nehmen', VORS(iO) + ' übernehmen', 'check', 'haupt', o ? '' : 'disabled'), jaWort = fest ? '' : NURLESEN.uebernehmen() ? NURLESEN.satz + (ziel == null ? '' : ` In der App: <button class="mini simweg" data-do="simapp:${ziel}">${ZUSATZ.gesten.z[ziel][1]}${ico('next')}</button>`) : inApp ? 'Danach fragt dich die App. Erst dein Ja dort gilt.' : ziel == null ? 'Nur Probe: Dein Ja ändert nichts in der App.' : `Nur Probe. In der App erledigen: <button class="mini simweg" data-do="simapp:${ziel}">${ZUSATZ.gesten.z[ziel][1]}${ico('next')}</button>`;
+    const ja = fest ? kn('nehmenZeig:' + AN.genommen.indexOf(g), 'Stand ansehen', 'next') : NURLESEN.uebernehmen() ? '' : kn('nehmen', VORS(iO) + ' übernehmen', 'check', 'haupt', o ? '' : 'disabled'), jaWort = fest ? '' : NURLESEN.uebernehmen() ? (ziel == null ? '' : `In der App: <button class="mini simweg" data-do="simapp:${ziel}">${ZUSATZ.gesten.z[ziel][1]}${ico('next')}</button>`) : inApp ? 'Danach fragt dich die App. Erst dein Ja dort gilt.' : ziel == null ? 'Nur Probe: Dein Ja ändert nichts in der App.' : `Nur Probe. In der App erledigen: <button class="mini simweg" data-do="simapp:${ziel}">${ZUSATZ.gesten.z[ziel][1]}${ico('next')}</button>`;
     const moegl = n => (ZAHLW[n] || n) + (n === 1 ? ' Möglichkeit' : ' Möglichkeiten'), sperr = fest ? '<p class="kleinp">Solange dieser Vorschlag übernommen ist, sind die anderen gesperrt.</p>' : '';
     /* kein Vorschlag: Der Knopf führt dorthin, wo es wirklich erledigt wird */
     const ohneTun = ziel == null ? tun(kn('haus:' + F().haus, 'Zum Gebäude', 'arrow'), '', '') : tun(kn('simapp:' + ziel, ZUSATZ.gesten.z[ziel][1] + ' öffnen', 'arrow'), kn('haus:' + F().haus, 'Zum Gebäude', '', 'neben'), 'Das wird in der App erledigt:');
@@ -2168,7 +2332,7 @@ function pSim() {
         + (z.fehlt.length ? '<h3 style="margin-top:14px">Das fehlt: die kleinste Lockerung</h3>' + z.fehlt.map(x => `<div class="log oz" style="--t:${C.gelb}"><i class="pkt" style="color:${C.gelb}"></i><span>${fehltT(x)}<br><small>für ${zahl(x.o.length, 'Schicht', 'Schichten')} · dran: ${PN[PKEY[x.rolle]] || 'Einsatzleitung'}</small></span></div>`).join('') : '')
         + (z.nicht.length ? '<h3 style="margin-top:14px">Das geht nicht mehr</h3>' + z.nicht.map(x => `<p class="kleinp" style="color:${C.rot}">${x.bn}: ${x.gr.join(', ')}</p>`).join('') + (z.nicht.every(x => x.gr.some(t => /läuft schon|vorbei/i.test(t))) ? '<p class="kleinp">Dafür gibt es keine Lockerung mehr: Die Zeit ist schon angebrochen. Gerettet wird nur noch der Rest der Schicht.</p>' : '') : '')
         + `<p style="margin-top:12px">${zielSatz(z, T)}</p><p class="kleinp">${z.voll ? 'Die Suche ist vollständig.' : 'Die Suche wurde begrenzt: Vielleicht geht es mit weniger Schritten.'}${z.ng.length ? ' Nicht gelesen: ' + z.ng.join(', ') + '.' : ''}</p>` + um, 'eng') + mehrR('fuell')
-      + ende(NURLESEN.uebernehmen() ? NURLESEN.hinweis : kn('nehmen', 'Diese Schritte übernehmen', 'check', 'haupt', q.n.length ? '' : 'disabled'));
+      + ende(NURLESEN.uebernehmen() ? '' : kn('nehmen', 'Diese Schritte übernehmen', 'check', 'haupt', q.n.length ? '' : 'disabled'));
   }
   /* ---------- Geht es auf? (Motor 2) ---------- */
   if (S.sim === 2) {
@@ -2178,24 +2342,24 @@ function pSim() {
     const d = w.lage.d, T = NEHMEN.wocheTeil(w), ang = T.ang, d0 = w0 && w0.gelesen ? w0.lage.d : null;
     /* Die Logistik: für jeden übernommenen Weg und für den besten Plan, der die offenen Stunden retten würde. Dasselbe Urteil wie vor jeder Abfahrt. */
     const KB = KOMB()[0] || null, gen = AN.genommen.filter(x => !x.verfallen && !x.o.x.statisch), LG = gen.map(x => NEHMEN.logistik(x.o, x)), LB = d.off && KB ? NEHMEN.logistik(KB, null) : null, wartN = gen.reduce((a, x) => a + x.per.filter(q => q.stand === 'wartet').length, 0);
-    const fehlN = LG.reduce((a, q) => a + q.fehlt, 0) + (LB ? LB.fehlt : 0), offN = LG.reduce((a, q) => a + q.offen, 0) + (LB ? LB.offen : 0) + wartN, vorb = STUNDEN.vorbei(w) || 0, offJ = TW ? TW.off : Math.max(0, d.off - vorb) /* offen ab jetzt: Was vorbei ist, rettet kein Plan mehr, und dafür heißt es nicht „Nein“ */, ohnePlan = offJ > 0 && !KB, urteil = fehlN || ohnePlan ? 'nein' : offN || offJ > 0 ? 'vorbehalt' : 'geht';
-    const urteilT = urteil === 'geht' ? (vorb ? 'Ab jetzt geht es auf: Jede kommende Stunde ist besetzt. ' + stdM(vorb) + ' sind schon vorbei und bleiben unbesetzt.' : 'Ja, es geht auf: Jede Stunde ist besetzt, und für jeden Einsatz ist alles erfüllt, was er braucht.') : urteil === 'vorbehalt' ? 'Noch nicht sicher: ' + (offN ? zahl(offN, 'Bedingung ist', 'Bedingungen sind') + ' offen' : '') + (offJ ? (offN ? '. ' : '') + stdM(offJ) + ' sind ab jetzt offen' + (KB ? ', der beste Plan würde ' + (KB.anf.wartet ? 'bis zu ' : '') + std(KB.std) + ' retten' : '') : '') + '.' : 'Nein: ' + (fehlN ? zahl(fehlN, 'Bedingung fehlt', 'Bedingungen fehlen') + (offN ? ', ' + offN + ' weitere sind offen' : '') : 'Für ' + stdM(offJ) + ' gibt es keinen Plan') + '.';
+    const fehlN = LG.reduce((a, q) => a + q.fehlt, 0) + (LB ? LB.fehlt : 0), offN = LG.reduce((a, q) => a + q.offen, 0) + (LB ? LB.offen : 0) + wartN, vorb = STUNDEN.vorbei(w) || 0, offJ = TW ? TW.off : Math.max(0, d.off - vorb) /* offen ab jetzt: Was vorbei ist, rettet kein Plan mehr, und dafür heißt es nicht „Nein“ */, ohnePlan = offJ > 0 && !KB, GF = STUNDEN.gefahr(), urteil = fehlN || ohnePlan ? 'nein' : offN ? 'vorbehalt' : GF && GF.n ? 'nein' : !GF || GF.gelb || offJ > 0 ? 'vorbehalt' : 'geht';
+    const urteilT = urteil === 'geht' ? (vorb ? 'Ab jetzt geht es auf: Jede kommende Stunde ist besetzt. ' + stdM(vorb) + ' sind schon vorbei und bleiben unbesetzt.' : 'Ja, es geht auf: Jede Stunde ist besetzt, und für jeden Einsatz ist alles erfüllt, was er braucht.') : urteil === 'vorbehalt' ? 'Noch nicht sicher: ' + (offN ? zahl(offN, 'Bedingung ist', 'Bedingungen sind') + ' offen' : '') + (offJ ? (offN ? '. ' : '') + stdM(offJ) + ' sind ab jetzt offen' + (KB ? ', der beste Plan würde ' + (KB.anf.wartet ? 'bis zu ' : '') + std(KB.std) + ' retten' : '') : '') + (offN || offJ ? '' : GF ? GF.satz : 'Der Stand der Schichten ist nicht gelesen') + '.' : 'Nein: ' + (!fehlN && !ohnePlan ? GF.satz : fehlN ? zahl(fehlN, 'Bedingung fehlt', 'Bedingungen fehlen') + (offN ? ', ' + offN + ' weitere sind offen' : '') : 'Für ' + stdM(offJ) + ' gibt es keinen Plan') + '.';
     return kopfT('Geht die ganze Woche auf?', `<b class="urteil" data-urteil="${urteil}" style="color:${C[LOGF[urteil]]}">${urteilT}</b>`) + anBand('neu') + teil(`<div class="gross simg2">${stdM(d.ged - T.ohne)} <small>von ${stdM(d.gef)} dieser Woche sind besetzt</small></div><p style="margin:6px 0 10px">${d.n} Schichten. Im Wochenplan offen: <b style="color:${d.off ? C.gelb : C.mint}">${stdM(d.off)}</b> in ${zahl(d.no, 'Schicht', 'Schichten')}${STUNDEN.vorbei(w) ? ', davon ' + stdM(STUNDEN.vorbei(w)) + ' schon vorbei' : ''}${ang ? ` · angefragt, noch ohne Zusage: <b style="color:${C.gelb}">${stdM(ang)}</b>` : ''}${T.nm ? ` · zugesagt, noch nicht machbar: <b style="color:${C.gelb}" data-nm="${T.nm}">${stdM(T.nm)}</b>` : ''}${T.ver ? ` · durch gerechnete Verspätung verloren: <b style="color:${C.rot}">${stdM(T.ver)}</b>` : ''}.${AN.zahl() && d0 ? ` Im Wochenplan der App waren ${stdM(d0.off)} offen${d.off !== d0.off ? ': ' + (d.off > d0.off ? stdM(d.off - d0.off) + ' mehr' : stdM(d0.off - d.off) + ' weniger') + ' durch deine Annahmen' + (T.ohne && d.off < d0.off ? ', gesichert sind davon erst ' + stdM(Math.max(0, d0.off - d.off - T.ohne)) : '') : ', gleich viel'}.` : ''}</p>${TW ? STUNDEN.streifen(TW, 'woche') + STUNDEN.herkunft(TW, w) + STUNDEN.volet(TW, KB ? ANFAHRT.alle(KB.x) : []) : zw && !zw.gelesen ? `<p class="kleinp">${zw.grund}</p>` : warteT('Schicht für Schicht wird gerechnet …')}<h3 style="margin-top:14px">Die acht Bedingungen für jede Schicht</h3>` + NEHMEN.bedMit(w.bed).map(q => `<button class="balken" data-bed8="${q.key}:${q.d || ''}" data-ort="bed.${q.key}" style="--p:${q.d === 'rot' ? 34 : q.d === 'achtung' ? 67 : q.d ? 100 : 6}%;--t:${BEDC[q.d] || C.soft}"><span>${q.label.replace(/^Person in Regel$/, 'Person einsatzbereit')}</span><i></i><span>${q.d ? BEDT[q.d] : 'nicht gelesen'}${q.v && q.v !== q.d ? ' (vorher ' + BEDT[q.v] + ')' : ''}${q.min ? ' · ' + stdM(q.min) : ''}</span></button>${q.mehr ? `<p class="kleinp ${q.d === 'rot' ? 'ro' : 'ge'}">${q.mehr.slice(0, 3).join(' · ')}${q.mehr.length > 3 ? ' · und ' + (q.mehr.length - 3) + ' weitere' : ''}</p>` : ''}`).join(''), 'eng')
       + teil('<h3>Logistik: Ist das auch machbar?</h3><p class="kleinp">Stunden allein genügen nicht: Ein Ersatz muss hinkommen, fahren und schlafen können. Geprüft wird dieselbe Liste wie vor jeder Abfahrt: Betten, Fahrten, Ankunft, Fahrzeuge, Material.</p>' + gen.map(x => logistikH(x.kurz + ' (übernommen): ' + x.titel, x.o, x)).join('') + (LB ? logistikH('Bester Plan für die offenen Stunden: ' + KB.n, KB, null) : offJ ? '<p class="kleinp">Für die offenen Stunden gibt es keinen Plan.</p>' : d.off ? '<p class="kleinp">Was im Wochenplan noch offen steht, ist schon vorbei. Ab jetzt ist keine Stunde offen: Es gibt keinen Ersatz-Einsatz zu prüfen.</p>' : gen.length ? '' : '<p class="kleinp">Keine Stunde ist offen und kein Vorschlag ist übernommen: Es gibt keinen Ersatz-Einsatz zu prüfen. Den laufenden Plan prüft die App mit den acht Bedingungen oben.</p>'), 'eng')
       + teil('<h3>Einzeln möglich, zusammen auch?</h3>' + (!e ? warteT('Jede offene Baustelle wird einzeln gerechnet …') : !e.l.length ? '<p>Keine Baustelle hat offene Stunden.</p>' : balkenT(e, w) + streitT(e, KB) + klapp('streit', 'So ist das gerechnet', zahl(e.l.length, 'Baustelle', 'Baustellen'), `<p>Jede Baustelle für sich: zusammen ${stdM(e.summe)} zu retten. Alle zusammen gerechnet: <b>${stdM(e.zusammen)}</b>${e.summe > e.zusammen ? ' Das sind ' + stdM(e.summe - e.zusammen) + ' weniger, weil dieselbe Person nicht an zwei Orten sein kann.' : ''}</p>${e.doppelt.map(x => `<p class="ge">Einzeln gerechnet stünde ${NM(x.p)} in derselben Zeit in ${und(x.bn)}. ${e.zusDoppelt ? 'Zusammen gerechnet plant der Zwilling um.' : 'Zusammen gerechnet plant der Zwilling um: Niemand steht doppelt.'}</p>`).join('')}${(e.doppeltFz || []).map(x => `<p class="ge">Einzeln gerechnet führe das Fahrzeug ${FZN(x.f)} zur selben Zeit nach ${und(x.bn)}. Zusammen gerechnet bekommt jede Baustelle ein eigenes Fahrzeug, oder die Schicht bleibt offen.</p>`).join('')}${e.doppelt.length || (e.doppeltFz || []).length ? `<p class="kleinp">${e.doppelt.length ? '' : 'Keine Person wird von zwei Baustellen zugleich gebraucht. '}${(e.doppeltFz || []).length ? '' : 'Kein Fahrzeug wird von zwei Baustellen zugleich gebraucht.'}</p>` : '<p class="kleinp">Keine Person und kein Fahrzeug wird von zwei Baustellen zugleich gebraucht.</p>'}${werT(e)}${naivT(e)}<p class="kleinp">Nacheinander entschieden und nach jeder Baustelle neu gerechnet (${e.nach.l.map(x => x.bn).join(', dann ')}): ${stdM(e.nach.summe)}. ${e.nach.summe < e.zusammen ? 'Zusammen gerechnet sind es ' + stdM(e.zusammen - e.nach.summe) + ' mehr (' + minT(e.zusammen - e.nach.summe) + '): Die Kombination schlägt die Reihe der Einzelentscheidungen.' : 'Zusammen gerechnet kommt dasselbe heraus (' + minT(e.zusammen) + ' auf beiden Wegen): Heute nimmt keine Baustelle einer anderen etwas weg.'} ${e.voll ? 'Die Suche war vollständig' : 'Die Suche wurde begrenzt: Es kann eine bessere Kombination geben'} (${e.knoten.toLocaleString('de-DE')} Kombinationen).</p>`) + e.l.map(x => `<button class="log oz" ${x.b >= 0 ? `data-ort="bs.${x.b}"` : ''} style="--t:${x.ger >= x.off ? C.mint : C.gelb};width:100%;text-align:left"><i class="pkt"></i><span>${x.bn}<br><small>${stdM(x.off)} offen · für sich allein ${stdM(x.ger)} zu retten${x.p.length ? ' mit ' + x.p.map(NM).join(', ') : ''}</small></span></button>`).join('')), 'eng')
-      + teil('<h3>Jede Baustelle der Woche</h3>' + STUNDEN.jeBau(TW, w.bau).map(q => `<button class="wahl" data-offen="${q.da ? q.off : ''}" ${q.b >= 0 ? `data-ort="bs.${q.b}"` : ''}><div class="split"><b>${q.bn}</b><strong style="color:${q.off || !q.da ? C.gelb : C.mint}">${q.off ? stdM(q.off) + ' offen' : q.da ? 'geht' : 'wird gerechnet'}</strong></div>${q.fz ? `<p class="kleinp">${q.fz === q.off ? 'Das Team ist eingeteilt, aber ohne nutzbares Fahrzeug.' : 'Davon ' + stdM(q.fz) + ': Das Team ist eingeteilt, aber ohne nutzbares Fahrzeug.'}</p>` : ''}<p>${zahl(q.n, 'Schicht', 'Schichten')} · ${stdM(q.min)}</p>${q.gr.slice(0, 2).map(t => `<p class="kleinp">${t}</p>`).join('')}</button>`).join('') + '<h3 style="margin-top:14px">Die Wochen danach</h3>' + (AN.zahl() ? '<p class="kleinp">Deine Annahmen gelten bis Sonntag. Die Wochen danach zeigen den Wochenplan der App.</p>' : '') + g.we.map(q => `<p class="kleinp">${q[0]} (${q[1]} bis ${q[2]}): ${q[3]}</p>`).join('') + (w.ng.length ? `<p class="kleinp">Nicht gelesen: ${w.ng.join(', ')}.</p>` : '') + um, 'eng') + mehrR('fuell') + ende(`<div class="paar">${kn('dispoNachweis', 'Nachweis für die Disposition', 'memo', 'neben')}${kn('sim:3', 'Den besten Plan zeigen', 'idea')}</div>`);
+      + teil('<h3>Jede Baustelle der Woche</h3>' + STUNDEN.jeBau(TW, w.bau).map(q => `<button class="wahl" data-offen="${q.da ? q.off : ''}" ${q.b >= 0 ? `data-ort="bs.${q.b}"` : ''}><div class="split"><b>${q.bn}</b><strong style="color:${q.off || !q.da ? C.gelb : C.mint}">${q.off ? stdM(q.off) + ' offen' : q.da ? 'geht' : 'wird gerechnet'}</strong></div>${q.fz ? `<p class="kleinp">${q.fz === q.off ? 'Das Team ist eingeteilt, aber ohne nutzbares Fahrzeug.' : 'Davon ' + stdM(q.fz) + ': Das Team ist eingeteilt, aber ohne nutzbares Fahrzeug.'}</p>` : ''}<p>${zahl(q.n, 'Schicht', 'Schichten')} · ${stdM(q.min)}</p>${q.gr.slice(0, 2).map(t => `<p class="kleinp">${t}</p>`).join('')}</button>`).join('') + '<h3 style="margin-top:14px">Die Wochen danach</h3>' + (AN.zahl() ? '<p class="kleinp">Deine Annahmen gelten bis Sonntag. Die Wochen danach zeigen den Wochenplan der App.</p>' : '') + g.we.map(q => `<p class="kleinp">${q[0]} (${q[1]} bis ${q[2]}): ${q[3]}</p>`).join('') + (w.ng.length ? `<p class="kleinp">Nicht gelesen: ${w.ng.join(', ')}.</p>` : '') + um, 'eng') + mehrR('fuell') + ende(`<div class="paar">${kn('dispoNachweis', 'Nachweis ansehen', 'memo', 'neben')}${kn('sim:3', 'Bester Plan', 'idea')}</div>`);
   }
   /* ---------- Der beste Plan (Motor 4) ---------- */
   if (S.sim === 3) {
     const w = R.woche(), l = KOMB(), k = l[S.wert] || l[0], zw = R.ziel('woche'), TP = k && zw && zw.gelesen ? STUNDEN.rechne(zw, ANFAHRT.alle(k.x)) : null, K = RE.m.plan.p, e3 = w && w.gelesen ? R.einzeln() : null, kopfP = t => kopfT('Was ist der beste Plan für die Woche?', t) + anBand('neu');
     if (!w) return kopfP('Der Zwilling sucht die beste Kombination für die ganze Woche.') + teil(warteT('Der beste Plan wird neu gesucht …'), 'fuell') + ende(''); if (!w.gelesen) return kopfP(w.grund) + ende('');
     const ohne = [...Object.keys(AN.ab), ...Object.keys(AN.aus)].map(Number), treffer = k ? k.x.wahl.filter(s => s.bes.some(q => ohne.includes(q.p))).length : 0, g = AN.genommen.find(x => !x.fall && x.e && x.e.f.art === 'woche');
-    return kopfP(!w.lage.d.off ? 'Diese Woche ist jede Stunde besetzt. Es ist nichts zu tun.' : !k ? 'Kein Plan rettet eine Stunde.' : `<b>${k.anf.wartet ? 'Bis zu ' : ''}${std(k.std)} von ${TP ? stdM(TP.off) : stdM(w.lage.d.off)}</b>, die ab jetzt offen sind, lassen sich retten${k.anf.verl ? ', Anfahrt abgezogen' : ''}: ${[k.x.p.length ? zahl(k.x.p.length, 'Person springt', 'Personen springen') + ' ein' : '', k.x.f.length ? zahl(k.x.f.length, 'Fahrzeug wechselt', 'Fahrzeuge wechseln') : ''].filter(Boolean).join(', ')}. ${k.of > .04 ? std(k.of) + ' bleiben offen. ' : ''}${k.std - k.si > .04 ? 'Die Zusagen fehlen noch.' : ''}`)
-      + (TP ? teil(STUNDEN.streifen(TP, 'plan') + STUNDEN.herkunft(TP, w) + STUNDEN.volet(TP, ANFAHRT.alle(k.x)) + ANFAHRT.tafel(ANFAHRT.alle(k.x)), 'eng') : '')
-      + teil((g ? NEHMEN.block(g) : '') + (l.length ? l.map((x, i) => `<button class="wahl ${k === x ? 'an' : ''}" data-do="wert:${i}"><div class="split"><b>${x.t}: ${x.n}</b><strong>${std(x.std)}</strong></div><p class="gr">${i ? '' : 'Empfohlen · '}${std(x.of)} bleiben offen · ${x.si > .04 ? 'davon sicher ' + std(x.si) : 'Zusagen fehlen noch'}</p>${KOSTEN.grenzeH(x.x)}${mbZeile(x)}<p>${zahl(x.x.wahl.length, 'Schicht', 'Schichten')} · ${x.x.p.length ? x.x.p.map(NM).join(', ') : 'ohne Personenwechsel'}${x.x.f.length ? ' · ' + x.x.f.map(FZN).join(', ') : ''}</p>${x.pl.map(t => `<p class="kleinp">${t}</p>`).join('')}${x.w.slice(0, 2).map(t => `<p class="kleinp">${t}</p>`).join('')}</button>`).join('') + w.plaene.filter(p => p.fehlt).map(p => `<p class="kleinp">${p.titel}: ${p.grund}</p>`).join('') : `<div class="wahl an"><strong>${w.lage.d.off ? (w.ohne ? w.ohne.text : 'Kein Plan rettet eine Stunde.') : 'Diese Woche ist jede Stunde besetzt. Es ist nichts zu tun.'}</strong>${(w.ohne ? w.ohne.gruende : []).slice(0, 5).map(t => `<p>${t}</p>`).join('')}</div>`)
+    return kopfP(!w.lage.d.off ? (G => (!G ? 'Diese Woche ist jede Stunde besetzt. Ob etwas die Schichten aufhält, ist nicht gelesen.' : G.satz ? `Diese Woche ist jede Stunde besetzt. Aber: ${G.satz}.` : 'Diese Woche ist jede Stunde besetzt. Es ist nichts zu tun.'))(STUNDEN.gefahr()) : !k ? 'Kein Plan rettet eine Stunde.' : `<b>${k.anf.wartet ? 'Bis zu ' : ''}${std(k.std)} von ${TP ? stdM(TP.off) : stdM(w.lage.d.off)}</b>, die ab jetzt offen sind, lassen sich retten${k.anf.verl ? ', Anfahrt abgezogen' : ''}: ${[k.x.p.length ? zahl(k.x.p.length, 'Person springt', 'Personen springen') + ' ein' : '', k.x.f.length ? zahl(k.x.f.length, 'Fahrzeug wechselt', 'Fahrzeuge wechseln') : ''].filter(Boolean).join(', ')}. ${k.of > .04 ? std(k.of) + ' bleiben offen. ' : ''}${k.std - k.si > .04 ? 'Die Zusagen fehlen noch.' : ''}`)
+      + (TP ? teil(STUNDEN.streifen(TP, 'plan') + STUNDEN.danachT(TP, ANFAHRT.alle(k.x)) + STUNDEN.herkunft(TP, w) + STUNDEN.volet(TP, ANFAHRT.alle(k.x)) + ANFAHRT.tafel(ANFAHRT.alle(k.x)), 'eng') : '')
+      + teil((g ? NEHMEN.block(g) : '') + (l.length ? l.map((x, i) => `<button class="wahl ${k === x ? 'an' : ''}" data-do="wert:${i}"><div class="split"><b>${x.t}: ${x.n}</b><strong>${std(x.std)}</strong></div><p class="gr">${i ? '' : 'Empfohlen · '}${std(x.of)} bleiben offen · ${x.si > .04 ? 'davon sicher ' + std(x.si) : 'Zusagen fehlen noch'}</p>${KOSTEN.grenzeH(x.x)}${mbZeile(x)}<p>${zahl(x.x.wahl.length, 'Schicht', 'Schichten')} · ${x.x.p.length ? x.x.p.map(NM).join(', ') : 'ohne Personenwechsel'}${x.x.f.length ? ' · ' + x.x.f.map(FZN).join(', ') : ''}</p>${x.pl.map(t => `<p class="kleinp">${t}</p>`).join('')}${x.w.slice(0, 2).map(t => `<p class="kleinp">${t}</p>`).join('')}</button>`).join('') + w.plaene.filter(p => p.fehlt).map(p => `<p class="kleinp">${p.titel}: ${p.grund}</p>`).join('') : `<div class="wahl an"><strong>${w.lage.d.off ? (w.ohne ? w.ohne.text : 'Kein Plan rettet eine Stunde.') : 'Im Wochenplan ist keine Stunde offen.'}</strong>${(w.ohne ? w.ohne.gruende : []).slice(0, 5).map(t => `<p>${t}</p>`).join('')}</div>`)
         + VORLIEB.ganz(k && k.x) + (l.length ? klapp('gesucht', 'So ist der Plan gesucht', w.suche.knoten.toLocaleString('de-DE') + ' Kombinationen', `<p class="kleinp">Der Zwilling hat ${w.suche.knoten.toLocaleString('de-DE')} Kombinationen geprüft${w.suche.voll ? ', alle' : '. Die Suche wurde begrenzt: Es kann einen besseren Plan geben'}. Der Vergleich unten zählt nur die ${ANFAHRT.dauer(STUNDEN.offenPlan(w))}, die der Wochenplan ab jetzt als offen führt, noch ohne Anfahrt.</p>` + (e3 && e3.gelesen ? `<p class="kleinp">Baustelle für Baustelle entschieden und nach jeder Baustelle neu gerechnet: ${stdM(e3.nach.summe)}. Alle zusammen gesucht: <b>${stdM(e3.zusammen)}</b>${e3.nach.summe < e3.zusammen ? ', das sind ' + stdM(e3.zusammen - e3.nach.summe) + ' mehr (' + minT(e3.zusammen - e3.nach.summe) + ')' : ', dasselbe (' + minT(e3.zusammen) + ')'}.${e3.doppelt.length ? ' ' + e3.doppelt.map(x => NM(x.p) + ' wäre einzeln gerechnet in ' + und(x.bn) + ' zugleich: Der Plan teilt neu auf.').join(' ') : ''}</p>${naivT(e3)}` : e3 ? '' : warteT('Einzeln und zusammen werden verglichen …'))) : '') + (ohne.length && k ? `<p class="${treffer ? 'ro' : 'gr'}">${ohne.map(NM).join(', ')}: in ${treffer} von ${k.x.wahl.length} Schritten dieses Plans. ${treffer ? '' : 'Deine Annahmen sind eingerechnet.'}</p>` : ''), 'eng')
       + (k ? teil('<h3>So sieht das aus</h3>' + k.x.wahl.slice(0, 24).map(schrittW).join('') + (k.x.wahl.length > 24 ? `<p class="kleinp">und ${k.x.wahl.length - 24} weitere Schritte</p>` : '') + (k.neb.length ? '<h3 style="margin-top:14px">Nebenwirkungen</h3>' + k.neb.slice(0, 6).map(q => `<p class="kleinp">${q[0]}${q[1] ? ' · ' + std(q[1]) : ''}</p>`).join('') : '') + '<h3 style="margin-top:14px">Ist dieser Plan auch machbar?</h3>' + logistikH(k.t + ': ' + k.n, k, g && g.fp === k.x.fp ? g : null) + '<h3 style="margin-top:14px">Was aus diesem Plan folgt</h3>' + (folgenO(k.x).length ? zeilen(folgenO(k.x).slice(0, 7)) : '<p class="kleinp">Keine Station und keine Bedingung ändert sich.</p>') + `<p class="kleinp">${KOSTEN.zeile(k.x)}</p>${KOSTEN.darf() ? `<p class="kleinp">${KOSTEN.ERLOES_HINWEIS}</p>` : ''}` + `<h3 style="margin-top:14px">Die engste Nacht</h3>${AN.zahl() ? '<p class="kleinp">Stand des Wochenplans in der App, ohne deine Annahmen.</p>' : ''}<p>${klarF(K.en.x)}</p><p>${klarF(String(K.en.e || '').replace(/^Engpass: (\d{3})(?=\.)/, (m, c) => 'Engpass: ' + (FKTN[c] ? FKTN[c][0] : c)))}</p>` + K.en.v.map(q => `<div class="balken bfn" style="--p:${Math.min(100, q[4] * 3)}%;--t:${q[4] ? C.mint : C.rot}"><span>${klarF('Funktion ' + q[0]).replace(/^Funktion /, '')}</span><i></i><span>${zahl(q[4], 'Person', 'Personen')} frei</span></div>`).join('') + um, 'eng') : '') + mehrR('fuell')
-      + ende(k ? (g ? kn('nehmenZeig:' + AN.genommen.indexOf(g), 'Stand ansehen', 'next') : NURLESEN.uebernehmen() ? NURLESEN.hinweis : kn('nehmen', 'Nach Bestätigung übernehmen', 'check')) : '');
+      + ende(k ? (g ? kn('nehmenZeig:' + AN.genommen.indexOf(g), 'Stand ansehen', 'next') : NURLESEN.uebernehmen() ? '' : kn('nehmen', 'Nach Bestätigung übernehmen', 'check')) : '');
   }
   /* ---------- Was hält es aus? (Motor 5) ---------- */
   if (S.sim === 4) {
@@ -2243,6 +2407,8 @@ ACT.zk = n => { S.zk = n; S.ph = 0; malen(); };
 ACT.simapp = n => GESTEN.auf(n);
 document.addEventListener('change', e => { const x = e.target; if (!x.dataset || !('deckel' in x.dataset)) return; const v = x.value === '' ? null : Math.max(0, +String(x.value).replace(',', '.')); if (v != null && !isFinite(v)) return; if (S.zd == null && v != null) S.zkVor = S.zk; S.zk = v == null ? S.zkVor || 0 : 0; S.zd = v; PROT.neu({ art: 'annahme', titel: v == null ? 'Obergrenze der Mehrkosten gelöst' : 'Obergrenze der Mehrkosten gesetzt: ' + v.toLocaleString('de-DE') + ' €', wer: 'du' }); malen({ alles: true }); });
 ACT.anSetz = (n, v, w) => { AN.setze(v, +w, 1); toast(AN.text(v, +w) + ': gilt jetzt in allen Ansichten.', ['sim:2', 'Woche ansehen']); };
+
+await atme();
 
 /* Tafel der Vorschau. Die erste Ansicht beantwortet eine Frage: Was passiert, wenn niemand handelt?
    Fünf Karten (+1 Std., heute, 7, 30, 90 Tage). Jede nennt das wichtigste Risiko mit Baustelle und Zeit, die offene Karte sagt dazu, was verloren geht,
@@ -2527,7 +2693,7 @@ function vUebungen(Z, j) {
 /* Was dieselbe Regel jetzt ansagt */
 function vHeute(Z, j) {
   const l = zreihen().filter(r => !r.app).map(r => { const h = r.sum[j].heute; return h ? `<div class="zheute" data-reihe="${r.id}"><span>${r.n}${r.geld ? ' · Kosten' : ''}</span><b class="zv">${zwertT(r.geld, h.angesagt)}</b><small>${zvb(h.von, plusT(h.faellig, -1))} · Grundlage ${zahl(h.basis.length, 'Woche', 'Wochen')} · fällig am ${deT(h.faellig)}</small></div>` : `<div class="zheute" data-reihe="${r.id}"><span>${r.n}</span><b class="ngl">keine</b><small>erst ${r.wochen.length} von ${REGEL_MIN} nötigen Wochen</small></div>`; }).join('');
-  return `<p class="kleinp">${zart('heute')} Stand ${deT(KOM.heute)}, ${UM} Uhr, für ${Z.frist.t}. Das Planspiel speichert diese Zahlen nicht: Sie werden nie zu einer abgegebenen Vorhersage.</p><div class="zheutel">${l || '<p class="ngl">nicht gelesen</p>'}</div>`;
+  return `<p class="kleinp">${zart('heute')} Stand ${deT(KOM.heute)}, ${UM} Uhr, für ${Z.frist.t}. Das Leitwerk speichert diese Zahlen nicht: Sie werden nie zu einer abgegebenen Vorhersage.</p><div class="zheutel">${l || '<p class="ngl">nicht gelesen</p>'}</div>`;
 }
 /* Wie weit reicht der Verlauf zurück? Gemessen, nicht geschätzt. */
 function vMass() {
@@ -2560,14 +2726,14 @@ function vKosten() {
     'Lohn bleibt geschlossen.'].filter(Boolean);
   return `<p class="kleinp">Dieselbe Fahrt, zwei Zahlen: was sie kosten sollte, und was freigegeben wurde. ${K.alle} Tankanfragen gelesen, ${K.mitBetrag} mit Betrag${K.von ? ` (${deT(K.von)} bis ${deT(K.bis)})` : ''}.${gf ? '' : ' Beträge sehen nur Geschäftsführung und Administrator: Hier stehen Anzahl und Prozent.'}</p>`
     + `<div class="kz4 zkostK">${[[K.A.n, 'Fahrten mit Schätzung und Ist', C.blau], [K.A.n ? zpct(K.A.pct) : 'kein Vergleich', 'im Mittel daneben (Schätzung der App)', C.gelb], [0, 'Nächte verglichen', C.soft], [K.ohneIst, 'noch ohne Ist', K.ohneIst ? C.gelb : C.soft]].map(([v, n, c]) => `<div class="kz" style="--t:${c}"><b>${v}</b><small>${n}</small></div>`).join('')}</div>`
-    + `<div class="zregl zkostl">${zeile('A', 'Schätzung der App', 'Der Vorschlag, der in der Tankanfrage steht, gegen den freigegebenen Betrag.', K.A)}${zeile('B', 'Schätzung des Planspiels, gleiche Fahrt', `Kilometer der Anfrage, hin und zurück, mal Tarif von heute: ${T.verbrauch == null ? 'nicht gelesen' : komma(T.verbrauch)} Liter je 100 km, ${T.toleranz == null ? 'nicht gelesen' : T.toleranz} % Zuschlag${gf ? ', ' + eu(T.preis) + ' je Liter' : ''}. So rechnet die Simulation jeden Vorschlag. Den Tarif von damals hält die App nicht fest.`, K.B)}${zeile('C', 'Schätzung wie in den Vorschlägen der Simulation', `Entfernung nur aus früheren Anfragen: ${K.C.eigen} Mal die eigene Strecke zur selben Baustelle, ${K.C.geschaetzt} Mal die Mitte der Kollegen. Nichts von später ist eingerechnet.`, K.C)}</div>`
+    + `<div class="zregl zkostl">${zeile('A', 'Schätzung der App', 'Der Vorschlag, der in der Tankanfrage steht, gegen den freigegebenen Betrag.', K.A)}${zeile('B', 'Schätzung des Leitwerks, gleiche Fahrt', `Kilometer der Anfrage, hin und zurück, mal Tarif von heute: ${T.verbrauch == null ? 'nicht gelesen' : komma(T.verbrauch)} Liter je 100 km, ${T.toleranz == null ? 'nicht gelesen' : T.toleranz} % Zuschlag${gf ? ', ' + eu(T.preis) + ' je Liter' : ''}. So rechnet die Simulation jeden Vorschlag. Den Tarif von damals hält die App nicht fest.`, K.B)}${zeile('C', 'Schätzung wie in den Vorschlägen der Simulation', `Entfernung nur aus früheren Anfragen: ${K.C.eigen} Mal die eigene Strecke zur selben Baustelle, ${K.C.geschaetzt} Mal die Mitte der Kollegen. Nichts von später ist eingerechnet.`, K.C)}</div>`
     + `<h3 class="grp">Was für den Vergleich fehlt</h3>${fehlt.map(t => `<div class="log oz" style="--t:${C.soft}"><i class="pkt" style="color:${C.soft}"></i><span>${t}</span></div>`).join('')}`;
 }
 /* Was die App festhalten muss, damit die vergleichbaren Fälle wachsen (Liste für die Entwicklung). Was sie schon festhält, steht hier nicht mehr. */
 function vMussL() {
   const Z = KOMMT.zeit, B = Z && Z.bett, aus = zdatStand() === 'aus';
   return [...(!aus ? [] : ['Eine Vorhersage für 4 und für 13 Wochen. Heute schreibt die App nur die nächste Woche.', 'Zu jeder Vorhersage: Tag, Zeit, Grundlage (welche Wochen), Regel und Annahmen. Heute stehen dort nur Stunden und Datum.']),
-    'Das Ergebnis am Tag der Fälligkeit, fest neben der Vorhersage. Heute wird es bei jedem Lesen neu gerechnet: Eine spätere Berichtigung ändert auch das alte Ergebnis.', ...(!aus ? ['Vorhersagen, die älter als 26 Wochen sind. Die App bewahrt sie auf, gibt dem Planspiel aber nur die letzten 26 Wochen.'] : []),
+    'Das Ergebnis am Tag der Fälligkeit, fest neben der Vorhersage. Heute wird es bei jedem Lesen neu gerechnet: Eine spätere Berichtigung ändert auch das alte Ergebnis.', ...(!aus ? ['Vorhersagen, die älter als 26 Wochen sind. Die App bewahrt sie auf, gibt dem Leitwerk aber nur die letzten 26 Wochen.'] : []),
     'Eine Vorhersage der Kosten mit Datum. Heute gibt es keine.', 'Den Stand des Wochenplans, der Ist-Zeiten und der Tankanfragen am Tag der Vorhersage. Heute wird jede Zeile überschrieben: Was später eingetragen oder geändert wird, lässt sich vom Stand von damals nicht mehr trennen.', 'Den Betrag auf dem Tankbeleg als Zahl. Heute steht nur der freigegebene Betrag da.', `Preis und gebuchten Betrag jeder Unterkunft. Heute: ${B ? B.mitPreis + ' von ' + B.n : zfehltT('bett')}.`];
 }
 const vMuss = l => `<p class="kleinp">Damit aus „0 vergleichbare Fälle“ eine Zahl wird.</p>${l.map((t, i) => `<div class="log zmuss" style="--t:${C.blau}"><time>${i + 1}</time><i class="pkt" style="color:${C.blau}"></i><span>${t}</span></div>`).join('')}`;
@@ -2620,14 +2786,18 @@ await atme();
 /* ---------- Einstellen: echte Werte, echte Wirkung ---------- */
 const EINK = h => (/^bs\./.test(h) ? 'baustelle' : /^ma\./.test(h) ? 'mitarbeiter' : /^g\d/.test(h) ? 'einsatzleitung' : /^bed\./.test(h) ? HAUS[h].ein : HAUS[h].modul ? (HAUSVON[HAUS[h].o] || ['zwilling'])[0] : h), EIN = h => (RE.ei.g[EINK(h)] || RE.ei.g.zwilling);
 /* Darf hier jemand diesen Wert stellen? Soll, Abläufe und Stufen nur der Administrator ; eine Zeile, deren Art die Seite nicht kennt, zählt dazu. */
-const einTief = q => { if (RECHTP.tief() || !EINST.da) return false; const id = EINAPP.schluessel(q[0], q[4], EINK(S.einst)), r = id && EINST.rid(id); return !r || EINST.zuTief(r); };
+const einTief = q => { if (RECHTP.tief()) return false; const id = EINAPP.idVon(q, EINK(S.einst)); return id || EINST.da ? RECHTP.tiefId(id) : /^(Ziele|Wie selbst)/.test(q[2]); /* ohne Kennung und ohne Liste entscheidet die Gruppe der App */ };
 function pEinst() {
   const h = HAUS[S.einst], E = EIN(S.einst), e = S.ein[S.einst] || (S.ein[S.einst] = {}); let g = '';
-  return teil(`<button class="mini" data-do="einstZu">${ico('back')}Zurück</button><h2>${NURLESEN.einstellen() ? 'Einstellungen' : 'Einstellen'}</h2><p>${h.n}. ${NURLESEN.einstellen() ? NURLESEN.satz : 'Du siehst die Wirkung, bevor etwas gilt.'}${E.m ? ` Hier stehen die ${E.l.length} wichtigsten, mit ihrer gerechneten Wirkung.` : ''}</p>${EINST.da ? `<button class="mini" data-do="einstAlle:${EINK(S.einst)}">Alle ${EINST.jeHaus(EINK(S.einst)).toLocaleString('de-DE')} Einstellungen zu diesem Gebäude${ico('next')}</button>` : ''}`) + teil(E.l.map((q, i) => { const neu = i in e, w = neu ? e[i] : q[4], op = q[10], wi = q[16].find(y => y[0] === w), txt = op.length ? (op.find(y => y[0] === w) || [0, q[5]])[1] : neu ? komma(w) + (q[6] ? ' ' + q[6] : '') : q[5], kopfG = q[2] !== g ? `<h3 style="margin-top:14px">${g = q[2]}</h3>` : ''; return kopfG + `<div class="wahl ${neu ? 'an' : ''}"><strong>${q[0]}</strong><p>${q[1]}</p>${q[14] && einTief(q) ? `<p><b>${q[5]}</b></p>${RECHTP.schloss()}` : NURLESEN.einstellen() ? `<p><b>${q[5]}</b></p>` : q[14] ? op.length ? `<div class="chips">${op.map((y, k) => `<button class="${y[0] === w ? 'an' : ''}" ${y[2] ? 'disabled' : ''} data-do="wahlE:${i}:${k}">${y[1]}</button>`).join('')}</div>` : `<div class="split" style="margin-top:8px"><button class="neben" style="width:46px" data-do="dreh:${i}:-1" aria-label="weniger" ${q[7] != null && +w <= q[7] ? 'disabled' : ''}>${ico('minus')}</button><b style="font-size:19px">${txt}</b><button class="neben" style="width:46px" data-do="dreh:${i}:1" aria-label="mehr" ${q[8] != null && +w >= q[8] ? 'disabled' : ''}>${ico('plus')}</button></div>` : `<p><b>${q[5]}</b> · ${q[15] || 'nur sichtbar'}</p>`}${neu ? `<p>Vorher: ${q[5]}</p><p style="color:${wi ? C.mint : C.gelb}">${wi ? wi[2] : q[17] || 'Für diesen Wert ist die Wirkung noch nicht gerechnet.'}</p>${wi ? wi[3].slice(0, 2).map(y => `<p>${y}</p>`).join('') : ''}` : `<p class="kleinp">${q[11]}${q[12] ? ' · seit ' + q[12] : ''}</p>`}</div>`; }).join('') + (E.l.length ? '' : (UNGELESEN.has('einstellen') ? '<p>Die Einstellungen sind nicht gelesen.</p>' : '<p>Hier gibt es nichts einzustellen. Lohn bleibt außen.</p>')) + `<p class="kleinp">Geld und Lohn: immer nur mit Ja der Geschäftsführung. ${EINST.da ? EINST.zahlen().n.toLocaleString('de-DE') + ' Einstellungen kennt der Zwilling.' : (['gf', 'ad'].includes(S.profil) ? 'Die Liste aller Einstellungen ist nicht gelesen: Du siehst nur die wichtigsten.' : 'Die ganze Liste ist für dein Profil nicht sichtbar.')}</p>`, 'fuell') + `<div class="tun">${E.l.length && !NURLESEN.einstellen() ? kn('einstJa', 'Übernehmen', 'check', 'haupt', Object.keys(e).length ? '' : 'disabled') : ''}${kn('einstZu', NURLESEN.einstellen() ? 'Zurück' : 'Nichts ändern', 'back', 'neben')}${EINST.da ? kn('einstAlle:0', 'Alle Einstellungen: Wert, Herkunft, Standard', 'next', 'neben') : ''}</div>`;
+  return teil(`<button class="mini" data-do="einstZu">${ico('back')}Zurück</button><h2>${NURLESEN.einstellen() ? 'Einstellungen' : 'Einstellen'}</h2><p>${h.n}. ${NURLESEN.einstellen() ? NURLESEN.satz : 'Du siehst die Wirkung, bevor etwas gilt.'}${E.m ? ` Hier stehen die ${E.l.length} wichtigsten, mit ihrer gerechneten Wirkung.` : ''}</p>${EINST.da ? `<button class="mini" data-do="einstAlle:${EINK(S.einst)}">Alle ${EINST.jeHaus(EINK(S.einst)).toLocaleString('de-DE')} Einstellungen zu diesem Gebäude${ico('next')}</button>` : ''}`) + EMPFOHLEN.karte(S.einst) + teil(E.l.map((q, i) => { const neu = i in e, w = neu ? e[i] : q[4], op = q[10], wi = q[16].find(y => y[0] === w), txt = op.length ? (op.find(y => y[0] === w) || [0, q[5]])[1] : neu ? komma(w) + (q[6] ? ' ' + q[6] : '') : q[5], kopfG = q[2] !== g ? `<h3 style="margin-top:14px">${g = q[2]}</h3>` : ''; return kopfG + `<div class="wahl ${neu ? 'an' : ''}"><strong>${q[0]}</strong><p>${q[1]}</p>${q[14] && einTief(q) ? `<p><b>${q[5]}</b></p>${RECHTP.schloss()}` : NURLESEN.einstellen() ? `<p><b>${q[5]}</b></p>` : q[14] ? op.length ? `<div class="chips">${op.map((y, k) => `<button class="${y[0] === w ? 'an' : ''}" ${y[2] ? 'disabled' : ''} data-do="wahlE:${i}:${k}">${y[1]}</button>`).join('')}</div>` : `<div class="split" style="margin-top:8px"><button class="neben" style="width:46px" data-do="dreh:${i}:-1" aria-label="weniger" ${q[7] != null && +w <= q[7] ? 'disabled' : ''}>${ico('minus')}</button><b style="font-size:19px">${txt}</b><button class="neben" style="width:46px" data-do="dreh:${i}:1" aria-label="mehr" ${q[8] != null && +w >= q[8] ? 'disabled' : ''}>${ico('plus')}</button></div>` : `<p><b>${q[5]}</b> · ${q[15] || 'nur sichtbar'}</p>`}${neu ? `<p>Vorher: ${q[5]}</p><p style="color:${wi ? C.mint : C.gelb}">${wi ? wi[2] : q[17] || 'Für diesen Wert ist die Wirkung noch nicht gerechnet.'}</p>${wi ? wi[3].slice(0, 2).map(y => `<p>${y}</p>`).join('') : ''}` : `<p class="kleinp">${q[11]}${q[12] ? ' · seit ' + q[12] : ''}</p>`}</div>`; }).join('') + (E.l.length ? '' : (UNGELESEN.has('einstellen') ? '<p>Die Einstellungen sind nicht gelesen.</p>' : '<p>Hier gibt es nichts einzustellen. Lohn bleibt außen.</p>')) + `<p class="kleinp">Geld und Lohn: immer nur mit Ja der Geschäftsführung. ${EINST.da ? EINST.zahlen().n.toLocaleString('de-DE') + ' Einstellungen kennt der Zwilling.' : (RECHTP.ein() ? 'Die Liste aller Einstellungen ist nicht gelesen: Du siehst nur die wichtigsten.' : 'Die ganze Liste ist für dein Profil nicht sichtbar.')}</p>`, 'fuell') + `<div class="tun">${E.l.length && !NURLESEN.einstellen() ? kn('einstJa', 'Übernehmen', 'check', 'haupt', Object.keys(e).length ? '' : 'disabled') : ''}${kn('einstZu', NURLESEN.einstellen() ? 'Zurück' : 'Nichts ändern', 'back', 'neben')}${EINST.da ? kn('einstAlle:0', 'Alle Einstellungen', 'next', 'neben') : ''}</div>`;
 }
+
+await atme();
 
 /* Autopilot: was der Zwilling selbst darf, was er gerade tut, wann er sich unterbricht (Inhalt in autopilot.js) */
 function pAuto() { return AUTO.tafel(); }
+
+await atme();
 
 /* ---------- Vollbild ----------
    Ein echtes Vollbild: Der Browser gibt den ganzen Bildschirm frei, die Stadt liegt unter allem, Kopf und Leisten schweben darüber.
@@ -2653,6 +2823,8 @@ function werkzeug() {
   $('werkzeug').innerHTML = k('minus', 'minus', 'Kleiner', ' class="zoomk"') + k('plus', 'plus', 'Größer', ' class="zoomk"') + k('mitte', 'focus', 'Ganze Stadt') + '<i></i>' + k('suche', 'search', 'Alles finden') + k('glocke', 'bell', 'Mitteilungen', ' class="nurbreit"') + k('ebenen', 'layers', 'Ebenen') + '<i></i>'
     + (v ? `<button class="wt${t ? ' an' : ''}" data-do="tafel" aria-pressed="${t}" title="Details zum Fall ${t ? 'schließen' : 'öffnen'}">${ico('tafel')}<span>Details</span></button>` : `<button class="wt" data-do="voll" title="Vollbild (Taste F)">${ico('expand')}<span>Vollbild</span></button>`);
 }
+
+await atme();
 
 /* ---------- Motor 7: Was bedeutet ein Weg in Geld? ----------
    Jeder Weg hat EIGENE Mehrkosten (Fahrten hin und zurück, Betten, Fahrzeugwechsel) und einen EIGENEN Erlös (gerettete Stunden × Preis der
@@ -2789,7 +2961,7 @@ const KOSTEN = (() => {
       + (v.ist == null || !v.sollG ? `<p class="kleinp" style="color:${C.gelb}">${v.ist == null ? 'Gearbeitete Stunden: nicht gelesen' : hT(v.ist) + ' gearbeitet'}. ${v.sollG ? v.sollG.toLocaleString('de-DE') + ' Std. geplant.' : 'Geplante Stunden sind im Vertrag nicht eingetragen.'}</p>` : '') + `${v.ist == null || !v.sollG ? '' : `<div class="balken" style="--p:${Math.min(100, Math.max(1, Math.round(v.ist / v.sollG * 100)))}%;--t:${v.ist > v.sollG ? C.gelb : C.mint}"><span>Gearbeitet</span><i></i><span>${hT(v.ist).replace(' Std.', '')} von ${v.sollG.toLocaleString('de-DE')} Std.</span></div>`}${plus && v.ist != null && v.sollG ? `<p class="kleinp">Mit diesem Vorschlag kommen ${hT(plus)} dazu. ${v.sollG - v.ist - plus >= 0 ? 'Im Leistungsverzeichnis bleiben danach ' + hT(v.sollG - v.ist - plus) : 'Danach sind es ' + hT(v.ist + plus - v.sollG) + ' mehr als im Leistungsverzeichnis.'}</p>` : ''}`
       + `<p class="kleinp">Abgerufen über Leistungsnachweise und Rechnungen: ${darf() ? (v.verbraucht == null ? 'nicht gelesen' : zahlE(v.verbraucht)) + ' von ' + (v.summe == null ? 'unbekannt' : zahlE(v.summe)) : (v.verbraucht ? 'ein Teil' : 'noch nichts')}${v.verbraucht || v.verbraucht == null ? '' : '. Die gearbeiteten Stunden sind noch nicht abgerufen'}. Nachträge: ${v.nt ? v.nt.offen + ' offen, ' + v.nt.genehmigt + ' genehmigt' : 'nicht gelesen'}.</p>`
       + `<p class="kleinp">Gebuchte Kosten bisher: ${darf() ? (v.kosten == null ? (kostenNie() ? 'nicht gelesen' : 'keine bekannt') : zahlE(v.kosten)) + (v.arten.length ? ' (' + v.arten.map(a => a[0] + ' ' + zahlE(a[1])).join(', ') + ')' : '') : v.arten.map(a => a[0]).join(', ') || 'keine'}${k && k.eur && darf() ? ' · mit diesem Vorschlag + ' + zahlE(k.eur) + (k.unvoll ? ' und mehr' : '') : ''}. ${darf() && budget == null ? 'Für das Projekt ist kein Budget eingetragen.' : darf() && v.kosten == null ? 'Abstand zum Budget: nicht berechenbar, ' + (kostenNie() ? 'die Kosten sind nicht gelesen.' : 'für dieses Projekt sind noch keine Kosten bekannt.') : darf() ? `<span class="grz ${GWORT[uB][1]}" data-budget="${uB}"><b>Budget ${uB === 'haelt' ? 'eingehalten' : uB === 'offen' ? 'zu bestätigen' : 'überschritten'}.</b> ${uB === 'ueber' ? 'Bekannt sind ' + zahlE(bekannt) + ', das sind ' + zahlE(r2(bekannt - budget)) + ' mehr als ' + zahlE(budget) + '.' : uB === 'haelt' ? zahlE(r2(budget - bekannt)) + ' von ' + zahlE(budget) + ' sind frei.' : 'Nach den bekannten Kosten wären ' + zahlE(r2(budget - bekannt)) + ' von ' + zahlE(budget) + ' frei. Es fehlt: ' + offenB.join(', ') + '.'}</span>` : ''}</p>`
-      + `<p class="kleinp" style="color:${C.gelb}">Unbekannt im Projekt: ${v.warum ? ohneEuro(v.warum).split(' · ').slice(0, 3).join(' · ') : 'nichts gemeldet'}. Zulagen für Nacht, Sonntag und Feiertag sind eigene Positionen und im Erlös oben nicht eingerechnet.</p>`;
+      + `<p class="kleinp" style="color:${C.gelb}">Unbekannt im Projekt: ${v.warum ? ohneEuro(v.warum).split(' · ').slice(0, 3).join(' · ') : 'nichts gemeldet'}. Zulagen für Nacht, Sonntag und Feiertag sind eigene Positionen und im Erlös oben nicht eingerechnet.</p>` + GELDWENN.block(v);
   }
   const tl = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), leer = t => '<b style="color:' + C.gelb + '">' + t + '</b>';
   const regelT = () => (satz ? `Kilometer × 2 (hin und zurück) × ${T.kmSatz == null ? leer('Betrag je Kilometer fehlt') : darf() ? tl(T.kmSatz) + ' € je Kilometer' : 'Betrag je Kilometer'}.` : `Kilometer × 2 (hin und zurück) × ${T.toleranz == null ? leer('Zuschlag für Umwege fehlt') : (1 + T.toleranz / 100).toLocaleString('de-DE') + ' (Umweg ' + T.toleranz.toLocaleString('de-DE') + ' %)'} × ${T.verbrauch == null ? leer('Verbrauch fehlt') : T.verbrauch.toLocaleString('de-DE') + ' l je 100 km'} × ${AN.ohnePreis || T.preis == null ? leer(darf() || AN.ohnePreis ? 'Preis fehlt' : 'Preis verdeckt') : darf() ? tl(T.preis) + ' € je Liter' : 'Preis je Liter'}.`);
@@ -2819,7 +2991,7 @@ function entscheidungsKarte() {
     return `<div class="ekz" style="--t:${vorschlag[1]}"><div class="split"><span class="row"><span class="nrb">${ABC(i)}</span><b>${simName(o)}</b></span>${chip(vorschlag[0], vorschlag[1])}</div><dl><dt>Gewinn, wenn alles zusagt</dt><dd>${o.std == null ? 'keine Stunden betroffen' : std(o.std)}${nimmt ? ', aber ' + stdM(nimmt) + ' gehen an anderer Stelle verloren' : ''} · gesichert: 0 Std., erst mit Zusage und Machbarkeit</dd><dt>Mehrkosten</dt><dd>${KOSTEN.kostenWort(B.k)}${B.k.unvoll ? ' · <b class="unv">unvollständig</b>: ' + B.k.fehlt.join(', ') : ''}</dd><dt>Erlös</dt><dd>${KOSTEN.erloesWort(B.e)}${gf && B.sicher ? ' · Erlös minus Mehrkosten: ' + KOSTEN.zahlE(B.netto) + ' (ohne Lohn)' : ''}</dd><dt>Machbarkeit</dt><dd>${pr.map(q => `<span class="mb ${q[1]}" title="${String(q[2]).replace(/"/g, '&quot;').replace(/<[^>]*>/g, '')}">${q[1] === 'ok' ? '✓ ' : ''}${q[0]}${q[1] === 'ok' ? '' : ': ' + NEHMEN.ZW[q[1]]}</span>`).join('')}${sperrt.length ? `<br><small class="mbf" data-fehlt>Die Abfahrt bleibt gesperrt, bis das geklärt ist: ${sperrt.join(' · ')}.</small>` : ''}</dd><dt>Daran entscheidet es sich</dt><dd>${bed.join(' · ') || 'keine offene Bedingung'}</dd><dt>Vorschlag</dt><dd>${vorschlag[2]}</dd></dl></div>`; }).join('');
   const empF = l[emp] ? NEHMEN.bedingungen(l[emp], null).filter(c => c.z === 'f' || c.z === 'x') : [];
   const rest = [l[emp] ? 'Bis zur Zusage ist keine Stunde gesichert. Auch danach erst, wenn der Einsatz machbar ist.' : '', empF.length ? 'Beim empfohlenen Vorschlag ist die Abfahrt gesperrt, bis das geklärt ist: ' + empF.map(c => c.name + ' ' + NEHMEN.ZW[c.z] + (c.kurz ? ' (' + c.kurz + ')' : '')).join(', ') + '.' : '', l[emp] && KOSTEN.von(l[emp].x).unvoll ? 'Die Kosten des empfohlenen Vorschlags sind unvollständig.' : '', r.suche.voll ? '' : 'Die Suche wurde begrenzt: Es kann einen besseren Vorschlag geben.', r.ng.length ? 'Nicht gelesen: ' + r.ng.join(', ') + '.' : '', l[emp] && r.st / 60 - l[emp].std > .04 ? stdM(r.st - l[emp].std * 60) + ' bleiben auch mit dem empfohlenen Vorschlag offen.' : ''].filter(Boolean);
-  fenster('Entscheidungskarte', `<p><b>${klarF(f.ti)}</b></p><div class="kz4 drei"><div class="kz" style="--t:${C.rot}"><b>${stdM(ohne)}</b><small>gehen ohne Handeln verloren</small></div><div class="kz" style="--t:${C.gelb}"><b>${erste.length ? fristT(Math.min(...erste)).replace(/, /, '<br>') : '–'}</b><small>entscheiden bis</small></div><div class="kz" style="--t:${C.lila}"><b>${l.length}</b><small>${l.length === 1 ? 'Vorschlag gerechnet' : 'Vorschläge gerechnet'}</small></div></div><p class="kleinp" data-ohne="${ohne}" data-erl0="${e0.minMit}">${ohne ? 'Ohne Handeln: ' + stdM(ohne) + ' werden nicht gearbeitet' : 'Ohne Handeln geht in dieser Rechnung keine Stunde verloren'}${gf && e0.minMit ? ', das sind ' + (e0.unvoll ? 'mindestens ' : '') + KOSTEN.zahlE(e0.eur) + ' Erlös, die fehlen' : gf && ohne ? '. Der Erlös dafür ist nicht gelesen (' + (e0.fehlt.join(', ') || (quelle0.length ? 'kein Vertrag' : 'die Schichten sind nicht gelesen')) + ')' : ''}. Stand: Wochenplan von ${AN.stand} Uhr${AN.zahl() ? ', mit ' + zahl(AN.zahl(), 'Annahme', 'Annahmen') : ''}.</p>${l.length ? zeilenH : `<div class="wahl an"><strong>${r.ohne ? r.ohne.text : 'Der Zwilling findet hier keinen Vorschlag.'}</strong>${(r.ohne ? r.ohne.gruende : []).slice(0, 4).map(q => `<p>${q}</p>`).join('')}</div>`}${l.length > 1 ? KOSTEN.vergleich(l) : ''}${l[emp] ? `<h3 class="grp">Empfehlung und Grund</h3><p><b>Vorschlag ${ABC(emp)}.</b> ${rangGrund(l, emp, G)}</p>` : ''}<h3 class="grp">Was als Risiko bleibt</h3>${rest.map(t => `<p class="kleinp">${t}</p>`).join('') || '<p class="kleinp">Kein offenes Risiko gerechnet.</p>'}<p class="hinw">${ico('info')}${gf ? 'Lohn ist in keinem Betrag enthalten.' : 'Beträge sehen nur Geschäftsführung und Administrator.'} Nichts wird geändert oder verschickt.</p><div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', '', 'neben')}${kn('kostenZeig', 'Kosten im Einzelnen', 'money', 'neben')}</div>`);
+  fenster('Entscheidungskarte', `<p><b>${klarF(f.ti)}</b></p><div class="kz4 drei"><div class="kz" style="--t:${C.rot}"><b>${stdM(ohne)}</b><small>gehen ohne Handeln verloren</small></div><div class="kz" style="--t:${C.gelb}"><b>${erste.length ? fristT(Math.min(...erste)) : '–'}</b><small>entscheiden bis</small></div><div class="kz" style="--t:${C.lila}"><b>${l.length}</b><small>${l.length === 1 ? 'Vorschlag gerechnet' : 'Vorschläge gerechnet'}</small></div></div><p class="kleinp" data-ohne="${ohne}" data-erl0="${e0.minMit}">${ohne ? 'Ohne Handeln: ' + stdM(ohne) + ' werden nicht gearbeitet' : 'Ohne Handeln geht in dieser Rechnung keine Stunde verloren'}${gf && e0.minMit ? ', das sind ' + (e0.unvoll ? 'mindestens ' : '') + KOSTEN.zahlE(e0.eur) + ' Erlös, die fehlen' : gf && ohne ? '. Der Erlös dafür ist nicht gelesen (' + (e0.fehlt.join(', ') || (quelle0.length ? 'kein Vertrag' : 'die Schichten sind nicht gelesen')) + ')' : ''}. Stand: Wochenplan von ${AN.stand} Uhr${AN.zahl() ? ', mit ' + zahl(AN.zahl(), 'Annahme', 'Annahmen') : ''}.</p>${l.length ? zeilenH : `<div class="wahl an"><strong>${r.ohne ? r.ohne.text : 'Der Zwilling findet hier keinen Vorschlag.'}</strong>${(r.ohne ? r.ohne.gruende : []).slice(0, 4).map(q => `<p>${q}</p>`).join('')}</div>`}${l.length > 1 ? KOSTEN.vergleich(l) : ''}${l[emp] ? `<h3 class="grp">Empfehlung und Grund</h3><p><b>Vorschlag ${ABC(emp)}.</b> ${rangGrund(l, emp, G)}</p>` : ''}<h3 class="grp">Was als Risiko bleibt</h3>${rest.map(t => `<p class="kleinp">${t}</p>`).join('') || '<p class="kleinp">Kein offenes Risiko gerechnet.</p>'}<p class="hinw">${ico('info')}${gf ? 'Lohn ist in keinem Betrag enthalten.' : 'Beträge sehen nur Geschäftsführung und Administrator.'} Nichts wird geändert oder verschickt.</p><div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', '', 'neben')}${kn('kostenZeig', 'Kosten im Einzelnen', 'money', 'neben')}</div>`);
 }
 /* Warum dieser Weg empfohlen ist: die Reihenfolge der Prüfung, und das erste Merkmal, das ihn von den anderen trennt. */
 function rangGrund(l, emp, G) {
@@ -2946,6 +3118,8 @@ const ANFAHRT = window.ANFAHRT = (() => {
   return { kartenZeilen, zeit, person, schicht, zuSpaet, alle, nurErreichbar, plan, knapp, bis, stand, dauer, quelle, wort, std1, tafel, fahrten, jeBaustelle, satz, uhr };
 })();
 
+await atme();
+
 /* ---------- STUNDEN: eine Liste für „Vom Ziel her“, „Geht es auf?“ und „Der beste Plan“ ----------
    Alle drei Ansichten lesen dieselben Schichten (R.ziel: was ab jetzt nicht hält) und zählen gleich, Schicht für Schicht und auf die Minute:
    offen → möglich (mit den Schritten des Vorschlags) → machbar (nach der Anfahrt) → gesichert (zugesagt und machbar), und der Rest mit seinem Grund.
@@ -2966,10 +3140,20 @@ const STUNDEN = window.STUNDEN = (() => {
       const ab = A && A.l.length ? Math.min(...A.l.map(p => (p.ab == null ? Infinity : p.ab))) : null; return { ...x, s, A, moeg, mach, wartet, rest, restArt: art, grund, ab: ab === Infinity ? null : ab, schritt: !!s }; });
     const sum = f => l.reduce((n, q) => n + f(q), 0), G = genommen(z); return { z, l, n: l.length, off: sum(q => q.off), moeg: sum(q => q.moeg), mach: sum(q => q.mach), wartet: sum(q => q.wartet), nWartet: l.filter(q => q.wartet).length, verl: sum(q => (q.wartet ? 0 : q.moeg - q.mach)), rest: sum(q => q.rest), person: sum(q => (q.art === 'person' ? q.off : 0)), fahrzeug: sum(q => (q.art === 'fahrzeug' ? q.off : 0)), genommen: G, sicher: G.reduce((n, q) => n + q.sicher, 0), fremd: L(wahl).filter(s => !l.some(q => q.id === s.id)).length };
   }
+  /* Schritte des Plans für Schichten, die nicht in dieser Liste stehen (meist: nächste Woche). Sie zählen oben nie mit, stehen aber da, sonst fehlen sie. */
+  function danachT(T, wahl) {
+    const l = L(wahl).filter(s => !T.l.some(q => q.id === s.id)); if (!l.length) return ''; const so = RECHNER.stand().sonntag, spaeter = l.every(s => KERN.tagVon(s.von) > so), min = l.reduce((n, s) => n + s.min, 0);
+    return `<p class="kleinp" data-danach="${min}">${spaeter ? 'Für die Zeit nach Sonntag' : 'Für andere Schichten'} enthält der Plan noch ${d(min)} in ${zahl(l.length, 'Schicht', 'Schichten')}. Sie zählen oben nicht mit.</p>`;
+  }
+  /* Was die App in dieser Woche schon als gefährdet führt: dieselbe Zählung wie „in Gefahr“ im Überblick (UEBER.lage). Ohne sie hieße es „Ja“, obwohl ein Auto, ein Bett oder Material fehlt. Was in dieser Probe schon gesichert ist, zählt nicht mehr dazu. */
+  function gefahr() {
+    const A = UEBER.lage(); if (!A) return null; const eo = ZUSATZ.kern.eo || {}, ok = new Set(genommen(null).filter(q => q.stand === 'gesichert').map(q => eo[q.id])), rot = A.rot.filter(s => !(s.d >= 0 && ok.has(s.d))), n = rot.length, g = A.gelb.length, e = rot[0], gr = e ? e.gr || 'nicht vollständig' : '';
+    return { rot, n, gelb: g, erst: e, gr, satz: n === 1 ? `1 Schicht ist in Gefahr: „${e.bn}“, ${gr}` : n ? `${n} Schichten sind in Gefahr, zuerst „${e.bn}“: ${gr}` : g ? `${zahl(g, 'Schicht hat', 'Schichten haben')} noch keine Zusage` : '' };
+  }
   /* der Rest in einem Satz je Grund */
   function restT(T) {
     if (!T.rest) return ''; const je = new Map(); for (const q of T.l) if (q.rest) { const e = je.get(q.restArt) || { n: 0, m: 0, q }; e.n++; e.m += q.rest; je.set(q.restArt, e); }
-    return [...je].map(([a, e]) => (a === 'vorbei' ? (e.n === 1 ? `${d(e.m)} sind schon vorbei: Die Schicht ${e.q.bn || 'ohne Baustelle'} läuft seit ${uhr(e.q.von)} Uhr` : `${d(e.m)} sind schon vorbei: ${e.n} Schichten laufen bereits`) : a === 'teil' ? `${d(e.m)} in ${zahl(e.n, 'Schicht', 'Schichten')}, die sich nur zum Teil besetzen ${e.n === 1 ? 'lässt' : 'lassen'}` : a === 'nichtgewaehlt' ? `${d(e.m)} in ${zahl(e.n, 'Schicht', 'Schichten')}, die dein Ziel nicht braucht` : `${d(e.m)} in ${zahl(e.n, 'Schicht', 'Schichten')} ohne Vorschlag`)).join('. ') + '.';
+    return [...je].map(([a, e]) => (a === 'vorbei' ? (e.n === 1 ? `${d(e.m)} sind schon vorbei: Die Schicht ${e.q.bn || 'ohne Baustelle'} läuft seit ${uhr(e.q.von)} Uhr` : `${d(e.m)} sind schon vorbei: ${e.n} Schichten laufen bereits`) : a === 'teil' ? `${d(e.m)} in ${zahl(e.n, 'Schicht', 'Schichten')}, die sich nur zum Teil besetzen ${e.n === 1 ? 'lässt' : 'lassen'}` : a === 'nichtgewaehlt' ? `${d(e.m)} in ${zahl(e.n, 'Schicht', 'Schichten')}, die dein Ziel nicht braucht` : `${d(e.m)} in ${zahl(e.n, 'Schicht', 'Schichten')}, dafür gibt es keinen Vorschlag${(g => (g.size === 1 && ![...g][0].startsWith('Grund nicht') ? ': ' + [...g][0] : g.size > 1 ? ': Die Gründe stehen unter „Schicht für Schicht“' : ''))(new Set(T.l.filter(q => q.rest && q.restArt === a).map(q => q.grund.replace(/^Kein Vorschlag: /, '').replace(/\.+$/, ''))))}`)).join('. ') + '.';
   }
   /* der Streifen: dieselben vier Zahlen in jeder der drei Ansichten */
   function streifen(T, art) {
@@ -2991,10 +3175,12 @@ const STUNDEN = window.STUNDEN = (() => {
   const vorbei = w => L(w && w.woche).filter(x => x.off && x.bis <= JZ()).reduce((n, x) => n + x.off, 0);
   /* „Jede Baustelle der Woche“: offen ist hier dasselbe wie oben im Streifen, je Baustelle. Fehlt nur das Fahrzeug, ist die Baustelle auch offen, nie „geht“. T fehlt (das Ziel rechnet noch): nur, was der Wochenplan führt, und kein „geht“. */
   const jeBau = (T, bau) => { const m = new Map(); if (T) for (const q of T.l) { const e = m.get(q.bn) || { off: 0, fz: 0 }; e.off += q.off; if (q.art === 'fahrzeug') e.fz += q.off; m.set(q.bn, e); } return bau.map(b => ({ ...b, plan: b.off, off: T ? (m.get(b.bn) || { off: 0 }).off : b.off, fz: (m.get(b.bn) || { fz: 0 }).fz, da: !!T })).sort((a, b) => b.off - a.off || (a.bn < b.bn ? -1 : 1)); };
-  return { jeBau, rechne, streifen, liste, volet, restT, vorbei, offenPlan, herkunft, genommen, hm };
+  return { gefahr, danachT, jeBau, rechne, streifen, liste, volet, restT, vorbei, offenPlan, herkunft, genommen, hm };
 })();
 /* für die Abnahme (abnahme/test-20-kosten.mjs): Hilfen, die sonst nicht sichtbar sind */
 Object.assign(window, { A5K: { rat, puffer: FPUFFER, ziele: ZIELE } });
+
+await atme();
 
 /* ---------- F-KOM · Wiedergabe, bestätigter Stand, Vorhersage · Vorhersage gegen Ist (Motor 6) ----------
    Drei Zustände der Zeit, überall mit demselben Wort und demselben Zeichen:
@@ -3082,7 +3268,7 @@ const KOMACT = {
     L.nach = { von, bis, n, zu, ab, pl, be, so: Math.max(0, n - zu - ab - pl - be), alt: a.bei }; L.i = bis; L.ph = 0; L.halt = a.hielt; L.aus = null; malen({ alles: true, oben: true });
     toast(`Nachgeholt: ${zahl(n, 'Eintrag', 'Einträge')} bis ${tagZeit(bis)}. Die Stadt zeigt wieder den neuesten Stand.`); },
   livehalt() { const L = S.live; if (!L) return; if (L.aus) return toast(L.aus.da ? 'Es gibt Neueres. Tippe auf „nachholen“, dann läuft die Wiedergabe weiter.' : 'Die Verbindung zur App ist unterbrochen (Probe). Tippe auf „Wieder verbinden“.'); L.halt = !L.halt; tafelR(); takt(); return wecken(); },
-  zstand() { const z = zustand(); return fenster('Welche Zeit sehe ich?', `<p>Das Planspiel zeigt die Daten der App, gelesen am <b>${KOPIE()}</b>. Alles, was du siehst, gehört zu einem von drei Zuständen. Sie sehen überall gleich aus.</p><div class="zerkl">${[['best', UM + ' Uhr', 'So stand es in der App. Linie durchgezogen, voller Punkt.'], ['wdg', 'Vergangenes', 'Echte Einträge laufen noch einmal ab. Es passiert nichts Neues.'], ['vor', 'noch nicht passiert', 'Gerechnet aus Plan, Fristen und gemessenen Wochen. Linie gepunktet, die Uhr steht.']].map(([k, t, x]) => `<div>${zchip(k, t)}<p>${x}</p></div>`).join('')}</div><p>Gerade siehst du: ${zchip(z.k, z.t)}</p><p class="hinw">${ico('info')}<span>Reißt die Verbindung zur App ab, bleibt die letzte empfangene Angabe stehen und wird so genannt. Eine Probe ist lila und ändert nichts.</span></p><div class="paar" style="margin-top:14px">${kn('legende', 'Ganze Legende', 'info', 'neben')}${kn('zu', 'Schließen', 'check')}</div>`); },
+  zstand() { const z = zustand(); return fenster('Welche Zeit sehe ich?', `<p>Das Leitwerk zeigt die Daten der App, gelesen am <b>${KOPIE()}</b>. Alles, was du siehst, gehört zu einem von drei Zuständen. Sie sehen überall gleich aus.</p><div class="zerkl">${[['best', UM + ' Uhr', 'So stand es in der App. Linie durchgezogen, voller Punkt.'], ['wdg', 'Vergangenes', 'Echte Einträge laufen noch einmal ab. Es passiert nichts Neues.'], ['vor', 'noch nicht passiert', 'Gerechnet aus Plan, Fristen und gemessenen Wochen. Linie gepunktet, die Uhr steht.']].map(([k, t, x]) => `<div>${zchip(k, t)}<p>${x}</p></div>`).join('')}</div><p>Gerade siehst du: ${zchip(z.k, z.t)}</p><p class="hinw">${ico('info')}<span>Reißt die Verbindung zur App ab, bleibt die letzte empfangene Angabe stehen und wird so genannt. Eine Probe ist lila und ändert nichts.</span></p><div class="paar" style="margin-top:14px">${kn('legende', 'Ganze Legende', 'info', 'neben')}${kn('zu', 'Schließen', 'check')}</div>`); },
   vk(n) { S.vk = n === 2 ? 2 : n ? 1 : 0; return malen({ oben: true }); }, vkw(n) { S.vkw = n; return tafelR(); }, vka(n) { S.vka = n ? 1 : 0; return tafelR(); }, vkh(n) { S.vkh = n; return tafelR(); }, vreg(n) { return fensterReg(n); }, vkost() { S.vk = 1; zauf('ist-kosten'); if (S.modus !== 3) modus(3); else malen({ oben: true }); setTimeout(() => { const e = document.querySelector('#tafelR details[data-dt="ist-kosten"]'); if (e) e.scrollIntoView({ block: 'start' }); }, 60); },
   /* erste Ansicht: „Mehr“ auf und zu, ein anderes Risiko desselben Zeitraums ansehen, alle Risiken zeigen */
   vmehr() { S.vm = S.vm ? 0 : 1; return tafelR(); },
@@ -3090,7 +3276,7 @@ const KOMACT = {
   vsicht(n) { if (n === 3) return act('vkost'); S.vk = n === 4 ? 2 : n === 2 ? 1 : 0; S.vm = n === 1 ? 1 : 0; malen({ oben: true }); if (n === 1) { const e = document.querySelector('#tafelR .vmehrT'); if (e) e.scrollIntoView({ block: 'start' }); } }, vri(n) { S.vr = n; S.vrh = S.hor; return malen({ alles: true, oben: true }); }, vralle() { S.vra = S.hor; return tafelR(); },
   /* ein Tag im Verlauf beginnt mit seiner ersten Änderung auf einer Baustelle, nicht mit dem ersten Klick des Tages */
   tag(n) { S.tag = n; S.verl = 0; S.vf = VERLAUFK.erste(n); S.ph = 0; S.spielt = false; return malen({ oben: true }); },
-  vzalle() { S.vza = S.verl === 1 ? 99 : S.tag; return tafelR(); },
+  vzalle() { S.vza = S.verl === 1 ? 99 : S.zr ? 98 : S.tag; return tafelR(); },
   vgr(n) { S.vz = S.vz === n ? -1 : n; return act('fakt:' + n); }, vbuero() { S.vzb = S.vzb ? 0 : 1; return tafelR(); }, gmehr() { S.gm = S.gm || S.gv ? 0 : 1; if (!S.gm) S.gv = 0; return tafelR(); },
   vwarn() { return fensterWarn(); }, vmeld() { return fensterMeld(); }, vfest() { return fensterFest(); },
   /* „Wege ansehen“: derselbe Fall in der Simulation (dieselbe Tür wie im Autopilot). Führt das Profil den Fall nicht selbst, zeigt ihn die Geschäftsführung. */
@@ -3132,7 +3318,7 @@ function rueck(montag, damals) {
      vergleichbar = davon ist auch das Ergebnis vollständig gemessen. NUR das misst die Genauigkeit ; ohne einen solchen Fall heißt sie „nicht gemessen“.
      Übung        = heute nachgerechnet: Die Regel der App (KERN.prognoseJeGare) sagt einen vergangenen Montag noch einmal vorher, nur mit den Wochen davor. Damals hat diese Zahl niemand gesehen.
    Arten der Einträge: fest = abgegeben · rueck = Übung, und die Wochen davor standen an dem Montag schon so in der App (Grundlage gesichert) ·
-     probe = Übung, aber die Wochen davor kamen erst später in die App oder wurden danach geändert · heute = was dieselbe Regel jetzt ansagt (das Planspiel speichert es nicht).
+     probe = Übung, aber die Wochen davor kamen erst später in die App oder wurden danach geändert · heute = was dieselbe Regel jetzt ansagt (das Leitwerk speichert es nicht).
    Eine Übung zählt nie als Vergleich, auch die gesicherte nicht.
    Messreihen (ZUSATZ.zeit, gebaut von kern/zeit/zeit-bauen.py, nur Zähler und Indizes):
      plan = geplante Stunden je Woche (Wochenplan der Lesung, an den Wochen der App geprüft) · ist = gemeldete Ist-Stunden je Woche
@@ -3262,7 +3448,7 @@ const zreihe = id => zreihen().find(r => r.id === id) || null;
 /* ---------- Motor 7 · Kosten: Schätzung gegen Ist, an denselben Fahrten ----------
    Ist = der freigegebene Betrag der Tankanfrage (den Betrag auf dem Beleg hält die App nicht als Zahl fest).
    A  Schätzung der App: der Vorschlag, der in der Anfrage steht.
-   B  Schätzung des Planspiels mit den Kilometern derselben Anfrage: einfache Strecke × 2 × Tarif (dieselbe Formel wie KOSTEN.von).
+   B  Schätzung des Leitwerks mit den Kilometern derselben Anfrage: einfache Strecke × 2 × Tarif (dieselbe Formel wie KOSTEN.von).
    C  Schätzung wie in den Wegen der Simulation, aber ehrlich nach der Zeit: Entfernung nur aus FRÜHEREN Anfragen
       (eigene Fahrten zur selben Baustelle, sonst die Mitte der Kollegen, sonst fehlt sie). */
 let ZKOST = null;
@@ -3366,7 +3552,7 @@ function fensterReg(j) {
       : e.basis.length ? 'KW ' + kwNr(e.basis[0]) + (e.basis.length > 1 ? ' bis ' + kwNr(e.basis[e.basis.length - 1]) : '') + ' · ' + zahl(e.basis.length, 'Woche', 'Wochen') + (e.art === 'heute' ? '' : '<br><small class="zbel" data-spaet="' + (e.spaet == null ? '' : e.spaet) + '">' + (e.gesichert ? 'am Vorhersagetag schon so in der App' : e.spaet == null ? 'nicht belegbar, wann sie in die App kamen' : `${e.spaet} von ${zahl(e.zeilen, (r.was || ['Zeile'])[0], (r.was || ['', 'Zeilen'])[1])} später eingetragen oder geändert`) + '</small>') : '';
     return `<tr data-art="${e.art}" data-stand="${e.stand}" data-reihe="${e.reihe}"${ab ? ` data-q="${e.q}" data-doppelt="${e.doppelt}"` : ''}><td>${/T/.test(e.am || '') ? deT(e.tag) + '<br><small>' + e.am.slice(11, 16) + ' Uhr</small>' : deT(e.tag)}</td><td>${zart(e.art)}<br><small>${r.n}</small></td><td>${zkwT(e.von, e.bis)}<br><small>${zvb(e.von, plusT(e.von, 7 * F.n - 1))}</small><br><small>fällig ${deT(e.faellig)}</small></td><td>${e.angesagt == null ? '<span class="ngl">keine Zahl möglich</span>' : `<span class="zv">${zwertT(r.geld, e.angesagt)}</span>`}</td><td>${da}</td><td>${e.abw == null ? '<span class="ngl">–</span>' : verd ? `<b>${pc}</b>` : `<b>${r.geld ? (e.abw > 0 ? '+' : e.abw < 0 ? '−' : '±') + KOSTEN.zahlE(Math.abs(e.abw)) : vz(e.abw)}</b>${ab ? `<br><small>${pc}</small>` : ''}`}</td><td>${grund}</td></tr>`; };
   const n = k => l.filter(e => e.art === k).length, A = Z.ab, U = l.filter(e => e.art === 'rueck' || e.art === 'probe');
-  return fenster('Alle Vorhersagen für ' + F.t, `<p><b>Genauigkeit: ${G.wort}.</b> ${G.satz}</p><p>${zart('fest')} hat die App vorher geschrieben. Sie wird nie geändert und bleibt stehen, auch wenn ihre Zeit vorbei ist. ${zart('probe')} ist heute nachgerechnet, nur mit den Wochen vor dem Vorhersagetag. Damals hat diese Zahl niemand gesehen: Sie zählt nicht. ${zart('rueck')} heißt: Die Wochen davor standen an dem Tag schon so in der App. Auch sie zählt nicht. ${zart('heute')} sagt die Regel jetzt an: Das Planspiel speichert nichts.</p>`
+  return fenster('Alle Vorhersagen für ' + F.t, `<p><b>Genauigkeit: ${G.wort}.</b> ${G.satz}</p><p>${zart('fest')} hat die App vorher geschrieben. Sie wird nie geändert und bleibt stehen, auch wenn ihre Zeit vorbei ist. ${zart('probe')} ist heute nachgerechnet, nur mit den Wochen vor dem Vorhersagetag. Damals hat diese Zahl niemand gesehen: Sie zählt nicht. ${zart('rueck')} heißt: Die Wochen davor standen an dem Tag schon so in der App. Auch sie zählt nicht. ${zart('heute')} sagt die Regel jetzt an: Das Leitwerk speichert nichts.</p>`
     + `<p class="kleinp" id="zregZahl">${F.t}: ${zdatStand() === 'ng' && !A.n ? 'abgegebene Vorhersagen nicht gelesen' : `${zahl(A.n, 'abgegebene Vorhersage', 'abgegebene Vorhersagen')}, ${zahl(A.abgelaufen, 'abgelaufene Frist', 'abgelaufene Fristen')}, ${zahl(A.vergleichbar, 'vergleichbarer Fall', 'vergleichbare Fälle')}${zdatStand() === 'ng' ? ' (ohne das Register der App: nicht gelesen)' : ''}`} · ${zahl(Z.uebung.n, 'Übung', 'Übungen')} im Rückblick, davon ${Z.uebung.gesichert} mit gesicherter Grundlage${U.length > Z.uebung.n ? ` · ${zahl(U.length - Z.uebung.n, 'weitere Übung', 'weitere Übungen')} ohne Ergebnis` : ''} · ${n('heute')} heute angesagt (${zvb(fen.von, fen.bis)}).</p>`
     + `<p class="kleinp">Regel: ${(R.find(r => r.regel) || {}).regel || 'nicht gelesen'}, mindestens ${REGEL_MIN} Wochen. Annahme der Regel: Die nächsten Wochen laufen wie die Mitte der letzten Wochen. Feiertage, neue Aufträge und Ausfälle rechnet sie nicht ein. Gerechnet wird in ganzen Wochen ab Montag. Gesichert heißt: Keine Zeile der Wochen davor wurde am Vorhersagetag oder später angelegt oder geändert. Einen älteren Stand bewahrt die App nicht auf, gelöschte Zeilen sind nicht zu sehen.</p>${SCHIEB}`
     + `<div class="breit"><table class="tab ztab zregtab" data-j="${j}"><thead><tr><th>Vorhersagetag</th><th>Art und Reihe</th><th>Für</th><th>Angesagt</th><th>Eingetroffen</th><th>Abweichung</th><th>Grundlage</th></tr></thead><tbody>${l.map(zeile).join('')}</tbody></table></div>`
@@ -3379,7 +3565,7 @@ function komStart() {
   $('rechts').insertAdjacentHTML('beforebegin', '<div id="zband" role="status"></div>');   /* eine Zeile, ein Stand: oben im Kopf */ $('werte').insertAdjacentHTML('afterend', '<button id="zst" data-do="zstand" title="Welche Zeit zeigen diese Zahlen?"></button>');
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = 'komK'; document.querySelector('#welt svg').appendChild(g);
   SIGX.push(komSig); TAKTE.push(komTakt); Object.assign(ACT, KOMACT);
-  LEGX.push(({ li, pk }) => `<h3 class="grp">Zeit: Was war, was ist, was kommt?</h3><div class="lg">${li(C.mint, '', ZST.best, 'So stand es in der App um ' + UM + ' Uhr. Linie durchgezogen.')}${li(C.blau, '', ZST.wdg, 'Vergangenes läuft noch einmal ab. Blau, durchgezogen.')}${li(C.gelb, 'stroke-dasharray="1 9"', ZST.vor, 'Gerechnet, noch nicht passiert. Gelb, gepunktet. Die Uhr steht auf dem Weg.')}${pk(C.gelb, ZST.aus, 'Die Verbindung zur App ist unterbrochen. Neueres kann fehlen.')}</div><h3 class="grp">Vorhersage gegen Ist</h3><div class="lg">${pk(C.gelb, ARTW.fest, 'Die App hat die Vorhersage vorher geschrieben, für 1, 4 oder 13 ganze Wochen. Sie wird nie geändert. Nur sie misst die Genauigkeit.')}${pk(C.soft, ARTW.probe, 'Heute nachgerechnet. Die Wochen davor kamen später in die App oder wurden geändert. Zählt nicht.')}${pk(C.blau, ARTW.rueck, 'Heute nachgerechnet, und die Wochen davor standen am Vorhersagetag schon so in der App. Zählt auch nicht.')}${pk(C.gelb, ARTW.heute, 'Das sagt die Regel jetzt. Das Planspiel speichert nichts.')}${pk(C.lila, 'Kosten: Schätzung gegen Ist', 'Dieselbe Fahrt, zwei Zahlen. Beträge sehen nur Geschäftsführung und Administrator.')}</div>`);
+  LEGX.push(({ li, pk }) => `<h3 class="grp">Zeit: Was war, was ist, was kommt?</h3><div class="lg">${li(C.mint, '', ZST.best, 'So stand es in der App um ' + UM + ' Uhr. Linie durchgezogen.')}${li(C.blau, '', ZST.wdg, 'Vergangenes läuft noch einmal ab. Blau, durchgezogen.')}${li(C.gelb, 'stroke-dasharray="1 9"', ZST.vor, 'Gerechnet, noch nicht passiert. Gelb, gepunktet. Die Uhr steht auf dem Weg.')}${pk(C.gelb, ZST.aus, 'Die Verbindung zur App ist unterbrochen. Neueres kann fehlen.')}</div><h3 class="grp">Vorhersage gegen Ist</h3><div class="lg">${pk(C.gelb, ARTW.fest, 'Die App hat die Vorhersage vorher geschrieben, für 1, 4 oder 13 ganze Wochen. Sie wird nie geändert. Nur sie misst die Genauigkeit.')}${pk(C.soft, ARTW.probe, 'Heute nachgerechnet. Die Wochen davor kamen später in die App oder wurden geändert. Zählt nicht.')}${pk(C.blau, ARTW.rueck, 'Heute nachgerechnet, und die Wochen davor standen am Vorhersagetag schon so in der App. Zählt auch nicht.')}${pk(C.gelb, ARTW.heute, 'Das sagt die Regel jetzt. Das Leitwerk speichert nichts.')}${pk(C.lila, 'Kosten: Schätzung gegen Ist', 'Dieselbe Fahrt, zwei Zahlen. Beträge sehen nur Geschäftsführung und Administrator.')}</div>`);
   PRUEF.push(['Zeit: Wiedergabe, Stand, Vorhersage', [['Über der Karte: Verbindung, Stand der Lesung und was du gerade siehst', () => { profil('gf'); act('zstand'); }], ['Verbindung unterbrechen (Probe): Die letzte empfangene Angabe bleibt stehen', () => { profil('gf'); act('live'); act('trennen'); }], ['Vorschau: +1 Std., heute, 7, 30 und 90 Tage mit ihrem letzten Tag, Stunden für 1, 4 und 13 Wochen, mit Grundlage, Annahmen und Unbekanntem', () => { profil('gf'); S.vk = 0; S.vm = 1; modus(3); }], ['+1 Std.: Stunden und frühester Beginn wie in der Simulation, mit „Vorschläge ansehen“', () => { profil('gf'); S.vk = 0; S.hor = 0; S.vm = 1; modus(3); }], ['Vorhersage gegen Ist: eine gemessene Woche noch einmal vorhersagen (Übung)', () => { profil('gf'); S.vk = 1; zauf('ist-woche'); modus(3); }], ['Vier Zahlen je Fenster (1, 4, 13 Wochen): abgegeben, abgelaufen, vergleichbar, Übungen im Rückblick ; „Genauigkeit: nicht gemessen“, solange nichts vergleichbar ist', () => { profil('gf'); S.vk = 1; S.vkh = 0; modus(3); }], ['Register: jede Vorhersage mit Tag, Frist, Grundlage und Ergebnis', () => { profil('gf'); S.vk = 1; modus(3); act('vreg:0'); }], ['Kosten: Schätzung gegen Ist an denselben Fahrten, und was für Nächte fehlt', () => { profil('gf'); S.vk = 1; modus(3); act('vkost'); }]]]);
   new MutationObserver(komKarteBald).observe($('welt'), { attributes: true, attributeFilter: ['style'] });
 }
@@ -3394,6 +3580,8 @@ if (typeof MSATZ !== 'undefined') {
     return RE.m.kosten.satz + (K && K.A.n ? ` Schätzung gegen Ist: ${K.A.n} Fahrten verglichen, im Mittel ${komma(K.A.pct)} % daneben. Nächte: 0 Vergleiche.` : ' Schätzung gegen Ist: 0 Vergleiche.'); };
 }
 const KOMMT = { zustand, zahlenZustand, rueck, jeHeute, annahmen, ketteDamals, UHR_BEI, wochen: KWOCHEN, stundeZeile, kfall, zreihen, zreihe, zfehltT, zfest, zfrist, zgenau, zerster, zdatStand, zfen, zregister, zgrund, kostenVergleich, fensterReg, kern: () => !!KOM && kernDa(), hbis: HBIS, FRIST, GENAU_AB, REGEL_MIN, IST_AB, TANK_AB, zeit: ZEITD }; window.KOMMT = KOMMT;
+
+await atme();
 
 /* ---------- Gedächtnis: was die echten Antworten sagen und was in dieser Probe dazukommt ----------
    Daten: ZUSATZ.ged (echt/bau/zusatz-ged.py) = nur Zähler, Daten und Zustände je MA-Index. Nie ein Grund, nie ein Nachrichtentext.
@@ -3786,6 +3974,8 @@ LEGX.push(({ pk }) => `<h3 class="grp">Gedächtnis</h3><div class="lg">${pk(C.li
   } catch (e) { if ((gedAn.n = (gedAn.n || 0) + 1) < 600) setTimeout(gedAn, 5); else console.error('Gedächtnis: Anmeldung bei „Prüfen“ gescheitert', e); }
 })();
 
+await atme();
+
 /* GEBAUT aus src/modules/planspielFassung/direkt/autopilotWache.js (scripts/planspiel-direkt-autopilot-1223/seite-bauen.mjs). Nicht von Hand ändern. */
 const WACHE = (() => {
 // ============================================================
@@ -3922,6 +4112,8 @@ function wacheAus(text) {
 }
 return { WACHE_REGEL, offeneQuellen, alterMin, frischeVon, hindernis, wacheNeu, aussetzen, pruefen, lesungAn, freigeben, wacheText, wacheAus };
 })();
+
+await atme();
 
 /* ---------- Autopilot: Rechte, drei Zustände, Probe-Uhr, Unterbrechung, Übernahme von Hand, Protokoll ----------
    Echte Regeln der App, hier angewendet (Quelle steht in ZUSATZ.ged.auto.regel.quelle):
@@ -4338,6 +4530,18 @@ const AUTO = (() => {
   return api;
 })();
 window.AUTO = AUTO;
+/* Ausgesetzt (zwilling:aussetzen_1222): Nach zwei Fehlern hintereinander schlägt der Zwilling diese eine Aktion nur noch vor. „Wieder selbst machen lassen“ gibt ihr die Stufe von davor zurück.
+   Die Seite schreibt nichts: Sie nennt der App die Aktion (stopp-app.js), die App liest neu und fragt nach. Nur für die Geschäftsführung, wie der echte Stopp ; ohne eindeutige Aktion gibt es den Knopf nicht. */
+const WIEDER = (() => {
+  const roh = t => String(t).replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+  function was(d) {
+    const o = OBJ[d]; if (!o || !o.q || !/^Vom Server angehalten/.test(o.q[2] || '') || S.profil !== 'gf') return null;
+    try { if (!STOPPAPP.da()) return null; const l = EINST.Z.kat.filter(x => roh(x[1]) === roh(o.n)); return l.length === 1 ? l[0][0] : null; } catch (e) { return null; }
+  }
+  const karte = d => (was(d) ? `<div class="dinge ohne"><button data-do="apWieder:${d}" style="--t:${C.mint}">${ico('hand')}<b class="gtext">Wieder selbst machen lassen<small>gleich hier, die App fragt nach</small></b></button></div>` : '');
+  ACT.apWieder = d => { const x = was(+d); if (x) STOPPAPP.weiter(x); else toast('Das geht gerade nur in der App, in der Zwilling-Steuerung.'); };
+  return { was, karte, hat: d => !!was(d) };
+})();
 {
   const neu = f => (...a) => { f(...a); tafelR(); };
   ACT.apT = neu(n => { AUTO.st.tab = n; AUTO.st.meld = ''; $('seite').scrollTop = 0; }); ACT.apF = neu((n, v) => { AUTO.st.filter = v || ''; });
@@ -4353,6 +4557,8 @@ window.AUTO = AUTO;
     PRUEF.push(['Autopilot', [['Steuern: schlägt vor, führt aus, unterbrochen, mit Grund und Verantwortlichem', go(() => act('mauto:0'))], ['Aktionen: ausgeführt, vorgeschlagen, verzögert, blockiert, mit Einspruch', go(() => act('mauto:1'))], ['Rechte: Stufen, Bereiche, Schalter und Grenzen', go(() => act('mauto:2'))], ['Protokoll: jede Aktion und jeder Eingriff von Hand', go(() => act('mauto:3'))]]]);
   } catch (e) { if ((autoAn.n = (autoAn.n || 0) + 1) < 600) setTimeout(autoAn, 5); else console.error('Autopilot: Anmeldung bei „Prüfen“ gescheitert', e); }
 })();
+
+await atme();
 
 /* ---------- Betriebswerte: womit die App rechnet und erinnert ----------
    Quelle (ZUSATZ.betr, gebaut von kern/betrieb-bauen.py, nur gelesen, Lesung der echten Zeilen): Regeln der Unterkunft, Kraftstoff,
@@ -4398,7 +4604,7 @@ const BETR = (() => {
       + `<dt>Standard der App</dt><dd>${w[5] === 5 ? 'Lohn stellst du im Lohnbereich ein, nicht hier.' : w[4] ? esc(w[4]) : 'Dafür hat die App keinen Standard.'}</dd>`
       + (folge(w) ? `<dt>Folge</dt><dd>${esc(folge(w))}</dd>` : '')
       + (versch ? `<dt>Die Probe rechnet mit</dt><dd><b style="color:${C[P.app ? 'gelb' : 'mint']}">${P.app ? 'dem Wert der App' : 'dem Standard der App'}</b></dd>` : '')
-      + `</dl>${w[5] === 3 ? `<p class="kleinp">Einen eigenen Wert setzt die Geschäftsführung in der App, im Bereich ${esc(typeof HAUS !== 'undefined' && HAUS[h] ? HAUS[h].n : 'Unterkunft')}. Im Planspiel wird nichts gespeichert.</p>` : ''}`
+      + `</dl>${w[5] === 3 ? `<p class="kleinp">Einen eigenen Wert setzt die Geschäftsführung in der App, im Bereich ${esc(typeof HAUS !== 'undefined' && HAUS[h] ? HAUS[h].n : 'Unterkunft')}. Im Leitwerk wird nichts gespeichert.</p>` : ''}`
       + (typeof HAUS !== 'undefined' && HAUS[h] ? `<button class="mini" data-do="haus:${h}">Zum Gebäude ${esc(HAUS[h].n)}${ico('next')}</button>` : '') + `</div>`;
   }
   const zeile = (w, i) => { const auf = st.offen === 'b' + i, f = FARBE[w[5]]; return `<div class="ez ${auf ? 'auf' : ''} ez-b${w[5]}" style="--t:${C[f]}"><button class="ezk" data-do="bAuf:${i}" aria-expanded="${auf}"><strong>${esc(w[2])}</strong><span class="emk" style="--t:${C[f]}">${MK[w[5]]}</span><span class="ew">${esc(w[3])}${neben(w)}</span></button>${auf ? detail(w, i) : ''}</div>`; };
@@ -4439,6 +4645,8 @@ const BETR = (() => {
   return { da: true, Z, n: W.length, st, P, zahlen, tab, kurz, haus, jeHaus, wert, bett, bettSatz, mitApp: () => !!P.app, leer, anders };
 })();
 
+await atme();
+
 /* ---------- Alle Einstellungen: jeder Wert mit seiner Herkunft und seinem Standard · was fehlt · läuft damit alles von allein? ----------
    Quelle (ZUSATZ.einst, gebaut von kern/einst-bauen.py, nur gelesen, Lesung der echten Zeilen):
    · der Katalog der Einstellungen der App (plan1222/regler): Ziele, Vertretung, Regeln und Fristen, Selbstständigkeit
@@ -4451,12 +4659,12 @@ const BETR = (() => {
 const EINST_HALT = () => (typeof R !== 'undefined' ? R.basis({ art: 'halt' }) : null);   /* hier draußen ist R der Rechner; in EINST ist R die Liste der Einstellungen */
 const EINST = (() => {
   const Z = (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.einst) || null;
-  if (!Z) return { da: false, tafel: () => teil('<h2>Alle Einstellungen</h2><p>' + (['gf', 'ad'].includes(S.profil) ? 'nicht gelesen' : 'Für dein Profil nicht sichtbar. Die Einstellungen deiner Häuser findest du in den Häusern.') + '</p>'), zahlen: () => null, bild: () => null, stufeGlobal: () => null };
+  if (!Z) return { da: false, tafel: () => teil('<h2>Alle Einstellungen</h2><p>' + (RECHTP.ein() ? 'nicht gelesen' : 'Für dein Profil nicht sichtbar. Die Einstellungen deiner Häuser findest du in den Häusern.') + '</p>'), zahlen: () => null, bild: () => null, stufeGlobal: () => null };
   const R = Z.r, K = Z.kat, ZU = Z.zust, HKL = Z.hkl, n0 = v => Number(v || 0).toLocaleString('de-DE'), esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const idx = new Map(R.map((r, i) => [r[0], i])), rid = id => R[idx.get(id)];
-  const st = { tab: 0, fil: 'alle', such: '', mehr: 40, offen: '', haus: '', ber: -1, kl: '', von: '', fam: -1, mitStd: true };   /* mitStd: Was in der App leer ist, füllt das Planspiel mit dem Standard */
+  const st = { tab: 0, fil: 'alle', such: '', mehr: 40, offen: '', haus: '', ber: -1, kl: '', von: '', fam: -1, mitStd: true };   /* mitStd: Was in der App leer ist, füllt das Leitwerk mit dem Standard */
   const P = { w: {}, ausf: {}, fest: [] };   /* die Probe: neue Werte je Einstellung · Ausführer eines Bereichs an · übernommene Fassungen */
-  const darf = () => RECHTP.ein(), TIEFE = new Set(['soll', 'profilziel', 'selbst', 'netz', 'schwelle', 'ablauf']), zuTief = r => !!r && TIEFE.has(r[1]) && !RECHTP.tief(), frei = r => darf() && !zuTief(r), lohnProfil = () => S.profil === 'lo';
+  const darf = () => RECHTP.ein(), zuTief = r => !!r && RECHTP.tiefId(r[0]) && !RECHTP.tief(), frei = r => darf() && !zuTief(r), lohnProfil = () => S.profil === 'lo';
   const HAUSN = { einsatzleitung: 'Einsatzleitung', wochenplan: 'Wochenplan', baustelle: 'Baustellen', mitarbeiter: 'Mitarbeiter', sakra: 'Sakra', berichte: 'Berichte und Leistungsnachweise', projektmanager: 'Projektmanager', projekte: 'Projekte', teamleiter: 'Teamleiter', antraege: 'Anträge', fuhrpark: 'Fuhrpark', fahrgemeinschaft: 'Fahrgemeinschaft', kraftstoff: 'Kraftstoff', unterkunft: 'Unterkunft', material: 'Material', verwaltung: 'Verwaltung', qm: 'Qualitätsmanagement', kommunikation: 'Kommunikation', finanzen: 'Finanzen', statistiker: 'Statistiker', chefin: 'Geschäftsführung', signale: 'Signale', administrator: 'Administrator', zwilling: 'Zwilling', lohn: 'Lohn' };
   const NG = 'Das ist gerade nicht gelesen.', ng = v => (v == null || v === '' ? 'nicht gelesen' : v), um = v => (v ? v + ' Uhr' : 'nicht gelesen');
   const TABS = ['Überblick', 'Ziele', 'Wer macht es', 'Regeln und Fristen', 'Selbstständigkeit', 'Aufgaben', 'Betriebswerte', 'Schalter und Uhr'];
@@ -4509,7 +4717,7 @@ const EINST = (() => {
     const z = ZU[r[17]], v = vorschlag(r), s = r[1] === 'ablauf' ? stand(r) : null, e = r[19], l = [];
     l.push(`<p>${esc(Z.sz[r[4]] || '')}</p>`);
     l.push(`<dl class="edl"><dt>${z === 'fehlt' ? 'In der App' : 'Gilt heute'}</dt><dd><b>${esc(r[7])}</b>${z === 'fehlt' ? '' : ' · ' + hkT(r)}${r[9] ? ' · seit ' + r[9] : ''}</dd>`
-      + (inStd(r) ? `<dt>Im Planspiel</dt><dd><b>${esc(v[3])}</b> · ${v[5]}. ${esc(v[4])}</dd>` : '')
+      + (inStd(r) ? `<dt>Im Leitwerk</dt><dd><b>${esc(v[3])}</b> · ${v[5]}. ${esc(v[4])}</dd>` : '')
       + `<dt>Standard</dt><dd>${z === 'fehlt' ? (v && !inStd(r) ? `In der App steht kein Wert. ${v[5]}: <b>${esc(v[3])}</b>. ${esc(v[4])}` : 'In der App steht kein Wert.') : z === 'zu' ? 'Lohn stellst du im Lohnbereich ein, nicht hier.' : hk(r) === 'leitung' ? `Von der Leitung festgelegt. ${esc(Z.sz[r[21]] || '')}` : `Dieser Wert gilt von allein (${hkT(r)}), bis ihn jemand ändert.`}</dd>`
       + (r[5] === 'zahl' && (r[11] != null || r[12] != null) ? `<dt>Erlaubt</dt><dd>${r[11] != null ? komma(r[11]) : '…'} bis ${r[12] != null ? komma(r[12]) : '…'} ${esc(einheit(r))}${r[13] && r[13] !== 1 ? ', in Schritten von ' + komma(r[13]) : ''}</dd>` : '')
       + (e ? `<dt>Empfehlung der App</dt><dd><b>${esc(e[1])}</b>. ${esc(e[2])}</dd>` : '')
@@ -4550,15 +4758,15 @@ const EINST = (() => {
   function ueberblick() {
     const z = zahlen(), b = bild(), b0 = bild0(), A = Z.auf, N = Z.netz, hkl = jeHk(), max = Math.max(z.auto, z.hand, 1), anders = KLL.some(k => b.z[k] !== b0.z[k]);
     const ohneLohn = b.n - b.z.lohn;
-    let h = teil(`${chip('Echte Werte · Stand ' + Z.stand + ' Uhr', C.mint)}<h2>Alle Einstellungen</h2><p><b>${n0(z.n)} Einstellungen</b> kennt der Zwilling. ${z.fehlt ? `<b>${n0(z.mitWert)}</b> haben einen Wert, <b style="color:${C.rot}">${n0(z.fehlt)} fehlen</b> in der App.` : z.gefuellt ? `<b>Alle haben einen Wert.</b> ${n0(z.gefuellt)} davon füllt das Planspiel mit dem Standard: In der App sind sie noch leer.` : '<b>Alle haben einen Wert.</b>'}${BW() ? ` Dazu kommen <b>${n0(BW().n)} Betriebswerte</b> der App.` : ''}</p>`
+    let h = teil(`${chip('Echte Werte · Stand ' + Z.stand + ' Uhr', C.mint)}<h2>Alle Einstellungen</h2><p><b>${n0(z.n)} Einstellungen</b> kennt der Zwilling. ${z.fehlt ? `<b>${n0(z.mitWert)}</b> haben einen Wert, <b style="color:${C.rot}">${n0(z.fehlt)} fehlen</b> in der App.` : z.gefuellt ? `<b>Alle haben einen Wert.</b> ${n0(z.gefuellt)} davon füllt das Leitwerk mit dem Standard: In der App sind sie noch leer.` : '<b>Alle haben einen Wert.</b>'}${BW() ? ` Dazu kommen <b>${n0(BW().n)} Betriebswerte</b> der App.` : ''}</p>`
       + balken('Gilt von allein', z.auto, max, 'mint') + balken('Von der Leitung festgelegt', z.hand, max, 'blau') + (z.gefuellt ? balken('Standard, in der App noch leer', z.gefuellt, max, 'mint') : '') + balken('Ohne Wert', z.fehlt, max, 'rot')
       + `<p class="kleinp">Standard zuerst: Jede Einstellung arbeitet mit dem Wert, der von allein gilt, bis jemand sie ändert. Wer ändert, sieht vorher die Wirkung und nennt einen Grund. „Zurück“ heißt: Der Standard gilt wieder. ${n0(z.zu)} Einstellungen gehören zum Lohn und werden nur dort eingestellt.</p>`
       + `<p class="kleinp">Woher die Werte kommen: ${hkl.map(([k, n]) => `${Z.hk[k] || k} ${n0(n)}`).join(' · ')}.</p>`);
     /* was fehlt */
     const F = R.filter(r => ZU[r[17]] === 'fehlt');
-    h += teil(`<h3>${z.fehlt ? `Diese ${n0(z.fehlt)} Werte fehlen in der App` : `${n0(F.length)} Werte: mit dem Standard gefüllt`}</h3><p>${z.fehlt ? 'Ohne Frist erinnert der Zwilling niemanden an diesen Schritt, und ohne Gesamtziel leitet er keine Ziele für die Stufen ab. Für jeden gibt es einen Vorschlag.' : `Standard zuerst: In der App sind diese ${n0(F.length)} Werte noch leer. Ohne Frist erinnert der Zwilling niemanden, ohne Gesamtziel leitet er keine Ziele ab. Das Planspiel setzt deshalb den Standard ein. So hat jede der ${n0(z.n)} Einstellungen einen Wert.`}</p>`
+    h += teil(`<h3>${z.fehlt ? `Diese ${n0(z.fehlt)} Werte fehlen in der App` : `${n0(F.length)} Werte: mit dem Standard gefüllt`}</h3><p>${z.fehlt ? 'Ohne Frist erinnert der Zwilling niemanden an diesen Schritt, und ohne Gesamtziel leitet er keine Ziele für die Stufen ab. Für jeden gibt es einen Vorschlag.' : `Standard zuerst: In der App sind diese ${n0(F.length)} Werte noch leer. Ohne Frist erinnert der Zwilling niemanden, ohne Gesamtziel leitet er keine Ziele ab. Das Leitwerk setzt deshalb den Standard ein. So hat jede der ${n0(z.n)} Einstellungen einen Wert.`}</p>`
       + F.map(zeile).join('')
-      + (darf() ? `<div class="paar eng">${z.fehlt ? kn('eStdAlle', `Alle ${n0(z.fehlt)} mit Standard füllen`, 'check', 'neben') : st.mitStd ? kn('eStdAus', `Stand der App zeigen (${n0(F.length)} leer)`, 'undo', 'neben') : ''}${z.probe ? kn('eLeer', 'Probe leeren', 'undo', 'neben') : ''}</div><p class="kleinp">In der App setzt die Geschäftsführung diese Werte selbst. Jede Änderung steht im Verlauf und lässt sich zurücknehmen. Das Planspiel ändert in der App nichts.</p>` : '<p class="kleinp">Einstellen kann die Geschäftsführung oder der Administrator.</p>'), 'eng');
+      + (darf() ? `<div class="paar eng">${z.fehlt ? kn('eStdAlle', `Alle ${n0(z.fehlt)} mit Standard füllen`, 'check', 'neben') : st.mitStd ? kn('eStdAus', `Stand der App zeigen (${n0(F.length)} leer)`, 'undo', 'neben') : ''}${z.probe ? kn('eLeer', 'Probe leeren', 'undo', 'neben') : ''}</div><p class="kleinp">Soll, Abläufe und Motoren stellt nur der Administrator ein. Jede Änderung steht im Verlauf und lässt sich zurücknehmen. Das Leitwerk ändert in der App nichts.</p>` : ''), 'eng');
     if (BW()) h += BW().kurz();
     /* läuft damit alles von allein? */
     h += teil(`<h3>Läuft damit alles von allein?</h3><p>Die Stufe steht fast überall auf dem Höchsten: <b>${n0(Z.pult.summe.amMaximum)} von ${n0(Z.pult.summe.ablaeufe)}</b> Abläufen (ohne Lohn). Was der Zwilling damit tut, bestimmt die Obergrenze jedes Schritts${anders ? ' · <b style="color:' + C.lila + '">mit deiner Probe gerechnet</b>' : ''}:</p>`
@@ -4603,7 +4811,7 @@ const EINST = (() => {
   function schalter() {
     const N = Z.netz, U = Z.uhr, Ky = Z.key, G = ['starten', 'erinnern', 'schliessen', 'weitergeben'], GT = { starten: 'Starten', erinnern: 'Erinnern', schliessen: 'Schließen', weitergeben: 'Weitergeben' }, NS = ['Aus', 'Schlägt vor', 'Macht es, wenn niemand widerspricht', 'Macht es sofort'];
     const AP = { 'autopilot:plan_1214': 'Planung', 'autopilot:komm_1214': 'Kommunikation', 'autopilot:res_1214': 'Ressourcen', 'autopilot:terrain_1214': 'Mitarbeiter & Baustelle', 'autopilot:verw_1214': 'Verwaltung', 'autopilot:ln_1214': 'Leistungsnachweise', 'autopilot:geld_1214': 'Geld', 'zwilling:autopilot_1214': 'Autopilot des Zwillings', 'netz:motor_1201': 'Selbstständiges Handeln', 'netz:stufen_1201': 'Stufen für selbstständiges Handeln', 'netz:stufe3_vorschlag_1204': 'Stufe 3 als Vorschlag', 'vernetzung:ausfuehrer_1217': 'Handgriffe ausführen', 'concept:v2_ein_ausfuehrer_1219': 'Jeder Handgriff nur einmal' };
-    return teil(`<h3>Die Uhr</h3><dl class="edl"><dt>Autopilot des Zwillings</dt><dd>${U ? `an seit ${um(U.anSeit)} · letzter Durchgang ${um(U.letzterLauf)}` : NG}</dd><dt>Selbstständiges Handeln</dt><dd>${N ? `an seit ${um(N.uhr.anSeit)} · handelt wirklich seit ${um(N.uhr.echtSeit)} · letzter Durchgang ${um(N.uhr.letzterLauf)}` : NG}</dd><dt>Im Planspiel</dt><dd>Das Planspiel zeigt die Einstellungen von ${Z.stand} Uhr.</dd></dl>`, 'eng')
+    return teil(`<h3>Die Uhr</h3><dl class="edl"><dt>Autopilot des Zwillings</dt><dd>${U ? `an seit ${um(U.anSeit)} · letzter Durchgang ${um(U.letzterLauf)}` : NG}</dd><dt>Selbstständiges Handeln</dt><dd>${N ? `an seit ${um(N.uhr.anSeit)} · handelt wirklich seit ${um(N.uhr.echtSeit)} · letzter Durchgang ${um(N.uhr.letzterLauf)}` : NG}</dd><dt>Im Leitwerk</dt><dd>Das Leitwerk zeigt die Einstellungen von ${Z.stand} Uhr.</dd></dl>`, 'eng')
       + (!N ? teil(`<h3>Wie viel er selbst darf</h3><p>${NG}</p>`, 'eng') : teil(`<h3>Wie viel er selbst darf</h3><p>Für jeden der vier Handgriffe gilt eine Stufe von 0 bis ${ng(N.stufeMax)}. Eigene Stufen je Ablauf, Schritt oder Signal: ${N.eigeneZeilen == null ? 'nicht gelesen' : n0(N.eigeneZeilen)}.${N.eigeneZeilen === 0 ? ' Es gilt also überall der Standard.' : ''}</p><dl class="edl">${G.map(g => { const v = (N.stufenStandard || {})[g]; return `<dt>${GT[g]}</dt><dd>${v == null ? 'nicht gelesen' : `Stufe ${v}: ${NS[v] || ''}`}</dd>`; }).join('')}<dt>Einspruch</dt><dd>${N.einspruchStd == null ? 'nicht gelesen' : n0(N.einspruchStd) + ' Stunden'}</dd><dt>Je Durchgang</dt><dd>höchstens ${ng(N.maxAktionen)} Handgriffe und ${ng(N.maxGlocken)} Meldungen · je Person höchstens ${ng(N.maxGlockenTag)} Meldungen am Tag</dd><dt>Zuletzt geändert</dt><dd>${ng(N.fassung)} vom ${um(N.geaendert)} · ${esc(N.grund || '')}</dd></dl><p class="kleinp">Geschützte Schritte bleiben gedeckelt, auch bei Stufe 3: Lohn 0, Geld, Person, Unterschrift, Kunde und alles, was sich nicht zurücknehmen lässt, höchstens 1.</p>`, 'eng'))
       + (!Ky ? teil(`<h3>Schalter</h3><p>${NG}</p>`, 'eng') : teil(`<h3>Schalter · ${n0(Ky.n)}</h3>` + balken('An', Ky.an, Ky.n, 'mint') + balken('Aus', Ky.aus, Ky.n, 'gelb') + balken('Andere Werte', Ky.andere, Ky.n, 'soft')
         + `<p>Diese Schalter gehören zum selbstständigen Arbeiten:</p>` + Ky.autopilot.map(q => `<div class="log oz" style="--t:${C[q[1] === 'an' ? 'mint' : 'gelb']}"><i class="pkt"></i><span><b>${AP[q[0]] || q[0]}</b> · ${q[1] === 'an' ? 'an' : 'aus'}${q[0] === 'autopilot:geld_1214' ? ' · so entschieden: Geld läuft nicht von allein' : ''}</span></div>`).join('')
@@ -4659,6 +4867,8 @@ const EINST = (() => {
   return { da: true, Z, st, P, putzen, wertText, tafel, zahlen, bild, bild0, stand, rid, wert, text, jeHaus, stufeGlobal, stufeBereich, stufeDom, ausfuehrer, KL, KLL, zuTief };
 })();
 let EINST_T = 0;
+
+await atme();
 
 /* ---------- Übernehmen: Vorschlag → Prüfung direkt vor dem Ja → Anfrage wartet → Zusage oder Absage → Machbarkeit → Abfahrt → Ankunft → Stunden → Nachweis → Geld ----------
    Alles bleibt in der Probe: Es wird nichts gespeichert und es geht nichts hinaus.
@@ -5062,6 +5272,8 @@ const NEHMEN = (() => {
   return { oeffnen, ja, zurueck, alleZurueck, zeig, block, von, los, sicherIds, zugesagtIds, minuten, pruefliste, personen, antwort, weiter, STUFEN, bedingungen, lage, machbar, klaeren, alleKlaeren, standVon, wocheTeil, bedMit, verlust, sperrKurz, kurzVon, kartenStand, stundenSatz, werte: werteVon, bahnhof, logistik, ampel, loeser, dauerT, ZW, ZF, SECHS, get vorschlag() { return V; } };
 })();
 
+await atme();
+
 /* ---------- KRISE (Motor 5): mehrere Ausfälle zugleich (Audit 05, Seiten 7, 8 und 11) ----------
    Erst fallen Personen aus, dann Fahrzeuge, dann ist kein Bett zu bekommen, dann sagt auch der erste Ersatz ab. Nach jedem Schritt rechnet der Rechenkern die GANZE Woche neu,
    mit allem, was davor geschehen ist. Gezeigt wird immer zuerst, was OHNE Eingreifen offen steht. Danach: was ein Plan besetzen könnte, was auch dann offen bleibt, was gesichert ist.
@@ -5227,6 +5439,8 @@ const KRISE = (() => {
 })();
 window.KRISE = KRISE;
 
+await atme();
+
 /* ---------- „Was wäre wenn?“: eine einzige Stelle, an der du selbst wählst, was passiert ----------
    Du wählst: Baustelle fällt weg · neue Baustelle (Ort, Tage, Team, Varianten A und B) · Person fällt aus · Fahrzeug fällt aus · Frist oder Nachweis.
    Jede Annahme kommt zu den anderen dazu (AN.wenn, AN.aus, AN.fz). Gerechnet wird überall mit demselben Rechenkern (R): Dieser Fall, Vom Ziel her, Geht es auf?, Der beste Plan, Vorschau.
@@ -5317,7 +5531,7 @@ const WW = (() => {
       if (!r) z.push(['Geht es?', 'Wird gerechnet …']); else if (!r.gelesen) z.push(['Geht es?', r.grund]);
       else { if (da.length) z.push(['Geht es?', ok.length === da.length ? `Ja, mit Vorbehalt: Das Team ist an ${da.length === 1 ? 'diesem Tag' : 'allen ' + da.length + ' Tagen'} zu finden.` : ok.length ? `Nur an ${ok.length} von ${da.length} Tagen ist ein Team zu finden.` : 'Nein: Mit den heutigen Leuten und Fahrzeugen ist kein Team zu finden.']); for (const [t, id] of da.slice(0, 7)) z.push([tagN(t), planText(o, id) || 'niemand frei: ' + stdM(m) + ' bleiben offen']); z.push(['Bleibt in der Woche offen', stdM(r.rest) + (r0 ? ` (ohne diese Baustelle ${stdM(r0.rest)})` : '')]); if (r.wartet > (r0 ? r0.wartet : 0)) z.push(['Fahrzeit', `Noch zu bestätigen: Der Weg nach ${q.bn} ist nicht gelesen. ${stdM(r.wartet - (r0 ? r0.wartet : 0))} warten darauf.`]); }
       if (aus.length) z.push([aus.length === x.tage.length ? 'Geht es?' : 'Danach', `Noch zu bestätigen: Für ${zahl(aus.length, 'Tag', 'Tage')} nach ${tagN(sonntag())} ist hier kein Wochenplan gelesen. Ob Team und Fahrzeug frei sind, ist nicht gerechnet.`]); if (!da.length && !aus.length && r && r.gelesen) z.push(['Geht es?', 'Diese Zeit ist heute schon vorbei.']);
-      return `<div class="wwvar ${q.v === v ? 'an' : ''}" data-ww-var="${v}" data-team="${ok.length}/${da.length}"><div class="split"><b>${q.B ? 'Variante ' + v : 'Der Einsatz'}</b>${q.B ? (q.v === v ? chip('gilt in der Probe', C.lila) : `<button class="mini" data-do="wwGilt:${q.id}:${v}" ${fest(q.id) ? 'disabled' : ''}>Diese nehmen</button>`) : ''}</div><dl>${z.map(([a, b]) => `<dt>${a}</dt><dd>${rein(b)}</dd>`).join('')}</dl>${typeof PROJEKTVOR !== 'undefined' ? PROJEKTVOR.knopf(q, v) : ''}</div>`; });
+      return `<div class="wwvar ${q.v === v ? 'an' : ''}" data-ww-var="${v}" data-team="${ok.length}/${da.length}"><div class="split"><b>${q.B ? 'Variante ' + v : 'Der Einsatz'}</b>${q.B ? (q.v === v ? chip('gilt in der Probe', C.lila) : `<button class="mini" data-do="wwGilt:${q.id}:${v}" ${fest(q.id) ? 'disabled' : ''}>Diese nehmen</button>`) : ''}</div><dl>${z.map(([a, b]) => `<dt>${a}</dt><dd>${rein(b)}</dd>`).join('')}</dl>${typeof PROJEKTVOR !== 'undefined' ? PROJEKTVOR.knopf(q, v) : ''}${ANDERETAGE.block(q, v)}</div>`; });
     return `<div class="${q.B ? 'wwpaar' : ''}">${sp.join('')}</div>`;
   }
   function karteEins(q, r0, zusammen) {
@@ -5370,9 +5584,11 @@ const WW = (() => {
   const meldung = () => { const l = alle(); return !l.length ? 'Was wäre wenn? Wähle, was passiert' : l.length === 1 ? text(l[0]) : zahl(l.length, 'Annahme', 'Annahmen') + ' zusammen gerechnet'; };
   /* Neue Daten: Stellen in Listen gehen als Namen hinaus und kommen so wieder herein ; was es nicht mehr gibt, fällt weg */
   const raus = f => AN.wenn.map(q => ({ ...q, ...(q.p != null ? { p: f('ma', q.p) } : {}), ...(q.f != null ? { f: f('obj', q.f) } : {}) })), hinein = (l, f) => L(l).map(q => ({ ...q, ...(q.p != null ? { p: f('ma', q.p) } : {}), ...(q.f != null ? { f: f('obj', q.f) } : {}) })).filter(q => (q.p == null || q.p >= 0) && (q.f == null || q.f >= 0) && (q.p !== null) && (q.art !== 'zusage' || eng().some(e => e.engagementId === q.sid)));
-  return { planText, spielAuf: art => { leer(art); auf(); }, formZu: () => leer(''), dazu: q => { if (!AN.wenn.some(x => WENNWELT.gleich({ ...x, id: 0 }, { ...q, id: 0 }))) setze({ ...q, id: frNr() }); }, da, text, alle, tafel, knopf, szene, werte, meldung, raus, hinein, fest, loese, minVon, tagN, fnN, lese, ohne, baustellen, anders, get form() { return F; } };
+  return { planText, spielAuf: art => { leer(art); auf(); }, formZu: () => leer(''), dazu: q => { if (!AN.wenn.some(x => WENNWELT.gleich({ ...x, id: 0 }, { ...q, id: 0 }))) setze({ ...q, id: frNr() }); }, da, text, alle, tafel, knopf, szene, werte, meldung, raus, hinein, fest, loese, minVon, tagN, fnN, lese, ohne, baustellen, anders, setze, get form() { return F; } };
 })();
 if (typeof window !== 'undefined') window.WW = WW;
+
+await atme();
 
 /* ---------- SIGNALW: Was nimmt ein Signal einer Schicht weg? ----------
    Abschrift der Tabelle der App (planspiel1215/host/plan1222/simkern/signale117.js, Funktion signalVerzeichnis ; Namen aus signale1216/signalPlan.js), 23.12.2026. Keine eigene Regel.
@@ -5457,6 +5673,166 @@ const SIGNALW = {
   ],
 };
 
+await atme();
+
+/* ---------- WIE FRÜHER: was die Stadt von gestern konnte und die neue Seite noch nicht (C2-SIM-FREI, 23.12.2026, Zeile V.1) ----------
+   1. „Andere Tage prüfen“ bei einer neuen Baustelle: derselbe Einsatz an jedem anderen Tag der gelesenen Woche, gerechnet mit demselben Kern (WW.lese).
+   2. „Was wäre, wenn?“ mit Geld je Projekt: eigene Annahme eintragen, die Wirkung in Euro steht darunter. Dieselbe Regel wie in der App (statistik/wirtschaft.js).
+   Beides rechnet nur. Geschrieben und angenommen wird nichts, bis jemand „Diesen Tag nehmen“ drückt. */
+const ANDERETAGE = (() => {
+  const auf = new Set(), plus = (l, n) => l.map(t => KERN.plusTage(t, n)), abstand = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  /** Alle Tage der gelesenen Woche, an denen der ganze Einsatz noch Platz hat und noch nicht begonnen hat, ohne den gewählten */
+  function tage(x) { const so = RECHNER.stand().sonntag, l = []; for (let i = 0; i < 7; i++) { const t = KERN.plusTage(ZUSATZ.kern.heute, i), n = abstand(x.tage[0], t), neu = plus(x.tage, n); if (neu[neu.length - 1] > so) break; if (n && WENNWELT.schichtVon(x, t).von > ZUSATZ.kern.jetzt) l.push([t, neu]); } return l; }
+  function eins(q, v, neu) {
+    const x = { ...q[v], tage: neu }, r = WW.lese({ ...AN.s(), wenn: AN.wenn.map(y => (y.id === q.id ? { ...y, v, [v]: x } : y)) }), r0 = WW.lese({ ...AN.s(), wenn: AN.wenn.filter(y => y.id !== q.id) }); if (!r || !r0) return null; if (!r.gelesen || !r0.gelesen) return { grund: (r.gelesen ? r0 : r).grund };
+    const ok = neu.filter(t => r.o && r.o.wahl.some(s => s.id === WENNWELT.schichtId(q, t))).length; return { ok, n: neu.length, mehr: Math.max(0, r.rest - r0.rest) };
+  }
+  function block(q, v) {
+    if (!q[v] || !q[v].tage || !WW.da()) return ''; const k = q.id + v, l = tage(q[v]); if (!l.length) return '<p class="kleinp">Kein anderer Tag dieser Woche passt noch für den ganzen Einsatz.</p>'; if (!auf.has(k)) return `<button class="mini" data-do="wwTage:${q.id}:${v}">${ico('future')}Andere Tage prüfen</button>`;
+    const fest = WW.fest(q.id), z = l.map(([t, neu]) => { const e = eins(q, v, neu), gut = e && e.ok === e.n; return `<div class="atz" data-at="${t}" data-ok="${e && !e.grund ? e.ok + '/' + e.n : ''}"><span><b>${WW.tagN(t)}${neu.length > 1 ? ' bis ' + WW.tagN(neu[neu.length - 1]) : ''}</b><small>${!e ? 'Wird gerechnet …' : e.grund ? e.grund : `${gut ? 'Team zu finden, noch zu bestätigen' : e.ok ? `Team nur an ${e.ok} von ${e.n} Tagen zu finden` : 'Kein Team zu finden'}. ${e.mehr ? stdM(e.mehr) + ' bleiben dadurch mehr offen' : 'Anderswo bleibt dadurch nichts mehr offen'}.`}</small></span>${e && !e.grund && !fest ? `<button class="mini" data-do="wwTagNimm:${q.id}:${v}|${t}" aria-label="${WW.tagN(t)} nehmen">Diesen Tag nehmen</button>` : ''}</div>`; }).join('');
+    return `<div class="att"><h4>Derselbe Einsatz an einem anderen Tag</h4>${z}<button class="mini" data-do="wwTage:${q.id}:${v}">Schließen</button></div>`;
+  }
+  Object.assign(ACT, {
+    wwTage: (n, id, v) => { const k = id + v; if (!auf.delete(k)) auf.add(k); tafelR(); },
+    wwTagNimm: (n, id, w) => { const [v, t] = w.split('|'), q = AN.wenn.find(x => x.id === id); if (!q || !q[v] || WW.fest(id)) return; const z = tage(q[v]).find(x => x[0] === t); if (!z) return toast('Dieser Tag passt nicht mehr.'); auf.delete(id + v); WW.setze({ ...q, v, [v]: { ...q[v], tage: z[1] } }, true); },
+  });
+  return { block, tage, eins };
+})();
+const GELDWENN = (() => {
+  const F = [['naechte', 'Hotel: Nächte'], ['preisNacht', 'Preis je Nacht in €'], ['fahrten', 'Gesparte Fahrten'], ['jeFahrt', 'Kosten je Fahrt in €'], ['rechnung', 'Fehlende Rechnung in €'], ['kosten', 'Kosten ändern um € (− spart)'], ['erloes', 'Erlös ändern um €']], st = new Map(), r2 = v => Math.round(v * 100) / 100, rein = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  /** „19,5“, „2.500,00“ und „2.500“ sind Zahlen wie in der App ; leer = null, unlesbar = NaN */
+  const zahlD = t => { let s = String(t == null ? '' : t).trim().replace(/[\s€]/g, '').replace('−', '-'); if (!s) return null; if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); return /^-?\d*\.?\d+$/.test(s) ? +s : NaN; };
+  /** → { leer } | { fehler } | { wirkung, schritte } : Wirkung = Erlös mehr minus Kosten mehr */
+  function rechne(e) {
+    const z = Object.fromEntries(F.map(([k]) => [k, zahlD(e[k])])), eu = KOSTEN.zahlE, s = []; let k = 0, w = 0; const schlecht = F.filter(([f]) => Number.isNaN(z[f])).map(f => f[1]); if (schlecht.length) return { fehler: 'Keine Zahl: ' + schlecht.join(', ') + '.' }; if (F.every(([f]) => z[f] == null)) return { leer: 1 };
+    const neg = F.slice(0, 5).filter(([f]) => z[f] < 0).map(f => f[1]); if (neg.length) return { fehler: 'Darf nicht unter 0 liegen: ' + neg.join(', ') + '.' };
+    const h = ['naechte', 'preisNacht', 'fahrten', 'jeFahrt'], da = h.filter(f => z[f] != null).length; if (da && da < 4) return { fehler: 'Für Hotel statt Fahrten braucht es alle vier Angaben: Nächte, Preis je Nacht, Fahrten und Kosten je Fahrt.' };
+    if (da) { const d = r2(z.naechte * z.preisNacht - z.fahrten * z.jeFahrt); k += d; s.push(`Hotel statt Fahrten: ${z.naechte.toLocaleString('de-DE')} × ${eu(z.preisNacht)} − ${z.fahrten.toLocaleString('de-DE')} × ${eu(z.jeFahrt)} = ${eu(d)} Kosten`); } if (z.rechnung != null) { w += z.rechnung; s.push('Fehlende Rechnung: + ' + eu(z.rechnung) + ' Erlös'); } if (z.kosten != null) { k += z.kosten; s.push('Kosten: ' + eu(z.kosten)); } if (z.erloes != null) { w += z.erloes; s.push('Erlös: ' + eu(z.erloes)); }
+    return { wirkung: r2(w - k), kosten: r2(k), erloes: r2(w), schritte: s };
+  }
+  function erg(v) {
+    const r = rechne(st.get(v.t) || {}); if (r.leer) return '<p class="kleinp">Trage eine Annahme ein. Es wird nur gerechnet, nichts gespeichert.</p>'; if (r.fehler) return `<p class="ge">${r.fehler}</p>`; const eu = KOSTEN.zahlE, b = v.budget != null ? v.budget : v.summe, nach = v.kosten == null ? null : r2(v.kosten + r.kosten);
+    return `<p data-wirkung="${r.wirkung}"><b class="${r.wirkung < 0 ? 'ro' : 'gr'}">Wirkung auf das Ergebnis: ${r.wirkung > 0 ? '+ ' : ''}${eu(r.wirkung)}</b></p>${r.schritte.map(t => `<p class="kleinp">${t}</p>`).join('')}<p class="kleinp">${nach == null ? 'Die bisherigen Kosten sind nicht bekannt.' : `Gebuchte Kosten: ${eu(v.kosten)}, damit ${eu(nach)}${b == null ? '' : nach > b ? `, das sind ${eu(r2(nach - b))} mehr als das Budget` : `, vom Budget bleiben ${eu(r2(b - nach))}`}.`} Das ganze Ergebnis bleibt offen, solange Löhne und Rechnungen fehlen. Gerechnet ist nur die Änderung.</p>`;
+  }
+  const block = v => { if (!v || !KOSTEN.darf() || !RECHTP.sim()) return ''; const e = st.get(v.t) || {}; return `<div class="gwb" data-gw="${rein(v.t)}"><h4>Was wäre, wenn?</h4><div class="gwf">${F.map(([k, t]) => `<label class="wwf"><span>${t}</span><input type="text" inputmode="decimal" autocomplete="off" data-gwf="${k}" value="${rein(e[k] || '')}"></label>`).join('')}</div><div role="status" class="gwe">${erg(v)}</div></div>`; };
+  document.addEventListener('input', e => { const f = e.target && e.target.dataset && e.target.dataset.gwf; if (!f) return; const b = e.target.closest('[data-gw]'), v = (ZUSATZ.kern.vertrag || []).find(x => x.t === b.dataset.gw); if (!v) return; st.set(v.t, { ...(st.get(v.t) || {}), [f]: e.target.value }); b.querySelector('.gwe').innerHTML = erg(v); });
+  return { block, rechne, zahlD, st };
+})();
+
+await atme();
+
+/* ---------- IM ALLTAG: die Handgriffe, die am häufigsten gebraucht werden, und was aus ihnen folgt (C2-SIM-FREI, 23.12.2026) ----------
+   Gezählt in der App über 30 Tage bis 23.12.2026: nur Art und Anzahl, keine Namen. Was die Einträge heißen, ist im Code der App nachgelesen.
+   Die Liste steht in der Probe unter „Dieser Fall“ und unter „Was wäre wenn?“ und führt in „Durchspielen“ (spielen.js) zuerst auf: Probe, Handgriff, Ergebnis.
+   Darunter folgt für jeden durchgespielten Fall dieselbe Tafel: wer fehlt, Stunden, Ersatz, Fahrt, Bett, Kosten, was jetzt zu tun ist. Gerechnet mit KOSTEN, ein fehlender Betrag ist nie 0 €. */
+const TAEGLICH = (() => {
+  /* n = Name, z = Anzahl, k = genauer Name im Katalog, h = Gebäude im Katalog, a = Wirkung [Art, Bedingung, hilft], w = Wahl, r = Regel (raum-lage.js FOLGE), s = eigener Satz, tun = nächster Schritt */
+  const NIX = ['nichts', '', 0], T = [
+    { n: 'Schicht bestätigen', z: 345, k: 'Schicht bestätigen', h: 'wochenplan', a: ['zusage', '', 1], r: 'zusage', tun: 'Zusage der Personen holen, die noch fehlt.' },
+    { n: 'Plan-Kasten bearbeiten', z: 265, k: 'Mitarbeiter einplanen / Name, Funktion, Zeiten in der Zelle setzen (+ Mitarbeiter)', h: 'wochenplan', a: NIX, s: 'Keine Stunde ändert sich. Solange der Kasten offen ist, sehen die anderen, dass du daran arbeitest. Schließt du ihn, ist er wieder frei.', tun: 'Kasten schließen, wenn du fertig bist.' },
+    { n: 'Schicht auf „Durchgeführt“ setzen', z: 240, k: 'Schicht als „Durchgeführt“ feststellen', h: 'einsatzleitung', a: ['ln', '', 1], r: 'durch', tun: 'Danach den Leistungsnachweis holen.' },
+    { n: 'Andere Person eintragen', z: 217, k: 'Mitarbeiter einplanen / Name, Funktion, Zeiten in der Zelle setzen (+ Mitarbeiter)', h: 'wochenplan', a: ['einmal', '', 0], neu: 1, r: 'absage', tun: 'Der neuen Person zusagen lassen. Die bisherige bekommt eine Nachricht.' },
+    { n: 'Person einplanen', z: 187, k: 'Mitarbeiter einplanen / Name, Funktion, Zeiten in der Zelle setzen (+ Mitarbeiter)', h: 'wochenplan', a: ['einteil', '', 1], r: 'person', tun: 'Person eintragen und Zusage holen.' },
+    { n: 'Person aus der Schicht nehmen', z: 177, k: 'Mitarbeiter aus Schicht entfernen / Personenzeile löschen', h: 'wochenplan', a: ['einmal', '', 0], r: 'absage', tun: 'Ersatz eintragen, bevor die Schicht beginnt.' },
+    { n: 'Ist-Zeit eintragen', z: 132, k: 'Ist-Zeit erfassen (von/bis/Pause): „Speichern“', h: 'baustelle', a: ['ln', '', 1], r: 'ln', tun: 'Zeit mit dem Leistungsnachweis vergleichen.' },
+    { n: 'Kraftstoff anfragen', z: 97, k: 'Anfrage senden (Schicht oder Besonderheit)', h: 'kraftstoff', a: NIX, w: 'sp', s: 'Keine Stunde ändert sich. Bis jemand entscheidet, ist das Geld für diese Fahrt offen.', tun: 'Anfrage prüfen und entscheiden.' },
+    { n: 'Kraftstoff-Anfrage annehmen', z: 90, k: 'Anfrage annehmen & senden (Betrag freigeben)', h: 'kraftstoff', a: NIX, w: 'sp', s: 'Keine Stunde ändert sich. Danach ist das Geld für diese Fahrt freigegeben, und es fehlt noch der Tankbeleg.', tun: 'Tankbeleg einreichen lassen.' },
+    { n: 'Anwesenheit qualifizieren', z: 80, k: 'Anwesenheit gemeldet: bitte qualifizieren', h: 'baustelle', a: NIX, w: 's', s: 'Keine Schicht fällt aus. Bis jemand entscheidet, ist die gemeldete Zeit für den Lohn ungeklärt.', tun: 'Gemeldete Zeit bestätigen oder ändern.' },
+    { n: 'Änderung auf andere Tage übertragen', z: 72, k: 'Tag duplizieren / Übertragen auf andere Tage / Team vom Vortag / Rückgängig', h: 'wochenplan', a: NIX, w: 'sp', mehr: 1, s: 'Die Schicht selbst bleibt, wie sie ist. Dieselbe Änderung gilt danach auch an den Tagen, die du auswählst.', r: 'plan', tun: 'Tage auswählen, danach die Zusagen für diese Tage holen.' },
+    { n: 'Tankbeleg einreichen', z: 61, k: 'Tankbeleg einreichen (Foto + Betrag, Baustellen, km-Stand)', h: 'kraftstoff', a: NIX, w: 'sp', s: 'Keine Stunde ändert sich. Danach fehlt noch die Prüfung.', r: 'beleg', tun: 'Beleg prüfen.' },
+    { n: 'Tankbeleg einer Baustelle zuordnen', z: 59, k: 'Tankbeleg einer Baustelle zuordnen (Vorschlag übernehmen / manuell / ändern / aufheben)', h: 'kraftstoff', a: NIX, w: 'sp', s: 'Keine Stunde ändert sich. Erst danach stehen die Kosten bei dieser Baustelle.', r: 'zuordnung', tun: 'Baustelle wählen.' },
+    { n: 'Tankbeleg prüfen', z: 55, k: 'Tankbeleg prüfen: Eingabe behalten / OCR übernehmen / Korrigieren', h: 'kraftstoff', a: NIX, w: 'sp', s: 'Keine Stunde ändert sich. Danach ist der Betrag geklärt.', r: 'pruefen', tun: 'Betrag mit dem Foto vergleichen.' },
+    { n: 'An Tankbeleg erinnern', z: 51, k: 'Erinnern (Tankbeleg fehlt)', h: 'kraftstoff', a: NIX, w: 'sp', s: 'Keine Stunde ändert sich. Die Person bekommt eine Nachricht, der Beleg fehlt weiter.', r: 'beleg', tun: 'Beleg einreichen lassen.' },
+  ];
+  const L = x => (Array.isArray(x) ? x : []), roh = t => String(t || '').replace(/&amp;/g, '&'), esc = t => String(t == null ? '' : t).replace(/&(?!amp;)/g, '&amp;').replace(/</g, '&lt;');
+  /** Die Zeilen für spielen.js, mit dem Eintrag des Katalogs: Von ihm kommen die Empfänger */
+  const zeilen = g => T.map((t, i) => { const x = g.find(q => roh(q.n) === t.k && q.x.h === t.h); return x ? { k: 'kt' + i, n: t.n, x: x.x, a: t.a[0], b: t.a[1], hilft: t.a[2], such: t.n, tg: t } : null; }).filter(Boolean);
+  const zeile = q => `<button class="emz" data-do="spAuf:${q.k}"><span><strong>${q.n}</strong><small>${q.tg.z} mal in 30 Tagen</small></span>${ico('next')}</button>`;
+  const gruppe = l => (l.length ? `<h4 class="spg">Im Alltag am häufigsten <small>${l.length}</small></h4>${l.map(zeile).join('')}` : '');
+  /** Unter „Dieser Fall“ und „Was wäre wenn?“: der kurze Weg, ein Klick bis zum Ergebnis */
+  const karte = () => { if (S.modus !== 2 || !(S.sim === 0 || (S.sim === 6 && !WW.form.art)) || !WW.da() || !RECHTP.sim()) return ''; const l = SPIEL.zeilen().tag; return l.length ? teil(`<h3>Handgriffe im Alltag</h3><p class="kleinp">Einer antippen, und die Folgen stehen da: Stunden, Ersatz, Fahrt, Bett und Kosten.</p><div class="tgl">${l.map(zeile).join('')}</div>`, 'eng tgk') : ''; };
+  /* ---------- Die Folgen ---------- */
+  const namen = l => l.slice(0, 4).map(i => esc(NM(i))).join(', ') + (l.length > 4 ? ` und ${l.length - 4} weitere` : '');
+  function fahrt(k) {
+    const m = new Map(k.z.map(g => [g.p + '|' + g.b, g])); return [...m.values()].slice(0, 4).map(g => { const r = KOSTEN.reise(g.p, g.b); return `${esc(NM(g.p))}: ${g.einfach == null ? KOSTEN.wegFehltT(g.p, g.b) : `${KOSTEN.kmT(g.einfach)} hin${r.min ? ', ' + ANFAHRT.dauer(r.min) : ''}${g.art === 'geschaetzt' || r.art === 'geschaetzt' ? ', geschätzt' : ''}`}`; }).join('<br>') + (m.size > 4 ? `<br>und ${m.size - 4} weitere` : '');
+  }
+  function kosten(k) {
+    if (!KOSTEN.darf()) return (k.km ? KOSTEN.kmT(k.km) + ' hin und zurück. ' : '') + 'Beträge sieht die Geschäftsführung.';
+    const f = k.fehlt.length ? 'Es fehlt: ' + esc(k.fehlt.map(t => t.replace(/ fehlt$/, '')).join(', ')) + '.' : ''; return k.unvoll && !k.eur ? 'Betrag fehlt. ' + f : `${k.unvoll ? 'mindestens ' : k.gesch ? 'ca. ' : ''}${KOSTEN.eu(k.eur)} für ${zahl(k.fahrten, 'Fahrt', 'Fahrten')}${k.naechte ? ' und ' + zahl(k.naechte, 'Nacht', 'Nächte') : ''}. ${f}`;
+  }
+  const bett = k => (k.naechte ? zahl(k.naechte, 'Nacht', 'Nächte') + ', die Fahrt ist zu weit für einen Tag' : k.ohneKm ? 'nicht zu sagen, die Entfernung fehlt' : 'keines nötig');
+  /** q = Zeile, a = Art, z = Wirkung (spielen.js), s = gewählte Schicht, p = gewählte Person, team = Personen der Schicht, woche = kommende Schichten */
+  function folgen(q, a, z, s, p, team, woche) {
+    const t = q.tg || {}, nurP = t.w === 'sp', verlust = ['person', 'einmal', 'nachweis', 'schein', 'fz', 'tuev', 'zusage', 'einteil'].includes(a), l = z.l || [], R1 = []; if (a === 'nichts' && !q.tg) return ''; if (!s && !l.length) return '';
+    const ers = verlust && z.o ? l.map(x => z.o.wahl.find(w => w.id === x[0].id)).filter(w => w && L(w.bes).length) : [], leute = nurP ? (p === '' ? [] : [+p]) : team, wer = l.length && /^(person|einmal|nachweis|schein)$/.test(a) ? [+p] : [];
+    const wahl = ers.length ? ers : verlust && a !== 'zusage' ? [] : s && leute.length ? [{ id: s.id, b: s.b, bn: s.bn, von: s.von, bis: s.bis, beginn: s.von, min: s.min, bes: leute.map(i => ({ p: i, fn: '' })), fz: null }] : [], k = wahl.length ? KOSTEN.von({ wahl }) : null, m = l.reduce((n, x) => n + x[1], 0);
+    R1.push(['Wer fehlt', wer.length && z.sch ? namen(wer) + ' in ' + zahl(z.sch, 'Schicht', 'Schichten') : a === 'einteil' && z.leute ? zahl(z.leute, 'Person', 'Personen') : a === 'zusage' && team.length ? 'Ohne Zusage: ' + namen(team) : a === 'haengt' && team.length ? 'Es warten: ' + namen(team) : z.sch && /^(fz|tuev)$/.test(a) ? 'das Fahrzeug in ' + zahl(z.sch, 'Schicht', 'Schichten') : 'niemand']);
+    R1.push(['Stunden', a === 'nichts' ? (s ? stdM(s.min) + ' geplant, davon ' + stdM(s.off) + ' offen' : 'keine') : a === 'ln' ? stdM(m) + ' ohne Rechnung, solange es fehlt' : a === 'weg' ? stdM(m) + ' fallen weg' : m ? stdM(m) + ' in Gefahr' + (a === 'einmal' && s && m === s.min && team.length > 1 ? '. Die ganze Schicht zählt als offen, weil ein Pflichtplatz fehlt' : '') : 'keine in Gefahr']);
+    if (t.mehr && s) { const d = woche.filter(x => x.b === s.b && x.id !== s.id), o = d.reduce((n, x) => n + x.off, 0); R1.push(['Andere Tage', d.length ? `${zahl(d.length, 'weitere Schicht', 'weitere Schichten')} dieser Baustelle bis Sonntag, ${o ? stdM(o) + ' davon offen' : 'alle besetzt'}` : 'keine weitere Schicht dieser Baustelle bis Sonntag']); }
+    if (verlust && m) R1.push([t.neu ? 'Neue Person' : 'Ersatz', ers.length ? 'Vorschlag: ' + namen([...new Set(ers.flatMap(w => w.bes.map(y => y.p)))]) + ', Zusage fehlt noch' : 'niemand gefunden']);
+    const wo = ers.length ? ' des Ersatzes' : a === 'weg' ? ', die wegfällt' : '', nix = verlust && m ? 'nicht zu rechnen, solange kein Ersatz da ist' : 'keine zu rechnen, niemand ist eingeteilt';
+    R1.push(['Fahrt' + wo, k ? fahrt(k) : nix]);
+    R1.push(['Bett', k ? bett(k) : 'nicht zu rechnen']);
+    R1.push([a === 'weg' ? 'Kosten, die wegfallen' : 'Kosten', k ? kosten(k) : 'nicht zu rechnen']);
+    R1.push(['Jetzt zu tun', t.tun || (a === 'einteil' || (verlust && m) ? (ers.length ? 'Ersatz fragen und Zusage holen.' : 'Verstärkung suchen oder die Baustelle informieren.') : a === 'ln' ? 'Leistungsnachweis holen.' : a === 'weg' ? 'Freie Personen neu einplanen.' : a === 'haengt' ? 'Ursache vor dem Beginn klären.' : 'Nichts.')]);
+    return `<h4>Was daraus folgt</h4><dl class="tgf" data-tg-folgen>${R1.map(([x, y]) => `<div data-tg="${x.split(/[ ,]/)[0]}"><dt>${x}</dt><dd>${y}</dd></div>`).join('')}</dl>${k && k.z.length > 1 && !ers.length ? '<p class="kleinp">Jede Person ist mit eigener Fahrt gerechnet. Fahren sie zusammen, kostet es weniger.</p>' : ''}`;
+  }
+  return { T, zeilen, gruppe, karte, folgen, fahrt, bett, kosten };
+})();
+
+await atme();
+
+/* ---------- SELBST WÄHLEN: eine Person mit Namen einsetzen und dieselben Folgen sehen wie beim Vorschlag des Zwillings (C2-SIM-FREI, 23.12.2026) ----------
+   Steht in „Durchspielen“ (spielen.js) bei „Andere Person eintragen“, „Person einplanen“, „Person aus der Schicht nehmen“ und jeder Absage. Der Zwilling schlägt vor, der Mensch tippt einen anderen Namen.
+   Ob die Person darf und frei ist, urteilt derselbe Richter wie bei jedem Vorschlag (RECHNER, Frage „person“) ; Fahrt, Bett und Geld kommen aus KOSTEN. Auch bei „Nein“ stehen alle Folgen da.
+   Beim Übertragen auf andere Tage: jeden Tag einzeln ankreuzen, und jede Schicht bekommt ihr eigenes Urteil. Es wird nichts eingeteilt und nichts gesendet. */
+const SELBST = (() => {
+  const L = x => (Array.isArray(x) ? x : []), K = () => ZUSATZ.kern, st = { k: '', such: '', p: null, tage: new Set() }, esc = t => String(t == null ? '' : t).replace(/&(?!amp;)/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), um = t => String(t).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+  const leer = k => { Object.assign(st, { k, such: '', p: null }); st.tage.clear(); }, fuer = k => { if (st.k !== k) leer(k); };
+  const pI = id => { const i = K().p[+String(id).slice(1)]; return i == null ? -1 : i; }, zut = () => L(K().welt.personal.zuteilungen), seg = () => new Map(L(K().welt.engagements).map(e => [e.engagementId, e])), alle = () => K().p.filter(i => i >= 0 && MA[i]);
+  const rolle = (sid, p) => { const z = zut().find(q => q.engagementId === sid && pI(q.ressourceId) === +p); return z ? String(z.rolle || '') : ''; }, mitRolle = (sid, r, ohne) => { const z = zut().find(q => q.engagementId === sid && String(q.rolle || '') === r && pI(q.ressourceId) !== +ohne); return z ? pI(z.ressourceId) : null; };
+  /** Urteil des Rechners → null (wird gerechnet) | { nein | ja, gr: [Gründe], fn, min: gedeckte Minuten, allein: 0 = es fehlt noch jemand } */
+  function urteil(sid, p, statt) {
+    if (zut().some(z => z.engagementId === sid && pI(z.ressourceId) === +p) && +statt !== +p) return { nein: 1, da: 1, gr: ['steht schon in dieser Schicht'], min: 0 };
+    const r = R.hole({ art: 'person', sid, p: +p }, statt == null || statt === '' ? { ...R.AN0 } : { ...R.AN0, wenn: [{ id: 'ws', art: 'zusage', p: +statt, sid }] }, 1); if (!r) return null; if (!r.gelesen) return { grund: r.grund };
+    if (!r.k) return { nein: 1, voll: 1, gr: ['Hier ist kein Platz frei'], min: 0 }; const gr = r.k.gr.filter(t => !/^in Option \d/.test(t)).map(klarF), o = r.opt[0], w = o && o.wahl.find(x => x.id === sid && x.bes.some(b => b.p === +p));
+    return r.k.stand === 'ausgeschlossen' ? { nein: 1, gr, fn: r.k.fn, min: 0 } : { ja: 1, gr, fn: r.k.fn, min: w ? w.min : 0, allein: w ? 1 : 0 };
+  }
+  const wort = u => (u.nein ? `<b class="ro">Nein.</b> ${esc(u.gr.map(t => t[0].toUpperCase() + t.slice(1)).join('. '))}.` : `<b class="${u.allein ? 'gr' : 'ge'}">Ja${u.fn ? ', als ' + esc(klarF(u.fn)) : ''}.</b>${u.allein ? '' : ' Aber allein reicht sie nicht, es fehlt noch jemand oder ein Fahrzeug.'}${u.gr.length ? ' Noch zu klären: ' + esc(u.gr.join(', ')) + '.' : ''}`);
+  /** Was die Person in dieser Woche schon im Plan hat */
+  function woche(p, s) { const S1 = seg(), l = [...new Set(zut().filter(z => pI(z.ressourceId) === +p).map(z => z.engagementId))].map(i => S1.get(i)).filter(e => e && KERN.tagVon(e.segment.von) >= RECHNER.stand().montag && KERN.tagVon(e.segment.von) <= RECHNER.stand().sonntag), m = l.reduce((n, e) => n + RECHNER.arbeitAb(e.segment.von, e.segment.bis, e.segment.von), 0), g = s ? l.filter(e => e.engagementId !== s.id && e.segment.von < s.bis && e.segment.bis > s.von) : [];
+    return (l.length ? `${zahl(l.length, 'Schicht', 'Schichten')} mit ${stdM(m)}` : 'noch keine Schicht') + (g.length ? `. Zur selben Zeit: ${esc(g[0].baustelle)}, ${zeitW(g[0].segment.von, g[0].segment.bis)}` : ''); }
+  const geld = (l, p) => KOSTEN.von({ wahl: l.map(s => ({ id: s.id, b: s.b, bn: s.bn, von: s.von, bis: s.bis, beginn: s.von, min: s.min, bes: [{ p: +p, fn: '' }], fz: null })) });
+  const tafel = l => `<dl class="tgf" data-ws-folgen>${l.map(([a, b]) => `<div data-ws="${a.split(' ')[0]}"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  function ergebnis(s, statt) {
+    const u = urteil(s.id, st.p, statt), k = geld([s], st.p), offen = statt == null || statt === '' ? s.off : null, titel = `<h4>Deine Wahl: ${esc(NM(st.p))}</h4>`; if (u && u.grund) return titel + `<p>${u.grund}</p>`;
+    return titel + tafel([['Kann sie es', u ? wort(u) : 'Wird gerechnet …'], ['Stunden', !u ? 'Wird gerechnet …' : u.min ? `${stdM(u.min)} sind damit gedeckt` : `keine gedeckt${offen ? ', ' + stdM(offen) + ' bleiben offen' : ''}`], ['Diese Woche', woche(st.p, s)], ['Fahrt', TAEGLICH.fahrt(k)], ['Bett', TAEGLICH.bett(k)], ['Kosten', TAEGLICH.kosten(k)],
+      ['Jetzt zu tun', !u ? 'Einen Moment.' : u.da ? 'Nichts, sie ist schon eingeteilt.' : u.nein ? 'Eine andere Person wählen oder den Grund zuerst klären.' : u.allein ? 'Fragen, ob sie zusagt, dann eintragen.' : 'Noch eine Person oder das Fahrzeug dazu suchen.']]);
+  }
+  /* ---------- Das Feld ---------- */
+  const treffer = () => { const w = um(st.such).split(/\s+/).filter(Boolean); return w.length ? alle().filter(i => w.every(x => um(NM(i)).includes(x))).sort((a, b) => NM(a).localeCompare(NM(b), 'de')) : []; };
+  const liste = () => { const l = treffer(); return !st.such.trim() ? '' : !l.length ? '<p class="kleinp">Niemand mit diesem Namen steht in der Kartei des Wochenplans.</p>' : l.slice(0, 6).map(i => `<button class="emz" data-do="wsNimm:${i}"><span><strong>${esc(NM(i))}</strong><small>${woche(i)}</small></span>${ico('next')}</button>`).join('') + (l.length > 6 ? `<p class="kleinp">und ${l.length - 6} weitere. Tippe mehr vom Namen.</p>` : ''); };
+  function feld(q, s, statt) {
+    fuer(q.k); if (!s) return ''; if (st.p != null && +st.p === +statt && statt !== '' && statt != null) st.p = null;
+    return `<div class="wsp"><label class="wwf"><span>Wer soll es machen?</span><input id="ws-such" type="search" autocomplete="off" value="${esc(st.such)}" placeholder="${st.p == null ? 'Namen tippen, sonst gilt der Vorschlag' : 'Anderen Namen tippen'}"></label><div id="wsListe">${liste()}</div>${st.p == null ? '' : ergebnis(s, statt) + `<button class="mini" data-do="wsWeg">${ico('back')}Zurück zum Vorschlag des Zwillings</button>`}</div>`;
+  }
+  /* ---------- Übertragen: Tag für Tag ---------- */
+  function tage(q, s, p0, kommend) {
+    fuer(q.k); if (!s || p0 === '') return ''; const p = st.p == null ? +p0 : +st.p, r = rolle(s.id, p0), l = kommend.filter(x => x.b === s.b && x.bn === s.bn && x.id !== s.id); if (!l.length) return '<p>Diese Baustelle hat bis Sonntag keine weitere Schicht.</p>';
+    for (const i of [...st.tage]) if (!l.some(x => x.id === i)) st.tage.delete(i); const an = l.filter(x => st.tage.has(x.id)), U = new Map(an.map(x => [x.id, urteil(x.id, p, mitRolle(x.id, r, p))])), fertig = [...U.values()].every(Boolean), gut = an.filter(x => (U.get(x.id) || {}).min), k = gut.length ? geld(gut, p) : null, m = gut.reduce((n, x) => n + U.get(x.id).min, 0);
+    /* dieselbe Person zweimal am selben Tag oder ohne Ruhe dazwischen: Jede Schicht ist allein geprüft, das Paar hier */
+    const eng = [...gut, ...(gut.length && p !== +p0 ? [s] : [])].sort((a, b) => a.von - b.von).filter((x, i, a) => i && x.von - a[i - 1].bis < 660);
+    return `<div class="wst"><h4>Auf welche Tage? <small>${an.length} von ${l.length} gewählt</small></h4><p class="kleinp">Übertragen wird: ${esc(NM(p))}${r ? ' als ' + esc(WW.fnN(r)) : ''}.</p>${l.map(x => { const u = U.get(x.id), aus = mitRolle(x.id, r, p); return `<label class="haken" data-wst="${esc(x.id)}"><input type="checkbox" data-ws-tag="${esc(x.id)}" ${st.tage.has(x.id) ? 'checked' : ''}><span>${zeitW(x.von, x.bis)}${st.tage.has(x.id) ? `<small>${!u ? 'Wird gerechnet …' : u.grund ? u.grund : wort(u)}${u && !u.nein && aus != null ? ' Heute steht dort: ' + esc(NM(aus)) + '.' : ''}</small>` : ''}</span></label>`; }).join('')}
+      ${an.length ? '<h4>Zusammen</h4>' + tafel([['Tage', !fertig ? 'Wird gerechnet …' : `${gut.length} von ${an.length} gehen${an.length - gut.length ? ', ' + zahl(an.length - gut.length, 'geht nicht', 'gehen nicht') : ''}`], ['Stunden', fertig ? stdM(m) + ' für diese Person' : 'Wird gerechnet …'], ...(eng.length ? [['Ruhe', `<b class="ro">${zahl(eng.length, 'Mal', 'Mal')} weniger als 11 Std. Pause</b> zwischen zwei gewählten Schichten. Zusammen geht das nicht.`]] : []), ['Fahrt', k ? TAEGLICH.fahrt(k) + (k.fahrten > 1 ? `, ${k.fahrten} Fahrten` : '') : 'keine'], ['Bett', k ? TAEGLICH.bett(k) : 'keines'], ['Kosten', k ? TAEGLICH.kosten(k) : 'keine'], ['Jetzt zu tun', eng.length ? 'Tage abwählen, bis die Pause reicht.' : fertig && !gut.length ? 'Andere Tage ankreuzen oder oben eine andere Person wählen.' : 'Für jeden gewählten Tag die Zusage holen.']]) : '<p class="kleinp">Kreuze die Tage an. Dann steht hier, ob es geht und was es kostet.</p>'}</div>`;
+  }
+  Object.assign(ACT, { wsNimm: (n, v) => { st.p = +v; st.such = ''; tafelR(); const e = document.querySelector('.wsp h4, .wst h4'); if (e) e.scrollIntoView({ block: 'nearest' }); }, wsWeg: () => { st.p = null; st.such = ''; tafelR(); } });
+  document.addEventListener('input', e => { if (e.target && e.target.id === 'ws-such') { st.such = e.target.value; $('wsListe').innerHTML = liste(); } });
+  document.addEventListener('change', e => { const d = (e.target && e.target.dataset) || {}; if (d.wsTag === undefined) return; const i = d.wsTag; if (e.target.checked) st.tage.add(i); else st.tage.delete(i); tafelR(); const x = [...document.querySelectorAll('[data-ws-tag]')].find(y => y.dataset.wsTag === i); if (x) x.focus({ preventScroll: true }); });
+  return { feld, tage, urteil, st, alle };
+})();
+
+await atme();
+
 /* ---------- DURCHSPIELEN: ein Signal oder einen Handgriff wählen und sehen, was er bewirkt (C2-SIM-FREI, 23.12.2026) ----------
    Punkte 6.3 und 6.5 der Abnahme. Steht in „Was wäre wenn?“ (was-waere.js): Kachel „Signal kommt“ oder „Handgriff“, dann eine Zeile. Zwei Klicks bis zum Ergebnis:
    Schicht, Person oder Fahrzeug sind vorgewählt (das Nächste im Plan) und lassen sich ändern.
@@ -5491,13 +5867,22 @@ const SPIEL = (() => {
     [/problem auf (der|dieser) baustelle|schicht auf problem/i, 'haengt', 1, ''], [/nachweis (hinterlegen|eingereicht)|nachweis hinzufügen|dokument (prüfen|hinzufügen|anfordern|läuft ab)|einsatz-freigabe entscheiden|funktionen (der person|von hand)|bestätigte funktionen/i, 'nachweis', 1], [/dokument (als un|löschen|ungültig)|nachweis entfernen|funktion zurücknehmen|sperre setzen/i, 'nachweis', 0],
   ];
   const handW = x => { const n = roh(x.q[1]), h = /^(kraftstoff|statistiker|lohn)$/.test(x.h) ? null : HAND.find(q => q[0].test(n) && (!q[4] || q[4].split(' ').includes(x.h))); return h ? [h[1], h[3] || '', h[2] || 0] : ['nichts', '', 0]; };
+  /* ---------- Die Regel der App ----------
+     Die Sätze stehen einmal in raum-lage.js (FOLGE) und sind gegen den Code der App geprüft (C2-FOLGE-SAETZE, 23.12.2026). ART → Satz.
+     HAEUFIG: die Handgriffe, die am häufigsten gebraucht werden, einzeln zugeordnet, mit ihrem genauen Namen im Katalog ; bei allen anderen kommt die Zuordnung aus dem Namen, und das steht da. */
+  const HAEUFIG = new Map([['Schicht bestätigen', 'zusage'], ['Wochenplan bestätigen (alle offenen Schichten)', 'zusage'], ['Einzelnen Mitarbeiter erinnern', 'zusage'], ['Alle erinnern', 'zusage'], ['Ganze Woche bestätigen', 'zusage'], ['Schicht ablehnen (Grund Pflicht)', 'absage'], ['Kann nicht — Einsatzleitung informieren (Absage)', 'absage'], ['Plan senden (an alle, die ihn noch nicht haben)', 'plan'],
+    ['Kandidat einplanen', 'person'], ['Freie Person einem offenen Posten zuweisen', 'person'], ['Ersatz vorschlagen / Ersetzen', 'person'], ['Sakra des Tages bestimmen', 'sakra'], ['Schicht als „Durchgeführt“ feststellen', 'durch'], ['LN anfordern / Erneut erinnern', 'ln'], ['Leistungsnachweis hochladen', 'ln'], ['Unterschrift anfordern (Anfrage senden / Text kopieren)', 'ln'], ['Dokument anfordern', 'nachweis'], ['＋ Nachweis hinzufügen', 'nachweis'], ['Dokument prüfen: ✓ geprüft', 'nachweis'],
+    ['Panne melden', 'fahrzeug'], ['Neues TÜV-Datum eintragen', 'fahrzeug'], ['Fahrzeug einem Mitarbeiter zuordnen / entziehen (sofort)', 'fahrzeug'], ['Mitarbeiter einquartieren (Bett, von–bis)', 'bett'], ['Material ausgeben (Empfänger, Baustelle, Menge; persönlich oder abgelegt mit Foto)', 'lager'], ['Fahrt von Hand anlegen / bearbeiten', 'fahrt']]);
+  const JEART = { person: 'abwesend', einmal: 'absage', nachweis: 'nachweis', fz: 'fahrzeug', tuev: 'fahrzeug', zusage: 'zusage', einteil: 'person', ln: 'ln' }, JEBED = { unterkunft: 'bett', material: 'lager', fahrt: 'fahrt', plan: 'plan', fahrzeug: 'fahrzeug' };
+  const FEST = { zusage: ['zusage', '', 1], absage: ['einmal', '', 0], plan: ['zusage', '', 1], person: ['einteil', '', 1], sakra: ['einteil', '', 1], durch: ['ln', '', 1], ln: ['ln', '', 1], nachweis: ['nachweis', '', 1], bett: ['haengt', 'unterkunft', 1], lager: ['haengt', 'material', 1], fahrt: ['haengt', 'fahrt', 1] };
+  const genau = q => (q.tg ? q.tg.r || '' : q.k[0] === 'k' ? HAEUFIG.get(roh(q.x.q[1])) || '' : ''), regel = q => (RAUML.FOLGE[genau(q) || (q.a === 'haengt' ? JEBED[q.b] : JEART[q.a]) || ''] || '');
   /* ---------- Die Zeilen ---------- */
   let ALLES = null; const NACH = new Map();
   function zeilen() {
     if (ALLES) return ALLES; const e = EMPF.alle(), s = [], g = [];
-    for (const x of e) { if (x.art === 0) { const q = SI.l[+x.k.slice(1)], z = SIGNALW.heute[roh(q[0])] || []; const [a, b] = ausApp(...z); s.push({ k: x.k, n: x.n, x, a, b, hilft: 0, warten: q[8] || 0, such: x.n }); } else if (x.art === 2) { const [a, b, h] = handW(x); g.push({ k: x.k, n: x.n, x, a, b, hilft: h, such: x.n }); } }
+    for (const x of e) { if (x.art === 0) { const q = SI.l[+x.k.slice(1)], z = SIGNALW.heute[roh(q[0])] || []; const [a, b] = ausApp(...z); s.push({ k: x.k, n: x.n, x, a, b, hilft: 0, warten: q[8] || 0, such: x.n }); } else if (x.art === 2) { const m = handW(x), f = FEST[HAEUFIG.get(roh(x.q[1]))], [a, b, h] = f && m[0] === 'nichts' ? f : m; g.push({ k: x.k, n: x.n, x, a, b, hilft: h, such: x.n }); } }
     for (const [c, n, p, a0, gl, bd] of SIGNALW.regeln) { const [a, b] = ausApp(a0, gl, bd); s.push({ k: 'r' + c, n: klar(n), x: null, p, a, b, hilft: 0, warten: 0, such: n }); }
-    ALLES = { signal: s, geste: g }; s.concat(g).forEach(q => NACH.set(q.k, q)); return ALLES;
+    ALLES = { signal: s, geste: g, tag: TAEGLICH.zeilen(g) }; s.concat(g, ALLES.tag).forEach(q => NACH.set(q.k, q)); return ALLES;
   }
   const nimm = k => (zeilen(), NACH.get(k)), ORDN = Object.keys(ARTW), wer = q => (q.x ? [...new Set(q.x.w.map(y => y[0]))] : [q.p]).filter(Boolean).map(c => PN[c] || EMPF.pname(c)), werT = q => { const l = wer(q); return l.length ? l.slice(0, 3).join(', ') + (l.length > 3 ? ` und ${l.length - 3} weitere` : '') : 'Empfänger nicht genannt'; };
   /* ---------- Was man wählen kann ---------- */
@@ -5531,13 +5916,13 @@ const SPIEL = (() => {
   function schlecht(q, a, r0) {
     const s = kommt(r0).find(x => x.id === st.sid), leer = { off: r0.off, rest: r0.rest, sch: 0, tage: 0, leute: 0, ohneRe: 0, l: [] }, tagV = x => KERN.tagVon(x.von);
     if (a === 'nichts') return leer; if (!kommt(r0).length) return { grund: 'In dieser Woche steht keine Schicht mehr im Plan.' };
-    if (a === 'einteil') { if (!s.off) return { ...leer, voll: 1 }; const w = r0.o && r0.o.wahl.find(x => x.id === s.id); return { ...leer, sch: 1, tage: 1, leute: koepfe(s.off, s), eint: s.off, ers: w ? WW.planText(r0.o, s.id) : '', l: [[s, s.off, '']] }; }
+    if (a === 'einteil') { if (!s.off) return { ...leer, voll: 1 }; const w = r0.o && r0.o.wahl.find(x => x.id === s.id); return { ...leer, o: r0.o, sch: 1, tage: 1, leute: koepfe(s.off, s), eint: s.off, ers: w ? WW.planText(r0.o, s.id) : '', l: [[s, s.off, '']] }; }
     if (['haengt', 'weg', 'ln'].includes(a)) { const m = s.min - s.off; if (!m) return { ...leer, unbesetzt: 1, l: [[s, 0, '']] }; return a === 'ln' ? { ...leer, sch: 1, tage: 1, leute: teamVon(s.id).length, ohneRe: m, l: [[s, m, '']] } : a === 'weg' ? { ...leer, off: r0.off - s.off, rest: r0.rest - ((r0.T.l || []).filter(x => x.id === s.id).reduce((n, x) => n + x.off - x.mach - x.wartet, 0)), sch: 1, tage: 1, leute: teamVon(s.id).length, wegM: s.min, l: [[s, s.min, '']] } : { ...leer, off: r0.off + m, rest: r0.rest + m, sch: 1, tage: 1, leute: teamVon(s.id).length, l: [[s, m, '']] }; }
     if ((ARTW[a].w === 'f' ? st.f : /p/.test(ARTW[a].w) ? st.p : 0) === '') return { grund: ARTW[a].w === 'f' ? 'Keinem Fahrzeug ist ein Fahrer zugeordnet.' : 'In dieser Schicht ist niemand eingeteilt.' };
     if (a === 'zusage' && !teamVon(st.sid).length) return { ...leer, unbesetzt: 1, l: [[s, 0, '']] };
     const r = WW.lese(frage(a, st.p, st.f, st.sid)); if (!r) return null; if (!r.gelesen) return { grund: r.grund };
     const l = WW.anders(r0, r).filter(x => x.wie === 'offen');
-    return { off: r.off, rest: r.rest, sch: l.length, tage: new Set(l.map(x => tagV(x.s))).size, leute: l.reduce((n, x) => n + koepfe(x.m, x.s), 0), ohneRe: 0, l: l.map(x => [x.s, x.m, WW.planText(r.o, x.s.id)]) };
+    return { o: r.o, off: r.off, rest: r.rest, sch: l.length, tage: new Set(l.map(x => tagV(x.s))).size, leute: l.reduce((n, x) => n + koepfe(x.m, x.s), 0), ohneRe: 0, l: l.map(x => [x.s, x.m, WW.planText(r.o, x.s.id)]) };
   }
   const std = m => stdM(m), dinge = (q, a) => { const w = ARTW[a].w; return w === 'f' ? FZN(+st.f) : w === 'p' || w === 'sp' ? NM(+st.p) : ''; };
   /** Was passiert: ein Satz mit Schichten, Tagen, Stunden und dem, was der Plan auffängt */
@@ -5561,7 +5946,7 @@ const SPIEL = (() => {
     return `<table class="tab wwtab"><thead><tr><th></th>${sp.map(x => `<th>${x[0]}</th>`).join('')}</tr></thead><tbody>${re.map(([t, k, m]) => `<tr data-sp-zeile="${k}"><td>${t}</td>${sp.map((x, i) => `<td data-min="${x[1][k]}"${i && x[1][k] !== sp[0][1][k] ? ' class="anders"' : ''}>${m ? zell(x[1][k]) : x[1][k]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
   /* Ein Handgriff lässt sich an einer Schicht oder an einem Fahrzeug spielen, auch wenn er dort nichts bewirkt: Dann steht genau das da. */
-  function ding(q) { const w = ARTW[q.a].w; return q.k[0] !== 'k' ? w : (st.was || (w === 'f' ? 'f' : 's')) === 'f' ? 'f' : w === 'f' || !w ? 's' : w; }
+  function ding(q) { const w = ARTW[q.a].w; return q.tg ? q.tg.w || w || 's' : q.k[0] !== 'k' ? w : (st.was || (w === 'f' ? 'f' : 's')) === 'f' ? 'f' : w === 'f' || !w ? 's' : w; }
   const passt = (q, w) => !(w === 'f' ? ARTW[q.a].w !== 'f' && !(q.a === 'haengt' && q.b === 'fahrzeug') : ARTW[q.a].w === 'f');
   function wen(q) {
     if (!q.x) return `<h4>Wer bekommt es</h4>${EMPF.wer1(q.p)}<p class="kleinp">Dieser Fall steht in den Regeln des Zwillings. Er ist heute noch kein eigenes Signal: Er erscheint in der Liste dieses Profils und klingelt nicht.</p>`;
@@ -5573,17 +5958,20 @@ const SPIEL = (() => {
     const r0 = WW.ohne(), art = q.k[0] === 'k' ? 'geste' : 'signal', w = ding(q);
     const kopf = `<div class="split spk"><h3 id="spName" tabindex="-1">${q.n}</h3><button class="mini" data-do="spZu">${ico('back')}${art === 'geste' ? 'Anderer Handgriff' : 'Anderes Signal'}</button></div><p class="spw">${ico('users')}<span>Bekommen: ${werT(q)}</span></p>`;
     if (!r0) return kopf + warteT('Die Woche wird gerechnet …'); if (!r0.gelesen) return kopf + `<p>${r0.grund}</p>` + wen(q);
-    vorwahl({ ...q, w }, r0); const was = art === 'geste' ? `<div class="chips spwas"><button class="${w !== 'f' ? 'an' : ''}" data-do="spWas:s" aria-pressed="${w !== 'f'}">An einer Schicht</button><button class="${w === 'f' ? 'an' : ''}" data-do="spWas:f" aria-pressed="${w === 'f'}">An einem Fahrzeug</button></div>` : '';
+    vorwahl({ ...q, w }, r0); const was = art === 'geste' && !q.tg ? `<div class="chips spwas"><button class="${w !== 'f' ? 'an' : ''}" data-do="spWas:s" aria-pressed="${w !== 'f'}">An einer Schicht</button><button class="${w === 'f' ? 'an' : ''}" data-do="spWas:f" aria-pressed="${w === 'f'}">An einem Fahrzeug</button></div>` : '';
     let a = q.a, mitte; const falsch = art === 'geste' && a !== 'nichts' && !passt(q, w); if (falsch) a = 'nichts'; if (w === 'f' && q.a === 'haengt' && !falsch) a = 'fz';
     const z = schlecht(q, a, r0);
     if (!z) mitte = warteT('Die Woche wird mit diesem Fall gerechnet …'); else if (z.grund) mitte = `<p>${z.grund}</p>`;
     else {
       const vor = art === 'geste' && a !== 'nichts' ? (q.hilft ? 'Bleibt er liegen: ' : 'Machst du ihn: ') : '';
-      mitte = `<p class="sps" data-sp-art="${a}" role="status">${falsch ? `Dieser Handgriff ändert ${w === 'f' ? 'an einem Fahrzeug' : 'an einer Schicht'} nichts. ${w === 'f' ? 'Er wirkt an einer Schicht.' : 'Er wirkt an einem Fahrzeug.'}` : (vor ? `<b>${vor}</b>` : '') + satz(q, a, z, r0)}</p>` + (a === 'nichts' ? '' : tabelle(q, a, z, r0))
+      mitte = `<p class="sps" data-sp-art="${a}" role="status">${falsch ? `Dieser Handgriff ändert ${w === 'f' ? 'an einem Fahrzeug' : 'an einer Schicht'} nichts. ${w === 'f' ? 'Er wirkt an einer Schicht.' : 'Er wirkt an einem Fahrzeug.'}` : (vor ? `<b>${vor}</b>` : '') + (q.tg && q.tg.s ? q.tg.s : satz(q, a, z, r0))}</p>` + (a === 'nichts' ? '' : tabelle(q, a, z, r0))
         + (z.l.length > 1 || (z.l[0] && z.l[0][2]) ? z.l.slice(0, 5).map(([s, m, e]) => `<p class="kleinp"><b>${rein(schichtT(s))}</b>: ${std(m)}. ${e ? 'Ersatz: ' + rein(e) : 'Kein Ersatz gefunden.'}</p>`).join('') + (z.l.length > 5 ? `<p class="kleinp">und ${z.l.length - 5} weitere</p>` : '') : '')
-        + (['person', 'fz', 'tuev', 'schein', 'nachweis', 'einmal', 'zusage'].includes(a) && z.sch && RECHTP.sim() ? `<div class="paar eng">${kn('spDazu:' + a, 'Als Annahme dazunehmen', 'plus', 'neben')}</div>` : '');
+        + (['person', 'fz', 'tuev', 'schein', 'nachweis', 'einmal', 'zusage'].includes(a) && z.sch && RECHTP.sim() ? `<div class="paar eng">${kn('spDazu:' + a, 'Als Annahme dazunehmen', 'plus', 'neben')}</div>` : '')
+        + (falsch ? '' : TAEGLICH.folgen(q, a, z, /s/.test(w) ? kommt(r0).find(x => x.id === st.sid) : null, st.p, /s/.test(w) ? teamVon(st.sid) : [], kommt(r0)));
     }
-    return kopf + was + felder(w, r0) + mitte + dran(q) + `<div class="spwer">${wen(q)}</div><p class="kleinp">${art === 'geste' ? 'Was der Handgriff bewirkt, ist aus seinem Namen hergeleitet. Die App nennt es nicht. ' : ''}Gerechnet ab jetzt bis Sonntag, gegen den Plan von heute. Es wird nichts gesendet und nichts geschrieben.</p>`;
+    const rg = falsch || (a === 'nichts' && !q.tg) ? '' : regel(q);
+    const s0 = /s/.test(w) && !falsch ? kommt(r0).find(x => x.id === st.sid) : null, selbst = !s0 ? '' : q.tg && q.tg.mehr ? SELBST.feld(q, s0, st.p) + SELBST.tage(q, s0, st.p, kommt(r0)) : a === 'einteil' && s0.off ? SELBST.feld(q, s0, null) : a === 'einmal' && st.p !== '' ? SELBST.feld(q, s0, st.p) : '';
+    return kopf + was + felder(w, r0) + selbst + mitte + (rg ? `<p class="spr" data-sp-regel><b>Regel der App:</b> ${rein(rg)}</p>` : '') + dran(q) + `<div class="spwer">${wen(q)}</div><p class="kleinp">${art !== 'geste' ? '' : genau(q) ? 'Welche Regel für diesen Handgriff gilt, ist in der App nachgesehen. ' : 'Was der Handgriff bewirkt, ist aus seinem Namen hergeleitet. Die App nennt es nicht. '}Gerechnet ab jetzt bis Sonntag, gegen den Plan von heute. Es wird nichts gesendet und nichts geschrieben.</p>`;
   }
   /* ---------- Die Liste ---------- */
   const zeile = q => `<button class="emz" data-do="spWahl:${q.k}"><span><strong>${q.n}</strong><small>${werT(q)}${q.warten ? ' · ' + zahl(q.warten, 'wartet', 'warten') + ' jetzt' : ''}</small></span>${ico('next')}</button>`;
@@ -5592,7 +5980,7 @@ const SPIEL = (() => {
     if (!A.length) return `<p>${art === 'geste' ? 'Die Handgriffe' : 'Die Signale'} sind nicht gelesen.</p>`; if (!l.length) return '<p class="leersuche"><b>Nichts gefunden.</b> Versuche nur einen Teil des Wortes oder den Namen eines Profils.</p>';
     let rest = st.auf; const gr = ORDN.map(a => [ARTW[a].n, l.filter(q => q.a === a)]).filter(x => x[1].length), zus = new Map(); gr.forEach(([n, x]) => zus.set(n, [...(zus.get(n) || []), ...x]));
     const h = [...zus].map(([n, x]) => { x.sort((a, b) => (b.warten || 0) - (a.warten || 0)); const je = Math.min(rest, w.length ? x.length : Math.max(st.auf > 40 ? st.auf : 6, 0)), t = x.slice(0, je); rest -= t.length; return t.length ? `<h4 class="spg">${n} <small>${x.length}</small></h4>${t.map(zeile).join('')}` : ''; }).join('');
-    const gez = (h.match(/class="emz"/g) || []).length; return `<p class="kleinp">${zahl(l.length, art === 'geste' ? 'Handgriff' : 'Signal', art === 'geste' ? 'Handgriffe' : 'Signale')}${w.length ? ' gefunden' : ''}</p>${h}${l.length > gez ? `<button class="mini emm" data-do="spMehr">Mehr zeigen, noch ${(l.length - gez).toLocaleString('de-DE')}</button>` : ''}`;
+    const gez = (h.match(/class="emz"/g) || []).length; const tag = art === 'geste' ? ALLES.tag.filter(q => w.every(x => um(q.such).includes(x))) : []; return `${TAEGLICH.gruppe(tag)}<p class="kleinp">${zahl(l.length, art === 'geste' ? 'Handgriff' : 'Signal', art === 'geste' ? 'Handgriffe' : 'Signale')}${w.length ? ' gefunden' : ''}</p>${h}${l.length > gez ? `<button class="mini emm" data-do="spMehr">Mehr zeigen, noch ${(l.length - gez).toLocaleString('de-DE')}</button>` : ''}`;
   }
   function form(art) {
     if (st.k) { const q = nimm(st.k); if (q && (st.k[0] === 'k') === (art === 'geste')) return `<div class="spiel" data-spiel="${rein(q.k)}">${ergebnis(q)}</div>`; st.k = ''; }
@@ -5609,9 +5997,11 @@ const SPIEL = (() => {
   });
   document.addEventListener('change', e => { const d = (e.target && e.target.dataset) || {}; if (!d.sp) return; st[d.sp] = e.target.value; if (d.sp === 'sid') st.p = ''; tafelR(); const x = $('sp-' + d.sp); if (x) x.focus({ preventScroll: true }); });
   document.addEventListener('input', e => { if (e.target && e.target.id === 'sp-such') { st.such = e.target.value; st.auf = 40; $('spListe').innerHTML = liste(WW.form.art); } });
-  return { form, leer, zeilen, nimm, st, knopf: k => (WW.da() && RECHTP.sim() && nimm(k) ? `<button class="mini spkn" data-do="spAuf:${k}">${ico('sim')}Durchspielen: Was passiert dann?</button>` : '') };
+  return { HAEUFIG, regel, genau, form, leer, zeilen, nimm, st, knopf: k => (WW.da() && RECHTP.sim() && nimm(k) ? `<button class="mini spkn" data-do="spAuf:${k}">${ico('sim')}Durchspielen: Was passiert dann?</button>` : '') };
 })();
 window.SPIEL = SPIEL;
+
+await atme();
 
 /* ---------- „Als Projekt vorbereiten“ (L6): von „Was wäre wenn?“ zum Formular „Neues Projekt“ ----------
    Die Seite schreibt nichts. Sie nennt der App Ort, Tage, Stunden und Team nach Funktion: nie den Namen einer Person, nie einen Preis.
@@ -5637,6 +6027,8 @@ const PROJEKTVOR = (() => {
   };
   return { geht, knopf, botschaft, get letzte() { return L; } };
 })();
+
+await atme();
 
 /* ---------- PROBEN (L1b): deine ausprobierten Einstellungen zählen im gerechneten Ausfall mit ----------
    Was du unter „Einstellen“ probierst (EINST.P, S.ein), steht hier neben dem Ausfall: vorher → nachher, mit denselben Regeln wie dort (EINST.stand, stufeDom).
@@ -5684,7 +6076,7 @@ const PROBEN = (() => {
     return { zeilen, nicht, n: ids.length + aus.length + H.ohne.length };
   }
   function tafel(D, titel = 'Mit deinen Einstellungen') {
-    const E = rechne(D); if (!E) return ''; const darf = ['gf', 'ad'].includes(S.profil), mehr = darf ? `<button class="mini" data-do="einstAlle:0">${E.leer ? 'Einstellungen dazu ausprobieren' : 'Zu den Einstellungen'}${ico('next')}</button>` : '';
+    const E = rechne(D); if (!E) return ''; const mehr = RECHTP.ein() ? `<button class="mini" data-do="einstAlle:0">${E.leer ? 'Einstellungen dazu ausprobieren' : 'Zu den Einstellungen'}${ico('next')}</button>` : '';
     if (E.leer) return mehr ? teil(`<p class="kleinp">Was du unter „Einstellen“ ausprobierst, zählt hier mit.</p>${mehr}`, 'eng prbl') : '';
     return teil(`<h3>${titel}</h3>${E.zeilen.length ? `<table class="tab prbt"><thead><tr><th>${zahl(E.n, 'Probe', 'Proben')}</th><th>Heute</th><th>Probe</th></tr></thead><tbody>${E.zeilen.map(z => `<tr data-probe="${rein(z.id)}" data-gleich="${z.gleich ? 1 : 0}"><td>${z.was}${z.mehr ? `<small>${z.mehr}</small>` : ''}</td><td>${z.a}</td><td${z.gleich ? '' : ' class="anders"'}>${z.gleich ? 'bleibt so' : z.b}</td></tr>`).join('')}</tbody></table>` : ''}${E.nicht.length ? `<p class="kleinp" data-nicht="${E.nicht.length}">Wirkt nicht auf diesen Ausfall: ${E.nicht.slice(0, 6).join(', ')}${E.nicht.length > 6 ? ' und ' + (E.nicht.length - 6) + ' weitere' : ''}.</p>` : ''}<p class="kleinp">Schichten und Ersatz bleiben gleich: Eine Einstellung macht niemanden frei. Quelle: Einstellungen der App, Stand ${AN.stand} Uhr.</p>${mehr}`, 'eng');
   }
@@ -5695,6 +6087,8 @@ const PROBEN = (() => {
   const vonFall = (f, r) => { const w = R.woche(); return { arten: [FARTEN[fallArt(f)] || 'person'], schichten: r.schichten.length ? r.schichten : [], quote: w && w.gelesen ? { gef: w.lage.d.gef, off: w.lage.d.off } : null, faelle: [] }; };
   return { rechne, tafel, vonWenn, vonFall };
 })();
+
+await atme();
 
 /* ---------- GELDENDE (L11): die Folgen bis zum Geld: Rechnung → Storno → Zahlung → Ergebnis ----------
    Stunden kommen aus derselben Rechnung wie überall (Fall, Woche, STUNDEN), Preise aus dem Vertrag (KOSTEN.erloes), Fahrten und Betten aus KOSTEN.von.
@@ -5741,6 +6135,8 @@ const GELDENDE = (() => {
   }
   return { fall, wenn, betrag, tafel };
 })();
+
+await atme();
 
 /* ---------- ZWEIWEGE (L17): zwei Entscheidungen über 30 und 90 Tage vergleichen ----------
    Frage: Reichen die Leute mit gültigem Schein für die Arbeit? Tag für Tag, je Funktion, jede Person zählt nur einmal.
@@ -5822,6 +6218,8 @@ const ZWEIWEGE = (() => {
   return { da, tafel, rechne: hol, grund, fluss, st, engste: () => engste(grund()) };
 })();
 
+await atme();
+
 /* ---------- „So sieht es die Person auf dem Telefon“ (L12): im Haus eines Mitarbeiters ----------
    Gebaut aus derselben Lesung wie die Stadt, nicht vom Telefon abgelesen: Das steht da. Gezeigt wird nur, was die Person selbst sieht:
    ihre Schichten aus dem gesendeten Plan, was sie zugesagt hat, was von ihr noch fehlt. Nie, was Kollegen geantwortet haben, nie ein Betrag, nie ein Grund.
@@ -5853,6 +6251,8 @@ const HANDY = (() => {
   return { sicht, block };
 })();
 
+await atme();
+
 /* ---------- „Passen die Vorschläge für gemeinsame Fahrten noch?“ (L15): im Haus Fahrgemeinschaft ----------
    Die Seite rechnet das nicht selbst. Sie fragt die App ; die App liest, rechnet mit den Regeln von „Fahrgemeinschaft“ neu und vergleicht mit dem Gespeicherten.
    Hier wird nichts geschrieben: Speichern und Bestätigen bleibt in „Fahrgemeinschaft“. Vertrag: src/modules/planspielFassung/fahrt/vertrag.js (josan-app).
@@ -5880,7 +6280,7 @@ const FAHRTNOCH = (() => {
       + `<p class="kleinp">${o.bestaetigt ? `Bestätigt: ${o.bestaetigt} ${o.bestaetigt === 1 ? 'Fahrt' : 'Fahrten'}.${off ? ' Alles andere ist nur ein Vorschlag.' : ''}` : off ? 'Nichts davon ist bestätigt. Es ist nur ein Vorschlag.' : 'Hier ist kein Vorschlag offen.'}</p></div>`;
   }
   function innen() {
-    if (!da()) return '<p>Das rechnet die App, sobald das Planspiel in der App geöffnet ist. Hier ist es nicht gelesen.</p>';
+    if (!da()) return '<p>Das rechnet die App, sobald das Leitwerk in der App geöffnet ist. Hier ist es nicht gelesen.</p>';
     if (!ruf && !still && (!A || Date.now() - am > FRISCH)) fragen();
     if (still) return '<p role="status">Die App hat nicht geantwortet. Ob die Vorschläge noch passen, ist nicht bekannt.</p>';
     if (!A) return '<p role="status">Wird gerechnet …</p>';
@@ -5895,6 +6295,8 @@ const FAHRTNOCH = (() => {
   const block = () => { const i = innen(); return teil(`<h3>Passen die Vorschläge für gemeinsame Fahrten noch?</h3>${i}${da() && (A || still) ? `<div class="paar eng">${kn('fahrtNeu', neuR ? 'Wird gerechnet …' : 'Neu rechnen', 'undo', 'neben', neuR ? 'disabled' : '')}${A && A.pfad ? kn('fahrtAuf', 'Fahrgemeinschaft öffnen', 'arrow', 'neben') : ''}</div>` : ''}`, 'eng fahrtn'); };
   return { block, da, get antwort() { return A; } };
 })();
+
+await atme();
 
 /* ---------- „Vorlieben (nur bei Gleichstand)“ (L12, Konzept 7.3): in „Der beste Plan“ ----------
    Was das Büro bevorzugt: ein Fahrzeug oder eine Person, überall oder für eine Baustelle. Der Rechenkern nimmt es NUR, wenn zwei Lösungen sonst gleich gut sind (optimum/suche.js, letzte Stelle).
@@ -5940,7 +6342,7 @@ const VORLIEB = (() => {
     return `<p class="kleinp">Eine Vorliebe zählt nur, wenn zwei Lösungen sonst gleich gut sind: gleiche Stunden, gleiche Kosten, gleiche Änderungen. Sie ist nie eine Pflicht. Ohne Vorliebe ändert sich nichts.</p>`
       + (l.length ? `<ul class="vorl">${l.map(q => { const i = s.probe.indexOf(q), g = i < 0; return `<li data-gemerkt="${g ? 1 : 0}"><b>${q.art === 'fahrzeug' ? 'Fahrzeug' : 'Person'}: ${wer(q)}</b><span>${wo(q)} · ${g ? 'in der App gespeichert' : 'nur in dieser Probe'}</span><span>${wirkt(q, x)}</span><div class="vorlk">${g ? (app && q.id != null && A && A.schreiben && !NURLESEN.uebernehmen() ? `<button class="mini" data-do="vorlWeg:${e(q.id)}" ${zu}>${weg === String(q.id) ? 'Wirklich in der App löschen?' : 'In der App löschen'}</button>` : '') : `${app && A && A.schreiben && !NURLESEN.uebernehmen() ? `<button class="mini" data-do="vorlMerk:${i}" ${zu}>In der App speichern</button>` : ''}<button class="mini" data-do="vorlLos:${i}" ${zu}>Entfernen</button>`}</div></li>`; }).join('')}</ul>` : `<p>${app && !A ? 'Gespeicherte Vorlieben werden gelesen …' : 'Keine Vorliebe gesetzt.'}</p>`)
       + (A && A.ohneWirkung ? `<p class="kleinp">${zahl(+A.ohneWirkung, 'weitere Vorliebe', 'weitere Vorlieben')} für Material oder Projekte: hier ohne Wirkung. Material wählt dieser Plan nicht aus, Projekte bleiben von Hand.</p>` : '')
-      + (satz ? `<p class="hinw" role="status">${ico('bell')}<span>${e(satz)}</span></p>` : !app ? '<p class="kleinp">Gespeicherte Vorlieben liest die App, sobald das Planspiel in der App geöffnet ist. Hier sind sie nicht gelesen.</p>' : '')
+      + (satz ? `<p class="hinw" role="status">${ico('bell')}<span>${e(satz)}</span></p>` : !app ? '<p class="kleinp">Gespeicherte Vorlieben liest die App, sobald das Leitwerk in der App geöffnet ist. Hier sind sie nicht gelesen.</p>' : '')
       + (!geht() ? '<p>Der Wochenplan ist nicht gelesen.</p>' : fest ? '<p>Ein Vorschlag ist übernommen. Nimm ihn zuerst zurück, dann kannst du Vorlieben ändern.</p>'
         : `<div class="wwform vorlf"><b>Neue Vorliebe</b><div class="chips" role="group" aria-label="Art">${[['fahrzeug', 'Fahrzeug'], ['buero', 'Person']].map(([k, t]) => `<button class="${F.art === k ? 'an' : ''}" aria-pressed="${F.art === k}" data-do="vorlArt:${k}">${t}</button>`).join('')}</div>${wahl('name', F.art === 'fahrzeug' ? 'Welches Fahrzeug?' : 'Welche Person?', namen, F.art === 'fahrzeug' ? 'Fahrzeug wählen' : 'Person wählen')}${wahl('bau', 'Wo?', orte(), 'Überall')}<p id="vorlFehlt" class="kleinp" role="alert"></p>${kn('vorlNeu', 'Ausprobieren', 'plus', 'neben')}</div>`);
   }
@@ -5958,6 +6360,8 @@ const VORLIEB = (() => {
   ACT.vorlWeg = (n, id) => { if (ruf || NURLESEN.uebernehmen() || fest()) return; if (weg !== String(id)) { weg = String(id); return zeig(); } weg = ''; sag({ tun: 'entfernen', id }); satz = 'Wird in der App gelöscht …'; zeig(); };
   return { ganz, anwenden, setz, raus, alle, kern, da, get antwort() { return A; } };
 })();
+
+await atme();
 
 /* ---------- In der App übernehmen: von der Probe zum wahren Schritt ----------
    Die Seite schreibt nichts. Sie sagt der App nur, WELCHER Weg gewählt ist (Schicht, Person, Funktion, Fahrzeug, Grund); die App liest alles neu,
@@ -6017,6 +6421,8 @@ const INAPP = (() => {
   return { geht, knopf, botschaft, get letzte() { return L; } };
 })();
 
+await atme();
+
 /* ---------- Einstellungen in der App übernehmen (L1): von der Probe zum wahren Wert ----------
    Die Seite schreibt nichts. Sie nennt der App nur Schlüssel, Wert und Grund; die App liest Wert und Recht neu, zeigt alt und neu, und ein Mensch sagt dort Ja.
    Der neue Wert kommt mit dem nächsten Durchgang der echten Daten zurück. „Rückgängig“ steht in der App.
@@ -6026,14 +6432,16 @@ const EINAPP = (() => {
   let L = null, uhr = 0;   /* L = die letzte Frage an die App: { ruf, fp, weg, stand, satz } */
   const imRahmen = () => { try { return window.parent !== window && window.parent.location.origin === location.origin; } catch (e) { return false; } };
   const rein = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;'), roh = t => String(t).replace(/&lt;/g, '<').replace(/&amp;/g, '&');
-  const geht = () => { try { return EINST.da && RECHTP.ein() && /^https?:$/.test(location.protocol) && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
+  /* Die Einsatzleitung bekommt die ganze Liste nicht immer (ZUSATZ.einst fehlt dann). Die Zeile im Haus nennt ihre Kennung darum selbst, im Feld 18, sobald die App sie mitgibt. */
+  const mitId = () => Object.values(RE.ei.g || {}).some(h => (h.l || []).some(q => q[18])), idVon = (q, haus) => q[18] || (EINST.da ? schluessel(q[0], q[4], haus) : '');
+  const geht = () => { try { return (EINST.da || mitId()) && RECHTP.ein() && /^https?:$/.test(location.protocol) && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
   /* Eine Zeile aus dem Haus kennt ihren Schlüssel nicht: über den Namen, und nur wenn er eindeutig ist. */
   const schluessel = (name, heute, haus) => {
     const n = roh(name), l = EINST.Z.r.filter(r => roh(r[3]) === n), e = l.length > 1 ? l.filter(r => r[6] === heute && r[18] === haus) : l; if (e.length) return e.length === 1 ? e[0][0] : '';
     const m = /^„(.*)“: (wie viel allein|wer bekommt es)\?$/.exec(n), k = m ? EINST.Z.kat.filter(x => roh(x[1]) === m[1] && (m[2] !== 'wie viel allein' || x[4] === heute)) : []; return k.length === 1 ? (m[2] === 'wie viel allein' ? 'autonomie.' : 'verteilung.') + k[0][0] : '';
   };
   const ausAllen = () => Object.keys(EINST.P.w).map(id => { const r = EINST.rid(id); return r && { id, wert: EINST.P.w[id], vorher: r[6], text: roh(EINST.wertText(r, EINST.P.w[id])), name: r[3] }; }).filter(Boolean);
-  const ausHaus = () => { const q = EIN(S.einst).l, e = S.ein[S.einst] || {}; return Object.keys(e).map(i => { const y = q[i], x = e[i], o = y[10].find(z => z[0] === x); return { id: schluessel(y[0], y[4], EINK(S.einst)), wert: x, vorher: y[4], text: roh(o ? o[1] : komma(x) + (y[6] ? ' ' + y[6] : '')), name: y[0] }; }); };
+  const ausHaus = () => { const q = EIN(S.einst).l, e = S.ein[S.einst] || {}; return Object.keys(e).map(i => { const y = q[i], x = e[i], o = y[10].find(z => z[0] === x); return { id: idVon(y, EINK(S.einst)), wert: x, vorher: y[4], text: roh(o ? o[1] : komma(x) + (y[6] ? ' ' + y[6] : '')), name: y[0] }; }); };
   const abdruck = (woher, l) => woher + JSON.stringify(l.map(x => [x.id, x.wert]));
   function senden(woher) {
     const alle = woher === 'haus' ? ausHaus() : ausAllen(), l = alle.filter(x => x.id), e = $('einGrund'), haus = S.einst; if (!l.length) return; if (l.length > MAX) return toast(`Höchstens ${MAX} Einstellungen auf einmal.`);
@@ -6059,8 +6467,10 @@ const EINAPP = (() => {
       + `<p class="kleinp" data-einapp role="status">${L && L.fp === abdruck(woher, l) ? satz() : 'Die App zeigt den alten und den neuen Wert. Erst dein Ja dort speichert.'}</p></div>`;
   }
   ACT.einApp = (n, v) => senden(v);
-  return { geht, knopf, schluessel, ausAllen, ausHaus, get letzte() { return L; } };
+  return { geht, knopf, schluessel, idVon, ausAllen, ausHaus, get letzte() { return L; } };
 })();
+
+await atme();
 
 /* ---------- Der echte Stopp je Bereich (L3): „Unterbrochen“ hält nur die Probe an, das hier hält die App an ----------
    Die Seite schreibt nichts. Sie fragt die App nach dem Stand, und sie nennt ihr einen Bereich; die App liest Stand und Recht neu, fragt noch einmal,
@@ -6093,11 +6503,17 @@ const STOPPAPP = (() => {
     L = { ruf: m.ruf, id, stand: 'fragt' }; clearTimeout(uhrL); uhrL = setTimeout(() => { if (L && L.ruf === m.ruf && L.stand === 'fragt') { L.stand = 'still'; toast('Die App antwortet nicht. Es ist nichts geändert.'); } }, 5000);
     parent.postMessage(m, location.origin);
   }
+  /* Eine einzelne Aktion, die der Server nach zwei Fehlern ausgesetzt hat: Die App liest neu, fragt nach und stellt die Stufe von davor ein (stopp/weiter.js in josan-app) */
+  function weiter(aktion) {
+    if (!da()) return toast('Das geht nur in der App.'); const m = { kanal: KANAL, v: 1, art: 'weiter', ruf: neuRuf(), aktion };
+    L = { ruf: m.ruf, id: aktion, stand: 'fragt', weiter: true }; clearTimeout(uhrL); uhrL = setTimeout(() => { if (L && L.ruf === m.ruf && L.stand === 'fragt') { L.stand = 'still'; toast('Die App antwortet nicht. Es ist nichts geändert.'); } }, 5000);
+    parent.postMessage(m, location.origin);
+  }
   window.addEventListener('message', e => {
     const d = e.data; if (e.origin !== location.origin || e.source !== window.parent || !d || d.kanal !== KANAL) return;
     if (d.art === 'stopp-stand') return stand(d);
     if (d.art !== 'stand' || !L || d.ruf !== L.ruf) return;
-    L.stand = String(d.stand); clearTimeout(uhrL); toast(rein(d.satz)); if (L.stand === 'ganz') PROT.neu({ art: 'ausfuehrung', titel: 'In der App: ' + rein(d.satz), wer: 'du' });
+    L.stand = String(d.stand); clearTimeout(uhrL); toast(rein(d.satz)); if (L.stand === 'ganz') { PROT.neu({ art: 'ausfuehrung', titel: 'In der App: ' + rein(d.satz), wer: 'du' }); if (L.weiter && AUTO.fragen) AUTO.fragen(); }   /* Stufen melden sich nicht von selbst: gleich neu lesen */
   });
   const zustandT = b => (b.gestoppt ? 'gestoppt' + (zeit(b.seit) ? ' · seit ' + zeit(b.seit) : '') : 'läuft');
   const lohn = '<div class="wahl stz"><div><b>Lohn</b><small>macht immer ein Mensch</small></div><small>kein Stopp nötig</small></div>';
@@ -6118,8 +6534,10 @@ const STOPPAPP = (() => {
   }
   ACT.stopp = (n, id, tun) => senden(id, tun);
   ACT.stoppLesen = () => { lesen(); malenT(); };
-  return { block, hinweis, gestoppt, lesen, senden, seit: b => zeit(b.seit), get stand() { return Z; }, get fehlt() { return fehlt; }, get letzte() { return L; } };
+  return { block, hinweis, gestoppt, lesen, senden, weiter, da, seit: b => zeit(b.seit), get stand() { return Z; }, get fehlt() { return fehlt; }, get letzte() { return L; } };
 })();
+
+await atme();
 
 /* ---------- Ja, Nein oder Einspruch zu den Vorschlägen des Zwillings (G6, L3b) ----------
    Die Seite schreibt nichts. Sie fragt die App nach den offenen Fragen und nennt ihr eine Frage und eine Antwort; die App liest alles neu, zeigt jede Zeile
@@ -6183,6 +6601,8 @@ const ANTWAPP = (() => {
   return { da, lesen, senden, block, inhalt, zeigen, hinweis, entscheidet: (t) => da() && /^In „Mein Zwilling“ entscheiden\.?$/.test(t || ''), get stand() { return Z; }, get fehlt() { return fehlt; }, get letzte() { return L; } };
 })();
 
+await atme();
+
 /* ---------- Motor 2: der Nachweis für die Disposition ----------
    Ein Blatt mit Zeitstempel: Umfang, Stand, Fassung, geprüfte Bedingungen, Annahmen, erwartete Bestätigungen, Gültigkeit, Verantwortung.
    Die Zeilen sind genau die Zeilen der Wochenrechnung: Die Disposition findet dieselben Schichten im Wochenplan wieder. Nichts wird gespeichert. */
@@ -6225,11 +6645,15 @@ const NACHWEIS = (() => {
   return { zeig, text, daten };
 })();
 
+await atme();
+
 /* ---------- Legende: Probe und Übernehmen · Geld · Einstellungen ---------- */
 LEGX.push(({ pk }) => `<h3 class="grp">Probe und Übernehmen</h3><div class="lg">${pk(C.lila, 'Probe', 'Eine Annahme von dir. Nichts wird gespeichert, nichts verschickt.')}${pk(C.gelb, 'Angefragt', 'Ein Vorschlag ist übernommen, die Person hat noch nicht geantwortet. Zählt nicht als gesichert.')}${pk(C.gelb, 'Zugesagt', 'Die Person hat Ja gesagt. Gesichert sind die Stunden erst, wenn der Einsatz auch machbar ist (siehe „Zusage und Machbarkeit“).')}${pk(C.rot, 'Abgesagt oder verfallen', 'Die Person hat Nein gesagt, oder der Plan hat sich seit dem Ja geändert. Es wird neu gerechnet.')}</div>`);
 LEGX.push(({ pk }) => `<h3 class="grp">Geld</h3><div class="lg">${pk(C.mint, 'Betrag aus der App', 'Gerechnet mit den echten Werten: Kilometer, Verbrauch, Preis, Vertrag.')}${pk(C.gelb, 'Geschätzt', 'Die Entfernung kommt von den Fahrten der Kollegen. Der Betrag ist eine Schätzung.')}${pk(C.rot, 'Betrag fehlt', 'Ein Preis steht nicht in der App. Der Betrag wird nie zu 0 €: Die Kosten heißen „unvollständig“.')}${pk(C.lila, 'Mit deiner Annahme', 'Du hast in der Probe einen Preis oder eine Entfernung angenommen.')}${pk('#9db4c6', 'Ohne Lohn', 'Lohn bleibt geschlossen. Mehrkosten stehen immer ohne Lohn da. Beträge sehen nur Geschäftsführung und Administrator.')}</div>`);
 LEGX.push(({ pk }) => `<h3 class="grp">Einstellungen</h3><div class="lg">${pk(C.mint, 'Standard', 'Der Wert gilt von allein: Standard der App, Startwert oder wie im ganzen Bereich.')}${pk(C.blau, 'Von der Leitung', 'Die Leitung hat diesen Wert festgelegt. „Zurück“ bringt den Standard wieder.')}${pk(C.rot, 'Kein Wert', 'In der App steht nichts. Es gibt einen Vorschlag für den Standard.')}${pk(C.lila, 'Probe', 'In der Probe geändert, um die Wirkung zu sehen.')}${pk('#9db4c6', 'Lohn', 'Wird nur im Lohnbereich eingestellt.')}</div>`);
 LEGX.push(({ pk }) => `<h3 class="grp">Stunden</h3><div class="lg">${pk(C.rot, 'Gefährdet', 'Offene Stunden von Schichten, die noch nicht vorbei sind. Sie lassen sich noch retten.')}${pk(C.gelb, 'Offen', 'Alle Stunden, die fehlen. Auch von Schichten, die schon vorbei sind.')}${pk('#9db4c6', 'Geschätzt', 'Noch nicht gemessen. Der Zwilling schätzt aus den bisherigen Wartezeiten.')}</div>`);
+
+await atme();
 
 /* ---------- Josan fragen (Zeile 28, L7) ----------
    Eine Frage zum Ort oder zum Ding, das gerade offen ist, oder eine eigene. Die Seite schickt nur den Satz an die App (postMessage, gleiche Adresse);
@@ -6259,11 +6683,15 @@ const JOSAN = (() => {
   const teil = () => {
     if (zu(S.haus)) return `<h3 class="grp">Josan fragen</h3><p>Zum Lohn beantwortet Josan hier keine Fragen.</p>`;
     LISTE = fragen(S.haus, offenesDing());
-    return `<h3 class="grp">Josan fragen${S.haus && HAUS[S.haus] ? ': ' + HAUS[S.haus].n : ''}</h3><div class="pl">${LISTE.map((f, i) => `<button data-do="josanFrage:${i}">${sym('chat', C.mint)}<span>${f}</span>${ico('next')}</button>`).join('')}</div><div class="josan-feld"><input id="josanText" type="text" maxlength="300" placeholder="Eigene Frage …" aria-label="Eigene Frage an Josan" autocomplete="off"><button class="haupt" data-do="josanFrage:eigen">Fragen</button></div><p class="hinw">${ico('info')}Die App öffnet Josan, deine Frage steht schon im Feld. Du liest sie und schickst sie ab.</p><p id="josanSagt" role="status"></p>`;
+    return `<h3 class="grp">Josan fragen${S.haus && HAUS[S.haus] ? ': ' + HAUS[S.haus].n : ''}</h3><div class="pl">${LISTE.map((f, i) => `<button data-do="josanFrage:${i}">${sym('chat', C.mint)}<span>${f}</span>${ico('next')}</button>`).join('')}</div><div class="josan-feld"><input id="josanText" type="text" maxlength="300" placeholder="Eigene Frage …" aria-label="Eigene Frage an Josan" autocomplete="off"><button class="neben" data-do="josanFrage:eigen">Fragen</button></div><p class="hinw">${ico('info')}${typeof JOSANHIER !== 'undefined' && JOSANHIER.da() ? 'Josan antwortet hier, mit Quelle und Uhrzeit. Was die Stadt nicht weiß, öffnet er in der App.' : 'Die App öffnet Josan, deine Frage steht schon im Feld. Du liest sie und schickst sie ab.'}</p><p id="josanSagt" role="status"></p>`;
   };
   const sagt = t => { const e = $('josanSagt'); if (e) e.textContent = t; else toast(t); };
+  /* Zuerst antwortet die Stadt selbst (josan-antwort.js), im selben Fenster. Nur was hier keiner weiß, geht in den Assistenten. */
   function schicken(text) {
     const t = String(text || '').replace(/\s+/g, ' ').trim(); if (!t) return sagt('Schreib zuerst eine Frage.');
+    if (typeof JOSANHIER !== 'undefined' && JOSANHIER.nimm(t, offenerFall(), inApp)) return; inApp(t);
+  }
+  function inApp(t) {
     if (parent === window) return sagt('Josan antwortet in der App. Diese Seite ist ohne die App geöffnet.');
     clearTimeout(WART); const nr = ++NR; sagt('Josan wird geöffnet …');
     WART = setTimeout(() => { if (nr === NR) sagt('Die App hat nicht geantwortet. Deine Frage wurde nicht gestellt.'); }, 3000);
@@ -6294,8 +6722,10 @@ const JOSAN = (() => {
     ACT.josanFrage = (n, v) => schicken(v === 'eigen' ? ($('josanText') || {}).value : LISTE[n]);
     document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'josanText' && !e.isComposing) { e.preventDefault(); schicken(e.target.value); } });
   });
-  return { fragen, alle: [...new Set([...Object.values(B).flat(), ...ALLG])] };
+  return { fragen, schicken, ziel, alle: [...new Set([...Object.values(B).flat(), ...ALLG])] };
 })();
+
+await atme();
 
 /* ---------- Übung (Zeile 28, L10) ----------
    Teil 1: ein echter Fall aus der Woche, so wie sie beim Start gelesen war. Drei Fragen; die richtige Antwort ist immer das Ergebnis des Rechenkerns
@@ -6352,6 +6782,8 @@ const UEBUNG = (() => {
   return { faelleAus, reif, get jetzt() { return U; } };
 })();
 
+await atme();
+
 /* ---------- Alles finden, vollständig (Zeile 28, L18) ----------
    Was im Inventar vom 22.12. steht und in der Suche fehlte: andere Namen derselben Orte, Funktionen, Ketten, Regeln der Verteilung, alte Wege.
    Nur Namen und Sätze der App, keine Daten. Und: „Träger“ findet auch „Traeger“ (und umgekehrt). */
@@ -6367,6 +6799,8 @@ const UEBUNG = (() => {
   const um = t => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
   BEW.push(() => { L.forEach(q => { SUCHL.push(q); SUCHT.push(q[0] + ' ' + q[1]); }); SUCHT.forEach((t, i) => { SUCHT[i] = um(t); }); const s0 = suchen; suchen = q => s0(um(String(q || ''))); });
 })();
+
+await atme();
 
 /* ---------- RAUML: Was passiert in diesem Raum? (INFO-STANDARD.md, C2-PREMIUM-MENUES) ----------
    Jeder Raum sagt: was, wie viele, warum, seit wann oder bis wann, was sonst passiert, wer dran ist, und EINEN Handgriff.
@@ -6416,7 +6850,7 @@ const RAUML = (() => {
   /** „12 stehen still: Versicherung, TÜV oder Werkstatt“ ; '' = nichts steht, nichts wartet */
   function kurz(h, i) {
     const l = von(h, i).filter(q => q.kl !== 'hinweis'), k = l.length && l[0].kl, g = l.filter(q => q.kl === k), n = g.reduce((a, q) => a + q.l.length, 0), K = STAU.KL[k]; if (!n) return '';
-    return `${n} ${K[n === 1 ? 0 : 1]}: ${name(g[0])}${g.length > 1 ? ` und ${g.length === 2 ? 'eine andere Ursache' : g.length - 1 + ' andere Ursachen'}` : ''}`;
+    const v = STAU.wovon(g.flatMap(q => q.l)).ein; return `${n} ${k !== 'meldung' && v ? v + ' ' : ''}${K[n === 1 ? 0 : 1]}: ${name(g[0])}${g.length > 1 ? ` und ${g.length === 2 ? 'eine andere Ursache' : g.length - 1 + ' andere Ursachen'}` : ''}`;
   }
   /* Nichts wartet: ein Satz, mit dem häufigsten Stand der Sachen */
   function gut(h, i) {
@@ -6448,6 +6882,8 @@ const RAUML = (() => {
   return { traeger, licht, leer, von, block, zeig, satz, kurz, plaetze, FOLGE };
 })();
 window.RAUML = RAUML;   // für die Probe (abnahme/test-28)
+
+await atme();
 
 /* ---------- Gebäude ---------- */
 const FIGH = { einsatzleitung: 'brief', wochenplan: 'blatt', baustelle: 'helm', mitarbeiter: 'mensch', sakra: 'blatt', berichte: 'blatt', projektmanager: 'mappe', projekte: 'mappe', teamleiter: 'mappe', antraege: 'brief', fuhrpark: 'wagen', fahrgemeinschaft: 'bus', kraftstoff: 'beleg', unterkunft: 'schluessel', material: 'paket', verwaltung: 'mappe', qm: 'schild', kommunikation: 'brief', finanzen: 'rechnung', statistiker: 'rechnung', chefin: 'mappe', signale: 'alarm', administrator: 'schluessel', zwilling: 'hand' };
@@ -6493,7 +6929,7 @@ function nurEinsT(o, d) {
 /* eine echte Sache mit allem, was die App über sie weiß */
 function karteDing(d, wo) {
   const o = OBJ[d], z = TC[o.z], lk = [...new Set(o.l)].slice(0, 10), n = x => typeof x === 'number' ? [OBJ[x].n, DI[OBJ[x].a] || 'doc', TC[OBJ[x].z], `data-ziel="${x}"`] : x.startsWith('bs.') ? [BS[+x.slice(3)].n, 'site', '#ffb547', `data-do="haus:${x}"`] : [MA[+x.slice(3)].n, 'user', TC[MA[+x.slice(3)].z], `data-do="haus:${x}"`];
-  let h = `<div class="split">${chip(STAU.wort(d) || TW[o.z], z)}<button class="mini" data-do="dingZu" aria-label="Schließen">${ico('close')}</button></div><div class="dkopf">${Haus.stueck(o.a, o.z, o.a === 'schicht' ? SCHILD(o) : o.n, o.a === 'schicht' ? 104 : 74)}<span><strong>${o.n}</strong><small>${o.u}</small></span></div>${o.g ? `<p>${o.g}</p>` : ''}`;
+  let h = `<div class="split">${chip(STAU.wort(d) || TW[o.z], z)}<button class="mini" data-do="dingZu" aria-label="Schließen">${ico('close')}</button></div><div class="dkopf">${Haus.stueck(o.a, o.z, o.a === 'schicht' ? SCHILD(o) : o.n, o.a === 'schicht' ? 104 : 74)}<span><strong>${o.n}</strong><small>${STAU.gross(String(o.u || ''))}</small></span></div>${o.g ? `<p>${o.g}</p>` : ''}`;
   const kv = [['Ursache', STAU.name(d)], ['Dran', o.v || (STAU.name(d) ? 'niemand genannt' : '')], ['Frist', o.f.replace(/^Frist: /, '') || (o.z === 'w' || o.z === 'x' ? 'keine eingetragen' : '')], ['Stunden', o.s == null ? '' : std(o.s)], ['Liegt in', wo]].filter(q => q[1]); h += `<div class="kv">${kv.map(([a, b]) => `<span><small>${a}</small><b>${b}</b></span>`).join('')}</div>`;
   if (o.b.length) h += `<h4>Bedingungen</h4><div class="bedl">${o.b.map(q => `<span style="--t:${TC[q[1]]}"><i></i>${q[0]}${q[2] && q[1] !== 'ok' && q[1] !== 's' ? ` <small>${q[2]}</small>` : ''}</span>`).join('')}</div>`;
   h += nurEinsT(o, d); h += WW.knopf('fz', d);
@@ -6535,6 +6971,8 @@ function tafelR(oben) { const a = $('seite'), t = $('tafelR'), fo = fokusOrt(t),
 let LETZT = '';
 function malen(o = {}) { if (VOLL.stand()) o = { ...o, alles: true }; const sig = [S.live ? 'L' + S.live.i : '', S.modus, S.folgen, S.fall, S.modus ? 0 : stufe(), S.vf, S.sim, S.opt, S.wert, S.schock, S.art4, S.szen, S.sz, S.zi, S.zh, S.zk, S.fv, S.hor, S.profil, JSON.stringify(S.eb), AN.nr, R.laeuft, ...SIGX.map(f => f())].join('|'); werte(); meldung(); if (o.tafel !== false) tafelR(o.oben); if (sig !== LETZT || o.alles) { LETZT = sig; boden(); lage(); akteure(); zeitleiste(); } else takt(); if (o.innen !== false) innen(o.dach); tourKopf(); wecken(); }
 
+await atme();
+
 /* ---------- Der Takt: EINE Uhr für alles, was sich bewegt ----------
    TAKTE: f(dt, frei) → true, solange sich etwas bewegt (Erweiterungspunkt für die anderen Module).
    Läuft eine Tour, führt sie allein die Szene (tourTakt in teile/c5-tour.js): Die Figuren fahren dann mit derselben Zeit wie beim normalen Abspielen.
@@ -6550,7 +6988,7 @@ function bild(n) {
   else if (S.live && frei) { const L = S.live; if (!L.halt) { L.ph += dt * S.tempo; if (L.ph >= 2.8) { if (L.i >= NF - 1) { S.live = null; kopf(); malen({ alles: true, oben: true }); toast('Die ' + WDG + ' ist zu Ende. Letzter Eintrag: ' + LETZT_E.tag + ' ' + LETZT_E.z + ' Uhr.'); return; } L.i++; L.ph = 0; const e = FAKT[L.i], drin = S.haus && (e.nach === S.haus || 'bs.' + e.b === S.haus); malen({ innen: !!drin, tafel: !S.haus || drin }); return; } if (!S.haus) stellen(); lebt = true; } }
   else if (S.modus === 0 && S.spielt && !S.folgen && !S.haus && !S.einst && !S.auto && frei && hatFall()) { const v = stufe(), max = laufEnde(); S.t = Math.min(max, S.t + dt * S.tempo); if (S.t >= max) S.spielt = false; if (stufe() !== v) { malen({ innen: false }); return; } stellen(); takt(); lebt = true; }
   else if (S.modus === 0 && S.folgen && !S.haus && S.fz < FAHRT) { S.fz += dt; stellen(); lebt = true; }
-  else if (S.modus === 1 && !S.haus && frei) { if (S.ph < FAHRT) { S.ph += dt * S.tempo * 1.6; stellen(); lebt = true; } else if (S.spielt && S.vf < NF - 1) { S.vf++; S.ph = 0; tagNach(); malen({ innen: false }); return; } else if (S.spielt) { S.spielt = false; takt(); } }
+  else if (S.modus === 1 && !S.haus && frei) { if (S.ph < FAHRT) { S.ph += dt * S.tempo * 1.6; stellen(); lebt = true; } else if (S.spielt && TAGWAHL.weiter() >= 0) { S.vf = TAGWAHL.weiter(); S.ph = 0; tagNach(); malen({ innen: false }); return; } else if (S.spielt) { S.spielt = false; takt(); } }
   else if (S.modus >= 2 && !S.haus && S.ph < FAHRT) { S.ph += dt; stellen(); lebt = true; if (S.szp && S.ph >= FAHRT) { const l = HALT.s[S.szen][1]; if (S.sz < l.length - 1) { S.sz++; S.ph = 0; malen({ innen: false }); return; } S.szp = 0; } }
   if (frei && kamTakt(dt)) lebt = true;
   for (const f of TAKTE) if (f(dt, frei)) lebt = true;
@@ -6558,12 +6996,14 @@ function bild(n) {
 }
 const tagNach = () => { const i = TAGL.findIndex((q, k) => k === TAGL.length - 1 || TAGL[k + 1].i > S.vf); if (i !== S.tag) S.tag = i; };
 
+await atme();
+
 /* ---------- Fenster ---------- */
 function fenster(t, h, art = '') { h = geh(h); $('fenster').innerHTML = `<div class="split fkopf"><h2>${t}</h2><button class="rund" data-do="zu" aria-label="Schließen">${ico('close')}</button></div>${h}`; const f = $('fenster'); f.tabIndex = -1; if (!f.open) f.showModal(); f.focus({ preventScroll: true }); f.scrollTop = 0; MEN.ort(f, art); }
 const zuF = () => { if ($('fenster').open) $('fenster').close(); };
 /* Die kurze Meldung: grün mit Haken nur, wenn etwas geklappt hat ; gesperrt oder gescheitert ist rot mit Schloss, ein Hinweis gelb. */
 function toast(t, d, art) { art = art || (/gesperrt|gescheitert|verfallen/i.test(t) ? 'x' : /keinen Vorschlag|kein Schritt|gibt es .* nicht mehr|läuft noch|gehört zur App|passiert gerade nichts|in keinem Raum/.test(t) ? 'w' : 'ok'); $('toast').className = art; $('toast').innerHTML = ico(art === 'x' ? 'lock' : art === 'w' ? 'info' : 'check') + `<span>${baldW(t)}</span>` + (d ? `<button data-do="${d[0]}">${d[1]}</button>` : ''); $('toast').hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { $('toast').hidden = true; }, 6500); }
-const ENTW = 'Im Planspiel wird nichts gespeichert.';
+const ENTW = 'Im Leitwerk wird nichts gespeichert.';
 function oeffnen(h, r) { if (!HAUS[h]) return; S.haus = h; S.ding = ''; S.karte = -1; S.einst = ''; S.auto = 0; S.nah = 0; S.inh = -1; S.seite = 0; const Z = hausZustand(h), l = HAUS[h].r, a = l.findIndex(x => x[5]), b = l.findIndex(x => x[3].length); S.raum = r != null ? r : Z.raum != null ? Z.raum : Math.max(0, a >= 0 && l[a][3].length ? a : b); kopf(); malen({ dach: true, oben: true }); if (innerWidth < 951 && !S.voll) $('stadt').scrollIntoView({ block: 'start' }); }
 function ortOeffnen(id) { zuF(); if (id.startsWith('mod.')) return oeffnen(id); if (id.startsWith('fz.')) { zumDing(O[id].d); return; } if (id === 'bs') return oeffnen('baustelle'); const h = HAUSVON[id] || (HAUS[id] ? [id] : null); if (!h) return; if (ORGRAUM[id] != null) return oeffnen('zwilling', ORGRAUM[id]); oeffnen(h[0]); }
 function zumDing(d) { const w = WOLIEGT.get(d); zuF(); if (!w) { if (S.haus) { S.karte = d; S.ding = ''; return malen({ oben: true }); } toast(OBJ[d].n + ': liegt heute in keinem Raum.'); return; } if (S.haus !== w[0]) oeffnen(w[0], w[1]); S.karte = -1; S.raum = w[1]; S.ding = w[1] + ':' + w[2]; S.seite = Math.floor(w[2] / 60); S.inh = -1; if (HAUS[w[0]].r[w[1]][3].length > 12) S.nah = 1; malen({ oben: true }); }
@@ -6571,6 +7011,8 @@ function modus(m, still2) { S.folgen = 0; S.live = null; S.auto = 0; if (m === S
 /* Der Fall kann mit einer neuen Lesung verschwunden sein: Dann bleibt alles, wie es ist, und die Seite sagt es. */
 function fallSetzen(id, st, sp = true) { if (!FALLE(id)) { toast('Dieser Fall steht nicht mehr in der Liste der offenen Fälle.', null, 'w'); return false; } S.folgen = 0; S.live = null; S.auto = 0; S.fall = id; const f = FALLE(id); S.t = (st == null ? f.j : st) * DAU + .02; S.spielt = sp && !S.ruhig; S.haus = ''; S.einst = ''; S.nah = 0; S.hyp = {}; S.opt = 0; }
 function zoomen(f, x = lageMass().mx, y = lageMass().my) { const z = Math.max(zoomKlein(), Math.min(11, S.zoom * f)), r = z / S.zoom, { mx: cx, my: cy } = lageMass(); S.px = (x - cx) * (1 - r) + S.px * r; S.py = (y - cy) * (1 - r) + S.py * r; S.zoom = z; lage(); akteure(); }
+
+await atme();
 
 /* ---------- Menüs und Fenster: wo sie aufgehen, wie man sie mit Tastatur und Finger bedient (C2-PREMIUM-MENUES) ----------
    fenster(titel, html, art): '' = Fenster in der Mitte · 'menue:<data-do>' = geht unter dem Knopf auf, der so heißt · 'suche' = oben, immer gleich hoch · 'breit' = mit Verzeichnis der Abschnitte.
@@ -6639,6 +7081,8 @@ const MEN = (() => {
   return { ort, ebenen, sorte };
 })();
 
+await atme();
+
 /* ---------- Erste Öffnung: Die Stadt steht, der Rest ist unterwegs (BALD) ----------
    Die App liest beim ersten Öffnen in zwei Teilen (App: direkt/oeffnen.js). Nach dem ersten steht die Stadt mit dem Wochenplan. Fälle, Verlauf, Vorschläge und Vorschau kommen mit dem zweiten.
    Bis dahin sagt ein Reiter, der den Rest braucht, WAS gerade gelesen wird und was schon da ist: keine halbe Zahl, keine Rechnung ohne Fälle, nie „nichts zu entscheiden“.
@@ -6651,6 +7095,8 @@ const baldTafel = () => { const t = BALDT[S.modus], w = KLAR.woche(), n = w.redu
   return teil(chip('Wird gelesen', C.gelb) + `<h2>${t[0]}</h2><p>Gleich steht hier: ${t[2]}</p><p class="kleinp">Du musst nichts tun. Die Seite füllt sich von selbst, und du bleibst in diesem Reiter.</p><div class="baldz" role="status" aria-label="${t[0]}"><i></i><i></i><i></i></div>`)
     + teil(`<h3>Schon da</h3><p>Die Stadt mit ${zahl(AKTIV.length, 'Baustelle', 'Baustellen')} und ${zahl(MA.length, 'Person', 'Personen')}${n ? `, dazu der Wochenplan mit ${zahl(n, 'Schicht', 'Schichten')}` : ''}. Tippe ein Haus an, um hineinzusehen.</p>`, 'eng fuell') + `<div class="tun">${kn('modus:0', 'Zurück zu Jetzt', 'live')}</div>`; };
 if (BALD) TAFEL.unshift([() => baldAn() && !S.haus && !S.einst && !S.auto, baldTafel]);
+
+await atme();
 
 /* ---------- Geführte Tour: EINE Uhr ----------
    Eine Tour ist ein Fahrplan über der Szene. z = Zeit der Szene in Sekunden.
@@ -6704,7 +7150,7 @@ function tourStart(a) {
 /* die Szene auf die Zeit z stellen ; ändert sich dabei das Bild (neuer Schritt), wird neu gezeichnet */
 const tourZeit = neu => { const T = TR; if (T && T.zeit(T.z, neu)) malen({ innen: false }); };
 /* Läuft die Karte gerade? Das zeigen auch der Knopf der Zeitleiste und die fließenden Striche. */
-const tourSpielt = () => { const T = TR; S.spielt = !!(T && !T.halt && !T.in && !T.fertig && !S.haus && !S.ruhig); takt(); };
+let tourSpielt = () => { const T = TR; S.spielt = !!(T && !T.halt && !T.in && !T.fertig && !S.haus && !S.ruhig); takt(); };
 function tourTakt(dt) {
   const T = TR; if (!T || T.halt || S.ruhig) return false;
   if (T.in) { T.in.t += dt * S.tempo; if (T.in.t >= T.in.d) tourRaus(); else tourLinie(); return true; }   /* im Halt: nur der Halt zählt, die Karte steht */
@@ -6804,6 +7250,8 @@ BEW.push(() => {
   { const alt = ACT.voll; ACT.voll = (n, v, w, s) => { const r = alt ? alt(n, v, w, s) : befReich('voll', s); if (KAM.an) kamAn(false); return r; }; }
 });
 
+await atme();
+
 /* ---------- Jede Zahl führt zu genau dem, was sie zählt (Audit 23.12., Seite 5) ----------
    Wer „Träger ohne Recht: 11“ antippte, stand in einem Gebäude mit 1.546 Sachen. Jetzt öffnet jede Zahl ihre eigene Liste:
    genauso viele Zeilen wie die Zahl, das Dringende zuerst, darunter „Alle zeigen“ mit der Zahl des ganzen Gebäudes.
@@ -6849,7 +7297,7 @@ const ZAHLEN = (() => {
   const raum = (h, rx) => { const i = HAUS[h] ? HAUS[h].r.findIndex(r => (rx instanceof RegExp ? rx.test(r[0]) : false)) : -1; return i; };
   /* ---------- Das Fenster ---------- */
   let Z = null;
-  const zeile = q => `<button class="zeile folge zz" ${q.b != null ? `data-do="haus:bs.${q.b}"` : q.d >= 0 ? `data-do="dingX:${q.d}"` : q.p >= 0 ? `data-do="haus:ma.${q.p}"` : q.do ? `data-do="${q.do}"` : 'disabled'} style="--t:${TC[q.z] || C.soft}">${sym(q.i || (q.d >= 0 ? DI[OBJ[q.d].a] || 'doc' : 'warn'), TC[q.z] || C.soft)}<strong>${q.t}${q.u ? `<small>${KLAR.kurzJahr(q.u)}</small>` : ''}</strong><span class="st">${q.r || ''}${q.b != null || q.d >= 0 || q.p >= 0 || q.do ? ico('next') : ''}</span></button>`;
+  const zeile = q => `<button class="zeile folge zz" ${q.b != null ? `data-do="haus:bs.${q.b}"` : q.d >= 0 ? `data-do="dingX:${q.d}"` : q.p >= 0 ? `data-do="haus:ma.${q.p}"` : q.do ? `data-do="${q.do}"` : 'disabled'} style="--t:${TC[q.z] || C.soft}">${sym(q.i || (q.d >= 0 ? DI[OBJ[q.d].a] || 'doc' : q.p >= 0 ? 'user' : q.b != null ? 'site' : 'warn'), TC[q.z] || C.soft)}<strong>${q.t}${q.u ? `<small>${KLAR.kurzJahr(q.u)}</small>` : ''}</strong><span class="st">${q.r || ''}${q.b != null || q.d >= 0 || q.p >= 0 || q.do ? ico('next') : ''}</span></button>`;
   function zeigen(neu) {
     if (neu) { Z = { ...neu, s: 0 }; if (Z.l) Z.l = Z.l.map((q, i) => [q, i]).sort((a, b) => (Z.fest ? 0 : (RANG[a[0].z] ?? 5) - (RANG[b[0].z] ?? 5)) || a[1] - b[1]).map(q => q[0]); }
     const l = Z.l, n = l ? l.length : Z.zahl || 0, s = Math.min(Z.s, Math.max(0, Math.ceil(n / PAG) - 1)), teilL = l ? l.slice(s * PAG, (s + 1) * PAG) : [], kopfG = i => { const q = teilL[i], g = Z.gr && Z.gr[q.g]; if (!g || (i && teilL[i - 1].g === q.g)) return ''; const mitten = !i && s && l[s * PAG - 1].g === q.g; return `<div class="staugr" data-n="${g.n}"${mitten ? ' data-weiter="1"' : ''}><h3 class="grp">${g.name} <small>${mitten ? 'weiter' : tsd(g.n)}</small></h3>${mitten ? '' : `<p class="kleinp">${g.hilft}${g.wer ? ` <b>Dran: ${g.wer}.</b>` : ''}</p>`}</div>`; }, alle = Z.alle ? imHaus(Z.alle).length : 0, mehr = l && alle > n;
@@ -6867,13 +7315,15 @@ const ZAHLEN = (() => {
   const BAHN = { 'Geplant seit Montag': [1, 1], 'Zugesagt seit Montag': [2, 1], 'Beauftragt seit Montag': [0, 1], 'Berechnet seit Montag': [6, 1], 'Noch nicht fertig': [-1, 3], 'Noch nicht bestätigt': [2, 2] };
   const raumDinge = q => { const i = raum(q[0], q[1]); return i < 0 ? null : HAUS[q[0]].r[i][3].filter(d => !q[2] || OBJ[d].z !== 'ok'); };
   /** Welche Schichten eine Brücke anhält ; ist zu keiner Schicht etwas eingetragen, sind es alle, und genau das steht da */
-  const brueckeVon = k => { const r = DATEN.bruecke[k] && DATEN.bruecke[k].r; if (!r) return null; const leer = !r[1].length && !r[2].length && r[0].length > 0; return { l: leer ? r[0] : r[1], leer, rest: r[0].length }; };
+  /* Nur Schichten, die noch laufen oder kommen: Was vorbei ist, kann niemand mehr retten, und „Geht es auf?“ zählt es auch nicht (23.12.2026: „1 Schicht, 0 Std.“ neben „Ja, jede Schicht ist machbar“) */
+  let ENDE = null; const vorbei = d => { ENDE = ENDE || new Map((e => Object.entries((ZUSATZ.kern || {}).eo || {}).map(([id, d]) => [d, (e.get(id) || {}).segment]))(new Map(((((ZUSATZ.kern || {}).welt || {}).engagements) || []).map(x => [x.engagementId, x])))); const s = ENDE.get(d), t = /(\d\d)\.(\d\d)\.(\d{4})/.exec(OBJ[d].u || ''); return s ? s.bis <= ZUSATZ.kern.jetzt : !!t && `${t[3]}-${t[2]}-${t[1]}` < ((ZUSATZ.kern || {}).heute || ''); };
+  const brueckeVon = k => { const r = DATEN.bruecke[k] && DATEN.bruecke[k].r; if (!r) return null; const leer = !r[1].length && !r[2].length && r[0].length > 0, noch = l => l.filter(d => !vorbei(d)); return { l: noch(leer ? r[0] : r[1]), leer, rest: noch(r[0]).length }; };
   /** Eine Kachel [Name, Wert, Farbe, Zusatz, Befehl] bekommt die Zahl ihrer Liste und den Befehl, der sie öffnet */
   function kachel(q, p) {
     const [n, v, c, e, d] = q; if (d) return q; const name = /^Bett gebraucht/.test(n) ? 'Bett gebraucht' : n;
     if (VONFALL[name]) { const f = fallVon(VONFALL[name]), k = f && anzahl(f); if (!k) return [n, v, c, e, 'zahl:nur:' + name]; const so = SO[VONFALL[name]]; return [n, zahl(k, so[0], so[1]), c, e, 'zahl:f:' + f.id]; }
-    if (VONRAUM[n]) { const l = raumDinge(VONRAUM[n]); return l ? [n, v.replace(/^[\d.]+/, tsd(l.length)), c, e, 'zahl:r:' + n] : q; }
-    if (BR[n]) { const b = brueckeVon(BR[n][0]); return b ? [n, zahl(b.l.length, 'Schicht', 'Schichten'), b.l.length && !b.leer ? C.gelb : C.ink, b.leer ? 'nichts eingetragen' : b.l.length ? komma(summeStd(b.l)) + ' Std., KW ' + KWH : 'KW ' + KWH, 'zahl:b:' + n] : q; }
+    if (VONRAUM[n]) { const l = raumDinge(VONRAUM[n]); return l ? [n, v.replace(/^[\d.]+/, tsd(l.length)).replace(/^1 (Sache|Schicht|Person|Beleg|Anfrage)e?n$/, '1 $1'), c, e, 'zahl:r:' + n] : q; }
+    if (BR[n]) { const b = brueckeVon(BR[n][0]); return b ? [n, zahl(b.l.length, 'Schicht', 'Schichten'), b.l.length && !b.leer ? C.gelb : C.ink, b.leer ? 'nichts eingetragen' : b.l.length ? (summeStd(b.l) ? komma(summeStd(b.l)) + ' Std.' : 'Stunden nicht eingetragen') + ', ab jetzt in KW ' + KWH : 'ab jetzt in KW ' + KWH, 'zahl:b:' + n] : q; }
     if (BAHN[n]) return [n, v, c, e, 'zahl:w:' + n]; if (n === 'Mitarbeiter') return [n, tsd(imHaus('mitarbeiter').length), c, e, 'zahl:h:mitarbeiter'];
     return [n, v, c, e, p === 'lo' ? 'zahl:lohn' : 'zahl:nur:' + n];
   }
@@ -6883,7 +7333,7 @@ const ZAHLEN = (() => {
     r: n => { const q = VONRAUM[n], l = raumDinge(q) || []; return zeigen({ titel: zahl(l.length, q[3], q[4]).replace(/^\d+/, tsd(l.length)), satz: stand() + '.', l: l.map(ausDing), alle: q[0] }); },
     /* zwei Zahlen im Menü links: der Raum im Gebäude */
     m: h => { const i = { kraftstoff: 0, berichte: 3 }[h], f = fallVon({ kraftstoff: 'tankanfrage', berichte: 'ln-fehlt' }[h]); $('rahmen').classList.remove('menue'); return f && anzahl(f) === HAUS[h].r[i][3].length ? fallListe(f) : zeigen({ titel: `${HAUS[h].r[i][0]}: ${zahl(HAUS[h].r[i][3].length, 'Eintrag', 'Einträge')}`, satz: stand() + '.', l: HAUS[h].r[i][3].map(ausDing), alle: h }); },
-    b: n => { const q = BR[n], b = brueckeVon(q[0]), t = BRK[q[0]] || []; return zeigen({ titel: zahl(b.l.length, q[1], q[2]) + ', KW ' + KWH, satz: b.leer ? `${t[1] || ''} Für keine Schicht dieser Woche ist dazu etwas eingetragen.` : `${t[1] || ''} ${b.l.length ? `Zusammen ${komma(summeStd(b.l))} Std.` : 'Keine Schicht wartet darauf.'}${b.rest ? ` Bei ${zahl(b.rest, 'weiteren Schicht', 'weiteren Schichten')} ist nichts eingetragen.` : ''}`, l: b.l.map(d => ({ ...ausDing(d), u: grundVon(d, q[0]) || OBJ[d].k || OBJ[d].u, z: b.leer ? 's' : OBJ[d].z, r: OBJ[d].s ? komma(OBJ[d].s) + ' Std.' : '' })), alle: 'bed.' + q[0] }); },
+    b: n => { const q = BR[n], b = brueckeVon(q[0]), t = BRK[q[0]] || []; return zeigen({ titel: zahl(b.l.length, q[1], q[2]) + ', ab jetzt in KW ' + KWH, satz: b.leer ? `${t[1] || ''} Für keine Schicht dieser Woche ist dazu etwas eingetragen.` : `${t[1] || ''} ${b.l.length ? summeStd(b.l) ? `Zusammen ${komma(summeStd(b.l))} Std.` : 'Ihre Stunden sind nicht eingetragen.' : 'Keine Schicht wartet darauf.'}${b.rest ? ` Bei ${zahl(b.rest, 'weiteren Schicht', 'weiteren Schichten')} ist nichts eingetragen.` : ''}`, l: b.l.map(d => ({ ...ausDing(d), u: grundVon(d, q[0]) || OBJ[d].k || OBJ[d].u, z: b.leer ? 's' : OBJ[d].z, r: OBJ[d].s ? komma(OBJ[d].s) + ' Std.' : '' })), alle: 'bed.' + q[0] }); },
     h: (h, k) => { if (!HAUS[h]) return; if (k) return ursachen(h, k); const l = imHaus(h); return zeigen({ titel: h === 'mitarbeiter' ? zahl(l.length, 'Person', 'Personen') : `${HAUS[h].n}: ${zahl(l.length, 'Eintrag', 'Einträge')}`, satz: stand() + '.', l: l.map(ausDing), alle: h }); },
     u: (h, k) => (HAUS[h] ? ursachen(h, k) : undefined),
     /* Baustellen dieser Woche, danach alle */
@@ -6951,7 +7401,7 @@ const ZAHLEN = (() => {
     const uo = eins ? id(l[0]) : offen === undefined ? (k !== 'alle' && l.length && l[0].l.length <= 12 ? id(l[0]) : '') : offen, da = l.find(q => id(q) === uo), hilft = q => { const w = STAU.wer(q.l, 3, true); return `<p class="kleinp stauh">${U[q.u][2]}${w ? ` <b>Dran: ${w}.</b>` : ''}</p>`; };
     const gleiche = mehr > n ? ` Gleiche stehen in einer Zeile, die Zahl daneben sagt, wie oft: zusammen ${tsd(mehr)} Einträge.` : '';
     const titel = eins ? `${U[l[0].u][0]}: ${tsd(n)}` : k === 'alle' ? `${HAUS[h].n}: ${zahl(n, 'Sache', 'Sachen').replace(/^\d+/, tsd(n))} nach Ursache` : `${HAUS[h].n}: ${STAU.sache(n, kl)}`;
-    const baum = lt => `<div class="staul" data-n="${n}">${STAU.KLR.map(c => { const g = l.filter(q => q.kl === c), W = STAU.KL[c], m = g.reduce((a, q) => a + q.l.length, 0); return !g.length ? '' : `<section style="--t:${W[2]}">${k === 'alle' ? `<h3 class="stauk"><i class="pkt"></i><b>${tsd(m)}</b><span>${m === 1 ? W[0] : W[1]}</span></h3>` : ''}${g.map(q => { const an = id(q) === uo; return `<button class="staur${an ? ' auf' : ''}" data-do="zahlU:${id(q)}" aria-expanded="${an}"><span>${U[q.u][0]}${dran(q)}</span><b>${tsd(q.l.length)}</b>${ico('next')}</button>${an ? `<div class="stauo">${hilft(q)}${lt}</div>` : ''}`; }).join('')}</section>`; }).join('')}</div>`;
+    const baum = lt => `<div class="staul" data-n="${n}">${STAU.KLR.map(c => { const g = l.filter(q => q.kl === c), W = STAU.KL[c], m = g.reduce((a, q) => a + q.l.length, 0); return !g.length ? '' : `<section style="--t:${W[2]}">${k === 'alle' ? `<h3 class="stauk"><i class="pkt"></i><b>${tsd(m)}</b><span>${STAU.klT(c, g.flatMap(q => q.l))}</span></h3>` : ''}${g.map(q => { const an = id(q) === uo; return `<button class="staur${an ? ' auf' : ''}" data-do="zahlU:${id(q)}" aria-expanded="${an}"><span>${U[q.u][0]}${dran(q)}</span><b>${tsd(q.l.length)}</b>${ico('next')}</button>${an ? `<div class="stauo">${hilft(q)}${lt}</div>` : ''}`; }).join('')}</section>`; }).join('')}</div>`;
     const knoepfe = [k !== 'alle' && H.u.length > l.length ? kn(`zahl:u:${h}:alle`, `Alle ${tsd(H.n)} nach Ursache`, 'menu', 'neben') : '', S.haus === h ? kn('zu', 'Schließen', 'check') : kn('zahlAlle', 'Gebäude ansehen', 'city', 'neben')].filter(Boolean);
     return zeigen({ titel, satz: `${eins ? HAUS[h].n + '. ' : ''}${stand()}. ${k === 'alle' ? 'Jede Sache steht einmal da, unter ihrer Ursache.' : STAU.KL[kl][3]}${gleiche}`, fest: 1, vor: eins ? hilft(l[0]) : '', baum: eins ? null : baum, l: da ? da.l.map(z) : [], alle: h, knoepfe, uh: h, uk: k, uo });
   }
@@ -6959,14 +7409,16 @@ const ZAHLEN = (() => {
   const dran = q => { const w = [STAU.wer(q.l), q.m > q.l.length ? `zusammen ${STAU.malT(q.m)}` : ''].filter(Boolean).join(' · '); return w ? `<small>${w}</small>` : ''; };
   const hausZeile = h => {
     if (!HAUS[h] || /^(bed\.|ort\.|g\d|netz|kat|lohn)/.test(h)) return ''; const H = STAU.haus(h); if (!H.n) return ''; const U = STAU.U, MAX = 3;
-    return `<div class="stau" data-n="${H.n}">${STAU.KLR.filter(k => H.kl[k].length).map(k => { const n = H.kl[k].length, l = H.u.filter(q => q.kl === k), c = STAU.KL[k][2], w = STAU.KL[k], zeig = l.length > MAX + 1 ? l.slice(0, MAX) : l, rest = l.length - zeig.length;
-      return `<section style="--t:${c}"><button class="stauk" data-do="zahl:h:${h}:${k}"><i class="pkt"></i><b>${tsd(n)}</b><span>${n === 1 ? w[0] : w[1]}</span>${ico('next')}</button>${l.length === 1 ? `<p class="stauu ohne"><span>${U[l[0].u][0]}${dran(l[0])}</span></p>` : zeig.map(q => `<button class="stauu" data-do="zahl:u:${h}:${k}.${q.u}"><span>${U[q.u][0]}${dran(q)}</span><b>${tsd(q.l.length)}</b></button>`).join('') + (rest ? `<button class="stauu mehr" data-do="zahl:h:${h}:${k}"><span>${zahl(rest, 'weitere Ursache', 'weitere Ursachen')}</span></button>` : '')}</section>`; }).join('')}${H.u.length > 1 ? kn(`zahl:h:${h}:alle`, `Alle ${tsd(H.n)} nach Ursache`, 'next', 'neben') : ''}</div>`;
+    return `<div class="stau" data-n="${H.n}">${STAU.KLR.filter(k => H.kl[k].length).map(k => { const n = H.kl[k].length, l = H.u.filter(q => q.kl === k), c = STAU.KL[k][2], zeig = l.length > MAX + 1 ? l.slice(0, MAX) : l, rest = l.length - zeig.length;
+      return `<section style="--t:${c}"><button class="stauk" data-do="zahl:h:${h}:${k}"><i class="pkt"></i><b>${tsd(n)}</b><span>${STAU.klT(k, H.kl[k])}</span>${ico('next')}</button>${l.length === 1 ? `<p class="stauu ohne"><span>${U[l[0].u][0]}${dran(l[0])}</span></p>` : zeig.map(q => `<button class="stauu" data-do="zahl:u:${h}:${k}.${q.u}"><span>${U[q.u][0]}${dran(q)}</span><b>${tsd(q.l.length)}</b></button>`).join('') + (rest ? `<button class="stauu mehr" data-do="zahl:h:${h}:${k}"><span>${zahl(rest, 'weitere Ursache', 'weitere Ursachen')}</span></button>` : '')}</section>`; }).join('')}${H.u.length > 1 ? kn(`zahl:h:${h}:alle`, `Alle ${tsd(H.n)} nach Ursache`, 'next', 'neben') : ''}</div>`;
   };
   /* der Satz des Gebäudes ohne den gezählten Teil, der jetzt darunter steht (HAUS[h].zs) */
   const hausSatz = h => { const a = HAUS[h].a || '', z = HAUS[h].zs; return z && hausZeile(h) && a.startsWith(z) ? a.slice(z.length).trim() : a; };
   return { ausFall, anzahl, fallVon, kachel, zeigen, hausZeile, hausSatz, imHaus, sorten: SO, get offen() { return Z; } };
 })();
 window.ZAHLEN = ZAHLEN;
+
+await atme();
 
 /* ---------- Verbunden ist nicht dasselbe wie vollständig gelesen (Audit 23.12., Seite 5) ----------
    „Live“ sagt nur, dass die App verbunden ist. Wie viel sie gelesen hat, steht daneben, gleich groß: „vollständig gelesen“ oder „teilweise gelesen“.
@@ -7027,6 +7479,8 @@ const LESUNG = (() => {
 })();
 window.LESUNG = LESUNG;
 
+await atme();
+
 /* ---------- Einen Ablauf durchspielen (Zeile 28, L9) ----------
    Jeder Ablauf hat „Durchspielen“: Schritt für Schritt von Haus zu Haus, mit dem, der dran ist, und am Ende mit allem, was danach startet.
    Es ist eine Tour wie die anderen (teile/c5-tour.js): dieselben Straßen, dieselbe Kamera, dieselbe Leiste, Pause, Weiter und Beenden. Beenden gibt deine Ansicht zurück.
@@ -7040,18 +7494,18 @@ const ABLSPIEL = (() => {
   /* die Schritte in einer Form: { t Titel, c Profil, frist, ende, stufe, stand } */
   function lies(d) {
     const o = OBJ[d]; if (!o || !AB) return null; let i;
-    if (o.ab != null) { const q = AB.k[o.ab]; if (!q || q[6] || !q[2].length) return null; return { n: q[0], art: 'Ablauf aus der Liste der App', s: q[2].map(([t, c]) => ({ t, c })), folgt: q[3].filter(k => AB.k[k]), vor: AB.f.filter(x => x[1] === o.ab).map(x => x[0]), i: o.ab }; }
+    if (o.ab != null) { const q = AB.k[o.ab]; if (!q || q[6] || !q[2].length) return null; return { n: q[0], art: 'Ablauf aus der Liste der App', s: q[2].map(([t, c, m]) => ({ t, c, m })), folgt: q[3].filter(k => AB.k[k]), vor: AB.f.filter(x => x[1] === o.ab).map(x => x[0]), i: o.ab }; }
     if ((i = mod(d)) >= 0) { const q = AB.m[i]; return q[3].length ? { n: q[0], art: 'Ablauf über mehrere Personen', s: q[3].map(([t, c, frist, ende, stufe]) => ({ t, c, frist, ende, stufe })), folgt: null } : null; }
     if ((i = lauf(d)) >= 0) { const q = AB.l[i]; return q[7].length ? { n: o.n, art: 'Läuft gerade', s: q[7].map(([t, c, stand, frist]) => ({ t, c, stand, frist })), folgt: null, dran: q[6] } : null; }
     return null;
   }
-  const geht = d => !!lies(d), wer = c => PN[c] || 'Der Zwilling', lohn = s => s.c === 'lo';
+  const geht = d => !!lies(d), wer = (c, m) => PN[m] || PN[c] || 'Der Zwilling', lohn = s => s.c === 'lo';
   const signal = (a, b) => (AB.f.find(x => x[0] === a && x[1] === b) || [])[2] || '';
   const erster = k => { const s = AB.k[k][2][0]; return AB.k[k][6] ? 'lo' : s ? s[1] : 'zw'; };
   /* was an einem Halt unter dem Satz steht */
   const mehr = (A, k) => () => {
-    const s = A.s[k], n = A.s[k + 1], p = leute(s.c), v = vertr(s.c), kv = [['Dran', lohn(s) ? 'Lohnbuchhaltung' : wer(s.c)], ['Frist', s.frist], ['Stand', s.stand ? WORT[s.stand] || s.stand : ''], ['Der Zwilling', s.stufe]].filter(q => q[1]);
-    return `<div class="kv">${kv.map(([a, b]) => `<span><small>${a}</small><b>${b}</b></span>`).join('')}</div>${lohn(s) ? '<p>Lohn bleibt geschlossen. Dieser Schritt wird genannt, aber nicht gespielt.</p>' : p.length ? `<p class="dranz">${ico('user')}${p.length === 1 ? 'Das macht' : 'Das machen'}: <b>${p.join(', ')}</b></p>${v ? `<p class="kleinp">${v}</p>` : ''}` : ''}${A.dran && s.stand === 'jetzt' ? `<p>${A.dran}</p>` : ''}${s.ende ? `<p class="kleinp">Fertig, wenn: ${s.ende}.</p>` : ''}<p class="kleinp">${n ? 'Danach: ' + (lohn(n) ? 'ein Schritt im Lohn' : n.t + ' (' + wer(n.c) + ')') : 'Das war der letzte Schritt.'}</p>`;
+    const s = A.s[k], n = A.s[k + 1], m = s.m || s.c, p = leute(m), v = vertr(m), hz = !lohn(s) && PN[m] ? hausVon(m) : '', zu = hz === 'zwilling' ? '' : hz, kv = [['Das macht', lohn(s) ? 'Lohnbuchhaltung' : wer(s.c, s.m)], ['Frist', s.frist], ['Stand', s.stand ? WORT[s.stand] || s.stand : ''], ['Der Zwilling', s.stufe]].filter(q => q[1]);
+    return `<div class="kv">${kv.map(([a, b]) => `<span><small>${a}</small><b>${b}</b></span>`).join('')}</div>${lohn(s) ? '<p>Lohn bleibt geschlossen. Dieser Schritt wird genannt, aber nicht gespielt.</p>' : p.length ? `<p class="dranz">${ico('user')}${p.length === 1 ? 'Das macht' : 'Das machen'}: <b>${p.join(', ')}</b></p>${v ? `<p class="kleinp">${v}</p>` : ''}` : ''}${A.dran && s.stand === 'jetzt' ? `<p>${A.dran}</p>` : ''}${s.ende ? `<p class="kleinp">Fertig, wenn: ${s.ende}.</p>` : ''}<p class="kleinp">${n ? 'Danach: ' + (lohn(n) ? 'ein Schritt im Lohn' : n.t + ' (' + wer(n.c, n.m) + ')') : 'Das war der letzte Schritt.'}</p>${zu ? `<button class="mini" data-do="ablZ:${zu}">${PN[m]} öffnen</button>` : ''}`;
   };
   TOUREN.ablauf = () => {
     const A = lies(WAHL); if (!A) return null; Object.assign(S, { modus: 0, live: null, folgen: 0, auto: 0, einst: '', haus: '', nah: 0, merk: null, bezug: null });
@@ -7060,7 +7514,7 @@ const ABLSPIEL = (() => {
     if (A.vor && A.vor.length === 1 && !AB.k[A.vor[0]][6]) { const s = AB.k[A.vor[0]][2].slice(-1)[0]; if (s) von = ortVon(hausVon(s[1])); }
     A.s.forEach((s, k) => {
       const h = hausVon(s.c), o = lohn(s) ? O['prof.lohn'] || ortVon(h) : ortVon(h), r = weg(von, o), d = dauer(r);
-      l.push({ z: z + d, h: lohn(s) ? '' : h, t: lohn(s) ? 'Ein Schritt im Lohn' : s.t, s: `Schritt ${k + 1} von ${A.s.length} · ${lohn(s) ? 'Lohnbuchhaltung' : wer(s.c)}`, k, c: FARBE[s.stand] || C.mint, fig: s.c === 'zw' ? 'hand' : 'mensch', r, von: von ? von.id : o.id, nach: o.id, t0: z, t1: z + d, mehr: mehr(A, k) }); z += d; von = o;
+      l.push({ z: z + d, h: lohn(s) ? '' : h, t: lohn(s) ? 'Ein Schritt im Lohn' : s.t, s: `Schritt ${k + 1} von ${A.s.length} · ${lohn(s) ? 'Lohnbuchhaltung' : wer(s.c, s.m)}`, k, c: FARBE[s.stand] || C.mint, fig: s.c === 'zw' ? 'hand' : 'mensch', r, von: von ? von.id : o.id, nach: o.id, t0: z, t1: z + d, mehr: mehr(A, k) }); z += d; von = o;
     });
     const F0 = A.folgt || [], ziele = [...new Map(F0.map(k => [erster(k) === 'lo' ? 'prof.lohn' : ortVon(hausVon(erster(k))).id, k])).keys()].filter(q => O[q] && q !== von.id), d = ziele.length ? 2.8 : .6;
     l.push({ z: z + d, h: '', t: F0.length ? zahl(F0.length, 'Ablauf startet danach', 'Abläufe starten danach') : A.folgt ? 'Danach startet nichts' : 'Der Ablauf ist zu Ende', s: '', k: -1, wartet: 1, c: C.lila, nach: von.id, faecher: ziele.map(q => ({ von: von.id, nach: q, r: Wege.route(von, O[q]), fig: 'brief', c: C.lila, a: 'm', t0: z, t1: z + d })) }); z += d;
@@ -7072,8 +7526,8 @@ const ABLSPIEL = (() => {
   function tafel() {
     const T = TR, A = T.A, n = A.s.length, x = T.l[Math.min(T.i, T.l.length - 1)], ende = x.k < 0 || T.fertig, F1 = A.folgt || [];
     const folge = !ende ? '' : F1.length ? `<h3>Was danach startet</h3><div class="absp-f">${F1.map(k => { const q = AB.k[k], sg = signal(A.i, k), zu = q[6] || !q[2].length; return `<button ${zu ? 'disabled' : `data-do="ablW:${k}"`}>${ico(zu ? 'lock' : 'play')}<span>${q[0]}<small>${q[6] ? 'Lohn bleibt geschlossen' : (sg ? 'Signal: ' + sg + ' · ' : '') + zahl(q[2].length, 'Schritt', 'Schritte') + ', zuerst ' + wer(erster(k))}</small></span></button>`; }).join('')}</div>` : `<p>${A.folgt ? 'Danach startet kein weiterer Ablauf.' : 'Was danach startet, steht hier nicht in den Daten.'}</p>`;
-    return teil(`<div class="split">${chip(A.art, C.lila)}<small>${ende ? 'Ende' : `Schritt ${x.k + 1} von ${n}`}</small></div><h2>${A.n}</h2><p>${ende ? 'Alle Schritte sind gezeigt.' : `${x.t}. Dran: ${lohn(A.s[x.k]) ? 'Lohnbuchhaltung' : wer(A.s[x.k].c)}.`}</p><p class="kleinp">Nur gezeigt. Es wird nichts gestartet und nichts gespeichert.</p>`)
-      + (folge ? teil(folge, 'eng') : '') + teil('<h3 style="margin-bottom:8px">Die Schritte</h3><div class="rundl">' + A.s.map((s, k) => `<button class="${T.i > k ? 'war' : T.i === k ? 'an' : ''}" data-do="ablH:${k}"><span class="nrb">${k + 1}</span><span>${lohn(s) ? 'Ein Schritt im Lohn' : s.t}<small>${[lohn(s) ? 'Lohnbuchhaltung' : wer(s.c), s.frist && 'Frist ' + s.frist, s.stand && (WORT[s.stand] || s.stand)].filter(Boolean).join(' · ')}</small></span>${T.i > k ? ico('check') : ''}</button>`).join('') + '</div>', 'eng')
+    return teil(`<div class="split">${chip(A.art, C.lila)}<small>${ende ? 'Ende' : `Schritt ${x.k + 1} von ${n}`}</small></div><h2>${A.n}</h2><p>${ende ? 'Alle Schritte sind gezeigt.' : `${x.t}. Das macht: ${lohn(A.s[x.k]) ? 'Lohnbuchhaltung' : wer(A.s[x.k].c, A.s[x.k].m)}.`}</p><p class="kleinp">Nur gezeigt. Es wird nichts gestartet und nichts gespeichert.</p>`)
+      + (folge ? teil(folge, 'eng') : '') + teil('<h3 style="margin-bottom:8px">Die Schritte</h3><div class="rundl">' + A.s.map((s, k) => `<button class="${T.i > k ? 'war' : T.i === k ? 'an' : ''}" data-do="ablH:${k}"><span class="nrb">${k + 1}</span><span>${lohn(s) ? 'Ein Schritt im Lohn' : s.t}<small>${[lohn(s) ? 'Lohnbuchhaltung' : wer(s.c, s.m), s.frist && 'Frist ' + s.frist, s.stand && (WORT[s.stand] || s.stand)].filter(Boolean).join(' · ')}</small></span>${T.i > k ? ico('check') : ''}</button>`).join('') + '</div>', 'eng')
       + `<div class="tun">${ende ? kn('tourEnde', 'Fertig', 'check') + `<div class="paar">${kn('tourZur', 'Einen Schritt zurück', 'prev', 'neben')}${kn('tourNeu', 'Noch einmal', 'undo', 'neben')}</div>` : kn('tourVor', 'Weiter zum nächsten Schritt', 'next') + `<div class="paar">${tourKnopf2()}${kn('tourEnde', 'Beenden', 'close', 'neben')}</div>`}</div>`;
   }
   /* zu einem Schritt springen: wie „Zurück“ und „Weiter“ der Tour, nur gleich an die richtige Stelle */
@@ -7085,7 +7539,7 @@ const ABLSPIEL = (() => {
   /* der Knopf auf jeder Karte eines Ablaufs, vor den Schritten */
   const karte0 = karteDing; karteDing = (d, wo) => { const h = karte0(d, wo); if (S.tour || !geht(d)) return h; return h.replace('<h4>Schritte</h4>', `<button class="haupt absp-k" data-do="ablS:${d}">Durchspielen${ico('play')}</button><h4>Schritte</h4>`); };
   BEW.push(() => {
-    ACT.ablS = n => start(n); ACT.ablW = n => start(ABO[n]); ACT.ablH = n => halt(n);
+    ACT.ablS = n => start(n); ACT.ablW = n => start(ABO[n]); ACT.ablH = n => halt(n); ACT.ablZ = h => { if (TR) tourEnde(true); oeffnen(h); };
     const m0 = tourMenue; tourMenue = () => { m0(); const p = document.querySelector('#fenster .pl'); if (p && AB) p.insertAdjacentHTML('beforeend', `<button data-do="ablM">${sym('route', C.blau)}<span>Ein Ablauf<small>${AB.k.filter(q => !q[6] && q[2].length).length.toLocaleString('de-DE')} zum Durchspielen: such dir einen aus</small></span></button>`); };
     ACT.ablM = () => { zuF(); if (TR) tourEnde(true); oeffnen('netz', 1); };
     /* wer einen Namen so sucht, wie er im Katalog der App steht („->“, „>“, „problem_gemeldet“, „Paie-Signal“), findet ihn auch in der Schreibweise der Seite */
@@ -7093,6 +7547,8 @@ const ABLSPIEL = (() => {
   });
   return { geht, lies, start, halt };
 })();
+
+await atme();
 
 /* ---------- Bezugsminute: der Montag als Probe ----------
    Ein fester Prüf-Fall, der gleich bleibt, auch wenn sich die Daten des Tages ändern.
@@ -7209,7 +7665,7 @@ const BEZUG = (() => {
   const bettDa = b => (!!KA[b] && !!KA[b].bett && KA[b].bett.art === 'belegt') || (!b && !!D.bett && D.bett.vergeben === true);
   const bettWort = b => { const L = lauf(); if (b && !L.fahrtDa) return bettDa(1) ? 'vergeben' : 'nicht gelesen'; if (!L.fahrtDa || !b !== !L.b) return D.bett.stand === 'pruefen' ? 'zu prüfen (' + D.bett.gruende.join(', ') + ')' : D.bett.kandidat ? 'nach der Regel der App nötig, ' + (D.bett.vergeben ? 'vergeben' : 'nicht vergeben') + ' (' + D.bett.gruende.join(', ') + ')' : 'nach der Regel der App nicht nötig';
     const g = typeof KOSTEN !== 'undefined' && KOSTEN.bettKurz ? KOSTEN.bettKurz() : 'Fahrt über 3 Std. oder 400 km'; return bettNoetig(L) ? (bettDa(L.b) ? `vergeben (nötig: ${g})` : `zu suchen, nötig (${g})`) : `nicht nötig (${L.h.fahrt === 'fuss' ? 'Weg' : 'Fahrt'} ${L.N} Min. in der Probe; ein Bett braucht es erst bei: ${g})`; };
-  const stdA = () => stdM(D.summe.minuten);
+  const stdA = () => dauerT(MIN);   /* die Stunden dieser Schicht, dieselben wie in der Zahl oben. Nicht die Änderung der Woche: Steht der Ausfall schon in der App, ist sie 0, und der Satz sagte „0 Std. bleiben in Gefahr“ */
   /* ausfallEcht: Die Abwesenheit steht schon in der App, sie ist keine Annahme. Die Verfügbarkeit kommt aus dem gerechneten Weg, nie aus einem festen Satz. */
   const ANN = D.ausfallEcht ? 'In der App steht schon: ' : 'Angenommen: ', verfOffen = b => { const o = D.optionen[b ? 1 : 0]; return !o || o.zuBestaetigen.some(x => String(x).includes('Verfügbarkeit nicht erklärt')); };
 
@@ -7577,6 +8033,8 @@ BEW.push(() => {
   if (BEZUG.da) LEGX.push(({ pk }) => `<h3 class="grp">Probetag: Zusage, Abfahrt, Stunden</h3><div class="lg">${pk(C.mint, 'gelungen', 'Die Person kommt vor Schichtbeginn an. Die Ankunft ist gerechnet: Abfahrt plus Fahrt.')}${pk(C.gelb, 'verspätet', 'Die Person kommt nach Schichtbeginn an. Die verlorenen Minuten stehen dabei.')}${pk(C.blau, 'Ausweichlösung', 'Die erste Person sagt ab, eine andere springt ein.')}${pk(C.rot, 'gescheitert', 'Niemand kann abfahren oder niemand kommt rechtzeitig. Die Stunden der Schicht sind verloren.')}${pk(C.gelb, 'zugesagt, noch nicht machbar', 'Die Person hat Ja gesagt, aber eine Fahrt ist nicht bestätigt. Eine Zusage ist keine Abfahrt.')}${pk(C.mint, 'gesichert, dann geleistet', 'Gesichert: Der Posten ist besetzt. Geleistet: Die Schicht ist zu Ende.')}${pk(C.lila, '(Probe)', 'Eine Annahme der Probe. Sie steht im Protokoll und lässt sich lösen.')}${pk(C.soft, 'nicht gelesen', 'Die App hat dazu nichts gelesen. Das ist kein Ja und kein Nein.')}</div>`);
 });
 
+await atme();
+
 /* ---------- Dokumente in der Stadt: was sie halten, was gerade frei geworden ist ----------
    Daten: ZUSATZ.dok (Bauer `dok`, app: src/modules/planspielFassung/direkt/bauer/dok.js). Fehlt der Block, bleibt die Seite, wie sie ist.
      d[i].w = [[Satz, Ding oder null]] · neu = [{ z Uhrzeit, h Haus, o Ding, t Satz, c Farbe, f frei, w wartet }] · ng = nicht gelesen · ns = für dieses Profil nicht sichtbar
@@ -7601,12 +8059,14 @@ const DOK = (() => {
     if (l.length) setTimeout(() => toast(E(l.length === 1 ? l[0].t : l.length + ' Dokumente sind neu angekommen.'), ['dokumente', 'Ansehen']), spaeter || 0); return l.length;
   }
   /* In der Bühne baut sich die Seite mit jeder Lesung neu auf: gemeldet wird erst, wenn sie zu sehen ist, und nur, was die alte Seite noch nicht gesagt hat. */
-  if (typeof BUEHNE !== 'undefined' && BUEHNE) setTimeout(() => { const A = window.PSDIREKT; if (!A) return; const alt = A.zeig; A.zeig = (v, war) => { alt(v, war); if (!v || !v.s || !Array.isArray(v.s.dokGesagt)) return; gesagt = new Set(v.s.dokGesagt); melden($('toast').hidden ? 0 : 6600); }; }, 0);
+  if (typeof BUEHNE !== 'undefined' && BUEHNE) setTimeout(() => { const A = window.PSDIREKT; if (!A) return; const alt = A.zeig; A.zeig = (v, war, teil) => { const weiter = alt(v, war, teil); if (!v || !v.s || !Array.isArray(v.s.dokGesagt)) return weiter; gesagt = new Set(v.s.dokGesagt); const sagen = () => melden($('toast').hidden ? 0 : 6600); if (!teil) return sagen(); return () => { if (weiter) weiter(); sagen(); }; }; }, 0);
   return { karte, zeig, setzen, da: () => !!Z };
 })();
 { const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo), x = DOK.karte(d), i = h.indexOf('<h4>Gehört zusammen'), j = i < 0 ? h.indexOf('<h4>Handgriffe') : i; return !x ? h : j < 0 ? h + x : h.slice(0, j) + x + h.slice(j); }; }
 BEW.push(() => { ACT.dokumente = DOK.zeig; if (DOK.da()) LEGX.push(({ pk }) => `<h3 class="grp">Dokumente</h3><div class="lg">${pk(C.gelb, 'Wartet auf dieses Dokument', 'Diese Schicht, Person oder dieses Fahrzeug geht erst weiter, wenn das Dokument da und geprüft ist.')}${pk(C.mint, 'Frei geworden', 'Das Dokument ist geprüft und sperrt nicht mehr. Fehlt noch etwas anderes, steht es daneben.')}</div>`); });
 window.DOK = DOK;
+
+await atme();
 
 /* ---------- Handgriffe: der Bildschirm der App, schon am Ding ----------
    Daten: ZUSATZ.gesten (Bauer `gesten`, app: src/modules/planspielFassung/direkt/gesten/form.js). Fehlt der Block, bleibt die Seite, wie sie ist.
@@ -7633,7 +8093,7 @@ const GESTEN = (() => {
     oeffnen(h, Math.min(q.r || 0, HAUS[h].r.length - 1)); const l = HAUS[h].r[S.raum][3], k = q.d ? l.findIndex(d => name(d) === q.d) : -1; if (k >= 0) { S.ding = S.raum + ':' + k; S.seite = Math.floor(k / 60); } else if (q.d) { const d = OBJ.findIndex((o, i) => name(i) === q.d); if (d >= 0) S.karte = d; } S.nah = q.nah || 0; malen({ alles: true }); $('seite').scrollTop = q.y || 0; return true;
   }
   /* ---------- öffnen ---------- */
-  const GRUND = { nicht_offen: 'Dieses Fenster ist für dein Profil nicht offen.', schon_da: 'Das entscheidest du in „Mein Zwilling“. Schließe dafür das Planspiel.' };
+  const GRUND = { nicht_offen: 'Dieses Fenster ist für dein Profil nicht offen.', schon_da: 'Das entscheidest du in „Mein Zwilling“. Schließe dafür das Leitwerk.' };
   const offenZ = i => { const q = Z() && Z().z[i]; return !!q && !q[4]; };
   const auf = i => hin(Z() && Z().z[i]);
   let DANACH = null; const sagt = (ok, grund) => !!(DANACH && DANACH(ok, grund));   /* wer die Antwort selbst sagt (leiste.js), gibt danach(ok, grund) mit und 1 zurück ; grund „still“: keine Antwort, „datei“: ohne die App geöffnet */
@@ -7661,11 +8121,11 @@ const GESTEN = (() => {
     if (o.a === 'uhr') return 'Ein Ablauf. Hier siehst du seine Schritte; erledigt wird jeder Schritt bei dem, der dran ist.';
     if (o.a === 'werkzeug') return 'Dieses Teil ist noch nicht gebaut. Deshalb gibt es noch keinen Handgriff.';
     if (o.z === 's') return 'Hier ist gerade nichts zu tun.';
-    return 'Nur zum Ansehen: Diese Karte gehört zum Planspiel und hat kein eigenes Fenster in der App.';
+    return 'Nur zum Ansehen: Diese Karte gehört zum Leitwerk und hat kein eigenes Fenster in der App.';
   }
   function karte(d) {
     const o = OBJ[d], z = Z(), l = ziele(d), w = grund(d);
-    if (o.h.length && l) { const da = l.filter(i => i != null && offenZ(i)), zu = o.h.filter((t, i) => l[i] != null && !offenZ(l[i])), wo = [...new Set(l.filter(i => i != null && !offenZ(i)).map(i => z.z[i][1]))], suche = da.some(i => !z.z[i][2]); return `<h4>Handgriffe</h4>${da.length ? `<div class="dinge ohne">${o.h.map((t, i) => (l[i] == null || !offenZ(l[i]) ? '' : knopf(`geste:${d}:${i}`, t, l[i], C.mint))).join('')}</div>` : ''}${zu.length ? `<p class="kleinp">${da.length ? 'Nicht bei dir' : 'Das macht ein anderes Profil'}: ${zu.join(', ')} (${wo.map(w => '„' + w + '“').join(', ')}).</p>` : ''}${suche ? `<p class="kleinp">Steht das Fenster nicht schon richtig, suchst du dort: ${o.n}.</p>` : ''}`; }
+    if (o.h.length && l) { const da = l.filter(i => i != null && offenZ(i)), zu = o.h.filter((t, i) => l[i] != null && !offenZ(l[i])), wo = [...new Set(l.filter(i => i != null && !offenZ(i)).map(i => z.z[i][1]))], suche = da.some(i => !z.z[i][2]); return `<h4>Handgriffe</h4>${WIEDER.karte(d)}${da.length ? `<div class="dinge ohne">${o.h.map((t, i) => (l[i] == null || !offenZ(l[i]) ? '' : knopf(`geste:${d}:${i}`, t, l[i], C.mint))).join('')}</div>` : ''}${zu.length ? `<p class="kleinp">${da.length || WIEDER.hat(d) ? 'Nicht bei dir' : 'Das macht ein anderes Profil'}: ${zu.join(', ')} (${wo.map(w => '„' + w + '“').join(', ')}).</p>` : ''}${suche ? `<p class="kleinp">Steht das Fenster nicht schon richtig, suchst du dort: ${o.n}.</p>` : ''}`; }
     if (o.h.length) return null;
     const g = w ? w[0] : eigen(d);
     return `<h4>Handgriffe</h4><p class="kleinp">${g}</p>${w && offenZ(w[1]) ? `<div class="dinge ohne">${knopf('gschau:' + d, 'In der App ansehen', w[1], C.soft)}</div>` : ''}`;
@@ -7680,6 +8140,8 @@ BEW.push(() => {
   const warte = () => (window.FERTIG ? GESTEN.zurueck() : setTimeout(warte, 60)); setTimeout(warte, 80);
 });
 window.GESTEN = GESTEN;
+
+await atme();
 
 /* ---------- Leiste links: das Menü der App ----------
    Liegt die Seite in der App, liest sie deren Menü (gleiche Adresse, nur ansehen): dieselben Einträge, dieselben Namen, dieselbe Reihenfolge,
@@ -7746,7 +8208,7 @@ const LEISTE = (() => {
   function ruhe() { clearTimeout(UHR); AUF = null; stand(); schild(null); hoerbar(''); }
   function auf(k) {
     const q = L.find(x => x.k === k); if (!q) return; const nein = t => { menueZu(); ruhe(); toast(t, null, 'w'); return true; };
-    if (q.v === HIER) { menueZu(); ruhe(); return toast('Du bist schon hier: Das Planspiel liegt in „Mein digitaler Zwilling“.', $('zurApp') ? ['modulZu', 'Planspiel schließen'] : null, 'w'); }
+    if (q.v === HIER) { menueZu(); ruhe(); return toast('Du bist schon hier: Das Leitwerk liegt in „Mein digitaler Zwilling“.', $('zurApp') ? ['modulZu', 'Leitwerk schließen'] : null, 'w'); }
     $('toast').hidden = true; clearTimeout(UHR); AUF = k; leuchten(); schild(k, true); hoerbar(q.n + ' öffnet …');
     nachBild(() => { if (AUF === k) GESTEN.hin(['/' + q.v, q.n, 0], (ok, grund) => {
       if (AUF !== k) return true;
@@ -7776,6 +8238,8 @@ BEW.push(() => {
 });
 window.LEISTE = LEISTE;
 
+await atme();
+
 /* ---------- ZEITNEU: Die offene Karte einer Schicht bleibt offen, wenn sich ihre Uhrzeit ändert, und sagt es (K11, 3 von 3 Mal ging sie wortlos zu) ----------
    Dieselbe Schicht: gleiche Karte im selben Haus, gleicher Ort, gleicher Tag und dieselbe Kennung `kn` (Kasten und Tag, von der App). Ohne `kn` (ältere App) gilt die Regel über den Namen (e1-direkt.js, reinD).
    Der Satz bleibt stehen, bis die Karte zugeht. */
@@ -7796,6 +8260,8 @@ const ZEITNEU = (() => {
 { const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo), x = ZEITNEU.karte(d); if (!x) return h; const i = h.indexOf('<div class="kv">'); return i < 0 ? x + h : h.slice(0, i) + x + h.slice(i); }; }
 BEW.push(() => { const act0 = act; act = s => { if (s === 'dingZu' || s === 'raus') ZEITNEU.zu(); return act0(s); }; });
 window.ZEITNEU = ZEITNEU;
+
+await atme();
 
 /* ---------- Vergangene Wochen (L8): die ganze Stadt in einer der zwölf Wochen davor, nur zum Lesen ----------
    Daten: ZUSATZ.woche (Bauer `bau-zeitreise`, app: src/modules/planspielFassung/direkt/bauer/zeitreise.js). Fehlt der Block, bleibt die Seite, wie sie ist.
@@ -7864,12 +8330,14 @@ const BESUCH = (() => {
   szene = () => (WOCHE.an() ? WOCHE.sz() : (S.modus === 3 && !S.live && VORAUSK.szene()) || a());   /* Vorschau: vom Haus, das handeln muss, zur Baustelle in Gefahr */
   boden = (...x) => WOCHE.mit(() => b(...x)); schilder = (...x) => { WOCHE.mit(() => c(...x)); if (WOCHE.an()) WOCHE.schildZahl(); }; werte = () => (WOCHE.an() ? WOCHE.werte() : d()); zeitleiste = () => { e(); if (WOCHE.an()) $('zeit').hidden = true; };
   oeffnen = (k, r) => { if (!WOCHE.an()) return f(k, r); S.wo = k; malen({ alles: true, oben: true }); };
-  const RAUS = new Set(['modus', 'fall', 'fallId', 'stufe', 'fakt', 'live', 'sim', 'sim2', 'profil', 'tourFall', 'tourMot', 'tour', 'motor', 'bezug', 'pr', 'einst', 'einstAlle', 'folgen', 'autopilot', 'auto', 'ding', 'dingX', 'tag', 'verl', 'hor', 'los', 'vonvorn']);
+  const RAUS = new Set(['modus', 'fall', 'fallId', 'stufe', 'fakt', 'live', 'sim', 'sim2', 'profil', 'tourFall', 'tourStadt', 'tourMot', 'tour', 'motor', 'bezug', 'pr', 'einst', 'einstAlle', 'folgen', 'autopilot', 'auto', 'ding', 'dingX', 'tag', 'verl', 'hor', 'los', 'vonvorn']);
   act = s => { if (WOCHE.an() && RAUS.has(s.split(':')[0])) WOCHE.zurueck(1); if (s === 'modus:1' && S.modus !== 1 && S.vf === NF - 1) S.vf = VERLAUFK.anfang(); return g(s); };   /* der Verlauf öffnet am letzten Tag, an dem sich auf einer Baustelle etwas geändert hat */
   pVerlauf = () => { let t = h(); t = t.replace('<!--davor-->', WOCHE.da() ? '<button data-do="woche:0">Wochen davor</button>' : ''); return t.replace('<!--besuch-->', () => (BESUCH.neu().length ? BESUCH.zeile() : '')).replace('<!--besuch2-->', () => (BESUCH.neu().length ? '' : BESUCH.zeile())); }; }
 TAFEL.unshift([() => WOCHE.an() && !S.haus && !S.einst, () => WOCHE.tafel()]); SIGX.push(() => (WOCHE.an() ? 'W' + S.woche + (S.wo || '') : ''));
 BEW.push(() => { Object.assign(ACT, { woche: n => WOCHE.geh(n), wochZu: () => WOCHE.zurueck(), wochWo: (n, v, w, s) => { S.wo = s.slice(7); malen({ alles: true, oben: true }); }, besuch: () => BESUCH.zeig() }); if (WOCHE.da()) LEGX.push(({ pk }) => `<h3 class="grp">Vergangene Wochen</h3><div class="lg">${pk(C.mint, 'Fertig', 'Jede Schicht der Baustelle ist gearbeitet, ihr Leistungsnachweis angenommen.')}${pk(C.gelb, 'Noch offen', 'Etwas fehlt noch, zum Beispiel ein Leistungsnachweis.')}${pk(C.rot, 'Nicht gearbeitet', 'Bei mindestens einer Schicht steht: nicht durchgeführt.')}</div>`); });
 window.WOCHE = WOCHE; window.BESUCH = BESUCH;
+
+await atme();
 
 /* ---------- Die Daten eines Fakts (L16): passiert, gemeldet, eingetragen, gültig ----------
    Daten: ZUSATZ.daten (Bauer `bau-zeitreise`). d[Nummer in OBJ] = [[Name, z, Text, Zusatz] …] ; z: da · leer (Feld leer) · nie (hält die App nicht fest) · ng (nicht gelesen).
@@ -7883,6 +8351,10 @@ const FAKTD = (() => {
 })();
 { const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo), x = FAKTD.karte(d); if (!x) return h; const i = ['<h4>Bedingungen', '<h4>Weg der Stunde', '<h4>Schritte', '<div class="frz">'].map(q => h.indexOf(q)).filter(q => q >= 0).sort((p, q) => p - q)[0]; return i == null ? h + x : h.slice(0, i) + x + h.slice(i); }; }
 window.FAKTD = FAKTD;
+/* Was an dieser Schicht korrigiert wurde, steht gleich unter den Daten des Fakts (korrektur.js) */
+{ const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo), x = KORREKTUR.karte(d); if (!x) return h; const i = ['<h4>Bedingungen', '<h4>Weg der Stunde', '<h4>Schritte', '<div class="frz">'].map(q => h.indexOf(q)).filter(q => q >= 0).sort((p, q) => p - q)[0]; return i == null ? h + x : h.slice(0, i) + x + h.slice(i); }; }
+
+await atme();
 
 /* ---------- SIEBEN: Die sieben Antworten einer Sache (INFO-STANDARD.md, C2-PREMIUM-MENUES) ----------
    Was, wen, wann, warum, was sonst passiert, was tun und wer, woher. Gehört die Sache zu einem Fall mit seiner Lage (D2.f[i].lage, direkt/faelle/lage.js), spricht die App.
@@ -7927,7 +8399,7 @@ const SIEBEN = (() => {
   /* ---------- Das Blatt zum Ergänzen ---------- */
   function blatt(titel, d, satz, zuerst) {
     const o = d == null ? null : OBJ[d], l = o ? L(o.h).map((t, i) => [t, i]).filter(([, i]) => !GESTEN.da() || GESTEN.ziel(d, i) != null).sort((x, y) => (y[0] === zuerst) - (x[0] === zuerst)).slice(0, 4) : [];
-    return fenster(titel, `<p>${satz}</p>${o && o.v && o.v !== 'Du' ? `<p>Eintragen kann es: ${o.v}.</p>` : ''}${l.length ? `<h3 class="grp">In der App öffnen</h3><div class="dinge ohne">${l.map(([t, i]) => `<button data-do="geste:${d}:${i}">${ico('hand')}${ohneP(t)}</button>`).join('')}</div>` : '<p class="kleinp">Zu dieser Sache kennt das Planspiel kein eigenes Fenster in der App.</p>'}<div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`);
+    return fenster(titel, `<p>${satz}</p>${o && o.v && o.v !== 'Du' ? `<p>Eintragen kann es: ${o.v}.</p>` : ''}${l.length ? `<h3 class="grp">In der App öffnen</h3><div class="dinge ohne">${l.map(([t, i]) => `<button data-do="geste:${d}:${i}">${ico('hand')}${ohneP(t)}</button>`).join('')}</div>` : '<p class="kleinp">Zu dieser Sache kennt das Leitwerk kein eigenes Fenster in der App.</p>'}<div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`);
   }
   ACT.dkFehlt = (n, v, w) => { const ref = /^\d+$/.test(v) ? +v : v, k = DK.von(ref); if (!k) return; const d = k.sd ?? (typeof ref === 'number' ? ref : null); if (/^f\d+$/.test(w)) { const q = DK.luecken(k)[+w.slice(1)]; return q && blatt(`${q.l.join(', ')}: nicht eingetragen`, d, `${q.wo}. Danach steht es auch hier.`); } const f = d != null && fall(d), x = f && f.lage && L(f.lage.fehlt).find(y => y.frage === w); return blatt(`${FEHLT[w]}: nicht eingetragen`, d, 'Die App hat dazu nichts gelesen. Sobald es dort steht, steht es auch hier.', x && x.geste); };
   /** Ein Ort der App aus D1.inf („/?ort=…“): über den Weg der App, nie als roher Link */
@@ -7935,6 +8407,8 @@ const SIEBEN = (() => {
   return { von, html, info, fall, griff, NAME };
 })();
 window.SIEBEN = SIEBEN;   // für die Probe (abnahme/test-35)
+
+await atme();
 
 /* ---------- DK: Die Karte einer Sache (INFO-STANDARD.md, C2-PREMIUM-MENUES) ----------
    Eine Karte sagt zuerst, was jetzt ist und was als Nächstes kommt, dann wer, wann, womit, und was fehlt. Alles andere, was die App weiß, steht darunter hinter „Alles dazu“: Nichts ist weg.
@@ -8038,7 +8512,7 @@ const DK = (() => {
     r.push(reihe('Diese Woche', (W.length ? woche(W, q => (q[0].von == null ? 'Schicht' : uhr(q[0].von)) + (q.length > 1 ? ' +' + (q.length - 1) : '')) : '') + block(W.length ? `${zahl(W.length, 'Schicht', 'Schichten')}, ${(Math.round(sum * 100) / 100).toLocaleString('de-DE')} Std. geplant` : 'Keine Schicht geplant'))); const pb = I.pM(m.n).flatMap(d => L(OBJ[d].b)), pz = (x, n, weg) => { const q = pb.find(y => x.test(y[0])); if (q) r.push(reihe(n, gross(ohneP(q[0].replace(weg, ''))), /^[xw]$/.test(q[1]) ? q[1] : '')); return q; }; if (!pz(/Vertragsstunden/, 'Vertrag', /^Vertragsstunden: /)) F.push(nicht('Stunden im Vertrag', 'In der App in den Stammdaten nachsehen')); pz(/^Urlaub/, 'Urlaub', /^Urlaub:? ?/); angaben(pb, PERSR, r, F, 'In der App bei der Person ergänzen'); pz(/^PSA vor/, 'Schutzausrüstung', /^PSA vor der Schicht: /);
     const wk = L(I.pW.get(i)); if (wk.length) r.push(reihe('Fahrzeug', wk.map(lW).join('')));
     const bt = L(I.pB.get(i)); if (bt.length) r.push(reihe('Bett', bt.map(d => block(lnk(d, OBJ[d].u, OBJ[d].z), ohneP((OBJ[d].g || '').split('. ').pop()))).join(''))); 
-    { const D0 = L(I.pD.get(i)), D = D0.filter(d => !med(d)), s = D.filter(d => /^[xw]$/.test(OBJ[d].z)), kn = d => OBJ[d].n.replace(/ ?[–-] ?[^–-]*$/, '').replace(new RegExp(' von ' + m.n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'), ''); if (D.length) r.push(reihe('Nachweise', s.slice(0, 4).map(d => block(lnk(d, kn(d), OBJ[d].z), ohneP(OBJ[d].g))).join('') + block(s.length ? (D.length > s.length ? `${zahl(D.length - s.length, 'weiterer ist', 'weitere sind')} in Ordnung${s.length > 4 ? `, ${s.length - 4} weitere brauchen etwas` : ''}` : '') : `${zahl(D.length, 'Nachweis liegt', 'Nachweise liegen')} vor, keiner braucht etwas`), s.some(d => OBJ[d].z === 'x') ? 'x' : '')); else if (!D0.length) F.push(nicht('Nachweise', 'In der Personalakte hinterlegen')); if (D.length < D0.length) r.push(reihe('Medizinisch', 'Zeigt das Planspiel nicht')); }
+    { const D0 = L(I.pD.get(i)), D = D0.filter(d => !med(d)), s = D.filter(d => /^[xw]$/.test(OBJ[d].z)), kn = d => OBJ[d].n.replace(/ ?[–-] ?[^–-]*$/, '').replace(new RegExp(' von ' + m.n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'), ''); if (D.length) r.push(reihe('Nachweise', s.slice(0, 4).map(d => block(lnk(d, kn(d), OBJ[d].z), ohneP(OBJ[d].g))).join('') + block(s.length ? (D.length > s.length ? `${zahl(D.length - s.length, 'weiterer ist', 'weitere sind')} in Ordnung${s.length > 4 ? `, ${s.length - 4} weitere brauchen etwas` : ''}` : '') : `${zahl(D.length, 'Nachweis liegt', 'Nachweise liegen')} vor, keiner braucht etwas`), s.some(d => OBJ[d].z === 'x') ? 'x' : '')); else if (!D0.length) F.push(nicht('Nachweise', 'In der Personalakte hinterlegen')); if (D.length < D0.length) r.push(reihe('Medizinisch', 'Zeigt das Leitwerk nicht')); }
     const A = L(I.pA.get(i)).filter(d => /^[xw]$/.test(OBJ[d].z)), an = o => { const t = ohneP(((o.q && o.q[0]) || '').replace(/, Vorschlag.*$/, '')); return / – /.test(o.n) ? o.n.split(' – ')[0] + (t ? ', ' + t : '') : 'Tankgeld' + (t ? ', ' + t : ''); }; if (A.length) r.push(reihe('Antrag', A.map(d => block(lnk(d, an(OBJ[d]), OBJ[d].z), ohneP(OBJ[d].g))).join(''), 'w'));
     const T = L(I.pBel.get(i)).filter(d => /^[xw]$/.test(OBJ[d].z)); if (T.length) r.push(reihe('Tankbelege', T.length === 1 ? lnk(T[0], ohneP(OBJ[T[0]].g), OBJ[T[0]].z) : block(lnk(T[0], zahl(T.length, 'Beleg fehlt oder wartet', 'Belege fehlen oder warten'), OBJ[T[0]].z), 'Der erste: ' + ohneP(OBJ[T[0]].g))));
     const pI = infR(I.pM(m.n).find(d => SIEBEN.info(d, 'i').length)); if (pI) r.push(...pI.r);
@@ -8073,9 +8547,12 @@ const DK = (() => {
   }
   /* ---------- Unterlagen, Belege, Anträge, Betten, Projekte ---------- */
   const inZeit = (i, a, b) => L(idx().pS.get(i)).filter(s => s.t >= a && s.t <= b);
+  /* Eine gemeinsame Ursache ist EINE Zeile („80 Kosten ohne Baustelle“). Was dahinter liegt, schickt die App als `gl`: [Name, Grund, Frist]. Hier stehen die ersten, das Fenster zeigt alle. */
+  const glL = d => L(OBJ[d] && OBJ[d].gl).filter(x => x && x[0]), glZ = x => block(ohneP(x[0]), [x[1] && ohneP(x[1]), x[2] && 'Frist ' + ohneP(x[2])].filter(Boolean).join(' · ')), glR = d => { const l = glL(d); return l.length ? reihe('Dahinter', l.slice(0, 4).map(glZ).join('') + (l.length > 4 ? `<button class="dkl dkalle" data-do="dkAlle:${d}">Alle ${l.length} ansehen${ico('next')}</button>` : '')) : null; };
+  ACT.dkAlle = (n, v, w) => { const d = +v, l = glL(d), bis = Math.max(100, +w || 0); if (!l.length) return; const y = $('fenster').open ? $('fenster').scrollTop : 0; fenster(ohneP(OBJ[d].n), `<p>${ohneP(gross(OBJ[d].g || 'Eine gemeinsame Ursache'))}. ${zahl(l.length, 'Sache liegt', 'Sachen liegen')} dahinter.</p><div class="dkliste">${l.slice(0, bis).map(glZ).join('')}</div>${l.length > bis ? `<button class="mini" data-do="dkAlle:${d}:${bis + 200}">Weitere ${Math.min(200, l.length - bis)} zeigen</button>` : ''}`); if (y) $('fenster').scrollTop = y; };
   function rest(d) {
-    const o = OBJ[d], I = idx(), F = [], r = [], m = I.maL(o), b = I.bsL(o), q = L(o.q), wer = m.length ? reihe('Person', m.map(i => lM(i)).join('')) : null, wo = b.length ? reihe('Baustelle', b.slice(0, 6).map(lB).join('') + (b.length > 6 ? klein(`und ${b.length - 6} weitere`) : '')) : null, sorge = o, sch = o.l.filter(x => typeof x === 'number' && I.je.has(x)).map(x => I.je.get(x)), sR = sch.length ? reihe('Schicht', [...new Set(sch)].slice(0, 4).map(s => lS(s)).join('')) : null, sN = m.length ? L(I.pS.get(m[0])).filter(kommt) : [], a = { wen: [m.length ? m.slice(0, 3).map(i => MA[i].n).join(', ') + (m.length > 3 ? ` und ${m.length - 3} weitere` : '') : '', /^(ausweis|mappe)$/.test(o.a) ? sN.length ? zahl(sN.length, 'kommende Schicht', 'kommende Schichten') : m.length && 'keine kommende Schicht' : '', !m.length && b.length ? b.slice(0, 2).map(i => BS[i].n).join(', ') + (b.length > 2 ? ` und ${b.length - 2} weitere` : '') : '', o.s && /^(blatt|plan)$/.test(o.a) ? std(o.s) : ''].filter(Boolean).join(', ') }, inf = infR(d), hatR = n => L(o.b).some(x => RESTR.find(q => q[0] === n)[1].test(x[0])), E = (jetzt, dazu, qu) => { angaben(L(o.b), RESTR, r, F, 'In der App an dieser Sache ergänzen'); if (inf) { r.push(...inf.r); inf.fehlt.forEach(n => F.push(nicht(n, 'In der App an dieser Sache eintragen'))); } return mitOrt({ a, jetzt, dazu, sorge, sd: d, r, F, q: qu }, inf); };
-    if (o.a === 'ausweis' || o.a === 'mappe') { if (med(d)) { return { jetzt: 'Medizinische Unterlage: Ihren Inhalt zeigt das Planspiel nicht', dazu: '', sorge: null, r: [wer], F: [], q: 'Personalakte', zu: 1 }; } const nx = m.length ? L(I.pS.get(m[0])).find(kommt) : null; r.push(wer); const gp = L(o.b).find(x => /^Geprüft/.test(x[0])); if (gp) r.push(reihe('Geprüft', gp[1] === 'ok' ? 'ja' : 'noch nicht', gp[1] === 'ok' ? '' : 'w')); if (nx) r.push(reihe('Nächste Schicht', block(lB(nx.b) + lS(nx)))); if (/^Pflicht|^Freiwillig/.test(q[0] || '')) r.push(reihe('Art', q[0])); const vl = q.find(x => /^Verlangt für /.test(x || '')); if (vl) r.push(reihe('Verlangt für', gross(ohneP(vl.split('. ')[0].replace(/^Verlangt für /, ''))))); else F.push(nicht('Für welche Funktion er verlangt wird', 'In der App bei den Dokumenttypen nachsehen')); return E(gross(ohneP(o.g || o.k || 'Stand nicht eingetragen')), q[1] || '', 'Personalakte und Fuhrpark'); }
+    const gR = glR(d), o = OBJ[d], I = idx(), F = [], r = gR ? [gR] : [], m = I.maL(o), b = I.bsL(o), q = L(o.q), wer = m.length ? reihe('Person', m.map(i => lM(i)).join('')) : null, wo = b.length ? reihe('Baustelle', b.slice(0, 6).map(lB).join('') + (b.length > 6 ? klein(`und ${b.length - 6} weitere`) : '')) : null, sorge = o, sch = o.l.filter(x => typeof x === 'number' && I.je.has(x)).map(x => I.je.get(x)), sR = sch.length ? reihe('Schicht', [...new Set(sch)].slice(0, 4).map(s => lS(s)).join('')) : null, sN = m.length ? L(I.pS.get(m[0])).filter(kommt) : [], a = { wen: [m.length ? m.slice(0, 3).map(i => MA[i].n).join(', ') + (m.length > 3 ? ` und ${m.length - 3} weitere` : '') : '', /^(ausweis|mappe)$/.test(o.a) ? sN.length ? zahl(sN.length, 'kommende Schicht', 'kommende Schichten') : m.length && 'keine kommende Schicht' : '', !m.length && b.length ? b.slice(0, 2).map(i => BS[i].n).join(', ') + (b.length > 2 ? ` und ${b.length - 2} weitere` : '') : '', o.s && /^(blatt|plan)$/.test(o.a) ? std(o.s) : ''].filter(Boolean).join(', ') }, inf = infR(d), hatR = n => L(o.b).some(x => RESTR.find(q => q[0] === n)[1].test(x[0])), E = (jetzt, dazu, qu) => { angaben(L(o.b), RESTR, r, F, 'In der App an dieser Sache ergänzen'); if (inf) { r.push(...inf.r); inf.fehlt.forEach(n => F.push(nicht(n, 'In der App an dieser Sache eintragen'))); } return mitOrt({ a, jetzt, dazu, sorge, sd: d, r, F, q: qu }, inf); };
+    if (o.a === 'ausweis' || o.a === 'mappe') { if (med(d)) { return { jetzt: 'Medizinische Unterlage: Ihren Inhalt zeigt das Leitwerk nicht', dazu: '', sorge: null, r: [wer], F: [], q: 'Personalakte', zu: 1 }; } const nx = m.length ? L(I.pS.get(m[0])).find(kommt) : null; r.push(wer); const gp = L(o.b).find(x => /^Geprüft/.test(x[0])); if (gp) r.push(reihe('Geprüft', gp[1] === 'ok' ? 'ja' : 'noch nicht', gp[1] === 'ok' ? '' : 'w')); if (nx) r.push(reihe('Nächste Schicht', block(lB(nx.b) + lS(nx)))); if (/^Pflicht|^Freiwillig/.test(q[0] || '')) r.push(reihe('Art', q[0])); const vl = q.find(x => /^Verlangt für /.test(x || '')); if (vl) r.push(reihe('Verlangt für', gross(ohneP(vl.split('. ')[0].replace(/^Verlangt für /, ''))))); else F.push(nicht('Für welche Funktion er verlangt wird', 'In der App bei den Dokumenttypen nachsehen')); return E(gross(ohneP(o.g || o.k || 'Stand nicht eingetragen')), q[1] || '', 'Personalakte und Fuhrpark'); }
     if (o.a === 'blatt') { r.push(wo, wer, sR); if (o.v) r.push(reihe('Kommt von', L(I.name.get(o.v)).length === 1 ? lM(I.name.get(o.v)[0]) : o.v)); const a = L(o.b).filter(x => /^[xw]$/.test(x[1])); if (a.length) r.push(reihe('Fehlt noch', a.slice(0, 7).map(x => block(ohneP(x[0]))).join(''), a.some(x => x[1] === 'x') ? 'x' : 'w')); return E(gross(ohneP(o.g || (o.k || '').split(' · ').pop() || q[1])), o.s ? std(o.s) : '', 'Leistungsnachweise und Bestätigungen'); }
     if (o.a === 'beleg') { r.push(wer, wo); if (q[0]) r.push(reihe('Fahrt', ohneP(q[0].replace(/^Fahrt am /, '').replace(/, Vorschlag.*$/, '')))); if (q[1]) r.push(reihe('Geld', ohneP(q[1]))); if (q[2]) r.push(reihe('Beleg', ohneP(q[2]))); angaben(L(o.b), TANKR, r, F, 'In der App am Tankbeleg ergänzen'); if (!L(o.b).some(x => TANKR[0][1].test(x[0]))) F.push(nicht('Tankstelle und Umweg', 'Auf dem Beleg in der App nachsehen')); return E(gross(ohneP(o.g || q[1] || '')), '', 'Kraftstoff'); }
     if (o.a === 'brief') { r.push(wer); if (/^Fahrt/.test(q[0] || '')) { r.push(wo, reihe('Fahrt', ohneP(q[0].replace(/^Fahrt (am )?/, '')))); if (q[1]) r.push(reihe('Stand', ohneP(q[1]))); angaben(L(o.b), TANKR, r, F, 'In der App am Tankbeleg ergänzen'); return E(gross(ohneP(o.g || o.k)), '', 'Kraftstoff'); } const t = (q[0] || '').match(/\d\d\.\d\d\.\d{4}/g); if (t) { r.push(reihe('Zeitraum', t[0] === t[t.length - 1] ? t[0] : `${t[0]} bis ${t[t.length - 1]}`)); if (m.length) { const s = inZeit(m[0], isoT(t[0]), isoT(t[t.length - 1])); r.push(reihe('Trifft', s.length ? block(s.slice(0, 5).map(x => lS(x)).join(''), 'Diese Schichten brauchen Ersatz, wenn du Ja sagst') : 'Keine gelesene Schicht in diesem Zeitraum', s.length ? 'w' : '')); } } else F.push(nicht('Zeitraum', 'In der App bei der Person nachfragen')); if (q[1]) r.push(reihe('Gestellt', ohneP(q[1].replace(/^Gestellt am /, '')))); return E(gross(ohneP(o.g || o.k)), '', 'Anträge und Wochenplan'); }
@@ -8113,7 +8590,7 @@ const DK = (() => {
   function ordne(h, d) {
     const k = von(d); if (!k) return h; const t = document.createElement('template'); t.innerHTML = h; const q = t.content, kopf = q.querySelector('.dkopf'); if (!kopf) return h; if (k.zu) { while (kopf.nextSibling) kopf.nextSibling.remove(); kopf.insertAdjacentHTML('afterend', html(d, k)); return zurueck() + t.innerHTML; }
     const teile = []; let a = null; [...q.children].slice([...q.children].indexOf(kopf) + 1).forEach(e => { if (e.tagName === 'H4' || !a || (a.h && (e.matches('button.haupt,.wwk,.tun')))) { a = { h: e.tagName === 'H4' ? e.textContent : '', l: [] }; teile.push(a); if (!a.h) { a.l.push(e); a = null; return; } } a.l.push(e); });
-    const vorn = [], hinten = []; teile.forEach(x => (/^Handgriffe/.test(x.h) || /Probleme auf dieser Schicht|^Wartet auf dieses Dokument|^Frei geworden/.test(x.h) || (!x.h && x.l[0].matches('button,.tun,[data-do]')) ? vorn : hinten).push(...x.l));
+    const vorn = [], hinten = []; teile.forEach(x => (/^Handgriffe/.test(x.h) || /Probleme auf dieser Schicht|^Wartet auf dieses Dokument|^Frei geworden|^Korrigiert/.test(x.h) || (!x.h && x.l[0].matches('button,.tun,[data-do]')) ? vorn : hinten).push(...x.l));
     const cp = q.querySelector('.chip'); if (cp && cp.lastChild) cp.lastChild.textContent = wort(k.sd ?? d, OBJ[d].z);
     const box = document.createElement('div'); box.innerHTML = html(d, k); { const e = box.querySelector('.dkeins'), g = e && /^\d+$/.test(e.dataset.do.split(':')[1] || '') ? e.dataset.do : ''; if (e) vorn.concat(hinten).forEach(x => { [x, ...x.querySelectorAll('.haupt')].forEach(y => { if (y.classList.contains('haupt')) y.classList.replace('haupt', 'neben'); }); const b = g && x.querySelector(`[data-do="${g}"]`); if (b) b.remove(); }); for (let i = vorn.length - 1; i > 0; i--) if (vorn[i].matches('.dinge.ohne') && !vorn[i].children.length) { if (vorn[i - 1].tagName === 'H4' && !vorn[i + 1]) vorn.splice(i - 1, 2); else vorn.splice(i, 1); } }
     const mehr = SIEBEN.info(d, 'm').filter(x => x.k !== 'ursache'); if (mehr.length) hinten.unshift(...(() => { const b = document.createElement('div'); b.innerHTML = `<h4>Was die App noch weiß</h4><dl class="dkmd">${mehr.map(x => `<div><dt>${x.name}</dt><dd>${x.t}</dd></div>`).join('')}</dl>`; return [...b.children]; })());
@@ -8128,6 +8605,8 @@ const DK = (() => {
   return { luecken, tagT, tag: () => tagVon(JZ()), von, html, haus, zurueck: () => (/^(ma|bs)\./.test(S.haus) && !S.ding && S.karte < 0 ? zurueck() : ''), idx, ordne };
 })();
 window.DK = DK;   // für die Probe (abnahme/test-35)
+
+await atme();
 
 /* ---------- FADEN: Die Geschichte jeder Sache, bis jetzt (Rezept vom 22.12., Zeilen 7.10, 7.13, I.3, I.8; C2-SPERRE) ----------
    Unter jeder Karte (Sache, Person, Baustelle) stehen bis zu vier Zeilen: was zuletzt passiert ist, was der Zwilling dabei darf, „Was wäre, wenn …“ und bei einer Schicht „In der Stadt“ (alles zusammen auf der Karte).
@@ -8215,7 +8694,7 @@ const FADEN = (() => {
   TAFEL.unshift([() => lichtAn() && !S.haus && !S.einst && !S.auto, lichtTafel]); SIGX.push(() => (S.licht == null ? '' : 'L' + S.licht));
   ACT.licht = (n, v, w, s) => { zuF(); act('modus:0'); Object.assign(S, { haus: '', ding: '', karte: -1, nah: 0, auto: 0, einst: '', folgen: 0, licht: rf(s) }); malen({ alles: true, oben: true }); };
   ACT.lichtZu = () => { const d = S.licht; S.licht = null; act('dk:' + d); };
-  const RAUS = new Set(['modus', 'fall', 'fallId', 'stufe', 'fakt', 'live', 'sim', 'sim2', 'profil', 'tourFall', 'tourMot', 'tour', 'motor', 'bezug', 'folgen', 'auto', 'autopilot', 'woche', 'faelltAus', 'wasWaere', 'los']);
+  const RAUS = new Set(['modus', 'fall', 'fallId', 'stufe', 'fakt', 'live', 'sim', 'sim2', 'profil', 'tourFall', 'tourStadt', 'tourMot', 'tour', 'motor', 'bezug', 'folgen', 'auto', 'autopilot', 'woche', 'faelltAus', 'wasWaere', 'los']);
   BEW.push(() => { const a = act; act = s => { if (S.licht != null && RAUS.has(s.split(':')[0])) S.licht = null; return a(s); }; });
   /* ---------- An jede Karte ---------- */
   const an = (h, ref) => { const x = html(ref); if (!x) return h; const i = h.indexOf('<button class="dkmehr"'); return i < 0 ? h + x : h.slice(0, i) + x + h.slice(i); };
@@ -8223,6 +8702,8 @@ const FADEN = (() => {
   return { von, html, zwilling, wenn, da, dran, szene: lichtSzene, fehlt: UNGELESEN };
 })();
 window.FADEN = FADEN;   // für die Probe (abnahme/test-40)
+
+await atme();
 
 /* ---------- EINVORN: Einstellen beginnt beim Ziel, zeigt höchstens drei Stellen, und jede Sache führt zu ihren Einstellungen (Rezept vom 22.12., Zeilen R.1, R.4, R.6; C2-SPERRE) ----------
    Werte, Wirkung, Rechte und Knöpfe kommen unverändert aus teile/b11-einst.js: Hier wird nur geordnet. Nichts fällt weg, der Rest steht hinter „Mehr“. */
@@ -8265,12 +8746,16 @@ const EINVORN = (() => {
 })();
 window.EINVORN = EINVORN;   // für die Probe (abnahme/test-42)
 
+await atme();
+
 /* ---------- Legende ---------- */
 /* LEGX: f({ st, fg, li, pk, bi }) → HTML eines weiteren Abschnitts der Legende */
 function legende() {
   const st = (a, z, n, t) => `<div class="lz">${Haus.stueck(a, z, 'Mo 07', 40)}<span><b>${n}</b><small>${t}</small></span></div>`, fg = (f, c, n, t) => `<div class="lz"><svg viewBox="-46 -62 92 80" width="42" height="36">${Figur(f, c)}</svg><span><b>${n}</b><small>${t}</small></span></div>`, li = (c, d, n, t) => `<div class="lz"><svg viewBox="0 0 42 20" width="42" height="20"><path d="M3 10H39" stroke="${c}" stroke-width="5" stroke-linecap="round" ${d}/></svg><span><b>${n}</b><small>${t}</small></span></div>`, pk = (c, n, t) => `<div class="lz"><i class="fb" style="background:${c}"></i><span><b>${n}</b><small>${t}</small></span></div>`, bi = (svg, n, t) => `<div class="lz"><svg viewBox="-24 -26 48 34" width="42" height="30">${svg}</svg><span><b>${n}</b><small>${t}</small></span></div>`, person = c => `<ellipse rx="5" ry="2.300" fill="#03101a"/><path d="M-3.600 0V-7.500Q-3.600 -11 0 -11T3.600 -7.500V0Z" fill="${c}"/><circle cy="-14" r="3.200" fill="#f0c39a"/>`;
-  return fenster('Legende', `<p>So liest du die Stadt. Jedes Zeichen bedeutet überall dasselbe.</p><h3 class="grp">Farben</h3><div class="lg">${pk(C.mint, 'Grün', 'erledigt, bestätigt, in Ordnung')}${pk(C.gelb, 'Gelb', 'wartet auf etwas oder jemanden')}${pk(C.rot, 'Rot', 'blockiert, abgesagt oder überfällig')}${pk(C.blau, 'Blau', 'macht der Zwilling oder kommt erst noch')}${pk(C.lila, 'Lila', 'nur Probe, nichts wird geändert')}${pk('#9db4c6', 'Grau', 'ruht oder ist nicht eingetragen')}</div><h3 class="grp">Wer und was unterwegs ist</h3><div class="lg">${fg('mensch', C.mint, 'Person', 'geht zu ihrer Schicht')}${fg('brief', C.gelb, 'Brief', 'Zusage, Absage, Nachricht')}${fg('blatt', C.blau, 'Blatt', 'Plan oder Leistungsnachweis')}${fg('alarm', C.rot, 'Warnung', 'Hier ist etwas passiert')}${fg('wagen', C.gelb, 'Fahrzeug', 'fährt zur Baustelle')}${fg('bus', C.mint, 'Bus', 'Fahrgemeinschaft')}${fg('schluessel', C.gelb, 'Schlüssel', 'Bett oder Zugang')}${fg('paket', C.gelb, 'Paket', 'Material')}${fg('beleg', C.gelb, 'Beleg', 'Tankbeleg')}${fg('rechnung', C.gelb, 'Rechnung', 'Geld kommt oder fehlt')}${fg('hand', C.blau, 'Hand', 'Der Zwilling tut etwas')}${fg('uhr', C.gelb, 'Uhr', 'Eine Frist läuft')}</div><h3 class="grp">In der Stadt</h3><div class="lg">${bi(person(C.mint), 'Mitarbeiter', `Alle ${MA.length} stehen um ihr Haus. Wer heute arbeitet, steht auf der Baustelle.`)}${bi('<path d="M-5 0V-9M5 0V-9" stroke="#dfe9f2" stroke-width="1.8"/><rect x="-8.500" y="-18" width="17" height="9.500" rx="1.500" fill="#ffb547"/>', 'Baustelle in Ruhe', `${BS.length - AKTIV.length} Baustellen ohne Schicht in dieser Woche`)}${bi('<path d="M4 8V-20M4 -20L-14 -12M4 -20L20 -13" stroke="#ffb547" stroke-width="3" fill="none"/>', 'Baustelle mit Kran', `${AKTIV.length} Baustellen dieser Woche. Der Kran bewegt sich, wenn heute dort gearbeitet wird.`)}${bi('<path d="M-15 -4V3L0 11 15 3V-4L0 -12Z" fill="#1d3344"/><path d="M-15 -4L0 -12 15 -4 0 4Z" fill="#33516a"/>', 'Umland', 'Die ruhigen Häuser ringsum sind nur Kulisse. Dort steht kein Vorgang.')}${bi('<path d="M-20 -2L0 -12 20 -2 0 8Z" fill="#35566c" stroke="#61ebc5" stroke-width="2"/><path d="M-12 -2L0 -8 12 -2 0 4Z" fill="#61ebc5"/>', 'Bahnhof', 'Sieben Bahnhöfe. Je mehr Grün, desto mehr Schichten sind durch.')}${bi('<path d="M-14 6V-14" stroke="#c5d8e4" stroke-width="4"/><path d="M-14 -14L16 -8" stroke="#ffcf80" stroke-width="4" stroke-dasharray="7 4"/>', 'Schranke unten', 'Eine Bedingung fehlt. Oben heißt frei.')}${bi('<rect x="-24" y="-14" width="48" height="16" rx="5" fill="#f1ca7e"/><text y="-3" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0a1624" textLength="42" lengthAdjust="spacingAndGlyphs">Dein Platz</text>', 'Dein Platz', 'Das Gebäude deines Profils')}</div><h3 class="grp">In den Gebäuden</h3><div class="lg">${st('schicht', 'ok', 'Schicht', 'Tag und Stand stehen auf dem Schild')}${st('mensch', 'ok', 'Person', 'Die Jacke zeigt den Stand')}${st('helm', 'b', 'Person im Einsatz', 'mit Helm')}${st('bau', 'w', 'Baustelle', 'mit Warnzeichen')}${st('blatt', 'w', 'Leistungsnachweis', 'Rand in der Farbe des Standes')}${st('beleg', 'x', 'Tankbeleg', 'rot: Der Beleg fehlt')}${st('rechnung', 'w', 'Rechnung', 'Kosten und Erlöse')}${st('ausweis', 'ok', 'Nachweis', 'Führerschein und Scheine')}${st('mappe', 'ok', 'Akte', 'Dokument oder Vorgang')}${st('brief', 'w', 'Antrag', 'wartet auf eine Antwort')}${st('paket', 'ok', 'Material', 'Kiste oder Gerät')}${st('signal', 'x', 'Signal', 'Der Zwilling meldet sich')}${st('uhr', 'x', 'Ablauf', 'läuft Schritt für Schritt')}${st('plan', 'b', 'Plan', 'Projekt oder Probe')}</div>${LEGX.map(f => f({ st, fg, li, pk, bi })).join('')}<h3 class="grp">Bedienen</h3><p>Tippe auf ein Gebäude, eine Baustelle, eine Person oder ein Fahrzeug. Zieh die Karte, zoome mit zwei Fingern oder mit Plus und Minus. Beim Hineinzoomen erscheinen alle Namen.</p><p class="fassz"><span>${($('fassung') ? $('fassung').textContent : '').replace(/ · (?=[^·]*$)/, ' ·</span> <span>')}</span></p>`, 'breit');   /* welche Fassung läuft und von wann die Zahlen sind: hier, nicht mehr unten auf dem Schirm */
+  return fenster('Legende', `<p>So liest du die Stadt. Jedes Zeichen bedeutet überall dasselbe.</p><h3 class="grp">Farben</h3><div class="lg">${pk(C.mint, 'Grün', 'erledigt, bestätigt, in Ordnung')}${pk(C.gelb, 'Gelb', 'wartet auf etwas oder jemanden')}${pk(C.rot, 'Rot', 'blockiert, abgesagt oder überfällig')}${pk(C.blau, 'Blau', 'macht der Zwilling oder kommt erst noch')}${pk(C.lila, 'Lila', 'nur Probe, nichts wird geändert')}${pk('#9db4c6', 'Grau', 'ruht oder ist nicht eingetragen')}</div><h3 class="grp">Wer und was unterwegs ist</h3><div class="lg">${fg('mensch', C.mint, 'Person', 'geht zu ihrer Schicht')}${fg('brief', C.gelb, 'Brief', 'Zusage, Absage, Nachricht')}${fg('blatt', C.blau, 'Blatt', 'Plan oder Leistungsnachweis')}${fg('alarm', C.rot, 'Warnung', 'Hier ist etwas passiert')}${fg('wagen', C.gelb, 'Fahrzeug', 'fährt zur Baustelle')}${fg('bus', C.mint, 'Bus', 'Fahrgemeinschaft')}${fg('schluessel', C.gelb, 'Schlüssel', 'Bett oder Zugang')}${fg('paket', C.gelb, 'Paket', 'Material')}${fg('beleg', C.gelb, 'Beleg', 'Tankbeleg')}${fg('rechnung', C.gelb, 'Rechnung', 'Geld kommt oder fehlt')}${fg('hand', C.blau, 'Hand', 'Der Zwilling tut etwas')}${fg('uhr', C.gelb, 'Uhr', 'Eine Frist läuft')}</div><h3 class="grp">In der Stadt</h3><div class="lg">${bi(person(C.mint), 'Mitarbeiter', `Alle ${MA.length} stehen um ihr Haus. Wer heute arbeitet, steht auf der Baustelle.`)}${bi('<path d="M-5 0V-9M5 0V-9" stroke="#dfe9f2" stroke-width="1.8"/><rect x="-8.500" y="-18" width="17" height="9.500" rx="1.500" fill="#ffb547"/>', 'Baustelle in Ruhe', `${BS.length - AKTIV.length} Baustellen ohne Schicht in dieser Woche`)}${bi('<path d="M4 8V-20M4 -20L-14 -12M4 -20L20 -13" stroke="#ffb547" stroke-width="3" fill="none"/>', 'Baustelle mit Kran', `${AKTIV.length} Baustellen dieser Woche. Der Kran bewegt sich, wenn heute dort gearbeitet wird.`)}${bi('<path d="M-15 -4V3L0 11 15 3V-4L0 -12Z" fill="#1d3344"/><path d="M-15 -4L0 -12 15 -4 0 4Z" fill="#33516a"/>', 'Umland', 'Die ruhigen Häuser ringsum sind nur Kulisse. Dort steht kein Vorgang.')}${bi('<path d="M-20 -2L0 -12 20 -2 0 8Z" fill="#35566c" stroke="#61ebc5" stroke-width="2"/><path d="M-12 -2L0 -8 12 -2 0 4Z" fill="#61ebc5"/>', 'Bahnhof', 'Sieben Bahnhöfe. Je mehr Grün, desto mehr Schichten sind durch.')}${bi('<path d="M-14 6V-14" stroke="#c5d8e4" stroke-width="4"/><path d="M-14 -14L16 -8" stroke="#ffcf80" stroke-width="4" stroke-dasharray="7 4"/>', 'Schranke unten', 'Eine Bedingung fehlt. Oben heißt frei.')}${bi('<rect x="-24" y="-14" width="48" height="16" rx="5" fill="#f1ca7e"/><text y="-3" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0a1624" textLength="42" lengthAdjust="spacingAndGlyphs">Dein Platz</text>', 'Dein Platz', 'Das Gebäude deines Profils')}</div><h3 class="grp">In den Gebäuden</h3><div class="lg">${st('schicht', 'ok', 'Schicht', 'Tag und Stand stehen auf dem Schild')}${st('mensch', 'ok', 'Person', 'Die Jacke zeigt den Stand')}${st('helm', 'b', 'Person im Einsatz', 'mit Helm')}${st('bau', 'w', 'Baustelle', 'mit Warnzeichen')}${st('blatt', 'w', 'Leistungsnachweis', 'Rand in der Farbe des Standes')}${st('beleg', 'x', 'Tankbeleg', 'rot: Der Beleg fehlt')}${st('rechnung', 'w', 'Rechnung', 'Kosten und Erlöse')}${st('ausweis', 'ok', 'Nachweis', 'Führerschein und Scheine')}${st('mappe', 'ok', 'Akte', 'Dokument oder Vorgang')}${st('brief', 'w', 'Antrag', 'wartet auf eine Antwort')}${st('paket', 'ok', 'Material', 'Kiste oder Gerät')}${st('signal', 'x', 'Signal', 'Der Zwilling meldet sich')}${st('uhr', 'x', 'Ablauf', 'läuft Schritt für Schritt')}${st('plan', 'b', 'Plan', 'Projekt oder Probe')}${st('wagen', 'ok', 'Fahrzeug', 'Auto oder Bus des Betriebs')}${st('schlaf', 'ok', 'Bett', 'Unterkunft einer Person')}${st('funk', 'ok', 'Funk', 'Funkgeräte für eine Baustelle')}${st('hand', 'b', 'Hand', 'Aktionen des Zwillings')}${st('werkzeug', 'w', 'Werkzeug', 'daran wird noch gebaut')}</div>${LEGX.map(f => f({ st, fg, li, pk, bi })).join('')}<h3 class="grp">Bedienen</h3><p>Tippe auf ein Gebäude, eine Baustelle, eine Person oder ein Fahrzeug. Zieh die Karte, zoome mit zwei Fingern oder mit Plus und Minus. Beim Hineinzoomen erscheinen alle Namen.</p><p class="fassz"><span>${($('fassung') ? $('fassung').textContent : '').replace(/ · (?=[^·]*$)/, ' ·</span> <span>')}</span></p>`, 'breit');   /* welche Fassung läuft und von wann die Zahlen sind: hier, nicht mehr unten auf dem Schirm */
 }
+
+await atme();
 
 /* ---------- Fenster: Motoren, Regelkreis, Bahnhöfe, Prüfen ---------- */
 /* Der Satz eines Motors kommt aus der Rechnung von jetzt (mit den Annahmen), nicht aus einem alten Stand. */
@@ -8297,7 +8782,9 @@ const go = f => () => { profil('gf'); f(); }, PRUEF = [
   ['Die neun Motoren', MOTOR.map((m, i) => [RE.m[m[2]].n + ': ' + RE.m[m[2]].macht.replace(/\.$/, ''), go(m[3])])],
   ['Die Gebäude', [['Fuhrpark: ' + DATEN.fz.length + ' Fahrzeuge', () => oeffnen('fuhrpark')], ['Materialwirtschaft', () => oeffnen('material')], ['Unterkunft', () => oeffnen('unterkunft')], ['Kraftstoff', () => oeffnen('kraftstoff')], ...(AKTIV.length ? [['Eine Baustelle dieser Woche: ' + BS[AKTIV[0]].n, () => oeffnen('bs.' + AKTIV[0])]] : []), ...(MA.length ? [['Eine Person mit allem, was zu ihr gehört', () => oeffnen('ma.' + Math.max(0, MA.findIndex(m => m.h)))]] : []), ['Bahnhof 3: Wer hat zugesagt, wer nicht?', () => oeffnen('g3')], ['Brücke: Fahrzeug und Fahrer', () => oeffnen('bed.fahrzeug')], ['Der Zwilling: ' + HAUS.zwilling.r.length + ' Räume', () => oeffnen('zwilling')], [UNGELESEN.has('ablaeufe') ? 'Abläufe: ' + NGW : AB.k.length + ' Abläufe', () => oeffnen('netz')], [UNGELESEN.has('signale') ? 'Signale: ' + NGW : SI.n + ' Signale', () => oeffnen('kat')], ['Alle Gebäude nacheinander', () => tourStart('alle')]]],
   ['Damit arbeiten', [[NURLESEN.uebernehmen() ? 'Vorschläge vergleichen' : 'Vorschläge vergleichen und übernehmen', go(() => { S.sim = 0; modus(2); })], [NE ? 'Verlauf: ' + zahl(NE, 'echter Eintrag', 'echte Einträge') + ' seit ' + FAKT[0].tag : 'Verlauf: ' + FAKT[0].l, go(() => modus(1))], ['Einstellen und die Wirkung vorher sehen', () => { profil('gf'); oeffnen('einsatzleitung'); act('einst:einsatzleitung'); }], ['Alle Einstellungen: jeder Wert mit Herkunft und Standard, was fehlt', () => { profil('gf'); act('einstAlle:0'); }], ['Stufen: was der Zwilling allein macht, und warum nicht mehr', () => { profil('gf'); act('einstAlle:4'); }], ['Alles finden: jede Schicht, Person, Baustelle, jedes Fahrzeug', () => act('suche')]]]];
-function liste() { let z = 0; fenster('Prüfen, Bild für Bild', `<p>Tippe eine Zeile an: Das Bild öffnet sich. Alle Namen, Zeiten und Zahlen sind die echten Daten der App, gelesen heute um ${UM} Uhr. Das Planspiel ändert in der App nichts.</p>${PRUEF.map(([g, l], a) => `<h3 class="grp">${g}</h3><div class="pl zwei">${l.map(([t], b) => `<button data-do="pr:${a}:${b}"><span class="nrb">${++z}</span><span>${t}</span></button>`).join('')}</div>`).join('')}<h3 class="grp">Was die App heute nicht liefern konnte</h3><p>${NGL.join(', ')}. Dort steht „nicht gelesen“ und keine Null.</p><h3 class="grp">Zwei Zahlen, zwei Rechenwege</h3><p>Der Weg der Stunde zählt ${std(RE.sh.wo.stunden)} für die Woche. Die neun Motoren rechnen mit ${RE.m.geht.g.st.gefordert.replace(/\.$/, '')}., weil sie auch Stunden mitnehmen, für die noch niemand eingeteilt ist.</p>`, 'breit'); }
+function liste() { let z = 0; fenster('Prüfen, Bild für Bild', `<p>Tippe eine Zeile an: Das Bild öffnet sich. Alle Namen, Zeiten und Zahlen sind die echten Daten der App, gelesen heute um ${UM} Uhr. Das Leitwerk ändert in der App nichts.</p>${PRUEF.map(([g, l], a) => `<h3 class="grp">${g}</h3><div class="pl zwei">${l.map(([t], b) => `<button data-do="pr:${a}:${b}"><span class="nrb">${++z}</span><span>${t}</span></button>`).join('')}</div>`).join('')}<h3 class="grp">Was die App heute nicht liefern konnte</h3><p>${NGL.join(', ')}. Dort steht „nicht gelesen“ und keine Null.</p><h3 class="grp">Zwei Zahlen, zwei Rechenwege</h3><p>Der Weg der Stunde zählt ${std(RE.sh.wo.stunden)} für die Woche. Die neun Motoren rechnen mit ${RE.m.geht.g.st.gefordert.replace(/\.$/, '')}., weil sie auch Stunden mitnehmen, für die noch niemand eingeteilt ist.</p>`, 'breit'); }
+
+await atme();
 
 /* ---------- Befehle ---------- */
 function profil(p) { S.profil = p; S.tour = null; S.live = null; S.auto = 0; S.folgen = 0; S.nah = 0; S.einst = ''; S.ding = ''; S.modus = 0; S.zoom = 1; S.px = S.py = 0; S.merk = null; { const l = faelle(); if (l.length) fallSetzen(l[0].id, null); else { S.fall = ''; S.t = 0; S.haus = ''; S.spielt = false; } } kopf(); malen({ alles: true, oben: true }); }
@@ -8305,6 +8792,8 @@ const lageOhne = () => { S.scale = lageMass().k * S.zoom; };
 function flug(o, z) { S.haus = ''; S.zoom = z; if (!S.ruhig) { $('welt').classList.add('flug'); $('schilder').classList.add('weg'); } lageOhne(); S.px = (KARTE.x - o.x) * S.scale; S.py = (KARTE.y - o.y) * S.scale; malen({ alles: true }); lage(); setTimeout(() => { $('welt').classList.remove('flug'); $('schilder').classList.remove('weg'); akteure(); }, S.ruhig ? 0 : 580); }
 /* Übernehmen: nehmen.js (Vorschlag, Prüfung vor dem Ja, Anfrage, Antwort, Ausführung, Zurücknehmen) */
 const uebernehmen = () => NEHMEN.oeffnen();
+
+await atme();
 
 /* Solange die Seite den Bildschirm nicht selbst öffnet (ohne ZUSATZ.gesten), nennt sie ihn: Bildschirm der App → seine Handgriffe, aus direkt/gesten/tabelle.js */
 const GRIFFE = {"Wochenplan":["Schicht im Wochenplan ansehen","Schicht im Plan öffnen","In eine Schicht einteilen","Schicht besetzen","Ersatz einteilen","Fehlende Person einteilen","Sakra einteilen","Plan senden","Uhrzeit eintragen","Baustelle im Wochenplan ansehen","Blockierte Schicht im Wochenplan öffnen","Im Wochenplan öffnen","Wochenplan öffnen","Wochenplan ansehen","Schichten im Wochenplan ändern","Einweisung eintragen","Unterschrift der Einweisung eintragen","Den Eintrag im Wochenplan ergänzen","Material-Position der Woche bearbeiten","Problem ansehen"],"Leistungsnachweise":["Leistungsnachweis anfordern","Leistungsnachweis prüfen","Leistungsnachweise öffnen","Unterschrift einholen","Korrektur nachfassen","Nachweis anfordern","Nachweis klären","Nachweis prüfen","Offene Leistungsnachweise ansehen","Leistung abrechnen","RE-Haken (Rechnungsfreigabe) des Tages setzen"],"Offene Bestätigungen":["Bestätigung nachfassen","Offene Bestätigungen öffnen","Bestätigungen öffnen"],"Bestätigungen":["Personalakte ansehen"],"Durchführung":["Durchführung feststellen","Ist-Zeiten bestätigen","Ist-Zeit korrigieren"],"WhatsApp":["Sakra im Kanal anschreiben"],"Mitteilungen":["Nachrichten öffnen","Mitteilung öffnen"],"Team":["Nachricht lesen","Anforderung öffnen","Aufgabe als erledigt melden","Status der Aufgabe setzen"],"Anträge":["Antrag entscheiden","Antrag öffnen","Genehmigen","Ablehnen","In Prüfung nehmen","Rückfrage stellen","Entscheidung zurücknehmen","Tausch jetzt im Plan eintragen"],"Abwesenheiten":["Abwesenheit entscheiden","Abwesenheiten öffnen","Abwesenheit öffnen"],"Kraftstoff":["Kraftstoff öffnen","Tankanfrage entscheiden","Annehmen und Betrag freigeben","Anfrage ablehnen","Ablehnung zurücknehmen","Freigabe korrigieren","An den Tankbeleg erinnern","Tankbeleg nachfordern","Beleg für die Person hochladen","Beleg als verloren erfassen","Belegverlust zurücknehmen","Tankbeleg prüfen","Tankbeleg ablehnen","Tankbeleg teilweise annehmen","Prüfung wieder öffnen","Als zurückgezahlt eintragen","Als fehlendes Geld eintragen","Rückzahlung wieder öffnen","Tankbeleg wiederherstellen"],"Auto ↔ Mitarbeiter":["Fahrer zuordnen","Fahrer vom Fahrzeug nehmen","Zeitraum mit Fahrer planen","Fahrzeug zuordnen","Anderes Fahrzeug zuordnen"],"Fahrzeugliste":["Fahrzeug ansehen","Fahrzeugliste öffnen","Fahrzeug und Status ändern"],"TÜV & Wartung":["Neues TÜV-Datum eintragen","Termin für den TÜV eintragen","TÜV und Wartung öffnen"],"Übergabe-Protokolle":["Übernahme-Protokoll aufnehmen","Zuordnen und beantworten","Anfrage beantworten"],"Führerscheine":["Führerschein eintragen"],"Versicherung":["Versicherung eintragen"],"Ereignisse":["Fahrzeug-Ereignisse öffnen","Kosten schätzen","Rechnung an die Leitung senden","Reparatur freigeben oder ablehnen","Panne als erledigt eintragen"],"Fahrgemeinschaft":["Fahrt anlegen","Fahrt ändern","Vorschläge neu berechnen","Vorschlag entscheiden","Vorschlag ablehnen","Fahrgemeinschaft ansehen","Fahrgemeinschaft öffnen","Fahrgemeinschaft bestätigen","Fahrgemeinschaft anpassen","Ablehnung aufheben","Bestätigung zurücknehmen","Treffpunkt und Abfahrt ändern","Fahrer wechseln","Mitfahrer eintragen","Mitfahrer austragen","Wieder aktivieren","Als durchgeführt markieren","Durchführung zurücknehmen","Problem melden","Problem klären","Problem wieder öffnen"],"Unterkunft":["Unterkunft öffnen","Unterkunft ansehen","Bett zuweisen","Belegung ändern","Freies Bett belegen","Einquartieren","Zeitraum oder Bett anpassen","Auszug vorbereiten","Auszug heute eintragen","Eingetragenen Auszug zurücknehmen","Künftigen Aufenthalt entfernen","Noch aktuell bestätigen","Unterkunft verlängern","Adresse ergänzen","Zuordnung anpassen","Zuordnung beenden","Problem übernehmen","Problem mit Antwort erledigen","Vertrag ändern","Vertrag beenden","Neue Unterkunft anlegen (mit Vertrag)"],"Material-QR":["Ausgabe buchen","Rückgabe buchen","Auf andere Baustelle umbuchen","Verlust oder Schaden buchen","Ausgabe stornieren","Als nicht angekommen buchen","Fehlschlag aufheben","Annahme korrigieren","Rückgabe freigeben oder ablehnen","Entscheidung ändern","Verlustmeldung übernehmen oder ablehnen"],"Material":["Material öffnen","Material klären","Bestand anpassen","Reparatur buchen oder verschrotten","Meldung zurückziehen","Rückgabe an den Vermieter bestätigen","Mietvorgang ändern"],"PSA & Kleidung":["Bestellung eintragen","Lieferung eintragen"],"Dokumente & Befähigungen":["Dokumente öffnen","Dokument prüfen","Neuen Nachweis hinterlegen","Nachweis ansehen","Dokumentfassung archivieren"],"Datencenter":["Datei prüfen","Datei ansehen","Alle Dateien ansehen","Dokument einem Ziel zuordnen"],"Schulungen":["Schulung eintragen"],"Projekte & Nachträge":["Projekte öffnen","Projekt öffnen","Projekt ansehen","Im Projekt ansehen","Projektdaten ergänzen","Vertragswert eintragen","Baustelle einem Projekt zuordnen","Nachtrag für Mehrstunden erfassen","Nachtrag erfassen","Nachtrag einreichen","Nachtrag prüfen","Nachtrag genehmigen","Nachtrag überarbeiten","Nachtrag abrechnen"],"Kosten & Erlöse":["Finanzen öffnen","Rechnung im Rechnungsausgang öffnen"],"Kosten-Zuordnung":["Manuell zuordnen","Vorschlag übernehmen"],"Wirtschaft":["Defizit ansehen und entscheiden"],"Rentabilität je Baustelle":["Kosten der Baustelle öffnen"],"QM-Übersicht":["QM-Übersicht öffnen"],"Abweichungen & Maßnahmen":["Abweichung öffnen","Abweichung bewerten","Abweichung wieder öffnen","Ursachen festhalten","Maßnahme als erledigt melden","Wirksamkeit prüfen","Befund bearbeiten"],"Audit-Mappe":["Audit-Mappe vorbereiten"],"Berichte":["Tagesberichte ansehen","An den Tagesbericht erinnern"],"Mein Zwilling":["In „Mein Zwilling“ entscheiden","Nächster Schritt","Vom Netz gestarteten Schritt als erledigt melden"],"Stammdaten":["Rechte setzen","Recht je Konto geben"],"Lage":["In „Abläufe“ klären","Lage öffnen","An der Stelle öffnen"]}, GRIFFORT = n => (Object.entries(GRIFFE).find(([, l]) => l.includes(n)) || [(/^(.+) öffnen$/.exec(n) || [])[1] in GRIFFE ? n.slice(0, -7) : ''])[0];
@@ -8332,14 +8821,14 @@ function act(s) {
     case 'minus': return zoomen(1 / 1.45); case 'plus': return zoomen(1.45); case 'mitte': S.zoom = 1; S.px = S.py = 0; lage(); return akteure(); case 'ebenen': return MEN.ebenen($('ebenen').hidden); case 'voll': return VOLL.setzen(!S.voll); case 'tafel': S.tafel = S.tafel ? 0 : 1; return malen({ alles: true });
     case 'weiter': { const v0 = stufe(); if (v0 < F().s.length - 1) { S.t = (v0 + 1) * DAU + .02; S.spielt = false; S.nah = 0; const Z = hausZustand(S.haus), da = (schritt().h || {})[S.haus]; if (Z.raum != null) S.raum = Z.raum; S.ding = ''; S.seite = 0; malen({}); const nx = naechstesHaus(); if (!da) toast('Hier passiert gerade nichts. Weiter geht es im nächsten Gebäude.', ['haus:' + nx, HAUS[nx].n]); } return; }
     case 'raumWeiter': S.karte = -1; S.raum = (S.raum + 1) % HAUS[S.haus].r.length; S.ding = ''; S.seite = 0; S.inh = -1; malen(); return RAUML.zeig(); case 'dingZu': S.ding = ''; S.karte = -1; return malen(); case 'karte': S.karte = n; S.ding = ''; return malen({ oben: true, innen: false }); case 'dingX': case 'ding': return zumDing(n);
-    case 'geste': { const o = OBJ[n], wo = GRIFFORT(o.h[+w]); return fenster(o.h[+w], `<div class="dkopf">${Haus.stueck(o.a, o.z, o.a === 'schicht' ? SCHILD(o) : o.n, o.a === 'schicht' ? 96 : 60)}<span><strong>${o.n}</strong><small>${o.u}</small></span></div>${o.v ? `<p>Dran ist: ${o.v}.</p>` : ''}<p>${wo ? `Das machst du in der App, im Bildschirm „${wo}“. Von hier aus öffnet er sich noch nicht.` : 'Das machst du in der App. Von hier aus geht es noch nicht.'}</p><p class="hinw">${ico('info')}${ENTW}</p><div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`); }
+    case 'geste': { const o = OBJ[n], wo = GRIFFORT(o.h[+w]); return fenster(o.h[+w], `<div class="dkopf">${Haus.stueck(o.a, o.z, o.a === 'schicht' ? SCHILD(o) : o.n, o.a === 'schicht' ? 96 : 60)}<span><strong>${o.n}</strong><small>${STAU.gross(String(o.u || ''))}</small></span></div>${o.v ? `<p>Dran ist: ${o.v}.</p>` : ''}<p>${wo ? `Das machst du in der App, im Bildschirm „${wo}“. Von hier aus öffnet er sich noch nicht.` : 'Das machst du in der App. Von hier aus geht es noch nicht.'}</p><p class="hinw">${ico('info')}${ENTW}</p><div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`); }
     case 'einst': S.einst = s.slice(6); return tafelR(true); case 'einstZu': S.einst = ''; return tafelR(true); case 'wahlE': { const q = EIN(S.einst).l[n], e = S.ein[S.einst], x = q[10][+w][0]; if (x === q[4]) delete e[n]; else e[n] = x; return tafelR(); } case 'dreh': { const q = EIN(S.einst).l[n], e = S.ein[S.einst], sc = q[9] || 1, x = Math.round(Math.max(q[7] ?? -1e9, Math.min(q[8] ?? 1e9, (n in e ? e[n] : +q[4]) + w * sc)) * 1000) / 1000; if (x === q[4]) delete e[n]; else e[n] = x; return tafelR(); }
     case 'einstJa': { const q = EIN(S.einst).l, e = S.ein[S.einst], l = Object.keys(e).map(i => [q[i], e[i]]); return fenster('Neue Einstellung übernehmen?', l.map(([y, x]) => { const wi = y[16].find(z => z[0] === x), t = y[10].length ? (y[10].find(z => z[0] === x) || [0, x])[1] : komma(x) + (y[6] ? ' ' + y[6] : ''); return `<div class="wahl an"><strong>${y[0]}</strong><p>Vorher ${y[5]}, neu <b>${t}</b></p><p>${wi ? wi[2] : y[17] || 'Für diesen Wert ist die Wirkung noch nicht gerechnet.'}</p></div>`; }).join('') + `<p class="hinw">${ico('info')}${EINAPP.geht() ? 'Die Probe selbst speichert nichts.' : ENTW}</p>${EINAPP.knopf('haus')}<div class="paar" style="margin-top:14px">${kn('zu', 'Abbrechen', '', 'neben')}${kn('einstFertig', EINAPP.geht() ? 'Nur in der Probe' : 'Ja, übernehmen', 'check', EINAPP.geht() ? 'neben' : '')}</div>`); }
     case 'einstFertig': zuF(); S.einst = ''; tafelR(true); return toast('In der Probe übernommen. ' + ENTW, ['einstRueck', 'Zurücknehmen']); case 'einstRueck': $('toast').hidden = true; S.ein = {}; return toast('Der alte Wert gilt wieder.');
     case 'tour': if (S.tour) return tourEnde(); return fenster('Geführte Tour', `<p>Die Stadt führt dich. Du kannst jederzeit anhalten oder weitergehen.</p><div class="pl"><button data-do="tourFall">${sym('play', C.mint)}<span>Dieser Fall<small>${hatFall() ? F().n + ', von Gebäude zu Gebäude' : 'der wichtigste Fall von heute'}</small></span></button><button data-do="tourAlle">${sym('city', C.blau)}<span>Alle Gebäude<small>${ALLE.length} Gebäude, in der Reihenfolge der Stunde</small></span></button><button data-do="tourMot">${sym('gear', C.lila)}<span>Die neun Motoren<small>einer nach dem anderen, mit den Zahlen von heute</small></span></button></div>`);
     case 'tourFall': return tourStart('fall'); case 'tourAlle': return tourStart('alle'); case 'tourMot': return tourStart('motoren'); case 'tourHalt': S.tour.halt = !S.tour.halt; tourKopf(); return wecken(); case 'tourVor': return tourWeiter(); case 'tourEnde': return tourEnde();
     case 'profile': return fenster('Mit wessen Augen?', `<p>17 Profile. Jedes sieht zuerst, was bei ihm am dringendsten ist.</p><div class="gitter">${PROFIL.map(([k, t]) => { const id = oid(k === 'lo' ? 'prof.lohn' : k), l = faelleVon(k), N = l[0]; return `<button class="${S.profil === k ? 'an' : ''}" data-do="profil:${k}">${sym(icV(id), O[id].f)}<span>${t}<small>${N ? KLAR.titel(N) : k === 'lo' ? 'nur sichtbar' : 'gerade ruhig'}</small>${l.length > 1 ? `<small class="hell">${l.length} offene Fälle</small>` : ''}</span>${S.profil === k ? ico('check') : ''}</button>`; }).join('')}</div>`, 'menue:profile');
-    case 'profil': zuF(); return profil(v); case 'suche': case 'listeA': fenster(a === 'suche' ? 'Alles finden' : 'Alle Orte', '<input id="suche" type="search" placeholder="Person, Baustelle, Schicht, Fahrzeug, Ablauf …" aria-label="Suchen"><p class="kleinp" id="trefferN"></p><div class="gitter" id="treffer"></div>', 'suche'); suchen(''); return $('suche').focus();
+    case 'profil': zuF(); return profil(v); case 'suche': case 'listeA': fenster(a === 'suche' ? 'Alles finden' : 'Alle Orte', '<input id="suche" type="search" placeholder="' + (innerWidth > 740 ? 'Person, Baustelle, Schicht, Fahrzeug, Ablauf …' : 'Name, Tag, Kennzeichen …') + '" aria-label="Suchen"><p class="kleinp" id="trefferN"></p><div class="gitter" id="treffer"></div>', 'suche'); suchen(''); return $('suche').focus();
     case 'bahnhoefe': return bahnhoefe(); case 'folgen': S.folgen = 1; S.haus = ''; S.t = Math.max(stufe(), F().j) * DAU + .02; S.spielt = false; S.ph = 0; kopf(); malen({ alles: true, oben: true }); S.fz = 0; return wecken(); case 'folgenZu': S.folgen = 0; return malen({ alles: true, oben: true });
     case 'organ': return oeffnen('zwilling', [1, 3, 4, 5, 6, 7, 8][n]);
     case 'pr': zuF(); return PRUEF[n][1][+w][1]();
@@ -8348,6 +8837,8 @@ function act(s) {
     case 'josanJa': zuF(); if (!hatFall()) profil('gf'); S.sim = 0; return modus(2); case 'josanF': zuF(); modus(0); return act('folgen');
   }
 }
+
+await atme();
 
 /* ---------- Wer sitzt davor? ----------
    ZUSATZ.profil.ich = { k: 'el', darf: ['el'], geld: false, tank: false } kommt aus der App (direkt/ich.js): das angemeldete Profil, die Profile,
@@ -8375,6 +8866,8 @@ const WER = (() => {
     if (f && !faelle().some(q => q.id === f.id)) toast(jetzt === 'lo' ? 'Dieser Fall gehört nicht zur Lohnbuchhaltung.' : 'Dieser Fall gehört nicht zu ' + (jetzt === ich.k ? 'deinem Profil' : 'diesem Profil') + '. Dran: ' + f.wer + '.'); return r; };
   return { da: true, darf, ich: ich.k };
 })();
+
+await atme();
 
 const SUCHL = []; Object.keys(HAUS).forEach(h => { const H = HAUS[h], k = H.modul ? 'Modul · ' + O[H.o].name : /^bs\./.test(h) ? 'Baustelle' + (H.a ? ' · ' + H.a.split('. ')[0] : '') : /^ma\./.test(h) ? 'Mitarbeiter · ' + MA[H.mai].k : zahl(H.r.length, 'Raum', 'Räume'); SUCHL.push([H.n, k, 'haus:' + h, icV(H.modul ? h : H.o), FAR(h)]); }); FALL.forEach(f => SUCHL.push([f.karte[0], 'Fall · ' + f.n + ' · ' + f.wer, 'fallId:' + f.id, 'live', C.mint])); const NGEB = SUCHL.length; WOLIEGT.forEach((w, d) => { const o = OBJ[d]; SUCHL.push([o.n, [o.u, HAUS[w[0]].n].filter(Boolean).join(' · '), 'ding:' + d, DI[o.a] || 'pin', TC[o.z]]); }); const SUCHT = SUCHL.map(q => (q[0] + ' ' + q[1]).toLowerCase());
 function suchen(q) { const w = q.trim().toLowerCase().split(/\s+/).filter(Boolean), t = []; let n = 0; for (let i = 0; i < SUCHL.length; i++) { if (!w.length && i >= NGEB) break; if (w.every(x => SUCHT[i].includes(x))) { n++; if (t.length < 60) t.push(SUCHL[i]); } } $('trefferN').textContent = w.length ? zahl(n, 'Treffer', 'Treffer') + (n > 60 ? ', die ersten 60' : '') : SUCHL.length.toLocaleString('de-DE') + ' Orte, Fälle und Dinge. Schreib einen Namen, einen Tag oder ein Kennzeichen.'; $('treffer').innerHTML = geh(t.map(([n, u, d, i, c], j) => (MEN.sorte(t[j]) !== (j ? MEN.sorte(t[j - 1]) : '') ? `<h3 class="grp">${MEN.sorte(t[j])}</h3>` : '') + `<button data-do="${d}">${sym(i, c)}<span>${n}<small>${u}</small></span></button>`).join('')) || '<p class="leersuche"><b>Nichts gefunden.</b> Versuche nur einen Teil des Namens, einen Tag wie 24.12. oder ein Kennzeichen.</p>'; }
@@ -8405,6 +8898,8 @@ new ResizeObserver(() => { lage(); akteure(); zeitleiste(); /* das Haus zeichnet
 /* Späte Anmeldungen meiner Dateien (Befehle, Legende, Prüfen): ACT, LEGX und PRUEF gibt es erst jetzt. */
 BEW.forEach(f => f());
 
+await atme();
+
 /* ---------- Ohne Maus: kurzer Weg in die Tafel, und der Fokus geht beim Neumalen nicht verloren ----------
    Köpfe und Tafeln werden nach jedem Handgriff neu gemalt. Wer mit der Tastatur arbeitet, stand danach auf der leeren Seite und fing von vorn an.
    Nur nach einem Handgriff mit der Tastatur (Klick ohne Zeiger: detail 0) wird der Fokus wieder gesetzt: auf denselben Knopf, sonst auf die Tafel. */
@@ -8423,6 +8918,8 @@ const TASTEN = (() => {
   }, true);
   return { inTafel };
 })();
+
+await atme();
 
 /* ---------- Übergabe (K5, direkt): Handelt jemand, liegt der Fall beim nächsten Profil. Die Tafel sagt es sofort, und die Mappe geht EINMAL vom einen Haus zum anderen. ----------
    UEBERGABE.nimm({ um, f: { fallId: { profil, fuer } }, h: [{ id, art, von, nach, titel, fall }] }), aus direkt/dranSeite.js der App.
@@ -8461,6 +8958,8 @@ const UEBERGABE = (() => {
   let ich = S.profil; SIGX.push(() => { if (ich !== S.profil) { ich = S.profil; ende(); } nachholen(); return ''; }); $('fenster').addEventListener('close', nachholen);
   return { nimm, wartet: () => !!wartet, unterwegs: () => geht.length };
 })(); window.UEBERGABE = UEBERGABE;
+
+await atme();
 
 /* ---------- Echte Antworten und Entscheidungen (K10, direkt): was Menschen in der App wirklich geantwortet und gewählt haben, mit dem Grund. ----------
    ENT.nimm(D), D = ENTSCHIEDEN aus direkt/teile/entschieden.js der App. Der Grund einer Person ist nur ein Wort („Anfahrt“, „persönlicher Grund“), nie ihr Text.
@@ -8527,6 +9026,8 @@ const ENT = (() => {
 })(); window.ENT = ENT;
 if (ZUSATZ.entschieden) ENT.nimm(ZUSATZ.entschieden);
 
+await atme();
+
 /* ---------- ÜBERBLICK: die erste Ansicht der Tafel „Jetzt“ (Chef, 23.12.2026, 14:05: „die Infos sind sehr arm und schlecht geordnet“) ----------
    Vorher stand hier EIN Fall von vielen. Jetzt: ein Satz zur Lage, alle Fälle nach INFO-STANDARD.md Abschnitt 2 geordnet, der Betrieb in Zahlen, was sich geändert hat.
    Regeln: Jede Zahl öffnet genau die Liste, die sie zählt (ansicht() baut beides aus derselben Liste). Was fehlt, heißt „nicht gelesen“ mit Grund, nie 0. Gerechnet wird nur aus dem, was die Seite schon hat.
@@ -8556,6 +9057,8 @@ const UEBER = (() => {
   const fristTag = f => { const m = /^(\d\d)\.(\d\d)\.(\d{4})(?:, (\d\d:\d\d))?/.exec(f.bis || ''); return m ? { tag: `${m[3]}-${m[2]}-${m[1]}`, uhr: m[4] || '' } : null; }, sonntag = () => { const t = new Date(HEUTE() + 'T12:00:00Z').getUTCDay(); return KERN.plusTage(HEUTE(), (7 - t) % 7); };
   /* Die App rechnet Dringlichkeit, Stunden und letzte Uhrzeit selbst (`lage`, CONTRAT-DIRECT-1223.md): Das gilt zuerst. Ohne `lage` zählt, was hier aus dem Fall gelesen wird. */
   const LA = f => { const a = f.f.lage; return a && a.dringend >= 1 && a.dringend <= 4 ? a : null; };
+  /* Ein abgelaufener Nachweis hält eine Schicht auf, wenn sie deshalb rot ist: dieselbe Schicht wie unter „in Gefahr“, dort steht der Grund */
+  const haelt = f => { if (LA(f) || KLAR.sorte(f) !== 'nachweis') return []; const A = lage(), ob = new Set(L(f.f.ob)); return A ? A.rot.filter(s => ob.has(s.d) && /^Nachweis/.test(s.gr || '')) : []; };
   function stufeVon(f) {
     const a = LA(f); if (a) return a.dringend - 1;
     const s = KLAR.offen(f)[0], g = KLAR.gruppe(f), q = fristTag(f); if (g === 0 && s && s.von <= J()) return 0;
@@ -8566,6 +9069,7 @@ const UEBER = (() => {
   const stundenVon = f => { const a = LA(f); if (a && a.zahl && a.zahl.std != null) return a.zahl.std; const w = KLAR.wann(f); return KLAR.gruppe(f) === 0 ? w.std : f.st; }, zahlIn = f => +((/^(?:Für )?(\d+)/.exec(f.f.ti || '') || [0, 0])[1]), leuteIn = f => new Set(L(f.f.lt).map(q => q[0]).filter(Boolean)).size;
   /** Seit wann, bis wann */
   function zeitVon(f) {
+    const h = haelt(f)[0]; if (h) return h.von <= J() ? `seit ${KLAR.uhr(h.von)} Uhr, Schicht bis ${KLAR.uhr(h.bis)} Uhr` : `Beginn ${KLAR.tagName(h.tag)}, ${KLAR.uhr(h.von)} Uhr`;
     const s = KLAR.offen(f)[0], fr = KLAR.frist(f), g = KLAR.gruppe(f), q = fristTag(f), seit = /^(\d\d)\.(\d\d)\.(\d{4})$/.exec(f.f.seit || ''), st = seit && `${seit[3]}-${seit[2]}-${seit[1]}`, sT = st ? (st === HEUTE() ? 'seit heute' : `seit ${seit[1]}.${seit[2]}.`) : '';
     if (g === 0 && s && s.von <= J()) return `seit ${KLAR.uhr(s.von)} Uhr, Schicht bis ${KLAR.uhr(s.bis)} Uhr`;
     if (g === 0 && s) return `${sT ? sT + ', ' : ''}Beginn ${KLAR.tagName(s.tag)}, ${KLAR.uhr(s.von)} Uhr`;
@@ -8574,15 +9078,16 @@ const UEBER = (() => {
   }
   /** Was passiert, wenn niemand etwas tut: ein kurzer Halbsatz. Zahlen nur aus dem Fall. */
   function folgeVon(f) {
+    const h = haelt(f).length; if (h) return `${zahl(h, 'Schicht darf', 'Schichten dürfen')} so nicht starten`;
     const so = KLAR.sorte(f), n = zahlIn(f), o = KLAR.offen(f).length, p = leuteIn(f), sch = zahl(o, 'Schicht', 'Schichten');
     if (KLAR.gruppe(f) === 0) return so === 'tuev' ? `${sch} ohne erlaubtes Auto` : so === 'pflicht' ? `${zahl(o, 'Schicht darf', 'Schichten dürfen')} so nicht starten` : `${o === 1 ? '1 Schicht fällt' : o + ' Schichten fallen'} aus`;
     return { zusage: `${n === 1 ? '1 Schicht ist' : n + ' Schichten sind'} nicht sicher${p ? `, ${zahl(p, 'Person', 'Personen')} ohne Antwort` : ''}`, antrag: o ? 'geplante Schichten ohne Klarheit' : 'die Person wartet auf Antwort', 'fahrzeug-bedarf': 'das Team kommt nicht zur Baustelle', unterkunft: p ? `${zahl(p, 'Person', 'Personen')} ohne Bett` : 'kein Bett gebucht', material: 'das Team hat das Gerät nicht', 'ln-fehlt': 'dafür gibt es noch keine Rechnung', 'ln-pruefen': 'Freigabe und Rechnung warten', feierabend: 'keine Ist-Zeit, kein Leistungsnachweis', rechnung: `${zahl(n, 'Arbeitswoche', 'Arbeitswochen')} nicht abgerechnet`, tankanfrage: 'kein Tankgeld ohne Freigabe', tankbeleg: 'gezahltes Tankgeld ist nicht belegt', nachweis: /nicht verlangt/.test(f.f.x || '') ? 'diese Woche nicht verlangt' : 'die Person ist damit nicht einsetzbar', schaden: 'das Auto bleibt mit dem Schaden stehen', planaenderung: 'Bett, Fahrt und Material passen vielleicht nicht mehr', aufgabe: 'die Arbeit bleibt liegen', stunden: 'Arbeit ohne Auftrag wird nicht bezahlt', dokument: 'alte Fassungen sind noch in Gebrauch', traeger: 'ihre Schritte bleiben liegen' }[so] || String((f.f.lage || {}).folge || '').replace(/\.$/, '') || 'Folge nicht eingetragen';
   }
-  const verlust = f => stundenVon(f) || 0, endet = f => { const a = LA(f), m = a && /^(\d{4}-\d\d-\d\d)(?:T(\d\d:\d\d))?/.exec(a.bisUm || ''); if (a) return m ? KERN.berlinMinuten(m[1], m[2] || '23:59') : 1e12; const s = KLAR.offen(f)[0], q = fristTag(f); return KLAR.gruppe(f) === 0 && s ? s.von : q ? KERN.berlinMinuten(q.tag, q.uhr || '23:59') : 1e12; };
+  const verlust = f => stundenVon(f) || 0, endet = f => { const a = LA(f), m = a && /^(\d{4}-\d\d-\d\d)(?:T(\d\d:\d\d))?/.exec(a.bisUm || ''); if (a) return m ? KERN.berlinMinuten(m[1], m[2] || '23:59') : 1e12; const s = haelt(f)[0] || KLAR.offen(f)[0], q = fristTag(f); return (KLAR.gruppe(f) === 0 || haelt(f).length) && s ? s.von : q ? KERN.berlinMinuten(q.tag, q.uhr || '23:59') : 1e12; };
   /* In einer Stufe zuerst, was eine Schicht aufhält, dann die Papiere: Ein Team ohne Auto morgen früh geht vor 97 Std. Leistungsnachweise */
-  const artVon = f => { const z = (LA(f) || {}).zahl; return KLAR.gruppe(f) < 2 || (KLAR.sorte(f) === 'nachweis' && z && z.schichten > 0) ? 0 : 1; };   /* ein abgelaufener Nachweis mit geplanten Schichten hält sie auf */
+  const artVon = f => { const z = (LA(f) || {}).zahl, so = KLAR.sorte(f); return KLAR.gruppe(f) === 0 || (so === 'nachweis' && ((z && z.schichten > 0) || haelt(f).length)) ? 0 : KLAR.gruppe(f) === 1 ? (so === 'antrag' || so === 'zusage' ? 1 : 0) : 2; };   /* ein abgelaufener Nachweis mit geplanten Schichten hält sie auf ; eine fehlende Antwort hält noch nichts sicher auf: Sie kommt nach dem, was feststeht, aber vor den Papieren */
   /* 0 = es beginnt oder endet noch heute, 1 = später */
-  const tagVonF = f => { const a = LA(f), t = a && a.bisUm ? a.bisUm.slice(0, 10) : (KLAR.gruppe(f) === 0 && KLAR.offen(f)[0] || fristTag(f) || {}).tag; return t && t <= HEUTE() ? 0 : 1; };
+  const tagVonF = f => { const h = haelt(f)[0]; if (h) return h.tag <= HEUTE() ? 0 : 1; const a = LA(f), t = a && a.bisUm ? a.bisUm.slice(0, 10) : (KLAR.gruppe(f) === 0 && KLAR.offen(f)[0] || fristTag(f) || {}).tag; return t && t <= HEUTE() ? 0 : 1; };
   const ordne = l => l.map(f => ({ f, ar: artVon(f), ta: tagVonF(f), st: stufeVon(f), v: verlust(f), p: LA(f) ? 0 : leuteIn(f), e: endet(f) })).sort((a, b) => a.st - b.st || a.ar - b.ar || (a.st < 2 ? a.ta - b.ta : 0) || b.v - a.v || b.p - a.p || a.e - b.e);
   /* Warum, was tun, woher: die Worte der App (`lage`), sonst was lage.js aus dem Fall liest. Auf der Zeile steht der erste Satz, der Rest im Fall. */
   const VON = new Map(), von = f => { const k = VON.get(f); if (k && k[0] === f.f.lage) return k[1]; const v = LAGE.von(f); VON.set(f, [f.f.lage, v]); return v; }, satz1 = t => (LAGE.saetze(t)[0] || '').replace(/\.$/, '');
@@ -8641,7 +9146,7 @@ const UEBER = (() => {
     return `<button class="uebk" data-do="ueb:${k}:0" data-k="${k}" data-n="${n == null ? '' : n}"><small>${ico(T[k][1])}${T[k][0]}</small><span><b class="${n == null ? 'ngl' : a.rot && n ? 'rot' : ''}">${n == null ? NGW : tsd(n)}</b>${n != null && a.von ? ` <em>${a.von}</em>` : ''}</span><small class="ud">${n == null ? a.warum || 'Dieser Teil ist nicht gelesen.' : d}</small></button>`;
   }
   const kacheln = () => (WAS[S.profil] || '').split(' ').filter(k => T[k] && (k !== 'geld' || GELDSICHT()));
-  /* Alles Übrige des Betriebs: Seit dem 23.12.2026 liest jedes Profil des Büros das ganze Planspiel. Was nicht gelesen ist, steht mit Namen in einer Zeile. */
+  /* Alles Übrige des Betriebs: Seit dem 23.12.2026 liest jedes Profil des Büros das ganze Leitwerk. Was nicht gelesen ist, steht mit Namen in einer Zeile. */
   const ALLK = 'leute orte weg autos fahrt betten tank ln projekt geld lager papier qm posten'.split(' '), BUERO = () => !['mi', 'sa'].includes(S.profil), mehrK = () => { const w = kacheln(); return BUERO() ? ALLK.filter(k => T[k] && !w.includes(k) && (k !== 'geld' || GELDSICHT())) : []; };
   const betriebT = () => { const l = kacheln(), me = mehrK(), da = me.filter(k => ansicht(k)[0] && wieviel(ansicht(k)[0]) != null), ng = me.filter(k => !da.includes(k)); return l.length || me.length ? teil(`<div class="split"><h2 class="uebh">Der Betrieb gerade</h2><small>Stand ${UM} Uhr</small></div><div class="uebg">${l.map(kachel).join('')}</div>${da.length ? `${l.length ? '<h3 class="uebd">Dazu im ganzen Betrieb</h3>' : ''}<div class="uebg">${da.map(kachel).join('')}</div>` : ''}${ng.length ? `<p class="kleinp">${gross(NGW)}: ${ng.map(k => T[k][0]).join(', ')}.</p>` : ''}`, 'eng uebt" id="ueb-b') : ''; };
   const reiter = (k, v, i, wort) => (v.length > 1 ? `<div class="bascule uebr">${v.map((q, j) => `<button class="${j === i ? 'an' : ''}" data-do="${wort}:${k}:${j}" aria-pressed="${j === i}">${q.n} <b>${wieviel(q) == null ? '–' : tsd(wieviel(q))}</b></button>`).join('')}</div>` : '');
@@ -8656,8 +9161,8 @@ const UEBER = (() => {
   const kzZ = (x, r, z) => ({ t: OBJ[x.d] ? OBJ[x.d].n : 'Schicht ohne Eintrag im Plan', u: [wannD(x.d), x.grund].filter(Boolean).join(' · '), z: z || 'w', d: OBJ[x.d] ? x.d : -1, r: hs(r == null ? x.std : r) });
   const KZT = {
     luecke: () => { const q = Kz().luecke; if (!q) return null; const nl = L(q.ng), mi = nl.length ? 'mindestens ' : '', m = q.moeglich != null, rest = m ? r1(q.kommt.std - q.moeglich) : q.kommt.std, ng = q.nichtGerechnet; return { t: m ? 'Bleibt offen, auch mit den besten Vorschlägen' : 'Offen bis Sonntag', w: mi + hs(rest), c: rest ? C.rot : mi ? C.gelb : C.mint, u: `${nl.length ? `${nl.map(x => (typeof x === 'string' ? x : x.name)).join(', ')}: ${NGW}, es kann mehr offen sein. ` : ''}${hs(q.kommt.std)} offen von ${hs(q.woche)} dieser Woche${m ? `, davon ${hs(q.moeglich)} zu retten` : '. Was davon zu retten ist: nicht gelesen'}${ng && ng.n ? `. Für ${zahl(ng.n, 'Schicht', 'Schichten')} (${hs(ng.std)}) ist noch kein Vorschlag gerechnet` : ''}${q.ohneDauer ? `. ${zahl(q.ohneDauer, 'Schicht', 'Schichten')} ohne Uhrzeit zählt mit 0 Std.` : ''}`, v: [{ n: 'Bleibt offen', s: rest, l: q.kommt.l.map(x => [x, r1(x.std - (x.moeglich || 0))]).filter(x => x[1]).map(([x, r]) => kzZ(x, r, 'x')) }, ...(m ? [{ n: 'Zu retten', s: q.moeglich, l: q.kommt.l.filter(x => x.moeglich).map(x => kzZ(x, x.moeglich, 'ok')) }] : []), { n: 'Schon vorbei', s: q.vorbei.std, l: q.vorbei.l.map(x => kzZ(x, null, 's')) }] }; },
-    blockade: () => { const B = L(Kz().blockaden), b = KLAR.leitung(S.profil) || S.profil !== 'el' ? B[Kz().blockade] : B[Kz().blockade], z = x => x && { t: 'Größte Ursache: ' + x.name, w: hs(x.frei), c: C.gelb, u: `So viele Stunden werden frei, sobald das gelöst ist. Was hilft: ${x.hilft}. Dran: ${PN[x.wer] || 'nicht eingetragen'}`, v: [{ n: 'Nur daran', s: x.frei, l: x.l.filter(y => y.allein).map(y => kzZ(y, null, 'x')) }, { n: 'Auch anderes fehlt', s: r1(x.betroffen - x.frei), l: x.l.filter(y => !y.allein).map(y => kzZ(y)) }] }; return b ? z(b) : { t: 'Größte Ursache', w: 'keine', c: C.mint, u: 'Keine kommende Schicht wird aufgehalten.', v: [] }; },
-    dringend: () => { const q = Kz().dringend; if (!q) return { t: 'Dringend, jede Sache einmal', w: NGW, c: C.gelb, u: 'Die Fälle sind nicht gelesen.', v: [] }; const N = { jetzt: 'Läuft gerade', heute: 'Heute', ueberfaellig: 'Überfällig' }, z = x => ({ t: `${x.baustelle ? x.baustelle + ': ' : ''}${x.name}`.replace(/^(.+?): \1: /, '$1: '), u: `${x.frist && x.frist[0] ? x.frist[0].split('-').reverse().join('.') + (x.frist[1] ? ', ' + x.frist[1] + ' Uhr' : '') : 'keine Frist eingetragen'} · dran: ${PN[x.wer] || 'nicht eingetragen'}`, z: x.stufe === 'jetzt' ? 'x' : 'w', d: -1, r: x.std ? hs(x.std) : '', ...(FALL.length && RE.f[L(x.faelle)[0]] ? { do: 'fallId:' + RE.f[x.faelle[0]].id } : L(x.schichten)[0] && OBJ[x.schichten[0].d] ? { d: x.schichten[0].d } : {}) }); return { t: 'Dringend, jede Sache einmal', w: String(q.n), c: q.n ? C.rot : C.mint, u: `${q.jetzt} laufen gerade, ${q.heute} enden heute, ${q.ueberfaellig} sind überfällig`, v: ['jetzt', 'heute', 'ueberfaellig'].map(k => ({ n: N[k], l: q.l.filter(x => x.stufe === k).map(z) })) }; },
+    blockade: () => { const B = L(Kz().blockaden), b = KLAR.leitung(S.profil) || S.profil !== 'el' ? B[Kz().blockade] : B[Kz().blockade], z = x => x && { t: 'Größte Ursache: ' + x.name, w: hs(x.frei), c: C.gelb, u: `${kopfFehlt().length ? `${kopfFehlt().join(', ')}: ${NGW}, eine andere Ursache kann größer sein. ` : ''}So viele Stunden werden frei, sobald das gelöst ist. Was hilft: ${x.hilft}. Dran: ${PN[x.wer] || 'nicht eingetragen'}`, v: [{ n: 'Nur daran', s: x.frei, l: x.l.filter(y => y.allein).map(y => kzZ(y, null, 'x')) }, { n: 'Auch anderes fehlt', s: r1(x.betroffen - x.frei), l: x.l.filter(y => !y.allein).map(y => kzZ(y)) }] }; return b ? z(b) : { t: 'Größte Ursache', w: kopfFehlt().length ? NGW : 'keine', c: kopfFehlt().length ? C.gelb : C.mint, u: kopfFehlt().length ? `${kopfFehlt().join(', ')}: ${NGW}. Sonst hält keine kommende Schicht etwas auf.` : 'Keine kommende Schicht wird aufgehalten.', v: [] }; },
+    dringend: () => { const q = Kz().dringend; if (!q) return { t: 'Dringend, jede Sache einmal', w: NGW, c: C.gelb, u: 'Die Fälle sind nicht gelesen.', v: [] }; const N = { jetzt: 'Läuft gerade', heute: 'Heute', ueberfaellig: 'Überfällig' }, z = x => ({ t: `${x.baustelle ? x.baustelle + ': ' : ''}${x.name}`.replace(/^(.+?): \1: /, '$1: '), u: `${x.frist && x.frist[0] ? x.frist[0].split('-').reverse().join('.') + (x.frist[1] ? ', ' + x.frist[1] + ' Uhr' : '') : 'keine Frist eingetragen'} · dran: ${PN[x.wer] || 'nicht eingetragen'}`, z: x.stufe === 'jetzt' ? 'x' : 'w', d: -1, r: x.std ? hs(x.std) : '', ...(FALL.length && RE.f[L(x.faelle)[0]] ? { do: 'fallId:' + RE.f[x.faelle[0]].id } : L(x.schichten)[0] && OBJ[x.schichten[0].d] ? { d: x.schichten[0].d } : {}) }); return { t: 'Dringend, jede Sache einmal', w: String(q.n), c: q.n ? C.rot : C.mint, u: `${q.jetzt} laufen gerade, ${q.heute} enden heute, ${q.ueberfaellig} sind überfällig${kopfFehlt().length ? `. ${kopfFehlt().join(', ')}: ${NGW}, es kann mehr sein` : ''}`, v: ['jetzt', 'heute', 'ueberfaellig'].map(k => ({ n: N[k], l: q.l.filter(x => x.stufe === k).map(z) })) }; },
     planIst: () => { const q = Kz().planIst; if (!q) return null; const v = (n, a, z) => ({ n, s: q[a], l: q.l.filter(x => x.art === a).map(x => kzZ(x, null, z)) }); return { t: 'Gearbeitet, seit Montag', w: hs(q.ist), c: C.mint, u: `von ${hs(q.plan)} geplant. ${hs(q.ausgefallen)} ausgefallen${q.unbekannt ? `, bei ${hs(q.unbekannt)} ist nicht eingetragen, ob gearbeitet wurde` : ''}`, v: [v('Gearbeitet', 'ist', 'ok'), v('Ausgefallen', 'ausgefallen', 'x'), v('Nicht eingetragen', 'unbekannt', 'w')] }; },
   };
   const kzV = k => { try { return Kz() && KZT[k]() || null; } catch (e) { return null; } };
@@ -8688,19 +9193,23 @@ const UEBER = (() => {
     if (!BUERO()) return ''; const A = lage(), r = KLAR.leitung(S.profil) ? [] : uebrige(), kopf = KLAR.leitung(S.profil) || S.profil === 'el' ? '' : A ? `<p>${A.ok.length} von ${zahl(A.n, 'Schicht', 'Schichten')} ${A.ok.length === 1 ? 'ist' : 'sind'} sicher.</p>${balken(A)}` : `<p class="kleinp">${OHNEPLAN}</p>`; if (!r.length && !kopf) return ''; const o = ordne(r), w = S.profil === 'lo' ? 'fallId' : 'uebR';
     return teil(`<div class="split"><h2 class="uebh">Im ganzen Betrieb</h2><small>${r.length ? zahl(r.length, 'weiterer Fall', 'weitere Fälle') : ''}</small></div>${kopf}${[0, 1, 2, 3].map(i => stufeT(o, i, w, 'g')).join('')}`, 'eng uebt uebfi" id="ueb-g');
   }
+  /* Am Telefon steht der dringendste Fall mit Namen schon im ersten Bild, am Rechner steht er ohnehin gleich darunter (Stil: .uebeins) */
+  const zuerstK = (l, p) => { if (!l.length) return ''; const m = KLAR.leitung(p) ? l : l.filter(f => f.werc === p), f = ordne(m.length ? m : l)[0].f; return `<button class="uebeins" data-do="fallId:${f.id}"><span><b>${titel(f)}</b><small>${zeitVon(f)}</small></span>${ico('next')}</button>`; };
+  /* Ein Satz verbindet die Zahlen der ersten Seite: „Deine Fälle“ oben, „Du bist dran“ in der Liste und die Zeilen unter „Zuerst bei dir“ */
+  const zaehlT = (l, p) => { if (UNGELESEN.has('faelle')) return ''; const m = l.filter(f => f.werc === p).length, a = l.length - m, h = ZUERST.da(p) ? ZUERST.haus(p) : 0, f = !l.length ? '' : `${l.length === 1 ? '1 Fall betrifft' : l.length + ' Fälle betreffen'} dich: ${m && a ? `Bei ${m} bist du dran, bei ${a} ${a === 1 ? 'jemand anderes' : 'andere'}` : m ? 'Dran bist du' : a === 1 ? 'Dran ist jemand anderes' : 'Dran sind andere'}.`; return f || h ? `<p class="kleinp uebsum">${f}${h ? `${f ? ' Dazu ' : ''}${zahl(h, 'Eintrag', 'Einträge')} in deinem Haus.` : ''}</p>` : ''; };
   function kopfT(l) {
-    const p = S.profil, ohneF = UNGELESEN.has('faelle'), A = lage(), mein = l.filter(f => f.werc === p), chipT = chip(ohneF ? 'Fälle ' + NGW : l.some(f => stufeVon(f) === 0) ? 'Es brennt' : l.length ? 'Es wartet Arbeit' : 'Ruhig', ohneF ? C.gelb : l.some(f => stufeVon(f) === 0) ? C.rot : l.length ? C.gelb : C.mint);
+    const p = S.profil, ohneF = UNGELESEN.has('faelle'), A = lage(), mein = l.filter(f => f.werc === p), chipT = chip(ohneF ? 'Fälle ' + (BALD ? 'werden' : 'nicht') + ' gelesen' : l.some(f => stufeVon(f) === 0) ? 'Es brennt' : l.length ? 'Es wartet Arbeit' : A && A.rot.length ? 'Schichten in Gefahr' : 'Ruhig', ohneF ? C.gelb : l.some(f => stufeVon(f) === 0) ? C.rot : l.length ? C.gelb : A && A.rot.length ? C.rot : C.mint);
     if (KLAR.leitung(p) || p === 'el') {
       if (!A) return teil(`${chipT}<h2>Wie viele Schichten sicher sind, ist ${NGW}</h2><p>${OHNEPLAN} Die Fälle darunter gelten trotzdem.</p>`, 't-kopf uebkopf'); const h = A.rot.filter(s => s.tag <= HEUTE()).length;
-      return teil(`${chipT}<h2>${A.n ? `${A.ok.length} von ${zahl(A.n, 'Schicht', 'Schichten')} ${A.ok.length === 1 ? 'ist' : 'sind'} sicher${h ? `, ${h} ${h === 1 ? 'braucht' : 'brauchen'} heute noch eine Lösung` : ''}` : 'Diese Woche kommt keine Schicht mehr'}</h2>${ohneF ? '<p>Die Fälle sind nicht gelesen: Es können mehr in Gefahr sein.</p>' : ''}${balken(A)}`, 't-kopf uebkopf');
+      return teil(`${chipT}<h2>${A.n ? `${A.ok.length} von ${zahl(A.n, 'Schicht', 'Schichten')} ${A.ok.length === 1 ? 'ist' : 'sind'} sicher${h ? `, ${h} ${h === 1 ? 'braucht' : 'brauchen'} heute noch eine Lösung` : ''}` : 'Diese Woche kommt keine Schicht mehr'}</h2>${ohneF ? '<p>Die Fälle sind nicht gelesen: Es können mehr in Gefahr sein.</p>' : ''}${zuerstK(l, p)}${balken(A)}${p === 'el' ? zaehlT(l, p) : ''}`, 't-kopf uebkopf');
     }
     /* Kein eigener Fall, aber im eigenen Haus wartet etwas: Das steht oben, nicht der Fall eines anderen */
-    const eig = mein.length || ohneF ? null : ZUERST.eigen(p); if (eig) return teil(`${chip('Es wartet Arbeit', C.gelb)}<h2>${eig.t}: ${tsd(eig.n)}</h2><p>${KLAR.fkt(eig.erst)}${eig.dran && eig.dran !== p ? `, dran: ${eig.werT || PN[eig.dran]}` : ''}.${(n => (n ? ` Dazu ${zahl(n, 'Fall', 'Fälle')}, bei denen andere dran sind.` : ''))(l.filter(f => !(eig.fl || []).includes(f)).length)}</p>`, 't-kopf uebkopf');
-    const erst = (mein.length ? ordne(mein) : ordne(l))[0], h2 = ohneF ? `Was auf dich wartet, ist ${NGW}` : mein.length ? `${mein.length === 1 ? 'Eine Sache wartet' : mein.length + ' Sachen warten'} auf dich` : l.length ? 'Bei dir selbst ist nichts offen' : 'Heute wartet kein Fall auf dich';
-    return teil(`${chipT}<h2>${h2}</h2><p>${ohneF ? 'Die Fälle sind nicht gelesen. Die Zahlen darunter gelten trotzdem.' : erst ? `${mein.length ? 'Zuerst: ' : 'Das betrifft dich zuerst: '}${titel(erst.f)}, ${zeitVon(erst.f).replace(/\.$/, '')}.${mein.length && l.length > mein.length ? ` Bei ${zahl(l.length - mein.length, 'weiteren Fall', 'weiteren Fällen')} sind andere dran.` : ''}` : 'Darunter steht, was heute in deinem Bereich läuft und was du tun kannst.'}</p>`, 't-kopf uebkopf');
+    const eig = mein.length || ohneF ? null : ZUERST.eigen(p); if (eig) return teil(`${chip('Es wartet Arbeit', C.gelb)}<h2>${eig.t}: ${tsd(eig.n)}</h2><p>${KLAR.fkt(eig.erst)}${eig.dran && eig.dran !== p ? `, dran: ${eig.werT || PN[eig.dran]}` : ''}.</p>${zaehlT(l, p)}`, 't-kopf uebkopf');
+    const erst = (mein.length ? ordne(mein) : ordne(l))[0], h2 = ohneF ? `Was auf dich wartet, ist ${NGW}` : mein.length ? `${mein.length === 1 ? '1 Fall wartet' : mein.length + ' Fälle warten'} auf dich` : l.length ? 'Bei dir selbst ist nichts offen' : 'Heute wartet kein Fall auf dich';
+    return teil(`${chipT}<h2>${h2}</h2><p>${ohneF ? 'Die Fälle sind nicht gelesen. Die Zahlen darunter gelten trotzdem.' : erst ? `${mein.length ? 'Zuerst: ' : 'Das betrifft dich zuerst: '}${titel(erst.f)}, ${zeitVon(erst.f).replace(/\.$/, '')}.` : 'Darunter steht, was heute in deinem Bereich läuft und was du tun kannst.'}</p>${zaehlT(l, p)}`, 't-kopf uebkopf');
   }
   /* Ein Profil ohne Fall sieht, was es heute tun kann: die Maßnahmen seines Regelkreises und sein Gebäude */
-  function tunT() { const pr = RE.pr.l[S.profil] || {}, m = L(pr.ma).slice(0, 4), h = (HAUSVON[DEIN()] || [])[0]; return teil(`${UNGELESEN.has('faelle') ? `<p class="kleinp">Welche Fälle offen sind, ist ${NGW}.</p>` : ''}<h2 class="uebh">Was du heute tun kannst</h2>${m.length ? `<div class="liste">${m.map(q => `<button class="zeile folge" data-do="regelkreis">${sym('hand', C.blau)}<strong>${KLAR.fkt(q[0])}<small>${KLAR.fkt(q[1]).replace(/ — /g, ': ')}${q[2] ? ' · ' + KLAR.fkt(q[2]) : ''}</small></strong><span class="st">${q[3] || ''}${ico('next')}</span></button>`).join('')}</div>` : `<p>${UNGELESEN.has('profile') ? `Deine Aufgaben sind ${NGW}.` : 'Nichts ist überfällig. Du kannst dir ansehen, was als Nächstes kommt.'}</p>`}<div class="paar" style="margin-top:14px">${h && HAUS[h] ? kn('haus:' + h, HAUS[h].n + ' öffnen', '', 'neben') : ''}${kn('modus:3', 'Was auf uns zukommt', '', 'neben')}</div>`, 'eng uebt" id="ueb-f'); }
+  function tunT() { const pr = RE.pr.l[S.profil] || {}, m = L(pr.ma).slice(0, 4), h = (HAUSVON[DEIN()] || [])[0]; return teil(`${UNGELESEN.has('faelle') ? `<p class="kleinp">Welche Fälle offen sind, ${BALD ? 'wird gerade' : 'ist nicht'} gelesen.</p>` : ''}<h2 class="uebh">Was du heute tun kannst</h2>${m.length ? `<div class="liste">${m.map(q => `<button class="zeile folge" data-do="regelkreis">${sym('hand', C.blau)}<strong>${KLAR.fkt(q[0])}<small>${KLAR.fkt(q[1]).replace(/ — /g, ': ')}${q[2] ? ' · ' + KLAR.fkt(q[2]) : ''}</small></strong><span class="st">${q[3] || ''}${ico('next')}</span></button>`).join('')}</div>` : `<p>${UNGELESEN.has('profile') ? `Deine Aufgaben ${BALD ? 'werden gerade' : 'sind nicht'} gelesen.` : 'Nichts ist überfällig. Du kannst dir ansehen, was als Nächstes kommt.'}</p>`}<div class="paar" style="margin-top:14px">${h && HAUS[h] ? kn('haus:' + h, HAUS[h].n + ' öffnen', '', 'neben') : ''}${kn('modus:3', 'Was auf uns zukommt', '', 'neben')}</div>`, 'eng uebt" id="ueb-f'); }
   /* Beim allerersten Zeichnen kommt nur, was man sieht (Satz und die dringenden Stufen) ; der Rest gleich danach. So öffnet die Seite nicht langsamer als mit einem einzigen Fall. Jedes weitere Zeichnen ist ganz. */
   let kurz = 1;
   /* frisch = gerade geöffnet, steht oben: Was darunter liegt, rechnet der Browser später. Ist jemand schon weiter unten, wird alles gleich gerechnet, sonst springt die Seite beim nächsten Zeichnen. */
@@ -8717,15 +9226,15 @@ const UEBER = (() => {
   }
   function lageAuf(k) { const A = lage(); if (!A) return; const q = { ok: ['sicher', 'Alle im Team haben zugesagt, und nichts hält die Schicht auf.', 'ok'], gelb: ['ohne Zusage', 'Besetzt, aber noch nicht alle haben zugesagt. Ist eine Schicht schon in Gefahr, steht sie nur dort.', 'w'], rot: ['in Gefahr', 'Diese Schichten fallen aus, wenn niemand handelt.', 'x'] }[k], l = A[k]; return ZAHLEN.zeigen({ titel: `${zahl(l.length, 'Schicht', 'Schichten')} ${q[0]}${summe(l) ? ', ' + hs(summe(l)) : ''}`, satz: `Stand ${UM} Uhr. ${q[1]} Gezählt ist, was gerade läuft oder bis Sonntag noch kommt: zusammen ${tsd(A.n)}.`, l: l.map(s => ({ t: s.bn, u: `${gross(KLAR.tagName(s.tag))}, ${uhrVB(s)}${s.gr ? ' · ' + s.gr : s.von <= J() ? ' · läuft gerade' : ''}${s.d >= 0 && KLAR.fnVon(s.d) ? ' · ' + KLAR.fnVon(s.d) : ''}`, z: q[2], i: 'site', r: s.std ? hs(s.std) : '', ...(s.f ? { d: -1, do: 'fallId:' + s.f } : { d: s.d }) })), fest: 1, knopf: k === 'rot' && l.length ? kn('besterPlan', 'Ein Plan für alle', 'sim') : '', zusatz: kn('zu', 'Schließen', 'check', k === 'rot' && l.length ? 'neben' : '') }); }
   function werAuf() { const m = new Map(); faelle().forEach(f => m.set(f.werc, (m.get(f.werc) || 0) + 1)); return fenster('Wer ist dran?', `<p>Zeige nur die Fälle eines Bereichs.</p><div class="pl"><button class="${S.uebw ? '' : 'an'}" data-do="uebWer:">${sym('city', C.soft)}<span>Alle Bereiche</span><span class="st">${faelle().length}</span></button>${[...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => `<button class="${S.uebw === k ? 'an' : ''}" data-do="uebWer:${k}">${sym(icV(oid(k)), C.soft)}<span>${PN[k] || k}</span><span class="st">${n}</span></button>`).join('')}</div>`); }
-  const hin = k => { const u = document.querySelector('.uebers'); ganz = true; if (u) u.classList.add('ganz'); /* erst alles rechnen, sonst landet der Sprung daneben */ const e = document.getElementById('ueb-' + k), a = $('seite'); if (!e) return; const nav = document.querySelector('.uebnav'), h = nav ? nav.offsetHeight : 0, sm = 'auto';   /* sofort: Ein langsames Rollen bricht ab, sobald eine Rechnung fertig wird und die Tafel neu zeichnet */ if (a.scrollHeight > a.clientHeight + 4 && getComputedStyle(a).overflowY !== 'visible') a.scrollTo({ top: a.scrollTop + e.getBoundingClientRect().top - a.getBoundingClientRect().top - h, behavior: sm }); else e.scrollIntoView({ block: 'start', behavior: sm }); };
-  return { oeffne, liste: listeS, geld: () => GELDSICHT(), tafel, firma: firmaT, uebrige, mehr: mehrK, betrieb: betriebT, warum: warumT, schluessel: schl, auf, hin, lageAuf, neuAuf, werAuf, kacheln, ansicht, wieviel, ordne, art: artVon, tag: tagVonF, name: f => STUFE[stufeVon(f)][0], stufe: stufeVon, zeit: zeitVon, folge: folgeVon, stunden: stundenVon, lage, dienst, neues, kz: kzV, offen: () => S.ueb && S.profil !== 'lo' && S.modus === 0,
+  const hin = k => { const u = document.querySelector('.uebers'); ganz = true; if (u) u.classList.add('ganz'); /* erst alles rechnen, sonst landet der Sprung daneben */ const e = document.getElementById('ueb-' + k), a = $('seite'); if (!e) return; const nav = document.querySelector('.uebnav'), h = nav ? nav.offsetHeight + (parseFloat(getComputedStyle(nav).top) || 0) : 0, sm = 'auto';   /* sofort: Ein langsames Rollen bricht ab, sobald eine Rechnung fertig wird und die Tafel neu zeichnet */ if (a.scrollHeight > a.clientHeight + 4 && getComputedStyle(a).overflowY !== 'visible') a.scrollTo({ top: a.scrollTop + e.getBoundingClientRect().top - a.getBoundingClientRect().top - h, behavior: sm }); else e.scrollIntoView({ block: 'start', behavior: sm }); };
+  return { oeffne, haelt, liste: listeS, geld: () => GELDSICHT(), tafel, firma: firmaT, uebrige, mehr: mehrK, betrieb: betriebT, warum: warumT, schluessel: schl, auf, hin, lageAuf, neuAuf, werAuf, kacheln, ansicht, wieviel, ordne, art: artVon, tag: tagVonF, name: f => STUFE[stufeVon(f)][0], stufe: stufeVon, zeit: zeitVon, folge: folgeVon, stunden: stundenVon, lage, dienst, neues, kz: kzV, offen: () => S.ueb && S.profil !== 'lo' && S.modus === 0,
     kzAuf: (k, i) => { const q = kzV(k); return q ? listeS(`${q.t}: ${q.w}`, 'uebK', k, q.v, i, q.u + '.') : undefined; }, dranAuf: (g, i) => { const b = L((Kz() || {}).blockaden).find(x => x.grund === g); return b ? listeS(b.name, 'uebD', g, [{ n: 'Nur daran', s: b.frei, l: b.l.filter(y => y.allein).map(y => kzZ(y, null, 'x')) }, { n: 'Auch anderes fehlt', s: r1(b.betroffen - b.frei), l: b.l.filter(y => !y.allein).map(y => kzZ(y)) }], i, `Was hilft: ${b.hilft}.`) : undefined; } };
 })();
 window.UEBER = UEBER;
 /* Auf der Karte steht dieselbe Stufe wie in der Liste */
 KLAR.schild = f => [UEBER.name(f), ['rot', 'gelb', f.z === 'x' ? 'rot' : 'gelb', 'gelb'][UEBER.stufe(f)]];
-/* Auch die Pfeile „1 von 24“ und „Als Nächstes“ gehen in der Reihenfolge der App. Ohne ihre Lage bleibt die alte. */
-{ const alt = KLAR.nach; let platz = null; KLAR.nach = (a, b) => { if (!FALL.some(f => f.f.lage)) return alt(a, b); platz = platz || new Map(UEBER.ordne(FALL).map((q, i) => [q.f, i])); return platz.get(a) - platz.get(b); }; if (FALL.some(f => f.f.lage)) for (const k in FAELLE) delete FAELLE[k]; }
+/* Auch die Pfeile „1 von 24“ und „Als Nächstes“ gehen in der Reihenfolge der Liste: Der erste Fall dort ist „1 von 24“. */
+{ let platz = null, war = []; KLAR.nach = (a, b) => { if (!platz || war.length !== FALL.length || FALL.some((f, i) => f.f.lage !== war[i])) { war = FALL.map(f => f.f.lage); platz = new Map(UEBER.ordne(FALL).map((q, i) => [q.f, i])); } return platz.get(a) - platz.get(b); }; for (const k in FAELLE) delete FAELLE[k]; }
 /* Einhängen: Der Überblick ist die Ankunft jedes Profils ; ein Fall öffnet sich mit einem Klick, „Überblick“ (oder noch einmal „Jetzt“) führt zurück */
 { const pJ = pJetzt, fs = fallSetzen, pr = profil, ac = act; let ankunft = 0;
   /* Nach einem „Ja“ in der Simulation steht der Fall auf „Danach“: Dann ist sein Ergebnis zu sehen, nicht der Überblick. Wer den Überblick öffnet, stellt den Fall wieder auf „Jetzt“. */
@@ -8738,6 +9247,113 @@ KLAR.schild = f => [UEBER.name(f), ['rot', 'gelb', f.z === 'x' ? 'rot' : 'gelb',
   profil = p => { UEBER.oeffne(); ankunft = 1; S.ueba = 0; if (S.profil !== p) S.uebw = ''; S.ueb = 1; try { return pr(p); } finally { ankunft = 0; } };
   act = s => { const a = s.split(':')[0]; if (s === 'modus:0' && S.modus === 0 && !S.haus && !S.live && !S.folgen && !S.auto && !S.einst) { S.ueb = 1; UEBER.aufJetzt(); } else if (/^(stufe|fall|folgen|mfolgen|los|vonvorn|tourFall)$/.test(a) && S.modus === 0) S.ueb = 0; return ac(s); }; }
 Object.assign(ACT, { uebR: (n, v, w, s) => { S.ueba = 1; return act('fallId:' + s.slice(5)); }, ueberblick: () => { zuF(); UEBER.oeffne(); const stadt = !!(S.haus || S.einst || S.auto || S.folgen || S.live || S.modus); S.ueb = 1; S.haus = ''; S.einst = ''; S.auto = 0; S.folgen = 0; S.live = null; if (S.modus) { modus(0); if (S.ueb) return; S.ueb = 1; } UEBER.aufJetzt(); kopf(); return malen({ alles: stadt, oben: true, innen: stadt }); /* vom Fall zurück ändert sich nur die Tafel: Die Stadt bleibt stehen */ }, ueb: (n, v, w) => UEBER.auf(v, +w || 0), uebK: (n, v, w) => UEBER.kzAuf(v, +w || 0), uebD: (n, v, w) => UEBER.dranAuf(v, +w || 0), uebL: (n, v) => UEBER.lageAuf(v), uebN: (n, v) => UEBER.neuAuf(v), uebHin: (n, v) => UEBER.hin(v), uebWahl: () => UEBER.werAuf(), uebWer: (n, v) => { zuF(); S.uebw = v || ''; tafelR(); return UEBER.hin('f'); }, uebF: n => { zuF(); modus(1); return act('fakt:' + n); } });
+/* „Fälle, Betrieb, Woche, Neu“ zeigt, wo du gerade bist: beim Blättern leuchtet der Abschnitt, der oben steht */
+{ const wo = () => { const n = document.querySelector('#tafelR .uebnav'); if (!n) return; const k = [...n.querySelectorAll('[data-do^="uebHin:"]')], y = n.getBoundingClientRect().bottom + 24;
+    let an = k[0]; k.forEach(b => { const e = document.getElementById('ueb-' + b.dataset.do.split(':')[1]); if (e && e.getBoundingClientRect().top <= y) an = b; });
+    k.forEach(b => { const j = b === an; if (b.classList.contains('an') !== j) b.classList.toggle('an', j); if (j) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
+  let r = 0; const bald = () => { if (!r) r = requestAnimationFrame(() => { r = 0; wo(); }); }; document.addEventListener('scroll', bald, { capture: true, passive: true });
+  const alt = tafelR; tafelR = (...a) => { const z = alt(...a); wo(); return z; }; }
+
+await atme();
+
+/* ---------- Josan antwortet in der Stadt (Zeile 15, Compte 2, C2-ANTWORTEN, 23.12.2026) ----------
+   Die Frage bleibt hier: Die Antwort steht im selben Fenster, mit Herkunft und Uhrzeit, und jeder Knopf öffnet die richtige Stelle.
+   Zuerst die Zahlen, die die Stadt selbst zeigt (UEBER.kz, Bahnhöfe, Stand der Lesung): derselbe Text wie auf der Tafel, nie eine zweite Rechnung.
+   Dann Josan in der App, mit der Lesung, die hier zu sehen ist (app: planspielFassung/josanStadt/vertrag.js). Weiß es keiner, öffnet sich der Assistent wie bisher (josan.js#schicken).
+   Ohne die Marke der App (Schalter planspiel:josan_antwort_1223 aus) bleibt alles, wie es war. Nichts wird geschrieben. */
+const JOSANHIER = (() => {
+  const MARKE = 'josan-planspiel-josan-an', FRAGE = 'josan-hier', STAND = 'josan-hier-stand', GEDULD = 1500, RECHNET = 60000;
+  const da = () => { try { return parent !== window && parent.location.origin === location.origin && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
+  const rein = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const gross = t => String(t).charAt(0).toUpperCase() + String(t).slice(1);
+  const flach = t => String(t || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const zeit = iso => { const d = new Date(iso || NaN); if (isNaN(d)) return ''; const t = Object.fromEntries(new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).formatToParts(d).map(p => [p.type, p.value])); return `${t.day}.${t.month}.${t.year}, ${t.hour}:${t.minute} Uhr`; };
+  let NR = 0, Z = null, uhr = 0, GAB = null;   /* Z = was gerade im Fenster steht: { frage, stand: 'liest' | 'da', a } */
+
+  /* ---------- Was die Stadt selbst weiß ---------- */
+  const kz = k => () => { const q = UEBER.kz(k); return q ? { titel: `${q.t}: ${q.w.replace(/\.$/, '')}.`, html: `<p>${gross(q.u).replace(/[.\s]+$/, '')}.</p>`, knoepfe: q.v && q.v.some(v => v.l.length) ? [{ text: 'Alle Schichten dazu', tun: `uebK:${k}:0` }] : [], quelle: 'Die Woche in Zahlen, auf der Tafel dieser Stadt' } : null; };
+  /* „Was brennt?“ ist die Liste der Tafel: dieselbe Reihenfolge, dieselben Worte, dieselben Stunden */
+  const brennt = () => {
+    if (UNGELESEN.has('faelle')) return { titel: `Die Fälle sind ${NGW}. Was heute brennt, ist deshalb nicht bekannt.`, quelle: 'die Fälle dieser Stadt' };
+    const o = UEBER.ordne(faelle()); if (!o.length) return { titel: 'Bei dir ist gerade kein Fall offen.', quelle: 'die Fälle dieser Stadt' };
+    const n = o.filter(q => q.st < 2).length, z = o.slice(0, 5), hs = v => (v ? komma(v) + ' Std.' : ''), wann = n === 1 ? '1 davon jetzt oder bis morgen' : n ? `${n} davon jetzt oder bis morgen` : 'keiner davon bis morgen';
+    return { titel: `${zahl(o.length, 'Fall ist', 'Fälle sind')} offen, ${wann}. Zuerst: ${KLAR.titel(o[0].f)}.`, html: `<div class="liste">${z.map(({ f }) => `<button class="zeile folge" data-do="josanZu:${f.id}"><i class="pkt" style="color:${f.z === 'x' ? C.rot : C.gelb}"></i><strong>${KLAR.titel(f)}<small>${gross(UEBER.zeit(f))}</small><small>${gross(UEBER.folge(f))} · dran: ${(f.f.lage || {}).wer || f.wer}</small></strong><span class="st">${hs(UEBER.stunden(f))}${ico('next')}</span></button>`).join('')}</div>${o.length > z.length ? `<p class="kleinp">Dazu ${o.length - z.length === 1 ? 'ein weiterer Fall' : o.length - z.length + ' weitere Fälle'} auf der Tafel.</p>` : ''}`, quelle: 'die offenen Fälle auf der Tafel dieser Stadt' };
+  };
+  /* Eine Kachel des Überblicks: ihr Name, ihre Zahl, ihre ersten Einträge; der Knopf öffnet ihre ganze Liste */
+  const kachel = (k, rx, name) => () => {
+    const v = UEBER.ansicht(k), i = Math.max(0, rx ? v.findIndex(q => rx.test(q.n)) : 0), a = v[i]; if (!a || (rx && !rx.test(a.n))) return null; const n = UEBER.wieviel(a), was = name || a.n;
+    if (n == null) return { titel: `${was}: ${NGW}.`, html: a.warum ? `<p>${a.warum}</p>` : '', quelle: 'der Überblick dieser Stadt' };
+    const l = (a.l || []).slice(0, 5), rest = v.filter((q, j) => j !== i && UEBER.wieviel(q) != null).map(q => `${q.n}: ${UEBER.wieviel(q)}`).join(', ');
+    return { titel: `${was}: ${n || 'keine'}${a.von ? ' ' + a.von : ''}.`, html: (l.length ? `<div class="jol">${l.map(q => `<p><b>${KLAR.fkt(q.t)}</b>${q.u ? `<small>${KLAR.fkt(q.u)}</small>` : ''}</p>`).join('')}</div>` : '') + (n > l.length && l.length ? `<p class="kleinp">Dazu ${n - l.length} weitere.</p>` : '') + (rest ? `<p class="kleinp">${rest}.</p>` : ''), knoepfe: n ? [{ text: 'Ganze Liste ansehen', tun: `ueb:${k}:${i}` }] : [], quelle: 'der Überblick dieser Stadt' };
+  };
+  const gare = nr => () => bahnhofA('g' + nr);
+  const EIGEN = [
+    [/^welche baustellen (sind|laufen|arbeiten)( heute| gerade)*( aktiv)?$|^wo (wird|arbeiten wir) heute( gearbeitet)?$/, kachel('orte', null, 'Baustellen heute')],
+    [/^welche schichten sind( diese woche| noch)* (unbesetzt|nicht besetzt|offen besetzt)$/, gare(2)],
+    [/^welche schichten sind( diese woche| noch)* nicht bestatigt$/, gare(3)],
+    [/^welche ist zeiten (sind|fehlen)( noch)?( offen)?$/, gare(4)],
+    [/^(wie viele|welche) (leistungsnachweise|ln) fehlen( noch| uns| diese woche)*$/, kachel('ln', null, 'Fehlende Leistungsnachweise dieser Woche')],
+    [/^welche (scheine|nachweise|dokumente|unterlagen) (sind (abgelaufen|ungultig|zu klaren)|fehlen)$/, kachel('papier', null, 'Nachweise zu klären')],
+    [/^welche (scheine|nachweise|dokumente|unterlagen) laufen (bald |demnachst )?ab$/, kachel('papier', /Frist/, 'Nachweise mit Frist')],
+    [/^was ist (im|beim|in der) (qm|qualitatsmanagement) offen$/, kachel('qm', null, 'Meldungen zu prüfen')],
+    [/^(welche|wie viele) fahrzeuge sind( heute| gerade)* unterwegs$|^wer fahrt( heute)? welches (fahrzeug|auto)$/, kachel('autos', null, 'Fahrzeuge unterwegs')],
+    [/^wer hat( fur den plan)?( noch)? keine? (unterkunft|bett)$|^wer braucht( noch)? (eine unterkunft|ein bett)$/, kachel('betten', /gebraucht/, 'Personen, die noch ein Bett brauchen')],
+    [/^(wie viele )?(kraftstoff|tank) ?anfragen (sind|warten)( noch)?( offen)?$/, kachel('tank', null, 'Offene Tankanfragen')],
+    [/^(was|wo) brennt( es)?( heute| jetzt| gerade| diese woche| bei uns| bei mir| am meisten| im plan)*$|^was ist( heute| jetzt| gerade)*( am)? (dringend|dringendsten|kritisch|wichtigsten)$|^was droht( heute| uns| diese woche)*$|^(welche|wie viele) falle sind( heute| gerade| jetzt| noch)* (offen|dringend)$|^gibt es( heute| gerade)*( probleme| etwas dringendes)$|^was (muss|soll) (ich|man) (heute |jetzt )?zuerst (tun|machen|losen)$/, brennt],
+    [/^(wie viele|welche) (stunden|schichten) (fehlen|sind (noch )?offen)( uns)?( noch)?( diese woche| bis sonntag)?$|^wie gross ist (die|unsere) (netto ?)?lucke( diese woche| noch)?$|^was bleibt (noch )?offen$/, kz('luecke')],
+    [/^(welche|was fur) (bedingungen|grunde|ursachen) (blockieren|halten|kosten)( uns)?( die)?( meisten)? ?(stunden|schichten)?( auf)?$|^was (blockiert|bremst|halt)( uns)?( am meisten)?( auf)?( diese woche)?$|^woran (hangt|liegt|hakt)( es)?( am meisten| gerade)*$|^warum fehlen( uns)?( so viele)? stunden$|^was ist (die|unsere) (grosste|haupt) ?(ursache|blockade|bremse)( diese woche)?$/, kz('blockade')],
+    [/^wie viele stunden (haben wir|sind|wurden)( diese woche| seit montag)? (gearbeitet|geleistet)( worden)?$|^wie viel (wurde|haben wir)( schon| diese woche)* (gearbeitet|geleistet)$|^geplant (und|gegen) (gearbeitet|geleistet)$/, kz('planIst')],
+  ];
+  const bahnhof = n => {
+    const m = /^(?:warum ist (?:der bahnhof )?(.+?) (?:rot|gelb|offen|nicht fertig)|wie steht es (?:mit|bei|um) (?:dem bahnhof )?(.+)|was hakt (?:bei|am bahnhof) (.+))$/.exec(n), w = m && (m[1] || m[2] || m[3]); if (!w) return null;
+    return bahnhofA(Object.keys(BHF).find(k => flach(BHF[k].n) === (w === 'besetzt' ? 'geplant' : w)));
+  };
+  const bahnhofA = k => {
+    if (!k || !BHF[k]) return null; const b = BHF[k], ng = /nicht gelesen/.test(b.x || '');
+    return { titel: b.x.startsWith(b.n) ? b.x : `${b.n}: ${b.x}`, html: !ng && b.g.length ? `<p>Der Grund: ${b.g.map(q => `${KLAR.fkt(q[0])} (${zahl(q[1], 'Schicht', 'Schichten')})`).join(', ')}.</p>` : '', knoepfe: [{ text: `Bahnhof „${b.n}“ ansehen`, tun: 'haus:' + k }], quelle: `${HAUS[k].n}, diese Woche` };
+  };
+  const alter = n => { if (!/^wie (aktuell|frisch|alt) (ist|sind) (der zwilling|die stadt|das planspiel|die daten|die zahlen)$|^(ist|sind) (die stadt|die daten|die zahlen) aktuell$|^von wann (ist|sind) (der stand|die daten|die zahlen)$/.test(n)) return null; const ng = [...UNGELESEN].length; return { titel: `Gelesen um ${UM} Uhr.`, html: ng ? `<p>Nicht alles ist gelesen. Was fehlt, steht im Haus „${HAUS.zwilling.n}“ mit Namen.</p>` : '', knoepfe: [{ text: `„${HAUS.zwilling.n}“ ansehen`, tun: 'haus:zwilling' }], quelle: 'Stand dieser Stadt' }; };
+  const eigene = text => { const n = flach(text); if (!n) return null; try { for (const [rx, f] of EIGEN) if (rx.test(n)) { const a = f(); if (a) return a; } return bahnhof(n) || alter(n); } catch (e) { console.warn('[planspiel] Josan, eigene Antwort: ' + (e && e.message)); return null; } };
+
+  /* ---------- Das Fenster ---------- */
+  const HAUSN = (h, r) => (HAUS[h] ? HAUS[h].n + (r ? ', ' + r : '') : 'diese Stadt');
+  const quelleT = q => (typeof q === 'string' ? q : !q ? 'diese Stadt' : q.art === 'zahl' ? (q.haus ? `Haus „${HAUSN(q.haus, q.raum)}“` : 'die Woche dieser Stadt') : { brennt: 'die offenen Fälle dieser Stadt', einspringen: 'Wochenplan dieser Stadt, gerechnet und nicht ausgeführt', wenn: 'Wochenplan dieser Stadt, gerechnet und nicht ausgeführt', entschieden: 'das Gedächtnis des Zwillings' }[q.art] || 'diese Stadt');
+  const wort = t => rein(KLAR.fkt(t)), p1 = z => `<p>${wort(z)}</p>`;
+  /* Eine Karte zeigt zuerst, wer und womit, und was vorher zu prüfen ist; der Rest klappt auf */
+  const karte = k => { const vorn = k.zeilen.length > 4 ? k.zeilen.filter((z, i) => !i || /^(Wer|Vor dem|Nachweis fehlt)/.test(z) || (/^Fahrzeug/.test(z) && !/kein Wechsel/.test(z))) : k.zeilen, rest = k.zeilen.filter(z => !vorn.includes(z)); return `<article class="joka"><div class="split"><b>${wort(k.name)}</b>${k.zahl ? `<span class="pill">${rein(k.zahl)}</span>` : ''}</div>${vorn.map(p1).join('')}${rest.length ? `<details><summary>${[...new Set(rest.map(z => z.split(':')[0]).filter(t => t.length < 14))].join(', ') || 'Mehr dazu'}</summary>${rest.map(p1).join('')}</details>` : ''}</article>`; };
+  /* Ein Fall und ein Haus heißen hier wie auf der Tafel */
+  const FALLZ = id => FALL.find(f => f.id === id), knopfT = k => { const z = k.ziel || {}, f = z.fall && FALLZ(z.fall); return f ? 'Fall ansehen: ' + KLAR.titel(f) : z.haus && HAUS[z.haus] ? `„${HAUS[z.haus].n}“ ansehen` : wort(k.text); };
+  const titelT = a => { const k = (a.knoepfe || []).find(x => x.ziel && x.ziel.fall), f = k && FALLZ(k.ziel.fall), ti = f && String(f.f.ti || ''); return ti && a.titel.startsWith(ti) ? KLAR.titel(f) + rein(a.titel.slice(ti.length).replace(/^: /, '. ')) : wort(a.titel); };
+  const feld = () => `<div class="josan-feld"><input id="josanText" type="text" maxlength="300" placeholder="Noch eine Frage …" aria-label="Noch eine Frage an Josan" autocomplete="off"><button data-do="josanFrage:eigen">${ico('chat')}Fragen</button></div><p id="josanSagt" role="status"></p>`;
+  function malenF() {
+    const a = Z.a, frage = `<p class="jofr">${rein(Z.frage)}</p>`;
+    if (Z.stand === 'liest') return fenster('Josan', `<div data-jo="liest">${frage}<div class="sprich" role="status">${ico('chat')}<span>Ich schaue in die Stadt …</span></div></div>`);
+    const kn2 = (a.knoepfe || []).map((k, i) => `<button data-do="josanHin:${i}">${ico('next')}<span>${k.tun ? rein(k.text) : knopfT(k)}</span></button>`).join('') + (a.fragen || []).map((k, i) => `<button data-do="josanDu:${i}">${ico('chat')}<span>${rein(k.text)}</span></button>`).join('');
+    fenster('Josan', `<div data-jo="da">${frage}<div class="sprich">${ico('chat')}<span aria-live="polite">${titelT(a)}</span></div>${a.html || ''}${(a.saetze || []).map(p1).join('')}${(a.karten || []).map(karte).join('')}${(a.grenzen || []).map(t => `<p class="hinw">${ico('info')}<span>${wort(t)}</span></p>`).join('')}${kn2 ? `<div class="pl jokn">${kn2}</div>` : ''}<p class="kleinp joq">Quelle: ${rein(quelleT(a.quelle))}. ${a.gelesen ? `${a.alt ? 'Alter Stand' : 'Gelesen'} ${zeit(a.gelesen)}.` : `Stand ${UM} Uhr.`}${a.alt ? ' Die App liest gerade neu.' : ''}</p>${feld()}<div class="pl"><button data-do="josanApp">${sym('chat', C.mint)}<span>Im Assistenten der App weiterfragen</span>${ico('next')}</button></div></div>`);
+    const f = $('fenster'); f.scrollTop = 0;
+  }
+  const zeig = a => { Z = { ...Z, stand: 'da', a }; malenF(); };
+  /** true: Die Stadt kümmert sich um die Frage. `weiter`: der Weg in den Assistenten, wenn hier keiner antworten kann. */
+  function nimm(text, dazu, weiter) {
+    if (!da()) return false; const t = String(text || '').replace(/\s+/g, ' ').trim(); if (!t) return false; clearTimeout(uhr); const nr = ++NR; GAB = () => weiter(t); Z = { frage: t, stand: 'liest', a: null };
+    const e = eigene(t); if (e) { zeig(e); return true; }
+    malenF(); uhr = setTimeout(() => ab(nr), GEDULD); parent.postMessage({ art: FRAGE, nr, text: t, ...dazu }, location.origin); return true;
+  }
+  const ab = nr => { if (nr !== NR) return; clearTimeout(uhr); NR++; const w = GAB; Z = null; w(); };
+  addEventListener('message', e => {
+    const d = e.data; if (parent === window || e.source !== parent || e.origin !== location.origin || !d || d.von !== 'josan-app' || d.art !== STAND || d.nr !== NR || !Z) return;
+    if (!$('fenster').open) { clearTimeout(uhr); NR++; Z = null; return; }   /* das Fenster ist zu: Die Antwort drängt sich nicht auf */
+    clearTimeout(uhr); if (d.stand === 'liest') { uhr = setTimeout(() => ab(d.nr), RECHNET); return; }
+    if (d.stand === 'antwort' && d.antwort && d.antwort.titel) zeig(d.antwort); else ab(d.nr);
+  });
+  ACT.josanHin = n => { const k = Z && Z.a && (Z.a.knoepfe || [])[n]; if (!k) return; if (k.tun) { zuF(); act(k.tun); } else JOSAN.ziel(k.ziel); };
+  ACT.josanZu = (n, v) => { zuF(); act('fallId:' + v); };
+  ACT.josanDu = n => { const k = Z && Z.a && (Z.a.fragen || [])[n]; if (k) JOSAN.schicken(k.frage); };
+  ACT.josanApp = () => { if (GAB) GAB(); };
+  return { da, nimm, eigene, get stand() { return Z; } };
+})();
+
+await atme();
 
 /* ---------- „Wo es hängt“: der vierte Teil des Überblicks ----------
    1. Wartezeit: wie lange seit dem letzten Schritt nichts mehr passiert ist, das Längste zuerst.
@@ -8773,13 +9389,13 @@ const LIEGT = (() => {
   }
   /* ---------- Fristen: eingestellt gegen gemessen ---------- */
   function fristen() {
-    const K = (REST.kz || {}).fristen; if (Array.isArray(K)) return { da: 1, l: K.map(q => ({ n: q.name, soll: q.eingestellt, ist: q.gemessen, ok: q.rechtzeitig, von: q.erledigt, d: L(q.l) })).sort((a, b) => (a.von ? a.ok / a.von : 2) - (b.von ? b.ok / b.von : 2)) };
+    const K = (REST.kz || {}).fristen; if (Array.isArray(K)) return { da: 1, l: K.map(q => ({ n: q.name, soll: q.eingestellt, ist: q.gemessen, ok: q.rechtzeitig, von: q.erledigt, dazu: [q.offen && `${q.offen} noch offen`, q.zuSpaet && `${q.zuSpaet} erst nach der Frist gemeldet, nicht mitgezählt`, q.still && `${q.still} nicht mehr gemeldet, aber nicht erledigt`].filter(Boolean).join(', '), d: L(q.l) })).sort((a, b) => (a.von ? a.ok / a.von : 2) - (b.von ? b.ok / b.von : 2)) };
     const W = typeof KOM !== 'undefined' && KOM && KOM.warn; return W && L(W.regeln).length ? { da: 0, l: W.regeln.filter(q => q[2]).map(q => ({ n: q[0], ist: q[3], zu: q[2], von: q[1], spaet: q[5] })).sort((a, b) => b.ist - a.ist), seit: W.seit, bis: W.bis } : null;
   }
   const h1 = v => (v == null ? NGW : komma(Math.round(v * 10) / 10) + ' Std.');
   function fristenAuf() {
     const F = fristen(); if (!F) return fenster('Fristen: eingestellt und gemessen', `<p>${NGW}: Wie lange die Schritte wirklich dauern, hat die App nicht mitgeschickt.</p><div class="paar" style="margin-top:14px">${kn('zu', 'Schließen', 'check')}</div>`); const de = t => t.split('-').reverse().join('.');
-    fenster('Fristen: eingestellt und gemessen', `<p>${F.da ? 'Das Schwächste zuerst. Gemessen ist die Mitte der erledigten Fälle: Die Hälfte ging schneller, die Hälfte langsamer.' : `Gemessen vom ${de(F.seit)} bis ${de(F.bis)}: die Mitte der Zeit von der ersten Meldung bis zum Schließen. Die eingestellte Frist und wie oft sie gehalten wurde, sind ${NGW}.`}</p><div class="liste">${F.l.map(q => `<div class="zeile liegF"><strong>${q.n}<small>${F.da ? `eingestellt ${h1(q.soll)}, gemessen ${h1(q.ist)}` : `gemessen ${h1(q.ist)} · ${q.zu} von ${q.von} geschlossen${q.spaet ? `, ${q.spaet} offen nach der Frist` : ''}`}</small></strong><span class="st" style="color:${F.da && q.von ? (q.ok / q.von < .5 ? C.rot : q.ok < q.von ? C.gelb : C.mint) : C.soft}">${F.da ? (q.von ? `${q.ok} von ${q.von} rechtzeitig` : 'noch nichts erledigt') : ''}</span></div>`).join('')}</div><div class="paar" style="margin-top:14px">${!F.da ? kn('vwarn', 'Alle Warnungen', '', 'neben') : ''}${kn('zu', 'Schließen', 'check')}</div>`);
+    fenster('Fristen: eingestellt und gemessen', `<p>${F.da ? 'Das Schwächste zuerst. Gemessen ist die Mitte der erledigten Fälle: Die Hälfte ging schneller, die Hälfte langsamer.' : `Gemessen vom ${de(F.seit)} bis ${de(F.bis)}: die Mitte der Zeit von der ersten Meldung bis zum Schließen. Die eingestellte Frist und wie oft sie gehalten wurde, sind ${NGW}.`}</p><div class="liste">${F.l.map(q => `<div class="zeile liegF"><strong>${q.n}<small>${F.da ? `eingestellt ${h1(q.soll)}, ${q.ist == null ? 'noch nicht gemessen' : 'gemessen ' + h1(q.ist)}${q.dazu ? '. ' + q.dazu.replace(/^./, c => c.toUpperCase()) : ''}` : `gemessen ${h1(q.ist)} · ${q.zu} von ${q.von} geschlossen${q.spaet ? `, ${q.spaet} offen nach der Frist` : ''}`}</small></strong><span class="st" style="color:${F.da && q.von ? (q.ok / q.von < .5 ? C.rot : q.ok < q.von ? C.gelb : C.mint) : C.soft}">${F.da ? (q.von ? `${q.ok} von ${q.von} rechtzeitig` : 'noch nichts erledigt') : ''}</span></div>`).join('')}</div><div class="paar" style="margin-top:14px">${!F.da ? kn('vwarn', 'Alle Warnungen', '', 'neben') : ''}${kn('zu', 'Schließen', 'check')}</div>`);
   }
   /* ---------- Der Teil im Überblick ---------- */
   function wartenAuf(i) { const q = warten(), v = [{ n: 'Steht seit', l: q.da.map(x => wartZ(x)) }, { n: 'Ohne Uhrzeit', l: q.ohne.map(x => wartZ(x, 1)) }]; return UEBER.liste('Wo etwas stehen geblieben ist', 'liegW', 'x', v, i, 'Die Zeit seit dem letzten Schritt, das Längste zuerst. Prüfungen und Erinnerungen zählen nicht als Schritt.'); }
@@ -8787,12 +9403,14 @@ const LIEGT = (() => {
     const ohneF = UNGELESEN.has('faelle'), w = ohneF ? null : warten(), s = summen(), F = fristen(), b = s && s.b[0], f0 = F && F.l[0], z = (d, t, u, r) => `<button class="zeile folge uebz liegZ" data-do="${d}"><strong>${t}<small>${u}</small></strong><span class="st"><b>${r}</b>${ico('next')}</span></button>`;
     return teil(`<h2 class="uebh">Wo es hängt</h2><div class="liste">` + (w && w.da.length ? z('liegW:x:0', 'Steht am längsten', `${w.da[0].f ? titel(w.da[0].f) : KLAR.fkt(w.da[0].ab[0])}. Dazu ${zahl(w.da.length - 1, 'weitere Sache', 'weitere Sachen')}`, dauer(w.da[0].min)) : z('liegW:x:1', 'Steht am längsten', ohneF ? 'Die Fälle sind nicht gelesen.' : 'Kein Fall hat einen Schritt mit Uhrzeit.', ohneF ? NGW : '–'))
       + z('liegS', 'Offene Stunden, zusammengezählt', s ? (b ? `Am meisten bei: ${b.n}, ${stdM(b.min)}` : 'Keine Schicht ist in Gefahr.') : 'Der Wochenplan ist nicht gelesen.', s ? stdM(s.min) : NGW)
-      + z('liegF', 'Fristen: eingestellt und gemessen', F && f0 ? `${f0.n}: ${F.da ? `eingestellt ${h1(f0.soll)}, ` : ''}gemessen ${h1(f0.ist)}` : 'Wie lange die Schritte wirklich dauern, ist nicht mitgeschickt.', F && f0 ? (F.da ? (f0.von ? `${f0.ok} von ${f0.von}` : '–') : h1(f0.ist)) : NGW) + '</div>', 'eng uebt" id="ueb-h');
+      + z('liegF', 'Fristen: eingestellt und gemessen', F && f0 ? `${f0.n}: ${F.da ? `eingestellt ${h1(f0.soll)}, ` : ''}${F.da && f0.ist == null ? 'noch nicht gemessen' : 'gemessen ' + h1(f0.ist)}` : 'Wie lange die Schritte wirklich dauern, ist nicht mitgeschickt.', F && f0 ? (F.da ? (f0.von ? `${f0.ok} von ${f0.von}` : '–') : h1(f0.ist)) : NGW) + '</div>', 'eng uebt" id="ueb-h');
   }
   return { teil: teilT, warten, summen, fristen, dauer, wartenAuf, summenAuf, fristenAuf };
 })();
 window.LIEGT = LIEGT;
 Object.assign(ACT, { liegW: (n, v, w) => LIEGT.wartenAuf(+w || 0), liegS: () => LIEGT.summenAuf(), liegF: () => LIEGT.fristenAuf() });
+
+await atme();
 
 /* ---------- „Zuerst bei dir“: drei bis fünf Dinge je Profil (PROFILE-ZUERST-1223.md) ----------
    Eine Zeile je Punkt: Zahl, das Dringendste davon, ein Klick zur genauen Liste. Quelle ist eine Sorte von Fällen oder ein Raum im eigenen Gebäude.
@@ -8830,6 +9448,8 @@ const ZUERST = (() => {
      Sonst ist, was ein anderer erledigt, nie die erste Meldung: zuerst das Eigene, darin die Reihenfolge der Tabelle. um: Beginn der ersten Schicht, die der Punkt sperrt */
   const offen = (p = S.profil) => punkte(p).filter(q => q.n).sort((a, b) => (a.um == null) - (b.um == null) || (a.um != null ? a.um - b.um : 0) || (!!a.dran && a.dran !== p) - (!!b.dran && b.dran !== p) || a.i - b.i), eigen = p => offen(p).find(q => q.um != null || !q.dran || q.dran === (p || S.profil));
   const befehl = q => q.do || (q.f && q.eins && q.n === 1 ? 'fallId:' + q.f.id : 'zuerst:' + q.i);
+  /* Was im eigenen Haus liegt und kein Fall ist: die Summe der Zeilen, die darunter stehen */
+  const haus = p => offen(p).slice(0, 5).filter(q => q.h).reduce((n, q) => n + q.n, 0);
   function auf(i) {
     const q = punkte(S.profil)[i]; if (!q || !q.l) return; const zu = kn('zu', 'Schließen', 'check');
     if (q.f && q.eins) return ZAHLEN.zeigen({ titel: `${q.t}: ${q.n}`, satz: `Stand ${UM} Uhr. ${KLAR.satz(q.f)}`, l: q.l, fall: q.f.id, zusatz: kn('zu', 'Schließen', 'check', 'neben') });
@@ -8841,13 +9461,17 @@ const ZUERST = (() => {
     return teil(`<h2 class="uebh">Zuerst bei dir</h2>${l.length ? `<div class="liste">${l.slice(0, 5).map(q => `<button class="zeile folge uebz zuerstZ" data-do="${befehl(q)}" data-n="${q.n}"><strong>${q.t}<small>${KLAR.fkt(q.erst)}${q.dran && q.dran !== p ? ` · dran: ${q.werT || PN[q.dran]}` : ''}</small></strong><span class="st"><b>${tsdZ(q.n)}</b>${ico('next')}</span></button>`).join('')}</div>` : `<p>${ng.length ? 'In dem, was gelesen ist, wartet nichts.' : 'Hier wartet gerade nichts.'}</p>`}${ng.length ? `<p class="kleinp">${NGW.replace(/^./, c => c.toUpperCase())}: ${ng.map(q => q.t).join(', ')}.</p>` : ''}`, 'eng uebt" id="ueb-z');
   }
   const tsdZ = n => n.toLocaleString('de-DE');
-  return { teil: teilT, offen, eigen, auf, befehl, punkte, da: p => !!P[p] };
+  return { teil: teilT, haus, offen, eigen, auf, befehl, punkte, da: p => !!P[p] };
 })();
 window.ZUERST = ZUERST;
 ACT.zuerst = n => ZUERST.auf(n);
 
+await atme();
+
 /* „Der Zwilling fragt dich“ auf „Jetzt“ (antwort-app.js). Steht nach ueberblick.js: Der Überblick ersetzt „Jetzt“, und die Zeile gehört in beide. */
 { const alt = pJetzt; pJetzt = () => { const h = alt(), z = ANTWAPP.hinweis(); return z ? h.replace('<div class="fuell"></div>', () => z + '<div class="fuell"></div>') : h; }; }
+
+await atme();
 
 /* ---------- Direkt: der reine Teil (ohne Bildschirm). Läuft in der Bühne (buehne-direkt.js) und in der Seite (teile/e1-direkt.js). Probe: pruefen-direkt.mjs ----------
    Nachricht der App an die Bühne (postMessage, gleiche Herkunft), Fassung 1:
@@ -8880,7 +9504,8 @@ const DIREKTKERN = (() => {
     return { art: 'stand', gelesen: d.gelesen, quelle: d.quelle === 'letzte' ? 'letzte' : 'direkt', b, ng: liste(d.nichtGelesen) || OHNELISTE() };
   }
   /* Zwei Lesungen, in denen nur die Uhr weiterlief, sind dieselbe: Dann wechselt nur die Uhrzeit im Band. */
-  const ohneUhr = t => (t || '').replace(/"(stand|jetzt|um|gelesen|ms)":("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?)/g, '"$1":0');
+  const ohneUhr = t => (t || '').replace(/"(stand|jetzt|um|gelesen|ms|sUhr|hUhr)":("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?)/g, '"$1":0')
+    .replace(/"k":"1h"[^{}]*/g, s => s.replace(/"(von|bis)":"\d{4}-\d\d-\d\dT[^"]*"/g, '"$1":0'));   // „die nächste Stunde“ wandert mit der Uhr ; was darin beginnt oder endet, zählt weiter
   const gleich = (a, b) => BLOECKE.every(k => a[k] === b[k] || ohneUhr(a[k]) === ohneUhr(b[k]));
   /* Was das Band sagt. m = { gelesen, quelle, verbunden, laeuft, takt, puls (ms der letzten Nachricht) }
      Verbindung und Lesen sind zwei Dinge. „Verbindung unterbrochen“ steht nur da, wenn niemand antwortet: Die App sagt es selbst (kein Netz, der Server schweigt), oder sie schweigt, obwohl sie nichts zu tun hatte.
@@ -8914,6 +9539,8 @@ const DIREKTKERN = (() => {
   function schluessel(l, f) { const n = new Map(); return l.map(q => { const k = f(q), i = n.get(k) || 0; n.set(k, i + 1); return k + (i ? '#' + i : ''); }); }
   return { NACH, nach, ohneNach, BLOECKE, STUMM, ARBEIT, ms, uhr, tag, stand, nachricht, gleich, lage, unterschied, schluessel, weich };
 })();
+
+await atme();
 
 /* ---------- „Was ist neu seit 09:18?“ : bevor ein neuer Stand deine Simulation ablöst ----------
    Durchsicht 05, Seite 4: Während einer Simulation bleibt die Lesung stehen. Bevor sie ersetzt wird, steht hier, wer und was nicht mehr frei ist
@@ -9062,6 +9689,8 @@ const NEUERSTAND = (() => {
 })();
 window.NEUERSTAND = NEUERSTAND;   // für die Proben (abnahme/test-22b)
 
+await atme();
+
 /* ---------- Direkt: die Seite lebt auf den Daten der App ----------
    Nur in der Bühne (direkt.html, buehne-direkt.js). Ohne Bühne tut diese Datei nichts: Die Seite bleibt, wie sie ist.
    Haken: zband() und werte() (Funktionen, werden hier umhüllt) · ACT.dstand, ACT.dneu, ACT.dnimm, ACT.dwas · BUEHNE (direkt-bauen.py setzt sie an den Anfang).
@@ -9146,7 +9775,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   function frei() { if (!BALD && probe()) return 'probe'; /* beim Öffnen (BALD) läuft keine Probe: Der zweite Teil der Lesung darf in jedem Reiter kommen */ const a = document.activeElement; return $('fenster').open || FING.size || performance.now() - tasten < 1200 || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.id !== 'zug') || $('welt').classList.contains('flug') ? 'hand' : ''; }
   /* ---------- Die App lädt sich für eine neue Fassung selbst neu (app: src/modules/pwa/rueckkehr.js) ----------
      Vorher fragt sie über die Bühne, ob hier gearbeitet wird: 'probe' = eine Simulation, eine Annahme, eine Führung läuft ; 'hand' = eben berührt. Nach 10 Minuten ohne Berührung hält auch eine vergessene Probe nichts mehr auf.
-     Kommt das Neuladen, merkt sich die Seite im selben Tab, wo du stehst (Profil, Fall, Ansicht, Annahmen, Vollbild). Danach stellt gesten.js (zurueck) alles wieder hin. Schließt du das Planspiel selbst, wird nichts gemerkt. */
+     Kommt das Neuladen, merkt sich die Seite im selben Tab, wo du stehst (Profil, Fall, Ansicht, Annahmen, Vollbild). Danach stellt gesten.js (zurueck) alles wieder hin. Schließt du das Leitwerk selbst, wird nichts gemerkt. */
   /* Steht ein Neuladen für eine neue Fassung an? Dieselben Zeichen wie in der App: der Hinweis „App aktualisiert“ (updateHinweis.js) oder, eben erst gesetzt, die Marke einer fehlenden Datei. */
   const UPDATE = () => sessionStorage.getItem('josan:pwa:aktualisiert') != null || ['diag:neuladen', 'josan-chunk-neuladung'].some(k => { const n = Date.now() - (+sessionStorage.getItem(k) || 0); return n >= 0 && n < 15000; });
   const RUHE = 45000, VERGESSEN = 600000, arbeitet = () => { const seit = Date.now() - (BUEHNE.beruehrt || 0); if (seit < VERGESSEN && probe()) return 'probe'; return seit < RUHE || frei() === 'hand' ? 'hand' : ''; };
@@ -9177,10 +9806,11 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
     const an = !ANSICHTW(), gut = l.k === 'direkt', um = K.stand(M.gelesen).replace(/(\d\d:\d\d):\d\d$/, '$1').replace(/\.\d{4}, /, '., ');   /* ohne Sekunden ; an einem anderen Tag mit Tag und Monat */
     /* Verbindung und Lesung sind zwei Dinge: „Live“ und gleich daneben, gleich groß, „vollständig gelesen“ oder „teilweise gelesen“. Grün ist der Punkt nur, wenn alles gelesen ist. */
     /* Liest die App gerade und ist noch nicht alles da, steht „wird gelesen …“ an derselben Stelle: Das ist keine unterbrochene Verbindung. „jede Minute neu“ = der schnelle Kanal ist zu, die App liest trotzdem. */
+    /* Die aufgehobene Lesung heißt „Letzte Lesung“ und nicht „Live“, bis die neue da ist: Sie kann von gestern sein. */
     /* „vollständig“ und der grüne Punkt gehören nur zu einer Lesung von eben: Die aufgehobene Lesung wird gleich neu gelesen, und eine Lesung, die älter als zwei Minuten ist, heißt so. */
-    const auf = M.quelle === 'letzte' && l.k !== 'aus', alt2 = auf || (l.k !== 'aus' && Date.now() - (K.ms(M.gelesen) || 0) > 120000), lang = auf || (M.laeuft && LAUFT && (alt2 || Date.now() - LAUFT > 6000)), liest = !!M.laeuft && n > 0 || wird(), lw = liest ? 'wird gelesen …' : lang && !n ? 'wird neu gelesen …' : n ? 'teilweise gelesen' : alt2 ? 'älter als 2 Min.' : 'vollständig gelesen', lk = liest ? 'liest …' : lang && !n ? 'liest neu …' : n ? 'teilweise' : alt2 ? 'älter' : 'vollständig' /* dasselbe in der Hand, wo neben „Live“ nur ein Wort Platz hat */, min = l.takt === 'minute';
+    const auf = M.quelle === 'letzte' && l.k !== 'aus', alt2 = auf || (l.k !== 'aus' && Date.now() - (K.ms(M.gelesen) || 0) > 120000), lang = auf || (M.laeuft && LAUFT && (alt2 || Date.now() - LAUFT > 6000)), liest = !!M.laeuft && n > 0 || wird(), lw = liest ? 'wird gelesen …' : lang && !n ? 'wird neu gelesen …' : n ? 'teilweise gelesen' : alt2 ? 'älter als 2 Min.' : 'vollständig gelesen', lk = auf ? '' /* neben „Letzte Lesung“ ist in der Hand kein Platz mehr, der Punkt und die Uhrzeit sagen es */ : liest ? 'liest …' : lang && !n ? 'liest neu …' : n ? 'teilweise' : alt2 ? 'älter' : 'vollständig' /* dasselbe in der Hand, wo neben „Live“ nur ein Wort Platz hat */, min = l.takt === 'minute';
     const lt = an && l.k !== 'aus', st = (l.k === 'aus' ? 'Letzter Stand ' : 'Stand ') + um, unterwegs = liest || wird(), namen = F.map(q => q.was), mitN = 'nicht gelesen: ' + namen.join(', '), fe = unterwegs ? zahl(n, 'Angabe fehlt', 'Angaben fehlen') + ' noch' : n < 4 && mitN.length <= 38 ? mitN : zahl(n, 'Angabe', 'Angaben') + ' nicht gelesen', fk = unterwegs ? n + (n === 1 ? ' fehlt noch' : ' fehlen noch') : n === 1 && namen[0].length < 10 ? 'fehlt: ' + namen[0] : n + ' nicht gelesen';   /* Fehlen bis zu drei Quellen, stehen ihre Namen da, wenn sie ganz hineinpassen, sonst ihre Zahl ; alle Namen stehen im Hinweis und im Fenster */
-    const h = (lt ? `<button class="zb1 zb2z" data-do="dstand" title="${l.s} Uhr. ${l.x} ${n ? `Gelesen ist ein Teil: ${namen.slice(0, 6).join(', ')}${n > 6 ? ` und ${n - 6} weitere` : ''}: ${unterwegs ? 'wird gelesen' : 'nicht gelesen'}. Antippen zeigt jede Quelle.` : auf ? 'Du siehst die letzte Lesung, sie wird gerade ersetzt. Antippen zeigt jede Quelle.' : 'Alles ist gelesen. Antippen zeigt jede Quelle.'}"><span class="zchip k-${gut && !n && !min && !alt2 ? 'best' : 'teil'}"><i class="pkt"></i><span class="dz1"><b>${gut || liest || auf ? 'Live' : l.n}</b><b class="dles"><span class="dlv">${lw}</span><span class="dlk" aria-hidden="true">${lk}</span></b></span><span class="dz2${n ? ' dzk' : ''}"><span>${st.replace(/^((?:Letzter )?Stand )/, '<i class="dst">$1</i>')}</span>${n ? `<span class="dfe">${fe}</span><span class="dfk">${fk}</span>` : min ? '<span class="dfe">jede Minute neu</span>' : ''}</span></span></button>`
+    const h = (lt ? `<button class="zb1 zb2z" data-do="dstand" title="${l.s} Uhr. ${l.x} ${n ? `Gelesen ist ein Teil: ${namen.slice(0, 6).join(', ')}${n > 6 ? ` und ${n - 6} weitere` : ''}: ${unterwegs ? 'wird gelesen' : 'nicht gelesen'}. Antippen zeigt jede Quelle.` : auf ? 'Du siehst die letzte Lesung, sie wird gerade ersetzt. Antippen zeigt jede Quelle.' : 'Alles ist gelesen. Antippen zeigt jede Quelle.'}"><span class="zchip k-${gut && !n && !min && !alt2 ? 'best' : 'teil'}"><i class="pkt"></i><span class="dz1"><b>${!auf && (gut || liest) ? 'Live' : l.n}</b><b class="dles"><span class="dlv">${lw}</span><span class="dlk" aria-hidden="true">${lk}</span></b></span><span class="dz2${n ? ' dzk' : ''}"><span>${st.replace(/^((?:Letzter )?Stand )/, '<i class="dst">$1</i>')}</span>${n ? `<span class="dfe">${fe}</span><span class="dfk">${fk}</span>` : min ? '<span class="dfe">jede Minute neu</span>' : ''}</span></span></button>`
       : zeile({ k: gut ? 'best' : 'aus' }, gut ? 'Live' : l.n, st, gut ? 'Live' : l.k === 'aus' ? 'Keine Verbindung' : l.n, l.s + ' Uhr. ' + l.x, an ? 'dstand' : 'zstand'))
       + (!an && !gut ? `<button class="dng" data-do="dstand" title="${l.n}. ${l.x}" aria-label="${l.n}">${ico('warn')}<span>${l.k === 'aus' ? `<i class="lw">${l.n}</i><i class="kw">Keine Verbindung</i>` : l.n}</span></button>` : '')
       + (n && !lt ? wird() ? '<button class="dnb" data-do="dstand" title="Der Rest wird gerade gelesen." aria-label="Der Rest wird gerade gelesen"><i></i><span>Der Rest wird gelesen</span></button>' /* unterwegs ist keine Störung: kein Warndreieck */
@@ -9211,8 +9841,9 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
     /* Nach der zweiten Welle vergleicht „Was sich geändert hat“ mit dem Stand VOR der Änderung ; leuchten soll nur, was jetzt neu ist (neu). */
     alterSetzen: () => alterSetzen(), frei, arbeitet, sicht, gegen: (a, fertig) => NEUERSTAND.gegen(a, fertig), abdruck: () => { const a = abdruck(), o = WAS && !WAS.gesehen ? WAS.l : []; return VOR && K.nach(M.ng).length ? { ...leicht(VOR), offen: WAS && WAS.gesehen ? [] : VOR.offen, neu: leicht(a) } : { ...leicht(a), offen: o }; },
     lage: (m, neues) => { const vor = K.nach(M.ng).length; LAUFT = m.laeuft ? LAUFT || Date.now() : 0; M = m; NEUES = neues; if (!window.FERTIG) return; if (window.frameElement && window.frameElement.className === '') LESUNG.nimm(M, fehlt()); if (!neues) NEUERSTAND.weg(); if (ersatz && getrennt()) alterSetzen(); zband(); if (vor !== K.nach(m.ng).length) { werte(); tafelR(); } },
-    zeig: (v, war) => { M = BUEHNE.meta(ICH); LESUNG.nimm(M, fehlt()); let hin = ''; if (v) { hin = stelle(v); if (v.nachUpdate) { if (S.voll) wiederVoll(); hin = hin || 'Die App wurde aktualisiert. Du bist wieder dort, wo du warst.'; } if (typeof VOLL !== 'undefined' && VOLL.echt()) VOLL.war = true;   /* Escape führt auch nach dem Tausch hinaus */ kopf(); malen({ alles: true });
-      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (!war || war.bald) WAS = seitBesuch(); /* was beim Öffnen nachkommt, ist keine Änderung */ else { const { neu: neuL, ...altL } = war, neu = schwer(neuL), alt = schwer(altL), n = abdruck(), u = vergleich(alt, n), h = neu ? vergleich(neu, n) : u; VOR = alt; WAS = { ...u, l: zusammen(u.l, alt.offen) }; if (h.hell.length || h.zahl.length) leuchten(h); } zband(); if (hin) toast(hin, null, ohneFaelle() ? 'w' : undefined); wecken(); },
+    /* teil: Die Bühne holt den zweiten Schritt (Was ist neu?) später, damit dazwischen ein Klick durchkommt */
+    zeig: (v, war, teil) => { M = BUEHNE.meta(ICH); LESUNG.nimm(M, fehlt()); let hin = ''; if (v) { hin = stelle(v); if (v.nachUpdate) { if (S.voll) wiederVoll(); hin = hin || 'Die App wurde aktualisiert. Du bist wieder dort, wo du warst.'; } if (typeof VOLL !== 'undefined' && VOLL.echt()) VOLL.war = true;   /* Escape führt auch nach dem Tausch hinaus */ kopf(); malen({ alles: true });
+      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } const weiter = () => { if (!war || war.bald) WAS = seitBesuch(); /* was beim Öffnen nachkommt, ist keine Änderung */ else { const { neu: neuL, ...altL } = war, neu = schwer(neuL), alt = schwer(altL), n = abdruck(), u = vergleich(alt, n), h = neu ? vergleich(neu, n) : u; VOR = alt; WAS = { ...u, l: zusammen(u.l, alt.offen) }; if (h.hell.length || h.zahl.length) leuchten(h); } zband(); if (hin) toast(hin, null, ohneFaelle() ? 'w' : undefined); wecken(); }; if (teil) return weiter; weiter(); },
     fokus: q => { const x = q && document.querySelector(q); if (x) x.focus({ preventScroll: true }); },
     gescheitert: g => { FEHL = g; zband(); }, nachricht: d => {
       if (d.art === 'autopilot' && typeof AUTO !== 'undefined' && AUTO.lesung) { if (d.lesung) ersatz = false; AUTO.fragen = () => { BUEHNE.anApp({ art: 'lesen' }); }; if (d.mensch) AUTO.mensch(d.mensch); if (d.lesung) AUTO.lesung(d.lesung); return; }
@@ -9225,6 +9856,8 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   const alterSetzen = () => { if (typeof AUTO !== 'undefined' && AUTO.lesung && K.ms(M.gelesen) != null) { AUTO.fragen = () => { BUEHNE.anApp({ art: 'lesen' }); }; AUTO.lesung({ gelesen: K.ms(M.gelesen), fehlt: [...M.ng.filter(q => q.grund !== ZU).map(q => q.was), ...(getrennt() ? ['Verbindung zur App'] : [])], seite: true }); ersatz = true; } };
   window.PSDIREKT = API; { const ab = () => (window.FERTIG ? BUEHNE.bereit(ICH, API) : setTimeout(ab, 4)); setTimeout(ab, 0); }   // der Aufbau gibt den Faden zwischendurch frei: gemeldet wird erst die fertige Seite
 }
+
+await atme();
 
 /* ---------- Ein echter Wechsel geht EINMAL durch die Stadt (K5, direkt, Zeile 35): Gebäude → Brücke → Baustelle, dann ist Ruhe. ----------
    WEG.nimm({ um, l: [{ id, von, name, bruecken, orte: [{ name, n }], text, art: 'zu' | 'frei' | 'anders', schwer }] }), aus direkt/teile/wege.js der App (wegeSeite).
@@ -9272,6 +9905,8 @@ const WEG = (() => {
   return { nimm, unterwegs: () => (gang ? 1 : 0), offen: () => M.offen.length, ende };
 })(); window.WEG = WEG;
 
+await atme();
+
 /* ---------- Pause und Tempo gelten auch im Haus (887-I4.2) ----------
    Dach, Türen und die Figur im Haus liefen bisher nach der Uhr des Browsers: Pause hielt sie nicht an, „2×“ machte sie nicht schneller.
    Jetzt führt sie der eine Takt der Seite (teile/c3-bild.js): gleiche Zeit, gleiches Tempo, gleiche Pause ; ist das Fenster verdeckt, stehen sie auch.
@@ -9299,6 +9934,82 @@ const HAUSTAKT = (() => {
 })();
 window.HAUSTAKT = HAUSTAKT;
 
+await atme();
+
+/* ---------- Jeder Motor sagt vier Dinge: was er weiß, was ihm fehlt, was er vorschlägt, seit wann das gilt ----------
+   Steht in der Ansicht jedes Motors zwischen dem Titel und seinen Funktionen (motoren-vorn.js). Jeder Wert kommt aus derselben Quelle wie das Schild und die Ansicht.
+   Fehlt eine Quelle, steht sie unter „Das fehlt mir“, mit Namen. Ein fehlender Wert wird nie zur 0.
+   Der Vorschlag ist eine Handlung: was, wer, bis wann. Namen stehen nur im Vorschlag und so, wie die App sie für dieses Profil liefert. */
+const WISSEN = (() => {
+  const DE = n => n.toLocaleString('de-DE'), voll = l => l.filter(Boolean), satz = t => (t ? t[0].toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? '' : '.') : '');
+  const STAND = () => `${DATUM}, ${UM} Uhr`, gerechnet = () => `gerechnet mit dem Stand vom ${STAND()}${AN.zahl() ? ', mit deinen Annahmen' : ''}`;
+  const ngl = id => UNGELESEN.has('motor ' + id), NG = n => voll((n || []).map(q => (/^Fahrzeiten$/.test(q) ? 'gemessene Fahrzeiten (hier geschätzt)' : q + ' (nicht gelesen)')));
+  const RECH = { weiss: 'Ich rechne gerade', fehlt: ['das Ergebnis, es wird noch gerechnet'], tun: 'Kommt, sobald ich fertig bin', seit: gerechnet() }, OHNE = r => ({ weiss: 'Ohne den Wochenplan weiß ich nichts', fehlt: [r && r.grund || 'der Wochenplan (nicht gelesen)'], tun: 'Zuerst muss der Wochenplan gelesen sein', seit: gerechnet() });
+  /* offene Bedingungen des besten Plans, gleiche zusammen: „die Bestätigung für 4 Fahrten“ */
+  const offenB = () => { const k = KOMB()[0], l = k ? NEHMEN.logistik(k, null).liste.filter(c => !['ok', 'ja', 'g'].includes(c.z)) : [], m = new Map(); for (const c of l) m.set(c.name, (m.get(c.name) || 0) + 1); return [...m].map(([n, z]) => (n === 'Weg' ? `die Bestätigung für ${zahl(z, 'Fahrt', 'Fahrten')}` : n === 'Qualifikation' ? `${zahl(z, 'geprüfter Nachweis', 'geprüfte Nachweise')}` : z > 1 ? `${n} (${z} Mal)` : n)); };
+  const zusage = p => (p ? `die Zusage von ${zahl(p, 'Person', 'Personen')}` : ''), planT = k => und(voll([k.x.p.length ? zahl(k.x.p.length, 'Person springt', 'Personen springen') + ' ein' : '', k.x.f.length ? zahl(k.x.f.length, 'Fahrzeug wechselt', 'Fahrzeuge wechseln') : '']));
+  /* ---- Der nächste Schritt: zuerst, was am frühesten entschieden sein muss (ANFAHRT.bis, dieselbe Zeit wie auf dem Schild „Vom Ziel her“) ---- */
+  const J = () => ZUSATZ.kern.jetzt, fr = m => (m <= J() ? 'jetzt gleich' : `bis ${uhrM(m)} Uhr`), wo = s => `„${s.bn || 'Baustelle'}“, ${s.von <= J() ? 'die Schicht läuft schon' : uhrM(s.von) + ' Uhr'}`, erst = l => (l || []).slice().sort((a, b) => ANFAHRT.bis(a) - ANFAHRT.bis(b))[0];
+  const dran = h => ` Dran: ${h}.`, haus = h => (HAUS[h] ? HAUS[h].n : ''), pers = s => ((s.bes || []).find(q => q.p >= 0) || { p: -1 }).p;
+  const schritt = s => (pers(s) >= 0 ? `Frag ${NM(pers(s))} für ${wo(s)}: ${fr(ANFAHRT.bis(s))}.${dran('Einsatzleitung')}` : s.fz && s.fz.f >= 0 ? `Ordne ${FZN(s.fz.f)} zu für ${wo(s)}: ${fr(ANFAHRT.bis(s))}.${dran('Fuhrpark')}` : `Kläre ${wo(s)}: ${fr(ANFAHRT.bis(s))}.${dran('Einsatzleitung')}`);
+  const danach = n => (n > 0 ? ` Danach ${n === 1 ? 'folgt 1 Schritt' : `folgen ${n} Schritte`}.` : '');
+  /* Keine Stunde ist offen, und trotzdem hält etwas eine Schicht auf (Auto, Bett, Material) oder eine Zusage fehlt: Dann ist etwas zu tun */
+  const gefahrTun = gut => { const G = STUNDEN.gefahr(); if (!G) return 'Sieh im Wochenplan nach: Der Stand der Schichten ist nicht gelesen'; if (!G.n) return G.gelb ? `Hol die Zusagen für ${zahl(G.gelb, 'Schicht', 'Schichten')}.${dran('Einsatzleitung')}` : gut; const f = FALL.find(q => q.id === G.erst.f), h = f ? (f.f.lage || {}).wer || f.wer : ''; return `Klär „${G.erst.bn}“: ${G.gr}, ${G.erst.von <= J() ? 'die Schicht läuft schon' : fr(G.erst.von)}.${danach(G.n - 1)}${dran(h || 'Einsatzleitung')}`; };
+  /* die offene Bedingung, die zuerst geklärt sein muss */
+  function klaeren(k) {
+    const l = NEHMEN.logistik(k, null).liste.filter(c => !['ok', 'ja', 'g'].includes(c.z) && !c.nurAntwort).map(c => ({ c, s: erst(k.x.wahl.filter(s => (c.ids || []).includes(s.id))) })).filter(q => q.s).sort((a, b) => ANFAHRT.bis(a.s) - ANFAHRT.bis(b.s) || (b.c.name === 'Qualifikation') - (a.c.name === 'Qualifikation')), q = l[0]; if (!q) return schritt(erst(k.x.wahl));
+    const n = q.c.ids.length, was = q.c.name === 'Qualifikation' ? `Prüf den Nachweis von ${q.c.wer}` : q.c.name === 'Weg' ? `Klär die Fahrt ${q.c.wer}` : `Klär: ${q.c.titel || q.c.name}`;
+    return `${was}: ${fr(ANFAHRT.bis(q.s))}. ${zahl(n, 'Schicht hängt', 'Schichten hängen')} davon ab.${dran(q.c.name === 'Qualifikation' ? 'Verwaltung' : 'Einsatzleitung')}`;
+  }
+  /* der älteste überfällige Vorgang und wer dort handelt */
+  const spaetT = (e, alt, n) => { const tag = alt.split('-').reverse().join('.'), q = e.li.find(x => (x[4] || '').includes('seit ' + tag)), w = ((q[5] || []).find(x => x[2] === 'handelt') || [])[1]; return `Heute noch abschließen: „${klarF(q[0])}“${q[1] ? ', ' + q[1] : ''}, überfällig seit ${tag}.${w ? dran(w) : ''}${n > 1 ? ` Danach ${n === 2 ? 'der andere überfällige' : `die anderen ${n - 1} überfälligen`}.` : ''}`; };
+  let VO = null; const vonO = o => { if (!VO) VO = new Map((ZUSATZ.kern.welt.engagements || []).map(e => [ZUSATZ.kern.eo[e.engagementId], e.segment.von])); return VO.get(o); };
+  /* der Ausfall, der am meisten aufreißt, mit seiner ersten Schicht, die noch kommt */
+  function schwach(h) {
+    const l = h.p.slice().sort((a, b) => b.verl - a.verl || b.betr - a.betr), x = l[0], v = x.o.map(vonO).filter(m => m > J()).sort((a, b) => a - b)[0];
+    return `${x.verl ? 'Such' : 'Frag'} ${v ? `vor ${uhrM(v)} Uhr ` : ''}${x.verl ? 'einen' : 'den'} Ersatz für ${x.art === 'person' ? NM(x.i) : x.art === 'fahrzeug' ? FZN(x.i) : 'den größten Ausfall'}: ${zahl(x.n, 'Schicht hängt', 'Schichten hängen')} daran${x.bn.length === 1 ? `, „${x.bn[0]}“` : ''}.${dran(x.art === 'fahrzeug' ? 'Fuhrpark' : 'Einsatzleitung')}`;
+  }
+  /* der erste Punkt der Vorhersage */
+  const kommtT = () => { for (const i of [0, 1, 2, 3, 4]) for (const r of VORAUSK.liste(i)) { const s = r.l && r.l[0] && r.l[0].weg; if (s) return schritt(s); return `${r.t}.${r.hilfe ? ` Das hilft: ${r.hilfe}.` : ''}${haus(r.haus) ? dran(haus(r.haus)) : ''}`; } return 'Nichts'; };
+  /* Wem im besten Plan fehlt die Erfahrung, oder wer sagt oft ab? */
+  function verlass(a) {
+    const NA = p => (KLAR.leitung(S.profil) ? NM(p) : 'eine Person im Plan'), k = KOMB()[0], P = k ? k.x.p : [], bis = p => fr(ANFAHRT.bis(erst(k.x.wahl.filter(s => pers(s) === p)) || k.x.wahl[0])), oft = P.find(p => (GED.erfahrung(p) || {}).abzug > 0), neu = P.find(p => !((GED.erfahrung(p) || {}).n > 0));
+    if (oft != null) return `Halte einen zweiten Namen für ${NA(oft)} bereit, ${bis(oft)}: Diese Person sagt oft ab oder antwortet spät.${dran('Einsatzleitung')}`;
+    if (neu != null) return `Ruf ${NA(neu)} selbst an, ${bis(neu)}: Im Plan eingesetzt, aber es gibt noch keine Antwort aus früheren Schichten.${dran('Einsatzleitung')}`;
+    return P.length ? `Nichts zu ändern: Im besten Plan sagt niemand oft ab` : a ? `${zahl(a, 'Vorschlag ist', 'Vorschläge sind')} deshalb anders` : 'Kein Vorschlag ändert sich dadurch';
+  }
+  /* Dieses Profil darf die Regeln des Autopiloten nicht lesen: Das ist keine Pause (AUTO.verdeckt, autopilot.js) */
+  const autoZu = () => !!AUTO.verdeckt;
+  const M = [
+    () => { const z = ZIEL(), q = zielSchritte(); if (z && !z.gelesen) return OHNE(z); if (!q) return RECH; const p = q.k.p.length;
+      return { weiss: `${zahl(q.z.nSchichten, 'Schicht gehört', 'Schichten gehören')} zum Ziel, ${q.z.haelt ? 'es hält' : stdM(q.z.min.offen) + ' sind offen'}`, fehlt: [...NG(q.z.ng), ...(q.z.fehlt || []), q.k.i.length && !q.k.sicher ? zusage(p) : ''], tun: q.z.haelt ? 'Nichts, das Ziel hält' : q.k.i.length ? schritt(erst(q.n)) + danach(q.k.i.length - 1) : 'Mit eigenen Leuten geht es nicht weiter', seit: gerechnet() }; },
+    () => { const w = R.woche(); if (!w) return RECH; if (!w.gelesen) return OHNE(w); const d = w.lage.d, k = KOMB()[0], z = R.ziel('woche'), of = z && z.gelesen ? z.min.offen : null /* dieselbe Zahl wie der Satz der Ansicht: auch ein volles Team ohne Fahrzeug ist offen */; if (!z) return RECH; return { weiss: `${zahl(d.n, 'Schicht', 'Schichten')} geprüft, ${of === null ? 'die offenen Stunden sind nicht gelesen' : of ? stdM(of) + ' sind ab jetzt offen' : 'alle besetzt'}`, fehlt: [...NG(w.ng), ...(d.off ? offenB() : [])], tun: !d.off ? gefahrTun('Nichts, es geht auf') : k ? klaeren(k) : 'Kein Plan mit eigenen Leuten', seit: gerechnet() }; },
+    () => { if (ngl('folgen')) return { weiss: 'Die Vorgänge sind nicht gelesen', fehlt: ['die Vorgänge (nicht gelesen)'], tun: '', seit: '' }; const e = RE.m.folgen.e, o = e.li.filter(q => q[3] == null).length, wo = e.li.filter(q => !q[1]).length, alt = e.li.map(q => /seit (\d\d)\.(\d\d)\.(\d{4})/.exec(q[4] || '')).filter(Boolean).map(m => `${m[3]}-${m[2]}-${m[1]}`).sort()[0], fr = e.li.filter(q => /überfällig/.test(q[4] || '')).length;
+      return { weiss: `${zahl(+e.n, 'Ereignis', 'Ereignisse')} mit ${zahl(+e.v, 'Vorgang', 'Vorgängen')}, ${fr ? (e.li.length < e.v ? 'mindestens ' : '') + fr + ' davon überfällig' : 'keiner überfällig'}`, fehlt: [e.li.length < e.v ? `die Einzelheiten zu ${zahl(e.v - e.li.length, 'Vorgang', 'Vorgängen')}` : '', wo && wo === o ? `Ort und Stunden bei ${wo} der ${e.li.length} gelesenen` : wo ? `der Ort bei ${wo} der ${e.li.length} gelesenen` : '', o && o !== wo ? `die Stunden bei ${o} der ${e.li.length} gelesenen` : ''], tun: alt ? spaetT(e, alt, fr) : fr ? 'Zuerst die überfälligen Vorgänge' : +e.v ? 'Die Vorgänge der Reihe nach' : 'Nichts', seit: alt ? `der älteste ist überfällig seit ${alt.split('-').reverse().join('.')}` : `Stand ${STAND()}` }; },
+    () => { const w = R.woche(); if (!w) return RECH; if (!w.gelesen) return OHNE(w); if (!w.lage.d.off) return { weiss: (G => (G && G.n ? G.satz : 'Jede Schicht ist besetzt'))(STUNDEN.gefahr()), fehlt: NG(w.ng), tun: gefahrTun('Kein Plan ist nötig'), seit: gerechnet() }; const k = KOMB()[0]; if (!k) return { weiss: `${stdM(w.lage.d.off)} sind offen`, fehlt: [...NG(w.ng), 'eigene Leute oder Fahrzeuge, die passen'], tun: 'Es gibt keinen Plan mit eigenen Leuten', seit: gerechnet() };
+      return { weiss: `${zahl(KOMB().length, 'Plan', 'Pläne')} gerechnet, der beste lässt ${k.of > .04 ? std(k.of).replace(/\.$/, '.') + ' offen' : 'nichts offen'}`, fehlt: [...NG(w.ng), k.si ? '' : zusage(k.x.p.length), ...offenB()], tun: `Entscheide dich ${fr(ANFAHRT.bis(erst(k.x.wahl)))} für den besten Plan: ${planT(k)}.${dran('Einsatzleitung')}`, seit: gerechnet() }; },
+    () => { const h = haltDa(); if (!h) return { ...RECH, weiss: AN.zahl() ? 'Mit deinen Annahmen prüfe ich jeden Ausfall neu' : 'Ich prüfe gerade jeden Ausfall' }; if (!h.gelesen) return OHNE(h); const o = h.p.filter(x => x.verl).length, e = h.p.filter(x => x.einzel).length;
+      return { weiss: `${zahl(h.n, 'Ausfall', 'Ausfälle')} geprüft, ${h.p.length} reißen Schichten auf`, fehlt: [...NG(h.ng), h.uk.gelesen ? (h.uk.n ? '' : 'eingetragene Unterkünfte') : 'die Unterkünfte (nicht gelesen)', h.voll ? '' : 'noch nicht jeder Ausfall ist geprüft'], tun: h.p.length ? schwach(h) : 'Nichts, die Woche hält', seit: gerechnet() }; },
+    () => { if (ngl('kommt')) return { weiss: 'Die Fristen sind nicht gelesen', fehlt: ['die Fristen (nicht gelesen)'], tun: '', seit: '' }; const K = RE.m.kommt.k, n = [0, 1, 2, 3, 4].map(i => VORAUSK.liste(i).length), z = n.reduce((a, b) => a + b, 0); let v = null; try { v = [0, 1, 2].reduce((a, i) => a + KOMMT.zfrist(i).ab.vergleichbar, 0); } catch (e) { v = null; }
+      return { weiss: `${zahl(z, 'Punkt', 'Punkte')} in 90 Tagen, ${n[0] + n[1]} davon bis heute Abend`, fehlt: [v === null ? 'der Vergleich mit dem, was wirklich kam (nicht gelesen)' : v ? '' : 'ein Vergleich mit dem, was wirklich kam: noch ist keine Vorhersage abgelaufen', VORAUSK.alle().rechnet ? 'der Wochenplan, er wird noch gerechnet' : ''], tun: z ? kommtT() : 'Nichts', seit: K.ue && K.seit ? `Die älteste offene Frist ist seit ${K.seit} vorbei` : `Stand ${STAND()}` }; },
+    () => { const w = R.woche(); if (!w) return RECH; if (!w.gelesen) return OHNE(w); const o = KOMB()[0]; if (!o) return { weiss: w.lage.d.off ? 'Es gibt keinen Plan, also keine Kosten' : 'Kein Plan ist nötig, also keine Mehrkosten', fehlt: NG(w.ng), tun: '', seit: gerechnet() }; const k = KOSTEN.von(o.x);
+      return { weiss: `${zahl(k.fahrten, 'Fahrt', 'Fahrten')}, ${k.ohneKm && !k.km ? 'die Entfernung ist nicht gelesen' : (k.ohneKm ? 'mindestens ' : '') + DE(Math.round(k.km)) + ' km'}${KOSTEN.darf() ? (k.unvoll && !k.eur ? ', der Betrag fehlt' : (k.unvoll ? ', mindestens ' : ', ') + DE(Math.round(k.eur)) + ' €') : ''}`, fehlt: [...k.fehlt, k.gesch ? `die gemessene Strecke bei ${zahl(k.gesch, 'Fahrt', 'Fahrten')} (hier geschätzt)` : ''], tun: k.ohneKm && !k.km ? `Trag ${fr(ANFAHRT.bis(erst(o.x.wahl)))} die Entfernung für ${zahl(k.ohneKm, 'Fahrt', 'Fahrten')} ein.${dran('Einsatzleitung')}` : `Entscheide ${fr(ANFAHRT.bis(erst(o.x.wahl)))}, ob ${KOSTEN.darf() ? (k.unvoll ? 'mindestens ' : '') + DE(Math.round(k.eur)) + ' €' : DE(Math.round(k.km)) + ' km Fahrt'} für bis zu ${stdM(o.x.ger)} gerettete Arbeit in Ordnung sind.${dran('Geschäftsführung')}`, seit: gerechnet() }; },
+    () => { const g = ZUSATZ.ged && ZUSATZ.ged.g; if (!g) return { weiss: 'Die Antworten sind nicht gelesen', fehlt: ['die Antworten (nicht gelesen)'], tun: '', seit: '' }; const ohne = MA.filter((_, i) => !((GED.erfahrung(i) || {}).n > 0)).length, a = GED.wirkung().filter(q => !q.rechnet && q.geaendert).length, L = (ZUSATZ.ged.ent || {}).leer || [];
+      return { weiss: `${DE(g.n)} Antworten: ${DE(g.zu)} Zusagen, ${DE(g.ab)} Absagen`, fehlt: [ohne ? `Antworten von ${ohne} der ${MA.length} Personen` : '', L.includes('zwilling_entscheidungen') ? 'eure Entscheidungen zu meinen Vorschlägen' : ''], tun: verlass(a), seit: `Antworten vom ${g.von} bis ${g.bis}` }; },
+    () => { const s = AUTO.stand(), A = ((ZUSATZ.ged || {}).auto || {}).auftraege, u = ((ZUSATZ.ged || {}).auto || {}).uhr || {}, W = A && A.status ? A.status.wartet_ja || 0 : null, v = A && A.status ? A.status.vorschlag || 0 : null, E = ((A && A.einspruch) || []).filter(q => q[5] && KERN.berlinMinuten(q[5].slice(0, 10), q[5].slice(11, 16)) > J()).sort((a, b) => (a[5] < b[5] ? -1 : 1))[0];
+      if (autoZu()) return { weiss: 'Der Autopilot ist für dein Profil nicht sichtbar', fehlt: ['das Recht dazu'], tun: 'Frag die Geschäftsführung, wenn du ihn brauchst', seit: `Stand ${STAND()}` };
+      return { weiss: W === null ? 'Die Aufträge sind nicht gelesen' : `${zahl(W, 'Auftrag wartet', 'Aufträge warten')} auf dein Ja, ${zahl(v, 'Vorschlag', 'Vorschläge')} auf deine Auswahl`, fehlt: [W === null ? 'die Aufträge (nicht gelesen)' : W ? `dein Ja bei ${DE(W)}` : '', ...(s.fehlt || []).map(String)], tun: s.z === 2 ? 'Ein Mensch gibt mich wieder frei' : E ? `Prüf „${klarF(E[0])}“: Einspruch geht nur bis ${E[4]} Uhr, danach läuft es von allein.${W ? ` Außerdem warten ${DE(W)} auf dein Ja.` : ''}` : W ? `Sag Ja oder Nein: Der erste der ${DE(W)} Aufträge wartet seit ${A.von} Uhr` : 'Nichts, ich arbeite weiter', seit: u.anSeit ? `an seit ${u.anSeit} Uhr${u.letzterLauf ? `, letzter Durchgang ${u.letzterLauf} Uhr` : ''}` : A && A.bis ? `Aufträge bis ${A.bis} Uhr` : 'Wann er zuletzt lief, ist nicht gelesen' }; },
+  ];
+  /* „Was hält es aus?“ rechnet einige Sekunden: hier wird nur gezeigt, was schon da ist oder gerade läuft */
+  const haltDa = () => R.halt();
+  const von = i => { let q; try { q = M[i](); } catch (e) { q = { weiss: 'Dazu habe ich gerade kein Ergebnis', fehlt: ['mindestens eine Quelle (nicht gelesen)'], tun: '', seit: '' }; } const f = voll(q.fehlt); return { weiss: satz(q.weiss), fehlt: f, fehltT: f.length ? satz(f.slice(0, 3).join(', ') + (f.length > 3 ? ` und ${f.length - 3} weitere` : '')) : /rechne|prüfe/.test(q.weiss) ? 'Noch offen.' : 'Nichts.', tun: satz(q.tun) || 'Dazu fehlt mir die Grundlage.', seit: satz(q.seit) || 'Nicht gelesen.' }; };
+  const block = i => { const q = von(i); return `<div class="teil eng mvw" data-mvw="${i}"><dl><div><dt>Das weiß ich</dt><dd>${q.weiss}</dd></div><div${q.fehlt.length ? ' class="fe"' : ''}><dt>Das fehlt mir</dt><dd>${q.fehltT}</dd></div><div><dt>Mein Vorschlag</dt><dd>${q.tun}</dd></div><div><dt>Seit wann</dt><dd>${q.seit}</dd></div></dl></div>`; };
+  return { von, block, autoZu };
+})();
+window.WISSEN = WISSEN;
+
+await atme();
+
 /* ---------- Die neun Motoren, vorn ----------
    Ein Band unter dem Kopf, immer zu sehen: neun Schilder, jedes mit seinem Namen, einem Ergebnis von jetzt und seinem Zustand. Ein Klick öffnet die Ansicht des Motors.
    In der Ansicht stehen gleich unter dem Titel alle Funktionen dieses Motors, jede einen Klick entfernt. Dazu kommt nur etwas: Keine Ansicht verliert etwas.
@@ -9306,7 +10017,7 @@ window.HAUSTAKT = HAUSTAKT;
    Das Band rechnet in den Pausen des Browsers, ein Schild nach dem anderen, und nur, wenn sich etwas geändert hat. Es gibt keine Schleife. */
 const MOTV = (() => {
   const FARBE = { ruft: C.gelb, rechnet: C.lila, ruhig: C.mint, fehlt: C.soft, zu: C.soft }, WORT = { ruft: 'ruft dich', rechnet: 'rechnet', ruhig: 'ruhig', fehlt: 'fehlt', zu: 'geschlossen' };
-  const da = (s, z, t, e = '') => ({ s, z, t, e }), RECH = t => da('rechnet', '', t || 'wird gerade gerechnet'), fehlt = t => ({ s: 'fehlt', z: '', t, e: '' }), DE = n => n.toLocaleString('de-DE');
+  const da = (s, z, t, e = '') => ({ s, z, t, e }), RECH = t => da('rechnet', '', t || 'wird gerade gerechnet'), fehlt = t => ({ s: 'fehlt', z: '', t: BALD ? String(t).replace(/ nicht gelesen$/, ' werden gelesen') : t, e: '' }), DE = n => n.toLocaleString('de-DE');
   /* Was der Server diesem Profil nicht gibt, fehlt nicht: Es ist geschlossen und trägt das Schloss. Der Grund kommt mit den Daten (REST.ng, ZUSATZ.ged.ng). */
   const zuT = t => ({ s: 'zu', z: '', t, e: '' }), grundNg = k => ([...(REST.ng || []), ...((ZUSATZ.ged || {}).ng || [])].find(q => q[0] === k) || [])[1] || '', ngT = (k, was) => (/^nur für|nicht sichtbar|nicht freigegeben/.test(grundNg(k)) ? zuT(`${was} sind für dich nicht freigegeben.`) : fehlt(`${was} nicht gelesen`));
   const ohneWoche = r => fehlt(r && /Wochenplan/.test(r.grund || '') ? 'Wochenplan nicht gelesen' : 'nicht gerechnet'), ngl = id => UNGELESEN.has('motor ' + id), mal = (n, a, b) => [DE(n), n === 1 ? a : b];
@@ -9328,10 +10039,10 @@ const MOTV = (() => {
   const ERG = [
     () => { const q = zielSchritte(); if (!q) { const z = ZIEL(); return z && !z.gelesen ? ohneWoche(z) : RECH(); } if (q.z.haelt) return da('ruhig', '0', 'offen. Dein Ziel hält.', 'Std.'); const n = q.k.i.length; if (!n) return da('ruhig', '0', 'zu retten, mehr geht nicht', 'Std.');
       const A = ANFAHRT.plan({ wahl: [...q.n, ...q.weg] }), [z, e] = stdZ(A.wartet ? q.k.min : A.mach), b = Math.min(...q.n.map(ANFAHRT.bis)); return da('ruft', z, `zu retten, entscheide ${b <= q.z.jetzt ? 'jetzt' : 'bis ' + uhrM(b)}`, e); },
-    () => { const w = R.woche(); if (!w) return RECH(); if (!w.gelesen) return ohneWoche(w); const P = punkte(w); if (P.fehlt) return da('ruft', DE(P.fehlt), `${P.offen ? 'und ' + P.offen + ' offen, ' : ''}zuerst: ${P.erst.erst ? wasT(P.erst.erst) : 'Person'}`, P.fehlt === 1 ? 'fehlt' : 'fehlen'); if (P.offen) return da('ruft', DE(P.offen), P.erst.erst ? `zuerst klären: ${wasT(P.erst.erst)}` : 'Bedingungen zu klären', 'offen');
-      return w.lage.d.off && !P.KB ? da('ruft', DE(w.lage.d.no), 'ohne Lösung', w.lage.d.no === 1 ? 'Schicht' : 'Schichten') : da('ruhig', 'Ja', 'jede Schicht ist besetzt und machbar'); },
+    () => { const w = R.woche(); if (!w) return RECH(); if (!w.gelesen) return ohneWoche(w); const P = punkte(w); if (P.fehlt) return da('ruft', DE(P.fehlt), `${P.offen ? 'und ' + P.offen + ' offen, ' : ''}zuerst: ${P.erst.erst ? wasT(P.erst.erst) : 'Person'}`, P.fehlt === 1 ? 'fehlt' : 'fehlen'); if (P.offen) return da('ruft', DE(P.offen), P.erst.erst ? `zuerst klären: ${wasT(P.erst.erst)}` : 'zu klären', P.offen === 1 ? 'Bedingung' : 'Bedingungen');
+      return w.lage.d.off && !P.KB ? da('ruft', DE(w.lage.d.no), 'ohne Lösung', w.lage.d.no === 1 ? 'Schicht' : 'Schichten') : (G => (!G ? fehlt('Stand der Schichten nicht gelesen') : G.n ? da('ruft', 'Nein', G.n === 1 ? `1 Schicht: ${G.gr}` : `${G.n} Schichten, zuerst: ${G.gr}`) : G.gelb ? da('ruhig', DE(G.gelb), 'noch ohne Zusage', G.gelb === 1 ? 'Schicht' : 'Schichten') : da('ruhig', 'Ja', 'jede Schicht ist besetzt und machbar')))(STUNDEN.gefahr()); },
     () => { if (ngl('folgen')) return ngT('motor folgen', 'Vorgänge'); const e = RE.m.folgen.e, n = +e.v; if (!(n >= 0)) return fehlt('Vorgänge nicht gelesen'); if (!n) return da('ruhig', '0', 'Nichts zieht etwas nach sich.', 'Vorgänge'); const x = (e.a || []).find(q => /Fahrer/.test(q[0])) || (e.a || [])[0]; return da((e.li || []).some(q => /überfällig/.test(q[4] || '')) ? 'ruft' : 'ruhig', DE(n), x ? `zuerst ${x[1]} × ${x[0]}` : 'hängen an einem Ereignis', n === 1 ? 'Vorgang' : 'Vorgänge'); },
-    () => { const w = R.woche(); if (!w) return RECH(); if (!w.gelesen) return ohneWoche(w); if (!w.lage.d.off) return da('ruhig', '0', 'offen. Kein Plan ist nötig.', 'Std.'); const k = KOMB()[0]; if (!k) return da('ruft', '0', 'zu retten: Kein Plan hilft.', 'Std.'); const p = k.x.p.length, f = k.x.f.length, [z, e] = p || !f ? mal(p, 'Person', 'Personen') : mal(f, 'Fahrzeug', 'Fahrzeuge');
+    () => { const w = R.woche(); if (!w) return RECH(); if (!w.gelesen) return ohneWoche(w); if (!w.lage.d.off) { const G = STUNDEN.gefahr(); return !G ? fehlt('Stand der Schichten nicht gelesen') : G.n ? da('ruft', DE(G.n), `in Gefahr: ${G.gr}`, G.n === 1 ? 'Schicht' : 'Schichten') : da('ruhig', '0', 'offen. Kein Plan ist nötig.', 'Std.'); } const k = KOMB()[0]; if (!k) return da('ruft', '0', 'zu retten: Kein Plan hilft.', 'Std.'); const p = k.x.p.length, f = k.x.f.length, [z, e] = p || !f ? mal(p, 'Person', 'Personen') : mal(f, 'Fahrzeug', 'Fahrzeuge');
       return da('ruft', z, `${p && f ? 'und ' + zahl(f, 'Fahrzeug', 'Fahrzeuge') + ', dann' : 'nötig, dann'} ${k.of > .04 ? 'fehlen ' + std(k.of) : 'fehlt nichts mehr'}`, e); },
     /* 33 Ausfälle einzeln zu prüfen hält den Rechner einige Sekunden fest. Darum nach dem Öffnen einmal in Ruhe ; mit Annahmen erst, wenn du die Ansicht öffnest: Sonst müsste deine nächste Frage warten. */
     () => { if (offen() === 4) haltNr = AN.nr; if (AN.zahl() && haltNr !== AN.nr) return da('ruhig', '', 'mit deinen Annahmen noch nicht geprüft'); const h = ruhe ? R.halt() : null; if (!h) { const f = ruhe && R.fortschritt({ art: 'halt' }); return f ? da('rechnet', DE(f[0]), 'Ausfälle geprüft', 'von ' + f[1]) : RECH(); } if (!h.gelesen) return ohneWoche(h); const n = h.p.length, o = h.p.filter(x => x.verl).length; return o ? da('ruft', DE(o), 'ohne vollen Ersatz', o === 1 ? 'Ausfall' : 'Ausfälle') : da('ruhig', DE(n), 'Ausfällen reißen Schichten auf', 'von ' + h.n); },
@@ -9347,12 +10058,12 @@ const MOTV = (() => {
     [['flag', 'Ziel wählen', () => ZIELE().length + ' Ziele', '', 'Welches Ziel?'], ['clock', 'Stunden festlegen', () => ANFAHRT.dauer(Q().ziel), '', 'So viele Stunden willst du retten'], ['check', 'Schritte mit Person und Frist', () => zahl(Q().k.i.length, 'Schritt', 'Schritte'), '', 'Die Schritte dorthin'], ['cal', 'Schicht für Schicht', 'S', '', 'Schicht für Schicht'], ['live', 'Kommt der Ersatz rechtzeitig?', null, '', 'Kommt der Ersatz noch rechtzeitig?'], ['route', 'Fahrzeit ändern', 'S', '', 'Fahrzeit je Baustelle'], ['money', 'Kostengrenze setzen', () => (Q().q.deckel ? 'gesetzt' : 'keine'), '', 'Was darf es kosten?'], ['warn', 'Ausfall proben', () => Q().z.fahrer.length + Q().k.f.length + ' Proben', '', 'Probe: Ein Fahrer oder ein Fahrzeug fällt aus'], ['shield', 'Was fest bleibt', () => zahl(Q().z.gesch, 'Schicht', 'Schichten'), '', 'Was dabei nie angetastet wird'], ['close', 'Was nicht mehr geht', () => zahl(Q().z.nicht.length, 'Schicht', 'Schichten'), '', 'Das geht nicht mehr'], ['doc', 'Fertiger Auftrag der App', () => zahl(RE.m.ziel.w.ma.length, 'Satz', 'Sätze'), '', 'Fertiger Auftrag der App']],
     [['check', 'Acht Bedingungen', () => W().bed.filter(q => q.d === 'gut').length + ' erfüllt', '', 'Die acht Bedingungen für jede Schicht'], ['car', 'Bett, Fahrt, Fahrzeug, Material', () => { const p = punkte(W()); return p.fehlt ? p.fehlt + ' fehlen' : p.offen + ' offen'; }, '', 'Logistik: Ist das auch machbar?'], ['users', 'Drei Wege im Vergleich', () => stdM(R.einzeln().zusammen), '', 'Einzeln möglich, zusammen auch?'], ['user', 'Wer wird doppelt verlangt?', () => { const n = R.einzeln().doppelt.length + (R.einzeln().doppeltFz || []).length; return n ? n + '' : 'niemand'; }, '', 'Von mehreren Baustellen zugleich verlangt'], ['memo', 'Wer bekommt die Person?', 'S', '', 'So ist das gerechnet'], ['site', 'Jede Baustelle', () => zahl(W().bau.length, 'Baustelle', 'Baustellen'), '', 'Jede Baustelle der Woche'], ['cal', 'Schicht für Schicht', 'S', '', 'Schicht für Schicht'], ['route', 'Fahrzeit ändern', 'S', '', 'Fahrzeit je Baustelle'], ['future', 'Wochen danach', () => zahl(RE.m.geht.g.we.length, 'Woche', 'Wochen'), '', 'Die Wochen danach'], ['doc', 'Nachweis für die Disposition', null, 'dispoNachweis']],
     [['menu', 'Alle Vorgänge mit Frist', () => { const e = FE(); return e.li.length < e.v ? `${e.li.length} von ${e.v}` : e.v + ''; }, '', 'Alle Vorgänge im Betrieb'], ['route', 'Wo Abläufe hängen', () => zahl(FE().w.length, 'Schritt', 'Schritte'), '', 'Abläufe, die warten'], ['city', 'Zahlen im ganzen Betrieb', () => zahl(+FE().n, 'Ereignis', 'Ereignisse'), '', 'Heute im ganzen Betrieb'], ['next', 'Dieser Fall, der Reihe nach', () => zahl(F().f.fo.length, 'Folge', 'Folgen'), 'fv:-1'], ['idea', 'Mit einem Vorschlag', () => zahl(opts().length, 'Vorschlag', 'Vorschläge'), 'fv:0'], ['warn', 'Was offen bleibt', null, '', 'Was ohne Handeln offen bleibt', 'fv:-1'], ['check', 'Was der Vorschlag regelt', null, '', 'Was dieser Vorschlag wirklich regelt', 'fv:0'], ['flag', 'Durch die sieben Bahnhöfe', null, 'bahnhoefe'], ['sim', 'Vorschläge prüfen', null, 'modus:2'], ['undo', 'Anderen Fall wählen', () => zahl(faelle().length, 'Fall', 'Fälle'), 'faelle']],
-    [['idea', 'Pläne vergleichen', () => zahl(KOMB().length, 'Plan', 'Pläne'), '', 'Plan A'], ['check', 'Schritte mit Person', () => zahl(K0().x.wahl.length, 'Schicht', 'Schichten'), '', 'So sieht das aus'], ['car', 'Ist er machbar?', () => { const q = NEHMEN.logistik(K0(), null); return q.fehlt ? q.fehlt + ' fehlen' : q.offen ? q.offen + ' offen' : 'ja'; }, '', 'Ist dieser Plan auch machbar?'], ['warn', 'Nebenwirkungen', () => K0().neb.length + '', '', 'Nebenwirkungen'], ['route', 'Was daraus folgt', null, '', 'Was aus diesem Plan folgt'], ['clock', 'Engste Nacht', () => RE.m.plan.p.en.d, '', 'Die engste Nacht'], ['cal', 'Schicht für Schicht', 'S', '', 'Schicht für Schicht'], ['live', 'Fahrzeit ändern', 'S', '', 'Fahrzeit je Baustelle'], ['memo', 'So ist der Plan gesucht', 'S', '', 'So ist der Plan gesucht'], ['bell', 'Krise von heute', () => (KR() ? zahl(KR().fr.length, 'Schicht', 'Schichten') : 'keine'), '', 'Krise von heute'], ['user', 'Nur dieser Fall: Ersatz A bis C', () => (hatFall() ? zahl(opts().length, 'Vorschlag', 'Vorschläge') : 'kein Fall'), 'sim:0'], ['memo', 'Entscheidungskarte zu diesem Fall', null, 'ekarte']],
+    [['idea', 'Pläne vergleichen', () => zahl(KOMB().length, 'Plan', 'Pläne'), '', 'Plan A'], ['check', 'Schritte mit Person', () => zahl(K0().x.wahl.length, 'Schicht', 'Schichten'), '', 'So sieht das aus'], ['car', 'Ist er machbar?', () => { const q = NEHMEN.logistik(K0(), null); return q.fehlt ? q.fehlt + ' fehlen' : q.offen ? q.offen + ' offen' : 'ja'; }, '', 'Ist dieser Plan auch machbar?'], ['warn', 'Nebenwirkungen', () => K0().neb.length + '', '', 'Nebenwirkungen'], ['route', 'Was daraus folgt', null, '', 'Was aus diesem Plan folgt'], ['clock', 'Engste Nacht', () => RE.m.plan.p.en.d, '', 'Die engste Nacht'], ['cal', 'Schicht für Schicht', 'S', '', 'Schicht für Schicht'], ['live', 'Fahrzeit ändern', 'S', '', 'Fahrzeit je Baustelle'], ['memo', 'So ist der Plan gesucht', 'S', '', 'So ist der Plan gesucht'], ['bell', 'Krise von heute', () => (KR() ? zahl(KR().fr.length, 'Schicht', 'Schichten') : 'keine'), '', 'Krise von heute'], ['user', 'Nur dieser Fall: Ersatz A bis C', () => (hatFall() ? zahl(opts().length, 'Vorschlag', 'Vorschläge') : 'kein Fall'), 'mvFall'], ['memo', 'Entscheidungskarte zu diesem Fall', null, 'ekarte']],
     [['shield', 'Jeder Ausfall für sich', () => (H() ? H().n + ' geprüft' : ''), '', 'Jeder Ausfall für sich', 'art4:0'], ['user', 'Wenn auch der Ersatz ausfällt', 'S', '', 'Wenn auch der Ersatz ausfällt', 'art4:0'], ['clock', 'Bis wann gilt das?', 'S', '', 'Bis wann gilt das?', 'art4:0'], ['check', 'Alle Prüfungen', 'S', '', 'Alle Prüfungen', 'art4:0'], ['users', 'Mehrere zugleich, frei gewählt', null, 'art4:2'], ['cal', 'Krise Schritt für Schritt, mit Abfahrten', null, 'mvKrise'], ['warn', 'Ganzes Ereignis durchspielen', () => zahl(HALT.s.length, 'Ereignis', 'Ereignisse'), 'art4:1'], ['bed', 'Eine Unterkunft fällt aus', null, '', 'Eine Unterkunft fällt aus', 'art4:0'], ['sim', 'Was wäre wenn?', null, 'wasWaere'], ['play', 'Ernstfall üben', null, 'uebung']],
-    [...[['clock', 'Nächste Stunde'], ['live', 'Heute'], ['cal', '7 Tage'], ['cal', '30 Tage'], ['future', '90 Tage']].map(([z, n], i) => [z, n, () => { const l = VORAUSK.liste(i).length; return l ? zahl(l, 'Punkt', 'Punkte') : 'nichts'; }, 'mvHor:' + i]), ['doc', 'Stunden je Etappe', null, 'mvEtappe'], ['undo', 'Fristen, die schon vorbei sind', () => (RE.m.kommt.k.ue ? RE.m.kommt.k.ue + '' : 'keine'), 'zeitR:0'], ['route', 'Zwei Wege vergleichen', null, 'vsicht:4'], ['check', 'Trifft die Vorhersage zu?', null, 'vk:1'], ['money', 'Kosten: geschätzt und bezahlt', null, 'vkost']],
+    [...[['clock', 'Nächste Stunde'], ['live', 'Heute'], ['cal', '7 Tage'], ['cal', '30 Tage'], ['future', '90 Tage']].map(([z, n], i) => [z, n, () => { const l = VORAUSK.liste(i).length; return l ? zahl(l, 'Punkt', 'Punkte') : 'nichts'; }, 'mvHor:' + i]), ['doc', 'Stunden je Etappe', null, 'mvEtappe'], ['undo', 'Fristen, die schon vorbei sind', () => (k => (/^\d/.test(k) ? k + '' : k ? NGW : 'keine'))(RE.m.kommt.k.ue), 'zeitR:0'], ['route', 'Zwei Wege vergleichen', null, 'vsicht:4'], ['check', 'Trifft die Vorhersage zu?', null, 'vk:1'], ['money', 'Kosten: geschätzt und bezahlt', null, 'vkost']],
     [['idea', 'Bester Plan der Woche', () => { const k = K0() && KOSTEN.von(K0().x); if (!k) return ''; const q = kostS(k); return q.z ? (/^mindestens/.test(q.t) ? 'ab ' : '') + q.z + ' ' + q.e : 'unbekannt'; }, '', 'Der beste Plan der Woche'], ['money', 'Vorschläge vergleichen', () => zahl(opts().length, 'Vorschlag', 'Vorschläge'), '', 'Die Vorschläge im Vergleich'], ['memo', 'Entscheidungskarte', null, 'ekarte'], ['route', 'Fahrten einzeln', null, '', ': die Fahrten'], ['doc', 'Erlös nach Vertrag', null, '', ': der Erlös'], ['live', 'So rechnet die App die Fahrt', null, '', 'So rechnet die App die Fahrt'], ['gear', 'Preise und Tempo ändern', () => AN.kmh + ' km/h', '', 'Annahmen der Probe zum Geld'], ['flag', 'Projekt dahinter', null, '', 'Das Projekt dahinter'], ['site', 'Was die Baustellen gebracht haben', null, '', 'Was die Baustellen bisher gebracht haben'], ['check', 'Stimmen die Schätzungen?', null, '', 'Stimmen die Schätzungen?'], ['chart', 'Geschätzt und bezahlt', null, 'vkost']],
     [['memo', 'Überblick', null, 'mgelernt:0'], ['check', 'Entscheidungen', null, 'mgelernt:1'], ['chat', 'Antworten', null, 'mgelernt:2'], ['future', 'Vorhersage', null, 'mgelernt:3'], ['cal', 'Auf Dauer', null, 'mgelernt:4'], ['undo', 'Was ist passiert?', null, 'verl:0']],
-    [['bell', 'Echte Aufträge', () => ((auftr() || {}).status ? DE(auftr().status.wartet_ja || 0) + ' warten auf dein Ja' : AUTO.verdeckt ? 'für dich nicht freigegeben' : 'nicht gelesen'), '', 'Echte Aufträge', 'mauto:1'], ['hand', 'Aktionen dieser Probe', () => AUTO.stand().aktionen.length + '', 'mauto:1'], ['lock', 'Rechte, Stufen, Grenzen', null, 'mauto:2'], ['doc', 'Protokoll und 28 Tage', null, 'mauto:3'], ['gear', 'Steuern', () => (AUTO.verdeckt ? 'nicht freigegeben' : AUTO.stand().wort), 'mauto:0'], ['clock', 'Wie alt sind die Daten?', () => AUTO.stand().alter + ' Min.', '', 'Wie alt sind die Daten?', 'mauto:0'], ['warn', 'Störung proben', null, '', 'Störung proben', 'mauto:0'], ['play', 'Nächster Durchgang (Probe)', () => AUTO.stand().naechster, 'apLauf'], ['user', 'Selbst übernehmen (Probe)', null, 'apHand'], ['undo', 'Neu lesen', null, 'apLesen']],
+    [['chat', 'Ja, Nein oder Einspruch', () => { const z = ANTWAPP.stand; return ANTWAPP.fehlt ? 'nicht gelesen' : z ? zahl(z.gruppen.length, 'Frage', 'Fragen') : ''; }, 'antwAuf', '', '', () => ANTWAPP.da()], ['lock', 'Echter Stopp je Bereich', () => { const z = STOPPAPP.stand; return STOPPAPP.fehlt ? 'nicht gelesen' : z ? (n => (n ? n + ' gestoppt' : 'keiner gestoppt'))(z.bereiche.filter(b => b.gestoppt).length) : ''; }, '', 'Echter Stopp je Bereich', 'mauto:2', () => STOPPAPP.hinweis() !== ''], ['bell', 'Echte Aufträge', () => ((auftr() || {}).status ? DE(auftr().status.wartet_ja || 0) + ' warten auf dein Ja' : AUTO.verdeckt ? 'für dich nicht freigegeben' : 'nicht gelesen'), '', 'Echte Aufträge', 'mauto:1'], ['hand', 'Aktionen dieser Probe', () => AUTO.stand().aktionen.length + '', 'mauto:1'], ['lock', 'Rechte, Stufen, Grenzen', null, 'mauto:2'], ['doc', 'Protokoll und 28 Tage', null, 'mauto:3'], ['gear', 'Steuern', () => (AUTO.verdeckt ? 'nicht freigegeben' : AUTO.stand().wort), 'mauto:0'], ['clock', 'Wie alt sind die Daten?', () => AUTO.stand().alter + ' Min.', '', 'Wie alt sind die Daten?', 'mauto:0'], ['warn', 'Störung proben', null, '', 'Störung proben', 'mauto:0'], ['play', 'Nächster Durchgang (Probe)', () => AUTO.stand().naechster, 'apLauf'], ['user', 'Selbst übernehmen (Probe)', null, 'apHand'], ['undo', 'Neu lesen', null, 'apLesen']],
   ];
   /* ---- was die App schon liefert und die Seite nie gezeigt hat (MOTOREN-VORNE-1223.md, 3.1) ---- */
   const gleiche = (l, f) => { const m = new Map(); for (const q of l) { const k = f(q); m.set(k, { q, n: (m.get(k) || { n: 0 }).n + 1 }); } return [...m.values()]; }, zeileV = (c, t, x) => `<div class="log oz" style="--t:${c}"><i class="pkt" style="color:${c}"></i><span>${t}<br><small>${x}</small></span></div>`, wer = c => PN[PKEY[c] || c] || '', spaet = t => /überfällig|Verzug/.test(t || '');
@@ -9368,7 +10079,7 @@ const MOTV = (() => {
   /* ---- das Band ---- */
   const E = document.createElement('div'); E.id = 'motoren'; E.setAttribute('role', 'navigation'); E.setAttribute('aria-label', 'Die neun Motoren'); $('flaeche').before(E);
   const stand = MOTOR.map(() => RECH()), alt = [];
-  const schild = i => { const q = stand[i], w = WORT[q.s]; return `<span class="mvn"><i class="pkt"></i><b>${kurz[i]}</b> <i class="mvs">${w}</i></span> <span class="mvz">${q.z ? `<b>${q.z}</b>${q.e ? ` ${q.e}` : ''}` : q.s === 'zu' ? `<em class="mvl">${ico('lock')}</em>` : `<em>${q.w || w}${q.s === 'rechnet' ? ' …' : ''}</em>`}</span> <span class="mvt">${q.t}</span>`; };
+  const schild = i => { const q = stand[i], w = q.s === 'fehlt' && BALD ? 'liest …' : WORT[q.s]; return `<span class="mvn"><i class="pkt"></i><b>${kurz[i]}</b> <i class="mvs">${w}</i></span> <span class="mvz">${q.z ? `<b>${q.z}</b>${q.e ? ` ${q.e}` : ''}` : q.s === 'zu' ? `<em class="mvl">${ico('lock')}</em>` : `<em>${q.w || w}${q.s === 'rechnet' ? ' …' : ''}</em>`}</span> <span class="mvt">${q.t}</span>`; };
   E.innerHTML = MOTOR.map((m, i) => `<button type="button" data-do="motor:${i}" data-motor="${i}"></button>`).join('');
   const K = [...E.children];
   const zeige = i => { const h = geh(schild(i)); if (alt[i] === h) return; alt[i] = h; K[i].innerHTML = h; K[i].dataset.z = stand[i].s; K[i].style.setProperty('--t', FARBE[stand[i].s]); };
@@ -9393,12 +10104,17 @@ const MOTV = (() => {
   const fehltIn = (f, h) => !f[3] && !f[5] && !h.includes(f[4]);
   /* Vorschau und Autopilot haben ihre eigene Reihe (teile/b10-voraus.js, autopilot.js): Hier steht nur, was dort nicht steht. */
   const EIGEN = /<div[^>]*aria-label="Alles i[mn] (?:der Vorschau|Autopilot)"[\s\S]*?<\/div>/;
-  const feld = (i, h, eig = EIGEN.exec(h)) => `<div role="navigation" class="teil eng mvf" data-mvf="${i}" aria-label="Alle Funktionen: ${kurz[i]}">${FKT[i].map((f, k) => { if ((eig && f[3] && eig[0].includes(`data-do="${f[3]}"`)) || fehltIn(f, h) || (/^ap/.test(f[3]) && !h.includes(`data-do="${f[3]}"`))) return ''; const an = angew(i, f[3]), w = wert(f, h); return `<button type="button" data-do="${f[3] || `mvz:${i}:${k}`}" class="${an ? 'an' : ''}"${an ? ' aria-current="true"' : ''}>${ico(f[0])}<span>${f[1]}</span>${w ? `<em>${w}</em>` : ''}</button>`; }).join('')}</div>`;
+  /* Zwei Ansichten haben 11 und 12 Funktionen: Dort stehen zuerst die Zahlen des Plans, dann die Funktionen in drei Gruppen, zwei nebeneinander. Auf einem niedrigen Schirm ist eine Gruppe zugeklappt ; ihre Zeile nennt, was darin steht. */
+  const GRUPPE = { 0: [['Ziel und Grenzen', [0, 1, 6, 8]], ['Schritte und Zeiten', [2, 3, 4, 5]], ['Proben und Auftrag', [7, 9, 10]]], 3: [['Plan und Schritte', [0, 1, 6, 8]], ['Machbar, und was folgt', [2, 3, 4, 5, 7]], ['Krise und dieser Fall', [9, 10, 11]]] }, hoch = () => innerHeight >= 1000 && innerWidth > 950;
+  const gruppen = (i, b) => (!GRUPPE[i] ? b.join('') : GRUPPE[i].map(([n, l], g, alle) => { const neu = g < alle.length - 1 ? [] : b.map((x, k) => k).filter(k => !alle.some(q => q[1].includes(k))) /* eine neue Funktion steht in der letzten Gruppe, nie nirgends */, da = [...l, ...neu].filter(k => b[k]); if (!da.length) return ''; const innen = `<div class="mvgl">${da.map(k => b[k]).join('')}</div>`; return hoch() ? `<p class="mvgt">${n}</p>${innen}` : `<details class="mvg" data-dt="mvg${i}${g}" ${String(S.dt || '').split(',').includes(`mvg${i}${g}`) ? 'open' : ''}><summary><span>${n}<small>${da.map(k => FKT[i][k][1]).join(', ')}</small></span>${ico('next')}</summary>${innen}</details>`; }).join(''));
+  const zahlenVorn = h => { const a = h.indexOf('<div class="a5st"'), n = a < 0 ? -1 : nach(h.slice(a)); return n < 0 ? ['', h] : [teil(h.slice(a, a + n), 'eng mvk'), h.slice(0, a) + h.slice(a + n)]; };
+  /* f[6]: nur, wenn es die Funktion hier gibt (die App muss verbunden sein) */
+  const feld = (i, h, eig = EIGEN.exec(h)) => `<div role="navigation" class="teil eng mvf${GRUPPE[i] ? ' mvzwei' : ''}" data-mvf="${i}" aria-label="Alle Funktionen: ${kurz[i]}">${gruppen(i, FKT[i].map((f, k) => { if ((f[6] && !f[6]()) || (eig && f[3] && eig[0].includes(`data-do="${f[3]}"`)) || fehltIn(f, h) || (/^ap/.test(f[3]) && !h.includes(`data-do="${f[3]}"`))) return ''; const an = angew(i, f[3]), w = wert(f, h); return `<button type="button" data-do="${f[3] || `mvz:${i}:${k}`}" class="${an ? 'an' : ''}"${an ? ' aria-current="true"' : ''}>${ico(f[0])}<span>${f[1]}</span>${w ? `<em>${w}</em>` : ''}</button>`; }))}</div>`;
   /* „Alle Rechnungen“ (simKopf) führt von Motor zu Motor wie das Band. In der Ansicht eines Motors steht es darum unten ; oben stehen seine eigenen Funktionen. */
   const RECHN = /<div class="fkt" role="group" aria-label="Alle Rechnungen">.*?<\/div>/s;
-  const mit = h => { const i = offen(); if (i < 0) return h; let m = null; if (i === 7 && /aria-label="Was die App gelernt hat"/.test(h)) return h; m = RECHN.exec(h); if (m) h = h.replace(m[0], '');
+  const mit = h => { const i = offen(); if (i < 0) return h; let m = null; if (i === 7 && /aria-label="Was die App gelernt hat"/.test(h)) { const p = nach(h); return p < 0 ? h : h.slice(0, p) + WISSEN.block(7) + h.slice(p); } m = RECHN.exec(h); if (m) h = h.replace(m[0], '');
     const x = EXTRA[i] ? EXTRA[i]() : '', unten = (x ? teil(x, 'eng') : '') + (m ? teil('<h3>Andere Rechnungen</h3>' + m[0], 'eng') : ''); if (unten) { const t = h.lastIndexOf('<div class="tun'); h = t < 0 ? h + unten : h.slice(0, t) + unten + h.slice(t); }
-    const p = nach(h); return p < 0 ? h : h.slice(0, p) + feld(i, h) + h.slice(p); };
+    const p = nach(h); if (p < 0) return h; if (GRUPPE[i]) { const [z, rest] = zahlenVorn(h.slice(p)); return h.slice(0, p) + z + feld(i, h) + WISSEN.block(i) + rest; } return h.slice(0, p) + WISSEN.block(i) + feld(i, h) + h.slice(p); };
   const huelle = f => (...a) => { const h = f(...a); try { return mit(h); } catch (e) { return h; } };
   pSim = huelle(pSim); pFolgen = huelle(pFolgen); pVoraus = huelle(pVoraus); pVerlauf = huelle(pVerlauf); pAuto = huelle(pAuto);
   { const t0 = tafelR; tafelR = oben => { t0(oben); puls(); }; }
@@ -9409,6 +10125,8 @@ const MOTV = (() => {
   ACT.mvz = (n, v, w) => { const f = FKT[n][+w]; if (f[5]) act(f[5]); const e = finde(f[4]); if (!e) return toast('Das gibt es in diesem Stand gerade nicht.'); const d = e.closest('details'); if (d) d.open = true; const z = d ? d.querySelector('summary') : e; if (!d) z.tabIndex = -1; z.scrollIntoView({ block: 'start', behavior: S.ruhig ? 'auto' : 'smooth' }); z.focus({ preventScroll: true }); z.classList.add('mvda'); setTimeout(() => z.classList.remove('mvda'), 1400); };
   /* Stunden schätzt die App nur für ganze Wochen: darum mindestens 7 Tage */
   ACT.mvEtappe = () => { if (S.hor < 2) act('hor:2'); ACT.mvMehr(); const e = finde('Stunden je Bahnhof') || finde('je Bahnhof'); if (e) e.scrollIntoView({ block: 'start' }); };
+  /* Schritte, Folgen und Kosten dieses Falls gleich offen: sonst wäre jeder davon ein dritter Klick */
+  ACT.mvFall = () => { act('sim:0'); S.dt = 'schritte,folgen,geld'; tafelR(); };
   ACT.mvKrise = () => { act('art4:2'); act('kette:1'); const e = finde('Schlag für Schlag') || finde('Wer fährt'); if (e) e.scrollIntoView({ block: 'start' }); };
   ACT.mvHor = n => { S.vk = 0; act('hor:' + n); };
   ACT.mvMehr = () => { S.vk = 0; if (!S.vm) act('vmehr'); else tafelR(); const e = finde('Worauf das beruht'); if (e) e.scrollIntoView({ block: 'start' }); };
@@ -9419,6 +10137,51 @@ const MOTV = (() => {
   return { stand, FKT, kurz, offen, puls, get fertig() { return ruhe && !reihe.length && !lauf && !R.laeuft; } };
 })();
 window.MOTV = MOTV;
+
+await atme();
+
+/* ---------- EMPFOHLEN (R.2): der beste Wert ist schon ausgefüllt, ein Knopf genügt (C2-SIM-FREI, 23.12.2026) ----------
+   Quelle: der Wert, den die App selbst empfiehlt, mit ihrem Grund (Einstellung im Haus, Feld 13) ; dazu die Werte, die in der App fehlen und für die sie einen Vorschlag hat (ZUSATZ.einst.fehlt).
+   Hier wird kein eigener bester Wert erfunden. Hat die App keinen, steht das da. Eingetragen wird erst mit dem Knopf ; vorher zählt nichts davon in einer Probe. */
+const EMPFOHLEN = (() => {
+  const L = x => (Array.isArray(x) ? x : []), roh = t => String(t || '').replace(/&lt;/g, '<').replace(/&amp;/g, '&'), esc = t => roh(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  /** → [{ i: Zeile im Haus oder -1, id, n, jetzt, neu, wert, warum, gilt, tief }] */
+  function von(haus) {
+    const l = EIN(haus).l, h = EINK(haus), r = l.map((q, i) => (q[13] ? { i, n: q[0], jetzt: q[5], neu: q[13].text, wert: q[13].wert, warum: q[13].warum, gilt: q[13].wert === q[4], tief: !q[14] || einTief(q) } : null)).filter(Boolean);
+    const namen = new Set(l.map(q => roh(q[0]))); if (EINST.da) for (const f of L(EINST.Z.fehlt)) { const z = EINST.rid(f[0]); if (z && z[18] === h && !namen.has(roh(z[3]))) r.push({ i: -1, id: f[0], n: z[3], jetzt: 'In der App steht kein Wert', neu: f[3], wert: f[2], warum: f[4], gilt: false, tief: !z[15] || (EINST.zuTief(z) && !RECHTP.tief()) }); }
+    return r;
+  }
+  function karte(haus) {
+    if (UNGELESEN.has('einstellen')) return ''; const l = von(haus), e = S.ein[haus] || {}, neu = l.filter(x => !x.gilt), geht = neu.filter(x => !x.tief), drin = x => (x.i < 0 ? EINST.P.w[x.id] === x.wert : e[x.i] === x.wert);
+    if (!l.length) return EIN(haus).l.length ? teil('<p class="kleinp" data-emp="0">Für diese Werte hat die App keinen besseren Vorschlag. Es gilt, was unten steht.</p>', 'eng') : '';
+    return teil(`<h3>Empfohlen</h3>` + l.map(x => `<div class="empw" data-emp="${x.gilt ? 'gilt' : 'neu'}"><strong>${esc(x.n)}</strong><p>${x.gilt ? `<b>${esc(x.neu)}</b> gilt schon.` : `Heute: ${esc(x.jetzt)}. Empfohlen: <b>${esc(x.neu)}</b>${drin(x) ? ', eingetragen' : ''}`}</p><p class="kleinp">${esc(x.gilt ? roh(x.warum).replace(/\s*Mit „Übernehmen“ gilt er als dein Ziel\.?/, '') : x.warum)}</p></div>`).join('')
+      + (geht.length && !NURLESEN.einstellen() ? `<div class="paar eng">${kn('empNimm', geht.length === 1 ? 'Empfohlenen Wert übernehmen' : `${geht.length} empfohlene Werte übernehmen`, 'check')}</div>` : neu.length ? (NURLESEN.einstellen() ? NURLESEN.hinweis : `<p class="kleinp">${RECHTP.TIEFSATZ} stellt diesen Wert ein.</p>`) : ''), 'eng');
+  }
+  ACT.empNimm = () => { if (NURLESEN.einstellen()) return toast(NURLESEN.satz); const h = S.einst, l = von(h).filter(x => !x.gilt && !x.tief); if (!l.length) return; const e = S.ein[h] || (S.ein[h] = {}); l.forEach(x => { if (x.i < 0) EINST.P.w[x.id] = x.wert; else e[x.i] = x.wert; }); tafelR(); act(l.some(x => x.i >= 0) ? 'einstJa' : 'eFertigFrage'); };
+  ACT.eFertigFrage = () => (ACT.eJa ? ACT.eJa() : null);
+  return { von, karte };
+})();
+
+await atme();
+
+/* ---------- EINE ANTWORT: der Raum „Probe“ im Zwilling und „Der beste Plan“ sagen dasselbe (C2-SIM-FREI, 23.12.2026) ----------
+   Vorher standen im Raum die Pläne, die die App beim Bauen mitgeschickt hat (RE.m.plan) ; „Der beste Plan“ rechnet neu, zählt fehlende Fahrzeuge mit und zieht die Anfahrt ab. Zwei Rechnungen, zwei Zahlen.
+   Jetzt lesen die drei Zeilen im Moment des Ansehens KOMB(), dieselbe Liste wie „Der beste Plan“, mit denselben Annahmen. */
+const EINEANTWORT = (() => {
+  const auf = () => !!window.FERTIG, plan = i => { try { return KOMB()[i] || null; } catch (e) { return null; } }, liest = () => { const w = R.woche(); return !w ? 'Wird gerechnet …' : !w.gelesen ? w.grund : 'Es gibt keinen weiteren Plan.'; };
+  const l = ((HAUS.zwilling || {}).r || [])[5] ? HAUS.zwilling.r[5][3].filter(d => OBJ[d] && /^Vorschlag [A-F] für die Woche$/.test(OBJ[d].n)) : [];
+  l.forEach((d, i) => {
+    const o = OBJ[d], live = (k, f, leer) => Object.defineProperty(o, k, { configurable: true, enumerable: true, get: () => { if (!auf()) return leer; const p = plan(i); return p ? f(p) : k === 'u' ? liest() : leer; }, set: () => {} });
+    o.n = 'Plan ' + 'ABCDEF'[i] + ' für die Woche'; o.k = 'Plan ' + 'ABCDEF'[i];
+    live('u', p => p.n, 'Dieselbe Rechnung wie „Der beste Plan“'); live('s', p => p.std, null);
+    live('g', p => `${std(p.std)} lassen sich retten, ${std(p.of)} bleiben offen. ${p.si > .04 ? 'Davon sicher: ' + std(p.si) + '.' : 'Die Zusagen fehlen noch.'} Gezählt ab jetzt, mit fehlenden Personen und Fahrzeugen, ${AN.zahl() ? 'mit deinen Annahmen' : 'nach der Anfahrt'}.`, '');
+  });
+  /* Was die App selbst durchgespielt hat, zählt anders: Das sagt es dazu. */
+  (((HAUS.zwilling || {}).r || [])[5] || [0, 0, 0, []])[3].forEach(d => { const o = OBJ[d]; if (o && /^Probe: /.test(o.n) && /Std\./.test(o.g || '')) o.g = o.g.replace(/\.\.$/, '.') + ' Hier zählen nur fehlende Personen laut Wochenplan, ohne fehlende Fahrzeuge.'; });
+  return { l };
+})();
+
+await atme();
 
 /* ---------- WER BEKOMMT WAS? und WAS HÄNGT WORAN? (C2-PREMIUM-TELEFON, 23.12.2026) ----------
    Vier Punkte aus compte2/ABNAHME-PLAN-VERDICT-1223.md: 9.4 (eine Zeile öffnen und lesen, wer sie bekommt und nach welcher Regel), 9.7 (die vier alten Wege),
@@ -9442,8 +10205,8 @@ const EMPF = (() => {
   function alle() {
     if (ALLE) return ALLE; const l = [];
     if (SI) SI.l.forEach((q, i) => l.push({ k: 's' + i, art: 0, n: klar(q[0]), g: haus(q[12]) || 'Ohne Gebäude', h: q[12], w: L(q[3]).map(c => [c, regel(c, q[4], q[0], q[12])]) }));
-    if (AB) AB.k.forEach((q, i) => l.push({ k: 'a' + i, art: 1, n: klar(q[0]), g: DOM[q[1]] || 'Andere Abläufe', w: [...new Set(L(q[2]).map(s => s[1]))].map(c => [c, 0]) }));
-    const z = Z(); if (z) L(z.kat).forEach(q => { const p = L(q[7]).map(i => CODE[z.prof[i]] || '?'), f = FACH[q[11]]; l.push({ k: 'k' + q[0], art: 2, n: klar(q[1]), g: klar((z.ber[q[2]] || [])[1] || 'Ohne Bereich'), h: q[11], q, w: p.map(c => [c, regel(c, f, q[1], q[11])]) }); });
+    if (AB) AB.k.forEach((q, i) => l.push({ k: 'a' + i, art: 1, n: klar(q[0]), g: DOM[q[1]] || 'Andere Abläufe', w: [...new Set(L(q[2]).map(s => s[2] || s[1]))].map(c => [c, 0]) }));
+    const z = Z(); if (z) L(z.kat).forEach(q => { const p = L(q[7]).map(i => CODE[z.prof[i]] || '?'), f = FACH[q[11]]; l.push({ k: 'k' + q[0], art: 2, n: klar(q[1]), g: klar((z.ber[q[2]] || [])[1] || 'Ohne Bereich'), h: q[11], q, w: p.map((c, i) => [c, q[12] && q[12].length === p.length && q[12][i] >= 1 && q[12][i] <= 10 ? q[12][i] : regel(c, f, q[1], q[11])]) /* die App schickt die Regel seit c2/stufe4-1223 mit (Spalte 12) ; ältere Daten: hier hergeleitet */ }); });
     NACH = new Map(l.map(x => [x.k, x])); return (ALLE = l);
   }
   const da = () => alle().filter(x => x.art < 2 || darf()), nimm = k => (alle(), NACH.get(k));
@@ -9462,7 +10225,7 @@ const EMPF = (() => {
   function detail(x) {
     const z = Z(), wo = x.h && HAUS[x.h] ? weg('haus:' + x.h, haus(x.h)) : 'kein Gebäude genannt'; let h = '';
     if (x.art === 0) { const q = SI.l[+x.k.slice(1)]; h = z1('Wer bekommt es', x.w.map(y => wer1(...y)).join('') || 'Kein Empfänger genannt') + z1('Wann', klar(q[1]) || 'nicht genannt') + z1('Wie', { sofort: 'Klingelt sofort', still: 'Still, ohne Klingeln', gesammelt: 'Gesammelt mit anderen' }[q[2]] || klar(q[2]) || 'nicht genannt') + z1('Frist', klar(q[5]) || 'keine Frist genannt') + z1('Wartet jetzt', q[8] == null ? 'nicht gelesen' : q[8] ? zahl(q[8], 'Meldung', 'Meldungen') : 'keine Meldung') + z1('Letzte 30 Tage', q[9] == null ? 'nicht gelesen' : q[9] ? zahl(q[9], 'Meldung', 'Meldungen') : 'keine Meldung') + z1('Startet', q[7] ? (ABN.has(q[7][1]) ? weg('wbZ:a' + ABN.get(q[7][1]), klar(q[7][1])) : klar(q[7][1])) : 'keinen Ablauf') + z1('Liegt in', wo) + z1('Woher', 'Signale der App'); }
-    if (x.art === 1) { const i = +x.k.slice(1), q = AB.k[i], a = AB.f.filter(y => y[1] === i); h = z1('Wer bekommt es', L(q[2]).map(([t, c], j) => `<div class="emw"><b>${j + 1}. ${pname(c)}</b><small>${klar(t)}</small></div>`).join('') || 'Kein Schritt genannt') + z1('Regel', `Jeder Schritt geht an das Profil, das ihn macht. Das verteilt noch ein alter Weg, nicht die Tabelle: ${weg('wbA:3', 'Motor der Abläufe')}`) + z1('Wann', a.length ? `Nach: ${a.slice(0, 4).map(y => weg('wbZ:a' + y[0], klar(AB.k[y[0]][0]))).join('')}${a.length > 4 ? `<small>und ${a.length - 4} weitere Auslöser</small>` : ''}` : 'Kein anderer Ablauf startet ihn') + z1('Danach', L(q[3]).slice(0, 4).map(y => weg('wbZ:a' + y, klar(AB.k[y][0]))).join('') || 'startet keinen weiteren Ablauf') + z1('Karte', weg('ding:' + ABO[i], 'Diesen Ablauf in der Stadt öffnen')) + z1('Woher', 'Abläufe der App'); }
+    if (x.art === 1) { const i = +x.k.slice(1), q = AB.k[i], a = AB.f.filter(y => y[1] === i); h = z1('Wer bekommt es', L(q[2]).map(([t, c, m], j) => `<div class="emw"><b>${j + 1}. ${pname(m || c)}</b><small>${klar(t)}</small></div>`).join('') || 'Kein Schritt genannt') + z1('Regel', `Jeder Schritt geht an das Profil, das ihn macht. Das verteilt noch ein alter Weg, nicht die Tabelle: ${weg('wbA:3', 'Motor der Abläufe')}`) + z1('Wann', a.length ? `Nach: ${a.slice(0, 4).map(y => weg('wbZ:a' + y[0], klar(AB.k[y[0]][0]))).join('')}${a.length > 4 ? `<small>und ${a.length - 4} weitere Auslöser</small>` : ''}` : 'Kein anderer Ablauf startet ihn') + z1('Danach', L(q[3]).slice(0, 4).map(y => weg('wbZ:a' + y, klar(AB.k[y][0]))).join('') || 'startet keinen weiteren Ablauf') + z1('Karte', weg('ding:' + ABO[i], 'Diesen Ablauf in der Stadt öffnen')) + z1('Woher', 'Abläufe der App'); }
     if (x.art === 2) { const q = x.q, st = i => klar(z.stufen[i] || 'nicht gelesen'); h = z1('Wer bekommt es', x.w.map(y => wer1(...y)).join('') || 'Kein Empfänger genannt') + z1('Art', { entscheidung: 'Entscheidung', aktion: 'Handgriff', meldung: 'Meldung' }[z.art ? z.art[q[3]] : ''] || ['Entscheidung', 'Handgriff', 'Meldung'][q[3]] || 'nicht genannt') + z1('Wann', klar((z.ausl || [])[q[10]] || '').replace(/^manuell$/i, 'Wenn ein Mensch es anstößt') || 'nicht genannt') + z1('Der Zwilling', `${st(q[4])}${q[5] !== q[4] ? `<small>höchstens: ${st(q[5])}</small>` : ''}`) + z1('Liegt in', wo) + z1('Woher', `Katalog der Aufgaben, Empfänger: ${klar((z.hk || {})[z.hkl[q[8]]] || 'Herkunft nicht gelesen')}${stand()}`); }
     return dl(h) + (x.art === 1 ? '' : FUSS);
   }
@@ -9516,7 +10279,7 @@ const EMPF = (() => {
   const DK_TAG = t => String(t || '').replace(/^(\d{4})-(\d\d)-(\d\d).*$/, '$3.$2.$1') || 'nicht gelesen';
   function assistent(id) {
     const a = ASS[id], z = assZahl(a), nah = a.nahe && a.nahe();
-    fenster(a.n, dl(z1('Was', a.was) + z1(a.lohn ? 'Wie viele' : 'Wen, wie viele', z.t + (nah ? `<small>Im Plan stehen jetzt ${weg('assN:' + id, nah[1])}</small>` : '')) + z1('Bis wann', a.lohn ? 'Vor dem Monatsabschluss' : id === 'ass.plan' ? 'Vor Beginn der Schicht' : 'Vor der Rechnung zur Woche') + z1('Warum', a.warum) + z1('Ohne Handeln', a.ohne) + z1('Was tun, wer', a.tun) + z1('Bekommt', a.wer) + z1('Woher', a.lohn ? 'Liste der Prüfungen im Lohnbereich. Ergebnisse liest das Planspiel nicht.' : 'Warnungen des Zwillings, von den Assistenten der App gemeldet')) + (a.lohn ? `<h3 class="grp">Die Arten <small>${LOHN.length}</small></h3><div class="emlo">${LOHN.map(q => `<div><b>${q[0]}</b><small>${q[1]}</small></div>`).join('')}</div>` : '') + `<div class="paar">${kn('haus:' + a.h, haus(a.h) + ' öffnen', 'next')}</div>`, 'empf');
+    fenster(a.n, dl(z1('Was', a.was) + z1(a.lohn ? 'Wie viele' : 'Wen, wie viele', z.t + (nah ? `<small>Im Plan stehen jetzt ${weg('assN:' + id, nah[1])}</small>` : '')) + z1('Bis wann', a.lohn ? 'Vor dem Monatsabschluss' : id === 'ass.plan' ? 'Vor Beginn der Schicht' : 'Vor der Rechnung zur Woche') + z1('Warum', a.warum) + z1('Ohne Handeln', a.ohne) + z1('Was tun, wer', a.tun) + z1('Bekommt', a.wer) + z1('Woher', a.lohn ? 'Liste der Prüfungen im Lohnbereich. Ergebnisse liest das Leitwerk nicht.' : 'Warnungen des Zwillings, von den Assistenten der App gemeldet')) + (a.lohn ? `<h3 class="grp">Die Arten <small>${LOHN.length}</small></h3><div class="emlo">${LOHN.map(q => `<div><b>${q[0]}</b><small>${q[1]}</small></div>`).join('')}</div>` : '') + `<div class="paar">${kn('haus:' + a.h, haus(a.h) + ' öffnen', 'next')}</div>`, 'empf');
   }
   Object.entries(ASS).forEach(([id, a]) => { const o = O[a.o]; if (!o) return; O[id] = { id, x: o.x + a.dx, y: o.y + a.dy, aa: 15, hh: 20, f: '#c7a6ff', art: 'assistent', name: a.n }; IC[id] = a.ic; RANG.splice(RANG.indexOf('org.voraus'), 0, id); GROSS.push(O[id]); TEL_ZEICHEN.add(id); });
   { const alt = ortOeffnen; ortOeffnen = id => (ASS[id] ? assistent(id) : alt(id)); }
@@ -9571,6 +10334,8 @@ const EMPF = (() => {
   return { wer1, detail, pname, alle, da, nimm, regel, kanten, zst, st, ASS, LOHN, ALT, REG, PN };
 })();
 window.EMPF = EMPF;   // für die Probe (abnahme/test-36)
+
+await atme();
 
 /* ---------- AUFBAU: Wer trägt was, was gehört wozu, was ist verbunden (Rezept vom 22.12., Zeilen 2B.3, 8.2, 9.1, 9.5, 9.6, 13.4; C2-SPERRE) ----------
    Vier Blätter in einem Fenster: die Last jedes Profils, die 17 Funktionen von heute, die neun Bereiche, die sieben Verbindungen des Zwillings.
@@ -9655,6 +10420,330 @@ const AUFBAU = (() => {
 })();
 window.AUFBAU = AUFBAU;   // für die Probe (abnahme/test-41)
 
+await atme();
+
+/* ---------- EINSEITE: alle Einstellungen eines Profils auf einer Seite, und jede Einstellung des Konzepts mit ihrem Ort (Rezept vom 22.12., Zeile R.8; C2-SPERRE) ----------
+   Blatt 1, Konzept 1213, Kapitel 15 „Das Einstellen passt auf eine Seite“: Profil, wer es trägt, wer einspringt, seine Ziele, wie viel der Zwilling allein macht. Eine Zelle öffnet ihre Einstellung.
+   Blatt 2, Kapitel 4, 14 und 15: Punkt für Punkt, was einstellbar sein muss, wie viele Werte es heute gibt, und wo sie stehen.
+   Quellen: ZUSATZ.einst (Katalog der App) über EINST ; RE.pr.l (Namen, Ziele). Hier wird nichts verstellt: Ändern bleibt in „Alle Einstellungen“. */
+const EINSEITE = (() => {
+  const E = t => String(t == null ? '' : t).replace(/&amp;/g, '&').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), tsd = n => n.toLocaleString('de-DE'), NG = 'nicht gelesen';
+  const st = { tab: 0, auf: '' }, Z = () => EINST.Z, da = () => EINST.da && S.profil !== 'lo', R = () => Z().r, mit = p => R().filter(r => r[0].startsWith(p)), P = c => ((RE.pr || {}).l || {})[c] || null;
+  /** Je Profil eine Zeile. Der Name des Profils steht in der Frage der App („Wer ist Fuhrpark?“) */
+  function zeilen() {
+    return mit('traeger.').map(t => {
+      const id = t[0].slice(8), n = t[3].replace(/^Wer ist /, '').replace(/\?$/, ''), c = Object.keys((RE.pr || {}).l || {}).find(k => RE.pr.l[k].n === n) || '', p = P(c), v = EINST.rid('vertretung.' + id), i = Z().prof.indexOf(n), K = i < 0 ? [] : Z().kat.filter(k => k[7].includes(i));
+      return { id, c, n, traeger: t, wer: p && p.tr ? p.tr : null, vertretung: v || null, vt: v ? EINST.text(v) : NG, ohne: !!v && EINST.wert(v) === 'keine', ziele: mit(`soll.profil.${id}.`), stand: p && p.rk ? p.rk.zt : '', n0: K.length, allein: K.filter(k => k[4] >= 4).length };
+    });
+  }
+  const zelle = (tu, kopf, t, u, z) => `<button ${tu ? `data-do="${tu}"` : 'disabled'} ${z ? `style="--t:${C[z]}"` : ''}><small>${kopf}</small><b>${t}</b>${u ? `<em>${u}</em>` : ''}</button>`;
+  function seiteT() {
+    const l = zeilen(); if (!l.length) return `<p>Die Einstellungen der Profile sind ${NG}.</p>`; const o = l.filter(x => x.ohne), u = l.filter(x => x.wer && !x.wer.length);
+    return `<p>Drei Dinge je Profil: wer es trägt, wer einspringt, wie viel der Zwilling allein macht. Die Ziele kommen aus dem Betrieb. Tippe eine Zelle an, um sie zu ändern.</p>${o.length || u.length ? `<p class="hinw">${ico('warn')}<span>${[o.length ? `Ohne Vertretung: ${o.map(x => x.n).join(', ')}.` : '', u.length ? `Ohne eingetragenen Namen: ${u.map(x => x.n).join(', ')}.` : ''].filter(Boolean).join(' ')}</span></p>` : ''}<div class="eseite">${l.map(x => `<section><h3>${x.n}</h3>${zelle('ekz:' + x.traeger[0], 'Wer trägt es', x.wer ? (x.wer.length ? E(x.wer.join(', ')) : 'niemand eingetragen') : NG, '', x.wer && !x.wer.length ? 'gelb' : '')}${zelle(x.vertretung ? 'ekz:' + x.vertretung[0] : '', 'Wer springt ein', E(x.vt), '', x.ohne ? 'gelb' : '')}${zelle(x.ziele.length ? 'eks:ziel.' + x.id : '', 'Ziele', x.stand ? E(x.stand.replace(/ Zielen erreicht$/, ' erreicht')) : x.ziele.length ? zahl(x.ziele.length, 'Ziel', 'Ziele') : 'kein eigenes Ziel', x.stand && x.ziele.length ? `${x.ziele.length} davon einstellbar` : '')}${zelle(x.n0 && x.id !== 'lohn' ? 'eks:auf.' + x.id : '', 'Der Zwilling allein', x.id === 'lohn' ? 'geschlossen' : x.n0 ? `${tsd(x.allein)} von ${tsd(x.n0)}` : NG, x.id === 'lohn' ? 'Lohn stellst du im Lohnbereich ein' : 'Aufgaben und Meldungen')}</section>`).join('')}</div>`;
+  }
+  /* ---------- Blatt 2: das Konzept, Punkt für Punkt. [Schlüssel, Name, Satz, Einstellungen] ; nah = Ort ohne eigene Liste ---------- */
+  const her = k => R().filter(r => (r[1] === 'soll' || r[1] === 'profilziel') && Z().hkl[r[8]] === k), kst = n => Z().kat.filter(k => k[4] === n);
+  const PUNKTE = [
+    ['Ziele: was erreicht werden soll', [['gz', 'Ein Gesamtziel', 'Daraus leiten sich die anderen Ziele ab.', () => mit('soll.gesamt')], ['gl', 'Ein Ziel je Bahnhof der Stunde', '', () => mit('soll.glied.')], ['be', 'Ein Ziel je Bedingung', 'Nachweis, Einweisung, Fahrzeug, Fahrt, Bett, Material, Kraftstoff, System.', () => mit('soll.bedingung.')], ['pr', 'Ziele je Profil', '', () => mit('soll.profil.')]]],
+    ['Woher ein Ziel kommt, wenn es niemand eingibt', [['h1', '1. Von der Leitung eingegeben', 'Gilt immer zuerst.', () => her('leitung')], ['h2', '2. Aus dem Vertrag', '', () => her('vertrag')], ['h3', '3. Aus bekannten Fristen', '', () => her('fristen')], ['h4', '4. Aus dem Gesamtziel', '', () => her('gesamt')], ['h5', '5. Bester Wert, der lange gehalten wurde', '', () => her('historie')], ['h6', '6. Startwert', 'Solange nichts anderes da ist.', () => her('start')]]],
+    ['Fristen: keine steht fest im Programm', [['f1', 'Zeit für ein Ziel', 'Zum Beispiel: eine Entscheidung in 2 Werktagen.', () => mit('frist.objektiv.')], ['f2', 'Zeit für einen Schritt im Ablauf', '', () => mit('frist.schritt.')], ['f3', 'Wann erinnert wird', '', () => mit('frist.relance.')], ['f4', 'Wie früh gewarnt wird', '', () => mit('frist.vorwarnung')], ['f5', 'Ab wann etwas zu alt ist', '', () => mit('frist.veraltet')]]],
+    ['Für wen eine Frist gilt', [['g1', 'Für den ganzen Betrieb', 'So gelten alle Fristen in dieser Liste.', () => R().filter(r => r[1] === 'frist')], ['g2', 'Für ein Projekt oder ein Profil', 'Die genauere Frist gewinnt. Diese stellst du in der App ein, im Fenster „Regler“ unter „Fristen“.', null]]],
+    ['Wer es macht', [['w1', 'Wer ein Profil trägt', '', () => mit('traeger.')], ['w2', 'Wer einspringt', '', () => mit('vertretung.')]]],
+    ['Wie viel der Zwilling allein macht', [['s0', 'Überall und je Bereich', '', () => R().filter(r => r[1] === 'selbst')], ...[1, 2, 3, 4, 5].map(n => ['s' + n, `Stufe ${n}`, null, () => kst(n), n]), ['s6', 'Stufe je Ablauf', '', () => R().filter(r => r[1] === 'ablauf')], ['s7', 'Darf er seine Schwellen selbst anpassen', '', () => R().filter(r => r[1] === 'schwelle')], ['s8', 'Grenzen: Widerspruch, Handgriffe, Meldungen', '', () => R().filter(r => r[1] === 'netz')]]],
+    ['Bevor du etwas änderst', [['v1', 'Die Wirkung, zuerst gezeigt', 'Lässt sie sich rechnen, steht sie unter der Einstellung im Haus. Eine Frist rechnet die App im Fenster „Regler“ an den letzten vier Wochen nach.', null], ['v2', 'Mit Verlauf und Rückweg', 'Jede Änderung steht mit Datum im Verlauf und lässt sich zurücknehmen.', null], ['v3', 'Was sich nicht einstellen lässt', 'Ein Datum aus einem Dokument, zum Beispiel TÜV oder Nachweis. Einstellbar ist dort, wie früh gewarnt wird.', null]]],
+  ];
+  const finde = k => PUNKTE.flatMap(q => q[1]).find(q => q[0] === k), istK = q => q[4] != null;
+  function konzeptT() {
+    return `<p>So viele Werte gibt es heute zu jedem Punkt des Konzepts. Tippe einen an: Du siehst die Einstellungen.</p>${PUNKTE.map(([n, l]) => `<h3 class="grp">${n}</h3>${l.map(q => { const x = q[3] ? q[3]() : null, u = istK(q) ? Z().stufen[q[4]] : q[2]; return `<button class="fadl eskz" ${x && x.length ? `data-do="eks:${q[0]}"` : 'disabled'} style="--t:${x ? (x.length ? C.mint : C.soft) : C.blau}"><i class="pkt"></i><span><b>${q[1]}</b>${u ? `<small>${E(u)}</small>` : ''}</span>${x ? `<strong>${x.length ? tsd(x.length) : 'heute keine'}</strong>` : ''}</button>`; }).join('')}`).join('')}<p class="kleinp">Zusammen kennt der Zwilling ${tsd(EINST.zahlen().n)} Einstellungen.</p>`;
+  }
+  /* ---------- Eine Liste: jede Zeile öffnet ihre Einstellung ---------- */
+  function liste(k) {
+    let n, l, a = false; const m = /^(ziel|auf)\.(.+)$/.exec(k);
+    if (m) { const x = zeilen().find(y => y.id === m[2]); if (!x) return null; if (m[1] === 'ziel') { n = `Ziele: ${x.n}`; l = x.ziele; } else { n = `Aufgaben und Meldungen: ${x.n}`; a = true; const i = Z().prof.indexOf(x.n); l = Z().kat.filter(q => q[7].includes(i)); } } else { const q = finde(k); if (!q || !q[3]) return null; n = istK(q) ? `${q[1]}: ${Z().stufen[q[4]]}` : q[1]; l = q[3](); a = istK(q); }
+    return { n, l, a };
+  }
+  const MAX = 40;
+  function listeT() {
+    const x = liste(st.auf); if (!x) return `<p>${NG}</p>`; const G = new Map(); if (x.a) x.l.forEach(k => G.set(k[4], (G.get(k[4]) || 0) + 1));
+    return `<button class="mini" data-do="eks:">${ico('back')}Zurück</button><h3 class="emh">${E(x.n)}</h3><p>${zahl(x.l.length, 'Einstellung', 'Einstellungen')}${x.l.length > MAX ? `. Die ersten ${MAX} stehen hier, alle findest du über die Suche in „Alle Einstellungen“` : ''}.</p>${x.a && G.size > 1 ? `<dl class="edl">${[...G].sort((a, b) => b[0] - a[0]).map(([s, n]) => `<dt>${tsd(n)}</dt><dd>${E(Z().stufen[s])}</dd>`).join('')}</dl>` : ''}${x.l.slice(0, MAX).map(r => (x.a ? `<button class="fadl" data-do="eka:${Z().kat.indexOf(r)}" style="--t:${C.lila}"><i class="pkt"></i><span><b>${E(r[1])}</b><small>${E(Z().stufen[r[4]])}</small></span></button>` : `<button class="fadl" data-do="ekz:${r[0]}" style="--t:${EINST.text(r) === 'noch nicht festgelegt' ? C.gelb : C.mint}"><i class="pkt"></i><span><b>${E(r[3])}</b><small>${E(EINST.text(r))}</small></span></button>`)).join('')}`;
+  }
+  const zeig = () => { if (!da()) return fenster('Einstellungen auf einer Seite', `<p>${S.profil === 'lo' ? 'Lohn stellst du im Lohnbereich ein, nicht hier.' : 'Für dein Profil nicht sichtbar. Geschäftsführung und Administrator sehen diese Seite.'}</p><div class="paar">${kn('zu', 'Schließen', 'check')}</div>`); fenster('Einstellungen auf einer Seite', `<div class="emkopf"><div class="emtabs" role="tablist">${['Je Profil', 'Punkt für Punkt'].map((t, i) => `<button role="tab" aria-selected="${st.tab === i}" class="${st.tab === i ? 'an' : ''}" data-do="einseite:${i}">${t}</button>`).join('')}</div></div>${st.auf ? listeT() : st.tab ? konzeptT() : seiteT()}`, 'empf'); $('fenster').scrollTop = 0; };
+  ACT.einseite = n => { st.tab = n === 1 ? 1 : 0; st.auf = ''; zeig(); };
+  ACT.eks = (n, v, w, s) => { st.auf = s.slice(4); zeig(); };
+  /** Eine Einstellung im großen Verzeichnis öffnen, allein und aufgeklappt */
+  const hin = (tab, such, offen) => { zuF(); ACT.einstAlle(tab, String(tab)); Object.assign(EINST.st, { such, offen }); tafelR(true); };
+  ACT.ekz = (n, v, w, s) => { const r = EINST.rid(s.slice(4)); if (r) hin(r[2] + 1, r[3].replace(/&amp;/g, '&'), 'r' + R().indexOf(r)); };
+  ACT.eka = n => { const k = Z().kat[n]; if (k) hin(5, k[1], 'k' + n); };
+  [['Einstellungen auf einer Seite', 'Profil, Träger, Vertretung, Ziele, Stufe', 0, 'users'], ['Einstellungen, Punkt für Punkt', 'was sich einstellen lässt, und wo', 1, 'check']].forEach(([n, u, i, ic]) => { SUCHL.push([n, u, 'einseite:' + i, ic, C.lila]); SUCHT.push((n + ' ' + u).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')); });
+  /* der Weg dorthin: unten im Überblick von „Alle Einstellungen“ */
+  TAFEL.unshift([() => S.einst === '*' && da() && EINST.st.tab === 0 && !EINST.st.haus, () => EINST.tafel() + teil(`<h3>Auf einer Seite</h3><div class="paar eng">${kn('einseite:0', 'Je Profil', 'users', 'neben')}${kn('einseite:1', 'Punkt für Punkt', 'check', 'neben')}</div>`, 'eng')]);
+  return { zeilen, PUNKTE, liste };
+})();
+window.EINSEITE = EINSEITE;   // für die Probe (abnahme/test-44)
+
+await atme();
+
+/* Die zehn Ketten und die 118 Verbindungen zwischen den Abläufen, abgeschrieben aus der App (Fassung be16d63c59c):
+   src/modules/planspiel1215/host/plan1222/ablaeufe/netz.js, kettenBauen() und linksBauen(). Ändert sich der Katalog dort, wird diese Datei neu erzeugt.
+   M = Namen der 53 Abläufe ; K = [Name, Ablauf, [[Schritt, Profil, Frist in Werktagen, fertig wenn]…]] ;
+   V = [Art s startet / m meldet / e ergänzt, von Ablauf (-1 = Anlass von außen), Schritt oder Art des Anlasses, nach (Ablauf ; bei e die Kette), Anlass, Bedingung] */
+const KETTEND = {
+M:["Neuer Auftrag: vom Angebot bis zum Baustellenstart","Ausschreibung: von der Bekanntmachung bis zur Angebotsabgabe","Nachtrag bei einem Projekt: vom Erkennen bis zur Abrechnung","Projekt-Controlling: Budget, Soll/Ist und Rentabilität","Großprojekt: Wochenstand und Steuerung","Altfall: Klärung eines offenen Altfalls","Wochenplan senden und Bestätigungen der Mitarbeiter","Schicht-Tausch zwischen zwei Mitarbeitern","Fahrer einer Fahrgemeinschaft fällt aus","Krankmeldung oder Absage: Ersatz und Folgen","Urlaubsantrag eines Mitarbeiters","Sicherungsplan: Planung, Vier-Augen-Prüfung und Betra","Problem auf der Baustelle (Meldung eines Mitarbeiters)","Qualitätsprüfung und Ecota-Nachweis","Arbeitsunfall eines Mitarbeiters","Baustellenende: Abschluss einer Baustelle","Leistungsnachweis: Anforderung bis Eingang","Audit-Probe und Nachweis-Paket","Monatsabschluss Stunden und Lohn","Vorschussantrag eines Mitarbeiters","Vom Einsatz zur Rechnung","Offene Ausgangsrechnung: Verfolgung und Mahnung","Storno einer Ausgangsrechnung","Eingangsrechnung bis Zahlung","Monatliche Umsatzsteuer und BWA","Schreiben oder Bescheid des Finanzamts: Prüfung bis Erledigung","Jahresabschluss und Bilanz","Ablauf eines Nachweises: Erneuerung","Neueinstellung eines Mitarbeiters","Austritt eines Mitarbeiters","Mitarbeitergespräch oder sonstiger Antrag","Strafzettel bearbeiten","Auslagenerstattung eines Mitarbeiters","Unterweisung und Schulung","Nichtkonformität: Bewertung bis Abschluss","Prozess verbessern (App, Tabellen, Vorlagen)","QM-Jahresbewertung: Kennzahlen, Qualitätsziele und Maßnahmen","Fahrzeug: Anmeldung, TÜV, Wartung, Versicherung","Fahrzeug nehmen: Übernahme durch einen Mitarbeiter","Fahrzeug zurückgeben: Rückgabe durch einen Mitarbeiter","Panne, Schaden oder Unfall mit einem Fahrzeug","Führerschein: Kontrolle und Erneuerung","Unterkunft für eine Baustelle","Einzug eines Mitarbeiters in eine Unterkunft","Auszug aus einer Unterkunft und Kündigung","Problem in der Unterkunft (Meldung eines Mitarbeiters)","Material- und PSA-Bestellung","Mietmaterial: Anmietung bis Rückgabe","Material per QR-Code nehmen und zurückgeben","Material nicht erhalten, verloren oder defekt","Tankanfrage eines Mitarbeiters bis zur Buchung","Monatliche Tankkontrolle: Verbrauch und Fahrtkosten","Tankbeleg fehlt: Rückfrage, Belegverlust und Rückzahlung"],
+K:[["Abwesenheit",9,[["Ersatz in der Schicht einsetzen","el",null,"Jemand meldet den Schritt als erledigt"],["Die neue Schicht dem Ersatz vorlegen","el",null,"Der Ersatz hat bestätigt"],["Die betroffenen Personen informieren","el",null,"Jemand meldet den Schritt als erledigt"],["Einweisung und Dokumentenentwürfe erneut prüfen","vw",1,"Jemand meldet den Schritt als erledigt"],["Unterkunft und Fahrgemeinschaft erneut prüfen","uk",null,"Unterkunft ist geprüft"],["Kundeninformation vorbereiten, wenn eine Regel sie verlangt","tl",1,"Über die Kundeninformation ist entschieden"]]],
+["Baustellenende",15,[["Rückläufe der Leistungsnachweise abschließen","ln",null,"Leistungsnachweise sind abgeschlossen"],["Material zurücknehmen","ma",null,"Material ist zurück"],["Unterkunft beenden","uk",null,"Unterkunft ist beendet"],["Fehlende Unterlagen nachfordern","vw",null,"Unterlagen sind vollständig"],["Abschluss vorbereiten","tl",null,"Abschluss ist vorbereitet"]]],
+["Neuer Auftrag",0,[["Baustelle im Wochenplan anlegen","el",null,"Baustelle ist angelegt"],["Machbarkeit prüfen und entscheiden","pm",2,"Über die Machbarkeit ist entschieden"],["Offene Posten je Funktion eröffnen","el",null,"Posten sind eröffnet"],["Material planen","ma",null,"Material ist geplant"],["Unterkunft prüfen","uk",3,"Unterkunft ist geprüft"],["Einweisung vorbereiten","el",null,"Einweisung ist vorbereitet"]]],
+["Aufnahme",28,[["Stammdaten anlegen","vw",2,"Stammdaten sind angelegt"],["Pflichtdokumente einholen","vw",null,"Pflichtdokumente sind vollständig"],["Unterweisungen zuweisen","vw",null,"Unterweisungen sind zugewiesen"],["App-Zugang einladen","ad",null,"App-Zugang ist eingeladen"],["Planbarkeit prüfen","el",null,"Die Person ist planbar"]]],
+["Audit-Probe",17,[["Audit-Probe ziehen","qm",null,"Probe ist gezogen"],["Lücken schließen","vw",null,"Lücken sind geschlossen"],["Nachweis-Paket erstellen","qm",null,"Nachweis-Paket ist erstellt"],["Meldung vorbereiten","qm",null,"Meldung ist vorbereitet"]]],
+["Nachweis erneuern",27,[["Erneuerung des Nachweises anstoßen","vw",2,"Nachweis ist erneuert"],["Betroffene Schichten absichern","el",1,"Schichten sind gesichert"]]],
+["TÜV erneuern",37,[["TÜV-Termin vereinbaren","fp",5,"TÜV ist erneuert"],["Fahrten bis zum TÜV absichern","el",1,"Fahrten bis zum TÜV sind gesichert"]]],
+["Führerschein erneuern",41,[["Erneuerung des Führerscheins anstoßen","fp",2,"Führerschein ist erneuert"],["Fahrer für die Schichten absichern","el",1,"Fahrer für die Schichten ist gesichert"]]],
+["Material zurück oder ersetzen",-1,[["Rückgabe anfordern oder Ersatz beschaffen","ma",null,"Material ist zurück oder ersetzt"],["Material für die Schichten absichern","el",null,"Material für die Schichten ist gesichert"]]],
+["Ersatz für Schichten",-1,[["Ersatz für die Schichten suchen","el",null,"Ersatz ist gefunden"],["Nachweise des Ersatzes prüfen","vw",null,"Nachweise des Ersatzes sind geprüft"]]]],
+V:[["s",-1,"Kalender",6,"Woche","jede Woche, sobald der Plan gesendet wird"],
+["s",-1,"Regel",7,"Schichttausch wartet auf Entscheidung",""],
+["s",-1,"Meldung",9,"Absage zu einer Schicht",""],
+["s",-1,"Meldung",9,"Neuer Antrag","Antragsart Krankmeldung"],
+["s",-1,"Meldung",9,"Krank aus der Durchführung gemeldet",""],
+["s",-1,"Meldung",14,"Arbeitsunfall gemeldet",""],
+["s",-1,"Meldung",10,"Neuer Antrag","Antragsart Urlaub"],
+["s",-1,"Meldung",19,"Neuer Antrag","Antragsart Vorschuss"],
+["s",-1,"Meldung",30,"Neuer Antrag","Antragsart Gespräch oder Sonstiges"],
+["s",-1,"Ereignis",32,"Auslagen beantragt",""],
+["s",-1,"Ereignis",29,"Austritt","in den letzten 30 Tagen"],
+["s",-1,"Regel",27,"Nachweis läuft vor einer geplanten Schicht ab",""],
+["s",-1,"Regel",27,"Pflichtnachweis fehlt vor dem Einsatz",""],
+["s",-1,"Regel",27,"Nachweis eines Mitarbeiters fehlt, ist abgelaufen oder nicht kontrolliert",""],
+["s",-1,"Meldung",33,"Unterweisung fällig","14 Tage, 3 Tage und am Tag des Ablaufs"],
+["s",-1,"Meldung",0,"Machbarkeit angenommen",""],
+["s",-1,"Regel",12,"Eine Schicht hat ein Problem",""],
+["s",-1,"Meldung",12,"Problem gemeldet",""],
+["s",-1,"Meldung",12,"Notfall gemeldet","sofort"],
+["s",-1,"Meldung",12,"Behinderung im Bautagebuch",""],
+["s",-1,"Regel",13,"Kontrolle ist nicht vollständig",""],
+["s",-1,"Regel",34,"Neue Abweichung ist nicht bewertet",""],
+["s",-1,"Meldung",34,"Neue Nichtkonformität","Abweichung von einem Mitarbeiter gemeldet"],
+["s",-1,"Ereignis",15,"Baustelle abgeschlossen","in den letzten 30 Tagen"],
+["s",-1,"Kalender",17,"Jahr",""],
+["s",-1,"Regel",16,"Leistungsnachweis fehlt",""],
+["s",-1,"Meldung",20,"Leistungsnachweis akzeptiert","auch ohne Anforderung"],
+["s",-1,"Regel",2,"Budget im Leistungsverzeichnis fast ausgeschöpft: Nachtrag prüfen",""],
+["s",-1,"Ereignis",21,"Rechnung überfällig","Zahlungsziel seit 1 bis 60 Tagen überschritten, weder bezahlt noch storniert"],
+["s",-1,"Ereignis",22,"Rechnung storniert","Rechnungsdatum in den letzten 60 Tagen"],
+["s",-1,"Ereignis",23,"Rechnung eingegangen","Rechnung ohne eigenen Ablauf (nicht Material, Miete, Unterkunft, Werkstatt)"],
+["s",-1,"Kalender",3,"Monat","am 1. Werktag des Monats"],
+["s",-1,"Kalender",18,"Monat",""],
+["s",-1,"Kalender",24,"Monat",""],
+["s",-1,"Kalender",26,"Jahr",""],
+["s",-1,"Regel",37,"TÜV eines Fahrzeugs läuft ab",""],
+["s",-1,"Ereignis",37,"Wartung fällig","geplante Wartung in den nächsten 30 Tagen"],
+["s",-1,"Ereignis",37,"Versicherung läuft ab","aktive Versicherung endet in 60 Tagen, ohne neue Versicherung"],
+["s",-1,"Ereignis",37,"HU/TÜV fällig","HU/TÜV des Fahrzeugs fällig in den nächsten 30 Tagen (oder seit höchstens 30 Tagen abgelaufen), Fahrzeug nicht stillgelegt"],
+["s",-1,"Regel",41,"Führerschein eines eingeplanten Fahrers ist nicht gültig",""],
+["s",-1,"Kalender",41,"Halbjahr","im Januar und Juli, am 1. Werktag"],
+["s",-1,"Regel",38,"Fahrzeug benötigt",""],
+["s",-1,"Meldung",38,"Fahrzeug angefragt",""],
+["s",-1,"Meldung",39,"Fahrzeug entzogen",""],
+["s",-1,"Meldung",40,"Panne, Schaden oder Unfall",""],
+["s",-1,"Meldung",40,"Fahrgemeinschaft: Problem mit dem Fahrzeug",""],
+["s",-1,"Meldung",40,"Übergabe-Protokoll","Rückgabe-Protokoll mit Mangel"],
+["s",-1,"Ereignis",40,"Rückgabe mit Mangel","Rückgabe-Protokoll mit neuem Mangel (nicht aus dem letzten Protokoll übernommen), in den letzten 30 Tagen, nicht widerrufen"],
+["s",-1,"Ereignis",31,"Bußgeld","in den letzten 30 Tagen"],
+["s",-1,"Regel",50,"Kraftstoff-Anfrage offen",""],
+["s",-1,"Regel",52,"Tankbeleg fehlt",""],
+["s",-1,"Meldung",52,"Tankbeleg als verloren gemeldet",""],
+["s",-1,"Kalender",51,"Monat",""],
+["s",-1,"Meldung",8,"Fahrgemeinschaft: Fahrer ausgefallen",""],
+["s",-1,"Meldung",8,"Fahrgemeinschaft: Fahrer fehlt",""],
+["s",-1,"Regel",8,"Fahrgemeinschaft nach Planänderung prüfen","Fahrer betroffen"],
+["s",-1,"Regel",49,"Material nicht bereit",""],
+["s",-1,"Meldung",49,"Materialverlust gemeldet",""],
+["s",-1,"Meldung",49,"Verlust nachträglich gemeldet",""],
+["s",-1,"Meldung",49,"Material-Übergabe fehlgeschlagen",""],
+["s",-1,"Regel",46,"Bestand unter der Mindestmenge",""],
+["s",-1,"Meldung",48,"Material mitgenommen","per QR-Code genommen"],
+["s",-1,"Meldung",48,"Material-Rückgabe zu prüfen","per QR-Code zurückgegeben"],
+["s",-1,"Ereignis",47,"Plan geprüft","Mietmaterial im geprüften Plan, geprüft in den letzten 30 Tagen"],
+["s",-1,"Regel",42,"Unterkunft nicht gebucht",""],
+["s",-1,"Meldung",44,"Unterkunft: Vertrag läuft ab","60 Tage vor Vertragsende"],
+["s",-1,"Meldung",44,"Unterkunft: Leerstand",""],
+["s",-1,"Meldung",45,"Unterkunft: Problem gemeldet",""],
+["s",-1,"Meldung",35,"QM-Nachfassung",""],
+["s",0,2,11,"",""],
+["s",0,3,38,"",""],
+["s",0,4,42,"","Unterkunft nötig"],
+["s",0,5,13,"",""],
+["s",14,4,34,"",""],
+["s",29,3,39,"","Fahrzeug zugeordnet"],
+["s",29,5,44,"","Unterkunft belegt"],
+["s",15,2,39,"",""],
+["s",49,5,46,"","Ersatz nötig"],
+["s",28,3,46,"","PSA nicht auf Lager"],
+["s",28,5,43,"","Unterkunft nötig"],
+["s",6,3,43,"","neuer Bewohner"],
+["s",6,2,38,"","Fahrzeug fehlt"],
+["s",2,5,21,"","abgerechnet und nicht bezahlt bei Fälligkeit"],
+["s",13,4,33,"","Schulungsnachweis fehlt"],
+["s",3,4,2,"","Mehrleistung erkannt"],
+["s",42,2,51,"","Fahrtkosten statt Unterkunft"],
+["m",14,0,9,"","arbeitsunfähig"],
+["m",10,0,9,"","genehmigt und Schichten geplant"],
+["m",9,0,8,"","Ausfall ist Fahrer"],
+["m",9,0,43,"","Ersatz braucht ein Bett"],
+["m",28,0,33,"",""],
+["m",15,0,44,"","Unterkunft belegt"],
+["m",15,0,35,"","es gibt etwas daraus zu lernen"],
+["m",20,0,21,"","bei Fälligkeit nicht bezahlt"],
+["m",22,0,20,"","neue Rechnung nötig"],
+["m",13,0,34,"","Mangel festgestellt"],
+["m",12,0,34,"","Abweichung festgestellt"],
+["m",45,0,34,"","Abweichung festgestellt"],
+["m",34,0,33,"","Maßnahme Schulung"],
+["m",34,0,35,"","Maßnahme Prozess"],
+["m",34,0,17,"","wesentlich: Meldung an den Auftraggeber"],
+["m",7,0,6,"","Plan geändert: neu senden"],
+["m",41,0,39,"","Führerschein ungültig"],
+["m",40,0,31,"","Bußgeld zum Unfall"],
+["m",18,0,24,"",""],
+["m",51,0,37,"","Verbrauch auffällig: Werkstatt"],
+["m",0,0,47,"","Mietmaterial nötig"],
+["e",9,0,0,"",""],
+["e",17,0,4,"",""],
+["e",15,0,1,"",""],
+["e",37,0,6,"",""],
+["e",37,0,9,"",""],
+["e",41,0,7,"",""],
+["e",41,0,9,"",""],
+["e",27,0,5,"",""],
+["e",27,0,9,"",""],
+["e",0,0,2,"",""],
+["e",28,0,3,"",""]]
+};
+
+await atme();
+
+/* ---------- KETTEN: Was hält auf, was löst was aus? (Rezept vom 22.12., Zeilen 2B.5, 4.2, 5.4, 5.6, 5.7; C2-SIM-FREI) ----------
+   Ein Fenster, drei Blätter: der Verzug der laufenden Abläufe je Träger, die zehn Ketten der App, die Verbindungen jedes Ablaufs (startet, meldet, ergänzt).
+   Dazu auf der Karte eines Ablaufs der Weg zu seinen Verbindungen, und auf der Karte eines Projekts die Antwort „Nachtrag nötig?“.
+   Quellen: RE.ab.l (laufende Abläufe mit Stand, Frist und Träger), KETTEND (abgeschrieben aus der App), die Karten der Projekte.
+   Verzug in Stunden: Die App nennt Werktage, hier zählt ein Werktag 8 Stunden, und das steht dabei. Schichtstunden nur, wenn der Vorgang ein Fahrzeug oder eine Baustelle nennt; sonst „keine Schicht genannt“, nie 0. */
+const KETTEN = (() => {
+  const L = x => (Array.isArray(x) ? x : []), E = t => String(t == null ? '' : t).replace(/&amp;/g, '&').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), NG = 'nicht gelesen', TAG = 8, tsd = n => n.toLocaleString('de-DE');
+  const st = { tab: 0, t: '', k: -1, a: -1 }, wt = n => zahl(n, 'Werktag', 'Werktage'), prof = c => PN[c] || 'Der Zwilling';
+  /* ---------- 1. Verzug je Träger ---------- */
+  /** Die Schichten ab jetzt, die an dem Fahrzeug oder der Baustelle hängen, die der Vorgang nennt ; null = nichts genannt */
+  function schichten(n) {
+    if (!n) return null; const ix = DK.idx(), kz = ix.kz(n), b = BS.findIndex(q => q.n === n), je = [...new Set(ix.je.values())], jetzt = ZUSATZ.kern.jetzt, da = kz && ix.wag.has(kz);
+    if (!da && b < 0) return null; const l = je.filter(s => s.bis > jetzt && (b >= 0 ? s.b === b : s.w.some(d => ix.kz(OBJ[d].n) === kz))), m = new Map(l.map(s => [`${s.b}|${s.von}|${s.bis}`, s]));
+    return { n: m.size, min: [...m.values()].reduce((a, s) => a + s.bis - s.von, 0) };
+  }
+  function laufend() {
+    const l = (RE.ab || {}).l; if (!Array.isArray(l)) return null;
+    return l.map((q, i) => {
+      const s = L(q[7]), j = s.find(x => x[2] === 'jetzt'), letzt = s.map(x => x[2]).lastIndexOf('fertig'), [tr, wie] = String(q[6] || '').split(': '), m = /Seit (\d+) Werktag/.exec(L(q[5]).join(' '));
+      const mod = L((RE.ab || {}).m)[q[1]]; return { i, d: LAUF30[i], n: [mod ? mod[0] : 'Ablauf', q[0]].filter(Boolean).join(' · '), schritt: j ? j[0] : '', nr: q[2], von: q[3], traeger: tr || (j ? prof(j[1]) : 'Niemand'), frei: !!wie && !/^besetzt/.test(wie), wie: wie || '', tage: m ? +m[1] : 0, frist: (/Frist (\d\d\.\d\d\.\d{4})/.exec(L(q[5]).join(' ')) || [])[1] || '', fehlt: L(q[5]).filter(t => !/in Verzug/.test(t)).join(' '), sprung: s.filter((x, k) => k < letzt && x[2] === 'offen').map(x => x[0]), sch: schichten(q[0]) };
+    });
+  }
+  function traeger() {
+    const l = laufend(); if (!l) return null; const M = new Map(); l.forEach(x => { const t = M.get(x.traeger) || { n: x.traeger, l: [], tage: 0, max: 0, frei: false }; t.l.push(x); t.tage += x.tage; t.max = Math.max(t.max, x.tage); t.frei = t.frei || x.frei; M.set(x.traeger, t); });
+    return [...M.values()].map(t => ({ ...t, l: t.l.sort((a, b) => b.tage - a.tage) })).sort((a, b) => b.tage - a.tage || b.l.length - a.l.length);
+  }
+  const schT = x => (!x.sch ? 'Keine Schicht genannt' : x.sch.n ? `${zahl(x.sch.n, 'Schicht', 'Schichten')} mit ${std(x.sch.min / 60)} hängen daran` : 'Keine Schicht im Plan hängt daran');
+  function verzugT() {
+    const T = traeger(); if (!T) return `<p>Die laufenden Abläufe sind ${NG}.</p>`; if (!T.length) return '<p>Gerade läuft kein Ablauf.</p>'; const alle = T.flatMap(t => t.l), W = st.t && T.find(t => t.n === st.t);
+    if (W) return `<button class="mini" data-do="ketT:">${ico('back')}Alle Träger</button><h3 class="emh">${E(W.n)}</h3><p>${zahl(W.l.length, 'Ablauf wartet', 'Abläufe warten')} hier, der älteste seit ${wt(W.max)}.${W.frei ? ' Heute trägt hier niemand.' : ''}</p>${W.l.map(x => `<button class="fadl" ${x.d == null ? 'disabled' : `data-do="ketD:${x.d}"`} style="--t:${x.tage ? C.rot : C.gelb}"><i class="pkt"></i><span><b>${E(x.n)}</b><small>Schritt ${x.nr} von ${x.von}: ${E(x.schritt)}</small><small>${E(x.fehlt)} ${schT(x)}.</small>${x.sprung.length ? `<small>Übersprungen: ${E(x.sprung.join(', '))}</small>` : ''}</span><small class="fadr">${x.tage ? `${tsd(x.tage * TAG)} Std. über der Frist` : 'in der Frist'}</small></button>`).join('')}`;
+    const mx = Math.max(...T.map(t => t.tage), 1), g = T[0], sp = alle.filter(x => x.sprung.length), fr = T.filter(t => t.frei), sch = alle.filter(x => x.sch && x.sch.n);
+    return `<p><b>${g.tage ? `${E(g.n)} hält am meisten auf` : 'Kein Ablauf ist über der Frist'}.</b> ${zahl(alle.length, 'Ablauf läuft', 'Abläufe laufen')}, ${zahl(alle.filter(x => x.tage).length, 'ist', 'sind')} über der Frist.</p>${T.map(t => `<button class="aufl" data-do="ketT:${E(t.n)}" style="--p:${Math.round(t.tage / mx * 100)}%;--t:${t.frei ? C.rot : C.gelb}"><span><b>${E(t.n)}</b><small>${zahl(t.l.length, 'Ablauf', 'Abläufe')}, längster Verzug ${wt(t.max)}${t.frei ? '. Heute trägt hier niemand' : ''}</small></span><strong>${tsd(t.tage * TAG)} Std.</strong><i></i></button>`).join('')}`
+      + `<h3 class="grp">Gegen das Modell geprüft</h3><p>${sp.length ? `Bei ${zahl(sp.length, 'Ablauf', 'Abläufen')} ist ein Schritt übersprungen: ${E(sp.map(x => x.n).join(', '))}.` : 'Kein Schritt ist übersprungen.'} ${fr.length ? `Ohne Träger: ${E(fr.map(t => t.n).join(', '))}.` : 'Jeder Schritt hat heute einen Träger.'} ${sch.length ? `An ${zahl(sch.length, 'Ablauf', 'Abläufen')} hängen Schichten im Plan.` : 'An keinem hängt eine Schicht im Plan, soweit der Vorgang ein Fahrzeug oder eine Baustelle nennt.'}</p><p class="kleinp">Die App nennt den Verzug in Werktagen. Hier zählt ein Werktag ${TAG} Stunden. Das ist Wartezeit, keine verlorene Arbeit.</p>`;
+  }
+  /* ---------- 2. Die zehn Ketten ---------- */
+  const lauf = a => (a < 0 ? null : L((RE.ab || {}).l).filter(q => (L(RE.ab.m)[q[1]] || [])[0] === KETTEND.M[a]).length), frist = n => (n == null ? '' : n === 0 ? 'am selben Tag' : wt(n)), aName = i => E(KETTEND.M[i]);
+  function kettenT() {
+    const q = KETTEND.K[st.k];
+    if (q) { const geteilt = KETTEND.V.filter(v => v[0] === 'e' && v[3] === st.k).map(v => v[1]), n = lauf(q[1]); return `<button class="mini" data-do="ketK:-1">${ico('back')}Alle zehn Ketten</button><h3 class="emh">${E(q[0])}</h3><p>Die Schritte kommen in dieser Reihenfolge.${n ? ` Gerade ${zahl(n, 'läuft ein Vorgang', 'Vorgänge laufen').replace('1 ', '')} dazu.` : ''}</p>${q[2].map((s, i) => `<button class="fadl" data-do="ketP:${s[1]}" style="--t:${C.blau}"><i class="pkt"></i><span><b>${i + 1}. ${E(s[0])}</b><small>Fertig, wenn: ${E(s[3])}</small></span><small class="fadr">${prof(s[1])}${s[2] == null ? '' : '<br>' + frist(s[2])}</small></button>`).join('')}${geteilt.length ? `<h3 class="grp">Gehört zu ${geteilt.length === 1 ? 'diesem Ablauf' : 'diesen Abläufen'}</h3>${geteilt.map(a => `<button class="fadl" data-do="ketA:${a}" style="--t:${C.lila}"><i class="pkt"></i><span><b>${aName(a)}</b></span></button>`).join('')}` : '<p class="kleinp">Zu dieser Kette gehört kein eigener Ablauf im Katalog.</p>'}`; }
+    return `<p>Eine Kette gibt die Arbeit von Profil zu Profil weiter. Die App kennt zehn.</p>${KETTEND.K.map((k, i) => { const w = [...new Set(k[2].map(s => prof(s[1])))], n = lauf(k[1]); return `<button class="fadl" data-do="ketK:${i}" style="--t:${n ? C.gelb : C.blau}"><i class="pkt"></i><span><b>${E(k[0])}</b><small>${w.join(', ')}</small></span><small class="fadr">${zahl(k[2].length, 'Schritt', 'Schritte')}${n ? `<br>${n} laufen` : ''}</small></button>`; }).join('')}`;
+  }
+  /* ---------- 3. Startet, meldet, ergänzt ---------- */
+  /** Alles, was in den Ablauf a hineingeht und was von ihm ausgeht */
+  const rund = a => { const V = KETTEND.V; return { anlass: V.filter(v => v[0] === 's' && v[3] === a), nach: V.filter(v => v[0] === 'm' && v[3] === a), startet: V.filter(v => v[0] === 's' && v[1] === a), meldet: V.filter(v => v[0] === 'm' && v[1] === a), kette: V.filter(v => v[0] === 'e' && v[1] === a) }; };
+  const zuA = (a, u, c) => `<button class="fadl" data-do="ketA:${a}" style="--t:${c}"><i class="pkt"></i><span><b>${aName(a)}</b>${u ? `<small>${u}</small>` : ''}</span></button>`, wenn = v => (v[5] ? `Nur wenn: ${E(v[5])}` : '');
+  function verbT() {
+    const V = KETTEND.V, a = st.a, zahlV = k => V.filter(v => v[0] === k).length;
+    if (KETTEND.M[a]) {
+      const r = rund(a), g = (t, l, f) => (l.length ? `<h3 class="grp">${t}</h3>${l.map(f).join('')}` : ''), m = L((RE.ab || {}).m).findIndex(q => q[0] === KETTEND.M[a]), d = m < 0 ? null : MODO[m];
+      return `<button class="mini" data-do="ketA:-1">${ico('back')}Alle Abläufe</button><h3 class="emh">${aName(a)}</h3>${g('Startet, wenn', r.anlass, v => (v[1] < 0 ? `<div class="fadl"><i class="pkt" style="--t:${C.gelb}"></i><span><b>${E(v[4])}</b>${v[5] ? `<small>${v[2] === 'Kalender' ? E(v[5]) : wenn(v)}</small>` : ''}</span><small class="fadr">${v[2]}</small></div>` : zuA(v[1], [`Schritt ${v[2]} ist dran`, wenn(v)].filter(Boolean).join('. '), C.gelb)))}${g('Bekommt eine Meldung von', r.nach, v => zuA(v[1], [`Wenn er fertig ist`, wenn(v)].filter(Boolean).join('. '), C.gelb))}${g('Startet unterwegs', r.startet, v => zuA(v[3], [`Ab Schritt ${v[2]}`, wenn(v)].filter(Boolean).join('. '), C.mint))}${g('Meldet am Ende an', r.meldet, v => zuA(v[3], wenn(v), C.mint))}${g('Ergänzt die Kette', r.kette, v => `<button class="fadl" data-do="ketK:${v[3]}" style="--t:${C.lila}"><i class="pkt"></i><span><b>${E(KETTEND.K[v[3]][0])}</b></span></button>`)}${!r.startet.length && !r.meldet.length ? '<p>Danach startet er keinen anderen Ablauf.</p>' : ''}${d == null ? '' : `<div class="dinge ohne"><button data-do="ketD:${d}">${ico('route')}<b class="gtext">Seine Schritte ansehen</b></button></div>`}`;
+    }
+    return `<p>${V.length} Verbindungen: ${zahlV('s')}-mal startet etwas einen Ablauf, ${zahlV('m')}-mal meldet ein fertiger Ablauf an den nächsten, ${zahlV('e')}-mal ergänzt ein Ablauf eine Kette.</p>${KETTEND.M.map((n, i) => [n, i, rund(i)]).sort((x, y) => (y[2].startet.length + y[2].meldet.length) - (x[2].startet.length + x[2].meldet.length) || x[1] - y[1]).map(([n, i, r]) => { const aus = r.startet.length + r.meldet.length, ein = r.anlass.length + r.nach.length; return `<button class="fadl" data-do="ketA:${i}" style="--t:${aus ? C.mint : C.blau}"><i class="pkt"></i><span><b>${E(n)}</b></span><small class="fadr">${ein} hinein, ${aus} hinaus</small></button>`; }).join('')}<p class="kleinp">Ob die Leitung eine einzelne Verbindung abgeschaltet hat, steht hier nicht. Das zeigt die App unter „Verbindungen“.</p>`;
+  }
+  /* ---------- 4. Nachtrag nötig? Dieselben Gründe wie in der App: Vertrag überschritten, fast verbraucht, Schicht außerhalb des Zeitraums ---------- */
+  const PROJ = o => !!o && o.a === 'plan' && L(o.b).some(q => /^(Vertragswert eingetragen|Stunden im Vertrag)/.test(q[0])), RESTV = 25;
+  function nachtrag(d) {
+    const o = OBJ[d]; if (!PROJ(o)) return null; const alle = OBJ.filter(x => PROJ(x) && x.n === o.n), b = alle.flatMap(x => L(x.b)), g = alle.map(x => x.g || '').join(' · '), hat = r => b.find(q => r.test(q[0])), de = t => +t.replace(/\./g, '').replace(',', '.');
+    const pz = [...g.matchAll(/(\d+) % des Vertrags verbraucht/g)].map(m => +m[1]), p = pz.length ? Math.max(...pz) : null, stand = b.filter(q => /^(Im Vertrag|Verbrauch im Vertrag|Voraussichtliche Stunden im Rahmen)$/.test(q[0])).map(q => q[1]), mehr = (/([\d.,]+ Std\.) mehr als im Vertrag/.exec(g) || [])[1];
+    const ver = hat(/^Stunden im Vertrag: [\d.,]+/), gep = hat(/^Geplant in den geladenen Wochen: /), zv = ver && de(/: ([\d.,]+)/.exec(ver[0])[1]), zg = gep && de(/: ([\d.,]+)/.exec(gep[0])[1]), aus = hat(/außerhalb des Zeitraums$/), nt = hat(/^Offene Nachträge: /), n = nt ? +(/\d+/.exec(nt[0]) || [0])[0] : null;
+    const rot = [mehr && `${mehr} mehr gearbeitet als im Vertrag`, !mehr && p != null && p >= 100 && `${p} % des Vertrags sind verbraucht`, !mehr && !(p >= 100) && stand.includes('x') && 'Der Vertrag ist überschritten', zv && zg > zv && `${gep[0].replace(/^Geplant in den geladenen Wochen: /, '')} sind geplant, im Vertrag stehen ${ver[0].replace(/^Stunden im Vertrag: /, '')}`].filter(Boolean);
+    const gelb = [p != null && p < 100 && p >= 100 - RESTV && `${p} % des Vertrags sind verbraucht`, !(p >= 100 - RESTV) && stand.includes('w') && 'Der Vertrag ist fast ausgeschöpft', aus && aus[0]].filter(Boolean), kennt = p != null || (zv && zg != null);
+    const z = rot.length ? 'x' : gelb.length ? 'w' : kennt ? 'ok' : 's', t = { x: 'Ja, ein Nachtrag ist nötig', w: 'Noch nicht, aber prüfen', ok: 'Nein, der Vertrag reicht', s: 'Das lässt sich nicht beurteilen' }[z];
+    return { z, t, grund: rot.concat(gelb).join('. ') || (kennt ? [p != null && `${p} % des Vertrags sind verbraucht`, zv && zg != null && `${gep[0].replace(/^Geplant in den geladenen Wochen: /, '')} geplant, ${ver[0].replace(/^Stunden im Vertrag: /, '')} im Vertrag`].filter(Boolean).join('. ') : 'Vertragswert oder Stunden im Vertrag fehlen'), offen: n };
+  }
+  const nachtragH = d => { const x = nachtrag(d); return x ? `<div class="ketn" style="--t:${TC[x.z] || C.soft}"><h4>Nachtrag nötig?</h4><p><i class="pkt"></i><b>${x.t}.</b> ${E(x.grund)}. ${x.offen == null ? `Offene Nachträge: ${NG}.` : x.offen ? `${zahl(x.offen, 'Nachtrag ist', 'Nachträge sind')} schon in Arbeit.` : 'Kein Nachtrag ist offen.'}</p></div>` : ''; };
+  /* ---------- Das Fenster und seine Türen ---------- */
+  const TAB = [['Verzug', verzugT], ['Zehn Ketten', kettenT], ['Verbindungen', verbT]], NAME = ['Wer hält Abläufe auf?', 'Die zehn Ketten', 'Was löst was aus?'];
+  const zeig = () => { fenster(NAME[st.tab], `<div class="emkopf"><div class="emtabs" role="tablist">${TAB.map(([n], i) => `<button role="tab" aria-selected="${st.tab === i}" class="${st.tab === i ? 'an' : ''}" data-do="ketten:${i}">${n}</button>`).join('')}</div></div>${TAB[st.tab][1]()}`, 'empf'); $('fenster').scrollTop = 0; };
+  const nrA = d => { let i = MODO.indexOf(d), m = L((RE.ab || {}).m); if (i < 0) { i = LAUF30.indexOf(d); i = i < 0 || !m.length ? -1 : RE.ab.l[i][1]; } return i < 0 || !m[i] ? -1 : KETTEND.M.indexOf(m[i][0]); };
+  { const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo); if (S.tour || !OBJ[d]) return h; try { const a = nrA(d), x = nachtragH(d) + (a < 0 ? '' : `<div class="dinge ohne"><button data-do="ketA:${a}">${ico('route')}<b class="gtext">Was ihn startet, und was er startet</b></button></div>`); if (!x) return h; const i = h.indexOf('<button class="dkmehr"'); return i < 0 ? h + x : h.slice(0, i) + x + h.slice(i); } catch (e) { return h; } }; }
+  Object.assign(ACT, { ketten: n => { Object.assign(st, { tab: TAB[n] ? +n : 0, t: '', k: -1, a: -1 }); zeig(); }, ketT: (n, v) => { st.tab = 0; st.t = v || ''; zeig(); }, ketK: n => { st.tab = 1; st.k = +n; zeig(); }, ketA: n => { st.tab = 2; st.a = +n; zeig(); }, ketD: n => { zuF(); act('dingX:' + n); }, ketP: (n, v) => { zuF(); act('haus:' + ((HAUSVON[oid(v)] || []).find(h => HAUS[h]) || 'zwilling')); } });
+  [['Wer hält Abläufe auf? Verzug je Träger', 'Engpass, übersprungene Schritte, Stunden über der Frist', 0, 'uhr'], ['Die zehn Ketten der App', 'Abwesenheit, Neuer Auftrag, Baustellenende und sieben mehr', 1, 'route'], ['Verbindungen zwischen Abläufen', 'startet, meldet, ergänzt', 2, 'route']].forEach(([n, u, i, ic]) => { SUCHL.push([n, u, 'ketten:' + i, ic, C.lila]); SUCHT.push((n + ' ' + u).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')); });
+  LEGX.push(() => `<h3 class="grp">Abläufe</h3><div class="dinge ohne">${[['Wer hält Abläufe auf?', 'users'], ['Die zehn Ketten', 'route'], ['Was löst was aus?', 'route']].map(([n, i], k) => `<button data-do="ketten:${k}">${ico(i)}<b class="gtext">${n}</b></button>`).join('')}</div>`);
+  return { laufend, traeger, rund, nachtrag, st, D: KETTEND };
+})();
+
+await atme();
+
+/* ---------- AUFFÄLLIG: Was passt im Plan nicht zusammen? (Rezept vom 22.12., Zeile 7.5; C2-SIM-FREI) ----------
+   Fünf Prüfungen auf den gelesenen Schichten, jede mit der Regel, die sie auslöst. Gemeldet wird eine Tatsache zum Nachsehen, nie ein Urteil über eine Person.
+   1 zwei Schichten zur selben Zeit · 2 weniger als 11 Std. Ruhe · 3 mehr als 6 Tage am Stück · 4 mehr als 10 Std. Arbeit nach 45 Min. Pause · 5 ein Fahrzeug zur selben Zeit auf zwei Baustellen.
+   Nur ab heute: Vergangenes lässt sich nicht mehr umplanen. Eine Schicht ohne Uhrzeit wird nicht geprüft und unten gezählt. */
+const AUFFAELLIG = (() => {
+  const L = x => (Array.isArray(x) ? x : []), RUHE = 660, PAUSE = 45, LANG = 600 + PAUSE, TAGE = 6, st = { a: -1 };
+  const T1 = [
+    ['doppelt', 'Zwei Schichten zur selben Zeit', 'x', 'Eine Person kann nur an einer Stelle arbeiten.', 'Eine der beiden Schichten neu besetzen.'],
+    ['ruhe', 'Weniger als 11 Std. Ruhe', 'x', 'Zwischen zwei Schichten liegen 11 Std. Ruhe (Arbeitszeitgesetz).', 'Den Beginn verschieben oder die zweite Schicht neu besetzen.'],
+    ['serie', 'Mehr als 6 Tage am Stück', 'w', 'Nach 6 Arbeitstagen folgt ein freier Tag.', 'Einen freien Tag einplanen.'],
+    ['lang', 'Mehr als 10 Std. Arbeit am Tag', 'w', 'Gerechnet mit 45 Min. Pause. Mehr als 10 Std. sind nur mit Ausnahme erlaubt.', 'Eine längere Pause eintragen oder die Schicht kürzen.'],
+    ['wagen', 'Ein Fahrzeug auf zwei Baustellen', 'x', 'Ein Fahrzeug kann zur selben Zeit nur an einem Ort sein.', 'Ein zweites Fahrzeug zuordnen.'],
+  ];
+  const tagW = t => KLAR.tagName(t), uhr = m => KLAR.uhr(m), nr = t => Math.round(Date.parse(t) / 864e5), wo = s => (BS[s.b] || {}).n || 'Baustelle nicht eingetragen', zeit = s => `${tagW(s.t)}, ${uhr(s.von)} bis ${uhr(s.bis)} Uhr`;
+  /** Jede echte Schicht einmal je Träger (Person oder Kennzeichen) */
+  function je(feld) {
+    const ix = DK.idx(), M = new Map(), seh = new Set(); [...new Set(ix.je.values())].forEach(s => { if (s.von == null || s.bis == null) return; (feld === 'ma' ? L(s.ma) : [...new Set(L(s.w).map(d => ix.kz(OBJ[d].n)).filter(Boolean))]).forEach(k => { const x = `${k}|${s.b}|${s.von}|${s.bis}`; if (seh.has(x)) return; seh.add(x); const l = M.get(k); if (l) l.push(s); else M.set(k, [s]); }); });
+    M.forEach(l => l.sort((a, b) => a.von - b.von || a.bis - b.bis)); return M;
+  }
+  function pruefe() {
+    const ix = DK.idx(), jetzt = ZUSATZ.kern.jetzt, aus = { doppelt: [], ruhe: [], serie: [], lang: [], wagen: [] }, alle = [...new Set(ix.je.values())], ohne = alle.filter(s => s.von == null || s.bis == null).length;
+    je('ma').forEach((l, i) => {
+      const n = (MA[i] || {}).n; if (!n) return;
+      l.forEach((s, k) => l.slice(k + 1).forEach(q => { if (q.bis <= jetzt) return; if (q.von < s.bis) aus.doppelt.push({ n, s: [s, q], t: `${wo(s)} und ${wo(q)}` }); }));
+      l.forEach((s, k) => { const q = l[k + 1]; if (q && q.bis > jetzt && q.von >= s.bis && q.von - s.bis < RUHE) aus.ruhe.push({ n, s: [s, q], t: `Nur ${std((q.von - s.bis) / 60)} zwischen ${wo(s)} und ${wo(q)}` }); });
+      const tage = [...new Set(l.map(s => s.t))].sort(); let a = 0; tage.forEach((t, k) => { if (k && nr(t) - nr(tage[k - 1]) !== 1) a = k; if (k - a + 1 > TAGE && (k === tage.length - 1 || nr(tage[k + 1]) - nr(t) !== 1)) { const e = l.filter(s => s.t === t).slice(-1)[0]; if (e.bis > jetzt) aus.serie.push({ n, s: [e], t: `${k - a + 1} Tage, von ${tagW(tage[a])} bis ${tagW(t)}` }); } });
+    });
+    const lg = new Map(); alle.forEach(s => { if (s.von == null || s.bis == null || s.bis <= jetzt || s.bis - s.von <= LANG) return; const k = `${s.b}|${s.von}|${s.bis}`; if (!lg.has(k)) lg.set(k, { n: wo(s), s: [s], t: `${std((s.bis - s.von - PAUSE) / 60)} Arbeit nach ${PAUSE} Min. Pause` }); }); aus.lang = [...lg.values()];
+    je('w').forEach((l, k) => l.forEach((s, i) => l.slice(i + 1).forEach(q => { if (q.bis > jetzt && q.von < s.bis && q.b !== s.b) aus.wagen.push({ n: k, s: [s, q], t: `${wo(s)} und ${wo(q)}` }); })));
+    Object.values(aus).forEach(l => l.sort((a, b) => a.s[a.s.length - 1].von - b.s[b.s.length - 1].von)); return { aus, ohne, n: alle.length };
+  }
+  function blatt() {
+    if (!DK.idx().je.size) return '<p>Der Wochenplan ist nicht gelesen. Ohne ihn lässt sich nichts prüfen.</p>'; const P = pruefe(), q = T1[st.a];
+    if (q) { const l = P.aus[q[0]]; return `<button class="mini" data-do="auffA:-1">${ico('back')}Alle Prüfungen</button><h3 class="emh">${q[1]}</h3><p>${q[3]}</p>${l.map(x => `<button class="fadl" data-do="auffD:${x.s[x.s.length - 1].d[0]}" style="--t:${TC[q[2]]}"><i class="pkt"></i><span><b>${x.n}</b><small>${x.t}</small>${x.s.map(s => `<small>${zeit(s)}</small>`).join('')}</span><small class="fadr">ansehen</small></button>`).join('') || '<p>Nichts gefunden.</p>'}${l.length ? `<p><b>Was hilft:</b> ${q[4]}</p>` : ''}`; }
+    const n = Object.values(P.aus).reduce((a, l) => a + l.length, 0); return `<p>${n ? `<b>${zahl(n, 'Stelle passt', 'Stellen passen')} nicht zusammen.</b>` : '<b>Alles passt zusammen.</b>'} Geprüft sind die Schichten ab jetzt.</p>${T1.map((q, i) => { const k = P.aus[q[0]].length; return `<button class="fadl" data-do="auffA:${i}" style="--t:${k ? TC[q[2]] : C.mint}"><i class="pkt"></i><span><b>${q[1]}</b><small>${q[3]}</small></span><small class="fadr">${k || 'keine'}</small></button>`; }).join('')}${P.ohne ? `<p class="kleinp">${zahl(P.ohne, 'Schicht hat', 'Schichten haben')} keine Uhrzeit und ${P.ohne === 1 ? 'ist' : 'sind'} nicht geprüft.</p>` : ''}<p class="kleinp">Eine Auffälligkeit heißt: nachsehen. Gibt es eine Ausnahme, kennt sie die App, nicht dieses Blatt.</p>`;
+  }
+  const zeig = () => { fenster('Was passt nicht zusammen?', blatt(), 'empf'); $('fenster').scrollTop = 0; };
+  Object.assign(ACT, { auffaellig: () => { st.a = -1; zeig(); }, auffA: n => { st.a = +n; zeig(); }, auffD: n => { zuF(); act('dk:' + n); } });
+  SUCHL.push(['Was passt im Plan nicht zusammen?', 'Doppelt eingeteilt, zu wenig Ruhe, zu lange Schicht, Fahrzeug an zwei Orten', 'auffaellig', 'warn', C.gelb]); SUCHT.push('was passt im plan nicht zusammen auffaellig doppelt eingeteilt ruhezeit elf stunden zu lange schicht fahrzeug an zwei orten');
+  LEGX.push(() => `<div class="dinge ohne"><button data-do="auffaellig">${ico('warn')}<b class="gtext">Was passt im Plan nicht zusammen?</b></button></div>`);
+  return { pruefe, st };
+})();
+
+await atme();
+
 /* ---------- Die Tafel am Telefon: ein Blatt mit drei Höhen ----------
    zeile = Titel und Knopf · halb · gross. Der Finger zieht am Griff oder, solange das Blatt nicht groß ist, überall auf dem Blatt ; groß rollt der Inhalt, und ganz oben zieht der Finger es wieder herunter.
    S.bl = die Höhe (bleibt beim Tausch der Daten), S.blp = so viel verdeckt das Blatt unten auf der Karte (lageMass in teile/a3-karte.js). Stil: stil-zz4-telefon.css. */
@@ -9696,13 +10785,176 @@ const BLATT = (() => {
   { const alt = kopf; kopf = function (...x) { const o = alt(...x); if (window.FERTIG) setze(); return o; }; }
   um(); setTimeout(platzieren);   /* die Fassung kommt erst mit ende.js */ return { an, setze };
 })();
+/* ---------- Der Finger wird sofort beantwortet ----------
+   :active kommt am Telefon erst nach rund 100 ms, ein kurzes Antippen sieht es nie. Darum leuchtet der Knopf selbst auf, sobald der Finger liegt, noch bevor das Neue entsteht.
+   In der Tafel wartet er 45 ms: Wer rollt, soll nichts aufleuchten sehen. */
+{
+  let e = null, uhr = 0, x = 0, y = 0; const weg = () => { clearTimeout(uhr); if (e) e.classList.remove('druck'); e = null; };
+  document.addEventListener('pointerdown', v => { weg(); if (v.pointerType !== 'touch') return; const z = v.target.closest && v.target.closest('button,a,summary,[role="button"],[data-do]'); if (!z || z.disabled) return; e = z; x = v.clientX; y = v.clientY; const an = () => z.classList.add('druck'); if (z.closest('#tafelR,dialog')) uhr = setTimeout(an, 45); else an(); }, { capture: true, passive: true });
+  document.addEventListener('pointermove', v => { if (e && Math.hypot(v.clientX - x, v.clientY - y) > 8) weg(); }, { capture: true, passive: true });
+  for (const n of ['pointercancel', 'scroll']) document.addEventListener(n, weg, { capture: true, passive: true });
+  document.addEventListener('pointerup', () => { const da = e; setTimeout(() => { if (da === e) weg(); }, 180); }, { capture: true, passive: true });
+}
+
+await atme();
+
+/* ---------- Das Telefon drehen ----------
+   Quer bricht der Text der Tafel anders um: Dieselbe Rollhöhe zeigt dann eine andere Stelle. Darum merkt sich die Tafel ihre oberste lesbare Zeile, sobald der Finger ruht,
+   und stellt sie nach dem Drehen wieder an denselben Platz. Ansicht, Gegenstand und Fenster bleiben ohnehin (S). Die Reiterzeile klebt oben und ist keine Stelle im Text. Eine Tastatur, die aufgeht, ändert nur die Höhe und zählt nicht. */
+{
+  const s = $('seite'), KLEIN = matchMedia('(max-width:950px),(pointer:coarse)'); let halt = null, uhr = 0, breit = innerWidth, sperre = 0;
+  const oben = () => { const r = s.getBoundingClientRect(); for (const e of s.querySelectorAll('#tafelR :is(p,li,dt,dd,button,h2,h3,b)')) { const q = e.getBoundingClientRect(); if (q.width && q.height && q.top >= r.top + 24 && !e.closest('.uebnav')) return { e, y: q.top - r.top, k: e.tagName, t: e.textContent }; } return null; };
+  /* Ist die Tafel inzwischen neu gezeichnet, zählt dieselbe Zeile mit demselben Text */
+  const da = () => (halt.e.isConnected ? halt.e : (halt.e = [...s.querySelectorAll('#tafelR ' + halt.k)].find(e => e.textContent === halt.t) || halt.e));
+  s.addEventListener('scroll', () => { if (!KLEIN.matches || performance.now() < sperre) return; clearTimeout(uhr); uhr = setTimeout(() => { halt = s.scrollTop > 40 ? oben() : null; }, 140); }, { passive: true });
+  addEventListener('resize', () => {
+    if (innerWidth === breit) return; breit = innerWidth; clearTimeout(uhr); if (!halt) return; sperre = performance.now() + 900;
+    const zurueck = () => { const e = halt && da(); if (e && e.isConnected && e.offsetParent) s.scrollTop += e.getBoundingClientRect().top - s.getBoundingClientRect().top - halt.y; };
+    requestAnimationFrame(() => { zurueck(); setTimeout(zurueck, 350); });   /* das Blatt gleitet noch in seine Höhe: danach einmal genau */
+  });
+}
+
+await atme();
+
+/* ---------- RUNDGANG: die Stadt in gut einer Minute (Chef, 23.12.2026: „On ne sait même pas de quoi il s'agit“) ----------
+   Acht Stationen, je ein kurzer Satz mit der Zahl von jetzt. Er liegt über den vier Touren von teile/c5-tour.js und nutzt ihr Feld S.tour (TR): merken und zurückgeben, Pause, Tasten und „beendet sich beim Wechsel der Ansicht“ gelten also genauso.
+   · Die Karte zeigt den Ort, alles andere wird dunkler (#rgLicht, fängt keinen Klick ab). Der Text (#rgKarte) steht nie auf dem, was er erklärt.
+   · Jede Zahl kommt aus derselben Quelle wie die Anzeige daneben. Ist etwas nicht gelesen, steht das da.
+   · Ohne Bewegung: kein Flug, kein Weiterlaufen von selbst, nur „Weiter“ und „Zurück“.
+   · Die Einladung kommt beim ersten Besuch, einmal je Profil und Gerät (localStorage). */
+const RUND = (() => {
+  const R0 = $('rahmen'), N = 8, FRAGE = ['Was braucht die Woche?', 'Reichen Leute, Autos und Betten?', 'Was hängt an einem Ausfall?', 'Wie retten wir am meisten?', 'Hält er noch einen Ausfall aus?', 'Welche Frist kommt als Nächstes?', 'Was kostet der Plan mehr?', 'Was wissen wir aus alten Wochen?', 'Was erledigt der Zwilling selbst?'];
+  const BHF7 = ['Beauftragt', 'Geplant', 'Bestätigt', 'Durchgeführt', 'Nachgewiesen', 'Freigegeben', 'Bilanz'];   /* wie auf der Karte */
+  const licht = document.createElement('div'), karte = document.createElement('section'); licht.id = 'rgLicht'; licht.hidden = true; licht.setAttribute('aria-hidden', 'true'); karte.id = 'rgKarte'; karte.hidden = true; karte.setAttribute('aria-label', 'Rundgang'); R0.append(licht, karte);
+  const an = () => !!(TR && TR.art === 'stadt'), el = s => [...document.querySelectorAll(s)].filter(e => e.getClientRects().length), hs = v => komma(v) + ' Std.', ngl = was => `${was} ${BALD ? 'werden gerade' : 'sind nicht'} gelesen.`;
+  const ansicht = (m, x = {}) => { Object.assign(S, { live: null, folgen: 0, auto: 0, einst: '', haus: '', nah: 0, ding: '', karte: -1, bezug: null, licht: null }, x); modus(m); };
+  /* ---------- die acht Stationen: Titel, Satz, Ansicht, was hell bleibt, wohin die Karte geht, Sekunden ---------- */
+  const STATIONEN = [
+    { t: 'Diese Stadt ist dein Betrieb', d: 8, an: () => ansicht(0), hell: () => el('#stadt'), kam: () => [[DEIN()], 1.45],
+      s: () => { const d = UEBER.dienst(); return (d ? (d.l.length ? `Jetzt arbeiten laut Plan <b>${zahl(d.l.length, 'Person', 'Personen')}</b> auf ${zahl(d.orte, 'Baustelle', 'Baustellen')}.` : 'Gerade läuft laut Plan <b>keine Schicht</b>.') : ngl('Die Schichten')) + ` Jedes Haus ist ein Bereich. Du stehst hier: ${PN[S.profil]}.`; } },
+    { t: 'Der Weg der Stunde, 1 bis 7', d: 9, mild: 1, an: () => ansicht(0), hell: () => [1, 2, 3, 4, 5, 6, 7].flatMap(n => el(`#schilder [data-ort="g${n}"]`)), kam: () => [['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7'], 0],
+      s: () => { const g = (RE.pr || {}).eng, k = g && g.bahnhof, da = !UNGELESEN.has('sh') && k && g.stunden > 0 && HAUS[k]; return 'Jede Arbeitsstunde geht diesen Weg: vom Auftrag bis zur Bilanz.' + (UNGELESEN.has('sh') ? ' ' + ngl('Die Stunden') : da ? ` Am meisten fehlt gerade bei ${k[1]} ${BHF7[k[1] - 1]}: <b>${hs(g.stunden)}</b>` : ' Gerade fehlt nirgends eine Stunde.'); } },
+    { t: 'Das brennt', d: 9, an: () => ansicht(0, { ueb: 1, uebw: '' }), oben: '#ueb-f', obenK: '#ueb-f .uebf', hell: () => { const f = el('#ueb-f')[0]; return f ? [[f.querySelector('.split'), f.querySelector('.uebf') || f]] : [el('#tafelR>.teil')[0]]; },
+      s: () => { const A = UEBER.lage(), n = A && A.rot.length; return (!A || (UNGELESEN.has('faelle') && !n) ? ngl('Die Fälle') : n ? `<b>${zahl(n, 'Schicht ist', 'Schichten sind')} in Gefahr</b>, ${hs(KLAR.summe(A.rot))}` : 'Gerade ist <b>keine Schicht</b> in Gefahr.') + (el('#ueb-f')[0] ? ' Jede Zeile sagt, was fehlt, warum, wer dran ist und bis wann.' : ' Bei dir steht nur, was deinen Bereich angeht.'); } },
+    { t: 'Neun Motoren rechnen mit', d: 12, an: () => ansicht(0), hell: () => el('#motoren'), motoren: 1,
+      s: () => { const n = MOTV.stand.filter(q => q && q.s === 'ruft').length; return `${n ? `<b>${n} von 9</b> rufen dich gerade.` : 'Gerade ruft dich <b>keiner</b>.'} Jeder beantwortet eine Frage:`; } },
+    { t: 'Simulation: erst probieren', d: 9, an: () => ansicht(2, { sim: 3, wert: 0 }), hell: () => [el('#tafelR .mvk')[0] || el('#tafelR>.teil')[0], el('#tafelR>.tun')[0]],
+      s: () => { const w = R.woche(), k = w && w.gelesen && KOMB()[0]; return (!w ? 'Der beste Plan wird gerade gerechnet.' : !w.gelesen ? 'Der Wochenplan ist nicht gelesen.' : k ? `Dieser Plan rettet ${k.anf && k.anf.wartet ? 'bis zu ' : ''}<b>${std(k.std)}</b>` : 'Gerade ist <b>kein Plan</b> nötig.') + ' Probieren ändert nichts. ' + (NURLESEN.uebernehmen() ? 'Übernehmen kann der Administrator und jeder, dem er es freigibt.' : 'Erst „Übernehmen“ und dein Ja machen ernst.'); } },
+    { t: 'Verlauf: was war', d: 8, an: () => ansicht(1, { verl: 0, kal: 1, kalM: '' }), oben: '.vtag', obenK: '.vkg', untenK: '.vkg button:not(:disabled)', hell: () => [el('#tafelR .vtag')[0] || el('#tafelR>.teil')[0]],
+      s: () => (UNGELESEN.has('verlauf') || !NE ? 'Der Verlauf ist nicht gelesen.' : `An <b>${zahl(TAGL.length, 'Tag', 'Tagen')}</b> steht hier etwas.`) + ' Tippe im Kalender auf einen Tag und sieh, was sich geändert hat.' },
+    { t: 'Vorschau: was kommt', d: 8, an: () => ansicht(3, { hor: 2, vk: 0 }), hell: () => [el('#tafelR>.teil')[0]],
+      s: () => { const n = UNGELESEN.has('kommt') ? null : VORAUSK.liste(2).length; return (n == null ? ngl('Die Fristen') : n ? `In den nächsten 7 Tagen: <b>${zahl(n, 'Punkt', 'Punkte')}</b>.` : 'In den nächsten 7 Tagen: <b>nichts</b>.') + ' So siehst du eine Frist, bevor sie brennt.'; } },
+    { t: 'Dein Platz', d: 9, mild: 1, luft: 44, an: () => ansicht(0, { ueb: 1 }), hell: () => el(`#schilder [data-ort="${DEIN()}"]`), kam: () => [[DEIN()], 1.9],
+      s: () => { const p = S.profil, l = UNGELESEN.has('faelle') ? null : faelleVon(p), n = l && l.filter(f => f.werc === p).length, sim = !NURLESEN.uebernehmen(), ein = !NURLESEN.einstellen(); return `${PN[p]}: ${l == null ? ngl('Deine Fälle') : n ? `Bei <b>${zahl(n, 'Fall', 'Fällen')}</b> bist du dran.` : l.length ? `<b>${zahl(l.length, 'Fall ist', 'Fälle sind')} offen</b>, keiner wartet auf dich.` : 'Gerade wartet <b>kein Fall</b> auf dich.'} ${sim || ein ? 'Du darfst hier ' + und(['ansehen', ...(sim ? ['simulieren', 'übernehmen'] : []), ...(ein ? ['einstellen'] : [])]) + '.' : 'Du kannst alles ansehen. Mehr gibt der Administrator frei.'}`; } },
+  ];
+  const DAUER = STATIONEN.reduce((n, x) => n + x.d, 0);
+  TOUREN.stadt = () => ({ n: 'Rundgang', kurz: 'Rundgang', l: STATIONEN, z0: 0, ze: DAUER, zeit: () => false });
+
+  /* ---------- hell und dunkel ---------- */
+  const vereint = l => { const r = l.filter(Boolean).map(e => e.getBoundingClientRect()); return { l: Math.min(...r.map(q => q.left)), t: Math.min(...r.map(q => q.top)), r: Math.max(...r.map(q => q.right)), b: Math.max(...r.map(q => q.bottom)), e: l.find(Boolean) }; };
+  /* Was hell bleibt, als Rechtecke, beschnitten auf das, was man wirklich sieht (die Tafel rollt, ihr Fuß liegt darüber) */
+  function felder() {
+    const x = TR.l[TR.i], lu = x.luft || 0, se = $('seite'), sr = se.getBoundingClientRect(), kopfL = haft(), fuss = el('#tafelR>.tun>button,#tafelR>.tun>.paar').map(e => e.closest('.tun'))[0], ft = fussAb(); let l = []; try { l = x.hell().filter(Boolean); } catch (e) { l = []; }
+    return l.map(e => vereint(Array.isArray(e) ? e : [e])).map(q => { const p = q.e && se.contains(q.e), f = fuss && fuss.contains(q.e); return { l: Math.max(q.l, p ? sr.left : 0) - (p ? 0 : 5 + lu), r: Math.min(q.r, p ? sr.right : innerWidth) + (p ? 0 : 5 + lu), t: Math.max(q.t, p ? (f ? sr.top : kopfL) : 0) - (p ? 0 : 4 + lu), b: Math.min(q.b, p ? sr.bottom : innerHeight, p && !f ? ft : innerHeight) + (p ? 0 : 4 + lu) }; }).filter(q => q.r - q.l > 8 && q.b - q.t > 8);
+  }
+  /* oberer Rand der Knöpfe, die unten in der Tafel stehen bleiben */
+  const fussAb = () => { const klebt = el('#tafelR .tun,#tafelR .tun>*').filter(e => getComputedStyle(e).position === 'sticky'), fuss = el('#tafelR>.tun>button,#tafelR>.tun>.paar').map(e => e.closest('.tun'))[0]; return klebt.length ? vereint(klebt).t - 8 : fuss ? vereint([...fuss.children].filter(e => e.getClientRects().length)).t - 8 : innerHeight; };
+  /* unterer Rand dessen, was oben in der Tafel haften bleibt, wenn sie rollt */
+  const haft = () => { const se = $('seite'), t = se.getBoundingClientRect().top; return se.scrollTop < 2 ? t : Math.max(t, ...[...document.querySelectorAll('#griff,#tafelR>*,#tafelR .uebnav')].filter(e => getComputedStyle(e).position === 'sticky' && !e.matches('.tun')).map(e => e.getBoundingClientRect()).filter(q => q.height && q.top < t + 40).map(q => q.bottom)); };
+  let zuletzt = '';
+  const ueber = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
+  function stelle() {
+    if (!an()) return; const x = TR.l[TR.i], F = S.haus ? [] : felder(), W = innerWidth, H = innerHeight, st = $('stadt').getBoundingClientRect(), klein = W <= 950, M = lageMass(), nav = klein ? $('modi').getBoundingClientRect() : null, unten = (nav && nav.top > H / 2 ? nav.top : Math.min(H, st.bottom)) - (klein ? 8 : 16), mo = $('motoren'), oben = (mo && mo.offsetHeight ? mo.getBoundingClientRect().bottom : KOPFZ.getBoundingClientRect().bottom) + (klein ? 8 : 16);
+    const breit = klein ? W - 16 : Math.min(x.motoren ? 860 : 620, M.w - 32); karte.style.width = breit + 'px'; const h = karte.offsetHeight, li = klein ? 8 : st.left + (M.w - breit) / 2;
+    /* unten auf der Karte ; liegt dort, was erklärt wird, oben ; sonst wo am wenigsten verdeckt wird. Die ganze Karte als Feld (Station 1) zählt nicht als verdeckt. */
+    const ganz = q => q.r - q.l > st.width * .9 && q.b - q.t > st.height * .9, orte = [unten - h, oben].map(t => ({ t, v: F.filter(q => !ganz(q)).reduce((n, q) => n + ueber({ l: li, r: li + breit, t, b: t + h }, q), 0) })), o = orte[0].v <= orte[1].v ? orte[0] : orte[1];
+    karte.style.left = Math.round(li) + 'px'; karte.style.top = Math.round(Math.max(4, o.t)) + 'px'; karte.dataset.verdeckt = Math.round(o.v);
+    const rd = q => { const a = Math.min(12, (q.r - q.l) / 2, (q.b - q.t) / 2), z = v => v.toFixed(1); return `M${z(q.l + a)} ${z(q.t)}H${z(q.r - a)}A${a} ${a} 0 0 1 ${z(q.r)} ${z(q.t + a)}V${z(q.b - a)}A${a} ${a} 0 0 1 ${z(q.r - a)} ${z(q.b)}H${z(q.l + a)}A${a} ${a} 0 0 1 ${z(q.l)} ${z(q.b - a)}V${z(q.t + a)}A${a} ${a} 0 0 1 ${z(q.l + a)} ${z(q.t)}Z`; }, loch = F.map(rd).join(''), sig = [W, H, loch, S.haus].join('|');
+    if (sig === zuletzt) return; zuletzt = sig; licht.hidden = !!S.haus || !F.length; licht.className = x.mild ? 'mild' : ''; licht.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path fill-rule="evenodd" d="M0 0H${W}V${H}H0Z${loch}"/>${F.filter(q => !ganz(q)).map(q => `<path class="rand" d="${rd(q)}"/>`).join('')}</svg>`;
+  }
+  /* Die Karte fliegt so, dass die Orte in der freien Fläche über dem Text liegen */
+  function flieg(weich) {
+    const k = TR.l[TR.i].kam; if (S.haus) return; let [l, z] = k ? k() : [[], 1]; l = l.map(q => O[q]).filter(Boolean); const M = lageMass(); KAM.an = 0; KAM.hand = 0; if (!l.length) { S.zoom = 1; S.px = S.py = 0; } else {
+      const kb = karte.getBoundingClientRect(), sz = $('szene').getBoundingClientRect(), ob = M.my - Math.max(60, (M.my - M.ob) * .82), un = Math.min(M.h - (M.blatt || 0), Math.max(ob + 120, kb.top - sz.top)) - 34, xs = l.map(o => o.x), ys = l.flatMap(o => [o.y, o.y - (o.hh || 0) / 2]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys);
+      S.zoom = z || Math.max(zoomKlein(), Math.min(1.6, (M.w - (M.kl ? 70 : 220)) / ((b - a || 1) * M.k), (un - ob - 40) / ((d - c || 1) * M.k))); S.scale = M.k * S.zoom; S.px = -((a + b) / 2 - KARTE.x) * S.scale; S.py = (ob + un) / 2 - M.my - ((c + d) / 2 - KARTE.y) * S.scale; }
+    if (weich && !S.ruhig) { $('welt').classList.add('flug'); $('schilder').classList.add('weg'); clearTimeout(flieg.t); flieg.t = setTimeout(() => { $('welt').classList.remove('flug'); $('schilder').classList.remove('weg'); akteure(); stelle(); }, 580); }
+    lage(); akteure();
+  }
+  /* ---------- die Karte mit dem Text ---------- */
+  function zeichne() {
+    const T = TR, x = T.l[T.i], letzte = T.i === N - 1, wartet = !!S.haus, steht = T.halt || wartet; let s; try { s = x.s(); } catch (e) { s = 'Das ist gerade nicht gelesen.'; }
+    karte.className = (steht ? 'steht ' : '') + (x.motoren ? 'mot' : ''); $('tourBar').hidden = true;
+    karte.innerHTML = `<div class="rgo"><small>${wartet ? 'Der Rundgang wartet' : `${T.i + 1} von ${N}`}</small><button data-do="tourEnde" class="rgz" aria-label="Rundgang beenden" title="Beenden (Esc). Du bekommst deine Ansicht von vorher zurück.">${ico('close')}</button></div><div role="status"><h2>${x.t}</h2><p>${s}</p></div>`
+      + (x.motoren ? `<ol class="rgm">${FRAGE.map((q, i) => `<li data-i="${i}"><b>${MOTV.kurz[i]}</b><span>${q}</span></li>`).join('')}</ol>` : '')
+      + `<div class="rgu"><div class="rgp" aria-hidden="true">${T.l.map((q, i) => `<i class="${i < T.i ? 'war' : i === T.i ? 'jetzt' : ''}"><b></b></i>`).join('')}</div><button data-do="tourZur" aria-label="Eine Station zurück" title="Zurück (Pfeil links)"${T.i ? '' : ' disabled'}>${ico('prev')}</button>`
+      + (S.ruhig || (letzte && T.aus2) ? (letzte ? `<button data-do="tourNeu" aria-label="Noch einmal von vorn" title="Noch einmal von vorn">${ico('undo')}</button>` : '') : `<button data-do="tourHalt" aria-label="${steht ? 'Weiter abspielen' : 'Pause'}" title="${steht ? 'Weiter abspielen' : 'Pause'} (Leertaste)">${ico(steht ? 'play' : 'pause')}</button>`)
+      + `<button data-do="tourVor" class="rgw">${wartet ? 'Zurück zum Rundgang' : letzte ? 'Fertig' : 'Weiter'}${ico(letzte && !wartet ? 'check' : 'next')}</button></div>`;
+    linie();
+  }
+  let MI = -1;
+  function linie() {
+    const T = TR, b = karte.querySelector('.jetzt b'); if (!b) return; const x = T.l[T.i]; b.style.width = (S.ruhig ? 100 : Math.min(1, T.t / x.d) * 100).toFixed(1) + '%';
+    if (x.motoren) { const i = S.ruhig ? -1 : Math.min(8, Math.floor(T.t / x.d * 9.01)); if (i === MI && karte.querySelector('.rgm .an')) return; MI = i; karte.querySelectorAll('.rgm li').forEach((e, k) => e.classList.toggle('an', k === i)); const m = document.querySelectorAll('#motoren button')[i], q = $('motoren'); if (m && q.scrollWidth > q.clientWidth + 4) q.scrollTo({ left: m.offsetLeft - 16, behavior: 'smooth' }); }
+  }
+  /* ---------- gehen ---------- */
+  function geh(i, weich = true) {
+    const T = TR; T.i = i; T.t = 0; T.aus2 = 0; MI = -1; zuletzt = ''; FEST++; try { T.l[i].an(); } finally { FEST--; } S.spielt = false; takt(); if (typeof BLATT !== 'undefined' && BLATT.an()) BLATT.setze('halb');
+    const war = karte.contains(document.activeElement) && document.activeElement.dataset.do; zeichne(); if (war) { const b = karte.querySelector(`[data-do="${war}"]:not(:disabled)`) || karte.querySelector('.rgw'); b.focus({ preventScroll: true }); }
+    $('seite').scrollTop = 0; if (T.l[i].oben) { const e = (innerWidth <= 950 && T.l[i].obenK && el('#tafelR ' + T.l[i].obenK)[0]) || el('#tafelR ' + T.l[i].oben)[0];   /* am Telefon ist wenig Platz: die erste Zeile selbst, im Kalender die Tage */ if (e) $('seite').scrollTop += e.getBoundingClientRect().top - $('seite').getBoundingClientRect().top - (innerWidth <= 950 ? 28 : 12); if (e) { const u = haft() - e.getBoundingClientRect().top; if (u > 0) $('seite').scrollTop -= u; const g = innerWidth <= 950 && T.l[i].untenK && el('#tafelR ' + T.l[i].untenK).pop(), v = g ? g.getBoundingClientRect().bottom + 6 - fussAb() : 0; if (v > 0) $('seite').scrollTop += v; } }
+    stelle(); flieg(weich); stelle(); wecken();
+  }
+  let uhr = 0; const nachsehen = () => { if (an()) stelle(); };
+  function auf() { karte.hidden = false; R0.classList.add('mitrund'); clearInterval(uhr); uhr = setInterval(nachsehen, 250); addEventListener('resize', nachsehen); }
+  function ab() { karte.hidden = licht.hidden = true; karte.innerHTML = licht.innerHTML = ''; R0.classList.remove('mitrund'); clearInterval(uhr); removeEventListener('resize', nachsehen); clearTimeout(flieg.t); $('welt').classList.remove('flug'); $('schilder').classList.remove('weg'); }
+  const EXTRA = ['ueb', 'uebw', 'kal', 'kalM', 'vk', 'licht', 'bl'];
+  function start() {
+    merke(); zuF(); if (TR) tourEnde(true); if (S.bezug) BEZUG.aus(true); const vor = tourMerken(), x = {}; EXTRA.forEach(k => { x[k] = S[k]; });
+    TR = Object.assign(TOUREN.stadt(), { art: 'stadt', i: 0, z: 0, t: 0, halt: false, in: null, fertig: 0, vor, prof: S.profil, dauer: DAUER, aus: () => { ab(); EXTRA.forEach(k => { S[k] = x[k]; }); if (typeof BLATT !== 'undefined') BLATT.setze(x.bl); } });
+    kamNeu(); auf(); kopf(); geh(0); const b = karte.querySelector('.rgw'); if (b) b.focus({ preventScroll: true });
+  }
+  const zuHaus = () => { S.haus = ''; S.nah = 0; S.ding = ''; S.karte = -1; S.einst = ''; };
+  /* ---------- die Griffe der Touren: Beim Rundgang gelten diese, sonst die von c5-tour.js ---------- */
+  const eigen = (alt, neu) => (...a) => (an() ? neu(...a) : alt(...a));
+  tourTakt = eigen(tourTakt, dt => {
+    const T = TR; if (S.modus && !S.haus && S.ph < FAHRT) { S.ph += dt; stellen(); } if (T.halt || S.haus || S.ruhig || T.aus2) return S.modus > 0 && !S.haus && S.ph < FAHRT;
+    T.t += dt * S.tempo; if (T.t >= T.l[T.i].d) { if (T.i < N - 1) { geh(T.i + 1); return true; } T.t = T.l[T.i].d; T.aus2 = 1; zeichne(); stelle(); return false; } linie(); return true; });
+  tourWeiter = eigen(tourWeiter, () => { const T = TR; if (S.haus) { zuHaus(); T.halt = false; malen({ oben: true, alles: true }); return geh(T.i, false); } T.halt = false; if (T.i >= N - 1) return tourEnde(); geh(T.i + 1); });
+  tourZur = eigen(tourZur, () => { if (S.haus) zuHaus(); TR.halt = false; geh(Math.max(0, TR.i - 1)); });
+  tourPause = eigen(tourPause, v => { const T = TR; if (S.haus && v == null) return tourWeiter(); if (T.aus2) return; T.halt = v == null ? !T.halt : !!v; const f = karte.contains(document.activeElement); zeichne(); if (f) karte.querySelector('[data-do="tourHalt"]').focus({ preventScroll: true }); stelle(); wecken(); });
+  tourKopf = eigen(tourKopf, () => { $('tourBar').hidden = true; R0.classList.add('mittour'); R0.classList.remove('imhalt'); if (karte.innerHTML) { const f = karte.contains(document.activeElement) && document.activeElement.dataset.do; zeichne(); if (f) { const b = karte.querySelector(`[data-do="${f}"]:not(:disabled)`); if (b) b.focus({ preventScroll: true }); } stelle(); } });
+  tourLinie = eigen(tourLinie, linie); tourSprung = eigen(tourSprung, () => { zeichne(); stelle(); }); tourRaus = eigen(tourRaus, () => {}); tourSpielt = eigen(tourSpielt, () => { S.spielt = false; takt(); }); tourStart = (alt => a => (a === 'stadt' ? start() : alt(a)))(tourStart);
+  tourKnopf2 = eigen(tourKnopf2, () => kn('tourZur', 'Eine Station zurück', 'prev', 'neben', TR.i ? '' : 'disabled'));
+  ACT.tourStadt = () => start();
+  karte.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); act(e.key === 'ArrowRight' ? 'tourVor' : 'tourZur'); } });
+  { let x0 = null, y0 = 0; karte.addEventListener('pointerdown', e => { x0 = e.pointerType === 'mouse' ? null : e.clientX; y0 = e.clientY; }); karte.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) < 48 || Math.abs(dx) < 1.5 * Math.abs(dy)) return; if (dx < 0 && TR && TR.i >= N - 1) return; act(dx < 0 ? 'tourVor' : 'tourZur'); }); karte.addEventListener('pointercancel', () => { x0 = null; }); }
+
+  /* ---------- im Fenster „Geführte Tour“ steht er zuoberst ---------- */
+  tourMenue = (alt => () => { alt(); const p = document.querySelector('#fenster .pl'); if (p) { const vor = document.querySelector('#fenster p'); p.insertAdjacentHTML('beforebegin', `<button class="haupt rgstart" data-do="tourStadt">${ico('play')}Rundgang starten</button><p class="kleinp rgsatz">Acht Stationen, ${DAUER} Sekunden: was diese Stadt ist und was du hier tun kannst, mit den Zahlen von jetzt.</p><h3 class="rgmehr">Mehr Touren</h3>`); if (vor && !vor.matches('.rgsatz')) p.before(vor); } })(tourMenue);
+
+  /* ---------- die Einladung: eine Zeile, einmal ---------- */
+  const SCHL = 'josan-planspiel-rundgang-' + (((ZUSATZ.profil || {}).ich || {}).k || 'entwurf'); let zeile = null;
+  const gesehen = () => { try { return !!localStorage.getItem(SCHL); } catch (e) { return true; } }, weg = () => { if (zeile) { zeile.remove(); zeile = null; if (window.FERTIG) lage(); } };
+  function merke() { try { localStorage.setItem(SCHL, '1'); } catch (e) { /* ohne Speicher: keine Einladung */ } weg(); }
+  function laden() {
+    if (zeile || gesehen() || BALD || S.tour || S.bezug || S.live || S.haus || S.modus || $('fenster').open) return; try { localStorage.setItem(SCHL, '1'); } catch (e) { return; }
+    zeile = document.createElement('div'); zeile.id = 'rgEin'; zeile.innerHTML = `<button data-do="tourStadt">${ico('play')}<span>Neu hier? Rundgang, ${DAUER} Sekunden</span></button><button data-do="rgWeg" aria-label="Einladung schließen">${ico('close')}</button>`; $('stadt').append(zeile); lage(); setTimeout(weg, 40000);
+  }
+  ACT.rgWeg = () => weg(); { const m = modus; modus = (...a) => { weg(); return m(...a); }; const h = innen; innen = (...a) => { if (S.haus) weg(); return h(...a); }; }
+  const warte = () => (window.FERTIG ? setTimeout(laden, 1600) : setTimeout(warte, 300)); warte();
+  return { an, start, STATIONEN, FRAGE, DAUER, felder, laden, schluessel: SCHL, namen: PN };
+})();
+window.RUND = RUND;
+
+await atme();
 
 /* ---------- Fassung: steht auf jedem Bild ---------- */
 { const f = document.createElement('div'); f.id = 'fassung'; f.textContent = 'Fassung ' + VERSION + ' · Stand ' + DATUM + ', ' + UM + ' Uhr'; document.body.appendChild(f); window.VERSION = VERSION; }
 /* Die Wege jedes Falls kommen ab jetzt aus der Rechnung (Ausgangsstand: beim Bauen mit demselben Rechner gerechnet). */
 fallGleich();
 
+await atme();
+
 leute();$('laden').remove();
 await atme();
-profil('gf');Object.assign(window,{RE,FADEN,AUFBAU,EINVORN,SIEBEN,WW,HANDY,FAHRTNOCH,VORLIEB,SPIEL,SIGNALW,EMPF,PROBEN,GELDENDE,ZWEIWEGE,PROJEKTVOR,NURLESEN,KLAR,GESTEN,ZEITNEU,faelleVon,hatFall,BETR,EINST,EINAPP,STOPPAPP,ANTWAPP,WER,abhaengig,rangGrund,entscheidungsKarte,NACHWEIS,std,stdM,komma,zahl,uhrM,szene,ALT,GERECHNET,MZ,ZIELE,AN,R,PROT,NEHMEN,KOSTEN,RECHNER,KERN,ZUSATZ,RF,KOMB,ZIEL,zielSchritte,fallGleich,NM,FZN,S,PROFIL,FALL,FAKT,HAUS,OBJ,BS,MA,O,NAM,TAGL,DATEN,REST,SUCHL,PRUEF,MOTOR,ALLE,BHF,BRK,profil,faelle,fallSetzen,malen,oeffnen,act,modus,ortOeffnen,zumDing,lage,flug,schritt,stufe,F,hausZustand,opts,KOMB,HALT,WOLIEGT,EIN,unter,kopf,innen});window.FERTIG=1;
+profil('gf');Object.assign(window,{RE,SELBST,ANDERETAGE,GELDWENN,TAEGLICH,JOSANHIER,KETTEN,AUFFAELLIG,FADEN,AUFBAU,EINVORN,SIEBEN,WW,HANDY,FAHRTNOCH,VORLIEB,SPIEL,SIGNALW,EMPF,PROBEN,GELDENDE,ZWEIWEGE,PROJEKTVOR,NURLESEN,KLAR,GESTEN,ZEITNEU,faelleVon,hatFall,BETR,EINST,EINAPP,STOPPAPP,ANTWAPP,WER,abhaengig,rangGrund,entscheidungsKarte,NACHWEIS,std,stdM,komma,zahl,uhrM,szene,ALT,GERECHNET,MZ,ZIELE,AN,R,PROT,NEHMEN,KOSTEN,RECHNER,KERN,ZUSATZ,RF,KOMB,ZIEL,zielSchritte,fallGleich,NM,FZN,S,PROFIL,FALL,FAKT,HAUS,OBJ,BS,MA,O,NAM,TAGL,DATEN,REST,SUCHL,PRUEF,MOTOR,ALLE,BHF,BRK,profil,faelle,fallSetzen,malen,oeffnen,act,modus,ortOeffnen,zumDing,lage,flug,schritt,stufe,F,hausZustand,opts,KOMB,HALT,WOLIEGT,EIN,unter,kopf,innen,EINEANTWORT,EMPFOHLEN,RAUML});window.FERTIG=1;BAU.da=true;for(const[id,f]of BAU.l.splice(0))if(!BAU.weg.has(id))window.setTimeout(f,0);BAU.weg.clear();
 })();

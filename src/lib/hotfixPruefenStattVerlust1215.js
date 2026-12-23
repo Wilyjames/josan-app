@@ -130,7 +130,7 @@ export function heldPruefen(kette, { kw = "" } = {}) {
     const partizip = PARTIZIP[L.nr] || "";
     const geschaetzt = danach.filter((g) => g.gemessen && g.geschaetzt), ungemessen = danach.filter((g) => !g.gemessen);
     const fuss = [`${zahl(bewiesen)} von ${std(basis)} ${partizip}`, kw].filter(Boolean).join(" · ");
-    const nachher = [geschaetzt.length ? `${liste(geschaetzt)} geschätzt` : "", ungemessen.length ? `${liste(ungemessen)} nicht gemessen` : ""].filter(Boolean).join("; ");
+    const nachher = [geschaetzt.length ? `${liste(geschaetzt)} geschätzt` : "", ungemessen.length ? `${liste(ungemessen)} noch ohne Stunden` : ""].filter(Boolean).join("; ");
     const text = [
       `${zahl(bewiesen)} von ${std(basis)} ${partizip} (${pct})${kw ? ` · ${kw}` : ""}.`,
       offen ? `${std(offen)} noch nicht erfasst.` : "",

@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 93972
+  "lignes": 94010
  },
  "gestes": [
   {
@@ -6480,11 +6480,11 @@
    "id": "leitstand.bilanzAnzeigen",
    "titel": "Urteil, Prognose und Plafond je Woche zeigen",
    "schreibt": "nichts",
-   "ecran": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:37",
+   "ecran": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:44",
    "ausloeser": "lecture",
    "profil": "chefin",
    "profil_text": "Leitung mit Leitstand-Ansicht",
-   "recht": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45 (kein eigenes Recht im Code: Profil des Aufrufers)",
+   "recht": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52 (kein eigenes Recht im Code: Profil des Aufrufers)",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -6492,7 +6492,7 @@
    "notiz": "D5bis, D5.bilanz.nachtragNoetig",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45"
+    "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52"
    ]
   },
   {
@@ -9868,10 +9868,10 @@
      "geste": "leitstand.bilanzAnzeigen",
      "profil": "chefin",
      "profil_text": "Leitung mit Leitstand-Ansicht",
-     "ecran": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:37",
+     "ecran": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:44",
      "nr": 1,
      "titel_de": "Urteil, Prognose und Plafond je Woche zeigen",
-     "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
+     "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52",
      "schreibt": "nichts",
      "auch": [],
      "rechtZeile": null,
@@ -9883,7 +9883,7 @@
       "5": "Regler ohne Wirkung: kein Lernen"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
+      "1": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52",
       "2": null,
       "3": null,
       "4": null,
