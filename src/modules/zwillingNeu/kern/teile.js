@@ -3,12 +3,12 @@
 // `dazu` : ce que l'écran a lu lui-même ({ DRAN, FAELLE, MA }) ; absent = « nicht gelesen », et la liste le dit.
 import { aufschuebeLesen } from "../../../lib/smart/aufschub.js";
 import { faelleDesProfils } from "../../planspiel1215/host/plan1222/stunde/anschluss.js";
+import { geraeteSpeicher } from "../../smart/speicher.js";
 import { zustandStand } from "../../zwillingZustand/zustand.js";
 import { wasLiegtBei } from "./liste.js";
 
-const geraet = () => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };
-/** `speicher` : où sont les reports (l'appareil par défaut) ; `dazu.SPAETER` passe avant, par exemple une liste lue au serveur (S2). */
-export function teileAusApp(profil, { jetzt = Date.now(), dazu = {}, stand = zustandStand(), speicher = geraet() } = {}) {
+/** `speicher` : où sont les reports (celui du Kompass par défaut : par compte quand sa clé est allumée, sinon l'appareil) ; `dazu.SPAETER` passe avant, par exemple une liste lue au serveur (S2). */
+export function teileAusApp(profil, { jetzt = Date.now(), dazu = {}, stand = zustandStand(), speicher = geraeteSpeicher() } = {}) {
   const f = faelleDesProfils(profil, stand, { jetzt: new Date(jetzt), speicher: null });   // la file entière : la liste met elle-même les reports à part
   return { SPAETER: aufschuebeLesen(speicher), ...dazu, FILES: { ...(dazu.FILES || {}), [profil]: { faelle: f.faelle, am: f.am, grund: f.faelle ? null : "nicht gelesen" } } };
 }

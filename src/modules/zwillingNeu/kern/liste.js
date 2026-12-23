@@ -78,9 +78,12 @@ function warumDu(profil, { fuer = null, traeger = null }) {
   return `Zuständig ist ${nameVon(traeger)}. Du siehst es als ${nameVon(profil)}.`;
 }
 
+/** Ces événements du serveur n'ont pas de règle dans lib/entscheidungen.js : sans poids, une Schicht vide passerait après une signature. */
+const EREIGNIS_IMPAKT = Object.freeze({ ausfall: "sicherheit", arbeitsunfall: "sicherheit", sicherheitsrisiko: "sicherheit", panne: "termin", sperrpause: "termin" });
+
 function ausFakt(f, profil, vertretung, heute, jetzt) {
-  const w = wortVon(f.regel), r = regelVon(f.regel), schutz = SCHUTZ.has(f.regel), n = wieViel(f), netz = f.regel === "kette_schritt_wartet", impakt = f.impakt || (r && r.impakt) || null, fahrt = !ohneAbfahrt(impakt);
-  const tag = isoTag(f.beginn) || isoTag(f.tag), frist = isoTag(f.frist), rang = rangVon({ ...f, impakt }, heute, jetzt);
+  const w = wortVon(f.regel), r = regelVon(f.regel), schutz = SCHUTZ.has(f.regel), n = wieViel(f), netz = f.regel === "kette_schritt_wartet", impakt = f.impakt || (r && r.impakt) || EREIGNIS_IMPAKT[f.regel] || null, fahrt = !ohneAbfahrt(impakt);
+  const tag = isoTag(f.beginn) || isoTag(f.tag), frist = isoTag(f.frist), rang = rangVon({ ...f, impakt }, heute, jetzt) + (f.regel === "ausfall" ? 1 : 0);   // à poids égal, une Schicht vide passe devant une signature
   const traeger = r && r.besitzer ? r.besitzer : null, fuer = traeger && traeger !== profil && vertretung && vertretung[traeger] === profil ? traeger : null;
   const titel = kurzText(f.text), was = !schutz && EIGENER_TEXT.has(f.regel) && titel ? titel : n > 1 && w.was ? `${w.thema}: ${n}` : w.was || titel;
   return {

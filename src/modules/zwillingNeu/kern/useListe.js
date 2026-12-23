@@ -1,5 +1,6 @@
 // ZWILLING NEU — le crochet des écrans : const liste = useListe(profil). La file de l'app tout de suite, les cas calculés dès qu'ils sont là, puis en direct.
 import { useEffect, useMemo, useReducer, useState } from "react";
+import { KONTO_EREIGNIS } from "../../smart/auftragRepository.js";
 import { zustandAbonnieren } from "../../zwillingZustand/zustand.js";
 import { berechnetNeu } from "./faelle.js";
 import { listeAusApp } from "./teile.js";
@@ -12,6 +13,8 @@ const WARTET = Object.freeze({ FAELLE: null, DRAN: null, gelesen: null, frisch: 
 export function useListe(profil, { personId = null, dazu = null, porten = ausDerApp } = {}) {
   const [n, neu] = useReducer((x) => x + 1, 0), [q, setQ] = useState(null), buero = !!profil && profil !== "mitarbeiter";
   useEffect(() => zustandAbonnieren(neu), []);
+  // les « Später » du compte arrivent après la première image
+  useEffect(() => { window.addEventListener(KONTO_EREIGNIS, neu); return () => window.removeEventListener(KONTO_EREIGNIS, neu); }, []);
   // « heute » et les échéances avancent avec l'heure, même sans rien de neuf
   useEffect(() => { const t = setInterval(neu, 60000); return () => clearInterval(t); }, []);
   useEffect(() => {
