@@ -73,17 +73,18 @@ async function einNachholen(t, fach, e) {
 const endgueltig = (e) => !!(anschluss && anschluss.endgueltig && anschluss.endgueltig(e));
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-const wert = (v) => (v == null || v === "" ? "leer" : typeof v === "object" ? "geändert" : `„${v}“`);
-const stelle = (woche, pfad) => { const o = konfliktOrt(pfad), b = o.bi != null && woche && woche.blocks ? woche.blocks[o.bi] : null, name = (b && b.titles && b.titles.find((t) => t)) || ""; return [name, o.d != null ? TAGE[o.d] : ""].filter(Boolean).join(", ") || "Wochenplan"; };
+/** La case se nomme : « Modellingen Hbf, Mo, RE: gesetzt », pas « Mo: „X“ ». */ const FELD = { uhrzeit: "Uhrzeit", kunde: "Kunde", anr: "Auftragsnummer", ln: "LN", lo: "LO", re: "RE", status: "Status", kritisch: "Kritisch", tp: "Treffpunkt", ap: "Ansprechpartner", pnr: "Projektnummer", sap: "SAP", addr: "Adresse", rechnr: "Rechnungsnummer" };
+const HAKEN = /\.days\.\d+\.(ln|lo|re)$/, wertAn = (pfad, v) => (!HAKEN.test(pfad) ? wert(v) : v ? "gesetzt" : "nicht gesetzt"), wert = (v) => (v == null || v === "" ? "leer" : typeof v === "object" ? "geändert" : `„${v}“`);
+const stelle = (woche, pfad) => { const o = konfliktOrt(pfad), b = o.bi != null && woche && woche.blocks ? woche.blocks[o.bi] : null, name = (b && b.titles && b.titles.find((t) => t)) || ""; return [name, o.d != null ? TAGE[o.d] : "", o.art === "tag" || o.art === "kastenfeld" ? FELD[o.feld] : ""].filter(Boolean).join(", ") || "Wochenplan"; };
 const liste = (alle) => alle.slice(0, 3).join(" · ") + (alle.length > 3 ? ` · und ${alle.length - 3} weitere` : "");
 /** Ce que le bandeau dit d'une saisie d'avant le rechargement qui contredit ce qui est enregistré. */
 export function funklochStreitText(woche, konflikte) {
-  return `Während der Unterbrechung hat noch jemand dieselbe Stelle geändert. ${liste(konflikte.map((k) => `${stelle(woche, k.pfad)}: deine Eingabe ${wert(k.meins)} wurde nicht übernommen, gespeichert ist ${wert(k.server)}`))}. Bitte im Wochenplan prüfen.`;
+  return `Während der Unterbrechung hat noch jemand dieselbe Stelle geändert. ${liste(konflikte.map((k) => `${stelle(woche, k.pfad)}: deine Eingabe ${wertAn(k.pfad, k.meins)} wurde nicht übernommen, gespeichert ist ${wertAn(k.pfad, k.server)}`))}. Bitte im Wochenplan prüfen.`;
 }
 /** Ce que le bandeau dit d'une saisie gardée qui n'est pas partie. `art` : « alt », « abgelehnt » ou « wartet » ; `grund` : la phrase du serveur. */
 export function funklochBleibtText(art, basis, meins, grund = "") {
   const m = planZusammenfuehren(basis, meins, basis);
-  const was = liste(m.uebernommen.map((p) => (p.startsWith("blocks.+") ? "neuer Kasten" : `${stelle(m.ergebnis, p)}: ${wert(p.split(".").reduce((x, t) => (x == null ? x : x[t]), m.ergebnis))}`))) || "Wochenplan";
+  const was = liste(m.uebernommen.map((p) => (p.startsWith("blocks.+") ? "neuer Kasten" : `${stelle(m.ergebnis, p)}: ${wertAn(p, p.split(".").reduce((x, t) => (x == null ? x : x[t]), m.ergebnis))}`))) || "Wochenplan";
   if (art === "wartet") return `Deine Eingabe aus der Unterbrechung ist noch nicht gespeichert (${was}). Sie bleibt auf diesem Gerät und wird von selbst gesendet, sobald der Server wieder antwortet.`;
   return `Deine Eingabe aus der Unterbrechung wurde nicht gesendet (${was}). ${art === "alt" ? "Sie ist älter als 24 Stunden." : grund} Bitte im Wochenplan prüfen und bei Bedarf neu eintragen.`.replace(/ {2,}/g, " ");
 }
@@ -151,5 +152,5 @@ export function funklochStellen(gespeichert, meins) {
 }
 /** A1 23.12 : un conflit resté sans choix quand la page s'est fermée, ou dont la place n'existe plus. */
 export function konfliktOhneWahlText(woche, konflikte) {
-  return `Noch jemand hat dieselbe Stelle geändert, und die Auswahl blieb offen. ${liste(konflikte.map((k) => `${k.anker && k.anker.name ? [k.anker.name, TAGE[konfliktOrt(k.pfad).d]].filter(Boolean).join(", ") : stelle(woche, k.pfad)}: deine Eingabe ${wert(k.meins)} wurde nicht übernommen, gespeichert ist ${wert(k.server)}`))}. Bitte im Wochenplan prüfen.`;
+  return `Noch jemand hat dieselbe Stelle geändert, und die Auswahl blieb offen. ${liste(konflikte.map((k) => `${k.anker && k.anker.name ? [k.anker.name, TAGE[konfliktOrt(k.pfad).d], FELD[konfliktOrt(k.pfad).feld]].filter(Boolean).join(", ") : stelle(woche, k.pfad)}: deine Eingabe ${wertAn(k.pfad, k.meins)} wurde nicht übernommen, gespeichert ist ${wertAn(k.pfad, k.server)}`))}. Bitte im Wochenplan prüfen.`;
 }

@@ -7,6 +7,7 @@ import { ABSAGE_IM_PLAN, absagePruefer } from "../absageImPlan1223.js";
 import { SCHICHT_SCHUTZ_SCHALTER, bestaetigteVerlierer, schutzMengeTor, schutzTor, schutzZusatz } from "../bestaetigteSchichtSchutz.js";
 import { DOCH_KOPF } from "../../../modules/maHeute/tagesStand.js";
 import KannNichtMarke from "../../../modules/bestaetigung/components/KannNichtMarke1223.jsx";
+import { wochenBilanz } from "../../../modules/bestaetigung/logic.js";
 import NichtGesendetMarke from "../../../modules/einsatzsteuerung/components/NichtGesendetMarke.jsx";
 
 const TAG = "21.12-27.12.26", A = { name: "Probe Eins", maId: "p1" }, B = { name: "Probe Zwei", maId: "p2" };
@@ -64,4 +65,11 @@ it("la carte de la semaine : la case dit qui, sans qu'on la nomme ; une icône, 
   expect(p.gibt).toBe(true); expect(p.zelle(0, 3, 0)).toBeTruthy(); expect(p.zelle(0, 3, 1)).toBe(null); expect(p.zelle(0, 2, 0)).toBe(null); expect(p.zelle(7, 3, 0)).toBe(null);
   const h = renderToStaticMarkup(createElement(NichtGesendetMarke, { grund: p.zelle(0, 3, 0) }));
   expect(h).toContain("✋"); expect(h).toContain("kann nicht 06:24"); expect(h).not.toContain("secret");
+});
+
+it("« 1/2 Leute bestätigt » et les heures : une Absage n'est pas une confirmation ; la carte d'origine reste intacte", () => {
+  const stat = STATUS(), avant = wochenBilanz(WEEK, stat); expect(avant.gruen).toBe(2);
+  expect(pr([absage(A)]).statusMap).toBe(null);
+  an(ABSAGE_IM_PLAN); const p = pr([absage(A)], { statusMap: stat }), b = wochenBilanz(WEEK, p.statusMap);
+  expect([b.gruen, b.gesamt, b.minuten]).toEqual([1, 2, avant.minuten / 2]); expect(wochenBilanz(WEEK, stat)).toEqual(avant);
 });
