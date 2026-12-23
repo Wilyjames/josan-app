@@ -22,7 +22,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
-import crypto from "node:crypto"; import { kvlStilDamals } from "../c4-gardes-1223/_kvlStil.js";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -36,7 +36,7 @@ const NENNER = "hotfix:abdeckung_nenner_1215", PRUEFEN = "hotfix:pruefen_statt_v
 const PAAR = "hotfix:machbarkeit_paar_1215", ABD = "hotfix:abdeckung_1214", KOPF = "hotfix:kette_kopf_1215", LESBAR = "hotfix:lesbar_1215";
 const AUS_WERTE = [undefined, "aus", "AN", ""];
 const BASIS = "2cfbe7e8a3";
-const sha = (s) => crypto.createHash("sha256").update(kvlStilDamals(s)).digest("hex").slice(0, 16);
+const sha = (s) => crypto.createHash("sha256").update(s).digest("hex").slice(0, 16);
 const text = (html) => html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
 const mit = (karte, k, v) => (v === undefined ? { ...karte } : { ...karte, [k]: v });
 

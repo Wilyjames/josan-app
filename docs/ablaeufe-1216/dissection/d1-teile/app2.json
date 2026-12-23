@@ -2120,7 +2120,7 @@
    "id": "app.zwillingFertig",
    "titre_de": "Zwilling fertig — nur Geänderte benachrichtigen",
    "appels": [
-    "src/legacy/App.jsx:8910"
+    "src/legacy/App.jsx:8909"
    ],
    "ecrit": [
     {
@@ -2141,7 +2141,7 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/legacy/App.jsx:8910",
+     "ou": "src/legacy/App.jsx:8909",
      "quoi": "schichtAenderungNotif « neu bestätigen » nur an die Geänderten, deren Plan gesendet ist",
      "devrait": false
     }
@@ -2813,12 +2813,6 @@
     "src/legacy/App.jsx:11295"
    ],
    "raison": "commentaire (mention de updateWeek)"
-  },
-  {
-   "appels": [
-    "src/legacy/App.jsx:8909"
-   ],
-   "raison": "Set.delete de la ref aendNotifiziert en mémoire : après « Zwilling fertig », ces cases peuvent de nouveau être signalées (rien n'est écrit)."
   }
  ],
  "ecrans": [
