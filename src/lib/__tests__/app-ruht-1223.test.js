@@ -3,11 +3,12 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { buendeln, chromiumOeffnen } from "../../__tests__/mod-gemeinsam-1111/_chromium.js";
 
 const EINGANG = `
-import { appRuhtLos, durch, ALLE_MS } from "src/lib/appRuht.js";
+import { appRuhtLos, durch, ALLE_MS, RUHIG_MS } from "src/lib/appRuht.js";
 import { createElement as h, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { fensterOffen, ruheHalten } from "src/modules/planspielFassung/host/ruhe.js";
-const W = window.W = { appRuhtLos, durch, ALLE_MS, fensterOffen, ruheHalten, gebaut: 0, klick: null };
+import { fensterOffen, ruheHalten, rotHoeren } from "src/modules/planspielFassung/host/ruhe.js";
+import { queryClient } from "src/data/queryClient.js";
+const W = window.W = { appRuhtLos, durch, ALLE_MS, RUHIG_MS, fensterOffen, ruheHalten, rotHoeren, queryClient, gebaut: 0, klick: null };
 function Zahl() { const [n, s] = useState(0); W.setz = s; W.gebaut++; return h("button", { onClick: () => s(n + 1) }, n); }
 createRoot(document.getElementById("wurzel")).render(h(Zahl));
 W.warte = (ms) => new Promise((r) => setTimeout(r, ms)); W.text = () => document.querySelector("#wurzel button").textContent;
@@ -36,10 +37,16 @@ describe("l'app derrière la ville se repose", () => {
   probe("une fenêtre de l'app ouverte : elle dessine, sans attendre", async () => {
     const { W } = window, a = []; let da = false; W.appRuhtLos(() => da); W.setz(1); await W.warte(40); a.push(W.text()); da = true; await W.warte(1200); a.push(W.text()); return a;
   }, ["0", "1"]);
-  probe("personne ne clique : au plus ALLE_MS de retard ; quelqu'un clique : on attend encore", async () => {
+  probe("personne ne clique : RUHIG_MS de retard ; quelqu'un clique sans arrêt : au plus tard ALLE_MS", async () => {
     const { W } = window, a = []; let aktiv = true; Object.defineProperty(navigator, "userActivation", { configurable: true, value: { get isActive() { return aktiv; } } });
-    W.appRuhtLos(); W.setz(1); await W.warte(40); const jetzt = performance.now.bind(performance); performance.now = () => jetzt() + W.ALLE_MS;
-    await W.warte(1200); a.push(W.text()); aktiv = false; await W.warte(1200); a.push(W.text()); return a;
+    W.appRuhtLos(); W.setz(1); await W.warte(40); const jetzt = performance.now.bind(performance); let vor = W.RUHIG_MS; performance.now = () => jetzt() + vor;
+    await W.warte(1200); a.push(W.text()); aktiv = false; await W.warte(1200); a.push(W.text());
+    aktiv = true; await W.warte(1600); W.setz(2); await W.warte(1200); a.push(W.text()); vor += W.ALLE_MS; await W.warte(1200); a.push(W.text(), W.ALLE_MS <= 30000 - 1000); return a;
+  }, ["0", "1", "1", "2", true]);
+  probe("une cloche rouge neuve : l'app dessine tout de suite ; une cloche ordinaire, ou une rouge déjà là, non", async () => {
+    const { W } = window, a = [], K = ["notifications", "buero"], alt = { id: "a", typ: "schicht_kritisch", prioritaet: "kritisch" }; W.queryClient.setQueryData(K, [alt]); W.ruheHalten();
+    W.setz(1); W.queryClient.setQueryData(K, [alt, { id: "b", typ: "nachricht", prioritaet: "info" }]); await W.warte(60); a.push(W.text());
+    W.queryClient.setQueryData(K, [alt, { id: "c", typ: "schicht_absage", prioritaet: "wichtig" }]); await W.warte(60); a.push(W.text()); return a;
   }, ["0", "1"]);
   probe("la ville elle-même n'est pas une fenêtre de l'app, un dialogue de l'app oui", async () => {
     const { W } = window, a = []; document.body.insertAdjacentHTML("beforeend", '<div class="pfh" aria-modal="true"><iframe></iframe></div>'); a.push(W.fensterOffen());
