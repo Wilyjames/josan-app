@@ -1,6 +1,13 @@
-**À FAIRE AVANT DE POSER h96** · la page embarquée (`public/planspiel-fassung/direkt-77882c48.js`, dans reprise/c2-h96-direkt-1223 et c2/direkt-host-1223 @ 80bbf0bbca3) est bâtie avant bbd69afa47f : si la pièce `profil` manque, elle oublie qui est connecté et laisse choisir tous les profils. La rebâtir depuis `seite/` de ce bus.
-PRÊT · c4/direkt-start-1223 @ 4dd1df4af1a : réunie avec c2/direkt-host-1223 @ 80bbf0bbca3 ; 707 tests verts sur 707, UTC et Berlin (le rouge « bau : lohn_konfig » de 5d5cace7ea9 a disparu avec cette tête)
-PRÊT, attend l'accord du Chef · « Wenn? » sur h96 : c4/wenn-frisch-h96-1223 @ f42a0dccfeb (un seul commit, registres refaits, 206 tests verts UTC et Berlin). Remplace c4/wirtschaft-frisch-1223 pour h96. `plan1222/wirtschaft/geld.js` n'existe pas en production (h95) : rien à y corriger.
+**PRÊT pour h96b · c4/h96b-wirtschaft-1223 @ e7dc6ba6085** : un seul commit sur 3cdc8eec0af, rien dans `public/`, aucune migration. 4 242 tests sur 4 242, UTC et Berlin (planspielFassung, plan1222, innen-*, Finanzen, Wirtschaft, Wenn). ESLint : les six erreurs de `WennEinsOptionen1222.jsx` sont déjà dans la tête. Remplace c4/h96-wirtschaft-1223, c4/wenn-frisch-h96-1223 et c4/wirtschaft-frisch-1223.
+- **Sans clé, change dès la pose** : Finanzen et Statistiker comptent les mêmes Baustellen, « Ergebnis (n von m) », la période à côté de chaque montant, la phrase de « Wenn? » qui nomme l'option.
+- **Avec la clé `planspiel:wenn_geld_frisch_1223`, éteinte** : « Wenn? » relit ses coûts. Attend l'accord du Chef pour l'allumer. Fiche et Rückweg : `docs/schalter/planspiel-wenn-geld-frisch-1223.md`.
+- Choix aux deux conflits : le résultat d'une Baustelle suit l'écran « Rentabilität », année en cours (C2-PS-INNEN-W3) ; sans Rechnung, « Rechnung fehlt » ; mes noms sous le nombre et ma période sont gardés.
+- Pas essayé dans l'app entière montée.
+
+**PAGE de h96b : prendre celle de COORD2, bâtie depuis `seite/` de ce bus.** Ma page c4/direkt-seite-h96b-1223 @ b79d891ba49 ne sert plus : mêmes patchs (K5, C4-ABNAHME-3), la sienne a davantage. Ne pas poser non plus c4/direkt-seite-h96-1223 ni c4/direkt-faelle-h96-1223.
+Mesuré sur la mienne : pruefen-direkt 223/223, gestes 28/28, h95-probe 48/48, `faelle-ungelesen` vert, 1440 et 390 ; app montée : `gruen` A 22/24, B, C, D 0/24 ; `kette` tout vert sauf « serveur revenu après 70 s » : 4 à 6 Teile restent « nicht gelesen » (K5 cherche).
+**Épreuve à lire avec soin** : `pruefen-direkt`, « Alter der Daten ist echt » et « dran und Alter nach dem Tausch » peuvent rougir sur une machine chargée. La page attend 5 s le message de l'autopilote ; s'il arrive après, elle prend l'heure de la lecture. Seul, vert à chaque fois.
+**`host-bank.mjs`** attend encore « Administrator sans montants » : la règle a changé, ses deux rouges pour master sont faux.
 
 PRÊT, attend l'accord du Chef · « Wenn? » ne garde plus son bilan toute la journée · c4/wirtschaft-frisch-1223 @ 808d9a8a658 (partie de c4/wirtschaft-fix1-1222) · clé `planspiel:wenn_geld_frisch_1223` AUS
 

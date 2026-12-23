@@ -37,6 +37,7 @@ einstell.js
 nehmen.js
 in-app.js
 einst-app.js
+stopp-app.js
 nachweis.js
 legende-mehr.js
 josan.js
