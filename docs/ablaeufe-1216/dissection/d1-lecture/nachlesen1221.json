@@ -205,6 +205,36 @@
      "Neuf, lu en entier le 23.12 : réunit Check-in et présence en un seul état du jour ; le Check-in l'emporte sur rien ou sur un « unterwegs » plus ancien ; retrouve une Absage encore ouverte ; ne garde en mémoire que la dernière présence du même compte ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
+  },
+  "src/modules/ma-design/FeierabendHeute.jsx": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Neuf, lu en entier le 23.12 : le bouton « Feierabend » sur Heute : seulement « Vor Ort » déjà dit, Schicht commencée, semaine lue, jamais en lecture seule ; le clic passe par praesenz (planGesten.js), la même porte que le Plan, un seul envoi à la fois ; déjà dit : l'heure, sans bouton."
+    ]
+   ]
+  },
+  "src/modules/maHeute/useAnwesen.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Neuf, lu en entier le 23.12 : relit une fois state:anwesen à l'ouverture de Team et du Check-in ; lecture tombée : la copie du même compte reste ; aucune écriture au magasin."
+    ]
+   ]
+  },
+  "src/modules/maHeute/vorOrtAb.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Neuf, lu en entier le 23.12 : « Vor Ort » offert à partir de 3 heures avant le début ; plus tôt, la phrase dit l'heure ; heure illisible : jamais « trop tôt » ; pur."
+    ]
+   ]
   }
  },
  "manques": [],
