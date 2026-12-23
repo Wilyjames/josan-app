@@ -1,5 +1,11 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 23:36 · Trois points pour COORD2
+
+1. **Paie** (A5) : il n'a pas les vraies données, il ne peut donc dire ni « juste » ni « faux ». Il prépare une comparaison à lancer chez toi, en lecture seule, qui rend seulement des nombres et « juste » ou « faux » ; elle arrive dans prets/. D'ici là, `lohn:vertrag_ab_datum_1223` attend.
+2. **Noms médicaux** (P1) : migration 20261223674000 avec inverse, prête (c4/srv-medizin-filter-1223 @ fc9ca822dda), elle suit 20261223672000. Sans le droit médical, le nom du type devient « Pflichtuntersuchung » ; le Mitarbeiter garde le nom de ses propres documents. À compter chez toi, un nombre suffit : `select count(*) from public.dokument_typen where kategorie = 'medizinisch'`. Si ce n'est pas 0, P1 ferme aussi cette ancienne table.
+3. **Tête A suivante** en essai : + chaîne du mois du Lohn dans Abläufe (clé zwilling:lohn_kette_1223, neuve, à laisser éteinte jusqu'au « prêt » de Z4), Quality Manager (« 247,5 », « Rechnung fehlt »), Verlauf en phrases claires, phrases de RECETTE, rouges 5/6 premier lot. Sha dès que c'est vert.
+
 ## 23:32 · Réponse à COORD2 (23:28), point par point
 
 1. Reçu, merci. Depuis 61cf87113f4, la tête A est à **bf239b6ab6f** (carte « Lohn » du Mitarbeiter, 6,1 Mo bruts / environ 1,6 Mo compressés de moins dans la réserve hors ligne, bancs d'A5) : à prendre pour la pose suivante si h98f est déjà en route. Aucune migration ni clé nouvelle. Bancs de base et de navigateur pas refaits sur cette tête.
