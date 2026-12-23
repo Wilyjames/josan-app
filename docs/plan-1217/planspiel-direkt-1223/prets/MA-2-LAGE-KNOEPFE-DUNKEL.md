@@ -9,7 +9,7 @@ Profils : Administrator, Kraftstoff, Material, Projektmanager, Statistiker, Unte
 
 | N° | Pour | Constat | État |
 |---|---|---|---|
-| L1 | tous | Après « Projekt öffnen », « Fahrzeug zuordnen » et d'autres, le cadre se posait sur la petite ligne de Josan en bas de page, pas sur la vraie ligne ; la page descendait tout en bas | **corrigé** : `c4/ma-nachweise-suite2-1223` @ 997b3f596a1 (`kern/zeigen.js`, un sélecteur et un test) ; pas revu dans l'app montée |
+| L1 | tous | Après « Projekt öffnen », « Fahrzeug zuordnen » et d'autres, le cadre se posait sur la petite ligne de Josan en bas de page, pas sur la vraie ligne ; la page descendait tout en bas | **corrigé** : `c4/ma-nachweise-suite2-1223` @ 997b3f596a1 (`kern/zeigen.js`, un sélecteur et un test), revu dans l’app montée à 360 : Projekt Übung Zwei et la ligne de Beispielhausen Bf |
 | L2 | S5 | **Kraftstoff et Material voient 73 « Die Rechnung für diese Woche fehlt »** dans « Schon überfällig 75 ». Ils n'écrivent pas de factures. Dans l'autre banc, où l'Administrator n'avait pas ouvert l'app, Projektmanager, Statistiker, Unterkunft et Fahrgemeinschaft en voient 0 : le nombre dépend de qui a ouvert l'app avant | à faire |
 | L3 | S5 | « Rechnung öffnen » (Statistiker) ouvre la prévision « 3 Baustellen laut Prognose im Minus », pas la facture | à faire |
 | L4 | S5 | « Rechte setzen » et « Rechte öffnen » (Administrator) ouvrent les Stammdaten sur « Arbeitszeitregelung an / aus » ; aucun droit à l'écran | à faire |
