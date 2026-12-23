@@ -1,0 +1,122 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/faelle-ungelesen.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/faelle-ungelesen.mjs
+new file mode 100644
+index 00000000000..9348606aba6
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/faelle-ungelesen.mjs
+@@ -0,0 +1,20 @@
++// K5 · 23.12.2026: Kommen die Fälle nicht an, sagt die Seite nie „steht nicht mehr in der Liste“, und ist wieder gelesen, steht man beim selben Fall.
++//   node abnahme/faelle-ungelesen.mjs <ordner-oeffentlich> <ordner mit d1.json d2.json d3.json> [bilder-ordner]      Nur erfundene Daten.
++import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { start } from '../direkt-pruefstand.mjs'
++const { chromium } = createRequire(import.meta.url)('playwright'), [, , OEFF, DAT, BILD] = process.argv, D = Object.fromEntries(['d1', 'd2', 'd3'].map(k => [k, JSON.parse(fs.readFileSync(path.join(DAT, k + '.json'), 'utf8'))]));
++let rot = 0; const ok = (n, w, m = '') => { console.log((w ? 'ok   ' : 'ROT  ') + n + (m ? ' · ' + m : '')); if (!w) rot++; }, S = await start(OEFF), b = await chromium.launch(), klon = o => JSON.parse(JSON.stringify(o));
++for (const w of [1440, 390]) {
++  const c = await b.newContext({ viewport: { width: w, height: w > 500 ? 900 : 844 }, isMobile: w < 500, hasTouch: w < 500, deviceScaleFactor: BILD ? 2 : 1 }), p = await c.newPage(), fehler = []; p.on('pageerror', e => fehler.push(e.message.slice(0, 200)));
++  await p.goto(S.url); await p.waitForFunction(() => POST.some(m => m.art === 'bereit')); let s = 0;
++  const sende = async (d2, ng = [], d1 = D.d1) => { const g = new Date(Date.now() + ++s * 1000).toISOString(); await p.evaluate(m => schick(m), { von: 'josan-app', art: 'stand', quelle: 'direkt', gelesen: g, d1, d2, d3: D.d3, nichtGelesen: ng }); await p.waitForFunction(g => POST.some(m => m.art === 'gezeigt' && m.gelesen === g), g, { timeout: 60000 }); await p.waitForTimeout(500);
++    for (const f of p.frames()) if (/stadt\.html/.test(f.url())) try { if (await f.evaluate(() => window.FERTIG === 1 && window.frameElement.className === '')) return f; } catch (e) { /* der alte Rahmen geht */ } };
++  const lies = f => f.evaluate(() => ({ t: document.getElementById('toast').hidden ? '' : document.getElementById('toast').innerText.replace(/\s+/g, ' ').trim(), art: document.getElementById('toast').className, fall: S.fall, band: document.getElementById('zband').innerText.replace(/\s+/g, ' ') }));
++  let f = await sende(D.d2); const { id, name } = await f.evaluate(() => { const q = faelle().at(-1); fallSetzen(q.id, 0, false); return { id: q.id, name: q.karte[0] }; }); await p.waitForTimeout(1500);
++  const leer = klon(D.d2); leer.f = null; leer.ng = [...(leer.ng || []), ['faelle', 'nicht gelesen']]; leer.bank = 1; f = await sende(leer, [{ was: 'Fälle' }]); let x = await lies(f);
++  ok(`${w}: der Satz sagt „nicht gelesen“ und nennt den Fall`, /nicht gelesen/.test(x.t) && x.t.includes(name) && !/steht nicht mehr/.test(x.t), x.t); ok(`${w}: kein grüner Haken`, x.art === 'w', x.art); ok(`${w}: kein Fall gilt als weg`, !(await f.evaluate(() => { act('dwas'); return document.getElementById('fenster').open && /Steht nicht mehr/.test(document.getElementById('fenster').innerText); })), x.band); if (BILD) await p.screenshot({ path: path.join(BILD, `faelle-ungelesen-${w}.png`) }); await f.evaluate(() => document.getElementById('fenster').open && document.getElementById('fenster').close()); await p.waitForTimeout(1500);
++  const noch = klon(leer); noch.bank = 2; f = await sende(noch, [{ was: 'Fälle' }]); f = await sende(D.d2); x = await lies(f); ok(`${w}: wieder gelesen, derselbe Fall wie vorher`, x.fall === id && !/steht nicht mehr/.test(x.t), `${x.fall} / ${id} ${x.t}`);
++  const ohne = klon(D.d2); ohne.f = ohne.f.filter(q => q.id !== id); await p.waitForTimeout(1500); f = await sende(ohne); x = await lies(f); ok(`${w}: wirklich erledigt wird weiter so gesagt`, x.t.includes(name) && /steht nicht mehr/.test(x.t) && x.art === 'ok', x.t); const blind = klon(D.d2), hd = klon(D.d1); blind.sh = null; blind.ng = [...(blind.ng || []), ['stunde', 'nicht gelesen']]; hd.bahn[3][2] = []; await p.waitForTimeout(1500); f = await sende(blind, [{ was: 'diese Stunde' }], hd);
++  const karte = await f.evaluate(() => { const q = document.body.textContent.replace(/\s+/g, ' '); return ['Durchgeführt', 'Freigegeben', 'Bilanz'].map(n => { const m = new RegExp(n + ' ?(\\d+/\\d+|(?:\\d+ )?nicht gelesen)').exec(q); return n + ': ' + (m ? m[1] : '–'); }); });
++  ok(`${w}: ohne die Stunde kein „0/…“ an den Bahnhöfen`, karte.some(q => /nicht gelesen/.test(q)) && karte.every(q => !/: 0\//.test(q)), karte.join(' | ')); ok(`${w}: kein Skriptfehler`, !fehler.length, fehler.join(' | ')); await c.close();
++}
++await b.close(); if (S.zu) await S.zu(); console.log(rot ? rot + ' ROT' : 'ALLES GRÜN'); process.exit(rot ? 1 : 0);
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/direkt-kern.js b/docs/plan-1217/planspiel-direkt-1223/seite/direkt-kern.js
+index bf4bae5340b..e47175858db 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/direkt-kern.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/direkt-kern.js
+@@ -32,17 +32,18 @@ const DIREKTKERN = (() => {
+     const s = 'Stand ' + stand(m.gelesen, jetzt);
+     if (m.verbunden === false) return { k: 'aus', n: 'Verbindung unterbrochen', s: 'Letzter ' + s, x: 'Neueres kann fehlen. Sobald die Verbindung wieder da ist, liest die App alles neu.' };
+     if (m.puls != null && jetzt - m.puls > STUMM) return { k: 'aus', n: 'Keine Nachricht von der App', s: 'Letzter ' + s, x: 'Seit ' + Math.floor((jetzt - m.puls) / 60000) + ' Min. ist nichts angekommen. Neueres kann fehlen.' };
+-    if (m.quelle === 'letzte') return { k: 'alt', n: 'Letzte Lesung', s, x: m.laeuft ? 'Die App liest gerade neu.' : 'Die neue Lesung ist noch nicht da.' };
++    if (m.quelle === 'letzte') return { k: 'alt', n: 'Letzte Lesung', s: s + (m.laeuft ? ' · liest gerade neu' : ''), x: m.laeuft ? 'Die App liest gerade neu.' : 'Die neue Lesung ist noch nicht da.' };
+     return { k: 'direkt', n: 'Direkt', s, x: 'Jede Änderung in der App erscheint hier von selbst.' };
+   }
+-  /* Was hat sich geändert? a, b = Abdruck { fall:{ id:{ n, z, w } }, haus:{ k: Zeichen }, ding:{ k:{ n, z, u } }, fakt:[{ k, l, ort }], zahl:{ name: Wert } } */
++  /* fall: null heißt „nicht gelesen“: Dann ist kein Fall neu oder weg.
++     Was hat sich geändert? a, b = Abdruck { fall:{ id:{ n, z, w } }, haus:{ k: Zeichen }, ding:{ k:{ n, z, u } }, fakt:[{ k, l, ort }], zahl:{ name: Wert } } */
+   function unterschied(a, b) {
+     const l = [], hell = new Set(), ZW = { ok: 'in Ordnung', w: 'wartet', x: 'blockiert', s: 'ruht' };
+     const alt = new Map(); for (const f of a.fakt) alt.set(f.k, (alt.get(f.k) || 0) + 1);
+     for (const f of b.fakt) { const n = alt.get(f.k) || 0; if (n) { alt.set(f.k, n - 1); continue; } l.push({ art: 'eintrag', t: f.l, u: f.z, k: f.ort }); if (f.ort) hell.add(f.ort); }
+     if (l.length > 1) l.reverse();
+-    for (const id in b.fall) { const n = b.fall[id], v = a.fall[id]; if (!v) l.push({ art: 'fall', t: n.n, u: 'Neuer Fall', k: n.ort, fall: id }); else if (v.z !== n.z || v.w !== n.w || v.s !== n.s) l.push({ art: 'fall', t: n.n, u: v.w !== n.w ? 'Jetzt dran: ' + n.w : v.z !== n.z ? 'Vorher ' + (ZW[v.z] || 'offen') + ', jetzt ' + (ZW[n.z] || 'offen') : 'Der Fall ist weitergegangen', k: n.ort, fall: id }); else continue; if (n.ort) hell.add(n.ort); }
+-    for (const id in a.fall) if (!b.fall[id]) { l.push({ art: 'weg', t: a.fall[id].n, u: 'Steht nicht mehr in der Liste der offenen Fälle', k: a.fall[id].ort }); if (a.fall[id].ort) hell.add(a.fall[id].ort); }
++    if (a.fall && b.fall) for (const id in b.fall) { const n = b.fall[id], v = a.fall[id]; if (!v) l.push({ art: 'fall', t: n.n, u: 'Neuer Fall', k: n.ort, fall: id }); else if (v.z !== n.z || v.w !== n.w || v.s !== n.s) l.push({ art: 'fall', t: n.n, u: v.w !== n.w ? 'Jetzt dran: ' + n.w : v.z !== n.z ? 'Vorher ' + (ZW[v.z] || 'offen') + ', jetzt ' + (ZW[n.z] || 'offen') : 'Der Fall ist weitergegangen', k: n.ort, fall: id }); else continue; if (n.ort) hell.add(n.ort); }
++    if (a.fall && b.fall) for (const id in a.fall) if (!b.fall[id]) { l.push({ art: 'weg', t: a.fall[id].n, u: 'Steht nicht mehr in der Liste der offenen Fälle', k: a.fall[id].ort }); if (a.fall[id].ort) hell.add(a.fall[id].ort); }
+     for (const k in b.ding) { const n = b.ding[k], v = a.ding[k]; if (v && v.z !== n.z) l.push({ art: 'ding', t: n.n, u: (n.u ? n.u + ' · ' : '') + 'vorher ' + (ZW[v.z] || '–') + ', jetzt ' + (ZW[n.z] || '–'), k: n.ort, ding: n.i }); }
+     for (const k in b.haus) if (a.haus[k] !== b.haus[k]) hell.add(k);
+     return { l, hell: [...hell], zahl: Object.keys(b.zahl).filter(k => k in a.zahl && a.zahl[k] !== b.zahl[k]) };
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/a3-karte.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/a3-karte.js
+index 387c77b3901..3782ad05030 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/a3-karte.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/a3-karte.js
+@@ -1,7 +1,7 @@
+ /* ---------- Karte ---------- */
+ const UNTEN = new Set(['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'prof.einsatzleiter', 'prof.lnb', 'rk.stoerung', 'bs']);
+ const RANG = ['zw.tuerme', 'prof.einsatzleiter', 'bs', 'prof.fuhrpark', 'prof.unterkunft', 'prof.material', 'prof.lnb', 'prof.mitarbeiter', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'prof.chefin', 'prof.projektmanager', 'prof.statistiker', 'prof.fahrgemeinschaft', 'prof.qm', 'prof.verwaltung', 'prof.kraftstoff', 'prof.teamleiter', 'ort.kanal', 'prof.sakra', 'prof.master', 'rk.stoerung', 'org.voraus', 'org.sim', 'org.vorschlag', 'org.sinne', 'org.haende', 'org.stimme', 'org.gedaechtnis', 'prof.lohn', 'netz', 'kat', 'ort.fenster', 'ort.zeit', 'ort.umsetzung'];
+-const DEIN = () => oid(S.profil), kett = k => ({ n: +(k || '0')[0], a: (k || '')[1] || '' }), AKTIV = BS.map((b, i) => i).filter(i => BS[i].j), durch = i => i === 2 && (S.live || S.modus === 1) ? zugesagt(S.live ? S.live.i : S.vf) : DATEN.bahn[i][2].length, GES = DATEN.bahn[0].reduce((n, r) => n + r.length, 0), /* Schichten, von denen dieser Bahnhof nichts gelesen hat (sagt die App selbst, dass sie ihn nicht liest: alle) */ ungelesen = i => { const b = RE.sh.b[i] || {}; return /nicht gelesen/.test(b.x || '') ? GES : ((b.wo || []).find(q => q[0] === 'nicht gelesen') || [0, 0])[1]; };
++const DEIN = () => oid(S.profil), kett = k => ({ n: +(k || '0')[0], a: (k || '')[1] || '' }), AKTIV = BS.map((b, i) => i).filter(i => BS[i].j), durch = i => i === 2 && (S.live || S.modus === 1) ? zugesagt(S.live ? S.live.i : S.vf) : DATEN.bahn[i][2].length, GES = DATEN.bahn[0].reduce((n, r) => n + r.length, 0), /* Schichten, von denen dieser Bahnhof nichts gelesen hat (sagt die App selbst, dass sie ihn nicht liest: alle) */ ungelesen = i => { const b = RE.sh.b[i] || {}; return /nicht gelesen/.test(b.x || '') || (UNGELESEN.has('stunde') && !durch(i)) /* ohne die Stunde ist eine 0 keine gezählte 0 */ ? GES : ((b.wo || []).find(q => q[0] === 'nicht gelesen') || [0, 0])[1]; };
+ const zahlHaus = {}; for (const h in HAUS) if (HAUSVON[HAUS[h].o] && !/^(bs|ma|g\d|bed|mod)/.test(h)) zahlHaus[HAUS[h].o] = Math.max(zahlHaus[HAUS[h].o] || 0, h === 'finanzen' && HAUS[h].o === 'prof.chefin' ? 0 : HAUS[h].r.reduce((a, r) => a + r[3].filter(d => OBJ[d].z === 'x').length, 0));
+ /* BEW: was meine Dateien erst ganz am Ende anmelden können (ACT, LEGX und PRUEF entstehen in späteren Dateien). teile/d4-eingabe.js ruft sie. */
+ const BEW = [];
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/e1-direkt.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/e1-direkt.js
+index 96bbf32931c..9e25029b5f8 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/e1-direkt.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/e1-direkt.js
+@@ -3,20 +3,22 @@
+    Haken: zband() und werte() (Funktionen, werden hier umhüllt) · ACT.dstand, ACT.dneu, ACT.dnimm, ACT.dwas · BUEHNE (direkt-bauen.py setzt sie an den Anfang).
+    Neues in S braucht nichts: sicht() nimmt alles mit, was sich als Text schreiben lässt. Wer eine STELLE in einer Liste merkt (Person, Baustelle, Ding), trägt sie in STELLEN ein. */
+ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
+-  const K = DIREKTKERN, ICH = window; let M = BUEHNE.meta(ICH), NEUES = null, WAS = null, FEHL = null, tasten = 0, hellBis = 0, hellZahl = [];
++  const K = DIREKTKERN, ICH = window; let M = BUEHNE.meta(ICH), NEUES = null, WAS = null, FEHL = null, GESUCHT = null, tasten = 0, hellBis = 0, hellZahl = [];
+   /* ---------- Stellen in den Listen: über den Namen wiederfinden ---------- */
+   const SL = { ma: K.schluessel(MA, m => m.n), bs: K.schluessel(BS, b => b.n), obj: K.schluessel(OBJ, o => o.a + '|' + o.n + '|' + o.u), fakt: K.schluessel(FAKT, f => f.tag + '|' + f.z + '|' + f.l) };
+   const WO = {}; for (const k in SL) WO[k] = new Map(SL[k].map((q, i) => [q, i]));
+   const raus = (k, i) => (SL[k][+i] == null ? null : SL[k][+i]), rein = (k, s) => (s != null && WO[k].has(s) ? WO[k].get(s) : -1);
+   const ortRaus = h => { const m = /^(bs|ma)\.(\d+)$/.exec(h || ''); return m ? m[1] + '=' + raus(m[1], m[2]) : h || ''; }, ortRein = h => { const m = /^(bs|ma)=([^]*)$/.exec(h || ''); if (!m) return h && (O[h] || HAUS[h]) ? h : ''; const i = rein(m[1], m[2]); return i < 0 ? '' : m[1] + '.' + i; };
+   const kopie = x => { try { return JSON.parse(JSON.stringify(x)); } catch (e) { return undefined; } };
++  /* Ohne gelesene Fälle ist die Liste leer, aber niemand hat einen Fall erledigt: Das sagt die Seite, und den gesuchten Fall gibt sie an die nächste Lesung weiter. */
++  const ohneFaelle = () => (typeof UNGELESEN !== 'undefined' && UNGELESEN.has('faelle')) || M.ng.some(q => /^Fälle\b/.test(q.was));
+   /* ---------- Die Ansicht mitgeben ---------- */
+   const NICHT = new Set(['scale', 'ox', 'oy', 'live', 'tour', 'bezug', 'merk', 'fall', 'haus', 'ding', 'karte', 'vf', 'tag', 't', 'ein', 'opt', 'wert', 'schock', 'zi', 'zk', 'fv', 'woche', 'wo']);
+   function sicht() {
+     const s = {}; for (const k in S) if (!NICHT.has(k)) { const x = kopie(S[k]); if (x !== undefined) s[k] = x; }
+     const f = FALLE(S.fall), d = /^(\d+):(\d+)$/.exec(S.ding || ''), rd = S.haus && HAUS[S.haus] ? HAUS[S.haus].r : null, a = document.activeElement;
+     const mb = (o, k) => Object.keys(o).map(i => raus(k, i)).filter(q => q != null);
+-    return { s, fall: S.fall, fallN: f ? f.karte[0] : '', stufe: f ? stufe() : 0, bei: f ? S.t - stufe() * DAU : 0, jetzt: !!f && stufe() === f.j, haus: ortRaus(S.haus), ding: d && rd && rd[d[1]] && rd[d[1]][3][d[2]] != null ? raus('obj', rd[d[1]][3][d[2]]) : null, karte: S.karte >= 0 ? raus('obj', S.karte) : null,
++    return { s, ...(!f && GESUCHT || { fall: S.fall, fallN: f ? f.karte[0] : '', stufe: f ? stufe() : 0, bei: f ? S.t - stufe() * DAU : 0, jetzt: !!f && stufe() === f.j }), haus: ortRaus(S.haus), ding: d && rd && rd[d[1]] && rd[d[1]][3][d[2]] != null ? raus('obj', rd[d[1]][3][d[2]]) : null, karte: S.karte >= 0 ? raus('obj', S.karte) : null,
+       vf: S.vf >= NF - 1 ? null : raus('fakt', S.vf), merk: kopie(S.merk), kam: { an: KAM.an, hand: KAM.hand },
+       an: { ab: mb(AN.ab, 'ma'), aus: mb(AN.aus, 'ma'), fz: mb(AN.fz, 'obj'), kmh: AN.kmh === TEMPO() ? null : AN.kmh, ohnePreis: AN.ohnePreis, bett: AN.geld.bett, km: Object.entries(AN.geld.km).map(([k, v]) => { const [m, b] = k.split('|'); return [raus('ma', m), raus('bs', b), v]; }), weg: AN.genommen.length, titel: AN.genommen.map(g => g.kurz + ': ' + g.titel) }, prot: kopie(PROT.l) || [],
+       einst: typeof EINST !== 'undefined' && EINST.st ? { st: kopie(EINST.st), P: kopie(EINST.P) } : null,
+@@ -26,7 +28,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
+   function stelle(v) {
+     let hin = ''; Object.assign(S, v.s); const f = FALLE(v.fall);
+     if (f && (S.profil === 'lo' || faelle().includes(f))) { S.fall = f.id; const n = v.jetzt ? f.j : Math.min(v.stufe, f.s.length - 1); S.t = n * DAU + Math.min(v.bei, DAU - .03); }
+-    else { const l = faelle(); S.folgen = 0; if (l.length) { S.fall = l[0].id; S.t = l[0].j * DAU + .02; } if (v.fallN) hin = `„${v.fallN}“ steht nicht mehr in der Liste der offenen Fälle. Hier ist der nächste.`; }
++    else { const l = faelle(); S.folgen = 0; if (l.length) { S.fall = l[0].id; S.t = l[0].j * DAU + .02; } if (v.fallN && ohneFaelle()) { hin = `Die Fälle sind gerade nicht gelesen. Wie es mit „${v.fallN}“ steht, ist im Moment nicht bekannt.`; if (!l.length) GESUCHT = { fall: v.fall, fallN: v.fallN, stufe: v.stufe, bei: v.bei, jetzt: v.jetzt }; } else if (v.fallN) hin = `„${v.fallN}“ steht nicht mehr in der Liste der offenen Fälle.` + (l.length ? ' Hier ist der nächste.' : ''); }
+     S.vf = v.vf == null || rein('fakt', v.vf) < 0 ? NF - 1 : rein('fakt', v.vf); { const i = TAGL.findIndex((q, k) => k === TAGL.length - 1 || TAGL[k + 1].i > S.vf); S.tag = i; }
+     S.haus = ortRein(v.haus); if (v.haus && !S.haus) { S.nah = 0; hin = hin || 'Der Ort, den du offen hattest, steht nicht mehr im Plan.'; }
+     if (S.haus) { const r = HAUS[S.haus].r; S.raum = Math.max(0, Math.min(S.raum, r.length - 1)); const d = v.ding == null ? -1 : rein('obj', v.ding); S.ding = ''; if (d >= 0) for (let i = 0; i < r.length && !S.ding; i++) { const q = (S.raum + i) % r.length, k = r[q][3].indexOf(d); if (k >= 0) { S.raum = q; S.ding = q + ':' + k; S.seite = Math.floor(k / 60); } } if (!S.ding) S.seite = Math.min(S.seite, Math.floor(Math.max(0, r[S.raum][3].length - 1) / 60)); }
+@@ -43,7 +45,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
+   function abdruck() {
+     const z = r => r.map(q => { const n = { ok: 0, w: 0, x: 0, s: 0 }; for (const d of q[3]) n[OBJ[d].z] = (n[OBJ[d].z] || 0) + 1; return n.ok + '.' + n.w + '.' + n.x + '.' + n.s; }).join('/');
+     const a = { fall: {}, haus: {}, ding: {}, fakt: FAKT.map((f, i) => ({ k: f.tag + '|' + f.z + '|' + f.l, l: f.l, z: f.tag + ' ' + f.z + ' Uhr', ort: ortRaus(f.b >= 0 ? 'bs.' + f.b : HORT(f.nach)) })), zahl: {} };
+-    for (const f of FALL) a.fall[f.id] = { n: f.karte[0], z: f.z, w: f.wer, s: f.j + '/' + f.s.length, ort: ortRaus(f.f.b >= 0 ? 'bs.' + f.f.b : oid(f.ort)) };
++    if (ohneFaelle()) a.fall = null; else for (const f of FALL) a.fall[f.id] = { n: f.karte[0], z: f.z, w: f.wer, s: f.j + '/' + f.s.length, ort: ortRaus(f.f.b >= 0 ? 'bs.' + f.f.b : oid(f.ort)) };
+     for (const h in HAUS) { if (HAUS[h].modul) continue; const k = ortRaus(/^(bs|ma)\./.test(h) ? h : HAUS[h].o); a.haus[k] = (a.haus[k] || '') + h.replace(/\.\d+$/, '') + ':' + z(HAUS[h].r) + ';'; }
+     OBJ.forEach((o, i) => { const w = WOLIEGT.get(i); a.ding[SL.obj[i]] = { n: o.n, u: o.u, z: o.z, ort: ortRaus(w ? (/^(bs|ma)\./.test(w[0]) ? w[0] : HAUS[w[0]].o) : ''), i: SL.obj[i] }; });
+     document.querySelectorAll('#werte .wert').forEach(w => { a.zahl[w.querySelector('small').textContent] = w.querySelector('b').textContent; }); return a;
+@@ -87,7 +89,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
+     alterSetzen: () => alterSetzen(), frei, sicht, abdruck,
+     lage: (m, neues) => { M = m; NEUES = neues; if (window.FERTIG) zband(); },
+     zeig: (v, war) => { M = BUEHNE.meta(ICH); let hin = ''; if (v) { hin = stelle(v); if (typeof VOLL !== 'undefined' && VOLL.echt()) VOLL.war = true;   /* Escape führt auch nach dem Tausch hinaus */ kopf(); malen({ alles: true });
+-      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war) { const u = K.unterschied(war, abdruck()); WAS = u; if (u.hell.length || u.zahl.length) leuchten(u); } zband(); if (hin) toast(hin); wecken(); },
++      if (v.woche && typeof WOCHE !== 'undefined' && WOCHE.da()) { const i = ZUSATZ.woche.w.findIndex(w => w.von === v.woche.von); if (i >= 0) { S.wo = ortRein(v.woche.wo); WOCHE.geh(i); } else hin = 'Diese Woche liegt nicht mehr in den gelesenen Wochen.'; } $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war) { const u = K.unterschied(war, abdruck()); WAS = u; if (u.hell.length || u.zahl.length) leuchten(u); } zband(); if (hin) toast(hin, null, ohneFaelle() ? 'w' : undefined); wecken(); },
+     fokus: q => { const x = q && document.querySelector(q); if (x) x.focus({ preventScroll: true }); },
+     gescheitert: g => { FEHL = g; zband(); }, nachricht: d => {
+       if (d.art === 'autopilot' && typeof AUTO !== 'undefined' && AUTO.lesung) { AUTO.fragen = () => { BUEHNE.anApp({ art: 'lesen' }); }; if (d.mensch) AUTO.mensch(d.mensch); if (d.lesung) AUTO.lesung(d.lesung); return; }

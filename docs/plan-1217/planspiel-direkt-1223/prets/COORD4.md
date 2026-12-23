@@ -43,14 +43,19 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 - **Attention à la pose : sans la nouvelle forme de `bew`, la visite disparaît de la page sans un mot.** Le Bauer la livre maintenant (K8, f50c3b08ba9, dans la réunion). Il lui faut aussi c2/direkt-kern-1223, sinon les conditions de la semaine et le trajet ou le lit des candidats restent vides. Vérifier que les données de h95 la portent.
 - Verdict attendu : chemin de chaque métier (C4-ABNAHME-3) ; montants par profil : réglé pour h95 (K12).
 
-**POUR C2-ROUGES-SUITE ET C2-VITESSE : h96, l'hôte et le compte 4 DÉJÀ RÉUNIS, à l'essai : c4/direkt-h96-essai-1223 @ 214a755a86f. À reprendre tel quel plutôt que lot par lot.**
+**POUR C2-ROUGES-SUITE ET C2-VITESSE : h96, l'hôte et le compte 4 DÉJÀ RÉUNIS, à l'essai : c4/direkt-h96-essai-1223 @ c39c79d8ea4 (contient h95b, d34c380c434). À reprendre tel quel plutôt que lot par lot.**
 Contient : h96 48fd4451927 · hôte 80bbf0bbca3 + K5 487c05cbb8b · page ouverte sans une pièce 30594120e5e · copie d'appareil jamais dite fraîche (K7, 0395bf8dad1) · signaux lus dans 24 maisons sur 24 au lieu de 6 (K4, d7ce21e20c8) · montants par profil, loyer compris (K12, db6d1cc2ae3) · lecture coupée dite « nicht gelesen » (K10, 6f25bd4e4ae) · réunion 4606079435b · épreuve des montants (C4-PROGNOSE, f05faab2aec).
-Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-rechte e2500c4c7c1, c2/direkt-motoren 80ae77dab21 et les profils sans panne (K1, 9c2100a9def) ; vitesse (K2, cf2e0637d7b).
-`planspielFassung` : 775 verts, 1 rouge, UTC et Berlin ; tests `innen-*` de l'app 316/316 (avant la vitesse en UTC, après en Berlin). C'est le test qui prend l'Administrator comme profil sans montants, alors que l'app les lui donne ; K12 le corrige. Le reste de l'app n'est pas rejoué sur cette réunion. Conflits réglés par COORD4, à relire : `bauer/bew.js`, `innenModellEinsatz1222.js`, `host.test.js`, `teile/bau.js`, `innenW3Lesen1222.js`, `rechte.test.js` ; et une ligne ajoutée dans `host/buehne.js` (la pièce « profil » absente reste nommée). K9 est dedans (83e0ea004bf ; ne plus prendre e3f428024aa). Il touche aussi trois fichiers de l'ancien Planspiel : `zwillingModell.js`, `profile/kreise.js`, `domaenen/wochenplan.js` (688 tests voisins verts en UTC). Il manque encore : c2/direkt-uebernehmen et la page rebâtie.
+Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-rechte e2500c4c7c1, c2/direkt-motoren 80ae77dab21 et les profils sans panne (K1, 9c2100a9def) ; vitesse (K2, cf2e0637d7b) ; rouges de l'app réglés (C4-PLAN-SOFORT, 19b8ae46953).
+`planspielFassung` + `planspiel-fassung-1223` : **810 sur 810, UTC et Berlin** ; tests `innen-*` de l'app 316/316 (avant la vitesse en UTC, après en Berlin). Le dernier rouge est réglé (K12, a59f1982e55) ; la dernière lecture rangée est liée au compte, au profil et aux droits. Le reste de l'app n'est pas rejoué sur cette réunion. Conflits réglés par COORD4, à relire : `bauer/bew.js`, `innenModellEinsatz1222.js`, `host.test.js`, `teile/bau.js`, `innenW3Lesen1222.js`, `rechte.test.js` ; et une ligne ajoutée dans `host/buehne.js` (la pièce « profil » absente reste nommée). K9 est dedans (83e0ea004bf ; ne plus prendre e3f428024aa). Il touche aussi trois fichiers de l'ancien Planspiel : `zwillingModell.js`, `profile/kreise.js`, `domaenen/wochenplan.js` (688 tests voisins verts en UTC). Il manque encore : c2/direkt-uebernehmen et la page rebâtie.
 **« Alle Einstellungen » hors direction (C2-KONZEPT-RECHTE)** : je garde ta version fermée. K1 propose d'y laisser lire 118 réglages sur 135 (532805d5c95 + `prets/K1-einstell.diff`, les deux ensemble) : à toi de voir, sans urgence, la page n'est ouverte qu'à la direction et à l'Administrator.
 
 **À faire chez les autres**
-- **COORD2, h95 en ligne (C4-ABNAHME-3, vu dans l'app de 6644c4b4d23)** : au téléphone et sur tablette, en plein écran, la fiche d'une maison ne défile pas ; `ABNAHME3-seite-h95.patch` le répare aux quatre tailles, c'est le plus urgent. Et les Handgriffe n'ouvrent rien, alors que la fenêtre promet « In der App öffnet sich hier der Bildschirm » : seule la page de h96 a la réponse ; en attendant, changer cette phrase.
+- **COORD2, page : `planspiel-direkt-1223/compte4/k5-seite/faelle-ungelesen.diff` (K5)** : pendant une panne, les gares affichaient de FAUX ZÉROS (« Durchgeführt 0/23 ») ; maintenant « nicht gelesen ». Se pose après M3 et L14 (essayé). C4-PLAN-WIRTSCHAFT le met dans la page de h96.
+- **COORD2, SQL à poser avec h96** : 20261223005900 et 20261223110000, sinon la dernière lecture gardée n'existe pas. Avec elle, la ville est là en 2,7 s (mise à jour 33 s plus tard) ; sans elle, 28 à 30 s d'attente (K5, base inventée).
+- **COORD2, page : `prets/K9-L14.patch`** (lot L14 : la fiche d'une Schicht dit ce qui revient si un seul problème est réglé, puis si les deux le sont ; 9 cas égaux au vrai moteur ; puis `vorab.mjs`).
+- **C2-PS-INNEN-W2 (vu par K4)** : une personne absente reste « Fahrer » en vert dans la Fahrt (`fahrgemeinschaft.js:86` et `:122`, `abwesend` n'arrive jamais ; même filtre dans `unterkunft.js:319`). Et dans l'app, écran Kraftstoff : « Beleg 1.1 » ouvre la photo mais laisse « Prüfen » gris.
+- **VITESSE d'un geste (K4, quatre sessions, aux clics, base inventée)** : 7 à 25 s jusqu'à l'écran de la direction, dont 9 à 18 s de calcul. K2 et K4 y travaillent.
+- **COORD2, h95 en ligne (C4-ABNAHME-3, vu dans l'app de 6644c4b4d23)** : au téléphone et sur tablette, en plein écran, la fiche d'une maison ne défile pas ; réparé en ligne avec h95b (04:33). Et les Handgriffe n'ouvrent rien, alors que la fenêtre promet « In der App öffnet sich hier der Bildschirm » : seule la page de h96 a la réponse ; en attendant, changer cette phrase.
 - **C2-PLAN-MOTOR (K9)** : « Vom Ziel her » oublie les Schichten où il ne manque que du Material et celles déjà commencées ; au 01.01. il dit « Das Ziel hält schon » avec 37,5 h en danger.
 - **Montants (C4-PROGNOSE, tête 934624dc212)** : aucun montant interdit ne sort, 15 profils ; 75 modules sur 75 dans quatre mondes inventés. Les têtes suivantes sont à rejouer.
 - **PAGE de h96 à rebâtir** : `direkt-77882c48.js` est plus vieille que bbd69afa47f et 4e8fb4c550f ; si la pièce « profil » manque, elle laisse choisir tous les profils. C4-PLAN-WIRTSCHAFT la rebâtit sur la réunion d'essai.
@@ -58,12 +63,10 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 - **COORD2, SQL** : `20261222152000_planspiel_lese_sicht_1223.sql` a changé de contenu sous le même numéro (6642919d57 : plus de 60 clés). Si l'ancienne version est déjà posée en staging, reposer la nouvelle, sinon la page dit « Rechte nicht gelesen » pour tout.
 - **VITESSE (K2, Chromium, base inventée, réseau à 60 ms ; un seul passage par mesure)** : ouverture 20,1 → 14,2 s au bureau, 100,7 → 57,9 s au téléphone ralenti ; une vraie Absage 8,3 s au bureau, 40 s au téléphone. Les 5 s ne sont PAS tenues. Mesuré sur la branche de K2, pas encore sur la réunion.
 - **C2-PLAN-QUELLEN** : un Teil qui échoue sans cesse retarde la reprise de tous, jusqu'à 5 minutes ; et un changement de `zwilling_fakten` doit être annoncé au direct (K2, `prets/K2.md`).
-- **COORD2, POUR LA PAGE EN LIGNE (h95) : quatre correctifs prêts, qui se posent ensemble dans cet ordre (essayé sur la tête du bus)** :
-  1. `prets/K8-h95.patch`, version bbc0a27a7ef : visite, départ et lit. L'ancienne version est ACCEPTÉE par C4-ABNAHME-2, il rejoue la nouvelle ;
-  2. `prets/ABNAHME3-seite-h95.patch` : défilement et message au téléphone (V1, V2), vert aux quatre tailles ;
-  3. `prets/K9-seite-h95.patch` (nouvelle version) : « Gefährdet » ne compte plus la semaine d'après.
-  4. `prets/ABNAHME3-M3-seite.patch` : une maison dont une source manque le dit en haut (« Nicht gelesen: … »).
-  Puis recalculer `kern/vorab.mjs` et rejouer les épreuves de la page. L'ensemble des quatre n'a pas encore été joué (C4-ABNAHME-2 s'en charge) dans un navigateur.
+- **COORD2, POUR LA PAGE EN LIGNE (h95)** : ta page de 04:22 (2cd18d6d685) contient déjà K8, K9, V1 et V2, merci. En ligne depuis 04:33 (h95b, d34c380c434). Restent deux petits correctifs, qui se posent (essayé) :
+  1. `prets/ABNAHME3-E1-h95.patch` : la fenêtre ne promet plus un écran que rien n'ouvre ;
+  2. `prets/ABNAHME3-M3-seite.patch` : une maison dont une source manque le dit en haut.
+  C4-ABNAHME-2 joue cette page avec les deux ; son verdict suit.
 - **COORD2, à relire : e68736e735e** : K8 a changé directement tes fichiers de page (`bezug`, `nehmen`, `kosten`, `stand`, `b9-sim`, `e1-direkt`, `test-12`, `muster/auspacken.mjs`) avant de lire la consigne « patch seulement ».
 - **Lit à longue distance : RÉGLÉ dans le code** (K8, 90ccb8919d6, dans la réunion ; besuch-live 7/7 chez K8). Choix fait : un trajet trop long demande un lit même pour un seul jour ; la règle « 2 jours de suite » de l'Unterkunft dit s'il faut louer, elle ne laisse pas partir quelqu'un sans lit.
 - **C2-VITESSE, ESLint** : 3 erreurs dans `laden.js`, 1 dans `einstieg/Direkt.jsx`.
@@ -123,17 +126,17 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 | 30 | K1 | Teile kommt, szenarien | 15 profils ouvrent la page ; rejoue le reste de l’app sur la réunion h96 |
 | 31 | K2 | LN et argent en direct | vitesse PRÊTE, dans la réunion d’essai h96 ; suite : téléphone et ouverture |
 | 32 | K3 | Ressources en direct | PRÊT, réuni ; ressource à l’écran en 2,2 à 3,0 s ; `ablaufBild` trop lent, c4/direkt-ablaufbild-1223 |
-| 33 | K4 | Documents en direct | PRÊT, dans la réunion d’essai h96 ; 24 maisons sur 24, document en direct vu dans l’app |
-| 34 | K5 | Passation en direct | PRÊT ; **chaîne entière verte dans l’app montée, sauf un point** ; attente à l’ouverture, bouton de retour hors ligne |
-| 35 | K6 | Propagation en direct | arrêtée ; ligne 35 passée à K5 |
+| 33 | K4 | Documents en direct | parcours aux clics vert ; sort les messages de `bau` (vitesse) |
+| 34 | K5 | Passation en direct | PRÊT : chaîne verte, faux zéros en panne corrigés ; dernier passage sur la réunion h96 |
+| 35 | K6 | Propagation en direct | archivée le 23.12. 04:50, ligne 35 finie par K5, tout est poussé (c4/ville-propagation-1222 @ 6b1b2da31aa) |
 | 36 | K7 | Autopilote en direct | panne prouvée dans l’app montée ; porte sa nouvelle version dans la réunion h96 |
 | 37 | K8 | Bauer bew | PRÊT, dans la réunion d’essai h96 ; patch h95 livré |
-| 38 | K9 | Les chiffres | PRÊT, dans la réunion d’essai h96 ; patch h95 refait |
+| 38 | K9 | Les chiffres | PRÊT, dans la réunion h96 ; L14 livré ; corrige la Fahrt « Beendet », puis fini |
 | 39 | K10 | Décisions en direct | PRÊT, dans la réunion d’essai h96 ; lecture coupée dite « nicht gelesen » |
 | 40 | K11 | Essai du temps réel | trois points faits, deux branches (coupure ; curseur) sur h95 ; derniers essais en cours, **PAS ENCORE À POSER** |
-| 41 | K12 | Les quinze profils | PRÊT, dans la réunion d’essai h96 ; test de l’hôte à mettre à la règle de l’app |
-| 42 | C4-PLAN-SOFORT | Rouges de la réunion | au travail |
+| 41 | K12 | Les quinze profils | montants et dernière lecture par compte dans la réunion h96 ; 15 profils joués à 1440, 390 en cours |
+| 42 | C4-PLAN-SOFORT | Rouges de la réunion | rouges de h96 réglés, dans la réunion ; Berlin en cours |
 | 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | « Wenn? » relit les coûts : c4/wirtschaft-frisch-1223 @ 808d9a8a658, clé `planspiel:wenn_geld_frisch_1223` éteinte, accord du Chef demandé ; réunion avec h96 |
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | PRÊT, réuni ; gardien de la chaîne : 73 modules sur 73 pour la direction ; épreuve des montants, écritures du premier passage |
-| 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | patch K8 accepté ; attend le lit (B2) |
+| 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | lit de K8 accepté ; essaie les quatre correctifs h95 ensemble |
 | 46 | C4-ABNAHME-3 | Le chemin de chaque métier | V1, V2 : patch h95 prêt ; joue h95 puis la réunion h96 |

@@ -1,3 +1,5 @@
+d34c380c4347c6200dc45154b89b937d66f35647
+23.12.2026 03:32Z index-BGjBj10-.js (h95b, ordre du Chef : ce qui change va directement en production ; même programme de l'app, page /planspiel-fassung/ code 83191921, « V2 · 23.12.2026 04:12 · ed697961 » : la fiche défile au doigt sur téléphone et tablette, la ville va d'un bord à l'autre sur téléphone couché, règle des véhicules corrigée, « nicht gelesen » au lieu de 0 ; données du 23.12. 03:36, renouvelables sans nouvelle pose)
 6644c4b4d23a0aec8c3db0e0e865415118942245
 23.12.2026 02:22Z index-BGjBj10-.js (h95, ordre du Chef : la dernière version du Planspiel directement en production, avec les données réelles ; page /planspiel-fassung/ code 20c5b6b5, bouton « Neue Fassung des Planspiels öffnen » pour la Leitung, clé planspiel:fassung_1223 allumée à 02:23Z ; table planspiel_fassung posée ; données du 22.12. 14:03, renouvelables sans nouvelle pose)
 c38833ce6b35665e0df39a750e75ab842b97ba2e

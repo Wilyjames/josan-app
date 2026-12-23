@@ -24,12 +24,26 @@ function innen(dach) {
 }
 const DI = { schlaf: 'bed', wagen: 'car', bus: 'bus', bett: 'bed', mensch: 'user', helm: 'site', blatt: 'doc', beleg: 'receipt', rechnung: 'money', brief: 'mail', foto: 'camera', mappe: 'book', ausweis: 'shield', paket: 'stock', funk: 'radio', weste: 'shield', leiter: 'tool', horn: 'bell', werkzeug: 'tool', schluessel: 'key', plan: 'flag', signal: 'warn', schild: 'shield', schicht: 'clock', uhr: 'clock', hand: 'hand', bau: 'site' };
 const INHN = ['Abläufe', 'Signale', 'Handgriffe', 'Fenster', 'Teile des Zwillings'], FRAGN = ['Was ist geplant?', 'Was ist getan?', 'Was beweist es?', 'Was fehlt?', 'Was ist zu tun?'], ABN = new Map((AB ? AB.k : []).map((q, i) => [q[0], i])), SIN = new Map((SI ? SI.l : []).map((q, i) => [q[0], i]));
+/* Mehrere Probleme auf einer Schicht: was zurückkommt, wenn nur eins gelöst ist. Die Zahlen kommen aus der Rechnung der Woche (rechner.js), hier wird nur die Schicht gefunden. */
+const WOCHZU = new WeakMap(), TAGVON = m => new Date(m * 60000).toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' });
+function schichtDerWoche(o, d) {
+  const w = o.a === 'schicht' ? R.woche() : null; if (!w || !w.gelesen || !w.woche) return null;
+  let m = WOCHZU.get(w); if (!m) { m = new Map(); w.woche.forEach(s => { const k = s.b + '|' + TAGVON(s.von); m.set(k, m.has(k) ? null : s); if (s.o >= 0) m.set(s.o, s); }); WOCHZU.set(w, m); }   /* zwei Schichten am selben Tag: nicht raten */
+  const b = o.l.filter(x => typeof x === 'string' && x.startsWith('bs.')), t = /\d\d\.\d\d\.\d{4}/.exec(o.u + ' ' + o.n); return m.get(d) || (b.length === 1 && t && m.get(b[0].slice(3) + '|' + t[0])) || null;
+}
+function nurEinsT(o, d) {
+  const s = schichtDerWoche(o, d), q = s && s.bis > ZUSATZ.kern.jetzt ? s.nur : null; if (!q) return '';
+  const best = Math.max(...q.je.map(x => x[1])), zwei = q.je.length === 2;
+  return `<h4>${['', '', 'Zwei', 'Drei', 'Vier'][q.je.length] || q.je.length} Probleme auf dieser Schicht</h4>` + q.je.map(([t, n]) => `<div class="frz"><small>Nur das gelöst: ${t}</small><span style="color:${n ? C.mint : C.rot}">${n ? stdM(n) + ' kommen zurück' : 'Keine Stunde kommt zurück'}</span></div>`).join('')
+    + `<div class="frz"><small>${zwei ? 'Beides' : 'Alles'} gelöst</small><span style="color:${C.mint}">${stdM(q.alle)} kommen zurück</span></div><p>${best ? 'Eine Lösung allein bringt höchstens ' + stdM(best) + ' zurück.' : 'Eine Lösung allein reicht nicht: Das Team kann erst los, wenn ' + (zwei ? 'beides' : 'alles') + ' gelöst ist.'}</p>`;
+}
 /* eine echte Sache mit allem, was die App über sie weiß */
 function karteDing(d, wo) {
   const o = OBJ[d], z = TC[o.z], lk = [...new Set(o.l)].slice(0, 10), n = x => typeof x === 'number' ? [OBJ[x].n, DI[OBJ[x].a] || 'doc', TC[OBJ[x].z], `data-ziel="${x}"`] : x.startsWith('bs.') ? [BS[+x.slice(3)].n, 'site', '#ffb547', `data-do="haus:${x}"`] : [MA[+x.slice(3)].n, 'user', TC[MA[+x.slice(3)].z], `data-do="haus:${x}"`];
   let h = `<div class="split">${chip(TW[o.z], z)}<button class="mini" data-do="dingZu" aria-label="Schließen">${ico('close')}</button></div><div class="dkopf">${Haus.stueck(o.a, o.z, o.a === 'schicht' ? SCHILD(o) : o.n, o.a === 'schicht' ? 104 : 74)}<span><strong>${o.n}</strong><small>${o.u}</small></span></div>${o.g ? `<p>${o.g}</p>` : ''}`;
   const kv = [['Dran', o.v], ['Frist', o.f.replace(/^Frist: /, '')], ['Stunden', o.s == null ? '' : std(o.s)], ['Liegt in', wo]].filter(q => q[1]); h += `<div class="kv">${kv.map(([a, b]) => `<span><small>${a}</small><b>${b}</b></span>`).join('')}</div>`;
   if (o.b.length) h += `<h4>Bedingungen</h4><div class="bedl">${o.b.map(q => `<span style="--t:${TC[q[1]]}"><i></i>${q[0]}${q[2] && q[1] !== 'ok' && q[1] !== 's' ? ` <small>${q[2]}</small>` : ''}</span>`).join('')}</div>`;
+  h += nurEinsT(o, d);
   if (o.w.length) h += `<h4>${o.ab != null || o.a === 'uhr' ? 'Schritte' : 'Weg der Stunde'}</h4><div class="wegz">${o.w.map((q, i) => `<span style="--t:${TC[q[2]]}"><i>${i + 1}</i><b>${q[0]}</b><small>${q[1]}</small></span>`).join('')}</div>`;
   if (o.q) h += o.q.map((q, i) => q ? `<div class="frz"><small>${FRAGN[i]}</small><span>${q}</span></div>` : '').join('');
   if (o.ab != null) { const f = AB.k[o.ab][3], a = AB.f.filter(q => q[1] === o.ab).slice(0, 6); if (f.length) h += `<h4>Löst danach aus</h4><div class="dinge ohne">${f.slice(0, 8).map(i => `<button data-ziel="${ABO[i]}" style="--t:${C.blau}">${ico('route')}${AB.k[i][0]}</button>`).join('')}</div>`; if (a.length) h += `<h4>Wird ausgelöst von</h4><div class="dinge ohne">${a.map(q => `<button data-ziel="${ABO[q[0]]}" style="--t:${C.blau}">${ico('route')}${AB.k[q[0]][0]}</button>`).join('')}</div>`; }

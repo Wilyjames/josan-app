@@ -1,6 +1,19 @@
-EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ c51dc5e8197 · **le direct marche de bout en bout dans l'app montée, en 12 à 16 s au dernier passage, au lieu de 5** · gestes de la page seule 18/18 à 1440 et 390
+EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ 1ef256a622f · **le direct marche de bout en bout dans l'app montée, en 12 à 19 s aux deux derniers passages, au lieu de 5** · gestes de la page seule 18/18 à 1440 et 390
 
-## Dernier passage (23.12., 03:43 à 03:52) : h96 @ 77d1bd000a4, sa propre page, plus hôte @ 5d5cace7ea9, bau @ e1096e3e8b9 et lauf-serveur @ bc74e235553
+## Deux derniers passages (23.12., 04:22 à 04:42) : h96 @ 48fd4451927, plus hôte @ 80bbf0bbca3 et bau @ 7d647f545d0 (arbre local, jamais poussé)
+| Quoi | 1440 (12/16, puis 13/16) | 390 (12/16, puis 14/16) |
+|---|---|---|
+| Zusage → lisible | **18,3 s**, puis **13,5 s** | **11,9 s**, puis **19,2 s** |
+| Absage → lisible | **13,4 s**, puis **19,1 s** | **17,2 s**, puis **16,2 s** |
+| « Neue Daten sind da » pendant une Probe, en moins de 5 s | ROUGE, ROUGE | ROUGE, vert |
+| Panne dite par la page | 24 s, 24 s | 21 s, 41 s |
+| Tête de la ville libre pendant la panne (**D4, FERMÉ** par l'hôte : la page commence sous la barre) | vert | vert |
+| Tout le reste | vert | vert |
+
+- **Le nouveau `bau` ne se voit pas dans le temps total sur ce banc** : après une Zusage, `quellen` 7,8 s, `einzel` 15,2 s, `bau` 25,7 s, `haeuser` (D1) 25,7 s, `rest` (D2) 28,0 s (moteur seul). L'écart entre deux passages (11,9 à 19,2 s) est plus grand que le gain annoncé (environ 1,5 s) : je ne peux ni le confirmer ni le nier. Ce qui bloque reste l'attente de `bau` entier.
+- **Entrée** : la clé est maintenant `planspiel:fassung_1223` seule. `scripts/planspiel-fassung/direkt-beweis.mjs` (h96) allume encore `planspiel:fassung_direkt_1223` : il n'ouvrira plus la ville dès que l'hôte @ 80bbf0bbca3 sera réuni.
+
+## Passage précédent (23.12., 03:43 à 03:52) : h96 @ 77d1bd000a4, sa propre page, plus hôte @ 5d5cace7ea9, bau @ e1096e3e8b9 et lauf-serveur @ bc74e235553
 Réunis dans mon arbre local, jamais poussés. Conflits : les deux registres générés (hôte) ; `innen.js`, `innenLauf.js`, `bau.js` (branche bau) : j'ai gardé la version de h96, donc **le nouveau `bau` n'est mesuré qu'en partie**.
 
 | Quoi | 1440 (13/16) | 390 (12/16) |
@@ -37,7 +50,7 @@ Réunion d'ESSAI, locale, jamais poussée : h96 @ f0f9ce72ec4 + hôte c2/direkt-
 
 ## Défauts ouverts
 - **D3 · la limite de 5 s n'est pas tenue** (`bau`, puis `quellen`) → C2-PLAN-BILD, C2-PLAN-QUELLEN.
-- **D4 · pendant une panne, la barre « Quelle fehlt » de l'app (`src/components/OfflineLeiste.jsx`) passe par-dessus la ville** : à 390 elle cache les quatre vues, à 1440 toute la tête, retour compris. La page dit déjà elle-même ce qui n'est pas lu → C2-VITESSE (hôte) ou C2-CSS-RESSOURCEN.
+- **D4 · FERMÉ (hôte @ 80bbf0bbca3, vérifié aux deux tailles). Avant : pendant une panne, la barre « Quelle fehlt » de l'app (`src/components/OfflineLeiste.jsx`) passe par-dessus la ville** : à 390 elle cache les quatre vues, à 1440 toute la tête, retour compris. La page dit déjà elle-même ce qui n'est pas lu → C2-VITESSE (hôte) ou C2-CSS-RESSOURCEN.
 - D5 · Bestätigt 337,5 Std. sur la carte : même cause que l'écart 3 de K9 (heures comptées seulement si toute l'équipe a confirmé), à vérifier après sa correction.
 - D6 · Vollbild à 390 : une fois, le premier appui est resté sans effet ; pas reproduit en 24 appuis et 4 passages.
 
@@ -49,6 +62,6 @@ Réunion d'ESSAI, locale, jamais poussée : h96 @ f0f9ce72ec4 + hôte c2/direkt-
 Jusqu'à 78b2cfb3e16, `bank.mjs` rendait les colonnes `date` comme un instant (« 2026-12-28T00:00:00.000Z »), alors que PostgREST rend « 2026-12-28 ». Un Teil juste tombait alors en « Invalid time value » (vu avec `kom`, qui n'a rien). Corrigé dans ma branche : prenez ce `bank.mjs` si un Teil échoue sur une date.
 
 ## Rejouer
-- `KARTE=<bus>/docs/plan-1217/controle/CLES-CONTROLE-H94.tsv AN=planspiel:fassung_direkt_1223 BANK_TMP=<dossier> node scripts/planspiel-direkt-abnahme-1223/direkt.mjs` (parcours complet, environ 6 min par taille), `motor.mjs` (durées par Teil), `gesten.mjs` (gestes).
+- `KARTE=<bus>/docs/plan-1217/controle/CLES-CONTROLE-H94.tsv AN=planspiel:fassung_1223 BANK_TMP=<dossier> node scripts/planspiel-direkt-abnahme-1223/direkt.mjs` (parcours complet, environ 6 min par taille), `motor.mjs` (durées par Teil), `gesten.mjs` (gestes).
 - La page doit être dans `public/planspiel-fassung/` avant le build : `seite-muster.sh <bus> <dossier>` puis `direkt-bauen.py`.
 - `bank-direkt.mjs` : le banc à plusieurs écrans avec temps réel, utilisable par toutes les lignes.

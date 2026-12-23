@@ -90,9 +90,18 @@ var RECHNER = (() => {
     const alle = [...je.values()], aus = alle.filter(k => k.stand === 'ausgeschlossen'), gr = new Map(); for (const k of aus) for (const g of k.gruende) gr.set(g.text, (gr.get(g.text) || 0) + 1);
     return { o: oi(id), g: alle.length, m: alle.length - aus.length, a: aus.length, w: [...gr].sort((x, y) => y[1] - x[1]).slice(0, 6), frei: alle.filter(k => k.stand === 'moeglich').sort((x, y) => x.gruende.length - y.gruende.length).slice(0, 8).map(k => mi(k.personId)).filter(i => i >= 0) };
   }
+  /* Mehrere Probleme auf einer Schicht: Was kommt zurück, wenn nur eins gelöst ist? Dieselbe Regel wie im Kern (simkern/lage.js): Ein Team ist unteilbar, eine
+     teilbare Schicht verliert ohne Leute nur die leeren Plätze. Trifft die Regel die Zahl des Kerns nicht genau, wird nichts behauptet (null). */
+  const LEUTE = new Set(['NACHWEIS_FEHLT', 'PERSON_FEHLT', 'POSTEN_OFFEN']);
+  function einzelnGeloest(s) {
+    const g = L(s.gruende); if (g.length < 2 || !s.minutenOffen) return null;
+    const e = L(Z.welt.engagements).find(x => x.engagementId === s.schichtId), n = e ? L(e.posten).reduce((m, p) => m + (Number(p.anzahl) || 0), 0) : 0, dauer = n ? s.minuten / n : 0;
+    const rest = l => !l.length ? 0 : e && e.teilbar === true && l.every(x => LEUTE.has(x.code)) ? l.reduce((m, x) => m + (parseInt(x.text, 10) || 1), 0) * dauer : s.minuten;
+    return rest(g) !== s.minutenOffen ? null : { je: g.map((x, i) => [x.text, s.minutenOffen - rest(g.filter((_, k) => k !== i))]), alle: s.minutenOffen };
+  }
   function schlank(r, an, mit = {}) {
     if (!r || !r.gelesen) return { gelesen: false, grund: (r && r.grund) || 'Nicht gelesen.' };
-    const { spaet, gen } = spaetVon(r, an), zeile = s => ({ id: s.schichtId, o: oi(s.schichtId), b: bi(s.baustelle), bn: s.baustelle, von: s.segment.von, bis: s.segment.bis, min: s.minuten, off: s.minutenOffen, z: s.zustand, gr: L(s.gruende).map(g => g.text) });
+    const { spaet, gen } = spaetVon(r, an), zeile = s => ({ id: s.schichtId, o: oi(s.schichtId), b: bi(s.baustelle), bn: s.baustelle, von: s.segment.von, bis: s.segment.bis, min: s.minuten, off: s.minutenOffen, z: s.zustand, gr: L(s.gruende).map(g => g.text), nur: einzelnGeloest(s) });
     const aus = { gelesen: true, lage: { v: lageS(r.lage.vorher, spaet), d: lageS(r.lage.danach, spaet) }, kette: ketteS(r.kette), bed: bedS(r.bedingungen), profile: L(r.profile).map(p => ({ key: p.key, label: p.label, rolle: p.rolle, grund: p.grund, min: p.minuten })),
       schichten: r.schichten.map(s => ({ id: s.schichtId, o: oi(s.schichtId), b: bi(s.baustelle), bn: s.baustelle, wann: s.wann, von: s.segment.von, bis: s.segment.bis, min: s.minuten, off: s.minutenOffen, v: s.vorher, d: s.danach, glied: s.glied, gr: L(s.gruende).map(g => g.text), p: L(s.personen).map(mi), weg: L(s.verloren).map(mi) })),
       opt: r.optionen.map(o => optS(o, spaet, r)), ohne: r.ohneOption, suche: { voll: !!r.suche.vollstaendig, knoten: r.suche.knoten }, ng: L(r.nichtGelesen), summe: r.summe.minuten, er: L(r.ereignisse).map(e => ({ art: e.art, titel: e.titel, satz: e.satz, wirkt: !!e.wirkt })), abg: L(r.abgelehnt).map(a => a.grund) };
