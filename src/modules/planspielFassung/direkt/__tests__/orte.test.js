@@ -54,3 +54,9 @@ describe("planspielFassung · direkt · bau nach einer Änderung", () => {
     expect((await lauf({ q: q2, alt: { BAU: a.BAU }, geaendert: ["app_state#state:material"] })).gelesen).toContain("zwilling");
   });
 });
+
+describe('orte: aus einem Schnitt gelernt (K10)', () => {
+  it('ein neuer Nachweis (verwaltung) liest auch die Projekte neu: dort steht, wie viele Schichten nicht stattfinden können', () => {
+    expect(zuLesen(['projekte', 'fahrgemeinschaft', 'kraftstoff'], { geaendert: ['app_state#state:verwaltung'] })).toEqual(['projekte', 'fahrgemeinschaft'])
+  })
+})

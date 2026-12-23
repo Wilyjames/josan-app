@@ -104,6 +104,7 @@ describe('der Rest der Kette', () => {
     const m = (o = {}) => ({ frage: 'F?', antwort: 'A.', achse: { stufen: [{ id: 's', name: 'R', text: '', leer: 'Leer.' }] }, objekte: [], inhalte: [], ...o }), ohne = ['Signale']
     const { D1 } = haeuserForm({ BAU: { 'profil/einsatzleiter': { m: m() }, fuhrpark: { m: m(), ohne }, material: { m: m({ nichtGelesen: ['Signale: nicht gelesen'] }), ohne } }, EINZEL: { bs: {}, ma: {} }, STAMM: { baustellen: [], mitarbeiter: [] }, heute: '2026-01-05' })
     expect(D1.h.fuhrpark).toMatchObject({ a: 'A.', ng: ['Signale'] }); expect(D1.h.material.ng).toEqual(['Signale: nicht gelesen'])
+    const w = haeuserForm({ BAU: { 'profil/einsatzleiter': { m: m() }, qm: { m: m({ hinweise: ['Signale: nicht gelesen.'] }), ohne } }, EINZEL: { bs: {}, ma: {} }, STAMM: { baustellen: [], mitarbeiter: [] }, heute: '2026-01-05' }).D1.h.qm; expect([w.x, w.ng]).toEqual([['Signale: nicht gelesen.'], []])
   })
   it('das Haus der Seite: Uhr und Namen stehen im Haus, ein Verbot bleibt ein Verbot', () => {
     const m = (o = []) => ({ frage: 'F?', antwort: 'A.', achse: { stufen: [{ id: 's', name: 'R', text: '', leer: 'Leer.' }] }, objekte: o, inhalte: [] }), BAU = { 'profil/einsatzleiter': { art: 'innen', m: m() }, fuhrpark: { art: 'innen', m: m(), fehlt: ['Tankanfragen'], seit: J }, kraftstoff: { art: 'fehler', m: null, fehlt: ['Tankanfragen'] } }
