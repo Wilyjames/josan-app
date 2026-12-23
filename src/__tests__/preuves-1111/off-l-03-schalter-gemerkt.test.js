@@ -29,8 +29,10 @@ describe("off-l-03 ③ · start_wache_netz_tot se lit sans réseau (dernière va
     //  - netz:app_config_wache (16.11, T44.7) : la garde fetch décide AVANT toute carte
     //    et toute session ; une valeur gardée après l'extinction ne fait que retenir des
     //    requêtes sans session que le serveur refuse de toute façon (fiche netz-app-config-wache).
+    //  - start_wiederholt_1223 (23.12, K11) : l'écran « Keine Verbindung zum Server » de l'ouverture ; la carte n'est
+    //    justement pas lisible ; une valeur gardée après l'extinction ne fait que relire le profil, sans rien écrire.
     expect([...GEMERKTE_SCHALTER]).toEqual([
-      "start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219",   // MSK.A : la coque MA lit le bloc avant toute carte
+      "start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219", "start_wiederholt_1223",   // MSK.A : la coque MA lit le bloc avant toute carte
     ]);
   });
   it("carte lue avec « an » → gardé ; page rouverte sans carte (hors ligne) → EIN", () => {

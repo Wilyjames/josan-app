@@ -23,15 +23,15 @@ export function sitzungsLeser({ lesen, still, frist, uhr = globalThis }) {
   let wecker = null;
   let aus = false;
   let generation = 0;
-  const lauf = () => {
+  const lauf = (leise = false) => {   // `leise` (K11 23.12, lib/startWiederholt.js) : l'écran de la panne reste jusqu'à la réponse
     if (aus) return Promise.resolve();
     const meine = ++generation;
     uhr.clearTimeout(wecker);
-    still(false);
+    if (leise !== true) still(false);
     wecker = uhr.setTimeout(() => { if (!aus && meine === generation) still(true); }, frist());
     return Promise.resolve()
       .then(lesen)
-      .then(() => { if (meine === generation) uhr.clearTimeout(wecker); },
+      .then(() => { if (meine === generation) { uhr.clearTimeout(wecker); if (leise === true && !aus) still(false); } },
         () => { if (meine === generation) uhr.clearTimeout(wecker); if (!aus && meine === generation) still(true); });
   };
   return { lauf, ende: () => { aus = true; uhr.clearTimeout(wecker); } };
