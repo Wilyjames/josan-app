@@ -16,6 +16,7 @@ import { updateBegleiten } from '../../pwa/rueckkehr.js'
 import { durch } from '../../../lib/appRuht.js'
 import { ruheHalten } from './ruhe.js'
 import { PORTEN } from './porten.js'
+import { zielMerken } from './zielMerken.js'
 
 const GRUND = {
   daten: 'Die Daten für die Stadt sind gerade nicht vollständig lesbar. Es wird gleich noch einmal gelesen.',
@@ -50,6 +51,7 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
   useEffect(() => bandFolgen(dach.current), [])
   useEffect(() => updateBegleiten(), [])   // eine neue Fassung der App: nie mitten in einer Simulation, und danach wieder hier
   useEffect(() => {
+    zielMerken()   // « Im Leitwerk zeigen » : la page ouvre la maison de cet écran
     const ruhig = { schluessel: konto ? `${konto}|${profil}` : null, antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher }, M = porten.halten ? porten.halten(ruhig) : ruhig
     const X = B.current = buehneNeu({ antrieb: M.antrieb, horcher: M.horcher, letzte: porten.letzte(konto, profil), lebt: porten.lebt, wer: konto, werJetzt: porten.wer, ich: ichVon(profil), rechte: () => planspielRechte(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: (x) => { durch(); setB(x) }, schliessen: () => { durch(); if (zu.current) zu.current() } })
     if (ref.current) X.rahmenSetzen(ref.current)
