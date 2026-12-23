@@ -9,7 +9,8 @@ const { materialBefund } = await import("../verhalten/materialZwilling.js");
 const { unterkunftBefund } = await import("../verhalten/unterkunftZwilling.js");
 const { kraftstoffBefund } = await import("../verhalten/kraftstoffZwilling.js");
 const { default: ZwillingBefund } = await import("../verhalten/ZwillingBefund.jsx");
-const { wann, belegSatz, ohneDoppelteAnfragen } = await import("../verhalten/ressourcenInfo1223.js");
+const { default: KraftstoffMaEingang } = await import("../../kraftstoff/components/KraftstoffMaEingang.jsx");
+const { wann } = await import("../verhalten/ressourcenInfo1223.js");
 const HEUTE = "2026-12-23", FRAGEN = ["Was", "Wen", "Seit wann, bis wann", "Warum", "Wenn nichts geschieht", "Was tun", "Woher"];
 const VERBOTEN = /^(Problem|Hinweis|prüfen|offen|blockiert|Details|Sonstiges)$/;
 const an = () => AN.add("ressourcen:info_1223");
@@ -91,13 +92,15 @@ describe("Kraftstoff", () => {
     expect(r.zeilen).toHaveLength(1); expect(r.zeilen[0]).toMatchObject({ tag: "22.12.", wer: "Test Eins, Test Zwei", was: "2 Anfragen ohne Vergleich mit dem Plan" });
     const s = kraftstoffBefund({ anfragen: [{ ...a, schichtId: "s" }], wochen: [{ zeilen: [{ fahrten: [{ schichtId: "s", eur: 5, km: 40, datumIso: HEUTE }] }] }] }); reich(s); expect(s.zeilen[0].antworten[0].t).toBe("Anfrage weicht +80 % vom geplanten Weg ab");
   });
-  it("Neu von Mitarbeitern: die Anfragen stehen schon darunter, neue Belege bleiben", () => {
-    const l = [{ id: "ma:1" }, { id: "mb:2" }]; expect(ohneDoppelteAnfragen(l, "anfragen")).toBe(l);
-    an(); expect(ohneDoppelteAnfragen(l, "anfragen")).toEqual([{ id: "mb:2" }]); expect(ohneDoppelteAnfragen(l, "belege")).toBe(l);
-  });
   it("Tankbelege: Summe, der älteste, Namen, ohne Betrag gezählt", () => {
-    const o = { seitVon: (x) => x.s, betragVon: (x) => x.e, euro: (n) => `${n} €`, heute: HEUTE };
-    expect(belegSatz([{ name: "A", s: "2026-12-20", e: 1.1 }, { name: "B", s: "2026-12-17", e: 2.2 }, { name: "A", s: "", e: null }], o)).toMatch(/^3 Tankbelege fehlen für 3\.3 € ausgezahltes Tankgeld \(1 ohne Betrag\), der älteste seit 6 Tagen \(17\.12\.\): B, A \(2\)\./);
+    const o = { heute: HEUTE, belegeFehlen: [{ name: "A", seit: "2026-12-20", eur: 1.1 }, { name: "B", seit: "2026-12-17", eur: 2.2 }, { name: "A", seit: "", eur: null }] };
+    expect(kraftstoffBefund(o).zeilen).toHaveLength(0);
+    an(); const r = kraftstoffBefund(o); reich(r);
+    expect(r.zeilen[0]).toMatchObject({ tag: "17.12.", klein: "seit 6 Tagen", wer: "B, A (2)", was: "3 Tankbelege fehlen" }); expect(r.zeilen[0].grund).toMatch(/^3,30\s€ Tankgeld ohne Nachweis für die Buchhaltung, dazu 1 ohne Betrag$/);
+  });
+  it("Neu von Mitarbeitern: nur Anfragen → zugeklappt; ein neuer Beleg → offen; AUS → offen", () => {
+    const auf = (ids) => /aria-expanded="true"/.test(renderToStaticMarkup(<KraftstoffMaEingang titel="Neu" eintraege={ids.map((id) => ({ id, titel: "A · B", datum: HEUTE }))} />));
+    expect(auf(["ma:1"])).toBe(true); an(); expect(auf(["ma:1"])).toBe(false); expect(auf(["ma:1", "mb:2"])).toBe(true); expect(auf([])).toBe(true);
   });
 });
 

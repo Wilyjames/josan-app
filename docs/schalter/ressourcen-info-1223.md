@@ -1,8 +1,8 @@
 # Schalter `ressourcen:info_1223` (A4-RESSOURCEN, 23.12.2026)
 
 ## Worum es geht
-Ordre du Chef vom 23.12., 14:05 (INFO-STANDARD): Was der Zwilling über Fuhrpark, Material, Unterkunft und
-Fahrgemeinschaft sagt, war zu arm. Dieselbe Ursache stand in mehreren Zeilen, die Folge und der Grund fehlten.
+Ordre du Chef vom 23.12., 14:05 (INFO-STANDARD): Was der Zwilling über Fuhrpark, Kraftstoff, Material,
+Unterkunft und Fahrgemeinschaft sagt, war zu arm. Dieselbe Ursache stand in mehreren Zeilen, die Folge und der Grund fehlten.
 
 ## AN
 - Eine Ursache ist eine Zeile: Ein Auto ohne TÜV steht einmal da, mit allen Fahrtagen und Fahrern.
@@ -12,6 +12,8 @@ Fahrgemeinschaft sagt, war zu arm. Dieselbe Ursache stand in mehreren Zeilen, di
 - Zahlen stehen mit ihrer Gesamtzahl („9 von 24 Fahrtagen“) und öffnen die Namen dahinter.
 - Fahrgemeinschaft: der Grund aus dem Reiter „Probleme“ steht in der Zeile.
 - Material: die Baustelle und der Tag, an dem das Material fehlt.
+- Kraftstoff: fehlende Tankbelege mit Summe und ältestem Tag; Anfragen ohne berechneten Weg mit Grund. „Neu von
+  Mitarbeitern“ beginnt zugeklappt, wenn dort nur Anfragen stehen, die der Reiter darunter schon zeigt.
 - Unterkunft: der Preis leerer Nächte, geschätzt aus Monatsmiete, Plätzen und 30 Nächten. Ohne Miete kein Betrag.
 
 ## Rückweg / Retour: AUS (Standard)

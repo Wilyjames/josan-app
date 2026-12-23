@@ -54,7 +54,7 @@ export function anfrageGegenPlan(a, fahrten = [], schwelle = STANDARD_SCHWELLE) 
 }
 
 /** Le Befund du Leitstand Kraftstoff (profil principal « kraftstoff » seulement — l'appelant le garantit). */
-export function kraftstoffBefund({ anfragen = [], wochen = [], schwelleProzent = null, zuLexoffice = null, fahrzeugVerbrauch = [], lexofficeZahl = null } = {}) {
+export function kraftstoffBefund({ anfragen = [], wochen = [], schwelleProzent = null, zuLexoffice = null, fahrzeugVerbrauch = [], lexofficeZahl = null, belegeFehlen = [], heute = "" } = {}) {
   const schwelle = +schwelleProzent > 0 ? +schwelleProzent : STANDARD_SCHWELLE;
   const fahrten = (Array.isArray(wochen) ? wochen : []).flatMap((w) => ((w && w.zeilen) || []).flatMap((z) => z.fahrten || []));
   const zeilen = [];
@@ -110,7 +110,7 @@ export function kraftstoffBefund({ anfragen = [], wochen = [], schwelleProzent =
     zeilen,
     listeLabel: "Anfragen gegen den geplanten Weg",
     aktion: geprueft && typeof zuLexoffice === "function" ? { text: `${geprueft} geprüfte Belege an Lexoffice`, anker: "zwilling.kf-lexoffice", los: zuLexoffice } : null,
-  }, { ...mx, lexofficeZahl, fzGemessen: (Array.isArray(fahrzeugVerbrauch) ? fahrzeugVerbrauch : []).some((z) => z && z.istVerbrauch != null && z.sollVerbrauch > 0) }), { anfragen, ohnePlan: mx.ohneListe, schwelle });
+  }, { ...mx, lexofficeZahl, fzGemessen: (Array.isArray(fahrzeugVerbrauch) ? fahrzeugVerbrauch : []).some((z) => z && z.istVerbrauch != null && z.sollVerbrauch > 0) }), { anfragen, ohnePlan: mx.ohneListe, schwelle, belegeFehlen, heute });
 }
 
 /** Pour la Kraftstoff-Anfrage du Mitarbeiter (SA demande) : le montant du trajet planifié et l'écart à justifier. */

@@ -11,10 +11,10 @@
 //    · rien à dire     → une seule ligne calme (« ruhig »), sans tuiles creuses ; `ruhigOffen` : point orange (il reste une chose à contrôler) ;
 //    · calcul en échec → une ligne sobre qui le dit, l'écran d'hier reste entier (jamais de message technique).
 // ============================================================
-import { Component, Fragment, useMemo, useState } from "react";
+import { Component, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { modulVerhaltenAn } from "./schalter.js";
-import { ZVH_CSS } from "./stil.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { ZahlenKnoepfe, GrundKnoepfe } from "./befundKnoepfe1214.jsx"; import EinsatzRuhig from "./EinsatzRuhig1215.jsx";   // hotfix:abdeckung_1214 : tuiles et fonctions cliquables (seulement si le Befund en porte)
+import { ZVH_CSS } from "./stil.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { ZahlenKnoepfe, GrundKnoepfe } from "./befundKnoepfe1214.jsx"; import EinsatzRuhig from "./EinsatzRuhig1215.jsx"; import BefundAntworten from "./BefundAntworten1223.jsx";   // hotfix:abdeckung_1214 : tuiles et fonctions cliquables (seulement si le Befund en porte)
 
 const MAX = 6;
 export const ZVH_RUHIG_CSS = `
@@ -52,18 +52,6 @@ class Fang extends Component {
   }
 }
 
-/** ressourcen:info_1223 : la ligne ouverte répond aux sept questions (Was, Wen, Seit wann, Warum, Folge, Was tun, Woher). */
-function Antworten({ l }) {
-  return (
-    <details className="zvh-warum zvh-warum-zeile" style={{ marginLeft: ".75rem" }} data-anker="zwilling.befund-antworten">
-      <summary><span className="zvh-warum-t" style={{ display: "inline" }}>{tt("Alles dazu")}</span></summary>
-      <dl className="zvh-gruende" style={{ display: "grid", gridTemplateColumns: "minmax(6.5rem,11rem) minmax(0,1fr)", gap: ".25rem .75rem" }}>
-        {l.map((a) => <Fragment key={a.f}><dt style={{ color: "var(--tx-muted)" }}>{tt(a.f)}</dt><dd style={{ margin: 0 }}>{tt(a.t)}</dd></Fragment>)}
-      </dl>
-    </details>
-  );
-}
-
 function Zeilen({ zeilen, label }) {
   const [alle, setAlle] = useState(false);
   if (!zeilen || !zeilen.length) return null;
@@ -75,7 +63,7 @@ function Zeilen({ zeilen, label }) {
           <li key={z.key || i} className="zvh-z" data-ton={z.ton || "orange"} data-anker="zwilling.befund-zeile">
             <span className="zvh-tag">{z.tag ? tt(String(z.tag)) : ""}{z.klein ? <small>{tt(String(z.klein))}</small> : null}</span>
             <span className="zvh-was">{z.wer ? <b>{z.wer}</b> : null}{z.was ? `${z.wer ? " · " : ""}${tt(z.was)}` : ""}</span>
-            <span className="zvh-grund">{tt(z.grund || "")}{z.knoepfe ? <GrundKnoepfe knoepfe={z.knoepfe} /> : null}{z.antworten ? <Antworten l={z.antworten} /> : z.warum && z.warum.length ? (
+            <span className="zvh-grund">{tt(z.grund || "")}{z.knoepfe ? <GrundKnoepfe knoepfe={z.knoepfe} /> : null}{z.antworten ? <BefundAntworten l={z.antworten} /> : z.warum && z.warum.length ? (
               <details className="zvh-warum zvh-warum-zeile">
                 <summary><span className="zvh-warum-t">{tt("Warum?")}</span></summary>
                 <ul className="zvh-gruende" aria-label={tt("Warum?")}>{z.warum.map((g, j) => <li key={j}>{tt(g)}</li>)}</ul>

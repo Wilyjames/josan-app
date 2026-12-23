@@ -214,20 +214,18 @@ function hausZeilen(zeilen, heute) {
 }
 
 // ---------------------------------------------------------------- Kraftstoff
-/** Le Reiter « Anfragen » liste déjà les demandes : le bloc « Neu von Mitarbeitern » n'y garde que les nouveaux Belege. */
-export function ohneDoppelteAnfragen(liste, seg) {
-  return infoAn() && seg === "anfragen" && Array.isArray(liste) ? liste.filter((x) => !String(x && x.id).startsWith("ma:")) : liste;
-}
-/** La barre « Tankbelege fehlen » : combien d'argent, depuis quand, qui. `seitVon(a)` : belegFehltSeit ; `betragVon(a)` en euros ou null. */
-export function belegSatz(liste, { seitVon, betragVon, euro, heute }) {
-  const mit = liste.map((a) => ({ name: a.name || a.maName || "Person", seit: berlin(seitVon(a) || "") || "", eur: betragVon(a) })).sort((x, y) => (x.seit || "9").localeCompare(y.seit || "9"));
-  const summe = mit.reduce((s, x) => s + Math.round((x.eur || 0) * 100), 0) / 100, ohne = mit.filter((x) => x.eur == null).length, alt = mit[0].seit;
-  const namen = new Map(); for (const x of mit) namen.set(x.name, (namen.get(x.name) || 0) + 1);
-  return `${z(mit.length, "Tankbeleg fehlt", "Tankbelege fehlen")} für ${euro(summe)} ausgezahltes Tankgeld${ohne ? ` (${ohne} ohne Betrag)` : ""}${alt ? `, der älteste ${wann(alt, heute)} (${kurzTag(alt)})` : ""}: ${aufzaehlen([...namen].map(([n, k]) => (k > 1 ? `${n} (${k})` : n)), 4)}. Ohne Beleg bleibt die Ausgabe in der Buchhaltung ohne Nachweis.`;
+const euro2 = (n) => `${(+n || 0).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\u00a0€`;
+/** Les pleins payés sans Beleg, en UNE ligne. `fehlt` : [{ name, seit: "AAAA-MM-JJ"|"", eur: nombre|null }]. */
+function belegZeile(fehlt, heute) {
+  const l = [...fehlt].sort((x, y) => (x.seit || "9").localeCompare(y.seit || "9")), alt = l[0].seit, ohne = l.filter((x) => x.eur == null).length;
+  const summe = l.reduce((s, x) => s + Math.round((x.eur || 0) * 100), 0) / 100, je = new Map(); for (const x of l) je.set(x.name, (je.get(x.name) || 0) + 1);
+  const namen = [...je].map(([n, k]) => (k > 1 ? `${n} (${k})` : n)), was = z(l.length, "Tankbeleg fehlt", "Tankbelege fehlen"), folge = `${euro2(summe)} Tankgeld ohne Nachweis für die Buchhaltung${ohne ? `, dazu ${ohne} ohne Betrag` : ""}`;
+  return { key: "belegFehlt", tag: alt ? kurzTag(alt) : "", klein: alt ? wann(alt, heute) : "", wer: aufzaehlen(namen, 3), was, grund: folge, ton: "rot", rang: -1,
+    antworten: antworten({ Was: was, Wen: l.map((x) => `${x.name}${x.eur == null ? "" : ` ${euro2(x.eur)}`}`).slice(0, 8).join(", ") + (l.length > 8 ? ` und ${l.length - 8} weitere` : ""), "Seit wann, bis wann": alt ? `der älteste ${wann(alt, heute)} (Freigabe vom ${kurzTag(alt)})` : "Tag der Freigabe nicht eingetragen", Warum: "Tankgeld freigegeben, noch kein Beleg hochgeladen", "Wenn nichts geschieht": folge, "Was tun": "Unter „Belege & Geld“ nachfragen, oder den Beleg selbst hochladen · dran: die Person, dann Kraftstoff", Woher: "Freigaben und Tankbelege" }) };
 }
 
 /** Le panneau Kraftstoff : les demandes sans trajet calculé deviennent une ligne ; chaque écart répond aux sept questions. */
-export function kraftstoffInfo(b, { anfragen = [], ohnePlan = [], schwelle = 10 } = {}) {
+export function kraftstoffInfo(b, { anfragen = [], ohnePlan = [], schwelle = 10, belegeFehlen = [], heute = "" } = {}) {
   if (!infoAn() || !b) return b;
   const von = new Map(anfragen.filter(Boolean).map((a) => [a.id, a])), seit = (a) => (a.createdAt || a.eingereichtAm ? berlin(a.createdAt || a.eingereichtAm) : "");
   const zeilen = (b.zeilen || []).map((zl) => {
@@ -242,5 +240,6 @@ export function kraftstoffInfo(b, { anfragen = [], ohnePlan = [], schwelle = 10 
     zeilen.push({ key: "ohnePlan", tag: alt ? kurzTag(alt) : "", klein: "angefragt", wer: aufzaehlen(namen, 3), was: `${z(ohnePlan.length, "Anfrage", "Anfragen")} ohne Vergleich mit dem Plan`, grund: `${z(namen.length, "Person wartet", "Personen warten")} auf das Tankgeld; den Betrag musst du selbst beurteilen`, ton: "orange", rang: 4,
       antworten: antworten({ Was: `${z(ohnePlan.length, "Anfrage", "Anfragen")} ohne Vergleich mit dem Plan`, Wen: aufzaehlen(namen), "Seit wann, bis wann": alt ? `die älteste vom ${kurzTag(alt)}` : "Datum nicht eingetragen", Warum: "Für die Schicht ist kein Weg berechnet: Schicht, Wohnort oder Adresse der Baustelle fehlt", "Wenn nichts geschieht": `${z(namen.length, "Person wartet", "Personen warten")} weiter auf das Tankgeld`, "Was tun": "Kilometer und Betrag in der Anfrage ansehen und entscheiden; fehlende Adresse nachtragen · dran: Kraftstoff", Woher: "Anfragen und Wochenplan" }) });
   }
+  if (belegeFehlen.length) zeilen.unshift(belegZeile(belegeFehlen, heute));
   return zeilen.length ? { ...b, ruhig: false, zeilen } : b;
 }

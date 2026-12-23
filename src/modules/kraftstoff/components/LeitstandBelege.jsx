@@ -8,7 +8,7 @@
 // ============================================================
 import { Fragment, useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // BA-05 : kraftstoff:konto_verwaist_1119 (AUS)
-import { euro, tsLabel } from "../../../lib/format.js"; import { berlinTag } from "../../../lib/dates.js";
+import { euro, tsLabel } from "../../../lib/format.js"; import { zeitraumText } from "../fehlendeBelege1223.js";
 import { datumDe, nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
   echterVerbrauch, verbrauchAbweichung, doppelbelegSignale } from "../logic.js";
 import { doppelSignal } from "../doppelbeleg.js"; import { erinnerungRufHalter } from "../erinnerungRuf.js";
@@ -434,12 +434,6 @@ const PHASEN_UI = [
   ["beleg_erhalten", "🔍", "BELEG ERHALTEN — PRÜFUNG"],
   ["abgeschlossen", "✓", "ABGESCHLOSSEN"],
 ];
-
-/** A4 23.12 : un chiffre dit sur quelle période il est compté (premier et dernier Tankbeleg). */
-function zeitraumText(strecken) {
-  const t = (strecken || []).flatMap((x) => [x.datumVon, x.datum]).filter((d) => d && !isNaN(new Date(d))).sort((a, b) => new Date(a) - new Date(b));
-  return t.length ? ` · ${datumDe(berlinTag(new Date(t[0])))} – ${datumDe(berlinTag(new Date(t[t.length - 1])))}` : "";
-}
 
 export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisEurL = null, drole, mitarbeiter = [], onLexoffice = null }) {   // onLexoffice : M3 12.12 kraftstoff:lexoffice_tab_1212 (AUS : jamais passé)
   const phasen = nachPhasen(lt.anfragen);
