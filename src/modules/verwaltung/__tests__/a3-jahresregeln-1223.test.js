@@ -2,9 +2,9 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { verwaltungRepository as V, VERWALTUNG_KEY } from "../repository.js";
-import { urlaubRest, uebertragWirksam } from "../logic.js";
+import { urlaubRest, uebertragWirksam, urlaubKontoAnzeige, urlaubRestAnzeige, belegteTageAusFakten } from "../logic.js";
 import { luSchalterSetzen, LU_SCHALTER } from "../../abwesenheit/luSchalter.js";
-import { DEZEMBER_KORREKTUR, VOLLES_JAHR, UEBERTRAG_MINUS, jahresregelSetzen, vollesJahrOpt } from "../urlaubJahresregeln.js";
+import { DEZEMBER_KORREKTUR, VOLLES_JAHR, UEBERTRAG_MINUS, jahresregelSetzen, vollesJahrOpt, ausDezemberZurueck } from "../urlaubJahresregeln.js";
 import { kontoJahrWaehlen } from "../kontoJahrFormular.js";
 
 const ALLE = [DEZEMBER_KORREKTUR, VOLLES_JAHR, UEBERTRAG_MINUS];
@@ -46,6 +46,41 @@ describe("① Dezember-Urlaub, im Januar korrigiert", () => {
     await konto(); await dezember(); await wechsel();
     await V.urlaubSpeichern("m1", { anspruch: 24, genommen: 0, uebertrag: 10, jahr: 2027, basis: { anspruch: 24, genommen: 0, uebertrag: 20 } }, "V");
     await storno(); expect(lies().uebertrag).toBe(14);
+  });
+});
+
+describe("① Krankheit im Dezember, erst nach dem Jahreswechsel gemeldet", () => {
+  const ma = { id: "m1", name: "Probe Eins" }; const im = (t) => new Date(t + "T12:00:00");
+  const krank = { typ: "krank", maId: "m1", name: "Probe Eins", von: "2026-12-22", bis: "2026-12-23", status: "genehmigt", fileId: "au-probe" };
+  const belegt = { "2026-12-22": "Krank", "2026-12-23": "Krank" }; const zeig = (b, t = "2027-01-15") => urlaubKontoAnzeige(lies(), im(t), { standard: 24, belegtDurch: b }).konto;
+  const gewechselt = async (k) => { jahresregelSetzen(DEZEMBER_KORREKTUR, true); await konto(k); await dezember(); await wechsel(); };
+  it("AUS : wie gestern", async () => { await konto(); await dezember(); await wechsel(); expect(zeig(belegt).uebertrag).toBe(20); expect(urlaubRest(lies(), im("2027-01-15"), 24, belegt)).toBe(44); });
+  it("AN : zwei Tage kommen in den Übertrag, beim Lesen ; gespeichert bleibt 20 ; Meldung weg = Korrektur weg", async () => {
+    await gewechselt();
+    expect(uebertragWirksam(lies(), im("2027-01-15"), belegt)).toBe(22); expect(zeig(belegt).uebertrag).toBe(22); expect(ausDezemberZurueck(lies(), 22)).toBe(2);
+    expect(urlaubRestAnzeige(lies(), im("2027-01-15"), 24, belegt).wert).toBe(46); expect(uebertragWirksam(zeig(belegt), im("2027-01-15"), belegt)).toBe(22);
+    expect(lies().uebertrag).toBe(20); expect(zeig({}).uebertrag).toBe(20);
+  });
+  it("AN : aus der echten Krankmeldung ; andere späte Fakten und Tage von 2027 zählen hier nicht", async () => {
+    await gewechselt();
+    const urlaub = { typ: "urlaub", maId: "m1", name: "Probe Eins", von: "2026-12-21", bis: "2026-12-24", status: "genehmigt" }; const aus = (k) => zeig(belegteTageAusFakten({ ma, antraege: [k, urlaub] })).uebertrag;
+    expect(aus(krank)).toBe(22); expect(aus({ ...krank, fileId: "" })).toBe(20);   // ohne AU bleibt der Tag Urlaub (§ 9 BUrlG)
+    expect(zeig({ "2026-12-22": "Büro", "2026-12-23": "UP", "2027-01-05": "Krank" }).uebertrag).toBe(20);
+  });
+  it("AN : vor dem Wechsel schon gemeldet, dann storniert — kein Tag zweimal", async () => {
+    jahresregelSetzen(DEZEMBER_KORREKTUR, true); await konto(); await dezember(); await wechsel({ belegtDurch: { "2026-12-22": "Krank" } }); expect(lies().uebertrag).toBe(21);
+    expect(zeig(belegt).uebertrag).toBe(22); await storno(); expect(lies().uebertrag).toBe(24); expect(zeig(belegt).uebertrag).toBe(24);
+  });
+  it("AN : mehr genommen als vorhanden — nur was über 0 liegt ; und der nächste Wechsel trägt die Tage weiter", async () => {
+    await gewechselt({ genommen: 21 }); expect(lies()).toMatchObject({ uebertrag: 0, dezemberStand: { rest: -1 } }); expect(zeig(belegt).uebertrag).toBe(1);
+    expect(urlaubRest(lies(), im("2027-02-01"), 24, belegt)).toBe(25);
+    await V.urlaubJahrUebernehmen("m1", 2028, "V", { standard: 24, belegtDurch: belegt }); expect(lies()).toMatchObject({ jahr: 2028, uebertrag: 25 });
+  });
+  it("mit ③ : ein von Hand negativer Übertrag bekommt genau die Tage zurück", async () => {
+    jahresregelSetzen(UEBERTRAG_MINUS, true); await gewechselt({ genommen: 22 });
+    await V.urlaubSpeichern("m1", { anspruch: 24, genommen: 0, uebertrag: -3, jahr: 2027, basis: { anspruch: 24, genommen: 0, uebertrag: 0 } }, "V");
+    expect(zeig({ "2026-12-22": "Krank" }).uebertrag).toBe(-2); expect(urlaubRest(lies(), im("2027-02-01"), 24, belegt)).toBe(23);
+    await storno(); expect(lies().uebertrag).toBe(1);
   });
 });
 
