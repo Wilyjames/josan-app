@@ -4,7 +4,8 @@
    und „Vorhersage gegen Ist“ (Motor 6). Eine festgehaltene Vorhersage wird nie geändert ; was nie nachgerechnet werden konnte, heißt so, nie 0. */
 function pVoraus() {
   const K = RE.m.kommt.k, t = S.vk === 2 ? 2 : S.vk ? 1 : 0, GER = DATUM + ', ' + RE.m.kommt.um + ' Uhr';
-  const reiter = `<div class="bahn vkt" role="tablist">${[['Überblick', !t && !S.vm, 0], ['Einzeln', !t && !!S.vm, 1], ['Zwei Wege', t === 2, 4], ['Trifft sie zu?', t === 1, 2], ['Kosten', false, 3]].map(([n, an, i]) => `<button role="tab" aria-selected="${an}" class="${an ? 'an' : ''}" data-do="vsicht:${i}">${n}</button>`).join('')}</div>`;
+  /* eine Navigation für die ganze Vorschau: fünf Zeiträume mit ihrer Zahl, zwei Wege, Treffer, Kosten, Bahnhöfe */
+  const zahlH = n => (UNGELESEN.has('motor kommt') ? '' : VORAUSK.liste(n).length), reiter = funktionen('Alles in der Vorschau', [...[['Nächste Stunde', 'clock'], ['Heute', 'live'], ['7 Tage', 'cal'], ['30 Tage', 'cal'], ['90 Tage', 'future']].map(([n, z], k) => ['mvHor:' + k, n, !t && S.hor === k, z, 'Was in diesem Zeitraum fehlt oder abläuft', zahlH(k)]), ['vsicht:4', 'Zwei Wege', t === 2, 'route', 'Zwei Entscheidungen über 30 und 90 Tage nebeneinander'], ['vk:1', 'Trifft sie zu?', t === 1, 'check', 'Die Vorhersage gegen das, was wirklich kam'], ['vkost', 'Kosten vergleichen', false, 'money', 'Geschätzt gegen freigegeben'], ['mvMehr', 'Im Einzelnen', false, 'doc', 'Dieser Zeitraum im Einzelnen']]).replace('class="fkt"', 'class="fkt vkt"');
   return t === 2 ? ZWEIWEGE.tafel(reiter) : t ? vIst(K, reiter) : vKommt(K, reiter, GER);
 }
 /* ---------- VORAUSK: je Zeitraum die Risiken in klaren Sätzen ----------
