@@ -83,4 +83,8 @@ describe("une Schicht est passée quand elle est finie", () => {
     const x = (uhr) => einsatzModell({ weeks: [w], ...E }, { heute: HEUTE, uhr, rechte: RECHTE, profil: "einsatzleiter" }).kette.find((k) => k.nr === 4);
     expect(x("02:30")).toMatchObject({ stunden: 0, luecke: 15 }); expect(x("07:00").stunden).toBeGreaterThan(0);
   });
+  it("sans heure reçue, celle de la lecture (quellenAm) : direkt/innenViele.js appelle le modèle sans l'hôte", () => {
+    const w = woche(); w.blocks[0].days[1].uhrzeit = "22:00-06:00"; const s = (am) => wochenplan(o(gelesen(w, { durchfuehrung: [], quellenAm: { durchfuehrung: am } }))).objekte.find((x) => x.id === "schicht:2026-12-21:0-1").zustand;
+    expect(s("2026-12-23T01:30:00Z")).toBe("ok"); expect(s("2026-12-23T06:00:00Z")).toBe("offen"); expect(s(undefined)).toBe("offen");
+  });
 });

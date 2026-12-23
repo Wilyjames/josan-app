@@ -25,7 +25,7 @@ import { sollAbgleich, sollNormalisieren } from "../../../../../../lib/sollBeset
 import { funktionsCode, normFunktion } from "../../../../../../lib/funktionen.js";
 import { isX, splitUhrzeit } from "../../../../../../lib/format.js";
 import { arbzgArbeitsMinuten } from "../../../../../../lib/pauseRegel.js";
-import { schichtZeit } from "../schichtZeit1223.js";
+import { schichtZeit, uhrVon } from "../schichtZeit1223.js";
 import { gebaeude, haltepunkt, kurzVon, raumNach, wegVon } from "./_raeume.js";
 import { planBedingung, planStandVon, stundenHerkunft, vierDatenVon } from "./_planStand1222.js";   // C2-NICHT-GELESEN P11 (fix:planspiel_plan_stand_1222) : sans la source, rien ne change
 import { gruppeSorten, sortenVon, wissenVon } from "./_herkunft1222.js";   // C2-NICHT-GELESEN P12 (fix:planspiel_herkunft_1222) : idem
@@ -76,9 +76,12 @@ const traegtNachweis = (f) => istSakraFunktion(f) || CODE_BUEP.has(code(f));
  * Le contexte d'un domaine. `profil` et `selbst` règlent les noms (namenRegel, la règle de l'app) ; sans profil du bureau, une
  * personne s'appelle « Mitarbeiter n ».
  */
-export function kontext({ gelesen, heute = null, uhr = null, kw = null, rechte = null, profil = null, selbst = null } = {}) {
+export function kontext({ gelesen, heute = null, uhr: uhr0, kw = null, rechte = null, profil = null, selbst = null } = {}) {
   const q = istObj(gelesen) ? gelesen : {};
   const tag = isoTag(heute) || null;
+  // l'heure : reçue, sinon celle de la LECTURE (`quellenAm`), pour qui appelle le modèle sans passer par l'hôte (direkt/innenViele.js) ; ni l'une ni l'autre : la règle du jour
+  const am = istObj(q.quellenAm) ? Date.parse(q.quellenAm.durchfuehrung || q.quellenAm.bestaetigungen || q.quellenAm.lnStaende || "") : NaN;
+  const uhr = uhr0 !== undefined ? uhr0 : tag && Number.isFinite(am) ? uhrVon(tag, am) : null;
   const g = kwGrenzen(kw || (tag ? kwVon(tag) : null));
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
   const nr = new Map();
