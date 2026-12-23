@@ -52,4 +52,4 @@ Montants avec les clés de la production : `P7_CLES=<fichier de clés> P7_MESURE
 `compte4/captures/p7-lohn/` : les onglets après correction (lot 3), et `clic-*` avant / après du lot 14.
 
 ## Compte du soir (23.12.)
-Trouvés 33 défauts, corrigés 32, dont 17 derrière une clé éteinte (sept clés). Quatre viennent de la relecture de RECETTE, et cinq étaient dans mes propres clés. Un n'en était pas un. Restent 3 questions au Chef : voir `inventaire/P7-LOHN.md`.
+Trouvés 33 défauts, corrigés 32, dont 17 derrière une clé éteinte (sept clés). Quatre viennent de la relecture de RECETTE, et cinq étaient dans mes propres clés. Un n'en était pas un. Restent la preuve par vrais clics de cinq gestes (Vorschuss, Sammel-PDF, sortant, DATEV Krank, Excel : bancs seulement) et 3 questions au Chef : voir `inventaire/P7-LOHN.md`.
