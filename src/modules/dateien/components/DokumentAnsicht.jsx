@@ -520,7 +520,7 @@ export default function DokumentAnsicht({
     if (!digital.length) return { zone: null, text: tt("Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.") };
     if (!offenZonen.length) return { zone: null, text: tt("Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.") };
     const meineZeilen = stand.zonen.filter((z) => z.recht && z.recht.art === RECHT_ART.ZEILE && gleicherName(z.recht.name, akteur));
-    if (meineZeilen.length && meineZeilen.every((z) => z.unterschrift)) {
+    if (meineZeilen.every((z) => z.unterschrift) && (meineZeilen.length || stand.zonen.some((z) => z.unterschrift && gleicherName(z.unterschrift.name, akteur)))) {   // MA-2 : aussi signé par sa fonction (la SA sur la Checkliste)
       return { zone: null, text: tt("Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.") };
     }
     const eigene = offenZonen.find((z) => z.recht && z.recht.art === RECHT_ART.ZEILE && gleicherName(z.recht.name, akteur))
@@ -551,7 +551,7 @@ export default function DokumentAnsicht({
   // ------------------------------------------------------------
   const bauue = bauueberwacherStand(stand.zonen);
   const bauueGrund = !bauue.zone ? tt(BAUUEBERWACHER_TEXT.keineZone)
-    : bauue.unterschrift ? `${tt(BAUUEBERWACHER_TEXT.schonUnterschrieben)}: ${unterschriftZeile(bauue.unterschrift)}` : "";
+    : bauue.unterschrift ? `${tt(BAUUEBERWACHER_TEXT.schonUnterschrieben)}: ${unterschriftZeile(bauue.unterschrift)}` : ""; const meinVorab = einfach && typeof onUnterschreiben === "function" ? meineZone() : null;   // MA-2 : « déjà signé » se lit avant le geste
   const bauueFelderWerte = (felder, angaben) => {
     const out = {};
     for (const f of Array.isArray(felder) ? felder : []) { const v = clean(angaben && angaben[f]); if (v) out[f] = v; }
@@ -1058,7 +1058,7 @@ export default function DokumentAnsicht({
       {(typeof onUnterschreiben === "function" || kundenDirekt) &&
         <div className="dka-akt dka-unterschrift-leiste" data-anker="dokument.unterschrift-leiste">
           {typeof onUnterschreiben === "function" &&
-            <button className={knopf("unterschreiben")} disabled={laeuft || !!signSperre} onClick={inDerAppUnterschreiben}
+            <button className={meinVorab && !meinVorab.zone ? "btn-ghost" : knopf("unterschreiben")} disabled={laeuft || !!signSperre} onClick={inDerAppUnterschreiben}
               title={signSperre || tt("Das Dokument in voller Größe lesen und danach unterschreiben.")}
               data-anker="dokument.pdf-ansicht.unterschreiben">{ik("unterschrift")}{tt("In der App unterschreiben")}</button>}
           {kundenDirekt &&
@@ -1067,8 +1067,8 @@ export default function DokumentAnsicht({
               data-anker="dokument.pdf-ansicht.bauueberwacher"
               data-stand={!bauue.zone ? "keine-zone" : bauue.unterschrift ? "unterschrieben" : "offen"}>
               {ik("unterschrift")}{tt(BAUUEBERWACHER_TEXT.geste)}</button>}
-          {meinRefus &&
-            <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.unterschreiben-grund">{meinRefus}</p>}
+          {(meinRefus || (meinVorab && meinVorab.text)) &&
+            <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.unterschreiben-grund">{meinRefus || meinVorab.text}</p>}
           {kundenDirekt && (bauueRefus || bauueGrund) &&
             <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.bauueberwacher-grund">{bauueRefus || bauueGrund}</p>}
         </div>}
