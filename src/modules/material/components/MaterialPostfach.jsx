@@ -14,12 +14,12 @@ import { euro } from "../../../lib/format.js";
 import { mieteHeute, mieteGeldSicht } from "../miete.js";
 import { mieteEndeLeser } from "../mieteEnde.js";
 import { materialPostfach } from "../materialPostfach.js";
-import { MAT_REITER_LABEL } from "../matBereiche.js";
+import { MAT_REITER_LABEL } from "../matBereiche.js"; import { Kurz } from "../../gemeinsam/Platz1223.jsx"; import { platzAn } from "../../gemeinsam/platz1223.js";   // ressourcen:platz_1223
 
 const datumDe = (t) => (t ? `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(2, 4)}` : "");
 
 export default function MaterialPostfach({ mat = {}, engpass = null, weeks = [], stammdaten = null, drole = "", onOeffnen }) {
-  const [offen, setOffen] = useState(false);
+  const [offen, setOffen] = useState(platzAn());
   const heute = mieteHeute();
   const geld = mieteGeldSicht(drole);
   const projekte = useProjekteFuerEnde();   // 14.11 · train 42 : AUS → null, rien n'est lu
@@ -27,7 +27,7 @@ export default function MaterialPostfach({ mat = {}, engpass = null, weeks = [],
   const pf = useMemo(() => materialPostfach({ mat, heute, engpass, leser, geld }), [mat, heute, engpass, leser, geld]);
   const n = pf.eintraege.length;
   return (
-    <section className="sec" data-anker="material.postfach">
+    <Kurz was={tt("Material-Postfach")} wert={n ? `${n} ${tt("offen")}` : tt(oderLuecke("nichts offen"))} art="bereich"><section className="sec" data-anker="material.postfach">
       <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
         <span className="sec-t">{tt("MATERIAL-POSTFACH")}</span>
         <span className="sec-act fns" data-anker="material.postfach-zahl">{n ? `${n} ${tt("offen")}` : tt(oderLuecke("nichts offen"))}</span></div>
@@ -59,6 +59,6 @@ export default function MaterialPostfach({ mat = {}, engpass = null, weeks = [],
           </table></div>
         </>}
       </div>
-    </section>
+    </section></Kurz>
   );
 }

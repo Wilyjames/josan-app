@@ -25,7 +25,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import { frage } from "../../../lib/frage.js";
 // §4.3 — le score de plausibilité, le traitement groupé et la prévision.
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js"; import { useSinnMelden, plausibilitaetKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
-import DateiLink from "./DateiLink.jsx";
+import DateiLink from "./DateiLink.jsx"; import { Erklaerung, Kurz } from "../../gemeinsam/Platz1223.jsx";   /* ressourcen:platz_1223 */
 import { fahrzeugGeplant, motivInfo } from "../verbrauchSchaetzung.js"; import { datumKurz } from "../maNachtraeglich.js";   // Q13b (04.11.2026) : « kein Fahrzeug eingeplant » à l'Annahme, sans bloquer
 // WORTLAUT 269 — « Ce contrôle doit être fait avant de se mettre à
 // überweisen de l'argent aux gens à tort et à travers. » La carte où le
@@ -847,7 +847,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
               montant PROPOSE au lieu du montant LIBERE. La clef porte donc ce
               qui change ces valeurs : le statut et le montant libere. */}
           {g.eintraege.map((a) => (
-            <AnfrageKarte key={`${a.id}:${a.status}:${a.betragFreigegeben == null ? "-" : a.betragFreigegeben}`}
+            <Kurz key={a.id} {...anfrageZeile(a, entfallen.get(a.id))}><AnfrageKarte key={`${a.id}:${a.status}:${a.betragFreigegeben == null ? "-" : a.betragFreigegeben}`}
               a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert} fahrzeugPlan={a.status === "eingereicht" ? fahrzeugGeplant(a, weeks) : null}
               entfaellt={entfallen.get(a.id) || null}
               annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast} fahrerDaten={fahrerDaten}
@@ -856,11 +856,11 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
               nachgefasst={regarde[String(a.id)] || null}
               onNachfassen={darfNachfassen && !darfEntscheiden ? nachfassenFuer : null}
               nachfassVerweigert={!darfNachfassen && !darfEntscheiden}
-              pruefung={pruefungVon(a)} schwelleProzent={schwelleProzent} schwelleBereit={schwelleBereit} />
+              pruefung={pruefungVon(a)} schwelleProzent={schwelleProzent} schwelleBereit={schwelleBereit} /></Kurz>
           ))}
         </div>
         </div>)))}
-        <div className="hint">{chronoAn() ? tt("Reihenfolge: heute zuerst, dann die kommenden Tage, danach die vergangenen; je Tag die offenen Anfragen zuerst.") + " " : null}{tt(chronoAn() ? "Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst." : "Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div>
+        <Erklaerung><div className="hint">{chronoAn() ? tt("Reihenfolge: heute zuerst, dann die kommenden Tage, danach die vergangenen; je Tag die offenen Anfragen zuerst.") + " " : null}{tt(chronoAn() ? "Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst." : "Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div></Erklaerung>
       </div>
     </section>
   );
@@ -900,4 +900,10 @@ async function korrekturKonfirmierung({ a, b, revGrund, wer, schichtLabel, schwe
     gefahr: true,
     okLabel: tt("Ja, freigeben"),
   });
+}
+
+/** ressourcen:platz_1223 — la ligne fermée d'une demande : qui, où, l'état ; une Schicht annulée se dit en rouge. */
+function anfrageZeile(a, entfaellt) {
+  const ort = (a.schichtInfo && a.schichtInfo.baustelle) || "", st = statusInfo(a.status);
+  return { was: [a.name || a.maId, ort].filter(Boolean).join(" · "), wert: tt(entfaellt ? "Schicht findet nicht statt" : st.label), ton: entfaellt ? "rot" : a.status === "eingereicht" ? "orange" : "" };
 }
