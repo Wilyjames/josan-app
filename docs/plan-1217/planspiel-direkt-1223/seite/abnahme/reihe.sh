@@ -1,0 +1,20 @@
+#!/bin/bash
+# Die ganze Reihe auf einem festen Stand, drei Proben nebeneinander.
+#   bash reihe.sh <commit> <neuer ordner> <breite> [<breite> …]      Breiten: 1440 390 360 1906
+# Baut die Seite dieses Standes im neuen Ordner (löscht nichts) und schreibt <ordner>/ergebnis.txt.
+# Es zählt die Zahl „x/y“, nicht der Ausgang: Manche Probe endet mit 0, obwohl etwas rot ist.
+set -e; C=$1; W=$2; shift 2; [ -n "$1" ] && [ ! -e "$W" ] || { echo "reihe.sh <commit> <neuer ordner> <breite> …"; exit 2; }
+R=$(git rev-parse --show-toplevel); mkdir -p "$W/bus" "$W/log" "$W/bilder"; W=$(cd "$W" && pwd); cd "$R"
+B=docs/plan-1217; git archive "$C" $B/planspiel-direkt-1223 $B/maquette-1222/echt | tar -x -C "$W/bus"
+git show 763332e1ca0:scripts/planspiel-direkt-abnahme-1223/seite-muster.sh > "$W/muster.sh"
+bash "$W/muster.sh" "$W/bus" "$W/bau" > "$W/bau.txt"; cp "$R/$B/planspiel-direkt-1223/seite/abnahme/lib.mjs" "$W/bau/seite/abnahme/lib.mjs"
+cat > "$W/eine.sh" <<'X'
+#!/bin/bash
+W=$1 n=$2 g=$3 o=$1/log/$2-$3.log; cd "$W/bau/seite"; export PS_NUR=$g PS_BILDER=$W/bilder
+if [ $n = direkt ]; then timeout 600 node pruefen-direkt.mjs ../oeffentlich/planspiel-fassung ../muster > "$o" 2>&1; r=$?
+else timeout 400 node abnahme/$n.mjs muster.html > "$o" 2>&1; r=$?
+  if grep -qE 'PS_DIREKT|ERR_INVALID_ARG_TYPE' "$o"; then PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?; fi; fi
+z=$(grep -oE '[0-9]+/[0-9]+ (in Ordnung|erfüllt)' "$o" | tail -1); [ $r = 124 ] && z="$z ZEIT ABGELAUFEN"; echo "$n@$g ${z:-ohne Zahl, Ausgang $r}"
+X
+chmod +x "$W/eine.sh"; cd "$W/bau/seite"; python3 direkt-bauen.py "$W/bau/oeffentlich/planspiel-fassung" >> "$W/bau.txt"
+for g in "$@"; do case $g in 1440|390) echo "direkt $g";; esac; for t in abnahme/test-*.mjs; do echo "$(basename $t .mjs) $g"; done; done | xargs -P 3 -L 1 "$W/eine.sh" "$W" | tee "$W/ergebnis.txt"

@@ -97,3 +97,21 @@ Aucun nouvel échec causé par l'Überblick. 04, 07, 09, 14, 20, 22b, 24 et 26 o
 | présence réelle | « Im Einsatz » vient du plan, et le dit | check-in, présence Sakra |
 | lits au total | on sait qui est logé, pas combien de lits restent | Unterkunft : maisons et lits |
 | montant par cas | « Noch nicht abgerechnet » compte des semaines et des heures, pas d'euros | commande ou contrat, seulement avec le droit |
+
+## Troisième travail : des réponses plus rapides (23.12., après 16:18)
+
+- Ce qui est sous le bord de l'écran dans l'Überblick n'est calculé qu'en descendant. Retour d'un dossier : la ville reste en place, seule la Tafel change. Un saut (« Fälle », « Betrieb », « Woche », « Neu ») arrive tout de suite au bon endroit ; avant, un calcul terminé en route l'arrêtait.
+- Mesuré avec `abnahme/tempo-klick.mjs`, même base avec et sans ce changement, données inventées, téléphone 390 ralenti 4 fois, deux séries, au calme :
+  - retour à l'Überblick : 143 et 134 ms avant, 113 et 99 ms après ;
+  - autres clics : pas de différence nette ; entre 120 et 230 ms, sauf ouvrir une maison (300 à 340 ms) ;
+  - premier affichage : 1,6 et 1,9 s avant, 2,1 et 1,5 s après. L'écart est dans le bruit, aucun gain.
+  - À cent événements, les temps varient trop d'une série à l'autre (147 et 293 ms pour le même clic) pour conclure.
+- Ordinateur 1440 : premier affichage 438 → 428 ms, clics de 33 à 145 ms, sans différence nette.
+- Reste le plus lent : le premier affichage au téléphone et l'ouverture d'une maison. Les deux passent surtout par la carte (`a3-karte.js`, à C2-PLAN-BILD), où je n'écris pas.
+- À relire, fichier commun : `abnahme/lib.mjs`. Dans les essais, tout l'Überblick est calculé d'emblée, sinon le texte pas encore affiché serait lu vide.
+- Essais sur la fusion du soir : 02, 22b, 24, 28, 35-haustakt, 36-liegt, 37, 41-hundert au téléphone et 24, 28, 37, 41 à 1440 passent. test-23 reste à 25/28 (A1, A2, A3), exactement pareil sans ce changement, à 1440 et 390. Attention : test-23 sort avec le code 0 même quand il est rouge, il faut lire le décompte.
+- Réponse au doigt : au téléphone, l'éclat du navigateur est coupé (`stil-zz4-telefon.css`) et la plupart des boutons de la Tafel ne montraient rien avant la fin du calcul. Maintenant le bouton pressé s'éclaire aussitôt (Tafel et nombres du haut ; `test-28` point U11, 481/481 en 1440 et 390).
+- Mesuré avec de vrais clics sur les boutons (médiane de 6 après un premier tour, 390 ralenti 4 fois) : jusqu'à l'image suivante, 103 à 202 ms pour dossier, retour, maison, ville, Simulation, profil ; Verlauf 234, Vorschau 236, « Jetzt » 311. D'une série à l'autre, un même clic varie de 50 % : « Jetzt » a aussi donné 197 et 241. Ordinateur 1440 : 26 à 57 ms, but de 60 ms atteint.
+- `tempo-klick.mjs` ouvre la maison par commande et non par clic : il compte donc tout le dessin d'un coup, alors qu'au téléphone un vrai tape montre d'abord le nom et les pièces.
+- Essayé, sans gain, pas gardé : grouper les mesures de la feuille du téléphone (`blatt.js`), remettre la Tafel en haut avant de la remplir, retirer les règles `:has()`.
+- Pas atteint : premier dessin au téléphone, 1,35 à 1,70 s (médiane 1,5) pour 1,2 s voulu. Environ 45 % est du travail du navigateur hors du programme ; le reste est réparti, sans gros morceau : déballer les données 170 ms, dessiner deux fois 325 ms. Le deuxième dessin vient du calcul de la semaine, qui finit avant que la page se montre.

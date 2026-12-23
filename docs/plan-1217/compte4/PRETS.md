@@ -121,6 +121,7 @@ Le renouvellement de session suspendu est coupé et renvoyé, un seul à la fois
 Pour COORD2, rouge de h96e nue, pas à moi : `praefixliste-faellt-nicht-hinter-dem-code-zurueck` (`josan-planspiel-stopp-an`, stopp/StoppEmpfang.jsx, pas inscrite aux préfixes).
 - **K11 · coupure de réseau dans le Planspiel** : `c4/fix-sitzung-haengt-1223` @ e5170221931 + patch `planspiel-direkt-1223/prets/K11-ausfall-host.patch` ; détail dans `prets/K11.md`. PRÊT POUR LE STAGING.
 
-## C4-LOTS-VILLE · PRÊT POUR LE STAGING · c4/lots-ville-1223 @ 8d6fa509011, sur h97a (029389d24a4), REMPLACE 37dfadb1ed6
-Les lots de la ville : six pièces nouvelles dans quatre maisons. Deux patchs pour COORD2, une clé à allumer (`planspiel:ville_prognose_1222`), deux clés neuves éteintes qui attendent le oui du Chef (`planspiel:geldweg_1223`, `planspiel:ville_modi_netz_1223`). Une migration écrite, pas posée. Fiche : planspiel-direkt-1223/prets/LOTS-VILLE.md.
+## C4-LOTS-VILLE · PRÊT POUR LE STAGING · c4/lots-ville-1223 @ ed6c32b5d78, sur h97a (73f4a546235), REMPLACE 8d6fa509011 et 37dfadb1ed6
+Les lots de la ville : six pièces nouvelles dans quatre maisons. Un patch de l'hôte pour COORD2 (celui de la page est posé), une clé à allumer (`planspiel:ville_prognose_1222`), une clé neuve éteinte pour l'ancienne ville (`planspiel:ville_modi_netz_1223`). Une migration écrite, pas posée. Fiche : planspiel-direkt-1223/prets/LOTS-VILLE.md.
 - **K11 · INFO-STANDARD Projekte et Projektierung, plus G 16** : `c4/info-projekte-1223` @ a474adbd96f, trois clés AUS, une migration (20261222181100) à poser avant `fix:nachtrag_quelle_1223` ; détail et preuve dans `planspiel-direkt-1223/prets/K11.md`. PRÊT POUR LE STAGING.
+- **K11 · retour du réseau avec 40 appareils** : `c4/fix-rueckkehr-gruppe-1223` @ a84371e745f, base h97, clé `perf:wochen_nachlesen_1223` (AUS) ; mesures dans `planspiel-direkt-1223/prets/K11.md`. PRÊT POUR LE STAGING.
