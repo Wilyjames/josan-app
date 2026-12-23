@@ -28,3 +28,40 @@ Fenêtre du compte 2, 23.12. Style : `seite/stil-zz2-menues.css`. Images d'avant
 
 ## Épreuve
 `node abnahme/test-28-menues.mjs <page>` : titre, croix, Esc, clic à côté, flèches, place sous le bouton, rien en travers, le doigt ferme.
+
+## Deuxième lot : chaque pièce dit ce qui s'y passe (INFO-STANDARD.md)
+`seite/raum-lage.js`. Le dessin n'a pas changé. Dans la pièce ouverte, une cause = une ligne : combien, quoi, ce qui arrive si personne ne fait rien, les heures en jeu, depuis quand ou jusqu'à quand, qui. Puis UN geste, sur la chose à faire d'abord. Toucher une ligne ne montre que ses choses. Une pièce sans souci le dit en une phrase, une réponse absente est dite (« Seit wann, ist nicht eingetragen »). Les pièces fermées portent leur cause principale. Choisir une pièce amène sa situation en haut du panneau.
+
+Preuve, dix pièces (données inventées), réponses présentes sur sept :
+| Pièce | Avant | Après | Ce qui manque encore |
+|---|---|---|---|
+| Einsatzleitung, Bedarf | 1 | 6 | la source |
+| Einsatzleitung, Bereitstellung | 1 | 6 | la source |
+| Wochenplan, Bestätigung | 1 | 6 | la source |
+| Wochenplan, Einsatz | 1 | 6 | la source |
+| Fuhrpark, Prüfen und verlängern | 1 | 6 | la source |
+| Anträge, Annahme | 1 | 6 | la source |
+| Kraftstoff, Tankbeleg fehlt | 1 | 6 | la source |
+| Kraftstoff, Tankbeleg prüfen | 1 | 6 | la source |
+| Unterkunft, Bewohnt | 1 | 5 | la source, la suite (dit « nicht eingetragen ») |
+| Mitarbeiter, Wartet auf eine Schicht | 1 | rien à faire, dit en une phrase | |
+
+Compté sur le texte de la pièce. « Avant » : seulement le nombre ; la phrase disait à quoi sert la pièce, et la cause se lisait chose par chose dans la liste.
+
+- Nombre = liste ouverte : contrôlé pour chaque cause de dix maisons (`test-28`).
+- Temps : la situation d'une maison se calcule en 2 ms environ.
+- Les phrases « si personne ne fait rien » (`FOLGE`) sont écrites à la main, une par cause : à relire par qui connaît le métier.
+- Les heures ne comptent que les Schichten, pour ne pas compter deux fois la même ; « mindestens » quand une durée manque.
+
+## Ebenen : plus rien d'important caché
+- « Die neun Motoren » est sorti : la bande de C2-MOTOREN-VORNE est toujours visible, 1 clic au lieu de 2.
+- « Andere Ansichten » n'existe plus. Deux groupes qui disent ce qu'ils sont : « Nachsehen », « Lernen und üben ».
+- Mitteilungen a sa cloche au-dessus de la carte (écran large) : 1 clic au lieu de 2.
+- « Alles finden » commence par les fonctions (Motoren, Mitteilungen, Wiedergabe, Organisation, Übung, Prüfen), trouvables par leur nom : 2 clics partout.
+
+Épreuves : test-28 64/64 et 71/71 et version en direct sur l'état final. Sur l'état juste avant les deux dernières retouches de texte : vertes à 1440 : test-08, 15, 16, 23, 25-stellen, 30 ; vertes à 390 : test-15, 16, 17. test-07 77/78 : « Je Bahnhof » dans la Vorschau, écrit par la rangée de fonctions de `motoren-vorn.js`, rouge aussi sans ce lot.
+
+Images : `menues-5-raeume.jpg`, `menues-6-raeume-telefon.jpg` (avant à gauche, après à droite), `menues-7-ebenen-suche.jpg`.
+
+## Pour SEITE : la ville disparaissait quand on ouvre le menu de gauche (1440)
+Ouvert, `#leiste` passe en `position:fixed` et sort de la grille ; la tête et `#flaeche` glissent alors dans sa colonne étroite. Le remède est de fixer leur place : `#rahmen.menue>header{grid-column:2;grid-row:1}` et `#rahmen.menue>#flaeche{grid-column:2;grid-row:2}`. Il est dans `stil-zz2-menues.css`, section 10. Si ta nouvelle barre reste dans la grille, enlève ces deux lignes. `leiste.js` est à toi, je n'y touche pas.

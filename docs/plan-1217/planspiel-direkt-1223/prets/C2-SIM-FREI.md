@@ -6,7 +6,9 @@ Fenêtre C2-SIM-FREI, compte 2. Page : `seite/` (bus). App : branche `c2/sim-fre
 |---|---|---|---|
 | L5 « Was wäre wenn? » | fait | `wenn-welt.js` (la semaine changée, une seule fois), `rechner.js`, `was-waere.js`, `stil-was-waere.css` | `abnahme/test-25-was-waere.mjs` : 0/2 avant, 39/39 après (1440, 390, 360 ; page directe 1440 et 390) |
 | L6 « Als Projekt vorbereiten » | fait, clé éteinte | page `projekt-vor.js` ; app `src/modules/planspielFassung/projekt/` | `abnahme/test-26-projekt.mjs` 9/9 (PS_DIREKT) ; app `projekt-1223.test.js` |
-| L1b, L11, L17 | à faire | | |
+| L1b réglages d'essai dans la panne | fait | `proben.js` (« Dieser Fall » et « Was wäre wenn? ») | `test-27-proben.mjs` : 0/1 avant, 15/15 après |
+| L11 jusqu'au résultat | fait | `geld-ende.js` (« Alle Folgen » et « Was wäre wenn? ») | `test-28-geldende.mjs` : 0/1 avant, 13/13 après |
+| L17 deux choix à 30 et 90 jours | fait | `zwei-wege.js` (Vorschau, onglet « Zwei Wege » en tête) | `test-29-zwei-wege.mjs` : 0/1 avant, 18/18 après |
 
 ## Décisions
 
@@ -23,6 +25,15 @@ Fenêtre C2-SIM-FREI, compte 2. Page : `seite/` (bus). App : branche `c2/sim-fre
 8. **L6 : ni nom de personne, ni prix** dans le message. Clé `planspiel:fassung_projekt_1223`, éteinte ; dépend de `zwilling:q6_konzept_1213`.
 9. **`bauen.py`** laisse dehors un `zusatz-vorab.json` plus vieux que le moteur (il avertissait seulement). Avec l'exemplaire inventé, la page montrait
    « 0 Std. offen » et test-04 tombait. L'app n'est pas touchée : son `Z_vorab` est vide.
+
+10. **L1b : un réglage ne libère personne.** Les Schichten et le Ersatz restent les mêmes, et la page le dit. Ce qui change : ce que le Zwilling fait lui-même
+    (avec la limite de chaque étape), qui reçoit le message, les délais, l'objectif « Stunden geplant ». Un réglage sans effet est nommé.
+11. **L11 : pas de résultat en chiffre tant qu'il manque un prix ou un coût.** « bekannt » n'apparaît que si le montant va dans un seul sens. Paiement, délai de
+    paiement, pénalité et coût du travail sont nommés « nicht gelesen ».
+12. **L17 : la question est « y a-t-il assez de gens avec un Schein valable ? »**, jour par jour, une personne comptée une seule fois. Travail : chaque semaine comme
+    celle du plan (même nombre que le meilleur plan) ou selon les contrats. Heures par personne : moyenne de la semaine, réglable. Horaires, trajets et véhicules
+    n'y sont pas ; aucun montant. « Genauigkeit nicht gemessen » reste écrit.
+13. **Vorschau** : plusieurs jours d'une nouvelle Baustelle comptaient pour un seul (pas de place en ville) ; corrigé dans `b10-voraus.js`.
 
 ## Rouge avant moi, rouge après (même exemplaire, pas touché)
 

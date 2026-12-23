@@ -18,3 +18,9 @@
 .wwaus{margin-top:9px}.wwaus .ico{color:#c7a6ff}
 @media(max-width:400px){.wwa button{padding:8px 9px;font-size:13px}.wwtab{font-size:12px}}
 @media(pointer:coarse){.wwaus,.wwk .mini{min-height:44px}}
+/* die Proben aus „Einstellen“ neben dem Ausfall (proben.js) */
+.prbt{width:100%;hyphens:auto;min-width:0;table-layout:fixed}.prbt th,.prbt td{padding-left:4px;padding-right:4px;white-space:normal;overflow-wrap:anywhere;text-align:left;vertical-align:top}.prbt th:first-child,.prbt td:first-child{width:42%}.prbt td.anders{color:#ffcf80;font-weight:650}.prbt small{display:block;margin-top:3px;color:#9fb6c7}
+/* bis zum Geld (geld-ende.js) */
+.geldt td,.geldt th{white-space:normal!important;overflow-wrap:break-word}.geldt th:first-child,.geldt td:first-child{width:38%}.geldt td.ge{color:#ffcf80}.geldt small{display:block;margin-top:3px;color:#9fb6c7}
+/* zwei Wege über 30 und 90 Tage (zwei-wege.js) */
+.zww{margin-top:8px}.zww .ico{width:16px;height:16px;color:#c7a6ff}.zwh{margin:8px 0 6px;padding-left:18px;font-size:13px;line-height:1.5;color:#c9dbe8}.zwh li{margin:4px 0}
