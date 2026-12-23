@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T12:37:16.036Z",
- "paket": "index-Bj2wetNq.js",
+ "am": "2026-12-23T13:19:50.697Z",
+ "paket": "index-C2Tbi87y.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -2270,6 +2270,7 @@
   "fix:lage_voll_datum_1219": "an",
   "fix:lesen_ohne_schreiben_1219": "an",
   "fix:leser_akteur_1218": "an",
+  "fix:lesung_vollstaendig_1222": "an",
   "fix:material_gsmr_1218": "an",
   "fix:n91_euro_1219": "an",
   "fix:n91_euro_texte_1220": "an",
@@ -2324,6 +2325,7 @@
   "fix:planspiel_katalog_d1_1222": "an",
   "fix:planspiel_keine_fakezahlen_1219": "an",
   "fix:planspiel_ketten_einzeln_1220": "an",
+  "fix:planspiel_klingel_1222": "an",
   "fix:planspiel_l10_ecrans_v2_1221": "an",
   "fix:planspiel_l11_ecrans_v2_1221": "an",
   "fix:planspiel_l13_ecrans_v2_1221": "an",
@@ -3297,6 +3299,7 @@
   "perf:netz_wort_memo_1221": "an",
   "perf:plan_wochen_lesen_1222": "an",
   "perf:planspiel_blatt_layout_1219": "an",
+  "perf:planspiel_karte_ruhe_1222": "an",
   "perf:planspiel_ouverture_1219": "an",
   "perf:planspiel_saeubern_spaet_1219": "an",
   "perf:planspiel_schnell_1222": "an",
@@ -3373,6 +3376,7 @@
   "planspiel:innen_verwaltung_1218": "an",
   "planspiel:innen_wochenplan_1218": "an",
   "planspiel:innen_zwilling_1218": "an",
+  "planspiel:inventar_1222": "an",
   "planspiel:jumeau_live_1218": "an",
   "planspiel:karte_fuenf_fragen_1222": "an",
   "planspiel:karte_josan_frage_1222": "an",
@@ -4052,16 +4056,6 @@
  },
  "funktionen": [
   {
-   "name": "kartenlink",
-   "version": 7,
-   "am": "2026-12-23T12:36:58.419Z"
-  },
-  {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 5,
-   "am": "2026-11-28T15:04:02.708Z"
-  },
-  {
    "name": "assistent-ki",
    "version": 7,
    "am": "2026-11-11T17:02:03.910Z"
@@ -4070,6 +4064,16 @@
    "name": "push-dispatch",
    "version": 16,
    "am": "2026-12-23T12:37:10.716Z"
+  },
+  {
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 5,
+   "am": "2026-11-28T15:04:02.708Z"
+  },
+  {
+   "name": "netz-vorschlaege",
+   "version": 15,
+   "am": "2026-12-14T20:15:57.840Z"
   },
   {
    "name": "backfill",
@@ -4082,14 +4086,14 @@
    "am": "2026-12-18T14:56:37.524Z"
   },
   {
-   "name": "netz-vorschlaege",
-   "version": 15,
-   "am": "2026-12-14T20:15:57.840Z"
-  },
-  {
    "name": "notify",
    "version": 22,
    "am": "2026-12-23T12:37:06.443Z"
+  },
+  {
+   "name": "lexoffice-tankbeleg",
+   "version": 10,
+   "am": "2026-12-14T17:20:18.086Z"
   },
   {
    "name": "konfig",
@@ -4097,14 +4101,14 @@
    "am": "2026-12-23T12:37:02.954Z"
   },
   {
+   "name": "kartenlink",
+   "version": 7,
+   "am": "2026-12-23T12:36:58.419Z"
+  },
+  {
    "name": "ln-mail",
    "version": 5,
    "am": "2026-12-12T15:42:26.603Z"
-  },
-  {
-   "name": "lexoffice-tankbeleg",
-   "version": 10,
-   "am": "2026-12-14T17:20:18.086Z"
   }
  ]
 }
