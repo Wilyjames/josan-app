@@ -347,6 +347,10 @@
   html[data-tel-premium] body:not(:has(.maapp)) .side .side-brand img,
   html[data-tel-premium] body:not(:has(.maapp)) .side .side-brand svg { width: 4.5rem; height: auto; }
   html[data-tel-premium] body:not(:has(.maapp)) .side .side-grp-items :is(a, button) { min-height: 3rem; }
+  /* pied du menu : police et « Abmelden » côte à côte, une rangée rendue à la liste */
+  html[data-tel-premium] body:not(:has(.maapp)) .side .side-foot.side-foot:not(:has(.side-wechsel)) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  html[data-tel-premium] body:not(:has(.maapp)) .side .side-foot.side-foot:not(:has(.side-wechsel)) > .lang-sel.lang-sel.lang-sel { grid-column: 1; }
+  html[data-tel-premium] body:not(:has(.maapp)) .side .side-foot.side-foot:not(:has(.side-wechsel)) > .side-out.side-out.side-out { grid-column: 2; }
   html[data-tel-premium] .nbell-panel.nbell-panel.nbell-panel[data-gl2] {
     inset: auto 0 0 0;
     width: 100%;
