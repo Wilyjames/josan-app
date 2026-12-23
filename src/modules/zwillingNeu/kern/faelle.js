@@ -56,7 +56,7 @@ export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, we
     setz({ FAELLE: F, DRAN: d, gelesen: F || d ? r.K.jetzt : null, frisch: false, rechnet: false });
   };
   /** L'état frais de l'app, dès qu'il est lu et tant que rien n'est montré. */
-  const stueck = (x) => { if (lebt && gilt() && S.gelesen == null && x.werte && x.werte.AS) setz({ roh: { AS: x.werte.AS, jetzt: x.gelesen } }); };
+  const stueck = (x) => { if (lebt && gilt() && S.gelesen == null && x.werte && x.werte.AS) setz({ roh: { AS: x.werte.AS, jetzt: x.gelesen, woche: x.woche || null } }); };
   const gefallen = (e) => { console.warn("[zwilling-neu] berechnete Fälle:", String((e && e.message) || e).slice(0, 200)); setz({ rechnet: false }); };
   /** Refaire ce qui attend, si quelqu'un regarde. */
   const weiter = () => {

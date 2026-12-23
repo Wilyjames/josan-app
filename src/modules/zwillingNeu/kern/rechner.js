@@ -15,6 +15,7 @@ import { kontextNeu } from "../../planspielFassung/direkt/kontext.js";
 import { leihen } from "../../planspielFassung/host/leihe.js";
 import { teileLaden } from "./faelle.js";
 import { oeffnungsFenster, vorherHolen, VORHER_WORKER } from "./oeffnungsFenster.js";
+import { wocheFertig } from "../entscheidung/woche.js";
 import { HAEUSER, TAKT } from "./umfang.js";
 
 /** Une copie peut partir ? Un Proxy ou une fonction ne traverse pas : alors ce que JSON en garde. */
@@ -45,7 +46,7 @@ export async function motorStarten({ profil, karte, akteur, geliehen, senden }) 
   const { teile } = await teileLaden(); let gezeigt = false, neben = null;
   const D = dauerlaufNeu({
     teile, ...TAKT, kontext: (alt) => { if (!alt) vorherHolen(window.storage, VORHER_WORKER); return Object.assign(E.kontext(alt), { erst: HAEUSER }); },
-    stueck: (x) => { if (!gezeigt && x.werte && x.werte.AS) schicken({ art: "stueck", stand: x.werte.AS.appStand(), gelesen: x.gelesen }); },
+    stueck: async (x) => { if (gezeigt || !x.werte || !x.werte.AS) return; const stand = x.werte.AS.appStand(), woche = await wocheFertig(stand, x.gelesen); if (!gezeigt) schicken({ art: "stueck", stand, woche, gelesen: x.gelesen }); },
     fertig: (r) => { const w = r.K ? r.K.werte : new Map(), F = w.get("FAELLE") || null, d = w.get("DRAN") || null; gezeigt = gezeigt || !!(F && d); schicken({ art: "fertig", FAELLE: F, DRAN: d, jetzt: r.K ? r.K.jetzt : null, nichtGelesen: r.nichtGelesen || [] }); },
   });
   senden({ art: "tabellen", t: [...new Set(teile.flatMap((t) => t.tabellen))] });

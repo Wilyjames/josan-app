@@ -20,7 +20,7 @@ export function arbeiterNeu({ profil, sitzung, aufSitzung = () => () => {}, kart
     if (d.art === "bereit") { clearTimeout(frist); da = true; sagen(tabellen || []); return; }
     if (d.art === "geht_nicht") { nein(d.grund); return; }
     if (d.art === "frage") { const w = W; Promise.resolve().then(() => (d.was === "sitzung" ? sitzung() : null)).then(ohneErneuern).catch(() => null).then((wert) => { if (W && W === w) schick({ art: "antwort", id: d.id, wert }); }); return; }
-    if (d.art === "stueck") { if (hoerer && hoerer.stueck) hoerer.stueck({ werte: { AS: { appStand: () => d.stand } }, gelesen: d.gelesen }); return; }
+    if (d.art === "stueck") { if (hoerer && hoerer.stueck) hoerer.stueck({ werte: { AS: { appStand: () => d.stand } }, woche: d.woche || null, gelesen: d.gelesen }); return; }
     if (d.art === "fertig" && hoerer) hoerer.fertig({ K: { jetzt: d.jetzt, werte: new Map([["FAELLE", d.FAELLE], ["DRAN", d.DRAN]]) }, nichtGelesen: d.nichtGelesen });
     if (d.nr != null && String(d.art).startsWith("gruppe_")) for (const f of [...neben]) f(d);
   };
