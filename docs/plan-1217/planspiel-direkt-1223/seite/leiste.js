@@ -63,7 +63,7 @@ const LEISTE = (() => {
   function ruhe() { clearTimeout(UHR); AUF = null; stand(); schild(null); hoerbar(''); }
   function auf(k) {
     const q = L.find(x => x.k === k); if (!q) return; const nein = t => { menueZu(); ruhe(); toast(t, null, 'w'); return true; };
-    if (q.v === HIER) { menueZu(); ruhe(); return toast('Du bist schon hier: Das Planspiel liegt in „Mein digitaler Zwilling“.', $('zurApp') ? ['modulZu', 'Planspiel schließen'] : null, 'w'); }
+    if (q.v === HIER) { menueZu(); ruhe(); return $('zurApp') ? ACT.modulZu() : toast('Du bist schon hier: Das Planspiel liegt in „Mein digitaler Zwilling“.', null, 'w'); }   /* In der App liegt dieser Bildschirm unter der Stadt: Der Knopf führt dorthin, die Stadt geht zu (COORD2, 23.12.2026). */
     $('toast').hidden = true; clearTimeout(UHR); AUF = k; leuchten(); schild(k, true); hoerbar(q.n + ' öffnet …');
     nachBild(() => { if (AUF === k) GESTEN.hin(['/' + q.v, q.n, 0], (ok, grund) => {
       if (AUF !== k) return true;

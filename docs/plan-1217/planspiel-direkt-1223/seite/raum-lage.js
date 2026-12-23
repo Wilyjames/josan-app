@@ -1,6 +1,8 @@
 /* ---------- RAUML: Was passiert in diesem Raum? (INFO-STANDARD.md, C2-PREMIUM-MENUES) ----------
    Jeder Raum sagt: was, wie viele, warum, seit wann oder bis wann, was sonst passiert, wer dran ist, und EINEN Handgriff.
    Eine Ursache = eine Zeile (stau.js). Ihre Zahl öffnet darunter genau so viele Sachen. Was fehlt, steht als fehlend da. Die Zeichnung bleibt, wie sie ist. */
+/* Was ein Raum ohne Sachen sagt. Solange die Lesung läuft, weiß die Seite noch nicht, ob er leer ist (COORD2, 23.12.2026); darum steht dann in jedem leeren Raum „wird gelesen“. */
+const RLEER = r => (BALD ? 'wird gelesen' : r[9] === 1 ? 'nicht gelesen' : 'leer');
 const RAUML = (() => {
   /* Was passiert, wenn niemand etwas tut */
   const FOLGE = {
@@ -56,11 +58,11 @@ const RAUML = (() => {
   /* Gehören alle Sachen einer Zeile zu EINEM Fall mit seiner Lage, sagt die App selbst, was folgt (mit Stunden) ; sonst der Satz der Ursache. Woher: die Quelle des Falls oder der Karte */
   const lageF = q => { const f = new Set(q.l.map(d => SIEBEN.fall(d))), e = f.size === 1 && [...f][0]; return e && e.lage ? e.lage : null; }, folge = q => { const l = lageF(q); return (l && l.folge) || FOLGE[q.u] || ''; }, quelle = q => { const l = lageF(q); let t = l && l.quelle; if (!t) try { t = (DK.von(q.l[0]) || {}).q; } catch (e) { t = ''; } return t ? '. Aus: ' + t : ''; };
   /** Für die Zeichnung: Wartet hier etwas? { n, k: x|w, t: „6 stehen still“ } ; ein leerer Raum sagt „leer“ oder „nicht gelesen“, ein ruhiger sagt nichts */
-  function licht(h, i) { const r = HAUS[h].r[i], l = von(h, i).filter(q => q.kl === 'steht' || q.kl === 'wartet'), k = l.length && l[0].kl, n = l.filter(q => q.kl === k).reduce((a, q) => a + q.l.length, 0); return n ? { n, k: k === 'steht' ? 'x' : 'w', t: `${STAU.tsd(n)} ${STAU.KL[k][n === 1 ? 0 : 1]}` } : { n: 0, t: r[3].length ? '' : r[9] === 1 ? 'nicht gelesen' : 'leer' }; }
+  function licht(h, i) { const r = HAUS[h].r[i], l = von(h, i).filter(q => q.kl === 'steht' || q.kl === 'wartet'), k = l.length && l[0].kl, n = l.filter(q => q.kl === k).reduce((a, q) => a + q.l.length, 0); return n ? { n, k: k === 'steht' ? 'x' : 'w', t: `${STAU.tsd(n)} ${STAU.KL[k][n === 1 ? 0 : 1]}` } : { n: 0, t: r[3].length ? '' : RLEER(r) }; }
   /** Wer ist für ein Haus verantwortlich? Die Namen der App ; ohne Namen das Profil, das es führt (COORD2, 23.12.2026) */
   const PROFILE = { baustelle: 'Einsatzleitung', sakra: 'Einsatzleitung', finanzen: 'Geschäftsführung', zwilling: 'Administrator' }, traeger = h => { const t = (HAUS[h] || {}).tr || []; return t.length ? t : PROFILE[h] ? [PROFILE[h]] : /^(ma|bs)\./.test(h) || !HAUS[h] ? [] : [HAUS[h].n]; };
   /** Ein leerer Raum: warum, und wer hier einträgt */
-  const leer = (h, i) => { const q = HAUS[h].r[i], w = STAU.gross(String(q[7] || (q[9] === 1 ? 'Dieser Raum ist nicht gelesen. Was hier liegt, ist nicht bekannt' : 'Gerade liegt hier nichts')).replace(/^Gelesen: /, '')).replace(/([^.!?])$/, '$1.'), t = traeger(h); return `${w} ${t.length ? `<small>Hier ${t.length === 1 ? 'trägt' : 'tragen'} ein: ${t.join(', ')}.</small>` : ''}`; };
+  const leer = (h, i) => { const q = HAUS[h].r[i], w = STAU.gross(String((BALD ? 'Dieser Raum wird gerade gelesen' : q[7]) || (q[9] === 1 ? 'Dieser Raum ist nicht gelesen. Was hier liegt, ist nicht bekannt' : 'Gerade liegt hier nichts')).replace(/^Gelesen: /, '')).replace(/([^.!?])$/, '$1.'), t = traeger(h); return `${w} ${t.length ? `<small>Hier ${t.length === 1 ? 'trägt' : 'tragen'} ein: ${t.join(', ')}.</small>` : ''}`; };
   /** der Satz über der großen Zeichnung */
   const satz = (h, i) => { const l = von(h, i), t = kurz(h, i); return t ? `${t}. ${folge(l[0])} ${wer(l[0])}.`.replace(/ {2}/g, ' ') : HAUS[h].r[i][3].length ? gut(h, i) : ''; };
   function block(h, i) {
