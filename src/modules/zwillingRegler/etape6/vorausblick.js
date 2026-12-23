@@ -18,6 +18,9 @@ export function abdeckung4Wochen(bedarf, wochen = 4) {
   if (!bedarf || !Array.isArray(bedarf.zeilen)) return { stand: NICHT_GEMESSEN, wochen: [] };
   // R8 (23.12.2026) : le jugement médical manque pour TOUT le monde (droit, réponse en route, panne) : aucun nombre juste n'existe.
   if (bedarf.stand && bedarf.stand.medizin) return { stand: NICHT_GEMESSEN, grund: bedarf.stand.medizin, wochen: [] };
+  // R24 (23.12.2026) : une source pas lue fait un nombre faux (« 35 Schichttage nicht besetzt » sans la liste du personnel). On nomme la source, sans nombre.
+  const luecke = hfAbdeckungAn() && bedarf.stand && Array.isArray(bedarf.stand.fehlendeQuellen) ? bedarf.stand.fehlendeQuellen[0] : null;
+  if (luecke) return { stand: NICHT_GEMESSEN, grund: "fehler", quelle: luecke, wochen: [] };
   const m = new Map();
   for (const z of bedarf.zeilen) {
     const k = `${z.isoJahr || ""}-${String(z.kw).padStart(2, "0")}`;

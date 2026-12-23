@@ -9,23 +9,24 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { verwaltungRepository } from "./repository.js"; import { lesefehlerMelden, lesestandMelden } from "./leseFehlerUrteil.js";   // VW-17
+import { verwaltungRepository } from "./repository.js"; import { lesefehlerMelden, lesestandMelden, ohneWertNachlesen, UNGELESENE_LISTE } from "./leseFehlerUrteil.js";   // VW-17
 import { urlaubFreigabenLesen, freigabenSicht } from "./urlaubFreigabenLesen.js"; import { personalLeseAn, personalLeseOptionen } from "./personalLeseReprise1122.js";
 
 const LEER = {
-  dokumentTypen: [], maDokumente: [], schulungen: [], kostenPositionen: [],
+  dokumentTypen: [], maDokumente: UNGELESENE_LISTE, schulungen: [], kostenPositionen: [],
   urlaubKonto: {}, maFunktionen: {}, medizinischZugriffe: [],
   psaArtikel: [], psaBestellungen: [],
   schulungenPapierkorb: [], kostenPapierkorb: [],
   dokumentTypenPapierkorb: [], psaArtikelPapierkorb: [], psaBestellungenPapierkorb: [],
 };
 
+const nachlesen = (q) => ohneWertNachlesen(q.state.data, q.state.dataUpdateCount), antworten = () => queryClient.getQueryState(["verwaltung", "uebersicht"])?.dataUpdateCount || 0;   // R24 : « rien » n'est pas « lu et vide »
 export function useVerwaltung() {
-  const leseAn = personalLeseAn(); const q = useQuery(leseAn ? personalLeseOptionen(["verwaltung", "uebersicht"], () => verwaltungRepository.uebersicht(), queryClient) : {   // n°145 : personal:lese_reprise_1122 AN = échéance 2,5 s, l'erreur se dit (personalLeseReprise1122.js) ; AUS = la requête d'avant, à l'identique
+  const leseAn = personalLeseAn(); const q = useQuery(leseAn ? { ...personalLeseOptionen(["verwaltung", "uebersicht"], () => verwaltungRepository.uebersicht(), queryClient), refetchInterval: nachlesen } : {   // n°145 : personal:lese_reprise_1122 AN = échéance 2,5 s, l'erreur se dit (personalLeseReprise1122.js) ; AUS = la requête d'avant, à l'identique
     queryKey: ["verwaltung", "uebersicht"],
-    queryFn: () => verwaltungRepository.uebersicht(),
+    queryFn: () => verwaltungRepository.uebersicht(), refetchInterval: nachlesen,
   });
-  const daten = q.data || LEER; lesefehlerMelden(q.isError); lesestandMelden(q.data !== undefined ? null : q.isError ? "fehler" : "laedt");   // VW-17 : la lecture TOMBÉE ne se confond plus avec « aucune pièce » — `maPlanbar` la lit (leseFehlerUrteil.js, interrupteur AUS)
+  const daten = q.data || LEER; lesefehlerMelden(q.isError); const ohneWert = !!daten.ohneWert; lesestandMelden(ohneWert ? (antworten() > 2 ? "fehler" : "laedt") : q.data !== undefined ? null : q.isError && !(q.error && q.error.laeuftNoch) ? "fehler" : "laedt");   // VW-17 : la lecture TOMBÉE ne se confond plus avec « aucune pièce » — `maPlanbar` la lit (leseFehlerUrteil.js, interrupteur AUS)
   // LAUF 4 · tour 5 (M1) : les urlaubFreigaben se lisent AVEC leur état de lecture
   // (un `{}` tombé n'est pas un `{}` lu) — même clé de cache « verwaltung », donc
   // le même `refresh`.
@@ -43,7 +44,7 @@ export function useVerwaltung() {
     return {
       laedt: q.isLoading, lesefehler: q.isError === true, fehler: q.isError ? (q.error || null) : null, ...(leseAn ? { leseOhneDaten: q.isError === true && q.data === undefined } : {}),   // VW-17 : l'échec de lecture se DIT ; sous AUS rien ne change pour qui ne le lit pas
       dokumentTypen: daten.dokumentTypen,
-      maDokumente: daten.maDokumente,
+      maDokumente: ohneWert ? UNGELESENE_LISTE : daten.maDokumente,
       schulungen: daten.schulungen,
       kostenPositionen: daten.kostenPositionen,
       urlaubKonto: daten.urlaubKonto,
