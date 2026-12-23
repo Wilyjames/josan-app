@@ -443,7 +443,7 @@ const rolleFehler = async (rolle, schreibRechte, porte) => {
   const text = !rolle
     ? tt("Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt")
     : !darfSchreiben("abschluss", rolle, schreibRechte)
-    ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schliessen einen Monat")}`
+    ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schließen einen Monat")}`
     : null;
   if (text) {
     await zugriffVerweigert({ domaene: "abschluss", porte: porte || "lohnklaerung",

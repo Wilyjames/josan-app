@@ -70,3 +70,7 @@ export function werMail(text) {
   const t = String(text == null ? "" : text).trim();
   return istNurMail(t) ? t : "";
 }
+
+import { DROLE_LABEL } from "../../lib/roles.js"; import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
+/** Le profil d'une entrée, en mot d'écran : un drole de l'app, ou le nom de rôle du serveur (« geschaeftsfuehrung » → « Geschäftsführung »). */
+export const rolleWort = (r) => DROLE_LABEL[r] || DROLE_LABEL[ROLLE_ZU_DROLE[r]] || r;

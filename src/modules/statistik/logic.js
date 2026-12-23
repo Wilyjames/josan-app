@@ -1253,11 +1253,14 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     pauschalItems, nichtUmgelegtCt, offenCt, satzJe };
 }
 
+/** La source d'une position dérivée, en mots d'écran (la valeur enregistrée ne change pas). */
+const QUELLE_WORT = Object.freeze({ material_ausgabe: "Material-Ausgabe", kraftstoff_anfrage: "Kraftstoff-Anfrage", kraftstoff_postfach: "Kraftstoff-Postfach", kraftstoff_rueckzahlung: "Kraftstoff-Rückzahlung" });
+export const kostenQuelleWort = (q) => { const k = clean(q); return QUELLE_WORT[k] || (/^[a-z]+(?:_[a-z]+)*$/.test(k) ? k.split("_").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("-") : k); };
 export function kostenPositionLabel(kp) {
   if (!kp) return "—";
   // Regel 4 : une position DÉRIVÉE dit d'où elle vient — sa source fait
   // partie de son nom dans la file de validation.
-  const quelle = kp.abgeleitet && clean(kp.quelle) ? ` [${clean(kp.quelle)}]` : "";
+  const quelle = kp.abgeleitet && clean(kp.quelle) ? ` [${kostenQuelleWort(kp.quelle)}]` : "";
   if (kp.bezeichnung) return clean(kp.bezeichnung) + quelle;
   if (kp.kategorie === "frei") return (clean(kp.kategorieFrei) || "Freie Kategorie") + quelle;
   return (kp.kategorie || "Kosten") + quelle;

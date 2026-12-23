@@ -148,7 +148,7 @@ describe("NACHSPIEL R06 ⑥ — la garde du depot, rejouee au geste", () => {
 
   it("③ un profil qui se nomme mais n'a pas le droit est refuse — et le refus NOMME la liste effective", async () => {
     await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Lager", rolle: "lager" }))
-      .rejects.toThrow(/^Nur .+ schliessen einen Monat$/);
+      .rejects.toThrow(/^Nur .+ schließen einen Monat$/);
   });
 
   it("④ la matrice surchargee decide vraiment : retirer la Lohnbuchhaltung ferme la porte a « lohn »", async () => {

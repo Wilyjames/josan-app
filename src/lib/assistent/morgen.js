@@ -50,7 +50,7 @@ export const MORGEN_JE_PROFIL = Object.freeze({
   ],
   chefin: [
     { wort: "Was zu entscheiden ist", liest: ["bericht_kritisch", "nk_wirksamkeit_offen", "nk_frist_ueberschritten", "ln_abgelehnt"] },
-    { wort: "Das Haus in fünf Zahlen", liest: [], fehlt: "Die fünf Zahlen des Hauses kommen aus der Statistik (wirtschaft.js), nicht aus der Warteschlange: sie sind kein Fakt, sondern eine Rechnung." },
+    { wort: "Das Haus in fünf Zahlen", liest: [], fehlt: "Die fünf Zahlen des Hauses kommen aus der Statistik, nicht aus der Warteschlange: sie sind kein Fakt, sondern eine Rechnung." },
   ],
   lohn: [
     // 02.10.2026 · SMART v1 §5 : l écart réel avant le décompte, puis le décompte non vu.

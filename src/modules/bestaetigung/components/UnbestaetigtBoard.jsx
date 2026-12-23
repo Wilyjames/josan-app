@@ -627,7 +627,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             </div>
             <div className="ub-meta">
               {z.gesendetAm
-                ? <><span className="ub-nw"><LinienIcon name="send" size={14} className="ub-ic" /> {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} ·</span> <span className="ub-nw"><LinienIcon name="clock" size={14} className="ub-ic" /> {tt("Deadline")}{" "}
+                ? <><span className="ub-nw"><LinienIcon name="send" size={14} className="ub-ic" /> {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} ·</span> <span className="ub-nw"><LinienIcon name="clock" size={14} className="ub-ic" /> {tt("Frist")}{" "}
                     {z.deadline ? new Date(z.deadline).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "—"}</span>
                     {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}</>
                 : <i><LinienIcon name="send" size={14} className="ub-ic" /> {tt(hatGeantwortet(z) ? "Plan-Versand nicht vermerkt — Antworten liegen schon vor" : "Plan noch nicht gesendet")}</i>}

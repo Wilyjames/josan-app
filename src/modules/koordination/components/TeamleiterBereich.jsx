@@ -555,7 +555,7 @@ function AufgabeFormular({ start, onSave, onClose, akteur, toast = null }) {
         {/* 04.09 (18 h 20), Proprietaire : « là où il y a les dates, il y a trop
             d'espace ». Une date se lit en 12 caractères — largeur NOMMÉE
             (`.inp.w-datum`), jamais une colonne pleine largeur. */}
-        <label className="lbl">{/* GF-19 · K23.9 : l'étoile vient de `fristPflichtFuerAuftrag`, la fonction que la porte applique ; interrupteur AUS koordination:frist_pflicht_auftrag — AUS, pas d'étoile, l'écran d'aujourd'hui */}{tt("Deadline")}{fristPflichtFuerAuftrag({ quelle: "zugewiesen", zugewiesenVon: akteur, besitzerRolle: f.besitzerRolle }) ? " *" : ""}
+        <label className="lbl">{/* GF-19 · K23.9 : l'étoile vient de `fristPflichtFuerAuftrag`, la fonction que la porte applique ; interrupteur AUS koordination:frist_pflicht_auftrag — AUS, pas d'étoile, l'écran d'aujourd'hui */}{tt("Frist")}{fristPflichtFuerAuftrag({ quelle: "zugewiesen", zugewiesenVon: akteur, besitzerRolle: f.besitzerRolle }) ? " *" : ""}
           <DatumFeld className="inp w-datum" value={f.deadline || ""} onChange={(e) => patch({ deadline: e.target.value })} /></label>
         <label className="lbl taa-breit">{tt("Titel")} *
           <input className="inp" value={f.titel} onChange={(e) => patch({ titel: e.target.value })} /></label>
@@ -1694,7 +1694,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
       <div className="sec-h"><span className="sec-n">{secIkone("👁️")}</span>
         <span className="sec-t">{tt("ÜBERWACHUNG — ZUGEWIESENE AUFGABEN")} ({liste.length})</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Fortschritt der Aufgaben, die zugewiesen wurden: die Abteilung schlägt eine Organisation (Deadline) vor, du akzeptierst — und überwachst bis alles erledigt ist.")}</div>
+        <div className="hint">{tt("Fortschritt der Aufgaben, die zugewiesen wurden: die Abteilung schlägt eine Organisation mit Frist vor, du akzeptierst — und überwachst bis alles erledigt ist.")}</div>
         {!liste.length &&
           <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
             <span className="empty-ic" aria-hidden="true">👁️</span>
@@ -1721,7 +1721,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                 </div>
                 {t.beschreibung && <div className="kf-item-g td-detail-text">{t.beschreibung}</div>}
                 <div className="kf-item-z">
-                  {t.deadline && <span>📅 {tt("Deadline")}: {tagLbl(t.deadline)}</span>}
+                  {t.deadline && <span>📅 {tt("Frist")}: {tagLbl(t.deadline)}</span>}
                   {t.organisationStatus
                     ? <span>🗂 {tt("Organisation")}: {tt(t.organisationStatus)}{t.organisationDeadline ? ` (${tagLbl(t.organisationDeadline)})` : ""}</span>
                     : <span className="koo-wartet">⏳ {tt("Organisation noch nicht vorgeschlagen")}</span>}

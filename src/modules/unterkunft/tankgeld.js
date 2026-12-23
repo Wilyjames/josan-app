@@ -663,7 +663,7 @@ export function tankUnterkunftPruefung({ anfrage = null, anfragen = [], weeks = 
   if (aktiv && vergleich.bekannt && vergleich.lohntBisEuro > 0 && !vorhanden)
     gruende.push(`Eine Unterkunft lohnt sich bis ${euro(vergleich.lohntBisEuro)}`
       + (vergleich.lohntBisProNacht != null
-        ? ` für ${vergleich.naechte.naechte} Nacht/Nächte (${euro(vergleich.lohntBisProNacht)} pro Nacht)` : ""));
+        ? ` für ${vergleich.naechte.naechte} ${vergleich.naechte.naechte === 1 ? "Nacht" : "Nächte"} (${euro(vergleich.lohntBisProNacht)} pro Nacht)` : ""));
 
   // LE CONTRÔLE DÉJÀ FAIT À LA PLANIFICATION. Une décision retirée ne compte
   // plus ; une décision « offen » n'a rien tranché.

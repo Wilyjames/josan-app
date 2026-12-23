@@ -134,7 +134,7 @@ const monatFehler = (monat) => {
 const rolleFehler = (rolle, schreibRechte) => (!rolle
   ? tt("Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt")
   : !darfSchreiben("abschluss", rolle, schreibRechte)
-  ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schliessen einen Monat")}`
+  ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schließen einen Monat")}`
   : null);
 
 // 03.09.2026 (R05) : le mois où l'on est — le mois par défaut d'une condition

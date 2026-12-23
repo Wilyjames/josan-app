@@ -209,7 +209,7 @@ describe("B · ein Monat, vier Flächen : die Miete kommt überall mit demselben
     const st = await statistikDatenLaden();
     const miete = st.alleKosten.filter((p) => p.quelle === "material_miete");
     expect(miete.map((p) => [p.id, p.betrag, p.baustelle])).toEqual([["material:miete:mi-1:2026-10", 1350, BS]]);
-    expect(kostenPositionLabel(miete[0])).toBe("Mietmaterial: Minibagger 1,7 t (10/2026) — aus Mietmaterial [material_miete]");
+    expect(kostenPositionLabel(miete[0])).toBe("Mietmaterial: Minibagger 1,7 t (10/2026) — aus Mietmaterial [Material-Miete]");
     expect(st.herkunftsBilanz.find((h) => h.rolle === "material").summe).toBeGreaterThanOrEqual(1350);
   });
 });

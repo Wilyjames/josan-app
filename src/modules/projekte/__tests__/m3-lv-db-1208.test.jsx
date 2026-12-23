@@ -57,7 +57,7 @@ describe("① le format josan-lv/1, vérifié au centime", () => {
     const d = doc("G12345"); d.titel[0].positionen[1].gb = 122.4; d.summen["03.01"] = 30; d.titel[1].positionen[1].oz = "03.01.0010";
     const f = lvJsonPruefen(d).fehler.join(" | ");
     expect(f).toMatch(/G-Nummer/);
-    expect(f).toMatch(/01\.01\.0020: Menge × EP = 122\.50 ≠ GB 122\.40/);
+    expect(f).toMatch(/01\.01\.0020: Menge × EP = 122,50 € ≠ GB 122,40 €/);
     expect(f).toMatch(/03\.01\.0010: doppelt/);
     expect(gNummerFehler("G011111111")).toBeNull();
     expect(gNummerFehler("g011111111")).not.toBeNull();

@@ -37,6 +37,6 @@ button.vbe-zeile:hover{background:var(--akzent-weich)}
 `;
 const ID = "verbunden-eins-1223";
 export function verbundenEinsStil(doc = typeof document !== "undefined" ? document : null) {
-  if (!doc || !doc.head || doc.getElementById(ID)) return;
+  if (!doc || !doc.head || typeof doc.getElementById !== "function" || doc.getElementById(ID)) return;
   const st = doc.createElement("style"); st.id = ID; st.textContent = VERBUNDEN_EINS_CSS; doc.head.appendChild(st);
 }
