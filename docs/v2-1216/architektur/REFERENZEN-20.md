@@ -43,7 +43,7 @@ Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 | S05 | `src/modules/zwillingRegler/stundenKette.js` · L277-L315 | vorhanden | an derselben Stelle · 29/32 Ankerzeilen |
 | S06 | `src/modules/zwillingRegler/leitstand/kette.js` · L110-L193 | vorhanden | an derselben Stelle · 65/68 Ankerzeilen |
 | S07 | `src/modules/zwillingRegler/kettePremium/wahrheit.js` · L1-L35 | vorhanden | an derselben Stelle · 29/31 Ankerzeilen |
-| S08 | `src/modules/zwillingRegler/leitstandPremium/modell.js` · L19-L53 | vorhanden | heute ~L20-L54 (+1) · 22/31 Ankerzeilen |
+| S08 | `src/modules/zwillingRegler/leitstandPremium/modell.js` · L19-L53 | vorhanden | an derselben Stelle · 22/31 Ankerzeilen |
 | S09 | `src/modules/zwillingRegler/leitstand/ausnahmen.js` · L101-L128 | vorhanden | heute ~L102-L129 (+1) · 24/27 Ankerzeilen |
 | S10 | `src/modules/zwillingRegler/etape4/profilRegelkreis.js` · L105-L161 | vorhanden | an derselben Stelle · 45/47 Ankerzeilen |
 | S11 | `src/modules/tagesbericht/components/MeinZwillingFokus.jsx` · L31-L43 | vorhanden | an derselben Stelle · 10/10 Ankerzeilen |
