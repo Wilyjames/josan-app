@@ -1,13 +1,13 @@
 # REGISTRE : rien n'est oublié
 
-**Calculé le 23.12. 10:30 (Berlin) par `registre.mjs`. Ne pas écrire dedans : il est refait à chaque passage.**
+**Calculé le 23.12. 10:35 (Berlin) par `registre.mjs`. Ne pas écrire dedans : il est refait à chaque passage.**
 Production `3ad4ba9ac80` (index-JrnH5qRO.js), état lu 23.12. 09:17 · prochaine version `reprise/c2-h96-tete-1223` @ `3ad4ba9ac80`.
 
 | État | Combien |
 |---|---|
-| À poser maintenant | **25** |
+| À poser maintenant | **29** |
 | Oublié : à reprendre, puis à poser | **2** |
-| Sans décision : quelqu'un doit regarder aujourd'hui | **4** |
+| Sans décision : quelqu'un doit regarder aujourd'hui | **0** |
 | Dans la prochaine version : part à la prochaine pose | **0** |
 | En cours : a bougé il y a moins de 24 heures | **167** |
 | Clés gardées éteintes, avec la raison | **13** |
@@ -17,16 +17,20 @@ Production `3ad4ba9ac80` (index-JrnH5qRO.js), état lu 23.12. 09:17 · prochaine
 | Mesure (classé) | **14** |
 | Posée (classé) | **19** |
 
-## À poser maintenant (25)
+## À poser maintenant (29)
 
 | Quoi | Nom | Depuis | Où | Détail |
 |---|---|---|---|---|
+| annonce | c2/fix-app-config-ungelesen-1223 |  | c2/fix-app-config-ungelesen-1223 @ 0c42e57d161 | Réunion H97, ligne 3. (C2-REGISTRE, 23.12.) |
 | annonce | c2/rattrapage-1223 |  | c2/rattrapage-1223 @ b70c3732464 | Réunion H97, ligne 1. (C2-REGISTRE, 23.12.) |
+| annonce | c4/app-css-socle-1223 |  | c4/app-css-socle-1223 @ fef1cd5259d | Compte 4 : annoncé dans prets/CSS-SOCLE.md, pas encore dans la réunion H97 ; signalé à COORD2 et COORD4. (C2-REGISTRE, 23.12.) |
+| annonce | c4/app-entiere-tete-1223 |  | c4/app-entiere-tete-1223 @ e4797485c75 | Compte 4 : la tête qui réunit ses lots P1 à P6 et SRV1 ; ils entrent un par un par la réunion H97 (lignes 2 et 6 à 11). Ordre de pose des LN par e-mail : prets/COORD4.md point 2. (C2-REGISTRE, 23.12.) |
+| annonce | c4/app-lohn-1223 |  | c4/app-lohn-1223 @ 3ac2557ec0e | Compte 4 : annoncé dans prets/P7-LOHN.md, pas encore dans la réunion H97 ; signalé à COORD2 et COORD4. Ses clés de paie restent éteintes : le Chef les décide lui-même. (C2-REGISTRE, 23.12.) |
 | annonce | c4/app-mail-konto-1223 |  | c4/app-mail-konto-1223 @ ed85b34fd10 | Réunion H97, ligne 8. (C2-REGISTRE, 23.12.) |
 | annonce | c4/app-mail-ln-1223 |  | c4/app-mail-ln-1223 @ cda03d08355 | Réunion H97, ligne 6. (C2-REGISTRE, 23.12.) |
 | annonce | c4/app-projekt-auto-1223 |  | c4/app-projekt-auto-1223 @ e0d1624de2f | Réunion H97, ligne 11. (C2-REGISTRE, 23.12.) |
 | annonce | c4/app-srv-fehler-1223 |  | c4/app-srv-fehler-1223 @ c0b0532272a | Réunion H97, ligne 2. (C2-REGISTRE, 23.12.) |
-| annonce | c4/controlling-jahreslohn-h96d-1223 |  | c4/controlling-jahreslohn-h96d-1223 @ bf2f1650248 | Manquait dans la liste H97 : ajouté, ligne 14. À réunir clé éteinte ; l'allumage attend le oui du Chef. (C2-REGISTRE, 23.12.) |
+| annonce | c4/controlling-jahreslohn-h96d-1223 |  | c4/controlling-jahreslohn-h96d-1223 @ bf2f1650248 | Manquait dans la liste H97 : ajouté, ligne 16. À réunir clé éteinte ; l'allumage attend le oui du Chef. (C2-REGISTRE, 23.12.) |
 | annonce | c4/direkt-rueckkehr-h96plus-1223 |  | c4/direkt-rueckkehr-h96plus-1223 @ a7be761a7ae | Son correctif sans clé (a7be761a7ae, retour du serveur) est repris seul dans c2/rattrapage-1223 @ b3124010c52, 810/810. L'autre moitié est le vrai Stopp : voir c4/direkt-stopp-1223. (C2-REGISTRE, 23.12.) |
 | annonce | c4/smart-josan-eins-1223 |  | c4/smart-josan-eins-1223 @ b5d402101da | Compte 4 : déjà dans c4/zwilling-smart-tete-1223 (merge-base), qui entre par la réunion H97 quand COORD4 la dit prête. (C2-REGISTRE, 23.12.) |
 | annonce | c4/zwilling-neu-ablaeufe-1223 |  | c4/zwilling-neu-ablaeufe-1223 @ 7e07b85a743 | Compte 4 : entre par c4/zwilling-smart-tete-1223 (réunion H97). À 10:30, 1 commit(s) de la branche n'y sont pas encore. (C2-REGISTRE, 23.12.) |
@@ -53,15 +57,6 @@ Production `3ad4ba9ac80` (index-JrnH5qRO.js), état lu 23.12. 09:17 · prochaine
 |---|---|---|---|---|
 | annonce | c4/zwilling-neu-socle-1223 |  | c4/zwilling-neu-socle-1223 @ 4c7e87b72e8 | Compte 4, en cours aujourd'hui : tête commune des ordres 1 et 2, « pas prête à poser » (prets/COORD4.md). Il l'annonce quand la réception est verte. (C2-REGISTRE, 23.12.) |
 | annonce | c4/zwilling-smart-tete-1223 |  | c4/zwilling-smart-tete-1223 @ 874256d51a4 | Compte 4, en cours aujourd'hui : tête commune des ordres 1 et 2, « pas prête à poser » (prets/COORD4.md). Il l'annonce quand la réception est verte. (C2-REGISTRE, 23.12.) |
-
-## Sans décision : quelqu'un doit regarder aujourd'hui (4)
-
-| Quoi | Nom | Depuis | Où | Détail |
-|---|---|---|---|---|
-| annonce | c2/fix-app-config-ungelesen-1223 |  | c2/fix-app-config-ungelesen-1223 @ 0c42e57d161 | annoncé prêt dans planspiel-direkt-1223/prets/C2-NICHT-GELESEN.md |
-| annonce | c4/app-css-socle-1223 |  | c4/app-css-socle-1223 @ fef1cd5259d | annoncé prêt dans planspiel-direkt-1223/prets/CSS-SOCLE.md |
-| annonce | c4/app-entiere-tete-1223 |  | c4/app-entiere-tete-1223 @ e4797485c75 | annoncé prêt dans planspiel-direkt-1223/prets/COORD4.md |
-| annonce | c4/app-lohn-1223 |  | c4/app-lohn-1223 @ 3ac2557ec0e | annoncé prêt dans planspiel-direkt-1223/prets/P7-LOHN.md |
 
 ## En cours : a bougé il y a moins de 24 heures (167)
 

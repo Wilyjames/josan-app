@@ -437,14 +437,14 @@ clé	concept:v2_events_factures_1219	ÉTEINTE EXPRÈS				Décision du Chef (list
 clé	lohn:ist_schritte_schreiben_1117	REMPLACÉ				Par lohn:ist_durchfuehrung_schreiben_1118 = an (fiche, ticket du 18.11.) : la Bestätigung reste au Disponent.
 clé	zeit:zf_mineurs	ÉTEINTE EXPRÈS				Verrouillée (gesperrteSchalter.js), effet de paie (EFZG).
 clé	ui:responsive_gesamt	ÉTEINTE EXPRÈS				Verrouillée ; changerait la feuille de style de toute l'app. ui:responsive_gesamt_fein, sa version prudente, est allumée.
-annonce	c2/fix-app-config-ungelesen-1223	SANS DÉCISION		c2/fix-app-config-ungelesen-1223 @ 0c42e57d161		annoncé prêt dans planspiel-direkt-1223/prets/C2-NICHT-GELESEN.md
+annonce	c2/fix-app-config-ungelesen-1223	À POSER		c2/fix-app-config-ungelesen-1223 @ 0c42e57d161		Réunion H97, ligne 3.
 annonce	c2/rattrapage-1223	À POSER		c2/rattrapage-1223 @ b70c3732464		Réunion H97, ligne 1.
-annonce	c4/controlling-jahreslohn-h96d-1223	À POSER		c4/controlling-jahreslohn-h96d-1223 @ bf2f1650248		Manquait dans la liste H97 : ajouté, ligne 14. À réunir clé éteinte ; l'allumage attend le oui du Chef.
+annonce	c4/controlling-jahreslohn-h96d-1223	À POSER		c4/controlling-jahreslohn-h96d-1223 @ bf2f1650248		Manquait dans la liste H97 : ajouté, ligne 16. À réunir clé éteinte ; l'allumage attend le oui du Chef.
 annonce	c4/wirtschaft-frisch-1223	REMPLACÉ		c4/wirtschaft-frisch-1223 @ 808d9a8a658		Même lot refait dans c4/h96c-wirtschaft-1223 (f693476e446), dans la tête ; sa clé planspiel:wenn_geld_frisch_1223 attend le oui du Chef.
 annonce	c4/wirtschaft-fix1-1222	REMPLACÉ		c4/wirtschaft-fix1-1222 @ 927db7f511e		Refait par c4/h96c-wirtschaft-1223, dans la tête (prets/C4-PLAN-WIRTSCHAFT.md l.5) ; Finanzen nommées et somme par année comprises.
-annonce	c4/app-entiere-tete-1223	SANS DÉCISION		c4/app-entiere-tete-1223 @ e4797485c75		annoncé prêt dans planspiel-direkt-1223/prets/COORD4.md
+annonce	c4/app-entiere-tete-1223	À POSER		c4/app-entiere-tete-1223 @ e4797485c75		Compte 4 : la tête qui réunit ses lots P1 à P6 et SRV1 ; ils entrent un par un par la réunion H97 (lignes 2 et 6 à 11). Ordre de pose des LN par e-mail : prets/COORD4.md point 2.
 annonce	c4/zwilling-smart-tete-1223	À REPRENDRE		c4/zwilling-smart-tete-1223 @ 874256d51a4		Compte 4, en cours aujourd'hui : tête commune des ordres 1 et 2, « pas prête à poser » (prets/COORD4.md). Il l'annonce quand la réception est verte.
-annonce	c4/app-css-socle-1223	SANS DÉCISION		c4/app-css-socle-1223 @ fef1cd5259d		annoncé prêt dans planspiel-direkt-1223/prets/CSS-SOCLE.md
+annonce	c4/app-css-socle-1223	À POSER		c4/app-css-socle-1223 @ fef1cd5259d		Compte 4 : annoncé dans prets/CSS-SOCLE.md, pas encore dans la réunion H97 ; signalé à COORD2 et COORD4.
 annonce	c4/fix-plan-cursor-1223	CHEF		c4/fix-plan-cursor-1223 @ 422f38bea37		fix:feld_cursor_1223 : son annonce dit « attend le Chef » (prets/K11.md l.1). Le correctif de la coupure (c4/fix-plan-funkloch-h96-1223) est dans la tête.
 annonce	c4/direkt-k5-eilig-1223	REMPLACÉ		c4/direkt-k5-eilig-1223 @ a7628f656f8		Par c4/direkt-k5-eilig-h96-1223 @ 05530410f79, ancêtre de la tête (git merge-base).
 annonce	c4/direkt-stopp-1223	CHEF		c4/direkt-stopp-1223 @ 23f80ebb3c3		Porte le vrai Stopp (planspiel:fassung_stopp_1223, 23f80ebb3c3) : il ÉCRIT dans l'app ; COORD2 le relit à part et l'allumage attend le oui du Chef (prets/K7.md l.163, C2-ROUGES-SUITE l.55).
@@ -452,7 +452,7 @@ annonce	c4/direkt-rueckkehr-h96plus-1223	À POSER		c4/direkt-rueckkehr-h96plus-1
 annonce	c4/app-projekt-auto-1223	À POSER		c4/app-projekt-auto-1223 @ e0d1624de2f		Réunion H97, ligne 11.
 annonce	c4/app-mail-ln-1223	À POSER		c4/app-mail-ln-1223 @ cda03d08355		Réunion H97, ligne 6.
 annonce	c4/app-mail-konto-1223	À POSER		c4/app-mail-konto-1223 @ ed85b34fd10		Réunion H97, ligne 8.
-annonce	c4/app-lohn-1223	SANS DÉCISION		c4/app-lohn-1223 @ 3ac2557ec0e		annoncé prêt dans planspiel-direkt-1223/prets/P7-LOHN.md
+annonce	c4/app-lohn-1223	À POSER		c4/app-lohn-1223 @ 3ac2557ec0e		Compte 4 : annoncé dans prets/P7-LOHN.md, pas encore dans la réunion H97 ; signalé à COORD2 et COORD4. Ses clés de paie restent éteintes : le Chef les décide lui-même.
 annonce	c4/smart-josan-eins-1223	À POSER		c4/smart-josan-eins-1223 @ b5d402101da		Compte 4 : déjà dans c4/zwilling-smart-tete-1223 (merge-base), qui entre par la réunion H97 quand COORD4 la dit prête.
 annonce	c4/app-srv-fehler-1223	À POSER		c4/app-srv-fehler-1223 @ c0b0532272a		Réunion H97, ligne 2.
 annonce	c4/zwilling-neu-socle-1223	À REPRENDRE		c4/zwilling-neu-socle-1223 @ 4c7e87b72e8		Compte 4, en cours aujourd'hui : tête commune des ordres 1 et 2, « pas prête à poser » (prets/COORD4.md). Il l'annonce quand la réception est verte.
