@@ -5,6 +5,7 @@
 //  publique, aucun stockage neuf. Les images (logo, signatures, Skizze,
 //  photos) sont passées par l'appelant, déjà lues.
 // ============================================================
+import { winAnsiSchuetzen } from "../../lib/export/winansi.js";
 import {
   KOPF, UNTERTITEL, ABSCHNITT_1, ABSCHNITT_2, ABSCHNITT_3, ABSCHNITT_4, ABSCHNITT_5, ABSCHNITT_6, UNTERSCHRIFTEN, FUSS,
   TANK_KRANZ, ZUSTAND_STUFEN, ZUSTAND_ZEILEN, AUSSTATTUNG, ZULASSUNG_ART, BESTAETIGUNGEN, titelFuer,
