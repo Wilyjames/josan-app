@@ -1,3 +1,5 @@
+**PRÊT, seul, pour la production · `c4/fix-plan-senden-anzeige-1223` @ 26f091771af** = h97f (945511fcb26) + un seul geste (planSenden.js, un banc) : après « Plan senden », l'écran relit la semaine. C'est le point 4 du lot 6 ci-dessous, déjà dedans. Tests : 84 fichiers, 1 rouge (`stufe-v1`), rouge aussi sur h97f sans lui. Sans clé ni migration. Retour : le commit d'avant.
+
 **PRÊT · lot 6 · `c4/app-a1-h98-1223` @ 10df6e3602f** = `reprise/c2-h98-1223` @ b718e821fd3 (qui porte déjà A1 lots 1 à 5 par ta grande version), plus :
 1. bcffba51243, qui manquait : la fenêtre d'envoi dit qui est retenu, quel jour, quel Nachweis ;
 2. **ordre « ohne Sperre kein Blockieren », les lignes A1** : mots de l'envoi, de l'Assistent, de la Machbarkeit et des Entscheidungen ; un papier qui manque ne se dit plus « abgelaufen » ;
