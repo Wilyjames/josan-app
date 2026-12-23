@@ -76,7 +76,7 @@ export function zeigen(mote, { fenster = globalThis.window, anker = false, stell
       const a = doc.querySelector(`[data-anker="${stelle}"]`), z = a && (a.closest(".mx-card, .sec") || a), r = z && z.getClientRects().length ? z.getBoundingClientRect() : null, h = fenster.innerHeight; if (!r || (r.top >= KOPF * .7 && r.top < h * .4)) return;
       const y = fenster.scrollY; fenster.scrollBy({ top: r.top - KOPF, behavior: "instant" }); if (!seit || Math.abs(fenster.scrollY - y) > 1) seit = t; return;   // tout en bas de la page : plus rien ne bouge, c'est calme
     }
-    if (fenster.location.pathname === start || doc.querySelector(".zn-karte")) return;   // les cartes sont encore là : l'écran demandé n'est pas monté
+    if (fenster.location.pathname === start || doc.querySelector(".zn-zeile, .zn-karte")) return;   // les cartes sont encore là : l'écran demandé n'est pas monté
     if (!oben) { oben = true; fenster.scrollTo({ top: 0, behavior: "instant" }); }
     // la liste se remplit au-dessus de la ligne : la même ligne se repose tant que la page n'est pas calme
     // un mot plus large (la personne) peut être là avant le plus précis (la Baustelle) : il attend un instant, et le plus précis le remplace dès qu'il arrive

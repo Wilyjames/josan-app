@@ -64,7 +64,7 @@ describe("la Lage", () => {
   });
   it("au plus cinq choses, un bouton chacune, dans l'ordre de la liste ; Josan n'est pas en haut", () => {
     const html = malen(liste), erste = html.slice(0, html.indexOf("Nach Thema") > 0 ? html.indexOf("Nach Thema") : undefined);
-    expect([...erste.matchAll(/zn-karte[^>]*data-eintrag="([^"]+)"/g)].map((m) => m[1])).toEqual(liste.vorn.map((e) => e.id));
+    expect([...erste.matchAll(/zn-zeile[^>]*data-eintrag="([^"]+)"/g)].map((m) => m[1])).toEqual(liste.vorn.map((e) => e.id));
     expect(liste.vorn.length).toBeLessThanOrEqual(5); expect(erste).not.toContain("Josan");
   });
   it("vide et tout lu : « Bei dir liegt gerade nichts. » ; vide mais il manque une lecture : « Soweit gelesen »", () => {
