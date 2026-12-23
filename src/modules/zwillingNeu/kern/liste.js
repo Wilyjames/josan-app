@@ -130,7 +130,7 @@ function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
     geste: (lv && lv.geste) || w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : (LEERE_URSACHE.test(s(f.ursache)) ? null : s(f.ursache)) || (r && r.ursache) || null, fall: null, such: suchVon(sache, vor ? f.quelle.id : f.id), vor: vor ? f.quelle.id : null, meins: EIGENER_TEXT.has(f.regel) || !traeger || traeger === profil || !!fuer,
     dran: fuer || !traeger ? profil : traeger, seit: frist && frist < heute ? frist : null, seitUm: s(f.beleg && f.beleg.zeit) || null,   // pour les sept réponses (./info.js)
     spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
-    ...(sache === "pflicht_vor_einsatz" && !schutz && n < 2 && s(L(f.objekte)[0]) ? { kurz: `Nachweis fehlt: ${s(f.objekte[0])}` } : {}),   // 65 lignes « Vor dem Einsatz fehlt ein Pflicht-Nachweis » : le nom du Nachweis les distingue
+    ...(sache === "pflicht_vor_einsatz" && !schutz && n < 2 && s(L(f.objekte)[0]) ? { kurz: `Nachweis fehlt: ${s(f.objekte[0])}`, dokument: s(f.objekte[0]) } : {}),   // 65 lignes « Vor dem Einsatz fehlt ein Pflicht-Nachweis » : le nom du Nachweis les distingue
     ...(schritt || {}),
   };
 }
@@ -196,11 +196,27 @@ function fremdesZusammen(liste) {
   return aus;
 }
 
+/** Cinquante fois « ein Pflicht-Nachweis fehlt » sur la même Baustelle le même jour : une ligne, le nombre, et dans la feuille chaque personne avec son document (`teile`). `eintraege` garde chaque fait. */
+function pflichtenZusammen(liste) {
+  const g = new Map(), aus = [];
+  for (const e of liste) {
+    const k = e.dokument && e.meins !== false && e.wo && e.tag ? `${e.wo}|${e.tag}` : null, z = k && g.get(k);
+    if (!z) { const n = k ? { ...e, ids: [...e.ids], spaeter: [...e.spaeter], teile: [e] } : e; if (k) g.set(k, n); aus.push(n); continue; }
+    z.teile.push(e); z.ids.push(...e.ids); z.spaeter.push(...e.spaeter); z.anzahl += e.anzahl; z.vorab = (z.vorab || 0) + (e.vorab || 0); z.dringend = z.dringend || e.dringend; if (e.schwere === "rot") z.schwere = "rot";
+  }
+  for (const z of g.values()) {
+    if (z.teile.length < 2) { delete z.teile; continue; }
+    z.was = `Fehlende Nachweise vor dem Einsatz: ${z.teile.length}`; z.kurz = `Fehlende Nachweise: ${z.teile.length}`; z.person = null; delete z.dokument;
+    z.teile.sort((a, b) => s(a.person).localeCompare(s(b.person), "de") || a.dokument.localeCompare(b.dokument, "de"));
+  }
+  return aus;
+}
+
 export const TEILWEISE_SATZ = "Dein Profil sieht hier nicht alles. Es können mehr sein.";
 /** `file.teilweise` (teilweise.js) : « … : 2 » devient « … : mindestens 2 » sur les cartes et les thèmes de ces règles. */
 export function teilweiseSagen(regeln, karten, gruppen) {
   const r = new Set(regeln || []); if (!r.size) return;
-  for (const e of karten) if (e.art === "meldung" && r.has(e.regel)) { e.was = e.was.replace(/: (\d+)$/, ": mindestens $1"); e.warumDu = `${e.warumDu} ${TEILWEISE_SATZ}`; }
+  for (const e of karten) if (e.art === "meldung" && r.has(e.regel)) { e.was = e.was.replace(/: (\d+)$/, ": mindestens $1"); if (e.kurz) e.kurz = e.kurz.replace(/: (\d+)$/, ": mindestens $1"); e.warumDu = `${e.warumDu} ${TEILWEISE_SATZ}`; }
   for (const g of gruppen) if (r.has(g.regel)) g.einheit = `${g.einheit}, mindestens`;
 }
 const MA = "mitarbeiter";
@@ -278,7 +294,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   for (const g of gruppen) Object.assign(g, offenesZiel(g, p, vertretung, false));
   const alles = [...faelle, ...jede.filter((f) => !weg.has(f)), ...vorgaenge].sort(nachRang);
   const eintraege = alles.filter((e) => !spaeter(e, heute)), danach = alles.filter((e) => spaeter(e, heute)).sort((a, b) => a.tag.localeCompare(b.tag) || nachRang(a, b));
-  const lohn = lohnF.length, karten = fremdesZusammen(eintraege);
+  const lohn = lohnF.length, karten = pflichtenZusammen(fremdesZusammen(eintraege));
   teilweiseSagen(file && file.teilweise, karten, gruppen);
   return {
     eintraege, karten, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), danach, vertagt: vertagt.sort(nachRang),

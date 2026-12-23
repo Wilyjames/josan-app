@@ -27,7 +27,7 @@
 .zn[data-schirm=ma] .zn-knopf.zn-knopf[data-art=haupt]{border-color:var(--zn-knopf)}
 .zn-zwischen{margin:.25rem 0 0;font-size:var(--fs-sm);font-weight:600;color:var(--zn-leise)}
 /* Le bouton rond de Josan flotte en bas à droite du téléphone : les boutons larges lui laissent la place. */
-@container zn (max-width:34rem){.zn[data-schirm=mein] :is(.zn-karte,.zn-gruppe)>.zn-knopf{width:calc(100% - 3.25rem)}}
+@container zn (max-width:34rem){.zn[data-schirm=mein] li:is(.zn-karte,.zn-gruppe)>.zn-knopf{width:calc(100% - 3.25rem)}}
 .zn-wurzel{min-width:0}
 .zn[hidden]{display:none}
 .zn-unklar{grid-template-columns:minmax(0,1fr)}
