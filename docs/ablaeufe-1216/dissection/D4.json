@@ -8095,6 +8095,7 @@
     }
    ],
    "ecran": "aucun écran (suite de la Nachführung)",
+   "ecrans_weitere": ["src/modules/datencenter/components/DatencenterSituationen.jsx:98"],
    "declencheur": "geste:datencenter.registerNachfuehren (dokumente.neu > 0)",
    "profil": "kraftstoff",
    "droit": "porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; src/lib/roles.js:1339 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
