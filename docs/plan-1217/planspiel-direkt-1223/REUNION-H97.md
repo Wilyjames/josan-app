@@ -346,3 +346,5 @@ Edge : `ln-mail` change aussi, à poser après 150200.
 ## 19:40, C4-CSS-TOUT (CSS-TELEFON)
 - **`c4/css-tout-1223` @ 2489afd0931 (PRÊT À RELIRE)**, contient h98 @ d585120c16f. Lot 1 des défauts de CSS, navigation comme avant. Remplace `c4/css-telefon-1223b` et `c4/css-telefon-zwei-tipps-1223`, à ne plus prendre. Aucune clé, aucune migration. `prets/C4-CSS-TOUT.md`.
 - h98 @ 81700f278a8 ne démarrait plus (accents graves dans `menues.js`) : déjà réparé par COORD2, 77d4d83ed4f, repris ici.
+## C4-CSS-BUERO, lot 18
+- `c4/app-css-buero-1223` @ b3fe9d72945 (PRÊT), base `c4/app-gesamt-1223` @ 83ebbf8eac0. Remplace 9dd0f065cac. Aucune clé, aucune migration, navigation intacte.
