@@ -1,8 +1,8 @@
 # C4-CSS-TOUT : tous les défauts de CSS de l'app (ordre du Chef, 23.12., 17:55)
 
-Branche `c4/css-tout-1223`. Contient `c4/app-gesamt-1223` et h98 @ 81700f278a8. Aucune clé, aucune migration, rien posé.
+Branche `c4/css-tout-1223`. Contient `c4/app-gesamt-1223` et h98 @ d585120c16f. Aucune clé, aucune migration, rien posé.
 
-## PRÊT À RELIRE, lot 1 : @ a973c70b076
+## PRÊT À RELIRE, lot 1 : @ 2489afd0931
 Mesuré à 360, 390, 768 et 1440 avec des noms et des Baustellen très longs (inventés) ; 72 écrans du bureau regardés à l'image à 360.
 Image, avant à gauche, après à droite : `inventaire/css-1223/css-tout-lot-1.jpg`.
 
