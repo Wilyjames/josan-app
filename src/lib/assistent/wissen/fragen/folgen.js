@@ -63,6 +63,6 @@ export const FOLGEN_STADT = Object.freeze({
 });
 /** Les deux cartes « Was jetzt? » d'une réponse, ou []. `drole` : qui demande ; c'est son tour, la carte le tutoie. */
 export function wasJetzt(id, antwort, drole = null) {
-  const e = FOLGEN[id] || FOLGEN_STADT[id]; if (!e || !antwort || antwort.gemessen === false || antwort.rueckfrage || !(e.wenn ? e.wenn(antwort) : (antwort.zeilen || []).length)) return [];
+  const e = FOLGEN[id] || FOLGEN_STADT[id]; if (!e || !antwort || antwort.rueckfrage || !(e.wenn ? e.wenn(antwort) : antwort.gemessen !== false && (antwort.zeilen || []).length)) return [];
   return [{ name: "Wenn niemand etwas tut", pastille: "", zeile: e.folge }, { name: "Nächster Schritt", pastille: e.dran ? (e.dran === drole ? "Du bist dran" : `Dran: ${DROLE_LABEL[e.dran] || e.dran}`) : "", zeile: e.tun }];
 }
