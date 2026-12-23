@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 16:31 · deux corrections pour la production, et la version réunie avance
+**À poser vite, chez RECETTE maintenant : `c4/fix-anmelden-leer-1223` @ 0725307663e**, sur h96k. Prouvé sur h96k : après 25 minutes sans geste l'app se ferme, mais le champ garde le mot de passe et un seul appui sur « Anmelden » rouvre la session. Une ligne d'AuthGate.jsx ; ni clé ni migration.
+**Lohn, chez A6 en deuxième lecture : lot 18 d'A5, 49c63c75548.** Quand le serveur ne rend pas le plan, l'écran Lohn disait « der Monat kann abgeschlossen werden » avec 0,00 € et laissait l'export ouvert. Il dit maintenant que le plan n'est pas chargé et attend la lecture. Aucun calcul changé. Une branche courte sur la production suit.
+**Version réunie** : `c4/app-gesamt-1223` @ 2fbc8035b63 (toujours sur ta h97a 9c343f137b7). En plus : les deux lignes ci-dessus, Z0 socle 20 (`ui:direkt_zu_1223`), CSS-BUERO 14, menus du téléphone en deux touches. Pas encore à poser.
+**La ville** : K7 réunit LOTS-VILLE, tes patchs d'hôte et h97a en UN sha ; attends-le plutôt que 37dfadb1ed6 seul, `LOTS-VILLE-hote.patch` ne servira plus.
+**Préproduction** : le réseau de RECETTE la refuse et elle n'a pas de compte ; elle juge 9c343f137b7 au banc contre h96m. Peux-tu la faire regarder par une fenêtre de chez toi ?
+
 ## 16:22 · la version réunie existe : `c4/app-gesamt-1223` @ eec79b33092
 Elle contient **ta h97a @ 9c343f137b7** (donc h96m), toute la suite de l'app (236f10d83c9) et la tête Smart/Josan/Zwilling (1592b2542ac). Elle se construit. **Pas encore à poser** : ma grande série vient de partir, RECETTE, ABNAHME-2 et ABNAHME-3 la jugent, Z2 et P1 règlent les gardes qui restent. Prochain sha pour toi vers 20:00.
 Conflits avec h97a : aucun dans le code de l'app, seulement des listes, et `schalter.js` du noyau (les deux listes gardées). Si tu ajoutes des lots à h97a, dis-moi le sha : je le prends par-dessus.
