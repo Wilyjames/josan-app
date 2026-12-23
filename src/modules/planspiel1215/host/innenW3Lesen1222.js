@@ -56,6 +56,7 @@ export const W3_LESER = Object.freeze({
     const { leseFehlerFuer } = await import("../../../lib/leseFehler.js");
     return leseFehlerFuer(["state:projekte", "state:nachtraege"]) ? null : w;
   },
+  nachweise: async (o) => (await import("./nachweisGilt1223.js")).nachweisLesen(o),
   lvDaten: async () => (await import("./projektVertrag1223.js")).lvDatenLesen(),
   wirtschaft: async (o) => { const { wirtschaftGemerkt } = await import("./wirtschaftLesen1222.js"); return (await wirtschaftGemerkt(o)).bild; },
   abweichungen: async (profil) => {
@@ -145,7 +146,11 @@ const LADEN = {
     const alt = K.weekEinsaetzeOhnePaie(w).filter((e) => (status.get(e.id) || {}).st === K.NICHT_GELESEN_STATUS);
     return A.unbestaetigtAuszug(R.unbestaetigteZeilen(w, status, { waState: wa, erinnerungen: erinner || {}, jetzt: new Date(c.jetzt) }), alt, K.weekEinsaetzeOhnePaie(w));
   },
-  verwaltung: async (c) => { const v = await c.verwaltung(); return v ? { typen: v.typen, dokumente: v.dokumente } : null; },
+  // `gesperrt` (23.12.) : les documents à cause desquels l'app n'einplant pas cette personne ce jour-là (./nachweisGilt1223.js) ; illisible : pas de champ
+  verwaltung: async (c) => {
+    const [v, N] = await Promise.all([c.verwaltung(), c.L.nachweise({ weeks: c.quellen.weeks, mitarbeiter: c.quellen.mitarbeiter }).catch(() => null)]);
+    return v ? { typen: v.typen, dokumente: v.dokumente, ...(Array.isArray(N) ? { gesperrt: N.flatMap((x) => x.dok.map((dok) => ({ dok, ma: x.ma, datum: x.datum, kasten: x.bi }))) } : {}) } : null;
+  },
   schulungen: async (c) => { const v = await c.verwaltung(); return v && Array.isArray(v.schulungen) ? v.schulungen : null; },
   personen: async (c) => A.personenAuszug(await c.stammdaten()),
   async abweichungen(c) {
@@ -208,5 +213,7 @@ export async function innenW3Quellen1222(domaene, quellen, { rechte = null, prof
   if (Array.isArray(quellen.weeks)) { const p = await c.plan().catch(() => null); if (p && Array.isArray(p.schichten)) neu.schichten = p.schichten; }
   if (namen.includes("meldungen") && tag) { const F = await import("../../../lib/feiertageLand.js").catch(() => null), j = +tag.slice(0, 4); if (F) neu.feiertage = [j - 1, j, j + 1].flatMap((x) => F.feiertageLand(x, "RP")); }
   const darf = await rechteKarte(profil).catch(() => null);
-  return { ...out, ...neu, ...(darf ? { darf } : {}) };
+  // sans le droit de les traiter, l'écran ne rend que ses propres Abweichungen (lib/audit/nichtkonformitaeten.js#nkSichtbarFuer) : la maison le dit
+  const teilweise = neu.abweichungen && darf && darf.nichtkonformitaet === false && darf.nichtkonformitaet_massnahme === false ? ["abweichungen"] : [];
+  return { ...out, ...neu, ...(darf ? { darf } : {}), ...(teilweise.length ? { teilweise } : {}) };
 }

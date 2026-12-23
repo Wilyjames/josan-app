@@ -32,7 +32,7 @@ export function jeMerken(jeLaden, { modellAn }) {
 export async function innenLeser(K) {
   const [{ innenQuellenJe }, { innenModellAn }] = await Promise.all([import("../../../planspiel1215/host/innenQuellenJe.js"), import("../../../../lib/planspielInnenModell1222.js")]);
   const jeLaden = jeMerken(innenQuellenJe, { modellAn: innenModellAn }), { I, Q, IQ } = K;
-  return (ref, { kw = null } = {}) => I.innenLesen(ref, { profil: K.profil, heute: K.heute, q: Q, quellen: IQ, kw, jeLaden });
+  return (ref, { kw = null } = {}) => I.innenLesen(ref, { profil: K.profil, heute: K.heute, uhr: K.uhr, q: Q, quellen: IQ, kw, jeLaden });
 }
 /** Un échec, en clair et court (jamais une pile, jamais une valeur). */
 export const grundVon = (e) => String((e && e.message) || e || "nicht gelesen").slice(0, 150);

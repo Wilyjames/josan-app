@@ -39,7 +39,7 @@ export function atemNeu(ms = 12) {
  * Lit les sources de `domaene` une fois. → { lies(ziel, { kw }) } : le même résultat que innenLesen({ domaene, ziel }, …).
  * @param {string} domaene 'baustelle' | 'mitarbeiter'
  */
-export async function innenViele(domaene, { profil = null, heute = null, q = null, quellen = null, an = schalterAn } = {}) {
+export async function innenViele(domaene, { profil = null, heute = null, q = null, quellen = null, an = schalterAn, uhr } = {}) {
   if (!VIELE_DOMAENEN.includes(domaene)) throw new Error('innenViele: ' + domaene)
   if (!I.innenDomaeneAn(domaene, an)) return { lies: async () => ({ art: 'aus', domaene }) }
   const mod = await I.INNEN_MODULE[domaene](), f = mod[Object.keys(mod).find((k) => /^lesenInnen/.test(k))]
@@ -56,7 +56,7 @@ export async function innenViele(domaene, { profil = null, heute = null, q = nul
     let modell = innenSignaleSektion(domaene, innenStempel(f(qq, opt), qq), qq, { an, ma: opt.ma })
     modell = innenGrundDazu(domaene, await innenReal1220(domaene, ziel, modell, qq, { an, rechte, profil, heute, kw }), qq, { an })
     if (w1 && modell && modell.verweigert !== true) {
-      try { const M = w1.modell({ gelesen, alt: modell, heute, kw, rechte, profil, selbst: null, ziel }); if (!M.verweigert) modell = { ...modell, modell1222: M } } catch { /* l'intérieur d'hier, comme l'hôte */ }
+      try { const M = w1.modell({ gelesen, alt: modell, heute, ...(uhr === undefined ? {} : { uhr }), kw, rechte, profil, selbst: null, ziel }); if (!M.verweigert) modell = { ...modell, modell1222: M } } catch { /* l'intérieur d'hier, comme l'hôte */ }
     }
     modell = tagesberichteDazu(domaene, belegeDazu(domaene, modell, qq, { an, ziel }), qq, { an, rechte })
     if (!modell || typeof modell !== 'object') return { art: 'fehler', domaene }
