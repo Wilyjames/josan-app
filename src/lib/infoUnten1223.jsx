@@ -23,7 +23,7 @@ const BANNER = '.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.s
 
 export const infoUntenCss = () => `@media screen and (min-width:1024px){
 ${P}>.pa2{order:1}
-${P}>:is(${BANNER},.dist-korr,.card.ja,.v2e){order:2}
+${P}>:is(${BANNER},.dist-korr,.card.ja,.v2e,.skel-lade){order:2}
 ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anker="autopilot.planung"]){order:3}
 .content:has(>${N}){display:flex;flex-direction:column}
 .content>${S}:has(+${S},+.iu-ort+${S}){order:1}
