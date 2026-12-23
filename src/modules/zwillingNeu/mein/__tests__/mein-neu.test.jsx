@@ -36,7 +36,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("mit der Lesung von Z5: für dich, die anderen eingeklappt, der Grund wird genannt", () => {
     const h = bild({ jeProfil: true, getan: { zeilen: [], andere: [{ id: "x", um: "08:10", was: "Aufgabe" }], mehr: 3 }, vorschlaege: null, weil: { auftraege: "für dein Profil nicht sichtbar" } });
-    expect(h).toContain("für dich"); expect(h).not.toContain("im ganzen Büro"); expect(h).toContain("Für dich heute noch nichts."); expect(h).toContain("Für andere im Büro"); expect(h).toContain("3 weitere von heute"); expect(h).toContain("für dein Profil nicht sichtbar");
+    expect(h).toContain("für dich"); expect(h).not.toContain("im ganzen Büro"); expect(h).toContain("Für dich heute noch nichts."); expect(h).toContain("Heute für andere im Büro erledigt: 1 Schritt"); expect(h).toContain("3 weitere Schritte von heute"); expect(h).toContain("für dein Profil nicht sichtbar");
   });
   it("rechnet noch: kein « nichts liegt bei dir »; Vertretung und « Eilig bei anderen » werden gezeigt", () => {
     const l = { ...LISTE, eintraege: [], vorn: [], nichtGelesen: ["Aufgaben"], laedt: ["Aufgaben"], hinweis: "Heute vertritt dich Büro.", andere: LISTE.vorn.slice(0, 1) }, h = bild({ liste: l });
@@ -55,10 +55,20 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("unklarer Auftrag: was, worauf, warum, wo prüfen, zwei Knöpfe; ohne Ort kein Knopf ins Leere", () => {
     const u = unklareVon({ anzahl: 3, zeilen: [{ id: "u1", geste: "x", ablauf: "D2.ln.probe", entwurf: { id: "7", Baustelle: "Musterstadt", bis: "2030-01-09" }, ausgefuehrt_am: "2030-01-09T07:35:00Z" }, { id: "u2", geste: "y", ablauf: "D4.unbekannt.z", entwurf: {} }, { id: "u3", geste: "y", ablauf: null }] }, () => ({ text: "Nachweis anfordern" }));
-    const h = bild({ unklar: u, onKlaeren: nichts }); for (const t of ["Ist das schon passiert?", "Nachweis anfordern", "Baustelle: Musterstadt · 09.01.2030", "09.01.2030, 08:35 Uhr", "Leistungsnachweise.", "Ist erledigt", "Noch einmal ausführen", "Alle unklaren ansehen"]) expect(h).toContain(t);
+    const h = bild({ unklar: u, onKlaeren: nichts }); for (const t of ["Ist das schon passiert?", "Nachweis anfordern", "Baustelle: Musterstadt · 09.01.2030", "09.01.2030, 08:35 Uhr", "Leistungsnachweise.", "Ist erledigt", "Noch einmal ausführen", "Alle ansehen: 3 unklare Aufträge"]) expect(h).toContain(t);
     expect(zahl(h, /data-unklar=/g)).toBe(1); expect(zahl(h, /data-geste="zn-pruefen"/g)).toBe(1); expect(inhaltVon({ id: "7", stufe: 3, art: "ln_x", Zahl: 4 })).toBe("Zahl: 4");
     expect(bild({ unklar: null })).toContain("Nicht gelesen: Unklare Aufträge"); expect(bild({ unklar: u, onKlaeren: nichts, liste: { ...LISTE, eintraege: [], vorn: [], nichtGelesen: [], laedt: [] } })).not.toContain("Gerade liegt nichts bei dir."); expect(bild()).not.toContain("zn.unklar");
     expect(getanHeute([{ id: "g", geste: "x", status: "ausgefuehrt", ausgefuehrt_am: "2030-01-09T08:00:00Z", ergebnis: { geklaert: "erledigt" } }], "2030-01-09", () => ({ text: "t", rueckgaengig: nichts }))[0]).toMatchObject({ rueck: false, geklaert: true });
+  });
+  it("die Antwort steht beim berührten Knopf: unter seiner Zeile, oder an ihrem Platz, wenn sie weg ist; nie oben", () => {
+    const z = (id) => ({ id, um: "08:10", was: `Schritt ${id}`, rueck: true }), wo = { liste: "getan", id: "b", index: 1 }, folge = (h) => [...h.matchAll(/data-getan="(\w)"|(data-antwort)/g)].map((m) => m[1] || "!").join("");
+    const g = (ids, m = {}) => bild({ getan: { ...GETAN, zeilen: ids.map(z) }, meldung: { text: "Rückgängig gemacht.", wo, ...m } });
+    expect(folge(g(["a", "b", "c"]))).toBe("ab!c"); expect(folge(g(["a", "c"]))).toBe("a!c"); expect(folge(g([]))).toBe("!"); expect(g(["a"], { fehler: true })).toContain('role="alert"');
+    expect(zahl(bild({ getan: null, meldung: { text: "x", wo } }), /data-antwort/g)).toBe(1);
+    const e = LISTE.vorn[1], h = bild({ meldung: { fehler: true, text: "Dieser Bildschirm ist für dein Profil nicht offen.", wo: { liste: "jetzt", id: e.id, index: 1 } } });
+    expect(h.indexOf("data-antwort")).toBeGreaterThan(h.indexOf(`data-eintrag="${e.id}"`)); expect(h.indexOf("data-antwort")).toBeLessThan(h.indexOf(`data-eintrag="${LISTE.vorn[2].id}"`));
+    const v = (id) => ({ id, geste: id, thema: id, status: "wartet_ja", sammel: null, meins: true, anzahl: 2, ids: [], bis: null, auftraege: null }), k = (ids) => [...bild({ vorschlaege: { mindestens: false, gruppen: ids.map(v) }, meldung: { text: "Ausgeführt.", wo: { liste: "mein", id: "q", index: 0, reihe: { liste: "q", id: "1", index: 0 } } } }).matchAll(/data-gruppe="(\w)"|(data-antwort)/g)].map((m) => m[1] || "!").join("");
+    expect(k(["q", "r"])).toBe("q!r"); expect(k(["r"])).toBe("!r"); expect(k([])).toBe("!");
   });
   it("Schlüssel AUS, ohne Büroprofil: genau der Schirm von gestern, nichts wird gelesen", () => {
     const Alt = (p) => <i>{JSON.stringify(p)}</i>, porten = new Proxy({}, { get: () => { throw new Error("gelesen"); } });
@@ -71,7 +81,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     const Alt = vi.fn(() => <i>alt</i>), W = mitZwillingNeu(Alt, { an: () => true, akteur: () => ({ drole: "chefin" }), porten: { jetzt: () => BEISPIEL_JETZT, stand: () => null, abonnieren: () => () => {} } });
     const h = renderToStaticMarkup(<W eingebettet />); expect(h).toContain("mein-zwilling-karte"); expect(h).not.toContain("Was jetzt bei dir liegt"); expect(Alt).not.toHaveBeenCalled();
     const g = (status, anzahl, meins = true) => ({ status, anzahl, meins }), k = (p) => renderToStaticMarkup(<MeinZwillingKarte getan={GETAN} vorschlaege={{ mindestens: false, gruppen: [g("wartet_ja", 1), g("vorschlag", 30), g("vorschlag", 9, false)] }} {...p} />);
-    expect(k()).toContain("1 Auftrag wartet auf ein Ja · 30 Vorschläge"); expect(k({ vorschlaege: null })).toContain("Nicht gelesen: Aufträge des Zwillings"); expect(k({ vorschlaege: null, getan: null }).match(/Nicht gelesen/g)).toHaveLength(1);
+    expect(k()).toContain("1 Auftrag wartet auf ein Ja · 30 Vorschläge sind noch offen"); expect(k({ vorschlaege: null })).toContain("Nicht gelesen: Aufträge des Zwillings"); expect(k({ vorschlaege: null, getan: null }).match(/Nicht gelesen/g)).toHaveLength(1);
   });
   it("Schlüssel AN: der alte Schirm wird erst auf Wunsch gebaut", () => {
     const Alt = vi.fn(() => <i>alt</i>), W = mitZwillingNeu(Alt, { an: () => true, akteur: () => ({ drole: "chefin" }), porten: { jetzt: () => BEISPIEL_JETZT, useListe: () => LISTE, stand: () => null, abonnieren: () => () => {} } });
