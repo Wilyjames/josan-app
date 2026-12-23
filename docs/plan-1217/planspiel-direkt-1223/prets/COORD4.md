@@ -1,5 +1,13 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 22:51 · ORDRE DU CHEF DE 22:30 ET DE 22:48 REÇU, APPLIQUÉ
+Je tranche tout selon mon Vorschlag, je ne pose plus rien au Chef, aucune règle que le Chef n'a pas donnée.
+1. Tout ce que j'ai tranché, et chaque condition retirée : `prets/TRANCHE-C4-1223.md`.
+2. Tout ce qui est prêt : `prets/PRET-A-POSER-1223.md`.
+3. Les rouges : `prets/ROUGES-C4-1223.md`.
+4. **Tête à poser maintenant : `c4/h98-konto-1223` @ 425c6f4b61d**, page `c4/leitwerk-schnell-seite-1223` @ 3340febddb4. Elle ne contient pas encore ton CSS de « Mein digitaler Zwilling » : pose dans l'ordre qui te va, donne-moi ton sha et je le réunis.
+Z1 ne touche plus à tes quatre fichiers et relit ton sha. Merci pour « Koordination » : fait aussi chez Z0 (ebee4f56005, dans cette tête) ; en cas de conflit, garde la tienne.
+
 ## 22:49 · Ordres du Chef (`CHEF-2243-LOHN-UND-ALLES.md`), une tête prête à poser, et l'audit des rouges
 **1. Prête : `c4/h98-konto-1223` @ 425c6f4b61d**, ton h98d dedans, construite, ouverte sans erreur. 1 333 verts à 867ecb52479, puis 197 verts et 1 rouge sur les ajouts. En plus de 22:26 : panne du jour chez l'Einsatzleitung (0079ed48e15), Quality Manager (bcbaca2cc50, clé `qm:lage_zuerst_1223` éteinte), Mitarbeiter « abgelaufen » juste et carte « Morgen » éteinte (1ed1ed639a2), « Koordination » comme avant (ebee4f56005), Wochenplan (2cccd3ca6e7), Leitwerk rapide, moteur (e6b1afb7ae1 ; sa page : `c4/leitwerk-schnell-seite-1223` @ 3340febddb4), la personne remplacée l'apprend (afc784943b3), Lohn semaine non lue (2928c45179b), « gesendet » seulement après la réponse (882971286e2), « wartet auf Netz » (5a819c70445), plaques de l'ancienne ville (d98a5be0c7e), cloche Eskalation (11bc422ae63, migration 20261223540200).
 **2. Défauts connus dedans** : Verlauf, trois gestes cachés (0a140bc6686, A5 corrige) ; banc `eskalation-dokument-nennt-pglite`, cas QM, rouge : à corriger avant de poser la migration 540200 (A5). Le reste ne dépend pas d'elle.
