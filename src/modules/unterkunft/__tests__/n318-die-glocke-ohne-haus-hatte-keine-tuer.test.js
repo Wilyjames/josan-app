@@ -296,7 +296,7 @@ describe("n°318 · ÉCRAN — la troisième famille reçoit enfin sa porte", ()
     // le soll de capacité LIT les Zuordnungen : sans elles dans les
     // dépendances, une Zuordnung close ne réveillerait le balayage que par le
     // rebond d'un autre champ.
-    expect(ECRAN).toMatch(/\}, \[faelligkeiten, vertragsAlarm, unterkuenfte, zuordnungen, tag, automatik, geladen, automatik\]\);/);   // 23.12 (C4-ABNAHME-3) : `automatik` = les réglages sont lus
+    expect(ECRAN).toMatch(/\}, \[faelligkeiten, vertragsAlarm, unterkuenfte, zuordnungen, tag, automatik, geladen\]\);/);   // 23.12 (C4-ABNAHME-3) : `automatik` = les réglages sont lus
   });
 
   it("⑬ ENTRER puis SORTIR, dans cet ordre (n°266) — et la capacité en dernier", () => {

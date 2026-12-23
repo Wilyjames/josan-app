@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 574, via une aide : 1166, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 574, via une aide : 1167, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -1702,6 +1702,7 @@ src/modules/zwillingRegler/__tests__/katalog-geld-titulaire-1213-pglite.test.js
 src/modules/zwillingRegler/__tests__/katalog-ueberall-1213-pglite.test.js
 src/modules/zwillingRegler/__tests__/katalog-verteilung-1213-pglite.test.js
 src/modules/zwillingRegler/__tests__/l7-grenzen-1213-pglite.test.js
+src/modules/zwillingRegler/__tests__/nachtrag-quelle-1223-pglite.test.js
 src/modules/zwillingRegler/__tests__/q1-soll-garde-1213-pglite.test.js
 src/modules/zwillingRegler/__tests__/q2-frist-rejeu-1213-pglite.test.js
 src/modules/zwillingRegler/__tests__/q3-netz-wirkung-pglite.test.js

@@ -9,7 +9,7 @@
 //  rendu, rien n'est lu (verwaltung/psaAusgabe.js).
 // ============================================================
 import { useEffect, useState } from "react";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { psaSatz } from "./infoSatz.js";
 import { psaAusgabeAn, meineErledigtenAusgaben, meineOffenenAusgaben, ausgabenLesen, ausgabeUnterschreiben, ausgabeFehlerText, ausgabeLeseText } from "../verwaltung/psaAusgabe.js";
 
 export default function PsaAusgabeUnterschreiben({ person, an = null, start = null, lesen = ausgabenLesen, unterschreiben = ausgabeUnterschreiben, toast = null, mitErledigten = false, leer = null }) {
@@ -45,6 +45,7 @@ export default function PsaAusgabeUnterschreiben({ person, an = null, start = nu
           <span className="b w150">{tt("PSA erhalten — bitte unterschreiben")}</span>
           <span>{z.titel}</span>
           <span className="mono">{z.ausgegebenText}</span>
+          <small className="mx-prof-sm" data-anker="ma-profil.psa-ausgabe.satz">{tt(psaSatz(z.ausgegebenTag))}</small>
           <span className="wchip amber">{tt("Unterschrift fehlt")}</span>
           <button type="button" className="btn-ghost sm" data-anker="ma-profil.psa-ausgabe.unterschreiben" disabled={laeuft === z.id}
             onClick={() => signieren(z.id)}>✍ {tt("Erhalt bestätigen und unterschreiben")}</button>
