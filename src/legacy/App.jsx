@@ -6933,7 +6933,7 @@ const VU_KANDIDATEN=10;
 export { ISTZEIT_PFLICHT_AB }; export { MA, Stammdaten }; export { Empty, MaBestZaehler, WeekPicker, Zeiterfassung, maSichtbareKarten }; export { rechteGesten, BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug }; /* eslint-disable-line react-refresh/only-export-components -- T36 : lues par modules/stammdaten/StammdatenSchirm.jsx */   // r35 : les deux écrans se rendent dans les bancs (viewAsMa = MA-Sitzung, Q4 Import) — déclarations intactes (^function …, bancs de source)
 function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,mutiereStammdaten,setIst,setAnwesen,setPsaq,setQualis,setMsgs,setWaState,waState,
   // W5 (30.09.2026, clause 241 ②) — ce que la fusion n'a pas tranché.
-  planKonflikte,setPlanKonflikte,wocheNachziehen=null,oeffneZiel=null,
+  planKonflikte,setPlanKonflikte,wocheNachziehen=null,oeffneZiel=null,setWi,
   // I1 (update 16) — la carte des Befunds, avec le décompte du Lohn-Manager.
   // `null` quand l'hôte ne la passe pas : `karteOder` en fabrique alors une
   // sur le seul magasin qu'on a, et `magazine` le DIT — ce n'est pas un repli
@@ -11160,7 +11160,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     </div>
     </>),
     hinweis:(<>
-    <ZeitumstellungHinweis montag={week.monday}/>{!nurLesen&&<AustrittPlanBand sd={data&&data.stammdaten} weeks={data&&data.weeks} updateWeek={updateWeek} toast={toast}/>}{/* SIM5 ABW-X18-DST-01 (Proprietaire, 21.10) : la semaine qui porte la bascule enonce sa regle — heures ECOULEES, pour le repos et la paie. La piece vit dans la coque, ce fichier ne gagne aucune ligne. */}
+    <ZeitumstellungHinweis montag={week.monday}/>{!nurLesen&&<AustrittPlanBand sd={data&&data.stammdaten} weeks={data&&data.weeks} updateWeek={updateWeek} toast={toast} onErsatz={(s)=>{const i=data.weeks.findIndex(w=>w&&w.tag===s.weekTag);if(i<0)return;setWi(i);setErsatzKette({bi:s.block,pi:s.pi,d:s.tag});}}/>}{/* SIM5 ABW-X18-DST-01 (Proprietaire, 21.10) : la semaine qui porte la bascule enonce sa regle — heures ECOULEES, pour le repos et la paie. La piece vit dans la coque, ce fichier ne gagne aucune ligne. */}
     {nurLesen&&<div className="hint no-print" data-anker="statistiker-socle-lecture" style={{margin:"0 0 10px"}}>🔒 {kannAuto
       ?tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Deine Spalte: „mit Auto“ 🚗 (im Kasten-Detail änderbar).")
       :tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor.")}</div>}</>),
