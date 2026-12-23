@@ -4,12 +4,14 @@ import { std } from './szene.js'
 const NICHT = 'Der Wochenplan ist nicht gelesen.'
 
 /** x11 : ce qui devient rouge bientôt, et les Schichten de l'heure, du jour et des 7 jours. `objekt` : la Schicht de la semaine en cours dans la ville. */
-export function kommtVon(EIN, H, { OZ, Z, montagVon, montag }) {
+export function kommtVon(EIN, H, { OZ, Z, LE, montagVon, montag }) {
   const W = OZ.wocheHolen(EIN); if (!H.gelesen || !W.gelesen) throw new Error(H.grund || W.grund || NICHT)
+  // la semaine lue s'arrête au lundi suivant : pour les 7 jours, la semaine d'après est lue aussi (le script d'origine la laissait dehors)
+  const W7 = LE.weltLesen(EIN.stand, [montag, Z.plusTage(montag, 7)]); if (!W7.gelesen) throw new Error(W7.grund || NICHT)
   const E = W.welt.engagements, jm = EIN.jetzt, mm = (e) => e.posten.reduce((n, p) => n + p.anzahl, 0), je = new Map(E.map((e) => [e.engagementId, e]))
-  const sch = (a, b) => { const l = E.filter((e) => e.segment.von < b && e.segment.bis > a); return [l.length, l.reduce((n, e) => n + mm(e), 0)] }
+  const sch = (a, b, L = E) => { const l = L.filter((e) => e.segment.von < b && e.segment.bis > a); return [l.length, l.reduce((n, e) => n + mm(e), 0)] }
   const objekt = (id) => { const m = /\|(\d+)\|(\d+)$/.exec(id || ''), e = je.get(id); return m && e && montagVon(Z.tagVon(e.segment.von)) === montag ? `schicht:${m[1]}-${m[2]}` : null }
-  return { jetzt: jm, schluessel: Object.keys(H).join(','), sch1: sch(jm, jm + 60), schHeute: sch(jm, Z.berlinMinuten(Z.plusTage(EIN.heute, 1), '00:00')), sch7: sch(jm, jm + 7 * 1440),
+  return { jetzt: jm, schluessel: Object.keys(H).join(','), sch1: sch(jm, jm + 60), schHeute: sch(jm, Z.berlinMinuten(Z.plusTage(EIN.heute, 1), '00:00')), sch7: sch(jm, jm + 7 * 1440, W7.welt.engagements),
     beginnt: E.filter((e) => e.segment.von >= jm && e.segment.von < jm + 60).map((e) => [e.engagementId, e.baustelle, e.segment.von, e.segment.bis]), endet: E.filter((e) => e.segment.bis >= jm && e.segment.bis < jm + 60).length,
     rot: H.punkte.map((p) => ({ titel: p.titel, text: p.text, ab: p.rotText, handeln: p.handelnText, eid: p.engagementIds[0], objekt: objekt(p.engagementIds[0]), stunden: std(p.minuten), geste: p.geste ? p.geste.text : null, schonRot: p.schonRot })) }
 }

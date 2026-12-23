@@ -19,7 +19,7 @@ import { berlinMinuten } from '../../../v2/kern/zeit.js'
 import { rechnen } from '../../../planspiel1215/host/plan1222/simkern/index.js'
 import { eingangAusApp } from '../../../planspiel1215/host/plan1222/simkern/eingang.js'
 import { SZENARIEN, szenarioRechnen } from '../../../planspiel1215/host/plan1222/simkern/szenarien.js'
-import { voll, kasten, bloecke, KARTE, MO, DI, MI, SO, materialWerkzeuge } from '../../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js'
+import { voll, kasten, bloecke, KARTE, MO, DI, MI, DO, SO, materialWerkzeuge } from '../../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js'
 
 beforeAll(() => { _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, ...materialWerkzeuge }) })
 afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren() })
@@ -37,6 +37,10 @@ describe('planspielFassung · direkt · die nächste Stunde', () => {
   it('der Tag endet um Mitternacht in Berlin, nicht in UTC', async () => {
     M.stand = voll({ blocks: [...bloecke(), kasten('Spät', [[1, '00:15-06:00']], [['SIPO', 'p5']], [{ funktion: 'SIPO', anzahl: 1 }])] })
     const { w } = await lauf(MO, '23:30'); expect(w('KOMMT').schHeute[0]).toBe(1); expect(w('KOMMT').sch1[0]).toBe(2)
+  })
+  it('7 Tage reichen in die nächste Woche hinein', async () => {
+    const st = voll(); M.stand = { ...st, weeks: [...st.weeks, { tag: 'KW53-2026', monday: '2026-12-28T11:00:00.000Z', blocks: [kasten('Nord', [[0, '22:00-06:00'], [2, '22:00-06:00'], [6, '23:55-06:00']], [['SIPO', 'p1'], ['SAKRA', 'p2']])] }] }
+    expect((await lauf(SO, '23:50')).w('KOMMT').sch7).toEqual([2, 4]); expect((await lauf(DO, '05:00')).w('KOMMT').sch7).toEqual([3, 6])
   })
   it('eine Lücke ist rot und führt zu IHRER Schicht in der Stadt ; eine fremde Woche führt nirgends hin', async () => {
     M.stand = voll({ blocks: [kasten('Nord', [[0, '22:00-06:00']], [['SIPO', null], ['SAKRA', 'p2']])] })
