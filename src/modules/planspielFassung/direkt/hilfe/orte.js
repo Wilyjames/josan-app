@@ -12,11 +12,11 @@ const SCHICHT = kv("antraege conf conf2 durchfuehrung ln wa wa_ohne"), KOPF = ["
 const FUHRPARK = [...kv("fuelreq fuhrpark verwaltung"), "netz_signal_regler", "fahrzeuge"], FAHRT = kv("fahrgemeinschaft fahrgemeinschaft_probleme fahrgemeinschaft_vorschlaege fahrgemeinschaften fuhrpark verwaltung"), HAUS = kv("unterkunft unterkunft_probleme unterkunft_vertraege unterkunft_zuordnungen");
 const MATERIAL = kv("material verwaltung"), TANK = kv("fuelreq fuhrpark"), QM = [...kv("auditmappen nichtkonformitaeten verwaltung"), "arbeitsunfaelle"], ANTRAG = kv(STAMM + " antraege sonstige_antraege qualis verwaltung"), PROJEKT = kv("projekte nachtraege kundenkataloge");
 const GELD = [...kv(STAMM + " erloeszuordnung finanzen fuelreq fuelwk fuhrpark ist lohnkosten material personalakte rechnreg rechnungzuordnung statistik statistik_entscheidungen statistik_wirtschaftregeln tankbelegzuordnung unterkunft unterkunft_vertraege unterkunft_zahlungen unterkunft_zuordnungen verwaltung conf conf2 durchfuehrung"), ...PROJEKT];
-const MITARBEITER = [...SCHICHT, ...KOPF, ...WER, ...kv(STAMM + " fahrgemeinschaft fuelreq msgs sonstige_antraege unterkunft fuhrpark")], NACHWEIS = [...kv("conf conf2 durchfuehrung ln"), ...KOPF, ...OFFEN];
+const MITARBEITER = [...SCHICHT, ...KOPF, ...WER, ...kv(STAMM + " fahrgemeinschaft fuelreq msgs sonstige_antraege unterkunft fuhrpark verwaltung")], NACHWEIS = [...kv("conf conf2 durchfuehrung ln"), ...KOPF, ...OFFEN];
 
 /** Lieu → les tables et les clés dont SA réponse dépend, en plus du plan. Un lieu absent d'ici est toujours relu. */
 export const HAENGT_AN = {
-  wochenplan: [...SCHICHT, ...KOPF, "wochenplan_versand"],
+  wochenplan: [...SCHICHT, ...KOPF, ...kv("verwaltung"), "wochenplan_versand"],
   mitarbeiter: MITARBEITER,
   baustelle: [...SCHICHT, ...KOPF, ...ABLAGE, ...WER, ...kv("fuhrpark unterkunft unterkunft_zuordnungen verwaltung"), "fahrzeuge", "netz_signal_regler"],
   fuhrpark: FUHRPARK, fahrgemeinschaft: FAHRT, unterkunft: HAUS, material: MATERIAL, kraftstoff: TANK,
@@ -30,7 +30,7 @@ export const HAENGT_AN = {
   signale: [], sakra: [],
   // la Werkstatt montre le moteur : presque tout, et l'état du Leitstand (Q)
   zwilling: [...kv("antraege"), ...FUHRPARK, ...FAHRT, ...HAUS, ...MATERIAL, ...QM, "event_log", "netz_motor_aktionen", "netz_motor_einstellungen", "netz_motor_uhr", "netz_motor_vorgaenge", "tagesbericht_fenster", "tagesbericht_tage", "zwilling_anker", "zwilling_auftraege", "zwilling_fakten", "zwilling_katalog", "zwilling_profil_traeger", "zwilling_vertretung"],
-  "profil/einsatzleiter": [...SCHICHT, ...OFFEN, ...FUHRPARK, ...FAHRT, ...HAUS, ...kv("ist projekte")],
+  "profil/einsatzleiter": [...SCHICHT, ...OFFEN, ...MATERIAL, ...FUHRPARK, ...FAHRT, ...HAUS, ...kv("ist projekte")],
   "profil/chefin": [...GELD, ...ANTRAG, ...QM, "netz_signal_regler"],
   "profil/projektmanager": [...SCHICHT, ...WER, ...PROJEKT, ...kv("fuhrpark rechnreg rechnungzuordnung unterkunft unterkunft_zuordnungen verwaltung"), "netz_signal_regler"],
   "profil/statistiker": [...GELD, ...OFFEN, ...kv("statistik_befunde")],
