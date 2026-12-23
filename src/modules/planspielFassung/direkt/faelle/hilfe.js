@@ -1,0 +1,53 @@
+// PLANSPIEL-FASSUNG, DIRECT · Fälle, seconde moitié : petits outils des cas 7 à 25. PUR. Aucun jour, aucun lieu, aucune personne en dur :
+// chaque sorte prend le premier cas de SA liste, triée par une règle écrite à côté d'elle.
+import { arbzgArbeitsMinuten } from '../../../../lib/pauseRegel.js'
+import { werktagePlus } from '../../../tagesbericht/ablauf.js'
+
+export const L = (x) => (Array.isArray(x) ? x : [])
+export const tagPlus = (iso, n) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10)
+const WT = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
+/** « TT.MM.JJJJ » (au début du texte) → « JJJJ-MM-TT », sinon null. */
+export const isoAusDe = (t) => { const m = /(\d\d)\.(\d\d)\.(\d{4})/.exec(String(t || '')); return m ? `${m[3]}-${m[2]}-${m[1]}` : null }
+export const runde = (n) => Math.round(n * 10) / 10
+export const komma = (n) => String(runde(n)).replace('.', ',')
+export const klein = (t) => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim()
+/** Un morceau d'id : lettres et chiffres seulement. */
+export const slug = (t) => klein(t).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)
+export const mz = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`
+const link = (o, art) => { const x = L(o && o.links).find((y) => String(y).startsWith(art + ':')); return x ? String(x).slice(art.length + 1) : null }
+
+/** Ce que les cas partagent pour un passage. `FW` : les outils de la première moitié (f0). */
+export function hilfen(K, FW) {
+  const { WK, WO, maMap, iso, de } = { ...FW, WO: FW.WO || K.WO }, eng = new Map(L(WO.welt.engagements).map((e) => [e.engagementId, e])), zut = L(WO.welt.personal && WO.welt.personal.zuteilungen)
+  const klar = new Map([...maMap.keys()].map((id) => [String(id).toLowerCase(), id]))
+  const H = {
+    link, sonntag: tagPlus(K.montag, 6),
+    /** Le lien du Wochenplan de l'app, avec ou sans Kasten. */
+    planZiel: (eid) => { const j = tagPlus(K.montag, 3).slice(0, 4), m = /\|(\d+)\|\d+$/.exec(eid || ''); return `/?ort=${encodeURIComponent(`/plan/kw${String(K.kw).padStart(2, '0')}-${j}${m ? `/kasten-${m[1]}` : ''}`)}` },
+    tagVon: (eid) => { const m = /\|(\d+)$/.exec(eid || ''); return m ? tagPlus(K.montag, +m[1]) : null },
+    /** Les Schichten de la semaine où cette personne est eingeteilt ; `ab`, `bis` : jours inclus. */
+    imPlan: (pid, ab = null, bis = null) => [...new Set(zut.filter((z) => z.ressourceId === pid && String(z.engagementId).startsWith(WK)).map((z) => z.engagementId))].filter((e) => { const t = H.tagVon(e); return (!ab || t >= ab) && (!bis || t <= bis) }).sort((a, b) => ((eng.get(a) || {}).segment || {}).von - ((eng.get(b) || {}).segment || {}).von),
+    rolleVon: (pid, eid) => { const z = zut.find((x) => x.ressourceId === pid && x.engagementId === eid); return z ? String(z.rolle) : null },
+    schicht: (eid) => eng.get(eid) || null,
+    /** Heures de travail (Pause gesetzlich abgezogen, comme partout dans l'app) : pour une personne, ou pour toute l'équipe demandée. */
+    std: (eids) => runde(L(eids).reduce((n, e) => { const x = eng.get(e); return n + (x ? arbzgArbeitsMinuten(x.segment.bis - x.segment.von) / 60 : 0) }, 0)),
+    stdTeam: (eids) => runde(L(eids).reduce((n, e) => { const x = eng.get(e); return n + (x ? arbzgArbeitsMinuten(x.segment.bis - x.segment.von) / 60 * L(x.posten).reduce((m, p) => m + (Number(p.anzahl) || 0), 0) : 0) }, 0)),
+    /** La personne qu'un fait nomme : par l'un des morceaux de son id (écrits en minuscules), jamais devinée. */
+    personAus: (f) => { for (const t of String((f && f.id) || '').split(':')) { const p = klar.get(t.replace(/^person-/, '')); if (p) return p } return null },
+    personAusObj: (o) => { const p = link(o, 'mitarbeiter'); return p && maMap.has(p) ? p : null },
+    baustelle: (o) => link(o, 'baustelle'),
+    /** Le plus ancien, le plus urgent : frist, puis première mesure, puis id. */
+    nachFrist: (l) => [...l].sort((a, b) => String(a.frist || '9').localeCompare(String(b.frist || '9')) || String(iso(a.erste_am)).localeCompare(String(iso(b.erste_am))) || String(a.id).localeCompare(String(b.id))),
+    seitWann: (l) => L(l).map((x) => iso(x.erste_am)).filter(Boolean).sort()[0] || null,
+    gemeldet: (f, text = null) => (f ? [{ t: iso(f.erste_am), text: text || 'Vom Zwilling gemeldet: ' + f.titel, wer: 'Zwilling' }, { t: iso(f.letzte_am), text: 'Zuletzt geprüft, weiter offen', wer: 'Zwilling' }] : []),
+    /** « 2 Werktage » avant l'échéance, « 2 Werktage, überfällig » après. */
+    fristWort: (tage, bis) => `${tage}${bis && bis < K.heute ? ', überfällig' : ''}`,
+    werktagePlus, ab: K.heute < tagPlus(K.montag, 6) ? tagPlus(K.heute, 1) : K.heute,
+    tagName: (t) => `${WT[(new Date(`${t}T12:00:00Z`).getUTCDay() + 6) % 7]} ${de(t)}`,
+    faktTag: (f) => (f && f.frist ? String(f.frist && f.frist.toISOString ? f.frist.toISOString() : f.frist).slice(0, 10) : null),
+    ds: (o) => L(o && o.bedingungen).map((b) => ({ titel: b.name, zustand: b.zustand })),
+  }
+  return H
+}
+/** « Si cette personne ne peut pas travailler de demain à dimanche » : le même calcul pour chaque preuve qui manque. */
+export const ausfallAb = (H, personId) => [{ art: 'ausfall', personId, von: H.ab, bis: H.sonntag }]

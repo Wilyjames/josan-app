@@ -1,0 +1,32 @@
+// Les Fälle 7 à 25 (scripts d'origine : ausfuhr/f/f4a.js, f4b.js, f4.js ; maquette-1222/echt/rechnen/f/f6.js, f6b.js, f7.js).
+// Livre FAELLE_B = { faelle, nichtGelesen: [{ sorte, grund }] } : un cas qu'on ne peut pas lire est dit, il n'efface pas les autres.
+// Attend FW (outils de la première moitié), et WO, FUNKNAME (f/a8.js). MELDTYP et ROH servent s'ils sont là.
+import { hilfen } from '../faelle/hilfe.js'
+import { BETRIEB } from '../faelle/betrieb.js'
+import { NACHLAUF } from '../faelle/nachlauf.js'
+import { BUERO } from '../faelle/buero.js'
+
+/** Une lecture à part qui échoue rend null : le cas qui en dépend le dit. */
+const lese = async (fn) => { try { return await fn() } catch { return null } }
+export async function extraLesen(K) {
+  const [entscheidungen, kandidaten, vertretung, todos, FP] = await Promise.all([
+    lese(() => K.alle('unterkunft_entscheidungen')), lese(() => K.alle('unterkunft_kandidaten', 'id')), lese(async () => { const r = await (await import('../../../zwillingRegler/laden.js')).katalogLesen(); return r && Array.isArray(r.vertretungen) ? r.vertretungen : null }),
+    lese(async () => { const { todoRepository } = await import('../../../todo/repository.js'); const u = await todoRepository.uebersicht(); return u && Array.isArray(u.todos) ? u.todos : null }),
+    lese(async () => (await import('../../../../lib/storage.js')).sGet('state:fuhrpark', null)),
+  ])
+  return { entscheidungen, kandidaten, vertretung, todos, FP }
+}
+/** Les cas, l'un après l'autre. `X` : { K, FW, H, E }. */
+export async function faelleBauen(X, liste = [...BETRIEB, ...NACHLAUF, ...BUERO], atmen = null) {
+  const faelle = [], nichtGelesen = []
+  for (const fn of liste) { try { const f = fn(X); if (f) faelle.push(f) } catch (e) { nichtGelesen.push({ sorte: fn.name, grund: String((e && e.message) || e).slice(0, 160) }) } if (atmen) await atmen() }
+  return { faelle, nichtGelesen }
+}
+export const teil = {
+  name: 'faelle_b', braucht: ['FW', 'BAU', 'ABL', 'Q', 'WO', 'FUNKNAME', 'VERLAUF'], liefert: ['FAELLE_B'],
+  tabellen: ['zwilling_fakten', 'unterkunft_entscheidungen', 'unterkunft_kandidaten', 'zwilling_vertretung', 'app_state#state:fuhrpark', 'app_state#state:koordination', 'schichten', 'schicht_zeilen', 'uhr'],
+  async rechne(K) {
+    const E = await extraLesen(K), FW = { ...K.FW, WO: K.WO, FP: E.FP, funktion: K.FUNKNAME }
+    return { FAELLE_B: await faelleBauen({ K, FW, H: hilfen(K, FW), E }, undefined, () => new Promise((r) => setTimeout(r, 0))) }
+  },
+}
