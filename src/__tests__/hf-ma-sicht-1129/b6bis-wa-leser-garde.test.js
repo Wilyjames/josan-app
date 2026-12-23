@@ -102,6 +102,12 @@ export const LESER = {
   "src/modules/planspielFassung/direkt/teile/graph.js": [2, "nennt", "23.12 (direct, Teil graph) : lit state:wa entière et la passe telle quelle à standBauen (plan1222/stunde, totzeit.js classé) ; la seconde ligne la nomme dans `tabellen`"],
   "src/modules/planspielFassung/direkt/teile/appstand.js": [1, "nennt", "23.12 (direct) : liste des clés dont un changement fait relire l'état de l'app ; ne lit pas la valeur"],
   "src/modules/planspielFassung/direkt/teile/woche.js": [1, "nennt", "23.12 (direct) : liste des clés dont un changement fait relire la semaine ; ne lit pas la valeur"],
+  "src/modules/planspielFassung/direkt/teile/entschieden.js": [1, "nennt", "23.12 (direct, h96b) : liste des clés dont un changement fait relire les décisions ; ne lit pas la valeur"],
+  "src/modules/planspielFassung/direkt/teile/kosten.js": [2, "nennt", "23.12 (direct, h96b) : liste des clés dont un changement fait relire les coûts, puis un commentaire ; la porte des Zusagen lit la valeur (host, classé à part)"],
+  "src/modules/planspielFassung/direkt/teile/profilstand.js": [1, "nennt", "23.12 (direct, h96b) : liste des clés dont un changement fait relire l'état des profils ; ne lit pas la valeur"],
+  "src/modules/planspielFassung/direkt/teile/sakra.js": [1, "nennt", "23.12 (direct, h96b) : liste des clés dont un changement fait relire les Sakra ; ne lit pas la valeur"],
+  "scripts/planspiel-direkt-1223/gleich-zeit.mjs": [1, "nennt", "23.12 : banc ; décale les dates d'envoi du monde INVENTÉ, jamais une vraie base"],
+  "src/modules/planspielFassung/direkt/teile/wirtschaft.js": [1, "nennt", "23.12 (direct, h96c) : liste des clés dont un changement fait relire la Wirtschaft ; ne lit pas la valeur"],
   "src/modules/planspielFassung/direkt/bauer/ged.js": [1, "nennt", "23.12 : commentaire"],
   "src/modules/planspiel1215/host/innenW3Lesen1222.js": [2, "objet", "23.12 : lit state:wa entière et la passe telle quelle à unbestaetigteZeilen (lecteur classé) ; ne lit aucune clé lui-même"],
   // ---- scripts --------------------------------------------------------------------------------------------
