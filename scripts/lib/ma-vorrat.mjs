@@ -55,6 +55,13 @@ export const MA_FAUL = [
   "src/modules/chat/components/TeamGruppen.jsx",
 ];
 
+/** MA-TELEFON 23.12.2026 : deux OUTILS, pas des écrans. Sans jspdf, la photo d'un Leistungsnachweis prise sans réseau était refusée
+ *  (« Keine Verbindung zum Server ») et perdue ; dateiWarteIdb est la file d'attente des photos elle-même. */
+export const MA_WERKZEUG = [
+  "node_modules/jspdf/dist/jspdf.es.min.js",
+  "src/lib/dateiWarteIdb.js",
+];
+
 export const MARKE = "[] /*__MA_VORRAT__*/"; export const MARKE_BUILD = "[] /*__BUILD_ASSETS__*/";   // audit2 perf P3 (10.11.2026) : la liste des fichiers /assets/ de ce build, pour le ménage du cache (public/sw.js, zuVielAssets)
 
 const norm = (id) => String(id).split("\\").join("/").split("?")[0];
@@ -63,7 +70,7 @@ const norm = (id) => String(id).split("\\").join("/").split("?")[0];
  * Pur : à partir des chunks du bundle (forme Rollup), la liste des fichiers
  * (« /assets/… ») à précacher, et les écrans sans chunk.
  */
-export function maVorratListe(chunks, ziele = MA_FAUL) {
+export function maVorratListe(chunks, ziele = [...MA_FAUL, ...MA_WERKZEUG]) {
   const nachDatei = new Map(chunks.map((c) => [c.fileName, c]));
   const dateien = new Set(); const ohne = [];
   for (const quelle of ziele) {
@@ -81,7 +88,7 @@ export function maVorratListe(chunks, ziele = MA_FAUL) {
 }
 
 /** Plugin Vite : calcule la liste à generateBundle, l'écrit dans dist/sw.js à writeBundle. */
-export function maVorrat(ziele = MA_FAUL) {
+export function maVorrat(ziele = [...MA_FAUL, ...MA_WERKZEUG]) {
   let liste = null; let alle = [];
   return {
     name: "faul-hors-ligne-ma-vorrat",
