@@ -2,19 +2,19 @@
 
 ## G6 (L3b) · Répondre Ja, Nein ou Einspruch aux propositions du Zwilling, depuis la ville
 
-- **App** : branche `c2/antworten-1223`, tête `be4256c030e` (G6, G2 et G11), posée sur `reprise/c2-h96h-1223`. Clé `planspiel:fassung_antwort_1223`, AUS ; sa fiche propose « an ».
+- **App** : branche `c2/antworten-1223`, tête `7a1e30f5c43` (G6, G2 et G11), posée sur `reprise/c2-h96h-1223` et fusionnée avec `c2/blockaden-1223` (765370e522e). Clé `planspiel:fassung_antwort_1223`, AUS ; sa fiche propose « an ».
 - **Page** : sur ce bus, `e0ea07892f2` (`antwort-app.js`, `stil-antwort.css`, `pruefen-antwort.mjs`). Sans la clé, la page est celle d'hier.
-- **Aucune migration.**
+- **Aucune migration à moi.** Celles de C2-BLOCKADEN (20261223140000 et suivantes) sont dans la branche par la fusion : à poser selon leur fiche.
 
 **Ce que le Chef voit** : maison du Zwilling, pièce « Vorschläge », un bloc « Ja oder Nein sagen » : la question, combien de propositions, depuis quand, à qui c'est. Un clic ouvre la fenêtre de l'app avec chaque ligne, le nom et ce qui va se passer. Rien n'est écrit avant son oui. Après : « Rückgängig » quand c'est possible, et la ville montre le nouvel état.
 
 **Décidé**
 - Une question = un même geste dans un même état.
 - Tout est coché d'avance seulement si cela se défait ou n'écrit rien ; un geste sans retour se confirme un par un.
-- Une simple proposition (niveau 2) n'a pas de « Ja », car la valeur manque : la page ouvre l'écran de l'app.
+- Une simple proposition reçoit un « Ja » si `zwilling:vorschlag_ja_1223` (C2-BLOCKADEN) est allumée et si l'app sait exécuter le geste. Sinon : « Nein », ou l'écran de l'app quand une personne seule connaît la valeur.
 - Lohn : compté, jamais répondu depuis la ville. Aucun nom ne va à la page.
 - Responsable inconnu = Geschäftsführung.
-- Le serveur rend au plus 200 ordres par lecture ; je lis état par état, la limite vaut donc pour chacun.
+- Le serveur rend au plus 200 ordres par lecture (1 000 avec la migration 20261223140000) ; je lis état par état, la limite vaut donc pour chacun.
 
 **Épreuves**
 

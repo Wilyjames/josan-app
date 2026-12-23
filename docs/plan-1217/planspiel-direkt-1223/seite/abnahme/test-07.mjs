@@ -45,7 +45,7 @@ const gut = await probe('test-07', process.argv[2], async (T) => {
   /* ---- 3 · Der Datenstrom reißt ab (Probe): Alles bleibt stehen, die letzte empfangene Angabe steht da ---- */
   await T.tu('trennen'); const a0 = await lage(), soll = await T.js(() => { const e = FAKT[S.live.aus.bei]; return { text: e.tag + ' ' + e.z + ' Uhr', z: e.z }; });
   const at = await T.js(() => ({ letzt: document.getElementById('zbLetzt') ? document.getElementById('zbLetzt').innerText.trim() : '', getrennt: document.getElementById('rahmen').classList.contains('getrennt'), tafel: document.getElementById('tafelR').innerText, probe: !!document.querySelector('#zband .zprobe'), knopf: document.querySelector('#zband .zbk') ? document.querySelector('#zband .zbk').innerText.trim() : '', filter: getComputedStyle(document.getElementById('welt')).filter }));
-  T.pruefe('Unterbrochen: Die Zeile meldet „Datenstrom unterbrochen“ und nennt es eine Probe', a0.bandK === 'aus' && /Datenstrom unterbrochen/.test(a0.band) && at.probe);
+  T.pruefe('Unterbrochen: Die Zeile meldet „Verbindung zur App unterbrochen“ und nennt es eine Probe', a0.bandK === 'aus' && /Verbindung zur App unterbrochen/.test(a0.band) && at.probe);
   T.pruefe('Die genannte Uhrzeit ist die des letzten empfangenen Eintrags', at.letzt === soll.text && a0.uhrZ === soll.z, 'Zeile: ' + at.letzt + ' · Uhr: ' + a0.uhrZ + ' · Eintrag: ' + soll.text);
   T.pruefe('In der Zeile steht „Letzte empfangene Angabe“ mit derselben Zeit', a0.zstK === 'aus' && a0.band.includes('Letzte empfangene Angabe') && a0.band.includes(soll.text), a0.band);
   T.pruefe('Die Tafel sagt, was fehlen kann, und dass der letzte Stand bleibt', /Was fehlen kann/.test(at.tafel) && /(Die Kopie|Der letzte Stand) bleibt erhalten/.test(at.tafel) && at.tafel.includes(soll.text));
@@ -107,7 +107,7 @@ const gut = await probe('test-07', process.argv[2], async (T) => {
   await T.bild('drei-zustaende'); await T.tu('zu');
   const hz = []; for (let i = 0; i < 5; i++) { await T.tu('hor:' + i, 220); hz.push(await T.js(() => ({ dt: [...document.querySelectorAll('#tafelR .zdl dt')].map(e => e.innerText.trim()).join('|'), dd: [...document.querySelectorAll('#tafelR .zdl dd')].map(e => e.innerText.trim().length), ann: document.getElementById('zAnn') ? document.getElementById('zAnn').innerText : '', uhrZ: document.getElementById('uhrZ').innerText.trim(), best: !!document.querySelector('#tafelR .zchip.k-best'), vor: !!document.querySelector('#tafelR .zchip.k-vor') }))); }
   T.pruefe('Jeder der fünf Zeiträume nennt Grundlage, Annahmen, Rechenzeit und Unbekanntes', hz.every(q => q.dt.replace('|Regel', '') === 'Grundlage|Annahmen|Gerechnet|Unbekannt' && q.dd.every(n => n > 10) && q.best && q.vor), hz.map(q => q.uhrZ).join(' · '));
-  T.pruefe('Ohne Annahmen steht da: Ausgangsplan', hz.every(q => /Ausgangsplan/.test(q.ann)));
+  T.pruefe('Ohne Annahmen steht da: Wochenplan der App', hz.every(q => /Wochenplan der App/.test(q.ann)));
   await T.tu('los', 250); T.pruefe('Der große Knopf geht einen Zeitraum weiter und kehrt nach 90 Tagen zum ersten zurück', await T.js(() => S.hor === 0));
   await T.zeig('#tafelR'); await T.bild('vorhersage-naechste-stunde');
   await T.tu('hor:2'); await hin('#tafelR .zdl'); await T.bild('vorhersage-worauf-das-beruht');
@@ -119,7 +119,7 @@ const gut = await probe('test-07', process.argv[2], async (T) => {
   T.pruefe('Die Karten rechnen mit der Annahme und sagen es ; die Einzelheiten zeigen den echten Stand und sagen es', /anband neu/.test(r1.band) && /anband echt/.test(r1.band), r1.band);
   await hin('#zProbe'); await T.bild('vorhersage-mit-annahme');
   await T.tu('anleer'); await T.rechnet(); const r2 = await T.js(() => ({ ann: document.getElementById('zAnn').innerText, vorZahl: [...document.querySelectorAll('#tafelR .zbhf strong.zv')].map(e => e.innerText).join('|') }));
-  T.pruefe('Zurückgesetzt: wieder Ausgangsplan ; die Vorhersage selbst hat sich durch die Probe nie geändert', /Ausgangsplan/.test(r2.ann) && r2.vorZahl === r1.vorZahl && (await T.js(() => AN.zahl() === 0)), r2.vorZahl);
+  T.pruefe('Zurückgesetzt: wieder Wochenplan der App ; die Vorhersage selbst hat sich durch die Probe nie geändert', /Wochenplan der App/.test(r2.ann) && r2.vorZahl === r1.vorZahl && (await T.js(() => AN.zahl() === 0)), r2.vorZahl);
 
   /* ---- 5b · „+1 Std.“: Stunden und frühester Beginn sind die der Simulation ; mit einer Annahme ändern sich beide zusammen ---- */
   const zuStunde = async () => { await T.js(() => { S.vk = 0; S.hor = 0; }); if (await T.js(() => S.modus !== 3 || !!S.haus)) await T.tu('modus:3'); else await T.tu('hor:0', 200); };
@@ -186,7 +186,7 @@ const gut = await probe('test-07', process.argv[2], async (T) => {
     mit ? 'Team der Schicht ' + mit.schicht + ' · ' + kand.length + ' mögliche Annahmen · Zeile geändert' : Math.min(4, kand.length) + ' von ' + kand.length + ' Annahmen versucht · alle ' + ger0.length + ' nachgerechneten Schichten laufen schon: ' + laufen);
   const gesetzt = mit || zuletzt;
   if (gesetzt) { const anders = s1.filter((z, k) => z.art !== 'app' && (z.art + z.std + z.ab + z.zahl) !== (s0[k].art + s0[k].std + s0[k].ab + s0[k].zahl)), bandK = await T.js(() => (document.querySelector('#tafelR .anband') || {}).className || '');
-    T.pruefe('Mit der Annahme: Jede nachgerechnete Zeile ist als lila Probe bezeichnet ; eine geänderte nennt, was im Ausgangsplan stand', (mit ? anders.length > 0 : anders.length === 0) && anders.every(z => z.probe && /neu gerechnet · im Ausgangsplan: /.test(z.marke)) && s1.filter(z => z.art !== 'app').every(z => z.probe) && s1.filter(z => z.art === 'app').every(z => !z.probe && z.zahl === s0[z.k].zahl) && /anband neu/.test(bandK), anders.length ? anders.map(z => 'Schicht ' + z.schicht + ': ' + kurz(s0[z.k]) + ' → ' + kurz(z)).join(' · ') : 'keine Zeile geändert, ' + s1.filter(z => z.art !== 'app').length + ' Zeilen als Probe bezeichnet');
+    T.pruefe('Mit der Annahme: Jede nachgerechnete Zeile ist als lila Probe bezeichnet ; eine geänderte nennt, was im Ausgangsplan stand', (mit ? anders.length > 0 : anders.length === 0) && anders.every(z => z.probe && /neu gerechnet · im Wochenplan der App: /.test(z.marke)) && s1.filter(z => z.art !== 'app').every(z => z.probe) && s1.filter(z => z.art === 'app').every(z => !z.probe && z.zahl === s0[z.k].zahl) && /anband neu/.test(bandK), anders.length ? anders.map(z => 'Schicht ' + z.schicht + ': ' + kurz(s0[z.k]) + ' → ' + kurz(z)).join(' · ') : 'keine Zeile geändert, ' + s1.filter(z => z.art !== 'app').length + ' Zeilen als Probe bezeichnet');
     await hin('#tafelR .zvk'); await T.bild('stunde-mit-annahme');
     for (const z of s1.filter(z => z.art !== 'app')) { const s = await inSim(z); T.pruefe('Mit der Annahme · Schicht ' + z.schicht + ': Vorschau und Simulation nennen dasselbe, geändert oder nicht', gleich(z, s), 'Vorschau ' + kurz(z) + ' · Simulation ' + simT(s) + (sig([z]) !== sig([s0[z.k]]) ? ' · vorher ' + kurz(s0[z.k]) : ' · wie vorher')); }
     await zuStunde(); await T.tu('anleer'); await T.rechnet(); }
