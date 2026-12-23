@@ -31,6 +31,8 @@ const KURZ = (() => {
     if (unterKarte) { const h = teile.map(t => t.querySelector('h2')).find(Boolean), H = HAUS[S.haus] && STAU.haus(S.haus), n = H ? H.kl.steht.length : 0, w = H ? H.kl.wartet.length : 0; if (hoch(teile) < HOCH) return; const zur = teile[0].querySelector(':scope>button[data-do="raus"]');
       const d = falte(teile, `Das Gebäude${h ? ': ' + h.textContent : ''}`, { k: 'kz-gebaeude', punkt: false, drin: true, wert: n ? `<i class="pkt" style="--t:${C.rot}"></i>${tsd1(n)} ${n === 1 ? 'steht' : 'stehen'} still` : w ? `<i class="pkt" style="--t:${C.gelb}"></i>${tsd1(w)} ${w === 1 ? 'wartet' : 'warten'}` : '' }); if (d) { d.classList.add('teil', 'eng', 'kuzh'); if (zur) d.before(Object.assign(document.createElement('div'), { className: 'teil eng kuzz' })), d.previousElementSibling.append(zur); } return; }
     for (const s of T().querySelectorAll('.stau section')) { const l = [...s.querySelectorAll(':scope>.stauu:not(.ohne)')]; if (l.length < 2 || (s.previousElementSibling === null && s.querySelector(`[data-do$=":steht"]`))) continue; falte(l, 'Warum und bei wem', { wert: String(l.length), punkt: false, k: 'kz-warum-' + (s.querySelector('.stauk').dataset.do || '').split(':').pop() }); }
+    /* Im Raum: Die erste Ursache steht da, mit dem Handgriff ; die anderen eine Zeile tiefer */
+    const rl = T().querySelector('.rlage'), u = rl ? [...rl.querySelectorAll(':scope>.rlz')] : []; if (u.length > 2) falte(u.slice(1), `${u.length - 1} weitere Ursachen`, { k: 'kz-ursachen' });
     const st = T().querySelector('.stuecke'); if (st) rest(st, 'button', 6);
     for (const t of teile) { const h = t.querySelector(':scope>h3'); if (!h) { if (!t.querySelector('h2,button.haupt,.dk') && t.offsetHeight > 130) falte([...t.children], 'Weitere Angaben zum Gebäude', { k: 'kz-angaben' }); continue; } if (/^Der Weg durch/.test(h.textContent)) continue; einzeln(t); }
   }
@@ -43,6 +45,9 @@ const KURZ = (() => {
     if (k >= 0) return haus(teile.slice(k + 1).filter(e => !e.querySelector(':scope>.tun')), true);
     if (box !== t) { for (const u of box.querySelectorAll('section.uebs')) { const l = [...u.children].slice(1); if (u.matches('section.uebs:first-of-type') || hoch(l) < HOCH) continue; const h = u.firstElementChild, n = h.querySelector('small'); falte(l, h, { wert: n ? n.textContent : '', vor: h, k: 'kz-uebs-' + u.dataset.stufe }); if (n) n.remove(); } teile.forEach(e => { if (!e.matches('.t-kopf,.t-woche') && !/^Zuerst bei dir/.test(e.textContent.trim()) && !e.querySelector('section.uebs')) einzeln(e); }); return; }
     if (S.haus && !S.einst && !S.auto) return haus(teile, false);
+    /* Vorschau „Im Einzelnen“: Was als Erstes hilft, steht da ; die anderen Fälle und woran man die Vorhersage misst, darunter */
+    if (S.modus === 3) for (const e of teile) { const v = e.querySelector(':scope>h3.vwahl'); if (v && S.vm) { nachTitel(e, 'h3', 0); continue; }   /* den Zeitraum wählt man auch oben */
+      const z = [...e.querySelectorAll(':scope>.zapp')]; if (z.length > 2) falte(z.slice(1), `${z.length - 1} weitere in dieser Zeit`, { k: 'kz-zapp' }); const b = e.querySelector(':scope>.vtreff'); if (b) falte([...e.children].slice([...e.children].indexOf(b)), 'Trifft die Vorhersage zu?', { k: 'kz-trifft' }); }
     /* Einstellungen, Simulation, Vorschau, Verlauf: Der erste Teil mit einer Überschrift bleibt, darunter eine Zeile je Thema */
     const mitH = teile.filter(e => [...e.children].some(x => x.matches('h3'))); teile.forEach(e => { const n = [...e.children].filter(x => x.matches('h3')).length; if (n > 1) nachTitel(e, 'h3', e === mitH[0] ? 1 : 0); else if (n && e !== mitH[0]) einzeln(e); }); t.querySelectorAll('.anft').forEach(e => nachTitel(e, 'h4', 0));
   }
@@ -56,6 +61,8 @@ const KURZ = (() => {
   Element.prototype.scrollIntoView = function (...x) { zeig(this); return hin0.apply(this, x); };
   { const alt = tafelR; tafelR = function (...x) { const o = alt(...x); try { tafel(); } catch (e) { console.warn('kurz', e); } return o; }; }
   { const alt = fenster; fenster = function (...x) { const o = alt(...x); try { fensterT(); } catch (e) { console.warn('kurz', e); } return o; }; }
+  /* „Alles finden“ ohne ein Wort: Direkt öffnen steht da, Gebäude, Baustellen und Personen je eine Zeile. Wer schreibt, sieht alle Treffer */
+  { const alt = suchen; suchen = function (w, ...x) { const o = alt(w, ...x), t = $('treffer'); if (t && an() && !String(w || '').trim()) nachTitel(t, 'h3.grp', 1, { ab: 100 }); return o; }; }
   { const alt = ACT.uebHin; if (alt) ACT.uebHin = (n, v, ...r) => { const e = $('ueb-' + (v || n)); if (e) { zeig(e); e.querySelectorAll(':scope>details.kuz').forEach(zeig); } return alt(n, v, ...r); }; }
   Q.addEventListener('change', () => { if (window.FERTIG) tafelR(); });
   return { an, st, zeig, neu: () => tafelR(), rot: C.rot };   // st.aus: für die Probe (abnahme/test-58), alles offen wie vorher
