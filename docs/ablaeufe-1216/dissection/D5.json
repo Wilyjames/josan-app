@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 94167
+  "lignes": 94171
  },
  "gestes": [
   {
@@ -19539,7 +19539,7 @@
    },
    "signal": {
     "name": "vorausblick.ablauf.treffer",
-    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:89"
+    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:90"
    },
    "endSignal": {
     "name": "keins",
@@ -19567,7 +19567,7 @@
       "5": "Regler ohne Wirkung: kein Lernen"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:93",
+      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:94",
       "2": null,
       "3": null,
       "4": null,
@@ -23957,7 +23957,7 @@
    },
    "signal": {
     "name": "vorausblick.ablauf.treffer",
-    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:89"
+    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:90"
    }
   },
   {
@@ -27300,7 +27300,7 @@
     "src/lib/zwilling/katalog.js:97",
     "src/modules/planspiel1215/lesen/geschichten.js:101",
     "src/modules/planspiel1215/lesen/signale.js:79",
-    "src/modules/zwillingRegler/q2/bandPrognose.js:86",
+    "src/modules/zwillingRegler/q2/bandPrognose.js:87",
     "src/modules/zwillingRegler/q2rest/ereignisStart.js:38",
     "src/modules/zwillingZustand/n3Emittenten1213.js:54",
     "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:584",
