@@ -92,6 +92,31 @@ export function versprochenRaum({ versprechen: v, tage }) {
   return { stufen: [{ ...kopf, text: kopf.text + lehre + (v.unvollstaendig ? ' Der Verlauf ist nicht vollständig gelesen.' : '') + mehrSatz(l.length - ZEILEN), leer: 'In dieser Zeit wurde keine Entscheidung zu einer Schicht übernommen.' }], objekte }
 }
 
+/* Zwilling: jede entschiedene Schicht mit ihren sieben Schritten, jeder nach SEINER Quelle (ville-passation/wirkung.js, AU-8.7). Eine gelungene Eingabe beweist nur sich selbst. */
+const SCHRITT = { fertig: 'ja', hier: 'offen', offen: 'offen', fehlt: 'nein', ungelesen: 'ohne' }
+export function schritteRaum({ faelle: F, baustellen = [] }) {
+  const kopf = raum('entschieden', 'Was aus der Entscheidung wurde', 'akten', 'Jede entschiedene Schicht von der Probe bis zum Nachweis, Schritt für Schritt.', '')
+  if (!F) return { stufen: [{ ...kopf, leer: NG }], objekte: [] }
+  const link = linkVon(baustellen), l = [...F.faelle].sort((a, b) => b.eng - a.eng)
+  const objekte = l.slice(0, ZEILEN).map((f) => {
+    const fehlt = f.raeume.find((r) => r.stand === 'fehlt'), jetzt = fehlt || f.raeume.find((r) => r.stand === 'hier') || f.raeume.find((r) => r.stand === 'offen') || null, R = f.rest
+    return { id: 'entschieden:' + f.id, art: 'schicht', name: f.titel, stufe: 'entschieden', zustand: fehlt ? 'offen' : f.objekt ? 'ok' : 'ohne', unter: [f.zeit, jetzt && `${jetzt.titel}: ${jetzt.text}`].filter(Boolean).join(' · '), kurz: `${f.fertig} von ${f.raeume.length} Schritten`, grund: fehlt ? fehlt.text : '', verantwortlich: 'Einsatzleitung', frist: null, stunden: null, bedingungen: [], links: [...(f.objekt ? link(f.titel.replace(/, [^,]*$/, '')) : [])], gesten: [],
+      weg: f.raeume.map((r) => ({ name: r.titel, text: r.text, zustand: SCHRITT[r.stand] || 'ohne' })),
+      fuenf: { geplant: f.raeume[0].text, getan: f.raeume[1].text, beweise: f.raeume[5].text, fehlt: R ? [R.fehler.length && `Nicht gegangen: ${R.fehler.join(', ')}`, R.still.length && `Nicht begonnen: ${R.still.join(', ')}`].filter(Boolean).join('. ') || 'Nichts' : fehlt ? fehlt.text : 'Nichts', geste: R ? 'Den Rest der Entscheidung noch einmal ausführen' : jetzt ? `Als Nächstes: ${jetzt.titel}` : 'Nichts zu tun' } }
+  })
+  return { stufen: [{ ...kopf, text: kopf.text + (F.ohneSchicht ? ` ${zahl(F.ohneSchicht, 'Entscheidung nennt', 'Entscheidungen nennen')} keine Schicht.` : '') + mehrSatz(l.length - ZEILEN), leer: 'In den letzten Tagen wurde keine Schicht entschieden.' }], objekte }
+}
+
+/* Geschäftsführung: Kritisches einer abwesenden Person geht direkt an die Leitung (ville-passation/traeger.js#eilige, AU-10.C11). Der Vorgang bleibt bei EINEM Träger. */
+export function eilRaum({ matrix, ketten, eilige, wort = (p) => p }) {
+  const kopf = raum('eilt', 'Eilt, Zuständige fehlen', 'telefon', 'Kritische Aufgaben, deren zuständige Person heute abwesend ist. Sie warten nicht auf die Vertretung.', '')
+  if (!Array.isArray(matrix) || !Array.isArray(ketten)) return { stufen: [{ ...kopf, leer: NG }], objekte: [] }
+  const weg = matrix.filter((m) => m && m.abwesend === true && m.profil !== 'chefin' && m.profil !== 'lohn'), ng = matrix.filter((m) => m && m.abwesend == null).length
+  const objekte = weg.flatMap((m) => eilige(ketten, m.profil).map((e) => ({ id: 'eilt:' + e.id, art: 'ablauf', name: `${e.name}: ${e.schritt}`, stufe: 'eilt', zustand: 'blockiert', unter: `${wort(m.profil)} ist heute abwesend`, kurz: 'eilt', grund: m.vertretung ? `${wort(m.profil)} fehlt, Vertretung: ${wort(m.vertretung)}` : `${wort(m.profil)} fehlt, ohne Vertretung`, verantwortlich: 'Geschäftsführung', frist: null, stunden: null, bedingungen: [], weg: null, links: [], gesten: [],
+    fuenf: { geplant: `Schritt „${e.schritt}“ von ${wort(m.profil)}`, getan: 'Noch offen', beweise: 'Aufgabe mit Priorität kritisch, Person heute abwesend', fehlt: 'Jemand, der heute handelt', geste: 'Aufgabe heute selbst übernehmen oder zuweisen' } })))
+  return { stufen: [{ ...kopf, text: kopf.text + (ng ? ` Bei ${zahl(ng, 'Profil', 'Profilen')} ist die Abwesenheit nicht gelesen.` : '') + mehrSatz(objekte.length - ZEILEN), leer: 'Keine kritische Aufgabe liegt bei einer abwesenden Person.' }], objekte: objekte.slice(0, ZEILEN) }
+}
+
 /** Die Räume an das Haus der App hängen: die eigenen bleiben, wie sie sind, und behalten ihre Nummer. */
 export const mitPlus = (m, p) => (m && m.achse && p && p.stufen.length ? { ...m, achse: { ...m.achse, stufen: [...m.achse.stufen, ...p.stufen] }, objekte: [...L(m.objekte), ...p.objekte] } : m)
 export const zusammen = (...l) => ({ stufen: l.flatMap((x) => x.stufen), objekte: l.flatMap((x) => x.objekte) })

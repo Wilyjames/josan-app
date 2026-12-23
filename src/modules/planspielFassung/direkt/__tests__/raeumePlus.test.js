@@ -5,7 +5,9 @@ import { stufenVon } from '../../../planspiel1215/host/plan1222/wirtschaft/geldw
 import { wirkungTabelle } from '../../../planspiel1215/host/plan1222/wirtschaft/wirkung.js'
 import { bilanz, geschlosseneWochen } from '../../../planspiel1215/host/plan1222/ville-prognose/rueckblick.js'
 import { berlinMinuten, isoWoche, plusTage } from '../../../v2/kern/zeit.js'
-import { geldRaum, wirkungRaum, eingetroffenRaum, versprochenRaum, mitPlus, zusammen } from '../form/raeumePlus.js'
+import { geldRaum, wirkungRaum, eingetroffenRaum, versprochenRaum, schritteRaum, eilRaum, mitPlus, zusammen } from '../form/raeumePlus.js'
+import { faelleAus } from '../../../planspiel1215/host/plan1222/ville-passation/wirkung.js'
+import { eilige } from '../../../planspiel1215/host/plan1222/ville-passation/traeger.js'
 import { ding } from '../form/ding.js'
 import { teil } from '../teile/raeumePlus.js'
 import { teilFehler } from '../lauf.js'
@@ -53,6 +55,25 @@ describe('Versprochen und gehalten', () => {
   it('nicht gehalten steht vorn; nichts übernommen ist nicht nicht gelesen', () => {
     const r = versprochenRaum({ tage: 14, versprechen: { faelle: [f(), f({ id: '2', urteil: 'nicht', verloren: 450, geliefert: 0 })], zurueck: 0, lehren: [] } }); expect(r.objekte.map((o) => o.kurz)).toEqual(['0 Min. von 7 Std. 30 Min.', '7 Std. 30 Min. von 7 Std. 30 Min.'])
     expect(versprochenRaum({ tage: 14, versprechen: null }).stufen[0].leer).toBe('Nicht gelesen.'); expect(versprochenRaum({ tage: 14, versprechen: { faelle: [], lehren: [] } }).stufen[0].leer).toMatch(/keine Entscheidung/)
+  })
+})
+describe('Was aus der Entscheidung wurde', () => {
+  const e = (stand) => ({ id: '1', aktion: 'planspiel_geste', ts: '2026-12-21T09:00:00Z', ref: 'r1', nachher: 'ganz', details: { erwartetStunden: 7.5, schritte: [{ art: 'plan.ersatz', stand, fall: '21122026_0_1_0' }] } })
+  const S1 = { id: '21122026_0_1_0', datum: '2026-12-22', baustelle: 'Übung A', besetzt: true, stunden: 7.5, stufen: { 2: 'ja', 3: 'offen', 4: 'offen', 5: 'offen' }, bedingungen: { person_regel: 'ok' }, zeit: { von: '06:00', bis: '14:00' } }
+  it('sieben Schritte, jeder für sich; eine gelungene Eingabe beweist keine Arbeit', () => {
+    const r = schritteRaum({ faelle: faelleAus([e('erledigt')], { schichten: [S1], heute: '2026-12-22' }), baustellen: [{ id: 'b1', name: 'Übung A' }] }), o = r.objekte[0]
+    expect(o.weg.map((x) => [x.name, x.zustand])).toEqual([['Vorhergesagt', 'ja'], ['Übergeben', 'ja'], ['Angenommen', 'offen'], ['Besetzung geprüft', 'ja'], ['Gearbeitet', 'offen'], ['Nachweis angenommen', 'offen'], ['In Euro', 'ohne']]); expect(o.links).toEqual(['baustelle:b1']); expect(o.kurz).toBe('3 von 7 Schritten')
+  })
+  it('ein Schritt, der nicht ging, steht vorn; Verlauf nicht gelesen ist nicht leer', () => {
+    const o = schritteRaum({ faelle: faelleAus([e('fehler')], { schichten: [S1], heute: '2026-12-22' }) }).objekte[0]; expect(o.zustand).toBe('offen'); expect(o.fuenf.fehlt).toMatch(/^Nicht gegangen: Ersatz einsetzen/)
+    expect(schritteRaum({ faelle: null }).stufen[0].leer).toBe('Nicht gelesen.'); expect(schritteRaum({ faelle: faelleAus([], {}) }).stufen[0].leer).toMatch(/keine Schicht entschieden/)
+  })
+})
+describe('Eilt, Zuständige fehlen', () => {
+  const ketten = [{ kette: { id: 'k1', kontext: { folge: { modell: { name: 'Übungsablauf' } } } }, lage: [{ nr: 1, titel: 'Schritt 1', aufgabe: { besitzerRolle: 'qm', prioritaet: 'kritisch', status: 'offen' } }, { nr: 2, titel: 'Schritt 2', aufgabe: { besitzerRolle: 'qm', prioritaet: 'normal', status: 'offen' } }] }]
+  it('nur Kritisches, nur bei Abwesenden, einmal', () => {
+    const r = (abwesend) => eilRaum({ matrix: [{ profil: 'qm', abwesend, vertretung: 'verwaltung' }], ketten, eilige }); expect(r(true).objekte.map((o) => o.name)).toEqual(['Übungsablauf: Schritt 1']); expect(r(false).objekte).toEqual([]); expect(r(null).stufen[0].text).toContain('nicht gelesen')
+    expect(eilRaum({ matrix: null, ketten, eilige }).stufen[0].leer).toBe('Nicht gelesen.')
   })
 })
 describe('der Teil', () => {
