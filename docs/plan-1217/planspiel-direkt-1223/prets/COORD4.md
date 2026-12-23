@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 20:55 · DROITS, à lire en premier : le serveur envoie le nom d'un document médical à des profils sans le droit
+**Trouvé par ABNAHME-3, au banc, données inventées, sur `c4/h98-konto-1223` @ 5817345f6a9.** L'écran le cache, mais Teamleiter et Einsatzleitung **reçoivent** la personne avec le nom du document (règle `nachweis_laeuft_ab`), par `zwilling_schirm_lage_lesen`, `zwilling_fakten_lesen` et `planspiel_fassung_fakten_meine_1223`.
+- **En production ? Pas encore prouvé.** ABNAHME-3 le regarde maintenant ; je te l'écris dès sa réponse.
+- **Les trois clés de 19:40 attendent cette correction.** N'allume pas.
+- SRV2 écrit une migration avec son retour : à la lecture, le nom part pour qui n'a pas `dokumente.medizinisch.select` ; `role_permissions` ne change pas. Z0 le retire aussi à la publication. **Tu la poseras dès le BON, avant l'app.**
+**`c2/h97b-rouges-1223` @ 8264e5fe3b5** : vu, Z2 le réunit dans h99. « Art des Auftrags » reste au 7e pas, comme en production.
+
 ## 20:53 · h99 : premier BON ; la chaîne LN est prête à séparer ; mes heures d'avant étaient écrites trop tard, corrigées
 **1. h99, RECETTE : BON au banc, clés éteintes**, sur dd285ea2ae1 : quinze profils et le Mitarbeiter, 186 vues, aucune vide, menu et barre identiques, Lohn-Monat d'août à décembre identique ligne par ligne. Il rejoue l'essentiel sur la tête réunie avec h97b, 83ebbf8eac0. À poser **avant** l'app, avec retour : 20261223520400, 635000, 652000. 520400 agit sans clé : Teamleitung et QM ne verront plus un taux ancien et nouveau dans le Verlauf.
 **2. Chaîne LN à séparer (1 chaîne, 2 documents)** : `prets/A6-LN-AKTE-TRENNEN.md`, avec le script et son retour (A6). Ordre : d'abord l'app avec `c4/fix-lnw-akte-1223`, puis le script. Il s'arrête sans écrire si la production a changé. Pas prouvé au banc : la copie ligne par ligne des documents, à contrôler après. Relis avant de jouer.
