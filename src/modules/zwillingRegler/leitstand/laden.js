@@ -11,7 +11,7 @@
 // ============================================================
 import { useEffect, useState } from "react"; import { periodeJetonAn, jetonKasse, periodeStand, periodeWert } from "../../../lib/hotfixPeriode1215.js";   /* HOTFIX 15.12 hotfix:periode_jeton_1215 (R28) : AUS, rien */
 import { leitstandAn, fristenWirkenAn } from "./schalter.js"; import { kontoOhneAkteAn, kontoOhneAkteLesen, KONTO_OHNE_AKTE_PROFILE } from "../../verwaltung/kontoOhneAkte1214.js";
-import { lesungFertig } from "../../../lib/lesungVollstaendig1222.js"; import { useLesungVollstaendig } from "../../../lib/useLesungVollstaendig1222.js";   // C2-PLAN-QUELLEN 1222 (fix:lesung_vollstaendig_1222, AUS : le même objet)
+import { ketteLnSchirmAn, wochenMitLnSchirm } from "../../ln/ketteLnSchirm1223.js"; import { lesungFertig } from "../../../lib/lesungVollstaendig1222.js"; import { useLesungVollstaendig } from "../../../lib/useLesungVollstaendig1222.js";   // C2-PLAN-QUELLEN 1222 (fix:lesung_vollstaendig_1222, AUS : le même objet)
 import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
 import { messungAn } from "../messung/schalter.js"; import { messungProfil } from "./reglerMessung.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
 import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
@@ -169,6 +169,16 @@ async function lnVersandLesen() {
   return error || !Array.isArray(data) ? null : data.map((x) => ({ projekt_key: String(x.projekt_key), aktiv: x.aktiv === true, plan: x.plan && typeof x.plan === "object" ? x.plan : {} }));
 }
 
+/** K2 23.12 : la croix LN de chaque jour d'après l'écran LN (ses trois lectures : LN, Stammdaten, Dokumente). Une des deux dernières tombée : sans elle. */
+async function wochenNachLnSchirm(weeks, lnState, sGet) {
+  const still = (p) => p.catch(() => null);
+  const [stamm, dokumente] = await Promise.all([still(sGet("app:stammdaten", null)), still((async () => {
+    const [{ queryClient }, { dokumenteListeAbfrage }] = await Promise.all([import("../../../data/queryClient.js"), import("../../../lib/dokument/listenLeser.js")]);
+    return queryClient.fetchQuery(dokumenteListeAbfrage());
+  })())]);
+  return wochenMitLnSchirm(weeks, lnState, stamm, Array.isArray(dokumente) ? dokumente : null);
+}
+
 /**
  * Tout ce que lit le Leitstand complet. `porten`, `lesen` : bancs et scène.
  * → { weeks, lnState, istState, projekte, lvMeldungen, soll, historie, fristen, quellen, stand }
@@ -219,8 +229,9 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
     } catch { lvMeldungen = null; }
   }
   const f2b = vorab && vorab.f2b ? await vorab.f2b : await f2bQuellenLesen(profil, { weeks: Array.isArray(weeks) ? weeks : null, lv, sGet }).catch(() => ({}));   // lot F2B
+  const wochenLn = Array.isArray(weeks) && lnState && typeof lnState === "object" && ketteLnSchirmAn() ? await wochenNachLnSchirm(weeks, lnState, sGet) : weeks;   // K2 23.12 (fix:kette_ln_schirm_1223, AUS : les semaines lues)
   return lesungFertig({
-    weeks: Array.isArray(weeks) ? weeks : null,
+    weeks: Array.isArray(wochenLn) ? wochenLn : null,
     lnState: lnState && typeof lnState === "object" ? lnState : null,
     istState: nurFreigabeStatus(ist),
     wahr,
