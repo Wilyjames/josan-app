@@ -748,7 +748,7 @@
    ]
   },
   "src/modules/bestaetigung/zellnameFiche.js": {
-   "lignes": 120,
+   "lignes": 130,
    "tranches": [
     [
      1,
@@ -757,8 +757,8 @@
     ],
     [
      55,
-     120,
-     "ficheNameVon (compte qui répond pour lui, sinon app:stammdaten), ficheFelder, zellEintrag et mitFicheEintrag (fusion cellule + fiche, Schicht par Schicht la réponse la plus récente, à égalité la cellule). Lecture seule, ne lève jamais. · Nachgelesen 23.12 (Diff seit 3ad4ba9ac80): TEMPO 1223 : pendant un passage (ficheLauf, posé par weekEinsaetze, code d'un seul tenant), ficheKeys relève une seule fois par carte les clés zelleFiche, dans le même ordre ; hors passage, Object.keys comme avant ; sans aucune clé, mitFicheEintrag rend la base. Lecture seule."
+     130,
+     "ficheNameVon (compte qui répond pour lui, sinon app:stammdaten), ficheFelder, zellEintrag et mitFicheEintrag (fusion cellule + fiche, Schicht par Schicht la réponse la plus récente, à égalité la cellule). Lecture seule, ne lève jamais. · Nachgelesen 23.12 (Diff seit 3ad4ba9ac80): TEMPO 1223 : pendant un passage (ficheLauf, posé par weekEinsaetze, code d'un seul tenant), ficheKeys relève une seule fois par carte les clés zelleFiche, dans le même ordre ; hors passage, Object.keys comme avant ; sans aucune clé, mitFicheEintrag rend la base. Lecture seule. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1033,7 +1033,7 @@
     [
      434,
      542,
-     "Page MaHeute : `vorgabe` réservé au seed DEV ; absences accordées masquent la Schicht ; filtre des lignes déjà en carte ; Fahrgemeinschaft lue (useQuery) ; Dein Stand derrière maEinfachAn, v2TerrainHeld, MeinZwillingPlatz et GespraechTermin en imports statiques AUS=null ; « Ab morgen » le dimanche via getDay() de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Page MaHeute : `vorgabe` réservé au seed DEV ; absences accordées masquent la Schicht ; filtre des lignes déjà en carte ; Fahrgemeinschaft lue (useQuery) ; Dein Stand derrière maEinfachAn, v2TerrainHeld, MeinZwillingPlatz et GespraechTermin en imports statiques AUS=null ; « Ab morgen » le dimanche via getDay() de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

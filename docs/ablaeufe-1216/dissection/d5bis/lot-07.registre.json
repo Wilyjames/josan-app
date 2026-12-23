@@ -116,7 +116,7 @@
     [
      1,
      125,
-     "Reiter Schwellen des Reglers: liest P.ziel je Modell, berechnet schwellenVorschlaege; Übernehmen ruft vorschlagUebernehmen (P.fristSetzen/P.sollSetzen, Server prüft GF/Admin, Verlauf zwilling_regler_verlauf); Verwerfen nur localStorage; darf aus daten.darf_regeln; keine Autonomiestufe gelesen, Lernen immer nur Vorschlag mit Ja."
+     "Reiter Schwellen des Reglers: liest P.ziel je Modell, berechnet schwellenVorschlaege; Übernehmen ruft vorschlagUebernehmen (P.fristSetzen/P.sollSetzen, Server prüft GF/Admin, Verlauf zwilling_regler_verlauf); Verwerfen nur localStorage; darf aus daten.darf_regeln; keine Autonomiestufe gelesen, Lernen immer nur Vorschlag mit Ja. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -436,12 +436,12 @@
     [
      1,
      52,
-     "Kopf, Importe (ketteVoll, sollJeGliederVoll, leitstandPorten, monatsTempo/sollKaskade/monatsLernen), Schalter zwilling:q5_t7_1213 über schalterAn, Formatierer Stunden/Prozent/Punkte, Quellen- und Arttexte sowie CSS der Karte Monat/Soll-Kaskade/Monatsschleife. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert."
+     "Kopf, Importe (ketteVoll, sollJeGliederVoll, leitstandPorten, monatsTempo/sollKaskade/monatsLernen), Schalter zwilling:q5_t7_1213 über schalterAn, Formatierer Stunden/Prozent/Punkte, Quellen- und Arttexte sowie CSS der Karte Monat/Soll-Kaskade/Monatsschleife. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      53,
      171,
-     "TempoKarteAnsicht rechnet aus Leitstand-Daten Monatstempo, Soll-Kaskade (Unternehmen, Projekt, Tag, Schicht) und Monatslernen; einzige Schreibgeste uebernehmen ruft P.sollSetzen (ziel gesamt, geste ersetzen, RPC zwilling_leitstand_soll_setzen) nur wenn darf; Vorschlag nie selbst angewendet, keine Autonomiestufe gelesen; TempoKarte nur bei Schalter an. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert."
+     "TempoKarteAnsicht rechnet aus Leitstand-Daten Monatstempo, Soll-Kaskade (Unternehmen, Projekt, Tag, Schicht) und Monatslernen; einzige Schreibgeste uebernehmen ruft P.sollSetzen (ziel gesamt, geste ersetzen, RPC zwilling_leitstand_soll_setzen) nur wenn darf; Vorschlag nie selbst angewendet, keine Autonomiestufe gelesen; TempoKarte nur bei Schalter an. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -506,12 +506,12 @@
     [
      1,
      97,
-     "Reiter Einstellen: ZielElement schreibt Soll eines Glieds über LP.sollSetzen (zwilling_leitstand_soll_setzen) nach Eingabe 0-100 Prozent; VertretungElement schreibt per vertretungSetzen (profil, vertretung); StufeElement zeigt nur min-max der Autonomiestufen und wechselt zum Reiter autonomie; Traeger zeigt Titulare oder Kontenzahl."
+     "Reiter Einstellen: ZielElement schreibt Soll eines Glieds über LP.sollSetzen (zwilling_leitstand_soll_setzen) nach Eingabe 0-100 Prozent; VertretungElement schreibt per vertretungSetzen (profil, vertretung); StufeElement zeigt nur min-max der Autonomiestufen und wechselt zum Reiter autonomie; Traeger zeigt Titulare oder Kontenzahl. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      98,
      147,
-     "EinstellenPremium liest Leitstand-Daten, P.autonomieLesen (zwilling_autonomie_lesen) und LP.titulare, berechnet einstellZeilen je Profil mit maximal drei Elementen; Schreiben nur wenn daten.darf_regeln (Geschäftsführung); Stufe wird hier nur angezeigt, nicht gesetzt."
+     "EinstellenPremium liest Leitstand-Daten, P.autonomieLesen (zwilling_autonomie_lesen) und LP.titulare, berechnet einstellZeilen je Profil mit maximal drei Elementen; Schreiben nur wenn daten.darf_regeln (Geschäftsführung); Stufe wird hier nur angezeigt, nicht gesetzt. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -946,12 +946,12 @@
     [
      1,
      47,
-     "Kopf und Leiter-Komponente der Selbstständigkeit: fünf Stufenknöpfe je Katalogzeile mit Zuständen erreicht/aktuell/nächste/gesperrt; gesperrt über z.grenze (Obergrenze vom Server, Lohn bei 1), über Stufe 2 erst mit Verlauf (verlauf.erlaubt) und Stufe 5 nur bei stufe5Frei; Knopf ruft setze nur wenn darf."
+     "Kopf und Leiter-Komponente der Selbstständigkeit: fünf Stufenknöpfe je Katalogzeile mit Zuständen erreicht/aktuell/nächste/gesperrt; gesperrt über z.grenze (Obergrenze vom Server, Lohn bei 1), über Stufe 2 erst mit Verlauf (verlauf.erlaubt) und Stufe 5 nur bei stufe5Frei; Knopf ruft setze nur wenn darf. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      48,
      130,
-     "AutonomiePremium liest P.autonomieLesen (RPC zwilling_autonomie_lesen), useNetzStufen (zweite Skala Netz mit Quelle) und useStufe5; Verteilung der Zeilen auf Stufen, Filter/Suche; setze schreibt P.autonomieSetzen({id,stufe}) = RPC zwilling_autonomie_setzen plus Verlauf, nur wenn d.darf_autonomie (Geschäftsführung); zeigt Verlauf 4 Wochen ausgeführt/korrigiert/Fehler; Stufe5Zeile für Grenzen."
+     "AutonomiePremium liest P.autonomieLesen (RPC zwilling_autonomie_lesen), useNetzStufen (zweite Skala Netz mit Quelle) und useStufe5; Verteilung der Zeilen auf Stufen, Filter/Suche; setze schreibt P.autonomieSetzen({id,stufe}) = RPC zwilling_autonomie_setzen plus Verlauf, nur wenn d.darf_autonomie (Geschäftsführung); zeigt Verlauf 4 Wochen ausgeführt/korrigiert/Fehler; Stufe5Zeile für Grenzen. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -961,7 +961,7 @@
     [
      1,
      119,
-     "Reiter Fristen: fristenZeilen aus daten.fristen, Formular Sorte/Element/Reichweite (Firma/Projekt/Profil)/Wert/Einheit ohne Select, Schutz zielOhneHebelGrund, FristRejeu (q2) und FristDurchspielen vor dem Speichern; setzen schreibt P.fristSetzen (RPC zwilling_frist_setzen plus Verlauf) bzw. null für Standard; nur wenn darf_regeln; Frist wirkt laut Text sofort in Abläufen."
+     "Reiter Fristen: fristenZeilen aus daten.fristen, Formular Sorte/Element/Reichweite (Firma/Projekt/Profil)/Wert/Einheit ohne Select, Schutz zielOhneHebelGrund, FristRejeu (q2) und FristDurchspielen vor dem Speichern; setzen schreibt P.fristSetzen (RPC zwilling_frist_setzen plus Verlauf) bzw. null für Standard; nur wenn darf_regeln; Frist wirkt laut Text sofort in Abläufen. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -971,12 +971,12 @@
     [
      1,
      90,
-     "GliedZeile: Ist gegen Soll je Kettenglied mit Balken, Trend, Erreichbar, Marken nie erreicht/enger möglich, Querwirkung, Stellschrauben aus GLIED_PARAMETER mit geltender Frist (fristGefunden), WirktAuf gemessen (q6) und HebelRejeu; Knopf Frist einstellen wechselt nur zum Fristen-Reiter."
+     "GliedZeile: Ist gegen Soll je Kettenglied mit Balken, Trend, Erreichbar, Marken nie erreicht/enger möglich, Querwirkung, Stellschrauben aus GLIED_PARAMETER mit geltender Frist (fristGefunden), WirktAuf gemessen (q6) und HebelRejeu; Knopf Frist einstellen wechselt nur zum Fristen-Reiter. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      91,
      181,
-     "GesamtKarte schreibt Gesamt-Soll über leitstandPorten().sollSetzen (zwilling_leitstand_soll_setzen, ziel gesamt) nur wenn ls.soll.darf_regeln; GliederPremium liest Leitstand-Daten, berechnet gliederZiele/gesamtZiel/Engpass, Karte Jetzt zuerst mit stärkstem Hebel, Kette auf einen Blick, WeitereStellschrauben; Q6-Importe am Dateiende."
+     "GesamtKarte schreibt Gesamt-Soll über leitstandPorten().sollSetzen (zwilling_leitstand_soll_setzen, ziel gesamt) nur wenn ls.soll.darf_regeln; GliederPremium liest Leitstand-Daten, berechnet gliederZiele/gesamtZiel/Engpass, Karte Jetzt zuerst mit stärkstem Hebel, Kette auf einen Blick, WeitereStellschrauben; Q6-Importe am Dateiende. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -996,12 +996,12 @@
     [
      1,
      69,
-     "Kopf, Importe und Ergebnisanzeigen: ErsatzErgebnis vergleicht Katalogzeilen ohne Empfänger und Profillast vorher/nachher (ersatzVergleich), FristErgebnis vergleicht verspätete Schritte (fristVergleich); reine Anzeige. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R : import farbeAn ; data-zp-ab sur le scénario choisi seulement si farbeAn() (AUS : rien). Ansicht nur."
+     "Kopf, Importe und Ergebnisanzeigen: ErsatzErgebnis vergleicht Katalogzeilen ohne Empfänger und Profillast vorher/nachher (ersatzVergleich), FristErgebnis vergleicht verspätete Schritte (fristVergleich); reine Anzeige. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R : import farbeAn ; data-zp-ab sur le scénario choisi seulement si farbeAn() (AUS : rien). Ansicht nur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      70,
      151,
-     "SzenarienPremium Logik: planFragen ruft P.uebernehmen(id,false) für Rückfrage, planUebernehmen ruft P.uebernehmen(id,true), bei neue_baustelle projektVorlageSetzen und Navigation zu Projekte, sonst aktionenAnwenden schreibt Wochenplan (writeWeekZusammengefuehrt) und P.angewendet; Ersatz-Simulation P.vorschau vertretung, speichern als Übung oder Entwurf (Entwurf nur darf); A/B-Nachspielen; Kopfkarte."
+     "SzenarienPremium Logik: planFragen ruft P.uebernehmen(id,false) für Rückfrage, planUebernehmen ruft P.uebernehmen(id,true), bei neue_baustelle projektVorlageSetzen und Navigation zu Projekte, sonst aktionenAnwenden schreibt Wochenplan (writeWeekZusammengefuehrt) und P.angewendet; Ersatz-Simulation P.vorschau vertretung, speichern als Übung oder Entwurf (Entwurf nur darf); A/B-Nachspielen; Kopfkarte. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      152,
@@ -1026,7 +1026,7 @@
     [
      1,
      60,
-     "Kopf und Konstanten des Vergleichs: Szenarioarten ausfall_personal/plan_baustelle/vertretung, neue_baustelle (q2), einstellung/gemischt/ereignis (q6), FEHLER_GRUND inklusive Vorschuss nur GF/Lohnbüro und n3_fehlt, teilHinweis, Wertvorschläge, bereit-Prüfung je Art."
+     "Kopf und Konstanten des Vergleichs: Szenarioarten ausfall_personal/plan_baustelle/vertretung, neue_baustelle (q2), einstellung/gemischt/ereignis (q6), FEHLER_GRUND inklusive Vorschuss nur GF/Lohnbüro und n3_fehlt, teilHinweis, Wertvorschläge, bereit-Prüfung je Art. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      61,
@@ -1036,7 +1036,7 @@
     [
      173,
      330,
-     "VergleichPremium: liest Leitstand-Daten, nächste Woche, Unterkünfte/Stammdaten/Regeln per sGet (q6), rechnet je Seite lokal simulieren, P.vorschau (vertretung, ereignis), hebelRejeu oder simulierenGemischt, vergleicht; planSpeichern/neuSpeichern schreiben P.speichern Entwurf mit Aktionen (nur darf_regeln und q6); Ereignis-Vorschau zeigt Kette und Startmodus; Durchspielen selbst schreibt nichts."
+     "VergleichPremium: liest Leitstand-Daten, nächste Woche, Unterkünfte/Stammdaten/Regeln per sGet (q6), rechnet je Seite lokal simulieren, P.vorschau (vertretung, ereignis), hebelRejeu oder simulierenGemischt, vergleicht; planSpeichern/neuSpeichern schreiben P.speichern Entwurf mit Aktionen (nur darf_regeln und q6); Ereignis-Vorschau zeigt Kette und Startmodus; Durchspielen selbst schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }

@@ -740,7 +740,7 @@
     {
       "id": "ma-profil.fotoAendern",
       "titre_de": "Profilfoto ändern",
-      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:332", "src/modules/ma-profil/ProfilMaquette.jsx:335"],
+      "appels": ["src/modules/ma-profil/profilWarten.js:12", "src/modules/ma-profil/ProfilMaquette.jsx:332", "src/modules/ma-profil/ProfilMaquette.jsx:335"],
       "ecrit": [{"art": "kv", "cible": "foto:<maId>"}],
       "ecran": "Profil › PROFILFOTO — src/modules/ma-profil/ProfilMaquette.jsx:474",
       "bouton": "Foto ändern",
@@ -754,7 +754,7 @@
     {
       "id": "ma-profil.fotoEntfernen",
       "titre_de": "Profilfoto entfernen",
-      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:342"],
+      "appels": ["src/modules/ma-profil/profilWarten.js:12", "src/modules/ma-profil/ProfilMaquette.jsx:342"],
       "ecrit": [{"art": "kv", "cible": "foto:<maId>"}],
       "ecran": "Profil › PROFILFOTO — src/modules/ma-profil/ProfilMaquette.jsx:490",
       "bouton": "Ja, entfernen",
@@ -972,7 +972,7 @@
     {"id": "ma.pushTest", "appels": ["src/modules/ma/MaPlan.jsx:343", "src/modules/ma/MaPlan.jsx:351", "src/modules/ma/MaPlan.jsx:352"], "raison": "Push-Abo des Geräts und Testnachricht — Geräteeinstellung"},
     {"id": "ma.icsLaden", "appels": ["src/modules/ma/MaPlan.jsx:436"], "raison": "Kalender (.ics) lokal herunterladen — nichts wird gespeichert"},
     {"id": "ma-profil.pushSchalten", "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:358", "src/modules/ma-profil/ProfilMaquette.jsx:359"], "raison": "Push-Abo an/aus — Geräteeinstellung"},
-    {"id": "ma-profil.nichtStoeren", "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:375"], "raison": "Präferenz « Nicht stören » (RPC nicht_stoeren_setzen) — Zustellungseinstellung, kein Geschäftsvorgang"},
+    {"id": "ma-profil.nichtStoeren", "appels": ["src/modules/ma-profil/profilWarten.js:14", "src/modules/ma-profil/ProfilMaquette.jsx:375"], "raison": "Präferenz « Nicht stören » (RPC nicht_stoeren_setzen) — Zustellungseinstellung, kein Geschäftsvorgang"},
     {"id": "ma-profil.anzeige", "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:370", "src/modules/ma-profil/ProfilMaquette.jsx:371", "src/modules/ma-profil/ProfilMaquette.jsx:648", "src/modules/ma-profil/ProfilMaquette.jsx:655", "src/modules/ma-profil/ProfilMaquette.jsx:657", "src/modules/ma-profil/ProfilMaquette.jsx:662"], "raison": "Anzeige-Präferenz (Thema, Schriftgröße, Schriftart) auf diesem Gerät"},
     {"id": "ma-profil.aenderungVorlage", "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:557"], "raison": "Lokaler Vorlage-Relais für den sonstigen Antrag (Entwurf), öffnet nur das Formular"},
     {"id": "ma-design.lageAufGemerkt", "appels": ["src/modules/ma-design/DeineLage.jsx:37"], "raison": "localStorage: Karte « Deine Lage » auf/zu (Anzeige-Präferenz)"},
