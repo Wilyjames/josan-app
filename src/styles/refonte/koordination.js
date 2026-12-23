@@ -23,13 +23,6 @@ export const REFONTE_KOORDINATION_CSS = `
 /* ---- 1 · LE CADRE : les sections empilées, sans double marge ---- */
 .ko-schirm{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
 .ko-schirm>.sec,.ko-schirm>section.sec{margin-bottom:0}
-/* 23.12 · CSS-BUERO : la bande du Zwilling (posée dessous par order) et la carte « Meine Aufgaben » collaient à ce qui précède ;
-   le repère de lieu et le nom du service se lisent sur une ligne ; une note ne colle plus au bouton ni au cadre qui suit. */
-@media (min-width:621px){
- .content>.ko-schirm,.content>.aufg,:has(>.ko-schirm)>.ko-schirm{margin-bottom:var(--sp-4)}
- .ko-schirm .sec-b>.hint+div,[data-anker="todo.erinnerungen"] .sec-b>.hint+*{margin-top:10px}
-}
-.aufg .aufg-z-meta .td-ic{display:inline-flex;vertical-align:-.15em;margin-right:4px}
 
 /* ---- 2 · LA CARTE (canvas .card) ---- */
 .ko-schirm .sec{background:var(--flaeche);border:1px solid var(--linie);
@@ -228,6 +221,13 @@ export const REFONTE_KOORDINATION_CSS = `
  .shell .ko-schirm .kf-lt-betraege>.kf-lt-b,.shell .ko-schirm .kpis>.kpi,.shell .aufg ~ .kf-lt .kf-lt-betraege>.kf-lt-b{flex-basis:calc(50% - 1px)}
 }
 /* ---- fin ANKER-css-seite-koordination ---- */
+/* 23.12 · CSS-BUERO : la bande du Zwilling (posée dessous par order) et la carte « Meine Aufgaben » collaient à ce qui précède ;
+   le repère de lieu et le nom du service se lisent sur une ligne ; une note ne colle plus au bouton ni au cadre qui suit. */
+@media (min-width:621px){
+ .content>.ko-schirm,.content>.aufg,:has(>.ko-schirm)>.ko-schirm{margin-bottom:var(--sp-4)}
+ .ko-schirm .sec-b>.hint+div,[data-anker="todo.erinnerungen"] .sec-b>.hint+*{margin-top:10px}
+}
+.aufg .aufg-z-meta .td-ic{display:inline-flex;vertical-align:-.15em;margin-right:4px}
 /* 23.12 · CSS-BUERO : « Digitaler Zwilling », dix tuiles sur une ligne : « Entscheidungen » sortait de la sienne à 1440 ; chaque tuile garde au moins son mot. (tagesbericht.js est gardé à l'octet.) */
 @media (min-width:1180px){
  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale.zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{grid-template-columns:repeat(10,minmax(min-content,1fr))}
