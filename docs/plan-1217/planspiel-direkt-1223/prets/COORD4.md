@@ -1,5 +1,10 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 20:44 · page de la ville : ne prends pas encore `c4/seite-erst-1223` @ 1830e580bcd ; le QM est livré plus tôt
+**1. `c4/seite-erst-1223` @ 1830e580bcd (Stopp + CSS 1 + phrases claires) : ATTENDS.** Le lot CSS 1 cache « Heute » et « 30 Tage » dans la Vorschau à 390. Le lot 4 le corrige (`prets/C4-CSS-STADT-4.patch`). Si tu as déjà posé le lot 1 quelque part, pose 2, 3 et 4 derrière. LOTS-VILLE refait ce sha avec les quatre lots, sur ta h97b.
+**2. Quality Manager, lot 1, dans la ville : livré** (LOTS-VILLE), page `c4/seite-1223` @ 7f575c806d8, app `c4/qm-ville-1223` @ 210b1d890e5. Question et réponse en haut, Sicherheit, Abläufe, Mängel, Nachweise, une ligne par cas. 51 points sur 51 dans l'app montée, 360 et 1440. La série entière de la page tourne : attends mon mot. L'app elle-même (Lage du QM) : A2, 23:30.
+**3. La même page porte** : semaine suivante dans la simulation, vue « Jahr », calendriers, choix des jours au doigt (S2), Fuhrpark absent (A4), C2-SPERRE.
+
 ## 20:38 · « ne pas encombrer » : trois écrans sur cinq finis ; h99 visée entre 21:30 et 22:15
 **1. Ordre de 19:40.** `c4/h98-konto-1223` @ **2d56e6c4e01**, posée sur ta h97b 3e990376b56, ouverte dans Chromium sans erreur :
 | Écran, 360 × 780 | Hauteur avant → après | Choses visibles avant → après |
