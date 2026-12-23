@@ -157,7 +157,7 @@ describe("① le mois d'une semaine à cheval — deux réponses pour un seul fa
       .toContain("if(dd&&monthKey(dd)===mk");
     expect(APP_SRC, "l.8044 — l'agrégat mensuel aussi").toContain("const k=monthKey(e.date);");
     expect(APP_SRC, "…et c'est bien un budget mensuel qui lit la première")
-      .toContain("const budget=+sd.fuelBudget||0;");
+      .toContain("budget=+sd.fuelBudget||budgetStd;");   // 23.12.2026 (standardwerte:rechnen_1223, 359d3961dff) : sans budget saisi, le Standardwert du même mois ; clé AUS : 0, comme avant
   });
 
   it("ce n'est pas un cas de laboratoire : 2026 porte cinq de ces semaines", () => {

@@ -57,6 +57,19 @@ describe("③ la feuille", () => {
   });
 });
 
+/** f22dbf46ff9 (zwilling:nach_planspiel_1223, 23.12.2026) : « Mein digitaler Zwilling » ouvert depuis Plan, Stunden ou Team ouvre Heute derrière la feuille. */
+const STAND_AUF = [
+  "import { zwillingNeuAn } from \"../zwillingNeu/kern/schalter.js\"; import { MeinStandZeile, MeinStandInhalt } from \"../zwillingMa/Einstieg.jsx\"; import { maErweitertAn, maZwillingSichtbarAn, MZ_TITEL, MZ_OEFFNEN } from \"../zwillingMa/schalter.js\";   // M3 08.12 : jumeau étendu MA (zwilling:ma_erweitert_1208 ; AUS : null, rien chargé)",
+  "  // Z0 23.12 (zwilling:nach_planspiel_1223 ; AUS : comme hier) : la liste de cette feuille est CELLE que Heute calcule. Ouverte depuis Plan, Stunden ou Team, elle",
+  "  // attendait pour toujours : Heute n'était pas monté. Il s'ouvre donc derrière la feuille, par la porte que la coque donne déjà (sans entrée de plus à ce geste).",
+  "  const standAuf = () => {",
+  "    const q = zwillingNeuAn() && tab !== \"heute\" && lageQuelle ? lageQuelle() : null;",
+  "    if (!q || !q.onDimension) { setStandBlatt(true); return; }",
+  "    q.onDimension(\"heute\"); setTimeout(() => setStandBlatt(true), 60);   // l'adresse d'abord, la feuille ensuite : le Retour ferme la feuille",
+  "  };",
+  "      <MeinStandZeile nurLesen={nurLesen} Ic={Ic} onOeffnen={() => { zu(); standAuf(); }} />"
+];
+
 describe("④ montage", () => {
   it("legacy/App.jsx : seulement les 6 lignes sans emoji ; MaKopfTor.jsx (en-tête MA) : 6 lignes complétées contre h88, aucune ajoutée", () => {
     const git = (args) => execFileSync("git", args, { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
@@ -69,8 +82,9 @@ describe("④ montage", () => {
     const num = git(["diff", "--numstat", "dbfa2a166c2", "--", "src/modules/ma-design/MaKopfTor.jsx"]).trim();
     expect(num).not.toBe("");
     const [plus, moins] = num.split(/\s+/).map(Number);
-    expect([plus, moins]).toEqual([6, 6]);   // 2 lignes de P7b, 2 de P8 (css:v2_titel_normal_ma_1222), 2 de MA-TELEFON (app:installieren_menue_1223 : import, fin de la ligne « Frag Josan »)
+    expect([plus, moins]).toEqual([15, 8]);   // + f22dbf46ff9 (23.12) : 2 lignes complétées, 7 ajoutées, nommées mot pour mot dans STAND_AUF
+      // 2 lignes de P7b, 2 de P8 (css:v2_titel_normal_ma_1222), 2 de MA-TELEFON (app:installieren_menue_1223 : import, fin de la ligne « Frag Josan »)
     const neu = git(["diff", "-U0", "dbfa2a166c2", "--", "src/modules/ma-design/MaKopfTor.jsx"]).split("\n").filter((z) => z.startsWith("+") && !z.startsWith("+++"));
-    expect(neu.every((z) => /maKartenStil|titelMaCss|AppInstallieren/.test(z))).toBe(true); expect(neu.filter((z) => /AppInstallieren/.test(z)).length).toBe(2);
+    const rest = neu.filter((z) => !/maKartenStil|titelMaCss|AppInstallieren/.test(z)).map((z) => z.slice(1)); expect(rest).toEqual(STAND_AUF); expect(neu.filter((z) => /AppInstallieren/.test(z)).length).toBe(2);
   });
 });
