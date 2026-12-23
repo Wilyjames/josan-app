@@ -10,8 +10,12 @@ describe('Wer sitzt vor der Stadt', () => {
   it('nur die Leitung sieht andere Profile', () => {
     for (const p of ALLE_PROFILE) {
       const { k, darf } = ichVon(p);
-      if (p === 'chefin') expect(darf).toHaveLength(17); else if (p === 'master') { expect(darf).toHaveLength(16); expect(darf).not.toContain('gf'); } else expect(darf).toEqual([k]);
+      if (p === 'chefin' || p === 'master') expect(darf).toHaveLength(17); else expect(darf).toEqual([k]);
     }
+  });
+  it('Beträge wie in der App heute: alle für Geschäftsführung und Administrator, Tankgeld für jeden mit dem Bildschirm Kraftstoff', () => {
+    expect(ALLE_PROFILE.filter((p) => ichVon(p).geld).sort()).toEqual(['chefin', 'master']);
+    expect(ALLE_PROFILE.filter((p) => ichVon(p).tank).sort()).toEqual(['chefin', 'kraftstoff', 'lohn', 'master', 'qm', 'teamleiter']);
   });
   it('ein unbekanntes Profil wird nie zur Geschäftsführung', () => {
     for (const p of [undefined, null, '', 'mitarbeiter', 'constructor', 'gf']) expect(() => ichVon(p)).toThrow();
