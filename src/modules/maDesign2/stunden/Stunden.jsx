@@ -11,7 +11,7 @@
 //  Was die Maquette zeigt und der Server nicht liefert, oder was einen neuen
 //  Anschluss bräuchte, bleibt sichtbar und leer : MQ2_MANQUE_STUNDEN.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { stundenSchichtGehoert, stundenFiche, stundenSitzungMaId } from "./stundenNachFiche.js";   // n°38 (21.11)
+import { useEffect, useMemo, useState } from "react"; import { standHalten, standWieder } from "../../ma-design/standHerkunft.js"; import { stundenSchichtGehoert, stundenFiche, stundenSitzungMaId } from "./stundenNachFiche.js";   // n°38 (21.11)
 import { useBreit } from "../breit.js";
 import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
@@ -163,7 +163,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
     sGetStand("state:buero", []).then((r) => { if (ok) { setBueroU(Array.isArray(r.wert) ? r.wert : []); setUFehlt((f) => ({ ...f, buero: !!r.gefallen })); } }).catch(() => { if (ok) setUFehlt((f) => ({ ...f, buero: true })); });
     return () => { ok = false; };
   }, [vwMa.urlaubKonto]);
-  const [seg, setSeg] = useState("tag");
+  const [seg, setSeg] = useState(() => standWieder("stunden.seg", "tag"));
   const [tagId, setTagId] = useState(null);
   // T05 : sans la porte d'Antrag (`onMeldung`, App.jsx submit), sous la vue empruntée ou Schalter AUS → rien de neuf, aucune lecture de plus.
   const [meldungAn] = useState(() => !!onMeldung && !nurLesen && zeitMeldungAn());
@@ -191,7 +191,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const rows = useMemo(() => [...teil.geleistet.map((e) => zeile(e, heute)), ...teil.geplant.map((e) => zeile({ ...e, geplant: true }, heute))]
     .sort((a, b) => a.e.date - b.e.date), [teil, heute]);
   const monate = useMemo(() => monatsBereich(mkNow, [...teil.geleistet, ...teil.geplant].map((e) => monthKey(e.date))), [teil, mkNow]);   // 2c (Proprietaire 09.11) : précédent ET suivant, toujours (stunden/monate.js)
-  const [mon, setMon] = useState(mkNow);
+  const [mon, setMon] = useState(() => standWieder("stunden.mon", mkNow)); useEffect(() => { standHalten("stunden.seg", seg); standHalten("stunden.mon", mon); }, [seg, mon]);   // h98 : la feuille Zwilling fermée, le même mois
   const datenMonate = useMemo(() => [...new Set([mkNow, ...teil.imZeitraum.map((e) => monthKey(e.date))])], [teil, mkNow]);
   const zu = useGeschlosseneMonate(datenMonate);   // une requête par mois : seulement ceux qui ont des heures (comme avant), pas toute la suite
   const mi = monate.indexOf(mon);
