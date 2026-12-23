@@ -28,7 +28,7 @@ console.log(execFileSync('node', [FINAL + 'bauen.mjs'], { encoding: 'utf8' }).sp
 const FEST = new Map([...['Q', 'ST', 'I', 'IQ'].map((n) => [n, K[n]]), ['D1', J('echt/bau/haeuser.json')], ['KENN', J('echt/bau/kennung.json')], ['AS', globalThis.AS]])
 
 const GEWOLLT = [
-  [/^(ankunft|schicht\.bedingungen)/, 'neues Feld'], [/^schicht\.(obj|orte)/, 'Schicht einer anderen Woche: nicht das Ding der gleichen Nummer aus dieser Woche', (n) => n.quelle.gerechnetFuer.von !== K.montag],
+  [/^(ankunft|abfahrt|schicht\.bedingungen)/, 'neues Feld'], [/^schicht\.(obj|orte)/, 'Schicht einer anderen Woche: nicht das Ding der gleichen Nummer aus dieser Woche', (n) => n.quelle.gerechnetFuer.von !== K.montag],
   [/^stand$/, 'Lesezeit statt Bauzeit'], [/^uhr\.[0-6]\.1$/, 'Uhr folgt der Schicht statt 05:39'], [/^schicht\.personen\./, 'alle Personen der Schicht, nicht eine je Posten'],
   [/^optionen\.\d+\.(aktionen|handarbeit)/, 'echte Woche statt der leeren {tag:"x"} : die App kann den Schritt selbst eintragen'], [/^optionen\.\d+\.warum/, 'Rechenkern der App von heute nennt den Grund'],
 ]
@@ -65,6 +65,6 @@ if (alt) {
   for (const k of anders) { const w = GEWOLLT.find(([r, , wenn]) => r.test(k) && (!wenn || wenn(neu))); if (w) je[w[1]] = (je[w[1]] || 0) + 1; else offen.push(k) }
   console.log(`Gleich ${alle.size - anders.length}/${alle.size}, gewollt anders ${anders.length - offen.length}, unerklärt ${offen.length}`, JSON.stringify(je)); for (const k of offen) console.log('  anders:', k, a.get(k), '→', b.get(k))
 }
-console.log(JSON.stringify({ ms: z.ms, zweite, tabellen: [...bank.zaehl.tabellen], um: neu.quelle.um, schicht: neu.schicht.wann, uhr: neu.uhr.map((q) => q[1]).join(' '), optionen: neu.optionen.length, suche: neu.suche, nichtGelesen: neu.nichtGelesen }))
+console.log(JSON.stringify({ ms: z.ms, zweite, tabellen: [...bank.zaehl.tabellen], um: neu.quelle.um, schicht: neu.schicht.wann, uhr: neu.uhr.map((q) => q[1]).join(' '), optionen: neu.optionen.length, abfahrt: neu.abfahrt, suche: neu.suche, nichtGelesen: neu.nichtGelesen }))
 }
 fs.rmSync(WERK, { recursive: true, force: true }); await bank.zu(); process.exit(0)

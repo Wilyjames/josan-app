@@ -1,16 +1,19 @@
 import { describe, it, expect, vi } from 'vitest'
-import { bezugRechnen, kommende, personenIndex, teil, VORLAUF } from '../bauer/bew.js'
+import { abfahrtPruefen, bezugRechnen, kommende, personenIndex, teil, VORLAUF } from '../bauer/bew.js'
 import { teilFehler, laufen } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
 import { rechnen } from '../../../planspiel1215/host/plan1222/simkern/index.js'
 import { weltLesen } from '../../../planspiel1215/host/plan1222/simkern/lesen.js'
+import { fakten } from '../../../planspiel1215/host/plan1222/simkern/ereignisse.js'
+import { aktionenNachspielen } from '../../../planspiel1215/host/plan1222/simkern/nachspielen.js'
+import { gesamtPruefen } from '../../../v2/szenario/gesamt.js'
 import { berlinTeile } from '../../../v2/kern/zeit.js'
 import { kandidatPruefen, ENTSCHEIDUNG_PARAMETER_STANDARD as standard } from '../../../unterkunft/entscheidung.js'
 import { emptyBlock } from '../../../../lib/woche.js'
 import { leereZeile } from '../../../einsatzsteuerung/logic.js'
 vi.mock('../../../../lib/storage.js', async (orig) => ({ ...(await orig()), sGet: async () => null }))
 
-const M = { rechnen, weltLesen, berlinTeile, kandidatPruefen, standard }
+const M = { rechnen, weltLesen, berlinTeile, kandidatPruefen, standard, fakten, aktionenNachspielen, gesamtPruefen }
 const LEUTE = ['Alba Testmann', 'Bruno Beispiel', 'Cleo Probe', 'Dario Muster'].map((name, i) => ({ id: `erfunden-${i}`, name }))
 const ORTE = ['Musterstadt Gbf', 'Probeheim Strecke']
 /** Une semaine inventée : [bloc, jour, heures, [[fonction, personne]…]] */
@@ -55,6 +58,20 @@ describe('planspielFassung · direkt · bew (Bezugsminute)', () => {
     const o = { rang: 1, titel: 't', satz: 's', minutenGerettet: 1, minutenSicher: 0, lage: { stunden: {} }, handarbeit: [], warum: ['erfunden-3 (150)'], effekte: [], aktionen: [], schritte: [{ personId: 'erfunden-3', text: 'x' }, { fahrzeugId: 'f1', text: 'Fahrzeug' }, { personId: 'erfunden-3', text: 'Bett' }] }
     const b = bezugRechnen({ ...M, rechnen: (...a) => ({ ...rechnen(...a), optionen: [o] }) }, { stand: stand([W1]), D1, KENN, mitarbeiter: LEUTE, jetzt: um('2026-03-11T03:00') })
     expect(b.optionen[0].ma).toEqual([3]); expect(b.optionen[0].schritte).toHaveLength(3); expect(b.optionen[0].warum).toEqual(['{MA:3} (150)'])
+  })
+  it('eine Zusage ist keine Abfahrt: gesperrt, mit Grund, ohne Namen; ohne Fahrzeit nie offen', () => {
+    for (const j of ['2026-03-11T03:00', '2026-03-11T12:00', '2026-03-14T12:00']) { const b = bau(j); expect(b.abfahrt.offen).toBe(false); expect(b.abfahrt.gruende).toContainEqual(['Fahrt', 'Fahrzeit nicht gelesen']); expect(b.ankunft.belegt).toBe(false) }
+    expect(bau('2026-03-11T03:00').abfahrt.gruende[0]).toEqual(['Team', 'Kein Ersatz gefunden'])
+  })
+  it('jedes Urteil außer „bereit“ nennt sein Gebiet; „bereit“ lässt nur die Fahrzeit offen; ein nicht eingetragener Ersatz zählt', () => {
+    const D = { stand: {}, r: { gerechnetFuer: {}, optionen: [{ aktionen: [] }] }, ereignisse: [], id: 'e', montag: '', heute: '', aus: 'x' }
+    const mit = (domaene, zustand, team = 'y', abgelehnt = []) => abfahrtPruefen({ fakten: () => ({}), aktionenNachspielen: () => ({ stand: {}, abgelehnt }), weltLesen: () => ({ gelesen: true, welt: { personal: { zuteilungen: [{ engagementId: 'e', ressourceId: team }] }, fahrzeug: {}, betten: {}, material: {} } }), gesamtPruefen: () => ({ jeEngagement: [{ engagementId: 'e', zustand, domaene }] }) }, D).gruende
+    const gut = { zustand: 'bereit', gruende: [] }, F = ['Fahrt', 'Fahrzeit nicht gelesen']
+    expect(mit({ personal: gut, bett: null }, 'bereit')).toEqual([F])
+    expect(mit({ personal: gut, bett: { zustand: 'zu_bestaetigen', gruende: [{ code: 'BETT_NACHGEWIESEN', text: '2 von 3' }, { code: 'BETT_FEHLT', text: 'Kein Bett.' }] } }, 'zu_bestaetigen')).toEqual([['Bett', 'Kein Bett'], F])
+    expect(mit({ fahrzeug: { zustand: 'nicht_moeglich', gruende: [] } }, 'nicht_moeglich')).toEqual([['Fahrzeug', 'nicht möglich'], F])
+    expect(mit({ personal: gut }, 'bereit', 'x')[0][1]).toMatch(/noch nicht im Wochenplan/); expect(mit({ personal: gut }, 'bereit', 'y', [{}])[0][1]).toMatch(/noch nicht im Wochenplan/)
+    expect(abfahrtPruefen({}, { ...D, r: { optionen: [] } })).toEqual({ offen: false, zustand: null, gruende: [['Team', 'Kein Ersatz gefunden'], F] })
   })
   it('leere Woche: gesagt, nicht erfunden; ungelesener Plan: ein Fehler', () => {
     expect(bau('2026-03-20T12:00')).toEqual({ da: false, grund: 'In den gelesenen Wochen steht keine besetzte Schicht mehr bevor.' }); expect(() => bau('2026-03-11T03:00', { stand: null })).toThrow('nicht gelesen')
