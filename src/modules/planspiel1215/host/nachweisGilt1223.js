@@ -46,10 +46,11 @@ export function nachweisAus(weeks, roh, { mitarbeiter = null, maPlanbar, funktio
 export async function nachweisLesen({ weeks, mitarbeiter = null, ports = null } = {}) {
   if (!Array.isArray(weeks)) return null;
   try {
-    const P = ports || await Promise.all([import("../../../lib/storage.js"), import("../../../lib/leseFehler.js"), import("../../verwaltung/logic.js"), import("../../../lib/funktionen.js")])
-      .then(([S, F, V, K]) => ({ sGet: S.sGet, frisch: S.frischGelesen, fehler: F.leseFehlerFuer, regeln: { maPlanbar: V.maPlanbar, funktionenVon: V.funktionenVon, istMedizinisch: V.istMedizinisch, mitStandardFunktion: K.mitStandardFunktion } }));
+    const P = ports || await Promise.all([import("../../../lib/storage.js"), import("../../../lib/leseFehler.js"), import("../../verwaltung/logic.js"), import("../../../lib/funktionen.js"), import("../../verwaltung/medizinUrteil.js")])
+      .then(([S, F, V, K, M]) => ({ vorab: M.medizinVorab, sGet: S.sGet, frisch: S.frischGelesen, fehler: F.leseFehlerFuer, regeln: { maPlanbar: V.maPlanbar, funktionenVon: V.funktionenVon, istMedizinisch: V.istMedizinisch, mitStandardFunktion: K.mitStandardFunktion } }));
     const aus = { gefallen: null }, roh = await P.sGet(NACHWEIS_KEY, null, aus);
     if ((aus.gefallen && roh == null) || P.fehler(NACHWEIS_KEY) || !P.frisch(NACHWEIS_KEY)) return null;
-    return nachweisAus(weeks, roh, { mitarbeiter, ...P.regeln });
+    const rechne = () => nachweisAus(weeks, roh, { mitarbeiter, ...P.regeln });
+    return P.vorab ? await P.vorab(rechne) : rechne();   // pièces médicales masquées : on juge APRÈS le oui / non du serveur (medizinVorab), sinon tout serait « nicht gelesen »
   } catch { return null; }
 }

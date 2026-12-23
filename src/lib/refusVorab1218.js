@@ -169,6 +169,13 @@ export function vorabRuf(name, regel, ruf, opt = {}) {
 /** Le fil répond : son attente repart de zéro. */
 function fadenFrei(name, faden) { if (faden) ABGELEHNT.delete(marke(quellen(), name, faden)); }
 
+/** C2-VITESSE-SERVEUR (23.12.2026) : josan_lernen_garde — le profil demandé est l'un des profils DU COMPTE. Une vue empruntée (la direction dans l'app d'un
+ *  Mitarbeiter) demande pour « mitarbeiter » : refus certain. Vrai seulement si la clé est « an » et l'acteur connu. */
+export function fremdesProfil(profil) {
+  const q = quellen();
+  try { if (q.an() !== true) return false; const a = q.akteur(); return !!a && !!a.drole && !maSitzung(a) && !profileVon(a).includes(String(profil)); } catch { return false; }
+}
+
 /** Forme « supabase » : `ruf()` = `s.rpc(name, args)`, qui rend { data, error } ; le refus vorab a la même forme. */
 export function vorabRpc(name, regel, ruf, opt = {}) {
   const nein = (e) => ({ data: null, error: { code: "42501", message: e.message, vorab: true } });

@@ -107,7 +107,7 @@ export const bautagebuchRepository = Object.freeze({
   /** Sakra ou bureau : l'entrée du jour de cette Schicht (null s'il n'y en a pas encore). */
   schichtLesen: ({ weekTag, block, tag }) => rpc("bautagebuch_schicht_lesen", { p_week: weekTag, p_bi: block, p_d: tag }),
   /** Bureau : les entrées d'une période (ISO von/bis). */
-  liste: (von, bis) => vorabRuf("bautagebuch_liste", REGEL.BAUTAGEBUCH, () => rpc("bautagebuch_liste", { p_von: von, p_bis: bis })).then((l) => (Array.isArray(l) ? l : [])),
+  liste: (von, bis) => vorabRuf("bautagebuch_liste", REGEL.BAUTAGEBUCH, () => rpc("bautagebuch_liste", { p_von: von, p_bis: bis }), { warten: true }).then((l) => (Array.isArray(l) ? l : [])),
   /** Bureau : libérer ou retirer un élément pour l'Auftraggeber. */
   freigeben: (id, schluessel, frei) => rpc("bautagebuch_freigeben", { p_id: id, p_schluessel: schluessel, p_frei: !!frei }),
 });
