@@ -5,7 +5,7 @@
 //   3. un seul bloc fermé « Mehr zur Lage » : chez les autres, le jour, les sujets, ce qui vient, les dimensions, les ordres à Josan, ce qui n'est pas lu, et le reste de l'ancienne Lage.
 //  RENDU PUR : rien n'est lu ni écrit ici. Josan n'est pas en haut (ordre 556). « nicht gelesen », jamais un faux 0.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { startDatum, startKw } from "../../../lib/smart/startseite.js";
@@ -13,12 +13,16 @@ import { HORIZONT } from "../../../lib/smart/lage.js";
 import { Zn, ZnAbschnitt, ZnAndere, ZnGruppen, ZnKnopf, ZnListe, ZnUngelesen, ZnZeit } from "../../zwillingNeu/kern/Karten.jsx";
 import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { zeigen } from "../../zwillingNeu/kern/zeigen.js"; import { falteAnmelden } from "../../../lib/hotfixEntlasten1215.js";
 import { dimensionenVon, horizonteVon } from "../lageListe.js";
+import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
 import "../lage-neu.css";
 
 const THEMEN = 4, REIHEN = 5;
 const HORIZONTE = [[HORIZONT.HEUTE, "Heute"], [HORIZONT.WOCHE, "Diese Woche"], [HORIZONT.MONAT, "Dieser Monat"]];
 const AUFTRAG = { offen: ["Wartet auf dein Ja", "gelb"], erledigt: ["Erledigt", "gut"], verworfen: ["Verworfen", "ruhig"], gescheitert: ["Nicht ausgeführt", "rot"] };
 
+// une chose que ce profil ne peut pas ouvrir ailleurs : la liste dit « Zur Lage » ; ici on y est déjà, le bouton ouvre le dossier
+const hierGeste = (x) => (x.ziel && x.ziel.view === "lage" && x.geste === "Zur Lage" ? { ...x, geste: "Ansehen" } : x);
+const inDerLage = (l) => ({ ...l, ...Object.fromEntries(["eintraege", "vorn", "karten", "gruppen", "andere"].map((k) => [k, l[k] && l[k].map(hierGeste)])) });
 /** Une chose en une ligne : toute la ligne est le bouton. */
 function Reihe({ e, oeffnen }) {
   const ort = [e.wo, e.wann].filter(Boolean).join(" · ");
@@ -43,9 +47,9 @@ function Horizonte({ liste, jetzt, oeffnen }) {
   return (
     <ZnAbschnitt titel={tt("Was kommt")} data-anker="lage.horizonte">
       <div className="lgn-reiter" role="tablist">
-        {HORIZONTE.map(([id, wort]) => <button key={id} type="button" role="tab" aria-selected={an === id} data-horizont={id} onClick={() => setAn(id)}>{tt(wort)}<b>{liste.gelesen ? h[id].length : "–"}</b></button>)}
+        {HORIZONTE.map(([id, wort]) => <button key={id} type="button" role="tab" aria-selected={an === id} data-horizont={id} onClick={() => setAn(id)}>{tt(wort)}<b>{liste.gelesen ? zahlOderStrich(h[id].length) : "–"}</b></button>)}
       </div>
-      {liste.gelesen ? <Reihen key={an} liste={h[an]} oeffnen={oeffnen} leer="Dafür ist nichts offen." /> : <p className="zn-satz">{tt("nicht gelesen")}</p>}
+      {liste.gelesen ? <Reihen key={an} liste={h[an]} oeffnen={oeffnen} leer={leerSatz("Dafür ist nichts offen.")} /> : <p className="zn-satz">{tt("nicht gelesen")}</p>}
       {h[HORIZONT.OHNE].length ? <p className="zn-satz">{tt("Ohne Datum")}: {h[HORIZONT.OHNE].length}</p> : null}
     </ZnAbschnitt>
   );
@@ -57,7 +61,7 @@ function Dimensionen({ dimensionen, oeffnen, onAssistent }) {
       <ul className="lgn-dims">
         {dimensionen.map((d) => (
           <li key={d.id}><details data-dimension={d.id} data-gelesen={d.zahl === null ? "nein" : "ja"}>
-            <summary><b>{tt(d.wort)}</b><span>{d.zahl === null ? tt("nicht gelesen") : d.zahl}</span></summary>
+            <summary><b>{tt(d.wort)}</b><span>{d.zahl === null ? tt("nicht gelesen") : zahlOderStrich(d.zahl)}</span></summary>
             <p className="zn-satz">{tt(d.satz)}</p>
             {d.eintraege.length ? <Reihen liste={d.eintraege} oeffnen={oeffnen} leer="" /> : null}
             {d.id === "assistent" && onAssistent ? <ZnKnopf onClick={onAssistent}>{tt("Josan fragen")}</ZnKnopf> : null}
@@ -104,10 +108,12 @@ function Block({ anker, knopf = undefined, titel, rot = false, laedt = null, auf
  */
 export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen, oeffnen, onAssistent = null, alt = null, tag = null, messung = null, offen = false }) {
   const [auf, setAuf] = useState(offen), [mehr, setMehr] = useState(offen), [zahlen, setZahlen] = useState(false), [alle, setAlle] = useState(false), [themen, setThemen] = useState(false);
-  const zeit = new Date(jetzt), vn = vorname(name), l = liste && Array.isArray(liste.eintraege) && Array.isArray(liste.vorn) ? liste : null, da = l && l.eintraege.length, nochNicht = !l || !l.gelesen;
+  const zeit0 = new Date(jetzt), zeit = Number.isFinite(zeit0.getTime()) ? zeit0 : new Date(), vn = vorname(name), l = useMemo(() => (liste && Array.isArray(liste.eintraege) && Array.isArray(liste.vorn) ? inDerLage(liste) : null), [liste]), da = l && l.eintraege.length, nochNicht = !l || !l.gelesen; usePlanUngelesen();
   const karten = (l && l.karten) || (l && l.eintraege) || [];   // la même liste, ce qui se répète réuni en une ligne (Z0) ; le nombre reste celui de chaque fait
   const rest = da ? l.eintraege.length - l.vorn.length : 0, dringend = da ? l.eintraege.filter((e) => tonVon(e) === "rot").length : 0;
-  const stand = nochNicht ? tt("wird gelesen …") : da ? [`${l.eintraege.length} ${tt("offen")}`, dringend ? `${dringend} ${tt("dringend")}` : null].filter(Boolean).join(" · ") : tt(l.nichtGelesen.length ? "soweit gelesen, nichts offen" : "nichts offen");
+  // ouverte : les mots de « Was jetzt bei dir liegt » (MeinZwillingNeu.jsx) ; fermée : ce qui presse
+  const zeilen = da && auf && !alle && karten.length > l.vorn.length ? `${l.vorn.length} ${tt("von")} ${karten.length} ${tt("Zeilen")}` : null;
+  const stand = nochNicht ? tt("wird gelesen …") : da ? [`${l.eintraege.length} ${tt("offen")}`, zeilen || (dringend ? `${dringend} ${tt("dringend")}` : null)].filter(Boolean).join(" · ") : tt(l.nichtGelesen.length ? "soweit gelesen, nichts offen" : leerSatz("nichts offen"));
   // Une tuile ou un lien va à un endroit rangé dans « Mehr zur Lage » : le bloc s'ouvre d'abord, puis l'endroit vient sous les yeux dès qu'il est là.
   useEffect(() => { let ziel = ""; return falteAnmelden({
     enthaelt: (a) => { ziel = a; return a === "lage.liegt" || (/^(zwilling|lage|start|v2)\./.test(a) && !hatAnker(a)); },
@@ -121,7 +127,7 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
         {l && l.hinweis ? <p className="zn-hinweis">{tt(l.hinweis)}</p> : null}
         {nochNicht ? <p className="zn-hinweis" role="status">{tt("Wird gelesen …")}</p>
           : da ? <ZnListe eintraege={alle ? karten : l.vorn} vorn={Infinity} gesamt={!alle && karten.length > l.vorn.length ? l.eintraege.length : 0} onAlle={() => setAlle(true)} oeffnen={oeffnen} />
-            : <p className="zn-hinweis" data-leer="">{tt(l.nichtGelesen.length ? "Soweit gelesen, liegt nichts bei dir." : "Bei dir liegt gerade nichts.")}</p>}
+            : <p className="zn-hinweis" data-leer="">{tt(l.nichtGelesen.length ? "Soweit gelesen, liegt nichts bei dir." : leerSatz("Bei dir liegt gerade nichts."))}</p>}
       </Block>
       <Block anker="lage.mehr" titel={<b>{tt("Mehr zur Lage")}</b>} auf={mehr} setAuf={setMehr}>
         <div className="lgn-raster">

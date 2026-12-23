@@ -101,12 +101,12 @@ function GliedDetail({ g, s, basis, verl, darf, P, neu, hist = [], faelle = null
 }
 
 /** La vue pure (bancs, scène) — mêmes props que LeitstandAnsicht. */
-export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new Date(), darf = false, porten = null, neu = () => {}, onGehZu = null, zeitraumStart = "woche", offenStart = null, teil = null }) {
+export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new Date(), darf = false, porten = null, neu = () => {}, onGehZu = null, zeitraumStart = "woche", offenStart = null, teil = null, zuerst = null }) {
   const P = useMemo(() => porten || leitstandPorten(), [porten]);
   const [zeitraum, setZeitraum] = useState(() => zeitraumHotfix(zeitraumStart, heute));
   const [offen, setOffen] = useState(offenStart);
   const r = useMemo(() => leitstandRechnen(daten, faelle, heute, zeitraum), [daten, faelle, heute, zeitraum]); const schnell = leitstandSchnellAn(); const rWoche = zeitraum === "woche" ? r : null; const fpMemo = useMemo(() => (schnell && daten && q6An() ? faktenPrognose(daten, faelle, heute, rWoche) : null), [schnell, daten, faelle, heute, rWoche]);
-  if (!daten) return <Huelle><Skelett zeilen={5} /></Huelle>;
+  if (!daten) return <Huelle>{zuerst ? <KetteZuerst da={zuerst} heute={heute} zeitraumStart={zeitraumStart} sonst={<Skelett zeilen={5} />} /> : <Skelett zeilen={5} />}</Huelle>;
   if (!r) return <Huelle><Leer ton="fehler" ikon="fehler" role="alert" titel={tt("Der Wochenplan ist nicht gelesen")} text={tt("Keine Zahl wird geschätzt, solange der Plan fehlt.")} aktion={<button type="button" className="zpl-knopf" onClick={neu}>{tt("Erneut lesen")}</button>} /></Huelle>;
 
   const { kette, bed, soll, aus, gewichte, kacheln, einsaetze, gemessen } = r;
@@ -194,7 +194,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                 </li>
               ))}
             </ul>
-          ) : <Leer ikon="leer" titel={tt("Keine Ausnahme mit Handlung offen")} text={tt("Was Stunden kostet, erscheint hier — nach Stunden geordnet, mit der Handlung dazu.")} />}
+          ) : <Leer ikon="leer" titel={tt(faelle == null ? "Die Fälle sind nicht gelesen — keine Ausnahme wird geschätzt." : "Keine Ausnahme mit Handlung offen")} text={tt("Was Stunden kostet, erscheint hier — nach Stunden geordnet, mit der Handlung dazu.")} />}
           {!onGehZu && aus.length ? <p className="zpl-leise">{tt("Für diese Schritte gibt es kein Ziel-Fenster in deinem Menü.")}</p> : null}{ausnahmenWeitere(aus) ? <p className="zpl-leise" data-fix1216="weitere">{tt(ausnahmenWeitere(aus))}</p> : null}{/* FIX-CHIFFRES 16.12 B5 : aus.alle n'existe que clé AN (hotfix:chiffres_1216) — AUS : "" , rien */}
         </section>
 
@@ -214,14 +214,14 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
             ) : <p className="zpl-leise">{tt("Noch kein Verlust zu verteilen.")}</p>}
           </section>
           <section className="zpl-karte" aria-label={tt("Bedingungen")} data-anker="zwilling.leitstand.bedingungen">
-            <Teil auge="Bedingungen" titel={bedOffen.length ? `${bedOffen.length} ${tt("offen")}` : tt("Alle in Ordnung")} />
+            <Teil auge="Bedingungen" titel={bedOffen.length ? `${bedOffen.length} ${tt("offen")}` : tt(faelle == null ? "nicht gelesen" : "Alle in Ordnung")} />
             <ul className="zls-bed">
               {bedOffen.map((b) => (
                 <li key={b.key} data-bedingung={b.key}><ZpStatus stand="gefahr">{tt(b.label)}</ZpStatus>
                   <b>{b.stunden != null ? `${std(b.stunden)} ${tt("blockiert")}` : `${b.faelle} ${tt(b.faelle === 1 ? "Fall" : "Fälle")}`}</b></li>
               ))}
             </ul>
-            {bedRuhig.length ? (
+            {bedRuhig.length && faelle != null ? (
               <p className="zls-bed-ruhig">{bedRuhig.map((b) => (
                 <span key={b.key} data-bedingung={b.key}><ZpStatus stand={b.key === "system" ? "ungemessen" : "ok"}>{tt(b.label)}</ZpStatus></span>
               ))}</p>
@@ -233,4 +233,4 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   );
 }
 import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx"; import { ketteResteAn } from "../ketteReste1214/schalter.js"; import KetteResteKarte, { WirkungZeilen } from "../ketteReste1214/KetteResteKarte.jsx";   // Q1 #3 (zwilling:q1_konzept_1213) · AUTO-LN groupe 2 (14.12, concept:leitstand_kette_reste_1214)
-import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { ketteImLeitstandAn } from "./ketteImLeitstand.js"; import { KetteImLeitstand } from "./KetteImLeitstand.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, kachelWorte, kachelZiel } from "../premium/kachelHf1214.jsx"; import { kachelGeste } from "./kachelGeste1223.js"; import { ketteKopfAn } from "./ketteKopf.js"; import { KetteKopf } from "./KetteKopf.jsx"; import { gliedKlar } from "../leitstand/lageKlar1223.js"; import { autonomieKlickMelden } from "../leitstand/autonomieBeleg.js"; import { pruefenAn, pw, heldPruefen, verlustText, gewichtText } from "../../../lib/hotfixPruefenStattVerlust1215.js"; import { chiffresLageAn, ohneUhrzeitSatz } from "../../../lib/hotfixChiffresLage1215.js"; const isoPlus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };   /* REPRISE 15.12 hotfix:chiffres_lage_1215 (L3, L5) — AUS : rien */ import { ausnahmenWeitere } from "../../../lib/hotfixChiffres1216.js";   /* FIX-CHIFFRES 16.12 B5 */ import { erlaubtText } from "../../../lib/hotfixFensterSoll1216.js";   /* FIX-CHIFFRES 16.12 G9 */
+import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { ketteImLeitstandAn } from "./ketteImLeitstand.js"; import { KetteImLeitstand } from "./KetteImLeitstand.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, kachelWorte, kachelZiel } from "../premium/kachelHf1214.jsx"; import { kachelGeste } from "./kachelGeste1223.js"; import { ketteKopfAn } from "./ketteKopf.js"; import { KetteKopf } from "./KetteKopf.jsx"; import { KetteZuerst } from "./KetteZuerst.jsx"; import { gliedKlar } from "../leitstand/lageKlar1223.js"; import { autonomieKlickMelden } from "../leitstand/autonomieBeleg.js"; import { pruefenAn, pw, heldPruefen, verlustText, gewichtText } from "../../../lib/hotfixPruefenStattVerlust1215.js"; import { chiffresLageAn, ohneUhrzeitSatz } from "../../../lib/hotfixChiffresLage1215.js"; const isoPlus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };   /* REPRISE 15.12 hotfix:chiffres_lage_1215 (L3, L5) — AUS : rien */ import { ausnahmenWeitere } from "../../../lib/hotfixChiffres1216.js";   /* FIX-CHIFFRES 16.12 B5 */ import { erlaubtText } from "../../../lib/hotfixFensterSoll1216.js";   /* FIX-CHIFFRES 16.12 G9 */

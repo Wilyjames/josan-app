@@ -79,7 +79,7 @@ describe("④ montage : la bande de la Zentrale", () => {
     if (!num) return;   // déjà en prod
     const [plus, moins] = num.split(/\s+/).map(Number);
     expect(plus).toBe(moins);
-    expect(plus).toBeLessThanOrEqual(3);   // + la rangée « Direkt zu » (ui:direkt_zu_1223, AUS : rien)
+    expect(plus).toBeLessThanOrEqual(3);
   });
   for (const p of PAKETE) {
     it(`${p.view} : AUS sans <style>, AN avec une seule`, () => {

@@ -5,8 +5,10 @@ import { tagAusText } from './zeit/daten.js'
 import { funktionWort } from './klareSaetze.js'
 import { DOMAENE_LABEL as PAPIERKORB } from '../../papierkorb/logic.js'
 const S = (v) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : ''), L = (v) => (Array.isArray(v) ? v : [])
-/** Ce que l'app ou le serveur note pour lui-même (registres, index, nettoyages, sauvegardes de copie) : jamais dans le Verlauf que lit quelqu'un ; l'écran Verlauf de l'app garde tout. Un geste d'une personne sur le registre (Zeiger bestaetigt, geschlossen, zurueckgenommen) reste. */
-export const NUR_TECHNIK = /^(dokumentregister_(saat|angelegt|ergaenzt|zeiger_gesetzt|zeiger_ergaenzt|vorschlaege)|akten_register_gesetzt|projektierung_index_neu_aufgebaut|chatindex_repariert|legacy_migriert|zf06_spiegel_luecke|client_fehler|verlauf_archiv_grenze_ueberschritten|kaskade_foto_unlesbar|vorschlaege_berechnet|aufbewahrung_purge|notifications_gelesen_purge|v2_lesejournal_purge|(sonstige_)?antraege_umbenannt)$/
+/** Ce que l'app ou le serveur note pour lui-même (registres, index, nettoyages, sauvegardes de copie) : jamais dans le Verlauf que lit quelqu'un ; l'écran Verlauf de l'app garde tout. Le geste d'une personne reste (ABNAHME-2, 23.12.) : « Akte anlegen », un document rattaché à la main, la feuille d'une Projektierung. */
+export const NUR_TECHNIK = /^(dokumentregister_(saat|vorschlaege)|projektierung_index_neu_aufgebaut|chatindex_repariert|legacy_migriert|zf06_spiegel_luecke|client_fehler|verlauf_archiv_grenze_ueberschritten|kaskade_foto_unlesbar|vorschlaege_berechnet|aufbewahrung_purge|notifications_gelesen_purge|v2_lesejournal_purge|(sonstige_)?antraege_umbenannt)$/
+/** Une ligne de machine : sa sorte, ou un rattachement que l'app a seulement PROPOSÉ (herkunft « vorschlag »). */
+export const nurTechnik = (akt, d) => NUR_TECHNIK.test(akt) || (/^dokumentregister_zeiger_(gesetzt|ergaenzt)$/.test(akt) && !!d && d.herkunft === 'vorschlag')
 /** Un mot de machine reste dehors : un numéro, une adresse, un code, un nom de fichier. */
 export const istKlartext = (v) => { const t = S(v); return t.length > 1 && t.length <= 90 && /[A-Za-zÄÖÜäöüß]/.test(t) && !/[_@{}[\]|\\]|https?:|\d{6,}|^[0-9a-f]{8}-/.test(t) && !/^[a-z0-9.:-]+$/.test(t) && !/^\d{3} [A-ZÄÖÜ]{2,}/.test(t) && !/\.(pdf|jpe?g|png|docx?|xlsx?|csv|heic|webp|eml)$/i.test(t) }
 const GESCHLOSSEN = /antrag|abwesenheit|krank|urlaub|vorschuss|lohn|gehalt|kündigung|abmahnung|schwanger|attest|arbeitsunfähig/i
@@ -22,7 +24,7 @@ const monat = (v) => { const m = /^(\d{4})-(\d\d)$/.exec(S(v)); return m && MON[
 
 /** Les mots de l'app qu'une personne ne comprend pas seule. */
 export const WORT = Object.freeze({ unterkunft_el_marke_gesetzt: 'Im Plan markiert, dass ein Bett nötig ist', unterkunft_el_marke_entfernt: 'Im Plan gelöscht, dass ein Bett nötig ist', kasten_angelegt: 'Baustelle in den Wochenplan aufgenommen', kasten_dupliziert: 'Baustelle im Wochenplan kopiert', schicht_empfaenger_geaendert: 'Andere Personen eingeteilt',
-  dokumentregister_zeiger_gesetzt: 'Dokument zugeordnet', dokumentregister_zeiger_ergaenzt: 'Zuordnung des Dokuments ergänzt', dokumentregister_zeiger_bestaetigt: 'Zuordnung des Dokuments bestätigt', dokumentregister_zeiger_geschlossen: 'Zuordnung des Dokuments beendet', dokumentregister_zeiger_wieder_geoeffnet: 'Zuordnung des Dokuments wieder geöffnet', dokumenttypen_dubletten_zusammengefuehrt: 'Doppelte Dokumentarten zusammengeführt',
+  dokumentregister_angelegt: 'Dokument abgelegt', dokumentregister_ergaenzt: 'Ablage des Dokuments ergänzt', dokumentregister_zeiger_gesetzt: 'Dokument zugeordnet', dokumentregister_zeiger_ergaenzt: 'Zuordnung des Dokuments ergänzt', dokumentregister_zeiger_bestaetigt: 'Zuordnung des Dokuments bestätigt', dokumentregister_zeiger_geschlossen: 'Zuordnung des Dokuments beendet', dokumentregister_zeiger_wieder_geoeffnet: 'Zuordnung des Dokuments wieder geöffnet', dokumenttypen_dubletten_zusammengefuehrt: 'Doppelte Dokumentarten zusammengeführt',
   ausgangsdokument_version_archiv_fehler: 'Die vorige Fassung des Dokuments wurde nicht archiviert', ausgangsdokument_unterschrift_nicht_uebernommen: 'Unterschrift wurde nicht übernommen', aufgabe_abgelehnt: 'Aufgabe abgelehnt', chatindex_repariert: 'Liste der Chats repariert', aufgabe_blockiert: 'Aufgabe kommt nicht weiter', entscheidung_vertagt: 'Entscheidung vertagt, sie bleibt offen', entscheidung_abgelehnt: 'Entscheidung abgelehnt, die Pflicht bleibt',
   anfrage_eingereicht: 'Tankanfrage gestellt', anfrage_angenommen: 'Tankanfrage angenommen', anfrage_abgelehnt: 'Tankanfrage abgelehnt', kette_eroeffnet: 'Ablauf gestartet', kette_schritt_freigegeben: 'Schritt freigegeben', kette_schritt_erledigt: 'Schritt erledigt', kette_schritt_fehlgeschlagen: 'Schritt hat nicht geklappt', mitarbeiter_geaendert: 'Daten einer Person geändert', aufgabe_angelegt: 'Neue Aufgabe', bilanz_momentaufnahme_angelegt: 'Stand der Aufgabenliste festgehalten', legacy_migriert: 'Ältere Daten übernommen', aufgabe_unzureichend: 'Aufgabe zurückgegeben, sie muss nachgebessert werden', ziel_unzureichend: 'Ziel zurückgegeben, es muss nachgebessert werden', fahrer_entfallen: 'Fahrer fällt weg, er ist nicht mehr eingeteilt', mitfahrer_entfallen: 'Mitfahrer fällt weg, er ist nicht mehr eingeteilt', mitfahrt_abgesagt: 'Mitfahrt abgesagt, die Fahrgemeinschaft muss angepasst werden', nachfass_bestaetigt: 'Belegung geprüft, sie stimmt noch', material_verbrauchsart_gesetzt: 'Festgelegt, ob Material verbraucht wird' })
 /** Le même code sert à plusieurs domaines (« geändert », « freigegeben ») : ici le mot dit de quoi on parle. */
@@ -69,7 +71,7 @@ const NEU_IST_NAME = /^(projekt_angelegt|nachtrag_erfasst|baustelle_benannt|nich
 /** Sans nom, au moins de quelle sorte de chose il s'agit. */
 const SORTE = { push_geraet_eingetragen: 'ein Gerät für die Meldungen', push_geraet_ausgetragen: 'ein Gerät für die Meldungen' }
 /** Ce qui touche toute l'app n'a pas d'autre nom ; ce qui reste fermé se dit fermé : jamais « Genaueres steht nicht » quand rien ne manque. */
-const GANZE_APP = /^(regeln_geaendert|demo_global_|protokolle_geloescht|werksreset|backup_|dashboards_zurueckgesetzt|dokumenttypen_|dokumentkatalog_beobachtet|dokumentregel_geaendert|dokumentregister_vorschlaege|dokumentation_regeln|datev_einstellungen|verbrauch_(schwelle|einstellungen)|weg_toleranz|ln_korrektur_grundliste|material_dashboard_zurueck|personalakte_getrennt|projektierung_(index|regelwerk)|akten_register_gesetzt|gf_leitlinien|legacy_migriert|verlauf_archiv_grenze|dispo_nachrichten_uebernommen|zwilling_(soll|profil_traeger|vorhersage)|urlaub_uebertrag_|urlaubvorlage_|kombination_|barem_gewechselt)/
+const GANZE_APP = /^(regeln_geaendert|demo_global_|protokolle_geloescht|werksreset|backup_|dashboards_zurueckgesetzt|dokumenttypen_|dokumentkatalog_beobachtet|dokumentregel_geaendert|dokumentregister_vorschlaege|dokumentation_regeln|datev_einstellungen|verbrauch_(schwelle|einstellungen)|weg_toleranz|ln_korrektur_grundliste|material_dashboard_zurueck|personalakte_getrennt|projektierung_(index|regelwerk)|gf_leitlinien|legacy_migriert|verlauf_archiv_grenze|dispo_nachrichten_uebernommen|zwilling_(soll|profil_traeger|vorhersage)|urlaub_uebertrag_|urlaubvorlage_|kombination_|barem_gewechselt)/
 const GESCHLOSSENES = /^(faden_|nachricht_bearbeitet|lesung_zurueck|arbeitsunfall_|datei_status_entfernt|dokumentregister_zeiger_)/, IM_DATENCENTER = /^datencenter_zurueckge/
 const MENGE = { distanzen_entfernt: ['eine Entfernung', 'Entfernungen'], distanzen_gesetzt: ['eine Entfernung', 'Entfernungen'], distanzen_veraltet: ['eine Entfernung', 'Entfernungen'], faelle_entfernt: ['ein Fall', 'Fälle'], abwesenheit_abgeglichen: ['eine Schicht', 'Schichten'] }
 const kwWort = (v) => { const m = /(\d{1,2})$/.exec(S(String(v))); return m ? 'KW ' + +m[1] : '' }
@@ -95,14 +97,30 @@ function bewertungSatz(akt, d, nachher, { darf, name, wann, wo }) {
 }
 const ZU = /^(antraege|abwesenheit|sonstige_antraege|notation|urlaub)$/
 
+/** À quoi un document est rattaché : la sorte seulement, jamais laquelle ni qui ; une demande (Antrag) reste fermée. */
+const ZIEL = { person: 'zu einer Person', fahrzeug: 'zu einem Fahrzeug', unterkunft: 'zu einer Unterkunft', akte: 'zu einer Akte', schicht: 'zu einer Schicht', kasten: 'zu einer Baustelle', rechnung: 'zu einer Rechnung', beleg: 'zu einem Beleg', dokument: 'zu einem anderen Dokument' }
+const BLATT = /^dr:q:projektierung:([A-Z]+-\d+-\d+):([a-z]\w*)$/, BLATTART = { weitere: 'weitere Projektierungen', lf: 'Lf-Signalisierung', einweisung: 'Einweisung' }
+/** Les trois gestes d'une personne sur les registres → { wort, was }, ou null. */
+function registerSatz(akt, d, ref, vorher, nachher, grund) {
+  if (akt === 'akten_register_gesetzt') {
+    const nr = typeof ref === 'string' && NR.test(S(ref)) ? S(ref) : '', wahl = /^Akte ([A-Z0-9-]{3,30}) gewählt \(/.exec(S(grund))
+    if (nr) return { wort: +nachher > +vorher ? 'Akte angelegt' : 'Akte ergänzt', was: nr }
+    return wahl ? { wort: 'Akte gewählt', was: wahl[1] } : { wort: 'Liste der Akten geändert', was: 'welche Akte, steht nicht im Verlauf' }
+  }
+  if (/^dokumentregister_(angelegt|ergaenzt)$/.test(akt)) { const m = BLATT.exec(S(typeof ref === 'string' ? ref : '')); return { was: m ? `Blatt der Projektierung ${m[1]}${BLATTART[m[2]] ? ', ' + BLATTART[m[2]] : ''}` : d.modul === 'projektierung' ? 'Blatt einer Projektierung' : 'welches, steht im Datencenter' } }
+  if (/^dokumentregister_zeiger_(gesetzt|ergaenzt)$/.test(akt) && d.ziel && ZIEL[d.ziel.art]) return { was: ZIEL[d.ziel.art] }
+  return null
+}
+
 /**
  * Les parties d'une phrase : { wort, was, wer, bs, tag, woche, extra, zu }. `person` : le nom de la personne de la ligne (déjà permis ici) ; `akteur` : qui l'a fait.
  * `zu` : domaine fermé, la phrase entière est donnée. Sans rien à nommer, `leer` : la phrase le dira avec des mots.
  */
-export function teileVon({ akt, dom, d: d0, ref, vorher, nachher, wort, person, akteur, sache, bewertung = {}, darfLohn = false, ketteWort = (c) => c, schrittWort = (c) => c }) {
+export function teileVon({ akt, dom, d: d0, ref, vorher, nachher, grund, wort, person, akteur, sache, bewertung = {}, darfLohn = false, ketteWort = (c) => c, schrittWort = (c) => c }) {
   const d = { ...(ref && typeof ref === 'object' ? ref : {}), ...d0 }, w = wortKlar(akt, wort, dom), o = { wort: w }
   if (dom === 'notation' && /^notenvorschlag_(erstellt|entschieden)$/.test(akt)) return { satz: bewertungSatz(akt, d, nachher, bewertung), zu: true }
   if (ZU.test(dom) || /^vertrag_kontingent/.test(akt)) return { wort: w, was: 'der Inhalt bleibt geschlossen', zu: true }
+  const rs = registerSatz(akt, d0 || {}, ref, vorher, nachher, grund); if (rs) return { wort: w, ...rs }
   if (dom === 'notifications') return { wort: w, was: +d.anzahl > 0 ? (+d.anzahl === 1 ? 'eine Meldung' : `${+d.anzahl} Meldungen`) : SORTE[akt] || 'eine Meldung', zu: true }   // une cloche garde pour elle son titre et son destinataire, comme hier
   if (sache) { if (sache.was) o.was = sache.was; if (sache.bs) o.bs = sache.bs; if (sache.tag) o.tag = sache.tag; if (sache.woche) o.woche = sache.woche; if (sache.wer) o.wer = sache.wer; if (sache.p) o.p = sache.p }
   if (dom === 'kraftstoff' && sache && !sache.was) o.vor = sache.sonder ? 'Sonderfahrt' : 'Fahrt'

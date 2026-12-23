@@ -5,7 +5,8 @@
 //  (["kraftstoff","uebersicht",maId]), Fuhrpark (["fuhrpark","uebersicht"]), Material (["material","inventar"]),
 //  Anträge (["sonstige_antraege","uebersicht"]), cloches (["notifications", notifKey]).
 //  Aucune écriture : on n'appelle JAMAIS les hooks qui écrivent en lisant (useMaterial envoie la file d'attente) —
-//  on lit le dépôt sous la même clé. Aucune lecture de paie : rien de lohn/, ni Abrechnung, ni Zeitbefund.
+//  on lit le dépôt sous la même clé. Lohn (23.12, ordre du Chef) : seulement avec `mitLohn`, SES Abrechnungen
+//  par la porte étroite (meine_lohnabrechnungen) et le verrou du mois ; aucun montant.
 //  Chaque source rend une Lesung (kette.js) : { ok:true, daten } | { ok:false, grund } | undefined (pas lue).
 // ============================================================
 import { useEffect, useMemo } from "react";
@@ -30,7 +31,7 @@ import { unterkunftRepository, unterkunftVertragRepository } from "../unterkunft
 import { maUnterkunftAm } from "../unterkunft/logic.js";
 import { notificationsRepository, notifKey } from "../notifications/repository.js";
 import { DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
-import { istPerson } from "./kette.js"; import { eigeneEinsaetze, eigeneUnterkuenfte, meineId, nurIchAn } from "../maHeute/nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
+import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { vormonat } from "./lohnEigen.js"; import { istPerson } from "./kette.js"; import { eigeneEinsaetze, eigeneUnterkuenfte, meineId, nurIchAn } from "../maHeute/nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
 
 const fehlerText = (e) => String((e && e.message) || e || "Lesefehler");
 /** Lesung d'une requête TanStack : en cours → undefined (pas lue), échec → ok:false, sinon ok:true. */
@@ -92,7 +93,7 @@ const vorTagen = (heute, n) => { const d = new Date(heute + "T12:00:00"); d.setD
  *  Toutes les sources d'UN Mitarbeiter.
  *  @param {{ sicht: "ma"|"buero", ma: {id, name, email?}, daten: {weeks, stammdaten}, konten?: Array|null, jetzt?: Date }} p
  */
-export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined, jetzt = null }) {
+export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined, jetzt = null, mitLohn = false }) {
   const qc = useQueryClient();
   // 11.12.2026 · rot-i (n°39, banc interaktion.invalidation-clefs) : la racine « zwilling-ma » n'avait AUCUNE invalidation
   // ciblée — « Mein Stand » / la fiche Zwilling rouverts dans les 30 s (staleTime) montraient les Anträge, l'Ist, le Netz
@@ -146,6 +147,12 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
     return { geschlossen };
   }, enabled: buero });
 
+  const lohnMonate = [vormonat(heute), heute.slice(0, 7)], lohnQ = useQuery({ queryKey: ["zwilling-ma", "lohn", maId, lohnMonate.join()], queryFn: async () => {
+    const [{ meineLohnabrechnungen }, { abschlussRepository }] = await Promise.all([import("../lohn/meineAbrechnungen.js"), import("../abschluss/repository.js")]);
+    const [abrechnungen, ...st] = await Promise.all([meineLohnabrechnungen(), ...lohnMonate.map((m) => abschlussRepository.sperrStand(m).catch(() => "unbekannt"))]);
+    return { abrechnungen, stand: Object.fromEntries(lohnMonate.map((m, i) => [m, st[i]])) };
+  }, enabled: mitLohn && !buero && !!maId });
+
   return useMemo(() => {
     const q = {};
     const jetztD = jetzt || new Date();
@@ -182,6 +189,15 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
       }
       q.zeiten = { ok: true, daten: { ohneIst, meldungen: alt.daten.filter((a) => a.typ === "nachmeldung" || a.typ === "reklamation") } };
     } else q.zeiten = (ist && !ist.ok) ? ist : (alt && !alt.ok) ? alt : undefined;
+    // ---- Lohn (SA vue) : ses Schichten passées des deux mois avec leur Ist, ses Abrechnungen, le verrou du mois
+    if (mitLohn && !buero) {
+      const l = ausQuery(lohnQ), von = `${vormonat(heute)}-01`;
+      if (l === undefined || ist === undefined) q.lohn = undefined;
+      else {
+        const tage = !weeks || !ist.ok || leseFehlerFuer(["state:ist"]) ? null : weeks.flatMap((w) => weekEinsaetze(w).filter((e) => ich(e.maId, e.name) && (e.wirk ? e.wirk.zaehlt : true)).map((e) => ({ datum: isoDay(dayDate(w.monday, e.tag)), ist: (ist.daten || {})[e.id] || null }))).filter((t) => t.datum && t.datum >= von && t.datum < heute);
+        q.lohn = { ok: true, daten: { tage, abrechnungen: l.ok ? l.daten.abrechnungen : null, stand: l.ok ? l.daten.stand : {} } };
+      }
+    }
     // ---- LN
     const lnS = ausQuery(lnQ);
     const lna = ausQuery(lnaQ);
@@ -264,7 +280,7 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [weeks, woche, best, lnQ.status, lnQ.data, altQ.status, altQ.data, istQ.status, istQ.data, sonstQ.status, sonstQ.data, lnaQ.status, lnaQ.data,
     kfQ.status, kfQ.data, fzQ.status, fzQ.data, matQ.status, matQ.data, ukQ.status, ukQ.data, ukvQ.status, ukvQ.data, glQ.status, glQ.data,
-    netzQ.status, netzQ.data, mappeQ.data, mappeQ.isError, abQ.status, abQ.data, trQ.status, trQ.data, monateQ.status, monateQ.data, konten, maId, name, heute, buero, netzKonto]);
+    netzQ.status, netzQ.data, mappeQ.data, mappeQ.isError, abQ.status, abQ.data, trQ.status, trQ.data, monateQ.status, monateQ.data, lohnQ.status, lohnQ.data, mitLohn, konten, maId, name, heute, buero, netzKonto]);
 }
 
 /** Le nom de la fiche par l'id (jamais par le nom : homonymes). */
