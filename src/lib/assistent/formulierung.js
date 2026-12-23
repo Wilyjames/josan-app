@@ -352,12 +352,13 @@ export function formulieren(ergebnis, sprache = "de") {
   //  l'app (lib/assistent/wissen). Le domaine a déjà écrit ses phrases en allemand ; ici,
   //  seulement la mise en page : la tête, les faits en bloc, la limite, et « öffnen ».
   if (a.art === "wissen") {
-    const q = a.titel || "Josan";
-    satz(a.kopf || "", null, "frage", !a.gemessen, { kopf: true, quelleText: q });
-    for (const z of a.zeilen || []) satz(z.text, null, "frage", false, { block: a.domain === "hilfe" ? "beispiele" : true, quelleText: q });   // « Was kannst du? » : des exemples, pas des faits
-    if (a.grenze) satz(a.grenze, null, "frage", true, { quelleText: q });
+    const q = a.titel || "Josan"; const woher = a.katalog && a.quelle ? a.quelle : q;   // S1-FRAGEN : une question du catalogue dit d'où vient sa réponse et quand elle a été lue
+    satz(a.kopf || "", null, "frage", !a.gemessen, { kopf: true, quelleText: woher });
+    for (const z of a.zeilen || []) satz(z.text, null, "frage", false, { block: a.domain === "hilfe" ? "beispiele" : true, quelleText: woher });   // « Was kannst du? » : des exemples, pas des faits
+    if (a.grenze) satz(a.grenze, null, "frage", true, { quelleText: woher });
     const gesten = [...(a.ziel && a.ziel.view
       ? [{ id: `wissen_${a.domain}`, art: "navigation", label: `${q} öffnen`, ziel: a.ziel }] : []), ...auftragGesten(a)];   // Z1 josan:voll_handeln_1213 : sans a.auftraege (AUS), la même liste
+    if (a.rueckfrage) return { sprache: lang, art: "antwort", saetze, gesten: gestenText(gesten), vorschlaege: (a.zeilen || []).map((z) => ({ art: "name", text: z.text, einsetzen: ` ${z.text}` })) };   // S1-FRAGEN : les noms possibles se touchent
     return { sprache: lang, art: "antwort", saetze, gesten: gestenText(gesten) };
   }
 

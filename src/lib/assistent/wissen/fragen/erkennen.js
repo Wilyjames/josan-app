@@ -144,6 +144,7 @@ export function zeitLesen(text, jetzt) {
 
 // ------------------------------------------------------------ la phrase entière
 const SUITE = /^(und|et|and|ve|si|i|a|was ist mit|et pour|what about|peki|co z|dar)\b/;
+const ORT_VOR = new Set(["auf", "in", "bei", "fur", "von", "nach", "sur", "a", "pour", "at", "on", "for", "na", "w", "dla", "pe", "la", "pentru", "icin", "baustelle", "chantier", "site"]);
 const satzNorm = (t) => teile(t).join(" ");
 let index = null;
 function katalogTreffer(text, saetze, ma) {
@@ -167,6 +168,8 @@ export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher 
     for (const runde of [false, true]) for (const [feld, liste, teil] of felder) {
       if (f[feld] || (runde && !teil)) continue;
       const x = nameFinden(rest, liste, { teil: runde }); if (!x) continue;
+      // Un mot seul qui est à la fois un chantier et un nom de famille : c'est le chantier après « auf, in, bei … », sinon la personne.
+      if (runde && feld === "baustelle" && !ORT_VOR.has(rest[rest.indexOf(x.worte[0]) - 1]) && nameFinden(x.worte, woerter.personen, { teil: true })) continue;
       // Un seul mot, et c'est un mot du métier (« Plan », « Nacht ») : ce n'est pas un nom.
       if (x.worte.length === 1 && !(liste || []).some((l) => teile(l).length === 1 && teile(l)[0] === x.worte[0]) && ideen(x.worte, { streng: true }).size) continue;
       if (x.mehrere) { if (feld === "person" || feld === "baustelle") f.offen = f.offen || { feld, namen: x.mehrere }; }

@@ -1,0 +1,56 @@
+// S1-FRAGEN · l'intégration : clé AUS = l'assistant d'hier (jamais d'appel) ; clé AN = la question lit ce qu'il lui faut, puis répond, et la suite se comprend.
+import { describe, it, expect, afterEach } from "vitest";
+import { schalterLeserSetzen } from "../../../../schalterKarte.js";
+import { frageStellen, ansichtFuerFrage } from "../../../faktenraum.js";
+import { formulieren } from "../../../formulierung.js";
+import { fragenFaden } from "../../../../../modules/assistent/wissen/useFragen.js";
+import { fragenVorrat } from "../../../../../modules/assistent/wissen/fragenLaden.js";
+import { FRAGEN_SCHALTER } from "../schalter.js";
+import { welt, quellen, JETZT } from "./welt.js";
+
+const chefin = { drole: "chefin", person: { name: "Muster Chefin" } };
+const an = (mehr = {}) => schalterLeserSetzen(() => ({ [FRAGEN_SCHALTER]: "an", "josan:wissen_voll_1213": "an", ...mehr }));
+afterEach(() => schalterLeserSetzen(() => ({})));
+const F1 = "Wer hat in dieser Woche zu wenig Ruhezeit?";
+
+describe("S1-FRAGEN · Einbau", () => {
+  it("AUS: die Antwort von gestern, und das Monde bleibt dasselbe Objekt", () => {
+    schalterLeserSetzen(() => ({ [FRAGEN_SCHALTER]: "ein" }));   // seul « an » exact allume
+    const faden = fragenFaden(), w = welt();
+    expect(faden.welt(w)).toBe(w); expect(faden.nach({ laedt: [{ name: "verwaltung" }] }, { id: "a1" })).toBe(null);
+    expect(frageStellen(F1, chefin, w).antwort?.katalog).toBeUndefined();
+    expect(frageStellen("Wer ist an einem bestimmten Tag frei?", chefin, w).praezisierung).toBeTruthy();
+  });
+  it("AN: dieselbe Tür, die richtige Antwort, die Quelle mit Lesezeit", () => {
+    an(); const e = frageStellen(F1, chefin, welt()), f = formulieren(e, "de");
+    expect(f.saetze[0].text).toContain("1 Person hat zu wenig Ruhe"); expect(f.saetze[0].quelleText).toMatch(/^Wochenplan .*gelesen \d\d\.\d\d\.\d{4}, \d\d:\d\d Uhr$/);
+    expect(ansichtFuerFrage(e.frage)).toBe("plan");
+  });
+  it("AN: « Wer ist frei? » ohne Tag meint heute; Woche und Baustelle werden respektiert", () => {
+    an(); const e = frageStellen("Wer ist an einem bestimmten Tag frei?", chefin, welt());
+    expect([e.frage, e.antwort.datum, e.antwort.gemessen]).toEqual(["tageslage", "2026-12-16", true]);
+    expect(frageStellen("Wer arbeitet nächste Woche?", chefin, welt()).antwort.kopf).toBe("KW 52 (21.12.2026 bis 27.12.2026): 1 Person arbeitet.");
+    expect(frageStellen("Wer ist morgen auf Gleis Beispiel?", chefin, welt()).antwort.kopf).toBe("Donnerstag, 17.12.2026 auf Gleis Beispiel: 2 Personen arbeiten.");
+    expect(frageStellen("Wer ist nächste Woche frei?", chefin, welt()).antwort.zeilen.map((z) => z.text)).toEqual(["Max Muster"]);
+    expect(frageStellen("Wer arbeitet morgen?", { drole: "ohne" }, welt()).refus).toBeTruthy();
+  });
+  it("AN: erst lesen, dann antworten, nur einmal je Quelle; dann die Fortsetzung", async () => {
+    an(); let gelesen = 0;
+    const vorrat = fragenVorrat({ quellen: { verwaltung: async () => { gelesen += 1; return quellen().verwaltung; }, buero: async () => [] }, jetzt: () => new Date(JETZT) });
+    const faden = fragenFaden({ vorrat }), w0 = () => faden.welt({ ...welt(), fragen: undefined }), frage = "Wie viele Urlaubstage hat Anna noch?";
+    let letzte = null; const stellen = (q) => { letzte = frageStellen(q, chefin, w0()); return faden.nach(letzte, { id: "a1", kontext: chefin, nochmal: () => stellen(q) }); };
+    const p = stellen(frage); expect(letzte.antwort.kopf).toContain("wird gelesen"); expect(faden.wartet(letzte)).toBe(true);
+    await p; expect(letzte.antwort.kopf).toContain("Anna Musterfrau"); expect(gelesen).toBe(1);
+    await stellen("und Max Muster?"); expect(letzte.antwort.kopf).toBe("Max Muster hat noch 4 Tage Urlaub."); expect(gelesen).toBe(1);
+  });
+  it("AN: eine Quelle, die nicht kommt, wird als nicht gelesen gesagt", async () => {
+    an(); const faden = fragenFaden({ vorrat: fragenVorrat({ quellen: { verwaltung: async () => { throw new Error("weg"); } }, jetzt: () => new Date(JETZT) }) });
+    let e = null; const stellen = () => { e = frageStellen("Wer ist nicht planbar, und warum?", chefin, faden.welt({ ...welt(), fragen: undefined })); return faden.nach(e, { id: "a1", kontext: chefin, nochmal: stellen }); };
+    await stellen(); expect(e.antwort.gemessen).toBe(false); expect(e.antwort.kopf).toBe("Nicht planbar: nicht gelesen.");
+  });
+  it("AN: zwei mögliche Personen werden zum Antippen angeboten", () => {
+    an(); const w = welt(); w.data.stammdaten.mitarbeiter.push({ id: "m9", name: "Eva Muster" });
+    const f = formulieren(frageStellen("Wie viele Nächte hat Muster im Dezember?", chefin, w), "de");
+    expect(f.vorschlaege.map((v) => v.text)).toEqual(["Eva Muster", "Max Muster"]);
+  });
+});

@@ -1,0 +1,31 @@
+// ============================================================
+//  JOSAN · LES QUESTIONS DU CATALOGUE DANS L'ÉCRAN (S1-FRAGEN, 23.12.2026). Clé josan:zwilling_eins_1223.
+//  AUS : `welt` rend le monde reçu, le même objet ; `nach` ne fait rien ; aucune lecture.
+//  AN  : la question comprise lit SEULEMENT ce qu'il lui faut (« wird gelesen … »), puis sa réponse prend la place de l'attente.
+//        La question d'avant reste en mémoire le temps de l'écran, pour « und am Samstag? ».
+// ============================================================
+import { useMemo } from "react";
+import { fragenAn } from "../../../lib/assistent/wissen/fragen/schalter.js";
+import { fragenVorrat } from "./fragenLaden.js";
+
+/** Une source qui n'arrive jamais ne laisse pas l'écran en attente : au-delà, la réponse dit « nicht gelesen ». */
+const RUNDEN = 3;
+
+export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn } = {}) {
+  let vorher = null; const runden = new Map();
+  return {
+    an,
+    welt: (w) => (an() ? { ...(w || {}), fragen: vorrat.welt, fragenVorher: vorher } : w),
+    wartet: (e) => an() && !!(e && e.laedt && e.laedt.length),
+    /** Après chaque réponse : retient la question, lit ce qui manque, puis `nochmal()` la repose à la même place. */
+    nach(e, { id, kontext, nochmal }) {
+      if (!an() || !e) return null;
+      vorher = e.frageStand || null;
+      if (!e.laedt || !e.laedt.length) { runden.delete(id); return null; }
+      const n = (runden.get(id) || 0) + 1; if (n > RUNDEN) return null; runden.set(id, n);
+      const ctx = { drole: kontext && kontext.drole, kontoId: kontext && kontext.kontoId, person: (kontext && kontext.person) || null, kontext };
+      return vorrat.holen(e.laedt, ctx, e.frageGelesen).then(() => nochmal());
+    },
+  };
+}
+export const useFragen = () => useMemo(() => fragenFaden(), []);

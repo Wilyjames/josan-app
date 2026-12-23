@@ -1,15 +1,16 @@
 // JOSAN · Fragen des Katalogs : PLANUNG (plan-f4 … plan-f10). Les calculs sont ceux du Wochenplan (woche.js, wochePruefen.js, schichtVollstaendig.js, arbzg.js).
-// plan-f1 à plan-f3 : la famille « tageslage » du Faktenraum répond déjà ; index.js lui donne le jour.
+// plan-f1 à plan-f3, un jour : la famille « tageslage » du Faktenraum répond (cartes, fonctions, disponibilités) ; ici, seulement la semaine, le mois et la Baustelle dits.
 import { ruheVerstoesse } from "../../../../woche.js";
 import { offenePosten } from "../../../../../modules/einsatzsteuerung/wochePruefen.js";
 import { sollLueckenDerWoche } from "../../../../../modules/einsatzsteuerung/sollZuTun.js";
 import { wocheLuecken, lueckeKurz } from "../../../../schichtVollstaendig.js";
 import { nachtMinutenImDienst, ARBZG_NACHT_MINUTEN } from "../../../../arbzg.js";
 import { dayDate, isoDay, isoWeek } from "../../../../dates.js";
-import { parseHM } from "../../../../format.js";
+import { parseHM, namensSchluessel } from "../../../../format.js";
+import { istBuero } from "../../../../einsatzbereich.js";
 import { funktionsLabel } from "../../../../funktionen.js";
 import { aktionLabel } from "../../../../../modules/verlauf/aktionen.js";
-import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, uhr, txt, liste, lebt, einmal, zahl, zeitpunkt, tagVon, plusTage, rueckfrage } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, beruehrt, istOrt, istPerson, datum, tagWort, uhr, txt, liste, lebt, einmal, zahl, zeitpunkt, tagVon, plusTage, rueckfrage, aktive } from "../werkzeug.js";
 
 const PLAN = { view: "plan" };
 const nachTag = (a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von));
@@ -18,7 +19,31 @@ const ortWort = (x) => (x.f.baustelle ? ` auf ${x.f.baustelle}` : "");
 /** Une semaine en cours se regarde à partir d'aujourd'hui, sauf si elle a été nommée. */
 const abHeute = (x, z) => (x.f.zeit.genannt || z.von >= x.heute ? z : { ...z, von: x.heute, wort: `${z.wort}, ab heute` });
 
+const weit = (f) => f.zeit.genannt === "woche" || f.zeit.genannt === "monat";
 export const PLANUNG = {
+  "plan-f1": {
+    titel: "Wer arbeitet", quelle: "Wochenplan", braucht: ["plan"], familie: true, nurWenn: (f) => weit(f) || !!f.baustelle,
+    leser(x) {
+      const z = zeitraum(x.f, "tag"), leer = ohneWoche(x, z); if (leer) return leer;
+      const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), je = new Map();
+      for (const e of l) { const k = `${e.iso}|${e.baustelle}|${uhr(e)}`; if (!je.has(k)) je.set(k, { e, wer: [] }); je.get(k).wer.push(`${e.name}${txt(e.funktion) ? ` (${funktionsLabel(e.funktion)})` : ""}`); }
+      const wer = einmal(l.map((e) => e.name));
+      if (!wer.length) return satz(`${z.wort}${ortWort(x)}: Niemand ist eingeplant.`, [], { ziel: PLAN });
+      return satz(`${z.wort}${ortWort(x)}: ${zahlWort(wer.length, "Person arbeitet", "Personen arbeiten")}.`,
+        [...je.values()].sort((a, b) => nachTag(a.e, b.e)).map(({ e, wer: w }) => ({ text: `${[z.von === z.bis ? "" : tagWort(e.iso), e.baustelle, uhr(e)].filter(Boolean).join(", ")}: ${einmal(w).join(", ")}`, ziel: PLAN })), { ziel: PLAN });
+    },
+  },
+  "plan-f2": {
+    titel: "Wer ist frei", quelle: "Wochenplan, Stammdaten, genehmigte Abwesenheiten", braucht: ["plan", "stammdaten", "antraege"], familie: true, nurWenn: weit,
+    leser(x) {
+      const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
+      const drin = new Set(schichtenIn(x, z).map((e) => namensSchluessel(e.name)));
+      const weg = new Set(x.q.antraege.filter((a) => lebt(a) && ["urlaub", "krank"].includes(a.typ) && txt(a.status) === "genehmigt" && beruehrt(a.von, a.bis, z)).map((a) => namensSchluessel(a.name)));
+      const frei = aktive(x).filter((m) => !istBuero(m) && !drin.has(namensSchluessel(m.name)) && !weg.has(namensSchluessel(m.name))).map((m) => txt(m.name)).sort((a, b) => a.localeCompare(b));
+      return satz(frei.length ? `${z.wort}: ${zahlWort(frei.length, "Person hat", "Personen haben")} keine Schicht und keine Abwesenheit.` : `${z.wort}: Niemand ist die ganze Zeit frei.`, frei.map((n) => ({ text: n, ziel: PLAN })), { ziel: PLAN, max: 20 });
+    },
+  },
+  "plan-f3": { titel: "Wer kann", quelle: "Wochenplan, Funktionen, Verfügbarkeit", braucht: ["plan"], familie: true, nurWenn: () => false, leser: () => null },
   "plan-f4": {
     titel: "Schicht-Bestätigungen", quelle: "Wochenplan, Zusagen der Mitarbeiter", braucht: ["plan"],
     leser(x) {

@@ -1,7 +1,6 @@
 // S1-FRAGEN · ce que TOUTES les questions tiennent : sans source « wird gelesen », source tombée « nicht gelesen » (jamais zéro), droit du catalogue, une source nommée, une source connue de l'hôte.
 import { describe, it, expect } from "vitest";
-import { SMART_KATALOG } from "../../../../smart/katalog.js";
-import { fragenStellen, darfFrage } from "../index.js";
+import { fragenStellen, darfFrage, ALLE_FRAGEN } from "../index.js";
 import { LESER } from "../leser/index.js";
 import { FRAGEN_QUELLEN, GRUPPEN } from "../../../../../modules/assistent/wissen/fragen-quellen/index.js";
 import { welt } from "./welt.js";
@@ -9,7 +8,7 @@ import { welt } from "./welt.js";
 const HOST = ["plan", "stammdaten", "file"];
 const ich = (id) => (id.startsWith("ma-") ? { drole: null, person: { name: "Max Muster", maId: "m1" } } : { drole: "chefin", person: { name: "Muster Chefin" } });
 const mitMa = (id, w) => (id.startsWith("ma-") ? { ...w, maWochen: w.data.weeks } : w);
-const fragen = SMART_KATALOG.filter((e) => e.art === "frage" && LESER[e.id]);
+const fragen = ALLE_FRAGEN.filter((e) => LESER[e.id] && !LESER[e.id].familie);   // plan-f1 à f3 : einbau.test.js
 
 describe("S1-FRAGEN · alle Fragen", () => {
   it("jede Quelle eines Lesers gibt es beim Host, keine doppelt", () => {

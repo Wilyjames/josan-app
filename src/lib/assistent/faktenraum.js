@@ -57,7 +57,7 @@ import { nkSichtbarFuer, nkStatus, nkOffeneSchritte } from "../audit/nichtkonfor
 import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
-import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen, wissenStellenFuerDomain, domainErkennen, ALLE_DOMAENEN, KETTE_DOMAENEN } from "./wissen/stellen.js"; import { zielFuerText } from "../smart/katalogZiel1214.js"; import { SMART_KATALOG } from "../smart/katalog.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js"; import { szenarioStellen } from "./wissen/szenario.js";   // Z1 josan:voll_handeln_1213
+import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen, wissenStellenFuerDomain, domainErkennen, ALLE_DOMAENEN, KETTE_DOMAENEN } from "./wissen/stellen.js"; import { zielFuerText } from "../smart/katalogZiel1214.js"; import { fragenAn } from "./wissen/fragen/schalter.js"; import { fragenStellen, frageAnsicht } from "./wissen/fragen/index.js"; import { SMART_KATALOG } from "../smart/katalog.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js"; import { szenarioStellen } from "./wissen/szenario.js";   // Z1 josan:voll_handeln_1213
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -1208,6 +1208,7 @@ export const FRAGEN = Object.freeze({
 export const ansichtFuerFrage = (id) => {
   const d = FRAGEN[String(id || "")];
   if (d && d.ansicht) return d.ansicht;
+  if (/^wissen:frage_/.test(String(id || ""))) return frageAnsicht(String(id).slice(13));   // S1-FRAGEN
   const w = /^wissen:/.test(String(id || "")) ? [...ALLE_DOMAENEN, ...KETTE_DOMAENEN].find((x) => `wissen:${x.id}` === String(id)) : null;   // J2 : + les domaines de la chaîne ; JOSAN VOLL (Z1, 13.12.2026) : le Relais d'un domaine va au profil qui porte sa vue
   return w && w.ansicht ? [].concat(w.ansicht)[0] : null;
 };
@@ -1277,7 +1278,7 @@ export function grammatikErkennen(text, welt = null) {
 export function frageStellen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
     fehlend: [], praezisierung: null, refus: null, antwort: null };
-  if (!txt(text)) return { ...leer, refus: REFUS.leer }; { const kz = zielFuerText(text, SMART_KATALOG); const kw = kz ? wissenStellenFuerDomain(kz.domain, text, kontext, welt) : null; if (kw) return { ...leer, ...kw, verstanden: [] }; }   /* Z1 14.12 josan:katalog_ziel_1214 : une question du catalogue va à SON lecteur (AUS : rien) */ const szenario = szenarioStellen(text, kontext, welt); if (szenario) return { ...leer, ...szenario };   // Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> ausfällt / <Baustelle> stoppt » (une personne nommée reste à FACH.SIMULATION) ; AUS : null, rien ne change
+  if (!txt(text)) return { ...leer, refus: REFUS.leer }; if (fragenAn() && !(welt && welt.ohneFragen)) { const fk = fragenStellen(text, kontext, welt, { tages: (t) => tagesFrageStellen(t, text, kontext, welt) }); if (fk) return { ...leer, ...fk }; } { const kz = zielFuerText(text, SMART_KATALOG); const kw = kz ? wissenStellenFuerDomain(kz.domain, text, kontext, welt) : null; if (kw) return { ...leer, ...kw, verstanden: [] }; }   /* Z1 14.12 josan:katalog_ziel_1214 : une question du catalogue va à SON lecteur (AUS : rien) */ const szenario = szenarioStellen(text, kontext, welt); if (szenario) return { ...leer, ...szenario };   // Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> ausfällt / <Baustelle> stoppt » (une personne nommée reste à FACH.SIMULATION) ; AUS : null, rien ne change
   //  K3/fn-assistent — COMPARER, SIMULER, AUFFÄLLIGKEITEN, SCHRITT FÜR SCHRITT.
   //  Des verbes étroits, jugés AVANT les motifs larges (une date dans
   //  « Vergleiche Oktober mit September » ne fait pas la journée). Lecture
@@ -1376,6 +1377,15 @@ export function frageStellen(text, kontext = null, welt = null) {
   }
   const antwort = erk.id === FRAGE.WER_KANN ? werKannAntwort(p.werte, welt) : lnAntwort(p.werte, welt);
   return { ...kopf, parameter: p.werte, antwort };
+}
+
+/** S1-FRAGEN (23.12.2026, clé josan:zwilling_eins_1223, AUS : jamais appelé) — plan-f1 à plan-f3 avec le jour déjà compris : la famille « tageslage »,
+ *  son droit et sa réponse, sans redemander « An welchem Tag? ». « Wer kann » avec jour, heure et fonction dits : null, la famille wer_kann répond. */
+function tagesFrageStellen({ id, datum }, text, kontext, welt) {
+  const refus = darfPlanLesen(kontext); if (refus) return { frage: FRAGE.TAGESLAGE, refus };
+  const wk = id === "plan-f3" ? werKannParameter(text, welt) : null; if (wk && !wk.fehlend.length) return null;
+  const p = { datum, jahrQuelle: "relativ", ...(wk ? { funktion: wk.werte.funktion, blick: "kann" } : {}) };
+  return { frage: FRAGE.TAGESLAGE, parameter: p, antwort: tagesAntwort(p, welt) };
 }
 
 /** L'identifiant stable d'une question posée — pour la trace d'un geste. */

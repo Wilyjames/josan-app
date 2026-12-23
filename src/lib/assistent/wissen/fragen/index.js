@@ -9,16 +9,19 @@
 // ============================================================
 import { ansichtenVon } from "../../../roles.js";
 import { berlinTag } from "../../../dates.js";
+import { zielFuerId } from "../../../smart/katalogZiel1214.js";
 import { SMART_KATALOG } from "../../../smart/katalog.js";
+import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen } from "./erkennen.js";
 import { LESER } from "./leser/index.js";
 import { txt, liste, zeitpunkt } from "./werkzeug.js";
 
 /** Une lecture vaut une minute ; après, la question la redemande. */
 export const FRISCH_MS = 60000;
-const KATALOG = new Map(SMART_KATALOG.map((e) => [e.id, e]));
+export const ALLE_FRAGEN = Object.freeze([...SMART_KATALOG.filter((e) => e.art === "frage"), ...FRAGEN_NEU]);
+const KATALOG = new Map(ALLE_FRAGEN.map((e) => [e.id, e]));
 /** Les phrases du catalogue, telles que l'écran les envoie (allemand). */
-const SAETZE = SMART_KATALOG.filter((e) => e.art === "frage").map((e) => [e.id, e.satz]);
+const SAETZE = ALLE_FRAGEN.map((e) => [e.id, e.satz]);
 
 /** Une source peut dépendre d'une case de la question (le jour, le mois, la Baustelle) : sa clé la porte. */
 export function quellenSchluessel(name, f) {
@@ -52,6 +55,8 @@ export function darfFrage(id, kontext) {
 }
 /** Les questions du catalogue que Josan sait vraiment répondre : pour l'écran du catalogue (« lesbar »). */
 export const frageHatLeser = (id) => !!LESER[id];
+/** La vue qui porte le droit d'une question (le Relais va au profil qui l'a). */
+export const frageAnsicht = (id) => [].concat((LESER[id] || {}).ansicht || (KATALOG.get(id) || {}).ansicht || [])[0] || null;
 
 /** Ce que la réponse a sous la main pour une source : undefined = pas encore lue, null = pas lisible. */
 function quelleLesen(name, f, welt, ms) {
@@ -64,10 +69,17 @@ function quelleLesen(name, f, welt, ms) {
   return e.wert === undefined ? null : e.wert;
 }
 
-export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null } = {}) {
+const standVon = ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag }) => ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag });
+
+export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null } = {}) {
   const welt = welt0 || {}, ma = !(kontext && kontext.drole), jetzt = welt.jetzt ? new Date(welt.jetzt) : new Date();
   const f = erkennen(text, { woerter: woerterVon(welt), jetzt, ma, vorher: vorher || welt.fragenVorher || null, saetze: SAETZE });
   if (!f || !LESER[f.id]) return null;
+  const L = LESER[f.id];
+  if (L.familie && !L.nurWenn(f)) {   // un jour : la famille « tageslage » du Faktenraum répond, avec le jour compris (aujourd'hui si aucun n'est dit)
+    const r = tages ? tages({ id: f.id, datum: f.zeit.tag || f.zeit.heute }) : null;
+    return r ? { erkannt: true, spracheDerFrage: "de", fehlend: [], praezisierung: null, refus: null, antwort: null, verstanden: f.verstanden, frageStand: standVon(f), ...r } : null;
+  }
   return frageAntworten(f, kontext, welt, jetzt);
 }
 
@@ -75,9 +87,9 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
 export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   const L = LESER[f.id], k = KATALOG.get(f.id);
   const kopf = { erkannt: true, spracheDerFrage: "de", frage: `wissen:frage_${f.id}`, parameter: { katalog: f.id }, fehlend: [], praezisierung: null, refus: null, antwort: null,
-    verstanden: f.verstanden, frageStand: { id: f.id, zeit: f.zeit, person: f.person, baustelle: f.baustelle, kunde: f.kunde, fahrzeug: f.fahrzeug, artikel: f.artikel, haus: f.haus, auftrag: f.auftrag } };
+    verstanden: f.verstanden, frageStand: standVon(f) };
   if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", text: `${L.titel} gehört nicht zu deinem Bereich.` } };
-  const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: `frage_${f.id}`, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
+  const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: zielFuerId(f.id) || `frage_${f.id}`, katalog: f.id, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
   if (f.offen) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n })) });
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = []; let stand = null;
   for (const [namen, muss] of [[liste(L.braucht), true], [liste(L.gern), false]]) for (const n of namen) {
