@@ -6,7 +6,7 @@
 //  ordres « faellig » (délai d'Einspruch passé, ou Ja donné) s'exécutent (faelligeAusfuehren) ; la liste est relue si quelque chose a bougé. Gestes : Vorschlag → Verwerfen ; nach Ja → Ja, ausführen / Nein ; Einspruchsfrist → Einspruch ;
 //  ausgeführt → Rückgängig (si le geste le permet). Heures affichées en heure de Berlin. Textes allemands, aucun nom.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js";
 import { tt } from "../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung } from "../premium/Teile.jsx";
 import { gesteVon, gesteGrenzeText } from "../../../lib/vernetzung/gesten.js";
@@ -23,18 +23,18 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN }) {
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const lesen = async () => { const l = await porten.lesen({ p_status: OFFEN }); setListe(Array.isArray(l) ? l : { fehler: true }); };
-  useEffect(() => {
+  const automatik = useAutomatikDarf(); useEffect(() => {
     let weg = false;
     const zeigen = async () => { const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? l : { fehler: true }); };
     (async () => {
-      await zeigen();
+      await zeigen(); if (!automatik) return;   // app_config pas lue : la liste se montre, rien ne s’exécute
       const frisch = vernetzungLaufAm() > 0 && Date.now() - vernetzungLaufAm() < TAKT_MS; let neu = 0;
       if (!frisch) { await wirkungLaden(); const r = await vernetzungLauf(porten); neu = (r && r.neu) || 0; }
       const f = await faelligeAusfuehren({}, porten);
       if (!weg && (neu || (f && f.gelesen))) await zeigen();
     })();
     return () => { weg = true; };
-  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [automatik]);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f, gut) => {
     setLaeuft(true);
     try { const r = await f(); setMeldung(r && r.lief ? { ton: "ok", text: gut } : { ton: "fehler", text: "Nicht ausgeführt — bitte erneut versuchen." }); await lesen(); } finally { setLaeuft(false); }
