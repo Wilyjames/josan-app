@@ -10,6 +10,8 @@
 
 **Correctif de K8 (`prets/K8-h95.patch`, version bbc0a27a7ef) : ACCEPTÉ, à poser.** M1, M2, B1 et le vrai trou F1 corrigés, vus à 1440 et 390 (section « Correctif de K8 »).
 
+**h96c, AVANT LA POSE (reprise/c2-h96-tete-1223 @ c8df5beecde, page `direkt-22531445.js`) : BON pour la ligne 45, aucun rouge. B3 est corrigé** (section « h96c »).
+
 **h96b EN PRODUCTION (95cbba9b7a7, page `direkt-09208a24.js`) : aucune régression par rapport à h96.** Seul rouge : B3, connu, attendu dans h96c (section « h96b en production »).
 
 **h96 EN PRODUCTION (a1829afc77b, page `direkt-8e566891.js`) : BON pour la ligne 45, aucun départ ouvert à tort. Un texte faux en ligne, B3, gravité faible**, sur base inventée et avec les clés de la production (section « h96 en production »).
@@ -180,6 +182,21 @@ La page des quatre premières lignes est rebâtie depuis e1377974dc5 : même cod
 - **Entre les deux**, la ville est là sans la Bezugsminute, et dit « Der Rest wird gelesen ». Essayé à 1440 et 390 : pendant ce temps la page ne propose aucun cas, donc aucun départ ne peut s'ouvrir à tort. Un banc qui lit la visite dès que la ville est là la croit absente : attendre `ZUSATZ.bew`.
 - **Pour COORD2 : `CLES-PROD-1223-H96.tsv` n'est peut-être pas complète.** Elle ne contient aucune clé de valeur « ein » ; la carte de h94 en a 384 (droits, règles SQL). À vérifier : filtre de l'export, ou clés vraiment absentes ? `offen-live` à 1440 donne le même résultat avec et sans elles.
 - `besuch-live` a d'abord donné 5/7 : passé 05:40, le Bauer prend la Schicht du lendemain, avec trois remplaçants, dont un seul a un trajet lu. La page dit alors « zu prüfen », ce qui est juste. L'épreuve se joue maintenant à 04:40.
+- Pas fait : l'adresse réelle, les vraies données, un vrai téléphone.
+
+### h96c, avant la pose (c8df5beecde)
+App construite du sha, base inventée, clés = `CLES-PROD-1223-H96.tsv` complète (2 337 lignes, dd91a643da7), 1440 et 390, épreuves @ b8766995a32.
+
+| Épreuve | h96c |
+|---|---|
+| `offen-live`, app montée | **13/13 à chaque taille** (h96b : 12/13) |
+| `besuch-live`, `neue-daten-live`, app montée | 7/7 et 6/6 à chaque taille |
+| `h95-probe` | 48/48 |
+| `test-11`, `abfahrt`, `abfahrt-uebernahme` | 129/129, 16/16, 11/11 |
+| `pruefen.mjs`, parties 1 à 5 | 0 erreur, 0 constat |
+
+- **B3 corrigé** : pour la deuxième personne, la page dit « Die Fahrzeit ist nicht gelesen » et « Bett: nicht gelesen. Rechenkern: freies Bett im Haus, noch zu belegen. » Le départ reste fermé.
+- Les trois dernières lignes sont jouées sur la page rebâtie depuis dd91a643da7 : même code que la page de c8df5beecde.
 - Pas fait : l'adresse réelle, les vraies données, un vrai téléphone.
 
 ## 1. ANCIENNE page (avant 02:50), remplacée par la section 0 · Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
