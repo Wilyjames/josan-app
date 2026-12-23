@@ -1,3 +1,13 @@
+# C4-ABNAHME-2 · Abweichung chez le Lohn : réparé (essai local, 17:42)
+
+gesamt @ 2a344601f4a + Z0 @ b814d35e9b1 + S1 @ 69becb7c880, fusion sans conflit, clés allumées, 360.
+- Tant que le QM n'a pas ouvert l'app : la Lage du Lohn et Josan ne disent rien de la maison, donc pas de contradiction.
+- Après 85 secondes chez le QM : la Lage du Lohn dit « Eine Abweichung ist noch nicht bewertet », Josan « Im ganzen Haus 1 Abweichung ist noch nicht bewertet. Dich betrifft davon keine. » **Les deux s'accordent.** Pareil chez le Statistiker.
+- Le défaut de MA-2 sur le Statistiker est donc vu : sa Lage montre bien cette ligne, sans titre ni contenu. A-t-il le droit de voir ce nombre ? Décision de COORD4.
+- Non rejoué sur cet essai : les deux points bloquants ; je le fais sur le sha poussé.
+
+---
+
 # C4-ABNAHME-2 · les sept autres profils de bureau (MA-2), revus sur l'essai local
 
 MA-2 les a joués sur eec79b33092 (360 et 1440, clés allumées) : `prets/MA-2-JOSAN-SIEBEN-PROFILE.md`. Bonnes : Administrator 38, Kraftstoff 20, Material 16, Projektmanager 15, Statistiker 15, Unterkunft 19, Fahrgemeinschaft 20 ; le reste surtout hors de leur droit. Aucune réponse vide. Ces chiffres sont ceux de MA-2.
