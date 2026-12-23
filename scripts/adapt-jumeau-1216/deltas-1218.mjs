@@ -29,14 +29,14 @@ export const DELTAS_1218 = Object.freeze([
     dazu: Object.freeze([Object.freeze({ ablaufGanz: true,
       zeile: Object.freeze({ ablauf_id: "d6_v2_lernen_lektion_entscheiden", ablauf_name: "Lektion aus dem Dossier übernehmen oder ablehnen", nr: 1, titel: "Lektion übernehmen oder ablehnen", profil: "chefin", auch: Object.freeze(["master"]), frist_werktage: null }) })]),
   }),
-  // C2-REGISTRE 23.12 : la saisie « Art des Auftrags / Vertragspriorität » (projekte/vertragsdaten.js) est un pas de plus dans le code
+  // C2-REGISTRE 23.12 : la saisie « Art des Auftrags / Vertragspriorität » (projekte/vertragsdaten.js) est le pas 7 de « Projekt aufsetzen » dans le code
   Object.freeze({
     migration: "20261223181000_jumeau_katalog_vertragsdaten",
     renvois: Object.freeze([]),
     weg: Object.freeze([]),
     zeilen: Object.freeze([]),
-    dazu: Object.freeze([Object.freeze({ ablaufGanz: true,
-      zeile: Object.freeze({ ablauf_id: "projekte_vertragsdaten", ablauf_name: "Vertragsdaten", nr: 1, titel: "Vertragsdaten: Vertragsdaten Speichern", profil: "projektmanager", auch: Object.freeze(["statistiker"]), frist_werktage: null }) })]),
+    dazu: Object.freeze([Object.freeze({ ablaufGanz: false,
+      zeile: Object.freeze({ ablauf_id: "projekte_ablauf_projekt_aufsetzen", ablauf_name: "Projekt aufsetzen: anlegen, Baustellen zuordnen, Soll, Preise, Machbarkeit", nr: 7, titel: "Art des Auftrags und Vertragspriorität setzen", profil: "projektmanager", auch: Object.freeze(["master", "chefin"]), frist_werktage: null }) })]),
   }),
 ]);
 

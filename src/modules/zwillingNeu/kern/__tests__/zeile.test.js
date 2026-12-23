@@ -1,0 +1,47 @@
+// La ligne et sa feuille (Chef, 23.12., 19:40), dans un vrai navigateur à 360 : hauteur, cinq puis toutes, mêmes gestes, aucun « Zurück » mort.
+import { readFileSync } from "node:fs";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { buendeln, chromiumOeffnen } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { kurzGeste, kurzTag, kurzTitel, ortVon } from "../zeile.js";
+
+const EINGANG = `
+import { createElement as h } from "react";
+import { createRoot } from "react-dom/client";
+import { Zn, ZnListe } from "src/modules/zwillingNeu/kern/Karten.jsx";
+const L = Array.from({ length: 12 }, (_, i) => ({ id: "e" + i, was: i === 1 ? "Vor dem Einsatz fehlt ein Pflicht-Nachweis für die ganze Kolonne" : "Schicht ohne Besetzung", wo: "Musterstadt Gbf Nord " + i, wann: "Sa 26.12.2026, 06:00 Uhr", folge: "Die Schicht fällt aus.", bis: "Sa 26.12.2026", warumDu: "Deine Aufgabe als Einsatzleiter.", geste: "Schicht besetzen", schwere: i ? "orange" : "rot", ziel: { view: "x", pfad: "/ziel" } }));
+window.auf = []; window.gehoert = 0; addEventListener("popstate", () => { window.gehoert++; }); window.start = history.length;
+createRoot(document.getElementById("wurzel")).render(h(Zn, null, h(ZnListe, { eintraege: L, oeffnen: (z, e) => { window.auf.push([z.pfad, e.id, !!document.querySelector("dialog")]); } })));
+`;
+let C, p;
+beforeAll(async () => { C = await chromiumOeffnen(); if (!C.grund) { p = await C.seite(await buendeln(EINGANG)); await p.setViewportSize({ width: 360, height: 780 }); await p.addStyleTag({ content: `:root{--fs-xs:.75rem;--fs-sm:.875rem;--fs-md:1rem;--fs-lg:1.125rem;--fs-2xl:1.5rem}body{margin:0}${readFileSync(new URL("../stil.css", import.meta.url), "utf8")}` }); } }, 120000);
+afterAll(async () => { if (C && C.browser) await C.browser.close(); });
+
+describe("eine Zeile je Sache", () => {
+  it("kurze Worte: Verb, Tag, Ort", () => {
+    expect(kurzGeste("Leistungsnachweis öffnen")).toBe("Öffnen"); expect(kurzGeste("Schicht besetzen")).toBe("Besetzen"); expect(kurzGeste("Zusagen oder absagen")).toBe("Zusagen oder absagen"); expect(kurzGeste("Zur Lage")).toBe("Zur Lage");
+    expect(kurzTag({ wann: "Sa 26.12.2026, 06:00 Uhr" })).toBe("Sa 26.12."); expect(kurzTag({ bis: "01.12.2026", seit: "2026-12-01", tag: "2026-12-01" })).toBe("seit 01.12."); expect(kurzTag({ bis: "heute" })).toBe("bis heute"); expect(kurzTag({})).toBe("");
+    expect(kurzTitel({ was: "Testdorf BÜ: ein Sicherungsposten fehlt" })).toBe("Testdorf BÜ: Sicherungsposten fehlt"); expect(kurzTitel({ was: "Lang", kurz: "Kurz" })).toBe("Kurz"); expect(kurzTitel({ was: "Eine Schicht hat keine Besetzung" })).toBe("Schicht hat keine Besetzung"); expect(kurzTitel({ was: "Einer Person fehlt etwas" })).toBe("Einer Person fehlt etwas");
+    expect(kurzGeste("Material-Position der Woche bearbeiten")).toBe("Bearbeiten"); expect(kurzGeste("Status der Aufgabe setzen")).toBe("Status setzen"); expect(kurzGeste("Bestätigung nachfassen")).toBe("Nachfassen");
+    expect(ortVon({ was: "Nord: niemand eingeteilt", wo: "Nord" })).toBe(null);
+  });
+  it("44 bis 56 px, fünf Zeilen, dann alle; nichts Erklärendes auf der Seite", async () => {
+    expect(C.grund || "").toBe(""); expect(p.fehler).toEqual([]);
+    const hoch = () => p.$$eval(".zn-zeile", (l) => l.map((x) => x.getBoundingClientRect().height)); const h = await hoch(); expect(h).toHaveLength(5); for (const x of h) { expect(x).toBeGreaterThanOrEqual(44); expect(x).toBeLessThanOrEqual(56); }
+    expect(await p.locator("body").innerText()).not.toMatch(/Sonst|Deine Aufgabe|Mehr dazu|Bis:/); expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    await p.getByText("Alle zeigen (12)").click(); expect(await hoch()).toHaveLength(12); expect(await p.$$eval(".zn-zeile", (l) => l.map((x) => x.dataset.eintrag))).toEqual(Array.from({ length: 12 }, (_, i) => `e${i}`));
+  });
+  it("der kurze Knopf öffnet sofort; die Zeile öffnet das Blatt mit allem; sein Knopf öffnet dasselbe, das Blatt ist dann zu und kein leeres Zurück bleibt", async () => {
+    await p.locator('[data-eintrag="e2"] .zn-knopf').click(); expect(await p.evaluate(() => window.auf)).toEqual([["/ziel", "e2", false]]);
+    await p.locator('[data-eintrag="e2"] .zn-zeile-text').click(); const b = p.locator("dialog[open]"); await b.waitFor(); const t = await b.innerText(); for (const w of ["Sonst:", "Bis:", "Deine Aufgabe als Einsatzleiter.", "Mehr dazu", "Schicht besetzen", "06:00 Uhr"]) expect(t).toContain(w);
+    await b.getByText("Schicht besetzen").click(); await p.waitForFunction(() => window.auf.length === 2); expect(await p.evaluate(() => window.auf[1])).toEqual(["/ziel", "e2", expect.any(Boolean)]);
+    await p.waitForFunction(() => !document.querySelector("dialog"));
+  });
+  it("Schließen, Escape, Hintergrund und Zurück schließen das Blatt", async () => {
+    for (const zu of [() => p.getByText("Schließen").click(), () => p.keyboard.press("Escape"), () => p.mouse.click(180, 20), () => p.evaluate(() => history.back())]) {
+      await p.locator('[data-eintrag="e3"] .zn-zeile-text').click(); await p.locator("dialog[open]").waitFor(); await zu(); await p.waitForFunction(() => !document.querySelector("dialog"));
+    }
+    // une seule entrée de plus, quel que soit le nombre de feuilles ; fermée par un bouton, « Zurück » en sort d'un coup
+    const vor = await p.evaluate(() => history.length); for (let i = 0; i < 3; i++) { await p.locator('[data-eintrag="e3"] .zn-zeile-text').click(); await p.getByText("Schließen").click(); } expect(await p.evaluate(() => history.length)).toBe(vor); expect(await p.evaluate(() => !!history.state.znBlatt)).toBe(true);
+    expect(await p.evaluate(() => window.auf.length)).toBe(2); expect(await p.evaluate(() => window.gehoert)).toBe(1); expect(p.fehler).toEqual([]);
+  });
+});

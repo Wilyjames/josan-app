@@ -10,15 +10,14 @@ export default function Unklar({ unklar, laeuft, meldung = null, onKlaeren, onZi
   const [alle, setAlle] = useState(false), zeig = alle ? unklar.zeilen : unklar.zeilen.slice(0, VORN);
   return <>
     <ul className="zn-liste" data-anker="zn.unklar">{mitAntwort("unklar", zeig, (u, i) => (
-      <li key={u.id} className="zn-karte zn-unklar" data-ton="gelb" data-unklar={u.id}>
-        <div>
-          <p className="zn-satz"><b>{tt("Ist das schon passiert?")}</b></p>
-          <strong>{tt(u.was)}</strong>
+      <li key={u.id} className="zn-zeile zn-unklar" data-ton="gelb" data-unklar={u.id}>
+        <details>
+          <summary><span><strong>{tt("Ist das schon passiert?")}</strong> · {tt(u.was)}</span></summary>
           {u.worauf ? <p className="zn-ort">{u.worauf}</p> : null}
           <p className="zn-satz">{tt("Der Zwilling hat damit angefangen")}{u.wann ? ` (${u.wann})` : ""}{tt(", dann brach die Verbindung zum Gerät ab. Niemand weiß, ob es fertig wurde.")}</p>
           <p className="zn-satz"><b>{tt("Prüfen:")}</b> {u.ort ? <>{tt("Sieh nach unter")} {tt(u.ort.name)}. <button type="button" className="zn-link zn-inline" data-geste="zn-pruefen" onClick={() => onZiel({ pfad: u.ort.pfad }, u, wo("unklar", u.id, i))}>{tt("Öffnen")}</button></> : tt("Sieh an der Stelle nach, die der Auftrag nennt.")}</p>
-        </div>
         <span className="zn-paar"><ZnKnopf disabled={laeuft} data-geste="zn-erledigt" onClick={() => onKlaeren(u.auftrag, "erledigt", wo("unklar", u.id, i))}>{tt("Ist erledigt")}</ZnKnopf> <ZnKnopf disabled={laeuft} data-geste="zn-noch-einmal" onClick={() => onKlaeren(u.auftrag, "noch_einmal", wo("unklar", u.id, i))}>{tt("Noch einmal ausführen")}</ZnKnopf></span>
+        </details>
       </li>), meldung)}</ul>
     {!alle && unklar.zeilen.length > VORN ? <ZnKnopf data-geste="zn-unklar-alle" onClick={() => setAlle(true)}>{tt("Alle ansehen")}: {zahl(unklar.anzahl, "unklarer Auftrag", "unklare Aufträge")}</ZnKnopf> : null}
     {alle && unklar.anzahl > unklar.zeilen.length ? <p className="zn-hinweis">{unklar.zeilen.length} {tt("von")} {zahl(unklar.anzahl, "Auftrag", "Aufträgen")} {tt("gelesen, die neuesten zuerst.")}</p> : null}

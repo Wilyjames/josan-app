@@ -17,7 +17,7 @@ import DatumFeld from "../../components/DatumFeld.jsx";
 import EinsatzbereichFeld from "../lohn/components/EinsatzbereichFeld.jsx";
 import FicheLueckenHinweis from "./FicheLueckenHinweis.jsx";
 import GeduldigesFeld from "../../components/GeduldigesFeld.jsx";
-import JosanWahl from "../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../gemeinsam/JosanWahl.jsx"; import GeleseneZahl from "../gemeinsam/GeleseneZahl.jsx"; import { zahlOderStrich } from "../../lib/planUngelesen.js";
 import { KOMBINATIONEN_STANDARD, kombinationAngelegtEreignis, kombinationEntferntEreignis, kombinationGrund, kombinationKollisionEreignis, kombinationenVon, standardFunktion } from "../../lib/funktionen.js";
 import KontoUmhaengen from "./KontoUmhaengen.jsx"; import { kontoUmhaengenAusfuehren, zielZustand } from "./kontoUmhaengen.js"; import { emailWarnungen, kontoFixAn, kontoFixPerMail, kontoVerwaist, lebendeIds, nichtVerknuepft } from "./kontoFix1208.js"; import KontenPruefung from "./KontenPruefung.jsx"; import { appNichtVerknuepft, kontenFehlerText, kontenHotfixAn, kontenPruefung, kontoAnzeige } from "./kontenHotfix1213.js";   /* Z1 HOTFIX 5 (13.12) : verwaltung:konten_hotfix_1213 (AUS = l écran d hier) */   // M3 konto-fix 1208 (B2 · B3 · G3 · G4 · G5 ; G7 · G11 · C6 · C7 sous verwaltung:konto_fix_1208)
 import ModuleJeProfil from "../rechte/ModuleJeProfil.jsx";
@@ -779,7 +779,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           <span className="fns" style={{color:kvFarbe(C.amber),alignSelf:"center"}}>· {tt("Einsatzplanung entfernen: nur mit Schreibrecht für die Einsatztabelle.")}</span>}
         </div>
       {(sd.imports||[]).length>0&&<div className="import-log">
-        <div className="lbl" style={{marginBottom:6}}>📥 {tt("Importierte Dateien")} ({(sd.imports||[]).length}) — {data.weeks.length} {tt("Wochen")} {tt("insgesamt")}:</div>
+        <div className="lbl" style={{marginBottom:6}}>📥 {tt("Importierte Dateien")} ({(sd.imports||[]).length}) — <GeleseneZahl n={data.weeks.length} wochen={data.weeks}/> {tt("Wochen")} {tt("insgesamt")}:</div>
         {sd.imports.slice().sort((a,b)=>String(a.ts).localeCompare(String(b.ts))).map((im,i)=>(
           <div key={i} className="import-log-item"><span>📄 <b>{im.name}</b></span>
             <span className="fns">{im.n} {tt("Wochen")} · {(()=>{try{return new Date(im.ts).toLocaleDateString(activeLocale())}catch{return"";}})()}</span></div>))}
@@ -1113,7 +1113,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
                 <span>{DROLE_LABEL[r]||r}</span></label>))}</div></td>
             <td data-lbl="">{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>{tt("Standard")}</button>}</td></tr>);})}
         </tbody></table></div>:rechteKnopf}</Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.alle_rechte" n="🛡" t="Alle Rechte — Lesen, Schreiben, Menüs, Sonderrechte" sub="Eine Quelle für Bildschirm und Server: ein Haken wirkt sofort. Der Administrator behält jedes Recht; die letzte Rolle eines Rechts und das eigene Recht „Rechte ändern“ lassen sich nicht entfernen.">{rechteOffen?<RechteMatrix supabase={rechteSb} toast={toast} tt={tt}/>:rechteKnopf}</Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.module_je_profil" n="🧩" t="Module je Profil — kein · Lesen · Schreiben · Lesen + Schreiben" sub="Je Profil jedes Modul (Menüeintrag) einstellen: Lesen gibt Menü und Leserechte, Schreiben die Schreib-Bereiche. Beträge, Sätze und Gesundheit kommen nie über „Lesen“ — eigener Schalter oben. Vorschau, dann Speichern.">{rechteOffen?<ModuleJeProfil supabase={rechteSb} toast={toast} tt={tt}/>:rechteKnopf}</Sec>}
-    <Sec anker="stammdaten.mitarbeiter" sprung="mitarbeiter" ordnung={STAMM_ORDNUNG.mitarbeiter} n="MA" t={`Mitarbeiter (${sd.mitarbeiter.length})`}>
+    <Sec anker="stammdaten.mitarbeiter" sprung="mitarbeiter" ordnung={STAMM_ORDNUNG.mitarbeiter} n="MA" t={`Mitarbeiter (${zahlOderStrich(sd.mitarbeiter.length,"app:stammdaten")})`}>
       {/* ============================================================
           04.09.2026 — RONDE RESPONSIVE · LE GRAND TABLEAU MITARBEITER.
           Proprietaire, 20 h 25 : « rends d'urgence toute l'application mobile

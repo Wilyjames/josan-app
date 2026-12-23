@@ -19,6 +19,10 @@
 
 const NETZ_WORTE = /Failed to fetch|NetworkError|Network request failed|Load failed|fetch failed|ERR_INTERNET_DISCONNECTED|ERR_NETWORK|Lesen hat nicht geantwortet|Keine Verbindung/i;
 
+/** Vrai si le serveur a répondu qu'il est EN PANNE (5xx, trop de demandes) : il n'a rien jugé, la même demande passera plus tard.
+ *  Un refus (4xx : droit, mois clos, contrainte) n'en est pas un. 23.12.2026, A1 (fix:plan_funkloch_1223). */
+export function istServerPanne(fehler) { const st = Number(fehler && fehler.status); return (st >= 500 && st < 600) || st === 429; }
+
 /** Vrai si l'erreur dit « aucune réponse du serveur ». */
 export function istNetzAusfall(fehler) {
   if (typeof navigator !== "undefined" && navigator && navigator.onLine === false) return true;

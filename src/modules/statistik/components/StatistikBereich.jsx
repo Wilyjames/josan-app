@@ -14,7 +14,7 @@ import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
 import { useMemo, useState, useEffect, useRef } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { KAT_LABEL, datevOhneKontoText, datevOhneKontoSatz } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { controllingInfoAn } from "../wirtschaftLage.js"; import { vorschlagSatz } from "../zahlenLage.js"; import GeldZwillingPanel from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
-import { useQuery } from "@tanstack/react-query"; import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js";   // Z1 N3 (13.12)
+import { useQuery } from "@tanstack/react-query"; import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; import GeldRuhig from "./GeldRuhig1223.jsx";   // Z1 N3 (13.12)
 import { queryClient } from "../../../data/queryClient.js"; import { mieteNichtGemessen, materialAusCache, MIETE_NICHT_GEMESSEN_TITEL, MIETE_NICHT_GEMESSEN_TEXT } from "../mieteNichtGemessen.js";   // audit 05.12 D4 (M11) : affichage seulement
 import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   /* N2 13.12 : le motif du serveur en allemand, jamais brut (« upstream timeout ») */ import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt, activeLocale } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 audit-fix 08.12 (16)
 import { frage } from "../../../lib/frage.js";
@@ -2056,7 +2056,7 @@ function DefizitTab({ ctx }) {
 // ============================================================
 //  Écran — routage par `view`
 // ============================================================
-export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rechnreg, ist, toast, goto, drole = "statistiker",
+export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rechnreg, ist, toast, goto, drole, schreibRechte, befund, ...p }) { return <GeldRuhig data={data} fin={fin} fuelwk={fuelwk} rechnreg={rechnreg} ist={ist} befund={befund ?? null}><StatistikSchirm {...p} {...{ view, data, fin, setFin, fuelwk, rechnreg, ist, toast, goto, drole, schreibRechte, befund }} /></GeldRuhig>; } function StatistikSchirm({ view, data, fin, setFin, fuelwk, rechnreg, ist, toast, goto, drole = "statistiker",
   // 04.09.2026, ronde ABC — la matrice RÉGLÉE des droits d'écriture
   // (`state:stammdaten.schreibrechte`). Absente, `darfSchreiben` retombe sur la
   // liste par défaut du domaine : le comportement d'hier, mot pour mot.

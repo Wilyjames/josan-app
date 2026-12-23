@@ -30,18 +30,20 @@
 // ============================================================
 import { entscheidungRang, zielFuer, ENTSCHEIDUNG_ANKER, reiterFuer, regelVon } from "../../../lib/entscheidungen.js";
 import { aufschubFuer } from "../../../lib/kompass.js";
-import { ansichtenVon, DROLE_LABEL, istProfil, profileMitAnsicht } from "../../../lib/roles.js";
+import { ansichtenVon, darfFuhrparkSchreiben, darfSchreiben, DROLE_LABEL, istProfil, profileMitAnsicht, schreibRechteAktuell } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
+import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { schichtKetteAusSchluessel } from "../../zwillingZustand/objektSchluessel1213.js";
 import { kurzHash } from "../../zwillingZustand/kurzHash.js";
 import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
+import { siehtAbweichungen } from "../../zwillingZustand/abweichungTitel.js";
 import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/direkt/profile/zaehlen.js";
 import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung.js";
 import { ablaufWort, EIGENER_TEXT, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon, wortZu } from "./worte.js";
 import { kurzSatz } from "../entscheidung/worte.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
-import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, wannText } from "./zeit.js";
+import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, vorbei, wannText } from "./zeit.js";
 
 const L = (x) => (Array.isArray(x) ? x : []);
 const s = (x) => String(x ?? "").trim();
@@ -54,7 +56,16 @@ export const DANACH_TAGE = 7;
 const nameVon = (p) => DROLE_LABEL[p] || p;
 
 /** Des événements sans règle dans lib/entscheidungen.js arrivent avec « lage » : l'écran où la chose se traite, s'il est ouvert à ce profil. */
-const GENAUER = Object.freeze({ panne: "fzereignis", lv_waechter: "projekte" });
+const GENAUER = Object.freeze({ panne: "fzereignis", lv_waechter: "projekte", abwesenheit_offen: "antr" });   // la demande sans réponse est chez « Anträge » ; « Abwesenheiten » ne montre que ce qui est accordé
+/** La clé de l'objet sur l'écran ouvert (kern/zeigen.js). Une absence est protégée : le fait n'en dit que le nombre, l'écran montre alors sa première demande sans réponse qui touche une Schicht. */
+const ANTRAG_IM_PLAN = "einsatzleiter-antr-krank-decider";
+const ANFRAGE_WARTET = "kraftstoff.anfrage.wartet";   // une Tankanfrage : le fait n'en dit aussi que le nombre
+export function suchVon(regel, id) {
+  const nr = s(id).slice(s(regel).length + 1);
+  if (regel === "tausch_offen") return nr && nr !== "gesamt" ? [`antrag:${nr}`] : [];
+  if (regel === "kraftstoff_offen") return [ANFRAGE_WARTET];
+  return regel === "abwesenheit_offen" ? [ANTRAG_IM_PLAN] : [];
+}
 /** L'endroit exact dans l'app : { view, anker, reiter, pfad }. Une Schicht nommée ouvre son Kasten dans le Wochenplan. */
 export function zielVon(f, profil) {
   const eigen = GENAUER[f.regel], view = eigen && istProfil(profil) && ansichtenVon(profil).includes(eigen) ? eigen : zielFuer(f.regel, profil) || f.ziel || "lage";
@@ -76,10 +87,23 @@ const EIGENE_AUFGABEN = Object.freeze({ view: "todos", pfad: "/todos", anker: nu
 /** Un bouton n'ouvre jamais un écran fermé à ce profil (`ansichtenVon`, la porte de l'app ; aucun droit n'est élargi). « Alle Aufgaben » fermé : « Meine Aufgaben ».
  *  Sinon la Lage, et la carte dit qui peut ouvrir l'écran : d'abord un métier, présent aujourd'hui, avant la direction. */
 function offenesZiel(e, profil, vertretung, satz = true) {
+  // « Bewerten » chez qui le registre ne montre aucune Abweichung ouvrait un écran vide : pas de bouton, la ligne dit qui décide (les écrans qui ne lisent pas `entscheidet` mènent à la Lage)
+  const nk = (/(?:^|:)(nk_[a-z_]+)/.exec(`${s(e.regel)}:${s(e.vor)}`) || [])[1] || (e.ziel && e.ziel.view === "abweichungen" ? "nk_bewertung_offen" : null); if (nk && !siehtAbweichungen(profil)) return { ziel: { view: "lage", anker: null, reiter: null, pfad: "/lage" }, geste: "Zur Lage", entscheidet: nameVon((regelVon(nk) || {}).besitzer || "qm") };
   const view = e.ziel && e.ziel.view, auf = istProfil(profil) ? ansichtenVon(profil) : null; if (!auf || !view || auf.includes(view)) return null;
   if (view === "todosall" && auf.includes("todos")) return { ziel: { ...EIGENE_AUFGABEN }, geste: "Meine Aufgaben öffnen" };
   const weg = new Set(Object.keys(vertretung || {})), wer = profileMitAnsicht(view).filter((q) => q !== "master" && q !== profil && !weg.has(q)).sort((a, b) => istLeitung(a) - istLeitung(b)).slice(0, 2).map(nameVon);
   return { ziel: { view: "lage", anker: null, reiter: null, pfad: "/lage" }, geste: "Zur Lage", ...(satz ? { warumDu: `${e.warumDu} ${wer.length ? `Öffnen kann es: ${wer.join(" oder ")}.` : "Dein Profil kann es nicht öffnen."}` } : {}) };
+}
+
+/** Seul le Fuhrpark (et qui en a le Schreibrecht) change quelque chose dans ses écrans ; les autres y lisent « Nur-Lese-Zugriff » (réception h98). Leur bouton dit donc « Ansehen »,
+ *  et la feuille nomme qui le fait. Une panne va aussi à l'Einsatzleitung et à la Fahrgemeinschaft pour LEUR part : leur bouton ouvre l'écran où elles agissent. Aucun droit n'est élargi. */
+const FUHRPARK_SCHIRM = /^(?:fuhrpark|fz[a-z]+)$/;
+function fuhrparkBei(e, profil, satz = true) {
+  const rechte = schreibRechteAktuell(); if (!e.ziel || !(e.regel === "panne" || FUHRPARK_SCHIRM.test(s(e.ziel.view))) || !istProfil(profil) || darfFuhrparkSchreiben(profil, rechte)) return null;
+  const eigen = e.regel !== "panne" ? null : profil === "fahrgemeinschaft" ? ["fahrgemeinschaft", "Fahrt prüfen", "Du prüfst, wer jetzt mit wem fährt."] : darfSchreiben("plan", profil, rechte) && ansichtenVon(profil).includes("plan") ? ["plan", "Schicht prüfen", "Du prüfst, ob das Team trotzdem zur Baustelle kommt."] : null;
+  if (!eigen && !ansichtenVon(profil).includes(e.ziel.view)) return null;   // pas même à voir : offenesZiel le dit
+  if (!eigen) return { geste: "Ansehen", ...(satz ? { warumDu: "Das macht der Fuhrpark. Du kannst es nur ansehen." } : {}) };
+  return { ziel: { view: eigen[0], anker: null, reiter: null, pfad: `/${eigen[0]}` }, geste: eigen[1], ...(satz ? { warumDu: `Um das Fahrzeug kümmert sich der Fuhrpark. ${eigen[2]}` } : {}) };
 }
 
 /** Le rang d'une chose. Un jour déjà passé n'est plus un départ : il compte comme un retard, et ne passe pas devant la Schicht de ce soir. */
@@ -107,6 +131,8 @@ function schrittVon(f, profil, dran, nenne) {
   const id = s(f.id).toLowerCase(), v = L(dran && dran.vorgaenge).find((x) => x && s(x.id) && id.startsWith(`netz:${s(x.id).toLowerCase()}#`)) || null, bei = v ? s(v.dran) || null : null, mein = bei === profil;
   return { dran: bei ? (mein ? profil : bei) : null, wo: v && v.rolle === "lohn" ? null : nenne, warumDu: !bei ? "Wer dran ist: nicht gelesen." : warumDu(profil, { fuer: mein ? v.fuer : null, traeger: bei }), folge: !bei ? "Der Ablauf geht nicht weiter." : mein ? wortVon("kette_schritt_wartet").folge : `Der Ablauf wartet auf ${nameVon(bei)}.`, meins: bei ? mein : null };
 }
+/** Le nom du Nachweis peut être un type de visite médicale : seul un profil qui lit les pièces médicales le voit (décision du 06.11., verwaltung/medizinUrteil.js). Les autres gardent « ein Pflicht-Nachweis ». */
+const darfMedizin = (profil) => rechtOderStandard("dokumente.medizinisch.select", profil, ["master", "chefin", "verwaltung"]);
 function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
   // un préavis parle avec les mots de la chose dont l'échéance approche ; il garde sa règle, son numéro et son compte
   const vor = f.regel === VORWARNUNG && f.quelle && f.quelle.regel ? f.quelle.regel : null, sache = vor || f.regel;
@@ -117,12 +143,13 @@ function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
   const schritt = netz ? schrittVon(f, profil, dran, ohneSchritt(f.ursache) || null) : null;
   return {
     id: s(f.id), art: netz ? "ablauf" : f.regel === "aufgabe_ueberfaellig" || f.regel === "aufgabe_blockiert" ? "aufgabe" : "meldung",
-    was, wo: schutz ? null : (lv && lv.wo) || s(f.baustelle) || s(f.person) || L(f.objekte).slice(0, 2).map(s).filter(Boolean).join(", ") || null, wann: wannText(f.beginn, f.tag),
+    was, wo: schutz ? null : (lv && lv.wo) || s(f.baustelle) || s(f.person) || L(sache === "pflicht_vor_einsatz" && !darfMedizin(profil) ? [] : f.objekte).slice(0, 2).map(s).filter(Boolean).join(", ") || null, wann: wannText(f.beginn, f.tag),
     warumDu: warumDu(profil, { fuer, traeger }), folge: w.folge, bis: frist ? bisText(frist, heute) : fahrt && tag && tag >= heute ? bisText(f.beginn || f.tag, heute) : null,
     dringend: f.schwere === "rot" || (!!frist && frist < heute) || (fahrt && !!tag && tag >= heute && tag <= tagePlus(heute, 1)), ziel: zielVon(vor ? { ...f, regel: vor } : f, profil), quelle: "Lage",
-    geste: (lv && lv.geste) || w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : (LEERE_URSACHE.test(s(f.ursache)) ? null : s(f.ursache)) || (r && r.ursache) || null, fall: null, vor: vor ? f.quelle.id : null, meins: EIGENER_TEXT.has(f.regel) || !traeger || traeger === profil || !!fuer,
+    geste: (lv && lv.geste) || w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : (LEERE_URSACHE.test(s(f.ursache)) ? null : s(f.ursache)) || (r && r.ursache) || null, fall: null, such: suchVon(sache, vor ? f.quelle.id : f.id), vor: vor ? f.quelle.id : null, meins: EIGENER_TEXT.has(f.regel) || !traeger || traeger === profil || !!fuer,
     dran: fuer || !traeger ? profil : traeger, seit: frist && frist < heute ? frist : null, seitUm: s(f.beleg && f.beleg.zeit) || null,   // pour les sept réponses (./info.js)
     spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
+    ...(sache === "pflicht_vor_einsatz" && darfMedizin(profil) && n < 2 && s(L(f.objekte)[0]) ? { kurz: `Nachweis fehlt: ${s(f.objekte[0])}`, dokument: s(f.objekte[0]) } : {}),   // 65 lignes « Vor dem Einsatz fehlt ein Pflicht-Nachweis » : le nom du Nachweis les distingue
     ...(schritt || {}),
   };
 }
@@ -136,12 +163,13 @@ function ausFall(x, profil, q, heute, jetzt) {
   const folge = L(x.folgen).find((y) => y && s(y.was) && y.zustand !== "fertig" && y.ort !== "wochenplan") || null;
   const geste = L(x.gesten).map((g) => ({ g, z: zielAusGeste(g) })).find((y) => y.z && !/Netz/.test(y.g.name)) || null;   // « Vom Netz gestarteten Schritt … » : un mot du code, le bouton du sujet prend sa place
   const leute = L(x.personen).length;
+  const antrag = lohn ? "" : (/^abwesenheit:(.+)$/.exec(s(x.objekt)) || [])[1] || "", hier = geste && geste.z.view !== "abwesenheiten" ? geste.z : null;   // une demande sans réponse se décide chez « Anträge »
   return {
     id: s(x.id), art: "fall", was: lohn ? w.was : (iso ? ohneTag(s(x.titel), deTag(tag)) : s(x.titel)), wo: lohn ? null : s(x.baustelle) || (leute > 1 ? null : s(x.person)) || null, wann: wannText(iso, null),
     warumDu: warumDu(profil, { fuer: q && q.fuer, traeger: q ? null : x.zustaendig }), folge: lohn ? null : w.folge || (folge ? ohneKopf(s(folge.was), x.baustelle) : null), bis: bisText(iso, heute) || s(x.frist) || null,
-    dringend: x.zustand === "blockiert" || (!ohneAbfahrt(impakt) && !!tag && tag <= tagePlus(heute, 1)), ziel: geste ? geste.z : zielVon({ regel, ziel: null }, profil), quelle: "Planspiel",
+    dringend: x.zustand === "blockiert" || (!ohneAbfahrt(impakt) && !!tag && tag <= tagePlus(heute, 1)), ziel: antrag && !hier ? zielVon({ regel: "abwesenheit_offen", ziel: null }, profil) : geste ? geste.z : zielVon({ regel, ziel: null }, profil), quelle: "Planspiel",
     geste: geste ? s(geste.g.name) : w.geste, regel: regel || s(x.sorteId) || s(x.sorte), schwere, anzahl: 1, rang, ids: [s(x.id)], person: lohn ? null : s(x.person) || null, tag, warum: lohn ? null : s(x.was) || s(x.ursache) || null,
-    fall: lohn ? null : { stunden: x.stunden ?? null, stundenText: x.stundenText || null, optionen: L(x.optionen).length, weitere: x.weitere || null, leute }, dran: q || !x.zustaendig ? profil : x.zustaendig, meins: true, spaeter: [{ id: s(x.id), stand: x.zustand ?? null, anzahl: null, schwere }],
+    fall: lohn ? null : { stunden: x.stunden ?? null, stundenText: x.stundenText || null, optionen: L(x.optionen).length, weitere: x.weitere || null, leute }, such: antrag ? [`antrag:${antrag}`] : [], dran: q || !x.zustaendig ? profil : x.zustaendig, meins: true, spaeter: [{ id: s(x.id), stand: x.zustand ?? null, anzahl: null, schwere }],
     lage: lohn ? null : lageAus(x.lage),
   };
 }
@@ -178,11 +206,27 @@ function fremdesZusammen(liste) {
   for (const e of liste) {
     const k = e.meins === false && e.art === "meldung" && !e.fall ? `${e.regel}|${e.warumDu}` : null, z = k && g.get(k);
     if (!z) { const n = k ? { ...e, ids: [...e.ids], spaeter: [...e.spaeter], orte: e.wo ? [e.wo] : [] } : e; if (k) g.set(k, n); aus.push(n); continue; }
-    z.ids.push(...e.ids); z.spaeter.push(...e.spaeter); z.anzahl += e.anzahl; z.vorab = (z.vorab || 0) + (e.vorab || 0); z.dringend = z.dringend || e.dringend; if (e.schwere === "rot") z.schwere = "rot"; z.mehr = true; if (e.wo) z.orte.push(e.wo);
+    z.ids.push(...e.ids); z.such = [...L(z.such), ...L(e.such)]; z.spaeter.push(...e.spaeter); z.anzahl += e.anzahl; z.vorab = (z.vorab || 0) + (e.vorab || 0); z.dringend = z.dringend || e.dringend; if (e.schwere === "rot") z.schwere = "rot"; z.mehr = true; if (e.wo) z.orte.push(e.wo);
   }
   for (const z of g.values()) {
     const orte = [...new Set(z.orte)]; delete z.orte; if (!z.mehr) continue; delete z.mehr;
-    z.was = `${wortZu(z).thema || z.was}: ${sachen(z)}`; z.wann = null; z.person = null; if (orte.length > 1) z.wo = `${orte[0]} und ${orte.length - 1} ${z.regel === "bestand_niedrig" ? (orte.length === 2 ? "weiterer" : "weitere") + " Artikel" : orte.length === 2 ? "weitere Stelle" : "weitere Stellen"}`;
+    z.was = `${wortZu(z).thema || z.was}: ${sachen(z)}`; z.wann = null; z.person = null; delete z.kurz; if (orte.length > 1) z.wo = `${orte[0]} und ${orte.length - 1} ${z.regel === "bestand_niedrig" ? (orte.length === 2 ? "weiterer" : "weitere") + " Artikel" : orte.length === 2 ? "weitere Stelle" : "weitere Stellen"}`;
+  }
+  return aus;
+}
+
+/** Cinquante fois « ein Pflicht-Nachweis fehlt » sur la même Baustelle le même jour : une ligne, le nombre, et dans la feuille chaque personne avec son document (`teile`). `eintraege` garde chaque fait. */
+function pflichtenZusammen(liste) {
+  const g = new Map(), aus = [];
+  for (const e of liste) {
+    const k = e.dokument && e.meins !== false && e.wo && e.tag ? `${e.wo}|${e.tag}` : null, z = k && g.get(k);
+    if (!z) { const n = k ? { ...e, ids: [...e.ids], spaeter: [...e.spaeter], teile: [e] } : e; if (k) g.set(k, n); aus.push(n); continue; }
+    z.teile.push(e); z.ids.push(...e.ids); z.spaeter.push(...e.spaeter); z.anzahl += e.anzahl; z.vorab = (z.vorab || 0) + (e.vorab || 0); z.dringend = z.dringend || e.dringend; if (e.schwere === "rot") z.schwere = "rot";
+  }
+  for (const z of g.values()) {
+    if (z.teile.length < 2) { delete z.teile; continue; }
+    z.was = `Fehlende Nachweise vor dem Einsatz: ${z.teile.length}`; z.kurz = `Fehlende Nachweise: ${z.teile.length}`; z.person = null; delete z.dokument;
+    z.teile.sort((a, b) => s(a.person).localeCompare(s(b.person), "de") || a.dokument.localeCompare(b.dokument, "de"));
   }
   return aus;
 }
@@ -191,7 +235,7 @@ export const TEILWEISE_SATZ = "Dein Profil sieht hier nicht alles. Es können me
 /** `file.teilweise` (teilweise.js) : « … : 2 » devient « … : mindestens 2 » sur les cartes et les thèmes de ces règles. */
 export function teilweiseSagen(regeln, karten, gruppen) {
   const r = new Set(regeln || []); if (!r.size) return;
-  for (const e of karten) if (e.art === "meldung" && r.has(e.regel)) { e.was = e.was.replace(/: (\d+)$/, ": mindestens $1"); e.warumDu = `${e.warumDu} ${TEILWEISE_SATZ}`; }
+  for (const e of karten) if (e.art === "meldung" && r.has(e.regel)) { e.was = e.was.replace(/: (\d+)$/, ": mindestens $1"); if (e.kurz) e.kurz = e.kurz.replace(/: (\d+)$/, ": mindestens $1"); e.warumDu = `${e.warumDu} ${TEILWEISE_SATZ}`; }
   for (const g of gruppen) if (r.has(g.regel)) g.einheit = `${g.einheit}, mindestens`;
 }
 const MA = "mitarbeiter";
@@ -207,6 +251,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   // la file du serveur ne contient que ce qu'un poste a comparé au plan ; tant que celui-ci ne l'a pas fait, elle peut être courte sans être complète
   if (alle && file.abgeglichen === false) { nicht.push(ABGLEICH); if (T.START === true || file.abgleicht) laedt.push(ABGLEICH); }
   for (const r of L(file && file.offen)) { const w = wortVon(r).thema || r; nicht.push(w); laedt.push(w); }   // ce profil ne l'a pas encore mesurée lui-même (teilweise.js)
+  for (const r of L(file && file.ohne)) nicht.push(`${wortVon(r).thema || r}: für dein Profil nicht sichtbar`);   // elle ne viendra pas : on le dit, on n'attend pas
   // une règle que personne n'a mesurée n'est pas un zéro : elle est nommée
   for (const f of alle || []) if (f.nichtGemessen) nicht.push(wortVon(f.regel).thema || s(f.text));
   const D = T.DRAN || null, F = T.FAELLE ? (Array.isArray(T.FAELLE) ? { faelle: T.FAELLE, nichtGelesen: [] } : T.FAELLE) : null, vertretung = (D && D.vertretung) || null;
@@ -265,11 +310,11 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     const z = (F ? L(F.faelle) : []).filter((x) => x && x.zustand !== "geschlossen" && (SORTE[x.sorte] || [])[0] === e.regel && s(x.baustelle)).sort((a, b) => s(a.fristIso || "9").localeCompare(s(b.fristIso || "9")))[0];
     if (z) e.wo = `zuerst: ${[s(z.baustelle), isoTag(z.fristIso) ? `bis ${tagWort(isoTag(z.fristIso))}` : ""].filter(Boolean).join(", ")}`;
   }
-  for (const e of new Set([...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])])) { ohneCode(e); Object.assign(e, offenesZiel(e, p, vertretung)); e.ziel = { ...e.ziel, text: e.geste }; }
-  for (const g of gruppen) Object.assign(g, offenesZiel(g, p, vertretung, false));
+  for (const e of new Set([...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])])) { ohneCode(e); Object.assign(e, fuhrparkBei(e, p)); Object.assign(e, offenesZiel(e, p, vertretung)); e.ziel = { ...e.ziel, text: e.geste }; e.vorbei = vorbei(e.bis, heute); }
+  for (const g of gruppen) { Object.assign(g, fuhrparkBei(g, p, false)); Object.assign(g, offenesZiel(g, p, vertretung, false)); }
   const alles = [...faelle, ...jede.filter((f) => !weg.has(f)), ...vorgaenge].sort(nachRang);
   const eintraege = alles.filter((e) => !spaeter(e, heute)), danach = alles.filter((e) => spaeter(e, heute)).sort((a, b) => a.tag.localeCompare(b.tag) || nachRang(a, b));
-  const lohn = lohnF.length, karten = fremdesZusammen(eintraege);
+  const lohn = lohnF.length, karten = pflichtenZusammen(fremdesZusammen(eintraege));
   teilweiseSagen(file && file.teilweise, karten, gruppen);
   return {
     eintraege, karten, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), danach, vertagt: vertagt.sort(nachRang),
@@ -306,7 +351,7 @@ export const einheitVon = (n) => (n === 1 ? "offener Punkt" : "offene Punkte");
 /** Par sujet : le même compte que le Planspiel (PROFILE.dran.jeArt), le plus grand d'abord. Le geste ouvre la liste entière de ce sujet. */
 function gruppenVon(offen, jede, profil) {
   const g = new Map();
-  offen.forEach((f, i) => { const w = wortZu(f), k = f.regel, e = g.get(k) || { thema: w.thema, anzahl: 0, geste: w.geste, ziel: { ...zielVon({ regel: f.regel, ziel: f.ziel }, profil) }, regel: k, rot: 0, ids: [] }; e.anzahl += jede[i].anzahl; if (f.schwere === "rot") e.rot += 1; e.ids.push(s(f.id)); g.set(k, e); });
+  offen.forEach((f, i) => { const w = wortZu(f), k = f.regel, e = g.get(k) || { thema: w.thema, anzahl: 0, geste: w.geste, ziel: { ...zielVon({ regel: f.regel, ziel: f.ziel }, profil) }, regel: k, rot: 0, ids: [], such: [] }; e.anzahl += jede[i].anzahl; if (f.schwere === "rot") e.rot += 1; e.ids.push(s(f.id)); e.such = [...new Set([...e.such, ...suchVon(f.regel, f.id)])]; g.set(k, e); });
   for (const e of g.values()) e.einheit = einheitVon(e.anzahl);
   return [...g.values()].sort((a, b) => b.anzahl - a.anzahl || a.thema.localeCompare(b.thema));
 }

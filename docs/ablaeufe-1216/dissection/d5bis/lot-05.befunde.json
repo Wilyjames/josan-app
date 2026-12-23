@@ -168,7 +168,7 @@
             "jedes Profil mit Leitstand-Lesung (ProfilZieleVoll)"
           ],
           "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:190",
-          "schirm": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:188",
+          "schirm": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:189",
           "stufen": {
             "1": "Meldet Vorwarnung beim Öffnen",
             "2": "Regler ohne Wirkung: kein Vorschlag im Client",

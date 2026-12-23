@@ -564,7 +564,8 @@
       "appels": [
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886",
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:903",
-        "src/modules/bestaetigung/repository.js:963"
+        "src/modules/bestaetigung/repository.js:963",
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520"
       ],
       "ecrit": [
         {
@@ -594,7 +595,7 @@
           "devrait": false
         }
       ],
-      "doutes": "l.903 : même geste pour les Fälle d'autres semaines (clé bestaetigung:planungsfaelle_alle_1130). Ne ferme pas la ligne planungs_faelle de la table (seul le KV change)."
+      "doutes": "l.903 : même geste pour les Fälle d'autres semaines (clé bestaetigung:planungsfaelle_alle_1130). Ne ferme pas la ligne planungs_faelle de la table (seul le KV change). « Alle n als entschieden markieren » (src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520) : le même geste, Fall par Fall, pour une absence de plusieurs jours."
     },
     {
       "id": "bestaetigung.abwesenheitAbgleichen",
@@ -1434,7 +1435,7 @@
           "cible": "state:anwesen (écrit par l'hôte MaPlan, hors part)"
         }
       ],
-      "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:131 — hors part",
+      "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:135 — hors part",
       "bouton": "⭐ Team melden (Sakra)",
       "declencheur": "clic",
       "suivants": [
@@ -1743,7 +1744,7 @@
     {
       "id": "bestaetigung.uhrzeitMarkeQuittieren",
       "appels": [
-        "src/modules/bestaetigung/logic.js:496",
+        "src/modules/bestaetigung/logic.js:497",
         "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
       ],
       "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage"

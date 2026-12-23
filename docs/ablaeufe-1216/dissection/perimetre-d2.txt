@@ -171,6 +171,7 @@ src/modules/ln/projektBuero.js
 src/modules/ln/pruefscore.js
 src/modules/ln/rechnung.js
 src/modules/ln/rechnungBezahlt.js
+src/modules/ln/rechnungFehltStand.js
 src/modules/ln/rechnungInsPlan.js
 src/modules/ln/rechnungKreis1213.js
 src/modules/ln/rechnungLnPflicht.js
@@ -265,6 +266,7 @@ src/modules/projekte/lnVersand/LnVersandBadge.jsx
 src/modules/projekte/lnVersand/LnVersandLage.jsx
 src/modules/projekte/lnVersand/LnVersandSchirm.jsx
 src/modules/projekte/lnVersand/LnVersandVorschauVoll.jsx
+src/modules/projekte/lnVersand/lnMailErsatz.js
 src/modules/projekte/lnVersand/lnMailLage.js
 src/modules/projekte/lnVersand/lnMailRegeln.js
 src/modules/projekte/lnVersand/lnMailRegeln1204.js
@@ -302,15 +304,19 @@ src/modules/projekte/ntAntrag.js
 src/modules/projekte/ohneLvPosition1213.js
 src/modules/projekte/pjBereiche.js
 src/modules/projekte/pjKopf.js
+src/modules/projekte/planFelder1223.js
 src/modules/projekte/preisLuecke.js
+src/modules/projekte/projektAbschlussOffen.js
 src/modules/projekte/projektDetailStil.js
 src/modules/projekte/projektDoku1214.js
 src/modules/projekte/projektDokuRepository.js
 src/modules/projekte/projektPremium.js
 src/modules/projekte/projektPremiumKarten.jsx
 src/modules/projekte/projektStammdaten.js
+src/modules/projekte/projektZiel1223.js
 src/modules/projekte/punktFolge.js
 src/modules/projekte/qmFreigabe.js
+src/modules/projekte/rechnungOhneLv.js
 src/modules/projekte/repository.js
 src/modules/projekte/sollLvGruppen1212.js
 src/modules/projekte/sucheQuellen.js
@@ -674,6 +680,7 @@ src/modules/tagesbericht/netzMessung.js
 src/modules/tagesbericht/netzSteuerung.js
 src/modules/tagesbericht/netzVerbindungen.js
 src/modules/tagesbericht/netzVorschlaege.js
+src/modules/tagesbericht/ohneTechnik.js
 src/modules/tagesbericht/pauseFragt.js
 src/modules/tagesbericht/profilEmpfang.js
 src/modules/tagesbericht/profilVerteilung.js

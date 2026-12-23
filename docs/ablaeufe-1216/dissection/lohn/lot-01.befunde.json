@@ -22,7 +22,7 @@
      "nr": 1,
      "geste": "woche.weekEinsaetze",
      "titel_de": "Einsätze der Woche ableiten (Name, Netto, Wirkung, Tor, Durchführung)",
-     "beleg": "src/lib/woche.js:782",
+     "beleg": "src/lib/woche.js:787",
      "schreibt": "nichts (Rechnung im Speicher)",
      "profil": "system",
      "auch": [],
@@ -45,7 +45,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/lib/woche.js:782"
+      "beleg": "src/lib/woche.js:787"
      },
      "schutz": "garde.bestaetigungsTor"
     },
@@ -1526,25 +1526,25 @@
    "quelle": "D5bis",
    "eintrag": "ks-schaetz-waechter/serverQuellen.js:21 Import unpackWeek aus lib/woche.js",
    "ablauf": "DL.lohn.lohnRechnen",
-   "beleg": "src/lib/woche.js:546"
+   "beleg": "src/lib/woche.js:551"
   },
   {
    "quelle": "D5bis",
    "eintrag": "Zwilling-/Regler-Module importieren weekEinsaetze/geplanteSchicht aus lib/woche.js (machbarkeit, quellen, conceptReste, kettePremium, leitstand, q2, q3, r36, raccord7, stundenKette, verhalten/*)",
    "ablauf": "DL.lohn.lohnRechnen",
-   "beleg": "src/lib/woche.js:782"
+   "beleg": "src/lib/woche.js:787"
   },
   {
    "quelle": "D5bis",
    "eintrag": "GeldZwilling.jsx:9 / FuhrparkGeldZwilling.jsx:9 Import allEinsaetze aus lib/woche.js",
    "ablauf": "DL.lohn.lohnRechnen",
-   "beleg": "src/lib/woche.js:881"
+   "beleg": "src/lib/woche.js:886"
   },
   {
    "quelle": "D5bis",
    "eintrag": "erfahrung/lesen.js:32 Import zusatzNormalisieren; lageQuellen.js:31 blockHatEinsatz; AppZwilling.jsx:12 weekIndexForDate; MaZwilling.jsx:18 nextShifts (lib/woche.js)",
    "ablauf": "DL.lohn.lohnRechnen",
-   "beleg": "src/lib/woche.js:336"
+   "beleg": "src/lib/woche.js:341"
   },
   {
    "quelle": "D4",

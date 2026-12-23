@@ -13,7 +13,8 @@ const P = "einsatzleiter", jetzt = BEISPIEL_JETZT;
 const liste = { ...wasLiegtBei({ profil: P, teile: BEISPIEL_TEILE, jetzt }), gelesen: true };
 const leer = { ...wasLiegtBei({ profil: "qm", teile: BEISPIEL_TEILE, jetzt }), gelesen: true };
 const ungelesen = { ...wasLiegtBei({ profil: "chefin", teile: BEISPIEL_TEILE, jetzt }), gelesen: false };
-const malen = (l, mehr = {}) => renderToStaticMarkup(<LageNeu liste={l} jetzt={jetzt} name="Erika Beispiel" auftraege={[]} lektionen={[]} oeffnen={() => {}} {...mehr} />);
+const malen = (l, mehr = {}) => renderToStaticMarkup(<LageNeu liste={l} jetzt={jetzt} name="Erika Beispiel" auftraege={[]} lektionen={[]} oeffnen={() => {}} offen {...mehr} />);   // `offen` : les deux blocs du bas ouverts
+const zu = (l, mehr = {}) => malen(l, { offen: false, ...mehr });
 
 describe("la bande d'un écran", () => {
   it("ce qui se règle ici, dans l'ordre de la liste ; trois au plus, le reste compté", () => {
@@ -63,8 +64,8 @@ describe("la Lage", () => {
     expect(malen(ungelesen)).toContain("Wird gelesen"); expect(malen(ungelesen)).not.toMatch(/liegt gerade nichts/);
   });
   it("au plus cinq choses, un bouton chacune, dans l'ordre de la liste ; Josan n'est pas en haut", () => {
-    const html = malen(liste), erste = html.slice(0, html.indexOf("Nach Thema") > 0 ? html.indexOf("Nach Thema") : undefined);
-    expect([...erste.matchAll(/zn-karte[^>]*data-eintrag="([^"]+)"/g)].map((m) => m[1])).toEqual(liste.vorn.map((e) => e.id));
+    const html = malen(liste), erste = html.slice(0, html.indexOf("Mehr zur Lage"));
+    expect([...erste.matchAll(/zn-zeile[^>]*data-eintrag="([^"]+)"/g)].map((m) => m[1])).toEqual(liste.vorn.map((e) => e.id));
     expect(liste.vorn.length).toBeLessThanOrEqual(5); expect(erste).not.toContain("Josan");
   });
   it("vide et tout lu : « Bei dir liegt gerade nichts. » ; vide mais il manque une lecture : « Soweit gelesen »", () => {
@@ -72,7 +73,15 @@ describe("la Lage", () => {
     expect(malen({ ...leer, nichtGelesen: ["Aufgaben"] })).toContain("Soweit gelesen, liegt nichts bei dir.");
   });
   it("l'ancienne Lage ne se calcule pas tant qu'on ne l'ouvre pas", () => {
-    let n = 0; expect(malen(liste, { alt: () => { n += 1; return null; } })).toContain("Alle Zahlen und Ansichten"); expect(n).toBe(0);
+    const n = []; expect(malen(liste, { alt: (teil) => { n.push(teil); return null; } })).toContain("Alle Zahlen und Ansichten"); expect(n).toEqual(["oben"]);
+  });
+  it("l'ordre du Chef (19:40) : le salut en une ligne, la Lage qu'il connaît, « Bei dir », la liste fermée, « Mehr zur Lage » fermé ; aucune explication sur la page", () => {
+    const html = zu(liste, { alt: (teil) => <p>ALT-{teil}</p> }), rot = liste.eintraege.filter((e) => e.schwere === "rot" || e.dringend).length;
+    const stellen = ["lgn-gruss", "ALT-oben", "Bei dir", "Mehr zur Lage"].map((x) => html.indexOf(x)); expect(stellen).toEqual([...stellen].sort((a, b) => a - b)); expect(stellen[0]).toBeGreaterThan(0);
+    expect(html).toContain(`${liste.eintraege.length} offen · ${rot} dringend`); expect(html).not.toMatch(/zn-zeile|zn-karte|ALT-rest|Sonst:|Bis:|Mehr dazu|So denkt Josan mit|Deine Aufträge an Josan|Nicht gelesen/);
+    expect(html.split(`${liste.eintraege.length} offen`)).toHaveLength(2);   // une seule ligne le dit
+    const laedt = zu({ ...liste, laedt: ["Aufgaben"] }), text = (x) => x.replace(/<[^>]+>/g, ""); expect(laedt).toContain("data-laedt"); expect(text(laedt)).toBe(text(zu({ ...liste, laedt: [] })));   // la marque ne change aucun mot, donc aucune hauteur
+    expect(zu(ungelesen)).toContain("wird gelesen"); expect(zu(ungelesen)).not.toMatch(/\d+ offen/);
   });
 });
 

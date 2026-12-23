@@ -20,7 +20,7 @@ import { tt } from "../../../i18n.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { useStatistik } from "../hooks.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
-import { useRentabilitaet, PeriodSwitch } from "./StatistikBereich.jsx";
+import { useRentabilitaet, PeriodSwitch } from "./StatistikBereich.jsx"; import GeldRuhig from "./GeldRuhig1223.jsx";
 import StartIcon from "../../smart/components/StartIcon.jsx";
 
 // c-stat 04 (11.11.2026, PR-gf-f-02) : `PeriodSwitch` est monté ici HORS de `.stk`, où vivent ses règles (styles.js:3349-3355) — ‹ › « Heute » sortaient bruts (20×22 px). Ses règles, jetons seulement, sous `.lka`.
@@ -56,7 +56,7 @@ export function ablageSatz(stand, fehler) {   // eslint-disable-line react-refre
   return { art: "info", text: tt("Nichts abzulegen") + (stand.grund ? " — " + tt(stand.grund) : "") };
 }
 
-export default function LohnkostenAblage({ data, fin, fuelwk, rechnreg, ist, befund = null, drole, schreibRechte = null, nurLesen: nurLesenVon = null }) {
+export default function LohnkostenAblage({ data, fin, fuelwk, rechnreg, ist, befund, drole, schreibRechte, nurLesen, ...p }) { return <GeldRuhig data={data} fin={fin} fuelwk={fuelwk} rechnreg={rechnreg} ist={ist} befund={befund ?? null} warten={<section className="lka" data-anker="lohn.lohnkosten-ablage" aria-busy="true" aria-label={tt("Lohnkosten für die Statistik")}><style>{STIL}</style><b>{tt("Lohnkosten für die Statistik")}</b><small role="status">{tt("Wird gerechnet …")}</small></section>}><Ablage {...p} {...{ data, fin, fuelwk, rechnreg, ist, befund, drole, schreibRechte, nurLesen }} /></GeldRuhig>; } function Ablage({ data, fin, fuelwk, rechnreg, ist, befund = null, drole, schreibRechte = null, nurLesen: nurLesenVon = null }) {
   // Wer das Recht nicht hat, liest nur : der Knopf FEHLT (nie disabled).
   const nurLesen = nurLesenVon === null ? !darfSchreiben("lohnkosten_ablage", drole, schreibRechte) : !!nurLesenVon;
   const st = useStatistik(); const ks = useLeitstand();

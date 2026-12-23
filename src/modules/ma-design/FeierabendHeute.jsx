@@ -20,5 +20,5 @@ export default function FeierabendHeute({ me, schicht, phase, nurLesen = false, 
   const week = (wochen || []).find((w) => w && w.tag === schicht.weekTag) || null;
   if (nurLesen || !stand || stand.st !== "vorort" || typeof mutiereAnwesen !== "function" || !week) return null;
   const tun = async () => { setLaeuft(true); try { await praesenz({ e: schicht, s: "feierabend", week, me, name: me.name || "", mutiereAnwesen, toast: toast || (() => {}), anw: anw || stand }); } finally { setLaeuft(false); } };
-  return <button type="button" className="mx-btn gold" style={{ flex: "1 1 100%" }} data-anker="heute.feierabend" disabled={laeuft} onClick={tun}>{tt("Feierabend")}</button>;
+  return <button type="button" className="mx-btn gold" data-anker="heute.feierabend" disabled={laeuft} onClick={tun}>{tt("Feierabend")}</button>;
 }

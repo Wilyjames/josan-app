@@ -28,8 +28,17 @@ describe("le menu", () => {
     expect(auditProbeNav(NAV, MENU, null)).toBe(NAV);
   });
   it("dans SMART, à la place du lien vers la Mappe ; la Mappe reste dans QUALITÄT", () => {
+    _readFromFuerBank(AN); expect(auditProbeNav(NAV, [...MENU, AUDIT_PROBE_ANSICHT], null)).toBe(NAV);   // sans sa clé : le menu ne change pas (ordre du Chef, 23.12.)
+    _readFromFuerBank({ ...AN, "nav:audit_probe_1223": "an" });
     const n = auditProbeNav(NAV, [...MENU, AUDIT_PROBE_ANSICHT], null);
     expect(n[0][1].map((x) => x[0])).toEqual(["lage", "auditprobe"]); expect(n[1]).toBe(NAV[1]); expect(auditProbeTitel("auditprobe")).toBe("Audit-Probe"); expect(auditProbeTitel("plan")).toBeNull();
+  });
+  it("menu et barre du bas d'hier : sans l'entrée d'hier, rien de neuf ; avec elle, même place et même nom", () => {
+    _readFromFuerBank({ ...AN, "nav:audit_probe_1223": "an" });
+    const R = [["COCKPIT", [["lage", "Lage"], ["tagesberichte_team", "Digitaler Zwilling"]]], ["QUALITÄT", [["auditmappe", "Audit-Mappe"]]]], allow = ["lage", AUDIT_PROBE_ANSICHT];
+    expect(auditProbeNav(R, allow, null)).toBe(R);
+    const M = [["COCKPIT", [["lage", "Lage"], ["auditmappe", "Audit-Probe"], ["entscheidungen", "Entscheidungen"]]], R[1]], n = auditProbeNav(M, allow, null);
+    expect(n.map((g) => [g[0], g[1].map((x) => x[1])])).toEqual(M.map((g) => [g[0], g[1].map((x) => x[1])])); expect(n[0][1][1][0]).toBe("auditprobe"); expect(n[1]).toBe(M[1]);
   });
 });
 

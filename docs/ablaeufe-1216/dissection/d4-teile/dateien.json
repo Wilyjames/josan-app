@@ -7,17 +7,17 @@
     [
      1,
      63,
-     "Écran Speicher sorti d'App.jsx : lnState/antraege/lohn/qualis en props ; vollzugriff = istAdmin (roles.js:832, master/chefin). messen() lit state:fileindex (sGet l.55) et getFile de chaque id pour sommer les tailles — lecture seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Écran Speicher sorti d'App.jsx : lnState/antraege/lohn/qualis en props ; vollzugriff = istAdmin (roles.js:832, master/chefin). messen() lit state:fileindex (sGet l.55) et getFile de chaque id pour sommer les tailles — lecture seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      64,
      105,
-     "Trois gestes d'écriture : freigebenWoche (l.64) supprime les binaires LN d'une semaine via lnWocheFreigeben/dateiEntfernen (lib/files.js:195 → sSet file:<id> null + state:fileindex) puis marque freigegeben dans state:ln par setLnState (App.jsx:1988 spiegelSchreiben) ; freigebenAU (l.77) efface les AU et pose freigegeben dans state:antraege ; freigebenLohn (l.83) idem sur state:lohn (paie) ; freigebenAlle (l.90) fait les trois via alleUploadsFreigeben. Aucune garde darfSchreiben : seul l'accès à la vue (roles.js:356 lnb, 222/223) et istAdmin pour AU/Lohn. Aucun Verlauf ni cloche. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Trois gestes d'écriture : freigebenWoche (l.64) supprime les binaires LN d'une semaine via lnWocheFreigeben/dateiEntfernen (lib/files.js:195 → sSet file:<id> null + state:fileindex) puis marque freigegeben dans state:ln par setLnState (App.jsx:1988 spiegelSchreiben) ; freigebenAU (l.77) efface les AU et pose freigegeben dans state:antraege ; freigebenLohn (l.83) idem sur state:lohn (paie) ; freigebenAlle (l.90) fait les trois via alleUploadsFreigeben. Aucune garde darfSchreiben : seul l'accès à la vue (roles.js:356 lnb, 222/223) et istAdmin pour AU/Lohn. Aucun Verlauf ni cloche. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
      164,
-     "clearCache (l.107) efface localStorage hors clés d'appareil (wirdVomCacheGeleert) puis location.reload — technique, la base n'est pas touchée. Rendu : KPI, liste des semaines LN avec « Dateien freigeben » (l.143), blocs AU/Lohn réservés à vollzugriff (l.147), boutons « Alle empfangenen Uploads löschen » (l.160) et « App-Cache leeren » (l.161). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "clearCache (l.107) efface localStorage hors clés d'appareil (wirdVomCacheGeleert) puis location.reload — technique, la base n'est pas touchée. Rendu : KPI, liste des semaines LN avec « Dateien freigeben » (l.143), blocs AU/Lohn réservés à vollzugriff (l.147), boutons « Alle empfangenen Uploads löschen » (l.160) et « App-Cache leeren » (l.161). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -157,7 +157,7 @@
     [
      1,
      105,
-     "Imports ; listes de droits locales DARF_LN/DARF_RECH (master, chefin, teamleiter, lnb), DARF_TANK (+kraftstoff), DARF_FOTO (master, chefin, teamleiter, einsatzleiter) l.85-93, lues via rechtOderStandard(\"sonder.postfach_*\") ; Sec de présentation. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Imports ; listes de droits locales DARF_LN/DARF_RECH (master, chefin, teamleiter, lnb), DARF_TANK (+kraftstoff), DARF_FOTO (master, chefin, teamleiter, einsatzleiter) l.85-93, lues via rechtOderStandard(\"sonder.postfach_*\") ; Sec de présentation. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
@@ -177,12 +177,12 @@
     [
      512,
      700,
-     "addFoto: saveFile, dann dateienRepository.fotoHinzufuegen (l.527) nur am geöffneten Kasten. Darstellung des Felds: Typauswahl nach Rechten, Ziel Name/A-Nr/Zeitraum, Knöpfe « LN hochladen », « Rechnung zuordnen », « Tankbeleg hochladen », « Foto hochladen », Import Datencenter (DokumentWaehler)."
+     "addFoto: saveFile, dann dateienRepository.fotoHinzufuegen (l.527) nur am geöffneten Kasten. Darstellung des Felds: Typauswahl nach Rechten, Ziel Name/A-Nr/Zeitraum, Knöpfe « LN hochladen », « Rechnung zuordnen », « Tankbeleg hochladen », « Foto hochladen », Import Datencenter (DokumentWaehler). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      701,
      862,
-     "Composant principal : akteur = personne de session ; garde d'écriture useSchreibWache(\"dateien\",\"fotoHinzufuegen\") l.730 + updateWeek fourni ; nichtSchreiben() l.739. Lectures : sidecars, notation, NK, Aushänge, Klärungen, Unterkunft, Fahrgemeinschaft, canal Sakra, dokumente, rechnungzuordnung. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Composant principal : akteur = personne de session ; garde d'écriture useSchreibWache(\"dateien\",\"fotoHinzufuegen\") l.730 + updateWeek fourni ; nichtSchreiben() l.739. Lectures : sidecars, notation, NK, Aushänge, Klärungen, Unterkunft, Fahrgemeinschaft, canal Sakra, dokumente, rechnungzuordnung. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      863,
@@ -197,12 +197,12 @@
     [
      1153,
      1302,
-     "delTankbeleg (l.1185) : direkt → tankbelegDirektLoeschen (Papierkorb, l.1211) + tankbelegDateiLoeschen (l.1215) ; puis tankbelegAufheben (l.1220) en dernier. Rendu de l'en-tête, sélecteur Baustelle/KW, PostfachDownload. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "delTankbeleg (l.1185) : direkt → tankbelegDirektLoeschen (Papierkorb, l.1211) + tankbelegDateiLoeschen (l.1215) ; puis tankbelegAufheben (l.1220) en dernier. Rendu de l'en-tête, sélecteur Baustelle/KW, PostfachDownload. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1303,
      1502,
-     "Portes Phase C (Akte/Checkliste/Kontrolle — navigation), équipe, AktionenPanel monté si kannSchreiben (l.1366), table LN/RE, bouton « LN entfernen » (l.1392, canLn), LnPostfach intégré, Rechnungen + « Rechnungs-Zuordnung entfernen » (l.1459, canRech), Kraftstoff et 🗑 Tankbeleg (l.1491, canTank). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Portes Phase C (Akte/Checkliste/Kontrolle — navigation), équipe, AktionenPanel monté si kannSchreiben (l.1366), table LN/RE, bouton « LN entfernen » (l.1392, canLn), LnPostfach intégré, Rechnungen + « Rechnungs-Zuordnung entfernen » (l.1459, canRech), Kraftstoff et 🗑 Tankbeleg (l.1491, canTank). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1503,
@@ -222,7 +222,7 @@
     [
      1,
      147,
-     "Feuille CSS téléphone du Baustellen-Postfach (chaîne posée une fois dans <head>, stilEinsetzen l.131) et marqueur data-schirm-postfach sur <html> (schirmMarkieren l.143). Uniquement du DOM/style, aucune donnée métier écrite. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "Feuille CSS téléphone du Baustellen-Postfach (chaîne posée une fois dans <head>, stilEinsetzen l.131) et marqueur data-schirm-postfach sur <html> (schirmMarkieren l.143). Uniquement du DOM/style, aucune donnée métier écrite. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -247,17 +247,17 @@
     [
      1,
      300,
-     "En-tête : écran du document F4 (aperçu = même texte que le PDF), gestes tous câblés par l'HÔTE (onExport, onRueckgabe, onZustand, onNeueVersion, onArchivieren, onHerunterladen, onTeilen, onAppSenden, onUnterschreiben, onKorrigieren, onZurueckAnManager, onFreigeben, onKorrekturAnfordern, kundenDirekt) — l'écran n'écrit rien lui-même ; couleurs des dimensions DIM_FARBE. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "En-tête : écran du document F4 (aperçu = même texte que le PDF), gestes tous câblés par l'HÔTE (onExport, onRueckgabe, onZustand, onNeueVersion, onArchivieren, onHerunterladen, onTeilen, onAppSenden, onUnterschreiben, onKorrigieren, onZurueckAnManager, onFreigeben, onKorrekturAnfordern, kundenDirekt) — l'écran n'écrit rien lui-même ; couleurs des dimensions DIM_FARBE. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      326,
-     "En-tête : écran du document F4 (aperçu = même texte que le PDF), gestes tous câblés par l'HÔTE (onExport, onRueckgabe, onZustand, onNeueVersion, onArchivieren, onHerunterladen, onTeilen, onAppSenden, onUnterschreiben, onKorrigieren, onZurueckAnManager, onFreigeben, onKorrekturAnfordern, kundenDirekt) — l'écran n'écrit rien lui-même ; couleurs des dimensions DIM_FARBE. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "En-tête : écran du document F4 (aperçu = même texte que le PDF), gestes tous câblés par l'HÔTE (onExport, onRueckgabe, onZustand, onNeueVersion, onArchivieren, onHerunterladen, onTeilen, onAppSenden, onUnterschreiben, onKorrigieren, onZurueckAnManager, onFreigeben, onKorrekturAnfordern, kundenDirekt) — l'écran n'écrit rien lui-même ; couleurs des dimensions DIM_FARBE. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      327,
      626,
-     "États locaux, oubli d'état au changement de pièce (l.425), aperçu automatique de l'original via onAnsehen (lecture), calcul des zones signables, meineZone, dimensions/freigabe/umlauf lues de vertrauen.js, droits d'affichage : correction (l.587), retour au manager (l.611), libération (l.633) gardés par darfSchreiben passé par l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "États locaux, oubli d'état au changement de pièce (l.425), aperçu automatique de l'original via onAnsehen (lecture), calcul des zones signables, meineZone, dimensions/freigabe/umlauf lues de vertrauen.js, droits d'affichage : correction (l.587), retour au manager (l.611), libération (l.633) gardés par darfSchreiben passé par l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      627,
@@ -267,7 +267,7 @@
     [
      651,
      950,
-     "Gestes : umschalten (Set en mémoire, l.657), exportieren → onExport (l.676), drucken (l.686), ansehen (lecture), unterschriftSpeichern → onUnterschreiben (l.722), Bauüberwacher : kundenDirekt.oeffnen/unterschreiben (l.748/767), zurueckAnManager (l.792), freigeben (l.824), korrekturAnfordern (Grund exigé, l.843), herunterladen (l.851), teilen (l.864), appSenden (l.899), Rückgabe (prepFile puis onRueckgabe l.917), zustandSetzen (Grund exigé pour abgelehnt, l.956), archivieren (Grund exigé, l.973), neueVersion (l.988). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Gestes : umschalten (Set en mémoire, l.657), exportieren → onExport (l.676), drucken (l.686), ansehen (lecture), unterschriftSpeichern → onUnterschreiben (l.722), Bauüberwacher : kundenDirekt.oeffnen/unterschreiben (l.748/767), zurueckAnManager (l.792), freigeben (l.824), korrekturAnfordern (Grund exigé, l.843), herunterladen (l.851), teilen (l.864), appSenden (l.899), Rückgabe (prepFile puis onRueckgabe l.917), zustandSetzen (Grund exigé pour abgelehnt, l.956), archivieren (Grund exigé, l.973), neueVersion (l.988). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      951,
@@ -277,7 +277,7 @@
     [
      991,
      1290,
-     "Rendu : barre de signature (l.1058), rangée des gestes conditionnés (darfSchreiben, darfSenden, darfArchivieren, sperre), synthèse LN (champs obligatoires, lignes sans fonction, Unterschreitung matériel — l.1245-1246 ne font que formater du texte), circulation (umlauf), demandes de correction, LnwBearbeiten → onKorrigieren (l.1326). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Rendu : barre de signature (l.1058), rangée des gestes conditionnés (darfSchreiben, darfSenden, darfArchivieren, sperre), synthèse LN (champs obligatoires, lignes sans fonction, Unterschreitung matériel — l.1245-1246 ne font que formater du texte), circulation (umlauf), demandes de correction, LnwBearbeiten → onKorrigieren (l.1326). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1291,
@@ -347,7 +347,7 @@
     [
      93,
      173,
-     "papierkorbZeile (ce que la liste affiche), PAPIERKORB_GRUND (refus serveur en phrases, dont monat_geschlossen, nicht_planbar), clés react-query par domaine, garde Büro-Projekt (trg_18d), textes PAPIERKORB_HINWEIS (purge quotidienne à 30 jours avec sauvegarde). Pur."
+     "papierkorbZeile (ce que la liste affiche), PAPIERKORB_GRUND (refus serveur en phrases, dont monat_geschlossen, nicht_planbar), clés react-query par domaine, garde Büro-Projekt (trg_18d), textes PAPIERKORB_HINWEIS (purge quotidienne à 30 jours avec sauvegarde). Pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

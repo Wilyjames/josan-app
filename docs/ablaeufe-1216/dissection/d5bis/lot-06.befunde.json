@@ -516,12 +516,12 @@
      "nr": 1,
      "geste": "leitstand.bilanzAnzeigen",
      "titel_de": "Urteil, Prognose und Plafond je Woche zeigen",
-     "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
+     "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52",
      "schreibt": "nichts",
      "profil": "Leitung mit Leitstand-Ansicht",
      "auch": [],
      "rechtZeile": null,
-     "schirm": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:37",
+     "schirm": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:44",
      "stufen": {
       "1": "Informiert auf dem Leitstand",
       "2": "Regler ohne Wirkung: kein Vorschlag 'Nachtrag erfassen'",
@@ -530,7 +530,7 @@
       "5": "Regler ohne Wirkung: kein Lernen"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
+      "1": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52",
       "2": null,
       "3": null,
       "4": null,
@@ -949,7 +949,7 @@
    "marke": "Lohn — D-LOHN"
   },
   {
-   "beleg": "src/modules/zwillingRegler/leitstand/ziele.js:211",
+   "beleg": "src/modules/zwillingRegler/leitstand/ziele.js:212",
    "text_de": "Quelle vorschuss liest Vorschuss-Antraege (nur Status/Datum, Betrag nie) fuer lohn:vorschuss_2t.",
    "marke": "Lohn — D-LOHN"
   }

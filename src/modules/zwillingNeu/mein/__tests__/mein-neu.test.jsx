@@ -51,9 +51,9 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     const [a, b, c] = LISTE.vorn, h = bild({ liste: { ...LISTE, vorn: [{ ...a, meins: true }, { ...b, meins: false }], andere: [{ ...c, id: "eilig-1", bei: "einsatzleiter" }] } }), o = [`data-eintrag="${a.id}"`, "Eilig bei anderen", 'data-eintrag="eilig-1"', "zuständig sind andere", `data-eintrag="${b.id}"`].map((x) => h.indexOf(x));
     expect(o.every((x) => x > 0)).toBe(true); expect([...o].sort((x, y) => x - y)).toEqual(o); expect(zahl(h, /Eilig bei anderen/g)).toBe(1); expect(zahl(h, /data-art="haupt"/g)).toBe(1);
   });
-  it("« Alle ansehen » nennt die Karten, die es öffnet, dieselbe Zahl wie oben", () => {
+  it("« Alle zeigen » nennt die Karten, die es öffnet, dieselbe Zahl wie oben", () => {
     const h = bild({ liste: { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }], eintraege: [...LISTE.vorn, ...LISTE.vorn, ...LISTE.vorn], laedt: [] } }), n = LISTE.vorn.length;
-    expect(h).toContain(`${n} von ${n + 1} Karten`); expect(h).toContain(`Alle ansehen: ${n + 1} Karten`);
+    expect(h).toContain(`${n} von ${n + 1}`); expect(h).toContain(`Alle zeigen (${n + 1})`);
   });
   it("LV-Wächter in einem einfachen Satz; eine Sammelkarte sagt, wo man anfängt", () => {
     expect(lvSatz("LV-Wächter · Projekt Muster · Los 9: LV fast verbraucht (geleistet, LN, offene RE) — Nachtrag prüfen")).toEqual({ wo: "Projekt Muster, Los 9", was: "Fast alles ist abgerufen", geste: "Nachtrag prüfen" });
@@ -87,13 +87,15 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     const u = g({ angehalten: null }); expect(u).toContain("Aufträge, bereit. Nicht gelesen, ob der Bereich gestoppt ist"); expect(u).not.toContain("gleich");
     const f = g({ status: "einspruch_frist", anzahl: 1, angehalten: 1, bis: "2030-01-09T08:00:00Z" }); expect(f).toContain("Auftrag, angehalten, bis der Bereich wieder startet"); expect(f).not.toContain("09:00");
   });
-  it("Neues wird gezählt, nicht dazwischengeschoben; erster Lauf: « werden geladen », nicht « 0 von 7 »; « Alle ansehen » zeigt die Karten", () => {
+  it("Neues wird gezählt, nicht dazwischengeschoben; erster Lauf: « werden geladen », nicht « 0 von 7 »; « Alle zeigen » zeigt die Karten", () => {
     const h = bild({ liste: { ...LISTE, neue: 3, neueZeigen: nichts } }); expect(h).toContain('data-geste="zn-neue"'); expect(h).toContain("3 neue anzeigen"); expect(h.indexOf("zn-neue")).toBeGreaterThan(h.lastIndexOf("data-eintrag=")); expect(bild()).not.toContain("zn-neue");
-    const v = bild({ liste: { ...LISTE, vorn: [], vorlaeufig: true, neue: 2 } }); expect(v).toContain("Deine Fälle werden geladen"); expect(v).not.toMatch(/0 von|Alle ansehen|zn-neue|Gerade liegt nichts/);
+    const v = bild({ liste: { ...LISTE, vorn: [], vorlaeufig: true, neue: 2 } }); expect(v).toContain("Deine Fälle werden geladen"); expect(v).not.toMatch(/0 von|Alle zeigen|zn-neue|Gerade liegt nichts/);
+    const F = { ...LISTE.eintraege[0], id: "fremd", ids: ["fremd"], meins: false }, w = bild({ liste: { ...LISTE, eintraege: [F], karten: [F], vorn: [F], vorlaeufig: true } });   // K11: der Platz des Eigenen steht oben, « nichts zugeteilt » wäre noch nicht wahr
+    expect(w).toContain("Deine Fälle werden geladen"); expect(w).toContain("Das siehst du mit, zuständig sind andere"); expect(w).not.toContain("Dir selbst ist nichts zugeteilt"); expect(w.indexOf("Deine Fälle werden geladen")).toBeLessThan(w.indexOf("Das siehst du mit"));
     expect(bild({ liste: { ...LISTE, vorn: [], vorlaeufig: false, laedt: [] } })).toMatch(/Deine Fälle werden geladen/);   // nie « 0 von 2 », auch ohne das Zeichen
-    const viele = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }] }, t = bild({ liste: { ...viele, laedt: ["Aufgaben"] } }); expect(t).toContain("Alle ansehen"); expect(t).not.toMatch(/\d+ von \d+|Alle ansehen: /);   // kein Gesamt, solange etwas unterwegs ist
+    const viele = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }] }, t = bild({ liste: { ...viele, laedt: ["Aufgaben"] } }); expect(t).toContain("Alle zeigen"); expect(t).not.toMatch(/\d+ von \d+|Alle zeigen: /);   // kein Gesamt, solange etwas unterwegs ist
     expect(bild({ liste: { ...LISTE, eintraege: [], karten: [], vorn: [], vorlaeufig: false, nichtGelesen: [], laedt: [] } })).toContain("Gerade liegt nichts bei dir.");
-    const k = [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }]; expect(bild({ liste: { ...LISTE, karten: k } })).toContain(`${LISTE.vorn.length} von ${k.length} Karten`);
+    const k = [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }]; expect(bild({ liste: { ...LISTE, karten: k } })).toContain(`${LISTE.vorn.length} von ${k.length}`);
   });
   it("ein anderer Bildschirm öffnet oben; ein Nein lässt die Seite, wo sie ist", () => {
     const flaeche = { scrollTop: 900, scrollHeight: 2000, clientHeight: 700, scrollTo({ top, behavior }) { if (behavior === "instant") this.scrollTop = top; } }, el = { parentElement: flaeche }; vi.stubGlobal("document", { body: {}, scrollingElement: null }); vi.stubGlobal("getComputedStyle", () => ({ overflowY: "auto" }));
@@ -119,5 +121,11 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   it("Stil: keine px außer 1px, keine Farbe im Klartext", () => {
     const css = fs.readFileSync(new URL("../mein.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     expect((css.match(/[\d.]+px/g) || []).filter((x) => x !== "1px")).toEqual([]); expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+  });
+  it("ordre du Chef, 19:40 : la liste d'abord, une ligne par chose ; tout le reste fermé dessous, avec son nombre ; « nicht gelesen » se voit sans ouvrir", () => {
+    const h = bild({ liste: { ...LISTE, nichtGelesen: ["Fuhrpark"], laedt: [] }, unklar: null, getan: null, weiteres: () => null }), vor = h.slice(0, h.indexOf("zn-fach"));
+    expect(vor).not.toMatch(/Sonst:|Mehr dazu|Stand \d|Nicht gelesen|class="zn-karte"/); expect(h).not.toMatch(/<details[^>]* open/);
+    for (const a of ["zn.getan", "zn.danach", "zn.vorschlaege", "zn.weiteres", "zn.seite"]) expect(h.indexOf(a)).toBeGreaterThan(vor.length);
+    expect(h).toContain("<small>2 Teile nicht gelesen</small>"); expect(h).toContain("<small>nicht gelesen</small>"); expect(h).toContain("Nicht gelesen: Unklare Aufträge · Fuhrpark");
   });
 });

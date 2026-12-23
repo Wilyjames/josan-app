@@ -25,25 +25,7 @@ export const GEWOLLT = Object.freeze({
       ["  return { eintraege, ungelesen: teamUngelesenSumme({ dispo: q.teamUngelesen || 0, schichten: unread, abteilungen: abt, rest }),"]],
   ],
   // A5 (9983052f36e) : dans une conversation neuve la bulle part avant l'Umfrage, le Termin ou la voix ; l'objet posé se relit tout de suite ; A2 lot 10 (fd2eb1a30bb), clé éteinte : la Baustelle du jour
-  // 23.12 (h97b) C2-JAHRESWECHSEL : le bandeau discret sans suite, sous les feuilles (z-index)
-  "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx": [
-    [["import { keinFalschesGruenAn } from \"../../../lib/keinFalschesGruen1219.js\"; import { tt } from \"../../../i18n.js\"; import { dossierAuditAn } from \"../../../lib/dossierAudit1219.js\"; import { ohneFolgen } from \"./ohneFolgen.js\"; import { PlanWirkungStill } from \"./PlanWirkungStill.jsx\";"],
-      ["import { keinFalschesGruenAn } from \"../../../lib/keinFalschesGruen1219.js\"; import { tt } from \"../../../i18n.js\"; import { dossierAuditAn } from \"../../../lib/dossierAudit1219.js\";"]],
-    [[".pwb{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:49;width:min(760px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:16px 18px;border:1px solid var(--linie-weich);border-radius:18px;background:linear-gradient(135deg,color-mix(in oklab,var(--akzent) 9%,var(--flaeche)) 0%,var(--flaeche) 55%);color:var(--tinte);box-shadow:0 18px 48px -18px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.08);animation:pwb-ein .18s ease-out} @media screen and (max-width:620px){.pwb{z-index:75}} /* A1 23.12 : 49 = au-dessus de la page (15 à 45), SOUS toute fenêtre (.modal-bg 50 au bureau) ; au téléphone, 75 : au-dessus du Kasten ouvert (70), sous .modal-bg (80) */"],
-      [".pwb{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:55;width:min(760px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:16px 18px;border:1px solid var(--linie-weich);border-radius:18px;background:linear-gradient(135deg,color-mix(in oklab,var(--akzent) 9%,var(--flaeche)) 0%,var(--flaeche) 55%);color:var(--tinte);box-shadow:0 18px 48px -18px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.08);animation:pwb-ein .18s ease-out} /* A1 23.12 : 55 = au-dessus de la page (15 à 41), SOUS toute fenêtre (.modal-bg 80, .frage-bg 1100) ; à 1200 la bande cachait les boutons de l envoi */"]],
-    [["  const aktuell = nochAktuell(stand); if (ohneFolgen({ stand, w, projekte, nichtGelesen: projekte === PROJEKTE_NICHT_GELESEN })) return <PlanWirkungStill css={CSS} aktuell={aktuell && !weg} geaendert={!aktuell} zurueck={() => { setWeg(true); planWirkungRueckgaengig(stand); }} />;"],
-      ["  const aktuell = nochAktuell(stand);"]],
-  ],
   "src/modules/chat/components/MaChatSchichten.jsx": [
-    // 23.12 (h97b) f141f9e30a0 : des noms pour le lecteur d'écran
-    [["                    <button aria-label={tt(\"Bearbeiten\")} className=\"linkbtn\" data-anker={\"ma-chat.nachricht-bearbeiten.\" + m.id} title={tt(\"Bearbeiten\")}"],
-      ["                    <button className=\"linkbtn\" data-anker={\"ma-chat.nachricht-bearbeiten.\" + m.id} title={tt(\"Bearbeiten\")}"]],
-    [["                    <button aria-label={tt(\"Löschen\")} className=\"linkbtn\" data-anker={\"ma-chat.nachricht-zurueckziehen.\" + m.id} title={tt(\"Löschen\")}"],
-      ["                    <button className=\"linkbtn\" data-anker={\"ma-chat.nachricht-zurueckziehen.\" + m.id} title={tt(\"Löschen\")}"]],
-    [["          <button aria-label={tt(\"Anträge & Belege\")} className=\"linkbtn no-print\" data-anker=\"ma-chat.antraege\" aria-expanded={blatt}"],
-      ["          <button className=\"linkbtn no-print\" data-anker=\"ma-chat.antraege\" aria-expanded={blatt}"]],
-    [["        <button aria-label={vollbild ? tt(\"Vollbild verlassen\") : tt(\"Vollbild\")} className=\"linkbtn no-print\" data-anker=\"ma-chat.vollbild\" aria-pressed={vollbild}"],
-      ["        <button className=\"linkbtn no-print\" data-anker=\"ma-chat.vollbild\" aria-pressed={vollbild}"]],
     [["import { UmfrageKarte, UmfrageErstellen } from \"./ChatUmfrage.jsx\"; import { useUmfragen } from \"../useUmfragen.js\"; import { neueUmfrageId, umfrageText } from \"../umfragen.js\"; import { mitFaden } from \"../fadenZuerst.js\";"],
       ["import { UmfrageKarte, UmfrageErstellen } from \"./ChatUmfrage.jsx\"; import { useUmfragen } from \"../useUmfragen.js\"; import { neueUmfrageId, umfrageText } from \"../umfragen.js\";"]],
     [["      <MaEinreichen tt={tt} nurLesen={nurLesen} plan={{ data, name, maId: michId || \"\" }} onWahl={oeffneEinreichen}"],

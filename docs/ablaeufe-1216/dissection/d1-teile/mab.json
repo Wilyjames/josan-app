@@ -409,7 +409,7 @@
     {
       "id": "maDesign2.sakraTeamMelden",
       "titre_de": "Sakra: Anwesenheit des Teams melden",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:128", "src/modules/maDesign2/plan/planGesten.js:131", "src/modules/maDesign2/plan/Plan.jsx:705"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:132", "src/modules/maDesign2/plan/planGesten.js:135", "src/modules/maDesign2/plan/Plan.jsx:705"],
       "ecrit": [{"art": "repository", "cible": "zeitbefundRepository via mutiereAnwesen (state:anwesen, von sakra)"}, {"art": "repository", "cible": "durchfuehrungRepository.sakraMeldung"}],
       "ecran": "Plan · Schichtblatt · « Team melden (Sakra) » — src/modules/maDesign2/plan/Plan.jsx:693",
       "bouton": "anwesend",
@@ -424,7 +424,7 @@
     {
       "id": "maDesign2.lnEntfernen",
       "titre_de": "Leistungsnachweis entfernen",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:152", "src/modules/maDesign2/plan/planGesten.js:154", "src/modules/maDesign2/plan/planGesten.js:157", "src/modules/maDesign2/plan/Plan.jsx:736"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:156", "src/modules/maDesign2/plan/planGesten.js:158", "src/modules/maDesign2/plan/planGesten.js:161", "src/modules/maDesign2/plan/Plan.jsx:736"],
       "ecrit": [{"art": "datei", "cible": "dateiEntfernen (fichier LN)"}, {"art": "kv", "cible": "state:ln (setLnState)"}],
       "ecran": "Plan · Schichtblatt · « Nach der Schicht » — src/modules/maDesign2/plan/Plan.jsx:716",
       "bouton": "entfernen",
@@ -433,7 +433,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (disabled nurLesen) ; mot LÖSCHEN (planGesten.js:124)",
       "peutAussi": [],
-      "signaux": [{"type": "verlauf", "ou": "src/modules/maDesign2/plan/planGesten.js:155", "quoi": "ln_entfernt (seulement mois clos)", "devrait": false}, {"type": "cloche", "ou": null, "quoi": "ein nach der Abgabe zurückgezogener LN benachrichtigt das LN-Management nicht, das ihn prüfen konnte", "devrait": true}],
+      "signaux": [{"type": "verlauf", "ou": "src/modules/maDesign2/plan/planGesten.js:159", "quoi": "ln_entfernt (seulement mois clos)", "devrait": false}, {"type": "cloche", "ou": null, "quoi": "ein nach der Abgabe zurückgezogener LN benachrichtigt das LN-Management nicht, das ihn prüfen konnte", "devrait": true}],
       "doutes": "state:ln = Leistungsnachweis (pas la paie)."
     },
     {
@@ -499,7 +499,7 @@
     {
       "id": "maDesign2.fgIchKomme",
       "titre_de": "Fahrgemeinschaft: Ich komme (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:163", "src/modules/maDesign2/plan/Plan.jsx:524"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:167", "src/modules/maDesign2/plan/Plan.jsx:524"],
       "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.empfangBestaetigen (state:fahrgemeinschaften)"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:500",
       "bouton": "✓ Ich komme",
@@ -514,7 +514,7 @@
     {
       "id": "maDesign2.fgMitfahrtAbsagen",
       "titre_de": "Fahrgemeinschaft: Kann nicht mitfahren (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:171", "src/modules/maDesign2/plan/Plan.jsx:525"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:175", "src/modules/maDesign2/plan/Plan.jsx:525"],
       "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.mitfahrtAbsagen"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft — src/modules/maDesign2/plan/Plan.jsx:500",
       "bouton": "↩ Kann nicht mitfahren",
@@ -529,7 +529,7 @@
     {
       "id": "maDesign2.fgProblemMelden",
       "titre_de": "Fahrgemeinschaft: Problem melden (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:178", "src/modules/maDesign2/plan/Plan.jsx:528"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:182", "src/modules/maDesign2/plan/Plan.jsx:528"],
       "ecrit": [{"art": "repository", "cible": "fgProblemRepository.melden (state:fahrgemeinschaft_probleme)"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft — src/modules/maDesign2/plan/Plan.jsx:500",
       "bouton": "Problem melden",
@@ -898,7 +898,7 @@
     {"id": "maDesign2.dochKommenGlockeZurueck", "appels": ["src/modules/maDesign2/plan/planGesten.js:47"], "raison": "Dérivée de « Ich kann doch kommen » (dochKommen) : retire la cloche de l'Absage après l'envoi du message neuf ; refusée, la cloche reste. Le geste lui-même (un message dans state:msgs et maMeldungSenden) n'est pas encore un geste de D1 : à inscrire au prochain relevé"},
     {"id": "maTeamB1.vollbildMerken", "appels": ["src/modules/maTeamB1/useTeamVollbild.js:18"], "raison": "préférence d'affichage (plein écran Team) en sessionStorage"},
     {"id": "maTeamB1.entwurfMerken", "appels": ["src/modules/maTeamB1/teamEntwurf.js:61"], "raison": "brouillon local par fil (sessionStorage)"},
-    {"id": "maHeute.teamGruppenCacheInvalidieren", "appels": ["src/modules/maHeute/aufgabenQuellen.js:85"], "raison": "invalidation de cache react-query"},
+    {"id": "maHeute.teamGruppenCacheInvalidieren", "appels": ["src/modules/maHeute/aufgabenQuellen.js:88"], "raison": "invalidation de cache react-query"},
     {"id": "maTeamB1.filAlsGelesen", "appels": ["src/modules/maTeamB1/TeamFil.jsx:101"], "raison": "quittance de lecture automatique à l'ouverture du fil (chatRepository.alsGelesen) — état lu/non-lu"},
     {"id": "maTeamB1.dispoQuittung", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:42"], "raison": "quittance de lecture automatique (rm:true dans state:msgs) à l'ouverture du fil Dispo"},
     {"id": "maTeamB1.glockeGelesen", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:48", "src/modules/maTeamB1/dispoFaden.js:105", "src/modules/maTeamB1/maChatGlocke.js:37", "src/modules/maTeamB1/TeamMaB1.jsx:183"], "raison": "solde des cloches lues (notificationsRepository.markGelesen) — état lu/non-lu"},

@@ -2120,7 +2120,8 @@
    "id": "app.zwillingFertig",
    "titre_de": "Zwilling fertig — nur Geänderte benachrichtigen",
    "appels": [
-    "src/legacy/App.jsx:8909"
+    "src/legacy/App.jsx:8909",
+    "src/legacy/App.jsx:8910"
    ],
    "ecrit": [
     {
@@ -2813,6 +2814,12 @@
     "src/legacy/App.jsx:11295"
    ],
    "raison": "commentaire (mention de updateWeek)"
+  },
+  {
+   "appels": [
+    "src/legacy/App.jsx:8215"
+   ],
+   "raison": "Map en mémoire : la marque « geändert » de « auf alle Tage übernehmen » s'efface quand tous les autres jours l'ont"
   }
  ],
  "ecrans": [

@@ -3,6 +3,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beiDirRechnen, standSetzen, standLeeren, standRuht, teilSetzen, beiDirStand, einStandAn, themaFaden } from "../beiDir1222.js";
+import { ketteBauen } from "../kette.js";
 import { EinStandKopf, offenWort, nachRueck } from "../EinStand1222.jsx";
 
 const A = [{ id: "praesenz-1", g: 0, verb: "Präsenz deines Teams melden" }, { id: "psa-1", g: 1, verb: "PSA & Kleidung bestätigen" }, { id: "verfuegbarkeit", g: 2, verb: "Verfügbarkeit pflegen" }];
@@ -29,6 +30,12 @@ describe("une liste, un nombre, une prochaine action", () => {
     const auf = vi.fn(), r = beiDirRechnen({ aufgaben: [...A, { id: "nachweise", g: 2, verb: "Nachweis erneuern" }], glieder: g, tueren: { profil: auf } });
     expect([r.anzahl, r.naechste.verb, r.naechste.halt]).toEqual([4, "Schein erneuern", "dokumente"]);
     r.naechste.tuer(); expect(auf).toHaveBeenCalledWith("x");
+  });
+  it("Ist-Zeit d'un jour passé : la porte ouvre SA Schicht, pas la semaine du jour", () => {
+    const k = ketteBauen({ ma: { id: "ma-1", name: "Erika Beispiel" }, heute: "2030-01-10", sicht: "ma", quellen: { zeiten: { ok: true, daten: { ohneIst: [{ id: "e1", datum: "2030-01-04", baustelle: "Musterstadt", schicht: { weekTag: "KW1", block: 2, tag: 4, abschnitt: "ist" } }], meldungen: [] } } } });
+    const faeden = k.bereiche.flatMap((b) => b.faeden), schicht = vi.fn(), oeffnen = vi.fn();
+    const z = beiDirRechnen({ aufgaben: [], faeden, tueren: { schicht }, oeffnen }).zeilen[0]; z.tuer(); expect(schicht).toHaveBeenCalledWith({ weekTag: "KW1", block: 2, tag: 4, abschnitt: "ist" }); expect(oeffnen).not.toHaveBeenCalled(); expect(z.sub).toContain("04.01.2030");
+    beiDirRechnen({ aufgaben: [], faeden, oeffnen }).zeilen[0].tuer(); expect(oeffnen).toHaveBeenCalled();   // sans la porte de l'app : le Plan, comme avant
   });
   it("l'action du chemin ne double jamais une ligne ; seule, elle devient la prochaine", () => {
     expect(beiDirRechnen({ aufgaben: A, weg: { verb: "Team melden", halt: "vorort" } }).anzahl).toBe(3);

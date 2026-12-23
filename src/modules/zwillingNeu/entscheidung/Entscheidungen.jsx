@@ -1,6 +1,7 @@
 // ============================================================
 //  ZWILLING NACH PLANSPIEL 1223 · Z3 — L'ÉCRAN « ENTSCHEIDUNGEN ». Rendu PUR : rien n'est lu ni écrit ici (modell.js range, quelle.js lit, Anschluss.jsx agit).
-//  Une décision ouverte à la fois : son meilleur Weg et son bouton d'abord, les autres Wege, ce qui ne va pas et les suites un clic plus loin.
+//  Ordre du Chef (23.12., 19:40) : une ligne par décision, jamais une carte ; rien ne s'ouvre seul. Toucher la ligne ouvre sa feuille : jusqu'à quand, qui
+//  décide, le meilleur Weg et son bouton, puis les autres Wege et les suites. Ce qui informe (pas lu, dossiers, déjà décidé) est dans UN bloc fermé, tout en bas.
 // ============================================================
 import { useInsertionEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -29,20 +30,20 @@ function Weg({ w, erst, onNehmen, gesagt = "" }) {
   );
 }
 
+/** Fermée, la ligne dit le jour une fois : « Schicht am Sa 26.12.2026 abgelehnt » → « Schicht abgelehnt ». Un autre jour reste. */
+const ohneTag = (titel, tag) => (tag ? String(titel).replace(/ (?:am )?((?:Mo|Di|Mi|Do|Fr|Sa|So) \d\d\.\d\d\.)\d{4}/g, (m, t) => (t === tag ? "" : m)) : titel);
 export function Fall({ e, auf, onAuf, onNehmen, onZiel, um = "" }) {
   const erst = e.wege[0], id = `zne-${e.id}`, nimm = erst ? onNehmen(e, erst) : null, hand = typeof nimm === "string" ? nimm : "";   // pourquoi la personne agit elle-même : dit AVANT les Wege, avec le bouton qui ouvre l'endroit
   const knoepfe = e.ziele.map((z, i) => <Knopf key={z.ziel + z.name} art={i ? "sek" : "prim"} data-geste="zne-oeffnen" onClick={() => onZiel(z, e)}>{tt(z.name || "Öffnen")}</Knopf>);
   return (
     <li className="zne-fall" data-fall={e.id} data-dringend={e.dringend ? "" : undefined}>
       <button type="button" className="zne-zeile" aria-expanded={auf} aria-controls={id} onClick={onAuf}>
-        <span className="zne-oben"><span className="zne-bis">{tt(e.bisWort)}</span>{e.antworten.seit ? <span>{tt(e.antworten.seit)}</span> : null}</span>
-        <span className="zne-titel">{e.titel}</span>
-        <span className="zne-kurz">{[tt(e.antworten.kurz), `${tt("Entscheidet")}: ${tt(e.profilName)}`, auf ? "" : e.wege.length ? `${e.wege.length}\u00a0${tt(e.wege.length === 1 ? "Weg" : "Wege")}` : tt(e.sucht ? "Vorschlag wird gesucht" : "kein Weg möglich")].filter(Boolean).join(" · ")}</span>
-        {!auf && e.folge ? <span className="zne-kurz" data-anker="zne.sonst">{tt("Sonst")}: {tt(e.folge.text)}</span> : null}
-        <span className="zne-pfeil" aria-hidden="true" />
+        <span className="zne-titel">{e.dringend ? <span className="zne-hoer">{tt("dringend")}: </span> : null}{e.tag ? <><span className="zne-tag">{e.tag}</span> · </> : null}{auf ? e.titel : ohneTag(e.titel, e.tag)}</span><span className="zne-tun">{tt(auf ? "Schließen" : nimm ? "Entscheiden" : "Ansehen")}</span>
       </button>
       {auf ? (
         <div className="zne-innen" id={id}>
+          <p className="zne-oben"><span className="zne-bis">{tt(e.bisWort)}</span>{e.antworten.seit ? <span>{tt(e.antworten.seit)}</span> : null}</p>
+          <p className="zne-kurz">{[tt(e.antworten.kurz), `${tt("Entscheidet")}: ${tt(e.profilName)}`].filter(Boolean).join(" · ")}</p>
           <p className="zne-satz">{e.was}</p>
           {erst ? <p className="zne-vorschlag" data-anker="zne.vorschlag"><small>{tt(e.vorschlag)}</small><b>{erst.titel}</b><span data-nicht={erst.gerettet == null ? "" : undefined} data-huerde={erst.huerde ? "" : undefined}>{gerettet(erst)}</span>{erst.bedingung ? <em data-anker="zne.bedingung">{tt(erst.bedingung)}</em> : null}</p> : e.sucht ? <p className="zne-satz" role="status" data-anker="zne.sucht">{tt("Ein Vorschlag wird gesucht …")}</p> : <div className="zne-nicht" data-anker="zne.kein-weg"><b>{tt(e.ohneWeg.text)}</b>
             {e.ohneWeg.gruende.length ? <ul>{e.ohneWeg.gruende.map((t) => <li key={t}>{t}</li>)}</ul> : <p>{tt("Warum")}: {tt(NICHT)}</p>}
@@ -85,23 +86,23 @@ const lageWort = (l) => { const u = l.filter((e) => e.vorbei).length, d = l.filt
  */
 export default function Entscheidungen({ stand, gemacht, luecken = [], dossiers = undefined, nehmen = () => null, onZiel = () => {}, um = "", standUm = "", startFall = null }) {
   useInsertionEffect(() => { stilSetzen(); }, []);
-  const [auf, setAuf] = useState(startFall || undefined), [alle, setAlle] = useState(false), [mehr, setMehr] = useState(false), [erstes, setErstes] = useState(null), [liest, setLiest] = useState(false);
-  const offen = L(stand && stand.offen), vorab = !!(stand && stand.vorlaeufig), offenId = auf !== undefined ? auf : vorab || (liest && !erstes) ? null : liest && offen.some((e) => e.id === erstes) ? erstes : (offen[0] || {}).id, sicht = alle ? offen : offen.slice(0, HOECHSTENS), nicht = L(stand && stand.nichtGelesen);
-  // la première liste n'est pas entière (un cas en retard peut encore venir devant) : rien ne s'y ouvre tout seul, rien ne saute sous le doigt.
-  // Entière : toujours le premier de la liste ; dès que la personne touche l'écran, le cas qu'elle lit reste ouvert quand d'autres arrivent
-  if (!liest && offenId && offenId !== erstes) setErstes(offenId);
-  const beruehrt = liest ? undefined : () => setLiest(true);
+  const [offenId, setAuf] = useState(startFall), [alle, setAlle] = useState(false), [mehr, setMehr] = useState(false);
+  const offen = L(stand && stand.offen), sicht = alle ? offen : offen.slice(0, HOECHSTENS), nicht = L(stand && stand.nichtGelesen);
+  // le bloc fermé dit déjà ce qu'il contient, et surtout ce qui n'est pas lu : un trou ne se cache pas derrière un titre
+  const fehlt = nicht.length + (dossiers === null ? 1 : 0) + (gemacht === null ? 1 : 0) + (gemacht ? luecken.length : 0), nDossiers = dossiers ? dossiers.offen.length + dossiers.mehr : 0;
+  const unten = [nDossiers ? `${tt("Eigene Dossiers")} (${nDossiers})` : "", `${tt("Entschieden")}${gemacht ? ` (${gemacht.length})` : ""}`, fehlt ? `${fehlt} ${tt("nicht gelesen")}` : ""].filter(Boolean).join(" · ");
   return (
-    <div className="zne" data-anker="entscheidungen-neu" onPointerDown={beruehrt} onWheel={beruehrt} onKeyDown={beruehrt}>
+    <div className="zne" data-anker="entscheidungen-neu">
       <section className="zne-teil" data-anker="zne.offen">
         <header className="zne-kopf"><h2>{tt("Entscheidungen")}</h2><span>{um ? `${tt("Stand")} ${um}` : stand && stand.vorlaeufig ? tt("weitere werden gelesen …") : stand && offen.length ? lageWort(offen) : ""}</span></header>
         {stand === undefined ? <p className="zne-ruhe" role="status">{tt("Wird gelesen …")}</p>
           : stand === null ? <p className="zne-nicht" role="status">{tt("nicht gelesen")}: {tt("offene Entscheidungen")}</p>
             : offen.length ? <ol className="zne-liste">{sicht.map((e) => <Fall key={e.id} e={e} auf={e.id === offenId} onAuf={() => setAuf(e.id === offenId ? null : e.id)} onNehmen={nehmen} onZiel={onZiel} um={standUm} />)}</ol>
               : <p className="zne-ruhe">{tt(stand.vorlaeufig ? "Wird gelesen …" : nicht.length ? "Nichts zu entscheiden, soweit gelesen." : "Gerade ist nichts zu entscheiden.")}</p>}
-        {offen.length > sicht.length ? <Knopf art="text" data-geste="zne-alle" onClick={() => setAlle(true)}>{tt("Alle ansehen")} ({offen.length})</Knopf> : null}
-        {nicht.length ? <p className="zne-nicht" role="status" data-anker="zne.nicht-gelesen">{tt("nicht gelesen")}: {nicht.join(", ")}</p> : null}
+        {offen.length > sicht.length ? <Knopf art="text" data-geste="zne-alle" onClick={() => setAlle(true)}>{tt("Alle zeigen")} ({offen.length})</Knopf> : null}
       </section>
+      <details className="zne-mehr zne-unten" data-anker="zne.unten"><summary>{unten}</summary>
+        {nicht.length ? <p className="zne-nicht" role="status" data-anker="zne.nicht-gelesen">{tt("nicht gelesen")}: {nicht.join(", ")}</p> : null}
       {dossiers === null || (dossiers && dossiers.offen.length) ? <section className="zne-teil" data-anker="zne.dossiers">
         <header className="zne-kopf"><h2>{tt("Eigene Dossiers")}</h2><span>{dossiers ? `${dossiers.offen.length + dossiers.mehr} ${tt("offen")}` : ""}</span></header>
         {dossiers ? <ul className="zne-reihen">{dossiers.offen.slice(0, HOECHSTENS).map((d) => <li className="zne-reihe" key={d.id} data-dossier={d.id}><time>{[d.um, tt(d.wer)].filter(Boolean).join(" · ")}</time><b>{d.titel}</b><small>{d.optionen.join(" · ")}</small></li>)}</ul>
@@ -120,8 +121,9 @@ export default function Entscheidungen({ stand, gemacht, luecken = [], dossiers 
               </li>))}</ul>
               : <p className="zne-ruhe">{tt(luecken.length ? "Nichts entschieden, soweit gelesen." : "In den letzten 14 Tagen wurde nichts entschieden.")}</p>}
         {gemacht && luecken.length ? <div className="zne-nicht" role="status" data-anker="zne.luecken">{luecken.map((x) => <p key={x}>{tt(x)}</p>)}</div> : null}
-        {gemacht && gemacht.length > HOECHSTENS && !mehr ? <Knopf art="text" data-geste="zne-mehr" onClick={() => setMehr(true)}>{tt("Alle ansehen")} ({gemacht.length})</Knopf> : null}
+        {gemacht && gemacht.length > HOECHSTENS && !mehr ? <Knopf art="text" data-geste="zne-mehr" onClick={() => setMehr(true)}>{tt("Alle zeigen")} ({gemacht.length})</Knopf> : null}
       </section>
+      </details>
     </div>
   );
 }

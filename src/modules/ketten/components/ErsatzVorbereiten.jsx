@@ -80,7 +80,7 @@ export default function ErsatzVorbereiten({
   onErsatzWaehlen = null, onStart = null, onJa = null,
   onSchrittAusfuehren = null, onSchrittZurueckziehen = null,
   // 02.10.2026 · le titre de la chaîne montrée, quand ce n est pas l absence.
-  titel = null, laeuft = false,   // A1 23.12 : un geste s'enregistre → les boutons se grisent (l'hôte ignorait le clic sans un mot)
+  titel = null, weiter = null, laeuft = false,   // A1 23.12 : un geste s'enregistre → les boutons se grisent (l'hôte ignorait le clic sans un mot)
 }) {
   const ktx = kontext && typeof kontext === "object" ? kontext : null;
   const schritte = (vorschau && Array.isArray(vorschau.schritte)) ? vorschau.schritte : [];
@@ -122,7 +122,7 @@ export default function ErsatzVorbereiten({
           </div>)}
         {!!(dossier && dossier.sichtbarkeit) && (
           <div className="kf-item-g">{quelle(dossier.sichtbarkeit.quelle)}</div>)}
-      </div>{!!(onErsatzWaehlen || onStart) && <ErsatzWeiter ersatz={ktx ? ktx.ersatz : ""} kette={kette} schritte={schritte} kernJa={kernJa} />}
+      </div>{weiter || (!!(onErsatzWaehlen || onStart) && <ErsatzWeiter ersatz={ktx ? ktx.ersatz : ""} kette={kette} schritte={schritte} kernJa={kernJa} />)}
 
       {/* ── LES CANDIDATS ET LEUR « WARUM ». `null` n'est pas `[]` : une source
           non lue se dit, et ne se montre jamais comme « personne ». ── */}

@@ -4,6 +4,7 @@
 //        Lage ne rend plus son gros entête (header lage.kopf : date, KW, salut, phrase, « Aktualisiert ») ; il n'a aucun bouton.
 //  AUS : les trois fichiers, une fois les ajouts de n°1058-c retirés, sont ceux de la base de1b1cdadb, octet pour octet (md5).
 //  ROUGE sur de1b1cdadb (AN rend encore le gros entête ; aucune annonce), VERT avec le correctif. Données inventées.
+import { LAGE_JSX_S5, ohneS5 } from "../../../__tests__/smart-lage-1223/_platz.js";
 import { describe, it, expect, vi, afterEach, beforeAll } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
@@ -36,7 +37,14 @@ function ohne1058c(rel, s) { s = ohneVerbunden(s, rel.replace(/^(\.\.\/)+/, "src
     s = s.replace(' && !enteteVueAn("ln") && <ModulKopf', " && <ModulKopf");
     s = s.replace(/ import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*?\*\//, "");
   }
-  if (rel.endsWith("Lage.jsx")) {
+  if (rel.endsWith("Lage.jsx")) { s = ohneS5(s, LAGE_JSX_S5);   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS), liste fermée
+    // C4 (23.12, serveur coupé) : une source tombée n'est pas zéro. Pas de 1058-c : défait d'abord (paires exactes).
+    for (const [neu, alt] of [
+      ["  const l = useLageEhrlich(lage);\n", "  const l = lage || null;\n"],
+      ["? erledigenEhrlich(erledigen) : [];", "? erledigen : [];"],
+      ["heutePlanUngelesen(h) ? <PlanNichtGelesen /> : <p", "<p"],
+      [" import { useLageEhrlich, erledigenEhrlich, heutePlanUngelesen } from \"../lageEhrlich.js\"; import PlanNichtGelesen from \"../../gemeinsam/PlanNichtGelesen.jsx\";", ""],
+    ]) { const n = s.split(neu).length - 1; if (n !== 1) throw new Error(`C4 Lage.jsx : trouvé ${n} fois`); s = s.replace(neu, () => alt); }
     // A2-TERRAIN (23.12, lots 13 et 20) : « 1 Person fehlt » à côté de « unbestätigt », et la ligne d'une Baustelle qui ouvre sa carte — pas de 1058-c : défaits d'abord (paires exactes).
     { const n = s.split("function Heute({ h, onPlan, onGehZu }) {").length - 1; if (n !== 1) throw new Error(`A2 Lage.jsx : trouvé ${n} fois`); s = s.replace("function Heute({ h, onPlan, onGehZu }) {", () => "function Heute({ h, onPlan }) {"); }
     { const n = s.split("      ) : !h.schichten && !h.baustellen.length ? (").length - 1; if (n !== 1) throw new Error(`A2 Lage.jsx : trouvé ${n} fois`); s = s.replace("      ) : !h.schichten && !h.baustellen.length ? (", () => "      ) : !h.schichten ? ("); }

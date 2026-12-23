@@ -861,7 +861,7 @@
     "app.lnGeprueft"
    ],
    "profil": "lnb",
-   "droit": "src/lib/roles.js:1159 (ln) ; torWache(\"ln\") src/modules/ln/managementRepository.js:1294",
+   "droit": "src/lib/roles.js:1159 (ln) ; torWache(\"ln\") src/modules/ln/managementRepository.js:1296",
    "peutAussi": [
     "master",
     "chefin"
@@ -869,13 +869,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:401",
+     "ou": "src/modules/ln/managementRepository.js:403",
      "quoi": "ln_akzeptanz_zurueckgenommen",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/ln/managementRepository.js:408",
+     "ou": "src/modules/ln/managementRepository.js:410",
      "quoi": "ln_akzeptanz_zurueck → ma:<id>",
      "devrait": false
     }
@@ -1152,7 +1152,7 @@
    "ecrit": [
     {
      "art": "kv",
-     "cible": "state:fuelwk (calcFuelWeek → setFuelwk, src/lib/geld.js:626)"
+     "cible": "state:fuelwk (calcFuelWeek → setFuelwk, src/lib/geld.js:627)"
     }
    ],
    "ecran": "KraftstoffView › Verlauf & Bericht (src/legacy/App.jsx:15291)",
@@ -1230,7 +1230,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1213",
+     "ou": "src/modules/ln/managementRepository.js:1215",
      "quoi": "tankbeleg_zugeordnet",
      "devrait": false
     }
@@ -1269,7 +1269,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1265",
+     "ou": "src/modules/ln/managementRepository.js:1267",
      "quoi": "tankbeleg_aufgehoben + grund",
      "devrait": false
     }

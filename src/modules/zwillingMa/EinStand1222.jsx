@@ -3,6 +3,7 @@
 //  chez Heute, le haut de la feuille « Mein digitaler Zwilling ». Clé commune planspiel:plan_konzept_1222 ; AUS : rien n'est monté.
 //  Lecture : useZwillingQuellen, mêmes dépôts et mêmes clés de cache que la feuille ; aucune écriture.
 // ============================================================
+import { blattWeg } from "../ma-design/standHerkunft.js";
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
 import { heuteIso } from "../../lib/dates.js";
@@ -48,10 +49,7 @@ export const NichtGelesen = ({ ein }) => (ein && ein.nichtGelesen.length ? <p cl
 /** La feuille qui se ferme rend son entrée d'historique (maB3/rueckTaste.js : history.back au tour suivant) ; une feuille ouverte avant ce
  *  retour serait refermée par lui. On agit donc après le retour, ou après 400 ms s'il ne vient pas. */
 // eslint-disable-next-line react-refresh/only-export-components
-export function nachRueck(tun, win = window) {
-  let t = null; const los = () => { win.removeEventListener("popstate", los); clearTimeout(t); setTimeout(tun, 0); };
-  win.addEventListener("popstate", los); t = setTimeout(los, 400);
-}
+export function nachRueck(tun, win = window) { blattWeg(() => setTimeout(tun, 0), win); }
 
 /** Le haut de la feuille : le nombre de Heute, la seule prochaine action, puis les autres lignes. */
 export function EinStandKopf({ meId, onZu = null }) {

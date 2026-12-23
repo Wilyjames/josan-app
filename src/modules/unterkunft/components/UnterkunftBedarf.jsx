@@ -21,7 +21,7 @@
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
 import { anfragenJePerson } from "../anfragenJePerson1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js";
-import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
+import { oderLuecke, planZeitraumUngelesen } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
 import { tt } from "../../../i18n.js";
 import { anrufHref } from "../../../lib/kontakt.js"; import { abHeute, abHeuteAn, abTag } from "../../../lib/abHeute1223.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { UNTERKUNFT_KEY } from "../repository.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
@@ -62,7 +62,7 @@ export function BedarfLegende() {
 /** Block oben im Modul : « Eingeplant, noch ohne Unterkunft (N) », nach Baustelle und KW. Bis 23.12.2026 « Neue Anfragen von
  *  Mitarbeitern » : niemand hatte angefragt, die Zahl kommt aus dem Plan (DECISIONS-1223). */
 export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], baustellenAdr = {}, regeln = null, onOeffnen, max = 8 }) {
-  const jePerson = infoAn();   // ressourcen:info_1223 : une personne = une ligne
+  const jePerson = infoAn(); usePlanUngelesen(); const luecke = planZeitraumUngelesen(weeks, new Date(), new Date(Date.now() + 27 * 864e5));   // ressourcen:info_1223 : une personne = une ligne ; C4 23.12 : eine Woche nicht gelesen, also keine Zahl
   const alle = useMemo(() => neueAnfragen({ weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln, wochen: 4 }),
     [weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]); const liste = useMemo(() => (jePerson ? anfragenJePerson(alle) : alle), [alle, jePerson]);
   const lf = useLeseFehler(UNTERKUNFT_KEY); if (lf && !unterkuenfte.length) return null;   // A4 (23.12) : Häuser nicht gelesen ≠ alle ohne Bett — das Banner des Bereichs sagt es
@@ -76,7 +76,7 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
   return (
     <section className="ukb-anfragen" data-anker="unterkunft.neue-anfragen" aria-label={tt("Eingeplant, noch ohne Unterkunft")}>
       <div className="ukb-anfragen-kopf">
-        <span className="ukb-anfragen-titel">{tt("Eingeplant, noch ohne Unterkunft")} <span className="ukb-zahl" data-anker="unterkunft.neue-anfragen.n">({zahlDe(jePerson ? personen : n)}{jePerson ? ` ${tt(personen === 1 ? "Person" : "Personen")}` : ""})</span></span>
+        <span className="ukb-anfragen-titel">{tt("Eingeplant, noch ohne Unterkunft")} <span className="ukb-zahl" data-anker="unterkunft.neue-anfragen.n">({luecke ? "–" : zahlDe(jePerson ? personen : n)}{jePerson && !luecke ? ` ${tt(personen === 1 ? "Person" : "Personen")}` : ""})</span></span>
         <span className="ukb-unter">{tt(jePerson ? "Aus dem Plan: diese und die nächsten 3 KW, die erste Nacht zuerst." : "Aus dem Plan: diese und die nächsten 3 KW, nach Baustelle und KW.")}</span>
       </div>
       {n === 0 ? <div className="ukb-leer">{tt(oderLuecke("✓ Niemand ist ohne Unterkunft eingeplant."))}</div> : (

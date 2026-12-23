@@ -1,7 +1,7 @@
 # planspiel:rechte_1223 — « Wer darf was im Planspiel » (compte 2, 23.12.2026)
 
 **Clé** : `read_from["planspiel:rechte_1223"] = "an"` — **livrée AUS** (absente). Lue par le serveur (`planspiel_rechte_an()`) et par l'écran des droits.
-**Migration** : `20261223661000_planspiel_rechte_1223.sql`, après les migrations 149xxx. Contrat : `RECHTE-PLANSPIEL-1223.md` (bus).
+**Migration** : `20261223661000_planspiel_rechte_1223.sql`, après `20261223213000` et `20261223659100` (jusqu'au 23.12 au soir : `160000` ; 213000, déjà en production, remplace en entier une fonction que celle-ci complète). Contrat : `RECHTE-PLANSPIEL-1223.md` (bus).
 **Profil** : tous. **Retour / Rückweg** : clé absente ou ≠ "an" → le jugement d'hier. SQL : `update public.app_config set value = value - 'planspiel:rechte_1223' where key = 'read_from';` Retour complet : `supabase/rollback/20261223661000_planspiel_rechte_1223_inverse.sql`.
 
 ## Les quatre droits (« Rollen & Rechte », groupe Planspiel)

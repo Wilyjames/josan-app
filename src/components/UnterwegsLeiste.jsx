@@ -105,7 +105,7 @@ function KopieSchicht({ s, dokumente, onDokument }) {
 // « Jetzt übertragen ») mais ne se montre que si elle a quelque chose à dire hors ligne ; `klasse` = l'habit palette.
 export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name = "", maId = null, onDokument = null, person = null, still = false, klasse = "sm-abs uw" }) {
   const sync = useSyncModul();
-  const konto = kontoAktuell();
+  const konto = kontoAktuell(), mitNetz = typeof navigator !== "undefined" && navigator.onLine === true;   // une lecture tombée n'est pas toujours un réseau coupé
   const [stand, setStand] = useState(() => lies(konto));
   const [kopie, setKopie] = useState(null);       // null = pas encore tenté
   const [laeuft, setLaeuft] = useState(false);
@@ -243,13 +243,13 @@ export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name =
         </p>}
       {quelle === "geraet" &&
         <p data-anker="ln-unterwegs-lesestand">
-          <span className="wchip amber">{tt("Kein Netz")}</span> {tt("Mappe vom Gerät")}
+          <span className="wchip amber">{tt(mitNetz ? "Nicht neu gelesen" : "Kein Netz")}</span> {tt("Mappe vom Gerät")}
           {" · "}<span data-anker="ln-unterwegs-gelesen-am">{tt("gelesen am")} {zeitText(unterwegs.gelesenAm) || tt("nicht bekannt")}</span>
         </p>}
       {quelle === "keine" &&
         <p className="sm-stumm" data-anker="ln-unterwegs-nicht-gelesen">
           <span className="sm-stumm-t">{tt("nicht gelesen")}</span>
-          <em className="sm-stumm-w">{tt(MAPPE_GRUND_TEXT[unterwegs.grund] || MAPPE_GRUND_TEXT.keine)}</em>
+          <em className="sm-stumm-w">{tt((unterwegs.grund !== "keine" && MAPPE_GRUND_TEXT[unterwegs.grund]) || MAPPE_GRUND_TEXT[mitNetz ? "keine_trotz_netz" : "keine"])}</em>
         </p>}
       {quelle === "laedt" &&
         <p className="sm-leer" data-anker="ln-unterwegs-laedt">{tt("Wird geladen, noch nichts gelesen.")}</p>}

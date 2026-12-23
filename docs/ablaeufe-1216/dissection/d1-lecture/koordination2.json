@@ -32,12 +32,12 @@
    ]
   },
   "src/modules/koordination/gfAbteilungSteuerung.js": {
-   "lignes": 122,
+   "lignes": 125,
    "tranches": [
     [
      1,
-     122,
-     "Steuerungsleiste GF par Abteilung (T45.5) : interrupteur gf:abteilung_steuerung_1119 (gfAbteilungSteuerungAn), droit sonder.gf_abteilung_steuerung via rechtOderStandard (standard chefin) dans darfGfSteuerung l. 40, tables GF_STEUERUNG_GRUPPEN (groupe NAVG → rolle), GF_STEUERUNG_OHNE (Disposition/Kommunikation exclus), GF_STEUERUNG_TITEL ; gruppeVon(), gfSteuerungZiel() (droit puis interrupteur) et gfAbteilungWerkzeuge() qui compte Aufgaben offen/überfällig/blockiert, Ziele offen/gemeldet, Berichte neu (null si non lu) et liste les gestes de navigation (todosall, ziele, berichte, entscheidungen). Lecture seule, aucune écriture, aucune cloche. Incohérence : ici le profil GF est un DROIT, alors que gfKontrolle.gfNav/gfMenuGruppe testent le nom de rôle « chefin » en dur ; et le groupe LOHN mappe vers la tuile lohn (paie) pour la GF."
+     125,
+     "Steuerungsleiste GF par Abteilung (T45.5) : interrupteur gf:abteilung_steuerung_1119 (gfAbteilungSteuerungAn), droit sonder.gf_abteilung_steuerung via rechtOderStandard (standard chefin) dans darfGfSteuerung l. 40, tables GF_STEUERUNG_GRUPPEN (groupe NAVG → rolle), GF_STEUERUNG_OHNE (Disposition/Kommunikation exclus), GF_STEUERUNG_TITEL ; gruppeVon(), gfSteuerungZiel() (droit puis interrupteur) et gfAbteilungWerkzeuge() qui compte Aufgaben offen/überfällig/blockiert, Ziele offen/gemeldet, Berichte neu (null si non lu) et liste les gestes de navigation (todosall, ziele, berichte, entscheidungen). Lecture seule, aucune écriture, aucune cloche. Incohérence : ici le profil GF est un DROIT, alors que gfKontrolle.gfNav/gfMenuGruppe testent le nom de rôle « chefin » en dur ; et le groupe LOHN mappe vers la tuile lohn (paie) pour la GF. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -137,7 +137,7 @@
     [
      112,
      218,
-     "kostenPeriodeSchritt(), imFenster(), rund(), sommes par porte existante : kraftstoffKosten (berichtAggregat gesamtFreigegeben, rend 0 si la période n'a pas de ligne), unterkunftKosten (Soll de unterkunftNaechte), schulungKosten (kostenNachKategorie ausbildung), fuhrparkKosten (kfzKostenSumme), fensterTage(), materialKosten (mieteKostenInTagen, archivées écartées) ; KOSTEN_ABTEILUNGEN (vues fuel/unterkunft/kosten/fzkosten), KOSTEN_MATERIAL (geld:true) et kostenJeAbteilung() qui rend « nicht gemessen » pour kein_recht / geld_verborgen / nicht_gelesen. Garde : lesbar(view) fourni par l'appelant, droit material.miete_geld via geldSichtbar. Aucune écriture. Deux blocs JSDoc consécutifs (l. 190-199) pour une seule fonction. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "kostenPeriodeSchritt(), imFenster(), rund(), sommes par porte existante : kraftstoffKosten (berichtAggregat gesamtFreigegeben, rend 0 si la période n'a pas de ligne), unterkunftKosten (Soll de unterkunftNaechte), schulungKosten (kostenNachKategorie ausbildung), fuhrparkKosten (kfzKostenSumme), fensterTage(), materialKosten (mieteKostenInTagen, archivées écartées) ; KOSTEN_ABTEILUNGEN (vues fuel/unterkunft/kosten/fzkosten), KOSTEN_MATERIAL (geld:true) et kostenJeAbteilung() qui rend « nicht gemessen » pour kein_recht / geld_verborgen / nicht_gelesen. Garde : lesbar(view) fourni par l'appelant, droit material.miete_geld via geldSichtbar. Aucune écriture. Deux blocs JSDoc consécutifs (l. 190-199) pour une seule fonction. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -177,7 +177,7 @@
     [
      801,
      1000,
-     "Droits de lecture des Berichte : BERICHT_LESER (chefin/master/teamleiter), berichtLeser() via schreibRollen(\"berichte_lesen\"), darfBerichteLesen() l. 830, darfBerichtArchivieren() l. 836 (exclut qm par NOM de rôle en dur l. 850) ; BERICHT_STATUS, BERICHT_STATUS_META, berichtStatus(), berichtStatusRoh(), istBerichtStatus(), berichtGelesenText() (jour de Berlin) ; Anlagen : berichtAnlagen() (forme unique, ancienne forme dateiId), aktiveAnlagen(), anlageGroesse() ; début du commentaire de anlageEntfernenRefus. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "Droits de lecture des Berichte : BERICHT_LESER (chefin/master/teamleiter), berichtLeser() via schreibRollen(\"berichte_lesen\"), darfBerichteLesen() l. 830, darfBerichtArchivieren() l. 836 (exclut qm par NOM de rôle en dur l. 850) ; BERICHT_STATUS, BERICHT_STATUS_META, berichtStatus(), berichtStatusRoh(), istBerichtStatus(), berichtGelesenText() (jour de Berlin) ; Anlagen : berichtAnlagen() (forme unique, ancienne forme dateiId), aktiveAnlagen(), anlageGroesse() ; début du commentaire de anlageEntfernenRefus. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1001,
@@ -197,7 +197,7 @@
     [
      1601,
      1801,
-     "SIGNAL berichtGelesenNotif() (cloche bericht_gelesen « Dein Bericht wurde gelesen » vers dispo:<abteilung>, id sans lecteur, ziel todos) ; Zahlen-Cockpit : num(), gfKennzahlen() (Gewinn = Erlöse − Lohn − Kraftstoff − Kfz − Verwaltung, postes non nuls), abteilungIc(), ABTEILUNG_VIEW, abteilungsKacheln() (tuiles einsatzleiter avec « nicht gemessen » sous GF-07, kraftstoff, fuhrpark, verwaltung, lohn, lnb, material, statistiker). Aucune écriture. Incohérence : seule la tuile Einsatzleitung honore nichtGemessen ; kraftstoff/fuhrpark/verwaltung/lnb/material affichent 0 vert pour un chiffre non lu ; abteilungIc ne connaît ni qm ni unterkunft (« • »). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "SIGNAL berichtGelesenNotif() (cloche bericht_gelesen « Dein Bericht wurde gelesen » vers dispo:<abteilung>, id sans lecteur, ziel todos) ; Zahlen-Cockpit : num(), gfKennzahlen() (Gewinn = Erlöse − Lohn − Kraftstoff − Kfz − Verwaltung, postes non nuls), abteilungIc(), ABTEILUNG_VIEW, abteilungsKacheln() (tuiles einsatzleiter avec « nicht gemessen » sous GF-07, kraftstoff, fuhrpark, verwaltung, lohn, lnb, material, statistiker). Aucune écriture. Incohérence : seule la tuile Einsatzleitung honore nichtGemessen ; kraftstoff/fuhrpark/verwaltung/lnb/material affichent 0 vert pour un chiffre non lu ; abteilungIc ne connaît ni qm ni unterkunft (« • »). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1802,
@@ -222,7 +222,7 @@
     [
      1,
      150,
-     "En-tête de l'écran Teamleiter (vues koord, todosall, ziele, ueberwachung) et imports (useKoordination, sichten, EntscheidungsSicht, Leitstand, Unbestaetigt, Verwaltung, LN, NK, BerichtLeser…) ; rolleLabel/tagLbl ; hook useKennzahlen() qui lit useLeitstand, useVerwaltung, useUnbestaetigt, medizinStand et calcule kraftstoffOffen, belegeFehlen, nichtPlanbar, lnFehlt, lnAbgelehnt (eskalierteLn, seuil LN_ESKALATION_SCHWELLE), todosUeberfaellig, todosBlockiert, nachweisLaeuftAb, pflichtVorEinsatz. Lecture seule, aucune écriture, aucune garde. Profil : teamleiter (et chefin/master qui ont les vues). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "En-tête de l'écran Teamleiter (vues koord, todosall, ziele, ueberwachung) et imports (useKoordination, sichten, EntscheidungsSicht, Leitstand, Unbestaetigt, Verwaltung, LN, NK, BerichtLeser…) ; rolleLabel/tagLbl ; hook useKennzahlen() qui lit useLeitstand, useVerwaltung, useUnbestaetigt, medizinStand et calcule kraftstoffOffen, belegeFehlen, nichtPlanbar, lnFehlt, lnAbgelehnt (eskalierteLn, seuil LN_ESKALATION_SCHWELLE), todosUeberfaellig, todosBlockiert, nachweisLaeuftAb, pflichtVorEinsatz. Lecture seule, aucune écriture, aucune garde. Profil : teamleiter (et chefin/master qui ont les vues). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
@@ -232,12 +232,12 @@
     [
      301,
      450,
-     "Rendu de la liste des Berichte (ligne cliquable klickbar → lesen, boutons « 📖 Lesen », BerichtStatusAktionen, « 🗂 Archivieren ») et de l'ARCHIV (« Aufklappen/Zuklappen », « ↩ Wiederherstellen ») ; début de KoordCockpit : zielFortschritt du jour/semaine, todoZusammenfassung, radar (radarSicht + radarNachEffekt), anfragenLage, bouton « ＋ Aufgabe zuweisen » gardé par istErreichbar(\"todosall\"), tuiles Ziele heute/Woche/Aufgaben offen/überfällig. Écritures déjà citées (via 227/246/260). Bugs : le bouton « Archivieren » l. 335 est rendu sans darfBerichtArchivieren et porte data-anker « bericht-status-setzen » (ancre d'un autre geste) ; « Wiederherstellen » l. 367 n'a pas d'ancre ; les compteurs Ziele/Aufgaben du cockpit affichent 0 sans tenir compte de ko.gelesen. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Rendu de la liste des Berichte (ligne cliquable klickbar → lesen, boutons « 📖 Lesen », BerichtStatusAktionen, « 🗂 Archivieren ») et de l'ARCHIV (« Aufklappen/Zuklappen », « ↩ Wiederherstellen ») ; début de KoordCockpit : zielFortschritt du jour/semaine, todoZusammenfassung, radar (radarSicht + radarNachEffekt), anfragenLage, bouton « ＋ Aufgabe zuweisen » gardé par istErreichbar(\"todosall\"), tuiles Ziele heute/Woche/Aufgaben offen/überfällig. Écritures déjà citées (via 227/246/260). Bugs : le bouton « Archivieren » l. 335 est rendu sans darfBerichtArchivieren et porte data-anker « bericht-status-setzen » (ancre d'un autre geste) ; « Wiederherstellen » l. 367 n'a pas d'ancre ; les compteurs Ziele/Aufgaben du cockpit affichent 0 sans tenir compte de ko.gelesen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      451,
      600,
-     "Fin de la ligne Anfragen, section « ESKALATIONEN & RADAR » (EntscheidungsSicht, bouton « Alle Entscheidungen » gardé par istErreichbar), montage de BerichteBlock ; LEER_TODO, WCHIP_FARBE, TAA_KPIS ; AufgabeFormular : save → onSave (todoSpeichern d'AlleAufgaben) avec quelle zugewiesen, zugewiesenVon = akteur, deadline ISO, mitwirkende ; champs An Abteilung *, Priorität, Deadline (étoile via fristPflichtFuerAuftrag), Titel, Beschreibung, Mitwirkende, Verantwortlich, Anhang (début du gestionnaire prepFile/saveFile). Écriture l. 530 citée dans D1. Profil teamleiter/chefin/master. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Fin de la ligne Anfragen, section « ESKALATIONEN & RADAR » (EntscheidungsSicht, bouton « Alle Entscheidungen » gardé par istErreichbar), montage de BerichteBlock ; LEER_TODO, WCHIP_FARBE, TAA_KPIS ; AufgabeFormular : save → onSave (todoSpeichern d'AlleAufgaben) avec quelle zugewiesen, zugewiesenVon = akteur, deadline ISO, mitwirkende ; champs An Abteilung *, Priorität, Deadline (étoile via fristPflichtFuerAuftrag), Titel, Beschreibung, Mitwirkende, Verantwortlich, Anhang (début du gestionnaire prepFile/saveFile). Écriture l. 530 citée dans D1. Profil teamleiter/chefin/master. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      601,
@@ -262,12 +262,12 @@
     [
      1201,
      1350,
-     "zielLoeschenMitFrage() : frage « Ziel löschen? » avec motif obligatoire puis tor(id, grund) = zielLoeschen l. 1204/1216 (toast « Ziel gelöscht ») ; ZielBlock : liste des Ziele, garde darfZielPruefen l. 1245, boutons « ✓ Abschließen », « ↩ Unzureichend », « ✓ erreicht », « ✗ verfehlt », « ↺ offen », corbeille 🗑 sans garde de rôle ; ZieleTab : clé zielRuf, tagZiele/wochenZiele/weitereZiele, save → zielSpeichern l. 1327 (zielSendung, gesetztVon = akteur, clientRequestId) ; début de setStatus. Écritures citées. Profil teamleiter/chefin/master (domaine ziele). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "zielLoeschenMitFrage() : frage « Ziel löschen? » avec motif obligatoire puis tor(id, grund) = zielLoeschen l. 1204/1216 (toast « Ziel gelöscht ») ; ZielBlock : liste des Ziele, garde darfZielPruefen l. 1245, boutons « ✓ Abschließen », « ↩ Unzureichend », « ✓ erreicht », « ✗ verfehlt », « ↺ offen », corbeille 🗑 sans garde de rôle ; ZieleTab : clé zielRuf, tagZiele/wochenZiele/weitereZiele, save → zielSpeichern l. 1327 (zielSendung, gesetztVon = akteur, clientRequestId) ; début de setStatus. Écritures citées. Profil teamleiter/chefin/master (domaine ziele). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1351,
      1500,
-     "setStatus → zielStatus l. 1351 (wer = personne de session, rolle = akteur, verdict booléen), abschliessen (erreicht), zurueckgeben (unzureichend + nachbesserung) ; rendu ZieleTab : bouton « ＋ Ziel anlegen », formulaire Periode/Datum/Abteilung (« — ohne Abteilung — », « Alle Abteilungen »)/ZielEmpfaengerWahl/Titel/Beschreibung, « Speichern »/« Abbrechen », trois ZielBlock ; OrganisationRuecknahme (garde darfOrganisationZuruecknehmen l. 1438, motif + frage « Ja, Übernahme zurücknehmen » puis onZurueck l. 1466) ; début d'UeberwachungTab (ueberwachung, abteilungsSicht). Écritures citées. Incohérence : l'option « — ohne Abteilung — » permet encore un Ziel sans destinataire, le défaut même que le HOTFIX Nr. 3 décrit."
+     "setStatus → zielStatus l. 1351 (wer = personne de session, rolle = akteur, verdict booléen), abschliessen (erreicht), zurueckgeben (unzureichend + nachbesserung) ; rendu ZieleTab : bouton « ＋ Ziel anlegen », formulaire Periode/Datum/Abteilung (« — ohne Abteilung — », « Alle Abteilungen »)/ZielEmpfaengerWahl/Titel/Beschreibung, « Speichern »/« Abbrechen », trois ZielBlock ; OrganisationRuecknahme (garde darfOrganisationZuruecknehmen l. 1438, motif + frage « Ja, Übernahme zurücknehmen » puis onZurueck l. 1466) ; début d'UeberwachungTab (ueberwachung, abteilungsSicht). Écritures citées. Incohérence : l'option « — ohne Abteilung — » permet encore un Ziel sans destinataire, le défaut même que le HOTFIX Nr. 3 décrit. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1501,
@@ -277,7 +277,7 @@
     [
      1651,
      1790,
-     "Fin de la colonne Entscheidungen (« nicht gemessen » si la file n'est pas lue), panneau de faits de l'Abteilung choisie (EntscheidungsSicht, « Filter aufheben ») ; section « ÜBERWACHUNG — ZUGEWIESENE AUFGABEN » : jetons, Deadline, Organisation, bouton « ✓ Organisation akzeptieren » (→ akzeptieren), OrganisationRuecknahme ; KoordSkelett ; signature du composant par défaut TeamleiterBereich (view, akteur, person, weeks, qualis…). Aucune écriture nouvelle (renvoie à 1548/1561). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "Fin de la colonne Entscheidungen (« nicht gemessen » si la file n'est pas lue), panneau de faits de l'Abteilung choisie (EntscheidungsSicht, « Filter aufheben ») ; section « ÜBERWACHUNG — ZUGEWIESENE AUFGABEN » : jetons, Deadline, Organisation, bouton « ✓ Organisation akzeptieren » (→ akzeptieren), OrganisationRuecknahme ; KoordSkelett ; signature du composant par défaut TeamleiterBereich (view, akteur, person, weeks, qualis…). Aucune écriture nouvelle (renvoie à 1548/1561). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1791,

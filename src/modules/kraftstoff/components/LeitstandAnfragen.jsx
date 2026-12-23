@@ -291,7 +291,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
           {" "}{tt("Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt.")}
         </div>}
       <div className="kf-item-h">
-        <b className="kf-item-t">{a.name || a.maId}</b>
+        <b className="kf-item-t" data-anker={a.status === "eingereicht" ? "kraftstoff.anfrage.wartet" : undefined}>{a.name || a.maId}</b>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
         {/* n°478 (12.10.2026, constat VT2609 n°33) — LE STATUT DISAIT ENCORE
             « EINGEREICHT » PENDANT QUE LA DÉCISION PARTAIT. Mesuré au LAUF :

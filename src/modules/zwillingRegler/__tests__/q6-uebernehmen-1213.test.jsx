@@ -81,7 +81,7 @@ describe("Q6 l.166 ④ les écrans et les portes", () => {
   });
   it("Vergleich et portes : enregistrer sous la clé et la Leitung ; Rückfrage puis décision ; confirmation", () => {
     const v = src("../reglerPremium/VergleichPremium.jsx");
-    expect(v).toContain('const darfPlan = q6An() && daten && daten.darf_regeln === true');
+    expect(v).toContain('const darfPlan = q6An() && daten && simulierenDarf(daten.darf_regeln === true)');   // RECHTE-1223 : clé AUS, simulierenDarf rend la valeur d'hier telle quelle
     expect(v).toContain("planAktionen(w.art, w, naechste)");
     const st = src("../etape7/stand.js");
     expect(st).toContain('t("zwilling_szenario_uebernehmen", { p_id: id, p_bestaetigt: !!bestaetigt })');

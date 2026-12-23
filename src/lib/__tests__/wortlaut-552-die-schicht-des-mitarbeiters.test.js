@@ -312,7 +312,7 @@ describe("21.10 · « le statut du materiel ... si c est vorhalten usw ... et au
     const APP = quelle();
     expect(APP).toContain("schichtModell(e,{week,eins:all,name,sd:data.stammdaten,wi,hinweise,wochen:data.weeks})");
     expect(APP).toContain("planNachrichtenAlle(week,eins,wi,hinweise,data.stammdaten,data.weeks)");
-    expect((APP.match(/wochen:data\.weeks/g) || []).length).toBe(4);
+    expect((APP.match(/wochen:data\.weeks/g) || []).length).toBe(5);   // Z5 23.12 : + l'envoi du plan au remplaçant (ErsatzKetteHost senden)
     const BOARD = fs.readFileSync(new URL("../../modules/bestaetigung/components/UnbestaetigtBoard.jsx", import.meta.url), "utf8");
     expect(BOARD).toContain("wochen: (data && data.weeks) || null");
   });

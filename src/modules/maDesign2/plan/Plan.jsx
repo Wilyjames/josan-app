@@ -32,7 +32,7 @@ import { ablehnGrund, lnAblehnText } from "../stunden/gemeldet.js"; import { lnF
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx"; import { tagesStand, absageOffen, anwesenMerken } from "../../maHeute/tagesStand.js"; import { useSonstigeAntraege } from "../../antraege/hooks.js"; import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { offeneAndereWochen } from "./andereWochen.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { StatusHaken, StatusWort } from "../../antraege/components/StatusOffen.jsx";   // MA-1 23.12
-import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
+import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { standHalten, standWieder, zielGezeigt, zielMerken } from "../../ma-design/standHerkunft.js"; import { istBisAntwort } from "./istOffen.js"; import { EntzogeneSchichten } from "./EntzogeneSchichten.jsx"; import { wochenKnopfZeigen } from "./wochenKnopf.js"; import { verlasseneZeile, entzugZeile, schichtOrt } from "../../../lib/planung/bestaetigteSchichtSchutz.js";   // AUDIT2-1113 A2-ma-19 ; HF 19.11 planung:bestaetigte_schicht_schutz_1119 ; nuit 1121 ma:wochenplan_knopf_ehrlich_1121
 
 /** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */
 const lesenGrund = (nurLesen) => (nurLesen ? tt(MA_ANSICHT_SPERRWORT) : "");
@@ -137,14 +137,15 @@ export function Plan({ k }) {
   const andere = useMemo(() => offeneAndereWochen({ data, name, maId: (me && me.id) || "", wi, abs }), [data, name, me, wi, abs, best.conf2]);   // MA-1 : la pastille du Plan compte aussi les semaines suivantes — dire lesquelles
   const breit = useBreit();
   // Deep-link der Glocke (wie MaPlan) : das Ziel öffnet sein Blatt, einmal je Ziel (t).
-  const [zielT, setZielT] = useState(null); const [zielIst, setZielIst] = useState(null);   // P002-9 : la Schicht dont la saisie d'Ist est demandée (Stunden)
-  const [zielPsa, setZielPsa] = useState(null);   // V-19 (ba-01) : Heute « PSA & Kleidung bestätigen » → la section PSA ouverte et montrée
+  const [zielT, setZielT] = useState(() => (zielGezeigt(schichtZiel) ? schichtZiel.t : null)); useEffect(() => { if (schichtZiel && schichtZiel.t === zielT) zielMerken(schichtZiel); }, [schichtZiel, zielT]); const [zielIst, setZielIst] = useState(null);   // P002-9 : la Schicht dont la saisie d'Ist est demandée (Stunden)
+  const [zielPsa, setZielPsa] = useState(null); const [zielLn, setZielLn] = useState(null);   // V-19 (ba-01) : Heute « PSA & Kleidung bestätigen » → la section PSA ouverte et montrée
   if (schichtZiel && schichtZiel.block != null && schichtZiel.t !== zielT) {
     setZielT(schichtZiel.t);
     const e = eins.find((x) => x.block === schichtZiel.block && x.tag === schichtZiel.tag);
-    if (e) { setOffen(e.id); setZielIst(schichtZiel.abschnitt === "ist" ? e.id : null); setZielPsa(schichtZiel.abschnitt === "psa" ? e.id : null); }
+    if (e) { setOffen(e.id); setZielIst(schichtZiel.abschnitt === "ist" ? e.id : null); setZielPsa(schichtZiel.abschnitt === "psa" ? e.id : null); setZielLn(schichtZiel.abschnitt === "ln" ? e.id : null); }
   }
 
+  useEffect(() => { const w = standWieder("plan.wi", wi); if (w !== wi && typeof zuWoche === "function") zuWoche(w - wi); }, []); useEffect(() => { standHalten("plan.wi", wi); }, [wi]); // eslint-disable-line react-hooks/exhaustive-deps -- h98 : revenu du Zwilling, la semaine d'avant
   const heuteIso = isoDay(new Date());
   const monday = week ? revDate(week.monday) : null;
   const kwNr = monday ? isoWeek(monday) : null;
@@ -299,14 +300,14 @@ export function Plan({ k }) {
         {rechts && (
           <div className="mx-col">
             <div className="mx-card" data-anker="ma-plan-detail">
-              <SchichtBlatt key={rechts.id} e={rechts} k={k} istZiel={zielIst === rechts.id} psaZiel={zielPsa === rechts.id} bst={bstVon(rechts)} m={sm(rechts)} abw={abwesend(rechts)}
+              <SchichtBlatt key={rechts.id} e={rechts} k={k} istZiel={zielIst === rechts.id} psaZiel={zielPsa === rechts.id} lnZiel={zielLn === rechts.id} bst={bstVon(rechts)} m={sm(rechts)} abw={abwesend(rechts)}
                 gesperrt={gesperrt} onNotfall={() => setNotfall(true)} />
             </div>
           </div>
         )}
       </div>
       <Blatt offen={!!offenE} onClose={() => setOffen(null)} label={tt("Schicht")}>
-        {offenE && <SchichtBlatt e={offenE} k={k} istZiel={zielIst === offenE.id} psaZiel={zielPsa === offenE.id} bst={bstVon(offenE)} m={sm(offenE)} abw={abwesend(offenE)}
+        {offenE && <SchichtBlatt e={offenE} k={k} istZiel={zielIst === offenE.id} psaZiel={zielPsa === offenE.id} lnZiel={zielLn === offenE.id} bst={bstVon(offenE)} m={sm(offenE)} abw={abwesend(offenE)}
           gesperrt={gesperrt} onClose={() => setOffen(null)} onNotfall={() => { setOffen(null); setNotfall(true); }} />}
       </Blatt>
       <Blatt offen={notfall} onClose={() => setNotfall(false)} label={tt("Notfall")}>
@@ -530,7 +531,7 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
   );
 }
 
-function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel = false, psaZiel = false }) {
+function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel = false, psaZiel = false, lnZiel = false }) {
   const { week, data, all, name, me, toast, nurLesen, ist, saveIst: saveIstRoh, anwesen, mutiereAnwesen, psaq, setPsaq,
     lnState, setLnState, setLnForm, lnMonatZu, setMsgs, setProb, setPtxt, antworte, slots = {} } = k;
   // MA-2 (23.12.2026) : heure absente ou illisible → une phrase simple, avant la porte d'App (« Zeiten im Format HH:MM »).
@@ -548,6 +549,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
   const geplant = geplanteSchicht(e); const weg = bst.st === "entzogen";   // HF 20.11 : ligne « verlassen » (AN) — ni statut du jour, ni PSA, ni Problem, ni Kann nicht
   const [istAuf, setIstAuf] = useState(!!istZiel); const istRef = useRef(null);   // M3 08.12 : « digital erfasst ✓ » retiré ; P002-9 : « Zeiten erfassen » (Stunden) ouvre la saisie et la montre
   useEffect(() => { if (istZiel && istRef.current && typeof istRef.current.scrollIntoView === "function") { setIstAuf(true); istRef.current.scrollIntoView({ block: "center" }); } }, [istZiel]);
+  const lnRef = useRef(null); useEffect(() => { const el = lnRef.current; if (!lnZiel || !el || typeof el.scrollIntoView !== "function") return undefined; const h = setTimeout(() => el.scrollIntoView({ block: "center", behavior: "instant" }), 60); return () => clearTimeout(h); }, [lnZiel]);   // Heute « Leistungsnachweise offen » : la feuille s'ouvre sur lui, pas tout en haut
   const psaRef = useRef(null);   // V-19 : la section PSA dépliée et amenée à l'écran (avant : la feuille s'ouvrait en haut, PSA ~2000 px plus bas, repliée)
   // 1440 (nav37 14.11) : la page défile, html{scroll-behavior:smooth} → un saut « instant », après la mise en page (image + tâche), comme A3
   useEffect(() => { const el = psaRef.current && psaRef.current.closest ? psaRef.current.closest("details") : null; if (!psaZiel || !el) return undefined; el.open = true; if (typeof el.scrollIntoView !== "function") return undefined; const zeigen = () => el.scrollIntoView({ block: "start", behavior: "instant" }); if (typeof requestAnimationFrame !== "function") { zeigen(); return undefined; } let t = null; const f = requestAnimationFrame(() => { t = setTimeout(zeigen, 0); }); return () => { cancelAnimationFrame(f); if (t) clearTimeout(t); }; }, [psaZiel]);
@@ -728,7 +730,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
               </div>
             )}
             {darfLn && geplant ? (
-              <><div className="mx-sd-r" data-testid="mc-ln-nachweis">
+              <><div className="mx-sd-r" data-testid="mc-ln-nachweis" ref={lnRef}>
                 <span><small>{tt("Leistungsnachweis")}</small>
                   <b>{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnAblehnText(lnRec)}` : lnRec.st === "digital" ? tt("digital erfasst") : <WartetAufNetz schluessel="state:ln" id={key} klasse="">{tt("hochgeladen ✓")}</WartetAufNetz>) : schichtZuEnde(e, week) ? tt("fehlt") : tt("nach der Schicht")}</b>
                   {lnZu ? <small><Emo z="🔒" /> {tt("Monat abgeschlossen")}</small> : null}</span>

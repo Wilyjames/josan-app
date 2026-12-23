@@ -16,7 +16,9 @@ beforeEach(() => { vergessen(); n = 0; kaputt = false; });
 describe("welche Teile", () => {
   it("genau die, die FAELLE und DRAN brauchen, keiner fehlt und keiner ist zu viel", async () => {
     const { teile } = await alleTeile(), { von } = ordnen(teile), da = new Set(), geh = (w) => { const t = von.get(w); if (!t || da.has(t.name)) return; da.add(t.name); for (const b of [...t.braucht, ...(t.gern || [])]) geh(b); };
-    for (const z of ZIEL) geh(z); expect((await teileLaden()).teile.map((t) => t.name).sort()).toEqual([...da].sort()); expect(teileNamen().length).toBe(da.size);
+    for (const z of ZIEL) geh(z);
+    expect(da.delete("verlaufSachen")).toBe(true);   // `gern` von verlauf : nur Namen (Fahrt, Artikel, Kette) in den Sätzen der Verlauf-Seite ; ein Fall braucht sie nicht, acht Schlüssel weniger zu lesen
+    expect((await teileLaden()).teile.map((t) => t.name).sort()).toEqual([...da].sort()); expect(teileNamen().length).toBe(da.size);
   }, 60000);
 });
 describe("welche Häuser", () => {

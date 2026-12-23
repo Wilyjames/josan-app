@@ -1,6 +1,6 @@
 # `zwilling:ja_nur_zustaendige_1223`
 
-Livrée éteinte. C2-ROLLEN16, 23.12.2026. Migration `20261223662000` (après `160200`), inverse à côté.
+Livrée éteinte. C2-ROLLEN16, 23.12.2026. Migration `20261223662000` (après `661200`), inverse à côté.
 
 **Défaut.** Chaque profil du bureau pouvait dire Ja ou Nein à n'importe quel ordre du Zwilling (preuve : `scripts/c2-rollen16/auftrag-ja-bank.mjs`).
 

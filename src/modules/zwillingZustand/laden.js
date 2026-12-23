@@ -5,7 +5,7 @@
 //  Les assistants et les événements publient par assistentMelden / ereignisMelden (refus rendus, jamais levés).
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
-import { zwillingEchtzeit } from "./echtzeit.js";   // HF1 ligne 11
+import { zwillingEchtzeit } from "./echtzeit.js"; import { faktenFuer } from "./abweichungTitel.js";   // HF1 ligne 11
 import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen } from "./zustand.js";
 import { vorabGesperrt, refusMerken, zwillingBuero } from "../zwillingRegler/freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : jamais gesperrt)
 import { ausfallBrueckeLaden } from "./ausfall.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
@@ -26,7 +26,7 @@ export async function zustandLesen({ rpc = echtesRpc, an = zustandAn } = {}) {
   let d;
   try { d = await rpc("zwilling_fakten_lesen", {}); } catch (e) { refusMerken("zwilling_fakten_lesen", {}, e && e.code); return null; }
   if (!d || !Array.isArray(d.fakten)) return null;
-  const s = { fakten: d.fakten, ich: Array.isArray(d.ich) ? d.ich : [], gelesenAm: d.gelesen_am || null };
+  const ich = Array.isArray(d.ich) ? d.ich : [], s = { fakten: faktenFuer(ich, d.fakten), ich, gelesenAm: d.gelesen_am || null };
   zustandSetzen(s);
   return s;
 }

@@ -127,6 +127,12 @@ const R8 = [
   ["    let lebt = true;\n    const rechne = async", "    let lebt = true, spaeter = 0; const nochmal = (ms) => { clearTimeout(spaeter); if (lebt) spaeter = setTimeout(() => (dossierDa(((quelleRef.current && quelleRef.current()) || {}).vw) ? rechne() : nochmal(1500)), ms); };   // 23.12 : le dossier pas encore lu → on refait dès qu'il est là, sans attendre 5 minutes\n    const rechne = async"],
   ["vorausblickMelden(r); }", "vorausblickMelden(r); if (nochOffen(r)) nochmal(dossierDa((qv || {}).vw) ? 30000 : 1500); }"],
   ["clearTimeout(t); clearInterval(iv)", "clearTimeout(t); clearTimeout(spaeter); clearInterval(iv)"],
+  // C4 (23.12, serveur coupé) : une source tombée arrive comme « nicht gemessen », et le calcul se refait quand elle revient
+  ["const q = () => (qv = q0());", "const q = () => (qv = quellenEhrlich(q0()));"],
+  ["lvDaten = await lvCockpitLesen();", "lvDaten = lvEhrlich(await lvCockpitLesen());"],
+  ["  const hatQuelle = !!quellen;\n", "  const hatQuelle = !!quellen, gelesen = usePlanUngelesen();\n"],
+  ["fabriken, piAn, prognoseIstPorte]);", "fabriken, piAn, prognoseIstPorte, gelesen]);"],
+  ["import { vorausblickSicht } f", "import { quellenEhrlich, lvEhrlich } from \"../quellenEhrlich1223.js\"; import { usePlanUngelesen } from \"../../../../lib/planUngelesenHook.js\"; import { vorausblickSicht } f"],
 ];
 
 describe("③ clé AUS = l'octet de la prod 437ee538df", () => {

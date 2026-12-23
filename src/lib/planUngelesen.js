@@ -73,6 +73,9 @@ export function planZeitraumUngelesen(weeks, von, bis) {
   });
 }
 
+/** Die Wochen für eine Vorschau ab heute, oder `null`, wenn eine davon nicht gelesen wurde : die Rechner sagen dann selbst « nicht gemessen ». */
+export const wochenGelesen = (weeks, tage = 35) => (planZeitraumUngelesen(weeks, new Date(), berlinTagPlus(berlinTag(new Date()), tage)) ? null : weeks);
+
 /** Fehlen dem Schirm Wochen, WEIL sie nicht gelesen wurden (Büro) ? Eine Woche, die er noch hält, fehlt nicht. */
 const fehlend = (weeks) => wochenUngelesen().filter((t) => !(weeks || []).some((w) => w && w.tag === t));
 export const planWochenFehlen = (weeks = []) => fehlend(weeks).length > 0 || (!(weeks || []).length && !!leseFehlerFuer(["plan:index"]));

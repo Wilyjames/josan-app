@@ -110,11 +110,17 @@ describe("die Karten bleiben liegen", () => {
     expect(ruhigeVorn([e("a"), e("b")], l(e("b"))).vorn.map((x) => x.id)).toEqual(["b"]);
     expect(ruhigeVorn([e("a"), e("b"), e("c")], l(e("a", "b", "c"))).vorn.length).toBe(1);   // drei fremde, jetzt eine Zeile
   });
-  it("solange zum ersten Mal gerechnet wird, hält nur Eigenes einen Platz ; Fremdes kommt darunter, ein gemeinsamer Platz bleibt einer", () => {
+  it("solange zum ersten Mal gerechnet wird: Eigenes zuerst, dann höchstens drei Karten anderer ; ein gemeinsamer Platz bleibt einer", () => {
     const re = (i) => ({ id: `rechnung_fehlt:w|${i}`, regel: "rechnung_fehlt", schwere: "orange", text: "Rechnung fehlt", baustelle: `Musterort ${i}`, tag: "2030-01-09", anzahl: 1 }), F = { FILES: { einsatzleiter: { faelle: [re(1), re(2), re(3), { id: "schicht_unbestaetigt:s1", regel: "schicht_unbestaetigt", schwere: "orange", text: "x", tag: "2030-01-09" }] } } };
     const erst = ruhigeVorn([], el({ ...F, BERECHNET: { gelesen: null, frisch: false, rechnet: true } })), dann = el({ ...F, FAELLE: teile.FAELLE, DRAN: teile.DRAN, BERECHNET: { gelesen: jetzt, frisch: true, rechnet: false } }), r = ruhigeVorn(erst.vorn, dann);
-    expect(erst.vorn.map((x) => x.regel)).toEqual(["schicht_unbestaetigt"]); expect(erst.neue).toBe(0); expect(r.vorn[0].regel).toBe("schicht_unbestaetigt"); expect(r.vorn.length).toBeGreaterThan(1);
+    expect(erst.vorn.map((x) => x.regel)).toEqual(["schicht_unbestaetigt", "rechnung_fehlt"]); expect(erst.vorn[1].meins).toBe(false); expect(erst).toMatchObject({ neue: 0, vorlaeufig: true }); expect(r.vorn[0].regel).toBe("schicht_unbestaetigt"); expect(r.vorn.length).toBeGreaterThan(1);
     const zu = el(F), z = ruhigeVorn([], zu).vorn.find((x) => x.regel === "rechnung_fehlt"); expect(z.anzahl).toBe(3); expect(ruhigeVorn([z], { ...zu, vorn: [] }).vorn[0].was).toBe("Fehlende Rechnungen: 3");
+  });
+  it("K11: was andere tragen, gibt den Platz frei, sobald die erste Rechnung da ist ; danach bleibt alles liegen", () => {
+    const m = (id, meins) => ({ ...e(id), meins }), B = (rechnet, ...x) => ({ ...l(...x), vorn: x, stand: { rechnet, gelesen: rechnet ? null : 1 } }), fremd = ["f1", "f2", "f3", "f4"].map((x) => m(x, false)), eigen = ["a", "b", "c", "d"].map((x) => m(x, true)), ids = (r) => r.vorn.map((x) => x.id), R = ruheNeu();
+    expect(ids(R.zeigen("teamleiter", B(true, ...fremd, m("offen", null))))).toEqual(["f1", "f2", "f3"]);   // höchstens drei ; wer dran ist, nicht gelesen: wartet
+    const nach = R.zeigen("teamleiter", B(false, ...eigen, ...fremd)); expect(ids(nach)).toEqual(["f1", "a", "b", "c", "d"]); expect(nach.vorn.filter((x) => x.meins).length).toBe(4);
+    const spaeter = R.zeigen("teamleiter", B(false, m("neu", true), ...eigen, ...fremd)); expect(ids(spaeter)).toEqual(["f1", "a", "b", "c", "d"]);   // ab jetzt rückt nichts mehr
   });
   it("eine Sammelkarte findet ihr Thema auch unter neuen Nummern ; eine einzelne Karte geht, wenn ihre Sache erledigt ist", () => {
     const z = (id, regel, anzahl) => ({ id, ids: [id], regel, anzahl, art: "meldung", fall: null });
@@ -124,7 +130,7 @@ describe("die Karten bleiben liegen", () => {
   it("die Direktion wartet nicht auf die Rechnung: höchstens drei dringende sofort, zwei Plätze bleiben frei", () => {
     const f = (id, dringend) => ({ ...e(id), dringend, meins: false }), wartet = { stand: { rechnet: true, gelesen: null } }, erst = { ...l(f("a", true), f("b", false), f("c", true), f("d", true), f("g", true)), ...wartet };
     const R = ruheNeu(); expect(R.zeigen("chefin", erst).vorn.map((x) => x.id)).toEqual(["a", "c", "d"]); expect(R.zeigen("chefin", l(f("neu", true), f("fall", true), ...erst.vorn)).vorn.map((x) => x.id)).toEqual(["a", "c", "d", "neu", "fall"]);
-    expect(ruheNeu().zeigen("einsatzleiter", erst).vorn).toEqual([]);
+    expect(ruheNeu().zeigen("einsatzleiter", erst).vorn.map((x) => x.id)).toEqual(["a", "b", "c"]);   // K11: andere Profile ebenso, nach Rang
   });
   it("„neue anzeigen“ oder ein anderes Profil: die Reihenfolge von jetzt", () => {
     const R = ruheNeu(), A = ["a", "b", "c", "d", "e"].map((x) => e(x)), neu = l(e("n"), ...A); R.zeigen("qm", l(...A)); expect(R.zeigen("qm", neu)).toMatchObject({ neue: 1 }); expect(R.zeigen("qm", neu).vorn[0].id).toBe("a");
@@ -178,8 +184,28 @@ describe("Zahlen, Rechte, nicht gelesen", () => {
 
 describe("gesehen in der montierten App (23.12.)", () => {
   const f = (regel, r = {}) => ({ id: `${regel}:x`, regel, schwere: "orange", text: "Titel", ...r }), liste = (faelle, profil = "einsatzleiter") => wasLiegtBei({ profil, teile: { FILES: { [profil]: { faelle } } }, jetzt });
+  it("eine Demande bringt ihre Kennung mit : Tausch genau, eine Abwesenheit ohne Namen, eine Gruppe alle ihre", () => {
+    const l = liste([f("tausch_offen", { id: "tausch_offen:t-1" }), f("tausch_offen", { id: "tausch_offen:t-2" }), f("abwesenheit_offen", { id: "abwesenheit_offen:gesamt", anzahl: 2, person: "P-1 Probe" }), f("tausch_offen", { id: "tausch_offen:gesamt" })]), e = (id) => [...l.eintraege, ...l.danach].find((x) => x.id === id);
+    expect(e("tausch_offen:t-1").such).toEqual(["antrag:t-1"]); expect(e("tausch_offen:gesamt").such).toEqual([]);
+    expect(e("abwesenheit_offen:gesamt")).toMatchObject({ such: ["einsatzleiter-antr-krank-decider"], person: null, wo: null }); expect(e("abwesenheit_offen:gesamt").ziel.pfad).toBe("/antr");
+    expect(l.gruppen.find((g) => g.regel === "tausch_offen").such).toEqual(["antrag:t-1", "antrag:t-2"]); expect(zielVon({ regel: "abwesenheit_offen" }, "unterkunft").pfad).toBe("/abwesenheiten");
+    expect(liste([f("kraftstoff_offen", { id: "kraftstoff_offen:gesamt", anzahl: 3 })]).eintraege[0].such).toEqual(["kraftstoff.anfrage.wartet"]);
+    const fall = wasLiegtBei({ profil: "verwaltung", jetzt, teile: { FAELLE: [{ id: "antrag-offen", sorte: "Antrag offen", titel: "Abwesenheit ohne Antwort", objekt: "abwesenheit:u-7", person: "P-1 Probe", zustaendig: "verwaltung", zustand: "offen", gesten: [{ name: "Abwesenheit entscheiden", ziel: "/?ort=%2Fabwesenheiten" }] }] } }), x = [...fall.eintraege, ...fall.danach].find((y) => y.id === "antrag-offen"); expect(x).toMatchObject({ such: ["antrag:u-7"], geste: "Abwesenheit entscheiden", ziel: { pfad: "/antr" } });
+  });
   it("Geld hat keine Abfahrt: eine Rechnung von heute steht nicht vor einer Zusage für morgen und hat keine Frist heute", () => {
     const r = liste([f("rechnung_fehlt", { tag: "2030-01-09", baustelle: "Musterstadt" }), f("schicht_unbestaetigt", { tag: "2030-01-10" })]); expect(r.eintraege.map((e) => e.regel)).toEqual(["schicht_unbestaetigt", "rechnung_fehlt"]); expect(r.eintraege[1]).toMatchObject({ bis: null, dringend: false });
+  });
+  it("Verwaltung: gleiche Baustelle, gleicher Tag = eine Zeile mit Anzahl; im Blatt jede Person mit ihrem Dokument, kein Fakt verloren", () => {
+    const x = (id, person, dokument, baustelle = "Musterstadt", tag = "2030-01-09") => f("pflicht_vor_einsatz", { id: `pflicht_vor_einsatz:${id}`, person, objekte: [dokument], baustelle, tag });
+    const fakten = [x(1, "Zoe Muster", "Schein B"), x(2, "Alba Test", "Schein A"), x(3, "Alba Test", "Schein C"), x(4, "Alba Test", "Schein A", "Testdorf"), x(5, "Alba Test", "Schein A", "Musterstadt", "2030-01-10")];
+    const r = wasLiegtBei({ profil: "verwaltung", jetzt, teile: { FILES: { verwaltung: { faelle: fakten } } } });
+    expect(r.zahlen.offen).toBe(5); expect(r.eintraege).toHaveLength(5); expect(r.karten).toHaveLength(3);
+    const g = r.karten.find((e) => e.teile); expect(g).toMatchObject({ was: "Fehlende Nachweise vor dem Einsatz: 3", kurz: "Fehlende Nachweise: 3", wo: "Musterstadt", person: null, anzahl: 3 }); expect(g.ids).toHaveLength(3); expect(g.spaeter).toHaveLength(3);
+    expect(g.teile.map((t) => [t.person, t.dokument])).toEqual([["Alba Test", "Schein A"], ["Alba Test", "Schein C"], ["Zoe Muster", "Schein B"]]); expect(r.karten.filter((e) => !e.teile).map((e) => e.kurz)).toEqual(["Nachweis fehlt: Schein A", "Nachweis fehlt: Schein A"]);
+    expect(r.eintraege.every((e) => e.was === "Vor dem Einsatz fehlt ein Pflicht-Nachweis")).toBe(true);
+    // der Name kann eine ärztliche Untersuchung sein: ohne das Recht steht er nirgends
+    const med = [x(1, "Alba Test", "Bahnarzt-Untersuchung"), x(2, null, "Bahnarzt-Untersuchung", null)];
+    for (const p of Object.keys(DROLE_LABEL)) { const t = JSON.stringify(wasLiegtBei({ profil: p, jetzt, teile: { FILES: { [p]: { faelle: med } } } })); expect([p, t.includes("Bahnarzt")]).toEqual([p, ["master", "chefin", "verwaltung"].includes(p)]); }
   });
   it("vorn steht zuerst, was die Person selbst trägt", () => { const r = liste([f("pflicht_vor_einsatz", { schwere: "rot", tag: "2030-01-09" }), f("tausch_offen")]); expect(r.eintraege[0].regel).toBe("pflicht_vor_einsatz"); expect(r.vorn.map((e) => e.regel)).toEqual(["tausch_offen", "pflicht_vor_einsatz"]); });
   it("wer heute vertreten wird, liest es, statt eine leere Liste für „nichts zu tun“ zu halten", () => {

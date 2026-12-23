@@ -178,7 +178,7 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
         if (!ich(e.maId, e.name) || !(e.wirk ? e.wirk.zaehlt : true)) continue;
         const datum = isoDay(dayDate(w.monday, e.tag));
         if (!datum || datum < ab || datum >= heute) continue;
-        if (!ist.daten || !ist.daten[e.id]) ohneIst.push({ id: e.id, datum, baustelle: e.baustelle });
+        if (!ist.daten || !ist.daten[e.id]) ohneIst.push({ id: e.id, datum, baustelle: e.baustelle, schicht: { weekTag: w.tag, block: e.block, tag: e.tag, abschnitt: "ist" } });   // sa Schicht, pas la semaine du jour
       }
       q.zeiten = { ok: true, daten: { ohneIst, meldungen: alt.daten.filter((a) => a.typ === "nachmeldung" || a.typ === "reklamation") } };
     } else q.zeiten = (ist && !ist.ok) ? ist : (alt && !alt.ok) ? alt : undefined;

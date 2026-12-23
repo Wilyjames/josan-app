@@ -55,7 +55,7 @@
 import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { frage } from "../../../lib/frage.js";
 import { dateLabel } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
-import { useKoordination } from "../hooks.js"; import { KOORD_KEY } from "../repository.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx";   // T28 (12.11) : la panne n'est pas « rien »
+import { useKoordination } from "../hooks.js"; import { KOORD_KEY } from "../repository.js"; import GeleseneZahl from "../../gemeinsam/GeleseneZahl.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx";   // T28 (12.11) : la panne n'est pas « rien »
 import {
   zieleDerPeriode, zielFortschritt, zielStatusInfo, klickbar, zieleAusserhalbDerPeriode,
   // 04.09.2026 (19 h 55) — la règle PURE du droit de melden : l'écran refuse
@@ -148,7 +148,7 @@ function ZielBlock({ titel, ziele, drole, melden }) {
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
-        <span className="sec-t">{tt(titel)} ({ziele.length})</span>
+        <span className="sec-t">{tt(titel)} (<GeleseneZahl n={ziele.length} quelle={KOORD_KEY} />)</span>
         <span className="grow" />
         {p.quote != null &&
           <span className={"kf-chip " + (p.quote >= 100 ? "gruen" : p.quote >= 50 ? "orange" : "rot")}>

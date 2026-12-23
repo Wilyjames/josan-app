@@ -25,6 +25,10 @@ export function bisText(v, heute) {
   const uhr = (/, (\d{2}:\d{2}) Uhr$/.exec(wannText(v, null) || "") || [])[1], tag = iso === heute ? "heute" : iso === tagePlus(heute, 1) ? "morgen" : deTag(iso);
   return uhr ? `${tag}, ${uhr} Uhr` : tag;
 }
+/** Une échéance écrite par bisText est-elle passée ? « heute », « morgen » : non. */
+export const vorbei = (bis, heute) => { const iso = isoTag(bis); return !!iso && iso < heute; };
+/** « Bis: » devant une date passée ne dit pas que c'est en retard (réception h98, point 6). */
+export const bisKopf = (e, sonst = "Bis:") => (e.vorbei || (e.seit && e.seit === e.tag) ? "Überfällig seit:" : sonst);
 /** « Mi 23.12.2026 » */
 export const tagWort = (iso) => (iso ? `${WT[new Date(`${iso}T12:00:00Z`).getUTCDay()]} ${deTag(iso)}` : null);
 /** « Mi 23.12.2026, 21:35 Uhr » ; sans heure connue : le jour seul ; sans jour : null. */

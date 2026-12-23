@@ -52,8 +52,12 @@ function zeile(e) {
   const ort = text(e.ort);
   const zeit = text(e.zeit);
   if (!ort && !zeit) return null;
-  return { tag, ort, zeit };
+  return { tag, ort, zeit, von: uhr(e.von), bis: uhr(e.bis) };
 }
+/** « 6:00 » → « 06:00 » ; illisible → "". */
+const uhr = (x) => { const m = /^(\d{1,2}):(\d{2})$/.exec(text(x)); return m && +m[1] < 24 && +m[2] < 60 ? m[1].padStart(2, "0") + ":" + m[2] : ""; };
+const gestern = (iso) => new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10) - 1)).toISOString().slice(0, 10);
+const kurz = (z) => (z ? { tag: z.tag, ort: z.ort, zeit: z.zeit } : null);
 
 /**
  * MSK.A — baut die Karte aus den SCHON verkürzten Zeilen seiner kommenden
@@ -71,13 +75,16 @@ export function heuteKarteBauen({ zeilen = [], konto = null, heute = null } = {}
   const gut = (Array.isArray(zeilen) ? zeilen : []).map(zeile).filter(Boolean)
     .sort((a, b) => (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : 0));
   const heuteZeile = gut.find((z) => z.tag === tag) || null;
-  const naechste = gut.find((z) => z.tag > tag) || null;
+  const naechste = kurz(gut.find((z) => z.tag > tag));
+  // Z4 23.12 : la Schicht de nuit commencée HIER et pas finie (22:00-06:00). `bis` dit à la coque jusqu'à quand elle la montre.
+  const vor = gestern(tag), nacht = gut.find((z) => z.tag === vor && z.von && z.bis && z.bis !== "00:00" && z.bis < z.von) || null;
   return {
     v: MA_HEUTE_FASSUNG,
     konto: id,
     tag,
     heute: heuteZeile ? { ort: heuteZeile.ort, zeit: heuteZeile.zeit } : null,
     naechste,
+    ...(nacht ? { nacht: { ort: nacht.ort, zeit: nacht.zeit, bis: nacht.bis } } : {}),
   };
 }
 
