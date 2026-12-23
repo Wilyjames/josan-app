@@ -27,6 +27,12 @@ describe("S1-FRAGEN · Koordination", () => {
   it("koo-f3: überfällig, ohne Frist wird gesagt", () => {
     const e = frag("Was ist überfällig?"); expect(e.antwort.kopf).toBe("2 Aufgaben sind überfällig."); expect(e.antwort.grenze).toContain("keine Frist"); expect(text(e)).not.toMatch(/GEHEIM|Stunden prüfen/);
   });
+  it("koo-f3: wer « Alle Aufgaben » nicht hat, liest nur seine eigenen, und das wird gesagt", () => {
+    const e = frag("Welche Aufgaben sind überfällig?", fuhrpark); expect(e.refus || null).toBe(null); expect(e.antwort.kopf).toMatch(/^(Keine Aufgabe von dir ist|\d+ Aufgaben? von dir (ist|sind)) überfällig\.$/);
+    expect(e.antwort.ziel).toEqual({ view: "todos" }); expect(e.antwort.grenze).toContain("nur deine Aufgaben"); expect(text(e)).not.toMatch(/Angebot|GEHEIM|Stunden prüfen/);
+    const alt = welt().fragen.kooListe.wert, meine = { ...alt, todos: [...alt.todos, { id: "t-neu", titel: "Reifen bestellen", status: "offen", besitzerRolle: "fuhrpark", deadline: "2026-12-10" }, { id: "t-fremd", titel: "Fremde Sache", status: "offen", besitzerRolle: "lohn", deadline: "2026-12-10" }] };
+    const f = text(frag("Welche Aufgaben sind überfällig?", fuhrpark, mit("kooListe", meine))); expect(f).toContain("Reifen bestellen: seit 10.12.2026"); expect(f).not.toContain("Fremde Sache");
+  });
   it("koo-f4: nicht gemessen ist keine Null; ein gemessener Fall steht da", () => {
     const f = "Welche Entscheidung wartet auf die Geschäftsführung?"; expect(frag(f).antwort.gemessen).toBe(false); expect(frag(f).antwort.grenze).toContain("keine Null");
     const w = welt(); w.file = { berichtKritisch: [{ id: "b1", titel: "Muster" }], lohnAbrechnungUngesehen: 0 };
