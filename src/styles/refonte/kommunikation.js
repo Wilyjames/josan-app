@@ -319,4 +319,6 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .shell .sec-b:has(.zp-impakt[open]),.shell .feed-scroll:has(.ub-erf){max-height:none}
 .rf-komm-antr .antrag-row .ln-panel>.fns{color:var(--tx-body)}
 @media (min-width:1021px){.rf-komm-antr .antrag-btns:has(>:is(.zp-impakt[open],.zae)){flex-basis:min(56%,44rem)}}
+/* 23.12 · « → ablehnen », « → stornieren », « → offen » : 6 entre deux gestes qui décident (écrit dans App.jsx), un doigt prenait vite le voisin ; 12 */
+.rf-komm-antr .antrag-btns .linkbtn+.linkbtn{margin-inline-start:6px}
 `;
