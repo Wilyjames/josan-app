@@ -1,6 +1,6 @@
 # CSS-TELEFON : défauts vus à 360 et 390 (23.12.)
 
-Branche `c4/app-css-telefon-1223` @ 4b58fb45439. Preuves : `css-1223/telefon-360-avant-apres-lots-1-2.jpg` et `…-lot-3.jpg`. « vu » = image regardée après correction.
+Branche `c4/app-css-telefon-1223` @ 049bdae7342. Preuves : `css-1223/telefon-360-avant-apres-lots-1-2.jpg` `…-lot-3.jpg`, `…-lot-4.jpg`. « vu » = image regardée après correction.
 
 | Écran | Défaut | Correction | État |
 |---|---|---|---|
@@ -29,13 +29,19 @@ Branche `c4/app-css-telefon-1223` @ 4b58fb45439. Preuves : `css-1223/telefon-360
 | Bestätigungen | filtre décalé vers la droite | refonte/kommunikation.js | FAIT, vu |
 | Anfragen, Übergabe-Protokolle, Abweichungen, Konto | textes trop pâles | kommRahmen.css, refonte/fuhrpark.js, komponenten.css | FAIT, couleurs relevées |
 | Kraftstoff, fenêtres à 320 | complément du libellé sur une autre ligne | belegKommentar.css | FAIT, banc vert |
-| Lage | « Schön, dass du da bist. » trop pâle sur le dégradé (4,14) | à signaler aux fenêtres de la Lage | MANQUE |
-| En-tête | « KW 52 · 21.12-27.1… » et « Leistungsnachweis|e » coupés à 360 | feuille commune, demandé à CSS-SOCLE | MANQUE |
-| Wochen-Übersicht | « Archiv » sort de l'écran à 360 | zentraleV2.js, demandé à CSS-SOCLE | MANQUE |
-| Benachrichtigungen | la croix seule sur sa ligne | styles.js, demandé à CSS-SOCLE | MANQUE |
-| Tableaux | gris trop pâle sur ligne beige | attend l'avis du Chef | MANQUE |
+| Lage | « Schön, dass du da bist. » jugé trop pâle | mesure fausse, 5,17 en réalité | RETIRÉ |
+| En-tête | « KW 52 · 21.12-27.1… » et « Leistungsnachweis|e » coupés à 360 | feuille commune, corrigé par CSS-SOCLE | FAIT, vu |
+| Wochen-Übersicht | « Archiv » sort de l'écran à 360 | zentraleV2.js, corrigé par CSS-SOCLE | FAIT, vu |
+| Benachrichtigungen | la croix seule sur sa ligne | styles.js, corrigé par CSS-SOCLE | FAIT, vu |
+| Tableaux | gris jugé trop pâle sur beige | mesure fausse, 4,99 au minimum | RETIRÉ |
+| Wochenplan | « Wirkung dieser Änderung » cache « Abbrechen » de la Sollbesetzung | telPremium/t3-zentrale.css | FAIT, vu |
+| Projektierung | deux tableaux plus larges que l'écran, textes de 10,5 à 11,5 | WochenplanTafel.jsx, projektierung.css | FAIT, vu (un des deux tableaux, l'autre est vide dans les données inventées) |
+| MA Plan | initiales pâles et l'une sur l'autre | maDesign2/stil.js | FAIT, vu |
+| Mitarbeiter, questions | dernier bouton collé au bord | telPremium/t2-mitarbeiter.css | FAIT, vu |
+| Anträge | conseils trop pâles | telPremium/komponenten.css | FAIT, mesuré |
+| Josan-Assistent | demande d'accord pour le micro sous le bord de l'écran | à signaler à Josan | MANQUE |
 | Datencenter, Stammdaten | page très longue (292 000 et 63 000 de haut avec les données inventées) | à voir avec le domaine | MANQUE |
 | Wochenplan | quatre rangées de boutons par Baustelle avant le premier nom | à voir avec A1 | MANQUE |
 | « trois gros boutons collés en bas » | l'écran exact n'est pas nommé ; supposé : « Wirkung dieser Änderung » | telPremium/t3-zentrale.css | FAIT, vu ; le Chef doit confirmer que c'est bien cet écran |
 
-**Provisoire : 33 lignes, 26 corrigées (dont 1 à confirmer), 7 restantes.** Pas encore regardé : les fenêtres au-delà des 6 premières par écran, le bas des pages chez les autres profils.
+**Provisoire : 39 lignes, 34 corrigées (dont 1 à confirmer), 2 retirées (mesure fausse), 3 restantes.** Pas encore regardé : le bas des pages chez les autres profils, un vrai téléphone.

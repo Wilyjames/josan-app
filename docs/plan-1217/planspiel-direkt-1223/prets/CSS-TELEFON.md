@@ -1,4 +1,21 @@
-# CSS-TELEFON (360 et 390) · PRÊT, lots 1 à 3 (23.12.)
+# CSS-TELEFON (360 et 390) · PRÊT, lots 1 à 4 (23.12.)
+
+## Lot 4 : `c4/app-css-telefon-1223` @ 049bdae7342 (contient les lots 1 à 3 et CSS-SOCLE jusqu'au lot 5, 1798456ce18 ; aucune migration, aucune clé, rien posé)
+Image avant (haut) et après (bas) : `inventaire/css-1223/telefon-360-avant-apres-lot-4.jpg`.
+- **Wochenplan, « Wirkung dieser Änderung »** : le bandeau passait par-dessus les fenêtres et cachait « Abbrechen » de la Sollbesetzung ; il passe dessous. Avec la barre du bas il occupe 23 % de l'écran à 360×780, contre 30 % avant.
+- **Projektierung** : les deux tableaux du Wochenplan sont en cartes, « Zur Schicht » est à l'écran ; plus de texte sous 12 dans la feuille, à toutes les largeurs.
+- **Mitarbeiter** : initiales des collègues lisibles (3,42 → 4,83) et plus l'une sur l'autre ; une marge sous le dernier bouton des questions.
+- **Anträge** : conseils sous « Auswirkungen » plus lisibles au téléphone.
+- **Lot 1 corrigé** : une taille écrite en dur dans maDesign2/stil.js mettait mq2-keine-px au rouge ; la règle est passée dans la feuille du téléphone.
+- `css-kritisch-1221.gen.json` régénéré par son script. À refaire si une autre feuille est réunie après.
+
+**Correction : le gris #5F6672 n'est pas trop pâle.** Le 3,97 annoncé était faux : l'outil prenait l'ombre au bord du tableau. Mesuré sur les pixels : 4,99 au minimum sur Material-QR, Bilanz et Lohn. Rien à changer, rien à décider. Même erreur pour la phrase d'accueil de la Lage (5,17 en réalité).
+
+**Barres collées en bas à 360×780** : tous les écrans des profils Administrator, Teamleiter et Mitarbeiter ; au plus 19 % au repos (Josan-Assistent). Dans les fenêtres vues, les boutons du bas font 16 % au plus.
+**Tests** : 213 fichiers, 3 278 verts, 5 rouges dans 3 fichiers. app-kopplung (App.jsx rendu à l'identique) et css-kritisch (liste régénérée) sont corrigés et rejoués, verts. r355-css-kommentare-build reste rouge comme sur la base (variables de build absentes ici). Série entière pas rejouée après ces deux corrections.
+**Vu** : 198 fenêtres à 360, jusqu'à 16 par écran, mesure arrêtée avant les derniers écrans ; mode sombre à 390, chaque écran mesuré une fois.
+**Pas joué** : suite entière, vrai téléphone.
+**À signaler à Josan** : dans l'Assistent, la demande d'accord pour le micro s'ouvre sous le bord de l'écran, il faut défiler pour la voir.
 
 ## Lot 3 : `c4/app-css-telefon-1223` @ 4b58fb45439 (contient les lots 1 et 2 ; aucune migration, aucune clé, rien posé)
 Image avant (haut) et après (bas) : `inventaire/css-1223/telefon-360-avant-apres-lot-3.jpg`.
@@ -29,4 +46,4 @@ Image avant (rangée du haut) et après : `inventaire/css-1223/telefon-360-avant
 **Tests** : 104 fichiers de bancs qui touchent ces feuilles, 1 750 verts. Deux délais dépassés sous charge (entete-alle-1058-c), rejoués seuls : 16 sur 16, comme sur la base. r355-css-kommentare-build : rouge aussi sur la base (il manque des variables de build ici).
 **Pas joué** : suite entière ; lint des fichiers réunis de CSS-SOCLE ; tous les écrans de TOUS les profils (mesuré : chaque écran une fois, chez son métier, 384 vues) ; vrai téléphone.
 
-**À décider par le Chef** : le gris des petits textes (#5F6672, palette du 05.11.) descend à 3,97 sur les lignes beiges des tableaux, le minimum est 4,5. Avec #525A66, essayé puis retiré, il monterait à environ 5 (calculé).
+(La question du gris posée ici est retirée, voir lot 4.)
