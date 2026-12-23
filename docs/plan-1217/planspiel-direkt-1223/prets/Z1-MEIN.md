@@ -1,6 +1,6 @@
 # Z1-MEIN · Mein digitaler Zwilling
 
-**PRÊT · Ordre du Chef, 19:40 : la page n'est plus encombrée** · `c4/h98-mein-platz-1223` @ 1b9443603e2b338e652591f90e45224fde453c2f · 23.12 · contient `c4/h98-zeile-1223` @ 9bdb8c6354b (Z0, avec h98-konto). Aucune migration, aucune clé nouvelle ; `zwilling:nach_planspiel_1223` éteinte : comme hier.
+**PRÊT · Ordre du Chef, 19:40 : la page n'est plus encombrée** · `c4/h98-mein-platz-1223` @ a7ea80f8b1274ac980cee618c8775ee8bffb3407 · 23.12 · contient `c4/h98-zeile-1223` @ 9bdb8c6354b (Z0, avec h98-konto). Aucune migration, aucune clé nouvelle ; `zwilling:nach_planspiel_1223` éteinte : comme hier.
 
 - La liste est la page, une ligne par chose. Toucher la ligne ouvre la feuille avec l'ancienne carte entière.
 - Dessous, une ligne fermée par partie, son nombre à droite : heute getan, als Nächstes, Vorschläge, Nach Thema, Entscheidungen, Alle Funktionen, « Mehr zu dieser Seite » (heure, Vertretung, ce qui n'est pas lu). « 2 Teile nicht gelesen » se voit sans ouvrir.
@@ -14,10 +14,12 @@
 | Fuhrpark | 1863 → 715 | 2 → 5 (toutes) | 81 → 100 |
 
 Où les mots au premier écran augmentent, c'est que plus de choses y tiennent. Par chose visible, la Geschäftsführung passe d'environ 40 mots à 14.
-- Même liste, même ordre. 18 boutons cliqués avant et après (Geschäftsführung, Fuhrpark, Einsatzleitung) : 18 fois le même endroit. Aucune phrase de l'ancienne carte ne manque dans la feuille (ces 18 clics : version juste avant la dernière réunion de la « Zeile »). Console propre. 371 essais du module verts ; suite entière pas jouée ; sombre pas regardé.
+- Même liste, même ordre. 18 boutons cliqués avant et après (Geschäftsführung, Fuhrpark, Einsatzleitung) : 18 fois le même endroit. Aucune phrase de l'ancienne carte ne manque dans la feuille (ces 18 clics : version juste avant la dernière réunion de la « Zeile »). Console propre. 371 essais du module verts ; suite entière pas jouée. Mode sombre à 360 et 1440 : liste, parties ouvertes et feuille, aucun texte sous le contraste 4,5.
 - Image : `compte4/captures/zwilling-1223/Z1-mein-platz-vorher-nachher.jpg` (avant, après, feuille, Einsatzleitung).
 - **Défaut trouvé et corrigé dans la feuille de Z0** (`kern/blattWeg.js`, commit 20b3939c672) : après une feuille fermée puis un bouton, un lien de l'app vers « Mein Zwilling » renvoyait à l'écran d'avant. Joué avant (faux) et après (juste).
-- **Réunion à venir** : la version premium (`c4/z1-entscheidet-1223` @ 1fc809d9af8, dans app-gesamt) a une autre mise en page du même fichier. Conflit certain ; je le résous.
+- **Défaut corrigé (a7ea80f8b12)** : un profil sans Leistungsnachweise restait pour toujours sur « wird geladen … Fehlende Rechnungen », sans total, dès qu'un autre profil avait mesuré les Rechnungen. Il lit maintenant « für dein Profil nicht sichtbar » et voit son total. Aucun droit changé.
+- **Réunion avec la version premium, faite** : `c4/z1-platz-gesamt-1223` @ 7067da51261effb51fa112d2de382b9a1d810eaa, sur `c4/app-gesamt-1223`. La liste d'abord ; les nombres par urgence, la recherche et le Lohn dessous ; la phrase de la situation dans « Mehr zu dieser Seite » ; chez la Lohnbuchhaltung, le Lohn reste en haut. À poser sur la tête d'A3 (`c4/next-h99-1223`) quand elle est là.
+- À trancher (Z0) : dans la feuille, la même chose dit « Zuständig ist Einsatzleitung » et « dran: Geschäftsführung ».
 
 **PRÊT POUR LA RÉUNION · Qui décide (reste de C2-ROLLEN16)** · `c4/z1-entscheidet-1223` @ 1fc809d9af85b18231bb631edd9cb81996bb31f7 · 23.12 · contient `c4/app-gesamt-1223`, `c4/h98-mein-1223` et la version premium (eb0af02c74c). Aucune migration, aucune clé nouvelle.
 
