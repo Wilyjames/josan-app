@@ -41,4 +41,4 @@ Dans les réglages de l'Administrator, et ouvert aussi depuis « Einstellen » d
 
 ## 5. Ce que l'app donne à la page
 
-`RECHTE.planspiel = { lesen, simulieren, einstellen, tief }` (vrai ou faux, lu au serveur). Champ absent = seulement lire.
+`ZUSATZ.planspielRechte = { lesen, simulieren, einstellen, tief }` (vrai ou faux, lu au serveur), juste dès le premier affichage ; et à chaque changement fait par l'Administrator le message `{ von: "josan-app", art: "rechte", planspiel: { … } }`. Fourni par C2-ANTWORTEN, lu par C2-PREMIUM-MODI (`seite/rechte-planspiel.js`). Champ absent : direction, Administrator et Einsatzleitung comme aujourd'hui, les autres en lecture. Écran de l'Administrator : `/planspiel_freigabe`.
