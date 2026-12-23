@@ -10,9 +10,12 @@
 //  ÉCARTS VOULUS avec s7.js : une décision « fahrt » n'est pas un lit et une décision « offen » n'est pas tranchée ; un séjour à
 //  venir n'est pas « vorbei » ; un séjour sans fin court encore ; « aucune maison saisie » se lit, ne se suppose pas ; l'identifiant
 //  est celui de la décision, pas sa place dans la liste. Jamais un montant, une adresse, ni le nom d'une offre externe.
+//  LE GRUND (C2-ANSCHLUSS-MITTEL, 23.12.) : la raison écrite à la décision (champ `notiz`, « Grund » à l'écran) et celle d'un retrait sont dites,
+//  pour un profil qui ouvre la maison Unterkunft seulement ; un téléphone ou un e-mail n'en sort pas.
 // ============================================================
 import { magasin } from '../schluessel.js'
 import { innenLeser } from '../hilfe/innenLauf.js'
+import { freiText } from '../../../planspiel1215/lesen/innen/modell1222/domaenen/_hilfeW2.js'
 import { UNTERKUNFT_SCHRITTE, SCHRITT_MIT_ANGEBOT, schrittVon } from '../../../unterkunft/entscheidung.js'
 
 export const STUFEN = Object.freeze([['bedarf', 'Bedarf klären', 'Wer braucht für welche Nacht ein Bett?'], ['zuweisen', 'Bett zuweisen', 'Der Bedarf steht fest, das Bett fehlt.'], ['bewohnt', 'Bewohnt', 'Wer heute Nacht untergebracht ist.'], ['bestaetigen', 'Aufenthalt bestätigen', 'Wer wirklich da war.'], ['problem', 'Problem klären', 'Doppelt belegt, zurückgenommen oder nicht erreichbar.'], ['auszug', 'Auszug', 'Der Aufenthalt ist vorbei.']].map(([id, name, text]) => ({ id, name, text, leer: 'Hier wartet nichts.' })))
@@ -61,12 +64,14 @@ export function unterkunftHaus({ heute, entscheidungen = null, kandidaten = null
   const E = L(entscheidungen).map(zeile).filter((e) => e.von).sort((a, b) => b.von.localeCompare(a.von) || a.id.localeCompare(b.id)), leben = E.filter((e) => !e.zurueck)
   const gilt = leben.filter((e) => e.wahl === 'unterkunft' || e.wahl === 'fahrt'), untergebracht = []
   let fahrt = 0, offenVorbei = 0, schonBett = 0
+  const ZU = 'für dein Profil nicht freigegeben', ohneKarte = []   // les décisions sans carte à elles gardent leur raison dans une seule carte
+  const grundVon = (e) => freiText(e.d.notiz), nenne = (e, was) => { const g = !verdeckt && grundVon(e); if (g) ohneKarte.push({ id: 'g:' + e.id, name: `${e.name || 'Name nicht eingetragen'}, ${e.baustelle || 'Baustelle nicht eingetragen'} ab ${tt(e.von)}: ${was}, Grund: ${g}`, zustand: 'ohne' }) }
   for (const e of E) {
     const { d, von, bis } = e, vorbei = !!bis && bis < heute, schritt = schrittVon(d), nun = !e.zurueck && jetzt(von, bis, heute) && schritt !== 'beendet', ende = !e.zurueck && (vorbei || schritt === 'beendet')
-    if (e.wahl === 'fahrt') { if (!e.zurueck && !vorbei) fahrt++; continue }
+    if (e.wahl === 'fahrt') { if (!e.zurueck && !vorbei) fahrt++; nenne(e, e.zurueck ? 'Fahrt zurückgenommen' : 'Fahrt statt Bett'); continue }
     const offen = e.wahl === 'offen'
-    if (offen && (vorbei || e.zurueck)) { if (!e.zurueck) offenVorbei++; continue }
-    if (nun && !offen && imBett.some((b) => selbe(b, e))) { schonBett++; continue }   // son lit est déjà dans la pièce : une personne, une seule fois
+    if (offen && (vorbei || e.zurueck)) { if (!e.zurueck) offenVorbei++; nenne(e, e.zurueck ? 'zurückgenommen' : 'nicht entschieden'); continue }
+    if (nun && !offen && imBett.some((b) => selbe(b, e))) { schonBett++; nenne(e, 'Bett eingetragen'); continue }   // son lit est déjà dans la pièce : une personne, une seule fois
     const ohneAngebot = !offen && UNTERKUNFT_SCHRITTE.indexOf(schritt) < UNTERKUNFT_SCHRITTE.indexOf(SCHRITT_MIT_ANGEBOT)
     const stufe = e.zurueck ? 'problem' : ende ? 'auszug' : offen ? 'bedarf' : nun && !ohneAngebot ? 'bewohnt' : 'zuweisen'
     const zustand = e.zurueck ? 'ohne' : ende ? 'ok' : nun && ohneAngebot ? 'blockiert' : 'offen'
@@ -78,11 +83,18 @@ export function unterkunftHaus({ heute, entscheidungen = null, kandidaten = null
     objekte.push({
       id: 'unterkunft:' + e.id, art: 'person', name: e.name || 'Name nicht eingetragen', unter: `${e.baustelle} · ${zeit}`, stufe, zustand, grund, verantwortlich: 'Unterkunft',
       frist: wach ? (nun && !ohneAngebot ? tt(bis) || null : tt(nun ? heute : von)) : null, stunden: null,
-      bedingungen: [{ id: 'e', name: offen ? 'Entscheidung: noch offen' : 'Entscheidung: Unterkunft', zustand: e.zurueck ? 'ohne' : offen ? 'offen' : 'ok' }, { id: 'n', name: 'Nachtschicht: ' + (d.nachtSchicht == null ? 'nicht eingetragen' : d.nachtSchicht ? 'ja' : 'nein'), zustand: 'ohne' }, { id: 'b', name: 'Haus und Bett erfasst: nein', zustand: wach ? 'offen' : 'ohne' }],
+      bedingungen: [{ id: 'e', name: offen ? 'Entscheidung: noch offen' : 'Entscheidung: Unterkunft', zustand: e.zurueck ? 'ohne' : offen ? 'offen' : 'ok' }, { id: 'n', name: 'Nachtschicht: ' + (d.nachtSchicht == null ? 'nicht eingetragen' : d.nachtSchicht ? 'ja' : 'nein'), zustand: 'ohne' }, { id: 'b', name: 'Haus und Bett erfasst: nein', zustand: wach ? 'offen' : 'ohne' },
+        { id: 'w', name: verdeckt ? `Grund für das Bett: ${ZU}` : grundVon(e) ? `Bett nötig, weil: ${grundVon(e)}` : 'Grund für das Bett nicht eingetragen', zustand: 'ohne' },
+        ...(e.zurueck ? [{ id: 'r', name: verdeckt ? `Grund der Rücknahme: ${ZU}` : freiText(d.ruecknahmeGrund) ? `Zurückgenommen, weil: ${freiText(d.ruecknahmeGrund)}` : 'Grund der Rücknahme nicht eingetragen', zustand: 'ohne' }] : [])],
       fuenf: { geplant: `${zeit}, ${e.baustelle}`, getan: offen ? 'Der Fall ist angelegt.' : d.entschiedenAm ? 'Entschieden am ' + tt(d.entschiedenAm) : 'Entschieden.', beweise: 'Eintrag in der App.', fehlt: !wach ? 'Nichts.' : offen ? 'Die Entscheidung.' : 'Haus und Bett.', geste: !wach ? 'Nichts zu tun.' : offen ? 'Unterkunft entscheiden' : 'Bett zuweisen' },
       links: [e.baustelle && 'baustelle:' + e.baustelle, e.ma && 'mitarbeiter:' + e.ma].filter(Boolean), gesten: !wach ? [] : offen ? [{ name: 'Unterkunft entscheiden' }] : [{ name: 'Bett zuweisen' }, { name: 'Belegung ändern' }],
     })
   }
+
+  if (ohneKarte.length) objekte.push({
+    id: 'bestand:unterkunftgrund', art: 'dokument', name: `${mehr(ohneKarte.length, 'weitere Entscheidung', 'weitere Entscheidungen')} mit Grund`, stufe: 'auszug', zustand: 'ohne', grund: 'Entscheidungen zur Unterkunft, für die kein Bett mehr zu suchen ist.', verantwortlich: 'Unterkunft', frist: null, stunden: null,
+    bedingungen: ohneKarte, fuenf: { geplant: 'Jede Entscheidung hat einen Grund.', getan: 'Der Grund ist eingetragen.', beweise: 'Eintrag in der App.', fehlt: 'Nichts.', geste: 'Nichts zu tun.' }, links: [], gesten: [],
+  })
 
   // 2 · le besoin de la semaine : les personnes de l'écran « Bedarf » pour qui rien n'est encore tranché
   const W = L(bedarf && bedarf.personen).filter((p) => p.status === 'offen' || p.status === 'pruefen').map((p) => ({ p, ma: txt(p.maId), name: txt(p.name), baustelle: txt(p.baustelle), tage: L(p.tage).filter((t) => t >= heute), von: iso(p.von), bis: iso(p.bis) }))

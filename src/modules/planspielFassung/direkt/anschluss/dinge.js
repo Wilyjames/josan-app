@@ -88,17 +88,13 @@ function aufgaben(e, wort, stell) {
   }
 }
 
-function notation(e, dazu, stell) {
+function notation(e, dazu) {
   const n = O(e.notation), st = L(n.stellungnahmen).filter((s) => s && txt(s.id)), noten = new Map(L(e.noten)), hat = (s, ma) => !!txt(O(O(s.antworten)[ma]).text), ids = new Set([...noten.keys(), ...st.filter((s) => s.status === 'offen').flatMap((s) => L(s.verursacher).map(txt))])
   for (const ma of ids) {
     const meine = st.filter((s) => L(s.verursacher).map(txt).includes(ma)), offen = meine.filter((s) => s.status === 'offen'), note = noten.get(ma)
     dazu(`mitarbeiter:${ma}`, { k: 'note', text: `${note == null ? 'Noch keine Note' : `Note ${String(note).replace('.', ',')} von 100`}, Stellungnahme ${offen.length ? (offen.every((s) => hat(s, ma)) ? 'liegt vor' : 'fehlt') : meine.length ? 'abgeschlossen' : 'nicht verlangt'}.`, ziel: link('notation') })
   }
-  for (const s of st) {
-    const zu = s.status !== 'offen', wer = L(s.verursacher).map(txt), fehlt = wer.filter((x) => !hat(s, x)).length, betreff = bueroText(s.betreff, 120)
-    stell([['qm', zu ? 'geschlossen' : 'festgestellt'], ['kommunikation', zu ? 'erledigt' : 'frage']], ding({ id: `stellungnahme:${txt(s.id)}`, art: 'pruefung', name: `Stellungnahme: ${betreff || IN_DER_APP}`, unter: txt(s.baustelle), kurz: zu ? 'erledigt' : fehlt || !wer.length ? 'fehlt' : 'liegt vor', zustand: zu ? 'ok' : 'offen', grund: zu ? null : fehlt ? `Von ${mehr(fehlt, 'Person', 'Personen')} fehlt die Stellungnahme.` : wer.length ? 'Die Stellungnahme liegt vor, die Entscheidung fehlt.' : 'Es ist noch niemand genannt.',
-      verantwortlich: zu ? null : fehlt ? 'Mitarbeiter' : 'Einsatzleitung', links: wer.map((x) => `mitarbeiter:${x}`), bedingungen: [{ id: 'antwort', name: 'Stellungnahme liegt vor', zustand: zu || (wer.length && !fehlt) ? 'ok' : 'offen' }, { id: 'entschieden', name: 'Entschieden', zustand: zu ? 'ok' : 'offen' }], gesten: oeffnen('Notation öffnen', 'notation'), fuenf: { geplant: `Stellungnahme${txt(s.baustelle) ? ` zu ${txt(s.baustelle)}` : ''}.` } }))
-  }
+  // les Stellungnahmen elles-mêmes sont dans la maison QM (C2-ANSCHLUSS-MITTEL, domaenen/qm.js)
 }
 
 function kontrolle(e, S, dazu) {
@@ -171,7 +167,7 @@ export function anschlussBauen(e, wort = () => '') {
   if (da('faelle')) planungsfaelle(e, S, dazu, stell)
   if (da('akten')) akten(e, S, dazu)
   if (da('koordination')) { if (e.zieleSehen) ziele(e, wort, stell); aufgaben(e, wort, stell) }
-  if (da('notation')) notation(e, dazu, stell)
+  if (da('notation')) notation(e, dazu)
   if (da('dossiers')) dossiers(e, wort, stell)
   if (da('berichte')) tagesberichte(e, dazu)
   if (da('team')) dringend(e, stell)

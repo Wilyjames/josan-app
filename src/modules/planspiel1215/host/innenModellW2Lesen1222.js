@@ -17,6 +17,7 @@ import { darfInnen, txt, liste, istObj as istO, isoTag, baustellenIndex } from "
 import { idVonNameEindeutig } from "../lesen/innen/_schichten.js";
 import { kwGrenzen } from "../lesen/innen/kw.js";
 import { materialAusWeeks } from "./innenBauMaterial1220.js";
+import { buchungLesen } from "./innenBuchung1223.js";
 
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 const nur = (felder) => (o) => Object.fromEntries(felder.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
@@ -92,11 +93,12 @@ export async function scheineLesen({ ports = null } = {}) {
 /** Les signalements ne sont suivis que sous leur propre clé : sans elle, l'app n'a pas de liste, et « aucun problème » serait faux. */
 const problemListeAn = (an) => { try { return an("unterkunft:meldung_status") === true; } catch { return false; } };
 
-export function jeModellW2Bauen({ lesen = registerLesen, scheine = scheineLesen, an = schalterAn } = {}) {
+export function jeModellW2Bauen({ lesen = registerLesen, scheine = scheineLesen, buchung = buchungLesen, an = schalterAn } = {}) {
   const mit = (ansichten, f) => ({ rechte = null, basis = null } = {}) => (darfInnen(rechte, ansichten) ? f(basis) : null);
   const register = (ansichten, schluessel, feld, form) => mit(ansichten, () => Promise.resolve(lesen(schluessel, feld)).then((r) => (Array.isArray(r) ? form(r) : null)));
   const probleme = register(["unterkunft"], "state:unterkunft_probleme", "probleme", problemeAuszug);
   return Object.freeze({
+    kraftstoff: { buchung: ({ rechte = null, profil = null } = {}) => (darfInnen(rechte, ["fuel"]) ? buchung({ profil }) : null) },
     unterkunft: {
       zuordnungen: register(["unterkunft"], "state:unterkunft_zuordnungen", "zuordnungen", zuordnungenAuszug),
       vertraege: register(["unterkunft"], "state:unterkunft_vertraege", "vertraege", vertraegeAuszug),

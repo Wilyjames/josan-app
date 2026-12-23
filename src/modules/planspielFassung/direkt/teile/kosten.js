@@ -30,17 +30,25 @@ export const teil = {
     const anfragen = tank ? FR.leitstandAus(FR.norm(tank)).anfragen : null, entscheidungen = uk ? liste(uk.entscheidungen) : null
     const orte = [...new Set([...Object.keys(adressen), ...liste(projekte).flatMap((p) => liste(p && p.baustellen))].map((x) => String(x).trim()).filter(Boolean))]
     const km = W.kmAusAnfragen(anfragen), tarif = W.tarifAus(R, { toleranzGelesen: !!tank }), vertrag = W.vertraegeAus(projekte, wirt && wirt.bild)
-    const messen = (von, ort) => { for (const nach of [BA.baustellenAdresse(adressen, ort), ort]) { const d = nach ? ES.planungsDistanz(eintraege, { art: ES.MATRIX_ART.MA_BAU, von, nach }) : null; if (d && d.rankfaehig) return d } return null }
+    // les lieux que l'app a déjà placés sur la carte (geo:, route:) : une route mesurée compte comme la matrice ; une simple estimation n'entre pas dans le calcul
+    const gemessen = kmMatrixVon(S, orte, km, eintraege, W, ES, BA), auf = await oder(async () => { const G = await import('../../../planspiel1215/host/innenWege1223.js'), karte = await G.karteLesen(), ziele = G.zieleAus(((K.Q || {}).leitstand || {}).weeks, adressen, orte); return karte ? G.wegeAufKarte({ personen: S.mitarbeiter, orte: [...ziele.keys()], ziele, karte }) : null })
+    const da = new Set([...km, ...gemessen].map(([p, b]) => JSON.stringify([p, b.toLowerCase()]))), kmMatrix = [...gemessen, ...liste(auf).filter((x) => x.art === 'karte' && !da.has(JSON.stringify([x.id, x.ort.toLowerCase()]))).map((x) => [x.id, x.ort, x.km])]
     // aucune semaine rendue : la lecture de l'index dit si elle est tombée (elle lève) ou s'il n'y a encore rien
     const ohnePlan = !!(wirt && wirt.bild && wirt.bild.quellen && wirt.bild.quellen.Wochenplan === false)
     const plan = ohnePlan && await oder(async () => { const P = await import('../../../../data/repositories/planung.js'), tags = await P.planungRepository.listWeeks(); return tags == null && !P.kvPanneFuer('plan:index') ? 'leer' : null }) || ''
     const welt = {
-      sicht: true, km, kmMatrix: eintraege ? W.kmAusMatrix({ personen: S.mitarbeiter, orte, km, messen }) : [], tarif, vertrag, huellen: W.huellenAus(vertrag),
+      sicht: true, km, kmMatrix, tarif, vertrag, huellen: W.huellenAus(vertrag),
       nacht: entscheidungen ? orte.map((ort) => { const u = UE.bekannteUnterkuenfte({ entscheidungen, baustelle: ort, baustellenAdr: adressen }).find((x) => x.preisProNacht != null); return u ? [ort, u.preisProNacht, UE.NAEHE_TEXT[u.naehe] || '', u.preisVom || null] : null }).filter(Boolean) : [],
       vergleich: { fahrt: W.vergleichFahrt(anfragen, { genehmigt: KL.istGenehmigt, ortVon: TG.tankBaustelle }), nacht: W.vergleichNacht(entscheidungen) },
-      fehlt: [...[[tank, 'Tankanfragen'], [sd, 'Stammdaten'], [fp, 'Fuhrpark'], [matrix, 'Gemessene Strecken'], [uk, 'Entscheidungen zur Unterkunft'], [projekte, 'Projekte'], [wirt, 'Kosten der Projekte']].filter(([x]) => x == null).map(([, w]) => `${w}: nicht gelesen`), ...W.wirtschaftFehlt(wirt && wirt.bild, { sicht, plan }), ...tarif.fehlt],
+      fehlt: [...[[tank, 'Tankanfragen'], [sd, 'Stammdaten'], [fp, 'Fuhrpark'], [matrix, 'Gemessene Strecken'], [auf, 'Entfernungen aus der Karte'], [uk, 'Entscheidungen zur Unterkunft'], [projekte, 'Projekte'], [wirt, 'Kosten der Projekte']].filter(([x]) => x == null).map(([, w]) => `${w}: nicht gelesen`), ...W.wirtschaftFehlt(wirt && wirt.bild, { sicht, plan }), ...tarif.fehlt],
     }
     return { KOSTENWELT: sicht ? welt : W.ohneBetraege(welt) }
   },
 }
 const liste = (x) => (Array.isArray(x) ? x : [])
+/** La matrice du Wochenplan, là où aucune Tankanfrage n'existe. */
+function kmMatrixVon(S, orte, km, eintraege, W, ES, BA) {
+  if (!eintraege) return []
+  const adressen = S.baustellenAdr || {}, messen = (von, ort) => { for (const nach of [BA.baustellenAdresse(adressen, ort), ort]) { const d = nach ? ES.planungsDistanz(eintraege, { art: ES.MATRIX_ART.MA_BAU, von, nach }) : null; if (d && d.rankfaehig) return d } return null }
+  return W.kmAusMatrix({ personen: S.mitarbeiter, orte, km, messen })
+}

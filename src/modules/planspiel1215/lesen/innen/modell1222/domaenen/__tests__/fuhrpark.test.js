@@ -25,11 +25,11 @@ describe("Fuhrpark — l'état réel de chaque véhicule", () => {
     expect(lage).toEqual({ 1: ["vergeben", "ok"], 2: ["frei", "ok"], 3: ["werkstatt", "blockiert"], 4: ["pruefen", "blockiert"], 5: ["pruefen", "offen"], 6: ["stillgelegt", "ohne"] });
     const n = (id) => finde(r, `fahrzeug:${id}`).gesten.map((x) => x.name);
     expect(n(1)).toEqual(["Zeitraum mit Fahrer planen", "Fahrer vom Fahrzeug nehmen"]);
-    expect(n(2)).toEqual(["Fahrer zuordnen", "Zeitraum mit Fahrer planen"]);
-    expect(n(3)).toEqual(["Fahrzeug und Status ändern", "Fahrer vom Fahrzeug nehmen"]);
-    expect(n(4)).toEqual(["Neues TÜV-Datum eintragen"]);
+    expect(n(2)).toEqual(["Fahrer zuordnen", "Zeitraum mit Fahrer planen", "Versicherung eintragen"]);   // aucune police écrite : le geste qui la complète
+    expect(n(3)).toEqual(["Fahrzeug und Status ändern", "Fahrer vom Fahrzeug nehmen", "Versicherung eintragen"]);
+    expect(n(4)).toEqual(["Neues TÜV-Datum eintragen", "Versicherung eintragen"]);
     expect(n(6)).toEqual(["Fahrzeug und Status ändern"]);
-    expect(JSON.stringify(r)).not.toMatch(/GEHEIM|987/);
+    expect(JSON.stringify(r)).not.toMatch(/GEHEIM/); expect(JSON.stringify(r).match(/987/g)).toHaveLength(1);   // le Beitrag de la police, dit avec l'écran Versicherung ; jamais les kfzKosten
   });
   it("la semaine du véhicule ; les heures : seulement ce qui reste à faire", () => {
     const r = m();
@@ -87,5 +87,21 @@ describe("Fuhrpark — l'état réel de chaque véhicule", () => {
     expect(JSON.stringify(m({}, {}, { profil: null }))).not.toMatch(/Anna M|Bert B/);
     const ich = m({}, {}, { profil: "mitarbeiter", selbst: "m1" });
     expect(ich.objekte.map((o) => o.id)).toEqual(["fahrzeug:1", "bestand:fahrzeug", "bestand:kfzkosten"]); expect(ich.objekte[0].gesten).toEqual([]);
+  });
+  it("la remise signée et la police sont sur la carte ; un champ vide se nomme", () => {
+    const p = { id: "p1", art: "uebernahme", fahrzeugId: "1", maId: "m1", ts: "2026-11-01T08:00:00Z", km: 84200, tank: "3/4", maengel: "Delle an der Tür, Tel. 0151 2345678.", formular: { schluesselAnzahl: 2, zustand: { karosserie: "mangel", reifen: "ok", scheiben: "nicht_geprueft" } } };
+    const v = { id: "v", fahrzeugId: "1", von: "2026-01-01", bis: "2027-06-30", versicherungsnummer: "PROBE-7", beitrag: 480, status: "aktiv" };
+    const b = (x, o) => Object.fromEntries(finde(m(x, {}, o), "fahrzeug:1").bedingungen.map((y) => [y.id, y.name]));
+    expect(b({ protokolle: [p], versicherungen: [v] })).toMatchObject({
+      km: "84.200 km bei der Übergabe am 01.11.2026, Tank 3/4", maengel: "Mangel notiert am 01.11.2026: Delle an der Tür, Tel. (Kontakt ausgelassen)",
+      schluessel: "Übergeben mit 2 Schlüsseln, Zustand Mangel bei Karosserie, nicht geprüft: Scheiben", police: "Versichert bis 30.06.2027, Vertrag PROBE-7", beitrag: expect.stringMatching(/480,00/) });
+    expect(b({ protokolle: [{ ...p, km: null, maengel: null, formular: null, tank: null }], versicherungen: [{ ...v, versicherungsnummer: "", beitrag: 0 }] })).toMatchObject({
+      km: "Km-Stand bei der Übergabe am 01.11.2026 nicht eingetragen", maengel: "Bei der Übergabe am 01.11.2026 kein Mangel notiert", schluessel: "Übergeben (Zahl der Schlüssel nicht eingetragen), Zustand nicht eingetragen",
+      police: "Versichert bis 30.06.2027, Vertragsnummer nicht eingetragen", beitrag: "Beitrag der Versicherung nicht eingetragen" });
+    expect(b({ protokolle: [{ ...p, km: 0 }] }).km).toMatch(/^0 km/);   // un vrai 0 écrit reste 0
+  });
+  it("sans l'écran Versicherung : ni contrat ni Beitrag, et la carte le dit", () => {
+    const r = m({ versicherungen: [{ id: "v", fahrzeugId: "1", bis: "2027-06-30", versicherungsnummer: "GEHEIM", beitrag: 987 }] }, {}, { rechte: ["fzliste"] });
+    expect(JSON.stringify(r)).not.toMatch(/GEHEIM|987/); expect(finde(r, "fahrzeug:1").bedingungen.find((x) => x.id === "police").name).toMatch(/nicht freigegeben/);
   });
 });

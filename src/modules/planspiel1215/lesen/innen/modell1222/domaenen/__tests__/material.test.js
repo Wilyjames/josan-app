@@ -1,7 +1,7 @@
 // C2-PS-INNEN-W2 · 22.12.2026 — banc du modèle « Material » (données inventées).
 import { describe, it, expect } from "vitest";
 import { modell, standVon, menge, RADAR_TAGE, MIETE_TAGE } from "../material.js";
-import { artikelStand, mengeZahl, offeneRueckgaben, RADAR_TAGE as APP_RADAR } from "../../../../../../material/logic.js";
+import { artikelStand, mengeZahl, offeneRueckgaben, RADAR_TAGE as APP_RADAR, lagerInventar } from "../../../../../../material/logic.js";
 import { MIETE_WARN_TAGE, mieteHinweise } from "../../../../../../material/miete.js";
 import { haeltVertrag, reineQuelle, finde, gesten } from "./_vertragW2.js";
 
@@ -29,7 +29,7 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
     expect(fehlt).toMatchObject({ stufe: "bedarf", zustand: "blockiert" }); expect(fehlt.grund).toBe("Es fehlen 3 Stück: 5 gebraucht, 0 auf der Baustelle, 2 frei im Lager. Auf BS Süd sind 8 Stück mehr, als der Wochenplan dort braucht.");
   });
   it("Mindestbestand : c'est le disponible qui compte, comme dans le module Material, pas tout ce que la maison possède", () => {
-    expect(finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 8)] }), "artikel:a1")).toMatchObject({ stufe: "beschaffen", zustand: "offen", grund: "Verfügbar: 2 Stück. Mindestens 3 sollen es sein." });
+    expect(finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 8)] }), "artikel:a1")).toMatchObject({ stufe: "beschaffen", zustand: "offen", grund: "Nur 2 Stück frei im Lager, mindestens 3 sollen es sein." });
     expect(m({ bewegungen: [bw("b", "a1", "ausgabe", 7)] }).objekte.some((o) => o.id === "artikel:a1")).toBe(false);
   });
   it("deux Baustellen ne se partagent pas deux fois le même Lager : la première date est servie", () => {
@@ -58,9 +58,23 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
     }
     expect(finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 2, { ts: "2026-12-01T08:00:00Z" })] }), "draussen:a1:bs nord").gesten.map((g) => g.name)).toEqual(["Rückgabe buchen", "Auf andere Baustelle umbuchen", "Verlust oder Schaden buchen"]);
   });
-  it("sous le seuil : un objet ; les articles tranquilles : un seul objet pour tous", () => {
-    const r = m();
-    expect(finde(r, "artikel:a2")).toMatchObject({ zustand: "offen", stufe: "beschaffen" }); expect(finde(r, "artikel-ruhig").name).toBe("2 weitere Artikel im Lager"); expect(r.objekte).toHaveLength(2);
+  it("chaque article a sa carte : combien au Lager, combien sur quelle Baustelle", () => {
+    const r = m({ bewegungen: [bw("x", "a1", "ausgabe", 4, { baustelle: "BS Süd" })] });
+    for (const a of inv) expect(finde(r, `artikel:${a.id}`), a.id).toBeDefined();
+    const o = finde(r, "artikel:a1"), s = standVon(inv[0], [bw("x", "a1", "ausgabe", 4, { baustelle: "BS Süd" })]);
+    expect(o.bedingungen.map((x) => x.name)).toEqual(expect.arrayContaining([`${s.imLager} Stück im Lager, 4 auf Baustellen`, "4 Stück auf BS Süd"]));
+    expect(finde(m(), "artikel:a2")).toMatchObject({ zustand: "offen", stufe: "beschaffen" });
+  });
+  it("le seuil se compare à ce qui est libre au Lager, comme dans l'app ; un seuil absent se dit", () => {
+    const a = { id: "s", name: "Leuchte", bestand: 10, einheit: "Stück" }, raus = [bw("x", "s", "ausgabe", 6)];
+    for (const [mindest, bews] of [[5, raus], [4, raus], [10, []], [5, []]]) {
+      const app = lagerInventar([{ ...a, mindest }], null, { bewegungen: bews })[0], o = finde(m({ inventar: [{ ...a, mindest }], bewegungen: bews }), "artikel:s");
+      expect(o.stufe === "beschaffen", `${mindest}/${bews.length}`).toBe(app.unterMindest);
+    }
+    expect(finde(m({ inventar: [{ ...a, mindest: 5 }], bewegungen: raus }), "artikel:s").grund).toBe("Nur 4 Stück frei im Lager, mindestens 5 sollen es sein.");
+    const ohne = m({ inventar: [a] }), o = finde(ohne, "artikel:s");
+    expect(o).toMatchObject({ zustand: "ok", stufe: "lager" }); expect(o.bedingungen[0].name).toBe("Mindestbestand nicht eingetragen"); expect(gesten(o)).toContain("material.inventarFeld");
+    expect(ohne.achse.stufen.find((x) => x.id === "beschaffen").leer).toBe("Für keinen Artikel ist ein Mindestbestand eingetragen.");
   });
   it("remise : attend une réponse seulement pour un dépôt sans réponse ; gestes selon la réponse", () => {
     const u = (x) => finde(m({ bewegungen: [bw("u", "a1", "ausgabe", 2, { ts: "2026-12-21T08:00:00Z", ...x })] }), "uebergabe:u");
