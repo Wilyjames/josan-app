@@ -16,7 +16,8 @@ Le dépôt a 13 277 bancs. L'audit complet, en six parts, tourne sur 425c6f4b61d
 | `pont-projekte` | réparé par P1, 560f91cd760 (tête B) | fait |
 | `n447`, `n91`, `ma-telefon-netz-zurueck-1223`, `ma-karten-1222`, `titel-normal-ma-1222` et cinq bancs de `src/lib` | comptes ou textes figés, n447 peut-être un vrai défaut | Z0 |
 | `ma-optionen-1219` | garde : deux commits de S5 pas nommés ; réparé dans 2a0e8271839 | K11, avec la réunion |
-| `entlasten-1215`, `puls-1218`, `krise-selbst-1217` | à chercher | S5 |
+| `entlasten-1215` (1) | garde : MaKopfTor compte 7 lignes de plus (f22dbf46ff9), nommées ; c4/rouges-1-1223 | fait (S5) |
+| `puls-1218`, `krise-selbst-1217` | le mot « Leitwerk » (7920a623274) et deux lignes nommées (d132fa7c007) ; version de P1 reprise | fait (P1, S5) |
 | `sim5-t5` (session expirée après une panne) | seulement le banc ; réparé, e7f7a626380 | fait |
 
 **Rouges qui n'existent qu'à cause d'une de nos gardes** : `rueckkehr-1219`, `ma-optionen-1219`, `t34-app-branchement`, `kern-seite`, `audit-schirm-rendu`. Les autres suivent avec l'audit.
@@ -37,3 +38,10 @@ Corrigés (sha de la correction, ou « h99 » si la réunion l'a levé) :
 - `lauf4/kontrollen`, `lauf4/leser-anker-poser`, `c2-vitesse-1221/css-kritisch-1221`, `q11-perf-1213/tagesbericht-ablauf-faul`, `n3-q2-1213/3-schwellen-regler`, `m3-dispo-verw-fix-1208/module`, `corr-verwaltung-1111/r29a-f22b-eslint-drei-fehler`, `c3-recette60/pruefen`, `audit-knopf-ohne-grund` : verts entre b6db5980c11 et c2a23f21f64
 
 Bancs du serveur (hors de la grande série), rouges sur h98-konto avec et sans mon filtre : `zwilling-schirm-1223` : « pult », « ⑥c la Lage », « ⑥ retour au caractère » (inverse de 20261223213000). Je les prends.
+
+## S5, part 1 sur 6 (heure de Berlin, sur d5ae47d4faa = 425c6f4b61d + le lot « Bei dir »), corrections sur `c4/rouges-1-1223` @ 25cebd0d2be
+Morceaux 1 à 4 sur 8 joués (8 555 tests) ; 5 à 8 en cours. Aucun défaut de l'app dans ces quatre morceaux.
+- `r355-css-kommentare-build` (1) : le build demande les adresses de staging ; le banc donne maintenant des adresses inventées au build en mémoire. Corrigé, vert.
+- `mission20-stufe3-vorschlag-1206-aus` (1), `zwilling-qv2-entlastung-1203-aus` (2), `zwilling-signal-regler-1204-aus` (2), `zwilling-kette-fusion-1204-aus` (3) : même cause, l'année ajoutée à une échéance (8dbed0ad4d3). Version de P1 reprise (`_datumMitJahr1223.js`), verts.
+- `agenten-konf2-s37-die-tuer-des-mitarbeiter-portals` (1) : texte figé, la liste des profils passe par la suppléance du jour (7ce792859cb). Lu : un compte sans profil n'en gagne pas. Version de P1 reprise, vert.
+- `integration-josan-reiter-1213-browser`, `integration-fristen-held-1213-browser` : pas des rouges de l'app, le navigateur demandé (1248) n'est pas sur la machine. Avec `PLAYWRIGHT_BROWSERS_PATH` vers un dossier où 1248 mène au navigateur installé : verts (11 tests).
