@@ -24,7 +24,7 @@ import DispoPosteingang from "../../modules/chat/components/DispoPosteingang.jsx
 import { DispoFaden } from "../../modules/chat/components/DispoChatFaeden.jsx";
 import KommTeam from "../../modules/dispoteam/komm/KommTeam.jsx";
 import { A5_KOMM } from "./_hoteKomplemente.js";
-import { ohneReiterEmoji, reiterKomplementListe } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
+import { ohneReiterEmoji } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = path.resolve(__dirname, "../../..");
 const BASIS = "96a863913d";

@@ -317,7 +317,7 @@ export function bilanzSchluss(projekte = [], heute = "", fn = {}) {
     const restWochen = Math.round((restTage / 5) * 10) / 10;
     if (verbraucht == null || !(zeitAnteil > 0) || (chiffres1216An() && bilanzWartet({ verbraucht, zeitAnteil }))) {   /* FIX-CHIFFRES 16.12 G12 (hotfix:chiffres_1216) : 0 Std. abgerufen en plein chantier = « wartet auf den ersten LN », jamais « Hält » en vert ; AUS : comme hier */
       out.push({ projekt: p.id || name, name, soll_h: soll.stunden, verbraucht_h: verbraucht, zeitAnteil: R4(zeitAnteil), prognose_h: null,
-        urteil: "nicht_gemessen", rest_h: null, restWochen, plafond_h_je_woche: null, text: "Noch keine abgerufenen Stunden — die Bilanz wartet auf den ersten LN." });
+        urteil: "nicht_gemessen", grund: verbraucht == null ? "lv_ohne_stunden" : zeitAnteil > 0 ? "erster_ln" : "beginnt", beginn: von, ...(typeof fn.stand === "function" ? { stand: fn.stand(p) } : {}), rest_h: null, restWochen, plafond_h_je_woche: null, text: "Noch keine abgerufenen Stunden — die Bilanz wartet auf den ersten LN." });
       continue;
     }
     const prognose = R1(verbraucht / zeitAnteil);

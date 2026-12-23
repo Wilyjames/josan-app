@@ -52,6 +52,7 @@ returns table (typ text, name text, auskunft boolean) language sql immutable set
     ('aufgabe_unzureichend', 'Aufgabe noch nicht gut genug erledigt', false),
     ('aufgabe_wiedergeoeffnet', 'Aufgabe wieder offen', false),
     ('aufgabe_zugewiesen', 'Aufgabe: Neuigkeit', true),
+    ('austritt_schichten_offen', 'Schichten einer ausgeschiedenen Person neu besetzen', false),
     ('azk_einstellung', 'Arbeitszeitkonto: Einstellung geändert', true),
     ('azk_korrektur', 'Arbeitszeitkonto: Stunden korrigiert', true),
     ('backup_erstellt', 'Sicherung der Daten erstellt', true),

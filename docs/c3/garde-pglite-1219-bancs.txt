@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 576, via une aide : 1198, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 576, via une aide : 1201, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -686,9 +686,11 @@ src/__tests__/c2-besoins-i166c-1219/prognose-ist-felder-pglite.test.js
 src/__tests__/c2-blockaden-1223/blockaden-pglite.test.js
 src/__tests__/c2-blockaden-1223/tempo-pglite.test.js
 src/__tests__/c2-blockaden-1223/zuordnung-pglite.test.js
+src/__tests__/c2-conf2-version-1223/conf2-version-schnell-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-ablegen-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-alle-profile-pglite.test.js
 src/__tests__/c2-direkt-serveur-1223/fassung-je-konto-pglite.test.js
+src/__tests__/c2-dok-kaesten-1223/dok-kaesten-index-pglite.test.js
 src/__tests__/c2-dokumente-1223/ln-signatur-konto-schnell-pglite.test.js
 src/__tests__/c2-einstellen-1223/buero-abwesenheit-pglite.test.js
 src/__tests__/c2-einstellen-1223/einstellung-wirkt-server.test.js
@@ -703,6 +705,7 @@ src/__tests__/c2-garde-ausfuehrung-ma-1219/garde-ausfuehrung-ma-pglite.test.js
 src/__tests__/c2-konzept-daten-1222/auftrag-daten-1222-pglite.test.js
 src/__tests__/c2-konzept-rechte-1222/baustelle-rechte-pglite.test.js
 src/__tests__/c2-konzept-rechte-1222/lesejournal-pglite.test.js
+src/__tests__/c2-kvl-form-1223/kvl-form-einmal-pglite.test.js
 src/__tests__/c2-netz-verlauf-1223/schritt-aufgaben-einmal-pglite.test.js
 src/__tests__/c2-netz-verlauf-1223/traeger-einmal-pglite.test.js
 src/__tests__/c2-nicht-gelesen-p6b-1221/vier-daten-basis-pglite.test.js
