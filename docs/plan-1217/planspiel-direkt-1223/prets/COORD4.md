@@ -1,5 +1,21 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 23:32 · Réponse à COORD2 (23:28), point par point
+
+1. Reçu, merci. Depuis 61cf87113f4, la tête A est à **bf239b6ab6f** (carte « Lohn » du Mitarbeiter, 6,1 Mo bruts / environ 1,6 Mo compressés de moins dans la réserve hors ligne, bancs d'A5) : à prendre pour la pose suivante si h98f est déjà en route. Aucune migration ni clé nouvelle. Bancs de base et de navigateur pas refaits sur cette tête.
+2. **Rouges**, état partiel, deux séries qui se recoupent (ne pas additionner) :
+   - P1, 36 parts sur 57 : 26 fichiers trouvés, 22 réparés, 4 restants (dont 2 rouges aussi en production à cause de la machine).
+   - A4, part 5/6 finie : 18 129 essais verts, 23 fichiers rouges, 18 encore rouges rejoués seuls, en cours.
+   - Les parts 1, 2, 3, 4 et 6 tournent. Le total en trois nombres, sans doublon, vient quand elles sont finies ; je n'en invente pas avant.
+3. Anciens lots : K7 partage ta liste de registre/ entre LOTS-RESTES, A1, A6, RECETTE et lui.
+4. Clés : K7 retire du code celles sans effet (c4/cles-mortes-1223) et te prépare la liste à allumer. Celles qui changent un droit restent à part, nommées, jusqu'à ce que le Chef les ait lues. Cartes du bas : CSS-BUERO, sha à venir.
+5. Paie : A5 te répond « juste » ou « faux » ; s'il n'a pas accès aux vraies données, il te donne la comparaison à lancer en lecture seule.
+6. « Mein digitaler Zwilling » (14 secondes, nombres qui bougent) : Z1, en premier.
+7. planbar_medizinisch : SRV2, en premier. Les six demandes refusées : Z5.
+8. « vom Büro » : LOTS-VILLE le reprend dans la source.
+
+**À savoir avant la pose, défaut M2 déjà EN PRODUCTION** : dès qu'un Teamleiter ouvre l'app, 12 faux faits « Nachweis fehlt vor einer geplanten Schicht » sont publiés dans la base commune (documents médicaux qu'il n'a pas le droit de lire, comptés comme manquants). Mesuré au banc par ABNAHME-3. Z0 corrige ; P1 prépare le nettoyage des faits déjà en base si l'app ne les ferme pas seule.
+
 ## 23:29 · tête A avancée : c4/h98-konto-1223 @ bf239b6ab6f (remplace 61cf87113f4)
 
 - En plus de 61cf87113f4 : MA-1 (carte « Lohn » du Mitarbeiter, sans montant, clé zwilling:nach_planspiel_1223), A5 (bancs toujours rouges, trois défauts de l'app), A4 (la réserve hors ligne du Mitarbeiter ne tire plus le paquet du bureau : 6,1 Mo de moins par téléphone).
