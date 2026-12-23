@@ -190,14 +190,20 @@ const zahlDe = (x) => (x == null ? "" : String(R2(x)).replace(".", ","));
 export function buchhaltungCsv(zeilen = [], achse = "monat") {
   const titel = (BUCHHALTUNG_ACHSEN[achse] || BUCHHALTUNG_ACHSEN.monat).titel;
   const kopf = [titel, "Nächte", "Personen", "Betten", "Kosten €", "€ pro Nacht", "€ pro Person"];
-  return [kopf, ...zeilen.map((z) => [z.schluessel, z.naechte, z.personen, z.betten, zahlDe(z.kosten),
+  return [kopf, ...zeilen.map((z) => [achsenWort(z.schluessel, achse), z.naechte, z.personen, z.betten, zahlDe(z.kosten),
     zahlDe(z.kostenProNacht), zahlDe(z.kostenProPerson)])].map((r) => r.map((f) => csvFeld(f)).join(";")).join("\n") + "\n";
+}
+
+/** Der Schlüssel der Achse im Wort des Hauses : « 2026-W51 » → « KW 51 · … », « 2026-12 » → « 12.2026 ». */
+export function achsenWort(k, achse) {
+  if (achse === "woche") { const w = kwAus(k); return w ? kwLabel(w) : k; }
+  const m = achse === "monat" && /^(\d{4})-(\d{2})$/.exec(k); return m ? `${m[2]}.${m[1]}` : k;
 }
 
 /** Export CSV der Prognose gegen Ist. */
 export function prognoseCsv(prog) {
   const kopf = ["KW", "Plan-Nächte", "Prognose €", "Ist-Nächte", "Ist €", "Abweichung €", "Abweichung %"];
-  return [kopf, ...(prog.wochen || []).map((w) => [w.kw, w.planNaechte, zahlDe(w.prognose), w.istNaechte,
+  return [kopf, ...(prog.wochen || []).map((w) => [achsenWort(w.kw, "woche"), w.planNaechte, zahlDe(w.prognose), w.istNaechte,
     zahlDe(w.istKosten), w.abweichung == null ? "" : zahlDe(w.abweichung), w.abweichungPz == null ? "" : zahlDe(w.abweichungPz)])]
     .map((r) => r.map((f) => csvFeld(f)).join(";")).join("\n") + "\n";
 }
