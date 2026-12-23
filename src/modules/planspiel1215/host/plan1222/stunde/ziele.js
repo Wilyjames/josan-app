@@ -15,11 +15,11 @@ import { verteilungStand, katalogProfileFuerRegel, katalogGibt } from "../../../
 const FELDER = ["id", "text", "stand", "faelle", "spaet", "imTakt", "unbekannt", "stunden", "stundenArt", "schwelle", "grund"];
 
 /** → { ziele, aktionen (≤ 3), alleWahr } ; null : profil sans boucle. File pas lue : chaque objectif « nicht_gemessen ». */
-export function zieleDesProfils({ profil, daten = null, faelle = null, heute = "", jetzt = new Date() }) {
+export function zieleDesProfils({ profil, daten = null, faelle = null, heute = "", jetzt = new Date(), gemerkt = (_, fn) => fn() }) {
   const alle = Array.isArray(faelle) ? faelle : null;
   const kompass = { gelesen: !!alle, aufgaben: (alle || []).filter((f) => f && !f.nichtGemessen), stumm: (alle || []).filter((f) => f && f.nichtGemessen) };
   const d = daten && Array.isArray(daten.weeks) ? daten : null;
-  const v = d ? ketteVoll(d.weeks, { lnState: d.lnState, istState: d.istState, projekte: d.projekte, stand: d.stand, vorschau: false, wahr: d.wahr || null }) : null;
+  const v = d ? gemerkt("ziele", () => ketteVoll(d.weeks, { lnState: d.lnState, istState: d.istState, projekte: d.projekte, stand: d.stand, vorschau: false, wahr: d.wahr || null })) : null;
   const w = d ? wocheQuelle(d, kompass.aufgaben, heute, startZeitraum(heute)) : null;
   const verteilung = verteilungStand();
   const r = profilZieleVoll(profil, kompass, { heute, jetzt: jetzt.toISOString(), fristen: d ? d.fristen : null, quellen: d ? d.quellen || {} : {}, ...(messungAn() && d && d.messung ? { messung: d.messung } : {}),

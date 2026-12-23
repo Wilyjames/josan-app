@@ -22,7 +22,7 @@ export const sitzungVergessen = () => { SITZUNG = null }
 
 /** @param o.ich  { k, darf } (direkt/ich.js) : le profil connecté dans la langue de la page
  *  @param o.werJetzt  () => le compte connecté MAINTENANT : une lecture finie sous un autre compte (changé dans un autre onglet) n'est ni montrée ni gardée */
-export function buehneNeu({ antrieb, horcher, letzteHolen = async () => null, ursprung, wer = null, werJetzt = () => wer, ich, mensch = null, zeige, schliessen = () => {}, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
+export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, wer = null, werJetzt = () => wer, ich, mensch = null, zeige, schliessen = () => {}, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
   // le droit se relit à chaque fois : retiré dans la matrice, la ville gardée avec les montants ne revient pas
   const werIch = () => { if (!wer) return null; const { geld, tank } = ichVonSeite(ich.k); return `${wer}|${ich.k}|${geld}|${tank}` }
   const fremd = () => { if (!wer) return false; let k; try { k = werJetzt() } catch { k = null } return k !== wer }
@@ -42,20 +42,23 @@ export function buehneNeu({ antrieb, horcher, letzteHolen = async () => null, ur
   A = antrieb({
     gib: (p) => {
       if (!lebt || weg()) return
-      if (p.gelesen == null || startFehlt(p.werte).length) { if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: p.nichtGelesen }); return }
+      if (p.gelesen == null || startFehlt(p.werte).length) { console.warn(`[planspiel-fassung] die Stadt braucht noch: ${startFehlt(p.werte).join(', ')} · ${(p.nichtGelesen || []).map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(' · ')}`); if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: p.nichtGelesen }); return }
       const b = fuerProfil(bloeckeVon(p.werte), ich.k), { geld, tank } = b.d3.profil.ich; if (!p.werte.has('Z_profil')) delete b.d3.profil   // le filtre pose toujours `profil` : pas lu, il doit rester absent, donc nommé
       const w = werIch(), { d3, ng, rang } = stueckeFuellen({ d1: b.d1, d3: b.d3, ng: p.nichtGelesen, alt: w === recht ? jetzt || letzte : null }); recht = w   // ein anderes Recht seit der letzten Lesung: kein altes Stück
-      b.d3 = { ...d3, profil: { ...d3.profil, ich: { ...ich, geld, tank } } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
+      const ent = p.werte.get('ENTSCHIEDEN')
+      b.d3 = { ...d3, ...(ent ? { entschieden: fuerProfil({ d1: null, d2: null, d3: { entschieden: ent } }, ich.k).d3.entschieden } : {}), profil: { ...d3.profil, ich: { ...ich, geld, tank } } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
       jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang }; for (const k of BLOECKE) jetzt[k] = JSON.stringify(b[k])
       if (w) SITZUNG = { wer: w, stand: jetzt }
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })
-      senden(jetzt)
+      senden(jetzt); if (ablage && siehtBetraege(ich.k)) ablage.ablegen(jetzt).catch(() => {})
     },
     fortschritt: (n, von) => { const a = von ? Math.floor((n / von) * 20) / 20 : 0; if (bild.phase === 'laden' && !letzte && a > bild.anteil) setz({ anteil: a }) },
+    gibWege: (w) => { if (weg()) return; const wege = wegeSeite(w); if (wege) post('wege', { wege }) },   // une fois, avant le « stand » : la page retient l'échange pendant le parcours ; jamais répété
     gibDran: ({ dran: d, faelle }) => weg() || dranSenden(dranSeite({ dran: d, faelle })),
-    gibWege: (w) => { if (weg()) return; const s = wegeSeite(w); if (s) post('wege', { wege: s }) },   // un changement passe une fois dans la ville, avant la nouvelle lecture ; jamais répété
     arbeitet: (an) => { liest = an; puls(); if (!an && !jetzt && !letzte && bild.phase === 'laden') setz({ phase: 'fehler', grund: 'daten' }) },   // le premier passage est fini et il manque de quoi dessiner : dit, et relu tout seul
   })
+  // eine Lesung aus der Datenbank trägt den Namen dessen, der sie hinterlegt hat: hier gilt, wer jetzt davor sitzt ; nicht lesbar, nicht gezeigt
+  const unter = (l) => { if (!l || !l.d3) return null; const d3 = JSON.parse(l.d3), { geld, tank } = ichVonSeite(ich.k); return { ...l, d3: JSON.stringify({ ...d3, profil: { ...d3.profil, ich: { ...ich, geld, tank } } }) } }
   const lesen = () => { if (erstT === null) return; abbrechen(erstT); erstT = null; if (lebt) A.wecken() }
   const warten = () => { if (geduldT !== null) abbrechen(geduldT); geduldT = planen(() => { geduldT = null; if (!bereit) setz({ phase: 'fehler', grund: 'seite', src: null }) }, GEDULD_MS) }
   const seite = () => { bereit = false; for (const k of BLOECKE) delete hat[k]; setz({ phase: 'laden', grund: null, src: `${SEITE}?n=${++runde}` }); warten() }
@@ -65,8 +68,8 @@ export function buehneNeu({ antrieb, horcher, letzteHolen = async () => null, ur
     A.tabellen().then((t) => { if (lebt && !H) H = horcher({ tabellen: t, wecken: (s) => A.wecken(s), zustand: puls }) }, (e) => console.error(e))
     // une ville déjà connue s'affiche d'abord, puis on relit : les deux ensemble se gênent (un seul fil)
     if (letzte) { if (erstT !== null) abbrechen(erstT); erstT = planen(lesen, ERST_BILD_MS) } else A.wecken()
-    if (letzte || !siehtBetraege(ich.k)) return
-    try { const l = await letzteHolen(); if (lebt && !fremd() && l && l.gelesen && BLOECKE.every((k) => l[k])) { letzte = { ...l, quelle: 'letzte', nichtGelesen: l.nichtGelesen || [] }; if (!jetzt) { if (bild.grund === 'daten') setz({ phase: 'laden', grund: null }); senden(letzte) } } } catch (e) { console.warn('[planspiel-fassung] letzte Lesung nicht da', e) }
+    if (letzte || !ablage || !siehtBetraege(ich.k)) return
+    try { const l = unter(await ablage.holen()); if (lebt && !fremd() && l && l.gelesen && BLOECKE.every((k) => l[k])) { letzte = { ...l, quelle: 'letzte', nichtGelesen: l.nichtGelesen || [] }; if (!jetzt) { if (bild.grund === 'daten') setz({ phase: 'laden', grund: null }); senden(letzte) } } } catch (e) { console.warn('[planspiel-fassung] letzte Lesung nicht da', e) }
   }
   return {
     los, bild: () => bild,

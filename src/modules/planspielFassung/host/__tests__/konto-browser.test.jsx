@@ -8,7 +8,7 @@ import { createRoot } from "react-dom/client";
 import FassungHost from "src/modules/planspielFassung/host/Host.jsx";
 window.__z = { neu: 0, halt: 0 }; window.__konto = "admin";
 const porten = { antrieb: () => { window.__z.neu++; return { wecken: async () => {}, tabellen: async () => [], stop: () => { window.__z.halt++; } }; },
-  horcher: () => ({ zustand: () => ({ netz: "live" }), stop() {} }), letzteHolen: async () => null, wer: () => window.__konto, mensch: () => ({ name: "", darf: false }) };
+  horcher: () => ({ zustand: () => ({ netz: "live" }), stop() {} }), letzte: () => null, wer: () => window.__konto, mensch: () => ({ name: "", darf: false }) };
 function Rahmen() { const [n, setN] = useState(0); window.__neuZeichnen = () => setN(n + 1); return h(FassungHost, { profil: "master", onZu: () => {}, porten }); }
 createRoot(document.getElementById("wurzel")).render(h(Rahmen));
 `

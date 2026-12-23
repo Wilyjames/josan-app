@@ -66,3 +66,9 @@ describe('planspielFassung · direkt · Fälle 7 bis 25', () => {
   it('fehlt der Werkzeugkasten, ist der Teil ausgelassen', async () => { const K = kontextNeu({}); const { bericht } = await laufen(K, [teil]); expect(bericht[0].zustand).toBe('ausgelassen') })
   it('kleine Helfer', () => { expect(slug('Übungs-Bf (Süd)')).toBe('uebungs-bf-sued'); expect(isoAusDe('am 05.01.2027')).toBe('2027-01-05'); expect(tagPlus('2026-12-31', 1)).toBe('2027-01-01') })
 })
+
+it('ein Fakt ohne Titel sagt nur, dass er gemeldet ist, nie „null“', () => {
+  const { K, FW } = welt('2026-12-23'), g = hilfen(K, FW).gemeldet
+  expect(g({ titel: null, erste_am: '2026-12-22T08:00:00.000Z', letzte_am: null })[0].text).toBe('Vom Zwilling gemeldet')
+  expect(g({ titel: 'Fahrzeug fehlt', erste_am: '2026-12-22T08:00:00.000Z', letzte_am: null })[0].text).toBe('Vom Zwilling gemeldet: Fahrzeug fehlt')
+})
