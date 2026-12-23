@@ -43,6 +43,9 @@ La liste entière ne gagne presque rien : Einsatzleiter 4 658 → 4 588, QM 3 54
 Égalité : 345 réponses, 15 profils, 0 différente, dont 33 refus identiques. L'ordre de `plan_wochen` n'est pas fixé aujourd'hui ; je compare donc sans l'ordre.
 
 **Reste :** environ 9 lectures viennent d'une double relecture des droits (`role_permissions`, `rechte_katalog`), 8 à 10 s après l'ouverture. Elle existe aussi clé éteinte. Pas corrigée.
+- **Cause (lue dans le code) :** les moteurs du Zwilling et du Planspiel tournent à part de l'écran et relisent chacun toute la table des droits au départ, alors que l'app vient de la lire.
+- **Proposition, sous une clé éteinte :** l'écran donne aux moteurs la table qu'il a déjà (`rechteRoh()`), avec ce qu'il leur prête déjà au départ (`geliehen`). Pas de table chez lui : ils lisent comme aujourd'hui. Quand un droit change, ils relisent au serveur comme aujourd'hui.
+- **À décider par COORD2 et Z0 :** les fichiers sont à eux (`rechner.js`, `motor.js`). Je peux le faire si on me le dit.
 
 ## 2. Les refus 403
 - `netz_cockpit_teil` : corrigé par 631000.
