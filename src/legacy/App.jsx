@@ -16115,7 +16115,7 @@ function printEinsatzplan(week,sagen,wochen=null){
     +".logi{font-size:10.5px;color:#5A6572;margin-bottom:5px}"
     +".tm{width:100%;border-collapse:collapse}.tm th{font-size:8.5px;text-transform:uppercase;letter-spacing:.4px;color:#76828F;text-align:left;padding:2px 7px;border-bottom:1px solid #B99A56}.tm th.c,.tm td.c{text-align:center;width:34px}"
     +".tm td{padding:3px 7px;font-size:11px;border-bottom:1px solid #F1F3F7}.tm td:first-child{font-weight:800;color:#8F7434}"
-    +".foot{margin-top:16px;padding-top:10px;border-top:1px solid #E3E7ED;font-size:9px;color:#76828F}@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{padding:0}@page{margin:13mm}}"
+    +".foot{margin-top:16px;padding-top:10px;border-top:1px solid #E3E7ED;font-size:9px;color:#76828F}@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{padding:0}@page{margin:13mm}.k{display:table;width:100%;break-inside:auto;overflow:visible}.kd,.kh{break-inside:avoid}.kh{display:table-header-group}.kh .kn{display:inline-block;padding:.6em .95em}.tm tr{break-inside:avoid}}"
     +"</style></head><body>"
     +"<div class=head><div class=bl><img class=logo src=\""+LOGO+"\"><div class=brand>JOSAN<small>BAHNBETRIEB</small></div></div><div class=doc><h1>Einsatzplan · KW "+kw+"</h1><div>"+dstr+"</div></div></div>"
     +cards
