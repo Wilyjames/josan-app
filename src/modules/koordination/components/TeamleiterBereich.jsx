@@ -1724,7 +1724,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                   {t.deadline && <span>📅 {tt("Deadline")}: {tagLbl(t.deadline)}</span>}
                   {t.organisationStatus
                     ? <span>🗂 {tt("Organisation")}: {tt(t.organisationStatus)}{t.organisationDeadline ? ` (${tagLbl(t.organisationDeadline)})` : ""}</span>
-                    : <span className="koo-wartet">⏳ {tt("Organisation noch nicht vorgeschlagen")}</span>}
+                    : ["erledigt", "geprueft", "storniert"].includes(t.status) ? null : <span className="koo-wartet">⏳ {tt("Organisation noch nicht vorgeschlagen")}</span>}
                 </div>
                 {t.organisationStatus === "vorgeschlagen" &&
                   <div className="kf-lt-akt no-print">
