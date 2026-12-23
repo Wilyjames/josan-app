@@ -8,7 +8,7 @@ Image avant (rangée du haut) et après : `inventaire/css-1223/telefon-360-avant
 - En-têtes de carte : plus de bouton collé au bord ni en escalier.
 - Fenêtres : la croix de fermeture était blanche sur crème, on la voit ; libellés plus collés au bord.
 - Montants et mots coupés (« -39.517 », « Nett Stun », « IM ARC »), « Beispielhause|n Bf » sur la Lage, en-tête Team du Mitarbeiter sur deux lignes au lieu de cinq.
-- « Wirkung dieser Änderung » (Wochenplan) : posé par le style au-dessus de la barre du bas, moins haut. **Pas encore vu ouvert dans l'app montée.**
+- « Wirkung dieser Änderung » (Wochenplan) : posé par le style au-dessus de la barre du bas, moins haut. Vu ouvert à 360 après « Schichten anlegen ».
 
 **Tests** : 104 fichiers de bancs qui touchent ces feuilles, 1 750 verts. Deux délais dépassés sous charge (entete-alle-1058-c), rejoués seuls : 16 sur 16, comme sur la base. r355-css-kommentare-build : rouge aussi sur la base (il manque des variables de build ici).
 **Pas joué** : suite entière ; lint des fichiers réunis de CSS-SOCLE ; tous les écrans de TOUS les profils (mesuré : chaque écran une fois, chez son métier, 384 vues) ; vrai téléphone.
