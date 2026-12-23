@@ -48,7 +48,7 @@ import { naehe } from "../geo.js";
 import { arbzgMessung, ARBZG_MINUTEN, ARBZG_TEXT } from "../arbzg.js";
 import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
 import { kandidatenLage } from "../ketten/abwesenheit.js";
-import { schreibRollen, ansichtenVon } from "../roles.js";
+import { schreibRollen, ansichtenVon } from "../roles.js"; import { hatRecht } from "../rechte.js";
 import { sakraMappe, stummeAbschnitte } from "../sakra-mappe.js";
 // 01.10.2026 · QM5 (lot G) — le registre des écarts se lit par le MODULE qui
 // le sert déjà : la file de décision, l Audit-Probe et la chronique lisent ces
@@ -510,7 +510,7 @@ function fahrwegVon(sd, name, adresse) {
   return n.stufe ? { geschaetzt: true, stufe: n.stufe } : { geschaetzt: false, grund: "nicht_bestimmbar" };
 }
 
-function werKannAntwort(p, welt) {
+function werKannAntwort(p, welt, drole = "") {
   const weeks = wochenVon(welt);
   const basis = { frage: FRAGE.WER_KANN, ...p };
   if (!weeks) return { ...basis, gemessen: false, grund: "plan_ungelesen" };
@@ -522,7 +522,7 @@ function werKannAntwort(p, welt) {
   // Nachweise, et la réponse dit que les règles de planification restent à
   // juger dans le Wochenplan. Aucun candidat n'est classé sans son contexte.
   if (!welt || typeof welt.ctxFuer !== "function") {
-    return tagesAntwort({ datum: p.datum, jahrQuelle: p.jahrQuelle, funktion: p.funktion, blick: "kann" }, welt);
+    return tagesAntwort({ datum: p.datum, jahrQuelle: p.jahrQuelle, funktion: p.funktion, blick: "kann" }, welt, drole);
   }
   const { week, tag } = fund;
   const dd = dayDate(week.monday, tag);
@@ -879,7 +879,10 @@ function wochentagDatum(text, jetzt) {
   return berlinTagPlus(heute, plus) || null;
 }
 
-const ABWESENHEIT_TYP = ["urlaub", "krank"];
+// 23.12.2026 — « abwesend » : eine Krankmeldung, wie der Server sie dem gibt, der den Grund nicht lesen darf. Sie zählte hier nicht, die Person galt als frei.
+const ABWESENHEIT_TYP = ["urlaub", "krank", "abwesend"];
+/** Wer den Grund einer Abwesenheit schon heute lesen darf (dieselben zwei Rechte wie am Server, 040770). Alle anderen lesen « abwesend ». */
+export const grundLesbar = (drole) => !!txt(drole) && (hatRecht("personal.gesundheit_lesen", txt(drole), ["master", "chefin", "verwaltung"]) || hatRecht("lohn.betraege_lesen", txt(drole), ["master", "chefin", "lohn"]));
 const ABWESENHEIT_STATUS = ["genehmigt", "eingereicht", "in_pruefung"];
 
 /** La disponibilité déclarée d'une personne (Wortlaut 327). */
@@ -957,7 +960,8 @@ function kannArbeiten(p, welt, liste, frei, fund) {
  *  `frei` : les Mitarbeiter de la liste qui ne le sont pas, ou `null` si la
  *  liste n'est pas lue ; `abwesend` : les absences qui couvrent le jour, ou
  *  `null` si les Anträge ne sont pas lus. */
-export function tagesAntwort(p, welt) {
+export function tagesAntwort(p, welt, drole = "") {
+  const grund = grundLesbar(drole);
   const weeks = wochenVon(welt);
   const basis = { frage: FRAGE.TAGESLAGE, ...p };
   if (!weeks) return { ...basis, gemessen: false, grund: "plan_ungelesen" };
@@ -971,15 +975,17 @@ export function tagesAntwort(p, welt) {
   const sd = welt && welt.data && welt.data.stammdaten ? welt.data.stammdaten : null;
   const liste = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : null;
   const antraege = welt && Array.isArray(welt.antraege) ? welt.antraege : null;
-  const abwesend = antraege === null ? null : antraege
+  const gilt = antraege === null ? null : antraege
     .filter((a) => a && ABWESENHEIT_TYP.includes(txt(a.typ)) && ABWESENHEIT_STATUS.includes(txt(a.status)) && txt(a.von))
-    .filter((a) => String(a.von).slice(0, 10) <= p.datum && String(a.bis || a.von).slice(0, 10) >= p.datum)
-    .map((a) => ({ name: txt(a.name), typ: txt(a.typ), genehmigt: txt(a.status) === "genehmigt",
+    .filter((a) => String(a.von).slice(0, 10) <= p.datum && String(a.bis || a.von).slice(0, 10) >= p.datum);
+  const abwesend = gilt === null ? null : gilt
+    .map((a) => ({ name: txt(a.name), typ: grund ? txt(a.typ) : "abwesend", genehmigt: txt(a.status) === "genehmigt",
       geplant: drin.has(txt(a.name).toLowerCase()) }));
   // Qui est en congé ou malade APPROUVÉ n'est pas « libre » : il sort de la
   // liste. Une absence seulement demandée ne retire personne (rien n'est
   // décidé), et des Anträge non lus ne retirent personne non plus.
-  const weg = new Set((abwesend || []).filter((x) => x.genehmigt).map((x) => x.name.toLowerCase()));
+  // 23.12.2026 : wer krank gemeldet ist, ist nicht frei, auch bevor jemand die Meldung bestätigt hat.
+  const weg = new Set((gilt || []).filter((a) => txt(a.status) === "genehmigt" || txt(a.typ) !== "urlaub").map((a) => txt(a.name).toLowerCase()));
   const frei = liste === null ? null : liste
     .filter((m) => m && txt(m.name) && m.aktiv !== false && !m.archiviert && !m.ausgetreten && !istBuero(m))   // EXT-15 : Büro-Personal ist nie « frei für die Baustelle »
     .map((m) => txt(m.name)).filter((n) => !drin.has(n.toLowerCase()) && !weg.has(n.toLowerCase()));
@@ -1362,7 +1368,7 @@ export function frageStellen(text, kontext = null, welt = null) {
     // « Wer am 02.10. » sans verbe : la question est « qui peut travailler »
     // (Wortlaut 320 et 327) ; avec « arbeitet », « frei », « fehlt », la journée.
     return { ...kopf, parameter: tp.werte,
-      antwort: tagesAntwort(erk.nurWortUndDatum ? { ...tp.werte, blick: "kann" } : tp.werte, welt) };
+      antwort: tagesAntwort(erk.nurWortUndDatum ? { ...tp.werte, blick: "kann" } : tp.werte, welt, kontext && kontext.drole) };
   }
   const p = erk.id === FRAGE.WER_KANN ? werKannParameter(text, welt) : lnParameter(text, welt);
   if (p.fehlend.length) {
@@ -1376,13 +1382,13 @@ export function frageStellen(text, kontext = null, welt = null) {
     // fonction et l'horaire l'AFFINENT par des propositions, ils ne la
     // conditionnent plus.
     if (erk.id === FRAGE.WER_KANN && p.werte.datum && !darfPlanLesen(kontext)) {
-      const a = tagesAntwort({ datum: p.werte.datum, jahrQuelle: p.werte.jahrQuelle, funktion: p.werte.funktion, blick: "kann" }, welt);
+      const a = tagesAntwort({ datum: p.werte.datum, jahrQuelle: p.werte.jahrQuelle, funktion: p.werte.funktion, blick: "kann" }, welt, kontext && kontext.drole);
       return { ...kopf, parameter: p.werte, fehlend: p.fehlend, antwort: a, vorschlaege: vorschlaegeFuer(p.fehlend, a) };
     }
     return { ...kopf, parameter: p.werte, fehlend: p.fehlend, praezisierung: praezisierungFuer(p.fehlend),
       teilantwort: null, vorschlaege: [] };
   }
-  const antwort = erk.id === FRAGE.WER_KANN ? werKannAntwort(p.werte, welt) : lnAntwort(p.werte, welt);
+  const antwort = erk.id === FRAGE.WER_KANN ? werKannAntwort(p.werte, welt, kontext && kontext.drole) : lnAntwort(p.werte, welt);
   return { ...kopf, parameter: p.werte, antwort };
 }
 
