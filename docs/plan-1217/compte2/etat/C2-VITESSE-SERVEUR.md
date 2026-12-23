@@ -1,8 +1,8 @@
-# État C2-VITESSE-SERVEUR (23.12 02:15Z, UTC)
-1. **Identité et mission** : fenêtre fille de COORD2 ; ligne 3 du contrat du direct (lire vite, garder la dernière lecture).
-2. **Statut** : FINI, c2/direkt-serveur-1223 @ 35d398688c3 ; libre pour la Réserve.
-3. **Fiche** : planspiel-direkt-1223/prets/C2-VITESSE-SERVEUR.md (mesures, à poser, à brancher).
-4. **Mesuré** : carte 2,4 à 2,5 s au bureau, base en parallèle ; 390 px lent : 10,4 s, base du banc.
-5. **À la pose** : migration 20261223110000, à vérifier contre la vraie table de h95.
-6. **Reste d'avant la pause** : P12 (perf:planspiel_schnell_1222) PRÊT, à allumer avec P6 à P9 ; D14 durée brute ou nette.
-7. **Comment reprendre** : bancs src/__tests__/c2-direkt-serveur-1223/ et direkt/__tests__/ ; scripts/planspiel-direkt-1223/browser.mjs --latenz 80.
+# État C2-VITESSE-SERVEUR (23.12 07:57Z, UTC)
+1. **Identité et mission** : fenêtre fille de COORD2 ; vitesse du serveur de production (ordre du 23.12.).
+2. **Statut** : EN COURS, c2/vitesse-serveur-1223b @ 4f1b615a7b1 (base h96 c8df5beecde).
+3. **Livré** : migration 20261223130000 (rappel horaire).
+4. **Mesuré** : banc PGlite, 800 cloches, 2 737 lignes : 32,9 s → 0,11 s pour l'ordre en cause. Rien n'est mesuré en production.
+5. **À la pose** : comparer le corps d'avant à supabase/rollback/20261223130000_v2_erinnerung_lauf_schnell_1223_inverse.sql.
+6. **Suite** : waechter_uhr_ticken, puis les lectures à l'ouverture, puis temps réel et état p1 à p12.
+7. **Comment reprendre** : banc src/modules/v2/propagation/__tests__/erinnerung-lauf-schnell-1223-pglite.test.js.
