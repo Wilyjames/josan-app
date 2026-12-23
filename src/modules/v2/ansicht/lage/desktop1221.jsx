@@ -57,7 +57,8 @@ const TEIL_T = [".zp-abschnitt>h3", ".zq7-teil>h3", ".zkr4-block h4", ".q3o-teil
 const sel = (l) => l.map((x) => `${S}${S} ${x}`).join(",");
 
 export const DESKTOP_CSS = `
-${V2} .v2e-neu:has(>details.v2l-umfang) .v2l-meta>[data-v2l-stand]+span{display:none}
+${V2} .v2e-neu:has(>details.v2l-umfang) .v2l-meta{--v2l-umfang:none}
+${V2} .v2e-neu .v2l-meta>[data-v2l-stand]+span{display:var(--v2l-umfang,inline)}
 ${S}:has([data-anker="zwilling.leitstand.kette"]) [data-anker="v2.lage.voll"]>.v2e-karte>:is(h3:has(+.v2l-kette),.v2l-kette){display:none}
 @media (min-width:64rem){
 ${S4}{box-sizing:border-box;width:100%;max-width:78rem;margin-inline:auto;gap:1rem}
