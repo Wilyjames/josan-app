@@ -81,9 +81,9 @@ const AUTO = (() => {
   const START = { sofort: 'bereit', frist: 'frist', ja: 'wartetJa', vorschlag: 'vorschlag', block: 'block' };
   /* Bindung und Abfahrt: Ist der Schritt kein „Weg übernehmen“ (dort schickt er nur die Anfrage), braucht er immer das Ja eines Menschen, egal welche Stufe. */
   function rechtMensch(f) {
-    const r = recht(f), q = Z.fall[f.id] || [], b = r.s ? bindung(q[0], r.s[0]) : '', nimmt = WEGSCHRITT.test(q[0] || '');
+    const r = recht(f), q = Z.fall[f.id] || [], offen = !q[0] && !!r.s && r.art !== 'block', b = offen ? 'etwas, das nicht gelesen ist' : r.s ? bindung(q[0], r.s[0]) : '';   // nicht gelesen, was der Schritt betrifft: dann gilt er als bindend, er fragt
     r.bindet = b; r.gedeckelt = 0;
-    if (deckel(r.art, q[0], r.s ? r.s[0] : '') !== r.art) { r.art = 'ja'; r.gedeckelt = 1; r.quelle = (/[.]$/.test(r.quelle) ? r.quelle : r.quelle + '.') + ` Der Schritt betrifft ${b}: Das bestätigt immer ein Mensch.`; }
+    if (offen ? ['sofort', 'frist'].includes(r.art) : deckel(r.art, q[0], r.s ? r.s[0] : '') !== r.art) { r.art = 'ja'; r.gedeckelt = 1; r.quelle = (/[.]$/.test(r.quelle) ? r.quelle : r.quelle + '.') + ` Der Schritt betrifft ${b}: Das bestätigt immer ein Mensch.`; }
     return r;
   }
   function bauen() {
@@ -99,7 +99,7 @@ const AUTO = (() => {
     if (!st.akt) return 0; let n = 0;
     st.akt.forEach((a, k) => { const r = rechtMensch(FALL[k]); if (r.art === a.art && r.stufeT === a.stufeT && r.quelle === a.quelle) return;
       const offen = ['bereit', 'frist', 'wartetJa', 'vorschlag', 'block'].includes(a.s);
-      a.art = r.art; a.stufeT = r.stufeT; a.quelle = r.quelle; if (r.art === 'block' || a.s === 'block') a.grund = r.grund;
+      a.art = r.art; a.stufeT = r.stufeT; a.quelle = r.quelle; a.bindet = r.bindet; a.gedeckelt = r.gedeckelt; if (r.art === 'block' || a.s === 'block') a.grund = r.grund;
       if (offen) { a.s = START[r.art]; a.bis = null; a.ja = null; } n++; });
     if (n) log('mensch', `Stufen aus der Probe der Einstellungen: ${n === 1 ? '1 Aktion hat' : n + ' Aktionen haben'} ein anderes Recht.`, ich());
     return n;
