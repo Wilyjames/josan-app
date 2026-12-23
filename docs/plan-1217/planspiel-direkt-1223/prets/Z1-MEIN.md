@@ -1,5 +1,25 @@
 # Z1-MEIN · Mein digitaler Zwilling
 
+**PRÊT · Ordre du Chef, 19:40 : la page n'est plus encombrée** · `c4/h98-mein-platz-1223` @ 3664f1d02923d7adde70deef420eeda621aa616d · 23.12 · base `c4/h98-konto-1223` @ 07bb8ea76f3, avec la « Zeile » de Z0 (5f5a57012df). Aucune migration, aucune clé nouvelle ; `zwilling:nach_planspiel_1223` éteinte : comme hier.
+
+- La liste est la page, une ligne par chose. Toucher la ligne ouvre la feuille avec l'ancienne carte entière.
+- Dessous, une ligne fermée par partie, son nombre à droite : heute getan, als Nächstes, Vorschläge, Nach Thema, Entscheidungen, Alle Funktionen, « Mehr zu dieser Seite » (heure, Vertretung, ce qui n'est pas lu). « 2 Teile nicht gelesen » se voit sans ouvrir.
+- « Ist das schon passiert? » : une ligne aussi, les deux boutons dedans.
+
+| 360 × 780, app montée, données inventées | Hauteur avant → après | Choses visibles sans défiler | Mots de la page au premier écran |
+|---|---|---|---|
+| Geschäftsführung | 3368 → 1095 | 2 → 9 | 79 → 130 |
+| Einsatzleitung | 1835 → 695 | 2 → 5 (toutes) | 79 → 88 |
+| Qualitätsmanagement | 1983 → 779 | 2 → 5 (toutes) | 90 → 105 |
+| Fuhrpark | 1863 → 695 | 2 → 5 (toutes) | 81 → 109 |
+
+Les mots au premier écran augmentent parce que plus de choses y tiennent. Par chose visible, la Geschäftsführung passe d'environ 40 mots à 14.
+- Même liste, même ordre. 18 boutons cliqués avant et après (Geschäftsführung, Fuhrpark, Einsatzleitung) : 18 fois le même endroit. Aucune phrase de l'ancienne carte ne manque dans la feuille. Console propre. 344 essais du module verts ; suite entière pas jouée ; sombre pas regardé.
+- Image : `compte4/captures/zwilling-1223/Z1-mein-platz-vorher-nachher.jpg` (avant, après, feuille, Einsatzleitung).
+- À Z0 : boutons longs (« Material-Position der Woche bearbeiten », ligne de 59 px), jour coupé par « … » sur quelques lignes.
+- **Page du Mitarbeiter (`MaSeite.jsx`), pas à moi dans cet ordre** : elle donne déjà cinq lignes à `ZnListe`, puis la liste entière, que `ZnListe` recoupe à cinq. « Alle ansehen » semble donc ne rien ajouter (lu dans le code, pas joué).
+- **Réunion à venir** : la version premium (`c4/z1-entscheidet-1223` @ 1fc809d9af8, dans app-gesamt) a une autre mise en page du même fichier. Conflit certain ; je le résous.
+
 **PRÊT POUR LA RÉUNION · Qui décide (reste de C2-ROLLEN16)** · `c4/z1-entscheidet-1223` @ 1fc809d9af85b18231bb631edd9cb81996bb31f7 · 23.12 · contient `c4/app-gesamt-1223`, `c4/h98-mein-1223` et la version premium (eb0af02c74c). Aucune migration, aucune clé nouvelle.
 
 - « Mein digitaler Zwilling » lit `darf_entscheiden` et `entscheidet` (migration 20261223662000). Qui ne décide pas lit « Das entscheidet: … », sans bouton, et l'ordre passe chez « Noch offen bei anderen im Büro ».

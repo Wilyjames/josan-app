@@ -1,13 +1,13 @@
 # PRÊT · S2-HANDELN · lot 18, le calendrier de la page : année, semaine, date (23.12.2026, soir)
 
-Branche `c4/s2-kalender-1223` @ `fb0f468296e`, sur `c4/seite-1223` : d'abord « Nächste Woche » (lot 17), puis ce lot. Le même en patch : `prets/S2-HANDELN-kalender-seite.diff` (après celui du lot 17). Ni clé ni migration, l'app ne change pas.
+Branche `c4/s2-kalender-1223` @ `665eb10ef79`, sur `c4/seite-1223` : d'abord « Nächste Woche » (lot 17), puis ce lot. Le même en patch : `prets/S2-HANDELN-kalender-seite.diff` (après celui du lot 17). Ni clé ni migration, l'app ne change pas.
 
 - **Vue « Jahr »** (Verlauf) : un clic sur le nom du mois montre douze petits mois avec les mêmes couleurs, rouge pour une Absage ou un Notfall, ambre pour ce qui est encore ouvert. Un clic ouvre le mois. Hors de ce qui est lu : « nicht gelesen » ou « kommt noch ».
 - **« Woche wählen »** (Wochen davor) : une ligne « ‹ KW 51 · 14.12. bis 20.12.2026 › » et le même mois, où une ligne est une semaine, à la place des douze boutons. La semaine en cours ramène à « Jetzt ».
 - **Date** dans « Was wäre wenn? » : notre calendrier à la place de celui du navigateur (`datumfeld.js`). Le champ garde sa valeur ; tout `<input type="date">` futur l'aura aussi.
 - Clavier partout (flèches, Enter, Esc), boutons d'au moins 44 px au doigt.
 - **Preuve**, données inventées sur quatorze mois : `test-55-kalender` 29 sur 29 à 1440, 23 sur 23 à 390 et 360 ; `test-26-tage` 38 sur 38 à 1440 ; `test-25-was-waere`, `test-53-auswahl`, `test-54` verts à 1440 et 360 ; `test-53-schmal` à 360 : 963 états, 0 rouge.
-- **Rouge d'avant, pas de moi** : `test-26-tage` s'arrête au téléphone (« lange drücken und ziehen » ne choisit pas la période). Pareil sur la page sans mes lignes. Cause pas cherchée : l'épreuve ou le geste, à voir sur un vrai téléphone.
+- **Trouvé et réparé** : au téléphone, « Lange drücken und ziehen » ne choisissait jamais la période. Le panneau suivait le doigt (`blatt.js`), et les jours avec lui. Défaut d'avant ce lot. `test-26-tage` s'arrêtait là ; il donne maintenant 29 sur 29 à 390 et 360. `test-31-blatt` et `test-17-finger` verts à 360.
 - **Pas fait** : un calendrier dans Vorschau. La page y va par étapes (heure, jour, semaine), il n'y a pas de jour à choisir ; le Steuerpult est dans l'app, pas dans cette page. Les heures « Beginn » et « Ende » restent les champs du navigateur. La page n'a pas été essayée montée dans l'app.
 
 ---

@@ -1,7 +1,8 @@
-# C2-VITESSE · écrans du menu et demandes à l'ouverture
+# C2-VITESSE · FINI · écrans du menu et demandes à l'ouverture
 
-Branche `c2/schirm-tempo-1223` @ `ced7e610bbefba2363795e2559264a1d47012511` (base h97). Clé `perf:app_tempo_1223`. Aucune migration.
-Quatre lots : 92b09535e10 · 2c5bc4192a7 · 9cb1600c14a · ced7e610bbe.
+Branche à prendre : `c2/schirm-tempo-h98-1223` @ `33d72c2fc66cbe839525d6d236be4ae4db42b2d6` (h98 d585120c16f + mes lots 4 et 5, quatre conflits déjà réglés).
+La même chose sur base h97 : `c2/schirm-tempo-1223` @ `a660481fdfb46cd564e0ec9c0bb2e02cc18b75c2`.
+Clé `perf:app_tempo_1223`. Aucune migration. Lots 1 à 3 (92b09535e10 · 2c5bc4192a7 · 9cb1600c14a) déjà dans h98 ; il manque ced7e610bbe (demandes) et a660481fdfb (Lohn & Gehalt, Lohn-Monat, Kosten & Erlöse par étapes).
 
 ## Demandes à l'ouverture (banc, bureau, Chefin, 2ᵉ lancement)
 | | avant | maintenant | but |
@@ -171,9 +172,32 @@ Colonnes : ms jusqu'à l'image · plus long blocage · somme des blocages · dem
 
 69 unter 200: 52 Bild<1000: 68
 
-## Reste
-Lohn & Gehalt, Lohn-Monat, Tagesübersicht, Verwaltung & System, Disposition, Controlling restent au-dessus d'une seconde de blocage au téléphone. Corrigés dans cet ordre.
-Le menu de la Disposition et une part de la Tagesübersicht sont dans App.jsx, que je ne touche pas.
+## Lot 5, après le tableau (téléphone ×4, mesures uniques, ± 30 %)
+Lohn & Gehalt : 1,7 → 0,55 s de blocage · Lohn-Monat : 1,6 → 0,9 s (comparés le même jour, l'un après l'autre). Montants identiques, comparés texte à texte et par essai.
+
+## Ce qui reste, pour le compte 4 (téléphone ×4, plus long blocage)
+| Quoi | Blocage | Cause connue |
+|---|---|---|
+| **Barre de gauche depuis la ville : « Mein digitaler Zwilling » ne fait rien** | défaut, pas fait | `planspielFassung/einstieg/Direkt.jsx` : la ville est l'état `offen` de cet écran. Un clic vers la même adresse ne démonte rien et n'envoie pas de `popstate`, donc `offen` reste vrai. À faire : quand `offen`, un clic sur une entrée de navigation (`NAV_ZIELE` de `src/lib/navSofort1223.js`) appelle `schliessen`. Lu dans le code, pas rejoué. La branche `c2/leiste-stadt-1223` n'existe pas : rien n'a été écrit. |
+| Koordination depuis la ville | 2,9 s (mesure COORD2, production) | pas cherchée ; au banc, sans la ville, 0,14 s |
+| Kraftstoff depuis la ville | 0,54 s, 1,6 s jusqu'à l'écran (COORD2, production) | listes longues déjà réglées ; reste pas cherché |
+| Tagesübersicht | 1,0 à 1,5 s | `allEinsaetze` appelé deux fois dans le Cockpit ; dedans, la porte de confirmation (`torBestaetigt`, `gleicherFingerprint`, `wochenEintragFusion`) et `netMinutes` |
+| Disposition | 1,3 s | même calcul, plus `statusMapAlle` ; et son menu dans App.jsx, redessiné environ 25 fois avant les chiffres |
+| Lohn-Monat | 0,9 s | `statusMapAlle` : la liste des clés est refaite à chaque semaine, car `ficheLauf` n'entoure que `weekEinsaetze`. L'entourer aussi autour de `statusMapAlle` et `allEinsaetze` |
+| Verwaltung & System | 1,3 s | pas cherchée |
+| Controlling | 1,2 s | pas cherchée |
+| Kommunikation 0,86 · Kosten & Erlöse 0,84 · ADAC 0,81 | | pas cherchées |
+| Wochenbilanz · Überwachung · Monat & Statistik · Baustellen-Postfach · Leistungsnachweise (1,0 sur h98) | 0,7 | pas cherchées |
+| Fuhrpark 0,68 · Personal 0,62 · Josan-Assistent 0,59 · Entscheidungen 0,57 | | pas cherchées |
+| Lage, à chaque minute | 0,7 à 0,8 s | tout l'écran se redessine pour l'heure |
+| Demandes jusqu'aux chiffres | 68, but 60 | `chat:konv` en 4 lots, `zwilling_fakten_melden` 5 fois, `state:ln` 3 à 4 fois, des `app_state` lus un par un |
+| 52 ordres envoyés un par un à la première ouverture (`zwilling_auftrag_anlegen`) | | à grouper, ou par paquets de 20 après le premier dessin ; pas commencé |
+| `sw.js` ne garde pas les fichiers du Leitwerk | | pas commencé ; page et fichiers toujours de la même version |
+| Première ouverture de la ville sans lecture gardée | 11 à 12 s (COORD2) | pas commencé |
+
+À savoir : les lignes de `lib/geld.js`, `lohn.js`, `woche.js`, `nachweis.js`, `planung.js`, `supabase.js`, `LohnBereich.jsx`, `GfCockpit.jsx` sont citées par numéro : ne jamais en changer le nombre.
 
 ## Essais
-26 essais neufs verts (UTC et Berlin). Suites voisines : 7 570 verts, 20 rouges : 18 déjà rouges sur la base ou au relevé d'avant, 2 de ce lot, corrigés et reverdis. Suite entière non lancée.
+Sur la réunion avec h98 : 8 726 essais voisins verts (UTC), 9 rouges : 5 sont déjà rouges sur h98 sans moi (vérifié sur les mêmes fichiers), 4 venaient de ce lot (banc du rendu), corrigés et verts en UTC et à Berlin. Modules Lohn, Statistik, data et mes essais : 6 109 verts à Berlin après la correction. Les 23 essais avec navigateur et la suite entière ne sont pas lancés.
+Banc, téléphone ×4, clé allumée : l'app démarre sans erreur, app visible 1,5 s, Lage avec chiffres 3,8 s (milieu de 3). Ouverts sans erreur, plus long blocage : Lohn & Gehalt 0,55 · Lohn-Monat 0,92 · Controlling 1,17 · Leistungsnachweise 1,02 s. Rien n'est mesuré sur un vrai hôte.
+Une seule chose à vérifier en production : que les 528 `verlauf_seite_brut` viennent bien de « Übung mit der Vorwoche » (déduction).

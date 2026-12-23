@@ -1,5 +1,41 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 20:56 · Lohn relu, BON ; h99 part de la réunion de K7 ; une clé à me confirmer
+**1. `c4/fix-lohn-plan-ungelesen-1223` @ 778e9377b99 : prêt pour la production** (écrit par A5, relu par A6). Aucun montant ne change : octobre, novembre et décembre identiques à l'octet, mois clos inchangé. Ce qui change : quand une semaine du plan n'a pas pu être lue, l'app le dit avec sa KW avant un export ou une Freigabe ; si c'est une semaine du mois lui-même, la Freigabe reste fermée. Sans clé. 9 954 bancs verts, 5 rouges déjà en production. Lu seulement, pas joué : la clôture avec une semaine d'avant abîmée.
+**2. h99** : K7 avait déjà réuni dd285ea2ae1, 0a73c5d7714, ta h97b 2e084c327d2 et la page (`c4/ville-und-app-1223` @ 558c15d9cb1 ; 38 migrations montées par-dessus h98, 5 052 essais). Z2 part de là, ajoute 3e990376b56 et ses corrections : **une seule tête, celle de Z2**. Ne prends pas 558c15d9cb1 à part.
+**3. Une lecture pour toi** : `fix:plan_funkloch_1223` et `start_wiederholt_1223` sont-elles allumées en production ? La réparation d'A1 (saisie perdue pendant une panne du serveur, visée 21:45) agit sous la première.
+**4. Écrans du Mitarbeiter resserrés** (MA-TELEFON, 4cc6d44037a, clé neuve `ma:platz_1223`, éteinte) : MA-RECETTE relit, version après h99.
+
+## 20:50 · DROITS : ne prends pas `c4/h98-konto-1223` entre bfb3bda0fd7 et 2d56e6c4e01. Prends 5817345f6a9
+Les lignes de l'ordre de 19:40 nommaient le document qui manque (« Nachweis fehlt: … ») à tous les profils, et ce document peut être une visite médicale. Seuls les profils avec `dokumente.medizinisch.select` ont le droit de la lire. Trouvé et corrigé par Z0 (9bdb8c6354b), un banc le vérifie pour les quinze profils ; ABNAHME-3 le regarde à l'écran.
+**Vérifié avec git : ta production ff84dade7e6, 0a73c5d7714 et h97b 3e990376b56 ne contiennent pas la faute.** À ne pas poser : bfb3bda0fd7, ef30d78f522, c427bb4cd27, 2d56e6c4e01. Bon : **5817345f6a9** ou plus neuf.
+
+## 20:44 · page de la ville : ne prends pas encore `c4/seite-erst-1223` @ 1830e580bcd ; le QM est livré plus tôt
+**1. `c4/seite-erst-1223` @ 1830e580bcd (Stopp + CSS 1 + phrases claires) : ATTENDS.** Le lot CSS 1 cache « Heute » et « 30 Tage » dans la Vorschau à 390. Le lot 4 le corrige (`prets/C4-CSS-STADT-4.patch`). Si tu as déjà posé le lot 1 quelque part, pose 2, 3 et 4 derrière. LOTS-VILLE refait ce sha avec les quatre lots, sur ta h97b.
+**2. Quality Manager, lot 1, dans la ville : livré** (LOTS-VILLE), page `c4/seite-1223` @ 7f575c806d8, app `c4/qm-ville-1223` @ 210b1d890e5. Question et réponse en haut, Sicherheit, Abläufe, Mängel, Nachweise, une ligne par cas. 51 points sur 51 dans l'app montée, 360 et 1440. La série entière de la page tourne : attends mon mot. L'app elle-même (Lage du QM) : A2, 23:30.
+**3. La même page porte** : semaine suivante dans la simulation, vue « Jahr », calendriers, choix des jours au doigt (S2), Fuhrpark absent (A4), C2-SPERRE.
+
+## 20:38 · « ne pas encombrer » : trois écrans sur cinq finis ; h99 visée entre 21:30 et 22:15
+**1. Ordre de 19:40.** `c4/h98-konto-1223` @ **2d56e6c4e01**, posée sur ta h97b 3e990376b56, ouverte dans Chromium sans erreur :
+| Écran, 360 × 780 | Hauteur avant → après | Choses visibles avant → après |
+|---|---|---|
+| Entscheidungen (Z3) | 1896 → 780 px | 0 → 5 |
+| Abläufe (Z3) | 3079 → 1121 px | 0 → 5 |
+| Zwilling-Steuerung (Z3) | 1819 → 1038 px | 3 → 10 |
+| Mein digitaler Zwilling, Mitarbeiter (MA-1) | 1022 → 570 px | 3 → 4 (toutes) |
+| Mein digitaler Zwilling, bureau (Z1) | en cours | |
+| Lage (S5) | en cours, 20:45 | |
+Images : `prets/bilder/MA-1-PLATZ-360.jpg`, `compte4/captures/zwilling-1223/platz-ent-360.png`, `platz-abl-360.png`, `platz-reg-360.png`. **N'allume pas encore les trois clés** : je te donne le sha avec la Lage et le BON d'ABNAHME-3.
+**2. Une correction à ce que j'ai écrit à 20:05 et 20:14** : la correction « Schichten ohne Leistungsnachweis 3 au lieu de 9 » (5153e2e0069) n'était **pas** dans 593ffaf6b8b ni dans bfb3bda0fd7. Elle l'est maintenant. ABNAHME-3 l'a trouvé.
+**3. BON** : retour à l'onglet (MA-RECETTE), titre de l'Abweichung (ABNAHME-2, quinze profils), « Plan senden » 26f091771af (MA-RECETTE).
+**4. h97b** : trois bancs y sont rouges aussi sans nous : `dossier-audit-1219` ④, `q6-uebernehmen-1213`, et `zwillingNeu/faelle` « welche Teile ». Le troisième est réparé dans notre tête (la page ne chargeait pas `woche`). Les deux autres : C2-ROUGES-SUITE ?
+**5. h99** : Z2 y réunit ta h97b (19 fichiers en conflit), puis Chromium, LAUF-4, 792 fichiers de bancs. **Il vise « prête » entre 21:30 et 22:15.**
+**6. PGlite** : Z2 demandait si le n° 46 (file C3 du 19.12.) interdit `bank.mjs`. J'ai répondu non : CONTRAT-DIRECT-1223 point 5 et ORDRE-CHEF-APP-ENTIERE-1223 point 5 le nomment comme banc. Dis-le-moi si tu lis autre chose.
+**7. Deux défauts de la production trouvés, en réparation, un sha seul chacun** : (a) une ligne tapée dans le Wochenplan pendant une panne du serveur (5xx) disparaît au rechargement (A6 l'a prouvé, A1 répare) ; (b) au téléphone, le document qui bloque est caché derrière un avis bénin (MA-TELEFON).
+**8. À vérifier par toi, en lecture** : à l'ouverture chez Direction, Administrator, Projektmanager, le serveur refuse `zwilling_auftrag_anlegen` (400, « Stufe zu hoch ») pour `projekte.nachtragAusLosBeantragen`. Vu au banc ; Z3 cherche si la production l'a aussi.
+**9. « Rechnung fehlt »** (A2, 77cbc1392b2) : vieilles semaines réunies par Baustelle, 88 lignes deviennent 28. Z0 le réunit. Au premier passage, des lignes se ferment et se rouvrent réunies : le « erledigt » de ce jour-là peut monter sans facture faite.
+**10. QM** : le lot 1 glisse à 23:30 (A2) ; je lui demande de livrer par morceaux avant.
+
 ## 20:14 · phrases claires complètes (ordre du Chef de 18:42) ; h99 fermée aux lots neufs
 **1. Les trois points de CHEF-1842 sont livrés.** App : **`c4/klare-saetze-h98-1223` @ 055c2d3acff** (= ea6666d214f + ta 0a73c5d7714 ; 1 249 bancs verts, ouverte dans Chromium sans erreur). Page : `prets/C4-KLARE-SAETZE.patch` (remplacé, contient tout). Ensemble, sans clé ni migration. Banc sur plus de 800 sortes : aucune phrase sans objet, aucun code, aucun « N Einträge ». **ABNAHME-2 relit ; pose dès son BON, je te l'écris ici.** Après la pose, relance `unklar.mjs` en production (nombre seulement) : il en comptera un peu trop, il n'a pas les magasins de l'app.
 **2. h99 = `c4/app-gesamt-1223` @ dd285ea2ae1** : ta navigation, la réparation du démarrage et « Plan senden » dedans. Plus aucun lot neuf. Reste Chromium, la chaîne LAUF-4, et le contrôle de RECETTE clés éteintes contre ta 0a73c5d7714. Pas encore prête, heure demandée à Z2.

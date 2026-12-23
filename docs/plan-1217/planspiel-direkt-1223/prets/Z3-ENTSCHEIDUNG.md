@@ -49,3 +49,23 @@ Pour les Abläufe qui tournent bien, la carte ne dit pas de « Sonst » exprès.
 - `/entscheidungen` (Administrator, Geschäftsführung, Qualitätsmanagement) montre les décisions du Planspiel : mêmes données ; ce qui coûte une Schicht d'abord (la plus proche en tête), puis le reste par délai. La page d'hier est sous « Bisherige Ansicht ».
 - Lot 8, les mots de la page (`seite/klar.js`) : où, quand, ce qui manque (« Beispielhausen Bf: Helfer fällt morgen aus »), « überfällig seit 07:00 Uhr », aucun code (« für 200 » devient « für Helfer »). Ils sont repris dans `entscheidung/worte.js`, à la main : si la page change, ce fichier est à suivre.
 - **Lots 16 et 18, plus de blocage** (direction, 360, processeur ×4, en alternance avec la version d'avant, 3 passages chacune). La cause était à moi : les Mehrkosten relisaient tout le plan dans la page, et la première liste relisait la semaine. Les deux passent maintenant dans le Worker que la liste a déjà ouvert ; s'il ne démarre pas, la page calcule comme avant. Après l'ouverture, le plus long blocage est de 196 ms (avant : 583 à 812 ms). Première liste 1,3 à 1,9 s (avant : 2,4 à 2,6 s), premier Vorschlag 4,3 à 5,2 s. Textes et montants identiques avant et après sur 15 cas (direction, 21 montants en €) et 12 cas (Qualitätsmanagement, aucun €), au lot 16. **Prix** : à la réouverture, plus de lectures du serveur en arrière-plan (51 au lieu de 34). **Reste** : le Leistungsnachweis de la Schicht n'est pas dans le Fall, donc pas montré ; suite complète du dépôt ; ouverture de la coque (Z4 la prend).
+
+## Lot 26 : une ligne par chose (ordre du Chef, 23.12., 19:40), 20:25
+Branche `c4/h98-entscheidungen-platz-1223` @ d0d8a31a76b (base h98-konto bfb3bda0fd7, ligne de Z0 comprise). Clés inchangées, aucune allumée. App.jsx pas touché.
+Geschäftsführung, 360 × 780, monde inventé, avant → après :
+
+| Écran | Mots, premier écran | Hauteur de page | Choses entières visibles | Hauteur d'une ligne |
+|---|---|---|---|---|
+| Entscheidungen | 108 → 67 | 1896 → 780 px | 0 sur 5 → 5 sur 5 | 48 à 49 px |
+| Abläufe | 54 → 80 | 3079 → 1121 px | 0 sur 8 → 5, puis « Alle zeigen (8) » | 48 à 49 px |
+| Zwilling-Steuerung | 93 → 58 | 1819 → 1038 px | 3 sur 10 → 10 sur 10 | 46 à 48 px |
+
+- Abläufe a plus de mots : avant, le début d'une seule carte remplissait l'écran ; maintenant cinq Abläufe.
+- Rien ne s'ouvre seul. Bis, Sonst, Warum, qui décide, les Wege : dans la feuille ouverte. Déjà décidé, fait aujourd'hui, pas lu : un bloc fermé tout en bas, dont le titre dit « n nicht gelesen ».
+- Essayé à 360 : Alle zeigen, ouvrir, « Anderes Fahrzeug zuordnen » → Fahrzeuge, « 15 warten auf dein Ja » → Mein digitaler Zwilling, la question avant « Alles anhalten », Weitergeben et sa question, Öffnen → Leistungsnachweise.
+- Pièce de Z0 : `ZnEintrag` ne porte que ses propres cas ; mes lignes ont la même forme mais leur code reste dans mes écrans (la feuille contient les Wege, les étapes ou les réglages).
+- Tests : 5 090 réussis, 4 rouges, les mêmes 4 sur la base sans ce lot. Suite complète pas jouée.
+- Pas essayé : production, sombre, 768, vitesse, « Ja » d'un arrêt ou d'une Weitergabe.
+- Images : `captures/zwilling-1223/platz-{ent,abl,reg}-360.png`.
+
+Faux zéros, 1re partie : `c4/zwilling-neu-entscheidung-1223` @ bf79ced13ce ; la suite (Projekte, Lage, Leistungsnachweise) reprend.

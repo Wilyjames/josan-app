@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T19:11:58.131Z",
- "paket": "index-B8932ohT.js",
+ "am": "2026-12-23T19:30:10.016Z",
+ "paket": "index-E54DmLHi.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1806,7 +1806,9 @@
   "20261223661000",
   "20261223661100",
   "20261223661200",
-  "20261223662000"
+  "20261223662000",
+  "20261223662100",
+  "20261223662200"
  ],
  "schalter": {
   "abschluss:lohnkosten_beim_abschluss": "an",
@@ -3095,7 +3097,6 @@
   "ln:projekt_buero_1203": "an",
   "ln:rechnung_aufheben_nr_1206": "an",
   "ln:rechnung_rueckweg": "an",
-  "ln:sakra_aendern": "an",
   "ln:signatur_konto": "an",
   "ln:struktur_1203": "an",
   "ln:versand_spur_1204": "an",
@@ -4194,6 +4195,16 @@
    "am": "2026-12-23T12:37:10.716Z"
   },
   {
+   "name": "backfill",
+   "version": 35,
+   "am": "2026-11-11T23:08:34.320Z"
+  },
+  {
+   "name": "assistent-ki",
+   "version": 7,
+   "am": "2026-11-11T17:02:03.910Z"
+  },
+  {
    "name": "kartenlink",
    "version": 7,
    "am": "2026-12-23T12:36:58.419Z"
@@ -4202,11 +4213,6 @@
    "name": "admin-accounts",
    "version": 34,
    "am": "2026-12-23T15:19:42.688Z"
-  },
-  {
-   "name": "netz-vorschlaege",
-   "version": 15,
-   "am": "2026-12-14T20:15:57.840Z"
   },
   {
    "name": "tagesbericht-anhang-loeschen",
@@ -4219,24 +4225,19 @@
    "am": "2026-12-14T17:20:18.086Z"
   },
   {
-   "name": "assistent-ki",
-   "version": 7,
-   "am": "2026-11-11T17:02:03.910Z"
-  },
-  {
-   "name": "notify",
-   "version": 22,
-   "am": "2026-12-23T12:37:06.443Z"
-  },
-  {
    "name": "ln-mail",
    "version": 6,
    "am": "2026-12-23T15:19:35.060Z"
   },
   {
-   "name": "backfill",
-   "version": 35,
-   "am": "2026-11-11T23:08:34.320Z"
+   "name": "netz-vorschlaege",
+   "version": 15,
+   "am": "2026-12-14T20:15:57.840Z"
+  },
+  {
+   "name": "notify",
+   "version": 22,
+   "am": "2026-12-23T12:37:06.443Z"
   }
  ]
 }

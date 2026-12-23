@@ -58,7 +58,7 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 
 ## Une ligne par chose (ordre du Chef, 23.12., 19:40), page du Mitarbeiter
 
-- `c4/h98-ma-platz-1223` @ 06bc020b25edf892a7d5a2d086420e7713e9b006, avec la Zeile de Z0 (5f5a57012df) et le retour à l'onglet (fc6e877d2fd).
+- `c4/h98-ma-platz-1223` @ 936f54ffa1b79b56e53b370422dd03f560f58ddf, avec la Zeile de Z0 (5f5a57012df) et le retour à l'onglet (fc6e877d2fd).
 - Image à 360 × 780, avant, après, feuille d'une ligne : `bilder/MA-1-PLATZ-360.jpg`.
 
 | 360 × 780, compte Bruno | avant | après |
@@ -71,3 +71,13 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 - Rien ne se perd : le détail d'une ligne est dans sa feuille ; « Was das Büro für dich macht », « Nicht gelesen » et « Alles, was über dich läuft » sont fermés tout en bas.
 - Vu : 320, 360, 390, 768, 1440 sans débordement ; à 360, la feuille s'ouvre, se ferme au Retour et à Échap, son bouton et celui de la ligne mènent à la Fahrgemeinschaft.
 - **Pas vu :** plus de cinq choses à la fois et la ligne « Nicht gelesen » (bancs seulement), un vrai téléphone.
+- Même tête : « Ist-Zeit eintragen · 18.12. » ouvre la Schicht de ce jour, saisie ouverte (vu à 360). Reste : le même geste dans l'ancienne vue « Alles, was über dich läuft » ouvre la semaine du jour.
+
+## Série large sur la réunion 15ca5eec40d
+
+- 16 parties sur 16, comparées à la base 58e6160136e. Un rouge venait de moi (style en ligne dans Plan.jsx) : corrigé par `c4/ma-plan-px-1223` @ 729fa9a278ca6ce2d01c78d9a0bacfcb4d5edff6, à poser sur `c4/app-gesamt-next-1223`.
+- r355 ⑧ ne peut pas tourner ici ; register-spalten ⑦ et namen-releve-1219 : rouges dans la série, verts rejoués seuls. Tous les autres rouges sont dans la base.
+
+## Deux restes de MA-RECETTE (réunion 15ca5eec40d jugée BON)
+
+- `c4/ma-plan-px-1223` @ 1f61ff82422edda3c77fad0e4981759a5c5136bd : « Leistungsnachweise offen » ouvre la Schicht sur son Leistungsnachweis (avant : tout en haut ; vu à 360) ; « Einsatzleitung prüft deine Zeit · seit heute » passe à la ligne au lieu de toucher le bord (vu à 320, 360, 1440).
