@@ -74,7 +74,7 @@ describe("NUIT 21.11 · T02 (n°179) — Schaden d'un mois clos : accepté avec 
     });
   it("l'écran : après l'envoi, il montre l'avertissement quand la porte le rend (toast « warn »)", () => {
     const q = readFileSync(fileURLToPath(new URL("../../modules/fuhrpark/components/SchadenMelden.jsx", import.meta.url)), "utf8");
-    expect(q).toMatch(/const r = await schadenMeldenOderWarten\(/);   // MA-TELEFON 23.12 : la même porte, avec la file hors ligne (schadenWarten.js)
+    expect(q).toMatch(/const r = await schadenWarten\.sendenOderWarten\(/);   // MA-TELEFON 23.12 : la même porte, avec la file hors ligne (schadenWarten.js)
     expect(readFileSync(fileURLToPath(new URL("../../modules/fuhrpark/schadenWarten.js", import.meta.url)), "utf8")).toMatch(/fuhrparkRepository\.schadenMelden\(args\)/);
     expect(q).toMatch(/r && r\.monatGeschlossen \? " · " \+ tt\(SCHADEN_TEXTE\.monatZu\)/);
     expect(q).toMatch(/\(fa\.ohneNetz \|\| \(r && r\.monatGeschlossen\)\) \? "warn" : undefined/);

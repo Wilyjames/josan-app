@@ -73,7 +73,7 @@ describe("NUIT 21.11 · n°159 — cloche Unterkunft → ancre « mitarbeiter-un
 
   it("l'écran : le clic de la cloche appelle le défilement APRÈS l'onglet, sans rien attendre ; le bloc porte l'ancre", () => {
     const A = fs.readFileSync("src/legacy/App.jsx", "utf8");
-    expect(A).toContain("setTab(maZielTab(z));{const ts=maTeamStart(z);if(ts)setTeamZiel(ts);}fzZielMerken(z);maAnkerSpringen(maZielAnker(z));");
+    expect(A).toContain("setTab(maZielTab(z));{const ts=maTeamStart(z,n);if(ts)setTeamZiel(ts);}fzZielMerken(z);maAnkerSpringen(maZielAnker(z));");
     expect(A).toContain('import { maZielAnker, maAnkerSpringen } from "../modules/notifications/maZiel.js";');
     expect(A).toContain('data-anker="mitarbeiter-unterkunft"');
     expect(fs.readFileSync("src/modules/ma-profil/ProfilMaquette.jsx", "utf8")).toContain('data-anker="mitarbeiter-unterkunft"');

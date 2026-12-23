@@ -29,6 +29,7 @@
 //  libellés d'écran.
 // ============================================================
 import { SEITE } from "./blattPlan.js";
+import { druckText } from "./druckText.js";
 import { kmSpanne, kmText } from "./schema.js";
 import { PARAMETER } from "./regelwerk.js";
 import { PARAMETER_WEITERE } from "./weitereProjektierungen.js";
@@ -43,40 +44,7 @@ import { ENTWURF, FUSS, ROLLE_PLANER, ROLLE_PRUEFER, ROLLE_SICHERUNGSAUFSICHT, S
 //  1. Le texte que la police standard sait écrire
 // ─────────────────────────────────────────────────────────────────────
 
-/** Les signes de WinAnsi au-delà du Latin-1 (0x80 à 0x9F du codage). */
-const WINANSI_OBEN = "€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ";
-const ERSATZ = Object.freeze({
-  "→": "->", "←": "<-", "↔": "<->", "≤": "<=", "≥": ">=", "≈": "ca.", "−": "-", "‐": "-", "‑": "-", "‒": "-", "―": "-",
-  "′": "'", "″": "\"", "ł": "l", "Ł": "L", "đ": "d", "Đ": "D", "ı": "i", "ẞ": "SS",
-});
-// Les signes sans largeur, les espaces de toute sorte et les accents combinants : écrits par leur numéro, pour qu'aucun éditeur ne les avale.
-const bereich = (...paare) => new RegExp(`[${paare.map(([von, bis]) => `\\u{${von.toString(16)}}-\\u{${bis.toString(16)}}`).join("")}]`, "gu");
-const UNSICHTBAR = bereich([0xAD, 0xAD], [0x200B, 0x200F], [0x2060, 0x2060], [0xFE0E, 0xFE0F], [0xFEFF, 0xFEFF]);
-const LEERRAUM = bereich([0x09, 0x0D], [0x1680, 0x1680], [0x2000, 0x200A], [0x2028, 0x2029], [0x202F, 0x202F], [0x205F, 0x205F], [0x3000, 0x3000]);
-const AKZENTE = bereich([0x300, 0x36F]);
-const schreibbar = (zeichen) => {
-  const c = zeichen.codePointAt(0);
-  return (c >= 0x20 && c <= 0x7E) || (c >= 0xA0 && c <= 0xFF) || WINANSI_OBEN.includes(zeichen);
-};
-
-/**
- * La police standard de pdf-lib ne connaît que WinAnsi : un signe hors de
- * ce jeu fait échouer la page entière. `druckbar` de `blatt.js` le remplace
- * par « ? » ; ici un NOM doit rester lisible (le journal dit qui a
- * acquitté) : une lettre accentuée hors Latin-1 garde sa lettre de base
- * (« Ş » → « S », « ł » → « l »), et seul ce qui n'a aucune lettre de base
- * (un pictogramme, une autre écriture) devient « ? ».
- */
-export function druckText(text) {
-  let aus = "";
-  for (const zeichen of String(text ?? "").normalize("NFC").replace(UNSICHTBAR, "").replace(LEERRAUM, " ")) {
-    if (schreibbar(zeichen)) { aus += zeichen; continue; }
-    if (ERSATZ[zeichen] != null) { aus += ERSATZ[zeichen]; continue; }
-    const basis = zeichen.normalize("NFKD").replace(AKZENTE, "");
-    aus += basis && [...basis].every(schreibbar) ? basis : "?";
-  }
-  return aus;
-}
+export { druckText };
 
 // ─────────────────────────────────────────────────────────────────────
 //  2. Les outils de mise en page
@@ -311,7 +279,7 @@ export const W = Object.freeze({
   D_FIRMA: "Sicherungsunternehmen", D_DATEI: "Datei des Sicherungsplans", D_GEAENDERT: "Dossier zuletzt geändert", D_ERZEUGT: "PDF erzeugt am",
   D_FREIE_STRECKE: "Freie Strecke",
   D_ZUR_PRUEFUNG: "zur Planprüfung gegeben am", D_GEPRUEFT_AM: "geprüft am", D_NICHT_GEPRUEFT: "noch nicht geprüft", D_PRUEFER_OFFEN: "Bestätigung durch Unterschrift (siehe Unterschriften)",
-  D_INHALT: "Inhalt", D_SEITE: "Seite", D_SEITEN: "Seiten", D_NICHT_ENTHALTEN: "Nicht enthalten",
+  D_INHALT: "Inhalt", D_SEITE: "Seite", D_SEITEN: "Seiten", D_NICHT_ENTHALTEN: "Nicht enthalten", D_WEITERE: "… gekürzt, vollständig in Tabelle 3.1 oder im Sicherungsplan",
   D_FESTGESCHRIEBEN: "Die Berechnung ist seit der Planprüfung festgeschrieben: Ausgegeben wird, was geprüft wurde.",
   D_ENTWURF: "Dieses Dossier ist nicht geprüft. Die Berechnung kann sich bis zur Planprüfung noch ändern.",
   D_VOLLSTAENDIG: "Die Planung ist abgeschlossen: Alle Hinweise sind geklärt oder quittiert. Die Planprüfung bestätigt der Planprüfer mit seiner Unterschrift.",
@@ -517,7 +485,8 @@ export function ortText(modell) {
 }
 
 /**
- * La page de garde. Toujours une seule page : ce qui ne tient pas est coupé et signalé.
+ * La page de garde. Toujours une seule page : l'écriture se resserre, et si cela ne suffit pas c'est la liste
+ * des voies (complète en Tabelle 3.1) qui est abrégée, en le disant. Aucune ligne ne disparaît.
  * @param {{teile:Array<{titel:string, seite:number, seiten:number}>, fehlend:Array<{titel:string, grund:string}>}} inhalt
  */
 export function deckblattSeiten(ctx, messen, inhalt) {
@@ -545,13 +514,23 @@ export function deckblattSeiten(ctx, messen, inhalt) {
   ];
   const UNTEN = 520;
   let y = 146;
-  for (const [label, wert] of zeilen) {
-    const rechts = umbruch(wert == null || wert === "" ? STRICH : wert, 262, 8.5, true, messen);
-    const h = rechts.length * 11 + 3;
-    if (y + h > UNTEN) { z.ueberlaeufe.push({ feld: label, text: String(wert ?? "") }); continue; }
-    z.text(label, 40, y + 8.5, { size: 8.5, farbe: "dunkelgrau", max: 128, feld: label });
-    rechts.forEach((s, i) => z.text(s, 172, y + 8.5 + i * 11, { size: 8.5, fett: true }));
-    y += h;
+  const gesetzt = (g) => zeilen.map(([label, wert]) => ({ label, wert, rechts: umbruch(wert == null || wert === "" ? STRICH : wert, 262, g, true, messen) }));
+  const hoehe = (liste, g) => liste.reduce((s, r) => s + r.rechts.length * g * 1.3 + g * 0.35, 0);
+  let groesse = 8.5;
+  let block = gesetzt(groesse);
+  while (groesse > 6 && y + hoehe(block, groesse) > UNTEN) { groesse -= 0.5; block = gesetzt(groesse); }
+  // Encore trop long : le bloc le plus haut cède ses dernières lignes, et le dit.
+  while (y + hoehe(block, groesse) > UNTEN) {
+    const lang = block.reduce((a, b) => (b.rechts.length > a.rechts.length ? b : a));
+    if (lang.rechts.length < 3) break;
+    if (!lang.gekuerzt) z.ueberlaeufe.push({ feld: lang.label, text: String(lang.wert ?? "") });
+    lang.rechts = [...lang.rechts.slice(0, -2), W.D_WEITERE];
+    lang.gekuerzt = true;
+  }
+  for (const { label, rechts } of block) {
+    z.text(label, 40, y + groesse, { size: groesse, farbe: "dunkelgrau", max: 128, feld: label });
+    rechts.forEach((s, i) => z.text(s, 172, y + groesse + i * groesse * 1.3, { size: groesse, fett: true }));
+    y += rechts.length * groesse * 1.3 + groesse * 0.35;
   }
 
   // ── Sommaire ──
@@ -573,11 +552,15 @@ export function deckblattSeiten(ctx, messen, inhalt) {
     iy += 8;
     z.text(W.D_NICHT_ENTHALTEN, X + 6, iy, { size: 8, fett: true, farbe: "dunkelgrau" });
     iy += 12;
-    for (const f of inhalt.fehlend) {
-      const zeilenF = umbruch(`${f.titel}: ${f.grund}`, B - 12, 7.5, false, messen);
-      if (iy + zeilenF.length * 9.5 > 516) { z.ueberlaeufe.push({ feld: "nicht_enthalten", text: f.titel }); continue; }
-      zeilenF.forEach((s, i) => z.text(s, X + 6, iy + i * 9.5, { size: 7.5, farbe: "dunkelgrau" }));
-      iy += zeilenF.length * 9.5 + 2;
+    // Tout ce qui manque au dossier est nommé : l'écriture se resserre avant qu'une ligne ne sorte du cadre.
+    const listeF = (g) => inhalt.fehlend.map((f) => umbruch(`${f.titel}: ${f.grund}`, B - 12, g, false, messen));
+    const hoeheF = (g) => listeF(g).reduce((s, r) => s + r.length * g * 1.27 + 2, 0);
+    let gF = 7.5;
+    while (gF > 5 && iy + hoeheF(gF) > 518) gF -= 0.5;
+    for (const [k, zeilenF] of listeF(gF).entries()) {
+      if (iy + zeilenF.length * gF * 1.27 > 520) { z.ueberlaeufe.push({ feld: "nicht_enthalten", text: inhalt.fehlend[k].titel }); continue; }
+      zeilenF.forEach((s, i) => z.text(s, X + 6, iy + i * gF * 1.27, { size: gF, farbe: "dunkelgrau" }));
+      iy += zeilenF.length * gF * 1.27 + 2;
     }
   }
 
@@ -663,7 +646,7 @@ export function warnsystemSeiten(ctx, messen) {
         wg.nachAufstellregel != null && wg.nachAufstellregel !== wg.gesamt ? `${W.S_AUFSTELLREGEL} ${wg.nachAufstellregel}` : null,
       ].filter(Boolean).join(" · ")],
       ...(s.einschaltstellen || []).map((e) => [`${W.S_EINSCHALTSTELLE} ${e.seite === "links" ? W.LINKS : W.RECHTS}`, "1", [
-        e.km != null ? `km ${kmText(e.km)}` : null, e.entfernungZurZentraleM != null ? `${W.S_BIS_ZENTRALE} ${Math.round(e.entfernungZurZentraleM)} m` : null,
+        e.km != null ? `km ${kmText(e.km)}` : null, e.entfernungZurZentraleM != null ? `${W.S_BIS_ZENTRALE}${e.entfernungHoechstens ? " höchstens" : ""} ${Math.round(e.entfernungZurZentraleM)} m` : null,
       ].filter(Boolean).join(" · ")]),
       s.handschalter > 0 ? [W.S_HANDSCHALTER, zahl(s.handschalter), ""] : null,
       technisch ? [W.S_DETEKTOREN, zahl(s.detektoren), s.detektor || W.S_DETEKTOR_OFFEN] : null,

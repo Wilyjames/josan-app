@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { feiertageJahr, feiertagHinzufuegen, feiertagEntfernen, feiertagJahrZuruecksetzen } from "../../../lib/feiertagListe.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211 Lohn
+import { feiertagAenderungSchreiben } from "../feiertagSchreiben.js";
 
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const deDatum = (iso) => `${WT[new Date(iso + "T00:00:00").getDay()]} ${iso.slice(8)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`;
@@ -17,16 +18,24 @@ export default function FeiertageListe({ sd, setStammdaten, darf = true, toast =
   const [name, setName] = useState("");
   const [fehler, setFehler] = useState("");
   const { eigen, tage } = feiertageJahr(sd, jahr);
-  const anwenden = (r, was, vorher, nachher) => {
+  const [laeuft, setLaeuft] = useState(false);
+  // 23.12.2026 (P7-LOHN) : ① un jour d'un mois CLOS ne change plus d'ici (même refus que « Zuschlagssätze », juste au-dessus) ;
+  // ② le succès et la trace attendent l'écriture (`setStammdaten` rend `false` quand le serveur refuse).
+  const anwenden = async (r, was, vorher, nachher) => {
+    if (laeuft) return false;
     if (!r || r.fehler) { setFehler(tt((r && r.fehler) || "Nicht gespeichert")); return false; }
     setFehler(""); if (r.sd === sd) return true;
-    setStammdaten(r.sd);
+    setLaeuft(true);
+    try {
+      const f = await feiertagAenderungSchreiben({ alt: sd, neu: r.sd, jahr, setStammdaten });
+      if (f) { setFehler(f); return false; }
+    } finally { setLaeuft(false); }
     if (journal) journal("feiertag_liste_geaendert", { regel: "Feiertage", jahr }, vorher, nachher);
     if (toast) toast(was);
     return true;
   };
-  const hinzu = () => {
-    if (anwenden(feiertagHinzufuegen(sd, datum, name), `${tt("Feiertag hinzugefügt")} · ${anzeigeTag(datum)}`, "—", `${datum} ${name}`.trim())) { setDatum(""); setName(""); }
+  const hinzu = async () => {
+    if (await anwenden(feiertagHinzufuegen(sd, datum, name), `${tt("Feiertag hinzugefügt")} · ${anzeigeTag(datum)}`, "—", `${datum} ${name}`.trim())) { setDatum(""); setName(""); }
   };
   return (
     <section className="sec" data-testid="lohn-feiertage" data-anker="lohn-feiertage">
@@ -43,7 +52,7 @@ export default function FeiertageListe({ sd, setStammdaten, darf = true, toast =
         </div>
         {/* hotfix CSS 24.11 : sur un écran large, « Entfernen » partait à 1 500 px du nom et le formulaire s'étirait en trois
             colonnes égales. La liste et le formulaire tiennent dans 760 px ; date | nom | bouton en colonnes fixes. */}
-        <fieldset disabled={!darf} style={{ border: 0, padding: 0, margin: 0, minWidth: 0, maxWidth: 760 }}>
+        <fieldset disabled={!darf || laeuft} style={{ border: 0, padding: 0, margin: 0, minWidth: 0, maxWidth: 760 }}>
           <ul style={{ listStyle: "none", padding: 0, margin: "10px 0 0", display: "flex", flexDirection: "column" }} data-testid="lohn-feiertage-liste">
             {tage.map((t) => (
               <li key={t.datum} data-testid={`lohn-feiertag-${t.datum}`} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "center", columnGap: 12, padding: "5px 0", borderBottom: "1px solid var(--bd-soft, rgba(0,0,0,.08))" }}>

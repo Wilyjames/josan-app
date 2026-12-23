@@ -73,7 +73,7 @@ function kopierBank(quelle, { doppelt = false } = {}) {
     setData: (fn) => { const avant = d; d = fn(avant); if (doppelt) d = fn(avant); },
     setWi: () => {}, weekTagFor, revDate, dateLabel, clean, sperrText, logEreignis: async () => {},
     kopieDurchDieTuer, wocheMitNeuenSids, zeilenIdsVergeben, reihenfolgeFuerKopie, kontingentWocheSperre,
-    kopierRef: { current: null }, JAHR_MIN: 2000, JAHR_MAX: 2099, tt: (x) => x,
+    kopierRef: { current: null }, verankerRef: { current: null }, JAHR_MIN: 2000, JAHR_MAX: 2099, tt: (x) => x,
     toast: (m, a) => toasts.push([String(m).split(" · ")[0], a || null]),
     persistAll: (nd, nur) => { persiste.push({ wochen: nd.weeks.map((w) => w.tag), nur: nur || null }); return Promise.resolve(); },
     ...(quelle === "alt" ? {} : { tranche1Fix: fix }),

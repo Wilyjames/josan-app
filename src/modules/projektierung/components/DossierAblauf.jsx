@@ -31,13 +31,13 @@
 //  celui des champs en cours de frappe.
 // ============================================================
 import { lageplanAnlage } from "../blattLageplan.js";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { pdfZeigen } from "../ergebnis.js";   // MOBIL-B : la porte de sortie commune
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
 import {
   HINWEIS_ART, KORREKTUR_FELDER, ZUSTAND, alsExportiertMarkieren, blattOptionen, hinweiseVon, korrigieren,
-  neueVersion, offenVorPruefung, planVon, planende, pruefungAbschliessen, quittieren, quittungZuruecknehmen, versionLesen, versionenVon,
+  hatGeplant, neueVersion, offenVorPruefung, planVon, planende, pruefungAbschliessen, quittieren, quittungZuruecknehmen, versionLesen, versionenVon,
   zurPruefungGeben, zurueckInEntwurf, pruefPersonSetzen,
 } from "../dossier.js";
 import { prueferPersonAn } from "../schalter.js"; import { pruefKandidatenLesen } from "../pruefKonten.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { DROLE_LABEL } from "../../../lib/roles.js";   // F3 C19 (30.11) : le compte qui contrôle, nommé à la remise
@@ -185,7 +185,7 @@ export function gleisName(schluessel) {
  *  Ce n'est qu'un affichage : c'est `pruefungAbschliessen` qui tranche. */
 export function pruefRolle(dossier, akteur) {
   if (!akteur || !akteur.id) return ROLLE.OHNE_KONTO;
-  return planende(dossier).some((p) => String(p.id) === String(akteur.id)) ? ROLLE.PLANER : ROLLE.ZWEITE_PERSON;
+  return hatGeplant(dossier, akteur) ? ROLLE.PLANER : ROLLE.ZWEITE_PERSON;
 }
 
 /**
@@ -291,7 +291,8 @@ export function ablaufAnsicht(dossier, akteur, haus) {
 
 const jetzt = () => new Date().toISOString();
 /** Le champ d'un élément non repris : libellé d'une saisie de voie, d'un paramètre ou d'un réglage. */
-const uebernahmeFeldWort = (feld) => (FELD_WORT.find(([f]) => f === feld) || [])[1] || PARAMETER_WORT[feld] || ANGABE_WORT[feld] || feld;
+const FORMULAR_WORT = { kopf: "Kopf des Sicherungsplans", abschnitte1: "Abschnitt 1", texte: "Texte 2.10 bis 2.16" };
+const uebernahmeFeldWort = (feld) => FORMULAR_WORT[feld] || (FELD_WORT.find(([f]) => f === feld) || [])[1] || PARAMETER_WORT[feld] || ANGABE_WORT[feld] || feld;
 /** La cible d'une alerte, la voie dite en clair plutôt que par sa clé. */
 function bezugText(h) {
   const g = h.gleis ? gleisName(h.gleis) : null;
@@ -312,7 +313,7 @@ export default function DossierAblauf(props) {
   return <Ablauf {...props} />;
 }
 
-function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null, zielVon = null, onHinweisZiel = null, fokusGleis = null, onAngaben = null }) {
+function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null, zielVon = null, onHinweisZiel = null, fokusGleis = null, onAngaben = null, hausGelesen = true, onHausNeuLesen = null }) {
   // Arrivée par le bouton d'un Hinweis : la saisie de la voie visée se montre et prend le curseur.
   useEffect(() => {
     if (!fokusGleis || !fokusGleis.gleis || typeof document === "undefined") return;
@@ -348,9 +349,14 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null, 
   const inPruefung = zustand === ZUSTAND.ZUR_PRUEFUNG;
   const kontrolliert = zustand === ZUSTAND.GEPRUEFT || zustand === ZUSTAND.EXPORTIERT;
   const bearbeitbar = imEntwurf || korrekturOffen;
-  const darfPruefen = rolle === ROLLE.ZWEITE_PERSON;
-  const pruefSperre = rolle === ROLLE.PLANER ? fehlerSatz(REFUS.SELBST) : fehlerSatz(REFUS.AKTEUR);
+  // Le contrôle FIGE le calcul : sans les Rechenregeln de la maison, il figerait des valeurs standard, parfois moins sûres.
+  const darfPruefen = rolle === ROLLE.ZWEITE_PERSON && hausGelesen;
+  const pruefSperre = rolle === ROLLE.ZWEITE_PERSON && !hausGelesen ? "Die Rechenregeln des Hauses sind noch nicht gelesen. Ohne sie wird keine Planprüfung bestätigt."
+    : rolle === ROLLE.PLANER ? fehlerSatz(REFUS.SELBST) : fehlerSatz(REFUS.AKTEUR);
 
+  // `blattOeffnen` attend la feuille : le dossier d'alors peut avoir changé.
+  const dossierJetzt = useRef(dossier);
+  useEffect(() => { dossierJetzt.current = dossier; }, [dossier]);
   const melden = (satz) => { setMeldung(satz); if (toast) toast(tt(satz)); };
   /** Un geste a rendu `{ dossier }` ou `{ fehler }` : l'un part au parent, l'autre se dit. */
   function anwenden(ergebnis) {
@@ -388,6 +394,7 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null, 
     if (anwenden(neueVersion(dossier, { akteur, zeit: jetzt(), grund }))) setGrund("");
   }
   function pruefen(ergebnis) {
+    if (ergebnis === "geprueft" && !darfPruefen) { melden(pruefSperre); return; }
     if (anwenden(pruefungAbschliessen(dossier, { akteur, zeit: jetzt(), ergebnis, grund }, optionen))) setGrund("");
   }
 
@@ -401,7 +408,7 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null, 
       const lageplan = { planBytes, anlage: lageplanAnlage(dossier.modell, (dossier.zeichnungen || {})[0]), zeichnungen: dossier.zeichnungen || null };
       const { bytes, ueberlaeufe } = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben(dossier, firma, haus), handschalter: (dossier.optionen || {}).handschalter, werte: (plan.regelwerk || {}).werte, lageplan });
       pdfZeigen(bytes, `Projektierungsblatt-${dossier.nummer || "Sicherungsplan"}.pdf`);   // MOBIL-B : la porte de sortie commune (lib/dateiAusgabe.js) — plus de window.open après un await
-      if (ausgabe && !anwenden(alsExportiertMarkieren(dossier, { akteur, zeit: jetzt() }))) return;
+      if (ausgabe && !anwenden(alsExportiertMarkieren(dossierJetzt.current, { akteur, zeit: jetzt() }))) return;
       if (ueberlaeufe.length) melden(fehlerSatz(REFUS.UEBERLAUF));
     } catch {
       melden(fehlerSatz(REFUS.BLATT));
@@ -446,15 +453,17 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null, 
 
           {inPruefung && darfPruefen && <div className="hint" data-anker="projektierung-dossier-pruefhinweis">
             {tt("Bitte Berechnung und Hinweise prüfen, dann bestätigen oder mit Grund an den Planer zurückgeben.")}</div>}
-          {inPruefung && !darfPruefen && <div className="hint" data-anker="projektierung-dossier-wartet">
+          {inPruefung && !darfPruefen && rolle !== ROLLE.ZWEITE_PERSON && <div className="hint" data-anker="projektierung-dossier-wartet">
             {tt("Das Dossier wartet auf die Planprüfung durch eine zweite Person.")}{" "}{tt(pruefSperre)}</div>}
+          {inPruefung && rolle === ROLLE.ZWEITE_PERSON && !hausGelesen && <div className="hint" data-anker="projektierung-dossier-haus-fehlt"><b>{tt(pruefSperre)}</b>{" "}
+            {onHausNeuLesen && <button type="button" className="linkbtn no-print" data-anker="projektierung-dossier-haus-neu-lesen" onClick={onHausNeuLesen}>{tt("Erneut lesen")}</button>}</div>}
           {inPruefung && <div className="no-print" data-anker="projektierung-dossier-pruefung">
-            {darfPruefen && <label>{tt("Grund der Rückgabe")}
+            {rolle === ROLLE.ZWEITE_PERSON && <label>{tt("Grund der Rückgabe")}
               <textarea className="inp ta" data-anker="projektierung-dossier-grund" value={grund} onChange={(e) => setGrund(e.target.value)} /></label>}
             <button className="btn-dark" data-anker="projektierung-dossier-pruefen" disabled={!darfPruefen} title={darfPruefen ? undefined : tt(pruefSperre)}
               onClick={() => pruefen("geprueft")}>{tt("Planprüfung bestätigen")}</button>{" "}
-            <button className="btn-ghost" data-anker="projektierung-dossier-zurueck" disabled={!darfPruefen || !grund.trim()}
-              title={darfPruefen ? tt(fehlerSatz(REFUS.GRUND)) : tt(pruefSperre)} onClick={() => pruefen("zurueck")}>{tt("Zurück an den Planer")}</button>
+            <button className="btn-ghost" data-anker="projektierung-dossier-zurueck" disabled={rolle !== ROLLE.ZWEITE_PERSON || !grund.trim()}
+              title={rolle === ROLLE.ZWEITE_PERSON ? tt(fehlerSatz(REFUS.GRUND)) : tt(pruefSperre)} onClick={() => pruefen("zurueck")}>{tt("Zurück an den Planer")}</button>
             {rolle === ROLLE.PLANER && <div data-anker="projektierung-dossier-zurueckholen-rahmen">
               <label>{tt("Grund für das Zurückholen in den Entwurf")}
                 <textarea className="inp ta" data-anker="projektierung-dossier-zurueckholen-grund" value={grund} onChange={(e) => setGrund(e.target.value)} /></label>

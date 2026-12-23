@@ -86,13 +86,13 @@ describe("⑥ les Nachtrag-Kandidaten sous AN", () => {
   it("un pool dépassé = UN candidat, Σ Ist des fonctions du groupe contre le pool, prix du LV", () => {
     _readFromFuerBank(AN);
     const k = nachtragKandidaten({ projekt: projektLv(), ist: { stunden: { "150": 10000, "300": 4000, "100": 8000, "325": 700 } }, katalogKunde: {} });
-    expect(k).toEqual([{ ref: "sp:01.01", typ: "stunden", typLabel: expect.any(String), betreff: "Pool 01.01 Sicherungsaufsicht (150 SA, 300 SAS): 14000 h geleistet, 13750 h vereinbart", menge: 250, einheit: "h", betrag: 6500, detail: "" }]);
+    expect(k).toEqual([{ ref: "sp:01.01", typ: "stunden", typLabel: expect.any(String), betreff: "Pool 01.01 Sicherungsaufsicht (150 SA, 300 SAS): 14.000 h geleistet, 13.750 h vereinbart", menge: 250, einheit: "h", betrag: 6500, detail: "" }]);
   });
   it("chaque fonction seule sous le pool, mais le groupe au-dessus → le candidat du groupe (code par code, aucun)", () => {
     _readFromFuerBank(AN);
     const k = nachtragKandidaten({ projekt: projektLv(), ist: { stunden: { "100": 3000, "325": 3000, "350": 2000, "375": 1000 } } });
     expect(k.map((x) => x.ref)).toEqual(["sp:01.02"]);
-    expect(k[0].betreff).toBe("Pool 01.02 Sicherungspersonal (100 SI, 325 BÜP, 350 HBÜP, 375 HIB): 9000 h geleistet, 8750 h vereinbart");
+    expect(k[0].betreff).toBe("Pool 01.02 Sicherungspersonal (100 SI, 325 BÜP, 350 HBÜP, 375 HIB): 9.000 h geleistet, 8.750 h vereinbart");
     expect(k[0].betrag).toBe(250 * 25);
   });
   it("Ist sans position → funktion_fremd, texte d'hier, prix du projet puis du catalogue ; BAE → rien", () => {

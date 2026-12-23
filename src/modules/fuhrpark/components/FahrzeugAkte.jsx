@@ -15,13 +15,13 @@
 import { useMemo, useState } from "react"; import { fzI, fzS, fzSec } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
 import { useQuery } from "@tanstack/react-query";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { dossierAuditAn } from "../../../lib/dossierAudit1219.js";
-import { berlinTag } from "../../../lib/dates.js";
+import { berlinTag, heuteIso } from "../../../lib/dates.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 import { datumDe } from "../../unterkunft/logic.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
-import { fahrtenJeFahrzeug, fahrzeugNutzungssperre, fahrzeugWarnung } from "../logic.js";
+import { fahrtenJeFahrzeug, fahrzeugNutzungssperre, fahrzeugWarnung, befristetZugeordnet } from "../logic.js";
 import {
   fahrzeugAkteAn, letzteBewegung, haltePerioden, fahrtenbuch, halterAbweichung, dauerText, zeitText,
   akteChronik, CHRONIK_TYPEN, planGegenIst, papierProtokolle, artWort, artIkon,
@@ -76,11 +76,11 @@ export function FahrzeugAkteSheet({ fahrzeug: f, fp, data, maName = (id) => id, 
   const plan = planGegenIst({ fahrzeugId: f.id, fahrten, protokolle: fp.protokolle }).slice(0, 12);
   const pannen = (fp.ereignisse || []).filter((e) => e && e.fahrzeugId === f.id && !e.deletedAt && e.typ === "panne" && e.status !== "erledigt");
   const alarme = [fahrzeugNutzungssperre(f), fahrzeugWarnung(f), abw && abw.text, pannen.length ? `${pannen.length} offene Panne(n)` : null].filter(Boolean);
-  const oeffne = (x) => setOffen(x);
+  const oeffne = (x) => setOffen(x); const befristet = befristetZugeordnet(fp.zuordnungen, f, heuteIso());   // A4 23.12
   return (
     <Modal titel={`${fzS("🗂")}${f.kennzeichen}${f.name ? " · " + f.name : ""}`} onClose={onClose} breit>
       <div className="fz-akte-kopf" data-anker="fp.akte" data-id={f.id}>
-        <div className="fz-akte-kachel"><span>{tt("Fahrer laut Fuhrpark")}</span><b>{f.mitarbeiterId ? maName(f.mitarbeiterId) || "—" : tt("frei")}</b></div>
+        <div className="fz-akte-kachel"><span>{tt("Fahrer laut Fuhrpark")}</span><b>{f.mitarbeiterId ? maName(f.mitarbeiterId) || "—" : befristet ? tt("kein fester Fahrer") : tt("frei")}</b>{befristet && <small>{tt("bis")} {datumDe(befristet.bis)}: {befristet.name || maName(befristet.maId) || tt("eine Person")}</small>}</div>
         <div className="fz-akte-kachel"><span>{tt("Letztes Protokoll")}</span><b>{letzte ? `${tt(artWort(letzte))} · ${letzte.maName || "—"}` : "—"}</b><small>{letzte ? zeitText(letzte.wann) : ""}</small></div>
         <div className="fz-akte-kachel"><span>{tt("Kilometerstand")}</span><b>{letzte && Number.isFinite(+letzte.km) ? `${letzte.km} km` : "—"}</b></div>
         <div className="fz-akte-kachel"><span>{tt("Tankstand")}</span><b>{(letzte && letzte.tank) || "—"}</b></div>

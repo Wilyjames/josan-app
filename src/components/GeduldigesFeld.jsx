@@ -47,8 +47,8 @@
 // ============================================================
 import { useEffect, useId, useRef, useState } from "react";
 import { tt } from "../i18n.js";
-import { feldStart, feldSchritt, vorschlaegeFiltern, istEinsetzen } from "../lib/geduldigesFeld.js";
-import { useEntwurfSicherung } from "../hooks/useEntwurfSicherung.js";
+import { feldStart, feldSchritt, feldHaelt, vorschlaegeFiltern, istEinsetzen } from "../lib/geduldigesFeld.js";
+import { schalterAn } from "../lib/schalterKarte.js"; import { useEntwurfSicherung } from "../hooks/useEntwurfSicherung.js";
 
 export default function GeduldigesFeld({
   value,
@@ -76,7 +76,7 @@ export default function GeduldigesFeld({
 
   // La valeur venue d'ailleurs n'entre que hors frappe (règle du 24.07).
   useEffect(() => {
-    setZustand((z) => (z.extern === extern ? z : feldSchritt(z, { art: "aussen", wert: extern, hatFokus: hatFokus.current || entwurf != null })));
+    setZustand((z) => (z.extern === extern ? z : feldSchritt(z, { art: "aussen", wert: extern, hatFokus: feldHaelt(z, hatFokus.current, feldCursorAn()) || entwurf != null })));
   }, [extern, entwurf]);
 
   // Un pas de la mécanique, et ce qui en SORT : une écriture neuve part au
@@ -153,3 +153,6 @@ export default function GeduldigesFeld({
     </span>
   );
 }
+// K11 23.12.2026 · fix:feld_cursor_1223 (AUS par défaut) : le curseur posé n'est pas une frappe. Le champ gardait l'ancien texte, et le
+// RENVOYAIT à la sortie par-dessus ce qu'un collègue venait d'écrire, sans un mot. Sous AN il suit le magasin tant que rien n'est tapé.
+function feldCursorAn() { try { return schalterAn("fix:feld_cursor_1223") === true; } catch { return false; } }

@@ -65,7 +65,7 @@ describe("Wortlaut 379 · la liste se range au lieu d'énumérer", () => {
 
   it("l'écran se sert de la règle, et un remplacement s'écrit en « abgerechnet als » (Wortlaut 378)", () => {
     const panel = readFileSync(path.join(process.cwd(), "src", "modules", "einsatzsteuerung", "components", "PlanungsPanel.jsx"), "utf8");
-    expect(panel).toContain("zuTunGruppieren(liste.punkte, { offenArt: ZU_TUN.OFFEN, filter: zuTunFilter })");
+    expect(panel).toContain("zuTunGruppieren(punkteJetzt, { offenArt: ZU_TUN.OFFEN, filter: zuTunFilter })");
     expect(panel).not.toContain("liste.punkte.map((p, i) =>");
     const app = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
     expect(app).toContain('z&&z.art==="tuer"?"abgerechnet":"gemeldet",name)}');

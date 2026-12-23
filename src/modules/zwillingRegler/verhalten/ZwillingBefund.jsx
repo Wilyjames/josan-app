@@ -8,7 +8,7 @@
 //  et ce panneau le dit dans la grammaire de fix 5 (stil.js) : un titre qui dit le fait, des chiffres clés en tuiles,
 //  UNE action principale, puis la liste où chaque ligne porte sa raison en couleur. Trois états soignés :
 //    · un fait à dire  → le panneau entier ;
-//    · rien à dire     → une seule ligne calme (« ruhig »), sans tuiles creuses ;
+//    · rien à dire     → une seule ligne calme (« ruhig »), sans tuiles creuses ; `ruhigOffen` : point orange (il reste une chose à contrôler) ;
 //    · calcul en échec → une ligne sobre qui le dit, l'écran d'hier reste entier (jamais de message technique).
 // ============================================================
 import { Component, useMemo, useState } from "react";
@@ -87,7 +87,7 @@ function Aktion({ a }) {
 
 function Ansicht({ b, anker }) {
   if (!b) return null;
-  if (b.kurz1215) return <EinsatzRuhig b={b} anker={anker} voll={b.ruhig ? (b.ruhigSub ? tt(b.ruhigSub) : null) : <Ansicht b={{ ...b, kurz1215: null, aktion: null }} anker={anker} />} />; if (b.ruhig || (!(b.zeilen || []).length && !(b.zahlen || []).some((z) => z.n))) return <Ruhig anker={anker} ueber={b.ueber} text={b.ruhigText || b.titel} sub={b.ruhigSub || ""} />;
+  if (b.kurz1215) return <EinsatzRuhig b={b} anker={anker} voll={b.ruhig ? (b.ruhigSub ? tt(b.ruhigSub) : null) : <Ansicht b={{ ...b, kurz1215: null, aktion: null }} anker={anker} />} />; if (b.ruhig || (!(b.zeilen || []).length && !(b.zahlen || []).some((z) => z.n))) return <Ruhig anker={anker} ueber={b.ueber} text={b.ruhigText || b.titel} sub={b.ruhigSub || ""} fehler={!!b.ruhigOffen} />;
   return (<EntlastenFalte id={anker} titel={tt(String(b.ueber || "Zwilling").replace(/^Zwilling\s*·\s*/, ""))} kurz={[tt(b.titel || ""), ...(b.zahlen || []).filter((z) => z && z.n).slice(0, 2).map((z) => `${z.n} ${tt(z.text || "")}`)].filter(Boolean).join(" · ")}>{/* hotfix:entlasten_1215 : replié sur son fait (AUS : la section seule) */}
     <section className="zvh no-print" data-anker={anker} aria-label={tt(b.ueber)}>
       <style>{ZVH_CSS + ZVH_RUHIG_CSS}</style>

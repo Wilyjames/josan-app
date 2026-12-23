@@ -42,12 +42,14 @@ export default function MaNkErklaerungen({ me = null, toast = null, nurLesen = f
   if (q.isError) {
     return (
       <section className="card" data-anker="ma.nk-erklaerungen-ungelesen">
-        <h3>{tt("Deine Erklärung ist gefragt")}</h3>
-        <p className="hint" role="alert">{tt("nicht gelesen")}</p>
+        <h3>{tt("Fragen der Qualitätsstelle")}</h3>
+        <p className="hint" role="alert">{tt("Konnte gerade nicht geladen werden. Bitte öffne die Seite später noch einmal.")}</p>
       </section>
     );
   }
   if (!Array.isArray(liste) || !liste.length) return null;
+
+  const offen = liste.some((x) => !x.antwortAm);   // MA-3 (23.12) : tout est répondu — le titre ne réclame plus rien
 
   const senden = async (x) => {
     setLaeuft(x.erklaerungId); setRefus("");
@@ -64,8 +66,8 @@ export default function MaNkErklaerungen({ me = null, toast = null, nurLesen = f
 
   return (
     <section className="card" data-anker="ma.nk-erklaerungen">
-      <h3>{tt("Deine Erklärung ist gefragt")}</h3>
-      <p className="hint">{tt("Das ist keine Sanktion: du erklärst, was du weißt. Die Qualitätsstelle sucht die Ursache, nicht einen Schuldigen.")}</p>
+      <h3>{tt(offen ? "Deine Erklärung ist gefragt" : "Deine Erklärung")}</h3>
+      {offen && <p className="hint">{tt("Das ist keine Sanktion: du erklärst, was du weißt. Die Qualitätsstelle sucht die Ursache, nicht einen Schuldigen.")}</p>}
       {refus ? <p className="hint" role="alert" data-anker="ma.nk-erklaerung-refus">{tt(refus)}</p> : null}
       {liste.map((x) => (
         <div key={x.erklaerungId} className="kf-item" data-anker="ma.nk-erklaerung" data-erklaerung={x.erklaerungId}>

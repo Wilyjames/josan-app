@@ -40,7 +40,7 @@ describe("Vertrag", () => {
 describe("Schalter", () => {
   it("AUS: nichts wird gezeichnet ; jeder Schlüssel öffnet nur sein Ohr", () => {
     expect(fassungEinstellenAn(() => "an")).toBe(false); expect(fassungEinstellenAn(() => { throw new Error("x"); })).toBe(false);
-    const n = (...an) => { const e = handFensterMelden({ a: 1 }, (k) => an.includes(k)); return e ? e.props.children.length ?? 1 : 0; };
+    const n = (...an) => { const e = handFensterMelden({ a: 1 }, (k) => an.includes(k), () => "master"); return e ? e.props.children.length ?? 1 : 0; };
     expect(n()).toBe(0); expect(n(FASSUNG_GESTE_SCHALTER)).toBe(1); expect(n(FASSUNG_GESTE_SCHALTER, FASSUNG_EINSTELLEN_SCHALTER)).toBe(2);
     expect(n(FASSUNG_EINSTELLEN_SCHALTER)).toBe(1); expect(handFenster()).toBe(null); handFensterMelden(null, () => false);
   });

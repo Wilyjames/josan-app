@@ -119,7 +119,7 @@ describe("Décision de la session · « Bist du sicher ? » avant genehmigt / ab
   });
 
   it("elle NOMME le Nachtrag et son MONTANT", () => {
-    expect(fn).toMatch(/text: `\$\{n\.nr\}[\s\S]{0,80}euro\(n\.betrag\)\}`/);
+    expect(fn).toMatch(/text: `\$\{n\.nr\}[\s\S]{0,110}\+n\.betrag > 0 \? euro\(n\.betrag\) : tt\("Betrag fehlt"\)\}`/);   // P1 (23.12.2026) : sans montant, la boîte le dit au lieu de « 0,00 € »
     expect(fn, "le titre exigé par la règle du 04.09").toMatch(/titel: tt\("Bist du sicher\?"\)/);
     expect(fn, "n°145 — l'acte est nommé").toMatch(/okLabel: tt\(AKTION_LABEL\[status\]/);
   });

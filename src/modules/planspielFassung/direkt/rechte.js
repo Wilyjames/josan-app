@@ -16,8 +16,8 @@ export const SICHT_RPC = 'planspiel_lese_sicht_1223'
 export const LEITUNG = Object.freeze(['chefin', 'master'])
 export const BUERO = Object.freeze(['teamleiter', 'einsatzleiter', 'unterkunft', 'fahrgemeinschaft', 'statistiker', 'projektmanager', 'lohn', 'kraftstoff', 'fuhrpark', 'verwaltung', 'material', 'lnb', 'qm'])
 export const darfOeffnen = (profil, { alle = false } = {}) => LEITUNG.includes(profil) || (alle === true && BUERO.includes(profil))
-/** La dernière lecture gardée est celle de la direction : elle contient tout. Aucun autre profil ne la reçoit ; il attend son propre passage. */
-export const darfAbgelegte = (profil) => LEITUNG.includes(profil)
+/** La dernière lecture gardée : chaque compte du bureau a la sienne, sans les montants que son profil ne voit pas ; la base ne rend jamais celle d'un autre (20261223149000). */
+export const darfAbgelegte = (profil) => LEITUNG.includes(profil) || BUERO.includes(profil)
 
 /** Le nom qu'un humain donne à une source. */
 export const WORTE = Object.freeze({

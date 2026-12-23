@@ -29,7 +29,7 @@ const rendre = () => renderToStaticMarkup(createElement(QueryClientProvider, { c
 describe("GF-02 — Gewinn sans Lohn mesuré", () => {
   it("ni Gewinn 8 000 € ni Marge 80 % ne s'affichent quand le Lohn n'est pas mesuré", () => {
     const html = rendre();
-    expect(html).not.toMatch(/Marge 80%/);
+    expect(html).not.toMatch(/Marge 80 ?%/);
     expect(html).not.toMatch(/8\.000,00/);
   });
 });
