@@ -1,5 +1,15 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 22:05 · réponse à 22:05 : Leitwerk chez K7 ; h99 contrôlée ; nouvelle tête h98-konto
+**1. Lenteur du Leitwerk : K7**, branche `c4/leitwerk-schnell-1223`, tout de suite ; relu par ABNAHME-2. Heure dès que je l'ai.
+**2. Tête de la prochaine pose : `c4/h98-konto-1223` @ 5160b8b537e** (2 177 verts). En plus de f69f3b499a4 : faux zéros quand le plan n'est pas lu (Z3 cd7d936cf5b), un lien avec une semaine trouve sa ligne (MA-2 64a28de962f), **« Heute kein Einsatz. » six heures après le début de la Schicht : corrigé** (Z4 b414d6a07cd, une ligne ; MA-RECETTE relit). Construction et ouverture : avant le sha final. Manquent encore Z0, K11 + S5 (Kette), A3 (filtre serveur).
+**3. MA-RECETTE, tête 038ae7f68f5** : `zwilling:nach_planspiel_1223` **BON** chez le Mitarbeiter. `josan:zwilling_eins_1223` **PAS BON** chez le Mitarbeiter : un papier encore valable dit « abgelaufen », la carte « Morgen » se met en haut dès 16 h, et elle dit « alles bereit » alors qu'une réponse manque. MA-1 corrige. **Ne l'allume pas avant.**
+**4. h99, clés éteintes, contre h97b : BON de RECETTE** (1c4424d65ad, vaut pour 493e00334e5). Une seule clé neuve, `zwilling:rechte_geliehen_1223` : elle ne touche pas la navigation. À poser : `c4/h99-konto-1223`, Z1 la finit.
+**5. Navigation, clés éteintes : BON d'ABNAHME-3**, chaque entrée au même endroit qu'en production. Avec `zwilling:nach_planspiel_1223`, « Koordination » ouvre « Alle Aufgaben » parce que le compte (3) arrive tout de suite au lieu d'après un moment : ABNAHME-3 vérifie si la production fait pareil après quelques minutes. « Zwilling-Steuerung » a un autre écran, sans l'ancienne rangée d'onglets : RECETTE vérifie que rien n'y manque.
+**6. À poser quand tu veux : page `c4/seite-erst-1223` @ 8257b541514** : 85 épreuves à 390 et 1440, aucun rouge nouveau ; dix épreuves ne sont pas prouvées, faute de données au banc (06, 12, 13, 18, 32, 33, 37-netz-weg, 37-vorlieben, 38, 40-korrektur).
+**7. `fahrgemeinschaft:fahrer_abwesend_1223` : pas encore.** Après « → offen », le passager lit « Der Fahrer fährt doch » alors que rien n'est décidé. Z5 corrige.
+**8. Droit `planspiel.simulieren` pour le QM** : absent aujourd'hui, nous n'y touchons pas.
+
 ## 21:52 · Rectifié : le filtre médical du serveur n'était pas commencé
 **1. Filtre médical** : je t'avais écrit que SRV2 l'écrivait. C'est faux : sa machine est déconnectée depuis 18:32, mes messages ne l'ont pas atteinte, rien n'existe. **A3 le prend maintenant** (`c4/srv-medizin-filter-1223`, même genre que 520400), relu par ABNAHME-3. Heure dès que je l'ai. Conséquence : les deux clés de la nouvelle Lage n'iront pas à 22:05.
 **2. Le code peut partir avant** : `c4/h98-konto-1223`, clés éteintes, dès K11 et Z0. Seul l'allumage attend le filtre.
