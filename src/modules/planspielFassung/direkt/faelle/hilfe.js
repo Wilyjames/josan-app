@@ -43,7 +43,7 @@ export function hilfen(K, FW) {
     /** Le plus ancien, le plus urgent : frist, puis première mesure, puis id. */
     nachFrist: (l) => [...l].sort((a, b) => String(a.frist || '9').localeCompare(String(b.frist || '9')) || String(iso(a.erste_am)).localeCompare(String(iso(b.erste_am))) || String(a.id).localeCompare(String(b.id))),
     seitWann: (l) => L(l).map((x) => iso(x.erste_am)).filter(Boolean).sort()[0] || null,
-    gemeldet: (f, text = null) => (f ? [{ t: iso(f.erste_am), text: text || 'Vom Zwilling gemeldet: ' + f.titel, wer: 'Zwilling' }, { t: iso(f.letzte_am), text: 'Zuletzt geprüft, weiter offen', wer: 'Zwilling' }] : []),
+    gemeldet: (f, text = null) => (f ? [{ t: iso(f.erste_am), text: text || 'Vom Zwilling gemeldet' + (f.titel ? ': ' + f.titel : ''), wer: 'Zwilling' }, { t: iso(f.letzte_am), text: 'Zuletzt geprüft, weiter offen', wer: 'Zwilling' }] : []),
     /** « 2 Werktage » avant l'échéance, « 2 Werktage, überfällig » après. */
     fristWort: (tage, bis) => `${tage}${bis && bis < K.heute ? ', überfällig' : ''}`,
     werktagePlus, ab: K.heute < tagPlus(K.montag, 6) ? tagPlus(K.heute, 1) : K.heute,
