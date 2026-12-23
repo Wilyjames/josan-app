@@ -30,7 +30,7 @@
 ### Ce qui reste PAS BON
 | Nr. | Quoi | Chez qui | État |
 |---|---|---|---|
-| S1 | Avec `josan:zwilling_eins_1223` : « SiPo-Schein: abgelaufen » alors qu'il vaut jusqu'au 01.01.2027 ; carte « Morgen » au-dessus de « Feierabend » dès 16 h ; « alles bereit » alors qu'une réponse manque | S3-PROFILE, MA-1 | FAIT, revu sur 1ed1ed639a2 (180 vues, 17 gestes ; 01.01. et 02.01.2027 joués). La carte « Morgen » est retirée ; son retour (commit B) reste à juger |
+| S1 | Avec `josan:zwilling_eins_1223` : « SiPo-Schein: abgelaufen » alors qu'il vaut jusqu'au 01.01.2027 ; carte « Morgen » au-dessus de « Feierabend » dès 16 h ; « alles bereit » alors qu'une réponse manque | S3-PROFILE, MA-1 | FAIT, revu sur 1ed1ed639a2 (180 vues, 17 gestes ; 01.01. et 02.01.2027 joués). La carte « Morgen » est revenue sous la Schicht : BON, revu sur e215c3ac999 |
 | S2 | Conducteur absent, après « → offen » : le passager lit « Der Fahrer fährt doch » alors que rien n'est décidé | Z5 | MANQUE |
 | S3 | Wochenplan : le choix « Meine behalten / Die andere behalten » disparaît au rechargement | A1 | FAIT, revu sur 2cccd3ca6e7 |
 
