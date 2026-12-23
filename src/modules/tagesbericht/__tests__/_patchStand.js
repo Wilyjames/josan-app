@@ -146,7 +146,10 @@ function ersetzen(zeilen, bloecke, von, nach, wer, pfad) {
 }
 
 /** L'état des trois fichiers, la base d'hier reconstruite, et la liste des fehler (vide = un des deux états admis). */
-export function patchStand() {
+/** Calculé UNE fois par fichier de banc (23.12) : la même lecture prenait 5 s et se refaisait à chaque appel. Chaque appel reçoit sa copie. */
+let gerechnet = null;
+export function patchStand() { gerechnet = gerechnet || patchStandRechnen(); return structuredClone(gerechnet); }
+function patchStandRechnen() {
   const fehler = [];
   const B = {};
   for (const s of SCHICHTEN) {
