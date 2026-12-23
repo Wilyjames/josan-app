@@ -27,7 +27,7 @@ function werte() {
   if (lv >= 0 && UNGELESEN.has('verlauf')) m = [['Verlauf', NGW, C.gelb]];
   else if (lv >= 0 && typeof VERLAUFK !== 'undefined') m = VERLAUFK.kopf().werte;
   else if (lv >= 0) m = [['Bestätigt', zugesagt(lv), C.mint, '/ ' + GES + ' Schichten'], ['Einträge', NE ? lv + 1 : 0, C.blau, '/ ' + NE], ['Geändert', ZK.pl[lv], C.gelb]];
-  else if (S.modus === 2) { const RW = [['Rechnung', 'läuft …', C.lila]];
+  else if (S.modus === 2) { const RW = S.sim === 0 && UNGELESEN.has('faelle') ? [['Fälle', NGW, C.gelb]] : S.sim === 0 && !hatFall() ? [['Fälle', 'keine', C.mint]] : [['Rechnung', 'läuft …', C.lila]];
     if (S.sim === 0) { const r = RF(), l = opts(), o = l[S.opt] || l[0], gW = typeof NEHMEN !== 'undefined' && NEHMEN.werte ? NEHMEN.werte(S.fall, o, l.indexOf(o)) : null;   /* ist ein Weg übernommen, zählen seine Stunden: zugesagt und gesichert getrennt */
       /* Manche Fälle haben gar keine Stunden (ein Tankbeleg fehlt): Dann steht das da, nicht „nicht gelesen“. */
       m = gW || (!r ? RW : o && o.std == null ? [['Vorschlag', ABC(l.indexOf(o)), C.lila], ['Stunden', 'keine betroffen', C.ink]] : o ? [['Vorschlag', ABC(l.indexOf(o)), C.lila], [o.std - o.si > .04 ? 'Zu retten' : 'Gerettet', std(o.std), o.std ? C.mint : C.rot, r.st ? 'von ' + komma(Math.max(r.st / 60, o.std)) : ''], ['Zugesagt', o.si ? std(o.si) : 'noch nichts', o.si ? C.mint : C.ink]] : [['Vorschlag', 'keiner', C.gelb]]); }
