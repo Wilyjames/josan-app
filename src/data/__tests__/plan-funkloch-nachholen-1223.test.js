@@ -39,6 +39,14 @@ describe("Funkloch · nach dem Neuladen", () => {
     expect(await funklochNachholen(TAG)).toBe("wartet"); expect(await funklochNachholen(TAG)).toBe("wartet"); expect(liegt()).toBe(1); expect(P.planRejeuOffen()).toHaveLength(1);
     faux.rpc.plan_woche_schreiben = gut; expect(await funklochNachholen(TAG)).toBe("gesendet"); expect(liegt()).toBe(0); expect(band()).toBe("");
   });
+  it("(b) 5xx après le rechargement : la saisie repart D'ELLE-MÊME, sans nouvelle lecture ; pendant la panne, la porte garde le statut du serveur", async () => {
+    vi.useFakeTimers(); try {
+      const gut = faux.rpc.plan_woche_schreiben; faux.rpc.plan_woche_schreiben = { __error: { message: "Service Unavailable" }, status: 503 }; lege();
+      expect(await funklochNachholen(TAG)).toBe("wartet"); expect(band()).toContain("wird von selbst gesendet, sobald der Server wieder antwortet"); await vi.advanceTimersByTimeAsync(5100); expect(liegt()).toBe(1);
+      faux.rpc.plan_woche_schreiben = gut; await vi.advanceTimersByTimeAsync(61000); expect(zelle().uhrzeit).toBe("09:00-17:00"); expect(liegt()).toBe(0); expect(band()).toBe("");
+      faux.rpc.plan_woche_lesen = { __error: { message: "Bad Gateway" }, status: 502 }; await expect(P.planungRepository.readWeek(TAG)).rejects.toMatchObject({ status: 502 });
+    } finally { vi.useRealTimers(); }
+  });
   it("(b) refus définitif (droit, mois clos) : la valeur et le motif au bandeau, et seulement alors oubliée", async () => {
     for (const [antwort, wort] of [[{ __error: { message: "Keine Berechtigung, den Wochenplan zu schreiben", code: "42501" }, status: 403 }, "Keine Berechtigung"], [{ __error: { message: "permission denied for function plan_woche_schreiben", code: "42501" }, status: 403 }, "Keine Berechtigung"], [{ __error: { message: "monat_geschlossen", code: "PMZ01" }, status: 400 }, "abgeschlossen"], [{ ok: false, code: "monat_geschlossen", meldung: "Der Monat Oktober 2026 ist abgeschlossen.", gelesen }, "Oktober 2026 ist abgeschlossen"]]) {
       P.planRejeuVerstanden(TAG); faux.rpc.plan_woche_schreiben = antwort; lege(); expect(await funklochNachholen(TAG)).toBe("abgelehnt");
