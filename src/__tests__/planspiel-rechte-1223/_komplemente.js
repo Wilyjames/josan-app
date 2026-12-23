@@ -13,7 +13,7 @@ export const RECHTE_COCKPIT = Object.freeze([
 ]);
 // steuerung.js (Planspiel, onglet « Einstellen »), figé par trois bancs. Clé AUS : simulierenDarf rend ce qu'on lui donne, nurAnsehen aussi.
 export const RECHTE_STEUERUNG = Object.freeze([
-  Object.freeze([' import { NUR_ANSEHEN, nurAnsehen, planspielRechteAn, simulierenDarf } from "../../../../lib/planspielRecht1223.js";', ""]),
+  Object.freeze([' import { NUR_ANSEHEN, nurAnsehen, planspielRechteAn, simulierenDarf } from "../../../../lib/planspielRechtPult1223.js";', ""]),
   Object.freeze(["  if (planspielRechteAn()) return NUR_ANSEHEN; if (!LEITUNG", "  if (!LEITUNG"]),
   Object.freeze(["!warum || simulierenDarf(LEITUNG.includes(profil) && !(g.rechte && Array.isArray(g.rechte.profile) && !g.rechte.profile.includes(profil)));", "!warum || (LEITUNG.includes(profil) && !(g.rechte && Array.isArray(g.rechte.profile) && !g.rechte.profile.includes(profil)));"]),
   Object.freeze(["satz: zeile.warum || nurAnsehen(TEXT.nurLesen)", "satz: zeile.warum || TEXT.nurLesen"]),

@@ -9,7 +9,7 @@
 //   · un Grund (3 à 300 signes) pour chaque réglage ; arrêt au premier refus du serveur ; Rückgängig remet les valeurs d'avant.
 // ============================================================
 import { reglerDeckel, STUFE_HART } from "../../lesen/pupitre.js";
-import { nurAnsehen, planspielRechteAn } from "../../../../lib/planspielRecht1223.js";
+import { nurAnsehen, planspielRechteAn } from "../../../../lib/planspielRechtPult1223.js";
 
 // domaine du Steuerpult → Bereich de la Selbstständigkeit (le même que gestenBruecke.js AUTOPILOT_BEREICH, sans geld)
 export const BEREICH_VON = Object.freeze({ netz: "ablaeufe", plan: "planung", terrain: "terrain", ln: "leistung", res: "ressourcen", verw: "konformitaet", komm: "kommunikation" });

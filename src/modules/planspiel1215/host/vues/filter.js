@@ -7,7 +7,7 @@
 //  Rien n'est inventé : ce qu'aucun lecteur ne donne reste « nicht gemessen », jamais 0. Lohn : visible, jamais réglable.
 // ============================================================
 import { VUES_LEITUNG } from "./schalter.js";
-import { NUR_ANSEHEN, planspielRechteAn } from "../../../../lib/planspielRecht1223.js";
+import { NUR_ANSEHEN, planspielRechteAn } from "../../../../lib/planspielRechtPult1223.js";
 
 const ROT = new Set(["rot", "gefahr", "blockiert", "kritisch"]);
 const ORANGE = new Set(["orange", "warn", "verspaetet", "verspätet", "offen", "spaet"]);

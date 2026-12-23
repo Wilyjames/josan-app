@@ -4,7 +4,7 @@
 //  Seuls Geschäftsführung et Administrator règlent, ET seulement avec le droit lu chez le serveur (gesten/rechte.js).
 //  Une clé sans geste : la ville ne propose que l'essai (rien n'est enregistré). Lohn, Machbarkeit, Lexoffice : gris.
 // ============================================================
-import { planspielRechteAn } from "../../../lib/planspielRecht1223.js";
+import { planspielRechteAn } from "../../../lib/planspielRechtPult1223.js";
 import { geste as gesteVon, zuordnen } from "../gesten/index.js";
 import { lesungAus, zeileVon } from "../gesten/autonomie.js";
 import { STUFEN } from "../../zwillingRegler/etape7/stand.js";

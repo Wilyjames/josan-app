@@ -8,7 +8,7 @@
 import { zuordnen, geste as gesteNach, NUR_LESEN } from "../../gesten/index.js";
 import { ARTEN as FRIST_ARTEN } from "../../gesten/fristen.js"; import { bedingungZiel } from "../../gesten/soll.js";
 import { LEITUNG } from "../../gesten/rechte.js";   import { festZeile } from "./festZeilen1219.js"; import { lesbarProbe } from "./lesbar1219.js"; import { ehrlichProbe } from "./netzEhrlich1219.js"; import { versuchMelden } from "./versuchMelden1222.js";
-import { a3Eingabe } from "../gestenBruecke.js"; import { NUR_ANSEHEN, nurAnsehen, planspielRechteAn, simulierenDarf } from "../../../../lib/planspielRecht1223.js";   // PLANSPIEL A3 17.12. : autopilot.stufe.<d>, netz.signal.<regel> (clé AUS : jamais atteint)
+import { a3Eingabe } from "../gestenBruecke.js"; import { NUR_ANSEHEN, nurAnsehen, planspielRechteAn, simulierenDarf } from "../../../../lib/planspielRechtPult1223.js";   // PLANSPIEL A3 17.12. : autopilot.stufe.<d>, netz.signal.<regel> (clé AUS : jamais atteint)
 
 export const GRUND_MIN = 3;
 export const GRUND_MAX = 300;
