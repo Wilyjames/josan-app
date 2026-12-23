@@ -87,7 +87,7 @@ const FADEN = (() => {
   const RAUS = new Set(['modus', 'fall', 'fallId', 'stufe', 'fakt', 'live', 'sim', 'sim2', 'profil', 'tourFall', 'tourStadt', 'tourMot', 'tour', 'motor', 'bezug', 'folgen', 'auto', 'autopilot', 'woche', 'faelltAus', 'wasWaere', 'los']);
   BEW.push(() => { const a = act; act = s => { if (S.licht != null && RAUS.has(s.split(':')[0])) S.licht = null; return a(s); }; });
   /* ---------- An jede Karte ---------- */
-  const an = (h, ref) => { const x = html(ref); if (!x) return h; const i = h.indexOf('<button class="dkmehr"'); return i < 0 ? h + x : h.slice(0, i) + x + h.slice(i); };
+  const an = (h, ref) => { const x0 = html(ref); if (!x0) return h; const n = von(ref).l.length, x = DK.gruppe('faden', 'Verlauf und „Was wäre, wenn“', !da() ? 'nicht gelesen' : n ? zahl(n, 'Eintrag', 'Einträge') : '', x0); const i = h.indexOf('<button class="dkmehr"'); return i < 0 ? h + x : h.slice(0, i) + x + h.slice(i); };
   { const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo); try { return an(h, d); } catch (e) { return h; } }; const hs = DK.haus; DK.haus = h => { const t = hs(h); if (!t) return t; try { return an(t, h); } catch (e) { return t; } }; }
   return { von, html, zwilling, wenn, da, dran, szene: lichtSzene, fehlt: UNGELESEN };
 })();
